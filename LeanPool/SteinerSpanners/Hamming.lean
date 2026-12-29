@@ -908,7 +908,8 @@ lemma lem_3_3_proof : ∀ (r d : ℕ), 4 ≤ r → 1 ≤ d → ∀ (p : ℝ), 1 
     have hP_sub : P ⊆ P ∪ S_r := Finset.subset_union_left
     have hC_sub : C_r ⊆ P ∪ S_r := h_union_eq ▸ Finset.subset_union_right
     let k : ℕ := ⌊(27 : ℝ) / 4 * ρ_r * (d : ℝ)⌋₊
-    let H_r : SimpleGraph ↥(P ∪ S_r) := { Adj := fun u v =>
+    let H_r : SimpleGraph ↥(P ∪ S_r) := {
+        Adj := fun u v =>
           u ≠ v ∧
           ((u.val ∈ P ∧ v.val = ψ_r u.val) ∨ (v.val ∈ P ∧ u.val = ψ_r v.val) ∨
            (u.val ∈ C_r ∧ v.val ∈ C_r ∧ hammingDist u.val v.val ≤ k))

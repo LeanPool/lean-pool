@@ -2864,12 +2864,15 @@ private lemma tri_wA_branch_contradiction {F F_in F_out F_1 F_in_rem : List Seg}
       hcross
   have hcroft := crofton_disjoint_intervals_waste (K := unitEquilateralTriangle) (F := F) (F_in :=
     F_in) (F_out := F_out) (η := 1 / 10 ^ 9) (P_K := 3) (c_out := 9954910 / 10 ^ 7) hop (by
-    norm_num) (by norm_num) hcov_D hlen_add (by rw
-    [lintegral_volume_proj_unitEquilateralTriangle]) hout_rat [(I, S)] (by simp [I,
-    measurableSet_Icc]) (by intro J hJ; simp only [List.mem_cons, List.not_mem_nil, or_false] at
-    hJ; rcases hJ with rfl; exact hI_sub) (by simp) (by intro J hJ; simp only [List.mem_cons,
-    List.not_mem_nil, or_false] at hJ; rcases hJ with rfl; exact hS_nn) (by intro J hJ; simp only
-    [List.mem_cons, List.not_mem_nil, or_false] at hJ; rcases hJ with rfl; exact hmatch)
+    norm_num) (by norm_num) hcov_D hlen_add (by
+      rw [lintegral_volume_proj_unitEquilateralTriangle]) hout_rat [(I, S)] (by
+      simp [I, measurableSet_Icc]) (by
+      intro J hJ; simp only [List.mem_cons, List.not_mem_nil, or_false] at hJ
+      rcases hJ with rfl; exact hI_sub) (by simp) (by
+      intro J hJ; simp only [List.mem_cons, List.not_mem_nil, or_false] at hJ
+      rcases hJ with rfl; exact hS_nn) (by
+      intro J hJ; simp only [List.mem_cons, List.not_mem_nil, or_false] at hJ
+      rcases hJ with rfl; exact hmatch)
   simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero] at hcroft
   rw [hk_out] at hcroft
   -- Feed into tri_final_bout_contradiction!

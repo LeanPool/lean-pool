@@ -752,8 +752,8 @@ theorem core {p q α u0 : ℝ} (hp : 1 < p) (hpq : p < q) (hq1 : q ≤ p + 1) (h
     have hθq : θ ^ q = (2:ℝ) ^ (-(2 * u0) * q) * rI ^ q := scaled_rpow _ hrI.le q
     rw [hθq, mul_div_mul_right _ _ hrIq.ne', mul_div_assoc', mul_comm ε, mul_div_assoc,
       hεdef, div_eq_mul_inv, ← rpow_neg (by norm_num), two_rpow_mul]
-    exact mul_le_mul_of_nonneg_left (two_rpow_le (by linarith only [mul_le_mul_of_nonneg_right hq1
-      hu0])) (zero_le_one.trans hC10)
+    exact mul_le_mul_of_nonneg_left (two_rpow_le (by
+      linarith only [mul_le_mul_of_nonneg_right hq1 hu0])) (zero_le_one.trans hC10)
   have hStot : 3 * α / 4 - C10 * L ≤ ∑ J, m J := by
     have hsplit : ∀ J, mG J = m J + (if ¬ (pr J ≤ ε ∧ r J ≤ θ) then mG J else 0) := by
       intro J

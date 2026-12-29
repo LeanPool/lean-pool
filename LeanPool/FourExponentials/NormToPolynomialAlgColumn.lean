@@ -201,9 +201,11 @@ theorem norm_to_polynomial_alg_column (x₁ x₂ y₁ y₂ : ℂ) (ω ω₁ : �
   obtain ⟨Λ, hΛ, hΛb, R, hRy, hRl, hRx, hRid⟩ := hc S (2 * N) M a b m
   have h5 := hA5 N S (2 * N) a b m hN3
   rw [hs, hA, hB] at h5
-  have hL5 := h5 hSr hmS (by omega) (by have : (a : ℝ) ≤ 14 * t₁ := by exact_mod_cast (by omega :
-    a ≤ 14 * t₁) push_cast; linarith) (by have : (b : ℝ) ≤ 14 * t₂ := by exact_mod_cast (by omega
-    : b ≤ 14 * t₂) push_cast; linarith)
+  have hL5 := h5 hSr hmS (by omega) (by
+      have : (a : ℝ) ≤ 14 * t₁ := by exact_mod_cast (by omega : a ≤ 14 * t₁)
+      push_cast; linarith) (by
+      have : (b : ℝ) ≤ 14 * t₂ := by exact_mod_cast (by omega : b ≤ 14 * t₂)
+      push_cast; linarith)
   have hΛe : ‖Λ‖ ≤ Real.exp (κ₅ * A) := by
     refine hΛb.trans (le_trans ?_ hL5)
     exact_mod_cast Nat.le_mul_of_pos_right _ (by positivity)

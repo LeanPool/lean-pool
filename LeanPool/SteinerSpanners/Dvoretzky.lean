@@ -1351,7 +1351,8 @@ private lemma flm_l2_into_lp (h_lp : ∀ (p : ℝ), 1 ≤ p → ∀ {d : ℕ} (x
     exact not_lt_of_ge h1 hunion_lt_one
   obtain ⟨M₀, hM₀⟩ := hex_M
   -- Step 3: Net extension via operator norm of `G_clm` and rescaling
-  let G_raw : (Fin d₂ → ℝ) →ₗ[ℝ] (Fin d → ℝ) := { toFun := fun v k => ∑ j : Fin d₂, v j * M₀ k j
+  let G_raw : (Fin d₂ → ℝ) →ₗ[ℝ] (Fin d → ℝ) := {
+      toFun := fun v k => ∑ j : Fin d₂, v j * M₀ k j
       map_add' := fun x y => by ext k; simp [add_mul, Finset.sum_add_distrib]
       map_smul' := fun r x => by ext k; simp [mul_assoc, ← Finset.mul_sum] }
   let G_lin : EuclideanSpace ℝ (Fin d₂) →ₗ[ℝ] PiLp (ENNReal.ofReal p) (fun _ : Fin d => ℝ) :=

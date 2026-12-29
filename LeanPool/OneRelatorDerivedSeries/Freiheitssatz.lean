@@ -1455,7 +1455,8 @@ lemma freiheitssatz_expSum_zero_self {n : ℕ} (ih : ∀ m < n, FreiheitssatzAt 
       apply FreeGroup.ext_hom; intro p; simp [fB, incB0]
     rw [hcomp]
     exact hinj_m.comp (freeGroup_map_injective hincB0_inj)
-  let shift : A0 ≃ B0 := { toFun := fun p =>
+  let shift : A0 ≃ B0 := {
+      toFun := fun p =>
         ⟨⟨(p.val.val.1, p.val.val.2 + 1), ⟨by have := p.val.property.1; omega,
             by have := p.property; omega⟩⟩,
          by dsimp only; have := p.val.property.1; omega⟩
