@@ -60,29 +60,32 @@ jobs:
         enable-cache: true
     - name: Install dependencies
       run: cd python && uv sync --locked
+    # A direct push to main makes GitHub rebuild every queued group, so this
+    # commits only while nothing is queued. A gap between two groups can be
+    # short. After three hours without one, the next day's run catches up.
     - name: Wait for an empty merge queue
+      id: queue
       env:
         GH_TOKEN: ${{ github.token }}
       run: |
-        # A direct push to main makes GitHub rebuild every queued group, so wait
-        # (up to three hours) for the queue to drain before committing.
         set -euo pipefail
         owner=${GITHUB_REPOSITORY%/*}
         name=${GITHUB_REPOSITORY#*/}
-        for check in {1..36}; do
-          query="{ repository(owner: \"$owner\", name: \"$name\") {
-            mergeQueue(branch: \"main\") { entries(first: 1) { totalCount } } } }"
+        query="{ repository(owner: \"$owner\", name: \"$name\") {
+          mergeQueue(branch: \"main\") { entries(first: 1) { totalCount } } } }"
+        for _ in {1..360}; do
           queued=$(gh api graphql -f query="$query" \
             --jq '.data.repository.mergeQueue.entries.totalCount // 0') || queued=unknown
           if [ "$queued" = 0 ]; then
             echo 'Merge queue is empty.'
+            echo 'empty=true' >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          echo "Merge queue has $queued entries (check $check); waiting."
-          sleep 300
+          sleep 30
         done
-        echo '::warning::Merge queue stayed busy for three hours; refreshing metadata anyway.'
+        echo '::warning::Merge queue stayed busy for three hours; the next daily run refreshes the metadata.'
     - name: Commit generated metadata
+      if: steps.queue.outputs.empty == 'true'
       run: |
         set -euo pipefail
         git config user.name 'github-actions[bot]'

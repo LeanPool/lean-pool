@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import fnmatch
+import os
 import re
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -118,3 +120,47 @@ def test_python_ci_still_skips_content_only_changes() -> None:
     selector = re.search(r"grep -Eq '([^']+)'", scope).group(1)
     for path in ("LeanPool/Example/Basic.lean", "LeanPool/projects/example.yaml"):
         assert not re.search(selector, path), path
+
+
+@pytest.mark.parametrize(
+    ("answers", "empty"),
+    [(["0"], True), (["2", "failed", "1", "0"], True), (["3"], False)],
+)
+def test_the_daily_refresh_never_interrupts_the_merge_queue(
+    tmp_path: Path, answers: list[str], empty: bool
+) -> None:
+    """Its push restarts every queued group, so a busy queue puts it off."""
+    publisher = yaml.safe_load((WORKFLOWS / "docs-publish.yml").read_text())
+    steps = publisher["jobs"]["metadata"]["steps"]
+    (wait,) = [step for step in steps if step.get("id") == "queue"]
+    commit = steps[-1]
+    assert commit["name"] == "Commit generated metadata"
+    assert commit["if"] == "steps.queue.outputs.empty == 'true'"
+    # Each call takes the next answer; the last one stays.
+    (tmp_path / "answers").write_text("\n".join(answers) + "\n")
+    commands = {
+        "gh": 'answer=$(head -n 1 "$ANSWERS")\n'
+        '[ "$(wc -l < "$ANSWERS")" -eq 1 ] || sed -i.old 1d "$ANSWERS"\n'
+        '[ "$answer" != failed ] || exit 1\n'
+        'echo "$answer"\n',
+        "sleep": "exit 0\n",
+    }
+    for name, body in commands.items():
+        (tmp_path / name).write_text(f"#!/bin/sh\n{body}")
+        (tmp_path / name).chmod(0o755)
+    output = tmp_path / "output"
+    output.touch()
+    # Three hours of asking take a while even without the pauses.
+    script = wait["run"].replace("{1..360}", "{1..6}")
+    assert script != wait["run"]
+    subprocess.run(
+        ["bash", "-c", script],
+        env={
+            "PATH": f"{tmp_path}:{os.environ['PATH']}",
+            "GITHUB_REPOSITORY": "LeanPool/lean-pool",
+            "GITHUB_OUTPUT": str(output),
+            "ANSWERS": str(tmp_path / "answers"),
+        },
+        check=True,
+    )
+    assert output.read_text() == ("empty=true\n" if empty else "")
