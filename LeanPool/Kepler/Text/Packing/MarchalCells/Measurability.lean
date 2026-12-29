@@ -1315,13 +1315,13 @@ private theorem measurableSet_affGe_finite {s t : Set V3}
       have hEqS : hfin.toFinset = S := by ext x; simp [S]
       refine ⟨fun z => if hz : z ∈ S then g ⟨z, hz⟩ else 0, hfin, ?_, ?_, ?_⟩
       · rw [hEqS, ← Finset.sum_attach S, ← Finset.sum_coe_sort_eq_attach]
-        exact Finset.sum_congr rfl fun w _ => by simp [w.2]
+        exact Finset.sum_congr rfl fun w _ => by simp [w.property]
       · intro z hzt
         have hzS : z ∈ S := by rw [← Finset.mem_coe, hS]; exact Or.inr hzt
         have := hKn ⟨z, hzS⟩ trivial
         simp only [dite_eq_left hzS, ite_eq_left hzt] at this ⊢; exact this.1
       · rw [hEqS, ← Finset.sum_attach S, ← Finset.sum_coe_sort_eq_attach]
-        simpa [Finset.sum_congr rfl fun (w : S) _ => dite_eq_left w.2] using hsum
+        simpa [Finset.sum_congr rfl fun (w : S) _ => dite_eq_left w.property] using hsum
   rw [hEq]
   refine MeasurableSet.iUnion fun n => ?_
   have hKcomp : IsCompact (K n) :=

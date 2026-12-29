@@ -416,7 +416,8 @@ theorem EXISTS_SMALLEST_ELMS {α : Type*} (ll : α → α → Prop)
               h))⟩
         · exact ⟨v, Finset.mem_insert_of_mem hv, fun w hw => (Finset.mem_insert.mp hw).elim
             (fun h => h ▸ hva) (hvall w)⟩
-  obtain ⟨v, hv, hvall⟩ := haux hfin.toFinset (by simpa [Set.ne_empty_iff_nonempty.symm] using hne)
+  obtain ⟨v, hv, hvall⟩ := haux hfin.toFinset
+    (hfin.toFinset_nonempty.mpr (Set.ne_empty_iff_nonempty.mp hne))
   exact ⟨v, by simpa using hv, fun w hw => hvall w (by simpa using hw)⟩
 
 /-! ## `azim_cycle` kit, `ivs_azim_cycle`, and projection lemmas -/
