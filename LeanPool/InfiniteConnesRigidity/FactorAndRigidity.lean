@@ -3206,8 +3206,7 @@ private def l2CurryFiber {ι : Type u} {κ : Type v}
 /-- Cross-module support for the infinite Connes-rigidity construction. -/
 private theorem l2Curry_mem {ι : Type u} {κ : Type v}
     (ξ : GroupL2 (ι × κ)) :
-    (fun i => l2CurryFiber ξ i) ∈ lp (fun _ : ι => GroupL2 κ) 2 := by
-  change Memℓp (fun i => l2CurryFiber ξ i) 2
+    Memℓp (fun i => l2CurryFiber ξ i) 2 := by
   rw [memℓp_gen_iff (by norm_num : 0 < (2 : ℝ≥0∞).toReal)]
   have hprod : Summable (fun p : ι × κ =>
       ‖ξ p‖ ^ (2 : ℝ≥0∞).toReal) :=

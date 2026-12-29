@@ -45,7 +45,7 @@ private theorem memlpTwoIff (x : ℕ → ℝ) : Memℓp x 2 ↔ IsSquareSummable
 /-- View a square-summable real sequence as a Hilbert-space vector. -/
 def toL2 (x : ℕ → ℝ) (hx : IsSquareSummable x) :
     lp (fun _ : ℕ ↦ ℝ) 2 :=
-  ⟨(x : PreLp (fun _ : ℕ ↦ ℝ)), (by exact (memlpTwoIff x).2 hx)⟩
+  ⟨x, (by exact (memlpTwoIff x).2 hx)⟩
 
 private theorem l2Norm_toL2 (x : ℕ → ℝ) (hx : IsSquareSummable x) :
     l2Norm x = ‖toL2 x hx‖ := by

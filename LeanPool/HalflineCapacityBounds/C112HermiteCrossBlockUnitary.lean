@@ -76,7 +76,7 @@ private theorem eq_of_orbital_inner_eq
   let b := HilbertBasis.mkOfOrthogonalEqBot actualHermite_orthonormal hb
   have hcoe : ⇑b = orbital := HilbertBasis.coe_mkOfOrthogonalEqBot _ _
   apply b.repr.injective
-  apply Subtype.ext
+  apply lp.ext
   funext n
   simp only [b.repr_apply_apply, hcoe, h]
 

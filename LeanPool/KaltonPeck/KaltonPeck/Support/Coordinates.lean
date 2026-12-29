@@ -1066,7 +1066,7 @@ private lemma quasiNorm_le_model_norm (p : Raw) :
   have hcomm := centralizer_commutator_tsum_bound p.val.2
     (fun n ↦ y n) p.property.1 hy
   have hto : toL2 (fun n ↦ y n) hy = y := by
-    apply Subtype.ext
+    apply lp.ext
     rfl
   rw [l2Norm_eq_norm_toL2 (fun n ↦ y n) hy, hto, hy_norm, mul_one] at hcomm
   have hdecomp := sectionPairing_decomp p y
@@ -1122,7 +1122,7 @@ private def canonicalSection (x : L2) : Raw := by
   simpa only [sub_self] using squareSummable_zero
 
 private lemma secondCLM_section (x : L2) : secondCLM (canonicalSection x) = x := by
-  apply Subtype.ext
+  apply lp.ext
   rfl
 
 private lemma canonicalSection_norm_le (x : L2) :
@@ -1176,7 +1176,7 @@ private def kernelPair (x : L2) : secondCLM.ker := by
   let p : Raw := ⟨(seq, 0), squareSummable_zero, by
     simpa only [centralizer_zero, sub_zero] using hx⟩
   refine ⟨p, ?_⟩
-  apply Subtype.ext
+  apply lp.ext
   rfl
 
 private lemma kernelFirst_surjective : Function.Surjective kernelFirst := by

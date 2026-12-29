@@ -405,7 +405,7 @@ private lemma extractedBlock_basis_bound
   have heq :
       canonicalL2BlockEmbedding w hw (lp.single 2 n 1) =
         blockVec T hT n := by
-    apply Subtype.ext
+    apply lp.ext
     funext k
     exact canonicalL2BlockEmbedding_single_apply w hw n k
   rw [heq]

@@ -938,7 +938,7 @@ theorem no_boundedCentralizerApproximation
   have hqz (n : ℕ) :
       canonicalL2Quotient (z n) =
         canonicalL2BlockEmbedding v hv (lp.single 2 n 1) := by
-    apply Subtype.ext
+    apply lp.ext
     funext k
     rw [canonicalL2Quotient_apply]
     change
@@ -1411,7 +1411,7 @@ private theorem continuousLinearMap_ext_factorizationL2Basis
   change A (lp.single 2 n (x n)) = B (lp.single 2 n (x n))
   have hsingle :
       lp.single 2 n (x n) = (x n) • factorizationL2Basis n := by
-    apply Subtype.ext
+    apply lp.ext
     funext k
     simp [factorizationL2Basis, lp.single_apply, Pi.single_apply]
   rw [hsingle, map_smul, map_smul, hAB]
@@ -1427,7 +1427,7 @@ theorem canonical_pairing_inclusion_secondBasis
   have hq :
       canonicalL2Quotient (canonicalSecondBasisVector k) =
         lp.single 2 k (1 : ℝ) := by
-    apply Subtype.ext
+    apply lp.ext
     funext j
     rw [canonicalL2Quotient_apply, (canonicalBasisCoordinates k).2]
     simp [standardBasisSequence, lp.single_apply, Pi.single_apply]
@@ -1946,7 +1946,7 @@ theorem hasUpperSummableKernelBlockApproximation :
       canonicalL2BlockEmbedding w' hw'
           (lp.single 2 n (1 : ℝ)) =
         b (idx n) := by
-    apply Subtype.ext
+    apply lp.ext
     funext j
     rw [canonicalL2BlockEmbedding_single_apply,
       canonicalL2BlockEmbedding_single_apply]
