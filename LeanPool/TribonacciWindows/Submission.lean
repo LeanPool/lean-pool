@@ -14,13 +14,17 @@ public import LeanPool.TribonacciWindows.Shift45
 public import LeanPool.TribonacciWindows.Shift80
 public import LeanPool.TribonacciWindows.Shift81
 public import LeanPool.TribonacciWindows.Shift82
+public import LeanPool.TribonacciWindows.Weight149
+public import LeanPool.TribonacciWindows.Weight274
+public import LeanPool.TribonacciWindows.Weight504
+public import LeanPool.TribonacciWindows.Weight927
 meta import LeanPoolLinters.Challenge
 
 /-!
-# Exact live-state counts for 41 Tribonacci shifts
+# Exact live-state counts for 45 Tribonacci shifts
 
 The first three statements concern digit weights, shifts from 0 through 32 and
-the drop from shift 13 to shift 14. Eight more shifts use the same machine model.
+the drop from shift 13 to shift 14. Twelve more shifts use the same machine model.
 The inputs range over all finite binary words, including invalid and padded words.
 -/
 
@@ -72,3 +76,19 @@ public theorem problem_shift44 :
 public theorem problem_shift81 :
     Exact 81 65 :=
   Tribonacci.Shift81.exact_count
+
+public theorem problem_shift149 :
+    Exact 149 90 :=
+  Tribonacci.Shift149.exact_count
+
+public theorem problem_shift274 :
+    Exact 274 106 :=
+  Tribonacci.Shift274.exact_count
+
+public theorem problem_shift504 :
+    Exact 504 150 :=
+  Tribonacci.Shift504.exact_count
+
+public theorem problem_shift927 :
+    Exact 927 200 :=
+  Tribonacci.Shift927.exact_count
