@@ -330,36 +330,24 @@ private theorem localized_spatial_energy_component
     {w : ParabolicPoint → Vec3} {Dw : ParabolicPoint → Fin 3 → Vec3}
     {D2w : ParabolicPoint → Fin 3 → Fin 3 → Vec3} {Dtw : ParabolicPoint → Vec3}
     (hderiv : HasSpaceTimeWeakDerivs Ω I w Dw D2w Dtw)
-    (hL2 : (∫⁻ z in spaceTimeSet Ω I,
-      ‖w z‖ₑ ^ (2 : ℝ) + ‖Dw z‖ₑ ^ (2 : ℝ) +
+    (hL2 : (∫⁻ z in spaceTimeSet Ω I, ‖w z‖ₑ ^ (2 : ℝ) + ‖Dw z‖ₑ ^ (2 : ℝ) +
         ‖D2w z‖ₑ ^ (2 : ℝ) + ‖Dtw z‖ₑ ^ (2 : ℝ)) < ⊤)
     {φ : Vec3 × ℝ → ℝ} (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
     (hφc : HasCompactSupport φ) {δ₀ : ℝ} (hδ₀ : 0 < δ₀)
-    (hbuffer : ∀ q ∈ tsupport φ,
-      Metric.closedBall q (4 * δ₀) ⊆ Ω ×ˢ I)
-    (i j : Fin 3) :
-    (∫ q : Vec3 × ℝ,
-      φ q * (((Ω ×ˢ I).indicator
-        (fun y => w (parabolicHomeomorph.symm y)) q) i) *
-        (((Ω ×ˢ I).indicator
-          (fun y => D2w (parabolicHomeomorph.symm y)) q) i j j)
+    (hbuffer : ∀ q ∈ tsupport φ, Metric.closedBall q (4 * δ₀) ⊆ Ω ×ˢ I) (i j : Fin 3) :
+    (∫ q : Vec3 × ℝ, φ q * (((Ω ×ˢ I).indicator (fun y => w (parabolicHomeomorph.symm y)) q) i) *
+        (((Ω ×ˢ I).indicator (fun y => D2w (parabolicHomeomorph.symm y)) q) i j j)
         ∂(volume : Measure (Vec3 × ℝ))) =
-      -(∫ q : Vec3 × ℝ,
-        φ q * ((((Ω ×ˢ I).indicator
+      -(∫ q : Vec3 × ℝ, φ q * ((((Ω ×ˢ I).indicator
           (fun y => Dw (parabolicHomeomorph.symm y)) q) i j) ^ 2)
         ∂(volume : Measure (Vec3 × ℝ))) -
-      ∫ q : Vec3 × ℝ,
-        (fderiv ℝ φ q) (basisVec j, 0) *
-          (((Ω ×ˢ I).indicator
+      ∫ q : Vec3 × ℝ, (fderiv ℝ φ q) (basisVec j, 0) * (((Ω ×ˢ I).indicator
             (fun y => w (parabolicHomeomorph.symm y)) q) i) *
-          (((Ω ×ˢ I).indicator
-            (fun y => Dw (parabolicHomeomorph.symm y)) q) i j)
+          (((Ω ×ˢ I).indicator (fun y => Dw (parabolicHomeomorph.symm y)) q) i j)
         ∂(volume : Measure (Vec3 × ℝ)) := by
   let U : Set (Vec3 × ℝ) := Ω ×ˢ I
-  let u : Vec3 × ℝ → ℝ := fun q => (U.indicator
-    (fun y => w (parabolicHomeomorph.symm y)) q) i
-  let g : Vec3 × ℝ → ℝ := fun q => (U.indicator
-    (fun y => Dw (parabolicHomeomorph.symm y)) q) i j
+  let u : Vec3 × ℝ → ℝ := fun q => (U.indicator (fun y => w (parabolicHomeomorph.symm y)) q) i
+  let g : Vec3 × ℝ → ℝ := fun q => (U.indicator (fun y => Dw (parabolicHomeomorph.symm y)) q) i j
   let h : Vec3 × ℝ → ℝ := fun q => (U.indicator
     (fun y => D2w (parabolicHomeomorph.symm y)) q) i j j
   have hUopen : IsOpen U := hΩ.prod hI
@@ -377,8 +365,7 @@ private theorem localized_spatial_energy_component
   have hh : MemLp h 2 (volume : Measure (Vec3 × ℝ)) := by
     change MemLp (fun q : Vec3 × ℝ =>
       ((U.indicator (fun y => D2w (parabolicHomeomorph.symm y)) q) i j j)) 2 _
-    simpa [zeroExtendField, U, Set.indicator] using
-      memLp_pi_component (memLp_pi_component
+    simpa [zeroExtendField, U, Set.indicator] using memLp_pi_component (memLp_pi_component
         (memLp_pi_component hdata.2.2.1 i) j) j
   let δ : ℕ → ℝ := fun n => δ₀ / (n + 1 : ℝ)
   have hδpos (n : ℕ) : 0 < δ n := by
@@ -389,8 +376,7 @@ private theorem localized_spatial_energy_component
     have hn : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
     nlinarith only [hn]
   have hδtendsto : Tendsto δ atTop (𝓝 0) := by
-    simpa [δ, div_eq_mul_inv] using
-      (tendsto_const_nhds.mul
+    simpa [δ, div_eq_mul_inv] using (tendsto_const_nhds.mul
         (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)))
   let un (n : ℕ) : Vec3 × ℝ → ℝ := spaceTimeMollify u (δ n) (hδpos n)
   let gn (n : ℕ) : Vec3 × ℝ → ℝ := spaceTimeMollify g (δ n) (hδpos n)
@@ -420,8 +406,7 @@ private theorem localized_spatial_energy_component
     hφ.continuous.aestronglyMeasurable
   rcases hφbound with ⟨Cφ, hCφ⟩
   let χ (n : ℕ) : Vec3 × ℝ → ℝ := fun q => φ q * un n q
-  have hχsmooth (n : ℕ) : ContDiff ℝ (⊤ : ℕ∞) (χ n) :=
-    hφ.mul (hunSmooth n)
+  have hχsmooth (n : ℕ) : ContDiff ℝ (⊤ : ℕ∞) (χ n) := hφ.mul (hunSmooth n)
   have hχcompact (n : ℕ) : HasCompactSupport (χ n) := hφc.mul_right
   have hbuffer_subset : tsupport φ ⊆ Ω ×ˢ I := by
     intro q hq
@@ -431,17 +416,14 @@ private theorem localized_spatial_energy_component
     exact hbuffer q hq hcenter
   have hχsupport (n : ℕ) : tsupport (χ n) ⊆ U := by
     exact (tsupport_mul_subset_left).trans (by simpa [U] using hbuffer_subset)
-  have hweak : ∀ n : ℕ,
-      (∫ q in U, Dw (parabolicHomeomorph.symm q) i j *
-        (fderiv ℝ (χ n) q) (basisVec j, 0)
-        ∂(volume : Measure (Vec3 × ℝ))) =
+  have hweak : ∀ n : ℕ, (∫ q in U, Dw (parabolicHomeomorph.symm q) i j *
+        (fderiv ℝ (χ n) q) (basisVec j, 0) ∂(volume : Measure (Vec3 × ℝ))) =
       -∫ q in U, D2w (parabolicHomeomorph.symm q) i j j * χ n q
         ∂(volume : Measure (Vec3 × ℝ)) := by
     intro n
     exact weak_spatialSecond_identity_product hΩ hI hderiv
       (hχsmooth n) (hχcompact n) (hχsupport n) i j j
-  have hderivative (n : ℕ) (q : Vec3 × ℝ) :
-      (fderiv ℝ (χ n) q) (basisVec j, 0) =
+  have hderivative (n : ℕ) (q : Vec3 × ℝ) : (fderiv ℝ (χ n) q) (basisVec j, 0) =
         b q * un n q + φ q * (fderiv ℝ (un n) q) (basisVec j, 0) := by
     have hmul := fderiv_mul
       (hφ.differentiable (by simp) q) ((hunSmooth n).differentiable (by simp) q)
@@ -466,26 +448,20 @@ private theorem localized_spatial_energy_component
     change (fderiv ℝ (spaceTimeMollify
         (fun z => (U.indicator (fun y => w (parabolicHomeomorph.symm y)) z) i)
         (δ n) (hδpos n)) q) (basisVec j, 0) =
-      spaceTimeMollify
-        (fun z => U.indicator
+      spaceTimeMollify (fun z => U.indicator
         (fun y => Dw (parabolicHomeomorph.symm y) i j) z) (δ n) (hδpos n) q
     simpa [U] using hraw
-  let A (n : ℕ) : ℝ := ∫ q, b q * un n q * g q
-    ∂(volume : Measure (Vec3 × ℝ))
-  let B (n : ℕ) : ℝ := ∫ q, φ q * gn n q * g q
-    ∂(volume : Measure (Vec3 × ℝ))
-  let C (n : ℕ) : ℝ := ∫ q, φ q * un n q * h q
-    ∂(volume : Measure (Vec3 × ℝ))
+  let A (n : ℕ) : ℝ := ∫ q, b q * un n q * g q ∂(volume : Measure (Vec3 × ℝ))
+  let B (n : ℕ) : ℝ := ∫ q, φ q * gn n q * g q ∂(volume : Measure (Vec3 × ℝ))
+  let C (n : ℕ) : ℝ := ∫ q, φ q * un n q * h q ∂(volume : Measure (Vec3 × ℝ))
   have hAintegrable (n : ℕ) : Integrable (fun q => b q * un n q * g q)
       (volume : Measure (Vec3 × ℝ)) := by
-    have hbun : MemLp (fun q => b q * un n q) 2
-        (volume : Measure (Vec3 × ℝ)) :=
+    have hbun : MemLp (fun q => b q * un n q) 2 (volume : Measure (Vec3 × ℝ)) :=
       memLp_mul_left_of_nnnorm_bound hbmeas (hunMem n) (ae_of_all _ hCb)
     exact hbun.integrable_mul hg
   have hBintegrable (n : ℕ) : Integrable (fun q => φ q * gn n q * g q)
       (volume : Measure (Vec3 × ℝ)) := by
-    have hφgn : MemLp (fun q => φ q * gn n q) 2
-        (volume : Measure (Vec3 × ℝ)) :=
+    have hφgn : MemLp (fun q => φ q * gn n q) 2 (volume : Measure (Vec3 × ℝ)) :=
       memLp_mul_left_of_nnnorm_bound hφmeas (hgnMem n) (ae_of_all _ hCφ)
     exact hφgn.integrable_mul hg
   have hzeroB (q : Vec3 × ℝ) (hq : q ∉ tsupport φ) : b q = 0 := by
@@ -495,8 +471,7 @@ private theorem localized_spatial_energy_component
       (fderiv ℝ (χ n) q) (basisVec j, 0) = 0 := by
     rw [fderiv_of_notMem_tsupport ℝ hq]
     simp
-  have hseq : ∀ n, C n = -B n - A n :=
-    mollified_local_energy_sequence_identity U hUmeas φ b g h
+  have hseq : ∀ n, C n = -B n - A n := mollified_local_energy_sequence_identity U hUmeas φ b g h
       (fun q => Dw (parabolicHomeomorph.symm q) i j)
       (fun q => D2w (parabolicHomeomorph.symm q) i j j)
       un gn χ (fun n q => (fderiv ℝ (χ n) q) (basisVec j, 0))
@@ -524,24 +499,18 @@ private theorem localized_spatial_energy_component
         exact hzeroChi n q hq)
       (by intro n; rfl) (by intro n; rfl) (by intro n; rfl)
       hAintegrable hBintegrable
-  have hAtendsto : Tendsto A atTop (𝓝
-      (∫ q, b q * u q * g q ∂(volume : Measure (Vec3 × ℝ)))) := by
+  have hAtendsto : Tendsto A atTop (𝓝 (∫ q, b q * u q * g q ∂(volume : Measure (Vec3 × ℝ)))) := by
     change Tendsto (fun n => ∫ q, b q * spaceTimeMollify u (δ n) (hδpos n) q * g q
       ∂(volume : Measure (Vec3 × ℝ))) atTop _
-    exact tendsto_integral_mul_spaceTimeMollify hu hg hbmeas (fun q => hCb q)
-      hδtendsto hδpos
-  have hBtendsto : Tendsto B atTop (𝓝
-      (∫ q, φ q * g q * g q ∂(volume : Measure (Vec3 × ℝ)))) := by
+    exact tendsto_integral_mul_spaceTimeMollify hu hg hbmeas (fun q => hCb q) hδtendsto hδpos
+  have hBtendsto : Tendsto B atTop (𝓝 (∫ q, φ q * g q * g q ∂(volume : Measure (Vec3 × ℝ)))) := by
     change Tendsto (fun n => ∫ q, φ q * spaceTimeMollify g (δ n) (hδpos n) q * g q
       ∂(volume : Measure (Vec3 × ℝ))) atTop _
-    exact tendsto_integral_mul_spaceTimeMollify hg hg hφmeas (fun q => hCφ q)
-      hδtendsto hδpos
-  have hCtendsto : Tendsto C atTop (𝓝
-      (∫ q, φ q * u q * h q ∂(volume : Measure (Vec3 × ℝ)))) := by
+    exact tendsto_integral_mul_spaceTimeMollify hg hg hφmeas (fun q => hCφ q) hδtendsto hδpos
+  have hCtendsto : Tendsto C atTop (𝓝 (∫ q, φ q * u q * h q ∂(volume : Measure (Vec3 × ℝ)))) := by
     change Tendsto (fun n => ∫ q, φ q * spaceTimeMollify u (δ n) (hδpos n) q * h q
       ∂(volume : Measure (Vec3 × ℝ))) atTop _
-    exact tendsto_integral_mul_spaceTimeMollify hu hh hφmeas (fun q => hCφ q)
-      hδtendsto hδpos
+    exact tendsto_integral_mul_spaceTimeMollify hu hh hφmeas (fun q => hCφ q) hδtendsto hδpos
   have hrightlim : Tendsto (fun n => -B n - A n) atTop
       (𝓝 (-(∫ q, φ q * g q * g q ∂(volume : Measure (Vec3 × ℝ))) -
         ∫ q, b q * u q * g q ∂(volume : Measure (Vec3 × ℝ)))) :=

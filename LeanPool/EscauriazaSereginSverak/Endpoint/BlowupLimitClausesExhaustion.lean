@@ -150,71 +150,48 @@ private theorem blowupLimitClauses_cutoff_velocity_bound
 fixed bounded past cylinder from a stage-dependent index on, with weak `L²`
 convergence of every negative-time slice on every compact set
 (`prop:blowup-limit`, via `lem:compactness` of the CKN manuscript). -/
-theorem blowupLimitClauses_exhaustion_compactness
-    (f : ℕ → ParabolicPoint → Vec3)
-    (Df : ℕ → ParabolicPoint → Fin 3 → Vec3)
-    (hf : ∀ n, Measurable (f n)) (hDf : ∀ n, Measurable (Df n))
-    (hslice : ∀ C : Set Vec3, IsCompact C → ∃ M : ℝ≥0∞, M < ⊤ ∧ ∀ n t,
-      (∫⁻ x in C, ENNReal.ofReal (vec3EuclideanNorm (f n (x,t))) ^ (2 : ℝ)) ≤ M)
-    (hstage : ∀ m : ℕ, ∃ N : ℕ,
-      (∀ n, N ≤ n → ∀ᵐ t ∂(volume.restrict (Ioo (-((m : ℝ) + 1)) 0)),
-        ∀ i : Fin 3, HasWeakGradientOn (vec3Ball (0 : Vec3) ((m : ℝ) + 1))
-          (fun x => f n (x,t) i) (fun x => Df n (x,t) i)) ∧
-      (∃ G : ℝ≥0∞, G < ⊤ ∧ ∀ n, N ≤ n →
-        (∫⁻ t in Icc (-((m : ℝ) + 1)) 0,
-          ∫⁻ x in vec3Ball (0 : Vec3) ((m : ℝ) + 1),
-            ENNReal.ofReal (spatialGradientSq (f n) (Df n) (x,t))) ≤ G) ∧
-      (∀ C : Set Vec3, IsCompact C → C ⊆ vec3Ball (0 : Vec3) ((m : ℝ) + 1) →
-        ∀ a b : ℝ, Icc a b ⊆ Icc (-((m : ℝ) + 1)) 0 →
-        ∀ w : Vec3 → L2Vec3, ContDiff ℝ (⊤ : ℕ∞) w →
-          HasCompactSupport w → tsupport w ⊆ C →
-        ∃ A B θ : ℝ, 0 ≤ A ∧ 0 ≤ B ∧ 0 < θ ∧
-          ∀ n, N ≤ n → ∀ s t, s ∈ Icc a b → t ∈ Icc a b →
-            |(∫ x : Vec3, ∑ i : Fin 3, f n (x,t) i * w x i) -
-              (∫ x : Vec3, ∑ i : Fin 3, f n (x,s) i * w x i)| ≤
-              A * dist t s + B * (dist t s) ^ θ)) :
+theorem blowupLimitClauses_exhaustion_compactness (f : ℕ → ParabolicPoint → Vec3) (Df : ℕ →
+    ParabolicPoint → Fin 3 → Vec3) (hf : ∀ n, Measurable (f n)) (hDf : ∀ n, Measurable (Df n))
+    (hslice : ∀ C : Set Vec3, IsCompact C → ∃ M : ℝ≥0∞, M < ⊤ ∧ ∀ n t, (∫⁻ x in C, ENNReal.ofReal
+    (vec3EuclideanNorm (f n (x,t))) ^ (2 : ℝ)) ≤ M) (hstage : ∀ m : ℕ, ∃ N : ℕ, (∀ n, N ≤ n → ∀ᵐ t
+    ∂(volume.restrict (Ioo (-((m : ℝ) + 1)) 0)), ∀ i : Fin 3, HasWeakGradientOn (vec3Ball (0 :
+    Vec3) ((m : ℝ) + 1)) (fun x => f n (x,t) i) (fun x => Df n (x,t) i)) ∧ (∃ G : ℝ≥0∞, G < ⊤ ∧ ∀
+    n, N ≤ n → (∫⁻ t in Icc (-((m : ℝ) + 1)) 0, ∫⁻ x in vec3Ball (0 : Vec3) ((m : ℝ) + 1),
+    ENNReal.ofReal (spatialGradientSq (f n) (Df n) (x,t))) ≤ G) ∧ (∀ C : Set Vec3, IsCompact C → C
+    ⊆ vec3Ball (0 : Vec3) ((m : ℝ) + 1) → ∀ a b : ℝ, Icc a b ⊆ Icc (-((m : ℝ) + 1)) 0 → ∀ w : Vec3
+    → L2Vec3, ContDiff ℝ (⊤ : ℕ∞) w → HasCompactSupport w → tsupport w ⊆ C → ∃ A B θ : ℝ, 0 ≤ A ∧
+    0 ≤ B ∧ 0 < θ ∧ ∀ n, N ≤ n → ∀ s t, s ∈ Icc a b → t ∈ Icc a b →
+            |(∫ x : Vec3, ∑ i : Fin 3, f n (x,t) i * w x i) - (∫ x : Vec3, ∑ i : Fin 3, f n (x,s)
+              i * w x i)| ≤ A * dist t s + B * (dist t s) ^ θ)) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧
     ∃ U : ParabolicPoint → Vec3, Measurable U ∧
-    ∃ DU : ParabolicPoint → Fin 3 → Vec3, Measurable DU ∧
-      (∀ t : ℝ, t < 0 → ∀ ψ : Vec3 → Vec3, ContDiff ℝ (⊤ : ℕ∞) ψ →
-        HasCompactSupport ψ →
-        Integrable (fun x => ∑ i : Fin 3, U (x,t) i * ψ x i) ∧
-        Tendsto (fun k => ∫ x : Vec3, ∑ i : Fin 3, f (φ k) (x,t) i * ψ x i)
-          atTop (nhds (∫ x : Vec3, ∑ i : Fin 3, U (x,t) i * ψ x i))) ∧
-      (∀ t : ℝ, t < 0 → ∀ C : Set Vec3, IsCompact C →
-        MemLp (fun x => U (x,t)) 2 (volume.restrict C) ∧
-        ∀ g : Vec3 → Vec3, MemLp g 2 (volume.restrict C) →
-          Tendsto (fun k => ∫ x in C, ∑ i : Fin 3, f (φ k) (x,t) i * g x i)
-            atTop (nhds (∫ x in C, ∑ i : Fin 3, U (x,t) i * g x i))) ∧
-      (∀ Q : Set (Vec3 × ℝ), IsCompact Q → Q ⊆ univ ×ˢ Iio 0 →
-        Tendsto (fun k => eLpNorm (fun z => f (φ k) z - U z) 2
-          (volume.restrict Q)) atTop (nhds 0)) ∧
-      (∀ Q : Set (Vec3 × ℝ), IsCompact Q → Q ⊆ univ ×ˢ Iio 0 →
-        ∀ i j : Fin 3, ∀ w : Vec3 × ℝ → ℝ, MemLp w 2 (volume.restrict Q) →
-        Tendsto (fun k => ∫ z in Q, Df (φ k) z i j * w z) atTop
-          (nhds (∫ z in Q, DU z i j * w z))) ∧
-      (∀ᵐ t ∂(volume.restrict (Iio (0 : ℝ))), ∀ i : Fin 3,
-        HasWeakGradientOn (Set.univ : Set Vec3)
-          (fun x => U (x,t) i) (fun x => DU (x,t) i)) ∧
-      (∀ Q : Set (Vec3 × ℝ), IsCompact Q → Q ⊆ univ ×ˢ Iio 0 →
-        MemLp DU 2 (volume.restrict Q)) := by
+    ∃ DU : ParabolicPoint → Fin 3 → Vec3, Measurable DU ∧ (∀ t : ℝ, t < 0 → ∀ ψ : Vec3 → Vec3,
+      ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ → Integrable (fun x => ∑ i : Fin 3, U (x,t) i *
+      ψ x i) ∧ Tendsto (fun k => ∫ x : Vec3, ∑ i : Fin 3, f (φ k) (x,t) i * ψ x i) atTop (nhds (∫
+      x : Vec3, ∑ i : Fin 3, U (x,t) i * ψ x i))) ∧ (∀ t : ℝ, t < 0 → ∀ C : Set Vec3, IsCompact C
+      → MemLp (fun x => U (x,t)) 2 (volume.restrict C) ∧ ∀ g : Vec3 → Vec3, MemLp g 2
+      (volume.restrict C) → Tendsto (fun k => ∫ x in C, ∑ i : Fin 3, f (φ k) (x,t) i * g x i)
+      atTop (nhds (∫ x in C, ∑ i : Fin 3, U (x,t) i * g x i))) ∧ (∀ Q : Set (Vec3 × ℝ), IsCompact
+      Q → Q ⊆ univ ×ˢ Iio 0 → Tendsto (fun k => eLpNorm (fun z => f (φ k) z - U z) 2
+      (volume.restrict Q)) atTop (nhds 0)) ∧ (∀ Q : Set (Vec3 × ℝ), IsCompact Q → Q ⊆ univ ×ˢ Iio
+      0 → ∀ i j : Fin 3, ∀ w : Vec3 × ℝ → ℝ, MemLp w 2 (volume.restrict Q) → Tendsto (fun k => ∫ z
+      in Q, Df (φ k) z i j * w z) atTop (nhds (∫ z in Q, DU z i j * w z))) ∧ (∀ᵐ t
+      ∂(volume.restrict (Iio (0 : ℝ))), ∀ i : Fin 3, HasWeakGradientOn (Set.univ : Set Vec3) (fun
+      x => U (x,t) i) (fun x => DU (x,t) i)) ∧ (∀ Q : Set (Vec3 × ℝ), IsCompact Q → Q ⊆ univ ×ˢ
+      Iio 0 → MemLp DU 2 (volume.restrict Q)) := by
   classical
   choose N hN using hstage
   set ν := blowupLimitAssemblyIndex N with hνdef
   set w := blowupLimitAssemblyCutoffField f ν with hwdef
   set Dw := blowupLimitAssemblyCutoffGradient f Df ν with hDwdef
-  have hwM : ∀ k, Measurable (w k) :=
-    measurable_blowupLimitAssemblyCutoffField f ν hf
-  have hDwM : ∀ k, Measurable (Dw k) :=
-    measurable_blowupLimitAssemblyCutoffGradient f Df ν hf hDf
+  have hwM : ∀ k, Measurable (w k) := measurable_blowupLimitAssemblyCutoffField f ν hf
+  have hDwM : ∀ k, Measurable (Dw k) := measurable_blowupLimitAssemblyCutoffGradient f Df ν hf hDf
   have hνN : ∀ k, N k ≤ ν k := fun k => le_blowupLimitAssemblyIndex N le_rfl
-  have hsliceBall : ∀ R : ℝ, 0 < R → ∃ M : ℝ≥0∞, M < ⊤ ∧ ∀ n t,
-      (∫⁻ x in closure (vec3Ball (0 : Vec3) R),
-        ENNReal.ofReal (vec3EuclideanNorm (f n (x,t))) ^ (2 : ℝ)) ≤ M :=
-    fun R hR => hslice _ (isCompact_closure_vec3Ball hR)
+  have hsliceBall : ∀ R : ℝ, 0 < R → ∃ M : ℝ≥0∞, M < ⊤ ∧ ∀ n t, (∫⁻ x in closure (vec3Ball (0 :
+    Vec3) R), ENNReal.ofReal (vec3EuclideanNorm (f n (x,t))) ^ (2 : ℝ)) ≤ M := fun R hR => hslice
+    _ (isCompact_closure_vec3Ball hR)
   have hweak : ∀ k, ∀ᵐ t ∂(volume.restrict (Iio (0 : ℝ))), ∀ i : Fin 3,
-      HasWeakGradientOn (Set.univ : Set Vec3)
-        (fun x => w k (x,t) i) (fun x => Dw k (x,t) i) := by
+      HasWeakGradientOn (Set.univ : Set Vec3) (fun x => w k (x,t) i) (fun x => Dw k (x,t) i) := by
     intro k
     obtain ⟨G, hG, hGb⟩ := (hN k).2.1
     obtain ⟨M, hM, hMb⟩ := hsliceBall ((k : ℝ) + 1) (by positivity)
@@ -225,38 +202,27 @@ theorem blowupLimitClauses_exhaustion_compactness
     have hDint := ae_restrict_of_ae_restrict_of_subset Ioo_subset_Icc_self hint.2
     filter_upwards [(hN k).1 (ν k) (hνN k), hDint] with t h1 h2
     exact ⟨h1, fun i => hint.1 t i, h2⟩
-  have hbound : ∀ C : Set Vec3, IsCompact C → C ⊆ univ →
-      ∀ a b : ℝ, Icc a b ⊆ Iio 0 →
+  have hbound : ∀ C : Set Vec3, IsCompact C → C ⊆ univ → ∀ a b : ℝ, Icc a b ⊆ Iio 0 →
       ∃ M : ℝ≥0∞, M < ⊤ ∧ ∀ n t, t ∈ Icc a b →
-        (∫⁻ x in C, ENNReal.ofReal (vec3EuclideanNorm (w n (x,t))) ^
-          (2 : ℝ) ∂volume) ≤ M := by
+        (∫⁻ x in C, ENNReal.ofReal (vec3EuclideanNorm (w n (x,t))) ^ (2 : ℝ) ∂volume) ≤ M := by
     intro C hC _ a b _
     obtain ⟨M, hM, hMb⟩ := blowupLimitClauses_cutoff_velocity_bound f ν hslice C hC
     exact ⟨M, hM, fun n t _ => hMb n t⟩
-  have hgradBound : ∀ C : Set Vec3, IsCompact C → C ⊆ univ →
-      ∀ a b : ℝ, Icc a b ⊆ Iio 0 →
-      ∃ G : ℝ≥0∞, G < ⊤ ∧ ∀ n,
-        (∫⁻ t in Icc a b, ∫⁻ x in C,
+  have hgradBound : ∀ C : Set Vec3, IsCompact C → C ⊆ univ → ∀ a b : ℝ, Icc a b ⊆ Iio 0 →
+      ∃ G : ℝ≥0∞, G < ⊤ ∧ ∀ n, (∫⁻ t in Icc a b, ∫⁻ x in C,
           ENNReal.ofReal (spatialGradientSq (w n) (Dw n) (x,t)) ∂volume) ≤ G := by
     intro C hC _ a b hab
     exact blowupLimitClauses_cutoff_gradient_bound_on_box f Df hf hDf N ν
-      (fun _ _ hjk => le_blowupLimitAssemblyIndex N hjk)
-      hsliceBall (fun m => (hN m).2.1) hC hab
-  have hmod : ∀ C : Set Vec3, IsCompact C → C ⊆ univ →
-      ∀ a b : ℝ, Icc a b ⊆ Iio 0 →
-      ∀ ψ : Vec3 → L2Vec3, ContDiff ℝ (⊤ : ℕ∞) ψ →
-        HasCompactSupport ψ → tsupport ψ ⊆ C →
-      ∃ A B θ : ℝ, 0 ≤ A ∧ 0 ≤ B ∧ 0 < θ ∧
-        ∀ n s t, s ∈ Icc a b → t ∈ Icc a b →
-          |(∫ x : Vec3, ∑ i : Fin 3, w n (x,t) i * ψ x i ∂volume) -
-            (∫ x : Vec3, ∑ i : Fin 3, w n (x,s) i * ψ x i ∂volume)| ≤
-            A * dist t s + B * (dist t s) ^ θ :=
+      (fun _ _ hjk => le_blowupLimitAssemblyIndex N hjk) hsliceBall (fun m => (hN m).2.1) hC hab
+  have hmod : ∀ C : Set Vec3, IsCompact C → C ⊆ univ → ∀ a b : ℝ, Icc a b ⊆ Iio 0 →
+      ∀ ψ : Vec3 → L2Vec3, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ → tsupport ψ ⊆ C →
+      ∃ A B θ : ℝ, 0 ≤ A ∧ 0 ≤ B ∧ 0 < θ ∧ ∀ n s t, s ∈ Icc a b → t ∈ Icc a b →
+          |(∫ x : Vec3, ∑ i : Fin 3, w n (x,t) i * ψ x i ∂volume) - (∫ x : Vec3, ∑ i : Fin 3, w n
+            (x,s) i * ψ x i ∂volume)| ≤ A * dist t s + B * (dist t s) ^ θ :=
     fun C hC _ a b hab ψ hψ hψc hψC =>
-      blowupLimitAssemblyCutoff_modulus f N (fun m => (hN m).2.2) C hC a b hab
-        ψ hψ hψc hψC
-  obtain ⟨σ, hσ, v, hv, g, hg, hC1, hC2, hC3, hC4, _, _, hC7⟩ :=
-    CKN.Leray.lem_compactness isOpen_univ isOpen_Iio ordConnected_Iio w Dw
-      hwM hDwM hweak hbound hgradBound hmod
+      blowupLimitAssemblyCutoff_modulus f N (fun m => (hN m).2.2) C hC a b hab ψ hψ hψc hψC
+  obtain ⟨σ, hσ, v, hv, g, hg, hC1, hC2, hC3, hC4, _, _, hC7⟩ := CKN.Leray.lem_compactness
+    isOpen_univ isOpen_Iio ordConnected_Iio w Dw hwM hDwM hweak hbound hgradBound hmod
   -- eventual agreement on compact sets
   have hev : ∀ Q : Set (Vec3 × ℝ), IsCompact Q → ∃ K : ℕ, ∀ k, K ≤ k →
       ∀ z ∈ Q, w (σ k) z = f (ν (σ k)) z ∧ Dw (σ k) z = Df (ν (σ k)) z := by
@@ -284,8 +250,7 @@ theorem blowupLimitClauses_exhaustion_compactness
       (PiLp.continuous_toLp 2 _).comp hψ.continuous
     have hWsupp : HasCompactSupport (fun x => (WithLp.toLp 2 (ψ x) : L2Vec3)) :=
       hψc.comp_left (by simp)
-    have hW : MemLp (fun x => (WithLp.toLp 2 (ψ x) : L2Vec3)) 2
-        (volume.restrict C) :=
+    have hW : MemLp (fun x => (WithLp.toLp 2 (ψ x) : L2Vec3)) 2 (volume.restrict C) :=
       (hWc.memLp_of_hasCompactSupport hWsupp).restrict C
     refine ⟨blowupLimitAssembly_integrable_pairing (fun x => v (x,t)) ψ hψC hl hW, ?_⟩
     have hlim := hweakC (hW.toLp _)
@@ -302,8 +267,7 @@ theorem blowupLimitClauses_exhaustion_compactness
   · -- every negative-time slice, square-integrable tests on compact sets
     intro t ht C hCc
     obtain ⟨hs, hl, hweakC⟩ := hC1 ⟨t, ht⟩ C hCc (subset_univ _)
-    have hlVec : MemLp (fun x => v (x,t)) 2 (volume.restrict C) :=
-      hl.continuousLinearMap_comp
+    have hlVec : MemLp (fun x => v (x,t)) 2 (volume.restrict C) := hl.continuousLinearMap_comp
         (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 3 => ℝ)).toContinuousLinearMap
     refine ⟨hlVec, fun g hg => ?_⟩
     have hG : MemLp (fun x => (WithLp.toLp 2 (g x) : L2Vec3)) 2 (volume.restrict C) :=
@@ -312,10 +276,9 @@ theorem blowupLimitClauses_exhaustion_compactness
     have hlim := hweakC (hG.toLp _)
     rw [CKN.Leray.inner_toLp_vec3_eq_integral_dot_measure _ _ _ hl hG] at hlim
     obtain ⟨K, hK⟩ := hev (C ×ˢ {t}) (hCc.prod isCompact_singleton)
-    have hlim' : Tendsto (fun k => ∫ x in C, ∑ i : Fin 3,
-        (WithLp.toLp 2 (w (σ k) (x,t)) : L2Vec3) i * (WithLp.toLp 2 (g x) : L2Vec3) i)
-        atTop (nhds (∫ x in C, ∑ i : Fin 3,
-          (WithLp.toLp 2 (v (x,t)) : L2Vec3) i * (WithLp.toLp 2 (g x) : L2Vec3) i)) := by
+    have hlim' : Tendsto (fun k => ∫ x in C, ∑ i : Fin 3, (WithLp.toLp 2 (w (σ k) (x,t)) : L2Vec3)
+        i * (WithLp.toLp 2 (g x) : L2Vec3) i) atTop (nhds (∫ x in C, ∑ i : Fin 3, (WithLp.toLp 2
+        (v (x,t)) : L2Vec3) i * (WithLp.toLp 2 (g x) : L2Vec3) i)) := by
       refine hlim.congr fun k => ?_
       rw [CKN.Leray.inner_toLp_vec3_eq_integral_dot_measure _ _ _ (hs k) hG]
     simp only at hlim'
@@ -335,13 +298,11 @@ theorem blowupLimitClauses_exhaustion_compactness
       have hmeas : AEStronglyMeasurable (fun z : Vec3 × ℝ => f (ν (σ k)) z - v z)
           (volume.restrict Q) := ((hf _).sub hv).aestronglyMeasurable
       calc
-        eLpNorm (fun z : Vec3 × ℝ => f (ν (σ k)) z - v z) 2 (volume.restrict Q) ≤
-            eLpNorm (fun z : Vec3 × ℝ => (WithLp.toLp 2 (f (ν (σ k)) z) : L2Vec3) -
-              WithLp.toLp 2 (v z)) 2 (volume.restrict Q) :=
-          eLpNorm_mono hmeas fun z => blowupLimitAssembly_norm_sub_le _ _
+        eLpNorm (fun z : Vec3 × ℝ => f (ν (σ k)) z - v z) 2 (volume.restrict Q) ≤ eLpNorm (fun z :
+          Vec3 × ℝ => (WithLp.toLp 2 (f (ν (σ k)) z) : L2Vec3) - WithLp.toLp 2 (v z)) 2
+          (volume.restrict Q) := eLpNorm_mono hmeas fun z => blowupLimitAssembly_norm_sub_le _ _
         _ = eLpNorm ((fun z : Vec3 × ℝ => (WithLp.toLp 2 (w (σ k) z) : L2Vec3)) -
-              (fun z : Vec3 × ℝ => (WithLp.toLp 2 (v z) : L2Vec3))) 2
-              (volume.restrict Q) := by
+              (fun z : Vec3 × ℝ => (WithLp.toLp 2 (v z) : L2Vec3))) 2 (volume.restrict Q) := by
           apply eLpNorm_congr_ae
           filter_upwards [ae_restrict_mem hQm] with z hz
           simp only [Pi.sub_apply, (hK k hk z hz).1]
@@ -350,8 +311,7 @@ theorem blowupLimitClauses_exhaustion_compactness
     obtain ⟨hs, hl, hweakQ⟩ := hC3 Q hQ hQI
     have hlim := CKN.Leray.weak_l2_scalar_integral_of_fiber_weak
       (CKN.Leray.gradientCoordinateCLM i j)
-      (fun k z => CKN.Leray.toCompactnessGradientFiber (Dw (σ k) z))
-      (hl.toLp g) hs hweakQ ψ hψ
+      (fun k z => CKN.Leray.toCompactnessGradientFiber (Dw (σ k) z)) (hl.toLp g) hs hweakQ ψ hψ
     simp only [CKN.Leray.gradientCoordinateCLM_toCompactnessGradientFiber] at hlim
     have hlimEq : (∫ z, CKN.Leray.gradientCoordinateCLM i j
         ((hl.toLp g : Lp CKN.Leray.CompactnessGradientFiber 2 (volume.restrict Q)) z) *

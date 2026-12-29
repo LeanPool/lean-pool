@@ -370,58 +370,28 @@ private theorem vorticityTopExtension_patchedDifferentialInequality
 
 
 /-- `lem:vorticity-top-extension`. -/
-theorem vorticityTopExtension : ∀ (T₂ R₂ M E : ℝ), 2 < T₂ →
-      0 < R₂ → 0 ≤ M → 0 ≤ E →
-      ∀ (U : ParabolicPoint → Vec3)
-        (DU : ParabolicPoint → Fin 3 → Vec3)
-        (q : ParabolicPoint → ℝ),
-        IsSuitableWeakSolution Set.univ (Ioo (-4 * T₂) 0) 3 U DU q
-          (0 : ParabolicPoint → Vec3) →
-        (essSup (fun t : ℝ => eLpNorm
-          (fun x : Vec3 => vec3EuclideanNorm (U (x, t)))
-          (3 : ℝ≥0∞) volume)
-          (volume.restrict (Ioo (-4 * T₂) 0)) < ⊤) →
-        HasZeroDistributionalVelocityTrace U →
-        (∀ (x₁ : Vec3) (t₁ : ℝ), R₂ < vec3EuclideanNorm x₁ →
-          t₁ ∈ Ioo (-2 : ℝ) 0 →
-          ∃ (Ω : Set Vec3) (I : Set ℝ), IsOpen Ω ∧ IsOpen I ∧
-            closure (parabolicCylinder x₁ t₁ 1) ⊆ spaceTimeSet Ω I ∧
-            IsSuitableWeakSolution Ω I 3 U DU q
-              (0 : ParabolicPoint → Vec3) ∧
-            (∀ᵐ z ∂(volume.restrict (parabolicCylinder x₁ t₁ 1)),
-              vec3EuclideanNorm (U z) ≤ M) ∧
-            (∫⁻ z in parabolicCylinder x₁ t₁ 1,
-              ‖DU z‖ₑ ^ (2 : ℝ)) ≤ ENNReal.ofReal (E ^ 2)) →
-        ∃ C : ℝ, 0 ≤ C ∧
-        ∃ (ω : ParabolicPoint → Vec3)
-          (Dω : ParabolicPoint → Fin 3 → Vec3)
-          (D2ω : ParabolicPoint → Fin 3 → Fin 3 → Vec3)
-          (Dtω : ParabolicPoint → Vec3),
-          ω =ᵐ[volume.restrict
-            (spaceTimeSet {x : Vec3 | R₂ < vec3EuclideanNorm x}
-              (Ioo (-2 : ℝ) 0))] weakVorticity DU ∧
-          ContinuousOn ω
-            (spaceTimeSet {x : Vec3 | R₂ < vec3EuclideanNorm x}
-              (Ioc (-2 : ℝ) 0)) ∧
-          (∀ x : Vec3, R₂ < vec3EuclideanNorm x → ω (x, 0) = 0) ∧
-          (∀ x : Vec3, R₂ < vec3EuclideanNorm x → ∀ t ∈ Ioc (-2 : ℝ) 0,
-            vec3EuclideanNorm (ω (x, t)) ≤ C) ∧
-          HasSpaceTimeWeakDerivs
-            {x : Vec3 | R₂ < vec3EuclideanNorm x} (Ioo (-2 : ℝ) 0)
-            ω Dω D2ω Dtω ∧
-          (∀ S : Set ParabolicPoint,
-            S ⊆ spaceTimeSet {x : Vec3 | R₂ < vec3EuclideanNorm x}
-              (Ioo (-2 : ℝ) 0) → Bornology.IsBounded S →
-            (∫⁻ z in S,
-              ‖ω z‖ₑ ^ (2 : ℝ) + ‖Dω z‖ₑ ^ (2 : ℝ) +
-                ‖D2ω z‖ₑ ^ (2 : ℝ) + ‖Dtω z‖ₑ ^ (2 : ℝ)) < ⊤) ∧
-          (∀ᵐ z ∂(volume.restrict
-              (spaceTimeSet {x : Vec3 | R₂ < vec3EuclideanNorm x}
-                (Ioo (-2 : ℝ) 0))),
-            vec3EuclideanNorm
-              (fun i => Dtω z i - ∑ j, D2ω z i j j) ≤
-              C * (vec3EuclideanNorm (ω z) +
-                Real.sqrt (spatialGradientSq ω Dω z))) := by
+theorem vorticityTopExtension : ∀ (T₂ R₂ M E : ℝ), 2 < T₂ → 0 < R₂ → 0 ≤ M → 0 ≤ E → ∀ (U :
+    ParabolicPoint → Vec3) (DU : ParabolicPoint → Fin 3 → Vec3) (q : ParabolicPoint → ℝ),
+    IsSuitableWeakSolution Set.univ (Ioo (-4 * T₂) 0) 3 U DU q (0 : ParabolicPoint → Vec3) →
+    (essSup (fun t : ℝ => eLpNorm (fun x : Vec3 => vec3EuclideanNorm (U (x, t))) (3 : ℝ≥0∞)
+    volume) (volume.restrict (Ioo (-4 * T₂) 0)) < ⊤) → HasZeroDistributionalVelocityTrace U → (∀
+    (x₁ : Vec3) (t₁ : ℝ), R₂ < vec3EuclideanNorm x₁ → t₁ ∈ Ioo (-2 : ℝ) 0 → ∃ (Ω : Set Vec3) (I :
+    Set ℝ), IsOpen Ω ∧ IsOpen I ∧ closure (parabolicCylinder x₁ t₁ 1) ⊆ spaceTimeSet Ω I ∧
+    IsSuitableWeakSolution Ω I 3 U DU q (0 : ParabolicPoint → Vec3) ∧ (∀ᵐ z ∂(volume.restrict
+    (parabolicCylinder x₁ t₁ 1)), vec3EuclideanNorm (U z) ≤ M) ∧ (∫⁻ z in parabolicCylinder x₁ t₁
+    1, ‖DU z‖ₑ ^ (2 : ℝ)) ≤ ENNReal.ofReal (E ^ 2)) → ∃ C : ℝ, 0 ≤ C ∧ ∃ (ω : ParabolicPoint →
+    Vec3) (Dω : ParabolicPoint → Fin 3 → Vec3) (D2ω : ParabolicPoint → Fin 3 → Fin 3 → Vec3) (Dtω
+    : ParabolicPoint → Vec3), ω =ᵐ[volume.restrict (spaceTimeSet {x : Vec3 | R₂ <
+    vec3EuclideanNorm x} (Ioo (-2 : ℝ) 0))] weakVorticity DU ∧ ContinuousOn ω (spaceTimeSet {x :
+    Vec3 | R₂ < vec3EuclideanNorm x} (Ioc (-2 : ℝ) 0)) ∧ (∀ x : Vec3, R₂ < vec3EuclideanNorm x → ω
+    (x, 0) = 0) ∧ (∀ x : Vec3, R₂ < vec3EuclideanNorm x → ∀ t ∈ Ioc (-2 : ℝ) 0, vec3EuclideanNorm
+    (ω (x, t)) ≤ C) ∧ HasSpaceTimeWeakDerivs {x : Vec3 | R₂ < vec3EuclideanNorm x} (Ioo (-2 : ℝ)
+    0) ω Dω D2ω Dtω ∧ (∀ S : Set ParabolicPoint, S ⊆ spaceTimeSet {x : Vec3 | R₂ <
+    vec3EuclideanNorm x} (Ioo (-2 : ℝ) 0) → Bornology.IsBounded S → (∫⁻ z in S, ‖ω z‖ₑ ^ (2 : ℝ) +
+    ‖Dω z‖ₑ ^ (2 : ℝ) + ‖D2ω z‖ₑ ^ (2 : ℝ) + ‖Dtω z‖ₑ ^ (2 : ℝ)) < ⊤) ∧ (∀ᵐ z ∂(volume.restrict
+    (spaceTimeSet {x : Vec3 | R₂ < vec3EuclideanNorm x} (Ioo (-2 : ℝ) 0))), vec3EuclideanNorm (fun
+    i => Dtω z i - ∑ j, D2ω z i j j) ≤ C * (vec3EuclideanNorm (ω z) + Real.sqrt (spatialGradientSq
+    ω Dω z))) := by
   intro T₂ R₂ M E _ hR₂ hM _ U DU q _ _ htrace hfam
   obtain ⟨Cb, hCb, hbox⟩ := vorticityRegularity_box M (18 * E ^ 2) hM
   have hloc := fun (c : Vec3 × ℝ) (hc1 : R₂ < vec3EuclideanNorm c.1)
@@ -478,17 +448,12 @@ theorem vorticityTopExtension : ∀ (T₂ R₂ M E : ℝ), 2 < T₂ →
     ⟨S (B z) ∩ D, mem_nhdsWithin.2 ⟨S (B z), hSo _, hBS z hz, fun y hy => hy⟩, hf z hz⟩
   -- the glued weak identities
   have gw : ∀ i j : Fin 3, ∀ ψ : Vec3 × ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ →
-      tsupport ψ ⊆ D →
-      ∫ y in D, ω (A y) i y * spatialPartial ψ j y = -∫ y in D, Ω1 (B y) i j y * ψ y :=
-    fun i j => vorticity_weak_glue_spatial hDo
-      (locI _ fun z hz => (IS (B z) (admB z hz).1 (admB z hz).2).1 i)
-      (locI _ fun z hz => (IS (B z) (admB z hz).1 (admB z hz).2).2.1 i j) j
-      fun z hz => ⟨S (B z), hSo _, hBS z hz,
-        vorticityTop_localIdentity (fun ψ y => spatialPartial ψ j y)
-          (fun ψ y hy => vorticity_spatialPartial_off hy j)
-          (Eω (B z) (admB z hz).1 (admB z hz).2 i)
-          (E2 (B z) (admB z hz).1 (admB z hz).2 i j).1
-          (hdw (B z) (admB z hz).1 (admB z hz).2 i j)⟩
+    tsupport ψ ⊆ D → ∫ y in D, ω (A y) i y * spatialPartial ψ j y = -∫ y in D, Ω1 (B y) i j y * ψ
+    y := fun i j => vorticity_weak_glue_spatial hDo (locI _ fun z hz => (IS (B z) (admB z hz).1
+    (admB z hz).2).1 i) (locI _ fun z hz => (IS (B z) (admB z hz).1 (admB z hz).2).2.1 i j) j fun
+    z hz => ⟨S (B z), hSo _, hBS z hz, vorticityTop_localIdentity (fun ψ y => spatialPartial ψ j
+    y) (fun ψ y hy => vorticity_spatialPartial_off hy j) (Eω (B z) (admB z hz).1 (admB z hz).2 i)
+    (E2 (B z) (admB z hz).1 (admB z hz).2 i j).1 (hdw (B z) (admB z hz).1 (admB z hz).2 i j)⟩
   have gΩ : ∀ i j k : Fin 3, ∀ ψ : Vec3 × ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ →
       tsupport ψ ⊆ D →
       ∫ y in D, Ω1 (B y) i j y * spatialPartial ψ k y = -∫ y in D, Ω2 (B y) i j k y * ψ y :=
@@ -502,15 +467,13 @@ theorem vorticityTopExtension : ∀ (T₂ R₂ M E : ℝ), 2 < T₂ →
           ((E2 (B z) (admB z hz).1 (admB z hz).2 i j).2.1 k)
           (hdΩ (B z) (admB z hz).1 (admB z hz).2 i j k)⟩
   have gt : ∀ i : Fin 3, ∀ ψ : Vec3 × ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ →
-      tsupport ψ ⊆ D →
-      ∫ y in D, ω (A y) i y * timePartial ψ y = -∫ y in D, Dt (B y) i y * ψ y :=
+      tsupport ψ ⊆ D → ∫ y in D, ω (A y) i y * timePartial ψ y = -∫ y in D, Dt (B y) i y * ψ y :=
     fun i => vorticity_weak_glue_time hDo
       (locI _ fun z hz => (IS (B z) (admB z hz).1 (admB z hz).2).1 i)
       (locI _ fun z hz => (IS (B z) (admB z hz).1 (admB z hz).2).2.2.2 i)
       fun z hz => ⟨S (B z), hSo _, hBS z hz,
         vorticityTop_localIdentity (fun ψ y => timePartial ψ y)
-          (fun ψ y hy => vorticity_timePartial_off hy)
-          (Eω (B z) (admB z hz).1 (admB z hz).2 i)
+          (fun ψ y hy => vorticity_timePartial_off hy) (Eω (B z) (admB z hz).1 (admB z hz).2 i)
           (E2 (B z) (admB z hz).1 (admB z hz).2 i 0).2.2
           (hdt (B z) (admB z hz).1 (admB z hz).2 i)⟩
   have hcovD : D ⊆ ⋃ b ∈ A₀, S b := fun z hz => mem_iUnion₂.2 ⟨B z, hBA z hz, hBS z hz⟩
@@ -552,8 +515,7 @@ theorem vorticityTopExtension : ∀ (T₂ R₂ M E : ℝ), 2 < T₂ →
       _ ≤ 27 * Cb := by linarith only [hCb]
   · -- the space-time weak derivatives
     have locV : ∀ {F : Type} [NormedAddCommGroup F] (f : ParabolicPoint → F),
-        (∀ z ∈ D, IntegrableOn (fun y : Vec3 × ℝ => f y) (S (B z) ∩ D)) →
-        LocallyIntegrableOn f
+        (∀ z ∈ D, IntegrableOn (fun y : Vec3 × ℝ => f y) (S (B z) ∩ D)) → LocallyIntegrableOn f
           (spaceTimeSet {x : Vec3 | R₂ < vec3EuclideanNorm x} (Ioo (-2 : ℝ) 0)) :=
       fun {F} _ f hf z hz =>
         ⟨S (B z) ∩ D, mem_nhdsWithin.2 ⟨S (B z), hSoP _, hBS z hz, fun y hy => hy⟩, hf z hz⟩
@@ -590,8 +552,7 @@ theorem vorticityTopExtension : ∀ (T₂ R₂ M E : ℝ), 2 < T₂ →
           (E2 c.1 hc1 hc2 i j).2.1 k,
         ae_all_iff.2 fun i => (E2 c.1 hc1 hc2 i 0).2.2] with z h1 h2 h3 h4
       exact ⟨funext h1, funext fun i => funext (h2 i),
-        funext fun i => funext fun j => funext (h3 i j),
-        funext h4⟩
+        funext fun i => funext fun j => funext (h3 i j), funext h4⟩
     have hfin := vorticity_lintegral_four_lt_top
       (μ := (volume : Measure (Vec3 × ℝ)).restrict (S c.1))
       (MemLp.of_eval (hωL c.1 hc1 hc2)) (MemLp.of_eval fun i => MemLp.of_eval (hΩ1L c.1 hc1 hc2 i))

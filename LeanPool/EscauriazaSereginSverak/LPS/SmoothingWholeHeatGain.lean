@@ -249,29 +249,21 @@ private lemma lps_sobolev_normsq_congr
 /-- `lem:local-heat-gain` on the whole space and for every order `m ≥ 1`
 (`prop:lps-smoothing`). The family `Dz'` of the gained regularity agrees with
 the given family `Dz` through order `m`. -/
-theorem lps_wholeHeatGain (m : ℕ) (hm : 1 ≤ m) {σ β : ℝ} (hσ : 0 < σ) (hσβ : σ < β) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (a : ℝ) (z G : Vec3 × ℝ → ℝ) (Dz DG : List (Fin 3) → Vec3 × ℝ → ℝ),
-      IsL2SobolevFamilyOn m (Set.univ : Set Vec3) (Ioo a (a + β)) z Dz →
-      IsL2SobolevFamilyOn (m - 1) (Set.univ : Set Vec3) (Ioo a (a + β)) G DG →
-      IsHeatSolutionOn (Set.univ : Set Vec3) (Ioo a (a + β)) z G →
-      ∃ (Z : ℝ → List (Fin 3) → Vec3 → ℝ) (Dz' : List (Fin 3) → Vec3 × ℝ → ℝ),
-        (∀ t ∈ Icc (a + σ) (a + β),
-          IsSobolevFamilyOn m (Set.univ : Set Vec3) (Z t []) (Z t)) ∧
-        (∀ α : List (Fin 3), α.length ≤ m → ∀ t ∈ Icc (a + σ) (a + β),
-          Tendsto (fun t' => eLpNorm (Z t' α - Z t α) 2 volume)
-            (nhdsWithin t (Icc (a + σ) (a + β))) (nhds 0)) ∧
-        (∀ᵐ t ∂(volume.restrict (Ioo (a + σ) (a + β))),
-          Z t [] =ᵐ[volume] fun x => z (x, t)) ∧
-        IsL2SobolevFamilyOn (m + 1) (Set.univ : Set Vec3) (Ioo (a + σ) (a + β)) z Dz' ∧
-        (∀ α : List (Fin 3), α.length ≤ m → ∀ᵐ p ∂(volume.restrict
-          ((Set.univ : Set Vec3) ×ˢ Ioo (a + σ) (a + β))), Dz' α p = Dz α p) ∧
-        ∀ t ∈ Icc (a + σ) (a + β),
-          Real.sqrt (sobolevNormSqOn m (Set.univ : Set Vec3) (Z t)) +
-              Real.sqrt (l2SobolevNormSqOn (m + 1) (Set.univ : Set Vec3)
-                (Ioo (a + σ) (a + β)) Dz') ≤
-            C * (Real.sqrt (l2SobolevNormSqOn m (Set.univ : Set Vec3) (Ioo a (a + β)) Dz) +
-              Real.sqrt (l2SobolevNormSqOn (m - 1) (Set.univ : Set Vec3)
-                (Ioo a (a + β)) DG)) := by
+theorem lps_wholeHeatGain (m : ℕ) (hm : 1 ≤ m) {σ β : ℝ} (hσ : 0 < σ) (hσβ : σ < β) : ∃ C : ℝ, 0 ≤
+    C ∧ ∀ (a : ℝ) (z G : Vec3 × ℝ → ℝ) (Dz DG : List (Fin 3) → Vec3 × ℝ → ℝ), IsL2SobolevFamilyOn
+    m (Set.univ : Set Vec3) (Ioo a (a + β)) z Dz → IsL2SobolevFamilyOn (m - 1) (Set.univ : Set
+    Vec3) (Ioo a (a + β)) G DG → IsHeatSolutionOn (Set.univ : Set Vec3) (Ioo a (a + β)) z G → ∃ (Z
+    : ℝ → List (Fin 3) → Vec3 → ℝ) (Dz' : List (Fin 3) → Vec3 × ℝ → ℝ), (∀ t ∈ Icc (a + σ) (a +
+    β), IsSobolevFamilyOn m (Set.univ : Set Vec3) (Z t []) (Z t)) ∧ (∀ α : List (Fin 3), α.length
+    ≤ m → ∀ t ∈ Icc (a + σ) (a + β), Tendsto (fun t' => eLpNorm (Z t' α - Z t α) 2 volume)
+    (nhdsWithin t (Icc (a + σ) (a + β))) (nhds 0)) ∧ (∀ᵐ t ∂(volume.restrict (Ioo (a + σ) (a +
+    β))), Z t [] =ᵐ[volume] fun x => z (x, t)) ∧ IsL2SobolevFamilyOn (m + 1) (Set.univ : Set Vec3)
+    (Ioo (a + σ) (a + β)) z Dz' ∧ (∀ α : List (Fin 3), α.length ≤ m → ∀ᵐ p ∂(volume.restrict
+    ((Set.univ : Set Vec3) ×ˢ Ioo (a + σ) (a + β))), Dz' α p = Dz α p) ∧ ∀ t ∈ Icc (a + σ) (a +
+    β), Real.sqrt (sobolevNormSqOn m (Set.univ : Set Vec3) (Z t)) + Real.sqrt (l2SobolevNormSqOn
+    (m + 1) (Set.univ : Set Vec3) (Ioo (a + σ) (a + β)) Dz') ≤ C * (Real.sqrt (l2SobolevNormSqOn m
+    (Set.univ : Set Vec3) (Ioo a (a + β)) Dz) + Real.sqrt (l2SobolevNormSqOn (m - 1) (Set.univ :
+    Set Vec3) (Ioo a (a + β)) DG)) := by
   obtain ⟨θ₀, hθ₀, hθ₀0, hθ₀1, hθ₀nn, hθ₀le, Lθ, hLθ0, hLθ⟩ := vorticityTimeCutoff_exists hσ
   set N₁ : ℝ := ((sobolevWords m).card : ℝ) with hN₁
   set N₂ : ℝ := ((sobolevWords (m + 1)).card : ℝ) with hN₂
@@ -326,16 +318,12 @@ theorem lps_wholeHeatGain (m : ℕ) (hm : 1 ≤ m) {σ β : ℝ} (hσ : 0 < σ) 
   have hone (α : List (Fin 3)) (p : Vec3 × ℝ) (hp : s ≤ p.2) : Dw α p = Dzm α p := by
     simp only [Dw, hc1 p.2 hp, one_mul]
   -- the energy estimates for each word
-  have hall : ∀ β' : List (Fin 3), ∃ (Zc : Icc a b → Lp ℝ 2 (volume : Measure Vec3))
-      (Dg : Fin 3 → Vec3 × ℝ → ℝ), β' ∈ sobolevWords m →
-      Continuous Zc ∧
-      (∀ᵐ t ∂(volume.restrict (Ioo a b)), ∀ ht : t ∈ Icc a b,
-        (Zc ⟨t, ht⟩ : Vec3 → ℝ) =ᵐ[volume] fun x => Dw β' (x, t)) ∧
-      (∀ j, MemLp (Dg j) 2 (volume.restrict (vlSlab a b))) ∧
-      (∀ j, IsSpaceTimeWeakPartial (vlSlab a b) j (Dw β') (Dg j)) ∧
-      ∀ t, ‖Zc t‖ ^ 2 + ∑ j : Fin 3, ∫ p in vlSlab a b, Dg j p ^ 2 ≤
-        2 * ((∑ α ∈ sobolevWords (m - 1), ∫ p in vlSlab a b, DH α p ^ 2) +
-          ∫ p in vlSlab a b, Dw β' p ^ 2) := by
+  have hall : ∀ β' : List (Fin 3), ∃ (Zc : Icc a b → Lp ℝ 2 (volume : Measure Vec3)) (Dg : Fin 3 →
+      Vec3 × ℝ → ℝ), β' ∈ sobolevWords m → Continuous Zc ∧ (∀ᵐ t ∂(volume.restrict (Ioo a b)), ∀
+      ht : t ∈ Icc a b, (Zc ⟨t, ht⟩ : Vec3 → ℝ) =ᵐ[volume] fun x => Dw β' (x, t)) ∧ (∀ j, MemLp
+      (Dg j) 2 (volume.restrict (vlSlab a b))) ∧ (∀ j, IsSpaceTimeWeakPartial (vlSlab a b) j (Dw
+      β') (Dg j)) ∧ ∀ t, ‖Zc t‖ ^ 2 + ∑ j : Fin 3, ∫ p in vlSlab a b, Dg j p ^ 2 ≤ 2 * ((∑ α ∈
+      sobolevWords (m - 1), ∫ p in vlSlab a b, DH α p ^ 2) + ∫ p in vlSlab a b, Dw β' p ^ 2) := by
     intro β'
     by_cases hβ' : β' ∈ sobolevWords m
     · obtain ⟨Zc, Dg, h⟩ := localHeatGain_wordEnergy hm hab (half_pos hσ) hDwU hDHU hheatU
@@ -363,11 +351,10 @@ theorem lps_wholeHeatGain (m : ℕ) (hm : 1 ≤ m) {σ β : ℝ} (hσ : 0 < σ) 
     exact Finset.sum_le_sum_of_subset_of_nonneg (sobolevWords_mono (Nat.sub_le m 1))
       fun _ _ _ => integral_nonneg fun _ => sq_nonneg _
   have hNH' : NDH ≤ 2 * NDG + 2 * Lθ ^ 2 * NDz := by
-    have h1 : NDH ≤ ∑ α ∈ sobolevWords (m - 1), (2 * (∫ p in vlSlab a b, DGm α p ^ 2) +
-        2 * Lθ ^ 2 * ∫ p in vlSlab a b, Dzm α p ^ 2) :=
-      Finset.sum_le_sum fun α hα => integral_sq_time_mul_add_le
-        (hDzmF.memL2 α ((mem_sobolevWords.1 hα).trans (Nat.sub_le m 1)))
-        (hDGmF.memL2 α (mem_sobolevWords.1 hα)) hc.continuous hc'.continuous hcb hdcb
+    have h1 : NDH ≤ ∑ α ∈ sobolevWords (m - 1), (2 * (∫ p in vlSlab a b, DGm α p ^ 2) + 2 * Lθ ^ 2
+      * ∫ p in vlSlab a b, Dzm α p ^ 2) := Finset.sum_le_sum fun α hα =>
+      integral_sq_time_mul_add_le (hDzmF.memL2 α ((mem_sobolevWords.1 hα).trans (Nat.sub_le m 1)))
+      (hDGmF.memL2 α (mem_sobolevWords.1 hα)) hc.continuous hc'.continuous hcb hdcb
     rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, hNDGm] at h1
     have h2 : 0 ≤ 2 * Lθ ^ 2 := by positivity
     have h3 := mul_le_mul_of_nonneg_left hNzm1 h2
@@ -377,10 +364,9 @@ theorem lps_wholeHeatGain (m : ℕ) (hm : 1 ≤ m) {σ β : ℝ} (hσ : 0 < σ) 
   have hQ : 2 * (NDH + NDw) ≤ Q₀ * S := by
     rw [hQ₀, hS]
     nlinarith only [hNw', hNH', hNDz0, hNDG0, mul_nonneg (sq_nonneg Lθ) hNDG0]
-  have hNDw_ge (β' : List (Fin 3)) (hβ' : β' ∈ sobolevWords m) :
-      ∫ p in vlSlab a b, Dw β' p ^ 2 ≤ NDw :=
-    Finset.single_le_sum (f := fun α => ∫ p in vlSlab a b, Dw α p ^ 2)
-      (fun _ _ => integral_nonneg fun _ => sq_nonneg _) hβ'
+  have hNDw_ge (β' : List (Fin 3)) (hβ' : β' ∈ sobolevWords m) : ∫ p in vlSlab a b, Dw β' p ^ 2 ≤
+    NDw := Finset.single_le_sum (f := fun α => ∫ p in vlSlab a b, Dw α p ^ 2) (fun _ _ =>
+    integral_nonneg fun _ => sq_nonneg _) hβ'
   have hword (β' : List (Fin 3)) (hβ' : β' ∈ sobolevWords m) (t : Icc a b) :
       ‖Zc β' t‖ ^ 2 + ∑ j : Fin 3, ∫ p in vlSlab a b, Dg β' j p ^ 2 ≤ Q₀ * S := by
     have h := (hZD β' hβ').2.2.2.2 t
@@ -403,8 +389,7 @@ theorem lps_wholeHeatGain (m : ℕ) (hm : 1 ≤ m) {σ β : ℝ} (hσ : 0 < σ) 
   have hWS : W ⊆ vlSlab a b := hWV
   have hSm : MeasurableSet (vlSlab a b) := hVm
   -- on `W` the cutoff solution is `Dz`
-  have hDwW (α : List (Fin 3)) (hα : α.length ≤ m) :
-      Dw α =ᵐ[volume.restrict W] Dz α := by
+  have hDwW (α : List (Fin 3)) (hα : α.length ≤ m) : Dw α =ᵐ[volume.restrict W] Dz α := by
     have h1 : Dzm α =ᵐ[volume.restrict W] Dz α :=
       ae_restrict_of_ae_restrict_of_subset hWV (hDzm_eq α hα).symm
     filter_upwards [h1, ae_restrict_mem hWm] with p hp hpW
@@ -421,24 +406,21 @@ theorem lps_wholeHeatGain (m : ℕ) (hm : 1 ≤ m) {σ β : ℝ} (hσ : 0 < σ) 
         simp only [List.length_append, List.length_singleton]; omega)
       rw [hZt t htab α hαm, hZt t htab _ hαj]
       intro ψ hψ hψc _
-      have hcw := curve_weakPartial_of_slab hab
-        (hDwU.memL2 α hα.le) (hDwU.memL2 (α ++ [j]) (mem_sobolevWords.1 hαj))
-        (hDwU.weak α j hα) (hZD α hαm).1 (hZD _ hαj).1 (hZD α hαm).2.1 (hZD _ hαj).2.1
-        ψ hψ hψc ⟨t, htab⟩
+      have hcw := curve_weakPartial_of_slab hab (hDwU.memL2 α hα.le) (hDwU.memL2 (α ++ [j])
+        (mem_sobolevWords.1 hαj)) (hDwU.weak α j hα) (hZD α hαm).1 (hZD _ hαj).1 (hZD α hαm).2.1
+        (hZD _ hαj).2.1 ψ hψ hψc ⟨t, htab⟩
       rw [Measure.restrict_univ]
       exact hcw
   · -- continuity in `L²(ℝ³)`
     intro α hα t ht
-    exact lps_l2_curve_representative_continuity has (Zc α)
-      (hZD α (mem_sobolevWords.2 hα)).1 (fun t' => Z t' α)
-      (fun t' ht' => hZt t' ht' α (mem_sobolevWords.2 hα)) t ht
+    exact lps_l2_curve_representative_continuity has (Zc α) (hZD α (mem_sobolevWords.2 hα)).1 (fun
+      t' => Z t' α) (fun t' ht' => hZt t' ht' α (mem_sobolevWords.2 hα)) t ht
   · -- the time slices
     have hsub : Ioo s b ⊆ Ioo a b := Ioo_subset_Ioo_left has.le
     have h1 := ae_restrict_of_ae_restrict_of_subset hsub
       (hZD [] (mem_sobolevWords.2 (Nat.zero_le _))).2.1
-    have h2 := ae_restrict_of_ae_restrict_of_subset hsub
-      (ae_slices_of_ae_prod (B := univ) (I := Ioo a b) (hz.zero.symm.trans
-        (hDzm_eq [] (Nat.zero_le _))))
+    have h2 := ae_restrict_of_ae_restrict_of_subset hsub (ae_slices_of_ae_prod (B := univ) (I :=
+      Ioo a b) (hz.zero.symm.trans (hDzm_eq [] (Nat.zero_le _))))
     filter_upwards [h1, h2, ae_restrict_mem measurableSet_Ioo] with t ht1 ht2 htmem
     have htab : t ∈ Icc a b := Ioo_subset_Icc_self (hsub htmem)
     rw [hZt t htab [] (mem_sobolevWords.2 (Nat.zero_le _))]
@@ -447,10 +429,8 @@ theorem lps_wholeHeatGain (m : ℕ) (hm : 1 ≤ m) {σ β : ℝ} (hσ : 0 < σ) 
     rw [hx3, hx4]
     exact hone [] (x, t) htmem.1.le
   · -- the `L²_t H^{m+1}_x` family
-    exact lps_extended_family_sobolev hz hVm hWV
-      (fun α hα => by simp only [Dz', hα, ite_true])
-      (fun α hα => by simp only [Dz', hα, ite_false])
-      (fun α hα => (hZD α hα).2.2.1)
+    exact lps_extended_family_sobolev hz hVm hWV (fun α hα => by simp only [Dz', hα, ite_true])
+      (fun α hα => by simp only [Dz', hα, ite_false]) (fun α hα => (hZD α hα).2.2.1)
       (fun α hα => (hZD α hα).2.2.2.1) hDwW
   · -- agreement with the given family through order `m`
     intro α hα
@@ -463,14 +443,11 @@ theorem lps_wholeHeatGain (m : ℕ) (hm : 1 ≤ m) {σ β : ℝ} (hσ : 0 < σ) 
       lps_curve_family_energy_bound (fun α hα => hZt t htab α hα)
         (fun α hα => hword α hα ⟨t, htab⟩)
     -- the gradient part
-    have hB : l2SobolevNormSqOn (m + 1) (Set.univ : Set Vec3) (Ioo s b) Dz' ≤
-        N₂ * (Q₀ * S) :=
-      lps_extended_family_energy_bound
-        (Finset.sum_nonneg fun _ _ => integral_nonneg fun _ => sq_nonneg _)
-        (mul_nonneg hQ₀0 hS0) hQ
-        (fun γ hγ => by simp only [Dz', hγ, ite_true])
-        (fun γ hγ => by simp only [Dz', hγ, ite_false]) hWS hDwU.memL2
-        (fun α hα => (hZD α hα).2.2.1) hDwW hNDw_ge (by
+    have hB : l2SobolevNormSqOn (m + 1) (Set.univ : Set Vec3) (Ioo s b) Dz' ≤ N₂ * (Q₀ * S) :=
+      lps_extended_family_energy_bound (Finset.sum_nonneg fun _ _ => integral_nonneg fun _ =>
+      sq_nonneg _) (mul_nonneg hQ₀0 hS0) hQ (fun γ hγ => by simp only [Dz', hγ, ite_true]) (fun γ
+      hγ => by simp only [Dz', hγ, ite_false]) hWS hDwU.memL2 (fun α hα => (hZD α hα).2.2.1) hDwW
+      hNDw_ge (by
           intro α hα
           have h := hword α hα ⟨b, right_mem_Icc.2 hab.le⟩
           have hnonneg := sq_nonneg ‖Zc α ⟨b, right_mem_Icc.2 hab.le⟩‖

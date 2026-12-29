@@ -1033,35 +1033,28 @@ theorem localEnergy_mollifiedBase_integral_limit_zero
       ENNReal.ofReal (vec3EuclideanNorm (u (x, t))) ^ (3 : ℝ))
       (volume.restrict (Ioo (-1) 0)) < ⊤)
     (hgrad : ∀ᵐ t ∂(volume.restrict (Ioo (-1) 0)), ∀ i : Fin 3,
-      HasWeakGradientOn (vec3Ball (0 : Vec3) 1)
-        (fun x => u (x, t) i) (fun x => Du (x, t) i))
-    (hS2 : ∀ ψ : ParabolicPoint → ℝ,
-      ψ ∈ spaceTimeTestFunction (V := ℝ)
+      HasWeakGradientOn (vec3Ball (0 : Vec3) 1) (fun x => u (x, t) i) (fun x => Du (x, t) i))
+    (hS2 : ∀ ψ : ParabolicPoint → ℝ, ψ ∈ spaceTimeTestFunction (V := ℝ)
         (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0) →
       ∫ z in spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0),
         ∑ i : Fin 3, u z i * spatialPartial ψ i z = 0)
-    (hS3 : ∀ φ : ParabolicPoint → Vec3,
-      φ ∈ spaceTimeTestFunction (V := Vec3)
+    (hS3 : ∀ φ : ParabolicPoint → Vec3, φ ∈ spaceTimeTestFunction (V := Vec3)
         (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0) →
       ∫ z in spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0),
-        (-(∑ i : Fin 3, u z i * timePartial (fun y => φ y i) z)
-          - ∑ i : Fin 3, ∑ j : Fin 3,
+        (-(∑ i : Fin 3, u z i * timePartial (fun y => φ y i) z) - ∑ i : Fin 3, ∑ j : Fin 3,
               u z i * u z j * spatialPartial (fun y => φ y i) j z
-          + ∑ i : Fin 3, ∑ j : Fin 3,
-              Du z i j * spatialPartial (fun y => φ y i) j z
+          + ∑ i : Fin 3, ∑ j : Fin 3, Du z i j * spatialPartial (fun y => φ y i) j z
           - p z * ∑ i : Fin 3, spatialPartial (fun y => φ y i) i z) = 0)
     {ψ : Vec3 × ℝ → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
     (hψc : HasCompactSupport ψ)
     (hψU : tsupport ψ ⊆ localEnergyUnitProductCylinder) :
-    ∫ z, localEnergyLimitExpandedBaseIntegrand
-      (fun z i => localEnergyVelocityZeroExtension u i z)
+    ∫ z, localEnergyLimitExpandedBaseIntegrand (fun z i => localEnergyVelocityZeroExtension u i z)
       (fun _ => 0)
       (fun z i j => localEnergyGradientZeroExtension Du i j z)
       (localEnergyPressureZeroExtension p) (show ParabolicPoint → ℝ from ψ) z
       ∂(volume : Measure (Vec3 × ℝ)) = 0 := by
   let u0 : Vec3 × ℝ → Vec3 := fun z i => localEnergyVelocityZeroExtension u i z
-  let g0 : Vec3 × ℝ → Fin 3 → Fin 3 → ℝ :=
-    fun z i j => localEnergyGradientZeroExtension Du i j z
+  let g0 : Vec3 × ℝ → Fin 3 → Fin 3 → ℝ := fun z i j => localEnergyGradientZeroExtension Du i j z
   let p0 : Vec3 × ℝ → ℝ := localEnergyPressureZeroExtension p
   let ψP : ParabolicPoint → ℝ := show ParabolicPoint → ℝ from ψ
   let a : Vec3 × ℝ → ℝ := fun z =>
@@ -1072,10 +1065,8 @@ theorem localEnergy_mollifiedBase_integral_limit_zero
   have hCoeff := localEnergy_testCoefficients hψ hψc
   have hScales := localEnergy_exists_scales_for_test hψc hψU
   obtain ⟨_, _, δ, hδ, hδpos, hcover⟩ := hScales
-  have hProducts := localEnergy_mollifiedProducts_tendsto hu hDu henergy hpLp hL3 hgrad
-    hδ hδpos
-  have hProductLimits : LocalEnergyMollifiedProductLimits
-      (volume : Measure (Vec3 × ℝ))
+  have hProducts := localEnergy_mollifiedProducts_tendsto hu hDu henergy hpLp hL3 hgrad hδ hδpos
+  have hProductLimits : LocalEnergyMollifiedProductLimits (volume : Measure (Vec3 × ℝ))
       (fun n i z => localEnergyMollifiedVelocity u (δ n) (hδpos n) z i)
       (fun i z => u0 z i)
       (fun n z => localEnergyMollifiedPressure p (δ n) (hδpos n) z) p0
@@ -1102,8 +1093,7 @@ theorem localEnergy_mollifiedBase_integral_limit_zero
   have hb12 (i : Fin 3) : MemLp (b i) 12 (volume : Measure (Vec3 × ℝ)) := by
     simpa [b] using hCoeff.2.2.1 i
   have hψInf : MemLp ψ ⊤ (volume : Measure (Vec3 × ℝ)) := hCoeff.2.2.2
-  have hFieldFacts := localEnergy_mollifiedFieldFacts
-    hu hDu henergy hpLp hL3 hgrad hδ hδpos
+  have hFieldFacts := localEnergy_mollifiedFieldFacts hu hDu henergy hpLp hL3 hgrad hδ hδpos
   have huN := hFieldFacts.1
   have hGN := hFieldFacts.2.2.1
   have hpN := hFieldFacts.2.2.2.1

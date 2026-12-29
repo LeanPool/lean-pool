@@ -192,38 +192,21 @@ private theorem isOpen_subtype_union_inter
   rw [hset]
   exact isOpen_subtype_union_preimage U hU
 
-private theorem goodPoint_compact_representative
-    {ε₀ γ₀ C₄ : ℝ} (hγ₀ : 0 < γ₀) (hC₄ : 0 ≤ C₄)
-    (hTop : ∀ (x₀ : Vec3) (t₀ ρ r : ℝ)
-      (u : ParabolicPoint → Vec3) (Du : ParabolicPoint → Fin 3 → Vec3)
-      (p : ParabolicPoint → ℝ),
-      0 < r → r < ρ →
-      IsSuitableWeakSolution (vec3Ball x₀ ρ) (Ioo (t₀ - ρ ^ 2) t₀) 3
-        u Du p (fun _ => 0) →
-      ENNReal.ofReal (r⁻¹ ^ 2) * goodPointEnergy u p x₀ t₀ r <
-        ENNReal.ofReal (ε₀ / 8) →
-      ∃ w : ParabolicPoint → Vec3,
-        w =ᵐ[volume.restrict (goodPointPastCylinder x₀ t₀ (r / 2))] u ∧
-        (∀ z ∈ closure (goodPointPastCylinder x₀ t₀ (r / 2)),
-          vec3EuclideanNorm (w z) ≤ 2 * C₄ * r⁻¹) ∧
-        (∀ z ∈ closure (goodPointPastCylinder x₀ t₀ (r / 2)),
-          ∀ z' ∈ closure (goodPointPastCylinder x₀ t₀ (r / 2)),
-            vec3EuclideanNorm (w z - w z') ≤
-              4 * C₄ * r⁻¹ * (8 * r⁻¹) ^ γ₀ * parabolicDist z z' ^ γ₀))
-    {u : ParabolicPoint → Vec3} {Du : ParabolicPoint → Fin 3 → Vec3}
-    {p : ParabolicPoint → ℝ}
-    (hSuitable : IsSuitableWeakSolution (vec3Ball 0 1) (Ioo (-1) 0) 3
-      u Du p (fun _ => 0))
-    {K : Set ParabolicPoint} (hK : IsCompact K)
-    (hKregion : K ⊆ {z : ParabolicPoint |
-      vec3EuclideanNorm (z.1 - 0) ≤ 1 / 2 ∧
-        z.2 ∈ Icc (-(1 / 4 : ℝ)) 0})
-    (hKgood : ∀ z ∈ K, IsGoodPoint ε₀ u p z) :
-    ∃ N : Set ParabolicPoint, ∃ w : ParabolicPoint → Vec3,
-      K ⊆ N ∧ N ⊆ goodPointClosedTopDomain ∧
-      IsOpen {z : {q : ParabolicPoint // q ∈ goodPointClosedTopDomain} |
-        z.1 ∈ N} ∧
-      w =ᵐ[volume.restrict (N ∩ goodPointDomain)] u ∧
+private theorem goodPoint_compact_representative {ε₀ γ₀ C₄ : ℝ} (hγ₀ : 0 < γ₀) (hC₄ : 0 ≤ C₄)
+    (hTop : ∀ (x₀ : Vec3) (t₀ ρ r : ℝ) (u : ParabolicPoint → Vec3) (Du : ParabolicPoint → Fin 3 →
+    Vec3) (p : ParabolicPoint → ℝ), 0 < r → r < ρ → IsSuitableWeakSolution (vec3Ball x₀ ρ) (Ioo
+    (t₀ - ρ ^ 2) t₀) 3 u Du p (fun _ => 0) → ENNReal.ofReal (r⁻¹ ^ 2) * goodPointEnergy u p x₀ t₀
+    r < ENNReal.ofReal (ε₀ / 8) → ∃ w : ParabolicPoint → Vec3, w =ᵐ[volume.restrict
+    (goodPointPastCylinder x₀ t₀ (r / 2))] u ∧ (∀ z ∈ closure (goodPointPastCylinder x₀ t₀ (r /
+    2)), vec3EuclideanNorm (w z) ≤ 2 * C₄ * r⁻¹) ∧ (∀ z ∈ closure (goodPointPastCylinder x₀ t₀ (r
+    / 2)), ∀ z' ∈ closure (goodPointPastCylinder x₀ t₀ (r / 2)), vec3EuclideanNorm (w z - w z') ≤
+    4 * C₄ * r⁻¹ * (8 * r⁻¹) ^ γ₀ * parabolicDist z z' ^ γ₀)) {u : ParabolicPoint → Vec3} {Du :
+    ParabolicPoint → Fin 3 → Vec3} {p : ParabolicPoint → ℝ} (hSuitable : IsSuitableWeakSolution
+    (vec3Ball 0 1) (Ioo (-1) 0) 3 u Du p (fun _ => 0)) {K : Set ParabolicPoint} (hK : IsCompact K)
+    (hKregion : K ⊆ {z : ParabolicPoint | vec3EuclideanNorm (z.1 - 0) ≤ 1 / 2 ∧ z.2 ∈ Icc (-(1 / 4
+    : ℝ)) 0}) (hKgood : ∀ z ∈ K, IsGoodPoint ε₀ u p z) : ∃ N : Set ParabolicPoint, ∃ w :
+    ParabolicPoint → Vec3, K ⊆ N ∧ N ⊆ goodPointClosedTopDomain ∧ IsOpen {z : {q : ParabolicPoint
+    // q ∈ goodPointClosedTopDomain} | z.1 ∈ N} ∧ w =ᵐ[volume.restrict (N ∩ goodPointDomain)] u ∧
       ParabolicHolderVecOn K w γ₀ := by
   classical
   have hKdomain := goodPoint_inner_region_subset_closedTop hKregion
@@ -248,20 +231,15 @@ private theorem goodPoint_compact_representative
       rw [hdomain]
     · exact CKN.Core.Endgame.holder_on_of_norm hHolder
   let patchIndex : Type := {z : ParabolicPoint // z ∈ K}
-  choose δ Cpatch w hδpos hCpatch hwae hHolderPast hHolderTop using
-    fun z : patchIndex =>
-      goodPoint_local_holder_patch hC₄ hTop hSuitable
-        (hKdomain z.2) (hKgood z.1 z.2)
+  choose δ Cpatch w hδpos hCpatch hwae hHolderPast hHolderTop using fun z : patchIndex =>
+      goodPoint_local_holder_patch hC₄ hTop hSuitable (hKdomain z.2) (hKgood z.1 z.2)
   have hcover : K ⊆ ⋃ z : patchIndex, Metric.ball z.1 (δ z / 2) := by
     intro z hz
-    exact mem_iUnion.mpr ⟨⟨z, hz⟩,
-      Metric.mem_ball_self
+    exact mem_iUnion.mpr ⟨⟨z, hz⟩, Metric.mem_ball_self
         (div_pos (hδpos ⟨z, hz⟩) (by norm_num : (0 : ℝ) < 2))⟩
-  obtain ⟨t, ht⟩ := hK.elim_finite_subcover
-    (fun z : patchIndex => Metric.ball z.1 (δ z / 2))
+  obtain ⟨t, ht⟩ := hK.elim_finite_subcover (fun z : patchIndex => Metric.ball z.1 (δ z / 2))
     (fun _ => Metric.isOpen_ball) hcover
-  have hcoverIndices := goodPoint_finite_cover_indices t
-    (fun z => Metric.ball z.1 (δ z / 2)) ht
+  have hcoverIndices := goodPoint_finite_cover_indices t (fun z => Metric.ball z.1 (δ z / 2)) ht
   have hhalfcover := hcoverIndices.1
   have hKne : K.Nonempty := Set.nonempty_iff_ne_empty.mpr hKempty
   have htn : t.Nonempty := hcoverIndices.2 hKne
@@ -283,11 +261,9 @@ private theorem goodPoint_compact_representative
   have hKsubN : K ⊆ N := by
     intro x hx
     obtain ⟨i, hxi⟩ := hhalfcover x hx
-    exact mem_iUnion.mpr ⟨i,
-      ⟨Metric.ball_subset_ball (by linarith only [hδpos i.1]) hxi,
+    exact mem_iUnion.mpr ⟨i, ⟨Metric.ball_subset_ball (by linarith only [hδpos i.1]) hxi,
         hKdomain hx⟩⟩
-  have hNopen : IsOpen {z : {q : ParabolicPoint //
-      q ∈ goodPointClosedTopDomain} | z.1 ∈ N} := by
+  have hNopen : IsOpen {z : {q : ParabolicPoint // q ∈ goodPointClosedTopDomain} | z.1 ∈ N} := by
     exact isOpen_subtype_union_inter (fun i : t => Metric.ball i.1.1 (δ i.1))
       (fun _ => Metric.isOpen_ball)
   have hNdomainEq : N ∩ goodPointDomain = ⋃ i : t, Ui i := by
@@ -298,8 +274,7 @@ private theorem goodPoint_compact_representative
       exact mem_iUnion.mpr ⟨i, ⟨hi.1, hzD⟩⟩
     · intro hz
       obtain ⟨i, hi⟩ := mem_iUnion.mp hz
-      exact ⟨mem_iUnion.mpr ⟨i,
-        ⟨hi.1, goodPoint_domain_subset_closedTop hi.2⟩⟩, hi.2⟩
+      exact ⟨mem_iUnion.mpr ⟨i, ⟨hi.1, goodPoint_domain_subset_closedTop hi.2⟩⟩, hi.2⟩
   have hNdomain : N ∩ goodPointDomain ⊆ ⋃ i : t, Ui i := by
     rw [hNdomainEq]
   have hδglob : 0 < t.inf' htn (fun i => δ i / 2) := by
@@ -308,16 +283,14 @@ private theorem goodPoint_compact_representative
     exact div_pos (hδpos i) (by norm_num : (0 : ℝ) < 2)
   let δglob : ℝ := t.inf' htn (fun i => δ i / 2)
   have hδglob' : 0 < δglob := by simpa only [δglob] using hδglob
-  have hclose : ∀ x ∈ K, ∀ y ∈ K, parabolicDist x y < δglob →
-      ∃ i : t, x ∈ Vi i ∧ y ∈ Vi i := by
+  have hclose : ∀ x ∈ K, ∀ y ∈ K, parabolicDist x y < δglob → ∃ i : t, x ∈ Vi i ∧ y ∈ Vi i := by
     intro x hx y hy hxy
     obtain ⟨i, hxi⟩ := hhalfcover x hx
     have hδile : δglob ≤ δ i.1 / 2 := by
       dsimp [δglob]
       exact Finset.inf'_le (s := t) (f := fun j => δ j / 2) i.2
     have hhalf : δ i.1 / 2 ≤ δ i.1 := by linarith only [hδpos i.1]
-    have hxiFull : x ∈ Metric.ball i.1.1 (δ i.1) :=
-      Metric.ball_subset_ball hhalf hxi
+    have hxiFull : x ∈ Metric.ball i.1.1 (δ i.1) := Metric.ball_subset_ball hhalf hxi
     have hdistyx : dist y x < δglob := by
       calc
         dist y x = dist x y := dist_comm _ _
@@ -347,20 +320,16 @@ private theorem goodPoint_compact_representative
     have hSW : S ∩ W ∈ 𝓝 q := Filter.inter_mem hS hW
     have hqclosure : q ∈ closure goodPointDomain :=
       goodPoint_closedTop_subset_closure_domain hq.1.2
-    obtain ⟨a, ha⟩ := (mem_closure_iff_nhds.mp hqclosure)
-      (S ∩ W) hSW
+    obtain ⟨a, ha⟩ := (mem_closure_iff_nhds.mp hqclosure) (S ∩ W) hSW
     rcases ha with ⟨⟨haS, haW⟩, haD⟩
     rcases haW with ⟨haI, haJ⟩
     exact ⟨a, ⟨haS, ⟨⟨haI, haD⟩, ⟨haJ, haD⟩⟩⟩⟩
-  obtain ⟨g, hgEq, hgAE⟩ := CKN.Core.Endgame.exists_holder_gluing
-    Ui (fun i => w i.1) hγ₀ hUiOpen
-    (fun i => CKN.Core.Endgame.holder_on_of_norm (hHolderPast i.1))
-    (fun i => hwae i.1)
+  obtain ⟨g, hgEq, hgAE⟩ := CKN.Core.Endgame.exists_holder_gluing Ui (fun i => w i.1) hγ₀ hUiOpen
+    (fun i => CKN.Core.Endgame.holder_on_of_norm (hHolderPast i.1)) (fun i => hwae i.1)
   let wFinal : ParabolicPoint → Vec3 := fun q =>
     if hq : q ∈ N then
       if hqD : q ∈ goodPointDomain then g q
-      else w (Classical.choose (mem_iUnion.mp
-        (show q ∈ ⋃ i : t, Vi i from hq))).1 q
+      else w (Classical.choose (mem_iUnion.mp (show q ∈ ⋃ i : t, Vi i from hq))).1 q
     else 0
   have hWlocal : ∀ i : t, EqOn wFinal (w i.1) (Vi i) := by
     intro i q hq
@@ -371,10 +340,8 @@ private theorem goodPoint_compact_representative
       exact hgEq i ⟨hq.1, hqD⟩
     · dsimp [wFinal]
       rw [dite_eq_left hqN, ite_eq_right hqD]
-      exact hAgree (Classical.choose (mem_iUnion.mp
-          (show q ∈ ⋃ j : t, Vi j from hqN))) i
-        ⟨Classical.choose_spec (mem_iUnion.mp
-          (show q ∈ ⋃ j : t, Vi j from hqN)), hq⟩
+      exact hAgree (Classical.choose (mem_iUnion.mp (show q ∈ ⋃ j : t, Vi j from hqN))) i
+        ⟨Classical.choose_spec (mem_iUnion.mp (show q ∈ ⋃ j : t, Vi j from hqN)), hq⟩
   have hWg : EqOn wFinal g (N ∩ goodPointDomain) := by
     intro q hq
     obtain ⟨i, hi⟩ := mem_iUnion.mp (by rw [← hNdomainEq]; exact hq)
@@ -386,14 +353,12 @@ private theorem goodPoint_compact_representative
   have hWAE : wFinal =ᵐ[volume.restrict (N ∩ goodPointDomain)] u := by
     have hWgAE : wFinal =ᵐ[volume.restrict (N ∩ goodPointDomain)] g :=
       (ae_restrict_mem hNdomainMeas).mono hWg
-    exact hWgAE.trans
-      (ae_restrict_of_ae_restrict_of_subset hNdomain hgAE)
+    exact hWgAE.trans (ae_restrict_of_ae_restrict_of_subset hNdomain hgAE)
   let Cmax : ℝ := t.sup' htn (fun i => Cpatch i)
   have hCmax : 0 ≤ Cmax := by
     obtain ⟨i, hi⟩ := htn
     dsimp [Cmax]
-    exact (hCpatch i).trans
-      (Finset.le_sup' (s := t) (f := fun j => Cpatch j) hi)
+    exact (hCpatch i).trans (Finset.le_sup' (s := t) (f := fun j => Cpatch j) hi)
   have hCpatch_le : ∀ i : t, Cpatch i.1 ≤ Cmax := by
     intro i
     dsimp [Cmax]
@@ -402,13 +367,11 @@ private theorem goodPoint_compact_representative
     intro x hx
     obtain ⟨i, hxi⟩ := hhalfcover x hx
     have hhalf : δ i.1 / 2 ≤ δ i.1 := by linarith only [hδpos i.1]
-    have hxiFull : x ∈ Metric.ball i.1.1 (δ i.1) :=
-      Metric.ball_subset_ball hhalf hxi
+    have hxiFull : x ∈ Metric.ball i.1.1 (δ i.1) := Metric.ball_subset_ball hhalf hxi
     have hxiV : x ∈ Vi i := ⟨hxiFull, hKdomain hx⟩
     rw [hWlocal i hxiV]
     obtain ⟨B, H, hB, hH, hBH, hbound, _⟩ := hHolderTop i.1
-    exact (hbound x hxiV).trans
-      (by linarith only [hH, hBH, hCpatch_le i])
+    exact (hbound x hxiV).trans (by linarith only [hH, hBH, hCpatch_le i])
   have hnearK : ∀ x ∈ K, ∀ y ∈ K, parabolicDist x y < δglob →
       vec3EuclideanNorm (wFinal x - wFinal y) ≤ Cmax * parabolicDist x y ^ γ₀ := by
     intro x hx y hy hnear
@@ -416,13 +379,10 @@ private theorem goodPoint_compact_representative
     rw [hWlocal i hxi, hWlocal i hyi]
     obtain ⟨B, H, hB, hH, hBH, _, hsemi⟩ := hHolderTop i.1
     have hHmax : H ≤ Cmax := by linarith only [hB, hBH, hCpatch_le i]
-    exact (hsemi x hxi y hyi).trans
-      (mul_le_mul_of_nonneg_right hHmax
+    exact (hsemi x hxi y hyi).trans (mul_le_mul_of_nonneg_right hHmax
         (Real.rpow_nonneg (parabolicDist_nonneg x y) γ₀))
-  have hHolderK := goodPoint_holder_norm_of_near_control
-    hγ₀ hCmax hCmax hδglob' hsup hnearK
-  refine ⟨N, wFinal, hKsubN, hNsub, hNopen, hWAE,
-    CKN.Core.Endgame.holder_on_of_norm hHolderK⟩
+  have hHolderK := goodPoint_holder_norm_of_near_control hγ₀ hCmax hCmax hδglob' hsup hnearK
+  refine ⟨N, wFinal, hKsubN, hNsub, hNopen, hWAE, CKN.Core.Endgame.holder_on_of_norm hHolderK⟩
 
 /-- Good points are relatively open, and every compact subset of good points
 has one representative which is Hölder on the entire compact set, including
