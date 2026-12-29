@@ -358,8 +358,7 @@ theorem quadraticExpectation_sub_le
   have h_expand :
       ⟪z, W z⟫_ℂ - ⟪w, W w⟫_ℂ =
         ⟪z - w, W z⟫_ℂ + ⟪w, W (z - w)⟫_ℂ := by
-    simp only [CStarModule.inner_sub_left, map_sub W, CStarModule.inner_sub_right,
-      sub_add_sub_cancel]
+    simp only [inner_sub_left, map_sub W, inner_sub_right, sub_add_sub_cancel]
   have hz := norm_le_of_operator_contraction W hW z
   have hdiff := norm_le_of_operator_contraction W hW (z - w)
   unfold quadraticExpectation
@@ -7089,7 +7088,6 @@ theorem exists_proofSchmidtDecomposition
     ((EuclideanSpace.basisFun (Fin d) ℂ) a)).ofLp b) = _ at hcoord
   rw [Matrix.ofLp_toLpLin] at hcoord
   rw [EuclideanSpace.basisFun_apply, PiLp.ofLp_single] at hcoord
-  rw [Matrix.mulVecLin_apply] at hcoord
   rw [Matrix.mulVec_single_one, Matrix.col_apply] at hcoord
   simpa [C, EuclideanSpace.basisFun_apply,
     EuclideanSpace.inner_single_right,
