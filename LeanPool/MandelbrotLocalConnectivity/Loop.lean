@@ -6,6 +6,7 @@ Authors: Kaarel Kurik
 -- Adapted for Lean Pool from Kaarel Kurik’s upstream formalization.
 module
 
+public import Mathlib.Analysis.Analytic.Uniqueness
 public import Mathlib.Analysis.Calculus.Deriv.Polynomial
 public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.Topology.Homotopy.Lifting
@@ -72,7 +73,7 @@ lemma exists_lift_vstrip {p f : ℂ → ℂ} {Y : Set ℂ} {h : ℝ} (cov : IsCo
   have : LocallyPathConnectedSpace (vstrip h) := isOpen_vstrip.locallyPathConnectedSpace
   obtain ⟨F, ⟨hF0, hF⟩, -⟩ := cov.existsUnique_continuousMap_lifts
     (⟨fun s : vstrip h => f s, continuousOn_iff_continuous_domRestrict.1 hf⟩ : C(vstrip h, ℂ))
-    (a₀ := ⟨s₀, hs₀⟩) (e₀ := z₀) hz₀ fun s => hfY s s.2
+    (a₀ := ⟨s₀, hs₀⟩) (e₀ := z₀) hz₀ fun s => hfY s s.property
   let u : ℂ → ℂ := fun s => if hs : s ∈ vstrip h then F ⟨s, hs⟩ else 0
   have hu : ∀ s : vstrip h, u s = F s := fun s => by simp [u]
   refine ⟨u, ?_, (hu ⟨s₀, hs₀⟩).trans hF0, fun s hs => ?_⟩

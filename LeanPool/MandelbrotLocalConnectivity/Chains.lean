@@ -6,6 +6,7 @@ Authors: Kaarel Kurik
 -- Adapted for Lean Pool from Kaarel Kurik’s upstream formalization.
 module
 
+public import Mathlib.Topology.Algebra.Order.Floor
 public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 public import Mathlib.Algebra.Order.Chebyshev
 public import Mathlib.Analysis.Complex.BorelCaratheodory
