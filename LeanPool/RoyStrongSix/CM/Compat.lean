@@ -12,6 +12,7 @@ public import Mathlib.Tactic.Common
 public import Mathlib.Tactic.ENatToNat
 public import Mathlib.Tactic.Ext
 public import Mathlib.Tactic.Ring
+public import Mathlib.Algebra.Category.Grp.Zero
 
 -- Compatibility layer for the port of Guan–Hu's Cohen–Macaulay files
 -- (github.com/Thmoas-Guan/mathlib4_fork, branch ABS-Criterion-Project-new, commit 0ff6e01f,
