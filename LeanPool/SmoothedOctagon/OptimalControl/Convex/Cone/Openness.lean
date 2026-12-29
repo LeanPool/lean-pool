@@ -98,7 +98,7 @@ theorem HasFDerivWithinAt.zero_mem_interior_image_inter_cone {C : Set E} {Fm : E
         module
       zero_mem' := by simpa using hCcone x₀ hx₀ 0 le_rfl
       smul_mem' := fun c x hx ↦ by
-        simpa [← Nonneg.coe_smul] using hCcone x hx c c.2 }
+        simpa [← Nonneg.coe_smul] using hCcone x hx c c.val_nonneg }
   have hKC : ∀ x, x ∈ K ↔ x ∈ C := fun _ ↦ Iff.rfl
   -- (A–S) points `y₀, …, yₙ` that generate an `n`-dimensional simplex centred at the origin
   let b := Module.finBasis ℝ F
@@ -194,14 +194,15 @@ theorem HasFDerivWithinAt.zero_mem_interior_image_inter_cone {C : Set E} {Fm : E
   -- common constant. Thus the family `G_α` is equicontinuous."
   have hGlip : ∀ α, LipschitzWith (Kl * ‖L‖₊) (G α) := by
     intro α
-    have hα0 : 0 < (α : ℝ) := α.2.1
+    have hα0 : 0 < (α : ℝ) := α.property.1
     refine LipschitzWith.of_dist_le_mul fun z z' ↦ ?_
     calc dist (G α z) (G α z')
         = (α : ℝ)⁻¹ * dist (Fm ((α : ℝ) • (v + L z))) (Fm ((α : ℝ) • (v + L z'))) := by
           simp only [G, dist_smul₀, norm_inv, Real.norm_of_nonneg hα0.le]
       _ ≤ (α : ℝ)⁻¹ * (Kl * dist ((α : ℝ) • (v + L z)) ((α : ℝ) • (v + L z'))) :=
           mul_le_mul_of_nonneg_left
-            (hKl.dist_le_mul _ (hxρ α α.2 z z.2) _ (hxρ α α.2 z' z'.2)) (inv_nonneg.2 hα0.le)
+            (hKl.dist_le_mul _ (hxρ α α.property z z.property) _ (hxρ α α.property z' z'.property))
+                (inv_nonneg.2 hα0.le)
       _ = Kl * ‖L ((z : F) - z')‖ := by
           rw [dist_smul₀, Real.norm_of_nonneg hα0.le, dist_eq_norm, add_sub_add_left_eq_sub,
             ← map_sub]
@@ -228,7 +229,7 @@ theorem HasFDerivWithinAt.zero_mem_interior_image_inter_cone {C : Set E} {Fm : E
     have hdC : ∀ᶠ a in 𝓝[>] (0 : ℝ), (0 : E) + a • (v + L z) ∈ C := by
       filter_upwards [self_mem_nhdsWithin] with a ha
       rw [zero_add]
-      exact hxC a (mem_Ioi.1 ha).le z z.2
+      exact hxC a (mem_Ioi.1 ha).le z z.property
     have hcd : Tendsto (fun a : ℝ ↦ a⁻¹ • a • (v + L z)) (𝓝[>] 0) (𝓝 (v + L z)) := by
       refine tendsto_const_nhds.congr' ?_
       filter_upwards [self_mem_nhdsWithin] with a ha
@@ -240,8 +241,8 @@ theorem HasFDerivWithinAt.zero_mem_interior_image_inter_cone {C : Set E} {Fm : E
   have hunif : TendstoUniformly G (fun z : B ↦ (z : F)) ℱ :=
     UniformFun.tendsto_iff_tendstoUniformly.1 ((hGeq.tendsto_uniformFun_iff_pi ℱ _).2 hpt)
   obtain ⟨α, hα⟩ := (Metric.tendstoUniformly_iff.1 hunif (r / 2) (by positivity)).exists
-  set a : ℝ := α.1 with ha
-  have ha0 : 0 < a := α.2.1
+  set a : ℝ := α.val with ha
+  have ha0 : 0 < a := α.property.1
   -- `G_α ∘ G₀⁻¹` is uniformly `r/2`-close to the identity
   have hG : ∀ z ∈ closedBall (0 : F) r, ‖a⁻¹ • Fm (a • (v + L z)) - z‖ ≤ r / 2 := by
     intro z hz
@@ -250,7 +251,7 @@ theorem HasFDerivWithinAt.zero_mem_interior_image_inter_cone {C : Set E} {Fm : E
     exact h.le
   -- continuity of `G_α ∘ G₀⁻¹` on the ball (`F` is Lipschitz on `C ∩ B(0, ρ)`)
   have hGcont : ContinuousOn (fun z ↦ a⁻¹ • Fm (a • (v + L z))) (closedBall (0 : F) r) :=
-    (hKl.continuousOn.comp (by fun_prop) fun z hz ↦ hxρ a α.2 z hz).const_smul _
+    (hKl.continuousOn.comp (by fun_prop) fun z hz ↦ hxρ a α.property z hz).const_smul _
   -- Brouwer: for `xTilde` small, `Id - G_α ∘ G₀⁻¹ + xTilde` has a fixed point in the ball
   have hsol : ∀ w ∈ closedBall (0 : F) (r / 2), ∃ z ∈ closedBall (0 : F) r,
       a⁻¹ • Fm (a • (v + L z)) = w := by
@@ -279,5 +280,5 @@ theorem HasFDerivWithinAt.zero_mem_interior_image_inter_cone {C : Set E} {Fm : E
     exact mem_closedBall_zero_iff.1 hw
   obtain ⟨z, hz, hzw⟩ := hsol _ hw'
   refine ⟨a • (v + L z), ⟨hεOO ?_, hxC a ha0.le z hz⟩, ?_⟩
-  · exact mem_ball_zero_iff.2 ((hxbd a α.2 z hz).trans_le (min_le_right _ _))
+  · exact mem_ball_zero_iff.2 ((hxbd a α.property z hz).trans_le (min_le_right _ _))
   · rw [← smul_inv_smul₀ ha0.ne' (Fm _), hzw, smul_inv_smul₀ ha0.ne']

@@ -318,7 +318,7 @@ theorem dens_angle_pp (P : NormalPeriod) {Φ : ℝ → ℝ}
     have : ((s * -(C.q c / C.sw c) : ℝ) : ℂ) ≠ 0 := by exact_mod_cast h0
     push_cast
     field_simp]
-  rw [Complex.arg_real_mul _ hpos, wind_kap_seg hG (wind_det_bin_bout _), wind_arg_bout_bin]
+  rw [Complex.arg_ofReal_mul hpos _, wind_kap_seg hG (wind_det_bin_bout _), wind_arg_bout_bin]
   unfold densInB densOutB
   rw [ite_eq_left hin, ite_eq_left hout]
   ring

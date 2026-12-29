@@ -283,7 +283,7 @@ theorem saddleUnstableEigenray
       rcases hε with rfl | rfl
       · simpa only [one_mul] using inv_pos.mpr (by simpa only [one_mul] using hsign t ht)
       · have hn : v t < 0 := by simpa only [neg_one_mul, neg_pos] using hsign t ht
-        simpa only [neg_one_mul, neg_pos] using inv_neg''.mpr hn
+        simpa only [neg_one_mul, neg_pos] using inv_neg_iff.mpr hn
     simp only [smul_smul]
     rw [norm_smul_of_nonneg hc.le, mul_inv_rev]
     congr 1

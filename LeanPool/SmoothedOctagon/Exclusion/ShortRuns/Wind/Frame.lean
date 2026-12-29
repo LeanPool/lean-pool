@@ -413,7 +413,7 @@ theorem wind_centre (P : NormalPeriod) {Φ : ℝ → ℝ}
       exact_mod_cast mul_ne_zero hss (one_div_pos.2 hsw1).ne'
     push_cast
     field_simp]
-  rw [arg_real_mul _ hpos, wind_kap_seg hG (wind_det_bin_bout _), wind_arg_bout_bin]
+  rw [arg_ofReal_mul hpos _, wind_kap_seg hG (wind_det_bin_bout _), wind_arg_bout_bin]
 
 /-! ### Tracking along the pieces and the seam -/
 
