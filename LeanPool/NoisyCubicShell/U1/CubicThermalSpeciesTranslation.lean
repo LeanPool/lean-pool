@@ -55,7 +55,15 @@ theorem torusSyndrome_translate_spin (N : ℕ) (t : TorusSite N) (w : TorusSpin 
       (fun p => (torusSyndrome N w).1 (p - t), fun p => (torusSyndrome N w).2 (p - t)) :=
   by
   have h (p a : TorusSite N) : p + a - t = p - t + a := by abel
-  apply Prod.ext <;> funext p <;> simp [torusSyndrome, h]
+  apply Prod.ext <;> funext p
+  · change
+      w (p - t) + w (p + torusProject N (1, 0, 0) - t) + w (p + torusProject N (0, 1, 0) - t) =
+        w (p - t) + w (p - t + torusProject N (1, 0, 0)) + w (p - t + torusProject N (0, 1, 0))
+    rw [h, h]
+  · change
+      w (p - t) + w (p + torusProject N (1, 1, 0) - t) + w (p + torusProject N (0, 0, 1) - t) =
+        w (p - t) + w (p - t + torusProject N (1, 1, 0)) + w (p - t + torusProject N (0, 0, 1))
+    rw [h, h]
 
 theorem torusTypedBitmap_translate (N : ℕ) (t : TorusSite N)
     (U : Finset (TypedTorusCheck N)) :

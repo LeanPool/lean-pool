@@ -108,7 +108,7 @@ private theorem upperBoxDimension_le_of_residue_oscillation {f : ℤ_[2] → ℝ
           push_cast
           field_simp
         rw [hmul, Real.rpow_one]
-      _ ≤ _ := Real.rpow_le_rpow (by positivity) hs d.2
+      _ ≤ _ := Real.rpow_le_rpow (by positivity) hs d.val_nonneg
   calc
     ((2 ^ (s + 1) : ℕ) : ℝ) = 2 * (2 : ℝ) ^ s := by simp [pow_succ, mul_comm]
     _ ≤ 2 * (C / (r : ℝ)) ^ (d : ℝ) := by gcongr
