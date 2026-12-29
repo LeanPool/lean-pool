@@ -110,7 +110,7 @@ theorem linearIndependent_pow_of_transcendental {k A : Type*} [Field k] [Ring A]
   have hcoeff := congrArg (fun p : Polynomial k => p.coeff (m : ℕ)) hzero
   simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_monomial, Finsupp.single_apply,
     Polynomial.coeff_zero] at hcoeff
-  rw [Finset.sum_eq_single m (fun n _ hn => ite_eq_right (fun h => hn (Fin.ext h))) (by
+  rw [Finset.sum_eq_single m (fun n _ hn => ite_eq_right (fun h => hn (Fin.ext h.symm))) (by
     simp)] at hcoeff
   simpa using hcoeff
 

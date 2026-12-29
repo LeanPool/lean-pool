@@ -99,7 +99,8 @@ abbrev ρ0 :
 
 theorem coe_eq_C (P : ↥(BinaryForm ℂ 0)) :
     (P : MvPolynomial (Fin 2) ℂ) = C (AddMonoidAlgebra.coeff (P : MvPolynomial (Fin 2) ℂ) 0) := by
-  have hP : (P : MvPolynomial (Fin 2) ℂ).IsHomogeneous 0 := (mem_homogeneousSubmodule 0 _).mp P.2
+  have hP : (P : MvPolynomial (Fin 2) ℂ).IsHomogeneous 0 :=
+      (mem_homogeneousSubmodule 0 _).mp P.property
   ext d
   rw [coeff_C]
   split_ifs with hd
@@ -108,7 +109,7 @@ theorem coe_eq_C (P : ↥(BinaryForm ℂ 0)) :
     have hw := hP h
     have hdeg : d.degree = 0 := by rw [Finsupp.degree_eq_weight_one]; exact hw
     rw [Finsupp.degree_eq_zero_iff] at hdeg
-    exact hd hdeg.symm
+    exact hd hdeg
 
 theorem ext0 {P Q : ↥(BinaryForm ℂ 0)}
     (h : AddMonoidAlgebra.coeff (P : MvPolynomial (Fin 2) ℂ) 0 =
@@ -131,7 +132,7 @@ def toHom (z : ↥(coeffParabolicCocycles (ρ0 N))) : Additive (Gamma0 N) →+ �
     (((z : Gamma0 N → ↥(BinaryForm ℂ 0)) (Additive.toMul a) : ↥(BinaryForm ℂ 0)) :
       MvPolynomial (Fin 2) ℂ) 0
   map_zero' := by
-    have h := (mem_coeffCocycles_iff (ρ0 N) _).mp z.2.1 1 1
+    have h := (mem_coeffCocycles_iff (ρ0 N) _).mp z.property.1 1 1
     rw [mul_one, rho0_apply] at h
     have h0 : (z : Gamma0 N → ↥(BinaryForm ℂ 0)) 1 = 0 := by
       have := congrArg (fun v => v - (z : Gamma0 N → ↥(BinaryForm ℂ 0)) 1) h
@@ -152,7 +153,7 @@ def toHom (z : ↥(coeffParabolicCocycles (ρ0 N))) : Additive (Gamma0 N) →+ �
         AddMonoidAlgebra.coeff
           (((z : Gamma0 N → ↥(BinaryForm ℂ 0)) (Additive.toMul b) : ↥(BinaryForm ℂ 0)) :
             MvPolynomial (Fin 2) ℂ) 0
-    rw [(mem_coeffCocycles_iff (ρ0 N) _).mp z.2.1, rho0_apply, Submodule.coe_add,
+    rw [(mem_coeffCocycles_iff (ρ0 N) _).mp z.property.1, rho0_apply, Submodule.coe_add,
       AddMonoidAlgebra.coeff_add, add_apply]
 
 @[scoped simp] theorem toHom_apply (z : ↥(coeffParabolicCocycles (ρ0 N))) (g : Gamma0 N) :
@@ -164,7 +165,7 @@ theorem toHom_mem (z : ↥(coeffParabolicCocycles (ρ0 N))) :
     toHom z ∈ parabolicHoms ℂ (Gamma0 N) ℂ := by
   intro γ hγ
   rw [toHom_apply]
-  obtain ⟨u, hu⟩ := z.2.2 γ hγ
+  obtain ⟨u, hu⟩ := z.property.2 γ hγ
   rw [LinearMap.sub_apply, one_apply_eq_self, rho0_apply, sub_self] at hu
   rw [← hu]; rfl
 
@@ -183,7 +184,7 @@ def φ : ↥(coeffParabolicCocycles (ρ0 N)) →ₗ[ℂ] ↥(parabolicHoms ℂ (
     change AddMonoidAlgebra.coeff
       ((((c • z : ↥(coeffParabolicCocycles (ρ0 N))) : Gamma0 N → ↥(BinaryForm ℂ 0))
         (Additive.toMul a) : ↥(BinaryForm ℂ 0)) : MvPolynomial (Fin 2) ℂ) 0 = _
-    rw [Submodule.coe_smul, Pi.smul_apply, Submodule.coe_smul, coeff_smul]
+    rw [Submodule.coe_smul, Pi.smul_apply, Submodule.coe_smul, AddMonoidAlgebra.coeff_smul_apply]
     rfl
 
 theorem φ_apply_coe (z : ↥(coeffParabolicCocycles (ρ0 N))) (g : Gamma0 N) :

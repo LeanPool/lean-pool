@@ -184,7 +184,7 @@ def pushCoeff (P : MvPolynomial (Fin 2) R) : MvPolynomial (Fin 2) R' :=
   classical
   rw [pushCoeff, coeff_sum]
   simp only [coeff_monomial]
-  rw [Finset.sum_ite_eq']
+  rw [Finset.sum_ite_eq]
   split_ifs with h
   · rfl
   · rw [notMem_support_iff.mp h, map_zero]
@@ -298,7 +298,9 @@ theorem IsInt.neg {P : MvPolynomial (Fin 2) ℚ} (hP : IsInt P) : IsInt (-P) := 
 theorem IsInt.zsmul {P : MvPolynomial (Fin 2) ℚ} (hP : IsInt P) (m : ℤ) :
     IsInt (m • P) := fun d => by
   obtain ⟨a, ha⟩ := hP d
-  exact ⟨m * a, by rw [← Int.cast_smul_eq_zsmul ℚ m P, coeff_smul, ha, smul_eq_mul]; push_cast; rfl⟩
+  exact ⟨m * a, by
+    rw [← Int.cast_smul_eq_zsmul ℚ m P, AddMonoidAlgebra.coeff_smul_apply, ha, smul_eq_mul]
+    push_cast; rfl⟩
 theorem IsInt.binarySubst {P : MvPolynomial (Fin 2) ℚ} (hP : IsInt P) (M : Matrix (Fin 2) (Fin 2) ℤ)
     :
     IsInt (HeckeEis.binarySubst ℚ M P) := by
@@ -318,7 +320,7 @@ theorem coeff_intModel (P : MvPolynomial (Fin 2) ℚ) (d : Fin 2 →₀ ℕ) :
   classical
   rw [intModel, coeff_sum]
   simp only [coeff_monomial]
-  rw [Finset.sum_ite_eq']
+  rw [Finset.sum_ite_eq]
   split_ifs with h
   · rfl
   · rw [notMem_support_iff.mp h, Rat.num_zero]
@@ -349,8 +351,10 @@ theorem exists_isInt_zsmul_family {ι : Type*} (s : Finset ι) (P : ι → MvPol
   refine ⟨D, hD, fun i hi d => ?_⟩
   by_cases hd : d ∈ (P i).support
   · obtain ⟨m, hm⟩ := h _ (Finset.mem_biUnion.mpr ⟨i, hi, Finset.mem_image_of_mem _ hd⟩)
-    exact ⟨m, by rw [← Int.cast_smul_eq_zsmul ℚ D, coeff_smul, smul_eq_mul, hm]⟩
-  · exact ⟨0, by rw [← Int.cast_smul_eq_zsmul ℚ D, coeff_smul, notMem_support_iff.mp hd,
+    exact ⟨m, by
+      rw [← Int.cast_smul_eq_zsmul ℚ D, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, hm]⟩
+  · exact ⟨0, by rw [← Int.cast_smul_eq_zsmul ℚ D, AddMonoidAlgebra.coeff_smul_apply,
+      notMem_support_iff.mp hd,
       smul_zero]; simp⟩
 
 abbrev ιZQ : ℤ →+ ℚ := (Int.castRingHom ℚ).toAddMonoidHom

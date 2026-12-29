@@ -241,7 +241,7 @@ theorem solution
         ((rsh g * σ₀) • b - (t : ℚ̄ ≃ₐ[L] ℚ̄) • b) ∈ 𝔔 := by
       have hmem := (Ideal.smul_mem_pointwise_smul_iff
         (a := ((t⁻¹ : MulAction.stabilizer (ℚ̄ ≃ₐ[L] ℚ̄) 𝔔) : ℚ̄ ≃ₐ[L] ℚ̄))).mpr h1
-      rwa [MulAction.mem_stabilizer_iff.mp (t⁻¹).2] at hmem
+      rwa [MulAction.mem_stabilizer_iff.mp (t⁻¹).property] at hmem
     have h3 : ((t⁻¹ : MulAction.stabilizer (ℚ̄ ≃ₐ[L] ℚ̄) 𝔔) : ℚ̄ ≃ₐ[L] ℚ̄) •
         ((rsh g * σ₀) • b - (t : ℚ̄ ≃ₐ[L] ℚ̄) • b) =
         ((rsh (t : ℚ̄ ≃ₐ[L] ℚ̄))⁻¹ * (rsh g * σ₀)) • b - b := by

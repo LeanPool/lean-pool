@@ -1919,7 +1919,7 @@ theorem pow_mul_u_mem_lSpace_of_le {j m : ℕ} (hjm : j + P.c ≤ m) (i : Fin P.
   intro v
   have hBv : (0 : ℤ) ≤ P.B v := P.hB_eff v
   change ((j + P.c) • P.B) v ≤ (m • P.B) v
-  simp only [smul_apply, nsmul_eq_mul]
+  simp only [_root_.smul_apply, nsmul_eq_mul]
   exact mul_le_mul_of_nonneg_right (by exact_mod_cast hjm) hBv
 
 theorem ell_nsmul_poleDivisor_ge [IsCurveOver K F]
@@ -2094,7 +2094,7 @@ theorem xF_mem_lSpace_poleDivisor : T.xF ∈ LSpace T.poleDivisor := by
   rw [T.poleDivisor_apply, Place.ord_restrict, Finsupp.single_apply]
   rcases eq_or_ne (w.restrict E) T.v with hw | hw
   · simp only [hw, T.hxv, ite_true, mul_one, mul_neg_one, le_refl]
-  · simp only [ite_eq_right (Ne.symm hw), mul_zero, _root_.neg_zero]
+  · simp only [ite_eq_right hw, mul_zero, _root_.neg_zero]
     exact mul_nonneg (Int.natCast_nonneg _) (T.hxreg _ hw)
 
 theorem degree_poleDivisor_eq_finrank :
@@ -2112,14 +2112,14 @@ theorem mem_lSpace_nsmul_poleDivisor_of_regular_outside {f : F}
   · exact (LSpace _).zero_mem
   rw [mem_lSpace_iff_ord]
   refine Or.inr fun w => ?_
-  rw [smul_apply, T.poleDivisor_apply, Finsupp.single_apply, nsmul_eq_mul]
+  rw [_root_.smul_apply, T.poleDivisor_apply, Finsupp.single_apply, nsmul_eq_mul]
   rcases eq_or_ne (w.restrict E) T.v with hw | hw
   · simp only [hw, ite_true, mul_one]
     have he : (1 : ℤ) ≤ w.ramificationIndex E := by
       exact_mod_cast w.ramificationIndex_pos (F := E)
     have hbdd := hc w (Place.mem_fiber.mpr hw)
     nlinarith [Int.natCast_nonneg c]
-  · simp only [ite_eq_right (Ne.symm hw), mul_zero, _root_.neg_zero]
+  · simp only [ite_eq_right hw, mul_zero, _root_.neg_zero]
     exact hreg w hw
 
 omit [FiniteDimensional E F] in

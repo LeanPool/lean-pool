@@ -463,6 +463,21 @@ end LinDisj
 
 end W7XUnram
 
+private theorem notMem_span_of_notMem_toValuationSubring {K F : Type*} [Field K] [Field F]
+    [Algebra K F] (P : Place K F) {ι : Type*} (w : ι → P.toValuationSubring) {y : F}
+    (hy : y ∉ P.toValuationSubring) :
+    y ∉ Submodule.span K (Set.range fun j => (w j : F)) := by
+  let OK : Submodule K F :=
+    { carrier := P.toValuationSubring
+      add_mem' := fun ha hb => add_mem ha hb
+      zero_mem' := zero_mem _
+      smul_mem' := fun c x hx => by
+        rw [Algebra.smul_def]
+        exact mul_mem (P.algebraMap_mem' c) hx }
+  have hle : Submodule.span K (Set.range fun j => (w j : F)) ≤ OK :=
+    Submodule.span_le.2 (by rintro _ ⟨j, rfl⟩; exact (w j).property)
+  exact fun h => hy (hle h)
+
 open W7XUnram in
 theorem solution (K F K' F' : Type*)
     [Field K] [Field F] [Field K'] [Field F'] [Algebra K F] [Algebra K' F']
@@ -598,18 +613,7 @@ theorem solution (K F K' F' : Type*)
       have := congrArg Subtype.val ha
       simpa [hw] using this
     have hy : (π : F)⁻¹ ∉ Submodule.span K (Set.range fun j => ((w j : P.toValuationSubring) : F))
-      :=
-      by
-      let OK : Submodule K F :=
-        { carrier := P.toValuationSubring
-          add_mem' := fun ha hb => add_mem ha hb
-          zero_mem' := zero_mem _
-          smul_mem' := fun c x hx => by
-            rw [Algebra.smul_def]
-            exact mul_mem (P.algebraMap_mem' c) hx }
-      have hle : Submodule.span K (Set.range fun j => ((w j : P.toValuationSubring) : F)) ≤ OK :=
-        Submodule.span_le.2 (by rintro _ ⟨j, rfl⟩; exact (w j).2)
-      exact fun h => hπinv (hle h)
+      := notMem_span_of_notMem_toValuationSubring P (fun j => w j) hπinv
     have hPsi : Psi F' B P w =
         ∑ j ∈ w.support, algebraMap K' F' (B j) *
           algebraMap F F' ((w j : P.toValuationSubring) : F) := by

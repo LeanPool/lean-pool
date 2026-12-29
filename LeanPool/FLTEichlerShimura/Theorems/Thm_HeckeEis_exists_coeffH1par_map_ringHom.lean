@@ -125,7 +125,7 @@ def pushCoeff (P : MvPolynomial (Fin 2) R) : MvPolynomial (Fin 2) R' :=
   classical
   rw [pushCoeff, coeff_sum]
   simp only [coeff_monomial]
-  rw [Finset.sum_ite_eq']
+  rw [Finset.sum_ite_eq]
   split_ifs with h
   · rfl
   · rw [notMem_support_iff.mp h, map_zero]
@@ -165,7 +165,7 @@ theorem pushCoeff_binarySubst (M : Matrix (Fin 2) (Fin 2) ℤ) (P : MvPolynomial
     rw [notMem_support_iff.mp hd', mul_zero]
 
 def pushForm (n : ℕ) (P : ↥(BinaryForm R n)) :
-    ↥(BinaryForm R' n) := ⟨pushCoeff f P, pushCoeff_mem f n P.2⟩
+    ↥(BinaryForm R' n) := ⟨pushCoeff f P, pushCoeff_mem f n P.property⟩
 
 @[scoped simp] theorem coe_pushForm (n : ℕ) (P : ↥(BinaryForm R n)) :
     ((pushForm f n P : ↥(BinaryForm R' n)) : MvPolynomial (Fin 2) R') = pushCoeff f P := rfl
@@ -228,25 +228,27 @@ theorem pushForm_comp_mem_coeffCoboundaries {z : Γ → ↥(BinaryForm R n)}
 
 def pushPar : ↥(coeffParabolicCocycles ((binaryFormRepSL R n).comp Γ.subtype))
     →+ ↥(coeffParabolicCocycles ((binaryFormRepSL R' n).comp Γ.subtype)) where
-  toFun z := ⟨fun g => pushForm f n (z.1 g), pushForm_comp_mem_coeffParabolicCocycles f n z.2⟩
+  toFun z := ⟨fun g => pushForm f n (z.val g),
+      pushForm_comp_mem_coeffParabolicCocycles f n z.property⟩
   map_zero' := by
     apply Subtype.ext; funext g
     change pushForm f n ((0 : Γ → ↥(BinaryForm R n)) g) = 0
     rw [Pi.zero_apply, pushForm_zero]
   map_add' z w := by
     apply Subtype.ext; funext g
-    change pushForm f n (z.1 g + w.1 g) = pushForm f n (z.1 g) + pushForm f n (w.1 g)
+    change pushForm f n (z.val g + w.val g) = pushForm f n (z.val g) + pushForm f n (w.val g)
     rw [pushForm_add]
 
 @[scoped simp] theorem pushPar_apply_coe (z : ↥(coeffParabolicCocycles ((binaryFormRepSL R n).comp
   Γ.subtype))) (g : Γ) :
-    (((pushPar f n z).1 g : ↥(BinaryForm R' n)) : MvPolynomial (Fin 2) R') = pushCoeff f (z.1 g) :=
+    (((pushPar f n z).val g : ↥(BinaryForm R' n)) : MvPolynomial (Fin 2) R') =
+        pushCoeff f (z.val g) :=
       rfl
 
 theorem mk_eq_mk_iff {S : Type*} [CommRing S]
     (a b : ↥(coeffParabolicCocycles ((binaryFormRepSL S n).comp Γ.subtype))) :
     coeffH1parMk _ a = coeffH1parMk _ b ↔
-      ((a - b : ↥(coeffParabolicCocycles ((binaryFormRepSL S n).comp Γ.subtype))).1
+      ((a - b : ↥(coeffParabolicCocycles ((binaryFormRepSL S n).comp Γ.subtype))).val
         ∈ coeffCoboundaries ((binaryFormRepSL S n).comp Γ.subtype)) := by
   rw [← sub_eq_zero, ← map_sub, coeffH1parMk_eq_zero_iff]
 

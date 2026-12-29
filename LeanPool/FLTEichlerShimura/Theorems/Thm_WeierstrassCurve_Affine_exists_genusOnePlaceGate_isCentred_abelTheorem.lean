@@ -351,6 +351,7 @@ theorem count_unitIdealOfDivisor (D : AlgebraicCurve.Divisor F W.FunctionField)
         FractionalIdeal.count_mul _ _ (Units.ne_zero _) (Units.ne_zero _), ih,
         add_apply, unitIdealOfDivisor_single, Units.val_zpow_eq_zpow_val,
         FractionalIdeal.count_zpow, Finsupp.single_apply]
+      simp only [eq_comm (a := Place.ofHeightOneSpectrum (K := F) (F := W.FunctionField) w)]
       congr 1
       obtain ⟨P, rfl⟩ := placeOfPt_surjective (W := W) v
       rw [pointEquivPlace_symm_placeOfPt]
@@ -409,7 +410,7 @@ theorem isPrincipal_of_divisorSum_eq_zero' {D : AlgebraicCurve.Divisor F W.Funct
         rw [placeOfPt_zero', Finsupp.single_eq_same]
     | some x y h =>
         rw [sub_apply, placeOfPt_some, hfin, hDf, sub_self, Finsupp.single_apply,
-          ite_eq_right (vInf_ne_ofHeightOneSpectrum _)]
+          ite_eq_right (vInf_ne_ofHeightOneSpectrum _).symm]
   have hdeg : Divisor.degree (D - Df) = 0 := by rw [map_sub, h0, hDf0, sub_zero]
   rw [hsub, Divisor.degree_single, vInf_deg, Nat.cast_one, mul_one, sub_apply,
     sub_eq_zero] at hdeg

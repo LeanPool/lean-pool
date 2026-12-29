@@ -996,7 +996,7 @@ theorem exists_transcendental_finiteDimensional (hT : ModularGroup.T ∈ Γ) :
     · simp
     · intro j _ hji
       rw [ite_eq_right]
-      exact fun h => hji (Fin.ext h)
+      exact fun h => hji (Fin.ext h.symm)
   refine ⟨p, ?_, ?_, ?_⟩
   · intro hp
     have h1 : coef ib₀.1 = 0 := by rw [← hcoeff, hp, Polynomial.coeff_zero]
@@ -1009,7 +1009,7 @@ theorem exists_transcendental_finiteDimensional (hT : ModularGroup.T ∈ Γ) :
         Polynomial.coeff_zero] at this
       rw [Finset.sum_eq_single_of_mem ib₀.2 (Finset.mem_univ _)] at this
       · simp only [↓reduceIte] at this; exact hib₀ this
-      · intro j _ hji; rw [ite_eq_right]; exact fun h => hji (Fin.ext h)
+      · intro j _ hji; rw [ite_eq_right]; exact fun h => hji (Fin.ext h.symm)
     refine ⟨r, hr0, ?_⟩
     have h2 : (((coef ib₀.1 : K₀) : F) : LaurentSeries ℚ) = 0 := by rw [h1]; rfl
     rw [hcoef] at h2

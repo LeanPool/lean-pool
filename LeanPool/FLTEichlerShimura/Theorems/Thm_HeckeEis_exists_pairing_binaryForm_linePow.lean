@@ -119,13 +119,13 @@ def rawPairing : MvPolynomial (Fin 2) ℂ →ₗ[ℂ] MvPolynomial (Fin 2) ℂ �
       exact sum_congr rfl fun i _ => by rw [AddMonoidAlgebra.coeff_add, add_apply]; ring)
     (fun c P Q => by
       rw [smul_eq_mul, mul_sum]
-      exact sum_congr rfl fun i _ => by rw [coeff_smul, smul_eq_mul]; ring)
+      exact sum_congr rfl fun i _ => by rw [AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul]; ring)
     (fun P Q Q' => by
       rw [← sum_add_distrib]
       exact sum_congr rfl fun i _ => by rw [AddMonoidAlgebra.coeff_add, add_apply]; ring)
     (fun c P Q => by
       rw [smul_eq_mul, mul_sum]
-      exact sum_congr rfl fun i _ => by rw [coeff_smul, smul_eq_mul]; ring)
+      exact sum_congr rfl fun i _ => by rw [AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul]; ring)
 
 def pairing : ↥(BinaryForm ℂ n) →ₗ[ℂ] ↥(BinaryForm ℂ n) →ₗ[ℂ] ℂ :=
   (rawPairing n).compl₁₂ (BinaryForm ℂ n).subtype (BinaryForm ℂ n).subtype
@@ -153,7 +153,7 @@ theorem coeff_linePow {i : ℕ} (hi : i ≤ n) (τ : ℂ) :
   rw [sum_eq_single i]
   · rw [coeff_monomial, ite_eq_left rfl]
   · intro m _ hmi
-    rw [coeff_monomial, ite_eq_right (fun h => hmi (ex_inj n h))]
+    rw [coeff_monomial, ite_eq_right (fun h => hmi (ex_inj n h.symm))]
   · intro h; exact absurd (mem_range.mpr (Nat.lt_succ_of_le hi)) h
 
 theorem pairing_linePow (τ σ : ℂ) : pairing n (linePow n τ) (linePow n σ) = (τ - σ) ^ n := by

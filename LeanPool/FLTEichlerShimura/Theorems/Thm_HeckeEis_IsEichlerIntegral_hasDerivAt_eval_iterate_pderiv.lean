@@ -93,7 +93,7 @@ theorem coeff_pderiv_one (P : MvPolynomial (Fin 2) K) (d : Fin 2 →₀ ℕ) :
   induction P using MvPolynomial.induction_on' with
   | monomial s a =>
     rw [pderiv_monomial, coeff_monomial, coeff_monomial]
-    by_cases hs : s = d + Finsupp.single 1 1
+    by_cases hs : d + Finsupp.single 1 1 = s
     · subst hs
       simp only [add_tsub_cancel_right, ↓reduceIte, FunLike.coe_add, Pi.add_apply,
         Finsupp.single_eq_same]
@@ -104,7 +104,7 @@ theorem coeff_pderiv_one (P : MvPolynomial (Fin 2) K) (d : Fin 2 →₀ ℕ) :
       · have hs1 : s 1 = 0 := by
           by_contra hne
           apply hs
-          rw [← h]
+          rw [h]
           ext i
           fin_cases i
           · simp

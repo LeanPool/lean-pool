@@ -191,7 +191,7 @@ def latticeDivQuot (hn : (n : ℤ) ≠ 0) :
     rw [Submodule.mem_torsionBy_iff]
     change (n : ℤ) • (QuotientAddGroup.mk (divNHom (n : ℤ) hn (w : V)) : V ⧸ Λ) = 0
     rw [← QuotientAddGroup.mk_zsmul, smul_divNHom]
-    exact (QuotientAddGroup.eq_zero_iff _).mpr w.2⟩
+    exact (QuotientAddGroup.eq_zero_iff _).mpr w.property⟩
   map_zero' := by
     apply Subtype.ext
     change (QuotientAddGroup.mk (divNHom (n : ℤ) hn ((0 : ↥Λ) : V)) : V ⧸ Λ) = 0
@@ -243,7 +243,7 @@ theorem mem_ker_latticeDivQuot (hn : (n : ℤ) ≠ 0) (w : ↥Λ) :
     rw [coe_latticeDivQuot]
     change (QuotientAddGroup.mk (divNHom (n : ℤ) hn ((n : ℤ) • (μ : V))) : V ⧸ Λ) = 0
     rw [divNHom_smul, QuotientAddGroup.eq_zero_iff]
-    exact μ.2
+    exact μ.property
 
 theorem ker_latticeDivQuot (hn : (n : ℤ) ≠ 0) :
     (latticeDivQuot Λ hn).ker
@@ -415,8 +415,8 @@ variable [FiniteDimensional ℝ E] [ProperSpace E]
 variable (L : Submodule ℤ E) [DiscreteTopology L] [IsZLattice ℝ L]
 
 def kwLatticeCoeAddEquiv : L ≃+ L.toAddSubgroup where
-  toFun x := ⟨(x : E), x.2⟩
-  invFun x := ⟨(x : E), x.2⟩
+  toFun x := ⟨(x : E), x.property⟩
+  invFun x := ⟨(x : E), x.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
   map_add' _ _ := rfl
@@ -537,7 +537,7 @@ def kw_surgehgf4_hID_kerIndexHom : L'.lattice.toAddSubgroup →+ ψ.ker where
     rw [AddMonoidHom.mem_ker, ← hint ((α : ℂ)⁻¹ * (l' : ℂ)),
       mul_inv_cancel_left₀ α.ne_zero]
     have hl'0 : L'.kw_toPointHom (l' : ℂ) = 0 := by
-      rw [← AddMonoidHom.mem_ker, L'.kw_ker_toPointHom]; exact l'.2
+      rw [← AddMonoidHom.mem_ker, L'.kw_ker_toPointHom]; exact l'.property
     exact hl'0⟩
   map_zero' := Subtype.ext <| by simp
   map_add' l'₁ l'₂ := Subtype.ext <| by
@@ -675,7 +675,7 @@ def kw_surgehgf4_hID_scaleIndexHom (M : PeriodPair) {N : ℕ} (hN : 0 < N) :
     have hNne : (N : ℂ) ≠ 0 := by exact_mod_cast hN.ne'
     have : (N : ℤ) • ((N : ℂ)⁻¹ * (l : ℂ)) = (l : ℂ) := by
       rw [zsmul_eq_mul, Int.cast_natCast, mul_inv_cancel_left₀ hNne]
-    rw [this]; exact l.2⟩
+    rw [this]; exact l.property⟩
   map_zero' := Subtype.ext <| by simp
   map_add' l₁ l₂ := Subtype.ext <| by
     simp only [AddSubgroup.coe_add, mul_add]

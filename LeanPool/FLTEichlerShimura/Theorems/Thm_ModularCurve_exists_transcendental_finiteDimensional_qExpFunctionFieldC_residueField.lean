@@ -290,9 +290,10 @@ theorem laurentBaseChange_le_adjoin_gensZ : FF ≤ adjoin L (gensZ L Γ) := by
   change adjoin L _ ≤ adjoin L (gensZ L Γ)
   rw [adjoin_le_iff]
   rintro _ ⟨x, hx, rfl⟩
-  have hx' : x ∈ Subfield.closure (Set.range (algebraMap ℚ (LaurentSeries ℚ)) ∪ intFormRatiosC ℚ Γ)
-    :=
-    hx
+  have hx' : x ∈ Subfield.closure
+      (Set.range (algebraMap ℚ (LaurentSeries ℚ)) ∪ intFormRatiosC ℚ Γ) := by
+    rwa [qExpFunctionFieldC, ← IntermediateField.mem_toSubfield,
+      IntermediateField.adjoin_toSubfield] at hx
   have hmap : coeffEmb L x ∈ (Subfield.closure
       (Set.range (algebraMap ℚ (LaurentSeries ℚ)) ∪ intFormRatiosC ℚ Γ)).map (coeffEmb L) :=
     ⟨x, hx', rfl⟩
@@ -706,7 +707,9 @@ theorem exists_resHom_eq {z : LaurentSeries kk} (hz : z ∈ qExpFunctionFieldC k
       have hO : (⟨_, hmem⟩ : FF) ∈ gaussRing A Γ := (mem_gaussRing_iff A Γ _).mpr ⟨_, _, hϖg, hw⟩
       refine ⟨⟨_, hO⟩, ?_⟩
       rw [resHom_eq A Γ (f := ⟨_, hO⟩) hϖg hw, ϖ_intSeriesA, ϖ_intSeriesA]
-  obtain ⟨f, hf⟩ := hle (show z ∈ Subfield.closure _ from hz)
+  rw [qExpFunctionFieldC, ← IntermediateField.mem_toSubfield,
+    IntermediateField.adjoin_toSubfield] at hz
+  obtain ⟨f, hf⟩ := hle hz
   exact ⟨f, hf⟩
 
 theorem exists_adjoin_coe_eq_resHom {g : FF} (hgK : g ∈ IntermediateField.adjoin L {(jF Γ : FF)})

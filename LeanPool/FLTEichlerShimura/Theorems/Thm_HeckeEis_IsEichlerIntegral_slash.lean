@@ -112,9 +112,9 @@ theorem eq_sum_degExps {p : MvPolynomial (Fin 2) K} (hp : p ∈ BinaryForm K n) 
   rw [coeff_sum]
   simp only [coeff_monomial]
   by_cases hd : d ∈ degExps n
-  · rw [Finset.sum_eq_single d (fun e _ hne => ite_eq_right hne) (fun h => (h hd).elim), ite_eq_left
-      rfl]
-  · rw [Finset.sum_eq_zero (fun e he => ite_eq_right (fun h : e = d => hd (h ▸ he))),
+  · rw [Finset.sum_eq_single d (fun e _ hne => ite_eq_right hne.symm)
+      (fun h => (h hd).elim), ite_eq_left rfl]
+  · rw [Finset.sum_eq_zero (fun e he => ite_eq_right (fun h : d = e => hd (h ▸ he))),
       coeff_eq_zero_of_not_mem_degExps hp hd]
 
 theorem coeff_binaryFormRepSL_eq_sum (g : SL(2, ℤ)) (v : ↥(BinaryForm K n)) (d : Fin 2 →₀ ℕ) :
@@ -129,7 +129,7 @@ theorem coeff_binaryFormRepSL_eq_sum (g : SL(2, ℤ)) (v : ↥(BinaryForm K n)) 
   rw [show monomial e (AddMonoidAlgebra.coeff (v : MvPolynomial (Fin 2) K) e) =
     AddMonoidAlgebra.coeff (v : MvPolynomial (Fin 2) K) e • monomial e (1 : K) by
       rw [smul_monomial, smul_eq_mul, mul_one],
-    map_smul, coeff_smul, smul_eq_mul]
+    map_smul, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul]
 
 end Expansion
 
@@ -221,7 +221,7 @@ theorem SolMain.slash {n : ℕ} {f : ℍ → ℂ} {F : ℍ → ↥(BinaryForm �
         MvPolynomial (Fin 2) ℂ) e)
       (fun w => hF e w) δ τ
     refine h1.congr_deriv ?_
-    rw [Submodule.coe_smul, coeff_smul, smul_eq_mul, hc]
+    rw [Submodule.coe_smul, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, hc]
     ring
   have h2 := hasDerivAt_coeff_binaryFormRepSL hH δ⁻¹ d
   refine h2.congr_deriv ?_
@@ -235,7 +235,8 @@ theorem SolMain.slash {n : ℕ} {f : ℍ → ℂ} {F : ℍ → ↥(BinaryForm �
   have hslash : (f ∣[((n : ℤ) + 2)] δ) τ
       = f (δ • τ) * denom (Matrix.SpecialLinearGroup.mapGL ℝ δ) (τ : ℂ) ^ (-((n : ℤ) + 2)) :=
     SL_slash_apply _ _ _
-  rw [map_smul, hinv, smul_smul, Submodule.coe_smul, coeff_smul, smul_eq_mul, hslash,
+  rw [map_smul, hinv, smul_smul, Submodule.coe_smul,
+    AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, hslash,
     jFactor_eq_denom, hc]
   congr 1
   rw [← zpow_natCast, ← zpow_neg, mul_assoc, ← zpow_add₀ hJ]

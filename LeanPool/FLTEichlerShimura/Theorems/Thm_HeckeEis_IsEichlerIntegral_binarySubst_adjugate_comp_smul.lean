@@ -137,9 +137,9 @@ theorem eq_sum_degExps {K : Type*} [CommRing K] {p : MvPolynomial (Fin 2) K}
   rw [coeff_sum]
   simp only [coeff_monomial]
   by_cases hd : d ∈ degExps n
-  · rw [Finset.sum_eq_single d (fun e _ hne => ite_eq_right hne) (fun h => (h hd).elim), ite_eq_left
-      rfl]
-  · rw [Finset.sum_eq_zero (fun e he => ite_eq_right (fun h : e = d => hd (h ▸ he)))]
+  · rw [Finset.sum_eq_single d (fun e _ hne => ite_eq_right hne.symm)
+      (fun h => (h hd).elim), ite_eq_left rfl]
+  · rw [Finset.sum_eq_zero (fun e he => ite_eq_right (fun h : d = e => hd (h ▸ he)))]
     exact ((mem_homogeneousSubmodule n p).mp hp).coeff_eq_zero (by rwa [mem_degExps_iff] at hd)
 
 theorem coeff_binarySubst_eq_sum {K : Type*} [CommRing K] (M : Matrix (Fin 2) (Fin 2) ℤ)
@@ -153,7 +153,7 @@ theorem coeff_binarySubst_eq_sum {K : Type*} [CommRing K] (M : Matrix (Fin 2) (F
   rw [show monomial e (AddMonoidAlgebra.coeff (v : MvPolynomial (Fin 2) K) e) =
     AddMonoidAlgebra.coeff (v : MvPolynomial (Fin 2) K) e • monomial e (1 : K) by
       rw [smul_monomial, smul_eq_mul, mul_one],
-    map_smul, coeff_smul, smul_eq_mul]
+    map_smul, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul]
 
 theorem binarySubst_adjugate_linePow {M : Matrix (Fin 2) (Fin 2) ℤ} (hM : 0 < M.det)
     {β : GL (Fin 2) ℝ}
@@ -232,7 +232,7 @@ theorem solution {n : ℕ} {f : UpperHalfPlane → ℂ}
         ℂ n)) : MvPolynomial (Fin 2) ℂ) e)
       hdet τ (hF e (β • τ))
     refine h1.congr_deriv ?_
-    rw [Submodule.coe_smul, coeff_smul, smul_eq_mul, hc]
+    rw [Submodule.coe_smul, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, hc]
     ring
   have hfun : (fun z : ℂ => AddMonoidAlgebra.coeff ((((binarySubst ℂ
     M.adjugate).toLinearMap.restrict
@@ -256,7 +256,8 @@ theorem solution {n : ℕ} {f : UpperHalfPlane → ℂ}
   refine h2.congr_deriv ?_
   rw [← coeff_binarySubst_eq_sum M.adjugate (c • linePow n ((β • τ : ℍ) : ℂ)) d, Submodule.coe_smul,
     map_smul,
-    binarySubst_adjugate_linePow hM hβM τ, smul_smul, coeff_smul, smul_eq_mul,
+    binarySubst_adjugate_linePow hM hβM τ, smul_smul,
+    AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul,
     slash_apply_of_det_pos f _ hdet τ, hc, hdetM]
   congr 1
   rw [show (n : ℤ) + 2 - 1 = ((n + 1 : ℕ) : ℤ) by push_cast; ring, zpow_natCast,

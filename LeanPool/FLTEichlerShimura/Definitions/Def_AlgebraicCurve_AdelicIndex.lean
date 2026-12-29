@@ -419,7 +419,7 @@ by `D`. -/
 def residuePairing [HasPrincipalDivisors K F] (W D : Divisor K F)
     {φ : Module.Dual K (adeleSpace K F)} (hφ : φ ∈ omegaSpace W) :
     LSpace (W - D) →ₗ[K] omegaSpace D where
-  toFun g := ⟨weilSmul K F (g : F) φ, weilSmul_mem_omegaSpace_of_mem_lSpace hφ g.2⟩
+  toFun g := ⟨weilSmul K F (g : F) φ, weilSmul_mem_omegaSpace_of_mem_lSpace hφ g.property⟩
   map_add' g₁ g₂ := by
     refine Subtype.ext ?_
     change weilSmul K F ((g₁ : F) + (g₂ : F)) φ

@@ -79,7 +79,7 @@ theorem solution {n : ℕ} {f : UpperHalfPlane → ℂ}
     {F G : UpperHalfPlane → ↥(HeckeEis.BinaryForm ℂ n)}
     (hF : HeckeEis.IsEichlerIntegral n f F) (hG : HeckeEis.IsEichlerIntegral n f G) :
     ∃ v : ↥(HeckeEis.BinaryForm ℂ n), ∀ τ : UpperHalfPlane, F τ - G τ = v := by
-  refine ⟨F I - G I, fun τ => ?_⟩
+  refine ⟨F UpperHalfPlane.I - G UpperHalfPlane.I, fun τ => ?_⟩
   apply Subtype.ext
   rw [AddSubgroupClass.coe_sub, AddSubgroupClass.coe_sub]
   refine MvPolynomial.ext _ _ fun d => ?_
@@ -90,7 +90,7 @@ theorem solution {n : ℕ} {f : UpperHalfPlane → ℂ}
         - AddMonoidAlgebra.coeff ((G (ofComplex z) : ↥(BinaryForm ℂ n)) :
           MvPolynomial (Fin 2) ℂ) d) 0 ↑σ :=
     fun σ => ((hF d σ).sub (hG d σ)).congr_deriv (sub_self _)
-  have hc := apply_eq_apply_of_hasDerivAt_zero key τ I
+  have hc := apply_eq_apply_of_hasDerivAt_zero key τ UpperHalfPlane.I
   simpa only [ofComplex_apply] using hc
 
 end privateSection

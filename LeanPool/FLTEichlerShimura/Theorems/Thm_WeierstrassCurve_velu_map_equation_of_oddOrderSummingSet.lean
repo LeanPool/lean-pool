@@ -224,7 +224,7 @@ theorem sum_smul_apply_eq_ord_prod {f : F'} (hf : f ≠ 0)
   classical
   rw [w.ord_prod _ _ fun σ _ => by simpa using hf, sum_apply]
   refine Finset.sum_congr rfl fun σ _ => ?_
-  rw [smul_apply, hD]
+  rw [_root_.smul_apply, hD]
   have h := Place.ord_smul (AlgEquiv.restrictScalars K σ)
     ((AlgEquiv.restrictScalars K σ)⁻¹ • w) f
   rw [smul_inv_smul] at h

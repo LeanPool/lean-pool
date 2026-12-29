@@ -91,7 +91,7 @@ theorem adicValuation_valuationSubring :
   constructor
   · intro hx
     obtain ⟨a, rfl⟩ := IsDiscreteValuationRing.exists_lift_of_le_one hx
-    exact a.2
+    exact a.property
   · intro hx
     exact v.heightOneSpectrum.valuation_le_one (⟨x, hx⟩ : v.toValuationSubring)
 
@@ -117,7 +117,7 @@ theorem mem_maximalIdeal_iff_adicValuation_lt_one (a : v.toValuationSubring) :
     a ∈ IsLocalRing.maximalIdeal v.toValuationSubring ↔ v.adicValuation (a : F) < 1 := by
   rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, ← v.adicValuation_coe_eq_one_iff,
     lt_iff_le_and_ne]
-  have hle : v.adicValuation (a : F) ≤ 1 := v.mem_iff_adicValuation_le_one.mp a.2
+  have hle : v.adicValuation (a : F) ≤ 1 := v.mem_iff_adicValuation_le_one.mp a.property
   tauto
 
 theorem ord_eq_zero_iff_adicValuation_eq_one {f : F} (hf : f ≠ 0) :
@@ -349,8 +349,8 @@ def comapSymmRingEquiv (V : ValuationSubring F) :
     rw [ValuationSubring.mem_comap]
     change e.symm (e x) ∈ V
     rw [e.symm_apply_apply]
-    exact x.2⟩
-  invFun y := ⟨e.symm y, y.2⟩
+    exact x.property⟩
+  invFun y := ⟨e.symm y, y.property⟩
   left_inv x := by
     ext
     exact e.symm_apply_apply x

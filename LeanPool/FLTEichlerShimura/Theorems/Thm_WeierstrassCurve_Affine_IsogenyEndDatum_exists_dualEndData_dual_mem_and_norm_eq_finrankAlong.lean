@@ -689,7 +689,7 @@ theorem kw_ipfd_pullbackAlong_single_placeOfPoint_apply (D : IsogenyEndDatum W)
   classical
   rw [Divisor.pullbackAlong_single D.ι D.hι (placeOfPoint Q) 1]
   simp only [one_mul, sum_apply, Finsupp.single_apply]
-  rw [Finset.sum_ite_eq' (Place.fiberAlong D.ι D.hι (placeOfPoint Q))
+  rw [Finset.sum_ite_eq (Place.fiberAlong D.ι D.hι (placeOfPoint Q))
     (placeOfPoint P) (fun w => (w.ramificationIndexAlong D.ι : ℤ))]
   by_cases hm : D.geomMorph P = Q
   · rw [ite_eq_left ((kw_ipfd_mem_fiberAlong_placeOfPoint_iff D P Q).mpr hm),

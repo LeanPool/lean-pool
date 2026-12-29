@@ -138,6 +138,28 @@ private theorem torsion_fixed_of_reduction_fixed
   exact sub_eq_zero.mp
     (WeierstrassCurve.eq_zero_of_smul_eq_zero_of_reducePoint_eq_zero S W hn _ hnD hred0)
 
+private theorem natCast_residueField_ne_zero (S : Type*) [CommRing S] [IsLocalRing S]
+    {q n : ℕ} (hq : q.Prime) (hqn : ¬ q ∣ n) {q' : S} (hq' : algebraMap ℤ S (q : ℤ) = q')
+    (hq_nonunit : ¬ IsUnit q') : ((n : ℕ) : ResidueField S) ≠ 0 := by
+  intro h0
+  have hmemn : ((n : ℕ) : S) ∈ IsLocalRing.maximalIdeal S := by
+    rw [← residue_eq_zero_iff, map_natCast]
+    exact h0
+  have hnu : ¬ IsUnit ((n : ℕ) : S) := mem_nonunits_iff.mp ((mem_maximalIdeal _).mp hmemn)
+  have hqp : Prime (q : ℤ) := Nat.prime_iff_prime_int.mp hq
+  have hcop : IsCoprime (q : ℤ) (n : ℤ) := hqp.coprime_iff_not_dvd.mpr (by exact_mod_cast hqn)
+  obtain ⟨u, v, huv⟩ := hcop.map (algebraMap ℤ S)
+  have h1 : IsUnit (u * algebraMap ℤ S (q : ℤ) + v * algebraMap ℤ S (n : ℤ)) := by
+    rw [huv]; exact isUnit_one
+  rcases IsLocalRing.isUnit_or_isUnit_of_isUnit_add h1 with h2 | h2
+  · refine hq_nonunit ?_
+    rw [hq'] at h2
+    exact isUnit_of_mul_isUnit_right h2
+  · refine hnu ?_
+    have h3 : (algebraMap ℤ S (n : ℤ)) = ((n : ℕ) : S) := by push_cast; rfl
+    rw [h3] at h2
+    exact isUnit_of_mul_isUnit_right h2
+
 end NOSAssembly
 
 open NOSAssembly
@@ -187,7 +209,7 @@ theorem galoisRepUnramifiedAt_of_hasGoodReduction'
     exact natCast_mem A q
   set ι : S →+* A :=
     RingHom.codRestrict ((algebraMap L Qb).comp S.subtype) A.toSubring
-      (fun z => z.2) with hιdef
+      (fun z => z.property) with hιdef
   have hq_nonunit : ¬ IsUnit (⟨((q : ℕ) : L), hqmem⟩ : S) := by
     intro hu
     have hu' : IsUnit (ι ⟨((q : ℕ) : L), hqmem⟩) := hu.map ι
@@ -223,10 +245,10 @@ theorem galoisRepUnramifiedAt_of_hasGoodReduction'
     have := hnPL; rwa [natCast_zsmul] at this
   set τL : L ≃ₐ[ℚ] L := ((τ : S.decompositionSubgroup ℚ) : L ≃ₐ[ℚ] L) with hτLdef
   have hstab : ∀ z : L, z ∈ S → τL z ∈ S := fun z hz =>
-    (((τ : S.decompositionSubgroup ℚ)) • (⟨z, hz⟩ : S)).2
+    (((τ : S.decompositionSubgroup ℚ)) • (⟨z, hz⟩ : S)).property
   have hstab' : ∀ z : L, τL z ∈ S → z ∈ S := by
     intro z hz
-    have h2 := ((((τ : S.decompositionSubgroup ℚ))⁻¹) • (⟨τL z, hz⟩ : S)).2
+    have h2 := ((((τ : S.decompositionSubgroup ℚ))⁻¹) • (⟨τL z, hz⟩ : S)).property
     have h3 : (((((τ : S.decompositionSubgroup ℚ))⁻¹ :
         S.decompositionSubgroup ℚ) : L ≃ₐ[ℚ] L)) (τL z) = z := by
       change ((τL)⁻¹) (τL z) = z
@@ -241,7 +263,7 @@ theorem galoisRepUnramifiedAt_of_hasGoodReduction'
     · intro hz
       obtain ⟨s, hs⟩ := exists_lift_of_le_one hz
       rw [← hs]
-      exact s.2
+      exact s.property
     · intro hz
       have h1 : algebraMap S L (⟨z, hz⟩ : S) = z := rfl
       rw [← h1]
@@ -257,7 +279,7 @@ theorem galoisRepUnramifiedAt_of_hasGoodReduction'
   set σk : ResidueField S ≃+* ResidueField S :=
     MulSemiringAction.toRingAut (S.decompositionSubgroup ℚ) (ResidueField S)
       (τ : S.decompositionSubgroup ℚ) with hσkdef
-  have hσk1 : σk = 1 := MonoidHom.mem_ker.mp τ.2
+  have hσk1 : σk = 1 := MonoidHom.mem_ker.mp τ.property
   have hrc : ∀ z : L, reduceCoord S (τL z) = reduceCoord S z := by
     intro z
     have hres : ∀ s : S, σk (residue S s) = residue S (σR s) := fun s =>
@@ -300,29 +322,9 @@ theorem galoisRepUnramifiedAt_of_hasGoodReduction'
       · rw [(WeierstrassCurve.reducePoint_some_eq_zero_iff S (E.baseChange L) hQ).mpr hva,
           (WeierstrassCurve.reducePoint_some_eq_zero_iff S (E.baseChange L) _).mpr
             (fun hc => hva ((hvτ a).mp hc))]
-  have hn0 : ((n : ℕ) : ResidueField S) ≠ 0 := by
-    intro h0
-    have hmemn : ((n : ℕ) : S) ∈ IsLocalRing.maximalIdeal S := by
-      rw [← residue_eq_zero_iff, map_natCast]
-      exact h0
-    have hnu : ¬ IsUnit ((n : ℕ) : S) := mem_nonunits_iff.mp ((mem_maximalIdeal _).mp hmemn)
-    have hqp : Prime (q : ℤ) := Nat.prime_iff_prime_int.mp hq
-    have hcop : IsCoprime (q : ℤ) (n : ℤ) := hqp.coprime_iff_not_dvd.mpr (by exact_mod_cast hqn)
-    obtain ⟨u, v, huv⟩ := hcop.map (algebraMap ℤ S)
-    have h1 : IsUnit (u * algebraMap ℤ S (q : ℤ) + v * algebraMap ℤ S (n : ℤ)) := by
-      rw [huv]; exact isUnit_one
-    rcases IsLocalRing.isUnit_or_isUnit_of_isUnit_add h1 with h2 | h2
-    · refine hq_nonunit ?_
-      have h3 : (algebraMap ℤ S (q : ℤ)) = (⟨((q : ℕ) : L), hqmem⟩ : S) := by
-        apply Subtype.ext
-        push_cast
-        rfl
-      rw [h3] at h2
-      exact isUnit_of_mul_isUnit_right h2
-    · refine hnu ?_
-      have h3 : (algebraMap ℤ S (n : ℤ)) = ((n : ℕ) : S) := by push_cast; rfl
-      rw [h3] at h2
-      exact isUnit_of_mul_isUnit_right h2
+  have hn0 : ((n : ℕ) : ResidueField S) ≠ 0 :=
+    natCast_residueField_ne_zero S hq hqn (q' := ⟨((q : ℕ) : L), hqmem⟩)
+      (by apply Subtype.ext; push_cast; rfl) hq_nonunit
   have hD : WeierstrassCurve.Affine.Point.map τL.toAlgHom PL = PL :=
     torsion_fixed_of_reduction_fixed S (E.baseChange L) hn0
       (WeierstrassCurve.Affine.Point.map τL.toAlgHom) hred_fix PL hnPL'

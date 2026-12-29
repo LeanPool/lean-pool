@@ -245,8 +245,9 @@ theorem qL_ne_zero [hT : Fact (ModularGroup.T ∈ Γ)] {k : ℤ}
 
 theorem H_ne_zero : H Γ ≠ 0 := by
   intro h
-  have := congrArg (fun f : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) 12 => (f : ℍ → ℂ) I) h
-  exact H_apply_ne_zero Γ I (by simpa using this)
+  have := congrArg
+    (fun f : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) 12 => (f : ℍ → ℂ) UpperHalfPlane.I) h
+  exact H_apply_ne_zero Γ UpperHalfPlane.I (by simpa using this)
 
 theorem qL_G : qL Γ (G Γ) =
     ((qExpansion 1 (ModularForm.E₄ : ℍ → ℂ) : PowerSeries ℂ) : LaurentSeries ℂ) ^ 3 := by

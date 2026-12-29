@@ -844,7 +844,7 @@ theorem eq_sum_trace_mul {x : F} {n : ℕ}
     split_ifs with h
     · subst h
       simp
-    · rw [map_zero, Finsupp.single_apply, ite_eq_right h]
+    · rw [map_zero, Finsupp.single_apply, ite_eq_right (Ne.symm h)]
   exact LinearMap.congr_fun hL z
 
 end BaseChange

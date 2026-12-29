@@ -324,7 +324,9 @@ theorem kw_surge_hgf4_bcTensorFracIotaSeam (hfin₀ : FiniteAlong F ι₀) :
           · exact TensorProduct.zero_tmul _ c'
         · change b.repr (ι₀ x * b i) j = if i = j then x else 0
           rw [hrepr_mul, b.repr_self, Finsupp.single_apply]
-          split_ifs with h <;> simp
+          by_cases h : i = j
+          · simp [h]
+          · simp [h, Ne.symm h]
     have hc' : Ej (∑ i, ιT (c i) * e i) = 0 := by rw [hc, map_zero]
     simpa only [map_sum, hEj_key, Finset.sum_ite_eq', Finset.mem_univ, ite_true] using hc'
   obtain ⟨hspanFr, hliFr⟩ :=
