@@ -111,7 +111,7 @@ private theorem cosineCoefficients_eq : cosineCoefficients = cosTaylorCoeffs 10 
 
 /-- Intersect a trigonometric enclosure with the global range when the intersection exists. -/
 def clip (interval : IntervalRat) : IntervalRat :=
-  match interval.intersect ⟨-1, 1, by norm_num⟩ with
+  match interval.intersect ⟨-1, 1, neg_le_self zero_le_one⟩ with
   | some refined => refined
   | none => interval
 
@@ -252,13 +252,20 @@ private theorem multiplyForTaylor_twice (accumulator interval : IntervalRat)
 
 private theorem add_zero_coefficient (interval : IntervalRat) :
     (singleton 0).add interval = interval := by
-  apply interval_eq <;> simp only [IntervalRat.add, IntervalRat.singleton, zero_add]
+  apply interval_eq
+  · change 0 + interval.lo = interval.lo
+    exact zero_add _
+  · change 0 + interval.hi = interval.hi
+    exact zero_add _
 
 private theorem zero_multiplyForTaylor (interval : IntervalRat) :
     multiplyForTaylor (singleton 0) interval = singleton 0 := by
   rw [multiplyForTaylor_eq]
-  apply interval_eq <;>
-    simp only [IntervalRat.mul, min4, max4, IntervalRat.singleton, zero_mul, min_self, max_self]
+  apply interval_eq
+  · change min4 (0 * interval.lo) (0 * interval.hi) (0 * interval.lo) (0 * interval.hi) = 0
+    simp only [min4, zero_mul, min_self]
+  · change max4 (0 * interval.lo) (0 * interval.hi) (0 * interval.lo) (0 * interval.hi) = 0
+    simp only [max4, zero_mul, max_self]
 
 private theorem evalTaylor_trailing_zero (coefficients : List ℚ) (interval : IntervalRat) :
     evalTaylor (coefficients ++ [0]) interval = evalTaylor coefficients interval := by

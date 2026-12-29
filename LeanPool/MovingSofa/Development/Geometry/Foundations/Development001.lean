@@ -6401,13 +6401,13 @@ namespace Function
 /-- Concatenate two functions on `[0, 1]` on the interval `[0, 2]`. -/
 noncomputable def concatUnitIntervals {E : Type*} (x y : Set.Icc (0 : ℝ) 1 → E)
     (t : Set.Icc (0 : ℝ) 2) : E :=
-  if (t : ℝ) ≤ 1 then x (Set.projIcc 0 1 (by norm_num) t)
-  else y (Set.projIcc 0 1 (by norm_num) ((t : ℝ) - 1))
+  if (t : ℝ) ≤ 1 then x (Set.projIcc 0 1 zero_le_one t)
+  else y (Set.projIcc 0 1 zero_le_one ((t : ℝ) - 1))
 
 /-- Concatenation is continuous when the endpoint values agree. -/
 theorem continuous_concatUnitIntervals {E : Type*} [TopologicalSpace E]
     {x y : Set.Icc (0 : ℝ) 1 → E} (hx : Continuous x) (hy : Continuous y)
-    (hjoin : x ⟨1, by norm_num⟩ = y ⟨0, by norm_num⟩) :
+    (hjoin : x ⟨1, zero_le_one, le_rfl⟩ = y ⟨0, le_rfl, zero_le_one⟩) :
     Continuous (concatUnitIntervals x y) := by
   unfold concatUnitIntervals
   apply continuous_if_le continuous_subtypeVal continuous_const
@@ -6420,20 +6420,20 @@ theorem continuous_concatUnitIntervals {E : Type*} [TopologicalSpace E]
   simpa [ht] using hjoin
 
 @[simp] theorem concatUnitIntervals_zero {E : Type*} (x y : Set.Icc (0 : ℝ) 1 → E) :
-    concatUnitIntervals x y ⟨0, by norm_num⟩ = x ⟨0, by norm_num⟩ := by
+    concatUnitIntervals x y ⟨0, le_rfl, zero_le_two⟩ = x ⟨0, le_rfl, zero_le_one⟩ := by
   simp [concatUnitIntervals]
 
 @[simp] theorem concatUnitIntervals_one {E : Type*} (x y : Set.Icc (0 : ℝ) 1 → E) :
-    concatUnitIntervals x y ⟨1, by norm_num⟩ = x ⟨1, by norm_num⟩ := by
+    concatUnitIntervals x y ⟨1, zero_le_one, one_le_two⟩ = x ⟨1, zero_le_one, le_rfl⟩ := by
   simp [concatUnitIntervals]
 
 @[simp] theorem concatUnitIntervals_two {E : Type*} (x y : Set.Icc (0 : ℝ) 1 → E) :
-    concatUnitIntervals x y ⟨2, by norm_num⟩ = y ⟨1, by norm_num⟩ := by
+    concatUnitIntervals x y ⟨2, zero_le_two, le_rfl⟩ = y ⟨1, zero_le_one, le_rfl⟩ := by
   norm_num [concatUnitIntervals]
 
 /-- Joined paths have precisely the union of the two original ranges. -/
 theorem range_concatUnitIntervals {E : Type*} (x y : Set.Icc (0 : ℝ) 1 → E)
-    (hjoin : x ⟨1, by norm_num⟩ = y ⟨0, by norm_num⟩) :
+    (hjoin : x ⟨1, zero_le_one, le_rfl⟩ = y ⟨0, le_rfl, zero_le_one⟩) :
     Set.range (concatUnitIntervals x y) = Set.range x ∪ Set.range y := by
   ext z
   constructor
@@ -6463,9 +6463,9 @@ theorem injOn_concatUnitIntervals_comp_of_cyclic_endpoints
     (s : Set.Icc a b) (has : a < s) (hsb : (s : ℝ) < b)
     (φ ψ : Set.Icc (0 : ℝ) 1 → Set.Icc a b)
     (hφ : StrictMono φ) (hψ : StrictMono ψ)
-    (hφ₀ : φ ⟨0, by norm_num⟩ = s)
-    (hψ₀ : ψ ⟨0, by norm_num⟩ = ⟨a, le_rfl, hab⟩)
-    (hψ₁ : ψ ⟨1, by norm_num⟩ = s) :
+    (hφ₀ : φ ⟨0, le_rfl, zero_le_one⟩ = s)
+    (hψ₀ : ψ ⟨0, le_rfl, zero_le_one⟩ = ⟨a, le_rfl, hab⟩)
+    (hψ₁ : ψ ⟨1, zero_le_one, le_rfl⟩ = s) :
     Set.InjOn (concatUnitIntervals (x ∘ φ) (x ∘ ψ)) {t | (t : ℝ) < 2} := by
   have hab' : a < b := has.trans hsb
   have hinj' : Set.InjOn x {t | a < (t : ℝ)} := by
@@ -6615,7 +6615,8 @@ end Set
 /-- Reverse a closed real interval about its midpoint. -/
 def Set.Icc.reverse {a b : ℝ} (_hab : a ≤ b) :
     Set.Icc a b → Set.Icc a b := fun t ↦
-  ⟨a + b - t, by linarith [t.property.2], by linarith [t.property.1]⟩
+  ⟨a + b - t, le_sub_iff_add_le.mpr (add_le_add_right t.property.2 a),
+    sub_le_iff_le_add.mpr (add_comm b a ▸ add_le_add_right t.property.1 b)⟩
 
 /-- Interval reversal is continuous. -/
 theorem Set.Icc.continuous_reverse {a b : ℝ} (hab : a ≤ b) :

@@ -83,7 +83,7 @@ theorem sqIntegral_quadratic_convex {α : Type*} {Ω : Type*} [MeasurableSpace �
       realCombination]
     ring
   rw [hfB, hfB, hfB, realCombination, hexp]
-  nlinarith only [hnn, mul_nonneg (mul_nonneg s.2.1 (sub_nonneg.mpr s.2.2)) hnn]
+  nlinarith only [hnn, mul_nonneg (mul_nonneg s.property.1 (sub_nonneg.mpr s.property.2)) hnn]
 
 theorem mamikon_frame_identity (K : ConvexBody Point) {a b : ℝ}
     (hab : a < b) (hturn : b ≤ a + 2 * Real.pi) (z : ContinuousBVPaths a b)

@@ -2049,11 +2049,12 @@ theorem exists_intervalBV_shift_from_zero {b c : ℝ} (hb : 0 ≤ b)
     (f : RightContinuousIntervalBV (0 + c) (b + c)) (hfc : Continuous f.toFun) :
     ∃ g : RightContinuousIntervalBV 0 b,
       (∀ t, g.toFun t = f.toFun
-        ⟨(t : ℝ) + c, by constructor <;> linarith [t.property.1, t.property.2]⟩) ∧
+        ⟨(t : ℝ) + c, ⟨add_le_add_left t.property.1 c, add_le_add_left t.property.2 c⟩⟩) ∧
       ∀ E : Set (Icc 0 b), MeasurableSet E →
         intervalStieltjesMeasure g E = intervalStieltjesMeasure f
           ((fun t : Icc 0 b ↦
-            ⟨(t : ℝ) + c, by constructor <;> linarith [t.property.1, t.property.2]⟩) '' E) := by
+            ⟨(t : ℝ) + c, ⟨add_le_add_left t.property.1 c,
+              add_le_add_left t.property.2 c⟩⟩) '' E) := by
   exact exists_intervalBV_shift_add (a := 0) (b := b) (c := c) hb f hfc
 
 end MovingSofa
@@ -3293,10 +3294,15 @@ noncomputable section
 
 namespace MovingSofa
 
+/-- Continuity and coordinatewise bounded variation of a constant planar path. -/
+theorem constBVPath_property (a b : ℝ) (p : Point) :
+    (fun _ : Set.Icc a b ↦ p) ∈ continuousBVSubmodule a b :=
+  ⟨continuous_const, fun _ ↦ by
+    simp [IsIntervalBoundedVariation, BoundedVariationOn, eVariationOn]⟩
+
 /-- The constant planar path, as a continuous path of bounded variation. -/
 def constBVPath (a b : ℝ) (p : Point) : ContinuousBVPaths a b :=
-  ⟨fun _ ↦ p, continuous_const, fun i ↦ by
-    simp [IsIntervalBoundedVariation, BoundedVariationOn, eVariationOn]⟩
+  ⟨fun _ ↦ p, constBVPath_property a b p⟩
 
 /-- View one coordinate of a continuous BV path as a right-continuous BV function. -/
 def continuousBVCoordinate {a b : ℝ} (x : ContinuousBVPaths a b) (i : Fin 2) :
@@ -4019,7 +4025,7 @@ theorem exists_cyclic_rotation_path {a b : ℝ} (hab : a ≤ b) (x : ContinuousB
       rotated.val = Function.concatUnitIntervals
         (x.val ∘ Set.Icc.convexComb s ⟨b, hab, le_rfl⟩)
         (x.val ∘ Set.Icc.convexComb ⟨a, le_rfl, hab⟩ s) ∧
-      IsPathConcatenation { a := 0, b := 2, ordered := by norm_num, path := rotated }
+      IsPathConcatenation { a := 0, b := 2, ordered := zero_le_two, path := rotated }
         ![ContinuousBVPaths.restrictionData x s ⟨b, hab, le_rfl⟩ s.property.2,
           ContinuousBVPaths.restrictionData x ⟨a, le_rfl, hab⟩ s s.property.1] := by
   let tail := ContinuousBVPaths.restrict x s ⟨b, hab, le_rfl⟩ s.property.2
@@ -4077,7 +4083,7 @@ theorem exists_cyclic_rotation_eq_concat {a b : ℝ} (hab : a ≤ b) (x : Contin
       rotated.val = Function.concatUnitIntervals
         (x.val ∘ Set.Icc.convexComb s ⟨b, hab, le_rfl⟩)
         (x.val ∘ Set.Icc.convexComb ⟨a, le_rfl, hab⟩ s) ∧
-      IsPathConcatenation { a := 0, b := 2, ordered := by norm_num, path := rotated }
+      IsPathConcatenation { a := 0, b := 2, ordered := zero_le_two, path := rotated }
         ![ContinuousBVPaths.restrictionData x s ⟨b, hab, le_rfl⟩ s.property.2,
           ContinuousBVPaths.restrictionData x ⟨a, le_rfl, hab⟩ s s.property.1] ∧
       curveAreaFunctional rotated = curveAreaFunctional x := by
@@ -4213,10 +4219,10 @@ def IsCurveAngleLift {a b : ℝ} (x : Set.Icc a b → Point) (p : Point)
     Real.cos (θ t) = (x t - p) 0 / ‖x t - p‖ ∧
     Real.sin (θ t) = (x t - p) 1 / ‖x t - p‖
 
+open Classical in
 /-- The angle-lift increment divided by `2π`, with value zero if no lift exists. -/
-def curveWinding {a b : ℝ} (hab : a ≤ b) (x : Set.Icc a b → Point) (p : Point) : ℝ := by
-  classical
-  exact if h : ∃ θ, IsCurveAngleLift x p θ then
+def curveWinding {a b : ℝ} (hab : a ≤ b) (x : Set.Icc a b → Point) (p : Point) : ℝ :=
+  if h : ∃ θ, IsCurveAngleLift x p θ then
     (h.choose ⟨b, hab, le_rfl⟩ - h.choose ⟨a, le_rfl, hab⟩) / (2 * Real.pi)
   else 0
 
@@ -5145,9 +5151,9 @@ theorem curveWinding_concatUnitIntervals
     {x y : Set.Icc (0 : ℝ) 1 → Point} {p : Point}
     {θ ψ : Set.Icc (0 : ℝ) 1 → ℝ}
     (hθ : IsCurveAngleLift x p θ) (hψ : IsCurveAngleLift y p ψ)
-    (hjoin : x ⟨1, by norm_num⟩ = y ⟨0, by norm_num⟩) :
-    curveWinding (by norm_num) (Function.concatUnitIntervals x y) p =
-      curveWinding (by norm_num) x p + curveWinding (by norm_num) y p := by
+    (hjoin : x ⟨1, zero_le_one, le_rfl⟩ = y ⟨0, le_rfl, zero_le_one⟩) :
+    curveWinding zero_le_two (Function.concatUnitIntervals x y) p =
+      curveWinding zero_le_one x p + curveWinding zero_le_one y p := by
   let δ := θ ⟨1, by norm_num⟩ - ψ ⟨0, by norm_num⟩
   have htrig (t : Set.Icc (0 : ℝ) 1) :
       Real.cos (ψ t + δ) = Real.cos (ψ t) ∧
@@ -5180,11 +5186,11 @@ theorem curveWinding_concat_of_cyclic_endpoints {a b : ℝ} (hab : a ≤ b)
     (hx : x ⟨a, le_rfl, hab⟩ = x ⟨b, hab, le_rfl⟩)
     (s : Set.Icc a b) (φ ψ : Set.Icc (0 : ℝ) 1 → Set.Icc a b)
     (hφ : Continuous φ) (hψ : Continuous ψ)
-    (hφ₀ : φ ⟨0, by norm_num⟩ = s)
-    (hφ₁ : φ ⟨1, by norm_num⟩ = ⟨b, hab, le_rfl⟩)
-    (hψ₀ : ψ ⟨0, by norm_num⟩ = ⟨a, le_rfl, hab⟩)
-    (hψ₁ : ψ ⟨1, by norm_num⟩ = s) :
-    curveWinding (by norm_num) (Function.concatUnitIntervals (x ∘ φ) (x ∘ ψ)) p =
+    (hφ₀ : φ ⟨0, le_rfl, zero_le_one⟩ = s)
+    (hφ₁ : φ ⟨1, zero_le_one, le_rfl⟩ = ⟨b, hab, le_rfl⟩)
+    (hψ₀ : ψ ⟨0, le_rfl, zero_le_one⟩ = ⟨a, le_rfl, hab⟩)
+    (hψ₁ : ψ ⟨1, zero_le_one, le_rfl⟩ = s) :
+    curveWinding zero_le_two (Function.concatUnitIntervals (x ∘ φ) (x ∘ ψ)) p =
       curveWinding hab x p := by
   have hjoin : (x ∘ φ) ⟨1, by norm_num⟩ = (x ∘ ψ) ⟨0, by norm_num⟩ := by
     simp only [Function.comp_apply, hφ₁, hψ₀]
@@ -5234,8 +5240,8 @@ theorem exists_oriented_cyclic_rotation {a b : ℝ} (hab : a ≤ b)
     (hx : IsOrientedJordanParametrization hab Γ ccw x.val)
     (s : Set.Icc a b) (has : a < s) (hsb : (s : ℝ) < b) :
     ∃ r : ContinuousBVPaths 0 2,
-      IsOrientedJordanParametrization (by norm_num) Γ ccw r.val ∧
-      r.val ⟨0, by norm_num⟩ = x.val s ∧
+      IsOrientedJordanParametrization zero_le_two Γ ccw r.val ∧
+      r.val ⟨0, le_rfl, zero_le_two⟩ = x.val s ∧
       curveAreaFunctional r = curveAreaFunctional x := by
   have hclosed := hx.2.2.2.2.1
   obtain ⟨r, hr, _, harea⟩ := exists_cyclic_rotation_eq_concat hab x s hclosed.symm
@@ -5273,7 +5279,7 @@ theorem exists_oriented_cyclic_rotation_eq_concat {a b : ℝ} (hab : a ≤ b)
     (hx : IsOrientedJordanParametrization hab Γ ccw x.val)
     (s : Set.Icc a b) (has : a < s) (hsb : (s : ℝ) < b) :
     ∃ r : ContinuousBVPaths 0 2,
-      IsOrientedJordanParametrization (by norm_num) Γ ccw r.val ∧
+      IsOrientedJordanParametrization zero_le_two Γ ccw r.val ∧
       r.val = Function.concatUnitIntervals
         (x.val ∘ Set.Icc.convexComb s ⟨b, hab, le_rfl⟩)
         (x.val ∘ Set.Icc.convexComb ⟨a, le_rfl, hab⟩ s) := by
@@ -6217,39 +6223,43 @@ namespace MovingSofa
 
 open MeasureTheory Set
 
+/-- Continuity and coordinatewise bounded variation of an affine segment. -/
+theorem lineSegmentBVPath_property (p q : Point) :
+    (Path.segment p q : Set.Icc (0 : ℝ) 1 → Point) ∈ continuousBVSubmodule 0 1 := by
+  constructor
+  · exact (Path.segment p q).continuous
+  · intro i
+    let C : NNReal := ⟨|q i - p i|, abs_nonneg _⟩
+    have hLip : LipschitzWith C (fun r : ℝ ↦ p i + r * (q i - p i)) := by
+      apply LipschitzWith.of_dist_le_mul
+      intro x y
+      simp only [Real.dist_eq]
+      change |(p i + x * (q i - p i)) - (p i + y * (q i - p i))| ≤
+        |q i - p i| * |x - y|
+      rw [show (p i + x * (q i - p i)) - (p i + y * (q i - p i)) =
+        (x - y) * (q i - p i) by ring, abs_mul, mul_comm]
+    have hid : BoundedVariationOn ((↑) : Set.Icc (0 : ℝ) 1 → ℝ) Set.univ := by
+      apply ((show Monotone ((↑) : Set.Icc (0 : ℝ) 1 → ℝ) from fun _ _ h ↦ h).monotoneOn
+        Set.univ).boundedVariationOn (C := 1)
+      intro t _
+      rw [abs_of_nonneg t.property.1]
+      exact t.property.2
+    have hbv := hLip.comp_boundedVariationOn hid
+    rw [show (fun t ↦ (Path.segment p q t) i) =
+        (fun r : ℝ ↦ p i + r * (q i - p i)) ∘ ((↑) : Set.Icc (0 : ℝ) 1 → ℝ) by
+      funext t
+      simp only [Path.segment_apply, AffineMap.lineMap_apply_module', PiLp.add_apply,
+        PiLp.smul_apply,
+        PiLp.sub_apply, smul_eq_mul, Function.comp_apply]
+      change (t : ℝ) * (q i - p i) + p i =
+        p i + (t : ℝ) * (q i - p i)
+      ring]
+    exact hbv
+
 /-- The affine segment from `p` to `q`, bundled as a continuous BV path. -/
 def lineSegmentBVPath (p q : Point) : ContinuousBVPaths 0 1 where
   val := Path.segment p q
-  property := by
-    constructor
-    · exact (Path.segment p q).continuous
-    · intro i
-      let C : NNReal := ⟨|q i - p i|, abs_nonneg _⟩
-      have hLip : LipschitzWith C (fun r : ℝ ↦ p i + r * (q i - p i)) := by
-        apply LipschitzWith.of_dist_le_mul
-        intro x y
-        simp only [Real.dist_eq]
-        change |(p i + x * (q i - p i)) - (p i + y * (q i - p i))| ≤
-          |q i - p i| * |x - y|
-        rw [show (p i + x * (q i - p i)) - (p i + y * (q i - p i)) =
-          (x - y) * (q i - p i) by ring, abs_mul, mul_comm]
-      have hid : BoundedVariationOn ((↑) : Set.Icc (0 : ℝ) 1 → ℝ) Set.univ := by
-        apply ((show Monotone ((↑) : Set.Icc (0 : ℝ) 1 → ℝ) from fun _ _ h ↦ h).monotoneOn
-          Set.univ).boundedVariationOn (C := 1)
-        intro t _
-        rw [abs_of_nonneg t.property.1]
-        exact t.property.2
-      have hbv := hLip.comp_boundedVariationOn hid
-      rw [show (fun t ↦ (Path.segment p q t) i) =
-          (fun r : ℝ ↦ p i + r * (q i - p i)) ∘ ((↑) : Set.Icc (0 : ℝ) 1 → ℝ) by
-        funext t
-        simp only [Path.segment_apply, AffineMap.lineMap_apply_module', PiLp.add_apply,
-          PiLp.smul_apply,
-          PiLp.sub_apply, smul_eq_mul, Function.comp_apply]
-        change (t : ℝ) * (q i - p i) + p i =
-          p i + (t : ℝ) * (q i - p i)
-        ring]
-      exact hbv
+  property := lineSegmentBVPath_property p q
 
 /-- The affine parametrization of an oriented segment, evaluated. -/
 theorem lineSegmentBVPath_apply (p q : Point) (s : Set.Icc (0 : ℝ) 1) :
@@ -9830,7 +9840,7 @@ theorem convexBody_radial_boundary (K : ConvexBody Point) (o : Point)
       (∀ t : Set.Icc (0 : ℝ) (2 * Real.pi),
         γ.val t = o + ρ (normalVector ((t : ℝ) : Real.Angle)) •
           normalVector ((t : ℝ) : Real.Angle)) ∧
-      IsOrientedJordanParametrization (by positivity)
+      IsOrientedJordanParametrization (mul_nonneg zero_le_two Real.pi_pos.le)
         (frontier (K : Set Point)) true γ.val ∧
       jordanInterior (frontier (K : Set Point)) = interior (K : Set Point) := by
   obtain ⟨ρ, e, C, hρ, he, hC⟩ := exists_radial_homeomorph K.convex K.isCompact.isBounded o ho

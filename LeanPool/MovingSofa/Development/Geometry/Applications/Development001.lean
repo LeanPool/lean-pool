@@ -1014,11 +1014,11 @@ theorem tailFanPoint_identities
     (K : RightAngleCapSpace) (B D : ConvexBody Point) {r l : ℝ}
     (hr : r ∈ Set.Ioo 0 (Real.pi / 2)) (hl : l ∈ Set.Ioo 0 (Real.pi / 2))
     (hB1 : supportValue (B : Set Point) ((Real.pi + r : ℝ) : Real.Angle) =
-      1 - supportValue (K.1 : Set Point) ((r : ℝ) : Real.Angle))
+      1 - supportValue (K.val : Set Point) ((r : ℝ) : Real.Angle))
     (hB2 : supportValue (B : Set Point) ((3 * Real.pi / 2 : ℝ) : Real.Angle) = 0)
     (hD1 : supportValue (D : Set Point) ((3 * Real.pi / 2 : ℝ) : Real.Angle) = 0)
     (hD2 : supportValue (D : Set Point) ((3 * Real.pi / 2 + l : ℝ) : Real.Angle) =
-      1 - supportValue (K.1 : Set Point) ((Real.pi / 2 + l : ℝ) : Real.Angle)) :
+      1 - supportValue (K.val : Set Point) ((Real.pi / 2 + l : ℝ) : Real.Angle)) :
     supportingIntersection B ((Real.pi + r : ℝ) : Real.Angle)
         ((3 * Real.pi / 2 : ℝ) : Real.Angle) = (wedgeEndpoints K r).1 ∧
     supportingIntersection D ((3 * Real.pi / 2 : ℝ) : Real.Angle)
@@ -1059,34 +1059,34 @@ theorem tailFanPoint_identities
       tangentVector ((l : ℝ) : Real.Angle) := by
     rw [hcast _ _ (show Real.pi / 2 + l = l + Real.pi / 2 by ring),
       normalVector_add_pi_div_two_real]
-  have hKl : supportValue (K.1 : Set Point) ((l + Real.pi / 2 : ℝ) : Real.Angle) =
-      supportValue (K.1 : Set Point) ((Real.pi / 2 + l : ℝ) : Real.Angle) := by
+  have hKl : supportValue (K.val : Set Point) ((l + Real.pi / 2 : ℝ) : Real.Angle) =
+      supportValue (K.val : Set Point) ((Real.pi / 2 + l : ℝ) : Real.Angle) := by
     rw [hcast _ _ (show l + Real.pi / 2 = Real.pi / 2 + l by ring)]
   -- the two fan points
   have h1 : inner ℝ (wedgeEndpoints K r).1 (normalVector ((r : ℝ) : Real.Angle)) =
-      supportValue (K.1 : Set Point) ((r : ℝ) : Real.Angle) - 1 := by
-    change inner ℝ (((supportValue (K.1 : Set Point) ((r : ℝ) : Real.Angle) - 1) /
+      supportValue (K.val : Set Point) ((r : ℝ) : Real.Angle) - 1 := by
+    change inner ℝ (((supportValue (K.val : Set Point) ((r : ℝ) : Real.Angle) - 1) /
       Real.cos r) • normalVector 0) _ = _
     rw [real_inner_smul_left, ← Real.Angle.coe_zero, inner_normalVector_normalVector,
       zero_sub, Real.cos_neg]
     field_simp
   have h2 : inner ℝ (wedgeEndpoints K r).1
       (normalVector ((Real.pi / 2 : ℝ) : Real.Angle)) = 0 := by
-    change inner ℝ (((supportValue (K.1 : Set Point) ((r : ℝ) : Real.Angle) - 1) /
+    change inner ℝ (((supportValue (K.val : Set Point) ((r : ℝ) : Real.Angle) - 1) /
       Real.cos r) • normalVector 0) _ = _
     rw [real_inner_smul_left, ← Real.Angle.coe_zero, inner_normalVector_normalVector,
       zero_sub, Real.cos_neg, Real.cos_pi_div_two, mul_zero]
   have h5 : inner ℝ (wedgeEndpoints K l).2
       (normalVector ((Real.pi / 2 + l : ℝ) : Real.Angle)) =
-      supportValue (K.1 : Set Point) ((Real.pi / 2 + l : ℝ) : Real.Angle) - 1 := by
-    change inner ℝ (((supportValue (K.1 : Set Point) ((l + Real.pi / 2 : ℝ) : Real.Angle) - 1) /
+      supportValue (K.val : Set Point) ((Real.pi / 2 + l : ℝ) : Real.Angle) - 1 := by
+    change inner ℝ (((supportValue (K.val : Set Point) ((l + Real.pi / 2 : ℝ) : Real.Angle) - 1) /
       Real.cos (Real.pi / 2 - l)) • tangentVector ((Real.pi / 2 : ℝ) : Real.Angle)) _ = _
     rw [real_inner_smul_left, inner_tangentVector_normalVector_real,
       Real.cos_pi_div_two_sub, hKl, show Real.pi / 2 + l - Real.pi / 2 = l by ring]
     field_simp
   have h6 : inner ℝ (wedgeEndpoints K l).2
       (normalVector ((Real.pi / 2 : ℝ) : Real.Angle)) = 0 := by
-    change inner ℝ (((supportValue (K.1 : Set Point) ((l + Real.pi / 2 : ℝ) : Real.Angle) - 1) /
+    change inner ℝ (((supportValue (K.val : Set Point) ((l + Real.pi / 2 : ℝ) : Real.Angle) - 1) /
       Real.cos (Real.pi / 2 - l)) • tangentVector ((Real.pi / 2 : ℝ) : Real.Angle)) _ = _
     rw [real_inner_smul_left, inner_tangentVector_normalVector_real, sub_self,
       Real.sin_zero, mul_zero]
@@ -1099,7 +1099,7 @@ theorem tailFanPoint_identities
     exact ne_of_gt hsinl
   have h3 : inner ℝ (supportingIntersection B ((Real.pi + r : ℝ) : Real.Angle)
       ((3 * Real.pi / 2 : ℝ) : Real.Angle)) (normalVector ((r : ℝ) : Real.Angle)) =
-      supportValue (K.1 : Set Point) ((r : ℝ) : Real.Angle) - 1 := by
+      supportValue (K.val : Set Point) ((r : ℝ) : Real.Angle) - 1 := by
     have h := supportingIntersection_inner_left B (Real.pi + r) (3 * Real.pi / 2)
     rw [hnr, inner_neg_right, hB1] at h
     linarith only [h]
@@ -1112,7 +1112,7 @@ theorem tailFanPoint_identities
   have h7 : inner ℝ (supportingIntersection D ((3 * Real.pi / 2 : ℝ) : Real.Angle)
       ((3 * Real.pi / 2 + l : ℝ) : Real.Angle))
       (normalVector ((Real.pi / 2 + l : ℝ) : Real.Angle)) =
-      supportValue (K.1 : Set Point) ((Real.pi / 2 + l : ℝ) : Real.Angle) - 1 := by
+      supportValue (K.val : Set Point) ((Real.pi / 2 + l : ℝ) : Real.Angle) - 1 := by
     have h := supportingIntersection_inner_right D (3 * Real.pi / 2)
       (3 * Real.pi / 2 + l) hs2
     rw [hn32l, inner_neg_right, hD2] at h
@@ -1125,14 +1125,14 @@ theorem tailFanPoint_identities
     linarith only [h]
   -- the cap corners and the tail vertices
   have h9 : inner ℝ (capInnerCorner K r) (normalVector ((r : ℝ) : Real.Angle)) =
-      supportValue (K.1 : Set Point) ((r : ℝ) : Real.Angle) - 1 := (inner_capInnerCorner K r).1
+      supportValue (K.val : Set Point) ((r : ℝ) : Real.Angle) - 1 := (inner_capInnerCorner K r).1
   have h13 : inner ℝ (capInnerCorner K l)
       (normalVector ((Real.pi / 2 + l : ℝ) : Real.Angle)) =
-      supportValue (K.1 : Set Point) ((Real.pi / 2 + l : ℝ) : Real.Angle) - 1 := by
+      supportValue (K.val : Set Point) ((Real.pi / 2 + l : ℝ) : Real.Angle) - 1 := by
     rw [hnl, (inner_capInnerCorner K l).2, hKl]
   have h10 : inner ℝ (edgeVertices B ((Real.pi + r : ℝ) : Real.Angle)).1
       (normalVector ((r : ℝ) : Real.Angle)) =
-      supportValue (K.1 : Set Point) ((r : ℝ) : Real.Angle) - 1 := by
+      supportValue (K.val : Set Point) ((r : ℝ) : Real.Angle) - 1 := by
     have h : inner ℝ (edgeVertices B ((Real.pi + r : ℝ) : Real.Angle)).1
         (normalVector ((Real.pi + r : ℝ) : Real.Angle)) =
         supportValue (B : Set Point) ((Real.pi + r : ℝ) : Real.Angle) :=
@@ -1157,7 +1157,7 @@ theorem tailFanPoint_identities
     linarith only [h]
   have h14 : inner ℝ (edgeVertices D ((3 * Real.pi / 2 + l : ℝ) : Real.Angle)).2
       (normalVector ((Real.pi / 2 + l : ℝ) : Real.Angle)) =
-      supportValue (K.1 : Set Point) ((Real.pi / 2 + l : ℝ) : Real.Angle) - 1 := by
+      supportValue (K.val : Set Point) ((Real.pi / 2 + l : ℝ) : Real.Angle) - 1 := by
     have h : inner ℝ (edgeVertices D ((3 * Real.pi / 2 + l : ℝ) : Real.Angle)).2
         (normalVector ((3 * Real.pi / 2 + l : ℝ) : Real.Angle)) =
         supportValue (D : Set Point) ((3 * Real.pi / 2 + l : ℝ) : Real.Angle) :=
@@ -1189,11 +1189,11 @@ theorem upperBoundQ_decomposition (X : CapTailSpace) :
   obtain ⟨hr, hl, -⟩ := paperGerverConstants_snd_mem_Ioo
   have hcast : ∀ a b : ℝ, a = b → ((a : ℝ) : Real.Angle) = ((b : ℝ) : Real.Angle) :=
     fun a b h => by rw [h]
-  have htop : supportValue (X.cap.1.1 : Set Point) ((Real.pi / 2 : ℝ) : Real.Angle) = 1 :=
-    X.cap.1.property.2.2.2.1
+  have htop : supportValue (X.cap.val.val : Set Point) ((Real.pi / 2 : ℝ) : Real.Angle) = 1 :=
+    X.cap.val.property.2.2.2.1
   have hB1 : supportValue (X.rightBody : Set Point)
       ((Real.pi + paperGerverConstants.2.1 : ℝ) : Real.Angle) =
-      1 - supportValue (X.cap.1.1 : Set Point)
+      1 - supportValue (X.cap.val.val : Set Point)
         ((paperGerverConstants.2.1 : ℝ) : Real.Angle) := by
     have h := X.right_eq paperGerverConstants.2.1 (by simp)
     linarith only [h]
@@ -1210,7 +1210,7 @@ theorem upperBoundQ_decomposition (X : CapTailSpace) :
     linarith only [h]
   have hD2 : supportValue (X.leftBody : Set Point)
       ((3 * Real.pi / 2 + paperGerverConstants.2.2 : ℝ) : Real.Angle) =
-      1 - supportValue (X.cap.1.1 : Set Point)
+      1 - supportValue (X.cap.val.val : Set Point)
         ((Real.pi / 2 + paperGerverConstants.2.2 : ℝ) : Real.Angle) := by
     have h := X.left_eq paperGerverConstants.2.2 (by simp)
     linarith only [h]
@@ -4095,7 +4095,7 @@ theorem gerver_canonical_paper_literal :
       rotateTranslate (t : Real.Angle) (GerversSofa.p t) '' S =
         (fun s ↦ rotationMap (t : Real.Angle) s + paperGerverPath t) '' S := by
     intro t ht S
-    apply Set.image_congr'
+    apply Set.image_congr' rfl
     intro s
     rw [hrt, canonical_path_rotation_eq_paper t ht]
   -- Membership in a rotated-translated coordinate region is read off in the moving frame.
@@ -4408,8 +4408,8 @@ private theorem gerver_literal_standard_position
     intro r
     rintro _ ⟨z, hz, rfl⟩
     have ht : r.val * (Real.pi / 2) ∈ Set.Icc (0 : ℝ) (Real.pi / 2) :=
-      ⟨mul_nonneg r.2.1 hTpos.le, by
-        nlinarith only [hTpos, r.2.2]⟩
+      ⟨mul_nonneg r.property.1 hTpos.le, by
+        nlinarith only [hTpos, r.property.2]⟩
     have hzP : z ∈ paperGerverSofa := by rw [paperGerverSofa_eq_literal]; exact hz
     obtain ⟨w, hw, hwz⟩ :=
       Set.mem_iInter₂.1 hzP.2 (r.val * (Real.pi / 2)) ht
@@ -4566,7 +4566,7 @@ theorem gerver_capSupport_identification :
     · rintro ⟨hy, h⟩
       exact ⟨hy, fun t ht => h ⟨t, ht⟩⟩
     · rintro ⟨hy, h⟩
-      exact ⟨hy, fun t => h t.val t.2⟩
+      exact ⟨hy, fun t => h t.val t.property⟩
   -- ### The two normalizing contacts
   have halpha0 : (paperGerverVelocityComponents 0).1 = 0 := by
     rw [paperGerverVelocityComponents_eq_alphaBetaAt 0 h0mem]
@@ -4729,11 +4729,11 @@ theorem gerver_paperNiche_identification :
   have hhallG : ∀ t ∈ Set.Icc (0 : ℝ) (Real.pi / 2),
       supportingHallway paperGerverSofa (t : Real.Angle) =
         (fun p ↦ rotationMap (t : Real.Angle) p + paperGerverPath t) '' hallway :=
-    fun t ht => Set.image_congr' (hplaceG t ht)
+    fun t ht => Set.image_congr' rfl (hplaceG t ht)
   have hhallK : ∀ t ∈ Set.Icc (0 : ℝ) (Real.pi / 2),
       supportingHallway gerverOuterCap (t : Real.Angle) =
         (fun p ↦ rotationMap (t : Real.Angle) p + paperGerverPath t) '' hallway :=
-    fun t ht => Set.image_congr' (hplaceK t ht)
+    fun t ht => Set.image_congr' rfl (hplaceK t ht)
   -- ### The monotonization fixed point
   have hmono : monotonization paperGerverSofa (Real.pi / 2) = paperGerverSofa := by
     rw [monotonization, Set.iInter₂_congr hhallG]
