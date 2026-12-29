@@ -99,22 +99,15 @@ def referenceMeasure (n : ℕ) : Measure X :=
   (selectVolume (referenceDensity X n)).val
 end
 
-/-- The volume paired with its defining equation, kept opaque. -/
-opaque volumeWithEquation (ρ : Density X n ℝ) :
-    {μ : Measure X // μ = (referenceMeasure X n).withDensity
-      (fun x => ENNReal.ofReal (ρ.ratio (referenceDensity X n) x))} :=
-  ⟨_, rfl⟩
-
 /-- Positive part, as a measure. -/
-def volume (ρ : Density X n ℝ) : Measure X := (volumeWithEquation ρ).val
+@[no_expose] def volume (ρ : Density X n ℝ) : Measure X :=
+  (referenceMeasure X n).withDensity fun x => ENNReal.ofReal (ρ.ratio (referenceDensity X n) x)
 
 theorem volume_def (ρ : Density X n ℝ) :
     volume ρ =
       (referenceMeasure X n).withDensity
         (fun x => ENNReal.ofReal (ρ.ratio (referenceDensity X n) x)) :=
-  (volumeWithEquation ρ).property
-
-attribute [irreducible, eqns volume_def] volume
+  (rfl)
 
 /-- Integrability of the coefficient of a density against the associated reference measure. -/
 def Integrable (ρ : Density X n V) (s : Set X) : Prop :=
