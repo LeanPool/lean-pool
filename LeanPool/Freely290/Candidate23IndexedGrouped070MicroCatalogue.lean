@@ -276,9 +276,9 @@ def candidate23IndexedGrouped070MicroEntryChunk1 :
 -/
 def candidate23IndexedGrouped070MicroEntry (r : Fin 65) :
     IndexedPeriodicCosetWindow Candidate23FullUpgradeCode 963 :=
-  
+
     (
-      
+
         (candidate23IndexedGrouped070MicroEntryChunk0 ++
           candidate23IndexedGrouped070MicroEntryChunk1).toArray :
         Array (IndexedPeriodicCosetWindow Candidate23FullUpgradeCode 963)).getD

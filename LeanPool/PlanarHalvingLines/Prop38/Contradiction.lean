@@ -180,7 +180,8 @@ private theorem hypEq5_7_fam (hd : dExp < 1) (M : TreeModel) (σ : SegPar) (Pa :
     hc2 := hc2 }
 
 open Classical in
-/-- For each flag, at most one selected segment `l` has `al (l + 1)` below a third of the threshold. -/
+/-- For each flag, at most one selected segment `l` has `al (l + 1)` below a third of the
+threshold. -/
 private theorem sum_selected_lt_third_le_one (hnextS : NextSegStmt) (M : TreeModel) (σ : SegPar)
     (Pa : Params) (n : ℕ) [NeZero n] (hct : 0 < -Real.logb 2 (1 - σ.lam0) * σ.K)
     (ω : Choices.Draw n Pa.nR Pa.J) (g : M.Φ) :

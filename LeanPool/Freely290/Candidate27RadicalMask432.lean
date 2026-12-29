@@ -2945,7 +2945,7 @@ private def candidate27RadicalMask432StartPackedChunk2 : List ℕ :=
     0]
 
 private def candidate27RadicalMask432StartPacked : Array ℕ :=
-  
+
     (candidate27RadicalMask432StartPackedChunk0 ++ candidate27RadicalMask432StartPackedChunk1 ++
       candidate27RadicalMask432StartPackedChunk2).toArray
 private def candidate27RadicalMask432Start (r : Fin 7084) : ℕ :=

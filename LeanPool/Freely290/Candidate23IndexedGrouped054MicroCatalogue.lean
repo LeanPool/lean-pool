@@ -622,9 +622,9 @@ def candidate23IndexedGrouped054MicroEntryChunk3 :
 -/
 def candidate23IndexedGrouped054MicroEntry (r : Fin 154) :
     IndexedPeriodicCosetWindow Candidate23FullUpgradeCode 963 :=
-  
+
     (
-      
+
         (candidate23IndexedGrouped054MicroEntryChunk0 ++
           candidate23IndexedGrouped054MicroEntryChunk1 ++
           candidate23IndexedGrouped054MicroEntryChunk2 ++

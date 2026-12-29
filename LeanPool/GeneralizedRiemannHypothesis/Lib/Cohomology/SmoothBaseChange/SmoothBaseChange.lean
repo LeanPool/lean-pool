@@ -49,7 +49,7 @@ lemma ComparedTheory.mem_of_isClosedClass_of_isCharting [PreValuationRing A] {P}
     _ ·))
   have ⟨s, e⟩ := finite_cover_nhds (isOpen_basicOpen.mem_nhds ∘' n)
   exact b.2 ((D.isGood_iff_of_locally_bijective (⨆ p : s, testUnitLocus (a p)).ι fun c φ m M ↦
-    (iUnion₂_eq_univ_iff.1 e (comap φ.down.hom'.toRingHom ⟨m, M.isPrime⟩)).elim fun _ ↦ 
+    (iUnion₂_eq_univ_iff.1 e (comap φ.down.hom'.toRingHom ⟨m, M.isPrime⟩)).elim fun _ ↦
       (⟨_, ·.2, by aesop⟩)).1
     (b.1 (c.freeAb_iSup {testUnitLocus (a p * f) | (p) (f)} (fun
       | _, ⟨p, f, rfl⟩ => ((fun x ↦ (k p).of_isLocalizationAway (Sₛ := Away x) x)

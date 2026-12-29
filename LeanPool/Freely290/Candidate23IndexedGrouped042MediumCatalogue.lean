@@ -472,9 +472,9 @@ def candidate23IndexedGrouped042MediumEntryChunk2 :
 -/
 def candidate23IndexedGrouped042MediumEntry (r : Fin 99) :
     IndexedPeriodicCosetWindow Candidate23FullUpgradeCode 963 :=
-  
+
     (
-      
+
         (candidate23IndexedGrouped042MediumEntryChunk0 ++
           candidate23IndexedGrouped042MediumEntryChunk1 ++
           candidate23IndexedGrouped042MediumEntryChunk2).toArray :

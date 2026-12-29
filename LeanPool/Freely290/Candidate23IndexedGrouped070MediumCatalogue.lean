@@ -928,9 +928,9 @@ def candidate23IndexedGrouped070MediumEntryChunk5 :
 -/
 def candidate23IndexedGrouped070MediumEntry (r : Fin 207) :
     IndexedPeriodicCosetWindow Candidate23FullUpgradeCode 963 :=
-  
+
     (
-      
+
         (candidate23IndexedGrouped070MediumEntryChunk0 ++
           candidate23IndexedGrouped070MediumEntryChunk1 ++
           candidate23IndexedGrouped070MediumEntryChunk2 ++

@@ -895,9 +895,9 @@ def candidate27KernelGrouped17794Genus1Q14ValChunk2 : List ℕ :=
 genus certificate.
 -/
 def candidate27KernelGrouped17794Genus1Q14Val (i : Fin 109) : ℕ :=
-  
+
     (
-      
+
         (candidate27KernelGrouped17794Genus1Q14ValChunk0 ++
           candidate27KernelGrouped17794Genus1Q14ValChunk1 ++
           candidate27KernelGrouped17794Genus1Q14ValChunk2).toArray :

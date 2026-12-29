@@ -106,7 +106,7 @@ theorem drivenContinuous_norm_le_until_hitting {Ω E : Type*} [NormedAddCommGrou
   obtain ⟨j, hj, hjr⟩ := intermediate_value_Icc (bot_le : (0 : ℝ≥0) ≤ t)
     hu.norm.continuousOn ⟨h0, hrt.le⟩
   have hjt : j < t := lt_of_le_of_ne hj.2 (by intro he; rw [he] at hjr; linarith)
-  have hjT : j ≤ T := hj.2.trans (ht.trans 
+  have hjT : j ≤ T := hj.2.trans (ht.trans
     (Function.hittingBtwn_le (u · ω) {x | r ≤ ‖x‖} 0 T))
   have hτj := Function.hittingBtwn_le_of_mem' (f := (u · ω)) (A := {x | r ≤ ‖x‖})
     (t₀ := 0) (t₁ := T) (t := j) hj.1 hjT (show u j ω ∈ {x | r ≤ ‖x‖} from hjr.ge)

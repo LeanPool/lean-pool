@@ -413,7 +413,7 @@ private def candidate23DiscriminantSquaresChunk1 : List ℕ :=
             ]]
 
 private def candidate23DiscriminantSquares (r : ℕ) : ℕ :=
-  
+
     ((candidate23DiscriminantSquaresChunk0 ++ candidate23DiscriminantSquaresChunk1).toArray :
         Array ℕ).getD
     r 0

@@ -7392,7 +7392,7 @@ private def candidate27AlternateSparse454Via20254HeadPackedChunk4 : List ℕ :=
     0, 1067605313265940299776, 0, 0, 0, 949248, 1176379757011796884588940574588928, 0, 0]
 
 private def candidate27AlternateSparse454Via20254HeadPacked : Array ℕ :=
-  
+
     (candidate27AlternateSparse454Via20254HeadPackedChunk0 ++
       candidate27AlternateSparse454Via20254HeadPackedChunk1 ++
       candidate27AlternateSparse454Via20254HeadPackedChunk2 ++

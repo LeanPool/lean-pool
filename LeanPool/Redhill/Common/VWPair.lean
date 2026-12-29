@@ -69,7 +69,8 @@ lemma nonempty_double_not_dvd (hp : 3 ≤ p) :
       {i : Fin p | i ∉ ({-Fin.ofNat p v, -Fin.ofNat p w} : Finset (Fin p))} := by
     ext i
     simp only [mem_filter_univ, rearr, mem_insert, mem_singleton, not_or]
-  rw [hset, filter_notMem_eq_sdiff, ← card_pos, card_sdiff_of_subset (subset_univ _), Finset.card_univ,
+  rw [hset, filter_notMem_eq_sdiff, ← card_pos, card_sdiff_of_subset (subset_univ _),
+    Finset.card_univ,
     Fintype.card_fin]
   grind
 
