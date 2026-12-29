@@ -44,7 +44,7 @@ theorem high_expansion (J : ℕ) (C c K : ℝ) (p q N m : ℕ) (X : ℝ) (n : �
           (m : ℝ)*(scaleSequence J X n/((J+n : ℕ) : ℝ)^(7/2 : ℝ)) +
           (N : ℝ)*(c*(scaleSequence J X n/((J-1+n : ℕ) : ℝ)^3))) := by
   simp only [highMajorant,parameterEnvelope,supportScale,frequency,mul_pow,
-    ← pow_mul,exp_add,exp_nat_mul,neg_div,exp_neg,inv_inv]
+    ← pow_mul,exp_add,exp_natCast_mul,neg_div,exp_neg,inv_inv]
   ring
 
 theorem mean_expansion (J : ℕ) (C c K : ℝ) (p q N m : ℕ) (X : ℝ) (n : ℕ) :
@@ -55,9 +55,9 @@ theorem mean_expansion (J : ℕ) (C c K : ℝ) (p q N m : ℕ) (X : ℝ) (n : �
           (N : ℝ)*(c*(scaleSequence J X n/((J-1+n : ℕ) : ℝ)^3))) := by
   have he (x : ℝ) : exp (-2*x)=((exp x)^2)⁻¹ := by
     rw [show -2*x=-(2*x) by ring,exp_neg,show (2 : ℝ)*x=(2 : ℕ)*x by norm_num,
-      exp_nat_mul]
+      exp_natCast_mul]
   simp only [meanMajorant,parameterEnvelope,supportScale,frequency,mul_pow,
-    ← pow_mul,exp_add,exp_nat_mul,neg_div,exp_neg,inv_inv,he]
+    ← pow_mul,exp_add,exp_natCast_mul,neg_div,exp_neg,inv_inv,he]
   ring
 
 theorem current_real_power_le_previous (J : ℕ) (hJ : 2 ≤ J)

@@ -92,7 +92,7 @@ theorem normalized_right (t : Icc (0 : ℝ) A.T) (x : Space) :
 
 theorem normalized_continuous : Continuous (Function.uncurry I.normalized) :=
   (A.packetInverse_joint_continuous I.field I.continuous).comp
-    ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+    ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd)
 
 /-- Restrict time, bundling `field`, `left_inverse`, `right_inverse`, `continuous`. -/
 def restrictTime (S : ℝ) (hS : 0 < S) (hST : S ≤ A.T) :

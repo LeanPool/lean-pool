@@ -143,7 +143,7 @@ theorem frame_forcingLinear_jets (hd : FrameJets U d) :
     PolynomialJets U (fun i => frameForcingLinear (d i)) := by
   have hc (k : Fin 3) :=
     (hd.forcing (PolynomialJets.const_fixed (ProblemStatement.coordinateVector k))).clm
-      (ContinuousLinearMap.smulRightL ℝ ProblemStatement.Space PrimaryODE.State
+      (ContinuousLinearMap.smulRightL ℝ ℝ ℝ ProblemStatement.Space PrimaryODE.State
         (EuclideanSpace.proj k))
   apply ((hc 0).add (hc 1) |>.add (hc 2)).congr
   intro i z hz

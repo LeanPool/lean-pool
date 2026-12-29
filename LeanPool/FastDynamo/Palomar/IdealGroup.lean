@@ -114,7 +114,7 @@ theorem mFourierCoeff_challengeIdealGroup_sub (B : L2σ) (m : Fin 3 → ℤ) (i 
       funext fun τ ↦ (idealInductionRHSCLM_apply m i _).symm
     rw [e]
     exact (idealInductionRHSCLM m i).continuous.comp
-      (continuous_subtype_val.comp (continuous_challengeIdealGroup_apply B))
+      (continuous_subtypeVal.comp (continuous_challengeIdealGroup_apply B))
   set X : ℝ → ℂ := fun r ↦ mFourierCoeff (fun x ↦ (challengeIdealGroup r B : L2) x i) m
   have h0 : ∀ r, X r - X 0 = ∫ τ in (0 : ℝ)..r, f τ := by
     intro r

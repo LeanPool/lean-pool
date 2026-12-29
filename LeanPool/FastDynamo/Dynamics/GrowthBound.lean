@@ -275,9 +275,9 @@ of any eigenvalue, with no semigroup and no uniqueness hypothesis.
 def strongSolutionGrowthFloor (A : DomainOperator X D) : EReal :=
   ⨆ w : {w : ℝ → D // A.IsForwardStrongSolution w ∧ A.embedding (w 0) ≠ 0},
     Filter.limsup
-      (fun t : ℝ ↦ if ‖A.embedding (w.1 t)‖ = 0 then (⊥ : EReal)
+      (fun t : ℝ ↦ if ‖A.embedding (w.val t)‖ = 0 then (⊥ : EReal)
         else ((t⁻¹ *
-          Real.log (‖A.embedding (w.1 t)‖ / ‖A.embedding (w.1 0)‖) : ℝ) : EReal))
+          Real.log (‖A.embedding (w.val t)‖ / ‖A.embedding (w.val 0)‖) : ℝ) : EReal))
       Filter.atTop
 
 /--

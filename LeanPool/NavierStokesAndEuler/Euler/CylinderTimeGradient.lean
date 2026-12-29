@@ -31,10 +31,10 @@ coordinateEquiv.symm.toContinuousLinearMap`. -/
 def tangentCoordinate (i : Fin 4) : LiftTangent →L[ℝ] ℝ :=
   (EuclideanSpace.proj i).comp coordinateEquiv.symm.toContinuousLinearMap
 
-/-- From coordinates, given by `∑ i : Fin 4, (ContinuousLinearMap.smulRightL ℝ LiftTangent Space
+/-- From coordinates, given by `∑ i : Fin 4, (ContinuousLinearMap.smulRightL ℝ ℝ ℝ LiftTangent Space
 (tangentCoordinate i)).comp (ContinuousLinearMap.proj i)`. -/
 def fromCoordinates : (Fin 4 → Space) →L[ℝ] (LiftTangent →L[ℝ] Space) :=
-  ∑ i : Fin 4, (ContinuousLinearMap.smulRightL ℝ LiftTangent Space (tangentCoordinate i)).comp
+  ∑ i : Fin 4, (ContinuousLinearMap.smulRightL ℝ ℝ ℝ LiftTangent Space (tangentCoordinate i)).comp
     (ContinuousLinearMap.proj i)
 
 theorem fromCoordinates_apply (u : Fin 4 → Space) (v : LiftTangent) :

@@ -285,7 +285,7 @@ vanishes, and inside it the Euclidean radius is at most `2 (1 + h) ell_n`. -/
 theorem norm_cellTransverseDisplacement_le_ell (n : ℕ) (t : ℝ) (x : ℝ × ℝ) :
     ‖cellTransverseDisplacement h P angularSpeed n t x‖ ≤
       2 * (|t| * |angularSpeed| * ((1 + (h : ℝ)) * P.scaleFamily.ell n)) := by
-  have hhpos : (0 : ℝ) < (h : ℝ) := h.2.1
+  have hhpos : (0 : ℝ) < (h : ℝ) := h.property.1
   have hell := P.scaleFamily.ell_pos n
   by_cases hcore : x ∈ P.scaleFamily.localCoreDisk (1 + (h : ℝ)) n
   · have hxc : ‖x - P.scaleFamily.cellCenter n‖ < (1 + (h : ℝ)) * P.scaleFamily.ell n := by

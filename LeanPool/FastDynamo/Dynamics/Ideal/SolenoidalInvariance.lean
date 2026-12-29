@@ -352,7 +352,7 @@ def idealGroup (t : ℝ) :
     (fun hinv ↦ ContinuousLinearMap.codRestrict
       ((idealTransport h P angularSpeed axialSpeed tau t).comp
         (Submodule.subtypeL literalSolenoidalSubspace)) literalSolenoidalSubspace
-      fun B ↦ hinv (B : LiteralC3L2) B.2)
+      fun B ↦ hinv (B : LiteralC3L2) B.property)
     fun _ ↦ 0
 
 /-- Whenever the transport preserves the solenoidal subspace, the group is its corestriction. -/
@@ -363,7 +363,7 @@ theorem idealGroup_eq_codRestrict {t : ℝ}
       ContinuousLinearMap.codRestrict
         ((idealTransport h P angularSpeed axialSpeed tau t).comp
           (Submodule.subtypeL literalSolenoidalSubspace)) literalSolenoidalSubspace
-        fun B ↦ hinv (B : LiteralC3L2) B.2 :=
+        fun B ↦ hinv (B : LiteralC3L2) B.property :=
   dite_eq_left hinv
 
 /-- The group acts by the ideal transport. -/

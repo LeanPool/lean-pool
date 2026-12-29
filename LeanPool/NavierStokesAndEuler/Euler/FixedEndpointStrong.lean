@@ -136,7 +136,7 @@ theorem coordinateSlope_h1 (ξ : U) :
   let v := coordinateVelocityPath T hT Q Q₁ c hc hQ H u
   have hv := coordinateVelocityPath_continuous T hT Q Q₁ c hc hQ H u
   let g : C(Icc (0 : ℝ) T, U) := ⟨fun t => generator T Q Q₁ c hc hQ t (v t),
-    (generator T Q Q₁ c hc hQ).continuous.clm_apply (hv.comp continuous_subtype_val)⟩
+    (generator T Q Q₁ c hc hQ).continuous.clm_apply (hv.comp continuous_subtypeVal)⟩
   have hdv (t : Icc (0 : ℝ) T) : HasDerivWithinAt v (g t) (Icc (0 : ℝ) T) t :=
     (coordinate_equation T hT Q Q₁ H c hc hQ hd K hK hH hsmall Q₂ hTpos hd₁ hframe ξ t).2
   have hcont : AbsolutelyContinuousOnInterval v 0 T := by

@@ -216,13 +216,13 @@ def horizontalFormDeltaOperator (N delta : ℝ) (w : WholePlaneC3LInf) :
 /-- The domain embedding of `𝓛_{w,δ}` is the physical `H¹ → L²` map. -/
 @[simp] theorem horizontalFormDeltaOperator_embedding_apply (N delta : ℝ)
     (w : WholePlaneC3LInf) (u : HorizontalFormDeltaDomain N delta w) :
-    (horizontalFormDeltaOperator N delta w).embedding u = wholePlaneH1Embedding C2 u.1.1 :=
+    (horizontalFormDeltaOperator N delta w).embedding u = wholePlaneH1Embedding C2 u.val.1 :=
   rfl
 
 /-- The action of `𝓛_{w,δ}` is the negative of the stored pivot vector. -/
 @[simp] theorem horizontalFormDeltaOperator_op_apply (N delta : ℝ) (w : WholePlaneC3LInf)
     (u : HorizontalFormDeltaDomain N delta w) :
-    (horizontalFormDeltaOperator N delta w).op u = -u.1.2 :=
+    (horizontalFormDeltaOperator N delta w).op u = -u.val.2 :=
   rfl
 
 end HorizontalWeakForm

@@ -333,7 +333,7 @@ theorem uniform_of_germ_or_zero (hf : LabelSumBounds.UniformClass s w α f0)
     · rw [PeriodizedWaveBounds.jets_eq_of_germ he j]
       exact hb i n x hx j hj
     · simp only [PeriodizedWaveBounds.jets_eq_of_germ he j,
-        iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+        iteratedFDeriv_fun_zero, norm_zero]
       exact majorant_nonneg s (w i) α hC p n x (hf.weight_nonneg i n x hx)
 
 end GermBounds

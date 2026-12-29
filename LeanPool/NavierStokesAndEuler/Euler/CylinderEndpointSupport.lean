@@ -69,7 +69,7 @@ theorem endpointCoordinate_supported (t : Icc (0 : ℝ) T) :
 
 theorem endpointAcceleration_supported (t : Icc (0 : ℝ) T) :
     D.endpointAcceleration P Y t ∈ Supported P U S hS := by
-  rw [D.endpointAcceleration_eq_forced P Y,ContinuousMap.neg_apply]
+  rw [D.endpointAcceleration_eq_forced P Y,neg_apply]
   exact (Supported P U S hS).neg_mem
     (D.accelerationPath_supported P S hS (D.endpointForcing P Y)
       (D.endpointForcing_supported P S hS Y hY) t)
@@ -109,7 +109,7 @@ theorem endpointCoordinate_mean_zero (t : Icc (0 : ℝ) T) :
 
 theorem endpointAcceleration_mean_zero (t : Icc (0 : ℝ) T) :
     EulerCylinderAngleAverage.average (V := U) P (D.endpointAcceleration P Y t) = 0 := by
-  simp only [D.endpointAcceleration_eq_forced P Y, ContinuousMap.neg_apply,
+  simp only [D.endpointAcceleration_eq_forced P Y, neg_apply,
     ContinuousLinearMap.map_neg,
     D.accelerationPath_mean_zero P (D.endpointForcing P Y) (D.endpointForcing_mean_zero P Y hY) t,
     neg_zero]

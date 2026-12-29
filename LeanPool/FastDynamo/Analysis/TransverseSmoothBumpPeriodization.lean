@@ -150,7 +150,7 @@ theorem measurable_wholePlaneIocRepresentative :
     Measurable wholePlaneIocRepresentative := by
   apply (WithLp.measurable_toLp 2 (Fin 2 → ℝ)).comp
   refine Measurable.of_eval fun j ↦ ?_
-  exact measurable_subtype_coe.comp
+  exact measurable_subtypeVal.comp
     ((AddCircle.measurableEquivIoc 1 0).measurable.comp
       (measurable_pi_apply j))
 

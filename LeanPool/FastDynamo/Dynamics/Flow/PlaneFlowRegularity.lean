@@ -141,7 +141,7 @@ displacement is `O(|t| ell_n) = O(|t| R_n^2)` on a disc at distance at least `R_
 theorem norm_planeTransverseDisplacement_le_dist_sq (t : ℝ) (x : ℝ × ℝ) :
     ‖planeTransverseDisplacement h P angularSpeed t x‖ ≤
       2 * (|t| * |angularSpeed| * (1 + (h : ℝ))) * dist x accumulationPoint ^ 2 := by
-  have hh : (0 : ℝ) < 1 + (h : ℝ) := by have := h.2.1; linarith
+  have hh : (0 : ℝ) < 1 + (h : ℝ) := by have := h.property.1; linarith
   have hconst : (0 : ℝ) ≤ 2 * (|t| * |angularSpeed| * (1 + (h : ℝ))) := by positivity
   by_cases hbuffer : ∃ n : ℕ, x ∈ P.scaleFamily.bufferDisk n
   · obtain ⟨n, hn⟩ := hbuffer

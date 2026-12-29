@@ -244,7 +244,7 @@ theorem isIdealSolutionGroup_of_isIdealGroup {T' : ℝ → L2σ →L[ℂ] L2σ}
   weakSolution B T := by
     set B' : L2σ := literalSolenoidalEquivL2σ B
     have hcont : Continuous fun t ↦ ((T' t B' : L2σ) : L2) :=
-      continuous_subtype_val.comp (hT'.continuous B')
+      continuous_subtypeVal.comp (hT'.continuous B')
     refine isIdealWeakSolution_of_charTestField (W := fun t ↦ ((T' t B' : L2σ) : L2))
       hcont.continuousOn fun s _ t _ n k ↦ ?_
     exact (idealWeakIdentity_charTestField_iff (fun τ ↦ (T' τ B').2) s t n k).2
