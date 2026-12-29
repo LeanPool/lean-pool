@@ -132,7 +132,7 @@ theorem cj_base {c : CJ Γ} (hJ : JHyp c.J) {S : Set (Perm Γ)}
     (hcell : ∀ A ∈ c.J.Λ, ∀ a ∈ A, ∀ b ∈ A, a ≠ b → swap a b ∈ S)
     (hrest : ∀ a b : Γ, a ∉ c.J.V0 → (∀ A ∈ c.J.Λ, a ∉ A) → b ∉ c.J.V0 →
       (∀ A ∈ c.J.Λ, b ∉ A) → c.col a = c.col b → a ≠ b → swap a b ∈ S) :
-    ∀ (n : ℕ) (σ : Perm Γ), σ.support.card = n → σ • c = c → (∀ A ∈ c.J.Λ, σ • A = A) →
+    ∀ (n : ℕ) (σ : Perm Γ), σ.supportFinset.card = n → σ • c = c → (∀ A ∈ c.J.Λ, σ • A = A) →
       σ ∈ Subgroup.closure S := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -419,7 +419,7 @@ theorem cjohnGensD_closure (hv : CJValid m e) :
     rw [Finset.mem_range] at hi
     rw [cellAt, mem_setOf] at ha hb
     refine ⟨swapPD m a.val b.val, mem_cjohnGensD.2 (Or.inl ⟨_, getD_mem_cell hi, a.val, b.val,
-      mem_pairsD.2 ⟨ha, hb, fun e => hab (Fin.ext e.symm)⟩, rfl⟩), denote_swapPD a.2 b.2⟩
+      mem_pairsD.2 ⟨ha, hb, fun e => hab (Fin.ext e.symm)⟩, rfl⟩), denote_swapPD a.isLt b.isLt⟩
   · intro a b haV hac hbV hbc hcol hab
     have hra := hr a haV hac
     have hrb := hr b hbV hbc
@@ -430,7 +430,7 @@ theorem cjohnGensD_closure (hv : CJValid m e) :
       omega
     refine ⟨swapPD m a.val b.val, mem_cjohnGensD.2 (Or.inr (Or.inl ⟨a.val, b.val,
       mem_pairsD.2 ⟨hra, hrb, fun e => hab (Fin.ext e.symm)⟩, hq, rfl⟩)),
-      denote_swapPD a.2 b.2⟩
+      denote_swapPD a.isLt b.isLt⟩
   · intro σ hσ A hA hσA
     have hσJ : σ • jdec m e.1 = jdec m e.1 := ((cj_smul_eq_iff σ _).1 hσ).1
     have hΛ := ((jo_smul_eq_iff σ _).1 hσJ).2.1

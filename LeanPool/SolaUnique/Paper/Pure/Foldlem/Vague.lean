@@ -122,7 +122,7 @@ theorem foldlem.vague {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 1) → �
     by_cases ht : (x : Fin (k + 1) → ℝ) ∈ Ψ.target
     · rw [show g x = ψ (Ψ.symm x) from ite_eq_left ht]
       by_contra! hn
-      obtain ⟨z, hz, he⟩ := nonneg_mem_image hO (hKs (hψK hn)) (target_nonneg hO.1 ht x.isLt)
+      obtain ⟨z, hz, he⟩ := nonneg_mem_image hO (hKs (hψK hn)) (target_nonneg hO.1 ht x.property)
       have := congrArg (⇑Ψ) he
       rw [Ψ.right_inv (hO.2.1 hz).1, Ψ.right_inv ht] at this
       exact hx (this ▸ hz)

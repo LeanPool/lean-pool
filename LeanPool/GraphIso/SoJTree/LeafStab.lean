@@ -111,7 +111,7 @@ theorem ls_exists_rho {H : Type*} [Group H] {k : ℕ} {O : Type*} [MulAction (Pe
   obtain ⟨ρ, hρ⟩ := exists_idxActHom (H := H) L hL hcl
   refine ⟨ρ, fun h j hj => ?_⟩
   have := hρ h ⟨j, hj⟩
-  rw [List.getD_eq_getElem _ _ (ρ h ⟨j, hj⟩).2, List.getD_eq_getElem _ _ hj]
+  rw [List.getD_eq_getElem _ _ (ρ h ⟨j, hj⟩).isLt, List.getD_eq_getElem _ _ hj]
   exact this
 
 end IdxAct
@@ -195,7 +195,7 @@ theorem ls_orbit_facts (hgs : GensData.AllValid N gs) (hw : w.Valid N)
       dec (orb.getD (ρ g ⟨j, hj⟩).val default) = ψ g • dec (orb.getD j default) := by
     intro g j hj
     have := hρ g j hj
-    rwa [ls_getD_map _ (ρ g ⟨j, hj⟩).2, ls_getD_map _ hj] at this
+    rwa [ls_getD_map _ (ρ g ⟨j, hj⟩).isLt, ls_getD_map _ hj] at this
   have hinj : ∀ i j, i < orb.length → j < orb.length →
       dec (orb.getD i default) = dec (orb.getD j default) → i = j := by
     intro i j hi hj he
@@ -214,7 +214,7 @@ theorem ls_orbit_facts (hgs : GensData.AllValid N gs) (hw : w.Valid N)
       simp [GensData.restrictTo]
     rw [hgi, PermData.denote_restrictTo hW hw (hgs _ (List.getElem_mem hi)) (os_mem_gens hi)]
       at hdecj
-    exact hinj _ _ hlt (ρ _ ⟨j, hj⟩).2 (hdecj.trans (hρ' _ j hj).symm)
+    exact hinj _ _ hlt (ρ _ ⟨j, hj⟩).isLt (hdecj.trans (hρ' _ j hj).symm)
   · ext g
     simp only [Subgroup.mem_comap, MulAction.mem_stabilizer_iff, Perm.smul_def]
     have h := hρ' g 0 hr'
@@ -227,7 +227,7 @@ theorem ls_orbit_facts (hgs : GensData.AllValid N gs) (hw : w.Valid N)
       exact h.symm
     · intro he
       rw [he, ← h00] at h
-      exact Fin.ext (hinj _ _ (ρ g ⟨0, hr'⟩).2 hr' h)
+      exact Fin.ext (hinj _ _ (ρ g ⟨0, hr'⟩).isLt hr' h)
 
 /-- **The stabilizer of a leaf, with coset representatives.** For valid generators `gs` of `G`
 at degree `N`, leaving the listed points `w.1` invariant (`ψ` the induced action on their

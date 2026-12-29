@@ -288,9 +288,9 @@ theorem WI2_super_grad_le_ball (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : �
         hVpos.mono fun y hy => mul_nonneg (Real.rpow_nonneg (hη0 y) _)
           (mul_nonneg (Real.rpow_nonneg (Real.sqrt_nonneg _) _) (Real.rpow_pos_of_pos hy _).le)
       calc ∫ y in (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ)), len (H y) ^ p * (v y + δ) ^
-          (-(1 + a)) = ∫ y in (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ)), η y ^ p *
-          (len (H y) ^ p * (v y + δ) ^ (-(1 + a))) := setIntegral_congr_fun hBm43 fun y hy => by
-          simp only [hη1 y hy, Real.one_rpow, one_mul]
+              (-(1 + a)) = ∫ y in (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ)), η y ^ p *
+              (len (H y) ^ p * (v y + δ) ^ (-(1 + a))) := setIntegral_congr_fun hBm43 fun y hy => by
+            simp only [hη1 y hy, Real.one_rpow, one_mul]
         _ ≤ ∫ y in (euclidBall x (2 * r) : Set (Fin n → ℝ)),
               η y ^ p * (len (H y) ^ p * (v y + δ) ^ (-(1 + a))) :=
             setIntegral_mono_set hIc hnn (ae_of_all _ hB43_2)

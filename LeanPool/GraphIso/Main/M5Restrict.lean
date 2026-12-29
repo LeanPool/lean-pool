@@ -123,7 +123,7 @@ theorem rb_iso_one_eq (hWU : W ⊆ U) {τ' : Perm α} {H' : Subgroup (Perm α)}
     ext π
     constructor
     · rintro ⟨g, hg, rfl⟩
-      exact ⟨g, g.2, hg, rfl⟩
+      exact ⟨g, g.property, hg, rfl⟩
     · rintro ⟨l, hl, hlL, rfl⟩
       exact ⟨⟨l, hl⟩, hlL, rfl⟩
   have hH' : H' = (Subgroup.closure LG).map ρ := by
@@ -152,7 +152,7 @@ theorem rb_iso_one_eq (hWU : W ⊆ U) {τ' : Perm α} {H' : Subgroup (Perm α)}
     have hg : g ∈ G := by
       have : g = τ * g' := by rw [Subgroup.coe_subtype] at hgg'; rw [hgg']; group
       rw [this]
-      exact mul_mem hτ g'.2
+      exact mul_mem hτ g'.property
     refine ⟨hg, ?_⟩
     rw [mem_leftCoset_iff, SetLike.mem_coe]
     have he : (⟨τ, hτ⟩⁻¹ * ⟨g, hg⟩ : G) = g' := Subtype.ext (by simpa using hgg'.symm)
@@ -358,7 +358,7 @@ theorem rb_inv {G : Subgroup (Perm (Fin N))} (hW : IsInvariant G (w.denote N))
   change (g u).val ∈ rbPts n N w
   rcases List.mem_append.1 hu with hu | hu
   · exact List.mem_append_left _ (hW g hg u hu)
-  · exact List.mem_append_right _ (mem_basePts.2 ⟨hB g hg u (mem_basePts.1 hu).1, (g u).2⟩)
+  · exact List.mem_append_right _ (mem_basePts.2 ⟨hB g hg u (mem_basePts.1 hu).1, (g u).isLt⟩)
 
 /-- An index of the restriction set is a window index exactly when its point is a string
 position. -/
@@ -402,7 +402,7 @@ theorem rb_win (g : G) (j : Fin (rbU n N w).1.length) (hj : j.val < w.1.length) 
         ((g : Perm (Fin N)) (WinData.reindex hUv j)).val := by
   have hM : ∀ k : Fin (rbU n N w).1.length, k.val < w.1.length + (N - n) := by
     intro k
-    have := k.2
+    have := k.isLt
     change k.val < (rbPts n N w).length at this
     rwa [rb_length] at this
   have hej : ((WinData.reindex hUv j : Fin N) : ℕ) ∈ w.1 := by
@@ -424,7 +424,7 @@ theorem rb_base (hB : IsInvariant G (baseSet n N)) (g : G) (j : Fin (rbU n N w).
         ((g : Perm (Fin N)) (WinData.reindex hUv j)).val := by
   have hM : ∀ k : Fin (rbU n N w).1.length, k.val < w.1.length + (N - n) := by
     intro k
-    have := k.2
+    have := k.isLt
     change k.val < (rbPts n N w).length at this
     rwa [rb_length] at this
   have hej : n ≤ ((WinData.reindex hUv j : Fin N) : ℕ) := by
@@ -564,7 +564,7 @@ theorem rb_equivar {N n : ℕ} {gs : GensData} {w : WinData} {L : LabelData}
     omega
   ext x
   simp only [List.mem_toFinset, List.mem_map]
-  rw [mr_lab_mem_iff hL hgs hw hW g.2 (rb_getD_mem hi)]
+  rw [mr_lab_mem_iff hL hgs hw hW g.property (rb_getD_mem hi)]
   constructor
   · rintro ⟨j', hj', hlt', hgj⟩
     have hj'm := hL.lab_lt _ (rb_getD_mem hi) j' hj'
@@ -660,15 +660,15 @@ theorem rbHInst_valid {O : Oracle (groupSig D)} (hO : MeetsContractOn DV (· = .
     have h1 := rb_baseHom_eq_one hh hT hWi halt hm g hgw
     have hgb : ∀ x : Fin N, n ≤ x.val → (g : Perm (Fin N)) x = x := by
       intro x hx
-      have hb := baseHom_apply (hG := hB) g ⟨x.val - n, by have := x.2; omega⟩
-      have hx' : basePos (n := n) (⟨x.val - n, by have := x.2; omega⟩ : Fin (N - n)) = x := by
+      have hb := baseHom_apply (hG := hB) g ⟨x.val - n, by have := x.isLt; omega⟩
+      have hx' : basePos (n := n) (⟨x.val - n, by have := x.isLt; omega⟩ : Fin (N - n)) = x := by
         apply Fin.ext
         simp only [basePos]
         omega
       rw [h1, Perm.one_apply, hx'] at hb
       exact hb.symm
     apply (restrictHom_eq_one_iff hU (WinData.reindex hUv) g).2
-    refine ⟨g.2, fun u hu => ?_⟩
+    refine ⟨g.property, fun u hu => ?_⟩
     change u.val ∈ rbPts n N w at hu
     rcases List.mem_append.1 hu with hu | hu
     · exact hgw u (mem_winFinset.2 hu)
@@ -1023,7 +1023,7 @@ theorem rb_winSet_eq {n N : ℕ} {w : WinData} (hwin : ∀ i ∈ w.1, i < n)
   change j.val ∈ List.range w.1.length ↔ (WinData.reindex hUv j : Fin N).val ∈ w.1
   rw [List.mem_range, rb_e_val]
   have hjM : j.val < w.1.length + (N - n) := by
-    have := j.2
+    have := j.isLt
     change j.val < (rbPts n N w).length at this
     rwa [rb_length] at this
   constructor

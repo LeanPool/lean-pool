@@ -549,8 +549,6 @@ section ExistsWeakGradientUpperCaps
 variable {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)}
     {p ν Λ : ℝ} {b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)}
 
-include
-
 /-- Under the same hypotheses there is one `G` that is the weak gradient of the real version of
 `u` in `W^{1,s}_loc(Q)` for every `1 ≤ s < n(p - 1)/(n - 1)`, such that for every real `k` the cap
 `min(u, k)` lies in `W^{1,p}_loc(Q)` with gradient `1_{u < k} G`; these gradients tend to `G`

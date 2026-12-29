@@ -3469,14 +3469,14 @@ theorem RunsWithin.m5StepCJProg_jp
     · rw [e1, hm] at hSt
       exact hSt)
   -- M5 on the restricted instance
-  obtain ⟨fxs, fys, ex, ey, ans', ch, hFx, hFy, hrun', hok', hg', hch⟩ :=
-    RunsWithin.m5CoreCJProg_jp (X := X) (body := body) (sub := sub) (hC := hC) hO hPre hI' hφ
-    halt' hwS h5 (by omega) (by omega) (by omega) B hgs hGG₀ Bk' hsk Bm hsubR hCmono hs hB (by rw
-    [hm]; exact hLg) hst β hBgP hBmem hBkA hBlA hBg hBgk hBgs hBF hBk3 hBo3 hBcr3 hB3 (hBox hC φ
-    hφ) (hBoy hC φ hφ) (hBg1₁ hC φ hφ) (hD₁ hC φ hφ) (hBg1₂ₐ hC φ hφ) hBgen₂ₐ hBpb hBgm hBlift
-    hBker hsK hBgn (hBg1₂ᵦ hC φ hφ) (hBgen₂ᵦ hC φ hφ) (hD₂ᵦ hC φ hφ) (hBg1₃ hC φ hφ) (hBgen₃ hC φ
-    hφ) (hD₃ hC φ hφ) (by rw [hm]; exact hLgJ) (hBg1J₂ hC φ hφ) (hLY₂ hC φ hφ) (hDJ₂ hC φ hφ) (hu₂
-    hC φ hφ) (hBg1J₃ hC φ hφ) (hLY₃ hC φ hφ) (hDJ₃ hC φ hφ) (hu₃ hC φ hφ)
+  obtain ⟨fxs, fys, ex, ey, ans', ch, hFx, hFy, hrun', hok', hg', hch⟩ := RunsWithin.m5CoreCJProg_jp
+    (X := X) (body := body) (sub := sub) (hC := hC) hO hPre hI' hφ halt' hwS h5 (by omega)
+    (by omega) (by omega) B hgs hGG₀ Bk' hsk Bm hsubR hCmono hs hB (by rw [hm]; exact hLg) hst β
+    hBgP hBmem hBkA hBlA hBg hBgk hBgs hBF hBk3 hBo3 hBcr3 hB3 (hBox hC φ hφ) (hBoy hC φ hφ) (hBg1₁
+    hC φ hφ) (hD₁ hC φ hφ) (hBg1₂ₐ hC φ hφ) hBgen₂ₐ hBpb hBgm hBlift hBker hsK hBgn (hBg1₂ᵦ hC φ hφ)
+    (hBgen₂ᵦ hC φ hφ) (hD₂ᵦ hC φ hφ) (hBg1₃ hC φ hφ) (hBgen₃ hC φ hφ) (hD₃ hC φ hφ)
+    (by rw [hm]; exact hLgJ) (hBg1J₂ hC φ hφ) (hLY₂ hC φ hφ) (hDJ₂ hC φ hφ) (hu₂ hC φ hφ) (hBg1J₃ hC
+    φ hφ) (hLY₃ hC φ hφ) (hDJ₃ hC φ hφ) (hu₃ hC φ hφ)
   -- the restriction around it
   obtain ⟨ans, hrun, hok, hgen⟩ := RunsWithin.restrictBaseProg (X := X) (body := body) (cont :=
     fun I => Main.m5CoreCJProg sub I k st) hOr hPr hIP (s' := sIn) ⟨ans', by rw [hIeq]; exact

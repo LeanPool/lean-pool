@@ -126,8 +126,8 @@ theorem fr_cohOn_congr (V₁' : Finset α) (Y : Finset α → Finset α → ℕ)
   split_ifs with h
   · congr 1
     funext p
-    have h0 := (p 0).2
-    have h1 := (p 1).2
+    have h0 := (p 0).property
+    have h1 := (p 1).property
     generalize (p 0).val = u at h0
     generalize (p 1).val = v at h1
     rcases u with u | u <;> rcases v with v | v
@@ -257,7 +257,7 @@ theorem fr_bigTwins_subset {d : ℕ} (c : (Fin d → V₂) → ℕ) : bigTwins V
   intro s hs
   unfold bigTwins at hs
   obtain ⟨u, -, rfl⟩ := Finset.mem_map.1 hs
-  exact u.2
+  exact u.property
 
 theorem fr_dlCont_congr (t : ℕ) (V₁ V₁' : Finset α) {d : ℕ} (W : (Fin d → V₂) → ℕ)
     (hA : ∀ x, ∀ s ∈ V₂, A x s = A' x s)
@@ -272,7 +272,7 @@ theorem fr_dlCont_congr (t : ℕ) (V₁ V₁' : Finset α) {d : ℕ} (W : (Fin d
   · refine fr_pick_congr hrc _ _ ?_ hA
     intro s hs
     obtain ⟨u, -, rfl⟩ := Finset.mem_map.1 hs
-    exact u.2
+    exact u.property
   refine TEq.ite (fun _ => ?_) (fun _ => ?_)
   · refine fr_pick_congr hrc _ _ ?_ hA
     unfold selThird
@@ -1101,7 +1101,7 @@ theorem eQf_injOn (hcs : (cs.map (setOf m)).Nodup) {u v : ℕ} (hu : u < m + cs.
 
 /-- The numbering as an embedding. -/
 def eQ (hcs : (cs.map (setOf m)).Nodup) : Fin (m + cs.length) ↪ Fin m ⊕ Finset (Fin m) :=
-  ⟨fun u => eQf m cs u.val, fun u v h => Fin.ext (eQf_injOn hcs u.2 v.2 h)⟩
+  ⟨fun u => eQf m cs u.val, fun u v h => Fin.ext (eQf_injOn hcs u.isLt v.isLt h)⟩
 
 theorem eQ_apply (hcs : (cs.map (setOf m)).Nodup) (u : Fin (m + cs.length)) :
     eQ hcs u = eQf m cs u.val := rfl
@@ -1153,7 +1153,7 @@ theorem cellOf_map_eQ (hcs : (cs.map (setOf m)).Nodup) (l : List ℕ) :
   ext x
   rw [mem_cellOf, mem_setOf, cellUD, List.mem_filter, List.mem_range, decide_eq_true_eq,
     List.mem_flatMap]
-  simp only [x.2, true_and]
+  simp only [x.isLt, true_and]
   constructor
   · rintro ⟨s, hs, hx⟩
     obtain ⟨u, hu, he⟩ := mem_map.1 hs
@@ -1162,7 +1162,7 @@ theorem cellOf_map_eQ (hcs : (cs.map (setOf m)).Nodup) (l : List ℕ) :
     rw [mem_setOf] at hu
     refine ⟨u.val, List.mem_filter.2 ⟨hu, ?_⟩, ?_⟩
     · simp only [decide_eq_true_eq]
-      exact ⟨hmu, u.2⟩
+      exact ⟨hmu, u.isLt⟩
     · rw [cellAt, mem_setOf] at hx
       exact hx
   · rintro ⟨i, hi, hx⟩
@@ -1346,7 +1346,7 @@ theorem bipRelX_spec (hcs : (cs.map (setOf m)).Nodup) {f : ℕ → ℕ → ℕ} 
     constructor
     · rintro ⟨y, hy, hyg⟩
       rw [colOf_arrOfD] at hyg
-      exact ⟨y.val, mem_setOf.1 hy, y.2, hyg⟩
+      exact ⟨y.val, mem_setOf.1 hy, y.isLt, hyg⟩
     · rintro ⟨y, hy, hyN, hyg⟩
       exact ⟨⟨y, hyN⟩, mem_setOf.2 hy, by rw [colOf_arrOfD]; exact hyg⟩
   rw [List.any_eq_true]
@@ -1523,7 +1523,7 @@ theorem map_inr_cellsOf (C₂ : List ℕ) (hC₂k : ∀ j ∈ C₂, j < cs.lengt
     · rintro ⟨u, hu, he⟩
       rw [eQ_eq_inl_iff] at he
       obtain ⟨j, -, hj⟩ := List.mem_map.1 (mem_setOf.1 hu)
-      have := x.2
+      have := x.isLt
       omega
   · constructor
     · rintro ⟨s', hs', he⟩
@@ -1930,7 +1930,7 @@ theorem desc_dlI (hcs : (cs.map (setOf m)).Nodup) (V₁ : List ℕ) {V₁' : Lis
         (cellSub m cs i) (cellSub m cs j) =
           get (skelArrD wl d cs.length xd) (i + j * cs.length) := by
     intro i j
-    rw [skel2_comp_equiv, he, he, skelArrD_get wl d xd i.2 j.2, skel2, toFun,
+    rw [skel2_comp_equiv, he, he, skelArrD_get wl d xd i.isLt j.isLt, skel2, toFun,
       ← codePad2_eq, hxl, hxv]
   have hf := cQd_spec hcs hps hpn (a := a) hY
   unfold dlCont dlI
@@ -1955,7 +1955,7 @@ theorem desc_dlI (hcs : (cs.map (setOf m)).Nodup) (V₁ : List ℕ) {V₁' : Lis
       rw [← BipRelabel.selThird_map univ _
           (fun s => if h : s ∈ famOf m cs then col1.getD (e ⟨s, h⟩) 0 else 0)
           (Function.Embedding.subtype _) fun u => by
-            rw [Function.Embedding.subtype_apply, dite_eq_left u.2, hsk],
+            rw [Function.Embedding.subtype_apply, dite_eq_left u.property, hsk],
         univ_eq_attach, attach_map_val, cellsOf_eq, selThirdL_decode hD, famOf_range]
     rw [hsel]
     exact desc_pick hcs hpn hps ((List.nodup_range).sublist (selThirdL_sublist _ _))
@@ -1985,7 +1985,7 @@ theorem desc_dlI (hcs : (cs.map (setOf m)).Nodup) (V₁ : List ℕ) {V₁' : Lis
       fun y j hj => by
         have := hf' ⟨y.val, by omega⟩ ⟨m + j, by omega⟩
         rw [eQ_inl hcs y, eQ_cell hcs hj] at this
-        rw [get2_rectArr f y.2 hj]
+        rw [get2_rectArr f y.isLt hj]
         exact this
     generalize hcol₂ : ((List.range cs.length).map fun j => f (m + j) (m + j)).toArray = col₂
     have hc₂ : ∀ j < cs.length,
@@ -1996,7 +1996,7 @@ theorem desc_dlI (hcs : (cs.map (setOf m)).Nodup) (V₁ : List ℕ) {V₁' : Lis
       exact this.symm
     generalize hcolP : ((List.range m).map fun y => f y y).toArray = colP
     have hcP : ∀ y : Fin m, cQ (.inl y) (.inl y) = get colP y := fun y => by
-      rw [← hcolP, get_map_range _ y.2, hc₁]
+      rw [← hcolP, get_map_range _ y.isLt, hc₁]
     have hD2 : DecOK (List.range cs.length) (cellAt m cs) (get col₂)
         (fun s => cQ (.inr s) (.inr s)) := decOK_cells hcs hc₂
     have hA2 := allSmallL_iff hD2 (2 * cs.length / 3)
@@ -2314,7 +2314,7 @@ theorem desc_bstepI (hcs : (cs.map (setOf m)).Nodup) {V₁ : List ℕ} (hV₁ : 
     obtain ⟨x, -, rfl⟩ := hmem xd hxd
     exact desc_dlI hcs V₁ hpn hps wl (fun i hi => by
       obtain ⟨j, -, rfl⟩ := List.mem_map.1 hi
-      exact j.2) e he
+      exact j.isLt) e he
   have key := desc_node (β := List ℕ) (goodList wl d cs.length (2 * cs.length / 3))
     (kk := fun ch => dlCont t (setOf m V₁) (setOf m (tfDegD V₁ cs.length a d₁)) (famOf m cs)
       (relOf m cs a) (fun y : Fin d → ↥(famOf m cs) => toFun wl (⇑e ∘ y)) (recB t (famOf m cs))
@@ -2458,7 +2458,7 @@ theorem get_rowD (c : Array ℕ) (x : ℕ) (y : Fin m) :
 
 theorem setOf_range : setOf m (List.range m) = univ := by
   ext y
-  simp [mem_setOf, y.2]
+  simp [mem_setOf, y.isLt]
 
 theorem setOf_sojBigD (c : Array ℕ) {x : ℕ} (hx : x < m) :
     setOf m (sojBigD m t c x) = univ.filter fun y : Fin m =>
@@ -2507,7 +2507,7 @@ theorem sojPairsD_eq (c : Array ℕ) {x : ℕ} (hx : x < m) :
   · rintro ⟨⟨y, z⟩, hp, rfl⟩
     rw [Finset.mem_filter, Finset.mem_product, haq, haq] at hp
     refine ⟨y.val, mem_setOf.1 hp.1.1, List.mem_map.2 ⟨z.val, List.mem_filter.2
-      ⟨List.mem_range.2 z.2, ?_⟩, rfl⟩⟩
+      ⟨List.mem_range.2 z.isLt, ?_⟩, rfl⟩⟩
     simp only [decide_eq_true_eq]
     exact hp.2
 
@@ -2524,7 +2524,7 @@ theorem famOf_sojCellsD (c : Array ℕ) {x : ℕ} (hx : x < m) (k₁ : ℕ) :
     ext z
     simp [mem_setOf, Fin.ext_iff]
   · rintro ⟨y, hy, rfl⟩
-    refine ⟨y.val, List.mem_filter.2 ⟨List.mem_range.2 y.2, ?_⟩, ?_⟩
+    refine ⟨y.val, List.mem_filter.2 ⟨List.mem_range.2 y.isLt, ?_⟩, ?_⟩
     · simp only [decide_eq_true_eq]
       exact (Finset.mem_filter.1 hy).2
     · ext z
