@@ -63,6 +63,18 @@ Mathlib provides this as `finRotate`. Key properties we need:
 def longCycle (n : ℕ) : Perm (Fin (2 * n)) :=
   finRotate (2 * n)
 
+private theorem contractZeroOne_apply_val_local {n : ℕ} {π : Perm (Fin (2 * n + 2))}
+    (h₀ : π ⟨0, by omega⟩ = ⟨1, by omega⟩)
+    (h₁ : π ⟨1, by omega⟩ = ⟨0, by omega⟩) (x : Fin (2 * n)) :
+    (SemicircleCore.contractZeroOne π h₀ h₁ x).val =
+      (π ⟨x.val + 2, by omega⟩).val - 2 := by
+  rfl
+
+private theorem finRotate_val_local {m : ℕ} (_hm : 0 < m) (z : Fin m) :
+    (finRotate m z).val = (z.val + 1) % m := by
+  rw [finRotate_apply]
+  simp [Fin.add_def]
+
 /-- For n ≥ 1, the long cycle is a single cycle of length 2n. -/
 theorem longCycle_isCycle {n : ℕ} (hn : 1 ≤ n) :
     (longCycle n).IsCycle := by
@@ -576,6 +588,58 @@ formulation because:
 def Pairing.hasAdjacentAt {n : ℕ} (p : Pairing n) (i : Fin (2 * n)) : Prop :=
   p.val i = finRotate (2 * n) i
 
+private theorem contractZeroOne_isPairing_local {n : ℕ}
+    {π : Equiv.Perm (Fin (2 * n + 2))}
+    (h₀ : π ⟨0, by omega⟩ = ⟨1, by omega⟩)
+    (h₁ : π ⟨1, by omega⟩ = ⟨0, by omega⟩)
+    (hinv : π ^ 2 = 1)
+    (hfpf : ∀ x, π x ≠ x) :
+    let π' := SemicircleCore.contractZeroOne π h₀ h₁
+    π' ^ 2 = 1 ∧ ∀ x, π' x ≠ x := by
+  have hππ : ∀ x, π (π x) = x := by
+    intro x
+    have h : π * π = 1 := by rwa [← sq]
+    change (π * π) x = x
+    simp only [h, Equiv.Perm.coe_one, id_eq]
+  dsimp
+  have hmaps := SemicircleCore.mapsTo_remaining h₀ h₁
+  constructor
+  · apply Equiv.Perm.ext
+    intro x
+    apply Fin.ext
+    let X : Fin (2 * n + 2) := ⟨x.val + 2, by omega⟩
+    have hX : 2 ≤ (π X).val := hmaps (show X ∈ SemicircleCore.RemainingDomain n by
+      change 2 ≤ X.val
+      simp [X])
+    have hqX := contractZeroOne_apply_val_local h₀ h₁ x
+    have hqqX := contractZeroOne_apply_val_local h₀ h₁
+      (SemicircleCore.contractZeroOne π h₀ h₁ x)
+    have harg : (⟨(SemicircleCore.contractZeroOne π h₀ h₁ x).val + 2, by omega⟩ :
+        Fin (2 * n + 2)) = π X := by
+      apply Fin.ext
+      change (SemicircleCore.contractZeroOne π h₀ h₁ x).val + 2 = (π X).val
+      rw [hqX]
+      rw [show (⟨x.val + 2, by omega⟩ : Fin (2 * n + 2)) = X by rfl]
+      omega
+    rw [sq, Equiv.Perm.coe_mul, Function.comp_apply, Equiv.Perm.coe_one, id_eq]
+    rw [hqqX, harg, hππ]
+    simp [X]
+  · intro x hfix
+    let X : Fin (2 * n + 2) := ⟨x.val + 2, by omega⟩
+    have hqX := contractZeroOne_apply_val_local h₀ h₁ x
+    have hXeq : π X = X := by
+      apply Fin.ext
+      have hfixval := congrArg Fin.val hfix
+      rw [hqX] at hfixval
+      have hfixval' : (π X).val - 2 = x.val := by
+        simpa only [show (⟨x.val + 2, by omega⟩ : Fin (2 * n + 2)) = X by rfl] using hfixval
+      have hXval : X.val = x.val + 2 := by rfl
+      have hXge : 2 ≤ (π X).val := hmaps (show X ∈ SemicircleCore.RemainingDomain n by
+        change 2 ≤ X.val
+        simp [X])
+      omega
+    exact hfpf X hXeq
+
 /-- Deletion of an adjacent pair: given a pairing with π(i) = i+1,
     remove the pair {i, i+1} and reindex to get a pairing on 2(n-1) points.
 
@@ -633,7 +697,7 @@ noncomputable def Pairing.deleteAdjacent {n : ℕ} (p : Pairing (n + 1))
           have := congr_arg ρ.symm hfix'
           simpa [Equiv.symm_apply_apply] using this
         exact p.property.2 (ρ⁻¹ x) this
-      exact SemicircleCore.contractZeroOne_isPairing h₀' h₁' hinv hfpf⟩
+      exact contractZeroOne_isPairing_local h₀' h₁' hinv hfpf⟩
 
 /-- Recursive noncrossing predicate. -/
 def Pairing.IsNoncrossing : {n : ℕ} → Pairing n → Prop
@@ -817,26 +881,30 @@ private theorem numCycles_orbit_absorption {n : ℕ} (hn : 1 ≤ n)
         -- Compute contractZeroOne val
         have hczo_val : (SemicircleCore.contractZeroOne p' h₀ h₁ (e.symm ⟨x, hxge2⟩)).val =
             (p' x).val - 2 := by
-          unfold SemicircleCore.contractZeroOne
-          simp only [Equiv.trans_apply]
-          rw [show (SemicircleCore.shiftTwoEquiv n)
-              ((SemicircleCore.shiftTwoEquiv n).symm ⟨x, hxge2⟩) = ⟨x, hxge2⟩ from
-            (SemicircleCore.shiftTwoEquiv n).apply_symm_apply ⟨x, hxge2⟩]
-          simp [SemicircleCore.shiftTwoEquiv]
+          rw [contractZeroOne_apply_val_local]
+          have he := congr_arg Subtype.val (e.apply_symm_apply ⟨x, hxge2⟩)
+          have he' : (e.symm ⟨x, hxge2⟩).val + 2 = x.val := by
+            calc
+              (e.symm ⟨x, hxge2⟩).val + 2 =
+                  (e (e.symm ⟨x, hxge2⟩)).val.val := by rfl
+              _ = x.val := congr_arg Fin.val he
+          have harg : (⟨(e.symm ⟨x, hxge2⟩).val + 2, by omega⟩ :
+              Fin (2 * (n + 1))) = x := Fin.ext he'
+          rw [harg]
         -- Compute τ val
         have hτ_val : (τ (e.symm ⟨x, hxge2⟩)).val = ((p' x).val - 1) % (2 * n) := by
-          simp only [τ, mul_apply]
-          have hlc := finRotate_pow_apply' (show 0 < 2 * n by omega) 1
-            (SemicircleCore.contractZeroOne p' h₀ h₁ (e.symm ⟨x, hxge2⟩))
-          simp only [pow_one] at hlc
-          rw [show (longCycle n) = finRotate (2 * n) from rfl]
-          rw [congr_arg Fin.val hlc, hczo_val]
-          change ((p' x).val - 2 + 1) % (2 * n) = ((p' x).val - 1) % (2 * n)
+          change ((longCycle n * SemicircleCore.contractZeroOne p' h₀ h₁)
+              (e.symm ⟨x, hxge2⟩)).val = _
+          rw [Equiv.Perm.mul_apply]
+          rw [show longCycle n = finRotate (2 * n) from rfl,
+            finRotate_val_local (by omega : 0 < 2 * n), hczo_val]
           congr 1; omega
         -- e(z) coercion gives z.val + 2
         have he_coe : (↑(e (τ (e.symm ⟨x, hxge2⟩))) : Fin (2 * (n + 1))).val =
             (τ (e.symm ⟨x, hxge2⟩)).val + 2 := by
-          simp [SemicircleCore.shiftTwoEquiv, e]
+          change ((SemicircleCore.shiftTwoEquiv n)
+              (τ (e.symm ⟨x, hxge2⟩))).val.val = _
+          rfl
         rw [he_coe, hτ_val]
   -- Step 4: numCycles(extendDomain) = numCycles(τ) + 2
   have hext_nc : numCycles (τ.extendDomain e) = numCycles τ + 2 := by
