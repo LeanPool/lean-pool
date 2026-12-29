@@ -110,11 +110,11 @@ theorem translateCoeff_subSkew (z : Fin d → ℤ) (a : CoeffSpace d)
   apply MeasureTheory.AEEqFun.ext
   have hqmp := (measurePreserving_add_right (volume : Measure (Vec d))
       (Source.AKL.intTranslation z)).quasiMeasurePreserving
-  filter_upwards [Source.AKL.translateField_ae z (a.subSkew g hg).1,
+  filter_upwards [Source.AKL.translateField_ae z (a.subSkew g hg).val,
     hqmp.tendsto_ae (CoeffSpace.subSkew_ae a g hg),
     CoeffSpace.subSkew_ae (translateCoeff z a) g hg,
     Source.AKL.translateField_ae z a.val] with x h1 h2 h3 h4
-  change ⇑(Source.AKL.translateField z (a.subSkew g hg).1) x = _
+  change ⇑(Source.AKL.translateField z (a.subSkew g hg).val) x = _
   rw [h1, h2, h3]
   change _ = ⇑(Source.AKL.translateField z a.val) x - g
   rw [h4]

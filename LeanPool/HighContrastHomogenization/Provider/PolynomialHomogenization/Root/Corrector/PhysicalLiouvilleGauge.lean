@@ -48,7 +48,7 @@ theorem memLiouvilleClass_physical_normalizedPullback_iff
       affineCoefficient (Selection.normalizedRoot (symmPart abar))
           ((Matrix.isUnit_iff_isUnit_det _).mp
             (normalizedRoot_posDef_of_posDef hS).isUnit)
-          ⇑(normalizedCenteredCoeff a abar hS).1 =ᵐ[volume] b)
+          ⇑(normalizedCenteredCoeff a abar hS).val =ᵐ[volume] b)
     (v : Vec d → ℝ) (Dv : Vec d → Vec d) :
     MemLiouvilleClass (fun x ↦ a.val x) theta v Dv ↔
       MemLiouvilleClass b theta
@@ -63,20 +63,20 @@ theorem memLiouvilleClass_physical_normalizedPullback_iff
   let centered : CoeffField d := fun x ↦ (a.val x : Mat d) - k
   let μ : ℝ := specBound ((symmPart abar)⁻¹)
   let scaled : CoeffField d := fun x ↦ μ • centered x
-  let normalized : CoeffField d := ⇑(normalizedCenteredCoeff a abar hS).1
+  let normalized : CoeffField d := ⇑(normalizedCenteredCoeff a abar hS).val
   let affine : CoeffField d := affineCoefficient L hL normalized
   have hellCRep : IsAELocallyUniformlyElliptic
-      (⇑(a.subSkew k (matTranspose_skewPart abar)).1 : CoeffField d) :=
-    (a.subSkew k (matTranspose_skewPart abar)).2
+      (⇑(a.subSkew k (matTranspose_skewPart abar)).val : CoeffField d) :=
+    (a.subSkew k (matTranspose_skewPart abar)).property
   have hcenterRep :
-      (⇑(a.subSkew k (matTranspose_skewPart abar)).1 : CoeffField d) =ᵐ[volume]
+      (⇑(a.subSkew k (matTranspose_skewPart abar)).val : CoeffField d) =ᵐ[volume]
         centered := by
     simpa only [centered, k] using
       CoeffSpace.subSkew_ae a (skewPart abar) (matTranspose_skewPart abar)
   have hellCentered : IsAELocallyUniformlyElliptic centered :=
     hellCRep.congr hcenterRep
   have hellNormalized : IsAELocallyUniformlyElliptic normalized :=
-    (normalizedCenteredCoeff a abar hS).2
+    (normalizedCenteredCoeff a abar hS).property
   have hscaledNormalized : scaled =ᵐ[volume] normalized := by
     simpa only [scaled, centered, μ, k] using
       (normalizedCenteredCoeff_ae a abar hS).symm

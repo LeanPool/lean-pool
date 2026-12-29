@@ -107,7 +107,7 @@ theorem ResponseJ_translateSet_intTranslation (z : Fin d → ℤ) (U : Set (Vec 
     (p q : Vec d) (a : CoeffSpace d) :
     ResponseJ (translateSet (Source.AKL.intTranslation z) U) p q
         (⇑a.val : Vec d → Mat d) =
-      ResponseJ U p q (⇑(translateCoeff z a).1 : Vec d → Mat d) := by
+      ResponseJ U p q (⇑(translateCoeff z a).val : Vec d → Mat d) := by
   rw [ResponseJ_translateSet_eq_translateCoeffField]
   exact (ResponseJ_congr_of_ae_eq U p q (Recurrence.coe_translateCoeff_ae_eq z a)).symm
 
@@ -171,7 +171,7 @@ theorem exists_translateCoeff_ResponseJ_openCubeSet (R : TriadicCube d)
     ∃ z : Fin d → ℤ, ∀ a : CoeffSpace d,
       ResponseJ (openCubeSet R) p q (⇑a.val : Vec d → Mat d) =
         ResponseJ (openCubeSet (originCube d R.scale)) p q
-          (⇑(translateCoeff z a).1 : Vec d → Mat d) := by
+          (⇑(translateCoeff z a).val : Vec d → Mat d) := by
   obtain ⟨z, hz⟩ := exists_intVec_openCubeSet_eq_translateSet R hscale
   refine ⟨z, fun a => ?_⟩
   rw [hz]
@@ -208,7 +208,7 @@ theorem integral_descendantsAverage_cutoffWeighted_ResponseJ_eq_zero
   refine ⟨z, fun a => ?_⟩
   show ResponseJ (openCubeSet R) p q (⇑a.val : Vec d → Mat d) =
     ResponseJ (openCubeSet (originCube d (Q.scale - (j : ℤ)))) p q
-      (⇑(translateCoeff z a).1 : Vec d → Mat d)
+      (⇑(translateCoeff z a).val : Vec d → Mat d)
   rw [← hRs]
   exact hz a
 

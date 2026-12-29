@@ -113,7 +113,7 @@ def physicalScaleCoefficient (N : ℕ) (a : CoeffSpace d) : CoeffSpace d := by
 /-- The quotient representative of the restored coefficient is the literal
 triadic rescaling of the original representative almost everywhere. -/
 theorem physical_scale_coeff_ae (N : ℕ) (a : CoeffSpace d) :
-    (⇑(physicalScaleCoefficient N a).1 : CoeffField d) =ᵐ[volume]
+    (⇑(physicalScaleCoefficient N a).val : CoeffField d) =ᵐ[volume]
       rescaleCoeffField N (⇑a.val) := by
   dsimp [physicalScaleCoefficient]
   exact AEEqFun.coeFn_mk _ _
@@ -125,7 +125,7 @@ private theorem coeffPairing_physical_scale_coeff (N : ℕ)
         coeffPairing e e' (fun y => phi (((3 : ℝ) ^ N)⁻¹ • y)) a := by
   rw [coeffPairing]
   calc
-    (∫ x, vecDot e' (matVecMul ((physicalScaleCoefficient N a).1 x) e) * phi x
+    (∫ x, vecDot e' (matVecMul ((physicalScaleCoefficient N a).val x) e) * phi x
         ∂volume) =
         localTestObservable e e' phi (rescaleCoeffField N (⇑a.val)) := by
       unfold localTestObservable

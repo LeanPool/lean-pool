@@ -84,7 +84,7 @@ def positiveScale (c : ℝ) (hc : 0 < c) (a : CoeffSpace d) : CoeffSpace d where
 
 /-- The positive scalar action has its expected pointwise representative. -/
 theorem positiveScale_ae (c : ℝ) (hc : 0 < c) (a : CoeffSpace d) :
-    (⇑(a.positiveScale c hc).1 : CoeffField d) =ᵐ[volume]
+    (⇑(a.positiveScale c hc).val : CoeffField d) =ᵐ[volume]
       fun x ↦ c • (a.val x : Mat d) := by
   exact AEEqFun.coeFn_smul c a.val
 

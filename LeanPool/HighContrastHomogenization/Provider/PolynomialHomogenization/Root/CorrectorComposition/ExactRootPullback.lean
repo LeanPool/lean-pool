@@ -46,7 +46,7 @@ Two facts make the exact-root instance no harder than the rounded one:
 * the scalar normalizer `specBound ((symmPart abar)⁻¹)` is the *same* one
   `normalizedCenteredCoeff` applies, so the pulled-back coefficient is
   almost everywhere `affineCoefficient (Selection.normalizedRoot (symmPart abar)) _
-  ⇑(normalizedCenteredCoeff a abar hS).1`, which is literally the terminal's
+  ⇑(normalizedCenteredCoeff a abar hS).val`, which is literally the terminal's
   `bRef`.
 
 Nothing here is an estimate.
@@ -127,7 +127,7 @@ theorem exactRootCenteredCoefficient_ae [NeZero d] (a : CoeffSpace d)
     (abar : Mat d) (hS : (symmPart abar).PosDef) :
     exactRootCenteredCoefficient abar hS (⇑a.val) =ᵐ[volume]
       affineCoefficient (Selection.normalizedRoot (symmPart abar))
-        (isUnit_det_exactRoot hS) (⇑(normalizedCenteredCoeff a abar hS).1) :=
+        (isUnit_det_exactRoot hS) (⇑(normalizedCenteredCoeff a abar hS).val) :=
   affineCoefficient_congr_ae _ _ (normalizedCenteredCoeff_ae a abar hS).symm
 
 /-! ## The weak-solution transfer -/

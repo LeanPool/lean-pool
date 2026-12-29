@@ -79,7 +79,7 @@ theorem exists_normalizedReferencePowerTail_of_hasAllLaterPhysicalBlockRow
           affineCoefficient (Selection.normalizedRoot (symmPart abar))
             ((Matrix.isUnit_iff_isUnit_det _).mp
               (normalizedRoot_posDef_of_posDef hS).isUnit)
-            ⇑(normalizedCenteredCoeff a abar hS).1) ∧
+            ⇑(normalizedCenteredCoeff a abar hS).val) ∧
       ScalarIdentityPowerTail aRef s
         (normalizedReferencePowerAmplitude d s rho delta G)
         (kappa / 2) (X a) := by
@@ -92,7 +92,7 @@ theorem exists_normalizedReferencePowerTail_of_hasAllLaterPhysicalBlockRow
         affineCoefficient (Selection.normalizedRoot (symmPart abar))
           ((Matrix.isUnit_iff_isUnit_det _).mp
             (normalizedRoot_posDef_of_posDef hS).isUnit)
-          ⇑(normalizedCenteredCoeff a abar hS).1 := by
+          ⇑(normalizedCenteredCoeff a abar hS).val := by
     intro Q
     simpa only [CoeffSpace.coeffOn_toCoeffField] using haRef Q
   have henclose : ∀ t : ℕ,

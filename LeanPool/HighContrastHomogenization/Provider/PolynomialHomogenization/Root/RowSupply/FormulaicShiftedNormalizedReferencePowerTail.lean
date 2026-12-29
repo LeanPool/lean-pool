@@ -200,7 +200,7 @@ theorem exists_formulaicShiftedNormalizedReferencePowerTail_of_hasAllLaterPhysic
           affineCoefficient (Selection.normalizedRoot (symmPart abar))
             ((Matrix.isUnit_iff_isUnit_det _).mp
               (normalizedRoot_posDef_of_posDef hS).isUnit)
-            ⇑(normalizedCenteredCoeff a abar hS).1) ∧
+            ⇑(normalizedCenteredCoeff a abar hS).val) ∧
       ScalarIdentityPowerTail aRef s (Real.sqrt delta) (kappa / 2)
         ((3 : ℝ) ^
           ((Quenched.triadicCeilingIndex (X a) + L : ℕ) : ℤ)) := by
@@ -213,7 +213,7 @@ theorem exists_formulaicShiftedNormalizedReferencePowerTail_of_hasAllLaterPhysic
         affineCoefficient (Selection.normalizedRoot (symmPart abar))
           ((Matrix.isUnit_iff_isUnit_det _).mp
             (normalizedRoot_posDef_of_posDef hS).isUnit)
-          ⇑(normalizedCenteredCoeff a abar hS).1 := by
+          ⇑(normalizedCenteredCoeff a abar hS).val := by
     intro Q
     simpa only [CoeffSpace.coeffOn_toCoeffField] using haRef Q
   have hecc0 :

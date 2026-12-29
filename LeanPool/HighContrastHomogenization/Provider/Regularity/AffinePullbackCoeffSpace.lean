@@ -158,7 +158,7 @@ noncomputable def affinePullbackCoeffSpace
 representative. -/
 theorem affinePullbackCoeffSpace_ae
     (L : Mat d) (hL : IsUnit L.det) (a : CoeffSpace d) :
-    (⇑(affinePullbackCoeffSpace L hL a).1 : CoeffField d) =ᵐ[volume]
+    (⇑(affinePullbackCoeffSpace L hL a).val : CoeffField d) =ᵐ[volume]
       affineCoefficient L hL (⇑a.val) := by
   unfold affinePullbackCoeffSpace
   exact AEEqFun.coeFn_mk _ _

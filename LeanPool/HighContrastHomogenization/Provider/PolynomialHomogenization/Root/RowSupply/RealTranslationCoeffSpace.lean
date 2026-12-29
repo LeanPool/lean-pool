@@ -53,7 +53,7 @@ def realTranslateCoeff (z : Vec d) (a : CoeffSpace d) : CoeffSpace d where
 
 /-- The real translation has the expected representative almost everywhere. -/
 theorem realTranslateCoeff_ae (z : Vec d) (a : CoeffSpace d) :
-    (⇑(realTranslateCoeff z a).1 : CoeffField d) =ᵐ[volume]
+    (⇑(realTranslateCoeff z a).val : CoeffField d) =ᵐ[volume]
       fun x ↦ a.val (x + z) := by
   change
     (⇑(a.val.compMeasurePreserving (fun x : Vec d => x + z)

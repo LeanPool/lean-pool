@@ -107,7 +107,7 @@ theorem rootPushCanonicalFamily_of_normalizedSupply [NeZero d]
           affineCoefficient (Selection.normalizedRoot (symmPart abar))
             ((Matrix.isUnit_iff_isUnit_det _).mp
               (normalizedRoot_posDef_of_posDef hS).isUnit)
-            (⇑(normalizedCenteredCoeff a abar hS).1) := by
+            (⇑(normalizedCenteredCoeff a abar hS).val) := by
       intro Q
       simpa using hRefRaw Q
     have hgauge : ∀ Q : TriadicCube d,

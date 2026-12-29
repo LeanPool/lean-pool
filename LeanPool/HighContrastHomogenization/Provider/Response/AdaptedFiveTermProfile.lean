@@ -125,7 +125,7 @@ theorem profilePrimalRecentEnergyDefect
           (diagonalWeakChildState hq s w (a.subSkew g hg) p r x -
             diagonalWeakState hq t (a.subSkew g hg) p r x)
           (blockMatVecMul (blockMatrixOfCoeff
-              ((⇑(a.subSkew g hg).1 : CoeffField d) x))
+              ((⇑(a.subSkew g hg).val : CoeffField d) x))
             (diagonalWeakChildState hq s w (a.subSkew g hg) p r x -
               diagonalWeakState hq t (a.subSkew g hg) p r x)))
     let defect := fun (w : Fin d → ℤ) ↦ ∫ a, energy w a ∂P
@@ -143,7 +143,7 @@ theorem profilePrimalRecentEnergyDefect
         (diagonalWeakChildState hq s w (a.subSkew g hg) p r x -
           diagonalWeakState hq t (a.subSkew g hg) p r x)
         (blockMatVecMul (blockMatrixOfCoeff
-            ((⇑(a.subSkew g hg).1 : CoeffField d) x))
+            ((⇑(a.subSkew g hg).val : CoeffField d) x))
           (diagonalWeakChildState hq s w (a.subSkew g hg) p r x -
             diagonalWeakState hq t (a.subSkew g hg) p r x)))
   let Jcell := fun (w : Fin d → ℤ) (a : CoeffSpace d) ↦
