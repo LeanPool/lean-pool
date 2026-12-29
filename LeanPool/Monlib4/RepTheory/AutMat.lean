@@ -785,7 +785,7 @@ theorem Fin.fintwo_of_neZero {i : Fin 2} (hi : i ≠ 0) : i = 1 :=
 /-- Split a nonempty finite dependent product of matrix algebras into its head and tail. -/
 def matrixPiFinAlgEquivPiFinTwo {𝕜 : Type*} [CommSemiring 𝕜]
     {k : ℕ} {n : Fin (k + 1) → Type*}
-    [∀ i, Fintype (n i)] [∀ i, DecidableEq (n i)] :
+    [∀ i, Fintype (n i)] :
     (Π i : Fin (k + 1), Mat 𝕜 (n i)) ≃ₐ[𝕜]
       (Mat 𝕜 (n ⟨0, Nat.zero_lt_succ k⟩) ×
         (Π j : Fin k, Mat 𝕜 (n j.succ))) where
@@ -809,14 +809,14 @@ def matrixPiFinAlgEquivPiFinTwo {𝕜 : Type*} [CommSemiring 𝕜]
 
 theorem matrixPiFinAlgEquivPiFinTwo_apply {𝕜 : Type*} [CommSemiring 𝕜]
     {k : ℕ} {n : Fin (k + 1) → Type*}
-    [∀ i, Fintype (n i)] [∀ i, DecidableEq (n i)]
+    [∀ i, Fintype (n i)]
     (x : Π i : Fin (k + 1), Mat 𝕜 (n i)) :
     matrixPiFinAlgEquivPiFinTwo x = (x 0, fun j : Fin k => x j.succ) :=
   rfl
 
 theorem matrixPiFinAlgEquivPiFinTwo_symm_apply {𝕜 : Type*} [CommSemiring 𝕜]
     {k : ℕ} {n : Fin (k + 1) → Type*}
-    [∀ i, Fintype (n i)] [∀ i, DecidableEq (n i)]
+    [∀ i, Fintype (n i)]
     (x : Mat 𝕜 (n 0) × (Π j : Fin k, Mat 𝕜 (n j.succ))) (i : Fin (k + 1)) :
     matrixPiFinAlgEquivPiFinTwo.symm x i =
       if h : i = 0 then fun a b => x.1 (by rw [← h]; exact a) (by rw [← h]; exact b)
@@ -830,7 +830,7 @@ theorem matrixPiFinAlgEquivPiFinTwo_symm_apply {𝕜 : Type*} [CommSemiring 𝕜
 
 /-- Identify a two-term dependent product of matrix algebras with a binary product. -/
 def matrixPiFinTwoAlgEquivProd {𝕜 : Type*} [CommSemiring 𝕜]
-    {n : Fin 2 → Type*} [∀ i, Fintype (n i)] [∀ i, DecidableEq (n i)] :
+    {n : Fin 2 → Type*} [∀ i, Fintype (n i)] :
     (Π i : Fin 2, Mat 𝕜 (n i)) ≃ₐ[𝕜]
       (Mat 𝕜 (n 0) × Mat 𝕜 (n 1)) where
   toFun x := (x 0, x 1)
@@ -852,14 +852,14 @@ def matrixPiFinTwoAlgEquivProd {𝕜 : Type*} [CommSemiring 𝕜]
 
 @[simp]
 theorem matrixPiFinTwoAlgEquivProd_apply {𝕜 : Type*} [CommSemiring 𝕜]
-    {n : Fin 2 → Type*} [∀ i, Fintype (n i)] [∀ i, DecidableEq (n i)]
+    {n : Fin 2 → Type*} [∀ i, Fintype (n i)]
     (x : Π i : Fin 2, Mat 𝕜 (n i)) :
     matrixPiFinTwoAlgEquivProd x = (x 0, x 1) :=
   rfl
 
 @[simp]
 theorem matrixPiFinTwoAlgEquivProd_symm_apply {𝕜 : Type*} [CommSemiring 𝕜]
-    {n : Fin 2 → Type*} [∀ i, Fintype (n i)] [∀ i, DecidableEq (n i)]
+    {n : Fin 2 → Type*} [∀ i, Fintype (n i)]
     (x : Mat 𝕜 (n 0) × Mat 𝕜 (n 1)) (i : Fin 2) :
     matrixPiFinTwoAlgEquivProd.symm x i =
       if h : i = 0 then fun a b =>

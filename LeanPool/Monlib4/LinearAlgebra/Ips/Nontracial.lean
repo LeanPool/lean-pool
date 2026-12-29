@@ -559,7 +559,7 @@ theorem Module.Dual.pi.IsFaithfulPosMap.psiToFun'_apply [hψ : ∀ i, (ψ i).IsF
 /-- Transpose each matrix block of a product as an algebra equivalence to the opposite algebra. -/
 @[simps]
 def Pi.transposeAlgEquiv (p : Type _) (n : p → Type _)
-    [∀ i, Fintype (n i)] [∀ i, DecidableEq (n i)] :
+    [∀ i, Fintype (n i)] :
     (PiMat ℂ p n) ≃ₐ[ℂ] (PiMat ℂ p n)ᵐᵒᵖ
     where
   toFun A := MulOpposite.op fun i => (A i)ᵀ

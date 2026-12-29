@@ -83,14 +83,14 @@ lemma Module.Dual.IsFaithfulPosMap.inner_coord_onb
   exact hφ.inner_coord _ _
 
 /-- Matrix transpose as a star-algebra equivalence to the opposite algebra. -/
-noncomputable abbrev Matrix.transposeStarAlgEquiv (ι : Type*) [Fintype ι] [DecidableEq ι] :
+noncomputable abbrev Matrix.transposeStarAlgEquiv (ι : Type*) [Fintype ι] :
   Matrix ι ι ℂ ≃⋆ₐ[ℂ] (Matrix ι ι ℂ)ᵐᵒᵖ :=
 StarAlgEquiv.ofAlgEquiv (transposeAlgEquiv ι ℂ ℂ) (fun _ => rfl)
-theorem Matrix.transposeStarAlgEquiv_apply {ι : Type*} [Fintype ι] [DecidableEq ι]
+theorem Matrix.transposeStarAlgEquiv_apply {ι : Type*} [Fintype ι]
   (x : Matrix ι ι ℂ) :
   Matrix.transposeStarAlgEquiv ι x = MulOpposite.op (xᵀ) :=
 rfl
-theorem Matrix.transposeStarAlgEquiv_symm_apply {ι : Type*} [Fintype ι] [DecidableEq ι]
+theorem Matrix.transposeStarAlgEquiv_symm_apply {ι : Type*} [Fintype ι]
   (x : (Matrix ι ι ℂ)ᵐᵒᵖ) :
   (Matrix.transposeStarAlgEquiv ι).symm x = x.unopᵀ :=
 rfl

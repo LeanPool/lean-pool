@@ -558,7 +558,7 @@ end IsBlockDiagonal
 /-- Block-diagonal matrices are algebra-equivalent to block-indexed matrix families. -/
 @[simps]
 def isBlockDiagonalPiAlgEquiv {k : Type _} [Fintype k] [DecidableEq k] {s : k → Type _}
-    [∀ i, Fintype (s i)] [∀ i, DecidableEq (s i)] :
+    [∀ i, Fintype (s i)] :
     (BlockDiagonals R k s) ≃ₐ[R] PiMat R k s
     where
   toFun x := blockDiag' (x : Matrix (Σ i, s i) (Σ i, s i) R)
@@ -625,7 +625,7 @@ namespace isBlockDiagonalPiAlgEquiv
 
 theorem map_star {R : Type _} [CommSemiring R] [StarAddMonoid R]
     {k : Type _} [Fintype k] [DecidableEq k] {s : k → Type _} [∀ i, Fintype (s i)]
-    [∀ i, DecidableEq (s i)] (x : (BlockDiagonals R k s)) :
+    (x : (BlockDiagonals R k s)) :
     Matrix.isBlockDiagonalPiAlgEquiv (star x) = star (Matrix.isBlockDiagonalPiAlgEquiv x) := by
   ext1
   simp_rw [Pi.star_apply, isBlockDiagonalPiAlgEquiv_apply, IsBlockDiagonal.coe_star,
@@ -634,7 +634,7 @@ theorem map_star {R : Type _} [CommSemiring R] [StarAddMonoid R]
 
 theorem symm_map_star {R : Type _} [CommSemiring R] [StarAddMonoid R]
     {k : Type _} [Fintype k] [DecidableEq k] {s : k → Type _} [∀ i, Fintype (s i)]
-    [∀ i, DecidableEq (s i)] (x : PiMat R k s) :
+    (x : PiMat R k s) :
     Matrix.isBlockDiagonalPiAlgEquiv.symm (star x) =
       star (Matrix.isBlockDiagonalPiAlgEquiv.symm x) := by
   ext1
