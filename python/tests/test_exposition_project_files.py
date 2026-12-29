@@ -1,4 +1,4 @@
-"""Write compressed project files and read them with the page's own script."""
+"""Read what the generator writes for a project with the exposition's scripts."""
 
 from __future__ import annotations
 
@@ -75,6 +75,12 @@ PROJECT = {
         }
     ],
 }
+# Prints what the minimal file of every declaration of a project depends on.
+CONES = """
+const { coneIds } = require(process.argv[1]);
+const project = JSON.parse(require("fs").readFileSync(0, "utf8"));
+console.log(JSON.stringify(project.decls.map((_, id) => coneIds(project, id))));
+"""
 needs_node = pytest.mark.skipif(shutil.which("node") is None, reason="needs Node.js")
 
 
@@ -139,3 +145,60 @@ def test_page_names_the_project_file_it_could_not_load(
     path.parent.mkdir(parents=True)
     path.write_text("{}")
     assert "data/projects/Demo.json.gz failed to load (" in load(address)["message"]
+
+
+def dependency_cones(nodes: list[dict], commands: list[dict]) -> list[dict]:
+    """Return what the builder follows from each declaration of a project."""
+    module = {"imports": [], "uses": [], "commands": commands}
+    project = {"modules": ["LeanPool.Demo"], "moduleData": [module], "decls": nodes}
+    result = subprocess.run(
+        ["node", "-e", CONES, str(SCRIPT.with_name("minimal.js"))],
+        input=json.dumps(project),
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    return json.loads(result.stdout)
+
+
+@needs_node
+def test_only_references_the_builder_ignores_are_left_out() -> None:
+    """A command keeps `sd` exactly if the builder emits one of its bodies."""
+    commands = {
+        ("base",): ("def", False),
+        ("proof",): ("theorem", True),
+        ("helper",): ("lemma", False),
+        ("body",): ("def", True),
+        ("name",): ("theorem", True),
+        ("both", "fact"): ("def", True),
+        ("facts", "more"): ("theorem", True),
+    }
+    names = [name for command in commands for name in command]
+    nodes = [
+        {"name": name, "kind": kind, "module": 0, "deps": []}
+        for command, (kind, _) in commands.items()
+        for name in command
+    ]
+    nodes[names.index("name")]["alias"] = True
+    nodes[names.index("fact")]["kind"] = "theorem"
+    entries = [
+        {"t": "d", "s": 0, "e": 1, "n": list(command)}
+        | ({"sd": ["base", "helper"]} if mentions else {})
+        for command, (_, mentions) in commands.items()
+    ]
+    ids = {name: index for index, name in enumerate(names)}
+    written = generate._remap_command_entries(entries, ids, nodes)
+    assert [names[entry["d"][0]] for entry in written if "sd" in entry] == [
+        "body",
+        "name",
+        "both",
+    ]
+    everywhere = [
+        entry | ({"sd": [ids["base"], ids["helper"]]} if "sd" in source else {})
+        for entry, source in zip(written, entries, strict=True)
+    ]
+    cones = dependency_cones(nodes, written)
+    assert cones == dependency_cones(nodes, everywhere)
+    # The comparison sees references that matter.
+    assert len(cones[ids["body"]]["ids"]) == 3
+    assert len(cones[ids["proof"]]["ids"]) == 1

@@ -285,15 +285,21 @@ class CommandTables:
             return json.loads(command_file.readline())["c"]
 
 
+def _keeps_body(node: dict) -> bool:
+    """Whether a minimal file emits this body (``bodyEmitted`` in ``minimal.js``)."""
+    return node.get("alias") is True or node["kind"] not in PROOF_KINDS
+
+
 def _remap_command_entries(
-    entries: list[dict], id_by_name: dict[str, int]
+    entries: list[dict], id_by_name: dict[str, int], nodes: list[dict]
 ) -> list[dict]:
     """Remap a module's command entries to shard-local declaration ids.
 
     Declaration entries whose names are all unknown (non-exposed) are
     dropped — the builder skips those command spans entirely, like
     LMLExposition's `skip` class. Notation expansion deps are remapped the
-    same way.
+    same way. A command that only proves loses its `sd`: the builder follows
+    those from a body that it emits, and they can outweigh the rest of a shard.
     """
     remapped: list[dict] = []
     for entry in entries:
@@ -307,7 +313,7 @@ def _remap_command_entries(
                 key: value for key, value in entry.items() if key not in ("n", "sd")
             }
             new_entry["d"] = ids
-            if entry.get("sd"):
+            if entry.get("sd") and any(_keeps_body(nodes[index]) for index in ids):
                 new_entry["sd"] = sorted(
                     {
                         id_by_name[name]
@@ -510,7 +516,7 @@ def build_project_shard(
                 "imports": skeleton.external_imports if skeleton else [],
                 "uses": uses,
                 "commands": _remap_command_entries(
-                    command_tables.get(modules[index], []), id_by_name
+                    command_tables.get(modules[index], []), id_by_name, nodes
                 ),
             }
         )

@@ -151,16 +151,20 @@ All command positions are **UTF-8 byte offsets** into the module source
 ```json
 {"t": "d", "s": 100, "e": 420, "d": [12, 13],       // declaration command: shard ids it defines
  "ed": [[380, 420, ":= sorry"]],                     // surgery edits (theorem proof → sorry,
- "un": ["LMF.termℍ"]}                                //   by-blocks in def values → sorry)
+ "un": ["LMF.termℍ"],                                //   by-blocks in def values → sorry)
+ "sd": [4, 7]}                                       // ids its source text mentions
 {"t": "c", "s": 0, "e": 14, "k": "ns",              // context command; k ∈ ns|end|open|var|
  "ns": "Foo", "q": "Bar.Foo"}                        //   sec|opt|univ|nota
 {"t": "c", "k": "var", "b": [[s, e, ["Γ", "h"]], …]} // variable: per-binder ranges + idents
 {"t": "c", "k": "nota", "kn": ["…"], "nd": [4]}      // notation: kinds defined, expansion deps
 ```
 
-Non-exposed declarations have no entry. `tdeps` (statement-only deps ⊆
-`deps`) remains per proof-kind declaration; `"alias": true` marks alias
-commands whose bodies stay verbatim (closure follows `deps`).
+Non-exposed declarations have no entry. `sd` holds references that the elaborated
+`deps` can miss, such as simp lists. The builder follows it only from a declaration
+whose body it emits, so a command that defines nothing but theorems and lemmas has
+none, unless one is an alias. `tdeps` (statement-only deps ⊆ `deps`) remains per
+proof-kind declaration; `"alias": true` marks alias commands whose bodies stay
+verbatim (closure follows `deps`).
 
 The builder (`static/assets/minimal.js`, shared verbatim with the node
 validation harness) is a port of LML's `assembleTarget`: dependency cone +
