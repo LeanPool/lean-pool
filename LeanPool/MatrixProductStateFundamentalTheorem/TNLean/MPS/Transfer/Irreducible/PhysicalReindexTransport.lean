@@ -52,7 +52,7 @@ theorem reindexPhysical_cast_dim {α₁ α₂ : Type*} {D₁ D₂ : ℕ} (e : α
 
 /-- Reindexing by a physical-index equivalence preserves transfer-map primitivity. -/
 theorem isPrimitive_transferMap_reindexPhysical_equiv {α₁ α₂ β : Type*} [Fintype α₁]
-    [Fintype α₂] [Fintype β] (e : α₁ ≃ α₂) (A : MPTensor α₂ β) :
+    [Fintype α₂] [Fintype β] [DecidableEq β] (e : α₁ ≃ α₂) (A : MPTensor α₂ β) :
     _root_.IsPrimitive (Kraus.transferMap (Kraus.reindexPhysical e A)) ↔
       _root_.IsPrimitive (Kraus.transferMap A) := by
   rw [Kraus.transferMap_reindexPhysical_equiv e A]
