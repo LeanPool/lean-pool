@@ -323,7 +323,7 @@ private abbrev ResponseCoeffBoundsOfUsefulOfInputsConclusion (P : Measure (Confi
 
 private theorem response_coeff_bounds_of_useful_of_inputs_core_hG (F : Measure ℝ≥0)
     [IsProbabilityMeasure F] (_hU : UsefulLaw F) (P : Measure (Config (1 : ℕ)))
-    [IsProbabilityMeasure P] (_hP : IsIIDWeights P F) (μ : PtNorm (1 : ℕ))
+    (_hP : IsIIDWeights P F) (μ : PtNorm (1 : ℕ))
     (_hμ : IsTimeConstant P μ) (ζ : ℝ) (kR : ℕ) (c : ℝ) (_hc : (0 : ℝ) < c) (kU kO : ℕ) (CJ : ℝ)
     (hCJ : (0 : ℝ) < CJ) (kJ : ℕ)
     (hJ : ∀ (k : ℕ), kJ ≤ k → ∀ (t : ℝ), |t| ≤ (1 : ℝ) → ∀ (m : ℕ), respLayers ζ k ≤ m → m < (2 :

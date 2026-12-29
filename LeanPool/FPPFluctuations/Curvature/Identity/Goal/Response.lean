@@ -311,7 +311,7 @@ private theorem goal_levelGap_measurable (μ : PtNorm 1) (t : ℝ) (L : ℕ) (pr
     (measurable_levelMin μ t L pr .B).ereal_toReal
 
 private theorem goal_shifted_mean (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (P : Measure (Config 1)) (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (t Q : ℝ) (L m : ℕ) (pr : LayerProblem)
     (IA IB : Finset ℤ) (hIA : IA.Nonempty) (hIB : IB.Nonempty) (gA gB : ℤ → ℝ)
     (aA aB : ℝ) (φ : ℝ → ℝ) (hφ : Measurable φ)

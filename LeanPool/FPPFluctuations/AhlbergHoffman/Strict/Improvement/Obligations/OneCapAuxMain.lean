@@ -214,7 +214,7 @@ private theorem discrepancy_budget {κ C N j : ℝ} (hC : 0 ≤ C) (hκ : 0 ≤ 
   _ = κ * N / 12 := by ring
 
 private theorem oneCap_main_part1 (P : Measure Config) [IsProbabilityMeasure P] (F : Measure ℝ≥0)
-    [IsProbabilityMeasure F] (_hPF : IsIIDWeights P F) (p : ℝ) (_hp : (1 : ℝ) < p)
+    (_hPF : IsIIDWeights P F) (p : ℝ) (_hp : (1 : ℝ) < p)
     (_hMoment : ∫⁻ (t : ℝ≥0), (↑t : ℝ≥0∞) ^ p ∂F < ∞)
     (_hAtom : (F : Set ℝ≥0 → ℝ≥0∞) {weightEssInf F} < (1 / 2 : ℝ≥0∞)) (μ : PlaneNorm)
     (_hμ : IsShapeNorm P μ) (f : FlatFace μ) (q_s : ℕ) (_hqs : q_s % (8000 : ℕ) = (1 : ℕ))

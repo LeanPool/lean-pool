@@ -155,10 +155,9 @@ private abbrev PowObstructionOfContactBoundOfPredictableCopyOfInputsConclusion
 
 private theorem pow_obstruction_of_contactBound_of_predictableCopy_of_inputs_core_part1
     (_h_isC1HolderOnCircle_of_atom_lt_half : IsC1HolderOnCircleOfAtomLtHalfInput) (F : Measure ℝ≥0)
-    [IsProbabilityMeasure F]
     (_hexp : ∃ (b : ℝ), (0 : ℝ) < b ∧ Integrable (fun (x : ℝ≥0) ↦ Real.exp (b * (↑x : ℝ))) F)
     (_hatom : (F : Set ℝ≥0 → ℝ≥0∞) {minWeight F} < (1 / 2 : ℝ≥0∞)) (P : Measure (Config (1 : ℕ)))
-    [IsProbabilityMeasure P] (_hP : IsIIDWeights P F) (μ : PtNorm (1 : ℕ))
+    (_hP : IsIIDWeights P F) (μ : PtNorm (1 : ℕ))
     (_hμ : IsTimeConstant P μ) (κ a : ℝ) (_hκ : (0 : ℝ) < κ) (eta g : ℝ) (_heta : (0 : ℝ) < eta)
     (_hetaκ : eta ≤ κ) (_hg : (0 : ℝ) < g) (m₀ : ℕ) (_hm₀ : (1 : ℕ) ≤ m₀)
     (_hgain : ∀ (movementParameter : Option ℕ), (match movementParameter with
