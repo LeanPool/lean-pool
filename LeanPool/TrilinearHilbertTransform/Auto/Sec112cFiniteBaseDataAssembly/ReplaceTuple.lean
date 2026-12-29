@@ -1436,8 +1436,8 @@ theorem predSystem_pathCharts {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε ≤ 1) (cell
   · have hPA : PredAvail κ Xi Xk a i k b B D pkg c v := by simpa [predSystem] using hv
     set! P := pkg (Xi.birth c v.1) (Xk.birth c v.2.1) v.1 v.2.1
     have hlt : (v.2.2 : ℕ) < P.L.card := hPA.2.2.2
-    set! ℓ := (P.L.equivFin.symm ⟨v.2.2, hlt⟩).1
-    have hℓ : ℓ ∈ P.L := (P.L.equivFin.symm ⟨v.2.2, hlt⟩).2
+    set! ℓ := (P.L.equivFin.symm ⟨v.2.2, hlt⟩).val
+    have hℓ : ℓ ∈ P.L := (P.L.equivFin.symm ⟨v.2.2, hlt⟩).property
     obtain ⟨hb1, -, hc1, -⟩ := P.bdd ℓ hℓ
     refine ⟨_, conjugateQuadraticChart (P.ψa ℓ), conjugateQuadraticChart_complexity hc1,
       conjugateQuadraticChart_bounded hb1, ?_⟩

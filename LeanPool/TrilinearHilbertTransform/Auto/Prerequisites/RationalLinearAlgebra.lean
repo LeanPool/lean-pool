@@ -387,7 +387,7 @@ theorem rational_pivot_minor {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℚ) :
       simpa only [Fintype.card_fin] using
         (show LinearIndependent ℚ (C.submatrix rows id).row from hrows).rank_matrix
     have hsame : (C.submatrix rows id).rank = C.rank := by
-      rw [Matrix.finrank_span_range_row, Matrix.finrank_span_range_row]
+      rw [← Matrix.finrank_span_range_row, ← Matrix.finrank_span_range_row]
       exact congrArg (fun S : Submodule ℚ (Fin r → ℚ) => Module.finrank ℚ S) hrowspan
     omega
   subst s
@@ -2224,7 +2224,7 @@ theorem realMatrixOperator_range {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) :
     funext i
     ext j
     simp [realMatrixOperator, Matrix.toEuclideanLin, EuclideanSpace.basisFun_apply,
-      Matrix.mulVec, dotProduct, Pi.single_apply]
+      Matrix.mulVec, dotProduct]
   simp only [Function.comp_def] at h
   rw [he] at h
   exact h.symm
@@ -2433,7 +2433,7 @@ theorem real_matrix_mul_entry_eq_row_inner {r n k : ℕ}
       (realMatrixOperator V (EuclideanSpace.basisFun (Fin k) ℝ j)) := by
   simp [EuclideanSpace.inner_eq_star_dotProduct, realMatrixOperator,
     Matrix.toEuclideanLin, EuclideanSpace.basisFun_apply, Matrix.mulVec,
-    dotProduct, Matrix.mul_apply, Pi.single_apply, mul_comm]
+    dotProduct, Matrix.mul_apply, mul_comm]
 
 /-- Symmetric part of a real matrix. -/
 noncomputable def realSymmetricPart {d : ℕ} (C : Matrix (Fin d) (Fin d) ℝ) :
@@ -2474,7 +2474,7 @@ theorem realMatrixOperator_basis_apply {m n : ℕ} (A : Matrix (Fin m) (Fin n) �
       WithLp.toLp 2 (A.col j) := by
   ext i
   simp [realMatrixOperator, Matrix.toEuclideanLin, EuclideanSpace.basisFun_apply,
-    Matrix.mulVec, dotProduct, Pi.single_apply]
+    Matrix.mulVec, dotProduct]
 
 theorem realMatrix_abs_entry_le_norm {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) (i j) :
     |A i j| ≤ ‖realMatrixOperator A‖ := by

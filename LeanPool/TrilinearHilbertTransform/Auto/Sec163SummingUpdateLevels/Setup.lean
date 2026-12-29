@@ -41,7 +41,7 @@ theorem level_term_le {c θ : ℝ} (hc : 0 < c) (hθ : 0 < θ) {k₁ A : ℕ} (h
     (hx : 2 ≤ (k₁ : ℝ) ^ θ) (t : ℕ) :
     Real.exp (-c * (stagAcc k₁ A t : ℝ) ^ θ) ≤ Real.exp (-c * (k₁ : ℝ) ^ θ / 2) ^ (t + 1) := by
   set x := (k₁ : ℝ) ^ θ with hxdef
-  rw [← Real.exp_nat_mul, Real.exp_le_exp]
+  rw [← Real.exp_natCast_mul, Real.exp_le_exp]
   rcases Nat.eq_zero_or_pos t with rfl | ht
   · simp only [stagAcc, zero_tsub, pow_zero, pow_one, zero_add, Nat.cast_one,
       one_mul]
@@ -2159,7 +2159,7 @@ theorem familyLocalSum_le_of_multiplicity {κ : LocalKernelClass} {q : ℝ} (hq 
     intro R hM _ _
     have! hR : R = ∅ := by
       by_contra hne
-      obtain ⟨p, hp⟩ := Finset.nonempty_iff_ne_empty.mpr hne
+      obtain ⟨p, hp⟩ := Finset.ne_empty_iff_nonempty.mp hne
       have := hM (cell p)
       have! hpos : 0 < (R.filter fun p' => cell p' = cell p).card :=
         Finset.card_pos.mpr ⟨p, Finset.mem_filter.mpr ⟨hp, rfl⟩⟩
@@ -2170,9 +2170,9 @@ theorem familyLocalSum_le_of_multiplicity {κ : LocalKernelClass} {q : ℝ} (hq 
     have! hsec : ∀ c ∈ R.image cell, ∃ p ∈ R, cell p = c := fun c hc => by
       simpa using Finset.mem_image.mp hc
     -- one representative per occupied cell
-    let rep : (R.image cell) → ι := fun c => Classical.choose (hsec c.1 c.2)
-    have! hrep : ∀ c, rep c ∈ R ∧ cell (rep c) = c.1 := fun c =>
-      Classical.choose_spec (hsec c.1 c.2)
+    let rep : (R.image cell) → ι := fun c => Classical.choose (hsec c.val c.property)
+    have! hrep : ∀ c, rep c ∈ R ∧ cell (rep c) = c.val := fun c =>
+      Classical.choose_spec (hsec c.val c.property)
     set S := (R.image cell).attach.image rep
     have! hSR : S ⊆ R := by
       intro p hp

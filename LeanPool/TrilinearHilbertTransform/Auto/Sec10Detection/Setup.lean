@@ -839,7 +839,7 @@ theorem torusLift_ne_zero_shift {F : ℝ → ℂ} (hsupp : ∀ y, F y ≠ 0 → 
   have hqF : torusLift F ((u + s : ℝ) : AddCircle (16 : ℝ)) = F q := rfl
   have hq0 : q ∈ Set.Ico (0 : ℝ) 1 := hsupp q (by rw [← hqF]; exact h)
   have hqmem : q ∈ Set.Ioc (-8 : ℝ) (-8 + 16) :=
-    (AddCircle.equivIoc (16 : ℝ) (-8) ((u + s : ℝ) : AddCircle (16 : ℝ))).2
+    (AddCircle.equivIoc (16 : ℝ) (-8) ((u + s : ℝ) : AddCircle (16 : ℝ))).property
   have hcq : ((q : ℝ) : AddCircle (16 : ℝ)) = ((u + s : ℝ) : AddCircle (16 : ℝ)) :=
     AddCircle.coe_equivIoc
   have hqs : q = u + s := by
@@ -978,7 +978,7 @@ theorem prod_fin_four_perm {M : Type*} [CommMonoid M] (φ : Fin 4 → M) {a b c 
 section TorusSixteenBound
 
 theorem measurable_torusLift {F : ℝ → ℂ} (hF : Measurable F) : Measurable (torusLift F) :=
-  hF.comp (measurable_subtype_coe.comp (AddCircle.measurableEquivIoc (16 : ℝ) (-8)).measurable)
+  hF.comp (measurable_subtypeVal.comp (AddCircle.measurableEquivIoc (16 : ℝ) (-8)).measurable)
 
 theorem norm_torusLift_le {F : ℝ → ℂ} {M : ℝ} (hF : ∀ y, ‖F y‖ ≤ M) (x : AddCircle (16 : ℝ)) :
     ‖torusLift F x‖ ≤ M := hF _
@@ -1263,7 +1263,7 @@ theorem kernel_character_term_bound {a₀ r : ℝ} (hr : 0 < r) (f : Fin 4 → �
     intro j y h; by_contra hy; exact h (Set.indicator_of_notMem hy _)
   have hP := integrable_progression_four (fun j => (hf j).indicator measurableSet_Ico) hGb hGs
   have hchm : Measurable (fun z : ℝ × ℝ => (Real.fourierChar (θ + α * z.1 + β * z.2) : ℂ)) :=
-    (continuous_subtype_val.comp Real.continuous_fourierChar).measurable.comp (by fun_prop)
+    (continuous_subtypeVal.comp Real.continuous_fourierChar).measurable.comp (by fun_prop)
   have hΦ := hP.bdd_mul (c := 1) hchm.aestronglyMeasurable
     (Filter.Eventually.of_forall fun z => by simp)
   rw [progression_integral_rescale hr a₀ _ hΦ]
@@ -1288,9 +1288,9 @@ theorem kernel_character_term_bound {a₀ r : ℝ} (hr : 0 < r) (f : Fin 4 → �
     refine Measurable.mul ?_ (((hf j).comp (measurable_const.add
       (measurable_const.mul measurable_id))).indicator measurableSet_Ico)
     split_ifs
-    · exact (continuous_subtype_val.comp Real.continuous_fourierChar).measurable.comp
+    · exact (continuous_subtypeVal.comp Real.continuous_fourierChar).measurable.comp
         (by fun_prop)
-    · exact (continuous_subtype_val.comp Real.continuous_fourierChar).measurable.comp
+    · exact (continuous_subtypeVal.comp Real.continuous_fourierChar).measurable.comp
         (by fun_prop)
     · exact measurable_const
   have hFs : ∀ j u, F j u ≠ 0 → u ∈ Set.Ico (0 : ℝ) 1 := by
@@ -1393,7 +1393,7 @@ theorem vonNeumann_local_bounded {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 
   have hPi : Integrable Pf :=
     integrable_progression_four (fun j => (hf j).indicator measurableSet_Ico) hGb hGs
   have hEm (v : Fin 2 → ℤ) : Measurable (E v) :=
-    (continuous_subtype_val.comp Real.continuous_fourierChar).measurable.comp (by fun_prop)
+    (continuous_subtypeVal.comp Real.continuous_fourierChar).measurable.comp (by fun_prop)
   have hEPi (v : Fin 2 → ℤ) : Integrable (fun z => E v z * Pf z) :=
     hPi.bdd_mul (c := 1) (hEm v).aestronglyMeasurable
       (Filter.Eventually.of_forall fun z => by simp [hE])
@@ -2631,7 +2631,7 @@ theorem pow (hY : 1 ≤ Y) (ha0 : 0 ≤ a) (ha : QPLe Y K a) (n : ℕ) :
     QPLe Y (n * K + K) (a ^ n) := by
   unfold QPLe at *
   refine (pow_le_pow_left₀ ha0 ha n).trans ?_
-  rw [← Real.exp_nat_mul]
+  rw [← Real.exp_natCast_mul]
   apply Real.exp_le_exp.mpr
   have h1 : Y ^ K ≤ Y ^ (n * K + K) := pow_le_pow_right₀ hY (by omega)
   have hK0 : (0 : ℝ) ≤ K := Nat.cast_nonneg K

@@ -367,7 +367,7 @@ theorem pre_component_shift {b : ℤ} {J : ℤ × ℤ} (hJ : J.1 ≤ b + S.K) {h
       (∀ i, |(n i : ℝ)| ≤ Fintype.card (Ms.alive (ancAt Gd J (b - 4 * S.K))) * S.Eh h) ∧
       ∀ y ∈ Set.Icc (dyadicGridLeft Gd J.1 J.2)
           (dyadicGridLeft Gd J.1 J.2 + dyadicGridLength Gd J.1),
-        |Ms.slope a.1 y - Ms.slope x.1 y + (∑ i, (n i : ℝ) * (Ms.zc.θ i / S.Q0)) /
+        |Ms.slope a.val y - Ms.slope x.val y + (∑ i, (n i : ℝ) * (Ms.zc.θ i / S.Q0)) /
             ModeSchedule.Lh h| ≤
           Fintype.card (Ms.alive (ancAt Gd J (b - 4 * S.K))) *
             (S.Ξ / dyadicGridLength Gd J.1) := by
@@ -377,7 +377,7 @@ theorem pre_component_shift {b : ℤ} {J : ℤ × ℤ} (hJ : J.1 ≤ b + S.K) {h
   have hreach := by simpa using hx
   have hE : 0 ≤ S.Eh h := by unfold ModeSchedule.Eh; have := hA; positivity
   exact S.gapEdge_reachable_sum (fun (x : Ms.alive (ancAt Gd J (b - 4 * S.K))) (y : ℝ) =>
-    Ms.slope x.1 y) (fun l => Ms.zc.θ l / S.Q0) _ _ _
+    Ms.slope x.val y) (fun l => Ms.zc.θ l / S.Q0) _ _ _
     (div_nonneg (Ξ_nonneg S) (dyadicGridLength_pos Gd J.1).le) hE hreach
 
 /-- The quadratic phase `φ_m(y) = λ_m (y - a_m)² + γ_m (y - a_m)` of a mode. -/
@@ -396,15 +396,15 @@ theorem component_torus_form {b : ℤ} {J : ℤ × ℤ} (hJ : J.1 ≤ b + S.K) {
     (a : Ms.alive (ancAt Gd J (b - 4 * S.K)))
     (F : Finset (Ms.alive (ancAt Gd J (b - 4 * S.K))))
     (hF : F ⊆ (Ms.blockComps S hA b J).E h a) (α : Ms.alive (ancAt Gd J (b - 4 * S.K)) → ℂ)
-    {Λ : ℝ} (hΛ : ∀ m ∈ F, |Ms.lamOf m.1| ≤ Λ) :
+    {Λ : ℝ} (hΛ : ∀ m ∈ F, |Ms.lamOf m.val| ≤ Λ) :
     ∃ n : Ms.alive (ancAt Gd J (b - 4 * S.K)) → Fin Ms.zc.dim → ℤ,
       (∀ m ∈ F, ∀ i, |(n m i : ℝ)| ≤
         Fintype.card (Ms.alive (ancAt Gd J (b - 4 * S.K))) * S.Eh h) ∧
       ∀ x ∈ Set.Icc (dyadicGridLeft Gd J.1 J.2)
           (dyadicGridLeft Gd J.1 J.2 + dyadicGridLength Gd J.1), ∀ y : ℝ,
-        ‖∑ m ∈ F, α m * (Real.fourierChar (Ms.phase m.1 y) : ℂ) -
-          (Real.fourierChar (Ms.slope a.1 x * (y - x)) : ℂ) * ∑ m ∈ F, α m *
-            ((Real.fourierChar (Ms.phase m.1 x) : ℂ) *
+        ‖∑ m ∈ F, α m * (Real.fourierChar (Ms.phase m.val y) : ℂ) -
+          (Real.fourierChar (Ms.slope a.val x * (y - x)) : ℂ) * ∑ m ∈ F, α m *
+            ((Real.fourierChar (Ms.phase m.val x) : ℂ) *
               (Real.fourierChar (-((-(∑ i, (n m i : ℝ) * (Ms.zc.θ i / S.Q0)) /
                 ModeSchedule.Lh h) * (y - x))) : ℂ))‖ ≤
           2 * Real.pi * (Fintype.card (Ms.alive (ancAt Gd J (b - 4 * S.K))) *
@@ -413,7 +413,7 @@ theorem component_torus_form {b : ℤ} {J : ℤ × ℤ} (hJ : J.1 ≤ b + S.K) {
       m ∈ F → (∀ i, |(n i : ℝ)| ≤ Fintype.card (Ms.alive (ancAt Gd J (b - 4 * S.K))) *
         S.Eh h) ∧ ∀ y ∈ Set.Icc (dyadicGridLeft Gd J.1 J.2)
           (dyadicGridLeft Gd J.1 J.2 + dyadicGridLength Gd J.1),
-        |Ms.slope a.1 y - Ms.slope m.1 y + (∑ i, (n i : ℝ) * (Ms.zc.θ i / S.Q0)) /
+        |Ms.slope a.val y - Ms.slope m.val y + (∑ i, (n i : ℝ) * (Ms.zc.θ i / S.Q0)) /
             ModeSchedule.Lh h| ≤ Fintype.card (Ms.alive (ancAt Gd J (b - 4 * S.K))) *
               (S.Ξ / dyadicGridLength Gd J.1) := by
     intro m
@@ -423,10 +423,10 @@ theorem component_torus_form {b : ℤ} {J : ℤ × ℤ} (hJ : J.1 ≤ b + S.K) {
     · exact ⟨0, fun h' => absurd h' hm⟩
   choose n hn using hex
   refine ⟨n, fun m hm => (hn m hm).1, fun x hx y => ?_⟩
-  have h := selected_torus_form F α (fun m => Ms.lamOf m.1)
-    (fun m => dyadicGridLeft Gd (Ms.cellOf m.1).1 (Ms.cellOf m.1).2) (fun m => Ms.γOf m.1)
+  have h := selected_torus_form F α (fun m => Ms.lamOf m.val)
+    (fun m => dyadicGridLeft Gd (Ms.cellOf m.val).1 (Ms.cellOf m.val).2) (fun m => Ms.γOf m.val)
     (fun m => -(∑ i, (n m i : ℝ) * (Ms.zc.θ i / S.Q0)) / ModeSchedule.Lh h)
-    (ωa := Ms.slope a.1 x) (x := x) (y := y)
+    (ωa := Ms.slope a.val x) (x := x) (y := y)
     (θ := Fintype.card (Ms.alive (ancAt Gd J (b - 4 * S.K))) * (S.Ξ / dyadicGridLength Gd J.1))
     (fun m hm => ?_) hΛ
   · exact h
@@ -1119,23 +1119,23 @@ theorem group_torus_form {b : ℤ} {J : ℤ × ℤ} (hJ : J.1 ≤ b + S.K) {h : 
     (a : Ms.alive (ancAt Gd J (b - 4 * S.K)))
     (F : Finset (Ms.alive (ancAt Gd J (b - 4 * S.K))))
     (hF : F ⊆ (Ms.blockComps S hA b J).E h a) (α : Ms.alive (ancAt Gd J (b - 4 * S.K)) → ℂ)
-    {Λ : ℝ} (hΛ : ∀ m ∈ F, |Ms.lamOf m.1| ≤ Λ) :
+    {Λ : ℝ} (hΛ : ∀ m ∈ F, |Ms.lamOf m.val| ≤ Λ) :
     ∃ n : Ms.alive (ancAt Gd J (b - 4 * S.K)) → Fin Ms.zc.dim → ℤ,
       (∀ m ∈ F, ∀ i, |(n m i : ℝ)| ≤
         Fintype.card (Ms.alive (ancAt Gd J (b - 4 * S.K))) * S.Eh h) ∧
       ∀ x ∈ Set.Icc (dyadicGridLeft Gd J.1 J.2)
           (dyadicGridLeft Gd J.1 J.2 + dyadicGridLength Gd J.1), ∀ y : ℝ,
-        ‖∑ m ∈ F, α m * Ms.wave m.1 y -
-          Ms.gauge y * ((Real.fourierChar (Ms.slope a.1 x * (y - x)) : ℂ) * ∑ m ∈ F, α m *
-            ((Real.fourierChar (Ms.phase m.1 x) : ℂ) *
+        ‖∑ m ∈ F, α m * Ms.wave m.val y -
+          Ms.gauge y * ((Real.fourierChar (Ms.slope a.val x * (y - x)) : ℂ) * ∑ m ∈ F, α m *
+            ((Real.fourierChar (Ms.phase m.val x) : ℂ) *
               (Real.fourierChar (-((-(∑ i, (n m i : ℝ) * (Ms.zc.θ i / S.Q0)) /
                 ModeSchedule.Lh h) * (y - x))) : ℂ)))‖ ≤
           2 * Real.pi * (Fintype.card (Ms.alive (ancAt Gd J (b - 4 * S.K))) *
             (S.Ξ / dyadicGridLength Gd J.1) * |y - x| + Λ * (y - x) ^ 2) * ∑ m ∈ F, ‖α m‖ := by
   obtain ⟨n, hn, hform⟩ := Ms.component_torus_form S hA hJ a F hF α hΛ
   refine ⟨n, hn, fun x hx y => ?_⟩
-  have e : ∑ m ∈ F, α m * Ms.wave m.1 y =
-      Ms.gauge y * ∑ m ∈ F, α m * (Real.fourierChar (Ms.phase m.1 y) : ℂ) := by
+  have e : ∑ m ∈ F, α m * Ms.wave m.val y =
+      Ms.gauge y * ∑ m ∈ F, α m * (Real.fourierChar (Ms.phase m.val y) : ℂ) := by
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun m _ => ?_
     rw [Ms.wave_eq]; ring
@@ -1200,14 +1200,15 @@ theorem torusCharacter_add_freq (n m : Fin d → ℤ) (x : StandardTorus d) :
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [Pi.add_apply, add_smul]
   unfold torusCharacter
-  rw [hp, fourier_apply, fourier_apply, fourier_apply, one_smul, one_smul, one_smul,
+  rw [hp, AddCircle.fourier_apply, AddCircle.fourier_apply, AddCircle.fourier_apply,
+    one_smul, one_smul, one_smul,
     AddCircle.toCircle_add, Circle.coe_mul]
 
 theorem torusCharacter_zero (x : StandardTorus d) : torusCharacter 0 x = 1 := by
   have hp : torusPairing 0 x = 0 := by
     rw [torusPairing_eq_sum]; simp
   unfold torusCharacter
-  rw [hp, fourier_apply, one_smul, AddCircle.toCircle_zero, Circle.coe_one]
+  rw [hp, AddCircle.fourier_apply, one_smul, AddCircle.toCircle_zero, Circle.coe_one]
 
 /-- The torus point of a real vector. -/
 def torusMk (u : Fin d → ℝ) : StandardTorus d := fun i => (u i : AddCircle (1 : ℝ))
@@ -1229,7 +1230,7 @@ theorem torusCharacter_mk (n : Fin d → ℤ) (u : Fin d → ℝ) :
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [hφ, ← map_zsmul, zsmul_eq_mul]
   unfold torusCharacter
-  rw [hp, fourier_coe_apply, Real.fourierChar_apply]
+  rw [hp, AddCircle.fourier_coe_apply, Real.fourierChar_apply]
   congr 1
   push_cast
   ring
@@ -1595,7 +1596,7 @@ theorem four_inputs_approx (z : ChartTag) (δ : ℝ) (ρ : Fin 4 → Fin z.dim �
     have := centerCut_mem z δ (ρ j) (x + ((j : ℕ) : ℝ) * t)
     rw [abs_of_nonneg this.1]; exact this.2
   have hPn : ∀ j, ‖P j‖ ≤ Sj j := fun j => (norm_sum_le _ _).trans (Finset.sum_le_sum fun k _ => by
-    rw [norm_mul, torusCharacter, fourier_apply, Circle.norm_coe, mul_one])
+    rw [norm_mul, torusCharacter, AddCircle.fourier_apply, Circle.norm_coe, mul_one])
   have hS0 : ∀ j, 0 ≤ Sj j := fun j => Finset.sum_nonneg fun _ _ => norm_nonneg _
   -- step 1: the inputs against their torus forms
   have h1 : ‖∏ j, f j (x + ((j : ℕ) : ℝ) * t) - ∏ j, gauge j * (ph j * P j)‖ ≤
@@ -1835,7 +1836,7 @@ theorem truncMult_le_card {d : ℕ} (B L : ℕ) (cm : (Fin (d + d) → ℤ) → 
       torusCharacter ((L : ℤ) • fun a => q (Fin.natAdd d a)) v)‖ ≤ 1 := by
     intro q
     rw [norm_mul, norm_mul]
-    simp only [torusCharacter, fourier_apply, Circle.norm_coe, mul_one]
+    simp only [torusCharacter, AddCircle.fourier_apply, Circle.norm_coe, mul_one]
     exact hcm q
   calc ∑ q ∈ frequencyBox (d + d) B, _ ≤ ∑ _q ∈ frequencyBox (d + d) B, (1 : ℝ) :=
         Finset.sum_le_sum fun q _ => h1 q
@@ -2292,7 +2293,7 @@ theorem roll_cell_energy (qG : bf.Grp → ℕ) (hanc : A.AncClosed) (hne : A.cel
     dyadicGridCell_depth_le_of_subset A.G I A.R (A.sub I (hS hI))
   set! Sd : Finset ℕ := S.image (fun I => (I.1 - A.R.1).toNat) with hSd_def
   set! Ec : {G // G ∈ gset} → ℕ → Finset (ℤ × ℤ) := fun G t =>
-    S.filter fun I => I.1 = A.R.1 + t ∧ G.1 ∈ gs I with hEc_def
+    S.filter fun I => I.1 = A.R.1 + t ∧ G.val ∈ gs I with hEc_def
   have hbud := fp.rolling_budget l (D.cat l) (B.hT l) (B.htag l) (B.dv l) (D.mbs l) hanc hne
     (ι := {G // G ∈ gset}) Subtype.val Subtype.val_injective k (D.Lf.role l) (B.hPH l)
     (D.Lf.layers l) D.hK Sd
@@ -2304,21 +2305,21 @@ theorem roll_cell_energy (qG : bf.Grp → ℕ) (hanc : A.AncClosed) (hne : A.cel
       exact ⟨hS hIS, hIt⟩)
     (fun G t I hI => by
       obtain ⟨hIS, -, hG⟩ := Finset.mem_filter.mp hI
-      exact hcertS I hIS G.1 hG) hroot' hτ' hτ1 hHed (B.hN l) hτN cc hc hk (hDm l) hDb (hLs l)
-  have heq := cell_budget_eq A.G S (fun (G : {G // G ∈ gset}) h => D.roll l G.1 h)
-    (fun G I => G.1 ∈ gs I) Sd A.R.1 Ec (fun G t => rfl) (fun I hI => ⟨(I.1 - A.R.1).toNat,
+      exact hcertS I hIS G.val hG) hroot' hτ' hτ1 hHed (B.hN l) hτN cc hc hk (hDm l) hDb (hLs l)
+  have heq := cell_budget_eq A.G S (fun (G : {G // G ∈ gset}) h => D.roll l G.val h)
+    (fun G I => G.val ∈ gs I) Sd A.R.1 Ec (fun G t => rfl) (fun I hI => ⟨(I.1 - A.R.1).toNat,
       Finset.mem_image_of_mem _ hI, by have := hdep I hI; omega⟩)
   calc ∑ I ∈ S, ∑ G ∈ gs I, ‖columnL2Restriction (dyadicGridCell A.G I.1 I.2)
         (dyadicGridCell_measurable A.G I.1 I.2) (D.roll l G I.1)‖ ^ 2
-      = ∑ I ∈ S, ∑ G : {G // G ∈ gset}, (if G.1 ∈ gs I then
+      = ∑ I ∈ S, ∑ G : {G // G ∈ gset}, (if G.val ∈ gs I then
           ‖columnL2Restriction (dyadicGridCell A.G I.1 I.2) (dyadicGridCell_measurable A.G I.1 I.2)
-            (D.roll l G.1 I.1)‖ ^ 2 else 0) := by
+            (D.roll l G.val I.1)‖ ^ 2 else 0) := by
         refine Finset.sum_congr rfl fun I hI => ?_
         rw [sum_sub_eq_ite (hgs I hI)]
     _ = ∑ t ∈ Sd, ∑ G : {G // G ∈ gset}, ‖columnL2Restriction
           (⋃ I ∈ Ec G t, dyadicGridCell A.G I.1 I.2)
           (Finset.measurableSet_biUnion _ fun I _ => dyadicGridCell_measurable A.G I.1 I.2)
-          (D.roll l G.1 (A.R.1 + t))‖ ^ 2 := by
+          (D.roll l G.val (A.R.1 + t))‖ ^ 2 := by
         refine Eq.trans ?_ heq
         refine Finset.sum_congr rfl fun I _ => Finset.sum_congr rfl fun G _ => ?_
         split_ifs <;> rfl
@@ -2346,26 +2347,28 @@ theorem V_cell_energy (qG : bf.Grp → ℕ) (l : Fin 4) (S : Finset (ℤ × ℤ)
     dyadicGridCell_depth_le_of_subset A.G I A.R (A.sub I (hS hI))
   set! Sd : Finset ℕ := S.image (fun I => (I.1 - A.R.1).toNat) with hSd_def
   set! Ec : {G // G ∈ gset} → ℕ → Finset (ℤ × ℤ) := fun G t =>
-    S.filter fun I => I.1 = A.R.1 + t ∧ G.1 ∈ gs I with hEc_def
-  have heq := cell_budget_eq A.G S (fun (G : {G // G ∈ gset}) h => (D.withQ0 (qG G.1)).pV l G.1 h)
-    (fun G I => G.1 ∈ gs I) Sd A.R.1 Ec (fun G t => rfl) (fun I hI => ⟨(I.1 - A.R.1).toNat,
+    S.filter fun I => I.1 = A.R.1 + t ∧ G.val ∈ gs I with hEc_def
+  have heq := cell_budget_eq A.G S (fun (G : {G // G ∈ gset}) h =>
+    (D.withQ0 (qG G.val)).pV l G.val h)
+    (fun G I => G.val ∈ gs I) Sd A.R.1 Ec (fun G t => rfl) (fun I hI => ⟨(I.1 - A.R.1).toNat,
       Finset.mem_image_of_mem _ hI, by have := hdep I hI; omega⟩)
-  set! f : ℕ → ℝ := fun b => ∑ G : {G // G ∈ gset}, ‖(D.Ms l G.1).blockSide (D.S.withQ0 (qG G.1))
+  set! f : ℕ → ℝ := fun b => ∑ G : {G // G ∈ gset}, ‖(D.Ms l G.val).blockSide (D.S.withQ0
+      (qG G.val))
       D.hA D.SP
-    (A.R.1 + (b : ℤ)) (fp.retainedV G.1 (A.R.1 + (b : ℤ)) D.S.K)
-    (D.c l G.1 (A.R.1 + (b : ℤ)))‖ ^ 2 with hf
+    (A.R.1 + (b : ℤ)) (fp.retainedV G.val (A.R.1 + (b : ℤ)) D.S.K)
+    (D.c l G.val (A.R.1 + (b : ℤ)))‖ ^ 2 with hf
   have hf0 : ∀ b, 0 ≤ f b := fun b => Finset.sum_nonneg fun _ _ => sq_nonneg _
   calc ∑ I ∈ S, ∑ G ∈ gs I, ‖columnL2Restriction (dyadicGridCell A.G I.1 I.2)
         (dyadicGridCell_measurable A.G I.1 I.2) ((D.withQ0 (qG G)).pV l G I.1)‖ ^ 2
-      = ∑ I ∈ S, ∑ G : {G // G ∈ gset}, (if G.1 ∈ gs I then
+      = ∑ I ∈ S, ∑ G : {G // G ∈ gset}, (if G.val ∈ gs I then
           ‖columnL2Restriction (dyadicGridCell A.G I.1 I.2) (dyadicGridCell_measurable A.G I.1 I.2)
-            ((D.withQ0 (qG G.1)).pV l G.1 I.1)‖ ^ 2 else 0) := by
+            ((D.withQ0 (qG G.val)).pV l G.val I.1)‖ ^ 2 else 0) := by
         refine Finset.sum_congr rfl fun I hI => ?_
         rw [sum_sub_eq_ite (hgs I hI)]
     _ = ∑ t ∈ Sd, ∑ G : {G // G ∈ gset}, ‖columnL2Restriction
           (⋃ I ∈ Ec G t, dyadicGridCell A.G I.1 I.2)
           (Finset.measurableSet_biUnion _ fun I _ => dyadicGridCell_measurable A.G I.1 I.2)
-          ((D.withQ0 (qG G.1)).pV l G.1 (A.R.1 + t))‖ ^ 2 := by
+          ((D.withQ0 (qG G.val)).pV l G.val (A.R.1 + t))‖ ^ 2 := by
         refine Eq.trans ?_ heq
         refine Finset.sum_congr rfl fun I _ => Finset.sum_congr rfl fun G _ => ?_
         split_ifs <;> rfl

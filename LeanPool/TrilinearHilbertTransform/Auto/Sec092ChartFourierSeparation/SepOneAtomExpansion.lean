@@ -1592,7 +1592,7 @@ theorem separated_term_bound {A B : ℝ → ℂ} (hAm : Measurable A) (hBm : Mea
   have! hba : b - a ≠ 0 := sub_ne_zero.mpr hab.symm
   have! hba0 : 0 < |b - a| := abs_pos.mpr hba
   have! hchm : Measurable (fun t : ℝ => (Real.fourierChar t : ℂ)) :=
-    (continuous_subtype_val.comp Real.continuous_fourierChar).measurable
+    (continuous_subtypeVal.comp Real.continuous_fourierChar).measurable
   set! K : ℝ → ℂ := fun t => (Real.fourierChar (γ * t) : ℂ) * Q t with hKdef
   have! hKm : Measurable K := (hchm.comp (measurable_const.mul measurable_id)).mul hQm
   have! hK1 : ∀ t, ‖K t‖ ≤ 1 := fun t => by
@@ -1792,7 +1792,7 @@ theorem separated_form_le {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r) {w
   have! habr : ar ≠ br := by intro h; rw [h, sub_self, abs_zero] at hab1; norm_num at hab1
   have! hpair := integrable_progression_pair hGam hGbm hGa1 hGa2 hGb1 hGb2 habr
   have! hchm : Continuous (fun t : ℝ => (Real.fourierChar t : ℂ)) :=
-    continuous_subtype_val.comp Real.continuous_fourierChar
+    continuous_subtypeVal.comp Real.continuous_fourierChar
   have hEQm (v : Fin 2 → ℤ) : Measurable (fun z : ℝ × ℝ => E v z * Q z.2) :=
     (hchm.measurable.comp (by fun_prop)).mul (hQm.comp measurable_snd)
   have hEQ1 (v : Fin 2 → ℤ) (z : ℝ × ℝ) : ‖E v z * Q z.2‖ ≤ 1 := by
@@ -2259,7 +2259,7 @@ theorem norm_tsum_sub_sum_le {β : Type*} {f : β → ℂ} (hf : Summable (fun x
   calc ‖∑' x : ↥((s : Set β)ᶜ), f x‖ ≤ ∑' x : ↥((s : Set β)ᶜ), ‖f x‖ :=
         norm_tsum_le_tsum_norm hsub
     _ ≤ ∑' x : ↥((s : Set β)ᶜ), g x :=
-        hsub.tsum_le_tsum (fun x => hfg x x.2) (hg.subtype _)
+        hsub.tsum_le_tsum (fun x => hfg x x.property) (hg.subtype _)
     _ ≤ ∑' x, g x := Summable.tsum_subtype_le g _ hg0 hg
 
 theorem not_mem_frequencyBox {n N : ℕ} {v : Fin n → ℤ} (hv : v ∉ frequencyBox n N) :
@@ -2614,8 +2614,7 @@ theorem separatedKernelApprox (c₀ : ℕ) (hc : 1 ≤ c₀) (R : ℝ) (hR : 1 �
   -- the quadratic phase and the time-chart expansion on the window
   set lam := A.quadratic + ∑ i, ∑ j, A.horizontal i * (M i j : ℝ) * A.horizontal j with hlamd
   set! Λ := lam * r ^ 2 with hΛ
-  have! hΛE : |Λ| ≤ E1 := by
-    rw [hΛ, abs_mul, abs_of_nonneg (sq_nonneg r)]; exact hE1' _ hlam
+  have! hΛE : |Λ| ≤ E1 := by rw [hΛ, abs_mul, abs_of_nonneg (sq_nonneg r)]; exact hE1' _ hlam
   set! γ : ι × (Fin (d + d) → ℤ) → ℝ := fun p =>
     A.linear + ∑ i, (σ p i : ℝ) * A.horizontal i with hγ
   have! hQ : ∀ t : ℝ, |t| ≤ r → HasSum (fun p => a p * (Real.fourierChar (γ p * t) : ℂ))
@@ -2723,9 +2722,9 @@ theorem separatedKernelApprox (c₀ : ℕ) (hc : 1 ≤ c₀) (R : ℝ) (hR : 1 �
   have! hcardV : (V.card : ℝ) = (2 * 2 ^ K₂ + 1) ^ 2 := by
     rw [hV, card_frequencyBox]; push_cast; ring
   clear_value W S V
-  refine ⟨↥S × ↥V, inferInstance, fun ν => a ν.1.1 * cWc ν.2.1 * (Real.fourierChar (-((ν.2.1 0 :
-    ℝ) * c₀ / (16 * r))) : ℂ), fun ν => (ν.2.1 0 : ℝ) / (16 * r) - gg ν.1.1 ν.2.1 / (sb - sa), fun
-    ν => gg ν.1.1 ν.2.1 / (sb - sa), ?_, ?_, ?_⟩
+  refine ⟨↥S × ↥V, inferInstance, fun ν => a ν.1.val * cWc ν.2.val * (Real.fourierChar (-((ν.2.val
+    0 : ℝ) * c₀ / (16 * r))) : ℂ), fun ν => (ν.2.val 0 : ℝ) / (16 * r) - gg ν.1.val ν.2.val / (sb
+    - sa), fun ν => gg ν.1.val ν.2.val / (sb - sa), ?_, ?_, ?_⟩
   · -- the number of terms
     have! hcardle : (Fintype.card (↥S × ↥V) : ℝ) ≤ W ^ (2 * d + 9) := by
       rw [Fintype.card_prod, Fintype.card_coe, Fintype.card_coe]
@@ -2739,8 +2738,8 @@ theorem separatedKernelApprox (c₀ : ℕ) (hc : 1 ≤ c₀) (R : ℝ) (hR : 1 �
         _ = W ^ (2 * d + 9) := by ring
     exact hcardle.trans (qp_power_bound hW1 hlogW hX1 (by push_cast; linarith))
   · -- the coefficient mass
-    have! e : ∀ ν : ↥S × ↥V, ‖a ν.1.1 * cWc ν.2.1 * (Real.fourierChar (-((ν.2.1 0 : ℝ) * c₀ / (16
-        * r))) : ℂ)‖ = ‖a ν.1.1‖ * ‖cWc ν.2.1‖ := fun ν => by
+    have! e : ∀ ν : ↥S × ↥V, ‖a ν.1.val * cWc ν.2.val * (Real.fourierChar (-((ν.2.val 0 : ℝ) * c₀
+        / (16 * r))) : ℂ)‖ = ‖a ν.1.val‖ * ‖cWc ν.2.val‖ := fun ν => by
       rw [norm_mul, norm_mul, Circle.norm_coe, mul_one]
     rw [Finset.sum_congr rfl (fun ν _ => e ν), Fintype.sum_prod_type]
     dsimp only
@@ -2754,8 +2753,7 @@ theorem separatedKernelApprox (c₀ : ℕ) (hc : 1 ≤ c₀) (R : ℝ) (hR : 1 �
   · intro ya yb hya hyb
     have! h := kernel_product_approx hr hw Λ (quadraticChartAtom A) γ a hsumm hQ hshell hab hsa
       K₁ K₂ ya yb hya hyb
-    have! hba : sb - sa ≠ 0 := by
-      intro h0; rw [h0, abs_zero] at hab; norm_num at hab
+    have! hba : sb - sa ≠ 0 := by intro h0; rw [h0, abs_zero] at hab; norm_num at hab
     dsimp only at h
     rw [← hS, ← hV] at h
     rw [phase_split_sum S V (fun p v => a p * cWc v) (fun p v => (v 0 : ℝ) * ((ya - sa * ((yb -
@@ -2967,7 +2965,7 @@ theorem atom_family_budget {H E c : ℝ} {d Db : ℕ} (hH : Real.exp 2 ≤ H)
     have! he : (2 : ℝ) ≤ Real.exp 1 := by linarith [Real.add_one_le_exp (1 : ℝ)]
     have! h2 : (2 : ℝ) ^ 100 ≤ Real.exp 100 := by
       have! this := pow_le_pow_left₀ (by norm_num) he 100
-      rwa [← Real.exp_nat_mul, show ((100 : ℕ) : ℝ) * 1 = 100 by norm_num] at this
+      rwa [← Real.exp_natCast_mul, show ((100 : ℕ) : ℝ) * 1 = 100 by norm_num] at this
     have! h3 : (3 : ℝ) ≤ Real.exp 2 := by linarith [Real.add_one_le_exp (2 : ℝ)]
     calc 3 * (2 : ℝ) ^ 100 ≤ Real.exp 2 * Real.exp 100 :=
           mul_le_mul h3 h2 (by positivity) (Real.exp_pos _).le
@@ -2989,7 +2987,7 @@ theorem atom_family_budget {H E c : ℝ} {d Db : ℕ} (hH : Real.exp 2 ≤ H)
         have! this := Real.exp_one_gt_d9
         calc (20520 : ℝ) ≤ 2.7 ^ 11 := by norm_num
           _ ≤ Real.exp 1 ^ 11 := pow_le_pow_left₀ (by norm_num) (by linarith) 11
-      rwa [← Real.exp_nat_mul, show ((11 : ℕ) : ℝ) * 1 = 11 by norm_num] at this
+      rwa [← Real.exp_natCast_mul, show ((11 : ℕ) : ℝ) * 1 = 11 by norm_num] at this
     have! hd0 : (0 : ℝ) ≤ d := Nat.cast_nonneg d
     nlinarith only [hdH, hl]
   have! hXe : X ^ 2 ≤ X ^ (Db + 2) := pow_le_pow_right₀ hX1 (by omega)
@@ -3099,7 +3097,7 @@ theorem sepAtomFamily_bounds (c₀ : ℕ) (hc : 1 ≤ c₀) {ψ : ℝ → ℝ}
       linarith
     have! hH7 : 7 ≤ H := by
       have! he := Real.exp_one_gt_d9
-      have! h2 : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_nat_mul]; norm_num
+      have! h2 : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_natCast_mul]; norm_num
       have : (7 : ℝ) ≤ Real.exp 1 ^ 2 := by nlinarith only [he]
       linarith [hA.lower]
     rw [hcard, Fintype.card_prod, Fintype.card_coe, Fintype.card_coe, slowValueBox_card,
@@ -3184,7 +3182,7 @@ theorem slowBox_pair_card_exp_le {d : ℕ} {H : ℝ} (hH7 : 7 ≤ H) (hd : (d : 
     rw [Real.log_mul (by norm_num) hH0.ne']
     have h95 : Real.log 95 ≤ 5 := by
       rw [Real.log_le_iff_le_exp (by norm_num)]
-      have h5 : Real.exp 5 = Real.exp 1 ^ 5 := by rw [← Real.exp_nat_mul]; norm_num
+      have h5 : Real.exp 5 = Real.exp 1 ^ 5 := by rw [← Real.exp_natCast_mul]; norm_num
       have h27 : (2.7 : ℝ) ≤ Real.exp 1 := by have := Real.exp_one_gt_d9; linarith
       rw [h5]
       calc (95 : ℝ) ≤ 2.7 ^ 5 := by norm_num

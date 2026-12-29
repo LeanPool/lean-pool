@@ -1496,8 +1496,8 @@ theorem preComps_transport {u u' t t' : ℤ} {J J' : ℤ × ℤ} (h1 : J.1 ≤ t
     {y y' : Ms.alive (ancAt Gd J u)} (hy : y' ∈ (Ms.preComps S hA u t J h1).F h y) :
     Ms.aliveMap hUU y' ∈ (Ms.preComps S hA u' t' J' h2).E h (Ms.aliveMap hUU y) :=
   S.current_sub_later_pre (Mode := Ms.alive (ancAt Gd J u)) (Mode' := Ms.alive (ancAt Gd J' u'))
-    (P := Ms.Key) (P' := Ms.Key) hA (fun x y => Ms.slope x.1 y) (fun x y => Ms.slope x.1 y)
-    (fun l => Ms.zc.θ l / S.Q0) (fun x => Ms.keyOf x.1) (fun x => Ms.keyOf x.1)
+    (P := Ms.Key) (P' := Ms.Key) hA (fun x y => Ms.slope x.val y) (fun x y => Ms.slope x.val y)
+    (fun l => Ms.zc.θ l / S.Q0) (fun x => Ms.keyOf x.val) (fun x => Ms.keyOf x.val)
     (Ms.aliveMap hUU) (Ξ_div_le S Gd h1) (Ξ_div_le S Gd h2) (fun _ _ _ => rfl)
     (dyadicGridCell_Icc_subset Gd hsub) (Ξ_div_le S Gd hth) h hy
 
@@ -1640,7 +1640,7 @@ theorem chain_events_bound (s : Finset Ms.Event)
     refine le_trans (Finset.card_le_card ?_) (hM (ancAt Gd (ev i).2.1 ((ev i).1 - 4 * S.K)))
     intro p hp
     obtain ⟨y, -, rfl⟩ := Finset.mem_image.mp hp
-    refine Finset.mem_image.mpr ⟨y.1, y.2, ?_⟩
+    refine Finset.mem_image.mpr ⟨y.val, y.property, ?_⟩
     unfold blockComps
     split <;> rfl
   · -- exceptional keys
@@ -1674,7 +1674,7 @@ theorem sideEvents_pair {b : ℤ} {J : ℤ × ℤ} (hJ : J.1 ≤ b + S.K) {E E' 
   obtain ⟨x', -, rfl⟩ := Finset.mem_image.mp hE'
   rw [Ms.blockComps_eq S hA hJ] at hne ⊢
   set C := Ms.preComps S hA (b - 4 * S.K) (b + S.K) J hJ
-  have key : ∀ y y', y ∈ C.E 0 x → y' ∈ C.E 0 x' → (y = y' ∨ Ms.pre0Edge S J y.1 y'.1) →
+  have key : ∀ y y', y ∈ C.E 0 x → y' ∈ C.E 0 x' → (y = y' ∨ Ms.pre0Edge S J y.val y'.val) →
       C.E 0 x = C.E 0 x' := by
     intro y y' hy hy' hyy
     have hy'y : y' ∈ C.E 0 y := by
@@ -1702,14 +1702,14 @@ theorem sideEvents_pair {b : ℤ} {J : ℤ × ℤ} (hJ : J.1 ≤ b + S.K) {E E' 
 theorem sideEvents_nonempty {b : ℤ} {J : ℤ × ℤ} {E : Finset Ms.Md}
     (hE : E ∈ Ms.sideEvents S hA SP b J) : E.Nonempty := by
   obtain ⟨x, -, rfl⟩ := Finset.mem_image.mp hE
-  exact ⟨x.1, Finset.mem_map.mpr ⟨x, ModeComponents.E_self _ 0 x, rfl⟩⟩
+  exact ⟨x.val, Finset.mem_map.mpr ⟨x, ModeComponents.E_self _ 0 x, rfl⟩⟩
 
 theorem sideEvents_alive {b : ℤ} {J : ℤ × ℤ} (hJ : b - 4 * S.K ≤ J.1) {E : Finset Ms.Md}
     (hE : E ∈ Ms.sideEvents S hA SP b J) {m : Ms.Md} (hm : m ∈ E) :
     dyadicGridCell Gd J.1 J.2 ⊆ dyadicGridCell Gd (Ms.cellOf m).1 (Ms.cellOf m).2 := by
   obtain ⟨x, -, rfl⟩ := Finset.mem_image.mp hE
   obtain ⟨y, -, rfl⟩ := Finset.mem_map.mp hm
-  exact (subset_ancAt Gd J hJ).trans ((Ms.mem_alive).mp y.2)
+  exact (subset_ancAt Gd J hJ).trans ((Ms.mem_alive).mp y.property)
 
 open Classical in
 /-- Blueprint lines 2104-2108 for one class of blocks: the side events of the class, split into
@@ -1837,7 +1837,7 @@ theorem sideEvents_subset_alive {b : ℤ} {J : ℤ × ℤ} {E : Finset Ms.Md}
   obtain ⟨x, -, rfl⟩ := Finset.mem_image.mp hE
   intro m hm
   obtain ⟨y, -, rfl⟩ := Finset.mem_map.mp hm
-  exact y.2
+  exact y.property
 
 /-- Modes of a side event are not adjacent at height zero to the other alive modes of the
 pre-cell. -/
@@ -1925,7 +1925,7 @@ theorem blockSide_norm_sq_le {b : ℤ} {cells : Finset (ℤ × ℤ)}
     rw [Function.onFun, Set.disjoint_iff_inter_eq_empty]
     by_contra hov
     exact hne (dyadicGridCell_eq_of_meet Gd ((hdepth J hJ).trans (hdepth J' hJ').symm)
-      (Set.nonempty_iff_ne_empty.mpr hov))
+      (Set.ne_empty_iff_nonempty.mp hov))
   · intro J hJ E hE E' hE' hne
     exact (Ms.sideEvents_pair S hA SP (by rw [hdepth J hJ]; omega) hE hE' hne).1
   · intro J hJ E hE E' hE' hne m hm m' hm'
@@ -2471,7 +2471,7 @@ across the groups the adjoint outputs are sums of whole main ball ranges at the 
 theorem main_rows_joint (l : Fin 4) (s : List (CatCol bf.Vtx))
     (hT : ∀ e ∈ s, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.1 e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
+    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.val e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
     {ι ρ : Type*} [Fintype ι] [Fintype ρ] (grp : ι → bf.Grp) (hgrp : Function.Injective grp)
     (k j : ℕ) (hPH : fp.bbase j + fp.P ≤ fp.Hmax) (F : ι → Type*)
     [∀ G, NormedAddCommGroup (F G)] [∀ G, InnerProductSpace ℂ (F G)] [∀ G, CompleteSpace (F G)]
@@ -2674,7 +2674,7 @@ have joint squared sum at most
 theorem lift_composition_global (l : Fin 4) (s : List (CatCol bf.Vtx))
     (hT : ∀ e ∈ s, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.1 e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
+    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.val e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
     (hne : A.cells.Nonempty) {ι ρ : Type*} [Fintype ι] [Fintype ρ]
     (grp : ι → bf.Grp) (hgrp : Function.Injective grp) (k j : ℕ)
     (hPH : fp.bbase j + fp.P ≤ fp.Hmax) (ls : List (ℕ × Bool)) (Md : ι → Type)
@@ -3228,7 +3228,7 @@ type, and groups without rows are dropped. -/
 theorem lift_composition_finset (l : Fin 4) (s : List (CatCol bf.Vtx))
     (hT : ∀ e ∈ s, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.1 e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
+    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.val e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
     (hne : A.cells.Nonempty) {ι ρ : Type*} [Fintype ι]
     (grp : ι → bf.Grp) (hgrp : Function.Injective grp) (k j : ℕ)
     (hPH : fp.bbase j + fp.P ≤ fp.Hmax) (ls : List (ℕ × Bool)) (Md : ι → Type)
@@ -3257,77 +3257,79 @@ theorem lift_composition_finset (l : Fin 4) (s : List (CatCol bf.Vtx))
   -- the groups with rows, and all rows as one finite index type
   obtain ⟨Tall, hTall⟩ : ∃ Tall : Finset ρ, ∀ G, T G ⊆ Tall :=
     ⟨Finset.univ.biUnion T, fun G e he => Finset.mem_biUnion.mpr ⟨G, Finset.mem_univ _, he⟩⟩
-  obtain ⟨e₀, he₀⟩ : ∃ e₀ : {G // (T G).Nonempty} → ρ, ∀ G, e₀ G ∈ T G.1 :=
-    ⟨fun G => G.2.choose, fun G => G.2.choose_spec⟩
+  obtain ⟨e₀, he₀⟩ : ∃ e₀ : {G // (T G).Nonempty} → ρ, ∀ G, e₀ G ∈ T G.val :=
+    ⟨fun G => G.property.choose, fun G => G.property.choose_spec⟩
   obtain ⟨P', hP'd⟩ : ∃ P' : ∀ G : {G // (T G).Nonempty}, {e // e ∈ Tall} →
-      ColumnL2 (Md G.1) →L[ℂ] F G.1, ∀ G e, P' G e = if e.1 ∈ T G.1 then P G.1 e.1 else 0 :=
+      ColumnL2 (Md G.val) →L[ℂ] F G.val, ∀ G e, P' G e =
+          if e.val ∈ T G.val then P G.val e.val else 0 :=
     ⟨_, fun _ _ => rfl⟩
   obtain ⟨u', hu'd⟩ : ∃ u' : {G // (T G).Nonempty} → {e // e ∈ Tall} → ℤ × ℤ,
-      ∀ G e, u' G e = if e.1 ∈ T G.1 then u G.1 e.1 else u G.1 (e₀ G) := ⟨_, fun _ _ => rfl⟩
+      ∀ G e, u' G e = if e.val ∈ T G.val then u G.val e.val else u G.val (e₀ G) :=
+      ⟨_, fun _ _ => rfl⟩
   -- sums over the padded rows
   have! hpad : ∀ (G : {G // (T G).Nonempty}) (f : ρ → ℝ),
-      ∑ e : {e // e ∈ Tall}, (if e.1 ∈ T G.1 then f e.1 else 0) = ∑ e ∈ T G.1, f e := by
+      ∑ e : {e // e ∈ Tall}, (if e.val ∈ T G.val then f e.val else 0) = ∑ e ∈ T G.val, f e := by
     intro G f
-    rw [Finset.sum_coe_sort Tall (fun e => if e ∈ T G.1 then f e else 0), ← Finset.sum_filter,
-      Finset.filter_mem_eq_inter, Finset.inter_eq_right.mpr (hTall G.1)]
+    rw [Finset.sum_coe_sort Tall (fun e => if e ∈ T G.val then f e else 0), ← Finset.sum_filter,
+      Finset.filter_mem_eq_inter, Finset.inter_eq_right.mpr (hTall G.val)]
   have! hP' : ∀ G x, ∑ e, ‖P' G e x‖ ^ 2 ≤ c * ‖x‖ ^ 2 := by
     intro G x
-    have! h1 : ∀ e, ‖P' G e x‖ ^ 2 = if e.1 ∈ T G.1 then ‖P G.1 e.1 x‖ ^ 2 else 0 := by
+    have! h1 : ∀ e, ‖P' G e x‖ ^ 2 = if e.val ∈ T G.val then ‖P G.val e.val x‖ ^ 2 else 0 := by
       intro e
       rw [hP'd]
       split_ifs <;> simp
     rw [Finset.sum_congr rfl fun e _ => h1 e]
-    exact (hpad G fun e => ‖P G.1 e x‖ ^ 2).trans_le (hP G.1 x)
+    exact (hpad G fun e => ‖P G.val e x‖ ^ 2).trans_le (hP G.val x)
   have! hu' : ∀ G e, u' G e ∈ A.cells := by
     intro G e
     rw [hu'd]
     split_ifs with h
-    · exact hu G.1 e.1 h
-    · exact hu G.1 (e₀ G) (he₀ G)
+    · exact hu G.val e.val h
+    · exact hu G.val (e₀ G) (he₀ G)
   have! hloc' : ∀ G e, (P' G e).comp (columnL2Restriction
       (dyadicGridCell A.G (u' G e).1 (u' G e).2)
       (dyadicGridCell_measurable A.G (u' G e).1 (u' G e).2)) = P' G e := by
     intro G e
     rw [hP'd, hu'd]
     split_ifs with h
-    · exact hloc G.1 e.1 h
+    · exact hloc G.val e.val h
     · exact ContinuousLinearMap.zero_comp _
-  have! hcert' : ∀ G e, fp.Cert k (grp G.1) (u' G e) := by
+  have! hcert' : ∀ G e, fp.Cert k (grp G.val) (u' G e) := by
     intro G e
     rw [hu'd]
     split_ifs with h
-    · exact hcert G.1 e.1 h
-    · exact hcert G.1 (e₀ G) (he₀ G)
+    · exact hcert G.val e.val h
+    · exact hcert G.val (e₀ G) (he₀ G)
   have! hN' : ∀ y, ((Finset.univ : Finset ({G // (T G).Nonempty} × (bf.Lab ⊕ Fin fp.Mc))).filter
-      fun q => ∃ I ∈ A.cells, (∃ k', fp.Cert k' (grp q.1.1) I) ∧
+      fun q => ∃ I ∈ A.cells, (∃ k', fp.Cert k' (grp q.1.val) I) ∧
         ∃ p : Fin fp.P, y ∈ dyadicGridCell A.G I.1 I.2 ∧
         q.2 ∈ mainLabelsM A.G fp.Mc (bf.origCols l) s I (fp.brank j)
-          (fp.bmask I (grp q.1.1) j (p + 1)) d).card ≤ N := by
+          (fp.bmask I (grp q.1.val) j (p + 1)) d).card ≤ N := by
     intro y
-    refine le_trans (Finset.card_le_card_of_injOn (fun q => (q.1.1, q.2)) (fun q hq => ?_)
+    refine le_trans (Finset.card_le_card_of_injOn (fun q => (q.1.val, q.2)) (fun q hq => ?_)
       (fun q _ q' _ h => ?_)) (hN y)
     · obtain ⟨-, hq⟩ := Finset.mem_filter.mp hq
       exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hq⟩
     · obtain ⟨h1, h2⟩ := Prod.ext_iff.mp h
       exact Prod.ext (Subtype.ext h1) h2
-  have! h := fp.lift_composition_global l s hT htag d mb hne (fun G => grp G.1)
-    (fun a b h => Subtype.ext (hgrp h)) k j hPH ls (fun G => Md G.1) (fun G => L G.1)
-    (fun G => F G.1) P' hc hP' u' hu' hloc' hcert' hroot hτ hτ1 hHed (N := N) ?_
+  have! h := fp.lift_composition_global l s hT htag d mb hne (fun G => grp G.val)
+    (fun a b h => Subtype.ext (hgrp h)) k j hPH ls (fun G => Md G.val) (fun G => L G.val)
+    (fun G => F G.val) P' hc hP' u' hu' hloc' hcert' hroot hτ hτ1 hHed (N := N) ?_
   swap
   · convert hN' using 0
   refine le_trans (le_of_eq ?_) h
   -- unpad the rows
   have! h2 : ∀ (G : {G // (T G).Nonempty}) (e : {e // e ∈ Tall}),
-      ‖P' G e ((L G.1).op (fp.basicOut l s mb (grp G.1) j ls (u' G e).1))‖ ^ 2 =
-        if e.1 ∈ T G.1 then
-          ‖P G.1 e.1 ((L G.1).op (fp.basicOut l s mb (grp G.1) j ls (u G.1 e.1).1))‖ ^ 2
+      ‖P' G e ((L G.val).op (fp.basicOut l s mb (grp G.val) j ls (u' G e).1))‖ ^ 2 =
+        if e.val ∈ T G.val then
+          ‖P G.val e.val ((L G.val).op (fp.basicOut l s mb (grp G.val) j ls (u G.val e.val).1))‖ ^ 2
         else 0 := by
     intro G e
     rw [hP'd, hu'd]
     split_ifs <;> simp
   rw [Finset.sum_congr rfl fun G _ =>
     (Finset.sum_congr rfl fun e _ => h2 G e).trans (hpad G fun e =>
-    ‖P G.1 e ((L G.1).op (fp.basicOut l s mb (grp G.1) j ls (u G.1 e).1))‖ ^ 2)]
+    ‖P G.val e ((L G.val).op (fp.basicOut l s mb (grp G.val) j ls (u G.val e).1))‖ ^ 2)]
   -- drop the groups without rows
   have! h3 : ∑ G, ∑ e ∈ T G, ‖P G e ((L G).op (fp.basicOut l s mb (grp G) j ls (u G e).1))‖ ^ 2 =
       ∑ G ∈ Finset.univ.filter (fun G => (T G).Nonempty),
@@ -3343,7 +3345,7 @@ the group (as the side events `(b, J, E)` of the mode system of `G`). -/
 theorem lift_composition_dep (l : Fin 4) (s : List (CatCol bf.Vtx))
     (hT : ∀ e ∈ s, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.1 e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
+    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.val e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
     (hne : A.cells.Nonempty) {ι : Type*} [Fintype ι] {ρ : ι → Type*}
     (grp : ι → bf.Grp) (hgrp : Function.Injective grp) (k j : ℕ)
     (hPH : fp.bbase j + fp.P ≤ fp.Hmax) (ls : List (ℕ × Bool)) (Md : ι → Type)
@@ -3688,7 +3690,7 @@ the row outputs, and the exact-subtotal errors are negligible (`side_errors_negl
 coefficient bound of `frozen_coeffs`). -/
 theorem linear_energy (l : Fin 4) (s : List (CatCol bf.Vtx)) (hT : ∀ e ∈ s, ∃ R ∈ residueBox
     (bf.vtag e.tag).dim 9, ∃ γ : ℝ, e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.1 e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s) (hne :
+    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.val e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s) (hne :
     A.cells.Nonempty) (hanc : A.AncClosed) {ι : Type*} [Fintype ι] (grp : ι → bf.Grp) (hgrp :
     Function.Injective grp) (k : ℕ) (hcol : ∀ G, (grp G).1 = k) {j : ℕ} (hj : j ≤ 4) (hPH :
     fp.bbase j + fp.P ≤ fp.Hmax) (ls : List (ℕ × Bool)) (S : ModeSchedule) {Cj CA CT CK : ℕ} {δs W

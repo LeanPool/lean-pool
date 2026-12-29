@@ -72,21 +72,21 @@ private theorem leaf_bound_hball : LeafBoundHballStatement := by
   have h := fp.layer_residOK' (A.adm I hI) l (cat l) (x l) (Lf.layers l) (hle l) (hlen l)
     ⟨fp.Lc + j - 1, by omega⟩ (rk := fp.brank j) (by unfold brank; simp only; omega)
     (fun p => Sum.inr (gv G hG, ⟨fp.bbase j + p + 1, by
-      have := fp.bbase_le (j := j) (p := p) hj4 p.2.le; omega⟩))
+      have := fp.bbase_le (j := j) (p := p) hj4 p.isLt.le; omega⟩))
     (fun p y => fp.bmask I G j (p + 1) y) (fun p => by
       funext y
       change (y ∈ fp.K.mask bf.admT A.famVtxBound
-        (fp.K.grp bf.admT A.famVtxBound (bf.admAt I) (gv G hG).1) (fp.bbase j + p + 1)
+        (fp.K.grp bf.admT A.famVtxBound (bf.admAt I) (gv G hG).val) (fp.bbase j + p + 1)
           (bf.admAt I)) = _
       rw [hgv G hG]
       rfl) (τ := τ (fp.Lc + j)) (fun pc => by
       have hp := hpass l (fp.layerName I ⟨fp.Lc + j - 1, by omega⟩ (Sum.inr (gv G hG,
         ⟨fp.bbase j + pc.1 + 1, by
-          have := fp.bbase_le (j := j) (p := pc.1) hj4 pc.1.2.le; omega⟩))
+          have := fp.bbase_le (j := j) (p := pc.1) hj4 pc.1.isLt.le; omega⟩))
         (Lf.layers l) (hle l) (hlen l) pc.2)
       have hr : (fp.testOf l I (fun _ => x l) (fp.layerName I ⟨fp.Lc + j - 1, by omega⟩
           (Sum.inr (gv G hG, ⟨fp.bbase j + pc.1 + 1, by
-            have := fp.bbase_le (j := j) (p := pc.1) hj4 pc.1.2.le; omega⟩))
+            have := fp.bbase_le (j := j) (p := pc.1) hj4 pc.1.isLt.le; omega⟩))
           (Lf.layers l) (hle l) (hlen l) pc.2)).r = fp.Lc + j := by
         change fp.Lc + j - 1 + 1 = _; omega
       rw [hr] at hp
@@ -103,7 +103,7 @@ outputs, up to the old-source (`τ_o`), matching (`τ_m`), separation (`τ₂`) 
 errors; the first ball outputs expand with coefficient sums at most `colBudget √N_t S`. -/
 theorem leaf_bound (cat : Fin 4 → List (CatCol bf.Vtx)) (hT : ∀ l, ∀ e ∈ cat l, ∃ R ∈ residueBox
     (bf.vtag e.tag).dim 9, ∃ γ : ℝ, e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-    (htag : ∀ l, ∀ e ∈ cat l, bf.occAvail e.tag.2.1 e.tag.1) {I : ℤ × ℤ} (hI : I ∈ A.cells) (x :
+    (htag : ∀ l, ∀ e ∈ cat l, bf.occAvail e.tag.2.val e.tag.1) {I : ℤ × ℤ} (hI : I ∈ A.cells) (x :
     Fin 4 → ColumnL2 (bf.Lab ⊕ Fin fp.Mc)) {τ : ℕ → ℝ} (hpass : ∀ l (w : fp.TestName I Unit),
     (fp.testOf l I (fun _ => x l) w).Pass A.G (bf.origCols l) I A.csrc A.Hsrc bf.vtag (A.w I) (τ
     (fp.testOf l I (fun _ => x l) w).r) fp.mH (cat l)) (hsucc : ∀ w ∈ bf.admT.X (bf.admAt I),
@@ -162,7 +162,7 @@ theorem leaf_bound (cat : Fin 4 → List (CatCol bf.Vtx)) (hT : ∀ l, ∀ e ∈
     y).dim, QuadraticChartComplexity A.csrc A.Hsrc Ay ∧ IsBoundedQuadraticChart Ay ∧ Ay.horizontal
     = (bf.vtag y).θ ∧ Ay.matrix = (slotCoeff u : ℚ) • (bf.vtag y).C ∧ Ay.quadratic = slotCoeff u *
     (bf.vtag y).lam ∧ ∀ᵐ z ∂volume, z ∈ dyadicGridCell A.G I.1 I.2 → augPhys (φ v) z =
-    quadraticChartAtom Ay z := fun v => hsrc v v.2
+    quadraticChartAtom Ay z := fun v => hsrc v v.property
   choose X hpad hpadle hXm Ax hAx hAb hθ hM hq hae using hsrc'
   -- the groups of the sources
   set! grp : S → Option bf.Grp := fun v =>
@@ -179,7 +179,7 @@ theorem leaf_bound (cat : Fin 4 → List (CatCol bf.Vtx)) (hT : ∀ l, ∀ e ∈
       rw [e] at hg; exact absurd hg (by simp)
   -- a present vertex for every current group
   have hGv : ∀ G ∈ Gs, ∃ w : {w // w ∈ bf.admT.X (bf.admAt I)},
-      fp.K.grp bf.admT A.famVtxBound (bf.admAt I) w.1 = G := fun G hG => by
+      fp.K.grp bf.admT A.famVtxBound (bf.admAt I) w.val = G := fun G hG => by
     obtain ⟨w, hw, -, hwG⟩ := fp.mem_groupsAt hG
     exact ⟨⟨w, hw⟩, hwG⟩
   choose gv hgv using hGv
@@ -247,16 +247,16 @@ theorem leaf_bound (cat : Fin 4 → List (CatCol bf.Vtx)) (hT : ∀ l, ∀ e ∈
           have hR := fp.layer_residOK' (A.adm I hI) g (cat g) (x g) ls' hls' hlen'
             ⟨fp.crank (Lf.k - 1) - 1, hcrL⟩ (rk := fp.crank (Lf.k - 1)) (by simp only; omega)
             (fun p => Sum.inl (⟨Lf.k - 1, by omega⟩, ⟨fp.cbase (Lf.k - 1) + p + 1, by
-              have := fp.cbase_le (m := Lf.k - 1) (p := p) p.2.le; omega⟩))
+              have := fp.cbase_le (m := Lf.k - 1) (p := p) p.isLt.le; omega⟩))
             (fun p y => fp.cmask I (Lf.k - 1) (p + 1) y) (fun p => rfl)
             (τ := τ (fp.crank (Lf.k - 1))) (fun pc => by
               have hp := hpass g (fp.layerName I ⟨fp.crank (Lf.k - 1) - 1, hcrL⟩
                 (Sum.inl (⟨Lf.k - 1, by omega⟩, ⟨fp.cbase (Lf.k - 1) + pc.1 + 1, by
-                  have := fp.cbase_le (m := Lf.k - 1) (p := pc.1) pc.1.2.le; omega⟩))
+                  have := fp.cbase_le (m := Lf.k - 1) (p := pc.1) pc.1.isLt.le; omega⟩))
                 ls' hls' hlen' pc.2)
               have hr : (fp.testOf g I (fun _ => x g) (fp.layerName I ⟨fp.crank (Lf.k - 1) - 1,
                   hcrL⟩ (Sum.inl (⟨Lf.k - 1, by omega⟩, ⟨fp.cbase (Lf.k - 1) + pc.1 + 1, by
-                    have := fp.cbase_le (m := Lf.k - 1) (p := pc.1) pc.1.2.le; omega⟩))
+                    have := fp.cbase_le (m := Lf.k - 1) (p := pc.1) pc.1.isLt.le; omega⟩))
                   ls' hls' hlen' pc.2)).r = fp.crank (Lf.k - 1) := by
                 change fp.crank (Lf.k - 1) - 1 + 1 = _; omega
               rw [hr] at hp
@@ -305,7 +305,8 @@ theorem leaf_bound (cat : Fin 4 → List (CatCol bf.Vtx)) (hT : ∀ l, ∀ e ∈
       obtain ⟨hc', hb', hθ', hM', hq', -⟩ := hAch m (hFsub G m hm)
       rw [hY m (hFsub G m hm)]
       exact fp.sep_pair hI hsucc hG₀ hG hne hτ₂ hτ₂1 hHed hut (p₀ := 0 + 1) (by omega)
-        (hxG₀ 0) (Ax v) (hAx v) (hAb v) (hθ v) (hM v) (hq v) (p := p' + 1) (by have := p'.2; omega)
+        (hxG₀ 0) (Ax v) (hAx v) (hAb v) (hθ v) (hM v) (hq v) (p := p' + 1)
+          (by have := p'.isLt; omega)
         hp' (Ach m (hFsub G m hm)) hc' hb' hθ' hM' hq' (A.adm I hI))
     (fun G hG l hl => by
       have hj2 := Lf.role_ge hl
@@ -313,7 +314,7 @@ theorem leaf_bound (cat : Fin 4 → List (CatCol bf.Vtx)) (hT : ∀ l, ∀ e ∈
       refine ⟨fun y => ∀ p : Fin fp.P, fp.bmask I G (Lf.role l) (p + 1) y, fun m hm p => ?_, ?_⟩
       · obtain ⟨p', hp'⟩ := (mem_mainLabelsM.mp hm).2
         have h1 := fp.bbase_one_le hj2
-        have h2 := p'.2
+        have h2 := p'.isLt
         exact ColorSetup.mask_pad_mono _ _ _
           (show fp.bbase 1 + (p' + 1) ≤ fp.bbase (Lf.role l) + (p + 1) by omega) hp'
       · exact (hball G hG l (Lf.role l) (by omega) hj4).mono (fun _ h => h)
@@ -340,7 +341,7 @@ at most `colBudget √(2 colBudget) S`). -/
 theorem leaf_main (cat : Fin 4 → List (CatCol bf.Vtx))
     (hT : ∀ l, ∀ e ∈ cat l, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-    (htag : ∀ l, ∀ e ∈ cat l, bf.occAvail e.tag.2.1 e.tag.1)
+    (htag : ∀ l, ∀ e ∈ cat l, bf.occAvail e.tag.2.val e.tag.1)
     {I : ℤ × ℤ} (hI : I ∈ A.cells) (x : Fin 4 → ColumnL2 (bf.Lab ⊕ Fin fp.Mc)) {τ : ℕ → ℝ}
     (hpass : ∀ l (w : fp.TestName I Unit), (fp.testOf l I (fun _ => x l) w).Pass A.G
       (bf.origCols l) I A.csrc A.Hsrc bf.vtag (A.w I) (τ (fp.testOf l I (fun _ => x l) w).r)
@@ -414,7 +415,8 @@ theorem leaf_main (cat : Fin 4 → List (CatCol bf.Vtx))
       (fun v hv => by
         obtain ⟨⟨p, hp⟩, A', hA', hAb, hθ, hM, hq, he⟩ :=
           bf.mainLabel_source Lf.up (cat Lf.up) (hT _) (htag _) I (fp.crank Lf.k) _ d hv
-        refine ⟨_, fp.cbase Lf.k + (p + 1), by rw [← hLf]; have := p.2; omega, hp, A', hA', hAb, hθ,
+        refine ⟨_, fp.cbase Lf.k + (p + 1), by rw [← hLf]; have := p.isLt; omega, hp, A', hA',
+          hAb, hθ,
           hM, hq, he⟩)
       hNt
     refine h.trans ?_
@@ -541,7 +543,7 @@ over the leaves by eq:min-subadd). -/
 theorem localized_sum (cat : Fin 4 → List (CatCol bf.Vtx))
     (hT : ∀ l, ∀ e ∈ cat l, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-    (htag : ∀ l, ∀ e ∈ cat l, bf.occAvail e.tag.2.1 e.tag.1)
+    (htag : ∀ l, ∀ e ∈ cat l, bf.occAvail e.tag.2.val e.tag.1)
     (cs : Finset (ℤ × ℤ)) (hcs : cs ⊆ A.cells)
     (x : ℤ × ℤ → Fin 4 → ColumnL2 (bf.Lab ⊕ Fin fp.Mc)) {τ : ℕ → ℝ}
     (hpass : ∀ I ∈ cs, ∀ l (w : fp.TestName I Unit), (fp.testOf l I (fun _ => x I l) w).Pass
@@ -756,7 +758,7 @@ theorem attempt_localization (Tc : Finset (ℤ × ℤ)) (hTc : Tc ⊆ A.cells) {
         (∀ e ∈ cat l, e.birth ∈ Tc ∧ e.rank ≤ fp.Lc + 5 ∧
           ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
             e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag) ∧
-        (∀ e ∈ cat l, bf.occAvail e.tag.2.1 e.tag.1) ∧
+        (∀ e ∈ cat l, bf.occAvail e.tag.2.val e.tag.1) ∧
         (∀ I, (Tc.filter fun I' : ℤ × ℤ =>
             dyadicGridCell A.G I.1 I.2 ⊆ dyadicGridCell A.G I'.1 I'.2).card ≤ Mp →
           ∀ r ≤ fp.Lc + 5, ((mainLabels A.G fp.Mc (bf.origCols l) (cat l) I r).card : ℝ) ≤ n r) ∧
@@ -784,7 +786,7 @@ theorem attempt_localization (Tc : Finset (ℤ × ℤ)) (hTc : Tc ⊆ A.cells) {
     (fun l I => fp.testOf l I (fun _ => x I l)) (fun l I w => fp.testOf_t l I _ w)
     (fun l I w => fp.testOf_r l I _ w) (fun l I hI w => hxb l I hI) (fun _ I => hKt I) hMp hτ₃ n
     hn0 hratio hT hMc
-  have htag0 : ∀ l, ∀ e ∈ cat l, bf.occAvail e.tag.2.1 e.tag.1 := by
+  have htag0 : ∀ l, ∀ e ∈ cat l, bf.occAvail e.tag.2.val e.tag.1 := by
     intro l e he
     obtain ⟨hb, ⟨w, -, hM⟩, -⟩ := (hcat l).2.1 e he
     refine bf.occAvail_of_mem (c := bf.admAt e.birth) ?_
@@ -820,7 +822,7 @@ theorem attempt_localization (Tc : Finset (ℤ × ℤ)) (hTc : Tc ⊆ A.cells) {
   have hT' : ∀ l, ∀ e ∈ cat l, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag := fun l e he =>
     ((hcat l).2.1 e he).2.2
-  have htag : ∀ l, ∀ e ∈ cat l, bf.occAvail e.tag.2.1 e.tag.1 := by
+  have htag : ∀ l, ∀ e ∈ cat l, bf.occAvail e.tag.2.val e.tag.1 := by
     intro l e he
     obtain ⟨hb, ⟨w, -, hM⟩, -⟩ := (hcat l).2.1 e he
     refine bf.occAvail_of_mem (c := bf.admAt e.birth) ?_
@@ -979,16 +981,16 @@ theorem rows_projection_compression {V κ F : Type*} [Fintype V] [NormedAddCommG
   set! r : ℝ := (Real.sqrt c)⁻¹
   have hr0 : 0 < Real.sqrt c := Real.sqrt_pos.mpr hcpos
   let B : ColumnRowFamily D {k // k ∈ s} F :=
-    { decision := fun k => u k.1
-      decision_mem := fun k => hu k.1
-      row := fun k => (r : ℂ) • Q k.1
+    { decision := fun k => u k.val
+      decision_mem := fun k => hu k.val
+      row := fun k => (r : ℂ) • Q k.val
       bound := 1
       bound_nonneg := zero_le_one
       square_sum := fun x => by
         have h := hQ x
         rw [← Finset.sum_coe_sort s] at h
-        calc ∑ k : {k // k ∈ s}, ‖((r : ℂ) • Q k.1) x‖ ^ 2 =
-            r ^ 2 * ∑ k : {k // k ∈ s}, ‖Q k.1 x‖ ^ 2 := by
+        calc ∑ k : {k // k ∈ s}, ‖((r : ℂ) • Q k.val) x‖ ^ 2 =
+            r ^ 2 * ∑ k : {k // k ∈ s}, ‖Q k.val x‖ ^ 2 := by
               rw [Finset.mul_sum]
               refine Finset.sum_congr rfl fun k _ => ?_
               rw [smul_apply, norm_smul, mul_pow, Complex.norm_real,
@@ -997,13 +999,13 @@ theorem rows_projection_compression {V κ F : Type*} [Fintype V] [NormedAddCommG
           _ = 1 ^ 2 * ‖x‖ ^ 2 := by
               simp only [r, inv_pow, Real.sq_sqrt hc]; field_simp
       input_locality := fun k => by
-        rw [ContinuousLinearMap.smul_comp, hloc k.1 k.2] }
+        rw [ContinuousLinearMap.smul_comp, hloc k.val k.property] }
   have h := columnSpatialCompression D (fun _ => A) 1 z B le_rfl
   have hsq := pow_le_pow_left₀ (finiteRowNorm_nonneg _) h 2
   rw [finiteRowNorm_sq] at hsq
   have hrow : ∀ k : {k // k ∈ s},
       ‖B.row k (cellColumnProduct D (fun _ => A) (B.decision_mem k) 1 z)‖ ^ 2 =
-      r ^ 2 * ‖Q k.1 (cellColumnProjection D A (hu k.1) z)‖ ^ 2 := by
+      r ^ 2 * ‖Q k.val (cellColumnProjection D A (hu k.val) z)‖ ^ 2 := by
     intro k
     simp only [B, cellColumnProduct, ContinuousLinearMap.comp_id, smul_apply,
       norm_smul, mul_pow, Complex.norm_real, Real.norm_eq_abs, sq_abs]
@@ -1333,15 +1335,15 @@ theorem globHist_compression {ι : Type*} [Fintype ι] (Ψ : ColumnDepthFamily V
     (d : ι → ℤ) (R : ι → ColumnL2 V →L[ℂ] F) {B : ℝ} (hB : 0 ≤ B)
     (hR : ∀ x, ∑ i, ‖R i x‖ ^ 2 ≤ B * ‖x‖ ^ 2)
     (hblk : ∀ i x, ‖R i x‖ ^ 2 = ∑ Q : {Q // Q ∈ (Ψ.partition (d i)).cells},
-      ‖R i (columnL2Restriction (dyadicGridCell Ψ.D.grid Q.1.1 Q.1.2)
-        (dyadicGridCell_measurable Ψ.D.grid Q.1.1 Q.1.2) x)‖ ^ 2) (z : ColumnL2 V) :
+      ‖R i (columnL2Restriction (dyadicGridCell Ψ.D.grid Q.val.1 Q.val.2)
+        (dyadicGridCell_measurable Ψ.D.grid Q.val.1 Q.val.2) x)‖ ^ 2) (z : ColumnL2 V) :
     ∑ i, ‖R i (globHist Ψ Am ls (d i) z)‖ ^ 2 ≤ B * compressionC Ψ.D ls.length ^ 2 * ‖z‖ ^ 2 := by
   set! ι' := Σ i, {Q // Q ∈ (Ψ.partition (d i)).cells}
   set! rs : ι' → ColumnL2 V →L[ℂ] ColumnL2 V := fun k =>
-    columnL2Restriction (dyadicGridCell Ψ.D.grid k.2.1.1 k.2.1.2)
-      (dyadicGridCell_measurable Ψ.D.grid k.2.1.1 k.2.1.2)
+    columnL2Restriction (dyadicGridCell Ψ.D.grid k.2.val.1 k.2.val.2)
+      (dyadicGridCell_measurable Ψ.D.grid k.2.val.1 k.2.val.2)
   set! R' : ι' → ColumnL2 V →L[ℂ] F := fun k => (R k.1).comp (rs k)
-  have hu : ∀ k : ι', k.2.1 ∈ Ψ.D.cells := fun k => (Ψ.partition (d k.1)).subset k.2.2
+  have hu : ∀ k : ι', k.2.val ∈ Ψ.D.cells := fun k => (Ψ.partition (d k.1)).subset k.2.property
   have hsum : ∀ (f : ι' → ℝ), ∑ k, f k = ∑ i, ∑ Q : {Q // Q ∈ (Ψ.partition (d i)).cells},
       f ⟨i, Q⟩ := fun f => Fintype.sum_sigma f
   have hR' : ∀ x, ∑ k, ‖R' k x‖ ^ 2 ≤ B * ‖x‖ ^ 2 := by
@@ -1350,13 +1352,13 @@ theorem globHist_compression {ι : Type*} [Fintype ι] (Ψ : ColumnDepthFamily V
     simp only [R', rs, ContinuousLinearMap.comp_apply]
     simp_rw [← hblk]
     exact hR x
-  have hloc : ∀ k, (R' k).comp (columnL2Restriction (dyadicGridCell Ψ.D.grid k.2.1.1 k.2.1.2)
-      (dyadicGridCell_measurable Ψ.D.grid k.2.1.1 k.2.1.2)) = R' k := by
+  have hloc : ∀ k, (R' k).comp (columnL2Restriction (dyadicGridCell Ψ.D.grid k.2.val.1 k.2.val.2)
+      (dyadicGridCell_measurable Ψ.D.grid k.2.val.1 k.2.val.2)) = R' k := by
     intro k
     change ((R k.1).comp (rs k)).comp (rs k) = (R k.1).comp (rs k)
     rw [ContinuousLinearMap.comp_assoc]
     exact congrArg (fun T => (R k.1).comp T) (columnL2Restriction_idem _ _)
-  have hc := rows_layer_compression Ψ.D ls hP Am (fun k : ι' => k.2.1) hu
+  have hc := rows_layer_compression Ψ.D ls hP Am (fun k : ι' => k.2.val) hu
     (fun k m p => cellColumnProjection Ψ.D (Am m p) (hu k)) (fun _ _ _ => rfl) R' hB hR' hloc z
   refine le_of_eq_of_le ?_ hc
   rw [hsum]
@@ -1367,7 +1369,7 @@ theorem globHist_compression {ι : Type*} [Fintype ι] (Ψ : ColumnDepthFamily V
   have hcell : ∀ m (p : Fin P), (rs ⟨i, Q⟩).comp ((Ψ.withMask (Am m p)).proj (d i)) =
       (cellColumnProjection Ψ.D (Am m p) (hu ⟨i, Q⟩)).comp (rs ⟨i, Q⟩) := by
     intro m p
-    have h := (Ψ.withMask (Am m p)).restrict_proj (d i) (Q := Q.1) Q.2
+    have h := (Ψ.withMask (Am m p)).restrict_proj (d i) (Q := Q.val) Q.property
     have h' := cellColumnProjection_restrict Ψ.D (Am m p) (hu ⟨i, Q⟩)
     exact h.1.trans h'.2.symm
   have hcom : ∀ m (p : Fin P), (cellColumnProjection Ψ.D (Am m p) (hu ⟨i, Q⟩)).comp (rs ⟨i, Q⟩) =
@@ -1506,9 +1508,9 @@ end RelabelColumns
 theorem cellColumnLp_eq_wColumn {V : Type*} [Fintype V] (D : ColumnTreeData V)
     (A : InheritedColumnMask D) {c : ℤ × ℤ} (hc : c ∈ D.cells) (v : {v // v ∈ A.labels c}) :
     cellColumnLp D A hc v =
-      wColumn (dyadicGridCell D.grid c.1 c.2) D.scalar D.privateWeight v.1 := by
+      wColumn (dyadicGridCell D.grid c.1 c.2) D.scalar D.privateWeight v.val := by
   refine Lp.ext ?_
-  filter_upwards [cellColumnLp_coeFn D A hc v, wColumn_coeFn (cellColumn_memLp D A hc v.2)]
+  filter_upwards [cellColumnLp_coeFn D A hc v, wColumn_coeFn (cellColumn_memLp D A hc v.property)]
     with y h1 h2
   rw [h1, h2]
 
@@ -1522,7 +1524,7 @@ theorem cellColumnRange_map_relabel {V W : Type*} [Fintype V] [Fintype W]
       (privateColumnValue φ' ε' (f v))) 2 volume) :
     (cellColumnRange D A hc).map (colRelabel f).toLinearMap =
       Submodule.span ℂ ((fun v : {v // v ∈ A.labels c} =>
-        wColumn (dyadicGridCell D.grid c.1 c.2) φ' ε' (f v.1)) '' Set.univ) := by
+        wColumn (dyadicGridCell D.grid c.1 c.2) φ' ε' (f v.val)) '' Set.univ) := by
   unfold cellColumnRange
   rw [Submodule.map_span, ← Set.range_comp, Set.image_univ]
   congr 1
@@ -1532,11 +1534,13 @@ theorem cellColumnRange_map_relabel {V W : Type*} [Fintype V] [Fintype W]
   · rintro ⟨v, rfl⟩
     refine ⟨v, ?_⟩
     rw [cellColumnLp_eq_wColumn]
-    exact (colRelabel_wColumn (hφ v.1) (hε v.1) (cellColumn_memLp D A hc v.2) (hmem' v.1 v.2)).symm
+    exact (colRelabel_wColumn (hφ v.val) (hε v.val) (cellColumn_memLp D A hc v.property)
+        (hmem' v.val v.property)).symm
   · rintro ⟨v, rfl⟩
     refine ⟨v, ?_⟩
     rw [cellColumnLp_eq_wColumn]
-    exact colRelabel_wColumn (hφ v.1) (hε v.1) (cellColumn_memLp D A hc v.2) (hmem' v.1 v.2)
+    exact colRelabel_wColumn (hφ v.val) (hε v.val) (cellColumn_memLp D A hc v.property)
+        (hmem' v.val v.property)
 
 /-! ### The main column tree of an attempt (blueprint lines 1805, 1859) -/
 
@@ -1557,7 +1561,7 @@ noncomputable instance (Mc : ℕ) (s : List (CatCol bf.Vtx)) : Fintype (bf.RLab 
   @Fintype.ofFinite _ (inferInstanceAs (Finite {v : bf.Lab ⊕ Fin Mc // bf.Relevant s v}))
 
 /-- The underlying main label of a relevant label. -/
-def rv (Mc : ℕ) (s : List (CatCol bf.Vtx)) (v : bf.RLab Mc s) : bf.Lab ⊕ Fin Mc := v.1
+def rv (Mc : ℕ) (s : List (CatCol bf.Vtx)) (v : bf.RLab Mc s) : bf.Lab ⊕ Fin Mc := v.val
 
 theorem rv_injective (Mc : ℕ) (s : List (CatCol bf.Vtx)) : Function.Injective (bf.rv Mc s) :=
   Subtype.val_injective
@@ -1665,15 +1669,15 @@ open scoped Classical in
 /-- At most eight column budgets of original columns have a main birth cell containing a point. -/
 theorem card_orig_births_le {Mc : ℕ} (s : List (CatCol bf.Vtx)) (y : ℝ) :
     (((Finset.univ : Finset (bf.RLab Mc s)).filter fun v =>
-      v.1.isLeft ∧ y ∈ dyadicGridCell A.G (bf.mBirth s v).1 (bf.mBirth s v).2).card : ℝ) ≤
+      v.val.isLeft ∧ y ∈ dyadicGridCell A.G (bf.mBirth s v).1 (bf.mBirth s v).2).card : ℝ) ≤
       8 * A.colBudget := by
   set T : Finset (Σ lj : Fin 4 × Fin 2, (bf.P lj.1 lj.2).V) := Finset.univ.sigma fun lj =>
     Finset.univ.filter fun w : (bf.P lj.1 lj.2).V =>
       y ∈ dyadicGridCell A.G ((bf.P lj.1 lj.2).Ψ.D.birth w).1 ((bf.P lj.1 lj.2).Ψ.D.birth w).2
   have hinj : ((Finset.univ : Finset (bf.RLab Mc s)).filter fun v =>
-      v.1.isLeft ∧ y ∈ dyadicGridCell A.G (bf.mBirth s v).1 (bf.mBirth s v).2).card ≤
+      v.val.isLeft ∧ y ∈ dyadicGridCell A.G (bf.mBirth s v).1 (bf.mBirth s v).2).card ≤
       (T.map ⟨some, Option.some_injective _⟩).card := by
-    refine Finset.card_le_card_of_injOn (fun v => match v.1 with
+    refine Finset.card_le_card_of_injOn (fun v => match v.val with
       | Sum.inl x => some (⟨(x.1, x.2.1), x.2.2⟩ : Σ lj : Fin 4 × Fin 2, (bf.P lj.1 lj.2).V)
       | Sum.inr _ => none) ?_ ?_
     · rintro ⟨x | n, hv⟩ hm
@@ -1716,10 +1720,10 @@ theorem card_orig_births_le {Mc : ℕ} (s : List (CatCol bf.Vtx)) (y : ℝ) :
 open scoped Classical in
 theorem card_tmpl_births_le {Mc : ℕ} (s : List (CatCol bf.Vtx)) (y : ℝ) :
     ((Finset.univ : Finset (bf.RLab Mc s)).filter fun v =>
-      ¬ v.1.isLeft ∧ y ∈ dyadicGridCell A.G (bf.mBirth s v).1 (bf.mBirth s v).2).card ≤
+      ¬ v.val.isLeft ∧ y ∈ dyadicGridCell A.G (bf.mBirth s v).1 (bf.mBirth s v).2).card ≤
       bf.tmplPath s y := by
   unfold tmplPath
-  refine Finset.card_le_card_of_injOn (fun v => match v.1 with
+  refine Finset.card_le_card_of_injOn (fun v => match v.val with
     | Sum.inl _ => 0
     | Sum.inr n => (n : ℕ)) ?_ ?_
   · rintro ⟨x | n, hv⟩ hm
@@ -1750,12 +1754,12 @@ noncomputable def mainTree (Mc : ℕ) (s : List (CatCol bf.Vtx))
   below_root := fun c hc => ((dyadicFiniteTree_mem_iff A.G A.R c _).mp hc).1
   birth := bf.mBirth s
   birth_mem := bf.mBirth_mem_tree s mb.hb
-  scalar := fun v => mainScalar Mc (bf.origCols 0) s v.1
+  scalar := fun v => mainScalar Mc (bf.origCols 0) s v.val
   scalar_measurable := fun v => by
     rcases v with ⟨x | n, hv⟩
     · exact (bf.P x.1 x.2.1).Ψ.D.scalar_measurable x.2.2
     · exact catAtom_measurable s n
-  privateWeight := fun v => mainWeight Mc (bf.origCols 0) v.1
+  privateWeight := fun v => mainWeight Mc (bf.origCols 0) v.val
   privateWeight_pos := fun v => by
     rcases v with ⟨x | n, hv⟩
     · exact (bf.P x.1 x.2.1).Ψ.D.privateWeight_pos x.2.2
@@ -1779,13 +1783,13 @@ noncomputable def mainTree (Mc : ℕ) (s : List (CatCol bf.Vtx))
       have h3 : (bf.P x.1 x.2.1).Ψ.D.budget ≤ mb.B := (bf.budget x.1 x.2.1).trans mb.colBudget_le
       filter_upwards [ae_restrict_of_ae_restrict_of_subset hsub hfam] with y hy
       have e1 := norm_privateColumnValue_sq (fun v : bf.RLab Mc s =>
-        mainScalar Mc (bf.origCols 0) s v.1) (fun v => mainWeight Mc (bf.origCols 0) v.1)
+        mainScalar Mc (bf.origCols 0) s v.val) (fun v => mainWeight Mc (bf.origCols 0) v.val)
         ⟨Sum.inl x, hv⟩ y ((bf.P x.1 x.2.1).Ψ.D.privateWeight_pos x.2.2).le
       have e2 := norm_privateColumnValue_sq (bf.P x.1 x.2.1).Ψ.D.scalar
         (bf.P x.1 x.2.1).Ψ.D.privateWeight x.2.2 y
         ((bf.P x.1 x.2.1).Ψ.D.privateWeight_pos x.2.2).le
-      have e : ‖privateColumnValue (fun v : bf.RLab Mc s => mainScalar Mc (bf.origCols 0) s v.1)
-          (fun v => mainWeight Mc (bf.origCols 0) v.1) ⟨Sum.inl x, hv⟩ y‖ =
+      have e : ‖privateColumnValue (fun v : bf.RLab Mc s => mainScalar Mc (bf.origCols 0) s v.val)
+          (fun v => mainWeight Mc (bf.origCols 0) v.val) ⟨Sum.inl x, hv⟩ y‖ =
           ‖privateColumnValue (bf.P x.1 x.2.1).Ψ.D.scalar (bf.P x.1 x.2.1).Ψ.D.privateWeight
             x.2.2 y‖ := by
         refine (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).mp ?_
@@ -1795,11 +1799,11 @@ noncomputable def mainTree (Mc : ℕ) (s : List (CatCol bf.Vtx))
       exact hy.trans h3
     · refine Filter.Eventually.of_forall fun y => ?_
       have e1 := norm_privateColumnValue_sq (fun v : bf.RLab Mc s =>
-        mainScalar Mc (bf.origCols 0) s v.1) (fun v => mainWeight Mc (bf.origCols 0) v.1)
+        mainScalar Mc (bf.origCols 0) s v.val) (fun v => mainWeight Mc (bf.origCols 0) v.val)
         ⟨Sum.inr n, hv⟩ y zero_le_one
       have hb1 : ‖catAtom s n y‖ ≤ 1 := catAtom_bound s n y
-      have h2 : ‖privateColumnValue (fun v : bf.RLab Mc s => mainScalar Mc (bf.origCols 0) s v.1)
-          (fun v => mainWeight Mc (bf.origCols 0) v.1) ⟨Sum.inr n, hv⟩ y‖ ^ 2 ≤ 2 ^ 2 := by
+      have h2 : ‖privateColumnValue (fun v : bf.RLab Mc s => mainScalar Mc (bf.origCols 0) s v.val)
+          (fun v => mainWeight Mc (bf.origCols 0) v.val) ⟨Sum.inr n, hv⟩ y‖ ^ 2 ≤ 2 ^ 2 := by
         rw [e1]
         change ‖catAtom s n y‖ ^ 2 + 1 ≤ _
         nlinarith [norm_nonneg (catAtom s n y)]
@@ -1808,12 +1812,12 @@ noncomputable def mainTree (Mc : ℕ) (s : List (CatCol bf.Vtx))
     have hsplit : (Finset.univ.filter fun v : bf.RLab Mc s =>
         y ∈ dyadicGridCell A.G (bf.mBirth s v).1 (bf.mBirth s v).2) ⊆
         (Finset.univ.filter fun v : bf.RLab Mc s =>
-          v.1.isLeft ∧ y ∈ dyadicGridCell A.G (bf.mBirth s v).1 (bf.mBirth s v).2) ∪
+          v.val.isLeft ∧ y ∈ dyadicGridCell A.G (bf.mBirth s v).1 (bf.mBirth s v).2) ∪
         (Finset.univ.filter fun v : bf.RLab Mc s =>
-          ¬ v.1.isLeft ∧ y ∈ dyadicGridCell A.G (bf.mBirth s v).1 (bf.mBirth s v).2) := by
+          ¬ v.val.isLeft ∧ y ∈ dyadicGridCell A.G (bf.mBirth s v).1 (bf.mBirth s v).2) := by
       intro v hv
       simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_union] at hv ⊢
-      by_cases h : v.1.isLeft
+      by_cases h : v.val.isLeft
       · exact Or.inl ⟨h, hv⟩
       · exact Or.inr ⟨h, hv⟩
     have h1 := bf.card_orig_births_le (Mc := Mc) s y
@@ -1822,7 +1826,7 @@ noncomputable def mainTree (Mc : ℕ) (s : List (CatCol bf.Vtx))
       (Finset.card_union_le _ _))).trans ?_
     push_cast
     have h2' : (((Finset.univ : Finset (bf.RLab Mc s)).filter fun v =>
-        ¬ v.1.isLeft ∧ y ∈ dyadicGridCell A.G (bf.mBirth s v).1 (bf.mBirth s v).2).card : ℝ) ≤
+        ¬ v.val.isLeft ∧ y ∈ dyadicGridCell A.G (bf.mBirth s v).1 (bf.mBirth s v).2).card : ℝ) ≤
         bf.tmplPath s y := by exact_mod_cast h2
     have := mb.hTp y
     linarith
@@ -1913,7 +1917,7 @@ noncomputable def mainMaskT (l : Fin 4) (Mc : ℕ) (s : List (CatCol bf.Vtx))
     InheritedColumnMask (bf.mainTree Mc s mb) where
   labels := fun c => match deepAnc (A := A) c with
     | none => ∅
-    | some a => Finset.univ.filter fun v : bf.RLab Mc s => bf.mainPred l s a r (M a) v.1
+    | some a => Finset.univ.filter fun v : bf.RLab Mc s => bf.mainPred l s a r (M a) v.val
   available := fun c _ v hv => by
     rcases ha : deepAnc (A := A) c with _ | a
     · rw [ha] at hv; exact absurd hv (Finset.notMem_empty _)
@@ -1936,7 +1940,7 @@ noncomputable def mainMaskT (l : Fin 4) (Mc : ℕ) (s : List (CatCol bf.Vtx))
       obtain ⟨ha'C, -, -⟩ := deepAnc_spec ha'
       change v ∈ (match deepAnc (A := A) c with
         | none => ∅
-        | some a => Finset.univ.filter fun v : bf.RLab Mc s => bf.mainPred l s a r (M a) v.1)
+        | some a => Finset.univ.filter fun v : bf.RLab Mc s => bf.mainPred l s a r (M a) v.val)
       rw [ha']
       refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩
       obtain ⟨x | n, hrel⟩ := v
@@ -1951,11 +1955,11 @@ theorem mainMaskT_labels_self (l : Fin 4) (Mc : ℕ) (s : List (CatCol bf.Vtx))
     (mb : bf.MainBudget s) (r : ℕ) (M : ℤ × ℤ → bf.Vtx → Prop)
     (hM : ∀ c ∈ A.cells, ∀ d ∈ A.cells, dyadicGridCell A.G c.1 c.2 ⊆ dyadicGridCell A.G d.1 d.2 →
       ∀ x, M d x → M c x) {c : ℤ × ℤ} (hc : c ∈ A.cells) (v : bf.RLab Mc s) :
-    v ∈ (bf.mainMaskT l Mc s mb r M hM).labels c ↔ bf.mainPred l s c r (M c) v.1 := by
+    v ∈ (bf.mainMaskT l Mc s mb r M hM).labels c ↔ bf.mainPred l s c r (M c) v.val := by
   classical
   change v ∈ (match deepAnc (A := A) c with
     | none => ∅
-    | some a => Finset.univ.filter fun v : bf.RLab Mc s => bf.mainPred l s a r (M a) v.1) ↔ _
+    | some a => Finset.univ.filter fun v : bf.RLab Mc s => bf.mainPred l s a r (M a) v.val) ↔ _
   rw [deepAnc_self hc]
   simp
 
@@ -1992,7 +1996,7 @@ theorem relabel_cellProj (l : Fin 4) (Mc : ℕ) (s : List (CatCol bf.Vtx))
   set Am := bf.mainMaskT l Mc s mb r M hM
   have hcT := A.cells_mem_tree hc
   have hlab := bf.mainMaskT_labels_self l Mc s mb r M hM hc
-  have hmemL : ∀ v ∈ Am.labels c, v.1 ∈ mainLabels A.G Mc (bf.origCols l) s c r := by
+  have hmemL : ∀ v ∈ Am.labels c, v.val ∈ mainLabels A.G Mc (bf.origCols l) s c r := by
     intro v hv
     have hp := (hlab v).mp hv
     obtain ⟨x | n, hrel⟩ := v
@@ -2396,9 +2400,9 @@ theorem famEmb_cellColumn (Mc : ℕ) (s : List (CatCol bf.Vtx)) (l : Fin 4) (j :
     {I : ℤ × ℤ} (hI : I ∈ A.cells) (hID : I ∈ (bf.P l j).Ψ.D.cells)
     (v : {v // v ∈ (bf.P l j).Ψ.A.labels I}) :
     bf.famEmb Mc l j (cellColumnLp (bf.P l j).Ψ.D (bf.P l j).Ψ.A hID v) =
-      mainCol A.G Mc (bf.origCols l) s I (Sum.inl ⟨l, j, v.1⟩) := by
-  have hmem := cellColumn_memLp (bf.P l j).Ψ.D (bf.P l j).Ψ.A hID v.2
-  have hmem' := bf.origCol_memLp (Mc := Mc) l s (I := I) (v := ⟨l, j, v.1⟩) ⟨hI, v.2⟩
+      mainCol A.G Mc (bf.origCols l) s I (Sum.inl ⟨l, j, v.val⟩) := by
+  have hmem := cellColumn_memLp (bf.P l j).Ψ.D (bf.P l j).Ψ.A hID v.property
+  have hmem' := bf.origCol_memLp (Mc := Mc) l s (I := I) (v := ⟨l, j, v.val⟩) ⟨hI, v.property⟩
   rw [cellColumnLp_eq_wColumn]
   unfold famEmb mainCol
   rw [(bf.P l j).grid] at hmem ⊢
@@ -2440,7 +2444,7 @@ theorem basicIn_mem_range (Mc : ℕ) (s : List (CatCol bf.Vtx)) (mb : bf.MainBud
       rintro _ ⟨_, ⟨v, rfl⟩, rfl⟩
       change bf.famEmb Mc l j (cellColumnLp (bf.P l j).Ψ.D (bf.P l j).Ψ.A hID v) ∈ _
       rw [bf.famEmb_cellColumn Mc s l j hI hID v]
-      exact bf.origCol_mem_range l Mc s mb hI rfl ⟨hI, v.2⟩
+      exact bf.origCol_mem_range l Mc s mb hI rfl ⟨hI, v.property⟩
     exact hle (Submodule.mem_map_of_mem (cellColumnProjection_mem _ _ hID Z))
   rw [bf.basicIn_eq Mc l hI]
   exact Submodule.sub_mem _ (hfam 0 _ _) (hfam 1 _ _)
@@ -2635,24 +2639,24 @@ theorem basicIn_comb (Mc : ℕ) (s : List (CatCol bf.Vtx)) (l : Fin 4) {I : ℤ 
   choose a ha using hex
   have hemb : ∀ j : Fin 2, bf.famEmb Mc l j
       (cellColumnProjection (bf.P l j).Ψ.D (bf.P l j).Ψ.A (hID j) (bf.P l j).Z) =
-        ∑ v, a j v • mainCol A.G Mc (bf.origCols l) s I (Sum.inl ⟨l, j, v.1⟩) := by
+        ∑ v, a j v • mainCol A.G Mc (bf.origCols l) s I (Sum.inl ⟨l, j, v.val⟩) := by
     intro j
     rw [← ha j, map_sum]
     refine Finset.sum_congr rfl fun v _ => ?_
     rw [map_smul, bf.famEmb_cellColumn Mc s l j hI (hID j) v]
   refine ⟨fun x => ∑ j : Fin 2, ∑ v : {v // v ∈ (bf.P l j).Ψ.A.labels I},
-    if (⟨l, j, v.1⟩ : bf.Lab) = x then (-1 : ℂ) ^ (j : ℕ) * a j v else 0, ?_⟩
+    if (⟨l, j, v.val⟩ : bf.Lab) = x then (-1 : ℂ) ^ (j : ℕ) * a j v else 0, ?_⟩
   rw [bf.basicIn_eq Mc l hI, hemb 0, hemb 1]
   simp only [Finset.sum_smul, ite_smul, zero_smul]
   rw [Finset.sum_comm]
   have hin : ∀ (j : Fin 2) (v : {v // v ∈ (bf.P l j).Ψ.A.labels I}),
-      (⟨l, j, v.1⟩ : bf.Lab) ∈ Finset.univ.filter (fun v => (bf.origCols l).avail I v) :=
-    fun j v => Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl, hI, v.2⟩
+      (⟨l, j, v.val⟩ : bf.Lab) ∈ Finset.univ.filter (fun v => (bf.origCols l).avail I v) :=
+    fun j v => Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl, hI, v.property⟩
   have hj : ∀ j : Fin 2, ∑ x ∈ Finset.univ.filter (fun v => (bf.origCols l).avail I v),
-      ∑ v : {v // v ∈ (bf.P l j).Ψ.A.labels I}, (if (⟨l, j, v.1⟩ : bf.Lab) = x then
+      ∑ v : {v // v ∈ (bf.P l j).Ψ.A.labels I}, (if (⟨l, j, v.val⟩ : bf.Lab) = x then
         ((-1 : ℂ) ^ (j : ℕ) * a j v) • mainCol A.G Mc (bf.origCols l) s I (Sum.inl x) else 0) =
       ∑ v : {v // v ∈ (bf.P l j).Ψ.A.labels I}, ((-1 : ℂ) ^ (j : ℕ) * a j v) •
-        mainCol A.G Mc (bf.origCols l) s I (Sum.inl ⟨l, j, v.1⟩) := by
+        mainCol A.G Mc (bf.origCols l) s I (Sum.inl ⟨l, j, v.val⟩) := by
     intro j
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun v _ => ?_
@@ -2714,7 +2718,7 @@ theorem mainMaskT_labels_none (l : Fin 4) (Mc : ℕ) (s : List (CatCol bf.Vtx))
   classical
   change (match deepAnc (A := A) c with
     | none => ∅
-    | some a => Finset.univ.filter fun v : bf.RLab Mc s => bf.mainPred l s a r (M a) v.1) = ∅
+    | some a => Finset.univ.filter fun v : bf.RLab Mc s => bf.mainPred l s a r (M a) v.val) = ∅
   rw [hc]
 
 /-- Between actual uses the inherited projections are retained (blueprint line 1859): at a cell of
@@ -2728,10 +2732,10 @@ theorem mainMaskT_labels_retain (l : Fin 4) (Mc : ℕ) (s : List (CatCol bf.Vtx)
   have ha : deepAnc (A := A) a = some a := deepAnc_self (deepAnc_spec hc).1
   change (match deepAnc (A := A) c with
     | none => ∅
-    | some a => Finset.univ.filter fun v : bf.RLab Mc s => bf.mainPred l s a r (M a) v.1) =
+    | some a => Finset.univ.filter fun v : bf.RLab Mc s => bf.mainPred l s a r (M a) v.val) =
     (match deepAnc (A := A) a with
     | none => ∅
-    | some a => Finset.univ.filter fun v : bf.RLab Mc s => bf.mainPred l s a r (M a) v.1)
+    | some a => Finset.univ.filter fun v : bf.RLab Mc s => bf.mainPred l s a r (M a) v.val)
   rw [hc, ha]
 
 /-- Above the attempt the main cell projections vanish. -/
@@ -2884,7 +2888,7 @@ theorem compression_loss_le {W : Type*} [Fintype W] (D : ColumnTreeData V) (D' :
       Real.exp K ^ 2 * Real.exp K ^ 2 :=
     mul_le_mul (pow_le_pow_left₀ h0 h1 2) (pow_le_pow_left₀ h0' h2 2) (sq_nonneg _) (sq_nonneg _)
   refine h3.trans (le_of_eq ?_)
-  rw [← pow_add, ← Real.exp_nat_mul, hKe]
+  rw [← pow_add, ← Real.exp_natCast_mul, hKe]
   congr 1
   push_cast
   ring
@@ -2971,25 +2975,25 @@ theorem ColumnDepthFamily.proj_comm_restrict (Ψ : ColumnDepthFamily V) {h' h : 
     (dyadicGridCell_measurable Ψ.D.grid Q.1 Q.2)
   have hQd : Q.1 = Ψ.depth h' := ((Ψ.mem_partition h' Q).mp hQ).1
   have hcell : ∀ c : {c // c ∈ (Ψ.partition h).cells},
-      (cellColumnProjection Ψ.D Ψ.A ((Ψ.partition h).subset c.2)).comp rQ =
-        rQ.comp (cellColumnProjection Ψ.D Ψ.A ((Ψ.partition h).subset c.2)) := by
+      (cellColumnProjection Ψ.D Ψ.A ((Ψ.partition h).subset c.property)).comp rQ =
+        rQ.comp (cellColumnProjection Ψ.D Ψ.A ((Ψ.partition h).subset c.property)) := by
     intro c
-    have hcd : c.1.1 = Ψ.depth h := ((Ψ.mem_partition h c.1).mp c.2).1
-    have hle : Q.1 ≤ c.1.1 := by rw [hQd, hcd]; exact Ψ.depth_mono hh
-    obtain ⟨hl, hr⟩ := cellColumnProjection_restrict Ψ.D Ψ.A ((Ψ.partition h).subset c.2)
-    rcases dyadicGridCell_nested_or_disjoint_of_le Ψ.D.grid hle Q.2 c.1.2 with hdis | hsub
-    · have e1 : (cellColumnProjection Ψ.D Ψ.A ((Ψ.partition h).subset c.2)).comp rQ = 0 := by
+    have hcd : c.val.1 = Ψ.depth h := ((Ψ.mem_partition h c.val).mp c.property).1
+    have hle : Q.1 ≤ c.val.1 := by rw [hQd, hcd]; exact Ψ.depth_mono hh
+    obtain ⟨hl, hr⟩ := cellColumnProjection_restrict Ψ.D Ψ.A ((Ψ.partition h).subset c.property)
+    rcases dyadicGridCell_nested_or_disjoint_of_le Ψ.D.grid hle Q.2 c.val.2 with hdis | hsub
+    · have e1 : (cellColumnProjection Ψ.D Ψ.A ((Ψ.partition h).subset c.property)).comp rQ = 0 := by
         rw [← hr, ContinuousLinearMap.comp_assoc, columnL2Restriction_comp_disjoint _ _
           hdis.symm, ContinuousLinearMap.comp_zero]
-      have e2 : rQ.comp (cellColumnProjection Ψ.D Ψ.A ((Ψ.partition h).subset c.2)) = 0 := by
+      have e2 : rQ.comp (cellColumnProjection Ψ.D Ψ.A ((Ψ.partition h).subset c.property)) = 0 := by
         rw [← hl, ← ContinuousLinearMap.comp_assoc, columnL2Restriction_comp_disjoint _ _ hdis,
           ContinuousLinearMap.zero_comp]
       rw [e1, e2]
-    · have e1 : (cellColumnProjection Ψ.D Ψ.A ((Ψ.partition h).subset c.2)).comp rQ =
-          cellColumnProjection Ψ.D Ψ.A ((Ψ.partition h).subset c.2) := by
+    · have e1 : (cellColumnProjection Ψ.D Ψ.A ((Ψ.partition h).subset c.property)).comp rQ =
+          cellColumnProjection Ψ.D Ψ.A ((Ψ.partition h).subset c.property) := by
         rw [← hr, ContinuousLinearMap.comp_assoc, columnL2Restriction_comp_of_subset _ _ hsub]
-      have e2 : rQ.comp (cellColumnProjection Ψ.D Ψ.A ((Ψ.partition h).subset c.2)) =
-          cellColumnProjection Ψ.D Ψ.A ((Ψ.partition h).subset c.2) := by
+      have e2 : rQ.comp (cellColumnProjection Ψ.D Ψ.A ((Ψ.partition h).subset c.property)) =
+          cellColumnProjection Ψ.D Ψ.A ((Ψ.partition h).subset c.property) := by
         rw [← hl, ← ContinuousLinearMap.comp_assoc, columnL2Restriction_comp_of_subset' _ _ hsub]
       rw [e1, e2]
   refine ContinuousLinearMap.ext fun z => ?_
@@ -3008,15 +3012,15 @@ theorem ColumnDepthFamily.proj_vanish (Ψ : ColumnDepthFamily V) (h : ℤ) (z : 
   rw [partitionColumnProjection_eq_sum]
   have hall : ∀ᵐ y ∂volume, ∀ c : {c // c ∈ (Ψ.partition h).cells},
       y ∉ dyadicGridCell Ψ.D.grid Ψ.D.root.1 Ψ.D.root.2 →
-        (cellColumnProjection Ψ.D Ψ.A ((Ψ.partition h).subset c.2) z :
+        (cellColumnProjection Ψ.D Ψ.A ((Ψ.partition h).subset c.property) z :
           ℝ → ColumnHilbert V) y = 0 := by
     refine Filter.eventually_all.mpr fun c => ?_
-    filter_upwards [cellColumnRange_ae_zero_off Ψ.D Ψ.A ((Ψ.partition h).subset c.2)
-      (cellColumnProjection_mem Ψ.D Ψ.A ((Ψ.partition h).subset c.2) z)] with y hy hyr
-    exact hy fun hyc => hyr (Ψ.D.below_root _ ((Ψ.partition h).subset c.2) hyc)
+    filter_upwards [cellColumnRange_ae_zero_off Ψ.D Ψ.A ((Ψ.partition h).subset c.property)
+      (cellColumnProjection_mem Ψ.D Ψ.A ((Ψ.partition h).subset c.property) z)] with y hy hyr
+    exact hy fun hyc => hyr (Ψ.D.below_root _ ((Ψ.partition h).subset c.property) hyc)
   filter_upwards [hall, Lp.coeFn_fun_finsetSum (Finset.univ : Finset {c // c ∈
     (Ψ.partition h).cells}) (fun c => cellColumnProjection Ψ.D Ψ.A
-      ((Ψ.partition h).subset c.2) z)] with y hy h1 hyr
+      ((Ψ.partition h).subset c.property) z)] with y hy h1 hyr
   rw [h1, Finset.sum_eq_zero fun c _ => hy c hyr]
 
 /-- A column function (of any label type) vanishing off the root of a depth family splits
@@ -3026,8 +3030,8 @@ theorem ColumnDepthFamily.norm_sq_partition' {W : Type*} [Fintype W]
     (hv : ∀ᵐ y ∂volume, y ∉ dyadicGridCell Ψ.D.grid Ψ.D.root.1 Ψ.D.root.2 →
       (v : ℝ → ColumnHilbert W) y = 0) :
     ‖v‖ ^ 2 = ∑ Q : {Q // Q ∈ (Ψ.partition h).cells},
-      ‖columnL2Restriction (dyadicGridCell Ψ.D.grid Q.1.1 Q.1.2)
-        (dyadicGridCell_measurable Ψ.D.grid Q.1.1 Q.1.2) v‖ ^ 2 := by
+      ‖columnL2Restriction (dyadicGridCell Ψ.D.grid Q.val.1 Q.val.2)
+        (dyadicGridCell_measurable Ψ.D.grid Q.val.1 Q.val.2) v‖ ^ 2 := by
   classical
   set π := Ψ.partition h
   set! w : (ℤ × ℤ) → ColumnL2 W := fun Q => columnL2Restriction (dyadicGridCell Ψ.D.grid Q.1 Q.2)
@@ -3062,8 +3066,8 @@ theorem ColumnDepthFamily.norm_sq_partition (Ψ : ColumnDepthFamily V) (h : ℤ)
     (hv : ∀ᵐ y ∂volume, y ∉ dyadicGridCell Ψ.D.grid Ψ.D.root.1 Ψ.D.root.2 →
       (v : ℝ → ColumnHilbert V) y = 0) :
     ‖v‖ ^ 2 = ∑ Q : {Q // Q ∈ (Ψ.partition h).cells},
-      ‖columnL2Restriction (dyadicGridCell Ψ.D.grid Q.1.1 Q.1.2)
-        (dyadicGridCell_measurable Ψ.D.grid Q.1.1 Q.1.2) v‖ ^ 2 := by
+      ‖columnL2Restriction (dyadicGridCell Ψ.D.grid Q.val.1 Q.val.2)
+        (dyadicGridCell_measurable Ψ.D.grid Q.val.1 Q.val.2) v‖ ^ 2 := by
   exact Ψ.norm_sq_partition' h v hv
 
 end DepthBlocks2
@@ -3081,8 +3085,8 @@ theorem ColumnDepthFamily.interval_rows {ι : Type*} [Fintype ι] (Ψ : ColumnDe
     ∀ i x, ‖(Ψ.proj (Ψ.D.root.1 + t i) - Ψ.proj (Ψ.D.root.1 + r i)) x‖ ^ 2 =
       ∑ Q : {Q // Q ∈ (Ψ.partition (Ψ.D.root.1 + r i)).cells},
         ‖(Ψ.proj (Ψ.D.root.1 + t i) - Ψ.proj (Ψ.D.root.1 + r i))
-          (columnL2Restriction (dyadicGridCell Ψ.D.grid Q.1.1 Q.1.2)
-            (dyadicGridCell_measurable Ψ.D.grid Q.1.1 Q.1.2) x)‖ ^ 2 := by
+          (columnL2Restriction (dyadicGridCell Ψ.D.grid Q.val.1 Q.val.2)
+            (dyadicGridCell_measurable Ψ.D.grid Q.val.1 Q.val.2) x)‖ ^ 2 := by
   refine ⟨fun x => ?_, fun i x => ?_⟩
   · rw [one_mul]
     exact projection_interval_differences_bessel (fun n => Ψ.proj (Ψ.D.root.1 + n))
@@ -3098,8 +3102,8 @@ theorem ColumnDepthFamily.interval_rows {ι : Type*} [Fintype ι] (Ψ : ColumnDe
     rw [Ψ.norm_sq_partition (ρ + r i) _ hv]
     refine Finset.sum_congr rfl fun Q _ => ?_
     have hri := hrt i
-    have h1 := Ψ.proj_comm_restrict (h' := ρ + r i) (h := ρ + t i) (by omega) Q.2
-    have h2 := Ψ.proj_comm_restrict (h' := ρ + r i) (h := ρ + r i) le_rfl Q.2
+    have h1 := Ψ.proj_comm_restrict (h' := ρ + r i) (h := ρ + t i) (by omega) Q.property
+    have h2 := Ψ.proj_comm_restrict (h' := ρ + r i) (h := ρ + r i) le_rfl Q.property
     rw [sub_apply, sub_apply, map_sub,
       ← ContinuousLinearMap.comp_apply _ (Ψ.proj (ρ + t i)), ← h1,
       ← ContinuousLinearMap.comp_apply _ (Ψ.proj (ρ + r i)), ← h2]
@@ -3288,7 +3292,7 @@ theorem cells_pairwiseDisjoint_of_depth (Gd : RealDyadicGrid) (S : Finset (ℤ �
   rw [Function.onFun, Set.disjoint_iff_inter_eq_empty]
   by_contra hov
   exact hne (dyadicGridCell_eq_of_meet Gd ((hS I hI).trans (hS J hJ).symm)
-    (Set.nonempty_iff_ne_empty.mpr hov))
+    (Set.ne_empty_iff_nonempty.mp hov))
 
 
 section DepthLocality2
@@ -3307,11 +3311,11 @@ theorem ColumnDepthFamily.blk_of_commute (Ψ : ColumnDepthFamily V) (h : ℤ)
       (columnL2Restriction (dyadicGridCell Ψ.D.grid Q.1 Q.2)
         (dyadicGridCell_measurable Ψ.D.grid Q.1 Q.2)).comp R) (x : ColumnL2 W) :
     ‖R x‖ ^ 2 = ∑ Q : {Q // Q ∈ (Ψ.partition h).cells},
-      ‖R (columnL2Restriction (dyadicGridCell Ψ.D.grid Q.1.1 Q.1.2)
-        (dyadicGridCell_measurable Ψ.D.grid Q.1.1 Q.1.2) x)‖ ^ 2 := by
+      ‖R (columnL2Restriction (dyadicGridCell Ψ.D.grid Q.val.1 Q.val.2)
+        (dyadicGridCell_measurable Ψ.D.grid Q.val.1 Q.val.2) x)‖ ^ 2 := by
   rw [Ψ.norm_sq_partition' h (R x) (hvan x)]
   refine Finset.sum_congr rfl fun Q _ => ?_
-  rw [← ContinuousLinearMap.comp_apply R, hc Q.1 Q.2]
+  rw [← ContinuousLinearMap.comp_apply R, hc Q.val Q.property]
   rfl
 
 end DepthLocality2
@@ -3542,13 +3546,13 @@ variable {κ : LocalKernelClass} {c₀ : ℕ} {A : ActiveSetup κ c₀} (bf : A.
 admission cells of distinct vertices of one label are disjoint. -/
 theorem vtxAt_eq_of_meet {I J : ℤ × ℤ} {x : bf.Lab} (hI : bf.occAvail I x)
     (hJ : bf.occAvail J x)
-    (hm : (dyadicGridCell A.G (bf.vtxAt I x).2.1.1 (bf.vtxAt I x).2.1.2 ∩
-      dyadicGridCell A.G (bf.vtxAt J x).2.1.1 (bf.vtxAt J x).2.1.2).Nonempty) :
+    (hm : (dyadicGridCell A.G (bf.vtxAt I x).2.val.1 (bf.vtxAt I x).2.val.2 ∩
+      dyadicGridCell A.G (bf.vtxAt J x).2.val.1 (bf.vtxAt J x).2.val.2).Nonempty) :
     bf.vtxAt I x = bf.vtxAt J x := by
   classical
   -- the admission cell is the shallowest available ancestor
   have hmin : ∀ {I : ℤ × ℤ}, bf.occAvail I x → ∀ K : ℤ × ℤ, bf.occAvail K x →
-      dyadicGridCell A.G I.1 I.2 ⊆ dyadicGridCell A.G K.1 K.2 → (bf.vtxAt I x).2.1.1 ≤ K.1 := by
+      dyadicGridCell A.G I.1 I.2 ⊆ dyadicGridCell A.G K.1 K.2 → (bf.vtxAt I x).2.val.1 ≤ K.1 := by
     intro I hI K hK hIK
     have hne : (admAnc (G := A.G) (R := A.R) (N := A.treeDepth) bf.occAvail
         ⟨I, A.cells_mem_tree hI.1⟩ x).Nonempty :=
@@ -3562,8 +3566,8 @@ theorem vtxAt_eq_of_meet {I J : ℤ × ℤ} {x : bf.Lab} (hI : bf.occAvail I x)
   obtain ⟨hJa, hJs⟩ := bf.vtxAt_spec hJ
   have hfI := bf.vtxAt_fst I x
   have hfJ := bf.vtxAt_fst J x
-  have hcell : (bf.vtxAt I x).2.1 = (bf.vtxAt J x).2.1 := by
-    rcases le_total (bf.vtxAt I x).2.1.1 (bf.vtxAt J x).2.1.1 with h | h
+  have hcell : (bf.vtxAt I x).2.val = (bf.vtxAt J x).2.val := by
+    rcases le_total (bf.vtxAt I x).2.val.1 (bf.vtxAt J x).2.val.1 with h | h
     · have hsub := dyadicGridCell_subset_of_common_point A.G hyJ hyI h
       have h' := hmin hJ _ hIa (hJs.trans hsub)
       exact anc_eq_of_depth (hJs.trans hsub) hJs (le_antisymm h h')
@@ -3591,7 +3595,7 @@ open scoped Classical in
 /-- The scalars of the vertex-labelled main labels: the chart atom of an available vertex (zero
 otherwise) and the template atom. -/
 noncomputable def vPhi (Mc : ℕ) (s : List (CatCol bf.Vtx)) : bf.VLab Mc → ℝ → ℂ :=
-  Sum.elim (fun b => if bf.occAvail b.2.1 b.1 then quadraticChartAtom (bf.vchart b).2 else 0)
+  Sum.elim (fun b => if bf.occAvail b.2.val b.1 then quadraticChartAtom (bf.vchart b).2 else 0)
     (fun n => catAtom s n)
 
 /-- The private weights of the vertex-labelled main labels. -/
@@ -3627,7 +3631,7 @@ theorem vPhi_measurable (Mc : ℕ) (s : List (CatCol bf.Vtx)) (v : bf.VLab Mc) :
     Measurable (bf.vPhi Mc s v) := by
   classical
   rcases v with b | n
-  · change Measurable (if bf.occAvail b.2.1 b.1 then quadraticChartAtom (bf.vchart b).2 else 0)
+  · change Measurable (if bf.occAvail b.2.val b.1 then quadraticChartAtom (bf.vchart b).2 else 0)
     split_ifs
     · exact quadraticChartAtom_measurable _
     · exact measurable_const
@@ -3637,7 +3641,7 @@ theorem norm_vPhi_le (Mc : ℕ) (s : List (CatCol bf.Vtx)) (v : bf.VLab Mc) (y :
     ‖bf.vPhi Mc s v y‖ ≤ 1 := by
   classical
   rcases v with b | n
-  · change ‖(if bf.occAvail b.2.1 b.1 then quadraticChartAtom (bf.vchart b).2 else 0) y‖ ≤ 1
+  · change ‖(if bf.occAvail b.2.val b.1 then quadraticChartAtom (bf.vchart b).2 else 0) y‖ ≤ 1
     split_ifs with h
     · exact (bf.vchart_spec b h).2.1 y
     · simp
@@ -3659,7 +3663,7 @@ the slot, on the whole line (blueprint line 1798: pure main columns). -/
 theorem vPhi_chart (l : Fin 4) {Mc : ℕ} (s : List (CatCol bf.Vtx))
     (hT : ∀ e ∈ s, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.1 e.tag.1) (d : bf.Vtx) {I : ℤ × ℤ}
+    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.val e.tag.1) (d : bf.Vtx) {I : ℤ × ℤ}
     {v : bf.VLab Mc} (hv : bf.VOccurs l s I v) :
     ∃ B : QuadraticChartData (bf.vtag (bf.vTag Mc s d v)).dim,
       QuadraticChartComplexity A.csrc A.Hsrc B ∧ IsBoundedQuadraticChart B ∧
@@ -3671,10 +3675,10 @@ theorem vPhi_chart (l : Fin 4) {Mc : ℕ} (s : List (CatCol bf.Vtx))
   rcases v with b | n
   · obtain ⟨x, hx, rfl⟩ := hv
     obtain ⟨hc, hb, hθ, hM, hq, -⟩ := bf.origCol_source l hx
-    have hav : bf.occAvail (bf.vtxAt I x).2.1 (bf.vtxAt I x).1 := by
+    have hav : bf.occAvail (bf.vtxAt I x).2.val (bf.vtxAt I x).1 := by
       rw [bf.vtxAt_fst]; exact (bf.vtxAt_spec hx.2).1
     refine ⟨(bf.vchart (bf.vtxAt I x)).2, hc, hb, hθ, hM, hq, ?_⟩
-    change (if bf.occAvail (bf.vtxAt I x).2.1 (bf.vtxAt I x).1 then
+    change (if bf.occAvail (bf.vtxAt I x).2.val (bf.vtxAt I x).1 then
       quadraticChartAtom (bf.vchart (bf.vtxAt I x)).2 else 0) = _
     split_ifs
     rfl
@@ -3795,7 +3799,7 @@ threshold at `τ` and at most `N` group-label pairs are present at each point. -
 theorem vWholeRanges (l : Fin 4) (s : List (CatCol bf.Vtx))
     (hT : ∀ e ∈ s, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.1 e.tag.1) (d : bf.Vtx)
+    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.val e.tag.1) (d : bf.Vtx)
     {ι : Type*} [Fintype ι] (grp : ι → bf.Grp) (hgrp : Function.Injective grp) (k : ℕ)
     (occ : ι → bf.VLab fp.Mc → Finset (ℤ × ℤ))
     (hocc : ∀ G v, ∀ I ∈ occ G v, fp.VOccOK l s d k (grp G) v I)
@@ -3858,7 +3862,7 @@ theorem vWholeRanges (l : Fin 4) (s : List (CatCol bf.Vtx))
   · -- the same label never occurs on overlapping cells of distinct groups
     rw [Set.disjoint_iff_inter_eq_empty]
     by_contra hne'
-    obtain ⟨t, ht, -, -⟩ := hS G G' hne v v I hI J hJ (Set.nonempty_iff_ne_empty.mpr hne')
+    obtain ⟨t, ht, -, -⟩ := hS G G' hne v v I hI J hJ (Set.ne_empty_iff_nonempty.mp hne')
     have := (Finset.mem_filter.mp ht).2
     rw [(bf.tagDist fp.Hed).self] at this
     exact this (by simp)

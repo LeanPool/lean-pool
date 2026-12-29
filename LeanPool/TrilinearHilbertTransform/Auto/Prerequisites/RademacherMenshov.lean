@@ -302,7 +302,7 @@ theorem starProjection_norm_apply_le (P : H →L[𝕜] H) (hP : IsStarProjection
     ‖P g‖ ≤ ‖g‖ := by
   calc
     _ ≤ ‖P‖ * ‖g‖ := P.le_opNorm g
-    _ ≤ 1 * ‖g‖ := mul_le_mul_of_nonneg_right (IsStarProjection.norm_le P hP) (norm_nonneg g)
+    _ ≤ 1 * ‖g‖ := mul_le_mul_of_nonneg_right (IsStarProjection.norm_le hP) (norm_nonneg g)
     _ = _ := one_mul _
 
 /-- The initial projection followed by successive projection differences. -/

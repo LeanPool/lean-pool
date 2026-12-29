@@ -806,7 +806,7 @@ private theorem leaf_final_stage_4 : LeafFinalStage4Statement := by
       hQk hnearS hKp hlamb hKp0 hCN0 hnbc hP0 hh0 hcore
   -- the main and error collapses
   have! hX1 : 1 ≤ Real.exp X := Real.one_le_exp hX0
-  have! hGX : G = Real.exp X ^ g := by rw [hGdef, ← Real.exp_nat_mul]
+  have! hGX : G = Real.exp X ^ g := by rw [hGdef, ← Real.exp_natCast_mul]
   have! hBn0 : 0 ≤ B := by linarith only [hBB1]
   have! hGn0 : 0 ≤ G := by linarith only [hG1]
   have! hceil : cm * Cb ^ 59 + ce * Cb ^ 18 + ce2 + 3 * 10 ^ 11 * cQ ≤ Cl :=
@@ -1647,10 +1647,10 @@ theorem leaf_estimate_hNq :
     (∀ (G : ↥gset), (↑G : bf.Grp).1 = ks) →
       (∀ (l : Fin (4 : ℕ)), fp.bbase (Lf.role l) + fp.P ≤ fp.Hmax) →
     ∀ l y, ((Finset.univ : Finset ({G // G ∈ gset} × (bf.Lab ⊕ Fin fp.Mc))).filter
-    fun q => ∃ I ∈ A.cells, (∃ k', fp.Cert k' q.1.1 I) ∧ ∃ p : Fin fp.P,
+    fun q => ∃ I ∈ A.cells, (∃ k', fp.Cert k' q.1.val I) ∧ ∃ p : Fin fp.P,
     y ∈ dyadicGridCell A.G I.1 I.2 ∧
     q.2 ∈ mainLabelsM A.G fp.Mc (bf.origCols l) (AD.cat l) I (fp.brank (Lf.role l))
-    (fp.bmask I q.1.1 (Lf.role l) (p + 1)) d).card ≤ BN := by
+    (fp.bmask I q.1.val (Lf.role l) (p + 1)) d).card ≤ BN := by
   intro κ c₀ A bf q p AD d s fp Nl hNl0 Lf ks S0 gs gset hlenMc BN hcolG hPH l y
   have! h1 := fp.card_ballPairs_le l (AD.cat l) d (ι := {G // G ∈ gset}) Subtype.val
     Subtype.val_injective ks hcolG (Lf.role l) (hPH l) y
@@ -1658,10 +1658,10 @@ theorem leaf_estimate_hNq :
   have! h3 := bf.tmplPath_le fp.Mc (AD.cat l) (hlenMc l) l (fun e he => AD.hTc (AD.hT l e he).1)
     (r := fp.Lc + 5) (fun e he => (AD.hT l e he).2.1) hNl0 (fun I _ => AD.hlab l I _ le_rfl) y
   have! h4 : (((Finset.univ : Finset ({G // G ∈ gset} × (bf.Lab ⊕ Fin fp.Mc))).filter
-    fun q => ∃ I ∈ A.cells, (∃ k', fp.Cert k' q.1.1 I) ∧ ∃ p : Fin fp.P,
+    fun q => ∃ I ∈ A.cells, (∃ k', fp.Cert k' q.1.val I) ∧ ∃ p : Fin fp.P,
       y ∈ dyadicGridCell A.G I.1 I.2 ∧
       q.2 ∈ mainLabelsM A.G fp.Mc (bf.origCols l) (AD.cat l) I (fp.brank (Lf.role l))
-        (fp.bmask I q.1.1 (Lf.role l) (p + 1)) d).card : ℝ) ≤ 8 * A.colBudget + Nl :=
+        (fp.bmask I q.1.val (Lf.role l) (p + 1)) d).card : ℝ) ≤ 8 * A.colBudget + Nl :=
     le_trans (Nat.cast_le.mpr h1) (le_trans h2 (by linarith only [h3]))
   exact Nat.cast_le.mp (h4.trans (Nat.le_ceil _))
 
@@ -1806,12 +1806,12 @@ theorem leaf_estimate_hlogHm :
   have! he9 : (5832 : ℝ) ≤ Real.exp 9 := by
     have! h1 : (2.7 : ℝ) ≤ Real.exp 1 := by linarith only [Real.exp_one_gt_d9]
     have! h2 := pow_le_pow_left₀ (by norm_num) h1 9
-    rw [← Real.exp_nat_mul] at h2
+    rw [← Real.exp_natCast_mul] at h2
     norm_num at h2 ⊢
     linarith only [h2]
   have! hc : 5832 * max A.H ActiveSetup.padW ^ 4 ≤ Real.exp Y := by
     have! h1 : max A.H ActiveSetup.padW ^ 4 ≤ Real.exp (4 * (k : ℝ) ^ cc) := by
-      rw [← Real.exp_log hW0, ← Real.exp_nat_mul]
+      rw [← Real.exp_log hW0, ← Real.exp_natCast_mul]
       push_cast
       exact Real.exp_le_exp.mpr (by linarith only [hHWk])
     calc 5832 * max A.H ActiveSetup.padW ^ 4 ≤ Real.exp 9 * Real.exp (4 * (k : ℝ) ^ cc) :=
@@ -1824,7 +1824,7 @@ theorem leaf_estimate_hlogHm :
     have! h8 : (8 : ℝ) ^ 32 * 2 ≤ Real.exp 68 := by
       have! h1 : (2.7 : ℝ) ≤ Real.exp 1 := by linarith only [Real.exp_one_gt_d9]
       have! h2 := pow_le_pow_left₀ (by norm_num) h1 68
-      rw [← Real.exp_nat_mul] at h2
+      rw [← Real.exp_natCast_mul] at h2
       norm_num at h2 ⊢
       linarith only [h2]
     have! hδi : 2 / δ = (8 : ℝ) ^ 0 * 2 * δ⁻¹ := by rw [pow_zero, one_mul, div_eq_mul_inv]

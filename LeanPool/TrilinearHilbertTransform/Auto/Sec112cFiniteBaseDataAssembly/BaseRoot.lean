@@ -1437,26 +1437,27 @@ theorem baseSegments (hai : a ≠ i) (hak : a ≠ k) (hab : a ≠ b) (hik : i �
   set! P := Tc.image (fun I => (Sa.tree.seg I, Sb.tree.seg I)) with hP_def
   have hPmem : ∀ p ∈ P, ∃ I ∈ Tc, (Sa.tree.seg I, Sb.tree.seg I) = p := fun p hp => by
     simpa [hP_def] using hp
-  set! T : P → Finset (ℤ × ℤ) := fun p => Tc.filter (fun I => (Sa.tree.seg I, Sb.tree.seg I) = p.1)
+  set! T : P → Finset (ℤ × ℤ) := fun p =>
+      Tc.filter (fun I => (Sa.tree.seg I, Sb.tree.seg I) = p.val)
     with hT_def
-  have hTmem : ∀ p : P, ∀ I ∈ T p, I ∈ Tc ∧ Sa.tree.seg I = p.1.1 ∧ Sb.tree.seg I = p.1.2 :=
+  have hTmem : ∀ p : P, ∀ I ∈ T p, I ∈ Tc ∧ Sa.tree.seg I = p.val.1 ∧ Sb.tree.seg I = p.val.2 :=
     fun p I hI => by
       obtain ⟨hI1, hI2⟩ := Finset.mem_filter.mp hI
       exact ⟨hI1, by rw [← hI2], by rw [← hI2]⟩
-  have hroot : ∀ p : P, p.1.1 ∈ Sa.tree.roots ∧ p.1.2 ∈ Sb.tree.roots := fun p => by
-    obtain ⟨I, hI, he⟩ := hPmem p.1 p.2
+  have hroot : ∀ p : P, p.val.1 ∈ Sa.tree.roots ∧ p.val.2 ∈ Sb.tree.roots := fun p => by
+    obtain ⟨I, hI, he⟩ := hPmem p.val p.property
     rw [← he]
     exact ⟨(hspecA I hI).1, (hspecB I hI).1⟩
-  have hRtree : ∀ p : P, deeperRoot p.1.1 p.1.2 ∈ dyadicFiniteTree G J N := fun p => by
+  have hRtree : ∀ p : P, deeperRoot p.val.1 p.val.2 ∈ dyadicFiniteTree G J N := fun p => by
     unfold deeperRoot; split_ifs
     · exact AccSetup.coarse_tree hSa (hthA.roots_mem (hroot p).1)
     · exact AccSetup.coarse_tree hSb (hthB.roots_mem (hroot p).2)
-  have hRH : ∀ p : P, kernelHull G J N w (deeperRoot p.1.1 p.1.2) := fun p => by
-    obtain ⟨I, hI, he⟩ := hPmem p.1 p.2
+  have hRH : ∀ p : P, kernelHull G J N w (deeperRoot p.val.1 p.val.2) := fun p => by
+    obtain ⟨I, hI, he⟩ := hPmem p.val p.property
     have h1 := (hspecA I hI).2.1
     have h2 := (hspecB I hI).2.1
-    have hIa : Sa.tree.seg I = p.1.1 := by rw [← he]
-    have hIb : Sb.tree.seg I = p.1.2 := by rw [← he]
+    have hIa : Sa.tree.seg I = p.val.1 := by rw [← he]
+    have hIb : Sb.tree.seg I = p.val.2 := by rw [← he]
     rw [hIa] at h1
     rw [hIb] at h2
     exact (hTcH I hI).mono (cell_subset_deeperRoot G h1 h2)
@@ -1488,9 +1489,9 @@ theorem baseSegments (hai : a ≠ i) (hak : a ≠ k) (hab : a ≠ b) (hik : i �
   choose A hA using hex
   refine ⟨P, A, ?_, ?_, ?_, fun p => ?_⟩
   · -- packing
-    have hRl : ∀ p : P, (A p).R = deeperRoot p.1.1 p.1.2 := fun p => (hA p).2.1
-    calc ∑ p : P, dyadicGridLength G (A p).R.1 = ∑ p : P, dyadicGridLength G (deeperRoot p.1.1
-        p.1.2).1 := Finset.sum_congr rfl fun p _ => by rw [hRl p]
+    have hRl : ∀ p : P, (A p).R = deeperRoot p.val.1 p.val.2 := fun p => (hA p).2.1
+    calc ∑ p : P, dyadicGridLength G (A p).R.1 = ∑ p : P, dyadicGridLength G (deeperRoot p.val.1
+        p.val.2).1 := Finset.sum_congr rfl fun p _ => by rw [hRl p]
       _ = ∑ p ∈ P, dyadicGridLength G (deeperRoot p.1 p.2).1 :=
           Finset.sum_coe_sort P (fun p => dyadicGridLength G (deeperRoot p.1 p.2).1)
       _ ≤ dyadicRootLength G Sa.tree.roots + dyadicRootLength G Sb.tree.roots :=
@@ -1547,9 +1548,9 @@ theorem baseSegments (hai : a ≠ i) (hak : a ≠ k) (hab : a ≠ b) (hik : i �
     have hr0 := (dyadicGridLength_pos G (A p).R.1).le
     have h1 := sqrt_mul_sqrt_le_of_le hRa hFb hr0
     have h2 := sqrt_mul_sqrt_le_of_le hRb hFa hr0
-    have hca : compressionOneConst ((Sa.system p.1.1).rooted (A p).R) =
+    have hca : compressionOneConst ((Sa.system p.val.1).rooted (A p).R) =
         compressionOneConst ((Sa.system J).rooted J) := rfl
-    have hcb : compressionOneConst ((Sb.system p.1.2).rooted (A p).R) =
+    have hcb : compressionOneConst ((Sb.system p.val.2).rooted (A p).R) =
         compressionOneConst ((Sb.system J).rooted J) := rfl
     rw [hca, hcb] at hrep ⊢
     have hcomp : ∀ (V : Type) [Fintype V] (D' : ColumnTreeData V), 0 ≤ compressionOneConst D' := by
@@ -1976,13 +1977,13 @@ theorem baseFirstRoot (κ : LocalKernelClass) (c₀ : ℕ) (hc₀ : 1 ≤ c₀) 
   -- the empty case
   by_cases hTe : Tc = ∅
   · subst hTe
-    refine ⟨∅, fun p => absurd p.2 (Finset.notMem_empty _), ?_, ?_, ?_, ?_⟩
+    refine ⟨∅, fun p => absurd p.property (Finset.notMem_empty _), ?_, ?_, ?_, ?_⟩
     · simp only [Finset.univ_eq_empty, Finset.sum_empty]
       exact mul_nonneg (by norm_num) (dyadicGridLength_pos G R.1).le
     · intro I hI; exact absurd hI (Finset.notMem_empty _)
-    · intro p; exact absurd p.2 (Finset.notMem_empty _)
-    · intro p; exact absurd p.2 (Finset.notMem_empty _)
-  obtain ⟨I₀, hI₀⟩ := Finset.nonempty_iff_ne_empty.mpr hTe
+    · intro p; exact absurd p.property (Finset.notMem_empty _)
+    · intro p; exact absurd p.property (Finset.notMem_empty _)
+  obtain ⟨I₀, hI₀⟩ := Finset.ne_empty_iff_nonempty.mp hTe
   set N' := dyadicRemainingDepth J N R with hN'
   have hK₀ : K₀ ≤ N' := (mem_coarse_below hR (hTc I₀ hI₀).2.1 (hTc I₀ hI₀).2.2.1).1
   have hbelow : ∀ c, c ∈ dyadicFiniteTree G R N' ↔

@@ -327,7 +327,7 @@ private theorem baseParams_stage_2 : BaseParamsStage2Statement := by
     exact @baseParams_hP2 C₁ Ca Cqa L hL2 Mt Hh f4 f14 he2 hWa hK0 hkb2
   have he26 : (6 : ℝ) ≤ Real.exp 2 := by
     have h8 : (2.7 : ℝ) ≤ Real.exp 1 := by have := Real.exp_one_gt_d9; linarith only [this]
-    have h6 : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_nat_mul]; norm_num
+    have h6 : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_natCast_mul]; norm_num
     rw [h6]
     calc (6 : ℝ) ≤ 2.7 ^ 2 := by norm_num
       _ ≤ Real.exp 1 ^ 2 := pow_le_pow_left₀ (by norm_num) h8 2
@@ -409,7 +409,7 @@ private theorem baseParams_stage_1 : BaseParamsStage1Statement := by
   have hK1 : L ^ (d + 1) ≤ K₀ := Nat.le_ceil _
   have hKe : (K₀ : ℝ) ≤ Real.exp L := by linarith only [hK0, f10, hp1 (d + 1)]
   have hs1 : Real.exp (1 / 2) ≤ 2 := by
-    have h1 : Real.exp (1 / 2) ^ 2 = Real.exp 1 := by rw [← Real.exp_nat_mul]; norm_num
+    have h1 : Real.exp (1 / 2) ^ 2 = Real.exp 1 := by rw [← Real.exp_natCast_mul]; norm_num
     have h2 : Real.exp 1 ≤ 4 := by have := Real.exp_one_lt_d9; linarith only [this]
     have h3 : Real.exp (1 / 2) ^ 2 ≤ 2 ^ 2 := by rw [h1]; norm_num; exact h2
     exact (pow_le_pow_iff_left₀ (Real.exp_pos _).le (by norm_num) two_ne_zero).mp h3
@@ -417,7 +417,7 @@ private theorem baseParams_stage_1 : BaseParamsStage1Statement := by
     have h1 : (2⁻¹ : ℝ) ≤ Real.exp (-(1 / 2)) := by
       rw [Real.exp_neg]; exact inv_anti₀ (Real.exp_pos _) hs1
     calc (2⁻¹ : ℝ) ^ K₀ ≤ Real.exp (-(1 / 2)) ^ K₀ := pow_le_pow_left₀ (by norm_num) h1 _
-      _ = Real.exp (-(K₀ : ℝ) / 2) := by rw [← Real.exp_nat_mul]; ring_nf
+      _ = Real.exp (-(K₀ : ℝ) / 2) := by rw [← Real.exp_natCast_mul]; ring_nf
       _ ≤ Real.exp (-(L ^ (d + 1)) / 2) := Real.exp_le_exp.mpr (by linarith only [hK1])
   have hsqε : Real.sqrt ε = Real.exp (-(L ^ (d + 2)) / 2) := sqrt_exp_neg _
   have heL2 : 4 ≤ Real.exp L := le_trans he2 (Real.exp_le_exp.mpr hL2)
@@ -456,7 +456,7 @@ private theorem baseParams_stage_1 : BaseParamsStage1Statement := by
       (2 * Real.exp (L ^ d)) ^ 4) := by positivity
   have hE1 : 880 * Real.exp (-(L ^ 2)) * Real.exp L ^ 4 ≤ Real.exp (-L) / 2 := by
     have e1 : 880 * Real.exp (-(L ^ 2)) * Real.exp L ^ 4 = 880 * Real.exp (4 * L - L ^ 2) := by
-      rw [← Real.exp_nat_mul, mul_assoc, ← Real.exp_add]; congr 2; push_cast; ring
+      rw [← Real.exp_natCast_mul, mul_assoc, ← Real.exp_add]; congr 2; push_cast; ring
     rw [e1, le_div_iff₀ (by norm_num : (0 : ℝ) < 2), mul_comm, ← mul_assoc]
     rw [show (2 : ℝ) * 880 = 1760 by norm_num]
     refine mul_exp_le_exp (by norm_num) ?_
@@ -472,7 +472,7 @@ private theorem baseParams_stage_1 : BaseParamsStage1Statement := by
           Real.exp (-(L ^ (d + 1)) / 2)) := by ring
     have e2 : Real.exp L ^ 4 * Real.exp (L ^ d) ^ 6 * Real.exp (-(L ^ (d + 1)) / 2) =
         Real.exp (4 * L + 6 * L ^ d - L ^ (d + 1) / 2) := by
-      rw [← Real.exp_nat_mul, ← Real.exp_nat_mul, ← Real.exp_add, ← Real.exp_add]
+      rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul, ← Real.exp_add, ← Real.exp_add]
       congr 1; push_cast; ring
     rw [e1, e2, le_div_iff₀ (by norm_num : (0 : ℝ) < 2)]
     have h3 : 88 * 48 * dl * Real.exp (4 * L + 6 * L ^ d - L ^ (d + 1) / 2) * 2 ≤
@@ -565,7 +565,7 @@ theorem baseParams (κ : LocalKernelClass) (C₁ Ca : ℕ) :
     have := Real.log_two_lt_d9; linarith only [this]
   have he2 : (4 : ℝ) ≤ Real.exp 2 := by
     have h7 : (2 : ℝ) ≤ Real.exp 1 := by linarith only [Real.add_one_le_exp (1 : ℝ)]
-    have h6 : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_nat_mul]; norm_num
+    have h6 : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_natCast_mul]; norm_num
     rw [h6]
     calc (4 : ℝ) = 2 ^ 2 := by norm_num
       _ ≤ Real.exp 1 ^ 2 := pow_le_pow_left₀ (by norm_num) h7 2
@@ -771,7 +771,7 @@ theorem activeCellReduction (κ : LocalKernelClass) : ∃ (c₂ C A : ℕ) (θ�
   have h17B : 17 * Bt ^ 2 ≤ Real.exp L := by
     have h1 : (Real.sqrt 17 * Bt) ^ 2 ≤ Real.exp (x ^ (C + 1) / 2) ^ 2 :=
       pow_le_pow_left₀ (by positivity) hBt 2
-    rw [mul_pow, Real.sq_sqrt (by norm_num), ← Real.exp_nat_mul] at h1
+    rw [mul_pow, Real.sq_sqrt (by norm_num), ← Real.exp_natCast_mul] at h1
     refine h1.trans (Real.exp_le_exp.mpr ?_)
     push_cast
     linarith

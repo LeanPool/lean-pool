@@ -1184,7 +1184,7 @@ theorem inverseGramCoefficient_recurrence {E : Type*} [NormedAddCommGroup E]
       Submodule.starProjection_singleton] using InnerProductSpace.gramSchmidt_def ℝ b j
   unfold inverseGramCoefficient
   rw [he]
-  simp [map_sub, map_sum, map_smul, gramCoefficient, Finsupp.single_apply, eq_comm]
+  simp [map_sub, map_sum, map_smul, gramCoefficient, Finsupp.single_apply]
 
 theorem inverseGramCoefficient_self {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] {n : ℕ} (b : Module.Basis (Fin n) ℝ E) (i : Fin n) :
@@ -1475,7 +1475,7 @@ theorem euclideanDualBasis_inner_basis {E : Type*} [NormedAddCommGroup E]
     (b : Module.Basis (Fin n) ℝ E) (i j : Fin n) :
     inner ℝ (euclideanDualBasis b i) (b j) = if i = j then 1 else 0 := by
   rw [euclideanDualBasis_inner]
-  simp [Finsupp.single_apply, eq_comm]
+  simp [Finsupp.single_apply]
 
 /-- The integer dual with respect to the Euclidean inner product. -/
 noncomputable def euclideanDualLattice {E : Type*} [NormedAddCommGroup E]
