@@ -6,6 +6,7 @@ Authors: RuochengYan20, QSMX816
 module
 
 public import LeanPool.SunFourSquareCubic.A273568TripleMoves19
+public import LeanPool.SunFourSquareCubic.A273568TripleMasks19
 meta import LeanPool.SunFourSquareCubic.CertificateHex
 
 /-! # Tripleq19x6 -/
@@ -36,6 +37,8 @@ noncomputable def q19x6f1 : Tree := (.split [] (.leaf [o19x3753])
 theorem okq19x6f1 : (covered 19 dirs19 (3, 0, 1) (-1, 0, 0) (0, 1, 1) q19x6f1 ||| 0x0) =
   (sunMask% [
       "g4275/"])
-  := by decide +kernel
+  := by
+  rw [← fastCovered_eq masks19_checked]
+  decide +kernel
 
 end Sun273568.Triples

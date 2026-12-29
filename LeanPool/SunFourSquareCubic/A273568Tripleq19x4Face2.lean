@@ -6,6 +6,7 @@ Authors: RuochengYan20, QSMX816
 module
 
 public import LeanPool.SunFourSquareCubic.A273568TripleMoves19
+public import LeanPool.SunFourSquareCubic.A273568TripleMasks19
 meta import LeanPool.SunFourSquareCubic.CertificateHex
 
 /-! # Tripleq19x4 -/
@@ -317,6 +318,8 @@ theorem okq19x4f2 : (covered 19 dirs19 (2, 1, 4) (0, 1, 0) (1, 0, 1) q19x4f2 |||
   =
   (sunMask% [
       "g4275/"])
-  := by decide +kernel
+  := by
+  rw [← fastCovered_eq masks19_checked]
+  decide +kernel
 
 end Sun273568.Triples

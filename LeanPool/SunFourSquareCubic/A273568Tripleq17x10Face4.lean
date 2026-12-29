@@ -6,6 +6,7 @@ Authors: RuochengYan20, QSMX816
 module
 
 public import LeanPool.SunFourSquareCubic.A273568TripleMoves17
+public import LeanPool.SunFourSquareCubic.A273568TripleMasks17
 meta import LeanPool.SunFourSquareCubic.CertificateHex
 
 /-! # Tripleq17x10 -/
@@ -139,6 +140,8 @@ theorem okq17x10f4 : (covered 17 dirs17 (5, 2, 5) (0, 0, 1) (1, 1, 0) q17x10f4 |
   =
   (sunMask% [
       "3g3442/"])
-  := by decide +kernel
+  := by
+  rw [← fastCovered_eq masks17_checked]
+  decide +kernel
 
 end Sun273568.Triples

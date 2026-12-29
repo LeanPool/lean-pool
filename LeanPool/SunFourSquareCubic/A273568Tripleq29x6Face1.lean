@@ -5,7 +5,7 @@ Authors: RuochengYan20, QSMX816
 -/
 module
 
-public import LeanPool.SunFourSquareCubic.A273568TripleFast
+public import LeanPool.SunFourSquareCubic.A273568TripleMasks29
 public import LeanPool.SunFourSquareCubic.A273568TripleMoves29
 meta import LeanPool.SunFourSquareCubic.CertificateHex
 
@@ -41,6 +41,8 @@ noncomputable def q29x6f1 : Tree := (.split [] (.leaf [o29x5481])
 theorem okq29x6f1 : (covered 29 dirs29 (3, 0, 1) (-1, 0, 0) (0, 1, 1) q29x6f1 ||| 0x0) =
   (sunMask% [
       "3g9787/"])
-  := by rw [speed]; decide +kernel
+  := by
+  rw [← fastCovered_eq masks29_checked]
+  decide +kernel
 
 end Sun273568.Triples

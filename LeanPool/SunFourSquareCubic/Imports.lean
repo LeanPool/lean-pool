@@ -3248,6 +3248,11 @@ public import LeanPool.SunFourSquareCubic.A273568Transport
 public import LeanPool.SunFourSquareCubic.A273568TripleDefs
 public import LeanPool.SunFourSquareCubic.A273568TripleFaces
 public import LeanPool.SunFourSquareCubic.A273568TripleFast
+public import LeanPool.SunFourSquareCubic.A273568TripleMaskReplay
+public import LeanPool.SunFourSquareCubic.A273568TripleMasks17
+public import LeanPool.SunFourSquareCubic.A273568TripleMasks19
+public import LeanPool.SunFourSquareCubic.A273568TripleMasks23
+public import LeanPool.SunFourSquareCubic.A273568TripleMasks29
 public import LeanPool.SunFourSquareCubic.A273568TripleMoves17
 public import LeanPool.SunFourSquareCubic.A273568TripleMoves19
 public import LeanPool.SunFourSquareCubic.A273568TripleMoves23

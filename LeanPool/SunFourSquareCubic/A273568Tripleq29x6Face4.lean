@@ -5,7 +5,7 @@ Authors: RuochengYan20, QSMX816
 -/
 module
 
-public import LeanPool.SunFourSquareCubic.A273568TripleFast
+public import LeanPool.SunFourSquareCubic.A273568TripleMasks29
 public import LeanPool.SunFourSquareCubic.A273568TripleMoves29
 meta import LeanPool.SunFourSquareCubic.CertificateHex
 
@@ -411,6 +411,8 @@ theorem okq29x6f4 : (covered 29 dirs29 (3, 0, 1) (0, 0, 1) (1, 1, 0) q29x6f4 |||
   =
   (sunMask% [
       "3g9787/"])
-  := by rw [speed]; decide +kernel
+  := by
+  rw [← fastCovered_eq masks29_checked]
+  decide +kernel
 
 end Sun273568.Triples
