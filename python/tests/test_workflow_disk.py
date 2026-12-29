@@ -14,7 +14,6 @@ from lean_pool.workflow_disk import (
     cleanup_errors,
     cleanup_step,
     dependency_errors,
-    image_errors,
     order_errors,
     workflow_errors,
 )
@@ -514,23 +513,30 @@ def test_shared_restore_action_needs_the_cleanup_like_a_direct_restore(tmp_path)
     assert "after the Lean dependencies" in workflow_errors(late)[0]
 
 
-def test_pool_build_save_must_directly_follow_its_image():
-    """The save uploads the file that only that step writes."""
-    image = {"id": "image", "uses": "./.github/actions/image-pool-build"}
-    written = "steps.image.outcome == 'success'"
-    settings = {**SAVE["with"], "path": "${{ runner.temp }}/lean-pool-build.btrfs"}
-    unchecked = {**SAVE_AFTER_DROP, "with": settings}
-    save = {**unchecked, "if": f"{unchecked['if']} && {written}"}
-    assert image_errors("job build", [DROP, image, save]) == []
-    assert dependency_errors("job build", [DEPENDENCIES, DROP, image, save]) == []
-    lint = {"name": "Lint", "run": "~/.elan/bin/lake exe runLinter LeanPool"}
-    for steps in (
-        [DROP, save],
-        [DROP, image, unchecked],
-        [image, DROP, save],
-        [DROP, image, lint, save],
-    ):
-        assert len(image_errors("job build", steps)) == 1
+def test_copied_image_download_needs_the_cleanup_but_its_lookup_does_not(tmp_path):
+    """The cache entry only names the image; the command fetches 34 GB."""
+    pointer = {**RESTORE, "with": {**RESTORE["with"], "path": "/tmp/pool-build-image"}}
+    download = {"run": 'python3 "$RUNNER_TEMP/fetch.py" fetch "$artifact" image'}
+    assert workflow_errors(write_repository(tmp_path / "a", [pointer])) == []
+    steps = [FREE, pointer, download]
+    assert workflow_errors(write_repository(tmp_path / "b", steps)) == []
+    errors = workflow_errors(write_repository(tmp_path / "c", [pointer, download]))
+    assert len(errors) == 1
+    assert "without an earlier cleanup" in errors[0]
+
+
+def test_shared_save_action_needs_the_dependencies_gone_like_a_direct_save():
+    """The action cannot tell whether its job still holds the toolchain."""
+    shared = {
+        "name": "Save pool build",
+        "uses": "./.github/actions/save-pool-build",
+        "with": {"revision": "a"},
+    }
+    guarded = {**shared, "if": SAVE_AFTER_DROP["if"]}
+    assert dependency_errors("job build", [DEPENDENCIES, DROP, guarded]) == []
+    for steps in ([DEPENDENCIES, DROP, shared], [DEPENDENCIES, guarded]):
+        assert len(dependency_errors("job build", steps)) == 1
+    assert len(archive_errors("job build", [PACK, guarded])) == 1
 
 
 def test_main_keeps_one_archive_of_the_pool_build():
@@ -547,15 +553,10 @@ def test_main_keeps_one_archive_of_the_pool_build():
         names = list(steps)
         removal = steps["Remove Lean dependencies before saving the pool build"]
         assert names.index("Save Lean dependencies") < names.index(removal["name"])
-        assert names[names.index(removal["name"]) :][:3] == [
-            removal["name"],
-            "Write the pool build image",
-            "Save pool build",
-        ]
+        assert names.index("Save pool build") == names.index(removal["name"]) + 1
         assert DROP_SUCCEEDED in steps["Save pool build"]["if"].split(" && ")
         # Nothing after the removal may need the toolchain.
         assert names[names.index("Save pool build") + 1 :] == [
-            "Verify pool build cache",
             "Report runner disk headroom",
         ]
 

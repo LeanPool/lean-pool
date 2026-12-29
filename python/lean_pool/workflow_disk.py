@@ -9,10 +9,9 @@ toolchain and the compiled dependencies take about 15 GiB more, so a job
 restores the pool build before them and deletes them before it saves the pool
 build. The build itself outgrows the disk, so a job keeps `.lake` on a
 compressed filesystem that the shared action creates. Main saves that filesystem
-as one file, and `restore-pool-build` mounts it. This check fails Workflow Lint
-when a job skips the cleanup or the compressed filesystem, keeps that archive,
-restores in the other order, saves beside the dependencies or saves without
-writing the file first.
+as one file with `save-pool-build`, and `restore-pool-build` mounts it. This check
+fails Workflow Lint when a job skips the cleanup or the compressed filesystem,
+keeps that archive, restores in the other order or saves beside the dependencies.
 """
 
 from __future__ import annotations
@@ -30,8 +29,11 @@ ACTION_PATH = Path(".github/actions/free-disk-space/action.yml")
 ACTION_REFERENCE = "./.github/actions/free-disk-space"
 POOL_BUILD_CACHE_PREFIX = "LeanPoolBuild-"
 POOL_RESTORE_REFERENCE = "./.github/actions/restore-pool-build"
-POOL_IMAGE_REFERENCE = "./.github/actions/image-pool-build"
-POOL_IMAGE_FILE = "lean-pool-build.btrfs"
+POOL_SAVE_REFERENCE = "./.github/actions/save-pool-build"
+# The cache entry with this path is a few bytes that name the image; this
+# command, in the proof profile's copy of the action, downloads it.
+POOL_POINTER = "/pool-build-image"
+POOL_DOWNLOAD = '/fetch.py" fetch '
 DEPENDENCY_CACHE_PREFIX = "LeanDependencies-"
 CLEANUP_MARKER = "/usr/share/dotnet"
 CLEANUP_VARIABLE = "LEAN_POOL_CLEANUP_PATHS"
@@ -147,6 +149,11 @@ def cleanup_errors(step: dict[str, Any]) -> list[str]:
     return errors
 
 
+def step_name(step: dict[str, Any]) -> str:
+    """Name a step in an error; one that runs a script may only have its text."""
+    return step.get("name") or step.get("uses") or str(step.get("run"))
+
+
 def restores(step: dict[str, Any], prefix: str) -> bool:
     """Whether a step downloads a cache with this key prefix onto the runner."""
     if not str(step.get("uses", "")).startswith(RESTORING_ACTIONS):
@@ -160,8 +167,13 @@ def restores(step: dict[str, Any], prefix: str) -> bool:
 
 def restores_pool_build(step: dict[str, Any]) -> bool:
     """Whether a step downloads the whole-pool build cache onto the runner."""
+    settings = step.get("with") or {}
     if step.get("uses") == POOL_RESTORE_REFERENCE:
-        return (step.get("with") or {}).get("lookup-only") not in (True, "true")
+        return settings.get("lookup-only") not in (True, "true")
+    if POOL_DOWNLOAD in str(step.get("run", "")):
+        return True
+    if str(settings.get("path", "")).endswith(POOL_POINTER):
+        return False
     return restores(step, POOL_BUILD_CACHE_PREFIX)
 
 
@@ -174,7 +186,7 @@ def order_errors(location: str, steps: list[dict[str, Any]]) -> list[str]:
             dependencies_restored = True
         elif dependencies_restored and restores_pool_build(step):
             errors.append(
-                f"{location}: step {step.get('name', step['uses'])!r} restores "
+                f"{location}: step {step_name(step)!r} restores "
                 f"the pool build cache after the Lean dependencies; restore it "
                 f"before them, while their 15 GiB are not on the disk"
             )
@@ -219,9 +231,8 @@ def dependency_errors(location: str, steps: list[dict[str, Any]]) -> list[str]:
 
     Only a job that restores or saves the dependency cache holds them. The
     removal must be the step before the save: any step between them could need
-    the toolchain it deleted. Only writing the image that is saved may intervene.
+    the toolchain it deleted.
     """
-    steps = [step for step in steps if step.get("uses") != POOL_IMAGE_REFERENCE]
     if not any(
         DEPENDENCY_CACHE_PREFIX in str((step.get("with") or {}).get("key", ""))
         and str(step.get("uses", "")).startswith((*RESTORING_ACTIONS, SAVING_ACTION))
@@ -244,26 +255,10 @@ def dependency_errors(location: str, steps: list[dict[str, Any]]) -> list[str]:
     return errors
 
 
-def image_errors(location: str, steps: list[dict[str, Any]]) -> list[str]:
-    """Report a save of the pool build image that does not follow writing it."""
-    return [
-        f"{location}: step {step.get('name', step['uses'])!r} saves the pool build "
-        f"cache without writing its image; put a step with an `id` that uses "
-        f"`{POOL_IMAGE_REFERENCE}` directly before it, and require that step's "
-        "success in the save's condition"
-        for previous, step in zip([{}, *steps], steps)
-        if caches_pool_build(step, SAVING_ACTION)
-        and POOL_IMAGE_FILE in str(step["with"].get("path", ""))
-        and (
-            previous.get("uses") != POOL_IMAGE_REFERENCE
-            or f"steps.{previous.get('id')}.outcome == 'success'"
-            not in conditions(step)
-        )
-    ]
-
-
 def caches_pool_build(step: dict[str, Any], action: str) -> bool:
     """Whether a step is the given cache action applied to the whole-pool build."""
+    if step.get("uses") == POOL_SAVE_REFERENCE:
+        return action == SAVING_ACTION
     if not str(step.get("uses", "")).startswith(action):
         return False
     return POOL_BUILD_CACHE_PREFIX in str((step.get("with") or {}).get("key", ""))
@@ -377,14 +372,14 @@ def job_errors(
         covering = {None, step.get("if")}
         if not covering & set(cleanup_conditions):
             errors.append(
-                f"{location}: step {step.get('name', step['uses'])!r} "
+                f"{location}: step {step_name(step)!r} "
                 f"restores the pool build cache without an earlier cleanup "
                 f"that always runs with it; add `uses: {ACTION_REFERENCE}` "
                 f"after checkout"
             )
         elif not covering & set(compression_conditions):
             errors.append(
-                f"{location}: step {step.get('name', step['uses'])!r} "
+                f"{location}: step {step_name(step)!r} "
                 f"restores the pool build cache onto the plain disk; add "
                 f"`uses: {ACTION_REFERENCE}` after checkout, which keeps .lake "
                 "on a compressed filesystem"
@@ -411,7 +406,6 @@ def workflow_errors(root: Path) -> list[str]:
             errors.extend(archive_errors(location, steps, directory))
             errors.extend(order_errors(location, steps))
             errors.extend(dependency_errors(location, steps))
-            errors.extend(image_errors(location, steps))
     return errors
 
 
@@ -436,7 +430,6 @@ def main() -> None:
     print("No job saves the pool build cache beside its packed archive")
     print("Every job restores the pool build before the Lean dependencies")
     print("Every pool build save requires successful Lean dependency removal")
-    print("Every pool build save directly follows writing its image")
 
 
 if __name__ == "__main__":

@@ -189,6 +189,45 @@ def test_prune_reads_all_pages_and_only_deletes_obsolete_main_entries(
     ]
 
 
+def test_pruning_deletes_the_image_that_a_removed_entry_named(monkeypatch) -> None:
+    """The entry is a few bytes; the artifact it names is the 34 GB file."""
+    builds = [
+        {
+            "id": index,
+            "key": f"LeanPoolBuild-v2-Linux-pins-{revision}",
+            "ref": "refs/heads/main",
+        }
+        for index, revision in ((1, "old"), (2, "new"))
+    ]
+    listings = {
+        "repos/owner/repo/actions/caches?per_page=100": {"actions_caches": builds},
+        "repos/owner/repo/actions/artifacts?per_page=100"
+        "&name=LeanPoolBuild-v2-Linux-pins-old": {
+            "artifacts": [{"id": 71}, {"id": 72}]
+        },
+    }
+    monkeypatch.setattr(
+        subprocess,
+        "check_output",
+        lambda command, **kwargs: json.dumps([listings[command[-1]]]),
+    )
+    deleted = []
+    monkeypatch.setattr(
+        subprocess, "run", lambda command, **kwargs: deleted.append(command[-1])
+    )
+    prune_cache("owner/repo", "LeanPoolBuild-v2-Linux-pins-new")
+    assert deleted == [
+        "repos/owner/repo/actions/caches/1",
+        "repos/owner/repo/actions/artifacts/71",
+        "repos/owner/repo/actions/artifacts/72",
+    ]
+    # A second entry with the same key still names the artifact.
+    builds.append({**builds[0], "id": 3, "ref": "refs/heads/other"})
+    deleted.clear()
+    prune_cache("owner/repo", "LeanPoolBuild-v2-Linux-pins-new")
+    assert deleted == ["repos/owner/repo/actions/caches/1"]
+
+
 def test_failed_or_missing_replacement_preserves_previous_copy() -> None:
     """An upload failure, or a replacement visible only to a PR, cannot erase main."""
     caches = [
