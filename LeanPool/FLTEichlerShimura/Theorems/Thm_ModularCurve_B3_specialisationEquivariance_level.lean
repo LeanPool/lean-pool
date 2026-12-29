@@ -1278,7 +1278,7 @@ theorem specialise_eq_redPoint (W : WeierstrassCurve H) (hW : IntegralCoeffs W)
 open scoped Classical in
 theorem cycScale_zmultiples (N : ℕ) (j₀ : Qbar) (g : (nearCurve j₀).toAffine.Point)
     (hg : addOrderOf g = N) :
-    (cycScale N j₀ ⟨AddSubgroup.zmultiples g, g, hg, rfl⟩).1 =
+    (cycScale N j₀ ⟨AddSubgroup.zmultiples g, g, hg, rfl⟩).val =
       AddSubgroup.zmultiples (scaleAddEquiv j₀ g) := by
   change (AddSubgroup.zmultiples g).map _ = _
   rw [AddMonoidHom.map_zmultiples, AddMonoidHom.coe_ofClass]
@@ -1286,8 +1286,8 @@ theorem cycScale_zmultiples (N : ℕ) (j₀ : Qbar) (g : (nearCurve j₀).toAffi
 open scoped Classical in
 theorem bridge3SpecialiseN_apply_coe (N : ℕ) [NeZero N] (j₀ : Qbar)
     (G : CycSubH (nearCurve j₀) N) :
-    (bridge3SpecialiseN N j₀ G).1 =
-      (((cycScale N j₀ G).1.map
+    (bridge3SpecialiseN N j₀ G).val =
+      (((cycScale N j₀ G).val.map
           (specialise (goodModel j₀) (goodModel_spec j₀).1
             (specialFibre_Δ_ne_zero_of_orderTop (goodModel j₀) (goodModel_spec j₀).1
               (goodModel_spec j₀).2))).map
@@ -1297,18 +1297,18 @@ theorem bridge3SpecialiseN_apply_coe (N : ℕ) [NeZero N] (j₀ : Qbar)
   rfl
 
 theorem bridge3SpecialiseN_coe_eq_of_coe_eq (N : ℕ) [NeZero N] (j₀ : Qbar)
-    {G G' : CycSubH (nearCurve j₀) N} (h : G.1 = G'.1) :
-    (bridge3SpecialiseN N j₀ G).1 = (bridge3SpecialiseN N j₀ G').1 := by
+    {G G' : CycSubH (nearCurve j₀) N} (h : G.val = G'.val) :
+    (bridge3SpecialiseN N j₀ G).val = (bridge3SpecialiseN N j₀ G').val := by
   classical
-  have hs : (cycScale N j₀ G).1 = (cycScale N j₀ G').1 := by
-    change G.1.map _ = G'.1.map _
+  have hs : (cycScale N j₀ G).val = (cycScale N j₀ G').val := by
+    change G.val.map _ = G'.val.map _
     rw [h]
   rw [bridge3SpecialiseN_apply_coe, bridge3SpecialiseN_apply_coe, hs]
 
 open scoped Classical in
 theorem bridge3SpecialiseN_zmultiples (N : ℕ) [NeZero N] (j₀ : Qbar)
     (g : (nearCurve j₀).toAffine.Point) (hg : addOrderOf g = N) :
-    (bridge3SpecialiseN N j₀ ⟨AddSubgroup.zmultiples g, g, hg, rfl⟩).1 =
+    (bridge3SpecialiseN N j₀ ⟨AddSubgroup.zmultiples g, g, hg, rfl⟩).val =
       AddSubgroup.zmultiples
         (fibreAddEquiv j₀
           (redPoint (goodModel j₀) (goodModel_spec j₀).1 (goodModel_spec j₀).2
@@ -1347,7 +1347,7 @@ theorem redPoint_scaleAddEquiv_nearTransport_generic (N : ℕ) [NeZero N]
   rcases g with _ | ⟨x, y, h⟩
   · rw [show (WeierstrassCurve.Affine.Point.zero : (nearCurve j₀).toAffine.Point) = 0 from rfl,
       map_zero, map_zero]
-  · have hm := m.2
+  · have hm := m.property
     have hns' := WeierstrassCurve.Affine.Point.nonsingular_of_fixed _ _
       (nearCurve_map_of_mem_monodromy j₀ hm) h
     obtain ⟨h', hscale'⟩ := scaleAddEquiv_some_genericN j₀ h0 h1728 hns'
@@ -1375,8 +1375,8 @@ theorem bridge3SpecialiseN_b3Act_generic (N : ℕ) [NeZero N] (j₀ : Qbar)
     (g : (nearCurve j₀).toAffine.Point) (hg : addOrderOf g = N) :
     (bridge3SpecialiseN N j₀
         ⟨b3Act j₀ m (AddSubgroup.zmultiples g), nearTransport j₀ m g,
-          (AddEquiv.addOrderOf_eq _ g).trans hg, b3Act_zmultiples j₀ m g⟩).1 =
-      (bridge3SpecialiseN N j₀ ⟨AddSubgroup.zmultiples g, g, hg, rfl⟩).1 := by
+          (AddEquiv.addOrderOf_eq _ g).trans hg, b3Act_zmultiples j₀ m g⟩).val =
+      (bridge3SpecialiseN N j₀ ⟨AddSubgroup.zmultiples g, g, hg, rfl⟩).val := by
   have hgT : addOrderOf (nearTransport j₀ m g) = N := (AddEquiv.addOrderOf_eq _ g).trans hg
   rw [show (⟨b3Act j₀ m (AddSubgroup.zmultiples g), nearTransport j₀ m g, hgT,
         b3Act_zmultiples j₀ m g⟩ : CycSubH (nearCurve j₀) N) =
@@ -1398,7 +1398,7 @@ theorem nearTransport_oneN (j₀ : Qbar) : nearTransport j₀ 1 = AddEquiv.refl 
   rcases P with _ | ⟨x, y, h⟩
   · exact WeierstrassCurve.Affine.Point.fixedTransport_zero
       (1 : H ≃ₐ[Qbar] H) (nearCurve j₀) (nearCurve_map_of_mem_monodromy j₀ (1 :
-        HahnSeries.monodromy Qbar).2)
+        HahnSeries.monodromy Qbar).property)
   · exact nearTransport_some j₀ 1 x y h
 
 open scoped Classical in
@@ -1416,27 +1416,27 @@ theorem exists_zeta_of_mem_monodromyN {m : H ≃ₐ[Qbar] H} (hm : m ∈ HahnSer
 
 theorem specialisationEquivariance_level_generic (N : ℕ) [NeZero N] (j₀ : Qbar)
     (h0 : j₀ ≠ 0) (h1728 : j₀ ≠ 1728) (G G' : CycSubH (nearCurve j₀) N) :
-    (∃ m : HahnSeries.monodromy Qbar, b3Act j₀ m G.1 = G'.1) ↔
-      SameOrbit (WeierstrassCurve.ofJ j₀) (bridge3SpecialiseN N j₀ G).1
-        (bridge3SpecialiseN N j₀ G').1 := by
+    (∃ m : HahnSeries.monodromy Qbar, b3Act j₀ m G.val = G'.val) ↔
+      SameOrbit (WeierstrassCurve.ofJ j₀) (bridge3SpecialiseN N j₀ G).val
+        (bridge3SpecialiseN N j₀ G').val := by
   classical
   rw [sameOrbit_ofJ_iff_of_ne j₀ h0 h1728]
-  obtain ⟨g, hg, hG1⟩ := G.2
+  obtain ⟨g, hg, hG1⟩ := G.property
   have hGeq : G = ⟨AddSubgroup.zmultiples g, g, hg, rfl⟩ := Subtype.ext hG1
   constructor
   · rintro ⟨m, hb3⟩
-    refine ⟨?_, (bridge3SpecialiseN N j₀ G).2.imp fun _ h => h.2⟩
+    refine ⟨?_, (bridge3SpecialiseN N j₀ G).property.imp fun _ h => h.2⟩
     have hgT : addOrderOf (nearTransport j₀ m g) = N := (AddEquiv.addOrderOf_eq _ g).trans hg
-    have key : (bridge3SpecialiseN N j₀ G').1 = (bridge3SpecialiseN N j₀ G).1 := by
-      calc (bridge3SpecialiseN N j₀ G').1
+    have key : (bridge3SpecialiseN N j₀ G').val = (bridge3SpecialiseN N j₀ G).val := by
+      calc (bridge3SpecialiseN N j₀ G').val
           = (bridge3SpecialiseN N j₀
               ⟨b3Act j₀ m (AddSubgroup.zmultiples g), nearTransport j₀ m g, hgT,
-                b3Act_zmultiples j₀ m g⟩).1 := by
+                b3Act_zmultiples j₀ m g⟩).val := by
             apply bridge3SpecialiseN_coe_eq_of_coe_eq
             rw [← hb3, hG1]
-        _ = (bridge3SpecialiseN N j₀ ⟨AddSubgroup.zmultiples g, g, hg, rfl⟩).1 :=
+        _ = (bridge3SpecialiseN N j₀ ⟨AddSubgroup.zmultiples g, g, hg, rfl⟩).val :=
             bridge3SpecialiseN_b3Act_generic N j₀ h0 h1728 m g hg
-        _ = (bridge3SpecialiseN N j₀ G).1 := by rw [← hGeq]
+        _ = (bridge3SpecialiseN N j₀ G).val := by rw [← hGeq]
     exact key.symm
   · rintro ⟨hβeq, _⟩
     refine ⟨1, ?_⟩
@@ -1468,13 +1468,13 @@ theorem redPoint_scaleAddEquiv_nearTransport_zero (N : ℕ) [NeZero N]
       show N • g = 0 from hg ▸ addOrderOf_nsmul_eq_zero g, map_zero]
   have ⟨hx, hy⟩ := torsion_coords_integral (goodModel 0) (goodModel_spec 0).1 (goodModel_spec 0).2
     hns (NeZero.ne N) htor
-  have hE := nearCurve_map_of_mem_monodromy 0 m.2
+  have hE := nearCurve_map_of_mem_monodromy 0 m.property
   have hconj : scaleAddEquiv 0 (nearTransport 0 m g) =
       scaleAddEquiv 0 (WeierstrassCurve.Affine.Point.fixedTransport (m : H ≃ₐ[Qbar] H)
         (nearCurve 0) hE ((scaleAddEquiv 0).symm (.some x y hns))) := by
     rw [← hQeq, hQdef, AddEquiv.symm_apply_apply]
     rfl
-  rw [hconj, redPoint_monodromy_cocycle_zero (m : H ≃ₐ[Qbar] H) m.2 ζ hζs hE hx hy hns,
+  rw [hconj, redPoint_monodromy_cocycle_zero (m : H ≃ₐ[Qbar] H) m.property ζ hζs hE hx hy hns,
     redPoint_some (goodModel 0) (goodModel_spec 0).1 (goodModel_spec 0).2 hx hy hns,
     fibreTwistEquiv_zero_some ζ hζ0 hζ6
       (nonsingular_specialFibre (goodModel 0) (goodModel_spec 0).1 (goodModel_spec 0).2
@@ -1505,13 +1505,13 @@ theorem redPoint_scaleAddEquiv_nearTransport_1728 (N : ℕ) [NeZero N]
       show N • g = 0 from hg ▸ addOrderOf_nsmul_eq_zero g, map_zero]
   have ⟨hx, hy⟩ := torsion_coords_integral (goodModel 1728) (goodModel_spec 1728).1
     (goodModel_spec 1728).2 hns (NeZero.ne N) htor
-  have hE := nearCurve_map_of_mem_monodromy 1728 m.2
+  have hE := nearCurve_map_of_mem_monodromy 1728 m.property
   have hconj : scaleAddEquiv 1728 (nearTransport 1728 m g) =
       scaleAddEquiv 1728 (WeierstrassCurve.Affine.Point.fixedTransport (m : H ≃ₐ[Qbar] H)
         (nearCurve 1728) hE ((scaleAddEquiv 1728).symm (.some x y hns))) := by
     rw [← hQeq, hQdef, AddEquiv.symm_apply_apply]
     rfl
-  rw [hconj, redPoint_monodromy_cocycle_1728 (m : H ≃ₐ[Qbar] H) m.2 ζ hζs hE hx hy hns,
+  rw [hconj, redPoint_monodromy_cocycle_1728 (m : H ≃ₐ[Qbar] H) m.property ζ hζs hE hx hy hns,
     redPoint_some (goodModel 1728) (goodModel_spec 1728).1 (goodModel_spec 1728).2 hx hy hns,
     fibreTwistEquiv_1728_some ζ hζ0 hζ4
       (nonsingular_specialFibre (goodModel 1728) (goodModel_spec 1728).1 (goodModel_spec 1728).2
@@ -1535,24 +1535,24 @@ theorem sameOrbit_iff_mapN (E₀ : WeierstrassCurve Qbar) (H H' : AddSubgroup E�
 
 theorem specialisationEquivariance_level_zero (N : ℕ) [NeZero N]
     (G G' : CycSubH (nearCurve 0) N) :
-    (∃ m : HahnSeries.monodromy Qbar, b3Act 0 m G.1 = G'.1) ↔
-      SameOrbit (WeierstrassCurve.ofJ 0) (bridge3SpecialiseN N 0 G).1
-        (bridge3SpecialiseN N 0 G').1 := by
+    (∃ m : HahnSeries.monodromy Qbar, b3Act 0 m G.val = G'.val) ↔
+      SameOrbit (WeierstrassCurve.ofJ 0) (bridge3SpecialiseN N 0 G).val
+        (bridge3SpecialiseN N 0 G').val := by
   classical
-  obtain ⟨g, hg, hG1⟩ := G.2
+  obtain ⟨g, hg, hG1⟩ := G.property
   have hGeq : G = ⟨AddSubgroup.zmultiples g, g, hg, rfl⟩ := Subtype.ext hG1
   have hBne : (-(2 * 1728 ^ 4) : Qbar) ≠ 0 := by norm_num
   set P₀ : (specialFibre (goodModel 0)).toAffine.Point :=
     redPoint (goodModel 0) (goodModel_spec 0).1 (goodModel_spec 0).2 (scaleAddEquiv 0 g) with hP₀def
-  have hβG : (bridge3SpecialiseN N 0 G).1 = AddSubgroup.zmultiples (fibreAddEquiv 0 P₀) := by
+  have hβG : (bridge3SpecialiseN N 0 G).val = AddSubgroup.zmultiples (fibreAddEquiv 0 P₀) := by
     rw [hGeq, bridge3SpecialiseN_zmultiples N 0 g hg]
   constructor
   · rintro ⟨m, hb3⟩
-    obtain ⟨ζ, hζs⟩ := exists_zeta_of_mem_monodromyN m.2 (1 / 6 : ℚ)
-    have hζ6 : ζ ^ 6 = 1 := zeta_pow_eq_one_of_twist (k := 1) m.2 hζs (by norm_num)
+    obtain ⟨ζ, hζs⟩ := exists_zeta_of_mem_monodromyN m.property (1 / 6 : ℚ)
+    have hζ6 : ζ ^ 6 = 1 := zeta_pow_eq_one_of_twist (k := 1) m.property hζs (by norm_num)
     have hζ0 : ζ ≠ 0 := zeta_ne_zero_of_pow_eq_one (n := 6) (by norm_num) hζ6
     have hgT : addOrderOf (nearTransport 0 m g) = N := (AddEquiv.addOrderOf_eq _ g).trans hg
-    have hβG' : (bridge3SpecialiseN N 0 G').1 =
+    have hβG' : (bridge3SpecialiseN N 0 G').val =
         AddSubgroup.zmultiples (fibreAddEquiv 0 (fibreTwistEquiv_zero ζ hζ0 hζ6 P₀)) := by
       rw [bridge3SpecialiseN_coe_eq_of_coe_eq N 0
           (G' := ⟨AddSubgroup.zmultiples (nearTransport 0 m g), nearTransport 0 m g, hgT, rfl⟩)
@@ -1594,8 +1594,8 @@ theorem specialisationEquivariance_level_zero (N : ℕ) [NeZero N]
       (AddEquiv.addOrderOf_eq _ g).trans hg
     suffices h : (bridge3SpecialiseN N 0
           ⟨AddSubgroup.zmultiples (nearTransport 0 ⟨m', hm'⟩ g),
-            nearTransport 0 ⟨m', hm'⟩ g, hgT, rfl⟩).1 =
-        (bridge3SpecialiseN N 0 G').1 by
+            nearTransport 0 ⟨m', hm'⟩ g, hgT, rfl⟩).val =
+        (bridge3SpecialiseN N 0 G').val by
       have := (bridge3SpecialiseN N 0).injective (Subtype.ext h)
       rw [hG1, b3Act_zmultiples, ← this]
     rw [bridge3SpecialiseN_zmultiples N 0 (nearTransport 0 ⟨m', hm'⟩ g) hgT,
@@ -1633,25 +1633,26 @@ theorem monodromy_full_three_quartersN (ζ : Qbar) (hζ4 : ζ ^ 4 = 1) :
 
 theorem specialisationEquivariance_level_1728 (N : ℕ) [NeZero N]
     (G G' : CycSubH (nearCurve 1728) N) :
-    (∃ m : HahnSeries.monodromy Qbar, b3Act 1728 m G.1 = G'.1) ↔
-      SameOrbit (WeierstrassCurve.ofJ 1728) (bridge3SpecialiseN N 1728 G).1
-        (bridge3SpecialiseN N 1728 G').1 := by
+    (∃ m : HahnSeries.monodromy Qbar, b3Act 1728 m G.val = G'.val) ↔
+      SameOrbit (WeierstrassCurve.ofJ 1728) (bridge3SpecialiseN N 1728 G).val
+        (bridge3SpecialiseN N 1728 G').val := by
   classical
-  obtain ⟨g, hg, hG1⟩ := G.2
+  obtain ⟨g, hg, hG1⟩ := G.property
   have hGeq : G = ⟨AddSubgroup.zmultiples g, g, hg, rfl⟩ := Subtype.ext hG1
   have hAne : (-36 : Qbar) ≠ 0 := by norm_num
   set P₀ : (specialFibre (goodModel 1728)).toAffine.Point :=
     redPoint (goodModel 1728) (goodModel_spec 1728).1 (goodModel_spec 1728).2 (scaleAddEquiv 1728 g)
     with hP₀def
-  have hβG : (bridge3SpecialiseN N 1728 G).1 = AddSubgroup.zmultiples (fibreAddEquiv 1728 P₀) := by
+  have hβG : (bridge3SpecialiseN N 1728 G).val = AddSubgroup.zmultiples (fibreAddEquiv 1728 P₀) :=
+      by
     rw [hGeq, bridge3SpecialiseN_zmultiples N 1728 g hg]
   constructor
   · rintro ⟨m, hb3⟩
-    obtain ⟨ζ, hζs⟩ := exists_zeta_of_mem_monodromyN m.2 (3 / 4 : ℚ)
-    have hζ4 : ζ ^ 4 = 1 := zeta_pow_eq_one_of_twist (k := 3) m.2 hζs (by norm_num)
+    obtain ⟨ζ, hζs⟩ := exists_zeta_of_mem_monodromyN m.property (3 / 4 : ℚ)
+    have hζ4 : ζ ^ 4 = 1 := zeta_pow_eq_one_of_twist (k := 3) m.property hζs (by norm_num)
     have hζ0 : ζ ≠ 0 := zeta_ne_zero_of_pow_eq_one (n := 4) (by norm_num) hζ4
     have hgT : addOrderOf (nearTransport 1728 m g) = N := (AddEquiv.addOrderOf_eq _ g).trans hg
-    have hβG' : (bridge3SpecialiseN N 1728 G').1 =
+    have hβG' : (bridge3SpecialiseN N 1728 G').val =
         AddSubgroup.zmultiples (fibreAddEquiv 1728 (fibreTwistEquiv_1728 ζ hζ0 hζ4 P₀)) := by
       rw [bridge3SpecialiseN_coe_eq_of_coe_eq N 1728
           (G' := ⟨AddSubgroup.zmultiples (nearTransport 1728 m g), nearTransport 1728 m g, hgT,
@@ -1690,8 +1691,8 @@ theorem specialisationEquivariance_level_1728 (N : ℕ) [NeZero N]
       (AddEquiv.addOrderOf_eq _ g).trans hg
     suffices h : (bridge3SpecialiseN N 1728
           ⟨AddSubgroup.zmultiples (nearTransport 1728 ⟨m', hm'⟩ g),
-            nearTransport 1728 ⟨m', hm'⟩ g, hgT, rfl⟩).1 =
-        (bridge3SpecialiseN N 1728 G').1 by
+            nearTransport 1728 ⟨m', hm'⟩ g, hgT, rfl⟩).val =
+        (bridge3SpecialiseN N 1728 G').val by
       have := (bridge3SpecialiseN N 1728).injective (Subtype.ext h)
       rw [hG1, b3Act_zmultiples, ← this]
     rw [bridge3SpecialiseN_zmultiples N 1728 (nearTransport 1728 ⟨m', hm'⟩ g) hgT,
@@ -1714,8 +1715,8 @@ theorem specialisationEquivariance_level_1728 (N : ℕ) [NeZero N]
 theorem specialisationEquivariance_levelN (N : ℕ) [NeZero N] (j₀ : Qbar) :
     ∃ β : CycSubH (nearCurve j₀) N ≃ CycSub (WeierstrassCurve.ofJ j₀) N,
       ∀ G G' : CycSubH (nearCurve j₀) N,
-        (∃ m : HahnSeries.monodromy Qbar, b3Act j₀ m G.1 = G'.1) ↔
-          SameOrbit (WeierstrassCurve.ofJ j₀) (β G).1 (β G').1 := by
+        (∃ m : HahnSeries.monodromy Qbar, b3Act j₀ m G.val = G'.val) ↔
+          SameOrbit (WeierstrassCurve.ofJ j₀) (β G).val (β G').val := by
   refine ⟨bridge3SpecialiseN N j₀, fun G G' => ?_⟩
   by_cases hz : j₀ = 0
   · subst hz; exact specialisationEquivariance_level_zero N G G'
@@ -1730,8 +1731,8 @@ open ModularCurve ModularCurve.TatePoint ModularCurve.B3 in
 theorem solution (N : ℕ) [NeZero N] (j₀ : Qbar) :
     ∃ β : CycSubH (nearCurve j₀) N ≃ CycSub (WeierstrassCurve.ofJ j₀) N,
       ∀ G G' : CycSubH (nearCurve j₀) N,
-        (∃ m : HahnSeries.monodromy Qbar, b3Act j₀ m G.1 = G'.1) ↔
-          SameOrbit (WeierstrassCurve.ofJ j₀) (β G).1 (β G').1 :=
+        (∃ m : HahnSeries.monodromy Qbar, b3Act j₀ m G.val = G'.val) ↔
+          SameOrbit (WeierstrassCurve.ofJ j₀) (β G).val (β G').val :=
   ModularCurve.B3.specialisationEquivariance_levelN N j₀
 
 end privateSection
@@ -1742,8 +1743,8 @@ open ModularCurve ModularCurve.TatePoint ModularCurve.B3
 theorem ModularCurve.B3.specialisationEquivariance_level (N : ℕ) [NeZero N] (j₀ : Qbar) :
     ∃ β : CycSubH (nearCurve j₀) N ≃ CycSub (WeierstrassCurve.ofJ j₀) N,
       ∀ G G' : CycSubH (nearCurve j₀) N,
-        (∃ m : HahnSeries.monodromy Qbar, b3Act j₀ m G.1 = G'.1) ↔
-          SameOrbit (WeierstrassCurve.ofJ j₀) (β G).1 (β G').1 :=
+        (∃ m : HahnSeries.monodromy Qbar, b3Act j₀ m G.val = G'.val) ↔
+          SameOrbit (WeierstrassCurve.ofJ j₀) (β G).val (β G').val :=
   solution N j₀
 
 end publicSection

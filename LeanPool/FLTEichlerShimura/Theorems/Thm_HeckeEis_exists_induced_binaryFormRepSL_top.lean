@@ -341,7 +341,7 @@ theorem eq_zero_of_T_fixed_of_S_T_fixed (hn0 : n ≠ 0) (v : Vn n)
     · intro h
       have := congrArg (fun d => d 0) h
       simp only [Fin.isValue, Finsupp.single_eq_same, ne_eq, zero_ne_one, not_false_eq_true,
-        Finsupp.single_eq_of_ne] at this; exact hn0 this
+        Finsupp.single_eq_of_ne] at this; exact hn0 this.symm
   apply Subtype.ext
   rw [e1, hc0, monomial_zero]
   simp
