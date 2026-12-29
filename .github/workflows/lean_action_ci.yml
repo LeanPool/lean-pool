@@ -158,13 +158,10 @@ jobs:
       # A cold build cache is when whole-pool sharding pays off most.
       - name: Check for a warm build cache
         id: lake-cache
-        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        uses: ./.github/actions/restore-pool-build
         with:
+          revision: ${{ steps.build-identity.outputs.revision }}
           lookup-only: true
-          path: .lake/build
-          key: LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ steps.build-identity.outputs.revision }}
-          restore-keys: |
-            LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
 
       - name: Plan the build
         id: plan
@@ -490,12 +487,9 @@ jobs:
       # the disk, and they then meet a disk without the dependencies' 15 GiB.
       - name: Restore pool build
         id: cache
-        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        uses: ./.github/actions/restore-pool-build
         with:
-          path: .lake/build
-          key: LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ needs.plan.outputs.build_revision }}
-          restore-keys: |
-            LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+          revision: ${{ needs.plan.outputs.build_revision }}
 
       # Keep the large toolchain/Mathlib cache independent of per-commit builds.
       - name: Restore Lean dependencies
@@ -817,17 +811,23 @@ jobs:
         if: always() && github.ref == 'refs/heads/main' && steps.compilation.outcome == 'success' && steps.cache.outputs.cache-hit != 'true'
         run: rm -rf .lake/packages ~/.elan
 
+      - name: Write the pool build image
+        id: image-pool-build
+        if: always() && steps.remove-lean-dependencies.outcome == 'success'
+        uses: ./.github/actions/image-pool-build
+
       - name: Save pool build
         id: save-build
         if: >-
           always() && steps.remove-build-archive.outcome == 'success'
           && steps.remove-lean-dependencies.outcome == 'success'
+          && steps.image-pool-build.outcome == 'success'
           && github.ref == 'refs/heads/main' && steps.compilation.outcome == 'success'
           && steps.cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae
         with:
-          path: .lake/build
-          key: LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ needs.plan.outputs.build_revision }}
+          path: ${{ runner.temp }}/lean-pool-build.btrfs
+          key: LeanPoolBuild-v2-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ needs.plan.outputs.build_revision }}
 
       # actions/cache only warns when a save fails; a missing main cache makes
       # every later run rebuild from an older one, so fail loudly instead.
@@ -836,7 +836,7 @@ jobs:
         if: always() && steps.save-build.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
-          KEY: LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ needs.plan.outputs.build_revision }}
+          KEY: LeanPoolBuild-v2-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ needs.plan.outputs.build_revision }}
         run: |
           set -euo pipefail
           for attempt in 1 2 3 4 5 6; do
@@ -878,12 +878,9 @@ jobs:
 
       - name: Restore pool build
         id: cache
-        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        uses: ./.github/actions/restore-pool-build
         with:
-          path: .lake/build
-          key: LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ needs.plan.outputs.build_revision }}
-          restore-keys: |
-            LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+          revision: ${{ needs.plan.outputs.build_revision }}
 
       - name: Restore Lean dependencies
         id: dependency-cache
@@ -1070,12 +1067,9 @@ jobs:
 
       - name: Restore pool build
         id: cache
-        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        uses: ./.github/actions/restore-pool-build
         with:
-          path: .lake/build
-          key: LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ needs.plan.outputs.build_revision }}
-          restore-keys: |
-            LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+          revision: ${{ needs.plan.outputs.build_revision }}
 
       - name: Restore Lean dependencies
         id: dependency-cache
@@ -1393,17 +1387,23 @@ jobs:
         if: always() && github.ref == 'refs/heads/main' && steps.compilation.outcome == 'success' && steps.cache.outputs.cache-hit != 'true'
         run: rm -rf .lake/packages ~/.elan
 
+      - name: Write the pool build image
+        id: image-pool-build
+        if: always() && steps.remove-lean-dependencies.outcome == 'success'
+        uses: ./.github/actions/image-pool-build
+
       - name: Save pool build
         id: save-build
         if: >-
           always() && steps.remove-build-archive.outcome == 'success'
           && steps.remove-lean-dependencies.outcome == 'success'
+          && steps.image-pool-build.outcome == 'success'
           && github.ref == 'refs/heads/main' && steps.compilation.outcome == 'success'
           && steps.cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae
         with:
-          path: .lake/build
-          key: LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ needs.plan.outputs.build_revision }}
+          path: ${{ runner.temp }}/lean-pool-build.btrfs
+          key: LeanPoolBuild-v2-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ needs.plan.outputs.build_revision }}
 
       # actions/cache only warns when a save fails; a missing main cache makes
       # every later run rebuild from an older one, so fail loudly instead.
@@ -1412,7 +1412,7 @@ jobs:
         if: always() && steps.save-build.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
-          KEY: LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ needs.plan.outputs.build_revision }}
+          KEY: LeanPoolBuild-v2-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ needs.plan.outputs.build_revision }}
         run: |
           set -euo pipefail
           for attempt in 1 2 3 4 5 6; do
@@ -1449,12 +1449,9 @@ jobs:
 
       - name: Restore current main build
         id: main-build
-        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        uses: ./.github/actions/restore-pool-build
         with:
-          path: .lake/build
-          key: LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ needs.plan.outputs.base_build_revision }}
-          restore-keys: |
-            LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+          revision: ${{ needs.plan.outputs.base_build_revision }}
 
       - name: Restore Lean dependencies
         uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae

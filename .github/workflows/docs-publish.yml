@@ -31,11 +31,9 @@ jobs:
         echo "revision=$revision" >> "$GITHUB_OUTPUT"
     - name: Look up the exact pool build
       id: exact-pool-build
-      uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+      uses: ./.github/actions/restore-pool-build
       with:
-        path: .lake/build
-        key: LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml')
-          }}-${{ steps.identity.outputs.revision }}
+        revision: ${{ steps.identity.outputs.revision }}
         lookup-only: true
     # The build jobs can use their full budgets even if this wait runs to its limit.
     - name: Wait for main to save this commit's pool build
@@ -135,13 +133,9 @@ jobs:
       uses: ./.github/actions/free-disk-space
     - name: Restore pool build
       id: pool-build
-      uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+      uses: ./.github/actions/restore-pool-build
       with:
-        path: .lake/build
-        key: LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml')
-          }}-${{ needs.prepare.outputs.build_revision }}
-        restore-keys: |
-          LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+        revision: ${{ needs.prepare.outputs.build_revision }}
     - name: Restore Lean dependencies
       id: dependency-cache
       uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae

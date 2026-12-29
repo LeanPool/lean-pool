@@ -8,9 +8,11 @@ holds the build archive it packed for other workflows dies the same way. The
 toolchain and the compiled dependencies take about 15 GiB more, so a job
 restores the pool build before them and deletes them before it saves the pool
 build. The build itself outgrows the disk, so a job keeps `.lake` on a
-compressed filesystem that the shared action creates. This check fails
-Workflow Lint when a job skips the cleanup or the compressed filesystem, keeps
-that archive, restores in the other order or saves beside the dependencies.
+compressed filesystem that the shared action creates. Main saves that filesystem
+as one file, and `restore-pool-build` mounts it. This check fails Workflow Lint
+when a job skips the cleanup or the compressed filesystem, keeps that archive,
+restores in the other order, saves beside the dependencies or saves without
+writing the file first.
 """
 
 from __future__ import annotations
@@ -27,6 +29,9 @@ from lean_pool.ci_artifacts import ARCHIVE_NAME
 ACTION_PATH = Path(".github/actions/free-disk-space/action.yml")
 ACTION_REFERENCE = "./.github/actions/free-disk-space"
 POOL_BUILD_CACHE_PREFIX = "LeanPoolBuild-"
+POOL_RESTORE_REFERENCE = "./.github/actions/restore-pool-build"
+POOL_IMAGE_REFERENCE = "./.github/actions/image-pool-build"
+POOL_IMAGE_FILE = "lean-pool-build.btrfs"
 DEPENDENCY_CACHE_PREFIX = "LeanDependencies-"
 CLEANUP_MARKER = "/usr/share/dotnet"
 CLEANUP_VARIABLE = "LEAN_POOL_CLEANUP_PATHS"
@@ -151,6 +156,8 @@ def restores(step: dict[str, Any], prefix: str) -> bool:
 
 def restores_pool_build(step: dict[str, Any]) -> bool:
     """Whether a step downloads the whole-pool build cache onto the runner."""
+    if step.get("uses") == POOL_RESTORE_REFERENCE:
+        return (step.get("with") or {}).get("lookup-only") not in (True, "true")
     return restores(step, POOL_BUILD_CACHE_PREFIX)
 
 
@@ -208,8 +215,9 @@ def dependency_errors(location: str, steps: list[dict[str, Any]]) -> list[str]:
 
     Only a job that restores or saves the dependency cache holds them. The
     removal must be the step before the save: any step between them could need
-    the toolchain it deleted.
+    the toolchain it deleted. Only writing the image that is saved may intervene.
     """
+    steps = [step for step in steps if step.get("uses") != POOL_IMAGE_REFERENCE]
     if not any(
         DEPENDENCY_CACHE_PREFIX in str((step.get("with") or {}).get("key", ""))
         and str(step.get("uses", "")).startswith((*RESTORING_ACTIONS, SAVING_ACTION))
@@ -230,6 +238,24 @@ def dependency_errors(location: str, steps: list[dict[str, Any]]) -> list[str]:
                 "in the save's condition"
             )
     return errors
+
+
+def image_errors(location: str, steps: list[dict[str, Any]]) -> list[str]:
+    """Report a save of the pool build image that does not follow writing it."""
+    return [
+        f"{location}: step {step.get('name', step['uses'])!r} saves the pool build "
+        f"cache without writing its image; put a step with an `id` that uses "
+        f"`{POOL_IMAGE_REFERENCE}` directly before it, and require that step's "
+        "success in the save's condition"
+        for previous, step in zip([{}, *steps], steps)
+        if caches_pool_build(step, SAVING_ACTION)
+        and POOL_IMAGE_FILE in str(step["with"].get("path", ""))
+        and (
+            previous.get("uses") != POOL_IMAGE_REFERENCE
+            or f"steps.{previous.get('id')}.outcome == 'success'"
+            not in conditions(step)
+        )
+    ]
 
 
 def caches_pool_build(step: dict[str, Any], action: str) -> bool:
@@ -381,6 +407,7 @@ def workflow_errors(root: Path) -> list[str]:
             errors.extend(archive_errors(location, steps, directory))
             errors.extend(order_errors(location, steps))
             errors.extend(dependency_errors(location, steps))
+            errors.extend(image_errors(location, steps))
     return errors
 
 
@@ -405,6 +432,7 @@ def main() -> None:
     print("No job saves the pool build cache beside its packed archive")
     print("Every job restores the pool build before the Lean dependencies")
     print("Every pool build save requires successful Lean dependency removal")
+    print("Every pool build save directly follows writing its image")
 
 
 if __name__ == "__main__":

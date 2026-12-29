@@ -18,7 +18,7 @@ LOGGER = logging.getLogger(__name__)
 # downloading the previous copy; the pool build takes several minutes to fetch.
 REPLACEMENT_SETTLING = timedelta(minutes=30)
 CACHE_PREFIXES = (
-    "LeanPoolBuild-v1-",
+    "LeanPoolBuild-v2-",
     "LeanDependencies-v1-",
     "LeanValidation-v1-",
     "DocsInfo-v3-",
@@ -26,6 +26,9 @@ CACHE_PREFIXES = (
     "DocsState-v1-",
     "Exposition-v1-",
 )
+# The pool build's format before December 29, 2026. It belongs to the family of
+# the format that replaced it, so the first settled image retires the archives.
+REPLACED_PREFIXES = {"LeanPoolBuild-v1-": "LeanPoolBuild-v2-"}
 
 
 # Lake reports elaboration without a facet and code generation with a module
@@ -89,11 +92,12 @@ def build_revision(root: Path, reference: str = "HEAD") -> str:
 
 def cache_family(key: str) -> str:
     """Limit retention to one known cache kind on one runner operating system."""
-    for prefix in CACHE_PREFIXES:
+    for prefix in (*CACHE_PREFIXES, *REPLACED_PREFIXES):
         if key.startswith(prefix):
             operating_system, separator, identity = key[len(prefix) :].partition("-")
             if operating_system and separator and identity:
-                return prefix + operating_system + "-"
+                current = REPLACED_PREFIXES.get(prefix, prefix)
+                return current + operating_system + "-"
     raise ValueError(f"unsupported cache key: {key}")
 
 
@@ -115,13 +119,18 @@ def _obsolete_before(
     caches: list[dict[str, Any]], replacement: dict[str, Any]
 ) -> list[int]:
     family = cache_family(replacement["key"])
+    replaced = tuple(
+        old + family.removeprefix(new)
+        for old, new in REPLACED_PREFIXES.items()
+        if family.startswith(new)
+    )
     created = replacement.get("created_at", "")
     return sorted(
         cache["id"]
         for cache in caches
         if cache.get("ref") == "refs/heads/main"
         and isinstance(cache.get("key"), str)
-        and cache["key"].startswith(family)
+        and cache["key"].startswith((family, *replaced))
         and cache["id"] != replacement["id"]
         and (not created or cache.get("created_at", "") < created)
     )

@@ -155,7 +155,19 @@ jobs:
       # Only checks whether a warm build cache exists (the comparison is
       # unaffordable without one); the measurement jobs download it.
       - name: Check for a warm build cache
-        id: lake-cache
+        id: pool-image
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        with:
+          lookup-only: true
+          path: ${{ runner.temp }}/lean-pool-build.btrfs
+          key: LeanPoolBuild-v2-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ steps.pr.outputs.head_sha }}
+          restore-keys: |
+            LeanPoolBuild-v2-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+
+      # The format before December 29, 2026; see restore-pool-build.
+      - name: Check for a warm build archive
+        id: pool-archive
+        if: steps.pool-image.outputs.cache-matched-key == ''
         uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
         with:
           lookup-only: true
@@ -168,7 +180,7 @@ jobs:
         id: files
         env:
           BASE_SHA: ${{ steps.pr.outputs.base_sha }}
-          CACHE_MATCHED: ${{ steps.lake-cache.outputs.cache-matched-key }}
+          CACHE_MATCHED: ${{ steps.pool-image.outputs.cache-matched-key || steps.pool-archive.outputs.cache-matched-key }}
         run: |
           set -euo pipefail
           added=$(git diff --no-renames --name-only --diff-filter=A "$BASE_SHA"...HEAD \
@@ -356,7 +368,27 @@ jobs:
           sudo chown "$(id -u):$(id -g)" "$lake"
           df -h / "$lake"
 
-      - name: Restore pool build
+      # These steps do what restore-pool-build does, for the same reason.
+      - name: Restore the pool build image
+        id: pool-image
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        with:
+          path: ${{ runner.temp }}/lean-pool-build.btrfs
+          key: LeanPoolBuild-v2-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ needs.plan.outputs.head_sha }}
+          restore-keys: |
+            LeanPoolBuild-v2-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+
+      - name: Mount the pool build image
+        if: steps.pool-image.outputs.cache-matched-key != ''
+        run: |
+          set -euo pipefail
+          mount=.github/actions/restore-pool-build/mount.sh
+          git show "origin/main:$mount" > "$RUNNER_TEMP/mount.sh" \
+            || cp "$mount" "$RUNNER_TEMP/mount.sh"
+          bash "$RUNNER_TEMP/mount.sh"
+
+      - name: Restore the pool build archive
+        if: steps.pool-image.outputs.cache-matched-key == ''
         uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
         with:
           path: .lake/build
@@ -542,7 +574,27 @@ jobs:
           sudo chown "$(id -u):$(id -g)" "$lake"
           df -h / "$lake"
 
-      - name: Restore pool build
+      # These steps do what restore-pool-build does, for the same reason.
+      - name: Restore the pool build image
+        id: pool-image
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        with:
+          path: ${{ runner.temp }}/lean-pool-build.btrfs
+          key: LeanPoolBuild-v2-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ needs.plan.outputs.head_sha }}
+          restore-keys: |
+            LeanPoolBuild-v2-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+
+      - name: Mount the pool build image
+        if: steps.pool-image.outputs.cache-matched-key != ''
+        run: |
+          set -euo pipefail
+          mount=.github/actions/restore-pool-build/mount.sh
+          git show "origin/main:$mount" > "$RUNNER_TEMP/mount.sh" \
+            || cp "$mount" "$RUNNER_TEMP/mount.sh"
+          bash "$RUNNER_TEMP/mount.sh"
+
+      - name: Restore the pool build archive
+        if: steps.pool-image.outputs.cache-matched-key == ''
         uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
         with:
           path: .lake/build

@@ -12,8 +12,11 @@ import pytest
 import yaml
 
 from lean_pool.validation_cache import GLOBAL_INPUTS
+from lean_pool.workflow_disk import COMPRESSION_SCRIPT
 
 WORKFLOWS = Path(__file__).resolve().parents[2] / ".github/workflows"
+ACTIONS = WORKFLOWS.parent / "actions"
+RESTORE_POOL = "./.github/actions/restore-pool-build"
 
 
 DEPENDENCY_PIN = (
@@ -23,14 +26,21 @@ DEPENDENCY_PIN = (
 DEPENDENCY_ARCHIVE_SUFFIX = "-${{ github.run_id }}-${{ github.run_attempt }}-archive"
 
 
+def _step_lists(path: Path) -> list[list[dict]]:
+    """The steps of every job of a workflow, or of a composite action."""
+    document = yaml.safe_load(path.read_text())
+    if "runs" in document:
+        return [document["runs"].get("steps", [])]
+    return [job.get("steps", []) for job in document.get("jobs", {}).values()]
+
+
 def test_shared_cache_paths_and_keys_match() -> None:
     """Cache versions include paths, so consumers must match the producer's contract."""
     contracts = {}
     producers = {}
-    for path in WORKFLOWS.glob("*.yml"):
-        workflow = yaml.safe_load(path.read_text())
-        for job in workflow.get("jobs", {}).values():
-            for step in job.get("steps", []):
+    for path in (*WORKFLOWS.glob("*.yml"), *ACTIONS.glob("*/action.yml")):
+        for steps in _step_lists(path):
+            for step in steps:
                 if not step.get("uses", "").startswith("actions/cache/"):
                     continue
                 settings = step.get("with", {})
@@ -54,8 +64,10 @@ def test_shared_cache_paths_and_keys_match() -> None:
                     else:
                         assert suffix == DEPENDENCY_ARCHIVE_SUFFIX, path
                         assert "restore-keys" not in settings, path
-                elif key.startswith("LeanPoolBuild-v1-"):
-                    category = "build"
+                elif key.startswith("LeanPoolBuild-"):
+                    category = (
+                        "image" if key.startswith("LeanPoolBuild-v2-") else "archive"
+                    )
                     identity = key.rsplit("-${{", 1)[0] + "-"
                     if "restore-keys" in settings:
                         assert settings["restore-keys"].strip() == identity
@@ -66,9 +78,56 @@ def test_shared_cache_paths_and_keys_match() -> None:
                 assert contracts.setdefault(category, contract) == contract, path
                 if step["uses"].startswith("actions/cache/save@"):
                     producers[category] = True
-    assert set(producers) == set(contracts) == {"dependencies", "build"}
+    assert set(contracts) == {"dependencies", "image", "archive"}
+    # Archives of the format before the image are only read.
+    assert set(producers) == {"dependencies", "image"}
     assert contracts["dependencies"][1] == ("~/.elan", ".lake/packages")
-    assert contracts["build"][1] == (".lake/build",)
+    assert contracts["image"][1] == ("${{ runner.temp }}/lean-pool-build.btrfs",)
+    assert contracts["archive"][1] == (".lake/build",)
+    pins = contracts["image"][0].removeprefix("LeanPoolBuild-v2-")
+    assert contracts["archive"][0] == f"LeanPoolBuild-v1-{pins}"
+
+
+def test_pool_build_image_is_mounted_like_the_filesystem_it_replaces() -> None:
+    """The image takes the file and the options of the filesystem a job starts with."""
+    mount = (ACTIONS / "restore-pool-build/mount.sh").read_text()
+    for line in (
+        'image="$RUNNER_TEMP/lean-pool-lake.btrfs"',
+        'truncate -s 100G "$image"',
+        'device=$(sudo losetup --find --show --direct-io=on "$image")',
+        'sudo mount -o compress-force=zstd:1,noatime,discard=async "$device" "$lake"',
+    ):
+        assert line in COMPRESSION_SCRIPT and line in mount, line
+    steps = _step_lists(ACTIONS / "restore-pool-build/action.yml")[0]
+    found = "steps.image.outputs.cache-matched-key"
+    assert [step.get("if") for step in steps] == [
+        None,
+        f"inputs.lookup-only != 'true' && {found} != ''",
+        f"{found} == ''",
+    ]
+
+
+def test_proof_profile_restores_the_pool_build_like_the_shared_action() -> None:
+    """Those jobs check out revisions that may predate the action, so they copy it."""
+    shared = {
+        step.get("id"): step
+        for step in _step_lists(ACTIONS / "restore-pool-build/action.yml")[0]
+    }
+    jobs = yaml.safe_load((WORKFLOWS / "proof-profile.yml").read_text())["jobs"]
+    for name in ("measure", "absolute"):
+        steps = {step.get("name"): step for step in jobs[name]["steps"]}
+        for title, identifier in (
+            ("Restore the pool build image", "image"),
+            ("Restore the pool build archive", "archive"),
+        ):
+            copy, original = steps[title], shared[identifier]
+            assert copy["uses"] == original["uses"]
+            for setting in ("path", "restore-keys"):
+                assert copy["with"][setting] == original["with"][setting]
+        mount = steps["Mount the pool build image"]
+        assert "origin/main:$mount" in mount["run"]
+        assert "mount=.github/actions/restore-pool-build/mount.sh" in mount["run"]
+        assert mount["if"] == "steps.pool-image.outputs.cache-matched-key != ''"
 
 
 def test_documentation_publishing_is_dispatched_and_independent() -> None:
@@ -178,9 +237,7 @@ def test_changed_projects_run_every_check_without_the_pool_build() -> None:
     """The fast path narrows each Lean check to its projects and drops none."""
     jobs = yaml.safe_load((WORKFLOWS / "lean_action_ci.yml").read_text())["jobs"]
     steps = {step.get("name"): step for step in jobs["projects"]["steps"]}
-    assert not any(
-        step.get("with", {}).get("path") == ".lake/build" for step in steps.values()
-    )
+    assert not any(step.get("uses") == RESTORE_POOL for step in steps.values())
     for name in ("Build the affected projects", "Lint", "Repository quality checks"):
         assert steps[name]["env"]["PROJECTS"] == "${{ needs.plan.outputs.projects }}"
         assert "continue-on-error" not in steps[name]
@@ -350,8 +407,7 @@ def test_uv_setup_names_its_files_once_the_pool_build_is_restored() -> None:
             for step in job.get("steps", []):
                 uses = str(step.get("uses", ""))
                 settings = step.get("with", {})
-                if uses.startswith("actions/cache/restore@"):
-                    restored |= ".lake/build" in settings["path"].split()
+                restored |= uses == RESTORE_POOL and not settings.get("lookup-only")
                 if uses.startswith("astral-sh/setup-uv@") and restored:
                     checked += 1
                     assert settings["cache-dependency-glob"].split() == [
@@ -1132,7 +1188,7 @@ def test_pool_cache_check_asks_again_before_reporting_a_missing_cache(
         ],
         env={
             "PATH": f"{tools}{os.pathsep}{os.environ['PATH']}",
-            "KEY": "LeanPoolBuild-v1-Linux-pins-revision",
+            "KEY": "LeanPoolBuild-v2-Linux-pins-revision",
             "GITHUB_REPOSITORY": "owner/repo",
             "REQUESTS": str(tmp_path / "requests"),
             "LISTINGS": str(tmp_path / "listings"),

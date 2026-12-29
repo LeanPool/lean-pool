@@ -124,6 +124,32 @@ def test_retention_preserves_other_cache_kinds_platforms_and_prs() -> None:
     assert obsolete_caches(caches, "LeanPoolBuild-v1-Linux-current") == [0]
 
 
+def test_a_settled_image_retires_the_archives_of_the_old_format() -> None:
+    """Both formats together would pass the cache limit and evict other caches."""
+    keys = [
+        ("LeanPoolBuild-v1-Linux-a", "2026-12-29T01:00:00Z"),
+        ("LeanPoolBuild-v1-Linux-b", "2026-12-29T02:00:00Z"),
+        ("LeanPoolBuild-v2-Linux-b", "2026-12-29T03:00:00Z"),
+        ("LeanPoolBuild-v1-Windows-b", "2026-12-29T01:00:00Z"),
+    ]
+    caches = [
+        {
+            "id": index,
+            "key": key,
+            "ref": "refs/heads/main",
+            "created_at": created,
+            "size_in_bytes": 1024,
+        }
+        for index, (key, created) in enumerate(keys)
+    ]
+    assert obsolete_main_caches(caches) == [0, 1]
+    assert obsolete_caches(caches, "LeanPoolBuild-v2-Linux-b") == [0, 1]
+    # Until the image has settled, a job that found no image may be restoring
+    # the newest archive.
+    unsettled = datetime(2026, 12, 29, 2, 30, tzinfo=UTC)
+    assert obsolete_main_caches(caches, unsettled) == [0]
+
+
 def test_prune_reads_all_pages_and_only_deletes_obsolete_main_entries(
     monkeypatch,
 ) -> None:

@@ -1,0 +1,51 @@
+name: Restore pool build
+description: >-
+  Bring back the newest whole-pool build of these pins, as `.lake/build`. Main
+  saves it as one file: the compressed filesystem that a job keeps `.lake` on
+  (`image-pool-build` writes it). Downloading that file and mounting it skips
+  creating two million files, which took longer than the download. Run it after
+  `free-disk-space` and before anything writes to `.lake`; Workflow Lint
+  enforces the first.
+inputs:
+  revision:
+    description: Identity of the Lean sources, from `lean_pool.ci_cache revision`.
+    required: true
+  lookup-only:
+    description: Only report which build matches, without downloading it.
+    default: 'false'
+outputs:
+  cache-hit:
+    description: "'true' when the build of exactly this revision was found."
+    value: ${{ steps.image.outputs.cache-matched-key != '' && steps.image.outputs.cache-hit || steps.archive.outputs.cache-hit }}
+  cache-matched-key:
+    description: Key of the build that was found; empty when there is none.
+    value: ${{ steps.image.outputs.cache-matched-key || steps.archive.outputs.cache-matched-key }}
+runs:
+  using: composite
+  steps:
+    - name: Restore the pool build image
+      id: image
+      uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+      with:
+        path: ${{ runner.temp }}/lean-pool-build.btrfs
+        key: LeanPoolBuild-v2-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ inputs.revision }}
+        restore-keys: |
+          LeanPoolBuild-v2-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+        lookup-only: ${{ inputs.lookup-only }}
+    - name: Mount the pool build image
+      if: inputs.lookup-only != 'true' && steps.image.outputs.cache-matched-key != ''
+      shell: bash
+      run: bash "$GITHUB_ACTION_PATH/mount.sh"
+    # The format before December 29, 2026: an archive of every file. Without it
+    # the change of format would rebuild the whole pool. Remove this step once
+    # main has saved an image.
+    - name: Restore the pool build archive
+      id: archive
+      if: steps.image.outputs.cache-matched-key == ''
+      uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+      with:
+        path: .lake/build
+        key: LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ inputs.revision }}
+        restore-keys: |
+          LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+        lookup-only: ${{ inputs.lookup-only }}

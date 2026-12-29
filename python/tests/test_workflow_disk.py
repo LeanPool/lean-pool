@@ -14,6 +14,7 @@ from lean_pool.workflow_disk import (
     cleanup_errors,
     cleanup_step,
     dependency_errors,
+    image_errors,
     order_errors,
     workflow_errors,
 )
@@ -501,6 +502,37 @@ def test_pool_build_save_requires_successful_removal():
     assert dependency_errors("job build", [DEPENDENCIES, drop, save]) == []
 
 
+def test_shared_restore_action_needs_the_cleanup_like_a_direct_restore(tmp_path):
+    """The action downloads the image, unless it only looks the build up."""
+    shared = {"uses": "./.github/actions/restore-pool-build", "with": {"revision": "a"}}
+    errors = workflow_errors(write_repository(tmp_path / "a", [CHECKOUT, shared]))
+    assert len(errors) == 1
+    assert workflow_errors(write_repository(tmp_path / "b", [FREE, shared])) == []
+    lookup = {**shared, "with": {"revision": "a", "lookup-only": True}}
+    assert workflow_errors(write_repository(tmp_path / "c", [lookup])) == []
+    late = write_repository(tmp_path / "d", [FREE, DEPENDENCIES, shared])
+    assert "after the Lean dependencies" in workflow_errors(late)[0]
+
+
+def test_pool_build_save_must_directly_follow_its_image():
+    """The save uploads the file that only that step writes."""
+    image = {"id": "image", "uses": "./.github/actions/image-pool-build"}
+    written = "steps.image.outcome == 'success'"
+    settings = {**SAVE["with"], "path": "${{ runner.temp }}/lean-pool-build.btrfs"}
+    unchecked = {**SAVE_AFTER_DROP, "with": settings}
+    save = {**unchecked, "if": f"{unchecked['if']} && {written}"}
+    assert image_errors("job build", [DROP, image, save]) == []
+    assert dependency_errors("job build", [DEPENDENCIES, DROP, image, save]) == []
+    lint = {"name": "Lint", "run": "~/.elan/bin/lake exe runLinter LeanPool"}
+    for steps in (
+        [DROP, save],
+        [DROP, image, unchecked],
+        [image, DROP, save],
+        [DROP, image, lint, save],
+    ):
+        assert len(image_errors("job build", steps)) == 1
+
+
 def test_main_keeps_one_archive_of_the_pool_build():
     """Main's cache holds the build; a second archive beside it left 9 GiB free."""
     workflow = REPOSITORY / ".github/workflows/lean_action_ci.yml"
@@ -515,7 +547,11 @@ def test_main_keeps_one_archive_of_the_pool_build():
         names = list(steps)
         removal = steps["Remove Lean dependencies before saving the pool build"]
         assert names.index("Save Lean dependencies") < names.index(removal["name"])
-        assert names.index(removal["name"]) + 1 == names.index("Save pool build")
+        assert names[names.index(removal["name"]) :][:3] == [
+            removal["name"],
+            "Write the pool build image",
+            "Save pool build",
+        ]
         assert DROP_SUCCEEDED in steps["Save pool build"]["if"].split(" && ")
         # Nothing after the removal may need the toolchain.
         assert names[names.index("Save pool build") + 1 :] == [
@@ -534,7 +570,6 @@ def test_documentation_wait_fits_in_a_shared_preparation_job():
     wait = steps["Wait for main to save this commit's pool build"]
     assert list(steps).index(lookup["name"]) < list(steps).index(wait["name"])
     assert lookup["with"]["lookup-only"] is True
-    assert "restore-keys" not in lookup["with"]
     assert wait["if"] == f"steps.{lookup['id']}.outputs.cache-hit != 'true'"
     assert "lean_pool.ci_artifacts wait-run" in wait["run"]
     wait_seconds = int(wait["run"].split("--wait-seconds ")[1].split()[0])
@@ -554,12 +589,10 @@ def test_documentation_wait_fits_in_a_shared_preparation_job():
         assert all("wait-run" not in step.get("run", "") for step in consumer["steps"])
         names = {step.get("name"): step for step in consumer["steps"]}
         assert "Reuse matching Lean CI build" not in names
-        cache = names["Restore pool build"]["with"]
-        assert cache["path"] == lookup["with"]["path"]
-        assert (
-            cache["key"].replace(revision, "steps.identity.outputs.revision")
-            == (lookup["with"]["key"])
-        )
+        cache = names["Restore pool build"]
+        assert cache["uses"] == lookup["uses"]
+        assert cache["with"] == {"revision": f"${{{{ {revision} }}}}"}
+        assert lookup["with"]["revision"] == "${{ steps.identity.outputs.revision }}"
 
     batch = next(step for step in stage["steps"] if step.get("id") == "analysis")
     batch_seconds = int(batch["run"].split("--seconds ")[1].split()[0])

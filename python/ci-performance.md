@@ -13,9 +13,10 @@ Examples: [warm main run](https://github.com/LeanPool/lean-pool/actions/runs/352
 ## Cache ownership
 
 Lean CI saves the toolchain and pinned dependencies under `LeanDependencies-v1`,
-keyed by OS, toolchain, and dependency manifest. The separate `LeanPoolBuild-v1`
-cache contains only `.lake/build`, with the build configuration and commit in
-its key. All consumers use the same paths and compatibility keys. Preflight and
+keyed by OS, toolchain, and dependency manifest. The separate `LeanPoolBuild-v2`
+cache contains only `.lake/build`, as one filesystem image, with the build
+configuration and commit in its key. All consumers use the same paths and
+compatibility keys. Preflight and
 Mathlib documentation restore only dependencies. Existing `Lake-` caches expire
 normally; the first run after this migration must seed the new namespaces.
 
@@ -155,6 +156,34 @@ took 826 and 1103 seconds one after the other, and 709 and 988 seconds side by
 side. The restores alone vary more than that between runners, by 300 seconds in
 these four jobs, so the time of the deletions themselves is the better estimate.
 
+### The pool build as one file
+
+A restore spent two to three minutes on the download and seven to eight on
+creating two million files. A job already keeps `.lake` on a btrfs filesystem in
+one file (see below), so main now saves that file (`image-pool-build`) and
+`restore-pool-build` mounts it in place of the empty one.
+
+Four jobs unpacked both formats on one runner each
+([first](https://github.com/LeanPool/lean-pool/actions/runs/52417897697),
+[others](https://github.com/LeanPool/lean-pool/actions/runs/52434445509)):
+
+| | Archive of files | Image |
+|---|---|---|
+| Cache size | 31.6 GB | 34.4 GB |
+| Unpack | 424, 454, 467, 469 s | 248, 322, 264, 234 s |
+| `lake build` with nothing to do | 135, 241, 147, 149 s | 144, 254, 160, 155 s |
+
+With 14 to 18 seconds more to download, a job saves 104 to 215 seconds, 161 on
+average. Two copies of the larger cache take 5.6 GB more of the 100 GB limit.
+Eight smaller archives unpacked four at a time took 385 to 502 seconds, and a
+squashfs image was not finished after 100 minutes.
+
+`restore-pool-build` falls back to an archive (`LeanPoolBuild-v1`) while main has
+saved no image. The first image that settles retires the archives; the fallback
+can then be removed there and in `proof-profile.yml`.
+
+### Packing and checkout
+
 Packing the projects of a pull request or a documentation build walked the whole
 build output, for 80 to 96 seconds. It now visits only those projects.
 
@@ -204,10 +233,9 @@ that differed only in this, the 79 GiB build and the dependencies left 101 GiB
 of the disk free where the plain disk had 30. The restore step took 489
 seconds against 624, the build that followed 730 against 848, and reading and
 compressing the build as a cache save does 222 against 386; Lake recompiled
-no pool module in either. The caches keep their format: a restore unpacks
-into the filesystem and a save reads from it, so a job with and a job without
-it can share a cache. Hard links and renames between the build and the
-staging directories beside it stay inside one filesystem.
+no pool module in either. Hard links and renames between the build and the
+staging directories beside it stay inside one filesystem. Since December 29,
+2026 the pool build cache is that filesystem itself.
 Workflow Lint requires the mount, from the action or an exact inline copy of
 its script, before every restore of the pool build.
 `report-disk-headroom` prints what the filesystem holds when a job ends.
