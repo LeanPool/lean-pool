@@ -1189,6 +1189,38 @@ private theorem handle_map_continuous_on_upper_collar
   refine hcMap₂_cont.comp ?_
   fun_prop
 
+/-- The retraction is continuous on the complement of the pinched handle. -/
+private theorem handle_map_continuous_on_complement
+    {S : Type w} [TopologicalSpace S] {Λ₁ Λ₂ : Set S} (hΛ₁_open : IsOpen Λ₁)
+    (hΛ₂_open : IsOpen Λ₂) (hd : Disjoint (closure Λ₁) (closure Λ₂)) (g₁ : Circle ≃ₜ ↑(subBd Λ₁))
+    (g₂ : Circle ≃ₜ ↑(subBd Λ₂))
+    (hb_inj : Injective (handleGlueMap hΛ₁_open hΛ₂_open hd g₁ g₂)) {δ₁ δ₂ : Circle → ℝ}
+    {cMap₁ cMap₂ : ℝ × Circle → S} (hδ₁_bd : ∀ z, 0 ≤ δ₁ z ∧ δ₁ z ≤ 1 / 4)
+    (hδ₂_bd : ∀ z, 0 ≤ δ₂ z ∧ δ₂ z ≤ 1 / 4) (hcMap₁_cont : Continuous cMap₁)
+    (hcMap₂_cont : Continuous cMap₂) (hinl_emb : IsClosedEmbedding (GluedSpace.inl hb_inj))
+    (hinr_emb : IsClosedEmbedding (GluedSpace.inr hb_inj))
+    (hcol₁_cl : IsClosed {q : ClosedCylinder | q.val.1 ≤ 1 + δ₁ q.val.2})
+    (hcol₂_cl : IsClosed {q : ClosedCylinder | 2 - δ₂ q.val.2 ≤ q.val.1})
+    (f_XII : GluedSpace hb_inj → S)
+    (hf_inl : ∀ y : ↑(univ \ (Λ₁ ∪ Λ₂)), f_XII (GluedSpace.inl hb_inj y) = ↑y)
+    (hf_inr_one : ∀ q : ClosedCylinder, q.val.1 ≤ 3 / 2 →
+      f_XII (GluedSpace.inr hb_inj q) = cMap₁ (q.val.1 - 1, q.val.2))
+    (hf_inr_two : ∀ q : ClosedCylinder, ¬ q.val.1 ≤ 3 / 2 →
+      f_XII (GluedSpace.inr hb_inj q) = cMap₂ (2 - q.val.1, q.val.2)) :
+    ContinuousOn f_XII (range (GluedSpace.inl hb_inj) ∪
+      GluedSpace.inr hb_inj '' {q : ClosedCylinder | q.val.1 ≤ 1 + δ₁ q.val.2} ∪
+      GluedSpace.inr hb_inj '' {q : ClosedCylinder | 2 - δ₂ q.val.2 ≤ q.val.1}) := by
+  have hf_S₁_cont := handle_map_continuous_on_original_surface _ _ _ _ _ hb_inj
+    hinl_emb.isEmbedding.toHomeomorph (fun _ => rfl) f_XII hf_inl
+  have hf_col₁_cont := handle_map_continuous_on_lower_collar _ _ _ _ _ hb_inj δ₁ cMap₁ hδ₁_bd
+    hcMap₁_cont hinr_emb.isEmbedding.toHomeomorph (fun _ => rfl) f_XII hf_inr_one
+  have hf_col₂_cont := handle_map_continuous_on_upper_collar _ _ _ _ _ hb_inj δ₂ cMap₂ hδ₂_bd
+    hcMap₂_cont hinr_emb.isEmbedding.toHomeomorph (fun _ => rfl) f_XII hf_inr_two
+  have hS₁_cl := hinl_emb.isClosed_range
+  have hC_col₁_cl := hinr_emb.isClosedMap _ hcol₁_cl
+  exact (hf_S₁_cont.union_of_isClosed hf_col₁_cont hS₁_cl hC_col₁_cl).union_of_isClosed
+    hf_col₂_cont (hS₁_cl.union hC_col₁_cl) (hinr_emb.isClosedMap _ hcol₂_cl)
+
 private theorem handle_map_image_of_original_surface
     {S : Type w}
     [TopologicalSpace S]
@@ -2369,12 +2401,12 @@ theorem exists_pinched_handleSplit {S : Type w} [TopologicalSpace S] [T2Space S]
   obtain ⟨hS', hConn', _, _, hS₂_surf, hU_eq, _, _⟩ :=
     isClosedSurface_of_handle_glue hS hΛ₁ hΛ₂ hd hOArc₁ hOArc₂ hout₁ hout₂ hb_cont hb_inj hb_range
   obtain ⟨δ₁, D₁, cMap₁, hδ₁_cont, hδ₁_bd, hδ₁_zero, hD₁_open, hD₁_sub, hCD_D₁, hsubBd_D₁_eq,
-    hOArc_D₁, hout_D₁, _, _, _, hcMap₁_cont, hcMap₁_inj, hcMap₁_zero, hcMap₁_collar, hcMap₁_bd, _⟩
-      :=
+    hOArc_D₁, hout_D₁, _, _, _, hcMap₁_cont, hcMap₁_inj, hcMap₁_zero, hcMap₁_collar, hcMap₁_bd,
+    _⟩ :=
     exists_pinched_subdisc_of_region hS hΛ₁_open hCD₁ hdiscBd₁ hout₁ g₁ hW_cl hW_ne
   obtain ⟨δ₂, D₂, cMap₂, hδ₂_cont, hδ₂_bd, hδ₂_zero, hD₂_open, hD₂_sub, hCD_D₂, hsubBd_D₂_eq,
-    hOArc_D₂, hout_D₂, _, _, _, hcMap₂_cont, hcMap₂_inj, hcMap₂_zero, hcMap₂_collar, hcMap₂_bd, _⟩
-      :=
+    hOArc_D₂, hout_D₂, _, _, _, hcMap₂_cont, hcMap₂_inj, hcMap₂_zero, hcMap₂_collar, hcMap₂_bd,
+    _⟩ :=
     exists_pinched_subdisc_of_region hS hΛ₂_open hCD₂ hdiscBd₂ hout₂ g₂ hW_cl hW_ne
   have hcl_D₁_sub : closure D₁ ⊆ closure Λ₁ := closure_mono hD₁_sub
   have hcl_D₂_sub : closure D₂ ⊆ closure Λ₂ := closure_mono hD₂_sub
@@ -2390,7 +2422,6 @@ theorem exists_pinched_handleSplit {S : Type w} [TopologicalSpace S] [T2Space S]
     (GluedSpace.continuous_inl hb_inj).isClosedEmbedding (GluedSpace.inl_injective hb_inj)
   have hinr_emb : IsClosedEmbedding (GluedSpace.inr hb_inj) :=
     (GluedSpace.continuous_inr hb_inj).isClosedEmbedding (GluedSpace.inr_injective hb_inj)
-  let e₁ : ↥(univ \ (Λ₁ ∪ Λ₂) : Set S) ≃ₜ ↥S₁ := hinl_emb.isEmbedding.toHomeomorph
   let e₂ : ClosedCylinder ≃ₜ ↥S₂ := hinr_emb.isEmbedding.toHomeomorph
   have hCyl_surf : IsSurface ClosedCylinder := isSurface_of_homeo e₂.symm hS₂_surf
   let A_col₁ : Set ClosedCylinder := {q : ClosedCylinder | q.val.1 ≤ 1 + δ₁ q.val.2}
@@ -2423,56 +2454,44 @@ theorem exists_pinched_handleSplit {S : Type w} [TopologicalSpace S] [T2Space S]
   have hC_col₂_cl : IsClosed C_col₂ := hinr_emb.isClosedMap _ hA_col₂_cl
   have hP₁_cl : IsClosed P₁_XII := (hS₁_cl.union hC_col₁_cl).union hC_col₂_cl
   have : CompactSpace ↥P₁_XII := isCompact_iff_compactSpace.mp hP₁_cl.isCompact
-  have hf_S₁_cont : ContinuousOn f_XII S₁ :=
-    handle_map_continuous_on_original_surface (S := S) (Λ₁ := Λ₁) (Λ₂ := Λ₂) hΛ₁_open
-      hΛ₂_open hd g₁ g₂ hb_inj e₁ (fun _ => rfl) f_XII hf_inl
-  have hf_col₁_cont : ContinuousOn f_XII C_col₁ :=
-    handle_map_continuous_on_lower_collar (S := S) (Λ₁ := Λ₁) (Λ₂ := Λ₂) hΛ₁_open hΛ₂_open
-      hd g₁ g₂ hb_inj δ₁ cMap₁ hδ₁_bd hcMap₁_cont e₂ (fun _ => rfl) f_XII hf_inr_one
-  have hf_col₂_cont : ContinuousOn f_XII C_col₂ :=
-    handle_map_continuous_on_upper_collar (S := S) (Λ₁ := Λ₁) (Λ₂ := Λ₂) hΛ₁_open hΛ₂_open
-      hd g₁ g₂ hb_inj δ₂ cMap₂ hδ₂_bd hcMap₂_cont e₂ (fun _ => rfl) f_XII hf_inr_two
   have hf_P₁_cont : ContinuousOn f_XII P₁_XII :=
-    (hf_S₁_cont.union_of_isClosed hf_col₁_cont hS₁_cl hC_col₁_cl).union_of_isClosed
-      hf_col₂_cont (hS₁_cl.union hC_col₁_cl) hC_col₂_cl
+    handle_map_continuous_on_complement _ _ _ _ _ hb_inj hδ₁_bd hδ₂_bd hcMap₁_cont hcMap₂_cont
+      hinl_emb hinr_emb hA_col₁_cl hA_col₂_cl f_XII hf_inl hf_inr_one hf_inr_two
   have hι_XII_cont : Continuous ι_XII := continuousOn_iff_continuous_domRestrict.mp hf_P₁_cont
   have hf_img_S₁ : f_XII '' S₁ = univ \ (Λ₁ ∪ Λ₂) :=
-    handle_map_image_of_original_surface (S := S) (Λ₁ := Λ₁) (Λ₂ := Λ₂) hΛ₁_open hΛ₂_open hd
-      g₁ g₂ hb_inj f_XII hf_inl
+    handle_map_image_of_original_surface _ _ _ _ _ hb_inj f_XII hf_inl
   have hf_img_col₁ : f_XII '' C_col₁ = closure Λ₁ \ D₁ :=
-    handle_map_image_of_lower_collar (S := S) (Λ₁ := Λ₁) (Λ₂ := Λ₂) hΛ₁_open hΛ₂_open hd g₁
-      g₂ hb_inj δ₁ D₁ cMap₁ hδ₁_bd hcMap₁_collar f_XII hf_inr_one
+    handle_map_image_of_lower_collar _ _ _ _ _ hb_inj δ₁ D₁ cMap₁ hδ₁_bd hcMap₁_collar f_XII
+      hf_inr_one
   have hf_img_col₂ : f_XII '' C_col₂ = closure Λ₂ \ D₂ :=
-    handle_map_image_of_upper_collar (S := S) (Λ₁ := Λ₁) (Λ₂ := Λ₂) hΛ₁_open hΛ₂_open hd g₁
-      g₂ hb_inj δ₂ D₂ cMap₂ hδ₂_bd hcMap₂_collar f_XII hf_inr_two
+    handle_map_image_of_upper_collar _ _ _ _ _ hb_inj δ₂ D₂ cMap₂ hδ₂_bd hcMap₂_collar f_XII
+      hf_inr_two
   have hf_img_C0 : f_XII '' (C_XII 0) = subBd D₁ := by
-    exact handle_map_image_of_lower_pinched_cuff (S := S) (Λ₁ := Λ₁) (Λ₂ := Λ₂) hΛ₁_open hΛ₂_open
-      hd g₁ g₂ hb_inj δ₁ D₁ cMap₁ hδ₁_bd hcMap₁_bd C_XII rfl f_XII hf_inr_one
+    exact handle_map_image_of_lower_pinched_cuff _ _ _ _ _ hb_inj δ₁ D₁ cMap₁ hδ₁_bd hcMap₁_bd
+      C_XII rfl f_XII hf_inr_one
   have hf_img_C1 : f_XII '' (C_XII 1) = subBd D₂ := by
-    exact handle_map_image_of_upper_pinched_cuff (S := S) (Λ₁ := Λ₁) (Λ₂ := Λ₂) hΛ₁_open hΛ₂_open
-      hd g₁ g₂ hb_inj δ₂ D₂ cMap₂ hδ₂_bd hcMap₂_bd C_XII rfl f_XII hf_inr_two
+    exact handle_map_image_of_upper_pinched_cuff _ _ _ _ _ hb_inj δ₂ D₂ cMap₂ hδ₂_bd hcMap₂_bd
+      C_XII rfl f_XII hf_inr_two
   have hf_img_P₁ : f_XII '' P₁_XII = (closure Λ₁ \ D₁) ∪ (univ \ (Λ₁ ∪ Λ₂)) ∪ (closure Λ₂ \ D₂)
     := by
     change f_XII '' (S₁ ∪ C_col₁ ∪ C_col₂) = _
     rw [image_union, image_union, hf_img_S₁, hf_img_col₁, hf_img_col₂,
       union_comm (univ \ (Λ₁ ∪ Λ₂))]
   have hf_img_P₁_compl : f_XII '' P₁_XII = univ \ (D₁ ∪ D₂) := by
-    exact handle_map_image_of_complement (S := S) (Λ₁ := Λ₁) (Λ₂ := Λ₂) hd D₁ hD₁_sub D₂ hD₂_sub
-      S' P₁_XII f_XII hf_img_P₁
+    exact handle_map_image_of_complement hd D₁ hD₁_sub D₂ hD₂_sub S' P₁_XII f_XII hf_img_P₁
   have hcol₁_interior : ∀ q ∈ A_col₁, 1 < q.val.1 → f_XII (GluedSpace.inr hb_inj q) ∈ Λ₁ := by
-    exact lower_collar_interior_maps_inside_disc (S := S) (Λ₁ := Λ₁) (Λ₂ := Λ₂) hΛ₁_open hΛ₂_open
-      hd g₁ g₂ hb_inj δ₁ D₁ cMap₁ hδ₁_bd hcMap₁_inj hcMap₁_zero f_XII hf_inr_one hf_img_col₁
+    exact lower_collar_interior_maps_inside_disc _ _ _ _ _ hb_inj δ₁ D₁ cMap₁ hδ₁_bd hcMap₁_inj
+      hcMap₁_zero f_XII hf_inr_one hf_img_col₁
   have hcol₂_interior : ∀ q ∈ A_col₂, q.val.1 < 2 → f_XII (GluedSpace.inr hb_inj q) ∈ Λ₂ := by
-    exact upper_collar_interior_maps_inside_disc (S := S) (Λ₁ := Λ₁) (Λ₂ := Λ₂) hΛ₁_open hΛ₂_open
-      hd g₁ g₂ hb_inj δ₂ D₂ cMap₂ hδ₂_bd hcMap₂_inj hcMap₂_zero f_XII hf_inr_two hf_img_col₂
+    exact upper_collar_interior_maps_inside_disc _ _ _ _ _ hb_inj δ₂ D₂ cMap₂ hδ₂_bd hcMap₂_inj
+      hcMap₂_zero f_XII hf_inr_two hf_img_col₂
   have hf_mem_S₁_of_compl : ∀ x ∈ P₁_XII, f_XII x ∈ univ \ (Λ₁ ∪ Λ₂) → x ∈ S₁ := by
-    exact handle_map_complement_has_original_preimage (S := S) (Λ₁ := Λ₁) (Λ₂ := Λ₂) hΛ₁_open
-      hΛ₂_open hd g₁ g₂ hb_inj δ₁ δ₂ f_XII hcol₁_interior hcol₂_interior
+    exact handle_map_complement_has_original_preimage _ _ _ _ _ hb_inj δ₁ δ₂ f_XII hcol₁_interior
+      hcol₂_interior
   have hι_XII_inj : Function.Injective ι_XII := by
-    exact handle_map_injective_on_complement (S := S) (Λ₁ := Λ₁) (Λ₂ := Λ₂) hΛ₁_open hΛ₂_open hd
-      g₁ g₂ hb_inj δ₁ D₁ cMap₁ hδ₁_bd hcMap₁_inj δ₂ D₂ cMap₂ hδ₂_bd hcMap₂_inj f_XII hf_inl
-        hf_inr_one
-      hf_inr_two hf_img_col₁ hf_img_col₂ hf_mem_S₁_of_compl
+    exact handle_map_injective_on_complement _ _ _ _ _ hb_inj δ₁ D₁ cMap₁ hδ₁_bd hcMap₁_inj δ₂ D₂
+      cMap₂ hδ₂_bd hcMap₂_inj f_XII hf_inl hf_inr_one hf_inr_two hf_img_col₁ hf_img_col₂
+      hf_mem_S₁_of_compl
   have hι_XII_emb : IsClosedEmbedding ι_XII := hι_XII_cont.isClosedEmbedding hι_XII_inj
   have hι_XII_range : range ι_XII = univ \ (D₁ ∪ D₂) :=
     (image_eq_range f_XII P₁_XII).symm.trans hf_img_P₁_compl
@@ -2486,71 +2505,51 @@ theorem exists_pinched_handleSplit {S : Type w} [TopologicalSpace S] [T2Space S]
   have hj_P₂_emb : IsClosedEmbedding j_P₂ :=
     hinr_emb.comp (hA_mid_cl.isClosedEmbedding_subtypeVal.comp e_pinch.isClosedEmbedding)
   have hj_P₂_range : range j_P₂ = P₂_XII := by
-    exact pinched_cylinder_maps_onto_middle_strip (S := S) (Λ₁ := Λ₁) (Λ₂ := Λ₂) hΛ₁_open hΛ₂_open
-      hd g₁ g₂ hb_inj δ₁ δ₂ e_pinch
+    exact pinched_cylinder_maps_onto_middle_strip _ _ _ _ _ hb_inj δ₁ δ₂ e_pinch
   let e_P₂ : ClosedCylinder ≃ₜ ↥P₂_XII :=
     hj_P₂_emb.isEmbedding.toHomeomorph.trans (Homeomorph.setCongr hj_P₂_range)
   have hP₂_surf : IsSurface ↥P₂_XII := isSurface_of_homeo e_P₂ hCyl_surf
   have m1 : (1 : ℝ) ∈ Icc (1 : ℝ) 2 := by norm_num
   have m2 : (2 : ℝ) ∈ Icc (1 : ℝ) 2 := by norm_num
   have hj_P₂_cuff₁ : j_P₂ '' range (cylEnd 1 m1) = C_XII 0 := by
-    exact pinched_cylinder_maps_lower_cuff (S := S) (Λ₁ := Λ₁) (Λ₂ := Λ₂) hΛ₁_open hΛ₂_open hd g₁
-      g₂ hb_inj δ₁ hδ₁_cont hδ₁_bd δ₂ hδ₂_cont hδ₂_bd C_XII rfl e_pinch rfl m1
+    exact pinched_cylinder_maps_lower_cuff _ _ _ _ _ hb_inj δ₁ hδ₁_cont hδ₁_bd δ₂ hδ₂_cont hδ₂_bd
+      C_XII rfl e_pinch rfl m1
   have hj_P₂_cuff₂ : j_P₂ '' range (cylEnd 2 m2) = C_XII 1 := by
-    exact pinched_cylinder_maps_upper_cuff (S := S) (Λ₁ := Λ₁) (Λ₂ := Λ₂) hΛ₁_open hΛ₂_open hd g₁
-      g₂ hb_inj δ₁ hδ₁_cont hδ₁_bd δ₂ hδ₂_cont hδ₂_bd C_XII rfl e_pinch rfl m2
+    exact pinched_cylinder_maps_upper_cuff _ _ _ _ _ hb_inj δ₁ hδ₁_cont hδ₁_bd δ₂ hδ₂_cont hδ₂_bd
+      C_XII rfl e_pinch rfl m2
   have hiUnion2 := @union_two_indexed_sets
   have hbd_P₂ : Subtype.val '' bd ↥P₂_XII = ⋃ i : Fin 2, C_XII i := by
     rw [hiUnion2 C_XII, ← hj_P₂_cuff₁, ← hj_P₂_cuff₂, ← image_union, ← bd_cylinder,
       ← image_bd_homeomorph e_P₂, image_image]
     rfl
-  have hC0_sub_P₁ : C_XII 0 ⊆ P₁_XII := by
-    rintro _ ⟨q, hq, rfl⟩
-    exact .inl (.inr ⟨q, le_of_eq hq, rfl⟩)
-  have hC1_sub_P₁ : C_XII 1 ⊆ P₁_XII := by
-    rintro _ ⟨q, hq, rfl⟩
-    exact .inr ⟨q, le_of_eq hq.symm, rfl⟩
+  have hC0_sub_P₁ : C_XII 0 ⊆ P₁_XII := fun _ ⟨q, hq, h⟩ => .inl (.inr ⟨q, le_of_eq hq, h⟩)
+  have hC1_sub_P₁ : C_XII 1 ⊆ P₁_XII := fun _ ⟨q, hq, h⟩ => .inr ⟨q, le_of_eq hq.symm, h⟩
   have hP12_union : P₁_XII ∪ P₂_XII = univ := by
-    exact handle_pieces_cover_glued_surface (S := S) (Λ₁ := Λ₁) (Λ₂ := Λ₂) hΛ₁_open hΛ₂_open hd g₁
-      g₂ hb_inj hU_eq δ₁ δ₂
+    exact handle_pieces_cover_glued_surface _ _ _ _ _ hb_inj hU_eq δ₁ δ₂
   have hP12_inter : P₁_XII ∩ P₂_XII = ⋃ i : Fin 2, C_XII i := by
-    exact handle_pieces_meet_at_pinched_cuffs (S := S) (Λ₁ := Λ₁) (Λ₂ := Λ₂) hΛ₁_open hΛ₂_open hd
-      g₁ g₂ hb_inj δ₁ hδ₁_bd δ₂ hδ₂_bd hiUnion2 hC0_sub_P₁ hC1_sub_P₁
+    exact handle_pieces_meet_at_pinched_cuffs _ _ _ _ _ hb_inj δ₁ hδ₁_bd δ₂ hδ₂_bd hiUnion2
+      hC0_sub_P₁ hC1_sub_P₁
   have hf_injOn_P₁ : Set.InjOn f_XII P₁_XII :=
     fun x₁ hx₁ x₂ hx₂ h => congrArg Subtype.val (@hι_XII_inj ⟨x₁, hx₁⟩ ⟨x₂, hx₂⟩ h)
   have hbd_P₁ : Subtype.val '' bd ↥P₁_XII = ⋃ i : Fin 2, C_XII i := by
-    exact handle_complement_boundary_is_cuff_union (S := S) (Λ₁ := Λ₁) (Λ₂ := Λ₂) hΛ₁_open
-      hΛ₂_open hd g₁ g₂ hb_inj D₁ hD₁_open hD₁_sub D₂ hD₂_open hD₂_sub hcl_D₁_sub hcl_D₂_sub
-      P₁_XII C_XII f_XII hf_img_C0 hf_img_C1 e_P₁ (fun _ => rfl) hXD_bd hiUnion2 hC0_sub_P₁
-        hC1_sub_P₁
-      hf_injOn_P₁
+    exact handle_complement_boundary_is_cuff_union _ _ _ _ _ hb_inj D₁ hD₁_open hD₁_sub D₂
+      hD₂_open hD₂_sub hcl_D₁_sub hcl_D₂_sub P₁_XII C_XII f_XII hf_img_C0 hf_img_C1 e_P₁
+      (fun _ => rfl) hXD_bd hiUnion2 hC0_sub_P₁ hC1_sub_P₁ hf_injOn_P₁
   have hhandle_split : GM12.IsCappedSplit C_XII P₁_XII P₂_XII ι_XII ![D₁, D₂] := by
-    exact pinched_handle_forms_capped_split (S := S) hS (Λ₁ := Λ₁) (Λ₂ := Λ₂) hΛ₁_open hΛ₂_open hd
-      g₁ g₂ hb_inj hS' δ₁ D₁ hδ₁_bd δ₂ D₂ hδ₂_bd hd_D hD₁_disc hD₂_disc P₁_XII P₂_XII f_XII
-      hf_img_C0 hf_img_C1 hι_XII_emb hι_XII_range hP₁_surf j_P₂ hj_P₂_emb hP₂_surf m1 m2
-      hj_P₂_cuff₁ hj_P₂_cuff₂ hiUnion2 hbd_P₂ hC0_sub_P₁ hC1_sub_P₁ hP12_union hP12_inter hbd_P₁
-  have hcomplement_collar : P₁_XII \ S₁ ⊆ CollarInt := by
-    exact handle_complement_off_original_surface_is_unmarked (S := S) (Λ₁ := Λ₁) (Λ₂ := Λ₂)
-      hΛ₁_open hΛ₂_open hd g₁ g₂ hb_inj (W_pts := W_pts) δ₁ hδ₁_bd hδ₁_zero δ₂ hδ₂_bd hδ₂_zero
-  have hmarks_lower : GluedSpace.inr hb_inj '' (cylEnd 1 m1 '' W_pts) ⊆ C_XII 0 := by
-    exact marked_lower_cylinder_end_on_pinched_cuff (S := S) (Λ₁ := Λ₁) (Λ₂ := Λ₂) hΛ₁_open
-      hΛ₂_open hd g₁ g₂ hb_inj (W_pts := W_pts) δ₁ hδ₁_zero C_XII rfl m1
-  have hunmarked_lower : C_XII 0 \ (GluedSpace.inr hb_inj '' (cylEnd 1 m1 '' W_pts)) ⊆ CollarInt
-    := by
-    exact unmarked_lower_pinched_cuff_inside_collar (S := S) (Λ₁ := Λ₁) (Λ₂ := Λ₂) hΛ₁_open
-      hΛ₂_open hd g₁ g₂ hb_inj (W_pts := W_pts) δ₁ hδ₁_bd hδ₁_zero C_XII rfl m1
-  have hmarks_upper : GluedSpace.inr hb_inj '' (cylEnd 2 m2 '' W_pts) ⊆ C_XII 1 := by
-    exact marked_upper_cylinder_end_on_pinched_cuff (S := S) (Λ₁ := Λ₁) (Λ₂ := Λ₂) hΛ₁_open
-      hΛ₂_open hd g₁ g₂ hb_inj (W_pts := W_pts) δ₂ hδ₂_zero C_XII rfl m2
-  have hunmarked_upper : C_XII 1 \ (GluedSpace.inr hb_inj '' (cylEnd 2 m2 '' W_pts)) ⊆ CollarInt
-    := by
-    exact unmarked_upper_pinched_cuff_inside_collar (S := S) (Λ₁ := Λ₁) (Λ₂ := Λ₂) hΛ₁_open
-      hΛ₂_open hd g₁ g₂ hb_inj (W_pts := W_pts) δ₂ hδ₂_bd hδ₂_zero C_XII rfl m2
+    exact pinched_handle_forms_capped_split hS _ _ _ _ _ hb_inj hS' δ₁ D₁ hδ₁_bd δ₂ D₂ hδ₂_bd hd_D
+      hD₁_disc hD₂_disc P₁_XII P₂_XII f_XII hf_img_C0 hf_img_C1 hι_XII_emb hι_XII_range hP₁_surf
+      j_P₂ hj_P₂_emb hP₂_surf m1 m2 hj_P₂_cuff₁ hj_P₂_cuff₂ hiUnion2 hbd_P₂ hC0_sub_P₁ hC1_sub_P₁
+      hP12_union hP12_inter hbd_P₁
   exact ⟨C_XII, P₁_XII, P₂_XII, ι_XII, ![D₁, D₂], f_XII,
     ⟨hhandle_split, inferInstance, ⟨e_P₂.symm.trans closedCylinderHomeoAnnulus⟩⟩,
     fun x hx => .inl (.inl hx),
     fun y => rfl, fun _ => rfl, hι_XII_emb, hD₁_sub, hD₂_sub, hcl_D₁_sub, hcl_D₂_sub,
-    hcomplement_collar, hmarks_lower, hunmarked_lower, hmarks_upper, hunmarked_upper,
+    handle_complement_off_original_surface_is_unmarked _ _ _ _ _ hb_inj δ₁ hδ₁_bd hδ₁_zero δ₂
+      hδ₂_bd hδ₂_zero,
+    marked_lower_cylinder_end_on_pinched_cuff _ _ _ _ _ hb_inj δ₁ hδ₁_zero C_XII rfl m1,
+    unmarked_lower_pinched_cuff_inside_collar _ _ _ _ _ hb_inj δ₁ hδ₁_bd hδ₁_zero C_XII rfl m1,
+    marked_upper_cylinder_end_on_pinched_cuff _ _ _ _ _ hb_inj δ₂ hδ₂_zero C_XII rfl m2,
+    unmarked_upper_pinched_cuff_inside_collar _ _ _ _ _ hb_inj δ₂ hδ₂_bd hδ₂_zero C_XII rfl m2,
     fun z hz => marked_radial_line_in_pinched_strip (GluedSpace.inr hb_inj) hδ₁_zero hδ₂_zero hz,
     hf_img_C0, hf_img_C1, hf_img_P₁, hf_mem_S₁_of_compl⟩
 
@@ -4250,7 +4249,9 @@ private theorem handle_fibers_are_lines
   exact ⟨f.trans (hinr_emb.isEmbedding.homeomorphImage {p : ClosedCylinder | p.val.2 = w i}),
     congrArg (GluedSpace.inr hb_inj) h0, congrArg (GluedSpace.inr hb_inj) h1⟩
 
-private theorem assemble_rigid_span_on_added_handle
+section
+
+variable
     {S : Type w} [TopologicalSpace S] [T2Space S] {α : Type u} {β : Type v} (G : Graph α β)
     (H : Drawing S) (η : SpanEmbedding H G) (θ_star : ℕ) (θ : ℕ) (φ : ℕ)
     (T_star : Set (Hypergraph α β × Hypergraph α β))
@@ -4331,7 +4332,17 @@ private theorem assemble_rigid_span_on_added_handle
       ((liftSpanEmbeddingOn hK_comp hg_unp_cont
         hf_unp_cont' hfg_unp_inv hHU η).vMap (g_unp (a i)))
       ((liftSpanEmbeddingOn hK_comp hg_unp_cont
-        hf_unp_cont' hfg_unp_inv hHU η).vMap (g_unp (b i)))) :
+        hf_unp_cont' hfg_unp_inv hHU η).vMap (g_unp (b i))))
+
+include S α β G H η θ_star θ φ T_star T Λ₁ Λ₂ P a b hSpan hΛ₁ hΛ₂ hOArc₁ hOArc₂ hNo_common_region
+  h_lines hφ hφ_le hab_mem hP_disj hFree_a hFree_b hS hRigid_H hResp_H hT hθ hΛ₁_open hΛ₂_open
+  hΛ₁_disc hΛ₂_disc hout₁ hCD₁ hdiscBd₁ hout₂ hCD₂ hdiscBd₂ hd hSubBd₁_sub_U hSubBd₂_sub_U hK_cl
+  hK_comp hHU g₁ g₂ w ha_inj hb_inj_fn hw_inj hb_inj hS' hHandle hS₁_cl hS₂_cl C_unp ι_unp
+  hSplit_unp hC_unp_0 hC_unp_1 hι_unp_inl hS12_inter g_unp f_unp hg_unp_mem hf_unp_inl hg_unp_cont
+  hf_unp_cont hfg_unp_inv hgf_unp_inv hf_unp_cont' hH₁_U hH₁_V hH₁_sub_S₁ m1 m2 ha_K hb_K ha'_V
+  hb'_V ha'_inr hb'_inr hL_line hL_disj hL_S₁ hL_H₁U hP_paths'
+
+private theorem assemble_rigid_span_on_added_handle :
     ∃ (S' : Type w) (_ : TopologicalSpace S') (_ : T2Space S'),
       IsObtainedByAddingHandle S S' ∧
       ∃ (H' : Drawing S') (η' : SpanEmbedding H' G)
@@ -4352,8 +4363,7 @@ private theorem assemble_rigid_span_on_added_handle
       hL_line hL_disj hL_H₁U
   obtain ⟨hU_S₁, hV_S₁, _⟩ :=
     glued_interSet_base_eq hS₁_cl ha'_V hb'_V hH₁_sub_S₁ hL_S₁ hH'_U hH'_V hH'_E hH_path
-  have hι_unp_g : ∀ y ∈ K, ∀ hy : g_unp y ∈ S₁, ι_unp ⟨g_unp y, hy⟩ = y := by
-    intro y hy hgy
+  have hι_unp_g : ∀ y ∈ K, ∀ hy : g_unp y ∈ S₁, ι_unp ⟨g_unp y, hy⟩ = y := fun y hy hgy => by
     have hsub : (⟨g_unp y, hgy⟩ : ↥S₁) = ⟨GluedSpace.inl hb_inj ⟨y, hy⟩, ⟨⟨y, hy⟩, rfl⟩⟩ :=
       Subtype.ext (hg_unp_mem y hy)
     rw [hsub, hι_unp_inl ⟨y, hy⟩]
@@ -4382,13 +4392,11 @@ private theorem assemble_rigid_span_on_added_handle
     rw [hS12_inter, hH'_U]
     exact (union_subset hC_unp_0_sub_H₁ hC_unp_1_sub_H₁).trans subset_union_left
   let X_unp : Set S' := range a' ∪ range b'
-  have ha'_C0 : ∀ i, a' i ∈ C_unp 0 := by
-    intro i
+  have ha'_C0 : ∀ i, a' i ∈ C_unp 0 := fun i => by
     change g_unp (a i) ∈ C_unp 0
     rw [ha'_inr i, hC_unp_0]
     exact ⟨cylEnd 1 m1 (w i), ⟨w i, rfl⟩, rfl⟩
-  have hb'_C1 : ∀ i, b' i ∈ C_unp 1 := by
-    intro i
+  have hb'_C1 : ∀ i, b' i ∈ C_unp 1 := fun i => by
     change g_unp (b i) ∈ C_unp 1
     rw [hb'_inr i, hC_unp_1]
     exact ⟨cylEnd 2 m2 (w i), ⟨w i, rfl⟩, rfl⟩
@@ -4449,8 +4457,7 @@ private theorem assemble_rigid_span_on_added_handle
     exact pinched_complement_retains_original_vertices (S := S) Λ₁ Λ₂ hΛ₁_open hΛ₂_open hd g₁ g₂
       hb_inj H₁ hH₁_sub_S₁ H' hSub_H₁ hV_S₁ W_pts CollarInt rfl P₁_XII hS₁_sub_P₁ hP₁_diff_S₁
       hCollar_disj
-  have hι_XII_g : ∀ y ∈ K, ∀ hy : g_unp y ∈ P₁_XII, ι_XII ⟨g_unp y, hy⟩ = y := by
-    intro y hy hgy
+  have hι_XII_g : ∀ y ∈ K, ∀ hy : g_unp y ∈ P₁_XII, ι_XII ⟨g_unp y, hy⟩ = y := fun y hy hgy => by
     rw [hι_XII_eq ⟨g_unp y, hgy⟩]
     change f_XII (g_unp y) = y
     rw [hg_unp_mem y hy, hf_XII_inl ⟨y, hy⟩]
@@ -4523,8 +4530,7 @@ private theorem assemble_rigid_span_on_added_handle
       (fun i => ⟨hNorm_C0_and_V.2.symm ▸ ⟨i, rfl⟩, hNorm_C1_and_V.2.symm ▸ ⟨i, rfl⟩,
         (hH_path i).2.1, hH_path_sub_P₂ i⟩)
       hH_path_disj hInter_P₂_U hLines_XII hResp_T₁.2.1 hResp_T₁.2.2 hFree_T₁_a hFree_T₁_b
-  have hη'_v : ∀ v ∈ H.V, η'.vMap (g_unp v) = η.vMap v := by
-    intro v hv
+  have hη'_v : ∀ v ∈ H.V, η'.vMap (g_unp v) = η.vMap v := fun v hv => by
     rw [hvm_H₁ (g_unp v) (by rw [hH₁_V]; exact ⟨v, hv, rfl⟩)]
     change η.vMap (f_unp (g_unp v)) = η.vMap v
     rw [hfg_unp_inv (hHU (H.V_subset_U hv))]
@@ -4543,6 +4549,8 @@ private theorem assemble_rigid_span_on_added_handle
       isRigid := hRigid_H'
       isRespectful := ⟨h2Cell_H', hT', hResp_T'⟩
       isControlling := hCtrl_T' }⟩
+
+end
 
 /-- **Graph Minors XV, (3.5)** (pages 123–124):
 Adding a handle between two distinct regions `Λ₁, Λ₂` along `φ` disjoint `η(H)`-paths `P_i` yields

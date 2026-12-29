@@ -595,17 +595,17 @@ private noncomputable abbrev indented_cuff_portrayal
     (hcellG'_c₂ : cellG' c₂ = A₂')
     (hcellG'_other : ∀ d ∈ Γ'.C \ {c₁, c₂}, cellG' d = π.cellGraph (cellMap d))
     (hcellMap_mem : ∀ d ∈ Γ'.C \ {c₁, c₂}, cellMap d ∈ π.Γ.C \ R)
-    (hnodeV'_star' : (π.nodeVertex ∘ (indentNodeMap n_star' n_star)) n_star' = π.nodeVertex
+    (hnode₀_star : (π.nodeVertex ∘ (indentNodeMap n_star' n_star)) n_star' = π.nodeVertex
       n_star)
-    (hnodeV'_other : ∀ (n : π.S), n ≠ n_star' → (π.nodeVertex ∘ (indentNodeMap n_star' n_star))
+    (hnode₀_other : ∀ (n : π.S), n ≠ n_star' → (π.nodeVertex ∘ (indentNodeMap n_star' n_star))
       n = π.nodeVertex n)
-    (hnodeV'_map : ∀ x ∈ π.Γ.N, (π.nodeVertex ∘ (indentNodeMap n_star' n_star)) ((indentNodeMap
+    (hnode₀_map : ∀ x ∈ π.Γ.N, (π.nodeVertex ∘ (indentNodeMap n_star' n_star)) ((indentNodeMap
       n_star n_star') x) = π.nodeVertex x)
-    (hbp'_star' : (indentBorderPlus π Γ' A₁' A₂' n_star n_star' (indentNodeMap n_star' n_star))
+    (hbp₀_star : (indentBorderPlus π Γ' A₁' A₂' n_star n_star' (indentNodeMap n_star' n_star))
       n_star' = A₁'.vertexSet ∩ A₂'.vertexSet)
-    (hbp'_other : ∀ n ∈ π.Γ.N, n ≠ n_star → (indentBorderPlus π Γ' A₁' A₂' n_star n_star'
+    (hbp₀_other : ∀ n ∈ π.Γ.N, n ≠ n_star → (indentBorderPlus π Γ' A₁' A₂' n_star n_star'
       (indentNodeMap n_star' n_star)) n = π.borderPlus n)
-    (hbp'_other_bd : ∀ n ∈ π.Γ.N, n ∈ bd π.S → (indentBorderPlus π Γ' A₁' A₂' n_star n_star'
+    (hbp₀_other_bd : ∀ n ∈ π.Γ.N, n ∈ bd π.S → (indentBorderPlus π Γ' A₁' A₂' n_star n_star'
       (indentNodeMap n_star' n_star)) n = π.borderPlus n)
     (hborder_not_star : ∀ d ∈ Γ'.C \ {c₁, c₂}, (d ∩ bd π.S).Nonempty → n_star ∉ tilde (cellMap d)
       ∧ tilde d = tilde (cellMap d) ∧ n_star' ∉ tilde d) : Portrayal G :=
@@ -614,12 +614,12 @@ private noncomputable abbrev indented_cuff_portrayal
   let borderS' := indentBorderSet π A₁' A₂' n_star n_star'
   let nodeV' := π.nodeVertex ∘ nodeInv
   let bp' := indentBorderPlus π Γ' A₁' A₂' n_star n_star' nodeInv
-  have hnodeV'_star' : nodeV' n_star' = π.nodeVertex n_star := hnodeV'_star'
-  have hnodeV'_other : ∀ n ≠ n_star', nodeV' n = π.nodeVertex n := hnodeV'_other
-  have hnodeV'_map : ∀ x ∈ π.Γ.N, nodeV' (nodeMap x) = π.nodeVertex x := hnodeV'_map
-  have hbp'_star' : bp' n_star' = A₁'.vertexSet ∩ A₂'.vertexSet := hbp'_star'
-  have hbp'_other : ∀ n ∈ π.Γ.N, n ≠ n_star → bp' n = π.borderPlus n := hbp'_other
-  have hbp'_other_bd : ∀ n ∈ π.Γ.N, n ∈ bd π.S → bp' n = π.borderPlus n := hbp'_other_bd
+  have hnodeV'_star' : nodeV' n_star' = π.nodeVertex n_star := hnode₀_star
+  have hnodeV'_other : ∀ n ≠ n_star', nodeV' n = π.nodeVertex n := hnode₀_other
+  have hnodeV'_map : ∀ x ∈ π.Γ.N, nodeV' (nodeMap x) = π.nodeVertex x := hnode₀_map
+  have hbp'_star' : bp' n_star' = A₁'.vertexSet ∩ A₂'.vertexSet := hbp₀_star
+  have hbp'_other : ∀ n ∈ π.Γ.N, n ≠ n_star → bp' n = π.borderPlus n := hbp₀_other
+  have hbp'_other_bd : ∀ n ∈ π.Γ.N, n ∈ bd π.S → bp' n = π.borderPlus n := hbp₀_other_bd
   { S := π.S
     isSurface := π.isSurface
     connected := π.connected
@@ -1127,7 +1127,8 @@ private noncomputable abbrev indented_cuff_portrayal
       · exact (hp7_aux m₃ m₄ m₁ m₂ hm₃ hm₄ hm₁ hm₂ h34 h41 h12 h23
           (inOrderOn_cyclic2 hord) (Or.inr (Or.inl hm₄_s)) hw₃ hw₁).symm
       exact hp7_aux m₁ m₂ m₃ m₄ hm₁ hm₂ hm₃ hm₄ h12 h23 h34 h41 hord
-        (Or.inr (Or.inr ⟨hm₁_s, hm₂_s, hm₃_s, hm₄_s⟩)) hw₁ hw₃ }
+        (Or.inr (Or.inr ⟨hm₁_s, hm₂_s, hm₃_s, hm₄_s⟩)) hw₁ hw₃
+  }
 
 /-- A bound on both borders and the required linkage bound the warp of a two-ended cell. -/
 theorem Portrayal.cellWarp_le_of_two_ends {α β : Type*} {G : Hypergraph α β}
@@ -1309,6 +1310,25 @@ private theorem indent_node_map_and_inverse {S : Type*} (A B : Set S) (x y : S)
       simpa [restore, hzy] using hzA
     · simpa [restore, mem_singleton_iff.mp hz] using hx
 
+private theorem cuff_subset_bd_of_mem {S : Type} [TopologicalSpace S] {Θ : Set S}
+    (hΘ : Θ ∈ cuffs S) : Θ ⊆ bd S := by
+  rcases hΘ with ⟨x₀, _, rfl⟩
+  exact connectedComponentIn_subset (bd S) x₀
+
+private theorem ncard_internal_nodes_lt_of_replaced {S : Type} [TopologicalSpace S]
+    (Γ Γ' : Painting S) {n_star n_star' : S} (hn_star : n_star ∈ Γ.N \ bd S)
+    (hN' : Γ'.N = Γ.N \ {n_star} ∪ {n_star'}) (hn_star'_bd : n_star' ∈ bd S) :
+    (Γ'.N \ bd S).ncard < (Γ.N \ bd S).ncard := by
+  have hsub : Γ'.N \ bd S ⊆ (Γ.N \ bd S) \ {n_star} := by
+    rintro x ⟨hxN', hxbd⟩
+    rw [hN'] at hxN'
+    rcases hxN' with ⟨hxN, hx_ne⟩ | rfl
+    · exact ⟨⟨hxN, hxbd⟩, hx_ne⟩
+    · exact (hxbd hn_star'_bd).elim
+  have hle := ncard_le_ncard hsub ((Γ.finite_N.subset sdiff_subset).subset sdiff_subset)
+  have hlt := ncard_sdiff_singleton_lt_of_mem hn_star (Γ.finite_N.subset sdiff_subset)
+  omega
+
 theorem not_indentedPortrayal
     {α : Type u} {β : Type v} {G : Hypergraph α β} {𝒯 : Set (Hypergraph α β × Hypergraph α β)}
     (π : Portrayal G) (htrue : π.IsTrue 𝒯) (hdom : π.domγ = π.Γ.N)
@@ -1343,9 +1363,7 @@ theorem not_indentedPortrayal
   have : T2Space π.S := π.isSurface.2.1
   obtain ⟨n_star', c₁, c₂, cellMap, hn_star'_mem, hN', hc₁_C', hc₂_C', hc₁₂_ne,
     hc₁_Θ, hc₂_Θ, htc₁, htc₂, hbij, hΘ_iff, hbd_iff, htilde_map⟩ := hind
-  have hΘ_bd : Θ ⊆ bd π.S := by
-    rcases hΘ with ⟨x₀, _, rfl⟩
-    exact connectedComponentIn_subset (bd π.S) x₀
+  have hΘ_bd : Θ ⊆ bd π.S := cuff_subset_bd_of_mem hΘ
   have hsub_cuff₀ := π.Γ.border_cell_subset_cuff hc₀ hΘ hc₀_Θ
   have hbd₀ : (c₀ ∩ bd π.S).Nonempty := hsub_cuff₀.2.1 ▸ hc₀_Θ
   have hn₁_Θ : n₁ ∈ π.Γ.N ∩ Θ := hsub_cuff₀.2.2.2.1 (htc₀ ▸ Or.inl rfl)
@@ -1367,8 +1385,7 @@ theorem not_indentedPortrayal
   obtain ⟨hnodeMap_inv, hnodeMap_injOn, hnodeInv_mem⟩ :=
     indent_node_map_and_inverse π.Γ.N Γ'.N n_star n_star' hn_star.1 hn_star'_not_N hN'
   have hnodeInv_injOn : InjOn nodeInv Γ'.N := by
-    exact indent_node_inverse_injective (α := α) (β := β) (G := G) π (n_star := n_star) (Γ' := Γ')
-      n_star' hN' hn_star'_not_N
+    exact indent_node_inverse_injective π n_star' hN' hn_star'_not_N
   let cellG' : Set π.S → Hypergraph α β := fun d =>
     if d = c₁ then A₁' else if d = c₂ then A₂' else π.cellGraph (cellMap d)
   let borderS' : π.S → Set α := fun n =>
@@ -1386,12 +1403,10 @@ theorem not_indentedPortrayal
   have hcellMap_mem : ∀ d ∈ Γ'.C \ {c₁, c₂}, cellMap d ∈ π.Γ.C \ R :=
     fun d hd => hbij.mapsTo hd
   have hnodeV'_star' : nodeV' n_star' = π.nodeVertex n_star := by simp [nodeV', nodeInv]
-  have hnodeV'_other : ∀ n ≠ n_star', nodeV' n = π.nodeVertex n := by
-    intro n hn; simp [nodeV', nodeInv, hn]
-  have hnodeV'_map : ∀ x ∈ π.Γ.N, nodeV' (nodeMap x) = π.nodeVertex x := by
-    intro x hx
-    change π.nodeVertex (nodeInv (nodeMap x)) = π.nodeVertex x
-    exact congrArg π.nodeVertex (hnodeMap_inv x hx)
+  have hnodeV'_other : ∀ n ≠ n_star', nodeV' n = π.nodeVertex n := fun n hn => by
+    simp [nodeV', nodeInv, hn]
+  have hnodeV'_map : ∀ x ∈ π.Γ.N, nodeV' (nodeMap x) = π.nodeVertex x :=
+    fun x hx => congrArg π.nodeVertex (hnodeMap_inv x hx)
   have hbp'_star' : bp' n_star' = A₁'.vertexSet ∩ A₂'.vertexSet := by
     ext w
     simp only [bp', borderS', ite_true, mem_ofPred_eq, mem_sdiff, mem_inter_iff, mem_singleton_iff,
@@ -1412,20 +1427,17 @@ theorem not_indentedPortrayal
     fun n hnN hnbd => hbp'_other n hnN (fun h => hn_star.2 (h ▸ hnbd))
   have hborder_not_star : ∀ d ∈ Γ'.C \ {c₁, c₂}, (d ∩ bd π.S).Nonempty →
       n_star ∉ tilde (cellMap d) ∧ tilde d = tilde (cellMap d) ∧ n_star' ∉ tilde d := by
-    exact unmodified_border_cell_has_same_ends (α := α) (β := β) (G := G) π (n_star := n_star)
-      hn_star (R := R) (Γ' := Γ') n_star' c₁ c₂ cellMap hbd_iff htilde_map hn_star'_not_N
-      hcellMap_mem
+    exact unmodified_border_cell_has_same_ends π hn_star n_star' c₁ c₂ cellMap hbd_iff htilde_map
+      hn_star'_not_N hcellMap_mem
   let π' : Portrayal G :=
-    indented_cuff_portrayal (α := α) (β := β) (G := G) π hdom hnode_cell (Θ := Θ) (c₀ := c₀) hΘ
-      hc₀ hc₀_Θ (n₁ := n₁) (n₂ := n₂) (n_star := n_star) hne htc₀ hn_star (R := R) hc₀_R hR_cases
-      (Γ' := Γ') (A₁' := A₁') (A₂' := A₂') hA₁'_le hA₂'_le hV_union hV_sub hE_union hE_disj hbp₁
-      hbp₂ hn_star_mem hbs_sub hbs₁_le hbs₂_le hbs_star_le hlp₁ hlp₂ n_star' c₁ c₂ cellMap
-      hn_star'_mem hN' hc₁_C' hc₂_C' hc₁₂_ne hc₁_Θ hc₂_Θ htc₁ htc₂ hbij hΘ_iff hbd_iff htilde_map
-      hΘ_bd hsub_cuff₀ hbd₀ hn₁_Θ hn₂_Θ hn₁_bd hn₂_bd hn_star'_bd hn_star'_not_N hn_star'_ne_star
-      hn₁_ne_star hn₂_ne_star hn₁_ne_star' hn₂_ne_star' hn_star'_N' hn₁_N' hn₂_N'
-      hnodeMap_inv hnodeMap_injOn hnodeInv_mem hnodeInv_injOn cellG'
-      hcellG'_c₁ hcellG'_c₂ hcellG'_other hcellMap_mem hnodeV'_star' hnodeV'_other hnodeV'_map
-      hbp'_star' hbp'_other hbp'_other_bd hborder_not_star
+    indented_cuff_portrayal π hdom hnode_cell hΘ hc₀ hc₀_Θ hne htc₀ hn_star hc₀_R hR_cases hA₁'_le
+      hA₂'_le hV_union hV_sub hE_union hE_disj hbp₁ hbp₂ hn_star_mem hbs_sub hbs₁_le hbs₂_le
+      hbs_star_le hlp₁ hlp₂ n_star' c₁ c₂ cellMap hn_star'_mem hN' hc₁_C' hc₂_C' hc₁₂_ne hc₁_Θ
+      hc₂_Θ htc₁ htc₂ hbij hΘ_iff hbd_iff htilde_map hΘ_bd hsub_cuff₀ hbd₀ hn₁_Θ hn₂_Θ hn₁_bd
+      hn₂_bd hn_star'_bd hn_star'_not_N hn_star'_ne_star hn₁_ne_star hn₂_ne_star hn₁_ne_star'
+      hn₂_ne_star' hn_star'_N' hn₁_N' hn₂_N' hnodeMap_inv hnodeMap_injOn hnodeInv_mem
+      hnodeInv_injOn cellG' hcellG'_c₁ hcellG'_c₂ hcellG'_other hcellMap_mem hnodeV'_star'
+      hnodeV'_other hnodeV'_map hbp'_star' hbp'_other hbp'_other_bd hborder_not_star
   have hπ'_central : π'.IsCentral 𝒯 := by
     apply central_of_replacing_two_cells π' c₁ c₂ _ _ htrue.1 cellMap
       (fun d hd => (hcellMap_mem d hd).1) hcellG'_other
@@ -1437,18 +1449,15 @@ theorem not_indentedPortrayal
   have hbp'_eq_other_bd : ∀ n ∈ π.Γ.N, n ∈ bd π.S → π'.borderPlus n = π.borderPlus n
     := hbp'_other_bd
   have hbs'_star' : π'.borderSet n_star' = (A₁'.vertexSet ∩ A₂'.vertexSet) \ {π.nodeVertex n_star}
-    := by
-    change borderS' n_star' = _; simp [borderS']
+    := by change borderS' n_star' = _; simp [borderS']
   have hbs'_other : ∀ n ∈ π.Γ.N, π'.borderSet n = π.borderSet n := by
     intro n hnN
     have hn' : n ≠ n_star' := fun h => hn_star'_not_N (h ▸ hnN)
     change borderS' n = _; simp [borderS', hn']
   have hcw_c₁ : π'.cellWarp c₁ ≤ π.warpAt Θ := by
     apply Portrayal.cellWarp_le_of_two_ends π' htc₁
-    · rw [hbs'_other n₁ hn₁_Θ.1]
-      exact hbs₁_le
-    · rw [hbs'_star']
-      exact hbs_star_le
+    · rwa [hbs'_other n₁ hn₁_Θ.1]
+    · rwa [hbs'_star']
     · rw [show π'.cellGraph c₁ = A₁' from hcellG'_c₁,
         hbp'_eq_other_bd n₁ hn₁_bd.1 hn₁_bd.2, hbp'_eq_star',
         show π'.nodeVertex n₁ = π.nodeVertex n₁ from hnodeV'_other n₁ hn₁_ne_star',
@@ -1456,10 +1465,8 @@ theorem not_indentedPortrayal
       exact hlp₁
   have hcw_c₂ : π'.cellWarp c₂ ≤ π.warpAt Θ := by
     apply Portrayal.cellWarp_le_of_two_ends π' htc₂
-    · rw [hbs'_other n₂ hn₂_Θ.1]
-      exact hbs₂_le
-    · rw [hbs'_star']
-      exact hbs_star_le
+    · rwa [hbs'_other n₂ hn₂_Θ.1]
+    · rwa [hbs'_star']
     · rw [show π'.cellGraph c₂ = A₂' from hcellG'_c₂,
         hbp'_eq_other_bd n₂ hn₂_bd.1 hn₂_bd.2, hbp'_eq_star',
         show π'.nodeVertex n₂ = π.nodeVertex n₂ from hnodeV'_other n₂ hn₂_ne_star',
@@ -1500,10 +1507,8 @@ theorem not_indentedPortrayal
           (Γ'.border_cell_subset_cuff hc₂_C' hΘ hc₂_Θ).2.2.2.2 Θ' hΘ' hd_Θ'
         exact hΘ'_eq ▸ hcw_c₂
       · have hd_diff : d ∈ Γ'.C \ {c₁, c₂} := ⟨hd_C', by simp [hd₁, hd₂]⟩
-        have hΘ'_bd : Θ' ⊆ bd π.S := by
-          rcases hΘ' with ⟨x, _, rfl⟩
-          exact connectedComponentIn_subset _ x
-        have hbd_d : (d ∩ bd π.S).Nonempty := hd_Θ'.mono (inter_subset_inter_right _ hΘ'_bd)
+        have hbd_d : (d ∩ bd π.S).Nonempty :=
+          hd_Θ'.mono (inter_subset_inter_right _ (cuff_subset_bd_of_mem hΘ'))
         rw [hcw_other d hd_diff hbd_d]
         exact π.cellWarp_le_warpAt (hcellMap_mem d hd_diff).1 ((hΘ_iff d hd_diff Θ' hΘ').mp hd_Θ')
   have hπ'_res : π'.Resembles π := by
@@ -1521,16 +1526,7 @@ theorem not_indentedPortrayal
         (hc₁_Θ.mono (inter_subset_inter_right _ hΘ_bd))
         (hc₂_Θ.mono (inter_subset_inter_right _ hΘ_bd)) hbij.injOn
         (fun d hd => (hcellMap_mem d hd).1) hbd_iff htilde_map hnodeMap_injOn
-    · change (Γ'.N \ bd π.S).ncard < (π.Γ.N \ bd π.S).ncard
-      have hsub : Γ'.N \ bd π.S ⊆ (π.Γ.N \ bd π.S) \ {n_star} := by
-        rintro x ⟨hxN', hxbd⟩
-        rw [hN'] at hxN'
-        rcases hxN' with ⟨hxN, hx_ne⟩ | rfl
-        · exact ⟨⟨hxN, hxbd⟩, hx_ne⟩
-        · exact (hxbd hn_star'_bd).elim
-      have hle := ncard_le_ncard hsub ((π.Γ.finite_N.subset sdiff_subset).subset sdiff_subset)
-      have hlt := ncard_sdiff_singleton_lt_of_mem hn_star (π.Γ.finite_N.subset sdiff_subset)
-      omega
+    · exact ncard_internal_nodes_lt_of_replaced π.Γ Γ' hn_star hN' hn_star'_bd
   exact htrue.2.2 π' hπ'_central hπ'_truer hπ'_res
 
 @[expose] public section

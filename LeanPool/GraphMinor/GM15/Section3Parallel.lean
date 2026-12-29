@@ -2709,7 +2709,16 @@ private theorem normal_boundary_of_glued_chords
     · exact Or.inl ⟨j, rfl⟩
     · exact Or.inr ⟨j, rfl⟩
 
-private theorem parallel_chord_cap_regions
+private theorem exists_edge_of_isPathBetween {S : Type w} [TopologicalSpace S] {P : Drawing S}
+    {a b : S} (hP : P.IsPathBetween a b) (hne : a ≠ b) : ∃ e, e ∈ P.E := by
+  obtain ⟨W, _, _, hWE⟩ := hP
+  cases W with
+  | nil => exact (hne rfl).elim
+  | cons _ _ => exact ⟨_, hWE ▸ List.mem_cons_self⟩
+
+section
+
+variable
     {S : Type w} [TopologicalSpace S] [T2Space S] {α : Type u} {β : Type v} (G : Graph α β)
     (H : Drawing S) (θ_star : ℕ) (θ : ℕ) (k : ℕ) (T_star : Set (Hypergraph α β × Hypergraph α β))
     (T : Set (Hypergraph S (Set S) × Hypergraph S (Set S))) (d : Set S → Set S → ℕ) (Λ : Set S)
@@ -2727,7 +2736,13 @@ private theorem parallel_chord_cap_regions
     (hT : IsTangle H.toHypergraph θ T) (h2k_le : 2 * k ≤ θ) (hk1 : 1 ≤ k) (hΛ_open : IsOpen Λ)
     (hout : ∀ x ∈ closure Λ \ Λ, x ∈ closure (closure Λ)ᶜ) (hCD : IsClosedDisc (closure Λ))
     (hdiscBd : discBd (closure Λ) = subBd Λ) (hsubBd_sub_HU : subBd Λ ⊆ H.U)
-    (hHU_compl : H.U ⊆ univ \ Λ) :
+    (hHU_compl : H.U ⊆ univ \ Λ)
+
+include S α β G H θ_star θ k T_star T d Λ v i_k i_last hOArc hk hv_mem hFree_v hik hilast p_circ
+  hp_circ_v h g c hg_circ H' η' P' hH'_V hH'_E hSub_H hP'_disj hS hResp_H hT h2k_le hk1 hΛ_open
+  hout hCD hdiscBd hsubBd_sub_HU hHU_compl
+
+private theorem parallel_chord_cap_regions :
     let a : Fin (k - 1) → S := fun j => v ⟨j.val, by omega⟩
     let b : Fin (k - 1) → S := fun j => v ⟨2 * k - 2 - j.val, by omega⟩
     (∀ (j : Fin (k - 1)), g { re := parallelX k j, im := parallelY k j } = a j) →
@@ -2809,24 +2824,16 @@ private theorem parallel_chord_cap_regions
   have hLj_sub_H'U : ∀ j : Fin (k - 1), L j ⊆ H'.U := fun j => by
     rw [hH'_U]
     exact (subset_iUnion L j).trans subset_union_right
+  have hsphere_sub : g '' sphere (0 : ℂ) 1 ⊆ H'.U :=
+    (c.g_sphere.trans hdiscBd).subset.trans (hsubBd_sub_HU.trans (isSubdrawing_U_subset hSub_H))
   have hr₁_bd_U : subBd r₁ ⊆ H'.U := by
     rw [hr₁_bd]
-    refine union_subset ?_ (hLj_sub_H'U j_last)
-    calc g '' leftSphereArc x_last
-        ⊆ g '' sphere (0 : ℂ) 1 := image_mono (leftSphereArc_subset_sphere x_last)
-      _ = discBd (closure Λ) := c.g_sphere
-      _ = subBd Λ := hdiscBd
-      _ ⊆ H.U := hsubBd_sub_HU
-      _ ⊆ H'.U := isSubdrawing_U_subset hSub_H
+    exact union_subset ((image_mono (leftSphereArc_subset_sphere x_last)).trans hsphere_sub)
+      (hLj_sub_H'U j_last)
   have hr₂_bd_U : subBd r₂ ⊆ H'.U := by
     rw [hr₂_bd]
-    refine union_subset ?_ (hLj_sub_H'U j_first)
-    calc g '' rightSphereArc x_first
-        ⊆ g '' sphere (0 : ℂ) 1 := image_mono (rightSphereArc_subset_sphere x_first)
-      _ = discBd (closure Λ) := c.g_sphere
-      _ = subBd Λ := hdiscBd
-      _ ⊆ H.U := hsubBd_sub_HU
-      _ ⊆ H'.U := isSubdrawing_U_subset hSub_H
+    exact union_subset ((image_mono (rightSphereArc_subset_sphere x_first)).trans hsphere_sub)
+      (hLj_sub_H'U j_first)
   have hr₁_disj : Disjoint r₁ H'.U := by
     refine image_disjoint_of_avoids_parallel_chords c hHU_compl hH'_U
       (fun _ hz => hz.1) hr₁_sub_Λ ?_
@@ -2895,20 +2902,10 @@ private theorem parallel_chord_cap_regions
       hchord_inter_compl hHU_inter_Δ hab_sub_FΔ hFΔ_sub_Δ hFΔ_sub_cl_compl
   obtain ⟨hNodup_ab, hOrder_ab⟩ :=
     isListedInOrderOn_pinched_bd c hk p_circ hp_circ_v hg_circ hΔ_subBd
-  have hex_e_path : ∀ j : Fin (k - 1), ∃ e, e ∈ (P' j).E := by
-    intro j
+  have hex_e_path : ∀ j : Fin (k - 1), ∃ e, e ∈ (P' j).E := fun j => by
     obtain ⟨ψ_j, hψ_j0, hψ_j1⟩ := hL_line j
-    have hab_ne : a j ≠ b j := fun heq => zero_ne_one
+    exact exists_edge_of_isPathBetween (hP' j).2.1 fun heq => zero_ne_one
       (ψ_j.injective (Subtype.ext (hψ_j0.trans (heq.trans hψ_j1.symm))))
-    have h_walk_edge : ∀ {u w : S} (W : GraphWalk (P' j).toGraph u w), u ≠ w → ∃ e, e ∈ W.edges
-      := by
-      intro u w W hne
-      cases W with
-      | nil => exact (hne rfl).elim
-      | cons _ _ => exact ⟨_, List.mem_cons_self⟩
-    obtain ⟨W, _, _, hWE⟩ := (hP' j).2.1
-    obtain ⟨e, heW⟩ := h_walk_edge W hab_ne
-    exact ⟨e, hWE ▸ heW⟩
   choose e_path he_path using hex_e_path
   have hFree_FΔ : IsFreeSet (H'.interSet (closure (univ \ Δ))).toHypergraph T θ
       (F_Δ ∩ (H'.interSet (closure (univ \ Δ))).V) := by
@@ -2920,46 +2917,33 @@ private theorem parallel_chord_cap_regions
       rcases hx_ab with ⟨j, rfl⟩ | ⟨j, rfl⟩
       · exact ⟨⟨j.val, by omega⟩, rfl⟩
       · exact ⟨⟨2 * k - 2 - j.val, by omega⟩, rfl⟩
-    have hcard_le : (F_Δ ∩ H.V).ncard ≤ θ :=
-      le_trans (Set.ncard_le_ncard hsub_v (Set.finite_range v)) hFree_v.2.1
-    have hFree_trunc := theorem_3_3_claim_2 hT hFree_v hsub_v hcard_le
-    exact ⟨hFree_trunc.1, hFree_trunc.2.1,
-      fun A B hAB hXA => hFree_trunc.2.2 ⟨hAB, hT.order_lt hAB⟩ hXA⟩
+    exact hFree_v.subset hT hsub_v
   have hdist_61 : 2 * (k - 1) ≤ d' (e_path j_first) (e_path j_last) :=
     GraphMinor.GM12.theorem_6_1_proof.{w} H' F_Δ Δ (k - 1) θ T d' a b P' e_path j_first j_last
-      hS hConn (by omega) (by omega)
-      h2Cell_H' hΔ_oArc hNorm_and_V_FΔ.1 hΔ_disc rfl
-      hNodup_ab hOrder_ab (by rw [Set.inter_comm]; exact hNorm_and_V_FΔ.2.symm)
-      (fun j => ⟨(hP' j).2.1, hP'_sub_Δ j⟩)
-      hP'_disj hInter_Δ_U he_path
-      (hInter_cl_compl.symm ▸ hResp_H.1)
-      (hInter_cl_compl.symm ▸ hResp_H)
-      (by rw [hInter_cl_compl, ← hT'_eq]; exact hd')
-      hFree_FΔ rfl rfl
-  have he₁_sub_r₂ : e_path j_first ⊆ closure r₂ := by
-    intro x hx
+      hS hConn (by omega) (by omega) h2Cell_H' hΔ_oArc hNorm_and_V_FΔ.1 hΔ_disc rfl hNodup_ab
+      hOrder_ab (by rw [Set.inter_comm]; exact hNorm_and_V_FΔ.2.symm)
+      (fun j => ⟨(hP' j).2.1, hP'_sub_Δ j⟩) hP'_disj hInter_Δ_U he_path
+      (hInter_cl_compl.symm ▸ hResp_H.1) (hInter_cl_compl.symm ▸ hResp_H)
+      (by rw [hInter_cl_compl, ← hT'_eq]; exact hd') hFree_FΔ rfl rfl
+  have he₁_sub_r₂ : e_path j_first ⊆ closure r₂ := fun x hx => by
     have hxL : x ∈ L j_first := (hP' j_first).1 ▸ ((he_path j_first).2.1 hx).1
-    have hx_bd : x ∈ subBd r₂ := hr₂_bd ▸ Or.inr hxL
-    exact hx_bd.1
-  have he₂_sub_r₁ : e_path j_last ⊆ closure r₁ := by
-    intro x hx
+    exact (hr₂_bd ▸ Or.inr hxL : x ∈ subBd r₂).1
+  have he₂_sub_r₁ : e_path j_last ⊆ closure r₁ := fun x hx => by
     have hxL : x ∈ L j_last := (hP' j_last).1 ▸ ((he_path j_last).2.1 hx).1
-    have hx_bd : x ∈ subBd r₁ := hr₁_bd ▸ Or.inr hxL
-    exact hx_bd.1
+    exact (hr₁_bd ▸ Or.inr hxL : x ∈ subBd r₁).1
   obtain ⟨hd'_r₁_r₂, hd'_vk_vlast⟩ :=
     tangleMetric_bounds_of_parallel_paths hS hd' hr₁_R hr₂_R
-      ((hP' j_first).2.2.1.2 (he_path j_first))
-      ((hP' j_last).2.2.1.2 (he_path j_last))
-      he₁_sub_r₂ he₂_sub_r₁
-      (hSub_H.1 (hv_mem i_k).1) (hSub_H.1 (hv_mem i_last).1)
+      ((hP' j_first).2.2.1.2 (he_path j_first)) ((hP' j_last).2.2.1.2 (he_path j_last))
+      he₁_sub_r₂ he₂_sub_r₁ (hSub_H.1 (hv_mem i_k).1) (hSub_H.1 (hv_mem i_last).1)
       hv_ik_r₁.1 hv_ilast_r₂.1 hdist_61
-  refine ⟨T', d', r₁, r₂,
-    hSpan', hd', hr₁_R, hr₂_R, hr₁_sub_Λ, hr₂_sub_Λ,
+  refine ⟨T', d', r₁, r₂, hSpan', hd', hr₁_R, hr₂_R, hr₁_sub_Λ, hr₂_sub_Λ,
     hInter_compl, hH'U_sdiff_Λ, rfl, hd_le_d',
     hOArc_r₁, hOArc_r₂, hCirc_r₁, hCirc_r₂, hv_ik_r₁, hv_ilast_r₂,
     fun w₁ w₂ w₃ w₄ hw₁ hw₂ hw₃ hw₄ _ hOrd_w => hOrd_r₁ hU_r₁ w₁ w₂ w₃ w₄ hw₁ hw₂ hw₃ hw₄ hOrd_w,
     fun u₁ u₂ u₃ u₄ hu₁ hu₂ hu₃ hu₄ _ hOrd_u => hOrd_r₂ hU_r₂ u₁ u₂ u₃ u₄ hu₁ hu₂ hu₃ hu₄ hOrd_u,
     hd'_r₁_r₂, hd'_vk_vlast⟩
+
+end
 
 /-- The circle parametrization identifies both ends of each indexed vertical chord. -/
 theorem parallelChart_endpoints {S : Type w} {Λ : Set S} [TopologicalSpace S]

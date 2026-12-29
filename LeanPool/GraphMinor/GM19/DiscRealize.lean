@@ -133,6 +133,29 @@ private theorem prescribed_points_respect_the_orientation
   · exact key
   · exact fun a b d hab hbd had => key a d b had hbd.symm hab
 
+omit [TopologicalSpace T] in
+private theorem exists_realizing_discs_aux {ι : Type} [Finite ι] (C : ι → Set T) (c : ι → T → ℂ)
+    (V : Set T) (hV : V.Finite) (hci : ∀ (i : ι), InjOn (c i) (C i)) :
+    ∃ s, 0 < s ∧ s < 1 / 4 ∧ ∀ (i : ι), ∀ v ∈ V ∩ C i, ∀ v' ∈ V ∩ C i, v ≠ v' → 4 * s ≤ ‖c i v - c i
+      v'‖ := by
+  classical
+  have : Finite V := hV.to_subtype
+  have e : ∀ᶠ s : ℝ in 𝓝[>] 0, ∀ i, ∀ v : V, ∀ v' : V, v.val ∈ C i → v'.val ∈ C i → v ≠ v' → 4 * s
+    ≤ ‖c i v.val - c i v'.val‖ := by
+    refine eventually_all.mpr fun i => eventually_all.mpr fun v => eventually_all.mpr fun v' => ?_
+    by_cases h : v.val ∈ C i ∧ v'.val ∈ C i ∧ v ≠ v'
+    · obtain ⟨h1, h2, h3⟩ := h
+      have hp : 0 < ‖c i v.val - c i v'.val‖ := norm_pos_iff.mpr (sub_ne_zero.mpr fun he => h3
+        (Subtype.ext (hci i h1 h2 he)))
+      have hc : Continuous fun s : ℝ => 4 * s := by fun_prop
+      have h0 : (fun s : ℝ => 4 * s) 0 < ‖c i v.val - c i v'.val‖ := by simpa using hp
+      have := (hc.tendsto 0).eventually (gt_mem_nhds h0)
+      exact (this.filter_mono nhdsWithin_le_nhds).mono fun s hs _ _ _ => hs.le
+    · exact Eventually.of_forall fun s h1 h2 h3 => absurd ⟨h1, h2, h3⟩ h
+  obtain ⟨s, h1, h2⟩ := (e.and (Ioo_mem_nhdsGT (by norm_num : (0 : ℝ) < 1 / 4))).exists
+  exact ⟨s, h2.1, h2.2, fun i v hv v' hv' hne => h1 i ⟨v, hv.1⟩ ⟨v',
+    hv'.1⟩ hv.2 hv'.2 fun h => hne (congrArg Subtype.val h)⟩
+
 /-- **Discs through prescribed ends.** See the top of this file. In the orientable case an
 orientation `ω`, or its reverse `ϖ i`, must agree with the chart on the pad `C i` and with the
 parametrization `q i` on `Δ i`. -/
@@ -163,23 +186,7 @@ theorem exists_realizing_discs [ConnectedSpace T] (hT : IsClosedSurface T) {ι :
       exact mem_image_of_mem _ (hVC i hv)
     simpa using this
   obtain ⟨s, hs0, hs1, hsep⟩ : ∃ s : ℝ, 0 < s ∧ s < 1 / 4 ∧ ∀ i, ∀ v ∈ V ∩ C i, ∀ v' ∈ V ∩ C i, v ≠
-    v' → 4 * s ≤ ‖c i v - c i v'‖ := by
-    have : Finite V := hV.to_subtype
-    have e : ∀ᶠ s : ℝ in 𝓝[>] 0, ∀ i, ∀ v : V, ∀ v' : V, v.val ∈ C i → v'.val ∈ C i → v ≠ v' → 4 * s
-      ≤ ‖c i v.val - c i v'.val‖ := by
-      refine eventually_all.mpr fun i => eventually_all.mpr fun v => eventually_all.mpr fun v' => ?_
-      by_cases h : v.val ∈ C i ∧ v'.val ∈ C i ∧ v ≠ v'
-      · obtain ⟨h1, h2, h3⟩ := h
-        have hp : 0 < ‖c i v.val - c i v'.val‖ := norm_pos_iff.mpr (sub_ne_zero.mpr fun he => h3
-          (Subtype.ext (hci i h1 h2 he)))
-        have hc : Continuous fun s : ℝ => 4 * s := by fun_prop
-        have h0 : (fun s : ℝ => 4 * s) 0 < ‖c i v.val - c i v'.val‖ := by simpa using hp
-        have := (hc.tendsto 0).eventually (gt_mem_nhds h0)
-        exact (this.filter_mono nhdsWithin_le_nhds).mono fun s hs _ _ _ => hs.le
-      · exact Eventually.of_forall fun s h1 h2 h3 => absurd ⟨h1, h2, h3⟩ h
-    obtain ⟨s, h1, h2⟩ := (e.and (Ioo_mem_nhdsGT (by norm_num : (0 : ℝ) < 1 / 4))).exists
-    exact ⟨s, h2.1, h2.2, fun i v hv v' hv' hne => h1 i ⟨v, hv.1⟩ ⟨v',
-      hv'.1⟩ hv.2 hv'.2 fun h => hne (congrArg Subtype.val h)⟩
+    v' → 4 * s ≤ ‖c i v - c i v'‖ := exists_realizing_discs_aux C c V hV hci
   obtain ⟨W, hW, hWd⟩ := hV.t2_separation
   have hdisc : ∀ v, ∃ E : Set T, IsClosedDisc E ∧ v ∈ discInt E ∧ E ⊆ W v ∧ ∀ x ∈ E, ∀ i, x ∈ C i
     → v ∈ C i ∧ ‖c i x - c i v‖ < s := by
