@@ -129,8 +129,8 @@ private theorem wiener_prefix_chord_pos (s : ℝ≥0) (hs : (0 : ℝ) < s)
       simp only [F, Z, endpointInterpolant, sub_apply, brownianBridgePath,
         ContinuousMap.coe_mk, sub_zero, mul_zero]
       ring
-    have hu : 0 ≤ (u : ℝ) / s := div_nonneg u.2.1 hs.le
-    have hu' : (u : ℝ) / s ≤ 1 := (div_le_one hs).2 u.2.2
+    have hu : 0 ≤ (u : ℝ) / s := div_nonneg u.property.1 hs.le
+    have hu' : (u : ℝ) / s ≤ 1 := (div_le_one hs).2 u.property.2
     have hb := (ContinuousMap.norm_coe_le_norm (Z p.2) u).trans_lt hz
     rw [he, Real.norm_eq_abs]
     calc
@@ -160,8 +160,8 @@ private theorem bridgeTimeChange_norm_lt_iff {a b : ℝ} (hab : a < b)
   constructor
   · intro h u
     let v : Icc (0 : ℝ) 1 := ⟨(u.val - a) / (b - a),
-      div_nonneg (sub_nonneg.mpr u.2.1) (sub_pos.mpr hab).le,
-      (div_le_one (sub_pos.mpr hab)).mpr (sub_le_sub_right u.2.2 a)⟩
+      div_nonneg (sub_nonneg.mpr u.property.1) (sub_pos.mpr hab).le,
+      (div_le_one (sub_pos.mpr hab)).mpr (sub_le_sub_right u.property.2 a)⟩
     have hv : bridgeUnitTime hab v = u := by
       apply Subtype.ext
       change a + (b - a) * ((u.val - a) / (b - a)) = u.val
@@ -266,9 +266,9 @@ theorem bridge_two_piece_chord_tube_pos (T s : ℝ≥0) (hT : (0 : ℝ) < T)
       intro u
       let t := (u.val - s) / ((T : ℝ) - s)
       have hst' : (s : ℝ) < T := hst
-      have ht0 : 0 ≤ t := div_nonneg (sub_nonneg.mpr u.2.1) (sub_pos.mpr hst').le
+      have ht0 : 0 ≤ t := div_nonneg (sub_nonneg.mpr u.property.1) (sub_pos.mpr hst').le
       have ht1 : t ≤ 1 :=
-        (div_le_one (sub_pos.mpr hst')).mpr (sub_le_sub_right u.2.2 _)
+        (div_le_one (sub_pos.mpr hst')).mpr (sub_le_sub_right u.property.2 _)
       have he : (chord z - chord m) u = (1 - t) * (z - m) := by
         simp only [chord, sub_apply, brownianBridgePath, ContinuousMap.coe_mk,
           ContinuousMap.const, t, sub_zero, mul_zero, zero_add]
@@ -370,7 +370,7 @@ theorem ordered_bridge_above_wall_pos {n : ℕ} (hn : 0 < n)
       |X i u - (endpointInterpolant T hT (x i) (y i) u + hump u)| < r := by
     have hid := midpoint_chords_eq_tent (T : ℝ) (x i) (y i) H u.val hT
     by_cases hu : u.val ≤ (T : ℝ) / 2
-    · let v : Icc (0 : ℝ) (s : ℝ) := ⟨u.val, u.2.1, by rw [hsval]; exact hu⟩
+    · let v : Icc (0 : ℝ) (s : ℝ) := ⟨u.val, u.property.1, by rw [hsval]; exact hu⟩
       have h := (ContinuousMap.norm_lt_iff _ hr).1 (hX i).1 v
       rw [sub_apply, Real.norm_eq_abs] at h
       rw [ite_eq_left hu] at hid
@@ -379,7 +379,7 @@ theorem ordered_bridge_above_wall_pos {n : ℕ} (hn : 0 < n)
       change |X i u - (x i + u.val / (T : ℝ) * (y i - x i) + H * min u.val ((T : ℝ) - u.val))| < r
       rw [← hid]
       exact h
-    · let v : Icc (s : ℝ) (T : ℝ) := ⟨u.val, by rw [hsval]; linarith, u.2.2⟩
+    · let v : Icc (s : ℝ) (T : ℝ) := ⟨u.val, by rw [hsval]; linarith, u.property.2⟩
       have h := (ContinuousMap.norm_lt_iff _ hr).1 (hX i).2 v
       rw [sub_apply, Real.norm_eq_abs] at h
       rw [ite_eq_right hu] at hid
@@ -402,8 +402,8 @@ theorem ordered_bridge_above_wall_pos {n : ℕ} (hn : 0 < n)
     have hbi : b ≤ i := by change 0 ≤ i.val; omega
     have hi : x b ≤ x i := hx.monotone hbi
     have hj : y b ≤ y i := hy.monotone hbi
-    have hu0 : 0 ≤ u.val / (T : ℝ) := div_nonneg u.2.1 hT.le
-    have hu1 : u.val / (T : ℝ) ≤ 1 := (div_le_one hT).2 u.2.2
+    have hu0 : 0 ≤ u.val / (T : ℝ) := div_nonneg u.property.1 hT.le
+    have hu1 : u.val / (T : ℝ) ≤ 1 := (div_le_one hT).2 u.property.2
     have ha := mul_nonneg (sub_nonneg.mpr hu1) (sub_nonneg.mpr hi)
     have hb := mul_nonneg hu0 (sub_nonneg.mpr hj)
     change wall u + ε ≤ x b + u.val / (T : ℝ) * (y b - x b) + hump u at hw
@@ -425,8 +425,8 @@ theorem normalized_ordered_bridge_above_wall_pos {n : ℕ} (hn : 0 < n)
       {X | (∀ i u, wall u < X i u) ∧ ∀ u, StrictMono (fun i => X i u)} := by
   classical
   let f : C(Icc (0 : ℝ) (T : ℝ), Icc (0 : ℝ) 1) :=
-    ⟨fun u => ⟨u.val / T, div_nonneg u.2.1 hT.le,
-      (div_le_one hT).2 u.2.2⟩, by fun_prop⟩
+    ⟨fun u => ⟨u.val / T, div_nonneg u.property.1 hT.le,
+      (div_le_one hT).2 u.property.2⟩, by fun_prop⟩
   let w : C(Icc (0 : ℝ) (T : ℝ), ℝ) := wall.comp f
   have hw0 : w ⟨0, le_rfl, hT.le⟩ < x ⟨0, hn⟩ := by
     change wall (f ⟨0, le_rfl, hT.le⟩) < _

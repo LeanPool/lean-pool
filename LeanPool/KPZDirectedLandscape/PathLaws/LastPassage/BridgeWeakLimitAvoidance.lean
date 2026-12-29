@@ -87,7 +87,7 @@ private abbrev GapIndex (n : ℕ) := Option (Fin n ⊕ {ij : Fin n × Fin n // i
 private def gapCurve {n : ℕ} (b : Curve) (p : Rows n) : GapIndex n → Curve
   | none => ContinuousMap.const _ 1
   | some (.inl i) => p i - b
-  | some (.inr ij) => p ij.1.2 - p ij.1.1
+  | some (.inr ij) => p ij.val.2 - p ij.val.1
 
 private def gapValue {n : ℕ} (b : Curve) (p : Rows n) (z : GapIndex n × Window) : ℝ :=
   gapCurve b p z.1 z.2
@@ -129,7 +129,7 @@ private theorem minGap_pos {n : ℕ} (b : Curve) (p : Rows n) :
     rcases i with _ | (i | ij)
     · exact zero_lt_one
     · exact sub_pos.mpr (h.1 i u)
-    · exact sub_pos.mpr (h.2 u ij.2)
+    · exact sub_pos.mpr (h.2 u ij.property)
 
 private theorem minGap_dist {n : ℕ} (b b' : Curve) (p p' : Rows n) :
     dist (minGap b p) (minGap b' p') ≤ 2 * dist p p' + dist b b' := by
@@ -143,8 +143,8 @@ private theorem minGap_dist {n : ℕ} (b b' : Curve) (p p' : Rows n) :
     positivity
   · exact (bridge_gap_dist_le b b' (p i) (p' i) u).trans
       (by linarith [dist_le_pi_dist p p' i, dist_nonneg (x := p) (y := p')])
-  · exact (bridge_gap_dist_le (p ij.1.1) (p' ij.1.1) (p ij.1.2) (p' ij.1.2) u).trans
-      (by linarith [dist_le_pi_dist p p' ij.1.1, dist_le_pi_dist p p' ij.1.2,
+  · exact (bridge_gap_dist_le (p ij.val.1) (p' ij.val.1) (p ij.val.2) (p' ij.val.2) u).trans
+      (by linarith [dist_le_pi_dist p p' ij.val.1, dist_le_pi_dist p p' ij.val.2,
         dist_nonneg (x := b) (y := b')])
 
 private theorem continuous_minGap {n : ℕ} (b : Curve) : Continuous (minGap b : Rows n → ℝ) := by

@@ -36,7 +36,7 @@ theorem incrementPath_indep_earlier {ι J : Type*} [Fintype ι] [DecidableEq ι]
     {P : Measure (ι → C(ℝ≥0, ℝ))}
     {ℱ : Filtration ℝ≥0 (inferInstance : MeasurableSpace (ι → C(ℝ≥0, ℝ)))}
     {T : ℝ≥0}
-    (hB : IsBrownianVectorOn ℱ 1 T (fun u w => brownianVectorEval u.1 w) P)
+    (hB : IsBrownianVectorOn ℱ 1 T (fun u w => brownianVectorEval u.val w) P)
     (s q : ℝ≥0) (hsq : s + q ≤ T) (a d : J → ℝ≥0)
     (hprior : ∀ j, a j + d j ≤ s) :
     Indep (MeasurableSpace.comap (vectorIncrementPathOn (ι := ι) s q) inferInstance)
@@ -48,11 +48,11 @@ theorem incrementPath_indep_earlier {ι J : Type*} [Fintype ι] [DecidableEq ι]
     let : MeasurableSpace (ι → C(ℝ≥0, ℝ)) := ℱ s
     apply ContinuousMap.measurable_iff_eval.2
     intro u
-    have htime : a j + u.1 ≤ s :=
-      (add_le_add (le_refl (a j)) (show u.1 ≤ d j from u.2)).trans (hprior j)
+    have htime : a j + u.val ≤ s :=
+      (add_le_add (le_refl (a j)) (show u.val ≤ d j from u.property)).trans (hprior j)
     have hstart : a j ≤ s := (le_self_add : a j ≤ a j + d j).trans (hprior j)
     have hT : s ≤ T := (le_self_add : s ≤ s + q).trans hsq
-    have h₁ := (hB.adapted ⟨a j + u.1, htime.trans hT⟩).mono (ℱ.mono htime) le_rfl
+    have h₁ := (hB.adapted ⟨a j + u.val, htime.trans hT⟩).mono (ℱ.mono htime) le_rfl
     have h₂ := (hB.adapted ⟨a j, hstart.trans hT⟩).mono (ℱ.mono hstart) le_rfl
     exact h₁.sub h₂
   -- Restrict the provider's independent past to the joint earlier-cell history.
@@ -66,7 +66,7 @@ theorem ordered_incrementPath_joint_law {ι : Type*} [Fintype ι] [DecidableEq �
     {P : Measure (ι → C(ℝ≥0, ℝ))}
     {ℱ : Filtration ℝ≥0 (inferInstance : MeasurableSpace (ι → C(ℝ≥0, ℝ)))}
     {T : ℝ≥0}
-    (hB : IsBrownianVectorOn ℱ 1 T (fun u w => brownianVectorEval u.1 w) P)
+    (hB : IsBrownianVectorOn ℱ 1 T (fun u w => brownianVectorEval u.val w) P)
     {n : ℕ} (a d : Fin n → ℝ≥0)
     (hbound : ∀ i, a i + d i ≤ T)
     (horder : ∀ i j, i < j → a i + d i ≤ a j) :
@@ -95,7 +95,7 @@ theorem ordered_incrementPath_joint_law {ι : Type*} [Fintype ι] [DecidableEq �
           _ ((comap_measurable _) (hsets i (Finset.mem_insert_of_mem hi)))
       have hi := incrementPath_indep_earlier hB (a j) (d j) (hbound j)
         (fun i : I => a i) (fun i : I => d i)
-        (fun i => horder i j (hj i i.2))
+        (fun i => horder i j (hj i i.property))
       rw [Indep_iff] at hi
       have he := hi _ _ hmj hmp
       rw [Finset.set_biInter_insert, he, Finset.prod_insert hnot,
@@ -114,7 +114,7 @@ theorem mesh_incrementPath_joint_law {ι : Type*} [Fintype ι] [DecidableEq ι]
     {ℱ : Filtration ℝ≥0 (inferInstance : MeasurableSpace (ι → C(ℝ≥0, ℝ)))}
     {n : ℕ} (s : Fin (n + 1) → ℝ≥0) (hs : StrictMono s)
     (hB : IsBrownianVectorOn ℱ 1 (s (Fin.last n))
-      (fun u w => brownianVectorEval u.1 w) P) :
+      (fun u w => brownianVectorEval u.val w) P) :
     P.map (fun w (i : Fin n) => vectorIncrementPathOn (s i.castSucc)
         (s i.succ - s i.castSucc) w) =
       Measure.pi (fun i : Fin n => P.map
@@ -134,8 +134,8 @@ with variance multiplied by two, as in `brownianBridgePath`. -/
 noncomputable def cellResidual {ι : Type*} (q : ℝ≥0)
     (u : C(Iic q, EuclideanSpace ℝ ι)) (j : ι) : C(Icc (0 : ℝ) (q : ℝ), ℝ) :=
   ⟨fun t => Real.sqrt 2 *
-    (u ⟨⟨t.1, t.2.1⟩, by exact_mod_cast t.2.2⟩ j -
-      t.1 / (q : ℝ) * u ⟨q, le_rfl⟩ j), by fun_prop⟩
+    (u ⟨⟨t.val, t.property.1⟩, by exact_mod_cast t.property.2⟩ j -
+      t.val / (q : ℝ) * u ⟨q, le_rfl⟩ j), by fun_prop⟩
 
 /-- Cell chord removal is measurable, using the evaluation maps of
 `vectorPathOn` and the bridge formula `brownianBridgePath`. -/
@@ -170,7 +170,7 @@ theorem mesh_cellResidual_joint_law {ι : Type*} [Fintype ι] [DecidableEq ι]
     {ℱ : Filtration ℝ≥0 (inferInstance : MeasurableSpace (ι → C(ℝ≥0, ℝ)))}
     {n : ℕ} (s : Fin (n + 1) → ℝ≥0) (hs : StrictMono s)
     (hB : IsBrownianVectorOn ℱ 1 (s (Fin.last n))
-      (fun u w => brownianVectorEval u.1 w) P) :
+      (fun u w => brownianVectorEval u.val w) P) :
     P.map (fun w (i : Fin n) => cellResidual (s i.succ - s i.castSucc)
       (vectorIncrementPathOn (s i.castSucc) (s i.succ - s i.castSucc) w)) =
       Measure.pi (fun i : Fin n =>
@@ -230,8 +230,8 @@ theorem cellResidual_increment_apply {ι : Type*} [Fintype ι]
     (a q : ℝ≥0) (w : ι → C(ℝ≥0, ℝ)) (j : ι)
     (t : Icc (0 : ℝ) (q : ℝ)) :
     cellResidual q (vectorIncrementPathOn a q w) j t =
-      Real.sqrt 2 * ((w j (a + ⟨t.1, t.2.1⟩) - w j a) -
-        t.1 / (q : ℝ) * (w j (a + q) - w j a)) := by
+      Real.sqrt 2 * ((w j (a + ⟨t.val, t.property.1⟩) - w j a) -
+        t.val / (q : ℝ) * (w j (a + q) - w j a)) := by
   rfl
 
 /-- On independent standard Brownian rows, all physical cell residuals have

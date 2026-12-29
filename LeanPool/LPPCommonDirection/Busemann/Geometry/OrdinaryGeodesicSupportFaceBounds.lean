@@ -103,8 +103,8 @@ theorem exists_dense_directions_from_right
     simpa only [radius] using
       (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
   let U (n : ℕ) : Set InteriorDirection :=
-    {ζ | ξ.val.1 < ζ.1.1} ∩ Metric.ball (r n) (radius n)
-  have hcoord : Continuous (fun ζ : InteriorDirection => ζ.1.1) := by fun_prop
+    {ζ | ξ.val.1 < ζ.val.1} ∩ Metric.ball (r n) (radius n)
+  have hcoord : Continuous (fun ζ : InteriorDirection => ζ.val.1) := by fun_prop
   have hOpen (n : ℕ) : IsOpen (U n) :=
     (isOpen_Ioi.preimage hcoord).inter Metric.isOpen_ball
   have hNonempty (n : ℕ) : (U n).Nonempty := by

@@ -324,7 +324,7 @@ theorem Proof.marked_event_stationarity
     {μ : Measure ℝ} [IsProbabilityMeasure μ] {g : DifferentiableShape}
     {hμ : NotAPointMass μ} {hmoment : HasAbsoluteMomentAbove μ 2}
     (Q : GeodesicBusemannProcess μ g hμ hmoment)
-    (hShape : IsShapeFunction μ g.1)
+    (hShape : IsShapeFunction μ g.val)
     (D : Set Direction) (hDcount : D.Countable)
     (ζ₁ ζ₂ : Direction) (δ : ℚ) (z : Lattice) :
     (∀ ω : WeightEnvironment,

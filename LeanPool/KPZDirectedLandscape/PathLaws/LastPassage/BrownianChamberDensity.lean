@@ -72,7 +72,7 @@ private theorem chamber_eq_iUnion_boxes {n : ℕ} :
     {w : Fin n → ℝ | StrictMono w} =
       ⋃ q : {q : (Fin n → ℚ) × (Fin n → ℚ) //
         ∀ i j, i < j → (q.2 i : ℝ) < (q.1 j : ℝ)},
-        Set.univ.pi (fun i => Set.Icc (q.1.1 i : ℝ) (q.1.2 i : ℝ)) := by
+        Set.univ.pi (fun i => Set.Icc (q.val.1 i : ℝ) (q.val.2 i : ℝ)) := by
   classical
   -- Approximate each coordinate from both sides while preserving the strict gaps.
   ext w
@@ -92,7 +92,7 @@ private theorem chamber_eq_iUnion_boxes {n : ℕ} :
   · intro hw
     obtain ⟨q, hq⟩ := Set.mem_iUnion.mp hw
     intro i j hij
-    exact ((hq i (Set.mem_univ i)).2.trans_lt (q.2 i j hij)).trans_le
+    exact ((hq i (Set.mem_univ i)).2.trans_lt (q.property i j hij)).trans_le
       (hq j (Set.mem_univ j)).1
 
 
@@ -200,7 +200,7 @@ theorem brownian_chamber_killed_transition_density_product {n : ℕ}
     let A := {X : Fin n → C(Set.Icc (0 : ℝ) T, ℝ) |
       ∀ u : Set.Icc (0 : ℝ) T, StrictMono (fun i => X i u)}
     let N := ((Measure.pi Q).restrict A).map
-      (fun X => fun i => X i ⟨T, T.2, le_rfl⟩)
+      (fun X => fun i => X i ⟨T, T.val_nonneg, le_rfl⟩)
     ∀ B : Fin n → Set ℝ, MeasurableSet (Set.univ.pi B) →
       (∀ i j, i < j → ∀ a ∈ B i, ∀ b ∈ B j, a < b) →
       N (Set.univ.pi B) =
@@ -234,7 +234,7 @@ theorem brownian_chamber_killed_transition_density {n : ℕ}
     let A := {X : Fin n → C(Set.Icc (0 : ℝ) T, ℝ) |
       ∀ u : Set.Icc (0 : ℝ) T, StrictMono (fun i => X i u)}
     let N := ((Measure.pi Q).restrict A).map
-      (fun X => fun i => X i ⟨T, T.2, le_rfl⟩)
+      (fun X => fun i => X i ⟨T, T.val_nonneg, le_rfl⟩)
     N = (volume.withDensity (fun y => ENNReal.ofReal
       (Matrix.det (fun i j => gaussianPDFReal (x i) T (y j))))).restrict
         {y | StrictMono y} := by
@@ -244,7 +244,7 @@ theorem brownian_chamber_killed_transition_density {n : ℕ}
     (Matrix.det (fun i j => gaussianPDFReal (x i) T (y j))))
   let C : Set (Fin n → ℝ) := {y | StrictMono y}
   let e := fun X : Fin n → C(Set.Icc (0 : ℝ) T, ℝ) =>
-    fun i => X i ⟨T, T.2, le_rfl⟩
+    fun i => X i ⟨T, T.val_nonneg, le_rfl⟩
   have he : Measurable e := measurable_pi_iff.mpr fun i =>
     (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)
   have hC : MeasurableSet C := by
@@ -264,7 +264,7 @@ theorem brownian_chamber_killed_transition_density {n : ℕ}
     apply Measure.restrict_eq_self_of_ae_mem
     apply (ae_map_iff he.aemeasurable hC).mpr
     filter_upwards [ae_restrict_mem hA] with X hX
-    exact hX ⟨T, T.2, le_rfl⟩
+    exact hX ⟨T, T.val_nonneg, le_rfl⟩
   -- Intersect each product with a separated compact box and compare its mass.
   have hbox (a b : Fin n → ℝ) (hab : ∀ i j, i < j → b i < a j) :
       N.restrict (Set.univ.pi fun i => Set.Icc (a i) (b i)) =
@@ -281,7 +281,7 @@ theorem brownian_chamber_killed_transition_density {n : ℕ}
   have hchamber : N.restrict C = D.restrict C := by
     rw [show C = _ from chamber_eq_iUnion_boxes, Measure.restrict_iUnion_congr]
     intro q
-    exact hbox _ _ q.2
+    exact hbox _ _ q.property
   exact hsupp.symm.trans hchamber
 
 end PathLaws

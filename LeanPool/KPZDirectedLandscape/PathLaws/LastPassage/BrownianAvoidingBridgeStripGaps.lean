@@ -60,12 +60,12 @@ theorem centered_bridge_drift_compact_no_touch (T : ℝ≥0) (hT : (0 : ℝ) < T
   -- The positive tent excludes contact at every interior point of K.
   have hn := measure_independent_nonnegative_touch_zero W S Z hS hZ hSI ((c • g).restrict K)
   have he (w : NonnegativePath) (u : K) :
-      S w u + Z w * ((c • g).restrict K) u = f u.1 + c * B w u.1 := by
-    change f u.1 + c * (B w u.1 - Z w * g u.1) + Z w * (c * g u.1) = _
+      S w u + Z w * ((c • g).restrict K) u = f u.val + c * B w u.val := by
+    change f u.val + c * (B w u.val - Z w * g u.val) + Z w * (c * g u.val) = _
     ring
   have hg (u : K) : 0 < ((c • g).restrict K) u ↔
-      0 < (u.1 : ℝ) ∧ (u.1 : ℝ) < T := by
-    change 0 < c * (2 * min (u.1 : ℝ) ((T : ℝ) - u.1) / T) ↔ _
+      0 < (u.val : ℝ) ∧ (u.val : ℝ) < T := by
+    change 0 < c * (2 * min (u.val : ℝ) ((T : ℝ) - u.val) / T) ↔ _
     rw [mul_pos_iff_of_pos_left hc, div_pos_iff_of_pos_right hT,
       mul_pos_iff_of_pos_left (by norm_num : (0 : ℝ) < 2), lt_min_iff, sub_pos]
   -- Reassemble the bridge and unpack the subtype quantifiers.
@@ -90,12 +90,12 @@ theorem centered_bridge_pair_drift_compact_no_touch (T : ℝ≥0) (hT : (0 : ℝ
   let W : Measure NonnegativePath := standardWienerPathLaw
   let B := brownianBridgePath hT 0 0
   let μ : Measure C(Set.Icc (0 : ℝ) (T : ℝ), ℝ) := brownianBridgeLaw hT 0 0 standardWienerPathLaw
-  let g : C(K, ℝ) := ⟨fun u => 2 * min (u.1 : ℝ) ((T : ℝ) - u.1) / T, by fun_prop⟩
+  let g : C(K, ℝ) := ⟨fun u => 2 * min (u.val : ℝ) ((T : ℝ) - u.val) / T, by fun_prop⟩
   let A := {p : C(Set.Icc (0 : ℝ) (T : ℝ), ℝ) |
     (∀ u ∈ K, 0 ≤ f u + (c * Real.sqrt 2) * p u) ∧
     ∃ u ∈ K, 0 < (u : ℝ) ∧ (u : ℝ) < T ∧ f u + (c * Real.sqrt 2) * p u = 0}
-  have hg (u : K) : 0 < g u ↔ 0 < (u.1 : ℝ) ∧ (u.1 : ℝ) < T := by
-    change 0 < 2 * min (u.1 : ℝ) ((T : ℝ) - u.1) / T ↔ _
+  have hg (u : K) : 0 < g u ↔ 0 < (u.val : ℝ) ∧ (u.val : ℝ) < T := by
+    change 0 < 2 * min (u.val : ℝ) ((T : ℝ) - u.val) / T ↔ _
     rw [div_pos_iff_of_pos_right hT, mul_pos_iff_of_pos_left (by norm_num : (0 : ℝ) < 2),
       lt_min_iff, sub_pos]
   have hA : MeasurableSet A := by
@@ -219,12 +219,12 @@ theorem ae_normalizedBridge_compact_gaps_dichotomy {n : ℕ} (x y : Fin n → �
       intro he
       have hu0 : 0 < (u : ℝ) := by
         by_contra hh
-        have eq0 : u = ⟨0, by norm_num⟩ := Subtype.ext (le_antisymm (le_of_not_gt hh) u.2.1)
+        have eq0 : u = ⟨0, by norm_num⟩ := Subtype.ext (le_antisymm (le_of_not_gt hh) u.property.1)
         rw [eq0] at he
         exact (ne_of_gt h0) he.symm
       have hu1 : (u : ℝ) < 1 := by
         by_contra hh
-        have eq1 : u = ⟨1, by norm_num⟩ := Subtype.ext (le_antisymm u.2.2 (le_of_not_gt hh))
+        have eq1 : u = ⟨1, by norm_num⟩ := Subtype.ext (le_antisymm u.property.2 (le_of_not_gt hh))
         rw [eq1] at he
         exact (ne_of_gt h1) he.symm
       exact hn ⟨h, u, hu, hu0, hu1, he.symm⟩

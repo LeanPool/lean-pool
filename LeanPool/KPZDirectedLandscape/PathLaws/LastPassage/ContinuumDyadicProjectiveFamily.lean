@@ -132,8 +132,8 @@ theorem airySheetRealSeamComposition_eq_airySheetMeasurableComposition
 /-- A common level represents both endpoints of every interval in the family,
 including intervals with negative endpoints (DOV `L:landscape-S`). -/
 def IsDyadicIntervalLevel (F : Finset DyadicInterval) (k : ℕ) : Prop :=
-  ∀ I ∈ F, ∃ a b : ℤ, (2 : ℝ)^k * I.1.1.1 = a ∧
-    (2 : ℝ)^k * I.1.2.1 = b
+  ∀ I ∈ F, ∃ a b : ℤ, (2 : ℝ)^k * I.val.1.val = a ∧
+    (2 : ℝ)^k * I.val.2.val = b
 
 /-- Every finite family has a common level, by `finite_common_dyadicIntervalLevel`. -/
 theorem exists_dyadicIntervalLevel (F : Finset DyadicInterval) :
@@ -180,8 +180,8 @@ noncomputable def dyadicIntervalGrid {F : Finset DyadicInterval} {k : ℕ}
 `finite_common_dyadicIntervalLevel`. -/
 theorem dyadicIntervalGrid_endpoints {F : Finset DyadicInterval} {k : ℕ}
     (h : IsDyadicIntervalLevel F k) (I : F) :
-    (2 : ℝ)^k * I.val.1.1.1 = (dyadicIntervalGrid h I).val.1 ∧
-    (2 : ℝ)^k * I.val.1.2.1 = (dyadicIntervalGrid h I).val.2 := by
+    (2 : ℝ)^k * I.val.val.1.val = (dyadicIntervalGrid h I).val.1 ∧
+    (2 : ℝ)^k * I.val.val.2.val = (dyadicIntervalGrid h I).val.2 := by
   exact Classical.choose_spec (Classical.choose_spec (h I I.property))
 
 /-- Refining once doubles both integer numerators, by uniqueness of integer

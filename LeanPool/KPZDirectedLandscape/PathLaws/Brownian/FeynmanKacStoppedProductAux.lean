@@ -28,17 +28,18 @@ This constructs the drift used in [BI-4.5], including the terminal endpoint. -/
 theorem feynmanKac_exists_continuous_log_gradient {ι : Type*} [Fintype ι] [DecidableEq ι] (μ :
   Measure (ι → C(ℝ≥0, ℝ))) (ℱ : Filtration ℝ≥0 (inferInstance : MeasurableSpace (ι → C(ℝ≥0, ℝ))))
     (T : ℝ≥0) (hT : 0 < T) (D : SmoothFeynmanKacData ι) (hB : IsBrownianVectorOn ℱ 1 T (fun u w
-      => brownianVectorEval u.1 w) μ) (x : EuclideanSpace ℝ ι) :
+      => brownianVectorEval u.val w) μ) (x : EuclideanSpace ℝ ι) :
     ∃ U : (ι → C(ℝ≥0, ℝ)) → C(Iic T, EuclideanSpace ℝ ι), (∀ w, ∀ u : Iic T, U w u = gradient (fun y
-      => Real.log (feynmanKac μ D (T - u.1) y).toReal) (x + brownianVectorEval u.1 w)) ∧
-      (∀ u : Iic T, Measurable[ℱ u.1] (fun w => U w u)) ∧ (∀ w, ∀ u : Iic T, Integrable (fun v : Iic
+      => Real.log (feynmanKac μ D (T - u.val) y).toReal) (x + brownianVectorEval u.val w)) ∧
+      (∀ u : Iic T, Measurable[ℱ u.val] (fun w => U w u)) ∧
+          (∀ w, ∀ u : Iic T, Integrable (fun v : Iic
         T => U w v) ((occupationTimeMeasure T).restrict {v | v ≤ u})) := by
   -- Closed-slab regularity gives a jointly continuous spatial differential.
   obtain ⟨_, L, heq, hreg, _, _⟩ := feynmanKac_log_pde_closed_slab_provider μ ℱ T hT D hB
   obtain ⟨_, _, hD, _, _, _⟩ := hreg
-  let q : Iic T → ℝ := fun u => (T : ℝ) - (u.1 : ℝ)
+  let q : Iic T → ℝ := fun u => (T : ℝ) - (u.val : ℝ)
   have hq (u : Iic T) : q u ∈ Icc 0 (T : ℝ) := by
-    exact ⟨sub_nonneg.mpr (by exact_mod_cast u.2), sub_le_self _ u.1.2⟩
+    exact ⟨sub_nonneg.mpr (by exact_mod_cast u.property), sub_le_self _ u.val.val_nonneg⟩
   have hmap : Continuous (fun p : Iic T × EuclideanSpace ℝ ι => (q p.1, p.2))
     := (continuous_const.sub (NNReal.continuous_coe.comp continuous_fst.subtypeVal)).prodMk
     continuous_snd
@@ -46,13 +47,13 @@ theorem feynmanKac_exists_continuous_log_gradient {ι : Type*} [Fintype ι] [Dec
     := hD.comp_continuous hmap (fun p => ⟨hq p.1, mem_univ _⟩)
   have hg : Continuous (fun p : Iic T × EuclideanSpace ℝ ι => gradient (L (q p.1)) p.2)
     := (InnerProductSpace.toDual ℝ (EuclideanSpace ℝ ι)).symm.continuous.comp hd
-  have hfun (u : Iic T) : L (q u) = fun y => Real.log (feynmanKac μ D (T - u.1) y).toReal := by
+  have hfun (u : Iic T) : L (q u) = fun y => Real.log (feynmanKac μ D (T - u.val) y).toReal := by
     funext y
-    rw [show q u = ((T - u.1 : ℝ≥0) : ℝ) from (NNReal.coe_sub u.2).symm]
+    rw [show q u = ((T - u.val : ℝ≥0) : ℝ) from (NNReal.coe_sub u.property).symm]
     exact heq _ tsub_le_self y
   -- Composition uses literal continuous paths, so no pathwise exceptional event is needed.
   let U : (ι → C(ℝ≥0, ℝ)) → C(Iic T, EuclideanSpace ℝ ι) := fun w => ⟨fun u => gradient (L (q u)) (x
-    + brownianVectorEval u.1 w), hg.comp (continuous_id.prodMk
+    + brownianVectorEval u.val w), hg.comp (continuous_id.prodMk
         (continuous_const.add (FeynmanKacRegularityAux.vectorPathOn T w).continuous))⟩
   refine ⟨U, ?_, ?_, ?_⟩
   · intro w u
@@ -67,12 +68,14 @@ theorem feynmanKac_exists_continuous_log_gradient {ι : Type*} [Fintype ι] [Dec
 derivative at both endpoints. This is the backward partition test in [BI-4.5]. -/
 def C12Function.ofClosedSlabBackward {ι : Type*} [Fintype ι] {T : ℝ≥0} (H G : ℝ → EuclideanSpace ℝ ι
   → ℝ) (h : IsC12OnClosedSlab T H G) : C12Function ι T := by
-  have hmem (u : Iic T) : (T : ℝ) - (u.1 : ℝ) ∈ Icc 0 (T : ℝ) := ⟨sub_nonneg.mpr (by exact_mod_cast
-    u.2), sub_le_self _ u.1.2⟩
-  have hm : Continuous (fun p : Iic T × EuclideanSpace ℝ ι => ((T : ℝ) - (p.1.1 : ℝ), p.2))
+  have hmem (u : Iic T) : (T : ℝ) - (u.val : ℝ) ∈ Icc 0 (T : ℝ) :=
+      ⟨sub_nonneg.mpr (by exact_mod_cast
+    u.property), sub_le_self _ u.val.val_nonneg⟩
+  have hm : Continuous (fun p : Iic T × EuclideanSpace ℝ ι => ((T : ℝ) - (p.1.val : ℝ), p.2))
     := (continuous_const.sub (NNReal.continuous_coe.comp continuous_fst.subtypeVal)).prodMk
       continuous_snd
-  have hmaps (p : Iic T × EuclideanSpace ℝ ι) : ((T : ℝ) - (p.1.1 : ℝ), p.2) ∈ Icc 0 (T : ℝ) ×ˢ univ
+  have hmaps (p : Iic T × EuclideanSpace ℝ ι) : ((T : ℝ) - (p.1.val : ℝ), p.2) ∈ Icc 0
+      (T : ℝ) ×ˢ univ
     := ⟨hmem p.1, mem_univ _⟩
   refine {
     toFun := fun t x => H ((T : ℝ) - t) x
@@ -83,11 +86,11 @@ def C12Function.ofClosedSlabBackward {ι : Type*} [Fintype ι] {T : ℝ≥0} (H 
     continuous_timeDeriv := (h.2.2.2.2.1.comp_continuous hm hmaps).neg
     hasDerivWithinAt := ?_ }
   intro u x
-  have hd := (hasDerivAt_const (u.1 : ℝ) (T : ℝ)).sub (hasDerivAt_id (u.1 : ℝ))
+  have hd := (hasDerivAt_const (u.val : ℝ) (T : ℝ)).sub (hasDerivAt_id (u.val : ℝ))
   have hm' : MapsTo (fun t : ℝ => (T : ℝ) - t) (Icc 0 (T : ℝ)) (Icc 0 (T : ℝ)) := by
     intro t ht
     exact ⟨sub_nonneg.mpr ht.2, sub_le_self _ ht.1⟩
-  convert! (h.2.2.2.2.2 _ (hmem u) x).comp (u.1 : ℝ) hd.hasDerivWithinAt hm' using 1
+  convert! (h.2.2.2.2.2 _ (hmem u) x).comp (u.val : ℝ) hd.hasDerivWithinAt hm' using 1
   simp only [zero_sub, mul_neg_one]
 /-- The backward heat-plus-potential equation cancels its heat generator, leaving the negative
 potential term in the density calculation of [BI-4.5]. -/
@@ -95,11 +98,12 @@ theorem C12Function.ofClosedSlabBackward_generator {ι : Type*} [Fintype ι] [De
   (H : ℝ → EuclideanSpace ℝ ι → ℝ) (V : EuclideanSpace ℝ ι → ℝ)
     (h : IsC12OnClosedSlab T H (fun t x => (1 / 2 : ℝ) * Laplacian.laplacian (H t) x + V x * H t x))
       (u : Iic T) (x : EuclideanSpace ℝ ι) :
-    (C12Function.ofClosedSlabBackward H _ h).generator 1 u x = -V x * H ((T : ℝ) - (u.1 : ℝ)) x
+    (C12Function.ofClosedSlabBackward H _ h).generator 1 u x = -V x * H ((T : ℝ) - (u.val : ℝ)) x
       := by
-  change -((1 / 2 : ℝ) * Laplacian.laplacian (H ((T : ℝ) - (u.1 : ℝ))) x + V x * H ((T : ℝ) - (u.1 :
+  change -((1 / 2 : ℝ) * Laplacian.laplacian (H ((T : ℝ) - (u.val : ℝ))) x + V x *
+      H ((T : ℝ) - (u.val :
     ℝ)) x) + (1 / 2 : ℝ) * (∑ i, ∑ j, (1 : Matrix ι ι ℝ) i j *
-        fderiv ℝ (fderiv ℝ (H ((T : ℝ) - (u.1 : ℝ)))) x (EuclideanSpace.single i 1)
+        fderiv ℝ (fderiv ℝ (H ((T : ℝ) - (u.val : ℝ)))) x (EuclideanSpace.single i 1)
           (EuclideanSpace.single j 1)) = _
   simp only [Matrix.one_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ,
     ite_true]
@@ -111,19 +115,20 @@ Brownian coordinates. This is the density Itô calculation of [BI-4.5]. -/
 theorem ito_integrating_factor_local {Ω ι : Type*} {mΩ : MeasurableSpace Ω} [Fintype ι] [DecidableEq
   ι] {ℱ : Filtration ℝ≥0 mΩ} {T : ℝ≥0} {P : Measure Ω} {B : Iic T → Ω → EuclideanSpace ℝ ι}
     (hB : IsBrownianVectorOn ℱ 1 T B P) (F : C12Function ι T) (V : Ω → C(Iic T, ℝ)) (hV : ∀ u,
-      Measurable[ℱ u.1] (fun w => V w u))
-    (hcancel : ∀ u w, F.generator 1 u (B u w) = -V w u * F.toFun (u.1 : ℝ) (B u w)) :
+      Measurable[ℱ u.val] (fun w => V w u))
+    (hcancel : ∀ u w, F.generator 1 u (B u w) = -V w u * F.toFun (u.val : ℝ) (B u w)) :
     let C := fun u w => ∫ v in Iic u, V w v ∂occupationTimeMeasure T
     ∃ I : ι → Iic T → Ω → ℝ, (∀ i, IsLocalBrownianIntegral hB i (fun u w => Real.exp (C u w) *
       F.gradient u (B u w) (EuclideanSpace.single i 1)) (I i)) ∧ ∀ᵐ w ∂P, ∀ s t : Iic T, s ≤ t →
-        Real.exp (C t w) * F.toFun (t.1 : ℝ) (B t w) - Real.exp (C s w) * F.toFun (s.1 : ℝ) (B s w)
+        Real.exp (C t w) * F.toFun (t.val : ℝ) (B t w) - Real.exp (C s w) *
+            F.toFun (s.val : ℝ) (B s w)
           = ∑ i, (I i t w - I i s w) := by
   obtain ⟨_, I, hI, hformula⟩ := ito_integrating_factor hB F V hV
   refine ⟨I, hI, ?_⟩
   filter_upwards [hformula] with w hw
   intro s t hst
   have he := hw.2 s t hst
-  have hz (u : Iic T) : F.generator 1 u (B u w) + V w u * F.toFun (u.1 : ℝ) (B u w) = 0 := by
+  have hz (u : Iic T) : F.generator 1 u (B u w) + V w u * F.toFun (u.val : ℝ) (B u w) = 0 := by
     rw [hcancel]
     ring
   simpa only [hz, mul_zero, integral_zero, add_zero] using he
@@ -133,12 +138,13 @@ This is the differentiation bound used to globalize the density integrals in [BI
 theorem feynmanKac_relative_spatial_derivative_bound {ι : Type*} [Fintype ι] [DecidableEq ι] (μ :
   Measure (ι → C(ℝ≥0, ℝ)))
     (ℱ : Filtration ℝ≥0 (inferInstance : MeasurableSpace (ι → C(ℝ≥0, ℝ)))) (T : ℝ≥0) (D :
-      SmoothFeynmanKacData ι) (hB : IsBrownianVectorOn ℱ 1 T (fun u w => brownianVectorEval u.1 w)
+      SmoothFeynmanKacData ι) (hB : IsBrownianVectorOn ℱ 1 T (fun u w => brownianVectorEval u.val w)
       μ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ q : ℝ≥0, q ≤ T → ∀ y, ‖fderiv ℝ (fun z => (feynmanKac μ D q z).toReal) y‖
       ≤ (feynmanKac μ D q y).toReal * C := by
   let C := (∫ _u : Iic T, (D.derivativeBound : ℝ) ∂occupationTimeMeasure T) + D.derivativeBound
-  have hC : 0 ≤ C := add_nonneg (integral_nonneg fun _ => D.derivativeBound.2) D.derivativeBound.2
+  have hC : 0 ≤ C := add_nonneg (integral_nonneg fun _ => D.derivativeBound.val_nonneg)
+      D.derivativeBound.val_nonneg
   refine ⟨C, hC, ?_⟩
   intro q hq y
   obtain ⟨_, _, _, _, c, _, hce, hb⟩ := FeynmanKacRegularityInternal.feynmanKac_integral_derivatives
@@ -152,7 +158,7 @@ theorem feynmanKac_relative_spatial_derivative_bound {ι : Type*} [Fintype ι] [
       continuous_const).2.2
     rw [hp]
     exact add_le_add (setIntegral_le_integral (integrable_const _) (Filter.Eventually.of_forall fun
-      _ => D.derivativeBound.2)) le_rfl
+      _ => D.derivativeBound.val_nonneg)) le_rfl
   rw [hfun, (feynmanKac_integrable_pos_provider μ ℱ T D hB q hq y).2.2.2.2]
   exact (hb y).1.trans (mul_le_mul_of_nonneg_left hc (integral_nonneg fun w => show 0
     ≤ feynmanKacWeight D q y w from Real.exp_nonneg _))
@@ -161,7 +167,7 @@ positive partition. This identifies the density coefficient with `L * U` in [BI-
 theorem feynmanKac_log_gradient_coordinate {ι : Type*} [Fintype ι] [DecidableEq ι] (μ : Measure (ι
   → C(ℝ≥0, ℝ))) (ℱ : Filtration ℝ≥0 (inferInstance : MeasurableSpace (ι → C(ℝ≥0, ℝ))))
     (T : ℝ≥0) (D : SmoothFeynmanKacData ι) (hB : IsBrownianVectorOn ℱ 1 T (fun u w
-      => brownianVectorEval u.1 w) μ) (q : ℝ≥0) (hq : q ≤ T) (y : EuclideanSpace ℝ ι) (i : ι) :
+      => brownianVectorEval u.val w) μ) (q : ℝ≥0) (hq : q ≤ T) (y : EuclideanSpace ℝ ι) (i : ι) :
     gradient (fun z => Real.log (feynmanKac μ D q z).toReal) y i = ((feynmanKac μ D q y).toReal)⁻¹ *
       fderiv ℝ (fun z => (feynmanKac μ D q z).toReal) y (EuclideanSpace.single i 1) := by
   have hp := feynmanKac_integrable_pos_provider μ ℱ T D hB q hq y
@@ -179,7 +185,7 @@ globalizes the smooth density coefficients in [BI-4.5]. -/
 theorem feynmanKac_log_gradient_coordinate_bound {ι : Type*} [Fintype ι] [DecidableEq ι] (μ :
   Measure (ι → C(ℝ≥0, ℝ))) (ℱ : Filtration ℝ≥0 (inferInstance : MeasurableSpace (ι → C(ℝ≥0, ℝ))))
     (T : ℝ≥0) (D : SmoothFeynmanKacData ι) (hB : IsBrownianVectorOn ℱ 1 T (fun u w
-      => brownianVectorEval u.1 w) μ) :
+      => brownianVectorEval u.val w) μ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ q : ℝ≥0, q ≤ T → ∀ y i,
       |gradient (fun z => Real.log (feynmanKac μ D q z).toReal) y i| ≤ C := by
   obtain ⟨C, hC, hb⟩ := feynmanKac_relative_spatial_derivative_bound μ ℱ T D hB
@@ -249,7 +255,7 @@ theorem primitiveDifferenceC12_generator {ι : Type*} [Fintype ι] [DecidableEq 
 /-- The finite-horizon occupation measure maps to the nonnegative-time marginal used by the
 stochastic integral, including both endpoints; [BI-3.4a], [BI-4.5]. -/
 theorem map_occupationTimeMeasure_nnreal (T : ℝ≥0) : (occupationTimeMeasure T).map (fun v : Iic T
-  => v.1) = Measure.map Real.toNNReal (volume.restrict (Icc (0 : ℝ) (T : ℝ))) := by
+  => v.val) = Measure.map Real.toNNReal (volume.restrict (Icc (0 : ℝ) (T : ℝ))) := by
   rw [← OccupationExponential.map_occupationTimeMeasure T, Measure.map_map (by fun_prop) (by
     fun_prop)]
   apply congrArg (fun f => Measure.map f (occupationTimeMeasure T))
@@ -261,15 +267,17 @@ in [BI-4.5] to the paper's iterated-integral form. -/
 theorem integral_timeProbabilityMeasure_occupation {Ω : Type*} [MeasurableSpace Ω] (Q : Measure Ω)
   [IsProbabilityMeasure Q]
     (T : ℝ≥0) (F : ℝ≥0 × Ω → ℝ) (hF : Integrable F (timeProbabilityMeasure T Q)) :
-    Integrable (fun w => ∫ v : Iic T, F (v.1, w) ∂occupationTimeMeasure T) Q ∧ (∫ z,
-      F z ∂timeProbabilityMeasure T Q) = ∫ w, (∫ v : Iic T, F (v.1, w) ∂occupationTimeMeasure T) ∂Q
+    Integrable (fun w => ∫ v : Iic T, F (v.val, w) ∂occupationTimeMeasure T) Q ∧ (∫ z,
+      F z ∂timeProbabilityMeasure T Q) = ∫ w, (∫ v : Iic T, F (v.val, w) ∂occupationTimeMeasure T)
+          ∂Q
       := by
-  have hp : MeasurePreserving (fun v : Iic T => v.1) (occupationTimeMeasure T) (Measure.map
+  have hp : MeasurePreserving (fun v : Iic T => v.val) (occupationTimeMeasure T) (Measure.map
     Real.toNNReal (volume.restrict (Icc (0 : ℝ) (T : ℝ)))) :=
     ⟨by fun_prop, map_occupationTimeMeasure_nnreal T⟩
-  have hm : MeasurePreserving (fun p : Iic T × Ω => (p.1.1, p.2)) ((occupationTimeMeasure T).prod Q)
+  have hm : MeasurePreserving (fun p : Iic T × Ω => (p.1.val, p.2))
+      ((occupationTimeMeasure T).prod Q)
     (timeProbabilityMeasure T Q) := hp.prod (MeasurePreserving.id Q)
-  have hfm : Integrable F (((occupationTimeMeasure T).prod Q).map (fun p : Iic T × Ω => (p.1.1,
+  have hfm : Integrable F (((occupationTimeMeasure T).prod Q).map (fun p : Iic T × Ω => (p.1.val,
     p.2))) := by rw [hm.map_eq]; exact hF
   have hi := (integrable_map_measure hfm.aestronglyMeasurable hm.aemeasurable).mp hfm
   have he := integral_map hm.aemeasurable hfm.aestronglyMeasurable

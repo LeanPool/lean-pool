@@ -50,7 +50,7 @@ private theorem measurable_cell_residual {a b T : ℝ} (hab : a < b)
   apply ContinuousMap.measurable_iff_eval.mpr
   intro u
   simp only [sub_apply, chord_apply]
-  exact (ContinuousMap.measurable_eval ⟨u.val, ha.trans u.2.1, u.2.2.trans hb⟩).sub
+  exact (ContinuousMap.measurable_eval ⟨u.val, ha.trans u.property.1, u.property.2.trans hb⟩).sub
     (hx.add (measurable_const.mul (hy.sub hx)))
 
 -- The chord error is a convex combination of the two height errors.
@@ -59,8 +59,8 @@ private theorem cell_pointwise_bound {a b : ℝ} (hab : a < b) (p : C(Icc a b, �
     (hp : ‖p - chord hab x y‖ < 1 / 4) (u : Icc a b) :
     |p u - chord hab l r u| < 1 / 2 := by
   let θ := (u.val - a) / (b - a)
-  have hθ0 : 0 ≤ θ := div_nonneg (sub_nonneg.mpr u.2.1) (sub_pos.mpr hab).le
-  have hθ1 : θ ≤ 1 := (div_le_one (sub_pos.mpr hab)).mpr (sub_le_sub_right u.2.2 a)
+  have hθ0 : 0 ≤ θ := div_nonneg (sub_nonneg.mpr u.property.1) (sub_pos.mpr hab).le
+  have hθ1 : θ ≤ 1 := (div_le_one (sub_pos.mpr hab)).mpr (sub_le_sub_right u.property.2 a)
   have hθ' : 0 ≤ 1 - θ := sub_nonneg.mpr hθ1
   have hchord : chord hab x y u - chord hab l r u = (1 - θ) * (x - l) + θ * (y - r) := by
     simp only [chord_apply, θ]
@@ -256,7 +256,7 @@ theorem ch_bridge_three_cell_corridor_mass_uniform (U K : ℝ) (n : ℕ) (hK : 0
     have hCenter := ch_corridor_three_chords hT n K lWall rWall i t
     -- Identify the prescribed chord on each cell, then use the two endpoint errors.
     rcases le_or_gt t.val 1 with hLeft | hLeft
-    · let u : Icc (0 : ℝ) (1 : ℝ) := ⟨t.val, t.2.1, hLeft⟩
+    · let u : Icc (0 : ℝ) (1 : ℝ) := ⟨t.val, t.property.1, hLeft⟩
       have hg : g t = chord hs a b u := by
         rw [chord_apply, sub_zero, sub_zero, div_one]
         change g t = a + t.val * (b - a)
@@ -273,7 +273,7 @@ theorem ch_bridge_three_cell_corridor_mass_uniform (U K : ℝ) (n : ℕ) (hK : 0
         ring
       rw [hg]
       exact cell_pointwise_bound hst _ hz hw hp₂ u
-    · let u : Icc (T - 1) T := ⟨t.val, hRight.le, t.2.2⟩
+    · let u : Icc (T - 1) T := ⟨t.val, hRight.le, t.property.2⟩
       have hg : g t = chord htT c d u := by
         rw [chord_apply, hLast, div_one]
         change g t = c + (t.val - (T - 1)) * (d - c)

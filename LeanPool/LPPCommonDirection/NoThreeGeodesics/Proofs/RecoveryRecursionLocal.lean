@@ -34,14 +34,14 @@ increment (`eq:F-inc`).
 -/
 theorem recovering_cocycle_outgoing_positive_parts
     (ω : WeightEnvironment) (B : RecoveringCocycle ω) (x : Lattice) :
-    (B.1 x (x + e₁) = ω x + max (-B.1 (x + e₁) (x + e₂)) 0) ∧
-    (B.1 x (x + e₂) = ω x + max (B.1 (x + e₁) (x + e₂)) 0) := by
-  let east := B.1 x (x + e₁)
-  let north := B.1 x (x + e₂)
-  let diagonal := B.1 (x + e₁) (x + e₂)
-  have hAdd := B.2.1 x (x + e₁) (x + e₂)
+    (B.val x (x + e₁) = ω x + max (-B.val (x + e₁) (x + e₂)) 0) ∧
+    (B.val x (x + e₂) = ω x + max (B.val (x + e₁) (x + e₂)) 0) := by
+  let east := B.val x (x + e₁)
+  let north := B.val x (x + e₂)
+  let diagonal := B.val (x + e₁) (x + e₂)
+  have hAdd := B.property.1 x (x + e₁) (x + e₂)
   change east + diagonal = north at hAdd
-  have hRecover := B.2.2 x
+  have hRecover := B.property.2 x
   change min east north = ω x at hRecover
   -- Translate recovery to the minimum of the east increment and its diagonal shift.
   have hMin : east + min 0 diagonal = ω x := by
@@ -81,12 +81,12 @@ The diagonal increment at a site is determined by the two later outgoing increme
 -/
 theorem recovering_cocycle_diagonal_recursion
     (ω : WeightEnvironment) (B : RecoveringCocycle ω) (x : Lattice) :
-    B.1 (x + e₁) (x + e₂) =
+    B.val (x + e₁) (x + e₂) =
       ω (x + e₁) - ω (x + e₂) +
-        max (B.1 (x + e₁ + e₁) (x + e₁ + e₂)) 0 -
-        max (-B.1 (x + e₁ + e₂) (x + e₂ + e₂)) 0 := by
+        max (B.val (x + e₁ + e₁) (x + e₁ + e₂)) 0 -
+        max (-B.val (x + e₁ + e₂) (x + e₂ + e₂)) 0 := by
   -- Additivity compares the two increments to their common northeast successor.
-  have hCommon := B.2.1 (x + e₁) (x + e₂) (x + e₁ + e₂)
+  have hCommon := B.property.1 (x + e₁) (x + e₂) (x + e₁ + e₂)
   have hNorth :=
     (recovering_cocycle_outgoing_positive_parts ω B (x + e₁)).2
   have hEast :=
@@ -94,13 +94,13 @@ theorem recovering_cocycle_diagonal_recursion
   have hSwitch : (x + e₂) + e₁ = (x + e₁) + e₂ := by
     ext <;> simp [latticeEast, latticeNorth, add_comm, add_left_comm, add_assoc]
   rw [hSwitch] at hEast
-  change B.1 (x + e₁) (x + e₂) +
-      B.1 (x + e₂) (x + e₁ + e₂) =
-    B.1 (x + e₁) (x + e₁ + e₂) at hCommon
-  change B.1 (x + e₁) (x + e₁ + e₂) =
-      ω (x + e₁) + max (B.1 (x + e₁ + e₁) (x + e₁ + e₂)) 0 at hNorth
-  change B.1 (x + e₂) (x + e₁ + e₂) =
-      ω (x + e₂) + max (-B.1 (x + e₁ + e₂) (x + e₂ + e₂)) 0 at hEast
+  change B.val (x + e₁) (x + e₂) +
+      B.val (x + e₂) (x + e₁ + e₂) =
+    B.val (x + e₁) (x + e₁ + e₂) at hCommon
+  change B.val (x + e₁) (x + e₁ + e₂) =
+      ω (x + e₁) + max (B.val (x + e₁ + e₁) (x + e₁ + e₂)) 0 at hNorth
+  change B.val (x + e₂) (x + e₁ + e₂) =
+      ω (x + e₂) + max (-B.val (x + e₁ + e₂) (x + e₂ + e₂)) 0 at hEast
   linarith only [hCommon, hNorth, hEast]
 
 /--

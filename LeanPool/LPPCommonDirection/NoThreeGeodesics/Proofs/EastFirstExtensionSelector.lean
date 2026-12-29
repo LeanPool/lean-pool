@@ -70,7 +70,7 @@ theorem measurable_eastFirstExtension {u : Lattice} {d : ℕ × ℕ} (σ : Path 
     have hendpoint : Measurable endpoint := measurable_of_countable endpoint
     have hiter := measurable_greedyPathIter (⟨d, σ⟩ : ExtensionPath u) (n - (d.1 + d.2))
     have h : (fun ω : ExtendableEnvironment σ => eastFirstExtension σ ω n) =
-        fun ω => endpoint ((greedyPathStep ω.1)^[n - (d.1 + d.2)] ⟨d, σ⟩) := by
+        fun ω => endpoint ((greedyPathStep ω.val)^[n - (d.1 + d.2)] ⟨d, σ⟩) := by
       funext ω
       exact eastFirstExtension_after_prefix σ ω n hn
     rw [h]
@@ -186,7 +186,7 @@ theorem Proof.eastFirstExtension_spec {u : Lattice} {d : ℕ × ℕ} (σ : Path 
     MeasurableSet (extendableEnvironments σ) ∧
     Measurable (eastFirstExtension σ) ∧
     (∀ ω : ExtendableEnvironment σ,
-      eastFirstExtension σ ω ∈ 𝒢[ω.1,u] ∧ IsPrefix σ (eastFirstExtension σ ω)) ∧
+      eastFirstExtension σ ω ∈ 𝒢[ω.val,u] ∧ IsPrefix σ (eastFirstExtension σ ω)) ∧
     ∀ z : Lattice,
       (∀ ω : WeightEnvironment,
         IsExtendablePrefix ω (σ.translate z) ↔ IsExtendablePrefix (shiftEnvironment z ω) σ) ∧

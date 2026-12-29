@@ -122,14 +122,14 @@ theorem eventually_west_of_strict_face_order
     (left right : Direction → Direction)
     (hInterval : ∀ ξ η : Direction,
       η ∈ 𝒰[g, ξ] ↔
-        (left ξ).1.1 ≤ η.1.1 ∧ η.1.1 ≤ (right ξ).1.1)
+        (left ξ).val.1 ≤ η.val.1 ∧ η.val.1 ≤ (right ξ).val.1)
     (ω : WeightEnvironment) (y : Lattice)
     (ξ ζ : Direction) (π ρ : ℕ → Lattice)
     (hπGeo : GeodesicGeometry.IsSemiInfiniteGeodesic ω y π)
     (hπDir : IsFaceDirected g ξ π)
     (hρGeo : GeodesicGeometry.IsSemiInfiniteGeodesic ω y ρ)
     (hρDir : IsFaceDirected g ζ ρ)
-    (hGap : (right ξ).1.1 < (left ζ).1.1) :
+    (hGap : (right ξ).val.1 < (left ζ).val.1) :
     ∃ N : ℕ, ∀ n : ℕ, N ≤ n → (π n).1 < (ρ n).1 := by
   -- The face bounds control the limsup and liminf of the normalized coordinates.
   let a : ℕ → ℝ := fun n => (((π n).1 - y.1 : ℤ) : ℝ) / (n : ℝ)
@@ -153,10 +153,10 @@ theorem eventually_west_of_strict_face_order
   have hbBounded : (atTop : Filter ℕ).IsBoundedUnder (· ≥ ·) b :=
     isBoundedUnder_of_eventually_ge (Eventually.of_forall fun n => (hρData.1 n).1)
   -- A midpoint in the face gap eventually separates the two ratios.
-  let m : ℝ := (((right ξ).1.1 : ℝ) + ((left ζ).1.1 : ℝ)) / 2
-  have hGapReal : ((right ξ).1.1 : ℝ) < ((left ζ).1.1 : ℝ) := by exact_mod_cast hGap
-  have hRightLt : ((right ξ).1.1 : ℝ) < m := by dsimp [m]; linarith
-  have hLtLeft : m < ((left ζ).1.1 : ℝ) := by dsimp [m]; linarith
+  let m : ℝ := (((right ξ).val.1 : ℝ) + ((left ζ).val.1 : ℝ)) / 2
+  have hGapReal : ((right ξ).val.1 : ℝ) < ((left ζ).val.1 : ℝ) := by exact_mod_cast hGap
+  have hRightLt : ((right ξ).val.1 : ℝ) < m := by dsimp [m]; linarith
+  have hLtLeft : m < ((left ζ).val.1 : ℝ) := by dsimp [m]; linarith
   have hA : ∀ᶠ n in atTop, a n < m :=
     eventually_lt_of_limsup_lt (lt_of_le_of_lt hπBounds.2 hRightLt) haBounded
   have hB : ∀ᶠ n in atTop, m < b n :=

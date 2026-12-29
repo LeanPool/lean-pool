@@ -76,12 +76,12 @@ private theorem supportFace_eq_singleton_of_strictConcavity
   constructor
   · intro hη
     have hηsupport : SupportsAt g η h.val := hη
-    have hηmem : quadrantInclusion η.1 ∈ quadrantInclusion '' closedUnitDirections := by
-      exact ⟨η.1, η.2.2.2, rfl⟩
+    have hηmem : quadrantInclusion η.val ∈ quadrantInclusion '' closedUnitDirections := by
+      exact ⟨η.val, η.property.2.2, rfl⟩
     have hηmax := supportObjective_isMaxOn g η h hηsupport
     have hξmax := supportObjective_isMaxOn g ξ h hξ
     have hpoints := hFstrict.eq_of_isMaxOn hηmax hξmax hηmem hξmem
-    have hcoords : η.1 = ξ.val := by
+    have hcoords : η.val = ξ.val := by
       have hcoords := congrArg toQuadrant hpoints
       simpa only [toQuadrant_quadrantInclusion] using hcoords
     apply Subtype.ext
@@ -100,10 +100,10 @@ theorem directionSupportFaces_eq_singleton_of_strictConcavity
     (hstrict : StrictConcaveOn ℝ (quadrantInclusion '' closedUnitDirections)
       (quadrantExtension g))
     (ζ : {q : Quadrant // q ∈ closedUnitDirections}) :
-    directionSupportFaces μ g hShape ζ = {ζ.1} := by
-  by_cases hInterior : 0 < ζ.1.1 ∧ 0 < ζ.1.2
-  · let ξ : InteriorDirection := ⟨ζ.1, ⟨hInterior.1, hInterior.2, by
-      exact ζ.2⟩⟩
+    directionSupportFaces μ g hShape ζ = {ζ.val} := by
+  by_cases hInterior : 0 < ζ.val.1 ∧ 0 < ζ.val.2
+  · let ξ : InteriorDirection := ⟨ζ.val, ⟨hInterior.1, hInterior.2, by
+      exact ζ.property⟩⟩
     -- Strict concavity pins each one-sided support face to the contact direction.
     have htilts := oneSidedSupportTilt_supports_and_extreme μ g hShape ξ
     have hfalse : supportFace g (oneSidedSupportTilt μ g hShape ξ false) = {ξ} := by
@@ -132,36 +132,36 @@ theorem normalizedRay_tendsto_of_strictConcavity_and_directedInto
     (hsteps : IsUpRightRay π)
     (hdirected : IsDirectedInto π (directionSupportFaces μ g hShape ζ)) :
     Tendsto (fun n : ℕ => (((π n).1 : ℝ) / (n : ℝ), ((π n).2 : ℝ) / (n : ℝ)))
-      atTop (𝓝 (quadrantInclusion ζ.1)) := by
+      atTop (𝓝 (quadrantInclusion ζ.val)) := by
   have hfaces := directionSupportFaces_eq_singleton_of_strictConcavity
     μ g hShape hstrict ζ
-  have hsum : (ζ.1.1 : ℝ) + (ζ.1.2 : ℝ) = 1 := by
-    exact ζ.2
+  have hsum : (ζ.val.1 : ℝ) + (ζ.val.2 : ℝ) = 1 := by
+    exact ζ.property
   -- Directedness and the singleton support set identify every normalized cluster point.
   have hcluster : ∀ η : ℝ × ℝ,
       MapClusterPt η atTop
         (fun n : ℕ => (((π n).1 : ℝ) / (n : ℝ), ((π n).2 : ℝ) / (n : ℝ))) →
-      η = ((ζ.1.1 : ℝ), 1 - (ζ.1.1 : ℝ)) := by
+      η = ((ζ.val.1 : ℝ), 1 - (ζ.val.1 : ℝ)) := by
     intro η hη
-    have himage : η ∈ quadrantInclusion '' ({ζ.1} : Set Quadrant) := by
+    have himage : η ∈ quadrantInclusion '' ({ζ.val} : Set Quadrant) := by
       simpa only [hfaces] using hdirected η hη
     rcases himage with ⟨q, hq, hcoords⟩
-    have hqeq : q = ζ.1 := Set.mem_singleton_iff.mp hq
+    have hqeq : q = ζ.val := Set.mem_singleton_iff.mp hq
     subst q
-    have hfirst : η.1 = (ζ.1.1 : ℝ) := (congrArg Prod.fst hcoords).symm
-    have hsecond : η.2 = (ζ.1.2 : ℝ) := (congrArg Prod.snd hcoords).symm
+    have hfirst : η.1 = (ζ.val.1 : ℝ) := (congrArg Prod.fst hcoords).symm
+    have hsecond : η.2 = (ζ.val.2 : ℝ) := (congrArg Prod.snd hcoords).symm
     apply Prod.ext
     · exact hfirst
     · rw [hsecond]
       linarith
   -- Boundedness and a unique cluster point give convergence of the rooted up-right ray.
   have hlimit := ordinary_ray_normalized_tendsto_of_unique_cluster
-    x π hstart hsteps (ζ.1.1 : ℝ) hcluster
-  have htarget : quadrantInclusion ζ.1 =
-      ((ζ.1.1 : ℝ), 1 - (ζ.1.1 : ℝ)) := by
+    x π hstart hsteps (ζ.val.1 : ℝ) hcluster
+  have htarget : quadrantInclusion ζ.val =
+      ((ζ.val.1 : ℝ), 1 - (ζ.val.1 : ℝ)) := by
     apply Prod.ext
     · rfl
-    · change (ζ.1.2 : ℝ) = 1 - (ζ.1.1 : ℝ)
+    · change (ζ.val.2 : ℝ) = 1 - (ζ.val.1 : ℝ)
       linarith
   rw [htarget]
   exact hlimit

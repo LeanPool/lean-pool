@@ -129,7 +129,7 @@ theorem exists_forwardWeightSigma_version_rightmostCocyclePath
       μ north east ray gNorth hgNorth hNorthVersion gEast hgEast hEastVersion
   intro u
   let F : Environment → (ℕ → Lattice) := fun ω n =>
-    gQuadrant (fun z : quadrant => ω (u + z.1)) n + u
+    gQuadrant (fun z : quadrant => ω (u + z.val)) n + u
   refine ⟨F, ?_, ?_⟩
   -- Each retained translated coordinate is an original northeast weight.
   · have hFMeas : @Measurable Environment (ℕ → Lattice)
@@ -165,7 +165,7 @@ theorem exists_forwardWeightSigma_version_rightmostCocyclePath
       exact ae_all_iff.mpr fun x => ae_all_iff.mpr fun y => hB.1.2.1 x y u
     have hShiftedZeroVersion : ∀ᵐ ω ∂P,
         ray (environmentTranslationEquiv u ω) =
-          gQuadrant (fun z : quadrant => ω (u + z.1)) := by
+          gQuadrant (fun z : quadrant => ω (u + z.val)) := by
       have hShifted :=
         (measurePreserving_environmentTranslationEquiv μ u).quasiMeasurePreserving.ae
           hZeroVersion
@@ -186,7 +186,7 @@ theorem exists_forwardWeightSigma_version_rightmostCocyclePath
       rw [hStart] at hTranslate
       simpa only [ray] using hTranslate
     have hVersionAtN : ray (environmentTranslationEquiv u ω) n =
-        gQuadrant (fun z : quadrant => ω (u + z.1)) n := by
+        gQuadrant (fun z : quadrant => ω (u + z.val)) n := by
       simpa only [ray, environmentTranslationEquiv_apply] using
         congrArg (fun p : ℕ → Lattice => p n) hzero
     rw [hVersionAtN] at hPath

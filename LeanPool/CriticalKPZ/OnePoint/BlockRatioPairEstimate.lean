@@ -712,11 +712,11 @@ private theorem setIntegral_familyTerm_mul_eq_pairFactorIntegrals {r s : ℕ}
     intro x
     cases x with
     | inl c =>
-        change Integrable (pairComponentFactor β t F G c.1) disorderLaw
-        exact integrable_pairComponentFactor β t ht hF hG c.1
+        change Integrable (pairComponentFactor β t F G c.val) disorderLaw
+        exact integrable_pairComponentFactor β t ht hF hG c.val
     | inr i =>
-        change Integrable (pairGoodBlockFactor β t i.1) disorderLaw
-        exact integrable_pairGoodBlockFactor β t i.1
+        change Integrable (pairGoodBlockFactor β t i.val) disorderLaw
+        exact integrable_pairGoodBlockFactor β t i.val
   rw [← integral_indicator hgoodMeas]
   calc
     ∫ ω, (blockGoodSet β t r s).indicator
@@ -754,11 +754,11 @@ private theorem abs_pairFactor_integral_product (β : ℝ) (t : ℕ → ℕ)
           ∏ i ∈ pairUncoveredBlocks r s F G,
             |∫ ω, pairGoodBlockFactor β t i ω ∂disorderLaw| := by
   have hCattach (f : ℕ × ℕ → ℝ) :
-      ∏ c : pairComponentIndex r s F G, f c.1 =
+      ∏ c : pairComponentIndex r s F G, f c.val =
         ∏ c ∈ pairComponents r s F G, f c := by
     rw [Finset.univ_eq_attach, Finset.prod_attach]
   have hUattach (f : ℕ → ℝ) :
-      ∏ i : pairUncoveredIndex r s F G, f i.1 =
+      ∏ i : pairUncoveredIndex r s F G, f i.val =
         ∏ i ∈ pairUncoveredBlocks r s F G, f i := by
     rw [Finset.univ_eq_attach, Finset.prod_attach]
   have hprod :

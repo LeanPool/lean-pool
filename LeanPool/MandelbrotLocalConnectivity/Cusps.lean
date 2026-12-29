@@ -79,7 +79,7 @@ lemma Cov.exists_injOn {q : ℂ → ℂ} {U X : Set ℂ} (h : Cov q U X) {u : �
   obtain ⟨e, he, hq⟩ := h.cover.isLocalHomeomorphOn ⟨u, hu⟩ hX
   refine ⟨Subtype.val '' e.source, h.isOpen.isOpenMap_subtypeVal _ e.open_source, ⟨_, he, rfl⟩,
       ?_, ?_⟩
-  · rintro _ ⟨x, -, rfl⟩; exact x.2
+  · rintro _ ⟨x, -, rfl⟩; exact x.property
   · rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩ hxy
     have : e x = e y := by rw [← hq]; exact hxy
     rw [e.injOn hx hy this]
@@ -103,11 +103,11 @@ lemma Cov.homotopy {q : ℂ → ℂ} {U X : Set ℂ} (h : Cov q U X) {A : Type*}
     (hf₀.subtype_mk _).subtype_mk _⟩
   have H0 : ∀ a, H' (0, a) = X.restrictPreimage (U.domRestrict q) (f' a) := fun a => Subtype.ext
       (h0 a)
-  have hl : ∀ x, q ((cov.liftHomotopy H' f' H0 x).1.1) = H x := fun x =>
+  have hl : ∀ x, q ((cov.liftHomotopy H' f' H0 x).val.val) = H x := fun x =>
     congrArg Subtype.val (congrFun (cov.liftHomotopy_lifts H' f' H0) x)
   have hz : ∀ a, (cov.liftHomotopy H' f' H0 (0, a)) = f' a := cov.liftHomotopy_zero H' f' H0
-  refine ⟨fun x => (cov.liftHomotopy H' f' H0 x).1.1, by fun_prop, fun x => (cov.liftHomotopy H'
-      f' H0 x).1.2,
+  refine ⟨fun x => (cov.liftHomotopy H' f' H0 x).val.val, by fun_prop, fun x => (cov.liftHomotopy H'
+      f' H0 x).val.property,
     hl, fun a => by simp only [hz]; rfl, fun a ha t => ?_⟩
   have h2 : (fun t : I => cov.liftHomotopy H' f' H0 (t, a)) = fun _ => f' a := by
     refine cov.eq_of_comp_eq (by fun_prop) continuous_const ?_ 0 (hz a)
@@ -128,7 +128,7 @@ theorem Cov.lift {q : ℂ → ℂ} {U X : Set ℂ} (h : Cov q U X) {Ω : Set ℂ
     (hqb : q b = f z₀) :
     ∃ F : ℂ → ℂ, DifferentiableOn ℂ F Ω ∧ MapsTo F Ω U ∧ (∀ z ∈ Ω, q (F z) = f z) ∧ F z₀ = b := by
   have hmem : ∀ x : I × Ω, z₀ + ((x.1 : ℝ) : ℂ) * (x.2 - z₀) ∈ Ω := fun x => by
-    have := hc hz₀ x.2.2 (sub_nonneg.2 x.1.2.2) x.1.2.1 (by ring)
+    have := hc hz₀ x.2.property (sub_nonneg.2 x.1.property.2) x.1.property.1 (by ring)
     convert this using 1
     simp only [Complex.real_smul]; push_cast; ring
   obtain ⟨K, hK, hKU, hqK, -, hKc⟩ := h.homotopy (A := Ω)
@@ -140,7 +140,7 @@ theorem Cov.lift {q : ℂ → ℂ} {U X : Set ℂ} (h : Cov q U X) {Ω : Set ℂ
   have hF : ∀ z (hz : z ∈ Ω), F z = K (1, ⟨z, hz⟩) := fun z hz => dite_eq_left hz
   have hFc : ContinuousOn F Ω := by
     rw [continuousOn_iff_continuous_domRestrict]
-    have : Ω.domRestrict F = fun z => K (1, z) := funext fun z => hF z z.2
+    have : Ω.domRestrict F = fun z => K (1, z) := funext fun z => hF z z.property
     rw [this]; fun_prop
   have hFq : ∀ z ∈ Ω, q (F z) = f z := fun z hz => by rw [hF z hz, hqK]; simp
   have hFU : MapsTo F Ω U := fun z hz => by rw [hF z hz]; exact hKU _
@@ -192,11 +192,11 @@ theorem Cov.lift_puncture {q : ℂ → ℂ} {U X : Set ℂ} (h : Cov q U X) {a :
     rw [← h5, h1]; exact hfX z h4 hz
   let A : Set ℂ := ball 0 R \ {0}
   let s : I × A → ℝ := fun x => (1 - x.1) * min 1 (ε / ‖(x.2 : ℂ)‖) + x.1
-  have hA : ∀ x : A, 0 < ‖(x : ℂ)‖ := fun x => norm_pos_iff.2 x.2.2
+  have hA : ∀ x : A, 0 < ‖(x : ℂ)‖ := fun x => norm_pos_iff.2 x.property.2
   have hs1 : ∀ x, 0 < s x ∧ s x ≤ 1 := fun x => by
     have h1 : 0 < min 1 (ε / ‖(x.2 : ℂ)‖) := lt_min one_pos (div_pos hε (hA _))
     have h2 : min 1 (ε / ‖(x.2 : ℂ)‖) ≤ 1 := min_le_left _ _
-    have h3 := x.1.2.1; have h4 := x.1.2.2
+    have h3 := x.1.property.1; have h4 := x.1.property.2
     simp only [s]
     constructor
     · rcases h3.eq_or_lt with h5 | h5
@@ -211,12 +211,12 @@ theorem Cov.lift_puncture {q : ℂ → ℂ} {U X : Set ℂ} (h : Cov q U X) {a :
       fun x => by
     have h1 := hs1 x
     constructor
-    · have h2 : ‖(x.2 : ℂ)‖ < R := by simpa using x.2.2.1
+    · have h2 : ‖(x.2 : ℂ)‖ < R := by simpa using x.2.property.1
       rw [mem_ball, dist_eq_norm, add_sub_cancel_left, norm_mul, Complex.norm_real,
           Real.norm_of_nonneg h1.1.le]
       nlinarith [hA x.2]
     · simp only [ne_eq, add_eq_left, mul_eq_zero, Complex.ofReal_eq_zero, not_or]
-      exact ⟨h1.1.ne', x.2.2.2⟩
+      exact ⟨h1.1.ne', x.2.property.2⟩
   have hs0 : ∀ a : A, ‖(s (0, a) : ℂ) * a‖ ≤ ε := fun a => by
     rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (hs1 _).1.le]
     simp only [s, Icc.coe_zero, sub_zero, one_mul, add_zero]
@@ -260,8 +260,8 @@ theorem Cov.lift_puncture {q : ℂ → ℂ} {U X : Set ℂ} (h : Cov q U X) {a :
       (fun s hs => hFq s hs.1) fun s hs => ?_
     · rw [continuousOn_iff_continuous_domRestrict]
       have : (ball z₀ R \ {z₀}).domRestrict F = fun z : ↥(ball z₀ R \ {z₀}) =>
-          K (1, ⟨(z : ℂ) - z₀, hAm z z.2.1 z.2.2⟩) :=
-        funext fun z => hF z (hAm z z.2.1 z.2.2)
+          K (1, ⟨(z : ℂ) - z₀, hAm z z.property.1 z.property.2⟩) :=
+        funext fun z => hF z (hAm z z.property.1 z.property.2)
       rw [this]
       refine hK.comp (continuous_const.prodMk (Continuous.subtype_mk (by fun_prop) _))
     · have h1 : q (F s) ∈ X := by rw [hFq s hs.1]; exact hfX s hs.1 hs.2
@@ -645,10 +645,11 @@ lemma cuspChart_id : CuspChart ({0} ∪ (ball (0 : ℂ) 1)ᶜ) 0 id := by
     hO.preimage continuous_subtypeVal
   refine IsCoveringMapOn.of_isCoveringMap_restrictPreimage _ hO hO' ?_
   have : IsCoveringMap (fun x : (((ball (0 : ℂ) 1 \ {0}).domRestrict id) ⁻¹' (ball (0 : ℂ)
-      1 \ {0})) => x.1) := by
+      1 \ {0})) => x.val) := by
     let ψ : (((ball (0 : ℂ) 1 \ {0}).domRestrict id) ⁻¹' (ball (0 : ℂ) 1 \ {0})) ≃ₜ (ball (0 : ℂ)
         1 \ {0} : Set ℂ) :=
-      ⟨⟨fun x => x.1, fun x => ⟨x, x.2⟩, fun _ => rfl, fun _ => rfl⟩, by fun_prop, by fun_prop⟩
+      ⟨⟨fun x => x.val, fun x => ⟨x, x.property⟩, fun _ => rfl, fun _ => rfl⟩, by fun_prop,
+          by fun_prop⟩
     exact (IsCoveringMap.comp_homeomorph_iff (f := id) ψ).2 isCov_id
   exact this
 
@@ -1811,7 +1812,7 @@ lemma exists_inv_mul_exp {g : ℂ → ℂ} {ρ G κ η : ℝ} (hρ : 0 < ρ) (hg
       refine ⟨by rw [← NNReal.coe_lt_coe]; norm_num, LipschitzWith.of_dist_le_mul fun t s => ?_⟩
       rw [Subtype.dist_eq, Subtype.dist_eq, dist_eq_norm, dist_eq_norm]
       simp only [MapsTo.val_restrict_apply]
-      have ht := hsub t.2; have hs := hsub s.2
+      have ht := hsub t.property; have hs := hsub s.property
       have h2 := lipschitz_of_deriv hg (fun t ht => (hb t ht).2) ht hs
       have h3 : ‖g t - g s‖ ≤ 1 := by
         have := norm_sub_le (g t - κ) (g s - κ)
@@ -4013,7 +4014,7 @@ theorem Univ.unfold (h : Univ X P) (hX : IsOpen X) (hs : ∀ x ∈ X, ∃ z ∈ 
       (ball 0 1) ∧
       (∀ z ∈ ball (0 : ℂ) 1, P (γ z) = P z) ∧ γ w = 0 ∧ InjOn γ (ball 0 1) ∧
       ∀ x ∈ ball (0 : ℂ) 1, ∀ y ∈ ball (0 : ℂ) 1, pd (γ x) (γ y) = pd x y := fun w =>
-    h.deck w.2.1 h00 (by rw [h0, w.2.2])
+    h.deck w.property.1 h00 (by rw [h0, w.property.2])
   choose γ g1 g2 g3 g4 g5 g6 using hdeck
   have hdγ : ∀ w, ∀ z ∈ ball (0 : ℂ) 1, DifferentiableAt ℂ (γ w) z := fun w z hz =>
     (g1 w).differentiableAt (isOpen_ball.mem_nhds hz)
@@ -4054,7 +4055,7 @@ theorem Univ.unfold (h : Univ X P) (hX : IsOpen X) (hs : ∀ x ∈ X, ∃ z ∈ 
         rw [lintegral_image_holo (hSm n) (fun z hz => hdγ w z (hSb n hz)) ((g5 w).mono (hSb n))]
         refine setLIntegral_congr_fun (hSm n) fun z hz => ?_
         have hzb := hSb n hz
-        have e1 := g6 w w w.2.1 z hzb
+        have e1 := g6 w w w.property.1 z hzb
         rw [g4, pd_zero] at e1
         rw [e1, ← hiso w z hzb]; ring
     _ = ∑' q : ℕ × fib P v, ∫⁻ z in γ q.2 '' S q.1, k ‖z‖ * dsq z := (_root_.tsum_prod
@@ -4078,8 +4079,8 @@ theorem Univ.unfold (h : Univ X P) (hX : IsOpen X) (hs : ∀ x ∈ X, ∃ z ∈ 
           subst hzz
           have h5 := h.lift_unique (g1 w') (g1 w) (g2 w') (fun y hy => by rw [g3 w' y hy,
               g3 w y hy]) hzb heq
-          have h6 : γ w' w = 0 := by rw [h5 w.2.1, g4]
-          have h7 : (w : ℂ) = w' := g5 w' w.2.1 w'.2.1 (by rw [h6, g4])
+          have h6 : γ w' w = 0 := by rw [h5 w.property.1, g4]
+          have h7 : (w : ℂ) = w' := g5 w' w.property.1 w'.property.1 (by rw [h6, g4])
           exact hne (by rw [Subtype.ext h7])
     _ ≤ _ := lintegral_mono_set (iUnion_subset fun q => by
         rintro _ ⟨z, hz, rfl⟩; exact g2 _ (hSb _ hz))
@@ -4456,7 +4457,7 @@ theorem lemma_3_1_core (hU : Uniformization) (E : Finset ℂ) (hE : (E : Set ℂ
       refine (hP.log_ratio_le hXo hΩu hz hzv).trans (le_of_eq ?_)
       congr 1; ext w
       rw [hk]; simp only
-      rw [ite_eq_left (hzO w w.2)]
+      rw [ite_eq_left (hzO w w.property)]
     · rw [hH, indicator_of_notMem hzA]; exact zero_le
   refine le_trans (le_of_eq ?_) (hun.trans (radial_integral h0 h1))
   have h3 : ∀ x, H x * ENNReal.ofReal (lam X x ^ 2) = A.indicator (fun x =>

@@ -37,11 +37,11 @@ theorem competition_interface_properties
     (hμ : NotAPointMass μ)
     (hneg : HasNegativePartMomentAbove μ 2)
     (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1) :
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val) :
     ∀ᵐ ω ∂weightLaw μ,
       (∀ y : Lattice,
         Tendsto (normalizedCompetitionInterface ω y) atTop
-          (𝓝 (quadrantInclusion (competitionDirection ω y).1)) ∧
+          (𝓝 (quadrantInclusion (competitionDirection ω y).val)) ∧
         𝒰[g, competitionDirection ω y] = {competitionDirection ω y} ∧
         ∀ ξ : Direction, HasInitialSplit ω g ξ y ↔ ξ = competitionDirection ω y) ∧
       (∀ u : Lattice,

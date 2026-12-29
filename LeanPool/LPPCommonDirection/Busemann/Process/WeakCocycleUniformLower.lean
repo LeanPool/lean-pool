@@ -91,7 +91,7 @@ theorem ae_uniform_recovering_cocycle_lower_of_negative_moment
     obtain ⟨Q, hQ, hConnector⟩ :=
       ae_eventually_lastPassage_from_dyadic_grid_lower μ hμ p hp hMoment δ hδ
     have hAllConnectors := ae_all_iff.mpr (fun q : {q : ℕ // Q ≤ q} =>
-      hEnv.quasiMeasurePreserving.ae (hConnector q.1 q.2))
+      hEnv.quasiMeasurePreserving.ae (hConnector q.val q.property))
     filter_upwards [hRays, hAllConnectors, hB.2.2, hRec] with s hs hc ha hr
     -- Choose the mesh after sampling the two invariant drift coordinates.
     obtain ⟨q₀, hq₀⟩ := exists_nat_gt ((|u 0 s| + |u 1 s|) / δ)

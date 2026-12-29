@@ -39,8 +39,8 @@ theorem unitTime_surjective {L R : ℝ} (h : L < R) :
   intro t
   have hd : 0 < R - L := sub_pos.mpr h
   let u : Icc (0 : ℝ) 1 := ⟨(t.val - L) / (R - L),
-    div_nonneg (sub_nonneg.mpr t.2.1) hd.le,
-    (div_le_one hd).mpr (sub_le_sub_right t.2.2 L)⟩
+    div_nonneg (sub_nonneg.mpr t.property.1) hd.le,
+    (div_le_one hd).mpr (sub_le_sub_right t.property.2 L)⟩
   refine ⟨u, Subtype.ext ?_⟩
   change L + (R - L) * ((t.val - L) / (R - L)) = t.val
   field_simp [hd.ne']
@@ -483,8 +483,8 @@ theorem scalar_ordered_coupling_of_unit_time {L R : ℝ} (hLR : L < R)
   have hUm := (continuous_bridgeTimeChange hLR).measurable
   -- Read both coupled paths back along the inverse clock on the requested interval.
   let τ : C(Icc L R, Icc (0 : ℝ) 1) := ⟨fun t => ⟨(t.val - L) / (R - L),
-    div_nonneg (sub_nonneg.mpr t.2.1) (sub_nonneg.mpr hLR.le),
-    (div_le_one (sub_pos.mpr hLR)).mpr (sub_le_sub_right t.2.2 L)⟩,
+    div_nonneg (sub_nonneg.mpr t.property.1) (sub_nonneg.mpr hLR.le),
+    (div_le_one (sub_pos.mpr hLR)).mpr (sub_le_sub_right t.property.2 L)⟩,
     Continuous.subtype_mk (by fun_prop) _⟩
   let back := fun q : C(Icc (0 : ℝ) 1, ℝ) => q.comp τ
   have hback : Measurable back := (ContinuousMap.continuous_precomp τ).measurable

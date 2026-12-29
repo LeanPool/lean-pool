@@ -64,7 +64,7 @@ theorem weak_tilt_continuity_of_strict_sides
     have ha : Tendsto (fun n => D (a n)) atTop (𝓝 h) :=
       tendsto_subtype_rng.mpr hla
     let lo : ℕ → SupportTilt g := fun n =>
-      if (v n).1.1 < h.val.1 then v n else D (a n)
+      if (v n).val.1 < h.val.1 then v n else D (a n)
     have hloSide (n : ℕ) : (lo n).val.1 < h.val.1 := by
       dsimp only [lo]
       split_ifs with hn
@@ -77,9 +77,9 @@ theorem weak_tilt_continuity_of_strict_sides
     filter_upwards [hLowerLimit U hU] with n hn
     change Bminus (lo n) x y s ∈ U at hn
     change Bminus (v n) x y s ∈ U
-    by_cases hstrict : (v n).1.1 < h.val.1
+    by_cases hstrict : (v n).val.1 < h.val.1
     · simpa only [lo, ite_eq_left hstrict] using hn
-    · have hfirst : (v n).1.1 = h.val.1 :=
+    · have hfirst : (v n).val.1 = h.val.1 :=
         le_antisymm (hv n) (le_of_not_gt hstrict)
       have hsame : v n = h := (supportTilt_coordinate_order g hhom (v n) h).2 hfirst
       rw [hsame]
@@ -89,7 +89,7 @@ theorem weak_tilt_continuity_of_strict_sides
     have hb : Tendsto (fun n => D (b n)) atTop (𝓝 h) :=
       tendsto_subtype_rng.mpr hlb
     let hi : ℕ → SupportTilt g := fun n =>
-      if h.val.1 < (v n).1.1 then v n else D (b n)
+      if h.val.1 < (v n).val.1 then v n else D (b n)
     have hhiSide (n : ℕ) : h.val.1 < (hi n).val.1 := by
       dsimp only [hi]
       split_ifs with hn
@@ -102,9 +102,9 @@ theorem weak_tilt_continuity_of_strict_sides
     filter_upwards [hUpperLimit U hU] with n hn
     change Bplus (hi n) x y s ∈ U at hn
     change Bplus (v n) x y s ∈ U
-    by_cases hstrict : h.val.1 < (v n).1.1
+    by_cases hstrict : h.val.1 < (v n).val.1
     · simpa only [hi, ite_eq_left hstrict] using hn
-    · have hfirst : h.val.1 = (v n).1.1 :=
+    · have hfirst : h.val.1 = (v n).val.1 :=
         le_antisymm (hv n) (le_of_not_gt hstrict)
       have hsame : h = v n := (supportTilt_coordinate_order g hhom h (v n)).2 hfirst
       rw [← hsame]

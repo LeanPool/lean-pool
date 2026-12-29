@@ -103,18 +103,18 @@ private theorem covariance_log_profile_le_joint (β : ℝ)
   classical
   let Ix := {w : Site // w ∈ A}
   let Iy := {w : Site // w ∈ B}
-  let wx : Ix → Site := fun z => z.1
-  let wy : Iy → Site := fun z => z.1
+  let wx : Ix → Site := fun z => z.val
+  let wy : Iy → Site := fun z => z.val
   let cx : Ix × (Fin (b - a) → Fin 4) → ℝ := fun p =>
-    ν p.1.1 * ((4 : ℝ)⁻¹ ^ (b - a))
+    ν p.1.val * ((4 : ℝ)⁻¹ ^ (b - a))
   let cy : Iy × (Fin (d - c) → Fin 4) → ℝ := fun p =>
-    μ p.1.1 * ((4 : ℝ)⁻¹ ^ (d - c))
+    μ p.1.val * ((4 : ℝ)⁻¹ ^ (d - c))
   have hcx : ∀ p, 0 ≤ cx p := by
     intro p
-    exact mul_nonneg (hν0 p.1.1) (by positivity)
+    exact mul_nonneg (hν0 p.1.val) (by positivity)
   have hcy : ∀ p, 0 ≤ cy p := by
     intro p
-    exact mul_nonneg (hμ0 p.1.1) (by positivity)
+    exact mul_nonneg (hμ0 p.1.val) (by positivity)
   have hcxpos : ∃ p, 0 < cx p := by
     rcases hνpos with ⟨w, hw, hwpos⟩
     refine ⟨(⟨w, hw⟩, fun _ => 0), ?_⟩
@@ -525,14 +525,14 @@ private theorem covariance_log_profile_nonneg (β γ : ℝ)
   classical
   let Ix := {w : Site // w ∈ A}
   let Iy := {w : Site // w ∈ B}
-  let wx : Ix → Site := fun z => z.1
-  let wy : Iy → Site := fun z => z.1
+  let wx : Ix → Site := fun z => z.val
+  let wy : Iy → Site := fun z => z.val
   let cx : Ix × (Fin (b - a) → Fin 4) → ℝ := fun p =>
-    ν p.1.1 * ((4 : ℝ)⁻¹ ^ (b - a))
+    ν p.1.val * ((4 : ℝ)⁻¹ ^ (b - a))
   let cy : Iy × (Fin (d - c) → Fin 4) → ℝ := fun p =>
-    μ p.1.1 * ((4 : ℝ)⁻¹ ^ (d - c))
-  have hcx : ∀ p, 0 ≤ cx p := fun p => mul_nonneg (hν0 p.1.1) (by positivity)
-  have hcy : ∀ p, 0 ≤ cy p := fun p => mul_nonneg (hμ0 p.1.1) (by positivity)
+    μ p.1.val * ((4 : ℝ)⁻¹ ^ (d - c))
+  have hcx : ∀ p, 0 ≤ cx p := fun p => mul_nonneg (hν0 p.1.val) (by positivity)
+  have hcy : ∀ p, 0 ≤ cy p := fun p => mul_nonneg (hμ0 p.1.val) (by positivity)
   have hcxpos : ∃ p, 0 < cx p := by
     rcases hνpos with ⟨w, hw, hwpos⟩
     refine ⟨(⟨w, hw⟩, fun _ => 0), ?_⟩

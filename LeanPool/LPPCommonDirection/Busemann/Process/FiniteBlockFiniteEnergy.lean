@@ -176,10 +176,10 @@ theorem ae_finset_outside_condExp_pos_environmentLaw_of_isForwardMeasurable
   have hForwardFieldLeAmbient (u : Lattice) :
       forwardWeightSigma u ≤ (inferInstance : MeasurableSpace Environment) := by
     have hConeMeas :
-        Measurable (fun ω : Environment => fun z : {x : Lattice // u ≤ x} => ω z.1) := by
+        Measurable (fun ω : Environment => fun z : {x : Lattice // u ≤ x} => ω z.val) := by
       apply measurable_pi_iff.mpr
       intro z
-      exact measurable_environment_eval z.1
+      exact measurable_environment_eval z.val
     simpa only [forwardWeightSigma] using hConeMeas.comap_le
   have hBMeas (x y : Lattice) :
       Measurable (fun ω : Environment => B x y ω) := by

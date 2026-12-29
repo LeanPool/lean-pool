@@ -62,18 +62,18 @@ theorem brownianChamberKernel_spaced_inverse_horizon {n : ℕ} (a : ℝ≥0)
 `tendsto_inv_nhdsGT_zero` and `tendsto_pow_atTop`. -/
 theorem tendsto_spaced_inverse_times :
     Tendsto (fun ε : {ε : ℝ // 0 < ε} =>
-      (⟨ε.1, ε.2.le⟩ : ℝ≥0)⁻¹)
+      (⟨ε.val, ε.property.le⟩ : ℝ≥0)⁻¹)
       (comap Subtype.val (𝓝[>] (0 : ℝ))) atTop ∧
     Tendsto (fun ε : {ε : ℝ // 0 < ε} =>
-      ((⟨ε.1, ε.2.le⟩ : ℝ≥0)⁻¹) ^ 3)
+      ((⟨ε.val, ε.property.le⟩ : ℝ≥0)⁻¹) ^ 3)
       (comap Subtype.val (𝓝[>] (0 : ℝ))) atTop := by
   -- Coerce the inverse to the reals and apply the positive-side inverse limit.
   have h : Tendsto (fun ε : {ε : ℝ // 0 < ε} =>
-      (⟨ε.1, ε.2.le⟩ : ℝ≥0)⁻¹)
+      (⟨ε.val, ε.property.le⟩ : ℝ≥0)⁻¹)
       (comap Subtype.val (𝓝[>] (0 : ℝ))) atTop := by
     apply NNReal.tendsto_coe_atTop.mp
     have hc (ε : {ε : ℝ // 0 < ε}) :
-        (((⟨ε.1, ε.2.le⟩ : ℝ≥0)⁻¹ : ℝ≥0) : ℝ) = ε.1⁻¹ := by
+        (((⟨ε.val, ε.property.le⟩ : ℝ≥0)⁻¹ : ℝ≥0) : ℝ) = ε.val⁻¹ := by
       with_unfolding_all rfl
     have hi := (tendsto_inv_nhdsGT_zero.comp
         (tendsto_comap : Tendsto (Subtype.val : {ε : ℝ // 0 < ε} → ℝ)
@@ -89,9 +89,9 @@ strict-survival mass, by `brownianChamberKernel_spaced_inverse_horizon` and
 `brownianChamberKernel_mass_eventually_pos` (DOV `SS:brownian`). -/
 theorem brownianChamber_spaced_horizon_eventually {n : ℕ} (s : ℝ≥0) :
     ∀ᶠ ε : {ε : ℝ // 0 < ε} in comap Subtype.val (𝓝[>] (0 : ℝ)),
-      s < (⟨ε.1, ε.2.le⟩ : ℝ≥0)⁻¹ ∧
-      0 < brownianChamberKernel n (⟨ε.1, ε.2.le⟩ : ℝ≥0)⁻¹
-        (fun i : Fin n => ε.1 * (i : ℝ)) Set.univ := by
+      s < (⟨ε.val, ε.property.le⟩ : ℝ≥0)⁻¹ ∧
+      0 < brownianChamberKernel n (⟨ε.val, ε.property.le⟩ : ℝ≥0)⁻¹
+        (fun i : Fin n => ε.val * (i : ℝ)) Set.univ := by
   let x : BrownianChamber n := ⟨fun i : Fin n => (i : ℝ),
     by
       change StrictMono (fun i : Fin n => (i : ℝ))
@@ -103,10 +103,10 @@ theorem brownianChamber_spaced_horizon_eventually {n : ℕ} (s : ℝ≥0) :
     with ε hs hp
   refine ⟨hs, ?_⟩
   have he := brownianChamberKernel_spaced_inverse_horizon
-    (n := n) (⟨ε.1, ε.2.le⟩ : ℝ≥0) ε.2
-  have he' : brownianChamberKernel n (⟨ε.1, ε.2.le⟩ : ℝ≥0)⁻¹
-      (fun i : Fin n => ε.1 * (i : ℝ)) Set.univ =
-      brownianChamberKernel n ((⟨ε.1, ε.2.le⟩ : ℝ≥0)⁻¹ ^ 3)
+    (n := n) (⟨ε.val, ε.property.le⟩ : ℝ≥0) ε.property
+  have he' : brownianChamberKernel n (⟨ε.val, ε.property.le⟩ : ℝ≥0)⁻¹
+      (fun i : Fin n => ε.val * (i : ℝ)) Set.univ =
+      brownianChamberKernel n ((⟨ε.val, ε.property.le⟩ : ℝ≥0)⁻¹ ^ 3)
         (fun i : Fin n => (i : ℝ)) Set.univ := by
     convert he using 1 <;> with_unfolding_all rfl
   rw [he']
@@ -130,7 +130,7 @@ theorem brownianChamber_spaced_normalized_mass_eq {n : ℕ} (a : ℝ≥0) (ha : 
     exact Finset.prod_pow_eq_pow_sum Finset.univ (fun k : Fin n => k.val) (a : ℝ)
   rw [hprod]
   congr 1
-  have haR : 0 ≤ (a : ℝ) := a.2
+  have haR : 0 ≤ (a : ℝ) := a.val_nonneg
   have hsq : (Real.sqrt (a : ℝ)) ^ 2 = (a : ℝ) := Real.sq_sqrt haR
   have hc (b : ℝ≥0) : ((b⁻¹ : ℝ≥0) : ℝ) = ((b : ℝ)⁻¹) := by
     with_unfolding_all rfl
@@ -160,11 +160,11 @@ theorem brownianChamber_spaced_normalized_mass_tendsto {n : ℕ} :
       ((∏ j : Fin n, gaussianPDFReal 0 1 (y j)) * (Matrix.vandermonde y).det) /
         (∏ k : Fin n, (k.val.factorial : ℝ))) {y | StrictMono y} ∧
     Tendsto (fun ε : {ε : ℝ // 0 < ε} =>
-      (brownianChamberKernel n (⟨ε.1, ε.2.le⟩ : ℝ≥0)⁻¹
-        (fun i : Fin n => ε.1 * (i : ℝ)) Set.univ).toReal /
-      (((Real.sqrt ((⟨ε.1, ε.2.le⟩ : ℝ≥0)⁻¹ : ℝ≥0))⁻¹) ^
+      (brownianChamberKernel n (⟨ε.val, ε.property.le⟩ : ℝ≥0)⁻¹
+        (fun i : Fin n => ε.val * (i : ℝ)) Set.univ).toReal /
+      (((Real.sqrt ((⟨ε.val, ε.property.le⟩ : ℝ≥0)⁻¹ : ℝ≥0))⁻¹) ^
         (∑ k : Fin n, k.val) *
-        (Matrix.vandermonde (fun i : Fin n => ε.1 * (i : ℝ))).det))
+        (Matrix.vandermonde (fun i : Fin n => ε.val * (i : ℝ))).det))
       (comap Subtype.val (𝓝[>] (0 : ℝ)))
       (𝓝 (∫ y in {y : Fin n → ℝ | StrictMono y},
         ((∏ j : Fin n, gaussianPDFReal 0 1 (y j)) * (Matrix.vandermonde y).det) /
@@ -180,14 +180,14 @@ theorem brownianChamber_spaced_normalized_mass_tendsto {n : ℕ} :
   apply ht.congr'
   filter_upwards with ε
   have he := brownianChamber_spaced_normalized_mass_eq
-    (n := n) (⟨ε.1, ε.2.le⟩ : ℝ≥0) ε.2
+    (n := n) (⟨ε.val, ε.property.le⟩ : ℝ≥0) ε.property
   convert he.symm using 1 <;> with_unfolding_all rfl
 
 /-- Removing a fixed prefix from the inverse horizon leaves a divergent suffix,
 by `tendsto_spaced_inverse_times` (DOV `SS:brownian`). -/
 theorem tendsto_spaced_suffix_time (s : ℝ≥0) :
     Tendsto (fun ε : {ε : ℝ // 0 < ε} =>
-      ((⟨ε.1, ε.2.le⟩ : ℝ≥0)⁻¹ : ℝ≥0) - s)
+      ((⟨ε.val, ε.property.le⟩ : ℝ≥0)⁻¹ : ℝ≥0) - s)
       (comap Subtype.val (𝓝[>] (0 : ℝ))) atTop := by
   -- Bound the horizon below by the desired suffix bound plus the prefix.
   apply tendsto_atTop.2
@@ -204,8 +204,8 @@ theorem tendsto_spaced_suffix_time (s : ℝ≥0) :
 (DOV `SS:brownian`). -/
 theorem tendsto_spaced_sqrt_time_ratio (s : ℝ≥0) (d : ℕ) :
     Tendsto (fun ε : {ε : ℝ // 0 < ε} =>
-      (Real.sqrt ((⟨ε.1, ε.2.le⟩ : ℝ≥0)⁻¹ : ℝ≥0) /
-        Real.sqrt ((((⟨ε.1, ε.2.le⟩ : ℝ≥0)⁻¹ : ℝ≥0) - s : ℝ≥0) : ℝ)) ^ d)
+      (Real.sqrt ((⟨ε.val, ε.property.le⟩ : ℝ≥0)⁻¹ : ℝ≥0) /
+        Real.sqrt ((((⟨ε.val, ε.property.le⟩ : ℝ≥0)⁻¹ : ℝ≥0) - s : ℝ≥0) : ℝ)) ^ d)
       (comap Subtype.val (𝓝[>] (0 : ℝ))) (𝓝 1) := by
   -- The fixed-prefix time-ratio limit applies at the divergent suffix time.
   have h := (brownianChamber_sqrt_time_ratio_tendsto s d).comp
@@ -213,8 +213,8 @@ theorem tendsto_spaced_sqrt_time_ratio (s : ℝ≥0) (d : ℕ) :
   apply h.congr'
   filter_upwards [brownianChamber_spaced_horizon_eventually (n := 0) s] with ε hε
   dsimp only [Function.comp_def]
-  have ht : s + (((⟨ε.1, ε.2.le⟩ : ℝ≥0)⁻¹ : ℝ≥0) - s) =
-      ((⟨ε.1, ε.2.le⟩ : ℝ≥0)⁻¹ : ℝ≥0) := by
+  have ht : s + (((⟨ε.val, ε.property.le⟩ : ℝ≥0)⁻¹ : ℝ≥0) - s) =
+      ((⟨ε.val, ε.property.le⟩ : ℝ≥0)⁻¹ : ℝ≥0) := by
     rw [add_comm]
     with_unfolding_all exact tsub_add_cancel_of_le hε.1.le
   rw [ht]
@@ -227,26 +227,26 @@ theorem tendsto_spaced_survival_doob_density {n : ℕ} (s : ℝ≥0)
     (z : BrownianChamber n) :
     Tendsto (fun ε : {ε : ℝ // 0 < ε} =>
       ((brownianChamberKernel n
-        (((⟨ε.1, ε.2.le⟩ : ℝ≥0)⁻¹ : ℝ≥0) - s) z.1 Set.univ).toReal /
-        (Matrix.vandermonde z.1).det) /
-      ((brownianChamberKernel n (⟨ε.1, ε.2.le⟩ : ℝ≥0)⁻¹
-        (fun i : Fin n => ε.1 * (i : ℝ)) Set.univ).toReal /
-        (Matrix.vandermonde (fun i : Fin n => ε.1 * (i : ℝ))).det))
+        (((⟨ε.val, ε.property.le⟩ : ℝ≥0)⁻¹ : ℝ≥0) - s) z.val Set.univ).toReal /
+        (Matrix.vandermonde z.val).det) /
+      ((brownianChamberKernel n (⟨ε.val, ε.property.le⟩ : ℝ≥0)⁻¹
+        (fun i : Fin n => ε.val * (i : ℝ)) Set.univ).toReal /
+        (Matrix.vandermonde (fun i : Fin n => ε.val * (i : ℝ))).det))
       (comap Subtype.val (𝓝[>] (0 : ℝ))) (𝓝 1) := by
   let C := ∫ y in {y : Fin n → ℝ | StrictMono y},
     ((∏ j : Fin n, gaussianPDFReal 0 1 (y j)) * (Matrix.vandermonde y).det) /
       (∏ k : Fin n, (k.val.factorial : ℝ))
   let d := ∑ k : Fin n, k.val
   let q := fun ε : {ε : ℝ // 0 < ε} =>
-    ((⟨ε.1, ε.2.le⟩ : ℝ≥0)⁻¹ : ℝ≥0) - s
-  let T : {ε : ℝ // 0 < ε} → ℝ≥0 := fun ε => (⟨ε.1, ε.2.le⟩ : ℝ≥0)⁻¹
-  let x := fun ε : {ε : ℝ // 0 < ε} => fun i : Fin n => ε.1 * (i : ℝ)
+    ((⟨ε.val, ε.property.le⟩ : ℝ≥0)⁻¹ : ℝ≥0) - s
+  let T : {ε : ℝ // 0 < ε} → ℝ≥0 := fun ε => (⟨ε.val, ε.property.le⟩ : ℝ≥0)⁻¹
+  let x := fun ε : {ε : ℝ // 0 < ε} => fun i : Fin n => ε.val * (i : ℝ)
   let A := fun (y : Fin n → ℝ) (t : ℝ≥0) =>
     (brownianChamberKernel n t y Set.univ).toReal /
       (((Real.sqrt t)⁻¹) ^ d * (Matrix.vandermonde y).det)
   -- Both normalized survival masses converge to the positive rank constant.
   have hC : 0 < C := (integral_arbitrary_ray_gaussian_pos n).2
-  have hz : Tendsto (fun ε => A z.1 (q ε))
+  have hz : Tendsto (fun ε => A z.val (q ε))
       (comap Subtype.val (𝓝[>] (0 : ℝ))) (𝓝 C) :=
     (brownianChamberKernel_normalized_mass_tendsto z).2.comp (tendsto_spaced_suffix_time s)
   have hx : Tendsto (fun ε => A (x ε) (T ε))
@@ -254,29 +254,29 @@ theorem tendsto_spaced_survival_doob_density {n : ℕ} (s : ℝ≥0)
     brownianChamber_spaced_normalized_mass_tendsto.2
   -- Divide the limits and account for the full-time to suffix-time scale.
   have h := (hz.div hx (ne_of_gt hC)).mul (tendsto_spaced_sqrt_time_ratio s d)
-  have hlim : Tendsto (fun ε => (A z.1 (q ε) / A (x ε) (T ε)) *
+  have hlim : Tendsto (fun ε => (A z.val (q ε) / A (x ε) (T ε)) *
       (Real.sqrt (T ε) / Real.sqrt (q ε)) ^ d)
       (comap Subtype.val (𝓝[>] (0 : ℝ))) (𝓝 1) := by
     simpa only [div_self (ne_of_gt hC), one_mul, Pi.div_apply, T, q] using h
   apply hlim.congr'
   filter_upwards [brownianChamber_spaced_horizon_eventually (n := n) s,
     tendsto_spaced_suffix_time s |>.eventually (eventually_gt_atTop (0 : ℝ≥0))] with ε hε hq
-  have hvz : (Matrix.vandermonde z.1).det ≠ 0 :=
-    ne_of_gt (vandermonde_det_pos_of_strictMono z.1 z.2)
+  have hvz : (Matrix.vandermonde z.val).det ≠ 0 :=
+    ne_of_gt (vandermonde_det_pos_of_strictMono z.val z.property)
   have hvx : (Matrix.vandermonde (x ε)).det ≠ 0 :=
-    ne_of_gt (spaced_vandermonde_pos ε.2)
+    ne_of_gt (spaced_vandermonde_pos ε.property)
   have hT : Real.sqrt (T ε) ≠ 0 :=
-    ne_of_gt (Real.sqrt_pos.mpr (show (0 : ℝ) < T ε from inv_pos.mpr ε.2))
+    ne_of_gt (Real.sqrt_pos.mpr (show (0 : ℝ) < T ε from inv_pos.mpr ε.property))
   have hq0 : Real.sqrt (q ε) ≠ 0 :=
     ne_of_gt (Real.sqrt_pos.mpr (show (0 : ℝ) < q ε from hq))
   have hm : (brownianChamberKernel n (T ε) (x ε) Set.univ).toReal ≠ 0 :=
     ne_of_gt (ENNReal.toReal_pos hε.2.ne'
       (ne_top_of_le_ne_top ENNReal.one_ne_top (brownianChamberKernel_subprobability n (T ε) (x ε))))
   -- All normalizing factors are nonzero on this eventual domain.
-  change (A z.1 (q ε) / A (x ε) (T ε)) *
+  change (A z.val (q ε) / A (x ε) (T ε)) *
     (Real.sqrt (T ε) / Real.sqrt (q ε)) ^ d =
-      ((brownianChamberKernel n (q ε) z.1 Set.univ).toReal /
-        (Matrix.vandermonde z.1).det) /
+      ((brownianChamberKernel n (q ε) z.val Set.univ).toReal /
+        (Matrix.vandermonde z.val).det) /
       ((brownianChamberKernel n (T ε) (x ε) Set.univ).toReal /
         (Matrix.vandermonde (x ε)).det)
   dsimp only [A]
@@ -290,31 +290,31 @@ to one under the spaced Doob endpoint laws, by
 theorem tendsto_spaced_doob_endpoint_min {n : ℕ} (s : ℝ≥0) (hs : 0 < s) :
     (∀ ε : {ε : ℝ // 0 < ε}, Integrable (fun z : BrownianChamber n =>
       min (((brownianChamberKernel n
-        (((⟨ε.1, ε.2.le⟩ : ℝ≥0)⁻¹ : ℝ≥0) - s) z.1 Set.univ).toReal /
-        (Matrix.vandermonde z.1).det) /
-      ((brownianChamberKernel n (⟨ε.1, ε.2.le⟩ : ℝ≥0)⁻¹
-        (fun i : Fin n => ε.1 * (i : ℝ)) Set.univ).toReal /
-        (Matrix.vandermonde (fun i : Fin n => ε.1 * (i : ℝ))).det)) 1)
+        (((⟨ε.val, ε.property.le⟩ : ℝ≥0)⁻¹ : ℝ≥0) - s) z.val Set.univ).toReal /
+        (Matrix.vandermonde z.val).det) /
+      ((brownianChamberKernel n (⟨ε.val, ε.property.le⟩ : ℝ≥0)⁻¹
+        (fun i : Fin n => ε.val * (i : ℝ)) Set.univ).toReal /
+        (Matrix.vandermonde (fun i : Fin n => ε.val * (i : ℝ))).det)) 1)
       (brownianChamberDoobKernel s
-        ⟨fun i : Fin n => ε.1 * (i : ℝ), strictMono_spaced_start ε.2⟩)) ∧
+        ⟨fun i : Fin n => ε.val * (i : ℝ), strictMono_spaced_start ε.property⟩)) ∧
     Tendsto (fun ε : {ε : ℝ // 0 < ε} =>
       ∫ z : BrownianChamber n,
       min (((brownianChamberKernel n
-        (((⟨ε.1, ε.2.le⟩ : ℝ≥0)⁻¹ : ℝ≥0) - s) z.1 Set.univ).toReal /
-        (Matrix.vandermonde z.1).det) /
-      ((brownianChamberKernel n (⟨ε.1, ε.2.le⟩ : ℝ≥0)⁻¹
-        (fun i : Fin n => ε.1 * (i : ℝ)) Set.univ).toReal /
-        (Matrix.vandermonde (fun i : Fin n => ε.1 * (i : ℝ))).det)) 1
+        (((⟨ε.val, ε.property.le⟩ : ℝ≥0)⁻¹ : ℝ≥0) - s) z.val Set.univ).toReal /
+        (Matrix.vandermonde z.val).det) /
+      ((brownianChamberKernel n (⟨ε.val, ε.property.le⟩ : ℝ≥0)⁻¹
+        (fun i : Fin n => ε.val * (i : ℝ)) Set.univ).toReal /
+        (Matrix.vandermonde (fun i : Fin n => ε.val * (i : ℝ))).det)) 1
       ∂brownianChamberDoobKernel s
-        ⟨fun i : Fin n => ε.1 * (i : ℝ), strictMono_spaced_start ε.2⟩)
+        ⟨fun i : Fin n => ε.val * (i : ℝ), strictMono_spaced_start ε.property⟩)
       (comap Subtype.val (𝓝[>] (0 : ℝ))) (𝓝 1) := by
   let f := fun (ε : {ε : ℝ // 0 < ε}) (z : BrownianChamber n) =>
       min (((brownianChamberKernel n
-        (((⟨ε.1, ε.2.le⟩ : ℝ≥0)⁻¹ : ℝ≥0) - s) z.1 Set.univ).toReal /
-        (Matrix.vandermonde z.1).det) /
-      ((brownianChamberKernel n (⟨ε.1, ε.2.le⟩ : ℝ≥0)⁻¹
-        (fun i : Fin n => ε.1 * (i : ℝ)) Set.univ).toReal /
-        (Matrix.vandermonde (fun i : Fin n => ε.1 * (i : ℝ))).det)) 1
+        (((⟨ε.val, ε.property.le⟩ : ℝ≥0)⁻¹ : ℝ≥0) - s) z.val Set.univ).toReal /
+        (Matrix.vandermonde z.val).det) /
+      ((brownianChamberKernel n (⟨ε.val, ε.property.le⟩ : ℝ≥0)⁻¹
+        (fun i : Fin n => ε.val * (i : ℝ)) Set.univ).toReal /
+        (Matrix.vandermonde (fun i : Fin n => ε.val * (i : ℝ))).det)) 1
   let μ := brownianChamberEntranceMeasure n s
   let : IsProbabilityMeasure μ := brownianChamberEntranceMeasure_isProbabilityMeasure n s hs
   let : Filter.NeBot (comap (Subtype.val : {ε : ℝ // 0 < ε} → ℝ)
@@ -337,8 +337,8 @@ theorem tendsto_spaced_doob_endpoint_min {n : ℕ} (s : ℝ≥0) (hs : 0 < s) :
     apply le_min _ zero_le_one
     apply div_nonneg
     · exact div_nonneg ENNReal.toReal_nonneg
-        (vandermonde_det_pos_of_strictMono z.1 z.2).le
-    · exact div_nonneg ENNReal.toReal_nonneg (spaced_vandermonde_pos ε.2).le
+        (vandermonde_det_pos_of_strictMono z.val z.property).le
+    · exact div_nonneg ENNReal.toReal_nonneg (spaced_vandermonde_pos ε.property).le
   have hfbound (ε : {ε : ℝ // 0 < ε}) (z : BrownianChamber n) : ‖f ε z‖ ≤ 1 := by
     rw [Real.norm_eq_abs, abs_of_nonneg (hfpos ε z)]
     exact min_le_right _ _
@@ -361,7 +361,7 @@ theorem tendsto_spaced_doob_endpoint_min {n : ℕ} (s : ℝ≥0) (hs : 0 < s) :
   -- Uniform convergence transfers that expectation to the varying Doob laws.
   have hsum := hu.2.2.add hμ
   change Tendsto (fun ε : {ε : ℝ // 0 < ε} => (∫ z, f ε z ∂brownianChamberDoobKernel s
-      ⟨fun i : Fin n => ε.1 * (i : ℝ), strictMono_spaced_start ε.2⟩) -
+      ⟨fun i : Fin n => ε.val * (i : ℝ), strictMono_spaced_start ε.property⟩) -
       (∫ z, f ε z ∂μ) + (∫ z, f ε z ∂μ)) _ (𝓝 (0 + 1)) at hsum
   simpa only [sub_add_cancel, zero_add] using hsum
 
@@ -371,22 +371,22 @@ of normalized endpoint and starting survival masses, by
 (DOV `SS:brownian`). -/
 theorem brownianChamber_conditioned_prefix_doob_density {n : ℕ}
     (s q : ℝ≥0) (x : BrownianChamber n)
-    (hp : 0 < brownianChamberKernel n (s + q) x.1 Set.univ) :
-    (brownianChamberKernel n (s + q) x.1 Set.univ)⁻¹ •
-      (((brownianChamberPathsKernel n (s + q) x.1).restrict
+    (hp : 0 < brownianChamberKernel n (s + q) x.val Set.univ) :
+    (brownianChamberKernel n (s + q) x.val Set.univ)⁻¹ •
+      (((brownianChamberPathsKernel n (s + q) x.val).restrict
         (brownianChamberSurvival (s + q))).map (brownianChamberPathRestrict s q)) =
     (brownianChamberDoobPathLaw s x).withDensity (fun X => ENNReal.ofReal
       (((brownianChamberKernel n q (brownianChamberEndpoint s X) Set.univ).toReal /
           (Matrix.vandermonde (brownianChamberEndpoint s X)).det) /
-        ((brownianChamberKernel n (s + q) x.1 Set.univ).toReal /
-          (Matrix.vandermonde x.1).det))) := by
-  let μ := (brownianChamberPathsKernel n s x.1).restrict (brownianChamberSurvival s)
+        ((brownianChamberKernel n (s + q) x.val Set.univ).toReal /
+          (Matrix.vandermonde x.val).det))) := by
+  let μ := (brownianChamberPathsKernel n s x.val).restrict (brownianChamberSurvival s)
   let g := fun (X : Fin n → C(Set.Icc (0 : ℝ) s, ℝ)) => (Matrix.vandermonde (brownianChamberEndpoint
     s X)).det /
-    (Matrix.vandermonde x.1).det
+    (Matrix.vandermonde x.val).det
   let f := fun (X : Fin n → C(Set.Icc (0 : ℝ) s, ℝ)) => (brownianChamberKernel n q
     (brownianChamberEndpoint s X) Set.univ).toReal /
-    (brownianChamberKernel n (s + q) x.1 Set.univ).toReal
+    (brownianChamberKernel n (s + q) x.val Set.univ).toReal
   have he : Measurable (brownianChamberEndpoint (n := n) s) :=
     Measurable.of_eval fun i =>
       (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)
@@ -400,28 +400,28 @@ theorem brownianChamber_conditioned_prefix_doob_density {n : ℕ}
   have hf : Measurable f :=
     (((Kernel.measurable_coe _ MeasurableSet.univ).comp he).ennreal_toReal).div_const _
   -- Rewrite both path laws as densities of the killed prefix law.
-  have hP := (brownianChamber_conditioned_prefix_density s q x.1 hp).2
+  have hP := (brownianChamber_conditioned_prefix_density s q x.val hp).2
   rw [hP, brownianChamberDoobPathLaw]
   have hfg (X : Fin n → C(Set.Icc (0 : ℝ) s, ℝ)) :
       ((brownianChamberKernel n q (brownianChamberEndpoint s X) Set.univ).toReal /
           (Matrix.vandermonde (brownianChamberEndpoint s X)).det) /
-        ((brownianChamberKernel n (s + q) x.1 Set.univ).toReal /
-          (Matrix.vandermonde x.1).det) = f X / g X := by
+        ((brownianChamberKernel n (s + q) x.val Set.univ).toReal /
+          (Matrix.vandermonde x.val).det) = f X / g X := by
     dsimp only [f, g]
     simp only [div_eq_mul_inv, mul_inv_rev, inv_inv]
     ring
   simp_rw [hfg]
   change μ.withDensity (fun X => brownianChamberKernel n q (brownianChamberEndpoint s X) Set.univ /
-    brownianChamberKernel n (s + q) x.1 Set.univ) =
+    brownianChamberKernel n (s + q) x.val Set.univ) =
     (μ.withDensity (fun X => ENNReal.ofReal (g X))).withDensity
       (fun X => ENNReal.ofReal (f X / g X))
   have hL : Measurable (fun X => ENNReal.ofReal (f X / g X)) := (hf.div hg).ennreal_ofReal
   rw [← withDensity_mul μ hg.ennreal_ofReal hL]
   apply withDensity_congr_ae
-  filter_upwards [brownianChamber_killed_prefix_endpoint_ae s x.1] with X hX
+  filter_upwards [brownianChamber_killed_prefix_endpoint_ae s x.val] with X hX
   -- On strict survival the Vandermonde ratio is positive, so it cancels.
   have hgpos : 0 < g X := div_pos (vandermonde_det_pos_of_strictMono _ hX)
-    (vandermonde_det_pos_of_strictMono _ x.2)
+    (vandermonde_det_pos_of_strictMono _ x.property)
   have heq : g X * (f X / g X) = f X := mul_div_cancel₀ _ (ne_of_gt hgpos)
   have hr : ENNReal.ofReal (g X) * ENNReal.ofReal (f X / g X) = ENNReal.ofReal (f X) := by
     rw [← ENNReal.ofReal_mul hgpos.le, heq]
@@ -429,7 +429,7 @@ theorem brownianChamber_conditioned_prefix_doob_density {n : ℕ}
     ne_top_of_le_ne_top ENNReal.one_ne_top (brownianChamberKernel_subprobability n q _)
   have hreal : ENNReal.ofReal (f X) =
       brownianChamberKernel n q (brownianChamberEndpoint s X) Set.univ /
-        brownianChamberKernel n (s + q) x.1 Set.univ := by
+        brownianChamberKernel n (s + q) x.val Set.univ := by
     dsimp only [f]
     rw [← ENNReal.toReal_div, ENNReal.ofReal_toReal]
     exact ENNReal.div_ne_top hq hp.ne'
@@ -441,12 +441,12 @@ theorem brownianChamber_conditioned_prefix_doob_density {n : ℕ}
 `brownianChamber_conditioned_prefix_density` (DOV `SS:brownian`). -/
 theorem brownianChamber_conditioned_prefix_doob_density_mean {n : ℕ}
     (s q : ℝ≥0) (x : BrownianChamber n)
-    (hp : 0 < brownianChamberKernel n (s + q) x.1 Set.univ) :
+    (hp : 0 < brownianChamberKernel n (s + q) x.val Set.univ) :
     let f := fun X =>
       ((brownianChamberKernel n q (brownianChamberEndpoint s X) Set.univ).toReal /
           (Matrix.vandermonde (brownianChamberEndpoint s X)).det) /
-        ((brownianChamberKernel n (s + q) x.1 Set.univ).toReal /
-          (Matrix.vandermonde x.1).det)
+        ((brownianChamberKernel n (s + q) x.val Set.univ).toReal /
+          (Matrix.vandermonde x.val).det)
     Integrable f (brownianChamberDoobPathLaw s x) ∧
       (∫ X, f X ∂brownianChamberDoobPathLaw s x) = 1 := by
   intro f
@@ -466,16 +466,16 @@ theorem brownianChamber_conditioned_prefix_doob_density_mean {n : ℕ}
   -- Doob paths inherit strict chamber support from the killed prefix law.
   have hsupport : ∀ᵐ X ∂μ, StrictMono (brownianChamberEndpoint s X) := by
     apply (withDensity_absolutelyContinuous _ _).ae_le
-    exact brownianChamber_killed_prefix_endpoint_ae s x.1
+    exact brownianChamber_killed_prefix_endpoint_ae s x.val
   have hn : 0 ≤ᵐ[μ] f := by
     filter_upwards [hsupport] with X hX
     exact div_nonneg (div_nonneg ENNReal.toReal_nonneg
       (vandermonde_det_pos_of_strictMono _ hX).le)
-      (div_nonneg ENNReal.toReal_nonneg (vandermonde_det_pos_of_strictMono _ x.2).le)
+      (div_nonneg ENNReal.toReal_nonneg (vandermonde_det_pos_of_strictMono _ x.property).le)
   -- The conditional law has mass one, so its density has finite integral.
   have hm : (μ.withDensity (fun X => ENNReal.ofReal (f X))) Set.univ = 1 := by
     rw [← brownianChamber_conditioned_prefix_doob_density s q x hp]
-    exact (brownianChamber_conditioned_prefix_density s q x.1 hp).1
+    exact (brownianChamber_conditioned_prefix_density s q x.val hp).1
   have hi0 : Integrable (fun X => (ENNReal.ofReal (f X)).toReal) μ := by
     apply integrable_toReal_of_lintegral_ne_top hf.ennreal_ofReal.aemeasurable
     rw [withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ] at hm
@@ -497,19 +497,19 @@ by `brownianChamberDoobPathLaw_endpoint` and
 theorem tendsto_spaced_doob_path_min {n : ℕ} (s : ℝ≥0) (hs : 0 < s) :
     let L := fun (ε : {ε : ℝ // 0 < ε}) (z : Fin n → ℝ) =>
       ((brownianChamberKernel n
-        (((⟨ε.1, ε.2.le⟩ : ℝ≥0)⁻¹ : ℝ≥0) - s) z Set.univ).toReal /
+        (((⟨ε.val, ε.property.le⟩ : ℝ≥0)⁻¹ : ℝ≥0) - s) z Set.univ).toReal /
         (Matrix.vandermonde z).det) /
-      ((brownianChamberKernel n (⟨ε.1, ε.2.le⟩ : ℝ≥0)⁻¹
-        (fun i : Fin n => ε.1 * (i : ℝ)) Set.univ).toReal /
-        (Matrix.vandermonde (fun i : Fin n => ε.1 * (i : ℝ))).det)
+      ((brownianChamberKernel n (⟨ε.val, ε.property.le⟩ : ℝ≥0)⁻¹
+        (fun i : Fin n => ε.val * (i : ℝ)) Set.univ).toReal /
+        (Matrix.vandermonde (fun i : Fin n => ε.val * (i : ℝ))).det)
     (∀ ε : {ε : ℝ // 0 < ε}, Integrable
       (fun X => min (L ε (brownianChamberEndpoint s X)) 1)
       (brownianChamberDoobPathLaw s
-        ⟨fun i : Fin n => ε.1 * (i : ℝ), strictMono_spaced_start ε.2⟩)) ∧
+        ⟨fun i : Fin n => ε.val * (i : ℝ), strictMono_spaced_start ε.property⟩)) ∧
     Tendsto (fun ε : {ε : ℝ // 0 < ε} =>
       ∫ X, min (L ε (brownianChamberEndpoint s X)) 1
         ∂brownianChamberDoobPathLaw s
-          ⟨fun i : Fin n => ε.1 * (i : ℝ), strictMono_spaced_start ε.2⟩)
+          ⟨fun i : Fin n => ε.val * (i : ℝ), strictMono_spaced_start ε.property⟩)
       (comap Subtype.val (𝓝[>] (0 : ℝ))) (𝓝 1) := by
   intro L
   have he : Measurable (brownianChamberEndpoint (n := n) s) :=
@@ -528,10 +528,10 @@ theorem tendsto_spaced_doob_path_min {n : ℕ} (s : ℝ≥0) (hs : 0 < s) :
   have htransfer (ε : {ε : ℝ // 0 < ε}) :
       (∫ X, min (L ε (brownianChamberEndpoint s X)) 1
         ∂brownianChamberDoobPathLaw s
-          ⟨fun i : Fin n => ε.1 * (i : ℝ), strictMono_spaced_start ε.2⟩) =
-      ∫ z : BrownianChamber n, min (L ε z.1) 1
+          ⟨fun i : Fin n => ε.val * (i : ℝ), strictMono_spaced_start ε.property⟩) =
+      ∫ z : BrownianChamber n, min (L ε z.val) 1
         ∂brownianChamberDoobKernel s
-          ⟨fun i : Fin n => ε.1 * (i : ℝ), strictMono_spaced_start ε.2⟩ := by
+          ⟨fun i : Fin n => ε.val * (i : ℝ), strictMono_spaced_start ε.property⟩ := by
     rw [← integral_map he.aemeasurable (hf ε).aestronglyMeasurable,
       brownianChamberDoobPathLaw_endpoint s hs,
       integral_map measurable_subtypeVal.aemeasurable (hf ε).aestronglyMeasurable]
@@ -552,24 +552,24 @@ theorem tendsto_spaced_doob_path_min {n : ℕ} (s : ℝ≥0) (hs : 0 < s) :
 theorem tendsto_spaced_doob_path_density_l1 {n : ℕ} (s : ℝ≥0) (hs : 0 < s) :
     let L := fun (ε : {ε : ℝ // 0 < ε}) (z : Fin n → ℝ) =>
       ((brownianChamberKernel n
-        (((⟨ε.1, ε.2.le⟩ : ℝ≥0)⁻¹ : ℝ≥0) - s) z Set.univ).toReal /
+        (((⟨ε.val, ε.property.le⟩ : ℝ≥0)⁻¹ : ℝ≥0) - s) z Set.univ).toReal /
         (Matrix.vandermonde z).det) /
-      ((brownianChamberKernel n (⟨ε.1, ε.2.le⟩ : ℝ≥0)⁻¹
-        (fun i : Fin n => ε.1 * (i : ℝ)) Set.univ).toReal /
-        (Matrix.vandermonde (fun i : Fin n => ε.1 * (i : ℝ))).det)
+      ((brownianChamberKernel n (⟨ε.val, ε.property.le⟩ : ℝ≥0)⁻¹
+        (fun i : Fin n => ε.val * (i : ℝ)) Set.univ).toReal /
+        (Matrix.vandermonde (fun i : Fin n => ε.val * (i : ℝ))).det)
     (∀ᶠ ε : {ε : ℝ // 0 < ε} in comap Subtype.val (𝓝[>] (0 : ℝ)),
       Integrable (fun X => |L ε (brownianChamberEndpoint s X) - 1|)
         (brownianChamberDoobPathLaw s
-          ⟨fun i : Fin n => ε.1 * (i : ℝ), strictMono_spaced_start ε.2⟩)) ∧
+          ⟨fun i : Fin n => ε.val * (i : ℝ), strictMono_spaced_start ε.property⟩)) ∧
     Tendsto (fun ε : {ε : ℝ // 0 < ε} =>
       ∫ X, |L ε (brownianChamberEndpoint s X) - 1|
         ∂brownianChamberDoobPathLaw s
-          ⟨fun i : Fin n => ε.1 * (i : ℝ), strictMono_spaced_start ε.2⟩)
+          ⟨fun i : Fin n => ε.val * (i : ℝ), strictMono_spaced_start ε.property⟩)
       (comap Subtype.val (𝓝[>] (0 : ℝ))) (𝓝 0) := by
   intro L
   let x := fun ε : {ε : ℝ // 0 < ε} =>
-    (⟨fun i : Fin n => ε.1 * (i : ℝ), strictMono_spaced_start ε.2⟩ : BrownianChamber n)
-  let T : {ε : ℝ // 0 < ε} → ℝ≥0 := fun ε => (⟨ε.1, ε.2.le⟩ : ℝ≥0)⁻¹
+    (⟨fun i : Fin n => ε.val * (i : ℝ), strictMono_spaced_start ε.property⟩ : BrownianChamber n)
+  let T : {ε : ℝ // 0 < ε} → ℝ≥0 := fun ε => (⟨ε.val, ε.property.le⟩ : ℝ≥0)⁻¹
   let μ := fun ε => brownianChamberDoobPathLaw s (x ε)
   let f := fun ε X => L ε (brownianChamberEndpoint s X)
   have hm := (tendsto_spaced_doob_path_min (n := n) s hs).2
@@ -586,7 +586,7 @@ theorem tendsto_spaced_doob_path_density_l1 {n : ℕ} (s : ℝ≥0) (hs : 0 < s)
     have ht : s + (T ε - s) = T ε := by
       rw [add_comm]
       exact tsub_add_cancel_of_le hε.1.le
-    have hp : 0 < brownianChamberKernel n (s + (T ε - s)) (x ε).1 Set.univ := by
+    have hp : 0 < brownianChamberKernel n (s + (T ε - s)) (x ε).val Set.univ := by
       rw [ht]; exact hε.2
     have hmean := brownianChamber_conditioned_prefix_doob_density_mean s (T ε - s) (x ε) hp
     rw [ht] at hmean

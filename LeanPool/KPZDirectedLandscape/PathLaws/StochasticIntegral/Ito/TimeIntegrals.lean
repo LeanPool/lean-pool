@@ -33,8 +33,8 @@ theorem C12Function.continuousOn_timeDeriv
     ContinuousOn (fun t : ℝ => F.timeDeriv t x) (Set.Icc (0 : ℝ) (T : ℝ)) := by
   rw [continuousOn_iff_continuous_domRestrict]
   have htime : Continuous (fun t : Set.Icc (0 : ℝ) (T : ℝ) =>
-      (⟨⟨t.1, t.2.1⟩, t.2.2⟩ : Set.Iic T)) :=
-    (continuous_subtypeVal.subtype_mk _).subtype_mk _
+      (⟨⟨t.val, t.property.1⟩, t.property.2⟩ : Set.Iic T)) :=
+    (continuous_subtypeVal.nnRealMk _).subtype_mk _
   exact F.continuous_timeDeriv.comp (htime.prodMk continuous_const)
 
 /-- Time increments are the ordinary integral of the declared within-time
@@ -42,12 +42,12 @@ theorem C12Function.continuousOn_timeDeriv
 theorem C12Function.time_increment
     {ι : Type*} [Fintype ι] {T : ℝ≥0} (F : C12Function ι T)
     (s u : Set.Iic T) (hsu : s ≤ u) (x : EuclideanSpace ℝ ι) :
-    IntervalIntegrable (fun t : ℝ => F.timeDeriv t x) volume (s.1 : ℝ) (u.1 : ℝ) ∧
-      F.toFun (u.1 : ℝ) x - F.toFun (s.1 : ℝ) x =
-        ∫ t in (s.1 : ℝ)..(u.1 : ℝ), F.timeDeriv t x := by
-  have hsuR : (s.1 : ℝ) ≤ (u.1 : ℝ) := hsu
-  have hsub : Set.Icc (s.1 : ℝ) (u.1 : ℝ) ⊆ Set.Icc (0 : ℝ) (T : ℝ) :=
-    Set.Icc_subset_Icc s.1.2 u.2
+    IntervalIntegrable (fun t : ℝ => F.timeDeriv t x) volume (s.val : ℝ) (u.val : ℝ) ∧
+      F.toFun (u.val : ℝ) x - F.toFun (s.val : ℝ) x =
+        ∫ t in (s.val : ℝ)..(u.val : ℝ), F.timeDeriv t x := by
+  have hsuR : (s.val : ℝ) ≤ (u.val : ℝ) := hsu
+  have hsub : Set.Icc (s.val : ℝ) (u.val : ℝ) ⊆ Set.Icc (0 : ℝ) (T : ℝ) :=
+    Set.Icc_subset_Icc s.val.val_nonneg u.property
   have hint := ContinuousOn.intervalIntegrable_of_Icc (μ := volume) hsuR
     ((F.continuousOn_timeDeriv x).mono hsub)
   refine ⟨hint, ?_⟩
@@ -58,8 +58,8 @@ theorem C12Function.time_increment
     have ht' := hsub ht
     exact (F.hasDerivWithinAt ⟨⟨t, ht'.1⟩, ht'.2⟩ x).continuousWithinAt.mono hsub
   · intro t ht
-    have ht0 : 0 < t := s.1.2.trans_lt ht.1
-    have htT : t < (T : ℝ) := ht.2.trans_le u.2
+    have ht0 : 0 < t := s.val.val_nonneg.trans_lt ht.1
+    have htT : t < (T : ℝ) := ht.2.trans_le u.property
     exact (F.hasDerivWithinAt ⟨⟨t, ht0.le⟩, htT.le⟩ x).hasDerivAt (Icc_mem_nhds ht0 htT)
 
 /-- Integrable real-time functions pull back to the actual time carrier,
@@ -68,11 +68,11 @@ theorem occupationTimeMeasure_setIntegral_eq
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {T : ℝ≥0} (g : ℝ → E)
     (hg : IntegrableOn g (Set.Icc (0 : ℝ) (T : ℝ)) volume) :
-    Integrable (fun v : Set.Iic T => g (v.1 : ℝ)) (occupationTimeMeasure T) ∧
+    Integrable (fun v : Set.Iic T => g (v.val : ℝ)) (occupationTimeMeasure T) ∧
       ∀ s u : Set.Iic T, s ≤ u →
-        (∫ v in Set.Ioc s u, g (v.1 : ℝ) ∂occupationTimeMeasure T) =
-          ∫ t in Set.Ioc (s.1 : ℝ) (u.1 : ℝ), g t := by
-  let f := fun v : Set.Iic T => (v.1 : ℝ)
+        (∫ v in Set.Ioc s u, g (v.val : ℝ) ∂occupationTimeMeasure T) =
+          ∫ t in Set.Ioc (s.val : ℝ) (u.val : ℝ), g t := by
+  let f := fun v : Set.Iic T => (v.val : ℝ)
   have hf : MeasurableEmbedding f :=
     (NNReal.isClosedEmbedding_coe.comp
       isClosed_Iic.isClosedEmbedding_subtypeVal).measurableEmbedding
@@ -82,12 +82,12 @@ theorem occupationTimeMeasure_setIntegral_eq
     exact hg
   refine ⟨hf.integrable_map_iff.mp hgi, ?_⟩
   intro s u _
-  have hsub : Set.Ioc (s.1 : ℝ) (u.1 : ℝ) ⊆ Set.Icc (0 : ℝ) (T : ℝ) :=
-    fun t ht => ⟨s.1.2.trans ht.1.le, ht.2.trans u.2⟩
-  have hpre : f ⁻¹' Set.Ioc (s.1 : ℝ) (u.1 : ℝ) = Set.Ioc s u := by
+  have hsub : Set.Ioc (s.val : ℝ) (u.val : ℝ) ⊆ Set.Icc (0 : ℝ) (T : ℝ) :=
+    fun t ht => ⟨s.val.val_nonneg.trans ht.1.le, ht.2.trans u.property⟩
+  have hpre : f ⁻¹' Set.Ioc (s.val : ℝ) (u.val : ℝ) = Set.Ioc s u := by
     ext v
     rfl
-  have hm := hf.setIntegral_map (μ := occupationTimeMeasure T) g (Set.Ioc (s.1 : ℝ) (u.1 : ℝ))
+  have hm := hf.setIntegral_map (μ := occupationTimeMeasure T) g (Set.Ioc (s.val : ℝ) (u.val : ℝ))
   rw [he, Measure.restrict_restrict measurableSet_Ioc, Set.inter_eq_left.mpr hsub, hpre] at hm
   exact hm.symm
 
@@ -96,15 +96,15 @@ time derivative, with integrability on the whole horizon; [BI-3.4a]. -/
 theorem C12Function.time_increment_occupation
     {ι : Type*} [Fintype ι] {T : ℝ≥0} (F : C12Function ι T)
     (x : EuclideanSpace ℝ ι) :
-    Integrable (fun v : Set.Iic T => F.timeDeriv (v.1 : ℝ) x) (occupationTimeMeasure T) ∧
+    Integrable (fun v : Set.Iic T => F.timeDeriv (v.val : ℝ) x) (occupationTimeMeasure T) ∧
       ∀ s u : Set.Iic T, s ≤ u →
-        F.toFun (u.1 : ℝ) x - F.toFun (s.1 : ℝ) x =
-          ∫ v in Set.Ioc s u, F.timeDeriv (v.1 : ℝ) x ∂occupationTimeMeasure T := by
+        F.toFun (u.val : ℝ) x - F.toFun (s.val : ℝ) x =
+          ∫ v in Set.Ioc s u, F.timeDeriv (v.val : ℝ) x ∂occupationTimeMeasure T := by
   have hdt := (F.continuousOn_timeDeriv x).integrableOn_Icc (μ := volume)
   obtain ⟨hi, he⟩ := occupationTimeMeasure_setIntegral_eq (fun t => F.timeDeriv t x) hdt
   refine ⟨hi, ?_⟩
   intro s u hsu
-  rw [he s u hsu, ← intervalIntegral.integral_of_le (show (s.1 : ℝ) ≤ (u.1 : ℝ) from hsu)]
+  rw [he s u hsu, ← intervalIntegral.integral_of_le (show (s.val : ℝ) ≤ (u.val : ℝ) from hsu)]
   exact (F.time_increment s u hsu x).2
 
 /-- Time differences in the partition telescope converge to the pathwise
@@ -114,16 +114,16 @@ theorem C12Function.tendsto_time_increments
     {ι : Type*} [Fintype ι] {T : ℝ≥0} (F : C12Function ι T)
     (p : ℕ → TimePartition T) (hmesh : Tendsto (fun n => (p n).mesh) atTop (𝓝 0))
     (X : Set.Iic T → EuclideanSpace ℝ ι) (hX : Continuous X) :
-    Integrable (fun v : Set.Iic T => F.timeDeriv (v.1 : ℝ) (X v)) (occupationTimeMeasure T) ∧
+    Integrable (fun v : Set.Iic T => F.timeDeriv (v.val : ℝ) (X v)) (occupationTimeMeasure T) ∧
       Tendsto (fun n => ∑ k : Fin (p n).count,
-        (F.toFun (((p n).point k.succ).1 : ℝ) (X ((p n).point k.succ)) -
-          F.toFun (((p n).point k.castSucc).1 : ℝ) (X ((p n).point k.succ)))) atTop
-        (𝓝 (∫ v, F.timeDeriv (v.1 : ℝ) (X v) ∂occupationTimeMeasure T)) := by
+        (F.toFun (((p n).point k.succ).val : ℝ) (X ((p n).point k.succ)) -
+          F.toFun (((p n).point k.castSucc).val : ℝ) (X ((p n).point k.succ)))) atTop
+        (𝓝 (∫ v, F.timeDeriv (v.val : ℝ) (X v) ∂occupationTimeMeasure T)) := by
   classical
   let μ := occupationTimeMeasure T
   let V (n : ℕ) (v : Set.Iic T) := ∑ k : Fin (p n).count,
     (Set.Ioc ((p n).point k.castSucc) ((p n).point k.succ)).indicator
-      (fun u => F.timeDeriv (u.1 : ℝ) (X ((p n).point k.succ))) v
+      (fun u => F.timeDeriv (u.val : ℝ) (X ((p n).point k.succ))) v
   have hVm (n : ℕ) : AEStronglyMeasurable (V n) μ := by
     apply Finset.aestronglyMeasurable_fun_sum
     intro k _
@@ -132,34 +132,34 @@ theorem C12Function.tendsto_time_increments
   have hcompact : IsCompact ((Set.univ : Set (Set.Iic T)) ×ˢ Set.range X) := isCompact_univ.prod
     (isCompact_range hX)
   obtain ⟨M, hM⟩ := hcompact.exists_bound_of_continuousOn F.continuous_timeDeriv.continuousOn
-  have hpos : ∀ᵐ v ∂μ, (0 : ℝ≥0) < v.1 := by
-    filter_upwards [μ.ae_ne ⟨0, T.2⟩] with v hv
+  have hpos : ∀ᵐ v ∂μ, (0 : ℝ≥0) < v.val := by
+    filter_upwards [μ.ae_ne ⟨0, T.val_nonneg⟩] with v hv
     apply pos_iff_ne_zero.mpr
     exact fun hv0 => hv (Subtype.ext hv0)
   have hVb (n : ℕ) : ∀ᵐ v ∂μ, ‖V n v‖ ≤ M := by
     filter_upwards [hpos] with v hv
     obtain ⟨k, hk⟩ := (p n).exists_cell v hv
     dsimp only [V]
-    rw [(p n).cellSum_fun_eq (fun k u => F.timeDeriv (u.1 : ℝ) (X ((p n).point k.succ))) v k hk]
+    rw [(p n).cellSum_fun_eq (fun k u => F.timeDeriv (u.val : ℝ) (X ((p n).point k.succ))) v k hk]
     exact hM (v, X ((p n).point k.succ))
       ⟨Set.mem_univ _, ⟨(p n).point k.succ, rfl⟩⟩
   have hVlim : ∀ᵐ v ∂μ, Tendsto (fun n => V n v) atTop
-      (𝓝 (F.timeDeriv (v.1 : ℝ) (X v))) := by
+      (𝓝 (F.timeDeriv (v.val : ℝ) (X v))) := by
     filter_upwards [hpos] with v hv
     choose k hk using (fun n => (p n).exists_cell v hv)
     have ht := TimePartition.tendsto_cell_right p hmesh v k hk
     have hh := F.continuous_timeDeriv.continuousAt.tendsto.comp
       ((tendsto_const_nhds : Tendsto (fun _ : ℕ => v) atTop (𝓝 v)).prodMk_nhds
         (hX.continuousAt.tendsto.comp ht))
-    have he (n : ℕ) : V n v = F.timeDeriv (v.1 : ℝ) (X ((p n).point (k n).succ)) :=
+    have he (n : ℕ) : V n v = F.timeDeriv (v.val : ℝ) (X ((p n).point (k n).succ)) :=
       (p n).cellSum_fun_eq _ v (k n) (hk n)
     simpa only [he, Function.comp_def] using hh
-  have hInt : Integrable (fun v : Set.Iic T => F.timeDeriv (v.1 : ℝ) (X v)) μ :=
+  have hInt : Integrable (fun v : Set.Iic T => F.timeDeriv (v.val : ℝ) (X v)) μ :=
     (F.continuous_timeDeriv.comp (continuous_id.prodMk hX)).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
   have hsum (n : ℕ) : (∫ v, V n v ∂μ) = ∑ k : Fin (p n).count,
-      (F.toFun (((p n).point k.succ).1 : ℝ) (X ((p n).point k.succ)) -
-        F.toFun (((p n).point k.castSucc).1 : ℝ) (X ((p n).point k.succ))) := by
+      (F.toFun (((p n).point k.succ).val : ℝ) (X ((p n).point k.succ)) -
+        F.toFun (((p n).point k.castSucc).val : ℝ) (X ((p n).point k.succ))) := by
     unfold V
     rw [integral_finsetSum]
     · apply Finset.sum_congr rfl
@@ -182,7 +182,7 @@ theorem TimePartition.tendsto_timeSum {T : ℝ≥0} (p : ℕ → TimePartition T
     Integrable G (occupationTimeMeasure T) ∧
       Tendsto (fun n => ∑ k : Fin (p n).count,
         G ((p n).point k.castSucc) *
-          ((((p n).point k.succ).1 : ℝ) - (((p n).point k.castSucc).1 : ℝ))) atTop
+          ((((p n).point k.succ).val : ℝ) - (((p n).point k.castSucc).val : ℝ))) atTop
         (𝓝 (∫ v, G v ∂occupationTimeMeasure T)) := by
   classical
   let μ := occupationTimeMeasure T
@@ -193,8 +193,8 @@ theorem TimePartition.tendsto_timeSum {T : ℝ≥0} (p : ℕ → TimePartition T
     apply Finset.aestronglyMeasurable_fun_sum
     intro k _
     exact aestronglyMeasurable_const.indicator measurableSet_Ioc
-  have hpos : ∀ᵐ v ∂μ, (0 : ℝ≥0) < v.1 := by
-    filter_upwards [μ.ae_ne ⟨0, T.2⟩] with v hv
+  have hpos : ∀ᵐ v ∂μ, (0 : ℝ≥0) < v.val := by
+    filter_upwards [μ.ae_ne ⟨0, T.val_nonneg⟩] with v hv
     apply pos_iff_ne_zero.mpr
     exact fun hv0 => hv (Subtype.ext hv0)
   obtain ⟨M, hM⟩ := isCompact_univ.exists_bound_of_continuousOn hG.continuousOn
@@ -208,7 +208,7 @@ theorem TimePartition.tendsto_timeSum {T : ℝ≥0} (p : ℕ → TimePartition T
       hv))
   have he (n : ℕ) : (∫ v, (p n).leftStep G v ∂μ) =
       ∑ k : Fin (p n).count, G ((p n).point k.castSucc) *
-        ((((p n).point k.succ).1 : ℝ) - (((p n).point k.castSucc).1 : ℝ)) := by
+        ((((p n).point k.succ).val : ℝ) - (((p n).point k.castSucc).val : ℝ)) := by
     unfold TimePartition.leftStep
     rw [integral_finsetSum]
     · apply Finset.sum_congr rfl
@@ -218,7 +218,7 @@ theorem TimePartition.tendsto_timeSum {T : ℝ≥0} (p : ℕ → TimePartition T
         k.succ))).toReal * _ = _
       rw [occupationTimeMeasure_Ioc_provider _ _ ((p n).monotone_point (Fin.castSucc_le_succ k)),
         ENNReal.toReal_ofReal (sub_nonneg.mpr
-          (show (((p n).point k.castSucc).1 : ℝ) ≤ (((p n).point k.succ).1 : ℝ) from
+          (show (((p n).point k.castSucc).val : ℝ) ≤ (((p n).point k.succ).val : ℝ) from
             (p n).monotone_point (Fin.castSucc_le_succ k))), mul_comm]
     · intro k _
       exact (integrable_const _).indicator measurableSet_Ioc
@@ -229,9 +229,10 @@ has finite variation; [BI-3.4a]. -/
 theorem boundedVariation_restrictHorizon
     {E : Type*} [PseudoEMetricSpace E] {T : ℝ≥0} {A : Set.Iic T → E}
     (hA : BoundedVariationOn A Set.univ) (u : Set.Iic T) :
-    BoundedVariationOn (fun v : Set.Iic u.1 => A ⟨v.1, v.2.trans u.2⟩) Set.univ := by
+    BoundedVariationOn (fun v : Set.Iic u.val => A ⟨v.val,
+        v.property.trans u.property⟩) Set.univ := by
   exact ne_top_of_le_ne_top hA (eVariationOn.comp_le_of_monotoneOn A
-    (fun v : Set.Iic u.1 => (⟨v.1, v.2.trans u.2⟩ : Set.Iic T))
+    (fun v : Set.Iic u.val => (⟨v.val, v.property.trans u.property⟩ : Set.Iic T))
       (fun _ _ _ _ h => h) (fun _ _ => Set.mem_univ _))
 
 /-- The Stieltjes measure on a shorter horizon is the restriction of
@@ -241,25 +242,25 @@ theorem vectorMeasure_restrictHorizon_map
     {A : Set.Iic T → E} (hA : BoundedVariationOn A Set.univ)
     (hc : Continuous A) (u : Set.Iic T) :
     (boundedVariation_restrictHorizon hA u).vectorMeasure.map
-      (fun v : Set.Iic u.1 => (⟨v.1, v.2.trans u.2⟩ : Set.Iic T)) =
+      (fun v : Set.Iic u.val => (⟨v.val, v.property.trans u.property⟩ : Set.Iic T)) =
         hA.vectorMeasure.restrict (Set.Iic u) := by
-  let inc := fun v : Set.Iic u.1 => (⟨v.1, v.2.trans u.2⟩ : Set.Iic T)
+  let inc := fun v : Set.Iic u.val => (⟨v.val, v.property.trans u.property⟩ : Set.Iic T)
   have hi : Continuous inc := continuous_subtypeVal.subtype_mk _
-  have hci : Continuous (fun v : Set.Iic u.1 => A (inc v)) := hc.comp hi
+  have hci : Continuous (fun v : Set.Iic u.val => A (inc v)) := hc.comp hi
   apply VectorMeasure.ext_of_Icc
   intro s t hst
   rw [VectorMeasure.map_apply _ hi.measurable measurableSet_Icc,
     VectorMeasure.restrict_apply _ measurableSet_Iic measurableSet_Icc]
   by_cases hs : s ≤ u
-  · let s' : Set.Iic u.1 := ⟨s.1, hs⟩
-    let t' : Set.Iic u.1 := ⟨min t.1 u.1, min_le_right _ _⟩
+  · let s' : Set.Iic u.val := ⟨s.val, hs⟩
+    let t' : Set.Iic u.val := ⟨min t.val u.val, min_le_right _ _⟩
     have hst' : s' ≤ t' := le_min hst hs
     have hpre : inc ⁻¹' Set.Icc s t = Set.Icc s' t' := by
       ext v
       change (s ≤ inc v ∧ inc v ≤ t) ↔ s' ≤ v ∧ v ≤ t'
-      change (s.1 ≤ v.1 ∧ v.1 ≤ t.1) ↔ s.1 ≤ v.1 ∧ v.1 ≤ min t.1 u.1
+      change (s.val ≤ v.val ∧ v.val ≤ t.val) ↔ s.val ≤ v.val ∧ v.val ≤ min t.val u.val
       rw [le_min_iff]
-      exact ⟨fun h => ⟨h.1, h.2, v.2⟩, fun h => ⟨h.1, h.2.1⟩⟩
+      exact ⟨fun h => ⟨h.1, h.2, v.property⟩, fun h => ⟨h.1, h.2.1⟩⟩
     have hinter : Set.Icc s t ∩ Set.Iic u = Set.Icc s (min t u) := by
       ext v
       simp only [Set.mem_inter_iff, Set.mem_Icc, Set.mem_Iic, le_min_iff]
@@ -276,7 +277,7 @@ theorem vectorMeasure_restrictHorizon_map
   · have hpre : inc ⁻¹' Set.Icc s t = ∅ := by
       apply Set.eq_empty_iff_forall_notMem.mpr
       intro v hv
-      exact hs (hv.1.trans v.2)
+      exact hs (hv.1.trans v.property)
     have hinter : Set.Icc s t ∩ Set.Iic u = ∅ := by
       apply Set.eq_empty_iff_forall_notMem.mpr
       intro v hv
@@ -286,8 +287,8 @@ theorem vectorMeasure_restrictHorizon_map
 /-- Inclusion of the shorter time carrier maps its occupation measure
 to the original measure restricted through that endpoint; [BI-3.4a]. -/
 theorem occupationTimeMeasure_restrictHorizon_map {T : ℝ≥0} (u : Set.Iic T) :
-    (occupationTimeMeasure u.1).map
-      (fun v : Set.Iic u.1 => (⟨v.1, v.2.trans u.2⟩ : Set.Iic T)) =
+    (occupationTimeMeasure u.val).map
+      (fun v : Set.Iic u.val => (⟨v.val, v.property.trans u.property⟩ : Set.Iic T)) =
         (occupationTimeMeasure T).restrict (Set.Iic u) := by
   exact OccupationExponential.map_time_prefix u
 
@@ -301,15 +302,15 @@ theorem stieltjes_integral_restrictHorizon
     (hc : Continuous A) (u : Set.Iic T) (L : Set.Iic T → E →L[ℝ] G) (hL : Continuous L) :
     hA.vectorMeasure.Integrable L ∧
       (boundedVariation_restrictHorizon hA u).vectorMeasure.Integrable
-        (fun v : Set.Iic u.1 => L ⟨v.1, v.2.trans u.2⟩) ∧
-      (∫ᵛ v : Set.Iic u.1, L ⟨v.1, v.2.trans u.2⟩
+        (fun v : Set.Iic u.val => L ⟨v.val, v.property.trans u.property⟩) ∧
+      (∫ᵛ v : Set.Iic u.val, L ⟨v.val, v.property.trans u.property⟩
         ∂[(ContinuousLinearMap.apply ℝ G).flip; (boundedVariation_restrictHorizon hA
           u).vectorMeasure]) =
         ∫ᵛ v in Set.Iic u, L v ∂[(ContinuousLinearMap.apply ℝ G).flip; hA.vectorMeasure] := by
-  let inc := fun v : Set.Iic u.1 => (⟨v.1, v.2.trans u.2⟩ : Set.Iic T)
+  let inc := fun v : Set.Iic u.val => (⟨v.val, v.property.trans u.property⟩ : Set.Iic T)
   have hi : Continuous inc := continuous_subtypeVal.subtype_mk _
   have hinj : Function.Injective inc := fun v w h =>
-    Subtype.ext (congrArg (fun t : Set.Iic T => t.1) h)
+    Subtype.ext (congrArg (fun t : Set.Iic T => t.val) h)
   have he := (hi.isClosedEmbedding hinj).integral_map_vectorMeasure
     (μ := (boundedVariation_restrictHorizon hA u).vectorMeasure)
     (B := (ContinuousLinearMap.apply ℝ G).flip) (f := L)
@@ -324,16 +325,17 @@ theorem time_integral_restrictHorizon
     {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     {T : ℝ≥0} (u : Set.Iic T) (g : Set.Iic T → G) (hg : Continuous g) :
     Integrable g (occupationTimeMeasure T) ∧
-      Integrable (fun v : Set.Iic u.1 => g ⟨v.1, v.2.trans u.2⟩) (occupationTimeMeasure u.1) ∧
-      (∫ v : Set.Iic u.1, g ⟨v.1, v.2.trans u.2⟩ ∂occupationTimeMeasure u.1) =
+      Integrable (fun v : Set.Iic u.val => g ⟨v.val,
+          v.property.trans u.property⟩) (occupationTimeMeasure u.val) ∧
+      (∫ v : Set.Iic u.val, g ⟨v.val, v.property.trans u.property⟩ ∂occupationTimeMeasure u.val) =
         ∫ v in Set.Iic u, g v ∂occupationTimeMeasure T := by
-  let inc := fun v : Set.Iic u.1 => (⟨v.1, v.2.trans u.2⟩ : Set.Iic T)
+  let inc := fun v : Set.Iic u.val => (⟨v.val, v.property.trans u.property⟩ : Set.Iic T)
   have hi : Continuous inc := continuous_subtypeVal.subtype_mk _
   have hinj : Function.Injective inc := fun v w h =>
-    Subtype.ext (congrArg (fun t : Set.Iic T => t.1) h)
+    Subtype.ext (congrArg (fun t : Set.Iic T => t.val) h)
   have he := (hi.isClosedEmbedding hinj).measurableEmbedding.integral_map
-    (μ := occupationTimeMeasure u.1) g
-  change (∫ y, g y ∂(occupationTimeMeasure u.1).map
+    (μ := occupationTimeMeasure u.val) g
+  change (∫ y, g y ∂(occupationTimeMeasure u.val).map
     (OccupationExponential.prefixTime u)) = _ at he
   rw [OccupationExponential.map_time_prefix u] at he
   exact ⟨hg.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _),

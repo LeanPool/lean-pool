@@ -39,11 +39,12 @@ theorem ch_centered_bridge_add_chord_law {a b : ℝ} (h : a < b) (x y : ℝ) :
   apply Measure.map_congr
   filter_upwards with w
   ext u
-  change (w ⟨u.1-a, sub_nonneg.mpr u.2.1⟩ - (u.1-a)/(b-a)*w ⟨b-a, sub_nonneg.mpr h.le⟩ + 0 +
-    (u.1-a)/(b-a)*(0-0)) +
-    (0 - (u.1-a)/(b-a)*0 + x + (u.1-a)/(b-a)*(y-x)) =
-    w ⟨u.1-a, sub_nonneg.mpr u.2.1⟩ - (u.1-a)/(b-a)*w ⟨b-a, sub_nonneg.mpr h.le⟩ + x +
-      (u.1-a)/(b-a)*(y-x)
+  change (w ⟨u.val-a, sub_nonneg.mpr u.property.1⟩ - (u.val-a)/(b-a)*w ⟨b-a,
+      sub_nonneg.mpr h.le⟩ + 0 +
+    (u.val-a)/(b-a)*(0-0)) +
+    (0 - (u.val-a)/(b-a)*0 + x + (u.val-a)/(b-a)*(y-x)) =
+    w ⟨u.val-a, sub_nonneg.mpr u.property.1⟩ - (u.val-a)/(b-a)*w ⟨b-a, sub_nonneg.mpr h.le⟩ + x +
+      (u.val-a)/(b-a)*(y-x)
   ring
 
 /-- Rowwise chord translation preserves the independent bridge rows. This is a
@@ -92,7 +93,7 @@ theorem ch_central_graph_nullMeasurable
         q.2 i u + brownianBridgePath hst ((q.1 i).1 ⟨1, hs.le, le_rfl⟩)
           ((q.1 i).2 ⟨(T : ℝ) - 1, le_rfl, htT.le⟩) (ContinuousMap.const NNReal 0) u)) ∧
       ∀ u : Icc (1 : ℝ) ((T : ℝ) - 1),
-        f ⟨u, hs.le.trans u.2.1, u.2.2.trans htT.le⟩ <
+        f ⟨u, hs.le.trans u.property.1, u.property.2.trans htT.le⟩ <
           q.2 0 u + brownianBridgePath hst ((q.1 0).1 ⟨1, hs.le, le_rfl⟩)
             ((q.1 0).2 ⟨(T : ℝ) - 1, le_rfl, htT.le⟩) (ContinuousMap.const NNReal 0) u}
     NullMeasurableSet G Q := by
@@ -158,13 +159,15 @@ theorem ch_central_graph_nullMeasurable
     · rintro ⟨ho, hw⟩
       constructor
       · intro u
-        let v : Icc (0 : ℝ) (T : ℝ) := ⟨u, hs.le.trans u.2.1, u.2.2.trans htT.le⟩
-        have hh := ho v ⟨u.2.1, u.2.2⟩
-        simpa only [chExteriorCentralReconstruct_middle hs hst htT _ _ v u.2.1 u.2.2] using hh
+        let v : Icc (0 : ℝ) (T : ℝ) := ⟨u, hs.le.trans u.property.1, u.property.2.trans htT.le⟩
+        have hh := ho v ⟨u.property.1, u.property.2⟩
+        simpa only [chExteriorCentralReconstruct_middle hs hst htT _ _ v u.property.1 u.property.2]
+            using hh
       · intro u
-        let v : Icc (0 : ℝ) (T : ℝ) := ⟨u, hs.le.trans u.2.1, u.2.2.trans htT.le⟩
-        have hh := hw v ⟨u.2.1, u.2.2⟩
-        simpa only [chExteriorCentralReconstruct_middle hs hst htT _ _ v u.2.1 u.2.2] using hh
+        let v : Icc (0 : ℝ) (T : ℝ) := ⟨u, hs.le.trans u.property.1, u.property.2.trans htT.le⟩
+        have hh := hw v ⟨u.property.1, u.property.2⟩
+        simpa only [chExteriorCentralReconstruct_middle hs hst htT _ _ v u.property.1 u.property.2]
+            using hh
   exact (hH.preimage hR).nullMeasurableSet.congr (hGE.trans hpre).symm
 
 
@@ -271,7 +274,7 @@ theorem ch_full_avoidance_eq_strips_inter_middle
       (∀ u : Icc s t, StrictMono (fun i => q.2 i u +
         brownianBridgePath hst ((q.1 i).1 ⟨s, hs.le, le_rfl⟩)
           ((q.1 i).2 ⟨t, le_rfl, htT.le⟩) (ContinuousMap.const NNReal 0) u)) ∧
-      ∀ u : Icc s t, f ⟨u, hs.le.trans u.2.1, u.2.2.trans htT.le⟩ <
+      ∀ u : Icc s t, f ⟨u, hs.le.trans u.property.1, u.property.2.trans htT.le⟩ <
         q.2 0 u + brownianBridgePath hst ((q.1 0).1 ⟨s, hs.le, le_rfl⟩)
           ((q.1 0).2 ⟨t, le_rfl, htT.le⟩) (ContinuousMap.const NNReal 0) u}
     A ∩ (chExteriorCentralObserve (n := n) hs hst htT ⁻¹' G) =
@@ -287,15 +290,16 @@ theorem ch_full_avoidance_eq_strips_inter_middle
   have hmiddle (u : Icc s t) (i : Fin (n + 1)) :
       q.2 i u + brownianBridgePath hst ((q.1 i).1 ⟨s, hs.le, le_rfl⟩)
         ((q.1 i).2 ⟨t, le_rfl, htT.le⟩) (ContinuousMap.const NNReal 0) u =
-      p i ⟨u, hs.le.trans u.2.1, u.2.2.trans htT.le⟩ := by
-    let v : Icc (0 : ℝ) T := ⟨u, hs.le.trans u.2.1, u.2.2.trans htT.le⟩
-    have h := chExteriorCentralReconstruct_middle hs hst htT q' i v u.2.1 u.2.2
+      p i ⟨u, hs.le.trans u.property.1, u.property.2.trans htT.le⟩ := by
+    let v : Icc (0 : ℝ) T := ⟨u, hs.le.trans u.property.1, u.property.2.trans htT.le⟩
+    have h := chExteriorCentralReconstruct_middle hs hst htT q' i v u.property.1 u.property.2
     rw [hp] at h
     exact h.symm
   have hG : q ∈ G ↔
-      (∀ u : Icc s t, StrictMono (fun i => p i ⟨u, hs.le.trans u.2.1, u.2.2.trans htT.le⟩)) ∧
-      ∀ u : Icc s t, f ⟨u, hs.le.trans u.2.1, u.2.2.trans htT.le⟩ <
-        p 0 ⟨u, hs.le.trans u.2.1, u.2.2.trans htT.le⟩ := by
+      (∀ u : Icc s t, StrictMono (fun i => p i ⟨u, hs.le.trans u.property.1,
+          u.property.2.trans htT.le⟩)) ∧
+      ∀ u : Icc s t, f ⟨u, hs.le.trans u.property.1, u.property.2.trans htT.le⟩ <
+        p 0 ⟨u, hs.le.trans u.property.1, u.property.2.trans htT.le⟩ := by
     simp only [G, mem_ofPred_eq, hmiddle]
   change (p ∈ A ∧ q ∈ G) ↔ _
   rw [hG]
@@ -350,7 +354,7 @@ theorem ch_exterior_central_full_split
         brownianBridgePath hst ((q.1 i).1 ⟨1, hs.le, le_rfl⟩)
           ((q.1 i).2 ⟨(T : ℝ) - 1, le_rfl, htT.le⟩) (ContinuousMap.const NNReal 0) u)) ∧
       ∀ u : Icc (1 : ℝ) ((T : ℝ) - 1),
-        f ⟨u, hs.le.trans u.2.1, u.2.2.trans htT.le⟩ < q.2 0 u +
+        f ⟨u, hs.le.trans u.property.1, u.property.2.trans htT.le⟩ < q.2 0 u +
           brownianBridgePath hst ((q.1 0).1 ⟨1, hs.le, le_rfl⟩)
             ((q.1 0).2 ⟨(T : ℝ) - 1, le_rfl, htT.le⟩) (ContinuousMap.const NNReal 0) u}
     NullMeasurableSet G (B.prod ν) ∧ 0 < (B.prod ν) G ∧
@@ -400,9 +404,9 @@ theorem ch_exterior_central_full_split
     have hm (u : Icc (1 : ℝ) ((T : ℝ) - 1)) (i : Fin (n + 1)) :
         q.2 i u + brownianBridgePath hst ((q.1 i).1 ⟨1, hs.le, le_rfl⟩)
           ((q.1 i).2 ⟨(T : ℝ)-1, le_rfl, htT.le⟩) (ContinuousMap.const NNReal 0) u =
-        p i ⟨u, hs.le.trans u.2.1, u.2.2.trans htT.le⟩ := by
-      let v : Icc (0 : ℝ) (T : ℝ) := ⟨u, hs.le.trans u.2.1, u.2.2.trans htT.le⟩
-      have h := chExteriorCentralReconstruct_middle hs hst htT q' i v u.2.1 u.2.2
+        p i ⟨u, hs.le.trans u.property.1, u.property.2.trans htT.le⟩ := by
+      let v : Icc (0 : ℝ) (T : ℝ) := ⟨u, hs.le.trans u.property.1, u.property.2.trans htT.le⟩
+      have h := chExteriorCentralReconstruct_middle hs hst htT q' i v u.property.1 u.property.2
       rw [hp] at h
       exact h.symm
     change q ∈ G ↔ _
@@ -410,8 +414,10 @@ theorem ch_exterior_central_full_split
     constructor <;> rintro ⟨ho, hw⟩ <;> constructor
     · intro u hu; exact ho ⟨u, hu.1, hu.2⟩
     · intro u hu; exact hw ⟨u, hu.1, hu.2⟩
-    · intro u; exact ho ⟨u, hs.le.trans u.2.1, u.2.2.trans htT.le⟩ ⟨u.2.1, u.2.2⟩
-    · intro u; exact hw ⟨u, hs.le.trans u.2.1, u.2.2.trans htT.le⟩ ⟨u.2.1, u.2.2⟩
+    · intro u; exact ho ⟨u, hs.le.trans u.property.1, u.property.2.trans htT.le⟩ ⟨u.property.1,
+          u.property.2⟩
+    · intro u; exact hw ⟨u, hs.le.trans u.property.1, u.property.2.trans htT.le⟩ ⟨u.property.1,
+          u.property.2⟩
   have hfull : A ∩ E = D := by
     have h := ch_full_avoidance_eq_strips_inter_middle hs hst htT n f
     change A ∩ (F ⁻¹' G) = D at h
@@ -463,7 +469,7 @@ theorem ch_exterior_central_actual_tilt
         brownianBridgePath hst ((q.1 i).1 ⟨1, hs.le, le_rfl⟩)
           ((q.1 i).2 ⟨(T : ℝ) - 1, le_rfl, htT.le⟩) (ContinuousMap.const NNReal 0) u)) ∧
       ∀ u : Icc (1 : ℝ) ((T : ℝ) - 1),
-        f ⟨u, hs.le.trans u.2.1, u.2.2.trans htT.le⟩ < q.2 0 u +
+        f ⟨u, hs.le.trans u.property.1, u.property.2.trans htT.le⟩ < q.2 0 u +
           brownianBridgePath hst ((q.1 0).1 ⟨1, hs.le, le_rfl⟩)
             ((q.1 0).2 ⟨(T : ℝ) - 1, le_rfl, htT.le⟩) (ContinuousMap.const NNReal 0) u}
     let a := fun ω => (Measure.pi fun i =>
@@ -471,7 +477,8 @@ theorem ch_exterior_central_actual_tilt
         ((ω i).2 ⟨(T : ℝ)-1, le_rfl, htT.le⟩) standardWienerPathLaw :
           Measure C(Icc (1 : ℝ) ((T : ℝ) - 1), ℝ)))
       {p | (∀ u, StrictMono (fun i => p i u)) ∧
-        ∀ u : Icc (1 : ℝ) ((T : ℝ) - 1), f ⟨u, hs.le.trans u.2.1, u.2.2.trans htT.le⟩ < p 0 u}
+        ∀ u : Icc (1 : ℝ) ((T : ℝ) - 1), f ⟨u, hs.le.trans u.property.1,
+            u.property.2.trans htT.le⟩ < p 0 u}
     let Z := (B.prod ν) G
     0 < Z ∧ AEMeasurable a B ∧ Z = ∫⁻ ω, a ω ∂B ∧
       (cond μ D).map (fun p => (F p).1) = B.withDensity (fun ω => Z⁻¹ * a ω) := by
@@ -494,7 +501,7 @@ theorem ch_exterior_central_actual_tilt
   have hsections : (fun ω => ν (Prod.mk ω ⁻¹' G)) = a := by
     funext ω
     exact ch_central_section_mass hs hst htT n
-      (fun u => f ⟨u, hs.le.trans u.2.1, u.2.2.trans htT.le⟩) ω
+      (fun u => f ⟨u, hs.le.trans u.property.1, u.property.2.trans htT.le⟩) ω
   obtain ⟨ha, hz, ht⟩ := ch_central_acceptance_completed_tilt B ν hG
   change AEMeasurable (fun ω => ν (Prod.mk ω ⁻¹' G)) B at ha
   change Z = ∫⁻ ω, ν (Prod.mk ω ⁻¹' G) ∂B at hz

@@ -34,7 +34,7 @@ private theorem measurable_bulk_at_zero (n : ℕ+) (t : ℝ≥0) :
       ⟨Real.toNNReal, continuous_real_toNNReal⟩).comp (continuous_apply _)
   change Measurable (fun g => shortExitBulkValue n 0 t zero_le g)
   simp only [shortExitBulkValue_zero]
-  exact (measurable_lastPassage_profiles (horizontalInterval t t.2)).comp hc.measurable
+  exact (measurable_lastPassage_profiles (horizontalInterval t t.val_nonneg)).comp hc.measurable
 
 /-- The later bulk value minus the earlier one, centered at any real value,
 has the two wrong-exit bounds and a Gaussian remainder. This is Brownian
@@ -283,7 +283,7 @@ theorem brownian_bulk_increment_moderate_tail
     mul_le_mul_of_nonneg_right hgap hhR.le
   have hcommon : (δ + (h : ℝ) / N) * (h : ℝ) ≤ x := by
     have hb := mul_le_mul_of_nonneg_right hdrift (Real.sqrt_nonneg (h : ℝ))
-    have hsqrt : Real.sqrt (h : ℝ) ^ 2 = (h : ℝ) := Real.sq_sqrt h.2
+    have hsqrt : Real.sqrt (h : ℝ) ^ 2 = (h : ℝ) := Real.sq_sqrt h.val_nonneg
     calc
       _ = Real.sqrt (h : ℝ) * (δ + (h : ℝ) / N) * Real.sqrt (h : ℝ) := by
         calc
@@ -336,7 +336,7 @@ theorem brownian_bulk_increment_moderate_tail
   -- The Gaussian exponent is exactly -m^2/8, stronger since 0<k<=1.
   have hegauss : -(x ^ 2) / (2 * (h : ℝ)) = -(m ^ 2) / 8 := by
     dsimp only [x]
-    have hsqrt : Real.sqrt (h : ℝ) ^ 2 = (h : ℝ) := Real.sq_sqrt h.2
+    have hsqrt : Real.sqrt (h : ℝ) ^ 2 = (h : ℝ) := Real.sq_sqrt h.val_nonneg
     rw [div_pow, mul_pow, hsqrt]
     field_simp
     ring

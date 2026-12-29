@@ -450,9 +450,7 @@ theorem build (hQ : QuadMap) (H : Sys (U \ ⋃ i, K i) (allF U K) (allP P P₀) 
         have h2 : α = β := by by_contra h2; exact ori_neq H G.neq _ _ (fun h => h2 (hu h)) h1
         subst h2
         have h3 := H.trans_disj (ori H.pos A (u α)).L (ori H.pos A (u α)).N k1 k2
-        rcases hn with hn | hn
-        · exact hn rfl
-        · exact hn (by omega) }
+        exact hn.elim (fun hn => hn rfl) fun hn => hn (by omega) }
   refine ⟨D, Q, fun a => by have := (hLm _ (hHm a).1).2.1; change 0 < (R (kh a)).W - 2; linarith,
       fun α => ?_, fun b ⟨k, hk, hr⟩ hb => ?_⟩
   · obtain ⟨b, b1, b2, b3⟩ := exists_down (ori H.pos A (u α)) (hsrc α) (htgt α)
@@ -464,8 +462,7 @@ theorem build (hQ : QuadMap) (H : Sys (U \ ⋃ i, K i) (allF U K) (allP P P₀) 
     · refine (hM α z hz).trans ?_
       rw [← b3]; rfl
   · obtain ⟨s, hs'⟩ : ∃ s, (up P₀ h₀ b).Eqv (ori H.pos A (k, s)) := by
-      rcases hr with hr | hr
-      exacts [⟨true, hr⟩, ⟨false, hr⟩]
+      exact hr.elim (fun hr => ⟨true, hr⟩) fun hr => ⟨false, hr⟩
     have hW : (R k).W = b.wid := by rw [← (R k).wid, ← hr.wid H hQ]; rfl
     have he : (ori H.pos A (k, s)).e = some b.e := hs'.1.symm
     have hf : (ori H.pos A (k, s)).f = some b.f := hs'.2.1.symm

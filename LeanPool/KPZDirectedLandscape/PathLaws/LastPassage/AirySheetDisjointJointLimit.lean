@@ -24,15 +24,15 @@ namespace PathLaws.DL
 /-- The positive scaling map of DOV Proposition 9.2 is jointly continuous in
 its field and scaling parameter, using compact-open joint evaluation. -/
 theorem continuous_scaleField_positive : Continuous
-    (fun p : C(ℝ × ℝ, ℝ) × {c : ℝ // 0 < c} => scaleField p.2.1 p.1) := by
+    (fun p : C(ℝ × ℝ, ℝ) × {c : ℝ // 0 < c} => scaleField p.2.val p.1) := by
   apply ContinuousMap.continuous_of_continuous_uncurry
   dsimp [Function.uncurry, scaleField]
-  have hp : Continuous (fun c : {c : ℝ // 0 < c} => c.1 ^ (-(2 : ℝ) / 3)) := by
+  have hp : Continuous (fun c : {c : ℝ // 0 < c} => c.val ^ (-(2 : ℝ) / 3)) := by
     apply continuous_iff_continuousAt.mpr
     intro c
-    exact (Real.continuousAt_rpow_const _ _ (Or.inl (ne_of_gt c.2))).comp
+    exact (Real.continuousAt_rpow_const _ _ (Or.inl (ne_of_gt c.property))).comp
       continuous_subtypeVal.continuousAt
-  have hq : Continuous (fun c : {c : ℝ // 0 < c} => c.1 ^ ((1 : ℝ) / 3)) :=
+  have hq : Continuous (fun c : {c : ℝ // 0 < c} => c.val ^ ((1 : ℝ) / 3)) :=
     (Real.continuous_rpow_const (by norm_num)).comp continuous_subtypeVal
   exact ((hq.comp (continuous_snd.comp continuous_fst)).mul
     (continuous_eval.comp ((continuous_fst.comp continuous_fst).prodMk
@@ -50,8 +50,8 @@ theorem scaleField_weak_transfer
     (c : ℕ → {c : ℝ // 0 < c}) (d : {c : ℝ // 0 < c})
     (hU : TendstoInDistribution U atTop V (fun _ => μ) ν)
     (hc : Tendsto c atTop (𝓝 d)) :
-    TendstoInDistribution (fun n ω => scaleField (c n).1 (U n ω)) atTop
-      (fun ω => scaleField d.1 (V ω)) (fun _ => μ) ν := by
+    TendstoInDistribution (fun n ω => scaleField (c n).val (U n ω)) atTop
+      (fun ω => scaleField d.val (V ω)) (fun _ => μ) ν := by
   -- Pair with Dirac laws and push forward by the joint scaling map.
   exact (brownian_fixed_slab_pair_deterministic μ ν U V c d hU hc).continuous_comp
     continuous_scaleField_positive
@@ -87,8 +87,8 @@ theorem disjoint_row_field_joint_limit {Ω Ω' : Type*} [MeasurableSpace Ω]
       let R := fun i => brownianAffinePath θ ρ hρ
         (adjacentRowSuffix (a := a) (b := b) rows i)
       (scaleField θ (preliminaryAirySheet L), scaleField ρ (preliminaryAirySheet R))))
-      atTop (𝓝 ((Q.map (fun ω => scaleField d.1 (V ω))).prod
-        (Q.map (fun ω => scaleField e.1 (V ω))))) := by
+      atTop (𝓝 ((Q.map (fun ω => scaleField d.val (V ω))).prod
+        (Q.map (fun ω => scaleField e.val (V ω))))) := by
   -- Reindex the full preliminary convergence along the two cofinal sizes.
   have hA : TendstoInDistribution
       (fun n ω => preliminaryAirySheet (fun i : Fin (an n + 1) => B (-(i.val : ℤ)) ω))
@@ -287,8 +287,8 @@ theorem disjoint_row_parent_joint_subseq {Ω Ω' : Type*} [MeasurableSpace Ω]
     ∃ T : ProbabilityMeasure ((C(ℝ × ℝ, ℝ) × C(ℝ × ℝ, ℝ)) × C(ℝ × ℝ, ℝ)),
       ∃ φ : ℕ → ℕ, StrictMono φ ∧
         Tendsto (fun n => P.map (fun ω => (X (φ n) ω, Y (φ n) ω))) atTop (𝓝 T) ∧
-        T.map Prod.fst = (Q.map (fun ω => scaleField d.1 (V ω))).prod
-          (Q.map (fun ω => scaleField e.1 (V ω))) ∧ T.map Prod.snd = Q.map V := by
+        T.map Prod.fst = (Q.map (fun ω => scaleField d.val (V ω))).prod
+          (Q.map (fun ω => scaleField e.val (V ω))) ∧ T.map Prod.snd = Q.map V := by
   dsimp only
   -- The literal row restrictions and affine maps are measurable readouts.
   let : TopologicalSpace.SeparableSpace (C(ℝ × ℝ, ℝ) × C(ℝ × ℝ, ℝ)) := inferInstance
@@ -357,8 +357,8 @@ theorem disjoint_row_parent_joint_limit_identification {Ω Ω' : Type*} [Measura
     ∀ (T : ProbabilityMeasure ((C(ℝ × ℝ, ℝ) × C(ℝ × ℝ, ℝ)) × C(ℝ × ℝ, ℝ)))
       (φ : ℕ → ℕ), StrictMono φ →
         Tendsto (fun n => P.map (fun ω => (X (φ n) ω, Y (φ n) ω))) atTop (𝓝 T) →
-        T.map Prod.fst = (Q.map (fun ω => scaleField d.1 (V ω))).prod
-          (Q.map (fun ω => scaleField e.1 (V ω))) ∧ T.map Prod.snd = Q.map V := by
+        T.map Prod.fst = (Q.map (fun ω => scaleField d.val (V ω))).prod
+          (Q.map (fun ω => scaleField e.val (V ω))) ∧ T.map Prod.snd = Q.map V := by
   dsimp only
   intro T φ hφ hT
   -- The literal row restrictions and affine maps are measurable readouts.

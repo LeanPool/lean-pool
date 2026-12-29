@@ -178,8 +178,8 @@ theorem eLpNorm_const_smul_le'' [ContinuousConstSMul NNReal ε] (hf : AEStrongly
 
 theorem MemLp.const_smul'' [ContinuousConstSMul NNReal ε] (hf : MemLp f p μ) :
     MemLp (c • f) p μ :=
-  (eLpNorm_const_smul_le'' hf.aestronglyMeasurable).trans_lt
-    (ENNReal.mul_lt_top ENNReal.coe_lt_top hf)
+  hf.of_eNorm_le_mul (c := c) (hf.aestronglyMeasurable.const_smul c)
+    (Eventually.of_forall fun _ => le_of_eq (eNorm_smul ..))
 
 theorem MemLp.const_mul'' [ContinuousConstSMul NNReal ε] (hf : MemLp f p μ) :
     MemLp (fun x => c • f x) p μ :=

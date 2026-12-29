@@ -31,10 +31,10 @@ local instance : LocallyCompactSpace X :=
 at DOV lines 2680 and 2735. Its coordinates are the two
 spatial points, start time, and positive duration. -/
 def strictTimeDurationHomeomorph : X ≃ₜ {v : Fin 4 → ℝ // 0 < v 3} where
-  toFun z := ⟨![z.1 0, z.1 1, z.1 2, z.1 3 - z.1 2], by
-    simpa using sub_pos.mpr z.2⟩
-  invFun v := ⟨![v.1 0, v.1 1, v.1 2, v.1 2 + v.1 3], by
-    simpa using lt_add_of_pos_right (v.1 2) v.2⟩
+  toFun z := ⟨![z.val 0, z.val 1, z.val 2, z.val 3 - z.val 2], by
+    simpa using sub_pos.mpr z.property⟩
+  invFun v := ⟨![v.val 0, v.val 1, v.val 2, v.val 2 + v.val 3], by
+    simpa using lt_add_of_pos_right (v.val 2) v.property⟩
   left_inv z := by
     apply Subtype.ext
     funext i
@@ -48,11 +48,11 @@ def strictTimeDurationHomeomorph : X ≃ₜ {v : Fin 4 → ℝ // 0 < v 3} where
     apply continuous_pi
     intro i
     fin_cases i
-    · change Continuous (fun p : X => p.1 0)
+    · change Continuous (fun p : X => p.val 0)
       exact (continuous_apply _).comp continuous_subtypeVal
-    · change Continuous (fun p : X => p.1 1)
+    · change Continuous (fun p : X => p.val 1)
       exact (continuous_apply _).comp continuous_subtypeVal
-    · change Continuous (fun p : X => p.1 2)
+    · change Continuous (fun p : X => p.val 2)
       exact (continuous_apply _).comp continuous_subtypeVal
     · exact ((continuous_apply _).comp continuous_subtypeVal).sub
         ((continuous_apply _).comp continuous_subtypeVal)
@@ -61,11 +61,11 @@ def strictTimeDurationHomeomorph : X ≃ₜ {v : Fin 4 → ℝ // 0 < v 3} where
     apply continuous_pi
     intro i
     fin_cases i
-    · change Continuous (fun p : {v : Fin 4 → ℝ // 0 < v 3} => p.1 0)
+    · change Continuous (fun p : {v : Fin 4 → ℝ // 0 < v 3} => p.val 0)
       exact (continuous_apply _).comp continuous_subtypeVal
-    · change Continuous (fun p : {v : Fin 4 → ℝ // 0 < v 3} => p.1 1)
+    · change Continuous (fun p : {v : Fin 4 → ℝ // 0 < v 3} => p.val 1)
       exact (continuous_apply _).comp continuous_subtypeVal
-    · change Continuous (fun p : {v : Fin 4 → ℝ // 0 < v 3} => p.1 2)
+    · change Continuous (fun p : {v : Fin 4 → ℝ // 0 < v 3} => p.val 2)
       exact (continuous_apply _).comp continuous_subtypeVal
     · exact ((continuous_apply _).comp continuous_subtypeVal).add
         ((continuous_apply _).comp continuous_subtypeVal)
@@ -91,15 +91,15 @@ agreement at rational spatial pairs
 identifies a continuous sheet at every spatial point. -/
 theorem continuumLandscapeSlab_eq_of_rat (g : C(X, ℝ)) (f : DyadicLandscape)
     (I : DyadicInterval)
-    (h : ∀ x y : ℚ, continuumLandscapeSlab I.1.1.1 I.1.2.1 I.2 g
+    (h : ∀ x y : ℚ, continuumLandscapeSlab I.val.1.val I.val.2.val I.property g
       ((x : ℝ), (y : ℝ)) = f I ((x : ℝ), (y : ℝ))) :
-    continuumLandscapeSlab I.1.1.1 I.1.2.1 I.2 g = f I := by
+    continuumLandscapeSlab I.val.1.val I.val.2.val I.property g = f I := by
   -- Rational pairs are dense, and both sheet evaluations are continuous.
   apply ContinuousMap.ext
   intro p
   have hd : DenseRange (Prod.map ((↑) : ℚ → ℝ) ((↑) : ℚ → ℝ)) :=
     Rat.denseRange_cast.prodMap Rat.denseRange_cast
-  have he := hd.equalizer (continuumLandscapeSlab I.1.1.1 I.1.2.1 I.2 g).continuous
+  have he := hd.equalizer (continuumLandscapeSlab I.val.1.val I.val.2.val I.property g).continuous
     (f I).continuous (by
       funext q
       exact h q.1 q.2)
@@ -129,40 +129,41 @@ theorem strictTimeDurationBox_interior_cover (v : Y) :
     ∃ m, v ∈ interior (strictTimeDurationBox m) := by
   -- Make the radius larger than the coordinate norm and the reciprocal duration.
   obtain ⟨m, hm⟩ := pow_unbounded_of_one_lt
-    (max ‖v.1‖ (v.1 3)⁻¹) (by norm_num : (1 : ℝ) < 2)
+    (max ‖v.val‖ (v.val 3)⁻¹) (by norm_num : (1 : ℝ) < 2)
   have hR : (2 : ℝ) ^ m ≤ R[m] := pow_right_mono₀ (by norm_num) (Nat.le_succ m)
-  have hn := (le_max_left ‖v.1‖ (v.1 3)⁻¹).trans_lt (hm.trans_le hR)
-  have hd := (le_max_right ‖v.1‖ (v.1 3)⁻¹).trans_lt (hm.trans_le hR)
+  have hn := (le_max_left ‖v.val‖ (v.val 3)⁻¹).trans_lt (hm.trans_le hR)
+  have hd := (le_max_right ‖v.val‖ (v.val 3)⁻¹).trans_lt (hm.trans_le hR)
   let U : Set (Fin 4 → ℝ) := univ.pi fun j => Ioo (lo[m, j]) (R[m])
   have hU : IsOpen U := isOpen_set_pi finite_univ fun _ _ => isOpen_Ioo
-  have hvU : v.1 ∈ U := by
+  have hvU : v.val ∈ U := by
     intro j _
-    have hj : |v.1 j| < R[m] :=
-      (by simpa only [Real.norm_eq_abs] using norm_le_pi_norm v.1 j : |v.1 j| ≤ ‖v.1‖).trans_lt hn
+    have hj : |v.val j| < R[m] :=
+      (by simpa only [Real.norm_eq_abs] using norm_le_pi_norm v.val j : |v.val j| ≤
+            ‖v.val‖).trans_lt hn
     refine ⟨?_, (abs_lt.mp hj).2⟩
     by_cases hj3 : j = 3
     · subst j
-      simpa only [ite_true] using (inv_lt_comm₀ (by positivity) v.2).2 hd
+      simpa only [ite_true] using (inv_lt_comm₀ (by positivity) v.property).2 hd
     · simpa only [hj3, ite_false] using (abs_lt.mp hj).1
   -- Strict bounds give a neighborhood within the closed box.
   refine ⟨m, mem_interior_iff_mem_nhds.mpr ?_⟩
   refine mem_of_superset ((hU.preimage continuous_subtypeVal).mem_nhds hvU) ?_
   intro w hw
-  change w.1 ∈ U at hw
+  change w.val ∈ U at hw
   exact ⟨fun j => (hw j (mem_univ j)).1.le, fun j => (hw j (mem_univ j)).2.le⟩
 
 /-- The duration-coordinate image of the rational spatial and strict dyadic
 time core used in the Lean extension at DOV lines 2680 and 2735. -/
 def dyadicSpatialCorePoint (p : DyadicSpatialCore) : Y :=
   strictTimeDurationHomeomorph
-    (continuumMetricPoint p.1.1 p.1.2 p.2.1.1.1 p.2.1.2.1 p.2.2)
+    (continuumMetricPoint p.1.1 p.1.2 p.2.val.1.val p.2.val.2.val p.2.property)
 
 /-- In the duration chart constructed in Lean for the extension at DOV lines 2680 and 2735, a core
 point has duration equal to end
 time minus start time. -/
 theorem dyadicSpatialCorePoint_val (p : DyadicSpatialCore) :
-    (dyadicSpatialCorePoint p).1 =
-      ![(p.1.1 : ℝ), (p.1.2 : ℝ), p.2.1.1.1, p.2.1.2.1 - p.2.1.1.1] := by
+    (dyadicSpatialCorePoint p).val =
+      ![(p.1.1 : ℝ), (p.1.2 : ℝ), p.2.val.1.val, p.2.val.2.val - p.2.val.1.val] := by
   simp [dyadicSpatialCorePoint, strictTimeDurationHomeomorph, continuumMetricPoint]
 
 /-- Injectivity of the rational-core map into duration coordinates, proved in
@@ -170,12 +171,12 @@ Lean for the extension at DOV lines 2680 and 2735. -/
 theorem dyadicSpatialCorePoint_injective : Function.Injective dyadicSpatialCorePoint := by
   intro p q hpq
   have h := congrArg Subtype.val (strictTimeDurationHomeomorph.injective hpq)
-  change ![(p.1.1 : ℝ), (p.1.2 : ℝ), p.2.1.1.1, p.2.1.2.1] =
-    ![(q.1.1 : ℝ), (q.1.2 : ℝ), q.2.1.1.1, q.2.1.2.1] at h
+  change ![(p.1.1 : ℝ), (p.1.2 : ℝ), p.2.val.1.val, p.2.val.2.val] =
+    ![(q.1.1 : ℝ), (q.1.2 : ℝ), q.2.val.1.val, q.2.val.2.val] at h
   have hx : (p.1.1 : ℝ) = q.1.1 := congrFun h 0
   have hy : (p.1.2 : ℝ) = q.1.2 := congrFun h 1
-  have ht : p.2.1.1.1 = q.2.1.1.1 := congrFun h 2
-  have hs : p.2.1.2.1 = q.2.1.2.1 := congrFun h 3
+  have ht : p.2.val.1.val = q.2.val.1.val := congrFun h 2
+  have hs : p.2.val.2.val = q.2.val.2.val := congrFun h 3
   exact Prod.ext (Prod.ext (Rat.cast_injective hx) (Rat.cast_injective hy))
     (Subtype.ext (Prod.ext (Subtype.ext ht) (Subtype.ext hs)))
 
@@ -189,7 +190,7 @@ using the Lean measurable core evaluations for the extension at DOV lines 2680 a
 noncomputable def dyadicSpatialCoreBoxEval (m : ℕ) (v : dyadicSpatialCoreBox m)
     (f : DyadicLandscape) : ℝ :=
   let p := (Equiv.ofInjective dyadicSpatialCorePoint dyadicSpatialCorePoint_injective).symm
-    ⟨v.1.1, v.2⟩
+    ⟨v.val.val, v.property⟩
   f p.2 ((p.1.1 : ℝ), (p.1.2 : ℝ))
 
 /-- The box evaluation recovers the indexed sheet evaluation in the Lean core
@@ -254,8 +255,8 @@ theorem dyadicMeshFloor_mem_dyadic (k : ℕ) (x : ℝ) :
 
 theorem dyadicMeshFloor_mem_bounds (m n : ℕ) (v : strictTimeDurationBox m)
     (j : Fin 4) :
-    lo[m, j] ≤ (dyadicMeshFloor (m + 1 + n) (v.1.1 j) : ℝ) ∧
-      (dyadicMeshFloor (m + 1 + n) (v.1.1 j) : ℝ) ≤ R[m] := by
+    lo[m, j] ≤ (dyadicMeshFloor (m + 1 + n) (v.val.val j) : ℝ) ∧
+      (dyadicMeshFloor (m + 1 + n) (v.val.val j) : ℝ) ≤ R[m] := by
   -- At this level both ends of every coordinate interval are mesh points.
   let k := m + 1 + n
   have hu : (2 : ℝ) ^ k * R[m] = (↑((2 : ℤ) ^ (k + (m + 1))) : ℝ) := by
@@ -273,15 +274,15 @@ theorem dyadicMeshFloor_mem_bounds (m n : ℕ) (v : strictTimeDurationBox m)
       rw [mul_neg, Int.cast_neg, hu]
   have hhi := dyadicMeshFloor_eq _ _ _ hu
   -- Floor monotonicity preserves both closed bounds, even at their endpoints.
-  exact ⟨hlo.ge.trans (dyadicMeshFloor_mono k (v.2.1 j)),
-    (dyadicMeshFloor_mono k (v.2.2 j)).trans hhi.le⟩
+  exact ⟨hlo.ge.trans (dyadicMeshFloor_mono k (v.property.1 j)),
+    (dyadicMeshFloor_mono k (v.property.2 j)).trans hhi.le⟩
 
 /-- Relative density of the rational spatial and strict dyadic time core in
 each closed duration box, supplied in Lean for the extension asserted at DOV lines 2680 and 2735. -/
 theorem dense_dyadicSpatialCoreBox (m : ℕ) : Dense (dyadicSpatialCoreBox m) := by
   intro v
   let k := fun n : ℕ => m + 1 + n
-  let q := fun n (j : Fin 4) => dyadicMeshFloor (k n) (v.1.1 j)
+  let q := fun n (j : Fin 4) => dyadicMeshFloor (k n) (v.val.val j)
   have hb (n : ℕ) : (fun j => (q n j : ℝ)) ∈
       Icc (fun j => lo[m, j]) (fun _ => R[m]) :=
     ⟨fun j => (dyadicMeshFloor_mem_bounds m n v j).1,
@@ -293,8 +294,8 @@ theorem dense_dyadicSpatialCoreBox (m : ℕ) : Dense (dyadicSpatialCoreBox m) :=
   -- One mesh supplies the two spatial values, the start, and the duration.
   -- Adding start and duration gives a strict dyadic interval on that same mesh.
   have hw (n : ℕ) : w n ∈ dyadicSpatialCoreBox m := by
-    obtain ⟨a, ha⟩ := dyadicMeshFloor_mem_dyadic (k n) (v.1.1 2)
-    obtain ⟨b, hb'⟩ := dyadicMeshFloor_mem_dyadic (k n) (v.1.1 3)
+    obtain ⟨a, ha⟩ := dyadicMeshFloor_mem_dyadic (k n) (v.val.val 2)
+    obtain ⟨b, hb'⟩ := dyadicMeshFloor_mem_dyadic (k n) (v.val.val 3)
     let t : DyadicClock := ⟨q n 2, k n, a, ha⟩
     let s : DyadicClock := ⟨(q n 2 : ℝ) + (q n 3 : ℝ), k n, a + b, by
       rw [mul_add, Int.cast_add, ha, hb']⟩
@@ -311,7 +312,7 @@ theorem dense_dyadicSpatialCoreBox (m : ℕ) : Dense (dyadicSpatialCoreBox m) :=
     apply tendsto_subtype_rng.mpr
     apply tendsto_pi_nhds.mpr
     intro j
-    exact (tendsto_dyadicMeshFloor (v.1.1 j)).comp hk
+    exact (tendsto_dyadicMeshFloor (v.val.val j)).comp hk
   exact mem_closure_of_tendsto hlim (Eventually.of_forall hw)
 
 private theorem durationBox_compatible (L : ∀ m, C(strictTimeDurationBox m, ℝ))
@@ -322,18 +323,18 @@ private theorem durationBox_compatible (L : ∀ m, C(strictTimeDurationBox m, �
     PathLaws.Compatible strictTimeDurationBox L := by
   -- Compare the two continuous restrictions on the smaller closed box.
   have hle (m n : ℕ) (hmn : m ≤ n) (v : strictTimeDurationBox m) :
-      L m v = L n ⟨v.1, strictTimeDurationBox_mono hmn v.2⟩ := by
+      L m v = L n ⟨v.val, strictTimeDurationBox_mono hmn v.property⟩ := by
     let incl : strictTimeDurationBox m → strictTimeDurationBox n :=
-      fun w => ⟨w.1, strictTimeDurationBox_mono hmn w.2⟩
+      fun w => ⟨w.val, strictTimeDurationBox_mono hmn w.property⟩
     have hc : Continuous incl := continuous_subtypeVal.subtype_mk _
     have he := (dense_dyadicSpatialCoreBox m).denseRange_subtypeVal.equalizer
       (L m).continuous ((L n).continuous.comp hc) (by
         funext w
-        obtain ⟨p, hp⟩ := w.2
-        have hpm : dyadicSpatialCorePoint p ∈ strictTimeDurationBox m := hp ▸ w.1.2
-        have hw : (⟨dyadicSpatialCorePoint p, hpm⟩ : strictTimeDurationBox m) = w.1 :=
+        obtain ⟨p, hp⟩ := w.property
+        have hpm : dyadicSpatialCorePoint p ∈ strictTimeDurationBox m := hp ▸ w.val.property
+        have hw : (⟨dyadicSpatialCorePoint p, hpm⟩ : strictTimeDurationBox m) = w.val :=
           Subtype.ext hp
-        change L m w.1 = L n (incl w.1)
+        change L m w.val = L n (incl w.val)
         rw [← hw]
         exact hL m n hmn p hpm)
     exact congrFun he v
@@ -355,7 +356,7 @@ theorem exists_measurable_continuumDyadicExtension (P : ProbabilityMeasure Dyadi
       UniformContinuous (fun v : dyadicSpatialCoreBox m => dyadicSpatialCoreBoxEval m v f)) :
     ∃ G : DyadicLandscape → C(X, ℝ), Measurable G ∧
       ∀ᵐ f ∂P.toMeasure, ∀ I : DyadicInterval,
-        continuumLandscapeSlab I.1.1.1 I.1.2.1 I.2 (G f) = f I := by
+        continuumLandscapeSlab I.val.1.val I.val.2.val I.property (G f) = f I := by
   classical
   -- Select one measurable conull subset of the event for all boxes.
   obtain ⟨A, hA, hAm, hAuc⟩ := huc.exists_measurable_mem
@@ -363,7 +364,7 @@ theorem exists_measurable_continuumDyadicExtension (P : ProbabilityMeasure Dyadi
       Measurable (dyadicSpatialCoreBoxEval m v) :=
     measurable_dyadicSpatialCore_eval
       ((Equiv.ofInjective dyadicSpatialCorePoint dyadicSpatialCorePoint_injective).symm
-        ⟨v.1.1, v.2⟩)
+        ⟨v.val.val, v.property⟩)
   -- Extend on each closed box, using zero on the common exceptional set.
   choose E hEc hEm hEcore hEoff using fun m =>
     PathLaws.exists_measurable_continuous_extension (dense_dyadicSpatialCoreBox m)
@@ -391,7 +392,7 @@ theorem exists_measurable_continuumDyadicExtension (P : ProbabilityMeasure Dyadi
   let G (f : DyadicLandscape) : C(X, ℝ) :=
     (H f).comp ⟨strictTimeDurationHomeomorph, strictTimeDurationHomeomorph.continuous⟩
   have hbox (f : DyadicLandscape) (m : ℕ) (v : strictTimeDurationBox m) :
-      H f v.1 = L f m v :=
+      H f v.val = L f m v :=
     congrArg (fun g : C(strictTimeDurationBox m, ℝ) => g v)
       (PathLaws.glue_restrict strictTimeDurationBox strictTimeDurationBox_interior_cover
         ⟨L f, hcompat f⟩ m)

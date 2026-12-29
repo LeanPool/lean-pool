@@ -151,7 +151,7 @@ without completing the filtration in [BI-3.4a]. -/
 theorem finitePrefixMass_eq_iSup_dense (μ : Measure ℝ≥0) [NullSingletonClass μ]
     (D : Set ℝ≥0) (hD : Dense D) (t : ℝ≥0) :
     finitePrefixMass μ t = ⨆ q : D,
-      if q.1 ≤ t ∧ μ (Set.Iic q.1) ≠ ∞ then μ (Set.Iic q.1) else 0 := by
+      if q.val ≤ t ∧ μ (Set.Iic q.val) ≠ ∞ then μ (Set.Iic q.val) else 0 := by
   classical
   apply le_antisymm
   · apply iSup_le
@@ -198,7 +198,7 @@ theorem finitePrefixMass_eq_iSup_dense (μ : Measure ℝ≥0) [NullSingletonClas
       rw [Measure.restrict_apply measurableSet_Iic,
         Set.inter_eq_left.mpr (Set.Iic_subset_Iic.mpr hqs)]
     have hbound : μ (Set.Iic q) ≤ ⨆ r : D,
-        if r.1 ≤ t ∧ μ (Set.Iic r.1) ≠ ∞ then μ (Set.Iic r.1) else 0 := by
+        if r.val ≤ t ∧ μ (Set.Iic r.val) ≠ ∞ then μ (Set.Iic r.val) else 0 := by
       apply le_iSup_of_le ⟨q, hqD⟩
       rw [ite_eq_left ⟨hqt, hqfinite⟩]
     have hcq : c < C q := hq.1
@@ -208,7 +208,7 @@ theorem finitePrefixMass_eq_iSup_dense (μ : Measure ℝ≥0) [NullSingletonClas
     intro q
     split
     · rename_i hq
-      exact le_iSup_of_le q.1 (le_iSup_of_le hq.1 (le_iSup_of_le hq.2 le_rfl))
+      exact le_iSup_of_le q.val (le_iSup_of_le hq.1 (le_iSup_of_le hq.2 le_rfl))
     · exact zero_le
 
 /-- Accumulated squared predictable inputs are measurable in the observed
@@ -256,9 +256,9 @@ theorem measurable_finitePrefixMass_predictable_energy
   simp_rw [finitePrefixMass_eq_iSup_dense _ D hDd t]
   apply Measurable.iSup
   intro q
-  by_cases hqt : q.1 ≤ t
+  by_cases hqt : q.val ≤ t
   · simp only [hqt, true_and]
-    have hm := (measurable_predictable_energy ν hH q.1).mono (ℱ.mono hqt) le_rfl
+    have hm := (measurable_predictable_energy ν hH q.val).mono (ℱ.mono hqt) le_rfl
     exact Measurable.ite (hm (measurableSet_singleton ∞)).compl hm measurable_const
   · simp only [hqt, false_and, ite_false]
     exact measurable_const
@@ -274,12 +274,12 @@ theorem exists_energy_localizing_stops
     (hfinite : ∀ᵐ ω ∂P,
       (ν.withDensity (fun v => ENNReal.ofReal ((H v ω) ^ 2))) (Set.Iic T) ≠ ∞) :
     ∃ ρ : ℕ → Ω → Set.Iic T,
-      (∀ n, IsStoppingTime ℱ (fun ω => ((ρ n ω).1 : WithTop ℝ≥0))) ∧
+      (∀ n, IsStoppingTime ℱ (fun ω => ((ρ n ω).val : WithTop ℝ≥0))) ∧
       (∀ ω, Monotone (fun n => ρ n ω)) ∧
       (∀ᵐ ω ∂P, ∀ᶠ n in atTop, ρ n ω = ⟨T, le_rfl⟩) ∧
       ∀ n, ∀ᵐ ω ∂P,
         (ν.withDensity (fun v => ENNReal.ofReal ((H v ω) ^ 2)))
-          (Set.Iic (ρ n ω).1) ≤ (n + 1 : ℕ) := by
+          (Set.Iic (ρ n ω).val) ≤ (n + 1 : ℕ) := by
   classical
   let : MetricSpace ℝ≥0∞ := TopologicalSpace.metrizableSpaceMetric ℝ≥0∞
   let μ := fun ω => ν.withDensity (fun v => ENNReal.ofReal ((H v ω) ^ 2))
@@ -332,8 +332,8 @@ theorem exists_energy_localizing_stops
     exact (not_le_of_gt (hCv.trans_lt (hN'.trans_le hn'))) hhit
   · intro n
     filter_upwards [hfinite] with ω hω
-    have hrfinite : μ ω (Set.Iic (ρ n ω).1) ≠ ∞ :=
-      ne_top_of_le_ne_top hω (measure_mono (Set.Iic_subset_Iic.mpr (ρ n ω).2))
+    have hrfinite : μ ω (Set.Iic (ρ n ω).val) ≠ ∞ :=
+      ne_top_of_le_ne_top hω (measure_mono (Set.Iic_subset_Iic.mpr (ρ n ω).property))
     rw [← finitePrefixMass_eq (μ ω) _ hrfinite]
     exact hbound n ω
 
@@ -348,12 +348,12 @@ theorem exists_localized_inputs_of_predictable_energy
       ((Measure.map Real.toNNReal (volume.restrict (Set.Icc (0 : ℝ) (T : ℝ)))).withDensity
         (fun v => ENNReal.ofReal ((H v ω) ^ 2))) (Set.Iic T) ≠ ∞) :
     ∃ ρ : ℕ → Ω → Set.Iic T,
-      (∀ n, IsStoppingTime ℱ (fun ω => ((ρ n ω).1 : WithTop ℝ≥0))) ∧
+      (∀ n, IsStoppingTime ℱ (fun ω => ((ρ n ω).val : WithTop ℝ≥0))) ∧
       (∀ ω, Monotone (fun n => ρ n ω)) ∧
       (∀ᵐ ω ∂P, ∀ᶠ n in atTop, ρ n ω = ⟨T, le_rfl⟩) ∧
       ∀ n, ∃ f : elementaryIntegralDomain ℱ T P,
         ∀ᵐ z ∂timeProbabilityMeasure T P,
-          f.1 z = if z.1 ≤ (ρ n z.2).1 then H z.1 z.2 else 0 := by
+          f.val z = if z.1 ≤ (ρ n z.2).val then H z.1 z.2 else 0 := by
   classical
   -- The finite-horizon time measure has no atoms, including at zero.
   let ν : Measure ℝ≥0 := Measure.map Real.toNNReal
@@ -373,20 +373,20 @@ theorem exists_localized_inputs_of_predictable_energy
   obtain ⟨ρ, hρ, hmono, htop, henergy⟩ := exists_energy_localizing_stops ν hHpredictable T hfinite
   refine ⟨ρ, hρ, hmono, htop, ?_⟩
   intro n
-  let Q := stoppedIntervalIntegrand H (fun _ => ⟨0, T.2⟩) (ρ n)
+  let Q := stoppedIntervalIntegrand H (fun _ => ⟨0, T.val_nonneg⟩) (ρ n)
   have hQp : IsStronglyPredictable ℱ Q :=
     isStronglyPredictable_stoppedIntervalIntegrand_provider hHpredictable _ _
       (isStoppingTime_const ℱ 0) (hρ n)
   have hQm : Measurable (fun z : ℝ≥0 × Ω => Q z.1 z.2) :=
     (hQp.mono (predictable_le_product ℱ)).measurable
   have hsq (ω : Ω) : (∫⁻ v, ENNReal.ofReal ((Q v ω) ^ 2) ∂ν) =
-      (ν.withDensity (fun v => ENNReal.ofReal ((H v ω) ^ 2))) (Set.Iic (ρ n ω).1) := by
+      (ν.withDensity (fun v => ENNReal.ofReal ((H v ω) ^ 2))) (Set.Iic (ρ n ω).val) := by
     rw [withDensity_apply _ measurableSet_Iic, ← lintegral_indicator measurableSet_Iic]
     apply lintegral_congr_ae
     filter_upwards [ν.ae_ne 0] with v hv
     have hvpos : 0 < v := pos_iff_ne_zero.mpr hv
     dsimp only [Q, stoppedIntervalIntegrand, Set.indicator_apply]
-    by_cases hvr : v ≤ (ρ n ω).1
+    by_cases hvr : v ≤ (ρ n ω).val
     · simp only [hvpos, hvr, true_and, ite_true, Set.indicator_apply, Set.mem_Iic]
     · simp only [hvr, and_false, ite_false, Set.indicator_apply, Set.mem_Iic, zero_pow (by decide :
       (2 : ℕ) ≠ 0),

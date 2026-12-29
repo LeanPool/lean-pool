@@ -213,26 +213,26 @@ theorem airy_sparse_box_chain_card {n : ℕ} (B : Finset (Fin n × Fin n))
   -- The sum of the coordinates gives an injective rank on the chain.
   let f : {x : Fin n × Fin n // x ∈ B} → Fin (n + n - 1) :=
     fun x =>
-      ⟨x.1.1.val + x.1.2.val, by
-        have hx1 := x.1.1.isLt
-        have hx2 := x.1.2.isLt
+      ⟨x.val.1.val + x.val.2.val, by
+        have hx1 := x.val.1.isLt
+        have hx2 := x.val.2.isLt
         omega⟩
   have hf : Function.Injective f := by
     intro x y h
-    have hsum : x.1.1.val + x.1.2.val = y.1.1.val + y.1.2.val :=
+    have hsum : x.val.1.val + x.val.2.val = y.val.1.val + y.val.2.val :=
       congrArg Fin.val h
-    have hc := hchain x.1 x.2 y.1 y.2
+    have hc := hchain x.val x.property y.val y.property
     apply Subtype.ext
     rcases hc with ⟨h1, h2⟩ | ⟨h1, h2⟩
-    · change x.1.1.val ≤ y.1.1.val at h1
-      change x.1.2.val ≤ y.1.2.val at h2
-      have hv1 : x.1.1.val = y.1.1.val := by omega
-      have hv2 : x.1.2.val = y.1.2.val := by omega
+    · change x.val.1.val ≤ y.val.1.val at h1
+      change x.val.2.val ≤ y.val.2.val at h2
+      have hv1 : x.val.1.val = y.val.1.val := by omega
+      have hv2 : x.val.2.val = y.val.2.val := by omega
       exact Prod.ext (Fin.ext hv1) (Fin.ext hv2)
-    · change y.1.1.val ≤ x.1.1.val at h1
-      change y.1.2.val ≤ x.1.2.val at h2
-      have hv1 : x.1.1.val = y.1.1.val := by omega
-      have hv2 : x.1.2.val = y.1.2.val := by omega
+    · change y.val.1.val ≤ x.val.1.val at h1
+      change y.val.2.val ≤ x.val.2.val at h2
+      have hv1 : x.val.1.val = y.val.1.val := by omega
+      have hv2 : x.val.2.val = y.val.2.val := by omega
       exact Prod.ext (Fin.ext hv1) (Fin.ext hv2)
   have hcard := Fintype.card_le_of_injective f hf
   simpa using hcard

@@ -436,7 +436,7 @@ lemma aestronglyMeasurable_ennreal_toReal_iff {f : α → ℝ≥0∞}
     exact this.union hf
 
 lemma hasWeakType_toReal_iff {T : (α → ε₁) → (α' → ℝ≥0∞)}
-    (hT : ∀ f, MemLp f p μ → ∀ᵐ x ∂ν, T f x ≠ ⊤) :
+    (hT : ∀ f, eLpNorm f p μ < ∞ → ∀ᵐ x ∂ν, T f x ≠ ⊤) :
     HasWeakType (T · · |>.toReal) p p' μ ν c ↔ HasWeakType T p p' μ ν c := by
   refine ⟨fun h ↦ fun f hf ↦ ?_, (·.toReal)⟩
   obtain ⟨h1, h2⟩ := h f hf
@@ -475,7 +475,7 @@ lemma HasBoundedWeakType.memWLp (h : HasBoundedWeakType T p p' μ ν c)
 
 lemma HasWeakType.hasBoundedWeakType (h : HasWeakType T p p' μ ν c) :
     HasBoundedWeakType T p p' μ ν c :=
-  fun f hf ↦ h f (hf.memLp _)
+  fun f hf ↦ h f (hf.memLp p).eLpNorm_lt_top
 
 end HasBoundedWeakType
 
@@ -491,7 +491,7 @@ lemma HasStrongType.toReal {T : (α → ε₁) → (α' → ℝ≥0∞)} (h : Ha
   fun f hf ↦ ⟨(h f hf).1.ennreal_toReal, eLpNorm_toReal_le.trans (h f hf).2 ⟩
 
 lemma hasStrongType_toReal_iff {T : (α → ε₁) → (α' → ℝ≥0∞)}
-    (hT : ∀ f, MemLp f p μ → ∀ᵐ x ∂ν, T f x ≠ ⊤) :
+    (hT : ∀ f, eLpNorm f p μ < ∞ → ∀ᵐ x ∂ν, T f x ≠ ⊤) :
     HasStrongType (T · · |>.toReal) p p' μ ν c ↔ HasStrongType T p p' μ ν c := by
   refine ⟨fun h ↦ fun f hf ↦ ?_, (·.toReal)⟩
   obtain ⟨h1, h2⟩ := h f hf
@@ -528,12 +528,12 @@ variable [TopologicalSpace ε₁] [ESeminormedAddMonoid ε₁] [TopologicalSpace
 
 lemma HasBoundedStrongType.memLp (h : HasBoundedStrongType T p p' μ ν c)
     (hf₁ : BoundedFiniteSupport f₁ μ) (hc : c < ⊤ := by finiteness) :
-    MemLp (T f₁) p' ν :=
-  (h f₁ hf₁ |>.2.trans_lt <| mul_lt_top hc (hf₁.memLp _).eLpNorm_lt_top)
+    eLpNorm (T f₁) p' ν < ∞ :=
+  h f₁ hf₁ |>.2.trans_lt <| mul_lt_top hc (hf₁.memLp p).eLpNorm_lt_top
 
 lemma HasStrongType.hasBoundedStrongType (h : HasStrongType T p p' μ ν c) :
     HasBoundedStrongType T p p' μ ν c :=
-  fun f hf ↦ h f (hf.memLp _)
+  fun f hf ↦ h f (hf.memLp p).eLpNorm_lt_top
 
 lemma HasBoundedStrongType.hasBoundedWeakType (hp' : 0 < p')
     (h : HasBoundedStrongType T p p' μ ν c) :

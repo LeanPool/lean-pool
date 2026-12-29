@@ -44,7 +44,7 @@ theorem liftedRectanglePaths_compatible (f : ∀ i : I, C(K i, ℝ))
     (hf : Compatible K f) : Compatible S (liftedRectanglePaths f) := by
   -- Both homeomorphisms preserve the underlying physical coordinate.
   intro i j x hi hj
-  exact hf i j x.1 hi hj
+  exact hf i j x.val hi hj
 
 /-- The rectangle transport is measurable, by `continuous_precomp` (DOV §11). -/
 theorem measurable_liftedRectanglePaths : Measurable liftedRectanglePaths := by
@@ -65,12 +65,12 @@ theorem liftedRectangle_interior_cover (x : X) : ∃ i, x ∈ interior (S i) := 
 `PathLaws.glue` and the canonical cover (DOV §11). -/
 noncomputable def gluePhysicalPaths (f : {f : ∀ i : I, C(K i, ℝ) // Compatible K f}) : C(X, ℝ) :=
   PathLaws.glue S liftedRectangle_interior_cover
-    ⟨liftedRectanglePaths f.1, liftedRectanglePaths_compatible f.1 f.2⟩
+    ⟨liftedRectanglePaths f.val, liftedRectanglePaths_compatible f.val f.property⟩
 
 /-- Gluing recovers every transported physical rectangle path, by
 `PathLaws.glue_restrict` (DOV §11). -/
 theorem gluePhysicalPaths_restrict (f : {f : ∀ i : I, C(K i, ℝ) // Compatible K f}) (i : I) :
-    (gluePhysicalPaths f).restrict (S i) = liftedRectanglePaths f.1 i := by
+    (gluePhysicalPaths f).restrict (S i) = liftedRectanglePaths f.val i := by
   -- Apply the exact restriction identity to the transported family.
   exact PathLaws.glue_restrict S liftedRectangle_interior_cover _ i
 
@@ -79,7 +79,7 @@ theorem gluePhysicalPaths_restrict (f : {f : ∀ i : I, C(K i, ℝ) // Compatibl
 theorem measurable_gluePhysicalPaths : Measurable gluePhysicalPaths := by
   -- First transport into the compatible subtype, then glue the compact cover.
   have ht : Measurable (fun f : {f : ∀ i : I, C(K i, ℝ) // Compatible K f} =>
-      (⟨liftedRectanglePaths f.1, liftedRectanglePaths_compatible f.1 f.2⟩ :
+      (⟨liftedRectanglePaths f.val, liftedRectanglePaths_compatible f.val f.property⟩ :
         {g : ∀ i : I, C(S i, ℝ) // Compatible S g})) :=
     (measurable_liftedRectanglePaths.comp measurable_subtypeVal).subtype_mk
   have hg : Measurable (PathLaws.glue S liftedRectangle_interior_cover) := by
@@ -107,7 +107,7 @@ theorem measurable_physicalRestrictions : Measurable physicalRestrictions := by
 by `gluePhysicalPaths_restrict` (DOV §11). -/
 theorem physicalRestrictions_gluePhysicalPaths
     (f : {f : ∀ i : I, C(K i, ℝ) // Compatible K f}) :
-    physicalRestrictions (gluePhysicalPaths f) = f.1 := by
+    physicalRestrictions (gluePhysicalPaths f) = f.val := by
   -- The two homeomorphisms cancel on each rectangle.
   funext i
   ext x
@@ -154,19 +154,19 @@ theorem exists_globalLaw_of_compatible
 
 /-- The spatial radius of the indexed physical rectangle. -/
 noncomputable abbrev R₀ : I → ℝ := (fun (i : StrictTimeRectangleIndex) => (strictTimeFiniteCover
-  i.1).R i.2.1)
+  i.1).R i.2.val)
 /-- The first lower time boundary of the indexed rectangle. -/
 noncomputable abbrev a₀ : I → ℝ := (fun (i : StrictTimeRectangleIndex) => (strictTimeFiniteCover
-  i.1).a i.2.1)
+  i.1).a i.2.val)
 /-- The first upper time boundary of the indexed rectangle. -/
 noncomputable abbrev b₀ : I → ℝ := (fun (i : StrictTimeRectangleIndex) => (strictTimeFiniteCover
-  i.1).b i.2.1)
+  i.1).b i.2.val)
 /-- The second lower time boundary of the indexed rectangle. -/
 noncomputable abbrev c₀ : I → ℝ := (fun (i : StrictTimeRectangleIndex) => (strictTimeFiniteCover
-  i.1).c i.2.1)
+  i.1).c i.2.val)
 /-- The second upper time boundary of the indexed rectangle. -/
 noncomputable abbrev d₀ : I → ℝ := (fun (i : StrictTimeRectangleIndex) => (strictTimeFiniteCover
-  i.1).d i.2.1)
+  i.1).d i.2.val)
 /-- The positivity of the radius of the indexed rectangle. -/
 abbrev hR₀ := (fun (i : StrictTimeRectangleIndex) => (strictTimeRectangle_bounds i).1)
 /-- The ordering of the first pair of time boundaries. -/

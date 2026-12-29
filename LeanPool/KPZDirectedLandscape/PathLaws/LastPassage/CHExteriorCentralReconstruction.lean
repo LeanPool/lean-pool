@@ -68,7 +68,7 @@ def cellRight (s t T : ℝ) : Fin 3 → ℝ := ![s, t, T]
 
 /-- The closed cell at index `i`, viewed inside the observation interval. -/
 def cells (s t T : ℝ) (i : Fin 3) : Set (Icc (0 : ℝ) T) :=
-  {x | cellLeft s t i ≤ x.1 ∧ x.1 ≤ cellRight s t T i}
+  {x | cellLeft s t i ≤ x.val ∧ x.val ≤ cellRight s t T i}
 
 /-- Each of the three interval cells used to reconstruct the full path is closed. -/
 theorem cells_closed (s t T : ℝ) (i : Fin 3) : IsClosed (cells s t T i) :=
@@ -81,16 +81,16 @@ theorem cells_cover {s t T : ℝ} :
   apply eq_univ_of_forall
   intro x
   -- The cuts divide the physical interval into three closed cells.
-  by_cases hxs : x.1 ≤ s
-  · exact mem_iUnion.mpr ⟨0, ⟨x.2.1, hxs⟩⟩
-  by_cases hxt : x.1 ≤ t
+  by_cases hxs : x.val ≤ s
+  · exact mem_iUnion.mpr ⟨0, ⟨x.property.1, hxs⟩⟩
+  by_cases hxt : x.val ≤ t
   · exact mem_iUnion.mpr ⟨1, ⟨(le_of_not_ge hxs), hxt⟩⟩
-  · exact mem_iUnion.mpr ⟨2, ⟨(le_of_not_ge hxt), x.2.2⟩⟩
+  · exact mem_iUnion.mpr ⟨2, ⟨(le_of_not_ge hxt), x.property.2⟩⟩
 
 /-- Forward identification of a closed-cover cell with its physical subinterval. -/
 def cellMap (s t T : ℝ) (i : Fin 3) :
     C(cells s t T i, Icc (cellLeft s t i) (cellRight s t T i)) :=
-  ⟨fun x => ⟨x.1.1, x.2⟩,
+  ⟨fun x => ⟨x.val.val, x.property⟩,
     (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _⟩
 
 /-- The three continuous pieces of row `j` recovered from the exterior and central coordinates. -/
@@ -110,18 +110,19 @@ left and right join heights, so the three cell paths agree on their overlaps. -/
 theorem rowCells_compatible {n : ℕ} {s t T : ℝ} (hs : 0 < s) (hst : s < t)
     (htT : t < T) (q : {q : CHExteriorCentralCoordinates n s t T //
       CHExteriorCentralCompatible hst q}) (j : Fin (n + 1)) :
-    PathLaws.Compatible (cells s t T) (rowCells hst hs htT q.1 j) := by
+    PathLaws.Compatible (cells s t T) (rowCells hst hs htT q.val j) := by
   intro i k x hi hk
   -- Equal cells agree; distinct cells overlap only at a cut.
   rcases x with ⟨x, hx⟩
   fin_cases i <;> fin_cases k <;> norm_num [cells, cellLeft, cellRight] at hi hk
   all_goals simp only [rowCells, Fin.cases, cellMap]
-  all_goals have hq := q.2 j
+  all_goals have hq := q.property j
   case «0».«1» =>
     have he : x = s := by linarith
     subst x
-    change (q.1.1 j).1 ⟨s, hs.le, le_rfl⟩ = q.1.2 j ⟨s, le_rfl,
-      hst.le⟩ + PathLaws.brownianBridgePath hst ((q.1.1 j).1 ⟨s, hs.le, le_rfl⟩) ((q.1.1 j).2 ⟨t,
+    change (q.val.1 j).1 ⟨s, hs.le, le_rfl⟩ = q.val.2 j ⟨s, le_rfl,
+      hst.le⟩ + PathLaws.brownianBridgePath hst ((q.val.1 j).1 ⟨s, hs.le,
+          le_rfl⟩) ((q.val.1 j).2 ⟨t,
       le_rfl, htT.le⟩) (ContinuousMap.const NNReal 0) ⟨s, le_rfl, hst.le⟩
     rw [hq.1, PathLaws.brownianBridgePath_start hst _ _ _ rfl, zero_add]
   case «0».«2» => exfalso; linarith
@@ -129,25 +130,28 @@ theorem rowCells_compatible {n : ℕ} {s t T : ℝ} (hs : 0 < s) (hst : s < t)
     have he : x = s := by linarith
     subst x
     symm
-    change (q.1.1 j).1 ⟨s, hs.le, le_rfl⟩ = q.1.2 j ⟨s, le_rfl,
-      hst.le⟩ + PathLaws.brownianBridgePath hst ((q.1.1 j).1 ⟨s, hs.le, le_rfl⟩) ((q.1.1 j).2 ⟨t,
+    change (q.val.1 j).1 ⟨s, hs.le, le_rfl⟩ = q.val.2 j ⟨s, le_rfl,
+      hst.le⟩ + PathLaws.brownianBridgePath hst ((q.val.1 j).1 ⟨s, hs.le,
+          le_rfl⟩) ((q.val.1 j).2 ⟨t,
       le_rfl, htT.le⟩) (ContinuousMap.const NNReal 0) ⟨s, le_rfl, hst.le⟩
     rw [hq.1, PathLaws.brownianBridgePath_start hst _ _ _ rfl, zero_add]
   case «1».«2» =>
     have he : x = t := by linarith
     subst x
-    change q.1.2 j ⟨t, hst.le, le_rfl⟩ + PathLaws.brownianBridgePath hst ((q.1.1 j).1 ⟨s, hs.le,
-      le_rfl⟩) ((q.1.1 j).2 ⟨t, le_rfl, htT.le⟩) (ContinuousMap.const NNReal 0) ⟨t, hst.le, le_rfl⟩
-      = (q.1.1 j).2 ⟨t, le_rfl, htT.le⟩
+    change q.val.2 j ⟨t, hst.le, le_rfl⟩ + PathLaws.brownianBridgePath hst ((q.val.1 j).1 ⟨s, hs.le,
+      le_rfl⟩) ((q.val.1 j).2 ⟨t, le_rfl, htT.le⟩) (ContinuousMap.const NNReal 0)
+          ⟨t, hst.le, le_rfl⟩
+      = (q.val.1 j).2 ⟨t, le_rfl, htT.le⟩
     rw [hq.2, PathLaws.brownianBridgePath_end, zero_add]
   case «2».«0» => exfalso; linarith
   case «2».«1» =>
     have he : x = t := by linarith
     subst x
     symm
-    change q.1.2 j ⟨t, hst.le, le_rfl⟩ + PathLaws.brownianBridgePath hst ((q.1.1 j).1 ⟨s, hs.le,
-      le_rfl⟩) ((q.1.1 j).2 ⟨t, le_rfl, htT.le⟩) (ContinuousMap.const NNReal 0) ⟨t, hst.le, le_rfl⟩
-      = (q.1.1 j).2 ⟨t, le_rfl, htT.le⟩
+    change q.val.2 j ⟨t, hst.le, le_rfl⟩ + PathLaws.brownianBridgePath hst ((q.val.1 j).1 ⟨s, hs.le,
+      le_rfl⟩) ((q.val.1 j).2 ⟨t, le_rfl, htT.le⟩) (ContinuousMap.const NNReal 0)
+          ⟨t, hst.le, le_rfl⟩
+      = (q.val.1 j).2 ⟨t, le_rfl, htT.le⟩
     rw [hq.2, PathLaws.brownianBridgePath_end, zero_add]
 
 
@@ -162,7 +166,7 @@ private theorem measurable_rowCells {n : ℕ} {s t T : ℝ} (hs : 0 < s) (hst : 
   · apply ContinuousMap.measurable_iff_eval.mpr
     intro u
     change Measurable (fun q : CHExteriorCentralCoordinates n s t T =>
-      (q.1 j).1 ⟨u.1.1, u.2⟩)
+      (q.1 j).1 ⟨u.val.val, u.property⟩)
     exact (ContinuousMap.measurable_eval _).comp
       (measurable_fst.comp ((measurable_pi_apply j).comp measurable_fst))
   · apply ContinuousMap.measurable_iff_eval.mpr
@@ -170,7 +174,7 @@ private theorem measurable_rowCells {n : ℕ} {s t T : ℝ} (hs : 0 < s) (hst : 
     change Measurable (fun q : CHExteriorCentralCoordinates n s t T =>
       (q.2 j + PathLaws.brownianBridgePath hst
         ((q.1 j).1 ⟨s, hs.le, le_rfl⟩) ((q.1 j).2 ⟨t, le_rfl, htT.le⟩)
-        (ContinuousMap.const NNReal 0)) ⟨u.1.1, u.2⟩)
+        (ContinuousMap.const NNReal 0)) ⟨u.val.val, u.property⟩)
     have hm : Measurable (fun q : CHExteriorCentralCoordinates n s t T => q.2 j) :=
       (measurable_pi_apply j).comp measurable_snd
     have hl : Measurable (fun q : CHExteriorCentralCoordinates n s t T =>
@@ -191,7 +195,7 @@ private theorem measurable_rowCells {n : ℕ} {s t T : ℝ} (hs : 0 < s) (hst : 
   · apply ContinuousMap.measurable_iff_eval.mpr
     intro u
     change Measurable (fun q : CHExteriorCentralCoordinates n s t T =>
-      (q.1 j).2 ⟨u.1.1, u.2⟩)
+      (q.1 j).2 ⟨u.val.val, u.property⟩)
     exact (ContinuousMap.measurable_eval _).comp
       (measurable_snd.comp ((measurable_pi_apply j).comp measurable_fst))
 
@@ -201,7 +205,7 @@ noncomputable def chExteriorCentralReconstruct {n : ℕ} {s t T : ℝ}
     (q : {q : CHExteriorCentralCoordinates n s t T // CHExteriorCentralCompatible hst q}) :
     Fin (n + 1) → C(Icc (0 : ℝ) T, ℝ) := fun j =>
   PathLaws.LastPassage.AiryBridgeCellGluing.closedGlue (cells s t T) (cells_closed s t T)
-    cells_cover ⟨rowCells hst hs htT q.1 j, rowCells_compatible hs hst htT q j⟩
+    cells_cover ⟨rowCells hst hs htT q.val j, rowCells_compatible hs hst htT q j⟩
 
 /-- Closed-cover gluing makes Lean's reconstruction measurable on compatible coordinates. -/
 theorem measurable_chExteriorCentralReconstruct {n : ℕ} {s t T : ℝ}
@@ -212,7 +216,7 @@ theorem measurable_chExteriorCentralReconstruct {n : ℕ} {s t T : ℝ}
   -- Send the row to compatible cell paths, then apply closed-cover gluing.
   change Measurable (PathLaws.LastPassage.AiryBridgeCellGluing.closedGlue
     (cells s t T) (cells_closed s t T) cells_cover ∘
-    fun q => ⟨rowCells hst hs htT q.1 j, rowCells_compatible hs hst htT q j⟩)
+    fun q => ⟨rowCells hst hs htT q.val j, rowCells_compatible hs hst htT q j⟩)
   apply (PathLaws.LastPassage.AiryBridgeCellGluing.measurable_closedGlue
     (cells s t T) (cells_closed s t T) cells_cover).comp
   apply Measurable.subtype_mk
@@ -223,9 +227,9 @@ theorem measurable_chExteriorCentralReconstruct {n : ℕ} {s t T : ℝ}
 theorem chExteriorCentralReconstruct_left {n : ℕ} {s t T : ℝ}
     (hs : 0 < s) (hst : s < t) (htT : t < T)
     (q : {q : CHExteriorCentralCoordinates n s t T // CHExteriorCentralCompatible hst q})
-    (j : Fin (n + 1)) (x : Icc (0 : ℝ) T) (hx : x.1 ≤ s) :
-    chExteriorCentralReconstruct hs hst htT q j x = (q.1.1 j).1 ⟨x.1, x.2.1, hx⟩ := by
-  have h : x ∈ cells s t T 0 := ⟨x.2.1, hx⟩
+    (j : Fin (n + 1)) (x : Icc (0 : ℝ) T) (hx : x.val ≤ s) :
+    chExteriorCentralReconstruct hs hst htT q j x = (q.val.1 j).1 ⟨x.val, x.property.1, hx⟩ := by
+  have h : x ∈ cells s t T 0 := ⟨x.property.1, hx⟩
   exact PathLaws.LastPassage.AiryBridgeCellGluing.closedGlue_apply
     (cells s t T) (cells_closed s t T) cells_cover _ 0 ⟨x, h⟩
 
@@ -233,11 +237,11 @@ theorem chExteriorCentralReconstruct_left {n : ℕ} {s t T : ℝ}
 theorem chExteriorCentralReconstruct_middle {n : ℕ} {s t T : ℝ}
     (hs : 0 < s) (hst : s < t) (htT : t < T)
     (q : {q : CHExteriorCentralCoordinates n s t T // CHExteriorCentralCompatible hst q})
-    (j : Fin (n + 1)) (x : Icc (0 : ℝ) T) (hxs : s ≤ x.1) (hxt : x.1 ≤ t) :
-    chExteriorCentralReconstruct hs hst htT q j x = q.1.2 j ⟨x.1, hxs, hxt⟩ +
-      PathLaws.brownianBridgePath hst ((q.1.1 j).1 ⟨s, hs.le, le_rfl⟩)
-        ((q.1.1 j).2 ⟨t, le_rfl, htT.le⟩) (ContinuousMap.const NNReal 0)
-        ⟨x.1, hxs, hxt⟩ := by
+    (j : Fin (n + 1)) (x : Icc (0 : ℝ) T) (hxs : s ≤ x.val) (hxt : x.val ≤ t) :
+    chExteriorCentralReconstruct hs hst htT q j x = q.val.2 j ⟨x.val, hxs, hxt⟩ +
+      PathLaws.brownianBridgePath hst ((q.val.1 j).1 ⟨s, hs.le, le_rfl⟩)
+        ((q.val.1 j).2 ⟨t, le_rfl, htT.le⟩) (ContinuousMap.const NNReal 0)
+        ⟨x.val, hxs, hxt⟩ := by
   have h : x ∈ cells s t T 1 := ⟨hxs, hxt⟩
   exact PathLaws.LastPassage.AiryBridgeCellGluing.closedGlue_apply
     (cells s t T) (cells_closed s t T) cells_cover _ 1 ⟨x, h⟩
@@ -246,9 +250,9 @@ theorem chExteriorCentralReconstruct_middle {n : ℕ} {s t T : ℝ}
 theorem chExteriorCentralReconstruct_right {n : ℕ} {s t T : ℝ}
     (hs : 0 < s) (hst : s < t) (htT : t < T)
     (q : {q : CHExteriorCentralCoordinates n s t T // CHExteriorCentralCompatible hst q})
-    (j : Fin (n + 1)) (x : Icc (0 : ℝ) T) (hx : t ≤ x.1) :
-    chExteriorCentralReconstruct hs hst htT q j x = (q.1.1 j).2 ⟨x.1, hx, x.2.2⟩ := by
-  have h : x ∈ cells s t T 2 := ⟨hx, x.2.2⟩
+    (j : Fin (n + 1)) (x : Icc (0 : ℝ) T) (hx : t ≤ x.val) :
+    chExteriorCentralReconstruct hs hst htT q j x = (q.val.1 j).2 ⟨x.val, hx, x.property.2⟩ := by
+  have h : x ∈ cells s t T 2 := ⟨hx, x.property.2⟩
   exact PathLaws.LastPassage.AiryBridgeCellGluing.closedGlue_apply
     (cells s t T) (cells_closed s t T) cells_cover _ 2 ⟨x, h⟩
 
@@ -290,10 +294,10 @@ theorem chExteriorCentralReconstruct_observe {n : ℕ} {s t T : ℝ}
   -- Read the glued path on each cell and cancel the middle chord.
   ext x
   -- The cuts divide the physical interval into three closed cells.
-  by_cases hxs : x.1 ≤ s
+  by_cases hxs : x.val ≤ s
   · rw [chExteriorCentralReconstruct_left hs hst htT _ j x hxs]
     rfl
-  by_cases hxt : x.1 ≤ t
+  by_cases hxt : x.val ≤ t
   · rw [chExteriorCentralReconstruct_middle hs hst htT _ j x (le_of_not_ge hxs) hxt]
     simp [chExteriorCentralObserve, ContinuousMap.inclusion, Set.inclusion]
   · rw [chExteriorCentralReconstruct_right hs hst htT _ j x (le_of_not_ge hxt)]
@@ -304,7 +308,8 @@ theorem exists_measurable_chExteriorCentralReconstruct {n : ℕ} {s t T : ℝ}
     (hs : 0 < s) (hst : s < t) (htT : t < T) :
     ∃ F : CHExteriorCentralCoordinates n s t T → (Fin (n + 1) → C(Icc (0 : ℝ) T, ℝ)),
       Measurable F ∧ ∀ q : {q : CHExteriorCentralCoordinates n s t T //
-        CHExteriorCentralCompatible hst q}, F q.1 = chExteriorCentralReconstruct hs hst htT q := by
+        CHExteriorCentralCompatible hst q}, F q.val = chExteriorCentralReconstruct hs hst htT
+            q := by
   -- Extend from the measurable compatible subtype to all raw coordinates.
   obtain ⟨F, hF, hEq⟩ := (measurableEmbedding_chExteriorCentralCompatible (n := n) (T := T)
     hst).exists_measurable_extend
@@ -318,7 +323,7 @@ theorem exists_measurable_chExteriorCentral_leftInverse {n : ℕ} {s t T : ℝ}
     (hs : 0 < s) (hst : s < t) (htT : t < T) :
     ∃ F : CHExteriorCentralCoordinates n s t T → (Fin (n + 1) → C(Icc (0 : ℝ) T, ℝ)),
       Measurable F ∧ (∀ q : {q : CHExteriorCentralCoordinates n s t T //
-        CHExteriorCentralCompatible hst q}, F q.1 = chExteriorCentralReconstruct hs hst htT q) ∧
+        CHExteriorCentralCompatible hst q}, F q.val = chExteriorCentralReconstruct hs hst htT q) ∧
       ∀ p, F (chExteriorCentralObserve hs hst htT p) = p := by
   obtain ⟨F, hF, hcompat⟩ := exists_measurable_chExteriorCentralReconstruct (n := n) hs hst htT
   refine ⟨F, hF, hcompat, ?_⟩

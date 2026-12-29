@@ -92,7 +92,7 @@ theorem horizontal_ratio_bounds_of_isDirectedInto
       have h := congrArg Prod.fst hqEq
       change (q.1 : ℝ) = η.1 at h
       exact h
-    have hζCoord : (ζ.1.1 : ℝ) = (q.1 : ℝ) :=
+    have hζCoord : (ζ.val.1 : ℝ) = (q.1 : ℝ) :=
       congrArg (fun v : Quadrant => (v.1 : ℝ)) hζEq
     have hCoord : (ζ.val.1 : ℝ) = η.1 := hζCoord.trans hqCoord
     have hζBounds := hBounds ζ hζ

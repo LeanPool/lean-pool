@@ -125,7 +125,7 @@ theorem ae_scaled_centered_bridge_pair_drift_no_touch (T : ℝ≥0)
   apply hw
   have he (u : Set.Icc (0 : ℝ) (T : ℝ)) :
       f u + c * B w.2 u - c * B w.1 u = c * (d u + B w.2 u - B w.1 u) := by
-    dsimp [d]
+    change _ = c * (c⁻¹ * f u + B w.2 u - B w.1 u)
     field_simp [ne_of_gt hc]
   constructor
   · intro u
@@ -250,12 +250,12 @@ theorem normalized_window_gap_dichotomy
     intro hz
     have hu0 : 0 < (u : ℝ) := by
       by_contra hh
-      have he : u = ⟨0, by norm_num⟩ := Subtype.ext (le_antisymm (le_of_not_gt hh) u.2.1)
+      have he : u = ⟨0, by norm_num⟩ := Subtype.ext (le_antisymm (le_of_not_gt hh) u.property.1)
       rw [he] at hz
       exact (ne_of_gt h0) hz.symm
     have hu1 : (u : ℝ) < 1 := by
       by_contra hh
-      have he : u = ⟨1, by norm_num⟩ := Subtype.ext (le_antisymm u.2.2 (le_of_not_gt hh))
+      have he : u = ⟨1, by norm_num⟩ := Subtype.ext (le_antisymm u.property.2 (le_of_not_gt hh))
       rw [he] at hz
       exact (ne_of_gt h1) hz.symm
     exact hn ⟨h, u, hu0, hu1, hz.symm⟩
