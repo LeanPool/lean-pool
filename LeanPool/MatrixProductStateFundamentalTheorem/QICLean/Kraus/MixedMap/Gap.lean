@@ -591,7 +591,7 @@ private lemma dim_eq_of_gram_fixedPoints_of_irreducible_TP
       intro u v huv
       have hsub : f (u - v) = 0 := by
         rw [map_sub, huv, sub_self]
-      exact sub_eq_zero.mp <| hXinj (u - v) (by simpa [f, Matrix.toLin'_apply] using hsub)
+      exact sub_eq_zero.mp <| hXinj (u - v) (by simpa [f] using hsub)
     have hfinrank :
         Module.finrank ℂ (Fin D₂ → ℂ) ≤ Module.finrank ℂ (Fin D₁ → ℂ) :=
       LinearMap.finrank_le_finrank_of_injective hf_inj
@@ -602,7 +602,7 @@ private lemma dim_eq_of_gram_fixedPoints_of_irreducible_TP
       intro u v huv
       have hsub : f (u - v) = 0 := by
         rw [map_sub, huv, sub_self]
-      exact sub_eq_zero.mp <| hXhinj (u - v) (by simpa [f, Matrix.toLin'_apply] using hsub)
+      exact sub_eq_zero.mp <| hXhinj (u - v) (by simpa [f] using hsub)
     have hfinrank :
         Module.finrank ℂ (Fin D₁ → ℂ) ≤ Module.finrank ℂ (Fin D₂ → ℂ) :=
       LinearMap.finrank_le_finrank_of_injective hf_inj

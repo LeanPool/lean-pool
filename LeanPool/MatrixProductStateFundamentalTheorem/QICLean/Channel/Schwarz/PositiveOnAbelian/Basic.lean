@@ -508,12 +508,12 @@ private lemma exists_diagonal_family_of_normal
       _ = star (eig a) • b a := by
           simp only [star_add, star_mul', RCLike.star_def, hνreal, hμreal, conj_I, neg_mul, eig]
   have hAb_ofLp (a : s) : A.mulVec (b a).ofLp = eig a • (b a).ofLp := by
-    simpa only [Matrix.ofLp_toLpLin (p := 2) (q := 2), Matrix.toLin'_apply,
-      WithLp.ofLp_smul]
+    simpa only [Matrix.ofLp_toLpLin (p := 2) (q := 2), Matrix.toLin'_apply',
+      Matrix.mulVecLin_apply, WithLp.ofLp_smul]
       using congrArg WithLp.ofLp (hAb a)
   have hAstarb_ofLp (a : s) : Aᴴ.mulVec (b a).ofLp = star (eig a) • (b a).ofLp := by
-    simpa only [Matrix.ofLp_toLpLin (p := 2) (q := 2), Matrix.toLin'_apply,
-      WithLp.ofLp_smul]
+    simpa only [Matrix.ofLp_toLpLin (p := 2) (q := 2), Matrix.toLin'_apply',
+      Matrix.mulVecLin_apply, WithLp.ofLp_smul]
       using congrArg WithLp.ofLp (hAstarb a)
   have hAstarAb (a : s) : Matrix.toEuclideanLin (Aᴴ * A) (b a) =
       (star (eig a) * eig a) • b a := by

@@ -310,7 +310,7 @@ theorem parentRingInteraction_term_mulVec_apply_of_le (A : MPTensor α (Fin D)) 
     ManyBody.placeAlong_mulVec_apply_of _ _ ψ σ (replaceWindow L hLN i σ)
       (replaceWindow_ringWindow hLN i σ)
       (fun τ _ hv ↦ replaceWindow_of_forall_ringWindow_ne hLN i σ τ hv)]
-  exact (congrFun (LinearMap.congr_fun (Matrix.toLin'_toMatrix' (parentInteraction A L))
+  exact (congrFun (LinearMap.congr_fun (LinearMap.mulVecLin_toMatrix' (parentInteraction A L))
     (fun τ ↦ ψ (replaceWindow L hLN i σ τ))) (extractWindow L i σ))
 
 /-- The two-site parent interaction on a one-site ring has zero Hamiltonian: its terms vanish
