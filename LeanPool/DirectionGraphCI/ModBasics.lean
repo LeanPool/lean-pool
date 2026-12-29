@@ -331,7 +331,6 @@ def pZero (F : Type*) [Field F] : PG1 F :=
 def pOne (F : Type*) [Field F] : PG1 F :=
   Projectivization.mk F (1, 1) (by simp)
 
-@[simp]
 theorem pInfty_submodule_mem_iff {F : Type*} [Field F] (p : F × F) :
     p ∈ (pInfty F).submodule ↔ p.1 = 0 := by
   rw [pInfty, Projectivization.submodule_mk, Submodule.mem_span_singleton]
@@ -339,7 +338,6 @@ theorem pInfty_submodule_mem_iff {F : Type*} [Field F] (p : F × F) :
   · rintro ⟨a, rfl⟩; simp
   · intro h; exact ⟨p.2, by ext <;> simp [h]⟩
 
-@[simp]
 theorem pZero_submodule_mem_iff {F : Type*} [Field F] (p : F × F) :
     p ∈ (pZero F).submodule ↔ p.2 = 0 := by
   rw [pZero, Projectivization.submodule_mk, Submodule.mem_span_singleton]
@@ -347,7 +345,6 @@ theorem pZero_submodule_mem_iff {F : Type*} [Field F] (p : F × F) :
   · rintro ⟨a, rfl⟩; simp
   · intro h; exact ⟨p.1, by ext <;> simp [h]⟩
 
-@[simp]
 theorem pOne_submodule_mem_iff {F : Type*} [Field F] (p : F × F) :
     p ∈ (pOne F).submodule ↔ p.1 = p.2 := by
   rw [pOne, Projectivization.submodule_mk, Submodule.mem_span_singleton]
