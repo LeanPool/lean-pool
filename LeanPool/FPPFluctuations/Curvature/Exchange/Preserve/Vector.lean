@@ -168,7 +168,7 @@ theorem preserve_pairVector_eq {μ : PtNorm 1} {t h₀ B₀ D h b : ℝ} {k r : 
     rw [sub_self, zero_mul, hzero, show vtx 0 0 = 0 from rfl]
     obtain ⟨f, hf⟩ := f
     induction f using Sym2.ind with
-    | h v w =>
+    | mk v w =>
       apply Subtype.ext
       change s(v + 0, w + 0) = s(v, w)
       rw [add_zero, add_zero]

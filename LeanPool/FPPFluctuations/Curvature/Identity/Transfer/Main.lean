@@ -390,7 +390,7 @@ private theorem transfer_inLayer_unshift (L : ℕ) {i i' : ℕ} (hi₀ : 0 < i')
     omega
   · obtain ⟨e, h⟩ := e
     induction e using Sym2.ind with
-    | h u v =>
+    | mk u v =>
       let d : (latticeGraph 1).Dart := ⟨(u,v), h⟩
       change InLayer L i' ⟨((latticeShift (vtx (k * L) s)).toHom.mapDart d).edge, _⟩ at he
       exact ⟨fun h => he.1 ((transfer_dart_shift L k s d).1.mpr h), by

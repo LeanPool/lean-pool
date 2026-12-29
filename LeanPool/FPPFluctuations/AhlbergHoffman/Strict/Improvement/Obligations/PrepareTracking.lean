@@ -60,7 +60,8 @@ theorem prepare_tracking
     (c : RoadCopy Λ) :
     letI := worldMeasurableSpace π.U Λ
     ∀ᵐ x ∂(worldLaw P π.U Λ), ∀ i : ℤ,
-      (⟨s((copyWalk π c x).1.1 i, (copyWalk π c x).1.1 (i + 1)), (copyWalk π c x).2.1 i⟩ : Edge) ∈
+      (⟨s((copyWalk π c x).val.1 i, (copyWalk π c x).val.1 (i + 1)),
+          (copyWalk π c x).property.1 i⟩ : Edge) ∈
         stripEdges g n (copyDirection g c) c.shift := by
   let := worldMeasurableSpace π.U Λ
   let := π.U.sampleMeasurable
@@ -69,7 +70,7 @@ theorem prepare_tracking
   have hcomp := hshift.comp hlaw
   have htrack : ∀ᵐ q ∂(P.prod (Measure.infinitePi π.U.law)), ∀ u : ℝ,
       ‖g.frame ((1 / (n : ℝ)) • walkPoint ((cond c.isB π.roadB.rule π.roadA.rule) q) u -
-        ((cond c.isB π.roadB.rule π.roadA.rule) q).1.2 u • copyDirection g c)‖ ≤ (g.s : ℝ) / 1000
+        ((cond c.isB π.roadB.rule π.roadA.rule) q).val.2 u • copyDirection g c)‖ ≤ (g.s : ℝ) / 1000
           := by
     cases hb : c.isB
     · simpa [copyDirection, hb] using π.roadA.tracking

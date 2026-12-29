@@ -187,9 +187,9 @@ theorem strip_B (g : RoadGeometry f) (n : ℕ+)
     (hn : 8 * (‖(g.frame : Plane →L[ℝ] (Fin 2 → ℝ))‖ + 1) ≤ (n : ℝ)) (i : ℤ) (p : ParametrizedWalk)
     (ht : ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) • walkPoint p u -
       (1 / (n : ℝ)) • toPlane (gridRoad g n 0 (true, i)).shift -
-      p.1.2 u • copyDirection g (gridRoad g n 0 (true, i)))‖ ≤ (g.s : ℝ) / 1000) (u : ℝ) :
+      p.val.2 u • copyDirection g (gridRoad g n 0 (true, i)))‖ ≤ (g.s : ℝ) / 1000) (u : ℝ) :
     |abCoord g ((1 / (n : ℝ)) • walkPoint p u) 0 - (i : ℝ)| ≤ 1 ∧
-      |abCoord g ((1 / (n : ℝ)) • walkPoint p u) 1 - p.1.2 u| ≤ 1 := by
+      |abCoord g ((1 / (n : ℝ)) • walkPoint p u) 1 - p.val.2 u| ≤ 1 := by
   have hdir : copyDirection g (gridRoad g n 0 (true, i)) = directionB g := by
     rw [gridRoad_true]; rfl
   have hY : abCoord g ((i : ℝ) • directionA g + (0 : ℝ) • directionB g) = ![(i : ℝ), 0] := by
@@ -200,7 +200,7 @@ theorem strip_B (g : RoadGeometry f) (n : ℕ+)
   have hu := ht u
   rw [hdir] at hu
   have h := fun k => abCoord_track g n hn ((i : ℝ) • directionA g + (0 : ℝ) • directionB g)
-    ((1 / (n : ℝ)) • walkPoint p u) (directionB g) (p.1.2 u) (gridRoad g n 0 (true, i)).shift
+    ((1 / (n : ℝ)) • walkPoint p u) (directionB g) (p.val.2 u) (gridRoad g n 0 (true, i)).shift
     (by rw [gridRoad_true]) hu k
   rw [hY, WallStripAux.abCoord_directionB] at h
   constructor
@@ -214,9 +214,9 @@ theorem strip_A (g : RoadGeometry f) (n : ℕ+)
     (hn : 8 * (‖(g.frame : Plane →L[ℝ] (Fin 2 → ℝ))‖ + 1) ≤ (n : ℝ)) (i : ℤ) (p : ParametrizedWalk)
     (ht : ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) • walkPoint p u -
       (1 / (n : ℝ)) • toPlane (gridRoad g n 0 (false, i)).shift -
-      p.1.2 u • copyDirection g (gridRoad g n 0 (false, i)))‖ ≤ (g.s : ℝ) / 1000) (u : ℝ) :
+      p.val.2 u • copyDirection g (gridRoad g n 0 (false, i)))‖ ≤ (g.s : ℝ) / 1000) (u : ℝ) :
     |abCoord g ((1 / (n : ℝ)) • walkPoint p u) 1 - (i : ℝ)| ≤ 1 ∧
-      |abCoord g ((1 / (n : ℝ)) • walkPoint p u) 0 - p.1.2 u| ≤ 1 := by
+      |abCoord g ((1 / (n : ℝ)) • walkPoint p u) 0 - p.val.2 u| ≤ 1 := by
   have hdir : copyDirection g (gridRoad g n 0 (false, i)) = directionA g := by
     rw [gridRoad_false]; rfl
   have hY : abCoord g ((i : ℝ) • directionB g) = ![0, (i : ℝ)] := by
@@ -226,7 +226,7 @@ theorem strip_A (g : RoadGeometry f) (n : ℕ+)
   have hu := ht u
   rw [hdir] at hu
   have h := fun k => abCoord_track g n hn ((i : ℝ) • directionB g)
-    ((1 / (n : ℝ)) • walkPoint p u) (directionA g) (p.1.2 u) (gridRoad g n 0 (false, i)).shift
+    ((1 / (n : ℝ)) • walkPoint p u) (directionA g) (p.val.2 u) (gridRoad g n 0 (false, i)).shift
     (by rw [gridRoad_false]) hu k
   rw [hY, WallStripAux.abCoord_directionA] at h
   constructor
@@ -241,7 +241,7 @@ has a vertex that is a vertex occurrence of the wall (`wall_crossing`). -/
 theorem meets_wall_gen (g : RoadGeometry f) (n : ℕ+) (t t' : Fin 2) (htt : t ≠ t') (w lo hi : ℝ)
     (p : ParametrizedWalk)
     (hs : ∀ u : ℝ, |abCoord g ((1 / (n : ℝ)) • walkPoint p u) t - w| ≤ 1 ∧
-      |abCoord g ((1 / (n : ℝ)) • walkPoint p u) t' - p.1.2 u| ≤ 1)
+      |abCoord g ((1 / (n : ℝ)) • walkPoint p u) t' - p.val.2 u| ≤ 1)
     {a b : ℤ × ℤ} (γ : grid.Walk a b)
     (hbox : ∀ y ∈ γ.support, lo < abCoord g ((1 / (n : ℝ)) • toPlane y) t' ∧
       abCoord g ((1 / (n : ℝ)) • toPlane y) t' < hi)
@@ -249,11 +249,11 @@ theorem meets_wall_gen (g : RoadGeometry f) (n : ℕ+) (t t' : Fin 2) (htt : t �
         w + 1 < abCoord g ((1 / (n : ℝ)) • toPlane b) t) ∨
       (abCoord g ((1 / (n : ℝ)) • toPlane b) t < w - 1 ∧
         w + 1 < abCoord g ((1 / (n : ℝ)) • toPlane a) t)) :
-    ∃ y ∈ γ.support, ∃ j : ℤ, p.1.1 j = y := by
+    ∃ y ∈ γ.support, ∃ j : ℤ, p.val.1 j = y := by
   have hT := abEquiv_apply g n
   have hspan : ∃ uLo uHi : ℝ, abEquiv g n (walkPoint p uLo) t' ≤ lo ∧
       hi ≤ abEquiv g n (walkPoint p uHi) t' := by
-    obtain ⟨-, -, hbot, htop, -⟩ := p.2
+    obtain ⟨-, -, hbot, htop, -⟩ := p.property
     obtain ⟨uLo, huLo⟩ := ((tendsto_atBot.1 hbot) (lo - 1)).exists
     obtain ⟨uHi, huHi⟩ := ((tendsto_atTop.1 htop) (hi + 1)).exists
     refine ⟨uLo, uHi, ?_, ?_⟩

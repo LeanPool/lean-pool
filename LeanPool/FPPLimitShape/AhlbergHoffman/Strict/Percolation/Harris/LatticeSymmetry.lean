@@ -80,7 +80,7 @@ variable {V W : Type*}
 `φ '' ω` induced on `φ(S)`, `v ↦ φ v`. [folklore] -/
 def induceOpenHom (φ : V ≃ W) (ω : BondConfig V) (S : Set V) :
     (openGraph ω).induce S →g (openGraph (BondConfig.relabel (sym2Equiv φ) ω)).induce (φ '' S) where
-  toFun v := ⟨φ v, Set.mem_image_of_mem _ v.2⟩
+  toFun v := ⟨φ v, Set.mem_image_of_mem _ v.property⟩
   map_rel' := by
     intro a b h
     rw [SimpleGraph.induce_adj] at h ⊢

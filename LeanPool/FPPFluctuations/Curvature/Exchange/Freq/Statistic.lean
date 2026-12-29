@@ -76,7 +76,7 @@ private theorem cxFreq_transverse_layer (L d : ℕ) (f : Edge 1) :
     simp only [layerOf, hh]
   obtain ⟨f, hf⟩ := f
   induction f using Sym2.ind with
-  | h x y =>
+  | mk x y =>
     change min (x.1 + 0) (y.1 + 0) = min x.1 y.1
     simp only [add_zero]
 

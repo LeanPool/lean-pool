@@ -93,13 +93,13 @@ theorem meanTime_nsmul_le (n : ℕ) (x : Vertex m) : meanTime P (n • x) ≤ n 
 /-- **`E T ≥ μ`**: under the time-constant property, `μ(x) ≤ E T(0, x)` at every lattice
 point, by Fatou's lemma along `T(0, n x)/n → μ(x)` and `E T(0, n x) ≤ n E T(0, x)`. -/
 theorem le_meanTime [IsProbabilityMeasure P] {μ : PtNorm m} (hμ : IsTimeConstant P μ)
-    (x : Vertex m) : μ.1 (point x) ≤ meanTime P x := by
+    (x : Vertex m) : μ.val (point x) ≤ meanTime P x := by
   set f : ℕ → Config m → ℝ := fun n ω => (passageTime ω 0 (n • x) : ℝ) / n with hf
   have hf0 : ∀ n ω, 0 ≤ f n ω := fun n ω => div_nonneg (NNReal.coe_nonneg _) (Nat.cast_nonneg n)
   have hfm : ∀ n, Measurable (f n) := fun n => (measurable_passageTime_real 0 (n • x)).div_const _
   have hfi : ∀ n, Integrable (f n) P := fun n => (hI 0 (n • x)).div_const _
-  have key : ENNReal.ofReal (μ.1 (point x)) ≤ ENNReal.ofReal (meanTime P x) := by
-    calc ENNReal.ofReal (μ.1 (point x)) = ∫⁻ _, ENNReal.ofReal (μ.1 (point x)) ∂P := by
+  have key : ENNReal.ofReal (μ.val (point x)) ≤ ENNReal.ofReal (meanTime P x) := by
+    calc ENNReal.ofReal (μ.val (point x)) = ∫⁻ _, ENNReal.ofReal (μ.val (point x)) ∂P := by
           rw [lintegral_const, measure_univ, mul_one]
       _ = ∫⁻ ω, liminf (fun n => ENNReal.ofReal (f n ω)) atTop ∂P := by
           refine lintegral_congr_ae ?_
@@ -123,13 +123,13 @@ end Invariant
 `P(T(0, N x) > N (μ(x) + δ)) → 0`. -/
 theorem tendsto_measure_lt_passageTime [IsFiniteMeasure P] {μ : PtNorm m} {x : Vertex m}
     (hμx : ∀ᵐ ω ∂P,
-      Tendsto (fun n : ℕ => (passageTime ω 0 (n • x) : ℝ) / n) atTop (𝓝 (μ.1 (point x))))
+      Tendsto (fun n : ℕ => (passageTime ω 0 (n • x) : ℝ) / n) atTop (𝓝 (μ.val (point x))))
     {δ : ℝ} (hδ : 0 < δ) :
-    Tendsto (fun N : ℕ => P {ω | (N : ℝ) * (μ.1 (point x) + δ) < passageTime ω 0 (N • x)})
+    Tendsto (fun N : ℕ => P {ω | (N : ℝ) * (μ.val (point x) + δ) < passageTime ω 0 (N • x)})
       atTop (𝓝 0) := by
   have hTIM := tendstoInMeasure_of_tendsto_ae
     (f := fun (n : ℕ) (ω : Config m) => (passageTime ω 0 (n • x) : ℝ) / n)
-    (g := fun _ => μ.1 (point x))
+    (g := fun _ => μ.val (point x))
     (fun n => ((measurable_passageTime_real 0 (n • x)).div_const _).aestronglyMeasurable) hμx
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds
     (hTIM (ENNReal.ofReal δ) (ENNReal.ofReal_pos.2 hδ)) (Eventually.of_forall fun _ => bot_le) ?_
@@ -139,7 +139,7 @@ theorem tendsto_measure_lt_passageTime [IsFiniteMeasure P] {μ : PtNorm m} {x : 
   have hN' : (0 : ℝ) < N := by exact_mod_cast hN
   rw [edist_dist, Real.dist_eq]
   refine ENNReal.ofReal_le_ofReal ?_
-  have : μ.1 (point x) + δ < (passageTime ω 0 (N • x) : ℝ) / N := by
+  have : μ.val (point x) + δ < (passageTime ω 0 (N • x) : ℝ) / N := by
     rw [lt_div_iff₀ hN', mul_comm]; exact hω
   rw [abs_of_pos (by linarith)]
   linarith
