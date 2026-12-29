@@ -164,13 +164,14 @@ theorem exists_add_eq_of_degree_le_add {m n : ℕ} {β : σ →₀ ℕ} (hβ : �
 /-- The exponent `∑_{j ∈ S} eⱼ` of `∏_{j ∈ S} xⱼ` is the indicator of `S`. -/
 theorem finset_sum_single_one_apply [DecidableEq σ] (S : Finset σ) (i : σ) :
     (∑ j ∈ S, single j 1 : σ →₀ ℕ) i = if i ∈ S then 1 else 0 := by
-  simp only [Finset.sum_apply', single_apply, Finset.sum_ite_eq']
+  simp only [sum_apply, single_apply, Finset.sum_ite_eq]
 
 /-- The indicator exponent of `S` has support `S`. -/
 theorem support_sum_single_one (S : Finset σ) : (∑ j ∈ S, single j 1 : σ →₀ ℕ).support = S := by
   classical
   ext j
-  simp [mem_support_iff, finset_sum_single_one_apply]
+  rw [mem_support_iff, finset_sum_single_one_apply]
+  simp
 
 /-- The indicator exponent of `S` has degree `|S|`. -/
 theorem degree_sum_single_one (S : Finset σ) :
@@ -208,16 +209,6 @@ theorem totalDegree_list_sum_le {R : Type*} [CommSemiring R] {l : List (MvPolyno
     rw [List.sum_cons]
     exact (totalDegree_add _ _).trans (max_le (h p List.mem_cons_self)
       (ih fun q hq ↦ h q (List.mem_cons_of_mem _ hq)))
-
-/-- A finite set is determined by the exponent vector of its square-free monomial. -/
-theorem _root_.Finsupp.sum_single_one_injective {ι : Type*} :
-    Function.Injective (fun S : Finset ι ↦ ∑ i ∈ S, (Finsupp.single i 1 : ι →₀ ℕ)) := by
-  classical
-  intro S T h
-  ext i
-  have hEq := congrArg (fun m : ι →₀ ℕ ↦ m i) h
-  simp only [Finsupp.finset_sum_single_one_apply] at hEq
-  by_cases hS : i ∈ S <;> by_cases hT : i ∈ T <;> simp_all
 
 /-- Renaming the variables injectively preserves the degree. -/
 theorem totalDegree_rename_of_injective {τ R : Type*} [CommSemiring R] {e : σ → τ}
@@ -411,8 +402,7 @@ theorem totalDegree_sum_X_sq_sub_one [Fintype σ] [Nonempty σ] {R : Type*} [Com
   obtain ⟨i₀⟩ := ‹Nonempty σ›
   refine totalDegree_sum_X_sq_sub_one_le.antisymm ?_
   have hmem : Finsupp.single i₀ 2 ∈ (∑ i, X i ^ 2 - 1 : MvPolynomial σ R).support := by
-    simp [X_pow_eq_monomial, coeff_monomial, coeff_one, Finsupp.single_left_inj,
-      (Finsupp.single_ne_zero.2 two_ne_zero).symm]
+    simp [X_pow_eq_monomial, coeff_monomial, coeff_one, Finsupp.single_left_inj]
   simpa using le_totalDegree hmem
 
 /-- A polynomial in `n` variables of degree `d` has at most `(n + 1)^d` monomials. -/
@@ -567,7 +557,7 @@ those of `p` on the monomials without `xₑ`, and `0` on the others. -/
 private theorem coeff_sub_X_mul_pderiv (hp : ∀ m ∈ p.support, m e ≤ 1) (γ : σ →₀ ℕ) :
     (p - X e * pderiv e p).coeff γ = if γ e = 0 then p.coeff γ else 0 := by
   classical
-  rw [MvPolynomial.coeff_sub, coeff_X_mul']
+  rw [← lcoeff_apply, map_sub, lcoeff_apply, lcoeff_apply, coeff_X_mul']
   by_cases h : γ e = 0
   · rw [ite_eq_right (by simpa using h), ite_eq_left h, sub_zero]
   rw [ite_eq_left (Finsupp.mem_support_iff.2 h), ite_eq_right h, coeff_pderiv_of_le_one hp]

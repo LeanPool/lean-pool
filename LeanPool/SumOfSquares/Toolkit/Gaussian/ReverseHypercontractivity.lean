@@ -132,7 +132,7 @@ theorem corrExpect_map_algHom {R' : Type*} [CommRing R'] [Algebra ℝ R'] (f : R
     · simp only [corrVar, Sum.elim_inr, map_add, Algebra.smul_def, map_mul, map_X,
         MvPolynomial.algebraMap_apply, map_C, RingHom.coe_coe, AlgHom.commutes]
   rw [corrExpect_eq, corrExpect_eq, ← expect_map_algHom]
-  simp only [aeval_eq_bind₁, map_bind₁, hv]
+  simp only [map_aeval_eq_aeval_map_map, hv]
 
 theorem corrExpect_map (F : MvPolynomial (ι ⊕ ι) ℝ) :
     corrExpect ρ (F.map (algebraMap ℝ R)) = algebraMap ℝ R (corrExpect ρ F) :=

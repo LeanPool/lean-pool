@@ -166,7 +166,7 @@ private theorem coeff_single_linear (c₀ : ℝ) (c : σ → ℝ) (w : σ) :
     (C c₀ + ∑ v, C (c v) * X v : MvPolynomial σ ℝ).coeff (Finsupp.single w 1) = c w := by
   classical
   have h0 : (0 : σ →₀ ℕ) ≠ Finsupp.single w 1 := (Finsupp.single_ne_zero.2 one_ne_zero).symm
-  simp [coeff_C_mul, coeff_X, coeff_C, Finsupp.single_left_inj, h0]
+  simp [coeff_C_mul, coeff_X, coeff_C, Finsupp.single_left_inj]
 
 /-- `‖c₀ + ∑ᵥ c_v X_v‖₁ ≥ |c₀| + ∑ᵥ |c_v|` (with equality). -/
 private theorem le_coeffNorm1_linear (c₀ : ℝ) (c : σ → ℝ) :

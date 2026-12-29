@@ -205,8 +205,8 @@ private theorem even_degree_of_mem_support (M : (ι →₀ ℕ) → ℝ) {q : Mv
     rintro rfl
     simp at hodd
   refine mem_support_iff.1 hd ?_
-  rw [momentExpect_aeval_pairing_even M hqe hq, MvPolynomial.coeff_sub, coeff_C,
-    ite_eq_right h0, coeff_sum, zero_sub, neg_eq_zero]
+  rw [momentExpect_aeval_pairing_even M hqe hq, ← lcoeff_apply, map_sub, lcoeff_apply,
+    lcoeff_apply, coeff_C, ite_eq_right h0.symm, coeff_sum, zero_sub, neg_eq_zero]
   refine sum_eq_zero fun j _ ↦ ?_
   rw [coeff_C_mul, (isHomogeneous_momentExpect_pairing_pow M (2 * j)).coeff_eq_zero
     fun h ↦ hodd (h ▸ even_two_mul j), mul_zero]
