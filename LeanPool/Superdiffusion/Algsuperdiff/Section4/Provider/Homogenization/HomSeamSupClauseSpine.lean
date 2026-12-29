@@ -99,11 +99,11 @@ theorem homSpineClauseSupplierAtGrad_of_datumRecutFluxHalfSupGrad [NeZero d] (hd
   have hspecC := Classical.choose_spec (exists_weakNegDualBounds_of_fluxPair d hd p hp2)
   rw [← cgDualBoundConstFlux_eq d hd p hp2] at hspecC
   obtain ⟨_hCtop, hlegs⟩ := hspecC
-  have hlo : 0 < ((recutOrderHalf : FractionalOrder).1 - s'.1) *
+  have hlo : 0 < ((recutOrderHalf : FractionalOrder).val - s'.1) *
       p.conjugate.exponent.toReal := by
     rw [recutOrderHalf_val, hpin2]
     exact mul_pos (by linarith only [hsle, hs0]) (finiteLpExponent_toReal_pos p.conjugate)
-  have hhi : ((recutOrderHalf : FractionalOrder).1 - s'.1) *
+  have hhi : ((recutOrderHalf : FractionalOrder).val - s'.1) *
       p.conjugate.exponent.toReal < (d : ℝ) := by
     rw [recutOrderHalf_val, hpin2]
     exact cgOrderWindowHi_half hd hs0 hp2

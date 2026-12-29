@@ -55,7 +55,7 @@ rescaled representative. -/
 theorem epsilonAffinePhysicalCoeff_ae
     {epsilon : ℝ} (hepsilon : 0 < epsilon) (center : Vec d)
     (a : CoeffSpace d) (abar : Mat d) :
-    (⇑(epsilonAffinePhysicalCoeff epsilon hepsilon center a abar).1 :
+    (⇑(epsilonAffinePhysicalCoeff epsilon hepsilon center a abar).val :
         CoeffField d) =ᵐ[volume]
       fun z ↦ epsilonCoefficientScale epsilon •
         (a.val (z + epsilon⁻¹ •
@@ -71,7 +71,7 @@ theorem epsilonAffinePhysicalCoeff_ae
   have htranslate := realTranslateCoeff_ae z0 a
   filter_upwards [hscale, hskew, htranslate] with z hscalez hskewz htranslatez
   change
-    (aSkew.positiveScale c (epsilonCoefficientScale_pos hepsilon)).1 z =
+    (aSkew.positiveScale c (epsilonCoefficientScale_pos hepsilon)).val z =
       c • (a.val (z + z0) - skewPart abar)
   rw [hscalez, hskewz, htranslatez]
 
@@ -84,7 +84,7 @@ theorem affineCoefficient_epsilonAffinePhysicalCoeff_ae
     affineCoefficient (epsilonAffineGrid epsilon abar)
         ((Matrix.isUnit_iff_isUnit_det _).mp
           (epsilonAffineGrid_posDef hepsilon hS).isUnit)
-        (⇑(epsilonAffinePhysicalCoeff epsilon hepsilon center a abar).1 :
+        (⇑(epsilonAffinePhysicalCoeff epsilon hepsilon center a abar).val :
           CoeffField d) =ᵐ[volume]
       fun x ↦ affineCoefficient (matSqrt (symmPart abar))
         (isUnit_det_matSqrt hS)

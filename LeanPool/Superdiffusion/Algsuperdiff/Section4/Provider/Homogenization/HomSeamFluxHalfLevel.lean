@@ -71,7 +71,7 @@ variable {d : ℕ}
 /-- The print's Step-4 Hölder gauge, `α = 1/2`, as a `FractionalOrder`. -/
 def recutOrderHalf : FractionalOrder := ⟨1 / 2, by norm_num, by norm_num⟩
 
-@[simp] theorem recutOrderHalf_val : (recutOrderHalf : FractionalOrder).1 = 1 / 2 := rfl
+@[simp] theorem recutOrderHalf_val : (recutOrderHalf : FractionalOrder).val = 1 / 2 := rfl
 
 /-- The conversion window at the re-pin: the order gap `1/2 - 7s/8` is positive
 for every base order `s ≤ 1/4`, at every finite dual exponent. -/
@@ -116,10 +116,10 @@ theorem hlevelDualHalfFluxAt_of_seam [NeZero d] (M : ABKModel d) (L : ℤ)
           (homQuarterOf (homSeamBase M hs)) omega)
     (hfin : ethmB M Cgap Y m (homN M m) (homSeamBase M hs) omega ≠ ⊤) :
     cgTestConst d (originCube d m) (1 / 2)
-        (7 * (recutOrderBase M hlog).1 / 8) p.conjugate.exponent.toReal *
-        (Real.rpow 3 (7 * (recutOrderBase M hlog).1 / 8 * (m : ℝ)) *
+        (7 * (recutOrderBase M hlog).val / 8) p.conjugate.exponent.toReal *
+        (Real.rpow 3 (7 * (recutOrderBase M hlog).val / 8 * (m : ℝ)) *
           coarseGrainingFinitePRHS Ccg
-            (7 * (recutOrderBase M hlog).1 / 8) s2.val sigmaBarM
+            (7 * (recutOrderBase M hlog).val / 8) s2.val sigmaBarM
             (recutPinnedE1Flux M L omega m jn hsig (recutOrderBase M hlog))
             (recutPinnedE2Flux M L omega m jn hsig (recutOrderBase M hlog))
             (recutPinnedDg m s2 p g) S ((originCube d m).scale - (jn : ℤ))) ≤

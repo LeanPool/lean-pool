@@ -41,7 +41,7 @@ supplies Minkowski for
 Three obligations remain, and this module proves them for the exact instance.
 
 1. *The coefficient.*  `bRef = affineCoefficient q _ ⇑(normalizedCenteredCoeff
-   a abar hS).1` is exactly the representative of the `affinePullbackCoeffSpace q _
+   a abar hS).val` is exactly the representative of the `affinePullbackCoeffSpace q _
    (normalizedCenteredCoeff a abar hS)`
    (`affinePullbackCoeffSpace_ae`), whose `CoeffSpace` membership *is* the
    almost-everywhere ellipticity, and whose representative is strongly
@@ -217,7 +217,7 @@ theorem exactRootBallTriangle (d : ℕ) [NeZero d] : ExactRootBallTriangle d := 
     (Matrix.isUnit_iff_isUnit_det _).mp (normalizedRoot_posDef_of_posDef hS).isUnit
   obtain ⟨lam, Lam, hlam, hle, hell⟩ :=
     (affinePullbackCoeffSpace (Selection.normalizedRoot (symmPart abar)) hqdet
-      (normalizedCenteredCoeff a abar hS)).2.exists_ae_isEllipticMatrix_restrict
+      (normalizedCenteredCoeff a abar hS)).property.exists_ae_isEllipticMatrix_restrict
       (measurableSet_closedNormBall d R) (isBounded_closedNormBall d R)
   exact weightedGradNorm_sub_le_add_of_aeElliptic
     (measurableSet_closedNormBall d R) (volume_closedNormBall_ne_top' R) hlam hle

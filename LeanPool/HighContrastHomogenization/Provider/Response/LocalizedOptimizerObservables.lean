@@ -55,7 +55,7 @@ theorem coeffPairing_subSkew (e e' : Vec d) {V : Set (Vec d)} {φ : Vec d → �
     (hφ : IsLocalTest V φ) (g : Mat d) (hg : IsSkewMat g) (a : CoeffSpace d) :
     coeffPairing e e' φ (a.subSkew g hg) =
       coeffPairing e e' φ a - vecDot e' (matVecMul g e) * ∫ x, φ x ∂volume := by
-  have hcoe : ((a.subSkew g hg).1 : Vec d → Mat d) =ᵐ[volume]
+  have hcoe : ((a.subSkew g hg).val : Vec d → Mat d) =ᵐ[volume]
       fun x => (a.val x : Mat d) - g :=
     MeasureTheory.AEEqFun.coeFn_mk _ _
   have hint1 : Integrable (fun x => vecDot e' (matVecMul (a.val x) e) * φ x) volume :=
@@ -65,7 +65,7 @@ theorem coeffPairing_subSkew (e e' : Vec d) {V : Set (Vec d)} {φ : Vec d → �
   have hint2 : Integrable (fun x => vecDot e' (matVecMul g e) * φ x) volume :=
     hφint.const_mul _
   have hpt : ∀ᵐ x ∂volume,
-      vecDot e' (matVecMul (((a.subSkew g hg).1 : Vec d → Mat d) x) e) * φ x =
+      vecDot e' (matVecMul (((a.subSkew g hg).val : Vec d → Mat d) x) e) * φ x =
         vecDot e' (matVecMul (a.val x) e) * φ x -
           vecDot e' (matVecMul g e) * φ x := by
     filter_upwards [hcoe] with x hx

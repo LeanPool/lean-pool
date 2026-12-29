@@ -89,7 +89,7 @@ def ExactRootGaugeTerminal (d : ℕ) [NeZero d]
                 (Matrix.isUnit_iff_isUnit_det _).mp
                   (normalizedRoot_posDef_of_posDef hS).isUnit
               let bRef := affineCoefficient q hq
-                (⇑(normalizedCenteredCoeff a abar hS).1)
+                (⇑(normalizedCenteredCoeff a abar hS).val)
               let rStart := (3 : ℝ) ^ (Quenched.triadicCeilingIndex x + L)
               rStart ≤ R →
                 ∃ eRef : Vec d, ∀ r : ℝ, r ∈ Icc rStart R →

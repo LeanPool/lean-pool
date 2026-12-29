@@ -321,7 +321,7 @@ theorem exists_printOrderRoundedGenerationOneStepAffineExcess
         (aRounded : Book.Ch03.CoeffFamily d),
         (∀ R : TriadicCube d,
           (aRounded.coeffOn R).toCoeffField =
-            (⇑(geom.centeredCoeffSpace abar hS a).1 : CoeffField d)) →
+            (⇑(geom.centeredCoeffSpace abar hS a).val : CoeffField d)) →
         ∀ (m : ℤ) (u : Book.Ch03.CubeSolution
           (originCube d m) aRounded) (k : ℤ) (hkm : k ≤ m),
           finiteCenteredCubeBestFitErrorAt aRounded m u

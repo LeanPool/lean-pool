@@ -104,7 +104,7 @@ private theorem neZero_of_model_lambdaTransfer (M : ABKModel d) : NeZero d :=
 /-- The exponent carrier `q = 2` of `e.good.local.events` is CoarseGraining's
 finite exponent `2`. -/
 theorem exponentTwo_val :
-    (exponentTwo : Algsuperdiff.Section3.CoarseEllipticityExponent).1 =
+    (exponentTwo : Algsuperdiff.Section3.CoarseEllipticityExponent).val =
       (.finite 2 : Ch02.MultiscaleExponent) :=
   rfl
 

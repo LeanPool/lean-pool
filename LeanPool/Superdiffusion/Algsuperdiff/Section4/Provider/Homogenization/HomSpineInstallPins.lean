@@ -66,7 +66,7 @@ def recutOrderLow (s : FractionalOrder) : FractionalOrder :=
   ⟨s.val / 8, by have h := s.property.1; linarith only [h],
     by have h := s.property.2; linarith only [h]⟩
 
-@[simp] theorem recutOrderLow_val (s : FractionalOrder) : (recutOrderLow s).1 = s.val / 8 := rfl
+@[simp] theorem recutOrderLow_val (s : FractionalOrder) : (recutOrderLow s).val = s.val / 8 := rfl
 
 /-- The display pin's dual order `s′ = 7s/8` (the sharp choice: the carrier
 comparison's weight hypothesis holds with EQUALITY there). -/
@@ -75,7 +75,7 @@ def recutOrderDual (s : FractionalOrder) : FractionalOrder :=
     by have h := s.property.2; linarith only [h]⟩
 
 @[simp] theorem recutOrderDual_val (s : FractionalOrder) :
-    (recutOrderDual s).1 = 7 * s.val / 8 := rfl
+    (recutOrderDual s).val = 7 * s.val / 8 := rfl
 
 /-- **The CORRECTED window pin** `s₂ = 49/100`.  The earlier value `s₂ = 3/8` is
 inside the membership band at `p = 4d` but fails the gap absorption's
@@ -83,7 +83,7 @@ exponent condition (`HomSpineInstallData` machine-checks the failure).
 `49/100` is inside the band AND absorbs at the `γ⁵` rate. -/
 def recutOrderTop : FractionalOrder := ⟨49 / 100, by norm_num, by norm_num⟩
 
-@[simp] theorem recutOrderTop_val : (recutOrderTop : FractionalOrder).1 = 49 / 100 := rfl
+@[simp] theorem recutOrderTop_val : (recutOrderTop : FractionalOrder).val = 49 / 100 := rfl
 
 /-! ## 2. The four printed carriers, at their own `toReal` -/
 
@@ -100,9 +100,9 @@ theorem recutPinnedDg_nonneg (m : ℤ) (s2 : FractionalOrder)
 
 /-- The corrected numeral pin is inside the membership band at `p = 4d`. -/
 theorem recutOrderTop_window (d : ℕ) (hd1 : 1 ≤ d) :
-    (recutOrderTop : FractionalOrder).1 < 1 / 2 ∧
+    (recutOrderTop : FractionalOrder).val < 1 / 2 ∧
       1 / 2 - (d : ℝ) / (recutExponent d hd1).exponent.toReal <
-        (recutOrderTop : FractionalOrder).1 := by
+        (recutOrderTop : FractionalOrder).val := by
   have hdR : (1 : ℝ) ≤ (d : ℝ) := by exact_mod_cast hd1
   have hdpos : (0 : ℝ) < (d : ℝ) := by linarith only [hdR]
   have hquot : (d : ℝ) / (recutExponent d hd1).exponent.toReal = 1 / 4 := by

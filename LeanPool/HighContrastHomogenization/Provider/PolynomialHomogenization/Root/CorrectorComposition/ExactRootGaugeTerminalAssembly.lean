@@ -94,7 +94,7 @@ def ExactRootBallTriangle (d : ℕ) [NeZero d] : Prop :=
             (affineCoefficient (Selection.normalizedRoot (symmPart abar))
               ((Matrix.isUnit_iff_isUnit_det _).mp
                 (normalizedRoot_posDef_of_posDef hS).isUnit)
-              (⇑(normalizedCenteredCoeff a abar hS).1))
+              (⇑(normalizedCenteredCoeff a abar hS).val))
             (closedNormBall d R)
             (fun y ↦ matVecMul (Selection.normalizedRoot (symmPart abar))
                 (Du (matVecMul (Selection.normalizedRoot (symmPart abar)) y)) -
@@ -103,7 +103,7 @@ def ExactRootBallTriangle (d : ℕ) [NeZero d] : Prop :=
               (affineCoefficient (Selection.normalizedRoot (symmPart abar))
                 ((Matrix.isUnit_iff_isUnit_det _).mp
                   (normalizedRoot_posDef_of_posDef hS).isUnit)
-                (⇑(normalizedCenteredCoeff a abar hS).1))
+                (⇑(normalizedCenteredCoeff a abar hS).val))
               (closedNormBall d R)
               (fun y ↦ matVecMul (Selection.normalizedRoot (symmPart abar))
                 (Du (matVecMul (Selection.normalizedRoot (symmPart abar)) y))) +
@@ -111,7 +111,7 @@ def ExactRootBallTriangle (d : ℕ) [NeZero d] : Prop :=
               (affineCoefficient (Selection.normalizedRoot (symmPart abar))
                 ((Matrix.isUnit_iff_isUnit_det _).mp
                   (normalizedRoot_posDef_of_posDef hS).isUnit)
-                (⇑(normalizedCenteredCoeff a abar hS).1))
+                (⇑(normalizedCenteredCoeff a abar hS).val))
               (closedNormBall d R)
               (fun y ↦ e + (Phi e).globalGradientRepresentative y)
 
@@ -526,7 +526,7 @@ theorem exactRootGaugeTerminal_onReconciled_of_ballTriangle (d : ℕ) [NeZero d]
       (affineCoefficient (Selection.normalizedRoot (symmPart abar))
         ((Matrix.isUnit_iff_isUnit_det _).mp
           (normalizedRoot_posDef_of_posDef hS3).isUnit)
-        (⇑(normalizedCenteredCoeff a abar hS3).1)) Fld
+        (⇑(normalizedCenteredCoeff a abar hS3).val)) Fld
       hrpos hRpos hrR hnear hϑ1.le hBenergy hAslope
 
 end

@@ -41,7 +41,7 @@ representative almost everywhere. -/
 theorem normalizedCenteredCoeff_ae [NeZero d]
     (a : CoeffSpace d) (abar : Mat d)
     (hS : (symmPart abar).PosDef) :
-    (⇑(normalizedCenteredCoeff a abar hS).1 : CoeffField d) =ᵐ[volume]
+    (⇑(normalizedCenteredCoeff a abar hS).val : CoeffField d) =ᵐ[volume]
       fun x ↦ specBound ((symmPart abar)⁻¹) •
         ((a.val x : Mat d) - skewPart abar) := by
   have hscale := CoeffSpace.positiveScale_ae

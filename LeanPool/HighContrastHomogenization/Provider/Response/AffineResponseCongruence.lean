@@ -173,7 +173,7 @@ public noncomputable def affineCoeffSpace (L : Mat d) (hL : IsUnit L.det)
 
 private theorem affineCoeffSpace_ae (L : Mat d) (hL : IsUnit L.det)
     (a : CoeffSpace d) :
-    (⇑(affineCoeffSpace L hL a).1 : CoeffField d) =ᵐ[volume]
+    (⇑(affineCoeffSpace L hL a).val : CoeffField d) =ᵐ[volume]
       affineCoefficient L hL (⇑a.val) :=
   (exists_affineCoeffSpace L hL a).choose_spec
 
@@ -237,7 +237,7 @@ private theorem affineCoeffSpace_pairing
     simpa [huniv] using hchange
   have hpoint : ∀ᵐ y ∂volume,
       vecDot e'
-          (matVecMul ((affineCoeffSpace L hL a).1 y) e) * phi y =
+          (matVecMul ((affineCoeffSpace L hL a).val y) e) * phi y =
         vecDot u' (matVecMul (a.val (matVecMul L y)) u) *
           chi (matVecMul L y) := by
     filter_upwards [affineCoeffSpace_ae L hL a] with y hy
@@ -248,7 +248,7 @@ private theorem affineCoeffSpace_pairing
     rw [hinv]
   rw [coeffPairing, coeffPairing]
   calc
-    ∫ y, vecDot e' (matVecMul ((affineCoeffSpace L hL a).1 y) e) * phi y
+    ∫ y, vecDot e' (matVecMul ((affineCoeffSpace L hL a).val y) e) * phi y
         ∂volume =
         ∫ y, vecDot u' (matVecMul (a.val (matVecMul L y)) u) *
           chi (matVecMul L y) ∂volume := integral_congr_ae hpoint
@@ -335,16 +335,16 @@ private theorem translateCoeff_affineCoeffSpace
       (Source.AKL.translateField_ae v a.val)
   apply Subtype.ext
   apply AEEqFun.ext
-  filter_upwards [Source.AKL.translateField_ae z (affineCoeffSpace L hL a).1,
+  filter_upwards [Source.AKL.translateField_ae z (affineCoeffSpace L hL a).val,
     hshift, affineCoeffSpace_ae L hL (translateCoeff v a), hlinear]
       with y hleft hsource hright htranslated
-  change (affineCoeffSpace L hL a).1
+  change (affineCoeffSpace L hL a).val
       (y + Source.AKL.intTranslation z) =
     affineCoefficient L hL (⇑a.val) (y + Source.AKL.intTranslation z) at hsource
-  change (translateCoeff v a).1 (matVecMul L y) =
+  change (translateCoeff v a).val (matVecMul L y) =
     a.val (matVecMul L y + Source.AKL.intTranslation v) at htranslated
-  change (Source.AKL.translateField z (affineCoeffSpace L hL a).1) y =
-    (affineCoeffSpace L hL (translateCoeff v a)).1 y
+  change (Source.AKL.translateField z (affineCoeffSpace L hL a).val) y =
+    (affineCoeffSpace L hL (translateCoeff v a)).val y
   rw [hleft, hsource, hright]
   unfold affineCoefficient
   rw [htranslated, matVecMul_add, hLv]
@@ -419,8 +419,7 @@ private theorem adaptedCellAt_zpow_smul_sub
       adaptedCellAt q k w := by
   rw [Recurrence.adaptedCellAt_eq_image, Recurrence.adaptedCellAt_eq_image,
     ← standardCell_dilate l k w, Set.image_image]
-  apply Set.image_congr'
-  intro y
+  refine Set.image_congr' rfl fun y => ?_
   funext i
   simp only [matVecMul, Pi.smul_apply, Matrix.smul_apply,
     Book.Ch02.dilateVec, Book.Ch02.triadicDilationFactor,
@@ -451,7 +450,7 @@ private theorem responseJ_affineCoeffSpace_eq_adapted
         (openCubeSet (translateCube w (originCube d k)))
         (matVecMul (matTranspose L) p) (matVecMul L⁻¹ r)
         (⇑(affineCoeffSpace L
-          ((Matrix.isUnit_iff_isUnit_det L).mp hL.isUnit) a).1 : CoeffField d) =
+          ((Matrix.isUnit_iff_isUnit_det L).mp hL.isUnit) a).val : CoeffField d) =
       Book.Ch02.responseJ (adaptedDomainAt hL k w)
         (a.coeffOn (adaptedDomainAt hL k w)) p r := by
   let hLdet : IsUnit L.det :=
@@ -459,7 +458,7 @@ private theorem responseJ_affineCoeffSpace_eq_adapted
   obtain ⟨aRef, haRef⟩ := exists_adaptedReferenceCoeffFamily hL T a
   let R := translateCube w (originCube d k)
   have hcoeff :
-      (⇑(affineCoeffSpace L hLdet a).1 : CoeffField d) =ᵐ[volume]
+      (⇑(affineCoeffSpace L hLdet a).val : CoeffField d) =ᵐ[volume]
         (aRef.coeffOn R).toCoeffField := by
     have href := haRef R
     simp only [CoeffSpace.coeffOn_toCoeffField] at href
@@ -468,7 +467,7 @@ private theorem responseJ_affineCoeffSpace_eq_adapted
   calc
     ResponseJ (openCubeSet R)
         (matVecMul (matTranspose L) p) (matVecMul L⁻¹ r)
-        (⇑(affineCoeffSpace L hLdet a).1 : CoeffField d) =
+        (⇑(affineCoeffSpace L hLdet a).val : CoeffField d) =
       ResponseJ (openCubeSet R)
         (matVecMul (matTranspose L) p) (matVecMul L⁻¹ r)
         (aRef.coeffOn R).toCoeffField :=
@@ -498,7 +497,7 @@ private theorem normalizedResponseJ_eq_affineFamilyResponseJ
         (openCubeSet (translateCube w (originCube d (k - s))))
         (matVecMul (matTranspose L) p) (matVecMul L⁻¹ r)
         (⇑(affineCoeffSpace L
-          ((Matrix.isUnit_iff_isUnit_det L).mp hL.isUnit) (S a)).1 :
+          ((Matrix.isUnit_iff_isUnit_det L).mp hL.isUnit) (S a)).val :
             CoeffField d) =
       Book.Ch02.responseJ
         (Book.Ch02.cubeDomain (translateCube w (originCube d k)))
@@ -512,7 +511,7 @@ private theorem normalizedResponseJ_eq_affineFamilyResponseJ
         (matVecMul (((3 : ℝ) ^ s) • q)⁻¹ r)
         (⇑(affineCoeffSpace (((3 : ℝ) ^ s) • q)
           ((Matrix.isUnit_iff_isUnit_det (((3 : ℝ) ^ s) • q)).mp
-            (zpow_smul_posDef q hq s).isUnit) (S a)).1 : CoeffField d) =
+            (zpow_smul_posDef q hq s).isUnit) (S a)).val : CoeffField d) =
       Book.Ch02.responseJ
         (adaptedDomainAt (zpow_smul_posDef q hq s) (k - s) w)
         ((S a).coeffOn

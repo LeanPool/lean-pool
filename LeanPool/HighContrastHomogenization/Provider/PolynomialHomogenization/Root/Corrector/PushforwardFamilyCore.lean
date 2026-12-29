@@ -139,8 +139,8 @@ theorem memLiouvilleClass_gaugeCoeff_rootJointCarrier [NeZero d] {abar : Mat d}
         (rootJointCarrier d (matVecMul (gaugeRoot abar) e)
           (normalizedSample abar hS a)).globalGradientRepresentative y) := by
   have hellS : IsAELocallyUniformlyElliptic
-      (⇑(normalizedSample abar hS a).1 : CoeffField d) :=
-    (normalizedSample abar hS a).2
+      (⇑(normalizedSample abar hS a).val : CoeffField d) :=
+    (normalizedSample abar hS a).property
   obtain ⟨qVal, C, hC, hValTail⟩ :=
     (selectedRootCorrectorData (normalizedSample abar hS a) hevent).valueGrowth
       (matVecMul (gaugeRoot abar) e)

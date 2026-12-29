@@ -239,9 +239,9 @@ equal to half the doubled square norm of the boundary data, at every cube of
 finite positive volume. -/
 theorem volumeAverage_blockEnergyDensity_constIdentity (U : Set (Vec d)) (P : BlockVec d)
     (hne : volume U ≠ 0) (hfin : volume U ≠ ⊤) :
-    volumeAverage U (blockEnergyDensity (⇑(constIdentity d).1) (constBlockState P)) =
+    volumeAverage U (blockEnergyDensity (⇑(constIdentity d).val) (constBlockState P)) =
       (1 / 2 : ℝ) * blockNormSq P := by
-  have hae : (fun x => blockEnergyDensity (⇑(constIdentity d).1) (constBlockState P) x)
+  have hae : (fun x => blockEnergyDensity (⇑(constIdentity d).val) (constBlockState P) x)
       =ᵐ[volume.restrict U] fun _ => (1 / 2 : ℝ) * blockNormSq P := by
     filter_upwards [ae_restrict_of_ae (coeFn_constIdentity (d := d))] with x hx
     have hstate : (constBlockState P).eval x = P := rfl
@@ -257,13 +257,13 @@ theorem volumeAverage_blockEnergyDensity_constIdentity (U : Set (Vec d)) (P : Bl
 identity field: the constant competitor is admissible at every cube. -/
 theorem Mu_constIdentity_le (U : Set (Vec d)) (P : BlockVec d)
     (hne : volume U ≠ 0) (hfin : volume U ≠ ⊤) :
-    Mu U P (⇑(constIdentity d).1) ≤ (1 / 2 : ℝ) * blockNormSq P := by
+    Mu U P (⇑(constIdentity d).val) ≤ (1 / 2 : ℝ) * blockNormSq P := by
   have hmem :
-      volumeAverage U (blockEnergyDensity (⇑(constIdentity d).1) (constBlockState P)) ∈
-        muValueSet U P (⇑(constIdentity d).1) :=
+      volumeAverage U (blockEnergyDensity (⇑(constIdentity d).val) (constBlockState P)) ∈
+        muValueSet U P (⇑(constIdentity d).val) :=
     muValueSet_mem (isBlockMuAdmissible_constBlockState U P)
-  have hle : Mu U P (⇑(constIdentity d).1) ≤
-      volumeAverage U (blockEnergyDensity (⇑(constIdentity d).1) (constBlockState P)) :=
+  have hle : Mu U P (⇑(constIdentity d).val) ≤
+      volumeAverage U (blockEnergyDensity (⇑(constIdentity d).val) (constBlockState P)) :=
     csInf_le (bddBelow_muValueSet U P (constIdentity d)) hmem
   rwa [volumeAverage_blockEnergyDensity_constIdentity U P hne hfin] at hle
 

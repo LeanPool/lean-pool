@@ -69,7 +69,7 @@ def recutOrderBase (M : ABKModel d) (hlog : 4 ≤ |Real.log M.gamma|) : Fraction
     lt_of_le_of_lt (homS_le_quarter hlog) (by norm_num)⟩
 
 @[simp] theorem recutOrderBase_val (M : ABKModel d) (hlog : 4 ≤ |Real.log M.gamma|) :
-    (recutOrderBase M hlog : FractionalOrder).1 = homS M := rfl
+    (recutOrderBase M hlog : FractionalOrder).val = homS M := rfl
 
 /-- **The random factor of the Step-2 constant**: the
 minimal-scale factor `3^{(1-α)X_m(α)}` times the printed `1 + 𝓔_{1/4}(□_m)`,

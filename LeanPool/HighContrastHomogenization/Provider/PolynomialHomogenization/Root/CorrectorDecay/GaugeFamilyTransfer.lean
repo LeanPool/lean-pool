@@ -81,7 +81,7 @@ theorem exactGaugeCoeff_ae
         affineCoefficient (Selection.normalizedRoot (symmPart abar))
           ((Matrix.isUnit_iff_isUnit_det _).mp
             (normalizedRoot_posDef_of_posDef hS).isUnit)
-          ⇑(normalizedCenteredCoeff a abar hS).1) :
+          ⇑(normalizedCenteredCoeff a abar hS).val) :
     (aRef.coeffOn Q).toCoeffField =ᵐ[volume]
       fun y ↦
         (matSqrt (symmPart abar))⁻¹ *
@@ -174,7 +174,7 @@ theorem physicalFlux_pullback_ae
         affineCoefficient (Selection.normalizedRoot (symmPart abar))
           ((Matrix.isUnit_iff_isUnit_det _).mp
             (normalizedRoot_posDef_of_posDef hS).isUnit)
-          ⇑(normalizedCenteredCoeff a abar hS).1)
+          ⇑(normalizedCenteredCoeff a abar hS).val)
     (hCauchy : FiniteAffineCorrectionLocalCauchy aRef)
     (gradPhi : Vec d → CoeffSpace d → Vec d → Vec d)
     (e : Vec d)

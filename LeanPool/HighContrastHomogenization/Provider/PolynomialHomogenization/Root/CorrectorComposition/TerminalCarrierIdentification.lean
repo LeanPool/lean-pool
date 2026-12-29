@@ -69,7 +69,7 @@ theorem rootJointCarrier_eq_rowCarrier (d : ℕ) [NeZero d]
     (hIdentity : ∀ Q : TriadicCube d,
       (aIdentity.coeffOn Q).toCoeffField =
         (⇑(geom.centeredCoeffSpace (1 : Mat d) hI
-          (exactGaugeCoeffSpace a abar hS)).1 : CoeffField d))
+          (exactGaugeCoeffSpace a abar hS)).val : CoeffField d))
     (hCauchyId : FiniteAffineCorrectionLocalCauchy aIdentity)
     (Phi : Vec d → NormalizedLocalH1Carrier d)
     (hPhi : IsFiniteAffineCorrectionJointLocalEquation aIdentity Phi) :
@@ -81,7 +81,7 @@ theorem rootJointCarrier_eq_rowCarrier (d : ℕ) [NeZero d]
         affineCoefficient (Selection.normalizedRoot (symmPart abar))
           ((Matrix.isUnit_iff_isUnit_det _).mp
             (normalizedRoot_posDef_of_posDef hS).isUnit)
-          (⇑(normalizedCenteredCoeff a abar hS).1) := by
+          (⇑(normalizedCenteredCoeff a abar hS).val) := by
     intro Q
     simpa using hRefRaw Q
   have hgauge : ∀ Q : TriadicCube d,

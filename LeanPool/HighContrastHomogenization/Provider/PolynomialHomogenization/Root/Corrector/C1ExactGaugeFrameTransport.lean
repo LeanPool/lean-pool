@@ -125,7 +125,7 @@ theorem delayedPhysicalC1_of_exactRootGaugeFrame
         (Matrix.isUnit_iff_isUnit_det _).mp
           (normalizedRoot_posDef_of_posDef hS).isUnit
       let bRef := affineCoefficient q hq
-        (⇑(normalizedCenteredCoeff a abar hS).1)
+        (⇑(normalizedCenteredCoeff a abar hS).val)
       let rStart := (3 : ℝ) ^ (Quenched.triadicCeilingIndex x + L)
         ∃ eRef : Vec d, ∀ r : ℝ, r ∈ Icc rStart R →
           weightedGradNorm bRef {y | vecNormSq y ≤ r ^ 2}
@@ -147,7 +147,7 @@ theorem delayedPhysicalC1_of_exactRootGaugeFrame
   let hq : IsUnit q.det :=
     (Matrix.isUnit_iff_isUnit_det _).mp
       (normalizedRoot_posDef_of_posDef hS).isUnit
-  let b : CoeffField d := ⇑(normalizedCenteredCoeff a abar hS).1
+  let b : CoeffField d := ⇑(normalizedCenteredCoeff a abar hS).val
   let bRef : CoeffField d := affineCoefficient q hq b
   let rStart : ℝ := (3 : ℝ) ^ (Quenched.triadicCeilingIndex x + L)
   obtain ⟨eRef, heRef⟩ := hGauge

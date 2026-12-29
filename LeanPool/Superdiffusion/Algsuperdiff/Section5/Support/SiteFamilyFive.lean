@@ -139,7 +139,7 @@ theorem mem_largeScaleEvent_iff_tsum (M : ABKModel d) (n : ℤ) (y : Vec d) (the
     (fun k : {k : ℤ // n ≤ k} =>
       ENNReal.ofReal (Real.rpow 3 ((2 - M.gamma) * (n : ℝ)) *
         Section4.Support.shellW1InfGradNorm n
-          ((Cutoff.translateCutoffSample y omega).1 k.val)))
+          ((Cutoff.translateCutoffSample y omega).val k.val)))
   rw [mem_largeScaleEvent_iff]
   simp only [largeScaleEventBase, Set.mem_ofPred_eq]
   rw [← hre]

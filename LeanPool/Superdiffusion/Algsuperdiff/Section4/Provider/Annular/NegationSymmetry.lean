@@ -137,7 +137,7 @@ theorem mem_eventG1_negateCutoffSample_iff (M : ABKModel d) (m : ℤ) (s T : ℝ
   have h1 : (∑' k : {k : ℤ // m ≤ k},
         ENNReal.ofReal (Real.rpow (3 : ℝ) ((2 - M.gamma) * (m : ℝ)) *
           Support.shellW1InfGradNorm m
-            ((Cutoff.negateCutoffSample omega).1 k.val)))
+            ((Cutoff.negateCutoffSample omega).val k.val)))
       = ∑' k : {k : ℤ // m ≤ k},
         ENNReal.ofReal (Real.rpow (3 : ℝ) ((2 - M.gamma) * (m : ℝ)) *
           Support.shellW1InfGradNorm m (omega.val k.val)) := by
@@ -152,7 +152,7 @@ theorem mem_eventG1_negateCutoffSample_iff (M : ABKModel d) (m : ℤ) (s T : ℝ
                 ⨆ v : ↥(Support.latticeCubeSet d k m),
                   ENNReal.ofReal
                     (Support.shellW2InfNormAt (Support.triadicLatticePoint k v.1) k
-                      ((Cutoff.negateCutoffSample omega).1 k))) ^ 2)
+                      ((Cutoff.negateCutoffSample omega).val k))) ^ 2)
       = ∑' n : {n : ℤ // n ≤ m},
         ENNReal.ofReal
             (Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * s * ((m - n.val : ℤ) : ℝ))) *

@@ -65,7 +65,7 @@ Two deliberate differences from the statement:
   weakened: the generation is one admissible choice.
 * the corrector-family premise is stated against the exact-root coefficient
   `affineCoefficient (Selection.normalizedRoot (symmPart abar)) _
-  ⇑(normalizedCenteredCoeff a abar hS).1`, which is *literally* the large-scale C¹ slope
+  ⇑(normalizedCenteredCoeff a abar hS).val`, which is *literally* the large-scale C¹ slope
   approximation clause
   terminal's `bRef`.
 
@@ -96,7 +96,7 @@ theorem exists_exactRootTerminalCubeSolution [NeZero d] (a : CoeffSpace d)
       (aRef.coeffOn Q).toCoeffField =ᵐ[volume]
         affineCoefficient (Selection.normalizedRoot (symmPart abar))
           (isUnit_det_exactRoot hS)
-          (⇑(normalizedCenteredCoeff a abar hS).1))
+          (⇑(normalizedCenteredCoeff a abar hS).val))
     {R : ℝ} (m : ℤ)
     (hm : matImage (Selection.normalizedRoot (symmPart abar))
         (openCubeSet (originCube d m)) ⊆ ellipsoid abar R)

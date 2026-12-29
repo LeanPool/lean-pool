@@ -167,7 +167,7 @@ def subSkew (a : CoeffSpace d) (g : Mat d) (hg : IsSkewMat g) :
 /-- The recentered quotient sample has the expected pointwise representative
 almost everywhere. -/
 theorem subSkew_ae (a : CoeffSpace d) (g : Mat d) (hg : IsSkewMat g) :
-    (⇑(a.subSkew g hg).1 : CoeffField d) =ᵐ[volume]
+    (⇑(a.subSkew g hg).val : CoeffField d) =ᵐ[volume]
       fun x ↦ (a.val x : Mat d) - g := by
   unfold subSkew
   exact AEEqFun.coeFn_mk _ _

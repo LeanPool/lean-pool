@@ -57,14 +57,14 @@ theorem translateCoeff_positiveScale_comm (z : Fin d → ℤ) (a : CoeffSpace d)
         (CoeffSpace.positiveScale_ae c hc a)
   apply Subtype.ext
   apply AEEqFun.ext
-  filter_upwards [Source.AKL.translateField_ae z (a.positiveScale c hc).1,
+  filter_upwards [Source.AKL.translateField_ae z (a.positiveScale c hc).val,
     hshift, CoeffSpace.positiveScale_ae c hc (translateCoeff z a),
     Source.AKL.translateField_ae z a.val] with x hleft hscale hright hraw
-  change (Source.AKL.translateField z (a.positiveScale c hc).1) x =
+  change (Source.AKL.translateField z (a.positiveScale c hc).val) x =
     ((translateCoeff z a).positiveScale c hc).1 x
-  change (a.positiveScale c hc).1 (x + Source.AKL.intTranslation z) =
+  change (a.positiveScale c hc).val (x + Source.AKL.intTranslation z) =
     c • a.val (x + Source.AKL.intTranslation z) at hscale
-  change (translateCoeff z a).1 x =
+  change (translateCoeff z a).val x =
     a.val (x + Source.AKL.intTranslation z) at hraw
   rw [hleft, hscale, hright, ← hraw]
 
@@ -104,7 +104,7 @@ theorem gaugeCoeff_translateCoeff_ae [NeZero d] (a : CoeffSpace d)
       fun y ↦ gaugeCoeff a abar hS
         (y + matVecMul (gaugeRoot abar)⁻¹ (Source.AKL.intTranslation z)) := by
   have h2 : affineCoefficient (gaugeRoot abar) (isUnit_det_gaugeRoot hS)
-        (fun x ↦ (⇑(normalizedCenteredCoeff a abar hS).1 : CoeffField d)
+        (fun x ↦ (⇑(normalizedCenteredCoeff a abar hS).val : CoeffField d)
           (x + Source.AKL.intTranslation z)) =
       fun y ↦ gaugeCoeff a abar hS
         (y + matVecMul (gaugeRoot abar)⁻¹ (Source.AKL.intTranslation z)) := by
@@ -113,7 +113,7 @@ theorem gaugeCoeff_translateCoeff_ae [NeZero d] (a : CoeffSpace d)
   simp only [gaugeCoeff] at h2 ⊢
   rw [← h2, translateCoeff_normalizedCenteredCoeff]
   exact affineCoefficient_congr_ae _ _
-    (Source.AKL.translateField_ae z (normalizedCenteredCoeff a abar hS).1)
+    (Source.AKL.translateField_ae z (normalizedCenteredCoeff a abar hS).val)
 
 end
 

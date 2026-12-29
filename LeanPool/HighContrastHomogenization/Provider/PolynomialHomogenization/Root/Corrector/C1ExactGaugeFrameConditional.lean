@@ -67,7 +67,7 @@ theorem exists_rangeCompletePhysicalC1_of_exactRootGaugeTerminal
                       (Matrix.isUnit_iff_isUnit_det _).mp
                         (normalizedRoot_posDef_of_posDef hS).isUnit
                     let bRef := affineCoefficient q hq
-                      (⇑(normalizedCenteredCoeff a abar hS).1)
+                      (⇑(normalizedCenteredCoeff a abar hS).val)
                     let rStart := (3 : ℝ) ^
                       (Quenched.triadicCeilingIndex x + L)
                     rStart ≤ R →

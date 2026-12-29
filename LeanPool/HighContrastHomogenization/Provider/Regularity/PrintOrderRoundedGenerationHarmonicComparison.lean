@@ -689,7 +689,7 @@ private theorem
     (aRounded : Book.Ch03.CoeffFamily d)
     (hRounded : ∀ Q : TriadicCube d,
       (aRounded.coeffOn Q).toCoeffField =
-        (⇑(geom.centeredCoeffSpace abar hS a).1 : CoeffField d))
+        (⇑(geom.centeredCoeffSpace abar hS a).val : CoeffField d))
     (k : ℤ) (w : Fin d → ℤ) :
     Book.Ch02.normalizedBlockResponseMax
         (translateCube w (originCube d k)) aRounded
@@ -729,7 +729,7 @@ private theorem
     (aRounded : Book.Ch03.CoeffFamily d)
     (hRounded : ∀ Q : TriadicCube d,
       (aRounded.coeffOn Q).toCoeffField =
-        (⇑(geom.centeredCoeffSpace abar hS a).1 : CoeffField d))
+        (⇑(geom.centeredCoeffSpace abar hS a).val : CoeffField d))
     (m : ℤ) (n : ℕ) :
     Book.Ch02.maxDescendantNormalizedBlockResponseAtScale
         (originCube d m) (m - (n : ℤ)) aRounded
@@ -924,7 +924,7 @@ private theorem
     (aRounded : Book.Ch03.CoeffFamily d)
     (hRounded : ∀ Q : TriadicCube d,
       (aRounded.coeffOn Q).toCoeffField =
-        (⇑(geom.centeredCoeffSpace abar hS a).1 : CoeffField d))
+        (⇑(geom.centeredCoeffSpace abar hS a).val : CoeffField d))
     (s : ℝ) (m : ℤ) :
     Book.Ch02.HomogenizationErrorOnCube (originCube d m) s .infinity
         (.finite 2) aRounded (geom.referenceMatrix abar hS) =
@@ -962,7 +962,7 @@ theorem homogenizationErrorOnCube_eq_roundedGenerationSpatialWeakError
     (aRounded : Book.Ch03.CoeffFamily d)
     (hRounded : ∀ Q : TriadicCube d,
       (aRounded.coeffOn Q).toCoeffField =
-        (⇑(geom.centeredCoeffSpace abar hS a).1 : CoeffField d))
+        (⇑(geom.centeredCoeffSpace abar hS a).val : CoeffField d))
     (s : ℝ) (m : ℤ) :
     Book.Ch02.HomogenizationErrorOnCube (originCube d m) s .infinity
         (.finite 2) aRounded (geom.referenceMatrix abar hS) =
@@ -1315,7 +1315,7 @@ theorem exists_roundedGenerationHarmonicComparisonSpecializationConstant
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (a : CoeffSpace d) (abar : Mat d) (hS : (symmPart abar).PosDef)
         (aRounded : Book.Ch03.CoeffFamily d),
         (∀ R : TriadicCube d, (aRounded.coeffOn R).toCoeffField =
-            (⇑(geom.centeredCoeffSpace abar hS a).1 : CoeffField d)) →
+            (⇑(geom.centeredCoeffSpace abar hS a).val : CoeffField d)) →
         ∀ (m : ℤ) (u : H1Function (Book.Ch02.cubeDomain (originCube d m) : Set (Vec d)))
           (hu : IsWeakSolutionOn (aRounded.coeffOn (originCube d m)).toCoeffField
             (Book.Ch02.cubeDomain (originCube d m) : Set (Vec d)) u.grad),
