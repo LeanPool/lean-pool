@@ -657,7 +657,7 @@ private theorem summable_cutoffMassLinearWeightedSum_terms {d : ℕ}
     (u : {u : ℝ // u ∈ Set.Ioo 0 1}) (omega : CutoffSample d) :
     Summable (fun n : ℕ => Ch02.geometricWeight (u : ℝ) 2 n *
       (M.nu⁻¹ ^ 2 * Provider.Stream.cutoffFrobeniusMassMaximum Q m n omega)) := by
-  have hu : 0 < (u : ℝ) := (Set.mem_Ioo.mp u.2).1
+  have hu : 0 < (u : ℝ) := (Set.mem_Ioo.mp u.property).1
   have hsum := HCPolySupport.summable_geometricWeight_mul_of_nonneg_of_le
     (s := (u : ℝ)) (q := 2)
     (C := M.nu⁻¹ ^ 2 *
@@ -733,7 +733,7 @@ private theorem cutoffUpperEllipticity_infinity_half_mul_sigmaBarInv_le
   have hnu : M.nu ≤ (Annealed.sigmaBar M (m - 1) : ℝ) :=
     (Provider.Base.annealedPlateau_le_mStarStar M (m - 1) hmPred).1
   have hsigma : 0 < (Annealed.sigmaBar M (m - 1) : ℝ) :=
-    (Annealed.sigmaBar M (m - 1)).2
+    (Annealed.sigmaBar M (m - 1)).property
   have hscaling : 0 ≤ scaling := inv_nonneg.mpr hsigma.le
   have hscnu : scaling * M.nu ≤ 1 := by
     exact (inv_mul_le_one₀ hsigma).2 hnu
@@ -776,7 +776,7 @@ private theorem cutoffUpperEllipticity_infinity_half_mul_sigmaBarInv_le
     have hfinite := hsum.sum_le_tsum {n} fun j _ =>
       mul_nonneg
         (HCPolySupport.geometricWeight_nonneg j
-          (mul_nonneg (Set.mem_Ioo.mp u.2).1.le (by norm_num)))
+          (mul_nonneg (Set.mem_Ioo.mp u.property).1.le (by norm_num)))
         (mul_nonneg (sq_nonneg _)
           (Provider.Stream.cutoffFrobeniusMassMaximum_nonneg
             (originCube d m) m j omega'))
@@ -831,7 +831,7 @@ theorem cutoffUpperEllipticity_mul_sigmaBarInv_le_four_add_mass {d : ℕ}
         Provider.Base.cutoffMassLinearWeightedSum M (originCube d m) m
           ⟨s / 2, by constructor <;> linarith⟩ omega := by
   have hscaling : 0 ≤ (Annealed.sigmaBar M (m - 1) : ℝ)⁻¹ :=
-    inv_nonneg.mpr (Annealed.sigmaBar M (m - 1)).2.le
+    inv_nonneg.mpr (Annealed.sigmaBar M (m - 1)).property.le
   have hq := cutoffUpperEllipticity_le_four_mul_infinity_half
     M m m hs q omega
   have hinf := cutoffUpperEllipticity_infinity_half_mul_sigmaBarInv_le
@@ -1335,7 +1335,7 @@ theorem superposedFlux_coarse_ellipticity_upper_leg (d : ℕ) : ∃ Cup : ℝ, 0
     have hs : 0 < s := (div_pos M.shellPrefix.gamma_pos (by norm_num)).trans hhalf
     have hgap : 0 < 2 * s - M.gamma := by linarith
     have hscaling : 0 ≤ (Annealed.sigmaBar M (m - 1) : ℝ)⁻¹ :=
-      inv_nonneg.mpr (Annealed.sigmaBar M (m - 1)).2.le
+      inv_nonneg.mpr (Annealed.sigmaBar M (m - 1)).property.le
     have hgamma1 : M.gamma ≤ 1 :=
       M.shellPrefix.gamma_le_quarter.trans (by norm_num)
     have hdetHead : 4 * Cblock ≤ Cup := by

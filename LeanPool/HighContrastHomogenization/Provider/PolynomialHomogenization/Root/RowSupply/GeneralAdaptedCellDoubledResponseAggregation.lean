@@ -72,10 +72,10 @@ theorem exists_coeffSpaceDoubledResponse_adaptedCellTranslate_le_tsum_rowMajoran
   intro B hB0 hcell hmajor
   let I := Σ u : ℕ, {w // w ∈ Z (n - (u : ℤ))}
   let term : I → ℝ := fun i ↦
-    (volume (adaptedCellAt q (n - (i.1 : ℤ)) i.2.1)).toReal /
+    (volume (adaptedCellAt q (n - (i.1 : ℤ)) i.2.val)).toReal /
         (volume (adaptedCellTranslate p j y)).toReal *
       Transport.coeffSpaceDoubledResponse
-        (adaptedCellAt q (n - (i.1 : ℤ)) i.2.1) a P Q
+        (adaptedCellAt q (n - (i.1 : ℤ)) i.2.val) a P Q
   let rowBound : ℕ → ℝ := fun u ↦
     if u = 0 then 1 else
       6 * (d : ℝ) * Real.sqrt d * ‖p⁻¹ * q‖ *
@@ -117,19 +117,19 @@ theorem exists_coeffSpaceDoubledResponse_adaptedCellTranslate_le_tsum_rowMajoran
   have hterm0 : ∀ i : I, 0 ≤ term i := by
     intro i
     have hresponse0 : 0 ≤ Transport.coeffSpaceDoubledResponse
-        (adaptedCellAt q (n - (i.1 : ℤ)) i.2.1) a P Q := by
+        (adaptedCellAt q (n - (i.1 : ℤ)) i.2.val) a P Q := by
       have heq : Transport.coeffSpaceDoubledResponse
-          (adaptedCellAt q (n - (i.1 : ℤ)) i.2.1) a P Q =
+          (adaptedCellAt q (n - (i.1 : ℤ)) i.2.val) a P Q =
           Book.Ch02.doubledResponseJ
-            (Response.adaptedDomainAt hq (n - (i.1 : ℤ)) i.2.1)
-            (a.coeffOn (Response.adaptedDomainAt hq (n - (i.1 : ℤ)) i.2.1)) P Q := by
+            (Response.adaptedDomainAt hq (n - (i.1 : ℤ)) i.2.val)
+            (a.coeffOn (Response.adaptedDomainAt hq (n - (i.1 : ℤ)) i.2.val)) P Q := by
         simpa only [Response.adaptedDomainAt_carrier] using
           Transport.coeffSpaceDoubledResponse_eq_doubledResponseJ
-            (Response.adaptedDomainAt hq (n - (i.1 : ℤ)) i.2.1) a P Q
+            (Response.adaptedDomainAt hq (n - (i.1 : ℤ)) i.2.val) a P Q
       rw [heq]
       exact Book.Ch02.doubledResponseJ_nonneg
-        (Response.adaptedDomainAt hq (n - (i.1 : ℤ)) i.2.1)
-        (a.coeffOn (Response.adaptedDomainAt hq (n - (i.1 : ℤ)) i.2.1)) P Q
+        (Response.adaptedDomainAt hq (n - (i.1 : ℤ)) i.2.val)
+        (a.coeffOn (Response.adaptedDomainAt hq (n - (i.1 : ℤ)) i.2.val)) P Q
     exact mul_nonneg
       (div_nonneg ENNReal.toReal_nonneg ENNReal.toReal_nonneg) hresponse0
   have hrowTerm : ∀ u : ℕ,
@@ -142,7 +142,7 @@ theorem exists_coeffSpaceDoubledResponse_adaptedCellTranslate_le_tsum_rowMajoran
           (volume (adaptedCellTranslate p j y)).toReal *
         Transport.coeffSpaceDoubledResponse
           (adaptedCellAt q (n - (u : ℤ)) w) a P Q
-    change (∑ w : {w // w ∈ Z (n - (u : ℤ))}, rowTerm w.1) ≤ _
+    change (∑ w : {w // w ∈ Z (n - (u : ℤ))}, rowTerm w.val) ≤ _
     rw [← Finset.sum_subtype (Z (n - (u : ℤ))) (fun _ ↦ Iff.rfl) rowTerm]
     exact Entry.sum_weight_mul_le (hB0 (n - (u : ℤ)))
       (fun w hw ↦ hcellCoeff u w hw) (hrowWeight u)

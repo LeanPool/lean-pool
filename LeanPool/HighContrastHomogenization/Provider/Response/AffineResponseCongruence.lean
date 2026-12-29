@@ -684,7 +684,7 @@ theorem integral_cutoffWeighted_affineResponseJ_eq_zero_of_stationarity
   let p0 : Vec d := matVecMul (matTranspose L) p
   let r0 : Vec d := matVecMul L⁻¹ r
   let rawJ : TriadicCube d → CoeffSpace d → ℝ :=
-    fun R b ↦ ResponseJ (openCubeSet R) p0 r0 (⇑b.1 : CoeffField d)
+    fun R b ↦ ResponseJ (openCubeSet R) p0 r0 (⇑b.val : CoeffField d)
   have hQ : dilateCube s Q0 = originCube d t := by
     dsimp only [Q0]
     exact dilateCube_translate_origin_sub s t (0 : Fin d → ℤ)

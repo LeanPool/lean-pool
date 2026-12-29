@@ -98,7 +98,7 @@ theorem measurable_analyticCubeResolvent_stream
         funext omega
         have hcoeffEq : ∀ y ∈ U,
             streamCoefficient M.nu omega y =
-              extendCoeff (0 : Vec d) n (coeff omega).1 y := by
+              extendCoeff (0 : Vec d) n (coeff omega).val y := by
           intro y hy
           have hyK : y ∈ closedCubeAt (0 : Vec d) n :=
             cubeSetAt_subset_closedCubeAt (0 : Vec d) n (hUsub hy)

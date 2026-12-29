@@ -191,7 +191,7 @@ theorem sq_cutoffHomogenizationError_le (M : ABKModel d) (m r : ℤ) {s : ℝ}
           2 * (Observable.cutoffLowerEllipticityInv M m m s hs exponentTwo omega *
               (Annealed.sigmaBar M r : ℝ)) := by
   let : NeZero d := neZero_of_model M
-  have hsigma : (0 : ℝ) < (Annealed.sigmaBar M r : ℝ) := (Annealed.sigmaBar M r).2
+  have hsigma : (0 : ℝ) < (Annealed.sigmaBar M r : ℝ) := (Annealed.sigmaBar M r).property
   filter_upwards
     [Observable.cutoffHomogenizationErrorAtComparatorScale_ae_eq_homogenizationErrorOnCube
         M m r ⟨s, hs⟩,
@@ -547,7 +547,7 @@ theorem tail_bounds_of_coarse_ellipticity_bounds (d : ℕ) (hcg : ∃ Ccg : ℝ,
   have hXpos : (0 : ℝ) < ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹ := by positivity
   have hXbig : 646 * Ccg ≤ ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹ := by
     have hcube := cube_le_rate hEpos h5
-    have hEge1 : (1 : ℝ) ≤ (E : ℝ) := E.2
+    have hEge1 : (1 : ℝ) ≤ (E : ℝ) := E.property
     have hEsq : (E : ℝ) ≤ (E : ℝ) ^ 2 :=
       calc (E : ℝ) = 1 * (E : ℝ) := (one_mul _).symm
         _ ≤ (E : ℝ) * (E : ℝ) := mul_le_mul_of_nonneg_right hEge1 hEpos.le

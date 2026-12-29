@@ -86,7 +86,7 @@ theorem hasSum_maximalAdaptedCell_row_volumes [NeZero d]
     intro x hxr hxs
     obtain ⟨w, hw, hxw⟩ := Set.mem_iUnion₂.mp hxr
     obtain ⟨v, hv, hxv⟩ := Set.mem_iUnion₂.mp hxs
-    have hpne : (r.val, w) ≠ (s.1, v) := by
+    have hpne : (r.val, w) ≠ (s.val, v) := by
       intro h
       exact hrs (Subtype.ext (congrArg Prod.fst h))
     exact Set.disjoint_left.mp (IsMaximalAdaptedCellIn.disjoint hq hw hv hpne) hxw hxv

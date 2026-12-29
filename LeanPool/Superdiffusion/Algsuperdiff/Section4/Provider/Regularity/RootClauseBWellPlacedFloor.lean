@@ -631,7 +631,7 @@ private theorem rootClauseBWellPlacedFloor_comparisonBounds2 :
     mul_nonneg (edFinalDataOscW_nonneg hfact.ltHalf hCbd)
       (stepFourGagliardoConst_nonneg d _)
   have hsigmaJ : (0 : ℝ) < (Annealed.sigmaBar M (np + 1) : ℝ) :=
-    (Annealed.sigmaBar M (np + 1)).2
+    (Annealed.sigmaBar M (np + 1)).property
   have hdataHP0 : (0 : ℝ) ≤ edBoundaryDataHPrinted d Cb C kb Kh m := by
     rw [edBoundaryDataHPrinted_eq_boundaryCWH_mul]
     exact mul_nonneg hCWH (edFinalDataOscG_nonneg hKh m)
@@ -651,7 +651,7 @@ private theorem rootClauseBWellPlacedFloor_comparisonBounds2 :
       rw [cubeScaleFactor]
       exact inv_nonneg.mpr (zpow_nonneg (by norm_num : (0 : ℝ) ≤ 3) _)
     exact mul_nonneg hsc (normalizedL2On_nonneg _ _)
-  have hsigmaPos : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).2
+  have hsigmaPos : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).property
   have hGpres : (0 : ℝ) ≤ (Annealed.sigmaBar M m : ℝ) *
       edFinalDataG M (edBoundaryCbd d Cb C kb)
         (Kg * stepFourGagliardoConst d stepOneS) m := by
@@ -746,7 +746,7 @@ private theorem rootClauseB_energyWindowBound : rootClauseB_energyWindowBound_st
       truncatedWindow (Support.triadicLatticePoint n (offGridLatticeIndex n x))
         m (np - 2 + 3) from rfl] at hDDraw
   have hsigmaF : (0 : ℝ) < (Annealed.sigmaBar M (np - 2 + 3) : ℝ) :=
-    (Annealed.sigmaBar M (np - 2 + 3)).2
+    (Annealed.sigmaBar M (np - 2 + 3)).property
   have hbr := flushBracket_le (n := np - 2) (m := m)
     (z := Support.triadicLatticePoint n (offGridLatticeIndex n x))
     (sigma := (Annealed.sigmaBar M (np - 2 + 3) : ℝ)) (K2 := K2) (Khol := Kg)
@@ -891,9 +891,9 @@ private abbrev rootClauseB_gatedCaccioppoliBound_tail3
 
 /-- Continuation of the statement `rootClauseB_gatedCaccioppoliBound_statement`. -/
 private abbrev rootClauseB_gatedCaccioppoliBound_tail2
-    (d : ℕ) [NeZero d] (Crg : ℝ) (C : ℝ) (Ccap : ℝ) (Cann : ℝ) (Cb : ℝ) (Citer : ℝ) (kb : ℕ)
-    (Ccaps : ℝ) (Clam : ℝ) (Klam : ℝ) (Cflu : ℝ) (K1 : ℝ) (K2 : ℝ) (CannP : ℝ) (Cind : ℝ) (Cch : ℝ)
-    (CdispC : ℝ) : Prop :=
+    (d : ℕ) [NeZero d] (Crg : ℝ) (C : ℝ) (Ccap : ℝ) (Cann : ℝ) (Cb : ℝ) (Citer : ℝ)
+    (Cosc : ℝ) (kb : ℕ) (Ccaps : ℝ) (Clam : ℝ) (Klam : ℝ) (Cflu : ℝ) (K1 : ℝ) (K2 : ℝ) (CannP : ℝ)
+    (Cind : ℝ) (Cch : ℝ) (CdispC : ℝ) : Prop :=
   ∀ (_ :
     ∀ (M : ABKModel d) (L mf m n n' : ℤ) (Qf : TriadicCube d) {z : Vec d} (omega :
     Cutoff.CutoffSample d)
@@ -1033,9 +1033,9 @@ private abbrev rootClauseB_gatedCaccioppoliBound_tail2
 
 /-- Continuation of the statement `rootClauseB_gatedCaccioppoliBound_statement`. -/
 private abbrev rootClauseB_gatedCaccioppoliBound_tail1
-    (d : ℕ) [NeZero d] (Crg : ℝ) (C : ℝ) (Ccap : ℝ) (Cann : ℝ) (Cb : ℝ) (Citer : ℝ) (kb : ℕ)
-    (Ccaps : ℝ) (Clam : ℝ) (Klam : ℝ) (Cflu : ℝ) (K1 : ℝ) (K2 : ℝ) (CannP : ℝ) (Cind : ℝ) (Cch : ℝ)
-    : Prop :=
+    (d : ℕ) [NeZero d] (Crg : ℝ) (C : ℝ) (Ccap : ℝ) (Cann : ℝ) (Cb : ℝ) (Citer : ℝ)
+    (Cosc : ℝ) (kb : ℕ) (Ccaps : ℝ) (Clam : ℝ) (Klam : ℝ) (Cflu : ℝ) (K1 : ℝ) (K2 : ℝ) (CannP : ℝ)
+    (Cind : ℝ) (Cch : ℝ) : Prop :=
   ∀ (_ :
     ∀ (M : ABKModel d) (m0 : ℤ) (Ecap : { E : ℝ // (1 : ℝ) ≤ E }),
     Frozen.Section3.inductionState M m0 Ecap →
@@ -1181,21 +1181,21 @@ private abbrev rootClauseB_gatedCaccioppoliBound_tail1
                                              ℝ)) *
                                          Kh))
     (CdispC : ℝ) (_ : (0 : ℝ) < CdispC),
-  rootClauseB_gatedCaccioppoliBound_tail2 d Crg C Ccap Cann Cb Citer kb Ccaps Clam Klam Cflu K1 K2
-  CannP Cind Cch CdispC
+  rootClauseB_gatedCaccioppoliBound_tail2 d Crg C Ccap Cann Cb Citer Cosc kb Ccaps Clam Klam Cflu
+  K1 K2 CannP Cind Cch CdispC
 
 private abbrev rootClauseB_gatedCaccioppoliBound_statement : Prop :=
   ∀ (d : ℕ) [NeZero d] (Crg C Ccap Cann Cb Citer Cosc : ℝ)
     (kb : ℕ) (_ : (0 : ℝ) ≤ Cosc) (Ccaps Clam Klam : ℝ) (_ : (0 : ℝ) < Klam) (Cflu K1 K2 CannP
     Cind Cch : ℝ)
     (_ : (0 : ℝ) < Cch),
-  rootClauseB_gatedCaccioppoliBound_tail1 d Crg C Ccap Cann Cb Citer kb Ccaps Clam Klam Cflu K1 K2
-  CannP Cind Cch
+  rootClauseB_gatedCaccioppoliBound_tail1 d Crg C Ccap Cann Cb Citer Cosc kb Ccaps Clam Klam Cflu
+  K1 K2 CannP Cind Cch
 private theorem rootClauseB_gatedCaccioppoliBound :
   rootClauseB_gatedCaccioppoliBound_statement := by
   intro d _ _ C _ _ Cb _ Cosc kb hCosc _ _ Klam hKlam _ _ _ _ _ Cch hCch hend CdispC hCdispC hdisp
     hCbd hCWH _ _ Ctru hCtru0 PG PF _ _ M _ halpha0 m hfact halpha1 Ecap hstate omega n L hnm u h
-      _ Kg Kh hsol hgHol x hKg hKh hzm hgL2 hgW hoscfun kc _ np _ _ hcard _ _ _ hlamkc CBraw
+      _ Kg Kh hsol hgHol x hKg hKh hzm hgL2 hgW hoscfun kc _ np _ hcard _ _ _ hlamkc CBraw
         hcapsj hCBraw0 hCBle hCWGle hCWG0 hsigmaJ hdataHP0 hC1dim hdeltaEq hoscHi0 hsigmaPos
           hGpres hgate
   -- GATE branch: the gated Caccioppoli, no `S`

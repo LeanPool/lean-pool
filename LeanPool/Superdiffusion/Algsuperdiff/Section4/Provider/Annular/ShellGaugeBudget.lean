@@ -411,7 +411,7 @@ theorem sum_gradTailFam_Ioc_le_tsum (M : ABKModel d) (m : ℤ) {s T : ℝ}
     fun l => mul_nonneg (Real.rpow_nonneg (by norm_num) _)
       (Support.shellW1InfGradNorm_nonneg m _)
   have hle := Summable.sum_le_tsum ((Finset.Ioc m b).subtype fun k : ℤ => m ≤ k)
-    (fun i _ => hW0 i.1) hsum
+    (fun i _ => hW0 i.val) hsum
   rw [Finset.sum_subtype_eq_sum_filter
       (f := fun l : ℤ => (3 : ℝ) ^ ((2 - M.gamma) * (m : ℝ))
         * Support.shellW1InfGradNorm m (omega.val l)),

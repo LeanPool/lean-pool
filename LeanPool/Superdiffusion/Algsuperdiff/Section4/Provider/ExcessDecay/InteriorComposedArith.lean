@@ -225,7 +225,7 @@ theorem sqrt_interiorAnchorEnergyRHSOn_le (M : ABKModel d) (n : ℤ) {s : ℝ}
       (eLpNorm (fun y => f y - volumeAverage W f) 2
         (Support.normalizedVolumeMeasureOn W)).toReal
       (Support.normalizedGagliardoESeminormOn W s g).toReal
-      (Annealed.sigmaBar M (n + 2)).2 hs ENNReal.toReal_nonneg ENNReal.toReal_nonneg
+      (Annealed.sigmaBar M (n + 2)).property hs ENNReal.toReal_nonneg ENNReal.toReal_nonneg
 
 /-- The comparator's half-norm, in the `Real.sqrt` spelling. -/
 theorem constantCoeffMatrixNormHalf_scalarComparator_sqrt [NeZero d] {sigma : ℝ}

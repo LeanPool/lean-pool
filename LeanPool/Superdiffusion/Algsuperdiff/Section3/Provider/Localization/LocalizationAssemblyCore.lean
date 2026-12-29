@@ -463,7 +463,7 @@ theorem breakdownLegA_le_deep_wave_remainder_ae (d : ℕ) [NeZero d] :
   have hnm : R.scale - (hgap : ℤ) ≤ m := by omega
   have hnm0 : R.scale - (hgap : ℤ) ≤ m0 := le_trans hnm hmm0
   have hsign : (0 : ℝ) ≤ ((Annealed.sigmaBar M (R.scale - (hgap : ℤ)) : ℝ)) :=
-    (Annealed.sigmaBar M (R.scale - (hgap : ℤ))).2.le
+    (Annealed.sigmaBar M (R.scale - (hgap : ℤ))).property.le
   -- the gate at the switch endpoint's own carrier
   have hgate : (Annealed.sigmaBar M (R.scale - (hgap : ℤ)) : ℝ) *
       Ch02.matrixNorm (Ch02.sigmaStarInvCoarse
@@ -596,7 +596,7 @@ theorem breakdownLegB_le_deep_wave_remainder_ae (d : ℕ) [NeZero d] :
   have hnm : R.scale - (hgap : ℤ) ≤ m := by omega
   have hnm0 : R.scale - (hgap : ℤ) ≤ m0 := le_trans hnm hmm0
   have hsign : (0 : ℝ) ≤ ((Annealed.sigmaBar M (R.scale - (hgap : ℤ)) : ℝ)) :=
-    (Annealed.sigmaBar M (R.scale - (hgap : ℤ))).2.le
+    (Annealed.sigmaBar M (R.scale - (hgap : ℤ))).property.le
   have hgate : (Annealed.sigmaBar M (R.scale - (hgap : ℤ)) : ℝ) *
       Ch02.matrixNorm (Ch02.sigmaStarInvCoarse
         (Ch02.cubeDomain (originCube d R.scale))

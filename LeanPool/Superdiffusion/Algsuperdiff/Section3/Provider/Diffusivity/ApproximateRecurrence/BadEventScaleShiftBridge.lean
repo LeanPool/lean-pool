@@ -253,7 +253,7 @@ theorem goodLocalThreshold_scaleShift_le (M : ABKModel d) {C : ℝ} (hC : 0 < C)
   · have h3 : (0 : ℝ) < 3 := by norm_num
     have hCne : C ≠ 0 := ne_of_gt hC
     have hsig : (0 : ℝ) < ((Algsuperdiff.Section3.Annealed.sigmaBar M (n - 1) : ℝ)) :=
-      (Algsuperdiff.Section3.Annealed.sigmaBar M (n - 1)).2
+      (Algsuperdiff.Section3.Annealed.sigmaBar M (n - 1)).property
     have hzp : (3 : ℝ) ^ (m - (m + 2 * (k : ℤ))) = (3 : ℝ) ^ (-(2 * (k : ℝ))) := by
       rw [show m - (m + 2 * (k : ℤ)) = -(2 * (k : ℤ)) by ring,
         ← Real.rpow_intCast 3 (-(2 * (k : ℤ)))]
@@ -350,7 +350,7 @@ theorem goodLocalEllipticity_const_mono (M : ABKModel d) {C C' : ℝ} (hC : 0 < 
   have hpow : (0 : ℝ) < (3 : ℝ) ^ (-(1 / 2 : ℝ) * scaleGapPos Q.scale n) :=
     Real.rpow_pos_of_pos (by norm_num) _
   have hsig : (0 : ℝ) < ((Algsuperdiff.Section3.Annealed.sigmaBar M (n - 1) : ℝ)) :=
-    (Algsuperdiff.Section3.Annealed.sigmaBar M (n - 1)).2
+    (Algsuperdiff.Section3.Annealed.sigmaBar M (n - 1)).property
   have hthr : goodLocalThreshold M C' Q.scale n ≤ goodLocalThreshold M C Q.scale n := by
     simp only [goodLocalThreshold]
     have h1 : (1 / 2 : ℝ) * (C')⁻¹ ≤ (1 / 2 : ℝ) * C⁻¹ := by linarith

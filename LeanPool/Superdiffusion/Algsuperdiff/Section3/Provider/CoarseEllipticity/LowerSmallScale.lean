@@ -188,7 +188,7 @@ theorem cutoffLowerEllipticityInv_mul_sigmaBar_le_two_of_le_mStar
     Observable.cutoffLowerEllipticityInv M m L s hs q omega *
           (Annealed.sigmaBar M (m - 1) : ℝ) ≤
         M.nu⁻¹ * (Annealed.sigmaBar M (m - 1) : ℝ) :=
-      mul_le_mul_of_nonneg_right hobservable (Annealed.sigmaBar M (m - 1)).2.le
+      mul_le_mul_of_nonneg_right hobservable (Annealed.sigmaBar M (m - 1)).property.le
     _ ≤ M.nu⁻¹ * (2 * M.nu) :=
       mul_le_mul_of_nonneg_left hplateau (inv_pos.mpr M.nu_pos).le
     _ = 2 := by field_simp [M.nu_pos.ne']

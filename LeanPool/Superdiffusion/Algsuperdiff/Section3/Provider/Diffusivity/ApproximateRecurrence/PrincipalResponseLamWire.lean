@@ -419,7 +419,7 @@ theorem shellSizeThreshold_centeringConst_le_sigmaBar [NeZero d] (M : ABKModel d
   have hCcg0 : 0 < Ccg := ccg_pos_of_gate hccg
   have hinvpos : (0 : ℝ) ≤ Ccg⁻¹ := (inv_pos.2 hCcg0).le
   have hsigpos : (0 : ℝ) < (Annealed.sigmaBar M lowScale : ℝ) :=
-    (Annealed.sigmaBar M lowScale).2
+    (Annealed.sigmaBar M lowScale).property
   have hsig : (Annealed.sigmaBar M (lowScale - 1) : ℝ) ≤
       4 * (Annealed.sigmaBar M lowScale : ℝ) :=
     Provider.Multiscale.sigmaBar_le_four_mul_sigmaBar M hstate (by omega) hlow
@@ -606,7 +606,7 @@ theorem exists_constant_principalEnergy_bound_of_centering
         ((Annealed.sigmaBar M (m - (hgap : ℤ)) : ℝ))
         (principalPz (Annealed.sigmaBar M (m - (hgap : ℤ))) z.val
           (m - (hgap : ℤ)) m e e' R (wD z) (wN z)) :=
-      switchEllipLoad_nonneg (Annealed.sigmaBar M (m - (hgap : ℤ))).2 _
+      switchEllipLoad_nonneg (Annealed.sigmaBar M (m - (hgap : ℤ))).property _
     simp only [Pi.add_apply]
     rw [Real.norm_of_nonneg h0]
     nlinarith [sq_nonneg (switchEllipLoad
@@ -620,7 +620,7 @@ theorem exists_constant_principalEnergy_bound_of_centering
     hd M Ccg (originCube d K) j a m (hgap : ℤ) n ha hscale hle
     (fun R z => principalPz (Annealed.sigmaBar M (m - (hgap : ℤ))) z.val
       (m - (hgap : ℤ)) m e e' R (wD z) (wN z))
-    (Annealed.sigmaBar M (m - (hgap : ℤ))).2 hshell hgoodInt hcubeInt hellipInt W
+    (Annealed.sigmaBar M (m - (hgap : ℤ))).property hshell hgoodInt hcubeInt hellipInt W
     hindep
     (hprod M hMgamma m0 Eind hstate m K hgap hhpos hm hh hK e e' he he' j wD wN hwD
       hwN hmeasR hintR)

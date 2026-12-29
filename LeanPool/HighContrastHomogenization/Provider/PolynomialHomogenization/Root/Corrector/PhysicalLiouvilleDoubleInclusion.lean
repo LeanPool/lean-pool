@@ -104,13 +104,13 @@ theorem CanonicalPullbackCorrectorFamily.physicalLiouvilleDoubleInclusion
     (normalizedRoot_posDef_of_posDef hS).isUnit
   let normalized := normalizedCenteredCoeff a abar hS
   let pulled := affinePullbackCoeffSpace L hL normalized
-  let b : CoeffField d := (⇑pulled.1 : CoeffField d)
-  have hb : IsAELocallyUniformlyElliptic b := pulled.2
+  let b : CoeffField d := (⇑pulled.val : CoeffField d)
+  have hb : IsAELocallyUniformlyElliptic b := pulled.property
   have hpulledAffine :
-      (⇑pulled.1 : CoeffField d) =ᵐ[volume]
-        affineCoefficient L hL ⇑normalized.1 := by
+      (⇑pulled.val : CoeffField d) =ᵐ[volume]
+        affineCoefficient L hL ⇑normalized.val := by
     simpa only [pulled] using affinePullbackCoeffSpace_ae L hL normalized
-  have haffineB : affineCoefficient L hL ⇑normalized.1 =ᵐ[volume] b :=
+  have haffineB : affineCoefficient L hL ⇑normalized.val =ᵐ[volume] b :=
     hpulledAffine.symm
   have hcoeff : ∀ q : ℕ,
       Book.Ch03.publicCoeffField (originCube d (q : ℤ)) aRef
@@ -121,7 +121,7 @@ theorem CanonicalPullbackCorrectorFamily.physicalLiouvilleDoubleInclusion
     have hlocalAffine :
         (aRef.coeffOn (originCube d (q : ℤ))).toCoeffField
           =ᵐ[volumeMeasureOn (localGradientCube d q)]
-            affineCoefficient L hL ⇑normalized.1 := by
+            affineCoefficient L hL ⇑normalized.val := by
       exact _root_.Filter.Eventually.of_forall fun y ↦ by
         simpa only [L, hL, normalized] using
           congrFun (haRef (originCube d (q : ℤ))) y

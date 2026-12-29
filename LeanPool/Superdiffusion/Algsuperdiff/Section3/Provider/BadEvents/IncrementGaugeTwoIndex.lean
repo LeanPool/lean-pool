@@ -204,19 +204,19 @@ private theorem continuous_uncurry_secondDeriv (s : Finset ℤ) :
 
 private theorem continuous_sum_value (s : Finset ℤ) :
     Continuous fun omega : ShellSeq d =>
-      ((ShellField.sum s omega).1.1 : C(Vec d, Mat d)) := by
+      ((ShellField.sum s omega).val.1 : C(Vec d, Mat d)) := by
   refine ContinuousMap.continuous_of_continuous_uncurry _ ?_
   exact continuous_uncurry_value s
 
 private theorem continuous_sum_deriv (s : Finset ℤ) :
     Continuous fun omega : ShellSeq d =>
-      ((ShellField.sum s omega).1.2.1 : C(Vec d, Vec d →L[ℝ] Mat d)) := by
+      ((ShellField.sum s omega).val.2.1 : C(Vec d, Vec d →L[ℝ] Mat d)) := by
   refine ContinuousMap.continuous_of_continuous_uncurry _ ?_
   exact continuous_uncurry_deriv s
 
 private theorem continuous_sum_secondDeriv (s : Finset ℤ) :
     Continuous fun omega : ShellSeq d =>
-      ((ShellField.sum s omega).1.2.2 :
+      ((ShellField.sum s omega).val.2.2 :
         C(Vec d, Vec d →L[ℝ] (Vec d →L[ℝ] Mat d))) := by
   refine ContinuousMap.continuous_of_continuous_uncurry _ ?_
   exact continuous_uncurry_secondDeriv s
@@ -227,7 +227,7 @@ theorem continuous_shellFieldSum (s : Finset ℤ) :
   Continuous.subtype_mk
     ((continuous_sum_value s).prodMk
       ((continuous_sum_deriv s).prodMk (continuous_sum_secondDeriv s)))
-    fun omega => (ShellField.sum s omega).2
+    fun omega => (ShellField.sum s omega).property
 
 /-- Finite shell-field sums are measurable in the shell sequence. -/
 theorem measurable_shellFieldSum (s : Finset ℤ) :
@@ -351,7 +351,7 @@ def cubeUnitCube (Q : TriadicCube d) (h : ShellField d) :
 
 @[simp]
 theorem cubeUnitCube_value (Q : TriadicCube d) (h : ShellField d) (y : Vec d) :
-    (cubeUnitCube Q h).toLInfSkewMatrixFieldOn.1.1 y =
+    (cubeUnitCube Q h).toLInfSkewMatrixFieldOn.val.val y =
       h (((3 : ℝ) ^ Q.scale) • y + cubeBasePoint Q) :=
   rfl
 
@@ -402,7 +402,7 @@ def incrementUnitCube₂ (Q : TriadicCube d) (n L : ℤ) (omega : CutoffSample d
 `(k_L - k_n)(z + 3^j y)`. -/
 theorem incrementUnitCube₂_value (Q : TriadicCube d) {n L : ℤ} (hnL : n ≤ L)
     (omega : CutoffSample d) (y : Vec d) :
-    (incrementUnitCube₂ Q n L omega).toLInfSkewMatrixFieldOn.1.1 y =
+    (incrementUnitCube₂ Q n L omega).toLInfSkewMatrixFieldOn.val.val y =
       cutoff L omega (((3 : ℝ) ^ Q.scale) • y + cubeBasePoint Q) -
         cutoff n omega (((3 : ℝ) ^ Q.scale) • y + cubeBasePoint Q) := by
   rw [incrementUnitCube₂, cubeUnitCube_value]

@@ -423,9 +423,9 @@ theorem measurable_volumeAverage_cutoff_quadratic_canonicalRespCoeffMinus_full
   let f : (k : ℕ) → slice k → ℝ := fun _ w => volumeAverage (HighContrast.adaptedCell q t)
     (fun x => φ x * vecDot
       (canonicalOptimizerBlockState (adaptedDomain q hq t)
-        (canonicalRespCoeffMinusOn q hq t F w.1) p r x).1
+        (canonicalRespCoeffMinusOn q hq t F w.val) p r x).1
       (canonicalOptimizerBlockState (adaptedDomain q hq t)
-        (canonicalRespCoeffMinusOn q hq t F w.1) p r x).2)
+        (canonicalRespCoeffMinusOn q hq t F w.val) p r x).2)
   have hfmeas : ∀ k, Measurable (f k) := by
     intro k
     exact measurable_cutoffQuad_canonical_of_fixedSlice (Om := slice k)

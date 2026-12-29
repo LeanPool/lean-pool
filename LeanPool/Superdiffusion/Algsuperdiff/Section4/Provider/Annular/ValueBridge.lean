@@ -109,7 +109,7 @@ is the almost-everywhere form, which is what the frozen carrier supports. -/
 theorem valueL2_le_of_ae_bound (h : UnitCubeSkewW2Infinity d) {B : ℝ} (hB : 0 ≤ B)
     (hbd : ∀ᵐ x ∂(volumeMeasureOn
         ((cubeDomain (originCube d 0) : Domain d) : Set (Vec d))),
-      matrixNorm (h.toLInfSkewMatrixFieldOn.1.1 x) ≤ B) :
+      matrixNorm (h.toLInfSkewMatrixFieldOn.val.val x) ≤ B) :
     h.valueL2 ≤ B := by
   let := isFiniteMeasure_unitCubeCarrier d
   have hsq : h.valueL2 ^ 2 ≤ B ^ 2 := by
@@ -182,7 +182,7 @@ private theorem integrableOn_cubeSet_shell_entry (R : TriadicCube d)
     (g : ShellField d) (i j : Fin d) :
     IntegrableOn (fun x : Vec d => g x i j) (cubeSet R) volume := by
   have hcont : Continuous fun x : Vec d => g x i j := by
-    have hmat : Continuous fun x : Vec d => g x := g.1.1.continuous
+    have hmat : Continuous fun x : Vec d => g x := g.val.1.continuous
     exact (continuous_apply j).comp ((continuous_apply i).comp hmat)
   exact ((hcont.locallyIntegrable).integrableOn_isCompact
       (isCompact_closedBall (cubeCenter R) (cubeRadius R))).mono_set
@@ -367,7 +367,7 @@ theorem valueL2_centeredShellUnitCube_le (M : ABKModel d) {n m L : ℤ}
     ae_restrict_mem (measurableSet_openCubeSet (originCube d 0))] with y hy hyopen
   -- the value field of the centered shell is a.e. the literal centered shell
   have hval : (centeredShellUnitCube M (⟨n, v⟩ : TriadicCube d) hle omega Cbar
-      hC).toLInfSkewMatrixFieldOn.1.1 y =
+      hC).toLInfSkewMatrixFieldOn.val.val y =
       Provider.Stream.shellIncrement omega.val (n - 2) L
           (((3 : ℝ) ^ (n : ℤ)) • y + z) - Cbar := by
     have hcb : cubeBasePoint (⟨n, v⟩ : TriadicCube d) = z := Support.cubeBasePoint_mk n v

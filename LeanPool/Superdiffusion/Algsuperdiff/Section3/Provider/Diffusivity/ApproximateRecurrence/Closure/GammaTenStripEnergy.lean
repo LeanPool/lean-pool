@@ -281,7 +281,7 @@ theorem vecNormSq_meshCellLoad_fst_le_energy (M : ABKModel d) (n : ℤ) (h : ℕ
       (normalizedCubeMeasure R)) :
     vecNormSq (meshCellLoad M n h Kc e e' wD wN R omega).1 ≤
       meshCellBackgroundPotentialEnergy M n h Kc e e' wD wN R omega := by
-  have hsig : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).2
+  have hsig : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).property
   have hjensen := vecNormSq_const_add_cubeAverageVec_le R e'
     (fun x => (wD omega.val).toH1Function.grad x) hg
   have hload : vecNormSq (meshCellLoad M n h Kc e e' wD wN R omega).1 =
@@ -306,7 +306,7 @@ theorem vecNormSq_meshCellLoad_snd_le_energy (M : ABKModel d) (n : ℤ) (h : ℕ
       (wN omega.val)) (2 : ℝ≥0∞) (normalizedCubeMeasure R)) :
     vecNormSq (meshCellLoad M n h Kc e e' wD wN R omega).2 ≤
       meshCellBackgroundFluxEnergy M n h Kc e e' wD wN R omega := by
-  have hsig : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).2
+  have hsig : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).property
   have hjensen := vecNormSq_const_add_cubeAverageVec_le R e
     (neumannFluxField (Annealed.sigmaBar M n) omega.val n (n + (h : ℤ)) e'
       (wN omega.val)) hg

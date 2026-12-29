@@ -218,7 +218,7 @@ theorem exists_generalClauseReal_frontierEmpty_with_slack (d : ℕ) : ∃ C : �
     intro hzero
     have hmono := measure_mono (μ := (volume : Measure (Vec d)))
       (anchorWindowInner_subset_anchorWindow (d := d) n m z)
-    rw [hzero, le_zero_iff] at hmono
+    rw [hzero, nonpos_iff_eq_zero] at hmono
     exact hW20 hmono
   have := isProbabilityMeasure_normalizedVolumeMeasureOn hW30 hW3top
   -- the anchor's own `L²` datum for `u`, read on the two windows
@@ -301,9 +301,9 @@ theorem exists_generalClauseReal_frontierEmpty_with_slack (d : ℕ) : ∃ C : �
   have h3n : (0 : ℝ) ≤ Real.rpow (3 : ℝ) (n : ℝ) := Real.rpow_nonneg (by norm_num) _
   have h3sn : (0 : ℝ) ≤ Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ)) := Real.rpow_nonneg (by norm_num) _
   have hsgn : (0 : ℝ) ≤ ((Annealed.sigmaBar M n : ℝ))⁻¹ :=
-    inv_nonneg.mpr (Annealed.sigmaBar M n).2.le
+    inv_nonneg.mpr (Annealed.sigmaBar M n).property.le
   have hsgn3 : (0 : ℝ) ≤ ((Annealed.sigmaBar M (n + 3) : ℝ))⁻¹ :=
-    inv_nonneg.mpr (Annealed.sigmaBar M (n + 3)).2.le
+    inv_nonneg.mpr (Annealed.sigmaBar M (n + 3)).property.le
   have hcomp : (0 : ℝ) ≤ Real.rpow s (-(3 / 2 : ℝ)) * Real.rpow (3 : ℝ) (n : ℝ) *
       ‖volumeAverageVec ((((fun y' => z + y') '' openCubeSet (originCube d (n + 2))) ∩
           openCubeSet (originCube d m))) h.grad‖ :=

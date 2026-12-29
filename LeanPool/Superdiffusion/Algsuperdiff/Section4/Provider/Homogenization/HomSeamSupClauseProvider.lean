@@ -75,7 +75,7 @@ theorem homogenization_spine_close_of_supBundleBudget (d : ℕ) [NeZero d]
               SpineDatumCoarseGrainingRecutFluxHalfSupGrad M Cgap
                 (seamEnlargedY M m Ctop (homMinimalScaleFactor (1 - homAlpha M) X)) m
                 (homSeamBase M hs) ((Annealed.sigmaBar M m : ℝ))
-                (Annealed.sigmaBar M m).2 (KabsF M) omega) →
+                (Annealed.sigmaBar M m).property (KabsF M) omega) →
             ∃ sigmaBar : ℝ, 0 < sigmaBar ∧
               |sigmaBar -
                   Real.sqrt (M.nu ^ (2 : ℕ) +
@@ -155,7 +155,7 @@ theorem homogenization_spine_close_of_supBundleBudget (d : ℕ) [NeZero d]
   exact hbundle.mono fun omega hb =>
     homSpineClauseSupplierAtGrad_of_datumRecutFluxHalfSupGrad hd M Cgap
       (seamEnlargedY M m Ctop (homMinimalScaleFactor (1 - homAlpha M) X)) m
-      (homSeamBase M hs) (Annealed.sigmaBar M m).2 omega hb
+      (homSeamBase M hs) (Annealed.sigmaBar M m).property omega hb
 
 /-! ## 2. The provider at the sup-form bundle -/
 

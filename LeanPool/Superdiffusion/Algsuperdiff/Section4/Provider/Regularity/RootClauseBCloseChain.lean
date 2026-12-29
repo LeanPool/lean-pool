@@ -133,9 +133,9 @@ theorem rootClauseB_display_interior_freeCoarse (d : ℕ) [NeZero d] :
       (originCube d (kc + 1)) omega _ uglob.grad hgradid hzin hkc]
     exact stepSevenNuGradNorm_window_le_cube d (le_of_lt M.nu_pos) hzin hkc uglob
   -- the two `σ` slots
-  have hsigmaPos : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).2
+  have hsigmaPos : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).property
   have hsigmaCoarse : (0 : ℝ) < (Annealed.sigmaBar M (kc + 1) : ℝ) :=
-    (Annealed.sigmaBar M (kc + 1)).2
+    (Annealed.sigmaBar M (kc + 1)).property
   have htrShom : ((Annealed.sigmaBar M (kc + 1) : ℝ))⁻¹ ≤
       rootClauseBTopKs M.gamma m (kc + 1) * ((Annealed.sigmaBar M m : ℝ))⁻¹ :=
     rootClauseBTop_htrShom hS (by omega) hmm0

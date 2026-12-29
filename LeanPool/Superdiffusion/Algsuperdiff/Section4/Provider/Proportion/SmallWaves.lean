@@ -213,14 +213,14 @@ private theorem inner_le_score (M : ABKModel d) {m k : ℤ} (hk : k ≤ m)
     ENNReal.ofReal (Real.rpow (3 : ℝ) ((2 - M.gamma) * (k : ℝ))) *
         ⨆ v : ↥(Support.latticeCubeSet d k m),
           ENNReal.ofReal
-            (shellW2InfNormAt (Support.triadicLatticePoint k v.1) k (omega.val k)) ≤
+            (shellW2InfNormAt (Support.triadicLatticePoint k v.val) k (omega.val k)) ≤
       ENNReal.ofReal (scoreG1b M m k omega) := by
   rw [ENNReal.mul_iSup]
   refine iSup_le fun v => ?_
   rw [← ENNReal.ofReal_mul (rpow_nonneg_three _)]
   refine ENNReal.ofReal_le_ofReal ?_
   exact le_fmax (f := fun v => atomG1b M k (Support.triadicLatticePoint k v) omega)
-    ((mem_latticeCubeFinset_iff hk).2 v.2)
+    ((mem_latticeCubeFinset_iff hk).2 v.property)
 
 /-- The inner block of `𝒢₁b` at one scale is below the squared score field. -/
 theorem eventG1b_inner_le (M : ABKModel d) {m k : ℤ} (hk : k ≤ m)
@@ -228,10 +228,10 @@ theorem eventG1b_inner_le (M : ABKModel d) {m k : ℤ} (hk : k ≤ m)
     (ENNReal.ofReal (Real.rpow (3 : ℝ) ((2 - M.gamma) * (k : ℝ))) *
         ⨆ v : ↥(Support.latticeCubeSet d k m),
           ENNReal.ofReal
-            (shellW2InfNormAt (Support.triadicLatticePoint k v.1) k (omega.val k))) ^ 2 ≤
+            (shellW2InfNormAt (Support.triadicLatticePoint k v.val) k (omega.val k))) ^ 2 ≤
       ENNReal.ofReal (scoreG1b M m k omega ^ 2) := by
   rw [ENNReal.ofReal_pow (scoreG1b_nonneg M m k omega)]
-  exact pow_le_pow_left' (inner_le_score M hk omega) 2
+  exact pow_le_pow_left (inner_le_score M hk omega) 2
 
 private theorem wt_mul_arrayG1b (M : ABKModel d) (s : ℝ) {m k : ℤ} (hk : k ≤ m)
     (omega : Cutoff.CutoffSample d) :
@@ -275,7 +275,7 @@ theorem eventG1b_lhs_le_rowGE (M : ABKModel d) {s : ℝ} (hs0 : 0 < s) (hs1 : s 
             (ENNReal.ofReal (Real.rpow (3 : ℝ) ((2 - M.gamma) * (k : ℝ))) *
                 ⨆ v : ↥(Support.latticeCubeSet d k m),
                   ENNReal.ofReal
-                    (shellW2InfNormAt (Support.triadicLatticePoint k v.1) k
+                    (shellW2InfNormAt (Support.triadicLatticePoint k v.val) k
                       (omega.val k))) ^ 2) ≤
       ENNReal.ofReal (g1bConst s) * rowGE (arrayG1b M s) (s / 8) m omega := by
   classical
@@ -290,7 +290,7 @@ theorem eventG1b_lhs_le_rowGE (M : ABKModel d) {s : ℝ} (hs0 : 0 < s) (hs1 : s 
           (ENNReal.ofReal (Real.rpow (3 : ℝ) ((2 - M.gamma) * (k : ℝ))) *
               ⨆ v : ↥(Support.latticeCubeSet d k m),
                 ENNReal.ofReal
-                  (shellW2InfNormAt (Support.triadicLatticePoint k v.1) k
+                  (shellW2InfNormAt (Support.triadicLatticePoint k v.val) k
                     (omega.val k))) ^ 2) ≤ ∑' n : {n : ℤ // n ≤ m}, F n.val := by
     refine tsum_le_tsum fun n => ?_
     rw [hF]
@@ -321,7 +321,7 @@ theorem eventG1b_lhs_le_rowGE (M : ABKModel d) {s : ℝ} (hs0 : 0 < s) (hs1 : s 
             (ENNReal.ofReal (Real.rpow (3 : ℝ) ((2 - M.gamma) * (k : ℝ))) *
                 ⨆ v : ↥(Support.latticeCubeSet d k m),
                   ENNReal.ofReal
-                    (shellW2InfNormAt (Support.triadicLatticePoint k v.1) k
+                    (shellW2InfNormAt (Support.triadicLatticePoint k v.val) k
                       (omega.val k))) ^ 2)
       ≤ ∑' n : ℤ, F n := le_trans hstep1 hstep2
     _ = ∑' k : ℤ,

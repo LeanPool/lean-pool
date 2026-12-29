@@ -506,7 +506,7 @@ private theorem interiorComposed_comparisonBounds2 :
     hkappa hErep0 hEb0 hEbe0 ((herrD x m hgeom).trans hEbkappa) (hbrk x m hgeom) hEnergy
   have hbrkCap : coarseGrainingForceBracket (originCube d n)
       (parentRebasedFamily M L (n + 2) x z omega)
-      (scalarComparator (Annealed.sigmaBar M (n + 2)).2) (s / 3) ≤ b0 := hcomparison.1
+      (scalarComparator (Annealed.sigmaBar M (n + 2)).property) (s / 3) ≤ b0 := hcomparison.1
   have hET := hcomparison.2
   -- (d) the forcing leg
   have hGbes : Ch03.scaleNormalizedPositiveBesovVectorSeminormTwo (originCube d n) s
@@ -519,13 +519,13 @@ private theorem interiorComposed_comparisonBounds3 :
   classical
   intro d _ CE Cout hCoutpos kappa hkappa _e0 _k0 b0 hb0 M s hs L m n hmL hnm x z hz hgeom hfr hs1
     omega hcapE hcacc herrD hbrk hmem u hdat g hsol hgL2 hgW v w hharm hval hgrad
-  have hsig : (0 : ℝ) < (Annealed.sigmaBar M (n + 2) : ℝ) := (Annealed.sigmaBar M (n + 2)).2
+  have hsig : (0 : ℝ) < (Annealed.sigmaBar M (n + 2) : ℝ) := (Annealed.sigmaBar M (n + 2)).property
   obtain ⟨hsubx, hsubz, hgL2W, hgWW, hgL2child, hgWchild⟩ :=
     interior_comparison_window_data hz hgeom hfr hgL2 hgW
   have hcaccW := hcacc hmem u hdat g hsol hgL2W hgWW
   -- the deterministic `x`-frame composition
   have hxf := eLpNorm_sub_weaklyHarmonic_le_coarseGraining_rebased (z := z) M L omega hs hs1
-    hsubx u hdat g hsol hgL2 hgW v w hharm hval hgrad (Annealed.sigmaBar M (n + 2)).2
+    hsubx u hdat g hsol hgL2 hgW v w hharm hval hgrad (Annealed.sigmaBar M (n + 2)).property
   -- the energy leg
   have hR3 := h1EnergyNormOnCube_parentRebasedFamily_eq_sqrt_localizedCoeffEnergyValue
     (n := n) (m := m) (k := n + 2) M L x z omega u hsubx hsubz
@@ -564,10 +564,11 @@ private theorem interiorComposed_comparisonBounds3 :
   obtain ⟨hS40, hS1920, hsiginv0, hbrkCap, hET, hGbes⟩ :=
     (show (0 ≤ S4) ∧ (0 ≤ S192) ∧ ((0 : ℝ) ≤ sig⁻¹) ∧ (coarseGrainingForceBracket (originCube d n)
       (parentRebasedFamily M L (n + 2) x z omega)
-      (scalarComparator (Annealed.sigmaBar M (n + 2)).2) (s / 3) ≤ b0) ∧ (coarseGrainingEnergyTerm
+      (scalarComparator (Annealed.sigmaBar M (n + 2)).property) (s / 3) ≤
+          b0) ∧ (coarseGrainingEnergyTerm
         (originCube d n)
       (parentRebasedFamily M L (n + 2) x z omega)
-      (scalarComparator (Annealed.sigmaBar M (n + 2)).2) (s / 3)
+      (scalarComparator (Annealed.sigmaBar M (n + 2)).property) (s / 3)
       (H1Function.untranslate x (u.restrict (isOpen_translateSet_openCubeSet x n) hsubx)) ≤
       kappa * Real.sqrt Cout * Erep * (sig * (P2 * X) + QS * (Q3s * Y))) ∧
         (Ch03.scaleNormalizedPositiveBesovVectorSeminormTwo (originCube d n) s
@@ -584,7 +585,7 @@ private theorem interiorComposed_comparisonBounds3 :
     normalizedGagliardoESeminormOn_child_toReal_le hgeom g hgWW
   have hFT : coarseGrainingForceTerm (originCube d n)
       (parentRebasedFamily M L (n + 2) x z omega)
-      (scalarComparator (Annealed.sigmaBar M (n + 2)).2) (s / 3) s (fun y => -g (y + x)) ≤
+      (scalarComparator (Annealed.sigmaBar M (n + 2)).property) (s / 3) s (fun y => -g (y + x)) ≤
       b0 * (besovGagliardoConstant d * Q3sn * (gagliardoWindowConst d * Y)) :=
     coarseGrainingForceTerm_le_of_seminorm_bounds _ _ _ _ _ _ hb0
       (mul_nonneg (besovGagliardoConstant_nonneg d) hQ3sn0) hbrkCap hGbes0 hGbes hYchildle
@@ -725,12 +726,12 @@ theorem exists_interiorClause_honest (d : ℕ) [NeZero d] :
   set S192 : ℝ := Real.rpow s (-(19 / 2 : ℝ)) with hS192def
   set ET : ℝ := coarseGrainingEnergyTerm (originCube d n)
       (parentRebasedFamily M L (n + 2) x z omega)
-      (scalarComparator (Annealed.sigmaBar M (n + 2)).2) (s / 3)
+      (scalarComparator (Annealed.sigmaBar M (n + 2)).property) (s / 3)
       (H1Function.untranslate x (u.restrict (isOpen_translateSet_openCubeSet x n) hsubx))
     with hETdef
   set FT : ℝ := coarseGrainingForceTerm (originCube d n)
       (parentRebasedFamily M L (n + 2) x z omega)
-      (scalarComparator (Annealed.sigmaBar M (n + 2)).2) (s / 3) s (fun y => -g (y + x))
+      (scalarComparator (Annealed.sigmaBar M (n + 2)).property) (s / 3) s (fun y => -g (y + x))
     with hFTdef
   rw [hW1] at hxf
   have hxfr : sig * (Real.rpow (3 : ℝ) (-(n : ℝ)) * Lhs) ≤

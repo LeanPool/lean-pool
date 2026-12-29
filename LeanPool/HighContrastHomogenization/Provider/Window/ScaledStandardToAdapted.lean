@@ -79,7 +79,7 @@ private theorem summable_scaled_and_tsum_le {g : ℝ}
 private theorem descendingCellUnion_eq_integerRowUnion
     (Z : ℤ → Finset (Fin d → ℤ)) (r : ℤ) :
     (⋃ i : (Σ u : ℕ, {w // w ∈ Z (r - (u : ℤ))}),
-      adaptedCellAt (1 : Mat d) (r - (i.1 : ℤ)) i.2.1) =
+      adaptedCellAt (1 : Mat d) (r - (i.1 : ℤ)) i.2.val) =
       ⋃ b ∈ Set.Iic r, ⋃ w ∈ (Z b : Set (Fin d → ℤ)),
         adaptedCellAt (1 : Mat d) b w := by
   classical
@@ -90,7 +90,7 @@ private theorem descendingCellUnion_eq_integerRowUnion
     obtain ⟨⟨u, w⟩, hx⟩ := Set.mem_iUnion.mp hx
     refine Set.mem_iUnion.mpr ⟨r - (u : ℤ), Set.mem_iUnion.mpr ⟨?_, ?_⟩⟩
     · exact Set.mem_Iic.mpr (by omega)
-    · exact Set.mem_iUnion.mpr ⟨w.1, Set.mem_iUnion.mpr ⟨w.2, hx⟩⟩
+    · exact Set.mem_iUnion.mpr ⟨w.val, Set.mem_iUnion.mpr ⟨w.property, hx⟩⟩
   · intro hx
     obtain ⟨b, hb⟩ := Set.mem_iUnion.mp hx
     obtain ⟨hbr, hb⟩ := Set.mem_iUnion.mp hb
@@ -162,15 +162,15 @@ theorem adapted_scaled_of_standard (hd : 2 ≤ d) {g : ℝ} (hg : g ∈ Set.Ico 
     rw [hone, Set.image_id']
   let I := Σ u : ℕ, {w // w ∈ Z (r - (u : ℤ))}
   let c : I → Set (Vec d) := fun i =>
-    adaptedCellAt (1 : Mat d) (r - (i.1 : ℤ)) i.2.1
+    adaptedCellAt (1 : Mat d) (r - (i.1 : ℤ)) i.2.val
   let : Countable I := inferInstance
   have hc : ∀ i : I, IsOpenBoundedConvexDomain (c i) := fun i =>
-    hdom _ _ i.2.2
+    hdom _ _ i.2.property
   have hcsub : ∀ i : I, c i ⊆ adaptedCellTranslate p r y := fun i =>
-    hsub _ _ i.2.2
+    hsub _ _ i.2.property
   have hcpair : Pairwise fun i j : I => Disjoint (c i) (c j) := by
     intro i j hij
-    apply hdisj _ _ _ i.2.2 _ j.2.2
+    apply hdisj _ _ _ i.2.property _ j.2.property
     intro heq
     apply hij
     rcases i with ⟨u, w⟩
@@ -251,7 +251,7 @@ theorem adapted_scaled_of_standard (hd : 2 ≤ d) {g : ℝ} (hg : g ∈ Set.Ico 
         (1 / 2 * blockVecDot X
           (blockMatVecMul
             (coarseBlock (adaptedCellAt (1 : Mat d) (r - (u : ℤ)) w) a) X))
-    change (∑ w : {w // w ∈ Z (r - (u : ℤ))}, rowTerm w.1) ≤ _
+    change (∑ w : {w // w ∈ Z (r - (u : ℤ))}, rowTerm w.val) ≤ _
     rw [← Finset.sum_subtype (Z (r - (u : ℤ))) (fun _ => Iff.rfl) rowTerm]
     calc
       ∑ w ∈ Z (r - (u : ℤ)), rowTerm w ≤

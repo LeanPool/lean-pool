@@ -597,8 +597,8 @@ private theorem measurable_Mu_coeffSigma_open
   let f : (k : ℕ) → t k → ℝ := fun _ a => Mu U P (A a.val).toFun
   have hf : ∀ k, Measurable (f k) := by
     intro k
-    exact measurable_Mu_on_open_slice hU hvol k (fun a : t k => A a.1)
-      (fun a => a.2) (fun i j _ hφ hcpt hsupp =>
+    exact measurable_Mu_on_open_slice hU hvol k (fun a : t k => A a.val)
+      (fun a => a.property) (fun i j _ hφ hcpt hsupp =>
         (hEntry i j ⟨hφ, hcpt, hsupp⟩).comp measurable_subtypeVal) P
   have hagree : ∀ (i j : ℕ) (a : CoeffSpace d) (hi : a ∈ t i) (hj : a ∈ t j),
       f i ⟨a, hi⟩ = f j ⟨a, hj⟩ := fun _ _ _ _ _ => rfl

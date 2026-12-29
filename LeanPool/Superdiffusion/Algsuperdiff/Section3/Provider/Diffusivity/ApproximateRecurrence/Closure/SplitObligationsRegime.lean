@@ -88,7 +88,7 @@ theorem gamma_le_of_closureRegime {C g : ℝ} {M : ABKModel d} {n : ℤ} {h : �
     (hreg : ClosureRegime C M n h Ec) : M.gamma ≤ g := by
   obtain ⟨-, -, hCE, hgammaE, -, -⟩ := hreg
   have hgamma0 : (0 : ℝ) < M.gamma := M.shellPrefix.gamma_pos
-  have hE1 : (1 : ℝ) ≤ (Ec : ℝ) := Ec.2
+  have hE1 : (1 : ℝ) ≤ (Ec : ℝ) := Ec.property
   have hEpos : (0 : ℝ) < (Ec : ℝ) := lt_of_lt_of_le zero_lt_one hE1
   have hcstar0 : (0 : ℝ) < Disorder.cstar M := (Disorder.cstar_characterization M).1
   have hcstar32 : Disorder.cstar M ≤ 3 / 2 := Disorder.cstar_le_three_halves M

@@ -297,7 +297,7 @@ theorem edFinal_oscillationIterationResult_boundaryC1 (d : ℕ) [NeZero d] (hd :
     n' m' hn' hn'm' hm'm
   · -- the `δ`-family is nonnegative
     have hSig : (0 : ℝ) ≤ ((Annealed.sigmaBar M (j - 1) : ℝ))⁻¹ :=
-      inv_nonneg.mpr (Annealed.sigmaBar M (j - 1)).2.le
+      inv_nonneg.mpr (Annealed.sigmaBar M (j - 1)).property.le
     have h3 : (0 : ℝ) ≤ (3 : ℝ) ^ (((j - 1 : ℤ) : ℝ) / 2) :=
       Real.rpow_nonneg (by norm_num) _
     have hleg1 : (0 : ℝ) ≤ edBoundaryCbd d Cb C k *

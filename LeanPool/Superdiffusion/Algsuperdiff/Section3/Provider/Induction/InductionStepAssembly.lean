@@ -164,7 +164,7 @@ private theorem exists_errorDisplay_of_multiscale (d : ℕ) :
     epsilonFix_mem_Ioc hCms1
   refine ⟨((2 * max Cms 1) ^ 2)⁻¹ ^ (-Cms), Real.rpow_pos_of_pos heps.1 _, ?_⟩
   intro M m E hS hgate hgamma s hsWindow
-  have hE0 : (0 : ℝ) < (E : ℝ) := lt_of_lt_of_le zero_lt_one E.2
+  have hE0 : (0 : ℝ) < (E : ℝ) := lt_of_lt_of_le zero_lt_one E.property
   have hs0 : (0 : ℝ) < s :=
     (mul_pos (by norm_num : (0 : ℝ) < 8)
       M.shellPrefix.gamma_pos).trans_le hsWindow.1

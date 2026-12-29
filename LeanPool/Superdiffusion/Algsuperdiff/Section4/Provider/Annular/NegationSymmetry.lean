@@ -151,7 +151,7 @@ theorem mem_eventG1_negateCutoffSample_iff (M : ABKModel d) (m : ℤ) (s T : ℝ
             (ENNReal.ofReal (Real.rpow (3 : ℝ) ((2 - M.gamma) * (k : ℝ))) *
                 ⨆ v : ↥(Support.latticeCubeSet d k m),
                   ENNReal.ofReal
-                    (Support.shellW2InfNormAt (Support.triadicLatticePoint k v.1) k
+                    (Support.shellW2InfNormAt (Support.triadicLatticePoint k v.val) k
                       ((Cutoff.negateCutoffSample omega).val k))) ^ 2)
       = ∑' n : {n : ℤ // n ≤ m},
         ENNReal.ofReal
@@ -160,7 +160,7 @@ theorem mem_eventG1_negateCutoffSample_iff (M : ABKModel d) (m : ℤ) (s T : ℝ
             (ENNReal.ofReal (Real.rpow (3 : ℝ) ((2 - M.gamma) * (k : ℝ))) *
                 ⨆ v : ↥(Support.latticeCubeSet d k m),
                   ENNReal.ofReal
-                    (Support.shellW2InfNormAt (Support.triadicLatticePoint k v.1) k
+                    (Support.shellW2InfNormAt (Support.triadicLatticePoint k v.val) k
                       (omega.val k))) ^ 2 := by
     refine tsum_congr fun n => ?_
     refine congrArg _ (Finset.sum_congr rfl fun k _ => ?_)
@@ -217,7 +217,7 @@ theorem mem_eventG0_negateCutoffSample_iff (M : ABKModel d) (Ccg : ℝ) (m : ℤ
             ENNReal.ofReal
               ((Annealed.sigmaBar M (k.val - 3) : ℝ) *
                   Support.lambdaAnnulusAtom M k.val
-                    (Support.triadicLatticePoint (k.val - 2) v.1)
+                    (Support.triadicLatticePoint (k.val - 2) v.val)
                     (Cutoff.negateCutoffSample omega) - Ccg))
       = ⨆ k : {k : ℤ // k ≤ m - 1},
         ENNReal.ofReal
@@ -226,7 +226,7 @@ theorem mem_eventG0_negateCutoffSample_iff (M : ABKModel d) (Ccg : ℝ) (m : ℤ
             ENNReal.ofReal
               ((Annealed.sigmaBar M (k.val - 3) : ℝ) *
                   Support.lambdaAnnulusAtom M k.val
-                    (Support.triadicLatticePoint (k.val - 2) v.1) omega - Ccg) := by
+                    (Support.triadicLatticePoint (k.val - 2) v.val) omega - Ccg) := by
     refine iSup_congr fun k => ?_
     refine congrArg _ (iSup_congr fun v => ?_)
     rw [hatom]

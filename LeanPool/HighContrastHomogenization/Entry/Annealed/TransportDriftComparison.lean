@@ -90,21 +90,22 @@ theorem transport_drift_subrow {d : ℕ} (W : Set (Vec d)) (q : Mat d) (hq : IsU
     (cap r : ℤ)
     (hfin : (maximalAdaptedCellCenters W q cap r).Finite) :
     let I := {p : ℤ × (Fin d → ℤ) // IsMaximalAdaptedCellIn W q cap p.1 p.2}
-    (∑' p : {p : {p : I // p.1.1 < cap} // p.1.1.1 = r},
-      (volume (adaptedCellAtCenter q p.1.1.1.1 p.1.1.1.2)).toReal / (volume W).toReal) ≤
+    (∑' p : {p : {p : I // p.val.1 < cap} // p.val.val.1 = r},
+      (volume (adaptedCellAtCenter q p.val.val.val.1 p.val.val.val.2)).toReal / (volume W).toReal) ≤
       ∑ _z ∈ hfin.toFinset, (volume (adaptedCell q r)).toReal / (volume W).toReal := by
   classical
   intro I
-  let R := {p : I // p.1.1 = r}
-  let S := {p : {p : I // p.1.1 < cap} // p.1.1.1 = r}
-  let e : S → R := fun p => ⟨p.1.1, p.2⟩
+  let R := {p : I // p.val.1 = r}
+  let S := {p : {p : I // p.val.1 < cap} // p.val.val.1 = r}
+  let e : S → R := fun p => ⟨p.val.val, p.property⟩
   have he : Function.Injective e := by
     intro p v h
     apply Subtype.ext
     apply Subtype.ext
     exact congrArg (fun x : R => x.val) h
   have hm := bridge_maximal_row_mass W q hq cap r hfin (volume W).toReal
-  let w : R → ℝ := fun p => (volume (adaptedCellAtCenter q p.1.1.1 p.1.1.2)).toReal / (volume
+  let w : R → ℝ := fun p => (volume (adaptedCellAtCenter q p.val.val.1 p.val.val.2)).toReal /
+      (volume
     W).toReal
   have hw0 (p : R) : 0 ≤ w p := div_nonneg ENNReal.toReal_nonneg ENNReal.toReal_nonneg
   have hsum : Summable w := hm.1
@@ -178,14 +179,15 @@ theorem exists_transport_drift_partition_raw (d : ℕ) (hd : 2 ≤ d) (γ : ℝ)
       rw [he])
     (fun p _ hpb => by omega) Cw hCw.le
   have hrows : ∀ r : ℤ, r ≤ max (jStar : ℤ) (b - 1) →
-      (∑' p : {p : {p : I // p.1.1 < b} // p.1.1.1 = r},
-        (volume (adaptedCellAtCenter q p.1.1.1.1 p.1.1.1.2)).toReal / (volume W).toReal) ≤
+      (∑' p : {p : {p : I // p.val.1 < b} // p.val.val.1 = r},
+        (volume (adaptedCellAtCenter q p.val.val.val.1 p.val.val.val.2)).toReal / (volume W).toReal)
+            ≤
           Cw * (3 : ℝ) ^ ((r : ℝ) - j) := by
     intro r _hr
     by_cases hrb : r < b
     · exact (transport_drift_subrow W q hq b r (hfin r hrb.le)).trans (hrow r hrb)
-    · let : IsEmpty {p : {p : I // p.1.1 < b} // p.1.1.1 = r} := ⟨fun p => by
-        have hp := p.1.2; have he := p.2; omega⟩
+    · let : IsEmpty {p : {p : I // p.val.1 < b} // p.val.val.1 = r} := ⟨fun p => by
+        have hp := p.val.property; have he := p.property; omega⟩
       rw [tsum_empty]
       exact mul_nonneg hCw.le (Real.rpow_nonneg (by norm_num) _)
   simpa only [toFullBlockMat_blockScale, toFullBlockMat_ofFullBlockMat] using hraw hrows

@@ -209,6 +209,7 @@ theorem le_card_mul_descendantsAverage (Q : TriadicCube d) (j : ℕ)
   have hEq : ((descendantsAtDepth Q j).card : ℝ) * descendantsAverage Q j F =
       ∑ S ∈ descendantsAtDepth Q j, F S := by
     unfold descendantsAverage
+    dsimp only
     field_simp
   rw [hEq]
   exact hsum

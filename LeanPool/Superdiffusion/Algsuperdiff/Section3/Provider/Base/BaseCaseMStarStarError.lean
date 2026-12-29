@@ -67,7 +67,7 @@ theorem cutoffHomogenizationError_isOneSidedOrlicz_le_mStarStar
     Probability.IsOneSidedOrlicz
       (Cutoff.cutoffSampleLaw M).toMeasure (gammaSigma 2)
       (Observable.cutoffHomogenizationError M m
-        ⟨(s : ℝ), (Set.mem_Ioo.mp s.2).1⟩)
+        ⟨(s : ℝ), (Set.mem_Ioo.mp s.property).1⟩)
       (baseCaseMStarStarErrorConst d *
         (Real.sqrt (Disorder.cstarPlus M))⁻¹ * Real.sqrt M.gamma *
           Real.sqrt (baseLoss d s)) := by
@@ -119,15 +119,15 @@ theorem cutoffHomogenizationError_isOneSidedOrlicz_le_mStarStar
     Tail.isOneSidedOrlicz_gammaSigma_two_of_sq_le_add
       (mu := (Cutoff.cutoffSampleLaw M).toMeasure)
       (X := Observable.cutoffHomogenizationError M m
-        ⟨(s : ℝ), (Set.mem_Ioo.mp s.2).1⟩)
+        ⟨(s : ℝ), (Set.mem_Ioo.mp s.property).1⟩)
       (Y := cutoffMassLinearWeightedSum M (originCube d m) m s)
       (D := cutoffPlateauAmplitude M m)
       (A := gammaTriangleConst 1 * cutoffMassLinearWeightedScale M m s)
       (B := B)
       (Observable.measurable_cutoffHomogenizationError M m
-        ⟨(s : ℝ), (Set.mem_Ioo.mp s.2).1⟩)
+        ⟨(s : ℝ), (Set.mem_Ioo.mp s.property).1⟩)
       (Observable.cutoffHomogenizationError_nonneg M m
-        ⟨(s : ℝ), (Set.mem_Ioo.mp s.2).1⟩)
+        ⟨(s : ℝ), (Set.mem_Ioo.mp s.property).1⟩)
       (cutoffMassLinearWeightedSum_nonneg M (originCube d m) m s)
       (cutoffPlateauAmplitude_pos M m).le
       (mul_nonneg gammaTriangleConst_pos.le
@@ -147,7 +147,7 @@ theorem exists_baseCaseMStarStarErrorConst (d : ℕ) :
           Probability.IsOneSidedOrlicz
             (Cutoff.cutoffSampleLaw M).toMeasure (gammaSigma 2)
             (Observable.cutoffHomogenizationError M m
-              ⟨(s : ℝ), (Set.mem_Ioo.mp s.2).1⟩)
+              ⟨(s : ℝ), (Set.mem_Ioo.mp s.property).1⟩)
             (C2 * (Real.sqrt (Disorder.cstarPlus M))⁻¹ *
               Real.sqrt M.gamma * Real.sqrt (baseLoss d s)) := by
   refine ⟨baseCaseMStarStarErrorConst d,

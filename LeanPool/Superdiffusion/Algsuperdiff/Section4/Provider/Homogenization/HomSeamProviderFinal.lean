@@ -177,10 +177,10 @@ theorem supClauseProducerAtBudgeted_holds (d : ℕ) (cstar : ℝ) :
     /- the three self-dominatio -/
     have hE1 := parentErrorOne_dominates_self (originCube d m)
       (recutParentScale m (homK M)) (fluxCorrectedCoeffOn M L m (originCube d m) omega)
-      (Annealed.sigmaBar M m).2 (recutOrderLow (recutOrderBase M hlog))
+      (Annealed.sigmaBar M m).property (recutOrderLow (recutOrderBase M hlog))
     have hE2 := parentErrorTwo_dominates_self (originCube d m)
       (recutParentScale m (homK M)) (fluxCorrectedCoeffOn M L m (originCube d m) omega)
-      (Annealed.sigmaBar M m).2 (fractionalOrderHalf (recutOrderLow (recutOrderBase M hlog)))
+      (Annealed.sigmaBar M m).property (fractionalOrderHalf (recutOrderLow (recutOrderBase M hlog)))
     have hDg := overlapSeminorm_dominates_self (originCube d m) recutOrderTop
       (recutExponent d hd1) hg2
     /- THE PRODUCER, at the lane's own da -/
@@ -198,11 +198,11 @@ theorem supClauseProducerAtBudgeted_holds (d : ℕ) (cstar : ℝ) :
       (recutOrderLow (recutOrderBase M hlog)) (recutOrderBase M hlog) recutOrderTop
       hs1s hss2 (recutDepthBandPin hd1 M hlog)
       (fluxCorrectedCoeffOn M L m (originCube d m) omega)
-      ((Annealed.sigmaBar M m : ℝ)) (Annealed.sigmaBar M m).2 g u v
+      ((Annealed.sigmaBar M m : ℝ)) (Annealed.sigmaBar M m).property g u v
       hg2 hu hv hzero
-      (recutPinnedE1Flux M L omega m (homK M) (Annealed.sigmaBar M m).2
+      (recutPinnedE1Flux M L omega m (homK M) (Annealed.sigmaBar M m).property
         (recutOrderBase M hlog))
-      (recutPinnedE2Flux M L omega m (homK M) (Annealed.sigmaBar M m).2
+      (recutPinnedE2Flux M L omega m (homK M) (Annealed.sigmaBar M m).property
         (recutOrderBase M hlog))
       (recutPinnedDg m recutOrderTop (recutExponent d hd1) g)
       (printedLocalEnergy (fluxCorrectedCoeffOn M L m (originCube d m) omega) u)
@@ -210,9 +210,9 @@ theorem supClauseProducerAtBudgeted_holds (d : ℕ) (cstar : ℝ) :
       ((centeredCubeFluxDifferenceL2Field m
         (fluxCorrectedCoeffOn M L m (originCube d m) omega)
         ((Annealed.sigmaBar M m : ℝ)) u v).toField)
-      (recutPinnedE1Flux_nonneg M L omega m (homK M) (Annealed.sigmaBar M m).2
+      (recutPinnedE1Flux_nonneg M L omega m (homK M) (Annealed.sigmaBar M m).property
         (recutOrderBase M hlog))
-      (recutPinnedE2Flux_nonneg M L omega m (homK M) (Annealed.sigmaBar M m).2
+      (recutPinnedE2Flux_nonneg M L omega m (homK M) (Annealed.sigmaBar M m).property
         (recutOrderBase M hlog))
       (recutPinnedDg_nonneg m recutOrderTop (recutExponent d hd1) g)
       (fun R => printedLocalEnergy_nonneg _ _ R) (fun _ => le_rfl)
@@ -225,7 +225,7 @@ theorem supClauseProducerAtBudgeted_holds (d : ℕ) (cstar : ℝ) :
       (fun R => printedLocalEnergy_nonneg _ _ R) hle
     have hstep2 := hstep1.mono_ccg
       (le_max_right (recutPinnedCcgFlux d (recutExponent d hd1)) _) hs hss2
-      (recutPinnedE1Flux_nonneg M L omega m (homK M) (Annealed.sigmaBar M m).2
+      (recutPinnedE1Flux_nonneg M L omega m (homK M) (Annealed.sigmaBar M m).property
         (recutOrderBase M hlog))
       (recutPinnedDg_nonneg m recutOrderTop (recutExponent d hd1) g)
       (fun R => printedLocalEnergy_nonneg _ _ R)

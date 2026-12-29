@@ -79,7 +79,7 @@ theorem sigmaBar_le_four_mul_sigmaBar (M : ABKModel d) {m0 : ℤ}
     {Ecap : {E : ℝ // 1 ≤ E}} (hS : Algsuperdiff.Frozen.Section3.inductionState M m0 Ecap)
     {n' m : ℤ} (hnm : n' ≤ m) (hm : m ≤ m0) :
     (Annealed.sigmaBar M n' : ℝ) ≤ 4 * (Annealed.sigmaBar M m : ℝ) := by
-  have hsm : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).2
+  have hsm : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).property
   have hidx : (n' + 2) - 2 = n' := by ring
   have hratio := Annular.sigmaBar_ratio_le_four M hS (n := n' + 2) (m := m)
     (by linarith only [hnm]) hm

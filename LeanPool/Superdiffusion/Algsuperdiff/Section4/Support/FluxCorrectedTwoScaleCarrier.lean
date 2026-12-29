@@ -155,7 +155,7 @@ theorem parentTruncatedTwo_fluxCorrected_eq_ofReal_representative [NeZero d]
           (isotropicComparatorMatrix (Annealed.sigmaBar M m)) omega) :
     Ch02.parentTruncatedHomogenizationErrorInfinityTwoScalar (originCube d m) n hn
         (fluxCorrectedCoeffOn M L m (originCube d m) omega)
-        ((Annealed.sigmaBar M m : ℝ)) (Annealed.sigmaBar M m).2 t =
+        ((Annealed.sigmaBar M m : ℝ)) (Annealed.sigmaBar M m).property t =
       ENNReal.ofReal (fluxCorrectedTwoScaleErrorFunctional M L m n t.val omega) := by
   have hscale : ∀ k : ℤ, k ≤ (originCube d m).scale →
       Ch02.maxDescendantNormalizedBlockResponseAtScale (originCube d m) k
@@ -245,7 +245,7 @@ theorem ae_forall_parentTruncatedTwo_fluxCorrected_eq_representative [NeZero d]
       ∀ L : ℤ, m ≤ L → ∀ t : FractionalOrder,
         Ch02.parentTruncatedHomogenizationErrorInfinityTwoScalar (originCube d m) n hn
             (fluxCorrectedCoeffOn M L m (originCube d m) omega)
-            ((Annealed.sigmaBar M m : ℝ)) (Annealed.sigmaBar M m).2 t =
+            ((Annealed.sigmaBar M m : ℝ)) (Annealed.sigmaBar M m).property t =
           ENNReal.ofReal
             (fluxCorrectedTwoScaleErrorRepresentative M L m n ⟨t.val, t.property.1⟩ omega) := by
   have hall : ∀ᵐ omega ∂(Cutoff.cutoffSampleLaw M).toMeasure,

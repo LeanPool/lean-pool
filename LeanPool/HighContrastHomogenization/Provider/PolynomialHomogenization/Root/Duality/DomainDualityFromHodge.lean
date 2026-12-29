@@ -83,11 +83,11 @@ theorem negSobolevNorm_add_le (V : Set (Vec d)) (s : ℝ) (F G : Vec d → Vec d
       negSobolevNorm V s F + negSobolevNorm V s G := by
   unfold negSobolevNorm
   refine iSup_le fun psi => ?_
-  refine (dualPairing_add_le V F G psi.1).trans ?_
+  refine (dualPairing_add_le V F G psi.val).trans ?_
   exact add_le_add (le_iSup (fun t : {ψ : Vec d → Vec d //
-      IsLocalVecTest V ψ ∧ hsNormSq V s ψ ≤ 1} => dualPairing V F t.1) psi)
+      IsLocalVecTest V ψ ∧ hsNormSq V s ψ ≤ 1} => dualPairing V F t.val) psi)
     (le_iSup (fun t : {ψ : Vec d → Vec d //
-      IsLocalVecTest V ψ ∧ hsNormSq V s ψ ≤ 1} => dualPairing V G t.1) psi)
+      IsLocalVecTest V ψ ∧ hsNormSq V s ψ ≤ 1} => dualPairing V G t.val) psi)
 
 /-- The physical comparison flux is the sum of the gradient difference and the
 identity-reference flux defect. -/

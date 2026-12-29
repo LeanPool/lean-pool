@@ -422,7 +422,7 @@ theorem responseJ_injection_priced_ae_forall_loads (d : ℕ) :
   let : NeZero d := neZero_of_abkModel M
   set n : ℤ := Q.scale - (hgap : ℤ) with hndef
   have hnQ : n ≤ Q.scale := by rw [hndef]; omega
-  have hE1 : (1 : ℝ) ≤ (E : ℝ) := E.2
+  have hE1 : (1 : ℝ) ≤ (E : ℝ) := E.property
   have hE0 : (0 : ℝ) < (E : ℝ) := lt_of_lt_of_le one_pos hE1
   have hgamma1 : M.gamma ≤ 1 := by
     have hinv : ((E : ℝ))⁻¹ ≤ 1 := by rw [inv_le_one₀ hE0]; exact hE1
@@ -433,8 +433,8 @@ theorem responseJ_injection_priced_ae_forall_loads (d : ℕ) :
   obtain ⟨hquarter, -, -, -, -⟩ :=
     hcont M m0 E hm0 hstate hCE hgammaE n (n - 1) (by omega) hnm0
   have hsigp : (0 : ℝ) < ((Annealed.sigmaBar M (n - 1) : ℝ)) :=
-    (Annealed.sigmaBar M (n - 1)).2
-  have hsign : (0 : ℝ) < ((Annealed.sigmaBar M n : ℝ)) := (Annealed.sigmaBar M n).2
+    (Annealed.sigmaBar M (n - 1)).property
+  have hsign : (0 : ℝ) < ((Annealed.sigmaBar M n : ℝ)) := (Annealed.sigmaBar M n).property
   have hquart : ((Annealed.sigmaBar M n : ℝ))⁻¹ ≤
       4 * ((Annealed.sigmaBar M (n - 1) : ℝ))⁻¹ := by
     have hpos4 : (0 : ℝ) < 1 / 4 * ((Annealed.sigmaBar M (n - 1) : ℝ)) := by

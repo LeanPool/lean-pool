@@ -260,7 +260,7 @@ theorem profilePrimalWeakQuantity_le_weakValueSharp_of_block_at_level [NeZero d]
     ← ENNReal.ofReal_add (add_nonneg hW10 hW20) hW30] at hM
   rw [hloadP, hloadQ, Response.profilePrimalWeakQuantity_eq]
   refine le_trans
-    (ENNReal.pow_le_pow_left (le_trans hweak hM)) ?_
+    (pow_le_pow_left (le_trans hweak hM) _) ?_
   rw [weakValueBoundSharpIsotropyAt, loadScaleOfScalar,
     ENNReal.ofReal_pow (add_nonneg (add_nonneg hW10 hW20) hW30)]
 
@@ -465,7 +465,7 @@ theorem profileAdjointWeakQuantity_le_weakValueSharp_of_block_at_level [NeZero d
     ← ENNReal.ofReal_add (add_nonneg hW10 hW20) hW30] at hM
   rw [hloadP, hloadQ, Response.profileAdjointWeakQuantity_eq]
   refine le_trans
-    (ENNReal.pow_le_pow_left (le_trans hweak hM)) ?_
+    (pow_le_pow_left (le_trans hweak hM) _) ?_
   rw [weakValueBoundSharpIsotropyAt, loadScaleOfScalar,
     ENNReal.ofReal_pow (add_nonneg (add_nonneg hW10 hW20) hW30)]
 

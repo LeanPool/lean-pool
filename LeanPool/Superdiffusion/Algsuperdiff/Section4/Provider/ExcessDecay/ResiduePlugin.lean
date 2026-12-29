@@ -827,7 +827,7 @@ theorem exists_flushResidue_le_displayLegs_of_epsPin_errorWeighted (d : ℕ) [Ne
   have hHs0 : 0 ≤ Hs := ENNReal.toReal_nonneg
   have hHn0 : 0 ≤ Hn := ENNReal.toReal_nonneg
   have hS00 : 0 ≤ S0 := abs_nonneg _
-  have hsig : (0 : ℝ) < sig := (Annealed.sigmaBar M (n + 3)).2
+  have hsig : (0 : ℝ) < sig := (Annealed.sigmaBar M (n + 3)).property
   have hsiginv0 : (0 : ℝ) ≤ sig⁻¹ := inv_nonneg.mpr hsig.le
   have hS40 : 0 ≤ S4 := Real.rpow_nonneg hs.le _
   have hS60 : 0 ≤ S6 := Real.rpow_nonneg hs.le _

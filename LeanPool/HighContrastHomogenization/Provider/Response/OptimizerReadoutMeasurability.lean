@@ -84,7 +84,7 @@ theorem optimizerStateReadout_congr {U : Book.Ch02.Domain d}
 bounded cell, with reciprocal constants. -/
 theorem exists_srcAEE (U : Book.Ch02.Domain d)
     (hUbdd : IsBoundedDomain (U : Set (Vec d))) (b : Source.Coarse.Carrier d) :
-    ∃ eps : ℝ, 0 < eps ∧ IsAEEllipticFieldOn eps eps⁻¹ (U : Set (Vec d)) b.1 :=
+    ∃ eps : ℝ, 0 < eps ∧ IsAEEllipticFieldOn eps eps⁻¹ (U : Set (Vec d)) b.val :=
   Recurrence.exists_source_isAEEllipticFieldOn U.measurableSet hUbdd b
 
 /-- The normalized lower ellipticity constant of a coarse-source field on the
@@ -109,7 +109,7 @@ theorem srcLam_le_inv (U : Book.Ch02.Domain d)
 theorem srcLam_isAEElliptic (U : Book.Ch02.Domain d)
     (hUbdd : IsBoundedDomain (U : Set (Vec d))) (b : Source.Coarse.Carrier d) :
     IsAEEllipticFieldOn (srcLam U hUbdd b) (srcLam U hUbdd b)⁻¹
-      (U : Set (Vec d)) b.1 := by
+      (U : Set (Vec d)) b.val := by
   obtain ⟨hUmeas, hmeas, hell⟩ := (exists_srcAEE U hUbdd b).choose_spec.2
   refine ⟨hUmeas, hmeas, ?_⟩
   have hpos : 0 < srcLam U hUbdd b := srcLam_pos U hUbdd b
@@ -125,7 +125,7 @@ cell. -/
 def sourceCoeffOn (U : Book.Ch02.Domain d)
     (hUbdd : IsBoundedDomain (U : Set (Vec d))) (b : Source.Coarse.Carrier d) :
     Book.Ch02.CoeffOn U where
-  toCoeffField := b.1
+  toCoeffField := b.val
   lam := srcLam U hUbdd b
   Lam := (srcLam U hUbdd b)⁻¹
   lam_pos := srcLam_pos U hUbdd b
@@ -159,14 +159,14 @@ theorem measurable_sourceOptimizerStateReadout_local {U : Book.Ch02.Domain d}
   let : MeasurableSpace (Source.Coarse.Carrier d) :=
     Source.Coarse.localSigma (U : Set (Vec d)) hUopen.measurableSet
   set slice : ℕ → Set (Source.Coarse.Carrier d) :=
-    fun k => {b | AEEQuantitativeEllipticSlice (U : Set (Vec d)) k b.1} with hslice
+    fun k => {b | AEEQuantitativeEllipticSlice (U : Set (Vec d)) k b.val} with hslice
   set covered : Set (Source.Coarse.Carrier d) := ⋃ k : ℕ, slice k with hcovered
   set cover : Option ℕ → Set (Source.Coarse.Carrier d) := fun n =>
     match n with
     | none => coveredᶜ
     | some k => slice k with hcoverdef
   set f : (n : Option ℕ) → cover n → ℝ := fun _ b =>
-    sourceOptimizerStateReadout U hUbdd p q alpha eta b.1 with hf
+    sourceOptimizerStateReadout U hUbdd p q alpha eta b.val with hf
   have hagree : ∀ (m n : Option ℕ) (b : Source.Coarse.Carrier d)
       (hbm : b ∈ cover m) (hbn : b ∈ cover n), f m ⟨b, hbm⟩ = f n ⟨b, hbn⟩ := by
     intro _ _ _ _ _
@@ -193,7 +193,7 @@ theorem measurable_sourceOptimizerStateReadout_local {U : Book.Ch02.Domain d}
           funext b
           exact absurd (Set.mem_iUnion.mpr
             (Recurrence.exists_source_aeeQuantitativeEllipticSlice hUopen.measurableSet hUbdd
-              (b : Source.Coarse.Carrier d))) b.2
+              (b : Source.Coarse.Carrier d))) b.property
         rw [hzero]
         exact measurable_const
     | some k =>
@@ -214,7 +214,7 @@ theorem measurable_sourceOptimizerStateReadout_local {U : Book.Ch02.Domain d}
         exact measurable_integral_weighted_optimizerBlockState hUopen hUfin hvol
           (A := fun x : cover (some k) =>
             Source.Coarse.coarseToRegular (x : Source.Coarse.Carrier d))
-          (fun x => x.2) hEntry
+          (fun x => x.property) hEntry
           (fun x => sourceCoeffOn U hUbdd (x : Source.Coarse.Carrier d))
           (fun _ => rfl) p q alpha heta
   have hEq : sourceOptimizerStateReadout U hUbdd p q alpha eta =

@@ -66,14 +66,14 @@ theorem measurable_coeffSpace_of_slicewise {U : Book.Ch02.Domain d}
     let : MeasurableSpace (Source.Coarse.Carrier d) :=
       Source.Coarse.localSigma (U : Set (Vec d)) hUopen.measurableSet
     set slice : ℕ → Set (Source.Coarse.Carrier d) :=
-      fun k => {b | AEEQuantitativeEllipticSlice (U : Set (Vec d)) k b.1} with hslicedef
+      fun k => {b | AEEQuantitativeEllipticSlice (U : Set (Vec d)) k b.val} with hslicedef
     set covered : Set (Source.Coarse.Carrier d) := ⋃ k : ℕ, slice k with hcovered
     set cover : Option ℕ → Set (Source.Coarse.Carrier d) := fun n =>
       match n with
       | none => coveredᶜ
       | some k => slice k with hcoverdef
     set f : (n : Option ℕ) → cover n → ℝ := fun _ b =>
-      R (sourceCoeffOn U hUbdd b.1) with hf
+      R (sourceCoeffOn U hUbdd b.val) with hf
     have hagree : ∀ (m n : Option ℕ) (b : Source.Coarse.Carrier d)
         (hbm : b ∈ cover m) (hbn : b ∈ cover n), f m ⟨b, hbm⟩ = f n ⟨b, hbn⟩ := by
       intro _ _ _ _ _
@@ -100,7 +100,7 @@ theorem measurable_coeffSpace_of_slicewise {U : Book.Ch02.Domain d}
             funext b
             exact absurd (Set.mem_iUnion.mpr
               (Recurrence.exists_source_aeeQuantitativeEllipticSlice hUopen.measurableSet hUbdd
-                (b : Source.Coarse.Carrier d))) b.2
+                (b : Source.Coarse.Carrier d))) b.property
           rw [hzero]
           exact measurable_const
       | some k =>
@@ -120,7 +120,7 @@ theorem measurable_coeffSpace_of_slicewise {U : Book.Ch02.Domain d}
                 hUopen.measurableSet).comp measurable_subtypeVal)
           exact hslice k (cover (some k)) inferInstance
             (fun x => Source.Coarse.coarseToRegular (x : Source.Coarse.Carrier d))
-            (fun x => x.2) hEntry
+            (fun x => x.property) hEntry
             (fun x => sourceCoeffOn U hUbdd (x : Source.Coarse.Carrier d)) (fun _ => rfl)
     have hEq : (fun b : Source.Coarse.Carrier d => R (sourceCoeffOn U hUbdd b)) =
         Set.liftCover cover f hagree hcover := by

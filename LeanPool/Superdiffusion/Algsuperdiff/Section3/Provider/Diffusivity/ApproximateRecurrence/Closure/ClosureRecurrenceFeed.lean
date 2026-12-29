@@ -129,8 +129,8 @@ private theorem feed_pair (M : ABKModel d) {m0 : ℤ} {Ec : {E : ℝ // 1 ≤ E}
         (Annealed.sigmaBar M m : ℝ) := by
   have hgamma0 : (0 : ℝ) < M.gamma := M.shellPrefix.gamma_pos
   have hcstar0 : (0 : ℝ) < Disorder.cstar M := (Disorder.cstar_characterization M).1
-  have hsig : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).2
-  have hsigm : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).2
+  have hsig : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).property
+  have hsigm : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).property
   have hcap0 : (0 : ℝ) ≤ shellIncrementCap := shellIncrementCap_pos.le
   set h : ℕ := (m - n).toNat with hdef
   have hh : (h : ℤ) = m - n := Int.toNat_of_nonneg (by omega)

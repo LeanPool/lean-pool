@@ -320,7 +320,7 @@ theorem volume_anchorWindowInner_ne_zero {n m : ℤ} {x z : Vec d}
   intro hzero
   have hchild := measure_mono (μ := (volume : Measure (Vec d)))
     (child_subset_anchorWindowInner hgeom)
-  rw [hzero, le_zero_iff] at hchild
+  rw [hzero, nonpos_iff_eq_zero] at hchild
   exact volume_image_add_openCubeSet_ne_zero x (originCube d n) hchild
 
 /-- Both windows have finite volume. -/

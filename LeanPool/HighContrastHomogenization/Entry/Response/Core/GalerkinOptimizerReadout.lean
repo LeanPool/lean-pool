@@ -103,7 +103,7 @@ theorem responseCellMuCandidate_sub_constant_mem
       (responseCellMuHilbert hvol a).correctionSpace.correctionSpace := by
   rw [correctionSpace_responseCellMuHilbert, constantField_responseCellMuHilbert,
     Selection.cellMuCandidate, add_sub_cancel_left]
-  exact (canonicalMuCorrectionGeneratorEmbedding U Y).2
+  exact (canonicalMuCorrectionGeneratorEmbedding U Y).property
 
 theorem quadraticEnergy_responseCellMuCandidate
     {U : Set (Vec d)} [IsFiniteMeasure (volumeMeasureOn U)] {k : ℕ}
@@ -595,14 +595,18 @@ theorem ae_toFullBlockVec_canonicalOptimizerBlockState
         [Book.Ch02.doubledMuMinimizer_negLeft_eq_canonicalGradient U aU p q hX]
         with x hx
       change (canonicalOptimizerBlockState U aU p q x).1 i = _
-      rw [canonicalOptimizerBlockState, ← hx]
+      rw [canonicalOptimizerBlockState]
+      dsimp only
+      rw [← hx]
       rfl
   | inr i =>
       filter_upwards
         [Book.Ch02.doubledMuMinimizer_neg_left_extracts_canonicalMaximizerFlux U aU p q hX]
         with x hx
       change (canonicalOptimizerBlockState U aU p q x).2 i = _
-      rw [canonicalOptimizerBlockState, ← hx]
+      rw [canonicalOptimizerBlockState]
+      dsimp only
+      rw [← hx]
       rfl
 
 /-- Weighted coordinates of the canonical optimizer are the sum of an inner-product readout and

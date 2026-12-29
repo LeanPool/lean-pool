@@ -76,7 +76,7 @@ variable {d : ℕ}
 /-- No nonemptiness enters — at the empty index set the left side is `0`. -/
 theorem ofReal_fmax_le_iSup {iota : Type*} {S : Finset iota} {T : Set iota}
     (hST : ∀ i ∈ S, i ∈ T) (f : iota → ℝ) :
-    ENNReal.ofReal (Proportion.fmax S f) ≤ ⨆ i : ↥T, ENNReal.ofReal (f i.1) := by
+    ENNReal.ofReal (Proportion.fmax S f) ≤ ⨆ i : ↥T, ENNReal.ofReal (f i.val) := by
   classical
   rcases S.eq_empty_or_nonempty with rfl | hne
   · rw [Proportion.fmax_empty, ENNReal.ofReal_zero]
@@ -88,7 +88,7 @@ theorem ofReal_fmax_le_iSup {iota : Type*} {S : Finset iota} {T : Set iota}
     rw [hval]
     rcases le_total 0 (f i) with h | h
     · rw [max_eq_left h]
-      exact le_iSup (fun k : ↥T => ENNReal.ofReal (f k.1)) ⟨i, hST i hi⟩
+      exact le_iSup (fun k : ↥T => ENNReal.ofReal (f k.val)) ⟨i, hST i hi⟩
     · rw [max_eq_right h, ENNReal.ofReal_zero]
       exact zero_le
 
@@ -129,7 +129,7 @@ theorem ofReal_annularErrorLatticeMax_le (M : ABKModel d) (s : {s : ℝ // 0 < s
     ENNReal.ofReal (annularErrorLatticeMax M s omega j n)
       ≤ ⨆ v : ↥(Support.latticeAnnulusSet d n j (j - 1)),
           ENNReal.ofReal (Support.annularErrorObservable M n s
-            (Cutoff.translateCutoffSample (Support.triadicLatticePoint n v.1) omega) ^ 2) :=
+            (Cutoff.translateCutoffSample (Support.triadicLatticePoint n v.val) omega) ^ 2) :=
   ofReal_fmax_le_iSup (fun _v hv => (Proportion.mem_latticeAnnulusFinset_iff hn).mp hv) _
 
 /-! ## Part D -- the `hG1bdom` slot -/
@@ -141,7 +141,7 @@ def shellBlockLatticeAtom (M : ABKModel d) (m : ℤ) (omega : Cutoff.CutoffSampl
   ENNReal.ofReal ((3 : ℝ) ^ ((2 - M.gamma) * (k : ℝ))) *
     ⨆ v : ↥(Support.latticeCubeSet d k m),
       ENNReal.ofReal (Support.shellW2InfNormAt
-        (Support.triadicLatticePoint k v.1) k (omega.val k))
+        (Support.triadicLatticePoint k v.val) k (omega.val k))
 
 /-- The `n`-slot of the display's fourth term. -/
 def clauseOneTermFourSlot (M : ABKModel d) (m : ℤ) (s : {s : ℝ // 0 < s})
@@ -252,7 +252,7 @@ theorem ofReal_shellBlockLatticeReal_sq_le (M : ABKModel d) (m : ℤ)
     ENNReal.ofReal (shellBlockLatticeReal M m omega k ^ 2)
       ≤ shellBlockLatticeAtom M m omega k ^ 2 := by
   rw [ENNReal.ofReal_pow (shellBlockLatticeReal_nonneg M m omega k) 2]
-  exact ENNReal.pow_le_pow_left (ofReal_shellBlockLatticeReal_le M m omega hk)
+  exact pow_le_pow_left (ofReal_shellBlockLatticeReal_le M m omega hk) 2
 
 /-! ## Part F -- the display with both slots discharged -/
 

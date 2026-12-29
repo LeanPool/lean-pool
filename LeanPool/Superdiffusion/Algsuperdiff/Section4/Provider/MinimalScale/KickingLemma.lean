@@ -177,10 +177,10 @@ theorem pref_le_two_mul_envSeven (M : ABKModel d) (s : {s : ℝ // 0 < s})
     (hs1 : (s : ℝ) ≤ 1) :
     (Real.sqrt (Disorder.cstar M))⁻¹ * ((s : ℝ))⁻¹ * Real.sqrt M.gamma ≤
       2 * ((Disorder.cstar M)⁻¹ * ((Real.sqrt (s : ℝ)) ^ (7 : ℕ))⁻¹ * Real.sqrt M.gamma) := by
-  obtain ⟨hsq0, -, hinv2⟩ := sqrt_window_facts s.2 hs1
+  obtain ⟨hsq0, -, hinv2⟩ := sqrt_window_facts s.property hs1
   have hcs : (0 : ℝ) < Disorder.cstar M := (Disorder.cstar_characterization M).1
   have h27 : ((Real.sqrt (s : ℝ)) ^ (2 : ℕ))⁻¹ ≤ ((Real.sqrt (s : ℝ)) ^ (7 : ℕ))⁻¹ :=
-    inv_pow_sqrt_le s.2 hs1 (by norm_num)
+    inv_pow_sqrt_le s.property hs1 (by norm_num)
   calc (Real.sqrt (Disorder.cstar M))⁻¹ * ((s : ℝ))⁻¹ * Real.sqrt M.gamma
       = (Real.sqrt (Disorder.cstar M))⁻¹ * ((Real.sqrt (s : ℝ)) ^ (2 : ℕ))⁻¹ *
           Real.sqrt M.gamma := by rw [hinv2]
@@ -205,9 +205,9 @@ theorem pref_mul_inv_five_le (M : ABKModel d) (s : {s : ℝ // 0 < s}) (hs1 : (s
     (Real.sqrt (Disorder.cstar M))⁻¹ * ((s : ℝ))⁻¹ * Real.sqrt M.gamma *
         ((Real.sqrt (s : ℝ)) ^ (5 : ℕ))⁻¹ ≤
       2 * ((Disorder.cstar M)⁻¹ * ((Real.sqrt (s : ℝ)) ^ (7 : ℕ))⁻¹ * Real.sqrt M.gamma) := by
-  have hid := inv_mul_inv_pow_sqrt s.2 5
+  have hid := inv_mul_inv_pow_sqrt s.property 5
   have hcs : (0 : ℝ) < Disorder.cstar M := (Disorder.cstar_characterization M).1
-  obtain ⟨hsq0, -, -⟩ := sqrt_window_facts s.2 hs1
+  obtain ⟨hsq0, -, -⟩ := sqrt_window_facts s.property hs1
   have hstep : (Real.sqrt (Disorder.cstar M))⁻¹ * ((s : ℝ))⁻¹ * Real.sqrt M.gamma *
       ((Real.sqrt (s : ℝ)) ^ (5 : ℕ))⁻¹
       = (Real.sqrt (Disorder.cstar M))⁻¹ * ((Real.sqrt (s : ℝ)) ^ (7 : ℕ))⁻¹ *
@@ -229,9 +229,9 @@ theorem pref_mul_inv_seven_le (M : ABKModel d) (s : {s : ℝ // 0 < s}) (hs1 : (
     (Real.sqrt (Disorder.cstar M))⁻¹ * ((s : ℝ))⁻¹ * Real.sqrt M.gamma *
         ((Real.sqrt (s : ℝ)) ^ (7 : ℕ))⁻¹ ≤
       2 * ((Disorder.cstar M)⁻¹ * ((Real.sqrt (s : ℝ)) ^ (9 : ℕ))⁻¹ * Real.sqrt M.gamma) := by
-  have hid := inv_mul_inv_pow_sqrt s.2 7
+  have hid := inv_mul_inv_pow_sqrt s.property 7
   have hcs : (0 : ℝ) < Disorder.cstar M := (Disorder.cstar_characterization M).1
-  obtain ⟨hsq0, -, -⟩ := sqrt_window_facts s.2 hs1
+  obtain ⟨hsq0, -, -⟩ := sqrt_window_facts s.property hs1
   have hstep : (Real.sqrt (Disorder.cstar M))⁻¹ * ((s : ℝ))⁻¹ * Real.sqrt M.gamma *
       ((Real.sqrt (s : ℝ)) ^ (7 : ℕ))⁻¹
       = (Real.sqrt (Disorder.cstar M))⁻¹ * ((Real.sqrt (s : ℝ)) ^ (9 : ℕ))⁻¹ *
@@ -254,7 +254,7 @@ theorem envSeven_le_envNine (M : ABKModel d) (s : {s : ℝ // 0 < s}) (hs1 : (s 
       (Disorder.cstar M)⁻¹ * ((Real.sqrt (s : ℝ)) ^ (9 : ℕ))⁻¹ * Real.sqrt M.gamma := by
   have hcs : (0 : ℝ) < Disorder.cstar M := (Disorder.cstar_characterization M).1
   have h79 : ((Real.sqrt (s : ℝ)) ^ (7 : ℕ))⁻¹ ≤ ((Real.sqrt (s : ℝ)) ^ (9 : ℕ))⁻¹ :=
-    inv_pow_sqrt_le s.2 hs1 (by norm_num)
+    inv_pow_sqrt_le s.property hs1 (by norm_num)
   refine mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left h79 ?_) (Real.sqrt_nonneg _)
   exact inv_nonneg.2 hcs.le
 
@@ -262,14 +262,14 @@ theorem envSeven_le_envNine (M : ABKModel d) (s : {s : ℝ // 0 < s}) (hs1 : (s 
 theorem envNine_nonneg (M : ABKModel d) (s : {s : ℝ // 0 < s}) :
     0 ≤ (Disorder.cstar M)⁻¹ * ((Real.sqrt (s : ℝ)) ^ (9 : ℕ))⁻¹ * Real.sqrt M.gamma := by
   have hcs : (0 : ℝ) < Disorder.cstar M := (Disorder.cstar_characterization M).1
-  have hsq0 : (0 : ℝ) < Real.sqrt (s : ℝ) := Real.sqrt_pos.2 s.2
+  have hsq0 : (0 : ℝ) < Real.sqrt (s : ℝ) := Real.sqrt_pos.2 s.property
   positivity
 
 /-- Positivity of the printed envelope. -/
 theorem envSeven_nonneg (M : ABKModel d) (s : {s : ℝ // 0 < s}) :
     0 ≤ (Disorder.cstar M)⁻¹ * ((Real.sqrt (s : ℝ)) ^ (7 : ℕ))⁻¹ * Real.sqrt M.gamma := by
   have hcs : (0 : ℝ) < Disorder.cstar M := (Disorder.cstar_characterization M).1
-  have hsq0 : (0 : ℝ) < Real.sqrt (s : ℝ) := Real.sqrt_pos.2 s.2
+  have hsq0 : (0 : ℝ) < Real.sqrt (s : ℝ) := Real.sqrt_pos.2 s.property
   positivity
 
 /-! ## 3. The two coordination bridges -/
@@ -290,7 +290,7 @@ theorem inner_le_scoreG1b (M : ABKModel d) {i k : ℤ} (hik : i ≤ k)
     (omega : Cutoff.CutoffSample d) :
     ENNReal.ofReal (Real.rpow (3 : ℝ) ((2 - M.gamma) * (i : ℝ))) *
         ⨆ v : ↥(latticeCubeSet d i k),
-          ENNReal.ofReal (shellW2InfNormAt (triadicLatticePoint i v.1) i (omega.val i)) ≤
+          ENNReal.ofReal (shellW2InfNormAt (triadicLatticePoint i v.val) i (omega.val i)) ≤
       ENNReal.ofReal (Proportion.scoreG1b M k i omega) := by
   rw [ENNReal.mul_iSup]
   refine iSup_le fun v => ?_
@@ -298,7 +298,7 @@ theorem inner_le_scoreG1b (M : ABKModel d) {i k : ℤ} (hik : i ≤ k)
   refine ENNReal.ofReal_le_ofReal ?_
   exact Proportion.le_fmax
     (f := fun v => Proportion.atomG1b M i (triadicLatticePoint i v) omega)
-    ((Proportion.mem_latticeCubeFinset_iff hik).2 v.2)
+    ((Proportion.mem_latticeCubeFinset_iff hik).2 v.property)
 
 /-- The weight-spelling identity of the `D₃` bridge. -/
 theorem three_rpow_quarter_eq_stepThreeWt (a : ℝ) (t : ℤ) :
@@ -319,7 +319,7 @@ theorem dThree_le_ofReal_mul_hessInnerE (M : ABKModel d) (s : {s : ℝ // 0 < s}
         hessInnerE M ((s : ℝ) / 4) k omega := by
   rw [dThree, hessInnerE]
   refine mul_le_mul_right (tsum_le_tsum fun n => ?_) _
-  rw [three_rpow_quarter_eq_stepThreeWt (s : ℝ) (k - n.1)]
+  rw [three_rpow_quarter_eq_stepThreeWt (s : ℝ) (k - n.val)]
   refine mul_le_mul_right (Finset.sum_le_sum fun i hi => ?_) _
   have hik : i ≤ k := (Finset.mem_Icc.1 hi).2
   exact inner_le_scoreG1b M hik omega
@@ -370,7 +370,7 @@ theorem dThree_ne_top (M : ABKModel d) (s : {s : ℝ // 0 < s}) {n m : ℤ}
     {k : ℤ} (hk : k ∈ Finset.Icc n m) :
     dThree M s k omega ≠ (⊤ : ℝ≥0∞) := by
   have halpha : (0 : ℝ) < (s : ℝ) / 4 := by
-    have := s.2
+    have := s.property
     linarith only [this]
   refine ne_top_of_le_ne_top ?_ (dThree_le_ofReal_mul_hessInnerE M s k omega)
   exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top (hessInnerE_ne_top M halpha hfin hk)
@@ -380,7 +380,7 @@ theorem dThree_ne_top (M : ABKModel d) (s : {s : ℝ // 0 < s}) {n m : ℤ}
 /-- The `D₂` prefactor is nonnegative. -/
 theorem jPref_nonneg (M : ABKModel d) (s : {s : ℝ // 0 < s}) :
     0 ≤ (Real.sqrt (Disorder.cstar M))⁻¹ * ((s : ℝ))⁻¹ * Real.sqrt M.gamma := by
-  have hs0 : (0 : ℝ) < (s : ℝ) := s.2
+  have hs0 : (0 : ℝ) < (s : ℝ) := s.property
   positivity
 
 /-- The real reading of `D₂(k)`: the printed prefactor times `D-s23`'s inner sum. -/
@@ -404,7 +404,7 @@ theorem dThree_toReal_le (M : ABKModel d) (s : {s : ℝ // 0 < s}) {n m : ℤ}
       (Real.sqrt (Disorder.cstar M))⁻¹ * ((s : ℝ))⁻¹ * Real.sqrt M.gamma *
         hessInner M ((s : ℝ) / 4) k omega := by
   have halpha : (0 : ℝ) < (s : ℝ) / 4 := by
-    have := s.2
+    have := s.property
     linarith only [this]
   have hne : ENNReal.ofReal
       ((Real.sqrt (Disorder.cstar M))⁻¹ * ((s : ℝ))⁻¹ * Real.sqrt M.gamma) *

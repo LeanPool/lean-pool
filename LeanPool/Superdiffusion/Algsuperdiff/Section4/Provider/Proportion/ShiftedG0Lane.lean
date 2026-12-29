@@ -535,7 +535,7 @@ theorem exists_ratioTail_eventG0_uniform_shift (d : ℕ) : ∃ r : ℕ, 1 ≤ r 
     Algsuperdiff.Section3.Provider.Disorder.cstar_le_three_halves M
   have hg0 : 0 < M.gamma := M.shellPrefix.gamma_pos
   have hg4 : M.gamma ≤ 1 / 4 := M.shellPrefix.gamma_le_quarter
-  have hE0 : (0 : ℝ) < (E : ℝ) := lt_of_lt_of_le zero_lt_one E.2
+  have hE0 : (0 : ℝ) < (E : ℝ) := lt_of_lt_of_le zero_lt_one E.property
   have hgne : M.gamma ≠ 0 := ne_of_gt hg0
   have hcsne : Disorder.cstar M ≠ 0 := ne_of_gt hcs0
   have hCcgne : Support.cgEllipLowerConstant d ≠ 0 := ne_of_gt hCcg0

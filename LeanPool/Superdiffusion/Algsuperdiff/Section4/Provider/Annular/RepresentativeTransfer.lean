@@ -138,7 +138,7 @@ def clauseOneTermOne (M : ABKModel d) (m : ℤ) (s : {s : ℝ // 0 < s})
     ENNReal.ofReal ((3 : ℝ) ^ (-(s : ℝ) * ((m - n.val : ℤ) : ℝ))) *
       ⨆ v : ↥(Support.latticeAnnulusSet d n.val j.val (j.val - 1)),
         ENNReal.ofReal (Support.annularErrorObservable M n.val s
-          (Cutoff.translateCutoffSample (Support.triadicLatticePoint n.val v.1)
+          (Cutoff.translateCutoffSample (Support.triadicLatticePoint n.val v.val)
             omega) ^ 2)
 
 /-- The squared shell-gradient sum forming the third term of the annular bound. -/
@@ -157,7 +157,7 @@ def clauseOneTermFour (M : ABKModel d) (m : ℤ) (s : {s : ℝ // 0 < s})
         (ENNReal.ofReal ((3 : ℝ) ^ ((2 - M.gamma) * (k : ℝ))) *
           ⨆ v : ↥(Support.latticeCubeSet d k m),
             ENNReal.ofReal (Support.shellW2InfNormAt
-              (Support.triadicLatticePoint k v.1) k (omega.val k))) ^ (2 : ℕ)
+              (Support.triadicLatticePoint k v.val) k (omega.val k))) ^ (2 : ℕ)
 
 /-! ## Part C -- the two provable dominations -/
 
@@ -173,7 +173,7 @@ theorem ofReal_annDouble_le_clauseOneTermOne (M : ABKModel d) (m : ℤ)
       ENNReal.ofReal (E2 j n)
         ≤ ⨆ v : ↥(Support.latticeAnnulusSet d n j (j - 1)),
             ENNReal.ofReal (Support.annularErrorObservable M n s
-              (Cutoff.translateCutoffSample (Support.triadicLatticePoint n v.1)
+              (Cutoff.translateCutoffSample (Support.triadicLatticePoint n v.val)
                 omega) ^ 2)) :
     ENNReal.ofReal
         (annDouble m
@@ -184,7 +184,7 @@ theorem ofReal_annDouble_le_clauseOneTermOne (M : ABKModel d) (m : ℤ)
     (H := fun j n => ENNReal.ofReal ((3 : ℝ) ^ (-(s : ℝ) * ((m - n : ℤ) : ℝ))) *
       ⨆ v : ↥(Support.latticeAnnulusSet d n j (j - 1)),
         ENNReal.ofReal (Support.annularErrorObservable M n s
-          (Cutoff.translateCutoffSample (Support.triadicLatticePoint n v.1)
+          (Cutoff.translateCutoffSample (Support.triadicLatticePoint n v.val)
             omega) ^ 2))
     (fun j n => mul_nonneg (Real.rpow_nonneg (by norm_num) _) (hE0 j n))
     (fun j n hj hn => ?_)
@@ -281,7 +281,7 @@ theorem clauseOne_representative_display (M : ABKModel d) (m : ℤ)
           ≤ ⨆ v : ↥(Support.latticeAnnulusSet d n j (j - 1)),
               ENNReal.ofReal (Support.annularErrorObservable M n s
                 (Cutoff.translateCutoffSample
-                  (Support.triadicLatticePoint n v.1) omega) ^ 2))
+                  (Support.triadicLatticePoint n v.val) omega) ^ 2))
     (hG1bdom : ∀ᵐ omega ∂(Cutoff.cutoffSampleLaw M).toMeasure,
       ENNReal.ofReal
           (∑' v : ℕ, (3 : ℝ) ^ (-((s : ℝ) / 2) * (v : ℝ)) * A omega (m - (v : ℤ)) ^ 2)
@@ -320,12 +320,12 @@ theorem clauseOne_representative_display (M : ABKModel d) (m : ℤ)
       mul_nonneg (Real.rpow_nonneg (by norm_num) _) (sq_nonneg _)
   have hG1a0 : (0 : ℝ) ≤ gradTailSq M m omega := gradTailSq_nonneg M m omega
   have hRem0 : (0 : ℝ) ≤ M.gamma ^ 2 * |Real.log M.gamma| ^ 4 := by positivity
-  have hc1 : (0 : ℝ) ≤ C * (s : ℝ) := mul_nonneg hC0 s.2.le
+  have hc1 : (0 : ℝ) ≤ C * (s : ℝ) := mul_nonneg hC0 s.property.le
   have hc2 : (0 : ℝ) ≤ C * ((s : ℝ)⁻¹ ^ (3 : ℕ)) * ((Disorder.cstar M)⁻¹ ^ (4 : ℕ)) := by
-    have hs0 : (0 : ℝ) ≤ (s : ℝ)⁻¹ := inv_nonneg.2 s.2.le
+    have hs0 : (0 : ℝ) ≤ (s : ℝ)⁻¹ := inv_nonneg.2 s.property.le
     positivity
   have hc3 : (0 : ℝ) ≤ C * ((s : ℝ)⁻¹ ^ (2 : ℕ)) * (Disorder.cstar M)⁻¹ * M.gamma := by
-    have hs0 : (0 : ℝ) ≤ (s : ℝ)⁻¹ := inv_nonneg.2 s.2.le
+    have hs0 : (0 : ℝ) ≤ (s : ℝ)⁻¹ := inv_nonneg.2 s.property.le
     positivity
   -- the four real terms
   have hT1 : (0 : ℝ) ≤ C * (s : ℝ) * G2 := mul_nonneg hc1 hG20

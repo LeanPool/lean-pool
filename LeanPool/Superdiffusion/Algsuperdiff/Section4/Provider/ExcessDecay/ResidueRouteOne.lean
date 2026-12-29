@@ -89,9 +89,9 @@ open Algsuperdiff.Section4.Support
 noncomputable section
 
 /-- Continuation of the statement `boundaryRouteGeometryComparison`. -/
-abbrev boundaryRouteGeometryComparison_tail2
-    (d : ℕ) [NeZero d] (KE : ℝ) (kappa : ℝ) (b0 : ℝ) (M : ABKModel d) (s : ℝ) (L : ℤ) (m : ℤ)
-    (n : ℤ) (z : Vec d) (i : Fin d) (sigma : ℝ) (omega : Cutoff.CutoffSample d)
+abbrev boundaryRouteGeometryComparisonTail2
+    (d : ℕ) (KE : ℝ) (kappa : ℝ) (b0 : ℝ) (M : ABKModel d) (s : ℝ) (hs : (0 : ℝ) < s)
+    (L : ℤ) (m : ℤ) (n : ℤ) (z : Vec d) (i : Fin d) (sigma : ℝ) (omega : Cutoff.CutoffSample d)
     (u : H1Function (openCubeSet (originCube d m)))
     (hdat : H1Function (openCubeSet (originCube d m))) (g : Vec d → Vec d) (S : ℝ)
     (hsubx : translateSet (flushSubCentre z m n i sigma) (openCubeSet (originCube d n)) ⊆
@@ -178,9 +178,10 @@ abbrev boundaryRouteGeometryComparison_tail2
           s g).toReal
 
 /-- Continuation of the statement `boundaryRouteGeometryComparison`. -/
-abbrev boundaryRouteGeometryComparison_tail1
-    (d : ℕ) [NeZero d] (CE : ℝ) (KE : ℝ) (kappa : ℝ) (b0 : ℝ) (M : ABKModel d) (s : ℝ) (L : ℤ)
-    (m : ℤ) (n : ℤ) (z : Vec d) (i : Fin d) (sigma : ℝ) (omega : Cutoff.CutoffSample d) : Prop :=
+abbrev boundaryRouteGeometryComparisonTail1
+    (d : ℕ) [NeZero d] (CE : ℝ) (KE : ℝ) (kappa : ℝ) (b0 : ℝ) (M : ABKModel d) (s : ℝ)
+    (hs : (0 : ℝ) < s) (L : ℤ) (m : ℤ) (n : ℤ) (z : Vec d) (i : Fin d) (sigma : ℝ)
+    (omega : Cutoff.CutoffSample d) : Prop :=
   ∀ (_ :
     ∀ (x : Vec d),
       translateSet (x - z) (cubeSet (originCube d n)) ⊆ cubeSet (originCube d (n + (3
@@ -323,7 +324,7 @@ abbrev boundaryRouteGeometryComparison_tail1
     (0 : ℝ) ≤ Real.rpow (3 : ℝ) (s * (↑n : ℝ))) (_ : (0 : ℝ) ≤ Real.rpow (3 : ℝ) (((1
       : ℝ) + s) * (↑n : ℝ))) (_
     : (0 : ℝ) ≤ Real.rpow (3 : ℝ) (↑n : ℝ)) (_ : (0 : ℝ) ≤ s.rpow (-4 : ℝ)),
-  boundaryRouteGeometryComparison_tail2 d KE kappa b0 M s L m n z i sigma omega u hdat g S hsubx
+  boundaryRouteGeometryComparisonTail2 d KE kappa b0 M s hs L m n z i sigma omega u hdat g S hsubx
 
 /-- Child-cube geometry and transport facts shared by the two boundary routes. -/
 abbrev boundaryRouteGeometryComparison : Prop :=
@@ -333,7 +334,7 @@ abbrev boundaryRouteGeometryComparison : Prop :=
   let e0 : ℝ := kappa * (CE * (1 / 2 : ℝ));
   let k0 : ℝ := (2 : ℝ) * (↑d : ℝ) * (e0 ^ (2 : ℕ) + (1 : ℝ));
   let b0 : ℝ := √k0 * e0 + (2 : ℝ) * k0;
-  ∀ (M : ABKModel d) (s : ℝ) (_ : (0 : ℝ) < s) (L m n
+  ∀ (M : ABKModel d) (s : ℝ) (hs : (0 : ℝ) < s) (L m n
     : ℤ) (_ : m ≤ L)
     (_ : n + (3 : ℤ) ≤ m) (z : Vec d) (_ : z ∈ openCubeSet (originCube d m)) (i : Fin d)
       (sigma : ℝ)
@@ -449,7 +450,7 @@ abbrev boundaryRouteGeometryComparison : Prop :=
                   ⟨s / (8 : ℝ),
                     (by positivity)⟩
                   (Cutoff.translateCutoffSample z omega))),
-  boundaryRouteGeometryComparison_tail1 d CE KE kappa b0 M s L m n z i sigma omega
+  boundaryRouteGeometryComparisonTail1 d CE KE kappa b0 M s hs L m n z i sigma omega
 /-- The energy comparison contract shared by the two boundary routes. -/
 abbrev boundaryRouteEnergyComparison : Prop :=
     ∀ (d : ℕ) [NeZero d] (CE KE : ℝ),
@@ -592,7 +593,7 @@ theorem residueRouteOne_comparisonBounds1 : boundaryRouteEnergyComparison :=
       (mul_nonneg zero_le_two (Nat.cast_nonneg d))
   have hbrkCap : coarseGrainingForceBracket (originCube d n)
       (parentRebasedFamily M L (n + 3) (flushSubCentre z m n i sigma) z omega)
-      (scalarComparator (Annealed.sigmaBar M (n + 3)).2) (s / 3) ≤ b0 := by
+      (scalarComparator (Annealed.sigmaBar M (n + 3)).property) (s / 3) ≤ b0 := by
     refine (hbrk (flushSubCentre z m n i sigma) hChinge).trans ?_
     rw [hb0def]
     have h1 : Real.sqrt (2 * (d : ℝ) * (Eb ^ 2 + 1)) * Eb ≤ Real.sqrt k0 * e0 :=
@@ -608,7 +609,7 @@ theorem residueRouteOne_comparisonBounds1 : boundaryRouteEnergyComparison :=
     h1EnergyNormOnCube_nonneg _ _ _
   have hET : coarseGrainingEnergyTerm (originCube d n)
       (parentRebasedFamily M L (n + 3) (flushSubCentre z m n i sigma) z omega)
-      (scalarComparator (Annealed.sigmaBar M (n + 3)).2) (s / 3)
+      (scalarComparator (Annealed.sigmaBar M (n + 3)).property) (s / 3)
       (H1Function.untranslate (flushSubCentre z m n i sigma)
         (u.restrict (isOpen_translateSet_openCubeSet
           (flushSubCentre z m n i sigma) n) hsubx)) ≤
@@ -617,13 +618,13 @@ theorem residueRouteOne_comparisonBounds1 : boundaryRouteEnergyComparison :=
           Sm2 * (sig * (Q3s * Hs)) + Sm2 * (sig * Hn)) := by
     have hEcap : Ch03.coarseGrainingHomogenizationErrorAtDepth (originCube d n)
         (parentRebasedFamily M L (n + 3) (flushSubCentre z m n i sigma) z omega)
-        (scalarComparator (Annealed.sigmaBar M (n + 3)).2) (s / 3) 0 ≤ kappa * Erep :=
+        (scalarComparator (Annealed.sigmaBar M (n + 3)).property) (s / 3) 0 ≤ kappa * Erep :=
       (herrD (flushSubCentre z m n i sigma) hChinge).trans hEbkappa
     rw [coarseGrainingEnergyTerm, constantCoeffMatrixNormHalf_scalarComparator_sqrt]
     have hstep : Real.sqrt sig *
         Ch03.coarseGrainingHomogenizationErrorAtDepth (originCube d n)
           (parentRebasedFamily M L (n + 3) (flushSubCentre z m n i sigma) z omega)
-          (scalarComparator (Annealed.sigmaBar M (n + 3)).2) (s / 3) 0 *
+          (scalarComparator (Annealed.sigmaBar M (n + 3)).property) (s / 3) 0 *
         Ch03.h1EnergyNormOnCube (originCube d n)
           (parentRebasedFamily M L (n + 3) (flushSubCentre z m n i sigma) z omega)
           (H1Function.untranslate (flushSubCentre z m n i sigma)
@@ -663,7 +664,7 @@ theorem residueRouteOne_comparisonBounds4 : boundaryRouteGeometryComparison :=
     sigma hsigma hover hs1 hnm2 hChinge omega hcapE hEnLeg herrD hbrk hmem u hdat g S hsol hgL2
       hgW hhW hmean v w hharm hval hgrad
   have hsig : (0 : ℝ) < (Annealed.sigmaBar M (n + 3) : ℝ) :=
-    (Annealed.sigmaBar M (n + 3)).2
+    (Annealed.sigmaBar M (n + 3)).property
   have hsubx : translateSet (flushSubCentre z m n i sigma)
       (openCubeSet (originCube d n)) ⊆ openCubeSet (originCube d m) :=
     translateSet_flushSubCube_subset_openCubeSet hnm2 z i hsigma
@@ -683,7 +684,7 @@ theorem residueRouteOne_comparisonBounds4 : boundaryRouteGeometryComparison :=
   -- the deterministic `x`-frame composition at `K'`
   have hxf := eLpNorm_sub_weaklyHarmonic_le_coarseGraining_rebased_addThree (z := z) M L omega
     hs hs1 hsubx u hdat g hsol hgL2 hgW v w hharm hval hgrad
-    (Annealed.sigmaBar M (n + 3)).2
+    (Annealed.sigmaBar M (n + 3)).property
   -- the energy leg, at the covering cube of `K'`
   have hmeanFlush : |volumeAverage
       ((fun y => wellPlacedCentre (flushSubCentre z m n i sigma) m (n + 2) + y) ''
@@ -751,10 +752,11 @@ theorem residueRouteOne_comparisonBounds4 : boundaryRouteGeometryComparison :=
   obtain ⟨hsiginv0, hbrkCap, hET⟩ :=
     (show ((0 : ℝ) ≤ sig⁻¹) ∧ (coarseGrainingForceBracket (originCube d n)
       (parentRebasedFamily M L (n + 3) (flushSubCentre z m n i sigma) z omega)
-      (scalarComparator (Annealed.sigmaBar M (n + 3)).2) (s / 3) ≤ b0) ∧ (coarseGrainingEnergyTerm
+      (scalarComparator (Annealed.sigmaBar M (n + 3)).property) (s / 3) ≤
+          b0) ∧ (coarseGrainingEnergyTerm
         (originCube d n)
       (parentRebasedFamily M L (n + 3) (flushSubCentre z m n i sigma) z omega)
-      (scalarComparator (Annealed.sigmaBar M (n + 3)).2) (s / 3)
+      (scalarComparator (Annealed.sigmaBar M (n + 3)).property) (s / 3)
       (H1Function.untranslate (flushSubCentre z m n i sigma)
         (u.restrict (isOpen_translateSet_openCubeSet
           (flushSubCentre z m n i sigma) n) hsubx)) ≤
@@ -1304,7 +1306,7 @@ theorem exists_flushResidue_route1_composed_errorWeighted (d : ℕ) [NeZero d] :
   set Sm2 : ℝ := Real.rpow s (-(2 : ℝ)) with hSm2def
   have hFT : coarseGrainingForceTerm (originCube d n)
       (parentRebasedFamily M L (n + 3) (flushSubCentre z m n i sigma) z omega)
-      (scalarComparator (Annealed.sigmaBar M (n + 3)).2) (s / 3) s
+      (scalarComparator (Annealed.sigmaBar M (n + 3)).property) (s / 3) s
       (fun y => -g (y + flushSubCentre z m n i sigma)) ≤
       b0 * (besovGagliardoConstant d * Q3sn * (flushWindowConst d * Gs)) :=
     coarseGrainingForceTerm_le_of_seminorm_bounds _ _ _ _ _ _ hb0
@@ -1312,13 +1314,13 @@ theorem exists_flushResidue_route1_composed_errorWeighted (d : ℕ) [NeZero d] :
   -- (e) the frame division
   set ET : ℝ := coarseGrainingEnergyTerm (originCube d n)
       (parentRebasedFamily M L (n + 3) (flushSubCentre z m n i sigma) z omega)
-      (scalarComparator (Annealed.sigmaBar M (n + 3)).2) (s / 3)
+      (scalarComparator (Annealed.sigmaBar M (n + 3)).property) (s / 3)
       (H1Function.untranslate (flushSubCentre z m n i sigma)
         (u.restrict (isOpen_translateSet_openCubeSet (flushSubCentre z m n i sigma) n) hsubx))
     with hETdef
   set FT : ℝ := coarseGrainingForceTerm (originCube d n)
       (parentRebasedFamily M L (n + 3) (flushSubCentre z m n i sigma) z omega)
-      (scalarComparator (Annealed.sigmaBar M (n + 3)).2) (s / 3) s
+      (scalarComparator (Annealed.sigmaBar M (n + 3)).property) (s / 3) s
       (fun y => -g (y + flushSubCentre z m n i sigma))
     with hFTdef
   have hW1 : cubeBesovScaleWeight (1 : ℝ) (originCube d n) = Real.rpow (3 : ℝ) (-(n : ℝ)) :=
@@ -1462,7 +1464,7 @@ theorem exists_flushResidue_route1_composed (d : ℕ) [NeZero d] :
   have herror0 : 0 ≤ representativeError := fluxCorrectedErrorRepresentative_nonneg _ _ _ _ _
   have hS0 : 0 ≤ S := (abs_nonneg _).trans hmean
   have hsigma : 0 < (Annealed.sigmaBar M (n + 3) : ℝ) :=
-    (Annealed.sigmaBar M (n + 3)).2
+    (Annealed.sigmaBar M (n + 3)).property
   let parentWindow := ((fun y => z + y) '' openCubeSet (originCube d (n + 3))) ∩
     openCubeSet (originCube d m)
   let oscillationLeg := Real.rpow s (-(4 : ℝ)) * representativeError *

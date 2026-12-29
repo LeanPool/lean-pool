@@ -664,7 +664,7 @@ private theorem adjoint_recent_cell_pairings_le
           (diagonalWeakChildState hq s w (a.subSkew g hg).transpose p r x -
             diagonalWeakState hq t (a.subSkew g hg).transpose p r x)
           (blockMatVecMul (blockMatrixOfCoeff
-              ((⇑(a.subSkew g hg).transpose.1 : CoeffField d) x))
+              ((⇑(a.subSkew g hg).transpose.val : CoeffField d) x))
             (diagonalWeakChildState hq s w (a.subSkew g hg).transpose p r x -
               diagonalWeakState hq t (a.subSkew g hg).transpose p r x)))
     |∑ i, Qcen i *
@@ -696,7 +696,7 @@ private theorem adjoint_recent_cell_pairings_le
         (diagonalWeakChildState hq s w (a.subSkew g hg).transpose p r x -
           diagonalWeakState hq t (a.subSkew g hg).transpose p r x)
         (blockMatVecMul (blockMatrixOfCoeff
-            ((⇑(a.subSkew g hg).transpose.1 : CoeffField d) x))
+            ((⇑(a.subSkew g hg).transpose.val : CoeffField d) x))
           (diagonalWeakChildState hq s w (a.subSkew g hg).transpose p r x -
             diagonalWeakState hq t (a.subSkew g hg).transpose p r x)))
   let diff := fun a : CoeffSpace d ↦ blockCellAverage
@@ -888,7 +888,7 @@ theorem profile_adjoint_recent_defect_rows_le [NeZero d]
         (diagonalWeakChildState hq s w (a.subSkew g hg).transpose p r x -
           diagonalWeakState hq t (a.subSkew g hg).transpose p r x)
         (blockMatVecMul (blockMatrixOfCoeff
-            ((⇑(a.subSkew g hg).transpose.1 : CoeffField d) x))
+            ((⇑(a.subSkew g hg).transpose.val : CoeffField d) x))
           (diagonalWeakChildState hq s w (a.subSkew g hg).transpose p r x -
             diagonalWeakState hq t (a.subSkew g hg).transpose p r x)))
   let defect := fun w : Fin d → ℤ ↦ ∫ a, energy w a ∂P

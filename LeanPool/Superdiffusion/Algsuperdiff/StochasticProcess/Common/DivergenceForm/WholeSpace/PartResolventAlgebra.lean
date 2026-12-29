@@ -77,7 +77,7 @@ theorem measurable_partC0Resolvent {V : Set (Vec d)} (hV : IsOpenBoundedConvexDo
     · rw [A.partC0Resolvent_of_notMem hV mu f hf hfD hx]
       have hnot : ¬ ∃ y : V, (y : Vec d) = x := by
         rintro ⟨y, rfl⟩
-        exact hx y.2
+        exact hx y.property
       exact (Function.extend_apply' (fun y : V ↦ h y) (0 : Vec d → ℝ) x hnot).symm
   rw [heq]
   exact measurable_domainExtension hV.isOpen.measurableSet hmeas

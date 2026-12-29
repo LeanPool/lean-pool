@@ -706,7 +706,7 @@ theorem exists_hsNormSq_le_h1NormSq
       (centeredCubeEuclideanHsFullENorm s
         (testCubeVectorH1 n psi hpsi).centeredEuclideanL2Field) ^ (2 : ℕ) ≤
         (C * a ^ (1 - s.val) * H ^ ((2 : ℝ)⁻¹)) ^ (2 : ℕ) :=
-    pow_le_pow_left' hfull 2
+    pow_le_pow_left hfull 2
   have hCoeff : C ^ (2 : ℕ) ≤ ENNReal.ofReal K := by
     calc
       C ^ (2 : ℕ) = (ENNReal.ofReal C.toReal) ^ (2 : ℕ) := by

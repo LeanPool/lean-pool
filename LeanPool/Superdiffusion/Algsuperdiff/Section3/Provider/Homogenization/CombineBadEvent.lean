@@ -336,7 +336,7 @@ theorem mem_observationScaleBadEvent_iff [NeZero d] (M : ABKModel d) (L m : ℤ)
           Ch02.LambdaSq (originCube d m) (1 / 4) (.finite 1)
               (Cutoff.coefficientCutoffTriadicCoeffFamily M L omega) ≤
             2 * (Annealed.sigmaBar M L : ℝ)) := by
-  have hsigma : (0 : ℝ) < (Annealed.sigmaBar M L : ℝ) := (Annealed.sigmaBar M L).2
+  have hsigma : (0 : ℝ) < (Annealed.sigmaBar M L : ℝ) := (Annealed.sigmaBar M L).property
   have hlam : 0 < Ch02.lambdaSq (originCube d m) (1 / 4) (.finite 1)
       (Cutoff.coefficientCutoffTriadicCoeffFamily M L omega) :=
     Ch02.lambdaSq_finite_pos (originCube d m)
@@ -370,7 +370,7 @@ theorem ae_error_ge_of_mem_observationScaleBadEvent [NeZero d] (M : ABKModel d)
   intro hbad
   by_contra hlt
   push Not at hlt
-  have hsigma : (0 : ℝ) < (Annealed.sigmaBar M L : ℝ) := (Annealed.sigmaBar M L).2
+  have hsigma : (0 : ℝ) < (Annealed.sigmaBar M L : ℝ) := (Annealed.sigmaBar M L).property
   have hX0 : 0 ≤ Observable.cutoffHomogenizationErrorRepresentative M L m
       (1 / 8 : ℝ) (Annealed.sigmaBar M L) omega :=
     Observable.cutoffHomogenizationErrorRepresentative_nonneg M L m (1 / 8 : ℝ)

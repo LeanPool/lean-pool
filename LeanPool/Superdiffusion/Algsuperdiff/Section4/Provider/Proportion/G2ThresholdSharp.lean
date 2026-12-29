@@ -122,7 +122,7 @@ theorem ratioTail_eventG2_of_thresholdSharp_shift (d : ℕ) :
   refine ⟨C, hC0, ?_⟩
   intro r hr1 hrgap M hreg s hswin theta htheta0 hthetar c1 hc10 ep hep hthr m0 n
   have hrR : (1 : ℝ) ≤ (r : ℝ) := by exact_mod_cast hr1
-  have hs0 : (0 : ℝ) < (s : ℝ) := s.2
+  have hs0 : (0 : ℝ) < (s : ℝ) := s.property
   have hs1 : (s : ℝ) ≤ 1 := hswin.2
   have hs40 : (0 : ℝ) < (s : ℝ) / 4 := by linarith only [hs0]
   have hCs0 : (0 : ℝ) < Cstar := Cstar_pos

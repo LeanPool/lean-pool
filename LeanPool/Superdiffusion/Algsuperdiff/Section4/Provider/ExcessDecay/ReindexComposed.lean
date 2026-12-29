@@ -412,7 +412,7 @@ theorem sqrt_constantDatumAnchorEnergyRHSOn_addThree_le (M : ABKModel d) (n : �
       (eLpNorm (fun y => f y - volumeAverage W f) 2
         (Support.normalizedVolumeMeasureOn W)).toReal
       (Support.normalizedGagliardoESeminormOn W s g).toReal
-      (Annealed.sigmaBar M (n + 3)).2 hs ENNReal.toReal_nonneg ENNReal.toReal_nonneg
+      (Annealed.sigmaBar M (n + 3)).property hs ENNReal.toReal_nonneg ENNReal.toReal_nonneg
 
 /-! ## 2. The slot-free energy bridge -/
 
@@ -483,7 +483,7 @@ private theorem reindexComposed_comparisonBounds1 : reindexComposed_comparisonBo
     hkappa hErep0 hEb0 hEbe0 ((herrD x m hgeom).trans hEbkappa) (hbrk x m hgeom) hEnergy
   have hbrkCap : coarseGrainingForceBracket (originCube d n)
       (parentRebasedFamily M L (n + 3) x z omega)
-      (scalarComparator (Annealed.sigmaBar M (n + 3)).2) (s / 3) ≤ b0 := hcomparison.1
+      (scalarComparator (Annealed.sigmaBar M (n + 3)).property) (s / 3) ≤ b0 := hcomparison.1
   have hET := hcomparison.2
   -- (d) the forcing leg
   have hGbes : Ch03.scaleNormalizedPositiveBesovVectorSeminormTwo (originCube d n) s
@@ -592,7 +592,7 @@ private theorem reindexComposed_comparisonBounds3 : reindexComposed_comparisonBo
   -- the deterministic `x`-frame composition
   have hxf := eLpNorm_sub_weaklyHarmonic_le_coarseGraining_rebased_addThree (z := z) M L omega
     hs hs1 hsubx u hdat g hsol hgL2 hgW v w hharm hval hgrad
-    (Annealed.sigmaBar M (n + 3)).2
+    (Annealed.sigmaBar M (n + 3)).property
   -- the energy leg
   have hR3 := h1EnergyNormOnCube_parentRebasedFamily_addThree_eq_sqrt_localizedCoeffEnergyValue
     (n := n) (m := m) M L x z omega u hsubx hsubz
@@ -631,10 +631,11 @@ private theorem reindexComposed_comparisonBounds3 : reindexComposed_comparisonBo
   obtain ⟨hS40, hS70, hsiginv0, hbrkCap, hET, hGbes⟩ :=
     (show (0 ≤ S4) ∧ (0 ≤ S7) ∧ ((0 : ℝ) ≤ sig⁻¹) ∧ (coarseGrainingForceBracket (originCube d n)
       (parentRebasedFamily M L (n + 3) x z omega)
-      (scalarComparator (Annealed.sigmaBar M (n + 3)).2) (s / 3) ≤ b0) ∧ (coarseGrainingEnergyTerm
+      (scalarComparator (Annealed.sigmaBar M (n + 3)).property) (s / 3) ≤
+          b0) ∧ (coarseGrainingEnergyTerm
         (originCube d n)
       (parentRebasedFamily M L (n + 3) x z omega)
-      (scalarComparator (Annealed.sigmaBar M (n + 3)).2) (s / 3)
+      (scalarComparator (Annealed.sigmaBar M (n + 3)).property) (s / 3)
       (H1Function.untranslate x (u.restrict (isOpen_translateSet_openCubeSet x n) hsubx)) ≤
       kappa * Real.sqrt Cout * Erep * (sig * (P2 * X) + QS * (Q3s * Y))) ∧
         (Ch03.scaleNormalizedPositiveBesovVectorSeminormTwo (originCube d n) s
@@ -650,7 +651,7 @@ private theorem reindexComposed_comparisonBounds3 : reindexComposed_comparisonBo
     normalizedGagliardoESeminormOn_child_toReal_le hgeom g hgWW
   have hFT : coarseGrainingForceTerm (originCube d n)
       (parentRebasedFamily M L (n + 3) x z omega)
-      (scalarComparator (Annealed.sigmaBar M (n + 3)).2) (s / 3) s (fun y => -g (y + x)) ≤
+      (scalarComparator (Annealed.sigmaBar M (n + 3)).property) (s / 3) s (fun y => -g (y + x)) ≤
       b0 * (besovGagliardoConstant d * Q3sn * (gagliardoWindowConst d * Y)) :=
     coarseGrainingForceTerm_le_of_seminorm_bounds _ _ _ _ _ _ hb0
       (mul_nonneg (besovGagliardoConstant_nonneg d) hQ3sn0) hbrkCap hGbes0 hGbes hYchildle
@@ -758,7 +759,7 @@ theorem exists_generalClauseInterior_honest_addThree (d : ℕ) [NeZero d] :
     ae_coarseGrainingErrorAtDepth_rebased_le_representative_addThree M L n z hs hs1,
     ae_forceBracket_rebased_le_addThree M L n z hs hs1] with omega hcapE hcacc herrD hbrk
   intro hmem u hdat g hsol hgL2 hgW v w hharm hval hgrad
-  have hsig : (0 : ℝ) < (Annealed.sigmaBar M (n + 3) : ℝ) := (Annealed.sigmaBar M (n + 3)).2
+  have hsig : (0 : ℝ) < (Annealed.sigmaBar M (n + 3) : ℝ) := (Annealed.sigmaBar M (n + 3)).property
   obtain ⟨hsubx, hErepCap, hErep0, hsig, hX0, hY0, hQS0, hQ3s0, hQ3sn0, hQ1s0, hR3n0, hS40,
     hS70, hsiginv0, hYchildle, hET, hFT, hxf, hW1⟩ :=
     @reindexComposed_comparisonBounds3 (d) (by infer_instance) (CE) (Cout) (hCoutpos) (hkappa)
@@ -794,12 +795,12 @@ theorem exists_generalClauseInterior_honest_addThree (d : ℕ) [NeZero d] :
   set S7 : ℝ := Real.rpow s (-(7 : ℝ)) with hS7def
   set ET : ℝ := coarseGrainingEnergyTerm (originCube d n)
       (parentRebasedFamily M L (n + 3) x z omega)
-      (scalarComparator (Annealed.sigmaBar M (n + 3)).2) (s / 3)
+      (scalarComparator (Annealed.sigmaBar M (n + 3)).property) (s / 3)
       (H1Function.untranslate x (u.restrict (isOpen_translateSet_openCubeSet x n) hsubx))
     with hETdef
   set FT : ℝ := coarseGrainingForceTerm (originCube d n)
       (parentRebasedFamily M L (n + 3) x z omega)
-      (scalarComparator (Annealed.sigmaBar M (n + 3)).2) (s / 3) s (fun y => -g (y + x))
+      (scalarComparator (Annealed.sigmaBar M (n + 3)).property) (s / 3) s (fun y => -g (y + x))
     with hFTdef
   rw [hW1] at hxf
   have hxfr : sig * (Real.rpow (3 : ℝ) (-(n : ℝ)) * Lhs) ≤

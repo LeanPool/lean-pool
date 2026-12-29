@@ -323,7 +323,7 @@ theorem exists_sqrt_nu_mul_gradL2_le (d : ℕ) [NeZero d] :
   obtain ⟨C, hCpos, hdir, _hneu⟩ := (energyConsequencesRHSTheory (d := d)).exists_constant
   refine ⟨C, hCpos, ?_⟩
   intro M L m omega u hdat g t hsol ht0 ht1 hgB hhB
-  have hsigma : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).2
+  have hsigma : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).property
   have ht2 : (0 : ℝ) < t / 2 := by linarith only [ht0]
   have hbd : dirichletBoundaryGradientField (homDirichletSolution M L m omega hsol) =
       hdat.grad := rfl

@@ -92,14 +92,14 @@ theorem iSup_ofReal_annularErrorObservable_eq (M : ABKModel d) (s : {s : ℝ // 
     (⨆ v : ↥(latticeAnnulusSet d n j (j - 1)),
         ENNReal.ofReal
           (annularErrorObservable M n s
-            (Cutoff.translateCutoffSample (triadicLatticePoint n v.1) omega)))
+            (Cutoff.translateCutoffSample (triadicLatticePoint n v.val) omega)))
       = ENNReal.ofReal (kickAnnMax M s j n omega) := by
   classical
   refine le_antisymm (iSup_le fun v => ?_) ?_
   · refine ENNReal.ofReal_le_ofReal ?_
     exact le_fmax (S := latticeAnnulusFinset d n j (j - 1))
       (f := fun w : Fin d → ℤ => kickAtom M n s (triadicLatticePoint n w) omega)
-      ((mem_latticeAnnulusFinset_iff (d := d) hn).2 v.2)
+      ((mem_latticeAnnulusFinset_iff (d := d) hn).2 v.property)
   · rcases Finset.eq_empty_or_nonempty (latticeAnnulusFinset d n j (j - 1)) with hE | hE
     · rw [kickAnnMax, hE, fmax_empty, ENNReal.ofReal_zero]
       exact zero_le
@@ -155,7 +155,7 @@ theorem annularHalfSum_eq_tsum (M : ABKModel d) (s : {s : ℝ // 0 < s}) (k : �
             ⨆ v : ↥(latticeAnnulusSet d n.val j (j - 1)),
               ENNReal.ofReal
                 (annularErrorObservable M n.val s
-                  (Cutoff.translateCutoffSample (triadicLatticePoint n.val v.1) omega)))
+                  (Cutoff.translateCutoffSample (triadicLatticePoint n.val v.val) omega)))
         = ENNReal.ofReal (weightThird ((s : ℝ) / 2) (k - j).toNat) *
             annularKickE M s j omega := by
     intro j hj
@@ -165,7 +165,7 @@ theorem annularHalfSum_eq_tsum (M : ABKModel d) (s : {s : ℝ // 0 < s}) (k : �
             (⨆ v : ↥(latticeAnnulusSet d n.val j (j - 1)),
               ENNReal.ofReal
                 (annularErrorObservable M n.val s
-                  (Cutoff.translateCutoffSample (triadicLatticePoint n.val v.1) omega)))
+                  (Cutoff.translateCutoffSample (triadicLatticePoint n.val v.val) omega)))
           = ENNReal.ofReal (weightThird ((s : ℝ) / 2) (k - j).toNat) *
               ENNReal.ofReal
                 (weightThird ((s : ℝ) / 2) (j - n.val).toNat * kickAnnMax M s j n.val omega) := by
@@ -197,7 +197,7 @@ theorem annularHalfSum_eq_tsum (M : ABKModel d) (s : {s : ℝ // 0 < s}) (k : �
         ⨆ v : ↥(latticeAnnulusSet d n.val j.val (j.val - 1)),
           ENNReal.ofReal
             (annularErrorObservable M n.val s
-              (Cutoff.translateCutoffSample (triadicLatticePoint n.val v.1) omega)))]
+              (Cutoff.translateCutoffSample (triadicLatticePoint n.val v.val) omega)))]
   refine tsum_congr fun p => ?_
   have hoff : (k - (k - (p : ℤ))).toNat = p := by omega
   have h := hinner (k - (p : ℤ)) (by omega)
@@ -250,7 +250,7 @@ theorem summable_windowKick_of_mem_eventG2 (M : ABKModel d) (s : {s : ℝ // 0 <
     {omega : Cutoff.CutoffSample d} (hmem : omega ∈ eventG2 M k s 1) :
     Summable fun p : ℕ =>
       weightThird ((s : ℝ) / 4) p * kickCollapsed M s lam K (k - (p : ℤ)) omega := by
-  have hs0 : (0 : ℝ) < (s : ℝ) := s.2
+  have hs0 : (0 : ℝ) < (s : ℝ) := s.property
   have hsq0 : (0 : ℝ) < Real.sqrt (s : ℝ) := Real.sqrt_pos.2 hs0
   set Gc : ℝ := 6 * K * ((Real.sqrt (s : ℝ)) ^ 3)⁻¹ with hGcdef
   have hGc0 : (0 : ℝ) ≤ Gc :=
@@ -318,7 +318,7 @@ theorem dOne_le_ofReal_windowKickSum (M : ABKModel d) (s : {s : ℝ // 0 < s}) (
     (hK : 216 * ((Real.sqrt (s : ℝ)) ^ 9)⁻¹ ≤ K) (omega : Cutoff.CutoffSample d) :
     dOne M Ccg s k omega
       ≤ ENNReal.ofReal (Real.sqrt (s : ℝ) * windowKickSum M s lam K k omega) := by
-  have hs0 : (0 : ℝ) < (s : ℝ) := s.2
+  have hs0 : (0 : ℝ) < (s : ℝ) := s.property
   have hsq0 : (0 : ℝ) < Real.sqrt (s : ℝ) := Real.sqrt_pos.2 hs0
   have hK0 : (0 : ℝ) ≤ K :=
     le_trans (mul_nonneg (by norm_num) (inv_pos.2 (pow_pos hsq0 9)).le) hK
@@ -360,7 +360,7 @@ and `ℝ`. -/
 theorem dOne_ne_top (M : ABKModel d) (s : {s : ℝ // 0 < s}) (Ccg : ℝ) {k : ℤ}
     (hs1 : (s : ℝ) ≤ 1) (omega : Cutoff.CutoffSample d) :
     dOne M Ccg s k omega ≠ (⊤ : ℝ≥0∞) := by
-  have hs0 : (0 : ℝ) < (s : ℝ) := s.2
+  have hs0 : (0 : ℝ) < (s : ℝ) := s.property
   have hsq0 : (0 : ℝ) < Real.sqrt (s : ℝ) := Real.sqrt_pos.2 hs0
   refine ne_top_of_le_ne_top ENNReal.ofReal_ne_top
     (dOne_le_ofReal_windowKickSum M s Ccg (lam := 0) (K := 216 * ((Real.sqrt (s : ℝ)) ^ 9)⁻¹)

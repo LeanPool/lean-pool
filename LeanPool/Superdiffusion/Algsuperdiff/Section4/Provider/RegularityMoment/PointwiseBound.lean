@@ -79,7 +79,7 @@ private theorem iInf_gauge_rescale (M : ABKModel d) (n : ℤ) (y : Vec d)
         ⨅ uRep : Vec d → ℝ, ⨅ _ : IsCubeRepresentative y n u uRep,
           ENNReal.ofReal (Real.rpow 3 ((1 / 2 : ℝ) * (n : ℝ))) *
             holderSeminormOn (cubeSetAt y n) (1 / 2) uRep := by
-  have hsig : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).2
+  have hsig : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).property
   have hpos : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) * Real.rpow 3 (-(n : ℝ)) :=
     mul_pos hsig (Real.rpow_pos_of_pos (by norm_num) _)
   have ha0 : ENNReal.ofReal ((Annealed.sigmaBar M n : ℝ) * Real.rpow 3 (-(n : ℝ))) ≠ 0 := by
@@ -105,7 +105,7 @@ private theorem force_leg_le_one (M : ABKModel d) (n : ℤ) (y : Vec d)
     ENNReal.ofReal ((Annealed.sigmaBar M n : ℝ) * Real.rpow 3 (-(n : ℝ))) *
         (ENNReal.ofReal ((Annealed.sigmaBar M n : ℝ)⁻¹ * Real.rpow 3 (3 * (n : ℝ) / 2)) *
           holderSeminormOn (cubeSetAt y n) (1 / 2) g) ≤ 1 := by
-  have hsig : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).2
+  have hsig : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).property
   have hgle : holderSeminormOn (cubeSetAt y n) (1 / 2) g ≤
       ENNReal.ofReal (Real.rpow 3 (-(n : ℝ) / 2)) :=
     (holderSeminormOn_le_ofReal_iff (Real.rpow_nonneg (by norm_num) _)).2 hg

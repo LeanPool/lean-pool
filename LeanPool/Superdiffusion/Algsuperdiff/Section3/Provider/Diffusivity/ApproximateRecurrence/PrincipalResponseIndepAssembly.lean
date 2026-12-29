@@ -195,7 +195,7 @@ private theorem abs_toFullBlockVec_gauge_mul_le (sigma : PositiveScalar) (Hm : M
           (principalLoad sigma (p, q))) beta| ≤
       (1 + 2 * Ch02.matrixFrobeniusNormSq Hm) * ((sigma : ℝ)⁻¹ * vecNormSq p) +
         2 * ((sigma : ℝ) * vecNormSq q) := by
-  have hsi : (0 : ℝ) < (sigma : ℝ) := sigma.2
+  have hsi : (0 : ℝ) < (sigma : ℝ) := sigma.property
   set P1 : Vec d := inverseSqrtLoad sigma p with hP1
   set P2 : Vec d := sqrtLoad sigma q with hP2
   have hload : principalLoad sigma (p, q) = (P1, P2) := principalLoad_eq sigma (p, q)
@@ -393,7 +393,7 @@ private theorem exists_kappa_abs_gaugedLoad_mul_le (K : ℤ) (jd : ℕ)
                 cubeEuclideanLpNorm (originCube d K) 8 wN.toH1Function.grad ^ (2 : ℕ) +
                 Stream.streamIncrementLpNorm 8 K L Hi omega ^ (2 : ℕ)) ^ (2 : ℕ) := by
   classical
-  have hsi : (0 : ℝ) < (sigma : ℝ) := sigma.2
+  have hsi : (0 : ℝ) < (sigma : ℝ) := sigma.property
   have hsiInv : (0 : ℝ) < ((sigma : ℝ))⁻¹ := inv_pos.2 hsi
   set crd : ℝ := ((descendantsAtDepth (originCube d K) jd).card : ℝ) with hcrd
   have hcrd0 : (0 : ℝ) ≤ crd := by rw [hcrd]; positivity

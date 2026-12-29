@@ -178,6 +178,7 @@ theorem sq_descendantsAverage_le (R : TriadicCube d) (i : ℕ) (F : TriadicCube 
       (((descendantsAtDepth R i).card : ℝ))⁻¹ ^ 2 *
         (∑ R' ∈ descendantsAtDepth R i, F R') ^ 2 := by
     unfold descendantsAverage
+    dsimp only
     ring
   have hR : descendantsAverage R i (fun R' => F R' ^ (2 : ℕ)) =
       (((descendantsAtDepth R i).card : ℝ))⁻¹ *

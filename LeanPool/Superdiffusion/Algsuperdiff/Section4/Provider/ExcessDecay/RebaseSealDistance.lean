@@ -331,7 +331,7 @@ theorem exists_generalClauseReal_of_boundary_frontierEmpty_with_gradientWeight (
   have h3n : (0 : ℝ) ≤ Real.rpow (3 : ℝ) (n : ℝ) := Real.rpow_nonneg (by norm_num) _
   have h3sn : (0 : ℝ) ≤ Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ)) := Real.rpow_nonneg (by norm_num) _
   have hsgn : (0 : ℝ) ≤ ((Annealed.sigmaBar M n : ℝ))⁻¹ :=
-    inv_nonneg.mpr (Annealed.sigmaBar M n).2.le
+    inv_nonneg.mpr (Annealed.sigmaBar M n).property.le
   by_cases hfr : (((fun y' => z + y') '' openCubeSet (originCube d (n + 2))) ∩
       frontier (openCubeSet (originCube d m))) = ∅
   · filter_upwards [hG M s hsrange (regime_le_of_const_le hCG hleG hregime)
@@ -559,7 +559,8 @@ theorem exists_harmonicApproximation_provider_of_boundaryClauseReal (d : ℕ) (h
   apply exists_harmonicApproximation_provider_of_generalClauseReal_regated d
   simpa only [mul_one] using
     exists_generalClauseReal_of_boundary_frontierEmpty_with_gradientWeight d
-      (fun _ _ _ _ _ _ => 1) (by intros; norm_num) (by simpa only [mul_one] using hbdry)
+      (fun _ _ _ _ _ _ => 1) (by intros; norm_num)
+      (by simpa only [BoundaryClauseRealWithGradientWeight, mul_one] using hbdry)
       (by simpa only [mul_one] using exists_generalClauseReal_frontierEmpty_legMoved d)
 
 end

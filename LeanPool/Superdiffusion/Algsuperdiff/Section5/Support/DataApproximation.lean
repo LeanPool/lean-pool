@@ -129,7 +129,7 @@ theorem exists_extendVec_shrinkTo (y : Vec d) (n : ℤ) {delta : ℝ} (h0 : 0 < 
   refine ⟨⟨fun p => g (shrinkTo y delta (p : Vec d)), ?_⟩, ?_⟩
   · exact hg.comp_continuous
       ((continuous_shrinkTo y delta).comp continuous_subtypeVal)
-      fun p => shrinkTo_mem_cubeSetAt h0 h1 p.2
+      fun p => shrinkTo_mem_cubeSetAt h0 h1 p.property
   · intro x hx
     change g (shrinkTo y delta (clampTo y n x)) = g (shrinkTo y delta x)
     rw [clampTo_eq_self hx]

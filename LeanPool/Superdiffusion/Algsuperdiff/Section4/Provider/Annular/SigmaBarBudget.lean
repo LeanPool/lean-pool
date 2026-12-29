@@ -158,7 +158,7 @@ theorem sigmaBar_ratio_le_four (M : ABKModel d) {m0 : ℤ}
     {m n : ℤ} (hnm : n - 2 ≤ m) (hm : m ≤ m0) :
     ((Annealed.sigmaBar M m : ℝ))⁻¹ * (Annealed.sigmaBar M (n - 2) : ℝ) ≤ 4 := by
   have hg0 : (0 : ℝ) < M.gamma := M.shellPrefix.gamma_pos
-  have hsm : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).2
+  have hsm : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).property
   have hlow := (hS.1 m hm).1
   have hup := (hS.1 (n - 2) (le_trans hnm hm)).2
   have hexp : (3 : ℝ) ^ (2 * M.gamma * (((n - 2 : ℤ)) : ℝ))

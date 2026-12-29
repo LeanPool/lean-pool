@@ -1636,7 +1636,7 @@ theorem exists_const_descendantsAverage_integral_principalEnergy_le_annealedLimi
   have hcinv23 : (2 : ℝ) / 3 ≤ (Disorder.cstar M)⁻¹ := by
     rw [le_inv_comm₀ (by norm_num) hcstar0]
     linarith
-  have hE1 : (1 : ℝ) ≤ (E : ℝ) := E.2
+  have hE1 : (1 : ℝ) ≤ (E : ℝ) := E.property
   have hE0 : (0 : ℝ) < (E : ℝ) := lt_of_lt_of_le zero_lt_one hE1
   -- one projection of the source admissibility premise, at every reading
   have hproj : ∀ T : ℝ, 0 ≤ T → T ≤ Cterm → T * (2 / 3) ≤ (E : ℝ) := by

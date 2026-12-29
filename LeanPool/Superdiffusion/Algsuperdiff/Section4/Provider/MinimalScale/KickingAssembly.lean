@@ -135,7 +135,7 @@ theorem exists_cesaro_dThree_bound (M : ABKModel d) (s : {s : ℝ // 0 < s})
           (2 * stepThreeFlucConst d *
               ((Disorder.cstar M)⁻¹ * ((Real.sqrt (s : ℝ)) ^ (9 : ℕ))⁻¹ * Real.sqrt M.gamma) *
             ((m - n : ℤ) : ℝ) ^ (-(1 : ℝ) / 2)) := by
-  have hs0 : (0 : ℝ) < (s : ℝ) := s.2
+  have hs0 : (0 : ℝ) < (s : ℝ) := s.property
   have hs1 : (s : ℝ) ≤ 1 := by linarith only [hs2]
   have halpha : (0 : ℝ) < (s : ℝ) / 4 := by linarith only [hs0]
   have hmn0 : (0 : ℝ) < ((m - n : ℤ) : ℝ) := by
@@ -232,7 +232,7 @@ theorem exists_goodScaleKicking (d : ℕ) : ∃ C : ℝ, 0 < C ∧ ∀ M : ABKMo
   have hnm' : n ≤ m := hnm.le
   have hgam0 : (0 : ℝ) < M.gamma := M.shellPrefix.gamma_pos
   have hcs0 : (0 : ℝ) < Disorder.cstar M := (Disorder.cstar_characterization M).1
-  have hs0 : (0 : ℝ) < (s : ℝ) := s.2
+  have hs0 : (0 : ℝ) < (s : ℝ) := s.property
   have hs1 : (s : ℝ) ≤ 1 := by linarith only [hs4]
   have hs12 : (s : ℝ) ≤ 1 / 2 := by linarith only [hs4]
   have halpha : (0 : ℝ) < (s : ℝ) / 4 := by linarith only [hs0]

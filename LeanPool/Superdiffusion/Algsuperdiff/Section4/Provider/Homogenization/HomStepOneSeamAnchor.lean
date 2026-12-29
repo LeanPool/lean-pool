@@ -491,10 +491,10 @@ theorem exists_ethmB_seam_factor_moments (d : ℕ) (cstar : ℝ) (hcstar : 0 < c
             (by norm_num) (by norm_num) (by norm_num) hcQ
       _ = homConst CA * Real.sqrt q * Real.sqrt M.gamma := by ring
   · /- slot (iii): the re-pinned gap factor, `s'/4 = s/32`, gap `k` -/
-    have hcong : fluxCorrectedTwoScaleErrorObservableSup M m (homN M m) (homQuarterOf (homSeamBase
-      M hs)) = fluxCorrectedTwoScaleErrorObservableSup M m (homN M m) ⟨homS M / 32, by linarith
-      only [hs]⟩ := fluxCorrectedTwoScaleErrorObservableSup_congr_order M m (homN M m) (by simp
-      only [homQuarterOf_val, homSeamBase_val]; ring)
+    have hcong : fluxCorrectedTwoScaleErrorObservableSup M m (homN M m)
+      (homQuarterOf (homSeamBase M hs)) = fluxCorrectedTwoScaleErrorObservableSup M m (homN M m)
+      ⟨homS M / 32, by linarith only [hs]⟩ := fluxCorrectedTwoScaleErrorObservableSup_congr_order
+      M m (homN M m) (by simp only [homQuarterOf_val, homSeamBase_val]; ring)
     rw [hcong]
     have happ := hanchor M hcs hanchor_gate m (homN M m) hnm hmn (homS M / 32)
       ⟨hlow32, by linarith only [hs4, hs]⟩ (by linarith only [hs]) q ⟨hqlo32, hup32⟩

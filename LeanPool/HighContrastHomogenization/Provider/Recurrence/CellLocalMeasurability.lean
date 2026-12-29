@@ -92,7 +92,7 @@ theorem measurable_Mu_coeffSigma {U : Set (Vec d)} (hUopen : IsOpen U)
   let : MeasurableSpace (Source.Coarse.Carrier d) :=
     Source.Coarse.localSigma U hUopen.measurableSet
   have hEq : (fun a : CoeffSpace d => Mu U Q (⇑a.val : CoeffField d))
-      = (fun b : Source.Coarse.Carrier d => Mu U Q (b.1 : CoeffField d)) ∘
+      = (fun b : Source.Coarse.Carrier d => Mu U Q (b.val : CoeffField d)) ∘
         sourceRepresentative := by
     funext a
     exact Mu_congr_of_ae_eq (ae_restrict_of_ae (sourceRepresentative_ae_eq a)) Q
