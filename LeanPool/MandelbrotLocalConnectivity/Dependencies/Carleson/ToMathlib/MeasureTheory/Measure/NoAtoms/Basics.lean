@@ -525,7 +525,7 @@ theorem exists_measurable_sets_measure_eq :
         rcases h with ⟨y, hy⟩
         use y
         have hy : μ (S.fn y y.property.1) < μ univ :=
-            lt_of_le_of_ne (measure_mono (subset_univ _)) hy
+          lt_of_le_of_ne (measure_mono (subset_univ _)) hy
         rw [← lt_top_iff_ne_top]
         order
       · push Not at h

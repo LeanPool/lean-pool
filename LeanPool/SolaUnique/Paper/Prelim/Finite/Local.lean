@@ -376,11 +376,9 @@ theorem lem_finite.local {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : ℝ)) 
   let b (j : ℕ) (x : Fin n → ℝ) := (levels j : ℝ)⁻¹ * a (levels j) x
   have hjet (j : ℕ) : MemSobolevLoc Q p (le_of_lt (one_lt_two.trans hp)) (v j) (g j) := by
     simpa only [v, g, zero_mul, add_zero, zero_smul] using
-      P1_lincomb_locJet (hG (levels j) (levels j).property) (hG (levels j) (levels j).property)
-          (levels j : ℝ)⁻¹ 0
+      P1_lincomb_locJet (hG _ (levels j).property) (hG _ (levels j).property) (levels j : ℝ)⁻¹ 0
   have hb (j : ℕ) : IsQuasiContinuousOn p (Q : Set (Fin n → ℝ)) (b j) :=
-    DP1_qc_comp (hqa (levels j) (levels j).property) Set.Subset.rfl
-        (continuous_const.mul continuous_id)
+    DP1_qc_comp (hqa _ (levels j).property) Set.Subset.rfl (continuous_const.mul continuous_id)
   have hba (j : ℕ) : b j =ᵐ[μ] v j := by
     filter_upwards [ha (levels j) (levels j).property] with x hx
     exact congrArg ((levels j : ℝ)⁻¹ * ·) hx

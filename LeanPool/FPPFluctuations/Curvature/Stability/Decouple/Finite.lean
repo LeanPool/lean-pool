@@ -134,11 +134,17 @@ private theorem decouple_measurableSet_pairEvent [Countable ι]
     (hI₁ : ∀ k, IsLowerSet (I₁ k)) (hI₂ : ∀ k, IsLowerSet (I₂ k)) :
     MeasurableSet (decouplePairEvent x₁ y₁ x₂ y₂ π₁ π₂ I₁ I₂) := by
   rw [decouplePairEvent, ofPred_exists]
-  exact MeasurableSet.iUnion fun k =>
-    ((measurable_coe_nnreal_real.comp ((measurable_walkCost (π₁ k)).comp measurable_fst))
-      (hI₁ k).ordConnected.measurableSet).inter
-      ((measurable_coe_nnreal_real.comp ((measurable_walkCost (π₂ k)).comp measurable_snd))
-        (hI₂ k).ordConnected.measurableSet)
+  apply MeasurableSet.iUnion
+  intro k
+  let f₁ (z : Config 1 × Config 1) : ℝ := walkCost z.1 (π₁ k)
+  let f₂ (z : Config 1 × Config 1) : ℝ := walkCost z.2 (π₂ k)
+  have hm₁ : Measurable f₁ :=
+    ((measurable_walkCost (π₁ k)).comp measurable_fst).coe_nnreal_real
+  have hm₂ : Measurable f₂ :=
+    ((measurable_walkCost (π₂ k)).comp measurable_snd).coe_nnreal_real
+  change MeasurableSet (f₁ ⁻¹' I₁ k ∩ f₂ ⁻¹' I₂ k)
+  exact ((hI₁ k).ordConnected.measurableSet.preimage hm₁).inter
+    ((hI₂ k).ordConnected.measurableSet.preimage hm₂)
 
 
 private theorem decouple_measure_section (F : Measure ℝ≥0) [IsProbabilityMeasure F]

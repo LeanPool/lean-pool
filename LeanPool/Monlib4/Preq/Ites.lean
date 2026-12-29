@@ -16,6 +16,7 @@ public import Mathlib.LinearAlgebra.TensorProduct.Map
 
 @[expose] public section
 
+
 theorem coe_ite {α β : Type _} [CoeTC α β] (P : Prop) [Decidable P] (a b : α) :
     (↑(ite P a b) : β) = ite P (a : β) (b : β) :=
 by split_ifs <;> rfl

@@ -511,7 +511,7 @@ theorem leftMoves_intCast_le_zero_of_empty {k : ℤ} (h1 : 0 ≤ k) (h2 : moves 
     : k = 0 := by
   obtain h_lt | h_eq := lt_or_eq_of_le h1
   · rw [leftMoves_intCast h_lt] at h2
-    exact absurd h2 (Set.singleton_nonempty _).ne_empty
+    exact ((Set.singleton_nonempty _).ne_empty h2).elim
   · exact h_eq.symm
 
 theorem leftMoves_intCast_le_one_eq {a : ℤ} (h1 : 1 ≤ a)
@@ -560,7 +560,7 @@ theorem one_isEnd_right : IsEnd .right (1 : G) := by
 
 @[simp]
 theorem not_isEnd_left_one : ¬IsEnd Player.left (1 : G) := by
-  simp only [isEnd_def, leftMoves_one]
+  rw [isEnd_def, leftMoves_one]
   exact (Set.singleton_nonempty _).ne_empty
 
 theorem natCast_isEnd_right (n : ℕ) : IsEnd .right (n : G) := by

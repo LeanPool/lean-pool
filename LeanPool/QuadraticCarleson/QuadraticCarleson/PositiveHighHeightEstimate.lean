@@ -130,7 +130,7 @@ theorem memLp_disjointLevelAtomSum {ι : Type*} [Countable ι]
   have hs : (∫⁻ x, ‖disjointLevelAtomSum A f k z R x‖ₑ ^ 2) < ∞ :=
     (disjointLevelAtomSum_sq_lintegral_le hf hAk z R hR hdisj).trans_lt
       (ENNReal.mul_lt_top (by finiteness) hmass)
-  rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero,
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ℝ≥0∞) ≠ 0),
     eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num1) (by decide +kernel)
       hm.aestronglyMeasurable]
   simp only [ENNReal.toReal_ofNat, ENNReal.rpow_two]

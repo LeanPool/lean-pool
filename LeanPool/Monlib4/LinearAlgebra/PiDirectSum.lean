@@ -233,7 +233,9 @@ noncomputable def directSumTensorAlgEquiv (R : Type _) {ι₁ ι₂ : Type _} [C
   map_mul' x y := by
     ext
     rw [directSumTensorToFun.map_mul]
-  map_smul' r x := LinearMap.map_smul directSumTensorToFun r x
+  map_smul' r x := by
+    funext i
+    simp only [LinearMap.map_smul, Pi.smul_apply]
 
 theorem Pi.tensor_ext_iff {R : Type _} [CommRing R] {ι₁ : Type _} {ι₂ : Type _}
     [Finite ι₁] [Finite ι₂] {M₁ : ι₁ → Type _} {M₂ : ι₂ → Type _}

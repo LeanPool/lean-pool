@@ -167,8 +167,8 @@ lemma S_null {i : Fin N} {s : Bool} {V : Set T} (hV : X.S i s ⊆ V) {x : V} (γ
   have h1 :
     ∀ z : I × I, X.B (i, (1 - z.1 : ℝ) • (b z.2).2 + (z.1 : ℝ) • (b 0).2) ∈ X.S i s :=
     fun z =>
-    ⟨_, ⟨rfl, sg_convex (hbi _).2 (hbi _).2 (by linarith [z.1.property.2]) z.1.property.1
-        (by ring)⟩, rfl⟩
+    ⟨_, ⟨rfl, sg_convex (hbi _).2 (hbi _).2 (by linarith [z.1.property.2])
+      z.1.property.1 (by ring)⟩, rfl⟩
   have h2 : ∀ t, X.B (i, (b t).2) = γ t := fun t => by
     rw [← hbf t]
     exact congrArg X.B (Prod.ext (hbi t).1.symm rfl)
@@ -412,8 +412,10 @@ theorem ext [LocallyPathConnectedSpace T] {K : Type} [CommGroup K] (a : ∀ v : 
     by
     obtain ⟨i, s, h5⟩ :=
       X.stay (continuous_subtypeVal.comp γ.continuous)
-        (fun t => by change (γ t : T) ∈ _; rw [h t]; exact (γ' t).property) fun t => v.sub
-            (γ t).property
+        (fun t => by
+          change (γ t : T) ∈ _
+          rw [h t]
+          exact (γ' t).property) fun t => v.sub (γ t).property
     have hx : (x' : T) ∈ X.S i s := by
       have := h5 0
       rwa [comp_apply, h 0, γ'.source] at this

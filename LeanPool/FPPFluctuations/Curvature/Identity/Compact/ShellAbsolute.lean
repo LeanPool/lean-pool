@@ -79,7 +79,7 @@ private abbrev StrictInput : Prop :=
     ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-    StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}
+    StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}
 
 /-- The conclusion of `compact_cut_absolute_of_shellZ_le_of_inputs`. -/
 private abbrev CompactCutAbsoluteOfShellZLeOfInputsConclusion (μ : PtNorm 1) : Prop :=
@@ -332,7 +332,7 @@ theorem compact_cut_absolute_of_shellZ_le_of_inputs
     (h_strict : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-    StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+    StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :

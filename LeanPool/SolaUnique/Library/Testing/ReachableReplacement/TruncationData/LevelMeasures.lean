@@ -64,8 +64,8 @@ theorem RR4_trunc_seq {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
       (∀ j, IsTruncationOf h hh (v j : SobolevSpace Ω p) (Z j : SobolevSpace Ω p)) ∧
       ∃ C : ℝ, 0 ≤ C ∧ ∀ j, ‖(Z j : SobolevSpace Ω p).grad‖ ≤ C := by
   choose z hz using fun j => (exists_truncation h hh (v j : SobolevSpace Ω p)).exists
-  let Z : ℕ → zeroTraceSubspace Ω p := fun j => ⟨z j,
-      RR4_truncW_mem_zero h hh (v j).property (hz j)⟩
+  let Z : ℕ → zeroTraceSubspace Ω p := fun j =>
+    ⟨z j, RR4_truncW_mem_zero h hh (v j).property (hz j)⟩
   obtain ⟨T, -, C, hC⟩ := RR4_trunc_limit hΩ hp a hc₀ ha₀ hcoer u v g F hgi hM hFm hv hlim h hh
   have hCg : ∀ j, ‖(Z j : SobolevSpace Ω p).grad‖ ≤ C := fun j =>
     (WithLp.norm_snd_le _ ((Z j : SobolevSpace Ω p) : WithLp (ENNReal.ofReal p)

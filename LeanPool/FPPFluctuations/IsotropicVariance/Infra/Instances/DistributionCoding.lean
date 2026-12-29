@@ -40,7 +40,7 @@ instance testBlockDualStandardBorelSpace [FiniteDimensional ℝ E] (K : Compacts
 /-- Every test-block evaluation is measurable. -/
 theorem measurable_testBlockDual_eval {K : Compacts E} (φ : 𝓓_{K}(E, ℝ)) :
     Measurable (fun f : WeakDual ℝ 𝓓_{K}(E, ℝ) => f φ) :=
-  (WeakDual.continuous_eval φ).measurable
+  (WeakDual.continuous_eval continuous_id φ).measurable
 
 /-- Compact block restriction is measurable for the cylinder sigma-algebra. -/
 theorem measurable_distributionBlocks [FiniteDimensional ℝ E] (K : CompactExhaustion E) :

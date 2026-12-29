@@ -2146,11 +2146,9 @@ theorem IsMPPLocallyFinite.trim_iSup_mppLaw_girsanovKernel_absolutelyContinuous
           mul_le_mul' le_rfl (hsq t)
       _ = B / M := by rw [hBdef, div_eq_mul_inv, div_eq_mul_inv]; ring
       _ ≤ δ := hBM
-  have hind : AEStronglyMeasurable ({x | M ≤ ‖(L t x).toReal‖₊}.indicator
-      fun ω => (L t ω).toReal) P :=
-    (((hmart.stronglyAdapted t).mono (𝒢.le t)).aestronglyMeasurable).indicator
-      (measurableSet_le measurable_const
-        ((hmart.stronglyAdapted t).mono (𝒢.le t)).measurable.nnNorm)
+  have hmeas := ((hmart.stronglyAdapted t).mono (𝒢.le t)).measurable
+  have hind := (hmeas.aestronglyMeasurable (μ := P)).indicator
+    (measurableSet_le (measurable_const (a := M)) hmeas.nnNorm)
   rw [eLpNorm_one_eq_lintegral_eNorm hind]
   calc ∫⁻ ω, ‖{x | M ≤ ‖(L t x).toReal‖₊}.indicator (fun ω => (L t ω).toReal) ω‖ₑ ∂P
       ≤ ∫⁻ ω, {ω | (M : ℝ≥0∞) ≤ Lp ω}.indicator Lp ω ∂P := by

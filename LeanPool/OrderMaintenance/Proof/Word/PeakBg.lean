@@ -259,7 +259,9 @@ theorem background_peak {TI : Core → Prop} {μ : Core → Nat} {J k n R NB0 : 
   have hX0 : ((((CInv s2 A.elist (δ1 c) (fun _ => 0) s₀ ∧ LX s₀ (δ1 c) (fun _ => 0) s2) ∧ CFrame
     s2 s2) ∧ gC s2 (eG s2 y) = c) ∧ XG K s0.P s2.Gs.size s2) := ⟨⟨⟨⟨hCI, ⟨lg, hLi⟩, hLP, hGP⟩,
     CFrame.refl s2⟩, by rw [heg2, hgc]⟩, hW2, hP2, by omega, Or.inl le_rfl⟩
-  obtain ⟨s3, hgp, hDD⟩ := groupPhase_ok hI (by rw [hgc]; exact hXg) hX0 hG hGP hgL hpos hroom
+  obtain ⟨s3, hgp, hDD⟩ := groupPhase_ok hI (by
+    rw [hgc]
+    exact hXg) hX0 hG hGP hgL hpos hroom
   -- the state after the split start
   have hsplit : ∃ s2', (if ((s2.Gs.getX g).st == St.quiet && decide ((s2.Gs.getX g).size ≥
     s2.P.G)) = true then
@@ -279,7 +281,11 @@ theorem background_peak {TI : Core → Prop} {μ : Core → Nat} {J k n R NB0 : 
   obtain ⟨mG2, ⟨L3, n3, e3, -⟩, hsz3⟩ := groupPhaseAgree hI (by
     rw [hgc]
     exact hXg) hX0 hG hGP hgL hpos hroom
-    hXc K2 (by rw [hS12.1.Gsize]; exact hG2) hF0 (by rw [hS12.1.freeG]; exact hF) h2a h2b
+    hXc K2 (by
+      rw [hS12.1.Gsize]
+      exact hG2) hF0 (by
+      rw [hS12.1.freeG]
+      exact hF) h2a h2b
   obtain ⟨hGs3, hCs3, hEs3, hE2', hP2'⟩ := hsz3
   -- the state after the group phase
   obtain ⟨A3, hI3, hel3⟩ := hDD.inv
@@ -295,13 +301,6 @@ theorem background_peak {TI : Core → Prop} {μ : Core → Nat} {J k n R NB0 : 
   have hcnd3 : cSt s3 c ≠ .dead := by rw [(hCF.C c).2.1, ← hgc]; exact (hCI.gchk g hgL).2
   have hcsz3 : 1 ≤ cSz s3 c := by rw [(hCF.C c).1]; exact hPost.csz
   -- the chunk phase
-  obtain ⟨t4, hdc, hCP4⟩ := driveChunk_ok hI3 hel3 hG3 (hel3 ▸ hC3) hLX3
-    (hN.frame hQS hCF.count) (by rw [hP3]; exact hGP) (by rw [hP3]; exact hPost.cp) hcL3 hcnd3
-    hcsz3
-  obtain ⟨t4', hdc', hW4⟩ := driveChunk_wb hI3 hel3 hG3 (hel3 ▸ hC3) hLX3 (by rw [hP3]; exact hGP)
-    (by rw [hP3]; exact hPost.cp) hcL3 hcnd3 hcsz3 hW3 (by rw [hP3, hP2]; exact hL) (by omega)
-  rw [hdc] at hdc'
-  obtain ⟨-, rfl⟩ := EStateM.Result.ok.inj hdc'
   have K3 : GCaps κ s3 := by
     refine ⟨?_, ?_, ?_, K1.fl, K1.f0⟩
     · have := hS12.1.Gsize
@@ -311,9 +310,10 @@ theorem background_peak {TI : Core → Prop} {μ : Core → Nat} {J k n R NB0 : 
       exact K1.E
     · rw [hCs3, hS12.1.Csize]
       exact K1.C
-  obtain ⟨⟨L4, n4, e4, -⟩, hGs4, -⟩ := driveChunkAgree hI3 hel3 hG3 (hel3 ▸ hC3) hLX3
-    (hN.frame hQS hCF.count) (by rw [hP3]; exact hGP) (by rw [hP3]; exact hPost.cp) hcL3 hcnd3
-    hcsz3 K3 hdc
+  obtain ⟨t4, hCP4, hW4, ⟨L4, n4, e4⟩, hGs4⟩ :=
+    driveChunk_agree_wb hI3 hel3 hG3 (hel3 ▸ hC3) hLX3 (hN.frame hQS hCF.count)
+      (by rw [hP3]; exact hGP) (by rw [hP3]; exact hPost.cp) hcL3 hcnd3 hcsz3 hW3
+      (by rw [hP3, hP2]; exact hL) (by omega) K3
   have hD : DFrame s2 t4 := hCF.dframe.trans hCP4.fr
   -- the reservation
   have hP4 : t4.P = s0.P := hD.P.trans hP2
@@ -356,20 +356,42 @@ theorem background_peak {TI : Core → Prop} {μ : Core → Nat} {J k n R NB0 : 
       exact hcs)))
     (fun hG0 => by
       rw [hgo2'] at hG0 ⊢
-      exact groupPhasePeak hC hK hW hI (by rw [hgc]; exact hXg) hX0 hG hGP hgL hpos hroom hXc K2
-        (by rw [hS12.1.Gsize]; exact hG2) h2a (by omega) (by
+      exact groupPhasePeak hC hK hW hI (by
+        rw [hgc]
+        exact hXg) hX0 hG hGP hgL hpos hroom hXc K2
+        (by
+          rw [hS12.1.Gsize]
+          exact hG2) h2a (by omega) (by
           simp [Machine.State.setLocs, Machine.State.upd]) hG0)
     (fun hG0 => by
       rw [hco3] at hG0 ⊢
-      exact chunkPhasePeak hC hK hW hI3 hel3 hG3 (hel3 ▸ hC3) hLX3 (by rw [hP3]; exact hGP)
-        (by rw [hP3]; exact hPost.cp) hcL3 hcnd3 hcsz3 hW3 (by
+      exact chunkPhasePeak hC hK hW hI3 hel3 hG3 (hel3 ▸ hC3) hLX3 (by
+        rw [hP3]
+        exact hGP)
+        (by
+          rw [hP3]
+          exact hPost.cp) hcL3 hcnd3 hcsz3 hW3 (by
           rw [hP3, hP2]
           exact hL) (by omega) K3
         (by simp [Machine.State.setLocs, Machine.State.upd]) hG0)
-    (fun hG0 => reservation_peak (s := t4) hTC hT hTI hn (by rw [hD.count, hP4]; exact hsize)
-      (by rw [hD.count, hP4]; exact hcap) (by rw [hP4]; exact hI5) (by rw [hD.count]; exact hcnt)
-      (by rw [hD.count]; exact hNK) hMc hMpop (hMjob t4) (hMsplit t4) hC hK hW hcapC hcapT
-      (by rw [hP4]; exact hpow) (by rw [hP4]; exact hRm) rfl
+    (fun hG0 => reservation_peak (s := t4) hTC hT hTI hn (by
+      rw [hD.count, hP4]
+      exact hsize)
+      (by
+        rw [hD.count, hP4]
+        exact hcap) (by
+        rw [hP4]
+        exact hI5) (by
+        rw [hD.count]
+        exact hcnt)
+      (by
+        rw [hD.count]
+        exact hNK) hMc hMpop (hMjob t4) (hMsplit t4) hC hK hW hcapC hcapT
+      (by
+        rw [hP4]
+        exact hpow) (by
+        rw [hP4]
+        exact hRm) rfl
       ⟨by rw [hkt]; exact h0, hW4, by
         rw [hD.topSame.top.1, hD.topSame.Csize, hTC.mframe _ _ hD.topSame]
         exact hNB, hM4'⟩ hG0)

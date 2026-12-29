@@ -6,7 +6,7 @@ Authors: Michel Hua
 module
 
 public import LeanPool.ToposTheoreticBridges.ClassifyingTopoi.InverseImage
-public import Mathlib.CategoryTheory.Category.GaloisConnection
+import Mathlib.CategoryTheory.Category.GaloisConnection
 
 /-!
 # Homomorphisms and isomorphisms of structures in a category
