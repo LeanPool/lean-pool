@@ -1204,7 +1204,8 @@ private theorem schwartzApproxRealVec_toLp_tendsto {d : Nat} (f : L2Real d) :
     calc
       dist (s.toLp 2 μ) f
           = (edist (s.toLp 2 μ) f).toReal := by rw [MeasureTheory.Lp.dist_edist]
-      _ = (edist ((s.memLp 2 two_ne_zero μ).toLp (s : RealVec d -> ℂ)) f).toReal := by rfl
+      _ = (edist ((s.memLp 2 two_ne_zero μ).toLp (s : RealVec d -> ℂ)) f).toReal := by
+            rw [SchwartzMap.toLp_of_ne_zero s (p := 2) (μ := μ) two_ne_zero]
       _ = (edist ((s.memLp 2 two_ne_zero μ).toLp (s : RealVec d -> ℂ)) (hf.toLp f)).toReal := by
             rw [MeasureTheory.Lp.toLp_coeFn]
       _ = (MeasureTheory.eLpNorm
@@ -1407,7 +1408,8 @@ private theorem stftRep_schwartz_eq_fourier_apply {d : Nat}
   have hf_ae :
       (f.toLp 2 (MeasureTheory.volume : MeasureTheory.Measure (RealVec d)) : RealVec d -> ℂ)
         =ᵐ[(MeasureTheory.volume : MeasureTheory.Measure (RealVec d))] f :=
-    f.coeFn_toLp 2 (MeasureTheory.volume : MeasureTheory.Measure (RealVec d))
+    f.coeFn_toLp (p := 2) two_ne_zero
+      (MeasureTheory.volume : MeasureTheory.Measure (RealVec d))
   have hh_ae :
       (fun t : RealVec d =>
         (h.toLp 2 (MeasureTheory.volume : MeasureTheory.Measure (RealVec d)) : RealVec d -> ℂ)
@@ -1417,7 +1419,8 @@ private theorem stftRep_schwartz_eq_fourier_apply {d : Nat}
       (MeasureTheory.measurePreserving_sub_right
           (MeasureTheory.volume : MeasureTheory.Measure (RealVec d))
           x).quasiMeasurePreserving.ae_eq_comp
-        (h.coeFn_toLp 2 (MeasureTheory.volume : MeasureTheory.Measure (RealVec d)))
+        (h.coeFn_toLp (p := 2) two_ne_zero
+          (MeasureTheory.volume : MeasureTheory.Measure (RealVec d)))
   filter_upwards [hf_ae, hh_ae] with t hft hht
   rw [hft, hht]
   simp only [Real.fourierChar_apply, Circle.smul_def, stftSliceSchwartz_apply,
@@ -1621,7 +1624,8 @@ private theorem ambiguityRep_schwartz_eq_integral {d : ℕ}
     ambiguityRep (f.toLp 2 volume) (g.toLp 2 volume) ξ = ∫ t : RealVec d,
       f (t + (1 / 2 : ℝ) • ξ.1) * star (g (t - (1 / 2 : ℝ) • ξ.1)) *
         modulationPhase ξ.2 t :=
-  ambiguityRep_eq_integral_of_ae_eq (f.coeFn_toLp 2 volume) (g.coeFn_toLp 2 volume) ξ
+  ambiguityRep_eq_integral_of_ae_eq (f.coeFn_toLp (p := 2) two_ne_zero volume)
+    (g.coeFn_toLp (p := 2) two_ne_zero volume) ξ
 
 private theorem integral_signal_autocorr_phase_schwartz_realVec {d : Nat}
     (f : SchwartzMap (RealVec d) ℂ) (x ω : RealVec d) :

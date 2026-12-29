@@ -15,6 +15,7 @@ public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.Topology.Algebra.PontryaginDual
 public import Mathlib.Topology.Instances.ZMod
 public import LeanPool.InfiniteConnesRigidity.UniversalLattice
+import Mathlib.Data.Finsupp.Encodable
 import Mathlib.LinearAlgebra.Countable
 import Mathlib.MeasureTheory.Function.ContinuousMapDense
 import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
@@ -1991,7 +1992,7 @@ private theorem cornulier_conjugate_K₁_root_mem
       · subst p
         have hzero : h.val cornulierLast i = 0 := by
           simpa only [hi.symm, ↓reduceIte] using hh.2 i
-        simp only [↓reduceIte, hzero, zero_mul, hhinv.2 cornulierLast, mul_one, add_zero, v]
+        simp only [↓reduceIte, hzero, zero_mul, hhinv.2 cornulierLast, mul_one, add_zero]
       · simp only [hp, ↓reduceIte, hhinv.2 cornulierLast, mul_one, zero_add, v]
     · have hzero : (h.val⁻¹) cornulierLast q = 0 := by
         simpa only [Matrix.SpecialLinearGroup.coe_inv, Ne.symm hq, ↓reduceIte] using hhinv.2 q
@@ -2024,7 +2025,7 @@ private theorem cornulier_conjugate_K₂_root_mem
       · subst q
         have hzero : (h.val⁻¹) j cornulierLast = 0 := by
           simpa only [Matrix.SpecialLinearGroup.coe_inv, Ne.symm hj, ↓reduceIte] using hhinv.1 j
-        simp only [↓reduceIte, hh.1 cornulierLast, one_mul, hzero, mul_zero, add_zero, v]
+        simp only [↓reduceIte, hh.1 cornulierLast, one_mul, hzero, mul_zero, add_zero]
       · simp only [hh.1 cornulierLast, ↓reduceIte, one_mul, Matrix.SpecialLinearGroup.coe_inv, hq,
           v]
     · have hzero : h.val p cornulierLast = 0 := by
@@ -3912,15 +3913,15 @@ private theorem pontryaginDual_countable [CompactSpace A]
 @[expose]
 public
 def dualAut (e : A ≃ₜ* A) : MulAut (PontryaginDual A) where
-  toFun χ := PontryaginDual.map (e.symm : A →ₜ* A) χ
-  invFun χ := PontryaginDual.map (e : A →ₜ* A) χ
+  toFun χ := PontryaginDual.map e.symm.toContinuousMonoidHom χ
+  invFun χ := PontryaginDual.map e.toContinuousMonoidHom χ
   left_inv χ := by
     ext a
-    simp only [PontryaginDual.map_apply, ContinuousMonoidHom.coe_ofClass,
+    simp only [PontryaginDual.map_apply, ContinuousMulEquiv.coe_toContinuousMonoidHom,
       ContinuousMulEquiv.symm_apply_apply]
   right_inv χ := by
     ext a
-    simp only [PontryaginDual.map_apply, ContinuousMonoidHom.coe_ofClass,
+    simp only [PontryaginDual.map_apply, ContinuousMulEquiv.coe_toContinuousMonoidHom,
       ContinuousMulEquiv.apply_symm_apply]
   map_mul' χ ψ := by
     ext a
