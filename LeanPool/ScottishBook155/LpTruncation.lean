@@ -250,7 +250,7 @@ lemma eq_of_eventually_l1ExtensionSetTruncation_eq
         (l1ExtensionSetTruncation (sets a) y).fst :=
       congrArg (fun z : L1ExtensionSpace M ι => z.fst) ha
     simpa using ha'
-  · apply Subtype.ext
+  · apply lp.ext
     funext i
     obtain ⟨a, ha, hai⟩ := (hxy.and (hcover i)).exists
     have hsnd := congrArg WithLp.snd ha

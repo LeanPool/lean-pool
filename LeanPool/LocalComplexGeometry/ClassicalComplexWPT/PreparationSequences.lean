@@ -28,25 +28,49 @@ noncomputable section
 namespace ClassicalComplexWPT
 
 /-- The small perturbation of the normalized distinguished monomial. -/
-noncomputable irreducible_def normalizedPreparationTail {n : ℕ}
+@[no_expose] noncomputable def normalizedPreparationTail {n : ℕ}
     (p : FormalMultilinearSeries ℂ (Ambient n) ℂ) (r : ℝ≥0)
     (hr : (r : ℝ≥0∞) < p.radius) (d : ℕ) : Base n → OriginSeq :=
   fun z ↦ analyticNormalizedCoefficientMap p r hr d z - monomialSeq d
 
+theorem normalizedPreparationTail_def {n : ℕ}
+    (p : FormalMultilinearSeries ℂ (Ambient n) ℂ) (r : ℝ≥0)
+    (hr : (r : ℝ≥0∞) < p.radius) (d : ℕ) (z : Base n) :
+    normalizedPreparationTail p r hr d z =
+      analyticNormalizedCoefficientMap p r hr d z - monomialSeq d := (rfl)
+
+attribute [irreducible, eqns normalizedPreparationTail_def] normalizedPreparationTail
+
 /-- The quotient produced by dividing the degree-`d` monomial by the
 normalized moving coefficient sequence. -/
-noncomputable irreducible_def normalizedPreparationQuotient {n : ℕ}
+@[no_expose] noncomputable def normalizedPreparationQuotient {n : ℕ}
     (p : FormalMultilinearSeries ℂ (Ambient n) ℂ) (r : ℝ≥0)
     (hr : (r : ℝ≥0∞) < p.radius) (d : ℕ) : Base n → OriginSeq :=
   fun z ↦ seqDivisionQuotientGlobal d
     (normalizedPreparationTail p r hr d z, monomialSeq d)
 
+theorem normalizedPreparationQuotient_def {n : ℕ}
+    (p : FormalMultilinearSeries ℂ (Ambient n) ℂ) (r : ℝ≥0)
+    (hr : (r : ℝ≥0∞) < p.radius) (d : ℕ) (z : Base n) :
+    normalizedPreparationQuotient p r hr d z =
+      seqDivisionQuotientGlobal d (normalizedPreparationTail p r hr d z, monomialSeq d) := (rfl)
+
+attribute [irreducible, eqns normalizedPreparationQuotient_def] normalizedPreparationQuotient
+
 /-- The low-degree remainder produced by the same division. -/
-noncomputable irreducible_def normalizedPreparationRemainder {n : ℕ}
+@[no_expose] noncomputable def normalizedPreparationRemainder {n : ℕ}
     (p : FormalMultilinearSeries ℂ (Ambient n) ℂ) (r : ℝ≥0)
     (hr : (r : ℝ≥0∞) < p.radius) (d : ℕ) : Base n → OriginSeq :=
   fun z ↦ seqDivisionRemainderGlobal d
     (normalizedPreparationTail p r hr d z, monomialSeq d)
+
+theorem normalizedPreparationRemainder_def {n : ℕ}
+    (p : FormalMultilinearSeries ℂ (Ambient n) ℂ) (r : ℝ≥0)
+    (hr : (r : ℝ≥0∞) < p.radius) (d : ℕ) (z : Base n) :
+    normalizedPreparationRemainder p r hr d z =
+      seqDivisionRemainderGlobal d (normalizedPreparationTail p r hr d z, monomialSeq d) := (rfl)
+
+attribute [irreducible, eqns normalizedPreparationRemainder_def] normalizedPreparationRemainder
 
 theorem analyticAt_normalizedPreparationTail {n : ℕ}
     (p : FormalMultilinearSeries ℂ (Ambient n) ℂ) (r : ℝ≥0)

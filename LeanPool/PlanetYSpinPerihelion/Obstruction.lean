@@ -7,6 +7,7 @@ Authors: Joe Bolle, Kai
 module
 
 public import LeanPool.PlanetYSpinPerihelion.Attainment
+import Mathlib.Tactic.NormNum
 
 /-!
 # Prediction limits of the three-field readout
@@ -39,10 +40,7 @@ This tuple witnesses the model window. -/
   spinPhase := 0
 
 theorem witnessState_valid : Valid witnessState := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;>
-    simp [witnessState, exampleMass, exampleSemi,
-      normSq]
-  all_goals norm_num
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> norm_num [witnessState, exampleMass, exampleSemi, normSq]
 
 theorem witnessState_inWindow :
     InWindow witnessState := by

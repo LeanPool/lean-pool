@@ -270,7 +270,7 @@ theorem packedLimit_core_radius {k : ℕ} (h : PackedWedge k) (R₀ : ℝ) :
     ext p
     simp only [hitCore, f, mem_ofPred_eq, mem_preimage, mem_Iio, max_lt_iff]
   rw [he]
-  refine measure_mono_null (fun p hp => ?_) (le_zero_iff.mp (not_lt.mp hgood))
+  refine measure_mono_null (fun p hp => ?_) (nonpos_iff_eq_zero.mp (not_lt.mp hgood))
   simpa only [frontier_Iio] using hf.frontier_preimage_subset (Iio R) hp
 
 open Classical in

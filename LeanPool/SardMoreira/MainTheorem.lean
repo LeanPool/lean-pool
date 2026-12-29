@@ -111,7 +111,7 @@ Note that the estimate does not depend on `m`. -/
 noncomputable def sardMoreiraBound (n k : ℕ) (α : I) (p : ℕ) : ℝ≥0 :=
   ⟨(p : ℝ) + ((n - p : ℕ) : ℝ) / ((k : ℝ) + α),
     add_nonneg (by positivity) (div_nonneg (by positivity)
-      (add_nonneg (by positivity) α.2.1))⟩
+      (add_nonneg (by positivity) α.property.1))⟩
 
 theorem mul_sardMoreiraBound {n k p : ℕ} (hk : k ≠ 0) (hpn : p ≤ n) (α : I) :
     (k + α : ℝ) * sardMoreiraBound n k α p = (k + α) * p + (n - p) := by
@@ -120,7 +120,7 @@ theorem mul_sardMoreiraBound {n k p : ℕ} (hk : k ≠ 0) (hpn : p ≤ n) (α : 
     ((k : ℝ) + α) * (p : ℝ) + ((n : ℝ) - (p : ℝ))
   rw [Nat.cast_sub hpn]
   have hkpos : (0 : ℝ) < k := by exact_mod_cast Nat.pos_of_ne_zero hk
-  have hα : 0 ≤ (α : ℝ) := α.2.1
+  have hα : 0 ≤ (α : ℝ) := α.property.1
   have hden : (k : ℝ) + (α : ℝ) ≠ 0 := by nlinarith
   field_simp [hden]
 
@@ -161,7 +161,7 @@ theorem sardMoreiraBound_le_sardMoreiraBound {m n k l p q : ℕ} (hl : l ≠ 0) 
         simp_all
       have hlpos : 0 < (l : ℝ) + α := by
         have hlpos : (0 : ℝ) < l := by exact_mod_cast Nat.pos_of_ne_zero hl
-        exact add_pos_of_pos_of_nonneg hlpos α.2.1
+        exact add_pos_of_pos_of_nonneg hlpos α.property.1
       have hkpos : 0 < (k : ℝ) + α := lt_of_lt_of_le hlpos hlk'
       gcongr
     _ ≤ sardMoreiraBound n l α q := monotone_sardMoreiraBound n hl α hpq
@@ -189,7 +189,7 @@ theorem hausdorffMeasure_image_le_mul_aux {X : Type*} [MetricSpace X]
         μH[dim E].prod μH[dim F] s := by
   set C : ℝ≥0∞ := (2 * (cE + cF)) ^ (sardMoreiraBound n k α (dim E) : ℝ) /
     (μH[dim E] (ball (0 : E) 1) * μH[dim F] (ball (0 : F) 1))
-  have hα₀ : 0 ≤ (α : ℝ) := α.2.1
+  have hα₀ : 0 ≤ (α : ℝ) := α.property.1
   set β : ℝ := (k + α)⁻¹
   have hβinv : β⁻¹ = k + α := inv_inv _
   have hβ₀ : 0 < β := by positivity
@@ -284,7 +284,7 @@ protected theorem hausdorffMeasure_image_le_mul {X : Type*} [MetricSpace X]
     μH[sardMoreiraBound n k α (dim E)] (f '' s) ≤
       boundCoeff E F n k α * cE ^ dim E * cF ^ ((n - dim E) / (k + α) : ℝ) *
         (μH[dim E].prod μH[dim F] s) := by
-  have := α.2.1
+  have := α.property.1
   set c := cF / cE
   set e : (E × F) ≃ₜ (E × F) := .prodCongr (.smulOfNeZero c (by positivity)) (.refl F)
   set t := e ⁻¹' s
@@ -453,7 +453,7 @@ theorem hausdorffMeasure_image_null_of_isLittleO {X : Type*} [MetricSpace X]
     fun_prop (disch := assumption)
   · suffices (0 : ℝ) < (n - dim E) / (k + α) by simp [this]
     refine div_pos (sub_pos_of_lt <| mod_cast hnp) ?_
-    have := α.2.1; positivity
+    have := α.property.1; positivity
 
 theorem hausdorffMeasure_image_piProd_fst_null_of_isBigO_isLittleO
     [MeasurableSpace E] [BorelSpace E]

@@ -43,7 +43,8 @@ lemma exists_ideal_le_ker_iff_factors {S} [CommRing S] {X Z} i [@IsClosedImmersi
   Algebra.FinitePresentation.ker_fG_of_surjective (mkₐ S I), (e.inv_comp_eq.2 he).subst,
   (LocallyOfFinitePresentation.SpecMap_iff (ofHom _)).1], fun _ _ _ ↦
   le_ker_iff_factors.trans ⟨.imp'
-  (· ≫ e.2 ≫ fst ..) (by grind [condition]), (⟨lift _ _ ·.choose_spec ≫ e.1, by grind [lift_snd]⟩)⟩⟩
+  (· ≫ e.inv ≫ fst ..) (by grind [condition]),
+    (⟨lift _ _ ·.choose_spec ≫ e.hom, by grind [lift_snd]⟩)⟩⟩
 
 open GrothendieckTopology Sheaf Precoverage CartesianMonoidalCategory AddGrpObj
 

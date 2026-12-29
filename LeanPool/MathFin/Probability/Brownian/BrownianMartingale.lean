@@ -127,7 +127,7 @@ Decomposition: `(X_t)² = (X_s)² + 2 X_s (X_t − X_s) + (X_t − X_s)²`. The 
 the squared increment has conditional expectation `t − s` (its variance). -/
 theorem squareSubTime_isMartingale :
     Martingale (fun t ω ↦ (X t ω) ^ 2 - (t : ℝ)) 𝓕 P := by
-  refine ⟨fun u ↦ ?_, fun s t hst ↦ ?_⟩
+  refine ⟨fun u ↦ ?_, fun {s t} hst ↦ ?_⟩
   -- Adaptedness of `(X u)² − u`.
   · have hB : StronglyMeasurable[𝓕 u] (X u) := hX.stronglyAdapted u
     have hsq : StronglyMeasurable[𝓕 u] (fun ω ↦ (X u ω) ^ 2) := by

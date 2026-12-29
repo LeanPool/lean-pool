@@ -9,6 +9,7 @@ meta import LeanPool.ErdosNesetril.Certificate.Numeral
 
 meta import LeanPool.ErdosNesetril.Replay.SparseVectorLiteral
 public import LeanPool.ErdosNesetril.Certificate.ReplayPackedSquare
+public import LeanPool.ErdosNesetril.Certificate.ReplayGluingRows.Block300.FlagData
 
 /-! Check the exact matrix and square-decomposition data for the flag certificate for block
 300. -/
@@ -8560,7 +8561,8 @@ noncomputable def flagChunk1 : Array FlagKey := #[
 ]
 
 /-- The root size and ordered flag specifications of this certificate block. -/
-noncomputable def block : CertificateBlock := ⟨5, flagChunk0 ++ flagChunk1, #[
+noncomputable def block : CertificateBlock :=
+  ⟨5, EN.Certificate.ReplayGluingRows.Block300.block.flags, #[
   ⟨mkRat (1) 20282409603651670423947251286016, vectorPart0Batch0 ++ vectorPart0Batch16⟩,
   ⟨mkRat (1) 36893488147419103232, vectorPart1Batch0 ++ vectorPart1Batch16 ++ vectorPart1Batch32 ++
     vectorPart1Batch48 ++ vectorPart1Batch64 ++ vectorPart1Batch80 ++ vectorPart1Batch96 ++

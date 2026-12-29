@@ -562,8 +562,7 @@ noncomputable def denseSeq : ℕ → CUnitCircle := TopologicalSpace.denseSeq CU
 noncomputable def embed (Λ : WeakDual ℝ CUnitCircle) : ℕ → ℝ := fun n => Λ (denseSeq n)
 
 lemma embed_continuous : Continuous embed :=
-  continuous_pi fun n => LinearMap.IsWeak.continuous_eval (topDualPairing ℝ CUnitCircle)
-      (denseSeq n)
+  continuous_pi fun n => WeakDual.continuous_eval continuous_id (denseSeq n)
 
 lemma embed_injective : Function.Injective embed := by
   intro Λ Λ' h_eq

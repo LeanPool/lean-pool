@@ -285,14 +285,16 @@ lemma cech_descent_step (st : StepwiseFourLemma f) {r} (h₀ : BijectiveUpTo (f 
   let R := Subfunctor.equalizer (ι ⊤ ≫ snd .. ≫ p) (ι ⊤ ≫ fst .. ≫ (range p).ι)
   let e m : witnessed R _ ≅ cech p m := NatIso.ofComponents fun _ ↦ Equiv.toIso (.mk
     (fun ⟨_, t⟩ ↦ ⟨_, (t · |>.2.trans <| t · |>.2.symm)⟩)
-    (⟨(⟨_, _, rfl⟩, _), fun i ↦ ⟨⟨⟩, ·.2 i 0⟩⟩) fun t ↦ congr(⟨(⟨$((t.property 0).2), _⟩, _), _⟩))
+    (⟨(⟨_, _, rfl⟩, _), fun i ↦ ⟨⟨⟩, ·.property i 0⟩⟩) fun t ↦
+      congr(⟨(⟨$((t.property 0).2), _⟩, _), _⟩))
   have H {m P K r} (e : _ ≅ P) (t : _ ≅ K) := @st.step ⟨cokerBoundary R m ≫ e.hom,
       e.inv ≫ π _ ≫ t.hom,
     by simp [reassoc_of% shortExact_cokerBoundary.1]⟩ r (shortExact_of_iso
     (isoMk (.refl (abCoker _)) e t) shortExact_cokerBoundary.2)
   exact H (freeAb.mapIso (e 0 ≪≫ asIso (proj _ 0 0))) (@asIso _ _ _ _ _
     (shortExact_cokerBoundary.2.isIso_f_iff.2 (.of_epi_eq_zero _ (freeAb.hom_ext fun _ ↦
-    (proj_boundary_of_eq_zero ⟨_, ⟨⟩, ·.1.1.2.choose_spec⟩)))) ≪≫ freeAb.mapIso (noWitness _)) h₀
+    (proj_boundary_of_eq_zero ⟨_, ⟨⟩, ·.val.1.property.choose_spec⟩)))) ≪≫
+    freeAb.mapIso (noWitness _)) h₀
     (show BijectiveUpTo (f (abCoker (boundary R (0 + 2)))) _ from (r - 1).rec (by tauto)
     (fun r i h m ↦ H (freeAb.mapIso (e _)) (.refl _) (h _) (by grind [BijectiveUpTo])) h 0)
 

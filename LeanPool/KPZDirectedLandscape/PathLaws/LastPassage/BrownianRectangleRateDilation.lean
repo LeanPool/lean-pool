@@ -148,7 +148,6 @@ private theorem sSup_image_div (a : ℝ) (ha : 0 < a) (S : Set ℝ)
     (hne : S.Nonempty) (hb : BddAbove S) :
     sSup ((fun x => x / a) '' S) = sSup S / a :=
   ((OrderIso.divRight₀ a ha).isLUB_image'.2 (isLUB_csSup hne hb)).sSup_eq
-    (hne.image _)
 
 private theorem lastPassage_dilate {k : ℕ} (c T : ℝ≥0) (hc : 0 < c)
     (a : ℝ) (ha : 0 < a) (f g : RowProfiles k)

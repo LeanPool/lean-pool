@@ -57,22 +57,22 @@ theorem weightDifference_eq_of_equalArea
   let I := {i : Fin n // d i = d i0}
   let J := {j : Fin n // d j < d i0}
   let X := {x : Plane // x ∈ (K : Set Plane)}
-  let U : Set X := ⋃ i : I, {x : X | x.1 ∈ PowerDiagram.cell s w i.1}
+  let U : Set X := ⋃ i : I, {x : X | x.val ∈ PowerDiagram.cell s w i.val}
   let O : Set X := ⋃ i : I, ⋂ j : J,
-    {x : X | PowerDiagram.powerDist s w' i.1 x.1 <
-      PowerDiagram.powerDist s w' j.1 x.1}
+    {x : X | PowerDiagram.powerDist s w' i.val x.val <
+      PowerDiagram.powerDist s w' j.val x.val}
   have hcellEq (i : I) :
-      PowerDiagram.bodyCellSet K s w i.1 =
-        PowerDiagram.bodyCellSet K s w' i.1 := by
-    apply PowerDiagram.bodyCellSet_eq_of_equalArea_of_weightDifference_max K s hn hw hw' i.1
+      PowerDiagram.bodyCellSet K s w i.val =
+        PowerDiagram.bodyCellSet K s w' i.val := by
+    apply PowerDiagram.bodyCellSet_eq_of_equalArea_of_weightDifference_max K s hn hw hw' i.val
     intro j
-    rw [show w' i.1 - w i.1 = d i.1 by rfl, i.2]
+    rw [show w' i.val - w i.val = d i.val by rfl, i.property]
     simpa [d] using hdmax j
   have hcellMemEq (i : I) (x : X) :
-      x.1 ∈ PowerDiagram.cell s w i.1 ↔
-        x.1 ∈ PowerDiagram.cell s w' i.1 := by
-    have hx := Set.ext_iff.mp (hcellEq i) x.1
-    simpa [PowerDiagram.bodyCellSet, x.2] using hx
+      x.val ∈ PowerDiagram.cell s w i.val ↔
+        x.val ∈ PowerDiagram.cell s w' i.val := by
+    have hx := Set.ext_iff.mp (hcellEq i) x.val
+    simpa [PowerDiagram.bodyCellSet, x.property] using hx
   have hUO : U = O := by
     ext x
     constructor
@@ -82,9 +82,9 @@ theorem weightDifference_eq_of_equalArea
       simp only [O, Set.mem_iUnion, Set.mem_iInter, Set.mem_ofPred_eq]
       refine ⟨i, ?_⟩
       intro j
-      have hle := (PowerDiagram.mem_cell s w i.1 x.1).mp hxi j.1
-      have hi : d i.1 = d i0 := i.2
-      have hj : d j.1 < d i0 := j.2
+      have hle := (PowerDiagram.mem_cell s w i.val x.val).mp hxi j.val
+      have hi : d i.val = d i0 := i.property
+      have hj : d j.val < d i0 := j.property
       simp only [PowerDiagram.powerDist] at hle ⊢
       dsimp [d] at hi hj
       linarith
@@ -93,9 +93,9 @@ theorem weightDifference_eq_of_equalArea
       obtain ⟨i, hstrict⟩ := hx
       obtain ⟨k, _, hk⟩ :=
         Finset.exists_min_image Finset.univ
-          (fun q : I => PowerDiagram.powerDist s w' q.1 x.1)
+          (fun q : I => PowerDiagram.powerDist s w' q.val x.val)
           ⟨i, Finset.mem_univ i⟩
-      have hxk' : x.1 ∈ PowerDiagram.cell s w' k.1 := by
+      have hxk' : x.val ∈ PowerDiagram.cell s w' k.val := by
         rw [PowerDiagram.mem_cell]
         intro j
         by_cases hj : d j = d i0
@@ -106,12 +106,12 @@ theorem weightDifference_eq_of_equalArea
           exact (lt_of_le_of_lt
             (hk i (Finset.mem_univ i))
             (hstrict jJ)).le
-      have hxk : x.1 ∈ PowerDiagram.cell s w k.1 :=
+      have hxk : x.val ∈ PowerDiagram.cell s w k.val :=
         (hcellMemEq k x).mpr hxk'
       simp only [U, Set.mem_iUnion, Set.mem_ofPred_eq]
       exact ⟨k, hxk⟩
   have hpowerDist_cont (q : Fin n) :
-      Continuous fun x : X => PowerDiagram.powerDist s w' q x.1 := by
+      Continuous fun x : X => PowerDiagram.powerDist s w' q x.val := by
     unfold PowerDiagram.powerDist
     exact (((continuous_subtypeVal.sub continuous_const).norm.pow 2).sub
       continuous_const)
@@ -119,10 +119,10 @@ theorem weightDifference_eq_of_equalArea
     rw [hUO]
     exact isOpen_iUnion fun i =>
       isOpen_iInter_of_finite fun j =>
-        isOpen_lt (hpowerDist_cont i.1) (hpowerDist_cont j.1)
+        isOpen_lt (hpowerDist_cont i.val) (hpowerDist_cont j.val)
   have hUclosed : IsClosed U := by
     exact isClosed_iUnion_of_finite fun i =>
-      (PowerDiagram.cell_isClosed s w i.1).preimage continuous_subtypeVal
+      (PowerDiagram.cell_isClosed s w i.val).preimage continuous_subtypeVal
   have hUnonempty : U.Nonempty := by
     have hK : 0 < K.area :=
       (NRR.SolidConvexBody.ofConvexBody K).area_pos
@@ -140,7 +140,7 @@ theorem weightDifference_eq_of_equalArea
   have hUuniv : U = Set.univ :=
     (show IsClopen U from ⟨hUclosed, hUopen⟩).eq_univ hUnonempty
   have hUbody :
-      (⋃ i : I, PowerDiagram.bodyCellSet K s w i.1) = (K : Set Plane) := by
+      (⋃ i : I, PowerDiagram.bodyCellSet K s w i.val) = (K : Set Plane) := by
     ext x
     constructor
     · intro hx
@@ -160,19 +160,19 @@ theorem weightDifference_eq_of_equalArea
     have hjlt : d j < d i0 := lt_of_le_of_ne (hdmax j) hj
     have hsub :
         PowerDiagram.bodyCellSet K s w j ⊆
-          ⋃ i : I, PowerDiagram.bodyCellSet K s w i.1 := by
+          ⋃ i : I, PowerDiagram.bodyCellSet K s w i.val := by
       rw [hUbody]
       exact PowerDiagram.bodyCellSet_subset_body K s w j
     have hnullUnion :
         volume (⋃ i : I,
           (PowerDiagram.bodyCellSet K s w j ∩
-            PowerDiagram.bodyCellSet K s w i.1)) = 0 := by
+            PowerDiagram.bodyCellSet K s w i.val)) = 0 := by
       apply MeasureTheory.measure_iUnion_null
       intro i
       apply PowerDiagram.bodyCellSet_inter_null K s w hs
       intro hji
-      have : d j = d i.1 := congrArg d hji
-      rw [i.2] at this
+      have : d j = d i.val := congrArg d hji
+      rw [i.property] at this
       exact (ne_of_lt hjlt) this
     have hcellNull : volume (PowerDiagram.bodyCellSet K s w j) = 0 := by
       apply MeasureTheory.measure_mono_null

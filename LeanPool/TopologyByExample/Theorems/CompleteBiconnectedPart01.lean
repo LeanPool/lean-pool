@@ -1223,7 +1223,7 @@ theorem exists_fusionLimit {D T : Set X} {obstacle : ℕ → Set X}
       refine Fin.lastCases ?_ (fun j ↦ ?_) i
       · exact (hs n).allowed_new
       · exact ((hs n).allowed_old j).trans (ih j)
-  refine ⟨P, hPperfect.closed.isCompact, hPperfect, hTP,
+  refine ⟨P, hPperfect.isClosed.isCompact, hPperfect, hTP,
     (hPU 1).trans (hs 0).region_subset, hPD, ?_, ?_, ?_⟩
   · intro i x hx y hy hxy
     by_contra hne

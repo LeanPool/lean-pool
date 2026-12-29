@@ -32,6 +32,40 @@ open AddMonoidAlgebra (coeff)
 
 open Finsupp
 
+section CoefficientConditions
+
+variable {σ S : Type*} [CommSemiring S] [DecidableEq σ]
+
+/-- `Finsupp.single_apply` with the support point on the left of the condition. -/
+private lemma single_apply_eq_ite {ι M : Type*} [Zero M] [DecidableEq ι] (i j : ι) (b : M) :
+    Finsupp.single i b j = if i = j then b else 0 := by
+  rw [Finsupp.single_apply]
+  exact ite_congr (propext eq_comm) (fun _ => rfl) fun _ => rfl
+
+/-- `MvPolynomial.coeff_monomial` with the exponent of the monomial on the left. -/
+private lemma coeff_monomial_eq_ite (m n : σ →₀ ℕ) (a : S) :
+    (MvPolynomial.monomial n a).coeff m = if n = m then a else 0 := by
+  rw [MvPolynomial.coeff_monomial]
+  exact ite_congr (propext eq_comm) (fun _ => rfl) fun _ => rfl
+
+/-- `MvPolynomial.coeff_C` with the exponent `0` on the left. -/
+private lemma coeff_C_eq_ite (m : σ →₀ ℕ) (a : S) :
+    (C a : MvPolynomial σ S).coeff m = if 0 = m then a else 0 :=
+  coeff_monomial_eq_ite m 0 a
+
+/-- `MvPolynomial.coeff_X_pow` with the exponent of the monomial on the left. -/
+private lemma coeff_X_pow_eq_ite (i : σ) (m : σ →₀ ℕ) (n : ℕ) :
+    (X i ^ n : MvPolynomial σ S).coeff m = if Finsupp.single i n = m then 1 else 0 := by
+  rw [MvPolynomial.coeff_X_pow]
+  exact ite_congr (propext eq_comm) (fun _ => rfl) fun _ => rfl
+
+/-- `MvPolynomial.coeff_X` with the exponent of the monomial on the left. -/
+private lemma coeff_X_eq_ite (i : σ) (m : σ →₀ ℕ) :
+    (X i : MvPolynomial σ S).coeff m = if Finsupp.single i 1 = m then 1 else 0 := by
+  rw [← coeff_X_pow_eq_ite, pow_one]
+
+end CoefficientConditions
+
 /-- The total degree of the sum of the variables `∑ i, X i` is at most `1`. -/
 private lemma totalDegree_sumX_le_one :
     (∑ i : Fin (k + 1), MvPolynomial.X i : MvPolynomial (Fin (k + 1)) (ZMod p)).totalDegree ≤ 1 :=
@@ -134,7 +168,6 @@ lemma totalDegree_sumX_sub_C_first {p k : ℕ} [Fact (Nat.Prime p)] (a : ZMod p)
         simp [totalDegree_C, h_sumX]
       · refine le_trans ?_ (Finset.le_sup <| show Finsupp.single 0 1 ∈ (∑ i : Fin (k + 1),
           MvPolynomial.X i - MvPolynomial.C a |> MvPolynomial.support) from ?_) <;> norm_num
-        simp [eq_comm, Finsupp.single_eq_zero]
 
 /-- Lemma 2.1.3.2 : Another version of the previous lemma -/
 lemma totalDegree_sumX_sub_C_second (e : ZMod p) :
@@ -156,8 +189,8 @@ lemma totalDegree_prod_sumX_sub_C_eq_card (E : Multiset (ZMod p)) :
     · simp only [ne_eq, sub_eq_zero]
       intro rid
       have := congr($(rid).coeff (fun₀ | 0 => 1))
-      simp only [coeff_sum, coeff_single_X, true_and, Finset.sum_ite_eq', Finset.mem_univ,
-        ↓reduceIte, coeff_C] at this
+      simp only [coeff_sum, coeff_single_X, true_and, Finset.sum_ite_eq, Finset.mem_univ,
+        ↓reduceIte, coeff_C_eq_ite] at this
       rw [ite_eq_right] at this
       · norm_num at this
       · rw [eq_comm, Finsupp.single_eq_zero]
@@ -167,9 +200,9 @@ lemma totalDegree_prod_sumX_sub_C_eq_card (E : Multiset (ZMod p)) :
       simp only [Multiset.mem_map] at rid
       obtain ⟨a, a_mem, rid⟩ := rid
       have := congr($(rid).coeff (fun₀ | 0 => 1))
-      simp only [coeff_sub, coeff_sum, coeff_single_X, true_and, Finset.sum_ite_eq',
-        Finset.mem_univ, ↓reduceIte, coeff_C, AddMonoidAlgebra.coeff_zero, FunLike.coe_zero,
-        Pi.zero_apply] at this
+      simp only [AddMonoidAlgebra.coeff_sub_apply, coeff_sum, coeff_single_X, true_and,
+        Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte, coeff_C_eq_ite,
+        AddMonoidAlgebra.coeff_zero, FunLike.coe_zero, Pi.zero_apply] at this
       rw [ite_eq_right] at this
       · norm_num at this
       · rw [eq_comm, Finsupp.single_eq_zero]
@@ -215,7 +248,7 @@ lemma coeff_prod_sumX_minus_C_eq_coeff_sumX_pow_of_degree_eq
   | cons a E ih =>
   intro x hx
   rw [Multiset.card_cons, pow_succ', Multiset.map_cons, Multiset.prod_cons]
-  simp only [sub_mul, MvPolynomial.coeff_mul, AddMonoidAlgebra.coeff_sub]
+  simp only [sub_mul, MvPolynomial.coeff_mul, AddMonoidAlgebra.coeff_sub_apply]
   rw [← Finset.sum_sub_distrib, Finset.sum_congr rfl]
   rintro ⟨fst, snd⟩ hx_mem
   simp only [Finset.mem_antidiagonal] at hx_mem
@@ -227,7 +260,7 @@ lemma coeff_prod_sumX_minus_C_eq_coeff_sumX_pow_of_degree_eq
   by_cases h : 0 = fst
   · -- in the pos branch, coeff (C a) 0 = a
     subst h
-    simp only [MvPolynomial.coeff_C, ↓reduceIte]
+    simp only [coeff_C_eq_ite, ↓reduceIte]
     -- carry hx in the simplified form (snd = E.card + 1) for the legacy bullet
     have hx_snd : ∑ x, snd x = E.card + 1 := by
       simpa [zero_apply, zero_add] using hx_sum
@@ -247,12 +280,12 @@ lemma coeff_prod_sumX_minus_C_eq_coeff_sumX_pow_of_degree_eq
       obtain ⟨left, right⟩ := h
       subst right
       norm_num [MvPolynomial.totalDegree]
-      intro b hb; contrapose! hb; simp_all +decide only [zero_add, coeff_X,
+      intro b hb; contrapose! hb; simp_all +decide only [zero_add, coeff_X_eq_ite,
         Finset.sum_boole]
       rw [Finset.card_eq_zero.mpr] <;> aesop
     · rw [Finset.sum_subset (Finset.subset_univ snd.support)] <;> aesop
   · -- the case fst ≠ 0: simplify the C-coeff to 0 and reduce to a disjunction
-    rw [MvPolynomial.coeff_C, ite_eq_right h, zero_mul, sub_zero]
+    rw [coeff_C_eq_ite, ite_eq_right h, zero_mul, sub_zero]
     -- rewrite the goal as a disjunction expected by the legacy bullet 2
     suffices h_disj :
         coeff (Multiset.map (fun e => (∑ i, X i) - C e) E).prod snd =
@@ -276,9 +309,9 @@ lemma coeff_prod_sumX_minus_C_eq_coeff_sumX_pow_of_degree_eq
           rw [← Finset.sum_add_distrib]; exact hx_sum
         rw [H] at h_eq
         have h_one : ∑ y, (Finsupp.single x 1 : Fin (k + 1) →₀ ℕ) y = 1 := by
-          simp [Finsupp.single_apply, Finset.mem_univ]
+          simp [single_apply_eq_ite, Finset.mem_univ]
         omega
-      rw [MvPolynomial.coeff_X]
+      rw [coeff_X_eq_ite]
       simp_all only [ne_eq, ite_eq_right_iff, one_ne_zero, imp_false]
       apply Aesop.BuiltinRules.not_intro
       intro a_1
@@ -480,12 +513,12 @@ private lemma elimination_polynomial_degreeOf_eq
           simp only [zero_add] at hb
           rw [Prod.mk.injEq]
           exact ⟨rfl, hb⟩
-        · simp [ite_eq_right h_b1]
+        · simp [Ne.symm h_b1]
       on_goal 2 =>
         intro h_notin
         exfalso; apply h_notin
         simp [Finset.mem_antidiagonal]
-      simp only [MvPolynomial.coeff_X,
+      simp only [coeff_X_eq_ite,
         a_2, mul_one, ite_true, sub_eq_self, mul_eq_zero]
       refine Or.inr ?_
       erw [MvPolynomial.coeff_eq_zero_of_totalDegree_lt]
@@ -497,7 +530,7 @@ private lemma elimination_polynomial_degreeOf_eq
       simp_all only [Finset.mem_antidiagonal, ne_eq, mul_eq_zero]
       obtain ⟨fst, snd⟩ := b
       simp_all only [Prod.mk.injEq, not_and]
-      rw [MvPolynomial.coeff_X]
+      rw [coeff_X_eq_ite]
       simp_all only [ite_eq_right_iff, one_ne_zero, imp_false]
       contrapose! a_4
       simp_all only [ne_eq, true_and]
@@ -536,8 +569,9 @@ private lemma elimination_polynomial_coeff_top_eq_one
     | empty => simp +decide
     | @insert a s ha ih =>
       simp_all +decide only [gt_iff_lt, Finset.card_pos, Finset.prod_insert ha, not_false_eq_true,
-          Finset.card_insert_of_notMem, single_add, coeff_mul, AddMonoidAlgebra.coeff_sub, coe_sub,
-          Pi.sub_apply, coeff_C]
+          Finset.card_insert_of_notMem, single_add, coeff_mul, AddMonoidAlgebra.coeff_sub,
+              FunLike.coe_sub,
+          Pi.sub_apply, coeff_C_eq_ite]
       -- The only non-zero term in the sum is when $x = (fun | i => 1)$ and $y = (fun | i =>
       -- #s)$.
       have h_nonzero_term : ∀ x y : (Fin (k + 1)) →₀ ℕ,
@@ -550,7 +584,7 @@ private lemma elimination_polynomial_coeff_top_eq_one
         by_cases hx : x = (fun₀ | i => 1)
         · subst hx
           rw [eq_comm] at hxy
-          simp only [MvPolynomial.coeff_X]
+          simp only [coeff_X_eq_ite]
           by_cases h : (0 : Fin (k+1) →₀ ℕ) = fun₀ | i => 1
           · by_cases h_1 : y = fun₀ | i => #s
             · subst h_1
@@ -569,7 +603,7 @@ private lemma elimination_polynomial_coeff_top_eq_one
                 simp_all only [ne_eq, single_eq_same]
                 linarith
               · simp_all only [ne_eq, not_false_eq_true, single_eq_of_ne, add_zero, zero_add]
-        · rw [MvPolynomial.coeff_X];
+        · rw [coeff_X_eq_ite];
           simp_all only [false_and, ↓reduceIte, mul_eq_zero]
           split
           next h =>
@@ -628,10 +662,10 @@ private lemma elimination_polynomial_sub_top_totalDegree_lt
       elimination_polynomial_coeff_top_eq_one A i h_card
     rw [MvPolynomial.degreeOf_eq_sup] at *;
     simp_all only [gt_iff_lt, Finset.card_pos, Nat.bot_eq_zero, Finset.sup_lt_iff,
-      MvPolynomial.mem_support_iff, coeff_sub, ne_eq]
+      MvPolynomial.mem_support_iff, AddMonoidAlgebra.coeff_sub_apply, ne_eq]
     intro b a
     by_cases hb : b i = #(A i)
-    · simp_all +decide only [coeff_X_pow, lt_self_iff_false]
+    · simp_all +decide only [coeff_X_pow_eq_ite, lt_self_iff_false]
       by_cases h : (fun₀ | i => #(A i)) = b
       · simp_all only [ite_true, sub_self, not_true_eq_false]
       · simp only [ite_eq_right h, sub_zero] at a
@@ -658,7 +692,7 @@ private lemma elimination_polynomial_sub_top_totalDegree_lt
           subst left_1
           simp_all only [FunLike.coe_add, Pi.add_apply, Nat.add_eq_zero_iff]
           apply And.intro
-          · rw [MvPolynomial.coeff_X_pow] at left_2
+          · rw [coeff_X_pow_eq_ite] at left_2
             simp_all only [ite_eq_right_iff, one_ne_zero, imp_false, Decidable.not_not]
             subst left_2
             simp_all only [ne_eq, not_false_eq_true, single_eq_of_ne]
@@ -672,7 +706,7 @@ private lemma elimination_polynomial_sub_top_totalDegree_lt
             -- snd is zero.
             have h_snd_zero : ∀ (c : ZMod p),
                 coeff (MvPolynomial.C c) snd = if snd = 0 then c else 0 := by
-              intro c; rw [MvPolynomial.coeff_C]
+              intro c; rw [coeff_C_eq_ite]
               split
               next h =>
                 subst h
@@ -685,7 +719,7 @@ private lemma elimination_polynomial_sub_top_totalDegree_lt
             specialize h_snd_zero ((-1) ^ # (A i \ x) * ∏ x ∈ A i \ x, x); simp_all
         exact Eq.symm (h_deg_sub b
           (by simp_all only [MvPolynomial.mem_support_iff, ne_eq, not_false_eq_true]))
-    · contrapose! a; simp_all +decide only [coeff_X_pow]
+    · contrapose! a; simp_all +decide only [coeff_X_pow_eq_ite]
       rw [ite_eq_right (by intro h; replace h := congr_arg (fun f => f i) h; aesop)]
       simp_all only [sub_zero]
       exact Classical.not_not.1 fun h => hb <|
@@ -704,8 +738,8 @@ private lemma elimination_polynomial_sub_top_totalDegree_lt
         have h_deg_j_zero :
             MvPolynomial.degreeOf j (MvPolynomial.X i - MvPolynomial.C a) = 0 := by
           refine Nat.eq_zero_of_le_zero (MvPolynomial.degreeOf_le_iff.mpr fun m hm => ?_)
-          rw [MvPolynomial.mem_support_iff, AddMonoidAlgebra.coeff_sub, MvPolynomial.coeff_X,
-            MvPolynomial.coeff_C] at hm
+          rw [MvPolynomial.mem_support_iff, AddMonoidAlgebra.coeff_sub_apply, coeff_X_eq_ite,
+            coeff_C_eq_ite] at hm
           by_cases h1 : Finsupp.single i 1 = m
           · subst h1
             simp [Finsupp.single_eq_of_ne hj_ne_i]
@@ -717,7 +751,7 @@ private lemma elimination_polynomial_sub_top_totalDegree_lt
           (le_trans (MvPolynomial.degreeOf_mul_le _ _ _)
             (by simp_all only [add_zero, le_refl])) (Nat.zero_le _)
     refine MvPolynomial.degreeOf_le_iff.mpr fun m hm => ?_
-    rw [MvPolynomial.mem_support_iff, AddMonoidAlgebra.coeff_sub, MvPolynomial.coeff_X_pow] at hm
+    rw [MvPolynomial.mem_support_iff, AddMonoidAlgebra.coeff_sub_apply, coeff_X_pow_eq_ite] at hm
     by_cases h : Finsupp.single i #(A i) = m
     · subst h
       simp [Finsupp.single_eq_of_ne hj_ne_i]
@@ -820,11 +854,11 @@ lemma monomial_reduction_step (m : Fin (k + 1) →₀ ℕ) (i : Fin (k + 1))
                   intro j hj
                   rcases Finset.mem_sdiff.mp hj with ⟨_, hji⟩
                   rw [Finset.mem_singleton] at hji
-                  simp [Finsupp.single_apply, ite_eq_right (Ne.symm hji)]
+                  simp [single_apply_eq_ite, ite_eq_right (Ne.symm hji)]
                 rw [Finset.sum_congr rfl h_outside]
                 have h_mi : c i + 1 ≤ m i := by
                   have := h_le i
-                  simpa [Finsupp.single_apply] using this
+                  simpa [single_apply_eq_ite] using this
                 have happ : (m - Finsupp.single i (c i + 1)) i = m i - (c i + 1) := by
                   simp
                 rw [happ]
@@ -846,11 +880,11 @@ lemma monomial_reduction_step (m : Fin (k + 1) →₀ ℕ) (i : Fin (k + 1))
               simp [Finsupp.equivFunOnFinite_symm_apply_apply] at this
               omega
             rw [show coeff ((monomial m) (1:ZMod p)) (equivFunOnFinite.symm c) = 0 from by
-              rw [MvPolynomial.coeff_monomial, ite_eq_right hm_ne]]
+              rw [coeff_monomial_eq_ite, ite_eq_right hm_ne]]
           · rw [elimination_polynomial_eval_eq_zero A i x (a i), sub_zero]
             simp +decide [MvPolynomial.eval_monomial]
             ring_nf
-            simp +decide only [single_apply,
+            simp +decide only [single_apply_eq_ite,
               Finset.prod_eq_prod_sdiff_singleton_mul (Finset.mem_univ i), ↓reduceIte,
               mul_assoc, ← pow_succ']
             rw [← pow_add, Nat.sub_add_cancel (by linarith)]
@@ -915,7 +949,7 @@ lemma exists_remainder (Q : MvPolynomial (Fin (k + 1)) (ZMod p))
             · use MvPolynomial.monomial m 1
               simp_all (config := {decide := Bool.true}) only [degreeOf_eq_sup, Finset.sup_le_iff,
                 MvPolynomial.mem_support_iff, ne_eq, not_exists, not_and, imp_false, gt_iff_lt,
-                not_lt, coeff_monomial, ite_eq_right_iff, one_ne_zero, Decidable.not_not,
+                not_lt, coeff_monomial_eq_ite, ite_eq_right_iff, one_ne_zero, Decidable.not_not,
                 forall_eq', implies_true, and_self]
           · refine False.elim (hm_deg <| le_trans ?_ ‹Q.totalDegree ≤ ∑ i, c i›)
             exact Finset.le_sup (f := fun m => m.sum fun _ n => n) hm
@@ -932,8 +966,10 @@ lemma exists_remainder (Q : MvPolynomial (Fin (k + 1)) (ZMod p))
           exact Finset.sum_congr rfl fun m hm => by rw [hR₂ m hm x hx]; simp only [eval_monomial,
             prod_pow, one_mul]
         · rw [MvPolynomial.coeff_sum]
-          rw [Finset.sum_congr rfl fun m hm => by rw [AddMonoidAlgebra.coeff_smul, hR₃ m hm]]
-          simp only [coeff_monomial, smul_eq_mul, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
+          rw [Finset.sum_congr rfl fun m hm => by
+            rw [AddMonoidAlgebra.coeff_smul_apply, hR₃ m hm]]
+          simp only [coeff_monomial_eq_ite, smul_eq_mul, mul_ite, mul_one, mul_zero,
+            Finset.sum_ite_eq',
             MvPolynomial.mem_support_iff, ne_eq, ite_not, ite_eq_right_iff]
           exact fun h => h.symm
 
@@ -977,7 +1013,7 @@ lemma coeff_mul_eq_of_degree_bound
       rw [← h_deg]
       exact lt_of_le_of_lt (totalDegree_mul _ _) (Nat.add_lt_add_left h_diff _)
     have hcoeff := coeff_equivFun_eq_zero_of_totalDegree_lt _ c hdegree
-    rw [mul_sub, coeff_sub] at hcoeff
+    rw [mul_sub, AddMonoidAlgebra.coeff_sub_apply] at hcoeff
     exact sub_eq_zero.mp hcoeff
 
 /--
@@ -1027,7 +1063,7 @@ lemma degree_product_minus_pow_lt {p : ℕ} [Fact (Nat.Prime p)] {k : ℕ}
             intro P hP x hx
             rw [MvPolynomial.coeff_eq_zero_of_totalDegree_lt]
             exact lt_of_le_of_lt hP hx
-          rw [AddMonoidAlgebra.coeff_sub, h_support _ _ _ (lt_of_le_of_ne hx (Ne.symm hx_eq)),
+          rw [AddMonoidAlgebra.coeff_sub_apply, h_support _ _ _ (lt_of_le_of_ne hx (Ne.symm hx_eq)),
               h_support _ _ _ (lt_of_le_of_ne hx (Ne.symm hx_eq)), sub_self]
           · exact totalDegree_sumX_pow_le E.card
           · convert totalDegree_prod_sumX_sub_C_eq_card E |> le_of_eq
@@ -1043,8 +1079,8 @@ lemma degree_product_minus_pow_lt {p : ℕ} [Fact (Nat.Prime p)] {k : ℕ}
                 MvPolynomial.X i) - MvPolynomial.C e)).prod - (∑ i : Fin (k + 1),
                     MvPolynomial.X i) ^ E.card), x.sum (fun _ n => n) ≥ E.card := by
           contrapose! h_contra
-          simp_all only [gt_iff_lt, ge_iff_le, Std.le_refl, implies_true, coeff_sub,
-              MvPolynomial.mem_support_iff, ne_eq]
+          simp_all only [gt_iff_lt, ge_iff_le, Std.le_refl, implies_true,
+            AddMonoidAlgebra.coeff_sub_apply, MvPolynomial.mem_support_iff, ne_eq]
           rw [MvPolynomial.totalDegree]; aesop
         obtain ⟨x, hx₁, hx₂⟩ := h_total_degree_lt; use x; aesop
       exact absurd (h_coeff_eq x hx.2) (by aesop)
@@ -1160,7 +1196,7 @@ theorem ANR_polynomial_method (h : MvPolynomial (Fin (k + 1)) (ZMod p))
             exact h_coeff_zero _ (h_diff_deg h_diff_zero h_diff_zero)
           simp +zetaDelta only [ne_eq, Order.lt_add_one_iff, Finset.image_val, Finset.filter_val,
               Multiset.dedup_subset', add_sub_cancel_left, forall_self_imp,
-              AddMonoidAlgebra.coeff_sub, coe_sub, Pi.sub_apply] at *
+              AddMonoidAlgebra.coeff_sub, FunLike.coe_sub, Pi.sub_apply] at *
           exact eq_of_sub_eq_zero h_coeff_eq
       · intro d hd_ne_zero
         by_contra h_contra

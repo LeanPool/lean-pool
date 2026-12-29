@@ -668,9 +668,7 @@ def candidate25IndexedFiveEntryChunk3 : List Candidate25FiveWindowEntry :=
 
 /-- The candidate 25 indexed five entry data used in the quadratic-form certificates. -/
 def candidate25IndexedFiveEntry (i : Fin 191) : Candidate25FiveWindowEntry :=
-
     (
-
         (candidate25IndexedFiveEntryChunk0 ++ candidate25IndexedFiveEntryChunk1 ++
           candidate25IndexedFiveEntryChunk2 ++ candidate25IndexedFiveEntryChunk3).toArray :
         Array Candidate25FiveWindowEntry).getD

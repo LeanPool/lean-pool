@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Analysis.Fourier.AddCircleMulti
 import Mathlib.Algebra.Module.CharacterModule
+import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
 import Mathlib.Topology.MetricSpace.UniformConvergence
 
@@ -476,7 +477,7 @@ private theorem integral_mFourier_eq_zero_of_not_mem {m : ℕ}
   have hinv : (∫ h : integerAnnihilator R,
       UnitAddTorus.mFourier a (xR.val + h.val) ∂(annihilatorHaarMeasure R)) = I := by
     have htranslate := MeasureTheory.integral_add_left_eq_self
-      (fun h : integerAnnihilator R ↦ UnitAddTorus.mFourier a h.1) xR
+      (fun h : integerAnnihilator R ↦ UnitAddTorus.mFourier a h.val) xR
       (μ := annihilatorHaarMeasure R)
     simpa only [I, AddSubgroup.coe_add] using htranslate
   have hscalar : UnitAddTorus.mFourier a x * I = I := by
@@ -621,13 +622,13 @@ theorem infDist_integerAnnihilator_lt_of_finite_relations {m : ℕ} {δ : ℝ}
     rw [← hsub]
     simpa using MeasureTheory.norm_integral_le_of_norm_le_const
       (μ := annihilatorHaarMeasure R) (Eventually.of_forall fun h ↦
-        (by simpa [hdistInvariant h] using (hc (t + h.val)).le))
+        (by simpa [P, hdistInvariant h] using (hc (t + h.val)).le))
   have hI0 : ‖I0‖ ≤ 2 * δ := by
     rw [show I0 = ∫ h : integerAnnihilator R, P h.val - 0
         ∂(annihilatorHaarMeasure R) by simp [I0]]
     simpa using MeasureTheory.norm_integral_le_of_norm_le_const
       (μ := annihilatorHaarMeasure R) (Eventually.of_forall fun h ↦ by
-        simpa [hdistZero h] using (hc h.val).le)
+        simpa [P, hdistZero h] using (hc h.val).le)
   have hII : It = I0 := haverage
   have hnorm : ‖(annihilatorDistance R t : ℂ)‖ ≤ 4 * δ := by
     calc

@@ -259,7 +259,11 @@ theorem PoleApprox.trim (rev : Bool) (k : ℕ) (c : ℤ) (d : ℕ) :
   filter_upwards [eventually_ge_atTop (n+d+1)] with N hN
   have hn : n < N-d := by omega
   rw [approxPoly, Polynomial.finsetSum_coeff]
-  simp only [Polynomial.coeff_monomial_apply, Finset.sum_ite_eq', Finset.mem_range.mpr hn, ite_true]
+  simp only [Polynomial.coeff_monomial_apply]
+  rw [Finset.sum_eq_single_of_mem n (Finset.mem_range.mpr hn)]
+  · simp
+  · intro j _ hj
+    simp [Ne.symm hj]
 
 private theorem coeff_toLaurent_nat (P : Polynomial ℤ) (n : ℕ) :
     P.toLaurent.coeff n = P.coeff n := by

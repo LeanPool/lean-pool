@@ -2432,7 +2432,7 @@ def PathSpace (p : ℕ) : Set (ℂ × C(unitInterval, ℂ)) :=
   {q | q.1 ∈ Xp p ∧ q.2 0 = 0 ∧ q.2 1 = z q.1 p ∧ ∀ t i, 1 ≤ i → i < p → q.2 t ≠ z q.1 i}
 
 /-- The pairs with the same parameter as `q`. -/
-def fiber {p : ℕ} (q : PathSpace p) : Set (PathSpace p) := {e | e.1.1 = q.1.1}
+def fiber {p : ℕ} (q : PathSpace p) : Set (PathSpace p) := {e | e.val.1 = q.val.1}
 
 /-- Homotopy with fixed endpoints in `Y_c`: a path in the space of paths over the same `c`.
 See `rel_iff_homotopy`. -/
@@ -2441,39 +2441,39 @@ instance pathSetoid (p : ℕ) : Setoid (PathSpace p) where
   iseqv := by
     refine ⟨fun q => JoinedIn.refl rfl, fun {q q'} h => ?_, fun {q q' q''} h h' => ?_⟩
     · have e : fiber q' = fiber q := by
-        have : q'.1.1 = q.1.1 := h.target_mem
+        have : q'.val.1 = q.val.1 := h.target_mem
         unfold fiber; rw [this]
       rw [e]; exact h.symm
     · have e : fiber q' = fiber q := by
-        have : q'.1.1 = q.1.1 := h.target_mem
+        have : q'.val.1 = q.val.1 := h.target_mem
         unfold fiber; rw [this]
       rw [e] at h'; exact h.trans h'
 
 /-- The relation is homotopy with fixed endpoints in `Y_c`. -/
 lemma rel_iff_homotopy {p : ℕ} (q q' : PathSpace p) :
     q ≈ q' ↔
-      q.1.1 = q'.1.1 ∧
+      q.val.1 = q'.val.1 ∧
         ∃ H : C(unitInterval × unitInterval, ℂ),
-          (∀ t, H (0, t) = q.1.2 t) ∧
-            (∀ t, H (1, t) = q'.1.2 t) ∧
+          (∀ t, H (0, t) = q.val.2 t) ∧
+            (∀ t, H (1, t) = q'.val.2 t) ∧
               ∀ s,
                 H (s, 0) = 0 ∧
-                  H (s, 1) = z q.1.1 p ∧ ∀ t i, 1 ≤ i → i < p → H (s, t) ≠ z q.1.1 i :=
+                  H (s, 1) = z q.val.1 p ∧ ∀ t i, 1 ≤ i → i < p → H (s, t) ≠ z q.val.1 i :=
   by
   constructor
   · rintro ⟨g, hg⟩
-    have hg' : ∀ s, (g s).1.1 = q.1.1 := hg
+    have hg' : ∀ s, (g s).val.1 = q.val.1 := hg
     refine
       ⟨by have := hg' 1; rw [g.target] at this; exact this.symm,
-        ⟨fun x => (g x.1).1.2 x.2, by fun_prop⟩, fun t => ?_, fun t => ?_, fun s => ?_⟩
+        ⟨fun x => (g x.1).val.2 x.2, by fun_prop⟩, fun t => ?_, fun t => ?_, fun s => ?_⟩
     · simp
     · simp
-    · have h := (g s).2
+    · have h := (g s).property
       rw [← hg' s]
       exact ⟨h.2.1, h.2.2.1, h.2.2.2⟩
   · rintro ⟨hc, H, h0, h1, h⟩
     refine
-      ⟨⟨⟨fun s => ⟨(q.1.1, H.curry s), q.2.1, (h s).1, (h s).2.1, (h s).2.2⟩, by fun_prop⟩,
+      ⟨⟨⟨fun s => ⟨(q.val.1, H.curry s), q.property.1, (h s).1, (h s).2.1, (h s).2.2⟩, by fun_prop⟩,
           ?_, ?_⟩,
         fun s => rfl⟩
     · exact Subtype.ext (Prod.ext rfl (ContinuousMap.ext h0))
@@ -2559,24 +2559,24 @@ noncomputable def pathHomeo (p : ℕ) : Uset p ≃ₜ PathSpace p
     where
   toFun
     x :=
-    ⟨(x.1.1, (x.1.2 : C(unitInterval, ℂ)) + seg (z x.1.1 p)), x.2.1,
+    ⟨(x.val.1, (x.val.2 : C(unitInterval, ℂ)) + seg (z x.val.1 p)), x.property.1,
       by
-      have := x.1.2.2.1
+      have := x.val.2.property.1
       simp [seg, this], by
-      have := x.1.2.2.2
-      simp [seg, this], fun t i h1 h2 => x.2.2 i (Finset.mem_Ico.2 ⟨h1, h2⟩) t⟩
+      have := x.val.2.property.2
+      simp [seg, this], fun t i h1 h2 => x.property.2 i (Finset.mem_Ico.2 ⟨h1, h2⟩) t⟩
   invFun
     q :=
-    ⟨(q.1.1,
-        ⟨q.1.2 - seg (z q.1.1 p), by
-          have h1 := q.2.2.1
-          have h2 := q.2.2.2.1
+    ⟨(q.val.1,
+        ⟨q.val.2 - seg (z q.val.1 p), by
+          have h1 := q.property.2.1
+          have h2 := q.property.2.2.1
           constructor
           · simp [seg, h1]
           · simp [seg, h2]⟩),
-      q.2.1, fun i hi t =>
+      q.property.1, fun i hi t =>
       by
-      have := q.2.2.2.2 t i (Finset.mem_Ico.1 hi).1 (Finset.mem_Ico.1 hi).2
+      have := q.property.2.2.2 t i (Finset.mem_Ico.1 hi).1 (Finset.mem_Ico.1 hi).2
       simpa using this⟩
   left_inv
     x := by
@@ -2641,9 +2641,10 @@ theorem lemma_7_1 {p : ℕ} (hp : 3 ≤ p) {a a' : ℂ} (ha : a ∈ Xp p) (h0 : 
     (ha' : a' ∈ Xp p) (h0' : z a' p = 0)
     (h : constClass ha' h0' ∈ connectedComponent (constClass ha h0)) : a' = a := by
   obtain ⟨g⟩ := (mem_component_iff _ _).1 h
-  have := lemma_7_1_path hp (c := fun s => (g s).1.1) (by fun_prop) (fun s => (g s).2.1)
-    (Γ := fun x => (g x.1).1.2 x.2) (by fun_prop) (fun s => (g s).2.2.1) (fun s => (g s).2.2.2.1)
-    (fun x i h1 hi => (g x.1).2.2.2.2 x.2 i h1 hi) (fun t => by simp only [g.source]; rfl)
+  have := lemma_7_1_path hp (c := fun s => (g s).val.1) (by fun_prop) (fun s => (g s).property.1)
+    (Γ := fun x => (g x.1).val.2 x.2) (by fun_prop) (fun s => (g s).property.2.1)
+    (fun s => (g s).property.2.2.1)
+    (fun x i h1 hi => (g x.1).property.2.2.2 x.2 i h1 hi) (fun t => by simp only [g.source]; rfl)
     (fun t => by simp only [g.target]; rfl)
   simp only [g.source, g.target] at this
   exact this.symm

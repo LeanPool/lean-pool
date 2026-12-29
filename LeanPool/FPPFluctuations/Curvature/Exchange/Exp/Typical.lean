@@ -146,8 +146,8 @@ private theorem exp_measurable_shortConfined
   refine Measurable.forall fun J => ?_
   simp_rw [Subtype.forall' (p := fun κ : OptionKind => κ.IsAdmissible (siteCell d o.2))]
   refine Measurable.forall fun κ : {κ : OptionKind // κ.IsAdmissible (siteCell d o.2)} => ?_
-  let _ := exp_optionWalk_countable L d pr.m o.1 κ.1
-  exact Measurable.forall fun (W : OptionWalk L d pr.m o.1 κ.1) =>
+  let _ := exp_optionWalk_countable L d pr.m o.1 κ.val
+  exact Measurable.forall fun (W : OptionWalk L d pr.m o.1 κ.val) =>
     (exp_measurable_shortOption μ t L d pr bL J W).imp measurable_const
 
 private theorem exp_measurableSet_guardInterval
@@ -163,9 +163,9 @@ private theorem exp_measurableSet_guardInterval
       (measurable_primaryField.comp (measurable_sampleOf e))) ?_
     let kinds : Set OptionKind := {κ | I = (0, 1) ∧ κ.IsAdmissible cell}
     let _ : Countable kinds :=
-      Function.Injective.countable (f := fun κ : kinds => (⟨κ.1, κ.2.2⟩ :
+      Function.Injective.countable (f := fun κ : kinds => (⟨κ.val, κ.property.2⟩ :
         {κ : OptionKind // κ.IsAdmissible cell})) (fun _ _ h => Subtype.ext (congrArg (fun x : {κ :
-          OptionKind // κ.IsAdmissible cell} => x.1) h))
+          OptionKind // κ.IsAdmissible cell} => x.val) h))
     let f (κ : OptionKind) (z : PairSample) :=
       intervalZ μ t ((((pairSite o ō e).2 * respShift μ k t : ℤ) : ℝ) -
         t * (((pairSite o ō e).1 : ℝ) * (k ^ 19 : ℕ))) (k ^ 19)
@@ -175,7 +175,7 @@ private theorem exp_measurableSet_guardInterval
     change Measurable (fun z => ⨆ κ, ⨆ (_ : κ ∈ kinds), f κ z)
     simp_rw [← iSup_subtype'' kinds]
     exact Measurable.iSup fun κ : kinds => (measurable_intervalZ ..).comp
-      ((exp_measurable_optionField _ _ _ _ κ.1).comp (measurable_sampleOf e))
+      ((exp_measurable_optionField _ _ _ _ κ.val).comp (measurable_sampleOf e))
   unfold intervalTest arrangementTest
   refine measurableSet_setOfPred.mpr (Measurable.forall fun A => measurable_const.imp
     (Measurable.forall fun e => measurableSet_setOfPred.mp (measurableSet_le ?_ measurable_const)))
@@ -194,7 +194,7 @@ private theorem exp_measurable_shellTestOn
   · simp_rw [Subtype.forall' (p := fun κ : OptionKind => κ.IsAdmissible (siteCell d o.2))]
     refine Measurable.forall fun κ : {κ : OptionKind // κ.IsAdmissible (siteCell d o.2)} => ?_
     exact measurableSet_setOfPred.mp (measurableSet_le
-      ((measurable_intervalZ ..).comp (exp_measurable_optionField _ _ _ _ κ.1)) measurable_const)
+      ((measurable_intervalZ ..).comp (exp_measurable_optionField _ _ _ _ κ.val)) measurable_const)
 
 private theorem exp_measurable_optionFloor
     (hcount : ∀ cell : Finset ℤ, Countable {κ : OptionKind // κ.IsAdmissible cell})
@@ -208,7 +208,7 @@ private theorem exp_measurable_optionFloor
     Measurable.forall fun y => Measurable.forall fun w => ?_
   exact measurableSet_setOfPred.mp (measurableSet_le
     ((measurable_levelMin μ t L pr J).comp measurable_primaryField)
-    ((measurable_optionMin μ t L d pr J o.1 κ.1 y w).add_const _))
+    ((measurable_optionMin μ t L d pr J o.1 κ.val y w).add_const _))
 
 private theorem exp_measurable_layerEndsAt (μ : PtNorm 1) (t : ℝ) (L : ℕ) (R ρQ ρW : ℝ) :
     Measurable (LayerEndsAt μ t L R ρQ ρW) := by
@@ -271,7 +271,7 @@ private theorem exp_measurable_sampleInput
     o.2))]
     exact Measurable.forall fun κ : {κ : OptionKind // κ.IsAdmissible (siteCell (respShift μ k t)
       o.2)} =>
-      (exp_measurable_layerEndsAt ..).comp (exp_measurable_optionField _ _ _ _ κ.1)
+      (exp_measurable_layerEndsAt ..).comp (exp_measurable_optionField _ _ _ _ κ.val)
   · exact (measurableSet_setOfPred.mp (measurableSet_isEncounter ..)).comp measurable_primaryField
   · exact Measurable.exists fun j : ℕ => measurable_const.and
       (((measurableSet_setOfPred.mp (measurableSet_radiusSharesEdges ..)).comp

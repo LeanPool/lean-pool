@@ -28,9 +28,10 @@ open scoped Classical in
 at the line's head and negatively at its tail. -/
 noncomputable def photonMomentum {N : ℕ} {κ : Fin N → VertexKind} (C : Contraction κ)
     (p' p ℓ : Fin 4 → ℝ) (a : PhotonSlot κ) : Fin 4 → ℝ :=
-  (if C.1.2 none = some a then p' - p else 0) +
-    ∑ g : PhotonLine C, ((if C.1.2 (some g.1) = some a then lineMomentum C p' p ℓ (.inr g) else 0)
-      - (if g.1 = a then lineMomentum C p' p ℓ (.inr g) else 0))
+  (if C.val.2 none = some a then p' - p else 0) +
+    ∑ g : PhotonLine C, ((if C.val.2 (some g.val) = some a then
+      lineMomentum C p' p ℓ (.inr g) else 0)
+      - (if g.val = a then lineMomentum C p' p ℓ (.inr g) else 0))
 
 end QED.Wick
 

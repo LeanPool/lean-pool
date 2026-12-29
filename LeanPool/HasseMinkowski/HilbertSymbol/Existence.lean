@@ -139,12 +139,12 @@ theorem ep_eq_one_of_mem_S_disjoint (a : I → ℤ)
 theorem is_unit_ai_of_p_notMem_S (a : I → ℤ) (ha : ∀ i, a i ≠ 0) {p : Primes}
     (hpS : p ∉ S a) (i : I) : padicValInt p (a i) = 0 := by
   have : Fintype I := Fintype.ofFinite I
-  have hmem : p.1 ∉ Finset.univ.biUnion (fun i => (a i).natAbs.primeFactors) := by
+  have hmem : p.val ∉ Finset.univ.biUnion (fun i => (a i).natAbs.primeFactors) := by
     intro h
     apply hpS
     simp only [S]
     exact Finset.mem_preimage.mpr (Finset.mem_union.mpr (Or.inl (by simpa using h)))
-  simp only [Finset.mem_biUnion, Finset.mem_univ, Nat.mem_primeFactors, p.2,
+  simp only [Finset.mem_biUnion, Finset.mem_univ, Nat.mem_primeFactors, p.property,
     ← Int.natCast_dvd, ne_eq, Int.natAbs_eq_zero, ha, not_false_eq_true, and_true, true_and,
     not_exists] at hmem
   exact padicValInt.eq_zero_of_not_dvd (hmem i)
@@ -159,7 +159,7 @@ theorem A_ne_zero (hep : ∀ i : I, ∀ p : Primes, ep i p = 1 ∨ ep i p = -1)
     (h1 : ∀ i : I, ∀ᶠ p : Primes in cofinite, ep i p = 1) : A hep h1 ≠ 0 := by
   rw [A, Finset.prod_ne_zero_iff]
   intro t _
-  exact t.2.ne_zero
+  exact t.property.ne_zero
 
 -- Theorem: `A` is positive.
 theorem A_pos (hep : ∀ i : I, ∀ p : Primes, ep i p = 1 ∨ ep i p = -1)
@@ -175,7 +175,7 @@ theorem M_ne_zero (a : I → ℤ) : M a ≠ 0 := by
   refine mul_ne_zero (by norm_num) ?_
   rw [Finset.prod_ne_zero_iff]
   intro s _
-  exact s.2.ne_zero
+  exact s.property.ne_zero
 
 /-! ### WP3.1 sub-lemmas: the auxiliary prime `ℓ`
 
@@ -221,8 +221,8 @@ theorem not_dvd_A_of_notMem_T (hε : ∀ i : I, ∀ p : Primes, ep i p = 1 ∨ e
   rw [A]
   intro hdvd
   obtain ⟨t, ht, hpt⟩ :=
-    (p.2.prime.dvd_finsetProd_iff (fun t : Primes => (t : ℕ))).mp hdvd
-  have hpt_eq : p = t := Subtype.ext ((Nat.prime_dvd_prime_iff_eq p.2 t.2).mp hpt)
+    (p.property.prime.dvd_finsetProd_iff (fun t : Primes => (t : ℕ))).mp hdvd
+  have hpt_eq : p = t := Subtype.ext ((Nat.prime_dvd_prime_iff_eq p.property t.property).mp hpt)
   exact hp (by simpa [hpt_eq] using ht)
 
 -- Theorem: disjointness of `S` and `T` puts `2` outside `T`.
@@ -241,18 +241,18 @@ theorem not_two_dvd_A (hε : ∀ i : I, ∀ p : Primes, ep i p = 1 ∨ ep i p = 
 theorem padicValNat_A_of_mem_T (hε : ∀ i : I, ∀ p : Primes, ep i p = 1 ∨ ep i p = -1)
     (h1 : ∀ i : I, ∀ᶠ p : Primes in cofinite, ep i p = 1) {p : Primes}
     (hp : p ∈ T hε h1) : padicValNat (p : ℕ) (A hε h1) = 1 := by
-  rw [Nat.padicValNat_def, ← Nat.factorization_def (A hε h1) p.2, A]
+  rw [Nat.padicValNat_def, ← Nat.factorization_def (A hε h1) p.property, A]
   rw [Nat.factorization_prod_apply (g := fun t : Primes => (t : ℕ)) (S := T hε h1)
-    (fun t _ => t.2.ne_zero)]
+    (fun t _ => t.property.ne_zero)]
   have hterm : ∀ t ∈ T hε h1,
       ((t : ℕ)).factorization (p : ℕ) = if t = p then 1 else 0 := by
     intro t _
     by_cases htp : t = p
-    · rw [ite_eq_left htp, htp, Nat.factorization_def _ p.2]
+    · rw [ite_eq_left htp, htp, Nat.factorization_def _ p.property]
       exact Nat.Prime.multiplicity_self
     · rw [ite_eq_right htp, Nat.factorization_eq_zero_of_not_dvd]
       intro hdvd
-      exact htp (Subtype.ext ((Nat.prime_dvd_prime_iff_eq p.2 t.2).mp hdvd)).symm
+      exact htp (Subtype.ext ((Nat.prime_dvd_prime_iff_eq p.property t.property).mp hdvd)).symm
   rw [Finset.sum_congr rfl hterm, Finset.sum_ite_eq' (T hε h1) p (fun _ => (1 : ℕ)),
     ite_eq_left hp]
 
@@ -275,7 +275,7 @@ theorem dvd_M_of_mem_S (a : I → ℤ) {p : Primes} (hpS : p ∈ S a) : (p : ℕ
 -- Theorem: a prime strictly below a prime `ℓ` does not divide `ℓ`.
 theorem prime_not_dvd_of_lt {p : Primes} {ℓ : ℕ} (hℓ : ℓ.Prime) (hlt : (p : ℕ) < ℓ) :
     ¬ (p : ℕ) ∣ ℓ := by
-  have hp2 : 1 < (p : ℕ) := p.2.one_lt
+  have hp2 : 1 < (p : ℕ) := p.property.one_lt
   rintro h
   rcases (Nat.dvd_prime hℓ).mp h with h1 | h2
   · omega
@@ -284,7 +284,7 @@ theorem prime_not_dvd_of_lt {p : Primes} {ℓ : ℕ} (hℓ : ℓ.Prime) (hlt : (
 -- Theorem: a prime different from `ℓ` does not divide the prime `ℓ`.
 theorem prime_not_dvd_of_ne {p : Primes} {ℓ : ℕ} (hℓ : ℓ.Prime) (hne : (p : ℕ) ≠ ℓ) :
     ¬ (p : ℕ) ∣ ℓ := by
-  have hp2 : 1 < (p : ℕ) := p.2.one_lt
+  have hp2 : 1 < (p : ℕ) := p.property.one_lt
   rintro h
   rcases (Nat.dvd_prime hℓ).mp h with h1 | h2
   · omega
@@ -343,7 +343,7 @@ theorem isSquare_A_mul_ell_of_mem_S
   have hpℓ : ¬ (p : ℕ) ∣ ℓ := prime_not_dvd_of_lt hℓ hplt
   have hpn : ¬ (p : ℕ) ∣ n := by
     rw [hn]
-    exact p.2.not_dvd_mul hpAd hpℓ
+    exact p.property.not_dvd_mul hpAd hpℓ
   have hmodp : ℓ ≡ A' [MOD (p : ℕ)] := by rw [hA']; exact hℓA.of_dvd hpMdvd
   have hzeq : ((ℓ : ZMod (p : ℕ))) = ((A' : ZMod (p : ℕ))) :=
     (ZMod.natCast_eq_natCast_iff ℓ A' (p : ℕ)).mpr hmodp
@@ -616,7 +616,7 @@ theorem exists_disjoint {I : Type*} [Finite I] (a : I → ℤ) (ha : ∀ i, a i 
     rw [Finset.disjoint_iff_ne]
     intro q hqS q' hqT hqq
     rw [← hqq] at hqT
-    have hq1 : 1 < (q : ℕ) := q.2.one_lt
+    have hq1 : 1 < (q : ℕ) := q.property.one_lt
     have hlt : (q : ℕ) < ℓ := hℓgt q (Finset.mem_union.mpr (Or.inl hqS))
     have hqℓ : (q : ℕ) ∣ ℓ := by
       have hpdvd : (q : ℤ) ∣ (ℓ : ℤ) - (A hε h1 : ℤ) :=
@@ -750,12 +750,12 @@ theorem exists_rat_local_squares (S : Finset Primes) (hS : S.Nonempty)
     intro p hp
     have hmem : (⟨p, hp⟩ : S) ∈ Finset.attach S := Finset.mem_attach S ⟨p, hp⟩
     have h1 : ‖x ⟨p, hp⟩ - (x' : ℚ_[p])‖ ≤
-        Finset.sum (Finset.attach S) (fun n => ‖x n - (x' : ℚ_[n.1.1])‖) :=
-      Finset.single_le_sum (f := fun n : S => ‖x n - (x' : ℚ_[n.1.1])‖)
+        Finset.sum (Finset.attach S) (fun n => ‖x n - (x' : ℚ_[n.val.val])‖) :=
+      Finset.single_le_sum (f := fun n : S => ‖x n - (x' : ℚ_[n.val.val])‖)
         (fun i _ => norm_nonneg _) hmem
-    have h2 : Finset.sum (Finset.attach S) (fun n => ‖x n - (x' : ℚ_[n.1.1])‖) ≤
+    have h2 : Finset.sum (Finset.attach S) (fun n => ‖x n - (x' : ℚ_[n.val.val])‖) ≤
         ‖r - (x' : ℝ)‖ + Finset.sum (Finset.attach S)
-          (fun n => ‖x n - (x' : ℚ_[n.1.1])‖) :=
+          (fun n => ‖x n - (x' : ℚ_[n.val.val])‖) :=
       le_add_of_nonneg_left (norm_nonneg _)
     exact lt_of_lt_of_le (lt_of_le_of_lt (le_trans h1 h2) hsum) (hεδ p hp)
   have hx'0 : x' ≠ 0 := by
@@ -769,7 +769,7 @@ theorem exists_rat_local_squares (S : Finset Primes) (hS : S.Nonempty)
     linarith
   have hreal : ‖r - (x' : ℝ)‖ < |r| / 2 := by
     have h1 : ‖r - (x' : ℝ)‖ ≤ ‖r - (x' : ℝ)‖ + Finset.sum (Finset.attach S)
-        (fun n => ‖x n - (x' : ℚ_[n.1.1])‖) :=
+        (fun n => ‖x n - (x' : ℚ_[n.val.val])‖) :=
       le_add_of_nonneg_right (Finset.sum_nonneg fun _ _ => norm_nonneg _)
     rw [Real.norm_eq_abs]
     exact lt_of_lt_of_le (lt_of_le_of_lt h1 hsum) hεr
@@ -949,7 +949,7 @@ theorem exists_rat_hilbertSym {I : Type*} [Finite I] (a : I → ℚ) (ha : ∀ i
   -- Step 3: approximate at `S α` with local square classes.
   obtain ⟨x', hx'0, hsign, hsq⟩ :=
     exists_rat_local_squares (S α) ⟨⟨2, Nat.prime_two⟩, two_in_S α⟩
-      (fun p : S α => z p.1) (fun p => hz0 p.1) hr
+      (fun p : S α => z p.val) (fun p => hz0 p.val) hr
   have hreal_eq : ∀ i, hilbertSym (α i : ℝ) (x' : ℝ) = εR i := by
     intro i
     have hαR : (α i : ℝ) ≠ 0 := by exact_mod_cast hαne i
@@ -1074,7 +1074,7 @@ theorem exists_rat_hilbertSym {I : Type*} [Finite I] (a : I → ℚ) (ha : ∀ i
       simpa using hc2.pow_right 2
     have hcS : Nat.Coprime (A hηε hη1) (∏ q ∈ S α, (q : ℕ)) :=
       Nat.Coprime.prod_right fun q hq =>
-        ((q.2.coprime_iff_not_dvd).mpr (hAnot hq)).symm
+        ((q.property.coprime_iff_not_dvd).mpr (hAnot hq)).symm
     rw [M]
     exact hc4.mul_right hcS
   obtain ⟨ℓ, hℓn, hℓ, hℓA⟩ :=

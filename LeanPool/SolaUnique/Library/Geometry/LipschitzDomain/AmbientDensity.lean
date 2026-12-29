@@ -162,7 +162,7 @@ theorem X9_weak_whole {r : ℝ}
     (hUV : (⇑wExt.value : (Fin n → ℝ) → ℝ) =ᵐ[volume] V) (i : Fin n)
     (ψ : (Fin n → ℝ) → ℝ) (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ) :
     ∫ x, V x * fderiv ℝ ψ x (Pi.single i 1) = -∫ x, wExt.grad x i * ψ x := by
-  have hw2 : HasWeakGradient ⊤ (⇑wExt.value) (fun x i => wExt.grad x i) := wExt.2
+  have hw2 : HasWeakGradient ⊤ (⇑wExt.value) (fun x i => wExt.grad x i) := wExt.property
   obtain ⟨-, -, h⟩ := hw2 i ψ hψ hψc (by simp)
   rw [X9_integral_top, X9_integral_top] at h
   rw [← h]

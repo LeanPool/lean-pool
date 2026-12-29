@@ -102,13 +102,29 @@ lemma quadratic_relation c (hφ : ∀ k ∈ proIwahori, ∀ z, φ (ρ k z) = φ 
     cases h; cases o.lt_or_eq
     · simp_all [permGL_mul_transvectionGL]
     · lift w to Fˣ <;> aesop
-  simpa [h.1, ← v.mem_integer_iff] using (map_compactMean_of_const (φ ∘ₗ _) fun _ k ↦
+  have hmean : compactMean ρ.ρ proIwahori
+      (∑ r : 𝓀[F], ρ (transvectionGL h.ne (surjInv residue_surjective r).val) x) =
+      Fintype.card 𝓀[F] • compactMean ρ.ρ proIwahori x := by
+    rw [map_sum]
+    have hterm (r : 𝓀[F]) :
+        compactMean ρ.ρ proIwahori (ρ (transvectionGL h.ne (surjInv residue_surjective r).val) x) =
+          compactMean ρ.ρ proIwahori x := by
+      refine compactMean_apply (transvectionGL_mem_proIwahori h.ne (.inr ⟨?_, h.1⟩)) x
+      exact (surjInv residue_surjective r).property
+    simp only [hterm, sum_const, card_univ]
+  have hconst := map_compactMean_of_const
+    (φ ∘ₗ ρ (permGL (swap a b))) (x := ∑ r : 𝓀[F],
+      ρ (transvectionGL h.ne (surjInv residue_surjective r).val) x) (c :=
+      φ (ρ (permGL (swap a b)) x) + (Fintype.card 𝓀[F] - 1) • c) fun _ k ↦
     (exists_swap_conj_mem_proIwahori h k).rec
-    fun z o ↦ by simpa [h.ne, ↓← residue_eq_zero_iff_lt, sum_ite, mul_assoc, ← map_sum,
-    (Units.ext (transvection_mul_transvection_same ..) : transvectionGL .. * transvectionGL .. =
-    transvectionGL ..), surjInv_eq,
-    filter_ne', card_filter] using congr(∑ r,
-    $(A ⟨_, o⟩ (surjInv residue_surjective r - z).property)) :)
+    fun z o ↦ by
+      have hsum := Finset.sum_congr (s₁ := (Finset.univ : Finset 𝓀[F])) rfl
+        (fun r _ ↦ A ⟨_, o⟩ (surjInv residue_surjective r - z).property)
+      simpa [h.ne, ↓← residue_eq_zero_iff_lt, sum_ite, mul_assoc, ← map_sum,
+        (Units.ext (transvection_mul_transvection_same ..) : transvectionGL .. * transvectionGL .. =
+          transvectionGL ..), surjInv_eq, filter_ne', card_filter] using hsum
+  rw [hmean] at hconst
+  simpa [Nat.card_eq_fintype_card] using hconst
 
 /-- For F with a uniformiser and a smooth representation of GL_N(F), there is a strictly
 dominant t such that U_t is injective on the vectors fixed by the pro-p Iwahori subgroup I₁. -/

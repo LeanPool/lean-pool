@@ -86,7 +86,7 @@ theorem translateSet_eq_image_add (y : Vec d) (U : Set (Vec d)) :
 translation action `T_z` on the coefficient space acts on the almost everywhere
 class; this is the identity of representatives it is built from. -/
 theorem coe_translateCoeff_ae_eq (z : Fin d → ℤ) (a : CoeffSpace d) :
-    (⇑(translateCoeff z a).1 : Vec d → Mat d) =ᵐ[volume]
+    (⇑(translateCoeff z a).val : Vec d → Mat d) =ᵐ[volume]
       translateCoeffField (Source.AKL.intTranslation z) (⇑a.val) := by
   filter_upwards [Source.AKL.translateField_ae z a.val] with x hx
   exact hx

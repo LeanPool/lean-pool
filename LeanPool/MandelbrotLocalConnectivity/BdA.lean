@@ -54,7 +54,7 @@ lemma cik_iff (c : M) : Cik M c ↔ LCAt c :=
     refine
       ⟨Subtype.val '' V, ?_, h3.isPreconnected.image _ continuous_subtypeVal.continuousOn,
         ⟨c, mem_of_mem_nhds h1, rfl⟩, (mem_nhds_subtype_iff_nhdsWithin).1 h1⟩
-    rintro _ ⟨x, hx, rfl⟩; exact ⟨x.2, h2 hx⟩
+    rintro _ ⟨x, hx, rfl⟩; exact ⟨x.property, h2 hx⟩
 
 /-- components of closed sets are closed -/
 lemma closed_comp {Z : Set ℂ} (hZ : IsClosed Z) {x : ℂ} : IsClosed (connectedComponentIn Z x) := by
@@ -99,17 +99,17 @@ lemma bump (hX : IsPreconnected X) (hc : IsCompact X) {x : ℂ} (hx : x ∈ X)
     exists_subset_nhds_of_isCompact' (V :=
       fun s : { s : Set Z // IsClopen s ∧ (⟨x, hxZ⟩ : Z) ∈ s } => (s : Set Z))
       (fun a b =>
-        ⟨⟨a.1 ∩ b.1, a.2.1.inter b.2.1, a.2.2, b.2.2⟩, inter_subset_left,
-          inter_subset_right⟩)
-      (fun s => s.2.1.isClosed.isCompact) (fun s => s.2.1.isClosed)
+        ⟨⟨a.val ∩ b.val, a.property.1.inter b.property.1, a.property.2, b.property.2⟩,
+          inter_subset_left, inter_subset_right⟩)
+      (fun s => s.property.1.isClosed.isCompact) (fun s => s.property.1.isClosed)
       (hS.mem_nhdsSet.2 hsub)
         -- it is clopen in `X`
   set A : Set ℂ := Subtype.val '' (s : Set Z) with hA
-  have hAc : IsClosed A := (s.2.1.isClosed.isCompact.image continuous_subtypeVal).isClosed
+  have hAc : IsClosed A := (s.property.1.isClosed.isCompact.image continuous_subtypeVal).isClosed
   have hBc : IsClosed (Subtype.val '' (s : Set Z)ᶜ ∪ (X \ ball p ε)) :=
-    ((s.2.1.compl.isClosed.isCompact.image continuous_subtypeVal).isClosed).union
+    ((s.property.1.compl.isClosed.isCompact.image continuous_subtypeVal).isClosed).union
       (hc.isClosed.sdiff isOpen_ball)
-  have hxA : x ∈ A := ⟨_, s.2.2, rfl⟩
+  have hxA : x ∈ A := ⟨_, s.property.2, rfl⟩
   obtain ⟨y, hy, hyb⟩ := hout
   obtain ⟨w, hw, hwA, hwB⟩ :=
     isPreconnected_closed_iff.1 hX A _ hAc hBc
@@ -124,7 +124,7 @@ lemma bump (hX : IsPreconnected X) (hc : IsCompact X) {x : ℂ} (hx : x ∈ X)
   rcases hwB with ⟨u, hu, e⟩ | h
   · exact hu (Subtype.ext e ▸ hv)
   · exact
-      hs hv (le_antisymm (mem_closedBall.1 v.2.2) (not_lt.1 fun h' => h.2 (mem_ball.2 h')))
+      hs hv (le_antisymm (mem_closedBall.1 v.property.2) (not_lt.1 fun h' => h.2 (mem_ball.2 h')))
 
 /--
 a connected set that contains `x` near `p` and a point far from `p` meets the spheres between
@@ -365,7 +365,7 @@ theorem cik_of_traps (hX : IsPreconnected X) (hc : IsCompact X) (hp : p ∈ X)
 /-- the same for `M` -/
 theorem lcAt_of_traps (hM : IsConnected M) (c : M)
     (h : ∀ δ > 0, ∃ N ∈ 𝓝 (c : ℂ), N ⊆ ball (c : ℂ) δ ∧ (M ∩ frontier N).Finite) : LCAt c :=
-  (cik_iff c).1 (cik_of_traps hM.isPreconnected isCompact_M c.2 h)
+  (cik_iff c).1 (cik_of_traps hM.isPreconnected isCompact_M c.property h)
 
 /-- **A bad point has bad points on all small spheres around it.** -/
 theorem bad_spheres (hX : IsPreconnected X) (hc : IsCompact X) (hp : p ∈ X)
@@ -398,6 +398,6 @@ theorem lcAt_of_countable (hM : IsConnected M) {E : Set M} (hE : E.Countable)
     (h : ∀ c ∉ E, LCAt c) : ∀ c, LCAt c := fun c =>
   (cik_iff c).1
     (cik_of_countable hM.isPreconnected isCompact_M (hE.image Subtype.val)
-      (fun x hx hxE => (cik_iff ⟨x, hx⟩).2 (h _ fun h1 => hxE ⟨_, h1, rfl⟩)) c c.2)
+      (fun x hx hxE => (cik_iff ⟨x, hx⟩).2 (h _ fun h1 => hxE ⟨_, h1, rfl⟩)) c c.property)
 
 end MLC.Bd

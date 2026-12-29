@@ -27,11 +27,11 @@ collision labels, with a logarithmic gain for each continuation. -/
 theorem weightedFormBound_tailWord_le (θ T : ℝ) {p a : ℝ} (hp : 2 < p) (ha : 0 < a) :
     ∃ c : ℝ, 1 ≤ c ∧ ∀ rate : ℝ, c + 3 ≤ rate → ∀ (β : CollisionPair 4) (m : ℕ) (w : CollisionWord 4
       m),
-      (∀ h : 0 < m, w.1 ⟨0, h⟩ ≠ β) → ∀ t : ℝ, 0 < t → t ≤ T →
+      (∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β) → ∀ t : ℝ, 0 < t → t ≤ T →
       WeightedFormBound volume volume (fun _ => 0) (fun y => a * configurationOneNorm y) p 2
         (fun (z : FusedConfiguration β) (y : Configuration 4) => ∫⁻ u in Set.Ioo 0 t,
           ∫⁻ z' : FusedConfiguration β, ENNReal.ofReal (collisionKernel β θ u z z') *
-            diagramKernel θ (List.ofFn w.1) (t - u) (collisionEmbedding β z') y)
+            diagramKernel θ (List.ofFn w.val) (t - u) (collisionEmbedding β z') y)
         (ENNReal.ofReal (c ^ (m + 1) * ((m : ℝ) + 1) ^ 3 * (c / Real.log (rate - c - 1)) ^ m *
           Real.exp (rate * t) * t ^ (-1 / p))) := by
   let P : ℝ := laplaceIncomingScaledUniformConstant hp ha
@@ -56,14 +56,15 @@ theorem weightedFormBound_tailWord_le (θ T : ℝ) {p a : ℝ} (hp : 2 < p) (ha 
     have heq : t * lam = t * rate / 2 + 1 := by dsimp [lam]; field_simp
     rw [heq]
     linarith only [mul_nonneg ht.le hrate0]
-  have hchain : collisionListNoAdjacentRepeat (β :: List.ofFn w.1) := by
+  have hchain : collisionListNoAdjacentRepeat (β :: List.ofFn w.val) := by
     have hw := collisionListNoAdjacentRepeat_of_collisionWord w
     cases m with
     | zero => simp only [List.ofFn_zero, collisionListNoAdjacentRepeat]
     | succ k =>
       rw [List.ofFn_succ]
       exact ⟨(hfirst (by omega)).symm, by simpa only [List.ofFn_succ] using hw⟩
-  have hAvg := weightedFormBound_averaged_tailWord hp ha hlam hθ ht hWindow β (List.ofFn w.1) hchain
+  have hAvg := weightedFormBound_averaged_tailWord hp ha hlam hθ ht hWindow β
+    (List.ofFn w.val) hchain
   rw [List.length_ofFn] at hAvg
   let D : ℝ := Real.log lam - θ
   let R : ℝ := J / D
@@ -95,10 +96,10 @@ theorem weightedFormBound_tailWord_le (θ T : ℝ) {p a : ℝ} (hp : 2 < p) (ha 
     ring
   change WeightedFormBound volume volume (fun _ : FusedConfiguration β => 0)
     (fun y : Configuration 4 => a * configurationOneNorm y) p 2
-    (tailWordKernel θ β (List.ofFn w.1) t) _
+    (tailWordKernel θ β (List.ofFn w.val) t) _
   change WeightedFormBound volume volume (fun _ : FusedConfiguration β => 0)
     (fun y : Configuration 4 => a * configurationOneNorm y) p 2
-    (tailWordKernel θ β (List.ofFn w.1) t)
+    (tailWordKernel θ β (List.ofFn w.val) t)
     ((ENNReal.ofReal lam * ENNReal.ofReal E * ENNReal.ofReal K) *
       (laplaceCollisionResolventConstant θ lam *
         (integratedPotentialRowConstant ^ m *

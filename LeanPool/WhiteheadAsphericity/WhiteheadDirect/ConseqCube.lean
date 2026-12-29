@@ -41,7 +41,7 @@ def pack : C(Square n, Disk n) where
     rw [mem_closedBall, dist_zero_right, pi_norm_le_iff_of_nonneg zero_le_one]
     intro i
     rw [Real.norm_eq_abs]
-    exact abs_le.mpr ⟨by linarith [(x i).2.1], by linarith [(x i).2.2]⟩⟩
+    exact abs_le.mpr ⟨by linarith [(x i).property.1], by linarith [(x i).property.2]⟩⟩
   continuous_toFun := by fun_prop
 
 theorem coordinate_bound (x : Disk n) (i : Fin n) : -1 ≤ x.val i ∧ x.val i ≤ 1 := by

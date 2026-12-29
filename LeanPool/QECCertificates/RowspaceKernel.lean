@@ -103,7 +103,7 @@ lemma min_weight_ker_not_mem_rowspace_pos {n k₁ k₂ : ℕ}
   apply Nat.eq_zero_of_not_pos at this
   rw [hammingNorm_eq_zero] at this
   subst this undetectable_errors
-  simp at h
+  exact ((Set.mem_sdiff 0).mp (Set.mem_toFinset.mp h)).2 (Submodule.zero_mem _)
 
 lemma mem_ker_iff_dotProd_rows_eq_zero {n k : ℕ} (M : Matrix (Fin k) (Fin n) (ZMod 2)) (x : Fin n
     → (ZMod 2)) :
@@ -342,12 +342,14 @@ lemma Matrix.is_ker_for_of_rank_sum_mutually_orth
     classical
     have h_dim_ker : Module.finrank (ZMod 2) (LinearMap.ker (Matrix.toLin' M₁)) = n - Matrix.rank
       M₁ := by
-      have := LinearMap.finrank_range_add_finrank_ker (K := ZMod 2) (Matrix.mulVecLin M₁)
-      exact eq_tsub_of_add_eq ( by norm_num at *; linarith! )
+      have h_rank := (Matrix.mulVecLin M₁).finrank_range_add_finrank_ker
+      rw [Matrix.finrank_range_mulVecLin, Module.finrank_fin_fun] at h_rank
+      rw [Matrix.toLin'_apply']
+      omega
     have h_finrank_M₂ : Module.finrank (ZMod 2) (Submodule.span (ZMod 2) (Set.range M₂)) =
       Matrix.rank M₂ := by
-      rw [Matrix.finrank_span_range_row M₂]
-      congr 1
+      change Module.finrank (ZMod 2) (Submodule.span (ZMod 2) (Set.range M₂.row)) = _
+      exact Matrix.finrank_span_range_row M₂
     have h_subspace : Submodule.span (ZMod 2) (Set.range M₂) ≤ LinearMap.ker (Matrix.toLin' M₁) :=
       by
       rw [ Submodule.span_le ]

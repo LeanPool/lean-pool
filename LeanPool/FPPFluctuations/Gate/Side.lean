@@ -43,13 +43,13 @@ private theorem side_connector {n h : ℝ} {a p : Pt 1}
   have he : AffineMap.lineMap a p t = (1 - t) • a + t • p := AffineMap.lineMap_apply_module _ _ _
   rw [he]
   have hl : Pt.lon ((1 - t) • a + t • p) = (1 - t) * Pt.lon a + t * Pt.lon p := rfl
-  have ht := sub_nonneg.mpr s.2.2
+  have ht := sub_nonneg.mpr s.property.2
   refine ⟨?_, ?_⟩
   · change 0 ≤ Pt.lon _ ∧ Pt.lon _ ≤ n
     rw [hl]
-    refine ⟨add_nonneg (mul_nonneg ht ha.1) (mul_nonneg s.2.1 hp.1), ?_⟩
+    refine ⟨add_nonneg (mul_nonneg ht ha.1) (mul_nonneg s.property.1 hp.1), ?_⟩
     have h₁ := mul_le_mul_of_nonneg_left ha.2 ht
-    have h₂ := mul_le_mul_of_nonneg_left hp.2 s.2.1
+    have h₂ := mul_le_mul_of_nonneg_left hp.2 s.property.1
     change (1 - t) * Pt.lon a ≤ _ at h₁
     change t * Pt.lon p ≤ _ at h₂
     nlinarith only [h₁, h₂]
@@ -58,8 +58,8 @@ private theorem side_connector {n h : ℝ} {a p : Pt 1}
       rw [smul_sub, add_sub_assoc, htp, show t - 1 = -(1 - t) by ring, neg_smul]
       exact (sub_eq_add_neg _ _).symm
     rw [dist_eq_norm, hs, norm_smul, Real.norm_eq_abs, abs_of_nonneg ht]
-    exact (mul_le_of_le_one_left (norm_nonneg _) (by linarith only [s.2.1] : 1 - t ≤ 1)).trans
-      (by rwa [← dist_eq_norm])
+    exact (mul_le_of_le_one_left (norm_nonneg _)
+      (by linarith only [s.property.1] : 1 - t ≤ 1)).trans (by rwa [← dist_eq_norm])
 
 private theorem side_strip_of_dist {n R : ℝ} {p z : Pt 1}
     (h₀ : R ≤ Pt.lon p) (h₁ : R ≤ n - Pt.lon p) (hz : dist z p ≤ R) :
@@ -162,9 +162,9 @@ private theorem side_at_scales_part1 {m M h ℓ H c Λ δ θ K P γ : ℝ} (Fr :
     let w : ℝ := K * √(ℓ * H)
     let u : ℝ := (P - 2) * ℓ
     let E : ℝ := Λ * ℓ
-    let r : ℝ := Fr.D c o
-    ∀ (hℓ₀ : 0 < ℓ) (hP₀ : 0 < P) (hΛ₀ : 0 < Λ) (hE : 0 < E) (hEgap : u + 5 * ℓ ≤ E) (hu : 0 < u)
-      (hw : 0 < w) (hw2 : w ^ 2 = K ^ 2 * (ℓ * H)) (hylξ : xi o θ yl = u),
+    let _r : ℝ := Fr.D c o
+    ∀ (_hℓ₀ : 0 < ℓ) (_hP₀ : 0 < P) (_hΛ₀ : 0 < Λ) (_hE : 0 < E) (_hEgap : u + 5 * ℓ ≤ E)
+      (_hu : 0 < u) (_hw : 0 < w) (_hw2 : w ^ 2 = K ^ 2 * (ℓ * H)) (_hylξ : xi o θ yl = u),
     False := by
   intro o w u E r hℓ₀ hP₀ hΛ₀ hE hEgap hu hw hw2 hylξ
   have hyrξ : xi o θ yr = u := hyr.1
@@ -286,7 +286,7 @@ private theorem side_at_scales_part1 {m M h ℓ H c Λ δ θ K P γ : ℝ} (Fr :
       have he := mul_le_mul_of_nonneg_right (hδ.trans hγ) hH.le
       dsimp [τ]
       linarith only [he, hHℓ, hℓ, hu, hEgap]
-    have hexcess := gate_side_tail_excess tail ht hreg hE.le htI htE hfirst s.2.1 hst
+    have hexcess := gate_side_tail_excess tail ht hreg hE.le htI htE hfirst s.property.1 hst
     have hchord := dist_triangle (tail.toFun s) (tail.toFun t) (gatePt o θ E 0)
     rw [dist_comm (tail.toFun t) (gatePt o θ E 0)] at hchord
     have hs := gate_side_transverse_sq hE hτ₀ hτE

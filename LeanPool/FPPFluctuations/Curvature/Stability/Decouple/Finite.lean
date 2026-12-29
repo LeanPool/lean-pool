@@ -99,7 +99,7 @@ private theorem decouple_measure_lower_cylinders (F : Measure ℝ≥0) [IsProbab
     exact measure_mono subset_union_left
 
 private theorem decouple_walkCost_update_eq (e : Edge 1) {u v : Vertex 1}
-    (p : (latticeGraph 1).Walk u v) (he : e.1 ∉ p.edges) (ω : Config 1) (x y : ℝ≥0) :
+    (p : (latticeGraph 1).Walk u v) (he : e.val ∉ p.edges) (ω : Config 1) (x y : ℝ≥0) :
     walkCost (Function.update ω e x) p = walkCost (Function.update ω e y) p := by
   classical
   apply walkCost_congr
@@ -134,11 +134,17 @@ private theorem decouple_measurableSet_pairEvent [Countable ι]
     (hI₁ : ∀ k, IsLowerSet (I₁ k)) (hI₂ : ∀ k, IsLowerSet (I₂ k)) :
     MeasurableSet (decouplePairEvent x₁ y₁ x₂ y₂ π₁ π₂ I₁ I₂) := by
   rw [decouplePairEvent, ofPred_exists]
-  exact MeasurableSet.iUnion fun k =>
-    ((measurable_subtypeVal.comp ((measurable_walkCost (π₁ k)).comp measurable_fst))
-      (hI₁ k).ordConnected.measurableSet).inter
-      ((measurable_subtypeVal.comp ((measurable_walkCost (π₂ k)).comp measurable_snd))
-        (hI₂ k).ordConnected.measurableSet)
+  apply MeasurableSet.iUnion
+  intro k
+  let f₁ (z : Config 1 × Config 1) : ℝ := walkCost z.1 (π₁ k)
+  let f₂ (z : Config 1 × Config 1) : ℝ := walkCost z.2 (π₂ k)
+  have hm₁ : Measurable f₁ :=
+    ((measurable_walkCost (π₁ k)).comp measurable_fst).coe_nnreal_real
+  have hm₂ : Measurable f₂ :=
+    ((measurable_walkCost (π₂ k)).comp measurable_snd).coe_nnreal_real
+  change MeasurableSet (f₁ ⁻¹' I₁ k ∩ f₂ ⁻¹' I₂ k)
+  exact ((hI₁ k).ordConnected.measurableSet.preimage hm₁).inter
+    ((hI₂ k).ordConnected.measurableSet.preimage hm₂)
 
 
 private theorem decouple_measure_section (F : Measure ℝ≥0) [IsProbabilityMeasure F]
@@ -154,27 +160,27 @@ private theorem decouple_measure_section (F : Measure ℝ≥0) [IsProbabilityMea
     {x | (walkCost (Function.update ω e x) (π₁ k) : ℝ) ∈ I₁ k}
   let R (k : ι) : Set ℝ≥0 :=
     {y | (walkCost (Function.update η e y) (π₂ k) : ℝ) ∈ I₂ k}
-  let A : Set ℝ≥0 := {x | ∃ k, e.1 ∉ (π₂ k).edges ∧ x ∈ L k ∧ 0 ∈ R k}
-  let B : Set ℝ≥0 := {y | ∃ k, e.1 ∈ (π₂ k).edges ∧ 0 ∈ L k ∧ y ∈ R k}
+  let A : Set ℝ≥0 := {x | ∃ k, e.val ∉ (π₂ k).edges ∧ x ∈ L k ∧ 0 ∈ R k}
+  let B : Set ℝ≥0 := {y | ∃ k, e.val ∈ (π₂ k).edges ∧ 0 ∈ L k ∧ y ∈ R k}
   have hA : IsLowerSet A := by
     rintro x y hxy ⟨k, hk, hL, hR⟩
     exact ⟨k, hk, hI₁ k (decouple_walkCost_update_mono e (π₁ k) ω hxy) hL, hR⟩
   have hB : IsLowerSet B := by
     rintro x y hxy ⟨k, hk, hL, hR⟩
     exact ⟨k, hk, hL, hI₂ k (decouple_walkCost_update_mono e (π₂ k) η hxy) hR⟩
-  have hL0 (k : ι) (hk : e.1 ∈ (π₂ k).edges) (x : ℝ≥0) :
+  have hL0 (k : ι) (hk : e.val ∈ (π₂ k).edges) (x : ℝ≥0) :
       x ∈ L k ↔ 0 ∈ L k := by
     change (walkCost (Function.update ω e x) (π₁ k) : ℝ) ∈ I₁ k ↔
       (walkCost (Function.update ω e 0) (π₁ k) : ℝ) ∈ I₁ k
-    rw [decouple_walkCost_update_eq e (π₁ k) (fun hi => hdisj k e.1 hi hk) ω x 0]
-  have hR0 (k : ι) (hk : e.1 ∉ (π₂ k).edges) (y : ℝ≥0) : y ∈ R k ↔ 0 ∈ R k := by
+    rw [decouple_walkCost_update_eq e (π₁ k) (fun hi => hdisj k e.val hi hk) ω x 0]
+  have hR0 (k : ι) (hk : e.val ∉ (π₂ k).edges) (y : ℝ≥0) : y ∈ R k ↔ 0 ∈ R k := by
     change (walkCost (Function.update η e y) (π₂ k) : ℝ) ∈ I₂ k ↔
       (walkCost (Function.update η e 0) (π₂ k) : ℝ) ∈ I₂ k
     rw [decouple_walkCost_update_eq e (π₂ k) hk η y 0]
   have hsection (x y : ℝ≥0) : (∃ k, x ∈ L k ∧ y ∈ R k) ↔ x ∈ A ∨ y ∈ B := by
     constructor
     · rintro ⟨k, hx, hy⟩
-      by_cases hk : e.1 ∈ (π₂ k).edges
+      by_cases hk : e.val ∈ (π₂ k).edges
       · exact Or.inr ⟨k, hk, (hL0 k hk x).mp hx, hy⟩
       · exact Or.inl ⟨k, hk, hx, (hR0 k hk y).mp hy⟩
     · rintro (⟨k, hk, hx, hy⟩ | ⟨k, hk, hx, hy⟩)
@@ -305,7 +311,7 @@ theorem decouple_measure_exists_pair_le_prod_finite (F : Measure ℝ≥0) [IsPro
   let E := decouplePairEvent x₁ y₁ x₂ y₂ π₁ π₂ I₁ I₂
   let edges : Finset (Edge 1) := Finset.univ.biUnion fun k : ι =>
     ((π₂ k).edges.toFinset).subtype (· ∈ (latticeGraph 1).edgeSet)
-  have hedges (k : ι) (e : Edge 1) (he : e.1 ∈ (π₂ k).edges) : e ∈ edges :=
+  have hedges (k : ι) (e : Edge 1) (he : e.val ∈ (π₂ k).edges) : e ∈ edges :=
     Finset.mem_biUnion.mpr ⟨k, Finset.mem_univ _, Finset.mem_subtype.mpr (List.mem_toFinset.mpr he)⟩
   have hiter (S : Finset (Edge 1)) :
       (P.prod P) (decoupleHybrid ∅ ⁻¹' E) ≤ (P.prod P) (decoupleHybrid S ⁻¹' E) := by

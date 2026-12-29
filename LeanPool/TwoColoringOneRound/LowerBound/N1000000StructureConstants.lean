@@ -46,7 +46,7 @@ abbrev DirIdx := Fin masks.size
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def maskAt (d : DirIdx) : Mask :=
-  masks[d.1]!
+  masks[d.val]!
 
 lemma maskAt_lt_512 (d : DirIdx) : maskAt d < (1 <<< 9) := by
   -- All canonical masks are 9-bit masks.
@@ -54,16 +54,16 @@ lemma maskAt_lt_512 (d : DirIdx) : maskAt d < (1 <<< 9) := by
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def colMatch (m : Mask) (j : Fin 3) : Option (Fin 3) :=
-  if m.testBit (0 * 3 + j.1) then some ⟨0, by decide⟩
-  else if m.testBit (1 * 3 + j.1) then some ⟨1, by decide⟩
-  else if m.testBit (2 * 3 + j.1) then some ⟨2, by decide⟩
+  if m.testBit (0 * 3 + j.val) then some ⟨0, by decide⟩
+  else if m.testBit (1 * 3 + j.val) then some ⟨1, by decide⟩
+  else if m.testBit (2 * 3 + j.val) then some ⟨2, by decide⟩
   else none
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def rowMatch (m : Mask) (i : Fin 3) : Option (Fin 3) :=
-  if m.testBit (i.1 * 3 + 0) then some ⟨0, by decide⟩
-  else if m.testBit (i.1 * 3 + 1) then some ⟨1, by decide⟩
-  else if m.testBit (i.1 * 3 + 2) then some ⟨2, by decide⟩
+  if m.testBit (i.val * 3 + 0) then some ⟨0, by decide⟩
+  else if m.testBit (i.val * 3 + 1) then some ⟨1, by decide⟩
+  else if m.testBit (i.val * 3 + 2) then some ⟨2, by decide⟩
   else none
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/

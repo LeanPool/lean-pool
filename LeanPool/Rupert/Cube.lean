@@ -123,7 +123,7 @@ lemma outerShadow_points_in_shadow :
     simp only [ ← projXyLinear.map_smul]
     fin_cases w <;>
     simp [matrix_simps, projXy, one_div, smul_of, smul_cons, smul_eq_mul, mul_zero,
-      mul_neg, smul_empty, mul_one, cube, Fin.isValue, mulVecLin_apply,
+      mul_neg, smul_empty, mul_one, cube, Fin.isValue,
       vecHead, vecTail, Nat.succ_eq_add_one, Nat.reduceAdd,
       Function.comp_apply, Fin.succ_zero_eq_one, Fin.succ_one_eq_two,
       add_zero, zero_add, cons_val_zero, cons_val_one,

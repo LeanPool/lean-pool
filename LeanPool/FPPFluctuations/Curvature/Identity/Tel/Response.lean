@@ -143,6 +143,82 @@ private theorem tel_lag_scale (μ : PtNorm 1) {K : ℝ}
       mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right hxx (sq_nonneg _)) (sq_nonneg _)
     _ = _ := by ring
 
+private theorem tel_positive_scales (μ : PtNorm 1) (t : ℝ) {k : ℕ} (hk : 2 ≤ k) :
+    let n := (k : ℝ) ^ 20
+    let L := k ^ 19
+    1 ≤ k ∧ 0 < n ∧ 2 ≤ L ∧ 0 < scaleR μ n t ∧ 0 < n ^ 4 := by
+  intro n L
+  have hk₁ : 1 ≤ k := by omega
+  have hn : 0 < n := pow_pos (by exact_mod_cast (by omega : 0 < k)) _
+  exact ⟨hk₁, hn, hk.trans (Nat.le_self_pow (by decide) _),
+    (FPPLattice.Provider.scaleR_spec μ hn t).1, pow_pos hn _⟩
+
+private theorem tel_order_of_separation {n a Q : ℝ} (hn : 0 < n) (hQ : 0 < Q) {y w : ℤ}
+    (hsep : n ^ (-a) * Q ^ 2 ≤ (w : ℝ) - y) : y < w := by
+  have hpos := mul_pos (Real.rpow_pos_of_pos hn (-a)) (pow_pos hQ 2)
+  exact_mod_cast (sub_pos.mp (hpos.trans_le hsep))
+
+private theorem tel_integrable_of_sq {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+    [IsProbabilityMeasure P] {A : Ω → ℝ} (hm : Measurable A)
+    (hi : Integrable (fun ω => A ω ^ 2) P) : Integrable A P :=
+  crude_integrable_of_rpow hm (by norm_num : (1 : ℝ) ≤ 2)
+    (by simpa only [Real.rpow_two, sq_abs] using hi)
+
+private theorem tel_tail_uniform_bound {k kt : ℕ} {D T M m tail : ℝ}
+    (hk : 0 < k) (hD : 0 < D) (hT : 0 ≤ T) (hM : 0 ≤ M) (hm : 0 ≤ m)
+    (hmwidth : m ≤ 4 * ((k : ℝ) ^ 20) ^ 2)
+    (hlate : kt ≤ k → tail ≤ T * ((k : ℝ) ^ 20) ^ (-D))
+    (hearly : k < kt → tail ≤ 16 * (M * m) ^ 2) :
+    let n := (k : ℝ) ^ 20
+    let N := ((max 1 kt : ℕ) : ℝ) ^ 20
+    tail ≤ (T + 256 * M ^ 2 * N ^ (D + 4)) * n ^ (-D) := by
+  intro n N
+  have hn : 0 < n := pow_pos (by exact_mod_cast hk) _
+  by_cases hkt : kt ≤ k
+  · exact (hlate hkt).trans (mul_le_mul_of_nonneg_right
+      (le_add_of_nonneg_right (by dsimp [N]; positivity)) (Real.rpow_nonneg hn.le _))
+  · have hmN : (M * m) ^ 2 ≤ (M * (4 * n ^ 2)) ^ 2 :=
+      pow_le_pow_left₀ (mul_nonneg hM hm) (mul_le_mul_of_nonneg_left hmwidth hM) 2
+    have hnN : n ≤ N := pow_le_pow_left₀ (Nat.cast_nonneg k)
+      (by exact_mod_cast (show k ≤ max 1 kt by omega)) 20
+    have hpow : n ^ (D + 4) ≤ N ^ (D + 4) := Real.rpow_le_rpow hn.le hnN (by positivity)
+    have hn4 : n ^ 4 = n ^ (D + 4) * n ^ (-D) := by
+      rw [← Real.rpow_add hn, show D + 4 + -D = 4 by ring, Real.rpow_ofNat]
+    calc
+      tail ≤ 16 * (M * m) ^ 2 := hearly (by omega)
+      _ ≤ 16 * (M * (4 * n ^ 2)) ^ 2 := mul_le_mul_of_nonneg_left hmN (by norm_num)
+      _ = 256 * M ^ 2 * n ^ 4 := by ring
+      _ ≤ _ := by
+        rw [hn4, ← mul_assoc]
+        exact mul_le_mul_of_nonneg_right
+          ((mul_le_mul_of_nonneg_left hpow (by positivity)).trans (le_add_of_nonneg_left hT))
+          (Real.rpow_nonneg hn.le _)
+
+private theorem tel_level_integrable {P : Measure (Config 1)} [IsProbabilityMeasure P]
+    (μ : PtNorm 1) (t : ℝ) (L : ℕ) (pr : LayerProblem) (J : Cls)
+    (hi : Integrable (fun ω => groupValue L pr.m pr.q (pr.grp J) (pr.price J) 0 ω ^ 2) P)
+    (hLevel : ∀ᵐ ω ∂P, levelMin μ t L pr J ω =
+      ((groupValue L pr.m pr.q (pr.grp J) (pr.price J) 0 ω -
+        pr.m * L * dualSlopeCost μ (deriv (slopeCost μ) t) : ℝ) : EReal)) :
+    Integrable (fun ω => (levelMin μ t L pr J ω).toReal) P := by
+  have hg := tel_integrable_of_sq (measurable_groupValue L pr.m pr.q (pr.grp J) (pr.price J) 0) hi
+  refine (hg.sub (integrable_const (pr.m * L * dualSlopeCost μ (deriv (slopeCost μ) t)))).congr ?_
+  filter_upwards [hLevel] with ω hω
+  change groupValue L pr.m pr.q (pr.grp J) (pr.price J) 0 ω -
+    pr.m * L * dualSlopeCost μ (deriv (slopeCost μ) t) = (levelMin μ t L pr J ω).toReal
+  rw [hω, EReal.toReal_coe]
+
+private theorem tel_scaled_error {C d Q tail budget : ℝ} (hd : 1 ≤ d) (htail : 0 ≤ tail)
+    (hC : C ^ 2 ≤ d ^ 2 / Q) (hbudget : tail ≤ budget) :
+    (2 * C ^ 2 + tail) / d ≤ 2 * d / Q + budget := by
+  have hd₀ := zero_lt_one.trans_le hd
+  rw [add_div]
+  apply add_le_add
+  · exact (div_le_div_of_nonneg_right
+      (mul_le_mul_of_nonneg_left hC (by norm_num)) hd₀.le).trans_eq (by
+        rw [← mul_div_assoc, div_right_comm, pow_two, ← mul_assoc, mul_div_cancel_right₀ _ hd₀.ne'])
+  · exact (div_le_self htail hd).trans hbudget
+
 /-- Proposition i:tel. The response is the sum of expected layer increments up to
 the terminal-cut and large-lag errors (pl:3422–3439). -/
 theorem response_sub_sum_dStar_le_of_inputs
@@ -169,7 +245,7 @@ theorem response_sub_sum_dStar_le_of_inputs
       c * ((k : ℝ) ^ 20) ^ (1 / 2 : ℝ) ≤ scaleW μ ((k : ℝ) ^ 20) t ∧
       scaleR μ ((k : ℝ) ^ 19) t ≤ C * ((k : ℝ) ^ 20) ^ (-(1 / 200 : ℝ)) * scaleR μ ((k : ℝ) ^ 20) t
       ∧
-      |deriv (slopeCost μ) t| + 1 / scaleR μ ((k : ℝ) ^ 20) t ≤ μ.1 (pt2 0 1) - c)
+      |deriv (slopeCost μ) t| + 1 / scaleR μ ((k : ℝ) ^ 20) t ≤ μ.val (pt2 0 1) - c)
     (h_groupValue_crude_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
@@ -281,24 +357,12 @@ theorem response_sub_sum_dStar_le_of_inputs
   let A' := groupValue L pr.m pr.q (pr.grp .A) (pr.price .A) d
   let B := groupValue L pr.m pr.q (pr.grp .B) (pr.price .B) 0
   let V (c : ℝ) := (∫ ω, min (A ω) (B ω + c) ∂P) - ∫ ω, min (A' ω) (B ω + c) ∂P
-  have hk₁ : 1 ≤ k := by omega
-  have hk₂ : 2 ≤ k := by omega
-  have hk' : 1 ≤ (k : ℝ) := by exact_mod_cast hk₁
-  have hn : 1 ≤ n := one_le_pow₀ hk'
-  have hn₀ : 0 < n := zero_lt_one.trans_le hn
-  have hL : 2 ≤ L := hk₂.trans (Nat.le_self_pow (by decide) _)
-  have hQ : 0 < Q := (FPPLattice.Provider.scaleR_spec μ hn₀ t).1
-  have hR : 0 < R := pow_pos hn₀ _
+  obtain ⟨hk₁, hn₀, hL, hQ, hR⟩ := tel_positive_scales μ t (show 2 ≤ k by omega)
   have hd₁ : 1 ≤ d := (hd k (by omega) t ht).1
-  have hd₀ : 0 < (d : ℝ) := by exact_mod_cast (show 0 < d by omega)
   have hmwidth := tel_layer_widths hζ' hk₁ hlo hhi
   have hm := hmwidth.1
-  have hsp (y : ℤ) (hy : y ∈ pr.grp .A) (w : ℤ) (hw : w ∈ pr.grp .B) : y < w := by
-    have h := hsep y hy w hw
-    have hpos : 0 < n ^ (-a) * scaleW μ n t := by
-      change 0 < n ^ (-a) * Q ^ 2
-      exact mul_pos (Real.rpow_pos_of_pos hn₀ _) (pow_pos hQ _)
-    exact_mod_cast (sub_pos.mp (hpos.trans_le h))
+  have hsp (y : ℤ) (hy : y ∈ pr.grp .A) (w : ℤ) (hw : w ∈ pr.grp .B) : y < w :=
+    tel_order_of_separation (Q := Q) hn₀ hQ (hsep y hy w hw)
   have hkS : 2 * K < (k : ℝ) := hks.trans_le (by exact_mod_cast (show ks ≤ k by omega))
   obtain ⟨hC, hCsq⟩ := tel_lag_scale μ (fun u hu => hK' u (hu.trans (by norm_num)))
     hk₁ hkS t x ht hx
@@ -316,12 +380,9 @@ theorem response_sub_sum_dStar_le_of_inputs
   have hmAg : Measurable A := measurable_groupValue L pr.m pr.q (pr.grp .A) (pr.price .A) 0
   have hmA'g : Measurable A' := measurable_groupValue L pr.m pr.q (pr.grp .A) (pr.price .A) d
   have hmBg : Measurable B := measurable_groupValue L pr.m pr.q (pr.grp .B) (pr.price .B) 0
-  have hA := crude_integrable_of_rpow hmAg (by norm_num : (1 : ℝ) ≤ 2)
-    (by simpa only [Real.rpow_two, sq_abs] using hmA.1)
-  have hA' := crude_integrable_of_rpow hmA'g (by norm_num : (1 : ℝ) ≤ 2)
-    (by simpa only [Real.rpow_two, sq_abs] using hmA'.1)
-  have hB := crude_integrable_of_rpow hmBg (by norm_num : (1 : ℝ) ≤ 2)
-    (by simpa only [Real.rpow_two, sq_abs] using hmB.1)
+  have hA := tel_integrable_of_sq hmAg hmA.1
+  have hA' := tel_integrable_of_sq hmA'g hmA'.1
+  have hB := tel_integrable_of_sq hmBg hmB.1
   have hLag := hr k (by omega) t ht pr.m hm x hx (pr.grp .A) (pr.grp .B)
     (hgrp .A) (hgrp .B) (pr.price .A) (pr.price .B)
   dsimp only at hLag
@@ -329,37 +390,15 @@ theorem response_sub_sum_dStar_le_of_inputs
   have hV : Integrable V := hLag.1
   let tail := ∫ c in {c | R / 2 < |c|}, |V c|
   have htail : tail ≤ CD * n ^ (-D) := by
-    by_cases hkt : kt ≤ k
-    · have hsize' : ∀ y ∈ pr.grp .A ∪ pr.grp .B, |(y : ℝ)| ≤ n ^ a * scaleW μ n t := by
-        intro y hy
-        exact (Finset.mem_union.mp hy).elim (hsize .A y) (hsize .B y)
-      have hh := (hTail k hkt t ht pr.m hlo hhi x hx (pr.grp .A) (pr.grp .B)
-        (hgrp .A) (hgrp .B) hsize' (pr.price .A) (pr.price .B)
-        (hprice .A) (hzero .A) (hprice .B) (hzero .B)).2
-      have hh' : tail ≤ T * n ^ (-D) := by simpa only [← hq, Real.rpow_ofNat] using hh
-      exact hh'.trans (mul_le_mul_of_nonneg_right (le_add_of_nonneg_right (by
-        dsimp only [N]; positivity) : T ≤ CD) (Real.rpow_nonneg hn₀.le _))
-    · have hb : 0 < R / 2 := by positivity
-      have h := tel_response_tail_sq hA hA' hB (hmAg.sub hmBg) (hmA'g.sub hmBg)
-        hLag.2.2.2.1 hmA.1 hmA'.1 hmB.1 hmA.2 hmA'.2 hmB.2 hb
-      have hmN : (M * ((pr.m : ℝ) * (k : ℝ) ^ 19)) ^ 2 ≤ (M * (4 * n ^ 2)) ^ 2 :=
-        pow_le_pow_left₀ (by positivity) (mul_le_mul_of_nonneg_left hmwidth.2 hM.le) 2
-      have hnN : n ≤ N := by
-        exact pow_le_pow_left₀ (Nat.cast_nonneg k)
-          (by exact_mod_cast (show k ≤ max 1 kt by omega)) 20
-      have hpow : n ^ (D + 4) ≤ N ^ (D + 4) :=
-        Real.rpow_le_rpow hn₀.le hnN (by positivity)
-      have hn4 : n ^ 4 = n ^ (D + 4) * n ^ (-D) := by
-        rw [← Real.rpow_add hn₀, show D + 4 + -D = 4 by ring, Real.rpow_ofNat]
-      calc
-        tail ≤ 16 * (M * ((pr.m : ℝ) * (k : ℝ) ^ 19)) ^ 2 := h
-        _ ≤ 16 * (M * (4 * n ^ 2)) ^ 2 := mul_le_mul_of_nonneg_left hmN (by norm_num)
-        _ = 256 * M ^ 2 * n ^ 4 := by ring
-        _ ≤ CD * n ^ (-D) := by
-          rw [hn4, ← mul_assoc]
-          refine mul_le_mul_of_nonneg_right ?_ (Real.rpow_nonneg hn₀.le _)
-          exact (mul_le_mul_of_nonneg_left hpow (by positivity)).trans
-            (le_add_of_nonneg_left hT.le)
+    refine tel_tail_uniform_bound (kt := kt) (by omega) hD hT.le hM.le
+      (by positivity) hmwidth.2 ?_ (fun _ => tel_response_tail_sq hA hA' hB (hmAg.sub hmBg)
+        (hmA'g.sub hmBg) hLag.2.2.2.1 hmA.1 hmA'.1 hmB.1 hmA.2 hmA'.2 hmB.2 (by positivity))
+    intro hkt
+    have hsize' (y : ℤ) (hy : y ∈ pr.grp .A ∪ pr.grp .B) :=
+      (Finset.mem_union.mp hy).elim (hsize .A y) (hsize .B y)
+    simpa only [← hq, Real.rpow_ofNat] using
+      (hTail k hkt t ht pr.m hlo hhi x hx (pr.grp .A) (pr.grp .B) (hgrp .A) (hgrp .B) hsize'
+        (pr.price .A) (pr.price .B) (hprice .A) (hzero .A) (hprice .B) (hzero .B)).2
   have h := hu k (by omega) t ht x hx pr hq hm hgrp
   have hArr := h.mono fun ω hω => fun J => hω.1 J pr.m hm le_rfl
   have hCont (i : ℕ) (hi : i ≤ pr.m) :
@@ -368,16 +407,8 @@ theorem response_sub_sum_dStar_le_of_inputs
   have hLevel := h.mono fun ω hω => hω.2.2.2
   have hFin : ∀ᵐ ω ∂P, ∀ J, ∃ r : ℝ, levelMin μ t L pr J ω = (r : EReal) :=
     hLevel.mono fun ω hω J => ⟨_, hω J⟩
-  have hILevel (J : Cls) : Integrable (fun ω => (levelMin μ t L pr J ω).toReal) P := by
-    have hg := crude_integrable_of_rpow (measurable_groupValue L pr.m pr.q (pr.grp J) (pr.price J)
-    0)
-      (by norm_num : (1 : ℝ) ≤ 2)
-      (by simpa only [Real.rpow_two, sq_abs] using (hMS J 0 (Or.inl rfl)).1)
-    refine (hg.sub (integrable_const (pr.m * L * dualSlopeCost μ (deriv (slopeCost μ) t)))).congr ?_
-    filter_upwards [hLevel] with ω hω
-    change groupValue L pr.m pr.q (pr.grp J) (pr.price J) 0 ω -
-      pr.m * L * dualSlopeCost μ (deriv (slopeCost μ) t) = (levelMin μ t (k ^ 19) pr J ω).toReal
-    rw [hω J, EReal.toReal_coe]
+  have hILevel (J : Cls) := tel_level_integrable μ t L pr J (hMS J 0 (Or.inl rfl)).1
+    (hLevel.mono fun ω hω => hω J)
   have hDom (i : ℕ) (hi : i ≤ pr.m) :
       ∃ G : Config 1 → ℝ, Integrable G P ∧ ∀ᵐ ω ∂P, ∀ b, |b| ≤ R →
         |(dispMin μ t L d pr ω i b).toReal| ≤ G ω := by
@@ -387,18 +418,7 @@ theorem response_sub_sum_dStar_le_of_inputs
   obtain ⟨hInt, hErr⟩ := tel_response_comparison F P hP μ t L d (k ^ 20) (by omega)
     hd₁ pr hm hgrp hsp Q R hR.le φ hLip.continuous.measurable hφ hArr hCont
       (h.mono fun ω hω J => hω.2.2.1 J pr.m le_rfl) hLevel hDom hC hA hA' hB hV
-  refine ⟨hd₁, hInt, hErr.trans ?_⟩
-  change (2 * C ^ 2 + tail) / (d : ℝ) ≤ 2 * (d : ℝ) / scaleW μ n t + CD * n ^ (-D)
-  rw [add_div]
-  apply add_le_add
-  · have hh := div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hCsq (by norm_num : (0 : ℝ) ≤
-  2)) hd₀.le
-    refine hh.trans_eq ?_
-    change 2 * ((d : ℝ) ^ 2 / scaleW μ n t) / (d : ℝ) = _
-    field_simp [hd₀.ne']
-  · have hpos : 0 ≤ tail := integral_nonneg fun _ => abs_nonneg _
-    calc
-      tail / (d : ℝ) ≤ tail := div_le_self hpos (by exact_mod_cast hd₁)
-      _ ≤ CD * n ^ (-D) := htail
+  exact ⟨hd₁, hInt, hErr.trans (tel_scaled_error (by exact_mod_cast hd₁)
+    (integral_nonneg fun _ => abs_nonneg _) hCsq htail)⟩
 
 end FPPCurvature

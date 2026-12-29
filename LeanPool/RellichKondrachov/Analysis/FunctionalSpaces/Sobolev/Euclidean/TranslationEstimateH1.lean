@@ -102,7 +102,7 @@ theorem norm_translateL2_sub_h1ToL2_le (a : E) (u : ↥(h1 (μ := μ) (E := E)))
         (u : V) ∈
           ((LinearMap.range (graph (μ := μ) (E := E))).topologicalClosure :
             Set V) := by
-      have hu0 : (u : V) ∈ h1 (μ := μ) (E := E) := u.2
+      have hu0 : (u : V) ∈ h1 (μ := μ) (E := E) := u.property
       dsimp [h1] at hu0
       exact hu0
     have hu1 :

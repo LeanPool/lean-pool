@@ -268,7 +268,7 @@ omit [T2Space Y] [ChartedSpace ℂ Y] [IsManifold 𝓘(ℂ, ℂ) ω Y] in
 omit [T2Space Y] [ChartedSpace ℂ Y] [IsManifold 𝓘(ℂ, ℂ) ω Y] in
 theorem Path.segMap_mem_Icc {a b : Y} (_δ : Path a b) {t₀ t₁ : ℝ} (h : t₀ ≤ t₁) (s : I) :
     (1 - (s : ℝ)) * t₀ + (s : ℝ) * t₁ ∈ Icc t₀ t₁ := by
-  obtain ⟨hs0, hs1⟩ := s.2
+  obtain ⟨hs0, hs1⟩ := s.property
   constructor
   · nlinarith
   · nlinarith
@@ -339,7 +339,7 @@ theorem exists_traceChain {a b : Y} (δ : Path a b)
     · exact ((δ.continuous_extend.comp continuous_subtypeVal).isOpen_preimage _
         (traceChart hf hne (δ τ)).open_source)
     · change δ.extend (τ : ℝ) ∈ (traceChart hf hne (δ τ)).source
-      rw [δ.extend_apply τ.2]
+      rw [δ.extend_apply τ.property]
       exact mem_traceChart_source_self hf hne (δ τ)
   choose V hVopen hτV y hyreg hmaps using hnhds
   obtain ⟨t, ht0, hmono, ⟨n, htn⟩, hsub⟩ :=
@@ -355,7 +355,7 @@ theorem exists_traceChain {a b : Y} (δ : Path a b)
   · intro k u hu
     have hu' : (t k : ℝ) ≤ u ∧ u ≤ (t (k + 1) : ℝ) := hu
     have hu01 : u ∈ (unitInterval : Set ℝ) :=
-      ⟨(t k).2.1.trans hu'.1, hu'.2.trans (t (k + 1)).2.2⟩
+      ⟨(t k).property.1.trans hu'.1, hu'.2.trans (t (k + 1)).property.2⟩
     have hmem : (⟨u, hu01⟩ : I) ∈ Icc (t k) (t (k + 1)) := hu'
     have := hmaps (iOf k) _ (hiOf k hmem)
     rwa [show ((⟨u, hu01⟩ : I) : ℝ) = u from rfl] at this

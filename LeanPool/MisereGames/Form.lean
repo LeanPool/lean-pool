@@ -510,7 +510,8 @@ theorem leftMoves_intCast_zero_le_succ {a : ℤ} (h1 : 0 ≤ a)
 theorem leftMoves_intCast_le_zero_of_empty {k : ℤ} (h1 : 0 ≤ k) (h2 : moves .left (k : G) = ∅)
     : k = 0 := by
   obtain h_lt | h_eq := lt_or_eq_of_le h1
-  · simp_all only [leftMoves_intCast, Set.singleton_nonempty]
+  · rw [leftMoves_intCast h_lt] at h2
+    exact ((Set.singleton_nonempty _).ne_empty h2).elim
   · exact h_eq.symm
 
 theorem leftMoves_intCast_le_one_eq {a : ℤ} (h1 : 1 ≤ a)
@@ -559,7 +560,8 @@ theorem one_isEnd_right : IsEnd .right (1 : G) := by
 
 @[simp]
 theorem not_isEnd_left_one : ¬IsEnd Player.left (1 : G) := by
-  simp only [isEnd_def, leftMoves_one, Set.singleton_nonempty, not_false_eq_true]
+  rw [isEnd_def, leftMoves_one]
+  exact (Set.singleton_nonempty _).ne_empty
 
 theorem natCast_isEnd_right (n : ℕ) : IsEnd .right (n : G) := by
   induction n with
@@ -617,7 +619,8 @@ theorem one_isEndLike_right : IsEndLike .right (1 : G) := by
 @[simp]
 theorem not_isEndLike_left_one : ¬IsEndLike .left (1 : G) := by
   rw [<-Nat.cast_one, natCast_isEndLike_iff, Nat.cast_one, one_def, isEnd_def]
-  simp only [moves_ofSets, Player.cases, Set.singleton_nonempty, not_false_eq_true]
+  simp only [moves_ofSets, Player.cases]
+  exact (Set.singleton_nonempty _).ne_empty
 
 theorem natCast_ext {k m : ℕ}
     (h_moves : ∀ p, ∀ gp, gp ∈ moves p (k : G) ↔ gp ∈ moves p (m : G)) : (k : G) = (m : G) := by

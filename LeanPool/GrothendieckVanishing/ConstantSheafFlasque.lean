@@ -46,7 +46,7 @@ theorem toPlus_injective_of_const
   rw [eq_mk_iff_exists] at h
   obtain ⟨W, _, _, heq⟩ := h
   obtain ⟨p, hp⟩ := hU
-  obtain ⟨V, f, hf, _⟩ := W.2 p hp
+  obtain ⟨V, f, hf, _⟩ := W.property p hp
   change (ConcreteCategory.hom (𝟙 A)) a = (ConcreteCategory.hom (𝟙 A)) b
   exact congr_fun (congr_arg Subtype.val heq) (⟨V, f, hf⟩ : W.Arrow)
 
@@ -59,7 +59,7 @@ theorem toPlus_surjective_of_const
           ((Functor.const (Opens X)ᵒᵖ).obj A)).app (op U))) := by
   intro y; obtain ⟨S, x, hx⟩ := exists_rep y
   obtain ⟨x₀, hx₀⟩ := hU
-  obtain ⟨V₀, f₀, hf₀, hx₀mem⟩ := S.2 x₀ hx₀
+  obtain ⟨V₀, f₀, hf₀, hx₀mem⟩ := S.property x₀ hx₀
   let I₀ : S.Arrow := ⟨V₀, f₀, hf₀⟩
   have hI₀ : (I₀.Y : Set X).Nonempty := ⟨x₀, hx₀mem⟩
   refine ⟨x I₀, ?_⟩
@@ -111,7 +111,7 @@ theorem toPlus_surjective_of_firstPlus
   let P : (Opens X)ᵒᵖ ⥤ AddCommGrpCat.{u} := (Functor.const (Opens X)ᵒᵖ).obj A
   intro y; obtain ⟨S, x, hx⟩ := exists_rep y
   obtain ⟨x₀, hx₀⟩ := hU
-  obtain ⟨V₀, f₀, hf₀, hx₀mem⟩ := S.2 x₀ hx₀
+  obtain ⟨V₀, f₀, hf₀, hx₀mem⟩ := S.property x₀ hx₀
   let I₀ : S.Arrow := ⟨V₀, f₀, hf₀⟩
   have hI₀ : (I₀.Y : Set X).Nonempty := ⟨x₀, hx₀mem⟩
   obtain ⟨a, ha⟩ := toPlus_surjective_of_const I₀.Y hI₀ (x I₀)

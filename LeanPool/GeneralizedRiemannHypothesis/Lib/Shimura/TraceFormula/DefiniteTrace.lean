@@ -62,10 +62,10 @@ lemma trace_definiteForms {𝔑} [Module.Finite ℂ W] (hN : IsNeat n 𝔑) a w 
     (isSignedFrame_mul_iff (x := (toFinGL (representative g))⁻¹ * g) (ℓ := 1)
       (representative g) (inv_mem (e g).1))
   have i {c} {d : I} := eq_and_eq_one_of_doubleCoset_rep (c := c) out_eq fun _ ↦
-    (hN.2 d.2 · (by simp))
+    (hN.2 d.property · (by simp))
   refine .imp_right (⟨finite_of_finite_preimage (f := fun ((c : I), y, μ) ↦ ⟦(c.val.out, y⁻¹,
       μ)⟧) ?A
-    ?S, fun r hw ↦ .trans · ?_⟩) (trace_eq_weighted_sum (·.1.out) 1 _ (range_subtype _) 1 (s := 1)
+    ?S, fun r hw ↦ .trans · ?_⟩) (trace_eq_weighted_sum (·.val.out) 1 _ (range_subtype _) 1 (s := 1)
     (fun (j : I) g ↦ ite (j = c g) {representative g} ∅) (fun j g y ↦ ?_) (by
     simp +contextual [apply_ite, Subtype.coe_eq_iff, D]) (by tauto) rfl)
   · exact (finite_iUnion fun c : I ↦ (((heckeCosetFn a).hasFiniteSupport.preimage (f :=

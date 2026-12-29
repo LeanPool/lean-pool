@@ -132,14 +132,14 @@ theorem card_coordinate_offsets_le {m : ℕ} (L : ℕ+) (i : Fin m)
   classical
   let U := Finset.univ.filter (fun u : Fin m → Fin (L : ℕ) => u i ∈ B)
   let F : U → B × ({j : Fin m // j ≠ i} → Fin (L : ℕ)) :=
-    fun u => (⟨u.1 i, (Finset.mem_filter.mp u.2).2⟩, fun j => u.1 j)
+    fun u => (⟨u.val i, (Finset.mem_filter.mp u.property).2⟩, fun j => u.val j)
   have hF : Function.Injective F := by
     intro u v h
     apply Subtype.ext
     funext j
     by_cases hji : j = i
     · subst j
-      exact congrArg (fun p => p.1.1) h
+      exact congrArg (fun p => p.1.val) h
     · exact congrArg (fun p => p.2 ⟨j, hji⟩) h
   have hc := Fintype.card_le_of_injective F hF
   have hdim : Fintype.card {j : Fin m // j ≠ i} = m - 1 := by

@@ -65,8 +65,10 @@ lemma nonempty_double_not_dvd (hp : 3 ≤ p) :
     rw [← add_eq_zero_iff_eq_neg, ← Fin.val_eq_zero_iff, Fin.val_add, Fin.val_ofNat,
       ← dvd_iff_mod_eq_zero]
     nth_rw 1 [← n.mod_add_div p, ← add_rotate, ← Nat.dvd_add_iff_left (by simp)]
-  have hset : {i : Fin p | ¬p ∣ v + i ∧ ¬p ∣ w + i} =
-      {i : Fin p | i ∉ ({-Fin.ofNat p v, -Fin.ofNat p w} : Finset (Fin p))} := by
+  have hset :
+      Finset.univ.filter (fun i : Fin p => ¬p ∣ v + i ∧ ¬p ∣ w + i) =
+        Finset.univ.filter (fun i =>
+          i ∉ ({-Fin.ofNat p v, -Fin.ofNat p w} : Finset (Fin p))) := by
     ext i
     simp only [mem_filter_univ, rearr, mem_insert, mem_singleton, not_or]
   rw [hset, filter_notMem_eq_sdiff, ← card_pos, card_sdiff_of_subset (subset_univ _),

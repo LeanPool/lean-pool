@@ -170,16 +170,16 @@ private lemma h1ToChart_mem_euclidean_h1 (i : dR.d.ι)
   intro μM μchart
   let A : Set (FiniteChartData.h1Target (d := dR.d) (I := I) μM) :=
     (LinearMap.range (FiniteChartData.h1Graph (d := dR.d) (I := I) (μ := μM)) : Set _)
-  have hx_closure : (x.1 : FiniteChartData.h1Target (d := dR.d) (I := I) μM) ∈ closure A := by
+  have hx_closure : (x.val : FiniteChartData.h1Target (d := dR.d) (I := I) μM) ∈ closure A := by
     simp only [FiniteChartData.h1, A]
-    exact x.2
+    exact x.property
   -- Project to the `i`-th chart coordinate in the ambient product.
   let proj :
       (FiniteChartData.h1Target (d := dR.d) (I := I) μM) →L[ℝ]
         (FiniteChartData.h1TargetE (d := dR.d) (I := I) μM i) :=
     ContinuousLinearMap.proj (R := ℝ) i
-  have hproj_mem : proj x.1 ∈ closure (Set.image proj A) :=
-    mem_closure_image (f := proj) (s := A) (x := x.1)
+  have hproj_mem : proj x.val ∈ closure (Set.image proj A) :=
+    mem_closure_image (f := proj) (s := A) (x := x.val)
       (proj.continuous.continuousAt) hx_closure
   have hImage :
       Set.image proj A ⊆
@@ -206,18 +206,18 @@ private lemma h1ToChart_mem_euclidean_h1 (i : dR.d.ι)
       (RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.isClosed_h1
         (μ := μchart) (E := E))
   have hx_closure_h1 :
-      proj x.1 ∈
+      proj x.val ∈
         closure
           (RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.h1 (μ := μchart) (E := E) :
             Set (FiniteChartData.h1TargetE (d := dR.d) (I := I) μM i)) :=
     (closure_mono hImage) hproj_mem
   have :
-      proj x.1 ∈
+      proj x.val ∈
         (RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.h1 (μ := μchart) (E := E) :
           Set (FiniteChartData.h1TargetE (d := dR.d) (I := I) μM i)) := by
     simpa [hClosed.closure_eq] using hx_closure_h1
   -- Rewrite the projection as `h1ToChart`.
-  have hxi : proj x.1 = FiniteChartData.h1ToChart (d := dR.d) (I := I) (μ := μM) i x := rfl
+  have hxi : proj x.val = FiniteChartData.h1ToChart (d := dR.d) (I := I) (μ := μM) i x := rfl
   rw [hxi] at this
   exact this
 
@@ -271,31 +271,31 @@ private lemma h1GraphChart_fst_mem_extendByZero_range (i : dR.d.ι)
       (FiniteChartData.h1GraphChart (d := dR.d) (I := I) (μ := μM) i f).1 =
         RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.toL2
           (μ := μchart) (E := E)
-          ⟨FiniteChartData.localize (d := dR.d) (I := I) f.1 i,
-            FiniteChartData.localize_mem_C1c (d := dR.d) (I := I) (f := f.1) f.2 i⟩ := by
+          ⟨FiniteChartData.localize (d := dR.d) (I := I) f.val i,
+            FiniteChartData.localize_mem_C1c (d := dR.d) (I := I) (f := f.val) f.property i⟩ := by
     simpa [μchart, μM, K] using
       (FiniteChartData.h1GraphChart_fst (d := dR.d) (I := I) (μ := μM) i f)
   -- Apply the general range characterization lemma.
   have hfK :
       MeasureTheory.MemLp
-        (FiniteChartData.localize (d := dR.d) (I := I) f.1 i)
+        (FiniteChartData.localize (d := dR.d) (I := I) f.val i)
         (2 : ℝ≥0∞) μchart := by
     simpa using
       (RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.memLp_of_mem_C1c
           (μ := μchart) (E := E)
-          (f := FiniteChartData.localize (d := dR.d) (I := I) f.1 i)
-          (FiniteChartData.localize_mem_C1c (d := dR.d) (I := I) (f := f.1) f.2 i))
+          (f := FiniteChartData.localize (d := dR.d) (I := I) f.val i)
+          (FiniteChartData.localize_mem_C1c (d := dR.d) (I := I) (f := f.val) f.property i))
   have htsupp :
-      tsupport (FiniteChartData.localize (d := dR.d) (I := I) f.1 i) ⊆ K := by
+      tsupport (FiniteChartData.localize (d := dR.d) (I := I) f.val i) ⊆ K := by
     simpa [K] using
-      (FiniteChartData.tsupport_localize_subset_rhoSupportImage (d := dR.d) (I := I) (f := f.1) i)
+      (FiniteChartData.tsupport_localize_subset_rhoSupportImage (d := dR.d) (I := I) (f := f.val) i)
   -- `toL2` is defined as `MemLp.toLp`, so `hL2` allows rewriting to use the range lemma.
   open Analysis.FunctionalSpaces.Sobolev.Euclidean in
   simpa [hL2, toL2] using
     (mem_range_extendByZeroₗᵢ_toLp_of_tsupport_subset
       (μ := μchart) (hKm := hKm)
       (f := FiniteChartData.localize
-        (d := dR.d) (I := I) f.1 i)
+        (d := dR.d) (I := I) f.val i)
       hfK htsupp)
 
 omit [T2Space M] in
@@ -318,31 +318,31 @@ private lemma h1GraphChart_snd_mem_extendByZero_range (i : dR.d.ι)
       (FiniteChartData.h1GraphChart (d := dR.d) (I := I) (μ := μM) i f).2 =
         RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.toL2Grad
           (μ := μchart) (E := E)
-          ⟨FiniteChartData.localize (d := dR.d) (I := I) f.1 i,
-            FiniteChartData.localize_mem_C1c (d := dR.d) (I := I) (f := f.1) f.2 i⟩ := by
+          ⟨FiniteChartData.localize (d := dR.d) (I := I) f.val i,
+            FiniteChartData.localize_mem_C1c (d := dR.d) (I := I) (f := f.val) f.property i⟩ := by
     simpa [μchart, μM, K] using
       (FiniteChartData.h1GraphChart_snd (d := dR.d) (I := I) (μ := μM) i f)
   have hfK :
       MeasureTheory.MemLp
         (RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.grad (E := E)
-          (FiniteChartData.localize (d := dR.d) (I := I) f.1 i))
+          (FiniteChartData.localize (d := dR.d) (I := I) f.val i))
         (2 : ℝ≥0∞) μchart := by
     simpa using
       (RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.memLp_grad_of_mem_C1c
           (μ := μchart) (E := E)
-          (f := FiniteChartData.localize (d := dR.d) (I := I) f.1 i)
-          (FiniteChartData.localize_mem_C1c (d := dR.d) (I := I) (f := f.1) f.2 i))
+          (f := FiniteChartData.localize (d := dR.d) (I := I) f.val i)
+          (FiniteChartData.localize_mem_C1c (d := dR.d) (I := I) (f := f.val) f.property i))
   have htsupp :
-      tsupport (FiniteChartData.localize (d := dR.d) (I := I) f.1 i) ⊆ K := by
+      tsupport (FiniteChartData.localize (d := dR.d) (I := I) f.val i) ⊆ K := by
     simpa [K] using
-      (FiniteChartData.tsupport_localize_subset_rhoSupportImage (d := dR.d) (I := I) (f := f.1) i)
+      (FiniteChartData.tsupport_localize_subset_rhoSupportImage (d := dR.d) (I := I) (f := f.val) i)
   have htsuppGrad :
       tsupport
           (RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.grad (E := E)
-            (FiniteChartData.localize (d := dR.d) (I := I) f.1 i)) ⊆ K := by
+            (FiniteChartData.localize (d := dR.d) (I := I) f.val i)) ⊆ K := by
     exact
       (RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.tsupport_grad_subset
-          (E := E) (f := FiniteChartData.localize (d := dR.d) (I := I) f.1 i)).trans
+          (E := E) (f := FiniteChartData.localize (d := dR.d) (I := I) f.val i)).trans
         htsupp
   open Analysis.FunctionalSpaces.Sobolev.Euclidean in
   simpa [hL2Grad, toL2Grad] using
@@ -350,7 +350,7 @@ private lemma h1GraphChart_snd_mem_extendByZero_range (i : dR.d.ι)
       (μ := μchart) (hKm := hKm)
       (f := grad (E := E)
         (FiniteChartData.localize
-          (d := dR.d) (I := I) f.1 i))
+          (d := dR.d) (I := I) f.val i))
       hfK htsuppGrad)
 
 omit [T2Space M] in
@@ -390,12 +390,12 @@ lemma h1ToChartL2_mem_extendByZero_range (i : dR.d.ι)
   let fTarget :
       (FiniteChartData.h1Target (d := dR.d) (I := I) μM) →L[ℝ] (E →₂[μchart] ℝ) :=
     (ContinuousLinearMap.fst ℝ _ _).comp (ContinuousLinearMap.proj (R := ℝ) i)
-  have hx_closure : (x.1 : FiniteChartData.h1Target (d := dR.d) (I := I) μM) ∈ closure A := by
+  have hx_closure : (x.val : FiniteChartData.h1Target (d := dR.d) (I := I) μM) ∈ closure A := by
     -- Unfold `h1` as a topological closure.
     simp only [FiniteChartData.h1, A]
-    exact x.2
-  have hf_mem : fTarget x.1 ∈ closure (Set.image fTarget A) :=
-    mem_closure_image (f := fTarget) (s := A) (x := x.1)
+    exact x.property
+  have hf_mem : fTarget x.val ∈ closure (Set.image fTarget A) :=
+    mem_closure_image (f := fTarget) (s := A) (x := x.val)
       (fTarget.continuous.continuousAt) hx_closure
   have hImage :
       Set.image fTarget A ⊆
@@ -417,7 +417,7 @@ lemma h1ToChartL2_mem_extendByZero_range (i : dR.d.ι)
       closure_mono hImage
     simpa [hClosed.closure_eq] using this
   have :
-      fTarget x.1 ∈
+      fTarget x.val ∈
         (LinearMap.range e.toLinearMap : Set (E →₂[μchart] ℝ)) :=
     hClosure hf_mem
   -- Rewrite `fTarget x.1` back to `h1ToChartL2`.
@@ -457,11 +457,11 @@ lemma h1ToChartL2Grad_mem_extendByZero_range (i : dR.d.ι)
   let fTarget :
       (FiniteChartData.h1Target (d := dR.d) (I := I) μM) →L[ℝ] (E →₂[μchart] E) :=
     (ContinuousLinearMap.snd ℝ _ _).comp (ContinuousLinearMap.proj (R := ℝ) i)
-  have hx_closure : (x.1 : FiniteChartData.h1Target (d := dR.d) (I := I) μM) ∈ closure A := by
+  have hx_closure : (x.val : FiniteChartData.h1Target (d := dR.d) (I := I) μM) ∈ closure A := by
     simp only [FiniteChartData.h1, A]
-    exact x.2
-  have hf_mem : fTarget x.1 ∈ closure (Set.image fTarget A) :=
-    mem_closure_image (f := fTarget) (s := A) (x := x.1)
+    exact x.property
+  have hf_mem : fTarget x.val ∈ closure (Set.image fTarget A) :=
+    mem_closure_image (f := fTarget) (s := A) (x := x.val)
       (fTarget.continuous.continuousAt) hx_closure
   have hImage :
       Set.image fTarget A ⊆
@@ -481,7 +481,7 @@ lemma h1ToChartL2Grad_mem_extendByZero_range (i : dR.d.ι)
       closure_mono hImage
     simpa [hClosed.closure_eq] using this
   have :
-      fTarget x.1 ∈
+      fTarget x.val ∈
         (LinearMap.range e.toLinearMap : Set (E →₂[μchart] E)) :=
     hClosure hf_mem
   simpa [fTarget, FiniteChartData.h1ToChartL2Grad,

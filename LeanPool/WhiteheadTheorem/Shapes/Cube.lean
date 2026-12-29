@@ -177,25 +177,22 @@ lemma mem_boundaryJar_iff_splitAtLast {n : ℕ} {y : I^Fin (n + 1)} :
     y ∈ (⊔I^(n+1)) ↔ (splitAtLast y).fst = 0 ∨ (splitAtLast y).snd ∈ ∂I^n := by
   constructor
   · intro hy
-    simp only [splitAtLast, ne_eq, Homeomorph.trans_apply, Homeomorph.funSplitAt_apply,
-      Homeomorph.coe_prodCongr, Homeomorph.refl_apply, Prod.map_apply, id_eq]
+    rw [splitAtLast_fst_eq]
     by_cases h0 : y (Fin.last n) = 0
-    · left; exact h0
+    · exact Or.inl h0
     · right
+      have memBoundaryOfSide (i : Fin (n + 1)) (hi : i < Fin.last n)
+          (h : y i = 0 ∨ y i = 1) : (splitAtLast y).snd ∈ ∂I^n := by
+        have hcast : (⟨i.val, hi⟩ : Fin n).castSucc = i := Fin.ext rfl
+        refine ⟨⟨i.val, hi⟩, ?_⟩
+        simpa only [splitAtLast_snd_apply_eq, hcast] using h
       by_cases h1 : y (Fin.last n) = 1
-      · have := hy.right h1
-        obtain ⟨i, hi, h⟩ := hy.right h1
-        use ⟨i, hi⟩
-        rcases h with h | h
-        · left; change (homeoNeqLast.invFun _) _ = 0; simpa [homeoNeqLast]
-        · right; change (homeoNeqLast.invFun _) _ = 1; simpa [homeoNeqLast]
+      · obtain ⟨i, hi, h⟩ := hy.right h1
+        exact memBoundaryOfSide i hi h
       · obtain ⟨i, h⟩ := hy.left
-        have : i ≠ (Fin.last n) := fun hn ↦ by
+        have hi : i ≠ Fin.last n := fun hn ↦ by
           rw [hn] at h; rcases h with h | h; exacts [h0 h, h1 h]
-        use ⟨i.val, Fin.lt_last_iff_ne_last.mpr this⟩
-        rcases h with h | h
-        · left; change (homeoNeqLast.invFun _) _ = 0; simpa [homeoNeqLast]
-        · right; change (homeoNeqLast.invFun _) _ = 1; simpa [homeoNeqLast]
+        exact memBoundaryOfSide i (Fin.lt_last_iff_ne_last.mpr hi) h
   · intro hy
     rcases hy with hy | ⟨i, hi⟩
     · rw [splitAtLast_fst_eq] at hy

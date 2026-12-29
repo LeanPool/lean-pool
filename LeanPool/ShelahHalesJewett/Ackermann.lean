@@ -58,7 +58,15 @@ private lemma insensitiveBound_pow_add_le_ack (k r i j : ℕ) :
       (by grind : 5 * (i + 1) + j + k + r + 2 = 5 * i + (j + 1) + k + r + 2 + 4)]
     have h : r ^ k ^ (j + insensitiveBound k i (r ^ k ^ (j + 1))) ≤
         (k + r + 2) ^ (k + r + 2) ^ ack 4 (5 * i + (j + 1) + k + r + 2) := by
-      gcongr <;> grind
+      have hexp : j + insensitiveBound k i (r ^ k ^ (j + 1)) ≤
+          ack 4 (5 * i + (j + 1) + k + r + 2) := by
+        have hj := ih (j + 1)
+        omega
+      have hb : 0 < k + r + 2 := by omega
+      refine (Nat.pow_le_pow_left (show r ≤ k + r + 2 by omega) _).trans ?_
+      apply Nat.pow_le_pow_right hb
+      exact (Nat.pow_le_pow_left (show k ≤ k + r + 2 by omega) _).trans
+        (Nat.pow_le_pow_right hb hexp)
     grind [add_pow_pow_le_ack_four (b := k + r + 2) (m := 5 * i + (j + 1) + k + r + 2) (by grind)
       (by grind [lt_ack_right 4 (5 * i + (j + 1) + k + r + 2)])]
 

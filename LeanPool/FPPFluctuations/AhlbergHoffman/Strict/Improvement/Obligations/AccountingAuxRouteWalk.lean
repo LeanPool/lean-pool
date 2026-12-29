@@ -81,13 +81,13 @@ theorem restrictedPassage_excess_le (h : Plane →L[ℝ] ℝ) (n : ℕ+) (ω : C
 
 /-! ### The signed excess is a difference of a potential -/
 
-theorem walkPoint_int' (p : ParametrizedWalk) (k : ℤ) : walkPoint p (k : ℝ) = toPlane (p.1.1 k) :=
+theorem walkPoint_int' (p : ParametrizedWalk) (k : ℤ) : walkPoint p (k : ℝ) = toPlane (p.val.1 k) :=
   by
   simp [walkPoint]
 
 /-- The primitive of the occurrence weights. -/
 noncomputable def occPrimitive (ω : Config) (p : ParametrizedWalk) : ℤ → ℝ :=
-  Roads.integerPrimitive fun k => (ω ⟨s(p.1.1 k, p.1.1 (k + 1)), p.2.1 k⟩ : ℝ)
+  Roads.integerPrimitive fun k => (ω ⟨s(p.val.1 k, p.val.1 (k + 1)), p.property.1 k⟩ : ℝ)
 
 /-- The potential of which the signed excess is the increment. -/
 noncomputable def excessPotential (h : Plane →L[ℝ] ℝ) (n : ℕ+) (ω : Config) (p : ParametrizedWalk)
@@ -142,16 +142,16 @@ theorem walkCost_occWalk (ω : Config) (p : ParametrizedWalk) (a : ℤ) (m : ℕ
   | zero =>
     simp [occWalk, walkCost]
   | succ m ih =>
-    have e1 : occWalk p a (m + 1) = ((occWalk p a m).concat (p.2.1 (a + (m : ℤ)))).copy rfl
-        (congrArg p.1.1 (by push_cast; ring)) := rfl
+    have e1 : occWalk p a (m + 1) = ((occWalk p a m).concat (p.property.1 (a + (m : ℤ)))).copy rfl
+        (congrArg p.val.1 (by push_cast; ring)) := rfl
     rw [e1, walkCost_copy]
-    have e2 : walkCost ω ((occWalk p a m).concat (p.2.1 (a + (m : ℤ)))) =
+    have e2 : walkCost ω ((occWalk p a m).concat (p.property.1 (a + (m : ℤ)))) =
         walkCost ω (occWalk p a m) +
-          (ω ⟨s(p.1.1 (a + m), p.1.1 (a + m + 1)), p.2.1 (a + m)⟩) := by
+          (ω ⟨s(p.val.1 (a + m), p.val.1 (a + m + 1)), p.property.1 (a + m)⟩) := by
       simp [walkCost, SimpleGraph.Walk.concat]
     rw [e2, NNReal.coe_add, ih]
     have e3 : occPrimitive ω p (a + ((m + 1 : ℕ) : ℤ)) = occPrimitive ω p (a + m) +
-        (ω ⟨s(p.1.1 (a + m), p.1.1 (a + m + 1)), p.2.1 (a + m)⟩ : ℝ) := by
+        (ω ⟨s(p.val.1 (a + m), p.val.1 (a + m + 1)), p.property.1 (a + m)⟩ : ℝ) := by
       have : a + ((m + 1 : ℕ) : ℤ) = a + m + 1 := by push_cast; ring
       rw [this]
       exact Roads.integerPrimitive_add_one _ _
@@ -162,15 +162,15 @@ theorem walkCost_occWalk (ω : Config) (p : ParametrizedWalk) (a : ℤ) (m : ℕ
 + m`.
 -/
 theorem mem_support_occWalk (p : ParametrizedWalk) (a : ℤ) (m : ℕ) {v : ℤ × ℤ}
-    (hv : v ∈ (occWalk p a m).support) : ∃ k : ℤ, a ≤ k ∧ k ≤ a + m ∧ v = p.1.1 k := by
+    (hv : v ∈ (occWalk p a m).support) : ∃ k : ℤ, a ≤ k ∧ k ≤ a + m ∧ v = p.val.1 k := by
   induction m with
   | zero =>
     simp only [occWalk, SimpleGraph.Walk.support_copy, SimpleGraph.Walk.support_nil,
       List.mem_singleton] at hv
     exact ⟨a, le_rfl, by simp, hv⟩
   | succ m ih =>
-    have e1 : occWalk p a (m + 1) = ((occWalk p a m).concat (p.2.1 (a + (m : ℤ)))).copy rfl
-        (congrArg p.1.1 (by push_cast; ring)) := rfl
+    have e1 : occWalk p a (m + 1) = ((occWalk p a m).concat (p.property.1 (a + (m : ℤ)))).copy rfl
+        (congrArg p.val.1 (by push_cast; ring)) := rfl
     rw [e1, SimpleGraph.Walk.support_copy, SimpleGraph.Walk.support_concat, List.mem_append,
       List.mem_singleton] at hv
     rcases hv with hv | hv
@@ -179,12 +179,12 @@ theorem mem_support_occWalk (p : ParametrizedWalk) (a : ℤ) (m : ℕ) {v : ℤ 
     · exact ⟨a + m + 1, by omega, by push_cast; omega, hv⟩
 
 /-- The forward walk along `p` between the occurrences `a ≤ b`. -/
-noncomputable def roadWalk (p : ParametrizedWalk) (a b : ℤ) (hab : a ≤ b) : grid.Walk (p.1.1 a)
-  (p.1.1 b) :=
-  (occWalk p a (b - a).toNat).copy rfl (congrArg p.1.1 (by omega))
+noncomputable def roadWalk (p : ParametrizedWalk) (a b : ℤ) (hab : a ≤ b) : grid.Walk (p.val.1 a)
+  (p.val.1 b) :=
+  (occWalk p a (b - a).toNat).copy rfl (congrArg p.val.1 (by omega))
 
 theorem mem_support_roadWalk (p : ParametrizedWalk) {a b : ℤ} (hab : a ≤ b) {v : ℤ × ℤ}
-    (hv : v ∈ (roadWalk p a b hab).support) : ∃ k : ℤ, a ≤ k ∧ k ≤ b ∧ v = p.1.1 k := by
+    (hv : v ∈ (roadWalk p a b hab).support) : ∃ k : ℤ, a ≤ k ∧ k ≤ b ∧ v = p.val.1 k := by
   unfold roadWalk at hv
   rw [SimpleGraph.Walk.support_copy] at hv
   obtain ⟨k, h1, h2, h3⟩ := mem_support_occWalk p a _ hv
@@ -210,9 +210,10 @@ theorem walkExcess_roadWalk (h : Plane →L[ℝ] ℝ) (n : ℕ+) (ω : Config) (
 `X` at `k₁` and `Y` at `m₀` are the same vertex. All vertices of the pieces lie in `V`. -/
 theorem twoPiece (h : Plane →L[ℝ] ℝ) (n : ℕ+) (ω : Config) (X Y : ParametrizedWalk) {k₀ k₁ m₀ m₁ :
 ℤ}
-    (hk : k₀ ≤ k₁) (hm : m₀ ≤ m₁) (hXY : X.1.1 k₁ = Y.1.1 m₀) (V : Set (ℤ × ℤ))
-    (hX : ∀ k : ℤ, k₀ ≤ k → k ≤ k₁ → X.1.1 k ∈ V) (hY : ∀ k : ℤ, m₀ ≤ k → k ≤ m₁ → Y.1.1 k ∈ V) :
-    ∃ γ : grid.Walk (X.1.1 k₀) (Y.1.1 m₁), (∀ d ∈ γ.darts, d.fst ∈ V ∧ d.snd ∈ V) ∧
+    (hk : k₀ ≤ k₁) (hm : m₀ ≤ m₁) (hXY : X.val.1 k₁ = Y.val.1 m₀) (V : Set (ℤ × ℤ))
+    (hX : ∀ k : ℤ, k₀ ≤ k → k ≤ k₁ → X.val.1 k ∈ V) (hY : ∀ k : ℤ, m₀ ≤ k → k ≤ m₁ →
+        Y.val.1 k ∈ V) :
+    ∃ γ : grid.Walk (X.val.1 k₀) (Y.val.1 m₁), (∀ d ∈ γ.darts, d.fst ∈ V ∧ d.snd ∈ V) ∧
       walkExcess h n ω γ = forwardExcess h n ω X (k₀ : ℝ) (k₁ : ℝ) + forwardExcess h n ω Y (m₀ : ℝ)
       (m₁ : ℝ) := by
   refine ⟨(roadWalk X k₀ k₁ hk).append ((roadWalk Y m₀ m₁ hm).copy hXY.symm rfl), ?_, ?_⟩

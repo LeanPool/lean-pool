@@ -396,7 +396,7 @@ theorem principalIdealZeta_eq_inverseNormPower_mul_partialDedekindZeta
         absNorm_inverseIdealClassEquivPrincipalIdealAbove]
       rw [Nat.cast_mul]
       exact Complex.ofReal_mul_cpow
-        (Nat.cast_nonneg _) (Nat.cast_nonneg _) (-s)
+        (Nat.cast_nonneg _) _ (-s)
     simp_all
   exact (hasSum_principalIdealAbove_inverseNormPower K J hs).unique habove
 

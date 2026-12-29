@@ -74,7 +74,7 @@ theorem projector_nonneg : 0 ≤ projector S := by
     simpa [Submodule.starProjection, P] using
       (Submodule.isSymmetricProjection_starProjection (U := S))
   exact LinearMap.posSemidef_toMatrix_iff _ |>.2
-    ((LinearMap.IsIdempotentElem.isPositive_iff_isSymmetric hP.1).2 hP.2)
+    ((LinearMap.IsIdempotentElem.isPositive_iff_isSymmetric hP.isIdempotentElem).2 hP.isSymmetric)
 
 @[simp]
 theorem projector_ker : (projector S).ker = Sᗮ := by
@@ -155,11 +155,11 @@ theorem projector_eq_sum_rankOne (b : OrthonormalBasis ι 𝕜 S) :
     Matrix.vecMulVec, Submodule.subtype_apply, Pi.star_apply, RCLike.star_def]
   -- By definition of orthogonal projection, we can write the projection of $e_j$ onto $S$ as
   -- $\sum_{k} \langle e_j, b_k \rangle b_k$.
-  have h_proj : ∀ j : n, S.orthogonalProjectionOnto (EuclideanSpace.single j 1) = ∑ k, (star (b
-      k |>.1 j)) • (b k |>.1) := by
+  have h_proj : ∀ j : n, S.orthogonalProjectionOnto (EuclideanSpace.single j 1) =
+      ∑ k, star ((b k).val j) • (b k).val := by
     intro j
-    have h_proj : S.orthogonalProjectionOnto (EuclideanSpace.single j 1) = ∑ k, (inner 𝕜 (b k
-        |>.1) (EuclideanSpace.single j 1)) • (b k |>.1) := by
+    have h_proj : S.orthogonalProjectionOnto (EuclideanSpace.single j 1) =
+        ∑ k, inner 𝕜 (b k).val (EuclideanSpace.single j 1) • (b k).val := by
       convert b.sum_repr ( S.orthogonalProjectionOnto ( EuclideanSpace.single j 1 ) ) using 1;
       constructor <;> intro h <;> simp_all [ Subtype.ext_iff, b.repr_apply_apply ];
     convert! h_proj using 3
@@ -217,7 +217,8 @@ lemma projector_support_eq_sum : A.supportProj.mat =
       (Submodule.span (𝕜) (Set.image (fun i => A.H.eigenvectorBasis i) {i | A.H.eigenvalues i ≠
       0})), ∀ i, b i = A.H.eigenvectorBasis i := by
     refine ⟨OrthonormalBasis.mk (v := fun i =>
-      ⟨A.H.eigenvectorBasis i, Submodule.subset_span (Set.mem_image_of_mem _ i.2)⟩) ?_ ?_, ?_⟩
+      ⟨A.H.eigenvectorBasis i,
+        Submodule.subset_span (Set.mem_image_of_mem _ i.property)⟩) ?_ ?_, ?_⟩
     all_goals simp only [Orthonormal, ne_eq, Set.mem_ofPred_eq, ← Submodule.norm_coe,
         OrthonormalBasis.norm_eq_one, implies_true, Submodule.coe_inner, true_and, top_le_iff,
         OrthonormalBasis.coe_mk]
@@ -335,15 +336,13 @@ theorem projLT_nonneg : 0 ≤ {A <ₚ B} := by
   intro i
   apply ite_nonneg <;> norm_num
 
+open scoped ComplexOrder MatrixOrder in
 theorem projLE_le_one : {A ≤ₚ B} ≤ 1 := by
-  --The whole `rw` line is a defeq, i.e. `change _root_.cfc _ (B - A).mat ≤ 1` works too.
-  --TODO better API.
-  open MatrixOrder in
-  change _root_.cfc (fun x ↦ if 0 ≤ x then 1 else 0) (B - A).mat ≤ 1
-  apply cfc_le_one (f := fun x ↦ if 0 ≤ x then 1 else 0)
+  change _root_.cfc (fun x : ℝ ↦ if 0 ≤ x then 1 else 0) (B - A).mat ≤ 1
+  apply cfc_le_one (f := fun x : ℝ ↦ if 0 ≤ x then 1 else 0)
   intros; split <;> norm_num
 
-open MatrixOrder in
+open scoped ComplexOrder MatrixOrder in
 theorem projLE_mul_nonneg : 0 ≤ {A ≤ₚ B}.mat * (B - A).mat := by
   rw [projLE_def]
   nth_rewrite 2 [← cfc_id (B - A)]
@@ -351,7 +350,7 @@ theorem projLE_mul_nonneg : 0 ≤ {A ≤ₚ B}.mat * (B - A).mat := by
   apply cfc_nonneg
   aesop
 
-open MatrixOrder in
+open scoped ComplexOrder MatrixOrder in
 theorem projLE_mul_le : {A ≤ₚ B}.mat * A.mat ≤ {A ≤ₚ B}.mat * B.mat := by
   rw [← sub_nonneg, ← mul_sub_left_distrib]
   exact projLE_mul_nonneg A B

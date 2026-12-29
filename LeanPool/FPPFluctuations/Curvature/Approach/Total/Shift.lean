@@ -142,8 +142,8 @@ theorem encounterShiftWalk_edge_mem {L : ℕ} {s i j y w : ℤ}
     (latticeShift (vtx (s * L) 0)).mapEdgeSet e ∈ walkEdgeSet (encounterShiftWalk L s i j y w p) ↔
       e ∈ walkEdgeSet p := by
   simp only [encounterShiftWalk, walkEdgeSet, Set.mem_ofPred_eq, Walk.edges_copy, Walk.edges_map]
-  change Sym2.map (latticeShift (vtx (s * L) 0)) e.1 ∈
-    p.edges.map (Sym2.map (latticeShift (vtx (s * L) 0))) ↔ e.1 ∈ p.edges
+  change Sym2.map (latticeShift (vtx (s * L) 0)) e.val ∈
+    p.edges.map (Sym2.map (latticeShift (vtx (s * L) 0))) ↔ e.val ∈ p.edges
   exact List.mem_map_of_injective (Sym2.map.injective (latticeShift (vtx (s * L) 0)).injective)
 
 theorem encounter_offset_shift (t : ℝ) (L : ℕ) (s c i w h : ℤ) :

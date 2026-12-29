@@ -24,6 +24,7 @@ import LeanPool.PhaseRetrieval.Constant.Internal.MissingMathlib.Poincare
 import LeanPool.PhaseRetrieval.Constant.Internal.RotationalAveraging
 import LeanPool.PhaseRetrieval.Constant.Internal.SafeSquare
 import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.Tactic.NormNum.Parity
 
 /-! # HighFreqBandEstimate -/

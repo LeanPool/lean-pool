@@ -74,9 +74,9 @@ def SchurLe D := ∀ φ : _ → ℂ, Integrable φ →
 /-- Bessel functions W_w, w words, with W_{(a,b)w} the right derivative of W_w along E_{ab}, and
 ‖∫ φ(y)W_w(·y) dy‖₂² ≤ B^{2|w|}D∫|φ|² on 𝐔∖G₁ for |w| ≤ 2(ϱ+1)², φ integrable. -/
 def HasSchurBound rep B D := ∃ V : _ → C(_, _), W = V [] ∧ ∀ w, IsBesselFunction rep (V w) ∧
-  (∀ (γ : ℝ →
-  𝔰.G₁) X t, HasDerivAt (γ · |>.1.1) (γ t * X) t → HasDerivAt (V w ∘ γ) (∑ a, ∑ b, X a b • V ((a, b)
-  :: w) (γ t)) t) ∧ (w.length ≤ 2 * 𝔰.n ^ 2 → SchurLe (V w) (.ofReal (B ^ (2 * w.length)) * D))
+  (∀ (γ : ℝ → 𝔰.G₁) X t, HasDerivAt (γ · |>.val.val) (γ t * X) t →
+    HasDerivAt (V w ∘ γ) (∑ a, ∑ b, X a b • V ((a, b) :: w) (γ t)) t) ∧
+    (w.length ≤ 2 * 𝔰.n ^ 2 → SchurLe (V w) (.ofReal (B ^ (2 * w.length)) * D))
 
 /-- The tensor J(w_p y) of `besselCorrelation` times √c_G·√(|p_ϱ|² −
 1)^(k−1)·|I|⁻¹·∏_{a<ϱ}|p_a|^(k+1+2(ϱ−a−1)), where w_p is the Weyl element of length ϱ, k =
@@ -88,7 +88,7 @@ def normCorrelation p := (√𝔰.openCellConst * √(‖(p 𝔰.ϱ).val‖ ^ 2 
 /-- Band limits: the forms J are a `SieveSystem` on ℂ with bottom bound (1 + b⁻¹⁰)/deg and explicit
 weights, and J_{ϱ+1}(p,q) = ⟨`normCorrelation` σ W p, `normCorrelation` σ W q⟩ whenever σ ∈ U(X₀ ⊕
 ℂz), p_ϱ = q_ϱ = h(z, σz). -/
-def HasBandLimits J := SieveSystem unitOrOne (·⁻¹.1) 𝔰.ϱ J wave ((1 + b⁻¹ ^ 10) / deg) (headWeight
+def HasBandLimits J := SieveSystem unitOrOne (·⁻¹.val) 𝔰.ϱ J wave ((1 + b⁻¹ ^ 10) / deg) (headWeight
   (𝔰.n ^ 6)) (fun ξ ↦ 𝔰.bandConst * b ^ (2000 * 𝔰.n ^ 9) * dampedPower (𝔰.k - 𝔰.n ^ 7) ‖ξ‖⁻¹) ∧
   ∀ σ ∈ GT 𝔰.ϱ, ∀ p q, realFrameGram σ 𝔰.top 𝔰.top = p 𝔰.ϱ →
   q 𝔰.ϱ = p 𝔰.ϱ → J 𝔰.n p q = inner ℂ (normCorrelation σ W p) (normCorrelation σ W q)

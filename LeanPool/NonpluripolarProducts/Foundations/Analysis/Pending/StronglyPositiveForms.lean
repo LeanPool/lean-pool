@@ -261,7 +261,7 @@ theorem compContinuousLinearMap_mem_spCone (L : ComplexModel m →L[ℝ] Complex
     | smul a x _ hx =>
       change ((a : ℝ) • x).compContinuousLinearMap L ∈ _
       rw [smul_compContinuousLinearMap]
-      exact smul_mem_spCone hx a.2
+      exact smul_mem_spCone hx a.val_nonneg
   | q + 1, P, hP => by
     induction hP using Submodule.span_induction with
     | mem x hx =>
@@ -275,6 +275,6 @@ theorem compContinuousLinearMap_mem_spCone (L : ComplexModel m →L[ℝ] Complex
     | smul a x _ hx =>
       change ((a : ℝ) • x).compContinuousLinearMap L ∈ _
       rw [smul_compContinuousLinearMap]
-      exact smul_mem_spCone hx a.2
+      exact smul_mem_spCone hx a.val_nonneg
 
 end SGPT.Foundations.Analysis.Pending.StronglyPositiveForms

@@ -536,9 +536,9 @@ theorem stopped_brownian_disjoint_pair_cross_provider
     (hJ₂ : IsContinuousBrownianIntegral hB l g J₂)
     (σ τ σ' τ' : Ω → Set.Iic T)
     (hσ : IsStoppingTime ℱ (fun ω => ((σ ω).val : WithTop ℝ≥0)))
-    (hτ : IsStoppingTime ℱ (fun ω => ((τ ω).1 : WithTop ℝ≥0)))
-    (hσ' : IsStoppingTime ℱ (fun ω => ((σ' ω).1 : WithTop ℝ≥0)))
-    (hτ' : IsStoppingTime ℱ (fun ω => ((τ' ω).1 : WithTop ℝ≥0)))
+    (hτ : IsStoppingTime ℱ (fun ω => ((τ ω).val : WithTop ℝ≥0)))
+    (hσ' : IsStoppingTime ℱ (fun ω => ((σ' ω).val : WithTop ℝ≥0)))
+    (hτ' : IsStoppingTime ℱ (fun ω => ((τ' ω).val : WithTop ℝ≥0)))
     (hστ : ∀ ω, σ ω ≤ τ ω) (hστ' : ∀ ω, σ' ω ≤ τ' ω) :
     Integrable (fun ω =>
       ((I₁ (τ ω) ω - I₁ (σ ω) ω) - (I₂ (τ ω) ω - I₂ (σ ω) ω)) *

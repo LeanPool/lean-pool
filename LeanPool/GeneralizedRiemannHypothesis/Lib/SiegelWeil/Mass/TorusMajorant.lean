@@ -94,18 +94,18 @@ lemma lintegral_gauss_sum_le_idealZeta {E : _} [Field E] [CMType E]
   let ξ :=
     ((AddMonoidHom.mul.compr₂ (coeHom.compAddChar (ψf E)).toAddMonoidHom).compl₂ (Ô E).subtype)
   setLIntegral_univ _ ▸ lintegral_le_idealZeta_mul hμ (fun I ↦ ⋃ χ :
-    AddChar (_ ⧸ I.toAddSubgroup) ℂ, (-(ξ ·.1
+    AddChar (_ ⧸ I.toAddSubgroup) ℂ, (-(ξ ·.val
     ·).invFun (χ ·) + ·) ⁻¹' codifferent E 1) (.of_forall fun b _ ↦
     let K := ξ.ker.comap (.mul b.val)
     have k := K.isOpen_of_zero_mem_interior ⟨_, ⟨isOpen_Ô.preimage (continuous_const_mul _),
-      fun r h ↦ AddMonoidHom.ext (congr($(ψf_of_mem <| mul_mem h ·.2).1))⟩, by simp⟩
+      fun r h ↦ AddMonoidHom.ext (congr($(ψf_of_mem <| mul_mem h ·.property).val))⟩, by simp⟩
     have p := isCompact_Ô.relIndex_ne_zero_add k
     have := AddSubgroup.fintypeOfIndexNeZero p
     ⟨⟨(K.addSubgroupOf (Ô E).toAddSubgroup).toAddSubmonoid, fun c _ h ↦ AddMonoidHom.ext fun v ↦ by
       simpa [ξ, mul_assoc, mul_left_comm] using congr($h (c * v))⟩, p, mem_iUnion.2
       ⟨toAddMonoidHomEquiv.invFun (QuotientAddGroup.lift _ (ξ b) fun _ h ↦ by
       simpa [ξ] using! congr($h 1)), by simpa [codifferent, add_mul, map_add_eq_mul, map_neg_eq_inv,
-      inv_mul_eq_one₀, Circle.ext_iff, funext_iff] using! (ξ ·.1 ·).invFun_eq ⟨b, rfl⟩⟩, by
+      inv_mul_eq_one₀, Circle.ext_iff, funext_iff] using! (ξ ·.val ·).invFun_eq ⟨b, rfl⟩⟩, by
     grw [measure_iUnion_le]
     simp only [measure_preimage_add, volume_codifferent, tsum_fintype, Finset.sum_const,
       Finset.card_univ, AddChar.card_eq, nsmul_eq_mul, mul_one]
@@ -155,7 +155,7 @@ lemma idealZeta_intAdeles_pow_le u {v n} (h : n * Module.finrank ℚ E ≤ 2 ^ v
     have right := map_under_Ô (by exact_mod_cast J.property) (m J.val)
     exact left.symm.trans ((congrArg (Ideal.map (algebraMap (𝓞 E) (Ô E))) equality).trans right)
   grw [idealZeta, (tsum_congr fun I ↦ ?_).trans_le
-    (tsum_comp_le_tsum_of_injective (f := (Ideal.under _ ·.1)) underInjective _),
+    (tsum_comp_le_tsum_of_injective (f := (Ideal.under _ ·.val)) underInjective _),
     ← ofReal_tsum_of_nonneg (by simp) s.summable, s.tsum_eq, re_le_norm, le_exp_of_log_le
     (le_of_abs_le (abs_log_norm_eulerProd_le (by simp) (by grind) le_rfl).2), ← ENNReal.ofReal_pow,
     ofReal_le_ofReal_iff, pow_le_iff_le_log, ← le_log_one_add_of_nonneg] <;> try positivity

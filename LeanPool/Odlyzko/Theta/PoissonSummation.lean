@@ -628,7 +628,7 @@ theorem continuous_intPeriodization_coordinateGaussian
         intPeriodization (coordinateGaussian L b a) x := by
     calc
       (∑' n, F n) x = ∑' n, (F n) x :=
-        (tsum_apply hF x).symm
+        tsum_apply hF x
       _ = intPeriodization (coordinateGaussian L b a) x := rfl
   simp_all
 

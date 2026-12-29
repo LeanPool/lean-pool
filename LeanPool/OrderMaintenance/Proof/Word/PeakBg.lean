@@ -182,6 +182,24 @@ open OrderMaintenance.Model OrderMaintenance.Proof OrderMaintenance.Proof.Top
 open OrderMaintenance.Machine (Reg State)
 variable {K KH W : Nat}
 
+/-- The chunk drive agrees with Level F and preserves the stored-value bound. -/
+private theorem driveChunk_agree_wb {t : Core} {A : Abs} {L : List Nat} {gh : GGh}
+    {s₀ δu e : Nat → Nat} {pops c : Nat} {κ : Caps} (hI : INV t A) (hel : A.elist = L)
+    (hG : GInv t L gh (fun _ => 0)) (hC : CInv t L (δ1 c) δu s₀) (hLX : LX s₀ (δ1 c) δu t)
+    (hN : CountInv t e pops) (hGP : GParams t.P) (hCP : CParams t.P) (hcL : LiveC t c)
+    (hcnd : cSt t c ≠ .dead) (hcsz : 1 ≤ cSz t c) (hW : WB K t) (hL : LabRoom K t.P)
+    (hlen : 4 * L.length + 1 ≤ 2 ^ K) (hCaps : GCaps κ t) :
+    ∃ t4, CPost L s₀ t t4 ∧ WB K t4 ∧
+      (∃ L' n, evalF κ dcP.body t (State.setLocs (fun _ => 0) ["x"] [c]) = .ok t4 L' n) ∧
+      t4.Gs.size = t.Gs.size := by
+  obtain ⟨t4, hdc, hPost⟩ := driveChunk_ok hI hel hG hC hLX hN hGP hCP hcL hcnd hcsz
+  obtain ⟨t4', hdc', hW4⟩ := driveChunk_wb hI hel hG hC hLX hGP hCP hcL hcnd hcsz hW hL hlen
+  rw [hdc] at hdc'
+  obtain ⟨-, rfl⟩ := EStateM.Result.ok.inj hdc'
+  obtain ⟨⟨L4, n4, e4, -⟩, hGs4, -⟩ :=
+    driveChunkAgree hI hel hG hC hLX hN hGP hCP hcL hcnd hcsz hCaps hdc
+  exact ⟨t4, hPost, hW4, ⟨L4, n4, e4⟩, hGs4⟩
+
 /-- **The background work of an insertion** (the context of `bgAgree` and `background_wb`): its
 peak, from the parts' peaks along Level F's trace. -/
 theorem background_peak {TI : Core → Prop} {μ : Core → Nat} {J k n R NB0 : Nat} {cap : Params →
@@ -283,23 +301,6 @@ theorem background_peak {TI : Core → Prop} {μ : Core → Nat} {J k n R NB0 : 
   have hcnd3 : cSt s3 c ≠ .dead := by rw [(hCF.C c).2.1, ← hgc]; exact (hCI.gchk g hgL).2
   have hcsz3 : 1 ≤ cSz s3 c := by rw [(hCF.C c).1]; exact hPost.csz
   -- the chunk phase
-  obtain ⟨t4, hdc, hCP4⟩ := driveChunk_ok hI3 hel3 hG3 (hel3 ▸ hC3) hLX3
-    (hN.frame hQS hCF.count) (by
-      rw [hP3]
-      exact hGP) (by
-      rw [hP3]
-      exact hPost.cp) hcL3 hcnd3
-    hcsz3
-  obtain ⟨t4', hdc', hW4⟩ := driveChunk_wb hI3 hel3 hG3 (hel3 ▸ hC3) hLX3 (by
-    rw [hP3]
-    exact hGP)
-    (by
-      rw [hP3]
-      exact hPost.cp) hcL3 hcnd3 hcsz3 hW3 (by
-      rw [hP3, hP2]
-      exact hL) (by omega)
-  rw [hdc] at hdc'
-  obtain ⟨-, rfl⟩ := EStateM.Result.ok.inj hdc'
   have K3 : GCaps κ s3 := by
     refine ⟨?_, ?_, ?_, K1.fl, K1.f0⟩
     · have := hS12.1.Gsize
@@ -309,13 +310,10 @@ theorem background_peak {TI : Core → Prop} {μ : Core → Nat} {J k n R NB0 : 
       exact K1.E
     · rw [hCs3, hS12.1.Csize]
       exact K1.C
-  obtain ⟨⟨L4, n4, e4, -⟩, hGs4, -⟩ := driveChunkAgree hI3 hel3 hG3 (hel3 ▸ hC3) hLX3
-    (hN.frame hQS hCF.count) (by
-      rw [hP3]
-      exact hGP) (by
-      rw [hP3]
-      exact hPost.cp) hcL3 hcnd3
-    hcsz3 K3 hdc
+  obtain ⟨t4, hCP4, hW4, ⟨L4, n4, e4⟩, hGs4⟩ :=
+    driveChunk_agree_wb hI3 hel3 hG3 (hel3 ▸ hC3) hLX3 (hN.frame hQS hCF.count)
+      (by rw [hP3]; exact hGP) (by rw [hP3]; exact hPost.cp) hcL3 hcnd3 hcsz3 hW3
+      (by rw [hP3, hP2]; exact hL) (by omega) K3
   have hD : DFrame s2 t4 := hCF.dframe.trans hCP4.fr
   -- the reservation
   have hP4 : t4.P = s0.P := hD.P.trans hP2

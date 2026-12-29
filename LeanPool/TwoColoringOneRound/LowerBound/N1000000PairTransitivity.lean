@@ -61,14 +61,14 @@ def bit (k : Nat) : Nat := (1 : Nat) <<< k
 def dirMask (u v : V) : Mask :=
   -- We build a `9`-bit number by appending three `3`-bit rows.
   let row0 : Nat :=
-    ((if u.1 i0 = v.1 i0 then bit 0 else 0) ||| (if u.1 i0 = v.1 i1 then bit 1 else 0)) |||
-      (if u.1 i0 = v.1 i2 then bit 2 else 0)
+    ((if u.val i0 = v.val i0 then bit 0 else 0) ||| (if u.val i0 = v.val i1 then bit 1 else 0)) |||
+      (if u.val i0 = v.val i2 then bit 2 else 0)
   let row1 : Nat :=
-    ((if u.1 i1 = v.1 i0 then bit 0 else 0) ||| (if u.1 i1 = v.1 i1 then bit 1 else 0)) |||
-      (if u.1 i1 = v.1 i2 then bit 2 else 0)
+    ((if u.val i1 = v.val i0 then bit 0 else 0) ||| (if u.val i1 = v.val i1 then bit 1 else 0)) |||
+      (if u.val i1 = v.val i2 then bit 2 else 0)
   let row2 : Nat :=
-    ((if u.1 i2 = v.1 i0 then bit 0 else 0) ||| (if u.1 i2 = v.1 i1 then bit 1 else 0)) |||
-      (if u.1 i2 = v.1 i2 then bit 2 else 0)
+    ((if u.val i2 = v.val i0 then bit 0 else 0) ||| (if u.val i2 = v.val i1 then bit 1 else 0)) |||
+      (if u.val i2 = v.val i2 then bit 2 else 0)
   (row2 <<< 6) ||| ((row1 <<< 3) ||| row0)
 
 @[simp] lemma testBit_bit (k t : Nat) : (bit k).testBit t = decide (k = t) := by
@@ -93,7 +93,7 @@ private lemma decide_mod_two_ite_bit {p : Prop} [Decidable p] (k : Nat) :
   · simp [hp]
 
 lemma dirMask_testBit (u v : V) (i j : Fin 3) :
-    (dirMask u v).testBit (i.1 * 3 + j.1) = decide (u.1 i = v.1 j) := by
+    (dirMask u v).testBit (i.val * 3 + j.val) = decide (u.val i = v.val j) := by
   -- There are only `3×3` relevant bit positions; compute each case.
   fin_cases i <;> fin_cases j <;>
     simp [dirMask, i0, i1, i2, testBit_ite_bit, decide_mod_two_ite_bit, Nat.testBit_or,
@@ -101,73 +101,81 @@ lemma dirMask_testBit (u v : V) (i j : Fin 3) :
 
 lemma dirMask_lt (u v : V) : dirMask u v < (1 <<< 9) := by
   -- Each row is a `3`-bit number, hence `< 2^3 = 8`.
-  have hu01 : u.1 i0 ≠ u.1 i1 := by
+  have hu01 : u.val i0 ≠ u.val i1 := by
     intro hEq
-    exact (by decide : (i0 : Fin 3) ≠ i1) (u.2 hEq)
-  have hu02 : u.1 i0 ≠ u.1 i2 := by
+    exact (by decide : (i0 : Fin 3) ≠ i1) (u.property hEq)
+  have hu02 : u.val i0 ≠ u.val i2 := by
     intro hEq
-    exact (by decide : (i0 : Fin 3) ≠ i2) (u.2 hEq)
-  have hu12 : u.1 i1 ≠ u.1 i2 := by
+    exact (by decide : (i0 : Fin 3) ≠ i2) (u.property hEq)
+  have hu12 : u.val i1 ≠ u.val i2 := by
     intro hEq
-    exact (by decide : (i1 : Fin 3) ≠ i2) (u.2 hEq)
-  have hv01 : v.1 i0 ≠ v.1 i1 := by
+    exact (by decide : (i1 : Fin 3) ≠ i2) (u.property hEq)
+  have hv01 : v.val i0 ≠ v.val i1 := by
     intro hEq
-    exact (by decide : (i0 : Fin 3) ≠ i1) (v.2 hEq)
-  have hv02 : v.1 i0 ≠ v.1 i2 := by
+    exact (by decide : (i0 : Fin 3) ≠ i1) (v.property hEq)
+  have hv02 : v.val i0 ≠ v.val i2 := by
     intro hEq
-    exact (by decide : (i0 : Fin 3) ≠ i2) (v.2 hEq)
-  have hv12 : v.1 i1 ≠ v.1 i2 := by
+    exact (by decide : (i0 : Fin 3) ≠ i2) (v.property hEq)
+  have hv12 : v.val i1 ≠ v.val i2 := by
     intro hEq
-    exact (by decide : (i1 : Fin 3) ≠ i2) (v.2 hEq)
-  have hv10 : v.1 i1 ≠ v.1 i0 := by simpa [eq_comm] using hv01
-  have hv20 : v.1 i2 ≠ v.1 i0 := by simpa [eq_comm] using hv02
-  have hv21 : v.1 i2 ≠ v.1 i1 := by simpa [eq_comm] using hv12
+    exact (by decide : (i1 : Fin 3) ≠ i2) (v.property hEq)
+  have hv10 : v.val i1 ≠ v.val i0 := by simpa [eq_comm] using hv01
+  have hv20 : v.val i2 ≠ v.val i0 := by simpa [eq_comm] using hv02
+  have hv21 : v.val i2 ≠ v.val i1 := by simpa [eq_comm] using hv12
   have hRow0 :
       (let row0 : Nat :=
-        ((if u.1 i0 = v.1 i0 then bit 0 else 0) ||| (if u.1 i0 = v.1 i1 then bit 1 else 0)) |||
-          (if u.1 i0 = v.1 i2 then bit 2 else 0); row0) < 2 ^ 3 := by
+        ((if u.val i0 = v.val i0 then bit 0 else 0) |||
+          (if u.val i0 = v.val i1 then bit 1 else 0)) |||
+          (if u.val i0 = v.val i2 then bit 2 else 0); row0) < 2 ^ 3 := by
     -- There are only 8 Boolean possibilities.
-    by_cases h00 : u.1 i0 = v.1 i0 <;>
-    by_cases h01 : u.1 i0 = v.1 i1 <;>
-    by_cases h02 : u.1 i0 = v.1 i2 <;>
+    by_cases h00 : u.val i0 = v.val i0 <;>
+    by_cases h01 : u.val i0 = v.val i1 <;>
+    by_cases h02 : u.val i0 = v.val i2 <;>
     simp [h00, h01, h02, bit, hv01, hv02, hv12, hv10, hv20, hv21]
   have hRow1 :
       (let row1 : Nat :=
-        ((if u.1 i1 = v.1 i0 then bit 0 else 0) ||| (if u.1 i1 = v.1 i1 then bit 1 else 0)) |||
-          (if u.1 i1 = v.1 i2 then bit 2 else 0); row1) < 2 ^ 3 := by
-    by_cases h10 : u.1 i1 = v.1 i0 <;>
-    by_cases h11 : u.1 i1 = v.1 i1 <;>
-    by_cases h12 : u.1 i1 = v.1 i2 <;>
+        ((if u.val i1 = v.val i0 then bit 0 else 0) |||
+          (if u.val i1 = v.val i1 then bit 1 else 0)) |||
+          (if u.val i1 = v.val i2 then bit 2 else 0); row1) < 2 ^ 3 := by
+    by_cases h10 : u.val i1 = v.val i0 <;>
+    by_cases h11 : u.val i1 = v.val i1 <;>
+    by_cases h12 : u.val i1 = v.val i2 <;>
     simp [h10, h11, h12, bit, hv01, hv02, hv12, hv10, hv20, hv21]
   have hRow2 :
       (let row2 : Nat :=
-        ((if u.1 i2 = v.1 i0 then bit 0 else 0) ||| (if u.1 i2 = v.1 i1 then bit 1 else 0)) |||
-          (if u.1 i2 = v.1 i2 then bit 2 else 0); row2) < 2 ^ 3 := by
-    by_cases h20 : u.1 i2 = v.1 i0 <;>
-    by_cases h21 : u.1 i2 = v.1 i1 <;>
-    by_cases h22 : u.1 i2 = v.1 i2 <;>
+        ((if u.val i2 = v.val i0 then bit 0 else 0) |||
+          (if u.val i2 = v.val i1 then bit 1 else 0)) |||
+          (if u.val i2 = v.val i2 then bit 2 else 0); row2) < 2 ^ 3 := by
+    by_cases h20 : u.val i2 = v.val i0 <;>
+    by_cases h21 : u.val i2 = v.val i1 <;>
+    by_cases h22 : u.val i2 = v.val i2 <;>
     simp [h20, h21, h22, bit, hv01, hv02, hv12, hv10, hv20, hv21]
   -- Append the rows using `Nat.append_lt`.
   -- `row1 <<< 3 ||| row0 < 2^6`, then `row2 <<< 6 ||| ... < 2^9`.
   have h01 :
       (let row0 : Nat :=
-        ((if u.1 i0 = v.1 i0 then bit 0 else 0) ||| (if u.1 i0 = v.1 i1 then bit 1 else 0)) |||
-          (if u.1 i0 = v.1 i2 then bit 2 else 0)
+        ((if u.val i0 = v.val i0 then bit 0 else 0) |||
+          (if u.val i0 = v.val i1 then bit 1 else 0)) |||
+          (if u.val i0 = v.val i2 then bit 2 else 0)
       let row1 : Nat :=
-        ((if u.1 i1 = v.1 i0 then bit 0 else 0) ||| (if u.1 i1 = v.1 i1 then bit 1 else 0)) |||
-          (if u.1 i1 = v.1 i2 then bit 2 else 0); (row1 <<< 3) ||| row0) <
+        ((if u.val i1 = v.val i0 then bit 0 else 0) |||
+          (if u.val i1 = v.val i1 then bit 1 else 0)) |||
+          (if u.val i1 = v.val i2 then bit 2 else 0); (row1 <<< 3) ||| row0) <
         2 ^ (3 + 3) := by
     simpa using Nat.append_lt (hx := hRow0) (hy := hRow1)
   have h012 :
       (let row0 : Nat :=
-        ((if u.1 i0 = v.1 i0 then bit 0 else 0) ||| (if u.1 i0 = v.1 i1 then bit 1 else 0)) |||
-          (if u.1 i0 = v.1 i2 then bit 2 else 0)
+        ((if u.val i0 = v.val i0 then bit 0 else 0) |||
+          (if u.val i0 = v.val i1 then bit 1 else 0)) |||
+          (if u.val i0 = v.val i2 then bit 2 else 0)
       let row1 : Nat :=
-        ((if u.1 i1 = v.1 i0 then bit 0 else 0) ||| (if u.1 i1 = v.1 i1 then bit 1 else 0)) |||
-          (if u.1 i1 = v.1 i2 then bit 2 else 0)
+        ((if u.val i1 = v.val i0 then bit 0 else 0) |||
+          (if u.val i1 = v.val i1 then bit 1 else 0)) |||
+          (if u.val i1 = v.val i2 then bit 2 else 0)
       let row2 : Nat :=
-        ((if u.1 i2 = v.1 i0 then bit 0 else 0) ||| (if u.1 i2 = v.1 i1 then bit 1 else 0)) |||
-          (if u.1 i2 = v.1 i2 then bit 2 else 0); (row2 <<< 6) |||
+        ((if u.val i2 = v.val i0 then bit 0 else 0) |||
+          (if u.val i2 = v.val i1 then bit 1 else 0)) |||
+          (if u.val i2 = v.val i2 then bit 2 else 0); (row2 <<< 6) |||
         ((row1 <<< 3) ||| row0)) < 2 ^ ((3 + 3) + 3) := by
     simpa [Nat.add_assoc] using Nat.append_lt (hx := h01) (hy := hRow2)
   -- Rewrite `dirMask` into the row form and finish.

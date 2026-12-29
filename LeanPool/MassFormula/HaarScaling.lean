@@ -202,7 +202,7 @@ theorem card_quotient_range {n : ℕ} (M : Matrix (Fin n) (Fin n) 𝒪[K]) (hdet
   have hsub : N.subtype ∘ₗ (e : (Fin n → 𝒪[K]) →ₗ[𝒪[K]] ↥N) = Matrix.mulVecLin M := rfl
   have hprod : Associated (∏ i, a i) M.det := by
     have h1 := LinearMap.associated_det_comp_equiv N.subtype e' e
-    rw [hdetf, hsub, ← Matrix.toLin'_apply', LinearMap.det_toLin'] at h1
+    rw [hdetf, hsub, Matrix.det_mulVecLin] at h1
     exact h1
   -- the exponents add up to the order of the determinant
   have hane : ∀ i, a i ≠ 0 := fun i => Submodule.smithNormalFormCoeffs_ne_zero b hrank i
@@ -263,7 +263,7 @@ lemma range_toCoeff {n : ℕ} : Set.range (toCoeff (K := K) (n := n)) = integerB
   ext x
   constructor
   · rintro ⟨y, rfl⟩
-    exact Set.mem_pi.mpr fun i _ => (y i).2
+    exact Set.mem_pi.mpr fun i _ => (y i).property
   · intro hx
     rw [integerBox, Set.mem_pi] at hx
     exact ⟨fun i => ⟨x i, hx i (Set.mem_univ i)⟩, rfl⟩

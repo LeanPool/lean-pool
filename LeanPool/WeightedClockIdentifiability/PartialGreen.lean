@@ -13,6 +13,8 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic
 
+import Mathlib.LinearAlgebra.Matrix.SchurComplement
+
 /-! Weak-column maximum principle with actual directed paths to a strict
 column. It proves principal killed and principal Green invertibility without
 requiring direct killing at every hidden vertex. -/

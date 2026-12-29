@@ -215,7 +215,7 @@ private lemma pointwise_estimate_normalized_base (a : Fin 2 → ι → ℂ)
     _ ≤ 1 := by
       calc
         (B (by norm_num : 2 ≤ (2 : ℕ)) a) ^ 2 ≤ (1 : ENNReal) ^ 2 :=
-          pow_le_pow_left hB
+          pow_le_pow_left hB 2
         _ = 1 := by norm_num
     _ = normalizedPointwiseBound (by norm_num : 2 ≤ (2 : ℕ)) a := hnorm.symm
 
@@ -655,7 +655,7 @@ private lemma collision_sum_enorm_le_one {k : ℕ} (hk : 2 ≤ k)
     _ ≤ 1 := by
       calc
         (B (by omega : 2 ≤ k + 1) a) ^ 2 ≤ (1 : ENNReal) ^ 2 :=
-          pow_le_pow_left hB
+          pow_le_pow_left hB 2
         _ = 1 := by norm_num
 
 omit [Countable ι] in
@@ -853,7 +853,7 @@ private lemma collision_error_bound_normalized {k : ℕ} (hk : 2 ≤ k)
       simpa [normalizedPointwiseBound] using hih
     _ ≤ pointwiseConstant k *
         (max 1 (A (by omega : 2 ≤ k + 1) a)) ^ (k - 2) := by
-      exact mul_le_mul' le_rfl (pow_le_pow_left hA)
+      exact mul_le_mul' le_rfl (pow_le_pow_left hA (k - 2))
 
 private lemma collision_Q_bound_normalized {k : ℕ} (hk : 2 ≤ k)
     (ih : ∀ (b : Fin k → ι → ℂ),
@@ -938,7 +938,7 @@ private lemma normalized_step_error_bound {k : ℕ} (hk : 2 ≤ k)
           ≤ pointwiseConstant k * (max 1 (A hk (initFamily a))) ^ (k - 2) := by
         simpa [normalizedPointwiseBound] using hih
       _ ≤ pointwiseConstant k * M ^ (k - 2) := by
-        exact mul_le_mul' le_rfl (pow_le_pow_left hA)
+        exact mul_le_mul' le_rfl (pow_le_pow_left hA (k - 2))
   have hlast : ‖L‖ₑ ≤ M := by
     have hraw :
         ‖s (a (Fin.last k))‖ₑ ≤ A (by omega : 2 ≤ k + 1) a := by
@@ -1231,7 +1231,7 @@ private lemma rescale_normalized_bound_le_original (hk : 2 ≤ k)
       (B hk a) ^ (k - 2) * X ^ (k - 2)
           = (B hk a * X) ^ (k - 2) := by
         rw [mul_pow]
-      _ ≤ M ^ (k - 2) := pow_le_pow_left hBmax
+      _ ≤ M ^ (k - 2) := pow_le_pow_left hBmax (k - 2)
   have hcore :
       (B hk a) ^ k * X ^ (k - 2) ≤ (B hk a) ^ 2 * M ^ (k - 2) := by
     have hkpow : (B hk a) ^ k = (B hk a) ^ 2 * (B hk a) ^ (k - 2) := by

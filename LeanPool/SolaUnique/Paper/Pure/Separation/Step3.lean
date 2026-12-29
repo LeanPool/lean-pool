@@ -326,7 +326,7 @@ theorem step3 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
   have hweak (i : Fin 4) (φ : C(Y, ℝ)) :
       Tendsto (fun j => ∫ x : X, closureTest P Ω φ x * pos i j x ∂m) atTop
         (𝓝 (∫ x, closureTest P Ω φ x ∂jp i)) := by
-    let incl : C(X, Y) := ⟨fun x => ⟨x, carrier_subset_closure P Ω x.2⟩,
+    let incl : C(X, Y) := ⟨fun x => ⟨x, carrier_subset_closure P Ω x.property⟩,
       continuous_subtypeVal.subtype_mk _⟩
     let ψ := (BoundedContinuousFunction.mkOfCompact φ).compContinuous incl
     exact tendsto_integral_signed_part hfX ψ (hwk.1 ψ) (hwk.2 ψ) i

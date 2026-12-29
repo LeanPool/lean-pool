@@ -266,7 +266,7 @@ noncomputable def sumTower : ℕᵒᵖ ⥤ AddCommGrpCat.{v} where
 variable (G) in
 /-- The projection of `sumTower G` onto the `n`-th copy. -/
 noncomputable def sumTowerEval (n : ℕ) : sumTower G ⟶ G where
-  app m := AddCommGrpCat.ofHom (FunLike.evalAddMonoidHom n)
+  app m := AddCommGrpCat.ofHom (FunLike.evalAddMonoidHom (ℕ →₀ G.obj m) n)
   naturality m m' f := by
     ext x
     rfl
@@ -280,6 +280,10 @@ lemma sumTowerEval_single (n l l' : ℕ) (y : G.obj (op l')) :
     (sumTowerEval G n).app (op l') (sumTowerSingle G l l' y) = if l = n then y else 0 := by
   change (Finsupp.single l y : ℕ →₀ G.obj (op l')) n = _
   rw [Finsupp.single_apply]
+  by_cases h : l = n
+  · subst l
+    rfl
+  · rw [ite_eq_right (Ne.symm h), ite_eq_right h]
 
 lemma IsProZero.sum (h : IsProZero G) : IsProZero (sumTower G) := by
   intro m

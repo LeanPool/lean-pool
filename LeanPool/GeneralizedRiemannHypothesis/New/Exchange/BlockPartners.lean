@@ -46,7 +46,7 @@ lemma exists_common_coset_reps : ∃ (ℓ : (_ → ℂ) →ₗ[ℂ] ℂ) (r : GL
 /-- The functional Ψ ↦ ℓ(g ↦ χ(det g)Ψ(yg)), with ℓ chosen from `exists_common_coset_reps`: the sum
 of χ(det r_q)Ψ(y·r_q) over the representatives r_q whenever finitely many terms are non-zero. -/
 def localSection :=
-  (@exists_common_coset_reps F _ b n).choose ∘ₗ .mulLeft ℂ (χ ·.1.det) ∘ₗ .funLeft ℂ ℂ (y * ·.1)
+  (@exists_common_coset_reps F _ b n).choose ∘ₗ .mulLeft ℂ (χ ·.val.det) ∘ₗ .funLeft ℂ ℂ (y * ·.val)
 
 /-- Pairs of Schwartz–Bruhat functions Φ on surjective, Ψ on injective matrices whose
 χ(det)-averages over GL_a(F), GL_b(F) satisfy ΦCheck(x_k) = χ(det k)ΨCheck(y_k) for all k in
@@ -60,9 +60,10 @@ omit [Fintype a] [Fintype b] in
 lemma mul_firstCols (g k : GL n F) : g.val * firstCols e k = firstCols e (g * k) := rfl
 
 lemma matchingPairs.translate_mem {p} (h : p ∈ matchingPairs χ e) (g : GL n F) :
-  (χ g.val.det • (p.1 <| · * g.val), (p.2 <| g⁻¹.1 * ·)) ∈ matchingPairs χ e := ⟨⟨(schwartzBruhat
-  _).smul_mem _ (schwartzBruhat.comp h.1.1 (· * g.2) fun _ ↦ .imp' (· * g.valᵀ) (by simp
-  [← transpose_mul])), schwartzBruhat.comp h.1.2 (g.val * ·) fun _ ↦ .imp' (· * g.2) (by simp)⟩, by
+  (χ g.val.det • (p.1 <| · * g.val), (p.2 <| g⁻¹.val * ·)) ∈ matchingPairs χ e := ⟨⟨(schwartzBruhat
+  _).smul_mem _ (schwartzBruhat.comp h.1.1 (· * g.inv) fun _ ↦ .imp' (· * g.valᵀ) (by simp
+  [← transpose_mul])),
+    schwartzBruhat.comp h.1.2 (g.val * ·) fun _ ↦ .imp' (· * g.inv) (by simp)⟩, by
   simpa [↓funext_iff, mul_add, localSection, Pi.mul_def, ← mul_firstCols, ← mul_assoc, ← map_mul,
     ← det_mul] using! congr(χ g.det • $(h.2) ∘ (g⁻¹ * ·))⟩
 
@@ -98,7 +99,8 @@ lemma matchingPairs.exists_linear_factor {X} (hχ : TameLocalChar χ) (Λ : _ �
   choose r S R using (@exists_common_coset_reps F _ a n).choose_spec
   have o q : _ ∈ schwartzBruhat _ :=
     ⟨(LocallyConstant.indicator ⟨_, m.1⟩ ((hχ.isClopen_primitive _ e).preimage
-    (f := (·ᵀ * (r q).2)) (by fun_prop))).isLocallyConstant, m.2.imp (·.mono (by simp)) (.trans (by
+    (f := (·ᵀ * (r q).inv)) (by fun_prop))).isLocallyConstant,
+    m.2.imp (·.mono (by simp)) (.trans (by
     simp))⟩
   choose! _ p _ U using (R _ ∘ @m.2.2 ·)
   let ⟨t, ht⟩ := ((m.1 {0}).isClosed_compl.closure_eq.subst m.2.1).elim_finite_subcover _

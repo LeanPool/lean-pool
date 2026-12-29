@@ -42,8 +42,9 @@ instance hasLogBound_varpi (v : D.Φ) (u) :
             (mem_primitiveRoots one_le).2 (hz.pow one_le (mul_comm ..))])
 
 /-- The root discriminant is the geometric mean of the `|ϖ|_v`, so lies in `[x¹⁰, x¹²]`. -/
-instance hasLogBound_rootDisc (u) : D.HasLogBound u D.rootDisc (ite u 12 10 * D.logX) := have :=
-    (D.hasLogBound_varpi · u |>.1); ⟨by split <;> apply le_of_pow_le_pow_left₀ (ne D.f) <;> simp_all
+instance hasLogBound_rootDisc (u) : D.HasLogBound u D.rootDisc (ite u 12 10 * D.logX) :=
+  have := (D.hasLogBound_varpi · u |>.out)
+  ⟨by split <;> apply le_of_pow_le_pow_left₀ (ne D.f) <;> simp_all
     [↓pow_abs, ↓← prod_varpi_eq_rootDiscr_pow, abs_prod,
     ← Finset.card_univ, ← prod_const, prod_le_prod₀, Real.exp_pos, rootDiscr_pos, le_of_lt]⟩
 
@@ -70,7 +71,7 @@ lemma exists_cofactor {i} : ∃ c : ℕ, D.piGBar * star D.piGBar = D.g i * c �
     ⟨D.g i.rev, by rw [piGBar_mul_star, gProd]; grind [coprime_primes, g_prime, g_injective]⟩
 
 lemma isChosen_iff : D.IsChosen w ↔ ∃ i, D.IsChosen w ∧ ↑(D.g i) ∈ w.asIdeal := by
-  simpa using (w.2.2 <| mod_cast D.piGBar_mul_star ▸ mul_mem_right _ _ ·)
+  simpa using (w.isPrime.mem_or_mem' <| mod_cast D.piGBar_mul_star ▸ mul_mem_right _ _ ·)
 
 /-- If a finite place w of E lies above the prime g_i of the data, then its absolute norm equals
 g_i; that is, w has residue degree one. -/

@@ -11,6 +11,7 @@ public import Mathlib.RingTheory.MvPolynomial.MonomialOrder
 public import Mathlib.RingTheory.MvPolynomial.Basic
 public import LeanPool.Nikodym.Nikodym.LowerBound.Hilbert.Defs
 public import LeanPool.Nikodym.Nikodym.LowerBound.Hilbert.Shadow
+public import Mathlib.Algebra.MvPolynomial.CommRing
 
 /-!
 # Standard monomials and the Hilbert function
@@ -119,7 +120,7 @@ private lemma degree_sub_lt_of_degree_eq {f g : MvPolynomial (Fin d) K}
   · intro h
     have h' : degLex.degree (f - g) = degLex.degree f := degLex.toSyn.injective h
     have hmem := degLex.degree_mem_support hfg
-    rw [h', mem_support_iff, coeff_sub] at hmem
+    rw [h', mem_support_iff, AddMonoidAlgebra.coeff_sub_apply] at hmem
     apply hmem
     simp only [leadingCoeff, hdeg] at hlc
     rw [hlc, sub_self]

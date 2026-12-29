@@ -2168,6 +2168,84 @@ private theorem azInteriorVertexCount {L : fgraph ℕ} {hL : GoodList L}
   rw [List.length_append, List.length_map, List.length_range] at hle_v; have := ht.2.1.2;
     omega
 
+/-- The row that counts interior vertices contradicts the continuation invariant. -/
+private theorem azRow_k22 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
+    (ht : tameTightS7Fgraph L) {W : AzimTauWitness L} {P : PeelState} {φ : ℕ → ℕ}
+    {H_faces : List (List (List ℕ))} {H_int : List (List ℕ)}
+    (hemb : Embeds P L hL φ) (hI_len : H_int.length = P.holes.length)
+    (hI_nd : H_int.flatten.Nodup)
+    (hI_disj : ∀ x ∈ H_int.flatten, x ∈ vertsF L ∧ ∀ v < P.nv, φ v ≠ x)
+    {metadata : AzMeta} (C : AzRowCtx maxFace hL W P φ H_faces H_int metadata)
+    {arg mult aP aN tP tN gp gn : ℕ} {cont : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Bool}
+    (hm0 : Nat.beq mult 0 = false)
+    (hinv : AzInv (C.m.rhBase + C.m.nhv) (azColVal P C.m H_faces H_int W φ) aP aN tP tN gp gn)
+    (hlt_cont : ∀ aP' aN' tP' tN' gp' gn', cont aP' aN' tP' tN' gp' gn' = true →
+      tP' < 2 ^ 64 ∧ tN' < 2 ^ 64)
+    (hcont : ∀ aP' aN' tP' tN' gp' gn', cont aP' aN' tP' tN' gp' gn' = true →
+      AzInv (C.m.rhBase + C.m.nhv) (azColVal P C.m H_faces H_int W φ) aP' aN' tP' tN' gp' gn' →
+        False)
+    (hrun : azApplyRow P C.m 22 arg mult aP aN tP tN gp gn cont = true) : False := by
+  set m := C.m; set x := azColVal P m H_faces H_int W φ; set N := m.rhBase + m.nhv
+  have h_nv : m.nv = P.nv := C.h_nv
+  have h_nh : m.nh = P.holes.length := C.h_nh
+  have h_yB : m.yBase = m.khBase + m.nh := C.h_yB
+  have h_eB : m.eBase = m.yBase + m.nv := C.h_eB
+  have h_afB : m.afBase = m.eBase + m.ne := C.h_afB
+  have h_rfB : m.rfBase = m.afBase + m.nd := C.h_rfB
+  have h_ahB : m.ahBase = m.rfBase + m.nd := C.h_ahB
+  have h_rhB : m.rhBase = m.ahBase + m.nhv := C.h_rhB
+  have hx_kh : ∀ i (hi : i < P.holes.length) (hiI : i < H_int.length), x (m.khBase + i) =
+    ((H_int[i]'hiI).length : ℝ) := C.hx_kh
+  have hmult_nn : (0 : ℝ) ≤ (mult : ℝ) * 1000000000000 := by positivity
+  unfold azApplyRow at hrun
+  rw [hm0] at hrun
+  simp only [show (Nat.ble 9 22 && Nat.ble 22 18) = false by decide,
+    show Nat.beq 22 0 = false by decide, show Nat.beq 22 1 = false by decide, show Nat.beq 22 2 =
+    false by decide, show Nat.beq 22 3 = false by decide, show Nat.beq 22 4 = false by decide, show
+    Nat.beq 22 5 = false by decide, show Nat.beq 22 6 = false by decide, show Nat.beq 22 7 = false
+    by decide, show Nat.beq 22 8 = false by decide, show Nat.beq 22 19 = false by decide, show
+    Nat.beq 22 20 = false by decide, show Nat.beq 22 21 = false by decide, Nat.beq_refl,
+    Bool.false_eq_true, ↓reduceIte, nat_add_eq',
+    nat_mul_eq', nat_sub_eq', Bool.and_eq_true, Nat.blt_eq, Nat.ble_eq] at hrun
+  split_ifs at hrun
+  refine azAddRangeP_spec (x := x) m.nh _ _ _ (by omega : m.khBase + m.nh ≤ N) hinv.sN
+    (fun _ _ hh => (hlt_cont _ _ _ _ _ _ hh).2)
+    (fun aN1 tN1 hh hN1 hdN1 => by
+      have hsum_k : ∑ j ∈ Finset.range m.nh, x (m.khBase + j) = (H_int.flatten.length : ℝ) := by
+        rw [h_nh, ← hI_len]
+        have haux : ∀ (k : ℕ), k ≤ H_int.length → ∑ j ∈ Finset.range k, x (m.khBase + j) =
+          (((H_int.take k).flatten).length : ℝ) := by
+          intro k; induction k with | zero => intros; simp | succ k ih =>
+            intro hk; rw [Finset.sum_range_succ, List.take_succ_eq_append_getElem (by omega),
+              List.flatten_append, List.flatten_singleton, List.length_append, Nat.cast_add, ih
+              (by omega), hx_kh k (by omega) (by omega)]
+        simpa [List.take_of_length_le (le_refl _)] using haux H_int.length (le_refl _)
+      have hlen_le := azInteriorVertexCount ht hemb hI_nd hI_disj
+      refine hcont aP aN1 tP tN1 gp (gn + mult * ((15 - m.nv) * 1000000000000)) hh ⟨hinv.sP, hN1,
+        ?_⟩
+      rw [hdN1, hsum_k]; push_cast
+      have hkr : (H_int.flatten.length : ℝ) ≤ ((15 - m.nv : ℕ) : ℝ) := by exact_mod_cast (h_nv ▸
+        hlen_le)
+      have hst := mul_le_mul_of_nonneg_left hkr hmult_nn
+      simp only [azSC, Nat.cast_ofNat] at *; linarith only [hinv.ineq, hst]) hrun
+
+/-- The two column values for a hole dart at its stored offset. -/
+private theorem azHoleSlotValues {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
+    {W : AzimTauWitness L} {P : PeelState} {φ : ℕ → ℕ}
+    {H_faces : List (List (List ℕ))} {H_int : List (List ℕ)} {metadata : AzMeta}
+    (C : AzRowCtx maxFace hL W P φ H_faces H_int metadata)
+    {i j : ℕ} {h : List ℕ} (hi : i < P.holes.length) (hiH : i < H_faces.length)
+    (hiOff : i < C.m.hOff.length) (hh : P.holes[i]'hi = h) (hj : j < h.length) :
+    let off := C.m.hOff[i]'hiOff
+    let v := h[j]'hj
+    let x := azColVal P C.m H_faces H_int W φ
+    x (C.m.ahBase + off + j) = azHoleDartSum W.a (H_faces[i]'hiH) (φ v) ∧
+      x (C.m.rhBase + off + j) = azHoleDartSum W.r (H_faces[i]'hiH) (φ v) := by
+  have ha := C.hx_ah i hi hiH j (by rwa [hh])
+  have hr := C.hx_rh i hi hiH j (by rwa [hh])
+  rw [← C.h_hoE i hi hiOff] at ha hr
+  simpa [hh] using And.intro ha hr
+
 private theorem azRow_k19_22 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
     (hUniq : AllUniq L) (ht : tameTightS7Fgraph L) {W : AzimTauWitness L} {P : PeelState} {φ : ℕ →
       ℕ}
@@ -2196,6 +2274,9 @@ private theorem azRow_k19_22 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
       AzInv (C.m.rhBase + C.m.nhv) (azColVal P C.m H_faces H_int W φ) aP' aN' tP' tN' gp' gn' →
         False)
     (hrun : azApplyRow P C.m kind arg mult aP aN tP tN gp gn cont = true) : False := by
+  by_cases hk22 : kind = 22
+  · subst kind
+    exact azRow_k22 ht hemb hI_len hI_nd hI_disj C hm0 hinv hlt_cont hcont hrun
   set m := C.m; set x := azColVal P m H_faces H_int W φ; set N := m.rhBase + m.nhv
   have h_nv : m.nv = P.nv := C.h_nv; have h_nf : m.nf = P.finals.length := C.h_nf
   have h_nh : m.nh = P.holes.length := C.h_nh; have h_nd : m.nd = (P.finals.map List.length).sum :=
@@ -2216,8 +2297,6 @@ private theorem azRow_k19_22 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
   have hx_kh : ∀ i (hi : i < P.holes.length) (hiI : i < H_int.length), x (m.khBase + i) =
     ((H_int[i]'hiI).length : ℝ) := C.hx_kh
   have hx_y : ∀ v (_ : v < P.nv), x (m.yBase + v) = W.y (φ v) := C.hx_y
-  have hx_ah : ∀ hi hhi hiH j hj, x (m.ahBase + ((P.holes.take hi).map List.length).sum + j) =
-    azHoleDartSum W.a (H_faces[hi]'hiH) (φ ((P.holes[hi]'hhi)[j]'hj)) := C.hx_ah
   have hx_rh : ∀ hi hhi hiH j hj, x (m.rhBase + ((P.holes.take hi).map List.length).sum + j) =
     azHoleDartSum W.r (H_faces[hi]'hiH) (φ ((P.holes[hi]'hhi)[j]'hj)) := C.hx_rh
   have hmult_nn : (0 : ℝ) ≤ (mult : ℝ) * 1000000000000 := by positivity
@@ -2313,14 +2392,10 @@ private theorem azRow_k19_22 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
           H_faces.length) (mem_vertsF_of_lt_nv hemb hv_lt) (hH_cov hi hhi (by omega) v (by
             rw [hheq]
             exact List.getElem_mem hj))).2.2.2.2.1
-        have h_ah : x (m.ahBase + off + j) = azHoleDartSum W.a (H_faces[hi]'(by omega)) (φ v) := by
-          have := hx_ah hi hhi (by omega) j (by rwa [hheq])
-          rw [← h_hoE hi hhi (by omega)] at this
-          simpa [hheq, v] using this
-        have h_rh : x (m.rhBase + off + j) = azHoleDartSum W.r (H_faces[hi]'(by omega)) (φ v) := by
-          have := hx_rh hi hhi (by omega) j (by rwa [hheq])
-          rw [← h_hoE hi hhi (by omega)] at this
-          simpa [hheq, v] using this
+        obtain ⟨h_ah, h_rh⟩ :
+            x (m.ahBase + off + j) = azHoleDartSum W.a (H_faces[hi]'(by omega)) (φ v) ∧
+            x (m.rhBase + off + j) = azHoleDartSum W.r (H_faces[hi]'(by omega)) (φ v) :=
+          azHoleSlotValues C hhi (by omega) (show hi < m.hOff.length by omega) hheq hj
         have hst := mul_le_mul_of_nonneg_left hbd hmult_nn
         refine hcont _ _ _ _ gp (gn + mult * 575030000000) hrun ⟨hP1, hN2, ?_⟩
         rw [hdP1, hdN2, hdN1, h_rh, h_ah, hx_y v hv_lt]; push_cast; linarith only [hinv.ineq, hst]
@@ -2357,44 +2432,16 @@ private theorem azRow_k19_22 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
           H_faces.length) (mem_vertsF_of_lt_nv hemb hv_lt) (hH_cov hi hhi (by omega) v (by
             rw [hheq]
             exact List.getElem_mem hj))).2.2.2.2.2
-        have h_ah : x (m.ahBase + off + j) = azHoleDartSum W.a (H_faces[hi]'(by omega)) (φ v) := by
-          have := hx_ah hi hhi (by omega) j (by rwa [hheq])
-          rw [← h_hoE hi hhi (by omega)] at this
-          simpa [hheq, v] using this
-        have h_rh : x (m.rhBase + off + j) = azHoleDartSum W.r (H_faces[hi]'(by omega)) (φ v) := by
-          have := hx_rh hi hhi (by omega) j (by rwa [hheq])
-          rw [← h_hoE hi hhi (by omega)] at this
-          simpa [hheq, v] using this
+        obtain ⟨h_ah, h_rh⟩ :
+            x (m.ahBase + off + j) = azHoleDartSum W.a (H_faces[hi]'(by omega)) (φ v) ∧
+            x (m.rhBase + off + j) = azHoleDartSum W.r (H_faces[hi]'(by omega)) (φ v) :=
+          azHoleSlotValues C hhi (by omega) (show hi < m.hOff.length by omega) hheq hj
         have hst := mul_le_mul_of_nonneg_left hbd hmult_nn
         refine hcont _ _ _ _ (gp + mult * 4240660000000) gn hrun ⟨hP2, hN1, ?_⟩
         rw [hdP2, hdP1, hdN1, h_rh, h_ah, hx_y v hv_lt]; push_cast; linarith only [hinv.ineq, hst]
       · rw [ite_eq_right (by simp [Nat.blt_eq, hj])] at hrun; cases hrun
   simp only [nat_beq_false hk21, Bool.false_eq_true, ↓reduceIte] at hrun
-  by_cases hk22 : kind = 22
-  · subst hk22
-    simp only [Nat.beq_refl, ↓reduceIte, Bool.and_eq_true, Nat.blt_eq, Nat.ble_eq] at hrun
-    split_ifs at hrun
-    refine azAddRangeP_spec (x := x) m.nh _ _ _ (by omega : m.khBase + m.nh ≤ N) hinv.sN
-      (fun _ _ hh => (hlt_cont _ _ _ _ _ _ hh).2)
-      (fun aN1 tN1 hh hN1 hdN1 => by
-        have hsum_k : ∑ j ∈ Finset.range m.nh, x (m.khBase + j) = (H_int.flatten.length : ℝ) := by
-          rw [h_nh, ← hI_len]
-          have haux : ∀ (k : ℕ), k ≤ H_int.length → ∑ j ∈ Finset.range k, x (m.khBase + j) =
-            (((H_int.take k).flatten).length : ℝ) := by
-            intro k; induction k with | zero => intros; simp | succ k ih =>
-              intro hk; rw [Finset.sum_range_succ, List.take_succ_eq_append_getElem (by omega),
-                List.flatten_append, List.flatten_singleton, List.length_append, Nat.cast_add, ih
-                (by omega), hx_kh k (by omega) (by omega)]
-          simpa [List.take_of_length_le (le_refl _)] using haux H_int.length (le_refl _)
-        have hlen_le := azInteriorVertexCount ht hemb hI_nd hI_disj
-        refine hcont aP aN1 tP tN1 gp (gn + mult * ((15 - m.nv) * 1000000000000)) hh ⟨hinv.sP, hN1,
-          ?_⟩
-        rw [hdN1, hsum_k]; push_cast
-        have hkr : (H_int.flatten.length : ℝ) ≤ ((15 - m.nv : ℕ) : ℝ) := by exact_mod_cast (h_nv ▸
-          hlen_le)
-        have hst := mul_le_mul_of_nonneg_left hkr hmult_nn
-        simp only [azSC, Nat.cast_ofNat] at *; linarith only [hinv.ineq, hst]) hrun
-  · simp only [nat_beq_false hk22, Bool.false_eq_true, ↓reduceIte] at hrun
+  simp only [nat_beq_false hk22, Bool.false_eq_true, ↓reduceIte] at hrun
 
 private theorem azApplyRow_sound {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
     (hUniq : AllUniq L) (hGN : GoodListNodesStatic L hL) (hRest : StaticIsRestricted (HL L hL))

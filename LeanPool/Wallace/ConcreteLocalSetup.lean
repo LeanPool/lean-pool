@@ -51,7 +51,7 @@ def refinedLabel (x : ContinuumFreeGroup) : RelevantCode N hN M x → Set ℕ :=
 
 theorem label_diff_refinedLabel_finite
     (x : ContinuumFreeGroup) (a : RelevantCode N hN M x) :
-    (label a.1 \ refinedLabel N hN M x a).Finite :=
+    (label a.val \ refinedLabel N hN M x a).Finite :=
   LocalCodeSchedule.label_diff_refinedLabel_finite
     codeIndex (closure N hN M x) (closure_countable N hN M x) a
 
@@ -103,32 +103,32 @@ def localDifference (x : ContinuumFreeGroup)
   by
     classical
     exact Finsupp.subtypeDomain (· ∈ closure N hN M x)
-      (prepared N hN M a.1 n - codeBasisVector a.1)
+      (prepared N hN M a.val n - codeBasisVector a.val)
 
 private theorem difference_support_subset_closure
     (x : ContinuumFreeGroup) (a : RelevantCode N hN M x) (n : ℕ) :
-    ∀ i ∈ (prepared N hN M a.1 n - codeBasisVector a.1).support,
+    ∀ i ∈ (prepared N hN M a.val n - codeBasisVector a.val).support,
       i ∈ closure N hN M x := by
   intro i hi
   by_contra hiD
-  have hprep0 : prepared N hN M a.1 n i = 0 := by
+  have hprep0 : prepared N hN M a.val n i = 0 := by
     by_contra hne
     apply hiD
-    exact prepared_support_mem_closure N hN M x a.1 a.2 n i
+    exact prepared_support_mem_closure N hN M x a.val a.property n i
       (Finsupp.mem_support_iff.mpr hne)
-  have hbasis0 : codeBasisVector a.1 i = 0 := by
-    by_cases hai : codeIndex a.1 = i
-    · apply (hiD (hai ▸ a.2)).elim
+  have hbasis0 : codeBasisVector a.val i = 0 := by
+    by_cases hai : codeIndex a.val = i
+    · apply (hiD (hai ▸ a.property)).elim
     · simp [codeBasisVector, hai]
   have hne :
-      (prepared N hN M a.1 n - codeBasisVector a.1) i ≠ 0 :=
+      (prepared N hN M a.val n - codeBasisVector a.val) i ≠ 0 :=
     Finsupp.mem_support_iff.mp hi
   exact hne (by simp [hprep0, hbasis0])
 
 theorem closureInclusion_localDifference
     (x : ContinuumFreeGroup) (a : RelevantCode N hN M x) (n : ℕ) :
     closureInclusion N hN M x (localDifference N hN M x a n) =
-      prepared N hN M a.1 n - codeBasisVector a.1 := by
+      prepared N hN M a.val n - codeBasisVector a.val := by
   classical
   let : DecidablePred (· ∈ closure N hN M x) :=
     fun _ ↦ Classical.propDecidable _
@@ -136,23 +136,23 @@ theorem closureInclusion_localDifference
   change Finsupp.embDomain
     (.subtype (· ∈ closure N hN M x))
       (Finsupp.subtypeDomain (· ∈ closure N hN M x)
-        (prepared N hN M a.1 n - codeBasisVector a.1)) = _
+        (prepared N hN M a.val n - codeBasisVector a.val)) = _
   exact
     (Finsupp.extendDomain_eq_embDomain_subtype
       (P := (· ∈ closure N hN M x))
       (Finsupp.subtypeDomain (· ∈ closure N hN M x)
-        (prepared N hN M a.1 n - codeBasisVector a.1))).symm.trans
+        (prepared N hN M a.val n - codeBasisVector a.val))).symm.trans
       (Finsupp.extendDomain_subtypeDomain
-        (prepared N hN M a.1 n - codeBasisVector a.1)
+        (prepared N hN M a.val n - codeBasisVector a.val)
         (difference_support_subset_closure N hN M x a n))
 
 theorem localDifference_injective
     (x : ContinuumFreeGroup) (a : RelevantCode N hN M x) :
     Function.Injective (localDifference N hN M x a) := by
   intro m n hmn
-  apply preparedDifference_injective N hN M a.1
-  change prepared N hN M a.1 m - codeBasisVector a.1 =
-    prepared N hN M a.1 n - codeBasisVector a.1
+  apply preparedDifference_injective N hN M a.val
+  change prepared N hN M a.val m - codeBasisVector a.val =
+    prepared N hN M a.val n - codeBasisVector a.val
   rw [← closureInclusion_localDifference N hN M x a m,
     ← closureInclusion_localDifference N hN M x a n, hmn]
 
@@ -172,7 +172,7 @@ theorem localDifferenceBlock_card
 theorem localDifferenceBlock_image_inclusion
     (x : ContinuumFreeGroup) (a : RelevantCode N hN M x) (l : ℕ) :
     (localDifferenceBlock N hN M x a l).image (closureInclusion N hN M x) =
-      differenceBlock N hN M a.1 l := by
+      differenceBlock N hN M a.val l := by
   rw [localDifferenceBlock, differenceBlock, Finset.image_image]
   apply Finset.image_congr
   intro n hn
@@ -184,7 +184,7 @@ theorem localDifferenceBlock_boundedIndependent
   apply boundedIndependent_of_image (closureInclusion N hN M x)
     (closureInclusion_injective N hN M x)
   rw [localDifferenceBlock_image_inclusion]
-  exact differenceBlock_boundedIndependent N hN M a.1 l
+  exact differenceBlock_boundedIndependent N hN M a.val l
 
 /-- The active finite set inside the local free group. -/
 def localActiveBlock (x : ContinuumFreeGroup) (l : ℕ) :

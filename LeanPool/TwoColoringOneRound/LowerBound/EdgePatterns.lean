@@ -22,6 +22,7 @@ import Mathlib.Tactic.NormNum.DivMod
 import Mathlib.Tactic.NormNum.OfScientific
 import Mathlib.Tactic.NormNum.Pow
 import Mathlib.Tactic.Positivity.Finset
+public import Mathlib.Logic.Embedding.Set
 
 /-!
 Reusable lemmas for counting edges with coordinate-wise constraints relative to a threshold `two`.
@@ -211,10 +212,10 @@ theorem card_pat0000 :
       (⟨e.val.val, e.val.property⟩ : Fin 4 ↪ Sym n).codRestrict (Set.Iio two) (by
         intro i
         fin_cases i
-        · simpa [Pat0000] using e.2.1
-        · simpa [Pat0000] using e.2.2.1
-        · simpa [Pat0000] using e.2.2.2.1
-        · simpa [Pat0000] using e.2.2.2.2)
+        · simpa [Pat0000] using e.property.1
+        · simpa [Pat0000] using e.property.2.1
+        · simpa [Pat0000] using e.property.2.2.1
+        · simpa [Pat0000] using e.property.2.2.2)
   let ofEmb : (Fin 4 ↪ Small (two := two)) → {e : Edge n // Pat0000 (two := two) e} :=
     fun x =>
       ⟨⟨fun i => (x i).val, by
@@ -247,10 +248,10 @@ theorem card_pat1111 :
       (⟨e.val.val, e.val.property⟩ : Fin 4 ↪ Sym n).codRestrict (Set.Ici two) (by
         intro i
         fin_cases i
-        · simpa [Pat1111] using e.2.1
-        · simpa [Pat1111] using e.2.2.1
-        · simpa [Pat1111] using e.2.2.2.1
-        · simpa [Pat1111] using e.2.2.2.2)
+        · simpa [Pat1111] using e.property.1
+        · simpa [Pat1111] using e.property.2.1
+        · simpa [Pat1111] using e.property.2.2.1
+        · simpa [Pat1111] using e.property.2.2.2)
   let ofEmb : (Fin 4 ↪ Big (two := two)) → {e : Edge n // Pat1111 (two := two) e} :=
     fun x =>
       ⟨⟨fun i => (x i).val, by
@@ -286,13 +287,13 @@ theorem card_pat1001 :
       ( (outerPos.trans emb).codRestrict (Set.Ici two) (by
             intro i
             fin_cases i
-            · simpa [emb, Pat1001] using e.2.1
-            · simpa [emb, Pat1001] using e.2.2.2.2)
+            · simpa [emb, Pat1001] using e.property.1
+            · simpa [emb, Pat1001] using e.property.2.2.2)
       , (innerPos.trans emb).codRestrict (Set.Iio two) (by
             intro i
             fin_cases i
-            · simpa [emb, Pat1001] using e.2.2.1
-            · simpa [emb, Pat1001] using e.2.2.2.1) )
+            · simpa [emb, Pat1001] using e.property.2.1
+            · simpa [emb, Pat1001] using e.property.2.2.1) )
   let ofProd : (Fin 2 ↪ Big (two := two)) × (Fin 2 ↪ Small (two := two)) →
       {e : Edge n // Pat1001 (two := two) e} :=
     fun p =>
@@ -333,13 +334,13 @@ theorem card_pat0110 :
       ( (innerPos.trans emb).codRestrict (Set.Ici two) (by
             intro i
             fin_cases i
-            · simpa [emb, Pat0110] using e.2.2.1
-            · simpa [emb, Pat0110] using e.2.2.2.1)
+            · simpa [emb, Pat0110] using e.property.2.1
+            · simpa [emb, Pat0110] using e.property.2.2.1)
       , (outerPos.trans emb).codRestrict (Set.Iio two) (by
             intro i
             fin_cases i
-            · simpa [emb, Pat0110] using e.2.1
-            · simpa [emb, Pat0110] using e.2.2.2.2) )
+            · simpa [emb, Pat0110] using e.property.1
+            · simpa [emb, Pat0110] using e.property.2.2.2) )
   let ofProd : (Fin 2 ↪ Big (two := two)) × (Fin 2 ↪ Small (two := two)) →
       {e : Edge n // Pat0110 (two := two) e} :=
     fun p =>

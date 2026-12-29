@@ -666,6 +666,7 @@ decreasing_by
 theorem run_cardinality (search : Search G) (M : Matching G) :
     (run search M).matching.cardinality = M.cardinality + (run search M).augmentations := by
   rw [run]
+  dsimp only
   split
   · simp
   · dsimp only
@@ -695,6 +696,7 @@ until its concrete phase implementation satisfies `Complete`, as proved in
 theorem run_isMaximum (search : Search G) (hsearch : Complete search) (M : Matching G) :
     (run search M).matching.IsMaximum := by
   rw [run]
+  dsimp only
   split
   next hz => exact M.noAugmentingPath_isMaximum (hsearch M hz)
   next hn =>

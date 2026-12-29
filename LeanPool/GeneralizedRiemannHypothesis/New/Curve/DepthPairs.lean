@@ -200,8 +200,15 @@ lemma exists_hasLargeSplit_of_pairs {P s p} [hp : Fact p.Prime] [PadicPlace p] (
     obtain ⟨γ, β, h, le⟩ := by simpa using q
     refine ⟨_, ?A, _, .trans (le_add_left le_add_self) ?A, ?_, ?_,
       ((r γ).mul (h0 (β + τ ⊤))).mono ?_⟩
-    iterate 3 simp +zetaDelta [Fintype.sum_sigma, mul_add, -single_mul, le_def, h,
-      single_apply, ← add_assoc, mul_comm, by simpa [sum_filter, mul_comm] using A.2.2]
+    · have packing (a : P.Φ s) (b : Unit) :
+          y a * p ^ i a +
+            (∑ x, if a = x * P.placeOfInt s (-p ^ i x) then y x else 0) ≤ n (a, b) := by
+        cases b
+        simpa [sum_filter, mul_comm, eq_comm] using A.2.2 a
+      simpa +zetaDelta [Fintype.sum_sigma, -single_mul, le_def, h, single_apply,
+        ← add_assoc, mul_comm] using packing
+    · simp +zetaDelta [Fintype.sum_sigma, mul_add, -single_mul, h, ← add_assoc, mul_comm]
+    · simp +zetaDelta [Fintype.sum_sigma]
     have e := (g (.monomial β 1)).le
     simp only [one_div, top_eq_univ, jet_monomial, factorial_zero, cast_one, implies_true,
       prod_fintype, one_mul, norm_mul, norm_prod, ne_eq, factorial_ne_zero, not_false_eq_true,

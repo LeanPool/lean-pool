@@ -43,7 +43,7 @@ def InteriorAt (V : ι → Field I X) (A : ι → X → ℝ) (x : X) :=
 theorem ControlDistance.localInterior (h : ControlDistance V) (b : ∀ x, InteriorAt V A x) :
     LocalInterior V A := by
   have e (t : ℝ) (y : X) (R : ℝ) : travelCylinder V t y R = cyl t y R := by
-    have j (z : X) : duration V y z = dist y z := (h y z).sInf_eq (h y z).nonempty
+    have j (z : X) : duration V y z = dist y z := (h y z).sInf_eq
     unfold travelCylinder cyl
     congr 1
     ext z

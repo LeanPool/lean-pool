@@ -8,6 +8,7 @@ module
 
 public import LeanPool.ExpChaotic.Periodic
 public import Mathlib.Dynamics.Transitive
+import Mathlib.Topology.Baire.CompleteMetrizable
 
 /-!
 # Escaping points, dense orbits, and Devaney chaos

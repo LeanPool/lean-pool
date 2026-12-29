@@ -935,9 +935,7 @@ def candidate25IndexedGrouped030MicroEntryChunk5 :
 -/
 def candidate25IndexedGrouped030MicroEntry (r : Fin 242) :
     IndexedPeriodicCosetWindow Candidate25FullUpgradeCode 848 :=
-
     (
-
         (candidate25IndexedGrouped030MicroEntryChunk0 ++
           candidate25IndexedGrouped030MicroEntryChunk1 ++
           candidate25IndexedGrouped030MicroEntryChunk2 ++

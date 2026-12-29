@@ -250,7 +250,7 @@ theorem exists_isCompact_interior_inter_orbit (p : X) :
     exists_perfect_nonempty_of_isClosed_of_not_countable (hKc m).isClosed hm
   have hPO : P ⊆ O := hPK.trans inter_subset_right
   have : CompactSpace P :=
-    isCompact_iff_compactSpace.1 ((hKc m).of_isClosed_subset hPperf.closed hPK)
+    isCompact_iff_compactSpace.1 ((hKc m).of_isClosed_subset hPperf.isClosed hPK)
   have : Nonempty P := hPne.to_subtype
   obtain ⟨T, hTc, hTd⟩ := exists_countable_dense P
   set E := Subtype.val '' T ∪ D with hE
@@ -291,7 +291,7 @@ theorem exists_isCompact_interior_inter_orbit (p : X) :
       have : e ∈ Subtype.val ⁻¹' U := hUe ▸ rfl
       exact this
     obtain ⟨z, ⟨hzU, hzP⟩, hze⟩ :=
-      preperfect_iff_nhds.1 hPperf.acc e e.property U (hU.mem_nhds heU)
+      preperfect_iff_nhds.1 hPperf.preperfect e e.property U (hU.mem_nhds heU)
     have : (⟨z, hzP⟩ : P) ∈ Subtype.val ⁻¹' U := hzU
     rw [hUe] at this
     exact hze (congrArg Subtype.val this)

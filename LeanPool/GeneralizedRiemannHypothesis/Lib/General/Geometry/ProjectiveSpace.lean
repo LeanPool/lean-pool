@@ -9,6 +9,7 @@ public import Mathlib.Algebra.Group.MinimalAxioms
 public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
 public import Mathlib.RingTheory.TotallySplit
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.General.Geometry.PointFunctions
+import Mathlib.Algebra.Module.NatInt
 
 -- Adapted for Lean Pool from lsernau/grh-lean, compact edition (72fead1).
 
@@ -141,9 +142,15 @@ lemma Pic.pull_comp c : pull (q ≫ p) c = pull q (pull p c) := c.out_eq ▸ rfl
 
 @[simp] lemma Pic.pull_id c : pull (𝟙 X) c = c := c.out_eq ▸ rfl
 
-lemma Pic.eq_zero_of_isLocalRing (c : Pic (Spec A)) [IsLocalRing A] : c = 0 :=
-  Quotient.inductionOn c fun _ ↦ (exists_landsIn _ (𝟙 _)).elim fun i h ↦
-  picClass_eq_of_le _ (by tauto) (by simp [transition_self _ _ _ _ (mono _ h)])
+lemma Pic.eq_zero_of_isLocalRing (c : Pic (Spec A)) [IsLocalRing A] : c = 0 := by
+  refine Quotient.inductionOn (motive := fun q : Pic (Spec A) => q = 0) c ?_
+  rintro ⟨_, bundle⟩
+  change bundle.picClass = (LineBundle.one (X := Spec A)).picClass
+  obtain ⟨i, hi⟩ := bundle.exists_landsIn (𝟙 _)
+  change ⊤ ≤ bundle.opens i at hi
+  refine picClass_eq_of_le (fun _ : Unit => i) (fun _ => hi) ?_
+  intro _ _ B t ht
+  exact (bundle.transition_self i B t (ht.mono hi)).symm
 
 end
 
@@ -155,6 +162,13 @@ lemma ProjSpace.X_mem_homogeneousSubmodule {ι : Type} (i : ι) : .X i ∈ homog
   isHomogeneous_X ..
 
 attribute [local instance] gradedAlgebra
+
+local instance (ι : Type) :
+    IsScalarTower ℤ (↥(homogeneousSubmodule ι ℤ 0)) (MvPolynomial ι ℤ) where
+  smul_assoc n a p := by
+    let f := algebraMap (↥(homogeneousSubmodule ι ℤ 0)) (MvPolynomial ι ℤ)
+    change f (n • a) * p = n • (f a * p)
+    rw [map_zsmul, zsmul_eq_mul, zsmul_eq_mul, mul_assoc]
 
 /-- Projective space over ℤ with homogeneous coordinates X_i, i in ι: the scheme Proj ℤ[X_i]. -/
 noncomputable abbrev ProjSpace ι := Proj (homogeneousSubmodule.{0} ι ℤ)

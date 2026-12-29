@@ -893,6 +893,22 @@ private theorem disc_inside_cell_has_its_nodes_on_boundary {S : Type}
   exact disc_inter_discBd_subset_discBd (Γ.isClosedDisc_closure_cell hc) hΔ hsub
     ⟨hx.1, (Γ.cell_disc c hc).2.1 (hN hx)⟩
 
+private theorem internal_cells_of_split_eq {S : Type*} [TopologicalSpace S]
+    {C C' : Set (Set S)} {c₀ c₁ c₂ : Set S} (hC' : C' = insert c₁ (insert c₂ (C \ {c₀}))) {m : ℕ}
+    (h₁ : (tilde c₁).ncard ≠ m) (h₂ : (tilde c₂).ncard ≠ m) :
+    {c ∈ C' | ¬ (c ∩ bd S).Nonempty ∧ (tilde c).ncard = m} =
+      {c ∈ C \ {c₀} | ¬ (c ∩ bd S).Nonempty ∧ (tilde c).ncard = m} := by
+  rw [hC']
+  ext d
+  simp only [mem_sep_iff, mem_insert_iff]
+  constructor
+  · rintro ⟨rfl | rfl | hdI, hint_d, hcard_d⟩
+    · exact (h₁ hcard_d).elim
+    · exact (h₂ hcard_d).elim
+    · exact ⟨hdI, hint_d, hcard_d⟩
+  · rintro ⟨hdI, hint_d, hcard_d⟩
+    exact ⟨Or.inr (Or.inr hdI), hint_d, hcard_d⟩
+
 private theorem exists_truer_of_splitInternalCell
     {α : Type u} {β : Type v} {G : Hypergraph α β}
     {𝒯 : Set (Hypergraph α β × Hypergraph α β)} {θ : ℕ} (h𝒯 : IsTangle G θ 𝒯) (hθ : 3 < θ)
@@ -1059,17 +1075,8 @@ private theorem exists_truer_of_splitInternalCell
     have hm_eq : 3 - k₀.val = (tilde c₀).ncard := by dsimp [k₀]; omega
     have hset_eq :
         {c ∈ Γ'.C | ¬ (c ∩ bd π.S).Nonempty ∧ (tilde c).ncard = 3 - k₀.val} =
-        {c ∈ π.Γ.C \ {c₀} | ¬ (c ∩ bd π.S).Nonempty ∧ (tilde c).ncard = 3 - k₀.val} := by
-      rw [hC']
-      ext d
-      simp only [mem_sep_iff, mem_insert_iff]
-      constructor
-      · rintro ⟨rfl | rfl | hdI, hint_d, hcard_d⟩
-        · omega
-        · omega
-        · exact ⟨hdI, hint_d, hcard_d⟩
-      · rintro ⟨hdI, hint_d, hcard_d⟩
-        exact ⟨Or.inr (Or.inr hdI), hint_d, hcard_d⟩
+        {c ∈ π.Γ.C \ {c₀} | ¬ (c ∩ bd π.S).Nonempty ∧ (tilde c).ncard = 3 - k₀.val} :=
+      internal_cells_of_split_eq hC' (by omega) (by omega)
     rw [hset_eq]
     have hssub : {c ∈ π.Γ.C \ {c₀} | ¬ (c ∩ bd π.S).Nonempty ∧ (tilde c).ncard = 3 - k₀.val} ⊂
         {c ∈ π.Γ.C | ¬ (c ∩ bd π.S).Nonempty ∧ (tilde c).ncard = 3 - k₀.val} := by
@@ -1085,18 +1092,8 @@ private theorem exists_truer_of_splitInternalCell
       rw [show tilde c₂ = tilde c₀ \ {n₁} from htc₂, ncard_sdiff_singleton_of_mem hn₁]
     have hset_eq : ∀ m : ℕ, (tilde c₀).ncard ≤ m →
         {c ∈ Γ'.C | ¬ (c ∩ bd π.S).Nonempty ∧ (tilde c).ncard = m} =
-        {c ∈ π.Γ.C \ {c₀} | ¬ (c ∩ bd π.S).Nonempty ∧ (tilde c).ncard = m} := by
-      intro m hm
-      rw [hC']
-      ext d
-      simp only [mem_sep_iff, mem_insert_iff]
-      constructor
-      · rintro ⟨rfl | rfl | hdI, hint_d, hcard_d⟩
-        · omega
-        · omega
-        · exact ⟨hdI, hint_d, hcard_d⟩
-      · rintro ⟨hdI, hint_d, hcard_d⟩
-        exact ⟨Or.inr (Or.inr hdI), hint_d, hcard_d⟩
+        {c ∈ π.Γ.C \ {c₀} | ¬ (c ∩ bd π.S).Nonempty ∧ (tilde c).ncard = m} :=
+      fun m hm => internal_cells_of_split_eq hC' (by omega) (by omega)
     refine ⟨k₀, fun i hi => ?_, hk₀_lt⟩
     have hi_lt : i.val < 3 - (tilde c₀).ncard := hi
     have hi4 : i.val < 4 := by omega

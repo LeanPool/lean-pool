@@ -54,7 +54,7 @@ private theorem freq_iIndepFun_of_local {ι : Type*}
     change (Measure.infinitePi fun _ : Edge 1 => F).map
       ((MeasurableEquiv.piCurry (fun (i : ι) (_ : E i) => ℝ≥0)) ∘ (fun ω q => ω (edge q))) =
       Measure.infinitePi (fun i => (Measure.infinitePi fun _ : Edge 1 => F).map
-        (fun ω (e : E i) => ω e.1))
+        (fun ω (e : E i) => ω e.val))
     rw [← Measure.map_map (MeasurableEquiv.measurable _) hflat,
       Measure.map_infinitePi_infinitePi_of_inj hinj,
       Measure.infinitePi_map_piCurry (fun (i : ι) (_ : E i) => F)]

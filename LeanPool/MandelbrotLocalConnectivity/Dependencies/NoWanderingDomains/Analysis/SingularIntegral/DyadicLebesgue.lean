@@ -317,7 +317,7 @@ theorem exists_dyadic_CZ_stopping {f : ℂ → ℝ≥0∞} (hf : AEMeasurable f 
   · -- ⊆ Q : every stopping square lies in `Q` (its generation is `< N` and it shares
     -- the point `z ∈ Q`).
     rintro i -
-    obtain ⟨z, hzc, hzeq⟩ := i.2
+    obtain ⟨z, hzc, hzeq⟩ := i.property
     have hcap := hMcap z hzc
     rw [hcapdef] at hcap
     have hsub : dyadicSquare (M z) (dyadicIndexAt (M z) z) ⊆ Q := hfine_sub (M z) z hzc.1 hcap.1
@@ -345,8 +345,8 @@ theorem exists_dyadic_CZ_stopping {f : ℂ → ℝ≥0∞} (hf : AEMeasurable f 
       have hidx : dyadicIndexAt (M a) a = dyadicIndexAt (M b) b := by rw [hMeq, hidxeq]
       exact Prod.ext hMeq hidx
     intro i j hij
-    obtain ⟨z, hzc, hzeq⟩ := i.2
-    obtain ⟨z', hz'c, hz'eq⟩ := j.2
+    obtain ⟨z, hzc, hzeq⟩ := i.property
+    obtain ⟨z', hz'c, hz'eq⟩ := j.property
     have heqi : dyadicSquare i.val.1 i.val.2 = dyadicSquare (M z) (dyadicIndexAt (M z) z) := by
       rw [hzeq]
     have heqj : dyadicSquare j.val.1 j.val.2 = dyadicSquare (M z') (dyadicIndexAt (M z') z') := by
@@ -437,7 +437,7 @@ theorem exists_dyadic_CZ_stopping {f : ℂ → ℝ≥0∞} (hf : AEMeasurable f 
     exact ⟨⟨(M z, dyadicIndexAt (M z) z), hIsStop⟩, Set.mem_univ _, hzstop⟩
   · -- TWO-SIDED BOUND
     rintro i -
-    obtain ⟨z, hzc, hzeq⟩ := i.2
+    obtain ⟨z, hzc, hzeq⟩ := i.property
     have hMz := hMcap z hzc
     rw [hcapdef] at hMz
     obtain ⟨hMzN, hMzlam⟩ := hMz

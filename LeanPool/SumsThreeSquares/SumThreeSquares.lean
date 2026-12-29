@@ -6,6 +6,7 @@ Authors: Bhavik Mehta, Pietro Monticone, Abel Doñate Muñoz
 module
 
 public import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
 public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 import LeanPool.SumsThreeSquares.MinkowskiConvex
@@ -359,7 +360,7 @@ lemma det_linear_map_M (m q : ℕ) (t b : ℤ) (_hm : 0 < m) (hq : 0 < q) :
       ![0, Real.sqrt m / Real.sqrt (2 * q), 0]] :
       Matrix (Fin 3) (Fin 3) ℝ)
   have hM : linearMapM m q t b = Matrix.toLin' M := rfl
-  rw [hM, Matrix.det_mulVecLin, Matrix.det_fin_three]
+  rw [hM, Matrix.toLin'_apply', Matrix.det_mulVecLin, Matrix.det_fin_three]
   simp only [M, Nat.ofNat_nonneg, Real.sqrt_mul, Fin.isValue,
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
     mul_zero, zero_mul, sub_self, add_zero, zero_add, sub_zero]

@@ -221,7 +221,7 @@ theorem dyadicTree_bound (X : Setting m) {Bd : ℝ} (hBd : ∀ ω x, X.ρ ω x �
     refine isOs_generation hκ0 hCs fun pq hpq => ?_
     obtain ⟨q, -, rfl⟩ := Finset.mem_image.mp hpq
     obtain ⟨h1, h2, -⟩ := attached_step (σ := fun κ => q.2 κ) he hg0 hdiam hline' htpos hr₀ hr j
-      (fun κ => q.1 κ) fun κ => (q.2 κ).2
+      (fun κ => q.1 κ) fun κ => (q.2 κ).isLt
     exact hstep j (eight_le_genScale (by linarith only [ht]) (mem_range.mp hj)) _ _ h1 h2
   -- the sum over the generations
   let Z : X.Ω → ℝ := fun ω => ∑ j ∈ range J, max (Y j ω) 0

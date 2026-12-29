@@ -814,7 +814,7 @@ theorem allThetaNonzero_smul_iff_SL2Z (γ : SL(2, ℤ)) :
       rw [UpperHalfPlane.modular_S_smul]
       change allThetaNonzero ((-(τ : ℂ))⁻¹) ↔ _
       rw [show (-(τ : ℂ))⁻¹ = -1 / (τ : ℂ) from by field_simp]
-      exact allThetaNonzero_S_iff τ.2
+      exact allThetaNonzero_S_iff τ.coe_im_pos
     · -- g = T
       subst h
       rw [UpperHalfPlane.modular_T_smul, UpperHalfPlane.coe_vadd]

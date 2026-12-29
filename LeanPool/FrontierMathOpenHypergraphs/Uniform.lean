@@ -221,7 +221,7 @@ private theorem EdgesNonempty.map {α β : Type*} [DecidableEq β]
   simp_all
 
 private def blockEmb {t : ℕ} (i : Fin t) : ℕ ↪ ℕ where
-  toFun := fun v => Nat.pair i.1 v
+  toFun := fun v => Nat.pair i.val v
   inj' := by
     intro v w h
     exact (Nat.pair_eq_pair.mp h).2
@@ -229,8 +229,8 @@ private def blockEmb {t : ℕ} (i : Fin t) : ℕ ↪ ℕ where
 private def encodeSubstVertex {t : ℕ}
     (F : Multiset (SupportPattern t)) : SubstVertex t F ↪ ℕ where
   toFun
-    | .old i v => Nat.pair 0 (Nat.pair i.1 v)
-    | .new s => Nat.pair 1 s.1
+    | .old i v => Nat.pair 0 (Nat.pair i.val v)
+    | .new s => Nat.pair 1 s.val
   inj' := by
     intro x y h
     cases x with
@@ -342,9 +342,9 @@ private theorem apply_frameData {t : ℕ}
     rcases Finset.mem_image.mp hEi with ⟨e, he, rfl⟩
     rcases Finset.mem_image.mp hEj with ⟨e', he', hEq⟩
     rcases hNonempty i e he with ⟨v, hv⟩
-    have hxImg : Nat.pair i.1 v ∈ e.image (blockEmb i) :=
+    have hxImg : Nat.pair i.val v ∈ e.image (blockEmb i) :=
       Finset.mem_image.mpr ⟨v, hv, rfl⟩
-    have hmem : Nat.pair i.1 v ∈ e'.image (blockEmb j) := by
+    have hmem : Nat.pair i.val v ∈ e'.image (blockEmb j) := by
       simpa [hEq] using hxImg
     rcases Finset.mem_image.mp hmem with ⟨w, hw, hPair⟩
     exact hij (Fin.ext (Nat.pair_eq_pair.mp hPair).1.symm)
@@ -811,45 +811,45 @@ private theorem exists_cover_subset_card_le_of_noLargePartition
   choose priv hpriv_mem hpriv_not using hprivate
   let uniqVerts : Finset ℕ :=
     (vertexSet edges).filter fun v => (C.filter fun e => v ∈ e).card = 1
-  have hpriv_injective : Function.Injective (fun e : {e // e ∈ C} => priv e.1 e.2) := by
+  have hpriv_injective : Function.Injective (fun e : {e // e ∈ C} => priv e.val e.property) := by
     intro e₁ e₂ hEq
     by_contra hne
-    have hne' : e₂.1 ≠ e₁.1 := fun hbase =>
+    have hne' : e₂.val ≠ e₁.val := fun hbase =>
       hne <| Subtype.ext hbase.symm
     have hmem :
-        priv e₂.1 e₂.2 ∈ vertexSet (C.erase e₁.1) :=
+        priv e₂.val e₂.property ∈ vertexSet (C.erase e₁.val) :=
       Finset.mem_biUnion.mpr
-        ⟨e₂.1, Finset.mem_erase.mpr ⟨hne', e₂.2⟩, hpriv_mem e₂.1 e₂.2⟩
-    have : priv e₁.1 e₁.2 ∈ vertexSet (C.erase e₁.1) := by
+        ⟨e₂.val, Finset.mem_erase.mpr ⟨hne', e₂.property⟩, hpriv_mem e₂.val e₂.property⟩
+    have : priv e₁.val e₁.property ∈ vertexSet (C.erase e₁.val) := by
       simpa [hEq] using hmem
-    exact hpriv_not e₁.1 e₁.2 this
-  have hpriv_subset : C.attach.image (fun e => priv e.1 e.2) ⊆ uniqVerts := by
+    exact hpriv_not e₁.val e₁.property this
+  have hpriv_subset : C.attach.image (fun e => priv e.val e.property) ⊆ uniqVerts := by
     intro v hv
     rcases Finset.mem_image.mp hv with ⟨e, -, rfl⟩
     refine Finset.mem_filter.mpr ⟨?_, ?_⟩
     · rw [← hCcover]
-      exact Finset.mem_biUnion.mpr ⟨e.1, e.2, hpriv_mem e.1 e.2⟩
+      exact Finset.mem_biUnion.mpr ⟨e.val, e.property, hpriv_mem e.val e.property⟩
     · have hsingleton :
-          C.filter (fun e' => priv e.1 e.2 ∈ e') ⊆ {e.1} := by
+          C.filter (fun e' => priv e.val e.property ∈ e') ⊆ {e.val} := by
         intro e' he'
         have he'C : e' ∈ C := (Finset.mem_filter.mp he').1
-        have hmem' : priv e.1 e.2 ∈ e' := (Finset.mem_filter.mp he').2
+        have hmem' : priv e.val e.property ∈ e' := (Finset.mem_filter.mp he').2
         by_contra hne
-        have hne' : e' ≠ e.1 := by
+        have hne' : e' ≠ e.val := by
           simpa using hne
-        have : priv e.1 e.2 ∈ vertexSet (C.erase e.1) :=
+        have : priv e.val e.property ∈ vertexSet (C.erase e.val) :=
           Finset.mem_biUnion.mpr ⟨e', Finset.mem_erase.mpr ⟨hne', he'C⟩, hmem'⟩
-        exact hpriv_not e.1 e.2 this
-      have hmemFilter : e.1 ∈ C.filter (fun e' => priv e.1 e.2 ∈ e') :=
-        Finset.mem_filter.mpr ⟨e.2, hpriv_mem e.1 e.2⟩
+        exact hpriv_not e.val e.property this
+      have hmemFilter : e.val ∈ C.filter (fun e' => priv e.val e.property ∈ e') :=
+        Finset.mem_filter.mpr ⟨e.property, hpriv_mem e.val e.property⟩
       apply le_antisymm
       · exact le_trans (Finset.card_le_card hsingleton) (by simp)
-      · exact Nat.succ_le_of_lt (Finset.card_pos.mpr ⟨e.1, hmemFilter⟩)
+      · exact Nat.succ_le_of_lt (Finset.card_pos.mpr ⟨e.val, hmemFilter⟩)
   have hCcard : C.card ≤ n := by
     have hUnique :
         C.card ≤ uniqueCoverage edges C := by
       calc
-        C.card = (C.attach.image (fun e => priv e.1 e.2)).card := by
+        C.card = (C.attach.image (fun e => priv e.val e.property)).card := by
           rw [Finset.card_image_of_injective _ hpriv_injective, Finset.card_attach]
         _ ≤ uniqVerts.card := Finset.card_le_card hpriv_subset
         _ = uniqueCoverage edges C := rfl

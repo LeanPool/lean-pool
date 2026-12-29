@@ -145,9 +145,9 @@ theorem exists_responseJ_ugly_pre_terms (d : ℕ) (dimension : 2 ≤ d) :
   refine ⟨C, hC, ?_⟩
   intro M m n a h s e hs0 hs1 hgam1 he
   have hg0 : 0 < M.gamma := M.shellPrefix.gamma_pos
-  have hsm0 : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).2
+  have hsm0 : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).property
   have hsn0 : (0 : ℝ) < (Annealed.sigmaBar M (n - 2) : ℝ) :=
-    (Annealed.sigmaBar M (n - 2)).2
+    (Annealed.sigmaBar M (n - 2)).property
   have hmu0 : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) *
       (Annealed.sigmaBar M (n - 2) : ℝ)⁻¹ := by positivity
   have hprod : ((Annealed.sigmaBar M m : ℝ) *
@@ -225,7 +225,7 @@ theorem exists_responseJ_ugly_pre (d : ℕ) (dimension : 2 ≤ d) :
   refine ⟨C, hC, ?_⟩
   intro M m n a h s e hs0 hs1 hgam1 he
   have hg0 : 0 < M.gamma := M.shellPrefix.gamma_pos
-  have hsm0 : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).2
+  have hsm0 : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).property
   have hPnn : (0 : ℝ) ≤ (Annealed.sigmaBar M m : ℝ)⁻¹ := (inv_pos.2 hsm0).le
   have hLnn : (0 : ℝ) ≤ (unitCubeLambda (2 * M.gamma) (.finite 2) a)⁻¹ :=
     Algsuperdiff.Section24.Sensitivity.Provider.LambdaUnconditional.unitCubeLambda_inv_nonneg

@@ -155,7 +155,7 @@ lemma measurable_dite_mem [MeasurableSpace Ω] {P : Y → Prop} {A : Set Y}
     {g : Ω × {y // P y} → ℝ} (hg : Measurable g) (c : ℝ) :
     Measurable fun p : Ω × Y => if h : p.2 ∈ A then g (p.1, ⟨p.2, hAP _ h⟩) else c :=
   Measurable.dite (s := {p : Ω × Y | p.2 ∈ A})
-    (f := fun q => g (q.1.1, ⟨q.1.2, hAP _ q.2⟩))
+    (f := fun q => g (q.val.1, ⟨q.val.2, hAP _ q.property⟩))
     (hg.comp ((measurable_fst.comp measurable_subtypeVal).prodMk
       ((measurable_snd.comp measurable_subtypeVal).subtype_mk)))
     (g := fun _ => c) measurable_const (hA.preimage measurable_snd)

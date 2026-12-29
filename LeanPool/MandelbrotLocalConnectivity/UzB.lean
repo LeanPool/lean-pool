@@ -64,7 +64,7 @@ theorem DCov.of_cov {V Y : Set ℂ} {P : ℂ → ℂ} (hV : IsOpen V) (hP : Diff
     obtain ⟨e, he, hee⟩ := hc.isLocalHomeomorph ⟨z, hz⟩
     have h1 : IsOpen (Subtype.val '' e.source) := hV.isOpenMap_subtypeVal _ e.open_source
     refine
-      TauCeti.deriv_ne_zero_of_injOn (hP.mono (by rintro _ ⟨x, -, rfl⟩; exact x.2)) h1 ?_
+      TauCeti.deriv_ne_zero_of_injOn (hP.mono (by rintro _ ⟨x, -, rfl⟩; exact x.property)) h1 ?_
         ⟨⟨z, hz⟩, he, rfl⟩
     rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩ hxy
     refine congrArg Subtype.val (e.injOn hx hy ?_)
@@ -75,7 +75,7 @@ theorem DCov.of_cov {V Y : Set ℂ} {P : ℂ → ℂ} (hV : IsOpen V) (hP : Diff
   have : LocallyPathConnectedSpace (ball (0 : ℂ) 1) := hcv.locallyPathConnectedSpace
   obtain ⟨L, ⟨h1, h2⟩, -⟩ :=
     hc.existsUnique_continuousMap_lifts
-      (⟨fun y : ball (0 : ℂ) 1 => ⟨f y, hfm y.2⟩,
+      (⟨fun y : ball (0 : ℂ) 1 => ⟨f y, hfm y.property⟩,
           (continuousOn_iff_continuous_domRestrict.1 hf.continuousOn).subtype_mk _⟩ :
         C(ball (0 : ℂ) 1, Y))
       ⟨a, ha⟩ ⟨b, hb⟩ (Subtype.ext e)
@@ -86,9 +86,9 @@ theorem DCov.of_cov {V Y : Set ℂ} {P : ℂ → ℂ} (hV : IsOpen V) (hP : Diff
     by
     rw [continuousOn_iff_continuous_domRestrict]
     rw [show (ball (0 : ℂ) 1).domRestrict F = fun y => (L y : ℂ) from
-        funext fun y => hF y y.2]
+        funext fun y => hF y y.property]
     exact continuous_subtypeVal.comp L.continuous
-  have hFm : MapsTo F (ball 0 1) V := fun y hy => by rw [hF y hy]; exact (L _).2
+  have hFm : MapsTo F (ball 0 1) V := fun y hy => by rw [hF y hy]; exact (L _).property
   have hFP : ∀ y ∈ ball (0 : ℂ) 1, P (F y) = f y := fun y hy => by
     rw [hF y hy]
     exact congrArg Subtype.val (congrFun h2 ⟨y, hy⟩)
@@ -121,13 +121,13 @@ theorem DCov.isCov {V Y : Set ℂ} {P : ℂ → ℂ} (hV : IsOpen V) (hY : IsOpe
     IsCoveringMap.of_isLocallyInjective_of_forall_exists_section hcP (fun z => ?_)
       (T2Space.isSeparatedMap _) fun y => ?_
   · obtain ⟨U, hU, hUi⟩ :=
-      (TauCeti.exists_injOn_nhds_iff_deriv_ne_zero (h.diff.analyticAt (hV.mem_nhds z.2))).2
-        (h.der z z.2)
+      (TauCeti.exists_injOn_nhds_iff_deriv_ne_zero (h.diff.analyticAt (hV.mem_nhds z.property))).2
+        (h.der z z.property)
     obtain ⟨W, hWU, hW, hzW⟩ := _root_.mem_nhds_iff.1 hU
     exact
       ⟨Subtype.val ⁻¹' W, hW.preimage continuous_subtypeVal, hzW, fun a ha b hb e =>
         Subtype.ext (hUi (hWU ha) (hWU hb) (congrArg Subtype.val e))⟩
-  · obtain ⟨ε, hε, hεY⟩ := Metric.isOpen_iff.1 hY y y.2
+  · obtain ⟨ε, hε, hεY⟩ := Metric.isOpen_iff.1 hY y y.property
     have hε' : (ε : ℂ) ≠ 0 := by exact_mod_cast hε.ne'
     have hin : ∀ {x : ℂ}, x ∈ ball (y : ℂ) ε → (x - y) / ε ∈ ball (0 : ℂ) 1 := fun hx => by
       rw [mem_ball_zero_iff, norm_div, norm_real, Real.norm_of_nonneg hε.le, div_lt_one hε,
@@ -148,7 +148,7 @@ theorem DCov.isCov {V Y : Set ℂ} {P : ℂ → ℂ} (hV : IsOpen V) (hY : IsOpe
               rw [mem_ball, dist_eq_norm, add_sub_cancel_left, norm_mul, norm_real,
                 Real.norm_of_nonneg hε.le];
               nlinarith))
-        _ (hin he) e e.2 (hback _).symm
+        _ (hin he) e e.property (hback _).symm
     classical
     let s : Y → V := fun x =>
       if hx : (x : ℂ) ∈ ball (y : ℂ) ε then ⟨F ((x - y) / ε), h2 (hin hx)⟩ else e
@@ -187,7 +187,8 @@ lemma free_iff (z : ℍ) : z ∈ TauCeti.freeLocus Γ₁ ℍ ↔ J z ≠ 0 ∧ J
   rw [TauCeti.mem_freeLocus, TauCeti.ModularGroup.stabilizer_psl2zToPSL2RRange_eq_bot_iff,
     J_coe, ← TauCeti.ModularForm.j_ρ, ← TauCeti.ModularForm.j_I, ←
     TauCeti.ModularGroup.jQuotient_mk, ← TauCeti.ModularGroup.jQuotient_mk ρ, ←
-    TauCeti.ModularGroup.jQuotient_mk I, TauCeti.ModularGroup.jQuotient_injective.ne_iff,
+    TauCeti.ModularGroup.jQuotient_mk UpperHalfPlane.I,
+    TauCeti.ModularGroup.jQuotient_injective.ne_iff,
     TauCeti.ModularGroup.jQuotient_injective.ne_iff]
   exact and_comm
 
@@ -216,7 +217,7 @@ lemma isOpen_Hs : IsOpen Hs :=
 
 /-- `j` on the free locus -/
 noncomputable def jf (z : TauCeti.freeLocus Γ₁ ℍ) : ({0, 1728}ᶜ : Set ℂ) :=
-  ⟨J (z : ℍ), by simpa using (free_iff z).1 z.2⟩
+  ⟨J (z : ℍ), by simpa using (free_iff z).1 z.property⟩
 
 lemma jf_eq (a b : TauCeti.freeLocus Γ₁ ℍ) : jf a = jf b ↔ a ∈ orbit Γ₁ b :=
   by
@@ -258,7 +259,7 @@ lemma jf_cov : IsCoveringMap jf :=
     rw [TauCeti.ModularGroup.jQuotient_mk, ← J_coe] at hp
     have hw : (w : ℂ) ≠ 0 ∧ (w : ℂ) ≠ 1728 :=
       by
-      have h1 := w.2
+      have h1 := w.property
       rwa [mem_compl_iff, mem_insert_iff, mem_singleton_iff, not_or] at h1
     exact ⟨⟨z, (free_iff z).2 (by rw [hp]; exact hw)⟩, Subtype.ext hp⟩
   have h : IsQuotientCoveringMap jf Γ₁ :=
@@ -273,8 +274,8 @@ theorem jcov : DCov Hs J ({0, 1728}ᶜ) :=
   by
   have hm : MapsTo J Hs ({0, 1728}ᶜ) := fun z hz => by simpa using hz.2
   let e : Hs ≃ₜ TauCeti.freeLocus Γ₁ ℍ :=
-    { toFun := fun z => ⟨⟨z, z.2.1⟩, (free_iff _).2 z.2.2⟩
-      invFun := fun w => ⟨((w : ℍ) : ℂ), (w : ℍ).im_pos, (free_iff w).1 w.2⟩
+    { toFun := fun z => ⟨⟨z, z.property.1⟩, (free_iff _).2 z.property.2⟩
+      invFun := fun w => ⟨((w : ℍ) : ℂ), (w : ℍ).im_pos, (free_iff w).1 w.property⟩
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl
       continuous_toFun :=

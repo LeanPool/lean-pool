@@ -8,6 +8,7 @@ module
 public import Mathlib.Algebra.Polynomial.OfFn
 public import LeanPool.IsTranscendentalPi.ComplexExponential
 import Mathlib.Combinatorics.Matroid.Init
+import Mathlib.RingTheory.Localization.Integral
 import Mathlib.RingTheory.Polynomial.Vieta
 
 /-!

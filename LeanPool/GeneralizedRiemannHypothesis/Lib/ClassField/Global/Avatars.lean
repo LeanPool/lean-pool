@@ -65,7 +65,7 @@ lemma index_pow_at_places_le [Finite S] :
   have l v := index_comap_of_surjective _ (⟨_, @ideleAt_locIdele K _ _ v ·⟩) ▸ index_pow_local_le ..
   ⟨index_iInf_ne_zero (l · |>.1), by grw [index_iInf_le, (l _).2, Finset.prod_mul_distrib,
     ← map_prod, le_of_dvd _ (map_dvd _ (Fintype.prod_dvd_of_coprime (fun (v : S) _
-    _ ↦ (v.val.isCoprime_of_ne _ (by lia)).pow) (pow_multiplicity_dvd ·.1.1 _)))] <;>
+    _ ↦ (v.val.isCoprime_of_ne _ (by lia)).pow) (pow_multiplicity_dvd ·.val.asIdeal _)))] <;>
     simp [↓Ideal.absNorm_span_natCast, RingOfIntegers.rank, pow_add, pow_mul, NeZero.pos]⟩
 
 variable [Algebra K Ω] [MulSemiringAction Γ Ω] [IsProGalois Γ K Ω] {C} [Group C]
@@ -199,7 +199,7 @@ lemma exists_comp_artinMap [IsTotallyComplex K] [T1Space C] (θ : _ →* C) (h :
   μ g = θ x := by
   have s := artinMap_surjective Γ
   refine (((artinMap Γ).liftOfSurjective s).symm.surjective ⟨θ, fun a ha ↦ by_contra ((ker_mk' θ.ker
-    ▸ exists_apply_ne_zero_of_notMem_ker _ a) ⟨h.1 {1}ᶜ (by simp)⟩ · |>.elim fun ψ H ↦
+    ▸ exists_apply_ne_zero_of_notMem_ker _ a) ⟨h.isOpen_preimage {1}ᶜ (by simp)⟩ · |>.elim fun ψ H ↦
     H.2 ?_)⟩).rec ?_
   focus
     rintro μ ⟨⟩

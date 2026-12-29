@@ -9,6 +9,7 @@ public import LeanPool.LocalComplexGeometry.Germs.Coordinates
 public import Mathlib.Analysis.InnerProductSpace.Basic
 import LeanPool.LocalComplexGeometry.ClassicalComplexWPT.Main
 import Mathlib.Analysis.Complex.Polynomial.Basic
+import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 
 /-!
 # Geometric finite projection of a prepared hypersurface
@@ -89,7 +90,7 @@ def localProjection {n : ℕ}
     (F : ComplexEuclidean (n + 1) → ℂ)
     (U : Set (ComplexEuclidean n)) (R : ℝ) :
     LocalHypersurface F U R → U :=
-  fun x ↦ ⟨dropLastCLM n x.1, x.2.1⟩
+  fun x ↦ ⟨dropLastCLM n x.val, x.property.1⟩
 
 theorem continuous_localProjection {n : ℕ}
     (F : ComplexEuclidean (n + 1) → ℂ)

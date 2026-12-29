@@ -1717,7 +1717,7 @@ lemma closed_segment_sub_union_segment {A : Finset Segment} {L : Segment}
     : ∃ S ∈ A, closedHull L ⊆ closedHull S := by
   have hMap : ∀ (x : closedHull L), ∃ (S : A), x.val ∈ closedHull S.val := by
     intro x
-    have ⟨S,hS,hxS⟩ := Set.mem_iUnion₂.1 (hSub x.2)
+    have ⟨S,hS,hxS⟩ := Set.mem_iUnion₂.1 (hSub x.property)
     use ⟨S,hS⟩
   choose fL fLh using hMap
   have hInf := Set.infinite_coe_iff.mpr (seg_closedHull_infinite hL)

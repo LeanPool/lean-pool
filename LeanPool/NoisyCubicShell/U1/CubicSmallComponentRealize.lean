@@ -29,14 +29,14 @@ theorem cubicBitmap_coeff (S : Finset Site) (p : Site) :
   by_cases h : p ∈ S
   · rw [ite_eq_left h, sum_eq_single p]
     · simp
-    · intro b _ hb; simp [hb]
+    · intro b _ hb; simp [Ne.symm hb]
     · exact fun hn => False.elim (hn h)
   · rw [ite_eq_right h]
     exact
       sum_eq_zero fun b hb =>
         by
         have hn : b ≠ p := fun h' => h (h' ▸ hb)
-        simp [hn]
+        simp [Ne.symm hn]
 
 /-- Extract the sites of one of the two types from a typed support. -/
 def typedBitmap (S : Finset TypedCheckSite) (c : Bool) : CubicLaurent :=
@@ -186,19 +186,19 @@ theorem smallBitmap_project (N : ℕ) [NeZero N] (s : TorusCheckPair N)
     sum_image (f := fun t : TorusSite N => (AddMonoidAlgebra.single t (1 : F₂)).coeff (-p))
       hInj]
   simp only [AddMonoidAlgebra.coeff_single, Finsupp.single_apply]
-  change (∑ x ∈ P, if x = -p then (1 : F₂) else 0) = if (c, -p) ∈ U then 1 else 0
+  change (∑ x ∈ P, if -p = x then (1 : F₂) else 0) = if (c, -p) ∈ U then 1 else 0
   by_cases hp : -p ∈ P
   · rw [ite_eq_left (hP.mp hp), sum_eq_single (-p)]
     · simp
     · intro b _ hb
-      simp [hb]
+      simp [Ne.symm hb]
     · exact fun h => False.elim (h hp)
   · rw [ite_eq_right (fun h => hp (hP.mpr h))]
     exact
       sum_eq_zero fun b hb =>
         by
         have h : b ≠ -p := fun he => hp (he ▸ hb)
-        simp [h]
+        simp [Ne.symm h]
 
 /-- The exact small connected torus component, with false/true check types kept
 separate, is in the actual realizable torus syndrome range. -/

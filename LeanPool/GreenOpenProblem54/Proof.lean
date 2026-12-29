@@ -203,25 +203,25 @@ theorem exists_measure_of_separation {Q : Type*} [TopologicalSpace Q] [CompactSp
   have ha0 : 0 < a := by rw [ha]; apply inv_pos.mpr; linarith
   let Λ : CompactlySupportedContinuousMap Q ℝ →ₚ[ℝ] ℝ :=
     PositiveLinearMap.mk₀
-      { toFun := fun g => a * (-(φ (g : C(Q, ℝ))))
+      { toFun := fun g => a * (-(φ g.toContinuousMap))
         map_add' := by
           intro g g'
-          have : ((g + g' : CompactlySupportedContinuousMap Q ℝ) : C(Q, ℝ))
-              = (g : C(Q, ℝ)) + (g' : C(Q, ℝ)) := by ext x; simp
+          have : (g + g').toContinuousMap
+              = g.toContinuousMap + g'.toContinuousMap := by ext x; simp
           rw [this, map_add]; ring
         map_smul' := by
           intro c g
-          have : ((c • g : CompactlySupportedContinuousMap Q ℝ) : C(Q, ℝ))
-              = c • (g : C(Q, ℝ)) := by ext x; simp
+          have : (c • g).toContinuousMap
+              = c • g.toContinuousMap := by ext x; simp
           rw [this, map_smul]; simp only [smul_eq_mul, RingHom.id_apply]; ring }
       (by
         intro g hg
-        have hg' : (0 : C(Q, ℝ)) ≤ (g : C(Q, ℝ)) := fun x => hg x
+        have hg' : (0 : C(Q, ℝ)) ≤ g.toContinuousMap := fun x => hg x
         have := hpos _ hg'
-        change 0 ≤ a * (-(φ (g : C(Q, ℝ))))
+        change 0 ≤ a * (-(φ g.toContinuousMap))
         apply mul_nonneg ha0.le
         linarith)
-  have hΛ : ∀ g : CompactlySupportedContinuousMap Q ℝ, Λ g = a * (-(φ (g : C(Q, ℝ)))) :=
+  have hΛ : ∀ g : CompactlySupportedContinuousMap Q ℝ, Λ g = a * (-(φ g.toContinuousMap)) :=
     fun g => rfl
   set μ : Measure Q := RealRMK.rieszMeasure Λ with hμ
   have hint : ∀ f : C(Q, ℝ), ∫ x, f x ∂μ = a * (-(φ f)) := by
@@ -3624,9 +3624,9 @@ theorem gaussianIncrements_scale (n : ℕ) (s : ℝ≥0) :
       (gaussianReal 0 1) (gaussianReal 0 s) := by
     constructor
     · fun_prop
-    · rw [gaussianReal_map_const_mul]
-      simp only [mul_zero, mul_one]
-      congr 1; exact Subtype.ext (Real.sq_sqrt s.val_nonneg)
+    · have hvariance : NNReal.mk ((Real.sqrt (s : ℝ)) ^ 2) (sq_nonneg _) = s :=
+        NNReal.eq (Real.sq_sqrt s.val_nonneg)
+      rw [gaussianReal_map_const_mul, mul_zero, mul_one, hvariance]
   exact (measurePreserving_pi (ι := Fin n) _ _ (fun _ => h)).map_eq
 
 theorem heatStep_map_standard (n : ℕ) (s : ℝ≥0) (x : Fin n → ℝ) :

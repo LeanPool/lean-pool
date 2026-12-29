@@ -412,7 +412,6 @@ private theorem finrank_ker (A : _root_.Matrix (Fin m) ι ℤ)
     simpa using hA.rank_matrix
   have h := LinearMap.finrank_range_add_finrank_ker
     (A.map ((↑) : ℤ → ℚ)).mulVecLin
-
   rw [Matrix.finrank_range_mulVecLin, hrank] at h
   simp only [Module.finrank_pi] at h
   omega

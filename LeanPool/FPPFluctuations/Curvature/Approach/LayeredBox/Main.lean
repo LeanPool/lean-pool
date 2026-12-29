@@ -481,8 +481,7 @@ private theorem layeredBoxEvent_prob_of_useful_of_inputs_core_part1 (μ : PtNorm
         ∃ (S : ℝ), cutReduced μ t L ω i j y w = (↑S : EReal) ∧ |S| ≤ J * scaleR μ r t := by
   intro ε Cε kTail lam₀ CB kCompact hCompact Z hZ J A Cend cTrial kTrial M hM hM1 K hK q₀ hq₀ hq₀D
     hq₀K S kMin hkMin k₀ k hk t ht l hl hN q h L N r hkMin' hLk hL hLR hll hlR hrL hr0 hrN i j
-      hlen₁ y₀ h₀ Sω E hEN
-  intro ω hω y w hUy hYy hUw hYw
+    hlen₁ y₀ h₀ Sω E hEN ω hω y w hUy hYy hUw hYw
   have hsep : 1 / D ≤ ((j - i : ℤ) : ℝ) * L / r := by
     apply (le_div_iff₀ hr0).mpr
     have hdd : (64 : ℝ) ≤ 2 * D * D := by nlinarith only [hD, sq_nonneg (D - 8)]

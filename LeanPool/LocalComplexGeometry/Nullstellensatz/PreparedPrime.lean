@@ -139,7 +139,8 @@ def preparedPrimeFiberCertificateOfGenericMinpoly {n d : ℕ} (hd : 0 < d)
       (WPTBridge.preparedGermDivisionRemainder a ha ha0 g)
   have htargetAmbientRepresentative := eventually_representative_eq_remainder_on_preparedRoots
       hd a ha ha0 g
-  refine { e := e
+  refine {
+      e := e
       positiveDegree := ?_
       q := fun i ↦ Q.coeff (i : ℕ)
       b := Ctarget.coefficients

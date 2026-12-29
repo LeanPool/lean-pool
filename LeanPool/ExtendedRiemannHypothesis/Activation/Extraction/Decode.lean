@@ -65,9 +65,9 @@ public theorem pressure_decode
   · intro l e j
     let F : C ≃ {x : L × C // x.1 = l} :=
       { toFun := fun c => ⟨(l, c), rfl⟩
-        invFun := fun x => x.1.2
+        invFun := fun x => x.val.2
         left_inv := fun _ => rfl
-        right_inv := fun x => Subtype.ext (Prod.ext x.2.symm rfl) }
+        right_inv := fun x => Subtype.ext (Prod.ext x.property.symm rfl) }
     rw [← finsum_comp_equiv F, finsum_eq_sum_of_fintype]
     calc
       _ = b.coeff l e * ∑ c, A (l, c) * D (l, c) j := by rw [hdecode]; split <;> simp

@@ -53,10 +53,10 @@ theorem wallStrip
     ∀ ε : ℝ, 0 < ε → ∃ q N : ℕ+, ∀ n : ℕ+, (q : ℕ) ∣ (n : ℕ) → N ≤ n → ∀ π : RoadPair P g n,
       letI := worldMeasurableSpace π.U (Bool × ℤ)
       ∀ᵐ x ∂(worldLaw P π.U (Bool × ℤ)), ∀ (j : ℤ) (u : ℤ),
-        |abPos g n ((copyWalk π (gridRoad g n 0 (true, j)) x).1.1 u) 0 - (j : ℝ)| ≤
+        |abPos g n ((copyWalk π (gridRoad g n 0 (true, j)) x).val.1 u) 0 - (j : ℝ)| ≤
             2 * ((g.s : ℝ) / 1000) + ε ∧
-        |abPos g n ((copyWalk π (gridRoad g n 0 (true, j)) x).1.1 u) 1 -
-            (copyWalk π (gridRoad g n 0 (true, j)) x).1.2 (u : ℝ)| ≤ 2 * ((g.s : ℝ) / 1000) + ε :=
+        |abPos g n ((copyWalk π (gridRoad g n 0 (true, j)) x).val.1 u) 1 -
+            (copyWalk π (gridRoad g n 0 (true, j)) x).val.2 (u : ℝ)| ≤ 2 * ((g.s : ℝ) / 1000) + ε :=
               by
   intro ε hε
   refine ⟨1, ⟨⌈4 * (‖(g.frame : Plane →L[ℝ] (Fin 2 → ℝ))‖ + 1) / ε⌉₊ + 1, Nat.succ_pos _⟩, ?_⟩

@@ -153,8 +153,8 @@ theorem card_closure_le {X : Type*} [Finite X] {d n : ℕ} (S : Set (Equiv.Perm 
   -- the homomorphisms are determined on generators
   have : Finite S := hS
   have := Fintype.ofFinite S
-  let ev : Set.range φ → (S → Equiv.Perm (Fin d)) := fun F s => F.1 ⟨s.1, Subgroup.subset_closure
-      s.2⟩
+  let ev : Set.range φ → (S → Equiv.Perm (Fin d)) :=
+    fun F s => F.val ⟨s.val, Subgroup.subset_closure s.property⟩
   have hev : Function.Injective ev := by
     rintro ⟨F, hF⟩ ⟨F', hF'⟩ h
     refine Subtype.ext (MonoidHom.ext fun x => ?_)
@@ -177,7 +177,7 @@ theorem card_closure_le {X : Type*} [Finite X] {d n : ℕ} (S : Set (Equiv.Perm 
     rw [Nat.card_eq_fintype_card, Fintype.card_fun, Fintype.card_perm, Fintype.card_fin,
       ← Nat.card_eq_fintype_card]
     exact Nat.pow_le_pow_right hd1 hn
-  let Ψ : H → (Set.range φ → Equiv.Perm (Fin d)) := fun h F => F.1 h
+  let Ψ : H → (Set.range φ → Equiv.Perm (Fin d)) := fun h F => F.val h
   have hΨ : Function.Injective Ψ := by
     intro h h' hh
     have : ∀ x, (h⁻¹ * h') • x = x := fun x => hφ x _ (by

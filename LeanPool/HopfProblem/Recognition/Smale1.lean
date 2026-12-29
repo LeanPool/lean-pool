@@ -98,8 +98,8 @@ private theorem Smale.MorseHandle.modelMap_mem_product {N P : Type*} [NormedAddC
     [NormedSpace ℝ N] [NormedAddCommGroup P] [NormedSpace ℝ P] {ρ : ℝ} (hρ : 0 < ρ)
     (z : UnitDisk N × UnitDisk P) :
     modelMap ρ z ∈ Metric.closedBall (0 : N) (2 * ρ) ×ˢ Metric.closedBall (0 : P) (2 * ρ) := by
-  have hu : ‖(z.1 : N)‖ ≤ 1 := mem_closedBall_zero_iff.mp z.1.2
-  have hv : ‖(z.2 : P)‖ ≤ 1 := mem_closedBall_zero_iff.mp z.2.2
+  have hu : ‖(z.1 : N)‖ ≤ 1 := mem_closedBall_zero_iff.mp z.1.property
+  have hv : ‖(z.2 : P)‖ ≤ 1 := mem_closedBall_zero_iff.mp z.2.property
   have hv₂ : ‖(z.2 : P)‖ ^ 2 ≤ 1 := pow_le_one₀ (norm_nonneg _) hv
   have hs : Real.sqrt (1 + ‖(z.2 : P)‖ ^ 2) ≤ 2 :=
     sqrt_one_add_sq_le_two hv₂
@@ -132,7 +132,7 @@ private theorem Smale.MorseHandle.modelMap_lower_iff {N P : Type*} [NormedAddCom
     (z : UnitDisk N × UnitDisk P) :
     -‖(modelMap ρ z).1‖ ^ 2 + ‖(modelMap ρ z).2‖ ^ 2 ≤ -(ρ ^ 2) ↔ ‖(z.1 : N)‖ = 1 := by
   rw [modelMap_height hρ z]
-  have hu : ‖(z.1 : N)‖ ≤ 1 := mem_closedBall_zero_iff.mp z.1.2
+  have hu : ‖(z.1 : N)‖ ≤ 1 := mem_closedBall_zero_iff.mp z.1.property
   have hu₀ := norm_nonneg (z.1 : N)
   have hpos : 0 < ρ ^ 2 * (1 + ‖(z.2 : P)‖ ^ 2) := mul_pos (sq_pos_of_pos hρ) (by positivity)
   constructor
@@ -152,7 +152,7 @@ private theorem
     [NormedAddCommGroup P] [NormedSpace ℝ P] {ρ : ℝ} (hρ : 0 < ρ) (z : UnitDisk N × UnitDisk P) :
     -‖(modelMap ρ z).1‖ ^ 2 + ‖(modelMap ρ z).2‖ ^ 2 ≤ ρ ^ 2 := by
   rw [modelMap_height hρ z]
-  have hv : ‖(z.2 : P)‖ ≤ 1 := mem_closedBall_zero_iff.mp z.2.2
+  have hv : ‖(z.2 : P)‖ ≤ 1 := mem_closedBall_zero_iff.mp z.2.property
   have hv₂ : ‖(z.2 : P)‖ ^ 2 ≤ 1 := pow_le_one₀ (norm_nonneg _) hv
   have hu₂ : 0 ≤ ‖(z.1 : N)‖ ^ 2 := sq_nonneg _
   have hfactor : 0 ≤ 1 + ‖(z.2 : P)‖ ^ 2 := by positivity
@@ -378,8 +378,8 @@ private theorem Smale.MorseHandle.mem_range_modelMap_iff {N P : Type*} [NormedAd
     have h₁ : A⁻¹ • z.1 = (w.1 : N) := congrArg Prod.fst hi
     have h₂ : ρ⁻¹ • z.2 = (w.2 : P) := congrArg Prod.snd hi
     exact
-      ⟨hpos.mp (by rw [h₂]; exact mem_closedBall_zero_iff.mp w.2.2),
-        hneg.mp (by rw [h₁]; exact mem_closedBall_zero_iff.mp w.1.2)⟩
+      ⟨hpos.mp (by rw [h₂]; exact mem_closedBall_zero_iff.mp w.2.property),
+        hneg.mp (by rw [h₁]; exact mem_closedBall_zero_iff.mp w.1.property)⟩
   · intro hz
     refine
       ⟨(⟨A⁻¹ • z.1, mem_closedBall_zero_iff.mpr (hneg.mpr hz.2)⟩,
@@ -2579,20 +2579,20 @@ private theorem Smale.MorseHandle.signedSum_eq_norms {ι : Type*} [Fintype ι] (
     (hw : ∀ i, w i = -1 ∨ w i = 1) (z : ι → ℝ) :
     ∑ i, w i * (z i) ^ 2 = -‖(splitCoordinates w z).1‖ ^ 2 + ‖(splitCoordinates w z).2‖ ^ 2 := by
   rw [EuclideanSpace.real_norm_sq_eq, EuclideanSpace.real_norm_sq_eq]
-  have hneg : (∑ i : Negative w, w i.1 * (z i.1) ^ 2) = -∑ i : Negative w, (z i.1) ^ 2 := by
+  have hneg : (∑ i : Negative w, w i.val * (z i.val) ^ 2) = -∑ i : Negative w, (z i.val) ^ 2 := by
     calc
-      _ = ∑ i : Negative w, -(z i.1) ^ 2 := by
+      _ = ∑ i : Negative w, -(z i.val) ^ 2 := by
         apply Finset.sum_congr rfl
         intro i _
-        rw [i.2, neg_one_mul]
+        rw [i.property, neg_one_mul]
       _ = _ := by rw [Finset.sum_neg_distrib]
-  have hpos : (∑ i : Positive w, w i.1 * (z i.1) ^ 2) = ∑ i : Positive w, (z i.1) ^ 2 := by
+  have hpos : (∑ i : Positive w, w i.val * (z i.val) ^ 2) = ∑ i : Positive w, (z i.val) ^ 2 := by
     apply Finset.sum_congr rfl
     intro i _
-    rw [(hw i.1).resolve_left i.2, one_mul]
+    rw [(hw i.val).resolve_left i.property, one_mul]
   calc
     ∑ i, w i * (z i) ^ 2 =
-        (∑ i : Negative w, w i.1 * (z i.1) ^ 2) + ∑ i : Positive w, w i.1 * (z i.1) ^ 2 :=
+        (∑ i : Negative w, w i.val * (z i.val) ^ 2) + ∑ i : Positive w, w i.val * (z i.val) ^ 2 :=
       (Fintype.sum_subtype_add_sum_subtype (fun i => w i = -1) (fun i => w i * (z i) ^ 2)).symm
     _ = _ := by rw [hneg, hpos]; rfl
 
@@ -2761,7 +2761,7 @@ private theorem Smale.ManifoldMorse.exists_adaptedDescentField {E M : Type*} [No
   have hS : S.Finite := finite_criticalPoints hf hm
   let : Fintype S := hS.fintype
   let c (p : S) : SignedMorseChart (E := E) f (p : M) :=
-    Classical.choice (nonempty_signedMorseChart hf hm p.1 p.2)
+    Classical.choice (nonempty_signedMorseChart hf hm p.val p.property)
   obtain ⟨U₀, hU₀, hdisj₀⟩ := hS.t2_separation
   let U (p : S) : Set M := U₀ p ∩ (c p).splitChart.source
   have hU (p : S) : IsOpen (U p) := (hU₀ p).2.inter (c p).splitChart.open_source
@@ -2769,7 +2769,7 @@ private theorem Smale.ManifoldMorse.exists_adaptedDescentField {E M : Type*} [No
   have hdisj : Pairwise (fun p q : S => Disjoint (U p) (U q)) := by
     intro p q hpq
     exact
-      (hdisj₀ p.2 q.2 (fun h => hpq (Subtype.ext h))).mono Set.inter_subset_left
+      (hdisj₀ p.property q.property (fun h => hpq (Subtype.ext h))).mono Set.inter_subset_left
         Set.inter_subset_left
   choose K hKnhds hKclosed hKU using
     (fun p : S => exists_mem_nhds_isClosed_subset ((hU p).mem_nhds (hpU p)))
@@ -2782,7 +2782,7 @@ private theorem Smale.ManifoldMorse.exists_adaptedDescentField {E M : Type*} [No
     (c p).contMDiffOn_descentField.mono Set.inter_subset_right
   have hdesc (p : S) (x : M) (hx : x ∈ U p) (hreg : x ∉ criticalPoints E f) :
     mvfderiv 𝓘(ℝ, E) f x ((c p).descentField x) < 0 :=
-    (c p).mvfderiv_descentField_neg hf hx.2 (fun h => hreg (h.symm ▸ p.2))
+    (c p).mvfderiv_descentField_neg hf hx.2 (fun h => hreg (h.symm ▸ p.property))
   obtain ⟨V, hV, hstrict, hmatch⟩ :=
     Smale.FlowConstruction.exists_gluedDescentField hf U K hU hKclosed hKU hdisj hcover
       (fun p => (c p).descentField) hVloc hdesc
@@ -4257,7 +4257,7 @@ private abbrev Smale.ClosedAttachment.Space {K M : Type*} [TopologicalSpace K] [
 
 private def Smale.ClosedAttachment.sumMap {K M : Type*} [TopologicalSpace K] [TopologicalSpace M]
     (A : Set M) (h : C(K, M)) : A ⊕ K → ↥(A ∪ Set.range h)
-  | .inl a => ⟨a, Or.inl a.2⟩
+  | .inl a => ⟨a, Or.inl a.property⟩
   | .inr k => ⟨h k, Or.inr ⟨k, rfl⟩⟩
 
 private theorem Smale.ClosedAttachment.continuous_sumMap {K M : Type*} [TopologicalSpace K]
@@ -4302,13 +4302,13 @@ private theorem Smale.ClosedAttachment.quotientMap_injective {K M : Type*} [Topo
           rfl
         | inr k =>
           change (a : M) = h k at heq'
-          have hk : h k ∈ A := by rw [← heq']; exact a.2
+          have hk : h k ∈ A := by rw [← heq']; exact a.property
           exact Quot.sound ⟨(hface k).mp hk, heq'⟩
       | inr k =>
         cases y with
         | inl a =>
           change h k = (a : M) at heq'
-          have hk : h k ∈ A := by rw [heq']; exact a.2
+          have hk : h k ∈ A := by rw [heq']; exact a.property
           exact
             (Quot.sound (r := Smale.ClosedAttachment.Rel A B h) (a := .inl a) (b := .inr k)
                 ⟨(hface k).mp hk, heq'.symm⟩).symm
@@ -4368,9 +4368,9 @@ private def
     where
   toFun
     z :=
-    ⟨c.attachingHandleMap ρ hρ hblock (⟨z.1, Metric.sphere_subset_closedBall z.1.2⟩, z.2),
+    ⟨c.attachingHandleMap ρ hρ hblock (⟨z.1, Metric.sphere_subset_closedBall z.1.property⟩, z.2),
       c.attachingHandleMap_boundary_height ρ hρ hblock _
-        (by simpa only [Metric.mem_sphere, dist_zero_right] using z.1.2)⟩
+        (by simpa only [Metric.mem_sphere, dist_zero_right] using z.1.property)⟩
   continuous_toFun :=
     ((c.attachingHandleMap ρ hρ hblock).continuous.comp
           (((continuous_subtypeVal.comp continuous_fst).subtype_mk _).prodMk

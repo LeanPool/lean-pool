@@ -474,7 +474,9 @@ private theorem schaeffer_power_state
           pow_succ', mul_apply_eq_comp]
       · rw [schaefferOrbit_succ_apply, WithLp.toLp_snd]
         have hm1 : schaefferIntShift.symm (0 : ℤ) = -1 := rfl
-        rw [hm1, ihneg (-1) (by omega), map_zero]
+        have hJ_zero : (J : SchaefferNetworkFiber E →L[ℂ] SchaefferNetworkFiber E) 0 = 0 :=
+          map_zero _
+        rw [hm1, ihneg (-1) (by omega), hJ_zero]
         rfl
       · intro i hi
         rw [schaefferOrbit_succ_apply]

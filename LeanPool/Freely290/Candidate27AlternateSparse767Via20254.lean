@@ -6141,7 +6141,6 @@ private def candidate27AlternateSparse767Via20254HeadPackedChunk2 : List ℕ :=
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 
 private def candidate27AlternateSparse767Via20254HeadPacked : Array ℕ :=
-
     (candidate27AlternateSparse767Via20254HeadPackedChunk0 ++
       candidate27AlternateSparse767Via20254HeadPackedChunk1 ++
       candidate27AlternateSparse767Via20254HeadPackedChunk2).toArray

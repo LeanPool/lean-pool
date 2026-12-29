@@ -7,6 +7,7 @@ module
 
 public import LeanPool.OSforGFF.Minlos.ProjectiveFamily
 public import LeanPool.OSforGFF.Minlos.NuclearSpace
+public import Mathlib.Topology.ExtendFrom
 import LeanPool.OSforGFF.Minlos.MinlosConcentration
 import Mathlib.Algebra.Order.Ring.Star
 import Mathlib.Analysis.SpecialFunctions.Gamma.Basic

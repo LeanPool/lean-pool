@@ -283,7 +283,7 @@ instance : c.maxIdeal.IsMaximal := by
   simpa [eq_span_insert_X_of_X_mem_of_span_eq PowerSeries.prime_X.2.1
     ((map_maximalIdeal_of_surjective _
     (@constantCoeff_surj (WittFq c.f) _)).trans (irreducible p).maximalIdeal_eq).symm, pair_comm X]
-    using! (maximalIdeal _).map_isMaximal_of_equiv c.seriesEquiv
+    using! (maximalIdeal _).map_isMaximal_of_equiv c.seriesEquiv.toRingEquiv
 
 instance : IsAdicComplete c.maxIdeal c.S := by
   simpa [isAdicComplete_iff, @IsHausdorff.of_isDomain _ _ c.maxIdeal (isNoetherianRing_range _),
@@ -303,10 +303,18 @@ instance : IsHausdorff c.maxIdeal Ainf :=
 /-- For a chart, A_inf has a topological basis over S, for the maximal ideal 𝔪 of S, one of
 whose coordinates λ_i: A_inf → S is the identity on S. -/
 lemma exists_adicBasis_coord_eq_self : ∃ d : AdicBasis c.maxIdeal Ainf, ∃ i, ∀ s : c.S,
-  d.coord i s = s := (exists_adicBasis rfl
-  (prime_p.2.2 _ · ⟨·, ·⟩ |>.resolve_left c.not_p_dvd_z) _ (let := Quotient.field c.maxIdeal
-  by simpa [mem_span_pair_iff, ← isUnit_iff_dvd_one] using! c.not_isUnit_z)).imp fun d h ↦
-  (h (mem_singleton 1)).imp fun i e s ↦ by simpa [e, c.S.smul_def] using d.dual i (.single i s)
+  d.coord i s = s := by
+  have hpMul (a : Ainf) (ha : (p : c.S) • a = 0) : (p : c.S) = 0 ∨ a = 0 := by
+    have hproduct : ((p : c.S) : Ainf) * a = 0 := by
+      simpa only [c.S.smul_def, smul_eq_mul] using ha
+    rcases mul_eq_zero.mp hproduct with hs | hz
+    · exact .inl (Subtype.ext hs)
+    · exact .inr hz
+  exact (exists_adicBasis rfl
+    (prime_p.2.2 _ · ⟨·, ·⟩ |>.resolve_left c.not_p_dvd_z) _ (let := Quotient.field c.maxIdeal
+      by simpa [mem_span_pair_iff, ← isUnit_iff_dvd_one] using! c.not_isUnit_z)
+    (hp := hpMul)).imp fun d h ↦
+    (h (mem_singleton 1)).imp fun i e s ↦ by simpa [e, c.S.smul_def] using d.dual i (.single i s)
 
 /-- For a chart, a chosen (p, z)-adic topological basis (b_i) of A_inf over S with its S-linear
 coordinates λ_i. -/
@@ -385,7 +393,7 @@ variable {p} [ThePrime p] {ι} [Fintype ι] {A} [CommRing A] [Algebra A (PadicAl
   [Algebra A BdR] [IsScalarTower A (PadicAlgCl p) BdR]
 
 /-- For a square matrix W over B_dR^+ and integers k_i, the matrix W·diag(t^k_i) over B_dR. -/
-def hodgeMatrix (W : Matrix ι ι BdRPlus) (k : ι → ℤ) := W.map (↑) * diagonal (tUnit ^ k · |>.1)
+def hodgeMatrix (W : Matrix ι ι BdRPlus) (k : ι → ℤ) := W.map (↑) * diagonal (tUnit ^ k · |>.val)
 
 /-- For square matrices N, P over C_p, integers k_i and g in G_p, the relation
 N·gP·diag(χ(g)^k_i) = P. -/

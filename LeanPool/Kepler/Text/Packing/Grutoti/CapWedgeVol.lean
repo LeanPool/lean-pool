@@ -253,7 +253,8 @@ private theorem p23_bisector_unbounded (u0 u1 : V3) (hne : u0 ≠ u1) :
   have hwne : (w : V3) ≠ 0 := fun h => hw0 (Subtype.ext h)
   have hwpos : 0 < ‖(w : V3)‖ := norm_pos_iff.mpr hwne
   have hwdot : inner ℝ (w : V3) (u1 - u0) = 0 :=
-    (Submodule.mem_orthogonal' N (w : V3)).mp w.2 (u1 - u0) (Submodule.mem_span_singleton_self _)
+    (Submodule.mem_orthogonal' N (w : V3)).mp w.property (u1 - u0)
+      (Submodule.mem_span_singleton_self _)
   set p : V3 := u0 + (1 / 2 : ℝ) • (u1 - u0)
   have hpm : p ∈ p23Bis u0 u1 :=
     (p23_dist_eq_bis u0 u1 p).mp ((p23_midpoint_dists u0 u1).1.trans (p23_midpoint_dists u0

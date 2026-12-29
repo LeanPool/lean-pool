@@ -174,9 +174,10 @@ private lemma card_inS_le (T₀ : GTree G) (hpar : ∀ v, v ≠ T₀.root → L 
         (Mid.filter fun v => (Sum.inl v : V ⊕ _) ∈ T.anc (M₁.vert (M₁.α a)))) ∪
       ((univ : Finset V).filter fun v => (Sum.inl v : V ⊕ _) ∈ X) := by
     intro v hv
-    simp only [mem_filter, mem_univ, true_and, InS] at hv
+    have hvIn := (Finset.mem_filter.mp hv).right
+    unfold InS at hvIn
     simp only [mem_union, mem_filter, mem_univ, true_and, Mid]
-    rcases hv with h | h | ⟨hM, h⟩
+    rcases hvIn with h | h | ⟨hM, h⟩
     · tauto
     · tauto
     · rcases mem_union.1 h with h | h

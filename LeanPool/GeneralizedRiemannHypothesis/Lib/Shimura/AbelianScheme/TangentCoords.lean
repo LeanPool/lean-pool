@@ -84,7 +84,7 @@ lemma IsSqZeroExt.surjective (h : IsSqZeroExt ψ) : Surjective (map ψ) :=
   simp_all [h.surjective_and_mul_eq_zero]⟩).bijective.2⟩
 
 lemma IsSqZeroExt.landsIn_of_comp (h : IsSqZeroExt ψ) {y V} : @LandsIn X _ (map ψ ≫ y) V →
-  LandsIn y V := (h.surjective.1.forall.2 ·)
+  LandsIn y V := (h.surjective.surj.forall.2 ·)
 
 open MvPolynomial Algebra FormallySmooth FormallyUnramified RingHom in
 /-- If f : X → S is smooth of relative dimension d, every point x of X has an open neighbourhood
@@ -105,12 +105,15 @@ lemma exists_isEtaleChart x {d} (H : SmoothOfRelativeDimension d f) : ∃ V, ∃
     simp_all [h.surjective_and_mul_eq_zero, ← le_bot_iff, Ideal.mul_le]⟩
     obtain ⟨ρ, rfl⟩ : ∃ ρ : AlgHom .., ofHom ρ.toRingHom ≫ ψ = ξ :=
     ⟨_, congr(ofHom $(comp_liftOfSurjective
-      ⟨ξ.hom', K.1 (by simp [*])⟩ ⟨ψ.hom', map_eval₂Hom _ _ _⟩ h.surjective_and_mul_eq_zero.1
+      { toRingHom := ξ.hom', commutes' := K.1 (by simp [*]) }
+      { toRingHom := ψ.hom', commutes' := map_eval₂Hom _ _ _ }
+      h.surjective_and_mul_eq_zero.1
       n).toRingHom)⟩
     refine ((K (ρ := ofHom ρ)).2 ρ.commutes').rec (⟨homMk _ ·, ⟨by simp, ·⟩, fun ⟨y, _, a⟩ ⟨b, c⟩ ↦
     ?_⟩)
     obtain ⟨ρ', rfl⟩ := landsIn_opensRange.1 (h.landsIn_of_comp (landsIn_opensRange.2 ⟨_, b.symm⟩))
-    exact ext' _ n ⟨ρ'.hom', K.1 ⟨a, c⟩⟩
+    change map ψ ≫ (map ρ' ≫ hV.fromSpec) = _ at b
+    exact ext' _ n { toRingHom := ρ'.hom', commutes' := K.1 ⟨a, c⟩ }
       ρ (by simpa [← map_comp_assoc, -map_comp] using! congr(PointFn.ofSection · _ $b)) ▸ rfl⟩
 
 @[simp] lemma tangentCoords_zero : tangentCoords z (0 : mk t ⟶ A) = 0 := sub_self _
@@ -133,7 +136,7 @@ lemma HasSignature.of_points [Fintype ι]
   rw [sub_eq_zero.1 (h (_ - _ - ∑ k, q k k) (v · |>.mul_left_eq_zero.1 (by
     simp [sub_mul, Finset.sum_mul]; grind))), map_sum] at u
   exact (exists_of_isUnit_sum u).rec fun k ⟨_, c, u⟩ ↦ ⟨_, ⟨k, c, u⟩, fun a i ↦ by simpa using (
-    congrArg φ (h (_ ⬝ᵥ qᵀ k - _ * _) (by simp_all [← mul_assoc, ← Finset.sum_mul]))), (c.2 *
+    congrArg φ (h (_ ⬝ᵥ qᵀ k - _ * _) (by simp_all [← mul_assoc, ← Finset.sum_mul]))), (c.inv *
     φ ·) ∘ q k, fun i j ↦ by grind [congrArg φ (h (q k k * q i j - q i k * q k j) (by grind)),
     c.val_inv]⟩
 

@@ -12,6 +12,7 @@ import LeanPool.GraphMinor.GM12.Section79
 
 public import LeanPool.GraphMinor.GM15.Section3Crosscap
 public import LeanPool.GraphMinor.GM14.Section9a
+public import LeanPool.GraphMinor.GM10.Section12
 import LeanPool.GraphMinor.Surface.Collar
 
 import LeanPool.GraphMinor.GM12.Section6
@@ -2714,7 +2715,8 @@ private theorem exists_edge_of_isPathBetween {S : Type w} [TopologicalSpace S] {
   obtain ⟨W, _, _, hWE⟩ := hP
   cases W with
   | nil => exact (hne rfl).elim
-  | cons _ _ => exact ⟨_, hWE ▸ List.mem_cons_self⟩
+  | cons h r =>
+    exact ⟨_, hWE.ge (show _ ∈ (GraphWalk.cons h r).edges from List.mem_cons_self)⟩
 
 section
 
@@ -2917,7 +2919,7 @@ private theorem parallel_chord_cap_regions :
       rcases hx_ab with ⟨j, rfl⟩ | ⟨j, rfl⟩
       · exact ⟨⟨j.val, by omega⟩, rfl⟩
       · exact ⟨⟨2 * k - 2 - j.val, by omega⟩, rfl⟩
-    exact hFree_v.subset hT hsub_v
+    exact IsFreeSet.subset hT hFree_v hsub_v
   have hdist_61 : 2 * (k - 1) ≤ d' (e_path j_first) (e_path j_last) :=
     GraphMinor.GM12.theorem_6_1_proof.{w} H' F_Δ Δ (k - 1) θ T d' a b P' e_path j_first j_last
       hS hConn (by omega) (by omega) h2Cell_H' hΔ_oArc hNorm_and_V_FΔ.1 hΔ_disc rfl hNodup_ab

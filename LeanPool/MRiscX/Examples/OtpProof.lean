@@ -37,28 +37,56 @@ def iPre (p k c l : UInt64) :=
 
 
 
+/-- The loop assertion before reading the next plaintext and pad words. -/
+private abbrev otpBeforeLoads (p k c l remaining : UInt64) : MState → Prop :=
+  ⦃(x[3] > 0 ∧ (∀ (i:UInt64),
+    i < l - x[3] → mem[c + i] = mem[p + i] ^^^ mem[k + i])
+    ∧ x[0] = (p + (l - x[3]))
+    ∧ x[1] = (k + (l - x[3]))
+    ∧ x[2] = (c + (l - x[3]))
+    ∧ x[3] ≤ l
+    ∧ x[3] = remaining
+    ∧ iPre p k c l) ∧ ¬⸨terminated⸩ = true⦄
+
 /-- The loop-body Hoare proof (one iteration of the OTP loop), extracted from
 `proof_otp_loop` to keep each proof body within the size gate. -/
-theorem proof_otp_loopBody : ∀ (p k c l : UInt64) (s : MState), s.code = mriscx main: la x 0, p
-          la x 1, k
-          la x 2, c
-          li x 3, l
-      .loop: beqz x 3, finish lw x 5, x 0 lw x 6, x 1 xor x 7, x 5, x 6 sw x 7, x 2 inc x 0
-          inc x 1
-          inc x 2
-          dec x 3
-          j .loop
-      finish: end →
+theorem proof_otp_loopBody : ∀ (p k c l : UInt64) (s : MState), s.code = mriscx
+      main: la x 0, p
+            la x 1, k
+            la x 2, c
+            li x 3, l
+      .loop: beqz x 3, finish
+            lw x 5, x 0
+            lw x 6, x 1
+            xor x 7, x 5, x 6
+            sw x 7, x 2
+            inc x 0
+            inc x 1
+            inc x 2
+            dec x 3
+            j .loop
+      finish:
+    end →
     s.pc = 4 → (s.getRegisterAt 0 = p ∧ s.getRegisterAt 1 = k ∧ s.getRegisterAt 2 = c
           ∧ s.getRegisterAt 3 = l ∧ iPre p k c l) ∧
           ¬s.terminated = true →
-        ∀ (x : UInt64), mriscx main: la x 0, p la x 1, k la x 2, c li x 3, l .loop:
-                beqz x 3, finish lw x 5, x 0 lw x 6, x 1 xor x 7, x 5, x 6 sw x 7, x 2 inc x 0
-                inc x 1
-                inc x 2
-                dec x 3
-                j .loop
-            finish: end
+        ∀ (x : UInt64), mriscx
+            main: la x 0, p
+                  la x 1, k
+                  la x 2, c
+                  li x 3, l
+            .loop: beqz x 3, finish
+                  lw x 5, x 0
+                  lw x 6, x 1
+                  xor x 7, x 5, x 6
+                  sw x 7, x 2
+                  inc x 0
+                  inc x 1
+                  inc x 2
+                  dec x 3
+                  j .loop
+            finish:
+          end
           ⦃x[3] > 0 ∧ (((∀ i < l - x[3], mem[c + i] = mem[p + i] ^^^ mem[k + i]) ∧
                     x[0] = p + (l - x[3]) ∧ x[1] = k + (l - x[3]) ∧ x[2] = c + (l - x[3])
                       ∧ x[3] ≤ l ∧ iPre p k c l) ∧
@@ -76,14 +104,7 @@ theorem proof_otp_loopBody : ∀ (p k c l : UInt64) (s : MState), s.code = mrisc
   unfold hoareTripleUp
   rintro x h_inter h_empty s' h_code' h_pc ⟨h_condition, ⟨h_terminated, h_I⟩, h_var⟩
   -- cut after dec
-  apply S_SEQ (P := ⦃(x[3] > 0 ∧ (∀ (i:UInt64),
-                      i < l - x[3] → mem[c + i] = mem[p + i] ^^^ mem[k + i])
-                    ∧ x[0] = (p + (l - x[3]))
-                    ∧ x[1] = (k + (l - x[3]))
-                    ∧ x[2] = (c + (l - x[3]))
-                    ∧ x[3] ≤ l
-                    ∧ x[3] = x
-                    ∧ iPre p k c l) ∧ ¬⸨terminated⸩ = true⦄)
+  apply S_SEQ (P := otpBeforeLoads p k c l x)
     (R := ⦃ ((∀ (i : UInt64), i < l - x[3] → mem[c + i] = mem[p + i] ^^^ mem[k + i])
         ∧ x[0] = (p + (l - (x[3])))
         ∧ x[1] = (k + (l - (x[3])))
@@ -188,13 +209,7 @@ theorem proof_otp_loopBody : ∀ (p k c l : UInt64) (s : MState), s.code = mrisc
                   ({n:UInt64 | n ≠ 7})
                 ·  -- cut after beqz
                   sapplySSeq''
-                  ⦃(x[3] > 0 ∧ (∀ (i : UInt64), i < l - x[3] →
-                    mem[c + i] = mem[p + i] ^^^ mem[k + i])
-                    ∧ x[0] = (p + (l - (x[3]))) ∧ x[1] = (k + (l - (x[3]))) ∧
-                      x[2] = (c + (l - x[3]))
-                    ∧ x[3] ≤ l
-                    ∧ x[3] = x
-                    ∧ iPre p k c l) ∧ ¬⸨terminated⸩ = true ⦄ , {5} , {6},
+                  (otpBeforeLoads p k c l x) , {5} , {6},
                     ({n:UInt64 | n ≤ 4} ∪ {n:UInt64 | n > 5}),
                     ({n:UInt64 | n ≠ 6})
                   · apply beqz_otp
@@ -235,7 +250,7 @@ theorem proof_otp_loopBody : ∀ (p k c l : UInt64) (s : MState), s.code = mrisc
   · simp_all
   · exact h_code'
   · exact h_pc
-  · simp_all
+  · simp_all [otpBeforeLoads]
 
 /-- The loop branch (program counter 4 to 14) of the One-Time-Pad correctness
 proof, extracted from `proof_otp` to keep each proof body within the size gate. -/

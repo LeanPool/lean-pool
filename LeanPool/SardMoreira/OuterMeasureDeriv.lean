@@ -78,9 +78,11 @@ instance instClosedBallCoveringMeasureOfIsUnifLocDoublingMeasure
     obtain ⟨u, hus, huc, hud, hμ⟩ : ∃ u ⊆ t, u.Countable ∧
         u.PairwiseDisjoint (fun a ↦ closedBall a.1 a.2) ∧
         μ (s \ ⋃ a ∈ u, closedBall a.1 a.2) = 0 := by
-      apply Vitali.exists_disjoint_covering_ae μ s t (scalingConstantOf μ 3) Prod.snd Prod.fst
+      apply Vitali.exists_disjoint_covering_ae μ s t (fun _ ↦ scalingConstantOf μ 3)
+        Prod.snd Prod.fst
       · exact fun _ _ ↦ Subset.rfl
-      · exact fun x hx ↦ measure_mul_le_scalingConstantOf_mul _ (by simp) hx.2.1.2.2.le
+      · exact fun x hx ↦ measure_mul_le_scalingConstantOf_mul μ
+          (by norm_num : (3 : ℝ) ∈ Ioc 0 3) hx.2.1.2.2.le
       · intro x hx
         grw [← ball_subset_interior_closedBall, nonempty_ball]
         exact hx.2.1.2.1
@@ -429,9 +431,11 @@ lemma hasudorffMeasure_image_le_mul {X : Type*} [MetricSpace X] [MeasurableSpace
           rw [← singleton_union, measure_union]
           · simpa
           · exact measurableSet_singleton b
-        _ ≤ μ (closedBall a (nndist a b)) := by
+        _ ≤ μ (closedBall a (nnDist a b)) := by
           gcongr
-          simp [insert_subset_iff, dist_comm]
+          refine insert_subset_iff.mpr
+            ⟨mem_closedBall_self (by positivity), singleton_subset_iff.mpr ?_⟩
+          rw [mem_closedBall, coe_nnDist, dist_comm]
         _ = μBall := by rw [hμ_dim]; simp
       refine absurd ?_ this.not_gt
       exact ENNReal.lt_add_right hμball hμball₀

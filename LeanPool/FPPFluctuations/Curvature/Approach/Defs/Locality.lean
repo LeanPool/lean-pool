@@ -26,7 +26,7 @@ private theorem approach_segment_edges {L : ℕ} {i j : ℤ} {R : Set (Vertex 1)
     {u v : Vertex 1} {π : (latticeGraph 1).Walk u v} (hπ : IsSegmentIn L i j R π) :
     walkEdgeSet π ⊆ regionEdges L i j R := by
   intro e he
-  change e.1 ∈ π.darts.map Dart.edge at he
+  change e.val ∈ π.darts.map Dart.edge at he
   obtain ⟨d, hd, he⟩ := List.mem_map.mp he
   have hedge : (⟨d.edge, d.edge_mem⟩ : Edge 1) = e := Subtype.ext he
   obtain ⟨hn, hlo, hhi⟩ := hedge ▸ hπ.1.1 d hd

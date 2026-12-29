@@ -39,7 +39,7 @@ theorem isEmpty_edgeSet_top_of_card_le_one [Fintype V] (h : Fintype.card V ≤ 1
   constructor
   rintro ⟨e, he⟩
   induction e using Sym2.ind with
-  | h a b =>
+  | mk a b =>
     have hab : a ≠ b := by simpa using he
     exact hab (Fintype.card_le_one_iff.mp h a b)
 
@@ -56,7 +56,7 @@ theorem expo_canonicalPerm_inl_lt [Fintype V] (f : V ≃ Fin n)
     (e : (⊤ : SimpleGraph V).edgeSet) : expo f (canonicalPerm f) (Sum.inl e) < n := by
   obtain ⟨e, he⟩ := e
   induction e using Sym2.ind with
-  | h a b =>
+  | mk a b =>
     have hab : a ≠ b := by simpa using he
     have hfab : f a ≠ f b := fun h => hab (f.injective h)
     rw [expo_inl, canonicalPerm_apply, canonicalPerm_apply]

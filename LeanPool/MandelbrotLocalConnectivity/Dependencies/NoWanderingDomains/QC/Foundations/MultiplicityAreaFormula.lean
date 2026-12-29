@@ -169,7 +169,7 @@ private theorem extTuple_apply {n : ℕ} (l : Fin (n + 1) → ℚ) (i : ℕ) (hi
 /-- The variation-sum associated to a finite rational partition `P = ⟨n, l⟩`. -/
 private noncomputable def partSum (slice : ℝ → ℝ → ℝ) {a c : ℝ} (P : RatPart a c) (y : ℝ) : ℝ≥0∞ :=
   ∑ i ∈ Finset.range P.1,
-    edist (slice y ((extTuple P.2.1 (i + 1) : ℝ))) (slice y ((extTuple P.2.1 i : ℝ)))
+    edist (slice y ((extTuple P.2.val (i + 1) : ℝ))) (slice y ((extTuple P.2.val i : ℝ)))
 
 /-- The countable rational variation. -/
 private noncomputable def Vrat (slice : ℝ → ℝ → ℝ) (a c : ℝ) (y : ℝ) : ℝ≥0∞ :=
@@ -381,10 +381,10 @@ private theorem eVariationOn_le_Vrat {slice : ℝ → ℝ → ℝ}
     apply Finset.sum_congr rfl
     intro i hi
     rw [Finset.mem_range, hPfst] at hi
-    have hPl : P.2.1 = l := rfl
-    have e1 : extTuple P.2.1 (i + 1) = v (i + 1) := by
+    have hPl : P.2.val = l := rfl
+    have e1 : extTuple P.2.val (i + 1) = v (i + 1) := by
       rw [hPl, extTuple_apply l (i + 1) (by omega)]
-    have e2 : extTuple P.2.1 i = v i := by
+    have e2 : extTuple P.2.val i = v i := by
       rw [hPl, extTuple_apply l i (by omega)]
     rw [e1, e2, edist_dist, Real.dist_eq]
   calc ε < ENNReal.ofReal εr := hεr_lt
@@ -697,7 +697,7 @@ theorem encard_le_tsum_inter {A : Set ℝ} {V : ℕ → Set ℝ} (hcov : A ⊆ �
     (A.encard : ℝ≥0∞) ≤ ∑' n, ((A ∩ V n).encard : ℝ≥0∞) := by
   -- surjection (Σ n, ↥(A ∩ V n)) → ↥A.
   have hsurj : Function.Surjective
-      (fun p : (Σ n : ℕ, (A ∩ V n : Set ℝ)) => (⟨p.2.1, p.2.2.1⟩ : A)) := by
+      (fun p : (Σ n : ℕ, (A ∩ V n : Set ℝ)) => (⟨p.2.val, p.2.property.1⟩ : A)) := by
     rintro ⟨x, hx⟩
     obtain ⟨i, hi⟩ := Set.mem_iUnion.mp (hcov hx)
     exact ⟨⟨i, ⟨x, hx, hi⟩⟩, rfl⟩

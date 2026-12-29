@@ -114,7 +114,7 @@ private lemma parseval_finite {E : Finset ℕ} (b : ℕ → ℂ) :
   have hPcont_eq : ∀ t : AddCircle T, (Pcont : AddCircle T → ℂ) t =
       ∑ n ∈ E, b n * (AddCircle.fourier (n : ℤ)) t := by
     intro t
-    simp [Pcont, FunLike.coe_sum, FunLike.coe_smul, smul_eq_mul]
+    simp [Pcont, smul_eq_mul]
   calc circleNormSq (fun t : AddCircle T => ∑ n ∈ E, b n * (AddCircle.fourier (n : ℤ)) t)
       = ∫ t : AddCircle T, ‖(↑↑PLp : AddCircle T → ℂ) t‖ ^ 2
           ∂AddCircle.haarAddCircle := by

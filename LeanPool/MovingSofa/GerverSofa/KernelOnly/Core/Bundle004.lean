@@ -263,7 +263,7 @@ def fullCData : List (List ℚ) := [
 /-- Interpret rational row lists as a square matrix, using zero for missing entries. -/
 def listMatrix {n : Nat} (rows : List (List ℚ)) :
     Matrix (Fin n) (Fin n) ℚ :=
-  fun i j => ExactReplay.getQ (ExactReplay.getRow rows i.1) j.1
+  fun i j => ExactReplay.getQ (ExactReplay.getRow rows i.val) j.val
 
 /-- The rational midpoint of a selected interval coordinate. -/
 def boxMid (box : List RatInterval) (i : Nat) : ℚ :=
@@ -278,12 +278,12 @@ def boxRad (box : List RatInterval) (i : Nat) : ℚ :=
 /-- Map normalized coordinates to the given box using its midpoints and radii. -/
 def affineFromBox {n : Nat} (box : List RatInterval)
     (u : Fin n → ℝ) : Fin n → ℝ :=
-  fun i => (boxMid box i.1 : ℝ) + (boxRad box i.1 : ℝ) * u i
+  fun i => (boxMid box i.val : ℝ) + (boxRad box i.val : ℝ) * u i
 
 /-- Subtract each box midpoint and divide by its coordinate radius. -/
 def normalizeToBox {n : Nat} (box : List RatInterval)
     (x : Fin n → ℝ) : Fin n → ℝ :=
-  fun i => (x i - (boxMid box i.1 : ℝ)) / (boxRad box i.1 : ℝ)
+  fun i => (x i - (boxMid box i.val : ℝ)) / (boxRad box i.val : ℝ)
 
 /-- The coordinate box with interval `[-1, 1]` in every dimension. -/
 def unitBox {n : Nat} : Fin n → IntervalRat :=
@@ -299,7 +299,7 @@ def zeroCenter {n : Nat} : Fin n → ℚ := fun _ => 0
 def scaledPreconditioner {n : Nat}
     (box : List RatInterval) (rows : List (List ℚ)) :
     Matrix (Fin n) (Fin n) ℚ :=
-  fun i j => (boxRad box i.1)⁻¹ * listMatrix rows i j
+  fun i j => (boxRad box i.val)⁻¹ * listMatrix rows i j
 
 /-- The preconditioner for the normalized four-dimensional system. -/
 def reducedY : Matrix (Fin 4) (Fin 4) ℚ :=
@@ -705,7 +705,7 @@ theorem newtonMap_fderiv_matrix_const {n : Nat}
   rw [map_sub, LinearMap.toMatrix'_one, LinearMap.toMatrix'_comp]
   have hmatY : LinearMap.toMatrix' (matrixCLM Y).toLinearMap = Y := by
     change LinearMap.toMatrix' (Matrix.mulVecLin Y) = Y
-    exact LinearMap.toMatrix'_toLin' Y
+    exact Matrix.toMatrix'_mulVecLin Y
   rw [hmatY]
   rfl
 
@@ -840,7 +840,7 @@ def reducedExprList : List E :=
 
 /-- Select an equation from the reduced four-dimensional expression system. -/
 def reducedExpr (i : Fin 4) : E :=
-  reducedExprList.getD i.1 (ec 0)
+  reducedExprList.getD i.val (ec 0)
 
 /-! ## Direct 22D -/
 
@@ -965,7 +965,7 @@ def fullExprList : List E :=
 
 /-- Select one equation from the full Romik expression system. -/
 def fullExpr (i : Fin 22) : E :=
-  fullExprList.getD i.1 (ec 0)
+  fullExprList.getD i.val (ec 0)
 
 /-- Purely syntactic support checks for the Gerver expression fragment. -/
 theorem reducedExpr_supported :
@@ -1364,8 +1364,8 @@ theorem full_systemEval_eq (u : Fin 22 → ℝ) :
 
 theorem reduced_box_strict :
     ∀ i : Fin 4,
-      (ExactReplay.getI ExactReplay.reducedInputBox i.1).lo <
-      (ExactReplay.getI ExactReplay.reducedInputBox i.1).hi := by
+      (ExactReplay.getI ExactReplay.reducedInputBox i.val).lo <
+      (ExactReplay.getI ExactReplay.reducedInputBox i.val).hi := by
   intro i
   fin_cases i <;>
     norm_num [ExactReplay.reducedInputBox, CertificateManifest.x4,
@@ -1373,8 +1373,8 @@ theorem reduced_box_strict :
 
 theorem full_box_strict :
     ∀ i : Fin 22,
-      (ExactReplay.getI ExactReplay.fullInputBox i.1).lo <
-      (ExactReplay.getI ExactReplay.fullInputBox i.1).hi := by
+      (ExactReplay.getI ExactReplay.fullInputBox i.val).lo <
+      (ExactReplay.getI ExactReplay.fullInputBox i.val).hi := by
   intro i
   fin_cases i <;>
     norm_num [ExactReplay.fullInputBox, CertificateManifest.z22,
@@ -1462,7 +1462,7 @@ theorem reducedAffine_mem {u : Fin 4 → ℝ}
   simpa [reducedAffine, affineFromBox, boxMid, boxRad,
     ExactReplay.getI, ExactReplay.zeroI, RatInterval.point] using
     affine_mem_interval
-      (ExactReplay.getI ExactReplay.reducedInputBox i.1)
+      (ExactReplay.getI ExactReplay.reducedInputBox i.val)
       (reduced_box_strict i) (u i) (by
         simpa [unitBox, IntervalRat.mem_def] using hu i)
 
@@ -1475,7 +1475,7 @@ theorem fullAffine_mem {u : Fin 22 → ℝ}
   simpa [fullAffine, affineFromBox, boxMid, boxRad,
     ExactReplay.getI, ExactReplay.zeroI, RatInterval.point] using
     affine_mem_interval
-      (ExactReplay.getI ExactReplay.fullInputBox i.1)
+      (ExactReplay.getI ExactReplay.fullInputBox i.val)
       (full_box_strict i) (u i) (by
         simpa [unitBox, IntervalRat.mem_def] using hu i)
 
@@ -1486,7 +1486,7 @@ theorem reducedNormalize_mem {x : Fin 4 → ℝ}
   intro i
   have hi := henc.2 i
   have h := normalize_mem_unit
-    (ExactReplay.getI ExactReplay.reducedInputBox i.1)
+    (ExactReplay.getI ExactReplay.reducedInputBox i.val)
     (reduced_box_strict i) (x i) hi
   simpa [reducedNormalize, normalizeToBox, boxMid, boxRad, unitBox,
     IntervalRat.mem_def] using h
@@ -1497,7 +1497,7 @@ theorem reducedAffine_normalize (x : Fin 4 → ℝ) :
   simpa [reducedAffine, reducedNormalize, affineFromBox, normalizeToBox,
     boxMid, boxRad] using
       affine_normalize_coord
-        (ExactReplay.getI ExactReplay.reducedInputBox i.1)
+        (ExactReplay.getI ExactReplay.reducedInputBox i.val)
         (reduced_box_strict i) (x i)
 
 end PartALeanCert
@@ -2212,7 +2212,7 @@ def fullPointCacheList : List IntervalRat := [
 
 /-- Select a cached center evaluation of a full-system equation. -/
 def fullPointCache (i : Fin 22) : IntervalRat :=
-  fullPointCacheList.getD i.1 (IntervalRat.singleton 0)
+  fullPointCacheList.getD i.val (IntervalRat.singleton 0)
 
 /-- The full Newton image enclosure computed with cached center evaluations. -/
 def fullImageCachedQ (i : Fin 22) : IntervalRat :=

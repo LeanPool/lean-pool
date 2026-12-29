@@ -1821,7 +1821,6 @@ private def candidate21FastShiftMask155MultipleStartPackedChunk1 : List ℕ :=
       0x00000000000000000000001df400000001df00000000000000000ef7de800000]]
 
 private def candidate21FastShiftMask155MultipleStartPacked : Array ℕ :=
-
     (candidate21FastShiftMask155MultipleStartPackedChunk0 ++
       candidate21FastShiftMask155MultipleStartPackedChunk1).toArray
 private def candidate21FastShiftMask155MultipleStart (r : Fin 5244) : ℕ :=

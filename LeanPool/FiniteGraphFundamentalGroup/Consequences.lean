@@ -199,6 +199,7 @@ noncomputable def graphFundamentalGroupFreeAbelianizationEquiv
     [WeaklyConnected V] (root : V) :
     Additive (Group.Abelianization (graphFundamentalGroup root)) ≃+
       FreeAddCommGroup (Fin (cycleRank (V := V))) :=
-  MulEquiv.toAdditive (graphFundamentalGroupAbelianizationEquiv root)
+  (MulEquiv.toAdditive (graphFundamentalGroupAbelianizationEquiv root)).trans
+    FreeAddCommGroup.freeAddCommGroupEquivAdditive.symm
 
 end FiniteGraphFreeGroup

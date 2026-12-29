@@ -124,7 +124,7 @@ theorem ker_restrictTo (B : Finset (Edge G)) :
     simpa [restrictTo] using this
   · intro h
     funext e
-    simp [restrictTo, h e.1 e.2]
+    simp [restrictTo, h e.val e.property]
 
 omit [DecidableEq V] [DecidableRel G.Adj] [Fintype V] in
 theorem vanishOn_anti {A B : Finset (Edge G)} (h : A ⊆ B) : vanishOn G B ≤ vanishOn G A :=
@@ -347,7 +347,7 @@ theorem finrank_vanishOn (B : Finset (Edge G)) :
     intro g
     refine ⟨fun e => if h : e ∈ B then g ⟨e, h⟩ else 0, ?_⟩
     funext e
-    simp [restrictTo, e.2]
+    simp [restrictTo, e.property]
   rw [hsurj, finrank_top, ker_restrictTo] at h
   simp only [Module.finrank_fintype_fun_eq_card, Fintype.card_coe] at h
   omega
@@ -710,7 +710,7 @@ theorem edgeBoundary_enclosed_subset (D : Finset V) (Y : Finset (Edge G)) :
   have hadj : (G.deleteEdges (Subtype.val '' (Y : Set (Edge G)))).Adj a b := by
     rw [SimpleGraph.deleteEdges_adj]
     refine ⟨?_, ?_⟩
-    · have := e.2
+    · have := e.property
       rw [hab, SimpleGraph.mem_edgeSet] at this
       exact this
     · rintro ⟨e', he', he'eq⟩
@@ -784,8 +784,8 @@ def monoVars (m : Monomial G) : Finset (Edge G) := m.image Prod.fst
 
 /-- Support of an item. -/
 def itemSupp : Item G M0 φ → Finset (Edge G)
-  | Sum.inl (m, _) => monoVars G m.1
-  | Sum.inr c => c.1.supp
+  | Sum.inl (m, _) => monoVars G m.val
+  | Sum.inr c => c.val.supp
 
 /-- `U(I)`. -/
 def itemUnion (I : Finset (Item G M0 φ)) : Finset (Edge G) := I.biUnion (itemSupp G M0 φ)
@@ -898,7 +898,7 @@ theorem two_kept_le_rank (hφ : WellFormed G φ) (J : Finset (Item G M0 φ)) :
     obtain ⟨i, hi, he⟩ := Finset.mem_biUnion.mp he
     rcases i with p | c
     · simp [FR] at hi
-    · exact Finset.mem_biUnion.mpr ⟨c.1, c.2, he⟩
+    · exact Finset.mem_biUnion.mpr ⟨c.val, c.property, he⟩
   have hind : (linRankFn G).Indep Kφ := (linRankFn G).indep_subset hφ.2 hKΦ
   have hcard : Kφ.card = 2 * FR.card := by
     rw [Finset.card_biUnion]
@@ -907,13 +907,13 @@ theorem two_kept_le_rank (hφ : WellFormed G φ) (J : Finset (Item G M0 φ)) :
       · intro i hi
         rcases i with p | c
         · simp [FR] at hi
-        · exact Finset.card_pair c.1.ne
+        · exact Finset.card_pair c.val.ne
     · intro i hi j hj hij
       rcases i with p | c
       · simp [FR] at hi
       rcases j with p' | c'
       · simp [FR] at hj
-      exact hφ.1 c.1 c.2 c'.1 c'.2 (fun h => hij (by rw [Subtype.ext h]))
+      exact hφ.1 c.val c.property c'.val c'.property (fun h => hij (by rw [Subtype.ext h]))
   have hm := (linRankFn G).mono _ _ hKX
   unfold RankFn.Indep at hind
   change 2 * FR.card ≤ _
@@ -986,27 +986,27 @@ two representatives (one per copy), discarded old clauses one. -/
 theorem joint_representatives (J : Finset (Item G M0 φ))
     (hJ : ∀ I, deficiency G M0 φ I ≤ deficiency G M0 φ J) :
     ∃ rep : {i // i ∈ allItems G M0 φ \ J} → Edge G, Function.Injective rep ∧
-      (∀ i, rep i ∈ itemSupp G M0 φ i.1) ∧
+      (∀ i, rep i ∈ itemSupp G M0 φ i.val) ∧
       ((linRankFn G).contract (itemUnion G M0 φ J)).Indep
         ((allItems G M0 φ \ J).attach.image rep) ∧
       Disjoint ((allItems G M0 φ \ J).attach.image rep) (itemUnion G M0 φ J) := by
   obtain ⟨f, hinj, hmem, hind⟩ := ((linRankFn G).contract (itemUnion G M0 φ J)).rado
-    (fun i : {i // i ∈ allItems G M0 φ \ J} => itemSupp G M0 φ i.1) (by
+    (fun i : {i // i ∈ allItems G M0 φ \ J} => itemSupp G M0 φ i.val) (by
       intro I'
       have h := hall_outside G J hJ (I'.map (Function.Embedding.subtype _)) (by
         rw [Finset.disjoint_left]
         intro i hi hiJ
         obtain ⟨i', _, rfl⟩ := Finset.mem_map.mp hi
-        exact (Finset.mem_sdiff.mp i'.2).2 hiJ)
+        exact (Finset.mem_sdiff.mp i'.property).2 hiJ)
       have hb : (I'.map (Function.Embedding.subtype _)).biUnion (itemSupp G M0 φ) =
-          I'.biUnion (fun i => itemSupp G M0 φ i.1) := by
+          I'.biUnion (fun i => itemSupp G M0 φ i.val) := by
         ext e
         simp only [Finset.mem_biUnion, Finset.mem_map, Function.Embedding.subtype_apply]
         constructor
         · rintro ⟨_, ⟨i', hi', rfl⟩, he⟩
           exact ⟨i', hi', he⟩
         · rintro ⟨i', hi', he⟩
-          exact ⟨i'.1, ⟨i', hi', rfl⟩, he⟩
+          exact ⟨i'.val, ⟨i', hi', rfl⟩, he⟩
       unfold itemUnion at h
       rw [hb, Finset.card_map] at h
       exact h)
@@ -1120,7 +1120,8 @@ theorem card_kept_le {M0 : Finset (Monomial G)} {φ : Finset (PairClause G)}
     (φ.filter (fun c => ∃ hc : c ∈ φ, (Sum.inr ⟨c, hc⟩ : Item G M0 φ) ∈ J)).card ≤
       keptCount G J := by
   set KC := φ.filter (fun c => ∃ hc : c ∈ φ, (Sum.inr ⟨c, hc⟩ : Item G M0 φ) ∈ J)
-  let f : {c // c ∈ KC} → Item G M0 φ := fun c => Sum.inr ⟨c.1, (Finset.mem_filter.mp c.2).1⟩
+  let f : {c // c ∈ KC} → Item G M0 φ := fun c =>
+    Sum.inr ⟨c.val, (Finset.mem_filter.mp c.property).1⟩
   have hf : Function.Injective f := by
     intro c c' h
     simp only [f, Sum.inr.injEq, Subtype.mk.injEq] at h
@@ -1128,7 +1129,7 @@ theorem card_kept_le {M0 : Finset (Monomial G)} {φ : Finset (PairClause G)}
   have hsub : KC.attach.image f ⊆ J.filter (fun i => i.isRight = true) := by
     intro i hi
     obtain ⟨c, -, rfl⟩ := Finset.mem_image.mp hi
-    obtain ⟨-, hc, hJ⟩ := Finset.mem_filter.mp c.2
+    obtain ⟨-, hc, hJ⟩ := Finset.mem_filter.mp c.property
     exact Finset.mem_filter.mpr ⟨hJ, rfl⟩
   have := Finset.card_le_card hsub
   rw [Finset.card_image_of_injective _ hf, Finset.card_attach] at this
@@ -1301,14 +1302,14 @@ theorem exists_compressed_house (χ : V → ZMod 2) (D : Finset V)
     fun c hc => Finset.mem_sdiff.mpr ⟨mem_allItems G _, hc⟩
   set Wd := M0.attach.filter (fun m => (Sum.inl (m, 0) : Item G M0 φ) ∉ J) with hWd
   let pr : {w // w ∈ Wd} → Fin 2 → Edge G := fun w k =>
-    rep ⟨Sum.inl (w.1, k), hout w.1 k (Finset.mem_filter.mp w.2).2⟩
+    rep ⟨Sum.inl (w.val, k), hout w.val k (Finset.mem_filter.mp w.property).2⟩
   have hpr_ne : ∀ w, pr w 0 ≠ pr w 1 := by
     intro w heq
     have := hinj heq
     simp only [Subtype.mk.injEq, Sum.inl.injEq, Prod.mk.injEq] at this
     exact absurd this.2 (by decide)
   let newOf : {w // w ∈ Wd} → PairClause G := fun w =>
-    ⟨pr w 0, pr w 1, litVal G w.1.1 (pr w 0), litVal G w.1.1 (pr w 1), hpr_ne w⟩
+    ⟨pr w 0, pr w 1, litVal G w.val.val (pr w 0), litVal G w.val.val (pr w 1), hpr_ne w⟩
   set newCl := Wd.attach.image newOf with hnewCl
   set keptCl := φ.filter (fun c => ∃ hc : c ∈ φ, (Sum.inr ⟨c, hc⟩ : Item G M0 φ) ∈ J)
     with hkeptCl

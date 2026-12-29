@@ -43,7 +43,7 @@ variable {Φ} {K : Type} [Field K] [CharZero K] [Fintype Φ] {n} [∀ τ : Φ, F
 that agree on all S_κ(g)ev, g in ∏_τ GL(n_τ,K), with ev the evaluation vector at the
 permutation array of the enumerations e, are equal. -/
 lemma PolyRep.ext_schur_weylEval {M} [AddCommGroup M] [Module K M] {L L' : _ →ₗ[K] M} (h :
-  ∀ (g : ∀ _, GL _ K) v, v = schur κ (g · |>.1) *ᵥ weylEval n κ (permArray e) → L v = L' v) : L =
+  ∀ (g : ∀ _, GL _ K) v, v = schur κ (g · |>.val) *ᵥ weylEval n κ (permArray e) → L v = L' v) : L =
   L' := ext_weylEval 1 fun y _ _ ↦ h
   (fun τ ↦ ((isUnit_submatrix_equiv (rowPos n τ).symm (e τ).symm).1 (by simp_all [detPow, minor,
   det_apply, isUnit_iff_isUnit_det, prod_eq_zero_iff])).unit) _ (schur_squarePart_mulVec ..).symm
@@ -258,7 +258,17 @@ lemma PolyRep.exists_int_duality_matrix : ∃ J, ∀ R [CommRing R] g, (∀ τ, 
       minor, Function.comp_apply, map_prod, smul_eq_mul, map_pow, H, Function.Embedding.coeFn_mk,
       aeval_eq_eval, mul_pow, prod_mul_distrib, ↓prod_pow_eq_pow_sum, sum_const, card_univ,
       Fintype.card_fin]
-    congr with <;> congr with ⟨⟨⟩⟩ <;> simp
+    congr with <;> congr with ⟨⟨⟩⟩
+    all_goals
+      first
+      | simp; done
+      | simp only [le_add_iff_nonneg_left, zero_le, inf_of_le_left, mul_one]
+    rename_i τ m hm
+    have only_zero : (Finset.univ.filter fun j : Fin (m + 1) ↦ 0 = j.val) = {0} := by
+      ext j
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
+      exact eq_comm.trans Fin.val_eq_zero_iff
+    rw [only_zero, Finset.card_singleton, Nat.mul_one]
 
 /-- Duality: for e' reversing the enumerations e and κ'_τ(h) = κ_τ(|n_τ|−h), 1≤h<|n_τ|, some
 unimodular integer matrix J has JᵀG_κJ = G_κ' and, over characteristic zero fields, J ev_e =
@@ -429,7 +439,7 @@ variable {n N : Φ → _} [∀ τ, Fintype (n τ)] [∀ τ, Fintype (N τ)] (ι 
 /-- The property of A that every complex matrix T with Tρ_{κ,e}(diag(g,1)) = ρ_{κ₀,e₀}(g)T for
 all tuples g of unitary matrices (ρ = `weylRep`) is a scalar multiple of A. -/
 def SpansBranchingMaps := ∀ T, (∀ g : ∀ _, GL _ ℂ, (∀ τ, (g τ).valᴴ * (g τ).val = 1) → ∃ x,
-    (∀ τ, (x τ).val = blockScalar ι (g · |>.1) 1 τ) ∧ T * weylRep κ e x = weylRep κ₀ e₀ g * T) →
+    (∀ τ, (x τ).val = blockScalar ι (g · |>.val) 1 τ) ∧ T * weylRep κ e x = weylRep κ₀ e₀ g * T) →
   ∃ a : ℂ, T = a • A
 
 open Norms.L2Operator
@@ -681,7 +691,7 @@ lemma exists_branching_matrix κ₀ q (e e₀ : Φ → ℤ) (k : γ + κ' = κ) 
   ∀ h ∈ Ioo 0 (rankAt n τ), κ₀ τ h = κ' τ h + γ τ (h + 1)) (hq : ∀ τ, ∀ i < q, κ' τ i = 0) (h₁ :
   ∀ τ, e₀ τ = e τ + κ' τ (rankAt n τ)) : ∃ br : Matrix (WeylIndexFam n κ₀) (WeylIndexFam N κ) ℤ,
   (∀ R [Field R] [CharZero R] g (s : Φ → Rˣ) x, (∀ τ, (x τ).val = blockScalar ι
-  (g · |>.1) (s · |>.1) τ) → br.map (@Int.cast R _) * weylRep κ e x = (∏ τ,
+  (g · |>.val) (s · |>.val) τ) → br.map (@Int.cast R _) * weylRep κ e x = (∏ τ,
   s τ ^ (diagramWeight (rankAt N) γ (τ, 0) + e τ)) • (weylRep κ₀ e₀ g * br.map (@Int.cast R _))) ∧
   (∀ L, ∑ τ, ∑ h ∈ Ico q (rankAt n τ), h * κ₀ τ h ≤ L → ∀ ξ, weylNormSq (br.map (↑) *ᵥ ξ) ≤
   ((L ^ L) ^ 3) ^ 2 * weylNormSq ξ) ∧ SpansBranchingMaps ι e₀ e (br.map (↑)) := by
@@ -718,7 +728,7 @@ lemma exists_branching_matrix κ₀ q (e e₀ : Φ → ℤ) (k : γ + κ' = κ) 
       (toLin'.injective (ext_schur_weylEval _ fun g ↦ by simpa [mulVec_mulVec _ weylGramOver,
         (hv (x ᵥ* T) fun g l ↦ by simp [hT, h, dotProduct_mulVec,
         (by simpa [vecMul_schur_eq_iff, x, G₀] using rowSubst_weylKernel_permArray _ _ l :
-        x ᵥ* schur _ g = (_ : ℂ) • x)])] using (hT (g · |>.1.transpose)).symm)))
+        x ᵥ* schur _ g = (_ : ℂ) • x)])] using (hT (g · |>.val.transpose)).symm)))
     exact ⟨_, sub_eq_zero.1 (top _ (fun g ↦ by ext; simpa [map_sub, D, E] using
       (zariski_dense_unitary g (D (genericMatrixAt ℂ _) (T.map C) _ _) fun g u ↦
       (l (⟨_, _, mul_eq_one_symm <| u ·, u _⟩) u).elim fun x ⟨y,

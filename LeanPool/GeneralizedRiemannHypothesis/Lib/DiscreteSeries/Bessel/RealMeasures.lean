@@ -183,7 +183,7 @@ Bessel subgroup. If the remaining free entries are injective on S and carry ν t
 measure, ν is a σ-finite Haar measure, bi-invariant and inversion invariant. -/
 lemma IsUnimodularHaar.of_freeEntries (hp : ∀ a i, p (a, i) ↔ ¬P (.inl a) i ∧ level i < 2 * 𝔰.ϱ - a)
     (n : besselS ≤ normalizer S.carrier) (l : S ≤ besselU) {ν : Measure S} (hi : Injective fun u :
-  S ↦ freeEntries p u) (v : MeasurePreserving (freeEntries p ·.1) ν) : IsUnimodularHaar ν := by
+  S ↦ freeEntries p u) (v : MeasurePreserving (freeEntries p ·.val) ν) : IsUnimodularHaar ν := by
   have := isClosed_of_entries_eq_one hS; have := this.polishSpace
   have : (haar : Measure S).IsMulRightInvariant := ⟨fun ⟨g, m⟩ ↦ by simpa using!
     ((measurePreserving_conj_bessel hS n (mem_unitriGroup_of_mem_besselU (l (inv_mem m)))).mul_left
@@ -377,7 +377,8 @@ private lemma measurePreserving_freeEntries_besselHaar₀ :
 /-- The free entries determine an element of the frame-fixing unipotent group and carry its Haar
 measure to Lebesgue measure. -/
 lemma besselHaar₀_spec : (Injective fun u : (𝔰.middleGram 1).besselU0 ↦
-    freeEntries IsFreeEntry₀ u.val.val.val) ∧ MeasurePreserving (freeEntries IsFreeEntry₀ ·.1.1.1)
+    freeEntries IsFreeEntry₀ u.val.val.val) ∧
+        MeasurePreserving (freeEntries IsFreeEntry₀ ·.val.val.val)
     𝔰.besselHaar₀ :=
   ⟨injective_freeEntries_besselU0, measurePreserving_freeEntries_besselHaar₀⟩
 
@@ -448,13 +449,15 @@ Lebesgue measure.
 
 Known result: Bessel subgroup of a real unitary group: coordinates, Haar measure, Bessel
 functions. -/
-lemma measurePreserving_freeEntries_besselHaar : MeasurePreserving (freeEntries IsFreeEntry ·.1.1.1)
+lemma measurePreserving_freeEntries_besselHaar : MeasurePreserving (freeEntries IsFreeEntry
+    ·.val.val.val)
   𝔰.besselHaar := by refine (.map_of_comp (((((volume_measurePreserving_piCongrLeft _
   (.ofBijective (Subtype.coind ((fun y ↦ (y.val.1.castPred (by grind), 𝔰.besselFrame y.val.2)) ⊕ᵥ
   (↑)) ?_) ?_)).symm.trans (volume_measurePreserving_sumPiEquivProdPi _)).prod (.id _)).trans (e :=
   .prodCongr _ (.refl _)) volume_preserving_prodAssoc).comp_left_iff.1 (.congr (.skew_product
   (.id _) ?_ (.of_forall fun x ↦ (exists_measurePreserving_freeEntries mem_besselU0_iff_apply
-  (by simp; lia) (liftUnitri_mem_besselU x)).elim fun _ t ↦ congr(map $(funext (t.2 _ ·.2)) _).trans
+  (by simp; lia) (liftUnitri_mem_besselU x)).elim fun _ t ↦
+  congr(map $(funext (t.2 _ ·.property)) _).trans
   (t.1.comp besselHaar₀_spec.2).map_eq)) ?_ (.of_forall fun x ↦ Prod.ext (funext fun y ↦
   .trans ?_ (congr($(frameMatrix_mul (liftUnitri_mem_besselU x.1)) y.val.1 y.val.2).symm.trans (by
   erw [frameMatrix, submatrix_apply, besselFrame_castSucc ⟨_, _⟩]; rfl))) rfl))) ?_ ?_) <;> first

@@ -341,6 +341,29 @@ private theorem disc_complements_reverse_containment
   rw [hE₁'_compl, hE₂'_int]
   exact compl_subset_compl.mpr hE₂_in_E₁
 
+private theorem isClosedDisc_pair {Z : Type*} [TopologicalSpace Z] {D₁ D₂ : Set Z}
+    (hD₁ : IsClosedDisc D₁) (hD₂ : IsClosedDisc D₂) (i : Fin 2) : IsClosedDisc (![D₁, D₂] i) := by
+  fin_cases i
+  · exact hD₁
+  · exact hD₂
+
+private theorem pairwise_disjoint_pair {Z : Type*} {D₁ D₂ : Set Z} (h : Disjoint D₁ D₂) :
+    Pairwise (fun i k : Fin 2 => Disjoint (![D₁, D₂] i) (![D₁, D₂] k)) := fun i k hik => by
+  fin_cases i <;> fin_cases k
+  · exact (hik rfl).elim
+  · exact h
+  · exact h.symm
+  · exact (hik rfl).elim
+
+private theorem image_subset_discInt_of_injective {Y Z : Type*} [TopologicalSpace Y]
+    [TopologicalSpace Z] {f : Y → Z} (hf : Injective f) {A E : Set Y}
+    (hE : discBd (f '' E) = f '' discBd E) (hA : A ⊆ discInt E) : f '' A ⊆ discInt (f '' E) := by
+  rintro _ ⟨y, hy, rfl⟩
+  refine ⟨⟨y, (hA hy).1, rfl⟩, ?_⟩
+  rw [hE]
+  rintro ⟨y', hy', heq⟩
+  exact (hA hy).2 (hf heq ▸ hy')
+
 /-- Capping both cuffs `C₁, C₂` of a cylinder `S : Type u` yields a sphere `Z : Type u` and nested
 closed discs `D₁ ⊆ discInt E₂`, `E₂ ⊆ discInt E₁`, `Disjoint E₁ D₂` (with complementary closed discs
 `E₁' = (discInt E₁)ᶜ` and `E₂' = (discInt E₂)ᶜ` satisfying `D₂ ⊆ discInt E₁'`, `E₁' ⊆ discInt E₂'`,
@@ -497,17 +520,8 @@ theorem exists_sphere_cap_and_nested_discs {S : Type u} [TopologicalSpace S]
         rw [hcap₂.inter_eq]
         exact ⟨_, ⟨c, hc, rfl⟩, rfl⟩
       exact h3.2
-  have hP₂ : ∀ i : Fin 2, IsClosedDisc (![D₁, D₂] i) := fun i => by
-    fin_cases i
-    · exact hD₁
-    · exact hD₂
-  have hP₂_disj : Pairwise (fun i k : Fin 2 => Disjoint (![D₁, D₂] i) (![D₁, D₂] k)) := fun i k hik
-    => by
-    fin_cases i <;> fin_cases k
-    · exact (hik rfl).elim
-    · exact hD₁D₂_disj
-    · exact hD₁D₂_disj.symm
-    · exact (hik rfl).elim
+  have hP₂ := isClosedDisc_pair hD₁ hD₂
+  have hP₂_disj := pairwise_disjoint_pair hD₁D₂_disj
   have hrange_eq : range j = discComplement ![D₁, D₂] := by
     exact cylinder_range_is_disc_complement (S := S) (C₁ := C₁) (C₂ := C₂) Z j D₁ D₂ hCS_Z hbD₁_eq
       hbD₂_eq hunion hinter₁ hinter₂ hP₂ hP₂_disj
@@ -522,20 +536,10 @@ theorem exists_sphere_cap_and_nested_discs {S : Type u} [TopologicalSpace S]
   have hbE₂_eq : discBd E₂ = j '' F₂ := by
     rw [hbE₂, hbE₂_Y, image_image]
     rfl
-  have hD₁_in_E₂ : D₁ ⊆ discInt E₂ := by
-    rintro _ ⟨y, hyD₁', rfl⟩
-    have hy_in := hD₁'_in_E₂ hyD₁'
-    refine ⟨⟨y, hy_in.1, rfl⟩, ?_⟩
-    rw [hbE₂]
-    rintro ⟨y', hy', heq⟩
-    exact hy_in.2 (hj₂.injective heq ▸ hy')
-  have hE₂_in_E₁ : E₂ ⊆ discInt E₁ := by
-    rintro _ ⟨y, hyE₂, rfl⟩
-    have hy_in := hE₂_Y_in_E₁ hyE₂
-    refine ⟨⟨y, hy_in.1, rfl⟩, ?_⟩
-    rw [hbE₁]
-    rintro ⟨y', hy', heq⟩
-    exact hy_in.2 (hj₂.injective heq ▸ hy')
+  have hD₁_in_E₂ : D₁ ⊆ discInt E₂ :=
+    image_subset_discInt_of_injective hj₂.injective hbE₂ hD₁'_in_E₂
+  have hE₂_in_E₁ : E₂ ⊆ discInt E₁ :=
+    image_subset_discInt_of_injective hj₂.injective hbE₁ hE₂_Y_in_E₁
   have hE₁_disj_D₂ : Disjoint E₁ D₂ := by
     rw [disjoint_left]
     rintro _ ⟨y, hyE₁, rfl⟩ hzD₂
@@ -587,6 +591,19 @@ theorem _root_.GraphMinor.Surface.IsClosedDisc.isPreconnected {X : Type*} [Topol
     (hD : IsClosedDisc D) : IsPreconnected D :=
   IsPreconnected.subset_closure hD.isPreconnected_discInt (discInt_subset D)
     hD.subset_closure_discInt
+
+private theorem sides_of_disc_avoided_by_two_discs {Z : Type*} [TopologicalSpace Z] [T2Space Z]
+    (hman : ∀ x : Z, IsManifoldPoint x) {D₀ E E' D' : Set Z} (hD₀ : IsClosedDisc D₀)
+    (hE : IsClosedDisc E) (hE' : IsClosedDisc E') (hEb : Disjoint E (discBd D₀))
+    (hE'b : Disjoint E' (discBd D₀)) {p : Z} (hpE : p ∈ E) (hpD₀ : p ∈ D₀)
+    (hD'E' : D' ⊆ discInt E') (hD' : ¬ D' ⊆ D₀) : E ⊆ discInt D₀ ∧ E' ⊆ (discInt D₀)ᶜ := by
+  constructor
+  · rcases hD₀.side hman hE.isPreconnected hEb with hin | hout
+    · exact hin
+    · exact (disjoint_left.mp hout hpE hpD₀).elim
+  · rcases hD₀.side hman hE'.isPreconnected hE'b with hin | hout
+    · exact (hD' fun w hw => (hin (hD'E' hw).1).1).elim
+    · exact fun w hwE' hwD₀ => disjoint_left.mp hout hwE' hwD₀.1
 
 private theorem minimal_line_meets_boundaries_at_ends
     {S : Type u}
@@ -1322,17 +1339,9 @@ theorem lemma_9_3_claim_1 {S Z : Type u} [TopologicalSpace S] [T2Space S]
   intro P hP
   have hmanZ : ∀ x : Z, IsManifoldPoint x := fun x => (hCS_Z.2.2 x).isManifoldPoint
   let Γ := embedDrawing hj G
-  have hP₂ : ∀ i : Fin 2, IsClosedDisc (![D₁, D₂] i) := fun i => by
-    fin_cases i
-    · exact hD₁
-    · exact hD₂
-  have hP₂_disj : Pairwise (fun i k : Fin 2 => Disjoint (![D₁, D₂] i) (![D₁, D₂] k)) := fun i k hik
-    => by
-    fin_cases i <;> fin_cases k
-    · exact (hik rfl).elim
-    · exact hP_disj (by decide : (0 : Fin 3) ≠ 1)
-    · exact hP_disj (by decide : (1 : Fin 3) ≠ 0)
-    · exact (hik rfl).elim
+  have hP₂ := isClosedDisc_pair hD₁ hD₂
+  have hP₂_disj : Pairwise (fun i k : Fin 2 => Disjoint (![D₁, D₂] i) (![D₁, D₂] k)) :=
+    pairwise_disjoint_pair (hP_disj (by decide : (0 : Fin 3) ≠ 1))
   have hC_sub_range : discComplement P ⊆ range j := by
     exact two_cuff_complement_lies_in_embedding_range (S := S) (Z := Z) hCS_Z (j := j) (D₁ := D₁)
       (D₂ := D₂) (D₃ := D₃) hP_disj hrange_eq  hP hP₂ hP₂_disj
@@ -1778,17 +1787,9 @@ theorem lemma_9_3_claim_2 {S Z : Type u} [TopologicalSpace S] [T2Space S]
       (Or.inr (by simp)) havoid (by decide : (0 : Fin 3) ≠ 1)
   have h51 : GM07Theorem51Statement.{u} := fun M _ hM _ X hX_solid hX_ne =>
     @theorem_5_1_proof M _ hM _ X hX_solid hX_ne
-  have hP₂ : ∀ i : Fin 2, IsClosedDisc (![D₁, D₂] i) := fun i => by
-    fin_cases i
-    · exact hD₁
-    · exact hD₂
-  have hP₂_disj : Pairwise (fun i k : Fin 2 => Disjoint (![D₁, D₂] i) (![D₁, D₂] k)) := fun i k hik
-    => by
-    fin_cases i <;> fin_cases k
-    · exact (hik rfl).elim
-    · exact hP_disj (by decide : (0 : Fin 3) ≠ 1)
-    · exact hP_disj (by decide : (1 : Fin 3) ≠ 0)
-    · exact (hik rfl).elim
+  have hP₂ := isClosedDisc_pair hD₁ hD₂
+  have hP₂_disj : Pairwise (fun i k : Fin 2 => Disjoint (![D₁, D₂] i) (![D₁, D₂] k)) :=
+    pairwise_disjoint_pair (hP_disj (by decide : (0 : Fin 3) ≠ 1))
   have hC_sub_range : C_sub ⊆ range j := by
     rw [hrange_eq]
     intro w hw
@@ -1902,19 +1903,9 @@ theorem lemma_9_3_claim_2 {S Z : Type u} [TopologicalSpace S] [T2Space S]
       · -- i₀ = 0: D₁ ⊆ D₀ and ¬ D₂ ⊆ D₀
         have hp₁_D₀ : p₁ ∈ D₀ := (honeD₀ 0).mpr rfl hp₁.1
         have hD₂_not : ¬ D₂ ⊆ D₀ := fun h => by have := (honeD₀ 1).mp h; revert this; decide
-        have hE₂_in_D₀ : E₂ ⊆ discInt D₀ := by
-          rcases hD₀.side hmanZ hE₂.isPreconnected hbdD₀_disj_E₂ with hin | hout
-          · exact hin
-          · exact (disjoint_left.mp hout hp₁_E₂ hp₁_D₀).elim
-        have hE₁'_in_D₀' : E₁' ⊆ D₀' := by
-          rcases hD₀.side hmanZ hE₁'.isPreconnected hbdD₀_disj_E₁' with hin | hout
-          · exfalso
-            apply hD₂_not
-            intro w hwD₂
-            exact (hin (hD₂_in_E₁' hwD₂).1).1
-          · rw [hD₀'_compl]
-            intro w hwE₁' hwD₀
-            exact disjoint_left.mp hout hwE₁' hwD₀.1
+        obtain ⟨hE₂_in_D₀, hE₁'_in_D₀'⟩ := sides_of_disc_avoided_by_two_discs hmanZ hD₀ hE₂ hE₁'
+          hbdD₀_disj_E₂ hbdD₀_disj_E₁' hp₁_E₂ hp₁_D₀ hD₂_in_E₁' hD₂_not
+        rw [← hD₀'_compl] at hE₁'_in_D₀'
         have hF₁_in_D₀' : F₁ ⊆ j ⁻¹' D₀' := fun x hx =>
           hE₁'_in_D₀' (Surface.discBd_subset E₁' (hbE₁'.symm ▸ mem_image_of_mem j hx))
         have hF₂_in_D₀ : F₂ ⊆ j ⁻¹' D₀ := fun x hx =>
@@ -1926,19 +1917,9 @@ theorem lemma_9_3_claim_2 {S Z : Type u} [TopologicalSpace S] [T2Space S]
       · -- i₀ = 1: D₂ ⊆ D₀ and ¬ D₁ ⊆ D₀
         have hp₂_D₀ : p₂ ∈ D₀ := (honeD₀ 1).mpr rfl hp₂.1
         have hD₁_not : ¬ D₁ ⊆ D₀ := fun h => by have := (honeD₀ 0).mp h; revert this; decide
-        have hE₁'_in_D₀ : E₁' ⊆ discInt D₀ := by
-          rcases hD₀.side hmanZ hE₁'.isPreconnected hbdD₀_disj_E₁' with hin | hout
-          · exact hin
-          · exact (disjoint_left.mp hout hp₂_E₁' hp₂_D₀).elim
-        have hE₂_in_D₀' : E₂ ⊆ D₀' := by
-          rcases hD₀.side hmanZ hE₂.isPreconnected hbdD₀_disj_E₂ with hin | hout
-          · exfalso
-            apply hD₁_not
-            intro w hwD₁
-            exact (hin (hD₁_in_E₂ hwD₁).1).1
-          · rw [hD₀'_compl]
-            intro w hwE₂ hwD₀
-            exact disjoint_left.mp hout hwE₂ hwD₀.1
+        obtain ⟨hE₁'_in_D₀, hE₂_in_D₀'⟩ := sides_of_disc_avoided_by_two_discs hmanZ hD₀ hE₁' hE₂
+          hbdD₀_disj_E₁' hbdD₀_disj_E₂ hp₂_E₁' hp₂_D₀ hD₁_in_E₂ hD₁_not
+        rw [← hD₀'_compl] at hE₂_in_D₀'
         have hF₁_in_D₀ : F₁ ⊆ j ⁻¹' D₀ := fun x hx =>
           (hE₁'_in_D₀ (Surface.discBd_subset E₁' (hbE₁'.symm ▸ mem_image_of_mem j hx))).1
         have hF₂_in_D₀' : F₂ ⊆ j ⁻¹' D₀' := fun x hx =>

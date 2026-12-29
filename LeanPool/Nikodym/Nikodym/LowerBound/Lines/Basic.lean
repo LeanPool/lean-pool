@@ -105,7 +105,7 @@ section LineIdeal
 
 /-- Blueprint F04: the line ideal `λ_{b,v} = ker (res_{b,v})`. -/
 noncomputable def lineIdeal (b v : Fin d → K) : Ideal (MvPolynomial (Fin d) K) :=
-  RingHom.ker (lineRes b v)
+  RingHom.ker (lineRes b v).toRingHom
 
 variable {b v : Fin d → K}
 
@@ -116,16 +116,16 @@ theorem mem_lineIdeal {f : MvPolynomial (Fin d) K} : f ∈ lineIdeal b v ↔ lin
 /-- Blueprint F04: `λ_{b,v}` is a prime ideal (the kernel of a homomorphism into the domain
 `K[T]`). -/
 theorem lineIdeal_isPrime (b v : Fin d → K) : (lineIdeal b v).IsPrime :=
-  RingHom.ker_isPrime (lineRes b v)
+  RingHom.ker_isPrime (lineRes b v).toRingHom
 
 /-- Blueprint F04: `λ_{b,v}` is a proper ideal. -/
 theorem lineIdeal_ne_top (b v : Fin d → K) : lineIdeal b v ≠ ⊤ :=
-  RingHom.ker_ne_top (lineRes b v)
+  RingHom.ker_ne_top (lineRes b v).toRingHom
 
 /-- Blueprint F04: `P_d ⧸ λ_{b,v} ≃ K[T]` for `v ≠ 0`, induced by `res_{b,v}`. -/
 noncomputable def lineQuotEquiv (b : Fin d → K) (hv : v ≠ 0) :
     (MvPolynomial (Fin d) K ⧸ lineIdeal b v) ≃ₐ[K] Polynomial K :=
-  Ideal.quotientKerAlgEquivOfSurjective (lineRes_surjective b hv)
+  Ideal.quotientKerAlgEquivOfSurjective (f := lineRes b v) (lineRes_surjective b hv)
 
 /-- Blueprint F04: `lineQuotEquiv` is induced by `res_{b,v}`. -/
 @[simp]

@@ -316,9 +316,7 @@ def candidate25IndexedGrouped066MediumEntryChunk1 :
 -/
 def candidate25IndexedGrouped066MediumEntry (r : Fin 63) :
     IndexedPeriodicCosetWindow Candidate25FullUpgradeCode 848 :=
-
     (
-
         (candidate25IndexedGrouped066MediumEntryChunk0 ++
           candidate25IndexedGrouped066MediumEntryChunk1).toArray :
         Array (IndexedPeriodicCosetWindow Candidate25FullUpgradeCode 848)).getD

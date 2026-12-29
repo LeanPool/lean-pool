@@ -95,20 +95,20 @@ def arcSet (I : CircleArc) : Set Circle :=
 
 /-- `carrierArc`: carrier Arc. -/
 noncomputable def carrierArc (N : Nat) (k : Fin N) : CircleArc where
-  left := (2 * Real.pi) * (k.1 : ℝ) / (N : ℝ)
-  right := (2 * Real.pi) * ((k.1 + 1 : Nat) : ℝ) / (N : ℝ)
+  left := (2 * Real.pi) * (k.val : ℝ) / (N : ℝ)
+  right := (2 * Real.pi) * ((k.val + 1 : Nat) : ℝ) / (N : ℝ)
   left_le_right := by
     have hN : 0 <= (N : ℝ) := by exact_mod_cast Nat.le_of_lt k.pos
     apply div_le_div_of_nonneg_right ?_ hN
     gcongr
-    exact_mod_cast Nat.le_succ k.1
+    exact_mod_cast Nat.le_succ k.val
   width_le_period := by
     have hNpos : (0 : ℝ) < (N : ℝ) := by exact_mod_cast k.pos
     have hNge : (1 : ℝ) <= (N : ℝ) := by exact_mod_cast k.pos
     have hpi_nonneg : 0 <= (2 * Real.pi : ℝ) := by positivity
     have hwidth :
-        (2 * Real.pi) * ((k.1 + 1 : Nat) : ℝ) / (N : ℝ) -
-          (2 * Real.pi) * (k.1 : ℝ) / (N : ℝ) =
+        (2 * Real.pi) * ((k.val + 1 : Nat) : ℝ) / (N : ℝ) -
+          (2 * Real.pi) * (k.val : ℝ) / (N : ℝ) =
         (2 * Real.pi) / (N : ℝ) := by
       field_simp [ne_of_gt hNpos]
       norm_num
@@ -137,10 +137,10 @@ theorem carrierArc_right_le_period {N : Nat} (k : Fin N) :
     (carrierArc N k).right <= 2 * Real.pi := by
   unfold carrierArc
   have hNpos : (0 : ℝ) < (N : ℝ) := by exact_mod_cast k.pos
-  have hle : ((k.1 + 1 : Nat) : ℝ) <= (N : ℝ) := by exact_mod_cast k.2
+  have hle : ((k.val + 1 : Nat) : ℝ) <= (N : ℝ) := by exact_mod_cast k.isLt
   have hT_nonneg : 0 <= (2 * Real.pi : ℝ) := by positivity
   calc
-    (2 * Real.pi) * ((k.1 + 1 : Nat) : ℝ) / (N : ℝ)
+    (2 * Real.pi) * ((k.val + 1 : Nat) : ℝ) / (N : ℝ)
         <= (2 * Real.pi) * (N : ℝ) / (N : ℝ) := by
       exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hle hT_nonneg)
         (le_of_lt hNpos)
@@ -745,21 +745,21 @@ theorem circleChar_carrierArc_arcParam {N : Nat} (k : Fin N) (t : ℝ) :
   have hNreal : (N : ℝ) ≠ 0 := by exact_mod_cast (ne_of_gt k.pos)
   have harg :
       Complex.I * (N : ℂ) *
-          ↑((2 * Real.pi) * (k.1 : ℝ) / (N : ℝ) +
-            t * ((2 * Real.pi) * ((k.1 + 1 : Nat) : ℝ) / (N : ℝ) -
-              (2 * Real.pi) * (k.1 : ℝ) / (N : ℝ))) =
-        Complex.I * (2 * Real.pi * (k.1 : ℝ)) +
+          ↑((2 * Real.pi) * (k.val : ℝ) / (N : ℝ) +
+            t * ((2 * Real.pi) * ((k.val + 1 : Nat) : ℝ) / (N : ℝ) -
+              (2 * Real.pi) * (k.val : ℝ) / (N : ℝ))) =
+        Complex.I * (2 * Real.pi * (k.val : ℝ)) +
           Complex.I * (2 * Real.pi * t) := by
     push_cast
     field_simp [hN, hNreal]
     ring
   rw [harg, Complex.exp_add]
-  have hint : Complex.exp (Complex.I * (2 * Real.pi * (k.1 : ℝ))) = 1 := by
-    rw [show Complex.I * (2 * Real.pi * (k.1 : ℝ)) =
-        (k.1 : ℂ) * (2 * Real.pi * Complex.I) by
+  have hint : Complex.exp (Complex.I * (2 * Real.pi * (k.val : ℝ))) = 1 := by
+    rw [show Complex.I * (2 * Real.pi * (k.val : ℝ)) =
+        (k.val : ℂ) * (2 * Real.pi * Complex.I) by
       push_cast
       ring]
-    exact Complex.exp_nat_mul_two_pi_mul_I k.1
+    exact Complex.exp_nat_mul_two_pi_mul_I k.val
   rw [hint, one_mul]
 
 theorem circleIntegral_union_finset
@@ -1990,7 +1990,7 @@ private theorem modulation_eLpNorm_tendsto_zero {d : Nat} (f : L2Real d) (ω0 : 
         (p := (2 : ℝ≥0∞))
         (μ := (MeasureTheory.volume : MeasureTheory.Measure (RealVec d)))
         (f := fun t : RealVec d => (2 : ℂ) * (f : RealVec d -> ℂ) t)
-        (by norm_num) (by norm_num) hmul_mem).ne
+        (by norm_num) (by norm_num) hmul_mem.eLpNorm_lt_top).ne
     · exact Filter.Eventually.of_forall fun t => by
         have hphase : Tendsto (fun ω : RealVec d => modulationPhase ω t) (𝓝 ω0)
             (𝓝 (modulationPhase ω0 t)) := by
@@ -2658,7 +2658,8 @@ private theorem stftRep_sq_integrable {d : Nat} (h f : L2Real d) :
     ENNReal.ofReal_lt_top
   have hfin : MeasureTheory.eLpNorm (stftRep h f) 2 μP < ⊤ :=
     lt_of_le_of_lt (eLpNorm_stftRep_le h f) hfinite_rhs
-  have hmem : MeasureTheory.MemLp (stftRep h f) 2 μP := hfin
+  have hmem : MeasureTheory.MemLp (stftRep h f) 2 μP :=
+    (MeasureTheory.memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ℝ≥0∞) ≠ 0)).mpr hfin
   exact (MeasureTheory.memLp_two_iff_integrable_sq_norm
     (stftRep_aestronglyMeasurable h f)).mp hmem
 

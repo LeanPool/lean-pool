@@ -10,6 +10,7 @@ module
 
 public import LeanPool.PointwiseComposition.Foundation.FirstOrder.Arithmetic.Exponential.PPow2
 public import Mathlib.Algebra.Order.Ring.Basic
+import Mathlib.Algebra.Order.Monoid.Unbundled.Pow
 
 /-! Supporting results for pointwise provable equality. -/
 

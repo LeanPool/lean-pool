@@ -13,6 +13,8 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic
 
+import Mathlib.LinearAlgebra.Matrix.SchurComplement
+
 /-! Singleton and pair principal determinant identities for actual diagonal
 barrier updates. These connect the physical determinant response to the
 scalar observation equations used by ObservationSeparation. -/

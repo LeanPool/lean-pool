@@ -82,12 +82,12 @@ it. -/
 theorem weightedCyclicUnshift_mem (hc : ∀ i, c i ≠ 0) (W : Submodule K (Fin (m + 1) → K))
     (hE : ∀ v ∈ W, weightedCyclicShift (m + 1) c *ᵥ v ∈ W) {w : Fin (m + 1) → K} (hw : w ∈ W) :
     weightedCyclicUnshift c w ∈ W := by
-  let f : W →ₗ[K] W := (Matrix.toLin' (weightedCyclicShift (m + 1) c)).restrict
+  let f : W →ₗ[K] W := ((weightedCyclicShift (m + 1) c).mulVecLin).restrict
     (fun v hv => by simpa using hE v hv)
   have hinj : Function.Injective f := by
     intro a b hab
     have h := congrArg (fun z : W => weightedCyclicUnshift c (z : Fin (m + 1) → K)) hab
-    simp only [f, LinearMap.coe_restrict_apply, Matrix.toLin'_apply,
+    simp only [f, LinearMap.coe_restrict_apply, Matrix.mulVecLin_apply,
       weightedCyclicUnshift_mulVec c hc] at h
     exact Subtype.ext h
   obtain ⟨w', hw'⟩ := (LinearMap.injective_iff_surjective.mp hinj) ⟨w, hw⟩
@@ -250,14 +250,13 @@ theorem exists_eq_aeval_of_commute (hc : ∀ i, c i ≠ 0) {g : Matrix (Fin (m +
     fun v ⟨p, hp⟩ => ⟨X * p, by rw [← hp, map_mul, aeval_X, mulVec_mulVec]⟩
   obtain ⟨p, hp⟩ : g *ᵥ Pi.single 0 1 ∈ S := hS ▸ Submodule.mem_top
   refine ⟨p, ?_⟩
-  have hker : LinearMap.ker (toLin' (g - aeval (weightedCyclicShift (m + 1) c) p)) = ⊤ := by
+  have hker : LinearMap.ker (g - aeval (weightedCyclicShift (m + 1) c) p).mulVecLin = ⊤ := by
     refine eq_top_of_single_zero_mem c hc _ ?_ fun v hv => ?_
     · simp [hp]
     · simp only [LinearMap.mem_ker, mulVecLin_apply, sub_mulVec, sub_eq_zero] at hv ⊢
       rw [mulVec_mulVec, hg, ← mulVec_mulVec, hv, mulVec_mulVec, ← hcomm, ← mulVec_mulVec]
   have h0 := LinearMap.ker_eq_top.1 hker
-  rw [← map_zero toLin'] at h0
-  exact sub_eq_zero.1 (toLin'.injective h0)
+  exact sub_eq_zero.mp (Matrix.mulVecLin_injective (h0.trans Matrix.mulVecLin_zero.symm))
 
 /-- A polynomial in `E` preserves every `E`-stable subspace. -/
 theorem aeval_weightedCyclicShift_mulVec_mem (W : Submodule K (Fin (m + 1) → K))

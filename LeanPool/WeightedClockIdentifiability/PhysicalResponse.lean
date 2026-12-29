@@ -13,6 +13,8 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic
 
+import Mathlib.LinearAlgebra.Matrix.SchurComplement
+
 /-!
 # CXS61-06n LEAN1: actual stationary response to determinant pencils
 

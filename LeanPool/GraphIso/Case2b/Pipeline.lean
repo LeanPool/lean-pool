@@ -230,7 +230,7 @@ theorem colOf_wlColD (L : Array ℕ) {m : ℕ} (a b : ℕ) (u v : Fin m) :
   · rfl
   · intro y
     unfold toFun tcolD
-    rw [cp2_enc_two, get_matrixOf (y 1).2 (y 0).2, relColEntry_eq]
+    rw [cp2_enc_two, get_matrixOf (y 1).isLt (y 0).isLt, relColEntry_eq]
     rfl
 
 theorem setOf_range (m : ℕ) : setOf m (List.range m) = univ := by

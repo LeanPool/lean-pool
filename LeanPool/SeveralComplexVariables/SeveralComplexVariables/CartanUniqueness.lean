@@ -9,6 +9,7 @@ public import Mathlib.Analysis.Normed.Group.Bounded
 public import LeanPool.SeveralComplexVariables.SeveralComplexVariables.Analyticity
 public import LeanPool.SeveralComplexVariables.SeveralComplexVariables.Biholomorphic
 public import LeanPool.SeveralComplexVariables.SeveralComplexVariables.Montel
+import Mathlib.Analysis.Analytic.Uniqueness
 
 /-!
 # Cartan uniqueness on bounded domains

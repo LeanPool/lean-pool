@@ -40,6 +40,8 @@ open scoped BoundedContinuousFunction ContDiff
 
 namespace PLaplace.Paper
 
+section TailTestHelpers
+
 variable {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
   {p : ℝ} [Fact (1 ≤ p)]
 private theorem local_jet {r : ℝ} {hr : 1 ≤ r} {u : (Fin n → ℝ) → ℝ}
@@ -559,7 +561,7 @@ private theorem strip_algebra {σ r J D F L A B J' D' F' L' C : ℝ} (hσ : σ =
     simp [hne] at h ⊢
     linarith only [h]
 
-private theorem strip_subset_sublevel {α : Type*} {u : α → ℝ} (κ : ℝ) {ℓ σ : ℝ} (hℓ : 0 < ℓ)
+private theorem strip_subset_sublevel {α : Type*} {u : α → ℝ} (κ : ℝ) {ℓ σ : ℝ} (_hℓ : 0 < ℓ)
     (hσ : σ = 1 ∨ σ = -1) :
     {x | κ < σ * u x ∧ σ * u x < κ + ℓ} ⊆ {x | |u x| < |κ| + ℓ + 1} := by
   intro x hx
@@ -568,9 +570,9 @@ private theorem strip_subset_sublevel {α : Type*} {u : α → ℝ} (κ : ℝ) {
   apply abs_lt.mpr
   rcases hσ with rfl | rfl
   · simp only [one_mul] at hx
-    constructor <;> linarith only [hx.1, hx.2, le_abs_self κ, neg_le_abs κ, hℓ]
+    constructor <;> linarith only [hx.1, hx.2, le_abs_self κ, neg_le_abs κ]
   · simp only [neg_mul, one_mul] at hx
-    constructor <;> linarith only [hx.1, hx.2, le_abs_self κ, neg_le_abs κ, hℓ]
+    constructor <;> linarith only [hx.1, hx.2, le_abs_self κ, neg_le_abs κ]
 
 /-- A function that is continuous and bounded on the closure restricts to a bounded continuous
 function on the carrier. -/
@@ -626,9 +628,23 @@ private theorem integrable_ramp_mul {μ : Measure (Fin n → ℝ)} {u D : (Fin n
     (Eventually.of_forall fun x => by
       simpa only [Real.norm_eq_abs] using ramp_bounded κ ℓ hℓ (σ * u x))
 
+end TailTestHelpers
+
+/-- The renormalized solution hypothesis used for tail test identities. -/
+abbrev TailTestSolution {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
+    (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
+    (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ))) (p : ℝ) [Fact (1 ≤ p)]
+    (hp : 2 < p) (hpn : p < n) (B : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
+    (μ : SignedMeasure ↥(P.carrier Ω)) (ℒ : ↥(P.testSubmodule Ω p) →L[ℝ] ℝ)
+    (u : (Fin n → ℝ) → ℝ) : Prop :=
+  match P, μ, ℒ with
+  | .dirichlet, μ, ℒ => ∃ g : TraceSpace Ω hΩb hΩL p,
+      IsAbsoluteRenormalizedDirichletSolution Ω hΩb hΩL p hp hpn B μ ℒ g u
+  | .neumann, μ, ℒ => IsAbsoluteRenormalizedNeumannSolution Ω hΩb hΩL p hp hpn B μ ℒ u
+
 section TailTestIdentity
 
-variable (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
+variable {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
     (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ)))
@@ -638,10 +654,7 @@ variable (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hgrowth : SatisfiesGrowth Ω p hp hpn ν Λ hν hνΛ B)
     (μ : SignedMeasure ↥(P.carrier Ω)) (ℒ : ↥(P.testSubmodule Ω p) →L[ℝ] ℝ)
     (u : (Fin n → ℝ) → ℝ)
-    (hu : match P, μ, ℒ with
-      | .dirichlet, μ, ℒ => ∃ g : TraceSpace Ω hΩb hΩL p,
-          IsAbsoluteRenormalizedDirichletSolution Ω hΩb hΩL p hp hpn B μ ℒ g u
-      | .neumann, μ, ℒ => IsAbsoluteRenormalizedNeumannSolution Ω hΩb hΩL p hp hpn B μ ℒ u)
+    (hu : TailTestSolution P Ω hΩb hΩL p hp hpn B μ ℒ u)
     (henergy : ∃ Cu : ℝ, ∀ G : (Fin n → ℝ) → (Fin n → ℝ), MemSobolev Ω 1 le_rfl u G →
       (∀ N : ℝ, 1 ≤ N →
         ∫⁻ x in {x | N < |u x| ∧ |u x| < 2 * N}, ENNReal.ofReal (len (G x) ^ p)
@@ -732,7 +745,8 @@ theorem lem_tail.test_identity :
   let e (x : Fin n → ℝ) := dot (hF x) (G₀ x)
   obtain ⟨Cu, hCu⟩ := henergy
   intro G hG ut hut μd μp μm hdec φ hφ
-  obtain ⟨hQ, hφsupport⟩ := test_near_closure hφ
+  obtain ⟨hQ, hφsupport⟩ :=
+    test_near_closure (P := P) (Ω := Ω) (φ := φ) (by cases P <;> exact hφ)
   let H (x : Fin n → ℝ) (i : Fin n) := fderiv ℝ φ x (Pi.single i 1)
   obtain ⟨hφcont, ⟨Cφ, hφbound, hφLp⟩, hφJet, hHLp, M, hM, hMtest⟩ :=
     spatial_multiplier (P := P) (p := p) (φ := φ) hΩb hQ hφsupport

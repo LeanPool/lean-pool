@@ -134,7 +134,7 @@ theorem DE1_exists_subseq_ae {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → �
   have hW : ∀ j (i : Fin n) (φ : (Fin n → ℝ) → ℝ), ContDiff ℝ ∞ φ → HasCompactSupport φ →
       ∫ x, V j x * fderiv ℝ φ x (Pi.single i 1) = -∫ x, G j i x * φ x := by
     intro j i φ hφ hc
-    obtain ⟨-, -, h3⟩ := (u j).2 i φ hφ hc (by simp)
+    obtain ⟨-, -, h3⟩ := (u j).property i φ hφ hc (by simp)
     have e1 : ∀ g : (Fin n → ℝ) → ℝ, ∫ x in
         ((⊤ : TopologicalSpace.Opens (Fin n → ℝ)) : Set (Fin n → ℝ)), g x = ∫ x, g x :=
       fun g => by rw [TopologicalSpace.Opens.coe_top, Measure.restrict_univ]

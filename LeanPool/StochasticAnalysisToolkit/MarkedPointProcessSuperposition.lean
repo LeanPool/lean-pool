@@ -133,7 +133,7 @@ omit mΩ [MeasurableSpace E] in
 theorem mem_thinKeep_of_le {T : ℕ → Ω → ℝ≥0∞} {Z : ℕ → Ω → E} {lam : (ℝ≥0∞ × Ω) × E → ℝ≥0}
     {K : ℝ≥0} {n : ℕ} {x : Ω × (ℕ → I)} (hl : lam ((T n x.1, x.1), Z n x.1) ≤ K) :
     x ∈ thinKeep T Z lam K n :=
-  (mul_le_of_le_one_left (NNReal.coe_nonneg _) (x.2 n).2.2).trans (NNReal.coe_le_coe.2 hl)
+  (mul_le_of_le_one_left (NNReal.coe_nonneg _) (x.2 n).property.2).trans (NNReal.coe_le_coe.2 hl)
 
 /-- The probability that a point is kept, times the intensity, is `min(λ, K)`. -/
 theorem volume_thinKeep_mul (l K : ℝ≥0) :
@@ -142,7 +142,7 @@ theorem volume_thinKeep_mul (l K : ℝ≥0) :
   · have e : {v : I | (v : ℝ) * l ≤ K} = univ := by
       ext v
       simp only [mem_ofPred_eq, mem_univ, iff_true]
-      exact (mul_le_of_le_one_left l.coe_nonneg v.2.2).trans (NNReal.coe_le_coe.2 h)
+      exact (mul_le_of_le_one_left l.coe_nonneg v.property.2).trans (NNReal.coe_le_coe.2 h)
     rw [e, measure_univ, one_mul, min_eq_left h]
   · have hl : (0 : ℝ) < l := K.coe_nonneg.trans_lt (NNReal.coe_lt_coe.2 h)
     have hK : (K : ℝ) / l ≤ 1 := (div_le_one hl).2 (NNReal.coe_le_coe.2 h.le)

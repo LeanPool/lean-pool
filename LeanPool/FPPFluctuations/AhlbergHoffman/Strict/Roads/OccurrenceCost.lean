@@ -28,7 +28,7 @@ namespace AhlbergHoffman.Strict.Roads
 
 /-- Sum of edge weights between two integer occurrence indices. -/
 def occurrenceCost (ω : Config) (p : ParametrizedWalk) (a b : ℤ) : ℝ :=
-  ∑ k ∈ Finset.Ico a b, (ω ⟨s(p.1.1 k, p.1.1 (k + 1)), p.2.1 k⟩ : ℝ)
+  ∑ k ∈ Finset.Ico a b, (ω ⟨s(p.val.1 k, p.val.1 (k + 1)), p.property.1 k⟩ : ℝ)
 
 theorem occurrenceOverlap_of_mem_Ico {a b k : ℤ} (hk : k ∈ Finset.Ico a b) :
     occurrenceOverlap (a : ℝ) b k = 1 := by
@@ -61,7 +61,7 @@ theorem roadPeriodCost_eq_occurrenceCost (ω : Config) (p : ParametrizedWalk) (i
     roadPeriodCost ω p i = occurrenceCost ω p a b := by
   change (∑ k ∈ Finset.Icc ⌊cutParameter p i⌋ ⌈cutParameter p (i + 1)⌉,
     occurrenceOverlap (cutParameter p i) (cutParameter p (i + 1)) k *
-      (ω ⟨s(p.1.1 k, p.1.1 (k + 1)), p.2.1 k⟩ : ℝ)) = _
+      (ω ⟨s(p.val.1 k, p.val.1 (k + 1)), p.property.1 k⟩ : ℝ)) = _
   rw [ha, hb, Int.floor_intCast, Int.ceil_intCast]
   exact sum_overlap_int _ hab
 

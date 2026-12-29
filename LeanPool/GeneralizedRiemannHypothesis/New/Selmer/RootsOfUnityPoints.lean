@@ -116,13 +116,15 @@ lemma exists_root_of_unity_eval_large [Finite κ] (y : κ → ℝ) {r} (hy :
     have n : IsNonarchimedean (g t) := isNonarchimedean_gaussNorm _ isNonarchimedean_norm (by bound)
     have linear (b : O.val) : g t (X - C b) = ‖b.val‖ ⊔ ρ t :=
       eq_of_forall_ge_iff (by
-        simp only [U, AddMonoidAlgebra.coeff_sub, FunLike.coe_sub, Pi.sub_apply, coeff_X,
-          AddSubgroupClass.coe_sub, ← Nat.and_forall_add_one, one_ne_zero, ↓reduceIte,
-          ZeroMemClass.coe_zero, coeff_C_zero, zero_sub, norm_neg, pow_zero, mul_one,
-          Nat.right_eq_add, coeff_C_succ, sub_zero, OneMemClass.coe_one, norm_one, zero_add,
-          pow_one, one_mul, Nat.add_eq_zero_iff, and_false, norm_zero, zero_mul, forall_const,
-          sup_le_iff, and_congr_right_iff, and_iff_left_iff_imp]
-        bound [norm_nonneg b.val])
+        intro x
+        rw [U, ← Nat.and_forall_add_one, ← Nat.and_forall_add_one]
+        simp only [AddMonoidAlgebra.coeff_sub, FunLike.coe_sub, Pi.sub_apply, coeff_X,
+          AddSubgroupClass.coe_sub, ↓reduceIte, coeff_C_zero, pow_zero, mul_one, coeff_C_succ,
+          sub_zero, OneMemClass.coe_one, norm_one, zero_add, pow_one, one_mul, sup_le_iff]
+        simp only [zero_ne_one, ↓reduceIte, ZeroMemClass.coe_zero, zero_sub, norm_neg,
+          Nat.add_eq_right, Nat.add_eq_zero_iff, one_ne_zero, and_false, norm_zero, zero_mul,
+          forall_const, and_congr_right_iff, and_iff_left_iff_imp]
+        exact fun hb _ => (norm_nonneg b.val).trans hb)
     have constantNorm (b : O.val) : g t (C b) = ‖b.val‖ := gaussNorm_C ..
     have belowRadius i := (norm_pow_sub_one_le_norm_sub_one (norm_le_one η) i).trans
       ((lt_of_pow_lt_pow_left₀ _ (by bound) (by rwa [norm_zeta_sub_one_pow (by simpa),

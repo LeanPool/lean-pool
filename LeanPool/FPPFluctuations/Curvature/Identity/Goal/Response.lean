@@ -105,7 +105,7 @@ theorem refProblem_data_of_inputs
             c * ((k : ℝ) ^ 20) ^ (1 / 2 : ℝ) ≤ scaleW μ ((k : ℝ) ^ 20) t ∧
             scaleR μ ((k : ℝ) ^ 19) t ≤ C * ((k : ℝ) ^ 20) ^ (-(1 / 200 : ℝ)) * scaleR μ ((k : ℝ) ^
               20) t ∧
-            |deriv (slopeCost μ) t| + 1 / scaleR μ ((k : ℝ) ^ 20) t ≤ μ.1 (pt2 0 1) - c)
+            |deriv (slopeCost μ) t| + 1 / scaleR μ ((k : ℝ) ^ 20) t ≤ μ.val (pt2 0 1) - c)
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (h₀ : ℝ) (hh₀ : 0 < h₀) (_hh₀' : h₀ < 1 / 10000) :
@@ -305,9 +305,42 @@ private theorem goal_lipschitz_sub {φ : ℝ → ℝ} (hφ : LipschitzWith 1 φ)
   refine LipschitzWith.of_dist_le_mul fun s r => ?_
   simpa only [Real.dist_eq, sub_sub_sub_cancel_right] using hφ.dist_le_mul (s - d) (r - d)
 
-/-- Deduction of (R) from the sum, mass and exchange contracts at pl:3522–3545,
-with the remaining input theorems supplied explicitly. -/
-theorem response_formula_of_inputs_of_inputs
+private theorem goal_levelGap_measurable (μ : PtNorm 1) (t : ℝ) (L : ℕ) (pr : LayerProblem) :
+    Measurable (levelGap μ t L pr) :=
+  (measurable_levelMin μ t L pr .A).ereal_toReal.sub
+    (measurable_levelMin μ t L pr .B).ereal_toReal
+
+private theorem goal_shifted_mean (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (t Q : ℝ) (L m : ℕ) (pr : LayerProblem)
+    (IA IB : Finset ℤ) (hIA : IA.Nonempty) (hIB : IB.Nonempty) (gA gB : ℤ → ℝ)
+    (aA aB : ℝ) (φ : ℝ → ℝ) (hφ : Measurable φ)
+    (hgap : ∀ᵐ ω ∂P, levelGap μ t L pr ω =
+      groupValue L m pr.q IA gA 0 ω - groupValue L m pr.q IB gB 0 ω) :
+    (∫ ω, φ ((groupValue L m pr.q IA (fun y => gA y + aA) 0 ω -
+      groupValue L m pr.q IB (fun y => gB y + aB) 0 ω) / Q) ∂P) =
+      ∫ ω, φ (levelGap μ t L pr (primaryField ω) / Q - (aB - aA) / Q) ∂sampleLaw F := by
+  let H₀ (ω : Config 1) := φ (levelGap μ t L pr ω / Q - (aB - aA) / Q)
+  have hH₀ : Measurable H₀ :=
+    hφ.comp (((goal_levelGap_measurable μ t L pr).div_const _).sub_const _)
+  have hPrimary := measurePreserving_primaryField F hP
+  change _ = ∫ ω, H₀ (primaryField ω) ∂sampleLaw F
+  rw [show (∫ ω, H₀ (primaryField ω) ∂sampleLaw F) = ∫ ω, H₀ ω ∂P from
+    hPrimary.map_eq ▸ (integral_map hPrimary.measurable.aemeasurable
+      hH₀.aestronglyMeasurable).symm]
+  apply integral_congr_ae
+  filter_upwards [hgap] with ω hω
+  dsimp only [H₀]
+  rw [hω, goal_groupValue_shift L m pr.q IA hIA gA 0 aA ω,
+    goal_groupValue_shift L m pr.q IB hIB gB 0 aB ω]
+  congr 1
+  rw [← sub_div]
+  congr 1
+  ring
+
+section
+
+variable
     (h_ae_levelMin_eq :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
           (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
@@ -372,10 +405,13 @@ theorem response_formula_of_inputs_of_inputs
             c * ((k : ℝ) ^ 20) ^ (1 / 2 : ℝ) ≤ scaleW μ ((k : ℝ) ^ 20) t ∧
             scaleR μ ((k : ℝ) ^ 19) t ≤ C * ((k : ℝ) ^ 20) ^ (-(1 / 200 : ℝ)) * scaleR μ ((k : ℝ) ^
             20) t ∧
-            |deriv (slopeCost μ) t| + 1 / scaleR μ ((k : ℝ) ^ 20) t ≤ μ.1 (pt2 0 1) - c)
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
+            |deriv (slopeCost μ) t| + 1 / scaleR μ ((k : ℝ) ^ 20) t ≤ μ.val (pt2 0 1) - c)
+
+variable (F : Measure ℝ≥0) [hProbabilityF : IsProbabilityMeasure F]
+  (hU : UsefulLaw F) (P : Measure (Config 1)) [hProbabilityP : IsProbabilityMeasure P]
+  (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
+
+variable
     (hsumX :
       ∃ h₁ : ℝ, 0 < h₁ ∧ ∀ h₀ : ℝ, 0 < h₀ → h₀ < h₁ → ∃ B₁ : ℝ, ∀ B₀ : ℝ, B₁ ≤ B₀ →
         ∃ c₁ C : ℝ, 0 < c₁ ∧ 0 < C ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ x : ℝ, |x| ≤ 1
@@ -459,7 +495,14 @@ theorem response_formula_of_inputs_of_inputs
               siteY μ t (k ^ 19) (respShift μ k t) pr (sampleOf false x) o *
                 siteX μ t (k ^ 19) (respShift μ k t) (k ^ 20) (refProblem μ t (h₀ / 100) k)
                 (lagWindow μ t B₀ (k ^ 20) (k ^ 19)) (sampleOf true x) o') ∂pairLaw F| ≤
-          C * ((k : ℝ) ^ 20) ^ (-c₂)) :
+          C * ((k : ℝ) ^ 20) ^ (-c₂))
+
+include h_ae_levelMin_eq h_measurable_siteX h_measurable_siteY h_groupValue_crude_of_useful
+  h_resp_units_of_useful hProbabilityF hU hProbabilityP hP hμ hsumX hsumY hmass hexch
+
+/-- Deduction of (R) from the sum, mass and exchange contracts at pl:3522–3545,
+with the remaining input theorems supplied explicitly. -/
+theorem response_formula_of_inputs_of_inputs :
     ∃ ζ a θ C : ℝ, 0 < ζ ∧ ζ < 1 / 100 ∧ 0 < a ∧ 0 < θ ∧ 0 < C ∧ ∃ k₀ : ℕ,
       ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → 1 ≤ respShift μ k t ∧ ∃ κ : ℝ,
       ∀ m : ℕ, respLayers ζ k ≤ m → m < 2 * respLayers ζ k → ∀ x : ℝ, |x| ≤ 1 →
@@ -564,40 +607,21 @@ theorem response_formula_of_inputs_of_inputs
   let G (J : Cls) := groupValue L m pr.q (pr.grp J) (pr.price J) 0
   let H₀ (ω : Config 1) := ψ (levelGap μ t L pr ω / Q)
   let H (ω : RSample) := H₀ (primaryField ω)
-  have hH₀ : Measurable H₀ := by
-    have hgap : Measurable (levelGap μ t L pr) :=
-      (measurable_levelMin μ t L pr .A).ereal_toReal.sub
-        (measurable_levelMin μ t L pr .B).ereal_toReal
-    exact lipψ.continuous.measurable.comp (hgap.div_const _)
+  have hH₀ : Measurable H₀ :=
+    lipψ.continuous.measurable.comp ((goal_levelGap_measurable μ t L pr).div_const _)
   have hPrimary := measurePreserving_primaryField F hP
   have hH : Measurable H := hH₀.comp hPrimary.measurable
   have hHb : ∀ ω, |H ω| ≤ 1 := fun _ => hψ _
-  have hmean :
-      (∫ ω, φ ((groupValue L m pr.q IA fA 0 ω - groupValue L m pr.q IB fB 0 ω) / Q) ∂P) =
-        ∫ ω, H ω ∂sampleLaw F := by
-    rw [show (∫ ω, H ω ∂sampleLaw F) = ∫ ω, H₀ ω ∂P from
-      hPrimary.map_eq ▸ (integral_map hPrimary.measurable.aemeasurable
-      hH₀.aestronglyMeasurable).symm]
-    apply integral_congr_ae
+  have hgap : ∀ᵐ ω ∂P, levelGap μ t L pr ω = G .A ω - G .B ω := by
     have hm₁ : 1 ≤ pr.m := (goal_respLayers_pos ζ hk₁).trans_le hm
     filter_upwards [attain k hkA t ht x hx pr rfl hm₁ hne] with ω hω
-    have hgap : levelGap μ t L pr ω = G .A ω - G .B ω := by
-      unfold levelGap
-      rw [hω.2.2.2 .A, hω.2.2.2 .B, EReal.toReal_coe, EReal.toReal_coe]
-      change (G .A ω - _) - (G .B ω - _) = _
-      ring
-    have hfA' := goal_groupValue_shift L m pr.q IA hIA gA 0 aA ω
-    have hfB' := goal_groupValue_shift L m pr.q IB hIB gB 0 aB ω
-    rw [hfA] at hfA'
-    rw [hfB] at hfB'
-    dsimp only [H₀, ψ]
-    rw [hgap, hfA', hfB']
-    change φ (((G .A ω + aA) - (G .B ω + aB)) / Q) =
-      φ ((G .A ω - G .B ω) / Q - (aB - aA) / Q)
-    congr 1
-    rw [← sub_div]
-    congr 1
+    unfold levelGap
+    rw [hω.2.2.2 .A, hω.2.2.2 .B, EReal.toReal_coe, EReal.toReal_coe]
+    change (G .A ω - _) - (G .B ω - _) = _
     ring
+  have hmean := goal_shifted_mean F P hP μ t Q L m pr IA IB hIA hIB gA gB aA aB φ
+    lip.continuous.measurable hgap
+  rw [hfA, hfB] at hmean
   let r := refProblem μ t ζ k
   obtain ⟨hrq, hrm, hrm', hrne, hrw, hrsep, hrp, hrz⟩ := refData k hkR t ht
   have hx₀ : |(0 : ℝ)| ≤ 1 := by norm_num
@@ -671,5 +695,7 @@ theorem response_formula_of_inputs_of_inputs
   rw [hresp, hmean]
   exact goal_response_error hn hθX hθY hθE hCX.le hCY.le hCE.le hCM.le heX heY heYr heE hmassX
     hmassR
+
+end
 
 end FPPCurvature

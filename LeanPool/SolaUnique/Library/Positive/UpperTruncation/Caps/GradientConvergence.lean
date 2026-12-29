@@ -526,8 +526,10 @@ theorem UT2_ball_limit (n : ℕ) (p κ : ℝ) (hp1 : 1 < p)
       (volume.restrict (V : Set (Fin n → ℝ)))) atTop (𝓝 0) :=
     tendsto_Lp_finite_of_tendsto_ae le_rfl ENNReal.one_ne_top
       (fun i => (hfV i).aestronglyMeasurable) (hgV.mono_exponent hq'1.le) hui hfg
-  have hDφinf : eLpNorm Dφ ⊤ (volume.restrict (V : Set (Fin n → ℝ))) ≠ ⊤ :=
-    (hDφc.memLp_top_of_hasCompactSupport hDφs _).ne
+  have hDφinf : eLpNorm Dφ ⊤ (volume.restrict (V : Set (Fin n → ℝ))) ≠ ⊤ := by
+    simpa only [inhmgELpNorm_eq_eLpNorm (le_top : (1 : ENNReal) ≤ ⊤)]
+      using (hDφc.memLp_top_of_hasCompactSupport hDφs
+        (volume.restrict (V : Set (Fin n → ℝ)))).ne
   have hlimI : Tendsto (fun i => ∫ x in (V : Set (Fin n → ℝ)), dot (b x (H (k (ns i)) x)) (Dφ x))
       atTop (𝓝 (∫ x in (V : Set (Fin n → ℝ)), dot (b x (G x)) (Dφ x))) := by
     refine tendsto_integral_of_L1 _ (PLaplace.integrable_dot hgV hDφp).aestronglyMeasurable
@@ -561,7 +563,8 @@ theorem UT2_ball_limit (n : ℕ) (p κ : ℝ) (hp1 : 1 < p)
 
 /-- **Bounded pointwise limits from below of supersolutions are supersolutions (local
 form).** If supersolutions `h_j` in `D` with values in `[m, M]` lie below `v` and converge to `v`
-pointwise in `D`, then `v` is a supersolution on every ball `B(x0, r)` with `B̄(x0, 4r) ⊆ D`
+pointwise in `D`, then `v` is a supersolution on every ball `B(x0, r)` with
+`closedBall x0 (4 * r) ⊆ D`
 (assembled from `UT2_ball_weakLimit`, `UT2_ball_aeConv` and `UT2_ball_limit`). -/
 theorem UT2_isSupersolution_ball_of_approx (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : ℝ))
     (hκ : 1 ≤ κ) (D : TopologicalSpace.Opens (Fin n → ℝ))

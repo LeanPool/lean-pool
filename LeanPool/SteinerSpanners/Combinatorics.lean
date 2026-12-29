@@ -248,23 +248,23 @@ theorem thm_2_2a_proof : ∀ (C₁ rStar N q K : ℕ), 2 ≤ C₁ → 1 ≤ rSta
         not_lt.mp h_not_lt
       let ℓ : ℕ := m - s₀
       have hℓ : 1 ≤ ℓ := by omega
-      let w : Fin (ℓ + 1) → ↥X := fun t => u (s₀ + t.1)
+      let w : Fin (ℓ + 1) → ↥X := fun t => u (s₀ + t.val)
       have hw_ball : ∀ t : Fin (ℓ + 1), w t ≠ x ∧ hammingDist x.val (w t).val ≤ C₁ * rStar := by
         intro t
-        refine ⟨?_, hu_ball (s₀ + t.1)⟩
+        refine ⟨?_, hu_ball (s₀ + t.val)⟩
         intro h_eq
-        have h_u : u (s₀ + t.1) = u 0 := by rw [hu0]; exact h_eq
-        have h_le : s₀ + t.1 ≤ m := by have := t.2; omega
-        have : s₀ + t.1 = 0 := hu_eq (s₀ + t.1) 0 h_le (by omega) h_u
+        have h_u : u (s₀ + t.val) = u 0 := by rw [hu0]; exact h_eq
+        have h_le : s₀ + t.val ≤ m := by have := t.isLt; omega
+        have : s₀ + t.val = 0 := hu_eq (s₀ + t.val) 0 h_le (by omega) h_u
         omega
       have hw_step : ∀ s : Fin ℓ, 0 < hammingDist (w s.castSucc).val (w s.succ).val ∧
           hammingDist (w s.castSucc).val (w s.succ).val ≤ C₁ * rStar := by
         intro s
-        have hs_lt : s₀ + s.1 < m := by have := s.2; omega
+        have hs_lt : s₀ + s.val < m := by have := s.isLt; omega
         have h_adj_s : G_hat.Adj (w s.castSucc) (w s.succ) := by
           dsimp [w]
           rw [← Nat.add_assoc]
-          exact hu_adj (s₀ + s.1) hs_lt
+          exact hu_adj (s₀ + s.val) hs_lt
         exact hG_adj _ _ h_adj_s
       have hw_last_eq : w (Fin.last ℓ) = y := by
         dsimp [w]
@@ -280,10 +280,10 @@ theorem thm_2_2a_proof : ∀ (C₁ rStar N q K : ℕ), 2 ≤ C₁ → 1 ≤ rSta
         rw [hw_zero_eq, hw_last_eq]
         exact h_inter_le
       obtain ⟨s, hs_cand⟩ := hListHit x ℓ hℓ w hw_ball hw_step hw_last_dist hw_inter
-      let s' : ℕ := s₀ + s.1 + 1
+      let s' : ℕ := s₀ + s.val + 1
       have hs'_mem : s' ∈ I := by
         simp only [I, Finset.mem_filter, Finset.mem_Icc]
-        have hs'_bounds : 1 ≤ s' ∧ s' ≤ m := by have := s.2; omega
+        have hs'_bounds : 1 ≤ s' ∧ s' ≤ m := by have := s.isLt; omega
         refine ⟨hs'_bounds, ?_⟩
         apply Finset.mem_insert_of_mem
         have h1 : u (s' - 1) = w s.castSucc := rfl

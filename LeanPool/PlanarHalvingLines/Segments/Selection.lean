@@ -128,7 +128,7 @@ theorem exists_subseq_tail (a : ℕ → ℕ → ℝ) (C : ℝ) (ha0 : ∀ m t, 0
     have h1 := (continuous_apply t).continuousAt.tendsto.comp hlim
     exact (continuous_subtypeVal.tendsto _).comp h1
   set c : ℕ → ℝ := fun t => (c' t : ℝ) with hc
-  have hc0 : ∀ t, 0 ≤ c t := fun t => (c' t).2.1
+  have hc0 : ∀ t, 0 ≤ c t := fun t => (c' t).property.1
   set S : ℕ → ℝ := fun T => ∑ t ∈ range T, c t with hS
   have hcsum : ∀ T, S T ≤ C := fun T =>
     le_of_tendsto' (tendsto_finsetSum _ fun t _ => hlimt t) fun m => hsum (φ m) T

@@ -219,7 +219,7 @@ theorem actualMixedTopDensity_eq_normalizedMixedTopDensity
     change actualMixedTopDensity (fun _ => (y : CoordinateRealTwoForm n)) =
       normalizedMixedTopDensity (fun _ => (y : CoordinateRealTwoForm n))
     rw [actualMixedTopDensity_const, normalizedMixedTopDensity_const]
-    exact actualTopPowerDensity_eq_normalizedTopPowerDensity _ y.2
+    exact actualTopPowerDensity_eq_normalizedTopPowerDensity _ y.property
   exact eq_of_diagonal_eq _ _ isSymmetric_actualMixedOneOne isSymmetric_normalizedMixedOneOne
     hdiag (fun i => ⟨A i, hA i⟩)
 

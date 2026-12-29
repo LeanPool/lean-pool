@@ -603,9 +603,9 @@ abbrev I₂ (m : ℕ) :=
 def pickSet {m : ℕ} {z₀ : Fin (2 * m)} (G : Finset (Finset (Fin (2 * m))))
     (ω : V₂ m z₀ → Bool) (v : V₂ m z₀) : Finset (Finset (Fin (2 * m))) :=
   if Forbidden G v.val then
-    if Forbidden G v.1ᶜ then ∅ else {v.1ᶜ}
+    if Forbidden G v.valᶜ then ∅ else {v.valᶜ}
   else
-    if Forbidden G v.1ᶜ then {v.val} else (if ω v then {v.val} else {v.1ᶜ})
+    if Forbidden G v.valᶜ then {v.val} else (if ω v then {v.val} else {v.valᶜ})
 
 /-- Collect the chosen members of the complementary pairs. -/
 def colouredFamily {m : ℕ} {z₀ : Fin (2 * m)} (G : Finset (Finset (Fin (2 * m))))
@@ -614,7 +614,7 @@ def colouredFamily {m : ℕ} {z₀ : Fin (2 * m)} (G : Finset (Finset (Fin (2 * 
 
 lemma mem_pickSet_cases {m : ℕ} {z₀ : Fin (2 * m)} {G : Finset (Finset (Fin (2 * m)))}
     {ω : V₂ m z₀ → Bool} {v : V₂ m z₀} {A : Finset (Fin (2 * m))} (hA : A ∈ pickSet G ω v) :
-    (A = v.val ∨ A = v.1ᶜ) ∧ ¬ Forbidden G A := by
+    (A = v.val ∨ A = v.valᶜ) ∧ ¬ Forbidden G A := by
   unfold pickSet at hA
   split_ifs at hA with h1 h2 h3 h4
   · simp at hA
@@ -672,7 +672,7 @@ lemma mem_D_of_coin {m : ℕ} {z₀ : Fin (2 * m)} {G : Finset (Finset (Fin (2 *
     simp only [pickSet, hv, hω, hnot, ↓reduceIte]
     split_ifs <;> exact Finset.mem_singleton_self A
   · have hv : (toV₂ z₀ A hA).val = Aᶜ := by simp [toV₂, h0]
-    have hv_compl : (toV₂ z₀ A hA).1ᶜ = A := by rw [hv, compl_compl]
+    have hv_compl : (toV₂ z₀ A hA).valᶜ = A := by rw [hv, compl_compl]
     have hω : ω (toV₂ z₀ A hA) = false := by simpa [h0] using hcoin
     simp only [pickSet, hv_compl, hω, hnot, Bool.false_eq_true, ↓reduceIte]
     split_ifs <;> exact Finset.mem_singleton_self A
@@ -747,13 +747,13 @@ theorem exists_colouring_D (m L t₀ : ℕ) (hm : m = 2000) (hL : L = 150) (ht�
     · rw [countPred_eq_filter_card]
       have hv_card : v.val.card = m :=
           (Finset.mem_powersetCard.mp (Finset.mem_filter.mp v.property).1).2
-      have hvc_card : v.1ᶜ.card = m := by
+      have hvc_card : v.valᶜ.card = m := by
         rw [Finset.card_compl, Fintype.card_fin, hv_card]
         omega
       have himg :
           (Finset.univ.filter (fun e' : I₂ m ↦ v ∈ S₂ e')).map
             ⟨Subtype.val, Subtype.val_injective⟩ ⊆
-            v.val.image (fun x ↦ v.val.erase x) ∪ v.1ᶜ.image (fun x ↦ v.1ᶜ.erase x) := by
+            v.val.image (fun x ↦ v.val.erase x) ∪ v.valᶜ.image (fun x ↦ v.valᶜ.erase x) := by
         intro E hE
         rcases Finset.mem_map.mp hE with ⟨e', he', rfl⟩
         rw [Finset.mem_filter] at he'
@@ -772,11 +772,12 @@ theorem exists_colouring_D (m L t₀ : ℕ) (hm : m = 2000) (hL : L = 150) (ht�
         (Finset.univ.filter (fun e' : I₂ m ↦ v ∈ S₂ e')).card
             = ((Finset.univ.filter (fun e' : I₂ m ↦ v ∈ S₂ e')).map
                 ⟨Subtype.val, Subtype.val_injective⟩).card := (Finset.card_map _).symm
-        _ ≤ (v.val.image (fun x ↦ v.val.erase x) ∪ v.1ᶜ.image (fun x ↦ v.1ᶜ.erase x)).card :=
+        _ ≤ (v.val.image (fun x ↦ v.val.erase x) ∪ v.valᶜ.image (fun x ↦ v.valᶜ.erase x)).card :=
             Finset.card_le_card himg
-        _ ≤ (v.val.image (fun x ↦ v.val.erase x)).card + (v.1ᶜ.image (fun x ↦ v.1ᶜ.erase x)).card :=
+        _ ≤ (v.val.image (fun x ↦ v.val.erase x)).card +
+            (v.valᶜ.image (fun x ↦ v.valᶜ.erase x)).card :=
             Finset.card_union_le _ _
-        _ ≤ v.val.card + v.1ᶜ.card := Nat.add_le_add Finset.card_image_le Finset.card_image_le
+        _ ≤ v.val.card + v.valᶜ.card := Nat.add_le_add Finset.card_image_le Finset.card_image_le
         _ = 2 * m := by omega
   have hprob : ∀ e : I₂ m, (3 : ℚ) * ((8004000 : ℚ) + 1) * prob (bad₂ e) ≤ 1 := by
     intro e

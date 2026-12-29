@@ -111,8 +111,7 @@ private theorem inner_sq_le_of_orthogonal_two_sector
   have hinner :
       inner ℂ (a₀ + a₁) (b₀ + b₁) =
         inner ℂ a₀ b₀ + inner ℂ a₁ b₁ := by
-    simp only [CStarModule.inner_add_right, CStarModule.inner_add_left, hcross₁, add_zero, hcross₀,
-      zero_add]
+    simp only [inner_add_right, inner_add_left, hcross₁, add_zero, hcross₀, zero_add]
   have hnorm :
       ‖inner ℂ (a₀ + a₁) (b₀ + b₁)‖ ≤
         ‖inner ℂ a₀ b₀‖ + ‖inner ℂ a₁ b₁‖ := by
@@ -6292,7 +6291,7 @@ private theorem inner_cocycle_inv_of_invariant
   have hinner :
       @inner ℂ H _ y (b g) + @inner ℂ H _ y (b g⁻¹) = 0 := by
     have h := congrArg (fun x : H => @inner ℂ H _ y x) hsum
-    simpa only [CStarModule.inner_add_right, htransport, inner_zero_right] using h
+    simpa only [inner_add_right, htransport, inner_zero_right] using h
   apply (add_eq_zero_iff_eq_neg).mp
   simpa only [add_comm] using hinner
 
@@ -8820,7 +8819,7 @@ private noncomputable def completeCleanFinpartition
     rcases Finset.mem_union.mp hempty with hclean | hbad
     · exact P.empty_notMem_parts hclean
     · obtain ⟨x, _, hx⟩ := Finpartition.mem_bot_iff.mp hbad
-      simp only [Finset.singleton_nonempty] at hx
+      exact (Finset.singleton_nonempty x).ne_empty hx
 
 @[simp]
 private theorem completeCleanFinpartition_parts

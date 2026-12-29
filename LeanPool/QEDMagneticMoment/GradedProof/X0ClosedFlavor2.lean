@@ -38,12 +38,12 @@ def closedFlavoring₂ (Z₁ Z₂ : Wick.FermionVertex κ → Prop) [DecidablePr
 /-- The shape of a contraction with two closed fermion loops `Z₁`, `Z₂`. -/
 structure ClosedShape₂ (C : Contraction 1 nA κ) (Z₁ Z₂ : Wick.FermionVertex κ → Prop)
     [DecidablePred Z₁] [DecidablePred Z₂] : Prop where
-  inv₁ : ∀ x, isZ Z₁ (C.1.1 x) = isZ Z₁ x
-  inv₂ : ∀ x, isZ Z₂ (C.1.1 x) = isZ Z₂ x
+  inv₁ : ∀ x, isZ Z₁ (C.val.1 x) = isZ Z₁ x
+  inv₂ : ∀ x, isZ Z₂ (C.val.1 x) = isZ Z₂ x
   disj : ∀ t, Z₁ t → ¬ Z₂ t
-  open_cycle : ∀ t, ¬ Z₁ t → ¬ Z₂ t → C.1.1.SameCycle (.inr t) (.inl 0)
-  loop₁ : ∃ t₀, Z₁ t₀ ∧ ∀ t, Z₁ t → C.1.1.SameCycle (.inr t) (.inr t₀)
-  loop₂ : ∃ t₀, Z₂ t₀ ∧ ∀ t, Z₂ t → C.1.1.SameCycle (.inr t) (.inr t₀)
+  open_cycle : ∀ t, ¬ Z₁ t → ¬ Z₂ t → C.val.1.SameCycle (.inr t) (.inl 0)
+  loop₁ : ∃ t₀, Z₁ t₀ ∧ ∀ t, Z₁ t → C.val.1.SameCycle (.inr t) (.inr t₀)
+  loop₂ : ∃ t₀, Z₂ t₀ ∧ ∀ t, Z₂ t → C.val.1.SameCycle (.inr t) (.inr t₀)
 
 variable {C : Contraction 1 nA κ} {Z₁ Z₂ : Wick.FermionVertex κ → Prop} [DecidablePred Z₁]
   [DecidablePred Z₂]
@@ -63,8 +63,8 @@ theorem preserves_closed₂ (hC : ClosedShape₂ C Z₁ Z₂) (f₁ f₂ : F) :
   rw [fermionFlavor_closed₂ Φ, fermionFlavor_closed₂ Φ, hC.inv₁, hC.inv₂]
 
 theorem eq_closed₂_of_preserves (hC : ClosedShape₂ C Z₁ Z₂) {t₁ t₂ : Wick.FermionVertex κ}
-    (ht₁ : ∀ t, Z₁ t → C.1.1.SameCycle (.inr t) (.inr t₁))
-    (ht₂ : ∀ t, Z₂ t → C.1.1.SameCycle (.inr t) (.inr t₂)) {φ : Flavoring F κ}
+    (ht₁ : ∀ t, Z₁ t → C.val.1.SameCycle (.inr t) (.inr t₁))
+    (ht₂ : ∀ t, Z₂ t → C.val.1.SameCycle (.inr t) (.inr t₂)) {φ : Flavoring F κ}
     (hφ : Preserves Φ C φ) : φ = closedFlavoring₂ Φ Z₁ Z₂ (φ t₁) (φ t₂) := by
   funext t
   unfold closedFlavoring₂
@@ -74,8 +74,8 @@ theorem eq_closed₂_of_preserves (hC : ClosedShape₂ C Z₁ Z₂) {t₁ t₂ :
   · exact fermionFlavor_eq_of_sameCycle hφ (hC.open_cycle t h₁ h₂)
 
 theorem eq_zLoop_or (hC : ClosedShape₂ C Z₁ Z₂) {t₁ t₂ : Wick.FermionVertex κ} (h₁ : Z₁ t₁)
-    (h₂ : Z₂ t₂) (ht₁ : ∀ t, Z₁ t → C.1.1.SameCycle (.inr t) (.inr t₁))
-    (ht₂ : ∀ t, Z₂ t → C.1.1.SameCycle (.inr t) (.inr t₂)) (q : ClosedLoop C) :
+    (h₂ : Z₂ t₂) (ht₁ : ∀ t, Z₁ t → C.val.1.SameCycle (.inr t) (.inr t₁))
+    (ht₂ : ∀ t, Z₂ t → C.val.1.SameCycle (.inr t) (.inr t₂)) (q : ClosedLoop C) :
     q = zLoop hC.inv₁ t₁ h₁ ∨ q = zLoop hC.inv₂ t₂ h₂ := by
   obtain ⟨q, hq⟩ := q
   obtain ⟨x, rfl⟩ := Quotient.exists_rep q
@@ -88,19 +88,19 @@ theorem eq_zLoop_or (hC : ClosedShape₂ C Z₁ Z₂) {t₁ t₂ : Wick.FermionV
       · exact absurd (Quotient.sound (hC.open_cycle t hz₁ hz₂)).symm (hq 0)
 
 theorem isZ_out_zLoop {Z : Wick.FermionVertex κ → Prop} [DecidablePred Z]
-    (hZ : ∀ x, isZ Z (C.1.1 x) = isZ Z x) {t₀ : Wick.FermionVertex κ} (h₀ : Z t₀) :
-    isZ Z (zLoop hZ t₀ h₀).1.out = true := by
-  have h1 : C.1.1.SameCycle (zLoop hZ t₀ h₀).1.out (.inr t₀) :=
-    Quotient.mk_out (s := Equiv.Perm.SameCycle.setoid C.1.1) (Sum.inr t₀)
+    (hZ : ∀ x, isZ Z (C.val.1 x) = isZ Z x) {t₀ : Wick.FermionVertex κ} (h₀ : Z t₀) :
+    isZ Z (zLoop hZ t₀ h₀).val.out = true := by
+  have h1 : C.val.1.SameCycle (zLoop hZ t₀ h₀).val.out (.inr t₀) :=
+    Quotient.mk_out (s := Equiv.Perm.SameCycle.setoid C.val.1) (Sum.inr t₀)
   rw [isZ_of_sameCycle hZ h1]
   simp [isZ, h₀]
 
 theorem isZ_out_zLoop_other {Z Z' : Wick.FermionVertex κ → Prop} [DecidablePred Z]
-    [DecidablePred Z'] (hZ : ∀ x, isZ Z (C.1.1 x) = isZ Z x)
-    (hZ' : ∀ x, isZ Z' (C.1.1 x) = isZ Z' x) {t₀ : Wick.FermionVertex κ} (h₀ : Z t₀)
-    (h₀' : ¬ Z' t₀) : isZ Z' (zLoop hZ t₀ h₀).1.out = false := by
-  have h1 : C.1.1.SameCycle (zLoop hZ t₀ h₀).1.out (.inr t₀) :=
-    Quotient.mk_out (s := Equiv.Perm.SameCycle.setoid C.1.1) (Sum.inr t₀)
+    [DecidablePred Z'] (hZ : ∀ x, isZ Z (C.val.1 x) = isZ Z x)
+    (hZ' : ∀ x, isZ Z' (C.val.1 x) = isZ Z' x) {t₀ : Wick.FermionVertex κ} (h₀ : Z t₀)
+    (h₀' : ¬ Z' t₀) : isZ Z' (zLoop hZ t₀ h₀).val.out = false := by
+  have h1 : C.val.1.SameCycle (zLoop hZ t₀ h₀).val.out (.inr t₀) :=
+    Quotient.mk_out (s := Equiv.Perm.SameCycle.setoid C.val.1) (Sum.inr t₀)
   rw [isZ_of_sameCycle hZ' h1]
   simp [isZ, h₀']
 

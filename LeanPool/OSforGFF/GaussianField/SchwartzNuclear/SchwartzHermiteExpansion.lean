@@ -961,7 +961,7 @@ private lemma hermite_series_memLp (f : SchwartzMap ℝ ℝ) :
     aestronglyMeasurable_of_tendsto_ae Filter.atTop
       (fun N => (hS_memLp N).aestronglyMeasurable)
       (ae_of_all _ hS_tendsto)
-  -- `MemLp` unfolds to `eLpNorm < ∞`
+  rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero]
   -- Use Fatou for eLpNorm: eLpNorm(limit) ≤ liminf eLpNorm(S_N)
   -- Then bound liminf by eLpNorm(f) using Bessel inequality
   apply lt_of_le_of_lt
@@ -995,7 +995,7 @@ private lemma hermite_series_memLp (f : SchwartzMap ℝ ℝ) :
   apply lt_of_le_of_lt
   · apply Filter.liminf_le_of_frequently_le'
     exact Filter.Frequently.of_forall (fun N => h_eLpNorm_le N)
-  · exact f.memLp 2 two_ne_zero volume
+  · exact (f.memLp 2 two_ne_zero volume).eLpNorm_lt_top
 
 -- Helper: integral of tsum · ψₘ equals tsum of integrals
 -- Uses integral_tsum with dominated convergence

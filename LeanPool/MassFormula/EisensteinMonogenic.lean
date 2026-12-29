@@ -459,7 +459,7 @@ theorem isTotallyRamified_adjoin {π : 𝒪[K]} (hπ : Irreducible π) {x : Sepa
       (Polynomial.aeval ξ : Polynomial 𝒪[K] →ₐ[𝒪[K]] ↥(integers L')) := by
     intro z
     have h1 : (z : ↥L') ∈ Algebra.adjoin 𝒪[K] {x'} :=
-      (integers_eq_adjoin hπ hint hei).le z.2
+      (integers_eq_adjoin hπ hint hei).le z.property
     have h1' : (z : ↥L') ∈ (Polynomial.aeval x' : Polynomial 𝒪[K] →ₐ[𝒪[K]] ↥L').range := by
       rw [← Algebra.adjoin_singleton_eq_range_aeval]
       exact h1

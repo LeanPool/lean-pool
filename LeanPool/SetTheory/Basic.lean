@@ -943,7 +943,7 @@ lemma mem_sSup_iff {C : Set M} {x : M} (hC : BddAbove C) : x ∈ sSup C ↔ ∃ 
   · have := isLUB_csSup C_cmp_empty hC
     rw [isLUB_iff] at this
     rw [this]
-  · simp [C_cmp_empty, sSup_empty]
+  · simp [C_cmp_empty, show (⊥ : M) = ∅ from rfl]
 
 lemma iUnion_funcToSet {A B : M} {f : A → B} : iUnion (funcToSet f) = ⨆ x : A, (f x).val := by
   rw [iUnion.eq_iff]

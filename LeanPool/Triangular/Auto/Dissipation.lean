@@ -797,7 +797,7 @@ lemma det_shiftMat (v : Fin 3) :
 
 theorem lintegral_plane_shift (v : Fin 3) {F : (Fin 3 → ℝ) → ℝ≥0∞} (hF : Measurable F) :
     ∫⁻ q : Fin 2 → ℝ, ∫⁻ d, F (Function.update (planePt q) v (planePt q v + d)) = ∫⁻ p, F p := by
-  set L := Matrix.toLin' (shiftMat v)
+  set L := (shiftMat v).mulVecLin
   have hdet : (shiftMat v).det ≠ 0 := by rw [det_shiftMat]; norm_num
   have hmap : Measure.map L volume = (volume : Measure (Fin 3 → ℝ)) := by
     rw [Real.map_matrix_volume_pi_eq_smul_volume_pi hdet, det_shiftMat]; simp
@@ -815,7 +815,7 @@ theorem lintegral_plane_shift (v : Fin 3) {F : (Fin 3 → ℝ) → ℝ≥0∞} (
         (planePt ![x 0, x 1] v + x 2)) = fun x => shiftMat v *ᵥ x := by
       funext x; rw [shiftMat_mulVec]
     rw [this]
-    exact (Matrix.toLin' (shiftMat v)).continuous_on_pi.measurable
+    exact ((shiftMat v).mulVecLin).continuous_on_pi.measurable
   change ∫⁻ q : Fin 2 → ℝ, ∫⁻ d, F (Function.update (planePt q) v (planePt q v + d)) = ∫⁻ x, G x
   rw [← hmp.lintegral_comp hG,
     lintegral_prod_symm (fun z => G (e.symm z)) (hG.comp e.symm.measurable).aemeasurable]

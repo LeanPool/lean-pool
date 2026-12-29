@@ -43,7 +43,7 @@ def SmoothForm (e : Γ →* G) (ρ : Representation ℂ Γ W) :=
 /-- The representation of G on smooth forms by right translation. -/
 @[simps! -fullyApplied apply_apply_coe] def smoothFormRep (e : Γ →* G) (ρ : Representation ℂ Γ W) :=
   (rightRegular ..).subrepresentation (SmoothForm e ρ) fun a _ ↦
-  .imp ((smoothFunctions ℂ).2 a ·) (by simp [mul_assoc, · _])
+  .imp ((smoothFunctions ℂ).apply_mem_toSubmodule a ·) (by simp [mul_assoc, · _])
 
 /-- If the sizes fit κ (`FitsRanks`), then for complex n'_τ×n_τ matrices w_τ, z_τ: S_κ(w)* G'
 S_κ(z) = ∏_τ det(w_τ* z_τ)^{d_τ} · G S_κ(w*z), with G', G the Gram matrices for n', n and
@@ -64,7 +64,7 @@ lemma weylNormSq_schur_le (hF : FitsRanks n n' κ) (z : ∀ τ, Matrix (n' τ) (
   (∏ τ, ∏ i ∈ range (rankAt n τ), ρ τ i ^ diagramWeight (rankAt n') κ (τ, i)) * weylNormSq ξ := by
   let := Prop.linearOrder
   have hA τ := (z τ).posSemidef_conjTranspose_mul_self
-  choose d h2 using (NNReal.canLift.1 _ <| hA · |>.eigenvalues_nonneg ·)
+  choose d h2 using (NNReal.canLift.prf _ <| hA · |>.eigenvalues_nonneg ·)
   choose ρ hρ P using fun τ ↦ univ.induction_on_max_value (d τ) (motive := fun S ↦ ∃ ρ, (range
     #S).sum ρ = S.sum (d τ) ∧ ∀ A ⊆ S, A.prod (d τ) ≤ (range #A).prod ρ) (by simp) fun a s h _ ⟨ρ,
     _⟩ ↦ ⟨(·.casesOn (d τ a) ρ), by simp_all [sum_range_succ', add_comm], (·.induction_on_max_value
@@ -74,7 +74,7 @@ lemma weylNormSq_schur_le (hF : FitsRanks n n' κ) (z : ∀ τ, Matrix (n' τ) (
   have k (M : ℝ) (c : ℂ) h ξ := (Commute.mul_nonneg weylGram_posDef.posSemidef.nonneg (b :=
     M • 1 - c • schur κ fun τ ↦ diagonal (ofReal ∘ (hA τ).1.eigenvalues)) h (by
     simp [commute_iff_eq, mul_sub, sub_mul, weylGram_mul_schur]; simp [schur_diagonal_eq_prod])
-    ).posSemidef.re_dotProduct_nonneg (schur κ (star (hA · |>.1.eigenvectorUnitary.1)) *ᵥ ξ)
+    ).posSemidef.re_dotProduct_nonneg (schur κ (star (hA · |>.1.eigenvectorUnitary.val)) *ᵥ ξ)
   simp only [sub_nonneg, mul_sub, Algebra.mul_smul_comm, mul_one, mulVec_mulVec, sub_mul,
     Algebra.smul_mul_assoc, mul_assoc, FitsRanks.refl, ← schur_mul_left, Pi.star_apply, sub_mulVec,
     smul_mulVec, dotProduct_sub, dotProduct_smul, star_mulVec_dotProduct,

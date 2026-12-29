@@ -307,7 +307,7 @@ private lemma matMeasure_map_eval_unit {d d₂ : ℕ} (u : EuclideanSpace ℝ (F
   refine congrArg Measure.pi (funext fun k => ?_)
   rw [pi_gaussianReal_map_sum_mul]
   apply congrArg (gaussianReal 0)
-  apply Subtype.ext
+  apply NNReal.eq
   have hu_sq : ∑ j : Fin d₂, (u.ofLp j) ^ 2 = 1 := by
     have h1 := PiLp.norm_sq_eq_of_L2 (β := fun _ : Fin d₂ => ℝ) u
     simp only [Real.norm_eq_abs, sq_abs] at h1
@@ -434,7 +434,7 @@ private lemma stdGaussian_integral_lpDist_ge {d : ℕ} (hd : 1 ≤ d) {p : ℝ} 
     have hmap : (stdGaussian d).map (coordCLM k) = gaussianReal 0 1 := by
       rw [stdGaussian_map_dual]
       congr 1
-      apply Subtype.ext
+      apply NNReal.eq
       have hsingle : ∀ j : Fin d, coordCLM k (EuclideanSpace.single j 1) =
           if j = k then 1 else 0 := by
         intro j

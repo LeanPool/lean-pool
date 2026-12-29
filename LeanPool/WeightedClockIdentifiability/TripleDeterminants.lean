@@ -13,6 +13,8 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic
 
+import Mathlib.LinearAlgebra.Matrix.SchurComplement
+
 /-! DRE11's degree-three determinant observation. This is an actual diagonal
 update of an arbitrary finite transfer matrix, not an assumed cubic model. -/
 

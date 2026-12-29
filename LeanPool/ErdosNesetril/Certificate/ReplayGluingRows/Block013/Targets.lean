@@ -1677,11 +1677,9 @@ def targetsChunk6 : Array PatternKey := #[
 
 /-- The canonical keys against which the rows are compared. -/
 def targets : Array PatternKey :=
-  targetsChunk0 ++ targetsChunk1 ++ targetsChunk2 ++ targetsChunk3 ++ targetsChunk4
-    ++ targetsChunk5 ++ targetsChunk6
+  (targetParts.flatMap Subtype.val).toArray
 
-theorem targetsMatch : targets.toList = targetParts.flatMap Subtype.val := by
-  checked_rfl
+theorem targetsMatch : targets.toList = targetParts.flatMap Subtype.val := rfl
 
 theorem targetsValid : ∀ k ∈ targets.toList, ∃ K, serialize K = k := by
   intro k hk

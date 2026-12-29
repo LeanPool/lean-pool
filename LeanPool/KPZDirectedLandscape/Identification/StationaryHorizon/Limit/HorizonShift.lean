@@ -40,11 +40,9 @@ private theorem dzLPP_reanchor {k : ℕ} (f : Fin (k + 1) → C(ℝ, ℝ)) (a : 
     dzLPP (fun j => reanchor c (f j)) x = dzLPP f (c + x) - f (Fin.last k) c := by
   obtain ⟨C, hC⟩ := isLUB_dzWeights f a ha hf
   have hL := hC (c + x)
-  have hne (g : Fin (k + 1) → C(ℝ, ℝ)) (z : ℝ) : (dzWeights g z).Nonempty :=
-    ⟨_, fun _ => z, ⟨fun _ _ _ => le_rfl, rfl⟩, rfl⟩
-  have e : dzLPP f (c + x) = _ := hL.csSup_eq (hne _ _)
+  have e : dzLPP f (c + x) = _ := hL.sSup_eq
   rw [e]
-  refine IsLUB.csSup_eq ?_ (hne (fun j => reanchor c (f j)) x)
+  refine IsLUB.sSup_eq ?_
   constructor
   · rintro _ ⟨π, ⟨hπ, h0⟩, rfl⟩
     rw [dzWeight_reanchor]
@@ -64,8 +62,8 @@ private theorem dzHorizon_reanchor {k : ℕ} (B : Fin k → C(ℝ, ℝ)) (a : Fi
     dzHorizon (fun j => reanchor c (B j)) i = reanchor c (dzHorizon B i) := by
   have hfun (x : ℝ) : dzHorizonFun (fun j => reanchor c (B j)) i x =
       dzHorizonFun B i (c + x) - dzHorizonFun B i c := by
-    have h := dzLPP_reanchor (fun j : Fin (i + 1) => B (Fin.castLE i.2 j))
-      (fun j => a (Fin.castLE i.2 j)) (ha.comp (Fin.strictMono_castLE i.2)) (fun j => hB _) c
+    have h := dzLPP_reanchor (fun j : Fin (i + 1) => B (Fin.castLE i.isLt j))
+      (fun j => a (Fin.castLE i.isLt j)) (ha.comp (Fin.strictMono_castLE i.isLt)) (fun j => hB _) c
     have h0 := h 0
     rw [add_zero] at h0
     simp only [dzHorizonFun]

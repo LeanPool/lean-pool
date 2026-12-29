@@ -213,5 +213,7 @@ theorem moment_cubic : sphereFunctional cubicPoly = 500753357629 / 500000000000 
     MvPolynomial.monomial_mul_monomial]
   simp only [sphereFunctional_monomial, exponentKey_add, exponentKey_single]
   norm_num [momentNumerator, momentNumeratorPart1, momentNumeratorPart2]
+  norm_num [momentNumeratorPart0, momentNumeratorPart3, momentNumeratorPart4,
+    momentNumeratorPart5, momentNumeratorPart6, momentNumeratorPart7]
 
 end PersistentSOS

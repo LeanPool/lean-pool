@@ -114,7 +114,7 @@ theorem false_of_normalSpace_prod_bingH_pairs {X P : Type} [TopologicalSpace X]
     exists_deltaSystem hκ hκ₁ (S := univ) (by rwa [mk_univ]) (fun f ↦ (a f).1)
   let φ : P → (↥R → Prop) := fun f q ↦ f ∈ (q : Set P)
   obtain ⟨c, hc⟩ := exists_fiber_card_le hκ hTκ φ
-    ((lt_aleph0_of_finite _).trans_le hκ.aleph0_le)
+    ((mk_lt_aleph0 _).trans_le hκ.aleph0_le)
   have hone : 1 < #(↥(T ∩ φ ⁻¹' {c})) :=
     (one_lt_aleph0.trans hκ₁).trans_le hc
   obtain ⟨⟨f, hfT, hfc⟩, ⟨g, hgT, hgc⟩, hne⟩ := (one_lt_iff_nontrivial.1 hone).exists_pair_ne

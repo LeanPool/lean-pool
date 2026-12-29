@@ -41,7 +41,7 @@ lemma coeff_blowup (P : BPoly) (a b : ℕ) :
       have he : exponent (s 0 + s 1) (s 0) = exponent (a + b) a ↔ s = exponent a b := by
         simp only [exponent_eq_iff, exponent_zero, exponent_one]
         omega
-      simp [coeff_monomial, he]
+      simp only [coeff_monomial, eq_comm.trans (he.trans eq_comm)]
   | add P Q hP hQ => simp only [map_add, AddMonoidAlgebra.coeff_add, add_apply, hP, hQ]
 
 lemma blowup_injective : Function.Injective blowup := by

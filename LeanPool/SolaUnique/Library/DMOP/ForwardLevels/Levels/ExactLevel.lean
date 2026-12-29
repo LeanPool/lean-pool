@@ -257,7 +257,7 @@ private theorem DL1_eq_restrict_band_add {X : Type*} [MeasurableSpace X] (α : S
       have := EReal.coe_le_coe_iff.1 (h1.trans h2)
       linarith
   rw [← VectorMeasure.restrict_union hdisj mSup mSdn, ← hc,
-    VectorMeasure.restrict_add_restrict_compl _ m0]
+    VectorMeasure.restrict_add_restrict_compl m0]
 
 section LevelOfSignedMeasure
 
@@ -407,6 +407,7 @@ private theorem DL1_level_of_signed_measure
       (βm : Measure ↥(Problem.dirichlet.carrier Ω)).toSignedMeasure := by
     conv_lhs => rw [DL1_eq_restrict_band_add (U := fun x => U (x : Fin n → ℝ)) α hk mS0 mSup mSdn]
     rw [hupE, hdnE, hin, hβp, hβm]
+    abel
   -- the values of `βp`, `βm` on measurable sets
   have hβpE : ∀ E, MeasurableSet E → (βp : Measure ↥(Problem.dirichlet.carrier Ω)).real E =
       α (E ∩ {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) = (k : EReal)}) :=

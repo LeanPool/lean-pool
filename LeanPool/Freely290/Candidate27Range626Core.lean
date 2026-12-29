@@ -7345,7 +7345,6 @@ def candidate27Range626HeadPackedChunk7 : List ℕ :=
 
 /-- The packed integer data used for candidate 27 range 626 head packed. -/
 def candidate27Range626HeadPacked : Array ℕ :=
-
     (candidate27Range626HeadPackedChunk0 ++ candidate27Range626HeadPackedChunk1 ++
       candidate27Range626HeadPackedChunk2 ++ candidate27Range626HeadPackedChunk3 ++
       candidate27Range626HeadPackedChunk4 ++ candidate27Range626HeadPackedChunk5 ++

@@ -8,6 +8,7 @@ module
 public import LeanPool.QuasiBorelSpaces.Multiset
 public import LeanPool.QuasiBorelSpaces.Subtype
 import LeanPool.QuasiBorelSpaces.Basic
+import Mathlib.Tactic.Eqns
 import Mathlib.Tactic.Positivity.Finset
 
 /-!
@@ -20,17 +21,32 @@ Imported Lean Pool material for `LeanPool.QuasiBorelSpaces.Finset`.
 
 namespace QuasiBorelSpace.Finset
 
-variable
-  {A : Type*} [QuasiBorelSpace A]
-  {B : Type*} [QuasiBorelSpace B]
-  {C : Type*} [QuasiBorelSpace C]
+variable {A : Type*}
 
 /-- View a finite set as its underlying nodup multiset. -/
-irreducible_def toSubtype : Finset A → { xs : Multiset A // Multiset.Nodup xs }
+@[no_expose] def toSubtype : Finset A → { xs : Multiset A // Multiset.Nodup xs }
   | ⟨x, h⟩ => ⟨x, h⟩
 
-private irreducible_def ofSubtype : { xs : Multiset A // Multiset.Nodup xs } → Finset A
+private def ofSubtype : { xs : Multiset A // Multiset.Nodup xs } → Finset A
   | ⟨x, h⟩ => ⟨x, h⟩
+
+/-- The defining equation for the nodup multiset of a finite set. -/
+theorem toSubtype_def (s : Finset A) :
+    toSubtype s = (match s with | ⟨x, h⟩ => ⟨x, h⟩) := by
+  cases s
+  rfl
+
+private theorem ofSubtype_def (s : { xs : Multiset A // Multiset.Nodup xs }) :
+    ofSubtype s = (match s with | ⟨x, h⟩ => ⟨x, h⟩) := by
+  cases s
+  rfl
+
+attribute [irreducible, eqns toSubtype_def] toSubtype
+attribute [irreducible, eqns ofSubtype_def] ofSubtype
+
+variable [QuasiBorelSpace A]
+  {B : Type*} [QuasiBorelSpace B]
+  {C : Type*} [QuasiBorelSpace C]
 
 instance : QuasiBorelSpace (Finset A) :=
   lift toSubtype

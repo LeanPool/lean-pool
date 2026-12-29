@@ -72,8 +72,7 @@ nonrec theorem cfc_congr (hfg : Set.EqOn f g (spectrum ℝ A.mat)) :
 nonrec theorem cfc_congr_of_nonneg (hA : 0 ≤ A) (hfg : Set.EqOn f g (Set.Ici 0)) :
     A.cfc f = A.cfc g := by
   refine cfc_congr (hfg.mono ?_)
-  open MatrixOrder in
-  exact spectrum_nonneg_of_nonneg (a := A.mat) hA
+  exact (A.posSemidef_iff_spectrum_Ici).mp hA
 
 open ComplexOrder in
 /-- Version of `cfc_congr` specialized to positive definite matrices. -/
@@ -249,8 +248,8 @@ theorem cfc_pow {n : ℕ} : A.cfc (· ^ n) = A ^ n := by
   · simp_rw [pow_succ, mat_pow, mat_cfc_mul_apply, pow_succ, cfc_id']
     congr
 
+open scoped ComplexOrder MatrixOrder in
 theorem cfc_nonneg_iff : 0 ≤ A.cfc f ↔ ∀ i, 0 ≤ f (A.H.eigenvalues i) := by
-  open MatrixOrder in
   rw [zero_le_iff, mat_cfc, ← Matrix.nonneg_iff_posSemidef]
   rw [_root_.cfc_nonneg_iff f A.mat, A.H.spectrum_real_eq_range_eigenvalues]
   grind
@@ -1401,8 +1400,8 @@ lemma mulVec_eq_zero_iff_inner_eigenvector_zero
       exact A.H.mulVec_eigenvectorBasis i
     change inner ℂ (A.lin (A.H.eigenvectorBasis i)) x = _
     rw [hi]
-    open ComplexOrder in
-    exact CStarModule.inner_smul_left_real
+    rw [RCLike.real_smul_eq_coe_smul (K := ℂ) (A.H.eigenvalues i) (A.H.eigenvectorBasis i)]
+    exact inner_smul_real_left (𝕜 := ℂ) (A.H.eigenvectorBasis i) x (A.H.eigenvalues i)
   have hzero : A.mat.mulVec x = 0 ↔ A.lin x = 0 := by
     change (A.mat.toEuclideanLin x).ofLp = 0 ↔ A.mat.toEuclideanLin x = 0
     exact WithLp.ofLp_eq_zero 2
@@ -1482,10 +1481,9 @@ lemma ker_cfc_le_ker_on_set
       have h_inner_zero_coeff_i : f (A.H.eigenvalues i) • inner ℂ (A.H.eigenvectorBasis i) x =
           inner ℂ (A.H.eigenvectorBasis i) (∑ j, (f (A.H.eigenvalues j) : ℂ) • inner ℂ
           (A.H.eigenvectorBasis j) x • A.H.eigenvectorBasis j) := by
-        simp only [Complex.real_smul, Complex.coe_smul, CStarModule.inner_sum_right,
-          CStarModule.inner_smul_right_real, CStarModule.inner_smul_right,
-          orthonormal_iff_ite.mp (A.H.eigenvectorBasis.orthonormal), mul_ite, mul_one, mul_zero,
-          smul_ite, smul_zero, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte]
+        simp_rw [smul_smul]
+        rw [A.H.eigenvectorBasis.orthonormal.inner_right_fintype]
+        exact RCLike.real_smul_eq_coe_mul _ _
       rw [h_inner_zero_coeff_i, h_inner_zero_expansion]
       simp only [inner_zero_right]
     have h_inner_zero_final : ∀ i, A.H.eigenvalues i ≠ 0 → inner ℂ (A.H.eigenvectorBasis i) x =
@@ -1525,7 +1523,7 @@ lemma ker_le_ker_cfc_on_set (hs : spectrum ℝ A.mat ⊆ s) (h : ∀ i ∈ s, i 
   simp_all only [ne_eq, mat_cfc, Complex.coe_smul, WithLp.ofLp_sum, WithLp.ofLp_smul, funext_iff,
     Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Complex.real_smul, implies_true, iff_true];
   ext i; specialize h_mulVec_zero i; simp_all only [Matrix.mulVec, lin, mat_cfc,
-    Matrix.ofLp_toLpLin, Matrix.toLin'_apply, PiLp.zero_apply];
+    Matrix.ofLp_toLpLin, PiLp.zero_apply];
   refine Finset.sum_eq_zero fun j _ => ?_
   by_cases hj : A.H.eigenvalues j = 0 <;> simp_all only [Finset.mem_univ, mul_eq_zero,
       Complex.ofReal_eq_zero, not_false_eq_true, zero_mul, mul_zero]

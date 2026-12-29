@@ -316,13 +316,9 @@ theorem latticeLinearIndependent_of_linearIndependent {n : ℕ} {x : Fin n → E
     have happly := congrArg (fun f : FVLv E => f ψ) hzero
     have happly' : LLexpr.eval (fun i : Fin m => (of (x (a i)) : FVLv E) ψ) e = 0 := by
       simpa [eval_apply] using happly
-    have hscaled :
-        (fun i : Fin m => (c⁻¹ • StrongDual.toWeakDual φ) (x (a i))) =
-          fun i : Fin m => c⁻¹ * r i := by
-      funext i
-      change c⁻¹ * (StrongDual.toWeakDual φ) (x (a i)) = c⁻¹ * r i
-      rw [StrongDual.toWeakDual_apply, hφ i]
-    simpa [ψ, hscaled] using happly'
+    have happly_scaled : LLexpr.eval (fun i : Fin m => c⁻¹ * φ (x (a i))) e = 0 := by
+      simpa [ψ] using happly'
+    simpa only [hφ] using happly_scaled
   have hscale :
       LLexpr.eval r e = c • LLexpr.eval (fun i : Fin m => c⁻¹ * r i) e := by
     have h :=

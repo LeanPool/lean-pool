@@ -223,7 +223,7 @@ lemma edgePerm_mul (σ τ : Equiv.Perm D) (l : List (D × D)) :
 lemma exists_minimal_edges (θ : Equiv.Perm D) :
     ∃ l : List (D × D), edgePerm 1 l = θ ∧ l.length + numCycles θ = Fintype.card D ∧
       ∀ r : Setoid D, attachEdges r l = r ⊔ SameCycle.setoid θ := by
-  generalize hn : θ.support.card = n
+  generalize hn : θ.supportFinset.card = n
   induction n using Nat.strong_induction_on generalizing θ with
   | ind n ih =>
     by_cases hθ : θ = 1
