@@ -51,10 +51,8 @@ private theorem vcat_sum {K : Type} (s : Finset K) (A : I → K → Matrix Y X F
   ext
   simp only [vcat, Matrix.of_apply, Matrix.sum_apply]
 
-variable [Fintype X]
-
 /-- Summing at most 2^n equal rank bounds. -/
-private theorem rank_sum_sets {s : Finset (Finset (Fin n))}
+private theorem rank_sum_sets [Finite X] {s : Finset (Finset (Fin n))}
     {A : Finset (Fin n) → Matrix Y X F} {r : ℝ} (hr : 0 ≤ r)
     (h : ∀ K ∈ s, LowRank r (A K)) :
     LowRank (2 ^ n * r) (∑ K ∈ s, A K) := by
@@ -63,14 +61,12 @@ private theorem rank_sum_sets {s : Finset (Finset (Fin n))}
   refine mul_le_mul_of_nonneg_right ?_ hr
   exact_mod_cast (show s.card ≤ 2 ^ n from by simpa using s.card_le_univ)
 
-variable [Fintype Y]
-
-omit [Fintype Y] in
 /-- A bound on each label yields a bound on the stack, paying the number of labels. -/
-private theorem rank_vcat [Finite Y] [Fintype I] {A : I → Matrix Y X F} {r : ℝ}
+private theorem rank_vcat [Finite X] [Finite Y] [Fintype I] {A : I → Matrix Y X F} {r : ℝ}
     (h : ∀ i, LowRank r (A i)) :
     LowRank (Fintype.card I * r) (vcat A) := by
   classical
+  let := Fintype.ofFinite X
   let := Fintype.ofFinite Y
   let D : Matrix (X × I) X F := .of fun p x => if p.1 = x then 1 else 0
   have hv : vcat A = (Matrix.blockDiagonal A * D).submatrix Prod.swap id := by
@@ -79,6 +75,8 @@ private theorem rank_vcat [Finite Y] [Fintype I] {A : I → Matrix Y X F} {r : �
   rw [hv]
   simpa only [sum_const, card_univ, nsmul_eq_mul] using
     ((LowRank.blockDiagonal (r := fun _ => r) h).mul_right D).submatrix Prod.swap id
+
+variable [Fintype X] [Fintype Y]
 
 omit [Fintype Y] in
 /-- Relative ranks multiply: many small factors give a big saving. -/

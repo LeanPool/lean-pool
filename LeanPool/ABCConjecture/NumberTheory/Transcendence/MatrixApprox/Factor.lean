@@ -168,16 +168,16 @@ theorem MatSmall.extend_cols [Fintype n] {f : n → p} (h : MatSmall a A)
     MatSmall a (A * (basisMap K f)ᵀ) := by
   simpa only [transpose_mul, transpose_transpose] using (h.transpose.extend_rows hf).transpose
 
-variable [Fintype n] {A' : Matrix m n K}
+variable {A' : Matrix m n K}
 
-theorem Near.extend_rows [Fintype m] {f : m → p} (h : Near r a A A')
+theorem Near.extend_rows [Fintype m] [Finite n] {f : m → p} (h : Near r a A A')
     (hf : Function.Injective f) :
     Near r a (basisMap K f * A) (basisMap K f * A') := by
   obtain ⟨X, hX, e⟩ := h
   exact ⟨_, hX.mul_left (basisMap K f), by
     simpa only [Matrix.mul_sub] using e.extend_rows hf⟩
 
-theorem Near.extend_cols [Fintype p] {f : n → p} (h : Near r a A A')
+theorem Near.extend_cols [Fintype n] [Finite p] {f : n → p} (h : Near r a A A')
     (hf : Function.Injective f) :
     Near r a (A * (basisMap K f)ᵀ) (A' * (basisMap K f)ᵀ) := by
   obtain ⟨X, hX, e⟩ := h
@@ -268,25 +268,25 @@ theorem rank_le_iff_factor [Finite m] [Finite n] (A : Matrix m n K) :
   · rintro ⟨X, Y, rfl⟩
     exact (X.rank_mul_le_left Y).trans X.rank_le_card_width
 
-variable [Fintype n] {r : ℝ}
+variable {r : ℝ}
 
 omit [Fintype m] in
 theorem LowRank.le_floor (h : LowRank r A) : A.rank ≤ ⌊r⌋₊ :=
   Nat.le_floor h
 
 omit [Fintype m] in
-theorem LowRank.factor [Finite m] (h : LowRank r A) (hp : ⌊r⌋₊ ≤ Fintype.card p) :
+theorem LowRank.factor [Finite m] [Finite n] (h : LowRank r A) (hp : ⌊r⌋₊ ≤ Fintype.card p) :
     ∃ X : Matrix m p K, ∃ Y : Matrix p n K, X * Y = A := by
   let := Fintype.ofFinite m
   exact (rank_le_iff_factor A).mp (h.le_floor.trans hp)
 
 omit [Fintype m] in
-theorem LowRank.factor_fin [Finite m] (h : LowRank r A) :
+theorem LowRank.factor_fin [Finite m] [Finite n] (h : LowRank r A) :
     ∃ X : Matrix m (Fin ⌊r⌋₊) K, ∃ Y : Matrix (Fin ⌊r⌋₊) n K, X * Y = A :=
   h.factor (Fintype.card_fin _).ge
 
 omit [Fintype m] in
-theorem LowRank.map [Finite m] (h : LowRank r A) {L : Type*} [Field L] (σ : K →+* L) :
+theorem LowRank.map [Finite m] [Finite n] (h : LowRank r A) {L : Type*} [Field L] (σ : K →+* L) :
     LowRank r (A.map σ) := by
   let := Fintype.ofFinite m
   simpa only [LowRank, rank_map]
@@ -397,17 +397,15 @@ theorem factor_small [Finite m] [Finite n] (hs : MatSmall a A) (hp : A.rank ≤ 
   exact ⟨_, _, (extend_mul_extend f.injective _ _).trans e,
     (hs.submatrix _ _).extend_cols f.injective, hY.extend_rows f.injective⟩
 
-variable [Fintype n]
-
 omit [Fintype m] in
-theorem LowRank.factor_small [Finite m] (h : LowRank r A) (hs : MatSmall a A)
+theorem LowRank.factor_small [Finite m] [Finite n] (h : LowRank r A) (hs : MatSmall a A)
     (hp : ⌊r⌋₊ ≤ Fintype.card p) :
     ∃ X : Matrix m p K, ∃ Y : Matrix p n K,
       X * Y = A ∧ MatSmall a X ∧ MatSmall 0 Y :=
   MatrixApprox.factor_small hs (h.le_floor.trans hp)
 
 omit [Fintype m] in
-theorem LowRank.factor_small_fin [Finite m] (h : LowRank r A) (hs : MatSmall a A) :
+theorem LowRank.factor_small_fin [Finite m] [Finite n] (h : LowRank r A) (hs : MatSmall a A) :
     ∃ X : Matrix m (Fin ⌊r⌋₊) K, ∃ Y : Matrix (Fin ⌊r⌋₊) n K,
       X * Y = A ∧ MatSmall a X ∧ MatSmall 0 Y :=
   h.factor_small hs (Fintype.card_fin _).ge
@@ -459,7 +457,7 @@ theorem rank_blockDiagonal [Finite n] [Field K] (P : ι → Matrix m n K) :
     ((Equiv.prodComm m ι).trans (Equiv.sigmaEquivProd ι m).symm)
     ((Equiv.prodComm n ι).trans (Equiv.sigmaEquivProd ι n).symm)
 
-variable [∀ i, Fintype (ν i)] [Fintype n]
+variable [∀ i, Finite (ν i)] [Finite n]
 
 theorem LowRank.blockDiagonal' [Field K] (h : ∀ i, LowRank (r i) (M i)) :
     LowRank (∑ i, r i) (blockDiagonal' M) := by
