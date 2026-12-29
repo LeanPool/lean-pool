@@ -318,7 +318,7 @@ theorem airyProfile_positive_side_bound {y : ℝ} (hy : 0 < y) :
 private theorem kernel_real_zero (q : ℝ) : (airyKernel 0 q).re = Real.cos (q ^ 3 / 3) := by
   unfold airyKernel phase
   rw [mul_comm Complex.I, Complex.exp_ofReal_mul_I_re]
-  ring
+  simp only [zero_mul, add_zero]
 
 theorem airyProfile_bright_at_origin : (1 / 2 : ℝ) < (airyProfile 0).re := by
   let a : ℝ := 3 / 2
