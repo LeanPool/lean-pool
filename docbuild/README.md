@@ -23,11 +23,18 @@ until API documentation and exposition both pass validation. `/SOURCE_SHA` and
 `/deployments/<commit>.txt` identify the published revision. A manual dispatch
 on another branch produces build artifacts but cannot publish Pages.
 
-The exposition is published without a project whose extraction runs for two
-hours or fails, up to three projects. The `Extract declarations` step names each
-in a warning on the run's page, and the next run tries it again. Before this
-rule one such project withheld the whole site for a week (from December 23,
-2026).
+Daily exposition may omit up to three projects that exceed the two-hour
+per-project limit or return unusable output after Lean exits successfully.
+Omitted projects are named in the run warnings and retried on the next run.
+Their declarations and commands are withheld even when another project imports
+them. A nonzero Lean exit or a publication-wide extraction deadline fails
+the run and leaves the previous site online.
+
+The 330-minute exposition job stops extraction by minute 285 from the start
+of its steps. The remaining 45 minutes allow the runner to save completed
+project generations and, on success, generate and upload the site. The
+two-worker allowance assumes that most projects are already cached. A cold
+run can require a retry with the saved generations.
 
 ## Incremental analysis
 

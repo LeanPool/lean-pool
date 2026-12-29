@@ -344,7 +344,6 @@ _NESTED_COMMAND_NAME = (
 @pytest.mark.parametrize(
     ("replacement", "reason"),
     [
-        ("raise SystemExit(3)", "Lean exited with status 3"),
         ("pathlib.Path(declarations).write_text('')", "Empty extraction output"),
         ("pass", "Missing extraction output declarations.jsonl"),
         (
@@ -378,7 +377,7 @@ _NESTED_COMMAND_NAME = (
 def test_failed_project_is_left_out_within_the_allowance(
     repository: Path, replacement: str, reason: str
 ) -> None:
-    """A crash, a missing output or an unusable record is that project's failure.
+    """Missing or unusable output after a successful Lean exit can be omitted.
 
     The site generator reads a declaration's position without checking, so a
     record lacking one must never be cached as a successful extraction.
@@ -400,6 +399,81 @@ def test_failed_project_is_left_out_within_the_allowance(
     assert not list(
         (repository / ".lake/exposition-cache/v1/A").glob("*/manifest.json")
     )
+
+
+def test_omitted_owner_is_removed_from_both_streams(repository: Path) -> None:
+    """A successful importer cannot republish modules of an omitted project."""
+    _inventory(repository, "B", {"LeanPool.A": {}})
+    (repository / "omit-A").touch()
+    executable = repository / "lean"
+    executable.write_text(
+        executable.read_text().replace(
+            "source = pathlib.Path",
+            "if module == 'LeanPool.A' and pathlib.Path('omit-A').exists(): "
+            "raise SystemExit(0)\n"
+            "source = pathlib.Path",
+        )
+        + "if module == 'LeanPool.B':\n"
+        + "    for imported in ('LeanPool.A', 'LeanPool.A.Nested'):\n"
+        + "        with open(declarations, 'a') as stream:\n"
+        + "            record = data | {'id': imported, 'm': imported}\n"
+        + "            stream.write(json.dumps(record) + '\\n')\n"
+        + "        with open(commands, 'a') as stream:\n"
+        + "            stream.write(json.dumps({'m': imported, 'c': []}) + '\\n')\n"
+    )
+    failed: list = []
+    (result,) = _limited(repository, None, 1, failed)
+    assert result.project == "B"
+    assert [item.project for item in failed] == ["A"]
+    for name in OUTPUTS:
+        published = (repository / name).read_text().splitlines()
+        cached = (result.directory / name).read_text().splitlines()
+        assert [json.loads(line)["m"] for line in published] == ["LeanPool.B"]
+        assert [json.loads(line)["m"] for line in cached] == [
+            "LeanPool.B",
+            "LeanPool.A",
+            "LeanPool.A.Nested",
+        ]
+
+    (repository / "omit-A").unlink()
+    assert [item.cached for item in _run(repository)] == [False, True]
+    for name in OUTPUTS:
+        modules = {
+            json.loads(line)["m"]
+            for line in (repository / name).read_text().splitlines()
+        }
+        assert modules == {"LeanPool.A", "LeanPool.A.Nested", "LeanPool.B"}
+
+
+def test_output_io_exit_is_fatal_with_an_omission_allowance(repository: Path) -> None:
+    """An extractor exiting on a file-size error cannot publish a partial site."""
+    _run(repository)
+    published = _outputs(repository)
+    executable = repository / "lean"
+    executable.write_text(
+        executable.read_text().replace(
+            "source = pathlib.Path",
+            "if module == 'LeanPool.B':\n"
+            "    import errno, resource, signal\n"
+            "    signal.signal(signal.SIGXFSZ, signal.SIG_IGN)\n"
+            "    resource.setrlimit(resource.RLIMIT_FSIZE, (32, 32))\n"
+            "    try:\n"
+            "        pathlib.Path(declarations).write_bytes(b'x' * 64)\n"
+            "    except OSError as error:\n"
+            "        raise SystemExit(1 if error.errno == errno.EFBIG else 3)\n"
+            "    raise SystemExit(4)\n"
+            "source = pathlib.Path",
+        )
+    )
+    (repository / "LeanPool/B.lean").write_text("-- B changed\n")
+    failed: list = []
+    with pytest.raises(subprocess.CalledProcessError) as error:
+        _limited(repository, None, 1, failed)
+    assert error.value.returncode == 1
+    assert [(item.project, item.reason) for item in failed] == [
+        ("B", "Lean exited with status 1")
+    ]
+    assert _outputs(repository) == published
 
 
 _RECORD = {"id": "x", "n": "x", "m": "M", "k": "def", "r": [1, 0, 1, 1], "s": [1, 0]}
@@ -454,10 +528,14 @@ def test_command_table_needs_a_module_and_named_entries(
 
 
 def test_one_failure_more_than_the_allowance_fails_the_run(repository: Path) -> None:
-    """A failure that is not confined to a few projects publishes nothing."""
+    """Omittable failures beyond the allowance prevent publication."""
+    executable = repository / "lean"
+    executable.write_text(
+        executable.read_text().replace("raise SystemExit(1)", "raise SystemExit(0)")
+    )
     (repository / "fail").touch()
     failed: list = []
-    with pytest.raises(subprocess.CalledProcessError):
+    with pytest.raises(extraction.ProjectOutputError):
         _limited(repository, None, 1, failed)
     assert sorted(item.project for item in failed) == ["A", "B"]
     assert not any((repository / name).exists() for name in OUTPUTS)
@@ -479,6 +557,44 @@ def test_negative_allowance_is_rejected(repository: Path) -> None:
     """The allowance is a count of projects."""
     with pytest.raises(ValueError, match="max_omitted"):
         _limited(repository, None, -1, [])
+
+
+@pytest.mark.parametrize(
+    "seconds", [0.0, -1.0, float("nan"), float("inf"), float("-inf")]
+)
+def test_invalid_project_limit_is_rejected(repository: Path, seconds: float) -> None:
+    """Reject an invalid API limit before discovery or a worker can start."""
+    with pytest.raises(ValueError, match="positive and finite"):
+        _limited(repository, seconds, 2, [])
+    assert not (repository / "calls").exists()
+    assert not any((repository / name).exists() for name in OUTPUTS)
+
+
+@pytest.mark.parametrize("seconds", ["0", "-1", "nan", "inf", "-inf", "bad"])
+@pytest.mark.parametrize("via_environment", [False, True])
+def test_invalid_limit_from_cli_or_environment(
+    repository: Path,
+    seconds: str,
+    via_environment: bool,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture,
+) -> None:
+    """Reject bad CLI and environment limits even with an omission allowance."""
+    monkeypatch.chdir(repository)
+    monkeypatch.setenv("LEAN_CMD", str(repository / "lean"))
+    monkeypatch.setenv("EXTRACT_MAX_OMITTED", "2")
+    monkeypatch.delenv("EXTRACT_PROJECT_SECONDS", raising=False)
+    arguments = ["extract", *OUTPUTS]
+    if via_environment:
+        monkeypatch.setenv("EXTRACT_PROJECT_SECONDS", seconds)
+    else:
+        arguments.append(f"--project-seconds={seconds}")
+    monkeypatch.setattr(sys, "argv", arguments)
+    with pytest.raises(SystemExit) as error:
+        extraction.main()
+    assert error.value.code == 2
+    assert "--project-seconds" in capsys.readouterr().err
+    assert not (repository / "calls").exists()
 
 
 def test_command_line_reads_the_limits_and_reports_what_it_left_out(
@@ -535,7 +651,15 @@ def test_only_the_publisher_may_leave_a_project_out() -> None:
     assert environment["EXTRACT_JOBS"] == "2"
     assert 0 < int(environment["EXTRACT_MAX_OMITTED"]) <= 3
     seconds = int(environment["EXTRACT_PROJECT_SECONDS"])
-    assert 2 * seconds <= (job["timeout-minutes"] - 60) * 60
+    budget_step = job["steps"][0]
+    assert budget_step["id"] == "extraction-budget"
+    budget = int(budget_step["env"]["EXTRACTION_BUDGET_MINUTES"])
+    assert job["timeout-minutes"] - budget >= 45
+    assert 2 * seconds <= (budget - 25) * 60
+    assert (
+        environment["EXTRACTION_DEADLINE"]
+        == "${{ steps.extraction-budget.outputs.deadline }}"
+    )
 
 
 def test_timings_record_completed_sibling_before_batch_finishes(

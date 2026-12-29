@@ -159,12 +159,26 @@ changing extraction semantics.
 
 By default every project must be extracted, with no time limit; the
 verification workflow runs this way. `--project-seconds` (or
-`EXTRACT_PROJECT_SECONDS`) stops one project's Lean process at a limit, and
-`--max-omitted` (or `EXTRACT_MAX_OMITTED`) publishes without up to that many
-projects whose own extraction was stopped, exited with an error or wrote
-unusable output. Each is named in a warning and under `failed` in the timings,
-and is tried again by the next run. One failure more fails the run, and so does
-any failure of the machine. Only the daily publication sets both.
+`EXTRACT_PROJECT_SECONDS`) sets a positive, finite limit for one Lean process.
+`--max-omitted` (or `EXTRACT_MAX_OMITTED`) lets daily publication omit a limited
+number of projects that time out or return unusable output after a successful
+Lean exit. Their records are excluded from both assembled streams, including
+records produced by a successful transitive importer. Each omission appears
+in the run warnings and in the `failed` timings, and is retried on the next run.
+A nonzero Lean exit fails the run because the status alone cannot distinguish
+a project error from an extractor I/O error. Strict verification requires every
+project to succeed.
+
+The daily publisher sets a two-hour project limit and uses two workers. On a
+warm run, three stalled projects can occupy two two-hour groups; a cold run
+also has to extract the rest of the pool. On December 28, setup took 21 minutes
+and cancelled extraction was followed by a one-minute cache save. The successful
+December 22 job used roughly 17 minutes after extraction for cache saving, site
+generation, and uploads. The 330-minute job ends extraction by minute 285 from
+the start of its steps, with setup counted against that budget. If this deadline
+expires, the job saves completed generations for the next run and leaves the
+deployed site online. [December 28 job](https://github.com/LeanPool/lean-pool/actions/runs/52208052149/job/161445766033)
+[December 22 job](https://github.com/LeanPool/lean-pool/actions/runs/50952122729/job/157294482118)
 
 The local SumDifferenceExponent smoke test produced identical SHA-256 hashes
 for both output files on cold extraction, cache reuse, and forced refresh.

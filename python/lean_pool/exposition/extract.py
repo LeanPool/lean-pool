@@ -11,6 +11,7 @@ import argparse
 import hashlib
 import json
 import logging
+import math
 import os
 import shutil
 import subprocess
@@ -38,14 +39,6 @@ GLOBAL_INPUTS = (
 # Build options reach the extractor through all consumed module artifacts.
 # Missing public artifacts conservatively retain the build configuration.
 BUILD_CONFIGURATION = "lakefile.toml"
-# Failures of one project's own extraction: Lean exited with an error, was
-# stopped at the time limit, or wrote unusable output. An `OSError` is the
-# machine's failure and is never attributed to a project.
-PROJECT_FAILURES = (
-    subprocess.CalledProcessError,
-    subprocess.TimeoutExpired,
-    ValueError,
-)
 COMPILED = Path(".lake/build/lib/lean")
 
 
@@ -216,28 +209,35 @@ def usable_commands(record: dict) -> bool:
     )
 
 
-def validate_output(path: Path, usable: Callable[[dict], bool]) -> None:
-    """Require complete, nonempty, usable JSONL before caching an extraction.
+class ProjectOutputError(ValueError):
+    """Lean exited successfully but its output cannot be published."""
 
-    A record the site generator cannot read would otherwise be cached as a
-    success and fail every later publication.
-    """
-    if not path.is_file():
-        # Lean exited successfully without writing this output.
-        raise ValueError(f"Missing extraction output {path.name}")
+
+OMITTABLE_FAILURES = (subprocess.TimeoutExpired, ProjectOutputError)
+
+
+def validate_output(path: Path, usable: Callable[[dict], bool]) -> None:
+    """Require complete, nonempty, usable JSONL before caching an extraction."""
     records = 0
-    with path.open() as stream:
-        for line in stream:
-            record = json.loads(line)
-            if not isinstance(record, dict) or not usable(record):
-                raise ValueError(f"Invalid extraction record in {path}")
-            if not line.endswith("\n"):
-                raise ValueError(f"Unterminated extraction record in {path}")
-            records += 1
+    try:
+        with path.open(encoding="utf-8") as stream:
+            for line in stream:
+                record = json.loads(line)
+                if not isinstance(record, dict) or not usable(record):
+                    raise ProjectOutputError(f"Invalid extraction record in {path}")
+                if not line.endswith("\n"):
+                    raise ProjectOutputError(
+                        f"Unterminated extraction record in {path}"
+                    )
+                records += 1
+    except FileNotFoundError as error:
+        raise ProjectOutputError(f"Missing extraction output {path.name}") from error
+    except (json.JSONDecodeError, UnicodeDecodeError) as error:
+        raise ProjectOutputError(f"Invalid extraction record in {path}") from error
     if records == 0:
         # Every project declares at least one result and one module, so an
         # empty file means the extractor silently produced nothing.
-        raise ValueError(f"Empty extraction output in {path}")
+        raise ProjectOutputError(f"Empty extraction output in {path}")
 
 
 @dataclass
@@ -315,7 +315,7 @@ def extract_project(
                 )
             validate_output(staging / OUTPUTS[0], usable_declaration)
             validate_output(staging / OUTPUTS[1], usable_commands)
-        except (*PROJECT_FAILURES, OSError):
+        except (*OMITTABLE_FAILURES, subprocess.CalledProcessError, OSError):
             shutil.copyfile(staging / "extract.log", directory.parent / "failed.log")
             LOGGER.exception(
                 "%s failed; log: %s", project, directory.parent / "failed.log"
@@ -332,8 +332,11 @@ def extract_project(
     return Extraction(project, directory, False, elapsed)
 
 
-def combine(results: list[Extraction], destinations: tuple[Path, Path]) -> None:
-    """Concatenate in project order, publishing only after every extraction succeeds."""
+def combine(
+    results: list[Extraction], destinations: tuple[Path, Path], omitted: set[str]
+) -> None:
+    """Concatenate in project order and exclude records owned by omitted projects."""
+    omitted_modules = {f"LeanPool.{project}" for project in omitted}
     for name, destination in zip(OUTPUTS, destinations, strict=True):
         destination.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.NamedTemporaryFile(
@@ -343,7 +346,14 @@ def combine(results: list[Extraction], destinations: tuple[Path, Path]) -> None:
             try:
                 for result in results:
                     with (result.directory / name).open("rb") as source:
-                        shutil.copyfileobj(source, output)
+                        if omitted_modules:
+                            for line in source:
+                                module = json.loads(line)["m"]
+                                owner = ".".join(module.split(".", 2)[:2])
+                                if owner not in omitted_modules:
+                                    output.write(line)
+                        else:
+                            shutil.copyfileobj(source, output)
                 output.close()
                 temporary.replace(destination)
             finally:
@@ -414,7 +424,7 @@ def attempt(
     started = time.monotonic()
     try:
         return extract_project(root, cache, project, digest, lean, refresh, seconds)
-    except PROJECT_FAILURES as error:
+    except (*OMITTABLE_FAILURES, subprocess.CalledProcessError) as error:
         elapsed = time.monotonic() - started
         failure = Failure(project, elapsed, describe(error))
         raise ProjectError(failure, error) from error
@@ -438,13 +448,26 @@ def gather(
             results.append(future.result())
         except ProjectError as error:
             failed.append(error.failure)
-            if len(failed) > max_omitted:
+            # A nonzero status cannot distinguish a project error from an
+            # extractor I/O failure. Only known project failures may be omitted.
+            if (
+                not isinstance(error.error, OMITTABLE_FAILURES)
+                or len(failed) > max_omitted
+            ):
                 failure = failure or error.error
         except Exception as error:
             failure = failure or error
         report("failed" if failure else "in_progress")
     if failure is not None:
         raise failure
+
+
+def positive_seconds(value: str | float) -> float:
+    """Parse a positive, finite time limit in seconds."""
+    seconds = float(value)
+    if not math.isfinite(seconds) or seconds <= 0:
+        raise ValueError("the project time limit must be positive and finite")
+    return seconds
 
 
 def run_extraction(
@@ -462,15 +485,17 @@ def run_extraction(
     """Extract every indexed project, reusing only matching content-addressed data.
 
     Each project's Lean process is stopped after ``project_seconds``. Up to
-    ``max_omitted`` projects whose own extraction fails are left out of the
-    published output; one more fails the run with that project's error. Every
-    failed project is appended to ``failed``, also when the run fails. The
-    defaults set no limit and publish only when every project succeeds.
+    ``max_omitted`` projects that timed out or exited successfully with unusable
+    output can be left out. Nonzero Lean exits always fail the run. Detected
+    project failures are appended to ``failed``. The defaults set no time limit
+    and require every extraction to succeed.
     """
     if jobs < 1:
         raise ValueError("jobs must be positive")
     if max_omitted < 0:
         raise ValueError("max_omitted cannot be negative")
+    if project_seconds is not None:
+        project_seconds = positive_seconds(project_seconds)
     started = time.monotonic()
     results: list[Extraction] = []
     failed = [] if failed is None else failed
@@ -500,7 +525,8 @@ def run_extraction(
             ]
             gather(futures, results, failed, max_omitted, report)
         results.sort(key=lambda result: result.project)
-        combine(results, destinations)
+        succeeded = {result.project for result in results}
+        combine(results, destinations, set(names) - succeeded)
         prune_cache(cache, results, failed)
         report("complete")
         return results
@@ -510,12 +536,6 @@ def run_extraction(
         except Exception:
             LOGGER.exception("Could not write failed extraction timings")
         raise
-
-
-def optional_seconds(name: str) -> float | None:
-    """Read a time limit from the environment; unset or empty means no limit."""
-    value = os.environ.get(name, "")
-    return float(value) if value else None
 
 
 def main() -> None:
@@ -537,15 +557,15 @@ def main() -> None:
     )
     parser.add_argument(
         "--project-seconds",
-        type=float,
-        default=optional_seconds("EXTRACT_PROJECT_SECONDS"),
+        type=positive_seconds,
+        default=os.environ.get("EXTRACT_PROJECT_SECONDS") or None,
         help="Stop one project's Lean process after this long (default: no limit)",
     )
     parser.add_argument(
         "--max-omitted",
         type=int,
         default=int(os.environ.get("EXTRACT_MAX_OMITTED", "0")),
-        help="Publish without up to this many projects whose extraction failed",
+        help="Omit at most this many projects with a timeout or unusable output",
     )
     arguments = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="exposition: %(message)s")

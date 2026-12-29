@@ -127,6 +127,11 @@ jobs:
       contents: read
       actions: write
     steps:
+    - name: Record extraction deadline
+      id: extraction-budget
+      env:
+        EXTRACTION_BUDGET_MINUTES: '285'
+      run: echo "deadline=$(( $(date +%s) + EXTRACTION_BUDGET_MINUTES * 60 ))" >> "$GITHUB_OUTPUT"
     - name: Checkout project
       uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       with:
@@ -182,14 +187,27 @@ jobs:
       env:
         LEAN_CMD: /home/runner/.elan/bin/lean
         EXTRACT_JOBS: '2'
-        # One project whose extraction never ended withheld the whole site
-        # for a week from December 23, 2026. A project stopped at the limit,
-        # or whose extraction fails, is left out of this publication and named
-        # in a warning; a fourth fails the run. The slowest project needs 78
-        # minutes, and three stopped projects still fit the job's time limit.
         EXTRACT_PROJECT_SECONDS: '7200'
         EXTRACT_MAX_OMITTED: '3'
-      run: ~/.elan/bin/lake env bash scripts/exposition/extract-all.sh exposition-dump.jsonl exposition-commands.jsonl
+        EXTRACTION_DEADLINE: ${{ steps.extraction-budget.outputs.deadline }}
+      run: |
+        set -euo pipefail
+        remaining=$(( EXTRACTION_DEADLINE - $(date +%s) ))
+        if (( remaining <= 0 )); then
+          echo '::error::Setup exhausted the exposition extraction budget.'
+          exit 1
+        fi
+        # Give cache saving and site generation 45 minutes even when setup
+        # or a cold extraction takes longer than expected.
+        cleanup_staging() {
+          if [[ -d .lake/exposition-cache/v1 ]]; then
+            find .lake/exposition-cache/v1 -mindepth 2 -maxdepth 2 \
+              -type d -name 'extract-*' -prune -exec rm -rf -- {} +
+          fi
+        }
+        trap cleanup_staging EXIT
+        timeout --kill-after=30s "${remaining}s" ~/.elan/bin/lake env \
+          bash scripts/exposition/extract-all.sh exposition-dump.jsonl exposition-commands.jsonl
     - name: Save project extraction cache
       id: extraction-cache-save
       if: always() && steps.extraction-cache.outcome == 'success' && steps.extraction-cache.outputs.cache-hit !=
