@@ -22,7 +22,7 @@ def write_site(site: Path) -> None:
         "LeanPool/Demo.html": 512,
         f"LeanPool/Demo/{'a' * 90}/{'b' * 90}.html": 513,
         "LeanPool/Other/A.html": 20_000,
-        "exposition/data/projects/Demo.json": 70_000,
+        "exposition/data/projects/Demo.json.gz": 70_000,
         "exposition/p/Demo/index.html": 100,
     }
     for name, size in files.items():

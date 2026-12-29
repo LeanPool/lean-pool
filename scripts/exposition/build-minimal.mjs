@@ -7,6 +7,7 @@
 // Exit codes: 0 built, 2 declaration not found, 3 build error.
 import fs from "node:fs";
 import path from "node:path";
+import zlib from "node:zlib";
 import { createRequire } from "node:module";
 
 const argv = process.argv.slice(2);
@@ -22,8 +23,8 @@ const require = createRequire(import.meta.url);
 const builder = require(
   path.join(repoRoot, "python/lean_pool/exposition/static/assets/minimal.js"));
 
-const shard = JSON.parse(
-  fs.readFileSync(path.join(siteDir, "data/projects", `${project}.json`)));
+const shard = JSON.parse(zlib.gunzipSync(
+  fs.readFileSync(path.join(siteDir, "data/projects", `${project}.json.gz`))));
 
 let target = shard.decls.findIndex(
   (d) => d.name === declName || d.full === declName);

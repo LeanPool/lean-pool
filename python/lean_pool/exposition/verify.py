@@ -58,7 +58,7 @@ def main_declaration_targets(repo_root: Path, site_dir: Path) -> list[Target]:
         if not entry_module:
             continue
         slug = entry_module.split(".")[-1]
-        if not (site_dir / "data" / "projects" / f"{slug}.json").is_file():
+        if not (site_dir / "data" / "projects" / f"{slug}.json.gz").is_file():
             logger.warning("no shard for project %s; skipping its targets", slug)
             continue
         for name in entry.get("main_declarations") or []:

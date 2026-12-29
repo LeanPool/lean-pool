@@ -3,13 +3,14 @@
 Reads the extractor JSONL dump, the project registry
 (``LeanPool/projects/``) and the Lean sources under the repository root,
 computes per-project layered layouts and statistics, and writes the site
-described in ``SCHEMA.md``: ``data/projects/<Project>.json`` shards,
+described in ``SCHEMA.md``: ``data/projects/<Project>.json.gz`` shards,
 ``data/index.json``, ``data/decls.json``, static assets copied verbatim from
 ``static/``, and one instantiated ``p/<Project>/index.html`` per project.
 """
 
 from __future__ import annotations
 
+import gzip
 import html
 import json
 import logging
@@ -36,6 +37,7 @@ logger = logging.getLogger(__name__)
 PACKAGE_DIRECTORY = Path(__file__).resolve().parent
 DEFAULT_STATIC_DIRECTORY = PACKAGE_DIRECTORY / "static"
 DEFAULT_TEMPLATES_DIRECTORY = PACKAGE_DIRECTORY / "templates"
+GZIP_LEVEL = 6
 
 
 CARD_SOURCE_FIELDS = ("title", "authors", "doi", "arxiv", "url", "github_repo")
@@ -455,7 +457,7 @@ def build_project_shard(
     commit: str = "main",
     command_tables: CommandTables | None = None,
 ) -> dict:
-    """Build one ``data/projects/<Project>.json`` payload per SCHEMA.md."""
+    """Build one ``data/projects/<Project>.json.gz`` payload per SCHEMA.md."""
     command_tables = command_tables or CommandTables(None)
     ordered = _sorted_records(records)
     declaration_modules = sorted({record["m"] for record in ordered})
@@ -618,10 +620,17 @@ def build_declaration_index(project_rows: dict[str, list[list]], index: dict) ->
 
 
 def _write_json(path: Path, payload: dict) -> None:
-    """Write compact JSON (preserving insertion key order) to ``path``."""
+    """Write compact JSON (preserving insertion key order) to ``path``.
+
+    A path ending in ``.gz`` gets it compressed, with neither the time nor a
+    file name recorded, so that equal payloads give equal files.
+    """
     path.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(payload, separators=(",", ":"), ensure_ascii=False)
-    path.write_text(text, encoding="utf-8")
+    content = text.encode()
+    if path.suffix == ".gz":
+        content = gzip.compress(content, compresslevel=GZIP_LEVEL, mtime=0)
+    path.write_bytes(content)
 
 
 def _write_project_pages(
@@ -681,7 +690,7 @@ def generate_site(
             commit,
             command_tables,
         )
-        _write_json(out_directory / "data" / "projects" / f"{slug}.json", shard)
+        _write_json(out_directory / "data" / "projects" / f"{slug}.json.gz", shard)
         project_rows[slug] = declaration_rows(shard["decls"])
         summaries[slug] = {key: shard[key] for key in SHARD_SUMMARY_KEYS}
 

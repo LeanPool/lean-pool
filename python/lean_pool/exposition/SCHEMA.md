@@ -41,7 +41,7 @@ exposition/
   assets/…                # shared JS/CSS (copied verbatim from static/)
   data/index.json
   data/decls.json
-  data/projects/<Project>.json
+  data/projects/<Project>.json.gz
 ```
 
 `<Project>` is the second component of the module name
@@ -55,7 +55,13 @@ doc-gen4 root `../../..`. doc-gen4 page for a non-private declaration
 `Foo.bar` in module `LeanPool.A.B`: `<docs-root>/LeanPool/A/B.html#Foo.bar`.
 GitHub source: `https://github.com/LeanPool/lean-pool/blob/main/<LeanPool/A/B.lean>#L<line>-L<endLine>`.
 
-## `data/projects/<Project>.json` (shard)
+## `data/projects/<Project>.json.gz` (shard)
+
+The shards are gzip-compressed JSON, because GitHub Pages limits the size of the
+site and they are its largest data. Pages serves them as `application/gzip` without a
+`Content-Encoding`, so a reader decompresses them itself (`DecompressionStream` in the
+browser). Equal shards are equal files: the gzip header records neither a time nor a
+file name.
 
 ```json
 {"schema": 1,
