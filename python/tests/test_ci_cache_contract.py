@@ -110,11 +110,29 @@ def test_a_pool_build_is_found_only_while_its_image_exists() -> None:
     assert image["if"] == "steps.pointer.outputs.cache-matched-key != ''"
     assert download["if"] == f"inputs.lookup-only != 'true' && {found} != ''"
     assert archive["if"] == f"{found} == ''"
-    for name, output in action["outputs"].items():
-        assert output["value"] == (
+    outputs = {name: output["value"] for name, output in action["outputs"].items()}
+    # An archive of the same build must not stop main from saving its first image.
+    assert outputs.pop("image-hit") == (
+        f"${{{{ {found} != '' && steps.pointer.outputs.cache-hit == 'true' }}}}"
+    )
+    for name, value in outputs.items():
+        assert value == (
             f"${{{{ {found} != '' && steps.pointer.outputs.{name} "
             f"|| steps.archive.outputs.{name} }}}}"
         )
+
+
+def test_main_saves_every_pool_build_that_has_no_image() -> None:
+    """Whatever else was restored, and only after the dependencies are gone."""
+    jobs = yaml.safe_load((WORKFLOWS / "lean_action_ci.yml").read_text())["jobs"]
+    for name in ("build", "finalize"):
+        steps = {step.get("name"): step for step in jobs[name]["steps"]}
+        for step in (
+            steps["Remove Lean dependencies before saving the pool build"],
+            steps["Save pool build"],
+        ):
+            assert "steps.cache.outputs.image-hit != 'true'" in step["if"]
+            assert "cache-hit" not in step["if"]
 
 
 def test_saved_pool_build_image_can_be_fetched_and_pruned() -> None:

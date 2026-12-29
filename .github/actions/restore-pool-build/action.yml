@@ -18,6 +18,9 @@ outputs:
   cache-hit:
     description: "'true' when the build of exactly this revision was found."
     value: ${{ steps.image.outputs.artifact != '' && steps.pointer.outputs.cache-hit || steps.archive.outputs.cache-hit }}
+  image-hit:
+    description: "'true' when that build was found as an image, so main need not save it."
+    value: ${{ steps.image.outputs.artifact != '' && steps.pointer.outputs.cache-hit == 'true' }}
   cache-matched-key:
     description: Key of the build that was found; empty when there is none.
     value: ${{ steps.image.outputs.artifact != '' && steps.pointer.outputs.cache-matched-key || steps.archive.outputs.cache-matched-key }}
