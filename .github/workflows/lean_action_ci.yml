@@ -718,9 +718,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           BUILD_EVENT: ${{ github.event_name }}
           BUILD_HEAD: ${{ github.sha }}
-        run: >-
-          PYTHONPATH=python python3 -m lean_pool.ci_validation_artifacts
-          --event "$BUILD_EVENT" --head "$BUILD_HEAD"
+        run: |
+          # A merged PR can carry a different fingerprint for an existing check.
+          receipts=.lake/validation-cache/v1/passes.json
+          if [ "$BUILD_EVENT" = push ] && [ -f "$receipts" ]; then
+            cp -a "$receipts" "$RUNNER_TEMP/validation-before-recovery.json" \
+              || echo "::warning::Could not retain pre-recovery validation receipts"
+          fi
+          PYTHONPATH=python python3 -m lean_pool.ci_validation_artifacts \
+            --event "$BUILD_EVENT" --head "$BUILD_HEAD"
 
       - name: Install validation dependencies
         run: cd python && uv sync --locked
@@ -739,7 +745,8 @@ jobs:
       - name: Lint
         run: |
           cd python
-          uv run python -m lean_pool.validation_cache lint --repo ..
+          uv run python -m lean_pool.validation_cache lint --repo .. \
+            --fallback-receipts "$RUNNER_TEMP/validation-before-recovery.json"
           cd ..
 
       - name: Text style lint
@@ -749,7 +756,8 @@ jobs:
       - name: Repository quality checks
         run: |
           cd python
-          uv run python -m lean_pool.validation_cache quality --repo ..
+          uv run python -m lean_pool.validation_cache quality --repo .. \
+            --fallback-receipts "$RUNNER_TEMP/validation-before-recovery.json"
           uv run python -m lean_pool.challenges --repo ..
 
       - name: Retain successful validation independently of build caches
@@ -1297,9 +1305,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           BUILD_EVENT: ${{ github.event_name }}
           BUILD_HEAD: ${{ github.sha }}
-        run: >-
-          PYTHONPATH=python python3 -m lean_pool.ci_validation_artifacts
-          --event "$BUILD_EVENT" --head "$BUILD_HEAD"
+        run: |
+          # A merged PR can carry a different fingerprint for an existing check.
+          receipts=.lake/validation-cache/v1/passes.json
+          if [ "$BUILD_EVENT" = push ] && [ -f "$receipts" ]; then
+            cp -a "$receipts" "$RUNNER_TEMP/validation-before-recovery.json" \
+              || echo "::warning::Could not retain pre-recovery validation receipts"
+          fi
+          PYTHONPATH=python python3 -m lean_pool.ci_validation_artifacts \
+            --event "$BUILD_EVENT" --head "$BUILD_HEAD"
 
       - name: Install validation dependencies
         run: cd python && uv sync --locked
@@ -1333,7 +1347,8 @@ jobs:
       - name: Lint
         run: |
           cd python
-          uv run python -m lean_pool.validation_cache lint --repo ..
+          uv run python -m lean_pool.validation_cache lint --repo .. \
+            --fallback-receipts "$RUNNER_TEMP/validation-before-recovery.json"
           cd ..
 
       - name: Text style lint
@@ -1343,7 +1358,8 @@ jobs:
       - name: Repository quality checks
         run: |
           cd python
-          uv run python -m lean_pool.validation_cache quality --repo ..
+          uv run python -m lean_pool.validation_cache quality --repo .. \
+            --fallback-receipts "$RUNNER_TEMP/validation-before-recovery.json"
           uv run python -m lean_pool.challenges --repo ..
 
       - name: Retain successful validation independently of build caches

@@ -265,12 +265,14 @@ class ValidationCache:
         directory: Path,
         *,
         refresh: bool = False,
+        fallback: Path | None = None,
         units: frozenset[str] | None = None,
         workers: int | None = None,
     ) -> None:
         """Load optional receipts; a missing or corrupt cache is a cold run.
 
         With ``units``, checks of every other unit are skipped without a receipt.
+        A fallback preserves candidates from before artifact recovery.
         """
         self.root = root
         self.directory = directory
@@ -292,6 +294,7 @@ class ValidationCache:
         self.hits = 0
         self.misses = 0
         self.receipts = read_receipts(directory / "passes.json")
+        self.fallback_receipts = read_receipts(fallback) if fallback is not None else {}
 
     def fingerprint(
         self, modules: list[str], metadata: Any = None, *, kind: str | None = None
@@ -419,7 +422,10 @@ class ValidationCache:
                 "modules": check.modules,
                 "passed": True,
             }
-            if not self.refresh and self.receipts.get(keys[index]) == expected[index]:
+            if not self.refresh and (
+                self.receipts.get(keys[index]) == expected[index]
+                or self.fallback_receipts.get(keys[index]) == expected[index]
+            ):
                 self.hits += 1
                 LOGGER.info("%s: cache hit", keys[index])
             else:
@@ -524,6 +530,11 @@ def main() -> int:
     parser.add_argument("--cache", type=Path, default=Path(".lake/validation-cache/v1"))
     parser.add_argument("--refresh", action="store_true")
     parser.add_argument(
+        "--fallback-receipts",
+        type=Path,
+        help="Try the pre-recovery receipt candidates.",
+    )
+    parser.add_argument(
         "--units",
         nargs="+",
         help="Lint or audit only these projects; repository-wide checks still run.",
@@ -540,6 +551,9 @@ def main() -> int:
         root,
         root / arguments.cache,
         refresh=arguments.refresh,
+        fallback=root / arguments.fallback_receipts
+        if arguments.fallback_receipts
+        else None,
         units=frozenset(arguments.units) if arguments.units else None,
     )
     if arguments.check == "lint":

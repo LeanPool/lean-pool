@@ -12,7 +12,7 @@ from unittest.mock import patch
 
 import pytest
 
-from lean_pool import validation_cache
+from lean_pool import ci_validation_artifacts, validation_cache
 from lean_pool.quality import _cached_pool_audits
 from lean_pool.shard_validation import main as shard_main
 from lean_pool.shard_validation import validate_shard
@@ -209,6 +209,46 @@ def test_failures_and_corrupt_receipts_are_rechecked(repository: Path) -> None:
     assert _run(repository)[0].misses == 3
     (cache.directory / "passes.json").write_text("broken")
     assert _run(repository)[0].misses == 3
+
+
+def test_recovered_receipt_preserves_matching_main_candidate(
+    repository: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """An older PR receipt cannot displace a matching main candidate."""
+    directory = repository / ".lake/validation-cache/v1"
+    source = repository / "LeanPool/A.lean"
+    modules = ["LeanPool.A"]
+    source.write_text("-- old PR source\n")
+    old = ValidationCache(repository, directory)
+    old.check("lint", modules, lambda: [])
+
+    source.write_text("-- validated on main\n")
+    main = ValidationCache(repository, directory)
+    main.check("lint", modules, lambda: [])
+    main.save()
+    fallback = repository / "validation-before-recovery.json"
+    fallback.write_bytes((directory / "passes.json").read_bytes())
+
+    monkeypatch.setattr(ci_validation_artifacts, "source_runs", lambda *_: [(1, True)])
+    monkeypatch.setattr(
+        ci_validation_artifacts, "download_receipts", lambda *_: old.used
+    )
+    assert ci_validation_artifacts.restore_receipts(
+        repository, "owner/repo", "push", "head"
+    )
+
+    without_fallback = ValidationCache(repository, directory)
+    assert without_fallback.check("lint", modules, lambda: ["cache miss"]) == [
+        "cache miss"
+    ]
+    recovered = ValidationCache(repository, directory, fallback=fallback)
+    assert recovered.check("lint", modules, lambda: ["cache miss"]) == []
+    assert recovered.hits == 1
+
+    source.write_text("-- changed since either receipt\n")
+    changed = ValidationCache(repository, directory, fallback=fallback)
+    assert changed.check("lint", modules, lambda: ["must recheck"]) == ["must recheck"]
+    assert changed.hits == 0
 
 
 def test_scoped_validation_drops_malformed_receipt_keys(repository: Path) -> None:
