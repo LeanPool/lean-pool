@@ -224,7 +224,7 @@ theorem sum_smul_apply_eq_ord_prod {f : F'} (hf : f ≠ 0)
   classical
   rw [w.ord_prod _ _ fun σ _ => by simpa using hf, sum_apply]
   refine Finset.sum_congr rfl fun σ _ => ?_
-  rw [_root_.smul_apply, hD]
+  rw [AlgebraicCurve.Divisor.smul_apply, hD]
   have h := Place.ord_smul (AlgEquiv.restrictScalars K σ)
     ((AlgEquiv.restrictScalars K σ)⁻¹ • w) f
   rw [smul_inv_smul] at h
@@ -383,12 +383,12 @@ theorem sum_ramificationIndex_mul_inertiaDeg_of_forall_mem_iff
         Module.finrank F F'
     calc
       _ = ∑ P : {P // P ∈ IsDedekindDomain.primesOverFinset p S},
-          P.1.ramificationIdx v.toValuationSubring *
-            P.1.inertiaDeg v.toValuationSubring := by
+          P.val.ramificationIdx v.toValuationSubring *
+            P.val.inertiaDeg v.toValuationSubring := by
             rw [← Finset.sum_attach, Finset.univ_eq_attach]
       _ = ∑ P : p.primesOver S,
-          P.1.ramificationIdx v.toValuationSubring *
-            P.1.inertiaDeg v.toValuationSubring := by
+          P.val.ramificationIdx v.toValuationSubring *
+            P.val.inertiaDeg v.toValuationSubring := by
             exact Fintype.sum_equiv e _ _ fun _ => rfl
       _ = Module.finrank v.toValuationSubring S :=
         Ideal.sum_ramification_inertia_eq_finrank p S

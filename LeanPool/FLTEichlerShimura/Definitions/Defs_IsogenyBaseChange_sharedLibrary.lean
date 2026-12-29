@@ -63,7 +63,7 @@ theorem mem_placeOfEquation_iff_fraction {K : Type*} [Field K] (W : Affine K)
         (K := W.FunctionField) f
     have hs_nin : (s : W.CoordinateRing)
         ∉ CoordinateRing.XYIdeal W x (C y) :=
-      Ideal.mem_primeCompl_iff.mp s.2
+      Ideal.mem_primeCompl_iff.mp s.property
     have hs_CR_ne : (s : W.CoordinateRing) ≠ 0 :=
       fun h => hs_nin (h ▸ Ideal.zero_mem _)
     have hs0 : algebraMap W.CoordinateRing
@@ -437,7 +437,7 @@ theorem kw_surge_hgf4_place_inv_mem_of_isUnit {K L : Type*} [Field K] [Field L] 
   have hmul : (z : L) * (w : L) = 1 := by
     have h := congrArg (fun a : v.toValuationSubring => (a : L)) hw
     simpa using h
-  rw [inv_eq_of_mul_eq_one_right hmul]; exact w.2
+  rw [inv_eq_of_mul_eq_one_right hmul]; exact w.property
 
 omit [DecidableEq F] [DecidableEq F'] in
 omit [IsAlgClosed F] [CharZero F] [IsAlgClosed F'] [CharZero F'] in
@@ -933,7 +933,7 @@ theorem kw_surge_hgf4_pmop_naturality :
     obtain ⟨e3⟩ := nonempty_pointTorsionBy_zmod (W := (E₀⁄F)) (n := 3) (by omega)
     let P₀ : (E₀⁄F).toAffine.Point := (e3.symm (fun _ => 1) : _)
     have hP₀_3 : (3 : ℤ) • P₀ = 0 := by
-      have := (e3.symm (fun _ => 1)).2
+      have := (e3.symm (fun _ => 1)).property
       simp [P₀]
     have hP₀_ne : P₀ ≠ 0 := by
       intro h

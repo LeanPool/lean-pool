@@ -299,7 +299,7 @@ def es1a1_conormDegZero (hFI : FundamentalIdentityAlong F ι hι) :
       Divisor.degZero (K := F) (F := W.FunctionField) :=
   ((Divisor.pullbackAlong ι hι).domRestrict
     (Divisor.degZero (K := F) (F := W.FunctionField))).codRestrict _
-    (fun D => Divisor.pullbackAlong_mem_degZero ι hι hFI D.2)
+    (fun D => Divisor.pullbackAlong_mem_degZero ι hι hFI D.property)
 
 omit [DecidableEq F] [IsAlgClosed F] [WeierstrassCurve.IsElliptic W] [W.GenusOnePlaceGate]
   [GenusOnePlaceGate.IsCentred W] [W.AbelTheorem] in
@@ -2782,7 +2782,7 @@ theorem kw_dcao_defect_pullback_placeOfPoint_apply_of_unramified
       = (if D₃.geomMorph P = Q then 1 else 0)
         - (if D₁.geomMorph P = Q then 1 else 0)
         - (if D₂.geomMorph P = Q then 1 else 0) := by
-  rw [sub_apply, sub_apply,
+  rw [_root_.sub_apply, _root_.sub_apply,
     IsogenyEndDatum.kw_ipfd_pullbackAlong_single_placeOfPoint_apply_of_unramified
       D₃ h3 Q P,
     IsogenyEndDatum.kw_ipfd_pullbackAlong_single_placeOfPoint_apply_of_unramified
@@ -2881,7 +2881,7 @@ theorem kw_dcao_geomMorphDualAdditivity_of_defectPrincipal
     change kw_dualPointEnd D₃ Q = kw_dualPointEnd D₁ Q + kw_dualPointEnd D₂ Q
     have hE : Divisor.degree
         (pointDivisor Q : AlgebraicCurve.Divisor F W.FunctionField) = 0 :=
-      Divisor.mem_degZero.mp (pointDivisor Q).2
+      Divisor.mem_degZero.mp (pointDivisor Q).property
     have h0 : divisorSum
         (Divisor.pullbackAlong D₃.ι D₃.hι
             (pointDivisor Q : AlgebraicCurve.Divisor F W.FunctionField)
@@ -3931,7 +3931,7 @@ theorem kw_dcao_defect_pointDivisor_coeff (D₁ D₂ D₃ : IsogenyEndDatum W)
   have hL := kw_dcao_defect_pullback_placeOfPoint_apply_of_unramified D₁ D₂ D₃ h1 h2 h3 L P
   have h0 := kw_dcao_defect_pullback_placeOfPoint_apply_of_unramified D₁ D₂ D₃ h1 h2 h3 0 P
   rw [hgm P] at hL h0
-  simp only [coe_pointDivisor, map_sub, ← sub_sub, sub_apply] at *
+  simp only [coe_pointDivisor, map_sub, ← sub_sub, _root_.sub_apply] at *
   linear_combination hL - h0
 
 theorem kw_dcao_defectPrincipalPerPoint_of_specLineOrdMatchHgm

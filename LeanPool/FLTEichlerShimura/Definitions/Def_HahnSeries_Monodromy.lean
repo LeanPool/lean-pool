@@ -96,6 +96,10 @@ theorem hahnTwistFun_single (χ : Multiplicative ℚ →* Rˣ) (a : ℚ) (r : R)
     rw [coeff_single_same, coeff_single_same]
   · rw [coeff_single_of_ne hb, coeff_single_of_ne hb, mul_zero]
 
+-- `AlgEquiv` only asks for a scalar action. Take the one of the `R`-algebra structure, the
+-- structure that algebra homomorphisms into Hahn series use.
+attribute [local instance 2000] Algebra.toSMul
+
 /-- The coefficient-twisting algebra automorphism associated to a character. -/
 def hahnTwist (χ : Multiplicative ℚ →* Rˣ) : HahnSeries ℚ R ≃ₐ[R] HahnSeries ℚ R where
   toFun := hahnTwistFun χ
@@ -126,8 +130,10 @@ def hahnTwist (χ : Multiplicative ℚ →* Rˣ) : HahnSeries ℚ R ≃ₐ[R] Ha
       mul_add]
   map_smul' r x := by
     ext a
-    rw [coeff_hahnTwistFun, coeff_smul, coeff_smul, coeff_hahnTwistFun, smul_eq_mul, smul_eq_mul,
-      mul_left_comm]
+    have hsmul (y : HahnSeries ℚ R) : (r • y).coeff a = r * y.coeff a := by
+      rw [Algebra.smul_def, HahnSeries.algebraMap_apply', PowerSeries.algebraMap_eq,
+        HahnSeries.ofPowerSeries_C, HahnSeries.C_mul_eq_smul, coeff_smul, smul_eq_mul]
+    rw [coeff_hahnTwistFun, hsmul, hsmul, coeff_hahnTwistFun, mul_left_comm]
 
 @[simp]
 theorem coeff_hahnTwist (χ : Multiplicative ℚ →* Rˣ) (x : HahnSeries ℚ R) (a : ℚ) :

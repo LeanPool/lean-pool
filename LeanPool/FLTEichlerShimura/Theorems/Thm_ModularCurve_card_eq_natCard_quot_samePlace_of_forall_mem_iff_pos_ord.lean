@@ -252,11 +252,11 @@ theorem induces_unique
   · rw [mem_iff_ord_nonneg N w hx, mem_iff_ord_nonneg N w' hx, key]
 
 theorem pos_ord_of_induces (j₀ : AlgebraicClosure ℚ) (ψ : Emb N j₀)
-    {w : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar N)} (hw : Induces ψ.1 w) :
+    {w : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar N)} (hw : Induces ψ.val w) :
     0 < w.ord (jBar N - algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar N) j₀) := by
   obtain ⟨g, hg, h⟩ := hw
   have hx := h (jBar N - algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar N) j₀)
-  rw [map_sub, ψ.2, AlgHom.commutes, algebraMap_hahn_eq_C, add_sub_cancel_left,
+  rw [map_sub, ψ.property, AlgHom.commutes, algebraMap_hahn_eq_C, add_sub_cancel_left,
     HahnSeries.order_single (one_ne_zero)] at hx
   have : (0 : ℚ) < (w.ord (jBar N - algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar N) j₀)
     : ℚ) * g :=
@@ -265,21 +265,21 @@ theorem pos_ord_of_induces (j₀ : AlgebraicClosure ℚ) (ψ : Emb N j₀)
   exact_mod_cast pos_of_mul_pos_left this hg.le
 
 theorem exists_induces (j₀ : AlgebraicClosure ℚ) (ψ : Emb N j₀) :
-    ∃ w : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar N), Induces ψ.1 w := by
-  obtain ⟨e, he, hall⟩ := exists_forall_hasRamBound N j₀ ψ.1 ψ.2
-  have hnt : ∃ x : ↥(modularFunctionFieldBar N), (ψ.1 x).order ≠ 0 := by
+    ∃ w : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar N), Induces ψ.val w := by
+  obtain ⟨e, he, hall⟩ := exists_forall_hasRamBound N j₀ ψ.val ψ.property
+  have hnt : ∃ x : ↥(modularFunctionFieldBar N), (ψ.val x).order ≠ 0 := by
     refine ⟨jBar N - algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar N) j₀, ?_⟩
-    rw [map_sub, ψ.2, AlgHom.commutes, algebraMap_hahn_eq_C, add_sub_cancel_left,
+    rw [map_sub, ψ.property, AlgHom.commutes, algebraMap_hahn_eq_C, add_sub_cancel_left,
       HahnSeries.order_single (one_ne_zero)]
     exact one_ne_zero
   obtain ⟨w, g, hg, h⟩ :=
-    AlgebraicCurve.Place.exists_ord_mul_eq_order_of_hasRamBound ψ.1 he hall hnt
+    AlgebraicCurve.Place.exists_ord_mul_eq_order_of_hasRamBound ψ.val he hall hnt
   exact ⟨w, g, hg, h⟩
 
 theorem nonempty_emb_induces (j₀ : AlgebraicClosure ℚ)
     (w : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar N))
     (hw : 0 < w.ord (jBar N - algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar N) j₀)) :
-    ∃ ψ : Emb N j₀, Induces ψ.1 w := by
+    ∃ ψ : Emb N j₀, Induces ψ.val w := by
   have hcard := ModularCurve.natCard_normalized_algHom_jBar_eq_toNat_ord N j₀ w hw
   have hpos : 0 < Nat.card {ψ : ↥(modularFunctionFieldBar N) →ₐ[AlgebraicClosure ℚ]
       HahnSeries ℚ (AlgebraicClosure ℚ) //
@@ -293,11 +293,11 @@ def placeOf (j₀ : AlgebraicClosure ℚ) (ψ : Emb N j₀) :
     Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar N) :=
   (exists_induces N j₀ ψ).choose
 
-theorem induces_placeOf (j₀ : AlgebraicClosure ℚ) (ψ : Emb N j₀) : Induces ψ.1 (placeOf N j₀ ψ) :=
+theorem induces_placeOf (j₀ : AlgebraicClosure ℚ) (ψ : Emb N j₀) : Induces ψ.val (placeOf N j₀ ψ) :=
   (exists_induces N j₀ ψ).choose_spec
 
 theorem placeOf_eq_iff (j₀ : AlgebraicClosure ℚ) (ψ ψ' : Emb N j₀) :
-    placeOf N j₀ ψ = placeOf N j₀ ψ' ↔ SamePlace ψ.1 ψ'.1 := by
+    placeOf N j₀ ψ = placeOf N j₀ ψ' ↔ SamePlace ψ.val ψ'.val := by
   constructor
   · intro h
     exact ⟨placeOf N j₀ ψ, induces_placeOf N j₀ ψ, h ▸ induces_placeOf N j₀ ψ'⟩
@@ -323,11 +323,11 @@ theorem card_eq_natCard_quot (j₀ : AlgebraicClosure ℚ)
     (S : Finset (Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar N)))
     (hS : ∀ v, v ∈ S ↔ 0 < v.ord (jBar N - algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar
       N) j₀)) :
-    S.card = Nat.card (Quot (fun ψ ψ' : Emb N j₀ => SamePlace ψ.1 ψ'.1)) := by
+    S.card = Nat.card (Quot (fun ψ ψ' : Emb N j₀ => SamePlace ψ.val ψ'.val)) := by
   have hmem : ∀ ψ : Emb N j₀, placeOf N j₀ ψ ∈ S := fun ψ =>
     (hS _).mpr (pos_ord_of_induces N j₀ ψ (induces_placeOf N j₀ ψ))
   let π : Emb N j₀ → ↥S := fun ψ => ⟨placeOf N j₀ ψ, hmem ψ⟩
-  have hker : ∀ a b, π a = π b ↔ SamePlace a.1 b.1 := fun a b => by
+  have hker : ∀ a b, π a = π b ↔ SamePlace a.val b.val := fun a b => by
     rw [Subtype.ext_iff]
     exact placeOf_eq_iff N j₀ a b
   have hsurj : Function.Surjective π := by
@@ -346,7 +346,8 @@ theorem solution (N : ℕ) [NeZero N]
       N)))
     (hS : ∀ v, v ∈ S ↔ 0 < v.ord (ModularCurve.jBar N - algebraMap (AlgebraicClosure ℚ)
       ↥(ModularCurve.modularFunctionFieldBar N) j₀)) :
-    S.card = Nat.card (Quot (fun ψ ψ' : ModularCurve.Emb N j₀ => ModularCurve.SamePlace ψ.1 ψ'.1))
+    S.card = Nat.card (Quot (fun ψ ψ' : ModularCurve.Emb N j₀ => ModularCurve.SamePlace ψ.val
+        ψ'.val))
       := by
   exact S12P.card_eq_natCard_quot N j₀ S hS
 
@@ -364,7 +365,8 @@ theorem ModularCurve.card_eq_natCard_quot_samePlace_of_forall_mem_iff_pos_ord (N
       N)))
     (hS : ∀ v, v ∈ S ↔ 0 < v.ord (ModularCurve.jBar N - algebraMap (AlgebraicClosure ℚ)
       ↥(ModularCurve.modularFunctionFieldBar N) j₀)) :
-    S.card = Nat.card (Quot (fun ψ ψ' : ModularCurve.Emb N j₀ => ModularCurve.SamePlace ψ.1 ψ'.1))
+    S.card = Nat.card (Quot (fun ψ ψ' : ModularCurve.Emb N j₀ => ModularCurve.SamePlace ψ.val
+        ψ'.val))
       :=
   solution N j₀ S hS
 

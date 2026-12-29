@@ -131,7 +131,7 @@ noncomputable def thetaE :
   ((coeffEmb K).comp
       (algebraMap (IntermediateField.adjoin ℚ ({jq} : Set (LaurentSeries ℚ)))
         (LaurentSeries ℚ))).codRestrict K⟮coeffEmb K jq⟯ fun y => by
-    have h := coeffEmb_mem_laurentBaseChange K y.2
+    have h := coeffEmb_mem_laurentBaseChange K y.property
     rwa [laurentBaseChange_adjoin, Set.image_singleton] at h
 
 theorem minpoly_coeffEmb_jqN (N : ℕ) [NeZero N] :

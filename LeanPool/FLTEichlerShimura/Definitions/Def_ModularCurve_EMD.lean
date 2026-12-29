@@ -120,7 +120,7 @@ induced places with automorphism orbits. -/
 def EMD (N : ℕ) [NeZero N] (j₀ : AlgebraicClosure ℚ) : Prop :=
   ∃ (E₀ : WeierstrassCurve (AlgebraicClosure ℚ)) (_ : E₀.IsElliptic), E₀.j = j₀ ∧
     ∃ Φ : Emb N j₀ ≃ CycSub E₀ N, ∀ ψ ψ' : Emb N j₀,
-      SamePlace ψ.1 ψ'.1 ↔ SameOrbit E₀ (Φ ψ).1 (Φ ψ').1
+      SamePlace ψ.val ψ'.val ↔ SameOrbit E₀ (Φ ψ).val (Φ ψ').val
 
 end ModularCurve
 
