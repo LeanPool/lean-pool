@@ -1,4 +1,4 @@
-"""Read the compressed project files with every reader the exposition has."""
+"""Write compressed project files and read them with the page's own script."""
 
 from __future__ import annotations
 
@@ -15,9 +15,7 @@ from pathlib import Path
 import pytest
 
 from lean_pool.exposition import generate
-from lean_pool.exposition.verify import Target, main_declaration_targets
 
-REPOSITORY = Path(__file__).resolve().parents[2]
 SCRIPT = generate.DEFAULT_STATIC_DIRECTORY / "assets" / "graph.js"
 # Runs the page's script without a browser. Any property of the stand-in document
 # is another stand-in, except what the script assigns; `fetch` resolves addresses
@@ -60,10 +58,8 @@ const wait = setInterval(() => {
   process.stdout.write(result, () => process.exit());
 }, 5);
 """
-SOURCE = "theorem Demo.a : True := trivial\n"
 PROJECT = {
     "project": "Demo",
-    "commit": "a" * 40,
     "title": "Démo ℝ ≤ 𝕜",
     "stats": {"nodes": 1, "edges": 0, "kinds": {"theorem": 1}},
     "modules": ["LeanPool.Demo"],
@@ -76,13 +72,6 @@ PROJECT = {
             "layer": 0,
             "order": 0,
             "deps": [],
-        }
-    ],
-    "moduleData": [
-        {
-            "imports": ["Mathlib"],
-            "uses": [],
-            "commands": [{"t": "d", "s": 0, "e": len(SOURCE) - 1, "d": [0]}],
         }
     ],
 }
@@ -150,34 +139,3 @@ def test_page_names_the_project_file_it_could_not_load(
     path.parent.mkdir(parents=True)
     path.write_text("{}")
     assert "data/projects/Demo.json.gz failed to load (" in load(address)["message"]
-
-
-@needs_node
-def test_minimal_file_is_built_from_the_compressed_project_file(tmp_path: Path) -> None:
-    """The verification's builder reads the same file as the page."""
-    write_project(tmp_path / "site")
-    builder = REPOSITORY / "scripts/exposition/build-minimal.mjs"
-    script = tmp_path / SCRIPT.relative_to(REPOSITORY).with_name("minimal.js")
-    script.parent.mkdir(parents=True)
-    shutil.copyfile(SCRIPT.with_name("minimal.js"), script)
-    (tmp_path / "LeanPool").mkdir()
-    (tmp_path / "LeanPool/Demo.lean").write_text(SOURCE)
-    output = tmp_path / "Demo.lean"
-    subprocess.run(
-        ["node", builder, tmp_path / "site", tmp_path, "Demo", "Demo.a", output],
-        check=True,
-    )
-    assert "theorem Demo.a : True" in output.read_text()
-
-
-def test_verification_finds_the_compressed_project_file(tmp_path: Path) -> None:
-    """A project without a file is skipped, so a wrong name would check nothing."""
-    cards = tmp_path / "LeanPool/projects"
-    cards.mkdir(parents=True)
-    for name in ("Demo", "Absent"):
-        card = {"slug": name.lower(), "entry_module": f"LeanPool.{name}"}
-        card["main_declarations"] = [f"{name}.a"]
-        (cards / f"{name.lower()}.yaml").write_text(json.dumps(card))
-    write_project(tmp_path / "site")
-    targets = main_declaration_targets(tmp_path, tmp_path / "site")
-    assert targets == [Target(project="Demo", name="Demo.a")]

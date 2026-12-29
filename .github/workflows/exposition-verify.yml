@@ -5,6 +5,12 @@ name: Exposition Verify
 # elaborate. Runs weekly, on demand, and on PRs touching the exposition
 # pipeline — not on every content merge (the docs.yml exposition job stays
 # fast; this is the correctness gate for the builder itself).
+#
+# `prepare` generates the site, assembles every file and plans the work.
+# `compile` is a matrix of the shards that the plan names; a file whose text and
+# dependencies an earlier run already compiled is in none of them. `verify`, the
+# required check, joins the shards' reports and fails unless they cover exactly
+# the registry's main declarations.
 
 on:
   merge_group:
@@ -38,11 +44,18 @@ jobs:
         env:
           EVENT: ${{ github.event_name }}
           BASE: ${{ github.event.merge_group.base_sha || github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
           applicable=true
           if [ "$EVENT" = merge_group ] || [ "$EVENT" = pull_request ]; then
             applicable=false
             if [ "$EVENT" = pull_request ]; then
+              # The event's base can trail main by days, which would count what
+              # main merged since as this PR's change. The tested merge commit's
+              # first parent is the main tip that it merges into.
+              if [ "$(git rev-parse -q --verify 'HEAD^2' || true)" = "$PR_HEAD" ]; then
+                BASE=$(git rev-parse 'HEAD^1')
+              fi
               files=$(git diff --name-only "$BASE"...HEAD)
             else
               files=$(git diff --name-only "$BASE"..HEAD)
@@ -70,32 +83,46 @@ jobs:
         run: >-
           PYTHONPATH=python python3 -m lean_pool.ci_artifacts wait
           --head "$BUILD_HEAD" --event "$BUILD_EVENT" --wait-seconds 18000
-  verify:
+  prepare:
     needs: [scope, build-ready]
-    if: always() && (needs.scope.result != 'success' || needs.scope.outputs.applicable != 'false')
+    # `build-ready` is skipped outside pull requests, and a job after a skipped
+    # one starts only if its condition names a status function.
+    if: >-
+      !cancelled() && needs.scope.result == 'success' && needs.scope.outputs.applicable == 'true'
+      && (needs.build-ready.result == 'success'
+      || (needs.build-ready.result == 'skipped' && github.event_name != 'pull_request'))
     runs-on: ubuntu-latest
-    name: Verify minimal Lean files
+    name: Assemble minimal Lean files
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      shards: ${{ steps.plan.outputs.shards }}
+      # Names this plan's artifacts. A later attempt that runs only failed
+      # shards keeps it; one that plans again must not read this one's reports.
+      attempt: ${{ github.run_attempt }}
     steps:
-      - name: Require successful change classification
-        env:
-          SCOPE_RESULT: ${{ needs.scope.result }}
-          APPLICABLE: ${{ needs.scope.outputs.applicable }}
-          BUILD_READY_RESULT: ${{ needs.build-ready.result }}
-          EVENT: ${{ github.event_name }}
-        run: |
-          if [ "$SCOPE_RESULT" != success ] || [ "$APPLICABLE" != true ]; then
-            echo "::error::Change classification failed; required validation cannot be skipped."
-            exit 1
-          fi
-          case "$EVENT:$BUILD_READY_RESULT" in
-            pull_request:success|merge_group:skipped|schedule:skipped|workflow_dispatch:skipped) ;;
-            *)
-              echo "::error::Build preparation failed; required validation cannot be skipped."
-              exit 1
-              ;;
-          esac
       - name: Checkout project
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+
+      # Reuse in the queue reads the commits that name its pull requests. It
+      # only saves time, so a stalled or failed fetch may not end the job.
+      - name: Fetch the history of the queued pull requests
+        if: github.event_name == 'merge_group'
+        continue-on-error: true
+        env:
+          HEAD_SHA: ${{ github.event.merge_group.head_sha }}
+        run: >-
+          timeout 300 git fetch --quiet --no-tags --unshallow
+          --filter=blob:none origin "$HEAD_SHA"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff
+        with:
+          enable-cache: true
+          # The default patterns search the whole checkout, which takes four
+          # minutes once the pool build is restored. These are what they find.
+          cache-dependency-glob: |
+            python/pyproject.toml
+            python/uv.lock
 
       - name: Identify compiled Lean sources
         id: build-identity
@@ -109,12 +136,9 @@ jobs:
       # broad fallback pull an incompatible cache after every toolchain bump.
       - name: Restore pool build
         id: pool-build
-        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        uses: ./.github/actions/restore-pool-build
         with:
-          path: .lake/build
-          key: LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ steps.build-identity.outputs.revision }}
-          restore-keys: |
-            LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+          revision: ${{ steps.build-identity.outputs.revision }}
 
       - name: Restore Lean dependencies
         id: dependency-cache
@@ -152,11 +176,6 @@ jobs:
           --head "$BUILD_HEAD" --event "$BUILD_EVENT"
           --pull-request-artifact --wait-seconds 0
 
-      - name: Install uv
-        uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff
-        with:
-          enable-cache: true
-
       - name: Reuse successful queued PR builds
         if: github.event_name == 'merge_group'
         continue-on-error: true
@@ -170,9 +189,6 @@ jobs:
 
       - name: Build pool
         run: ~/.elan/bin/lake build LeanPool
-
-      - name: Build Mathlib aggregate
-        run: ~/.elan/bin/lake build Mathlib
 
       - name: Restore project extraction cache
         id: extraction-cache
@@ -223,7 +239,131 @@ jobs:
             --out ../exposition-site \
             --commit ${{ github.sha }}
 
-      - name: Verify minimal files
+      # A pull request sees its own earlier runs and main's weekly one.
+      - name: Restore saved results
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        with:
+          path: exposition-results
+          key: ExpositionVerify-v1-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            ExpositionVerify-v1-${{ runner.os }}-
+
+      - name: Restore the queued pull requests' results
+        if: github.event_name == 'merge_group'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_SHA: ${{ github.event.merge_group.base_sha }}
+          HEAD_SHA: ${{ github.event.merge_group.head_sha }}
+        run: >-
+          PYTHONPATH=python uv run --project python --locked
+          python -m lean_pool.exposition.minimal_results
+          --base "$BASE_SHA" --head "$HEAD_SHA" --results exposition-results/passes.json
+
+      # The weekly and manual runs reuse nothing, so that no result is older
+      # than a week without having been reproduced.
+      - name: Assemble minimal files
+        id: plan
+        env:
+          FRESH: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '--fresh' || '' }}
+        run: |
+          cd python
+          uv run python -m lean_pool.exposition.verify prepare \
+            --site ../exposition-site \
+            --repo-root .. \
+            --out ../exposition-verify \
+            --jobs 4 \
+            --results ../exposition-results/passes.json \
+            --step-outputs "$GITHUB_OUTPUT" ${FRESH:+"$FRESH"}
+
+      # Packed, because an artifact refuses a file named after `getElem?`.
+      - name: Pack the plan and the files to compile
+        run: tar -czf exposition-verify-plan.tar.gz exposition-verify
+
+      - name: Upload the plan and the files to compile
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: exposition-verify-plan-${{ github.run_attempt }}
+          path: exposition-verify-plan.tar.gz
+          if-no-files-found: error
+          retention-days: 7
+
+  compile:
+    needs: prepare
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.prepare.outputs.shards != '0' }}
+    runs-on: ubuntu-latest
+    name: Compile minimal files (${{ matrix.shard }})
+    timeout-minutes: 180
+    strategy:
+      # A failed shard fails the check, but the others' reports are still good
+      # for a second attempt that runs only the failed one.
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      # Minimal files import Mathlib and other dependencies, never a module of
+      # the pool: the builder writes the pool's declarations into the file. So a
+      # shard needs neither the pool's sources nor its build.
+      - name: Checkout the tooling
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          sparse-checkout: |
+            .github/actions
+            python
+            scripts
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff
+        with:
+          enable-cache: true
+          cache-dependency-glob: |
+            python/pyproject.toml
+            python/uv.lock
+
+      - name: Restore Lean dependencies
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        with:
+          path: |
+            ~/.elan
+            .lake/packages
+          key: LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+          restore-keys: |
+            LeanDependencies-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
+
+      - name: Install Lean
+        uses: ./.github/actions/install-lean
+
+      - name: Install Mathlib cache
+        run: |
+          set -euo pipefail
+          ~/.elan/bin/lake exe cache get
+          expected=$(jq -r '.packages[] | select(.name == "mathlib") | .rev' lake-manifest.json)
+          actual=$(git -C .lake/packages/mathlib rev-parse HEAD)
+          if [ "$actual" != "$expected" ]; then
+            echo "::error::Mathlib checkout $actual does not match lake-manifest.json ($expected)."
+            exit 1
+          fi
+
+      - name: Download the plan and the files to compile
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: exposition-verify-plan-${{ needs.prepare.outputs.attempt }}
+
+      # Lake checks the restored modules and compiles what the caches lack.
+      - name: Build the imported modules
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          tar -xzf exposition-verify-plan.tar.gz
+          (cd python && uv sync --locked)
+          (cd python && uv run python -m lean_pool.exposition.verify imports \
+            --plan ../exposition-verify/plan.json --shard "$SHARD") > imported-modules.txt
+          xargs ~/.elan/bin/lake build < imported-modules.txt
+
+      - name: Compile minimal files
+        env:
+          SHARD: ${{ matrix.shard }}
         run: |
           # `lake env` must run from the workspace root; from python/ it
           # resolves no workspace and hands `lean` an empty LEAN_PATH, which
@@ -231,12 +371,105 @@ jobs:
           LEAN_PATH="$(~/.elan/bin/lake env printenv LEAN_PATH)"
           export LEAN_PATH
           cd python
-          uv run python -m lean_pool.exposition.verify \
-            --site ../exposition-site \
+          uv run python -m lean_pool.exposition.verify compile \
+            --plan ../exposition-verify/plan.json \
+            --shard "$SHARD" \
+            --out "../exposition-reports/$SHARD.json" \
+            --jobs 3 \
+            --lean /home/runner/.elan/bin/lean
+
+      - name: Upload the shard's report
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: exposition-verify-shard-${{ needs.prepare.outputs.attempt }}-${{ matrix.shard }}
+          path: exposition-reports/${{ matrix.shard }}.json
+          if-no-files-found: error
+          retention-days: 7
+
+  verify:
+    needs: [scope, build-ready, prepare, compile]
+    # A skipped required check counts as passed, so this job runs even after a
+    # cancellation and then fails. No other job may: `always()` keeps a job of an
+    # outdated run going, and the current head's run waits for it.
+    if: always() && (needs.scope.result != 'success' || needs.scope.outputs.applicable != 'false')
+    runs-on: ubuntu-latest
+    name: Verify minimal Lean files
+    timeout-minutes: 20
+    steps:
+      - name: Require every earlier job
+        env:
+          SCOPE_RESULT: ${{ needs.scope.result }}
+          APPLICABLE: ${{ needs.scope.outputs.applicable }}
+          BUILD_READY_RESULT: ${{ needs.build-ready.result }}
+          EVENT: ${{ github.event_name }}
+          PREPARE_RESULT: ${{ needs.prepare.result }}
+          SHARDS: ${{ needs.prepare.outputs.shards }}
+          COMPILE_RESULT: ${{ needs.compile.result }}
+        run: |
+          if [ "$SCOPE_RESULT" != success ] || [ "$APPLICABLE" != true ]; then
+            echo "::error::Change classification failed; required validation cannot be skipped."
+            exit 1
+          fi
+          case "$EVENT:$BUILD_READY_RESULT" in
+            pull_request:success|merge_group:skipped|schedule:skipped|workflow_dispatch:skipped) ;;
+            *)
+              echo "::error::Build preparation failed; required validation cannot be skipped."
+              exit 1
+              ;;
+          esac
+          if [ "$PREPARE_RESULT" != success ]; then
+            echo "::error::The minimal files were not assembled ($PREPARE_RESULT)."
+            exit 1
+          fi
+          # The compile job is skipped only when the plan has no shards.
+          case "$SHARDS:$COMPILE_RESULT" in
+            0:skipped|[1-9]:success|[1-9][0-9]:success) ;;
+            *)
+              echo "::error::Not every minimal file was compiled ($SHARDS shards: $COMPILE_RESULT)."
+              exit 1
+              ;;
+          esac
+
+      - name: Checkout the tooling and the registry
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          sparse-checkout: |
+            LeanPool/projects
+            python
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff
+        with:
+          enable-cache: true
+          cache-dependency-glob: |
+            python/pyproject.toml
+            python/uv.lock
+
+      - name: Download the plan
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: exposition-verify-plan-${{ needs.prepare.outputs.attempt }}
+
+      - name: Download the shards' reports
+        if: needs.prepare.outputs.shards != '0'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: exposition-verify-shard-${{ needs.prepare.outputs.attempt }}-*
+          path: exposition-reports
+          merge-multiple: true
+
+      - name: Verify minimal files
+        run: |
+          tar -xzf exposition-verify-plan.tar.gz
+          cd python
+          uv sync --locked
+          uv run python -m lean_pool.exposition.verify merge \
+            --plan ../exposition-verify/plan.json \
+            --reports ../exposition-reports \
             --repo-root .. \
             --out ../exposition-verify \
-            --jobs 2 \
-            --lean /home/runner/.elan/bin/lean \
+            --results ../exposition-results/passes.json \
             --baseline 214
 
       - name: Upload verification report
@@ -247,3 +480,19 @@ jobs:
           path: |
             exposition-verify/report.json
           retention-days: 30
+
+      # For the merge queue, which cannot read a pull request's caches.
+      - name: Upload reusable results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: exposition-verify-receipts
+          path: exposition-results/passes.json
+          retention-days: 30
+
+      - name: Save reusable results
+        if: always() && github.event_name != 'merge_group' && hashFiles('exposition-results/passes.json') != ''
+        uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        with:
+          path: exposition-results
+          key: ExpositionVerify-v1-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}

@@ -13,9 +13,10 @@ Examples: [warm main run](https://github.com/LeanPool/lean-pool/actions/runs/352
 ## Cache ownership
 
 Lean CI saves the toolchain and pinned dependencies under `LeanDependencies-v1`,
-keyed by OS, toolchain, and dependency manifest. The separate `LeanPoolBuild-v1`
-cache contains only `.lake/build`, with the build configuration and commit in
-its key. All consumers use the same paths and compatibility keys. Preflight and
+keyed by OS, toolchain, and dependency manifest. The separate `LeanPoolBuild-v2`
+cache contains only `.lake/build`, as one filesystem image, with the build
+configuration and commit in its key. All consumers use the same paths and
+compatibility keys. Preflight and
 Mathlib documentation restore only dependencies. Existing `Lake-` caches expire
 normally; the first run after this migration must seed the new namespaces.
 
@@ -61,20 +62,49 @@ which made every project merged since look changed and be rebuilt.
 ### Validation in shards
 
 Lint and the quality audits reuse per-project pass receipts, so an ordinary PR
-validates only the project it touches. A change to any checker input (the
-workflow, `validation_cache.py`, `quality.py`, the no-lint lists, the pins)
-invalidates every receipt. One job then linted the pool for about 36 minutes and
-audited it for about 68, one project at a time.
+validates only the project it touches. A change to any checker input
+(`validation_cache.py`, `quality.py`, the no-lint lists, the pins) invalidates
+every receipt. One job then linted the pool for about 36 minutes and audited it
+for about 68, one project at a time.
 
 In-job concurrency does not fix that: PR #785 measured that a single lint
-process already saturates a 4-vCPU runner. Instead the planner now shards the
-whole pool when checker inputs change, even with a warm build cache, and every
+process already saturates a 4-vCPU runner. Instead the planner shards the whole
+pool when most receipts are void, even with a warm build cache, and every
 shard job lints and audits the projects it built
 (`python -m lean_pool.shard_validation --units ...`). Shards upload only their pass receipts.
 `finalize` merges them (`validation_cache merge`) and then runs the unchanged
 Lint and quality steps, which recompute every fingerprint, reuse matching passes,
 and run anything a shard did not pass. A shard's validation step can therefore
 neither fail nor pass the run by itself.
+
+### Which saved results still count
+
+Until December 29, 2026 the planner sharded the validation when the run's own
+diff touched a checker input. That missed the runs behind such a merge: until
+main has validated the pool with the new checkers, about 105 minutes, no saved
+result counts, yet a queued project PR changes no checker. Two merge groups in a
+row then linted the whole pool in one job, for over 75 minutes each before they
+were cancelled.
+
+Every receipt now names the checkers that produced it (`checker_digest`). The
+plan job gathers the receipts that the validating job will find and counts the
+projects without a pass from the current checkers; above a quarter of the pool
+(`UNVALIDATED_SHARE`) it shards. The fingerprint alone still decides whether a
+receipt is reused, so a wrong count costs time, never a check.
+
+The same count works in the other direction. A pull request that edits a checker
+validates the pool once. Its queue group and main's run afterwards find those
+results, so they no longer shard and validate everything two more times. A group
+stacked on another one also reads the results of the pull requests ahead of it
+(`receipts_base`).
+
+The workflow file is no longer a checker input. It was the most frequent reason
+for a full validation, and it only starts the commands: what decides a verdict is
+in the checkers, the pins and the sources, all of which are fingerprinted.
+`test_the_workflow_sets_nothing_that_a_check_reads` fails if a step passes a
+check anything else. A pull request that edits the workflow builds its two
+cheapest projects in shards, so that both the sharded and the single-job path run
+before it lands.
 
 File count asks for at most 14 shards (`MAX_SHARDS`). Predicted cost raises the
 number: one shard for every 12 hours of module build time (`SHARD_SECONDS`), up
@@ -119,9 +149,10 @@ run.
 
 A push to main usually builds because it replaces a pending main run. A cold
 merge group builds even for a README-only change, so main can restore its build
-after a toolchain bump. Lean CI uses Exposition Verify's event-base comparison
-to detect when it needs to publish a PR artifact. The tested merge commit's
-first-parent diff still determines what Lean CI builds and validates.
+after a toolchain bump. The tested merge commit's first-parent diff determines
+what Lean CI builds and validates, and whether Exposition Verify runs in full.
+Lean CI also compares with the event's base when it decides whether to publish a
+PR artifact, so it can publish one that Exposition Verify does not need.
 
 ### Reading the pool once
 
@@ -140,6 +171,99 @@ Two steps read more than they needed:
 Challenge validation took 6 minutes 46 seconds with 712 of 713 pairs cached.
 Challenge receipts still hash the compiled bytes that Lean can load, so restoring
 different bytes invalidates a cached pass even when a Lake sidecar is unchanged.
+The bytes, the sources and the import inventories behind the receipts are now
+read on every core before the checks start. On the whole pool that takes 23
+seconds instead of 58 for lint and 115 instead of 236 for the challenge pairs,
+with the same fingerprints
+([run](https://github.com/LeanPool/lean-pool/actions/runs/52421423531)).
+
+The receipts were stored only in the pool build cache, which main saves when a
+Lean source has changed. #1745 changed the workflow, which voids every receipt, and
+no Lean source: main validated all 716 pairs, could not save the passes, and each
+later run validated them again, for about 15 minutes more. They are now also stored
+beside the lint and quality receipts, which every run saves.
+
+### Pull requests that change a few projects
+
+Most pull requests add or edit one project. Their job still restored the whole
+pool build, 128 GB of files from a 31.6 GB archive, in about eleven minutes, and
+then replayed and read all of it.
+
+Such a pull request now runs in the `projects` mode. The planner
+(`affected_projects`) takes the changed projects and every project that imports
+them, and predicts what it would cost to compile them and their imports from
+nothing. Up to 2400 CPU seconds of unchanged sources, ten minutes on a runner,
+the job compiles them instead of restoring the pool. That covers 88% of the
+projects, and every new one.
+
+Each check still runs. The text and registry checks read the whole pool.
+`lint-style` runs as in the other modes. Lint, the audits and the challenge check
+run for the affected projects (`--units`), and receipts of the others are carried
+over unread. The merge queue still builds and checks the whole pool before
+anything reaches main.
+
+On December 29, 2026 the job took 5 minutes 54 seconds for RowlandPrimes, 6
+minutes 42 seconds for RegularTilings, and 6 minutes 25 seconds for
+C19LightDeflection with the five projects it imports
+([run](https://github.com/LeanPool/lean-pool/actions/runs/52421060250)). About a
+minute of each was disk cleanup, which the job no longer needs.
+
+### Work beside the restore
+
+Deleting unused runner software took 45 to 169 seconds before each restore. It
+now runs in the background, because a runner starts with about 85 GiB free and
+the deletions end before the archive is downloaded. Cleanup and restore together
+took 826 and 1103 seconds one after the other, and 709 and 988 seconds side by
+side. The restores alone vary more than that between runners, by 300 seconds in
+these four jobs, so the time of the deletions themselves is the better estimate.
+
+### The pool build as one file
+
+A restore spent two to three minutes on the download and seven to eight on
+creating two million files. A job already keeps `.lake` on a btrfs filesystem in
+one file (see below), so main now saves that file (`save-pool-build`) and
+`restore-pool-build` mounts it in place of the empty one.
+
+The Actions cache is a poor place for it. `actions/cache` writes what it
+downloads to the disk and then unpacks it to the disk again. All its requests use
+one link that expires after ten minutes, which a slow runner needs longer than.
+So the file is an uncompressed workflow artifact, and `fetch.py` reads ranges of
+it in parallel, straight into place, with a new link when the old one ages. The
+cache keeps the number of the artifact under the key of the build: lookups by
+prefix, the trust in main's entries only and pruning work as before.
+
+Six runners fetched the whole build in one run
+([run](https://github.com/LeanPool/lean-pool/actions/runs/52597565824)), after a
+seventh had restored the archive of files that main saves today:
+
+| | Restore |
+|---|---|
+| Archive of files (31.6 GB) | 1002 s |
+| Image in an artifact (40.9 GB), eastus | 102, 102 s |
+| Image in an artifact, other regions | 192, 202, 203, 203 s |
+| Image in the cache, on four earlier runners | 161 s less than the archive, on average |
+
+The network sets the pace: 8, 16 and 32 requests at once were equally fast. A scrub
+found every block of the six copies intact. Writing the image took 12 seconds and
+the upload 343, on main only. The build no longer counts against the cache limit.
+Cache maintenance deletes an image together with the cache entry that names it,
+and GitHub deletes it after 30 days otherwise.
+
+A few things did not help. Eight smaller archives unpacked four at a time took 385
+to 502 seconds, and a squashfs image was not finished after 100 minutes.
+
+`restore-pool-build` falls back to an archive (`LeanPoolBuild-v1`) while main has
+saved no image. The first image that settles retires the archives; the fallback
+can then be removed there and in `proof-profile.yml`.
+
+### Packing and checkout
+
+Packing the projects of a pull request walked the whole build output, for 80 to
+96 seconds. It now visits only those projects.
+
+Fetching less Git history does not help. On the same day a full fetch took 40 to
+54 seconds, a fetch of one commit 43 to 70, and a fetch without old file contents
+90 once the files were written.
 
 Documentation retains its separate, integrity-checked SQLite checkpoints. They
 still depend on available cache capacity; this change reduces duplicate data
@@ -183,10 +307,9 @@ that differed only in this, the 79 GiB build and the dependencies left 101 GiB
 of the disk free where the plain disk had 30. The restore step took 489
 seconds against 624, the build that followed 730 against 848, and reading and
 compressing the build as a cache save does 222 against 386; Lake recompiled
-no pool module in either. The caches keep their format: a restore unpacks
-into the filesystem and a save reads from it, so a job with and a job without
-it can share a cache. Hard links and renames between the build and the
-staging directories beside it stay inside one filesystem.
+no pool module in either. Hard links and renames between the build and the
+staging directories beside it stay inside one filesystem. Since December 29,
+2026 the pool build cache is that filesystem itself.
 Workflow Lint requires the mount, from the action or an exact inline copy of
 its script, before every restore of the pool build.
 `report-disk-headroom` prints what the filesystem holds when a job ends.
@@ -226,6 +349,53 @@ Cache reuse took under a millisecond, versus 5–13 seconds for extraction on th
 machine. This is a small-project correctness check, not a whole-pool timing claim.
 Measure full-run savings after the main-branch extraction cache has been seeded.
 
+## Exposition verification
+
+`Verify minimal Lean files` compiles the minimal file of every main declaration.
+Until December 29, 2026 one job did all of it. The
+[last such run](https://github.com/LeanPool/lean-pool/actions/runs/52410300042)
+took 5 hours 35 minutes for 3,595 files: 43 minutes to generate the site data,
+then 4 hours 24 minutes to assemble the files one after another and compile them
+two at a time. The merge queue then did the same again.
+
+The work is now split over three jobs:
+
+- `prepare` generates the site, assembles every file, and plans the shards. It
+  is the only job that restores the pool build.
+- `compile` runs up to ten shards of about equal predicted time. The files
+  import Mathlib and other dependencies but no pool module, so a shard restores
+  only the Lean dependencies. A file's last compile time predicts its next one;
+  a new file's size does.
+- `verify` keeps the required check's name. It lists the registry's main
+  declarations itself and fails unless the plan and the shards' reports cover
+  each of them exactly once. It also fails if an earlier job failed, was
+  cancelled, or was skipped while there were files to compile.
+
+A file keeps its earlier outcome, passed or failed, while its text, the
+toolchain, `lake-manifest.json`, `lakefile.toml`, and
+`python/lean_pool/exposition/minimal_compile.py` stay the same. The commit named
+in the file's comment does not count. Timeouts, killed compilers, and import
+errors are never kept, and a file that imports `LeanPoolLinters` is always
+compiled. The weekly run on main compiles everything and saves the outcomes in
+the Actions cache, where pull requests find them. The merge queue cannot read a
+pull request's cache, so every run also uploads the `exposition-verify-receipts`
+artifact, and the queue reads those of the pull requests that it merges.
+
+Two single-threaded steps before the compilation became faster without changing
+their output, measured on another machine:
+
+- The builder tried each identifier with every namespace that any earlier
+  module had opened, and listed a namespace once for each module that opened it.
+  Listing it once took all 3,619 files of the site from 8,047 to 682 seconds of
+  processor time. All of them stayed byte-identical.
+- The site generator walked every source one character at a time.
+  `source_reader.py` skips to the next comment or string instead, which took a
+  site of 92 projects from 353 to 215 seconds. It is separate from
+  `source_text.py` because an edit to that file extracts every project again.
+
+A sample of 240 files took 5 seconds of processor time per file to compile, so
+the ten shards of a run that reuses nothing compile for about ten minutes each.
+
 ## Pull-request scheduling and project validation
 
 Pull requests retain the required `Documentation preflight` check, including
@@ -250,6 +420,9 @@ entry invalidate its declaration check without invalidating sibling projects.
 Adding, deleting or editing modules changes the validation coverage. Failed
 checks never publish receipts. A registry-only rebase can therefore reuse
 proof validation while still checking the registry and generated cards.
+When a rebase uses a prior project build artifact, the combined checkout still
+runs text style, declaration lint and compiled quality validation. Cached passes
+are reused only where the current modules and their imports match the receipts.
 
 Actions saves the small receipt cache after all gates pass. PR cache scope is
 `refs/pull/<n>/merge`, so a PR can reuse its previous validation across rebases,
