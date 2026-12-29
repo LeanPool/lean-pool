@@ -47,10 +47,10 @@ theorem uc_unit_ball_finite_half_cover :
   refine ⟨F, ?_, ?_⟩
   · intro c hc
     obtain ⟨d, hd, rfl⟩ := Finset.mem_image.mp hc
-    exact d.2
+    exact d.property
   · intro y hy
     obtain ⟨d, hd, hyball⟩ := mem_iUnion₂.mp (hG hy)
-    exact ⟨d.1, Finset.mem_image.mpr ⟨d, hd, rfl⟩, hyball⟩
+    exact ⟨d.val, Finset.mem_image.mpr ⟨d, hd, rfl⟩, hyball⟩
 
 /-- A fixed unit-ball cover scales to every positive spatial radius. -/
 theorem uc_finite_half_cover_scaled

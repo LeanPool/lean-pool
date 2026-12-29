@@ -47,7 +47,7 @@ private theorem pv_ae_of_local {S : Set ParabolicPoint} {P : ParabolicPoint → 
   choose! N hNo hzN hNae using h
   let f : S → Set (Vec3 × ℝ) := fun z => N z
   obtain ⟨Tc, hTc, hUnion⟩ :=
-    TopologicalSpace.isOpen_iUnion_countable f (fun z => hNo z z.2)
+    TopologicalSpace.isOpen_iUnion_countable f (fun z => hNo z z.property)
   have hcover : S ⊆ ⋃ i ∈ Tc, ((f i : Set ParabolicPoint) ∩ S) := by
     intro z hz
     have hz' : z ∈ ⋃ i, f i := mem_iUnion.mpr ⟨⟨z, hz⟩, hzN z hz⟩
@@ -55,7 +55,7 @@ private theorem pv_ae_of_local {S : Set ParabolicPoint} {P : ParabolicPoint → 
     obtain ⟨i, hi, hzi⟩ := mem_iUnion₂.mp hz'
     exact mem_iUnion₂.mpr ⟨i, hi, hzi, hz⟩
   have hall : ∀ᵐ y ∂volume.restrict (⋃ i ∈ Tc, ((f i : Set ParabolicPoint) ∩ S)), P y :=
-    (ae_restrict_biUnion_iff _ hTc P).mpr (fun i _ => hNae i i.2)
+    (ae_restrict_biUnion_iff _ hTc P).mpr (fun i _ => hNae i i.property)
   exact ae_restrict_of_ae_restrict_of_subset hcover hall
 
 /-- A global bound on positive-time slabs, `lem:pv-positive-bound`. -/
@@ -182,7 +182,7 @@ theorem pvPositiveBound
   let K : Set (Vec3 × ℝ) := closure (vec3Ball (0 : Vec3) (|ρ| + R / 2)) ×ˢ Icc δ T
   have hK : IsCompact K :=
     (isCompact_closure_vec3Ball (by positivity)).prod isCompact_Icc
-  have hKcover : K ⊆ ⋃ z : K, N z.1 := fun z hz =>
+  have hKcover : K ⊆ ⋃ z : K, N z.val := fun z hz =>
     mem_iUnion.mpr ⟨⟨z, hz⟩, (hfacts z hz.2.1).2.2.1⟩
   obtain ⟨F, hF⟩ := hK.elim_finite_subcover (fun z : K => N z.val) (fun z => hNopen z.val)
     hKcover
@@ -203,8 +203,8 @@ theorem pvPositiveBound
       rw [sub_zero]
       linarith only [hzfar, le_abs_self ρ]
     obtain ⟨i, hiF, hzi⟩ := mem_iUnion₂.mp (hF hzK)
-    obtain ⟨_, _, _, hsub⟩ := hfacts i.1 i.2.2.1
-    refine ⟨N i.1, hNopen i.1, hzi, ?_⟩
+    obtain ⟨_, _, _, hsub⟩ := hfacts i.val i.property.2.1
+    refine ⟨N i.val, hNopen i.val, hzi, ?_⟩
     have hle : |Bk i| ≤ ∑ j ∈ F, |Bk j| :=
       Finset.single_le_sum (fun j _ => abs_nonneg (Bk j)) hiF
     filter_upwards [ae_restrict_of_ae_restrict_of_subset hsub (hBk i)] with y hy
