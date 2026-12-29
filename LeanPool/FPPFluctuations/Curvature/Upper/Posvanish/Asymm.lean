@@ -107,14 +107,13 @@ private theorem upper_posvanish_asymm_parameters {d mv η B : ℝ} (hd₀ : 0 < 
     linarith only [hh']
   exact ⟨δ, lam, hδ, hδd, hδmv, hδerr, hlam, hlam₁, hU⟩
 
-theorem upper_posvanish_asymm (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (ρ : ℝ) (hρ : 0 < ρ) (hρ' : ρ < 1 / 2)
-    (X₀ : ℝ) (n : ℕ → ℕ) (A x : ℕ → ℝ) (y : ℕ → ℤ) (d : ℝ)
-    (hA : Tendsto A atTop atTop) (hn : ∀ j, 1 ≤ n j) (hx : ∀ j, 1 ≤ x j ∧ x j ≤ X₀)
-    (hy : ∀ j, |(y j : ℝ)| ≤ n j) (hreg : ∀ j, UpperRecordTail P μ ρ (n j) (A j))
-    (hfail : ∀ j, ENNReal.ofReal (Real.exp (-x j)) <
-      P {ω | envelopeB μ ρ (A j * x j) (n j) ((y j : ℝ) / n j) / 4 <
+theorem upper_posvanish_asymm (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hF : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F) (μ : PtNorm 1)
+    (hμ : IsTimeConstant P μ) (ρ : ℝ) (hρ : 0 < ρ) (hρ' : ρ < 1 / 2) (X₀ : ℝ) (n : ℕ → ℕ)
+    (A x : ℕ → ℝ) (y : ℕ → ℤ) (d : ℝ) (hA : Tendsto A atTop atTop) (hn : ∀ j, 1 ≤ n j)
+    (hx : ∀ j, 1 ≤ x j ∧ x j ≤ X₀) (hy : ∀ j, |(y j : ℝ)| ≤ n j)
+    (hreg : ∀ j, UpperRecordTail P μ ρ (n j) (A j)) (hfail : ∀ j, ENNReal.ofReal (Real.exp (-x j))
+    < P {ω | envelopeB μ ρ (A j * x j) (n j) ((y j : ℝ) / n j) / 4 <
         |(passageTime ω 0 (vtx (n j) (y j)) : ℝ) - n j * slopeCost μ ((y j : ℝ) / n j)|})
     (hd : Tendsto (fun j => envelopeB μ ρ (A j * x j) (n j) ((y j : ℝ) / n j) /
       upperWidth μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)) atTop (𝓝 d))
@@ -133,9 +132,8 @@ theorem upper_posvanish_asymm (F : Measure ℝ≥0) [IsProbabilityMeasure F]
   have hσ : ((0 : ℤ) = 0 ∧ (0 < d ∨ ∀ j, |p j| ≤ 7 / 8 * μ.1 (pt2 0 1))) ∨
       (d = 0 ∧ ∀ j, 7 / 8 * μ.1 (pt2 0 1) < |p j| ∧
         ((0 : ℤ) : ℝ) = SignType.sign (t j)) := Or.inl ⟨rfl, Or.inl hd₀⟩
-  obtain ⟨_, _, _, _, _, _, _, _, _, hQTop, hwTop, hregime⟩ :=
-    upper_tight_regime F hF P hP μ hμ ρ hρ hρ' X₀ n A x y 0 d
-      hA hn hx hy hreg hfail hd hσ n 1 zero_lt_one hN
+  obtain ⟨_, _, _, _, _, _, _, _, _, hQTop, hwTop, hregime⟩ := upper_tight_regime F hF P hP μ hμ ρ
+    hρ hρ' X₀ n A x y 0 d hA hn hx hy hreg hfail hd hσ n 1 zero_lt_one hN
   obtain ⟨C, hC, hcollapse⟩ := upper_collapse_asymm F hF P hP μ hμ ρ hρ hρ'
     X₀ n A x y 0 d hA hn hx hy hreg hfail hd hσ n 1 zero_lt_one hN rfl hd₀
   refine sc_upper_tendsto_zero fun ε hε => ?_
@@ -151,9 +149,8 @@ theorem upper_posvanish_asymm (F : Measure ℝ≥0) [IsProbabilityMeasure F]
   let mode := ScPenaltyChoice.asymm δ
   have hm : (0 : ℤ) = 0 ∧ 0 < δ ∧ 4 * δ < d := ⟨rfl, hδ, hδd⟩
   let φ (j : ℕ) := upperPenalty μ mode lam (p j) (w j / Q j)
-  have hc := upper_posvanish_origin_tail F hF P hP μ hμ ρ hρ hρ'
-    X₀ n A x y 0 d hA hn hx hy hreg hfail hd hσ n 1 zero_lt_one hN mode lam hlam hlam₁
-    hm (η / 8) (by positivity)
+  have hc := upper_posvanish_origin_tail F hF P hP μ hμ ρ hρ hρ' X₀ n A x y 0 d hA hn hx hy hreg
+    hfail hd hσ n 1 zero_lt_one hN mode lam hlam hlam₁ hm (η / 8) (by positivity)
   obtain ⟨_, _, hpen⟩ := upper_penalty_estimates F hF P hP μ hμ ρ hρ hρ'
     X₀ n A x y 0 d hA hn hx hy hreg hfail hd hσ mode lam hlam hlam₁ hm
   let B' := B * (2 / d)
@@ -270,8 +267,7 @@ theorem upper_posvanish_asymm (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       exact hphysical _ (abs_nonneg _) ((le_add_of_nonneg_left (abs_nonneg _)).trans hS)
     · rw [show y j + (k - y j) = k by omega, passageTime_symm]
       exact h
-  have hp : ker ω i k + (pen i k : EReal) ≤ (U : EReal) :=
-    hmin'.le.trans (le_of_not_gt hcentGood)
+  have hp : ker ω i k + (pen i k : EReal) ≤ (U : EReal) := hmin'.le.trans (le_of_not_gt hcentGood)
   have hlred := upper_posvanish_vertical_left b μ ω i e hwpos hl
   have hrred := upper_posvanish_vertical_right b μ ω (y j) k rfl e hwpos hr
   have hzero (l : ℤ) (m : ℤ) : corVtx 0 l m = vtx l m := by simp [corVtx, vtx]
@@ -305,8 +301,7 @@ theorem upper_posvanish_asymm (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       _ = (L + R - pen i k) + (e + e) + U := by ring
       _ ≤ η / 16 + (e + e) + η / 4 := add_le_add (add_le_add (hc'.trans hδS) le_rfl) hU
       _ ≤ η := by dsimp only [e]; linarith only [hη]
-  rw [sc_upper_linear_full b μ (y j) rfl,
-    div_le_iff₀ b.hQ] at hjoint'
+  rw [sc_upper_linear_full b μ (y j) rfl, div_le_iff₀ b.hQ] at hjoint'
   exact (not_lt_of_ge hjoint') hbad
 
 end FPPCurvature

@@ -68,28 +68,21 @@ private theorem two_envelope_le (μ : PtNorm 1) (J : ℝ) (hJ : 0 < J)
 
 /-- `f:two` (pl:1671–1675): joining two chords of slopes `t±`.
 `ℓ_t(z_a − s_i) = n g(t) + p (a − i − n t)`. -/
-theorem integral_abs_stripTime_sub_tangent_le_of_inputs
-    (h_passageTime_moments_le_envelopeB :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hF : UsefulLaw F)
-        (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
-        (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (ρ : ℝ) (_hρ : 0 < ρ)
-        (_hρ' : ρ < 1 / 2) (K : ℝ),
-      ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 1 ≤ n → ∀ y : ℤ, |(y : ℝ)| ≤ K * n →
-        MemLp (fun ω => (passageTime ω 0 (vtx n y) : ℝ)) 2 P ∧
-        (∫ ω, |(passageTime ω 0 (vtx n y) : ℝ) - n * slopeCost μ ((y : ℝ) / n)| ∂P) ≤
-          C * envelopeB μ ρ 1 n ((y : ℝ) / n) ∧
-        evariance (fun ω => (passageTime ω 0 (vtx n y) : ℝ)) P ≤
-          ENNReal.ofReal ((C * envelopeB μ ρ 1 n ((y : ℝ) / n)) ^ 2))
-    (h_measure_stripTime_gt_passageTime_add_le_of_useful :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
-        (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
-        (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (κ : ℝ) (_hκ : 0 < κ),
-      ∃ C : ℝ, 0 < C ∧ ∀ q : ℝ, ∃ Cq : ℝ, 0 < Cq ∧ ∀ n : ℕ, 2 ≤ n → ∀ a i z : ℤ,
-        |deriv (slopeCost μ) (((z : ℝ) - i) / n)| ≤ μ.1 (pt2 0 1) - κ →
-          P {ω | (passageTime ω (vtx a i) (vtx (a + n) z) : ℝ≥0∞) +
-                ENNReal.ofReal (C * Real.log n ^ C) <
-              stripTime a (a + n) ω (vtx a i) (vtx (a + n) z)} ≤
-            ENNReal.ofReal (Cq * (n : ℝ) ^ (-q)))
+theorem integral_abs_stripTime_sub_tangent_le_of_inputs (h_passageTime_moments_le_envelopeB : ∀
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hF : UsefulLaw F) (P : Measure (Config 1))
+    [IsProbabilityMeasure P] (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
+    (ρ : ℝ) (_hρ : 0 < ρ) (_hρ' : ρ < 1 / 2) (K : ℝ), ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 1 ≤ n → ∀ y : ℤ,
+    |(y : ℝ)| ≤ K * n → MemLp (fun ω => (passageTime ω 0 (vtx n y) : ℝ)) 2 P ∧
+    (∫ ω, |(passageTime ω 0 (vtx n y) : ℝ) - n * slopeCost μ ((y : ℝ) / n)| ∂P) ≤ C * envelopeB μ
+    ρ 1 n ((y : ℝ) / n) ∧ evariance (fun ω => (passageTime ω 0 (vtx n y) : ℝ)) P ≤ ENNReal.ofReal
+    ((C * envelopeB μ ρ 1 n ((y : ℝ) / n)) ^ 2))
+    (h_measure_stripTime_gt_passageTime_add_le_of_useful : ∀ (F : Measure ℝ≥0)
+    [IsProbabilityMeasure F] (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (κ : ℝ) (_hκ : 0 < κ), ∃ C
+    : ℝ, 0 < C ∧ ∀ q : ℝ, ∃ Cq : ℝ, 0 < Cq ∧ ∀ n : ℕ, 2 ≤ n → ∀ a i z : ℤ,
+        |deriv (slopeCost μ) (((z : ℝ) - i) / n)| ≤ μ.1 (pt2 0 1) - κ → P {ω |
+          (passageTime ω (vtx a i) (vtx (a + n) z) : ℝ≥0∞) + ENNReal.ofReal (C * Real.log n ^ C) <
+          stripTime a (a + n) ω (vtx a i) (vtx (a + n) z)} ≤ ENNReal.ofReal (Cq * (n : ℝ) ^ (-q)))
     (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
@@ -112,8 +105,7 @@ theorem integral_abs_stripTime_sub_tangent_le_of_inputs
   have hK : 0 ≤ K := by dsimp [K, K₀]; positivity
   have hρ : (0 : ℝ) < 1 / 10 := by norm_num
   have hρ' : (1 / 10 : ℝ) < 1 / 2 := by norm_num
-  obtain ⟨A, hA, hfree⟩ :=
-    h_passageTime_moments_le_envelopeB F hU P hP μ hμ _ hρ hρ' K
+  obtain ⟨A, hA, hfree⟩ := h_passageTime_moments_le_envelopeB F hU P hP μ hμ _ hρ hρ' K
   obtain ⟨S, hS, hstrip⟩ :=
     h_measure_stripTime_gt_passageTime_add_le_of_useful F hU P hP μ hμ κ hκ
   obtain ⟨Q, hQ, htail⟩ := hstrip 2
@@ -203,13 +195,11 @@ theorem integral_abs_stripTime_sub_tangent_le_of_inputs
     linarith only [hH, hE, hB₂, hb₁]
   have hone : 1 ≤ H / c := hnr.trans hHscale
   have hEupper : E ≤ H := by linarith only [hH, hB₁, hB₂]
-  have hchord (r : ℕ) (hr : 2 ≤ r) (hrn : r ≤ n) (hratio : (n : ℝ) / 8 ≤ r)
-      (b k y : ℤ) (s : ℝ) (hs : |s| ≤ K₀)
-      (hd' : |deriv (slopeCost μ) s| ≤ M - 3 * κ / 2)
-      (he : |(y : ℝ) - k - r * s| ≤ R) :
-      (∫ ω, max ((stripTime b (b + r) ω (vtx b k) (vtx (b + r) y)).toReal -
-          r * slopeCost μ (((y : ℝ) - k) / r)) 0 ∂P) ≤
-        A * J * envelopeB μ (1 / 10) 1 n s + L * (H / c) := by
+  have hchord (r : ℕ) (hr : 2 ≤ r) (hrn : r ≤ n) (hratio : (n : ℝ) / 8 ≤ r) (b k y : ℤ) (s : ℝ)
+      (hs : |s| ≤ K₀) (hd' : |deriv (slopeCost μ) s| ≤ M - 3 * κ / 2)
+      (he : |(y : ℝ) - k - r * s| ≤ R) : (∫ ω, max
+      ((stripTime b (b + r) ω (vtx b k) (vtx (b + r) y)).toReal - r * slopeCost μ
+      (((y : ℝ) - k) / r)) 0 ∂P) ≤ A * J * envelopeB μ (1 / 10) 1 n s + L * (H / c) := by
     let v := ((y : ℝ) - k) / r
     have hr₁ : (1 : ℝ) ≤ r := by exact_mod_cast (show 1 ≤ r by omega)
     have hr₀ := zero_lt_one.trans_le hr₁
@@ -220,8 +210,7 @@ theorem integral_abs_stripTime_sub_tangent_le_of_inputs
     using he)
     have hclose := (hholder v s).trans
       ((mul_le_mul_of_nonneg_left (Real.rpow_le_rpow (abs_nonneg _) hdist (by norm_num))
-      hD.le).trans
-        (hNclose r ((le_max_right _ _).trans (hsmall hratio))))
+      hD.le).trans (hNclose r ((le_max_right _ _).trans (hsmall hratio))))
     have hvder : |deriv (slopeCost μ) v| ≤ M - κ := by
       have hh := abs_sub_le (deriv (slopeCost μ) v) (deriv (slopeCost μ) s) 0
       rw [sub_zero, sub_zero] at hh
@@ -269,11 +258,9 @@ theorem integral_abs_stripTime_sub_tangent_le_of_inputs
     (E + 4 * M * R) (hd t) (add_nonneg hE (by positivity)) hg
   refine ⟨hcomb.1, hcomb.2.trans ?_⟩
   have hu₁ := mul_le_mul_of_nonneg_left
-    (show envelopeB μ (1 / 10) 1 n t₁ ≤ H by linarith only [hH, hE, hB₂])
-    (mul_nonneg hA.le hJ.le)
+    (show envelopeB μ (1 / 10) 1 n t₁ ≤ H by linarith only [hH, hE, hB₂]) (mul_nonneg hA.le hJ.le)
   have hu₂ := mul_le_mul_of_nonneg_left
-    (show envelopeB μ (1 / 10) 1 n t₂ ≤ H by linarith only [hH, hE, hB₁])
-    (mul_nonneg hA.le hJ.le)
+    (show envelopeB μ (1 / 10) 1 n t₂ ≤ H by linarith only [hH, hE, hB₁]) (mul_nonneg hA.le hJ.le)
   have hu₃ := mul_le_mul_of_nonneg_left hone (show 0 ≤ 4 * M * R by positivity)
   change _ ≤ C * H
   calc

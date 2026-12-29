@@ -160,10 +160,8 @@ in `W^{1,p}(Ω)`; a weak limit by reflexivity lies in `W^{1,p}_0(Ω)` and has va
 theorem DE1_comp_mul_mem_zero {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     (hΩ : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
     {h : ℝ → ℝ} {L : NNReal} (hL : LipschitzWith L h) (h0 : h 0 = 0) {Ch : ℝ}
-    (hCh : ∀ t, |h t| ≤ Ch)
-    {φ : (Fin n → ℝ) → ℝ} {Gφ : (Fin n → ℝ) → (Fin n → ℝ)}
-    (hφ : MemSobolev Ω p Fact.out φ Gφ)
-    (hφb : MemLp φ ⊤ (volume.restrict (Ω : Set (Fin n → ℝ))))
+    (hCh : ∀ t, |h t| ≤ Ch) {φ : (Fin n → ℝ) → ℝ} {Gφ : (Fin n → ℝ) → (Fin n → ℝ)}
+    (hφ : MemSobolev Ω p Fact.out φ Gφ) (hφb : MemLp φ ⊤ (volume.restrict (Ω : Set (Fin n → ℝ))))
     (v : SobolevSpace Ω p) (hv : v ∈ zeroTraceSubspace Ω p) :
     ∃ z : SobolevSpace Ω p, z ∈ zeroTraceSubspace Ω p ∧
       z.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => h (v.value x) * φ x) := by
@@ -172,9 +170,8 @@ theorem DE1_comp_mul_mem_zero {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → 
   have hp1 : (1 : ℝ) ≤ p := Fact.out
   have hp0 : 0 < p := by linarith
   have hCh0 : 0 ≤ Ch := (abs_nonneg _).trans (hCh 0)
-  obtain ⟨Cφ, hCφ0, hCφ⟩ : ∃ Cφ : ℝ, 0 ≤ Cφ ∧
-      ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), |φ x| ≤ Cφ :=
-    ⟨_, lpNorm_nonneg, (ae_le_lpNorm_exponent_top hφb).mono fun x hx => by
+  obtain ⟨Cφ, hCφ0, hCφ⟩ : ∃ Cφ : ℝ, 0 ≤ Cφ ∧ ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), |φ x|
+    ≤ Cφ := ⟨_, lpNorm_nonneg, (ae_le_lpNorm_exponent_top hφb).mono fun x hx => by
       rwa [Real.norm_eq_abs] at hx⟩
   -- the product element for any Sobolev `w`
   choose Z hZv hZg using fun w => DE1_comp_mul_jet hΩ hL hCh hφ hφb w
@@ -207,8 +204,7 @@ theorem DE1_comp_mul_mem_zero {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → 
       (volume.restrict (Ω : Set (Fin n → ℝ))) :=
     (EuclideanSpace.equiv (Fin n) ℝ).symm.toContinuousLinearMap.comp_memLp' hφ.2.1
   have hGφl : MemLp (fun x => len (Gφ x)) (ENNReal.ofReal p)
-      (volume.restrict (Ω : Set (Fin n → ℝ))) :=
-    hE.norm.ae_eq (Eventually.of_forall fun x => by
+    (volume.restrict (Ω : Set (Fin n → ℝ))) := hE.norm.ae_eq (Eventually.of_forall fun x => by
       simp only
       rw [norm_ofLp_eq_len]
       rfl)
@@ -238,8 +234,7 @@ theorem DE1_comp_mul_mem_zero {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → 
       have h3 : |h (w.value x)| * len (Gφ x) ≤ Ch * len (Gφ x) :=
         mul_le_mul_of_nonneg_right (hCh _) (len_nonneg _)
       have h4 : |φ x| * (|deriv h (w.value x)| * ‖w.grad x‖) ≤ Cφ * (L * ‖w.grad x‖) :=
-        mul_le_mul h2 (mul_le_mul_of_nonneg_right hd (norm_nonneg _))
-          (by positivity) hCφ0
+        mul_le_mul h2 (mul_le_mul_of_nonneg_right hd (norm_nonneg _)) (by positivity) hCφ0
       linarith
     rw [Lp.norm_def]
     have h1 := (eLpNorm_mono_ae (Lp.aestronglyMeasurable _) hpt).trans
@@ -254,9 +249,8 @@ theorem DE1_comp_mul_mem_zero {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → 
           (ENNReal.ofReal p) (volume.restrict (Ω : Set (Fin n → ℝ))) :=
       eLpNorm_const_smul (Cφ * L) (fun x => ‖w.grad x‖) _ _
     have e3 : eLpNorm (fun x => ‖w.grad x‖) (ENNReal.ofReal p)
-        (volume.restrict (Ω : Set (Fin n → ℝ))) =
-        eLpNorm (⇑w.grad) (ENNReal.ofReal p) (volume.restrict (Ω : Set (Fin n → ℝ))) :=
-      eLpNorm_norm _ (Lp.aestronglyMeasurable _)
+      (volume.restrict (Ω : Set (Fin n → ℝ))) = eLpNorm (⇑w.grad) (ENNReal.ofReal p)
+      (volume.restrict (Ω : Set (Fin n → ℝ))) := eLpNorm_norm _ (Lp.aestronglyMeasurable _)
     rw [e1, e2, e3] at h1
     have hfin1 : eLpNorm (fun x => len (Gφ x)) (ENNReal.ofReal p)
         (volume.restrict (Ω : Set (Fin n → ℝ))) ≠ ⊤ := hGφl.ne
@@ -271,8 +265,7 @@ theorem DE1_comp_mul_mem_zero {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → 
     have h2 := hvalb (s m)
     have h3 := hgradb (s m)
     have h4 := (DE1_norm_grad_le (s m)).trans (hM0 m)
-    have h5 : Cφ * L * ‖(s m).grad‖ ≤ Cφ * L * M0 :=
-      mul_le_mul_of_nonneg_left h4 (by positivity)
+    have h5 : Cφ * L * ‖(s m).grad‖ ≤ Cφ * L * M0 := mul_le_mul_of_nonneg_left h4 (by positivity)
     change ‖Z (s m)‖ ≤ _
     linarith
   -- a weak limit in `W^{1,p}_0(Ω)`
@@ -304,8 +297,7 @@ theorem DE1_comp_mul_mem_zero {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → 
   have hc10 : 0 ≤ c1 := ENNReal.toReal_nonneg
   have hhv : Integrable (fun x => h (v.value x) * φ x) (volume.restrict (Ω : Set (Fin n → ℝ))) :=
     Integrable.of_bound ((hL.continuous.comp_aestronglyMeasurable
-      (Lp.aestronglyMeasurable _)).mul hφb.aestronglyMeasurable) (Ch * Cφ)
-      (by
+      (Lp.aestronglyMeasurable _)).mul hφb.aestronglyMeasurable) (Ch * Cφ) (by
         filter_upwards [hCφ] with x hx
         rw [Real.norm_eq_abs, abs_mul]
         exact mul_le_mul (hCh _) hx (abs_nonneg _) hCh0)
@@ -316,8 +308,7 @@ theorem DE1_comp_mul_mem_zero {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → 
   have hind : MemLp (A.indicator fun _ => (1 : ℝ)) (ENNReal.ofReal (p / (p - 1)))
       (volume.restrict (Ω : Set (Fin n → ℝ))) :=
     (memLp_top_of_bound (measurable_const.indicator hA).aestronglyMeasurable 1
-      (Eventually.of_forall fun x => by
-        by_cases hx : x ∈ A <;> simp [hx])).mono_exponent le_top
+      (Eventually.of_forall fun x => by by_cases hx : x ∈ A <;> simp [hx])).mono_exponent le_top
   have hsint : ∀ f : (Fin n → ℝ) → ℝ,
       ∫ x in (Ω : Set (Fin n → ℝ)), A.indicator (fun _ => (1 : ℝ)) x * f x =
         ∫ x in A, f x ∂(volume.restrict (Ω : Set (Fin n → ℝ))) := fun f => by

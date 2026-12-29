@@ -162,10 +162,8 @@ private theorem same_radius_times_error_tendsto (B : ℝ) (hB : 0 ≤ B) :
 
 
 /-- Uniform probability control of the two bad events in the proof of p:same. -/
-theorem same_bad_events_of_inputs
-    (h_measure_stripTime_gt_passageTime_add_le_of_useful :
-      ∀ (F : Measure ℝ≥0)
-          [IsProbabilityMeasure F] (_hU : UsefulLaw F) (P : Measure (Config 1))
+theorem same_bad_events_of_inputs (h_measure_stripTime_gt_passageTime_add_le_of_useful :
+      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F) (P : Measure (Config 1))
           [IsProbabilityMeasure P] (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P
             μ)
           (κ : ℝ) (_hκ : 0 < κ),
@@ -175,8 +173,7 @@ theorem same_bad_events_of_inputs
                     ENNReal.ofReal (C * Real.log n ^ C) <
                   stripTime a (a + n) ω (vtx a i) (vtx (a + n) z)} ≤
                 ENNReal.ofReal (Cq * (n : ℝ) ^ (-q)))
-    (h_secondDiff_le_rpow_and_isC1HolderOnCircle :
-      ∀ (F : Measure ℝ≥0)
+    (h_secondDiff_le_rpow_and_isC1HolderOnCircle : ∀ (F : Measure ℝ≥0)
           [IsProbabilityMeasure F] (_hF : UsefulLaw F) (P : Measure (Config 1))
             [IsProbabilityMeasure P]
           (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (ε : ℝ) (_hε : 0 < ε)
@@ -187,14 +184,12 @@ theorem same_bad_events_of_inputs
           (∀ t : ℝ, DifferentiableAt ℝ (slopeCost μ) t) ∧
           ∃ C : ℝ, 0 < C ∧ ∀ s ∈ Icc (-1 : ℝ) 1, ∀ t ∈ Icc (-1 : ℝ) 1,
             |deriv (slopeCost μ) s - deriv (slopeCost μ) t| ≤ C * |s - t| ^ ((1 : ℝ) / 2 - ε))
-    (h_integral_sq_sub_corLinearExit_le_of_useful :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (h_integral_sq_sub_corLinearExit_le_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
           (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
           (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
           (κ : ℝ) (_hκ : 0 < κ),
           ∃ C : ℝ, 0 < C ∧ ∀ (k N : ℤ), |k| ≤ 1 → 2 ≤ N →
-            ∀ q : ℝ, |q| ≤ corVertical μ k - κ → ∀ i j : ℤ,
-              (∀ᵐ ω ∂P, ∃ u v : ℝ,
+            ∀ q : ℝ, |q| ≤ corVertical μ k - κ → ∀ i j : ℤ, (∀ᵐ ω ∂P, ∃ u v : ℝ,
                 corLinearExit k N q i ω = (u : EReal) ∧ corLinearExit k N q j ω = (v : EReal)) ∧
               Integrable (fun ω => ((corLinearExit k N q i ω).toReal -
                 (corLinearExit k N q j ω).toReal) ^ 2) P ∧
@@ -283,8 +278,7 @@ theorem same_bad_events_of_inputs
     linarith only [hqabs, hp, hlam₁.trans hlamκ, hκ]
   have hlin (q : ℝ) (hq₀ : q ∈ Q) (x y : ℤ) := hmoment 0 n (by norm_num)
     (by exact_mod_cast hn₂) q (hq q hq₀) x y
-  have hbound := same_measure_not_confined P hn₂ (a := a) hij p hlam₀' hC.le m
-    (by
+  have hbound := same_measure_not_confined P hn₂ (a := a) hij p hlam₀' hC.le m (by
       have hfin (q : ℝ) (hq₀ : q ∈ Q) : ∀ᵐ ω ∂P, ∀ y : ℤ, ∃ r : ℝ, powLinearCost n q y ω =
         (r : EReal) :=
         ae_all_iff.mpr fun y => (hlin q hq₀ y y).1.mono fun ω ⟨r, _, hr, _⟩ =>

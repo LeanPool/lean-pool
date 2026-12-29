@@ -88,25 +88,20 @@ theorem native_signed_euler_common_grid_l2 {Ω d m : Type*} [M : MeasurableSpace
     (Tx Ty r : ℕ → ℝ) (Txm : Monotone Tx) (Tym : Monotone Ty) (rm : Monotone r)
     (x0 : Tx 0 = a) (y0 : Ty 0 = a) (r0 : r 0 = a) (nx ny n : ℕ) (hend : r n ≤ b)
     (lx ly : ℕ → ℕ) (meshx meshy C Lb Ls : ℝ) (mx0 : 0 ≤ meshx) (my0 : 0 ≤ meshy) (C0 : 0 ≤ C)
-    (px :
-      ∀ k < n,
+    (px : ∀ k < n,
         lx k < nx ∧ Tx (lx k) ≤ r k ∧ r (k + 1) ≤ Tx (lx k + 1) ∧ r k - Tx (lx k) ≤ meshx)
-    (py :
-      ∀ k < n,
+    (py : ∀ k < n,
         ly k < ny ∧ Ty (ly k) ≤ r k ∧ r (k + 1) ≤ Ty (ly k + 1) ∧ r k - Ty (ly k) ≤ meshy)
     (bb : ∀ z i, ‖nativeLiftSignedDrift sign β v z i‖ ≤ C) (sb : ∀ z i j, ‖σ z i j‖ ≤ C)
-    (bLip :
-      ∀ p q,
+    (bLip : ∀ p q,
         (∑ i, (nativeLiftSignedDrift sign β v p i - nativeLiftSignedDrift sign β v q i) ^ 2) ≤
           Lb ^ 2 * nativeLiftSquareDistance p q)
-    (sLip :
-      ∀ p q, (∑ i, ∑ j, (σ p i j - σ q i j) ^ 2) ≤ Ls ^ 2 * nativeLiftSquareDistance p q) :
+    (sLip : ∀ p q, (∑ i, ∑ j, (σ p i j - σ q i j) ^ 2) ≤ Ls ^ 2 * nativeLiftSquareDistance p q) :
     let X := nativeSignedLiftEulerPath sign β v σ Tx W Y nx
     let U := nativeSignedLiftEulerPath sign β v σ Ty W Y ny
     let H := b - a
     let K := (1 + H) * Lb ^ 2 + 2 * Ls ^ 2
-    let S :=
-      (Fintype.card d : ℝ) * C ^ 2 * H +
+    let S := (Fintype.card d : ℝ) * C ^ 2 * H +
         2 * (Fintype.card d : ℝ) * (Fintype.card m : ℝ) * C ^ 2
     (∀ k ≤ n, Integrable (fun ω => nativeLiftSquareDistance (X (r k) ω) (U (r k) ω)) P) ∧
       (∫ ω, nativeLiftSquareDistance (X (r n) ω) (U (r n) ω) ∂P) ≤
@@ -135,8 +130,7 @@ theorem native_signed_euler_common_grid_l2 {Ω d m : Type*} [M : MeasurableSpace
     (βm i).add (measurable_const.mul (vm i))
   have node (T : ℕ → ℝ) (tm : Monotone T) (t0 : T 0 = a) (j : ℕ) :
     @Measurable Ω (d → ℝ) (F (T j)) _ (nativeSignedLiftEulerNode sign β v σ T W Y j) :=
-    native_signed_lift_euler_node_adapted sign β v σ T tm W Y F Fm (t0.symm ▸ Ym) Wm βm vm sm
-      j
+    native_signed_lift_euler_node_adapted sign β v σ T tm W Y F Fm (t0.symm ▸ Ym) Wm βm vm sm j
   have path (T : ℕ → ℝ) (tm : Monotone T) (t0 : T 0 = a) (N k : ℕ) :
     @Measurable Ω (d → ℝ) (F (r k)) _ (nativeSignedLiftEulerPath sign β v σ T W Y N (r k)) :=
     native_signed_lift_euler_path_adapted sign β v σ T tm W Y F Fm (t0.symm ▸ Ym) Wm βm vm sm
@@ -160,12 +154,10 @@ theorem native_signed_euler_common_grid_l2 {Ω d m : Type*} [M : MeasurableSpace
     have h0 : 0 ≤ r k - T j := sub_nonneg.mpr left
     have hH : r k - T j ≤ H := sub_le_sub (rb k kn) s.property.1
     dsimp only at ans ⊢
-    simp_rw [native_signed_lift_euler_path_on_cell sign β v σ T tm W Y N j jn (r k) left
-        right]
+    simp_rw [native_signed_lift_euler_path_on_cell sign β v σ T tm W Y N j jn (r k) left right]
     refine ⟨ans.1, ?_⟩
     have Jm : Measurable J := (node T tm t0 j).mono (wd.pastLe s) le_rfl
-    refine
-      (native_euler_own_left_linear_bound P _ _ _ (r k - T j) H C h0 hH C0
+    refine (native_euler_own_left_linear_bound P _ _ _ (r k - T j) H C h0 hH C0
             (fun i => (bm i).comp Jm) (fun i l => (sm i l).comp Jm) (fun ω i => bb (J ω) i)
             (fun ω i l => sb (J ω) i l) ans.2).trans
         ?_
@@ -173,8 +165,7 @@ theorem native_signed_euler_common_grid_l2 {Ω d m : Type*} [M : MeasurableSpace
   have prefixEstimate (k : ℕ) (kn : k ≤ n) :
     Integrable (Q k) P ∧ D k ≤ R * τ k * Real.exp (c * τ k) := by
     induction k with
-    |
-      zero =>
+    | zero =>
       have X0 : X (r 0) = Y := by
         rw [r0]
         exact common_grid_initial sign β v σ Tx Txm W Y nx a x0.ge
@@ -216,14 +207,11 @@ theorem native_signed_euler_common_grid_l2 {Ω d m : Type*} [M : MeasurableSpace
       have L0 (ω : Ω) : 0 ≤ L ω := sum_nonneg fun _ _ => sq_nonneg _
       have am : Measurable A := ax.mono (wd.pastLe s) le_rfl
       have bM : Measurable B := ay.mono (wd.pastLe s) le_rfl
-      have Lm : Measurable L :=
-        measurable_fun_sum _ fun i _ =>
-          (((measurable_pi_apply i).comp am).sub ((measurable_pi_apply i).comp bM)).pow_const
-            2
+      have Lm : Measurable L := measurable_fun_sum _ fun i _ =>
+          (((measurable_pi_apply i).comp am).sub ((measurable_pi_apply i).comp bM)).pow_const 2
       have major : Integrable (fun ω => 3 * (Q k ω + FX ω + FY ω)) P :=
         ((iq.add fxi).add fyi).const_mul _
-      have li : Integrable L P :=
-        major.mono' Lm.aestronglyMeasurable
+      have li : Integrable L P := major.mono' Lm.aestronglyMeasurable
           (Filter.Eventually.of_forall fun ω => by
             rw [Real.norm_eq_abs, abs_of_nonneg (L0 ω)]
             exact tri ω)
@@ -233,12 +221,10 @@ theorem native_signed_euler_common_grid_l2 {Ω d m : Type*} [M : MeasurableSpace
           integral_add (iq.add fxi) fyi
         have e2 : (∫ ω, Q k ω + FX ω ∂P) = D k + (∫ ω, FX ω ∂P) := integral_add iq fxi
         rw [integral_const_mul, e1, e2] at p
-        exact
-          p.trans
+        exact p.trans
             (mul_le_mul_of_nonneg_left (add_le_add (add_le_add (le_refl (D k)) fx.2) fy.2)
               (by norm_num))
-      have wm (j : m) : Measurable (dW j) :=
-        ((Wm (r (k + 1)) j).mono (wd.pastLe t) le_rfl).sub
+      have wm (j : m) : Measurable (dW j) := ((Wm (r (k + 1)) j).mono (wd.pastLe t) le_rfl).sub
           ((Wm (r k) j).mono (wd.pastLe s) le_rfl)
       have update :=
         native_same_driver_signed_euler_recenter_stability P (F (r k)) (wd.pastLe s) sign β v
@@ -246,13 +232,10 @@ theorem native_signed_euler_common_grid_l2 {Ω d m : Type*} [M : MeasurableSpace
           (path Ty Tym y0 ny k) ax ay bm sm sb bLip sLip iq li wm (wd.fresh s t st)
           (wd.axes s t st) (wd.oneInt s t st) (wd.mean s t st) (wd.twoInt s t st)
           (wd.second s t st)
-      have nextX (ω : Ω) :
-        X (r (k + 1)) ω =
+      have nextX (ω : Ω) : X (r (k + 1)) ω =
           nativeSignedLiftEulerRecenter sign β v σ (X (r k) ω) (A ω) h (fun j => dW j ω) :=
-        common_grid_recenter sign β v σ Tx Txm W Y nx (lx k) jx (r k) (r (k + 1)) xl stepMono
-          xr ω
-      have nextU (ω : Ω) :
-        U (r (k + 1)) ω =
+        common_grid_recenter sign β v σ Tx Txm W Y nx (lx k) jx (r k) (r (k + 1)) xl stepMono xr ω
+      have nextU (ω : Ω) : U (r (k + 1)) ω =
           nativeSignedLiftEulerRecenter sign β v σ (U (r k) ω) (B ω) h (fun j => dW j ω) :=
         common_grid_recenter sign β v σ Ty Tym W Y ny (ly k) jy (r k) (r (k + 1)) yl stepMono
           yr ω

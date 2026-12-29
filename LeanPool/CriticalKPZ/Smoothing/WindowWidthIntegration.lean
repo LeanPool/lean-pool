@@ -108,8 +108,7 @@ theorem latticeSmoothingError_sameStart_width_le_of (β : ℝ) (M k j d : ℕ)
     (hMpos : 0 < M) (hkM : k ≤ M)
     (h₀ : Plane →ᵇ ℝ) (φ : Plane → ℝ) (hφ : Measurable φ)
     (hφc : HasCompactSupport φ) (hφint : Integrable φ) (R : ℝ) (hR : 0 ≤ R)
-    (hwidth : ∀ z : Site,
-      eLpNorm (fun ω =>
+    (hwidth : ∀ z : Site, eLpNorm (fun ω =>
         (Real.log (profileP2Fun β k M (fun w => srwKernel j (w - z))
             (evenExtension (cellAverage M fun y => Real.exp (h₀ y))) ω) -
           ∫ ω', Real.log (profileP2Fun β k M (fun w => srwKernel j (w - z))
@@ -153,8 +152,7 @@ theorem latticeSmoothingError_sameStart_width_le_of (β : ℝ) (M k j d : ℕ)
   have hZ : Measurable (fun p : Disorder × Plane => Z p.1 p.2) := by
     dsimp [Z]
     exact (hCj.sub hCd).comp (measurable_fst.prodMk measurable_snd)
-  have hZbound (x : Plane) :
-      eLpNorm (fun ω => Z ω x) 2 disorderLaw ≤ ENNReal.ofReal R := by
+  have hZbound (x : Plane) : eLpNorm (fun ω => Z ω x) 2 disorderLaw ≤ ENNReal.ofReal R := by
     simpa [Z, Cj, Cd, νj, νd, F] using hwidth (latticePoint M x)
   have hZmem (x : Plane) : MemLp (fun ω => Z ω x) 2 disorderLaw := by
     apply (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2
@@ -164,8 +162,7 @@ theorem latticeSmoothingError_sameStart_width_le_of (β : ℝ) (M k j d : ℕ)
     integral_sq_le_of_eLpNorm_le disorderLaw (hZmem x) R hR (hZbound x)
   have hspatial := eLpNorm_integral_mul_le_of_uniform_secondMoment disorderLaw
     φ hφ hφint hZ hZmem (R ^ 2) (sq_nonneg R) hZsq
-  have hcoarse (ω : Disorder) : Integrable (fun x => φ x *
-      (Real.log (profileP2Fun β 0 M (fun w =>
+  have hcoarse (ω : Disorder) : Integrable (fun x => φ x * (Real.log (profileP2Fun β 0 M (fun w =>
           if w = latticePoint M x then 1 else 0) f ω) -
         ∫ ω', Real.log (profileP2Fun β 0 M (fun w =>
           if w = latticePoint M x then 1 else 0) (fun _ => 1) ω') ∂disorderLaw)) := by
@@ -181,8 +178,7 @@ theorem latticeSmoothingError_sameStart_width_le_of (β : ℝ) (M k j d : ℕ)
       (fun z => Real.log (profileP2Fun β k M (fun w => srwKernel r (w - z)) f ω) -
         ∫ ω', Real.log (profileP2Fun β k M (fun w => srwKernel r (w - z))
           (fun _ => 1) ω') ∂disorderLaw)
-  have herror (r : ℕ) (ω : Disorder) : latticeSmoothingError β M M k r h₀ φ ω =
-      (∫ x, φ x *
+  have herror (r : ℕ) (ω : Disorder) : latticeSmoothingError β M M k r h₀ φ ω = (∫ x, φ x *
         (Real.log (profileP2Fun β 0 M (fun w =>
             if w = latticePoint M x then 1 else 0) f ω) -
           ∫ ω', Real.log (profileP2Fun β 0 M (fun w =>
@@ -203,15 +199,13 @@ theorem latticeSmoothingError_sameStart_width_le_of (β : ℝ) (M k j d : ℕ)
       (hw : srwKernel j (w - latticePoint M x) ≠ 0) : Even (w 0 + w 1) := by
     have hreach : w ∈ Critical2DKPZ.Polymer.endpoints (latticePoint M x) j := by
       by_contra hnot
-      exact hw (Critical2DKPZ.Polymer.srwKernel_eq_zero_of_not_mem j
-        (latticePoint M x) w hnot)
+      exact hw (Critical2DKPZ.Polymer.srwKernel_eq_zero_of_not_mem j (latticePoint M x) w hnot)
     exact reachable_even_of_even (hsiteEven x) hj hreach
   have hνdEven (x : Plane) (w : Site)
       (hw : srwKernel d (w - latticePoint M x) ≠ 0) : Even (w 0 + w 1) := by
     have hreach : w ∈ Critical2DKPZ.Polymer.endpoints (latticePoint M x) d := by
       by_contra hnot
-      exact hw (Critical2DKPZ.Polymer.srwKernel_eq_zero_of_not_mem d
-        (latticePoint M x) w hnot)
+      exact hw (Critical2DKPZ.Polymer.srwKernel_eq_zero_of_not_mem d (latticePoint M x) w hnot)
     exact reachable_even_of_even (hsiteEven x) hd hreach
   have hfEven (w : Site) (hw : Even (w 0 + w 1)) : f w = F w := by
     simp [F, evenExtension, hw]
@@ -239,26 +233,21 @@ theorem latticeSmoothingError_sameStart_width_le_of (β : ℝ) (M k j d : ℕ)
       latticeSmoothingError β M M k j h₀ φ ω - latticeSmoothingError β M M k d h₀ φ ω =
         -∫ x, φ x * Z ω x := by
     rw [herror j ω, herror d ω]
-    have hcancel :
-        ((∫ x, φ x *
-          (Real.log (profileP2Fun β 0 M (fun w =>
+    have hcancel : ((∫ x, φ x * (Real.log (profileP2Fun β 0 M (fun w =>
               if w = latticePoint M x then 1 else 0) f ω) -
             ∫ ω', Real.log (profileP2Fun β 0 M (fun w =>
               if w = latticePoint M x then 1 else 0) (fun _ => 1) ω')
               ∂disorderLaw)) -
-          ∫ x, φ x *
-            (Real.log (profileP2Fun β k M (fun w => srwKernel j
+          ∫ x, φ x * (Real.log (profileP2Fun β k M (fun w => srwKernel j
                 (w - latticePoint M x)) f ω) -
               ∫ ω', Real.log (profileP2Fun β k M (fun w => srwKernel j
                 (w - latticePoint M x)) (fun _ => 1) ω') ∂disorderLaw)) -
-         ((∫ x, φ x *
-          (Real.log (profileP2Fun β 0 M (fun w =>
+         ((∫ x, φ x * (Real.log (profileP2Fun β 0 M (fun w =>
               if w = latticePoint M x then 1 else 0) f ω) -
             ∫ ω', Real.log (profileP2Fun β 0 M (fun w =>
               if w = latticePoint M x then 1 else 0) (fun _ => 1) ω')
               ∂disorderLaw)) -
-          ∫ x, φ x *
-            (Real.log (profileP2Fun β k M (fun w => srwKernel d
+          ∫ x, φ x * (Real.log (profileP2Fun β k M (fun w => srwKernel d
                 (w - latticePoint M x)) f ω) -
               ∫ ω', Real.log (profileP2Fun β k M (fun w => srwKernel d
                 (w - latticePoint M x)) (fun _ => 1) ω') ∂disorderLaw)) =

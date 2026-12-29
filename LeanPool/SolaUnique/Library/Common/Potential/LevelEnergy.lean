@@ -26,8 +26,7 @@ namespace PLaplace
 truncation. -/
 theorem upperLevel_energy_le (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : ℝ)) (hκ : 1 ≤ κ) :
     ∃ A : ℝ, 0 < A ∧ ∀ (Q : TopologicalSpace.Opens (Fin n → ℝ))
-      (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (ν : ℝ), 0 < ν →
-      StructureOn Q p ν (κ * ν) b →
+      (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (ν : ℝ), 0 < ν → StructureOn Q p ν (κ * ν) b →
       ∀ (v : (Fin n → ℝ) → ℝ) (G : (Fin n → ℝ) → (Fin n → ℝ)), IsSubsolution Q p b v G →
       ∀ (k : ℝ) (η : (Fin n → ℝ) → ℝ), ContDiff ℝ ∞ η → HasCompactSupport η →
         tsupport η ⊆ (Q : Set (Fin n → ℝ)) → (∀ x, 0 ≤ η x) →
@@ -52,8 +51,7 @@ theorem upperLevel_energy_le (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : ℝ
   set Dη : (Fin n → ℝ) → (Fin n → ℝ) := fun x i => fderiv ℝ η x (Pi.single i 1) with hDη
   set θ : (Fin n → ℝ) → ℝ := fun x => η x ^ p with hθ
   change ∫ x in (Q : Set (Fin n → ℝ)), η x ^ p * len (H x) ^ p ≤
-    2 * (p * κ * (2 * p * κ) ^ (p - 1)) *
-      ∫ x in (Q : Set (Fin n → ℝ)), w x ^ p * len (Dη x) ^ p
+    2 * (p * κ * (2 * p * κ) ^ (p - 1)) * ∫ x in (Q : Set (Fin n → ℝ)), w x ^ p * len (Dη x) ^ p
   have hθx : ∀ x, θ x = η x ^ p := fun x => rfl
   have hw0 : ∀ x, 0 ≤ w x := fun x => le_max_right _ _
   -- the cutoff `θ = η^p` is `C¹` with compact support in `Q`
@@ -116,8 +114,7 @@ theorem upperLevel_energy_le (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : ℝ
       ((hθ1.continuous.aestronglyMeasurable.smul hHK.aestronglyMeasurable).add
         (hwK.aestronglyMeasurable.smul hDθv.aestronglyMeasurable))
       (Eventually.of_forall fun x => ?_)
-    calc ‖Ψ x‖ ≤ ‖θ x • H x‖ + ‖w x • (fun i => fderiv ℝ θ x (Pi.single i 1))‖ :=
-          norm_add_le _ _
+    calc ‖Ψ x‖ ≤ ‖θ x • H x‖ + ‖w x • (fun i => fderiv ℝ θ x (Pi.single i 1))‖ := norm_add_le _ _
       _ = ‖θ x‖ * ‖H x‖ + ‖w x‖ * ‖(fun i => fderiv ℝ θ x (Pi.single i 1))‖ := by
           rw [norm_smul, norm_smul]
       _ ≤ Mθ * ‖H x‖ + ‖w x‖ * MD := by
@@ -146,10 +143,9 @@ theorem upperLevel_energy_le (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : ℝ
     rw [← e]
     exact ((memLp_indicator_iff_restrict hKm.nullMeasurableSet).2 hψKm).locallyIntegrable hp1'
   -- the flux is in `L^{p'}` on compact subsets of `Q`
-  have hBq : ∀ L : Set (Fin n → ℝ), IsCompact L → L ⊆ (Q : Set (Fin n → ℝ)) →
-      MemLp (fun x => b x (G x)) (ENNReal.ofReal (p / (p - 1))) (volume.restrict L) :=
-    fun L hL hLQ => memLp_flux_on_compact ⟨hp1, ⟨hbm, hbc⟩, hbs⟩
-      (mul_nonneg hκ0.le hν.le) hvjet.2.1 hL hLQ
+  have hBq : ∀ L : Set (Fin n → ℝ), IsCompact L → L ⊆ (Q : Set (Fin n → ℝ)) → MemLp
+    (fun x => b x (G x)) (ENNReal.ofReal (p / (p - 1))) (volume.restrict L) := fun L hL hLQ =>
+    memLp_flux_on_compact ⟨hp1, ⟨hbm, hbc⟩, hbs⟩ (mul_nonneg hκ0.le hν.le) hvjet.2.1 hL hLQ
   -- the weak sign against the test
   obtain ⟨hIdot, hdot⟩ := PLaplace.integral_dot_nonpos_of_jet (Q := Q) (B := fun x => b x (G x))
     (ψ := fun x => θ x * w x) (Ψ := Ψ) hp1 htest hBq hK hηQ
@@ -169,24 +165,20 @@ theorem upperLevel_energy_le (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : ℝ
     have hc : Continuous fun x => len (Dη x) ^ p :=
       (PLaplace.continuous_len.comp hDηc).rpow_const fun _ => Or.inr hp0.le
     have h2 : IntegrableOn (fun x => ‖w x‖ ^ (ENNReal.ofReal p).toReal * len (Dη x) ^ p)
-        (tsupport η) :=
-      IntegrableOn.mul_continuousOn h1 hc.continuousOn hK
+      (tsupport η) := IntegrableOn.mul_continuousOn h1 hc.continuousOn hK
     refine h2.congr_fun (fun x _ => ?_) hKm
     dsimp only
     rw [ENNReal.toReal_ofReal hp0.le, Real.norm_of_nonneg (hw0 x)]
-  have hXQ : Integrable (fun x => η x ^ p * len (H x) ^ p)
-      (volume.restrict (Q : Set (Fin n → ℝ))) :=
-    hXK.of_forall_sdiff_eq_zero Q.isOpen.measurableSet fun x hx => by
+  have hXQ : Integrable (fun x => η x ^ p * len (H x) ^ p) (volume.restrict (Q : Set (Fin n → ℝ)))
+    := hXK.of_forall_sdiff_eq_zero Q.isOpen.measurableSet fun x hx => by
       rw [image_eq_zero_of_notMem_tsupport hx.2, Real.zero_rpow hp0.ne', zero_mul]
   have hYQ : Integrable (fun x => w x ^ p * len (Dη x) ^ p)
       (volume.restrict (Q : Set (Fin n → ℝ))) :=
     hYK.of_forall_sdiff_eq_zero Q.isOpen.measurableSet fun x hx => by
       rw [hDηK x hx.2, PLaplace.len_zero, Real.zero_rpow hp0.ne', mul_zero]
   -- the pointwise inequality: coercivity, growth, Cauchy–Schwarz and Young
-  have h2pk : p * κ / (2 * p * κ) = 1 / 2 := by
-    field_simp
-  have hpt : ∀ᵐ x ∂(volume.restrict (Q : Set (Fin n → ℝ))),
-      ν * (η x ^ p * len (H x) ^ p) ≤
+  have h2pk : p * κ / (2 * p * κ) = 1 / 2 := by field_simp
+  have hpt : ∀ᵐ x ∂(volume.restrict (Q : Set (Fin n → ℝ))), ν * (η x ^ p * len (H x) ^ p) ≤
         2 * dot (b x (G x)) (Ψ x) +
           2 * (ν * (p * κ * (2 * p * κ) ^ (p - 1))) * (w x ^ p * len (Dη x) ^ p) := by
     filter_upwards [hbs] with x hx
@@ -202,8 +194,7 @@ theorem upperLevel_energy_le (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : ℝ
       have hy : 0 ≤ w x * len (Dη x) := mul_nonneg (hw0 x) (PLaplace.len_nonneg _)
       have hY := PLaplace.young_div hp1 ha hy hM
       rw [Real.mul_rpow (hη0 x) (PLaplace.len_nonneg _), Real.mul_rpow (hη0 x)
-          (PLaplace.len_nonneg _),
-        Real.mul_rpow (hw0 x) (PLaplace.len_nonneg _)] at hY
+        (PLaplace.len_nonneg _), Real.mul_rpow (hw0 x) (PLaplace.len_nonneg _)] at hY
       have hco := (hx (G x)).1
       have hgr := (hx (G x)).2
       have hcs : -dot (b x (G x)) (Dη x) ≤ len (b x (G x)) * len (Dη x) :=
@@ -212,10 +203,9 @@ theorem upperLevel_energy_le (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : ℝ
         mul_le_mul_of_nonneg_left hco (Real.rpow_nonneg (hη0 x) _)
       have hwp : 0 ≤ w x * (p * η x ^ (p - 1)) :=
         mul_nonneg (hw0 x) (mul_nonneg hp0.le (Real.rpow_nonneg (hη0 x) _))
-      have t2 : w x * (p * η x ^ (p - 1)) * (-dot (b x (G x)) (Dη x)) ≤
-          w x * (p * η x ^ (p - 1)) * (κ * ν * len (G x) ^ (p - 1) * len (Dη x)) :=
-        mul_le_mul_of_nonneg_left (hcs.trans
-          (mul_le_mul_of_nonneg_right hgr (PLaplace.len_nonneg _))) hwp
+      have t2 : w x * (p * η x ^ (p - 1)) * (-dot (b x (G x)) (Dη x)) ≤ w x * (p * η x ^ (p - 1))
+        * (κ * ν * len (G x) ^ (p - 1) * len (Dη x)) := mul_le_mul_of_nonneg_left
+        (hcs.trans (mul_le_mul_of_nonneg_right hgr (PLaplace.len_nonneg _))) hwp
       have t3 := mul_le_mul_of_nonneg_left hY (mul_pos hν (mul_pos hp0 hκ0)).le
       have key : ν * (p * κ) * (η x ^ p * len (G x) ^ p / (2 * p * κ)) =
           ν * (η x ^ p * len (G x) ^ p) / 2 := by
@@ -228,10 +218,9 @@ theorem upperLevel_energy_le (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : ℝ
       rw [hΨx, hHx, hwx, PLaplace.len_zero, PLaplace.dot_zero, Real.zero_rpow hp0.ne']
       simp
   -- integrate
-  have hg : Integrable (fun x => 2 * dot (b x (G x)) (Ψ x) +
-      2 * (ν * (p * κ * (2 * p * κ) ^ (p - 1))) * (w x ^ p * len (Dη x) ^ p))
-      (volume.restrict (Q : Set (Fin n → ℝ))) :=
-    (hIdot.const_mul 2).add (hYQ.const_mul _)
+  have hg : Integrable (fun x => 2 * dot (b x (G x)) (Ψ x) + 2 *
+    (ν * (p * κ * (2 * p * κ) ^ (p - 1))) * (w x ^ p * len (Dη x) ^ p))
+    (volume.restrict (Q : Set (Fin n → ℝ))) := (hIdot.const_mul 2).add (hYQ.const_mul _)
   have hint := integral_mono_ae (hXQ.const_mul ν) hg hpt
   rw [integral_const_mul, integral_add (hIdot.const_mul 2) (hYQ.const_mul _),
     integral_const_mul, integral_const_mul] at hint

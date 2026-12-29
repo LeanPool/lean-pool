@@ -426,16 +426,13 @@ theorem tendsto_slabSmoothedConnector_sub_slabMeanKernel_uniformOn_differenceBal
     (ϑ : ℝ) {t : ℝ} (ht : 0 ≤ t) {v : ℝ} (hv : 0 < v)
     (w : Plane → ℝ) (hw : Continuous w) (hwc : HasCompactSupport w)
     (hw0 : ∀ x, 0 ≤ w x) (hw1 : ∫ x, w x = 1) (R : ℝ) (hR : 0 ≤ R) :
-    ∀ ε > 0, ∃ η > 0, ∀ e : ℝ, 0 < e → e < η →
-      ∀ᶠ N : ℕ in atTop, ∀ a b, ‖b - a‖ ≤ R →
-        |slabSmoothedConnector ϑ N t (t + v)
-            (fun x => e⁻¹ ^ 2 * w (e⁻¹ • x)) a b -
+    ∀ ε > 0, ∃ η > 0, ∀ e : ℝ, 0 < e → e < η → ∀ᶠ N : ℕ in atTop, ∀ a b, ‖b - a‖ ≤ R →
+        |slabSmoothedConnector ϑ N t (t + v) (fun x => e⁻¹ ^ 2 * w (e⁻¹ • x)) a b -
           slabMeanKernel ϑ N t (t + v) a b| < ε := by
   intro ε hε
   let δ := ε / 4
   have hδ : 0 < δ := by dsimp [δ]; positivity
-  obtain ⟨Rw₀, hRw₀⟩ :=
-    (Metric.isBounded_iff_subset_closedBall (0 : Plane)).mp hwc.isBounded
+  obtain ⟨Rw₀, hRw₀⟩ := (Metric.isBounded_iff_subset_closedBall (0 : Plane)).mp hwc.isBounded
   let Rw := max Rw₀ 0
   have hRw : 0 ≤ Rw := le_max_right _ _
   have hwBound {x : Plane} (hx : x ∈ tsupport w) : ‖x‖ ≤ Rw := by
@@ -443,14 +440,12 @@ theorem tendsto_slabSmoothedConnector_sub_slabMeanKernel_uniformOn_differenceBal
     have hn : ‖x‖ ≤ Rw₀ := by
       simpa only [Metric.mem_closedBall, dist_zero_right] using hball
     exact hn.trans (le_max_left _ _)
-  obtain ⟨η₀, hη₀, hprofile⟩ :=
-    mollifiedHeatKernel_tendsto_uniform hv w hw hwc hw0 hw1 δ hδ
+  obtain ⟨η₀, hη₀, hprofile⟩ := mollifiedHeatKernel_tendsto_uniform hv w hw hwc hw0 hw1 δ hδ
   let η := min 1 η₀
   have hη : 0 < η := lt_min one_pos hη₀
   let Rmid := R + Rw
   have hRmid : 0 ≤ Rmid := by dsimp [Rmid]; positivity
-  have hslab := tendsto_slabMeanKernel_uniformOn_differenceBall
-    ϑ ht hv Rmid hRmid δ hδ
+  have hslab := tendsto_slabMeanKernel_uniformOn_differenceBall ϑ ht hv Rmid hRmid δ hδ
   refine ⟨η, hη, ?_⟩
   intro e he heη
   have heone : e < 1 := lt_of_lt_of_le heη (min_le_left _ _)
@@ -466,8 +461,7 @@ theorem tendsto_slabSmoothedConnector_sub_slabMeanKernel_uniformOn_differenceBal
   have hweNonneg (x : Plane) : 0 ≤ we x := mul_nonneg (sq_nonneg _) (hw0 _)
   have hmassTranslate (a : Plane) : ∫ z, we (a - z) = 1 :=
     (integral_sub_left_eq_self we volume a).trans hmass
-  have hsupportBound {z : Plane} (hzero : we (a - z) ≠ 0) :
-      ‖a - z‖ ≤ e * Rw := by
+  have hsupportBound {z : Plane} (hzero : we (a - z) ≠ 0) : ‖a - z‖ ≤ e * Rw := by
     have hmem : e⁻¹ • (a - z) ∈ tsupport w := by
       by_contra hnot
       have hz : w (e⁻¹ • (a - z)) = 0 := image_eq_zero_of_notMem_tsupport hnot
@@ -497,16 +491,14 @@ theorem tendsto_slabSmoothedConnector_sub_slabMeanKernel_uniformOn_differenceBal
     exact (hwe.comp (continuous_const.sub continuous_id)).integrable_of_hasCompactSupport hsupp
   have hslabBound (z : Plane) :
       |slabMeanKernel ϑ N t (t + v) z b| ≤ (N : ℝ) / 4 := by
-    rw [slabMeanKernel_eq_srwKernel, abs_mul,
-      abs_of_nonneg (by positivity : 0 ≤ (N : ℝ) / 4),
+    rw [slabMeanKernel_eq_srwKernel, abs_mul, abs_of_nonneg (by positivity : 0 ≤ (N : ℝ) / 4),
       abs_of_nonneg (Polymer.kernel_nonneg _ _)]
     calc
       (N : ℝ) / 4 * srwKernel _ _ ≤ (N : ℝ) / 4 * 1 :=
         mul_le_mul_of_nonneg_left (Polymer.srwKernel_le_one _ _) (by positivity)
       _ = (N : ℝ) / 4 := by ring
   have hslabMeas : Measurable (fun z : Plane => slabMeanKernel ϑ N t (t + v) z b) := by
-    have hEq : (fun z : Plane => slabMeanKernel ϑ N t (t + v) z b) =
-        fun z => (N : ℝ) / 4 *
+    have hEq : (fun z : Plane => slabMeanKernel ϑ N t (t + v) z b) = fun z => (N : ℝ) / 4 *
           srwKernel (evenCeil ((N : ℝ) * (t + v)) - evenCeil ((N : ℝ) * t))
             (latticePoint N b - latticePoint N z) := by
       funext z
@@ -788,15 +780,13 @@ companion is used when a compact cutoff is removed from a kernel pairing. -/
 theorem eventually_slabOuterEndpointMassProduct_sq_bound (ϑ : ℝ)
     {s t r u : ℝ} (hs : 0 ≤ s) (hst : s < t) (htr : t < r) (hru : r < u)
     (Φ : C_c(Plane × Plane, ℝ)) :
-    ∃ C : ℝ, 0 < C ∧ ∀ᶠ N : ℕ in atTop,
-      Integrable (fun ω =>
+    ∃ C : ℝ, 0 < C ∧ ∀ᶠ N : ℕ in atTop, Integrable (fun ω =>
         (((polymerMeasure ϑ N s t ω
           ((Prod.fst '' tsupport Φ) ×ˢ (Set.univ : Set Plane))).toReal) *
           ((polymerMeasure ϑ N r u ω
           ((Set.univ : Set Plane) ×ˢ (Prod.snd '' tsupport Φ))).toReal)) ^ 2)
         disorderLaw ∧
-      ∫ ω,
-        (((polymerMeasure ϑ N s t ω
+      ∫ ω, (((polymerMeasure ϑ N s t ω
           ((Prod.fst '' tsupport Φ) ×ˢ (Set.univ : Set Plane))).toReal) *
           ((polymerMeasure ϑ N r u ω
           ((Set.univ : Set Plane) ×ˢ (Prod.snd '' tsupport Φ))).toReal)) ^ 2
@@ -806,10 +796,8 @@ theorem eventually_slabOuterEndpointMassProduct_sq_bound (ϑ : ℝ)
   let B : Set Plane := Prod.snd '' tsupport Φ
   have hA : IsCompact A := Φ.hasCompactSupport.image continuous_fst
   have hB : IsCompact B := Φ.hasCompactSupport.image continuous_snd
-  obtain ⟨RA₀, hRA₀⟩ :=
-    (Metric.isBounded_iff_subset_closedBall (0 : Plane)).mp hA.isBounded
-  obtain ⟨RB₀, hRB₀⟩ :=
-    (Metric.isBounded_iff_subset_closedBall (0 : Plane)).mp hB.isBounded
+  obtain ⟨RA₀, hRA₀⟩ := (Metric.isBounded_iff_subset_closedBall (0 : Plane)).mp hA.isBounded
+  obtain ⟨RB₀, hRB₀⟩ := (Metric.isBounded_iff_subset_closedBall (0 : Plane)).mp hB.isBounded
   let RA := max RA₀ 0
   let RB := max RB₀ 0
   have hRA : 0 ≤ RA := le_max_right _ _
@@ -827,8 +815,7 @@ theorem eventually_slabOuterEndpointMassProduct_sq_bound (ϑ : ℝ)
   obtain ⟨CXraw, hXevent⟩ := eventually_firstCompact_mass_sixth_integrable_le
     ϑ hs hst A hA RA hRA (fun x hx => hAbox hx)
   have hr0 : 0 ≤ r := by linarith
-  obtain ⟨CYraw, hYevent⟩ := eventually_secondCutoff_sixth_integrable_le
-    ϑ hr0 hru RB hRB
+  obtain ⟨CYraw, hYevent⟩ := eventually_secondCutoff_sixth_integrable_le ϑ hr0 hru RB hRB
   let CX := max CXraw 0
   let CY := max CYraw 0
   have hCX : 0 ≤ CX := le_max_right _ _
@@ -840,12 +827,10 @@ theorem eventually_slabOuterEndpointMassProduct_sq_bound (ϑ : ℝ)
   let Y : Disorder → ℝ := fun ω =>
     (polymerMeasure ϑ N r u ω ((Set.univ : Set Plane) ×ˢ B)).toReal
   let Z : Disorder → ℝ := fun ω =>
-    ∫ y, polymerTailCutoff RB hRB y
-      ∂((polymerMeasure ϑ N r u ω).map Prod.snd)
+    ∫ y, polymerTailCutoff RB hRB y ∂((polymerMeasure ϑ N r u ω).map Prod.snd)
   have hXm : Measurable X := by
     dsimp [X, A]
-    exact measurable_polymerMeasure_real_mass ϑ N s t _
-      (hA.measurableSet.prod MeasurableSet.univ)
+    exact measurable_polymerMeasure_real_mass ϑ N s t _ (hA.measurableSet.prod MeasurableSet.univ)
   have hYm : Measurable Y := by
     dsimp [Y, B]
     exact measurable_polymerMeasure_real_mass ϑ N r u _

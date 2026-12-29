@@ -776,15 +776,12 @@ A reflected right connector is traversed from x to the later anchor. -/
 theorem exists_measure_aperture_connect_le (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
     (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1))
-    [IsProbabilityMeasure P]
-    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (t₀ : ℝ) (ht₀ : |t₀| ≤ 1)
-    (d₀ D₀ b₀ δ r : ℝ) (hd₀ : 0 < d₀) (hD₀ : 0 < D₀) (hδ : 1 / 2 < δ) (hδ₁ : δ ≤ 1) (hr : 0 < r)
-    (hG : ∀ v : ℝ, |v| ≤ r →
-      d₀ * v ^ 2 ≤ slopeCost μ (t₀ + v) - slopeCost μ t₀ - b₀ * v ∧
-        slopeCost μ (t₀ + v) - slopeCost μ t₀ - b₀ * v ≤ D₀ * |v| ^ (1 + δ)) :
-    ∃ C θ₀ : ℝ, 0 < C ∧ 0 < θ₀ ∧ ∀ (S : ApertureRecordSeq P μ t₀)
-      (hQ : ∀ j, 0 < S.Q j) (a θ : ℝ), 0 < a → a ≤ 1 → 0 < θ → θ ≤ θ₀ →
-      ∀ᶠ j in atTop, ∀ (z : ℝ × ℝ) (v b : ℝ), 1 ≤ v →
+    [IsProbabilityMeasure P] (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
+    (t₀ : ℝ) (ht₀ : |t₀| ≤ 1) (d₀ D₀ b₀ δ r : ℝ) (hd₀ : 0 < d₀) (hD₀ : 0 < D₀) (hδ : 1 / 2 < δ)
+    (hδ₁ : δ ≤ 1) (hr : 0 < r) (hG : ∀ v : ℝ, |v| ≤ r → d₀ * v ^ 2 ≤ slopeCost μ (t₀ + v) -
+    slopeCost μ t₀ - b₀ * v ∧ slopeCost μ (t₀ + v) - slopeCost μ t₀ - b₀ * v ≤ D₀ * |v| ^ (1 + δ))
+    : ∃ C θ₀ : ℝ, 0 < C ∧ 0 < θ₀ ∧ ∀ (S : ApertureRecordSeq P μ t₀) (hQ : ∀ j, 0 < S.Q j)
+    (a θ : ℝ), 0 < a → a ≤ 1 → 0 < θ → θ ≤ θ₀ → ∀ᶠ j in atTop, ∀ (z : ℝ × ℝ) (v b : ℝ), 1 ≤ v →
         let c := S.chart hQ j
         |b - c.secant μ| * c.width μ ≤ c.Q →
         let x₀ := c.anchor μ (z.1 - a, z.2)
@@ -794,8 +791,7 @@ theorem exists_measure_aperture_connect_le (F : Measure ℝ≥0) [IsProbabilityM
             max (c.reduced μ b x₀ x (passageTime ω x₀ x : ℝ))
                 (c.reduced μ b x x₁ (passageTime ω x x₁ : ℝ))} ≤
           ENNReal.ofReal (C * Real.exp (-v)) := by
-  obtain ⟨A, hA, hpair⟩ :=
-    exists_measure_aperture_pair_residual_le F hexp hzero P hP μ hμ t₀ ht₀
+  obtain ⟨A, hA, hpair⟩ := exists_measure_aperture_pair_residual_le F hexp hzero P hP μ hμ t₀ ht₀
       d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG
   obtain ⟨_, _, hsize⟩ :=
     apertureRecord_sizes_of_bounds F hexp hzero P hP μ hμ t₀ ht₀ d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG
@@ -861,9 +857,8 @@ theorem exists_measure_aperture_connect_le (F : Measure ℝ≥0) [IsProbabilityM
   let cost (ω : Config 1) (x y : Vertex 1) := cj.reduced μ b x y (passageTime ω x y : ℝ)
   let forward (ω : Config 1) (e : Bool) (x y : Vertex 1) :=
     cost ω (apCellFirst e x y) (apCellLast e x y)
-  let E (e : Bool) (k : ℕ) (p : Fin (k + 1) → ApCellBranch) : Set (Config 1) :=
-    {ω | 32 ≤ cj.length * apCellScale a k ∧
-      G k < forward ω e (n e k (Fin.init p)) (n e (k + 1) p)}
+  let E (e : Bool) (k : ℕ) (p : Fin (k + 1) → ApCellBranch) : Set (Config 1) := {ω | 32 ≤
+    cj.length * apCellScale a k ∧ G k < forward ω e (n e k (Fin.init p)) (n e (k + 1) p)}
   let H (e : Bool) (i : (Fin K → ApCellBranch) × ApCellOffset) : Set (Config 1) :=
     {ω | J * apCellLevelTail v K < (passageTime ω (n e K i.1) (apCellOffset (n e K i.1) i.2) : ℝ)}
   have hD' : 6 * A + 2 * μ.1 (pt2 1 0) + 8 * μ.1 (pt2 0 1) ≤ D := by
@@ -872,10 +867,9 @@ theorem exists_measure_aperture_connect_le (F : Measure ℝ≥0) [IsProbabilityM
   have hstep (e : Bool) (k : ℕ) (p : Fin (k + 1) → ApCellBranch) :
       P (E e k p) ≤ ENNReal.ofReal (Real.exp (-apCellLevelTail v k)) :=
     aperture_step_probability P μ cj ha ha₁ hθ hθ₁ hv hxj hA hD hD' htj huj hQj hb hj z e k p
-  have hlast (e : Bool) (i : (Fin K → ApCellBranch) × ApCellOffset) :
-      P (H e i) ≤ ENNReal.ofReal (L * Real.exp (-(apCellLevelTail v K))) :=
-    hterminal _ _ (apCellOffset_distance _ _).1 (apCellOffset_distance _ _).2 _ (apCellLevelTail_ge
-    hv K)
+  have hlast (e : Bool) (i : (Fin K → ApCellBranch) × ApCellOffset) : P (H e i) ≤ ENNReal.ofReal
+    (L * Real.exp (-(apCellLevelTail v K))) := hterminal _ _ (apCellOffset_distance _ _).1
+    (apCellOffset_distance _ _).2 _ (apCellLevelTail_ge hv K)
   let Bad (e : Bool) := (⋃ k, ⋃ p, E e k p) ∪ ⋃ i, H e i
   have hBad (e : Bool) : P (Bad e) ≤ ENNReal.ofReal ((1 + M * L) * Real.exp (-v)) := by
     have hE (k : ℕ) : P (⋃ p, E e k p) ≤ ENNReal.ofReal (Real.exp (-v)) * (1 / 2 : ℝ≥0∞) ^ (k + 1)
@@ -913,8 +907,7 @@ theorem exists_measure_aperture_connect_le (F : Measure ℝ≥0) [IsProbabilityM
     ring
   have hgood (ω : Config 1) (e : Bool) (hω : ω ∉ Bad e) (x : Vertex 1)
       (hx : x ∈ cj.cell μ z (θ * a)) : forward ω e (root e) x ≤ U := by
-    have htri (u w y : Vertex 1) :
-        forward ω e u y ≤ forward ω e u w + forward ω e w y := by
+    have htri (u w y : Vertex 1) : forward ω e u y ≤ forward ω e u w + forward ω e w y := by
       cases e
       · simpa only [forward, apCellFirst, apCellLast, Bool.false_eq_true, ite_false, add_comm]
           using aperture_reduced_triangle cj μ b ω y w u
@@ -931,9 +924,8 @@ theorem exists_measure_aperture_connect_le (F : Measure ℝ≥0) [IsProbabilityM
         ApertureChart.linear]
       | succ k ih =>
         intro hk p
-        have hcut : 32 ≤ cj.length * apCellScale a k :=
-          hK.trans (mul_le_mul_of_nonneg_left (apCellScale_antitone ha.le (by omega))
-          cj.length_pos.le)
+        have hcut : 32 ≤ cj.length * apCellScale a k := hK.trans
+          (mul_le_mul_of_nonneg_left (apCellScale_antitone ha.le (by omega)) cj.length_pos.le)
         have hstep' : forward ω e (n e k (Fin.init p)) (n e (k + 1) p) ≤ G k :=
           le_of_not_gt fun h => hω (Or.inl (mem_iUnion.2 ⟨k, mem_iUnion.2 ⟨p, hcut, h⟩⟩))
         rw [Finset.sum_range_succ]

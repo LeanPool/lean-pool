@@ -89,16 +89,11 @@ private theorem tail_word_coefficient_le {N c logRate rate t T p : ℝ} {m : ℕ
 
 /-- A uniform four-particle tail-word bound with a logarithmic gain for each continuation gives a
 finite form bound for the full tail kernel. -/
-theorem weightedFormBound_tailKernel_of_tailWord_bound (θ T : ℝ) {p a : ℝ}
-    (β : CollisionPair 4)
-    {c : ℝ} (hc : 1 ≤ c)
-    (hword : ∀ rate : ℝ, c + 3 ≤ rate →
-      ∀ (m : ℕ) (w : CollisionWord 4 m),
-        (∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β) →
-        ∀ t : ℝ, 0 < t → t ≤ T →
-          WeightedFormBound volume volume (fun _ : FusedConfiguration β => 0)
-            (fun y : Configuration 4 => a * configurationOneNorm y) p 2
-            (fun (z : FusedConfiguration β) (y : Configuration 4) =>
+theorem weightedFormBound_tailKernel_of_tailWord_bound (θ T : ℝ) {p a : ℝ} (β : CollisionPair 4)
+    {c : ℝ} (hc : 1 ≤ c) (hword : ∀ rate : ℝ, c + 3 ≤ rate → ∀ (m : ℕ) (w : CollisionWord 4 m),
+    (∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β) → ∀ t : ℝ, 0 < t → t ≤ T → WeightedFormBound volume volume
+    (fun _ : FusedConfiguration β => 0) (fun y : Configuration 4 => a * configurationOneNorm y) p
+    2 (fun (z : FusedConfiguration β) (y : Configuration 4) =>
               ∫⁻ u in Ioo 0 t, ∫⁻ z' : FusedConfiguration β,
                 ENNReal.ofReal (collisionKernel β θ u z z') *
                   diagramKernel θ (List.ofFn w.val) (t - u) (collisionEmbedding β z') y)
@@ -106,8 +101,7 @@ theorem weightedFormBound_tailKernel_of_tailWord_bound (θ T : ℝ) {p a : ℝ}
               (c / Real.log (rate - c - 1)) ^ m * Real.exp (rate * t) * t ^ (-1 / p)))) :
     ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, 0 < t → t ≤ T →
       WeightedFormBound volume volume (fun _ : FusedConfiguration β => 0)
-        (fun y : Configuration 4 => a * configurationOneNorm y) p 2
-        (tailKernel θ β t)
+        (fun y : Configuration 4 => a * configurationOneNorm y) p 2 (tailKernel θ β t)
         (ENNReal.ofReal (C * t ^ (-1 / p))) := by
   classical
   let N : ℝ := (Fintype.card (CollisionPair 4) : ℝ)
@@ -160,12 +154,10 @@ theorem weightedFormBound_tailKernel_of_tailWord_bound (θ T : ℝ) {p a : ℝ}
         else 0
     let D : ∀ m : ℕ, CollisionWord 4 m → ℝ≥0∞ := fun m w =>
       if ∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β then ENNReal.ofReal (B m) else 0
-    have hmeas (m : ℕ) (w : CollisionWord 4 m) :
-        Measurable (Function.uncurry (K m w)) := by
+    have hmeas (m : ℕ) (w : CollisionWord 4 m) : Measurable (Function.uncurry (K m w)) := by
       by_cases hw : ∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β
       · have hJ : Measurable (collisionTimeKernel β θ) := measurable_collisionTimeKernel β θ
-        have hPath : Measurable (pathTimeKernel θ (List.ofFn w.val)
-            (collisionEmbedding β) id) :=
+        have hPath : Measurable (pathTimeKernel θ (List.ofFn w.val) (collisionEmbedding β) id) :=
           measurable_pathTimeKernel θ (List.ofFn w.val) (measurable_collisionEmbedding β)
             measurable_id
         have hTail : Measurable (tailWordTimeKernel θ β (List.ofFn w.val)) :=
@@ -191,8 +183,7 @@ theorem weightedFormBound_tailKernel_of_tailWord_bound (θ T : ℝ) {p a : ℝ}
         exact measurable_const
     have hbound (m : ℕ) (w : CollisionWord 4 m) :
         WeightedFormBound volume volume (fun _ : FusedConfiguration β => 0)
-          (fun y : Configuration 4 => a * configurationOneNorm y) p 2
-          (K m w) (D m w) := by
+          (fun y : Configuration 4 => a * configurationOneNorm y) p 2 (K m w) (D m w) := by
       by_cases hw : ∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β
       · have hk : K m w = fun z y =>
             ∫⁻ u in Ioo 0 t, ∫⁻ z' : FusedConfiguration β,
@@ -210,19 +201,16 @@ theorem weightedFormBound_tailKernel_of_tailWord_bound (θ T : ℝ) {p a : ℝ}
         rw [hk, hD]
         intro f g hf hg
         simp
-    have hsumWord (m : ℕ) :
-        WeightedFormBound volume volume (fun _ : FusedConfiguration β => 0)
+    have hsumWord (m : ℕ) : WeightedFormBound volume volume (fun _ : FusedConfiguration β => 0)
           (fun y : Configuration 4 => a * configurationOneNorm y) p 2
-          (fun z y => ∑' w : CollisionWord 4 m, K m w z y)
-          (∑' w : CollisionWord 4 m, D m w) :=
+          (fun z y => ∑' w : CollisionWord 4 m, K m w z y) (∑' w : CollisionWord 4 m, D m w) :=
       WeightedFormBound.tsum (fun w => hmeas m w) (fun w => hbound m w)
     have hsumWordMeas (m : ℕ) : Measurable (Function.uncurry
         (fun z y => ∑' w : CollisionWord 4 m, K m w z y)) := by
       apply Measurable.tsum
       intro w
       exact hmeas m w
-    have hsumAll := WeightedFormBound.tsum
-      (fun m => hsumWordMeas m) (fun m => hsumWord m)
+    have hsumAll := WeightedFormBound.tsum (fun m => hsumWordMeas m) (fun m => hsumWord m)
     have hkernel : (fun z y => ∑' m : ℕ, ∑' w : CollisionWord 4 m, K m w z y) =
         tailKernel θ β t := by
       funext z y
@@ -236,13 +224,11 @@ theorem weightedFormBound_tailKernel_of_tailWord_bound (θ T : ℝ) {p a : ℝ}
       · simp [K, hw]
       · simp [K, hw]
     rw [hkernel] at hsumAll
-    have hcoefWord (m : ℕ) :
-        (∑' w : CollisionWord 4 m, D m w) ≤
+    have hcoefWord (m : ℕ) : (∑' w : CollisionWord 4 m, D m w) ≤
           ENNReal.ofReal ((Fintype.card (CollisionWord 4 m) : ℝ) * B m) := by
       rw [tsum_fintype]
       calc
-        ∑ w : CollisionWord 4 m, D m w ≤
-            ∑ _w : CollisionWord 4 m, ENNReal.ofReal (B m) :=
+        ∑ w : CollisionWord 4 m, D m w ≤ ∑ _w : CollisionWord 4 m, ENNReal.ofReal (B m) :=
           Finset.sum_le_sum fun w _ => by
             by_cases hw : ∀ h : 0 < m, w.val ⟨0, h⟩ ≠ β
             · simp [D, hw]
@@ -262,36 +248,28 @@ theorem weightedFormBound_tailKernel_of_tailWord_bound (θ T : ℝ) {p a : ℝ}
         ((Fintype.card (CollisionPair 4) : ℕ) : ℝ) ^ m
       exact_mod_cast h
     have hBnonneg (m : ℕ) : 0 ≤ B m := by positivity
-    have hcoeff (m : ℕ) :
-        (Fintype.card (CollisionWord 4 m) : ℝ) * B m ≤
-          (c * Real.exp (rate * T) * t ^ (-1 / p)) *
-            (((m + 1 : ℝ) ^ 3) * (1 / 2 : ℝ) ^ m) :=
+    have hcoeff (m : ℕ) : (Fintype.card (CollisionWord 4 m) : ℝ) * B m ≤
+          (c * Real.exp (rate * T) * t ^ (-1 / p)) * (((m + 1 : ℝ) ^ 3) * (1 / 2 : ℝ) ^ m) :=
       tail_word_coefficient_le hN hcpos hlogpos (by positivity) ht htT hratio (hcard m)
-    have hcoefENN (m : ℕ) :
-        ENNReal.ofReal ((Fintype.card (CollisionWord 4 m) : ℝ) * B m) ≤
+    have hcoefENN (m : ℕ) : ENNReal.ofReal ((Fintype.card (CollisionWord 4 m) : ℝ) * B m) ≤
           ENNReal.ofReal ((c * Real.exp (rate * T) * t ^ (-1 / p)) *
             (((m + 1 : ℝ) ^ 3) * (1 / 2 : ℝ) ^ m)) :=
       ENNReal.ofReal_le_ofReal (hcoeff m)
-    have hsumBound :
-        (∑' m : ℕ, ∑' w : CollisionWord 4 m, D m w) ≤
+    have hsumBound : (∑' m : ℕ, ∑' w : CollisionWord 4 m, D m w) ≤
           ∑' m : ℕ, ENNReal.ofReal ((c * Real.exp (rate * T) * t ^ (-1 / p)) *
             (((m + 1 : ℝ) ^ 3) * (1 / 2 : ℝ) ^ m)) := by
       exact tsum_le_tsum fun m => (hcoefWord m).trans (hcoefENN m)
-    have hg (m : ℕ) : 0 ≤
-        (c * Real.exp (rate * T) * t ^ (-1 / p)) *
+    have hg (m : ℕ) : 0 ≤ (c * Real.exp (rate * T) * t ^ (-1 / p)) *
           (((m + 1 : ℝ) ^ 3) * (1 / 2 : ℝ) ^ m) := by positivity
     have hgsum : Summable (fun m : ℕ =>
-        (c * Real.exp (rate * T) * t ^ (-1 / p)) *
-          (((m + 1 : ℝ) ^ 3) * (1 / 2 : ℝ) ^ m)) := by
+        (c * Real.exp (rate * T) * t ^ (-1 / p)) * (((m + 1 : ℝ) ^ 3) * (1 / 2 : ℝ) ^ m)) := by
       exact hseries.mul_left _
-    have hsumEq : (∑' m : ℕ,
-        (c * Real.exp (rate * T) * t ^ (-1 / p)) *
+    have hsumEq : (∑' m : ℕ, (c * Real.exp (rate * T) * t ^ (-1 / p)) *
           (((m + 1 : ℝ) ^ 3) * (1 / 2 : ℝ) ^ m)) =
         (c * Real.exp (rate * T) * t ^ (-1 / p)) * S := by
       simp [S, tsum_mul_left]
     have hENNsum := ENNReal.ofReal_tsum_of_nonneg hg hgsum
-    have hsumFinal :
-        (∑' m : ℕ, ENNReal.ofReal ((c * Real.exp (rate * T) * t ^ (-1 / p)) *
+    have hsumFinal : (∑' m : ℕ, ENNReal.ofReal ((c * Real.exp (rate * T) * t ^ (-1 / p)) *
           (((m + 1 : ℝ) ^ 3) * (1 / 2 : ℝ) ^ m))) =
           ENNReal.ofReal ((c * Real.exp (rate * T) * S) * t ^ (-1 / p)) := by
       rw [← hENNsum, hsumEq]
@@ -303,8 +281,7 @@ theorem weightedFormBound_tailKernel_of_tailWord_bound (θ T : ℝ) {p a : ℝ}
       apply ENNReal.ofReal_le_ofReal
       have hfactor : 0 ≤ c * Real.exp (rate * T) * t ^ (-1 / p) := by positivity
       nlinarith
-    have hcoefle :
-        (∑' m : ℕ, ∑' w : CollisionWord 4 m, D m w) ≤
+    have hcoefle : (∑' m : ℕ, ∑' w : CollisionWord 4 m, D m w) ≤
           ENNReal.ofReal ((c * Real.exp (rate * T) * (S + 1)) * t ^ (-1 / p)) :=
       (hsumBound.trans_eq hsumFinal).trans hfinalCoeff
     exact WeightedFormBound.mono hsumAll (fun _ _ => le_rfl) hcoefle

@@ -319,33 +319,22 @@ namespace PLaplace.Positive
 finite essential extrema on each `B(x, t)`, `t < R`, and
 `osc_{B(x,r)} h ≤ C (r/s)^β osc_{B(x,s)} h` for `0 < r ≤ s < R` (local boundedness of both signs,
 weak Harnack at `q = 1` for the two shifts, dyadic iteration). -/
-theorem osc_le_rpow_mul_osc (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : ℝ)) (hκ : 1 ≤ κ) :
-    ∃ C β : ℝ, 1 ≤ C ∧ 0 < β ∧ β < 1 ∧
-      ∀ (Q : TopologicalSpace.Opens (Fin n → ℝ))
-        (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (ν : ℝ), 0 < ν →
-        StructureOn Q p ν (κ * ν) b →
-        ∀ (x : Fin n → ℝ) (R : ℝ), 0 < R → euclidBall x R ≤ Q →
-        ∀ (h : (Fin n → ℝ) → ℝ) (G : (Fin n → ℝ) → (Fin n → ℝ)),
-          IsSubsolution (euclidBall x R) p b h G → IsSupersolution (euclidBall x R) p b h G →
-          (∀ t : ℝ, 0 < t → t < R →
-            (essSup (fun y => (h y : EReal))
-                (volume.restrict (euclidBall x t : Set (Fin n → ℝ))) ≠ ⊥ ∧
-              essSup (fun y => (h y : EReal))
-                (volume.restrict (euclidBall x t : Set (Fin n → ℝ))) ≠ ⊤) ∧
-            (essInf (fun y => (h y : EReal))
-                (volume.restrict (euclidBall x t : Set (Fin n → ℝ))) ≠ ⊥ ∧
-              essInf (fun y => (h y : EReal))
-                (volume.restrict (euclidBall x t : Set (Fin n → ℝ))) ≠ ⊤)) ∧
-          ∀ r s : ℝ, 0 < r → r ≤ s → s < R →
-            (essSup (fun y => (h y : EReal))
-                (volume.restrict (euclidBall x r : Set (Fin n → ℝ)))).toReal -
-              (essInf (fun y => (h y : EReal))
-                (volume.restrict (euclidBall x r : Set (Fin n → ℝ)))).toReal ≤
-            C * (r / s) ^ β *
-              ((essSup (fun y => (h y : EReal))
-                  (volume.restrict (euclidBall x s : Set (Fin n → ℝ)))).toReal -
-                (essInf (fun y => (h y : EReal))
-                  (volume.restrict (euclidBall x s : Set (Fin n → ℝ)))).toReal) := by
+theorem osc_le_rpow_mul_osc (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : ℝ)) (hκ : 1 ≤ κ) : ∃ C β : ℝ,
+    1 ≤ C ∧ 0 < β ∧ β < 1 ∧ ∀ (Q : TopologicalSpace.Opens (Fin n → ℝ))
+    (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (ν : ℝ), 0 < ν → StructureOn Q p ν (κ * ν) b → ∀
+    (x : Fin n → ℝ) (R : ℝ), 0 < R → euclidBall x R ≤ Q → ∀ (h : (Fin n → ℝ) → ℝ)
+    (G : (Fin n → ℝ) → (Fin n → ℝ)), IsSubsolution (euclidBall x R) p b h G → IsSupersolution
+    (euclidBall x R) p b h G → (∀ t : ℝ, 0 < t → t < R → (essSup (fun y => (h y : EReal))
+    (volume.restrict (euclidBall x t : Set (Fin n → ℝ))) ≠ ⊥ ∧ essSup (fun y => (h y : EReal))
+    (volume.restrict (euclidBall x t : Set (Fin n → ℝ))) ≠ ⊤) ∧ (essInf (fun y => (h y : EReal))
+    (volume.restrict (euclidBall x t : Set (Fin n → ℝ))) ≠ ⊥ ∧ essInf (fun y => (h y : EReal))
+    (volume.restrict (euclidBall x t : Set (Fin n → ℝ))) ≠ ⊤)) ∧ ∀ r s : ℝ, 0 < r → r ≤ s → s < R
+    → (essSup (fun y => (h y : EReal))
+    (volume.restrict (euclidBall x r : Set (Fin n → ℝ)))).toReal - (essInf
+    (fun y => (h y : EReal)) (volume.restrict (euclidBall x r : Set (Fin n → ℝ)))).toReal ≤ C *
+    (r / s) ^ β * ((essSup (fun y => (h y : EReal))
+    (volume.restrict (euclidBall x s : Set (Fin n → ℝ)))).toReal - (essInf
+    (fun y => (h y : EReal)) (volume.restrict (euclidBall x s : Set (Fin n → ℝ)))).toReal) := by
   obtain ⟨hp2, hpn⟩ := hp
   have hn : (0 : ℝ) < n := by linarith
   have hnp : (0 : ℝ) < n - p := by linarith
@@ -387,13 +376,11 @@ theorem osc_le_rpow_mul_osc (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : ℝ)
     exact (le_max_left _ _).trans (EReal.coe_le_coe_iff.1 (hy.trans hle))
   have hup := hbound b h G hSR hsub
   have hlow := hbound _ (fun y => -h y) (fun y => -G y) hSRn (HD1_isSubsolution_neg hsup)
-  have hfin : ∀ t : ℝ, 0 < t → t < R →
-      (essSup (fun y => (h y : EReal))
+  have hfin : ∀ t : ℝ, 0 < t → t < R → (essSup (fun y => (h y : EReal))
           (volume.restrict (euclidBall x t : Set (Fin n → ℝ))) ≠ ⊥ ∧
         essSup (fun y => (h y : EReal))
           (volume.restrict (euclidBall x t : Set (Fin n → ℝ))) ≠ ⊤) ∧
-      (essInf (fun y => (h y : EReal))
-          (volume.restrict (euclidBall x t : Set (Fin n → ℝ))) ≠ ⊥ ∧
+      (essInf (fun y => (h y : EReal)) (volume.restrict (euclidBall x t : Set (Fin n → ℝ))) ≠ ⊥ ∧
         essInf (fun y => (h y : EReal))
           (volume.restrict (euclidBall x t : Set (Fin n → ℝ))) ≠ ⊤) := by
     intro t ht0 htR
@@ -526,8 +513,7 @@ theorem osc_le_rpow_mul_osc (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : ℝ)
     have hdiv : (M s - m s) / CH ≤ (M s - m s) - (M (s / 2) - m (s / 2)) := by
       rw [div_le_iff₀ hCH0]
       linarith
-    have hdD : (M s - m s) / D ≤ (M s - m s) / CH :=
-      div_le_div_of_nonneg_left ha hCH0 hCHD
+    have hdD : (M s - m s) / D ≤ (M s - m s) / CH := div_le_div_of_nonneg_left ha hCH0 hCHD
     have hθa : θ * (M s - m s) = (M s - m s) - (M s - m s) / D := by
       rw [hθ]
       ring

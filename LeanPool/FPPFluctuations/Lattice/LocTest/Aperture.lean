@@ -100,24 +100,19 @@ private theorem locTest_dyadic_margins {D H R : ℝ} (hH : 0 < H) (hH₁ : 1 ≤
   exact ⟨hlt, ht0, hts, ht_mono, htU, hrmin, hrmax, hlogj⟩
 
 private theorem locTest_aperture_ordered {μ : PtNorm 1} {A B L s Cs R : ℝ} {N : ℤ}
-    {p x y : Vertex 1} {ω : Config 1}
-    (hA : 0 ≤ A) (hB : 0 ≤ B) (hμ : ∀ w : Pt 1, μ.1 w ≤ B * ‖w‖)
-    (hL : 1 ≤ L) (hs : 1 ≤ s) (hR : 4 ≤ R) (hlog : 1 ≤ Real.log R)
-    (hCs : 12 ≤ Cs) (hN : 2 ≤ N)
-    (hfree : ∀ u v : Vertex 1, ‖point u - point p‖ ≤ 2 * R →
-      ‖point v - point p‖ ≤ 2 * R →
-      ∃ γ : (latticeGraph 1).Walk u v, (γ.length : ℝ) ≤ L * (‖point v - point u‖ + s) ∧
-        walkCost ω γ = passageTime ω u v ∧
-        (passageTime ω u v : ℝ) ≤ μ.1 (point v - point u) + s)
-    (hcrude : ∀ a b : Vertex 1, ‖point a - point p‖ ≤ 2 * R →
-      ‖point b - point p‖ ≤ 2 * R → InStrip 0 N a → InStrip 0 N b →
-      (squareTime Cs p R N true ω a b).toReal ≤ A * (‖point b - point a‖ + s))
-    (hx : ‖point x - point p‖ ≤ R) (hy : ‖point y - point p‖ ≤ R)
-    (hxs : InStrip 0 N x) (hys : InStrip 0 N y) (hxy : x.1 ≤ y.1)
+    {p x y : Vertex 1} {ω : Config 1} (hA : 0 ≤ A) (hB : 0 ≤ B) (hμ : ∀ w : Pt 1, μ.1 w ≤ B * ‖w‖)
+    (hL : 1 ≤ L) (hs : 1 ≤ s) (hR : 4 ≤ R) (hlog : 1 ≤ Real.log R) (hCs : 12 ≤ Cs) (hN : 2 ≤ N)
+    (hfree : ∀ u v : Vertex 1, ‖point u - point p‖ ≤ 2 * R → ‖point v - point p‖ ≤ 2 * R → ∃ γ :
+    (latticeGraph 1).Walk u v, (γ.length : ℝ) ≤ L * (‖point v - point u‖ + s) ∧ walkCost ω γ =
+    passageTime ω u v ∧ (passageTime ω u v : ℝ) ≤ μ.1 (point v - point u) + s) (hcrude : ∀ a b :
+    Vertex 1, ‖point a - point p‖ ≤ 2 * R → ‖point b - point p‖ ≤ 2 * R → InStrip 0 N a → InStrip
+    0 N b → (squareTime Cs p R N true ω a b).toReal ≤ A * (‖point b - point a‖ + s))
+    (hx : ‖point x - point p‖ ≤ R) (hy : ‖point y - point p‖ ≤ R) (hxs : InStrip 0 N x)
+    (hys : InStrip 0 N y) (hxy : x.1 ≤ y.1)
     (hslope : |((y.2 0 - x.2 0 : ℤ) : ℝ)| ≤ 2 * |((y.1 - x.1 : ℤ) : ℝ)|) :
     (squareTime Cs p R N true ω x y).toReal ≤ μ.1 (point y - point x) +
-      (2 * A * (96 * L + 3) + 2 * B * (96 * L + 2) +
-        2 * (4 * B + 1) * (24 * L + 1) / Real.log 2) * s * Real.log R := by
+    (2 * A * (96 * L + 3) + 2 * B * (96 * L + 2) + 2 * (4 * B + 1) * (24 * L + 1) / Real.log 2) *
+    s * Real.log R := by
   let D : ℝ := y.1 - (x.1 : ℝ)
   let H := 16 * L * s
   let E := 2 * A * (96 * L + 3) + 2 * B * (96 * L + 2) +
@@ -163,8 +158,7 @@ private theorem locTest_aperture_ordered {μ : PtNorm 1} {A B L s Cs R : ℝ} {N
   let S (a b : ℝ) := (squareTime Cs p R N true ω (g a) (g b)).toReal
   let M := μ.1 (point y - point x)
   let W := (4 * B + s) * (n : ℝ)
-  have hball {a : ℝ} (h₀ : 0 ≤ a) (h₁ : a ≤ 1) :
-      ‖point (g a) - point p‖ ≤ 2 * R :=
+  have hball {a : ℝ} (h₀ : 0 ≤ a) (h₁ : a ≤ 1) : ‖point (g a) - point p‖ ≤ 2 * R :=
     (locTest_chord_rounded_ball_le hx hy h₀ h₁).trans (by linarith)
   have hmargin {r a : ℝ} (ha : r ≤ a) (hb : a ≤ 1 - r) :
       r * D - 1 < ((g a).1 : ℝ) ∧ r * D ≤ (N : ℝ) - (g a).1 := by
@@ -181,22 +175,18 @@ private theorem locTest_aperture_ordered {μ : PtNorm 1} {A B L s Cs R : ℝ} {N
     have h₁ : (0 : ℝ) ≤ (g a).1 := by linarith only [hl, hrmin, hH₁]
     have h₂ : ((g a).1 : ℝ) ≤ N := by linarith only [hu, hrmin, hH₁]
     exact ⟨by exact_mod_cast h₁, by exact_mod_cast h₂⟩
-  have htri {a b d : ℝ} (ha : a ∈ Set.Icc (t j) (1 - t j))
-      (hb : b ∈ Set.Icc (t j) (1 - t j)) (hd' : d ∈ Set.Icc (t j) (1 - t j)) :
-      S a d ≤ S a b + S b d := by
+  have htri {a b d : ℝ} (ha : a ∈ Set.Icc (t j) (1 - t j)) (hb : b ∈ Set.Icc (t j) (1 - t j))
+      (hd' : d ∈ Set.Icc (t j) (1 - t j)) : S a d ≤ S a b + S b d := by
     have hb' (i : ℝ) (hi : i ∈ Set.Icc (t j) (1 - t j)) :=
       hball (le_trans (hlt j).le hi.1) (by linarith only [hi.2, hlt j])
-    exact locTest_squareTime_strip_real_triangle
-      (locTest_squareTime_strip_finite hCs hR₁ hN (hb' a ha) (hb' b hb)
-        (hstrip ha.1 ha.2) (hstrip hb.1 hb.2))
-      (locTest_squareTime_strip_finite hCs hR₁ hN (hb' b hb) (hb' d hd')
-        (hstrip hb.1 hb.2) (hstrip hd'.1 hd'.2))
-  have hband {r a b : ℝ} (hr : 0 < r) (hr' : r ≤ 1 / 2) (hclear : H ≤ r * D)
-      (ha : r ≤ a) (hb : b ≤ 1 - r) (hab : a ≤ b) (hlen : b - a ≤ r) :
-      S a b ≤ (b - a) * M + W := by
+    exact locTest_squareTime_strip_real_triangle (locTest_squareTime_strip_finite hCs hR₁ hN
+      (hb' a ha) (hb' b hb) (hstrip ha.1 ha.2) (hstrip hb.1 hb.2))
+      (locTest_squareTime_strip_finite hCs hR₁ hN (hb' b hb) (hb' d hd') (hstrip hb.1 hb.2)
+      (hstrip hd'.1 hd'.2))
+  have hband {r a b : ℝ} (hr : 0 < r) (hr' : r ≤ 1 / 2) (hclear : H ≤ r * D) (ha : r ≤ a)
+      (hb : b ≤ 1 - r) (hab : a ≤ b) (hlen : b - a ≤ r) : S a b ≤ (b - a) * M + W := by
     have hδ : L * ((b - a) / n * ‖point y - point x‖) ≤ r * D / 8 := by
-      have hlen' : L * (b - a) * ‖point y - point x‖ ≤ L * r * (3 * D) := by
-        gcongr
+      have hlen' : L * (b - a) * ‖point y - point x‖ ≤ L * r * (3 * D) := by gcongr
       have hn' := mul_le_mul_of_nonneg_right hnR (mul_nonneg hr.le hD₀.le)
       rw [show L * ((b - a) / n * ‖point y - point x‖) =
         (L * (b - a) * ‖point y - point x‖) / n by ring]
@@ -239,8 +229,7 @@ private theorem locTest_aperture_ordered {μ : PtNorm 1} {A B L s Cs R : ℝ} {N
       norm_num
     | succ i ih =>
       intro hi
-      have hc : H ≤ t (i + 1) * D := hrmin.trans
-        (mul_le_mul_of_nonneg_right (ht_mono hi) hD₀.le)
+      have hc : H ≤ t (i + 1) * D := hrmin.trans (mul_le_mul_of_nonneg_right (ht_mono hi) hD₀.le)
       have hstep := hts i
       have h₁ := hband (a := t (i + 1)) (b := t i) (hlt (i + 1)) (htU _) hc (le_refl _)
         (by linarith only [htU i, htU (i + 1)]) (ht_mono (Nat.le_succ i)) (by linarith only [hstep])

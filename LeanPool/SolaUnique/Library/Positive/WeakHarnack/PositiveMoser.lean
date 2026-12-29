@@ -740,19 +740,15 @@ end Z5Helpers
 integrable on `B(x, r)` and
 `(⨍_{B(x, r)} (v + δ)^q)^(1/q) ≤ C (⨍_{B(x, 3r/2)} (v + δ)^p₀)^(1/p₀)`. -/
 theorem rpow_mean_le_rpow_mean (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : ℝ)) (hκ : 1 ≤ κ)
-    {p₀ q : ℝ} (hp₀ : 0 < p₀ ∧ p₀ ≤ 1) (hq : 0 < q ∧ q < (n : ℝ) * (p - 1) / ((n : ℝ) - p)) :
-    ∃ C : ℝ, 1 ≤ C ∧ ∀ (Q : TopologicalSpace.Opens (Fin n → ℝ))
-      (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (ν : ℝ), 0 < ν →
-      StructureOn Q p ν (κ * ν) b →
-      ∀ (x : Fin n → ℝ) (r : ℝ), 0 < r → euclidBall x (2 * r) ≤ Q →
-      ∀ (v : (Fin n → ℝ) → ℝ) (G : (Fin n → ℝ) → (Fin n → ℝ)),
-        IsSupersolution (euclidBall x (2 * r)) p b v G →
-        (∀ᵐ y ∂(volume.restrict (euclidBall x (2 * r) : Set (Fin n → ℝ))), 0 ≤ v y) →
-        ∀ δ : ℝ, 0 < δ →
-          IntegrableOn (fun y => (v y + δ) ^ q) (euclidBall x r : Set (Fin n → ℝ)) volume ∧
-          (⨍ y in (euclidBall x r : Set (Fin n → ℝ)), (v y + δ) ^ q) ^ (1 / q) ≤
-            C * (⨍ y in (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)), (v y + δ) ^ p₀) ^ (1 / p₀)
-                := by
+    {p₀ q : ℝ} (hp₀ : 0 < p₀ ∧ p₀ ≤ 1) (hq : 0 < q ∧ q < (n : ℝ) * (p - 1) / ((n : ℝ) - p)) : ∃ C
+    : ℝ, 1 ≤ C ∧ ∀ (Q : TopologicalSpace.Opens (Fin n → ℝ))
+    (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (ν : ℝ), 0 < ν → StructureOn Q p ν (κ * ν) b → ∀
+    (x : Fin n → ℝ) (r : ℝ), 0 < r → euclidBall x (2 * r) ≤ Q → ∀ (v : (Fin n → ℝ) → ℝ)
+    (G : (Fin n → ℝ) → (Fin n → ℝ)), IsSupersolution (euclidBall x (2 * r)) p b v G →
+    (∀ᵐ y ∂(volume.restrict (euclidBall x (2 * r) : Set (Fin n → ℝ))), 0 ≤ v y) → ∀ δ : ℝ, 0 < δ →
+    IntegrableOn (fun y => (v y + δ) ^ q) (euclidBall x r : Set (Fin n → ℝ)) volume ∧
+    (⨍ y in (euclidBall x r : Set (Fin n → ℝ)), (v y + δ) ^ q) ^ (1 / q) ≤ C *
+    (⨍ y in (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)), (v y + δ) ^ p₀) ^ (1 / p₀) := by
   obtain ⟨hp2, hpn⟩ := hp
   obtain ⟨hp₀0, hp₀1⟩ := hp₀
   obtain ⟨hq0, hqT⟩ := hq
@@ -779,12 +775,10 @@ theorem rpow_mean_le_rpow_mean (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : �
     rw [div_lt_iff₀ hp₀0] at hj
     linarith
   have hs₀p : s₀ ≤ p := by linarith
-  have hs₀q : s₀ * ((n : ℝ) / ((n : ℝ) - p)) ^ j = q := by
-    rw [hs₀, div_mul_cancel₀ _ hχj.ne']
+  have hs₀q : s₀ * ((n : ℝ) / ((n : ℝ) - p)) ^ j = q := by rw [hs₀, div_mul_cancel₀ _ hχj.ne']
   have hqχ : q / ((n : ℝ) / ((n : ℝ) - p)) < p - 1 := by
     rw [div_lt_iff₀ hχ0]
-    have e : (n : ℝ) * (p - 1) / ((n : ℝ) - p) = (p - 1) * ((n : ℝ) / ((n : ℝ) - p)) := by
-      ring
+    have e : (n : ℝ) * (p - 1) / ((n : ℝ) - p) = (p - 1) * ((n : ℝ) / ((n : ℝ) - p)) := by ring
     linarith
   have hjk : ∀ k < j, s₀ * ((n : ℝ) / ((n : ℝ) - p)) ^ k < p - 1 := by
     intro k hk
@@ -864,8 +858,7 @@ theorem rpow_mean_le_rpow_mean (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : �
       ∫ y in (euclidBall x (3 / 2 * r - (j : ℝ) * r / (2 * ((j : ℝ) + 1))) :
         Set (Fin n → ℝ)), (v y + δ) ^ q := mul_nonneg (inv_nonneg.2 hrn.le) hIj0
   have step1 : (⨍ y in (euclidBall x r : Set (Fin n → ℝ)), (v y + δ) ^ q) ^ (1 / q) ≤
-      c₁ * ((r ^ n)⁻¹ *
-        ∫ y in (euclidBall x (3 / 2 * r - (j : ℝ) * r / (2 * ((j : ℝ) + 1))) :
+      c₁ * ((r ^ n)⁻¹ * ∫ y in (euclidBall x (3 / 2 * r - (j : ℝ) * r / (2 * ((j : ℝ) + 1))) :
           Set (Fin n → ℝ)), (v y + δ) ^ q) ^ (1 / q) := by
     rw [hc₁, ← Real.mul_rpow (by positivity) hrIj0]
     exact Real.rpow_le_rpow hAr0 hAr (by positivity)
@@ -893,8 +886,7 @@ theorem rpow_mean_le_rpow_mean (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : �
   have hA00 : 0 ≤ ⨍ y in (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)), (v y + δ) ^ s₀ := by
     rw [hA0]
     exact mul_nonneg (inv_nonneg.2 hvol32pos.le) hI0
-  have step3 : (r ^ n)⁻¹ * ∫ y in (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)),
-      (v y + δ) ^ s₀ ≤
+  have step3 : (r ^ n)⁻¹ * ∫ y in (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)), (v y + δ) ^ s₀ ≤
       3 ^ n * ⨍ y in (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)), (v y + δ) ^ s₀ := by
     have e : (∫ y in (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)), (v y + δ) ^ s₀) =
         volume.real (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)) *
@@ -936,8 +928,7 @@ theorem rpow_mean_le_rpow_mean (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : �
     rw [setAverage_eq, smul_eq_mul]
     exact mul_nonneg (inv_nonneg.2 measureReal_nonneg)
       (integral_nonneg_of_ae (hv0B.mono fun y hy => Real.rpow_nonneg (by linarith) _))
-  calc (⨍ y in (euclidBall x r : Set (Fin n → ℝ)), (v y + δ) ^ q) ^ (1 / q)
-      ≤ c₁ * ((r ^ n)⁻¹ *
+  calc (⨍ y in (euclidBall x r : Set (Fin n → ℝ)), (v y + δ) ^ q) ^ (1 / q) ≤ c₁ * ((r ^ n)⁻¹ *
         ∫ y in (euclidBall x (3 / 2 * r - (j : ℝ) * r / (2 * ((j : ℝ) + 1))) :
           Set (Fin n → ℝ)), (v y + δ) ^ q) ^ (1 / q) := step1
     _ ≤ c₁ * (C * ((r ^ n)⁻¹ * ∫ y in (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)),

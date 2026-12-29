@@ -1206,12 +1206,7 @@ private theorem differenceLowerCornerEnclosure
       let p1b_val : ℝ := 1 - va_val;
       let pdLo_val : ℝ := pdLoIn.lbOf;
       let pdHi_val : ℝ := pdHiIn.ubOf;
-      ∀ (u0 u1 ud : ℝ),
-        p0a_val ≤ u0 →
-          u0 ≤ p0b_val →
-            p1a_val ≤ u1 →
-              u1 ≤ p1b_val →
-                da.mid ≤ ud →
+      ∀ (u0 u1 ud : ℝ), p0a_val ≤ u0 → u0 ≤ p0b_val → p1a_val ≤ u1 → u1 ≤ p1b_val → da.mid ≤ ud →
                   ud ≤ db.mid →
                     pdLo_val ≤ u0 + ud * (u1 - u0) ∧
                       u0 + ud * (u1 - u0) ≤ pdHi_val)
@@ -1224,12 +1219,7 @@ private theorem differenceLowerCornerEnclosure
       let p1b_val : ℝ := 1 - va_val;
       let p1dLo_val : ℝ := p1dLoIn.lbOf;
       let p1dHi_val : ℝ := p1dHiIn.ubOf;
-      ∀ (u0 u1 ud : ℝ),
-        p0a_val ≤ u0 →
-          u0 ≤ p0b_val →
-            p1a_val ≤ u1 →
-              u1 ≤ p1b_val →
-                da.mid ≤ ud →
+      ∀ (u0 u1 ud : ℝ), p0a_val ≤ u0 → u0 ≤ p0b_val → p1a_val ≤ u1 → u1 ≤ p1b_val → da.mid ≤ ud →
                   ud ≤ db.mid →
                     p1dLo_val ≤ u1 - ud * (u1 - u0) ∧
                       u1 - ud * (u1 - u0) ≤ p1dHi_val) :
@@ -1414,12 +1404,7 @@ private theorem differenceUpperCornerEnclosure
       let p1b_val : ℝ := 1 - va_val;
       let pdLo_val : ℝ := pdLoIn.lbOf;
       let pdHi_val : ℝ := pdHiIn.ubOf;
-      ∀ (u0 u1 ud : ℝ),
-        p0a_val ≤ u0 →
-          u0 ≤ p0b_val →
-            p1a_val ≤ u1 →
-              u1 ≤ p1b_val →
-                da.mid ≤ ud →
+      ∀ (u0 u1 ud : ℝ), p0a_val ≤ u0 → u0 ≤ p0b_val → p1a_val ≤ u1 → u1 ≤ p1b_val → da.mid ≤ ud →
                   ud ≤ db.mid →
                     pdLo_val ≤ u0 + ud * (u1 - u0) ∧
                       u0 + ud * (u1 - u0) ≤ pdHi_val)
@@ -1432,12 +1417,7 @@ private theorem differenceUpperCornerEnclosure
       let p1b_val : ℝ := 1 - va_val;
       let p1dLo_val : ℝ := p1dLoIn.lbOf;
       let p1dHi_val : ℝ := p1dHiIn.ubOf;
-      ∀ (u0 u1 ud : ℝ),
-        p0a_val ≤ u0 →
-          u0 ≤ p0b_val →
-            p1a_val ≤ u1 →
-              u1 ≤ p1b_val →
-                da.mid ≤ ud →
+      ∀ (u0 u1 ud : ℝ), p0a_val ≤ u0 → u0 ≤ p0b_val → p1a_val ≤ u1 → u1 ≤ p1b_val → da.mid ≤ ud →
                   ud ≤ db.mid →
                     p1dLo_val ≤ u1 - ud * (u1 - u0) ∧
                       u1 - ud * (u1 - u0) ≤ p1dHi_val) :

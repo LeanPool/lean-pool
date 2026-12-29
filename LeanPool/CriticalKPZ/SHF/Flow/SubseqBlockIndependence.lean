@@ -160,8 +160,7 @@ private theorem map_component_eq_of_map_pi_eq {Ω Ω' E : Type*} {ι : Type*}
 
 /-- In a polymer subsequential limit, the random measures on consecutive time intervals are jointly
 independent. -/
-theorem iIndepFun_polymerSubseqLimit_consecutive
-    (ϑ : ℝ) (D : Set ℝ) (hD : D.Countable)
+theorem iIndepFun_polymerSubseqLimit_consecutive (ϑ : ℝ) (D : Set ℝ) (hD : D.Countable)
     (ψ : ℕ → ℕ) (hψ : StrictMono ψ)
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     (Z : ℝ → ℝ → Ω → Measure (Plane × Plane))
@@ -197,13 +196,10 @@ theorem iIndepFun_polymerSubseqLimit_consecutive
     RandomMeasure.countableFunctionBorelSpace
   let _ : OpensMeasurableSpace (Fin k → RandomMeasure.PlanePairRadonMeasure) := inferInstance
   let idx : Fin k → PolymerPairIndex D := fun i =>
-    ⟨(⟨t i.castSucc, htD i.castSucc⟩, ⟨t i.succ, htD i.succ⟩),
-      ht i.castSucc_lt_succ⟩
-  obtain ⟨ξ, hξ, _, Q, hweak⟩ :=
-    exists_subseq_tendsto_polymerRadonProcessLaw ϑ D hD ψ hψ
+    ⟨(⟨t i.castSucc, htD i.castSucc⟩, ⟨t i.succ, htD i.succ⟩), ht i.castSucc_lt_succ⟩
+  obtain ⟨ξ, hξ, _, Q, hweak⟩ := exists_subseq_tendsto_polymerRadonProcessLaw ϑ D hD ψ hψ
   let η : ℕ → ℕ := ψ ∘ ξ
-  have hweak' : Tendsto (fun n => polymerRadonProcessLaw ϑ (η n) D)
-      atTop (𝓝 Q) := by
+  have hweak' : Tendsto (fun n => polymerRadonProcessLaw ϑ (η n) D) atTop (𝓝 Q) := by
     exact hweak
   let E : (PolymerPairIndex D → RandomMeasure.PlanePairRadonMeasure) →
       (Fin k → RandomMeasure.PlanePairRadonMeasure) := fun q i => q (idx i)
@@ -250,8 +246,7 @@ theorem iIndepFun_polymerSubseqLimit_consecutive
     exact hb.mono (Gaussian.disorderBlock_le a b) le_rfl
   have hfiniteLaw (n : ℕ) : L n = ProbabilityMeasure.pi (M n) := by
     apply Subtype.ext
-    have hPi := (hfiniteInd n).map_fun_eq_pi_map
-      (fun i => (hcoordMeas n i).aemeasurable)
+    have hPi := (hfiniteInd n).map_fun_eq_pi_map (fun i => (hcoordMeas n i).aemeasurable)
     have hseq : Measure.map (fun ω : Disorder => fun i : Fin k =>
         polymerRadonMeasure ϑ (η n) (t i.castSucc) (t i.succ) ω) disorderLaw =
         Measure.map E (polymerRadonProcessLaw ϑ (η n) D : Measure _) := by
@@ -263,12 +258,10 @@ theorem iIndepFun_polymerSubseqLimit_consecutive
             exact Filter.Eventually.of_forall fun ω => by
               funext i
               rfl
-        _ = Measure.map E
-            (Measure.map (polymerRadonProcess ϑ (η n) D) disorderLaw) :=
+        _ = Measure.map E (Measure.map (polymerRadonProcess ϑ (η n) D) disorderLaw) :=
               (Measure.map_map hEcont.measurable (hproc (η n))).symm
         _ = Measure.map E (polymerRadonProcessLaw ϑ (η n) D : Measure _) := rfl
-    have hMarg (i : Fin k) :
-        polymerDisorderProbability.map
+    have hMarg (i : Fin k) : polymerDisorderProbability.map
           (fun ω => polymerRadonMeasure ϑ (η n) (t i.castSucc) (t i.succ) ω) = M n i := by
       apply Subtype.ext
       calc
@@ -310,18 +303,15 @@ theorem iIndepFun_polymerSubseqLimit_consecutive
     filter_upwards [] with q i
     exact (q (idx i)).2
   have hZmeas (i : Fin k) : Measurable (Z (t i.castSucc) (t i.succ)) :=
-    (hZ.1 (t i.castSucc) (htD i.castSucc) (t i.succ) (htD i.succ)
-      (ht i.castSucc_lt_succ)).1
-  have hZlf : ∀ᵐ ω ∂P, ∀ i : Fin k, IsLocallyFiniteMeasure
-      (Z (t i.castSucc) (t i.succ) ω) := by
+    (hZ.1 (t i.castSucc) (htD i.castSucc) (t i.succ) (htD i.succ) (ht i.castSucc_lt_succ)).1
+  have hZlf : ∀ᵐ ω ∂P, ∀ i : Fin k, IsLocallyFiniteMeasure (Z (t i.castSucc) (t i.succ) ω) := by
     rw [ae_all_iff]
     intro i
     filter_upwards [(hZ.1 (t i.castSucc) (htD i.castSucc) (t i.succ) (htD i.succ)
       (ht i.castSucc_lt_succ)).2] with ω hω
     exact hω.1
   have hpairLaws : ∀ (m : ℕ) (f : Fin m → Fin k × C_c(Plane × Plane, ℝ)),
-      P.map (fun ω j => ∫ p, (f j).2 p ∂
-        (Z (t (f j).1.castSucc) (t (f j).1.succ) ω)) =
+      P.map (fun ω j => ∫ p, (f j).2 p ∂ (Z (t (f j).1.castSucc) (t (f j).1.succ) ω)) =
       (Q : Measure _).map (fun q j => ∫ p, (f j).2 p ∂(Z' (f j).1 q)) := by
     intro m f
     let s : Fin m → ℝ := fun j => t (f j).1.castSucc
@@ -334,8 +324,7 @@ theorem iIndepFun_polymerSubseqLimit_consecutive
     let project : (Fin m → ℝ × ℝ) → Fin m → ℝ := fun x j => (x j).1
     have hproject : Continuous project := by fun_prop
     have hZpair := hZconv.continuous_comp hproject
-    have hZsub : TendstoInDistribution
-        (fun n (ω : Disorder) j =>
+    have hZsub : TendstoInDistribution (fun n (ω : Disorder) j =>
           ∫ p, φ j p ∂polymerMeasure ϑ (η n) (s j) (u j) ω)
         atTop
         (fun ω j => ∫ p, φ j p ∂Z (s j) (u j) ω)

@@ -143,8 +143,7 @@ private theorem fold_simplex_init_block
     y4s, n25, n24].length from rfl, lp_hd acc0 hl0 n32 _, gx _ 5 11 rfl]
 
 private theorem fold_simplex_prefix :
-    let bInit : List (OxI.NNode 6) := [
-      mkc ⟨25, 3⟩, mk2 3 24 4, mk2 3 25 5, mk2 4 26 26,
+    let bInit : List (OxI.NNode 6) := [ mkc ⟨25, 3⟩, mk2 3 24 4, mk2 3 25 5, mk2 4 26 26,
       mk2 2 7 8, mk2 3 28 27, mk2 2 6 8, mk2 3 30 10, mk2 2 6 7, mk2 3 32 11]
     let bDel := deltaFromABlock 6 7 8 29 31 33 34
     let bS : List (OxI.NNode 6) := [mk2 5 48 0, mk2 2 6 7, mk2 2 50 8, mk2 2 27 10, mk2 2 52 11, mk2
@@ -198,8 +197,7 @@ private theorem fold_simplex_prefix :
     rw [show (48:Nat) = accI.length + mDel.length from
       by simp [hlI, hlDel]]
     exact get_head_lp fDel mDel accI
-  have hg27D : idxGetG accD 27 = some x4s := by
-    rw [idxGetG_append _ accI 27 (by omega), hg27I]
+  have hg27D : idxGetG accD 27 = some x4s := by rw [idxGetG_append _ accI 27 (by omega), hg27I]
   set fInvD : (Fin 6 → ℝ) → ℝ := fun x => (fDel x)⁻¹
   set s0 : (Fin 6 → ℝ) → ℝ := fun x => x 0 * x 0 + x 1 * x 1
   set s1 : (Fin 6 → ℝ) → ℝ := fun x => s0 x + x 2 * x 2
@@ -229,29 +227,24 @@ private theorem fold_simplex_prefix :
   set accS := mS ++ accD
   have hinvS : LpPreludeInv accS := hinvD.append mS
   have hlS : accS.length = 55 := by simp [accS, mS, hlD]
-  have hg27S : idxGetG accS 27 = some x4s := by
-    rw [idxGetG_append mS accD 27 (by omega), hg27D]
+  have hg27S : idxGetG accS 27 = some x4s := by rw [idxGetG_append mS accD 27 (by omega), hg27D]
   have hg54S : idxGetG accS 54 = some fS := by
-    rw [show (54:Nat) = accD.length + [s3, s2, s1, s0,
-      fInvD].length from by simp [hlD]]
+    rw [show (54:Nat) = accD.length + [s3, s2, s1, s0, fInvD].length from by simp [hlD]]
     exact get_head_lp fS _ accD
   have hsumS : ∀ x, x 0 * x 0 + x 1 * x 1 + x 2 * x 2 + x4s x + x 4 * x 4 + x 5 * x 5 = fS x := fun
     x => by simp only [fS, s3, s2, s1, s0]; ring
-  obtain ⟨md41, hfd41, hld41⟩ := fold_d4Block_gen 6 7 8 27 10 11 54 accS
-    (fun x => x 0 * x 0) (fun x => x 1 * x 1) (fun x => x 2 * x 2) x4s (fun x => x 4 * x 4) (fun x
-      => x 5 * x 5) fS hinvS
-    (hinvS.hx 0) (by omega) (hinvS.hx 1) (by omega) (hinvS.hx 2) (by omega) hg27S (by omega)
-      (hinvS.hx 4) (by omega) (hinvS.hx 5) (by omega) hg54S (by omega) hsumS
+  obtain ⟨md41, hfd41, hld41⟩ := fold_d4Block_gen 6 7 8 27 10 11 54 accS (fun x => x 0 * x 0)
+    (fun x => x 1 * x 1) (fun x => x 2 * x 2) x4s (fun x => x 4 * x 4) (fun x => x 5 * x 5) fS
+    hinvS (hinvS.hx 0) (by omega) (hinvS.hx 1) (by omega) (hinvS.hx 2) (by omega) hg27S (by omega)
+    (hinvS.hx 4) (by omega) (hinvS.hx 5) (by omega) hg54S (by omega) hsumS
   rw [hlS] at hfd41
   set fd41 : (Fin 6 → ℝ) → ℝ := fun x => deltaX4 (x 0 * x 0) (x 1 * x 1) (x 2 * x 2) (x4s x) (x 4 *
     x 4) (x 5 * x 5)
   set acc41 := (fd41 :: md41) ++ accS
   have hinv41 : LpPreludeInv acc41 := hinvS.append _
   have hl41 : acc41.length = 64 := by simp [acc41, hld41, hlS]
-  have hg27_41 : idxGetG acc41 27 = some x4s := by
-    rw [idxGetG_append _ accS 27 (by omega), hg27S]
-  have hg54_41 : idxGetG acc41 54 = some fS := by
-    rw [idxGetG_append _ accS 54 (by omega), hg54S]
+  have hg27_41 : idxGetG acc41 27 = some x4s := by rw [idxGetG_append _ accS 27 (by omega), hg27S]
+  have hg54_41 : idxGetG acc41 54 = some fS := by rw [idxGetG_append _ accS 54 (by omega), hg54S]
   obtain ⟨md42, hfd42, hld42⟩ := fold_d4Block_gen 7 8 6 10 11 27 54 acc41
     (fun x => x 1 * x 1) (fun x => x 2 * x 2) (fun x => x 0 * x 0) (fun x => x 4 * x 4) (fun x => x
       5 * x 5) x4s fS hinv41
@@ -265,8 +258,7 @@ private theorem fold_simplex_prefix :
   have hinv42 : LpPreludeInv acc42 := hinv41.append _
   have hl42 : acc42.length = 73 := by simp [acc42, hld42, hl41]
   have hg27_42 : idxGetG acc42 27 = some x4s := by
-    rw [idxGetG_append _ acc41 27 (by omega),
-      hg27_41]
+    rw [idxGetG_append _ acc41 27 (by omega), hg27_41]
   have hg54_42 : idxGetG acc42 54 = some fS := by
     rw [idxGetG_append _ acc41 54 (by omega), hg54_41]
   obtain ⟨md43, hfd43, hld43⟩ := fold_d4Block_gen 8 6 7 11 27 10 54 acc42
@@ -301,8 +293,7 @@ private theorem fold_simplex_prefix :
     rw [hm, idxGetG_append _ accI idx (by omega)]
   have hpS : ∀ idx, idx < 55 → idxGetG accR3 idx = idxGetG accS idx := fun idx hi => by
     have hm : accR3 = (((fun x => rho (x 2)) :: mr3) ++ ((fun x => rho (x 1)) :: mr2) ++ ((fun x =>
-      rho (x 0)) :: mr1) ++
-        (fd43 :: md43) ++ (fd42 :: md42) ++ (fd41 :: md41)) ++ accS := by
+      rho (x 0)) :: mr1) ++ (fd43 :: md43) ++ (fd42 :: md42) ++ (fd41 :: md41)) ++ accS := by
       simp [accR3, accR2, accR1, acc43, acc42, acc41, List.append_assoc]
     rw [hm, idxGetG_append _ accS idx (by omega)]
   refine ⟨accR3, ?_, ⟨hinvR3, hlR3, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩⟩
@@ -322,9 +313,8 @@ private theorem fold_simplex_prefix :
     rw [show ([fS, s3, s2, s1, s0] ++ fInvD :: []) ++ accD = accS from rfl] at hget
     rw [hget]; congr 1; funext x; simp only [fInvD, hfDel_eq', y4s]
   · have hm : accR3 = (((fun x => rho (x 2)) :: mr3) ++ ((fun x => rho (x 1)) :: mr2) ++ ((fun x =>
-    rho (x 0)) :: mr1) ++
-        (fd43 :: md43) ++ (fd42 :: md42)) ++ acc41 := by simp [accR3, accR2, accR1, acc43, acc42,
-          List.append_assoc]
+    rho (x 0)) :: mr1) ++ (fd43 :: md43) ++ (fd42 ::
+        md42)) ++ acc41 := by simp [accR3, accR2, accR1, acc43, acc42, List.append_assoc]
     rw [hm, idxGetG_append _ acc41 63 (by omega), show (63:Nat) = accS.length + md41.length from by
       simp [hlS, hld41]]
     exact get_head_lp fd41 md41 accS
@@ -335,8 +325,7 @@ private theorem fold_simplex_prefix :
       simp [hl41, hld42]]
     exact get_head_lp fd42 md42 acc41
   · have hm : accR3 = (((fun x => rho (x 2)) :: mr3) ++ ((fun x => rho (x 1)) :: mr2) ++ ((fun x =>
-    rho (x 0)) :: mr1)) ++ acc43 := by
-      simp [accR3, accR2, accR1, List.append_assoc]
+    rho (x 0)) :: mr1)) ++ acc43 := by simp [accR3, accR2, accR1, List.append_assoc]
     rw [hm, idxGetG_append _ acc43 81 (by omega), show (81:Nat) = acc42.length + md43.length from by
       simp [hl42, hld43]]
     exact get_head_lp fd43 md43 acc42
@@ -679,20 +668,17 @@ private theorem fold_simplex_block_133
     n133].length from rfl, lp_hd accB hlB n153 _, h154]
 
 private theorem fold_simplex_part4 (acc : List ((Fin 6 → ℝ) → ℝ)) (hinv : SimplexPreInv acc) :
-    let bPart4 : List (OxI.NNode 6) := [
-      mk2 4 7 8, mk2 4 16 91, mk2 4 29 29, mk2 3 92 93, mk2 4 14 29, mk2 5 94 0,
-      mk2 4 1 2, mk2 4 0 97, mk2 4 84 98, mk2 4 14 99, mk2 4 100 94, mk2 4 87 2,
-      mk2 4 72 29, mk2 4 33 94, mk2 3 103 104, mk2 4 102 105, mk2 4 90 1, mk2 4 81 29,
-      mk2 4 31 94, mk2 3 108 109, mk2 4 107 110, mk2 2 106 111, mk2 2 101 112,
-      mk2 4 100 95, mk2 4 87 2, mk2 4 33 29, mk2 2 116 72, mk2 4 115 117, mk2 3 114 118,
-      mk2 4 90 1, mk2 4 31 29, mk2 2 121 81, mk2 4 120 122, mk2 3 119 123,
-      mk2 4 7 2, mk2 4 14 125, mk2 4 1 2, mk2 4 90 127, mk2 4 14 128, mk2 4 87 29,
-      mk2 3 129 130, mk2 4 126 131, mk2 4 14 95, mk2 4 133 96, mk2 4 63 49, mk2 2 134 135,
-      mk2 4 27 136, mk2 3 137 13, mk2 4 113 138, mk2 4 14 27, mk2 4 140 124, mk2 3 139 141,
-      mk2 4 26 4, mk2 4 16 143, mk2 4 72 49, mk2 4 113 145, mkc ⟨1, 1⟩, mk2 4 146 147,
-      mk2 3 132 148, mk2 4 144 149, mk2 2 142 150, mk2 4 1 94, mk2 5 152 0, mk2 4 151 153]
-    ∃ f44_45 more, FoldI evalLpFunI bPart4 acc = some (f44_45 :: more ++ acc) ∧
-      more.length = 63 ∧
+    let bPart4 : List (OxI.NNode 6) := [ mk2 4 7 8, mk2 4 16 91, mk2 4 29 29, mk2 3 92 93, mk2 4
+      14 29, mk2 5 94 0, mk2 4 1 2, mk2 4 0 97, mk2 4 84 98, mk2 4 14 99, mk2 4 100 94, mk2 4 87
+      2, mk2 4 72 29, mk2 4 33 94, mk2 3 103 104, mk2 4 102 105, mk2 4 90 1, mk2 4 81 29, mk2 4 31
+      94, mk2 3 108 109, mk2 4 107 110, mk2 2 106 111, mk2 2 101 112, mk2 4 100 95, mk2 4 87 2,
+      mk2 4 33 29, mk2 2 116 72, mk2 4 115 117, mk2 3 114 118, mk2 4 90 1, mk2 4 31 29, mk2 2 121
+      81, mk2 4 120 122, mk2 3 119 123, mk2 4 7 2, mk2 4 14 125, mk2 4 1 2, mk2 4 90 127, mk2 4 14
+      128, mk2 4 87 29, mk2 3 129 130, mk2 4 126 131, mk2 4 14 95, mk2 4 133 96, mk2 4 63 49, mk2
+      2 134 135, mk2 4 27 136, mk2 3 137 13, mk2 4 113 138, mk2 4 14 27, mk2 4 140 124, mk2 3 139
+      141, mk2 4 26 4, mk2 4 16 143, mk2 4 72 49, mk2 4 113 145, mkc ⟨1, 1⟩, mk2 4 146 147, mk2 3
+      132 148, mk2 4 144 149, mk2 2 142 150, mk2 4 1 94, mk2 5 152 0, mk2 4 151 153]
+    ∃ f44_45 more, FoldI evalLpFunI bPart4 acc = some (f44_45 :: more ++ acc) ∧ more.length = 63 ∧
       (∀ x,
         let y1 := x 0; let y2 := x 1; let y3 := x 2
         let y4 := 25 / 4 - x 4 - x 5; let y5 := x 4; let y6 := x 5
@@ -749,22 +735,17 @@ private theorem fold_simplex_part4 (acc : List ((Fin 6 → ℝ) → ℝ)) (hinv 
     n99, n98, n97, n96, n95, n94, n93, n92, n91]
   have go0 : ∀ m idx, idx < 91 → idxGetG (m ++ acc) idx = idxGetG acc idx := fun m idx h =>
     idxGetG_append m acc idx (by omega)
-  have hfA := fold_simplex_block_91 acc hinv hl91 go0
-    A1 A2 A3 D42 D43
-    hinv.ha1 hinv.ha2 hinv.ha3 hinv.hd42 hinv.hd43
-    n91 n92 n93 n94 n95 n96 n97 n98 n99 n100 n101 n102
-    n103 n104 n105 n106 n107 n108 n109 n110 n111 n112 n113
-    h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102 h103 h104
-    h105 h106 h107 h108 h109 h110 h111 h112 h113
+  have hfA := fold_simplex_block_91 acc hinv hl91 go0 A1 A2 A3 D42 D43 hinv.ha1 hinv.ha2 hinv.ha3
+    hinv.hd42 hinv.hd43 n91 n92 n93 n94 n95 n96 n97 n98 n99 n100 n101 n102 n103 n104 n105 n106
+    n107 n108 n109 n110 n111 n112 n113 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102 h103
+    h104 h105 h106 h107 h108 h109 h110 h111 h112 h113
   set accA := mA ++ acc
   have hlA : accA.length = 114 := by simp [accA, mA, hl91]
   have goA : ∀ m idx, idx < 91 → idxGetG (m ++ accA) idx = idxGetG acc idx := fun m idx h => by
-    rw
-      [show m ++ accA = (m ++ mA) ++ acc by simp [accA, List.append_assoc]]
+    rw [show m ++ accA = (m ++ mA) ++ acc by simp [accA, List.append_assoc]]
     exact go0 _ idx h
   have g94 : ∀ m, idxGetG (m ++ accA) 94 = some n94 := fun m => by
-    rw [idxGetG_append m accA 94 (by
-      omega), show (94:Nat) = 91 + [n93, n92, n91].length from rfl]
+    rw [idxGetG_append m accA 94 (by omega), show (94:Nat) = 91 + [n93, n92, n91].length from rfl]
     exact lp_st acc hl91 n94 [n113,
       n112, n111, n110, n109, n108, n107, n106, n105, n104, n103, n102, n101, n100, n99, n98, n97,
       n96, n95] _
@@ -790,8 +771,7 @@ private theorem fold_simplex_part4 (acc : List ((Fin 6 → ℝ) → ℝ)) (hinv 
     rw [idxGetG_append m accA 113
       (by omega), show (113:Nat) = 91 + [n112, n111, n110, n109, n108, n107, n106, n105, n104, n103,
       n102, n101, n100, n99, n98, n97, n96, n95, n94, n93, n92, n91].length from rfl]
-    exact lp_hd acc
-      hl91 n113 _
+    exact lp_hd acc hl91 n113 _
   -- Chunk B: nodes 114..132 (19 nodes -> Mp4=124, dM4_dx5=132)
   obtain ⟨n114, h114⟩ := opaque_fn (fun x => n100 x * n95 x)
   obtain ⟨n115, h115⟩ := opaque_fn (fun x => rho (x 1) * x 2)
@@ -814,41 +794,32 @@ private theorem fold_simplex_part4 (acc : List ((Fin 6 → ℝ) → ℝ)) (hinv 
   obtain ⟨n132, h132⟩ := opaque_fn (fun x => n126 x * n131 x)
   set mB := [n132, n131, n130, n129, n128, n127, n126, n125, n124, n123, n122, n121, n120, n119,
     n118, n117, n116, n115, n114]
-  have hfB := fold_simplex_block_114 accA acc hinv hlA goA
-    A1 A2 A3 D42 D43 n95 n100
+  have hfB := fold_simplex_block_114 accA acc hinv hlA goA A1 A2 A3 D42 D43 n95 n100
     hinv.ha1 hinv.ha2 hinv.ha3 hinv.hd42 hinv.hd43 g95 g100
-    n114 n115 n116 n117 n118 n119 n120 n121 n122 n123 n124 n125
-    n126 n127 n128 n129 n130 n131 n132
-    h114 h115 h116 h117 h118 h119 h120 h121 h122 h123 h124 h125 h126 h127
-    h128 h129 h130 h131 h132
+    n114 n115 n116 n117 n118 n119 n120 n121 n122 n123 n124 n125 n126 n127 n128 n129 n130 n131 n132
+    h114 h115 h116 h117 h118 h119 h120 h121 h122 h123 h124 h125 h126 h127 h128 h129 h130 h131 h132
   set accB := mB ++ accA
   have hlB : accB.length = 133 := by simp [accB, mB, hlA]
   have goB : ∀ m idx, idx < 91 → idxGetG (m ++ accB) idx = idxGetG acc idx := fun m idx h => by
-    rw
-      [show m ++ accB = (m ++ mB) ++ accA by simp [accB, List.append_assoc]]
+    rw [show m ++ accB = (m ++ mB) ++ accA by simp [accB, List.append_assoc]]
     exact goA _ idx h
   have g94B : ∀ m, idxGetG (m ++ accB) 94 = some n94 := fun m => by
-    rw [show m ++ accB = (m ++ mB)
-      ++ accA by simp [accB, List.append_assoc]]
+    rw [show m ++ accB = (m ++ mB) ++ accA by simp [accB, List.append_assoc]]
     exact g94 _
   have g95B : ∀ m, idxGetG (m ++ accB) 95 = some n95 := fun m => by
-    rw [show m ++ accB = (m ++ mB)
-      ++ accA by simp [accB, List.append_assoc]]
+    rw [show m ++ accB = (m ++ mB) ++ accA by simp [accB, List.append_assoc]]
     exact g95 _
   have g96B : ∀ m, idxGetG (m ++ accB) 96 = some n96 := fun m => by
-    rw [show m ++ accB = (m ++ mB)
-      ++ accA by simp [accB, List.append_assoc]]
+    rw [show m ++ accB = (m ++ mB) ++ accA by simp [accB, List.append_assoc]]
     exact g96 _
   have g113B : ∀ m, idxGetG (m ++ accB) 113 = some n113 := fun m => by
-    rw [show m ++ accB = (m ++
-      mB) ++ accA by simp [accB, List.append_assoc]]
+    rw [show m ++ accB = (m ++ mB) ++ accA by simp [accB, List.append_assoc]]
     exact g113 _
   have g124B : ∀ m, idxGetG (m ++ accB) 124 = some n124 := fun m => by
     rw [idxGetG_append m accB 124
       (by omega), show (124:Nat) = 114 + [n123, n122, n121, n120, n119, n118, n117, n116, n115,
       n114].length from rfl]
-    exact lp_st accA hlA n124 [n132, n131, n130, n129, n128, n127, n126,
-      n125] _
+    exact lp_st accA hlA n124 [n132, n131, n130, n129, n128, n127, n126, n125] _
   have g132B : ∀ m, idxGetG (m ++ accB) 132 = some n132 := fun m => by
     rw [idxGetG_append m accB 132
       (by omega), show (132:Nat) = 114 + [n131, n130, n129, n128, n127, n126, n125, n124, n123,
@@ -880,25 +851,20 @@ private theorem fold_simplex_part4 (acc : List ((Fin 6 → ℝ) → ℝ)) (hinv 
   obtain ⟨n154, h154⟩ := opaque_fn (fun x => n151 x * n153 x)
   set mC := [n153, n152, n151, n150, n149, n148, n147, n146, n145, n144, n143, n142, n141, n140,
     n139, n138, n137, n136, n135, n134, n133]
-  have hfC := fold_simplex_block_133 accB acc hinv hlB goB
-    D41 D42 InvD x4s y4s n94 n95 n96 n113 n124 n132
-    hinv.hd41 hinv.hd42 hinv.hInvD hinv.hx4 hinv.hy4 g94B g95B g96B g113B g124B g132B hqhalf
-    n133 n134 n135 n136 n137 n138 n139 n140 n141 n142 n143 n144
-    n145 n146 n147 n148 n149 n150 n151 n152 n153 n154
-    h133 h134 h135 h136 h137 h138 h139 h140 h141 h142 h143 h144 h145 h146
+  have hfC := fold_simplex_block_133 accB acc hinv hlB goB D41 D42 InvD x4s y4s n94 n95 n96 n113
+    n124 n132 hinv.hd41 hinv.hd42 hinv.hInvD hinv.hx4 hinv.hy4 g94B g95B g96B g113B g124B g132B
+    hqhalf n133 n134 n135 n136 n137 n138 n139 n140 n141 n142 n143 n144 n145 n146 n147 n148 n149
+    n150 n151 n152 n153 n154 h133 h134 h135 h136 h137 h138 h139 h140 h141 h142 h143 h144 h145 h146
     h147 h148 h149 h150 h151 h152 h153 h154
   refine ⟨n154, mC ++ mB ++ mA, ?_, rfl, fun x => ?_⟩
   · have hall := fold_append_chain (fold_append_chain hfA hfB) hfC
     dsimp only [bPart4]; simpa [mA, mB, mC, accB, accA, List.append_assoc] using hall
   · unfold pureConcCore mPolyCore mpPolyCore
     simp only [h154, h153, h152, h151, h150, h149, h148, h147, h146, h145, h144, h143, h142, h141,
-      h140,
-      h139, h138, h137, h136, h135, h134, h133, h132, h131, h130, h129, h128, h127, h126, h125,
-        h124,
-      h123, h122, h121, h120, h119, h118, h117, h116, h115, h114, h113, h112, h111, h110, h109,
-        h108,
-      h107, h106, h105, h104, h103, h102, h101, h100, h99, h98, h97, h96, h95, h94, h93, h92, h91,
-      A1, A2, A3, D, InvD, D41, D42, D43, x4s, y4s]
+      h140, h139, h138, h137, h136, h135, h134, h133, h132, h131, h130, h129, h128, h127, h126,
+      h125, h124, h123, h122, h121, h120, h119, h118, h117, h116, h115, h114, h113, h112, h111,
+      h110, h109, h108, h107, h106, h105, h104, h103, h102, h101, h100, h99, h98, h97, h96, h95,
+      h94, h93, h92, h91, A1, A2, A3, D, InvD, D41, D42, D43, x4s, y4s]
 
 private theorem fold_simplex_final_block
     (accD acc91 : List ((Fin 6 → ℝ) → ℝ)) (hinv : SimplexPreInv acc91)

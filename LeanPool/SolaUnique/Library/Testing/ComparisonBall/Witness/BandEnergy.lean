@@ -229,37 +229,31 @@ theorem KB2_lt_wolff {L₀ C L a : ℝ} (hL₀ : 0 < L₀) (hC : 0 ≤ C) (hL : 
 /-- The band estimate `ν ∫_{λ < w < 2λ} |G|^p ≤ λ μ{W^μ(·, r) > λ/L}` for `λ > L`,
 `L = max 1 (max (2 L₀) (2 C))`. -/
 theorem KB2_band (p ν Λ : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < (n : ℝ)) (hν : 0 < ν)
-    (hΛ : 0 < Λ) (C : ℝ) (hC : 1 ≤ C)
-    (x₀ : Fin n → ℝ) (R : ℝ) (hR : 0 < R) (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
+    (hΛ : 0 < Λ) (C : ℝ) (hC : 1 ≤ C) (x₀ : Fin n → ℝ) (R : ℝ) (hR : 0 < R)
+    (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
     (μ : Measure ↥(Problem.dirichlet.carrier (euclidBall x₀ (4 * R))))
-    (hb : Positive.StructureOn (euclidBall x₀ (4 * R)) p ν Λ b)
-    (hm : ∀ᵐ x ∂(volume.restrict (euclidBall x₀ (4 * R) : Set (Fin n → ℝ))),
-      ∀ ξ η : Fin n → ℝ, ξ ≠ η → 0 < dot (b x ξ - b x η) (ξ - η))
-    (hfin : IsFiniteMeasure μ) (hn2 : 2 ≤ n) (hp1 : 1 < p)
+    (hb : Positive.StructureOn (euclidBall x₀ (4 * R)) p ν Λ b) (hm : ∀ᵐ x
+    ∂(volume.restrict (euclidBall x₀ (4 * R) : Set (Fin n → ℝ))), ∀ ξ η : Fin n → ℝ, ξ ≠ η → 0 <
+    dot (b x ξ - b x η) (ξ - η)) (hfin : IsFiniteMeasure μ) (hn2 : 2 ≤ n) (hp1 : 1 < p)
     (μd : SignedMeasure ↥(Problem.dirichlet.carrier (euclidBall x₀ (4 * R))))
     (μp μm : FiniteMeasure ↥(Problem.dirichlet.carrier (euclidBall x₀ (4 * R))))
-    (u : (Fin n → ℝ) → ℝ) (G : (Fin n → ℝ) → (Fin n → ℝ)) (U : (Fin n → ℝ) → EReal)
-    (hd : IsCapacitaryDecomposition p Problem.dirichlet (euclidBall x₀ (4 * R))
-      (KB2_isBounded_ball rfl) μ.toSignedMeasure μd μp μm)
-    (hT : DMOP.IsTail hn2 (euclidBall x₀ (4 * R)) (KB2_isBounded_ball rfl) p hp1 b μd μp μm u G U)
-    (w : (Fin n → ℝ) → EReal) (G'' : (Fin n → ℝ) → (Fin n → ℝ))
+    (u : (Fin n → ℝ) → ℝ) (G : (Fin n → ℝ) → (Fin n → ℝ)) (U : (Fin n → ℝ) → EReal) (hd :
+    IsCapacitaryDecomposition p Problem.dirichlet (euclidBall x₀ (4 * R)) (KB2_isBounded_ball rfl)
+    μ.toSignedMeasure μd μp μm) (hT : DMOP.IsTail hn2 (euclidBall x₀ (4 * R))
+    (KB2_isBounded_ball rfl) p hp1 b μd μp μm u G U) (w : (Fin n → ℝ) → EReal)
+    (G'' : (Fin n → ℝ) → (Fin n → ℝ))
     (hsh : Positive.IsSuperharmonic (euclidBall x₀ (4 * R)) p b w)
     (hri : Positive.IsRieszMeasure (euclidBall x₀ (4 * R)) b w μ)
-    (hnn : ∀ x ∈ (euclidBall x₀ (4 * R) : Set (Fin n → ℝ)), 0 ≤ w x)
-    (hwae : w =ᵐ[volume.restrict (euclidBall x₀ (4 * R) : Set (Fin n → ℝ))]
-      (fun x => ((u x : ℝ) : EReal)))
-    (hG''G : G'' =ᵐ[volume.restrict (euclidBall x₀ (4 * R) : Set (Fin n → ℝ))] G)
-    (r : ℝ) (L₀ : ℝ) (hL₀ : 0 < L₀)
-    (hup : ∀ x ∈ (euclidBall x₀ (4 * R) : Set (Fin n → ℝ)),
-      w x ≤ ((ENNReal.ofReal L₀ +
-        ENNReal.ofReal C * wolff p (by linarith) (μ.map Subtype.val) x r : ENNReal) : EReal)) :
-    ∀ lam : ℝ, max 1 (max (2 * L₀) (2 * C)) < lam →
-      ENNReal.ofReal ν *
-          ∫⁻ x in {x | (lam : EReal) < w x ∧ w x < ((2 * lam : ℝ) : EReal)},
-            ENNReal.ofReal (len (G'' x)) ^ p
-            ∂(volume.restrict (euclidBall x₀ (4 * R) : Set (Fin n → ℝ))) ≤
-        ENNReal.ofReal lam * μ {y | ENNReal.ofReal (lam / max 1 (max (2 * L₀) (2 * C))) <
-          wolff p (by linarith) (μ.map Subtype.val) (y : Fin n → ℝ) r} := by
+    (hnn : ∀ x ∈ (euclidBall x₀ (4 * R) : Set (Fin n → ℝ)), 0 ≤ w x) (hwae : w
+    =ᵐ[volume.restrict (euclidBall x₀ (4 * R) : Set (Fin n → ℝ))] (fun x => ((u x : ℝ) : EReal)))
+    (hG''G : G'' =ᵐ[volume.restrict (euclidBall x₀ (4 * R) : Set (Fin n → ℝ))] G) (r : ℝ) (L₀ : ℝ)
+    (hL₀ : 0 < L₀) (hup : ∀ x ∈ (euclidBall x₀ (4 * R) : Set (Fin n → ℝ)), w x ≤ ((ENNReal.ofReal
+    L₀ + ENNReal.ofReal C * wolff p (by linarith) (μ.map Subtype.val) x r : ENNReal) : EReal)) : ∀
+    lam : ℝ, max 1 (max (2 * L₀) (2 * C)) < lam → ENNReal.ofReal ν * ∫⁻ x in
+    {x | (lam : EReal) < w x ∧ w x < ((2 * lam : ℝ) : EReal)}, ENNReal.ofReal (len (G'' x)) ^ p
+    ∂(volume.restrict (euclidBall x₀ (4 * R) : Set (Fin n → ℝ))) ≤ ENNReal.ofReal lam * μ {y |
+    ENNReal.ofReal (lam / max 1 (max (2 * L₀) (2 * C))) < wolff p (by linarith)
+    (μ.map Subtype.val) (y : Fin n → ℝ) r} := by
   intro lam hlam
   have hL₀L : 2 * L₀ ≤ max 1 (max (2 * L₀) (2 * C)) := le_max_of_le_right (le_max_left _ _)
   have hCL : 2 * C ≤ max 1 (max (2 * L₀) (2 * C)) := le_max_of_le_right (le_max_right _ _)
@@ -290,12 +284,10 @@ theorem KB2_band (p ν Λ : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < (n : �
     filter_upwards [hv2v, hv1v, hnnu, Lp.coeFn_sub v2.value v1.value] with x h1 h2 h3 h4
     rw [hsub, h4, Pi.sub_apply, h1, h2, KB2_ramp_trunc hlam0 hk2 h3, mul_one]
   obtain ⟨hI1, -, -, -, hId⟩ := hprod ((n : ℝ) + 1) (by linarith) (fun _ => 1) (fun _ => 0)
-    (kb2Ramp lam) (2 * lam) hk2
-    ⟨memLp_const 1, MemLp.zero', KB2_hasWeakGradient_const 1⟩ (memLp_top_const 1)
-    continuousOn_const ⟨1, KB2_ramp_lipschitz lam⟩
-    (fun t ht => by rw [KB2_ramp_of_ge hlam0.le ht, KB2_ramp_of_ge hlam0.le le_rfl])
-    (fun t ht => by rw [KB2_ramp_of_le hlam0.le (by linarith),
-      KB2_ramp_of_le hlam0.le (by linarith)])
+    (kb2Ramp lam) (2 * lam) hk2 ⟨memLp_const 1, MemLp.zero', KB2_hasWeakGradient_const 1⟩
+    (memLp_top_const 1) continuousOn_const ⟨1, KB2_ramp_lipschitz lam⟩
+    (fun t ht => by rw [KB2_ramp_of_ge hlam0.le ht, KB2_ramp_of_ge hlam0.le le_rfl]) (fun t ht =>
+    by rw [KB2_ramp_of_le hlam0.le (by linarith), KB2_ramp_of_le hlam0.le (by linarith)])
     ⟨v2 - v1, sub_mem hv20 hv10, hzv⟩
   have hdot0 : ∀ x, dot (b x (G x)) (0 : Fin n → ℝ) = 0 := fun x => by simp [dot]
   simp only [hdot0, mul_zero, integral_zero, add_zero, mul_one] at hId hI1
@@ -310,8 +302,7 @@ theorem KB2_band (p ν Λ : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < (n : �
     rw [h1, h2, KB2_toReal_min_coe]
     unfold trunc
     exact max_eq_right (le_min (by linarith) (by linarith))
-  have hqe := KB2_qe_cap ⟨hp, hpn⟩ ⟨hν, le_max_left ν Λ⟩ hb' hm hsh (2 * lam) v2 hv20 U hcap2
-    hv2q
+  have hqe := KB2_qe_cap ⟨hp, hpn⟩ ⟨hν, le_max_left ν Λ⟩ hb' hm hsh (2 * lam) v2 hv20 U hcap2 hv2q
   have hdiff : ∀ E' : Set ↥(Problem.dirichlet.carrier (euclidBall x₀ (4 * R))),
       MeasurableSet E' → IsPolar p (Subtype.val '' E') → (μ.restrict Eᶜ) E' = 0 := by
     intro E' hE' hpol
@@ -319,18 +310,16 @@ theorem KB2_band (p ν Λ : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < (n : �
     rw [hμd, Measure.toSignedMeasure_apply_measurable hE'] at h0
     exact (measureReal_eq_zero_iff (measure_ne_top _ _)).1 h0
   have hae : ∀ᵐ y : ↥(Problem.dirichlet.carrier (euclidBall x₀ (4 * R))) ∂(μ.restrict Eᶜ),
-      (max ((-(2 * lam) : ℝ) : EReal) (min ((2 * lam : ℝ) : EReal)
-        (U (y : Fin n → ℝ)))).toReal = (min (w (y : Fin n → ℝ)) ((2 * lam : ℝ) : EReal)).toReal :=
-    Capacity.ae_of_qe_of_diffuse hp1 (euclidBall x₀ (4 * R) : Set (Fin n → ℝ))
-      (euclidBall x₀ (4 * R)).isOpen.measurableSet hdiff
-      (KB2_isPolar_mono hp1 (by rintro x ⟨y, hy, rfl⟩; exact ⟨y.2, hy⟩) hqe)
+    (max ((-(2 * lam) : ℝ) : EReal) (min ((2 * lam : ℝ) : EReal) (U (y : Fin n → ℝ)))).toReal =
+    (min (w (y : Fin n → ℝ)) ((2 * lam : ℝ) : EReal)).toReal := Capacity.ae_of_qe_of_diffuse hp1
+    (euclidBall x₀ (4 * R) : Set (Fin n → ℝ)) (euclidBall x₀ (4 * R)).isOpen.measurableSet hdiff
+    (KB2_isPolar_mono hp1 (by rintro x ⟨y, hy, rfl⟩; exact ⟨y.2, hy⟩) hqe)
   -- Where `w > λ`, the potential exceeds `λ/L`.
   have hgt : ∀ y : ↥(Problem.dirichlet.carrier (euclidBall x₀ (4 * R))), (lam : EReal) < w y →
       ENNReal.ofReal (lam / L) < wolff p (by linarith) (μ.map Subtype.val) (y : Fin n → ℝ) r :=
     fun y hy => KB2_lt_wolff hL₀ (by linarith) hLpos hL₀L hCL hlam (hup y y.2) hy
-  set S := {y : ↥(Problem.dirichlet.carrier (euclidBall x₀ (4 * R))) |
-    ENNReal.ofReal (lam / L) < wolff p (by linarith) (μ.map Subtype.val) (y : Fin n → ℝ) r}
-    with hSdef
+  set S := {y : ↥(Problem.dirichlet.carrier (euclidBall x₀ (4 * R))) | ENNReal.ofReal (lam / L) <
+    wolff p (by linarith) (μ.map Subtype.val) (y : Fin n → ℝ) r} with hSdef
   set T := toMeasurable (μ.restrict Eᶜ) S with hTdef
   have hgb : ∀ᵐ y : ↥(Problem.dirichlet.carrier (euclidBall x₀ (4 * R))) ∂(μ.restrict Eᶜ),
       kb2Ramp lam (max ((-(2 * lam) : ℝ) : EReal) (min ((2 * lam : ℝ) : EReal)
@@ -391,9 +380,8 @@ theorem KB2_band (p ν Λ : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < (n : �
     · rw [← Measure.restrict_apply' hE]
       exact hpc
   -- The real inequality from the product identity.
-  have hkey : ∫ x in (euclidBall x₀ (4 * R) : Set (Fin n → ℝ)),
-      deriv (kb2Ramp lam) (u x) * dot (b x (G x)) (G x) ≤
-        lam * (μ.restrict Eᶜ).real T + lam * μ.real E := by
+  have hkey : ∫ x in (euclidBall x₀ (4 * R) : Set (Fin n → ℝ)), deriv (kb2Ramp lam) (u x) * dot
+      (b x (G x)) (G x) ≤ lam * (μ.restrict Eᶜ).real T + lam * μ.real E := by
     rw [hId]
     refine add_le_add ?_ le_rfl
     calc _ ≤ ∫ y, T.indicator (fun _ => lam) y ∂(μ.restrict Eᶜ) :=
@@ -415,21 +403,19 @@ theorem KB2_band (p ν Λ : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < (n : �
   have hnms : NullMeasurableSet {x | lam < u x ∧ u x < 2 * lam}
       (volume.restrict (euclidBall x₀ (4 * R) : Set (Fin n → ℝ))) :=
     hT.1.1.nullMeasurable measurableSet_Ioo
-  have hLHS : ENNReal.ofReal ν *
-      ∫⁻ x in {x | (lam : EReal) < w x ∧ w x < ((2 * lam : ℝ) : EReal)},
-        ENNReal.ofReal (len (G'' x)) ^ p
-        ∂(volume.restrict (euclidBall x₀ (4 * R) : Set (Fin n → ℝ))) ≤
-      ENNReal.ofReal (∫ x in (euclidBall x₀ (4 * R) : Set (Fin n → ℝ)),
-        deriv (kb2Ramp lam) (u x) * dot (b x (G x)) (G x)) := by
+  have hLHS : ENNReal.ofReal ν * ∫⁻ x in
+      {x | (lam : EReal) < w x ∧ w x < ((2 * lam : ℝ) : EReal)}, ENNReal.ofReal (len (G'' x)) ^ p
+      ∂(volume.restrict (euclidBall x₀ (4 * R) : Set (Fin n → ℝ))) ≤ ENNReal.ofReal (∫ x in
+      (euclidBall x₀ (4 * R) : Set (Fin n → ℝ)), deriv (kb2Ramp lam) (u x) * dot (b x (G x))
+      (G x)) := by
     rw [Measure.restrict_congr_set hset, ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top,
       ofReal_integral_eq_lintegral_ofReal hI1 hFnn]
     refine (lintegral_mono_ae ?_).trans (lintegral_mono' Measure.restrict_le_self le_rfl)
     filter_upwards [ae_restrict_of_ae hb.2.2, ae_restrict_of_ae hG''G, ae_restrict_mem₀ hnms]
       with x hx hxG hxS
-    rw [hxG, KB2_deriv_ramp hxS.1 hxS.2, one_mul,
-      ENNReal.ofReal_rpow_of_nonneg (show (0 : ℝ) ≤ len (G x) from Real.sqrt_nonneg _)
-        (by linarith),
-      ← ENNReal.ofReal_mul hν.le]
+    rw [hxG, KB2_deriv_ramp hxS.1 hxS.2, one_mul, ENNReal.ofReal_rpow_of_nonneg
+      (show (0 : ℝ) ≤ len (G x) from Real.sqrt_nonneg _) (by linarith), ← ENNReal.ofReal_mul
+      hν.le]
     exact ENNReal.ofReal_le_ofReal (hx (G x)).1
   calc _ ≤ _ := hLHS
     _ ≤ ENNReal.ofReal (lam * (μ.restrict Eᶜ).real T + lam * μ.real E) :=

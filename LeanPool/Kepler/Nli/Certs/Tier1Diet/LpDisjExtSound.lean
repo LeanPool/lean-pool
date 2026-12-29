@@ -490,11 +490,10 @@ private theorem fold_lp_dih_core (acc : List ((Fin 6 → ℝ) → ℝ)) (hinv : 
 theorem fold_lpDihBlock_lax {root : CBox6} {P : (Fin 6 → ℝ) → Prop}
     (hcond : LpDeltaCondLax root P) (k : Nat) (hk : k < 3) (tag : Nat)
     (htag : (k = 0 → tag ≠ 1) ∧ (k = 1 → tag < 2) ∧ (k = 2 → tag < 2))
-    (acc : List ((Fin 6 → ℝ) → ℝ)) (hinv : LpDeltaInv acc) :
-    ∃ (f_dih : (Fin 6 → ℝ) → ℝ) (more : List ((Fin 6 → ℝ) → ℝ)),
-      FoldI evalLpFunI (lpDihBlock k tag acc.length) acc = some (f_dih :: more ++ acc) ∧
-      (f_dih :: more).length = (lpDihBlock k tag acc.length).length ∧
-      (∀ x, (tBox root).mem x → P x → f_dih x = cycDihY k x) := by
+    (acc : List ((Fin 6 → ℝ) → ℝ)) (hinv : LpDeltaInv acc) : ∃ (f_dih : (Fin 6 → ℝ) → ℝ)
+    (more : List ((Fin 6 → ℝ) → ℝ)), FoldI evalLpFunI (lpDihBlock k tag acc.length) acc = some
+    (f_dih :: more ++ acc) ∧ (f_dih :: more).length = (lpDihBlock k tag acc.length).length ∧
+    (∀ x, (tBox root).mem x → P x → f_dih x = cycDihY k x) := by
   have hlt := cycPerm_lt_lax k hk
   unfold lpDihBlock
   generalize hperm : cycPerm k = tup at hlt ⊢
@@ -525,12 +524,11 @@ theorem fold_lpDihBlock_lax {root : CBox6} {P : (Fin 6 → ℝ) → Prop}
   set n11 : (Fin 6 → ℝ) → ℝ := fun x => (n10 x)⁻¹
   set n12 : (Fin 6 → ℝ) → ℝ := fun x => n9 x * n11 x
   set coreOut : List ((Fin 6 → ℝ) → ℝ) := [n12, n11, n10, n9, n8, n7, n6, n5, n4, n3, n2, n1, n0]
-  have hcore : FoldI evalLpFunI
-      [mk2 3 (6 + i5) (6 + i3), mk2 3 (6 + i2) (6 + i6), mk2 4 base (base + 1),
-       mk2 4 (6 + i4) 15, mk2 4 (6 + i1) 14, mk2 3 49 (base + 4), mk2 3 (base + 5) (base + 3),
-       mk2 4 (6 + i1) (base + 6), mk2 2 (base + 2) (base + 7), mk2 3 12 (base + 8),
-       mk2 4 i1 50, mk2 5 (base + 10) 0, mk2 4 (base + 9) (base + 11)] acc
-      = some (coreOut ++ acc) := fold_lp_dih_core acc hinv i1 i2 i3 i4 i5 i6 h1 h2 h3 h4 h5 h6
+  have hcore : FoldI evalLpFunI [mk2 3 (6 + i5) (6 + i3), mk2 3 (6 + i2) (6 + i6), mk2 4 base
+      (base + 1), mk2 4 (6 + i4) 15, mk2 4 (6 + i1) 14, mk2 3 49 (base + 4), mk2 3 (base + 5)
+      (base + 3), mk2 4 (6 + i1) (base + 6), mk2 2 (base + 2) (base + 7), mk2 3 12 (base + 8), mk2
+      4 i1 50, mk2 5 (base + 10) 0, mk2 4 (base + 9) (base + 11)] acc = some (coreOut ++ acc) :=
+      fold_lp_dih_core acc hinv i1 i2 i3 i4 i5 i6 h1 h2 h3 h4 h5 h6
   have hn8_eq : ∀ x, n8 x = deltaX4 (X1 x) (X2 x) (X3 x) (X4 x) (X5 x) (X6 x) := by
     intro x
     have hS := cycPerm_sumX_lax k hk x; rw [hperm] at hS; dsimp only at hS
@@ -597,8 +595,7 @@ theorem fold_lpDihBlock_lax {root : CBox6} {P : (Fin 6 → ℝ) → Prop}
         n17 := by
         simp only [evalLpFunI, evalLpFun, mk2]
         rw [show base + 16 = acc.length + ([n15, n14, n13] ++ coreOut).length from by simp [base,
-          coreOut],
-            get_head_lp n16 ([n15, n14, n13] ++ coreOut) acc]
+          coreOut], get_head_lp n16 ([n15, n14, n13] ++ coreOut) acc]
       have s18 : evalLpFunI (([n17, n16, n15, n14, n13] ++ coreOut) ++ acc) (mk2 2 18 (base + 17)) =
         some n18 := by
         simp only [evalLpFunI, evalLpFun, mk2]
@@ -606,10 +603,9 @@ theorem fold_lpDihBlock_lax {root : CBox6} {P : (Fin 6 → ℝ) → Prop}
             show base + 17 = acc.length + ([n16, n15, n14, n13] ++ coreOut).length from by simp
               [base, coreOut],
             get_head_lp n17 ([n16, n15, n14, n13] ++ coreOut) acc]
-      refine ⟨n18, [n17, n16, n15, n14, n13] ++ coreOut,
-        fold_cons_eq s13 (fold_cons_eq s14 (fold_cons_eq s15 (fold_cons_eq s16 (fold_cons_eq s17
-          (fold_cons_eq s18 rfl))))),
-        rfl, fun x hx hP => ?_⟩
+      refine ⟨n18, [n17, n16, n15, n14, n13] ++ coreOut, fold_cons_eq s13 (fold_cons_eq s14
+        (fold_cons_eq s15 (fold_cons_eq s16 (fold_cons_eq s17 (fold_cons_eq s18 rfl))))), rfl, fun
+        x hx hP => ?_⟩
       have htag1 : tag = 1 := by simpa using ht1
       have htlt : n12 x < 1 := by
         match k with
@@ -657,8 +653,7 @@ theorem fold_lpDihBlock_lax {root : CBox6} {P : (Fin 6 → ℝ) → Prop}
         n17 := by
         simp only [evalLpFunI, evalLpFun, mk2]
         rw [show base + 16 = acc.length + ([n15, n14, n13] ++ coreOut).length from by simp [base,
-          coreOut],
-            get_head_lp n16 ([n15, n14, n13] ++ coreOut) acc]
+          coreOut], get_head_lp n16 ([n15, n14, n13] ++ coreOut) acc]
       have s18 : evalLpFunI (([n17, n16, n15, n14, n13] ++ coreOut) ++ acc) (mk2 4 18 15) = some n18
         := by
         simp only [evalLpFunI, evalLpFun, mk2]
@@ -667,8 +662,7 @@ theorem fold_lpDihBlock_lax {root : CBox6} {P : (Fin 6 → ℝ) → Prop}
         (base + 17)) = some n19 := by
         simp only [evalLpFunI, evalLpFun, mk2]
         rw [show base + 18 = acc.length + ([n17, n16, n15, n14, n13] ++ coreOut).length from by simp
-          [base, coreOut],
-            get_head_lp n18 ([n17, n16, n15, n14, n13] ++ coreOut) acc,
+          [base, coreOut], get_head_lp n18 ([n17, n16, n15, n14, n13] ++ coreOut) acc,
             show base + 17 = acc.length + ([n16, n15, n14, n13] ++ coreOut).length from by simp
               [base, coreOut],
             get_in_m_lp [n18] ([n16, n15, n14, n13] ++ coreOut) acc n17]

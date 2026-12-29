@@ -178,14 +178,10 @@ theorem integral_sq_sub_condExp_add_measurable
       rfl
     have hcrossInt : Integrable (fun ω => (Y ω - C ω) * H ω) disorderLaw :=
       (hY.sub hC).integrable_mul hHLp
-    have hEq :
-        ∫ ω, (Y ω - B ω) ^ 2 ∂disorderLaw =
-          ∫ ω, ((Y ω - C ω) ^ 2 + H ω ^ 2 +
+    have hEq : ∫ ω, (Y ω - B ω) ^ 2 ∂disorderLaw = ∫ ω, ((Y ω - C ω) ^ 2 + H ω ^ 2 +
             2 * ((Y ω - C ω) * H ω)) ∂disorderLaw :=
       integral_congr_ae (Filter.Eventually.of_forall hpoint)
-    have hsplit :
-        (∫ ω, ((Y ω - C ω) ^ 2 + H ω ^ 2 +
-          2 * ((Y ω - C ω) * H ω)) ∂disorderLaw) =
+    have hsplit : (∫ ω, ((Y ω - C ω) ^ 2 + H ω ^ 2 + 2 * ((Y ω - C ω) * H ω)) ∂disorderLaw) =
           (∫ ω, (Y ω - C ω) ^ 2 ∂disorderLaw +
             ∫ ω, H ω ^ 2 ∂disorderLaw) +
             2 * ∫ ω, (Y ω - C ω) * H ω ∂disorderLaw := by
@@ -209,9 +205,7 @@ theorem integral_sq_sub_condExp_add_measurable
       have hDscale :
           ∫ ω, 2 * ((Y ω - C ω) * C ω) ∂disorderLaw =
             2 * ∫ ω, (Y ω - C ω) * C ω ∂disorderLaw := integral_const_mul _ _
-      have hDecomp :
-          ∫ ω, Y ω ^ 2 ∂disorderLaw =
-            (∫ ω, (Y ω - C ω) ^ 2 ∂disorderLaw +
+      have hDecomp : ∫ ω, Y ω ^ 2 ∂disorderLaw = (∫ ω, (Y ω - C ω) ^ 2 ∂disorderLaw +
               ∫ ω, C ω ^ 2 ∂disorderLaw) +
               2 * ∫ ω, (Y ω - C ω) * C ω ∂disorderLaw := by
         calc

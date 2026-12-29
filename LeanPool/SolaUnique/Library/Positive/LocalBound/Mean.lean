@@ -128,18 +128,15 @@ private theorem rpow_mean_radius_cancel {r c A K M γ P q C₃ : ℝ} {n : ℕ}
 `{|y - x| ≤ 2r} ⊆ Q`, `v₊^q` is integrable on `B(x, 2r)` and
 `ess sup_{B(x, r)} v₊ ≤ C (⨍_{B(x, 2r)} v₊^q)^{1/q}`. -/
 theorem essSup_posPart_le_small_rpow_mean (n : ℕ) (p κ q : ℝ) (hp : 2 < p ∧ p < (n : ℝ))
-    (hκ : 1 ≤ κ) (hq : 0 < q ∧ q ≤ 1) :
-    ∃ C : ℝ, 1 ≤ C ∧ ∀ (Q : TopologicalSpace.Opens (Fin n → ℝ))
-      (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (ν : ℝ), 0 < ν →
-      StructureOn Q p ν (κ * ν) b →
-      ∀ (v : (Fin n → ℝ) → ℝ) (G : (Fin n → ℝ) → (Fin n → ℝ)), IsSubsolution Q p b v G →
-      ∀ (x : Fin n → ℝ) (r : ℝ), 0 < r →
-        {y : Fin n → ℝ | len (y - x) ≤ 2 * r} ⊆ (Q : Set (Fin n → ℝ)) →
-        IntegrableOn (fun y => max (v y) 0 ^ q) (euclidBall x (2 * r) : Set (Fin n → ℝ)) volume ∧
-          essSup (fun y => ((max (v y) 0 : ℝ) : EReal))
-              (volume.restrict (euclidBall x r : Set (Fin n → ℝ))) ≤
-            ((C * (⨍ y in (euclidBall x (2 * r) : Set (Fin n → ℝ)), max (v y) 0 ^ q) ^ (1 / q) :
-              ℝ) : EReal) := by
+    (hκ : 1 ≤ κ) (hq : 0 < q ∧ q ≤ 1) : ∃ C : ℝ, 1 ≤ C ∧ ∀
+    (Q : TopologicalSpace.Opens (Fin n → ℝ)) (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
+    (ν : ℝ), 0 < ν → StructureOn Q p ν (κ * ν) b → ∀ (v : (Fin n → ℝ) → ℝ)
+    (G : (Fin n → ℝ) → (Fin n → ℝ)), IsSubsolution Q p b v G → ∀ (x : Fin n → ℝ) (r : ℝ), 0 < r →
+    {y : Fin n → ℝ | len (y - x) ≤ 2 * r} ⊆ (Q : Set (Fin n → ℝ)) → IntegrableOn
+    (fun y => max (v y) 0 ^ q) (euclidBall x (2 * r) : Set (Fin n → ℝ)) volume ∧ essSup
+    (fun y => ((max (v y) 0 : ℝ) : EReal)) (volume.restrict (euclidBall x r : Set (Fin n → ℝ))) ≤
+    ((C * (⨍ y in (euclidBall x (2 * r) : Set (Fin n → ℝ)), max (v y) 0 ^ q) ^ (1 / q) : ℝ) :
+    EReal) := by
   obtain ⟨hp2, hpn⟩ := hp
   obtain ⟨hq0, hq1⟩ := hq
   have hp1 : 1 < p := by linarith
@@ -166,15 +163,11 @@ theorem essSup_posPart_le_small_rpow_mean (n : ℕ) (p κ q : ℝ) (hp : 2 < p �
   have hballmono : ∀ s t : ℝ, s ≤ t →
       (euclidBall x s : Set (Fin n → ℝ)) ⊆ euclidBall x t := fun s t h y hy =>
     show len (y - x) < t from lt_of_lt_of_le (show len (y - x) < s from hy) h
-  have hU3' : ∀ ρ σ : ℝ, 0 < ρ → ρ < σ → σ ≤ 2 * r →
-      IntegrableOn (fun y => max (v y) 0 ^ p) (euclidBall x σ : Set (Fin n → ℝ)) volume ∧
-        essSup (fun y => ((max (v y) 0 : ℝ) : EReal))
-            (volume.restrict (euclidBall x ρ : Set (Fin n → ℝ))) ≤
-          ((C₃ * (σ / (σ - ρ)) ^ γ *
-            (⨍ y in (euclidBall x σ : Set (Fin n → ℝ)), max (v y) 0 ^ p) ^ (1 / p) : ℝ) :
-              EReal) :=
-    fun ρ σ hρ hρσ hσ => hU3 Q b ν hν hSt v G hsub x ρ σ hρ hρσ
-      (fun y hy => hQ (le_trans hy hσ))
+  have hU3' : ∀ ρ σ : ℝ, 0 < ρ → ρ < σ → σ ≤ 2 * r → IntegrableOn (fun y => max (v y) 0 ^ p)
+    (euclidBall x σ : Set (Fin n → ℝ)) volume ∧ essSup (fun y => ((max (v y) 0 : ℝ) : EReal))
+    (volume.restrict (euclidBall x ρ : Set (Fin n → ℝ))) ≤ ((C₃ * (σ / (σ - ρ)) ^ γ *
+    (⨍ y in (euclidBall x σ : Set (Fin n → ℝ)), max (v y) 0 ^ p) ^ (1 / p) : ℝ) : EReal) := fun ρ
+    σ hρ hρσ hσ => hU3 Q b ν hν hSt v G hsub x ρ σ hρ hρσ (fun y hy => hQ (le_trans hy hσ))
   have hav0p (s : ℝ) : 0 ≤ ⨍ y in (euclidBall x s : Set (Fin n → ℝ)), max (v y) 0 ^ p :=
     setAverage_nonneg_of_forall fun y => Real.rpow_nonneg (le_max_right _ _) _
   have hbd0 : ∀ ρ σ : ℝ, 0 < ρ → ρ < σ → 0 ≤ C₃ * (σ / (σ - ρ)) ^ γ *
@@ -226,9 +219,8 @@ theorem essSup_posPart_le_small_rpow_mean (n : ℕ) (p κ q : ℝ) (hp : 2 < p �
     rintro _ ⟨s, ⟨hs1, hs2⟩, rfl⟩
     obtain ⟨-, hb⟩ := hU3' s (2 * r) (by linarith) (by linarith) le_rfl
     rw [← hE] at hb
-    have h4 : (2 * r / (2 * r - s)) ^ γ ≤ 4 ^ γ :=
-      Real.rpow_le_rpow (div_nonneg (by linarith) (by linarith))
-        ((div_le_iff₀ (by linarith)).2 (by linarith)) hγ.le
+    have h4 : (2 * r / (2 * r - s)) ^ γ ≤ 4 ^ γ := Real.rpow_le_rpow
+      (div_nonneg (by linarith) (by linarith)) ((div_le_iff₀ (by linarith)).2 (by linarith)) hγ.le
     rw [hZ]
     refine (PLaplace.max_toReal_le (hbd0 s (2 * r) (by linarith) (by linarith)) hb).trans ?_
     exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left h4 hC₃0)
@@ -273,9 +265,8 @@ theorem essSup_posPart_le_small_rpow_mean (n : ℕ) (p κ q : ℝ) (hp : 2 < p �
         calc max (v y) 0 ^ p = max (v y) 0 ^ (p - q) * max (v y) 0 ^ q := by
               rw [← Real.rpow_add' ht (by linarith)]
               ring_nf
-          _ ≤ Z σ ^ (p - q) * max (v y) 0 ^ q :=
-              mul_le_mul_of_nonneg_right (Real.rpow_le_rpow ht hy (by linarith))
-                (Real.rpow_nonneg ht _)
+          _ ≤ Z σ ^ (p - q) * max (v y) 0 ^ q := mul_le_mul_of_nonneg_right
+              (Real.rpow_le_rpow ht hy (by linarith)) (Real.rpow_nonneg ht _)
       have h2 : ∫ y in (euclidBall x σ : Set (Fin n → ℝ)), max (v y) 0 ^ q ≤
           volume.real (euclidBall x (2 * r) : Set (Fin n → ℝ)) * M := by
         rw [← hIM]

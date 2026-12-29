@@ -243,20 +243,16 @@ theorem slabSmoothedProduct_sub_slabProduct_sq_small_of (ϑ : ℝ)
     {s t u : ℝ} (hs : 0 ≤ s) (hst : s < t) (_htu : t < u)
     (Φ : C_c(Plane × Plane, ℝ)) (w : Plane → ℝ)
     (hw : ContDiff ℝ (⊤ : ℕ∞) w) (hwc : HasCompactSupport w)
-    (hw0 : ∀ x, 0 ≤ w x) (hw1 : ∫ x, w x = 1) {v : ℝ} (hv : 0 < v)
-    (hvu : t + v < u) :
+    (hw0 : ∀ x, 0 ≤ w x) (hw1 : ∫ x, w x = 1) {v : ℝ} (hv : 0 < v) (hvu : t + v < u) :
     ∀ ε > 0, ∃ η > 0, ∀ e : ℝ, 0 < e → e < η → ∀ᶠ N : ℕ in atTop,
       ∫ ω, (kernelProductPairing (polymerMeasure ϑ N s t ω)
-          (fun a b => ∫ y, e⁻¹ ^ 2 * w (e⁻¹ • (a - y)) *
-            slabMeanKernel ϑ N t (t + v) y b)
+          (fun a b => ∫ y, e⁻¹ ^ 2 * w (e⁻¹ • (a - y)) * slabMeanKernel ϑ N t (t + v) y b)
           (polymerMeasure ϑ N (t + v) u ω) Φ -
-        kernelProductPairing (polymerMeasure ϑ N s t ω)
-          (slabMeanKernel ϑ N t (t + v))
+        kernelProductPairing (polymerMeasure ϑ N s t ω) (slabMeanKernel ϑ N t (t + v))
           (polymerMeasure ϑ N (t + v) u ω) Φ) ^ 2 ∂disorderLaw ≤ ε := by
   classical
   intro ε hε
-  obtain ⟨Cmass, hCmass, hmass⟩ :=
-    eventually_slabOuterEndpointMassProduct_sq_bound ϑ hs hst
+  obtain ⟨Cmass, hCmass, hmass⟩ := eventually_slabOuterEndpointMassProduct_sq_bound ϑ hs hst
       (by linarith : t < t + v) hvu Φ
   obtain ⟨M, hM, hΦ⟩ := exists_nonneg_slab_test_bound Φ
   let δ := Real.sqrt ε / ((M + 1) * Real.sqrt Cmass)
@@ -265,16 +261,14 @@ theorem slabSmoothedProduct_sub_slabProduct_sq_small_of (ϑ : ℝ)
     apply div_pos (Real.sqrt_pos.2 hε)
     positivity
   have hcoeff := slab_approximation_coefficient_le hM hε hCmass
-  obtain ⟨η₀, hη₀, hclose⟩ :=
-    tendsto_slabSmoothedConnector_sub_slabMeanKernel_uniform ϑ
+  obtain ⟨η₀, hη₀, hclose⟩ := tendsto_slabSmoothedConnector_sub_slabMeanKernel_uniform ϑ
       (le_trans hs hst.le) hv w hw.continuous hwc hw0 hw1 δ hδ
   let η := min η₀ 1
   have hη : 0 < η := lt_min hη₀ one_pos
   obtain ⟨Cs, cs, hcs, hsmoothed⟩ :=
     exists_slabSmoothedConnector_gaussianBound ϑ (le_trans hs hst.le) hv
       w hw.continuous hwc hw0 hw1
-  obtain ⟨Cr, cr, hcr, hraw⟩ :=
-    exists_slabMeanKernel_gaussianBound ϑ (le_trans hs hst.le) hv
+  obtain ⟨Cr, cr, hcr, hraw⟩ := exists_slabMeanKernel_gaussianBound ϑ (le_trans hs hst.le) hv
   have hCs : 0 ≤ Cs := by
     have h := hsmoothed 1 one_pos (by norm_num) 0 (0 : Plane) (0 : Plane)
     simpa using (abs_nonneg _).trans h
@@ -294,29 +288,24 @@ theorem slabSmoothedProduct_sub_slabProduct_sq_small_of (ϑ : ℝ)
   have huniform := hclose e he heη₀
   filter_upwards [hmass, huniform] with N hmassN huniformN
   have hleftInt : Integrable (fun ω =>
-      (((polymerMeasure ϑ N s t ω
-          ((Prod.fst '' tsupport Φ) ×ˢ (Set.univ : Set Plane))).toReal) *
+      (((polymerMeasure ϑ N s t ω ((Prod.fst '' tsupport Φ) ×ˢ (Set.univ : Set Plane))).toReal) *
         ((polymerMeasure ϑ N (t + v) u ω
           ((Set.univ : Set Plane) ×ˢ (Prod.snd '' tsupport Φ))).toReal)) ^ 2)
       disorderLaw := by simpa using hmassN.1
-  have hleftBound : ∫ ω,
-      (((polymerMeasure ϑ N s t ω
+  have hleftBound : ∫ ω, (((polymerMeasure ϑ N s t ω
           ((Prod.fst '' tsupport Φ) ×ˢ (Set.univ : Set Plane))).toReal) *
         ((polymerMeasure ϑ N (t + v) u ω
           ((Set.univ : Set Plane) ×ˢ (Prod.snd '' tsupport Φ))).toReal)) ^ 2
       ∂disorderLaw ≤ Cmass := by simpa using hmassN.2
   let X : Disorder → ℝ := fun ω =>
-    (polymerMeasure ϑ N s t ω
-      ((Prod.fst '' tsupport Φ) ×ˢ (Set.univ : Set Plane))).toReal
+    (polymerMeasure ϑ N s t ω ((Prod.fst '' tsupport Φ) ×ˢ (Set.univ : Set Plane))).toReal
   let Y : Disorder → ℝ := fun ω =>
-    (polymerMeasure ϑ N (t + v) u ω
-      ((Set.univ : Set Plane) ×ˢ (Prod.snd '' tsupport Φ))).toReal
+    (polymerMeasure ϑ N (t + v) u ω ((Set.univ : Set Plane) ×ˢ (Prod.snd '' tsupport Φ))).toReal
   let E : Disorder → ℝ := fun ω =>
     (kernelProductPairing (polymerMeasure ϑ N s t ω)
         (fun a b => ∫ y, we (a - y) * slabMeanKernel ϑ N t (t + v) y b)
         (polymerMeasure ϑ N (t + v) u ω) Φ -
-      kernelProductPairing (polymerMeasure ϑ N s t ω)
-        (slabMeanKernel ϑ N t (t + v))
+      kernelProductPairing (polymerMeasure ϑ N s t ω) (slabMeanKernel ϑ N t (t + v))
         (polymerMeasure ϑ N (t + v) u ω) Φ) ^ 2
   have hEint : Integrable E disorderLaw := by
     dsimp [E]
@@ -324,8 +313,7 @@ theorem slabSmoothedProduct_sub_slabProduct_sq_small_of (ϑ : ℝ)
       ϑ N hs hst Φ w hw.continuous hwc hv hvu he
   have hmassInt : Integrable (fun ω => (X ω * Y ω) ^ 2) disorderLaw := by
     simpa [X, Y] using hleftInt
-  have hmassBound : ∫ ω, (X ω * Y ω) ^ 2 ∂disorderLaw ≤ Cmass := by
-    simpa [X, Y] using hleftBound
+  have hmassBound : ∫ ω, (X ω * Y ω) ^ 2 ∂disorderLaw ≤ Cmass := by simpa [X, Y] using hleftBound
   have hrightInt : Integrable (fun ω => (M * δ) ^ 2 * (X ω * Y ω) ^ 2)
       disorderLaw := hmassInt.const_mul _
   have hrightBound : ∫ ω, (M * δ) ^ 2 * (X ω * Y ω) ^ 2 ∂disorderLaw ≤ ε := by
@@ -378,15 +366,13 @@ theorem slabSmoothedProduct_sub_slabProduct_sq_small_of (ϑ : ℝ)
         funext p
         rfl
       have hbase : Measurable (fun p : Plane × Plane =>
-          (N : ℝ) / 4 * Critical2DKPZ.srwKernel m
-            (latticePoint N p.2 - latticePoint N p.1)) := by
+          (N : ℝ) / 4 * Critical2DKPZ.srwKernel m (latticePoint N p.2 - latticePoint N p.1)) := by
         convert (measurable_of_countable (fun z : Site × Site =>
           (N : ℝ) / 4 * Critical2DKPZ.srwKernel m (z.2 - z.1))).comp hsites using 1
         funext p
         rfl
       have heq : (fun p : Plane × Plane => κr p.1 p.2) = fun p =>
-          (N : ℝ) / 4 * Critical2DKPZ.srwKernel m
-            (latticePoint N p.2 - latticePoint N p.1) := by
+          (N : ℝ) / 4 * Critical2DKPZ.srwKernel m (latticePoint N p.2 - latticePoint N p.1) := by
         funext p
         exact slabMeanKernel_eq_srwKernel ϑ N t (t + v) p.1 p.2
       rw [heq]
@@ -397,8 +383,7 @@ theorem slabSmoothedProduct_sub_slabProduct_sq_small_of (ϑ : ℝ)
           simpa [κs, we] using hsmoothed e he heone N a b
         _ ≤ Cs := by
           calc
-            _ ≤ Cs * 1 := mul_le_mul_of_nonneg_left
-              (Real.exp_le_one_iff.mpr
+            _ ≤ Cs * 1 := mul_le_mul_of_nonneg_left (Real.exp_le_one_iff.mpr
                 (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hcs.le) (sq_nonneg _))) hCs
             _ = Cs := by ring
     have hCrbound (a b : Plane) : |κr a b| ≤ Cr := by
@@ -406,8 +391,7 @@ theorem slabSmoothedProduct_sub_slabProduct_sq_small_of (ϑ : ℝ)
         |κr a b| ≤ Cr * Real.exp (-cr * ‖b - a‖ ^ 2) := by simpa [κr] using hraw N a b
         _ ≤ Cr := by
           calc
-            _ ≤ Cr * 1 := mul_le_mul_of_nonneg_left
-              (Real.exp_le_one_iff.mpr
+            _ ≤ Cr * 1 := mul_le_mul_of_nonneg_left (Real.exp_le_one_iff.mpr
                 (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hcr.le) (sq_nonneg _))) hCr
             _ = Cr := by ring
     have hclose' (a b : Plane) : |κs a b - κr a b| ≤ δ := by

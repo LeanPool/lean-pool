@@ -345,13 +345,11 @@ private theorem separate_sum_condOutside {I : Type} [Fintype I] (F : Measure ℝ
 
 open scoped Classical in
 private theorem separate_failure_cover (P : Measure (Config 1)) (μ : PtNorm 1)
-    {j₁ j₂ C t H lam h : ℝ} {n M m s N : ℕ} {a : ℤ}
-    (Ed : Set (Edge 1)) (f : Vertex 1 → Vertex 1 → Config 1 → ℝ)
-    (ok : Vertex 1 → Vertex 1 → Config 1 → Prop)
-    (hn₀ : (0 : ℝ) < n) (hM : (0 : ℝ) < M) (hs : 0 < s)
-    (hslo : (n : ℝ) / (2 * M) ≤ s) (hshi : (s : ℝ) ≤ (n : ℝ) / M)
-    (hj₁' : 1 / 4 + 1 / (M : ℝ) < j₁) (hj₂' : j₂ < 3 / 4 - 1 / (M : ℝ))
-    (hH₁ : 1 ≤ H) (hN : 100 * C * H ^ (2 : ℕ) < (N : ℝ)) :
+    {j₁ j₂ C t H lam h : ℝ} {n M m s N : ℕ} {a : ℤ} (Ed : Set (Edge 1))
+    (f : Vertex 1 → Vertex 1 → Config 1 → ℝ) (ok : Vertex 1 → Vertex 1 → Config 1 → Prop)
+    (hn₀ : (0 : ℝ) < n) (hM : (0 : ℝ) < M) (hs : 0 < s) (hslo : (n : ℝ) / (2 * M) ≤ s)
+    (hshi : (s : ℝ) ≤ (n : ℝ) / M) (hj₁' : 1 / 4 + 1 / (M : ℝ) < j₁)
+    (hj₂' : j₂ < 3 / 4 - 1 / (M : ℝ)) (hH₁ : 1 ≤ H) (hN : 100 * C * H ^ (2 : ℕ) < (N : ℝ)) :
     let W := scaleW μ n t
     let Q := scaleR μ n t
     let R := W / (10 * H * scaleW μ s t)
@@ -373,26 +371,22 @@ private theorem separate_failure_cover (P : Measure (Config 1)) (μ : PtNorm 1)
     let avail (k : ι) (ω : Config 1) := adm ω (src k) (tgt k) (wk k)
     let cost (k : ι) (ω : Config 1) := val ω (src k) (tgt k) (wk k)
     let U := separateInf avail cost
-    (∀ᵐ ω ∂P, (∀ k, avail k ω → U ω ≤ cost k ω) ∧
-      ∃ k, avail k ω ∧ cost k ω = U ω) →
+    (∀ᵐ ω ∂P, (∀ k, avail k ω → U ω ≤ cost k ω) ∧ ∃ k, avail k ω ∧ cost k ω = U ω) →
     let I := Fin (2 * M) × Fin (2 * N + 1)
     let b (i : I) : ℤ := a + (i.1.val * s : ℕ)
     let Center (i : I) : ℝ := h + ((i.2.val : ℝ) - N) * δ
-    let Inside (i : I) : Prop := (a : ℝ) + n / 4 < b i ∧
-      ((b i + (s : ℤ) : ℤ) : ℝ) < a + 3 * n / 4
+    let Inside (i : I) : Prop := (a : ℝ) + n / 4 < b i ∧ ((b i + (s : ℤ) : ℤ) : ℝ) < a + 3 * n / 4
     let S (i : I) := bandBox t (Center i) (b i) s (2 * R * scaleW μ s t)
     let avoids (i : I) (k : ι) (ω : Config 1) :=
       avail k ω ∧ ∀ d ∈ (wk k).darts, (⟨d.edge, d.edge_mem⟩ : Edge 1) ∉ S i
     let Z (i : I) := separateInf (avoids i) cost
     let E (i : I) : Set (Config 1) :=
       if Inside i then compareWitnessEvent wk avail cost U (Z i) μ t (Center i) R d₀ (b i) s else ∅
-    let Failure : Set (Config 1) :=
-      {ω | ∃ (x y x' y' z z' : Vertex 1) (π : (latticeGraph 1).Walk x y)
-            (π' : (latticeGraph 1).Walk x' y'),
-          adm ω x y π ∧ adm ω x' y' π' ∧
-          (∀ (x'' y'' : Vertex 1) (π'' : (latticeGraph 1).Walk x'' y''), adm ω x'' y'' π'' →
-            val ω x y π ≤ val ω x'' y'' π'' + lam * scaleR μ n t ∧
-            val ω x' y' π' ≤ val ω x'' y'' π'' + lam * scaleR μ n t) ∧
+    let Failure : Set (Config 1) := {ω | ∃ (x y x' y' z z' : Vertex 1)
+      (π : (latticeGraph 1).Walk x y) (π' : (latticeGraph 1).Walk x' y'), adm ω x y π ∧ adm ω x'
+      y' π' ∧ (∀ (x'' y'' : Vertex 1) (π'' : (latticeGraph 1).Walk x'' y''), adm ω x'' y'' π'' →
+      val ω x y π ≤ val ω x'' y'' π'' + lam * scaleR μ n t ∧ val ω x' y' π' ≤ val ω x'' y'' π'' +
+      lam * scaleR μ n t) ∧
           |lineOffset t h x| ≤ H * scaleW μ n t ∧ |lineOffset t h y| ≤ H * scaleW μ n t ∧
           |lineOffset t h x'| ≤ H * scaleW μ n t ∧ |lineOffset t h y'| ≤ H * scaleW μ n t ∧
           reducedCost μ t (deriv (slopeCost μ) t) ω π ≤ H * scaleR μ n t ∧
@@ -415,8 +409,7 @@ private theorem separate_failure_cover (P : Measure (Config 1)) (μ : PtNorm 1)
       a ≤ u.1 ∧ u.1 ≤ b₀ ∧ b₀ + (s : ℤ) ≤ v.1 ∧ v.1 ≤ a + (n : ℤ) := by
     have hh₁ : (u.1 : ℝ) ≤ b₀ := hρ.2.1.trans hbquarter.le
     have hh₂ : ((b₀ + (s : ℤ) : ℤ) : ℝ) ≤ v.1 := hkquarter.le.trans hρ.2.2.1
-    exact ⟨by exact_mod_cast hρ.1, by exact_mod_cast hh₁, by exact_mod_cast hh₂,
-      hρ.2.2.2.1⟩
+    exact ⟨by exact_mod_cast hρ.1, by exact_mod_cast hh₁, by exact_mod_cast hh₂, hρ.2.2.2.1⟩
   have hab : a ≤ b₀ := by
     have hh : (a : ℝ) ≤ b₀ := by linarith only [hn₀, hbquarter]
     exact_mod_cast hh
@@ -467,8 +460,7 @@ private theorem separate_failure_cover (P : Measure (Config 1)) (μ : PtNorm 1)
     rw [hoff, hoff]
     congr 1
     ring
-  have hnear (w : Vertex 1) (hw : w ∈ π.support)
-      (hbw : b₀ ≤ w.1) (hwb : w.1 ≤ b₀ + s) :
+  have hnear (w : Vertex 1) (hw : w ∈ π.support) (hbw : b₀ ≤ w.1) (hwb : w.1 ≤ b₀ + s) :
       |lineOffset t (Center i) w| ≤ R * scaleW μ s t := by
     have hcl := hclose hz hzBand hctrlπ.2.2 w hw hbw hwb
     have htri := abs_sub_le (lineOffset t (Center i) w) (lineOffset t (Center i) z) 0
@@ -483,8 +475,7 @@ private theorem separate_failure_cover (P : Measure (Config 1)) (μ : PtNorm 1)
     rw [heq]
     exact hsep
   have hδeq : W / H = 100 * δ := by dsimp [δ]; field_simp
-  have hfar (w : Vertex 1) (hw : w ∈ π'.support)
-      (hbw : b₀ ≤ w.1) (hwb : w.1 ≤ b₀ + s) :
+  have hfar (w : Vertex 1) (hw : w ∈ π'.support) (hbw : b₀ ≤ w.1) (hwb : w.1 ≤ b₀ + s) :
       2 * R * scaleW μ s t < |lineOffset t (Center i) w| := by
     have hcl := hclose hz' hzBand' hctrlπ'.2.2 w hw hbw hwb
     have htri₁ := abs_sub_le (lineOffset t (Center i) z) 0 (lineOffset t (Center i) z')

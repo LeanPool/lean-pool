@@ -819,12 +819,9 @@ theorem evalNegSin11Rhazim0_encl {b : CBox6} (Lc0 : QR) (Ly : Fin 6 → QR) (rem
         partial1_mul ((hL_cd x).of_le (by norm_num)) ((hir_cd x hx).of_le (by norm_num)) i,
         hL_p1, hir_p1 i x hx]
     by_cases hi : i = 0 <;> simp [hi] <;> ring
-  have ht_p2 : ∀ j i x, boxMemV2 b x →
-      partial2 j i tF x =
+  have ht_p2 : ∀ j i x, boxMemV2 b x → partial2 j i tF x =
         (if i = 0 ∧ j = 0 then L x * ((sR * sR) * (((rho (x 0))⁻¹ * (rho (x 0))⁻¹) * (rho (x 0))⁻¹)
-          +
-                                      (sR * sR) * (((rho (x 0))⁻¹ * (rho (x 0))⁻¹) * (rho (x 0))⁻¹))
-                                        +
+          + (sR * sR) * (((rho (x 0))⁻¹ * (rho (x 0))⁻¹) * (rho (x 0))⁻¹)) +
           (gR 0 * (-(sR * ((rho (x 0))⁻¹ * (rho (x 0))⁻¹))) + gR 0 * (-(sR * ((rho (x 0))⁻¹ * (rho
             (x 0))⁻¹))))
          else if j = 0 then gR i * (-(sR * ((rho (x 0))⁻¹ * (rho (x 0))⁻¹)))
@@ -832,8 +829,7 @@ theorem evalNegSin11Rhazim0_encl {b : CBox6} (Lc0 : QR) (Ly : Fin 6 → QR) (rem
          else 0) := fun j i x hx => by
     rw [show tF = fun y => L y * (rho (y 0))⁻¹ - Real.pi / 2 from rfl,
         partial2_sub ((hL_cd x).mul (hir_cd x hx)) contDiffAt_const j i,
-        partial2ConstLp, sub_zero,
-        partial2_mul (hL_cd x) (hir_cd x hx) j i,
+        partial2ConstLp, sub_zero, partial2_mul (hL_cd x) (hir_cd x hx) j i,
         hL_p1, hL_p1, hL_p2, hir_p1 i x hx, hir_p1 j x hx, hir_p2 j i x hx]
     by_cases hi : i = 0 <;> by_cases hj : j = 0 <;> simp [hi, hj] <;> ring
   set irB2 := siMul56K irB irB
@@ -846,8 +842,7 @@ theorem evalNegSin11Rhazim0_encl {b : CBox6} (Lc0 : QR) (Ly : Fin 6 → QR) (rem
     hx =>
     siMemNegK (siMemMul56K lRhoSlope_mem (siMemMul56K (hirB_m x hx) (hirB_m x hx)))
   have hir2B_m : ∀ x, boxMemV2 b x → siMem ir2B ((sR * sR) * (((rho (x 0))⁻¹ * (rho (x 0))⁻¹) * (rho
-    (x 0))⁻¹) +
-      (sR * sR) * (((rho (x 0))⁻¹ * (rho (x 0))⁻¹) * (rho (x 0))⁻¹)) := fun x hx =>
+    (x 0))⁻¹) + (sR * sR) * (((rho (x 0))⁻¹ * (rho (x 0))⁻¹) * (rho (x 0))⁻¹)) := fun x hx =>
     siMemDblK (siMemMul56K (siMemMul56K lRhoSlope_mem lRhoSlope_mem)
       (siMemMul56K (siMemMul56K (hirB_m x hx) (hirB_m x hx)) (hirB_m x hx)))
   let gLv := siAddK (siPackQR56K Lc0)
@@ -856,19 +851,15 @@ theorem evalNegSin11Rhazim0_encl {b : CBox6} (Lc0 : QR) (Ly : Fin 6 → QR) (rem
             (siAddK (siAddK (siMul56K box.c.c3 (gI 3)) (siMul56K box.c.c4 (gI 4))) (siMul56K
               box.c.c5 (gI 5))))
   let gLr := Nat.add (Nat.add (Nat.add (ztMulL (ziAbsL (gI 0)) box.w.w0) (ztMulL (ziAbsL (gI 1))
-    box.w.w1))
-                             (Nat.add (ztMulL (ziAbsL (gI 2)) box.w.w2) (ztMulL (ziAbsL (gI 3))
-                               box.w.w3)))
+    box.w.w1)) (Nat.add (ztMulL (ziAbsL (gI 2)) box.w.w2) (ztMulL (ziAbsL (gI 3)) box.w.w3)))
                     (Nat.add (ztMulL (ziAbsL (gI 4)) box.w.w4) (ztMulL (ziAbsL (gI 5)) box.w.w5))
   let gLB := ziInfL gLv gLr
-  let tA : AJ :=
-    ⟨siSubK (siMul56K gLv irV) lPi2,
+  let tA : AJ := ⟨siSubK (siMul56K gLv irV) lPi2,
      ⟨siAddK (siMul56K (gI 0) irV) (siMul56K gLv ir1V), siMul56K (gI 1) irV, siMul56K (gI 2) irV,
       siMul56K (gI 3) irV, siMul56K (gI 4) irV, siMul56K (gI 5) irV⟩,
      ⟨siAddK (siMul56K gLB ir2B) (siDblK (siMul56K (gI 0) ir1B)),
       siMul56K (gI 1) ir1B, .zero, siMul56K (gI 2) ir1B, .zero, .zero,
-      siMul56K (gI 3) ir1B, .zero, .zero, .zero,
-      siMul56K (gI 4) ir1B, .zero, .zero, .zero, .zero,
+      siMul56K (gI 3) ir1B, .zero, .zero, .zero, siMul56K (gI 4) ir1B, .zero, .zero, .zero, .zero,
       siMul56K (gI 5) ir1B, .zero, .zero, .zero, .zero, .zero⟩⟩
   have hm := sBoxOk_mid_mem hb
   have htA : AEncl b tF tA := by
@@ -900,22 +891,19 @@ theorem evalNegSin11Rhazim0_encl {b : CBox6} (Lc0 : QR) (Ly : Fin 6 → QR) (rem
             fin_cases i <;> fin_cases j <;>
               first | exact absurd rfl hi0 | exact absurd rfl hj0 | rfl
           rw [hE]; simp only [hi0, hj0, and_false, ↓reduceIte]; exact siMem_zero
-  have htVB_eq : (aCalcVBPBL box tA).1 =
-      ziInfL tA.v (Nat.add (Nat.add (Nat.add (Nat.add (ztMulL (ziAbsL tA.g.g0) box.w.w0) (ztMulL
-        (ziAbsL tA.g.g1) box.w.w1))
-        (Nat.add (ztMulL (ziAbsL tA.g.g2) box.w.w2) (ztMulL (ziAbsL tA.g.g3) box.w.w3)))
-        (Nat.add (ztMulL (ziAbsL tA.g.g4) box.w.w4) (ztMulL (ziAbsL tA.g.g5) box.w.w5)))
-        (Nat.shiftRight (Nat.add (Nat.add (Nat.add (Nat.add
-          (ztMulL (Nat.add (Nat.add (Nat.add (ztMulL (ziAbsL tA.h.h00) box.w.w0) (ztMulL (ziAbsL
-            tA.h.h10) box.w.w1))
-            (Nat.add (ztMulL (ziAbsL tA.h.h20) box.w.w2) (ztMulL (ziAbsL tA.h.h30) box.w.w3)))
-            (Nat.add (ztMulL (ziAbsL tA.h.h40) box.w.w4) (ztMulL (ziAbsL tA.h.h50) box.w.w5)))
-              box.w.w0)
-          (ztMulL (ztMulL (ziAbsL tA.h.h10) box.w.w0) box.w.w1))
-          (Nat.add (ztMulL (ztMulL (ziAbsL tA.h.h20) box.w.w0) box.w.w2) (ztMulL (ztMulL (ziAbsL
-            tA.h.h30) box.w.w0) box.w.w3)))
-          (Nat.add (ztMulL (ztMulL (ziAbsL tA.h.h40) box.w.w0) box.w.w4) (ztMulL (ztMulL (ziAbsL
-            tA.h.h50) box.w.w0) box.w.w5))) 1) 1)) := by
+  have htVB_eq : (aCalcVBPBL box tA).1 = ziInfL tA.v (Nat.add (Nat.add (Nat.add
+      (Nat.add (ztMulL (ziAbsL tA.g.g0) box.w.w0) (ztMulL (ziAbsL tA.g.g1) box.w.w1))
+      (Nat.add (ztMulL (ziAbsL tA.g.g2) box.w.w2) (ztMulL (ziAbsL tA.g.g3) box.w.w3)))
+      (Nat.add (ztMulL (ziAbsL tA.g.g4) box.w.w4) (ztMulL (ziAbsL tA.g.g5) box.w.w5)))
+      (Nat.shiftRight (Nat.add (Nat.add (Nat.add (Nat.add (ztMulL (Nat.add (Nat.add
+      (Nat.add (ztMulL (ziAbsL tA.h.h00) box.w.w0) (ztMulL (ziAbsL tA.h.h10) box.w.w1))
+      (Nat.add (ztMulL (ziAbsL tA.h.h20) box.w.w2) (ztMulL (ziAbsL tA.h.h30) box.w.w3)))
+      (Nat.add (ztMulL (ziAbsL tA.h.h40) box.w.w4) (ztMulL (ziAbsL tA.h.h50) box.w.w5))) box.w.w0)
+      (ztMulL (ztMulL (ziAbsL tA.h.h10) box.w.w0) box.w.w1)) (Nat.add
+      (ztMulL (ztMulL (ziAbsL tA.h.h20) box.w.w0) box.w.w2)
+      (ztMulL (ztMulL (ziAbsL tA.h.h30) box.w.w0) box.w.w3))) (Nat.add
+      (ztMulL (ztMulL (ziAbsL tA.h.h40) box.w.w0) box.w.w4)
+      (ztMulL (ztMulL (ziAbsL tA.h.h50) box.w.w0) box.w.w5))) 1) 1)) := by
     let z0 : SI := .zero
     have hz : ziAbsL z0 = 0 := rfl
     have hm0 : ∀ w, ztMulL 0 w = 0 := fun w => rfl
@@ -2570,8 +2558,7 @@ private theorem mkDeltaAJ_encl_core {b : CBox6} (hv : boxValidB b.lo b.hi = true
       X5) := by
   let Yf : Fin 6 → SI := fun | 0 => Y0 | 1 => Y1 | 2 => Y2 | 3 => Y3 | 4 => Y4 | 5 => Y5
   let Xf : Fin 6 → SI := fun | 0 => X0 | 1 => X1 | 2 => X2 | 3 => X3 | 4 => X4 | 5 => X5
-  have hcd : ∀ x, ContDiffAt ℝ 2 deltaXY x := fun x => by
-    unfold deltaXY deltaX; fun_prop
+  have hcd : ∀ x, ContDiffAt ℝ 2 deltaXY x := fun x => by unfold deltaXY deltaX; fun_prop
   refine ⟨hv, fun x _ => hcd x, ?_, ?_, ?_⟩
   · have a1 := siMemSubK (siMemAddK (hxc 1) (hxc 2)) (hxc 3)
     have a2 := siMemSubK (siMemAddK (hxc 0) (hxc 2)) (hxc 4)
@@ -2598,22 +2585,20 @@ private theorem mkDeltaAJ_encl_core {b : CBox6} (hv : boxValidB b.lo b.hi = true
       intro a b' _ _ _ hs hr; rw [hr]
       have h := siMemMul56K (siMemDblK (siMemDblK (siMemMul56K (hY a ξ hξ) (hY b' ξ hξ)))) hs
       convert h using 1; ring
-    have hmkD : ∀ (p a b' c d e f' : Fin 6), p = d →
-        (∀ y, dXPartY p.val y = deltaX4 (y a * y a) (y b' * y b') (y c * y c) (y d * y d) (y e * y
-          e) (y f' * y f')) →
-        ((if a = d then 2 * ξ a * ((ξ b' * ξ b' + ξ c * ξ c + ξ e * ξ e + ξ f' * ξ f') - (2 * (ξ a *
-          ξ a) + 2 * (ξ d * ξ d))) else 0) +
-         (if b' = d then 2 * ξ b' * (ξ a * ξ a + ξ e * ξ e - ξ c * ξ c) else 0) +
-         (if c = d then 2 * ξ c * (ξ a * ξ a + ξ f' * ξ f' - ξ b' * ξ b') else 0) +
-         (if d = d then 2 * ξ d * (-(2 * (ξ a * ξ a))) else 0) +
-         (if e = d then 2 * ξ e * (ξ a * ξ a + ξ b' * ξ b' - ξ f' * ξ f') else 0) +
-         (if f' = d then 2 * ξ f' * (ξ a * ξ a + ξ c * ξ c - ξ e * ξ e) else 0)) = 2 * ξ d * (-(2 *
-           (ξ a * ξ a))) →
-        siMem (siAddK (siDblK (siMul56K (siSubK (Xf e) (Xf c)) (siSubK (Xf b') (Xf f'))))
-                      (siMul56K (siDblK (Xf a))
-                                (siSubK (siAddK (siAddK (Xf b') (Xf c)) (siAddK (Xf e) (Xf f')))
-                                        (siAddK (Xf a) (siDblK (siAddK (siDblK (Xf d)) (Xf d)))))))
-              (partial1 p (fun y => (y p + y p) * dXPartY p.val y) ξ) := by
+    have hmkD : ∀ (p a b' c d e f' : Fin 6), p = d → (∀ y, dXPartY p.val y = deltaX4 (y a * y a)
+        (y b' * y b') (y c * y c) (y d * y d) (y e * y e) (y f' * y f')) → ((if a = d then 2 * ξ a
+        * ((ξ b' * ξ b' + ξ c * ξ c + ξ e * ξ e + ξ f' * ξ f') -
+        (2 * (ξ a * ξ a) + 2 * (ξ d * ξ d))) else 0) +
+        (if b' = d then 2 * ξ b' * (ξ a * ξ a + ξ e * ξ e - ξ c * ξ c) else 0) +
+        (if c = d then 2 * ξ c * (ξ a * ξ a + ξ f' * ξ f' - ξ b' * ξ b') else 0) +
+        (if d = d then 2 * ξ d * (-(2 * (ξ a * ξ a))) else 0) +
+        (if e = d then 2 * ξ e * (ξ a * ξ a + ξ b' * ξ b' - ξ f' * ξ f') else 0) +
+        (if f' = d then 2 * ξ f' * (ξ a * ξ a + ξ c * ξ c - ξ e * ξ e) else 0)) = 2 * ξ d *
+        (-(2 * (ξ a * ξ a))) → siMem (siAddK
+        (siDblK (siMul56K (siSubK (Xf e) (Xf c)) (siSubK (Xf b') (Xf f')))) (siMul56K
+        (siDblK (Xf a)) (siSubK (siAddK (siAddK (Xf b') (Xf c)) (siAddK (Xf e) (Xf f')))
+        (siAddK (Xf a) (siDblK (siAddK (siDblK (Xf d)) (Xf d)))))))
+        (partial1 p (fun y => (y p + y p) * dXPartY p.val y) ξ) := by
       intro p a b' c d e f' hpd hp hmatch; subst p
       rw [hcalc d d d, ite_eq_left rfl, hp ξ, (dX4_p1_gen _ ξ d a b' c d e f' hp).trans hmatch]
       convert siMem_deltaX4_second_diagonal _ _ _ _ _ _
@@ -2626,21 +2611,19 @@ private theorem mkDeltaAJ_encl_core {b : CBox6} (hv : boxValidB b.lo b.hi = true
     have hD0 := fun y => (dXPartY_eq_dX4_0 y).symm; have hD1 := fun y => (dXPartY_eq_dX4_1 y).symm
     have hD2 := fun y => (dXPartY_eq_dX4_2 y).symm; have hD3 := fun y => (dXPartY_eq_dX4_3 y).symm
     have hD4 := fun y => (dXPartY_eq_dX4_4 y).symm; have hD5 := fun y => (dXPartY_eq_dX4_5 y).symm
-    have hdx_o : ∀ (p q a b' a' b'' c' d' e' f' : Fin 6), q ≠ p → ((a = p ∧ b' = q) ∨ (a = q ∧ b' =
-      p)) →
-        (∀ y, dXPartY p.val y = deltaX4 (y a' * y a') (y b'' * y b'') (y c' * y c') (y d' * y d') (y
-          e' * y e') (y f' * y f')) →
-        {s : SI} → {rs : ℝ} → siMem s rs →
-        ((if a' = q then 2 * ξ a' * ((ξ b'' * ξ b'' + ξ c' * ξ c' + ξ e' * ξ e' + ξ f' * ξ f') - (2
-          * (ξ a' * ξ a') + 2 * (ξ d' * ξ d'))) else 0) +
-         (if b'' = q then 2 * ξ b'' * (ξ a' * ξ a' + ξ e' * ξ e' - ξ c' * ξ c') else 0) +
-         (if c' = q then 2 * ξ c' * (ξ a' * ξ a' + ξ f' * ξ f' - ξ b'' * ξ b'') else 0) +
-         (if d' = q then 2 * ξ d' * (-(2 * (ξ a' * ξ a'))) else 0) +
-         (if e' = q then 2 * ξ e' * (ξ a' * ξ a' + ξ b'' * ξ b'' - ξ f' * ξ f') else 0) +
-         (if f' = q then 2 * ξ f' * (ξ a' * ξ a' + ξ c' * ξ c' - ξ e' * ξ e') else 0)) = 2 * ξ q *
-           rs →
-        siMem (siMul56K (siDblK (siDblK (siMul56K (Yf a) (Yf b')))) s)
-              (partial1 q (fun y => (y p + y p) * dXPartY p.val y) ξ) := by
+    have hdx_o : ∀ (p q a b' a' b'' c' d' e' f' : Fin 6), q ≠ p →
+      ((a = p ∧ b' = q) ∨ (a = q ∧ b' = p)) → (∀ y, dXPartY p.val y = deltaX4 (y a' * y a')
+      (y b'' * y b'') (y c' * y c') (y d' * y d') (y e' * y e') (y f' * y f')) → {s : SI} →
+      {rs : ℝ} → siMem s rs → ((if a' = q then 2 * ξ a' *
+      ((ξ b'' * ξ b'' + ξ c' * ξ c' + ξ e' * ξ e' + ξ f' * ξ f') -
+      (2 * (ξ a' * ξ a') + 2 * (ξ d' * ξ d'))) else 0) +
+      (if b'' = q then 2 * ξ b'' * (ξ a' * ξ a' + ξ e' * ξ e' - ξ c' * ξ c') else 0) +
+      (if c' = q then 2 * ξ c' * (ξ a' * ξ a' + ξ f' * ξ f' - ξ b'' * ξ b'') else 0) +
+      (if d' = q then 2 * ξ d' * (-(2 * (ξ a' * ξ a'))) else 0) +
+      (if e' = q then 2 * ξ e' * (ξ a' * ξ a' + ξ b'' * ξ b'' - ξ f' * ξ f') else 0) +
+      (if f' = q then 2 * ξ f' * (ξ a' * ξ a' + ξ c' * ξ c' - ξ e' * ξ e') else 0)) = 2 * ξ q * rs
+      → siMem (siMul56K (siDblK (siDblK (siMul56K (Yf a) (Yf b')))) s)
+      (partial1 q (fun y => (y p + y p) * dXPartY p.val y) ξ) := by
       intro p q a b' a' b'' c' d' e' f' hpq hab hp s rs hs hmatch
       rw [hcalc p q p, ite_eq_right hpq, zero_add, (dX4_p1_gen _ ξ q a' b'' c' d' e' f' hp).trans
         hmatch]
@@ -2670,8 +2653,7 @@ private theorem mkDeltaAJ_encl_core {b : CBox6} (hv : boxValidB b.lo b.hi = true
             rw [ite_eq_right (by decide), ite_eq_right (by decide), ite_eq_right (by decide),
             ite_eq_right (by decide), ite_eq_right (by decide), ite_eq_left rfl]; ring)
       | 0, 3 =>
-        exact hdx_o 0 3 3 0 3 2 4 0 5 1 (by decide) (Or.inr ⟨rfl, rfl⟩) hD0 (hXu 1 2 4 5 0
-            3) (by
+        exact hdx_o 0 3 3 0 3 2 4 0 5 1 (by decide) (Or.inr ⟨rfl, rfl⟩) hD0 (hXu 1 2 4 5 0 3) (by
               rw [ite_eq_left rfl, ite_eq_right (by decide), ite_eq_right (by decide),
                 ite_eq_right (by decide), ite_eq_right (by decide), ite_eq_right (by decide)]; ring)
       | 1, 3 =>
@@ -2687,8 +2669,7 @@ private theorem mkDeltaAJ_encl_core {b : CBox6} (hv : boxValidB b.lo b.hi = true
             rw [ite_eq_right (by decide), ite_eq_right (by decide), ite_eq_left rfl,
               ite_eq_right (by decide), ite_eq_right (by decide), ite_eq_right (by decide)]; ring)
       | 1, 4 =>
-        exact hdx_o 1 4 4 1 4 0 5 1 3 2 (by decide) (Or.inr ⟨rfl, rfl⟩) hD1 (hXu 0 2 3 5 1
-            4) (by
+        exact hdx_o 1 4 4 1 4 0 5 1 3 2 (by decide) (Or.inr ⟨rfl, rfl⟩) hD1 (hXu 0 2 3 5 1 4) (by
               rw [ite_eq_left rfl, ite_eq_right (by decide), ite_eq_right (by decide),
                 ite_eq_right (by decide), ite_eq_right (by decide), ite_eq_right (by decide)]; ring)
       | 2, 4 =>
@@ -2708,8 +2689,7 @@ private theorem mkDeltaAJ_encl_core {b : CBox6} (hv : boxValidB b.lo b.hi = true
             rw [ite_eq_right (by decide), ite_eq_right (by decide), ite_eq_left rfl,
               ite_eq_right (by decide), ite_eq_right (by decide), ite_eq_right (by decide)]; ring)
       | 2, 5 =>
-        exact hdx_o 2 5 5 2 5 0 4 2 3 1 (by decide) (Or.inr ⟨rfl, rfl⟩) hD2 (hXu 0 1 3 4 2
-            5) (by
+        exact hdx_o 2 5 5 2 5 0 4 2 3 1 (by decide) (Or.inr ⟨rfl, rfl⟩) hD2 (hXu 0 1 3 4 2 5) (by
               rw [ite_eq_left rfl, ite_eq_right (by decide), ite_eq_right (by decide),
                 ite_eq_right (by decide), ite_eq_right (by decide), ite_eq_right (by decide)]; ring)
       | 3, 5 =>

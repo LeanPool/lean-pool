@@ -2844,14 +2844,12 @@ private theorem splitFast_effective_face (a b x : Nat) (bt : Bool) :
     subst this
     cases bt <;> rfl
 
-theorem runSplitS7AFast_imp (maxFace : Nat) (P : PeelState) (nf fsq vc adj fmask holeIdx rot vcl
-  veff veff2 : Nat)
-    (tailFrames : List DagFrameS7A) (res : List DagFrameS7A)
-    (hinv : StateInv P nf fsq vc adj fmask) (htail : FramesInv tailFrames)
-    (h : runSplitS7AFast maxFace P nf fsq vc adj fmask holeIdx rot vcl veff veff2 tailFrames = some
-      res) :
-    FramesInv res ∧ runSplitS7A maxFace P holeIdx rot vcl veff veff2 (mapFrameToSpec tailFrames) =
-      some (mapFrameToSpec res) := by
+theorem runSplitS7AFast_imp (maxFace : Nat) (P : PeelState)
+  (nf fsq vc adj fmask holeIdx rot vcl veff veff2 : Nat) (tailFrames : List DagFrameS7A)
+  (res : List DagFrameS7A) (hinv : StateInv P nf fsq vc adj fmask) (htail : FramesInv tailFrames)
+  (h : runSplitS7AFast maxFace P nf fsq vc adj fmask holeIdx rot vcl veff veff2 tailFrames = some
+  res) : FramesInv res ∧ runSplitS7A maxFace P holeIdx rot vcl veff veff2
+  (mapFrameToSpec tailFrames) = some (mapFrameToSpec res) := by
   unfold runSplitS7AFast at h
   rw [extractHoleScanS7A_eq P.holes holeIdx] at h
   cases hlt : Nat.blt holeIdx (listLenAux P.holes 0)
@@ -2859,9 +2857,8 @@ theorem runSplitS7AFast_imp (maxFace : Nat) (P : PeelState) (nf fsq vc adj fmask
   · rw [hlt] at h; simp only [↓reduceIte] at h
     rw [rotateFastS7AK_zero_guard, rotateFastS7AK_eq,
       packC4MaskLenS7A_eq, noListContainsBothK_eq] at h
-    obtain ⟨h0, hh0_rec⟩ : ∃ h0 : List Nat,
-        Option.rec (motive := fun _ => List Nat) [] (fun h => h) (listGetOpt P.holes holeIdx) = h0
-          := ⟨_, rfl⟩
+    obtain ⟨h0, hh0_rec⟩ : ∃ h0 : List Nat, Option.rec (motive := fun _ => List Nat) []
+        (fun h => h) (listGetOpt P.holes holeIdx) = h0 := ⟨_, rfl⟩
     rw [hh0_rec] at h
     let C := rotateFast h0 rot; let m := listLenAux C 0; let c0 := natGet C 0; let c1 := natGet C 1;
       let holesRest := eraseIdxFast P.holes holeIdx
@@ -3002,13 +2999,11 @@ theorem runSplitS7AFast_imp (maxFace : Nat) (P : PeelState) (nf fsq vc adj fmask
       simp only [kMask4Bits_eq15] at h
       have hout_l : ∀ cond b1 b2 b3 b4 : Bool, Bool.rec false ((b1 && b2) || (b3 && b4)) cond =
         (cond && ((b1 && b2) || (b3 && b4))) := fun c _ _ _ _ => by cases c <;> rfl
-      rw [splitFast_effective_face 6 5, splitFast_effective_face 5 4, splitFast_effective_face 4 3,
-        splitRowS7A_out maxFace fsq vc hRestGmp veff veff2 vclOk veffOk pairOk vclExc c0 c1 P.nv
-          adjVcl 4 2058 _ _,
-        splitRowS7A_out maxFace fsq vc hRestGmp veff veff2 vclOk veffOk pairOk vclExc c0 c1 P.nv
-          adjVcl 5 4819 _ _,
-        splitRowS7A_out maxFace fsq vc hRestGmp veff veff2 vclOk veffOk pairOk vclExc c0 c1 P.nv
-          adjVcl 6 7120 _ _, hout_l] at h
+      rw [splitFast_effective_face 6 5, splitFast_effective_face 5 4, splitFast_effective_face 4
+        3, splitRowS7A_out maxFace fsq vc hRestGmp veff veff2 vclOk veffOk pairOk vclExc c0 c1
+        P.nv adjVcl 4 2058 _ _, splitRowS7A_out maxFace fsq vc hRestGmp veff veff2 vclOk veffOk
+        pairOk vclExc c0 c1 P.nv adjVcl 5 4819 _ _, splitRowS7A_out maxFace fsq vc hRestGmp veff
+        veff2 vclOk veffOk pairOk vclExc c0 c1 P.nv adjVcl 6 7120 _ _, hout_l] at h
       change Bool.rec _ _ (Nat.beq eff3 3 && ((k3_0c && k3_0o) || (k3_1c && k3_1o))) = some res at h
       have hrun_eq := runSplitS7A_normalized maxFace P holeIdx rot vcl veff veff2 fsq vc h0
         hlt hh0_rec hscan_s
@@ -3018,18 +3013,16 @@ theorem runSplitS7AFast_imp (maxFace : Nat) (P : PeelState) (nf fsq vc adj fmask
           row4.1 row4.2.1 row4.2.2.1 row4.2.2.2.1) 4)
           (Nat.add (Nat.shiftLeft (kMask4Bits row5.1 row5.2.1 row5.2.2.1 row5.2.2.2.1) 8)
             (Nat.shiftLeft (kMask4Bits row6.1 row6.2.1 row6.2.2.1 row6.2.2.2.1) 12)))
-        have hres_eq : ∀ (e1 e2 : Nat) (x : SplitCtxS7A), e1 = eff3 → e2 = eff3 →
-            x = ⟨maxFace, P, nf, fsq, vc, adj, fmask, appendS7AK C [c0], cBits, m, holesRest, c0,
-              c1, hRestGmp, vclExc, vcl, vclOk, km⟩ →
-            validSpecsS7A e1 x e2 1 2 0 [] true true tailFrames = res →
-            FramesInv res ∧ runSplitS7A maxFace P holeIdx rot vcl veff veff2 (mapFrameToSpec
-              tailFrames) = some (mapFrameToSpec res) := by
+        have hres_eq : ∀ (e1 e2 : Nat) (x : SplitCtxS7A), e1 = eff3 → e2 = eff3 → x = ⟨maxFace, P,
+            nf, fsq, vc, adj, fmask, appendS7AK C [c0], cBits, m, holesRest, c0, c1, hRestGmp,
+            vclExc, vcl, vclOk, km⟩ → validSpecsS7A e1 x e2 1 2 0 [] true true tailFrames = res →
+            FramesInv res ∧ runSplitS7A maxFace P holeIdx rot vcl veff veff2
+            (mapFrameToSpec tailFrames) = some (mapFrameToSpec res) := by
           intro e1 e2 x he1 he2 hx hxr; rw [he1, he2, hx] at hxr; subst hxr
-          have hv := runSplitS7AFast_pack_some maxFace P nf fsq vc adj fmask C cBits m holesRest c0
-            c1 hRestGmp vclExc vcl vclOk eff3 tailFrames
-            k3_0c k3_0o k3_1c k3_1o row4.1 row4.2.1 row4.2.2.1 row4.2.2.2.1 row5.1 row5.2.1
-              row5.2.2.1 row5.2.2.2.1 row6.1 row6.2.1 row6.2.2.1 row6.2.2.2.1
-            hinv hpk rfl rfl rfl hvcl16 htail
+          have hv := runSplitS7AFast_pack_some maxFace P nf fsq vc adj fmask C cBits m holesRest
+            c0 c1 hRestGmp vclExc vcl vclOk eff3 tailFrames k3_0c k3_0o k3_1c k3_1o row4.1
+            row4.2.1 row4.2.2.1 row4.2.2.2.1 row5.1 row5.2.1 row5.2.2.1 row5.2.2.2.1 row6.1
+            row6.2.1 row6.2.2.1 row6.2.2.2.1 hinv hpk rfl rfl rfl hvcl16 htail
           refine ⟨hv.1, ?_⟩
           rw [hrun_eq, hk3]
           simp only [Bool.false_eq_true, ↓reduceIte]

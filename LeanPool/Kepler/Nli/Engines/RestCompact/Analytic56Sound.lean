@@ -116,8 +116,7 @@ private theorem diffC_core_encl (cfg : RestFormulaCfg) (axis k : Fin 6) {b : CBo
     let (v0, gk0, ga0, hka0, pk0, pa0) :=
       ite ((cfg.lmMask k && cfg.lmMask axis) = true) (siMul56K g0q (siSubK yk ya), g0q, siNegK g0q,
         .zero, g0q, siNegK g0q)
-        (ite ((!cfg.lmMask k && !cfg.lmMask axis) = true)
-          (let c4q := siMul56K a4Mm1Pi gQ
+        (ite ((!cfg.lmMask k && !cfg.lmMask axis) = true) (let c4q := siMul56K a4Mm1Pi gQ
            (siMul56K c4q (siSubK yk ya), c4q, siNegK c4q, .zero, c4q, siNegK c4q))
           (ite ((!cfg.lmMask k && cfg.lmMask axis) = true)
             (let dk := siSubK yk aC63At25; let dK := siSubK Yk aC63At25
@@ -138,10 +137,8 @@ private theorem diffC_core_encl (cfg : RestFormulaCfg) (axis k : Fin 6) {b : CBo
       (∀ x, diffCFun cfg axis k x = c0 + cK * x k + cA * x axis + cKA * x k * x axis) ∧
       siMem v2 (c0 + cK * boxMidV2 b k + cA * boxMidV2 b axis + cKA * boxMidV2 b k * boxMidV2 b
         axis) ∧
-      siMem gk2 (cK + cKA * boxMidV2 b axis) ∧
-      siMem ga2 (cA + cKA * boxMidV2 b k) ∧
-      siMem hka0 cKA ∧
-      (∀ x, boxMemV2 b x → siMem pk2 (cK + cKA * x axis)) ∧
+      siMem gk2 (cK + cKA * boxMidV2 b axis) ∧ siMem ga2 (cA + cKA * boxMidV2 b k) ∧
+      siMem hka0 cKA ∧ (∀ x, boxMemV2 b x → siMem pk2 (cK + cKA * x axis)) ∧
       (∀ x, boxMemV2 b x → siMem pa2 (cA + cKA * x k)) := by
   dsimp only
   have hb := mkSBox56_ok hv
@@ -151,11 +148,9 @@ private theorem diffC_core_encl (cfg : RestFormulaCfg) (axis k : Fin 6) {b : CBo
   have hg1 := siMemMul56K aGchi1_mem hgQ
   have hc4 := siMemMul56K a4Mm1Pi_mem hgQ
   have hYa : ∀ x, boxMemV2 b x → siMem (ziInfA ((mkSBox56 b).c.get axis) ((mkSBox56 b).w.get axis))
-    (x axis) :=
-    fun x hx => siMemZiInfA (hb.c_mem axis) (sBoxOk_delta_bound hb hx axis)
+    (x axis) := fun x hx => siMemZiInfA (hb.c_mem axis) (sBoxOk_delta_bound hb hx axis)
   have hYk : ∀ x, boxMemV2 b x → siMem (ziInfA ((mkSBox56 b).c.get k) ((mkSBox56 b).w.get k)) (x k)
-    :=
-    fun x hx => siMemZiInfA (hb.c_mem k) (sBoxOk_delta_bound hb hx k)
+    := fun x hx => siMemZiInfA (hb.c_mem k) (sBoxOk_delta_bound hb hx k)
   have hgchi_rel : gchi0R + (63 / 25 : ℝ) * gchi1R = 4 * mm1 / Real.pi := by
     unfold gchi0R gchi1R
     ring
@@ -171,16 +166,13 @@ private theorem diffC_core_encl (cfg : RestFormulaCfg) (axis k : Fin 6) {b : CBo
         axis - daB * x k) →
       siMem v0 (c0 + cK * boxMidV2 b k + cA * boxMidV2 b axis + cKA * boxMidV2 b k * boxMidV2 b
         axis) →
-      siMem gk0 (cK + cKA * boxMidV2 b axis) →
-      siMem ga0 (cA + cKA * boxMidV2 b k) →
-      siMem hka0 cKA →
-      (∀ x, boxMemV2 b x → siMem pk0 (cK + cKA * x axis)) →
+      siMem gk0 (cK + cKA * boxMidV2 b axis) → siMem ga0 (cA + cKA * boxMidV2 b k) →
+      siMem hka0 cKA → (∀ x, boxMemV2 b x → siMem pk0 (cK + cKA * x axis)) →
       (∀ x, boxMemV2 b x → siMem pa0 (cA + cKA * x k)) →
       let (v1, gk1, ga1, pk1, pa1) :=
         ite ((k.val == 0 && cfg.cB.n != 0) = true) (siAddK v0 (siMul56K (siPackQR56K cfg.cB)
           ((mkSBox56 b).c.get axis)), gk0, siAddK ga0 (siPackQR56K cfg.cB), pk0, siAddK pa0
-          (siPackQR56K cfg.cB))
-          (v0, gk0, ga0, pk0, pa0)
+          (siPackQR56K cfg.cB)) (v0, gk0, ga0, pk0, pa0)
       let (v2, gk2, ga2, pk2, pa2) :=
         ite ((axis.val == 0 && cfg.cB.n != 0) = true) (siSubK v1 (siMul56K (siPackQR56K cfg.cB)
           ((mkSBox56 b).c.get k)), siSubK gk1 (siPackQR56K cfg.cB), ga1, siSubK pk1 (siPackQR56K
@@ -262,8 +254,7 @@ private theorem diffC_core_encl (cfg : RestFormulaCfg) (axis k : Fin 6) {b : CBo
     simp only [Bool.true_and, Bool.false_and, Bool.not_true, Bool.not_false,
       Bool.false_eq_true, ↓reduceIte]
   · refine hcb_wrap (c0 := 0) (cK := 4 * mm1 / Real.pi * gR) (cA := -(4 * mm1 / Real.pi * gR)) (cKA
-    := 0)
-      (fun x => by unfold diffCFun restDerivCoef; simp only [hlk, hla, Bool.false_eq_true,
+    := 0) (fun x => by unfold diffCFun restDerivCoef; simp only [hlk, hla, Bool.false_eq_true,
         ↓reduceIte, dkB, daB, gR, cBR]; split_ifs <;> ring)
       (by convert siMemMul56K hc4 (siMemSubK (hb.c_mem k) (hb.c_mem axis)) using 1; ring)
       (by convert hc4 using 1; ring) (by convert siMemNegK hc4 using 1; ring) siMem_zero
@@ -304,8 +295,7 @@ private theorem diffC_core_encl (cfg : RestFormulaCfg) (axis k : Fin 6) {b : CBo
       (fun x hx => by
         convert siMemSubK (siMemNegK hg0) (siMemMul56K hg1 (hYk x hx)) using 1
         ring)
-  · refine hcb_wrap (c0 := 0) (cK := gchi0R * gR) (cA := -(gchi0R * gR)) (cKA := 0)
-      (fun x => by
+  · refine hcb_wrap (c0 := 0) (cK := gchi0R * gR) (cA := -(gchi0R * gR)) (cKA := 0) (fun x => by
         unfold diffCFun restDerivCoef
         simp only [hlk, hla, ↓reduceIte, dkB, daB, gR, cBR]
         split_ifs <;> ring)

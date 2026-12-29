@@ -543,12 +543,10 @@ private theorem integrableOn_globalLogError_good_event (β : ℝ) (hβ : 0 ≤ �
     (Kη Kξ : ℝ)
     (hηsq : ∫ ω in G,
       profileP2Fun β n N (endpointDist β n 0 ω) (fun _ => 1) ω ^ 2 ∂disorderLaw ≤ Kη)
-    (hξsq : ∫ ω in G,
-      profileP2Fun β n N (smoothedEndpointDist β m n 0 ω) (fun _ => 1) ω ^ 2
+    (hξsq : ∫ ω in G, profileP2Fun β n N (smoothedEndpointDist β m n 0 ω) (fun _ => 1) ω ^ 2
         ∂disorderLaw ≤ Kξ) :
     IntegrableOn (fun ω => |globalLogError β m n N f 0 ω|) G disorderLaw ∧
-      ∫ ω in G, |globalLogError β m n N f 0 ω| ∂disorderLaw ≤
-          logHolderConstant * (∫ ω in G,
+      ∫ ω in G, |globalLogError β m n N f 0 ω| ∂disorderLaw ≤ logHolderConstant * (∫ ω in G,
             |profileP2Fun β n N (endpointDist β n 0 ω) f ω -
               profileP2Fun β n N (smoothedEndpointDist β m n 0 ω) f ω|
               ∂disorderLaw) ^ ((1 : ℝ) / 3) *
@@ -558,8 +556,7 @@ private theorem integrableOn_globalLogError_good_event (β : ℝ) (hβ : 0 ≤ �
   let η : Disorder → Site → ℝ := fun ω w => endpointDist β n 0 ω w
   let ξ : Disorder → Site → ℝ := fun ω w => smoothedEndpointDist β m n 0 ω w
   let A : Finset Site := Polymer.endpoints 0 n
-  let B : Finset Site := (Polymer.endpoints 0 m).biUnion
-    (fun y => Polymer.endpoints y (n - m))
+  let B : Finset Site := (Polymer.endpoints 0 m).biUnion (fun y => Polymer.endpoints y (n - m))
   have hηsupp : ∀ ω w, w ∉ A → η ω w = 0 := by
     intro ω w hw
     exact (endpointDist_probability β n 0 ω).1 w (by simpa [A] using hw)
@@ -630,8 +627,7 @@ private theorem integrableOn_globalLogError_good_event (β : ℝ) (hβ : 0 ≤ �
     refine (hηabsInt.1.add hξabsInt.1).mono' hDmeas.aestronglyMeasurable ?_
     filter_upwards [] with ω
     simpa only [Real.norm_eq_abs, abs_abs, Pi.add_apply] using
-      abs_sub (profileP2Fun β n N (η ω) f ω)
-        (profileP2Fun β n N (ξ ω) f ω)
+      abs_sub (profileP2Fun β n N (η ω) f ω) (profileP2Fun β n N (ξ ω) f ω)
   have hflatηinv := integrableOn_inv_sqrt_profileP2Fun_le β hβ hnN
     η A hηsupp hηnonneg hηmass hηpast G hG
   have hflatξinv := integrableOn_inv_sqrt_profileP2Fun_le β hβ hnN
@@ -652,36 +648,28 @@ private theorem integrableOn_globalLogError_good_event (β : ℝ) (hβ : 0 ≤ �
           ∫ ω in G, profileP2Fun β n N (ξ ω) (fun _ => 1) ω ^ 2 ∂disorderLaw :=
         hξEnergyEq.symm
       _ ≤ Kξ := by simpa [ξ, B] using hξsq
-  have hηEnergyNonneg : 0 ≤
-      ∫ ω in G, FutureProfiles.futureEnergy β n N (η ω) ∂disorderLaw :=
+  have hηEnergyNonneg : 0 ≤ ∫ ω in G, FutureProfiles.futureEnergy β n N (η ω) ∂disorderLaw :=
     integral_nonneg_of_ae (Filter.Eventually.of_forall fun ω =>
       FutureProfiles.futureEnergy_nonneg β n N (η ω))
-  have hξEnergyNonneg : 0 ≤
-      ∫ ω in G, FutureProfiles.futureEnergy β n N (ξ ω) ∂disorderLaw :=
+  have hξEnergyNonneg : 0 ≤ ∫ ω in G, FutureProfiles.futureEnergy β n N (ξ ω) ∂disorderLaw :=
     integral_nonneg_of_ae (Filter.Eventually.of_forall fun ω =>
       FutureProfiles.futureEnergy_nonneg β n N (ξ ω))
-  have hηflatInvBound :
-      ∫ ω in G, profileP2Fun β n N (η ω) (fun _ => 1) ω ^ (-(1 : ℝ) / 2)
+  have hηflatInvBound : ∫ ω in G, profileP2Fun β n N (η ω) (fun _ => 1) ω ^ (-(1 : ℝ) / 2)
         ∂disorderLaw ≤ Kη ^ ((3 : ℝ) / 8) := by
     exact hflatηinv.2.trans (Real.rpow_le_rpow hηEnergyNonneg hηEnergyBound (by norm_num))
-  have hξflatInvBound :
-      ∫ ω in G, profileP2Fun β n N (ξ ω) (fun _ => 1) ω ^ (-(1 : ℝ) / 2)
+  have hξflatInvBound : ∫ ω in G, profileP2Fun β n N (ξ ω) (fun _ => 1) ω ^ (-(1 : ℝ) / 2)
         ∂disorderLaw ≤ Kξ ^ ((3 : ℝ) / 8) := by
     exact hflatξinv.2.trans (Real.rpow_le_rpow hξEnergyNonneg hξEnergyBound (by norm_num))
   have hηweightedInv := integrableOn_inv_sqrt_weighted_profileP2Fun_le
     β n N η A hηsupp hηnonneg hηmass f H hf G hflatηinv.1 hXmeas
   have hξweightedInv := integrableOn_inv_sqrt_weighted_profileP2Fun_le
     β n N ξ B hξsupp hξnonneg hξmass f H hf G hflatξinv.1 hYmeas
-  have hηweightedInvBound :
-      ∫ ω in G, profileP2Fun β n N (η ω) f ω ^ (-(1 : ℝ) / 2) ∂disorderLaw ≤
+  have hηweightedInvBound : ∫ ω in G, profileP2Fun β n N (η ω) f ω ^ (-(1 : ℝ) / 2) ∂disorderLaw ≤
         Real.exp (H / 2) * Kη ^ ((3 : ℝ) / 8) := by
-    exact hηweightedInv.2.trans (mul_le_mul_of_nonneg_left hηflatInvBound
-      (Real.exp_nonneg _))
-  have hξweightedInvBound :
-      ∫ ω in G, profileP2Fun β n N (ξ ω) f ω ^ (-(1 : ℝ) / 2) ∂disorderLaw ≤
+    exact hηweightedInv.2.trans (mul_le_mul_of_nonneg_left hηflatInvBound (Real.exp_nonneg _))
+  have hξweightedInvBound : ∫ ω in G, profileP2Fun β n N (ξ ω) f ω ^ (-(1 : ℝ) / 2) ∂disorderLaw ≤
         Real.exp (H / 2) * Kξ ^ ((3 : ℝ) / 8) := by
-    exact hξweightedInv.2.trans (mul_le_mul_of_nonneg_left hξflatInvBound
-      (Real.exp_nonneg _))
+    exact hξweightedInv.2.trans (mul_le_mul_of_nonneg_left hξflatInvBound (Real.exp_nonneg _))
   have hηpos (ω : Disorder) : 0 < profileP2Fun β n N (η ω) f ω := by
     have hνpos : ∃ w ∈ A, 0 < η ω w := by
       have hsum : 0 < ∑ w ∈ A, η ω w := by rw [hηmass ω]; norm_num
@@ -700,13 +688,10 @@ private theorem integrableOn_globalLogError_good_event (β : ℝ) (hβ : 0 ≤ �
     hXmeas hYmeas hηpos hξpos hDint
     hηweightedInv.1 hξweightedInv.1
   refine ⟨?_, ?_⟩
-  · change Integrable
-      (fun ω => |globalLogError β m n N f 0 ω|) (disorderLaw.restrict G)
+  · change Integrable (fun ω => |globalLogError β m n N f 0 ω|) (disorderLaw.restrict G)
     simpa [globalLogError, η, ξ] using hlogData.1
   · calc
-      ∫ ω in G, |globalLogError β m n N f 0 ω| ∂disorderLaw ≤
-          logHolderConstant *
-            (∫ ω in G,
+      ∫ ω in G, |globalLogError β m n N f 0 ω| ∂disorderLaw ≤ logHolderConstant * (∫ ω in G,
               |profileP2Fun β n N (η ω) f ω - profileP2Fun β n N (ξ ω) f ω|
                 ∂disorderLaw) ^ ((1 : ℝ) / 3) *
             ((∫ ω in G, profileP2Fun β n N (η ω) f ω ^ (-(1 : ℝ) / 2)
@@ -714,8 +699,7 @@ private theorem integrableOn_globalLogError_good_event (β : ℝ) (hβ : 0 ≤ �
               (∫ ω in G, profileP2Fun β n N (ξ ω) f ω ^ (-(1 : ℝ) / 2)
                 ∂disorderLaw) ^ ((2 : ℝ) / 3)) := by
           simpa [globalLogError, η, ξ] using hlogData.2
-      _ ≤ logHolderConstant *
-            (∫ ω in G,
+      _ ≤ logHolderConstant * (∫ ω in G,
               |profileP2Fun β n N (η ω) f ω - profileP2Fun β n N (ξ ω) f ω|
                 ∂disorderLaw) ^ ((1 : ℝ) / 3) *
             ((Real.exp (H / 2) * Kη ^ ((3 : ℝ) / 8)) ^ ((2 : ℝ) / 3) +
@@ -1201,16 +1185,13 @@ private theorem good_interval_log_bound {cO' L q H Kgood Δ B : ℝ}
 /-- Origin moment and good-event bounds control the `L²` norm of the weighted global logarithmic
 error. -/
 theorem globalLogError_L2_le_of (hO : FutureProfiles.PropPFOriginBound)
-    (hL : FutureProfiles.LogTailsOriginBound) (A H : ℝ) :
-    ∃ C δ₀ : ℝ, 0 < δ₀ ∧ ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ → ∀ ε : ℝ, 0 < ε →
-      ∀ᶠ N : ℕ in atTop, ∀ ϑ ∈ Set.Icc (-A) A, ∀ f : Site → ℝ,
-        (∀ z, 0 < f z ∧ |Real.log (f z)| ≤ H) → ∀ z : Site,
-          eLpNorm (globalLogError (criticalBeta ϑ N) (evenCeil (δ * N))
-            (evenCeil (Real.sqrt δ * N)) N f z) 2 disorderLaw ≤
-              ENNReal.ofReal (C * |Real.log δ| ^ (-(1 : ℝ) / 40) + ε) := by
+    (hL : FutureProfiles.LogTailsOriginBound) (A H : ℝ) : ∃ C δ₀ : ℝ, 0 < δ₀ ∧ ∀ δ : ℝ, 0 < δ → δ
+    ≤ δ₀ → ∀ ε : ℝ, 0 < ε → ∀ᶠ N : ℕ in atTop, ∀ ϑ ∈ Set.Icc (-A) A, ∀ f : Site → ℝ,
+    (∀ z, 0 < f z ∧ |Real.log (f z)| ≤ H) → ∀ z : Site, eLpNorm
+    (globalLogError (criticalBeta ϑ N) (evenCeil (δ * N)) (evenCeil (Real.sqrt δ * N)) N f z) 2
+    disorderLaw ≤ ENNReal.ofReal (C * |Real.log δ| ^ (-(1 : ℝ) / 40) + ε) := by
   obtain ⟨δO, CO, hδOpos, hδOlt, hOmain⟩ := hO A
-  obtain ⟨CL, δL, hδLpos, hLmain⟩ :=
-    hL A (4 : ENNReal) (by norm_num) (by norm_num)
+  obtain ⟨CL, δL, hδLpos, hLmain⟩ := hL A (4 : ENNReal) (by norm_num) (by norm_num)
   have hlogPower := log_rpow_le_rpow_eventually 1 ((1 : ℝ) / 360) (by norm_num)
   obtain ⟨Lpower, hLpower⟩ := (eventually_atTop.1 hlogPower)
   let Lstar : ℝ := max Lpower (Real.exp 1)
@@ -1240,8 +1221,7 @@ theorem globalLogError_L2_le_of (hO : FutureProfiles.PropPFOriginBound)
   intro δ hδpos hδle ε hεpos
   have hδO : δ ≤ δO := le_trans hδle (min_le_left _ _)
   have hδL : δ < δL := by
-    have hhalf : δ ≤ δL / 2 :=
-      le_trans hδle (le_trans (min_le_right _ _) (min_le_left _ _))
+    have hhalf : δ ≤ δL / 2 := le_trans hδle (le_trans (min_le_right _ _) (min_le_left _ _))
     linarith
   have hδlog : δ < Real.exp (-Lstar) := by
     have hhalf : δ ≤ Real.exp (-Lstar) / 2 :=
@@ -1313,17 +1293,14 @@ theorem globalLogError_L2_le_of (hO : FutureProfiles.PropPFOriginBound)
   have hKgoodNonneg : 0 ≤ Kgood := le_of_lt hKgood
   have hKsumNonneg : 0 ≤ Ksum := le_of_lt hKsum
   have hCnonneg : 0 ≤ C := le_of_lt hC
-  have hDweight :
-      ∫ ω in G, |profileP2Fun β n N (endpointDist β n 0 ω) fz ω -
-        profileP2Fun β n N (smoothedEndpointDist β m n 0 ω) fz ω| ∂disorderLaw ≤
-          cO' * Real.exp |H| * q / L := by
+  have hDweight : ∫ ω in G, |profileP2Fun β n N (endpointDist β n 0 ω) fz ω - profileP2Fun β n N
+      (smoothedEndpointDist β m n 0 ω) fz ω| ∂disorderLaw ≤ cO' * Real.exp |H| * q / L := by
     have hweight := hWeighted fz (Real.exp |H|) (by
       intro w
       rw [abs_of_pos (hfz w).1]
       calc
         fz w = Real.exp (Real.log (fz w)) := (Real.exp_log (hfz w).1).symm
-        _ ≤ Real.exp |H| := Real.exp_le_exp.mpr
-          ((abs_le.mp (hfz w).2).2.trans (le_abs_self H)))
+        _ ≤ Real.exp |H| := Real.exp_le_exp.mpr ((abs_le.mp (hfz w).2).2.trans (le_abs_self H)))
     have hmain : ∫ ω in G, |profileP2Fun β n N (endpointDist β n 0 ω) fz ω -
         profileP2Fun β n N (smoothedEndpointDist β m n 0 ω) fz ω| ∂disorderLaw ≤
           CO * Real.exp |H| * Real.sqrt q / L := by
@@ -1334,8 +1311,7 @@ theorem globalLogError_L2_le_of (hO : FutureProfiles.PropPFOriginBound)
     calc
       _ ≤ CO * L := by simpa [β, n, L] using hEtaSq
       _ ≤ cO' * L := mul_le_mul_of_nonneg_right hcOupper hLpos'.le
-  have hXiSq' : ∫ ω in G,
-      profileP2Fun β n N (smoothedEndpointDist β m n 0 ω) (fun _ => 1) ω ^ 2
+  have hXiSq' : ∫ ω in G, profileP2Fun β n N (smoothedEndpointDist β m n 0 ω) (fun _ => 1) ω ^ 2
         ∂disorderLaw ≤ cO' * L := by
     calc
       _ ≤ CO * L := by simpa [β, m, n, L] using hXiSq
@@ -1394,17 +1370,15 @@ theorem globalLogError_L2_le_of (hO : FutureProfiles.PropPFOriginBound)
     exact Gaussian.disorderBlock_le 0 n
   have hGordinary : MeasurableSet G := hPastLe G hG
   have hOrigin : eLpNorm W 2 disorderLaw ≤ ENNReal.ofReal (C * L ^ (-(1 : ℝ) / 40)) :=
-    global_log_interpolation W G hGordinary hWmeas hcOpos hLone hLpos' hqpos
-      hqnonneg' hqpow hKfourNonneg hKgoodNonneg hKsumNonneg hCnonneg
-      hGoodInt hGoodBound hW4 hBadENN
+    global_log_interpolation W G hGordinary hWmeas hcOpos hLone hLpos' hqpos hqnonneg' hqpow
+    hKfourNonneg hKgoodNonneg hKsumNonneg hCnonneg hGoodInt hGoodBound hW4 hBadENN
   have hOriginTarget : eLpNorm W 2 disorderLaw ≤
       ENNReal.ofReal (C * |Real.log δ| ^ (-(1 : ℝ) / 40) + ε) := by
     calc
       _ ≤ ENNReal.ofReal (C * L ^ (-(1 : ℝ) / 40)) := hOrigin
       _ ≤ ENNReal.ofReal (C * L ^ (-(1 : ℝ) / 40) + ε) :=
         ENNReal.ofReal_le_ofReal (by linarith [hεpos])
-      _ = ENNReal.ofReal (C * |Real.log δ| ^ (-(1 : ℝ) / 40) + ε) := by
-        simp [L]
+      _ = ENNReal.ofReal (C * |Real.log δ| ^ (-(1 : ℝ) / 40) + ε) := by simp [L]
   rw [globalLogError_eLpNorm_translate β m n N f z]
   simpa [W, β, m, n, fz] using hOriginTarget
 

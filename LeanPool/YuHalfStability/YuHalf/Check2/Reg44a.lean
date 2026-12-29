@@ -519,8 +519,7 @@ private theorem centeredGapDerivativeBound (b : BandSpec) (ma mb za zb dlB dhB :
     let fzIv : B := ((B.one.sub dhB).mul negGppHalf).hull negGppHalf;
     let gpW : B := GDerivSafe p0Lo p1Hi;
     let shzIv : B := B.one.sub (gpW.div fourL);
-    let spIv : B := (alB.mul (GValEncl p1Lo p1Hi)).add
-      ((B.one.sub alB).mul (GValEncl p0Lo p0Hi));
+    let spIv : B := (alB.mul (GValEncl p1Lo p1Hi)).add ((B.one.sub alB).mul (GValEncl p0Lo p0Hi));
     let dFzDzRad : B := (zb.div (B.ofInt 24)).mul g4Abs;
     let dFzDz : B := dFzDzRad.neg.hull dFzDzRad;
     let dShzDzRad : B := (zb.div ((B.ofInt 48).mul cL)).mul g3Abs;
@@ -539,30 +538,21 @@ private theorem centeredGapDerivativeBound (b : BandSpec) (ma mb za zb dlB dhB :
     ∀ (_hg3_abs : ∀ (w : ℝ), p0LoR ≤ w → w ≤ p1HiR → |deriv^[3] GKern w| ≤ g3M),
     ∀ (_hg4_abs : ∀ (w : ℝ), p0LoR ≤ w → w ≤ p1HiR → |deriv^[4] GKern w| ≤ g4M),
     let FzR : ℝ → ℝ → ℝ := fun m' z' =>
-      (GKern (m' - z' / 2 + dhR * z') + GKern (m' + z' / 2 - dhR * z') -
-            GKern (m' - z' / 2) -
-          GKern (m' + z' / 2)) /
-        (2 * dhR * z' ^ 2);
+      (GKern (m' - z' / 2 + dhR * z') + GKern (m' + z' / 2 - dhR * z') - GKern (m' - z' / 2) -
+        GKern (m' + z' / 2)) / (2 * dhR * z' ^ 2);
     let SpR : ℝ → ℝ → ℝ := fun m' z' =>
       b.alR * GKern (m' + z' / 2) + (1 - b.alR) * GKern (m' - z' / 2);
     let ShzR : ℝ → ℝ → ℝ := fun m' z' => (fShReal (m' + z' / 2) - fShReal (m' - z' / 2)) / z';
     let QR : ℝ → ℝ → ℝ := fun m' z' => ds2 * (FzR m' z' * SpR m' z') - b.muR * ShzR m' z' ^ 2;
     ∀ (_hdhz_pos : 0 < dhR * zmR),
     ∀ (_hdhz_lt : dhR * zmR < zmR),
-    ∀ (_hValEncl : ∀ (m' z' : ℝ),
-      maR ≤ m' →
-        m' ≤ mbR →
-          zaR ≤ z' →
-            z' ≤ zbR →
-              0 < z' →
-                Bmem fzIv (FzR m' z') ∧
-                  Bmem spIv (SpR m' z') ∧ Bmem shzIv (ShzR m' z')),
+    ∀ (_hValEncl : ∀ (m' z' : ℝ), maR ≤ m' → m' ≤ mbR → zaR ≤ z' → z' ≤ zbR → 0 < z' →
+                Bmem fzIv (FzR m' z') ∧ Bmem spIv (SpR m' z') ∧ Bmem shzIv (ShzR m' z')),
     ∀ (dQDzM : ℝ),
     ∀ (_hdQDzM_spec : ∀ (x : ℝ), Bmem dQDz x → 0 ≤ dQDzM ∧ |x| ≤ dQDzM),
     let zMin : ℝ := min z zmR;
     ∀ (_hzMin_pos : 0 < zMin),
-    ∀ (z' : ℝ),
-      zMin ≤ z' →
+    ∀ (z' : ℝ), zMin ≤ z' →
         z' ≤ zbR → ∃ dQz, HasDerivAt (fun w => QR m w) dQz z' ∧ |dQz| ≤ dQDzM := by
   intro alB muB hal_mem hmu_mem hcL_pos h4cL_pos maR mbR zaR zbR dhR hm_box hz_box hzb_mem zm zmR
     hzm_bds p0Lo p0Hi p1Lo p1Hi wIv p0LoR hp0LoR_def p0HiR hp0HiR_def p1LoR p1HiR hp0Lo_mem
@@ -578,10 +568,9 @@ private theorem centeredGapDerivativeBound (b : BandSpec) (ma mb za zb dlB dhB :
   have hq1 : p1LoR ≤ m + z' / 2 ∧ m + z' / 2 ≤ p1HiR :=
     ⟨by linarith [hm_box.1], by linarith [hm_box.2]⟩
   -- `∂_z FzR`
-  obtain ⟨dFz_z, hdFz_deriv', hdFz_abs⟩ := symm_diff_z_deriv_bound
-    (H := GKern) (H₁ := deriv GKern) (H₂ := deriv (deriv GKern))
-    (H₃ := deriv^[3] GKern) (H₄ := deriv^[4] GKern)
-    (a := p0LoR) (b := p1HiR) (m := m) (z := z') (dh := dhR) (M := g4M)
+  obtain ⟨dFz_z, hdFz_deriv', hdFz_abs⟩ := symm_diff_z_deriv_bound (H := GKern)
+    (H₁ := deriv GKern) (H₂ := deriv (deriv GKern)) (H₃ := deriv^[3] GKern)
+    (H₄ := deriv^[4] GKern) (a := p0LoR) (b := p1HiR) (m := m) (z := z') (dh := dhR) (M := g4M)
     hz'_pos hdh_pos hdh_half hg4Abs_nn hq0.1 hq1.2
     (fun x hx1 hx2 => hasDerivAt_G_kern (by linarith) (by linarith))
     (fun x hx1 hx2 => hasDerivAt_G_d1 (by linarith) (by linarith))
@@ -623,9 +612,8 @@ private theorem centeredGapDerivativeBound (b : BandSpec) (ma mb za zb dlB dhB :
   have hgp1_v : Bmem gp1 (deriv GKern (m + z' / 2)) := by
     rw [← G_deriv1_eq_deriv (by linarith)]
     exact Bmem_GDerivSafe hp1Lo_mem hp1Hi_mem (by linarith) hp1Hi_lt hq1
-  have hdSp_mem : Bmem dSpDz dSp_z :=
-    Bmem_div (Bmem_sub (Bmem_mul hal_mem hgp1_v) (Bmem_mul (Bmem_sub Bmem_one hal_mem) hgp0_v))
-      Bmem_two
+  have hdSp_mem : Bmem dSpDz dSp_z := Bmem_div
+    (Bmem_sub (Bmem_mul hal_mem hgp1_v) (Bmem_mul (Bmem_sub Bmem_one hal_mem) hgp0_v)) Bmem_two
   -- `∂_z ShzR`
   set rem := (z' / 2) * (deriv GKern (m + z' / 2) + deriv GKern (m - z' / 2)) -
     (GKern (m + z' / 2) - GKern (m - z' / 2))
@@ -642,10 +630,9 @@ private theorem centeredGapDerivativeBound (b : BandSpec) (ma mb za zb dlB dhB :
       unfold dShz_z rem fShReal
       field_simp [hz'_pos.ne', h4cL_pos.ne']
       ring)
-  have hrem_bnd := symm_chord_rem_bound
-    (H := GKern) (H₁ := deriv GKern) (H₂ := deriv (deriv GKern)) (H₃ := deriv^[3] GKern)
-    (a := p0LoR) (b := p1HiR) (m := m) (h := z' / 2) (M := g3M)
-    (by positivity) hg3Abs_nn hq0.1 hq1.2
+  have hrem_bnd := symm_chord_rem_bound (H := GKern) (H₁ := deriv GKern)
+    (H₂ := deriv (deriv GKern)) (H₃ := deriv^[3] GKern) (a := p0LoR) (b := p1HiR) (m := m)
+    (h := z' / 2) (M := g3M) (by positivity) hg3Abs_nn hq0.1 hq1.2
     (fun x hx1 hx2 => hasDerivAt_G_kern (by linarith) (by linarith))
     (fun x hx1 hx2 => hasDerivAt_G_d1 (by linarith) (by linarith))
     (fun x hx1 hx2 => ⟨hasDerivAt_G_d2 (by linarith) (by linarith), hg3_abs x hx1 hx2⟩)
@@ -656,24 +643,21 @@ private theorem centeredGapDerivativeBound (b : BandSpec) (ma mb za zb dlB dhB :
     have h1 : (2 / 3) * g3M * (z' / 2) ^ 3 ≤
         (zbR / (48 * cLReal)) * g3M * (4 * cLReal * z' ^ 2) := by
       have eq : (zbR / (48 * cLReal)) * g3M * (4 * cLReal * z' ^ 2) -
-          (2 / 3) * g3M * (z' / 2) ^ 3 =
-          (zbR - z') * g3M * z' ^ 2 / 12 := by
+          (2 / 3) * g3M * (z' / 2) ^ 3 = (zbR - z') * g3M * z' ^ 2 / 12 := by
         field_simp [hcL_pos.ne']; ring
       linarith [show 0 ≤ (zbR - z') * g3M * z' ^ 2 / 12 by
         exact div_nonneg (mul_nonneg (mul_nonneg (by linarith) hg3Abs_nn) (sq_nonneg z')) (by
           norm_num)]
     exact hrem_bnd.trans h1
   have hdShz_rad_mem : Bmem dShzDzRad ((zbR / (48 * cLReal)) * g3M) :=
-    Bmem_mul (Bmem_div hzb_mem (Bmem_mul (by simpa using Bmem_ofInt 48) Bmem_cL))
-      hg3M_mem
+    Bmem_mul (Bmem_div hzb_mem (Bmem_mul (by simpa using Bmem_ofInt 48) Bmem_cL)) hg3M_mem
   have hdShz_mem : Bmem dShzDz dShz_z := by
     have hrad_nn : 0 ≤ (zbR / (48 * cLReal)) * g3M := by positivity
     exact Bmem_hull (Bmem_neg hdShz_rad_mem) hdShz_rad_mem
       ⟨by rw [min_eq_left (by linarith)]; exact (abs_le.mp hdShz_le).1,
        by rw [max_eq_right (by linarith)]; exact (abs_le.mp hdShz_le).2⟩
   -- Assemble `∂_z QR`
-  set dQz := ds2 * (dFz_z * SpR m z' + FzR m z' * dSp_z) -
-    2 * b.muR * (ShzR m z' * dShz_z)
+  set dQz := ds2 * (dFz_z * SpR m z' + FzR m z' * dSp_z) - 2 * b.muR * (ShzR m z' * dShz_z)
   refine ⟨dQz, ?_, ?_⟩
   · have hprod := (hdFz_deriv.mul hdSp_deriv).const_mul ds2
     have hsq : HasDerivAt (fun w => (ShzR m w) ^ 2) (2 * ShzR m z' ^ (2 - 1) * dShz_z) z' :=
@@ -681,8 +665,7 @@ private theorem centeredGapDerivativeBound (b : BandSpec) (ma mb za zb dlB dhB :
     exact (hprod.sub (hsq.const_mul b.muR)).congr_deriv
       (by simp only [Nat.reduceSub, pow_one]; unfold dQz; ring)
   · have hdQz_mem : Bmem dQDz dQz :=
-      Bmem_sub (Bmem_mul hds2_mem (Bmem_add (Bmem_mul hdFz_mem hSp_v) (Bmem_mul hFz_v
-        hdSp_mem)))
+      Bmem_sub (Bmem_mul hds2_mem (Bmem_add (Bmem_mul hdFz_mem hSp_v) (Bmem_mul hFz_v hdSp_mem)))
         (Bmem_mul (Bmem_mul Bmem_two hmu_mem) (Bmem_mul hShz_v hdShz_mem))
     exact (hdQDzM_spec _ hdQz_mem).2
 

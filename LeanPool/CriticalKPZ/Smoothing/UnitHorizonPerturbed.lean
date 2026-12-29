@@ -901,14 +901,11 @@ private theorem eventually_scaled_clock_has_margin {δ : ℝ} (hδ : 0 < δ) (h�
 
 private theorem latticeSmoothingError_diagonal_change_small
     (A H M₁ M₂ δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 1) :
-    ∀ ε : ℝ, 0 < ε → ∀ᶠ M : ℕ in atTop, Even M →
-      ∀ ϑ ∈ Set.Icc (-A) A, ∀ k : ℕ, Even k →
+    ∀ ε : ℝ, 0 < ε → ∀ᶠ M : ℕ in atTop, Even M → ∀ ϑ ∈ Set.Icc (-A) A, ∀ k : ℕ, Even k →
         (k : ℤ) ≤ evenCeil (δ * M) + 6 →
         (evenCeil (δ * M) : ℤ) ≤ k + 6 →
-        ∀ h₀ : Plane →ᵇ ℝ, ‖h₀‖ ≤ H →
-          ∀ φ : Plane → ℝ, Measurable φ → HasCompactSupport φ →
-            (∫ x, |φ x| ≤ M₁) → (∀ x, |φ x| ≤ M₂) →
-              eLpNorm (fun ω =>
+        ∀ h₀ : Plane →ᵇ ℝ, ‖h₀‖ ≤ H → ∀ φ : Plane → ℝ, Measurable φ → HasCompactSupport φ →
+            (∫ x, |φ x| ≤ M₁) → (∀ x, |φ x| ≤ M₂) → eLpNorm (fun ω =>
                 latticeSmoothingError (criticalBeta ϑ M) M M k k h₀ φ ω -
                   latticeSmoothingError (criticalBeta ϑ M) M M
                     (evenCeil (δ * M)) (evenCeil (δ * M)) h₀ φ ω)
@@ -921,10 +918,8 @@ private theorem latticeSmoothingError_diagonal_change_small
   have hη : 0 < η := by
     dsimp [η]
     positivity
-  obtain ⟨Cvar, hCvar, hvarEvent⟩ :=
-    integrable_smoothedP2Plane_shortClock_centered_sq_le A
-  obtain ⟨Qflat, hQflat, hflatEvent⟩ :=
-    integrable_smoothedP2Plane_sq_and_le_of_scale A δ hδ hδ1
+  obtain ⟨Cvar, hCvar, hvarEvent⟩ := integrable_smoothedP2Plane_shortClock_centered_sq_le A
+  obtain ⟨Qflat, hQflat, hflatEvent⟩ := integrable_smoothedP2Plane_sq_and_le_of_scale A δ hδ hδ1
   obtain ⟨Ccoll, hCcoll, hcollEvent⟩ := shortClockCollision_sum_le_linear A
   obtain ⟨Craw, hsecondEvent⟩ := OnePoint.sigmaSq_secondMoment_le_uniform A 1
   let Cσ : ℝ := |Craw| + 1
@@ -943,19 +938,16 @@ private theorem latticeSmoothingError_diagonal_change_small
     positivity
   have hthreshold := eventually_scaled_clock_has_margin hδ hδ1
   have hdiagConv := diagonalLogShiftBound_tendsto_zero H₀ F Qflat Cq Cd
-  have hdiagSmall : ∀ᶠ M : ℕ in atTop,
-      diagonalLogShiftBound H₀ F
+  have hdiagSmall : ∀ᶠ M : ℕ in atTop, diagonalLogShiftBound H₀ F
         (Cq * (M : ℝ)⁻¹ * (Real.log (M : ℝ))⁻¹) Qflat
         (Cd * (Real.log (M : ℝ))⁻¹) < η := by
     filter_upwards [hdiagConv.eventually (Metric.ball_mem_nhds 0 hη)] with M hM
-    have habs : |diagonalLogShiftBound H₀ F
-        (Cq * (M : ℝ)⁻¹ * (Real.log (M : ℝ))⁻¹) Qflat
+    have habs : |diagonalLogShiftBound H₀ F (Cq * (M : ℝ)⁻¹ * (Real.log (M : ℝ))⁻¹) Qflat
         (Cd * (Real.log (M : ℝ))⁻¹)| < η := by
       simpa [Real.dist_eq] using hM
     exact (abs_lt.mp habs).2
   filter_upwards [hvarEvent, hflatEvent, hcollEvent, hsecondEvent,
-    hthreshold, hdiagSmall] with M hvarM hflatM hcollM hCσM
-      hthresholdM hdiagSmallM
+    hthreshold, hdiagSmall] with M hvarM hflatM hcollM hCσM hthresholdM hdiagSmallM
   intro hMeven ϑ hϑ k hk hklo hkhi h₀ hh₀ φ hφ hφc hφL1 hφM
   have hMone : 1 ≤ M := hthresholdM.2.2
   have hβ : 0 ≤ criticalBeta ϑ M := by dsimp [criticalBeta]; positivity
@@ -966,10 +958,8 @@ private theorem latticeSmoothingError_diagonal_change_small
     apply Real.log_pos
     have : (1 : ℝ) < (M : ℝ) := by
       have hprod : δ * (M : ℝ) ≤ (M : ℝ) := by
-        simpa only [one_mul] using
-          mul_le_mul_of_nonneg_right hδ1.le (Nat.cast_nonneg M)
-      exact lt_of_lt_of_le (by norm_num : (1 : ℝ) < 12)
-        (hthresholdM.1.trans hprod)
+        simpa only [one_mul] using mul_le_mul_of_nonneg_right hδ1.le (Nat.cast_nonneg M)
+      exact lt_of_lt_of_le (by norm_num : (1 : ℝ) < 12) (hthresholdM.1.trans hprod)
     exact this
   have hMrealpos : 0 < (M : ℝ) := by exact_mod_cast (show 0 < M by omega)
   have hσrate := sigmaSq_le_of_oneStep_secondMoment (criticalBeta ϑ M) Craw Cσ M
@@ -989,8 +979,7 @@ private theorem latticeSmoothingError_diagonal_change_small
   have hclockAdd : d + (u - d) = u := by omega
   have hvarInt (x : Site) : Integrable
       (fun ω => (smoothedP2Plane (criticalBeta ϑ M) d u x ω - 1) ^ 2) disorderLaw := by
-    simpa only [hclockAdd] using (hvarM ϑ hϑ d (u - d)
-      hdpos (by omega) (by omega) x).1
+    simpa only [hclockAdd] using (hvarM ϑ hϑ d (u - d) hdpos (by omega) (by omega) x).1
   have hvar (x : Site) :
       (∫ ω, (smoothedP2Plane (criticalBeta ϑ M) d u x ω - 1) ^ 2 ∂disorderLaw) ≤ Qvar := by
     have hraw := (hvarM ϑ hϑ d (u - d) hdpos (by omega) (by omega) x).2
@@ -1051,9 +1040,7 @@ private theorem latticeSmoothingError_diagonal_change_small
         (hflatIdent z).integral_eq
       _ ≤ Qflat := hflatMass.2
   have hcollisionData := hcollM ϑ hϑ (M - u) (Nat.sub_le M u)
-  have hcollision :
-      (∑ r ∈ Finset.Icc 1 (M - u),
-        Polymer.sigmaSq (criticalBeta ϑ M) *
+  have hcollision : (∑ r ∈ Finset.Icc 1 (M - u), Polymer.sigmaSq (criticalBeta ϑ M) *
           (∫ ω, pointToPlane (criticalBeta ϑ M) 0 (M - u - r) 0 ω ^ 2 ∂disorderLaw)) ≤
         Ccoll * (M : ℝ) := hcollisionData.2
   have hMge2 : (2 : ℝ) ≤ (M : ℝ) := by

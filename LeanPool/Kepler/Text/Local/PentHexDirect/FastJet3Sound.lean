@@ -1624,22 +1624,19 @@ private theorem fj_rho_eq (y : ℝ) : rho y = 1 + (y - 2) * ((25 / 13 : ℝ) * c
 
 /-- Spec for `evPh3EarSolQR` (`5T1_Ear`, `6T1_Ear`). Requires `twoEulerAY > 0` (e.g. via
 `fj_twoEulerAY_pos_of_ear_d_le_4`). -/
-theorem evPh3EarSolQR_spec (d3_0 s3_0 s3_1 c0 cy0 cy1 cy2 c3 : OxI.QR) (root : CBox6)
-    (ha : (mkSBox56 root).a.a3 = false ∧ (mkSBox56 root).a.a4 = false ∧ (mkSBox56 root).a.a5 =
-      false)
-    (hpos : ∀ x, (tBox root).mem x → ∀ i : Fin 3, 0 < x ⟨i.val, by omega⟩)
-    (_hd_pos : ∀ x, (tBox root).mem x → 0 < lin3Dd3 (qrToQ d3_0 : ℝ) (qrToQ s3_0 : ℝ) (qrToQ s3_1 :
-      ℝ) x)
-    (hu1 : ∀ x, (tBox root).mem x → 0 < upsX (x 0 * x 0) (x 1 * x 1) 4)
-    (hu2 : ∀ x, (tBox root).mem x → 0 < upsX (x 1 * x 1) (x 2 * x 2) (lin3Dd3 (qrToQ d3_0 : ℝ)
-      (qrToQ s3_0 : ℝ) (qrToQ s3_1 : ℝ) x ^ 2))
-    (hu3 : ∀ x, (tBox root).mem x → 0 < upsX (x 0 * x 0) (x 2 * x 2) 4)
-    (hea : ∀ x, (tBox root).mem x → 0 < twoEulerAY (x 0) (x 1) (x 2) (lin3Dd3 (qrToQ d3_0 : ℝ)
-      (qrToQ s3_0 : ℝ) (qrToQ s3_1 : ℝ) x) 2 2) :
-    PhDirectSpec root (fun box t s => (evPh3EarSolQR d3_0 s3_0 s3_1 c0 cy0 cy1 cy2 c3 box t s).map
-      (j3ToSJet box.a))
-      (lin3DDirectTaumTarget (qrToQ d3_0 : ℝ) (qrToQ s3_0 : ℝ) (qrToQ s3_1 : ℝ)
-        2 0 2 0 (qrToQ c0 : ℝ) (qrToQ cy0 : ℝ) (qrToQ cy1 : ℝ) (qrToQ cy2 : ℝ) (qrToQ c3 : ℝ)) := by
+theorem evPh3EarSolQR_spec (d3_0 s3_0 s3_1 c0 cy0 cy1 cy2 c3 : OxI.QR) (root : CBox6) (ha :
+    (mkSBox56 root).a.a3 = false ∧ (mkSBox56 root).a.a4 = false ∧ (mkSBox56 root).a.a5 = false)
+    (hpos : ∀ x, (tBox root).mem x → ∀ i : Fin 3, 0 < x ⟨i.val, by omega⟩) (_hd_pos : ∀ x,
+    (tBox root).mem x → 0 < lin3Dd3 (qrToQ d3_0 : ℝ) (qrToQ s3_0 : ℝ) (qrToQ s3_1 : ℝ) x)
+    (hu1 : ∀ x, (tBox root).mem x → 0 < upsX (x 0 * x 0) (x 1 * x 1) 4) (hu2 : ∀ x,
+    (tBox root).mem x → 0 < upsX (x 1 * x 1) (x 2 * x 2)
+    (lin3Dd3 (qrToQ d3_0 : ℝ) (qrToQ s3_0 : ℝ) (qrToQ s3_1 : ℝ) x ^ 2))
+    (hu3 : ∀ x, (tBox root).mem x → 0 < upsX (x 0 * x 0) (x 2 * x 2) 4) (hea : ∀ x,
+    (tBox root).mem x → 0 < twoEulerAY (x 0) (x 1) (x 2)
+    (lin3Dd3 (qrToQ d3_0 : ℝ) (qrToQ s3_0 : ℝ) (qrToQ s3_1 : ℝ) x) 2 2) : PhDirectSpec root (fun
+    box t s => (evPh3EarSolQR d3_0 s3_0 s3_1 c0 cy0 cy1 cy2 c3 box t s).map (j3ToSJet box.a))
+    (lin3DDirectTaumTarget (qrToQ d3_0 : ℝ) (qrToQ s3_0 : ℝ) (qrToQ s3_1 : ℝ) 2 0 2 0
+    (qrToQ c0 : ℝ) (qrToQ cy0 : ℝ) (qrToQ cy1 : ℝ) (qrToQ cy2 : ℝ) (qrToQ c3 : ℝ)) := by
   refine ⟨fun cur tags sqrts R hv hsub hev => ?_⟩
   have hb := V2Sound.mkSBox56_ok hv
   have hac := j3_sub_a_false hv hsub ha
@@ -1665,8 +1662,7 @@ theorem evPh3EarSolQR_spec (d3_0 s3_0 s3_1 c0 cy0 cy1 cy2 c3 : OxI.QR) (root : C
     have hx0 := j3_sqrY0_encl hb hac; have hx1 := j3_sqrY1_encl hb hac; have hx2 := j3_sqrY2_encl hb
       hac
     have hd3v : V2Sound.siMem (siAddK (siAddK (siPackQR56K d3_0) (siMul56K (siPackQR56K s3_0)
-      box.c.c0))
-        (siMul56K (siPackQR56K s3_1) (siAddK box.c.c1 box.c.c2)))
+      box.c.c0)) (siMul56K (siPackQR56K s3_1) (siAddK box.c.c1 box.c.c2)))
         ((qrToQ d3_0 : ℝ) + (qrToQ s3_0 : ℝ) * V2Sound.boxMidV2 cur 0 + (qrToQ s3_1 : ℝ) *
           V2Sound.boxMidV2 cur 1 + (qrToQ s3_1 : ℝ) * V2Sound.boxMidV2 cur 2) := by
       simp only [siAddK_eq, siMul56K_eq, siPackQR56K_eq]
@@ -1675,13 +1671,10 @@ theorem evPh3EarSolQR_spec (d3_0 s3_0 s3_1 c0 cy0 cy1 cy2 c3 : OxI.QR) (root : C
         ((qrToQ d3_0 : ℝ) + (qrToQ s3_0 : ℝ) * V2Sound.boxMidV2 cur 0) + (qrToQ s3_1 : ℝ) *
           (V2Sound.boxMidV2 cur 1 + V2Sound.boxMidV2 cur 2) by ring]
       exact V2Sound.siMem_add (V2Sound.siMem_add hd3_mem (V2Sound.siMem_mul56 hs30_mem (hb.c_mem
-        0)))
-        (V2Sound.siMem_mul56 hs31_mem (V2Sound.siMem_add (hb.c_mem 1) (hb.c_mem 2)))
+        0))) (V2Sound.siMem_mul56 hs31_mem (V2Sound.siMem_add (hb.c_mem 1) (hb.c_mem 2)))
     have hx3 := j3_sqrLin_encl hb hac (qrToQ d3_0 : ℝ) (qrToQ s3_0 : ℝ) (qrToQ s3_1 : ℝ) (qrToQ s3_1
-      : ℝ) hd3v
-      (g0S := siPackQR56K s3_0) (g1S := siPackQR56K s3_1) (g2S := siPackQR56K s3_1)
-      (by rw [siPackQR56K_eq]; exact hs30_mem)
-      (by rw [siPackQR56K_eq]; exact hs31_mem)
+      : ℝ) hd3v (g0S := siPackQR56K s3_0) (g1S := siPackQR56K s3_1) (g2S := siPackQR56K s3_1)
+      (by rw [siPackQR56K_eq]; exact hs30_mem) (by rw [siPackQR56K_eq]; exact hs31_mem)
       (by rw [siPackQR56K_eq]; exact hs31_mem)
     have hx4 := sActiveEncl_of_eqOn (b := cur) (j3ToSJet_isFull _ _) (j3ToSJet_hess_rows _ hac _)
       (j3_eqOn_const box.a hac phSiFour) (V2Sound.sActiveEncl_const 4 fj_siMem_four)
@@ -1702,8 +1695,7 @@ theorem evPh3EarSolQR_spec (d3_0 s3_0 s3_1 c0 cy0 cy1 cy2 c3 : OxI.QR) (root : C
     have h2SD := sActiveEncl_of_eqOn (j3ToSJet_isFull _ _) (j3ToSJet_hess_rows _ hac _)
       (j3_eqOn_mulK box.a hac sqrtD phSiTwo) (by
         rw [sMulJetK56K_eq]
-        exact V2Sound.sActiveEncl_mulK
-          hb hSD (V2Sound.sActiveEncl_const 2 fj_siMem_two))
+        exact V2Sound.sActiveEncl_mulK hb hSD (V2Sound.sActiveEncl_const 2 fj_siMem_two))
     have hDen0 := sActiveEncl_of_eqOn (j3ToSJet_isFull _ _) (j3ToSJet_hess_rows _ hac _)
       (j3_eqOn_mulAff0 box hac haw box.c.c0 siOne56 _) (by
         rw [AnalyticTetra56Sound.tetraMulAff0K_eq]
@@ -1753,8 +1745,7 @@ theorem evPh3EarSolQR_spec (d3_0 s3_0 s3_1 c0 cy0 cy1 cy2 c3 : OxI.QR) (root : C
           box.c.c0))
           (siAddK (siMul56K (siPackQR56K cy1) box.c.c1) (siMul56K (siPackQR56K cy2) box.c.c2)))
           (siMul56K (siPackQR56K c3) (siAddK (siAddK (siPackQR56K d3_0) (siMul56K (siPackQR56K s3_0)
-            box.c.c0))
-            (siMul56K (siPackQR56K s3_1) (siAddK box.c.c1 box.c.c2)))))
+            box.c.c0)) (siMul56K (siPackQR56K s3_1) (siAddK box.c.c1 box.c.c2)))))
         (((qrToQ c0 : ℝ) - sol0 + (qrToQ c3 : ℝ) * (qrToQ d3_0 : ℝ)) +
         ((qrToQ cy0 : ℝ) + (qrToQ c3 : ℝ) * (qrToQ s3_0 : ℝ)) * V2Sound.boxMidV2 cur 0 +
         ((qrToQ cy1 : ℝ) + (qrToQ c3 : ℝ) * (qrToQ s3_1 : ℝ)) * V2Sound.boxMidV2 cur 1 +
@@ -1769,12 +1760,11 @@ theorem evPh3EarSolQR_spec (d3_0 s3_0 s3_1 c0 cy0 cy1 cy2 c3 : OxI.QR) (root : C
           (qrToQ c3 : ℝ) * ((qrToQ d3_0 : ℝ) + (qrToQ s3_0 : ℝ) * V2Sound.boxMidV2 cur 0 +
             (qrToQ s3_1 : ℝ) * V2Sound.boxMidV2 cur 1 + (qrToQ s3_1 : ℝ) * V2Sound.boxMidV2 cur 2)
               by ring]
-      exact V2Sound.siMem_add
-        (V2Sound.siMem_add (V2Sound.siMem_add hc0e (V2Sound.siMem_mul56 hcy0 (hb.c_mem 0)))
-          (V2Sound.siMem_add (V2Sound.siMem_mul56 hcy1 (hb.c_mem 1)) (V2Sound.siMem_mul56 hcy2
-            (hb.c_mem 2))))
-        (V2Sound.siMem_mul56 hc3m (by simpa only [siAddK_eq, siMul56K_eq, siPackQR56K_eq] using
-          hd3v))
+      exact V2Sound.siMem_add (V2Sound.siMem_add
+        (V2Sound.siMem_add hc0e (V2Sound.siMem_mul56 hcy0 (hb.c_mem 0))) (V2Sound.siMem_add
+        (V2Sound.siMem_mul56 hcy1 (hb.c_mem 1)) (V2Sound.siMem_mul56 hcy2 (hb.c_mem 2))))
+        (V2Sound.siMem_mul56 hc3m
+        (by simpa only [siAddK_eq, siMul56K_eq, siPackQR56K_eq] using hd3v))
     have hlin := j3_lin3_encl ((qrToQ c0 : ℝ) - sol0 + (qrToQ c3 : ℝ) * (qrToQ d3_0 : ℝ))
       ((qrToQ cy0 : ℝ) + (qrToQ c3 : ℝ) * (qrToQ s3_0 : ℝ))
       ((qrToQ cy1 : ℝ) + (qrToQ c3 : ℝ) * (qrToQ s3_1 : ℝ))
@@ -1785,8 +1775,7 @@ theorem evPh3EarSolQR_spec (d3_0 s3_0 s3_1 c0 cy0 cy1 cy2 c3 : OxI.QR) (root : C
     have hfin := sActiveEncl_of_eqOn (j3ToSJet_isFull _ _) (j3ToSJet_hess_rows _ hac _)
       (j3_eqOn_addLin box.a hac _ _ _ _ _) (by
         rw [sAddJet56K_eq]
-        exact V2Sound.sActiveEncl_add hb
-          hmain hlin)
+        exact V2Sound.sActiveEncl_add hb hmain hlin)
     simp only [← siAddK_eq, ← siMul56K_eq, ← siSubK_eq, ← siPackQR56K_eq,
       show box.c.get 0 = box.c.c0 from rfl, show box.c.get 1 = box.c.c1 from rfl,
       show box.c.get 2 = box.c.c2 from rfl] at hfin
@@ -1822,8 +1811,7 @@ theorem evPh3EarSolQR_spec (d3_0 s3_0 s3_1 c0 cy0 cy1 cy2 c3 : OxI.QR) (root : C
       unfold deltaY; norm_num
     rw [hA_eq, hX_eq]
     have hsEq' : Real.arctan (Real.sqrt (deltaY (y 0) (y 1) (y 2) dy 2 2) * (twoEulerAY (y 0) (y 1)
-      (y 2) dy 2 2)⁻¹) * 2 =
-        solY (y 0) (y 1) (y 2) dy 2 2 := by rw [hsEq]
+      (y 2) dy 2 2)⁻¹) * 2 = solY (y 0) (y 1) (y 2) dy 2 2 := by rw [hsEq]
     rw [hsEq', ← h2sq, hd0', hd1', hd2']
     unfold lin3DDirectTaumTarget; dsimp only [lin3Dd3, lin3Dd4, lin3Dd5]
     have hdeq' : (qrToQ d3_0 : ℝ) + (qrToQ s3_0 : ℝ) * y 0 + (qrToQ s3_1 : ℝ) * (y 1 + y 2) = dy :=

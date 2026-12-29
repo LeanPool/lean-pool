@@ -34,11 +34,9 @@ namespace Critical2DKPZ.SHF.Positivity
 with an eventual uniform second-moment bound. -/
 theorem polymer_heat_pairing_sq_integral_bounded (ϑ : ℝ) {s t δ : ℝ} (hs : 0 ≤ s)
     (hst : s < t) (hδ : 0 < δ) (x : Plane) :
-    ∃ C : ℝ, ∀ᶠ N : ℕ in atTop,
-      Integrable (fun ω => (∫ p, heatKernel δ (p.1 - x)
+    ∃ C : ℝ, ∀ᶠ N : ℕ in atTop, Integrable (fun ω => (∫ p, heatKernel δ (p.1 - x)
         ∂(polymerMeasure ϑ N s t ω)) ^ 2) disorderLaw ∧
-      ∫ ω, (∫ p, heatKernel δ (p.1 - x)
-        ∂(polymerMeasure ϑ N s t ω)) ^ 2 ∂disorderLaw ≤ C := by
+      ∫ ω, (∫ p, heatKernel δ (p.1 - x) ∂(polymerMeasure ϑ N s t ω)) ^ 2 ∂disorderLaw ≤ C := by
   let T : ℝ := t - s + 2
   let κ : ℝ := (2 * Real.pi * δ)⁻¹
   obtain ⟨C₀, hC₀⟩ := OnePoint.sigmaSq_secondMoment_le_uniform |ϑ| T
@@ -77,12 +75,10 @@ theorem polymer_heat_pairing_sq_integral_bounded (ϑ : ℝ) {s t δ : ℝ} (hs :
   have hgreen := greenEnergy_heatCell_le L hN1 hδ x
   have hscaleMoment := hmoment ϑ ⟨neg_abs_le ϑ, le_abs_self ϑ⟩
     L (by exact_mod_cast hL1) (by simpa only [T] using hLupper)
-  have hratio : 1 / T ≤ (N : ℝ) / L :=
-    (div_le_div_iff₀ hT (lt_of_lt_of_le zero_lt_one hL1)).2
+  have hratio : 1 / T ≤ (N : ℝ) / L := (div_le_div_iff₀ hT (lt_of_lt_of_le zero_lt_one hL1)).2
       (by simpa only [one_mul, mul_one, mul_comm] using hLupper)
   have hlogCompare := Real.log_le_log (by positivity : 0 < 1 + 1 / T) (add_le_add_right hratio 1)
-  have hlogL : 0 < Real.log (1 + (N : ℝ) / L) :=
-    lt_of_lt_of_le hden hlogCompare
+  have hlogL : 0 < Real.log (1 + (N : ℝ) / L) := lt_of_lt_of_le hden hlogCompare
   have hqnonneg : 0 ≤ Polymer.sigmaSq (criticalBeta ϑ N) *
       Renewal.freeSecondMoment (criticalBeta ϑ N) L := by
     apply mul_nonneg
@@ -95,13 +91,11 @@ theorem polymer_heat_pairing_sq_integral_bounded (ϑ : ℝ) {s t δ : ℝ} (hs :
       C₀ / Real.log (1 + (N : ℝ) / L) := by
     simpa only [Renewal.freeSecondMoment] using hscaleMoment
   have hqBound : Polymer.sigmaSq (criticalBeta ϑ N) *
-      Renewal.freeSecondMoment (criticalBeta ϑ N) L ≤
-        max C₀ 0 / Real.log (1 + 1 / T) := by
+      Renewal.freeSecondMoment (criticalBeta ϑ N) L ≤ max C₀ 0 / Real.log (1 + 1 / T) := by
     by_cases hC₀nonneg : 0 ≤ C₀
     · calc
         _ ≤ C₀ / Real.log (1 + (N : ℝ) / L) := hscaleMoment'
-        _ ≤ C₀ / Real.log (1 + 1 / T) :=
-          div_le_div_of_nonneg_left hC₀nonneg hden hlogCompare
+        _ ≤ C₀ / Real.log (1 + 1 / T) := div_le_div_of_nonneg_left hC₀nonneg hden hlogCompare
         _ ≤ max C₀ 0 / Real.log (1 + 1 / T) :=
           div_le_div_of_nonneg_right (le_max_left _ _) hden.le
     · have hC₀nonpos : C₀ ≤ 0 := le_of_not_ge hC₀nonneg
@@ -115,8 +109,7 @@ theorem polymer_heat_pairing_sq_integral_bounded (ϑ : ℝ) {s t δ : ℝ} (hs :
       positivity
   have hcellScale : (L : ℝ) * ((4 / (N : ℝ)) * κ) ≤ T * 4 * κ := by
     have hNposR : (0 : ℝ) < (N : ℝ) := by exact_mod_cast (show 0 < N by omega)
-    have hdiv : (L : ℝ) / N ≤ T := (div_le_iff₀ hNposR).2
-      (by simpa only [mul_comm] using hLupper)
+    have hdiv : (L : ℝ) / N ≤ T := (div_le_iff₀ hNposR).2 (by simpa only [mul_comm] using hLupper)
     calc
       (L : ℝ) * ((4 / (N : ℝ)) * κ) = 4 * ((L : ℝ) / N) * κ := by
         field_simp [ne_of_gt hNposR]

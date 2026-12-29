@@ -329,19 +329,17 @@ private theorem casea_band_error {n : ℕ} (Q : TopologicalSpace.Opens (Fin n �
 /-- `localprop#casea`: in the polar alternative the shifted ratio test
 gives `(eq:caseA)`, whose band integral tends to zero. On the patch this gives integrability
 and the comparison inequality. Both limiting integrands vanish off the cutoff support. -/
-theorem localprop.casea {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
-    (p : ℝ) (hp : 2 < p) (hpn : p < n)
-    (b A E : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
+theorem localprop.casea {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ) (hp : 2 < p)
+    (hpn : p < n) (b A E : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
     (mSeq : Fin 2 → ℕ → Radon.LocalSigned Q) (vSeq : Fin 2 → ℕ → (Fin n → ℝ) → ℝ)
     (v₁ v₂ : (Fin n → ℝ) → ℝ) (H₁ H₂ : (Fin n → ℝ) → (Fin n → ℝ))
     (Q' : TopologicalSpace.Opens (Fin n → ℝ)) (u₁ u₂ : (Fin n → ℝ) → EReal) (cStar : ℝ)
     (hset : IsRatioSetting Q p hp hpn b 2 (by omega) mSeq vSeq v₁ v₂ H₁ H₂ Q' u₁ u₂ cStar)
-    (hAE : IsRecessionDecomposition Q p hp hpn b A E)
-    (m : Radon.LocalSigned Q) (hm : IsLocalFluxLimitMeasure Q mSeq m) :
-    letI : Fact (1 ≤ p) := ⟨by linarith⟩
+    (hAE : IsRecessionDecomposition Q p hp hpn b A E) (m : Radon.LocalSigned Q)
+    (hm : IsLocalFluxLimitMeasure Q mSeq m) : letI : Fact (1 ≤ p) := ⟨by linarith⟩
     (∃ P : Set Q, MeasurableSet P ∧ IsPolar p (Subtype.val '' P) ∧ m.pos Pᶜ = 0 ∧ m.neg Pᶜ = 0) →
-    ∀ (k : ℝ) (hk : 0 < k) (η : (Fin n → ℝ) → ℝ), (∀ x, 0 ≤ η x) →
-      (∃ C : ℝ≥0, LipschitzWith C η) → HasCompactSupport η → tsupport η ⊆ Q' →
+    ∀ (k : ℝ) (hk : 0 < k) (η : (Fin n → ℝ) → ℝ), (∀ x, 0 ≤ η x) → (∃ C : ℝ≥0, LipschitzWith C η)
+    → HasCompactSupport η → tsupport η ⊆ Q' →
       let w := fun x => v₁ x - v₂ x
       let F := fun x => b x (H₁ x) - b x (H₂ x)
       let first := fun x => η x * (if |w x| < k then dot (F x) (H₁ x - H₂ x) else 0)
@@ -350,11 +348,9 @@ theorem localprop.casea {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
         evenCutoffN N (zero_lt_one.trans_le N.2) (ratioS v₁ v₂ cStar x)
       let band := fun (N : Ici (1 : ℝ)) => ratioBand Q' v₁ v₂ cStar N N.2
       let err := fun x => η x * trunc k hk (w x) * dot (F x) (H₁ x + H₂ x)
-      (∀ N,
-        IntegrableOn (fun x => cutoff N x * first x) (Q' : Set (Fin n → ℝ)) ∧
+      (∀ N, IntegrableOn (fun x => cutoff N x * first x) (Q' : Set (Fin n → ℝ)) ∧
         IntegrableOn (fun x => cutoff N x * second x) (Q' : Set (Fin n → ℝ)) ∧
-        IntegrableOn err (band N) ∧
-        (∫ x in (Q' : Set (Fin n → ℝ)), cutoff N x * first x) +
+        IntegrableOn err (band N) ∧ (∫ x in (Q' : Set (Fin n → ℝ)), cutoff N x * first x) +
           (∫ x in (Q' : Set (Fin n → ℝ)), cutoff N x * second x) =
             (1 / (N : ℝ)) * ∫ x in band N, err x) ∧
       Tendsto (fun N : Ici (1 : ℝ) => (1 / (N : ℝ)) * ∫ x in band N, err x) atTop (𝓝 0) ∧
@@ -382,17 +378,15 @@ theorem localprop.casea {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
       hset.recession m hm 1 v₂ H₂ hset.limit₂).2.1 η hη hηc (hηQ.trans hsub)
     have hF : IntegrableOn (fun x => dot (F x) (WithLp.ofLp (smoothGradient η x))) (Q : Set (Fin
         n → ℝ)) := by
-      have hi : Integrable (fun x => dot (b x (H₁ x)) (WithLp.ofLp (smoothGradient η x)) -
-          dot (b x (H₂ x)) (WithLp.ofLp (smoothGradient η x))) (volume.restrict (Q : Set (Fin n
-              → ℝ))) :=
-        hc₁.1.sub hc₂.1
+      have hi : Integrable (fun x => dot (b x (H₁ x)) (WithLp.ofLp (smoothGradient η x)) - dot
+        (b x (H₂ x)) (WithLp.ofLp (smoothGradient η x))) (volume.restrict (Q : Set (Fin n → ℝ)))
+        := hc₁.1.sub hc₂.1
       exact hi.congr (ae_of_all _ fun x => (dot_sub_left ..).symm)
     have hm₁ := (locallyIntegrableOn_of_memLpLoc hi₁.1).aestronglyMeasurable
     have hm₂ := (locallyIntegrableOn_of_memLpLoc hi₂.1).aestronglyMeasurable
     refine (hF.norm.const_mul k).mono'
       (((continuous_trunc k hk).comp_aestronglyMeasurable (hm₁.sub hm₂)).mul
-          hF.aestronglyMeasurable)
-      (ae_of_all _ fun x => ?_)
+      hF.aestronglyMeasurable) (ae_of_all _ fun x => ?_)
     rw [show second x = trunc k hk (w x) * dot (F x) (WithLp.ofLp (smoothGradient η x)) from
         rfl, norm_mul]
     exact mul_le_mul_of_nonneg_right (abs_trunc_le_height k hk (w x)) (norm_nonneg _)
@@ -403,12 +397,10 @@ theorem localprop.casea {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
     have hc : Continuous (evenCutoffN N (zero_lt_one.trans_le N.2)) := by
       unfold evenCutoffN evenCutoff ramp
       fun_prop
-    exact hc.comp_aestronglyMeasurable
-      ((hv₁.add (aestronglyMeasurable_const (b := cStar))).add
+    exact hc.comp_aestronglyMeasurable ((hv₁.add (aestronglyMeasurable_const (b := cStar))).add
         (hv₂.add (aestronglyMeasurable_const (b := cStar))))
   have hSecN (N : Ici (1 : ℝ)) : Integrable (fun x => cutoff N x * second x) μ :=
-    hSec.norm.mono' ((hcutMeas N).mul hSec.aestronglyMeasurable)
-      (ae_of_all _ fun x => by
+    hSec.norm.mono' ((hcutMeas N).mul hSec.aestronglyMeasurable) (ae_of_all _ fun x => by
         rw [norm_mul, Real.norm_of_nonneg (hcut01 N x).1]
         exact mul_le_of_le_one_left (norm_nonneg _) (hcut01 N x).2)
   have hcutEv (x) : ∀ᶠ N in atTop, cutoff N x = 1 := by
@@ -425,14 +417,12 @@ theorem localprop.casea {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
         rw [hx, one_mul]))
     rw [norm_mul, Real.norm_of_nonneg (hcut01 N x).1]
     exact mul_le_of_le_one_left (norm_nonneg _) (hcut01 N x).2
-  have hTest (N : Ici (1 : ℝ)) :
-      Integrable (fun x => cutoff N x * first x) μ ∧
+  have hTest (N : Ici (1 : ℝ)) : Integrable (fun x => cutoff N x * first x) μ ∧
       (∫ x, cutoff N x * first x ∂μ) + (∫ x, cutoff N x * second x ∂μ) =
         (1 / (N : ℝ)) * ∫ x in band N, err x := by
-    have ht := (lem_setup Q p hp hpn b 2 (by omega) mSeq vSeq
-      v₁ v₂ H₁ H₂ Q' u₁ u₂ cStar hset).2.2 N N.2 η hη hηc hηQ
-        (fun _ => 1) ⟨0, (LipschitzWith.const _).lipschitzOnWith⟩ (trunc k hk)
-        ⟨1, T4_lipschitzWith_trunc k hk⟩
+    have ht := (lem_setup Q p hp hpn b 2 (by omega) mSeq vSeq v₁ v₂ H₁ H₂ Q' u₁ u₂ cStar hset).2.2
+      N N.2 η hη hηc hηQ (fun _ => 1) ⟨0, (LipschitzWith.const _).lipschitzOnWith⟩ (trunc k hk)
+      ⟨1, T4_lipschitzWith_trunc k hk⟩
     obtain ⟨⟨hi₁, h₁⟩, ⟨hi₂, h₂⟩⟩ := ht.2.2.2.2 m hm hpolar
     have hbandMeas : NullMeasurableSet (band N) μ := by
       have hsm : AEStronglyMeasurable S μ := (hv₁.add aestronglyMeasurable_const).add
@@ -445,14 +435,12 @@ theorem localprop.casea {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
       change Integrable err ((volume.restrict (Q' : Set (Fin n → ℝ))).restrict (band N))
       rw [Measure.restrict_restrict_of_subset (hband N)]
       exact hErri N
-    have hProd (x : Fin n → ℝ) :
-        dot (F x)
-          ((cutoff N x * trunc k hk (w x)) • WithLp.ofLp (smoothGradient η x) -
-            ((1 / (N : ℝ)) * (band N).indicator (fun _ => (1 : ℝ)) x *
-              η x * trunc k hk (w x)) • (H₁ x + H₂ x) +
-            (η x * cutoff N x) • ((deriv (trunc k hk) (w x)) • (H₁ x - H₂ x))) =
-          cutoff N x * first x + cutoff N x * second x -
-            (1 / (N : ℝ)) * (band N).indicator err x := by
+    have hProd (x : Fin n → ℝ) : dot (F x) ((cutoff N x * trunc k hk (w x)) • WithLp.ofLp
+        (smoothGradient η x) -
+        ((1 / (N : ℝ)) * (band N).indicator (fun _ => (1 : ℝ)) x * η x * trunc k hk (w x)) •
+        (H₁ x + H₂ x) + (η x * cutoff N x) • ((deriv (trunc k hk) (w x)) • (H₁ x - H₂ x))) =
+        cutoff N x * first x + cutoff N x * second x - (1 / (N : ℝ)) * (band N).indicator err x :=
+        by
       simp only [dot_add_right, ← dot_sub_right, dot_smul, T4_deriv_trunc, first, second]
       by_cases hw : |w x| < k
       · by_cases hx : x ∈ band N <;>
@@ -462,9 +450,8 @@ theorem localprop.casea {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
           simp only [indicator_of_mem, indicator_of_notMem, hx, not_false_eq_true,
             ite_eq_right hw, err, dot_add_right, mul_one, mul_zero] <;> ring
     let P := fun x => (cutoff N x * trunc k hk (w x)) • WithLp.ofLp (smoothGradient η x) -
-      ((1 / (N : ℝ)) * (band N).indicator (fun _ => (1 : ℝ)) x *
-        η x * trunc k hk (w x)) • (H₁ x + H₂ x) +
-      (η x * cutoff N x) • ((deriv (trunc k hk) (w x)) • (H₁ x - H₂ x))
+      ((1 / (N : ℝ)) * (band N).indicator (fun _ => (1 : ℝ)) x * η x * trunc k hk (w x)) •
+      (H₁ x + H₂ x) + (η x * cutoff N x) • ((deriv (trunc k hk) (w x)) • (H₁ x - H₂ x))
     have hA₁ : Integrable (fun x => dot (b x (H₁ x)) (P x)) μ := by
       change IntegrableOn _ (Q' : Set (Fin n → ℝ))
       simpa only [P, ratioXi, ratioZeta, ratioU_sub_ratioV, w, cutoff, band,

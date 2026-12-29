@@ -409,16 +409,14 @@ private theorem sum_ofReal_mul {ι κ : Type*} [Fintype ι] [Fintype κ]
 /-- Uniform weighted bound for the positive four-particle covering kernel. -/
 theorem weightedFormBound_coveringKernel_four (θ T : ℝ) {p : ℝ≥0∞}
     (hp : 2 < p) (hp' : p ≠ ⊤) {a : ℝ} (ha : 0 < a) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ t : ℝ, 0 < t → t ≤ T →
-      WeightedFormBound volume volume
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ t : ℝ, 0 < t → t ≤ T → WeightedFormBound volume volume
         (fun x : Configuration 4 => a * configL1Norm x)
         (fun y : Configuration 4 => a * configL1Norm y) p.toReal p.toReal
         (coveringKernel 4 θ t)
         (ENNReal.ofReal (C * t ^ ((3 / 2 : ℝ) * (1 - 2 / p.toReal)))) := by
   classical
   let r : ℝ := p.toReal
-  have hr : 2 < r :=
-    (ENNReal.toReal_lt_toReal (by norm_num : (2 : ℝ≥0∞) ≠ ⊤) hp').mpr hp
+  have hr : 2 < r := (ENNReal.toReal_lt_toReal (by norm_num : (2 : ℝ≥0∞) ≠ ⊤) hp').mpr hp
   have hr0 : 0 < r := lt_trans (by norm_num) hr
   have htwoDiv : 2 / r < 1 := (div_lt_iff₀ hr0).2 (by linarith)
   have honeDiv : 1 / r < 1 := (div_lt_iff₀ hr0).2 (by linarith)
@@ -437,13 +435,11 @@ theorem weightedFormBound_coveringKernel_four (θ T : ℝ) {p : ℝ≥0∞}
   have hb1 : 0 < b + 1 := by linarith
   have hb'1 : 0 < b' + 1 := by linarith
   have hb2 : 0 < b + b' + 2 := by linarith
-  let betaFactor : ℝ :=
-    Real.Gamma (b + 1) * Real.Gamma (b' + 1) / Real.Gamma (b + b' + 2)
+  let betaFactor : ℝ := Real.Gamma (b + 1) * Real.Gamma (b' + 1) / Real.Gamma (b + b' + 2)
   have hBetaFactor : 0 < betaFactor := by
     dsimp [betaFactor]
     positivity
-  let headConst : CollisionPair 4 → CollisionPair 4 → ℝ :=
-    fun α β => if h : α = β then 0 else
+  let headConst : CollisionPair 4 → CollisionPair 4 → ℝ := fun α β => if h : α = β then 0 else
       Classical.choose (weightedFormBound_headKernel θ T hr ha α β h)
   have hHeadSpec (α β : CollisionPair 4) (hneq : α ≠ β) :
       0 < headConst α β ∧ ∀ s : ℝ, 0 < s → s ≤ T →
@@ -602,9 +598,7 @@ theorem weightedFormBound_coveringKernel_four (θ T : ℝ) {p : ℝ≥0∞}
         (fun x : Configuration 4 => a * configurationOneNorm x)
         (fun y : Configuration 4 => a * configurationOneNorm y) r r
         (coveringKernel 4 θ t) (ENNReal.ofReal (C * t ^ e)) :=
-    hLongForm.mono
-      (fun x y => coveringKernel_four_le_longWordKernel θ t x y)
-      le_rfl
+    hLongForm.mono (fun x y => coveringKernel_four_le_longWordKernel θ t x y) le_rfl
   have hCovMeas : Measurable (Function.uncurry
       (fun x y : Configuration 4 => coveringKernel 4 θ t x y)) :=
     measurable_coveringKernel_four θ t

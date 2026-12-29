@@ -60,37 +60,25 @@ def vertexAt (conn : ∀ a b : ℤ × ℤ, grid.Walk a b) (s : ℤ) (p : ℤ × 
 
 /-- A rule of the shared description is measurable, given measurable selected ends and block walks.
 -/
-theorem measurable_rule_of_data
-    (Dr : ℝ) (conn : ∀ a b : ℤ × ℤ, grid.Walk a b)
-    (blk : ℤ → AnyWalk) (hblk : ∀ m : ℤ, 1 ≤ (blk m).length)
-    (Gd : ℤ → ℤ → AnyWalk → Prop) (hGd : ∀ t u w, Gd t u w → 1 ≤ w.length)
-    (clk : ℤ → ℤ → AnyWalk → ℝ → ℝ)
-    (Tc : ℤ → Ω → ℤ) (hTc : ∀ m, Measurable (Tc m))
-    (bc : ℤ → Ω → Option AnyWalk) (hbc : ∀ m, Measurable (bc m))
-    (Rw : Ω → ParametrizedWalk)
-    (hRw : ∀ x : Ω, ∃ (k : ℤ) (idx : ℤ → ℤ) (W : ℤ → AnyWalk) (T : ℤ → ℤ) (θ : ℤ → ℝ → ℝ)
-        (good : ℤ → AnyWalk → Prop),
-      idx 0 = 0 ∧ (∀ m, T m = Tc m x) ∧
-      (∀ (m : ℤ) (w : AnyWalk), good m w ↔ Gd (T m) (T (m + 1)) w) ∧
-      (∀ (m : ℤ) (w : AnyWalk), bc m x = some w → good m w →
-        W m = w ∧ θ m = clk (T m) (T (m + 1)) w) ∧
-      (∀ m : ℤ, (¬ ∃ w : AnyWalk, bc m x = some w ∧ good m w) →
-        W m = blk m ∧ ∀ y : ℝ, θ m y =
-          (T m : ℝ) + ((T (m + 1) : ℝ) - (T m : ℝ)) * (y / ((blk m).length : ℝ))) ∧
-      (∀ m : ℤ, idx (m + 1) = idx m + ((conn (W (m - 1)).finish (W m).start).length : ℤ) +
-        ((W m).length : ℤ)) ∧
-      (∀ (m : ℤ) (i : ℕ), i ≤ (conn (W (m - 1)).finish (W m).start).length →
-        (Rw x).1.1 (idx m + (i : ℤ) + k) = (conn (W (m - 1)).finish (W m).start).getVert i) ∧
-      (∀ (m : ℤ) (i : ℕ), i ≤ (W m).length →
-        (Rw x).1.1 (idx m + ((conn (W (m - 1)).finish (W m).start).length : ℤ) + (i : ℤ) + k) =
-          (W m).2.2.getVert i) ∧
-      (∀ (m : ℤ) (y : ℝ), 0 ≤ y → y ≤ ((conn (W (m - 1)).finish (W m).start).length : ℝ) →
-        (Rw x).1.2 (((idx m + k : ℤ) : ℝ) + y) = (T m : ℝ) / Dr) ∧
-      (∀ (m : ℤ) (y : ℝ), 0 ≤ y → y ≤ ((W m).length : ℝ) →
-        (Rw x).1.2 (((idx m + ((conn (W (m - 1)).finish (W m).start).length : ℤ) + k : ℤ) : ℝ) + y)
-          =
-          θ m y / Dr)) :
-    Measurable (fun x => (Rw x).1) := by
+theorem measurable_rule_of_data (Dr : ℝ) (conn : ∀ a b : ℤ × ℤ, grid.Walk a b) (blk : ℤ → AnyWalk)
+    (hblk : ∀ m : ℤ, 1 ≤ (blk m).length) (Gd : ℤ → ℤ → AnyWalk → Prop)
+    (hGd : ∀ t u w, Gd t u w → 1 ≤ w.length) (clk : ℤ → ℤ → AnyWalk → ℝ → ℝ) (Tc : ℤ → Ω → ℤ)
+    (hTc : ∀ m, Measurable (Tc m)) (bc : ℤ → Ω → Option AnyWalk) (hbc : ∀ m, Measurable (bc m))
+    (Rw : Ω → ParametrizedWalk) (hRw : ∀ x : Ω, ∃ (k : ℤ) (idx : ℤ → ℤ) (W : ℤ → AnyWalk)
+    (T : ℤ → ℤ) (θ : ℤ → ℝ → ℝ) (good : ℤ → AnyWalk → Prop), idx 0 = 0 ∧ (∀ m, T m = Tc m x) ∧
+    (∀ (m : ℤ) (w : AnyWalk), good m w ↔ Gd (T m) (T (m + 1)) w) ∧ (∀ (m : ℤ) (w : AnyWalk), bc m
+    x = some w → good m w → W m = w ∧ θ m = clk (T m) (T (m + 1)) w) ∧ (∀ m : ℤ,
+    (¬ ∃ w : AnyWalk, bc m x = some w ∧ good m w) → W m = blk m ∧ ∀ y : ℝ, θ m y = (T m : ℝ) +
+    ((T (m + 1) : ℝ) - (T m : ℝ)) * (y / ((blk m).length : ℝ))) ∧ (∀ m : ℤ, idx (m + 1) = idx m +
+    ((conn (W (m - 1)).finish (W m).start).length : ℤ) + ((W m).length : ℤ)) ∧ (∀ (m : ℤ) (i : ℕ),
+    i ≤ (conn (W (m - 1)).finish (W m).start).length → (Rw x).1.1 (idx m + (i : ℤ) + k) =
+    (conn (W (m - 1)).finish (W m).start).getVert i) ∧ (∀ (m : ℤ) (i : ℕ), i ≤ (W m).length →
+    (Rw x).1.1 (idx m + ((conn (W (m - 1)).finish (W m).start).length : ℤ) + (i : ℤ) + k) =
+    (W m).2.2.getVert i) ∧ (∀ (m : ℤ) (y : ℝ), 0 ≤ y → y ≤
+    ((conn (W (m - 1)).finish (W m).start).length : ℝ) → (Rw x).1.2 (((idx m + k : ℤ) : ℝ) + y) =
+    (T m : ℝ) / Dr) ∧ (∀ (m : ℤ) (y : ℝ), 0 ≤ y → y ≤ ((W m).length : ℝ) → (Rw x).1.2
+    (((idx m + ((conn (W (m - 1)).finish (W m).start).length : ℤ) + k : ℤ) : ℝ) + y) = θ m y /
+    Dr)) : Measurable (fun x => (Rw x).1) := by
   classical
   choose k idx W T θ good h0 hT hgood hWg hWn hidx hv1 hv2 hc1 hc2 using hRw
   have hkey : ∀ m, Measurable (fun x => (Tc m x, Tc (m + 1) x, bc m x)) := fun m =>
@@ -205,9 +193,7 @@ theorem measurable_rule_of_data
   have hF : ∀ u : ℝ, Measurable (fun x => (Rw x).1.2 (u + (k x : ℝ))) := by
     intro u
     refine measurable_of_cover (S := fun m => {x | idx x m ≤ ⌊u⌋ ∧ ⌊u⌋ < idx x (m + 1)}) (hSmeas
-      ⌊u⌋)
-      (fun x => hcell x ⌊u⌋)
-      (G := fun m x => if u - ((idx x m : ℤ) : ℝ) ≤
+      ⌊u⌋) (fun x => hcell x ⌊u⌋) (G := fun m x => if u - ((idx x m : ℤ) : ℝ) ≤
           ((conn (W x (m - 1)).finish (W x m).start).length : ℝ) then (Tc m x : ℝ) / Dr
         else θ x m (u - ((idx x m : ℤ) : ℝ) - ((conn (W x (m - 1)).finish (W x m).start).length :
           ℝ)) / Dr)
@@ -238,8 +224,7 @@ theorem measurable_rule_of_data
       · rw [show u + (k x : ℝ) = ((idx x m + k x : ℤ) : ℝ) + (u - ((idx x m : ℤ) : ℝ)) by
           push_cast; ring, hc1 x m _ hy0 hle, hT x m]
       · rw [show u + (k x : ℝ) = ((idx x m + ((conn (W x (m - 1)).finish (W x m).start).length : ℤ)
-        +
-            k x : ℤ) : ℝ) + (u - ((idx x m : ℤ) : ℝ) -
+        + k x : ℤ) : ℝ) + (u - ((idx x m : ℤ) : ℝ) -
               ((conn (W x (m - 1)).finish (W x m).start).length : ℝ)) by push_cast; ring,
           hc2 x m _ (by linarith) (by linarith)]
   -- the normalization is measurable

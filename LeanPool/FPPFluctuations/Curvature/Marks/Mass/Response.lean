@@ -1269,54 +1269,41 @@ theorem sumX_bound_of_useful_of_inputs
     (h_optionWalk_repair : type_of% @optionWalk_repair)
     (h_continuation_shift_near : type_of% @continuation_shift_near)
     (h_ae_levelMin_eq : type_of% @ae_levelMin_eq)
-    (h_resp_units_of_useful : type_of% @resp_units_of_useful)
-    (h_siteLambda_outside_le : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-    ∃ h₁ : ℝ, 0 < h₁ ∧ ∀ h₀ : ℝ, 0 < h₀ → h₀ < h₁ → ∃ B₁ : ℝ, ∀ B₀ : ℝ, B₁ ≤ B₀ →
-      ∃ c₄ C : ℝ, 0 < c₄ ∧ 0 < C ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ x : ℝ, |x| ≤ 1 →
-      ∀ pr : LayerProblem,
-      pr.q = respTilt μ k t x →
-      respLayers (h₀ / 100) k ≤ pr.m → pr.m < 2 * respLayers (h₀ / 100) k →
-      (∀ J, (pr.grp J).Nonempty) →
-      (∀ J, ∀ y ∈ pr.grp J, |(y : ℝ)| ≤ ((k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((k : ℝ) ^ 20) t) →
-      (∀ y ∈ pr.grp .A, ∀ y' ∈ pr.grp .B,
-        ((k : ℝ) ^ 20) ^ (-(h₀ / 20000)) * scaleW μ ((k : ℝ) ^ 20) t ≤ (y' : ℝ) - y) →
-      (∀ J, ∀ y ∈ pr.grp J, 0 ≤ pr.price J y) → (∀ J, ∃ y ∈ pr.grp J, pr.price J y = 0) →
-      (∀ o ∈ ((Finset.range pr.m ×ˢ Finset.Icc (-((k ^ 20 : ℕ) : ℤ) ^ 3) (((k ^ 20 : ℕ) : ℤ) ^
-      3)).filter
-          fun o : Site => |((o.2 * (respShift μ k t) : ℤ) : ℝ)| ≤ ((k : ℝ) ^ 20) ^ 3 / 2) \ siteSet
-          h₀ (k ^ 20) (k ^ 19) (respShift μ k t) pr.m,
-        Integrable (fun ω => siteLambda μ t (k ^ 19) (respShift μ k t) (k ^ 20) pr (lagWindow μ t B₀
-        (k ^ 20) (k ^ 19)) ω o) (sampleLaw F)) ∧
-      ∑ o ∈ ((Finset.range pr.m ×ˢ Finset.Icc (-((k ^ 20 : ℕ) : ℤ) ^ 3) (((k ^ 20 : ℕ) : ℤ) ^
-      3)).filter
-          fun o : Site => |((o.2 * (respShift μ k t) : ℤ) : ℝ)| ≤ ((k : ℝ) ^ 20) ^ 3 / 2) \ siteSet
-          h₀ (k ^ 20) (k ^ 19) (respShift μ k t) pr.m,
-          ∫ ω, siteLambda μ t (k ^ 19) (respShift μ k t) (k ^ 20) pr (lagWindow μ t B₀ (k ^ 20) (k ^
-          19)) ω o ∂sampleLaw F ≤
-        C * ((k : ℝ) ^ 20) ^ (-c₄))
-    (h_strict_labels : type_of% @strict_labels)
+    (h_resp_units_of_useful : type_of% @resp_units_of_useful) (h_siteLambda_outside_le : ∀
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F) (P : Measure (Config 1))
+    [IsProbabilityMeasure P] (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ), ∃
+    h₁ : ℝ, 0 < h₁ ∧ ∀ h₀ : ℝ, 0 < h₀ → h₀ < h₁ → ∃ B₁ : ℝ, ∀ B₀ : ℝ, B₁ ≤ B₀ → ∃ c₄ C : ℝ, 0 < c₄
+    ∧ 0 < C ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ x : ℝ, |x| ≤ 1 → ∀ pr :
+    LayerProblem, pr.q = respTilt μ k t x → respLayers (h₀ / 100) k ≤ pr.m → pr.m < 2 * respLayers
+    (h₀ / 100) k → (∀ J, (pr.grp J).Nonempty) →
+    (∀ J, ∀ y ∈ pr.grp J, |(y : ℝ)| ≤ ((k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((k : ℝ) ^ 20) t) →
+    (∀ y ∈ pr.grp .A, ∀ y' ∈ pr.grp .B, ((k : ℝ) ^ 20) ^ (-(h₀ / 20000)) * scaleW μ ((k : ℝ) ^ 20)
+    t ≤ (y' : ℝ) - y) → (∀ J, ∀ y ∈ pr.grp J, 0 ≤ pr.price J y) →
+    (∀ J, ∃ y ∈ pr.grp J, pr.price J y = 0) → (∀ o ∈
+    ((Finset.range pr.m ×ˢ Finset.Icc (-((k ^ 20 : ℕ) : ℤ) ^ 3) (((k ^ 20 : ℕ) : ℤ) ^ 3)).filter
+    fun o : Site => |((o.2 * (respShift μ k t) : ℤ) : ℝ)| ≤ ((k : ℝ) ^ 20) ^ 3 / 2) \ siteSet h₀
+    (k ^ 20) (k ^ 19) (respShift μ k t) pr.m, Integrable (fun ω => siteLambda μ t (k ^ 19)
+    (respShift μ k t) (k ^ 20) pr (lagWindow μ t B₀ (k ^ 20) (k ^ 19)) ω o) (sampleLaw F)) ∧ ∑ o ∈
+    ((Finset.range pr.m ×ˢ Finset.Icc (-((k ^ 20 : ℕ) : ℤ) ^ 3) (((k ^ 20 : ℕ) : ℤ) ^ 3)).filter
+    fun o : Site => |((o.2 * (respShift μ k t) : ℤ) : ℝ)| ≤ ((k : ℝ) ^ 20) ^ 3 / 2) \ siteSet h₀
+    (k ^ 20) (k ^ 19) (respShift μ k t) pr.m, ∫ ω, siteLambda μ t (k ^ 19) (respShift μ k t)
+    (k ^ 20) pr (lagWindow μ t B₀ (k ^ 20) (k ^ 19)) ω o ∂sampleLaw F ≤ C * ((k : ℝ) ^ 20) ^
+    (-c₄)) (h_strict_labels : type_of% @strict_labels)
     (h_levelGap_le_holdsWOP : type_of% @levelGap_le_holdsWOP)
     (h_response_sub_sum_dStar_le : type_of% @response_sub_sum_dStar_le)
-    (h_groupValue_crude_of_useful : type_of% @groupValue_crude_of_useful)
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
-    ∃ h₁ : ℝ, 0 < h₁ ∧ ∀ h₀ : ℝ, 0 < h₀ → h₀ < h₁ → ∃ B₁ : ℝ, ∀ B₀ : ℝ, B₁ ≤ B₀ →
-      ∃ c₁ C : ℝ, 0 < c₁ ∧ 0 < C ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ x : ℝ, |x| ≤ 1 →
-      ∀ pr : LayerProblem,
-      pr.q = respTilt μ k t x →
-      respLayers (h₀ / 100) k ≤ pr.m → pr.m < 2 * respLayers (h₀ / 100) k →
-      (∀ J, (pr.grp J).Nonempty) →
-      (∀ J, ∀ y ∈ pr.grp J, |(y : ℝ)| ≤ ((k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((k : ℝ) ^ 20) t) →
-      (∀ y ∈ pr.grp .A, ∀ y' ∈ pr.grp .B,
-        ((k : ℝ) ^ 20) ^ (-(h₀ / 20000)) * scaleW μ ((k : ℝ) ^ 20) t ≤ (y' : ℝ) - y) →
-      (∀ J, ∀ y ∈ pr.grp J, 0 ≤ pr.price J y) → (∀ J, ∃ y ∈ pr.grp J, pr.price J y = 0) →
-      ∀ φ : ℝ → ℝ, (∀ c, |φ c| ≤ 1) → LipschitzWith 1 φ →
+    (h_groupValue_crude_of_useful : type_of% @groupValue_crude_of_useful) (F : Measure ℝ≥0)
+    [IsProbabilityMeasure F] (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) : ∃ h₁ : ℝ, 0 < h₁ ∧ ∀ h₀ :
+    ℝ, 0 < h₀ → h₀ < h₁ → ∃ B₁ : ℝ, ∀ B₀ : ℝ, B₁ ≤ B₀ → ∃ c₁ C : ℝ, 0 < c₁ ∧ 0 < C ∧ ∃ k₀ : ℕ, ∀ k
+    : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ x : ℝ, |x| ≤ 1 → ∀ pr : LayerProblem, pr.q = respTilt μ k t
+    x → respLayers (h₀ / 100) k ≤ pr.m → pr.m < 2 * respLayers (h₀ / 100) k →
+    (∀ J, (pr.grp J).Nonempty) →
+    (∀ J, ∀ y ∈ pr.grp J, |(y : ℝ)| ≤ ((k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((k : ℝ) ^ 20) t) →
+    (∀ y ∈ pr.grp .A, ∀ y' ∈ pr.grp .B, ((k : ℝ) ^ 20) ^ (-(h₀ / 20000)) * scaleW μ ((k : ℝ) ^ 20)
+    t ≤ (y' : ℝ) - y) → (∀ J, ∀ y ∈ pr.grp J, 0 ≤ pr.price J y) →
+    (∀ J, ∃ y ∈ pr.grp J, pr.price J y = 0) → ∀ φ : ℝ → ℝ, (∀ c, |φ c| ≤ 1) → LipschitzWith 1 φ →
       |responseFunctional P (k ^ 19) pr.m (respShift μ k t) pr.q (scaleR μ ((k : ℝ) ^ 20) t) (pr.grp
-      .A) (pr.grp .B)
-          (pr.price .A) (pr.price .B) φ -
+      .A) (pr.grp .B) (pr.price .A) (pr.price .B) φ -
         ∑ o ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) pr.m,
           ∫ ω, siteX μ t (k ^ 19) (respShift μ k t) (k ^ 20) pr (lagWindow μ t B₀ (k ^ 20) (k ^ 19))
           ω o * φ (levelGap μ t (k ^ 19) pr (primaryField ω) / scaleR μ ((k : ℝ) ^ 20) t) ∂sampleLaw
@@ -1368,8 +1355,7 @@ theorem sumX_bound_of_useful_of_inputs
   have hD : 0 < D := by norm_num [D]
   obtain ⟨Ci, hCi, ki, hinitial⟩ := mass_initial_dStar_zero_of_inputs h_lagValues_near_lagMin
     h_optionWalk_repair h_continuation_shift_near h_ae_levelMin_eq h_resp_units_of_useful F hU P hP
-    μ hμ
-    h₀ hh₀ hh D hD
+    μ hμ h₀ hh₀ hh D hD
   obtain ⟨Cs, hCs, ks, hstrict⟩ := hstrict D hD
   obtain ⟨Cv, hCv, kv, hvals⟩ := hvals D hD
   obtain ⟨Cg, hCg, kg, hgap⟩ := hgap D hD
@@ -1435,10 +1421,8 @@ theorem sumX_bound_of_useful_of_inputs
   have hbL : 0 ≤ bL := by
     rw [hbL']
     exact mul_nonneg (Real.rpow_nonneg (zero_le_one.trans hℓ) _) hQL.le
-  have hlog : ℓ ^ B₀ ≤ N ^ (1 / 800 : ℝ) := by
-    simpa only [one_mul] using hkb k (by omega)
-  have hlogG : ℓ ^ Bg ≤ N := by
-    simpa only [one_mul, Real.rpow_one] using hkG k (by omega)
+  have hlog : ℓ ^ B₀ ≤ N ^ (1 / 800 : ℝ) := by simpa only [one_mul] using hkb k (by omega)
+  have hlogG : ℓ ^ Bg ≤ N := by simpa only [one_mul, Real.rpow_one] using hkG k (by omega)
   have hbig := hkbig k (by omega)
   simp only [max_le_iff] at hbig
   obtain ⟨hN6, hNK, hNd⟩ := hbig

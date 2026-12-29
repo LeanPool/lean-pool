@@ -318,35 +318,30 @@ private theorem SR3_memLp_of_weighted_caps {n : ℕ} {B : Set (Fin n → ℝ)}
 /-- Around each point of `Q` there is a ball on which `G ∈ Lˢ`, `1 ≤ s < n(p-1)/(n-1)`, when
 every integer cap is a supersolution with gradient `1_{u < k} G`. -/
 theorem SR3_ball {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)} {p ν Λ : ℝ}
-    {b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)}
-    (hp : 2 < p ∧ p < (n : ℝ)) (hνΛ : 0 < ν ∧ ν ≤ Λ) (hb : StructureOn Q p ν Λ b)
-    {u : (Fin n → ℝ) → EReal} (hu : IsSuperharmonic Q p b u)
-    (hfin : ∀ᵐ x ∂(volume.restrict (Q : Set (Fin n → ℝ))), u x ≠ ⊤)
-    (hmom : ∀ t : ℝ, 0 < t → t < (n : ℝ) * (p - 1) / ((n : ℝ) - p) →
-      ∀ V : TopologicalSpace.Opens (Fin n → ℝ), IsCompact (closure (V : Set (Fin n → ℝ))) →
-        closure (V : Set (Fin n → ℝ)) ⊆ (Q : Set (Fin n → ℝ)) →
-        MemLp (fun x => (u x).toReal) (ENNReal.ofReal t)
-          (volume.restrict (V : Set (Fin n → ℝ))))
-    {G : (Fin n → ℝ) → (Fin n → ℝ)}
-    (hsup : ∀ k : ℕ, IsSupersolution Q p b (fun x => (min (u x) ((k : ℝ) : EReal)).toReal)
-      (fun x => if u x < ((k : ℝ) : EReal) then G x else 0))
-    {s : ℝ} (hs1 : 1 ≤ s) (hs : s < (n : ℝ) * (p - 1) / ((n : ℝ) - 1))
-    {x0 : Fin n → ℝ} (hx0 : x0 ∈ (Q : Set (Fin n → ℝ))) :
-    ∃ r : ℝ, 0 < r ∧ MemLp G (ENNReal.ofReal s) (volume.restrict (ball x0 r)) := by
+    {b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)} (hp : 2 < p ∧ p < (n : ℝ)) (hνΛ : 0 < ν ∧ ν ≤ Λ)
+    (hb : StructureOn Q p ν Λ b) {u : (Fin n → ℝ) → EReal} (hu : IsSuperharmonic Q p b u)
+    (hfin : ∀ᵐ x ∂(volume.restrict (Q : Set (Fin n → ℝ))), u x ≠ ⊤) (hmom : ∀ t : ℝ, 0 < t → t <
+    (n : ℝ) * (p - 1) / ((n : ℝ) - p) → ∀ V : TopologicalSpace.Opens (Fin n → ℝ), IsCompact
+    (closure (V : Set (Fin n → ℝ))) → closure (V : Set (Fin n → ℝ)) ⊆ (Q : Set (Fin n → ℝ)) →
+    MemLp (fun x => (u x).toReal) (ENNReal.ofReal t) (volume.restrict (V : Set (Fin n → ℝ))))
+    {G : (Fin n → ℝ) → (Fin n → ℝ)} (hsup : ∀ k : ℕ, IsSupersolution Q p b
+    (fun x => (min (u x) ((k : ℝ) : EReal)).toReal)
+    (fun x => if u x < ((k : ℝ) : EReal) then G x else 0)) {s : ℝ} (hs1 : 1 ≤ s)
+    (hs : s < (n : ℝ) * (p - 1) / ((n : ℝ) - 1)) {x0 : Fin n → ℝ}
+    (hx0 : x0 ∈ (Q : Set (Fin n → ℝ))) : ∃ r : ℝ, 0 < r ∧ MemLp G (ENNReal.ofReal s)
+    (volume.restrict (ball x0 r)) := by
   -- exponents
   have hp1 : 1 < p := by linarith [hp.1]
   have hpn : 0 < (n : ℝ) - p := by linarith [hp.2]
   have hn1 : 0 < (n : ℝ) - 1 := by linarith [hp.1, hp.2]
   have hs0 : 0 < s := by linarith
-  have hsp : s < p :=
-    hs.trans ((div_lt_iff₀ hn1).2 (by nlinarith [hp.2]))
+  have hsp : s < p := hs.trans ((div_lt_iff₀ hn1).2 (by nlinarith [hp.2]))
   have hps : 0 < p - s := sub_pos.2 hsp
   have hq0 : s / (p - s) < (n : ℝ) * (p - 1) / ((n : ℝ) - p) := by
     rw [div_lt_div_iff₀ hps hpn]
     have h1 : s * ((n : ℝ) - 1) < (n : ℝ) * (p - 1) := (lt_div_iff₀ hn1).1 hs
     nlinarith [mul_lt_mul_of_pos_left h1 (by linarith : (0 : ℝ) < p)]
-  obtain ⟨a, ha0, hap, hqc, hq, he, hec⟩ :=
-    SR3_choose_exponent hp.1 hpn hps hs0 hq0
+  obtain ⟨a, ha0, hap, hqc, hq, he, hec⟩ := SR3_choose_exponent hp.1 hpn hps hs0 hq0
   -- the balls
   obtain ⟨ε, hε, hεQ⟩ := Metric.isOpen_iff.1 Q.isOpen x0 hx0
   obtain ⟨r, hr_def⟩ : ∃ r : ℝ, r = ε / 4 := ⟨_, rfl⟩
@@ -369,8 +364,7 @@ theorem SR3_ball {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)} {p ν Λ
   let B : TopologicalSpace.Opens (Fin n → ℝ) := ⟨ball x0 r, isOpen_ball⟩
   have hBW : (B : Set (Fin n → ℝ)) ⊆ W := ball_subset_ball (by linarith)
   have hBc : IsCompact (closure (B : Set (Fin n → ℝ))) :=
-    (isCompact_closedBall x0 r).of_isClosed_subset isClosed_closure
-      closure_ball_subset_closedBall
+    (isCompact_closedBall x0 r).of_isClosed_subset isClosed_closure closure_ball_subset_closedBall
   have hBcQ : closure (B : Set (Fin n → ℝ)) ⊆ Q :=
     closure_ball_subset_closedBall.trans ((closedBall_subset_closedBall (by linarith)).trans hKQ)
   have hBfin : volume (B : Set (Fin n → ℝ)) ≠ ⊤ := measure_ball_lt_top.ne

@@ -263,8 +263,7 @@ theorem W2_approx {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} (hr : 
   have hψC : ∀ j, ContDiff ℝ ∞ (ψ j) := fun j => (hcC (j + 1)).sub (hcC j)
   have hψ0 : ∀ j x, x ∉ K (j + 1) → ψ j x = 0 := by
     intro j x hx
-    simp only [hψ_def, hcK (j + 1) x hx,
-      hcK j x fun h => hx (hKmono (Nat.le_succ j) h), sub_zero]
+    simp only [hψ_def, hcK (j + 1) x hx, hcK j x fun h => hx (hKmono (Nat.le_succ j) h), sub_zero]
   have hψc : ∀ j, HasCompactSupport (ψ j) := fun j => HasCompactSupport.intro (hKc (j + 1)) (hψ0 j)
   have hψts : ∀ j, tsupport (ψ j) ⊆ K (j + 1) := fun j =>
     closure_minimal (fun x hx => by_contra fun h => hx (hψ0 j x h)) (hKc (j + 1)).isClosed
@@ -355,8 +354,7 @@ theorem W2_approx {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} (hr : 
   have hfF : ∀ m N, m + 2 ≤ N → ∀ y ∈ K m, f y = ∑ j ∈ Finset.range N, g j y := by
     intro m N hN y hy
     exact tsum_eq_sum fun j hj => hgz m j (by simp at hj; omega) y hy
-  have hfnhds : ∀ m N, m + 3 ≤ N → ∀ y ∈ K m,
-      f =ᶠ[𝓝 y] fun x => ∑ j ∈ Finset.range N, g j x := by
+  have hfnhds : ∀ m N, m + 3 ≤ N → ∀ y ∈ K m, f =ᶠ[𝓝 y] fun x => ∑ j ∈ Finset.range N, g j x := by
     intro m N hN y hy
     filter_upwards [isOpen_interior.mem_nhds (hKi m hy)] with z hz
     exact hfF (m + 1) N (by omega) z (interior_subset hz)
@@ -371,8 +369,7 @@ theorem W2_approx {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} (hr : 
       ∑ j ∈ Finset.range N, mollifyAtLevel (kk j) (H j i) y := by
     intro m N hN y hy i
     rw [(hfnhds m N hN y hy).fderiv_eq,
-      fderiv_fun_sum fun j _ => (hgC j).differentiable (by simp) y,
-      _root_.sum_apply]
+      fderiv_fun_sum fun j _ => (hgC j).differentiable (by simp) y, _root_.sum_apply]
     exact Finset.sum_congr rfl fun j _ => hgd j i y
   have hUsum : ∀ m N, m + 1 ≤ N → ∀ y ∈ K m, ∑ j ∈ Finset.range N, v j y = U y := by
     intro m N hN y hy
@@ -380,8 +377,7 @@ theorem W2_approx {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} (hr : 
     rw [hv_def]
     simp only
     rw [← Finset.sum_mul, h, hc1 m N y hy hN, one_mul]
-  have hGsum : ∀ m N, m + 2 ≤ N → ∀ y ∈ K m, ∀ i,
-      ∑ j ∈ Finset.range N, H j i y = G i y := by
+  have hGsum : ∀ m N, m + 2 ≤ N → ∀ y ∈ K m, ∀ i, ∑ j ∈ Finset.range N, H j i y = G i y := by
     intro m N hN y hy i
     have h := congrFun (hψsum N) y
     have hd0' : ∑ j ∈ Finset.range N, fderiv ℝ (ψ j) y (Pi.single i 1) = 0 := by
@@ -397,8 +393,7 @@ theorem W2_approx {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} (hr : 
       hc1 m N y hy (by omega), one_mul, mul_zero, add_zero]
   refine ⟨f, hfC, ?_, fun i => ?_⟩
   · refine W2_error_of_sum hp1 η (a := g) (b := v) (u := f) (v := U)
-      (fun j => (hgC j).continuous.aestronglyMeasurable)
-      (fun j => (hvm j).aestronglyMeasurable)
+      (fun j => (hgC j).continuous.aestronglyMeasurable) (fun j => (hvm j).aestronglyMeasurable)
       (hfC.continuousOn.aestronglyMeasurable hΩm) hUm.aestronglyMeasurable hkv hsumη ?_
     intro y hy
     obtain ⟨m, hm⟩ := hKcov y hy
@@ -409,8 +404,7 @@ theorem W2_approx {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} (hr : 
     have hsm (j : ℕ) := contDiff_mollifyAtLevel (kk j) ((hHp j i).locallyIntegrable hp1)
     refine W2_error_of_sum hp1 η (a := fun j => mollifyAtLevel (kk j) (H j i))
       (b := fun j => H j i) (u := fun x => fderiv ℝ f x (Pi.single i 1)) (v := G i)
-      (fun j => (hsm j).continuous.aestronglyMeasurable)
-      (fun j => (hHm j i).aestronglyMeasurable)
+      (fun j => (hsm j).continuous.aestronglyMeasurable) (fun j => (hHm j i).aestronglyMeasurable)
       (hfdc.aestronglyMeasurable hΩm) (hGm i).aestronglyMeasurable
       (fun j => hkH j i) hsumη ?_
     intro y hy
