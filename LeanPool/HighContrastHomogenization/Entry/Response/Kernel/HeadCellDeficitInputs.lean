@@ -154,13 +154,10 @@ theorem headCell_of_bridge_plus (P : Measure (CoeffSpace d)) (γ : ℝ) (jStar :
     (hEhat : (toFullBlockMat (respEhatPlus P jStar F t)).PosDef)
     (hM0 : (toFullBlockMat (respM0 F)).PosDef)
     (hbdd : BddAbove {y : ℝ | ∃ m : ℕ, ∃ z ∈ triadicIndexBox d m, y =
-      (3 : ℝ) ^ (-(Quenched.contrastRho γ * (m : ℝ))) *
-        blockSpecBound (blockSub
+      (3 : ℝ) ^ (-(Quenched.contrastRho γ * (m : ℝ))) * blockSpecBound (blockSub
           (normalizedBlock (coarseBlock (adaptedCellAtCenter (respGrid jStar F) (t - (m : ℤ)) z) a)
             (respMean P jStar F t)) (Book.Ch02.blockIdentity d))}) :
-    ∀ w ∈ triadicIndexBox d n,
-      blockVecDot
-          (blockMatVecMul (blockSqrt (respM0 F))
+    ∀ w ∈ triadicIndexBox d n, blockVecDot (blockMatVecMul (blockSqrt (respM0 F))
             (cellAverage (adaptedCellAtCenter (respGrid jStar F) (t - (n : ℤ)) w)
               (fun x => optimizerField (respCoeffPlus F a) u x -
                 optimizerField (respCoeffPlus F a) (v w) x)))
@@ -172,8 +169,7 @@ theorem headCell_of_bridge_plus (P : Measure (CoeffSpace d)) (γ : ℝ) (jStar :
             * (1 + Real.sqrt (respAllScaleMax P γ jStar F t a)
                 * (3 : ℝ) ^ (Quenched.contrastRho γ * (n : ℝ) / 2))) ^ 2 *
           (2 * volumeAverage (adaptedCellAtCenter (respGrid jStar F) (t - (n : ℤ)) w)
-            (fun x => vecDot
-              (optimizerField (respCoeffPlus F a) u x -
+            (fun x => vecDot (optimizerField (respCoeffPlus F a) u x -
                 optimizerField (respCoeffPlus F a) (v w) x).1
               (optimizerField (respCoeffPlus F a) u x -
                 optimizerField (respCoeffPlus F a) (v w) x).2)) := by
@@ -215,12 +211,10 @@ theorem headCell_of_bridge_plus (P : Measure (CoeffSpace d)) (γ : ℝ) (jStar :
     fun w => coeffOnOfIsEllipticFieldOn hlam0 hle'
       (hEllOf (adaptedCellAtCenter (respGrid jStar F) (t - (n : ℤ)) w)
         (isOpen_adaptedCellAtCenter_of_isUnit hgrid (t - (n : ℤ)) w).measurableSet)
-  let uRep : AHarmonicFunction f (respCell jStar F t) :=
-    Response.aHarmonicOfAEEq hae u
+  let uRep : AHarmonicFunction f (respCell jStar F t) := Response.aHarmonicOfAEEq hae u
   -- The parent optimizer restricted to each aligned subcell.
   have hzExists : ∀ (w : Fin d → ℤ), w ∈ triadicIndexBox d n →
-      ∃ z : Book.Ch02.Solution (adaptedDomainAt (respGrid jStar F) hgrid (t - (n : ℤ)) w)
-          (aU w),
+      ∃ z : Book.Ch02.Solution (adaptedDomainAt (respGrid jStar F) hgrid (t - (n : ℤ)) w) (aU w),
         z.toH1.grad = uRep.toH1.grad := by
     intro w hw
     exact exists_restrict_solution_adaptedCellAtCenter (respGrid jStar F) hgrid t n hw

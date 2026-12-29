@@ -553,34 +553,23 @@ theorem ofReal_abs_profilePrimalCenteredResponse_le_cutoff_decomposition_of_inte
     [NeZero d] {P : Measure (CoeffSpace d)} [IsProbabilityMeasure P]
     {q : Mat d} (hq : q.PosDef) (t : ℤ) (hint : HasFiniteAdaptedMean P q t)
     (g : Mat d) (hg : IsSkewMat g) (p r : Vec d)
-    (hcutoff : Integrable (fun a ↦
-      Book.Ch02.average (adaptedDomain hq t) (fun x ↦
-        adaptedPreYoungCutoff q hq t x * ((1 / 2 : ℝ) *
-          vecDot
-            ((centeredResponseOptimizer (adaptedDomain hq t)
-              (a.subSkew g hg) p r).toH1.grad x)
-            (matVecMul (((a.subSkew g hg).coeffOn
-              (adaptedDomain hq t)).toCoeffField x)
+    (hcutoff : Integrable (fun a ↦ Book.Ch02.average (adaptedDomain hq t) (fun x ↦
+        adaptedPreYoungCutoff q hq t x * ((1 / 2 : ℝ) * vecDot
+            ((centeredResponseOptimizer (adaptedDomain hq t) (a.subSkew g hg) p r).toH1.grad x)
+            (matVecMul (((a.subSkew g hg).coeffOn (adaptedDomain hq t)).toCoeffField x)
               ((centeredResponseOptimizer (adaptedDomain hq t)
                 (a.subSkew g hg) p r).toH1.grad x)))) -
-        responseJ (adaptedDomain hq t)
-          ((a.subSkew g hg).coeffOn (adaptedDomain hq t)) p r) P)
-    (hlocalized : ∀ alpha, Integrable (fun a ↦
-      volumeAverage (adaptedCell q t) (fun x ↦
-        (adaptedPreYoungCutoff q hq t x - 1) *
-          toFullBlockVec
+        responseJ (adaptedDomain hq t) ((a.subSkew g hg).coeffOn (adaptedDomain hq t)) p r) P)
+    (hlocalized : ∀ alpha, Integrable (fun a ↦ volumeAverage (adaptedCell q t) (fun x ↦
+        (adaptedPreYoungCutoff q hq t x - 1) * toFullBlockVec
             (diagonalWeakState hq t (a.subSkew g hg) p r x) alpha)) P) :
-    let X := profilePrimalCenter P hq t
-      (fun a ↦ a.subSkew g hg) p r
+    let X := profilePrimalCenter P hq t (fun a ↦ a.subSkew g hg) p r
     let cut := adaptedPreYoungCutoff q hq t
-    let M := profilePrimalCutoffMean P hq t
-      (fun a ↦ a.subSkew g hg) cut p r
+    let M := profilePrimalCutoffMean P hq t (fun a ↦ a.subSkew g hg) cut p r
     let J := fun a ↦ responseJ (adaptedDomain hq t)
       ((a.subSkew g hg).coeffOn (adaptedDomain hq t)) p r
-    let W := fun a ↦ Book.Ch02.average (adaptedDomain hq t) (fun x ↦
-      cut x * ((1 / 2 : ℝ) * vecDot
-        ((centeredResponseOptimizer (adaptedDomain hq t)
-          (a.subSkew g hg) p r).toH1.grad x)
+    let W := fun a ↦ Book.Ch02.average (adaptedDomain hq t) (fun x ↦ cut x * ((1 / 2 : ℝ) * vecDot
+        ((centeredResponseOptimizer (adaptedDomain hq t) (a.subSkew g hg) p r).toH1.grad x)
         (matVecMul (((a.subSkew g hg).coeffOn
           (adaptedDomain hq t)).toCoeffField x)
           ((centeredResponseOptimizer (adaptedDomain hq t)
@@ -763,55 +752,37 @@ theorem ofReal_abs_profileAdjointCenteredResponse_le_cutoff_decomposition_of_int
     [NeZero d] {P : Measure (CoeffSpace d)} [IsProbabilityMeasure P]
     {q : Mat d} (hq : q.PosDef) (t : ℤ) (hint : HasFiniteAdaptedMean P q t)
     (g : Mat d) (hg : IsSkewMat g) (p r : Vec d)
-    (hcutoff : Integrable (fun a ↦
-      Book.Ch02.average (adaptedDomain hq t) (fun x ↦
-        adaptedPreYoungCutoff q hq t x * ((1 / 2 : ℝ) *
-          vecDot
-            ((centeredAdjointOptimizer (adaptedDomain hq t)
-              (a.subSkew g hg) p r).toH1.grad x)
-            (matVecMul (((a.subSkew g hg).transpose.coeffOn
-              (adaptedDomain hq t)).toCoeffField x)
+    (hcutoff : Integrable (fun a ↦ Book.Ch02.average (adaptedDomain hq t) (fun x ↦
+        adaptedPreYoungCutoff q hq t x * ((1 / 2 : ℝ) * vecDot
+            ((centeredAdjointOptimizer (adaptedDomain hq t) (a.subSkew g hg) p r).toH1.grad x)
+            (matVecMul (((a.subSkew g hg).transpose.coeffOn (adaptedDomain hq t)).toCoeffField x)
               ((centeredAdjointOptimizer (adaptedDomain hq t)
                 (a.subSkew g hg) p r).toH1.grad x)))) -
         responseJ (adaptedDomain hq t)
           ((a.subSkew g hg).transpose.coeffOn (adaptedDomain hq t)) p r) P)
-    (hlocalized : ∀ alpha, Integrable (fun a ↦
-      volumeAverage (adaptedCell q t) (fun x ↦
-        (adaptedPreYoungCutoff q hq t x - 1) *
-          toFullBlockVec
+    (hlocalized : ∀ alpha, Integrable (fun a ↦ volumeAverage (adaptedCell q t) (fun x ↦
+        (adaptedPreYoungCutoff q hq t x - 1) * toFullBlockVec
             (diagonalWeakAdjointState hq t (a.subSkew g hg) p r x) alpha)) P) :
-    let X := profileAdjointCenter P hq t
-      (fun a ↦ a.subSkew g hg) p r
+    let X := profileAdjointCenter P hq t (fun a ↦ a.subSkew g hg) p r
     let cut := adaptedPreYoungCutoff q hq t
-    let M := profileAdjointCutoffMean P hq t
-      (fun a ↦ a.subSkew g hg) cut p r
+    let M := profileAdjointCutoffMean P hq t (fun a ↦ a.subSkew g hg) cut p r
     let J := fun a ↦ responseJ (adaptedDomain hq t)
       ((a.subSkew g hg).transpose.coeffOn (adaptedDomain hq t)) p r
-    let W := fun a ↦ Book.Ch02.average (adaptedDomain hq t) (fun x ↦
-      cut x * ((1 / 2 : ℝ) * vecDot
-        ((centeredAdjointOptimizer (adaptedDomain hq t)
-          (a.subSkew g hg) p r).toH1.grad x)
-        (matVecMul (((a.subSkew g hg).transpose.coeffOn
-          (adaptedDomain hq t)).toCoeffField x)
-          ((centeredAdjointOptimizer (adaptedDomain hq t)
-            (a.subSkew g hg) p r).toH1.grad x))))
-    let C := fun a ↦ Book.Ch02.average (adaptedDomain hq t) (fun x ↦
-      cut x * ((1 / 2 : ℝ) * vecDot
-        ((centeredAdjointOptimizer (adaptedDomain hq t)
-          (a.subSkew g hg) p r).toH1.grad x - X.1)
-        (matVecMul (((a.subSkew g hg).transpose.coeffOn
-          (adaptedDomain hq t)).toCoeffField x)
+    let W := fun a ↦ Book.Ch02.average (adaptedDomain hq t) (fun x ↦ cut x * ((1 / 2 : ℝ) * vecDot
+        ((centeredAdjointOptimizer (adaptedDomain hq t) (a.subSkew g hg) p r).toH1.grad x)
+        (matVecMul (((a.subSkew g hg).transpose.coeffOn (adaptedDomain hq t)).toCoeffField x)
+          ((centeredAdjointOptimizer (adaptedDomain hq t) (a.subSkew g hg) p r).toH1.grad x))))
+    let C := fun a ↦ Book.Ch02.average (adaptedDomain hq t) (fun x ↦ cut x * ((1 / 2 : ℝ) * vecDot
+        ((centeredAdjointOptimizer (adaptedDomain hq t) (a.subSkew g hg) p r).toH1.grad x - X.1)
+        (matVecMul (((a.subSkew g hg).transpose.coeffOn (adaptedDomain hq t)).toCoeffField x)
           ((centeredAdjointOptimizer (adaptedDomain hq t)
             (a.subSkew g hg) p r).toH1.grad x) - X.2)))
-    ENNReal.ofReal |(∫ a, J a ∂P) - (1 / 2 : ℝ) * vecDot X.1 X.2| ≤
-      ENNReal.ofReal |∫ a, C a ∂P| +
-        ENNReal.ofReal |∫ a, W a - J a ∂P| +
-          ENNReal.ofReal ((1 / 2 : ℝ) *
+    ENNReal.ofReal |(∫ a, J a ∂P) - (1 / 2 : ℝ) * vecDot X.1 X.2| ≤ ENNReal.ofReal |∫ a, C a ∂P| +
+        ENNReal.ofReal |∫ a, W a - J a ∂P| + ENNReal.ofReal ((1 / 2 : ℝ) *
             |vecDot X.2 M.1 + vecDot X.1 M.2|) := by
   dsimp only
   let sample := fun a : CoeffSpace d ↦ a.subSkew g hg
-  let state := fun a : CoeffSpace d ↦
-    diagonalWeakAdjointState hq t (sample a) p r
+  let state := fun a : CoeffSpace d ↦ diagonalWeakAdjointState hq t (sample a) p r
   let cut := adaptedPreYoungCutoff q hq t
   let X := profileAdjointCenter P hq t sample p r
   let M := profileAdjointCutoffMean P hq t sample cut p r
@@ -842,14 +813,12 @@ theorem ofReal_abs_profileAdjointCenteredResponse_le_cutoff_decomposition_of_int
       centeredResponseOptimizer] using! hcutoff
   have hGraw : ∀ i, Integrable (fun a ↦ Graw a i) P := by
     intro i
-    simpa only [Graw, state, sample, diagonalWeakAdjointState_eq,
-      toFullBlockVec] using
+    simpa only [Graw, state, sample, diagonalWeakAdjointState_eq, toFullBlockVec] using
       integrable_toFullBlockVec_blockCellAverage_adjointSubSkew
         (P := P) hq t hint g hg p r (Sum.inl i)
   have hFraw : ∀ i, Integrable (fun a ↦ Fraw a i) P := by
     intro i
-    simpa only [Fraw, state, sample, diagonalWeakAdjointState_eq,
-      toFullBlockVec] using
+    simpa only [Fraw, state, sample, diagonalWeakAdjointState_eq, toFullBlockVec] using
       integrable_toFullBlockVec_blockCellAverage_adjointSubSkew
         (P := P) hq t hint g hg p r (Sum.inr i)
   have hGlocal : ∀ i, Integrable (fun a ↦ Glocal a i) P := by
@@ -867,17 +836,13 @@ theorem ofReal_abs_profileAdjointCenteredResponse_le_cutoff_decomposition_of_int
         (adaptedCell q t) := by
       simpa only [toFullBlockVec] using integrableOn_raw_state_readout
         hq t (sample a).transpose p r (Sum.inl i)
-    have hlocalSpace : IntegrableOn (fun x ↦
-        (adaptedPreYoungCutoff q hq t x - 1) *
+    have hlocalSpace : IntegrableOn (fun x ↦ (adaptedPreYoungCutoff q hq t x - 1) *
           (diagonalWeakState hq t (sample a).transpose p r x).1 i)
         (adaptedCell q t) := by
-      simpa only [toFullBlockVec] using
-        integrableOn_cut_sub_one_mul_state_readout
+      simpa only [toFullBlockVec] using integrableOn_cut_sub_one_mul_state_readout
           hq t (sample a).transpose p r (Sum.inl i)
-    dsimp only [Gcut, Graw, Glocal, state, cut,
-      diagonalWeakAdjointState_eq, toFullBlockVec]
-    change volumeAverage (adaptedCell q t) (fun x ↦
-      adaptedPreYoungCutoff q hq t x *
+    dsimp only [Gcut, Graw, Glocal, state, cut, diagonalWeakAdjointState_eq, toFullBlockVec]
+    change volumeAverage (adaptedCell q t) (fun x ↦ adaptedPreYoungCutoff q hq t x *
         (diagonalWeakState hq t (sample a).transpose p r x).1 i) =
       volumeAverage (adaptedCell q t) (fun x ↦
         (diagonalWeakState hq t (sample a).transpose p r x).1 i) +

@@ -194,9 +194,7 @@ theorem exists_formulaicShiftedNormalizedReferencePowerTail_of_hasAllLaterPhysic
       (3 : ℝ) ^ (G : ℤ) ≤
           1 + 3 * (witnessEccentricity (symmPart abar) * Real.sqrt d) ∧
       L = formulaicNormalizedReferenceTailShift d s rho kappa G ∧
-      (L : ℝ) <
-          max 0
-            (Real.logb 3 (shiftedTailAbsorptionPrefactor d s rho G) / kappa) + 1 ∧
+      (L : ℝ) < max 0 (Real.logb 3 (shiftedTailAbsorptionPrefactor d s rho G) / kappa) + 1 ∧
       (∀ Q : TriadicCube d,
         (aRef.coeffOn Q).toCoeffField =
           affineCoefficient (Selection.normalizedRoot (symmPart abar))
@@ -269,10 +267,7 @@ theorem exists_formulaicShiftedNormalizedReferencePowerTail_of_hasAllLaterPhysic
   have hXpos : 0 < X a := lt_of_lt_of_le zero_lt_one hXone
   have hweak : ∀ k : ℤ, ((N + L : ℕ) : ℤ) ≤ k →
       scalarIdentityWeakError aRef s k ≤
-        Real.sqrt delta *
-          (3 : ℝ) ^
-            (-(kappa / 2) *
-              ((k : ℝ) - ((N + L : ℕ) : ℝ))) := by
+        Real.sqrt delta * (3 : ℝ) ^ (-(kappa / 2) * ((k : ℝ) - ((N + L : ℕ) : ℝ))) := by
     intro k hstart
     have hNstart : (N : ℤ) ≤ ((N + L : ℕ) : ℤ) := by
       exact_mod_cast Nat.le_add_right N L
@@ -301,9 +296,7 @@ theorem exists_formulaicShiftedNormalizedReferencePowerTail_of_hasAllLaterPhysic
     have hdecay :
         Quenched.quenchedBlockRow rho
             (Book.Ch02.constantBlockMatrix abar) (S a) a (k.toNat + G) ≤
-          delta *
-            (((3 : ℝ) ^ (((k.toNat + G : ℕ) : ℤ))) / X a) ^
-              (-kappa) := by
+          delta * (((3 : ℝ) ^ (((k.toNat + G : ℕ) : ℤ))) / X a) ^ (-kappa) := by
       simpa only [Quenched.physicalBlockRowAtInteger, Int.toNat_natCast] using
         hdecayAt
     have hfill := normalizedRoot_fillingBoundaryFactor_le hd hS
@@ -341,25 +334,16 @@ theorem exists_formulaicShiftedNormalizedReferencePowerTail_of_hasAllLaterPhysic
                   (k.toNat + G) := herr'
         _ ≤ max 1 (6 * (d : ℝ) * Real.sqrt d *
                 ‖(Selection.normalizedRoot (symmPart abar))⁻¹‖) * B *
-              (delta *
-                (((3 : ℝ) ^ (((k.toNat + G : ℕ) : ℤ))) / X a) ^
-                  (-kappa)) :=
+              (delta * (((3 : ℝ) ^ (((k.toNat + G : ℕ) : ℤ))) / X a) ^ (-kappa)) :=
           mul_le_mul_of_nonneg_left hdecay hpref0
-        _ ≤ D * B *
-              (delta *
-                (((3 : ℝ) ^ (((k.toNat + G : ℕ) : ℤ))) / X a) ^
-                  (-kappa)) :=
+        _ ≤ D * B * (delta * (((3 : ℝ) ^ (((k.toNat + G : ℕ) : ℤ))) / X a) ^ (-kappa)) :=
           mul_le_mul_of_nonneg_right
             (mul_le_mul_of_nonneg_right hfill hB0) hdeltaRatio0
-        _ = C * (delta *
-              (((3 : ℝ) ^ (((k.toNat + G : ℕ) : ℤ))) / X a) ^
-                (-kappa)) := by rfl
+        _ = C * (delta * (((3 : ℝ) ^ (((k.toNat + G : ℕ) : ℤ))) / X a) ^ (-kappa)) := by rfl
     have habsorb := prefactor_mul_physical_ratio_le_shifted_decay
       (C := C) (x := X a) (kappa := kappa) (N := N) (L := L) (G := G)
         (k := k) hLabsorb hXpos hceil hkappa
-    have habsorb' : C *
-          (((3 : ℝ) ^ (((k.toNat + G : ℕ) : ℤ))) / X a) ^ (-kappa) ≤
-        (3 : ℝ) ^
+    have habsorb' : C * (((3 : ℝ) ^ (((k.toNat + G : ℕ) : ℤ))) / X a) ^ (-kappa) ≤ (3 : ℝ) ^
           (-kappa * ((k : ℝ) - ((N + L : ℕ) : ℝ))) := by
       simpa only [Nat.cast_add, hkcast] using habsorb
     have hsq : scalarIdentityWeakError aRef s k ^ 2 ≤
@@ -370,9 +354,7 @@ theorem exists_formulaicShiftedNormalizedReferencePowerTail_of_hasAllLaterPhysic
             C * (delta *
               (((3 : ℝ) ^ (((k.toNat + G : ℕ) : ℤ))) / X a) ^
                 (-kappa)) := hsqC
-        _ = delta * (C *
-              (((3 : ℝ) ^ (((k.toNat + G : ℕ) : ℤ))) / X a) ^
-                (-kappa)) := by ring
+        _ = delta * (C * (((3 : ℝ) ^ (((k.toNat + G : ℕ) : ℤ))) / X a) ^ (-kappa)) := by ring
         _ ≤ delta * (3 : ℝ) ^
               (-kappa * ((k : ℝ) - ((N + L : ℕ) : ℝ))) :=
           mul_le_mul_of_nonneg_left habsorb' hdelta
@@ -383,10 +365,7 @@ theorem exists_formulaicShiftedNormalizedReferencePowerTail_of_hasAllLaterPhysic
   intro k hscale
   have hstart : ((N + L : ℕ) : ℤ) ≤ k :=
     (zpow_le_zpow_iff_right₀ (by norm_num : (1 : ℝ) < 3)).mp hscale
-  have hratio :
-      ((((3 : ℝ) ^ k) /
-          ((3 : ℝ) ^ ((N + L : ℕ) : ℤ))) ^ (-(kappa / 2))) =
-        (3 : ℝ) ^
+  have hratio : ((((3 : ℝ) ^ k) / ((3 : ℝ) ^ ((N + L : ℕ) : ℤ))) ^ (-(kappa / 2))) = (3 : ℝ) ^
           (-(kappa / 2) *
             ((k : ℝ) - ((N + L : ℕ) : ℝ))) := by
     rw [← zpow_sub₀ (by norm_num : (3 : ℝ) ≠ 0),

@@ -285,13 +285,10 @@ theorem measurableSet_aeeSlice_of_entryTest_response
     MeasurableSet {ω | AEEQuantitativeEllipticSlice U k (A ω).toFun} :=
   measurableSet_aeeSlice_of_entryTest A hU hEntry k
 
-private theorem Mu_eq_iInf_energy
-    {d : ℕ} {U : Set (Vec d)} [IsFiniteMeasure (volumeMeasureOn U)]
+private theorem Mu_eq_iInf_energy {d : ℕ} {U : Set (Vec d)} [IsFiniteMeasure (volumeMeasureOn U)]
     (hvol : 0 < (volume U).toReal) (k : ℕ)
     (a : {a : CoeffField d // AEEQuantitativeEllipticSlice U k a}) (P0 : BlockVec d) :
-    Mu U P0 a.1 = ⨅ n : ℕ,
-      blockEnergyAverage U a.1
-        (canonicalMuGeneratorAffineField (U := U) P0
+    Mu U P0 a.1 = ⨅ n : ℕ, blockEnergyAverage U a.1 (canonicalMuGeneratorAffineField (U := U) P0
           (TopologicalSpace.denseSeq (canonicalMuBlockCorrectionGeneratorSubmodule U) n)) := by
   let system : AEEMuOperatorSystemData U a.1 :=
     { correctionSpace := (PotentialSolenoidalL2Data.ofSubmoduleClosures U).toMuCorrectionSpaceData
@@ -311,8 +308,7 @@ private theorem Mu_eq_iInf_energy
         MuOperatorRealization.toMuHilbertRealization, MuHilbertRealization.ofOperator] using!
         denseRange_canonicalMuCorrectionGeneratorEmbedding U
     have hCandidate_sInf : H.muCandidate P0 = sInf s := by
-      simpa [s] using
-        H.muCandidate_eq_sInf_quadraticEnergy_denseRange P0 gen hgen_dense
+      simpa [s] using H.muCandidate_eq_sInf_quadraticEnergy_denseRange P0 gen hgen_dense
     have hCandidateLe :
         ∀ X : BlockState d, IsBlockMuAdmissible U P0 X →
           H.muCandidate P0 ≤ blockEnergyAverage U a.1 X := by
@@ -370,9 +366,7 @@ private theorem Mu_eq_iInf_energy
               toHilbertBlockL2OfComponents hf hg := by
           rw [← hY]
           simpa [toBlockL2OfComponents, toHilbertBlockL2OfComponents] using!
-            (blockL2ToHilbertBlockL2_toBlockL2
-              (U := U)
-              (F := blockField f g)
+            (blockL2ToHilbertBlockL2_toBlockL2 (U := U) (F := blockField f g)
               (memBlockL2_blockField hf hg))
         dsimp [gen, canonicalMuCorrectionGeneratorEmbedding,
           PotentialSolenoidalL2Data.submoduleClosureToMuCorrectionSpace]
@@ -451,9 +445,7 @@ private theorem Mu_eq_iInf_energy
       AEEMuOperatorSystemData.toMuHilbertRealization,
       MuOperatorRealization.toMuHilbertRealization, MuHilbertRealization.ofOperator,
       Function.comp_def] using! hcomp
-  have hCandidate :
-      H.muCandidate P0 =
-        sInf (Set.range fun n : ℕ =>
+  have hCandidate : H.muCandidate P0 = sInf (Set.range fun n : ℕ =>
           quadraticEnergy H.energyBilin (H.constantField P0 + (gen n : HilbertBlockL2 U))) := by
     simpa using H.muCandidate_eq_sInf_quadraticEnergy_denseRange P0 gen hgen_dense
   have hEnergy :
@@ -487,9 +479,7 @@ private theorem Mu_eq_iInf_energy
     _ = ⨅ n : ℕ,
           quadraticEnergy H.energyBilin (H.constantField P0 + (gen n : HilbertBlockL2 U)) := by
       rw [hCandidate, sInf_range]
-    _ = ⨅ n : ℕ,
-          blockEnergyAverage U a.1
-            (canonicalMuGeneratorAffineField (U := U) P0 (ξ n)) :=
+    _ = ⨅ n : ℕ, blockEnergyAverage U a.1 (canonicalMuGeneratorAffineField (U := U) P0 (ξ n)) :=
       iInf_congr hEnergy
 
 /-- Public general-cell countable-energy presentation used by the response measurable-selection

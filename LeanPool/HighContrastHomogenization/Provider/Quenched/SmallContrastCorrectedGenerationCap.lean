@@ -94,11 +94,9 @@ theorem max_reverseAdapterFactor_le_corrected_generation_scale
     (hCB : 0 ≤ CB) (hCdz : Cdz = Cd * zetaG g)
     (hCF : CF = max 1 (CB * (45 / 2) * Cdz * C5))
     (hcF : cF = 4 + 3 * cW) :
-    max 1 (CB * reverseAdapterFactor Cd g K E mAl G) ≤
-      CF * Real.rpow base cF := by
+    max 1 (CB * reverseAdapterFactor Cd g K E mAl G) ≤ CF * Real.rpow base cF := by
   have hbase0 : (0 : ℝ) < base := by linarith only [hbase]
-  have hp1 : (1 : ℝ) ≤ Real.rpow base cW :=
-    Real.one_le_rpow (by linarith only [hbase]) hcW
+  have hp1 : (1 : ℝ) ≤ Real.rpow base cW := Real.one_le_rpow (by linarith only [hbase]) hcW
   have hp0 : (0 : ℝ) ≤ Real.rpow base cW := by
     linarith only [hp1]
   have hgrowth2 : (2 : ℝ) ≤ growthBar K := le_max_left _ _
@@ -106,24 +104,19 @@ theorem max_reverseAdapterFactor_le_corrected_generation_scale
     linarith only [hgrowth2]
   have hKbar : K ≤ growthBar K := le_max_right _ _
   have hK0 : (0 : ℝ) ≤ K := by linarith only [hK]
-  have hKsq : K ^ (2 : ℕ) ≤ growthBar K ^ (2 : ℕ) :=
-    pow_le_pow_left₀ hK0 hKbar 2
-  have hgaugePre : (1 + K ^ (2 : ℕ)) ^ g ≤
-      2 + K ^ (2 : ℕ) := by
+  have hKsq : K ^ (2 : ℕ) ≤ growthBar K ^ (2 : ℕ) := pow_le_pow_left₀ hK0 hKbar 2
+  have hgaugePre : (1 + K ^ (2 : ℕ)) ^ g ≤ 2 + K ^ (2 : ℕ) := by
     have h := rpow_le_one_add (y := 1 + K ^ (2 : ℕ)) (c := g)
       (by positivity) hg.1 (by linarith only [hg.2])
     nlinarith only [h]
-  have hgaugeGrowth : (1 + K ^ (2 : ℕ)) ^ g ≤
-      2 * growthBar K ^ (2 : ℕ) := by
+  have hgaugeGrowth : (1 + K ^ (2 : ℕ)) ^ g ≤ 2 * growthBar K ^ (2 : ℕ) := by
     have hsq4 : (4 : ℝ) ≤ growthBar K ^ (2 : ℕ) := by
       nlinarith only [hgrowth2]
     nlinarith only [hgaugePre, hKsq, hsq4]
-  have hgrowthSq : growthBar K ^ (2 : ℕ) ≤
-      4 * Real.rpow base cW ^ (2 : ℕ) := by
+  have hgrowthSq : growthBar K ^ (2 : ℕ) ≤ 4 * Real.rpow base cW ^ (2 : ℕ) := by
     have hs := pow_le_pow_left₀ hgrowth0 hgrowth 2
     nlinarith only [hs]
-  have hgauge : (1 + K ^ (2 : ℕ)) ^ g ≤
-      8 * Real.rpow base cW ^ (2 : ℕ) := by
+  have hgauge : (1 + K ^ (2 : ℕ)) ^ g ≤ 8 * Real.rpow base cW ^ (2 : ℕ) := by
     nlinarith only [hgaugeGrowth, hgrowthSq]
   have hgauge0 : (0 : ℝ) ≤ (1 + K ^ (2 : ℕ)) ^ g := by
     positivity
@@ -197,9 +190,7 @@ theorem max_reverseAdapterFactor_le_corrected_generation_scale
   have hinner4 := mul_le_mul_of_bounds hgauge0
     (mul_nonneg hkappa0 (mul_nonneg (mul_nonneg hmom0 hboundary0) htail0))
     hgauge hinner3
-  have hinner4R0 : (0 : ℝ) ≤
-      (8 * Real.rpow base cW ^ (2 : ℕ)) *
-        ((9 / 8 : ℝ) *
+  have hinner4R0 : (0 : ℝ) ≤ (8 * Real.rpow base cW ^ (2 : ℕ)) * ((9 / 8 : ℝ) *
           (((6 * Real.rpow base cW) * (Cdz * base)) * (C5 * base))) := by
     positivity
   have hinner4' : (1 + K ^ (2 : ℕ)) ^ g *
@@ -218,9 +209,7 @@ theorem max_reverseAdapterFactor_le_corrected_generation_scale
     calc
       reverseAdapterFactor Cd g K E mAl G ≤
           base * ((8 * Real.rpow base cW ^ (2 : ℕ)) *
-            ((9 / 8 : ℝ) *
-              (((6 * Real.rpow base cW) * (Cdz * base)) *
-                (C5 * base)))) := hfactor
+            ((9 / 8 : ℝ) * (((6 * Real.rpow base cW) * (Cdz * base)) * (C5 * base)))) := hfactor
       _ = 54 * Cdz * C5 * base ^ (3 : ℕ) *
           Real.rpow base cW ^ (3 : ℕ) := by ring
   have hfactor0 : (0 : ℝ) ≤ reverseAdapterFactor Cd g K E mAl G := by

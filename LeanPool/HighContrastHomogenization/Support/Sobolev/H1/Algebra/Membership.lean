@@ -168,9 +168,7 @@ theorem memH10_mul_of_contDiff_hasCompactSupport {d : ℕ} {U : Set (Vec d)}
       simpa [ψ, v, H1Function.ofContDiffOnIsOpenBoundedConvexDomain,
         H1Function.ofContDiffOnIsSobolevRegularDomain]
         using v.gradMemL2 i
-    have hψ_tendsto :
-        Filter.Tendsto
-          (fun n =>
+    have hψ_tendsto : Filter.Tendsto (fun n =>
             MeasureTheory.eLpNorm (fun x => ψ n x - u' x) 2
               (MeasureTheory.volume.restrict U))
           Filter.atTop (nhds 0) := by
@@ -278,10 +276,7 @@ theorem memH10_mul_of_contDiff_hasCompactSupport {d : ℕ} {U : Set (Vec d)}
                   (MeasureTheory.eLpNorm φ (⊤ : ENNReal) μU * 0 +
                     MeasureTheory.eLpNorm dφ (⊤ : ENNReal) μU * 0)) :=
             hfirst_tendsto.add hsecond_tendsto
-          have hupper :
-              ∀ n,
-                MeasureTheory.eLpNorm
-                    (fun x =>
+          have hupper : ∀ n, MeasureTheory.eLpNorm (fun x =>
                       (fderiv ℝ (fun y => φ y * ψ n y) x) (basisVec i) - uφ.grad x i)
                     2 μU ≤
                   MeasureTheory.eLpNorm φ (⊤ : ENNReal) μU *

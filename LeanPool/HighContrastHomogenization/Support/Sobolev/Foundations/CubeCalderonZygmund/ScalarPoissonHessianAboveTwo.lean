@@ -565,14 +565,12 @@ theorem exists_scalarPoisson_hessianHilbertMat_normalizedCubeMeasure_le_of_two_l
       MemLp F q.exponent (normalizedCubeMeasure (originCube d m)) →
       ∀ u : H10Function (openCubeSet (originCube d m)),
         CubeDirichletWeakPoissonProblem (originCube d m) u F →
-        ∃ H : HasWeakHessianOn
-            (openCubeSet (originCube d m)) u.toH1Function,
+        ∃ H : HasWeakHessianOn (openCubeSet (originCube d m)) u.toH1Function,
           MemLp (fun x ↦ HilbertMat.ofMat (fun i j ↦ H.hess i j x))
               q.exponent (normalizedCubeMeasure (originCube d m)) ∧
             eLpNorm (fun x ↦ HilbertMat.ofMat (fun i j ↦ H.hess i j x))
                 q.exponent (normalizedCubeMeasure (originCube d m)) ≤
-              C * eLpNorm F q.exponent
-                (normalizedCubeMeasure (originCube d m)) := by
+              C * eLpNorm F q.exponent (normalizedCubeMeasure (originCube d m)) := by
   obtain ⟨depth, G, M, eps, hM, heps, heps_one, hsmall⟩ :=
     exists_parameters (d := d) q hq
   let theta : ℝ≥0∞ := ((3 : ℝ≥0∞) ^ d) *
@@ -595,9 +593,7 @@ theorem exists_scalarPoisson_hessianHilbertMat_normalizedCubeMeasure_le_of_two_l
       (CubeDirichletWeakPoissonProblem.cubeDirichletH2VolumeL2Constant
         d ^ (2 : ℕ)) *
     (ENNReal.ofReal (2 * Ccut)) ^ (q.exponent.toReal - 2)
-  let Crow : ℝ≥0∞ :=
-    (cM * (1 - rho)⁻¹ * (L + B * cdata⁻¹)) ^
-      (q.exponent.toReal)⁻¹
+  let Crow : ℝ≥0∞ := (cM * (1 - rho)⁻¹ * (L + B * cdata⁻¹)) ^ (q.exponent.toReal)⁻¹
   let C : ℝ≥0∞ := d * Crow
   have hp : 0 < q.exponent.toReal := by linarith
   have htheta : theta ≠ ∞ := by
@@ -663,9 +659,7 @@ theorem exists_scalarPoisson_hessianHilbertMat_normalizedCubeMeasure_le_of_two_l
             rw [hN2, mul_zero] at hH
             have hHzero := le_antisymm hH H.hessianCoordL2NormSum_nonneg
             rw [hHzero, mul_zero, ENNReal.ofReal_zero]
-      have hrowAe : row i =ᵐ[μ] 0 :=
-        (eLpNorm_eq_zero_iff (by norm_num)).mp
-          hrow2norm
+      have hrowAe : row i =ᵐ[μ] 0 := (eLpNorm_eq_zero_iff (by norm_num)).mp hrow2norm
       have hrowq : MemLp (row i) q.exponent μ :=
         MemLp.zero'.ae_eq hrowAe.symm
       refine ⟨hrowq, ?_⟩

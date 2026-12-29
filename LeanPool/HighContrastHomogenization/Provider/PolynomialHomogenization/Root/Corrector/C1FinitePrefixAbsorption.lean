@@ -83,35 +83,26 @@ prefix.  The same slope is retained whenever the delayed range is nonempty;
 when the whole interval lies in the prefix, the zero slope is used. -/
 theorem exists_rangeCompletePhysicalC1_of_boundedStart
     (L : ℕ) (eta A : ℝ) (heta : 0 ≤ eta) (hA : 0 < A) :
-    ∃ K : ℝ, 0 < K ∧
-      ∀ (abar : Mat d), (symmPart abar).PosDef →
-        ∀ (a : CoeffSpace d) (x : ℝ), 1 ≤ x →
-          ∀ (gradPhi : Vec d → CoeffSpace d → Vec d → Vec d),
-            (∀ (c : ℝ) (e e' : Vec d),
-              gradPhi (c • e + e') a =ᵐ[volume]
+    ∃ K : ℝ, 0 < K ∧ ∀ (abar : Mat d), (symmPart abar).PosDef →
+        ∀ (a : CoeffSpace d) (x : ℝ), 1 ≤ x → ∀ (gradPhi : Vec d → CoeffSpace d → Vec d → Vec d),
+            (∀ (c : ℝ) (e e' : Vec d), gradPhi (c • e + e') a =ᵐ[volume]
                 fun y ↦ c • gradPhi e a y + gradPhi e' a y) →
             ∀ R : ℝ, x ≤ R →
               ∀ (u : Vec d → ℝ) (Du : Vec d → Vec d),
                 MemH1a (fun y ↦ a.1 y) (ellipsoid abar R) u Du →
                 IsWeakSolutionOn (fun y ↦ a.1 y) (ellipsoid abar R) Du →
-                (let rStart := (3 : ℝ) ^
-                    (Quenched.triadicCeilingIndex x + L);
-                  rStart ≤ R →
+                (let rStart := (3 : ℝ) ^ (Quenched.triadicCeilingIndex x + L); rStart ≤ R →
                     ∃ e : Vec d, ∀ r : ℝ, r ∈ Icc rStart R →
                       weightedGradNorm (fun y ↦ a.1 y)
                           (ellipsoid abar r)
                           (fun y ↦ Du y - (e + gradPhi e a y)) ≤
-                        ENNReal.ofReal
-                            (A * (r / R) ^ eta) *
-                          weightedGradNorm (fun y ↦ a.1 y)
+                        ENNReal.ofReal (A * (r / R) ^ eta) * weightedGradNorm (fun y ↦ a.1 y)
                             (ellipsoid abar R) Du) →
                   ∃ e : Vec d, ∀ r : ℝ, r ∈ Icc x R →
                     weightedGradNorm (fun y ↦ a.1 y)
                         (ellipsoid abar r)
                         (fun y ↦ Du y - (e + gradPhi e a y)) ≤
-                      ENNReal.ofReal
-                          (K * (r / R) ^ eta) *
-                        weightedGradNorm (fun y ↦ a.1 y)
+                      ENNReal.ofReal (K * (r / R) ^ eta) * weightedGradNorm (fun y ↦ a.1 y)
                           (ellipsoid abar R) Du := by
   let q : ℝ := (3 : ℝ) ^ (L + 1)
   let P : ℝ≥0∞ := (ENNReal.ofReal (q ^ d)) ^ (1 / 2 : ℝ)
@@ -188,9 +179,7 @@ theorem exists_rangeCompletePhysicalC1_of_boundedStart
           mul_le_mul_left (hAB.trans hBK)
             (ENNReal.ofReal ((r / R) ^ eta))
       exact hrow.trans (by
-        simpa only [mul_comm] using
-          mul_le_mul_left hcoeff
-            (weightedGradNorm (fun y ↦ a.1 y)
+        simpa only [mul_comm] using mul_le_mul_left hcoeff (weightedGradNorm (fun y ↦ a.1 y)
               (ellipsoid abar R) Du))
     · have hrStart : r ≤ rStart := le_of_not_ge hStartR'
       have hStartQr : rStart ≤ q * r :=
@@ -274,9 +263,7 @@ theorem exists_rangeCompletePhysicalC1_of_boundedStart
       _ ≤ (P * D * ENNReal.ofReal ((r / R) ^ eta)) *
           weightedGradNorm (fun y ↦ a.1 y)
             (ellipsoid abar R) Du := by
-            have h := mul_le_mul_left
-              (mul_le_mul_left hrate P)
-              (weightedGradNorm (fun y ↦ a.1 y)
+            have h := mul_le_mul_left (mul_le_mul_left hrate P) (weightedGradNorm (fun y ↦ a.1 y)
                 (ellipsoid abar R) Du)
             simpa only [one_mul, mul_assoc, mul_left_comm, mul_comm] using h
       _ ≤ ENNReal.ofReal (K * (r / R) ^ eta) *

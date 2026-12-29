@@ -133,20 +133,17 @@ private theorem roundedGrid_boundaryFactor_le [Nonempty (Fin d)]
 /-- **The scale-adapted Whitney bridge.**  Simultaneous standard-cell bounds
 with the scale-adapted envelope `Y·3^{g(r−k)}` imply the adapted-cell bound
 `boundaryConst·Y`, with no burn factor. -/
-theorem adapted_scaled_of_standard
-    (hd : 2 ≤ d) {g : ℝ} (hg : g ∈ Set.Ico (0 : ℝ) 1)
+theorem adapted_scaled_of_standard (hd : 2 ≤ d) {g : ℝ} (hg : g ∈ Set.Ico (0 : ℝ) 1)
     {jStar : ℤ} (hj : (kZero d : ℤ) ≤ jStar)
     {Cd : ℝ} (hCd : max 1 (12 * (d : ℝ) * Real.sqrt d) ≤ Cd)
     {n : Mat d} (hn : n.PosDef) {a : CoeffSpace d} {E : BlockMat d}
     (hE : Book.Ch02.BlockPosDef E) {Y : ℝ} (hY : 0 ≤ Y)
     (r : ℤ) (y : Vec d)
-    (hstandard : ∀ (k : ℤ) (w : Fin d → ℤ),
-      standardCell d k w ⊆
+    (hstandard : ∀ (k : ℤ) (w : Fin d → ℤ), standardCell d k w ⊆
         adaptedCellTranslate (roundedGrid jStar n) r y →
         BlockMatLoewnerLE (coarseBlock (standardCell d k w) a)
           (blockScale (Y * (3 : ℝ) ^ (g * ((r : ℝ) - (k : ℝ)))) E)) :
-    BlockMatLoewnerLE
-      (coarseBlock (adaptedCellTranslate (roundedGrid jStar n) r y) a)
+    BlockMatLoewnerLE (coarseBlock (adaptedCellTranslate (roundedGrid jStar n) r y) a)
       (blockScale (boundaryConst Cd g n * Y) E) := by
   classical
   let : NeZero d := ⟨by omega⟩
@@ -188,8 +185,7 @@ theorem adapted_scaled_of_standard
     rfl
   have hc0 : ∀ i : I, volume (c i) ≠ 0 := fun i =>
     (Recurrence.volume_adaptedCellAt_pos Matrix.PosDef.one _ _).ne'
-  have hcover : (⋃ i : I, c i) =
-      ⋃ b ∈ Set.Iic r, ⋃ w ∈ (Z b : Set (Fin d → ℤ)),
+  have hcover : (⋃ i : I, c i) = ⋃ b ∈ Set.Iic r, ⋃ w ∈ (Z b : Set (Fin d → ℤ)),
         adaptedCellAt (1 : Mat d) b w :=
     descendingCellUnion_eq_integerRowUnion Z r
   have hcnull : volume (adaptedCellTranslate p r y \ ⋃ i : I, c i) = 0 := by
@@ -198,8 +194,7 @@ theorem adapted_scaled_of_standard
   have hparent0 : volume (adaptedCellTranslate p r y) ≠ 0 :=
     Transport.volume_adaptedCellTranslate_ne_zero hp r y
   intro X
-  let eQuad : ℝ :=
-    1 / 2 * blockVecDot X (blockMatVecMul E X)
+  let eQuad : ℝ := 1 / 2 * blockVecDot X (blockMatVecMul E X)
   have heQuad0 : 0 ≤ eQuad := by
     by_cases hX : X = 0
     · subst X
@@ -210,22 +205,18 @@ theorem adapted_scaled_of_standard
       (1 / 2 * blockVecDot X (blockMatVecMul (coarseBlock (c i) a) X))
   have hterm0 : ∀ i : I, 0 ≤ term i := by
     intro i
-    have hquad0 : 0 ≤ 1 / 2 *
-        blockVecDot X (blockMatVecMul (coarseBlock (c i) a) X) := by
+    have hquad0 : 0 ≤ 1 / 2 * blockVecDot X (blockMatVecMul (coarseBlock (c i) a) X) := by
       by_cases hX : X = 0
       · subst X
         simp [blockMatVecMul, blockVecDot, vecDot]
-      · exact mul_nonneg (by norm_num)
-          ((Recurrence.blockPosDef_coarseBlock_adaptedCellAt
+      · exact mul_nonneg (by norm_num) ((Recurrence.blockPosDef_coarseBlock_adaptedCellAt
             Matrix.PosDef.one _ _ a) X hX).le
-    exact mul_nonneg
-      (div_nonneg ENNReal.toReal_nonneg ENNReal.toReal_nonneg) hquad0
+    exact mul_nonneg (div_nonneg ENNReal.toReal_nonneg ENNReal.toReal_nonneg) hquad0
   have hecc : 1 ≤ witnessEccentricity n := Initialization.one_le_witnessEccentricity hn
   have hCd1 : 1 ≤ Cd := (le_max_left _ _).trans hCd
   have hdim : 6 * (d : ℝ) * Real.sqrt d * ‖p⁻¹ * (1 : Mat d)‖ ≤
       Cd * witnessEccentricity n := roundedGrid_boundaryFactor_le hj hCd hn
-  have hrowWeight : ∀ u : ℕ,
-      ∑ w ∈ Z (r - (u : ℤ)),
+  have hrowWeight : ∀ u : ℕ, ∑ w ∈ Z (r - (u : ℤ)),
           (volume (adaptedCellAt (1 : Mat d) (r - (u : ℤ)) w)).toReal /
             (volume (adaptedCellTranslate p r y)).toReal ≤
         Cd * witnessEccentricity n * (3 : ℝ) ^ (-(u : ℤ)) := by
@@ -233,8 +224,7 @@ theorem adapted_scaled_of_standard
     by_cases hu : u = 0
     · subst u
       simp only [Nat.cast_zero, sub_zero, neg_zero, zpow_zero, mul_one]
-      exact (Transport.sum_relative_volume_row_le_one hp
-        Matrix.PosDef.one (hZ r)).trans
+      exact (Transport.sum_relative_volume_row_le_one hp Matrix.PosDef.one (hZ r)).trans
         (one_le_mul_of_one_le_of_one_le hCd1 hecc)
     · have hur : r - (u : ℤ) < r := by omega
       have hrow := Transport.sum_relative_volume_row_le hp Matrix.PosDef.one hur
@@ -243,8 +233,7 @@ theorem adapted_scaled_of_standard
       have hpw : (r - (u : ℤ)) - r = -(u : ℤ) := by omega
       rw [hpw]
       exact mul_le_mul_of_nonneg_right hdim (by positivity)
-  have hcastu : ∀ u : ℕ,
-      (3 : ℝ) ^ (g * ((r : ℝ) - ((r - (u : ℤ) : ℤ) : ℝ))) =
+  have hcastu : ∀ u : ℕ, (3 : ℝ) ^ (g * ((r : ℝ) - ((r - (u : ℤ) : ℤ) : ℝ))) =
         (3 : ℝ) ^ (g * (u : ℝ)) := by
     intro u
     congr 1
@@ -282,10 +271,7 @@ theorem adapted_scaled_of_standard
                   (coarseBlock (standardCell d (r - (u : ℤ)) w) a) X) := by
             rw [show c ⟨u, ⟨w, hw⟩⟩ = standardCell d (r - (u : ℤ)) w from
               hidentity _ _]
-          _ ≤ 1 / 2 * blockVecDot X
-              (blockMatVecMul
-                (blockScale
-                  (Y * (3 : ℝ) ^
+          _ ≤ 1 / 2 * blockVecDot X (blockMatVecMul (blockScale (Y * (3 : ℝ) ^
                     (g * ((r : ℝ) - ((r - (u : ℤ) : ℤ) : ℝ)))) E) X) :=
             hstandard _ _ (by
               rw [← hidentity]

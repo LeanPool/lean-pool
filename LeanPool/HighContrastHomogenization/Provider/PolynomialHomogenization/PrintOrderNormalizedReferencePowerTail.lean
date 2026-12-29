@@ -225,10 +225,7 @@ theorem exists_shiftedNormalizedReferencePowerTail_of_hasAllLaterPhysicalBlockRo
   have hXpos : 0 < X a := lt_of_lt_of_le zero_lt_one hXone
   have hweak : ∀ k : ℤ, ((N + L : ℕ) : ℤ) ≤ k →
       scalarIdentityWeakError aRef s k ≤
-        Real.sqrt delta *
-          (3 : ℝ) ^
-            (-(kappa / 2) *
-              ((k : ℝ) - ((N + L : ℕ) : ℝ))) := by
+        Real.sqrt delta * (3 : ℝ) ^ (-(kappa / 2) * ((k : ℝ) - ((N + L : ℕ) : ℝ))) := by
     intro k hstart
     have hNstart : (N : ℤ) ≤ ((N + L : ℕ) : ℤ) := by
       exact_mod_cast Nat.le_add_right N L
@@ -301,10 +298,7 @@ theorem exists_shiftedNormalizedReferencePowerTail_of_hasAllLaterPhysicalBlockRo
                 (((3 : ℝ) ^ (((k.toNat + G : ℕ) : ℤ))) / X a) ^
                   (-kappa)) :=
           mul_le_mul_of_nonneg_left hdecay hpref0
-        _ ≤ D * B *
-              (delta *
-                (((3 : ℝ) ^ (((k.toNat + G : ℕ) : ℤ))) / X a) ^
-                  (-kappa)) :=
+        _ ≤ D * B * (delta * (((3 : ℝ) ^ (((k.toNat + G : ℕ) : ℤ))) / X a) ^ (-kappa)) :=
           mul_le_mul_of_nonneg_right
             (mul_le_mul_of_nonneg_right hfill hB0) hdeltaRatio0
         _ = C * (delta *
@@ -339,10 +333,7 @@ theorem exists_shiftedNormalizedReferencePowerTail_of_hasAllLaterPhysicalBlockRo
   intro k hscale
   have hstart : ((N + L : ℕ) : ℤ) ≤ k :=
     (zpow_le_zpow_iff_right₀ (by norm_num : (1 : ℝ) < 3)).mp hscale
-  have hratio :
-      ((((3 : ℝ) ^ k) /
-          ((3 : ℝ) ^ ((N + L : ℕ) : ℤ))) ^ (-(kappa / 2))) =
-        (3 : ℝ) ^
+  have hratio : ((((3 : ℝ) ^ k) / ((3 : ℝ) ^ ((N + L : ℕ) : ℤ))) ^ (-(kappa / 2))) = (3 : ℝ) ^
           (-(kappa / 2) *
             ((k : ℝ) - ((N + L : ℕ) : ℝ))) := by
     rw [← zpow_sub₀ (by norm_num : (3 : ℝ) ≠ 0),

@@ -372,17 +372,13 @@ private theorem bridge_quadratic_add {d : ℕ} (M N : FullBlockMat d) (v : Block
 coefficient. The old-grid normalization is obtained inside the proof;
 all constants precede the law. The two constructions discharge the
 geometric premises separately below. -/
-theorem bridge_partition_comparison (d : ℕ) (hd : 2 ≤ d) (γ : ℝ)
-    (hγ : γ ∈ Set.Ico (0 : ℝ) 1) :
-    ∃ Csrc C : ℝ, 0 < Csrc ∧ 0 < C ∧
-      ∀ (P : Measure (CoeffSpace d)) [IsProbabilityMeasure P]
+theorem bridge_partition_comparison (d : ℕ) (hd : 2 ≤ d) (γ : ℝ) (hγ : γ ∈ Set.Ico (0 : ℝ) 1) :
+    ∃ Csrc C : ℝ, 0 < Csrc ∧ 0 < C ∧ ∀ (P : Measure (CoeffSpace d)) [IsProbabilityMeasure P]
         (E : BlockMat d) (Ψ : ℝ → ℝ) (K : ℝ) (S : CoeffSpace d → ℝ),
         IsStationaryLaw P → CoarseEllipticityDagger P γ E Ψ K S →
-        ∀ jStar : ℕ, 2 * d ≤ 3 ^ jStar →
-          ⌈Csrc * Real.logb 3 (2 * K)⌉ ≤ (jStar : ℤ) →
+        ∀ jStar : ℕ, 2 * d ≤ 3 ^ jStar → ⌈Csrc * Real.logb 3 (2 * K)⌉ ≤ (jStar : ℤ) →
           ∀ (m mBase mParent : Mat d), m.PosDef → mBase.PosDef → mParent.PosDef →
-          ∀ cap b j terminal : ℤ, (jStar : ℤ) ≤ cap → (jStar : ℤ) ≤ b →
-            (jStar : ℤ) ≤ terminal →
+          ∀ cap b j terminal : ℤ, (jStar : ℤ) ≤ cap → (jStar : ℤ) ≤ b → (jStar : ℤ) ≤ terminal →
             adaptedCell (explicitRoundedGrid jStar mParent) j ⊆ centeredCube d (2 * (jStar : ℤ)) →
             adaptedCell (explicitRoundedGrid jStar m) terminal ⊆ centeredCube d (2 * (jStar : ℤ)) →
             ∀ (ι : Type) [Countable ι] (I : Set ι) (qi : ι → Mat d),
@@ -396,16 +392,12 @@ theorem bridge_partition_comparison (d : ℕ) (hd : 2 ≤ d) (γ : ℝ)
               (∀ i ∈ I, ¬old i → U i = adaptedCellAtCenter (explicitRoundedGrid jStar mBase) b
                 (z i)) →
               (∀ i ∈ I, old i → r i ≤ cap) →
-              ∀ Cw : ℝ, 0 ≤ Cw →
-                (∀ t : ℤ, t ≤ cap →
-                  (∑' i : {i : {i : I // old i} // r i.1 = t},
+              ∀ Cw : ℝ, 0 ≤ Cw → (∀ t : ℤ, t ≤ cap → (∑' i : {i : {i : I // old i} // r i.1 = t},
                     (volume (U i.1.1)).toReal / (volume W).toReal) ≤
                     Cw * (3 : ℝ) ^ ((t : ℝ) - j)) →
-                BlockMatLoewnerLE
-                  (blockSub (adaptedMean P (explicitRoundedGrid jStar mParent) j)
+                BlockMatLoewnerLE (blockSub (adaptedMean P (explicitRoundedGrid jStar mParent) j)
                     (adaptedMean P (explicitRoundedGrid jStar mBase) b))
-                  (ofFullBlockMat
-                    (toFullBlockMat (blockScale Cw (ofFullBlockMat
+                  (ofFullBlockMat (toFullBlockMat (blockScale Cw (ofFullBlockMat
                       (∑ t ∈ Finset.Icc (jStar : ℤ) cap, (3 : ℝ) ^ ((t : ℝ) - j) •
                         toFullBlockMat (adaptedMean P (explicitRoundedGrid jStar m) t)))) +
                       toFullBlockMat (blockScale (C * Cw * aspectRatio E *
@@ -438,8 +430,7 @@ theorem bridge_partition_comparison (d : ℕ) (hd : 2 ≤ d) (γ : ℝ)
   have hWp : W = adaptedCellTranslate (explicitRoundedGrid jStar mParent) j 0 := by
     simp only [W, adaptedCellTranslate, zero_add, Set.image_id']
   have hWfin : volume W ≠ ⊤ := hWp ▸ Transport.volume_adaptedCellTranslate_ne_top _ _ _
-  let : IsFiniteMeasure (volumeMeasureOn W) :=
-    ⟨by simpa [volumeMeasureOn] using hWfin.lt_top⟩
+  let : IsFiniteMeasure (volumeMeasureOn W) := ⟨by simpa [volumeMeasureOn] using hWfin.lt_top⟩
   have hw0 (i : I) : 0 ≤ w i := by dsimp [w]; positivity
   have hw : Summable w := summable_volumeRatio
     (fun i hi => (isOpen_adaptedCellTranslate (hqi i hi) (ji i) (yi i)).measurableSet) hsub hdis
@@ -471,8 +462,7 @@ theorem bridge_partition_comparison (d : ℕ) (hd : 2 ≤ d) (γ : ℝ)
     (fun i => w i.1.1) (fun i => i.2) (fun i => hw0 i.1.1) hwF hcF j Cw hCw hrowF
   have hQ : 1 ≤ (bigQ d γ : ℝ) := by
     exact_mod_cast (Multiscale.bigQ_two_le d γ hγ).trans' (by norm_num)
-  have hM : ∀ α β, Integrable (fun a => blockMatEntry (M a) α β) P :=
-    htail.1.integrable_entry hQ
+  have hM : ∀ α β, Integrable (fun a => blockMatEntry (M a) α β) P := htail.1.integrable_entry hQ
   have hT : BlockMatLoewnerLE
       (ofFullBlockMat (Matrix.of fun α β => ∫ a, blockMatEntry (M a) α β ∂P)) T := by
     have h := hnorm P E Ψ K S hstat hdag jStar hj hsrcn m hm terminal htJ hTcube

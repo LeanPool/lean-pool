@@ -301,9 +301,7 @@ theorem coarseFluxResponseQOneBound_le_const_mul_RHSHomogeneousSplitBound_of_zer
       0 ≤ cubeAverage Q (coefficientEnergyDensity a gradU) :=
     cubeAverage_coefficientEnergyDensity_nonneg_of_isEllipticFieldOn
       Q a gradU hEll
-  have hEρ_nonneg :
-      0 ≤ cubeAverage Q
-        (coefficientEnergyDensity a
+  have hEρ_nonneg : 0 ≤ cubeAverage Q (coefficientEnergyDensity a
           (fun x => ρ.toH10.toH1Function.grad x)) :=
     cubeAverage_coefficientEnergyDensity_nonneg_of_isEllipticFieldOn
       Q a (fun x => ρ.toH10.toH1Function.grad x) hEll
@@ -312,17 +310,12 @@ theorem coarseFluxResponseQOneBound_le_const_mul_RHSHomogeneousSplitBound_of_zer
     simpa [scalarVariationEnergyIntegrand, coefficientEnergyDensity] using!
       cubeAverage_coefficientEnergyDensity_nonneg_of_isEllipticFieldOn
         Q a (fun x => w.toH1.grad x) hEll
-  have hρEnvelope :
-      cubeAverage Q
-          (coefficientEnergyDensity a
+  have hρEnvelope : cubeAverage Q (coefficientEnergyDensity a
             (fun x => ρ.toH10.toH1Function.grad x)) ≤
         zeroTraceDirichletEnergyEnvelope Q a s g :=
     ρ.coefficientEnergy_average_le_zeroTraceDirichletEnergyEnvelope_noteConstants_expanded
       (s := s) (lam := lam) (Lam := Lam) hs hs_le hEll hg hGlobalBdd
-  have hsqrtρ :
-      Real.sqrt
-          (cubeAverage Q
-            (coefficientEnergyDensity a
+  have hsqrtρ : Real.sqrt (cubeAverage Q (coefficientEnergyDensity a
               (fun x => ρ.toH10.toH1Function.grad x))) ≤ R := by
     simpa [Linv, L, N, G, R] using
       sqrt_correction_energy_le_display_scale Q a g hs hG_nonneg
@@ -342,9 +335,7 @@ theorem coarseFluxResponseQOneBound_le_const_mul_RHSHomogeneousSplitBound_of_zer
       sqrt_le_two_mul_add_sqrt_of_le_two_mul_add hAw_nonneg
         hEgrad_nonneg hEρ_nonneg hAw_split
     calc
-      Real.sqrt (cubeAverage Q (scalarVariationEnergyIntegrand a w))
-          ≤ 2 * (A +
-              Real.sqrt
+      Real.sqrt (cubeAverage Q (scalarVariationEnergyIntegrand a w)) ≤ 2 * (A + Real.sqrt
                 (cubeAverage Q
                   (coefficientEnergyDensity a
                     (fun x => ρ.toH10.toH1Function.grad x)))) := by
@@ -367,9 +358,7 @@ theorem coarseFluxResponseQOneBound_le_const_mul_RHSHomogeneousSplitBound_of_zer
       exact mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_left hscale (by norm_num : 0 ≤ (520 : ℝ)))
         hN_nonneg
-    have hC_scaled :
-        520 * N * Rp ≤ C * Rp :=
-      mul_le_mul_of_nonneg_right hC_response hRp_nonneg
+    have hC_scaled : 520 * N * Rp ≤ C * Rp := mul_le_mul_of_nonneg_right hC_response hRp_nonneg
     calc
       104 * gdInv * s⁻¹ * N = gdInv * (104 * s⁻¹ * N) := by ring
       _ ≤ (5 * s⁻¹) * (104 * s⁻¹ * N) := hgd_scaled
@@ -377,9 +366,7 @@ theorem coarseFluxResponseQOneBound_le_const_mul_RHSHomogeneousSplitBound_of_zer
       _ ≤ 520 * Rp * N := hscale_scaled
       _ = 520 * N * Rp := by ring
       _ ≤ C * Rp := hC_scaled
-  have henergyTerm :
-      4 * gdInv * H * M * A ≤
-        C * (s⁻¹ * M * H * A) := by
+  have henergyTerm : 4 * gdInv * H * M * A ≤ C * (s⁻¹ * M * H * A) := by
     have hcommon_nonneg : 0 ≤ M * H * A := by positivity
     have hscaled :=
       mul_le_mul_of_nonneg_right hcoeff_energy hcommon_nonneg
@@ -387,9 +374,7 @@ theorem coarseFluxResponseQOneBound_le_const_mul_RHSHomogeneousSplitBound_of_zer
       4 * gdInv * H * M * A = (4 * gdInv) * (M * H * A) := by ring
       _ ≤ (C * s⁻¹) * (M * H * A) := hscaled
       _ = C * (s⁻¹ * M * H * A) := by ring
-  have hresponseTerm :
-      4 * gdInv * H * M * R ≤
-        C * (Rp * M * L * H * G) := by
+  have hresponseTerm : 4 * gdInv * H * M * R ≤ C * (Rp * M * L * H * G) := by
     have hcommon_nonneg : 0 ≤ M * L * H * G := by positivity
     have hscaled :=
       mul_le_mul_of_nonneg_right hcoeff_response hcommon_nonneg

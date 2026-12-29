@@ -150,57 +150,33 @@ by `Geometry.projectiveDistance_geometryUpdate_eq_min`), `𝐀_{n+2L,q} ≤ 𝐀
 `e.global.selection.geometry.comparison`
 (`explicitCanonicalMetric_projectiveDistance_le_of_deltaSandwich`),
 glued by `projectiveDistance_triangle` and the symmetry of `projectiveDistance`. -/
-theorem partial_change_metric {d : ℕ} (P : Measure (CoeffSpace d)) (jStar : ℕ) (ε δ : ℝ)
-    (m : Mat d) (k n : ℤ) (L : ℕ) (hm : m.PosDef) (hε : 0 < ε) (hδ : δ ∈ Set.Ico (0 : ℝ) 1)
-    (hsym : ∀ j, IsSymmetricBlockMat (adaptedMean P (Geometry.explicitRoundedGrid jStar m) j))
-    (hpos : ∀ j, Book.Ch02.BlockPosDef (adaptedMean P (Geometry.explicitRoundedGrid jStar m) j))
-    (hsymP : IsSymmetricBlockMat
-      (adaptedMean P (Geometry.explicitRoundedGrid jStar
-        (geometryUpdate ε m
-          (explicitCanonicalMetric (adaptedMean P (Geometry.explicitRoundedGrid jStar m) (n + 2
-            * (L : ℤ))))))
-        (n + L)))
-    (hposP : Book.Ch02.BlockPosDef
-      (adaptedMean P (Geometry.explicitRoundedGrid jStar
-        (geometryUpdate ε m
-          (explicitCanonicalMetric (adaptedMean P (Geometry.explicitRoundedGrid jStar m) (n + 2
-            * (L : ℤ))))))
-        (n + L)))
-    (hmono : BlockMatLoewnerLE (adaptedMean P (Geometry.explicitRoundedGrid jStar m) (n + 2 * (L
-      : ℤ)))
-      (adaptedMean P (Geometry.explicitRoundedGrid jStar m) k))
-    (hfar : ε < projectiveDistance m
-      (explicitCanonicalMetric (adaptedMean P (Geometry.explicitRoundedGrid jStar m) (n + 2 * (L
-        : ℤ)))))
-    (hbr₁ : BlockMatLoewnerLE
-      (blockScale (1 - δ) (adaptedMean P (Geometry.explicitRoundedGrid jStar m) (n + 2 * (L : ℤ))))
-      (adaptedMean P (Geometry.explicitRoundedGrid jStar
-        (geometryUpdate ε m
-          (explicitCanonicalMetric (adaptedMean P (Geometry.explicitRoundedGrid jStar m) (n + 2
-            * (L : ℤ))))))
-        (n + L)))
-    (hbr₂ : BlockMatLoewnerLE
-      (adaptedMean P (Geometry.explicitRoundedGrid jStar
-        (geometryUpdate ε m
-          (explicitCanonicalMetric (adaptedMean P (Geometry.explicitRoundedGrid jStar m) (n + 2
-            * (L : ℤ))))))
-        (n + L))
-      (blockScale (1 + δ) (adaptedMean P (Geometry.explicitRoundedGrid jStar m) (n + 2 * (L :
-        ℤ))))) :
-    projectiveDistance
-        (geometryUpdate ε m
-          (explicitCanonicalMetric (adaptedMean P (Geometry.explicitRoundedGrid jStar m) (n + 2
-            * (L : ℤ)))))
-        (explicitCanonicalMetric
-          (adaptedMean P (Geometry.explicitRoundedGrid jStar
-            (geometryUpdate ε m
-              (explicitCanonicalMetric (adaptedMean P (Geometry.explicitRoundedGrid jStar m) (n
-                + 2 * (L : ℤ))))))
-            (n + L))) -
-      projectiveDistance m (explicitCanonicalMetric (adaptedMean P (Geometry.explicitRoundedGrid
-        jStar m) k)) ≤
-      -ε + 1 / 2 * detIncrement P (Geometry.explicitRoundedGrid jStar m) k (n + 2 * (L : ℤ)) +
-        1 / 2 * Real.log ((1 + δ) / (1 - δ))  := by
+theorem partial_change_metric {d : ℕ} (P : Measure (CoeffSpace d)) (jStar : ℕ) (ε δ : ℝ) (m : Mat
+    d) (k n : ℤ) (L : ℕ) (hm : m.PosDef) (hε : 0 < ε) (hδ : δ ∈ Set.Ico (0 : ℝ) 1) (hsym : ∀ j,
+    IsSymmetricBlockMat (adaptedMean P (Geometry.explicitRoundedGrid jStar m) j)) (hpos : ∀ j,
+    Book.Ch02.BlockPosDef (adaptedMean P (Geometry.explicitRoundedGrid jStar m) j)) (hsymP :
+    IsSymmetricBlockMat (adaptedMean P (Geometry.explicitRoundedGrid jStar (geometryUpdate ε m
+    (explicitCanonicalMetric (adaptedMean P (Geometry.explicitRoundedGrid jStar m) (n + 2 * (L :
+    ℤ)))))) (n + L))) (hposP : Book.Ch02.BlockPosDef (adaptedMean P (Geometry.explicitRoundedGrid
+    jStar (geometryUpdate ε m (explicitCanonicalMetric (adaptedMean P
+    (Geometry.explicitRoundedGrid jStar m) (n + 2 * (L : ℤ)))))) (n + L))) (hmono :
+    BlockMatLoewnerLE (adaptedMean P (Geometry.explicitRoundedGrid jStar m) (n + 2 * (L : ℤ)))
+    (adaptedMean P (Geometry.explicitRoundedGrid jStar m) k)) (hfar : ε < projectiveDistance m
+    (explicitCanonicalMetric (adaptedMean P (Geometry.explicitRoundedGrid jStar m) (n + 2 * (L :
+    ℤ))))) (hbr₁ : BlockMatLoewnerLE (blockScale (1 - δ) (adaptedMean P
+    (Geometry.explicitRoundedGrid jStar m) (n + 2 * (L : ℤ)))) (adaptedMean P
+    (Geometry.explicitRoundedGrid jStar (geometryUpdate ε m (explicitCanonicalMetric (adaptedMean
+    P (Geometry.explicitRoundedGrid jStar m) (n + 2 * (L : ℤ)))))) (n + L))) (hbr₂ :
+    BlockMatLoewnerLE (adaptedMean P (Geometry.explicitRoundedGrid jStar (geometryUpdate ε m
+    (explicitCanonicalMetric (adaptedMean P (Geometry.explicitRoundedGrid jStar m) (n + 2 * (L :
+    ℤ)))))) (n + L)) (blockScale (1 + δ) (adaptedMean P (Geometry.explicitRoundedGrid jStar m) (n
+    + 2 * (L : ℤ))))) : projectiveDistance (geometryUpdate ε m (explicitCanonicalMetric
+    (adaptedMean P (Geometry.explicitRoundedGrid jStar m) (n + 2 * (L : ℤ)))))
+    (explicitCanonicalMetric (adaptedMean P (Geometry.explicitRoundedGrid jStar (geometryUpdate ε
+    m (explicitCanonicalMetric (adaptedMean P (Geometry.explicitRoundedGrid jStar m) (n + 2 * (L :
+    ℤ)))))) (n + L))) - projectiveDistance m (explicitCanonicalMetric (adaptedMean P
+    (Geometry.explicitRoundedGrid jStar m) k)) ≤ -ε + 1 / 2 * detIncrement P
+    (Geometry.explicitRoundedGrid jStar m) k (n + 2 * (L : ℤ)) + 1 / 2 * Real.log ((1 + δ) / (1 -
+    δ)) := by
   classical
   open scoped MatrixOrder in
   · set F2L := adaptedMean P (Geometry.explicitRoundedGrid jStar m) (n + 2 * (L : ℤ)) with hF2L_def
@@ -252,16 +228,14 @@ theorem partial_change_metric {d : ℕ} (P : Measure (CoeffSpace d)) (jStar : �
       have hθ_mem : θ ∈ Set.Ioc (0 : ℝ) 1 := by
         rw [hθ_def]; exact Geometry.geometryUpdate_exponent_mem_Ioc hm hStarPD hne hε
       have hθ_pos : 0 < θ := hθ_mem.1
-      have hθ_lt1 : θ < 1 := by
-        rw [hθ_eq, div_lt_one hdMSpos]; exact hfar
+      have hθ_lt1 : θ < 1 := by rw [hθ_eq, div_lt_one hdMSpos]; exact hfar
       have hθ1_nonneg : (0 : ℝ) ≤ 1 - θ := by linarith only [hθ_lt1]
       -- basic square-root algebra for `m`
       have hSmPD : (matSqrt m).PosDef := by
         rw [matSqrt_eq_cfc_sqrt hm.posSemidef]; exact Geometry.posDef_sqrt hm
       have hSS : matSqrt m * matSqrt m = m := (matSqrt_spec hm.posSemidef).2
       have hTm_eq : matSqrt m⁻¹ = (matSqrt m)⁻¹ := by
-        have hinv : (matSqrt m)⁻¹ * (matSqrt m)⁻¹ = m⁻¹ := by
-          rw [← Matrix.mul_inv_rev, hSS]
+        have hinv : (matSqrt m)⁻¹ * (matSqrt m)⁻¹ = m⁻¹ := by rw [← Matrix.mul_inv_rev, hSS]
         exact matSqrt_eq hm.inv.posSemidef hSmPD.inv.posSemidef hinv
       have hSmDet : IsUnit (matSqrt m).det := (Matrix.isUnit_iff_isUnit_det _).mp hSmPD.isUnit
       have hST : matSqrt m * matSqrt m⁻¹ = 1 := by
@@ -299,8 +273,7 @@ theorem partial_change_metric {d : ℕ} (P : Measure (CoeffSpace d)) (jStar : �
           (A := mStar) (B := t • mPlus) (P := matSqrt m⁻¹) hTdet
         rw [hcross t, hTmStarT] at hiff
         exact hiff
-      have ⟨hkeyLow, hkeyUp⟩ :=
-        normalizedMat_power_order_characterization N hNPD θ hθ1_nonneg
+      have ⟨hkeyLow, hkeyUp⟩ := normalizedMat_power_order_characterization N hNPD θ hθ1_nonneg
       have hfullLow : ∀ t : ℝ, MatLoewnerLE (t • mPlus) mStar ↔ t ≤ specMin N ^ (1 - θ) :=
         fun t => (hcongrLow t).trans (hkeyLow t)
       have hfullUp : ∀ t : ℝ, MatLoewnerLE mStar (t • mPlus) ↔ specBound N ^ (1 - θ) ≤ t :=
@@ -327,8 +300,7 @@ theorem partial_change_metric {d : ℕ} (P : Measure (CoeffSpace d)) (jStar : �
       have hcollinear : projectiveDistance mPlus mStar = projectiveDistance m mStar - ε := by
         obtain ⟨Lx, Ux, hLxpos, hLUx, hlowx, hupx, hLxdef, hUxdef, hdistx⟩ :=
           Geometry.projectiveDistance_eq_log_relative_spread hmPlusPD hStarPD
-        calc projectiveDistance mPlus mStar
-            = 1 / 2 * Real.log (Ux / Lx) := hdistx
+        calc projectiveDistance mPlus mStar = 1 / 2 * Real.log (Ux / Lx) := hdistx
           _ = 1 / 2 * Real.log (specBound N ^ (1 - θ) / specMin N ^ (1 - θ)) := by
                 rw [hLxdef, hUxdef, hSpecMinEq, hSpecBoundEq]
           _ = 1 / 2 * Real.log ((specBound N / specMin N) ^ (1 - θ)) := by
@@ -345,8 +317,7 @@ theorem partial_change_metric {d : ℕ} (P : Measure (CoeffSpace d)) (jStar : �
       have hsand : projectiveDistance mStar (explicitCanonicalMetric Fhost) ≤
           1 / 2 * Real.log ((1 + δ) / (1 - δ)) :=
         explicitCanonicalMetric_projectiveDistance_le_of_deltaSandwich F2L Fhost δ hδ hF2Lsym
-          hF2Lpos
-          hsymP hposP hbr₁ hbr₂
+          hF2Lpos hsymP hposP hbr₁ hbr₂
       have htri2 : projectiveDistance m mStar ≤
           projectiveDistance m (explicitCanonicalMetric Fk) + projectiveDistance
             (explicitCanonicalMetric Fk) mStar :=

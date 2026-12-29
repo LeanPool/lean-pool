@@ -2379,21 +2379,16 @@ private theorem localCoarseGrainingForcingLp_le_of_sharp_local
     (p : FiniteLpExponent) (hp : (2 : ℝ≥0∞) ≤ p.exponent)
     (g : Vec d → Vec d)
     (A : ℝ≥0∞)
-    (hlocal : ∀ j : ℕ,
-      descendantsAtScaleENNAverage Q (n - (j : ℤ)) (fun R =>
-          (ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.1 g)) ^
-            p.exponent.toReal) ≤
-        A ^ p.exponent.toReal *
-          ENNReal.ofReal (Real.rpow 3
+    (hlocal : ∀ j : ℕ, descendantsAtScaleENNAverage Q (n - (j : ℤ)) (fun R =>
+          (ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.1 g)) ^ p.exponent.toReal) ≤
+        A ^ p.exponent.toReal * ENNReal.ofReal (Real.rpow 3
             (s2.1 * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ))) *
           descendantsAtScaleENNAverage Q (n - (j : ℤ))
             (fun R => cubeEuclideanPositiveBesovDisjointPowerEnergy R s2 p g))
-    (hA : A * ENNReal.ofReal
-        (Real.rpow (Book.Ch02.geometricDiscount (s2.1 - s.1)
+    (hA : A * ENNReal.ofReal (Real.rpow (Book.Ch02.geometricDiscount (s2.1 - s.1)
           p.exponent.toReal) (-1 / p.exponent.toReal)) ≤
         ENNReal.ofReal (5 * (s2.1 - s.1)⁻¹)) :
-    localCoarseGrainingForcingLp Q n s1 s p g ≤
-      (5 : ℝ≥0∞) * (3 ^ d : ℝ≥0∞) *
+    localCoarseGrainingForcingLp Q n s1 s p g ≤ (5 : ℝ≥0∞) * (3 ^ d : ℝ≥0∞) *
         ENNReal.ofReal ((s2.1 - s.1)⁻¹) *
         ENNReal.ofReal (Real.rpow 3 (s2.1 * (n : ℝ))) *
         cubeEuclideanPositiveBesovOverlapESeminorm Q s2 p g := by
@@ -2427,39 +2422,31 @@ private theorem localCoarseGrainingForcingLp_le_of_sharp_local
   have htail : ∑' j : ℕ, w j ≤ ENNReal.ofReal D⁻¹ := by
     dsimp [w, D]
     exact forcing_outer_tsum_le_discount hdelta hbeta hr
-  have htail_root :
-      (∑' j : ℕ, w j) ^ r⁻¹ ≤
-      ENNReal.ofReal (Real.rpow D (-1 / r)) :=
+  have htail_root : (∑' j : ℕ, w j) ^ r⁻¹ ≤ ENNReal.ofReal (Real.rpow D (-1 / r)) :=
     forcingGeometricTailRoot_le_discountPower w hr hDpos htail
-  have hlocal' : ∀ j : ℕ,
-      descendantsAtScaleENNAverage Q (n - (j : ℤ)) (fun R =>
+  have hlocal' : ∀ j : ℕ, descendantsAtScaleENNAverage Q (n - (j : ℤ)) (fun R =>
           (ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.1 g)) ^ r) ≤
-        A ^ r *
-          ENNReal.ofReal (Real.rpow 3 (s2.1 * r * ((n : ℝ) - (j : ℝ)))) *
+        A ^ r * ENNReal.ofReal (Real.rpow 3 (s2.1 * r * ((n : ℝ) - (j : ℝ)))) *
           descendantsAtScaleENNAverage Q (n - (j : ℤ))
             (fun R => cubeEuclideanPositiveBesovDisjointPowerEnergy R s2 p g) := by
     intro j
     simpa only [r, Int.cast_sub, Int.cast_natCast] using hlocal j
   have hS : S ^ r = ENNReal.ofReal (Real.rpow 3 (s2.1 * r * (n : ℝ))) := by
     dsimp [S]
-    rw [ENNReal.ofReal_rpow_of_nonneg
-      (Real.rpow_nonneg (by norm_num) _) hr.le]
+    rw [ENNReal.ofReal_rpow_of_nonneg (Real.rpow_nonneg (by norm_num) _) hr.le]
     congr 1
     calc
-      Real.rpow (Real.rpow 3 (s2.1 * (n : ℝ))) r =
-          Real.rpow 3 ((s2.1 * (n : ℝ)) * r) :=
+      Real.rpow (Real.rpow 3 (s2.1 * (n : ℝ))) r = Real.rpow 3 ((s2.1 * (n : ℝ)) * r) :=
         (Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 3) _ _).symm
       _ = Real.rpow 3 (s2.1 * r * (n : ℝ)) := by
         congr 1
         ring
   let h0 : ℕ := Int.toNat (Q.scale - n)
   let G : ℕ → ℝ≥0∞ := fun m =>
-    ENNReal.ofReal (Real.rpow 3
-      (-(s2.1 * r * (((Q.scale - ((m : ℕ) : ℤ) : ℤ) : ℝ))))) *
+    ENNReal.ofReal (Real.rpow 3 (-(s2.1 * r * (((Q.scale - ((m : ℕ) : ℤ) : ℤ) : ℝ))))) *
       cubeEuclideanPositiveBesovDisjointDepthPower Q p g m
   let F : ℕ → ℝ≥0∞ := fun m => G (h0 + m)
-  have hparent (j : ℕ) :
-      descendantsAtScaleENNAverage Q (n - (j : ℤ))
+  have hparent (j : ℕ) : descendantsAtScaleENNAverage Q (n - (j : ℤ))
         (fun R => cubeEuclideanPositiveBesovDisjointPowerEnergy R s2 p g) =
       ∑' l : ℕ, F (j + l) := by
     rw [descendantsAtScale_disjointPowerEnergy_eq_shifted_parentTail Q n hn j s2 p g]
@@ -2470,51 +2457,39 @@ private theorem localCoarseGrainingForcingLp_le_of_sharp_local
       _ = E := by
         dsimp [G, E]
         rfl
-  have hseries :
-      ∑' j : ℕ, w j *
-        descendantsAtScaleENNAverage Q (n - (j : ℤ))
+  have hseries : ∑' j : ℕ, w j * descendantsAtScaleENNAverage Q (n - (j : ℤ))
           (fun R => cubeEuclideanPositiveBesovDisjointPowerEnergy R s2 p g) ≤
         (∑' j : ℕ, w j) * E := by
     calc
-      ∑' j : ℕ, w j *
-          descendantsAtScaleENNAverage Q (n - (j : ℤ))
+      ∑' j : ℕ, w j * descendantsAtScaleENNAverage Q (n - (j : ℤ))
             (fun R => cubeEuclideanPositiveBesovDisjointPowerEnergy R s2 p g) =
           ∑' j : ℕ, w j * ∑' l : ℕ, F (j + l) := by
             apply tsum_congr
             intro j
             rw [hparent]
-      _ ≤ (∑' j : ℕ, w j) * ∑' m : ℕ, F m :=
-        ENNReal_tsum_mul_shifted_tsum_le w F
-      _ ≤ (∑' j : ℕ, w j) * E :=
-        mul_le_mul_right hF_tail _
+      _ ≤ (∑' j : ℕ, w j) * ∑' m : ℕ, F m := ENNReal_tsum_mul_shifted_tsum_le w F
+      _ ≤ (∑' j : ℕ, w j) * E := mul_le_mul_right hF_tail _
   have hpower : localCoarseGrainingForcingPowerEnergy Q n s1 s p g ≤
       A ^ r * S ^ r * (∑' j : ℕ, w j) * E := by
     unfold localCoarseGrainingForcingPowerEnergy
     calc
-      ∑' j : ℕ, ENNReal.ofReal
-          (Real.rpow 3 (-(s.1 - s1.1) * r * (j : ℝ))) *
+      ∑' j : ℕ, ENNReal.ofReal (Real.rpow 3 (-(s.1 - s1.1) * r * (j : ℝ))) *
           descendantsAtScaleENNAverage Q (n - (j : ℤ)) (fun R =>
             (ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.1 g)) ^ r) ≤
-          ∑' j : ℕ, ENNReal.ofReal
-            (Real.rpow 3 (-(s.1 - s1.1) * r * (j : ℝ))) *
-            (A ^ r * ENNReal.ofReal
-              (Real.rpow 3 (s2.1 * r * ((n : ℝ) - (j : ℝ)))) *
+          ∑' j : ℕ, ENNReal.ofReal (Real.rpow 3 (-(s.1 - s1.1) * r * (j : ℝ))) *
+            (A ^ r * ENNReal.ofReal (Real.rpow 3 (s2.1 * r * ((n : ℝ) - (j : ℝ)))) *
               descendantsAtScaleENNAverage Q (n - (j : ℤ))
                 (fun R => cubeEuclideanPositiveBesovDisjointPowerEnergy R s2 p g)) := by
               apply tsum_le_tsum
               intro j
               exact mul_le_mul_right (hlocal' j) _
-      _ = ∑' j : ℕ, A ^ r * S ^ r * w j *
-          descendantsAtScaleENNAverage Q (n - (j : ℤ))
+      _ = ∑' j : ℕ, A ^ r * S ^ r * w j * descendantsAtScaleENNAverage Q (n - (j : ℤ))
             (fun R => cubeEuclideanPositiveBesovDisjointPowerEnergy R s2 p g) := by
               apply tsum_congr
               intro j
               calc
-                _ = A ^ r *
-                    (ENNReal.ofReal (Real.rpow 3
-                      (-(s.1 - s1.1) * r * (j : ℝ))) *
-                    ENNReal.ofReal (Real.rpow 3
-                      (s2.1 * r * ((n : ℝ) - (j : ℝ))))) *
+                _ = A ^ r * (ENNReal.ofReal (Real.rpow 3 (-(s.1 - s1.1) * r * (j : ℝ))) *
+                    ENNReal.ofReal (Real.rpow 3 (s2.1 * r * ((n : ℝ) - (j : ℝ))))) *
                     descendantsAtScaleENNAverage Q (n - (j : ℤ))
                       (fun R => cubeEuclideanPositiveBesovDisjointPowerEnergy R s2 p g) := by
                         ring

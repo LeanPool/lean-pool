@@ -396,109 +396,75 @@ the adapted cells of the homogenized matrix, not the `L²` estimate
 former by a separate duality argument, which is not carried out here.  The
 large-scale energy estimate and the first-order approximation are stated on the
 ellipsoids `E_r` of `e.homogenized.ellipsoids`. -/
-theorem uniform_homogenization_of_polynomial_homogenization (d : ℕ) (hd : 2 ≤ d) :
-    ∃ (κ C : ℝ) (C₀ : ℝ → ℝ → ℝ → ℝ) (C₁ : ℝ → ℝ),
-      0 < κ ∧ 0 < C ∧ (∀ s₀ ρ Rad : ℝ, 0 < C₀ s₀ ρ Rad) ∧ (∀ ϑ : ℝ, 0 < C₁ ϑ) ∧
-      ∀ lam Lam : ℝ, 0 < lam → lam ≤ 1 → 1 ≤ Lam →
-        ∀ P : Measure (CoeffSpace d), IsProbabilityMeasure P →
-          HCPoly.Frozen.IsStationaryLaw P → HCPoly.Frozen.IsUnitRangeLaw P →
-          (∀ᵐ a ∂P, ∀ᵐ x ∂volume, IsEllipticMatrix lam Lam (a.1 x)) →
-          ∃ (abar : Mat d) (X : CoeffSpace d → ℝ)
-            (Phi : Vec d → CoeffSpace d → Vec d → ℝ)
-            (gradPhi : Vec d → CoeffSpace d → Vec d → Vec d),
-            Measurable X ∧
-            (∀ a, 1 ≤ X a) ∧
-            (∀ (c : ℝ) (e e' : Vec d) (a : CoeffSpace d),
-              gradPhi (c • e + e') a
-                =ᵐ[volume] fun x => c • gradPhi e a x + gradPhi e' a x) ∧
-            (∀ (z : Fin d → ℤ) (e : Vec d) (a : CoeffSpace d),
-              gradPhi e (translateCoeff z a)
-                =ᵐ[volume] fun x => gradPhi e a (x + Source.AKL.intTranslation z)) ∧
-            (∀ t : ℝ, 1 ≤ t →
-              P.real {a | C * (2 + Lam / lam) ^ C * t ≤ X a} ≤
-                Real.exp (-(t ^ (d : ℝ)))) ∧
-            (∀ x : Vec d, x ≠ 0 → 0 < vecDot x (matVecMul (symmPart abar) x)) ∧
-            ∃ Ωend : Set (CoeffSpace d),
-              MeasurableSet Ωend ∧
-              P.real Ωend = 1 ∧
-              (∀ z : Fin d → ℤ, translateCoeff z ⁻¹' Ωend = Ωend) ∧
-              (∀ s₀ : ℝ, s₀ ∈ Set.Ico (1 / 4 : ℝ) (1 / 2 : ℝ) →
-                  ∀ (ρ Rad : ℝ) (U : Set (Vec d)),
-                    (∃ j : ℤ, ∃ z : Vec d,
-                      U = (fun x : Vec d =>
+theorem uniform_homogenization_of_polynomial_homogenization (d : ℕ) (hd : 2 ≤ d) : ∃ (κ C : ℝ) (C₀
+    : ℝ → ℝ → ℝ → ℝ) (C₁ : ℝ → ℝ), 0 < κ ∧ 0 < C ∧ (∀ s₀ ρ Rad : ℝ, 0 < C₀ s₀ ρ Rad) ∧ (∀ ϑ : ℝ, 0
+    < C₁ ϑ) ∧ ∀ lam Lam : ℝ, 0 < lam → lam ≤ 1 → 1 ≤ Lam → ∀ P : Measure (CoeffSpace d),
+    IsProbabilityMeasure P → HCPoly.Frozen.IsStationaryLaw P → HCPoly.Frozen.IsUnitRangeLaw P →
+    (∀ᵐ a ∂P, ∀ᵐ x ∂volume, IsEllipticMatrix lam Lam (a.1 x)) → ∃ (abar : Mat d) (X : CoeffSpace d
+    → ℝ) (Phi : Vec d → CoeffSpace d → Vec d → ℝ) (gradPhi : Vec d → CoeffSpace d → Vec d → Vec
+    d), Measurable X ∧ (∀ a, 1 ≤ X a) ∧ (∀ (c : ℝ) (e e' : Vec d) (a : CoeffSpace d), gradPhi (c •
+    e + e') a =ᵐ[volume] fun x => c • gradPhi e a x + gradPhi e' a x) ∧ (∀ (z : Fin d → ℤ) (e :
+    Vec d) (a : CoeffSpace d), gradPhi e (translateCoeff z a) =ᵐ[volume] fun x => gradPhi e a (x +
+    Source.AKL.intTranslation z)) ∧ (∀ t : ℝ, 1 ≤ t → P.real {a | C * (2 + Lam / lam) ^ C * t ≤ X
+    a} ≤ Real.exp (-(t ^ (d : ℝ)))) ∧ (∀ x : Vec d, x ≠ 0 → 0 < vecDot x (matVecMul (symmPart
+    abar) x)) ∧ ∃ Ωend : Set (CoeffSpace d), MeasurableSet Ωend ∧ P.real Ωend = 1 ∧ (∀ z : Fin d →
+    ℤ, translateCoeff z ⁻¹' Ωend = Ωend) ∧ (∀ s₀ : ℝ, s₀ ∈ Set.Ico (1 / 4 : ℝ) (1 / 2 : ℝ) → ∀ (ρ
+    Rad : ℝ) (U : Set (Vec d)), (∃ j : ℤ, ∃ z : Vec d, U = (fun x : Vec d =>
                         z + matVecMul (matSqrt (symmPart abar)) x) ''
                           openCubeSet (originCube d j)) →
                     HasBallSandwich (matImage ((matSqrt (symmPart abar))⁻¹) U) ρ Rad →
                     U ⊆ ellipsoid abar 1 →
                     ellipsoid abar (1 / (3 * Real.sqrt (d : ℝ))) ⊆ U →
-                      ∀ a ∈ Ωend, ∀ ε : ℝ, 0 < ε → X a ≤ ε⁻¹ →
-                        ∀ g₀ : H1Function U,
+                      ∀ a ∈ Ωend, ∀ ε : ℝ, 0 < ε → X a ≤ ε⁻¹ → ∀ g₀ : H1Function U,
                           (∃ Lg : ℝ, ∀ᵐ x ∂volume.restrict U,
                             |g₀.toFun x| + Real.sqrt (vecNormSq (g₀.grad x)) ≤ Lg) →
                           hsNormSq U s₀ g₀.grad ≠ ⊤ →
-                          ∀ h : H1Function U,
-                            MemAffineH10 U g₀ h →
+                          ∀ h : H1Function U, MemAffineH10 U g₀ h →
                             IsWeakSolutionOn (fun _ => abar) U h.grad →
                             ∀ (uFun : Vec d → ℝ) (uGrad : Vec d → Vec d),
-                              MemH1a0 (scaledCoeff ε a) U
-                                (fun x => uFun x - g₀.toFun x)
+                              MemH1a0 (scaledCoeff ε a) U (fun x => uFun x - g₀.toFun x)
                                 (fun x => uGrad x - g₀.grad x) →
                               IsWeakSolutionOn (scaledCoeff ε a) U uGrad →
-                              negSobolevNorm U s₀
-                                  (fun x => matVecMul (matSqrt (symmPart abar))
+                              negSobolevNorm U s₀ (fun x => matVecMul (matSqrt (symmPart abar))
                                     (uGrad x - h.grad x)) +
                                 negSobolevNorm U s₀
                                   (fun x => matVecMul (matSqrt (symmPart abar))⁻¹
-                                    (matVecMul (scaledCoeff ε a x - skewPart abar)
-                                        (uGrad x) -
+                                    (matVecMul (scaledCoeff ε a x - skewPart abar) (uGrad x) -
                                       matVecMul (symmPart abar) (h.grad x))) ≤
-                                ENNReal.ofReal (C₀ s₀ ρ Rad * (ε * X a) ^ κ) *
-                                  hsNormSq U s₀
+                                ENNReal.ofReal (C₀ s₀ ρ Rad * (ε * X a) ^ κ) * hsNormSq U s₀
                                     (fun x => matVecMul (matSqrt (symmPart abar))
                                       (g₀.grad x)) ^ (1 / 2 : ℝ)) ∧
-              (∀ a ∈ Ωend, ∀ e : Vec d,
-                HasWeakGradientOn Set.univ (Phi e a) (gradPhi e a) ∧
-                  IsWeakSolutionOn (fun x => a.1 x) Set.univ
-                    (fun x => e + gradPhi e a x)) ∧
-              (∀ a ∈ Ωend, ∀ e : Vec d, ∀ r : ℝ, X a ≤ r →
-                ENNReal.ofReal r⁻¹ *
+              (∀ a ∈ Ωend, ∀ e : Vec d, HasWeakGradientOn Set.univ (Phi e a) (gradPhi e a) ∧
+                  IsWeakSolutionOn (fun x => a.1 x) Set.univ (fun x => e + gradPhi e a x)) ∧
+              (∀ a ∈ Ωend, ∀ e : Vec d, ∀ r : ℝ, X a ≤ r → ENNReal.ofReal r⁻¹ *
                     negOneNorm (ellipsoid abar r)
                       (fun x => matVecMul (matSqrt (symmPart abar)) (gradPhi e a x)) +
-                  ENNReal.ofReal r⁻¹ *
-                    negOneNorm (ellipsoid abar r)
+                  ENNReal.ofReal r⁻¹ * negOneNorm (ellipsoid abar r)
                       (fun x => matVecMul (matSqrt (symmPart abar))⁻¹
                         (matVecMul (a.1 x - skewPart abar) (e + gradPhi e a x) -
                           matVecMul (symmPart abar) e)) ≤
-                  ENNReal.ofReal
-                    (C * Real.sqrt (vecDot e (matVecMul (symmPart abar) e)) *
+                  ENNReal.ofReal (C * Real.sqrt (vecDot e (matVecMul (symmPart abar) e)) *
                       (r / X a) ^ (-κ))) ∧
               (∀ a ∈ Ωend, ∀ ϑ : ℝ, ϑ ∈ Set.Ioo (0 : ℝ) 1 →
                 (∀ (v : Vec d → ℝ) (Dv : Vec d → Vec d),
                   MemLiouvilleClass (fun x => a.1 x) ϑ v Dv →
-                  ∃ (e : Vec d) (c : ℝ),
-                    v =ᵐ[volume] fun x => vecDot e x + Phi e a x + c) ∧
-                (∀ (e : Vec d) (c : ℝ),
-                  MemLiouvilleClass (fun x => a.1 x) ϑ
-                    (fun x => vecDot e x + Phi e a x + c)
-                    (fun x => e + gradPhi e a x))) ∧
-              (∀ a ∈ Ωend, ∀ R : ℝ, X a ≤ R →
-                ∀ (u : Vec d → ℝ) (Du : Vec d → Vec d),
+                  ∃ (e : Vec d) (c : ℝ), v =ᵐ[volume] fun x => vecDot e x + Phi e a x + c) ∧
+                (∀ (e : Vec d) (c : ℝ), MemLiouvilleClass (fun x => a.1 x) ϑ
+                    (fun x => vecDot e x + Phi e a x + c) (fun x => e + gradPhi e a x))) ∧
+              (∀ a ∈ Ωend, ∀ R : ℝ, X a ≤ R → ∀ (u : Vec d → ℝ) (Du : Vec d → Vec d),
                   MemH1a (fun x => a.1 x) (ellipsoid abar R) u Du →
                   IsWeakSolutionOn (fun x => a.1 x) (ellipsoid abar R) Du →
                   (∀ r : ℝ, r ∈ Set.Icc (X a) R →
-                    weightedGradNorm (fun x => a.1 x) (ellipsoid abar r) Du ≤
-                      ENNReal.ofReal C *
+                    weightedGradNorm (fun x => a.1 x) (ellipsoid abar r) Du ≤ ENNReal.ofReal C *
                         weightedGradNorm (fun x => a.1 x) (ellipsoid abar R) Du) ∧
-                  (∀ ϑ : ℝ, ϑ ∈ Set.Ioo (0 : ℝ) 1 →
-                    ∃ e : Vec d, ∀ r : ℝ, r ∈ Set.Icc (X a) R →
+                  (∀ ϑ : ℝ, ϑ ∈ Set.Ioo (0 : ℝ) 1 → ∃ e : Vec d, ∀ r : ℝ, r ∈ Set.Icc (X a) R →
                       weightedGradNorm (fun x => a.1 x) (ellipsoid abar r)
                           (fun x => Du x - (e + gradPhi e a x)) ≤
                         ENNReal.ofReal (C₁ ϑ * (r / R) ^ ϑ) *
                           weightedGradNorm (fun x => a.1 x) (ellipsoid abar R) Du)) := by
   classical
   have : NeZero d := ⟨by omega⟩
-  obtain ⟨cd, C₀, hcd, hC₀pos, hT1⟩ :=
-    HCPoly.Frozen.polynomial_homogenization_random_source d hd
+  obtain ⟨cd, C₀, hcd, hC₀pos, hT1⟩ := HCPoly.Frozen.polynomial_homogenization_random_source d hd
   obtain ⟨CT, cSrc, κ, C₁, hCT, hcSrc, hκ, hC₁pos, hmain⟩ :=
     hT1 0 (Set.mem_Ico.2 ⟨le_rfl, one_pos⟩)
   set cAbs : ℝ := min cd (cSrc ^ d)
@@ -529,8 +495,7 @@ theorem uniform_homogenization_of_polynomial_homogenization (d : ℕ) (hd : 2 �
       have := zero_le_aspectRatio_uniformRefBlock (d := d) hlam Lam
       linarith only [this]
     have hpow : ((2 + Lam / lam) ^ (4 : ℕ)) ^ CT = (2 + Lam / lam) ^ ((4 : ℝ) * CT) := by
-      rw [← Real.rpow_natCast (2 + Lam / lam) 4,
-        ← Real.rpow_mul (by linarith only [hbase1])]
+      rw [← Real.rpow_natCast (2 + Lam / lam) 4, ← Real.rpow_mul (by linarith only [hbase1])]
       norm_num
     have hexp : (2 + Lam / lam) ^ ((4 : ℝ) * CT) ≤ (2 + Lam / lam) ^ Cout :=
       Real.rpow_le_rpow_of_exponent_le hbase1 (by
@@ -541,8 +506,7 @@ theorem uniform_homogenization_of_polynomial_homogenization (d : ℕ) (hd : 2 �
       _ = (2 + Lam / lam) ^ ((4 : ℝ) * CT) := hpow
       _ ≤ (2 + Lam / lam) ^ Cout := hexp
   -- the collapsed tail
-  have htail' : ∀ t : ℝ, 1 ≤ t →
-      P.real {a | Cout * (2 + Lam / lam) ^ Cout * t ≤ X a} ≤
+  have htail' : ∀ t : ℝ, 1 ≤ t → P.real {a | Cout * (2 + Lam / lam) ^ Cout * t ≤ X a} ≤
         Real.exp (-(t ^ (d : ℝ))) := by
     intro s hs
     have hs0 : (0 : ℝ) ≤ s := le_trans zero_le_one hs
@@ -558,8 +522,7 @@ theorem uniform_homogenization_of_polynomial_homogenization (d : ℕ) (hd : 2 �
         mul_le_mul (le_max_left _ _) hLbound (by linarith only [hLpoly1])
           (le_trans (by positivity) (le_max_left _ _))
       calc CT * Lpoly * (dilation * s) = CT * dilation * Lpoly * s := by ring
-        _ ≤ Cout * (2 + Lam / lam) ^ Cout * s :=
-            mul_le_mul_of_nonneg_right hprod hs0
+        _ ≤ Cout * (2 + Lam / lam) ^ Cout * s := mul_le_mul_of_nonneg_right hprod hs0
     have hmono := measureReal_mono (μ := P) hsubset
     have hT := htail (dilation * s) hu1
     simp only [mul_zero, sub_zero] at hT
@@ -577,8 +540,7 @@ theorem uniform_homogenization_of_polynomial_homogenization (d : ℕ) (hd : 2 �
       have hneg : -(cSrc ^ d) ≤ -cAbs := neg_le_neg (min_le_right _ _)
       calc -(cSrc ^ d * (dilation * s) ^ (d : ℝ))
           = -(cSrc ^ d) * (dilation * s) ^ (d : ℝ) := by ring
-        _ ≤ -cAbs * (dilation * s) ^ (d : ℝ) :=
-            mul_le_mul_of_nonneg_right hneg hupow
+        _ ≤ -cAbs * (dilation * s) ^ (d : ℝ) := mul_le_mul_of_nonneg_right hneg hupow
     have hdpow : (dilation * s) ^ (d : ℝ) = dilation ^ (d : ℝ) * s ^ (d : ℝ) :=
       Real.mul_rpow hdil0 hs0
     have hdilpow : dilation ≤ dilation ^ (d : ℝ) := by
@@ -604,8 +566,7 @@ theorem uniform_homogenization_of_polynomial_homogenization (d : ℕ) (hd : 2 �
     have hfinal : 2 * Real.exp (-cAbs * (dilation * s) ^ (d : ℝ)) ≤
         Real.exp (-(s ^ (d : ℝ))) := by
       rw [hdpow]
-      calc 2 * Real.exp (-cAbs * (dilation ^ (d : ℝ) * s ^ (d : ℝ)))
-          = Real.exp (Real.log 2) *
+      calc 2 * Real.exp (-cAbs * (dilation ^ (d : ℝ) * s ^ (d : ℝ))) = Real.exp (Real.log 2) *
               Real.exp (-cAbs * (dilation ^ (d : ℝ) * s ^ (d : ℝ))) := by
             rw [Real.exp_log two_pos]
         _ = Real.exp (Real.log 2 + -cAbs * (dilation ^ (d : ℝ) * s ^ (d : ℝ))) :=
@@ -615,8 +576,7 @@ theorem uniform_homogenization_of_polynomial_homogenization (d : ℕ) (hd : 2 �
         ≤ P.real {a | CT * Lpoly * (dilation * s) ≤ X a} := hmono
       _ ≤ Real.exp (-cd * (dilation * s) ^ (d : ℝ)) +
             (uniformGauge d (cSrc * (dilation * s)))⁻¹ := hT
-      _ ≤ 2 * Real.exp (-cAbs * (dilation * s) ^ (d : ℝ)) := by
-          linarith only [hterm1, hterm2]
+      _ ≤ 2 * Real.exp (-cAbs * (dilation * s) ^ (d : ℝ)) := by linarith only [hterm1, hterm2]
       _ ≤ Real.exp (-(s ^ (d : ℝ))) := hfinal
   have hCTle : CT ≤ Cout :=
     le_trans (by linarith only [hCT]) (le_max_right (CT * dilation) (4 * CT))
@@ -628,8 +588,7 @@ theorem uniform_homogenization_of_polynomial_homogenization (d : ℕ) (hd : 2 �
     have hroot : 0 ≤ Real.sqrt (vecDot e (matVecMul (symmPart abar) e)) := Real.sqrt_nonneg _
     have hratio : 0 ≤ (r / X a) ^ (-κ) :=
       Real.rpow_nonneg (div_nonneg (by linarith only [hXa, hr]) (by linarith only [hXa])) _
-    exact mul_le_mul_of_nonneg_right
-      (mul_le_mul_of_nonneg_right hCTle hroot) hratio
+    exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hCTle hroot) hratio
   · intro a ha R hRle u Du hmem hsol
     obtain ⟨hen, happ⟩ := hreg a ha R hRle u Du hmem hsol
     refine ⟨fun r hrmem => le_trans (hen r hrmem) ?_, happ⟩

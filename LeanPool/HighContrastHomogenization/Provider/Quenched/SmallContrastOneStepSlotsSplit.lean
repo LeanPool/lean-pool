@@ -100,24 +100,15 @@ theorem exists_one_step_with_slots_of_block_at_level_conv_split (d : ℕ) (hd : 
       (∀ k : ℤ, lAl ≤ k → k ≤ t →
         hatExcessAt P (roundedGrid lAl mAl) k ≤ delta) →
       ∀ {Csub : ℝ}, 0 < Csub →
-      (∀ (j' p' : ℤ), lAl ≤ j' → j' ≤ p' →
-        ∃ Z : Finset (Fin d → ℤ),
-          (↑Z : Set (Fin d → ℤ)) =
+      (∀ (j' p' : ℤ), lAl ≤ j' → j' ≤ p' → ∃ Z : Finset (Fin d → ℤ), (↑Z : Set (Fin d → ℤ)) =
               {w | adaptedCellCenter (roundedGrid lAl mAl) j' w ∈
                 adaptedCell (roundedGrid lAl mAl) p'} ∧
             Z.card = 3 ^ (d * (p' - j').toNat) ∧ Z.Nonempty ∧
-            lqSchattenSize P 2
-                (fun a ↦ blockSub
-                  (ofFullBlockMat ((Z.card : ℝ)⁻¹ •
-                    ∑ w ∈ Z,
-                      toFullBlockMat
-                        (coarseBlock
-                          (adaptedCellAt (roundedGrid lAl mAl) j' w) a)))
+            lqSchattenSize P 2 (fun a ↦ blockSub (ofFullBlockMat ((Z.card : ℝ)⁻¹ • ∑ w ∈ Z,
+                      toFullBlockMat (coarseBlock (adaptedCellAt (roundedGrid lAl mAl) j' w) a)))
                   (adaptedMean P (roundedGrid lAl mAl) j'))
                   (adaptedMean P (roundedGrid lAl mAl) p') ≤
-              ENNReal.ofReal
-                  (Csub * (Z.card : ℝ) ^ (-(2 : ℝ)⁻¹)) *
-                lqSchattenSize P 2
+              ENNReal.ofReal (Csub * (Z.card : ℝ) ^ (-(2 : ℝ)⁻¹)) * lqSchattenSize P 2
                   (fun a ↦ blockSub
                     (coarseBlock (adaptedCell (roundedGrid lAl mAl) j') a)
                     (adaptedMean P (roundedGrid lAl mAl) j'))
@@ -136,9 +127,7 @@ theorem exists_one_step_with_slots_of_block_at_level_conv_split (d : ℕ) (hd : 
         BlockMatLoewnerLE
           (adaptedMean P (roundedGrid lAl mAl) (t - (j : ℤ))) F) →
       ∀ {kapE : ℝ}, 1 ≤ kapE →
-      (∀ X : BlockVec d,
-        blockVecDot X (blockMatVecMul E X) ≤
-          kapE * blockVecDot X
+      (∀ X : BlockVec d, blockVecDot X (blockMatVecMul E X) ≤ kapE * blockVecDot X
             (blockMatVecMul (adaptedMean P (roundedGrid lAl mAl) t) X)) →
       ∀ {R lev : ℝ}, 1 ≤ R → 1 ≤ lev →
       (∀ᵐ a ∂P,
