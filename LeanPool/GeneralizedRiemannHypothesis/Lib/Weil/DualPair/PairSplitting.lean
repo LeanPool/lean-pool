@@ -77,7 +77,7 @@ lemma Space.theta_omega_ratEmbed [WeilData E] (γ : U V.J) f
     by_contra; suffices boxProd signs_comp_refl V.vacElem
       V.neg.vacElem = 0 by simpa using congr(W.dataInner $this $this)
     ext; choose z a _ using ((unitary E).subtype_injective.tendsto_cofinite.eventually (.all
-      (![1, γ] ·|>.1.1ᴴ.finite_spectrum))).exists.imp fun _ h ↦ (h ·|>.mul V.isUnit_J)
+      (![1, γ] ·|>.val.1ᴴ.finite_spectrum))).exists.imp fun _ h ↦ (h ·|>.mul V.isUnit_J)
     let D i : W.Splitting (stdSpace E Empty) n := by
       use -fromRows (a i).inv (z.val • (a i).inv), fromRows (![1, γ] i) 1, 0, ?_, ?_,
         .trans ?_ (a i).val_inv <;> simp [*, W, sub_mul, two_mul, smul_smul, ← Algebra.smul_def,

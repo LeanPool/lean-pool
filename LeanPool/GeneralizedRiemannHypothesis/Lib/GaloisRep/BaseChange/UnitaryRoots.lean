@@ -45,7 +45,7 @@ lemma IsStep.exists_selfAdjoint_of_norm [NumberField E] [IsCMField E] [Algebra E
   let K := fixedField (zpowers g)
   algebraize [Ω.fieldEmb L, (Ω.fieldEmb L).comp (algebraMap E L),
     (Ω.fieldEmb L).comp (algebraMap E' L)]
-  lift x to K using (smul_eq_self_of_mem_zpowers ·.2 hx)
+  lift x to K using (smul_eq_self_of_mem_zpowers ·.property hx)
   rcases IsScalarTower.to₁₂₄ E E' L Ω, @id (IsGalois K L) (of_fixed_field ..),
     (subgroupEquivAlgEquiv _).isCyclic.1 (isCyclic_zpowers g), isCMField_of_forall_exists_conj E
     fun y : K ↦ ⟨⟨_, fun a ↦ (map_star_CM a.val.toRingHom y).trans (congrArg _ (y.property a))⟩,
@@ -64,11 +64,11 @@ lemma IsStep.exists_selfAdjoint_of_norm [NumberField E] [IsCMField E] [Algebra E
     ..).2 (by simpa [← (((adeleNorm E K).comp (adeleNorm K L)).ext adeleNorm_adeleNorm),
     isTotallyPositive_of_isTotallyComplex, ← hμ.apply_norm_eq_one_iff, hμ.apply_principal,
     map_adeleNorm_principalIdele, units_map_adeleNorm_star, eq_inv_mul_of_mul_eq e] using
-    hu)) ⟨_, ·, rfl⟩)⟩ (algHom ..) (forall_eq.2 (f.commutes' x))) ⟨⟩)
+    hu)) ⟨_, ·, rfl⟩)⟩ (algHom ..) (forall_eq.2 (f.commutes x))) ⟨⟩)
   have ⟨k, H⟩ : (s * star s / u).map (adeleNorm ..) ∈ principalIdele.range :=
     ⟨y / (a * c * star c), by simp [div_eq_div_iff_mul_eq_mul, e, Units.ext_iff]; ring⟩
   obtain ⟨z, rfl⟩ :=
-    hasse_norm k (congr($H.1 ·) ▸ adeleNorm_mem_closure) (isTotallyPositive_of_isTotallyComplex _)
+    hasse_norm k (congr($H.val ·) ▸ adeleNorm_mem_closure) (isTotallyPositive_of_isTotallyComplex _)
   exact ⟨z, (hilbert90_finite_idele (u := ↑(principalIdele z / _)) (by
     erw [prod_range, ← nm, ← Units.coe_map, map_div, ← H, map_adeleNorm_principalIdele]; simp)).imp
     fun _ ↦ .imp_right (by nth_rw 1 [← ·]; simp [IsSelfAdjoint, division_def]; ring)⟩
