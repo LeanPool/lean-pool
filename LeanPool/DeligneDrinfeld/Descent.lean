@@ -63,13 +63,16 @@ open scoped TensorProduct
 open AssociativeElimination UniversalEmbedding
 attribute [local instance] LieRing.ofAssociativeRing
 variable {M N : Type*} [LieRing M] [LieAlgebra ℚ M] [LieRing N] [LieAlgebra ℚ N]
+/-- Extension of scalars from the rationals to the reals by tensor product. -/
 abbrev T (M : Type*) [AddCommGroup M] [Module ℚ M] := ℝ ⊗[ℚ] M
+/-- The canonical Lie map sending a rational element to its tensor with one. -/
 def one : M →ₗ⁅ℚ⁆ T M where
   toLinearMap := TensorProduct.mk ℚ ℝ M 1
   map_lie' := by
     intro a b
     change 1 ⊗ₜ[ℚ] ⁅a,b⁆=⁅(1:ℝ) ⊗ₜ[ℚ] a,(1:ℝ) ⊗ₜ[ℚ] b⁆
     rw [LieAlgebra.ExtendScalars.bracket_tmul,one_mul]
+/-- The real Lie homomorphism obtained by extending a rational Lie homomorphism linearly. -/
 def base (f : M →ₗ⁅ℚ⁆ N) : T M →ₗ⁅ℝ⁆ T N where
   toLinearMap := f.toLinearMap.baseChange ℝ
   map_lie' := by
@@ -87,6 +90,9 @@ def base (f : M →ₗ⁅ℚ⁆ N) : T M →ₗ⁅ℝ⁆ T N where
     | add a b ha hb => simp only [add_lie,map_add,ha,hb]
 @[simp] theorem base_tmul (f : M →ₗ⁅ℚ⁆ N) (s : ℝ) (p : M) : base f (s ⊗ₜ[ℚ] p)=s ⊗ₜ[ℚ] f p := rfl
 variable {α : Type*}
+/-- The map from the real free Lie algebra taking each generator to the corresponding rational
+generator tensored with one.
+-/
 def free : FreeLieAlgebra ℝ α →ₗ⁅ℝ⁆ T (FreeLieAlgebra ℚ α) :=
   FreeLieAlgebra.lift ℝ (fun a => 1 ⊗ₜ[ℚ] FreeLieAlgebra.of ℚ a)
 @[simp] theorem free_of (a : α) : free (FreeLieAlgebra.of ℝ a)=1 ⊗ₜ[ℚ] FreeLieAlgebra.of ℚ a :=
@@ -109,8 +115,10 @@ theorem tree_coefficient (t : UniversalEmbedding.Tree α) (w : FreeMonoid α) :
     IntegralBaseChange.embed_lie,
     IntegralBaseChange.words_coeff,IntegralBaseChange.words_coeff]
   simp
+/-- The linear functional extracting a word coefficient from the rational associative image. -/
 def coefficient (w : FreeMonoid α) : FreeLieAlgebra ℚ α →ₗ[ℚ] ℚ :=
   (Finsupp.lapply w).comp ((MonoidAlgebra.coeffLinearEquiv ℚ).toLinearMap.comp embed.toLinearMap)
+/-- The real scalar extension of the rational word coefficient functional. -/
 def realCoefficient (w : FreeMonoid α) : T (FreeLieAlgebra ℚ α) →ₗ[ℝ] ℝ :=
   TensorProduct.AlgebraTensorModule.lift (LinearMap.smulRight (LinearMap.id : ℝ →ₗ[ℝ] ℝ)
     ((Algebra.linearMap ℚ ℝ).comp (coefficient w)))
@@ -139,6 +147,7 @@ theorem realCoefficient_tensor (w : FreeMonoid α) (u : T (FreeLieAlgebra ℚ α
 end
 
 open scoped TensorProduct
+/-- The comparison into the scalar extension of the rational four-strand braid Lie algebra. -/
 def realT4 : RealDeligneDrinfeld.T4 →ₗ⁅ℝ⁆ T T4 :=
   RealDeligneDrinfeld.T4Universal.lift (fun i j => one (t i j))
     (fun i j => congrArg one (t_comm i j)) (fun i => by rw [t_self,map_zero])
@@ -159,8 +168,11 @@ theorem eval_natural {M : Type*} [LieRing M] [LieAlgebra ℚ M]
       | exact ha.symm
       | exact hb.symm
   exact DFunLike.congr_fun hh p
+/-- The antisymmetry test sending an element to its sum with the swapped element. -/
 def antiMap : L →ₗ[ℚ] L := LinearMap.id+(eval y x).toLinearMap
+/-- The cyclic three-term test on a rational free Lie element. -/
 def cyclicMap : L →ₗ[ℚ] L := LinearMap.id+(eval y (-x-y)).toLinearMap+(eval (-x-y) x).toLinearMap
+/-- The linear defect of the four-strand pentagon relation. -/
 def pentagonMap : L →ₗ[ℚ] T4 :=
   (eval (t 0 1) (t 1 2+t 1 3)).toLinearMap+(eval (t 0 2+t 1 2) (t 2 3)).toLinearMap-
   ((eval (t 1 2) (t 2 3)).toLinearMap+(eval (t 0 1+t 0 2) (t 1 3+t 2 3)).toLinearMap+(eval (t 0 1)
@@ -237,6 +249,7 @@ theorem tensor_prod {A B C : Type*} [AddCommGroup A] [Module ℚ A] [AddCommGrou
     | add a b ha hb => simp only [map_add,ha,hb,Prod.mk_add_mk]
   apply (TensorProduct.prodRight ℚ ℝ ℝ B C).injective
   rw [hh,hf,hg,map_zero]; rfl
+/-- The combined test for weight, antisymmetry, the three-term relation, and the pentagon. -/
 def system (n : ℕ) : L →ₗ[ℚ] (L ⧸ Ln n) × L × L × T4 :=
   (Ln n).mkQ.prod (antiMap.prod (cyclicMap.prod pentagonMap))
 theorem descend {n : ℕ} {p : RealDeligneDrinfeld.L} (hp : p ∈ RealDeligneDrinfeld.W)
@@ -262,11 +275,14 @@ end RationalScalar
 namespace BraidSix
 variable {M : Type*} [LieRing M]
 
+/-- The sum of the six chord values in a four-strand presentation. -/
 def total (a b c d e f : M) : M := a+b+c+d+e+f
 
+/-- The symmetric chord matrix with zero diagonal assembled from the six edge values. -/
 def matrix (a b c d e f : M) : Fin 4 → Fin 4 → M :=
   ![![0,a,d,f],![a,0,b,e],![d,b,0,c],![f,e,c,0]]
 
+/-- The centrality, disjointness, and three-strand conditions on a six-chord presentation. -/
 structure Relations (a b c d e f : M) : Prop where
   central : ∀ u∈({a,b,c,d,e,f}:Set M),⁅u,total a b c d e f⁆=0
   ac : ⁅a,c⁆=0
@@ -482,11 +498,17 @@ end BraidSix
 namespace T4Basic
 open BraidSix
 
+/-- The edge generator joining strands zero and one. -/
 def a : T4 := t 0 1
+/-- The edge generator joining strands one and two. -/
 def b : T4 := t 1 2
+/-- The edge generator joining strands two and three. -/
 def c : T4 := t 2 3
+/-- The edge generator joining strands zero and two. -/
 def d : T4 := t 0 2
+/-- The edge generator joining strands one and three. -/
 def e : T4 := t 1 3
+/-- The edge generator joining strands zero and three. -/
 def f : T4 := t 0 3
 
 theorem induction {P : T4 → Prop} (hz : P 0) (ht : ∀ i j, P (t i j))
@@ -626,6 +648,9 @@ namespace TangentBraid
 open FreeDerivations BraidSix
 variable {R M : Type*} [CommRing R] [LieRing M] [LieAlgebra R M]
 
+/-- The relations on the original and auxiliary evaluations needed to construct an infinitesimal
+braid action.
+-/
 structure Data (a b c d e f A B C D E H I J P Q : M) : Prop where
   base : BraidSix.Relations a b c d e f
   central : ∀ u : M,⁅total a b c d e f,u⁆=0
@@ -662,11 +687,17 @@ theorem inner_pair {a b h : M} (hab : ⁅a, b⁆ = 0) :
 theorem commute_lie {a b h : M} (ha : ⁅a, h⁆ = 0) (hb : ⁅b, h⁆ = 0) : ⁅⁅a,b⁆,h⁆=0 := by
   rw [lie_lie,ha,hb,lie_zero,lie_zero,sub_self]
 
+/-- The zero velocity of the first edge generator. -/
 def va : M := 0
+/-- The commutator giving the velocity of the second edge generator. -/
 def vb (b A : M) : M := ⁅b,A⁆
+/-- The commutator giving the velocity of the third edge generator. -/
 def vc (c D : M) : M := ⁅c,D⁆
+/-- The opposite of the second edge velocity, giving the fourth edge velocity. -/
 def vd (b A : M) : M := -⁅b,A⁆
+/-- The difference of two commutators giving the fifth edge velocity. -/
 def ve (b e A D E : M) : M := ⁅b+e,D+E⁆-⁅b,A⁆
+/-- The negative sum of the third and fifth edge velocities, giving the sixth edge velocity. -/
 def vf (b c e A D E : M) : M := -vc c D-ve b e A D E
 
 theorem vd_tangent (h : Data a b c d e f A B C D E H I J P Q) : vd b A=⁅d,A+H⁆ := by
@@ -714,11 +745,17 @@ theorem velocity_total :
   simp only [total,vb,vc,vd,vf]
   abel
 
+/-- The tangent jet of the first edge, whose velocity is zero. -/
 def ja (a : M) : Jet R M := ⟨a,0⟩
+/-- The tangent jet of the second edge with its prescribed commutator velocity. -/
 def jb (b A : M) : Jet R M := ⟨b,vb b A⟩
+/-- The tangent jet of the third edge with its prescribed commutator velocity. -/
 def jc (c D : M) : Jet R M := ⟨c,vc c D⟩
+/-- The tangent jet of the fourth edge with the negative of the second edge velocity. -/
 def jd (d b A : M) : Jet R M := ⟨d,vd b A⟩
+/-- The tangent jet of the fifth edge with the prescribed difference of commutators. -/
 def je (e b A D E : M) : Jet R M := ⟨e,ve b e A D E⟩
+/-- The tangent jet of the sixth edge with the balancing velocity. -/
 def jf (f b c e A D E : M) : Jet R M := ⟨f,vf b c e A D E⟩
 
 theorem relations (h : Data a b c d e f A B C D E H I J P Q) :
@@ -816,15 +853,25 @@ end TriangleSolutions
 namespace T4SolutionData
 open T4Basic
 
+/-- The evaluation at the first and second edge generators used in the braid comparison. -/
 def A (q : L) : T4 := eval a b q
+/-- The evaluation with the two sums of edge generators on the middle pentagon insertion. -/
 def B (q : L) : T4 := eval (a+d) (e+c) q
+/-- The evaluation at the adjacent second and third edge generators. -/
 def C (q : L) : T4 := eval b c q
+/-- The evaluation at the sum of the fourth and second edges and at the third edge. -/
 def D (q : L) : T4 := eval (d+b) c q
+/-- The evaluation at the first edge and the sum of the second and fifth edges. -/
 def E (q : L) : T4 := eval a (b+e) q
+/-- The auxiliary evaluation at the second and fourth edge generators. -/
 def H (q : L) : T4 := eval b d q
+/-- The auxiliary evaluation at the third and fifth edge generators. -/
 def I (q : L) : T4 := eval c e q
+/-- The auxiliary evaluation at the second and fifth edge generators. -/
 def J (q : L) : T4 := eval b e q
+/-- The auxiliary evaluation at the sum of the first two edges and at the fifth edge. -/
 def P (q : L) : T4 := eval (a+b) e q
+/-- The auxiliary evaluation at the fourth edge and the sum of the second and third edges. -/
 def Q (q : L) : T4 := eval d (b+c) q
 
 theorem pentagon {q : L} (hq : q ∈ W) : D q+E q=A q+B q+C q := by
@@ -874,6 +921,7 @@ namespace T4Derivation
 open T4Basic T4SolutionData FreeDerivations TangentBraid
 variable {n : ℕ} {q : L}
 
+/-- The matrix of four-strand chord generators with their assigned tangent velocities. -/
 def jets (q : L) : Fin 4 → Fin 4 → Jet ℚ T4 :=
   BraidSix.matrix (ja a) (jb b (A q)) (jc c (T4SolutionData.D q)) (jd d b (A q))
     (je e b (A q) (T4SolutionData.D q) (E q)) (jf f b c e (A q) (T4SolutionData.D q) (E q))
@@ -882,6 +930,7 @@ def jets (q : L) : Fin 4 → Fin 4 → Jet ℚ T4 :=
   rw [←matrix_t i j]
   fin_cases i <;> fin_cases j <;> rfl
 
+/-- The Lie homomorphism lifting the braid presentation into tangent jets. -/
 def lift (hq : q ∈ W) (hqn : q ∈ Ln n) (hn : 2 < n) : T4 →ₗ⁅ℚ⁆ Jet ℚ T4 :=
   T4Universal.lift (jets q) BraidSix.matrix_symm BraidSix.matrix_self
     (fun i j k l _ hik hil hjk hjl _ =>
@@ -900,6 +949,7 @@ def lift (hq : q ∈ W) (hqn : q ∈ Ln n) (hn : 2 < n) : T4 →ₗ⁅ℚ⁆ Jet
     rw [lift_t,jets_base]
   exact LieHom.congr_fun he p
 
+/-- The Lie derivation obtained by taking the velocity of the tangent lift. -/
 def derivation (hq : q ∈ W) (hqn : q ∈ Ln n) (hn : 2 < n) : LieDerivation ℚ T4 T4 where
   toFun p := (lift hq hqn hn p).velocity
   map_add' p r := by change (lift hq hqn hn (p+r)).velocity=_; rw [map_add]; rfl

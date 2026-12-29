@@ -31,6 +31,7 @@ namespace OperatorLog
 section
 open Polynomial
 
+/-- The rational polynomial giving the binomial coefficient with fixed lower index. -/
 def binom (k : ℕ) : ℚ[X] := (k.factorial : ℚ)⁻¹ • descPochhammer ℚ k
 
 @[simp] theorem binom_zero : binom 0=1 := by simp [binom]
@@ -67,9 +68,11 @@ theorem binom_coeff_one_succ (k : ℕ) : (binom (k+1)).coeff 1=(-1:ℚ)^k/(k+1) 
 
 variable {V : Type*} [AddCommGroup V] [Module ℚ V]
 
+/-- The operator polynomial interpolating the powers of `1 + T` through the nilpotent cutoff. -/
 def interpolate (N : ℕ) (T : Module.End ℚ V) (s : ℚ) : Module.End ℚ V :=
   ∑ k∈Finset.range (N+1),(binom k).eval s • T^k
 
+/-- The linear coefficient of the interpolation, giving the truncated logarithm. -/
 def logarithm (N : ℕ) (T : Module.End ℚ V) : Module.End ℚ V :=
   ∑ k∈Finset.range (N+1),(binom k).coeff 1 • T^k
 
@@ -106,6 +109,9 @@ theorem logarithm_eq (N : ℕ) (T : Module.End ℚ V) :
   rw [Finset.sum_range_succ']
   simp only [binom_coeff_one_succ,binom_zero,coeff_one,one_ne_zero,ite_false,zero_smul,add_zero]
 
+/-- The scalar polynomial obtained by evaluating the interpolated operator on a vector and
+applying a linear functional.
+-/
 def valuePolynomial (N : ℕ) (T : Module.End ℚ V) (a : V) (l : V →ₗ[ℚ] ℚ) : ℚ[X] :=
   ∑ k∈Finset.range (N+1),binom k*C (l ((T^k) a))
 
@@ -126,6 +132,9 @@ theorem polynomial_ext_nat {p q : ℚ[X]} (h : ∀ n : ℕ,p.eval (n:ℚ)=q.eval
 
 variable {W U : Type*} [AddCommGroup W] [Module ℚ W] [AddCommGroup U] [Module ℚ U]
 
+/-- The scalar polynomial obtained by pairing two interpolated values under a bilinear map
+and applying a functional.
+-/
 def pairPolynomial (N : ℕ) (T : Module.End ℚ V) (S : Module.End ℚ W)
     (B : V →ₗ[ℚ] W →ₗ[ℚ] U) (a : V) (b : W) (l : U →ₗ[ℚ] ℚ) : ℚ[X] :=
   ∑ i∈Finset.range (N+1),∑ j∈Finset.range (N+1),
@@ -219,13 +228,19 @@ namespace LogCategory
 open OperatorLog
 variable {A O : Type*} [Ring A] [Algebra ℚ A]
 
+/-- A family of composable linear actions whose differences from identity are uniformly
+nilpotent.
+-/
 structure Data (A O : Type*) [Ring A] [Algebra ℚ A] where
+  /-- The linear action on the morphism space for the specified ordered pair of objects. -/
   S : O → O → Module.End ℚ A
+  /-- A common cutoff for powers of each action minus the identity. -/
   N : ℕ
   nilpotent : ∀ p q,(S p q-1)^(N+1)=0
   comp : ∀ p q r (a b : A),S p r (b*a)=S q r b*S p q a
   one : ∀ p,S p p 1=1
 
+/-- The truncated operator logarithm of the action for the specified two objects. -/
 def delta (g : Data A O) (p q : O) : Module.End ℚ A := logarithm g.N (g.S p q-1)
 
 theorem delta_comp (g : Data A O) (p q r : O) (a b : A) :
@@ -242,6 +257,7 @@ theorem delta_comp (g : Data A O) (p q r : O) (a b : A) :
 
 attribute [local instance] LieRing.ofAssociativeRing
 
+/-- The Lie derivation induced by the logarithm of the loop action at an object. -/
 def derivation (g : Data A O) (p : O) : LieDerivation ℚ A A where
   toLinearMap := delta g p p
   leibniz' a b := by
@@ -267,6 +283,9 @@ end LogCategory
 namespace GaugeAutomorphism
 variable {A O : Type*} [Ring A] [Algebra ℚ A]
 
+/-- The algebra automorphism twisted on the left by the target frame and on the right by the
+inverse source frame.
+-/
 def map (θ : A ≃ₐ[ℚ] A) (H : O → Aˣ) (p q : O) : Module.End ℚ A :=
   ((LinearMap.mulLeft ℚ (H q:A)).comp (LinearMap.mulRight ℚ ((H p)⁻¹:Aˣ))).comp θ.toLinearMap
 
@@ -280,7 +299,7 @@ theorem composition (θ : A ≃ₐ[ℚ] A) (H : O → Aˣ) (p q r : O) (a b : A)
   simp only [map_apply,map_mul,mul_assoc]
   rw [←mul_assoc (((H q)⁻¹:Aˣ):A) (H q:A),Units.inv_mul,one_mul]
 
-@[simp] theorem map_one_loop (θ : A ≃ₐ[ℚ] A) (H : O → Aˣ) (p : O) :
+theorem map_one_loop (θ : A ≃ₐ[ℚ] A) (H : O → Aˣ) (p : O) :
     map θ H p p 1=1 := by simp only [map_apply,map_one,mul_one,Units.mul_inv]
 
 theorem raises (θ : A ≃ₐ[ℚ] A) (H : O → Aˣ) (F : ℕ → Submodule ℚ A)
@@ -308,6 +327,9 @@ theorem raises (θ : A ≃ₐ[ℚ] A) (H : O → Aˣ) (F : ℕ → Submodule ℚ
   rw [he]
   exact (F (n+1)).add_mem ((F (n+1)).add_mem hh₁ hh₂) (hθ n u hu)
 
+/-- Logarithmic category data obtained from an automorphism and frames that are unipotent in
+the filtration.
+-/
 def data (θ : A ≃ₐ[ℚ] A) (H : O → Aˣ) (F : ℕ → Submodule ℚ A) (N : ℕ)
     (hF : Antitone F) (h0 : F 0 = ⊤) (ht : F (N + 1) = ⊥)
     (hmul : ∀ i j {u v : A}, u ∈ F i → v ∈ F j → u * v ∈ F (i + j))
@@ -362,12 +384,14 @@ end OperatorLog
 namespace KZComparison
 open CutoffDepth CutoffKZ FinitePicard KZCollar
 
+/-- The real cutoff associator with the two generators as residues, regarded as a unit. -/
 def positive (N : ℕ) : (Q ℝ N)ˣ :=
   (associator_isUnit (weight N) (gen_weight N false) (gen_weight N true)).unit
 
 @[simp] theorem positive_val (N : ℕ) : (positive N:Q ℝ N)=associator (weight N) (X N) (Y N) :=
   (associator_isUnit (weight N) (gen_weight N false) (gen_weight N true)).unit_spec
 
+/-- The image of the positive associator under sign change of both generators. -/
 def negative (N : ℕ) : (Q ℝ N)ˣ := Units.map (CutoffScaling.map N (-1:ℝ)).toMonoidHom (positive N)
 
 theorem negative_val (N : ℕ) : (negative N:Q ℝ N)=associator (weight N) (-X N) (-Y N) := by
@@ -401,9 +425,13 @@ theorem negative_depth (N : ℕ) : (negative N:Q ℝ N)-1∈depthSpace N 1 := by
   change CutoffScaling.map N (-1:ℝ) (positive N:Q ℝ N)-1∈_
   simpa only [map_sub,map_one] using hh
 
+/-- The real cutoff automorphism comparing the positive and negative associator
+substitutions.
+-/
 def theta (N : ℕ) : Q ℝ N ≃ₐ[ℝ] Q ℝ N :=
   ConjugateComparison.theta N (positive N) (negative N) (positive_weight N) (negative_weight N)
 
+/-- The unit arrow comparing the two real associator substitutions. -/
 def arrow (N : ℕ) : (Q ℝ N)ˣ :=
   ConjugateComparison.unitArrow N (positive N) (negative N) (positive_weight N) (negative_weight N)
 
@@ -421,6 +449,7 @@ theorem theta_depth (N n : ℕ) (u : Q ℝ N) (hu : u ∈ depthSpace N n) :
 theorem arrow_depth (N : ℕ) : (arrow N:Q ℝ N)-1∈depthSpace N 1 :=
   ConjugateComparison.unitArrow_depth N _ _ _ _ (positive_depth N) (negative_depth N)
 
+/-- The two frames consisting of the unit and the real comparison arrow. -/
 def frames (N : ℕ) : Bool → (Q ℝ N)ˣ | false => 1 | true => arrow N
 
 theorem frames_depth (N : ℕ) (b : Bool) : (frames N b:Q ℝ N)-1∈depthSpace N 1 := by
@@ -428,6 +457,7 @@ theorem frames_depth (N : ℕ) (b : Bool) : (frames N b:Q ℝ N)-1∈depthSpace 
   · simp only [frames,Units.val_one,sub_self,Submodule.zero_mem]
   · exact arrow_depth N
 
+/-- The depth filtration of the real cutoff algebra viewed over the rationals. -/
 def rationalDepth (N n : ℕ) : Submodule ℚ (Q ℝ N) := (depthSpace N n).restrictScalars ℚ
 
 theorem rationalDepth_initial (N : ℕ) : rationalDepth N 0=⊤ := by
@@ -442,11 +472,15 @@ theorem rationalDepth_terminal (N : ℕ) : rationalDepth N (N+2)=⊥ := by
   have hh := depth_antitone N (show N+1≤N+2 by omega) hu
   simpa only [depth_terminal,Submodule.mem_bot] using hh
 
+/-- The logarithmic category action induced by the real comparison automorphism and its two
+frames.
+-/
 def category (N : ℕ) : LogCategory.Data (Q ℝ N) Bool :=
   GaugeAutomorphism.data ((theta N).restrictScalars ℚ) (frames N) (rationalDepth N) (N+1)
     (depth_antitone N) (rationalDepth_initial N) (rationalDepth_terminal N)
     (depth_mul N) (theta_depth N) (frames_depth N)
 
+/-- The real cutoff value of the logarithmic action on the unit arrow between the two frames. -/
 def value (N : ℕ) : Q ℝ N := LogCategory.delta (category N) false true 1
 
 theorem arrow_log_congruence (N : ℕ) : value N-((arrow N:Q ℝ N)-1)∈depthSpace N 2 := by
@@ -496,7 +530,11 @@ end KZComparison
 namespace KZGroupLike
 open scoped TensorProduct
 open CutoffDepth CutoffKZ CutoffDiagonal KZCollar
+/-- The matrix-induced ring norm on the tensor square used to compare the group-like
+identity.
+-/
 local instance (N : ℕ) : NormedRing (Q ℝ N⊗[ℝ]Q ℝ N) := FiniteAlgebraNorm.normedRing _
+/-- The compatible real normed algebra structure on that tensor square. -/
 local instance (N : ℕ) : NormedAlgebra ℝ (Q ℝ N⊗[ℝ]Q ℝ N) := FiniteAlgebraNorm.normedAlgebra _
 theorem associator_diagonal (N : ℕ) :
     diagonal N (associator (weight (N+N)) (X (N+N)) (Y (N+N)))=
@@ -571,6 +609,7 @@ namespace ConjugateCoalgebra
 open scoped TensorProduct
 open CutoffDepth CutoffKZ CutoffDiagonal ConjugateComparison
 
+/-- The tensor square of a unit regarded as a unit in the tensor-product algebra. -/
 def tensorUnit {A : Type*} [Ring A] [Algebra ℝ A] (P : Aˣ) : (A⊗[ℝ]A)ˣ where
   val := (P:A)⊗ₜ[ℝ](P:A)
   inv := ((P⁻¹:Aˣ):A)⊗ₜ[ℝ]((P⁻¹:Aˣ):A)
@@ -677,6 +716,7 @@ theorem logarithm_stable (T : Module.End ℚ V) {N M : ℕ} (hT : T ^ (N + 1) = 
   intro k hk hkm
   rw [pow_eq_zero_of_le hk hT,smul_zero]
 
+/-- The difference of the diagonal tensor action of `1 + T` from the identity. -/
 def tensorDifference (T : Module.End ℚ V) : Module.End ℚ (V ⊗[ℚ] V) :=
   TensorProduct.map (1+T) (1+T)-1
 
@@ -777,6 +817,7 @@ theorem arrow_diagonal (N : ℕ) : diagonal N (arrow (N+N):Q ℝ (N+N))=
   ConjugateCoalgebra.arrow_diagonal N _ _ _ _ _ _ _ _
     (KZGroupLike.positive_diagonal N) (KZGroupLike.negative_diagonal N)
 
+/-- The comparison automorphism followed by left multiplication by the comparison arrow. -/
 def S (N : ℕ) : Module.End ℝ (Q ℝ N) :=
   (LinearMap.mulLeft ℝ (arrow N:Q ℝ N)).comp (theta N).toLinearMap
 @[simp] theorem S_apply (N : ℕ) (u : Q ℝ N) : S N u=(arrow N:Q ℝ N)*theta N u := rfl
@@ -798,6 +839,7 @@ theorem S_diagonal (N : ℕ) (u : Q ℝ (N + N)) :
     rw [ConjugateCoalgebra.congr_tmul,Algebra.TensorProduct.tmul_mul_tmul]
     rfl
 
+/-- The real pure tensor map treated as a rational bilinear map. -/
 def tmulQ (N : ℕ) : Q ℝ N →ₗ[ℚ] Q ℝ N →ₗ[ℚ] Q ℝ N⊗[ℝ]Q ℝ N :=
   LinearMap.mk₂ ℚ (fun a b => a⊗ₜ[ℝ]b)
     TensorProduct.add_tmul (fun c a b => (TensorProduct.smul_tmul' c a b).symm)
@@ -942,6 +984,7 @@ open AssociativeElimination WordGrading TensorProjection
 open scoped TensorProduct
 variable {R α : Type*} [CommRing R]
 
+/-- The length projection followed by inclusion back into the full word algebra. -/
 def truncVal (N : ℕ) : A R α →ₗ[R] A R α :=
   (TruncatedFree.B R α N).subtype.comp (TruncatedFree.trunc N)
 
@@ -970,8 +1013,10 @@ theorem totalPiece_trunc (N n : ℕ) (hn : n ≤ N) (u : A R α ⊗[R] A R α) :
     rw [piece_trunc N i (by have hi' := Finset.mem_range.mp hi; omega),
       piece_trunc N (n-i) (by omega)]
 
+/-- The algebra map sending a word to the pair with empty right word. -/
 def leftPair : A R α →ₐ[R] PrimitiveWords.B R α :=
   MonoidAlgebra.mapDomainAlgHom R R ((MonoidHom.id _).prod (1:FreeMonoid α →* FreeMonoid α))
+/-- The algebra map sending a word to the pair with empty left word. -/
 def rightPair : A R α →ₐ[R] PrimitiveWords.B R α :=
   MonoidAlgebra.mapDomainAlgHom R R ((1:FreeMonoid α →* FreeMonoid α).prod (MonoidHom.id _))
 @[simp] theorem leftPair_word (w : FreeMonoid α) : leftPair (word (R:=R) w)=
@@ -995,6 +1040,9 @@ theorem pair_commute (p q : A R α) : Commute (leftPair p) (rightPair q) := by
   | add p r hp hr => simp only [map_add,mul_add,add_mul,hp,hr]
   | smul c p hp => simp only [map_smul,mul_smul_comm,smul_mul_assoc,hp]
 
+/-- The algebra map from the tensor square to the word-pair algebra extending the two
+inclusions.
+-/
 def pairMap : A R α⊗[R]A R α →ₐ[R] PrimitiveWords.B R α :=
   Algebra.TensorProduct.lift leftPair rightPair pair_commute
 
@@ -1039,6 +1087,7 @@ theorem primitive_of_tensor (p : A R α)
 
 open CutoffDepth CutoffKZ CutoffDiagonal
 
+/-- The bounded word representative of a real cutoff element viewed in the full word algebra. -/
 def normalVal (N : ℕ) : Q ℝ N →ₗ[ℝ] A ℝ Bool :=
   (TruncatedFree.B ℝ Bool N).subtype.comp (TruncatedFree.normal N)
 @[simp] theorem normalVal_quotient (N : ℕ) (p : A ℝ Bool) :
@@ -1245,11 +1294,16 @@ open IsNilpotent
 variable {R A B O P : Type*} [CommRing R] [Ring A] [Algebra R A] [Module ℚ A]
   [Ring B] [Algebra R B] [Module ℚ B]
 
+/-- Infinitesimal morphism actions satisfying the composition rule and vanishing on each
+identity.
+-/
 structure Data (R A O : Type*) [CommRing R] [Ring A] [Algebra R A] where
+  /-- The infinitesimal linear action on the morphisms between the specified objects. -/
   D : O → O → Module.End R A
   comp : ∀ p q r (a b : A),D p r (b*a)=D q r b*a+b*D p q a
   one : ∀ p,D p p 1=0
 
+/-- The infinitesimal category data induced by a derivation and an objectwise gauge. -/
 def gauge (d : Module.End R A) (hd : ∀ a b, d (a * b) = d a * b + a * d b)
     (h1 : d 1 = 0) (h : O → A) : Data R A O where
   D p q := d+LinearMap.mulLeft R (h q)-LinearMap.mulRight R (h p)
@@ -1261,6 +1315,7 @@ def gauge (d : Module.End R A) (hd : ∀ a b, d (a * b) = d a * b + a * d b)
     simp only [LinearMap.sub_apply,LinearMap.add_apply,LinearMap.mulLeft_apply,
       LinearMap.mulRight_apply,h1,zero_add,mul_one,one_mul,sub_self]
 
+/-- The exponential of the infinitesimal action between the specified objects. -/
 def act (g : Data R A O) (p q : O) : Module.End R A := exp (g.D p q)
 
 theorem composition (g : Data R A O) (hn : ∀ p q, IsNilpotent (g.D p q))
@@ -1282,6 +1337,7 @@ theorem kills (g : Data R A O) (hg : ∀ p q, IsNilpotent (g.D p q))
     (p q : O) {a : A} (ha : g.D p q a = 0) : act g p q a=a :=
   OperatorExp.fixed _ (hg p q) ha
 
+/-- Negates every infinitesimal action in the category data. -/
 def neg (g : Data R A O) : Data R A O where
   D p q := -g.D p q
   comp p q r a b := by
@@ -1294,6 +1350,7 @@ theorem inverse (g : Data R A O) (hg : ∀ p q, IsNilpotent (g.D p q))
   have hh := exp_neg_mul_exp_self (hg p q)
   exact LinearMap.congr_fun hh a
 
+/-- The linear equivalence given by exponentiating a nilpotent morphism action. -/
 def equivalence (g : Data R A O) (hg : ∀ p q, IsNilpotent (g.D p q))
     (p q : O) : A ≃ₗ[R] A :=
   { act g p q with
@@ -1389,6 +1446,7 @@ end CategoryExp
 
 namespace RealOperatorLog
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] [Module ℚ V] [IsScalarTower ℚ ℝ V]
+/-- The truncated power series for the logarithm of one plus a real linear endomorphism. -/
 def logarithm (N : ℕ) (T : Module.End ℝ V) : Module.End ℝ V :=
   ∑ k∈Finset.range N,((-1:ℚ)^k/(k+1)) • T^(k+1)
 theorem pow_restrict (T : Module.End ℝ V) (k : ℕ) (a : V) :
@@ -1457,10 +1515,14 @@ variable (P : Set (A R α)) (N : ℕ)
 local notation "Q" => TruncatedWords.Q P N
 local notation "F" => filtration P N
 
+/-- The image of a word generator in the truncated presented algebra. -/
 def gen (a : α) : Q := quotient P N (atom a)
 theorem gen_mem (a : α) : gen P N a∈F 1 :=
   ⟨atom a,word_mem (FreeMonoid.of a) (by simp [wt]),rfl⟩
 
+/-- The homomorphism sending generators to their values and velocities in the square-zero
+extension.
+-/
 def jet (v : α → Q) : A R α →ₐ[R] TrivSqZeroExt Q Q :=
   AssociativeElimination.lift (R:=R) (fun a => (⟨gen P N a,v a⟩ : TrivSqZeroExt Q Q))
 
@@ -1478,6 +1540,9 @@ theorem fst_jet (v : α → Q) (p : A R α) : (jet P N v p).fst=quotient P N p :
     rfl
   exact AlgHom.congr_fun he p
 
+/-- The derivation on untruncated words with values in the quotient given by the velocity
+component of the jet.
+-/
 def raw (v : α → Q) : A R α →ₗ[R] Q :=
   ((TrivSqZeroExt.sndHom Q Q).restrictScalars R).comp (jet P N v).toLinearMap
 
@@ -1512,6 +1577,9 @@ theorem raw_mem (k : ℕ) (v : α → Q) (hv : ∀ a, v a ∈ F (k + 1))
   map_space (raw P N v) _ (fun w hw =>
     filtration_antitone P N (Nat.add_le_add_right hw k) (raw_word_mem P N k v hv w)) hp
 
+/-- The jet homomorphism descended to the quotient when velocities respect the filtration and
+relations.
+-/
 def descend (k : ℕ) (v : α → Q) (hv : ∀ a, v a ∈ F (k + 1))
     (hP : ∀ p ∈ P, raw P N v p = 0) : Q →ₐ[R] TrivSqZeroExt Q Q :=
   RingQuot.liftAlgHom R ⟨jet P N v,by
@@ -1538,6 +1606,7 @@ theorem descend_fst (k : ℕ) (v : α → Q) (hv : ∀ a, v a ∈ F (k + 1))
   obtain ⟨p,rfl⟩ := RingQuot.mkAlgHom_surjective R (relations P N) p
   rw [←quotient,descend_quotient,fst_jet]
 
+/-- The linear derivation on the truncated presented algebra obtained from the descended jet. -/
 def derivation (k : ℕ) (v : α → Q) (hv : ∀ a, v a ∈ F (k + 1))
     (hP : ∀ p ∈ P, raw P N v p = 0) : Module.End R Q :=
   ((TrivSqZeroExt.sndHom Q Q).restrictScalars R).comp (descend P N k v hv hP).toLinearMap
@@ -1580,6 +1649,7 @@ theorem initial : (TruncatedWords.filtration P N) 0=⊤ := by
   obtain ⟨p,rfl⟩ := RingQuot.mkAlgHom_surjective ℝ (relations P N) a
   exact ⟨p,TruncatedFree.all_ge_zero p,rfl⟩
 
+/-- The finite decreasing length filtration of the presented real cutoff algebra. -/
 def filtration : FilteredComparison.Filtration ℝ (TruncatedWords.Q P N) N where
   step := (TruncatedWords.filtration P N)
   decreasing := filtration_antitone P N
@@ -1590,6 +1660,7 @@ variable (d : Module.End ℝ (TruncatedWords.Q P N)) (hd : ∀ a b, d (a * b) = 
     (h1 : d 1 = 0)
   (h : O → (TruncatedWords.Q P N))
 
+/-- The infinitesimal category data obtained from the cutoff derivation and gauge. -/
 abbrev data : CategoryExp.Data ℝ (TruncatedWords.Q P N) O := CategoryExp.gauge d hd h1 h
 
 theorem apply (p q : O) (a : (TruncatedWords.Q P N)) : (data P N d hd h1 h).D p q a=
@@ -1633,6 +1704,7 @@ end CutoffCategory
 
 namespace KZRealLog
 open KZComparison CutoffDepth CutoffKZ
+/-- The real morphism action induced by the comparison automorphism and the two frames. -/
 def S (N : ℕ) (p q : Bool) : Module.End ℝ (Q ℝ N) :=
   ((LinearMap.mulLeft ℝ (frames N q:Q ℝ N)).comp
     (LinearMap.mulRight ℝ ((frames N p)⁻¹:(Q ℝ N)ˣ))).comp (theta N).toLinearMap
@@ -1646,6 +1718,7 @@ theorem S_restrict (N : ℕ) (p q : Bool) : (S N p q).restrictScalars ℚ=(categ
   rw [show (S N p q).restrictScalars ℚ a=S N p q a from rfl,S_apply]
   simp only [category,GaugeAutomorphism.data,GaugeAutomorphism.map_apply,
     AlgEquiv.restrictScalars_apply]
+/-- The real operator logarithm of the comparison action on a morphism space. -/
 def D (N : ℕ) (p q : Bool) : Module.End ℝ (Q ℝ N) :=
   RealOperatorLog.logarithm (N+1) (S N p q-1)
 theorem D_restrict (N : ℕ) (p q : Bool) :
@@ -1662,6 +1735,9 @@ theorem D_restrict (N : ℕ) (p q : Bool) :
 theorem D_apply (N : ℕ) (p q : Bool) (a : Q ℝ N) :
     D N p q a=LogCategory.delta (category N) p q a :=
   LinearMap.congr_fun (D_restrict N p q) a
+/-- The infinitesimal real category data obtained from the logarithms of the comparison
+actions.
+-/
 def data (N : ℕ) : CategoryExp.Data ℝ (Q ℝ N) Bool where
   D := D N
   comp p q r a b := by simp only [D_apply]; exact LogCategory.delta_comp _ p q r a b

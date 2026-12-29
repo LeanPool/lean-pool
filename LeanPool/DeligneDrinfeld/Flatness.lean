@@ -97,6 +97,7 @@ end RealDeligneDrinfeld.WeightBridge
 namespace DeligneDrinfeld.UnitConjugation
 variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
 
+/-- The algebra endomorphism given by conjugation by the specified unit. -/
 def hom (u : Aˣ) : A →ₐ[R] A where
   toFun a := (u:A)*a*((u⁻¹:Aˣ):A)
   map_zero' := by simp only [mul_zero,zero_mul]
@@ -110,11 +111,11 @@ def hom (u : Aˣ) : A →ₐ[R] A where
 
 @[simp] theorem hom_apply (u : Aˣ) (a : A) : hom (R:=R) u a=(u:A)*a*((u⁻¹:Aˣ):A) := rfl
 
-@[simp] theorem inverse (u : Aˣ) (a : A) : hom (R:=R) u⁻¹ (hom (R:=R) u a)=a := by
+theorem inverse (u : Aˣ) (a : A) : hom (R:=R) u⁻¹ (hom (R:=R) u a)=a := by
   simp only [hom_apply,inv_inv,mul_assoc]
   rw [Units.inv_mul_cancel_left,Units.inv_mul,mul_one]
 
-@[simp] theorem mul_apply (u v : Aˣ) (a : A) : hom (R:=R) (u*v) a=hom (R:=R) u (hom (R:=R) v a) :=
+theorem mul_apply (u v : Aˣ) (a : A) : hom (R:=R) (u*v) a=hom (R:=R) u (hom (R:=R) v a) :=
     by
   simp only [hom_apply,Units.val_mul,mul_inv_rev,mul_assoc]
 
@@ -144,6 +145,7 @@ namespace DeligneDrinfeld.KZSwap
 section
 open CutoffDepth CutoffKZ KZComparison
 
+/-- The automorphism on the two-generator cutoff algebra induced by exchanging its generators. -/
 def swap (N : ℕ) : Q ℝ N →ₐ[ℝ] Q ℝ N :=
   NilpotentFreeLift.eval (weight N) (fun b => gen N (!b)) (fun b => gen_weight N (!b))
 @[simp] theorem swap_gen (N : ℕ) (b : Bool) : swap N (gen N b)=gen N (!b) :=
@@ -313,6 +315,9 @@ section
 open MeasureTheory Set
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
 
+/-- The differentiated Picard integrals, applying the product rule to the parameter-dependent
+connection.
+-/
 def dterm (Ω Ωs : ℝ → ℝ → A) (a : ℝ) : ℕ → ℝ → ℝ → A
   | 0 => fun _ _ => 0
   | n+1 => fun s t => ∫ u in a..t, Ωs s u * term (Ω s) a n u + Ω s u * dterm Ω Ωs a n s u
@@ -469,6 +474,7 @@ theorem transport_congr {Ω Θ : ℝ → A} {a b : ℝ} (h : EqOn Ω Θ (uIcc a 
   intro i hi
   exact term_congr h i b right_mem_uIcc
 
+/-- The extension of a rectangular function obtained by clamping each coordinate to its interval. -/
 def rectExtend {a b c d : ℝ} (hab : a ≤ b) (hcd : c ≤ d) (Ω : ℝ → ℝ → A) (s t : ℝ) : A :=
   Ω (projIcc c d hcd s) (projIcc a b hab t)
 
@@ -590,6 +596,7 @@ namespace DeligneDrinfeld
 namespace KZFlat
 variable {K : Type*} [Field K]
 
+/-- The antisymmetric two-by-two minor of the coefficient vectors at the two specified indices. -/
 def wedge (u v : Fin 6 → K) (i j : Fin 6) : K :=u i*v j-u j*v i
 
 theorem arnold (u v du dv eu ev : K) (hu : u ≠ 0) (hv : v ≠ 0) (huv : u + v ≠ 0) :
@@ -601,6 +608,7 @@ theorem arnold (u v du dv eu ev : K) (hu : u ≠ 0) (hv : v ≠ 0) (huv : u + v 
 
 variable {M : Type*} [LieRing M] [LieAlgebra K M]
 
+/-- The linear combination of the six chord values with the given coefficients. -/
 def combine (a b c d e f : M) (u : Fin 6 → K) : M :=
   u 0 • a+u 1 • b+u 2 • c+u 3 • d+u 4 • e+u 5 • f
 
@@ -652,11 +660,14 @@ theorem outer {α : Type*} (i j k : α) (hij : i ≠ j) (hik : i ≠ k) (hjk : j
     ←lie_skew (GenericBraid.t (R:=K) i k) (GenericBraid.t (R:=K) i j)] at h
   exact (neg_add_eq_zero.mp h).symm
 
+/-- The logarithmic derivative of the difference of two positions in the specified direction. -/
 def dlog (z v : Fin 4 → K) (i j : Fin 4) : K :=(v i-v j)/(z i-z j)
 
+/-- The six logarithmic derivatives in increasing order of strand pairs. -/
 def coefficients (z v : Fin 4 → K) : Fin 6 → K :=
   ![dlog z v 0 1,dlog z v 0 2,dlog z v 0 3,dlog z v 1 2,dlog z v 1 3,dlog z v 2 3]
 
+/-- The braid-valued KZ connection evaluated at a configuration and velocity. -/
 def connection (z v : Fin 4 → K) : T K (Fin 4) :=
   combine (GenericBraid.t 0 1) (GenericBraid.t 0 2) (GenericBraid.t 0 3) (GenericBraid.t 1 2)
     (GenericBraid.t 1 3) (GenericBraid.t 2 3) (coefficients z v)
@@ -703,8 +714,10 @@ variable {K A E : Type*} [NontriviallyNormedField K] [NormedAlgebra ℝ K]
   [NormedRing A] [NormedAlgebra K A] [NormedAlgebra ℝ A] [IsScalarTower ℝ K A]
   [Fintype E]
 
+/-- The logarithmic form with the given coefficient at each component. -/
 def form (c : E → A) (z v : E → K) : A := ∑ i,(v i/z i) • c i
 
+/-- The mixed derivative of the logarithmic form computed by the quotient rule. -/
 def mixed (c : E → A) (z zs zt zst : E → K) : A :=
   ∑ i,((zst i*z i-zt i*zs i)/(z i)^2) • c i
 
@@ -827,8 +840,10 @@ open MeasureTheory Set Filter FinitePicard
 open scoped Topology
 variable {A E : Type*} [NormedRing A] [NormedAlgebra ℂ A] [Fintype E]
 
+/-- The complex logarithmic field formed from the specified poles and residues. -/
 def field (p : E → ℂ) (c : E → A) (z : ℂ) : A := ∑ i,(z-p i)⁻¹ • c i
 
+/-- The logarithmic field evaluated on a complex tangent vector. -/
 def connection (p : E → ℂ) (c : E → A) (z v : ℂ) : A := v • field p c z
 
 theorem form_eq (p : E → ℂ) (c : E → A) (z v : ℂ) :
@@ -856,6 +871,7 @@ theorem connection_continuousOn (p : E → ℂ) (c : E → A)
   exact LogRectangle.continuousOn_form c (fun i => hz.sub continuousOn_const)
     (fun _ => hv) (fun x hx i => sub_ne_zero.mpr (hn x hx i))
 
+/-- The affine complex path from `u` to `v` with real parameter. -/
 def segment (u v : ℂ) (t : ℝ) : ℂ := (1-t) • u+t • v
 
 @[simp] theorem segment_zero (u v : ℂ) : segment u v 0=u := by simp [segment]
@@ -870,6 +886,7 @@ theorem segment_derivative (u v : ℂ) (t : ℝ) : HasDerivAt (segment u v) (v-u
     ((hasDerivAt_id t).smul_const v) using 1
   simp [sub_eq_add_neg,add_comm]
 
+/-- The cutoff Picard transport for the logarithmic connection along a straight complex path. -/
 def fundamental (F : NilpotentFiltration A) (p : E → ℂ) (c : E → A) (u v : ℂ) : A :=
   transport (fun t => connection p c (segment u v t) (v-u)) 0 F.cutoff 1
 
@@ -997,10 +1014,13 @@ open Set Filter FinitePicard ComplexLogChamber
 open scoped Topology
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℂ A]
 
+/-- The two-pole KZ form with residues `X` at zero and `Y` at one. -/
 def form (X Y : A) (z v : ℂ) : A := (v/z) • X+(v/(z-1)) • Y
 
+/-- The indexing of the two KZ poles by Boolean values. -/
 def poles : Bool → ℂ := fun b => if b then 1 else 0
 
+/-- The indexing of the two KZ residues by the same Boolean values as their poles. -/
 def residues (X Y : A) : Bool → A := fun b => if b then Y else X
 
 theorem form_eq (X Y : A) (z v : ℂ) :
@@ -1008,6 +1028,7 @@ theorem form_eq (X Y : A) (z v : ℂ) :
   rw [←ComplexLogChamber.form_eq]
   simp [form,LogRectangle.form,poles,residues,add_comm]
 
+/-- The closed upper half-plane with the two poles removed. -/
 def domain : Set ℂ := {z | 0≤z.im ∧ z≠0 ∧ z≠1}
 
 theorem real_mem {s : ℝ} (h0 : s ≠ 0) (h1 : s ≠ 1) : (s:ℂ)∈domain := by
@@ -1029,8 +1050,10 @@ theorem star_avoids {z : ℂ} (hz : z ∈ domain) {t : ℝ} (ht : t ∈ Icc 0 1)
   · exact hz.2.1 (by simpa [poles] using he)
   · exact hz.2.2 (by simpa [poles] using he)
 
+/-- The Möbius transformation cycling the three singular points of the two-pole connection. -/
 def turn (z : ℂ) : ℂ := (1-z)⁻¹
 
+/-- The derivative of the Möbius transformation used to rotate the connection. -/
 def turnDeriv (z : ℂ) : ℂ := (1-z)⁻¹^2
 
 theorem turn_nonzero {z : ℂ} (hz : z ≠ 1) : turn z≠0 := by
@@ -1166,8 +1189,10 @@ section
 open Set Filter MeasureTheory FinitePicard KZCollar PowerAsymptotic
 open scoped Topology
 
+/-- The upper semicircle of radius `r`, traversed from `-r` to `r`. -/
 def arc (r t : ℝ) : ℂ := (r:ℂ)*Complex.exp ((((1-t)*Real.pi:ℝ):ℂ)*Complex.I)
 
+/-- The constant logarithmic velocity of the semicircle parameterization. -/
 def angular : ℂ := -((Real.pi:ℂ)*Complex.I)
 
 @[simp] theorem arc_zero (r : ℝ) : arc r 0=-(r:ℂ) := by
@@ -1207,6 +1232,7 @@ theorem arc_continuous (r : ℝ) : Continuous (arc r) :=
 
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℂ A]
 
+/-- The KZ form pulled back to the upper semicircle. -/
 def arcForm (X Y : A) (r t : ℝ) : A := form X Y (arc r t) (angular*arc r t)
 
 theorem arcForm_eq (X Y : A) {r : ℝ} (hr : 0 < r) (t : ℝ) :
@@ -1258,9 +1284,12 @@ section
 open Set Filter FinitePicard ComplexLogChamber
 open scoped Topology
 
+/-- A differentiable path in the two-pole domain with a continuous prescribed velocity. -/
 structure Path (a b : ℝ) where
   pos : a<b
+  /-- The position of the path as a function of the real parameter. -/
   q : ℝ → ℂ
+  /-- The velocity of the path as a function of the real parameter. -/
   v : ℝ → ℂ
   mem : ∀ t∈Icc a b,q t∈domain
   continuous_q : ContinuousOn q (Icc a b)
@@ -1270,6 +1299,7 @@ structure Path (a b : ℝ) where
 namespace Path
 variable {a b : ℝ}
 
+/-- The image of the path under the Möbius turn, with velocity transformed by its derivative. -/
 def rotate (P : Path a b) : Path a b where
   pos := P.pos
   q := fun t => turn (P.q t)
@@ -1281,6 +1311,7 @@ def rotate (P : Path a b) : Path a b where
   derivative := fun t ht =>
     turn_derivative (P.derivative t ht) (P.mem t (Ioo_subset_Icc_self ht)).2.2
 
+/-- The path along the real interval strictly between the two poles. -/
 def interval (ha : 0 < a) (hab : a < b) (hb : b < 1) : Path a b where
   pos := hab
   q t := t
@@ -1290,6 +1321,7 @@ def interval (ha : 0 < a) (hab : a < b) (hb : b < 1) : Path a b where
   continuous_v := continuousOn_const
   derivative t _ := by simpa only [Complex.ofReal_one] using! (hasDerivAt_id t).ofReal_comp
 
+/-- The upper semicircle path of the given radius inside the punctured KZ domain. -/
 def semicircle {r : ℝ} (hr : 0 < r) (hr1 : r < 1) : Path 0 1 where
   pos := by norm_num
   q := arc r
@@ -1301,6 +1333,7 @@ def semicircle {r : ℝ} (hr : 0 < r) (hr1 : r < 1) : Path 0 1 where
 
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℂ A]
 
+/-- The finite Picard transport along a path for the two-pole KZ form. -/
 def holonomy (F : NilpotentFiltration A) (X Y : A) (P : Path a b) : A :=
   transport (fun s => form X Y (P.q s) (P.v s)) a F.cutoff b
 
@@ -1327,6 +1360,7 @@ theorem interval_holonomy (F : NilpotentFiltration A) (X Y : A)
 
 variable [CompleteSpace A] [FiniteDimensional ℝ A]
 
+/-- The straight-line logarithmic transport from the imaginary unit to `z`. -/
 def frame (F : NilpotentFiltration A) (X Y : A) (z : ℂ) : A :=
   fundamental F poles (residues X Y) Complex.I z
 
@@ -1374,6 +1408,7 @@ theorem cycle_identity (F : NilpotentFiltration A) {X Y : A}
     Ring.inverse_mul_cancel_left _ _ (hu u)
   simp only [mul_assoc,cancel,Ring.mul_inverse_cancel _ (hu _)]
 
+/-- The real endpoint of the bulk path approaching the pole at one. -/
 def bulkEndpoint (r : ℝ) : ℝ := (1+r)⁻¹
 
 theorem bulkEndpoint_bounds {r : ℝ} (hr : 0 < r) (hr1 : r < 1 / 2) :

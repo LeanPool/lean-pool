@@ -287,8 +287,12 @@ namespace HexagonUnits
 open FinitePicard KZCollar
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A] [FiniteDimensional ℝ A]
 
-local instance : NormedAlgebra ℚ A := NormedAlgebra.restrictScalars ℚ ℂ A
+/-- The rational normed algebra structure obtained by restricting scalars from the complex
+numbers.
+-/
+local instance instNormedAlgebraRat : NormedAlgebra ℚ A := NormedAlgebra.restrictScalars ℚ ℂ A
 
+/-- The normed-space exponential regarded as a unit. -/
 def exp (a : A) : Aˣ := (NormedSpace.isUnit_exp a).unit
 omit [FiniteDimensional ℝ A] in
 @[simp] theorem exp_val (a : A) : (exp a:A)=NormedSpace.exp a :=
@@ -299,6 +303,7 @@ omit [FiniteDimensional ℝ A] in
   rw [exp_val]
   rw [←Ring.inverse_exp,←exp_val,Ring.inverse_unit]
 
+/-- The KZ associator at the specified residues, regarded as a unit of the filtered algebra. -/
 def phi (F : NilpotentFiltration A) {X Y : A} (hX : X ∈ F.space 1) (hY : Y ∈ F.space 1) : Aˣ :=
   (associator_isUnit F hX hY).unit
 @[simp] theorem phi_val (F : NilpotentFiltration A) {X Y : A} (hX : X ∈ F.space 1)
@@ -362,6 +367,9 @@ instance normedAlgebraReal : NormedAlgebra ℝ (TruncatedWords.Q P N) :=
 instance finiteReal : FiniteDimensional ℝ (TruncatedWords.Q P N) :=
   Module.Finite.trans ℂ (TruncatedWords.Q P N)
 
+/-- The length filtration on a complex truncated quotient viewed over the real numbers for
+transport.
+-/
 def filtration : FinitePicard.NilpotentFiltration (TruncatedWords.Q P N) where
   space n := (TruncatedWords.filtration P N n).restrictScalars ℝ
   antitone := TruncatedWords.filtration_antitone P N
@@ -376,9 +384,13 @@ namespace ComplexComparison
 
 section
 open CutoffDepth HexagonUnits
+/-- The real nilpotent filtration on the complex two-letter cutoff algebra. -/
 abbrev F (N : ℕ) := ComplexCutoff.filtration (∅ : Set (AssociativeElimination.A ℂ Bool)) N
+/-- The image of the first letter in the complex cutoff algebra. -/
 abbrev X (N : ℕ) : Q ℂ N := gen N false
+/-- The image of the second letter in the complex cutoff algebra. -/
 abbrev Y (N : ℕ) : Q ℂ N := gen N true
+/-- The third residue given by the negative sum of the two generators. -/
 abbrev Z (N : ℕ) : Q ℂ N := -X N-Y N
 
 theorem xm (N : ℕ) : X N∈(F N).space 1 := gen_weight N false
@@ -390,17 +402,26 @@ theorem xc (N : ℕ) (c : ℂ) : c • X N∈(F N).space 1 :=
 theorem yc (N : ℕ) (c : ℂ) : c • Y N∈(F N).space 1 :=
   (TruncatedWords.filtration ∅ N 1).smul_mem c (gen_weight (R:=ℂ) N true)
 
+/-- The cutoff associator evaluated on the first and second residues. -/
 def P (N : ℕ) : (Q ℂ N)ˣ := phi (F N) (xm N) (ym N)
+/-- The cutoff associator evaluated on the second and third residues. -/
 def Qq (N : ℕ) : (Q ℂ N)ˣ := phi (F N) (ym N) (zm N)
+/-- The cutoff associator evaluated on the third and first residues. -/
 def Rr (N : ℕ) : (Q ℂ N)ˣ := phi (F N) (zm N) (xm N)
+/-- The cutoff associator evaluated on the negatives of the first and second residues. -/
 def V (N : ℕ) : (Q ℂ N)ˣ :=
     phi (F N) (((F N).space 1).neg_mem (xm N)) (((F N).space 1).neg_mem (ym N))
+/-- The cutoff associator evaluated on the negatives of the second and third residues. -/
 def W (N : ℕ) : (Q ℂ N)ˣ :=
     phi (F N) (((F N).space 1).neg_mem (ym N)) (((F N).space 1).neg_mem (zm N))
+/-- The cutoff associator evaluated on the negatives of the third and first residues. -/
 def T (N : ℕ) : (Q ℂ N)ˣ :=
     phi (F N) (((F N).space 1).neg_mem (zm N)) (((F N).space 1).neg_mem (xm N))
+/-- The exponential of the angular parameter times the first residue. -/
 abbrev a (N : ℕ) := exp (ComplexKZ.angular • X N)
+/-- The exponential of the angular parameter times the second residue. -/
 abbrev b (N : ℕ) := exp (ComplexKZ.angular • Y N)
+/-- The exponential of the angular parameter times the third residue. -/
 abbrev c (N : ℕ) := exp (ComplexKZ.angular • Z N)
 
 theorem p_hex (N : ℕ) : a N*Rr N*c N*Qq N*b N*P N=1 :=
@@ -442,9 +463,14 @@ theorem V_weight (N : ℕ) : (V N:Q ℂ N)-1∈TruncatedWords.filtration ∅ N 1
         rw [TruncatedSubstitution.filtration_initial]; simp only [Submodule.mem_top])
     (((F N).space 1).neg_mem (xm N)) (((F N).space 1).neg_mem (ym N))
 
+/-- The comparison automorphism formed from the positive and negative first associators. -/
 def theta (N : ℕ) : Q ℂ N ≃ₐ[ℂ] Q ℂ N :=
     ConjugateComparison.theta N (P N) (V N) (P_weight N) (V_weight N)
+/-- The unit arrow formed from the same two associators as the comparison automorphism. -/
 def U (N : ℕ) : (Q ℂ N)ˣ := ConjugateComparison.unitArrow N (P N) (V N) (P_weight N) (V_weight N)
+/-- The frame obtained by applying the comparison automorphism to the third associator and
+multiplying by the inverse negative associator.
+-/
 def H (N : ℕ) : (Q ℂ N)ˣ := (T N)⁻¹*Units.map (theta N).toMonoidHom (Rr N)
 
 theorem theta_x (N : ℕ) : theta N (X N)=X N := ConjugateComparison.theta_x N _ _ _ _
@@ -458,6 +484,7 @@ theorem H_compare (N : ℕ) : Units.map (theta N).toMonoidHom (Rr N)=T N*H N := 
   unfold H
   group
 
+/-- The map taking each real cutoff generator to the corresponding complex generator. -/
 def realMap (N : ℕ) : CutoffDepth.Q ℝ N →ₐ[ℝ] Q ℂ N :=
   NilpotentFreeLift.eval (F N) (gen N) (gen_weight N)
 @[simp] theorem realMap_gen (N : ℕ) (i : Bool) : realMap N (gen N i)=gen N i :=
@@ -572,6 +599,7 @@ theorem middle_compare (N : ℕ) : H N*Units.map (theta N).toMonoidHom (Qq N)*(U
     (a N) (b N) (c N) (P N) (Qq N) (Rr N) (V N) (W N) (T N) (U N) (H N)
     (p_hex N) (v_hex N) (theta_a N) (theta_b N) (theta_c N) (U_compare N) (H_compare N)
 
+/-- The cyclic substitution sending the first two residues to the second and third. -/
 def rho (N : ℕ) : Q ℂ N →ₐ[ℂ] Q ℂ N :=
   TruncatedSubstitution.subst N (fun i => if i then Z N else Y N)
     (fun i => by cases i <;> first | exact ym N | exact zm N)
@@ -694,8 +722,13 @@ end
 section
 open CutoffDepth
 
+/-- The cyclic permutation of the three objects in the complex comparison. -/
 def cycle : Fin 3 → Fin 3 := ![1,2,0]
+/-- The three units serving as frames for the complex comparison. -/
 def frames (N : ℕ) : Fin 3 → (Q ℂ N)ˣ := ![1,U N,H N]
+/-- The cutoff length filtration of the complex algebra with scalars restricted to the
+rationals.
+-/
 def rationalWeight (N n : ℕ) : Submodule ℚ (Q ℂ N) :=
   (TruncatedWords.filtration ∅ N n).restrictScalars ℚ
 
@@ -732,12 +765,16 @@ theorem frames_weight (N : ℕ) (p : Fin 3) : (frames N p:Q ℂ N)-1∈rationalW
   · exact U_weight N
   · exact H_weight N
 
+/-- The logarithmic category data induced by the comparison automorphism and the three
+frames.
+-/
 def category (N : ℕ) : LogCategory.Data (Q ℂ N) (Fin 3) :=
   GaugeAutomorphism.data ((theta N).restrictScalars ℚ) (frames N) (rationalWeight N) (N+1)
     (TruncatedWords.filtration_antitone ∅ N) (rationalWeight_initial N) (rationalWeight_terminal N)
     (TruncatedWords.filtration_mul ∅ N)
     (ConjugateComparison.theta_raises N (P N) (V N) (P_weight N) (V_weight N)) (frames_weight N)
 
+/-- The logarithmic action on the unit arrow from object zero to object one. -/
 def value (N : ℕ) : Q ℂ N := LogCategory.delta (category N) 0 1 1
 
 theorem rho_frames (N : ℕ) (p : Fin 3) :
@@ -905,6 +942,9 @@ theorem realMap_injective (N : ℕ) : Function.Injective (realMap N) := by
   rw [realMap_coefficient,realMap_coefficient] at hh
   exact Complex.ofReal_injective hh
 
+/-- The images of the two generators under the cyclic substitution in the real cutoff
+algebra.
+-/
 def realRotateFamily (N : ℕ) (b : Bool) : Q ℝ N :=
   if b then -gen N false-gen N true else gen N true
 
@@ -915,6 +955,7 @@ theorem realRotateFamily_mem (N : ℕ) (b : Bool) :
   · exact ((CutoffKZ.weight N).space 1).sub_mem
       (((CutoffKZ.weight N).space 1).neg_mem (gen_weight (R:=ℝ) N false)) (gen_weight (R:=ℝ) N true)
 
+/-- The real cutoff algebra map extending the cyclic substitution on the generators. -/
 def realRotate (N : ℕ) : Q ℝ N →ₐ[ℝ] Q ℝ N :=
   NilpotentFreeLift.eval (CutoffKZ.weight N) (realRotateFamily N) (realRotateFamily_mem N)
 

@@ -79,11 +79,15 @@ open AssociativeElimination WordGrading
 open scoped TensorProduct
 variable {R α β γ : Type*} [CommRing R]
 
+/-- Multiply the fiber word followed by the base word in the mixed alphabet. -/
 def merge : V (R:=R) (α:=α) (β:=β) →ₗ[R] A R (Sum α β) :=
   interpret fiberIn baseIn
 @[simp] theorem merge_tmul (p : A R α) (q : A R β) :
     merge (p⊗ₜ q)=fiberIn p*baseIn q := rfl
 
+/-- Normalize a mixed word in the tensor representation and merge its factors back into a
+fiber-first word.
+-/
 def ordered (δ : β → α → A R α) : A R (Sum α β) →ₗ[R] A R (Sum α β) :=
   merge.comp (normalize δ)
 
@@ -230,6 +234,9 @@ theorem normalize_strictlyBelow (hδ : ∀ b a, δ b a ∈ below wa (wb b + wa a
       change degree wa u+degree wb v≤degree (Sum.elim wa wb) w at huv
       omega) (hw w)
 
+/-- Apply the supplied linear transformation to the base factor before merging the tensor
+factors.
+-/
 def baseStage (f : A R β →ₗ[R] A R β) : V (R:=R) (α:=α) (β:=β) →ₗ[R] A R (Sum α β) :=
   merge.comp (TensorProduct.map LinearMap.id f)
 @[simp] theorem baseStage_tmul (f : A R β →ₗ[R] A R β) (p : A R α) (q : A R β) :
@@ -322,6 +329,9 @@ theorem baseStage_difference_below (f g : A R β →ₗ[R] A R β)
     (baseIn_strictlyBelow wa wb (hfg _ _ (word_mem v rfl)))
   simpa only [hn] using h
 
+/-- Normalize a mixed word, transform the base word in a second stage, and collect the
+resulting words.
+-/
 def iterated (δ : β → α → A R α) (f : A R β →ₗ[R] A R β) :
     A R (Sum α β) →ₗ[R] A R (Sum α β) := (baseStage f).comp (normalize δ)
 
@@ -411,6 +421,7 @@ end WordGrading
 namespace AlphabetTransport
 open AssociativeElimination WordGrading
 variable {R α β : Type*} [CommRing R]
+/-- Induce an associative algebra homomorphism by relabeling each letter through e. -/
 def map (e : α → β) : A R α →ₐ[R] A R β := lift (fun a => atom (e a))
 @[simp] theorem map_atom (e : α → β) (a : α) : map (R:=R) e (atom a)=atom (e a) := lift_atom _ _
 theorem map_inverse (e : α ≃ β) (p : A R α) : map e.symm (map e p)=p := by
@@ -456,14 +467,28 @@ end AlphabetTransport
 
 namespace SecondStage
 open AssociativeElimination WordGrading PolynomialOrdering
+/-- The characteristic-two coefficient field for the second ordering stage. -/
 abbrev K := ZMod 2
+/-- The three-letter fiber alphabet of the second stage. -/
 abbrev F := Fin 3
+/-- The singleton alphabet for the second-stage base. -/
 abbrev B := Unit
+/-- The disjoint sum of the fiber and base alphabets for second-stage ordering. -/
 abbrev E := Sum F B
+/-- The original four-letter base alphabet viewed as the input to the second stage. -/
 abbrev Old := CountTables.B
 
+/-- Relabel the second-stage base letter as zero and the three fiber letters as one through
+three.
+-/
 def toOld : E → Old | .inl 0 => 1 | .inl 1 => 2 | .inl 2 => 3 | .inr _ => 0
+/-- Separate the old base letter zero from the other three letters to obtain the second-stage
+alphabet.
+-/
 def fromOld : Old → E | 0 => .inr () | 1 => .inl 0 | 2 => .inl 1 | 3 => .inl 2
+/-- The equivalence between the split second-stage alphabet and the original four-letter
+alphabet.
+-/
 def equiv : E ≃ Old where
   toFun := toOld
   invFun := fromOld
@@ -472,8 +497,11 @@ def equiv : E ≃ Old where
     | inr a => cases a; rfl
   right_inv a := by fin_cases a <;> rfl
 
+/-- Count the middle fiber letter once and give the other two fiber letters count zero. -/
 def fc : F → ℕ | 1 => 1 | _ => 0
+/-- Assign count zero to the singleton second-stage base alphabet. -/
 def bc : B → ℕ := fun _ => 0
+/-- Combine the fiber and base counts on the split second-stage alphabet. -/
 def count : E → ℕ := Sum.elim fc bc
 
 theorem count_toOld (s : E) : CountTables.baseCount (toOld s)=count s := by
@@ -484,24 +512,37 @@ theorem count_toOld (s : E) : CountTables.baseCount (toOld s)=count s := by
 theorem count_fromOld (a : Old) : count (fromOld a)=CountTables.baseCount a := by
   fin_cases a <;> rfl
 
+/-- Transport second-stage words back to the original four-letter alphabet. -/
 def outward : A K E →ₐ[K] A K Old := AlphabetTransport.map toOld
+/-- Transport original four-letter words to the split second-stage alphabet. -/
 def inward : A K Old →ₐ[K] A K E := AlphabetTransport.map fromOld
 @[simp] theorem outward_inward (p : A K Old) : outward (inward p)=p :=
   AlphabetTransport.map_inverse equiv.symm p
 @[simp] theorem inward_outward (p : A K E) : inward (outward p)=p :=
   AlphabetTransport.map_inverse equiv p
 
+/-- The first of the three second-stage fiber generators. -/
 def H : A K F := atom 0
+/-- The middle fiber generator, which contributes one to the second-stage count. -/
 def U : A K F := atom 1
+/-- The final generator of the second-stage fiber. -/
 def V : A K F := atom 2
+/-- The associative commutator used to express the second-stage action. -/
 abbrev bracket := @CountTables.bracket
+/-- The shared second-stage action, using the commutator of H and V on the outer letters and
+that of H plus V with U on the middle letter.
+-/
 def common (_ : B) : F → A K F
   | 0 | 2 => bracket H V
   | 1 => bracket (H+V) U
+/-- The second-stage correction bracketing the commutator with U once more on each outer
+letter.
+-/
 def higher (_ : B) : F → A K F
   | 0 => bracket (bracket H U) U
   | 2 => bracket (bracket V U) U
   | _ => 0
+/-- Add the higher-count correction to the common second-stage table. -/
 def source (b : B) (a : F) := common b a+higher b a
 
 theorem H_homo : H∈homogeneous fc 0 := word_mem (FreeMonoid.of 0) rfl
@@ -534,6 +575,9 @@ theorem source_difference (b : B) (a : F) : source b a-common b a∈above fc (bc
   rw [source,add_sub_cancel_left]
   exact space_mono (by intro w hw; change degree fc w=bc b+fc a+2 at hw; omega) (higher_homo b a)
 
+/-- Order a word by splitting its alphabet, normalizing for the given action, and
+transporting back.
+-/
 def order (δ : B → F → A K F) : A K Old →ₗ[K] A K Old :=
   outward.toLinearMap.comp ((ordered δ).comp inward.toLinearMap)
 
@@ -577,11 +621,17 @@ theorem order_common_below (n : ℕ) (p : A K Old)
 end SecondStage
 namespace ExactCountOrdering
 open AssociativeElimination WordGrading PolynomialOrdering
+/-- The characteristic-two coefficient field for the exact-count comparison. -/
 abbrev K := ZMod 2
+/-- The full mixed alphabet formed by the first-stage fiber and base letters. -/
 abbrev E := Sum CountTables.F CountTables.B
+/-- The combined count on the first-stage mixed alphabet. -/
 def count : E → ℕ := Sum.elim CountTables.fiberCount CountTables.baseCount
+/-- The two-stage word ordering using the full source actions at both stages. -/
 def S : A K E →ₗ[K] A K E := iterated CountTables.source (SecondStage.order SecondStage.source)
+/-- The two-stage ordering using the common action tables at both stages. -/
 def C : A K E →ₗ[K] A K E := iterated CountTables.common (SecondStage.order SecondStage.common)
+/-- The two-stage ordering using the target table first and the common table second. -/
 def T : A K E →ₗ[K] A K E := iterated CountTables.target (SecondStage.order SecondStage.common)
 
 theorem source_comparison {n : ℕ} {p : A K E} (hp : p ∈ homogeneous count n) :
@@ -665,10 +715,13 @@ end PolynomialOrdering
 namespace SourceEnveloping
 open AssociativeElimination WordGrading
 attribute [local instance] LieRing.ofAssociativeRing
+/-- The coefficient field for the source enveloping-algebra realization. -/
 abbrev K := ZMod 2
+/-- The generic braid enveloping algebra over the two-element field. -/
 abbrev Env (α : Type*) := GenericBraid.Env K α
 open scoped TensorProduct
 
+/-- The augmentation that sends every braid Lie generator to zero. -/
 def augment (α : Type*) : Env α →ₐ[K] K := UniversalEnvelopingAlgebra.lift K 0
 instance envCharP (α : Type*) : CharP (Env α) 2 :=
   charP_of_injective_algebraMap (R:=K) (by
@@ -692,11 +745,12 @@ theorem fiberIn_injective (α : Type*) :
       UniversalEnvelopingAlgebra.ι K (GenericBraid.t none (some a)) := by
   simp [GenericBraid.fiberIn]
 
-@[simp] theorem baseIn_ι {α : Type*} (g : GenericBraid.T K α) :
+theorem baseIn_ι {α : Type*} (g : GenericBraid.T K α) :
     GenericBraid.baseIn (UniversalEnvelopingAlgebra.ι K g)=
       UniversalEnvelopingAlgebra.ι K (GenericBraid.baseLie g) := by
   simp [GenericBraid.baseIn]
 
+/-- The image of an infinitesimal braid chord in the source enveloping algebra. -/
 def chord {α : Type*} (i j : α) : Env α := UniversalEnvelopingAlgebra.ι K (GenericBraid.t i j)
 @[simp] theorem chord_self {α : Type*} (i : α) : chord i i=0 := by simp [chord]
 theorem chord_comm {α : Type*} (i j : α) : chord i j=chord j i := by
@@ -708,7 +762,7 @@ theorem chord_comm {α : Type*} (i j : α) : chord i j=chord j i := by
   rw [baseIn_ι,GenericBraid.baseLie_t]
   rfl
 
-@[simp] theorem fiber_chord {α : Type*} (a : α) :
+theorem fiber_chord {α : Type*} (a : α) :
     GenericBraid.fiberIn (atom a : A K α)=chord none (some a) := fiberIn_atom a
 
 theorem base_fiber_left {α : Type*} (i j : α) :
@@ -753,6 +807,7 @@ theorem of_atoms (f : A R α →ₐ[R] U) (u : U) (d : α → A R α)
 end AssociativeAction
 namespace SourceAlphabet
 open AssociativeElimination AlphabetTransport
+/-- The coefficient field for the source alphabet realizations. -/
 abbrev K := ZMod 2
 variable {α β : Type*}
 theorem map_cancel (f : α → β) (g : β → α) (he : ∀ a, g (f a) = a) (p : A K α) :
@@ -767,6 +822,9 @@ theorem map_injective (f : α → β) (g : β → α) (he : ∀ a, g (f a) = a) 
     Function.Injective (map (R:=K) f) :=
   Function.LeftInverse.injective (map_cancel f g he)
 
+/-- Identify the five count-table letters with the common auxiliary letter and the two
+indexed b and c letters.
+-/
 def letter5 : CountTables.F ≃ RestrictedAlphabet.Letter (Fin 2) where
   toFun a := match a with | 0 => .a | 1 => .b 0 | 2 => .b 1 | 3 => .c 0 | 4 => .c 1
   invFun s := match s with | .a => 0 | .b i => ⟨i.val+1,by omega⟩ | .c i => ⟨i.val+3,by omega⟩
@@ -776,6 +834,9 @@ def letter5 : CountTables.F ≃ RestrictedAlphabet.Letter (Fin 2) where
     | b i => fin_cases i <;> rfl
     | c i => fin_cases i <;> rfl
 
+/-- Identify the first realization's distinguished letter and two ordinary letters with the
+option alphabet.
+-/
 def letter3 : CountTables.G ≃ Option (Fin 2) where
   toFun a := match a with | 0 => none | 1 => some 0 | 2 => some 1
   invFun a := match a with | none => 0 | some i => ⟨i.val+1,by omega⟩
@@ -806,23 +867,34 @@ end SourceAlphabet
 namespace SourceModel
 open AssociativeElimination AlphabetTransport SourceEnveloping
 open scoped TensorProduct
+/-- The common characteristic-two coefficient field of the nested source models. -/
 abbrev K := ZMod 2
+/-- The two-letter strand index type at the innermost stage. -/
 abbrev S1 := Option Unit
+/-- The three-letter strand index type used in the intermediate model. -/
 abbrev S2 := Option S1
+/-- The four-letter strand index type used for the full source model. -/
 abbrev S3 := Option S2
 
+/-- Exchange the two strand labels in the innermost model. -/
 def swap : S1 ≃ S1 where
   toFun | none => some () | some _ => none
   invFun | none => some () | some _ => none
   left_inv s := by cases s with | none => rfl | some a => cases a; rfl
   right_inv s := by cases s with | none => rfl | some a => cases a; rfl
 
+/-- Identify the second-stage fiber letters with the common, b, and c auxiliary letters in
+order.
+-/
 def smallLetters : SecondStage.F ≃ RestrictedAlphabet.Letter Unit where
   toFun | 0 => .a | 1 => .b () | 2 => .c ()
   invFun | .a => 0 | .b _ => 1 | .c _ => 2
   left_inv a := by fin_cases a <;> rfl
   right_inv s := by cases s with | a => rfl | b i => cases i; rfl | c i => cases i; rfl
 
+/-- Realize the second-stage fiber words by the quadratic substitution followed by exchanging
+the two inner labels.
+-/
 def secondRealize : A K SecondStage.F →ₐ[K] A K S1 :=
   (map swap).comp (RestrictedAlphabet.substitution.comp (map smallLetters))
 theorem secondRealize_injective : Function.Injective secondRealize :=
@@ -830,6 +902,9 @@ theorem secondRealize_injective : Function.Injective secondRealize :=
     (RestrictedAlphabet.injective.comp
       (SourceAlphabet.map_injective smallLetters smallLetters.symm smallLetters.symm_apply_apply))
 
+/-- The associative endomorphism on the singleton alphabet sending its generator to its
+square.
+-/
 def square : A K Unit →ₐ[K] A K Unit := lift (fun _ => atom ()*atom ())
 theorem square_injective : Function.Injective square := by
   intro p q h
@@ -847,12 +922,18 @@ theorem square_injective : Function.Injective square := by
   simp only [AlgHom.comp_apply] at hp hq
   rw [hp,hq,h]
 
+/-- Map the square of the innermost generator into the first braid fiber. -/
 def tail : A K Unit →ₐ[K] Env S1 := GenericBraid.fiberIn.comp square
 theorem tail_injective : Function.Injective tail := fiberIn_injective Unit|>.comp square_injective
 
+/-- Include the realized second-stage fiber words in the three-strand enveloping algebra. -/
 def secondFiber : A K SecondStage.F →ₐ[K] Env S2 := GenericBraid.fiberIn.comp secondRealize
+/-- Include the tail model into the base of the three-strand enveloping algebra. -/
 def secondBase : A K Unit →ₐ[K] Env S2 := GenericBraid.baseIn.comp tail
 
+/-- Interpret the two-stage tensor normal form using the second-stage fiber realization and
+the tail.
+-/
 def secondNormal : (A K SecondStage.F ⊗[K] A K Unit) →ₗ[K] Env S2 :=
   GenericBraid.normal.comp (TensorProduct.map secondRealize.toLinearMap tail.toLinearMap)
 @[simp] theorem secondNormal_tmul (p : A K SecondStage.F) (q : A K Unit) :
@@ -862,6 +943,9 @@ theorem secondNormal_injective : Function.Injective secondNormal :=
   GenericBraid.normal_injective.comp (TensorProduct.map_injective_of_flat_flat
     secondRealize.toLinearMap tail.toLinearMap secondRealize_injective tail_injective)
 
+/-- Identify the distinguished generator and two ordinary generators with the three
+intermediate strand labels.
+-/
 def topLetters : CountTables.G ≃ S2 where
   toFun | 0 => some (some ()) | 1 => some none | 2 => none
   invFun | none => 2 | some none => 1 | some (some _) => 0
@@ -870,11 +954,18 @@ def topLetters : CountTables.G ≃ S2 where
     | none => rfl
     | some a => cases a with | none => rfl | some a => cases a; rfl
 
+/-- Rename the three-letter realization of the first-stage count table into the intermediate
+strand alphabet.
+-/
 def topRealize : A K CountTables.F →ₐ[K] A K S2 :=
   (map topLetters).comp CountTables.realize
 
+/-- Include the realized top fiber words in the four-strand enveloping algebra. -/
 def topFiber : A K CountTables.F →ₐ[K] Env S3 := GenericBraid.fiberIn.comp topRealize
 
+/-- Interpret a three-factor normal form by multiplying the realized top fiber and the
+interpreted two-stage base.
+-/
 def tripleNormal : (A K CountTables.F ⊗[K] (A K SecondStage.F ⊗[K] A K Unit)) →ₗ[K] Env S3 :=
   GenericBraid.normal.comp (TensorProduct.map topRealize.toLinearMap secondNormal)
 
@@ -904,16 +995,30 @@ section
 open AssociativeElimination AlphabetTransport SourceEnveloping
 attribute [local instance] LieRing.ofAssociativeRing
 
+/-- The intermediate strand labeled by two successive inclusions of the unique innermost
+strand.
+-/
 def root : S2 := some (some ())
+/-- The intermediate strand obtained by including the distinguished strand of the innermost
+model.
+-/
 def one : S2 := some none
+/-- The distinguished strand of the intermediate model. -/
 def two : S2 := none
+/-- The two intermediate chords from root to one and from root to two. -/
 def oldX : Fin 2 →
     Env S2 | 0 => SourceEnveloping.chord root one | 1 => SourceEnveloping.chord root two
+/-- The intermediate chord joining the two strands other than root. -/
 def oldU : Env S2 := SourceEnveloping.chord one two
 
+/-- Include the three-letter word algebra directly in the top fiber with the prescribed
+strand labels.
+-/
 def rawFiber : A K CountTables.G →ₐ[K] Env S3 :=
   GenericBraid.fiberIn.comp (map topLetters)
+/-- Include one of the two root chords from the intermediate model into the top base. -/
 def baseX (i : Fin 2) : Env S3 := GenericBraid.baseIn (oldX i)
+/-- Include the chord joining the two non-root intermediate strands into the top base. -/
 def baseU : Env S3 := GenericBraid.baseIn oldU
 
 @[simp] theorem rawFiber_atom (a : CountTables.G) :
@@ -972,11 +1077,15 @@ theorem raw_epsilon (p : A K CountTables.G) :
   exact AssociativeAction.of_atoms rawFiber baseU _
     (fun a => by simpa only [CountTables.ε,deriv_atom] using raw_epsilon_atoms a) p
 
+/-- Realize the old base letters by squares of the two root chords, the third chord, and its
+commutator with the first root chord.
+-/
 def oldBase : A K CountTables.B →ₐ[K] Env S2 := lift (fun b => match b with
   | 0 => oldX 0*oldX 0
   | 1 => oldX 1*oldX 1
   | 2 => oldU
   | _ => ⁅oldX 0,oldU⁆)
+/-- Transport the realized old base into the base of the full four-strand model. -/
 def topBase : A K CountTables.B →ₐ[K] Env S3 := GenericBraid.baseIn.comp oldBase
 
 theorem baseDeriv_action (b : CountTables.B) (p : A K CountTables.G) :
@@ -1012,9 +1121,15 @@ section
 open AssociativeElimination AlphabetTransport SourceEnveloping
 attribute [local instance] LieRing.ofAssociativeRing
 
+/-- The ordinary generator in the innermost two-letter word algebra. -/
 def smallX : A K S1 := atom (some ())
+/-- The distinguished generator in the innermost two-letter word algebra. -/
 def smallY : A K S1 := atom none
+/-- The derivation sending both innermost generators to their commutator. -/
 def smallD : Module.End K (A K S1) := deriv (fun _ => ⁅smallX,smallY⁆)
+/-- Collapse the three-letter realization to the two-letter inner alphabet by killing its
+third generator.
+-/
 def squash : A K CountTables.G →ₐ[K] A K S1 := lift (fun a => match a with
   | 0 => smallX | 1 => smallY | _ => 0)
 
@@ -1033,6 +1148,9 @@ theorem squash_delta (p : A K CountTables.G) :
     rw [hp,hq]
     exact (AssociativeElimination.deriv_mul _ _ _).symm
 
+/-- Identify the second-stage fiber letters with the three selected letters of the
+first-stage fiber.
+-/
 def smallIndex : SecondStage.F → CountTables.F | 0 => 0 | 1 => 1 | 2 => 3
 
 theorem secondRealize_factor : secondRealize=
@@ -1064,7 +1182,11 @@ theorem second_realization (a : SecondStage.F) :
   change squash (CountTables.baseDeriv 0 (CountTables.realize (atom (smallIndex a))))=_
   rw [CountTables.source_realization]
 
+/-- Include the two-letter associative word algebra into the fiber of the intermediate braid
+model.
+-/
 def smallRaw : A K S1 →ₐ[K] Env S2 := GenericBraid.fiberIn
+/-- The old chord between the two included inner strands in the intermediate model. -/
 def smallBase : Env S2 := SourceEnveloping.chord (some none) (some (some ()))
 
 theorem small_action (p : A K S1) : ⁅smallBase,smallRaw p⁆=smallRaw (smallD p) := by
@@ -1132,6 +1254,7 @@ end
 open AssociativeElimination PolynomialOrdering
 open scoped TensorProduct
 
+/-- Split and normalize the old base word into the second-stage fiber and singleton factors. -/
 def normal2 : A K CountTables.B →ₗ[K] (A K SecondStage.F ⊗[K] A K Unit) :=
   (normalize SecondStage.source).comp SecondStage.inward.toLinearMap
 
@@ -1145,6 +1268,9 @@ theorem normal2_correct (q : A K CountTables.B) : secondNormal (normal2 q)=oldBa
   rw [interpret_normalize _ _ _ second_action]
   exact (AlgHom.congr_fun oldBase_factor q).symm
 
+/-- Normalize with the full first-stage table and then normalize its base factor by the
+second-stage source table.
+-/
 def normal3 : A K ExactCountOrdering.E →ₗ[K]
     (A K CountTables.F ⊗[K] (A K SecondStage.F ⊗[K] A K Unit)) :=
   (TensorProduct.map LinearMap.id normal2).comp (normalize CountTables.source)
@@ -1166,9 +1292,13 @@ theorem normal3_correct (q : A K ExactCountOrdering.E) :
     (normalize CountTables.source q)=_
   rw [h,interpret_normalize _ _ _ top_action]
 
+/-- Merge the two innermost factors and return the resulting word to the original base
+alphabet.
+-/
 def collect2 : (A K SecondStage.F ⊗[K] A K Unit) →ₗ[K] A K CountTables.B :=
   SecondStage.outward.toLinearMap.comp merge
 
+/-- Collect the three normalized factors into a mixed word on the first-stage alphabet. -/
 def collect3 : (A K CountTables.F ⊗[K] (A K SecondStage.F ⊗[K] A K Unit)) →ₗ[K]
     A K ExactCountOrdering.E := merge.comp (TensorProduct.map LinearMap.id collect2)
 
@@ -1220,6 +1350,9 @@ theorem op_above (κ : α → α → α → R) (l r : α)
   omega
 
 variable {β : Type*}
+/-- Extend the boundary-dependent weighted deletion operators from base letters to all base
+words.
+-/
 def action (κ : β → α → α → α → R) (l r : α) : A R β →ₐ[R] Module.End R (A R α) :=
   lift (fun b => op (κ b) l r)
 @[simp] theorem action_atom (κ : β → α → α → α → R) (l r : α) (b : β) :
@@ -1272,6 +1405,9 @@ theorem op_sub (κ μ : α → α → α → R) (l r : α) :
   have h := raw_sub κ μ l r w.toList
   simpa only [← op_word,FreeMonoid.ofList_toList,LinearMap.sub_apply] using h
 
+/-- Retain a local deletion coefficient exactly when the deleted letter's weight matches the
+operator's cost.
+-/
 def cut (κ : β → α → α → α → R) (wt : α → ℕ) (cost : β → ℕ)
     (b : β) (l a r : α) : R := if wt a=cost b then κ b l a r else 0
 
@@ -1387,18 +1523,27 @@ end WeightedDeletion
 
 namespace RowTwo
 open AssociativeElimination WordGrading WeightedDeletion
+/-- The two-element field for the second row of deletion coefficients. -/
 abbrev K := ZMod 2
+/-- The four letters of the finite deletion alphabet, including the left and right boundary
+labels.
+-/
 inductive Letter | o | e | p | w deriving DecidableEq
 instance : Fintype Letter := ⟨{.o,.e,.p,.w}, by intro x; cases x <;> simp⟩
+/-- The three substitution slots carrying the A, C, and B deletion operators. -/
 inductive Slot | A | C | B deriving DecidableEq
 instance : Fintype Slot := ⟨{.A,.C,.B}, by intro x; cases x <;> simp⟩
 open Letter Slot
 
+/-- The row-two local deletion rule keyed by the slot, the letter being deleted, and its two
+neighbors.
+-/
 def κ : Slot → Letter → Letter → Letter → K
   | .A,_,a,b => if a=.e ∧ b=.w then 1 else 0
   | .C,l,a,b => if a=.p then (if l=.e ∨ l=.w then 1 else 0)+(if b=.e ∨ b=.w then 1 else 0) else 0
   | .B,l,a,b => if a=.o then (if l=.p then 1 else 0)+(if b=.p then 1 else 0) else 0
 
+/-- The condition that every letter after an occurrence of e is also e. -/
 def Good (s : List Letter) : Prop := s.Pairwise (fun a b => a=.e → b=.e)
 
 theorem head_character : ∀ k l a b,κ k l a b≠0 →
@@ -1455,6 +1600,9 @@ theorem step_bad (k : Slot) {l : Letter} {s t : List Letter}
     (h : Step (κ k) .w l s t) (hw : .w ∉ s) (hg : ¬Good (l::s)) : ¬Good (l::t) :=
   fun ht => hg (step_good k h hw ht)
 
+/-- The span of words without w for which prepending the left boundary o violates the
+e-suffix condition.
+-/
 def badSpace : Submodule K (A K Letter) :=
   space (fun w => .w∉w.toList ∧ ¬Good (.o::w.toList))
 
@@ -1549,6 +1697,9 @@ namespace TerminalDeletion
 open AssociativeElimination WordGrading WeightedDeletion
 variable {R α : Type*} [CommRing R] [DecidableEq α]
 
+/-- Delete the selected ordinary letter only when it is immediately followed by the terminal
+none label.
+-/
 def κ (k : α) (_ a b : Option α) : R := if a=some k ∧ b=none then 1 else 0
 
 theorem raw_snoc (k a : α) (l : Option α) (s : List α) :
@@ -1626,6 +1777,7 @@ open AssociativeElimination
 attribute [local instance] LieRing.ofAssociativeRing
 variable {R α ι : Type*} [CommRing R]
 
+/-- Sum the ordered commutators of the deletion operators indexed by the given pairs. -/
 def commSum (ν : ι → α → α → R) (pairs : List (ι × ι)) (l r : α) :
     Module.End R (A R α) :=
   (pairs.map (fun ij => ⁅op (ν ij.2) l r,op (ν ij.1) l r⁆)).sum
@@ -1677,26 +1829,35 @@ end Deletion
 namespace TargetDeletion
 open AssociativeElimination DeletionTable
 attribute [local instance] LieRing.ofAssociativeRing
+/-- The two-element coefficient field of the target deletion operators. -/
 abbrev K := ZMod 2
+/-- The first-stage fiber-letter index set used by the target deletion table. -/
 abbrev F := CountTables.F
+/-- The first-stage base-letter index set used by the target deletion table. -/
 abbrev B := CountTables.B
+/-- The mixed target index type for the fiber and base operators. -/
 abbrev E := Sum F B
 
+/-- Assign each target fiber letter its list of contributing hyperplane labels. -/
 def fiber : F → List Hyperplane
   | 0 => [.a3]
   | 1 => [.p13]
   | 2 => [.p23]
   | 3 => [.p13,.m13]
   | 4 => [.p23,.m23]
+/-- Assign each target base letter its list of contributing hyperplane labels. -/
 def base : B → List Hyperplane
   | 0 => [.a1]
   | 1 => [.a2]
   | 2 => [.p12]
   | 3 => [.p12,.m12]
+/-- Use the fiber or base hyperplane list according to the target letter. -/
 def labels : E → List Hyperplane := Sum.elim fiber base
 
+/-- Sum the hyperplane weights in the label list for the given target letter and edge. -/
 def ν (i : E) (a b : Letter) : K := ((labels i).map (fun h => (weight h a b : K))).sum
 
+/-- The extra fiber commutator pairs in the target correction table. -/
 def extra : B → F → List (F×F)
   | 0,0 | 0,3 => [(0,3)]
   | 0,1 => [(0,1),(3,1)]
@@ -1709,6 +1870,9 @@ def extra : B → F → List (F×F)
   | 3,3 | 3,4 => [(3,4)]
   | _,_ => []
 
+/-- Combine the base-fiber commutator pair with the additional fiber-fiber pairs in the
+prescribed order.
+-/
 def pairs (b : B) (a : F) : List (E×E) :=
   (Sum.inl a,Sum.inr b)::(extra b a).map (fun ij => (Sum.inl ij.2,Sum.inl ij.1))
 
@@ -1727,8 +1891,10 @@ theorem target_eq (b : B) (a : F) : CountTables.target b a=
 variable {α : Type*}
 variable (ν : E → α → α → K)
 
+/-- Evaluate a fiber word by composing the target deletion operators of its letters. -/
 def evalFiber (l r : α) : A K F →ₐ[K] Module.End K (A K α) :=
   lift (fun a => Deletion.op (ν (.inl a)) l r)
+/-- Evaluate a base word by composing the target deletion operators of its letters. -/
 def evalBase (l r : α) : A K B →ₐ[K] Module.End K (A K α) :=
   lift (fun b => Deletion.op (ν (.inr b)) l r)
 
@@ -1864,6 +2030,9 @@ theorem exact_allocation_lower_test (κ : β → α → α → α → R) (l r : 
   have hz := coeff_support h 1 (by simp [degree_one])
   simpa only [MonoidAlgebra.coeff_sub,Finsupp.sub_apply,sub_eq_zero] using hz
 
+/-- The functional that evaluates an operator word on s and reads the coefficient of the
+empty word.
+-/
 def scalar (κ : β → α → α → α → R) (l r : α) (s : FreeMonoid α) : A R β →ₗ[R] R where
   toFun p := (action κ l r p (word s)).coeff 1
   map_add' p q := by simp only [map_add,LinearMap.add_apply,MonoidAlgebra.coeff_add,
@@ -1912,6 +2081,7 @@ namespace EmbeddedTerminal
 open AssociativeElimination WordGrading WeightedDeletion
 variable {R α β : Type*} [CommRing R] [DecidableEq α] [DecidableEq β]
 
+/-- Delete an encoded letter only when it is followed by the specified terminal label. -/
 def κ (enc : α → β) (r : β) (k : α) (_ a b : β) : R :=
   if a=enc k ∧ b=r then 1 else 0
 
@@ -1998,6 +2168,7 @@ open AssociativeElimination WordGrading
 variable {R α : Type*} [CommRing R]
 attribute [local instance] LieRing.ofAssociativeRing
 
+/-- Reverse the letters of each basis word and extend the reversal linearly. -/
 def rev : A R α →ₗ[R] A R α :=
   (Finsupp.linearCombination R (fun w : FreeMonoid α => word (star w))).comp
     (MonoidAlgebra.coeffLinearEquiv R).toLinearMap
@@ -2069,9 +2240,11 @@ namespace RowKernel
 open AssociativeElimination WordGrading WeightedDeletion RowTwo
 open RowTwo.Letter RowTwo.Slot
 
+/-- The four rows whose deletion evaluations are combined in the kernel equation. -/
 inductive Row | one | two | three | four deriving DecidableEq
 instance : Fintype Row := ⟨{.one,.two,.three,.four},by intro i; cases i <;> simp⟩
 
+/-- The four local deletion tables grouped by row and substitution slot. -/
 def κ : Row → Slot → Letter → Letter → Letter → K
   | .one, .A, _, a, b | .one, .C, _, a, b => if a=.e ∧ b=.w then 1 else 0
   | .one, .B, _, a, b => if a=.o ∧ b=.w then 1 else 0
@@ -2088,6 +2261,7 @@ def κ : Row → Slot → Letter → Letter → Letter → K
   | .four, .C, _, a, b => if (a=.e ∨ a=.p) ∧ b=.w then 1 else 0
   | .four, .B, _, a, b => if a=.o ∧ b=.w then 1 else 0
 
+/-- Encode slots A, C, and B as e, p, and o, respectively. -/
 def enc : Slot → Letter | .A => .e | .C => .p | .B => .o
 
 theorem enc_injective : Function.Injective enc := by intro a b; cases a <;> cases b <;> decide
@@ -2097,9 +2271,13 @@ theorem enc_not_w (a : Slot) : enc a≠.w := by cases a <;> decide
 @[simp] theorem enc_eq_e (a : Slot) : enc a=.e ↔ a=.A := by cases a <;> decide
 @[simp] theorem enc_eq_p (a : Slot) : enc a=.p ↔ a=.C := by cases a <;> decide
 
+/-- The indicator of the A slot. -/
 def aCount (a : Slot) : ℕ := if a=.A then 1 else 0
+/-- The indicator of the C slot. -/
 def cCount (a : Slot) : ℕ := if a=.C then 1 else 0
+/-- The indicator of the e letter in the deletion alphabet. -/
 def eCount (a : Letter) : ℕ := if a=.e then 1 else 0
+/-- The indicator of the p letter in the deletion alphabet. -/
 def pCount (a : Letter) : ℕ := if a=.p then 1 else 0
 
 theorem count_enc_e (s : List Slot) :
@@ -2129,6 +2307,7 @@ theorem cut_four : cut (κ .four) eCount aCount=EmbeddedTerminal.κ enc .w := by
   revert k l a b
   decide
 
+/-- The condition that all slots following any occurrence of A are themselves A. -/
 def good (s : List Slot) : Prop := s.Pairwise (fun a b => a=.A → b=.A)
 
 theorem good_enc (s : List Slot) : RowTwo.Good (.o::s.map enc) ↔ good s := by
@@ -2139,6 +2318,9 @@ theorem enc_no_w (s : List Slot) : .w∉s.map enc := by
   obtain ⟨a,_,h⟩ := List.mem_map.mp h
   exact enc_not_w a h
 
+/-- Evaluate a row-specific deletion operator on the encoded input word and read its
+empty-word coefficient.
+-/
 def test (i : Row) (s : List Slot) : A K Slot →ₗ[K] K :=
   scalar (κ i) .o .w (FreeMonoid.ofList (s.map enc))
 
@@ -2178,6 +2360,7 @@ theorem test_four (s : List Slot) {p : A K Slot}
   rw [test_cut .four s hp,cut_four]
   exact EmbeddedTerminal.test enc enc_injective .o .w enc_not_w p s
 
+/-- The vanishing condition for the sum of the four scalar row tests. -/
 def Equation (p : A K Slot) (s : List Slot) : Prop :=
   test .one s p+test .two s p+test .three s p+test .four s p=0
 
@@ -2254,8 +2437,10 @@ theorem coefficient_minimal (q : FreeLieAlgebra K Slot) (s : List Slot)
     rwa [WordReversal.coeff_reverse_charTwo] at hz
   · exact coefficient_bad s heq ha hc hp hg
 
+/-- Count a slot if it is either A or C. -/
 def acCount (k : Slot) : ℕ := aCount k+cCount k
 
+/-- The indicator of the B slot. -/
 def bCount (k : Slot) : ℕ := if k=.B then 1 else 0
 
 theorem degree_ac (w : FreeMonoid Slot) : degree acCount w=degree aCount w+degree cCount w := by
@@ -2309,7 +2494,11 @@ attribute [local instance] LieRing.ofAssociativeRing
 variable {R α : Type*} [CommRing R]
 variable (P : α → Prop) [DecidablePred P]
 
+/-- The associative retraction retaining the selected letters and sending every other
+generator to zero.
+-/
 def assoc : A R α →ₐ[R] A R α := lift (fun a => if P a then atom a else 0)
+/-- The free Lie retraction sending generators outside the selected alphabet to zero. -/
 def lie : FreeLieAlgebra R α →ₗ⁅R⁆ FreeLieAlgebra R α :=
   FreeLieAlgebra.lift R (fun a => if P a then FreeLieAlgebra.of R a else 0)
 
@@ -2365,6 +2554,7 @@ theorem lie_eq_self {q : FreeLieAlgebra R α}
   apply UniversalEmbedding.injective
   rw [embed_lie,assoc_eq_self P hq]
 
+/-- The Lie subalgebra generated by the selected letters. -/
 def sub : LieSubalgebra R (FreeLieAlgebra R α) :=
   LieSubalgebra.lieSpan R (FreeLieAlgebra R α) {p | ∃ a,P a ∧ p=FreeLieAlgebra.of R a}
 
@@ -2531,12 +2721,16 @@ end WeightedDeletion
 namespace LeadingRows
 open AssociativeElimination WordGrading WeightedDeletion RowTwo
 open RowKernel
+/-- The mixed fiber and base alphabet used to express the leading row substitutions. -/
 abbrev E := TargetDeletion.E
 
+/-- Identify the row-testing letters with the corresponding deletion-table labels. -/
 def toLetter : Letter → DeletionTable.Letter | .o => .o | .e => .e | .p => .p | .w => .w
 
+/-- The target edge weight for a named operator, transported to the row-testing alphabet. -/
 def edge (i : E) (a b : Letter) : K := TargetDeletion.ν i (toLetter a) (toLetter b)
 
+/-- The table of named generators contributing to each slot in each row. -/
 def slots : Row → Slot → List E
   | .one,.A => [.inr 0]
   | .one,.C => [.inr 3,.inl 3]
@@ -2551,14 +2745,20 @@ def slots : Row → Slot → List E
   | .four,.C => [.inr 3]
   | .four,.B => [.inr 2]
 
+/-- Substitute each slot by the sum of its named generators in the selected row. -/
 def subst (i : Row) : A K Slot →ₐ[K] A K E :=
   lift (fun k => ((slots i k).map atom).sum)
 
+/-- Sum the named edge weights corresponding to a row and slot. -/
 def slotEdge (i : Row) (k : Slot) (a b : Letter) : K :=
   ((slots i k).map (fun e => edge e a b)).sum
 
+/-- The unrestricted row deletion coefficient given by the difference of the two neighboring
+edge weights.
+-/
 def κ₀ (i : Row) (k : Slot) (l a b : Letter) : K := slotEdge i k a b-slotEdge i k l a
 
+/-- The count that detects occurrences of the letter o. -/
 def zeroCount (a : Letter) : ℕ := if a=.o then 1 else 0
 
 theorem zero_cost (i : Row) : ∀ k l a b,κ₀ i k l a b≠0 → zeroCount a≤bCount k := by
@@ -2568,6 +2768,7 @@ theorem cut_table (i : Row) : ∀ k l a b,l≠.w → a≠.w →
     cut (κ₀ i) zeroCount bCount k l a b=RowKernel.κ i k l a b := by
   cases i <;> decide
 
+/-- Evaluate words in named operators by composing their deletion actions. -/
 def operators (l r : Letter) : A K E →ₐ[K] Module.End K (A K Letter) :=
   lift (fun e => Deletion.op (edge e) l r)
 
@@ -2608,7 +2809,9 @@ theorem scalar_allocated (i : Row) (s : List Slot) {q : A K Slot}
     obtain ⟨k,_,rfl⟩ := List.mem_map.mp ha
     exact RowKernel.enc_not_w k)
 
+/-- The combined first-stage count on the named operators. -/
 def namedCount : E → ℕ := Sum.elim CountTables.fiberCount CountTables.baseCount
+/-- The local deletion coefficient of a single named operator before any count restriction. -/
 def namedκ (i : E) (l a b : Letter) : K := edge i a b-edge i l a
 
 theorem named_zero_cost : ∀ i l a b,namedκ i l a b≠0 → zeroCount a≤namedCount i := by
@@ -2620,6 +2823,7 @@ theorem named_action (l r : Letter) : operators l r=action namedκ l r := by
   simp only [operators,lift_atom,action_atom]
   exact (edge_op (edge i) l r).symm
 
+/-- The sum of the four leading row substitutions on a slot polynomial. -/
 def P (q : A K Slot) : A K E := subst .one q+subst .two q+subst .three q+subst .four q
 
 theorem scalar_subst (i : Row) (s : List Slot) (q : A K Slot) :
@@ -2652,12 +2856,17 @@ theorem equation_of_low_interpretation (q : A K Slot) (r : ℕ)
 open PolynomialOrdering
 attribute [local instance] LieRing.ofAssociativeRing
 
+/-- The extra fiber commutator pairs for each letter at the second ordering stage. -/
 def secondExtra : SecondStage.F → List (SecondStage.F×SecondStage.F)
   | 0 | 2 => [(0,2)]
   | 1 => [(0,1),(2,1)]
 
+/-- The second-stage base-fiber pair followed by its additional ordered fiber commutator
+pairs.
+-/
 def secondPairs (a : SecondStage.F) : List (SecondStage.E×SecondStage.E) :=
   (.inl a,.inr ())::(secondExtra a).map (fun ij => (.inl ij.2,.inl ij.1))
+/-- The edge weight of a second-stage generator via its original base label. -/
 def secondEdge (e : SecondStage.E) : Letter → Letter → K := edge (.inr (SecondStage.toOld e))
 
 theorem second_curvature : ∀ a l x y z,((secondPairs a).map
@@ -2669,8 +2878,10 @@ theorem second_common (b : SecondStage.B) (a : SecondStage.F) : SecondStage.comm
   fin_cases a <;> simp [SecondStage.common,SecondStage.H,SecondStage.U,SecondStage.V,
     secondExtra,CountTables.bracket]
 
+/-- Interpret second-stage fiber words as compositions of their deletion operators. -/
 def secondFiber (l r : Letter) : A K SecondStage.F →ₐ[K] Module.End K (A K Letter) :=
   lift (fun a => Deletion.op (secondEdge (.inl a)) l r)
+/-- Interpret second-stage base words as compositions of their deletion operators. -/
 def secondBase (l r : Letter) : A K SecondStage.B →ₐ[K] Module.End K (A K Letter) :=
   lift (fun b => Deletion.op (secondEdge (.inr b)) l r)
 
@@ -2784,22 +2995,37 @@ namespace ExactPentagon
 open AssociativeElimination WordGrading RowTwo RowKernel LeadingRows
 open PolynomialOrdering
 
+/-- The mixed-alphabet base generator representing the chord between strands one and two. -/
 abbrev u12 : A K E := atom (.inr 2)
+/-- The mixed-alphabet fiber generator representing the chord between strands two and three. -/
 abbrev u23 : A K E := atom (.inl 2)
 
+/-- The correction terms for the second row, consisting of a square in slot A and a
+commutator in slot C.
+-/
 def extra : Slot → A K E
   | .A => u12*u12
   | .C => u12*u23-u23*u12
   | .B => 0
 
+/-- The corrected second-row substitution obtained by adding the slotwise extra term before
+extending to words.
+-/
 def exactTwo : A K Slot →ₐ[K] A K E :=
   lift (fun k => subst .two (atom k)+extra k)
 
+/-- The additional substitution sending A to the chord square, C to the chord commutator, and
+B to the other chord.
+-/
 def omitted : A K Slot →ₐ[K] A K E :=
   lift (fun | .A => u12*u12 | .C => u12*u23-u23*u12 | .B => u23)
 
+/-- Assign weight two to the quadratic slots A and C and weight one to the linear slot B. -/
 def weight : Slot → ℕ | .A | .C => 2 | .B => 1
 
+/-- The complete five-term substitution obtained from the three unchanged rows, the corrected
+second row, and the additional substitution.
+-/
 def full (p : A K Slot) : A K E :=
   subst .one p+exactTwo p+omitted p+subst .three p+subst .four p
 
@@ -2933,23 +3159,38 @@ end CharTwoAction
 namespace ExactPentagon
 open AssociativeElimination RowTwo RowKernel LeadingRows PolynomialOrdering
 open SourceEnveloping SourceModel
+/-- The two-element coefficient field for the exact pentagon realization. -/
 abbrev K := ZMod 2
 attribute [local instance] LieRing.ofAssociativeRing
 
+/-- The first ordinary top-fiber chord in the four-strand enveloping algebra. -/
 abbrev U13 : Env S3 := rawFiber (CountTables.Y 0)
+/-- The second ordinary top-fiber chord in the four-strand enveloping algebra. -/
 abbrev U23 : Env S3 := rawFiber (CountTables.Y 1)
+/-- The image of the first intermediate root chord in the four-strand base. -/
 abbrev X1 : Env S3 := baseX 0
+/-- The image of the second intermediate root chord in the four-strand base. -/
 abbrev X2 : Env S3 := baseX 1
+/-- The image of the chord between the two non-root intermediate strands in the four-strand
+base.
+-/
 abbrev U12 : Env S3 := baseU
 
+/-- Evaluate a two-letter associative polynomial by substituting x for false and y for true. -/
 def algEval {U : Type*} [Ring U] [Algebra K U] (x y : U) : A K Bool →ₐ[K] U :=
   lift (fun i => if i then y else x)
 
+/-- The quadratic substitution of the A, C, and B slots by x squared, the commutator of x and
+y, and y in the free word algebra.
+-/
 def quad : A K Slot →ₐ[K] A K Bool := lift (fun
   | .A => atom false*atom false
   | .C => atom false*atom true-atom true*atom false
   | .B => atom true)
 
+/-- Evaluate the quadratic slot substitution directly at two elements of the target
+associative algebra.
+-/
 def quadEval {U : Type*} [Ring U] [Algebra K U] (x y : U) : A K Slot →ₐ[K] U :=
   lift (fun | .A => x*x | .C => x*y-y*x | .B => y)
 
@@ -2959,6 +3200,9 @@ theorem algEval_quad {U : Type*} [Ring U] [Algebra K U] (x y : U) :
   intro k
   cases k <;> simp [quad,quadEval,algEval]
 
+/-- Interpret mixed letters using the top fiber and top base maps in the four-strand
+enveloping algebra.
+-/
 def interpretation : A K E →ₐ[K] Env S3 := evaluate topFiber topBase
 
 theorem interpretation_base (b : CountTables.B) : interpretation (atom (.inr b))=
@@ -3099,6 +3343,9 @@ theorem full_interpretation (p : A K Slot) :
       quadEval (X1+X2) (U13+U23) p from AlgHom.congr_fun interprets_three p,
     show interpretation (subst .four p)=quadEval X1 U12 p from AlgHom.congr_fun interprets_four p]
 
+/-- Identify the four numerical strand indices with the nested strand labels of the source
+model.
+-/
 def labels : Fin 4 ≃ S3 where
   toFun | 0 => some root | 1 => some one | 2 => some two | 3 => none
   invFun | some (some (some _)) => 0 | some (some none) => 1 | some none => 2 | none => 3
@@ -3112,27 +3359,30 @@ def labels : Fin 4 ≃ S3 where
         | none => rfl
         | some u => cases u; rfl
 
+/-- Relabel the generic braid Lie algebra on four numerical strands and then include it in
+the source enveloping algebra.
+-/
 def sourceHom : GenericBraid.T K (Fin 4) →ₗ⁅K⁆ Env S3 :=
   (UniversalEnvelopingAlgebra.ι K).comp (GenericBraid.rename labels)
 
 @[simp] theorem sourceHom_t (i j : Fin 4) : sourceHom (GenericBraid.t i j)=
     SourceEnveloping.chord (labels i) (labels j) := by
   simp [sourceHom,SourceEnveloping.chord]
-@[simp] theorem sourceHom_01 : sourceHom (GenericBraid.t 0 1)=X1 := by
+theorem sourceHom_01 : sourceHom (GenericBraid.t 0 1)=X1 := by
   rw [sourceHom_t]
   exact baseX_zero.symm
-@[simp] theorem sourceHom_02 : sourceHom (GenericBraid.t 0 2)=X2 := by
+theorem sourceHom_02 : sourceHom (GenericBraid.t 0 2)=X2 := by
   rw [sourceHom_t]
   exact baseX_one.symm
-@[simp] theorem sourceHom_12 : sourceHom (GenericBraid.t 1 2)=U12 := by
+theorem sourceHom_12 : sourceHom (GenericBraid.t 1 2)=U12 := by
   rw [sourceHom_t]
   exact baseU_eq.symm
-@[simp] theorem sourceHom_13 : sourceHom (GenericBraid.t 1 3)=U13 := by
+theorem sourceHom_13 : sourceHom (GenericBraid.t 1 3)=U13 := by
   rw [sourceHom_t]
   change SourceEnveloping.chord (some one) none=rawFiber (CountTables.Y 0)
   rw [rawFiber_Y]
   exact SourceEnveloping.chord_comm _ _
-@[simp] theorem sourceHom_23 : sourceHom (GenericBraid.t 2 3)=U23 := by
+theorem sourceHom_23 : sourceHom (GenericBraid.t 2 3)=U23 := by
   rw [sourceHom_t]
   change SourceEnveloping.chord (some two) none=rawFiber (CountTables.Y 1)
   rw [rawFiber_Y]

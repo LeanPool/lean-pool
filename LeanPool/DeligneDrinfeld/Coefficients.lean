@@ -23,7 +23,11 @@ noncomputable section
 namespace RealDeligneDrinfeld.KZHomogeneous
 open DeligneDrinfeld DeligneDrinfeld.AssociativeElimination DeligneDrinfeld.WordGrading
 open DeligneDrinfeld.CutoffPrimitiveExtract DeligneDrinfeld.TruncatedWords
+/-- The word representative of the KZ comparison value at the specified cutoff. -/
 abbrev V (N : ℕ) : A ℝ Bool := normalVal N (KZComparison.value N)
+/-- The real homogeneous Lie representative of the degree-`n` KZ component, with zero in degree
+zero.
+-/
 def q (n : ℕ) : L := if h:0<n then (KZ_value_lie n n h le_rfl).choose else 0
 theorem q_homogeneous (n : ℕ) : q n∈Ln n := by
   unfold q
@@ -104,12 +108,17 @@ namespace CategoryGauge
 variable {R M N O P : Type*} [CommRing R] [LieRing M] [LieAlgebra R M]
     [LieRing N] [LieAlgebra R N]
 
+/-- A derivation of a Lie algebra together with its objectwise gauge. -/
 structure Data (R M O : Type*) [CommRing R] [LieRing M] [LieAlgebra R M] where
+  /-- The Lie derivation shared by the actions at all objects before gauge correction. -/
   d : LieDerivation R M M
+  /-- The Lie algebra element specifying the gauge at each object. -/
   h : O → M
 
+/-- The difference of the two object gauges, giving the infinitesimal action on a unit morphism. -/
 def unit (g : Data R M O) (p q : O) : M := g.h q-g.h p
 
+/-- The action on loops at an object, obtained by subtracting the inner derivation of its gauge. -/
 def loop (g : Data R M O) (p : O) : LieDerivation R M M :=
   g.d-LieDerivation.inner R M M (g.h p)
 
@@ -128,6 +137,7 @@ theorem loop_change (g : Data R M O) (p q : O) (x : M) :
   simp only [loop_apply,unit,sub_lie]
   abel
 
+/-- The commutator of two sets of gauge data, including the induced objectwise correction. -/
 def commutator (g k : Data R M O) : Data R M O where
   d := ⁅g.d,k.d⁆
   h p := g.d (k.h p)-k.d (g.h p)+⁅g.h p,k.h p⁆
@@ -148,6 +158,7 @@ theorem unit_commutator (g k : Data R M O) (p q : O) :
   rw [←lie_skew (k.h p) (g.h p),←lie_skew (k.h p) (g.h q)]
   abel
 
+/-- Compatibility of unit and loop actions under maps of objects and Lie algebras. -/
 def Compatible (F : M →ₗ⁅R⁆ N) (f : O → P) (g : Data R M O) (k : Data R N P) : Prop :=
   (∀ p q,unit k (f p) (f q)=F (unit g p q)) ∧
   (∀ p x,loop k (f p) (F x)=F (loop g p x))
@@ -163,20 +174,23 @@ theorem compatible_commutator (F : M →ₗ⁅R⁆ N) (f : O → P)
     rw [loop_commutator,loop_commutator,LieDerivation.lie_apply,LieDerivation.lie_apply,
       h₁.2,h₂.2,h₁.2,h₂.2,map_sub]
 
+/-- The gauge data with zero derivation and zero gauge at every object. -/
 def zero : Data R M O := ⟨0,fun _ => 0⟩
+/-- Adds the derivations and the object gauges of two sets of data. -/
 def add (g k : Data R M O) : Data R M O := ⟨g.d+k.d,fun p => g.h p+k.h p⟩
+/-- Scales the derivation and every object gauge by a scalar. -/
 def smul (c : R) (g : Data R M O) : Data R M O := ⟨c • g.d,fun p => c • g.h p⟩
 
 @[simp] theorem zero_unit (p q : O) : unit (zero (R:=R) (M:=M)) p q=0 := by simp [unit,zero]
-@[simp] theorem zero_loop (p : O) (x : M) : loop (zero (R:=R)) p x=0 := by simp [loop_apply,zero]
+theorem zero_loop (p : O) (x : M) : loop (zero (R:=R)) p x=0 := by simp [loop_apply,zero]
 @[simp] theorem add_unit (g k : Data R M O) (p q : O) :
     unit (add g k) p q=unit g p q+unit k p q := by simp only [unit,add]; abel
-@[simp] theorem add_loop (g k : Data R M O) (p : O) (x : M) :
+theorem add_loop (g k : Data R M O) (p : O) (x : M) :
     loop (add g k) p x=loop g p x+loop k p x := by
       simp only [loop_apply,add,LieDerivation.add_apply,add_lie]; abel
 @[simp] theorem smul_unit (c : R) (g : Data R M O) (p q : O) :
     unit (smul c g) p q=c • unit g p q := by simp [unit,smul,smul_sub]
-@[simp] theorem smul_loop (c : R) (g : Data R M O) (p : O) (x : M) :
+theorem smul_loop (c : R) (g : Data R M O) (p : O) (x : M) :
     loop (smul c g) p x=c • loop g p x := by simp [loop_apply,smul,smul_add]
 
 theorem compatible_zero (F : M →ₗ⁅R⁆ N) (f : O → P) : Compatible F f zero zero := by
@@ -212,6 +226,7 @@ namespace DeligneDrinfeld.CategoryGauge
 variable {R M N O P : Type*} [CommRing R] [LieRing M] [LieAlgebra R M]
   [LieRing N] [LieAlgebra R N]
 
+/-- Compatibility of the unit of a chosen edge and the loop action at its source. -/
 def EdgeCompatible (F : M →ₗ⁅R⁆ N) (p q : O) (s t : P)
     (g : Data R M O) (k : Data R N P) : Prop :=
   unit k s t=F (unit g p q) ∧ ∀ x,loop k s (F x)=F (loop g p x)
@@ -259,13 +274,22 @@ end DeligneDrinfeld.CategoryGauge
 namespace RealDeligneDrinfeld.CategoricalValues
 open DeligneDrinfeld.CategoryGauge
 
+/-- The permutation exchanging objects zero and one of the real three-object category. -/
 def swapObjects : Fin 3 → Fin 3 := ![1,0,2]
+/-- The cyclic permutation of the three objects in the real gauge comparison. -/
 def rotateObjects : Fin 3 → Fin 3 := ![1,2,0]
+/-- The real free Lie algebra homomorphism interchanging the two generators. -/
 def swapLie : L →ₗ⁅ℝ⁆ L := eval y x
+/-- The real substitution sending the ordered generators to `y` and `-x-y`. -/
 def rotateLie : L →ₗ⁅ℝ⁆ L := eval y (-x-y)
 
+/-- Real three- and four-strand gauge data satisfying the compatibility and normalization
+conditions.
+-/
 structure Witness where
+  /-- The gauge on the real three-object free Lie category. -/
   three : DeligneDrinfeld.CategoryGauge.Data ℝ L (Fin 3)
+  /-- The gauge on the real five-object braid Lie category. -/
   four : DeligneDrinfeld.CategoryGauge.Data ℝ T4 (Fin 5)
   swap : Compatible swapLie swapObjects three three
   rotate : Compatible rotateLie rotateObjects three three
@@ -277,6 +301,7 @@ structure Witness where
   BC : EdgeCompatible (eval (t 0 1+t 0 2) (t 1 3+t 2 3)) 0 1 1 2 three four
   CE : EdgeCompatible (eval (t 1 2) (t 2 3)) 0 1 2 4 three four
 
+/-- The value on the unit from object zero to object one in the real three-object gauge. -/
 def value (w : Witness) : L := unit w.three 0 1
 
 theorem value_anti (w : Witness) : value w+eval y x (value w)=0 := by
@@ -339,6 +364,9 @@ section
 open DeligneDrinfeld DeligneDrinfeld.AssociativeElimination DeligneDrinfeld.WordGrading
 open DeligneDrinfeld.CutoffPrimitiveExtract DeligneDrinfeld.TruncatedWords
 attribute [local instance] LieRing.ofAssociativeRing
+/-- The associative algebra map substituting the embedded Lie elements for the two free
+generators.
+-/
 def assoc (a b : L) : A ℝ Bool →ₐ[ℝ] A ℝ Bool := lift (fun i => if i then embed b else embed a)
 @[simp] theorem assoc_atom (a b : L) (i : Bool) : assoc a b (atom i)=
    if i then embed b else embed a := lift_atom _ _
@@ -466,6 +494,7 @@ theorem q_one : q 1=0 := by
       have hh := congrArg FreeMonoid.toList he
       simp at hh),zero_add] at hh
   simp only [h,ha,hh,zero_smul,zero_add]
+/-- The linear sum of the identity and the two cyclic substitutions of the free Lie generators. -/
 def cyc : L →ₗ[ℝ] L := LinearMap.id+(eval y (-x-y)).toLinearMap+(eval (-x-y) x).toLinearMap
 theorem cyclic_weight_two {p : L} (hp : p ∈ Ln 2) : cyc p=(3 : ℝ) • p := by
   rw [Ln,WeightBridge.piece_eq] at hp
@@ -642,6 +671,9 @@ theorem lift_mem {n : ℕ} {a : A R α} (ha : a ∈ above (fun _ => 1) n) :
     lift (R:=R) f a∈filtration P N n :=
   map_space (lift (R:=R) f).toLinearMap _
     (fun w hw => filtration_antitone P N hw (lift_word_mem P N f hf w)) ha
+/-- The map substituting positive-filtration elements into the truncated free algebra with values in
+a presented quotient.
+-/
 def subst : TruncatedWords.Q (∅:Set (A R α)) N →ₐ[R] TruncatedWords.Q P N :=
   RingQuot.liftAlgHom R ⟨lift (R:=R) f,by
     rintro p q ⟨rfl,hp⟩

@@ -23,11 +23,14 @@ noncomputable section
 namespace RealDeligneDrinfeld.BraidSix
 variable {M : Type*} [LieRing M]
 
+/-- The sum of the six chord values in a four-strand presentation. -/
 def total (a b c d e f : M) : M := a+b+c+d+e+f
 
+/-- The symmetric chord matrix with zero diagonal assembled from the six edge values. -/
 def matrix (a b c d e f : M) : Fin 4 → Fin 4 → M :=
   ![![0,a,d,f],![a,0,b,e],![d,b,0,c],![f,e,c,0]]
 
+/-- The centrality, disjointness, and three-strand conditions on a six-chord presentation. -/
 structure Relations (a b c d e f : M) : Prop where
   central : ∀ u∈({a,b,c,d,e,f}:Set M),⁅u,total a b c d e f⁆=0
   ac : ⁅a,c⁆=0
@@ -243,11 +246,17 @@ end RealDeligneDrinfeld.BraidSix
 namespace RealDeligneDrinfeld.T4Basic
 open BraidSix
 
+/-- The edge generator joining strands zero and one. -/
 def a : T4 := t 0 1
+/-- The edge generator joining strands one and two. -/
 def b : T4 := t 1 2
+/-- The edge generator joining strands two and three. -/
 def c : T4 := t 2 3
+/-- The edge generator joining strands zero and two. -/
 def d : T4 := t 0 2
+/-- The edge generator joining strands one and three. -/
 def e : T4 := t 1 3
+/-- The edge generator joining strands zero and three. -/
 def f : T4 := t 0 3
 
 theorem induction {P : T4 → Prop} (hz : P 0) (ht : ∀ i j, P (t i j))
@@ -387,6 +396,9 @@ namespace RealDeligneDrinfeld.TangentBraid
 open FreeDerivations BraidSix
 variable {R M : Type*} [CommRing R] [LieRing M] [LieAlgebra R M]
 
+/-- The relations on the original and auxiliary evaluations needed to construct an
+infinitesimal braid action.
+-/
 structure Data (a b c d e f A B C D E H I J P Q : M) : Prop where
   base : BraidSix.Relations a b c d e f
   central : ∀ u : M,⁅total a b c d e f,u⁆=0
@@ -423,11 +435,17 @@ theorem inner_pair {a b h : M} (hab : ⁅a, b⁆ = 0) :
 theorem commute_lie {a b h : M} (ha : ⁅a, h⁆ = 0) (hb : ⁅b, h⁆ = 0) : ⁅⁅a,b⁆,h⁆=0 := by
   rw [lie_lie,ha,hb,lie_zero,lie_zero,sub_self]
 
+/-- The zero velocity of the first edge generator. -/
 def va : M := 0
+/-- The commutator giving the velocity of the second edge generator. -/
 def vb (b A : M) : M := ⁅b,A⁆
+/-- The commutator giving the velocity of the third edge generator. -/
 def vc (c D : M) : M := ⁅c,D⁆
+/-- The opposite of the second edge velocity, giving the fourth edge velocity. -/
 def vd (b A : M) : M := -⁅b,A⁆
+/-- The difference of two commutators giving the fifth edge velocity. -/
 def ve (b e A D E : M) : M := ⁅b+e,D+E⁆-⁅b,A⁆
+/-- The negative sum of the third and fifth edge velocities, giving the sixth edge velocity. -/
 def vf (b c e A D E : M) : M := -vc c D-ve b e A D E
 
 theorem vd_tangent (h : Data a b c d e f A B C D E H I J P Q) : vd b A=⁅d,A+H⁆ := by
@@ -475,11 +493,17 @@ theorem velocity_total :
   simp only [total,vb,vc,vd,vf]
   abel
 
+/-- The tangent jet of the first edge, whose velocity is zero. -/
 def ja (a : M) : Jet R M := ⟨a,0⟩
+/-- The tangent jet of the second edge with its prescribed commutator velocity. -/
 def jb (b A : M) : Jet R M := ⟨b,vb b A⟩
+/-- The tangent jet of the third edge with its prescribed commutator velocity. -/
 def jc (c D : M) : Jet R M := ⟨c,vc c D⟩
+/-- The tangent jet of the fourth edge with the negative of the second edge velocity. -/
 def jd (d b A : M) : Jet R M := ⟨d,vd b A⟩
+/-- The tangent jet of the fifth edge with the prescribed difference of commutators. -/
 def je (e b A D E : M) : Jet R M := ⟨e,ve b e A D E⟩
+/-- The tangent jet of the sixth edge with the balancing velocity. -/
 def jf (f b c e A D E : M) : Jet R M := ⟨f,vf b c e A D E⟩
 
 theorem relations (h : Data a b c d e f A B C D E H I J P Q) :
@@ -577,15 +601,25 @@ end RealDeligneDrinfeld.TriangleSolutions
 namespace RealDeligneDrinfeld.T4SolutionData
 open T4Basic
 
+/-- The evaluation at the first and second edge generators used in the braid comparison. -/
 def A (q : L) : T4 := eval a b q
+/-- The evaluation with the two sums of edge generators on the middle pentagon insertion. -/
 def B (q : L) : T4 := eval (a+d) (e+c) q
+/-- The evaluation at the adjacent second and third edge generators. -/
 def C (q : L) : T4 := eval b c q
+/-- The evaluation at the sum of the fourth and second edges and at the third edge. -/
 def D (q : L) : T4 := eval (d+b) c q
+/-- The evaluation at the first edge and the sum of the second and fifth edges. -/
 def E (q : L) : T4 := eval a (b+e) q
+/-- The auxiliary evaluation at the second and fourth edge generators. -/
 def H (q : L) : T4 := eval b d q
+/-- The auxiliary evaluation at the third and fifth edge generators. -/
 def I (q : L) : T4 := eval c e q
+/-- The auxiliary evaluation at the second and fifth edge generators. -/
 def J (q : L) : T4 := eval b e q
+/-- The auxiliary evaluation at the sum of the first two edges and at the fifth edge. -/
 def P (q : L) : T4 := eval (a+b) e q
+/-- The auxiliary evaluation at the fourth edge and the sum of the second and third edges. -/
 def Q (q : L) : T4 := eval d (b+c) q
 
 theorem pentagon {q : L} (hq : q ∈ W) : D q+E q=A q+B q+C q := by
@@ -635,6 +669,7 @@ namespace RealDeligneDrinfeld.T4Derivation
 open T4Basic T4SolutionData FreeDerivations TangentBraid
 variable {n : ℕ} {q : L}
 
+/-- The matrix of four-strand chord generators with their assigned tangent velocities. -/
 def jets (q : L) : Fin 4 → Fin 4 → Jet ℝ T4 :=
   BraidSix.matrix (ja a) (jb b (A q)) (jc c (T4SolutionData.D q)) (jd d b (A q))
     (je e b (A q) (T4SolutionData.D q) (E q)) (jf f b c e (A q) (T4SolutionData.D q) (E q))
@@ -643,6 +678,7 @@ def jets (q : L) : Fin 4 → Fin 4 → Jet ℝ T4 :=
   rw [←matrix_t i j]
   fin_cases i <;> fin_cases j <;> rfl
 
+/-- The Lie homomorphism lifting the braid presentation into tangent jets. -/
 def lift (hq : q ∈ W) (hqn : q ∈ Ln n) (hn : 2 < n) : T4 →ₗ⁅ℝ⁆ Jet ℝ T4 :=
   T4Universal.lift (jets q) BraidSix.matrix_symm BraidSix.matrix_self
     (fun i j k l _ hik hil hjk hjl _ =>
@@ -661,6 +697,7 @@ def lift (hq : q ∈ W) (hqn : q ∈ Ln n) (hn : 2 < n) : T4 →ₗ⁅ℝ⁆ Jet
     rw [lift_t,jets_base]
   exact LieHom.congr_fun he p
 
+/-- The Lie derivation obtained by taking the velocity of the tangent lift. -/
 def derivation (hq : q ∈ W) (hqn : q ∈ Ln n) (hn : 2 < n) : LieDerivation ℝ T4 T4 where
   toFun p := (lift hq hqn hn p).velocity
   map_add' p r := by change (lift hq hqn hn (p+r)).velocity=_; rw [map_add]; rfl
@@ -734,6 +771,7 @@ end RealDeligneDrinfeld.GaugeCompatibility
 namespace RealDeligneDrinfeld.ThreeSolutionCategory
 open CategoricalValues DeligneDrinfeld.CategoryGauge
 
+/-- The three-object action and gauge attached to a real free Lie element. -/
 def data (q : L) : Data ℝ L (Fin 3) :=
   ⟨derivation q,![0,q,q+rotateLie q]⟩
 
@@ -819,6 +857,9 @@ namespace RealDeligneDrinfeld.FourSolutionCategory
 open T4Basic T4SolutionData DeligneDrinfeld.CategoryGauge
 variable {n : ℕ} {q : L}
 
+/-- The five-object action and gauge attached to a homogeneous real solution of weight above
+two.
+-/
 def data (hq : q ∈ W) (hqn : q ∈ Ln n) (hn : 2 < n) : Data ℝ T4 (Fin 5) :=
   ⟨T4Derivation.derivation hq hqn hn,![0,A q,A q+B q,T4SolutionData.D q,T4SolutionData.D q+E q]⟩
 
@@ -915,6 +956,7 @@ end RealDeligneDrinfeld.FourSolutionCategory
 namespace RealDeligneDrinfeld.CategoricalValues
 open DeligneDrinfeld.CategoryGauge
 
+/-- The real categorical witness constructed from a homogeneous solution of weight above two. -/
 def ofSolution {n : ℕ} {q : L} (hq : q ∈ W) (hqn : q ∈ Ln n) (hn : 2 < n) : Witness where
   three := ThreeSolutionCategory.data q
   four := FourSolutionCategory.data hq hqn hn

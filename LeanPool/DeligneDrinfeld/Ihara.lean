@@ -84,13 +84,16 @@ namespace IharaLeading
 open AssociativeElimination UniversalEmbedding WordGrading QuadraticLeading
 open RowTwo RowKernel ExactPentagon ResidualKernel
 attribute [local instance] LieRing.ofAssociativeRing
+/-- The field of two elements used for the leading-term calculation. -/
 abbrev K := ZMod 2
 local notation "S" => A K Slot
 local notation "B" => (atom Slot.B : S)
 local notation "C" => (atom Slot.C : S)
 
+/-- The generator velocities for the leading-term associative Ihara derivation. -/
 def action (p : S) : Slot → S
   | .A => 0 | .B => ⁅B,p⁆ | .C => ⁅C,p⁆+⁅B,deriv delta p⁆
+/-- The generator velocities for the lower-degree variant of the leading-term derivation. -/
 def lowAction (q : S) : Slot → S
   | .A => 0 | .B => ⁅B,q⁆ | .C => ⁅C,q⁆+⁅B,deriv low q⁆
 
@@ -217,6 +220,7 @@ theorem erase_lowAction_inner {p : S} (hp : OreShift.D (E p) = 0) (q : S) :
     rw [EvenIndex.map_lie]
     simp [OreShift.eraseShift,OreShift.B]
 
+/-- The associative Ihara operation on the leading-term algebra. -/
 def ihara (p q : S) : S := deriv (action p) q-deriv (action q) p+⁅p,q⁆
 
 theorem ihara_above {p q : S} {r s : ℕ} (hr : 0 < r) (hs : 0 < s)
@@ -262,12 +266,20 @@ open AssociativeElimination UniversalEmbedding
 attribute [local instance] LieRing.ofAssociativeRing
 variable {R : Type*} [CommRing R]
 
+/-- The free Lie derivation fixing the first generator and sending the second to its
+commutator with `p`.
+-/
 def D (p : FreeLieAlgebra R Bool) : LieDerivation R (FreeLieAlgebra R Bool)
     (FreeLieAlgebra R Bool) :=
   FreeDerivations.extend (fun b => if b then ⁅FreeLieAlgebra.of R true,p⁆ else 0)
+/-- The Ihara bracket expressed using the two induced derivations and the ordinary Lie
+bracket.
+-/
 def ihara (p q : FreeLieAlgebra R Bool) := D p q-D q p+⁅p,q⁆
+/-- The associative-word extension of the derivation used in the Ihara bracket. -/
 def assocD (p : A R Bool) : A R Bool →ₗ[R] A R Bool :=
   deriv (fun b => if b then ⁅(atom true : A R Bool),p⁆ else 0)
+/-- The associative-word expression corresponding to the Ihara bracket. -/
 def assocIhara (p q : A R Bool) := assocD p q-assocD q p+⁅p,q⁆
 
 theorem embed_D (p q : FreeLieAlgebra R Bool) : embed (D p q)=assocD (embed p) (embed q) := by
@@ -322,6 +334,7 @@ theorem quad_action (p q : S) : quad (deriv (action p) q)=GenericIhara.assocD (q
 theorem quad_ihara (p q : S) : quad (ihara p q)=GenericIhara.assocIhara (quad p) (quad q) := by
   simp only [ihara,GenericIhara.assocIhara,map_add,map_sub,EvenIndex.map_lie,quad_action]
 
+/-- The Lie derivation extending the slot deletion operator. -/
 def deltaLie : LieDerivation K (FreeLieAlgebra K Slot) (FreeLieAlgebra K Slot) :=
   FreeDerivations.extend (fun (a : Slot) => match a with
     | .A => 0 | .B => FreeLieAlgebra.of K Slot.C
@@ -335,6 +348,9 @@ theorem embed_deltaLie (p : FreeLieAlgebra K Slot) : embed (deltaLie p)=deriv de
   change deriv (fun a => embed (deltaLie (FreeLieAlgebra.of K a))) (embed p)=_
   rw [h]
 
+/-- The generator action on the free Lie algebra of slots used in the leading Ihara
+operation.
+-/
 def actionLie (p : FreeLieAlgebra K Slot) : LieDerivation K (FreeLieAlgebra K Slot)
     (FreeLieAlgebra K Slot) :=
   FreeDerivations.extend (fun (a : Slot) => match a with
@@ -350,6 +366,7 @@ theorem embed_actionLie (p q : FreeLieAlgebra K Slot) :
   change deriv (fun a => embed (actionLie p (FreeLieAlgebra.of K a))) (embed q)=_
   rw [h]
 
+/-- The leading Ihara bracket on free Lie words in the slot alphabet. -/
 def iharaLie (p q : FreeLieAlgebra K Slot) := actionLie p q-actionLie q p+⁅p,q⁆
 
 theorem embed_iharaLie (p q : FreeLieAlgebra K Slot) : embed (iharaLie p q)=
@@ -372,6 +389,7 @@ open AssociativeElimination UniversalEmbedding WordGrading
 attribute [local instance] LieRing.ofAssociativeRing
 variable {R : Type*} [CommRing R]
 
+/-- The weight that counts occurrences of the second free generator. -/
 def depth : Bool → ℕ := fun b => if b then 1 else 0
 
 theorem assocD_above {p q : A R Bool} {r s : ℕ} (hp : p ∈ above depth r) (hq : q ∈ above depth s) :
@@ -437,6 +455,7 @@ local notation "Der" => LieDerivation R FL FL
   intro b
   cases b <;> simp [D,lie_smul]
 
+/-- The linear map taking an element to its associated Ihara derivation. -/
 def Dlinear : FL →ₗ[R] Der where
   toFun := D
   map_add' := D_add
@@ -457,10 +476,12 @@ theorem D_ihara (p q : FL) : D (ihara p q)=⁅D p,D q⁆ := by
     rw [leibniz_lie,←lie_skew p ⁅FreeLieAlgebra.of R true,q⁆]
     abel
 
+/-- The semidirect sum of the free Lie algebra with its derivation algebra. -/
 abbrev Ambient (R : Type*) [CommRing R] :=
   SemiDirectSum (FreeLieAlgebra R Bool)
     (LieDerivation R (FreeLieAlgebra R Bool) (FreeLieAlgebra R Bool)) LieHom.id
 
+/-- The Lie subalgebra given by the graph of the Ihara derivation map. -/
 def graph : LieSubalgebra R (Ambient R) where
   carrier := {p | p.right=D p.left}
   zero_mem' := D_zero.symm
@@ -480,8 +501,10 @@ def graph : LieSubalgebra R (Ambient R) where
     unfold ihara
     abel
 
+/-- The Ihara Lie algebra over the base ring realized as a graph in the semidirect sum. -/
 abbrev Algebra (R : Type*) [CommRing R] := graph (R:=R)
 
+/-- The linear equivalence forgetting the derivation coordinate of a graph element. -/
 def erase : Algebra R ≃ₗ[R] FL where
   toFun p := p.val.left
   invFun p := ⟨⟨p,D p⟩,rfl⟩
@@ -504,9 +527,11 @@ theorem erase_lie (p q : Algebra R) : erase ⁅p,q⁆=ihara (erase p) (erase q) 
 
 variable {α : Type*}
 
+/-- The free Lie lift into the graph Lie algebra of chosen generator images. -/
 def lift (f : α → FL) : FreeLieAlgebra R α →ₗ⁅R⁆ Algebra R :=
   FreeLieAlgebra.lift R (fun a => erase.symm (f a))
 
+/-- The linear evaluation of free Lie words with the Ihara bracket in the target. -/
 def evalIhara (f : α → FL) : FreeLieAlgebra R α →ₗ[R] FL :=
     erase.toLinearMap.comp (lift f).toLinearMap
 
@@ -525,6 +550,7 @@ namespace LatticeDimension
 open scoped TensorProduct
 variable {ι : Type*}
 
+/-- The coordinatewise inclusion of integer vectors into rational vectors. -/
 def cast : (ι → ℤ) →ₗ[ℤ] (ι → ℚ) where
   toFun u i := u i
   map_add' _ _ := by ext; simp
@@ -532,6 +558,7 @@ def cast : (ι → ℤ) →ₗ[ℤ] (ι → ℚ) where
 
 @[simp] theorem cast_apply (u : ι → ℤ) (i : ι) : cast u i=(u i : ℚ) := rfl
 
+/-- The lattice of integer vectors whose rational images lie in the given subspace. -/
 def lattice (E : Submodule ℚ (ι → ℚ)) : Submodule ℤ (ι → ℤ) :=
   (E.restrictScalars ℤ).comap cast
 
@@ -584,6 +611,7 @@ theorem exists_retraction [Finite ι] (E : Submodule ℚ (ι → ℚ)) :
 
 variable (F : Type*) [Field F]
 
+/-- The scalar extension of the lattice inclusion to vectors over `F`. -/
 def scalarMap (E : Submodule ℚ (ι → ℚ)) : F ⊗[ℤ] lattice E →ₗ[F] (ι → F) :=
   (TensorProduct.piScalarRightHom ℤ F F ι).comp ((lattice E).subtype.baseChange F)
 
@@ -607,6 +635,7 @@ theorem scalarMap_injective [Finite ι] (E : Submodule ℚ (ι → ℚ)) : Funct
     exact LinearMap.congr_fun hleft u
   exact (TensorProduct.piScalarRight ℤ F F ι).injective.comp hi
 
+/-- The image of the scalar-extended lattice in the coordinate space over `F`. -/
 def reduction (E : Submodule ℚ (ι → ℚ)) : Submodule F (ι → F) :=
   (scalarMap F E).range
 
@@ -659,12 +688,15 @@ attribute [local instance] LieRing.ofAssociativeRing
 variable {α : Type*}
 variable (R : Type*) [CommRing R] (wt : α → ℕ) (n : ℕ)
 
+/-- Words of the specified weighted degree. -/
 abbrev Words := {w : FreeMonoid α // degree wt w=n}
 
+/-- The embedding of a homogeneous Lie element into homogeneous associative words. -/
 def toWords : LieGrading.homogeneousLie (R:=R) wt n →ₗ[R] homogeneous (R:=R) wt n :=
   ((embed (R:=R) (α:=α)).toLinearMap.comp (LieGrading.homogeneousLie wt n).subtype).codRestrict
     (homogeneous wt n) (fun p => LieGrading.homogeneousLie_embed p.property)
 
+/-- The word coefficients of a fixed-weight Lie element. -/
 def coordinates : LieGrading.homogeneousLie (R:=R) wt n →ₗ[R] (Words wt n → R) :=
   (WordCoordinates.coordinates (fun w => degree wt w=n)).comp (toWords R wt n)
 
@@ -678,6 +710,7 @@ theorem coordinates_injective : Function.Injective (coordinates R wt n) := by
   apply UniversalEmbedding.injective
   exact congrArg Subtype.val he
 
+/-- The image of the homogeneous Lie piece in its word coordinate space. -/
 def image : Submodule R (Words wt n → R) := (coordinates R wt n).range
 
 variable {R wt n}
@@ -699,12 +732,15 @@ theorem words_space_reflect {P : FreeMonoid α → Prop} {p : A ℤ α}
   rw [IntegralBaseChange.words_coeff]
   exact_mod_cast hw
 
+/-- The scalar change from an integral homogeneous Lie element to the same weight over the
+base ring.
+-/
 def castHom (p : LieGrading.homogeneousLie (R := ℤ) wt n) : LieGrading.homogeneousLie (R:=R) wt n :=
   ⟨IntegralBaseChange.lie p.val,LieGrading.homogeneous_iff.mpr (by
     rw [IntegralBaseChange.embed_lie]
     exact words_space (LieGrading.homogeneousLie_embed p.property))⟩
 
-@[simp] theorem coordinates_castHom (p : LieGrading.homogeneousLie (R := ℤ) wt n) (w : Words wt n) :
+theorem coordinates_castHom (p : LieGrading.homogeneousLie (R := ℤ) wt n) (w : Words wt n) :
     coordinates R wt n (castHom p) w=(coordinates ℤ wt n p w : R) := by
   simp [castHom,IntegralBaseChange.embed_lie]
 
@@ -831,6 +867,7 @@ variable {R α : Type*} [CommRing R]
   apply UniversalEmbedding.injective
   simp only [embed_piece,map_smul]
 
+/-- The linear projection onto the prescribed weight in the free Lie algebra. -/
 def projection (wt : α → ℕ) (n : ℕ) : FreeLieAlgebra R α →ₗ[R] FreeLieAlgebra R α where
   toFun := piece wt n
   map_add' := piece_add wt n
@@ -842,9 +879,13 @@ theorem piece_homogeneous {wt : α → ℕ} {m : ℕ} {p : FreeLieAlgebra R α}
   rw [embed_piece,WordGrading.piece_homogeneous (homogeneousLie_embed hp)]
   split_ifs <;> simp
 
+/-- The simultaneously homogeneous subspace for two letter weight functions. -/
 def biPiece (wa wb : α → ℕ) (n r : ℕ) : Submodule R (FreeLieAlgebra R α) :=
   homogeneousLie wa n ⊓ homogeneousLie wb r
 
+/-- The linear map taking a fixed first-weight element to its components for the second
+weight.
+-/
 def components (wa wb : α → ℕ) (n m : ℕ) :
     homogeneousLie (R:=R) wa n →ₗ[R] ((r : Fin (m+1)) → biPiece (R:=R) wa wb n r.val) where
   toFun p r := ⟨piece wb r.val p.val,⟨homogeneous_iff.mpr (by
@@ -853,6 +894,9 @@ def components (wa wb : α → ℕ) (n m : ℕ) :
   map_add' p q := by ext r; exact piece_add wb r.val p.val q.val
   map_smul' c p := by ext r; exact piece_smul wb r.val c p.val
 
+/-- The linear map adding the components for the second weight inside a fixed first-weight
+piece.
+-/
 def assemble (wa wb : α → ℕ) (n m : ℕ) :
     ((r : Fin (m+1)) → biPiece (R:=R) wa wb n r.val) →ₗ[R] homogeneousLie (R:=R) wa n where
   toFun q := ⟨∑ r,(q r).val,Submodule.sum_mem _ (fun r _ => (q r).property.1)⟩
@@ -895,6 +939,9 @@ theorem assemble_components (wa wb : α → ℕ) (n m : ℕ)
   · have hz := coeff_support (homogeneousLie_embed p.property) w hw
     simp [hz]
 
+/-- The linear decomposition by a second weight bounded on words of the prescribed first
+weight.
+-/
 def decomposition (wa wb : α → ℕ) (n m : ℕ)
     (hbound : ∀ w : FreeMonoid α, degree wa w = n → degree wb w ≤ m) :
     homogeneousLie (R:=R) wa n ≃ₗ[R] ((r : Fin (m+1)) → biPiece (R:=R) wa wb n r.val) :=
@@ -1006,13 +1053,16 @@ section
 namespace BaseChangeEquations
 variable {R : Type*} [CommRing R]
 
+/-- The antisymmetry defect over the base ring. -/
 def antisymmetryMap : FreeLieAlgebra R Bool →ₗ[R] FreeLieAlgebra R Bool :=
   LinearMap.id+(eval y x).toLinearMap
 
+/-- The linear defect of the special-derivation equation over the base ring. -/
 def specialMap : FreeLieAlgebra R Bool →ₗ[R] FreeLieAlgebra R Bool :=
   (LieAlgebra.ad R _ x).comp (eval y x).toLinearMap+
     (LieAlgebra.ad R _ (-x-y)).comp (eval y (-x-y)).toLinearMap
 
+/-- The four-strand pentagon defect over the base ring. -/
 def pentagonMap : FreeLieAlgebra R Bool →ₗ[R] GenericBraid.T R (Fin 4) :=
   let t := GenericBraid.t (R:=R)
   (eval (t 0 1) (t 1 2+t 1 3)).toLinearMap+(eval (t 0 2+t 1 2) (t 2 3)).toLinearMap-
@@ -1029,12 +1079,13 @@ namespace ReducedDimension
 open AssociativeElimination UniversalEmbedding WordGrading QuadraticLeading
 open RowTwo RowKernel ExactPentagon ImageBound
 attribute [local instance] LieRing.ofAssociativeRing
+/-- The field of two elements used for the reduced solution and dimension bounds. -/
 abbrev K := ZMod 2
 
-instance finite_boolWords (n : ℕ) : Fintype (LieDimension.Words (fun _ : Bool => 1) n) :=
+instance finiteBoolWords (n : ℕ) : Fintype (LieDimension.Words (fun _ : Bool => 1) n) :=
   (WordCoordinates.finite_degree_finite_alphabet (fun _ : Bool => 1) (by simp) n).fintype
 
-instance finite_oddWords (n : ℕ) : Fintype (LieDimension.Words oddWeight n) := by
+instance finiteOddWords (n : ℕ) : Fintype (LieDimension.Words oddWeight n) := by
   refine Set.Finite.fintype (s := {w | WordGrading.degree oddWeight w=n}) ?_
   apply WordCoordinates.finite_degree oddWeight (by intro a; simp [oddWeight]) n
   apply (Set.finite_Iic n).subset
@@ -1044,6 +1095,9 @@ instance finite_oddWords (n : ℕ) : Fintype (LieDimension.Words oddWeight n) :=
   unfold oddWeight at ha
   omega
 
+/-- Homogeneous solutions over the field of two elements of antisymmetry, the special
+equation, and the pentagon.
+-/
 def solutions (n : ℕ) : Submodule K (FreeLieAlgebra K Bool) :=
   LieGrading.homogeneousLie (fun _ => 1) n ⊓ BaseChangeEquations.antisymmetryMap.ker ⊓
     BaseChangeEquations.specialMap.ker ⊓ BaseChangeEquations.pentagonMap.ker
@@ -1065,6 +1119,7 @@ instance finite_solutions (n : ℕ) : Module.Finite K (solutions n) :=
     (Submodule.inclusion (inf_le_left.trans (inf_le_left.trans inf_le_left)))
     (Submodule.inclusion_injective _)
 
+/-- A chosen free Lie representative in the slot alphabet for a reduced solution. -/
 def representation (n : ℕ) (hn : 1 < n) (p : solutions n) : FreeLieAlgebra K Slot :=
   (QuadraticLeading.representation hn (LieGrading.homogeneousLie_embed (solutions_hom p))).choose
 
@@ -1073,6 +1128,7 @@ theorem representation_under (n : ℕ) (hn : 1 < n) (p : solutions n) :
   (QuadraticLeading.representation hn
     (LieGrading.homogeneousLie_embed (solutions_hom p))).choose_spec.1
 
+/-- The linear map taking a reduced solution to its slot representative. -/
 def representationMap (n : ℕ) (hn : 1 < n) : solutions n →ₗ[K] FreeLieAlgebra K Slot where
   toFun := representation n hn
   map_add' p q := by
@@ -1092,21 +1148,31 @@ theorem representation_injective (n : ℕ) (hn : 1 < n) : Function.Injective
   exact (representation_under n hn p).symm.trans
     ((congrArg under h).trans (representation_under n hn q))
 
+/-- The filtration of the reduced solution space by the minimum number of `B` slots in its
+representative.
+-/
 def filtration (n : ℕ) (hn : 1 < n) (r : ℕ) : Submodule K (solutions n) :=
   (above bCount r).comap (embed.toLinearMap.comp (representationMap n hn))
 
+/-- The part of the free Lie algebra on odd-weight generators of specified weight and bracket
+length.
+-/
 def oddPiece (n r : ℕ) : Submodule K (FreeLieAlgebra K ℕ) :=
   LieGrading.biPiece oddWeight (fun _ => 1) n r
 
 instance finite_oddPiece (n r : ℕ) : Module.Finite K (oddPiece n r) :=
   Module.Finite.of_injective (Submodule.inclusion inf_le_left) (Submodule.inclusion_injective _)
 
+/-- The linear embedding of the homogeneous odd-generator piece into the leading word space. -/
 def inclusion (n r : ℕ) : oddPiece n r →ₗ[K] A K Bool :=
   positiveInput.toLinearMap.comp (embed.toLinearMap.comp (oddPiece n r).subtype)
 
 theorem inclusion_injective (n r : ℕ) : Function.Injective (inclusion n r) :=
   positiveInput_injective.comp (UniversalEmbedding.injective.comp Subtype.val_injective)
 
+/-- The leading word map obtained by projecting a slot representative to its degree-`r` part
+and erasing slots.
+-/
 def leadingMap (n : ℕ) (hn : 1 < n) (r : ℕ) : filtration n hn r →ₗ[K] A K Bool :=
   (embed.toLinearMap.comp (eraseLie.toLinearMap.comp (LieGrading.projection bCount r))).comp
     ((representationMap n hn).comp (filtration n hn r).subtype)
@@ -1120,6 +1186,9 @@ theorem leading_in_range (n : ℕ) (hn : 2 < n) (r : ℕ) (p : filtration n (by 
     (representation_under n (by omega) p.val) p.val.property.1.1.2 p.property
   exact ⟨⟨q,LieGrading.homogeneous_iff.mpr hw,LieGrading.homogeneous_iff.mpr hr⟩,hq⟩
 
+/-- The map from a filtered reduced solution to the corresponding homogeneous odd-generator
+piece.
+-/
 def gradedMap (n : ℕ) (hn : 2 < n) (r : ℕ) : filtration n (by omega) r →ₗ[K] oddPiece n r :=
   (LinearEquiv.ofInjective (inclusion n r) (inclusion_injective n r)).symm.toLinearMap.comp
     ((leadingMap n (by omega) r).codRestrict _ (leading_in_range n hn r))
@@ -1130,6 +1199,7 @@ theorem gradedMap_spec (n : ℕ) (hn : 2 < n) (r : ℕ) (p : filtration n (by om
     ⟨leadingMap n (by omega) r p,leading_in_range n hn r p⟩
   exact congrArg Subtype.val h
 
+/-- The substitution restoring the two letters as the `C` and `B` slots respectively. -/
 def restore : FreeLieAlgebra K Bool →ₗ⁅K⁆ FreeLieAlgebra K Slot :=
   FreeLieAlgebra.lift K
     (fun b => if b then FreeLieAlgebra.of K Slot.B else FreeLieAlgebra.of K Slot.C)
@@ -1252,14 +1322,20 @@ theorem weightPiece_eq (wt : α → ℕ) (n : ℕ) : weightPiece wt n=homogeneou
 end LieGrading
 namespace RationalBound
 open ReducedDimension
+/-- The unit weight on each of the two generators used for the rational bound. -/
 abbrev wt : Bool → ℕ := fun _ => 1
+/-- The two-letter words with length equal to the fixed weight. -/
 abbrev Words (n : ℕ) := LieDimension.Words wt n
 
+/-- The inclusion of the fixed-weight rational solution space into the homogeneous free Lie
+piece.
+-/
 def toHom (n : ℕ) : Wn n →ₗ[ℚ] LieGrading.homogeneousLie (R:=ℚ) wt n :=
   (Wn n).subtype.codRestrict _ (fun p => by
     rw [←LieGrading.weightPiece_eq]
     exact p.property.2)
 
+/-- The fixed-weight word coordinates of rational solutions. -/
 def coordinates (n : ℕ) : Wn n →ₗ[ℚ] (Words n → ℚ) :=
   (LieDimension.coordinates ℚ wt n).comp (toHom n)
 
@@ -1272,8 +1348,10 @@ theorem coordinates_injective (n : ℕ) : Function.Injective (coordinates n) := 
 instance finite_Wn (n : ℕ) : Module.Finite ℚ (Wn n) :=
   Module.Finite.of_injective (coordinates n) (coordinates_injective n)
 
+/-- The image of the rational solution space in word coordinates. -/
 def image (n : ℕ) : Submodule ℚ (Words n → ℚ) := (coordinates n).range
 
+/-- The fixed-weight word coordinates of solutions over the field of two elements. -/
 def reducedCoordinates (n : ℕ) : solutions n →ₗ[K] (Words n → K) :=
   (LieDimension.coordinates K wt n).comp ((solutions n).subtype.codRestrict _ solutions_hom)
 
@@ -1283,6 +1361,7 @@ theorem reducedCoordinates_injective (n : ℕ) : Function.Injective (reducedCoor
   exact congrArg (fun z : LieGrading.homogeneousLie (R:=K) wt n => z.val)
     (LieDimension.coordinates_injective K wt n h)
 
+/-- The image of the reduced solution space in its word coordinate space. -/
 def reducedImage (n : ℕ) : Submodule K (Words n → K) := (reducedCoordinates n).range
 
 theorem lattice_lift (n : ℕ) (u : LatticeDimension.lattice (image n)) :
@@ -1304,6 +1383,9 @@ theorem lattice_lift (n : ℕ) (u : LatticeDimension.lattice (image n)) :
   rw [he]
   exact p.property.1
 
+/-- Reduction of an integral homogeneous Lie element with rational solution value to a
+solution over the field of two elements.
+-/
 def reduceLattice (n : ℕ) (hn : 2 < n) (q : LieGrading.homogeneousLie (R := ℤ) wt n)
     (hq : (LieDimension.castHom (R := ℚ) q).val ∈ W) : solutions n := by
   have hw : (IntegralBaseChange.lie q.val : L)∈Ln n := by
@@ -1401,9 +1483,11 @@ theorem weight_one_form {p : L} (hp : p ∈ Ln 1) : ∃ a b : ℚ,p=a • x+b �
 
 attribute [local instance] LieRing.ofAssociativeRing
 
+/-- The indicator for an unoriented edge among the four strands. -/
 def edgeValue (a b i j : Fin 4) : ℚ :=
   if (i=a ∧ j=b) ∨ (i=b ∧ j=a) then 1 else 0
 
+/-- The Lie character detecting one specified chord generator in low weight. -/
 def detector (a b : Fin 4) (hab : a ≠ b) : T4 →ₗ⁅ℚ⁆ ℚ :=
   T4Universal.lift (edgeValue a b)
     (by intros; simp only [edgeValue]; congr 1; apply propext; tauto)
@@ -1433,6 +1517,9 @@ theorem weight_one_zero {p : L} (hp : p ∈ Wn 1) : p=0 := by
   have hb : b=0 := by linarith
   simp [ha,hb]
 
+/-- The linear sum of the identity and the two cyclic substitutions used in the low-weight
+computation.
+-/
 def cyclic : L →ₗ[ℚ] L := LinearMap.id+(eval y (-x-y)).toLinearMap+(eval (-x-y) x).toLinearMap
 
 theorem cyclic_weight_two {p : L} (hp : p ∈ Ln 2) : cyclic p=(3 : ℚ) • p := by

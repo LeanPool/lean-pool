@@ -27,6 +27,9 @@ namespace LieGrading
 open AssociativeElimination UniversalEmbedding WordGrading
 variable {R α : Type*} [CommRing R]
 
+/-- The finite set of weighted degrees of words with nonzero coefficient in the associative
+image.
+-/
 def weightSupport (wt : α → ℕ) (p : FreeLieAlgebra R α) : Finset ℕ :=
   (embed p).coeff.support.image (degree wt)
 
@@ -152,6 +155,7 @@ section
 namespace SolutionGrading
 open LieGrading AssociativeElimination UniversalEmbedding
 
+/-- The free Lie endomorphism scaling the two generators by the same rational constant. -/
 def dilation (c : ℚ) : L →ₗ⁅ℚ⁆ L := eval (c • x) (c • y)
 @[simp] theorem dilation_x (c : ℚ) : dilation c x=c • x := eval_x _ _
 @[simp] theorem dilation_y (c : ℚ) : dilation c y=c • y := eval_y _ _
@@ -160,6 +164,7 @@ theorem eval_dilation {M : Type*} [LieRing M] [LieAlgebra ℚ M]
     (c : ℚ) (a b : M) (p : L) : eval a b (dilation c p)=eval (c • a) (c • b) p := by
   simp only [dilation,map_eval,map_smul,eval_x,eval_y]
 
+/-- The braid Lie endomorphism scaling every chord generator by the same rational constant. -/
 def braidDilation (c : ℚ) : T4 →ₗ⁅ℚ⁆ T4 :=
   T4Universal.lift (fun i j => c • t i j)
     (by intros; rw [t_comm]) (by intros; rw [t_self,smul_zero])
@@ -305,6 +310,9 @@ theorem homogeneous {n : ℕ} {p : OddFree} (hp : p ∈ Fn n) :
 
 variable (hW : ∀ p, GenericIhara.evalIhara v p ∈ W)
 
+/-- The evaluation of a fixed-weight homogeneous piece into the solution space of the same
+weight.
+-/
 def valuePiece (n : ℕ) : Fn n →ₗ[ℚ] Wn n :=
   ((GenericIhara.evalIhara v).comp (Fn n).subtype).codRestrict _
     (fun p => ⟨hW p,homogeneous v hv p.property⟩)
@@ -345,6 +353,7 @@ theorem valuePiece_surjective (n : ℕ) : Function.Surjective (valuePiece v hv h
     simp only [LowWeight.Wn_eq_bot (show n≤2 by omega),Submodule.mem_bot] at hq
     exact hq.symm
 
+/-- Evaluation of the free odd-weight Lie algebra in the chosen rational solutions. -/
 def valueMap : OddFree →ₗ[ℚ] W := (GenericIhara.evalIhara v).codRestrict _ hW
 
 theorem valueMap_bijective : Function.Bijective (valueMap v hW) := by
@@ -369,6 +378,9 @@ theorem valueMap_bijective : Function.Bijective (valueMap v hW) := by
         exact congrArg Subtype.val (hp n)
       _ = q.val := sum_pieces _ _
 
+/-- The linear equivalence between free odd-weight Lie elements and rational solutions given by
+evaluation.
+-/
 def equivalence : OddFree ≃ₗ[ℚ] W :=
     LinearEquiv.ofBijective (valueMap v hW) (valueMap_bijective v hv hW hi)
 
@@ -409,6 +421,9 @@ namespace IntegralFamily
 open LieGrading
 variable {V : Values} (f : Family V)
 
+/-- The rational evaluation range regarded as a space of solution values closed under the Ihara
+bracket.
+-/
 def rangeValues : Values where
   space := (GenericIhara.evalIhara (cast f ℚ)).range
   le_W := by rintro p ⟨q,rfl⟩; exact V.le_W (rational_mem f q)
@@ -416,11 +431,13 @@ def rangeValues : Values where
     rintro p q ⟨a,rfl⟩ ⟨b,rfl⟩
     exact ⟨⁅a,b⁆,by rw [GenericIhara.evalIhara_lie,GenericIhara.rational_ihara]⟩
 
+/-- The integral family regarded as taking values in the rational evaluation range it generates. -/
 def rangeFamily : Family (rangeValues f) where
   value := f.value
   homogeneous := f.homogeneous
   member k := ⟨FreeLieAlgebra.of ℚ k,GenericIhara.evalIhara_of _ _⟩
 
+/-- The fixed-weight evaluation map to the homogeneous piece of the rational range. -/
 def rangePiece (n : ℕ) : homogeneousLie (R:=ℚ) oddWeight n →ₗ[ℚ] piece (rangeValues f) n :=
   { toFun p := ⟨⟨GenericIhara.evalIhara (cast f ℚ) p.val,
       V.le_W (rational_mem f p.val),by
@@ -504,6 +521,9 @@ end IntegralFamily
 
 namespace CategoricalValues
 
+/-- The condition that each odd weight has a categorical witness with nonzero depth-one
+coefficient.
+-/
 def OddWitnesses : Prop := ∀ k,∃ w : Witness,
   value w∈Ln (oddWeight k) ∧
   (AssociativeElimination.embed (value w)).coeff (GenericIhara.depthOneWord (oddWeight k-1))≠0
@@ -516,6 +536,7 @@ theorem main_of_oddWitnesses (h : OddWitnesses) : MainStatement := by
 
 open CategoryGauge
 
+/-- The rational categorical witness constructed from a homogeneous solution of weight above two. -/
 def ofSolution {n : ℕ} {q : L} (hq : q ∈ W) (hqn : q ∈ Ln n) (hn : 2 < n) : Witness where
   three := ThreeSolutionCategory.data q
   four := FourSolutionCategory.data hq hqn hn

@@ -52,21 +52,27 @@ end AlphabetTransport
 namespace QuadraticLeading
 open AssociativeElimination UniversalEmbedding WordGrading AlphabetTransport
 open RowTwo RowKernel ExactPentagon
+/-- The field of two elements used for the quadratic leading-term comparison. -/
 abbrev K := ZMod 2
 attribute [local instance] LieRing.ofAssociativeRing
 
+/-- The equivalence interpreting a Boolean as the presence or absence of a single slot. -/
 def bitOption : Bool ≃ Option Unit where
   toFun := fun b => if b then some () else none
   invFun := fun o => o.isSome
   left_inv b := by cases b <;> rfl
   right_inv o := by cases o with | none => rfl | some u => cases u; rfl
 
+/-- The bijection between slot labels and the letters of the quadratic alphabet. -/
 def letters : Slot ≃ QuadraticAlphabet.Letter where
   toFun := fun | .A => .a | .C => .c | .B => .b
   invFun := fun | .a => .A | .c => .C | .b => .B
   left_inv s := by cases s <;> rfl
   right_inv s := by cases s <;> rfl
 
+/-- The Lie map into two-letter associative words obtained by the quadratic substitution on
+slots.
+-/
 def under : FreeLieAlgebra K Slot →ₗ⁅K⁆ A K Bool := quad.toLieHom.comp embed
 
 @[simp] theorem under_apply (p : FreeLieAlgebra K Slot) : under p=quad (embed p) := rfl
@@ -202,6 +208,7 @@ namespace BaseChangeEquations
 open AssociativeEvaluation
 variable {R S : Type*} [CommRing R] [CommRing S]
 
+/-- The sum of the commutators defining the special-derivation equation. -/
 def special (q : FreeLieAlgebra R Bool) : FreeLieAlgebra R Bool :=
   ⁅(x : FreeLieAlgebra R Bool),eval y x q⁆+⁅(-x-y : FreeLieAlgebra R Bool),eval y (-x-y) q⁆
 
@@ -252,6 +259,7 @@ theorem eq_of_add_zero {a b : M} (h : a + b = 0) : a=b := by
   simpa only [neg_eq] using this
 end TwoModule
 namespace BaseChangeEquations
+/-- The field of two elements used for reduction of the Lie equations. -/
 abbrev K := ZMod 2
 
 theorem deletion_special {q : FreeLieAlgebra K Bool}
@@ -270,6 +278,7 @@ namespace WordGrading
 open AssociativeElimination
 variable {R α : Type*} [CommRing R]
 
+/-- The submodule of words whose weighted degree plus the offset `c` is `n`. -/
 def lower (wt : α → ℕ) (c n : ℕ) : Submodule R (A R α) := space (fun w => degree wt w+c=n)
 
 theorem lower_mul_homogeneous {wt : α → ℕ} {c n m : ℕ} {p q : A R α}
@@ -325,15 +334,21 @@ namespace ResidualKernel
 
 section
 open AssociativeElimination UniversalEmbedding WordGrading RowTwo RowKernel ExactPentagon
+/-- The field of two elements used in the residual-kernel calculation. -/
 abbrev K := ZMod 2
 attribute [local instance] LieRing.ofAssociativeRing
 
+/-- The lower part of the slot derivation, sending the `B` slot to the `C` slot. -/
 def low : Slot → A K Slot | .B => atom .C | _ => 0
+/-- The upper part of the slot derivation, sending `C` to the commutator of `A` with `B`. -/
 def high : Slot → A K Slot | .C => atom .A*atom .B-atom .B*atom .A | _ => 0
+/-- The sum of the lower and upper generator assignments for the residual derivation. -/
 def delta : Slot → A K Slot := fun a => low a+high a
 
+/-- The substitution adding `C` and the square of `B` to `A` and fixing the other two slots. -/
 def tau : A K Slot →ₐ[K] A K Slot := lift (fun
   | .A => atom .A+atom .C+atom .B*atom .B | .C => atom .C | .B => atom .B)
+/-- The linear part of the residual substitution, adding `C` to `A`. -/
 def tau0 : A K Slot →ₐ[K] A K Slot := lift (fun
   | .A => atom .A+atom .C | .C => atom .C | .B => atom .B)
 
@@ -484,7 +499,9 @@ end
 
 open AssociativeElimination WordGrading RowTwo RowKernel
 
+/-- The coefficient of a word specified as a list of slots. -/
 def coeff (p : A K Slot) (s : List Slot) : K := p.coeff (FreeMonoid.ofList s)
+/-- The associative monomial corresponding to a list of slots. -/
 def monomial (s : List Slot) : A K Slot := word (FreeMonoid.ofList s)
 
 @[simp] theorem monomial_nil : monomial []=1 := rfl
@@ -530,12 +547,17 @@ def monomial (s : List Slot) : A K Slot := word (FreeMonoid.ofList s)
     simp only [FreeMonoid.toList_mul,FreeMonoid.toList_of,List.singleton_append] at he
     exact h (List.cons.inj he).1
 
+/-- The slot map identifying `C` with `A` and fixing the other labels. -/
 def collapse : Slot → Slot | .C => .A | a => a
 
+/-- The lists obtained by choosing one `C` to replace by `B` and collapsing all remaining `C`
+slots.
+-/
 def fills : List Slot → List (List Slot)
   | [] => []
   | a::s => (if a=.C then [Slot.B::s.map collapse] else []) ++ (fills s).map (collapse a :: ·)
 
+/-- The condition that a word in slots has no occurrence of `C`. -/
 def noC (s : List Slot) : Prop := ∀ a∈s,a≠Slot.C
 
 @[simp] theorem noC_nil : noC [] := by simp [noC]
@@ -639,6 +661,7 @@ theorem fills_three (u v : List Slot) (hu : noC u) (hv : noC v) :
   rw [List.append_assoc,fills_prefix u _ hu]
   simp [fills,collapse,collapse_noC hv,fills_noC hv]
 
+/-- The number of occurrences of the specified slot in the list. -/
 def count (a : Slot) (s : List Slot) : ℕ :=
     degree (fun b => if b=a then 1 else 0) (FreeMonoid.ofList s)
 @[simp] theorem count_nil (a : Slot) : count a []=0 := rfl
@@ -889,6 +912,7 @@ namespace ProjectionKernel
 open AssociativeElimination WordGrading RowTwo RowKernel ExactPentagon QuadraticLeading
     ResidualKernel
 attribute [local instance] LieRing.ofAssociativeRing
+/-- The field of two elements used in the projection-kernel computation. -/
 abbrev K := ZMod 2
 
 theorem degree_congr_word {α : Type*} {f g : α → ℕ} (w : FreeMonoid α)
@@ -940,10 +964,14 @@ theorem higher_single_B {p q : FreeLieAlgebra K Slot} {n r : ℕ}
   exact sub_eq_zero.mp (LetterRetraction.homogeneous_single_zero Slot.B
                         (by simpa only [weight] using (by omega : n≠1)) hs hw)
 
+/-- The weight on two-letter words counting the second letter. -/
 def yWeight (b : Bool) : ℕ := if b then 1 else 0
+/-- The weight recording the number of first letters contributed by each quadratic slot. -/
 def xSlot : Slot → ℕ | .A => 2 | .C => 1 | .B => 0
+/-- The weight recording the number of second letters contributed by each quadratic slot. -/
 def ySlot : Slot → ℕ | .A => 0 | .C => 1 | .B => 1
 
+/-- The algebra endomorphism swapping the two associative generators. -/
 def swap : A K Bool →ₐ[K] A K Bool := algEval (atom true) (atom false)
 
 @[simp] theorem swap_atom (b : Bool) : swap (atom b)=atom (!b) := by
@@ -1135,6 +1163,7 @@ open AssociativeElimination UniversalEmbedding WordGrading
 attribute [local instance] LieRing.ofAssociativeRing
 variable {R α : Type*} [CommRing R]
 
+/-- The elimination homomorphism taking each indexed generator to its iterated adjoint word. -/
 def collapse : A R (ℕ×α) →ₐ[R] A R (Option α) :=
   lift (fun (n,a) => embed (Elimination.adWord n a))
 
@@ -1226,12 +1255,19 @@ local instance {α : Type*} [CharP R 2] : CharP (A R α) 2 :=
     intro r s h
     have hc := congrArg (fun p : A R α => p.coeff 1) h
     simpa using hc) 2
+/-- The associative word algebra on the two letters used in the shift construction. -/
 abbrev S (R : Type*) [CommRing R] := A R Bool
 
+/-- The first letter in the two-generator shift algebra. -/
 def C : S R := atom false
+/-- The second letter in the two-generator shift algebra. -/
 def B : S R := atom true
+/-- The weight on shift words counting occurrences of the second letter. -/
 def wt (b : Bool) : ℕ := if b then 1 else 0
 
+/-- The word derivation sending the second letter to the first and fixing the first
+infinitesimally.
+-/
 def D : S R →ₗ[R] S R := deriv (fun b => if b then C else 0)
 @[simp] theorem D_C : D (C : S R)=0 := by simp [D,C]
 @[simp] theorem D_B : D (B : S R)=C := by simp [D,B]
@@ -1256,6 +1292,7 @@ theorem above_lie {a b : ℕ} {p q : S R} (hp : p ∈ above wt a) (hq : q ∈ ab
   change p*q-q*p∈_
   exact (above wt _).sub_mem (above_mul hp hq) (by simpa only [Nat.add_comm] using above_mul hq hp)
 
+/-- The iterated commutators of the shifted second letter with the first letter. -/
 def P (s : S R) : ℕ → S R
   | 0 => C
   | n+1 => ⁅B+s,P s n⁆
@@ -1333,13 +1370,19 @@ open AssociativeElimination WordGrading
 attribute [local instance] LieRing.ofAssociativeRing
 variable {R : Type*} [CommRing R]
 
+/-- The weight on indexed generators that distinguishes even indices from odd ones. -/
 def indexWt (a : ℕ × Unit) : ℕ := if a.1%2=0 then 1 else 0
 
+/-- The operator attached to a generator, given by the derivation at zero and left
+multiplication at successor indices.
+-/
 def factor (s : S R) : ℕ → Module.End R (S R)
   | 0 => D
   | n+1 => leftMul (P s n)
 
+/-- The algebra representation of the indexed generators by their shift operators. -/
 def operators (s : S R) : A R (ℕ×Unit) →ₐ[R] Module.End R (S R) := lift (fun a => factor s a.1)
+/-- The linear map evaluating the operator representation on the constant word. -/
 def constantMap (s : S R) : A R (ℕ×Unit) →ₗ[R] S R :=
   (LinearMap.applyₗ 1).comp (operators s).toLinearMap
 
@@ -1407,18 +1450,24 @@ section
 open AssociativeElimination UniversalEmbedding WordGrading QuadraticLeading
 open RowTwo RowKernel ExactPentagon AlphabetTransport
 attribute [local instance] LieRing.ofAssociativeRing
+/-- The field of two elements used in the even-index projection. -/
 abbrev K := ZMod 2
 
 theorem map_lie {R α β : Type*} [CommRing R] (f : A R α →ₐ[R] A R β) (p q : A R α) :
     f ⁅p,q⁆=⁅f p,f q⁆ := by simp only [Ring.lie_def,map_sub,map_mul]
 
+/-- The equivalence identifying the absent Boolean with slot `A` and the two present values
+with `B` and `C`.
+-/
 def abc : Option Bool ≃ Slot where
   toFun := fun | none => .A | some false => .B | some true => .C
   invFun := fun | .A => none | .B => some false | .C => some true
   left_inv a := by cases a with | none => rfl | some b => cases b <;> rfl
   right_inv a := by cases a <;> rfl
 
+/-- Splits a generator index into its quotient and parity under division by two. -/
 def idx (a : ℕ × Unit) : ℕ×Bool := (a.1/2,decide (a.1%2=1))
+/-- Reconstructs a generator index from its quotient and parity. -/
 def unidx (a : ℕ × Bool) : ℕ×Unit := (2*a.1+if a.2 then 1 else 0,())
 
 theorem idx_left : Function.LeftInverse unidx idx := by
@@ -1427,6 +1476,9 @@ theorem idx_left : Function.LeftInverse unidx idx := by
   dsimp [idx,unidx]
   split_ifs <;> simp_all only [decide_eq_true_eq] <;> congr <;> omega
 
+/-- The associative map into the three-slot algebra obtained by parity splitting and
+elimination.
+-/
 def intoABC : A K (ℕ×Unit) →ₐ[K] A K Slot :=
   (renameAssoc abc).comp (EliminationGraded.collapse.comp (renameAssoc idx))
 
@@ -1438,6 +1490,7 @@ theorem intoABC_injective : Function.Injective intoABC := by
     renameAssoc abc (embed (Elimination.adWord (n/2) (decide (n%2=1)) : Elimination.G K Bool)) := by
   simp [intoABC,idx]
 
+/-- The weight counting even-indexed generators. -/
 def evenWt (a : ℕ × Unit) : ℕ := if a.1%2=0 then 1 else 0
 
 theorem intoABC_degree (a : ℕ × Unit) : intoABC (atom a)∈homogeneous bCount (evenWt a) := by
@@ -1459,6 +1512,7 @@ theorem intoABC_degree (a : ℕ × Unit) : intoABC (atom a)∈homogeneous bCount
       simp [hn0]
   exact he ▸ hh
 
+/-- The associative elimination map into the two-letter input algebra. -/
 def input : A K (ℕ×Unit) →ₐ[K] A K Bool :=
   (renameAssoc bitOption.symm).comp EliminationGraded.collapse
 
@@ -1509,6 +1563,7 @@ theorem quad_intoABC : quad.comp intoABC=input := by
             false*(input (atom (n,()))*atom false)) := by abel
       _ = _ := by rw [CharTwo.add_self_eq_zero,add_zero]
 
+/-- The associative image of the fiber component from eliminating the first generator. -/
 def fiber (ψ : FreeLieAlgebra K Bool) : A K (ℕ×Unit) :=
   embed (Elimination.expand (rename bitOption ψ)).left
 
@@ -1549,7 +1604,9 @@ open AssociativeElimination UniversalEmbedding WordGrading QuadraticLeading
 open RowTwo RowKernel ExactPentagon AlphabetTransport ProjectionKernel
 attribute [local instance] LieRing.ofAssociativeRing
 
+/-- The weight on Boolean words counting occurrences of the first letter. -/
 def xWeight (b : Bool) : ℕ := if b then 0 else 1
+/-- The input map followed by the exchange of the two letters. -/
 def swappedInput : A K (ℕ×Unit) →ₐ[K] A K Bool := swap.comp input
 
 theorem swappedInput_degree (a : ℕ × Unit) :
@@ -1616,12 +1673,16 @@ local instance {α : Type*} [CharP R 2] : CharP (A R α) 2 :=
     have hc := congrArg (fun p : A R α => p.coeff 1) h
     simpa using hc) 2
 
+/-- The operator representation sending the first letter to the derivation and the second to
+shifted left multiplication.
+-/
 def evaluate (s : S R) : A R Bool →ₐ[R] Module.End R (S R) :=
   lift (fun b => if b then leftMul (B+s) else D)
 
 @[simp] theorem evaluate_x (s : S R) : evaluate s (atom false)=D := by simp [evaluate]
 @[simp] theorem evaluate_y (s : S R) : evaluate s (atom true)=leftMul (B+s) := by simp [evaluate]
 
+/-- The substitution erasing slot `A` and shifting the image of `B` by `s`. -/
 def eraseShift (s : S R) : A R Slot →ₐ[R] S R :=
   lift (fun | .A => 0 | .C => C | .B => B+s)
 
@@ -1718,6 +1779,7 @@ theorem erase_selector (s : S R) {n m r : ℕ} (hn : n = 2 * m + r) {p : A R Slo
   | add p q _ _ hp hq => simp only [map_add,hp,hq]
   | smul c p _ hp => simp only [map_smul,hp]
 
+/-- Translation of the second letter by `s`, with the first letter fixed. -/
 def translate (s : S R) : S R →ₐ[R] S R := lift (fun b => if b then B+s else C)
 
 @[simp] theorem translate_C (s : S R) : translate s C=C := by simp [translate,C]
@@ -1757,12 +1819,16 @@ attribute [local instance] LieRing.ofAssociativeRing
 variable {R : Type*} [CommRing R]
 local notation "S" => A R Bool
 
+/-- Replaces the specified occurrence of the second letter by a word expression, returning
+zero if it is absent.
+-/
 def replaceWord (u : S) : ℕ → List Bool → S
   | _,[] => 0
   | i,false::w => atom false*replaceWord u i w
   | 0,true::w => u*word (FreeMonoid.ofList w)
   | i+1,true::w => atom true*replaceWord u i w
 
+/-- The linear extension of replacement at a specified occurrence of the second letter. -/
 def replace (u : S) (i : ℕ) : S →ₗ[R] S :=
   (Finsupp.linearCombination R (fun w : FreeMonoid Bool => replaceWord u i w.toList)).comp
     (MonoidAlgebra.coeffLinearEquiv R).toLinearMap
@@ -1808,6 +1874,7 @@ theorem replace_B_mul_succ (u : S) (i : ℕ) (p : S) :
   | add p q hp hq => simp only [mul_add,map_add,hp,hq]
   | smul c p hp => simp only [mul_smul_comm,map_smul,hp]
 
+/-- The number of occurrences of the second letter in a Boolean word. -/
 def countB (w : List Bool) : ℕ := w.count true
 
 @[simp] theorem countB_nil : countB []=0 := rfl
@@ -1858,15 +1925,22 @@ end PositionalDeletion
 
 namespace GapWord
 
+/-- A list of lengths of first-letter blocks separated by second letters, with the initial
+block explicit.
+-/
 abbrev G := ℕ × List ℕ
 
+/-- Prepends a new initial block separated from the old initial block by a second letter. -/
 def prepend (a : ℕ) (g : G) : G := (a,g.1::g.2)
+/-- Adds to the length of the initial first-letter block. -/
 def bump (a : ℕ) (g : G) : G := (a+g.1,g.2)
 
+/-- Encodes the block lengths as a Boolean word with second-letter separators. -/
 def encode : G → List Bool
   | (a,[]) => List.replicate a false
   | (a,b::v) => List.replicate a false ++ true::encode (b,v)
 
+/-- Decodes a Boolean word into the lengths of its first-letter blocks. -/
 def decode : List Bool → G
   | [] => (0,[])
   | false::w => bump 1 (decode w)
@@ -1900,6 +1974,7 @@ theorem encode_decode (w : List Bool) : encode (decode w)=w := by
   | cons b w ih =>
     cases b <;> simp [decode,encode_bump,encode_prepend,ih]
 
+/-- The total length of the first-letter blocks. -/
 def size (g : G) : ℕ := g.1+g.2.sum
 
 theorem size_bump (a : ℕ) (g : G) : size (bump a g)=a+size g := by simp [size,bump,Nat.add_assoc]
@@ -1911,11 +1986,13 @@ theorem size_decode (w : List Bool) : size (decode w)=w.count false := by
   | cons b w ih =>
     cases b <;> simp [decode,size_bump,size_prepend,ih,Nat.add_comm]
 
+/-- Merges the two blocks at a chosen separator, increasing the combined length by `j`. -/
 def merge (j : ℕ) : ℕ → G → Option G
   | _,(_,[]) => none
   | 0,(a,b::v) => some (a+j+b,v)
   | i+1,(a,b::v) => (merge j i (b,v)).map (prepend a)
 
+/-- Removes `j` letters from a chosen block if that block exists and is long enough. -/
 def erase (j : ℕ) : ℕ → G → Option G
   | 0,(a,v) => if j≤a then some (a-j,v) else none
   | _+1,(_,[]) => none
@@ -1988,7 +2065,9 @@ local notation "S" => A R Bool
 local notation "C" => (OreShift.C : S)
 local notation "B" => (OreShift.B : S)
 
+/-- The monomial corresponding to the word encoded by a sequence of gap lengths. -/
 def alg (g : G) : S := word (FreeMonoid.ofList (encode g))
+/-- The monomial of an optional gap word, with zero for a missing word. -/
 def optionAlg (g : Option G) : S := g.elim 0 alg
 
 @[simp] theorem optionAlg_none : optionAlg (R:=R) none=0 := rfl
@@ -2054,6 +2133,7 @@ theorem replace_alg (j i : ℕ) (g : G) :
       rw [replace_B_mul_succ,ih,merge]
       exact (optionAlg_prepend a (merge j i (b,v))).symm
 
+/-- The linear extension of removing `j` letters at the specified gap. -/
 def eraseLinear (j i : ℕ) : S →ₗ[R] S :=
   (Finsupp.linearCombination R
     (fun w : FreeMonoid Bool => optionAlg (erase j i (decode w.toList)))).comp
@@ -2199,6 +2279,7 @@ end
 open AssociativeElimination WordGrading
 variable {R : Type*} [CommRing R]
 
+/-- The derivation sending the second letter to `s` and the first to zero. -/
 def shiftDeriv (s : S R) : S R →ₗ[R] S R := deriv (fun b => if b then s else 0)
 
 @[simp] theorem shiftDeriv_C (s : S R) : shiftDeriv s C=0 := by simp [shiftDeriv,C]
@@ -2356,6 +2437,7 @@ variable {R : Type*} [CommRing R]
 local notation "S" => A R Bool
 local notation "C" => (OreShift.C : S)
 
+/-- The Boolean weight that counts first-letter positions in the gap decomposition. -/
 def cwt (b : Bool) : ℕ := if b then 0 else 1
 
 theorem degree_countC (w : FreeMonoid Bool) : degree cwt w=w.toList.count false := by
@@ -2418,15 +2500,22 @@ section
 open AssociativeElimination WordGrading UniversalEmbedding AlphabetTransport PositionalDeletion
     QuadraticLeading
 attribute [local instance] LieRing.ofAssociativeRing
+/-- The field of two elements used in the generator-deletion argument. -/
 abbrev K := ZMod 2
+/-- The alphabet indexed by natural numbers used for deletion. -/
 abbrev I := ℕ × Unit
+/-- The associative algebra on the deletion alphabet over the field of two elements. -/
 abbrev Q := A K I
 
+/-- Deletes the letter at a specified position if its index is zero and otherwise returns
+zero.
+-/
 def removeWord : ℕ → List I → Q
   | _,[] => 0
   | 0,a::w => if a.1=0 then word (FreeMonoid.ofList w) else 0
   | i+1,a::w => atom a*removeWord i w
 
+/-- The linear extension of deletion of a zero-indexed letter at a specified position. -/
 def remove (i : ℕ) : Q →ₗ[K] Q :=
   (Finsupp.linearCombination K (fun w : FreeMonoid I => removeWord i w.toList)).comp
     (MonoidAlgebra.coeffLinearEquiv K).toLinearMap
@@ -2436,16 +2525,21 @@ def remove (i : ℕ) : Q →ₗ[K] Q :=
   change Finsupp.linearCombination K
     (fun monoidWord : FreeMonoid I => removeWord i monoidWord.toList) (Finsupp.single w 1) = _; simp
 
+/-- Tests whether a letter exists at the indicated position and has index zero. -/
 def zeroAt : ℕ → List I → Bool
   | _,[] => false
   | 0,a::_ => decide (a.1=0)
   | i+1,_::w => zeroAt i w
 
+/-- Inserts the zero-indexed generator at a specified position, or appends it if the position
+exceeds the word length.
+-/
 def insertList : ℕ → List I → List I
   | 0,w => (0,())::w
   | _+1,[] => [(0,())]
   | i+1,a::w => a::insertList i w
 
+/-- The linear map inserting a zero-indexed generator into each basis word. -/
 def insert (i : ℕ) : Q →ₗ[K] Q :=
   (Finsupp.linearCombination K
     (fun w : FreeMonoid I => word (FreeMonoid.ofList (insertList i w.toList)))).comp
@@ -2564,6 +2658,7 @@ end
 open AssociativeElimination WordGrading UniversalEmbedding
 attribute [local instance] LieRing.ofAssociativeRing
 
+/-- The condition that every letter in a word has a nonzero generator index. -/
 def noZero (w : List I) : Prop := ∀ a∈w,a.1≠0
 
 theorem noZero_of_zeroAt_false (w : List I) (h : ∀ i, zeroAt i w = false) : noZero w := by
@@ -2593,6 +2688,9 @@ theorem support_noZero {p : Q} (h : ∀ i, remove i p = 0) :
     simp only [hi,MonoidAlgebra.coeff_zero,Finsupp.zero_apply] at hc
     exact False.elim (hw hc)
 
+/-- The algebra map vanishing on the zero-indexed generator and fixing the remaining
+generators.
+-/
 def retain : Q →ₐ[K] Q := lift (fun a => if a.1=0 then 0 else atom a)
 
 @[simp] theorem retain_atom (a : I) : retain (atom a)=if a.1=0 then 0 else atom a :=
@@ -2615,12 +2713,18 @@ theorem retain_eq_self {p : Q} (h : ∀ i, remove i p = 0) : retain p=p := by
   | add p q _ _ hp hq => simp only [map_add,hp,hq]
   | smul c p _ hp => simp only [map_smul,hp]
 
+/-- The Lie map killing the zero-indexed generator and decrementing the other indices. -/
 def cutLie : FreeLieAlgebra K I →ₗ⁅K⁆ FreeLieAlgebra K ℕ :=
   FreeLieAlgebra.lift K (fun a => match a.1 with | 0 => 0 | n+1 => FreeLieAlgebra.of K n)
+/-- The Lie inclusion sending index `n` to the generator with index `n+1`. -/
 def includeLie : FreeLieAlgebra K ℕ →ₗ⁅K⁆ FreeLieAlgebra K I :=
   FreeLieAlgebra.lift K (fun n => FreeLieAlgebra.of K (n+1,()))
 
+/-- The associative quotient map killing the zero-indexed generator and decrementing the
+other indices.
+-/
 def cutAssoc : Q →ₐ[K] A K ℕ := lift (fun a => match a.1 with | 0 => 0 | n+1 => atom n)
+/-- The associative inclusion sending index `n` to the generator with index `n+1`. -/
 def includeAssoc : A K ℕ →ₐ[K] Q := lift (fun n => atom (n+1,()))
 
 theorem cut_embed (p : FreeLieAlgebra K I) : cutAssoc (embed p)=embed (cutLie p) := by
@@ -2664,6 +2768,7 @@ section
 open AssociativeElimination UniversalEmbedding WordGrading QuadraticLeading
 open RowTwo RowKernel ExactPentagon AlphabetTransport
 attribute [local instance] LieRing.ofAssociativeRing
+/-- The field of two elements used in the leading-term image bound. -/
 abbrev K := ZMod 2
 
 theorem input_fiber_of_bcount {p : FreeLieAlgebra K Bool} {r : ℕ} (hr : r ≠ 0)
@@ -2684,6 +2789,7 @@ theorem input_fiber_of_bcount {p : FreeLieAlgebra K Bool} {r : ℕ} (hr : r ≠ 
   rw [rename_embed,assoc_retract bitOption bitOption.symm bitOption.left_inv] at h
   exact h.symm
 
+/-- The input map restricted to positive-indexed associative generators. -/
 def positiveInput : A K ℕ →ₐ[K] A K Bool := EvenIndex.input.comp GeneratorDeletion.includeAssoc
 
 theorem positiveInput_injective : Function.Injective positiveInput := by
@@ -2718,6 +2824,9 @@ theorem shift_invariant_generation {p : FreeLieAlgebra K Bool} {r : ℕ}
   rw [←GeneratorDeletion.include_embed] at hq
   exact hq.symm
 
+/-- The Lie erasure map killing slot `A` and sending `B` and `C` to the second and first
+Boolean letters.
+-/
 def eraseLie : FreeLieAlgebra K Slot →ₗ⁅K⁆ FreeLieAlgebra K Bool :=
   FreeLieAlgebra.lift K (fun a => match a with
     | .A => 0 | .B => FreeLieAlgebra.of K true | .C => FreeLieAlgebra.of K false)
@@ -2730,6 +2839,7 @@ theorem erase_embed (p : FreeLieAlgebra K Slot) : embed (eraseLie p)=
     cases a <;> simp [eraseLie,OreShift.eraseShift,OreShift.B,OreShift.C]
   exact LieHom.congr_fun h p
 
+/-- The leading component obtained by taking slot degree `r` before erasing the slots. -/
 def leading (r : ℕ) (p : FreeLieAlgebra K Slot) : FreeLieAlgebra K Bool :=
   eraseLie (LieGrading.piece bCount r p)
 
@@ -2742,6 +2852,7 @@ theorem leading_bcount (r : ℕ) (p : FreeLieAlgebra K Slot) :
   rw [embed_leading]
   exact algHom_homogeneous _ bCount OreShift.wt OreShift.erase_degree (piece_mem bCount r (embed p))
 
+/-- The two-letter weight assigning degree one to `B` and degree two to `C`. -/
 def cbWeight (b : Bool) : ℕ := if b then 1 else 2
 
 theorem erase_weight_degree (a : Slot) :
@@ -2843,6 +2954,7 @@ theorem positiveInput_bcount (n : ℕ) : positiveInput (atom n)∈homogeneous Or
   simpa only [OreShift.wt,Bool.false_eq_true,ite_false,ite_true,mul_zero,
     zero_add] using positiveInput_degree OreShift.wt n
 
+/-- The weight `2n+3` of the odd generator of index `n`. -/
 def oddWeight (n : ℕ) : ℕ := 2*(n+1)+1
 
 theorem positiveInput_weight (n : ℕ) : positiveInput (atom n)∈homogeneous cbWeight (oddWeight n) :=

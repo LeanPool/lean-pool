@@ -232,6 +232,9 @@ theorem bulkForm_mass {X Y : A} {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) (hb : b
     exact mul_le_mul_of_nonneg_left (integral_right_inv_abs ha hab hb) (norm_nonneg _)
   exact (integralNorm_add_le hab hi0 hi1).trans (add_le_add h0 h1)
 
+/-- The bulk connection corrected by translating the two poles of the terms with residues `U` and
+`V`.
+-/
 def shiftedBulk (X Y U V : A) (δ t : ℝ) : A :=
   bulkForm X Y t+((t+δ)⁻¹-t⁻¹) • U+((t+δ-1)⁻¹-(t-1)⁻¹) • V
 
@@ -298,22 +301,33 @@ open MeasureTheory Set Filter FinitePicard KZCollar RegularSingular
 open scoped Topology
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
 
+/-- The five-pole connection evaluated on a moving pair of points with positions `(x, y)` and
+velocities `(vx, vy)`.
+-/
 def form (a b d e f : A) (x y vx vy : ℝ) : A :=
   (vx/x) • a+(vy/y) • b+((vy-vx)/(y-x)) • d+
     (vx/(x-1)) • e+(vy/(y-1)) • f
 
+/-- The first position coordinate along each of the five collar paths. -/
 def cx : Fin 5 → ℝ → ℝ := ![(fun s => s^2),(fun s => s),
   (fun s => 1-s-s^2),(fun s => s^2),(fun s => 1-s)]
+/-- The second position coordinate along each of the five collar paths. -/
 def cy : Fin 5 → ℝ → ℝ := ![(fun s => s),(fun s => s+s^2),
   (fun s => 1-s),(fun s => 1-s^2),(fun s => 1-s^2)]
+/-- The derivative of the first coordinate along each of the five collar paths. -/
 def vx : Fin 5 → ℝ → ℝ := ![(fun s => 2*s),(fun _ => 1),
   (fun s => -1-2*s),(fun s => 2*s),(fun _ => -1)]
+/-- The derivative of the second coordinate along each of the five collar paths. -/
 def vy : Fin 5 → ℝ → ℝ := ![(fun _ => 1),(fun s => 1+2*s),
   (fun _ => -1),(fun s => -2*s),(fun s => -2*s)]
 
+/-- The coefficient of the simple pole at the start of each collar path. -/
 def residue (a b d e f : A) : Fin 5 → A :=
   ![2 • a+b+d,a+b+2 • d,f+e+2 • d,2 • a+2 • f,2 • f+e+d]
 
+/-- The regular part of the connection on each collar after subtracting its residue divided by the
+path parameter.
+-/
 def remainder (a b d e f : A) : Fin 5 → ℝ → A :=
   ![(fun s => -((1-s)⁻¹) • (d+f)-(2*s/(1-s^2)) • e),
     (fun s => (1+s)⁻¹ • b-(1-s)⁻¹ • e-((1+2*s)/(1-s-s^2)) • f),
@@ -460,6 +474,7 @@ theorem remainder_mem (i : Fin 5) (s : ℝ) : remainder a b d e f i s∈F.space 
   · exact (F.space 1).sub_mem ((F.space 1).smul_mem _ ((F.space 1).add_mem hd ha))
       ((F.space 1).smul_mem _ hb)
 
+/-- The regular-singular solution normalized at the start of the specified collar. -/
 def normalized (i : Fin 5) : ℝ → A :=
   RegularSingular.solution F (residue a b d e f i) (remainder a b d e f i)
 
@@ -494,6 +509,7 @@ open MeasureTheory Set Filter Asymptotics FinitePicard KZCollar PowerAsymptotic 
 open scoped Topology
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
 
+/-- The moving endpoint of the boundary comparison path. -/
 def endpoint (s : ℝ) : ℝ := 1-s-s^2
 
 theorem interval_bounds {s : ℝ} (hs : s ∈ Ioc 0 (1 / 4)) :
@@ -538,6 +554,7 @@ theorem bulk_bound (X Y : A) {s : ℝ} (hs : s ∈ Ioc 0 (1 / 4)) :
       add_le_add le_rfl (mul_le_mul_of_nonneg_left hh (norm_nonneg Y))
     _ = _ := by ring
 
+/-- The logarithmic bound for the connection mass used in the boundary comparison. -/
 def mass (X Y U V : A) (s : ℝ) : ℝ :=
   (‖X‖+‖Y‖)*(-Real.log s)+(‖U‖+2*‖V‖)*s
 
@@ -651,9 +668,12 @@ attribute [local instance] LieRing.ofAssociativeRing
 variable {K A : Type*} [NontriviallyNormedField K] [NormedAlgebra ℝ K]
   [NormedRing A] [NormedAlgebra K A] [NormedAlgebra ℝ A] [IsScalarTower ℝ K A]
 
+/-- The six increasing pairs of labels for the four-strand configuration. -/
 def edges : Fin 6 → Fin 4×Fin 4 := ![(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)]
+/-- The signed difference of the two coordinates at the ends of an edge. -/
 def dif (z : Fin 4 → K) (i : Fin 6) : K := z (edges i).1-z (edges i).2
 
+/-- The images of the six corresponding braid generators in the coefficient algebra. -/
 def chords (j : GenericBraid.T K (Fin 4) →ₗ⁅K⁆ A) (i : Fin 6) : A :=
   j (GenericBraid.t (edges i).1 (edges i).2)
 
@@ -789,8 +809,10 @@ open scoped Topology
 attribute [local instance] LieRing.ofAssociativeRing
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
 
+/-- Linear interpolation between two four-strand configurations. -/
 def segment (p q : Fin 4 → ℝ) (t : ℝ) (i : Fin 4) : ℝ := (1-t)*p i+t*q i
 
+/-- The constant velocity vector of the straight path from `p` to `q`. -/
 def velocity (p q : Fin 4 → ℝ) (i : Fin 4) : ℝ := q i-p i
 
 @[simp] theorem segment_zero (p q : Fin 4 → ℝ) : segment p q 0=p := by
@@ -819,9 +841,13 @@ theorem segment_derivative (p q : Fin 4 → ℝ) (t : ℝ) (i : Fin 4) :
   dsimp [velocity]
   ring
 
+/-- The image of the KZ connection contracted with the velocity of the straight path. -/
 def connection (j : GenericBraid.T ℝ (Fin 4) →ₗ⁅ℝ⁆ A) (p q : Fin 4 → ℝ) (t : ℝ) : A :=
   j (KZFlat.connection (segment p q t) (velocity p q))
 
+/-- Transport from parameter zero to one along a straight path, truncated at the nilpotent
+cutoff.
+-/
 def fundamental (F : NilpotentFiltration A) (j : GenericBraid.T ℝ (Fin 4) →ₗ⁅ℝ⁆ A)
     (p q : Fin 4 → ℝ) : A := transport (connection j p q) 0 F.cutoff 1
 

@@ -28,22 +28,28 @@ namespace FiniteAlgebraNorm
 open scoped Matrix.Norms.Operator
 variable (A : Type*) [Ring A] [Algebra ℝ A] [FiniteDimensional ℝ A]
 
+/-- The normed ring structure over the reals induced by the left-regular matrix representation. -/
 abbrev normedRing : NormedRing A :=
   NormedRing.induced A (Matrix (Fin (Module.finrank ℝ A)) (Fin (Module.finrank ℝ A)) ℝ)
     (Algebra.leftMulMatrix (Module.finBasis ℝ A))
     (Algebra.leftMulMatrix_injective (Module.finBasis ℝ A))
 
+/-- The compatible real normed algebra structure induced by the left-regular matrix
+representation.
+-/
 abbrev normedAlgebra : @NormedAlgebra ℝ A _ (normedRing A).toSeminormedRing :=
   NormedAlgebra.induced ℝ A (Matrix (Fin (Module.finrank ℝ A)) (Fin (Module.finrank ℝ A)) ℝ)
     (Algebra.leftMulMatrix (Module.finBasis ℝ A))
 
 variable (K A : Type*) [RCLike K] [Ring A] [Algebra K A] [FiniteDimensional K A]
 
+/-- The normed ring induced by the left-regular matrix representation over the base field `K`. -/
 abbrev normedRingOver : NormedRing A :=
   NormedRing.induced A (Matrix (Fin (Module.finrank K A)) (Fin (Module.finrank K A)) K)
     (Algebra.leftMulMatrix (Module.finBasis K A))
     (Algebra.leftMulMatrix_injective (Module.finBasis K A))
 
+/-- The compatible normed algebra over `K` for the induced matrix norm. -/
 abbrev normedAlgebraOver : @NormedAlgebra K A _ (normedRingOver K A).toSeminormedRing :=
   NormedAlgebra.induced K A (Matrix (Fin (Module.finrank K A)) (Fin (Module.finrank K A)) K)
     (Algebra.leftMulMatrix (Module.finBasis K A))
@@ -56,6 +62,7 @@ section
 open MeasureTheory Set intervalIntegral
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
 
+/-- The `n`th iterated integral starting at `a`, with the zeroth term equal to one. -/
 def term (Ω : ℝ → A) (a : ℝ) : ℕ → ℝ → A
   | 0 => fun _ => 1
   | n+1 => fun t => ∫ s in a..t, Ω s * term Ω a n s
@@ -64,7 +71,7 @@ def term (Ω : ℝ → A) (a : ℝ) : ℕ → ℝ → A
 @[simp] theorem term_succ (Ω : ℝ → A) (a t : ℝ) (n : ℕ) :
     term Ω a (n+1) t=∫ s in a..t, Ω s * term Ω a n s := rfl
 
-@[simp] theorem term_base (Ω : ℝ → A) (a : ℝ) (n : ℕ) : term Ω a (n+1) a=0 := by
+theorem term_base (Ω : ℝ → A) (a : ℝ) (n : ℕ) : term Ω a (n+1) a=0 := by
   simp
 
 variable [CompleteSpace A]
@@ -83,6 +90,7 @@ theorem derivative_succ {Ω : ℝ → A} (hΩ : Continuous Ω) (a t : ℝ) (n : 
   · exact (hΩ.mul (continuous_term hΩ a n)).stronglyMeasurableAtFilter volume _
   · exact (hΩ.mul (continuous_term hΩ a n)).continuousAt
 
+/-- The sum of the Picard terms of degrees zero through `N`, evaluated at the endpoint `t`. -/
 def transport (Ω : ℝ → A) (a : ℝ) (N : ℕ) (t : ℝ) : A :=
   ∑ n∈Finset.range (N+1),term Ω a n t
 
@@ -148,11 +156,16 @@ theorem integral_mem_submodule [FiniteDimensional ℝ A] (S : Submodule ℝ A)
   · rw [integral_undef hi]
     exact S.zero_mem
 
+/-- A decreasing multiplicative filtration containing the unit in degree zero and vanishing above a
+finite cutoff.
+-/
 structure NilpotentFiltration (A : Type*) [NormedRing A] [NormedAlgebra ℝ A] where
+  /-- The submodule of elements of filtration degree at least the given index. -/
   space : ℕ → Submodule ℝ A
   antitone : Antitone space
   one_mem : (1 : A) ∈ space 0
   mul_mem : ∀ m n {x y : A}, x ∈ space m → y ∈ space n → x*y ∈ space (m+n)
+  /-- An index after which the filtration vanishes. -/
   cutoff : ℕ
   terminal : space (cutoff+1)=⊥
 
@@ -246,13 +259,17 @@ namespace TruncatedWords
 open AssociativeElimination WordGrading
 variable {R α : Type*} [CommRing R]
 
+/-- The weight function assigning length one to every letter. -/
 abbrev wt : α → ℕ := fun _ => 1
 
+/-- Relations setting the elements of `P` and all terms of length greater than `N` to zero. -/
 def relations (P : Set (A R α)) (N : ℕ) (x y : A R α) : Prop :=
   y=0 ∧ (x∈P ∨ x∈above wt (N+1))
 
+/-- The word algebra modulo the specified relations and the length cutoff. -/
 abbrev Q (P : Set (A R α)) (N : ℕ) := RingQuot (relations P N)
 
+/-- The canonical map from the word algebra into the truncated quotient. -/
 def quotient (P : Set (A R α)) (N : ℕ) : A R α →ₐ[R] Q P N :=
   RingQuot.mkAlgHom R (relations P N)
 
@@ -266,6 +283,7 @@ theorem quotient_above (P : Set (A R α)) (N : ℕ) {p : A R α}
   have h := RingQuot.mkAlgHom_rel (S:=R) (show relations P N p 0 from ⟨rfl,Or.inr hp⟩)
   simpa only [quotient,map_zero] using h
 
+/-- The image of words of length at least `n` in the truncated quotient. -/
 def filtration (P : Set (A R α)) (N n : ℕ) : Submodule R (Q P N) :=
   (above wt n).map (quotient P N).toLinearMap
 
@@ -288,6 +306,7 @@ theorem filtration_terminal (P : Set (A R α)) (N : ℕ) : filtration P N (N+1)=
   rintro x ⟨p,hp,rfl⟩
   exact quotient_above P N hp
 
+/-- The linear map sending a polynomial of length at most `N` into the quotient. -/
 def fromBelow (P : Set (A R α)) (N : ℕ) : below (R:=R) (wt : α → ℕ) N →ₗ[R] Q P N :=
   (quotient P N).toLinearMap.comp (below wt N).subtype
 
@@ -328,6 +347,7 @@ variable (P : Set (A ℝ α)) (N : ℕ)
 instance normedRing : NormedRing (Q P N) := FiniteAlgebraNorm.normedRing _
 instance normedAlgebra : NormedAlgebra ℝ (Q P N) := FiniteAlgebraNorm.normedAlgebra _
 
+/-- The nilpotent length filtration on the truncated quotient. -/
 def nilpotentFiltration : FinitePicard.NilpotentFiltration (Q P N) where
   space := filtration P N
   antitone := filtration_antitone P N
@@ -344,6 +364,9 @@ open scoped TensorProduct
 open FinitePicard
 variable {R A B : Type*} [CommRing R] [Ring A] [Ring B] [Algebra R A] [Algebra R B]
 
+/-- The tensor-product filtration generated by simple tensors whose two degrees sum to at
+least `n`.
+-/
 def space (F : ℕ → Submodule R A) (G : ℕ → Submodule R B) (n : ℕ) : Submodule R (A ⊗[R] B) :=
   Submodule.span R {z | ∃ (i j : ℕ) (a : A) (b : B),n ≤ i + j ∧ a∈F i ∧ b∈G j ∧ z=a⊗ₜ[R]b}
 
@@ -409,9 +432,16 @@ theorem initial (F : ℕ → Submodule R A) (G : ℕ → Submodule R B)
 
 variable {C D : Type*} [NormedRing C] [NormedRing D] [NormedAlgebra ℝ C] [NormedAlgebra ℝ D]
   [FiniteDimensional ℝ C] [FiniteDimensional ℝ D]
-local instance : NormedRing (C⊗[ℝ]D) := FiniteAlgebraNorm.normedRing _
-local instance : NormedAlgebra ℝ (C⊗[ℝ]D) := FiniteAlgebraNorm.normedAlgebra _
+/-- The matrix-induced normed ring structure on the tensor product of the real algebras. -/
+local instance instNormedRingTensorProductReal : NormedRing (C⊗[ℝ]D) :=
+  FiniteAlgebraNorm.normedRing _
+/-- The real normed algebra structure compatible with the matrix-induced norm on the tensor
+product.
+-/
+local instance instNormedAlgebraRealTensorProduct : NormedAlgebra ℝ (C⊗[ℝ]D) :=
+  FiniteAlgebraNorm.normedAlgebra _
 
+/-- The tensor-product filtration with cutoff given by the sum of the factor cutoffs. -/
 def cutoff (F : NilpotentFiltration C) (G : NilpotentFiltration D) : NilpotentFiltration (C⊗[ℝ]D)
     where
   space := space F.space G.space
@@ -426,9 +456,12 @@ end TensorFiltration
 namespace TruncatedFree
 open AssociativeElimination WordGrading
 variable {R α : Type*} [CommRing R]
+/-- The unit weight on letters used to filter the free word algebra by length. -/
 abbrev wt : α → ℕ := fun _ => 1
+/-- The submodule of the free algebra spanned by words of length at most `N`. -/
 abbrev B (R α : Type*) [CommRing R] (N : ℕ) := below (R:=R) (wt : α → ℕ) N
 
+/-- The linear projection retaining only terms of length at most `N`. -/
 def trunc (N : ℕ) : A R α →ₗ[R] B R α N :=
   (project (fun w => degree wt w≤N)).codRestrict _ (project_mem _)
 
@@ -466,6 +499,7 @@ theorem trunc_mul_trunc_left (N : ℕ) (p q : A R α) :
   simp only [sub_mul,map_sub] at h
   exact (sub_eq_zero.mp h).symm
 
+/-- The action on the bounded word space by left multiplication followed by truncation. -/
 def action (N : ℕ) : A R α →ₐ[R] Module.End R (B R α N) where
   toFun p :=
     { toFun := fun q => trunc N (p*q.val)
@@ -492,6 +526,7 @@ def action (N : ℕ) : A R α →ₐ[R] Module.End R (B R α N) where
     change (trunc N (algebraMap R (A R α) r*q.val)).val=r • q.val
     rw [←Algebra.smul_def,map_smul,SetLike.val_smul,trunc_val,project_eq_self q.property]
 
+/-- The action of the free truncated quotient on the bounded word space. -/
 def quotientAction (N : ℕ) : TruncatedWords.Q (∅ : Set (A R α)) N →ₐ[R] Module.End R (B R α N) :=
   RingQuot.liftAlgHom R ⟨action N,by
     rintro p q ⟨rfl,hp⟩
@@ -505,8 +540,10 @@ def quotientAction (N : ℕ) : TruncatedWords.Q (∅ : Set (A R α)) N →ₐ[R]
         simpa only [Nat.add_zero] using above_mul hp (all_ge_zero u.val)
       rw [trunc_above N h, zero_mul, map_zero]⟩
 
+/-- The constant word, viewed as an element of the bounded word space. -/
 def oneVector (N : ℕ) : B R α N := ⟨1,word_mem 1 (by simp)⟩
 
+/-- The bounded representative of a quotient element obtained by acting on the constant word. -/
 def normal (N : ℕ) : TruncatedWords.Q (∅ : Set (A R α)) N →ₗ[R] B R α N :=
   (LinearMap.applyₗ (R:=R) (oneVector N)).comp (quotientAction N).toLinearMap
 
@@ -523,6 +560,7 @@ theorem normal_inverse (N : ℕ) (p : B R α N) :
   rw [normal_quotient]
   exact Subtype.ext (project_eq_self p.property)
 
+/-- The linear equivalence between the free truncated quotient and bounded word representatives. -/
 def equiv (N : ℕ) : TruncatedWords.Q (∅ : Set (A R α)) N ≃ₗ[R] B R α N where
   __ := normal N
   invFun := TruncatedWords.fromBelow ∅ N
@@ -535,6 +573,9 @@ def equiv (N : ℕ) : TruncatedWords.Q (∅ : Set (A R α)) N ≃ₗ[R] B R α N
 
 @[simp] theorem equiv_eq_normal (N : ℕ) : (equiv (R:=R) (α:=α) N).toLinearMap=normal N := rfl
 
+/-- Extracts the coefficient of a chosen word from the bounded representative of a quotient
+element.
+-/
 def coefficient (N : ℕ) (w : FreeMonoid α) : TruncatedWords.Q (∅ : Set (A R α)) N →ₗ[R] R :=
   (Finsupp.lapply w).comp ((MonoidAlgebra.coeffLinearEquiv R).toLinearMap.comp
     ((B R α N).subtype.comp (normal N)))
@@ -550,7 +591,11 @@ namespace FilteredComparison
 variable {R V W : Type*} [CommRing R] [AddCommGroup V] [Module R V]
   [AddCommGroup W] [Module R W]
 
+/-- A finite decreasing filtration that starts at the whole module and reaches zero at stage `N +
+1`.
+-/
 structure Filtration (R V : Type*) [CommRing R] [AddCommGroup V] [Module R V] (N : ℕ) where
+  /-- The submodule at the specified filtration index. -/
   step : ℕ → Submodule R V
   decreasing : Antitone step
   initial : step 0=⊤
@@ -559,10 +604,15 @@ structure Filtration (R V : Type*) [CommRing R] [AddCommGroup V] [Module R V] (N
 variable {N : ℕ} (F : Filtration R V N) (G : Filtration R W N)
   (f : V →ₗ[R] W)
 
+/-- The condition that the linear map carries each source filtration step into the corresponding
+target step.
+-/
 def Preserves : Prop := ∀ n v,v∈F.step n → f v∈G.step n
 
+/-- Injectivity on each successive quotient of the two filtrations. -/
 def GrInjective : Prop := ∀ n v,v∈F.step n → f v∈G.step (n+1) → v∈F.step (n+1)
 
+/-- Surjectivity on each successive quotient of the two filtrations. -/
 def GrSurjective : Prop := ∀ n w,w∈G.step n → ∃ v,v∈F.step n ∧ w-f v∈G.step (n+1)
 
 theorem injective (h : GrInjective F G f) : Function.Injective f := by
@@ -593,6 +643,7 @@ theorem surjective (h : GrSurjective F G f) : Function.Surjective f := by
   simp only [zero_add,G.terminal,Submodule.mem_bot,sub_eq_zero] at hv
   exact ⟨v,hv.symm⟩
 
+/-- The linear equivalence induced by a filtered map that is bijective on successive quotients. -/
 def equivalence (hi : GrInjective F G f) (hs : GrSurjective F G f) : V ≃ₗ[R] W :=
   LinearEquiv.ofBijective f ⟨injective F G f hi,surjective F G f hs⟩
 
@@ -628,6 +679,7 @@ variable {R α : Type*} [CommRing R] (N : ℕ)
 local notation "Q" => TruncatedWords.Q (∅ : Set (A R α)) N
 local notation "F" => filtration (∅ : Set (A R α)) N
 
+/-- The image of a free generator in the length-truncated quotient. -/
 def gen (a : α) : Q := quotient ∅ N (atom a)
 
 theorem gen_mem (a : α) : gen N a∈F 1 :=
@@ -646,6 +698,7 @@ theorem lift_mem (f : α → Q) (hf : ∀ a, f a ∈ F 1) {n : ℕ} {p : A R α}
   map_space (lift (R:=R) f).toLinearMap _
     (fun w hw => filtration_antitone ∅ N hw (lift_word_mem N f hf w)) hp
 
+/-- Substitution on the truncated free algebra for generator images in the first filtration step. -/
 def subst (f : α → Q) (hf : ∀ a, f a ∈ F 1) : Q →ₐ[R] Q :=
   RingQuot.liftAlgHom R ⟨lift (R:=R) f,by
     rintro p q ⟨rfl,hp⟩
@@ -709,6 +762,7 @@ theorem filtration_initial : F 0=⊤ := by
   obtain ⟨p,rfl⟩ := RingQuot.mkAlgHom_surjective R (relations (∅ : Set (A R α)) N) u
   exact ⟨p,TruncatedFree.all_ge_zero p,rfl⟩
 
+/-- The finite filtration of the truncated free algebra by minimum word length. -/
 def filtered : FilteredComparison.Filtration R Q N where
   step := F
   decreasing := filtration_antitone ∅ N
@@ -732,6 +786,9 @@ theorem subst_bijective (f : α → Q) (hf : ∀ a, f a ∈ F 1) (hd : ∀ a, f 
     simpa only [neg_sub] using (F (n+1)).neg_mem (subst_raises N f hf hd n u hu)
   exact ⟨FilteredComparison.injective _ _ _ hi,FilteredComparison.surjective _ _ _ hs⟩
 
+/-- The substitution automorphism whose generator images agree with the original generators modulo
+degree two.
+-/
 def equiv (f : α → Q) (hf : ∀ a, f a ∈ F 1) (hd : ∀ a, f a - gen N a ∈ F 2) : Q ≃ₐ[R] Q :=
   AlgEquiv.ofBijective (subst N f hf) (subst_bijective N f hf hd)
 
@@ -750,6 +807,7 @@ theorem lift_word_mem (w : FreeMonoid α) : lift (R:=ℝ) f (word w)∈F.space (
     exact F.mul_mem 1 _ (hf a) ih
 theorem lift_mem {n : ℕ} {p : A ℝ α} (hp : p ∈ above wt n) : lift (R:=ℝ) f p∈F.space n :=
   map_space (lift (R:=ℝ) f).toLinearMap _ (fun w hw => F.antitone hw (lift_word_mem F f hf w)) hp
+/-- Evaluates truncated words using generator images in the first step of a nilpotent filtration. -/
 def eval : Q (∅ : Set (A ℝ α)) F.cutoff →ₐ[ℝ] B :=
   RingQuot.liftAlgHom ℝ ⟨lift (R:=ℝ) f,by
     rintro p q ⟨rfl,hp⟩

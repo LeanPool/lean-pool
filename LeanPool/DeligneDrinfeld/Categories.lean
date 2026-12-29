@@ -25,13 +25,22 @@ namespace DeligneDrinfeld
 namespace CategoricalValues
 open CategoryGauge
 
+/-- The permutation exchanging objects zero and one of the three-object category. -/
 def swapObjects : Fin 3 → Fin 3 := ![1,0,2]
+/-- The cyclic permutation sending objects zero, one and two to one, two and zero respectively. -/
 def rotateObjects : Fin 3 → Fin 3 := ![1,2,0]
+/-- The rational free Lie algebra homomorphism interchanging the two generators. -/
 def swapLie : L →ₗ⁅ℚ⁆ L := eval y x
+/-- The rational substitution sending the ordered generators to `y` and `-x-y`. -/
 def rotateLie : L →ₗ⁅ℚ⁆ L := eval y (-x-y)
 
+/-- Rational three- and four-strand gauge data satisfying the compatibility and normalization
+conditions.
+-/
 structure Witness where
+  /-- The gauge on the rational three-object free Lie category. -/
   three : CategoryGauge.Data ℚ L (Fin 3)
+  /-- The gauge on the rational five-object braid Lie category. -/
   four : CategoryGauge.Data ℚ T4 (Fin 5)
   swap : Compatible swapLie swapObjects three three
   rotate : Compatible rotateLie rotateObjects three three
@@ -43,6 +52,7 @@ structure Witness where
   BC : EdgeCompatible (eval (t 0 1+t 0 2) (t 1 3+t 2 3)) 0 1 1 2 three four
   CE : EdgeCompatible (eval (t 1 2) (t 2 3)) 0 1 2 4 three four
 
+/-- The value on the unit from object zero to object one in the three-object gauge. -/
 def value (w : Witness) : L := unit w.three 0 1
 
 theorem value_anti (w : Witness) : value w+eval y x (value w)=0 := by
@@ -97,6 +107,7 @@ theorem source_derivation (w : Witness) : loop w.three 0=derivation (value w) :=
     rw [←lie_skew y (value w)]
     exact eq_neg_of_add_eq_zero_left h.symm
 
+/-- The categorical witness with all derivations and object gauges zero. -/
 def zero : Witness where
   three := CategoryGauge.zero
   four := CategoryGauge.zero
@@ -110,6 +121,7 @@ def zero : Witness where
   BC := edge_zero _ _ _ _ _
   CE := edge_zero _ _ _ _ _
 
+/-- The categorical witness obtained by adding the two actions objectwise. -/
 def add (w v : Witness) : Witness where
   three := CategoryGauge.add w.three v.three
   four := CategoryGauge.add w.four v.four
@@ -123,6 +135,7 @@ def add (w v : Witness) : Witness where
   BC := edge_add _ w.BC v.BC
   CE := edge_add _ w.CE v.CE
 
+/-- The categorical witness obtained by scaling both actions by the same rational scalar. -/
 def smul (c : ℚ) (w : Witness) : Witness where
   three := CategoryGauge.smul c w.three
   four := CategoryGauge.smul c w.four
@@ -136,6 +149,7 @@ def smul (c : ℚ) (w : Witness) : Witness where
   BC := edge_smul _ w.BC c
   CE := edge_smul _ w.CE c
 
+/-- The categorical witness obtained by taking commutators in the free and braid actions. -/
 def bracket (w v : Witness) : Witness where
   three := commutator w.three v.three
   four := commutator w.four v.four
@@ -154,6 +168,7 @@ theorem value_bracket (w v : Witness) : value (bracket w v)=ihara (value w) (val
   rw [unit_commutator,source_derivation,source_derivation]
   rfl
 
+/-- The subspace of rational solution values obtained from categorical witnesses. -/
 def values : IntegralFamily.Values where
   space :=
     { carrier := {p | ∃ w : Witness,value w=p}
@@ -203,6 +218,7 @@ end GaugeCompatibility
 namespace ThreeSolutionCategory
 open CategoricalValues CategoryGauge
 
+/-- The three-object action and gauge attached to a rational free Lie element. -/
 def data (q : L) : Data ℚ L (Fin 3) :=
   ⟨derivation q,![0,q,q+rotateLie q]⟩
 
@@ -288,6 +304,9 @@ namespace FourSolutionCategory
 open T4Basic T4SolutionData CategoryGauge
 variable {n : ℕ} {q : L}
 
+/-- The five-object action and gauge attached to a homogeneous rational solution of weight above
+two.
+-/
 def data (hq : q ∈ W) (hqn : q ∈ Ln n) (hn : 2 < n) : Data ℚ T4 (Fin 5) :=
   ⟨T4Derivation.derivation hq hqn hn,![0,A q,A q+B q,T4SolutionData.D q,T4SolutionData.D q+E q]⟩
 
@@ -417,6 +436,7 @@ theorem finrank_length_one_le (k : ℕ) :
   have h' := finrank_span_le_card (R:=K) ({FreeLieAlgebra.of K k} : Set (FreeLieAlgebra K ℕ))
   exact h.trans (by simpa using h')
 
+/-- The direct family of lower-generator pieces of a fixed weight, indexed by depth. -/
 abbrev OldDomain (n : ℕ) := (r : Fin (n+1)) → oldPiece n r.val
 
 theorem finrank_odd_le (k : ℕ) :
@@ -462,6 +482,7 @@ attribute [local instance] LieRing.ofAssociativeRing
 
 variable (V : Values)
 
+/-- The fixed-weight part of the value space whose associative image has depth at least two. -/
 def depthPiece (n : ℕ) : Submodule ℚ (Wn n) :=
   piece V n ⊓ (above GenericIhara.depth 2).comap (embed.toLinearMap.comp (Wn n).subtype)
 
@@ -549,10 +570,15 @@ attribute [local instance] LieRing.ofAssociativeRing
 
 variable (V : Values)
 
+/-- An integral odd-weight generator together with a representative and its normalized
+leading term.
+-/
 structure Generator (k : ℕ) where
+  /-- The homogeneous integral free Lie value of the generator. -/
   value : FreeLieAlgebra ℤ Bool
   homogeneous : value∈homogeneousLie (fun _ => 1) (oddWeight k)
   member : IntegralBaseChange.lie (S:=ℚ) value∈V.space
+  /-- The representative in the slot alphabet used to record the normalized leading term. -/
   rep : FreeLieAlgebra K Slot
   under_rep : under rep=embed (IntegralBaseChange.lie (S:=K) value)
   above_rep : embed rep∈above bCount 1
@@ -560,6 +586,7 @@ structure Generator (k : ℕ) where
 
 variable {V}
 
+/-- The integral family using the supplied lower generators and zero at all subsequent indices. -/
 def partialFamily (k : ℕ) (g : ∀ j, j < k → Generator V j) : Family V where
   value j := if h : j<k then (g j h).value else 0
   homogeneous j := by
@@ -573,6 +600,9 @@ def partialFamily (k : ℕ) (g : ∀ j, j < k → Generator V j) : Family V wher
     · exact (g j h).member
     · rw [map_zero]; exact V.space.zero_mem
 
+/-- The reduced normalized-family data associated to the supplied initial segment of integral
+generators.
+-/
 def partialData (k : ℕ) (g : ∀ j, j < k → Generator V j) : NormalizedFamily.Data where
   active j := j<k
   value := cast (partialFamily k g) K
@@ -602,6 +632,9 @@ theorem oldMap_mem {n r : ℕ} (p : NormalizedFamily.oldPiece n r) :
   rw [he]
   exact old_reduced_depth_mem f p
 
+/-- The linear map from lower-generator pieces to the reduction of the depth-at-least-two value
+space.
+-/
 def oldToDepth (n : ℕ) : NormalizedFamily.OldDomain n →ₗ[K]
     SaturatedSolutions.reduction n (depthPiece V n) :=
   (Triangular.assemble (fun r : Fin (n+1) => NormalizedFamily.oldMap g n r.val)).codRestrict _ (by
@@ -677,6 +710,7 @@ theorem generator_of_sharp (k : ℕ)
     rw [AssociativeElimination.embed_of] at he'
     exact hs.symm.trans he'
 
+/-- The condition that each odd weight contains a value with nonzero depth-one coefficient. -/
 def OddValues : Prop := ∀ k,∃ p : Wn (oddWeight k),p∈piece V (oddWeight k) ∧
   (embed p.val).coeff (GenericIhara.depthOneWord (oddWeight k-1))≠0
 
@@ -694,14 +728,17 @@ theorem generators_exist (hv : OddValues V) : ∀ k,Nonempty (Generator V k) := 
     simp only [oddWeight] at hj
     omega
 
+/-- A chosen normalized integral generator in the specified odd weight. -/
 noncomputable def generators (hv : OddValues V) (k : ℕ) : Generator V k :=
   Classical.choice (generators_exist V hv k)
 
+/-- The integral family obtained by choosing a normalized generator in every odd weight. -/
 def normalizedFamily (hv : OddValues V) : Family V where
   value k := (generators V hv k).value
   homogeneous k := (generators V hv k).homogeneous
   member k := (generators V hv k).member
 
+/-- The reduced data of the full normalized integral family. -/
 def normalizedData (hv : OddValues V) : NormalizedFamily.Data where
   active _ := True
   value := cast (normalizedFamily V hv) K

@@ -64,15 +64,18 @@ end LatticeDimension
 namespace SaturatedSolutions
 open AssociativeElimination UniversalEmbedding WordGrading
 open ReducedDimension
+/-- The field of two elements used in the saturated reduction of a rational solution space. -/
 abbrev K := ZMod 2
 variable (n : ℕ) (E : Submodule ℚ (Wn n))
 
+/-- The image of the rational subspace in fixed-weight word coordinates. -/
 def image : Submodule ℚ (RationalBound.Words n → ℚ) := E.map (RationalBound.coordinates n)
 
 theorem image_le : image n E≤RationalBound.image n := by
   rintro v ⟨p,_,rfl⟩
   exact ⟨p,rfl⟩
 
+/-- The reduced solutions whose coordinates lie in the reduction of the saturated lattice. -/
 def reduction : Submodule K (solutions n) :=
   (LatticeDimension.reduction K (image n E)).comap (RationalBound.reducedCoordinates n)
 
@@ -80,6 +83,7 @@ theorem reduction_image_le (hn : 2 < n) :
     LatticeDimension.reduction K (image n E)≤RationalBound.reducedImage n :=
   (LatticeDimension.reduction_mono (image_le n E)).trans (RationalBound.reduction_le n hn)
 
+/-- The word coordinate map on the saturated reduction. -/
 def coordReduction : reduction n E →ₗ[K] LatticeDimension.reduction K (image n E) :=
   ((RationalBound.reducedCoordinates n).comp (reduction n E).subtype).codRestrict _
     (fun p => p.property)
@@ -113,13 +117,20 @@ theorem finrank_reduction (hn : 2 < n) : Module.finrank K (reduction n E)=Module
   rw [hr] at hq
   exact he.trans hq.symm
 
+/-- The filtration induced on the saturated reduction by the filtration on all reduced
+solutions.
+-/
 def filtration (hn : 1 < n) (r : ℕ) : Submodule K (reduction n E) :=
   (ReducedDimension.filtration n hn r).comap (reduction n E).subtype
 
+/-- The inclusion of a filtered saturated solution into the same step of the ambient reduced
+space.
+-/
 def inclusionFiltration (hn : 1 < n) (r : ℕ) :
     filtration n E hn r →ₗ[K] ReducedDimension.filtration n hn r :=
   ((reduction n E).subtype.comp (filtration n E hn r).subtype).codRestrict _ (fun p => p.property)
 
+/-- The odd-generator graded map restricted to filtered saturated solutions. -/
 def gradedMap (hn : 2 < n) (r : ℕ) : filtration n E (by omega) r →ₗ[K] oddPiece n r :=
   (ReducedDimension.gradedMap n hn r).comp (inclusionFiltration n E (by omega) r)
 
@@ -207,6 +218,9 @@ theorem piece_tree (wt : α → ℕ) (r : ℕ) (t : UniversalEmbedding.Tree α) 
     piece wt r (t.eval : FreeLieAlgebra R α)=if treeDegree wt t=r then t.eval else 0 :=
   piece_homogeneous (eval_homogeneous wt t) r
 
+/-- The span of bracket trees homogeneous for both weight functions with the specified
+degrees.
+-/
 def biTreeSpan (wa wb : α → ℕ) (n r : ℕ) : Submodule R (FreeLieAlgebra R α) :=
   Submodule.span R
     {p | ∃ t : UniversalEmbedding.Tree α,treeDegree wa t=n ∧ treeDegree wb t=r ∧ t.eval=p}
@@ -284,13 +298,20 @@ namespace NormalizedFamily
 open AssociativeElimination UniversalEmbedding WordGrading QuadraticLeading
 open ImageBound LieGrading RowTwo RowKernel ExactPentagon
 attribute [local instance] LieRing.ofAssociativeRing
+/-- The field of two elements used for the reduced normalized family. -/
 abbrev K := ZMod 2
 
+/-- Reduced generator values and slot representatives with prescribed leading terms at the
+active indices.
+-/
 structure Data where
+  /-- The generator indices at which the normalized leading term is required. -/
   active : ℕ → Prop
+  /-- The family of generator values in the reduced two-letter free Lie algebra. -/
   value : ℕ → FreeLieAlgebra K Bool
   solution : ∀ n (p : FreeLieAlgebra K ℕ),p∈homogeneousLie oddWeight n →
     GenericIhara.evalIhara value p∈ReducedDimension.solutions n
+  /-- The slot representative of each generator value before taking its leading term. -/
   rep : ℕ → FreeLieAlgebra K Slot
   under_rep : ∀ k,under (rep k)=embed (value k)
   above_rep : ∀ k,active k → embed (rep k)∈above bCount 1
@@ -298,6 +319,7 @@ structure Data where
 
 variable (g : Data)
 
+/-- The reduced solution obtained by Ihara evaluation of a bracket tree. -/
 def treeSolution (t : UniversalEmbedding.Tree ℕ) : ReducedDimension.solutions
     (treeDegree oddWeight t) :=
   ⟨GenericIhara.evalIhara g.value t.eval,g.solution _ _ (eval_homogeneous oddWeight t)⟩
@@ -306,6 +328,7 @@ theorem treeWeight (t : UniversalEmbedding.Tree ℕ) : 2<treeDegree oddWeight t 
   have h := treeDegree_lower (m:=3) (wt:=oddWeight) (by intro k; simp [oddWeight]) t
   omega
 
+/-- The slot representative of the evaluated bracket tree. -/
 def treeRep (t : UniversalEmbedding.Tree ℕ) : FreeLieAlgebra K Slot :=
   ReducedDimension.representation (treeDegree oddWeight t) (by
       have := treeWeight t
@@ -401,6 +424,7 @@ variable {R : Type*} [Semiring R] {N : ℕ}
     {W : Type*} [AddCommMonoid W] [Module R W]
     {Z : Fin N → Type*} [∀ i, AddCommGroup (Z i)] [∀ i, Module R (Z i)]
 
+/-- The linear map summing the images of the components of a finite product. -/
 def assemble (f : ∀ i, V i →ₗ[R] W) : (∀ i,V i) →ₗ[R] W :=
   ∑ i,(f i).comp (LinearMap.proj i)
 
@@ -464,13 +488,22 @@ open ImageBound LieGrading RowTwo RowKernel ExactPentagon
 attribute [local instance] LieRing.ofAssociativeRing
 variable (g : Data)
 
+/-- The Ihara evaluation map from the homogeneous source into the corresponding reduced
+solution space.
+-/
 def valueMap (n : ℕ) : homogeneousLie (R:=K) oddWeight n →ₗ[K] ReducedDimension.solutions n :=
   ((GenericIhara.evalIhara g.value).comp (homogeneousLie oddWeight n).subtype).codRestrict _
     (fun p => g.solution n p.val p.property)
 
+/-- The linear map taking a homogeneous source element to the slot representative of its
+value.
+-/
 def repMap (n : ℕ) (hn : 1 < n) : homogeneousLie (R:=K) oddWeight n →ₗ[K] FreeLieAlgebra K Slot :=
   (ReducedDimension.representationMap n hn).comp (valueMap g n)
 
+/-- The linear map projecting a slot word to degree `r` in the `B` slots and then erasing the
+other slots.
+-/
 def leadingLinear (r : ℕ) : FreeLieAlgebra K Slot →ₗ[K] A K Bool :=
   (OreShift.eraseShift 0).toLinearMap.comp ((WordGrading.piece bCount r).comp embed.toLinearMap)
 
@@ -491,6 +524,7 @@ theorem repMap_bihomogeneous {n r : ℕ} (hn : 1 < n)
   rw [he,leadingLinear_apply]
   exact ⟨hqr,hql⟩
 
+/-- The homogeneous part with bracket length `r` for `r>1`, and zero otherwise. -/
 def oldPiece (n r : ℕ) : Submodule K (FreeLieAlgebra K ℕ) :=
   if 1<r then biPiece oddWeight (fun _ => 1) n r else ⊥
 
@@ -504,9 +538,13 @@ instance finite_oldPiece (n r : ℕ) : Module.Finite K (oldPiece n r) :=
   Module.Finite.of_injective (Submodule.inclusion (oldPiece_le n r))
     (Submodule.inclusion_injective _)
 
+/-- The evaluation map restricted to the part generated by brackets of length greater than
+one.
+-/
 def oldMap (n r : ℕ) : oldPiece n r →ₗ[K] ReducedDimension.solutions n :=
   (valueMap g n).comp (Submodule.inclusion (oldPiece_le n r))
 
+/-- The leading word map for reduced solutions, computed using the slot representative. -/
 def solutionLeading (n : ℕ) (hn : 1 < n) (r : ℕ) : ReducedDimension.solutions n →ₗ[K] A K Bool :=
   (leadingLinear r).comp (ReducedDimension.representationMap n hn)
 
@@ -561,6 +599,9 @@ open AssociativeElimination UniversalEmbedding WordGrading ImageBound LieGrading
 
 variable (g : Data)
 
+/-- The Ihara evaluation on a simultaneously homogeneous piece of odd weight and bracket
+length.
+-/
 def fullMap (n r : ℕ) : biPiece (R:=K) oddWeight (fun _ => 1) n r →ₗ[K] ReducedDimension.solutions
     n :=
   (valueMap g n).comp (Submodule.inclusion inf_le_left)
@@ -651,22 +692,30 @@ end GenericIhara
 namespace IntegralFamily
 open LieGrading AssociativeElimination UniversalEmbedding WordGrading
 open scoped TensorProduct
+/-- The field of two elements used to reduce an integral family. -/
 abbrev K := ZMod 2
 
+/-- A subspace of rational solution values closed under the Ihara bracket. -/
 structure Values where
+  /-- The rational linear space of values in the solution Lie algebra. -/
   space : Submodule ℚ L
   le_W : space≤W
   bracket : ∀ {p q},p∈space → q∈space → ihara p q∈space
 
 variable (V : Values)
 
+/-- Integral homogeneous generator values whose rational images lie in the chosen value
+space.
+-/
 structure Family where
+  /-- The integral two-letter Lie element attached to each generator index. -/
   value : ℕ → FreeLieAlgebra ℤ Bool
   homogeneous : ∀ k,value k∈homogeneousLie (fun _ => 1) (oddWeight k)
   member : ∀ k,IntegralBaseChange.lie (S:=ℚ) (value k)∈V.space
 
 variable {V} (f : Family V)
 
+/-- The scalar change of an integral family value to the specified ring. -/
 def cast (R : Type*) [CommRing R] (k : ℕ) : FreeLieAlgebra R Bool :=
   IntegralBaseChange.lie (f.value k)
 
@@ -697,6 +746,7 @@ theorem integral_eval_homogeneous {n : ℕ} {p : FreeLieAlgebra ℤ ℕ}
   exact GenericIhara.evalIhara_homogeneous oddWeight _
     (fun k => homogeneousLie_embed (f.homogeneous k)) hp
 
+/-- The fixed-weight part of the value space inside homogeneous solutions. -/
 def piece (V : Values) (n : ℕ) : Submodule ℚ (Wn n) := V.space.comap (Wn n).subtype
 
 theorem integral_reduction_mem {n : ℕ} (E : Submodule ℚ (Wn n))
@@ -741,6 +791,9 @@ theorem reduced_solution {n : ℕ} {p : FreeLieAlgebra K ℕ}
   | add p q _ _ hp hq => rw [map_add]; exact Submodule.add_mem _ hp hq
   | smul c p _ hp => rw [map_smul]; exact Submodule.smul_mem _ c hp
 
+/-- The homogeneous evaluation into reduced solutions after changing the integral family to
+the field of two elements.
+-/
 def reducedValue (n : ℕ) : homogeneousLie (R:=K) oddWeight n →ₗ[K] ReducedDimension.solutions n :=
   ((GenericIhara.evalIhara (cast f K)).comp (homogeneousLie oddWeight n).subtype).codRestrict _
     (fun p => reduced_solution f p.property)

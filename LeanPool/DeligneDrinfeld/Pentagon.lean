@@ -71,8 +71,13 @@ namespace RealDeligneDrinfeld.KZBraidPentagon
 open DeligneDrinfeld DeligneDrinfeld.FinitePicard DeligneDrinfeld.KZCollar
 open BraidInsertionExp T4Basic
 attribute [local instance] LieRing.ofAssociativeRing
+/-- The matrix-induced normed ring structure on the real truncated braid algebra. -/
 local instance (N : ℕ) : NormedRing (BraidCutoff.Q N) := FiniteAlgebraNorm.normedRing _
+/-- The real normed algebra structure on the truncated braid algebra compatible with its ring
+norm.
+-/
 local instance (N : ℕ) : NormedAlgebra ℝ (BraidCutoff.Q N) := FiniteAlgebraNorm.normedAlgebra _
+/-- The nilpotent word-length filtration on the real truncated braid algebra. -/
 def F (N : ℕ) : NilpotentFiltration (BraidCutoff.Q N) where
   space := BraidCutoff.F N
   antitone := TruncatedWords.filtration_antitone _ N
@@ -81,6 +86,9 @@ def F (N : ℕ) : NilpotentFiltration (BraidCutoff.Q N) where
   cutoff := N
   terminal := TruncatedWords.filtration_terminal _ N
 
+/-- The Lie homomorphism sending a generic braid chord to the scaled image of the
+corresponding real chord.
+-/
 def generic (N : ℕ) (s : ℝ) : GenericBraid.T ℝ (Fin 4) →ₗ⁅ℝ⁆ BraidCutoff.Q N :=
   GenericBraid.lift (fun i j => s • BraidCutoff.lieMap N (t i j))
     (by intro i; rw [t_self,map_zero,smul_zero])
@@ -145,6 +153,9 @@ namespace DeligneDrinfeld.EulerPBW
 variable {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
 attribute [local instance] LieRing.ofAssociativeRing
 
+/-- The affine operator on a Lie coordinate and a scalar coordinate determined by `a` and the
+derivation.
+-/
 def affine (D : LieDerivation R L L) (a : L) : Module.End R (L × R) where
   toFun v := (⁅a,v.1⁆+v.2 • D a,0)
   map_add' v w := by ext <;> simp only [Prod.fst_add,Prod.snd_add,lie_add,add_smul] <;> abel
@@ -158,6 +169,7 @@ def affine (D : LieDerivation R L L) (a : L) : Module.End R (L × R) where
 @[simp] theorem affine_apply (D : LieDerivation R L L) (a v : L) (c : R) :
     affine D a (v,c)=(⁅a,v⁆+c • D a,0) := rfl
 
+/-- The Lie representation assigning the affine operator to each element of the Lie algebra. -/
 def affineHom (D : LieDerivation R L L) : L →ₗ⁅R⁆ Module.End R (L × R) where
   toFun := affine D
   map_add' a b := by
@@ -190,11 +202,14 @@ def affineHom (D : LieDerivation R L L) : L →ₗ⁅R⁆ Module.End R (L × R) 
     · change (0:R)=0-0
       exact (sub_self _).symm
 
+/-- The Dynkin map obtained by applying the induced enveloping action to the scalar vector
+and projecting.
+-/
 def dynkin (D : LieDerivation R L L) : UniversalEnvelopingAlgebra R L →ₗ[R] L :=
   (LinearMap.fst R L R).comp ((LinearMap.applyₗ (R:=R) (0,1)).comp
     (UniversalEnvelopingAlgebra.lift R (affineHom D)).toLinearMap)
 
-@[simp] theorem dynkin_iota (D : LieDerivation R L L) (a : L) :
+theorem dynkin_iota (D : LieDerivation R L L) (a : L) :
     dynkin D (UniversalEnvelopingAlgebra.ι R a)=D a := by
   change (UniversalEnvelopingAlgebra.lift R (affineHom D)
     (UniversalEnvelopingAlgebra.ι R a) (0,1)).1=D a
@@ -213,8 +228,10 @@ namespace DeligneDrinfeld.LieCutoffFaithful
 open AssociativeElimination WordGrading TruncatedWords TensorProduct
 attribute [local instance] LieRing.ofAssociativeRing
 variable {R α M : Type*} [CommRing R] [LieRing M] [LieAlgebra R M]
+/-- The cutoff word algebra on one letter used to record homogeneous degree. -/
 abbrev S (R : Type*) [CommRing R] (N : ℕ) := TruncatedWords.Q (∅ : Set (A R Unit)) N
 
+/-- The single generator in the auxiliary degree-recording cutoff algebra. -/
 def z (N : ℕ) : S R N := quotient ∅ N (atom ())
 
 theorem z_pow (N n : ℕ) : (z (R:=R) N)^n=quotient ∅ N (word ((FreeMonoid.of ())^n)) := by
@@ -234,6 +251,9 @@ theorem z_pow_zero {N n : ℕ} (hn : N < n) : (z (R:=R) N)^n=0 := by
   omega
 
 variable {B : Type*} [Ring B] [Algebra R B]
+/-- The tensor-valued map attaching the degree-recording generator to each prescribed letter
+image.
+-/
 def lift (N : ℕ) (g : α → B) : A R α →ₐ[R] (S R N ⊗[R] B) :=
   AssociativeElimination.lift (R:=R) (B:=S R N ⊗[R] B) (fun a => z N ⊗ₜ[R] g a)
 
@@ -297,6 +317,7 @@ theorem coefficient_z_pow {N n : ℕ} (hn : n ≤ N) :
     | succ n ih => rw [pow_succ,degree_mul,ih,degree_of]
   simp only [hd,ite_eq_left hn,word,MonoidAlgebra.coeff_single,Finsupp.single_eq_same]
 
+/-- Extracts the coefficient of the indicated power of the degree-recording generator. -/
 def extract (N n : ℕ) : S ℝ N ⊗[ℝ] B →ₗ[ℝ] B :=
   (TensorProduct.lid ℝ B).toLinearMap.comp
     (TensorProduct.map (TruncatedFree.coefficient N ((FreeMonoid.of ())^n)) (LinearMap.id))
@@ -312,6 +333,7 @@ namespace RealDeligneDrinfeld.AffineWeight
 variable {M : Type*} [LieRing M] [LieAlgebra ℝ M]
 attribute [local instance] LieRing.ofAssociativeRing
 
+/-- The affine endomorphism with the specified adjoint and translation components. -/
 def op (a b : M) : Module.End ℝ (M × ℝ) where
   toFun v := (⁅a,v.1⁆+v.2 • b,0)
   map_add' v w := by ext <;> simp only [Prod.fst_add,Prod.snd_add,lie_add,add_smul] <;> abel
@@ -334,6 +356,7 @@ theorem op_lie (a b c d : M) : ⁅op a b,op c d⁆=op ⁅a,c⁆ (⁅b,c⁆+⁅a,
   · change (0:ℝ)-0=0
     exact sub_self _
 
+/-- The affine map whose translation component is the Lie element scaled by its weight. -/
 def homogeneous (n : ℕ) : M →ₗ[ℝ] Module.End ℝ (M×ℝ) where
   toFun a := op a ((n:ℝ) • a)
   map_add' a b := by
@@ -358,6 +381,7 @@ theorem homogeneous_lie (n m : ℕ) (a b : M) :
   rw [op_lie,smul_lie,lie_smul,Nat.cast_add,add_smul]
 
 variable {α : Type*}
+/-- The free Lie representation with a weight-one affine operator at each generator. -/
 def representation (f : α → M) : FreeLieAlgebra ℝ α →ₗ⁅ℝ⁆ Module.End ℝ (M×ℝ) :=
   FreeLieAlgebra.lift ℝ (fun a => homogeneous 1 (f a))
 
@@ -392,6 +416,7 @@ open DeligneDrinfeld.AssociativeElimination DeligneDrinfeld.WordGrading
 open DeligneDrinfeld.TruncatedWords DeligneDrinfeld.LieCutoffFaithful
 open scoped TensorProduct
 attribute [local instance] LieRing.ofAssociativeRing
+/-- The fixed-weight submodule of the associative braid word space. -/
 abbrev Piece (n : ℕ) := weightPiece (fun _ : Edge => 1) n
 theorem of_mem (a : Edge) : FreeLieAlgebra.of ℝ a∈Piece 1 :=
   Submodule.subset_span (WeightedWord.generator _)
@@ -419,6 +444,7 @@ theorem relation_piece {p : BraidFree} (hp : p ∈ braidRelations) : p∈Piece 2
   · exact piece_lie (n:=1) (m:=1) (chord_mem i j)
       ((Piece 1).add_mem (chord_mem i k) (chord_mem j k))
 
+/-- The weight-one affine operator of a four-strand braid chord. -/
 def affineGenerators (a : Edge) : Module.End ℝ (T4×ℝ) :=
    AffineWeight.homogeneous 1 (projection (FreeLieAlgebra.of ℝ a))
 theorem projection_eq : FreeLieAlgebra.lift ℝ (fun a : Edge => projection (FreeLieAlgebra.of ℝ a))=
@@ -432,6 +458,7 @@ theorem affine_weight {n : ℕ} {p : BraidFree} (hp : p ∈ Piece n) :
   rw [projection_eq] at hh
   exact hh
 
+/-- The representation of the braid cutoff algebra by degree-tagged affine endomorphisms. -/
 def representation (N : ℕ) : Q N →ₐ[ℝ]
    (DeligneDrinfeld.LieCutoffFaithful.S ℝ N ⊗[ℝ] Module.End ℝ (T4×ℝ)) :=
   RingQuot.liftAlgHom ℝ ⟨DeligneDrinfeld.LieCutoffFaithful.lift N affineGenerators,by
@@ -539,6 +566,7 @@ end
 
 namespace RealDeligneDrinfeld.PentagonDetect
 open BraidCutoff BraidInsertionExp
+/-- The pentagon defect evaluated in free braid words before imposing the braid relations. -/
 def value (p : L) : BraidFree :=
   eval (chord 0 1) (chord 1 2+chord 1 3) p+eval (chord 0 2+chord 1 2) (chord 2 3) p-
     (eval (chord 1 2) (chord 2 3) p+eval (chord 0 1+chord 0 2) (chord 1 3+chord 2 3) p+

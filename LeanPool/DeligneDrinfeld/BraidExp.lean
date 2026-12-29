@@ -24,10 +24,14 @@ namespace RealDeligneDrinfeld.FreeCutoffCategory
 open DeligneDrinfeld.AssociativeElimination DeligneDrinfeld.WordGrading
 open DeligneDrinfeld.TruncatedWords
 attribute [local instance] LieRing.ofAssociativeRing
+/-- The empty set of additional relations for the truncated free word algebra on two letters. -/
 abbrev P : Set (DeligneDrinfeld.AssociativeElimination.A ℝ Bool) := ∅
+/-- The real free word algebra on two letters truncated above length `N`. -/
 abbrev Q (N : ℕ) := DeligneDrinfeld.TruncatedWords.Q P N
+/-- The submodule of the truncated free algebra of filtration degree at least `n`. -/
 abbrev F (N n : ℕ) := filtration P N n
 
+/-- The free Lie algebra map obtained by embedding Lie words and taking the truncated quotient. -/
 def j (N : ℕ) : L →ₗ⁅ℝ⁆ Q N := (quotient P N).toLieHom.comp embed
 @[simp] theorem j_of (N : ℕ) (a : Bool) : j N (FreeLieAlgebra.of ℝ a)=
    DeligneDrinfeld.TruncatedDerivation.gen P N a := by
@@ -40,6 +44,7 @@ theorem lie_mem {N r s : ℕ} {a b : Q N} (ha : a ∈ F N r) (hb : b ∈ F N s) 
   (F N (r+s)).sub_mem (filtration_mul P N r s ha hb)
     (by simpa only [Nat.add_comm s r] using filtration_mul P N s r hb ha)
 
+/-- The image in the cutoff algebra of the derivation applied to one free generator. -/
 def velocity (N : ℕ) (q : L) (a : Bool) : Q N :=
    j N (RealDeligneDrinfeld.derivation q (FreeLieAlgebra.of ℝ a))
 theorem velocity_mem {n : ℕ} (N : ℕ) {q : L} (hq : q ∈ Ln n) (a : Bool) : velocity N q a∈F N
@@ -51,6 +56,7 @@ theorem velocity_mem {n : ℕ} (N : ℕ) {q : L} (hq : q ∈ Ln n) (a : Bool) : 
     rw [derivation_apply,D_y,LieHom.map_lie]
     simpa only [Nat.add_comm 1 n] using lie_mem (j_mem (N:=N) WeightBridge.y_mem) (j_mem (N:=N) hq)
 
+/-- The derivation on the cutoff algebra extending the velocities of the two free generators. -/
 def d {n : ℕ} (N : ℕ) {q : L} (hq : q ∈ Ln n) : Module.End ℝ (Q N) :=
   DeligneDrinfeld.TruncatedDerivation.derivation P N n (velocity N q) (velocity_mem N hq) (by
       intros p hp
@@ -68,6 +74,7 @@ theorem d_j {n : ℕ} (N : ℕ) {q : L} (hq : q ∈ Ln n) (p : L) :
   DeligneDrinfeld.PresentedCutoff.derivation_embed P N n _ _ _ (RealDeligneDrinfeld.derivation q)
     (LieHom.id) (j N) (j_of N) (fun _ => rfl) p
 
+/-- The objectwise gauge from the three-object solution category in the cutoff algebra. -/
 def h (N : ℕ) (q : L) (p : Fin 3) : Q N := j N ((ThreeSolutionCategory.data q).h p)
 theorem h_mem {n : ℕ} (N : ℕ) {q : L} (hq : q ∈ Ln n) (p : Fin 3) : h N q p∈F N n := by
   have hr : CategoricalValues.rotateLie q∈Ln n :=
@@ -79,6 +86,9 @@ theorem h_mem {n : ℕ} (N : ℕ) {q : L} (hq : q ∈ Ln n) (p : Fin 3) : h N q 
   · exact j_mem hq
   · exact j_mem ((Ln n).add_mem hq hr)
 
+/-- The infinitesimal exponential data on the free cutoff algebra associated to a homogeneous Lie
+element.
+-/
 def data {n : ℕ} (N : ℕ) {q : L} (hq : q ∈ Ln n) : DeligneDrinfeld.CategoryExp.Data ℝ (Q N)
    (Fin 3) :=
   DeligneDrinfeld.CategoryExp.gauge (d N hq) (d_mul N hq) (d_one N hq) (h N q)
@@ -126,17 +136,22 @@ open DeligneDrinfeld.AssociativeElimination DeligneDrinfeld.WordGrading
 open DeligneDrinfeld.TruncatedWords
 attribute [local instance] LieRing.ofAssociativeRing
 
+/-- The associative images of the defining relations for the real four-strand braid Lie algebra. -/
 def presentation : Set (DeligneDrinfeld.AssociativeElimination.A ℝ Edge) :=
   DeligneDrinfeld.AssociativeElimination.embed '' braidRelations
+/-- The real associative algebra of braid words with the defining relations and a length cutoff. -/
 abbrev Q (N : ℕ) := DeligneDrinfeld.TruncatedWords.Q presentation N
+/-- The length filtration on the truncated associative braid algebra. -/
 abbrev F (N n : ℕ) := filtration presentation N n
 
+/-- The map from free Lie words in braid edges to the truncated associative braid algebra. -/
 def freeMap (N : ℕ) : BraidFree →ₗ⁅ℝ⁆ Q N :=
   (quotient presentation N).toLieHom.comp DeligneDrinfeld.AssociativeElimination.embed
 
 theorem freeMap_relation (N : ℕ) {p : BraidFree} (hp : p ∈ braidRelations) : freeMap N p=0 :=
   quotient_relation presentation N ⟨p,hp,rfl⟩
 
+/-- The map from the braid Lie algebra to its truncated associative presentation. -/
 def lieMap (N : ℕ) : T4 →ₗ⁅ℝ⁆ Q N := by
   have hk : braidIdeal ≤ (freeMap N).ker := by
     rw [braidIdeal,LieSubmodule.lieSpan_le]
@@ -149,6 +164,7 @@ def lieMap (N : ℕ) : T4 →ₗ⁅ℝ⁆ Q N := by
         induction b using Submodule.Quotient.induction_on with | _ b =>
           exact (freeMap N).map_lie a b }
 
+/-- The canonical Lie quotient map from the free braid Lie algebra to the braid Lie algebra. -/
 def projection : BraidFree →ₗ⁅ℝ⁆ T4 where
   toLinearMap := braidIdeal.toSubmodule.mkQ
   map_lie' := rfl
@@ -211,6 +227,7 @@ theorem D_mem (N : ℕ) (hq : q ∈ Ln n) : lieMap N (T4SolutionData.D q)∈F N 
 theorem E_mem (N : ℕ) (hq : q ∈ Ln n) : lieMap N (E q)∈F N n :=
   eval_mem hq (t_mem N 0 1) (by rw [map_add]; exact Submodule.add_mem _ (t_mem N 1 2) (t_mem N 1 3))
 
+/-- The image of the four-strand derivation on a braid generator in the cutoff algebra. -/
 def velocity (N : ℕ) (hq : q ∈ W) (hqn : q ∈ Ln n) (hn : 2 < n) (a : Edge) : Q N :=
   lieMap N (T4Derivation.derivation hq hqn hn (projection (FreeLieAlgebra.of ℝ a)))
 
@@ -264,6 +281,9 @@ theorem relations_killed (N : ℕ) (hq : q ∈ W) (hqn : q ∈ Ln n) (hn : 2 < n
   rw [DeligneDrinfeld.PresentedCutoff.raw_embed presentation N (T4Derivation.derivation hq hqn hn)
     projection (lieMap N) (lieMap_of N) p,projection_relation hp,map_zero,map_zero]
 
+/-- The derivation on the four-strand cutoff algebra induced by a homogeneous solution of weight
+above two.
+-/
 def derivation (N : ℕ) (hq : q ∈ W) (hqn : q ∈ Ln n) (hn : 2 < n) : Module.End ℝ (Q N) :=
   DeligneDrinfeld.TruncatedDerivation.derivation presentation N n (velocity N hq hqn hn)
     (velocity_mem N hq hqn hn) (relations_killed N hq hqn hn)
@@ -285,6 +305,7 @@ theorem B_mem (N : ℕ) (hq : q ∈ Ln n) : lieMap N (B q)∈BraidCutoff.F N n :
   eval_mem hq (by rw [map_add]; exact Submodule.add_mem _ (t_mem N 0 1) (t_mem N 0 2))
     (by rw [map_add]; exact Submodule.add_mem _ (t_mem N 1 3) (t_mem N 2 3))
 
+/-- The objectwise gauge from the four-strand solution category in the cutoff algebra. -/
 def h (N : ℕ) (hq : q ∈ W) (hqn : q ∈ Ln n) (hn : 2 < n) (p : Fin 5) : BraidCutoff.Q N :=
   lieMap N ((FourSolutionCategory.data hq hqn hn).h p)
 theorem h_mem (N : ℕ) (hq : q ∈ W) (hqn : q ∈ Ln n) (hn : 2 < n) (p : Fin 5) : h N hq hqn hn
@@ -312,6 +333,9 @@ theorem d_mem (N : ℕ) (hq : q ∈ W) (hqn : q ∈ Ln n) (hn : 2 < n) {m : ℕ}
     BraidCutoff.derivation N hq hqn hn a∈BraidCutoff.F N (m+n) :=
   DeligneDrinfeld.TruncatedDerivation.derivation_mem presentation N n _ _ _ ha
 
+/-- The infinitesimal exponential data on the braid cutoff algebra associated to a homogeneous
+solution.
+-/
 def data (N : ℕ) (hq : q ∈ W) (hqn : q ∈ Ln n) (hn : 2 < n) : DeligneDrinfeld.CategoryExp.Data ℝ
    (BraidCutoff.Q N) (Fin 5) :=
   DeligneDrinfeld.CategoryExp.gauge (BraidCutoff.derivation N hq hqn hn) (d_mul N hq hqn hn)
@@ -357,11 +381,13 @@ attribute [local instance] LieRing.ofAssociativeRing
 variable (N : ℕ) (X Y : T4)
   (hX : BraidCutoff.lieMap N X ∈ BraidCutoff.F N 1)
   (hY : BraidCutoff.lieMap N Y ∈ BraidCutoff.F N 1)
+/-- The pair of Lie elements used as images of the two free generators in an insertion. -/
 def family (a : Bool) : BraidCutoff.Q N :=
    if a then BraidCutoff.lieMap N Y else BraidCutoff.lieMap N X
 include hX hY in
  theorem family_mem (a : Bool) : family N X Y a∈BraidCutoff.F N 1 := by
   cases a <;> assumption
+/-- The algebra map inserting two degree-one braid expressions into the free cutoff algebra. -/
 def insert : FreeCutoffCategory.Q N →ₐ[ℝ] BraidCutoff.Q N :=
   DeligneDrinfeld.PresentedSubstitution.subst BraidCutoff.presentation N (family N X Y)
     (family_mem N X Y hX hY)
@@ -396,18 +422,23 @@ theorem edge (s t : Fin 5)
       insert_j,he.2]
 
 open T4Basic
+/-- The insertion with free generators sent to the edge generators `a` and `b`. -/
 abbrev IAB := insert N a b (BraidCutoff.t_mem N 0 1) (BraidCutoff.t_mem N 1 2)
+/-- The insertion with free generators sent to `d + b` and `c`. -/
 abbrev IAD := insert N (d+b) c (by
      rw [map_add]
      exact Submodule.add_mem _ (BraidCutoff.t_mem N 0 2) (BraidCutoff.t_mem N 1 2))
        (BraidCutoff.t_mem N 2 3)
+/-- The insertion with free generators sent to `a` and `b + e`. -/
 abbrev IDE := insert N a (b+e) (BraidCutoff.t_mem N 0 1) (by
      rw [map_add]
      exact Submodule.add_mem _ (BraidCutoff.t_mem N 1 2) (BraidCutoff.t_mem N 1 3))
+/-- The insertion with free generators sent to `a + d` and `e + c`. -/
 abbrev IBC := insert N (a+d) (e+c) (by
      rw [map_add]
      exact Submodule.add_mem _ (BraidCutoff.t_mem N 0 1) (BraidCutoff.t_mem N 0 2))
    (by rw [map_add]; exact Submodule.add_mem _ (BraidCutoff.t_mem N 1 3) (BraidCutoff.t_mem N 2 3))
+/-- The insertion with free generators sent to `b` and `c`. -/
 abbrev ICE := insert N b c (BraidCutoff.t_mem N 1 2) (BraidCutoff.t_mem N 2 3)
 
 include hq hn in
@@ -439,6 +470,7 @@ end RealDeligneDrinfeld.BraidInsertionExp
 namespace DeligneDrinfeld.CategoryExp
 variable {R A B O P I : Type*} [CommRing R] [Ring A] [Algebra R A]
   [Ring B] [Algebra R B]
+/-- Adds the infinitesimal actions on each morphism space over a finite index set. -/
 def sum (s : Finset I) (g : I → Data R A O) : Data R A O where
   D p q := ∑ i∈s,(g i).D p q
   comp p q r a b := by
@@ -504,8 +536,10 @@ open DeligneDrinfeld.CategoryExp
 open BraidInsertionExp
 variable {I : Type*} (N : ℕ) (s : Finset I) (q : I → L) (n : I → ℕ)
   (hq : ∀ i, q i ∈ W) (hqn : ∀ i, q i ∈ Ln (n i)) (hn : ∀ i, 2 < n i)
+/-- The sum of three-object cutoff data associated to the chosen homogeneous components. -/
 def free : Data ℝ (FreeCutoffCategory.Q N) (Fin 3) :=
    sum s (fun i => FreeCutoffCategory.data N (hqn i))
+/-- The sum of four-strand cutoff data associated to the chosen homogeneous solutions. -/
 def braid : Data ℝ (BraidCutoff.Q N) (Fin 5) :=
    sum s (fun i => BraidCategoryExp.data N (hq i) (hqn i) (hn i))
 include hn in

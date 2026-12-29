@@ -103,6 +103,7 @@ theorem evalIhara_depth (f : α → FreeLieAlgebra R Bool)
   | add p q _ _ hp hq => simpa only [map_add] using (above _ _).add_mem hp hq
   | smul c p _ hp => simpa only [map_smul] using (above _ _).smul_mem c hp
 
+/-- The depth-one word consisting of `n` first letters followed by the second letter. -/
 def depthOneWord (n : ℕ) : FreeMonoid Bool := FreeMonoid.of false^n*FreeMonoid.of true
 
 theorem degree_depthOneWord (n : ℕ) : degree depth (depthOneWord n)=1 := by
@@ -123,9 +124,13 @@ namespace CutoffDepth
 open AssociativeElimination WordGrading
 variable {R : Type*} [CommRing R]
 
+/-- The free associative algebra on two letters with a word-length cutoff. -/
 abbrev Q (R : Type*) [CommRing R] (N : ℕ) := TruncatedWords.Q (∅ : Set (A R Bool)) N
+/-- The quotient homomorphism from two-letter words to the length-truncated algebra. -/
 abbrev quotient (N : ℕ) : A R Bool →ₐ[R] Q R N := TruncatedWords.quotient ∅ N
+/-- The image of a letter in the truncated algebra. -/
 def gen (N : ℕ) (b : Bool) : Q R N := quotient N (atom b)
+/-- The coefficient functional for a chosen word in the truncated algebra. -/
 abbrev coeff (N : ℕ) (w : FreeMonoid Bool) : Q R N →ₗ[R] R := TruncatedFree.coefficient N w
 
 @[simp] theorem degree_pow (wt : Bool → ℕ) (w : FreeMonoid Bool) (n : ℕ) :
@@ -145,6 +150,7 @@ theorem depth_le_length (w : FreeMonoid Bool) :
   | of b => cases b <;> decide
   | mul u v hu hv => simp only [degree_mul]; omega
 
+/-- The image of the words with at least `n` second letters in the cutoff algebra. -/
 def depthSpace (N n : ℕ) : Submodule R (Q R N) :=
   (above GenericIhara.depth n).map (quotient N).toLinearMap
 
@@ -322,8 +328,12 @@ open MeasureTheory Set Filter FinitePicard
 open scoped Topology
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
 
+/-- The exponential gauge for a simple-pole residue at the parameter origin. -/
 def gauge (X : A) (s : ℝ) : A := NormedSpace.exp (Real.log s • X)
 
+/-- The regular form obtained by conjugating the term with the second residue by the first
+gauge.
+-/
 def regularForm (X Y : A) (s : ℝ) : A :=
   gauge (-X) s * ((s-1)⁻¹ • Y) * gauge X s
 
@@ -444,6 +454,7 @@ theorem regularForm_mem (F : NilpotentFiltration A) {X Y : A}
   apply F.antitone (by omega : 1 ≤ i+1+j)
   exact F.mul_mem (i+1) j (F.mul_mem i 1 (pow_mem F hX i) hY) (pow_mem F hX j)
 
+/-- The normalized KZ solution from the left endpoint at a finite filtration cutoff. -/
 def normalizedSolution (F : NilpotentFiltration A) (X Y : A) (s : ℝ) : A :=
   gauge X s * transport (regularForm X Y) 0 F.cutoff s
 
@@ -544,8 +555,10 @@ open MeasureTheory Set Filter FinitePicard
 open scoped Topology Ring
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
 
+/-- The unregularized KZ connection with poles at zero and one. -/
 def bulkForm (X Y : A) (s : ℝ) : A := s⁻¹ • X+(s-1)⁻¹ • Y
 
+/-- The simple-pole gauge as a unit with inverse formed from the negative residue. -/
 def gaugeUnit (X : A) (s : ℝ) : Aˣ where
   val := gauge X s
   inv := gauge (-X) s
@@ -567,6 +580,9 @@ theorem normalizedSolution_derivative_on (F : NilpotentFiltration A) {X Y : A}
   · linarith [hs.2]
   · exact ⟨hs.1,by linarith [hs.2]⟩
 
+/-- The normalized right-endpoint solution obtained by exchanging residues and reflecting the
+interval.
+-/
 def rightSolution (F : NilpotentFiltration A) (X Y : A) (s : ℝ) : A :=
   normalizedSolution F Y X (1-s)
 
@@ -589,6 +605,7 @@ theorem rightSolution_derivative (F : NilpotentFiltration A) {X Y : A}
   rw [h2,h1]
   simp only [inv_neg,zero_sub,neg_smul,one_smul,neg_add_rev,neg_neg,neg_mul,add_mul]
 
+/-- The associator comparing the right and left normalized solutions at the midpoint. -/
 def associator (F : NilpotentFiltration A) (X Y : A) : A :=
   Ring.inverse (rightSolution F X Y (1/2))*normalizedSolution F X Y (1/2)
 
@@ -779,6 +796,7 @@ theorem bulk_transport (F : NilpotentFiltration A) {X Y : A}
       (normalizedSolution_derivative_on F hX hY (hs h)).continuousAt.continuousWithinAt
   · exact fun s _ => normalizedSolution_isUnit F hX hY s
 
+/-- Bulk transport from `r` to `1-r` corrected by the two endpoint gauges. -/
 def regularizedBulk (F : NilpotentFiltration A) (X Y : A) (r : ℝ) : A :=
   gauge (-Y) r * transport (bulkForm X Y) r F.cutoff (1-r) * gauge X r
 
@@ -833,6 +851,7 @@ namespace DepthIntegral
 open MeasureTheory Set Filter intervalIntegral
 open scoped Topology
 
+/-- The logarithmic kernel whose integral gives the depth-one coefficient. -/
 def kernel (m : ℕ) (s : ℝ) : ℝ := (-Real.log s)^m/(1-s)
 
 theorem kernel_left (m : ℕ) {b : ℝ} (h0 : 0 ≤ b) (h1 : b < 1) :
@@ -959,6 +978,7 @@ open scoped Topology
 instance normedRing (N : ℕ) : NormedRing (Q ℝ N) := FiniteAlgebraNorm.normedRing _
 instance normedAlgebra (N : ℕ) : NormedAlgebra ℝ (Q ℝ N) := FiniteAlgebraNorm.normedAlgebra _
 
+/-- The nilpotent word-length filtration of the real cutoff algebra. -/
 def weight (N : ℕ) : NilpotentFiltration (Q ℝ N) where
   space := TruncatedWords.filtration ∅ N
   antitone := TruncatedWords.filtration_antitone ∅ N
@@ -967,6 +987,7 @@ def weight (N : ℕ) : NilpotentFiltration (Q ℝ N) where
   cutoff := N
   terminal := TruncatedWords.filtration_terminal ∅ N
 
+/-- The nilpotent depth filtration counting occurrences of the second letter. -/
 def depth (N : ℕ) : NilpotentFiltration (Q ℝ N) where
   space := depthSpace N
   antitone := depth_antitone N
@@ -975,8 +996,11 @@ def depth (N : ℕ) : NilpotentFiltration (Q ℝ N) where
   cutoff := N
   terminal := depth_terminal N
 
+/-- The first generator in the real cutoff algebra. -/
 abbrev X (N : ℕ) : Q ℝ N := gen N false
+/-- The second generator in the real cutoff algebra. -/
 abbrev Y (N : ℕ) : Q ℝ N := gen N true
+/-- The coefficient functional of the depth-one word with `m` initial first letters. -/
 abbrev c (N m : ℕ) : Q ℝ N →ₗ[ℝ] ℝ := coeff N (GenericIhara.depthOneWord m)
 
 theorem X_nilpotent (N : ℕ) : X N^(N+1)=0 := pow_cutoff_eq_zero (weight N) (gen_weight N false)
@@ -1125,6 +1149,7 @@ theorem stabilize (F : NilpotentFiltration A) {Ω : ℝ → A}
   rw [Finset.mem_range,not_lt] at hnc
   exact term_above_cutoff F hΩ (by omega) a t
 
+/-- The same filtration with a larger valid vanishing cutoff. -/
 def extend (F : NilpotentFiltration A) (N : ℕ) (hN : F.cutoff ≤ N) : NilpotentFiltration A where
   space := F.space
   antitone := F.antitone
@@ -1184,14 +1209,19 @@ end
 namespace CutoffDiagonal
 open scoped TensorProduct
 open CutoffDepth CutoffKZ FinitePicard
+/-- The matrix-induced ring norm on the tensor square of the real cutoff algebra. -/
 local instance (N : ℕ) : NormedRing (Q ℝ N⊗[ℝ]Q ℝ N) := FiniteAlgebraNorm.normedRing _
+/-- The compatible normed real algebra structure on the tensor square of the cutoff algebra. -/
 local instance (N : ℕ) : NormedAlgebra ℝ (Q ℝ N⊗[ℝ]Q ℝ N) := FiniteAlgebraNorm.normedAlgebra _
 
+/-- The algebra inclusion of the first factor of the tensor square. -/
 def left (N : ℕ) : Q ℝ N →ₐ[ℝ] Q ℝ N⊗[ℝ]Q ℝ N := Algebra.TensorProduct.includeLeft
+/-- The algebra inclusion of the second factor of the tensor square. -/
 def right (N : ℕ) : Q ℝ N →ₐ[ℝ] Q ℝ N⊗[ℝ]Q ℝ N := Algebra.TensorProduct.includeRight
 theorem commute (N : ℕ) (a b : Q ℝ N) : Commute (left N a) (right N b) := by
   change (a⊗ₜ[ℝ](1:Q ℝ N))*((1:Q ℝ N)⊗ₜ[ℝ]b)=((1:Q ℝ N)⊗ₜ[ℝ]b)*(a⊗ₜ[ℝ](1:Q ℝ N))
   simp only [Algebra.TensorProduct.tmul_mul_tmul,mul_one,one_mul]
+/-- The total word-length filtration on the tensor square of the cutoff algebra. -/
 def tensorWeight (N : ℕ) : NilpotentFiltration (Q ℝ N⊗[ℝ]Q ℝ N) :=
   TensorFiltration.cutoff (weight N) (weight N)
 theorem left_mem (N n : ℕ) (u : Q ℝ N) (hu : u ∈ (weight N).space n) : left N
@@ -1200,6 +1230,7 @@ theorem left_mem (N n : ℕ) (u : Q ℝ N) (hu : u ∈ (weight N).space n) : lef
 theorem right_mem (N n : ℕ) (u : Q ℝ N) (hu : u ∈ (weight N).space n) : right N
    u∈(tensorWeight N).space n :=
   TensorFiltration.tmul_mem _ _ (by omega) (weight N).one_mem hu
+/-- The coproduct sending a generator to its sum in the two factors, with source cutoff `2N`. -/
 def diagonal (N : ℕ) : Q ℝ (N+N) →ₐ[ℝ] Q ℝ N⊗[ℝ]Q ℝ N :=
   NilpotentFreeLift.eval (tensorWeight N) (fun b => left N (gen N b)+right N (gen N b))
     (fun b => ((tensorWeight N).space 1).add_mem (left_mem N 1 _ (gen_weight N b))
@@ -1210,6 +1241,7 @@ def diagonal (N : ℕ) : Q ℝ (N+N) →ₐ[ℝ] Q ℝ N⊗[ℝ]Q ℝ N :=
 theorem diagonal_mem (N n : ℕ) (u : Q ℝ (N + N)) (hu : u ∈ (weight (N + N)).space n) :
     diagonal N u∈(tensorWeight N).space n := NilpotentFreeLift.eval_preserves _ _ _ hu
 
+/-- The quotient map from a larger cutoff to a smaller one, fixing all generators. -/
 def drop (M N : ℕ) (h : N ≤ M) : Q ℝ M →ₐ[ℝ] Q ℝ N :=
   NilpotentFreeLift.eval (extend (weight N) M h) (gen N) (gen_weight N)
 @[simp] theorem drop_gen (M N : ℕ) (h : N ≤ M) (b : Bool) : drop M N h (gen M b)=gen N b :=
@@ -1231,6 +1263,7 @@ open MeasureTheory Set Filter FinitePicard KZCollar
 open scoped Topology
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
 
+/-- The regular remainder after conjugation by the simple-pole gauge. -/
 def regular (X : A) (R : ℝ → A) (s : ℝ) : A := gauge (-X) s*R s*gauge X s
 
 theorem regular_finite (X : A) (R : ℝ → A) {N : ℕ} (hX : X ^ (N + 1) = 0) (s : ℝ) :
@@ -1287,6 +1320,7 @@ theorem regular_mem (F : NilpotentFiltration A) {X : A} (hX : X ∈ F.space 1)
   exact F.antitone (by omega : 1 ≤ i+1+j)
     (F.mul_mem (i+1) j (F.mul_mem i 1 (pow_mem F hX i) (hR s)) (pow_mem F hX j))
 
+/-- The normalized solution for a simple pole and a regular remainder. -/
 def solution (F : NilpotentFiltration A) (X : A) (R : ℝ → A) (s : ℝ) : A :=
   gauge X s*transport (regular X R) 0 F.cutoff s
 
@@ -1337,6 +1371,7 @@ namespace FinitePicard
 open MeasureTheory Set intervalIntegral
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
 
+/-- The interval integral of the norm of the connection. -/
 def integralNorm (Ω : ℝ → A) (a b : ℝ) : ℝ := ∫ s in a..b,‖Ω s‖
 
 omit [NormedAlgebra ℝ A] in
@@ -1441,8 +1476,10 @@ theorem norm_term_sub_le {Ω Θ : ℝ → A} {a b L E : ℝ} (hab : a ≤ b)
         nlinarith
       _ = (‖(1:A)‖*E)*((n+1:ℕ):ℝ)*(L+1)^(n+1) := by rw [Nat.cast_add,Nat.cast_one,pow_succ]; ring
 
+/-- The truncated geometric sum used to bound the transport norm. -/
 def transportPoly (N : ℕ) (u : ℝ) : ℝ := ∑ n∈Finset.range (N+1),u^n
 
+/-- The weighted finite sum used in the bound for transport differences. -/
 def errorPoly (N : ℕ) (u : ℝ) : ℝ := ∑ n∈Finset.range (N+1),(n:ℝ)*u^n
 
 theorem norm_transport_le {Ω : ℝ → A} {a b L : ℝ} (hab : a ≤ b)
@@ -1478,9 +1515,13 @@ section
 open MeasureTheory Set Filter Asymptotics FinitePicard KZCollar RegularSingular
 open scoped Topology
 
+/-- The condition that a function grows more slowly than every negative power at the right of
+zero.
+-/
 def Subpower {E : Type*} [Norm E] (f : ℝ → E) : Prop :=
   ∀ p : ℝ,0<p → f =O[𝓝[>] 0] (fun s : ℝ => s^(-p))
 
+/-- The condition that a function is bounded by some positive power at the right of zero. -/
 def PowerSmall {E : Type*} [Norm E] (f : ℝ → E) : Prop :=
   ∃ p : ℝ,0<p ∧ f =O[𝓝[>] 0] (fun s : ℝ => s^p)
 
@@ -1827,6 +1868,7 @@ section
 open MeasureTheory Set KZCollar
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
 
+/-- The real submodule of elements commuting with the fixed element. -/
 def centralizer (Z : A) : Submodule ℝ A where
   carrier := {a | Commute Z a}
   zero_mem' := Commute.zero_right Z
@@ -2003,6 +2045,9 @@ theorem coeff_gauge_Y (N m : ℕ) (hN : m + 1 ≤ N) (hm : 0 < m) (p : Q ℝ N) 
   · intro hn
     exact False.elim (hn (Finset.mem_range.mpr (Nat.zero_lt_succ N)))
 
+/-- One summand in the depth-one coefficient obtained from the pole gauge and the integrated
+remainder.
+-/
 def prefactor (m i : ℕ) (s : ℝ) : ℝ :=
   (Real.log s^i/(i.factorial:ℝ)) *
     if i ≤ m then -(1/((m-i).factorial:ℝ))*(∫ t in (0:ℝ)..s,DepthIntegral.kernel (m-i) t) else 0
@@ -2158,6 +2203,7 @@ theorem inverse_normalized (P : Qˣ) (hP : (P : Q) - 1 ∈ F 1) : ((P⁻¹:Qˣ):
   rw [he] at h
   exact (F 1).neg_mem_iff.mp h
 
+/-- The generator assignment fixing the first generator and conjugating the second by `P`. -/
 def family (P : Qˣ) : Bool → Q
   | false => gen N false
   | true => ((P⁻¹:Qˣ):Q)*gen N true*(P:Q)
@@ -2184,15 +2230,18 @@ theorem family_leading (P : Qˣ) (hP : (P : Q) - 1 ∈ F 1) (b : Bool) :
       abel
     rwa [he] at hi
 
+/-- The substitution automorphism induced by conjugation of the second generator. -/
 def transport (P : Qˣ) (hP : (P : Q) - 1 ∈ F 1) : Q ≃ₐ[R] Q :=
   equiv N (family N P) (family_mem N P) (family_leading N P hP)
 
 @[simp] theorem transport_gen (P : Qˣ) (hP : (P : Q) - 1 ∈ F 1) (b : Bool) :
     transport N P hP (gen N b)=family N P b := subst_gen N _ _ b
 
+/-- The comparison automorphism from the `P`-substitution to the `V`-substitution. -/
 def theta (P V : Qˣ) (hP : (P : Q) - 1 ∈ F 1) (hV : (V : Q) - 1 ∈ F 1) : Q ≃ₐ[R] Q :=
   (transport N P hP).symm.trans (transport N V hV)
 
+/-- The unit comparing `V` with the image of `P` under the comparison automorphism. -/
 def unitArrow (P V : Qˣ) (hP : (P : Q) - 1 ∈ F 1) (hV : (V : Q) - 1 ∈ F 1) : Qˣ :=
   V*(Units.map (theta N P V hP hV).toMonoidHom P)⁻¹
 
@@ -2361,6 +2410,7 @@ open AssociativeElimination WordGrading TruncatedWords TruncatedSubstitution
 variable {R : Type*} [CommRing R] {α : Type*} (N : ℕ)
 local notation "Q" => TruncatedWords.Q (∅ : Set (A R α)) N
 
+/-- The algebra endomorphism that scales each generator by `r`. -/
 def map (r : R) : Q →ₐ[R] Q := subst N (fun a => r • gen N a)
   (fun a => (filtration ∅ N 1).smul_mem r (gen_mem N a))
 

@@ -109,6 +109,7 @@ open AssociativeElimination UniversalEmbedding WordGrading
 attribute [local instance] LieRing.ofAssociativeRing
 variable {R α : Type*} [CommRing R]
 
+/-- The weight of a bracket tree, obtained by summing the weights of its leaves. -/
 def treeDegree (wt : α → ℕ) (t : UniversalEmbedding.Tree α) : ℕ := (t.leaves.map wt).sum
 
 @[simp] theorem treeDegree_leaf (wt : α → ℕ) (a : α) : treeDegree wt (.leaf a)=wt a := by
@@ -129,6 +130,7 @@ theorem embed_eval_homogeneous (wt : α → ℕ) (t : UniversalEmbedding.Tree α
     exact (homogeneous _ _).sub_mem (homogeneous_mul ht hu)
       (by simpa only [Nat.add_comm] using homogeneous_mul hu ht)
 
+/-- The submodule spanned by bracket trees of the specified weight. -/
 def homogeneousLie (wt : α → ℕ) (n : ℕ) : Submodule R (FreeLieAlgebra R α) :=
   Submodule.span R {p | ∃ t : UniversalEmbedding.Tree α,treeDegree wt t=n ∧ t.eval=p}
 
@@ -151,6 +153,7 @@ theorem piece_exists (wt : α → ℕ) (n : ℕ) (p : FreeLieAlgebra R α) :
     obtain ⟨p',hp',he⟩ := hp
     exact ⟨c • p',(homogeneousLie wt n).smul_mem c hp',by simp only [map_smul,he]⟩
 
+/-- The weight-`n` component of a free Lie element. -/
 def piece (wt : α → ℕ) (n : ℕ) (p : FreeLieAlgebra R α) : FreeLieAlgebra R α :=
   (piece_exists wt n p).choose
 
@@ -191,9 +194,12 @@ open AssociativeElimination WordGrading
 open scoped TensorProduct
 variable {R α β : Type*} [CommRing R]
 
+/-- The length of a word, measured by assigning weight one to each letter. -/
 abbrev len {α : Type*} (w : FreeMonoid α) : ℕ := degree (fun _ => 1) w
+/-- The projection onto the fixed-length part of the word algebra. -/
 abbrev piece {α : Type*} (n : ℕ) : A R α →ₗ[R] A R α := WordGrading.piece (fun _ => 1) n
 
+/-- The projection of a tensor onto terms whose total word length in both factors is `n`. -/
 def totalPiece (n : ℕ) : A R α⊗[R]A R β →ₗ[R] A R α⊗[R]A R β :=
   ∑ i∈Finset.range (n+1),TensorProduct.map (piece i) (piece (n-i))
 
@@ -258,6 +264,7 @@ theorem homogeneous_mul {n m : ℕ} {p q : A R α ⊗[R] A R β}
   | add p r _ _ hp hr => rw [add_mul]; exact Submodule.add_mem _ hp hr
   | smul c p _ hp => rw [smul_mul_assoc]; exact Submodule.smul_mem _ c hp
 
+/-- The tensor coproduct for which every letter is primitive. -/
 def coproduct : A R α →ₐ[R] A R α⊗[R]A R α :=
   AssociativeElimination.lift (fun a => atom a⊗ₜ[R]1+(1:A R α)⊗ₜ[R]atom a)
 
@@ -321,16 +328,22 @@ open AssociativeElimination
 variable {R α : Type*} [CommRing R]
 attribute [local instance] LieRing.ofAssociativeRing Classical.propDecidable
 
+/-- Words in the free monoid on the specified alphabet. -/
 abbrev W (α : Type*) := FreeMonoid α
+/-- The word-pair algebra used as the codomain of the primitive-word coproduct. -/
 abbrev B (R α : Type*) [CommRing R] := MonoidAlgebra R (FreeMonoid α × FreeMonoid α)
 
+/-- The basis element of the word algebra associated to a word. -/
 def word (w : W α) : A R α := MonoidAlgebra.single w 1
 
+/-- The basis element of the word-pair algebra associated to an ordered pair. -/
 def pair (u v : W α) : B R α := MonoidAlgebra.single (u,v) 1
 
+/-- The linear extension of a function on individual words. -/
 def linear {M : Type*} [AddCommGroup M] [Module R M] (f : W α → M) : A R α →ₗ[R] M :=
   (Finsupp.linearCombination R f).comp (MonoidAlgebra.coeffLinearEquiv R).toLinearMap
 
+/-- The linear extension to the word-pair algebra of an assignment to pairs of words. -/
 def bilinear {M : Type*} [AddCommGroup M] [Module R M] (f : W α → W α → M) : B R α →ₗ[R] M :=
   (Finsupp.linearCombination R (fun p => f p.1 p.2)).comp
     (MonoidAlgebra.coeffLinearEquiv R).toLinearMap
@@ -351,18 +364,31 @@ def bilinear {M : Type*} [AddCommGroup M] [Module R M] (f : W α → W α → M)
 @[simp] theorem pair_mul (u v s t : W α) : pair (R:=R) (u*s) (v*t)=pair u v*pair s t := by
   simp [pair,MonoidAlgebra.single_mul_single]
 
+/-- The algebra homomorphism splitting a primitive letter between the two positions of a word
+pair.
+-/
 def coproduct : A R α →ₐ[R] B R α :=
   lift (fun a => pair (FreeMonoid.of a) 1+pair 1 (FreeMonoid.of a))
 
+/-- The linear embedding in the first position of the word-pair algebra with empty right
+word.
+-/
 def left : A R α →ₗ[R] B R α := linear (fun w => pair w 1)
+/-- The linear embedding in the second position of the word-pair algebra with empty left
+word.
+-/
 def right : A R α →ₗ[R] B R α := linear (fun w => pair 1 w)
 
+/-- The condition that the coproduct equals the sum of the element in each separate factor. -/
 def Primitive (p : A R α) : Prop := coproduct p=left p+right p
 
+/-- The reversed word with sign determined by its length. -/
 def antipodeWord (w : W α) : A R α :=
   (-1 : R)^w.toList.length • word (FreeMonoid.ofList w.toList.reverse)
 
+/-- The convolution that multiplies the left word by the antipode of the right word. -/
 def counitConvolution : B R α →ₗ[R] A R α := bilinear (fun u v => word u*antipodeWord v)
+/-- The convolution using the length of the left word and the antipode of the right word. -/
 def dynkinConvolution : B R α →ₗ[R] A R α :=
   bilinear (fun u v => (u.toList.length : R) • (word u*antipodeWord v))
 
@@ -447,13 +473,18 @@ theorem counit_coproduct_word (w : W α) :
       counitConvolution_left,counitConvolution_right,ih,ite_eq_right hne]
     split_ifs <;> simp
 
+/-- The right-nested Lie bracket associated to a list of letters, with zero for the empty
+list.
+-/
 def dynkinWord : List α → FreeLieAlgebra R α
   | [] => 0
   | [a] => FreeLieAlgebra.of R a
   | a::b::w => ⁅FreeLieAlgebra.of R a,dynkinWord (b::w)⁆
 
+/-- The linear map taking a word to its right-nested Lie bracket. -/
 def dynkin : A R α →ₗ[R] FreeLieAlgebra R α := linear (fun w => dynkinWord w.toList)
 
+/-- The Euler operator multiplying each word by its length. -/
 def euler : A R α →ₗ[R] A R α := linear (fun w => (w.toList.length : R) • word w)
 
 theorem dynkin_coproduct_word (w : W α) :
@@ -528,6 +559,7 @@ namespace WordCoordinates
 open AssociativeElimination WordGrading
 variable {R α : Type*} [CommRing R]
 
+/-- The coefficients of an element supported on the words satisfying `P`. -/
 def coordinates (P : FreeMonoid α → Prop) : space (R:=R) P →ₗ[R] ({w // P w} → R) where
   toFun p w := p.val.coeff w.val
   map_add' _ _ := by ext; simp
@@ -546,6 +578,7 @@ theorem coordinates_injective (P : FreeMonoid α → Prop) : Function.Injective
 
 variable (P : FreeMonoid α → Prop) [Fintype {w // P w}]
 
+/-- Assembles an element supported on the permitted words from a family of coefficients. -/
 def assembly (c : {w // P w} → R) : space (R:=R) P :=
   ⟨∑ w, c w • word w.val,
     Submodule.sum_mem _ (fun w _ => (space P).smul_mem _ (word_mem _ w.property))⟩
@@ -556,6 +589,9 @@ theorem coordinates_assembly (c : {w // P w} → R) : coordinates P (assembly P 
   change (∑ v : {w // P w},c v • word v.val).coeff w.val=c w
   simp [word,Finsupp.single_apply,Subtype.val_inj]
 
+/-- The linear equivalence between finite word coordinates and elements with the specified
+support.
+-/
 def equiv : space (R:=R) P ≃ₗ[R] ({w // P w} → R) :=
   LinearEquiv.ofBijective (coordinates P)
     ⟨coordinates_injective P,fun c => ⟨assembly P c,coordinates_assembly P c⟩⟩

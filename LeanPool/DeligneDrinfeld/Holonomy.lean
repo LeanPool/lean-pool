@@ -120,9 +120,13 @@ open scoped Topology
 attribute [local instance] LieRing.ofAssociativeRing
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
 
+/-- The four-strand configuration with fixed exterior points zero and one. -/
 def point (x y : ℝ) : Fin 4 → ℝ := ![0,x,y,1]
+/-- The velocity of a four-strand configuration with the two exterior points held fixed. -/
 def speed (vx vy : ℝ) : Fin 4 → ℝ := ![0,vx,vy,0]
+/-- The four-strand configuration along the specified collar path. -/
 def path (i : Fin 5) (s : ℝ) : Fin 4 → ℝ := point (cx i s) (cy i s)
+/-- The velocity vector along the specified four-strand collar path. -/
 def tangent (i : Fin 5) (s : ℝ) : Fin 4 → ℝ := speed (vx i s) (vy i s)
 
 omit [NormedRing A] [NormedAlgebra ℝ A] in
@@ -191,6 +195,7 @@ theorem form_eq (j : GenericBraid.T ℝ (Fin 4) →ₗ⁅ℝ⁆ A) (x y vx vy : 
 variable (F : NilpotentFiltration A) (j : GenericBraid.T ℝ (Fin 4) →ₗ⁅ℝ⁆ A)
   (hc : ∀ i, chords j i ∈ F.space 1) [CompleteSpace A] [FiniteDimensional ℝ A]
 
+/-- The normalized radial solution on the collar with the four-strand chord residues. -/
 def radial (i : Fin 5) : ℝ → A :=
   normalized F (a:=chords j 0) (b:=chords j 1) (d:=chords j 3) (e:=chords j 4) (f:=chords j 5) i
 
@@ -222,6 +227,9 @@ theorem fundamental_path_derivative {p : Fin 4 → ℝ} (hp : StrictMono p)
     exact path_derivative i t k
   · exact ⟨by linarith [hs.1],by linarith [hs.2]⟩
 
+/-- The corner frame comparing radial normalization with straight transport to parameter one
+eighth.
+-/
 def corner (p : Fin 4 → ℝ) (i : Fin 5) : A :=
   Ring.inverse (fundamental F j p (path i (1/8)))*radial F j i (1/8)
 
@@ -307,9 +315,11 @@ variable {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
 variable (F : NilpotentFiltration A) (j : GenericBraid.T ℝ (Fin 4) →ₗ⁅ℝ⁆ A)
   (hc : ∀ i, chords j i ∈ F.space 1) [CompleteSpace A] [FiniteDimensional ℝ A]
 
+/-- The exponential model determined by the residue at the start of the collar. -/
 def model (i : Fin 5) (s : ℝ) : A :=
   gauge (residue (chords j 0) (chords j 1) (chords j 3) (chords j 4) (chords j 5) i) s
 
+/-- The exponential model with the opposite residue, inverse to the collar model. -/
 def inverseModel (i : Fin 5) (s : ℝ) : A :=
   gauge (-residue (chords j 0) (chords j 1) (chords j 3) (chords j 4) (chords j 5) i) s
 
@@ -438,6 +448,7 @@ omit [CompleteSpace A] [FiniteDimensional ℝ A] in
 theorem BC_commute_right : Commute (chords j 3) (chords j 4+chords j 5) :=
   chord_triple j 1 2 3 (by decide) (by decide) (by decide)
 
+/-- The bulk transport for the BC boundary with the two shifted simple poles. -/
 def BCtransport (s : ℝ) : A :=
   transport (shiftedBulk (chords j 0+chords j 1) (chords j 4+chords j 5)
     (chords j 1) (chords j 5) (s^2)) s F.cutoff (endpoint s)
@@ -515,8 +526,10 @@ open MeasureTheory Set Filter FinitePicard KZCollar PowerAsymptotic PoleEstimate
 open scoped Topology
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
 
+/-- The terminal parameter of the AD boundary path. -/
 def endpoint (s : ℝ) : ℝ := 1-s^2
 
+/-- The bulk form corrected by moving the pole of the term with residue `U`. -/
 def movedPole (X Y U : A) (δ t : ℝ) : A := bulkForm X Y t+((t-δ)⁻¹-t⁻¹) • U
 
 theorem bounds {s : ℝ} (hs : s ∈ Ioc 0 (1 / 4)) :
@@ -557,6 +570,7 @@ theorem bulk_bound (X Y : A) {s : ℝ} (hs : s ∈ Ioc 0 (1 / 4)) :
   rw [show 1-endpoint s=s^2 by dsimp [endpoint]; ring,Real.log_pow] at h
   convert! h using 1; ring
 
+/-- The logarithmic bound for the mass of the AD boundary connection. -/
 def mass (X Y U : A) (s : ℝ) : ℝ := (‖X‖+2*‖Y‖)*(-Real.log s)+2*‖U‖*s
 
 omit [NormedAlgebra ℝ A] in
@@ -685,6 +699,7 @@ theorem AD_commute_right : Commute (chords j 0) (chords j 5) := by
   rw [j.map_lie,map_zero] at h
   exact sub_eq_zero.mp h
 
+/-- The cutoff transport from the AD initial parameter to its moving endpoint. -/
 def ADtransport (s : ℝ) : A :=
   transport (ADBoundary.movedPole (chords j 1+chords j 3) (chords j 5) (chords j 3) (s^2))
     s F.cutoff (ADBoundary.endpoint s)
@@ -766,9 +781,13 @@ section
 open Set Filter
 open scoped Topology
 
+/-- The terminal parameter of the AB boundary path. -/
 def endpoint (s : ℝ) : ℝ := (1+s)⁻¹
+/-- The slope of the affine scaling factor along the AB boundary. -/
 def slope (s : ℝ) : ℝ := s^2/(endpoint s-s)
+/-- The affine scaling factor along the AB boundary. -/
 def scale (s t : ℝ) : ℝ := s+slope s*(t-s)
+/-- The derivative of the product of the path parameter with its scaling factor. -/
 def scaleV (s t : ℝ) : ℝ := scale s t+t*slope s
 
 theorem endpoint_bounds {s : ℝ} (hs : s ∈ Ioc 0 (1 / 4)) :
@@ -883,11 +902,14 @@ open MeasureTheory Set Filter FinitePicard KZCollar PowerAsymptotic PoleEstimate
 open scoped Topology
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
 
+/-- The three correction terms in the AB connection relative to the bulk form. -/
 def error (S E V : A) (s t : ℝ) : A :=
   (slope s/scale s t) • S+(scaleV s t/(t*scale s t-1)) • E+(slope s/(scale s t-1)) • V
 
+/-- The full AB connection comprising the bulk form and the scaling correction. -/
 def edgeForm (X Y S E V : A) (s t : ℝ) : A := bulkForm X Y t+error S E V s t
 
+/-- The constant bounding the integrated scaling correction for the specified residues. -/
 def errorConst (S E V : A) : ℝ := 2*‖S‖+4*‖E‖+4*‖V‖
 
 omit [NormedAlgebra ℝ A] in
@@ -946,6 +968,9 @@ theorem error_bound (X Y S E V : A) {s : ℝ} (hs : s ∈ Ioc 0 (1 / 4)) :
     _ ≤ _ := mul_le_of_le_one_left (mul_nonneg (errorConst_nonneg S E V) hs.1.le)
       (by linarith [hb.2.1,hs.1])
 
+/-- The mass bound for the AB connection, incorporating the logarithmic growth and the
+scaling correction.
+-/
 def mass (X Y S E V : A) (s : ℝ) : ℝ :=
   (‖X‖+‖Y‖)*(-Real.log s)+‖Y‖*Real.log 2+errorConst S E V*s
 
@@ -1092,6 +1117,7 @@ omit [CompleteSpace A] [FiniteDimensional ℝ A] in
 theorem AB_commute_right : Commute (chords j 0+chords j 1+chords j 3) (chords j 3) :=
   (BC_commute_left j).symm.add_left (Commute.refl _)
 
+/-- The cutoff transport for the AB boundary from the initial parameter to its endpoint. -/
 def ABtransport (s : ℝ) : A :=
   transport (ABBoundary.edgeForm (chords j 0) (chords j 3) (chords j 0+chords j 1+chords j 3)
     (chords j 4) (chords j 5) s) s F.cutoff (ABBoundary.endpoint s)
@@ -1191,6 +1217,9 @@ theorem ED_commute_left : Commute (chords j 5) (chords j 4+chords j 3) := by
   rw [GenericBraid.t_comm 2 1,GenericBraid.t_comm 3 1,add_comm] at h
   exact h
 
+/-- The cutoff transport for the ED boundary using the AD moved-pole form with relabeled
+residues.
+-/
 def EDtransport (s : ℝ) : A :=
   transport (ADBoundary.movedPole (chords j 4+chords j 3) (chords j 0) (chords j 3) (s^2))
     s F.cutoff (ADBoundary.endpoint s)
@@ -1293,6 +1322,7 @@ theorem EC_commute_right : Commute (chords j 5+chords j 4+chords j 3) (chords j 
   rw [add_comm (chords j 5) (chords j 4)]
   exact (BC_commute_right j).symm.add_left (Commute.refl _)
 
+/-- The cutoff transport for the EC boundary using the AB edge form with relabeled residues. -/
 def ECtransport (s : ℝ) : A :=
   transport (ABBoundary.edgeForm (chords j 5) (chords j 3) (chords j 5+chords j 4+chords j 3)
     (chords j 1) (chords j 0) s) s F.cutoff (ABBoundary.endpoint s)
