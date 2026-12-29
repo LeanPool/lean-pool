@@ -856,6 +856,7 @@ private lemma sectionPairing_bound (p : Raw) (y : L2) :
         congr 1
         funext n
         simp only [norm_mul, toL2]
+        rfl
       _ ≤ ‖toL2 r hr‖ * ‖y‖ := lp.tsum_mul_le_mul_norm' hpq _ _
       _ = l2Norm r * ‖y‖ := by rw [l2Norm_eq_norm_toL2 r hr]
   have hcomm := centralizer_commutator_tsum_bound p.val.2 (fun n ↦ y n) p.property.1 hy
@@ -913,11 +914,11 @@ def featureLinear : Raw →ₗ[ℝ] Features where
   map_add' p q := by
     apply lp.ext
     funext y
-    exact sectionPairing_add p q y.1
+    exact sectionPairing_add p q y.val
   map_smul' a p := by
     apply lp.ext
     funext y
-    exact sectionPairing_smul a p y.1
+    exact sectionPairing_smul a p y.val
 
 private lemma featureLinear_norm_le (p : Raw) :
     ‖featureLinear p‖ ≤

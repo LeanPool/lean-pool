@@ -19,6 +19,7 @@ import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib.Topology.Algebra.InfiniteSum.Order
 import Mathlib.Topology.MetricSpace.Bounded
+public import Mathlib.Algebra.MvPolynomial.Basic
 /-!
 # Common zeros on products of projective planes
 
