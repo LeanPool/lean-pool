@@ -1042,7 +1042,7 @@ private theorem helper_continuation_1031.{u_1, u_2} :
       (by simpa only [hTerminalEq] using hmissing) hGammaDelta
     have hsingleton := hBoundaryFacts.1
     rw [hempty] at hsingleton
-    exact Finset.singleton_ne_empty _ hsingleton.symm
+    exact (Finset.singleton_nonempty _).ne_empty hsingleton.symm
   have hGammaNotSigma : gamma ∉ TreeMissingColors sigma
       (ett.series.data.tree terminal.castSucc) := by
     intro hmissing

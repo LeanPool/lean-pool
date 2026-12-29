@@ -100,7 +100,7 @@ private abbrev scheideBlockContinuationStatement.{u_1, u_2} : Prop :=
   psi c0 = some g1 →
   g1 ∈ MissingColors G psi (S.vertex (⟨(↑w : ℕ), by omega⟩ : Fin (S.length + (1 : ℕ)))) →
   ∀ (pc : Fin ((↑r6' : ℕ) + (1 : ℕ))),
-  let pc' : Fin (7 : ℕ) := (⟨(↑pc : ℕ), by omega⟩ : Fin (7 : ℕ));
+  let pc' : Fin (7 : ℕ) := (⟨(↑pc : ℕ), pc.isLt⟩ : Fin (7 : ℕ));
   G.ends c0 = s(y7, S.vertex (⟨(↑pc' : ℕ), by omega⟩ : Fin (S.length + (1 : ℕ)))) →
   g1 ≠ g0 →
   g1 ≠ M.alpha →

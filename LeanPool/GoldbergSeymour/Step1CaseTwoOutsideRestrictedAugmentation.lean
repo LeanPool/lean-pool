@@ -23,7 +23,7 @@ Adapted from Wesley Pegden’s Trellis formalization at
 namespace GoldbergSeymour
 
 private theorem Step1CaseTwoOutsideRestrictedAugmentation_terminalTreeEq.{u_1, u_2} {V : Type u_1}
-    {E : Type u_2} [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq E]
+    {E : Type u_2} [Fintype V] [Fintype E] [DecidableEq E]
     (G : LooplessMultigraph V E) (k : ℕ) (e0 : E) (input : PartialEdgeColoring E k)
     (T : TreeSequence G e0) (phi : PartialEdgeColoring E k)
     (ett : ExtendedTashkinovTree G k e0 input T phi) (hpositive : 0 < ett.rounds)

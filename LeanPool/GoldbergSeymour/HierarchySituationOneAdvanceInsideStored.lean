@@ -107,134 +107,103 @@ private theorem helper_excM_401.{u_1, u_2} :
 
 private theorem helper_advance_428.{u_1, u_2} :
     open scoped Classical in
-    ∀ {V : Type u_1} {E : Type u_2} [ Fintype V] [ Fintype E] [ DecidableEq V] [ DecidableEq E] (G
-        : LooplessMultigraph V E) (k : ℕ) (e0 : E) (input : PartialEdgeColoring E k) (T :
-        TreeSequence G e0) (phi : PartialEdgeColoring E k) (ett : ExtendedTashkinovTree G k e0
-        input T phi) (base : HierarchyBase ett phi) (C : HierarchyCounterexample base) (ctx :
-        HierarchyMinimumCounterexampleContext G k e0 input T phi ett base C) (_ :
-        HierarchyPathNumber C.hierarchy = (1 : ℕ)) (_ : (
-    ∀ (mu : PartialEdgeColoring E k) (_ : IsProperEdgeColoring G mu) (_ : IsOneEdgeUncolored mu
-        e0) (v : V), (MissingColors G mu v).Nonempty)) (_ : ℕ) (_ :
-        HierarchyReplacementPresentation G k e0 input T phi ett base C ctx) (_ : Fin k) (_ : (
-    ∀ {X Y Z : TreeSequence G e0} (_ : TreeSequenceInitialSegment X Z) (_ :
+    ∀ {V : Type u_1} {E : Type u_2} [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq E]
+      (G : LooplessMultigraph V E) (k : ℕ) (e0 : E) (input : PartialEdgeColoring E k)
+      (T : TreeSequence G e0) (phi : PartialEdgeColoring E k)
+      (ett : ExtendedTashkinovTree G k e0 input T phi) (base : HierarchyBase ett phi)
+      (C : HierarchyCounterexample base)
+      (ctx : HierarchyMinimumCounterexampleContext G k e0 input T phi ett base C)
+      (_ : HierarchyPathNumber C.hierarchy = (1 : ℕ))
+      (_ : (∀ (mu : PartialEdgeColoring E k) (_ : IsProperEdgeColoring G mu) (_ :
+        IsOneEdgeUncolored mu e0) (v : V), (MissingColors G mu v).Nonempty)) (_ : ℕ)
+      (_ : HierarchyReplacementPresentation G k e0 input T phi ett base C ctx) (_ : Fin k)
+      (_ : (∀ {X Y Z : TreeSequence G e0} (_ : TreeSequenceInitialSegment X Z) (_ :
         TreeSequenceInitialSegment Y Z) (_ : X.length ≤ Y.length), TreeSequenceInitialSegment X
-        Y)) (_ : TreeSequenceInitialSegment (HierarchyStarredStage C.hierarchy (Fin.last
+        Y))
+      (_ : TreeSequenceInitialSegment (HierarchyStarredStage C.hierarchy (Fin.last
         C.hierarchy.dividerCount) : TreeSequence G e0) T) (hlen : (4 : ℕ) ≤ T.length),
-    ∀ (_ : TreeSequenceInitialSegment (TreeSequencePrefix T (T.length - (1 : ℕ))
-        (Decidable.byContradiction fun (a : ¬(1 : ℕ) ≤ T.length - (1 : ℕ)) =>
-    by omega
-    ) (Decidable.byContradiction fun (a : ¬T.length - (1 : ℕ) ≤ T.length) =>
-    by omega
-    ) : TreeSequence G e0) T) (_ : (
-    ∀ (U : TreeSequence G e0) (j : Fin (U.length + (1 : ℕ))), U.vertex j ∈ TreeSequenceVertexSet
-        U)) (_ : (
-    ∀ (R : HierarchyReplacementPresentation G k e0 input T phi ett base C ctx) (c : Fin k) (j :
-        Fin (((TreeSequencePrefix T (T.length - (1 : ℕ)) (Decidable.byContradiction fun (a : ¬(1 :
-        ℕ) ≤ T.length - (1 : ℕ)) =>
-    by omega
-    ) (Decidable.byContradiction fun (a : ¬T.length - (1 : ℕ) ≤ T.length) =>
-    by omega
-    ) : TreeSequence G e0)).length + (1 : ℕ))) (_ : c ∈ MissingColors G R.coloring
-        (((TreeSequencePrefix T (T.length - (1 : ℕ)) (Decidable.byContradiction fun (a : ¬(1 : ℕ)
-        ≤ T.length - (1 : ℕ)) =>
-    by omega
-    ) (Decidable.byContradiction fun (a : ¬T.length - (1 : ℕ) ≤ T.length) =>
-    by omega
-    ) : TreeSequence G e0)).vertex j)), (↑(HierarchyFirstMissingPosition R.coloring T c) : ℕ) =
-        (↑j : ℕ))) (_ : (
-    ∀ (R : HierarchyReplacementPresentation G k e0 input T phi ett base C ctx) (X : TreeSequence G
-        e0) (_ : TreeSequenceInitialSegment (HierarchyStarredStage C.hierarchy (Fin.last
-        C.hierarchy.dividerCount) : TreeSequence G e0) X) (_ : (HierarchyStarredStage C.hierarchy
-        (Fin.last C.hierarchy.dividerCount) : TreeSequence G e0).length < X.length) (_ :
-        TreeSequenceInitialSegment X (TreeSequencePrefix T (T.length - (1 : ℕ))
-        (Decidable.byContradiction fun (a : ¬(1 : ℕ) ≤ T.length - (1 : ℕ)) =>
-    by omega
-    ) (Decidable.byContradiction fun (a : ¬T.length - (1 : ℕ) ≤ T.length) =>
-    by omega
-    ) : TreeSequence G e0)) (a_bound_0 b eta : Fin k) (_ : eta ∈ HierarchyStoredColorsAt
-        R.counterexample.hierarchy (Fin.last R.counterexample.hierarchy.dividerCount)) (_ :
-        a_bound_0 ∈ R.counterexample.good.gamma (Fin.last R.counterexample.hierarchy.dividerCount)
-        eta) (_ : (↑(HierarchyFirstMissingPosition R.coloring T eta) : ℕ) ≤ X.length) (jb : Fin
-        (((TreeSequencePrefix T (T.length - (1 : ℕ)) (Decidable.byContradiction fun (a : ¬(1 : ℕ)
-        ≤ T.length - (1 : ℕ)) =>
-    by omega
-    ) (Decidable.byContradiction fun (a : ¬T.length - (1 : ℕ) ≤ T.length) =>
-    by omega
-    ) : TreeSequence G e0)).length + (1 : ℕ))) (_ : (HierarchyStarredStage C.hierarchy (Fin.last
+    ∀ (_ : TreeSequenceInitialSegment (TreeSequencePrefix T (T.length - (1 : ℕ)) (by omega)
+        (by omega) : TreeSequence G e0) T)
+      (_ : (∀ (U : TreeSequence G e0) (j : Fin (U.length + (1 : ℕ))), U.vertex j ∈
+        TreeSequenceVertexSet U))
+      (_ : (∀ (R : HierarchyReplacementPresentation G k e0 input T phi ett base C ctx) (c : Fin k)
+        (j : Fin (((TreeSequencePrefix T (T.length - (1 : ℕ)) (by omega) (by omega) : TreeSequence
+        G e0)).length + (1 : ℕ))) (_ : c ∈ MissingColors G R.coloring (((TreeSequencePrefix T
+        (T.length - (1 : ℕ)) (by omega) (by omega) : TreeSequence G e0)).vertex j)),
+        (↑(HierarchyFirstMissingPosition R.coloring T c) : ℕ) = (↑j : ℕ)))
+      (_ : (∀ (R : HierarchyReplacementPresentation G k e0 input T phi ett base C ctx) (X :
+        TreeSequence G e0) (_ : TreeSequenceInitialSegment (HierarchyStarredStage C.hierarchy
+        (Fin.last C.hierarchy.dividerCount) : TreeSequence G e0) X) (_ : (HierarchyStarredStage
+        C.hierarchy (Fin.last C.hierarchy.dividerCount) : TreeSequence G e0).length < X.length) (_
+        : TreeSequenceInitialSegment X (TreeSequencePrefix T (T.length - (1 : ℕ)) (by omega)
+        (by omega) : TreeSequence G e0)) (a_bound_0 b eta : Fin k) (_ : eta ∈
+        HierarchyStoredColorsAt R.counterexample.hierarchy (Fin.last
+        R.counterexample.hierarchy.dividerCount)) (_ : a_bound_0 ∈ R.counterexample.good.gamma
+        (Fin.last R.counterexample.hierarchy.dividerCount) eta) (_ :
+        (↑(HierarchyFirstMissingPosition R.coloring T eta) : ℕ) ≤ X.length) (jb : Fin
+        (((TreeSequencePrefix T (T.length - (1 : ℕ)) (by omega) (by omega) : TreeSequence G
+        e0)).length + (1 : ℕ))) (_ : (HierarchyStarredStage C.hierarchy (Fin.last
         C.hierarchy.dividerCount) : TreeSequence G e0).length < (↑jb : ℕ)) (_ : (↑jb : ℕ) ≤
         X.length) (_ : b ∈ MissingColors G R.coloring (((TreeSequencePrefix T (T.length - (1 : ℕ))
-        (Decidable.byContradiction fun (a : ¬(1 : ℕ) ≤ T.length - (1 : ℕ)) =>
-    by omega
-    ) (Decidable.byContradiction fun (a : ¬T.length - (1 : ℕ) ≤ T.length) =>
-    by omega
-    ) : TreeSequence G e0)).vertex jb)) (_ : a_bound_0 ∈ MissingColors G R.coloring (T.vertex
-        (Fin.last T.length)) ∨ b ∈ MissingColors G R.coloring (T.vertex (Fin.last T.length))) (_ :
-        (
-    ∀ (t : Fin T.length) (_ : (HierarchyStarredStage C.hierarchy (Fin.last
-        C.hierarchy.dividerCount) : TreeSequence G e0).length ≤ (↑t : ℕ)) (_ : (↑t : ℕ) <
-        X.length), R.coloring (T.edge t) ≠ some a_bound_0)) (_ : (
-    ∀ (t : Fin T.length) (_ : (HierarchyStarredStage C.hierarchy (Fin.last
-        C.hierarchy.dividerCount) : TreeSequence G e0).length ≤ (↑t : ℕ)) (_ : (↑t : ℕ) <
-        X.length) (_ : R.coloring (T.edge t) = some b), TreeIncidentEdge
-        (R.corresponding.replacementETT.series.data.tree (Fin.last
+        (by omega) (by omega) : TreeSequence G e0)).vertex jb)) (_ : a_bound_0 ∈ MissingColors G
+        R.coloring (T.vertex (Fin.last T.length)) ∨ b ∈ MissingColors G R.coloring (T.vertex
+        (Fin.last T.length))) (_ : (∀ (t : Fin T.length) (_ : (HierarchyStarredStage C.hierarchy
+        (Fin.last C.hierarchy.dividerCount) : TreeSequence G e0).length ≤ (↑t : ℕ)) (_ : (↑t : ℕ)
+        < X.length), R.coloring (T.edge t) ≠ some a_bound_0)) (_ : (∀ (t : Fin T.length) (_ :
+        (HierarchyStarredStage C.hierarchy (Fin.last C.hierarchy.dividerCount) : TreeSequence G
+        e0).length ≤ (↑t : ℕ)) (_ : (↑t : ℕ) < X.length) (_ : R.coloring (T.edge t) = some b),
+        TreeIncidentEdge (R.corresponding.replacementETT.series.data.tree (Fin.last
         R.corresponding.replacementETT.rounds).castSucc) (T.edge t) ∧ b ∈ TashkinovStoredColors
         R.corresponding.replacementETT.series.data (Fin.last
-        R.corresponding.replacementETT.rounds))),
-    ∃ (S : HierarchyReplacementPresentation G k e0 input T phi ett base C ctx), (
-    ∀ v ∈ TreeSequenceVertexSet (TreeSequencePrefix T (T.length - (1 : ℕ))
-        (Decidable.byContradiction fun (a : ¬(1 : ℕ) ≤ T.length - (1 : ℕ)) =>
-    by omega
-    ) (Decidable.byContradiction fun (a : ¬T.length - (1 : ℕ) ≤ T.length) =>
-    by omega
-    ) : TreeSequence G e0), MissingColors G S.coloring v = MissingColors G R.coloring v) ∧ (
-    ∀ (t : Fin T.length), (HierarchyStarredStage C.hierarchy (Fin.last C.hierarchy.dividerCount) :
-        TreeSequence G e0).length ≤ (↑t : ℕ) → (↑t : ℕ) < X.length → S.coloring (T.edge t) =
-        R.coloring (T.edge t)) ∧ (a_bound_0 ∈ MissingColors G R.coloring (T.vertex (Fin.last
-        T.length)) → b ∈ MissingColors G S.coloring (T.vertex (Fin.last T.length))) ∧ (b ∈
-        MissingColors G R.coloring (T.vertex (Fin.last T.length)) → a_bound_0 ∈ MissingColors G
-        S.coloring (T.vertex (Fin.last T.length))))) (_ : (
-    ∀ (R S : HierarchyReplacementPresentation G k e0 input T phi ett base C ctx),
-    ∀ eta ∈ HierarchyStoredColorsAt R.counterexample.hierarchy (Fin.last
+        R.corresponding.replacementETT.rounds))), ∃ (S : HierarchyReplacementPresentation G k e0
+        input T phi ett base C ctx), (∀ v ∈ TreeSequenceVertexSet (TreeSequencePrefix T (T.length
+        - (1 : ℕ)) (by omega) (by omega) : TreeSequence G e0), MissingColors G S.coloring v =
+        MissingColors G R.coloring v) ∧ (∀ (t : Fin T.length), (HierarchyStarredStage C.hierarchy
+        (Fin.last C.hierarchy.dividerCount) : TreeSequence G e0).length ≤ (↑t : ℕ) → (↑t : ℕ) <
+        X.length → S.coloring (T.edge t) = R.coloring (T.edge t)) ∧ (a_bound_0 ∈ MissingColors G
+        R.coloring (T.vertex (Fin.last T.length)) → b ∈ MissingColors G S.coloring (T.vertex
+        (Fin.last T.length))) ∧ (b ∈ MissingColors G R.coloring (T.vertex (Fin.last T.length)) →
+        a_bound_0 ∈ MissingColors G S.coloring (T.vertex (Fin.last T.length)))))
+      (_ : (∀ (R S : HierarchyReplacementPresentation G k e0 input T phi ett base C ctx), ∀ eta ∈
+        HierarchyStoredColorsAt R.counterexample.hierarchy (Fin.last
         R.counterexample.hierarchy.dividerCount), eta ∈ HierarchyStoredColorsAt
         S.counterexample.hierarchy (Fin.last S.counterexample.hierarchy.dividerCount) ∧
         R.counterexample.good.gamma (Fin.last R.counterexample.hierarchy.dividerCount) eta =
-        S.counterexample.good.gamma (Fin.last S.counterexample.hierarchy.dividerCount) eta)) (_ :
-        (
-    ∀ (R : HierarchyReplacementPresentation G k e0 input T phi ett base C ctx) (eta a_bound_1 :
-        Fin k) (_ : eta ∈ HierarchyStoredColorsAt R.counterexample.hierarchy (Fin.last
+        S.counterexample.good.gamma (Fin.last S.counterexample.hierarchy.dividerCount) eta))
+      (_ : (∀ (R : HierarchyReplacementPresentation G k e0 input T phi ett base C ctx) (eta
+        a_bound_1 : Fin k) (_ : eta ∈ HierarchyStoredColorsAt R.counterexample.hierarchy (Fin.last
         R.counterexample.hierarchy.dividerCount)) (_ : a_bound_1 ∈ R.counterexample.good.gamma
         (Fin.last R.counterexample.hierarchy.dividerCount) eta) (t : Fin T.length) (_ :
         (HierarchyStarredStage C.hierarchy (Fin.last C.hierarchy.dividerCount) : TreeSequence G
         e0).length ≤ (↑t : ℕ)) (_ : (↑t : ℕ) < (↑(HierarchyFirstMissingPosition R.coloring T eta)
-        : ℕ)), R.coloring (T.edge t) ≠ some a_bound_1)) (_ : (
-    ∀ (R : HierarchyReplacementPresentation G k e0 input T phi ett base C ctx) (j : ℕ) (_ : (1 :
-        ℕ) ≤ j) (_ : j < T.length - (HierarchyStarredStage C.hierarchy (Fin.last
-        C.hierarchy.dividerCount) : TreeSequence G e0).length),
-    ∀ c ∈ MissingColors G R.coloring ((HierarchyFullTailPrefix C j).vertex (Fin.last
-        (HierarchyFullTailPrefix C j).length)),
-    ∀ (t : Fin T.length), (HierarchyStarredStage C.hierarchy (Fin.last C.hierarchy.dividerCount) :
-        TreeSequence G e0).length ≤ (↑t : ℕ) → (↑t : ℕ) < (HierarchyStarredStage C.hierarchy
+        : ℕ)), R.coloring (T.edge t) ≠ some a_bound_1))
+      (_ : (∀ (R : HierarchyReplacementPresentation G k e0 input T phi ett base C ctx) (j : ℕ) (_
+        : (1 : ℕ) ≤ j) (_ : j < T.length - (HierarchyStarredStage C.hierarchy (Fin.last
+        C.hierarchy.dividerCount) : TreeSequence G e0).length), ∀ c ∈ MissingColors G R.coloring
+        ((HierarchyFullTailPrefix C j).vertex (Fin.last (HierarchyFullTailPrefix C j).length)), ∀
+        (t : Fin T.length), (HierarchyStarredStage C.hierarchy (Fin.last C.hierarchy.dividerCount)
+        : TreeSequence G e0).length ≤ (↑t : ℕ) → (↑t : ℕ) < (HierarchyStarredStage C.hierarchy
         (Fin.last C.hierarchy.dividerCount) : TreeSequence G e0).length + j → R.coloring (T.edge
         t) = some c → TreeIncidentEdge (R.corresponding.replacementETT.series.data.tree (Fin.last
         R.corresponding.replacementETT.rounds).castSucc) (T.edge t) ∧ c ∈ TashkinovStoredColors
         R.corresponding.replacementETT.series.data (Fin.last
-        R.corresponding.replacementETT.rounds))) (_ : (
-    ∀ (t : Fin T.length) (_ : (HierarchyStarredStage C.hierarchy (Fin.last
+        R.corresponding.replacementETT.rounds)))
+      (_ : (∀ (t : Fin T.length) (_ : (HierarchyStarredStage C.hierarchy (Fin.last
         C.hierarchy.dividerCount) : TreeSequence G e0).length + HierarchyPathNumber C.hierarchy ≤
-        (↑t : ℕ)), G.ends (T.edge t) = s(T.vertex t.castSucc, T.vertex t.succ))) (_ : (
-    ∀ (R : HierarchyReplacementPresentation G k e0 input T phi ett base C ctx),
-    ∀ eta ∈ HierarchyStoredColorsAt R.counterexample.hierarchy (Fin.last
-        R.counterexample.hierarchy.dividerCount),
-    ∀ (f : E),
-    ∃ a_bound_2 ∈ R.counterexample.good.gamma (Fin.last R.counterexample.hierarchy.dividerCount)
-        eta, R.coloring f ≠ some a_bound_2)) (m : ℕ) (_ : (1 : ℕ) ≤ m) (_ : m <
-        HierarchyFullTailLength C - (1 : ℕ)) (P : HierarchyReplacementPresentation G k e0 input T
-        phi ett base C ctx),
-    ∀ alpha ∈ MissingColors G P.coloring ((HierarchyFullTailPrefix C m).vertex (Fin.last
-        (HierarchyFullTailPrefix C m).length)), alpha ∈ MissingColors G P.coloring (T.vertex
-        (Fin.last T.length)) → alpha ∈ HierarchyStoredColorsAt P.counterexample.hierarchy
-        (Fin.last P.counterexample.hierarchy.dividerCount) → m + (1 : ℕ) ∈
-        HierarchyEligibleCommonMissingIndices G k e0 input T phi ett base C ctx := by
+        (↑t : ℕ)), G.ends (T.edge t) = s(T.vertex t.castSucc, T.vertex t.succ)))
+      (_ : (∀ (R : HierarchyReplacementPresentation G k e0 input T phi ett base C ctx), ∀ eta ∈
+        HierarchyStoredColorsAt R.counterexample.hierarchy (Fin.last
+        R.counterexample.hierarchy.dividerCount), ∀ (f : E), ∃ a_bound_2 ∈
+        R.counterexample.good.gamma (Fin.last R.counterexample.hierarchy.dividerCount) eta,
+        R.coloring f ≠ some a_bound_2)) (m : ℕ) (_ : (1 : ℕ) ≤ m)
+      (_ : m < HierarchyFullTailLength C - (1 : ℕ))
+      (P : HierarchyReplacementPresentation G k e0 input T phi ett base C ctx),
+    ∀ alpha ∈ MissingColors G P.coloring
+      ((HierarchyFullTailPrefix C m).vertex (Fin.last (HierarchyFullTailPrefix C m).length)),
+    alpha ∈ MissingColors G P.coloring (T.vertex (Fin.last T.length)) →
+    alpha ∈ HierarchyStoredColorsAt P.counterexample.hierarchy (Fin.last
+      P.counterexample.hierarchy.dividerCount) →
+    m + (1 : ℕ) ∈ HierarchyEligibleCommonMissingIndices G k e0 input T phi ett base C ctx := by
   classical
   intro V E _ _ _ _ G k e0 input T phi ett base C ctx hsituation hvertexMissing i P alpha common
   set A : TreeSequence G e0 := HierarchyStarredStage C.hierarchy (Fin.last C.hierarchy.dividerCount)

@@ -55,18 +55,18 @@ private noncomputable abbrev helperRep474.{u_1, u_2} :
   (C : TreeSequence G e0) →
   (newInput : PartialEdgeColoring E k) →
   (newSeries : TashkinovSeries G k ett.rounds e0 newInput) →
-  (1 : ℕ) ≤ ett.1 →
+  (1 : ℕ) ≤ ett.rounds →
   TreeSequenceInitialSegment
       (newSeries.data.tree
-        (⟨ett.1, by omega⟩ : Fin (ett.1 + (2 : ℕ))))
+        (⟨ett.rounds, by omega⟩ : Fin (ett.rounds + (2 : ℕ))))
       C →
   (newSeries.data.tree
-          (⟨ett.1, by omega⟩ :
-            Fin (ett.1 + (2 : ℕ)))).length <
+          (⟨ett.rounds, by omega⟩ :
+            Fin (ett.rounds + (2 : ℕ)))).length <
       C.length →
   TreeSequenceInitialSegment C
-      (newSeries.data.tree (Fin.last (ett.1 + (1 : ℕ)))) →
-  mu = newSeries.data.coloring (Fin.last ett.1) →
+      (newSeries.data.tree (Fin.last (ett.rounds + (1 : ℕ)))) →
+  mu = newSeries.data.coloring (Fin.last ett.rounds) →
   ExtendedTashkinovTree G k e0 newInput C mu := by
   classical
   intro V E _ _ _ G k e0 input T phi ett mu C newInput newSeries rp above strict below gen
@@ -94,24 +94,24 @@ private noncomputable abbrev helperBaseC598.{u_1, u_2} :
     ett.series.data.tree (Fin.last ett.rounds).castSucc;
   (newInput : PartialEdgeColoring E k) →
   (newSeries : TashkinovSeries G k ett.rounds e0 newInput) →
-  (rp : (1 : ℕ) ≤ ett.1) →
+  (rp : (1 : ℕ) ≤ ett.rounds) →
   (above :
       TreeSequenceInitialSegment
         (newSeries.data.tree
-          (⟨ett.1, by omega⟩ : Fin (ett.1 + (2 : ℕ))))
+          (⟨ett.rounds, by omega⟩ : Fin (ett.rounds + (2 : ℕ))))
         C) →
   (strict :
       (newSeries.data.tree
-            (⟨ett.1, by omega⟩ :
-              Fin (ett.1 + (2 : ℕ)))).length <
+            (⟨ett.rounds, by omega⟩ :
+              Fin (ett.rounds + (2 : ℕ)))).length <
         C.length) →
   (below :
       TreeSequenceInitialSegment C
         (newSeries.data.tree
-          (Fin.last (ett.1 + (1 : ℕ))))) →
+          (Fin.last (ett.rounds + (1 : ℕ))))) →
   (gen :
       mu =
-        newSeries.data.coloring (Fin.last ett.1)) →
+        newSeries.data.coloring (Fin.last ett.rounds)) →
   let rep :
     ExtendedTashkinovTree G k e0 newInput C mu :=
     helperRep474 G k e0 input T phi ett mu C
@@ -222,29 +222,29 @@ private noncomputable abbrev helperKC712.{u_1, u_2} :
   (newSeries :
       TashkinovSeries G k ett.rounds e0
         newInput) →
-  (rp : (1 : ℕ) ≤ ett.1) →
+  (rp : (1 : ℕ) ≤ ett.rounds) →
   (above :
       TreeSequenceInitialSegment
         (newSeries.data.tree
-          (⟨ett.1, by omega⟩ :
-            Fin (ett.1 + (2 : ℕ))))
+          (⟨ett.rounds, by omega⟩ :
+            Fin (ett.rounds + (2 : ℕ))))
         C) →
   (strict :
       (newSeries.data.tree
-            (⟨ett.1, by omega⟩ :
+            (⟨ett.rounds, by omega⟩ :
               Fin
-                (ett.1 +
+                (ett.rounds +
                   (2 : ℕ)))).length <
         C.length) →
   (below :
       TreeSequenceInitialSegment C
         (newSeries.data.tree
           (Fin.last
-            (ett.1 + (1 : ℕ))))) →
+            (ett.rounds + (1 : ℕ))))) →
   (gen :
       mu =
         newSeries.data.coloring
-          (Fin.last ett.1)) →
+          (Fin.last ett.rounds)) →
   let rep :
     ExtendedTashkinovTree G k e0
       newInput C mu :=

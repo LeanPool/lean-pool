@@ -578,7 +578,8 @@ private noncomputable abbrev helperGoodW888.{u_1, u_2} :
           apply Fin.ext
           simp [hlast, hcountW, d]
         exact refreshedLast_uniqueRefresh (HW := HW) (gammaW := gammaW) good helem heta hg1 hg2
-          starToU gammaNewEta gammaNewOther newStored hstageU hnext (by rw [hprev]; exact starredCopy (Fin.last d))
+          starToU gammaNewEta gammaNewOther newStored hstageU hnext
+          (by rw [hprev]; exact starredCopy (Fin.last d))
           (fun theta => by rw [hprev]; exact gammaCopy (Fin.last d) theta)
     parallelBase := by
       refine refreshed_parallelBase (HW := HW) (gammaW := gammaW) good hcore hclosure

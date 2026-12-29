@@ -551,7 +551,7 @@ private abbrev RevisitingCertificateTransportContinuation.{u_1, u_2}
   (∀ (phi psi : PartialEdgeColoring E k) (hphi : phi = psi) (P : (TwoColorIncidenceGraph G psi
     gamma delta).Walk (Sum.inr edge) (Sum.inl returnVertex)) (z : V ⊕ E), z ∈ (castReturnWalk phi
     psi hphi P).support ↔ z ∈ P.support) →
-  let castCycle : (phi psi : PartialEdgeColoring E k) → phi = psi → TwoColorCycle G psi gamma
+  let _castCycle : (phi psi : PartialEdgeColoring E k) → phi = psi → TwoColorCycle G psi gamma
     delta → TwoColorCycle G phi gamma delta := fun (phi psi : PartialEdgeColoring E k) (hphi : phi
     = psi) (C : TwoColorCycle G psi gamma delta) ↦ Eq.ndrec (motive := fun (psi :
     PartialEdgeColoring E k) ↦ TwoColorCycle G psi gamma delta → TwoColorCycle G phi gamma delta)
