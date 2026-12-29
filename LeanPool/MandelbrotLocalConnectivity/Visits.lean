@@ -2341,7 +2341,7 @@ theorem passageHyp (hC : 0 < C) (hS : Schottky) :
           (by rw [norm_mul, Complex.norm_natCast]; push_cast; linarith)).1
     rw [comp_e, sub_ne_zero]
     intro h4
-    have hi := p.2.2
+    have hi := p.2.isLt
     have h5 :=
       h3
         (show J * p.1.n + nx p.1 p.2 ∈ Iic ((J + 1) * p.1.n) by
@@ -2382,7 +2382,7 @@ theorem passageHyp (hC : 0 < C) (hS : Schottky) :
           exact h2.le)
     have h2 := h p.1 hk J ((le_max_left _ _).trans hJ) s hs j hj hjJ
     refine ⟨?_, ?_⟩
-    · have h3 := h2 p.2 p.2.2.le
+    · have h3 := h2 p.2 p.2.isLt.le
       rw [vis_uu _ hsr] at h3
       rw [comp_u]; exact h3
     · have h3 := h2 (nx p.1 p.2) (nx_lt _ _).le

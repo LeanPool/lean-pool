@@ -60,10 +60,10 @@ theorem Hole_Ct (R : Frame F x₀ K n) {m : ℕ} (hm : m ≤ n) : Hole R (Ct R m
   ext x; constructor
   · rintro ⟨h1, h2⟩
     obtain ⟨Y, ⟨y, hy, hym⟩, hxY⟩ := mem_iUnion₂.1 h2
-    have h3 : IsConnected (Y.1.2 ∩ Tn F K n) := by
-      rw [disk_comp Y hy]; exact (level R.dbl R.cyc R.nbds Y.1.1 n y (disk_over Y hy)).2
+    have h3 : IsConnected (Y.val.2 ∩ Tn F K n) := by
+      rw [disk_comp Y hy]; exact (level R.dbl R.cyc R.nbds Y.val.1 n y (disk_over Y hy)).2
     obtain ⟨j, hj⟩ := mem_iUnion.1 (hym : F^[m] y ∈ ⋃ i, K i)
-    have h4 : F^[m] '' (Y.1.2 ∩ Tn F K n) ⊆ Tn F K (n - m) :=
+    have h4 : F^[m] '' (Y.val.2 ∩ Tn F K n) ⊆ Tn F K (n - m) :=
       by
       rintro _ ⟨z, hz, rfl⟩
       change F^[n - m] (F^[m] z) ∈ ⋃ i, K i
@@ -76,7 +76,7 @@ theorem Hole_Ct (R : Frame F x₀ K n) {m : ℕ} (hm : m ≤ n) : Hole R (Ct R m
     have h2 := Tn_mono R hm h1
     obtain ⟨i, hi⟩ := mem_iUnion.1 (h2 : F^[n] x ∈ ⋃ i, K i)
     have h3 := R.nbds.sub i hi
-    have h4 : x ∈ (R.disk i x h3).1.2 := mem_connectedComponentIn (F := F^[n] ⁻¹' R.W i) h3
+    have h4 : x ∈ (R.disk i x h3).val.2 := mem_connectedComponentIn (F := F^[n] ⁻¹' R.W i) h3
     exact ⟨h2, mem_iUnion₂.2 ⟨R.disk i x h3, ⟨x, h4, h1⟩, h4⟩⟩
 
 omit [NeZero p] in
@@ -303,7 +303,7 @@ lemma zend_spec {ℓ : Fin D.m × ℝ} (hℓ : ℓ ∈ Z.L) {j : ℕ} (hj : j < 
   classical
   have h1 : fin Z ℓ j = Y := by unfold fin; rw [hY]; rfl
   have h2 :
-    ∃ z ∈ S (h (fin Z ℓ j).1.1), z.im = t ∧ Z.Q (fin Z ℓ j) z = lp D.qh (ℓ, Z.d ℓ j) :=
+    ∃ z ∈ S (h (fin Z ℓ j).val.1), z.im = t ∧ Z.Q (fin Z ℓ j) z = lp D.qh (ℓ, Z.d ℓ j) :=
     by
     rw [h1]
     refine

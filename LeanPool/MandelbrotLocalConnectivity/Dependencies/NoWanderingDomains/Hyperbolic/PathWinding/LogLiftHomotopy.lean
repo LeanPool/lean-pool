@@ -421,7 +421,7 @@ theorem continuous_log_lift_of_continuous_ne_zero_Icc
       ∀ t ∈ Set.Icc a b, Complex.exp (L t) = u t := by
   let retract : ℝ → ℝ := fun t => Set.projIcc a b hab t
   have hcont : Continuous retract := continuous_subtypeVal.comp continuous_projIcc
-  have hmem (t : ℝ) : retract t ∈ Set.Icc a b := (Set.projIcc a b hab t).2
+  have hmem (t : ℝ) : retract t ∈ Set.Icc a b := (Set.projIcc a b hab t).property
   have hu : Continuous (u ∘ retract) :=
     continuousOn_univ.mp (hu_cont.comp hcont.continuousOn (fun t _ => hmem t))
   obtain ⟨L, hLc, hL⟩ := continuous_log_of_ne_zero 0 hu (fun t => hu_ne _ (hmem t))
@@ -444,7 +444,7 @@ theorem continuous_log_lift_param_of_continuous_ne_zero
     continuous_subtypeVal.comp continuous_projIcc
   have hcont : Continuous retract := hleft.prodMap hright
   have hmem (p : ℝ × ℝ) : retract p ∈ Set.Icc a b ×ˢ Set.Icc c d :=
-    ⟨(Set.projIcc a b hab p.1).2, (Set.projIcc c d hcd p.2).2⟩
+    ⟨(Set.projIcc a b hab p.1).property, (Set.projIcc c d hcd p.2).property⟩
   have hu : Continuous (Function.uncurry u ∘ retract) :=
     continuousOn_univ.mp (hu_cont.comp hcont.continuousOn (fun p _ => hmem p))
   obtain ⟨L, hLc, hL⟩ :=

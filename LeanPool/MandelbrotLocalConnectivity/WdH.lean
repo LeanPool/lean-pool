@@ -58,7 +58,7 @@ theorem exists_lvs {c : M} {b : ℕ} (hs : Wr.SatFrom 0 c)
     (hF : TuningData.FeigType (renPeriods c) b) : ∃ n t t' ρ y, Lvs b c n t t' ρ y :=
   by
   obtain ⟨n, t, t', ρ, y, h1, h2, h3, h4⟩ := exists_chain_feig hs hF
-  exact ⟨n, t, t', ρ, y, c.2, h1, h2, h3, h4⟩
+  exact ⟨n, t, t', ρ, y, c.property, h1, h2, h3, h4⟩
 
 /-- `w` is the width at level `l` -/
 def Wat (c : ℂ) (n : ℕ → ℕ) (l : ℕ) (w : ℝ) : Prop :=
@@ -70,7 +70,7 @@ include H
 
 lemma Lvs.zero : n 0 = 1 := (H.ch 1 le_rfl).zero
 lemma Lvs.pos (l : ℕ) : 0 < n l :=
-  Nat.pos_of_ne_zero (chain_pos (H.ch (l + 1) (by omega)) (Nat.lt_succ_self l)).1
+  Nat.pos_of_ne_zero (chain_pos (H.ch (l + 1) (by omega)) (Nat.lt_succ_self l)).out
 lemma Lvs.dvd {j l : ℕ} (h : j ≤ l) : n j ∣ n l :=
   chain_dvd (H.ch (l + 1) (by omega)) h (Nat.le_succ l)
 

@@ -144,22 +144,22 @@ theorem lev {W' : ZMod p → Set ℂ} (N : Nbds (K 0) W') (i : ZMod p) :
 the preimage of `K 0 i` in a disk over `B_i`: connected and not empty. (In place of
 `Surf.Frame.comp`.)
 -/
-lemma Disk.core_conn (Y : R.Disk) : IsConnected (Y.1.2 ∩ ft F 0 n ⁻¹' K 0 Y.1.1) :=
+lemma Disk.core_conn (Y : R.Disk) : IsConnected (Y.val.2 ∩ ft F 0 n ⁻¹' K 0 Y.val.1) :=
   by
-  obtain ⟨z, hz, h⟩ := Y.2
+  obtain ⟨z, hz, h⟩ := Y.property
   rw [← h]
   exact (R.lev R.nbds _ n z hz).2
 
 /-- **The combinatorics does not depend on the disks.** Compare `Surf.Frame.disk_indep`. -/
 theorem disk_indep {W' : ZMod p → Set ℂ} (N : Nbds (K 0) W') (hW : ∀ i, W' i ⊆ R.W i)
     (Y : R.Disk) :
-    (∃ z ∈ Y.1.2, ft F 0 n z ∈ W' Y.1.1) ∧
-      ∀ z ∈ Y.1.2,
-        ∀ w ∈ Y.1.2,
-          ft F 0 n z ∈ W' Y.1.1 →
-            ft F 0 n w ∈ W' Y.1.1 →
-              connectedComponentIn (ft F 0 n ⁻¹' W' Y.1.1) z =
-                connectedComponentIn (ft F 0 n ⁻¹' W' Y.1.1) w :=
+    (∃ z ∈ Y.val.2, ft F 0 n z ∈ W' Y.val.1) ∧
+      ∀ z ∈ Y.val.2,
+        ∀ w ∈ Y.val.2,
+          ft F 0 n z ∈ W' Y.val.1 →
+            ft F 0 n w ∈ W' Y.val.1 →
+              connectedComponentIn (ft F 0 n ⁻¹' W' Y.val.1) z =
+                connectedComponentIn (ft F 0 n ⁻¹' W' Y.val.1) w :=
   by
   have hc := Y.core_conn R
   obtain ⟨⟨i, D⟩, u, hu, h⟩ := Y

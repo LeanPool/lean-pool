@@ -400,7 +400,7 @@ theorem smallReturns [T.Quarter] (hU : MLC.FinOrb.CuspUniformization) (hS : Scho
     obtain ⟨D', D, h7, -, -⟩ := hD w hw _ ho
     have H := h7.self_of_nhds
     have hcop : T.comp (w ++ [i]) t = T.comp w (T.τ i t) := Prim.comp_snoc w i t
-    have hb := hΦ _ (T.comp (w ++ [i]) t).2
+    have hb := hΦ _ (T.comp (w ++ [i]) t).property
     rw [hcop] at h2 h3 h4 h6 hb ⊢
     rw [ell_eq, crits_eq]
     exact smallJulia_of hU hS hJI hR H (wordPeriod_pos w) one_pos (S.zero_mem _ _ ho)
@@ -422,7 +422,7 @@ theorem smallReturns [T.Quarter] (hU : MLC.FinOrb.CuspUniformization) (hS : Scho
     have H := h7.self_of_nhds
     have hcop : T.comp (v ++ [j] ++ [i]) t = T.comp v (T.τ j (T.τ i t)) := by rw [Prim.comp_snoc,
         Prim.comp_snoc]
-    have hb := hΦ _ (T.comp (v ++ [j] ++ [i]) t).2
+    have hb := hΦ _ (T.comp (v ++ [j] ++ [i]) t).property
     rw [Prim.wordPeriod_snoc] at h2 h3 h6
     rw [hcop] at h2 h3 h4 h6 hb ⊢
     rw [ell_eq, crits_eq]

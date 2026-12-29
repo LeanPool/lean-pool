@@ -289,7 +289,7 @@ lemma hasWeakType_czOperator_beurling_one {r : ℝ} (hr : 0 < r) :
   have hgBFS : ∀ k, BoundedFiniteSupport (⇑(g k)) volume := by
     intro k
     refine ⟨(g k).memLp_top volume, ?_⟩
-    exact (g k).measure_support_lt_top_of_memLp (hgmem k) one_ne_zero ENNReal.one_ne_top
+    exact (g k).measure_support_lt_top_of_memLp (hgmem k) ENNReal.one_ne_top
   -- `‖f - gₖ‖₁ → 0`.
   have htend0 : Tendsto (fun k => eLpNorm (f - ⇑(g k)) 1 volume) atTop (𝓝 0) := by
     have hinv0 : Tendsto (fun k : ℕ => (((k : ℝ≥0∞) + 1))⁻¹) atTop (𝓝 0) := by
@@ -647,7 +647,8 @@ private lemma exists_eLpNorm_simpleNontangential_beurling_boundedFiniteSupport
         (ENNReal.mul_lt_top ENNReal.coe_lt_top hgLp.eLpNorm_lt_top)
     -- Strong-type bounds for the maximal functions.
     have hgmf_g := (hgmf g (by rw [hpnn_coe]; exact hgLp.eLpNorm_lt_top)).2
-    have hgmf_czg := (hgmf (czOperator beurlingKernel r g) (by rw [hpnn_coe]; exact hczLp.eLpNorm_lt_top)).2
+    have hgmf_czg := (hgmf (czOperator beurlingKernel r g)
+        (by rw [hpnn_coe]; exact hczLp.eLpNorm_lt_top)).2
     rw [hpnn_coe] at hgmf_g hgmf_czg
     -- Measurability for `eLpNorm_add_le`.
     have hm_czg : AEStronglyMeasurable

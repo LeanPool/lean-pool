@@ -106,26 +106,27 @@ theorem lift_htp {B X : Set ℂ} {p : ℂ → ℂ} (h : Cv B X p) (hX : IsOpen X
   by
   classical
   have hmem : ∀ x : unitInterval × B, (((x.1 : ℝ), p x.2) : ℝ × ℂ) ∈ Icc (0 : ℝ) 1 ×ˢ X :=
-    fun x => ⟨x.1.2, h.maps x.2.2⟩
+    fun x => ⟨x.1.property, h.maps x.2.property⟩
   have hpc : Continuous fun u : B => p u :=
-    h.diff.continuousOn.comp_continuous continuous_subtypeVal fun u => u.2
+    h.diff.continuousOn.comp_continuous continuous_subtypeVal fun u => u.property
   have hc : Continuous fun x : unitInterval × B => A x.1 (p x.2) :=
     hA.comp_continuous (f := fun x : unitInterval × B => (((x.1 : ℝ), p x.2) : ℝ × ℂ))
       ((continuous_subtypeVal.comp continuous_fst).prodMk (hpc.comp continuous_snd)) hmem
   obtain ⟨G, g1, g2, g3, g4⟩ :=
-    h.lift_param hX hc (fun x => hm _ x.1.2 _ (h.maps x.2.2)) (f := fun u : B => (u : ℂ))
-      continuous_subtypeVal (fun u => u.2) (fun u => (h0 _ (h.maps u.2)).symm)
+    h.lift_param hX hc (fun x => hm _ x.1.property _ (h.maps x.2.property)) (f :=
+        fun u : B => (u : ℂ))
+      continuous_subtypeVal (fun u => u.property) (fun u => (h0 _ (h.maps u.property)).symm)
   let L : ℝ → ℂ → ℂ := fun t u =>
     if hx : t ∈ Icc (0 : ℝ) 1 ∧ u ∈ B then G (⟨t, hx.1⟩, ⟨u, hx.2⟩) else 0
   have hL : ∀ t (ht : t ∈ Icc (0 : ℝ) 1) u (hu : u ∈ B), L t u = G (⟨t, ht⟩, ⟨u, hu⟩) :=
     fun t ht u hu => dite_eq_left ⟨ht, hu⟩
   refine ⟨L, fun t ht => ?_, fun u hu => ?_, fun t ht u hu => ?_, fun u hu => ?_⟩
   · rw [continuousOn_iff_continuous_domRestrict]
-    have : B.domRestrict (L t) = fun y => G (⟨t, ht⟩, y) := funext fun y => hL t ht y y.2
+    have : B.domRestrict (L t) = fun y => G (⟨t, ht⟩, y) := funext fun y => hL t ht y y.property
     rw [this]; exact g1.comp (Continuous.prodMk_right (⟨t, ht⟩ : unitInterval))
   · rw [continuousOn_iff_continuous_domRestrict]
     have : (Icc (0 : ℝ) 1).domRestrict (fun t => L t u) = fun t => G (t, ⟨u, hu⟩) :=
-      funext fun t => hL t t.2 u hu
+      funext fun t => hL t t.property u hu
     rw [this]; exact g1.comp (Continuous.prodMk_left _)
   · rw [hL t ht u hu]; exact ⟨g2 _, g3 _⟩
   · rw [hL 0 ⟨le_rfl, zero_le_one⟩ u hu]; exact g4 ⟨u, hu⟩

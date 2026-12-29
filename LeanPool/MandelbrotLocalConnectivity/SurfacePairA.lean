@@ -137,7 +137,7 @@ lemma lift_sc {T : Type*} [TopologicalSpace T] [SimplyConnectedSpace T]
     C.cov.existsUnique_continuousMap_lifts
       (⟨fun x => ⟨f x, hm x⟩, by fun_prop⟩ : C(T, ↥(V \ A))) x₀ ⟨z, hz⟩ (Subtype.ext he)
   exact
-    ⟨fun x => g x, by fun_prop, fun x => (g x).2, fun x =>
+    ⟨fun x => g x, by fun_prop, fun x => (g x).property, fun x =>
       congrArg Subtype.val (congrFun g2 x), congrArg Subtype.val g1⟩
 
 /-- lifts are unique -/
@@ -148,9 +148,9 @@ lemma uniq {T : Type*} [TopologicalSpace T] {s : Set T} (hs : IsPreconnected s)
   by
   have : PreconnectedSpace s := Subtype.preconnectedSpace hs
   have h1 :=
-    C.cov.eq_of_comp_eq (g₁ := fun x : s => (⟨f x, hfm x x.2⟩ : S h)) (g₂ := fun x : s =>
-      (⟨g x, hgm x x.2⟩ : S h)) (by exact hf.domRestrict.subtype_mk _)
-      (by exact hg.domRestrict.subtype_mk _) (funext fun x => Subtype.ext (he x x.2))
+    C.cov.eq_of_comp_eq (g₁ := fun x : s => (⟨f x, hfm x x.property⟩ : S h)) (g₂ := fun x : s =>
+      (⟨g x, hgm x x.property⟩ : S h)) (by exact hf.domRestrict.subtype_mk _)
+      (by exact hg.domRestrict.subtype_mk _) (funext fun x => Subtype.ext (he x x.property))
       ⟨x₀, hx⟩ (Subtype.ext h0)
   exact fun x hx => congrArg Subtype.val (congrFun h1 ⟨x, hx⟩)
 
@@ -162,7 +162,7 @@ lemma exists_lf {γ : ℝ → ℂ} (hγ : ContinuousOn γ (Ioo 0 1))
   have : ContractibleSpace (Ioo (0 : ℝ) 1) := (convex_Ioo 0 1).contractibleSpace ⟨u₀, hu⟩
   have : LocallyPathConnectedSpace (Ioo (0 : ℝ) 1) := isOpen_Ioo.locallyPathConnectedSpace
   obtain ⟨g, g1, g2, g3, g4⟩ :=
-    C.lift_sc (f := fun u : Ioo (0 : ℝ) 1 => γ u) hγ.domRestrict (fun u => hm u u.2)
+    C.lift_sc (f := fun u : Ioo (0 : ℝ) 1 => γ u) hγ.domRestrict (fun u => hm u u.property)
       ⟨u₀, hu⟩ hz he
   have e :
     ∀ u (hu : u ∈ Ioo (0 : ℝ) 1),
@@ -171,7 +171,7 @@ lemma exists_lf {γ : ℝ → ℂ} (hγ : ContinuousOn γ (Ioo 0 1))
   refine
     ⟨fun u => if hu : u ∈ Ioo (0 : ℝ) 1 then g ⟨u, hu⟩ else 0,
       ⟨?_, fun u hu => ?_, fun u hu => ?_⟩, ?_⟩
-  · rw [continuousOn_iff_continuous_domRestrict]; exact g1.congr fun u => (e u u.2).symm
+  · rw [continuousOn_iff_continuous_domRestrict]; exact g1.congr fun u => (e u u.property).symm
   · rw [e u hu]; exact g2 _
   · rw [e u hu]; exact g3 _
   · dsimp only; rw [e u₀ hu]; exact g4
@@ -186,16 +186,16 @@ theorem lift_htp {H : ℝ × ℝ → ℂ} (hH : ContinuousOn H (Icc 0 1 ×ˢ Ioo
           ∀ u ∈ Ioo (0 : ℝ) 1, Φ (0, u) = φ u :=
   by
   let H' : C(I × Ioo (0 : ℝ) 1, ↥(V \ A)) :=
-    ⟨fun q => ⟨H (q.1, q.2), hm _ q.1.2 _ q.2.2⟩,
+    ⟨fun q => ⟨H (q.1, q.2), hm _ q.1.property _ q.2.property⟩,
       by
       refine Continuous.subtype_mk ?_ _
       exact
         hH.comp_continuous (f := fun q : I × Ioo (0 : ℝ) 1 => ((q.1 : ℝ), (q.2 : ℝ)))
-          (by fun_prop) fun q => ⟨q.1.2, q.2.2⟩⟩
+          (by fun_prop) fun q => ⟨q.1.property, q.2.property⟩⟩
   let f' : C(Ioo (0 : ℝ) 1, S h) :=
-    ⟨fun u => ⟨φ u, L.mem u u.2⟩, L.cont.domRestrict.subtype_mk _⟩
+    ⟨fun u => ⟨φ u, L.mem u u.property⟩, L.cont.domRestrict.subtype_mk _⟩
   have h0 : ∀ u, H' (0, u) = (C.maps.restrict G (S h) (V \ A)) (f' u) := fun u =>
-    Subtype.ext (L.eq u u.2).symm
+    Subtype.ext (L.eq u u.property).symm
   set Λ := C.cov.liftHomotopy H' f' h0
   have e :
     ∀ s (hs : s ∈ Icc (0 : ℝ) 1) u (hu : u ∈ Ioo (0 : ℝ) 1),
@@ -214,9 +214,9 @@ theorem lift_htp {H : ℝ × ℝ → ℂ} (hH : ContinuousOn H (Icc 0 1 ×ˢ Ioo
     rw [continuousOn_iff_continuous_domRestrict]
     have h1 :
       Continuous fun q : (Icc (0 : ℝ) 1 ×ˢ Ioo (0 : ℝ) 1 : Set (ℝ × ℝ)) =>
-        (Λ (⟨q.1.1, q.2.1⟩, ⟨q.1.2, q.2.2⟩) : ℂ) :=
+        (Λ (⟨q.val.1, q.property.1⟩, ⟨q.val.2, q.property.2⟩) : ℂ) :=
       by fun_prop
-    exact h1.congr fun q => (e _ q.2.1 _ q.2.2).symm
+    exact h1.congr fun q => (e _ q.property.1 _ q.property.2).symm
   refine
     ⟨_, hc, fun s hs =>
       ⟨hc.comp (f := fun u : ℝ => (s, u)) (by fun_prop) fun u hu => ⟨hs, hu⟩, fun u hu =>
@@ -472,14 +472,14 @@ lemma ACov.exists_chg {z w : ℂ} (hz : z ∈ S h) (hw : w ∈ S h') (he : G' w 
   have : ContractibleSpace (S h) := (Strips.convex_S h).contractibleSpace ⟨z, hz⟩
   have : LocallyPathConnectedSpace (S h) := (isOpen_S h).locallyPathConnectedSpace
   obtain ⟨g, g1, g2, g3, g4⟩ :=
-    C'.lift_sc (f := fun u : S h => G u) C.cont.domRestrict (fun u => C.maps u.2) ⟨z, hz⟩ hw
+    C'.lift_sc (f := fun u : S h => G u) C.cont.domRestrict (fun u => C.maps u.property) ⟨z, hz⟩ hw
       he
   have e : ∀ u (hu : u ∈ S h), (if hu : u ∈ S h then g ⟨u, hu⟩ else 0) = g ⟨u, hu⟩ :=
     fun u hu => dite_eq_left hu
   refine
     ⟨fun u => if hu : u ∈ S h then g ⟨u, hu⟩ else 0, ⟨?_, fun u hu => ?_, fun u hu => ?_⟩,
       ?_⟩
-  · rw [continuousOn_iff_continuous_domRestrict]; exact g1.congr fun u => (e u u.2).symm
+  · rw [continuousOn_iff_continuous_domRestrict]; exact g1.congr fun u => (e u u.property).symm
   · rw [e u hu]; exact g2 _
   · rw [e u hu]; exact g3 _
   · dsimp only; rw [e z hz]; exact g4

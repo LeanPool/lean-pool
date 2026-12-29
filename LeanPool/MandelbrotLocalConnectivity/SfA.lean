@@ -105,8 +105,8 @@ lemma HGen.homeo {Z : Type} [TopologicalSpace Z] {r : ℕ} (h : HGen r Y) (e : Y
   obtain ⟨_, y, hs⟩ := h
   refine
     ⟨e.surjective.pathConnectedSpace e.continuous, e y,
-      gens_map (Group.Abelianization.map (FundamentalGroup.map (e : C(Y, Z)) y)) ?_ hs⟩
-  have h1 : Surjective (FundamentalGroup.map (e : C(Y, Z)) y) := fun g =>
+      gens_map (Group.Abelianization.map (FundamentalGroup.map e.toContinuousMap y)) ?_ hs⟩
+  have h1 : Surjective (FundamentalGroup.map e.toContinuousMap y) := fun g =>
     by
     obtain ⟨γ, hγ⟩ := Path.Homotopic.Quotient.mk_surjective g.toPath
     refine
@@ -200,7 +200,8 @@ theorem HGen.punct [ChartedSpace ℂ Y] (a : Y) {r : ℕ} (h : HGen r Y) :
     · rintro ⟨⟨w, hw, rfl⟩, h⟩; exact ⟨w, ⟨fun h' => h (congrArg e h'), hw⟩, rfl⟩
   exact
     h.punct_of isClosed_singleton
-      (isPathConnected_compl_singleton_of_one_lt_rank rank_complex a)
+      (TauCeti.isPathConnected_compl_of_finite_of_one_lt_rank rank_complex
+        (finite_singleton a))
       (hDo.mem_nhds haD)
       (gen_homeo (e.homeomorphOfImageSubsetSource hDs h1).symm
         (gen_convex (convex_ball _ _) ⟨_, Metric.mem_ball_self hε⟩))

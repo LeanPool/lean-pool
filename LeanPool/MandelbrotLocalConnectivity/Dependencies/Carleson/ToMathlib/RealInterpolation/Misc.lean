@@ -852,7 +852,7 @@ lemma memLp_truncCompl_of_memLp_top (hf : MemLp f ⊤ μ) (h : μ {x | t < ‖f 
     -- The complement of the truncation vanishes wherever `‖f x‖ₑ ≤ t`.
     by_contra hx'
     have hxt : ‖f x‖ₑ ≤ t := not_lt.mp hx'
-    exact hx (by simp only [bot_eq_false, trnc_false, truncCompl, hxt, if_true, eNorm_zero])
+    exact hx (by simp only [bot_eq_false, trnc_false, truncCompl, hxt, ite_true, eNorm_zero])
   /- TODO: We currently need this annoying extra step because
     we do not have `MeasurableSet {a | t < ‖f a‖ₑ}` in general
     (since f is only aestronglymeasurable).

@@ -357,8 +357,8 @@ theorem outer_filled (F : Filled U 𝒦 K h P (ball 0 1) K' ρ E) :
   · have := F.e_int (hS (Fl.add_one_mem hz)) 1
     rw [← this]; congr 1; push_cast; ring
   · let σ : S h ≃ₜ S h :=
-      { toFun := fun z => ⟨h * I - z, hS z.2⟩
-        invFun := fun z => ⟨h * I - z, hS z.2⟩
+      { toFun := fun z => ⟨h * I - z, hS z.property⟩
+        invFun := fun z => ⟨h * I - z, hS z.property⟩
         left_inv := fun z => Subtype.ext (by simp)
         right_inv := fun z => Subtype.ext (by simp)
         continuous_toFun := by fun_prop

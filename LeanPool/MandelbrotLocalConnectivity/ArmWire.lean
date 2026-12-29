@@ -667,7 +667,7 @@ theorem len_depth {Φ : ℂ → ℂ} (hΦ : Boettcher Z.c Φ) (hray : Z.ray = er
     change Z.Adm (Z.p i (u _))
     rw [hu.lift]
     refine ray_adm ?_
-    have h1 := t.2.1; have h2 := t.2.2
+    have h1 := t.property.1; have h2 := t.property.2
     nlinarith [mul_nonneg h1 hd, mul_nonneg (sub_nonneg.2 h2) hd']
   rw [Short.Dyn.len, Short.Dyn.len, ENNReal.iInf₂_add]
   refine le_iInf₂ fun γ hγ => ?_
@@ -2382,7 +2382,7 @@ theorem loop_quant_pts (hU : Uniformization) (hJI : JordanIndex) (hO : OuterBoun
     hN (hNn P hP) hPo hPb hPc hΓ
     (ι := {i : ℤ // ¬ (G.n : ℤ) ∣ i - 1}) (w := fun i => G.w i)
     (Δ := fun i => {G.w i}) (fun i => G.W_sub _ ⟨i, rfl⟩)
-    (fun i => (G.windData h i.2).gw) (fun i => isPreconnected_singleton)
+    (fun i => (G.windData h i.property).gw) (fun i => isPreconnected_singleton)
     (fun i => rfl)
     (fun i z hz b hb hnear => by
       have hzΔ : z ∈ G.Δ i := by
@@ -2390,10 +2390,10 @@ theorem loop_quant_pts (hU : Uniformization) (hJI : JordanIndex) (hO : OuterBoun
         exact mem_ball_self (div_pos (spacing_pos G.W_finite G.W_nontrivial _) hC0)
       exact hsepc (G.sep hU hC hP hzΔ hb hnear))
     (fun i Φ ℓ hΦ hΦe hℓ hℓe u v b b' hu hv hb hb' e1 e2 hd =>
-      no_winding hJI (G.windData h i.2) (r := 1 / (4 * C)) (by positivity)
+      no_winding hJI (G.windData h i.property) (r := 1 / (4 * C)) (by positivity)
         (by rw [div_le_one (by positivity)]; linarith)
         (fun b hb P hP h0 => G.inj_at_arm hC hb hP h0) hP hΦ hΦe hℓ hℓe
-        (hvar G i i.2 ℓ hℓ hℓe) (by push_cast; exact hcond) hu hv hb hb' e1 e2 hd)
+        (hvar G i i.property ℓ hℓ hℓe) (by push_cast; exact hcond) hu hv hb hb' e1 e2 hd)
   refine ⟨J, j1, j2, j3, j4, j5, j6, j7.trans ?_⟩
   rw [show (4 : ℝ≥0∞) = ENNReal.ofReal 4 by norm_num, ← ENNReal.ofReal_mul (by norm_num)]
   refine ENNReal.ofReal_le_ofReal ?_
@@ -2583,8 +2583,8 @@ theorem sub_closure_Pl {C p : ℝ} {G : ArmLoop.Rays C p} {a b : ℝ} (hc : G.Co
   have := isPreconnected_iff_preconnectedSpace.1 hK
   have hclopen : IsClopen {x : K | (x : ℂ) ∈ closure (G.Pl a b l)} := by
     refine ⟨isClosed_closure.preimage continuous_subtypeVal, isOpen_iff_mem_nhds.2 fun x hx => ?_⟩
-    have h1 := key x x.2 hx
-    rwa [nhdsWithin_eq_map_subtypeVal x.2, eventually_map] at h1
+    have h1 := key x x.property hx
+    rwa [nhdsWithin_eq_map_subtypeVal x.property, eventually_map] at h1
   have huniv := hclopen.eq_univ ⟨⟨G.w 1, hw⟩, subset_closure (h.W.symm.subset rfl).2⟩
   exact fun x hx => (huniv.symm.subset (mem_univ (⟨x, hx⟩ : K)) : _)
 

@@ -169,21 +169,21 @@ lemma exists_push' :
   have hc : IsCoveringMap (B.restrictPreimage Y.G) :=
     (Y.cov.mono fun u hu => Y.off_K hu).isCoveringMap_restrictPreimage
   let H : C(unitInterval × ↥(Y.G ⁻¹' B), B) :=
-    ⟨fun q => ⟨Y.bH q.1 (Y.G q.2), Y.bH_maps q.1.2 q.2.2⟩,
+    ⟨fun q => ⟨Y.bH q.1 (Y.G q.2), Y.bH_maps q.1.property q.2.property⟩,
       by
       refine Continuous.subtype_mk ?_ _
       exact
         Y.bH_cont.comp_continuous (f := fun q : unitInterval × ↥(Y.G ⁻¹' B) =>
-          ((q.1 : ℝ), Y.G q.2)) (by have := Y.cont; fun_prop) fun q => ⟨q.1.2, q.2.2⟩⟩
+          ((q.1 : ℝ), Y.G q.2)) (by have := Y.cont; fun_prop) fun q => ⟨q.1.property, q.2.property⟩⟩
   have hH0 : ∀ a, H (0, a) = B.restrictPreimage Y.G ((ContinuousMap.id _) a) := fun a =>
     Subtype.ext
       (by
         change Y.bH ((0 : unitInterval) : ℝ) (Y.G a) = Y.G a
         by_cases h : ∃ i, Y.G a ∈ Y.V (3 * Y.t) i
         · obtain ⟨i, h1 | ⟨z, hz, e⟩⟩ := h
-          · exact absurd (mem_iUnion.2 ⟨i, h1⟩) a.2.2
-          · rw [← e, Y.bH_low (0 : unitInterval).2 (S_mono Y.t_lt.le hz)]; simp [sq_zero]
-        · push Not at h; exact Y.bH_high (0 : unitInterval).2 h)
+          · exact absurd (mem_iUnion.2 ⟨i, h1⟩) a.property.2
+          · rw [← e, Y.bH_low (0 : unitInterval).property (S_mono Y.t_lt.le hz)]; simp [sq_zero]
+        · push Not at h; exact Y.bH_high (0 : unitInterval).property h)
   exact
     ⟨hc.liftHomotopy H (ContinuousMap.id _) hH0, fun a => hc.liftHomotopy_zero H _ hH0 a,
       fun q => congrArg Subtype.val (congrFun (hc.liftHomotopy_lifts H _ hH0) q)⟩
@@ -221,13 +221,13 @@ theorem exists_push :
   refine
     ⟨R, ?_, fun x hx => by rw [hR _ _ hx, hL0], fun s x hx => by
       rw [hR _ _ hx]
-      exact (L _).2, fun i φ hφ z hz s => ?_, fun x hx h s => ?_⟩
+      exact (L _).property, fun i φ hφ z hz s => ?_, fun x hx h s => ?_⟩
   · rw [continuousOn_iff_continuous_domRestrict]
     have :
       Continuous fun q : ↥((univ : Set unitInterval) ×ˢ Y.Reg) =>
-        (L (q.1.1, ⟨q.1.2, q.2.2⟩) : X) :=
+        (L (q.val.1, ⟨q.val.2, q.property.2⟩) : X) :=
       by fun_prop
-    exact this.congr fun q => (hR _ _ q.2.2).symm
+    exact this.congr fun q => (hR _ _ q.property.2).symm
   · have hz' := Y.S₂ i hz
     have hr : φ z ∈ Y.Reg := by
       change Y.G (φ z) ∈ Y.U \ ⋃ j, Y.K j
@@ -235,10 +235,10 @@ theorem exists_push :
       exact Y.P_maps hz'
     refine key (φ z) hr (fun s => φ (sq Y.t s z)) ?_ ?_ (fun s => ?_) s
     · have c3 : Continuous fun s : unitInterval => sq Y.t s z := by unfold sq ht; fun_prop
-      exact hφ.1.comp_continuous c3 fun s => Y.S₂ i (Y.sq_S s.2 hz)
+      exact hφ.1.comp_continuous c3 fun s => Y.S₂ i (Y.sq_S s.property hz)
     · simp [sq_zero]
-    · rw [hφ.2 _ (Y.S₂ i (Y.sq_S s.2 hz)), hφ.2 z hz', Y.bH_low s.2 hz]
-  · exact key x hx (fun _ => x) continuous_const rfl (fun s => (Y.bH_high s.2 h).symm) s
+    · rw [hφ.2 _ (Y.S₂ i (Y.sq_S s.property hz)), hφ.2 z hz', Y.bH_low s.property hz]
+  · exact key x hx (fun _ => x) continuous_const rfl (fun s => (Y.bH_high s.property h).symm) s
 
 /-- the deformation -/
 def push : unitInterval × X → X := Y.exists_push.choose
@@ -281,8 +281,8 @@ lemma push_S0 {x : X} (hx : x ∈ Y.arch.S ∅) (s : unitInterval) : Y.push (s, 
   · obtain ⟨i, h⟩ := h
     obtain ⟨φ, hφ, z, hz, rfl⟩ := Y.low_Lf (Y.S0_Reg hx) Y.t_lt.le h
     have hz' : z ∈ S Y.t₀ := S_mono Y.t_lt.le hz
-    rw [Y.push_lf hφ hz', Y.lf_S0 hφ (Y.sq_S s.2 hz'), sq_im]
-    exact ht_ge s.2 ((Y.lf_S0 hφ hz').1 hx)
+    rw [Y.push_lf hφ hz', Y.lf_S0 hφ (Y.sq_S s.property hz'), sq_im]
+    exact ht_ge s.property ((Y.lf_S0 hφ hz').1 hx)
   · push Not at h; rwa [Y.push_high (Y.S0_Reg hx) h]
 
 lemma push_one_S0 {x : X} (hx : x ∈ Y.Reg) : Y.push (1, x) ∈ Y.arch.S ∅ := by
@@ -291,7 +291,7 @@ lemma push_one_S0 {x : X} (hx : x ∈ Y.Reg) : Y.push (1, x) ∈ Y.arch.S ∅ :=
   · obtain ⟨i, h⟩ := h
     obtain ⟨φ, hφ, z, hz, rfl⟩ := Y.low_Lf hx Y.t_lt.le h
     have hz' : z ∈ S Y.t₀ := S_mono Y.t_lt.le hz
-    rw [Y.push_lf hφ hz', Y.lf_S0 hφ (Y.sq_S (1 : unitInterval).2 hz'), sq_im]
+    rw [Y.push_lf hφ hz', Y.lf_S0 hφ (Y.sq_S (1 : unitInterval).property hz'), sq_im]
     exact ht_one_ge _ _
   · push Not at h; rw [Y.push_high hx h]
     exact Y.S0_iff.2 ⟨hx.1, fun i h' => h i (Y.V_mono (by linarith [Y.t_pos]) i h')⟩
@@ -365,7 +365,7 @@ lemma comp_isl {i : ι} {φ : ℂ → X} (h : Y.Lf i φ) {C : Set ℂ} (hC : IsP
       (isOpen_iUnion fun J' : { J' // J' ≠ J } => Y.ile_open J')
       (disjoint_left.2 fun x hx hx' => by
         obtain ⟨J', hJ'⟩ := mem_iUnion.1 hx'
-        exact J'.2 (Y.ile_disj _ _ _ hJ' hx))
+        exact J'.property (Y.ile_disj _ _ _ hJ' hx))
       (by
         rintro _ ⟨w, hw, rfl⟩
         obtain ⟨J', h5, -⟩ := h1 w hw

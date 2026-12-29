@@ -50,11 +50,11 @@ lemma enum1 (m q i : ℕ) (_ : 0 < m) :
   by
   have hf :
     Function.Injective fun x : { x : ℕ // x < m * q ∧ x % m = i } =>
-      (⟨x.1 / m, Nat.div_lt_of_lt_mul x.2.1⟩ : Fin q) :=
+      (⟨x.val / m, Nat.div_lt_of_lt_mul x.property.1⟩ : Fin q) :=
     fun x y e => by
-    have e' : x.1 / m = y.1 / m := congrArg Fin.val e
+    have e' : x.val / m = y.val / m := congrArg Fin.val e
     apply Subtype.ext;
-    rw [← Nat.div_add_mod x.1 m, ← Nat.div_add_mod y.1 m, e', x.2.2, y.2.2]
+    rw [← Nat.div_add_mod x.val m, ← Nat.div_add_mod y.val m, e', x.property.2, y.property.2]
   have := Finite.of_injective _ hf
   refine ⟨Nat.card _, ?_, ⟨(Finite.equivFin _).symm⟩⟩
   simpa using Nat.card_le_card_of_injective _ hf
@@ -65,11 +65,11 @@ lemma enum2 (m q i : ℕ) (_ : 0 < m) :
   by
   have hf :
     Function.Injective fun x : { x : ℕ // x ∈ Icc 1 (m * q) ∧ x % m = i } =>
-      (⟨x.1 / m, Nat.lt_succ_of_le (Nat.div_le_of_le_mul x.2.1.2)⟩ : Fin (q + 1)) :=
+      (⟨x.val / m, Nat.lt_succ_of_le (Nat.div_le_of_le_mul x.property.1.2)⟩ : Fin (q + 1)) :=
     fun x y e => by
-    have e' : x.1 / m = y.1 / m := congrArg Fin.val e
+    have e' : x.val / m = y.val / m := congrArg Fin.val e
     apply Subtype.ext;
-    rw [← Nat.div_add_mod x.1 m, ← Nat.div_add_mod y.1 m, e', x.2.2, y.2.2]
+    rw [← Nat.div_add_mod x.val m, ← Nat.div_add_mod y.val m, e', x.property.2, y.property.2]
   have := Finite.of_injective _ hf
   refine ⟨Nat.card _, ?_, ⟨(Finite.equivFin _).symm⟩⟩
   simpa using Nat.card_le_card_of_injective _ hf
@@ -227,7 +227,7 @@ omit hQ in
 theorem pce_mid {j i : ℕ} (hi : i < n (l * j)) {k N : ℕ}
     (e : Fin k ≃ { x : ℕ // x < n (l * (j + 1)) ∧ x % n (l * j) = i })
     (e' : Fin N ≃ { x : ℕ // x ∈ Icc 1 (n (l * (j + 1) + 1)) ∧ x % n (l * j) = i })
-    {hm : Fin N → Fin k} (hhm : ∀ m, (e (hm m)).1 = (e' m).1 % n (l * (j + 1)))
+    {hm : Fin N → Fin k} (hhm : ∀ m, (e (hm m)).val = (e' m).val % n (l * (j + 1)))
     (hL : Λ ≠ 0) :
     Pce hm r R C (Om S j i) (fun x => pt c (mk (n (l * (j + 1))) (e x)))
       (scl Λ hL (S.χ j i)) (fun x => S.χ (j + 1) (e x)) fun m => S.τ j (e' m) :=
@@ -238,14 +238,15 @@ theorem pce_mid {j i : ℕ} (hi : i < n (l * j)) {k N : ℕ}
   have all :
     ∀ P : ℕ → Prop, (∀ i' < n (l * (j + 1)), i' % n (l * j) = i → P i') ↔ ∀ x, P (e x) :=
     fun P =>
-    ⟨fun h x => h _ (e x).2.1 (e x).2.2, fun h i' h1 h2 => by
+    ⟨fun h x => h _ (e x).property.1 (e x).property.2, fun h i' h1 h2 => by
       have := h (e.symm ⟨i', h1, h2⟩); rwa [Equiv.apply_symm_apply] at this⟩
   have reg :
     Om S j i = {z | ‖scl Λ hL (S.χ j i) z‖ < r ∧ ∀ x, 1 / r < ‖S.χ (j + 1) (e x) z‖} := by
     ext z; simp only [Om, mem_ofPred_eq, en]; rw [all fun i' => 1 / r < ‖S.χ (j + 1) i' z‖]
   have s1 : (scl Λ hL (S.χ j i)).symm 1 = (S.χ j i).symm (1 / Λ) := scl_symm _ _ _
   refine
-    ⟨scl_qc _ (S.qc j i hi), fun x => S.qc _ _ (e x).2.1, fun x => S.zero _ _ (e x).2.1, ?_,
+    ⟨scl_qc _ (S.qc j i hi), fun x => S.qc _ _ (e x).property.1,
+        fun x => S.zero _ _ (e x).property.1, ?_,
       fun x => ?_, fun x y hxy z hz => ?_, fun x z hz => ?_, reg, ?_, fun m => ?_, ?_⟩
   · have :
       DifferentiableOn ℂ (fun z => (Λ : ℂ) * S.χ j i z)
@@ -256,19 +257,20 @@ theorem pce_mid {j i : ℕ} (hi : i < n (l * j)) {k N : ℕ}
             rw [en] at hz; exact ⟨hz.1, (lam_le hr hΛ hz.2).trans hr⟩).const_mul
         _
     exact this
-  · refine (S.hol (j + 1) _ (e x).2.1).mono fun z hz => ⟨?_, hz.2⟩
+  · refine (S.hol (j + 1) _ (e x).property.1).mono fun z hz => ⟨?_, hz.2⟩
     have h1 : 1 / r < ‖S.χ (j + 1) (e x) z‖ := hz.1
     nlinarith
-  · exact S.sib _ _ (e x).2.1 _ (e y).2.1 (fun h => hxy (e.injective (Subtype.ext h))) z hz
-  · rw [en]; have := S.nest j _ (e x).2.1 z hz; rwa [(e x).2.2] at this
+  · exact S.sib _ _ (e x).property.1 _ (e y).property.1 (fun h => hxy (e.injective (Subtype.ext h)))
+        z hz
+  · rw [en]; have := S.nest j _ (e x).property.1 z hz; rwa [(e x).property.2] at this
   · obtain ⟨x, d, h1, h2, h3, h4, -⟩ := S.size j i hi
     exact
       ⟨x, d, h1, fun z hz => h2 z (by rwa [en] at hz), by simp only [en]; exact h3, fun y =>
-        h4 _ (e y).2.1 (e y).2.2⟩
-  · have := S.τ_pth j _ (e' m).2.1
-    rw [(e' m).2.2] at this
+        h4 _ (e y).property.1 (e y).property.2⟩
+  · have := S.τ_pth j _ (e' m).property.1
+    rw [(e' m).property.2] at this
     rw [s1]; simp only [hhm]; exact this
-  · rw [s1]; exact (S.τ_bdd j i hi).re (fun m => (e' m).1) fun m => (e' m).2
+  · rw [s1]; exact (S.τ_bdd j i hi).re (fun m => (e' m).val) fun m => (e' m).property
 
 omit hQ in
 theorem pce_last {j i : ℕ} (hi : i < n (l * j)) {k : ℕ}
@@ -280,14 +282,14 @@ theorem pce_last {j i : ℕ} (hi : i < n (l * j)) {k : ℕ}
   obtain ⟨r0, L1, ir0, ir⟩ := ax hr hΛ
   have L0 : 0 < Λ := by linarith
   have en : ∀ z, ‖scl Λ hL (S.χ j i) z‖ = Λ * ‖S.χ j i z‖ := scl_norm L0 _
-  have ρ0 : ∀ x, 0 < S.ρ j (e x) := fun x => S.ρ_pos j _ (e x).2.1
+  have ρ0 : ∀ x, 0 < S.ρ j (e x) := fun x => S.ρ_pos j _ (e x).property.1
   have rn :
     ∀ x z, ‖rd (pt c (e x)) (S.ρ j (e x)) (hρ x) z‖ = ‖z - pt c (e x)‖ / S.ρ j (e x) :=
     fun x z => rd_norm _ (ρ0 x) z
   have all :
     ∀ P : ℕ → Prop, (∀ κ ∈ Icc 1 (n (l * j + 1)), κ % n (l * j) = i → P κ) ↔ ∀ x, P (e x) :=
     fun P =>
-    ⟨fun h x => h _ (e x).2.1 (e x).2.2, fun h i' h1 h2 => by
+    ⟨fun h x => h _ (e x).property.1 (e x).property.2, fun h i' h1 h2 => by
       have := h (e.symm ⟨i', h1, h2⟩); rwa [Equiv.apply_symm_apply] at this⟩
   have reg :
     Ol S j i =
@@ -320,13 +322,14 @@ theorem pce_last {j i : ℕ} (hi : i < n (l * j)) {k : ℕ}
   · rw [rn, div_lt_iff₀ (ρ0 x)] at hz
     rw [rn, le_div_iff₀ (ρ0 y)]
     exact
-      S.ρ_sib j _ (e x).2.1 _ (e y).2.1 (fun h => hxy (e.injective (Subtype.ext h))) z hz
+      S.ρ_sib j _ (e x).property.1 _ (e y).property.1 (fun h => hxy (e.injective (Subtype.ext h))) z
+          hz
   · rw [rn, div_lt_iff₀ (ρ0 x)] at hz
-    rw [en]; have := S.ρ_nest j _ (e x).2.1 z hz; rwa [(e x).2.2] at this
+    rw [en]; have := S.ρ_nest j _ (e x).property.1 z hz; rwa [(e x).property.2] at this
   · obtain ⟨x, d, h1, h2, h3, -, h4⟩ := S.size j i hi
     refine
       ⟨x, d, h1, fun z hz => h2 z (by rwa [en] at hz), by simp only [en]; exact h3, fun y =>
-        (h4 _ (e y).2.1 (e y).2.2).trans ?_⟩
+        (h4 _ (e y).property.1 (e y).property.2).trans ?_⟩
     have :
       {z | ‖rd (pt c (e y)) (S.ρ j (e y)) (hρ y) z‖ = 1} =
         sphere (pt c (e y)) (S.ρ j (e y)) :=
@@ -334,10 +337,10 @@ theorem pce_last {j i : ℕ} (hi : i < n (l * j)) {k : ℕ}
       ext z
       rw [mem_ofPred_eq, rn, div_eq_one_iff_eq (ρ0 y).ne', mem_sphere, dist_eq_norm]
     rw [this, diam_sphere_eq _ (ρ0 y).le]; linarith [ρ0 y]
-  · have := S.σ_pth j _ (e m).2.1
-    rw [(e m).2.2] at this
+  · have := S.σ_pth j _ (e m).property.1
+    rw [(e m).property.2] at this
     rw [s1, rd_symm, mul_one]; exact this
-  · rw [s1]; exact (S.σ_bdd j i hi).re (fun m => (e m).1) fun m => (e m).2
+  · rw [s1]; exact (S.σ_bdd j i hi).re (fun m => (e m).val) fun m => (e m).property
 
 end
 end MLC.Re

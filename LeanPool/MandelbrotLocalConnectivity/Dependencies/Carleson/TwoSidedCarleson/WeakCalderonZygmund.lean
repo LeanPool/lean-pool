@@ -313,14 +313,14 @@ lemma ball_covering_bounded_intersection
     rw [defaultA, Nat.cast_pow, Nat.cast_ofNat, ← pow_mul, mul_comm]
   calc
     _ = ∑' c : V, volume (ball x ((depth O x).toReal / 6)) := (ENNReal.tsum_set_const _ _).symm
-    _ ≤ ∑' c : V, volume (ball c.1 (8 * (depth O c.1).toReal / 6)) :=
+    _ ≤ ∑' c : V, volume (ball c.val (8 * (depth O c.val).toReal / 6)) :=
       tsum_le_tsum fun ⟨u, mu, xu⟩ ↦
         measure_mono (ball_subset_ball' (depth_bound_2 hO.2 xu))
-    _ ≤ 2 ^ (3 * a) * ∑' v : V, volume (ball v.1 ((depth O v.1).toReal / 6)) := by
+    _ ≤ 2 ^ (3 * a) * ∑' v : V, volume (ball v.val ((depth O v.val).toReal / 6)) := by
       rw [← ENNReal.tsum_mul_left]; refine tsum_le_tsum fun ⟨u, mu, xu⟩ ↦ ?_
       rw [mul_div_assoc, show (8 : ℝ) = 2 ^ 3 by norm_num, Aeq]
       apply measure_ball_two_le_same_iterate
-    _ = 2 ^ (3 * a) * volume (⋃ v : V, ball v.1 ((depth O v.1).toReal / 6)) := by
+    _ = 2 ^ (3 * a) * volume (⋃ v : V, ball v.val ((depth O v.val).toReal / 6)) := by
       have VsU : V ⊆ U := sep_subset ..
       have : Countable V := by rw [countable_coe_iff]; exact countU.mono VsU
       congr 1
@@ -388,7 +388,7 @@ lemma ball_covering_finite (hO : IsOpen O ∧ O ≠ univ) {U : Set X} {r' : X �
   lift U to Finset X using fU
   obtain ⟨p, -⟩ := (ne_univ_iff_exists_notMem _).mp hO.2
   let e := U.equivFin
-  let c (i : ℕ) : X := if hi : i < U.card then (e.symm ⟨_, hi⟩).1 else p
+  let c (i : ℕ) : X := if hi : i < U.card then (e.symm ⟨_, hi⟩).val else p
   let r (i : ℕ) : ℝ := if hi : i < U.card then r' (c i) else 0
   refine ⟨c, r, fun i mi j mj hn ↦ ?_, ?_, fun i hi ↦ ?_, fun x mx ↦ ?_⟩
   · change Disjoint (ball _ _) (ball _ _)
@@ -409,8 +409,8 @@ lemma ball_covering_finite (hO : IsOpen O ∧ O ≠ univ) {U : Set X} {r' : X �
         · simp_rw [c, hi, dite_true, Subtype.coe_prop]
       · simp
     · refine iUnion₂_subset fun x mx ↦ ?_
-      let i := e ⟨x, mx⟩; convert subset_iUnion _ i.1
-      simp_rw [r, c, i.2, dite_true, i, Fin.eta, Equiv.symm_apply_apply]
+      let i := e ⟨x, mx⟩; convert subset_iUnion _ i.val
+      simp_rw [r, c, i.isLt, dite_true, i, Fin.eta, Equiv.symm_apply_apply]
   · unfold r at hi ⊢; split_ifs with hi'
     · simp_rw [Finset.mem_coe] at U₇
       have mi : c i ∈ U := by simp_rw [c, hi', dite_true]; exact Finset.coe_mem _
@@ -435,12 +435,12 @@ lemma ball_covering_finite (hO : IsOpen O ∧ O ≠ univ) {U : Set X} {r' : X �
           simp [r, hi]
         · set A := {i | i < U.card ∧ x ∈ ball (c i) (3 * r i)}
           set B := {u ∈ SetLike.coe U | x ∈ ball u (3 * r' u)}
-          let f (i : A) : B := ⟨e.symm ⟨i.1, i.2.1⟩, by
+          let f (i : A) : B := ⟨e.symm ⟨i.val, i.property.1⟩, by
             refine ⟨Subtype.coe_prop _, ?_⟩
-            have := i.2.2; simp_rw [r, c, i.2.1, dite_true] at this; exact this⟩
-          let g (u : B) : A := ⟨e ⟨u.1, u.2.1⟩, by
+            have := i.property.2; simp_rw [r, c, i.property.1, dite_true] at this; exact this⟩
+          let g (u : B) : A := ⟨e ⟨u.val, u.property.1⟩, by
             simp_rw [A, r, c, mem_ofPred_eq, Fin.is_lt, dite_true, Fin.eta, Equiv.symm_apply_apply,
-              u.2.2, true_and]⟩
+              u.property.2, true_and]⟩
           let eqv : A ≃ B := ⟨f, g, fun i ↦ by simp [f, g], fun u ↦ by simp [f, g]⟩
           exact encard_congr eqv
       _ ≤ _ := by rw [zero_add]; exact Ubi x mx
@@ -454,7 +454,7 @@ theorem ball_covering (hO : IsOpen O ∧ O ≠ univ) :
   obtain fU | iU := U.finite_or_infinite
   · exact ball_covering_finite hO fU pdU U₃ U₇ Ubi
   · let e := (countable_infinite_iff_nonempty_denumerable.mp ⟨countU, iU⟩).some.eqv
-    let c (i : ℕ) : X := (e.symm i).1
+    let c (i : ℕ) : X := (e.symm i).val
     let r (i : ℕ) : ℝ := r' (c i)
     refine ⟨c, r, fun i mi j mj hn ↦ ?_, ?_, fun i hi ↦ ?_, fun x mx ↦ ?_⟩
     · have hic : c i ∈ U := by simp [c]
@@ -478,9 +478,9 @@ theorem ball_covering (hO : IsOpen O ∧ O ≠ univ) :
           set B := {u ∈ U | x ∈ ball u (3 * r' u)}
           let f (i : A) : B := ⟨e.symm i, by
             refine ⟨Subtype.coe_prop _, ?_⟩
-            have := i.2; simp_rw [A, mem_ofPred_eq, r, c] at this; exact this⟩
-          let g (u : B) : A := ⟨e ⟨u.1, u.2.1⟩, by
-            simp_rw [A, r, c, mem_ofPred_eq, Equiv.symm_apply_apply, u.2.2]⟩
+            have := i.property; simp_rw [A, mem_ofPred_eq, r, c] at this; exact this⟩
+          let g (u : B) : A := ⟨e ⟨u.val, u.property.1⟩, by
+            simp_rw [A, r, c, mem_ofPred_eq, Equiv.symm_apply_apply, u.property.2]⟩
           let eqv : A ≃ B := ⟨f, g, fun i ↦ by simp [f, g], fun u ↦ by simp [f, g]⟩
           exact encard_congr eqv
         _ ≤ _ := Ubi x mx

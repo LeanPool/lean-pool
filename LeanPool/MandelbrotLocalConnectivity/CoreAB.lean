@@ -71,7 +71,7 @@ lemma cov_lift (hc : ∃ hm : MapsTo P (S h) Y, IsCoveringMap hm.restrict) {C : 
   have : LocallyPathConnectedSpace C := hD.locallyPathConnectedSpace
   obtain ⟨L, ⟨h1, h2⟩, -⟩ :=
     cov.existsUnique_continuousMap_lifts
-      (⟨fun y : C => (⟨g y, hgm y.2⟩ : ↥Y),
+      (⟨fun y : C => (⟨g y, hgm y.property⟩ : ↥Y),
           (continuousOn_iff_continuous_domRestrict.1 hg).subtype_mk _⟩ :
         C(C, ↥Y))
       (⟨y₀, hy⟩ : C) ⟨a, ha⟩ (Subtype.ext hPa)
@@ -84,7 +84,7 @@ lemma cov_lift (hc : ∃ hm : MapsTo P (S h) Y, IsCoveringMap hm.restrict) {C : 
         (L y : ℂ) :=
       by ext y; simp [Set.domRestrict]
     rw [this]; exact continuous_subtypeVal.comp L.continuous
-  · simp only [hy, dite_true]; exact (L ⟨y, hy⟩).2
+  · simp only [hy, dite_true]; exact (L ⟨y, hy⟩).property
   · simp only [hy, dite_true]; rw [h2]
   · simp only [hy, dite_true]; rw [h1]
 

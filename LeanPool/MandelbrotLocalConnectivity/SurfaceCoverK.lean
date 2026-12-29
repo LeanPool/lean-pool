@@ -283,12 +283,12 @@ section USeg
 variable {X Isl : Type} [TopologicalSpace X] [T2Space X] {A : Arch X Isl}
 
 omit [T2Space X] in
-lemma Pth.seq (a : Pth A) : Seq A a.1 a.1 := by
+lemma Pth.seq (a : Pth A) : Seq A a.val a.val := by
   obtain ⟨a, h1, ⟨I, h2⟩, J, h3⟩ := a; exact ⟨I, J, Hom.refl a.continuous h1 h2 h3⟩
 
 /-- homotopy with ends sliding in the islands -/
 instance Pth.setoid (A : Arch X Isl) : Setoid (Pth A) :=
-  ⟨fun a b => Seq A a.1 b.1, ⟨Pth.seq, Seq.symm, Seq.trans⟩⟩
+  ⟨fun a b => Seq A a.val b.val, ⟨Pth.seq, Seq.symm, Seq.trans⟩⟩
 
 /--
 **Oriented classes of segments of `Σ°`**; `inr I` is the class of all escaping segments that start
@@ -315,7 +315,7 @@ lemma Seq.tgt {a b : unitInterval → X} (h : Seq A a b) {I : Isl} (hI : a 1 ∈
 def cl (a : Pth A) : USeg A := .inl (Quotient.mk _ a)
 
 omit [T2Space X] in
-lemma cl_eq {a b : Pth A} : cl a = cl b ↔ Seq A a.1 b.1 :=
+lemma cl_eq {a b : Pth A} : cl a = cl b ↔ Seq A a.val b.val :=
   ⟨fun h => Quotient.exact (Sum.inl.inj h), fun h => congrArg Sum.inl (Quotient.sound h)⟩
 
 omit [T2Space X] in
@@ -326,30 +326,32 @@ lemma USeg.cases (s : USeg A) : (∃ a, s = cl a) ∨ ∃ I, s = .inr I := by
 
 /-- initial island -/
 def USeg.src : USeg A → Isl
-  | .inl q => q.out.2.2.1.choose
+  | .inl q => q.out.property.2.1.choose
   | .inr I => I
 
 /-- final island -/
 def USeg.tgt : USeg A → Option Isl
-  | .inl q => some q.out.2.2.2.choose
+  | .inl q => some q.out.property.2.2.choose
   | .inr _ => none
 
 omit [T2Space X] in
-lemma src_cl {a : Pth A} {I : Isl} (h : a.1 0 ∈ A.isle I) : (cl a).src = I := by
+lemma src_cl {a : Pth A} {I : Isl} (h : a.val 0 ∈ A.isle I) : (cl a).src = I := by
   have h0 : a ≈ (Quotient.mk (Pth.setoid A) a).out := Quotient.exact (Quotient.out_eq _).symm
-  have h1 : Seq A a.1 (Quotient.mk (Pth.setoid A) a).out.1 := h0
-  exact A.disj _ _ _ (Quotient.mk (Pth.setoid A) a).out.2.2.1.choose_spec (h1.src h)
+  have h1 : Seq A a.val (Quotient.mk (Pth.setoid A) a).out.val := h0
+  exact A.disj _ _ _ (Quotient.mk (Pth.setoid A) a).out.property.2.1.choose_spec (h1.src h)
 
 omit [T2Space X] in
-lemma tgt_cl {a : Pth A} {I : Isl} (h : a.1 1 ∈ A.isle I) : (cl a).tgt = some I := by
+lemma tgt_cl {a : Pth A} {I : Isl} (h : a.val 1 ∈ A.isle I) : (cl a).tgt = some I := by
   have h0 : a ≈ (Quotient.mk (Pth.setoid A) a).out := Quotient.exact (Quotient.out_eq _).symm
-  have h1 : Seq A a.1 (Quotient.mk (Pth.setoid A) a).out.1 := h0
-  exact congrArg some (A.disj _ _ _ (Quotient.mk (Pth.setoid A) a).out.2.2.2.choose_spec (h1.tgt h))
+  have h1 : Seq A a.val (Quotient.mk (Pth.setoid A) a).out.val := h0
+  exact congrArg some (A.disj _ _ _ (Quotient.mk (Pth.setoid A) a).out.property.2.2.choose_spec
+      (h1.tgt h))
 
 /-- the reversed path -/
 def Pth.rev (a : Pth A) : Pth A :=
-  ⟨a.1.comp ⟨unitInterval.symm, by fun_prop⟩, fun y => a.2.1 _, by simpa using a.2.2.2, by
-    simpa using a.2.2.1⟩
+  ⟨a.val.comp ⟨unitInterval.symm, by fun_prop⟩, fun y => a.property.1 _,
+      by simpa using a.property.2.2, by
+    simpa using a.property.2.1⟩
 
 /-- reversal of the orientation; escaping classes are not changed -/
 def USeg.rev : USeg A → USeg A
@@ -390,12 +392,12 @@ lemma S0 (σ : M) {x : X} (h : x ∈ A.S ∅) : σ • x ∈ A.S ∅ := by
 
 /-- the image of a path -/
 def pth (σ : M) (a : Pth A) : Pth A :=
-  ⟨(⟨_, W.cont σ⟩ : C(X, X)).comp a.1, fun y => W.S0 σ (a.2.1 y),
+  ⟨(⟨_, W.cont σ⟩ : C(X, X)).comp a.val, fun y => W.S0 σ (a.property.1 y),
     by
-      obtain ⟨I, h⟩ := a.2.2.1
+      obtain ⟨I, h⟩ := a.property.2.1
       exact ⟨_, (W.isle σ).2 h⟩,
     by
-      obtain ⟨I, h⟩ := a.2.2.2
+      obtain ⟨I, h⟩ := a.property.2.2
       exact ⟨_, (W.isle σ).2 h⟩⟩
 
 /-- the action on classes -/

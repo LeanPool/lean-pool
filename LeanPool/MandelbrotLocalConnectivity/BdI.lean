@@ -63,7 +63,7 @@ lemma cut : ∃ L : ℝ, 0 ≤ L ∧ ∀ (K : Set ℂ) (ε : ℝ), 0 < ε → �
     z = 1) ∧
     ∀ z, ‖fderiv ℝ χ z‖ ≤ L / ε := by
   obtain ⟨L, hL⟩ := trans_lip
-  refine ⟨L, L.2, fun K ε hε => ?_⟩
+  refine ⟨L, L.val_nonneg, fun K ε hε => ?_⟩
   let b : ContDiffBump (0 : ℂ) := ⟨ε / 4, ε / 2, by positivity, by linarith⟩
   set d : ℂ → ℝ := fun z => infDist z K with hd
   have hdL : LipschitzWith 1 d := lipschitz_infDist_pt K

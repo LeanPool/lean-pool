@@ -183,7 +183,7 @@ theorem count (hT : ArcCount) (H : Holes U K) (hR : Annul.ExtRiemann)
   by
   let k : Fin s.card → Fin m := fun a => (s.equivFin.symm a : Fin m)
   have hk : Injective k := Subtype.val_injective.comp s.equivFin.symm.injective
-  have hk' := fun a => hs (k a) (s.equivFin.symm a).2
+  have hk' := fun a => hs (k a) (s.equivFin.symm a).property
   have Q := middle_rects Sy A R (k := k) hne hk fun a => (hk' a).1
   let x : Fin s.card → ℝ := fun a => ((R (k a)).W - 2) / 2
   have hx : ∀ a, x a ∈ Ioo 0 ((R (k a)).W - 2) := fun a =>

@@ -61,19 +61,19 @@ lemma max_disj (P : Po n t t' r) (P₂ : Po m s s' u) (h : Max n t t' r) (h₂ :
 /-- **the tuning data** -/
 def TT (hT : Tun.DHT) : TuningData where
   P := Ltr
-  τ i := (hT _ _ _ _ i.2.1).choose
-  cont i := (hT _ _ _ _ i.2.1).choose_spec.cont
-  inj i := (hT _ _ _ _ i.2.1).choose_spec.inj
-  period i := i.1.1
-  two_le_period i := i.2.1.two_le
-  satellite i := SameOrb i.1.2.1 i.1.2.2.1
+  τ i := (hT _ _ _ _ i.property.1).choose
+  cont i := (hT _ _ _ _ i.property.1).choose_spec.cont
+  inj i := (hT _ _ _ _ i.property.1).choose_spec.inj
+  period i := i.val.1
+  two_le_period i := i.property.1.two_le
+  satellite i := SameOrb i.val.2.1 i.val.2.2.1
   disj i j
     hij := by
     refine disjoint_left.2 fun x h1 h2 => hij ?_
-    have e1 := (hT _ _ _ _ i.2.1).choose_spec.img
-    have e2 := (hT _ _ _ _ j.2.1).choose_spec.img
+    have e1 := (hT _ _ _ _ i.property.1).choose_spec.img
+    have e2 := (hT _ _ _ _ j.property.1).choose_spec.img
     obtain ⟨a, b, d, e⟩ :=
-      max_disj i.2.1 j.2.1 i.2.2 j.2.2
+      max_disj i.property.1 j.property.1 i.property.2 j.property.2
         ⟨x, by rw [← e1]; exact mem_image_of_mem _ h1, by rw [← e2]; exact mem_image_of_mem _ h2⟩
     exact Subtype.ext (Prod.ext a (Prod.ext b (Prod.ext d e)))
 
@@ -88,16 +88,16 @@ structure Sys (T : TuningData) (a a' : T.P → ℝ) : Prop where
       Po n t t' r →
         Max n t t' r → ∃ i, T.period i = n ∧ a i = t ∧ a' i = t' ∧ T.root [i] = r
 
-theorem sys (hT : Tun.DHT) : Sys (TT hT) (fun i => i.1.2.1) (fun i => i.1.2.2.1) :=
+theorem sys (hT : Tun.DHT) : Sys (TT hT) (fun i => i.val.2.1) (fun i => i.val.2.2.1) :=
   by
-  have key : ∀ i : Ltr, (TT hT).root [i] = i.1.2.2.2 := fun i =>
-    (hT _ _ _ _ i.2.1).choose_spec.root
+  have key : ∀ i : Ltr, (TT hT).root [i] = i.val.2.2.2 := fun i =>
+    (hT _ _ _ _ i.property.1).choose_spec.root
   refine
-    ⟨fun i => by rw [key i]; exact i.2.1, fun i => by
+    ⟨fun i => by rw [key i]; exact i.property.1, fun i => by
       rw [key i]
-      exact (hT _ _ _ _ i.2.1).choose_spec, fun i => Iff.rfl, fun i => by
+      exact (hT _ _ _ _ i.property.1).choose_spec, fun i => Iff.rfl, fun i => by
         rw [key i]
-        exact i.2.2, fun n t t' r P h => ?_⟩
+        exact i.property.2, fun n t t' r P h => ?_⟩
   exact ⟨⟨(n, t, t', r), P, h⟩, rfl, rfl, rfl, key _⟩
 
 /-- off the root `f_c` is simply renormalizable -/

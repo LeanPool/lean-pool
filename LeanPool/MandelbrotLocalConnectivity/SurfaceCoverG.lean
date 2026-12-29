@@ -131,7 +131,7 @@ lemma hom_convex {V : Type} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]
     (1 - (z.1 : ℝ)) • p z.2 + (z.1 : ℝ) • q z.2
   have hL : Continuous L := by fun_prop
   have hLK : ∀ z, L z ∈ K := fun z =>
-    hK (hpK _) (hqK _) (by linarith [z.1.2.2]) z.1.2.1 (by ring)
+    hK (hpK _) (hqK _) (by linarith [z.1.property.2]) z.1.property.1 (by ring)
   have :=
     Hom.of_map (S := S) (B := {γ (p 0)}) (B' := {γ (p 1)}) (H := γ ∘ L)
       (hγ.comp_continuous hL hLK) (fun z => hS (hLK z))
@@ -281,19 +281,19 @@ theorem count_circles {Λ β K K' : Type} [Fintype K] [Fintype K'] (P : Finset �
     by
     intro K _ x y hx
     have h2 : ∀ ℓ : (P.filter fun ℓ => ∃ k, x ℓ = y k), ∃ k, x ℓ = y k := fun ℓ =>
-      (Finset.mem_filter.1 ℓ.2).2
+      (Finset.mem_filter.1 ℓ.property).2
     choose g hg using h2
     rw [← Fintype.card_coe]
     refine Fintype.card_le_of_injective g fun ℓ ℓ' he => ?_
     by_contra hne
     have h3 :=
-      hd ℓ (Finset.mem_filter.1 ℓ.2).1 ℓ' (Finset.mem_filter.1 ℓ'.2).1 fun h =>
+      hd ℓ (Finset.mem_filter.1 ℓ.property).1 ℓ' (Finset.mem_filter.1 ℓ'.property).1 fun h =>
         hne (Subtype.ext h)
     exact disjoint_left.1 h3 (hx ℓ) (by rw [hg ℓ, he, ← hg ℓ']; exact hx ℓ')
   have hk : ∀ k, #((Pk k).image f) ≤ t := by
     intro k
     let e := ((Pk k).image f).equivFin.symm
-    have h2 : ∀ i, ∃ ℓ ∈ Pk k, f ℓ = e i := fun i => Finset.mem_image.1 (e i).2
+    have h2 : ∀ i, ∃ ℓ ∈ Pk k, f ℓ = e i := fun i => Finset.mem_image.1 (e i).property
     choose a ha ha' using h2
     refine
       ht k.1 k.2 _ a

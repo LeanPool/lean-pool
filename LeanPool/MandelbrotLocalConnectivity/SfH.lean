@@ -72,8 +72,8 @@ noncomputable def lg : Ioo (0 : ℝ) 1 ≃ₜ ℝ
   invFun x := ⟨Real.sigmoid x, Real.sigmoid_pos x, Real.sigmoid_lt_one x⟩
   left_inv
     t := by
-    have h1 := t.2.1
-    have h2 : 0 < 1 - (t : ℝ) := by linarith [t.2.2]
+    have h1 := t.property.1
+    have h2 : 0 < 1 - (t : ℝ) := by linarith [t.property.2]
     refine Subtype.ext ?_
     change Real.sigmoid _ = _
     rw [Real.sigmoid_def, Real.exp_neg, Real.exp_log (by positivity)]
@@ -94,9 +94,9 @@ noncomputable def lg : Ioo (0 : ℝ) 1 ≃ₜ ℝ
         (continuous_subtypeVal.div (continuous_const.sub continuous_subtypeVal) fun t =>
           ?_)
         fun t => ?_
-    · have := t.2.2; exact (sub_pos.2 this).ne'
-    · have h1 := t.2.1
-      have h2 : 0 < 1 - (t : ℝ) := by linarith [t.2.2]
+    · have := t.property.2; exact (sub_pos.2 this).ne'
+    · have h1 := t.property.1
+      have h2 : 0 < 1 - (t : ℝ) := by linarith [t.property.2]
       positivity
   continuous_invFun := by fun_prop
 
@@ -106,7 +106,7 @@ theorem line_std {ℓ : ℝ → ℂ} (hℓ : IsClosedEmbedding ℓ) : ∃ k : �
   -- the Jordan curve
   classical
   let J : ℝ → ℂ := fun t => if h : t ∈ Ioo (0 : ℝ) 1 then (ℓ (lg ⟨t, h⟩) - a)⁻¹ else 0
-  have hJ : ∀ t : Ioo (0 : ℝ) 1, J t = (ℓ (lg t) - a)⁻¹ := fun t => dite_eq_left t.2
+  have hJ : ∀ t : Ioo (0 : ℝ) 1, J t = (ℓ (lg t) - a)⁻¹ := fun t => dite_eq_left t.property
   have hJ0 : ∀ t, t ∉ Ioo (0 : ℝ) 1 → J t = 0 := fun t ht => dite_eq_right ht
   have hlim : Tendsto (fun x => (ℓ x - a)⁻¹) (cocompact ℝ) (𝓝 0) := by
     refine tendsto_inv₀_cobounded.comp ?_
@@ -125,7 +125,7 @@ theorem line_std {ℓ : ℝ → ℂ} (hℓ : IsClosedEmbedding ℓ) : ∃ k : �
       obtain ⟨K, hK, hKε⟩ := mem_cocompact.1 (hlim.eventually (ball_mem_nhds 0 hε))
       have h1 : IsCompact (Subtype.val '' (lg ⁻¹' K)) := ((lg.isCompact_preimage).2 hK).image
           continuous_subtypeVal
-      have h2 : t ∈ (Subtype.val '' (lg ⁻¹' K))ᶜ := by rintro ⟨s, -, rfl⟩; exact ht s.2
+      have h2 : t ∈ (Subtype.val '' (lg ⁻¹' K))ᶜ := by rintro ⟨s, -, rfl⟩; exact ht s.property
       filter_upwards [h1.isClosed.isOpen_compl.mem_nhds h2] with s hs
       by_cases hs' : s ∈ Ioo (0 : ℝ) 1
       · rw [show J s = _ from hJ ⟨s, hs'⟩]
@@ -241,7 +241,7 @@ theorem line_std {ℓ : ℝ → ℂ} (hℓ : IsClosedEmbedding ℓ) : ∃ k : �
     refine Complex.ext rfl ?_
     rw [ofReal_im, ← hcirc _ (sub_ne_zero.1 (ha' x))]
     have h1 : (ℓ x - a)⁻¹ ∈ h '' sphere 0 1 := by
-      rw [hh]; refine ⟨lg.symm x, ⟨(lg.symm x).2.1.le, (lg.symm x).2.2.le⟩, ?_⟩
+      rw [hh]; refine ⟨lg.symm x, ⟨(lg.symm x).property.1.le, (lg.symm x).property.2.le⟩, ?_⟩
       rw [hJ, lg.apply_symm_apply]
     obtain ⟨ζ, hζ, e⟩ := h1
     rw [← e, h.symm_apply_apply]; exact mem_sphere_zero_iff_norm.1 hζ

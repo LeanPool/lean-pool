@@ -232,7 +232,8 @@ theorem close {y₀ y' α e β : ℂ} {U' W : Set ℂ} (Z : Zero c n t t' y₀ y
         [Function.iterate_one, hfx] at this
     exact (rays_α Z hc h2).2 ⟨2 * k, by push_cast; linear_combination 2 * hk⟩
   obtain ⟨ν, L, L', θ', hν, hL, hL1, hL', hL1', -, -, -⟩ := rep_transfer (Btt.boett hc)
-      (Btt.boett y.2) hn hq0 hxfix hrep hqp hqm hθ Q (fun z hz h0 => hout z hz fun hzK => h0.ne'
+      (Btt.boett y.property) hn hq0 hxfix hrep hqp hqm hθ Q (fun z hz h0 => hout z hz fun hzK =>
+          h0.ne'
       (StarRot.Gr_fill (K_fill hn hTop hzK))) hx' hrep'
   have hqr : (1 : ℝ) ≤ q := by exact_mod_cast hq0
   have hq' : (0 : ℝ) < q := by linarith

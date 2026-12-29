@@ -204,7 +204,7 @@ lemma nd {Q : Set ℂ} {i : ZMod p} (hQ : Cont Q) (hQV : Q ⊆ V)
     Bus.exists_nd hQ (H.opn.sdiff hc.isClosed) fun x hx =>
       ⟨hQV hx, fun h1 => by
         obtain ⟨j, hj⟩ := mem_iUnion.1 h1
-        exact disjoint_left.1 (h j j.2) hx hj⟩
+        exact disjoint_left.1 (h j j.property) hx hj⟩
   exact
     ⟨W, w1, w2, w3.trans sdiff_subset, fun j hj =>
       disjoint_left.2 fun x hx hx' => (w3 hx).2 (mem_iUnion.2 ⟨⟨j, hj⟩, hx'⟩)⟩

@@ -200,16 +200,16 @@ theorem countFor_of {T : ℕ → ℕ} (hT : ArcFor T) (hB : CovFact) :
       ⟨by rintro ⟨s, rfl⟩; exact ⟨s, (hD' s).symm⟩, by
         rintro ⟨s, h⟩
         exact ⟨s, Subtype.ext ((hD' s).trans h)⟩⟩
-  have hDo : ∀ x : P, x.1 ∈ C.o → x ∈ D.o := by
+  have hDo : ∀ x : P, x.val ∈ C.o → x ∈ D.o := by
     rintro x ⟨s, hs, h⟩
     exact ⟨s, hs, Subtype.ext ((hD s).trans h)⟩
-  have hDo' : ∀ x : P, x.1 ∈ C'.o → x ∈ D'.o := by
+  have hDo' : ∀ x : P, x.val ∈ C'.o → x ∈ D'.o := by
     rintro x ⟨s, hs, h⟩
     exact ⟨s, hs, Subtype.ext ((hD' s).trans h)⟩
   let E' : Fin e → unitInterval → P := fun k =>
     if h : E k 0 ∈ P then fun y => ⟨E k y, stay (hE k).1 (hE k).2 h y⟩
     else fun _ => ⟨C.c 0, h0⟩
-  have hE1 : ∀ k, E k 0 ∈ P → ∀ y, (E' k y).1 = E k y := fun k h y => by
+  have hE1 : ∀ k, E k 0 ∈ P → ∀ y, (E' k y).val = E k y := fun k h y => by
     simp only [E', dite_eq_left h]
   have hE2 : ∀ k, Continuous (E' k) := fun k =>
     by
@@ -245,10 +245,10 @@ theorem countFor_of {T : ℕ → ℕ} (hT : ArcFor T) (hB : CovFact) :
           change _ ⊆ pathComponentIn S (C.c 0)
           rw [← pathComponentIn_congr hxP]
           exact (isPathConnected_iff_pathConnectedSpace.2 h3.1).subset_pathComponentIn hx h2
-        refine .inr ⟨Q k, inferInstance, ⟨fun x => ⟨x, h4 x.2⟩, by fun_prop⟩, ?_, ?_, h3⟩
+        refine .inr ⟨Q k, inferInstance, ⟨fun x => ⟨x, h4 x.property⟩, by fun_prop⟩, ?_, ?_, h3⟩
         · exact .of_comp (by fun_prop) continuous_subtypeVal IsEmbedding.subtypeVal
-        · ext x; exact ⟨by rintro ⟨y, rfl⟩; exact y.2, fun hx => ⟨⟨x, hx⟩, rfl⟩⟩
-      · exact .inl (eq_empty_of_forall_notMem fun x hx => h ⟨x, hx, x.2⟩)
+        · ext x; exact ⟨by rintro ⟨y, rfl⟩; exact y.property, fun hx => ⟨⟨x, hx⟩, rfl⟩⟩
+      · exact .inl (eq_empty_of_forall_notMem fun x hx => h ⟨x, hx, x.property⟩)
     · right; obtain ⟨M, i1, j, h2, h3, h4⟩ := D.gen; exact ⟨M, i1, j, h2, h3.trans hr, h4⟩
     · right; obtain ⟨M, i1, j, h2, h3, h4⟩ := D'.gen; exact ⟨M, i1, j, h2, h3.trans hr', h4⟩
   · intro k l hkl
@@ -260,7 +260,7 @@ theorem countFor_of {T : ℕ → ℕ} (hT : ArcFor T) (hB : CovFact) :
   · rintro _ ⟨y, rfl⟩ ⟨y', h⟩
     exact disjoint_left.1 (hne i j hij).1 ⟨y, rfl⟩ ⟨y', congrArg Subtype.val h⟩
   · exact
-      hH.map continuous_subtypeVal (fun x _ => pathComponentIn_subset x.2)
+      hH.map continuous_subtypeVal (fun x _ => pathComponentIn_subset x.property)
         (by rintro _ ⟨s, hs, rfl⟩; exact ⟨s, hs, (hD s).symm⟩)
         (by rintro _ ⟨s, hs, rfl⟩; exact ⟨s, hs, (hD' s).symm⟩)
 

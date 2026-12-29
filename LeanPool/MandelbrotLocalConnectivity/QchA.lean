@@ -176,7 +176,7 @@ lemma mfun_mem {c : ℂ} (h : c ∈ par p (ball 0 1)) : mfun p (ball 0 1) c ∈ 
 
 /-- the multiplier map -/
 def mm (p : ℕ) [NeZero p] (c : par p (ball 0 1)) : ball (0 : ℂ) 1 :=
-  ⟨mfun p (ball 0 1) c, mfun_mem c.2⟩
+  ⟨mfun p (ball 0 1) c, mfun_mem c.property⟩
 
 /--
 **The multiplier map is proper**, in sequences: `cycle_compact`, since the multipliers stay away
@@ -189,11 +189,11 @@ lemma mm_cpt (u : ℕ → par p (ball 0 1)) (y : ball (0 : ℂ) 1)
   by
   have hy' : Tendsto (fun n => (mm p (u n) : ℂ)) atTop (𝓝 y) :=
     (continuous_subtypeVal.tendsto y).comp hy
-  have hy1 : ‖(y : ℂ)‖ < 1 := mem_ball_zero_iff.1 y.2
+  have hy1 : ‖(y : ℂ)‖ < 1 := mem_ball_zero_iff.1 y.property
   obtain ⟨N, hN⟩ :=
     eventually_atTop.1
       (hy'.norm.eventually (gt_mem_nhds (show ‖(y : ℂ)‖ < (1 + ‖(y : ℂ)‖) / 2 by linarith)))
-  choose B hB using fun n => (u n).2
+  choose B hB using fun n => (u n).property
   have hBm : ∀ n, (mm p (u n) : ℂ) = (B n).mult := fun n => mfun_eq (B n) (hB n)
   obtain ⟨φ, hφ, c₀, B₀, h1, h2⟩ :=
     cycle_compact (δ := (1 - ‖(y : ℂ)‖) / 2) (by linarith) (fun n => B (n + N))
@@ -206,7 +206,7 @@ lemma mm_cpt (u : ℕ → par p (ball 0 1)) (y : ball (0 : ℂ) 1)
   have hs : StrictMono fun n => φ n + N := fun a b hab => Nat.add_lt_add_right (hφ hab) N
   have h4 : B₀.mult = y :=
     tendsto_nhds_unique h2 ((hy'.comp hs.tendsto_atTop).congr fun n => hBm _)
-  have h5 : B₀.mult ∈ ball (0 : ℂ) 1 := h4 ▸ y.2
+  have h5 : B₀.mult ∈ ball (0 : ℂ) 1 := h4 ▸ y.property
   exact
     ⟨_, hs, ⟨c₀, B₀, h5⟩, tendsto_subtype_rng.2 h1, Subtype.ext ((mfun_eq B₀ h5).trans h4)⟩
 
@@ -217,7 +217,7 @@ theorem covering : IsCoveringMap (mm p) :=
     Continuous.subtype_mk
       (continuous_iff_continuousAt.2 fun c =>
         by
-        obtain ⟨-, d, -, hd⟩ := strict c.2
+        obtain ⟨-, d, -, hd⟩ := strict c.property
         exact hd.hasDerivAt.continuousAt.comp continuousAt_subtypeVal)
       _
   have ho : IsOpen (par p (ball 0 1)) := isOpen_iff_mem_nhds.2 fun _ h => (strict h).1
@@ -232,7 +232,7 @@ theorem covering : IsCoveringMap (mm p) :=
         ((↑) : par p (ball 0 1) → ℂ)) ?_
         (isLocalHomeomorph_iff_isLocalHomeomorphOn_univ.1
           ho.isOpenEmbedding_subtypeVal.isLocalHomeomorph)
-        fun c _ => c.2
+        fun c _ => c.property
     refine IsLocalHomeomorphOn.mk _ _ fun c hc => ?_
     obtain ⟨-, d, hd0, hd⟩ := strict hc
     have hs := hd.hasStrictFDerivAt_equiv hd0
@@ -281,12 +281,12 @@ theorem charts : Quad.Charts := by
   have hr : ∀ y ∈ ball (0 : ℂ) 1, Ψ y ∈ par p (ball 0 1) ∧ mfun p (ball 0 1) (Ψ y) = y :=
     fun y h => by
     rw [hΨ y h]
-    exact ⟨(g ⟨y, h⟩).2, congrArg Subtype.val (congrFun hg ⟨y, h⟩)⟩
+    exact ⟨(g ⟨y, h⟩).property, congrArg Subtype.val (congrFun hg ⟨y, h⟩)⟩
   have hc : ContinuousOn Ψ (ball 0 1) :=
     by
     rw [continuousOn_iff_continuous_domRestrict]
     refine (continuous_subtypeVal.comp g.continuous).congr fun y => ?_
-    rw [domRestrict_apply, hΨ _ y.2]; rfl
+    rw [domRestrict_apply, hΨ _ y.property]; rfl
   refine
     ⟨Ψ,
       ⟨fun y hy => ?_, fun x hx y hy h => by rw [← (hr x hx).2, h, (hr y hy).2], fun y hy =>

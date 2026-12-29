@@ -178,7 +178,7 @@ lemma exists_ext {h : ℝ} {g : S h → ℂ} (hg : Continuous g) :
   have e : ∀ u (hu : u ∈ S h), (if hu : u ∈ S h then g ⟨u, hu⟩ else 0) = g ⟨u, hu⟩ :=
     fun u hu => dite_eq_left hu
   refine ⟨fun u => if hu : u ∈ S h then g ⟨u, hu⟩ else 0, ?_, e⟩
-  rw [continuousOn_iff_continuous_domRestrict]; exact hg.congr fun u => (e u u.2).symm
+  rw [continuousOn_iff_continuous_domRestrict]; exact hg.congr fun u => (e u u.property).symm
 
 /-! ## 3. The map `χ` -/
 
@@ -217,7 +217,7 @@ lemma exists_chg {z w : ℂ} (hz : z ∈ S h) (hw : w ∈ S h₂) (he : P w = f 
   obtain ⟨i1, i2, -⟩ := strip_inst X.C.pos
   obtain ⟨g, g1, g2, g3, g4⟩ :=
     X.C₂.lift_sc (f := fun u : S h => f (G u)) (X.cont.comp X.C.cont.domRestrict)
-      (fun u => ⟨X.VU (X.maps u.2).1, (X.maps u.2).2⟩) ⟨z, hz⟩ hw he
+      (fun u => ⟨X.VU (X.maps u.property).1, (X.maps u.property).2⟩) ⟨z, hz⟩ hw he
   obtain ⟨χ, c1, c2⟩ := exists_ext g1
   exact
     ⟨χ,
@@ -286,7 +286,7 @@ theorem chi_inj : InjOn χ (S h) :=
   obtain ⟨Φ, H, h0, h1, -⟩ := mark₂_data X.KV X.VU X.mark
   have h2 : Injective c.maps.restrict :=
     X.lifting.inj h0 h1 (inclusion_injective _) (X.C₂.cov.continuous)
-      (c.cont.mapsToRestrict c.maps) fun x => Subtype.ext (c.eq x x.2)
+      (c.cont.mapsToRestrict c.maps) fun x => Subtype.ext (c.eq x x.property)
   exact fun x hx y hy e => congrArg Subtype.val (@h2 ⟨x, hx⟩ ⟨y, hy⟩ (Subtype.ext e))
 
 /-- the inverse branch of `χ` on a low strip whose image under `P` is in `V'` -/
@@ -298,18 +298,19 @@ lemma exists_sec {δ : ℝ} (hδ : 0 < δ) (hδ₂ : δ ≤ h₂) (hP : ∀ v �
   obtain ⟨i1, i2, i3⟩ := strip_inst hδ
   have hs := S_mono hδ₂
   have hk :
-    Continuous fun v : S δ => (⟨P v, hP v v.2, (X.C₂.maps (hs v.2)).2⟩ : ↥(V' \ 𝒦)) :=
+    Continuous fun v : S δ => (⟨P v, hP v v.property, (X.C₂.maps (hs v.property)).2⟩ : ↥(V' \ 𝒦)) :=
     Continuous.subtype_mk (X.C₂.cont.mono hs).domRestrict _
   obtain ⟨g, g1, g2⟩ :=
     X.lifting.lift ⟨_, hk⟩ ⟨χ w, hwδ⟩ ⟨w, hw⟩ (Subtype.ext (c.eq w hw).symm)
   have g2' : ∀ v : S δ, f (G (g v)) = P v := fun v => congrArg Subtype.val (g2 v)
   refine ⟨g, g1, g2', ?_⟩
   have k1 : Continuous fun v : S δ => χ (g v) :=
-    c.cont.comp_continuous (by fun_prop) fun v => (g v).2
+    c.cont.comp_continuous (by fun_prop) fun v => (g v).property
   have h1 :=
     X.C₂.uniq (s := (univ : Set (S δ))) isPreconnected_univ (f := fun v => χ (g v)) (g :=
-      fun v => (v : ℂ)) k1.continuousOn (by fun_prop) (fun v _ => c.maps (g v).2)
-      (fun v _ => hs v.2) (fun v _ => (c.eq _ (g v).2).trans (g2' v)) (x₀ := ⟨χ w, hwδ⟩)
+      fun v => (v : ℂ)) k1.continuousOn (by fun_prop) (fun v _ => c.maps (g v).property)
+      (fun v _ => hs v.property) (fun v _ => (c.eq _ (g v).property).trans (g2' v)) (x₀ := ⟨χ w,
+          hwδ⟩)
       trivial (by simp only [g1])
   exact fun v => h1 v trivial
 
@@ -341,9 +342,9 @@ theorem chi_low_iff (hlow : ∀ ε > 0, ∃ δ > 0, ∀ z ∈ S h, z.im < δ →
     by_contra hO
     have h1 : f (G (g v)) ∈ f '' Oᶜ := mem_image_of_mem f hO
     rw [g2' v] at h1
-    exact (hP v v.2).1 h1
+    exact (hP v v.property).1 h1
   have k3 : ∀ v : S δ, ((g v : S h) : ℂ).im < min ε (h / 2) ∨ h / 2 < ((g v : S h) : ℂ).im :=
-      fun v => o3 _ (g v).2 (k2 v)
+      fun v => o3 _ (g v).property (k2 v)
   have g4 : ∀ v ∈ (univ : Set (S δ)), ((g v : S h) : ℂ).im < min ε (h / 2) := by
     refine (low_or_high isPreconnected_univ k1.continuousOn (min_le_right _ _) fun v _ => k3
         v).resolve_right fun h1 => ?_
@@ -353,7 +354,7 @@ theorem chi_low_iff (hlow : ∀ ε > 0, ∃ δ > 0, ∀ z ∈ S h, z.im < δ →
     exact lt_asymm h2 h3
   refine ⟨δ, hδ, fun z hz hd => ?_⟩
   have hv : χ z ∈ S δ := ⟨(c.maps hz).1, hd⟩
-  have h5 : ((g ⟨χ z, hv⟩ : S h) : ℂ) = z := X.chi_inj c (g _).2 hz (g3 ⟨χ z, hv⟩)
+  have h5 : ((g ⟨χ z, hv⟩ : S h) : ℂ) = z := X.chi_inj c (g _).property hz (g3 ⟨χ z, hv⟩)
   have h6 := g4 ⟨χ z, hv⟩ trivial
   rw [h5] at h6
   exact h6.trans_le (min_le_left _ _)

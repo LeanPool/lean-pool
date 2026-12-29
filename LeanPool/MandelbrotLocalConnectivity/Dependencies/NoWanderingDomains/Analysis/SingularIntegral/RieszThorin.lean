@@ -800,7 +800,8 @@ private lemma three_lines_simple_bound
     intro y hy
     have hbound := hT₀ _ (hindf_mem y hy)
     have hmeasy : AEStronglyMeasurable (uf y) volume := hmeas _ (hindf_memp y hy)
-    refine (lt_of_le_of_lt hbound ?_)
+    refine (memLp_iff_eLpNorm_of_ne_zero (ENNReal.HolderConjugate.pos p₀ p₀').ne').2
+      (lt_of_le_of_lt hbound ?_)
     exact ENNReal.mul_lt_top (by simp) (hindf_mem y hy).eLpNorm_lt_top
   -- Integrability of each product `T(𝟙_{fy}) · 𝟙_{gy'}`.
   have hint : ∀ y ∈ sf.range.filter (· ≠ 0), ∀ y' ∈ sg.range.filter (· ≠ 0),
@@ -1445,13 +1446,13 @@ private lemma approximation_limit_eq_operator
   -- Memberships of the truncations.
   have hb_mem : ∀ n, MemLp (b n) p₀ volume := by
     intro n
-    refine ?_
-    refine lt_of_le_of_lt (eLpNorm_truncCompl_le hp₀0 hp₀top hp0 hptop hp₀p) ?_
+    refine (memLp_iff_eLpNorm_of_ne_zero hp₀0).2
+      (lt_of_le_of_lt (eLpNorm_truncCompl_le hp₀0 hp₀top hp0 hptop hp₀p) ?_)
     exact ENNReal.rpow_lt_top_of_nonneg (by positivity) (hr_mem n).eLpNorm_lt_top.ne
   have hg_mem : ∀ n, MemLp (g n) p₁ volume := by
     intro n
-    refine ?_
-    refine lt_of_le_of_lt (eLpNorm_trunc_le hp₁0 hp₁top hp0 hptop hpp₁) ?_
+    refine (memLp_iff_eLpNorm_of_ne_zero hp₁0).2
+      (lt_of_le_of_lt (eLpNorm_trunc_le hp₁0 hp₁top hp0 hptop hpp₁) ?_)
     exact ENNReal.rpow_lt_top_of_nonneg (by positivity) (hr_mem n).eLpNorm_lt_top.ne
   -- The bounds on `T b n` and `T g n`.
   have hTb_bound : ∀ n,

@@ -127,7 +127,7 @@ def coverOf {T₀ : ℕ → ℕ → ℕ → ℕ} (hT : CountFor T₀)
     by
     rw [show (𝐁).piece ℓ.1 i = Ioo (Z.c ℓ.1 i) (Z.d ℓ.1 i) from
         ite_eq_left (show i < Z.N ℓ.1 from hi)]
-    exact Ioo_subset_Ico_self.trans (Z.piece_sub ℓ.1.2 hi)
+    exact Ioo_subset_Ico_self.trans (Z.piece_sub ℓ.1.property hi)
   uinj := (𝐅).inj
   utest := hut
   grad := (𝐅).grad
