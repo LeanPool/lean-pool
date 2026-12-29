@@ -72,7 +72,7 @@ lemma length_localCocycles_le : length O (localCocycles ρ L A B) ≤ length O (
     Y).1 <;> have Z := (tame_affineAction hB hA C hm ho ⟨·, ·⟩ hq Y.2 |>.1 h)
   exacts [by simpa [*, sub_smul] using (Z _ (.inv_mul (by simpa) (γ.property.mul_iff.2 hφ)) ▸
       C φ _ :),
-    funext ∘ (hA.decompGroup_le hφ (U := cocycleKer _ C) (Y.2 {0}) Z · ·.2)]
+    funext ∘ (hA.decompGroup_le hφ (U := cocycleKer _ C) (Y.2 {0}) Z · ·.property)]
 
 omit hm ho hq
 
@@ -90,7 +90,7 @@ lemma exists_conj_side_detects [NumberField.IsCMField E] {γ} (t : ↑hA.tameGen
   obtain rfl | ⟨hA, rfl⟩ := hv.imp_right (And.intro hA.conjPlace_star) <;> refine ⟨?_, _, hA,
     fun c ⟨C, _, _, j⟩ z ↦ (fun H ↦ ⟨fun g ⟨_, rfl, _, b, i⟩ ↦ (b.exists_smul _ hA).rec fun s k ↦ by
     simpa [*, mul_assoc] using (H (k ▸ i.conj s) ▸ C s⁻¹ _ :), fun φ f k ↦
-    (hA.decompGroup_le ?_ (j {0}) H (?_ : ?_ ∈ cocycleKer _ C) ·.2)⟩) ?_⟩
+    (hA.decompGroup_le ?_ (j {0}) H (?_ : ?_ ∈ cocycleKer _ C) ·.property)⟩) ?_⟩
   exacts [true, (T (.id _) C (u · ⟨_, rfl, _, hA, ·⟩) j ⟨·, ·⟩ z), f, k, false, (conjGal_conjGal · ▸
     T conjGal (by simp [C]) (fun _ ↦ (u _ ⟨_, rfl, _, hA, ·.conjPlace_conjGal⟩))
     (j.comp_continuous (by fun_prop)) ⟨_, @conjPlace_conjPlace A ▸ ·.conjPlace_conjGal⟩

@@ -42,7 +42,8 @@ lemma integralAfter.of_integral {n} {δ S} : stdLattice (E P s) n ≤ integralAf
 under the operators `Space.finHeisOp` x, for finite adelic vectors x with δx integral at every place
 above p. -/
 lemma finHeisOp_mem_standardData {P s n} [Fintype n] {ε} {V : Space (E P s) n ε} {p : ℕ} [q :
-  Fact p.Prime] [PadicPlace p] {δ f x} (h : x ∈ integralAfter δ (↑p ∈ ·.1)) : f ∈ standardData V δ →
+  Fact p.Prime] [PadicPlace p] {δ f x} (h : x ∈ integralAfter δ (↑p ∈ ·.asIdeal)) : f ∈ standardData
+      V δ →
   V.finHeisOp x f ∈ standardData V δ := by
   apply span_induction
   · simp_all only [Set.mem_ofPred_eq, forall_exists_index, and_imp, forall_apply_eq_imp_iff₂,
@@ -58,8 +59,8 @@ data `Parameters.standardData` of V, for ι: ℂ → ℂ_p and δ, into itself. 
 lemma omega_mem_standardData {ε} {V : Space (E P s) n ε} {p : ℕ} [q : Fact p.Prime] [PadicPlace p]
   {δ f g} (hg : g ∈ integralAbove n p) (hf : f ∈ standardData V δ) : V.ω (1,
   g) f ∈ standardData V δ := by
-  have m {x : n → 𝔸f (P.E s)} (h : x ∈ integralAfter δ (↑p ∈ ·.1)) :
-      g.val.val *ᵥ x ∈ integralAfter δ (↑p ∈ ·.1) := fun i w e ↦ by
+  have m {x : n → 𝔸f (P.E s)} (h : x ∈ integralAfter δ (↑p ∈ ·.asIdeal)) :
+      g.val.val *ᵥ x ∈ integralAfter δ (↑p ∈ ·.asIdeal) := fun i w e ↦ by
     simpa [Finset.mul_sum, mulVec, dotProduct, mul_left_comm] using!
       (mulVec_mem_intVectors_iff (hg w e)).2 (h · w e) i
   refine span_induction ?_ (by simp) (by aesop) (by aesop) hf
@@ -236,7 +237,7 @@ lemma exists_semilinear_isJetConjugate [i : V.IsStd] {R} (hR : Set.IsConjDisjoin
     (t V σ)).domRestrict V.finitePart).leftInverse ∘ₛₗ .mk (R := ℂ) (σ :=
     σ) ⟨MvPowerSeries.map σ ∘ V.jetSeries (P.jetScale s), by simp⟩ (by simp)
   have key x : L _ = _ := (congrArg _ (hJ V σ x)).trans (leftInverse_apply_of_inj (ker_eq_bot'.2
-    (coe_inj.1 <| eq_zero_of_jetSeries_eq_zero ·.2 (by grind [bigOmega_pos, norm_zero]) <|
+    (coe_inj.1 <| eq_zero_of_jetSeries_eq_zero ·.property (by grind [bigOmega_pos, norm_zero]) <|
     (renameEquiv ..).map_eq_zero_iff.1 ·)) ⟨_, rho_finVec_mem_finitePart _ (W' ..)⟩)
   have Wv : intVacuum V ∈ _ := V.finitePart.smul_mem _ (by simp)
   refine have hψ z := ?_; have hϱ := ?_; have h := ?_

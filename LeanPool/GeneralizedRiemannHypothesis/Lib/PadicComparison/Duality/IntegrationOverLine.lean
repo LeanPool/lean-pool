@@ -121,8 +121,8 @@ variable {N N' : AbFunctor (TestOver A)} {d ι} [Fintype ι]
 /-- The restriction of t to the category of pairs (c, x) with x ∈ P¹(g(c)), with the
 tautological point x placed before the d points of t. -/
 def LineStage.consTautPoint (t : LineStage A d) : LineStage A (d + 1) :=
-  ⟨t.Θ.onElements (X := projLineAlong _), t.line_formula.onElements, (cons ·.2
-  _), (funext <| cases ·.2 (congrFun (t.points.property _)))⟩
+  ⟨t.Θ.onElements (X := projLineAlong _), t.line_formula.onElements, (cons ·.val
+  _), (funext <| cases ·.map_val (congrFun (t.points.property _)))⟩
 
 /-- Integrating out the first parameter of r: pull back to the points of P¹, apply r with the
 tautological point as first parameter, and integrate over the line. -/
@@ -201,7 +201,7 @@ lemma isGood_of_integrate_params (β : ι → _) (k : D.IsGood N) (σ : _ → _)
       ((map_sum ..).trans congr(∑ i, $((mapThenComp_comp (map_restrictAlong_restrictAlong t.g _ (β
      i))).trans (congrArg _ ((T i).naturality _ _ (.onElements _) ..)))))).congr
       (congrArg _ (mapThenComp_comp map_homClass))).2
-     (h ⟨t.Θ.onElements, t.line_formula.onElements, _⟩ ⟨_, (·.2)⟩ _))) k
+     (h ⟨t.Θ.onElements, t.line_formula.onElements, _⟩ ⟨_, (·.map_val)⟩ _))) k
   | succ d ih =>
     refine ih (σ ·.succ) (T · |>.integrate) fun t r w ↦
       .trans ?_ (t.line_formula.integrate_mul_cupClass _

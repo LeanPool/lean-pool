@@ -314,7 +314,8 @@ restriction of Y to C given at A by Y(id_A, k). -/
 def TimesBNat.shiftEnd : AddChar ℕ (End (incl C ⋙ Y)) :=
   toMonoidHomEquiv.invFun ((Y.curryObj.flip.mapEnd _).comp (SingleObj.toEnd _).toMonoidHom)
 
-variable {Y} (F) in /-- The cohomology of U is that of the homotopy quotient Y. -/
+variable {Y} (F) in
+/-- The cohomology of U is that of the homotopy quotient Y. -/
 abbrev IsLine (a : Y ⟶ TimesBNat.fst C ⋙ U) := IsBijective (.restrict _ F) (freeAbMap a)
 
 /-- For a set-valued functor X on C, the projection X(A) × ℕ → X(A) induces bijections from

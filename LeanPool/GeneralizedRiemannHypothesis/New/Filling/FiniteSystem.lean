@@ -242,7 +242,7 @@ private lemma packet_mass_normalization (Z : F.IntermediateGroup) :
     ∃ D > 0, S.packetConst = D * Fintype.card S.Classes * S.siegelConst ∧ Z.massRatio ≤
     F.measureH F.congGroup * (F.groupMeasure F.congGroup ^ 2 * Fintype.card Z.Cosets) * .ofReal D :=
   ⟨_, S.of_size_bounds (by intros; positivity), rfl, div_le_of_le_mul (by
-    grw [measure_mono (t := ⋃ c : Z.Cosets, (· * c.out.1⁻¹) ⁻¹' F.congGroup) fun _ h ↦
+    grw [measure_mono (t := ⋃ c : Z.Cosets, (· * c.out.val⁻¹) ⁻¹' F.congGroup) fun _ h ↦
       (Z.exists_coset h).elim (by simp +contextual), measure_iUnion_fintype_le,
       ← mul_one (F.groupMeasure _), one_le_pow₀ hF.g_pow_mul_unipotentMass.ge,
       ← mul_one (_ * _ ^ 2), hF.box_eq.2.2.1.ge, hF.box_eq.2.1, ← hF.card_reducedImage_mul (B :=
@@ -264,7 +264,7 @@ lemma sum_blocks_le_topKernel {T₀ : Finset _} {j} [Fintype j] {c c' : j → _}
   j → _} {t : Eˣ} (h : (fun i ↦ (c i, c' i, S.reduction (n i), γ i)).Injective) (hu : ∀ i, γ i ∈ GT
   𝔰.ϱ) (hs : ∀ i, S.frameProducts (γ i) 𝔰.top 𝔰.top = t) (ht : ∀ v, S.N ^ 2 < ‖Φ v t.val‖ ^ 2) (hn :
   ∀ i, S.toPlaces T (n i) ∈ Z.val) (ho : ∀ i, S.IsIntegralOff T (S.termPosition (c i) (c' i) (γ i)))
-  (i : j) {R : Matrix _ _ ℂ} {ρ : _ → ℝ} {r} : let a (p : Fin 𝔰.ϱ → T₀) := padTuple (p · |>.1) t
+  (i : j) {R : Matrix _ _ ℂ} {ρ : _ → ℝ} {r} : let a (p : Fin 𝔰.ϱ → T₀) := padTuple (p · |>.val) t
   let ω p := Units.map (ratToPlaces T) ∘ a p
   let y i := r ^ 2 * ‖∑ p,
     S.cosetAmplitude (σ := π) T (c i) (S.reduction (n i)) (c' i) (weylElem 𝔰.ϱ (a p) * γ i)‖
@@ -390,7 +390,8 @@ lemma Filling.IsFillingLevel.exists_finite_sieveSystem {E 𝔰} [Field E] [CMTyp
   Filling E 𝔰} [S.IsAdmissible] {T : Finset _} [T.StarStable] {P : IntegralPlace (LocProd T)} {F}
   (hF : S.IsFillingLevel T F) Sg d [Fact (↑S.gIdele⁻¹ ∈ integralOff T)] : ∃ Z, (∀
   k, S.reduction k ∈ S.fixingSet Sg d → S.toPlaces T k ∈ Z.val) ∧ ∀ L : OpenAddSubgroup (LocProd T),
-  IsCompact L.carrier → SieveSystem unitOrOne (ratToPlaces T S.g⁻¹ * ·⁻¹.1) 𝔰.ϱ (fun j p q ↦ (if j ≤
+  IsCompact L.carrier → SieveSystem unitOrOne (ratToPlaces T S.g⁻¹ *
+      ·⁻¹.val) 𝔰.ϱ (fun j p q ↦ (if j ≤
   𝔰.ϱ then F.floorForm j p q Z.besselVector 1 else F.topKernel L Z p q / volume.real L.carrier) /
   Z.massRatio.toReal) (S.charOnPlaces T) ((1 + S.b⁻¹ ^ 6) / (S.b ^ (6 * 𝔰.k)) ^ #Sg) (finHeadWeight
   (𝔰.n ^ 6)) (S.frequencyGain T) := (hF.exists_intermediateGroup_lines Sg d).imp fun Z ⟨hm, hk⟩ ↦ by
@@ -427,7 +428,7 @@ lemma Filling.IsFillingLevel.exists_finite_sieveSystem {E 𝔰} [Field E] [CMTyp
     obtain ⟨rfl, ⟨i, e⟩, o⟩ := a.eq_of_not_lt' b, hF.toIsStdLevel.floorForm_top_eq_integral Z p q ξ,
       L.isOpen'.measurableSet
     have ⟨I, s⟩ := integral_skew_product (volume.map_sub_left_eq_self <|
-      (S.latMiddle _).frameGram ·⁻¹.1 𝔰.top 𝔰.top) (i.mul_prod (((by fun_prop : ContinuousOn
+      (S.latMiddle _).frameGram ·⁻¹.val 𝔰.top 𝔰.top) (i.mul_prod (((by fun_prop : ContinuousOn
       (P.ψ <| -ξ * ·) L).integrableOn_compact hl).integrable_indicator o)) (by fun_prop [frameGram])
     refine (fun k ↦ ⟨((I.congr k).div_const _).div_const _, .symm ⟨fun u ↦ ?_, ?_⟩⟩)
       (P.ae_isUnit.mono fun | _, ⟨t, rfl⟩ => ?_)

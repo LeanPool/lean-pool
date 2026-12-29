@@ -102,7 +102,7 @@ private lemma finite_tate_factor_translate (𝔠 : SplitTameChar E μ) (c : (�
     f ϖ.val a = f 1 (a * c) := by
   dsimp only
   have remaining : evalPlaces 𝔠.S c.val = 1 :=
-    funext (outside _ <| 𝔠.star_notMem _ ·.2)
+    funext (outside _ <| 𝔠.star_notMem _ ·.property)
   simp +contextual [outside, residue, idem_mul_mem_Ô, remaining]
 
 omit [Fintype b] in

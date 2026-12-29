@@ -100,7 +100,7 @@ open Matrix.Norms.L2Operator in
 /-- For an element u of the archimedean group, the maximum over infinite places of the operator
 norm of the matrix of u at that place. -/
 noncomputable abbrev maxOpNorm {E n : Type} [Field E] [NumberField E] [Fintype n] {s : n → ℤˣ}
-    (u : GInf E s) := ‖(u · |>.1.1)‖
+    (u : GInf E s) := ‖(u · |>.val.val)‖
 
 lemma star_mem_rapidOfLevel (h : F ∈ rapidOfLevel V a) :
     star F ∈ rapidOfLevel V a := h.imp (.imp .conj (by simp [IsRapid])) (congr(star $(· ·)))
@@ -140,7 +140,7 @@ lemma liftFn_eq_residueDatum (hS : places 𝔪 = Set.range w) f :
   @forall_comm ι, Matrix.map, vecToMat, reduceAt, ← residueOrZero_coe, RingHom.codRestrict]; congr
 
 lemma exists_modulus_places_eq (hw : ∀ i j, star (w i) ≠ w j) : ∃ 𝔪, places 𝔪 = Set.range w ∧
-  univ.inf (w · |>.1) ≤ 𝔪.ideal := have h (u : FinPlace E) := u.isPrime.inf_le'.trans
+  univ.inf (w · |>.asIdeal) ≤ 𝔪.ideal := have h (u : FinPlace E) := u.isPrime.inf_le'.trans
                                      (u.isPrime.prod_le.symm.trans (prod_places_le_iff (u := w)))
   ⟨⟨_, mt (isPrime_bot.inf_le'.1 ·.le) (by simp [(w _).ne_bot]), by grind⟩, Set.ext h, le_rfl⟩
 

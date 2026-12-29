@@ -121,7 +121,8 @@ lemma exists_isNoetherNormalization (h : g ≠ 0) : ∃ d Λ, evalForms Λ g 0 �
   IsNoetherNormalization (k := k) (d := d) Λ (u • g) := by
   have ⟨n, Λ, h₂⟩ : ∃ n, ∃ (Λ : _ → homogeneousSubmodule ι k 1), ∀ {K} [Field K] [Algebra k K] v,
     IsHomogSolution k g v → (∀ j, (Λ j).val.aeval v = (0 : K)) → v = 0 := ⟨_, (⟨_,
-    isHomogeneous_X _ <| (equivFin ι).2 ·⟩), by simp [(equivFin ι).forall_congr_left, funext_iff]⟩
+    isHomogeneous_X _ <| (equivFin ι).invFun ·⟩), by simp [(equivFin ι).forall_congr_left,
+                                                       funext_iff]⟩
   induction n with
   | zero => exact (h (h₂ g .refl nofun)).elim
   | succ n I =>
@@ -129,8 +130,8 @@ lemma exists_isNoetherNormalization (h : g ≠ 0) : ∃ d Λ, evalForms Λ g 0 �
       (by simpa [IsHomogSolution] using ·)
     · choose a _ using not_forall.1 (funext.mt (mul_ne_zero z (X_ne_zero 0)))
       refine I (fun i ↦ Λ i.succ - a i.succ • a⁻¹ 0 • Λ 0) fun x w H ↦ h₂ x w ?_
-      specialize w (c.aeval _ (Λ · |>.2)) ((comp_aeval_apply ..).trans h)
-      erw [comp_aeval_apply, (funext ?_ : (Λ · |>.1.aeval x) =
+      specialize w (c.aeval _ (Λ · |>.property)) ((comp_aeval_apply ..).trans h)
+      erw [comp_aeval_apply, (funext ?_ : (Λ · |>.val.aeval x) =
         (a⁻¹ 0 • evalForms Λ x 0) • algebraMap k _ ∘ a), aeval_smul_of_isHomogeneous c,
         aeval_algebraMap_apply] at w <;> simp_all [forall_fin_succ, algebraMap_eq_smul_one]
     use n, Λ, by simpa using H (isHomogeneous_X ..), fun u ↦ ⟨fun _ _ c ↦ H c ∘ by simp [

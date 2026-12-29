@@ -199,7 +199,8 @@ lemma hasZariskiDescent_genericOver {C} [Category C] Θ {F} (h : @HasPartitions 
 namespace thickeningOver
 
 /-- The natural k-algebra map W(R^♭)[1/p]/(ker θ)² → R[1/p] induced by θ, on p-adic tests. -/
-def proj : thickeningOver ⟶ genericOver := ⟨(CommAlg.homOfRingHom _ <| ·.uniqueLift.1.1.2 ∘'
+def proj : thickeningOver ⟶ genericOver :=
+    ⟨(CommAlg.homOfRingHom _ <| ·.uniqueLift.toInhabited.default.property ∘'
   _), by intros; ext; apply thickeningProj_mapThickening⟩
 
 /-- The additive map R[1/p] → W(R^♭)[1/p]/(ker θ)² sending θ(x) to the class of μx, where μ =

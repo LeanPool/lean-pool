@@ -63,7 +63,7 @@ lemma exists_z_smul_eq_sum_tameGen (r : aeval (linearFrob L.ρ d.tameGen 0) q = 
     (hx : x ∈ L.kisinModule) :
     ∃ y ∈ L.kisinAinf,
       d.z.val • y = ∑ k ∈ range (q.natDegree + 1), q.coeff k • inr (d.tameGen ^ k) • x :=
-    have n g := (d.normal.1 · · g)
+    have n g := (d.normal.conj_mem · · g)
     frame_theorem.1.2.2.2.elim fun u v ↦ v _ d.z_dvd_of_dvd_E_pow_mul _ (by
     simp [↓sum_mem, ↓smul_of_tower_mem, ↓smul_mem_kisinAinf (n _) hx.1]) fun μ ⟨hl, l, E⟩ ↦ by
   let Λ g := (DistribSMul.toLinearMap _ _ (toGp g)⁻¹ ∘ₗ l ∘ₗ overZp L.ρ g).liftBaseChange Bcris
@@ -213,7 +213,7 @@ lemma Lift.exists_tameChart {p e} [hp : ThePrime p] [Γ : GroupOverGp p] (hj : F
         pow_succ', map_mul, mul_smul, smul_mul', smul_pow']
       erw [WittVector.map_teichmuller]
       ring!)
-    (isWeilPair_zero_iff.2 i.1) (by simp [FixesLambda, *, pow_mem]) ϖ (·.2.2)
+    (isWeilPair_zero_iff.2 i.1) (by simp [FixesLambda, *, pow_mem]) ϖ (·.property.2)
     hϖ (n ∘ (.trans · he)) (this.comap _), rfl⟩
 
 namespace Lift.KummerChart.PairingSide

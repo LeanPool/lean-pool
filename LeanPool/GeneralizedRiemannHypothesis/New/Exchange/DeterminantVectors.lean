@@ -222,7 +222,7 @@ lemma surjOn_cone_integral_detVectors β z (hz : 1 ≤ z) (hn : card n' = 2 * (k
   use -∑ w, ‖q.2.val w‖ ^ 2 + .log (ideleAbs (q.2.map (.inl ..)) ^ z *
     ∏ w, normSq (q.2.val w) ^ (k + m w)); intro scalar; ext u
   erw [Real.exp_add, Real.exp_log (by simp [Real.rpow_pos_of_pos, prod_pos]), coneIntegrand, ext
-    (K _ _ (mem_maxCompactU.1 <| q.1.2.1 · ⟨⟩) · |>.trans (H ..).symm), lineTermReal,
+    (K _ _ (mem_maxCompactU.1 <| q.1.property.1 · ⟨⟩) · |>.trans (H ..).symm), lineTermReal,
     IsVacuum.smul_apply]
   have sliceValue : hy.mixedModel.slice (fun (w, i) ↦ (q.2.val w) * i.isRight.toNat)
       (R ((scalar : ℂ) * c)) u = R ((scalar : ℂ) * c) (y u) := by

@@ -293,7 +293,7 @@ lemma artin_law_component (hq' : q ≡ 1 [MOD N * m]) (hM : ∀ g, m • x g = 0
   refine ⟨_, fun u ↦ by simpa [T, ← (b u).ordRat_smul (s u)]
     using! (hw u).ordRat_ofBase (Γ := G) y, eq_zero_of_forall_hom_eq_zero fun lam ↦ ?_⟩
   let χ : QZChar G := ⟨_, (hx.1.comp (lam <| d • ·)).continuous.comp continuous_subtypeVal,
-    (by simp [*, cycPowDirichlet_smul_eq_self ·.2])⟩
+    (by simp [*, cycPowDirichlet_smul_eq_self ·.property])⟩
   have L (A : ClosurePlace) := (A.valuation_le_one l).eq_or_lt.imp_right fun h g (_ : g.val
       ∈ decompGroup _ A) ↦ show χ.val g = 0 by
     obtain ⟨δ, ⟨⟩, _⟩ := exists_inertia_cycPowDirichlet_eq (ψ := ψ) ha h1 h e
@@ -311,7 +311,8 @@ lemma artin_law_component (hq' : q ≡ 1 [MOD N * m]) (hM : ∀ g, m • x g = 0
       cycPowDirichlet_smul_eq_self c.property] using congr(lam ((_ : O) • x (c *
     $h.mul_self)))) (fun u t e ↦ (IsPlaceOver.exists_smul G (hw t) (e ▸ hw u)).rec fun _ a ↦ by
     erw [eq_inv_smul_iff, smul_smul, smul_smul] at a
-    simpa [mem_ker.1, mul_inv_eq_one, *] using D a) (s := (⟨_, (normal_ker _).1 _ (D hφ.1) <| s⁻¹
+    simpa [mem_ker.1, mul_inv_eq_one, *] using D a) (s := (⟨_,
+        (normal_ker _).conj_mem _ (D hφ.1) <| s⁻¹
     ·⟩)) (⟨hw ·, by simpa [T] using! hφ.conj _, U (b _)⟩) fun t k ↦ ((L _).elim (H _ ·
     (eq_of_le_of_not_lt (by simp) (R _ · |>.exists_smul Gal(Ω/ℚ) (R B hB) |>.rec fun _ e ↦ k ⟨_, (hw
     _).unique (by simpa [← e, smul_smul] using! t.isPlaceOver_placeOver.smul (⟨_,
@@ -371,7 +372,8 @@ attribute [local simp↓] nsmul_quot_eq_zero
 lemma exists_frob_notMem m [NeZero m] (U : {U : OpenSubgroup Gal(Ω/ℚ) // ¬cycloGalGroup m ≤ U}) (V :
   _ := U) : ∃ q : Nat.Primes, q ≡ 1 [MOD m] ∧ ∃ A σ, A (q : Ω) < 1 ∧ IsFrob A q σ ∧ σ ∉ U.val ∧
   σ ∉ V.val := (chebotarev (isOpen_ker_cycCharMod.out.sdiff (U.val.isClosed.union V.val.isClosed))
-  (Set.not_subset.1 (SubgroupClass.subset_union.1 · |>.rec U.2 V.2)) (finite_natCast_mem _)).rec
+  (Set.not_subset.1 (SubgroupClass.subset_union.1 · |>.rec U.property V.property))
+      (finite_natCast_mem _)).rec
   fun v ⟨hv, p, B, hB, σ, H, F, _⟩ ↦ ⟨⟨_, p⟩, (F.mem_ker_cycCharMod_iff
   (hB.valuation_natCast_eq_one_iff.2 hv)).1 H.1, B, σ, hB.valuation_q_lt_one, by aesop⟩
 
@@ -409,7 +411,8 @@ lemma sum_floorDiff_dvd (t : a ≡ 1 [MOD N]) (r : l.Coprime a) :
     have := congr(G * ↑($E - l ^ (1 + e) * ψ l * $F))
     use w * G; simp only [floorDiff, ↓← _root_.map_neg, ofZMod_apply, fracRep_mk, mul_div,
       Nat.mod_eq_of_lt, val_lt, Int.fract_div_natCast_eq_div_natCast_mod]; norm_cast
-    simp only [v, Nat.succ_eq_add_one, zero_add, ne_eq, Nat.add_eq_zero_iff, one_ne_zero, false_and,
+    simp only [v, Ideal.Quotient.mk_eq_mk, Nat.succ_eq_add_one, zero_add, ne_eq,
+        Nat.add_eq_zero_iff, one_ne_zero, false_and,
       not_false_eq_true, sub_mul, one_mul, two_mul, add_mul, sum_disjSum, Sum.elim_inl,
       Function.comp_apply, Sum.elim_inr, mul_left_comm a, pos, Nat.mul_div_mul_left, Nat.cast_mul,
       map_mul, Nat.cast_pow, map_sub, map_pow, map_natCast, map_add, map_sum, Int.cast_mul,
@@ -449,7 +452,7 @@ lemma exists_detecting_points_component (hX : X ≠ 0) (hl : N + e + 3 < l) : �
   obtain ⟨⟨b, ha⟩, o, _, _, op⟩ := exists_isPrimitiveRoot (ZMod l) (l - 1),
     N.coprime_of_lt_prime out
     (by lia) L.out, N.totient_le, pos (φ N),
-    (@valuation_comap_intQpBar_lt_one · · (IsAlgClosed.lift (R := ℚ)).1)
+    (@valuation_comap_intQpBar_lt_one · · (IsAlgClosed.lift (R := ℚ)).toRingHom)
   by_contra! C; obtain ⟨a, E, t⟩ := chineseRemainder o b.val 1
   cases by simpa [← natCast_eq_natCast_iff] using E
   set m := _ + 1; let Z := {x ∈ component l e ψ ν | x ≠ 0 ∧ l • x = 0}
@@ -463,8 +466,8 @@ lemma exists_detecting_points_component (hX : X ≠ 0) (hl : N + e + 3 < l) : �
   let Y (T := ∅) :=
     vanishingCocycles (cycPowDirichlet l e.succ ψ) (QuotSpan (l ^ m : O)) (inertiaOff N l T)
   cases (⟨Set.Finite.sep (finite_vanishingCocycles
-    (cycPowDirichlet_smul_eq_self ·.2 (nsmul_quot_eq_zero ..) |>.2) (by grind)) _,
-    finite_vanishingCocycles (cycPowDirichlet_smul_eq_self ·.2 (nsmul_quot_eq_zero ..) |>.1)
+    (cycPowDirichlet_smul_eq_self ·.property (nsmul_quot_eq_zero ..) |>.2) (by grind)) _,
+    finite_vanishingCocycles (cycPowDirichlet_smul_eq_self ·.property (nsmul_quot_eq_zero ..) |>.1)
     fun _ ↦ by simp [inertiaOff, inertiaAbove]; grind
     [placesDividing, IsPlaceOver.valuation_natCast_eq_one_iff]⟩ : Finite Z ∧ Finite Y)
   have s (x : Z) :=

@@ -298,7 +298,7 @@ lemma Data.IsGoodDatum.gaugeLe_markOperator_pow {v} (hv : v ∈ integralColumns)
     v) := j.rec rfl fun j i ↦ by simp [pow_succ', ← B j x h, ← i]; rfl
   apply GaugeLe.restrictToY D hΛ.not_dvd_gProd_mul_N.2.1
   simpa +contextual [Finsupp.sum, k, -sum_add_distrib] using! H.gaugeLe_chain hQ t (by
-    simp +contextual [A, (D.isLevel_columnLevel.1 ·)]) 1 (fun x h j ↦ by
+    simp +contextual [A, (D.isLevel_columnLevel.le ·)]) 1 (fun x h j ↦ by
     simpa [← Nat.cast_sum, sum_attach, -List.map_subtype] using C j x h 1) hv.2
 
 omit H hQ

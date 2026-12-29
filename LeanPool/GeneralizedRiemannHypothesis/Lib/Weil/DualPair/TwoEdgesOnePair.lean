@@ -80,7 +80,7 @@ lemma zeroTerm_omega_of_inclMatrix [WeilData E]
   (U.ratCoordMatrix g * D.i.map toAdele - D.i.map toAdele * V₀.ratCoordMatrix g₀)) f :
   D.zeroTerm (U.ω g f) = (upsilonU1.val u).val⁻¹ • V₀.ω g₀ (D.zeroTerm f) := by
   rw [twoBlockTriangular_det₀ _ (0 < wt ·), mul_comm,
-    det_eq_one_of_unitriangular (lev := (-wt ·.1))] at hu
+    det_eq_one_of_unitriangular (lev := (-wt ·.val))] at hu
   · rcases kAdelic_mul_submatrix D hD _ e ▸ D.coord_mul_frame_mul.1 _,
       D.coord_mul_frame_mul (m := n₀)
     rw [D.zeroTerm_omega g₀ (V₀.x⁻¹.mul_left_inj.1 _) (actsOnFrame_submatrix_ratCoordMatrix D hD _)
@@ -174,7 +174,8 @@ lemma arrowProduct_twistedPairWeil g g' g'' : arrowProduct (twistedPairWeil (ran
 
 lemma leftInverse_arrowTensor : arrowTensor.leftInverse (arrowTensor t) = t :=
   leftInverse_apply_of_inj (ker_eq_bot'.2 fun t
-  ht ↦ tensor_eq_zero_of_separating (f := (θ _ ∘L ϱ _ · |>.1.domRestrict _)) (by aesop) t fun x ↦ by
+  ht ↦ tensor_eq_zero_of_separating (f := (θ _ ∘L ϱ _ · |>.toLinearMap.domRestrict _))
+      (by aesop) t fun x ↦ by
   obtain ⟨⟨x, ⟨⟩⟩, ⟨⟩⟩ := flipCoords star_normNegOne_mul_self rfl (t := ε) (s := ε').φ.surjective x,
     theta_arrowProduct V V' V''
   ext y; apply_fun (· ((x ⊕ᵥ y) ∘ Equiv.sumProdDistrib ..)) at ht

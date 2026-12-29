@@ -105,7 +105,7 @@ lemma eq_of_tensorPush_eq {y} (e : Exact f g) (s : Surjective g) (i : ∀ A, Inj
   tensorPush f z = tensorPush f y → z = y := ((LongExactSeq.covariant
   ((shortExact_of_app (g := whiskerRight (Φ.whiskerLeft ((curriedTensor _).map (↟g)))
   (forget₂ ..)) i (fun _ ↦ rTensor_exact _ e s) fun _ ↦ rTensor_surjective _ s).2.map_of_exact
-  (.obj (whiskeringRight ..) _)) _).f_injective_of_g_surjective (⟨0, h · · |>.1 _ ·⟩) ·)
+  (.obj (whiskeringRight ..) _)) _).f_injective_of_g_surjective (⟨0, h · · |>.allEq _ ·⟩) ·)
 
 open WidePushout in
 /-- Let S be an O^♭-algebra and φ: b → d a map of perfect S-algebras. On perfect S-algebras, the
@@ -113,8 +113,9 @@ open WidePushout in
 lemma exists_repr_cech m : ∃ D z, AllBijective (@pointMap _ _ (cech (reprMap φ) m) D z ·) :=
   have := @PerfectAlg.closed_under_widePushoutShape p S _ _ p_eq_zero_of_algebra_oFlat; ⟨_,
     ⟨(⟨ι (fun _ ↦ φ) ·⟩), by simp [reprMap, reprFunctor, DFunLike.coe,
-    arrow_ι fun _ ↦ φ]⟩, fun _ ↦ bijective_iff_has_inverse.2 ⟨fun e ↦ ⟨desc _ _ (congr($(e.2 ·
-  0).1))⟩, by constructor <;> intro <;> solve_by_elim [Subtype.ext, funext,
+    arrow_ι fun _ ↦ φ]⟩, fun _ ↦ bijective_iff_has_inverse.2 ⟨fun e ↦ ⟨desc _ _
+        (congr($(e.property ·
+  0).down))⟩, by constructor <;> intro <;> solve_by_elim [Subtype.ext, funext,
     ULift.ext, ι_desc fun _ ↦ φ, (eq_desc_of_comp_eq ..).symm, (arrow_ι_assoc ..).symm]⟩⟩
 
 /-- For a map φ: b → d of perfect S-algebras, the functor D ↦ ℤ[Hom(b,D)]/ℤ[maps that factor
@@ -176,7 +177,7 @@ private lemma exists_tensorPush_ne_zero_of_chain {c : Set (a.obj → a.obj → P
       tensorPush liftToLimit.toLinearMap z ≠ 0 ∧ ∀ t ∈ c, t ≤ (liftToLimit · ∣ liftToLimit ·) := by
   let M : Submonoid (∀ t, (B t).obj) := eventuallyOne atTop
   have perfectPower : Bijective (fun u : ∀ t, (B t).obj ↦ u ^ p) :=
-    Bijective.piMap (B · |>.2.1)
+    Bijective.piMap (B · |>.property.bijective_frobenius)
   have nonemptyAtTop : NeBot (atTop : Filter c) :=
     atTop_neBot_iff.2 ⟨nonempty.to_subtype, chain.directedOn.isDirectedOrder⟩
   have perfect : PerfectRing (Localization M) p := by
@@ -307,7 +308,7 @@ lemma isCover_of_points (hN : ∀ x : N, pFlat • x = 0) {b b' : PerfectAlg (p 
     (hy : IsPointwiseSurjective (PadicTest.perfectTilt.whiskerLeft (reprMap y))) :
   IsCover (ι _ ⋙ moduleCoeff (almostCoeff N)) (reprMap y) :=
   let R : PerfectAlg (p := p) b.obj ⥤ PerfectAlg (p := p) OFlat :=
-      lift _ (ι _ ⋙ restrictAlg ..) (·.2)
+      lift _ (ι _ ⋙ restrictAlg ..) (·.property)
   let un {d} (φ : b ⟶ d) : d ⟶ R (perfectAlgAlong φ) := ⟨ofHom
     { toRingHom := .id _, commutes' := (φ.hom.hom'.commutes' · |>.symm) }⟩
   let i : perfectAlgAlong (𝟙 b) ⟶ perfectAlgAlong y := ⟨structureMap⟩
@@ -317,13 +318,14 @@ lemma isCover_of_points (hN : ∀ x : N, pFlat • x = 0) {b b' : PerfectAlg (p 
     (almostCoeff N)) ⟨R, tensorWith.mk b.obj (1 : b.obj) (perfectAlmostCoeff N)⟩ (pointMap (Y
     := _ ⋙ reprBy b) ⟨un (𝟙 b)⟩) from fun A w ↦ ⟨_, ⟨⟨structureMap⟩⟩, un _, rfl, fun B x f k ↦
     ⟨⟨ofHom { toRingHom := _
-              commutes' := (congr($(k).1.1.1 ·).symm.trans (x.down.hom.hom'.commutes' _)) }⟩,
+              commutes' := (congr($(k).down.hom.hom' ·).symm.trans (x.down.hom.hom'.commutes' _))
+                  }⟩,
         ⟨congr(⟨⟨$(by ext)⟩⟩), rfl⟩, fun _ ↦
     (·.2 ▸ rfl)⟩, map_bijective.2 ((TensorProduct.lid _ (perfectAlmostCoeff N
     _)).symm.bijective.comp (map_bijective bijective_id bijective_id))⟩).isCohomEquiv_incl_iff _
-    (by ext B g; use (·.elim (⟨⟨un _ ≫ R.map ·.1⟩, · ▸ rfl⟩)), (·.elim fun _ k ↦
+    (by ext B g; use (·.elim (⟨⟨un _ ≫ R.map ·.down⟩, · ▸ rfl⟩)), (·.elim fun _ k ↦
     ⟨⟨⟨ofHom { toRingHom := _
-               commutes' := (congr($(k).1.1.1 ·).trans (g.down.hom.hom'.commutes' _)) }⟩⟩,
+               commutes' := (congr($(k).down.hom.hom' ·).trans (g.down.hom.hom'.commutes' _)) }⟩⟩,
         congr(⟨⟨$(by ext)⟩⟩)⟩))).2
     ((relFreeAb.isCohomEquiv_iff_subsingleton _).2 (this · (perfectAlgAlong (𝟙 b))))
   Nat.strongRec fun n IH E ↦ subsingleton_of_forall_eq 0 fun z ↦ by_contra fun hz ↦ by
@@ -354,7 +356,7 @@ lemma isCover_of_points (hN : ∀ x : N, pFlat • x = 0) {b b' : PerfectAlg (p 
     _).1 (.of_ne_zero (u <| · ▸ zero_isRadical_iff.2 inferInstance))) (u ·.squarefree.isRadical)
   exact (hy c ⟨⟨ofHom (φ.comp (algHom ..))⟩⟩).elim fun ⟨g⟩ e ↦ w _ (.inl o) <|
     faithfullyFlat_descent (a := perfectAlgAlong (y ≫ g)) ⟨φ.kerLift,
-    (congr($(e.symm).1.1 ·))⟩ hφ i
+    (congr($(e.symm).down.hom ·))⟩ hφ i
     ⟨ofHom { toRingHom := _, commutes' := by tauto }⟩ _
 
 end

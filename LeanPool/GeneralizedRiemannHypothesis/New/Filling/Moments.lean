@@ -535,7 +535,7 @@ lemma sum_norm_amplitudeSum_le [StablyUnram E] i {x} (hx : IsCentralProj x) : �
           Complex.ofReal_one, one_pow]
       rw [scalar, one_smul, starTensor]
       dsimp only [tensor]
-      rw [← kroneckerPi_mul, funext (A · |>.2.2), kroneckerPi_one]
+      rw [← kroneckerPi_mul, funext (A · |>.property.2), kroneckerPi_one]
     let conjugated := UnitaryGroup.map_star (⟨rotation, rotationMem⟩ :
       Matrix.unitaryGroup S.BesselCoord ℂ)
     let product :=

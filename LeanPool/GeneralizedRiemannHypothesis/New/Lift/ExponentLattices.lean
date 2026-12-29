@@ -235,7 +235,7 @@ lemma valueAt_mem_valueField (hμ : μ ∈ forms) (hx : x ∈ kisinLoc) : valueA
   simpa [S_smul,
     neg_add_eq_zero, -LinearMap.map_smul_of_tower] using congr(valueAt a μ $(frame_theorem.1.1
    (k.adicBasis.coord i) (Option.rec _ _) («φ» ^ a • ·.elim (-(tau ^ L.jumpBound * r)) t)
-    (.imp_left (kisinLocAinf_le_fracSpan ·) <| ·.rec hx (phi_pow_mem_kisinLoc <| v · |>.2))
+    (.imp_left (kisinLocAinf_le_fracSpan ·) <| ·.rec hx (phi_pow_mem_kisinLoc <| v · |>.property))
     (by simpa [smul_sum, frobGroup_smul_smul, smul_smul, neg_add_eq_zero] using
     congr(«φ» ^ a • $E.symm)))))) (mul_mem (inv_mem (phiInvToBdR_mem_valueField _))
     (sum_mem fun l _ ↦ mul_mem (phiInvToBdR_mem_valueField _) (valueField_zero_le (by simp [valueAt,
@@ -245,7 +245,8 @@ lemma exists_coordRetract : ∃ r : kisinLocAinf →ₗ[k.S] L.kisinLoc, ∀ a, 
   (r ⟨a • x, m⟩).val = k.coord₀ a • x :=
   span_kisinLoc ▸ (LinearMap.exists_range_eq_graph (f := .prod _ (TensorProduct.lift (.lsmul .. ∘ₗ
   k.coord₀))) (surjective_tensorToSpan _ _) (· - · |>.exists_sum_tmul_eq.rec fun _ ⟨_, v, E⟩ ↦ by
-  simpa [eq_add_of_sub_eq E, Subtype.ext_iff] using frame_theorem.1.1 _ _ _ (v · |>.2.imp_left
+  simpa [eq_add_of_sub_eq E,
+      Subtype.ext_iff] using frame_theorem.1.1 _ _ _ (v · |>.property.imp_left
     (kisinLocAinf_le_fracSpan ·)))).imp fun r e a x m _ ↦ congrArg _ (e.le ⟨a ⊗ₜ ⟨x, m⟩, rfl⟩).symm
 
 /-- A chosen S-linear map A_inf·𝒩 → 𝒩 sending a·x to λ₀(a)·x for a in A_inf and x in 𝒩, where
@@ -264,7 +265,7 @@ lemma Hom.map_coordRetract (y : L.kisinLocAinf) (y' : L'.kisinLocAinf) (e : F.wi
     F.wittMap (coordRetract y) =
   coordRetract y' := have ⟨_, a, v, e₁⟩ := mem_span_set'.1 (span_kisinLoc.ge y.property)
   by simp [coordRetract_sum _ e₁, ← e, ← e₁,
-    coordRetract_sum (a := a) (F.wittMap_mem_kisinLoc <| v · |>.2)]
+    coordRetract_sum (a := a) (F.wittMap_mem_kisinLoc <| v · |>.property)]
 
 /-- If x has exponents c at i and μ is a form of type u at the letter a steps before i, then
 μ(φ^{−a}x) lies in every B_dR^+-submodule W containing t^{c_a(v)}B_dR^+ for all allowed

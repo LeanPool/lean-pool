@@ -180,7 +180,7 @@ noncomputable def LevelPlaces.levelModulus (S : LevelPlaces E) c (b : _ := true)
 
 lemma places_levelModulus [IsCMField E] {S : LevelPlaces E} {c : ℕ} [NeZero c] :
   (S.levelModulus c).places = range (S.chosenPlace ⊕ᵥ S.twistPlace) :=
-  Set.ext (·.2.mul_le.trans (by simp [pow_le_iff NeZero.out, _root_.GRH.prod_places_le_iff]))
+  Set.ext (·.isPrime.mul_le.trans (by simp [pow_le_iff NeZero.out, _root_.GRH.prod_places_le_iff]))
 
 /-- For a place i among the chosen and twist places, the reduction homomorphism from the residue
 ring modulo M^c·Q (c ≥ 1) to the residue field at that place. -/

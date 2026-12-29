@@ -80,7 +80,7 @@ private lemma borel_factor_near_maximum {E n : Type} [Field E] [Fintype n]
     simp [← show star v ᵥ* (signMatrix s * c) = β by
       ext; simp [vecMul_eq_sum, signMatrix, c, p, ← mul_assoc, *]
       ring, *, τ, t.re_eq_add_conj]; module, Matrix.mul_apply, Finset.sum_eq_single l] <;>
-    simp [c, signMatrix, diagonal_apply, β, apply_ite conj] <;>
+    simp [c, signMatrix, diagonal_apply, β] <;>
     grind -zetaDelta [(mod_cast by simp [r, L, exp_sub, p0, ← pq] :
       (r l * p (o l) * r l * (p (o l) - τ * x l) : ℂ) = 1)]
 

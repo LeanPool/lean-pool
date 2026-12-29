@@ -109,7 +109,7 @@ lemma isCohomEquiv_tateGen (hS : ∀ c (x : S' c), ℓ • x = 0) (hF : HasZaris
       .coe_units_iff.1 (isRoot_cyclotomic_iff.1 root)
   · obtain ⟨_, l⟩ := AddCommGroup.zmodModule (hS c), (h.zpowers_eq ▸ h.zmodEquivZPowers).symm
     use 1, m.one_notMem, fun _ _ _ ↦ (smul_eq_zero_iff_right (l.map_ne_zero_iff.2 (h.ne_one
-      Fact.out congr($(·).1)))).1 (congrArg (TensorProduct.lift ((l.toAddMonoidHom.comp
+      Fact.out congr($(·).val)))).1 (congrArg (TensorProduct.lift ((l.toAddMonoidHom.comp
       x).toIntLinearMap.smulRight 1).flip) e : _ • s = 0) ▸ map_zero (S'.map _).hom'
   exact (h.zpowers_eq.ge (x t).property).elim fun i e ↦
       (Localization.isLocalization.exists_of_eq (.trans
@@ -217,7 +217,7 @@ def projLineSetoid B [CommRing.{0} B] : Setoid (B × B) :=
 /-- The projective line as a functor on rings: B goes to the set of points (1 + uv : v) with u,
 v in B, that is, pairs (u, v) modulo `projLineSetoid`. -/
 def projLine : PointFunctor := by refine ⟨(ULift <| Quotient <| projLineSetoid ·),
-  fun f ↦ ↾(⟨·.1.map (.map f.hom f.hom) fun
+  fun f ↦ ↾(⟨·.down.map (.map f.hom f.hom) fun
   _ _ (h : _ = _) ↦ by simpa using! congr(f $h)⟩), ?_, ?_⟩ <;> intros <;> ext ⟨⟨⟩⟩ <;> rfl
 
 variable (g : C ⥤ TestOver A) {B B'} (f : B ⟶ B') (q : projLine B) (x :

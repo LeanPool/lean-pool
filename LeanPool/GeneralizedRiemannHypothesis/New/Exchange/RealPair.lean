@@ -142,7 +142,7 @@ lemma exists_stdExchange_top {t t'} {W : Space E a t} (D₁ :
   have g₁ : x₀ᴴ * J * x₀ = signMatrix t' := by simp [x₀, J, ← signMatrix_sum]
   obtain ⟨⟨γ, _, eg⟩, k, _, N⟩ :=
     smoothly_extend_matrix_inverse d, exists_contDiff_witt isHermitian (g₁ ▸ d)
-  set S := (k · |>.1.1) with ← hk
+  set S := (k · |>.val.val) with ← hk
   obtain ⟨σ, sσ, kσ, _, rσ, _⟩ := exists_contDiff_tsupport_subset (nhds_pi.le (eventually_pi fun _ :
     InfinitePlace E ↦ N.and ((by fun_prop : ContinuousAt (_ * _ * ·) _) (g₁ ▸ eg.and
     (ContinuousAt.eventually_ne (by fun_prop) d)))))
@@ -191,7 +191,7 @@ lemma exists_stdExchange_top {t t'} {W : Space E a t} (D₁ :
         (weightedNorm_realHeisOp_le ..).trans ?_); rw
         [mul_comm]; gcongr) <;> simp [realCoordSum, eNorm, pi_nnNorm_le_iff, nnNorm_le_pi_nnNorm])
   refine ⟨_, _, e', stdExchange_of_periods _ D D₁ _ _ hn (fun h ↦ (rσ ⟨z ∘
-    (fun y ↦ (h⁻¹ y).1.1 * x₀), rfl⟩).1)
+    (fun y ↦ (h⁻¹ y).val.val * x₀), rfl⟩).1)
     ((Continuous.tendsto (by fun_prop) 1).eventually_ne (by simp_all [comp_def, z, eg.eq_of_nhds]))
     R r (fun 𝔠 h ↦ ?_) (.inl fun x e w ↦ (P (atRealPlace x) (e <|
     (l (atRealPlace x)).trans <| by simp [τ, ·]) w).imp (by simp [↓← gram_map_real, J]))⟩

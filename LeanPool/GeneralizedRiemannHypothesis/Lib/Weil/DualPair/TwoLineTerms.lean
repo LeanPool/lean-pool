@@ -83,7 +83,7 @@ a(det k′) b(det k)⁻¹ times the datum (x ↦ Ψ(k′⁻¹xk), v), with k, k�
 lemma pairWeil_modDatum_Kf k k' Ψ v : pairWeil S T a b ((1, k.val), 1,
     k'.val) (modDatum S T 𝔪 Ψ v) =
   (a.val (detFin s' k'.val) * (b.val (detFin s k.val))⁻¹).val • modDatum S T 𝔪 (Ψ <|
-  (𝔪.reductionK₀ k')⁻¹.1 * · * (𝔪.reductionK₀ k).1) v := by
+  (𝔪.reductionK₀ k')⁻¹.val * · * (𝔪.reductionK₀ k).val) v := by
   erw [pairWeil_integrated_fin, pairWeil_name_of_mem, pairWeil_eq_smul_of_projOn_eq ⊤]
   all_goals try solve | simp
   simp only [↓liftFn_apply, Gf.coe_inv, coe_units_inv, Prod.forall, Function.comp_apply, detFin,
@@ -93,12 +93,13 @@ lemma pairWeil_modDatum_Kf k k' Ψ v : pairWeil S T a b ((1, k.val), 1,
     (Kf.map _ (.id _) k) (Kf.map _ (.id _) k'⁻¹)
 
 lemma modKernel_mul_Kf_left k Ψ P g h : modKernel S T a b 𝔪 Ψ P (g * (1, k.val)) h =
-  modKernel S T a b 𝔪 ((b.val (detFin s k.val) : ℂ)⁻¹ • (Ψ <| · * (𝔪.reductionK₀ k).1)) P g h := by
+  modKernel S T a b 𝔪 ((b.val (detFin s k.val) : ℂ)⁻¹ • (Ψ <| · *
+      (𝔪.reductionK₀ k).val)) P g h := by
   simpa using (pairWeil_modDatum_Kf S T a b _ k 1 .. ▸ pairTheta_mul (p := (g, h)) .. :)
 
 lemma modKernel_mul_Kf_right k Ψ P g x h : modKernel S T a b 𝔪 Ψ P g (x, h * k.val) =
     modKernel S T a
-  b 𝔪 ((a.val (detFin s' k.val) : ℂ) • (Ψ <| (𝔪.reductionK₀ k)⁻¹.1 * ·)) P g (x, h) := by
+  b 𝔪 ((a.val (detFin s' k.val) : ℂ) • (Ψ <| (𝔪.reductionK₀ k)⁻¹.val * ·)) P g (x, h) := by
   simpa using (pairWeil_modDatum_Kf S T a b _ 1 .. ▸ pairTheta_mul (p := (g, x, h)) .. :)
 
 /-- Seesaw identity in the second space: the kernel of (S, T ⊕ V) for characters a, bb′, the

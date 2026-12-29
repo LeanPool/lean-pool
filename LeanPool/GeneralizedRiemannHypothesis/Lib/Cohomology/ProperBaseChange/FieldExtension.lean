@@ -88,7 +88,8 @@ lemma IsProperOver.isOpen_zero_set_and_eq_zero (T :
     have l a {d} := @v {d} ((1 - a) * d) (by simp)
     (map_eq_zero_iff _ ((mayer_vietoris_injective (l e) (l _) (.of_preimage_le
       (hasPartitions_locConstCoeff.isCohomDense_partition _ o) (by exact .mk fun _ ↦
-      ↾(⟨⟨·.1.1.2.1⟩⟩)) fun _ y ↦ by apply Or.imp <;> rintro k _ rfl <;> erw [map_mul, map_sub, k]
+      ↾(⟨⟨·.val.val.2.down⟩⟩)) fun _ y ↦ by apply Or.imp <;> rintro k _ rfl <;> erw [map_mul,
+                                              map_sub, k]
       <;> simpa using (y.property _ rfl)) n rfl).2 fun _ k ↦ by
       simpa [*, ← map_mul, mul_mul_mul_comm] using (k.property.1 _ rfl).mul
           (k.property.2 _ rfl)).1).1

@@ -182,7 +182,7 @@ lemma modKernel_embFin_mul [WeilData E]
     {a b e e' ψ ψ'} (ha : a.HasWeight e ψ) (hb : b.HasWeight e' ψ') 𝔪 Ψ Q γ
   γ' g h : modKernelI (stdSpace ..) a b 𝔪 Ψ Q (1, (stdSpace E L).embFin γ * g)
   ((stdSpace E N).embFin γ' * h) = (∏ τ, Φ τ γ'.val.val.det ^ (-e τ) * Φ τ γ.val.val.det ^ e' τ) *
-  modKernelI (stdSpace ..) a b 𝔪 Ψ (twoSidedSubst (γ'⁻¹.1.1.map <| Φ ·) (γ.val.val.map <|
+  modKernelI (stdSpace ..) a b 𝔪 Ψ (twoSidedSubst (γ'⁻¹.val.val.map <| Φ ·) (γ.val.val.map <|
       Φ ·) Q) (1, g)
   h := by erw [modKernelI, modKernel, pairTheta, ← (pairThetaKer ..).rat_mul ⟨γ⁻¹, rfl⟩ ⟨γ'⁻¹, rfl⟩,
   pairWeil_integrated_all, realPairWeil_polyVector, mul_one] <;> simp [↓stdSpace_ratEmbed_apply,

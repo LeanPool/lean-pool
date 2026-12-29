@@ -31,7 +31,7 @@ variable {E ι ι' : Type} [Field E] [CMType E] [Fintype ι] [Fintype ι'] {ε �
 /-- The additive map y ↦ x'⁻¹ y x, taking an adelic matrix V → V' in rational coordinates to its
 coordinates in the adelic frame of Hom(V, V'). -/
 noncomputable def Space.homAtPoint (V : Space E ι ε) (V' : Space E _ ε') := show Matrix ι' ι
-  (𝔸 E) →+ _ from .mk' (matToVec <| V'.x⁻¹.1 * · * V.x.val) (by simp)
+  (𝔸 E) →+ _ from .mk' (matToVec <| V'.x⁻¹.val * · * V.x.val) (by simp)
 
 variable (V V') in
 /-- The Heisenberg bicharacter β of Hom(V, V') evaluated at two adelic matrices x, y given in

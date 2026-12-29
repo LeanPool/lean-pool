@@ -57,7 +57,8 @@ private lemma cancels_moebius_of_factorsThrough_sup {E n : Type} {X : Type*} [Fi
   have F_eq_zero (B : Submodule (ResField w) (n → ResField w)) : F B = 0 := by
     simpa using IncidenceAlgebra.moebius_inversion_bot F 0 sum_F B
   refine .mono ((FreeAddCommGroup.equivFinsupp _).injective (Finsupp.ext fun B ↦ ?_)) hv
-  simpa [sum_ite, Finsupp.single_apply, filter_filter, -zsmul_eq_mul] using F_eq_zero B
+  simpa [sum_ite, Finsupp.single_apply, filter_filter, -zsmul_eq_mul, F, μ,
+    eq_comm (a := B)] using F_eq_zero B
 
 private lemma isTangentPoly_of_translate {E : Type} [Field E] [CMBase E]
     {R : Subalgebra (𝓞 E) E} {D : PEL E} {U : UniversalFamily D R} {ν : ℕ} [NeZero ν]

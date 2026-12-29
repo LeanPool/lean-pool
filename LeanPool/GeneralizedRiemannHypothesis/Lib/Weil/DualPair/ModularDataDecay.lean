@@ -28,7 +28,7 @@ variable {n m : Type _} [Fintype n] [Fintype m] {ε : n → _} {ε' : m → _}
     _ →⋆ₙₐ[ℂ] _) _ (x, b) <;> aesop_cat
 
 @[fun_prop] lemma isProperMap_inl : IsProperMap (U.inl ε ε') := isProperMap_of_comp_of_t2 (g :=
-  (·.1.1.onFun .inl)) (by
+  (·.val.val.onFun .inl)) (by
     simp only [continuous_U_iff_matrix, U.val_inl_apply_coe]
     fun_prop) (by fun_prop)
   isClosedEmbedding_U.isProperMap

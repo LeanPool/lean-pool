@@ -94,7 +94,8 @@ noncomputable def Lagrangian.zeroTerm := mixedValue T L.completeSplitting.val.2 
 along the Lagrangian kE^p is f[0] in the Schrödinger model of this splitting: the zero term
 does not depend on the chosen splitting. -/
 lemma zeroTerm_lagrangian_eq_theta f : P.lagrangian.zeroTerm T f = θ _ ((P.homSource T).zeroTerm
-  f) := (exists_mul_eq_of_col_mem_range (P.lagrangian.completeSplitting.2.ge ⟨_, mulVec_single_one
+  f) := (exists_mul_eq_of_col_mem_range (P.lagrangian.completeSplitting.property.ge ⟨_,
+      mulVec_single_one
   _ ·⟩)).elim fun _ h ↦ by simp [Lagrangian.zeroTerm, mixedValue, P.zeroTerm_homSource_congr, ← h]
 
 /-- For a rational isometry γ of S, the splitting of S with no hyperbolic planes whose
@@ -126,7 +127,7 @@ lemma exists_isometry_orthogonal [Finite r] (l : HasLeftInv A) (h : Aᴴ * S.J *
 
 lemma exists_lagrangian_equiv_containing : ∃ σ : _ ≃ {L : Lagrangian S // colSpan D₁.k ≤ L}, ∀ L f,
   Lagrangian.zeroTerm T (σ L) f = Lagrangian.zeroTerm T L ((D₁.homSource T).zeroTerm f) := by
-  use ⟨(⟨CompleteSplitting.lagrangian <| D₁.comp ·.completeSplitting.1.2, ?_⟩), fun L ↦
+  use ⟨(⟨CompleteSplitting.lagrangian <| D₁.comp ·.completeSplitting.val.2, ?_⟩), fun L ↦
     ⟨.comap D₁.i.mulVecLin L, fun _ ↦ by
     erw [L.val.property, iff_comm]; constructor <;> intro h x hx
     · obtain ⟨a, w, rfl⟩ :=
@@ -134,7 +135,7 @@ lemma exists_lagrangian_equiv_containing : ∃ σ : _ ≃ {L : Lagrangian S // c
             L.property ·))
       erw [add_mem_cancel_left (L.property ⟨_, rfl⟩)] at hx
       simp [← h _ hx]
-    · simp [← h _ hx]⟩, ((Lagrangian.eq_of_le ?_).symm.trans ·.completeSplitting.2), fun L ↦
+    · simp [← h _ hx]⟩, ((Lagrangian.eq_of_le ?_).symm.trans ·.completeSplitting.property), fun L ↦
     Subtype.ext (Lagrangian.eq_of_le ?_)⟩, fun _ _ ↦ (zeroTerm_lagrangian_eq_theta ..).trans
     (by simp [Lagrangian.zeroTerm, mixedValue, ↓zeroTerm_homSource_comp]) <;> rintro _ ⟨x, rfl⟩
   exacts [⟨x ⊕ᵥ 0, by simp⟩, ⟨0 ⊕ᵥ x, by simp⟩,

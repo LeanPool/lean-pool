@@ -76,7 +76,7 @@ lemma integral_piTensor_eq_integratedRep {A} (hu : ∀ w, IsUnitaryRep A (π w) 
   fockSpace η) {X} [NormedAddCommGroup X] [NormedSpace ℂ X] [CompleteSpace X] (T : _ →L[ℂ] X) :
   let F (x : GInf E s) := T (piTensor fun w ↦ k w (x w) • π w (x w) (v w))
   Integrable F ∧ ∫ x, F x = T (piTensor fun w ↦
-    integratedRep (π w) (k w) (v w)) := have := (hu · |>.1)
+    integratedRep (π w) (k w) (v w)) := have := (hu · |>.continuous)
   (fun I ↦ ⟨T.integrable_comp I, T.integral_comp_comm I ▸ congrArg T (ext fun z ↦
     ((modelEval z).integral_comp_comm I).symm.trans (congr(∏ w, $(map_integratedRep (hu w) (hk w)
                   (modelEval _) _)) ▸ integral_fintype_prod_eq_prod _ :))⟩) (.mono' (.const_mul

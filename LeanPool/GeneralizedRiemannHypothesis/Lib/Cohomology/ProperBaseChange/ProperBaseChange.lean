@@ -49,14 +49,15 @@ private lemma closedFibre_killingPlaces {ℓ : ℕ} [ThePrime ℓ] {A : Type} [C
     exact hφ ⟨(_, _), placeGraph_map (hφ v ▸ v.property)⟩⟩
   let σ {J} B : ((placesFiniteOn ..).whisker testIncl).toFunctor ⟶ _ := mapOnTests (@ς J B)
   have G J [p : IsPrime J] B : IsAcyclicOver (@σ J B) ⟨ZMod ℓ⟩ := by
-    have a : Antitone (placesFiniteOn z J ·.1 : aicSubrings γ → _) := antitone_const.inf (by tauto)
+    have a : Antitone (placesFiniteOn z J ·.val : aicSubrings γ → _) :=
+        antitone_const.inf (by tauto)
     have hκ n {B B'} l x : (HV.antitoneFamily a ..).map l (locConstClass (σ B) n x) =
       locConstClass (σ B') n ((_ ⋙ locConstSpec ⟨ZMod
       ℓ⟩).map l x) := map_locConstClass (by intros; erw [← map_comp_apply]; congr 3 with ⟨⟩; rfl) n
     have V B {Λ} : _ ∨
       IsAcyclicOver (σ B) Λ := let π := ofHom (Ideal.Quotient.mk (extendedIdeal J γ B))
       (em' _).imp (exists_split_mayer_vietoris J γ u B)
-        fun n ↦ let j := ResiduePlace.mk ⟨q, _⟩ ⟨_, n⟩ (B.2.1 ⟨·, rfl⟩)
+        fun n ↦ let j := ResiduePlace.mk ⟨q, _⟩ ⟨_, n⟩ (B.property.1 ⟨·, rfl⟩)
         .of_bijective (.quotient (@isTest_of_preValuationRing j.valSubring _ _ _ _)
           ((Ideal.isRadical_iff_pow_one_lt 2 .refl).2 fun x i ↦
           (exists_map_dvd_of_mem_map i).rec fun i ⟨m, k⟩ ↦ (IsAIC.exists_pow_eq 2 i).rec fun c e ↦
@@ -65,7 +66,7 @@ private lemma closedFibre_killingPlaces {ℓ : ℕ} [ThePrime ℓ] {A : Type} [C
               φ := by
             ext ⟨_, h⟩; obtain ⟨v, rfl⟩ :=
               x.property.2 h; exact hφ ⟨_, e.substr (mem_fractionGraph_projRing ..)⟩
-          Equiv.bijective ⟨_, ((placesFiniteOn ..).toFunctor.map ·.1 ⟨⟨_,
+          Equiv.bijective ⟨_, ((placesFiniteOn ..).toFunctor.map ·.down ⟨⟨_,
             projRing_mem_killingPlaces j π⟩, fun a i ↦ (placeGraph_unique
           (baseRingMap_mem_placeGraph a) (by apply mem_fractionGraph_projRing)).trans
             (mk_ker.ge (mem_map_of_mem _ i)), q.algebraMap_residueField_surjective.forall.2
@@ -100,7 +101,7 @@ private lemma closedFibre_killingPlaces {ℓ : ℕ} [ThePrime ℓ] {A : Type} [C
     rintro ⟨B₁, B₂, C, l₁, l₂, k₁, k₂, u, v, _, k, o⟩
     obtain ⟨⟨x₁, e₁⟩, x₂, e₂⟩ := g _ l₁, g _ l₂
     have t := (HV.mayer_vietoris_injective (a l₁.le) (a l₂.le) (.of_affine_cover
-      (isRelAffine_placesFiniteOn (B := cond · B₁.1 B₂.1) |>.preimage (placesFiniteOn ..).ι)
+      (isRelAffine_placesFiniteOn (B := cond · B₁.val B₂.val) |>.preimage (placesFiniteOn ..).ι)
       fun _ ⟨_, i, j⟩ ↦ (v ⟨_, (finiteSubring_total_and_exists_place _).1⟩ j).elim
         (⟨⊤, by tauto, i, ·⟩) (⟨⊥, by tauto, i, ·⟩)) m (T := placesFiniteOn z J C)
       (by ext; simp [placesFiniteOn, u]; tauto)).1
