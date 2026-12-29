@@ -336,7 +336,7 @@ def targetParts :
       certifiedPart81, certifiedPart82]
 
 /-- Consecutive entries of targets, part 0. -/
-def targetsChunk0 : Array PatternKey := #[
+def targetsChunk0 : List PatternKey := [
   ⟨2, 1, 0, 0, #[0, 1]⟩,
   ⟨2, 1, 0, 0, #[0, 2]⟩,
   ⟨2, 1, 0, 0, #[0, 3]⟩,
@@ -531,7 +531,7 @@ def targetsChunk0 : Array PatternKey := #[
 ]
 
 /-- Consecutive entries of targets, part 1. -/
-def targetsChunk1 : Array PatternKey := #[
+def targetsChunk1 : List PatternKey := [
   ⟨4, 30, 1, 4, #[0, 0, 0, 2]⟩,
   ⟨4, 30, 1, 4, #[0, 0, 0, 3]⟩,
   ⟨4, 30, 1, 4, #[0, 1, 1, 0]⟩,
@@ -726,7 +726,7 @@ def targetsChunk1 : Array PatternKey := #[
 ]
 
 /-- Consecutive entries of targets, part 2. -/
-def targetsChunk2 : Array PatternKey := #[
+def targetsChunk2 : List PatternKey := [
   ⟨5, 62, 1, 3, #[1, 0, 0, 0, 0]⟩,
   ⟨5, 62, 1, 3, #[1, 0, 0, 1, 0]⟩,
   ⟨5, 62, 1, 3, #[1, 0, 1, 0, 0]⟩,
@@ -921,7 +921,7 @@ def targetsChunk2 : Array PatternKey := #[
 ]
 
 /-- Consecutive entries of targets, part 3. -/
-def targetsChunk3 : Array PatternKey := #[
+def targetsChunk3 : List PatternKey := [
   ⟨5, 207, 0, 6, #[2, 0, 0, 0, 0]⟩,
   ⟨5, 207, 0, 7, #[1, 0, 0, 0, 0]⟩,
   ⟨5, 207, 0, 7, #[1, 0, 0, 1, 0]⟩,
@@ -1116,7 +1116,7 @@ def targetsChunk3 : Array PatternKey := #[
 ]
 
 /-- Consecutive entries of targets, part 4. -/
-def targetsChunk4 : Array PatternKey := #[
+def targetsChunk4 : List PatternKey := [
   ⟨6, 126, 1, 3, #[0, 0, 1, 0, 0, 0]⟩,
   ⟨6, 126, 1, 3, #[1, 0, 0, 0, 0, 0]⟩,
   ⟨6, 126, 1, 5, #[0, 0, 1, 0, 0, 0]⟩,
@@ -1311,7 +1311,7 @@ def targetsChunk4 : Array PatternKey := #[
 ]
 
 /-- Consecutive entries of targets, part 5. -/
-def targetsChunk5 : Array PatternKey := #[
+def targetsChunk5 : List PatternKey := [
   ⟨6, 763, 5, 9, #[1, 0, 0, 0, 0, 0]⟩,
   ⟨6, 766, 1, 1, #[1, 0, 0, 0, 0, 0]⟩,
   ⟨6, 766, 1, 2, #[1, 0, 0, 0, 0, 0]⟩,
@@ -1506,7 +1506,7 @@ def targetsChunk5 : Array PatternKey := #[
 ]
 
 /-- Consecutive entries of targets, part 6. -/
-def targetsChunk6 : Array PatternKey := #[
+def targetsChunk6 : List PatternKey := [
   ⟨6, 1917, 2, 4, #[1, 0, 0, 0, 0, 0]⟩,
   ⟨6, 1917, 2, 6, #[1, 0, 0, 0, 0, 0]⟩,
   ⟨6, 1917, 2, 9, #[1, 0, 0, 0, 0, 0]⟩,
@@ -1677,7 +1677,9 @@ def targetsChunk6 : Array PatternKey := #[
 
 /-- The canonical keys against which the rows are compared. -/
 def targets : Array PatternKey :=
-  (targetParts.flatMap Subtype.val).toArray
+  List.toArray
+    (targetsChunk0 ++ (targetsChunk1 ++ (targetsChunk2 ++ (targetsChunk3 ++
+      (targetsChunk4 ++ (targetsChunk5 ++ targetsChunk6))))))
 
 theorem targetsMatch : targets.toList = targetParts.flatMap Subtype.val := rfl
 
