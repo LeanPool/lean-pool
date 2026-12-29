@@ -6,6 +6,7 @@ Authors: Dmitriy Kunisky
 module
 
 public import LeanPool.LiebPermanentalDominance.Lieb.Durfee.ProductInputSoundness.Algebra
+import Mathlib.Data.Fintype.CardEmbedding
 
 /-! # Tensor contractions and shared Schmidt bounds -/
 
@@ -92,42 +93,42 @@ private theorem blockPerm_right_of_le {m a N : ℕ} (hma : m ≤ a) (haN : a ≤
     rw [h1, blockPerm, Equiv.permCongr_apply]; simp
   let e : Fin (N - m) ≃ {x : Fin N // m ≤ (x : ℕ)} :=
     { toFun := fun j => ⟨blockEquiv (hma.trans haN) (Sum.inr j), by simp [blockEquiv]⟩
-      invFun := fun x => ⟨x.1.1 - m, by omega⟩
+      invFun := fun x => ⟨x.val.val - m, by omega⟩
       left_inv := fun j => Fin.ext (by simp [blockEquiv])
       right_inv := fun x => Subtype.ext (Fin.ext (by simp [blockEquiv]; omega)) }
-  have hmem : ∀ j : Fin (N - m), m ≤ (blockPerm haN 1 τ (e j).1 : ℕ) := by
+  have hmem : ∀ j : Fin (N - m), m ≤ (blockPerm haN 1 τ (e j).val : ℕ) := by
     intro j
     by_contra hlt
-    have h1 : blockPerm haN 1 τ (e j).1 = Fin.castLE (hma.trans haN) ⟨(blockPerm haN 1 τ
-      (e j).1).1, by omega⟩ :=
+    have h1 : blockPerm haN 1 τ (e j).val = Fin.castLE (hma.trans haN) ⟨(blockPerm haN 1 τ
+      (e j).val).val, by omega⟩ :=
       Fin.ext rfl
-    have h2 := hfix ⟨(blockPerm haN 1 τ (e j).1).1, by omega⟩
+    have h2 := hfix ⟨(blockPerm haN 1 τ (e j).val).val, by omega⟩
     have hinj := (blockPerm haN 1 τ).injective (h1.trans h2.symm)
-    have hge := (e j).2
+    have hge := (e j).property
     have := congrArg Fin.val hinj
     simp at this; omega
   let τ' : Perm (Fin (N - m)) :=
-    Equiv.ofBijective (fun j => e.symm ⟨blockPerm haN 1 τ (e j).1, hmem j⟩) <|
+    Equiv.ofBijective (fun j => e.symm ⟨blockPerm haN 1 τ (e j).val, hmem j⟩) <|
       (Finite.injective_iff_bijective).1 fun j₁ j₂ h => by
         have h1 := congrArg Subtype.val (e.symm.injective h)
         exact e.injective (Subtype.ext ((blockPerm haN 1 τ).injective h1))
   refine ⟨τ', ?_⟩
   ext x
   by_cases hxm : (x : ℕ) < m
-  · have hx' : x = Fin.castLE (hma.trans haN) ⟨x.1, hxm⟩ := Fin.ext rfl
-    have hx'' : x = blockEquiv (hma.trans haN) (Sum.inl ⟨x.1, hxm⟩) := by ext; simp [blockEquiv]
-    have hL : blockPerm haN 1 τ x = x := by rw [hx', hfix ⟨x.1, hxm⟩]
+  · have hx' : x = Fin.castLE (hma.trans haN) ⟨x.val, hxm⟩ := Fin.ext rfl
+    have hx'' : x = blockEquiv (hma.trans haN) (Sum.inl ⟨x.val, hxm⟩) := by ext; simp [blockEquiv]
+    have hL : blockPerm haN 1 τ x = x := by rw [hx', hfix ⟨x.val, hxm⟩]
     have hR : blockPerm (hma.trans haN) 1 τ' x = x := by
       conv_lhs => rw [hx'']
       rw [blockPerm, Equiv.permCongr_apply, Equiv.symm_apply_apply]
       simpa using hx''.symm
     rw [hL, hR]
-  · have hxe : x = (e ⟨x.1 - m, by omega⟩).1 := Fin.ext (by simp [e, blockEquiv]; omega)
-    have hxb : x = blockEquiv (hma.trans haN) (Sum.inr ⟨x.1 - m, by omega⟩) := hxe
+  · have hxe : x = (e ⟨x.val - m, by omega⟩).val := Fin.ext (by simp [e, blockEquiv]; omega)
+    have hxb : x = blockEquiv (hma.trans haN) (Sum.inr ⟨x.val - m, by omega⟩) := hxe
     conv_rhs => rw [hxb, blockPerm, Equiv.permCongr_apply]
     simp only [Equiv.symm_apply_apply, Perm.sumCongr_apply, Sum.map_inr]
-    have hτ' : blockEquiv (hma.trans haN) (Sum.inr (τ' ⟨x.1 - m, by omega⟩)) =
-        (e (τ' ⟨x.1 - m, by omega⟩)).1 := rfl
+    have hτ' : blockEquiv (hma.trans haN) (Sum.inr (τ' ⟨x.val - m, by omega⟩)) =
+        (e (τ' ⟨x.val - m, by omega⟩)).val := rfl
     rw [hτ']
     simp only [τ', Equiv.ofBijective_apply, Equiv.apply_symm_apply]
     rw [← hxe]
@@ -163,9 +164,9 @@ private theorem symIdemTail_add_eq_symIdemRight (a b : ℕ) :
   congr 1
   ext x
   by_cases hxa : (x : ℕ) < a
-  · have hx1 : x = blockEquiv (Nat.le_add_right a b) (Sum.inl ⟨x.1, hxa⟩) :=
+  · have hx1 : x = blockEquiv (Nat.le_add_right a b) (Sum.inl ⟨x.val, hxa⟩) :=
       by ext; simp [blockEquiv]
-    have hx2 : x = Fin.castAdd b ⟨x.1, hxa⟩ := Fin.ext rfl
+    have hx2 : x = Fin.castAdd b ⟨x.val, hxa⟩ := Fin.ext rfl
     have hL : blockPerm (Nat.le_add_right a b) 1 τ x = x := by
       conv_lhs => rw [hx1]
       rw [blockPerm, Equiv.permCongr_apply, Equiv.symm_apply_apply]
@@ -175,17 +176,17 @@ private theorem symIdemTail_add_eq_symIdemRight (a b : ℕ) :
       rw [lrPerm_castAdd]
       exact hx2.symm
     rw [hL, hR]
-  · have hx1 : x = blockEquiv (Nat.le_add_right a b) (Sum.inr ⟨x.1 - a, by omega⟩) := by
+  · have hx1 : x = blockEquiv (Nat.le_add_right a b) (Sum.inr ⟨x.val - a, by omega⟩) := by
       ext; simp [blockEquiv]; omega
-    have hx2 : x = Fin.natAdd a ⟨x.1 - a, by omega⟩ := Fin.ext (by simp; omega)
+    have hx2 : x = Fin.natAdd a ⟨x.val - a, by omega⟩ := Fin.ext (by simp; omega)
     have hL : blockPerm (Nat.le_add_right a b) 1 τ x =
-        blockEquiv (Nat.le_add_right a b) (Sum.inr (τ ⟨x.1 - a, by omega⟩)) := by
+        blockEquiv (Nat.le_add_right a b) (Sum.inr (τ ⟨x.val - a, by omega⟩)) := by
       conv_lhs => rw [hx1]
       rw [blockPerm, Equiv.permCongr_apply, Equiv.symm_apply_apply]
       rfl
-    have hR : lrPerm (1 : Perm (Fin a)) (e τ) x = Fin.natAdd a (e τ ⟨x.1 - a, by omega⟩) := by
+    have hR : lrPerm (1 : Perm (Fin a)) (e τ) x = Fin.natAdd a (e τ ⟨x.val - a, by omega⟩) := by
       conv_lhs => rw [hx2]
-      exact lrPerm_natAdd 1 (e τ) ⟨x.1 - a, by omega⟩
+      exact lrPerm_natAdd 1 (e τ) ⟨x.val - a, by omega⟩
     rw [hL, hR]
     simp [blockEquiv, e, Equiv.permCongr_apply]
 
@@ -265,17 +266,17 @@ private theorem avgBlockLeft_mul_right_comm {a N : ℕ} (ha : a ≤ N)
 
 theorem spechtAct_smul {N : ℕ} (α : Nat.Partition N) (c : ℂ)
     (x : MonoidAlgebra ℂ (Perm (Fin N))) : spechtAct α (c • x) = c • spechtAct α x :=
-  LinearMap.ext fun v => Subtype.ext (smul_mul_assoc c x v.1)
+  LinearMap.ext fun v => Subtype.ext (smul_mul_assoc c x v.val)
 
 private theorem spechtAct_sub {N : ℕ} (α : Nat.Partition N)
     (x y : MonoidAlgebra ℂ (Perm (Fin N))) : spechtAct α (x - y) = spechtAct α x - spechtAct α y :=
-  LinearMap.ext fun v => Subtype.ext (sub_mul x y v.1)
+  LinearMap.ext fun v => Subtype.ext (sub_mul x y v.val)
 
 theorem spechtAct_sum {N : ℕ} {ι : Type*} (α : Nat.Partition N) (s : Finset ι)
     (f : ι → MonoidAlgebra ℂ (Perm (Fin N))) :
     spechtAct α (∑ i ∈ s, f i) = ∑ i ∈ s, spechtAct α (f i) :=
   LinearMap.ext fun v => Subtype.ext (by
-    change (∑ i ∈ s, f i) * v.1 = ((∑ i ∈ s, spechtAct α (f i)) v).1
+    change (∑ i ∈ s, f i) * v.val = ((∑ i ∈ s, spechtAct α (f i)) v).val
     rw [Finset.sum_mul, LinearMap.sum_apply, Submodule.coe_sum]
     rfl)
 
@@ -456,18 +457,18 @@ theorem multiplicity_one_avgBlockLeft {a N : ℕ} (ha : a ≤ N)
   have hv0 : v0 ≠ 0 := fun h => hw0 (congrArg Subtype.val h)
   have hv0_span : ∀ w : LinearMap.range (spechtAct α Y), ∃ c : ℂ, c • v0 = w :=
     (finrank_eq_one_iff_of_ne_zero' v0 hv0).1 hdim1
-  have hXv0_mem : spechtAct α X v0.1 ∈ LinearMap.range (spechtAct α Y) := by
-    obtain ⟨w, hw⟩ := v0.2
+  have hXv0_mem : spechtAct α X v0.val ∈ LinearMap.range (spechtAct α Y) := by
+    obtain ⟨w, hw⟩ := v0.property
     refine ⟨spechtAct α X w, ?_⟩
     rw [← hw, ← LinearMap.comp_apply, ← LinearMap.comp_apply, ← spechtAct_mul, ← spechtAct_mul,
       hXY_comm]
-  obtain ⟨c, hc⟩ := hv0_span ⟨spechtAct α X v0.1, hXv0_mem⟩
+  obtain ⟨c, hc⟩ := hv0_span ⟨spechtAct α X v0.val, hXv0_mem⟩
   have hXY_eq : spechtAct α ((X - c • F) * Y) = 0 := by
     ext w
     simp only [LinearMap.zero_apply, spechtAct_mul, LinearMap.comp_apply]
     obtain ⟨a0, ha0⟩ := hv0_span ⟨spechtAct α Y w, ⟨w, rfl⟩⟩
-    have hYw : spechtAct α Y w = a0 • v0.1 := (congrArg Subtype.val ha0).symm
-    have hF_v0 : spechtAct α F v0.1 = v0.1 := by
+    have hYw : spechtAct α Y w = a0 • v0.val := (congrArg Subtype.val ha0).symm
+    have hF_v0 : spechtAct α F v0.val = v0.val := by
       have hFY : F * Y = Y := by
         have hcy : centralIdempotent μ * yμ = yμ := by
           have : centralIdempotent μ * youngSymmetrizer μ = youngSymmetrizer μ := by
@@ -478,9 +479,9 @@ theorem multiplicity_one_avgBlockLeft {a N : ℕ} (ha : a ≤ N)
         rw [mul_three_mul_three _ _ _ _ _ _ (centralIdempotent_mul_comm α _).symm
           (symIdemTail_mul_comm_blockLeftAlg ha _) (centralIdempotent_mul_comm α _),
           ← map_mul, hcy, centralIdempotent_mul_self, symIdemTail_mul_self]
-      obtain ⟨w0, hw0⟩ := v0.2
+      obtain ⟨w0, hw0⟩ := v0.property
       rw [← hw0, ← LinearMap.comp_apply, ← spechtAct_mul, hFY]
-    have hXv0 : spechtAct α X v0.1 = c • v0.1 := congrArg Subtype.val hc.symm
+    have hXv0 : spechtAct α X v0.val = c • v0.val := congrArg Subtype.val hc.symm
     rw [hYw, spechtAct_sub, spechtAct_smul, LinearMap.sub_apply, LinearMap.smul_apply, map_smul,
       map_smul, hXv0, hF_v0, smul_comm, sub_self]
   have hXcF_α : spechtAct α (X - c • F) = 0 := by
@@ -802,31 +803,31 @@ slots). -/
   joinFin hkq c gR
 
 theorem joinTail_apply_lt {s k : ℕ} (hks : k ≤ s) {α : Type*}
-    (fL : Fin (s - k) → α) (c : Fin k → α) (i : Fin s) (hi : i.1 < s - k) :
-    joinTail hks fL c i = fL ⟨i.1, hi⟩ := by
-  have h : i = blockEquiv (Nat.sub_le s k) (Sum.inl ⟨i.1, hi⟩) := by ext; simp [blockEquiv]
+    (fL : Fin (s - k) → α) (c : Fin k → α) (i : Fin s) (hi : i.val < s - k) :
+    joinTail hks fL c i = fL ⟨i.val, hi⟩ := by
+  have h : i = blockEquiv (Nat.sub_le s k) (Sum.inl ⟨i.val, hi⟩) := by ext; simp [blockEquiv]
   conv_lhs => rw [h]
   simp [joinTail, joinFin]
 
 theorem joinTail_apply_ge {s k : ℕ} (hks : k ≤ s) {α : Type*}
-    (fL : Fin (s - k) → α) (c : Fin k → α) (i : Fin s) (hi : s - k ≤ i.1) :
-    joinTail hks fL c i = c ⟨i.1 - (s - k), by omega⟩ := by
-  have h : i = blockEquiv (Nat.sub_le s k) (Sum.inr ⟨i.1 - (s - k), by omega⟩) := by
+    (fL : Fin (s - k) → α) (c : Fin k → α) (i : Fin s) (hi : s - k ≤ i.val) :
+    joinTail hks fL c i = c ⟨i.val - (s - k), by omega⟩ := by
+  have h : i = blockEquiv (Nat.sub_le s k) (Sum.inr ⟨i.val - (s - k), by omega⟩) := by
     ext; simp [blockEquiv]; omega
   conv_lhs => rw [h]
   simp [joinTail, joinFin]
 
 theorem joinHead_apply_lt {q k : ℕ} (hkq : k ≤ q) {α : Type*}
-    (c : Fin k → α) (gR : Fin (q - k) → α) (j : Fin q) (hj : j.1 < k) :
-    joinHead hkq c gR j = c ⟨j.1, hj⟩ := by
-  have h : j = blockEquiv hkq (Sum.inl ⟨j.1, hj⟩) := by ext; simp [blockEquiv]
+    (c : Fin k → α) (gR : Fin (q - k) → α) (j : Fin q) (hj : j.val < k) :
+    joinHead hkq c gR j = c ⟨j.val, hj⟩ := by
+  have h : j = blockEquiv hkq (Sum.inl ⟨j.val, hj⟩) := by ext; simp [blockEquiv]
   conv_lhs => rw [h]
   simp [joinHead, joinFin]
 
 theorem joinHead_apply_ge {q k : ℕ} (hkq : k ≤ q) {α : Type*}
-    (c : Fin k → α) (gR : Fin (q - k) → α) (j : Fin q) (hj : k ≤ j.1) :
-    joinHead hkq c gR j = gR ⟨j.1 - k, by omega⟩ := by
-  have h : j = blockEquiv hkq (Sum.inr ⟨j.1 - k, by omega⟩) := by
+    (c : Fin k → α) (gR : Fin (q - k) → α) (j : Fin q) (hj : k ≤ j.val) :
+    joinHead hkq c gR j = gR ⟨j.val - k, by omega⟩ := by
+  have h : j = blockEquiv hkq (Sum.inr ⟨j.val - k, by omega⟩) := by
     ext; simp [blockEquiv]; omega
   conv_lhs => rw [h]
   simp [joinHead, joinFin]
@@ -861,7 +862,7 @@ theorem sum_fin_eq_sum_joinHead {q k D : ℕ} (hkq : k ≤ q) (F : (Fin q → Fi
 /-- Canonical `k`-matching `Fin s ⇀ Fin q`: matches the last `k` left slots with the first `k`
 right slots. -/
 private def canonM {s q : ℕ} (k : ℕ) (hks : k ≤ s) (hkq : k ≤ q) : Fin s → Option (Fin q) :=
-  fun i => if h : s - k ≤ i.1 then some ⟨i.1 - (s - k), by omega⟩ else none
+  fun i => if h : s - k ≤ i.val then some ⟨i.val - (s - k), by omega⟩ else none
 
 private theorem isPInj_canonM {s q : ℕ} (k : ℕ) (hks : k ≤ s) (hkq : k ≤ q) :
     IsPInj (canonM k hks hkq) := by
@@ -874,16 +875,16 @@ private theorem isPInj_canonM {s q : ℕ} (k : ℕ) (hks : k ≤ s) (hkq : k ≤
 private theorem card_msupp_canonM {s q : ℕ} (k : ℕ) (hks : k ≤ s) (hkq : k ≤ q) :
     (msupp (canonM k hks hkq)).card = k := by
   have heq : msupp (canonM k hks hkq) =
-      (Finset.univ : Finset (Fin k)).image (fun j => ⟨s - k + j.1, by omega⟩) := by
+      (Finset.univ : Finset (Fin k)).image (fun j => ⟨s - k + j.val, by omega⟩) := by
     ext i
     simp only [mem_msupp, canonM, Finset.mem_image, Finset.mem_univ, true_and]
     constructor
     · intro hi
-      by_cases h : s - k ≤ i.1
-      · exact ⟨⟨i.1 - (s - k), by omega⟩, Fin.ext (by simp; omega)⟩
+      by_cases h : s - k ≤ i.val
+      · exact ⟨⟨i.val - (s - k), by omega⟩, Fin.ext (by simp; omega)⟩
       · simp [h] at hi
     · rintro ⟨j, rfl⟩
-      simp [show s - k ≤ s - k + j.1 by omega]
+      simp [show s - k ≤ s - k + j.val by omega]
   rw [heq, Finset.card_image_of_injective _ (fun j₁ j₂ h => by
     have hv := congrArg Fin.val h
     exact Fin.ext (by simp at hv; omega)), Finset.card_univ, Fintype.card_fin]
@@ -914,8 +915,8 @@ private theorem contractK_normSq {s q D : ℕ} (k : ℕ) (hks : k ≤ s) (hkq : 
         mLeft (canonM k hks hkq) (joinTail hks fL c1) (joinHead hkq c2 gR) =
           joinTail hks fL c2 := by
       intro c1 c2 gR; funext i
-      by_cases hi : s - k ≤ i.1
-      · rw [mLeft_of_some (show canonM k hks hkq i = some ⟨i.1 - (s - k),
+      by_cases hi : s - k ≤ i.val
+      · rw [mLeft_of_some (show canonM k hks hkq i = some ⟨i.val - (s - k),
           by omega⟩ by simp [canonM, hi]),
           joinHead_apply_lt hkq c2 gR _ (by simp; omega), joinTail_apply_ge hks fL c2 i hi]
       · rw [mLeft_of_none (show canonM k hks hkq i = none by simp [canonM, hi]),
@@ -924,9 +925,9 @@ private theorem contractK_normSq {s q D : ℕ} (k : ℕ) (hks : k ≤ s) (hkq : 
         mRight (canonM k hks hkq) (joinTail hks fL c1) (joinHead hkq c2 gR) =
           joinHead hkq c1 gR := by
       intro c1 c2 gR; funext j
-      by_cases hj : j.1 < k
-      · have hsome : canonM k hks hkq ⟨s - k + j.1, by omega⟩ = some j := by
-          simp only [canonM, show s - k ≤ s - k + j.1 by omega, ↓reduceDIte]
+      by_cases hj : j.val < k
+      · have hsome : canonM k hks hkq ⟨s - k + j.val, by omega⟩ = some j := by
+          simp only [canonM, show s - k ≤ s - k + j.val by omega, ↓reduceDIte]
           congr 1; ext; simp
         rw [mRight_of_some (isPInj_canonM k hks hkq) hsome,
           joinTail_apply_ge hks fL c1 _ (by simp), joinHead_apply_lt hkq c1 gR j hj]
@@ -1015,8 +1016,8 @@ private noncomputable def contractK_gram {s q D : ℕ} (k : ℕ) (hks : k ≤ s)
     if ∀ i : Fin (s - k), f (Fin.castLE (Nat.sub_le s k) i) =
       f' (Fin.castLE (Nat.sub_le s k) i) then
       ∑ gR : Fin (q - k) → Fin D,
-        w (joinHead hkq (fun j : Fin k => f ⟨s - k + j.1, by omega⟩) gR) *
-        star (w (joinHead hkq (fun j : Fin k => f' ⟨s - k + j.1, by omega⟩) gR))
+        w (joinHead hkq (fun j : Fin k => f ⟨s - k + j.val, by omega⟩) gR) *
+        star (w (joinHead hkq (fun j : Fin k => f' ⟨s - k + j.val, by omega⟩) gR))
     else 0
 
 private theorem star_dotProduct_contractK_gram {s q D : ℕ} (k : ℕ) (hks : k ≤ s) (hkq : k ≤ q)
@@ -1052,11 +1053,11 @@ private theorem star_dotProduct_contractK_gram {s q D : ℕ} (k : ℕ) (hks : k 
         have heq_lt : ∀ i : Fin (s - k),
             joinTail hks fL c1 (Fin.castLE (Nat.sub_le s k) i) =
               joinTail hks fL c2 (Fin.castLE (Nat.sub_le s k) i) := fun i => by
-          rw [joinTail_apply_lt hks fL c1 _ i.2, joinTail_apply_lt hks fL c2 _ i.2]
+          rw [joinTail_apply_lt hks fL c1 _ i.isLt, joinTail_apply_lt hks fL c2 _ i.isLt]
         rw [ite_eq_left heq_lt]
-        have hc1 : (fun j : Fin k => joinTail hks fL c1 ⟨s - k + j.1, by omega⟩) = c1 := by
+        have hc1 : (fun j : Fin k => joinTail hks fL c1 ⟨s - k + j.val, by omega⟩) = c1 := by
           funext j; rw [joinTail_apply_ge hks fL c1 _ (by simp)]; congr 1; ext; simp
-        have hc2 : (fun j : Fin k => joinTail hks fL c2 ⟨s - k + j.1, by omega⟩) = c2 := by
+        have hc2 : (fun j : Fin k => joinTail hks fL c2 ⟨s - k + j.val, by omega⟩) = c2 := by
           funext j; rw [joinTail_apply_ge hks fL c2 _ (by simp)]; congr 1; ext; simp
         rw [hc1, hc2]
       · rw [ite_eq_right hfl]
@@ -1068,7 +1069,7 @@ private theorem star_dotProduct_contractK_gram {s q D : ℕ} (k : ℕ) (hks : k 
               joinTail hks fL' c2 (Fin.castLE (Nat.sub_le s k) i) := by
           intro hall; apply hfl; funext i
           have := hall i
-          rw [joinTail_apply_lt hks fL c1 _ i.2, joinTail_apply_lt hks fL' c2 _ i.2] at this
+          rw [joinTail_apply_lt hks fL c1 _ i.isLt, joinTail_apply_lt hks fL' c2 _ i.isLt] at this
           exact this.symm
         rw [ite_eq_right hne, zero_mul]
     simp_rw [hkill]
@@ -1093,21 +1094,21 @@ private theorem contractK_gram_comm_blockLeft {s q D : ℕ} (k : ℕ) (hks : k �
     rw [← blockHom_apply (Nat.sub_le s k) (σ, 1), ← blockHom_apply (Nat.sub_le s k) (σ⁻¹, 1),
       ← map_inv]; simp
   have htail_L : ∀ j : Fin k,
-      (f ∘ ⇑(blockPerm (Nat.sub_le s k) σ 1)) ⟨s - k + j.1, by omega⟩ = f ⟨s - k + j.1,
+      (f ∘ ⇑(blockPerm (Nat.sub_le s k) σ 1)) ⟨s - k + j.val, by omega⟩ = f ⟨s - k + j.val,
         by omega⟩ := by
     intro j
-    have hidx : (⟨s - k + j.1, by omega⟩ : Fin s) =
-        blockEquiv (Nat.sub_le s k) (Sum.inr ⟨j.1, by omega⟩) := by ext; simp [blockEquiv]
+    have hidx : (⟨s - k + j.val, by omega⟩ : Fin s) =
+        blockEquiv (Nat.sub_le s k) (Sum.inr ⟨j.val, by omega⟩) := by ext; simp [blockEquiv]
     simp only [Function.comp_apply]
     conv_lhs => rw [hidx, blockPerm, Equiv.permCongr_apply, Equiv.symm_apply_apply]
     simp [← hidx]
   have htail_R : ∀ j : Fin k,
-      (f' ∘ ⇑(blockPerm (Nat.sub_le s k) σ 1)⁻¹) ⟨s - k + j.1, by omega⟩ = f' ⟨s - k + j.1,
+      (f' ∘ ⇑(blockPerm (Nat.sub_le s k) σ 1)⁻¹) ⟨s - k + j.val, by omega⟩ = f' ⟨s - k + j.val,
         by omega⟩ := by
     intro j
     rw [hinv]
-    have hidx : (⟨s - k + j.1, by omega⟩ : Fin s) =
-        blockEquiv (Nat.sub_le s k) (Sum.inr ⟨j.1, by omega⟩) := by ext; simp [blockEquiv]
+    have hidx : (⟨s - k + j.val, by omega⟩ : Fin s) =
+        blockEquiv (Nat.sub_le s k) (Sum.inr ⟨j.val, by omega⟩) := by ext; simp [blockEquiv]
     simp only [Function.comp_apply]
     conv_lhs => rw [hidx, blockPerm, Equiv.permCongr_apply, Equiv.symm_apply_apply]
     simp [← hidx]
@@ -1422,16 +1423,16 @@ theorem avg_perm_contractK_pieriTail_eq {s q D : ℕ} {k : ℕ} (hkq : k ≤ q) 
         congr 2
         let τ' : Perm (Fin k) := (finCongr (Nat.sub_sub_self hks)).permCongr τ⁻¹
         have hcomp : joinHead hkq (fun j : Fin k => (f' ∘ ⇑(blockPerm
-          (Nat.sub_le s k) 1 τ)⁻¹) ⟨s - k + j.1, by omega⟩) gR =
-            joinHead hkq (fun j : Fin k => f' ⟨s - k + j.1,
+          (Nat.sub_le s k) 1 τ)⁻¹) ⟨s - k + j.val, by omega⟩) gR =
+            joinHead hkq (fun j : Fin k => f' ⟨s - k + j.val,
               by omega⟩) gR ∘ ⇑(blockPerm hkq τ' 1) := by
-          rw [show joinHead hkq (fun j : Fin k => f' ⟨s - k + j.1,
+          rw [show joinHead hkq (fun j : Fin k => f' ⟨s - k + j.val,
             by omega⟩) gR ∘ ⇑(blockPerm hkq τ' 1) =
-            joinHead hkq ((fun j : Fin k => f' ⟨s - k + j.1, by omega⟩) ∘ ⇑τ') gR by
+            joinHead hkq ((fun j : Fin k => f' ⟨s - k + j.val, by omega⟩) ∘ ⇑τ') gR by
             simp only [joinHead, joinFin_comp_blockPerm, Equiv.Perm.coe_one, Function.comp_id]]
           congr 1; funext j
-          have hj : (⟨s - k + j.1, by omega⟩ : Fin s) =
-              blockEquiv (Nat.sub_le s k) (Sum.inr ⟨j.1, by omega⟩) := by ext; simp [blockEquiv]
+          have hj : (⟨s - k + j.val, by omega⟩ : Fin s) =
+              blockEquiv (Nat.sub_le s k) (Sum.inr ⟨j.val, by omega⟩) := by ext; simp [blockEquiv]
           simp only [Function.comp_apply, hinv]
           conv_lhs => rw [hj, blockPerm, Equiv.permCongr_apply, Equiv.symm_apply_apply]
           exact congrArg f' (Fin.ext (by
@@ -1531,9 +1532,9 @@ private theorem exists_perm_canonM {s q k : ℕ} (hks : k ≤ s) (hkq : k ≤ q)
   have hKcard : K.card = k := hMk
   let eK : Fin k ≃ K := (Fintype.equivFinOfCardEq (by rw [Fintype.card_coe, hKcard])).symm
   let imgF : Fin k → Fin q := fun j =>
-    (Option.isSome_iff_exists.1 (mem_msupp.1 (eK j).2)).choose
-  have himgF_spec : ∀ j : Fin k, M (eK j).1 = some (imgF j) := fun j =>
-    (Option.isSome_iff_exists.1 (mem_msupp.1 (eK j).2)).choose_spec
+    (Option.isSome_iff_exists.1 (mem_msupp.1 (eK j).property)).choose
+  have himgF_spec : ∀ j : Fin k, M (eK j).val = some (imgF j) := fun j =>
+    (Option.isSome_iff_exists.1 (mem_msupp.1 (eK j).property)).choose_spec
   have himgF_inj : Function.Injective imgF := fun j₁ j₂ h =>
     eK.injective (Subtype.ext (hM _ _ _ (himgF_spec j₁) (h ▸ himgF_spec j₂)))
   set R : Finset (Fin q) := Finset.univ.image imgF
@@ -1552,8 +1553,8 @@ private theorem exists_perm_canonM {s q k : ℕ} (hks : k ≤ s) (hkq : k ≤ q)
           Sum.inl ⟨i, Finset.mem_sdiff.2 ⟨Finset.mem_univ _, h⟩⟩
         left_inv := fun x => by
           cases x with
-          | inl a => have h := (Finset.mem_sdiff.1 a.2).2; simp [h]
-          | inr b => simp [b.2]
+          | inl a => have h := (Finset.mem_sdiff.1 a.property).2; simp [h]
+          | inr b => simp [b.property]
         right_inv := fun i => by by_cases h : i ∈ K <;> simp [h] }
   let eS2 : Fin (s - k) ⊕ Fin k ≃ Fin s :=
     (Equiv.sumCongr (Equiv.refl _) (finCongr (Nat.sub_sub_self hks)).symm).trans
@@ -1576,35 +1577,35 @@ private theorem exists_perm_canonM {s q k : ℕ} (hks : k ≤ s) (hkq : k ≤ q)
           Sum.inr ⟨y, Finset.mem_sdiff.2 ⟨Finset.mem_univ _, h⟩⟩
         left_inv := fun x => by
           cases x with
-          | inl a => simp [a.2]
-          | inr b => have h := (Finset.mem_sdiff.1 b.2).2; simp [h]
+          | inl a => simp [a.property]
+          | inr b => have h := (Finset.mem_sdiff.1 b.property).2; simp [h]
         right_inv := fun y => by by_cases h : y ∈ R <;> simp [h] }
   let τ : Perm (Fin q) := eQ.symm.trans (blockEquiv hkq)
   refine ⟨σ, τ, ?_⟩
   funext i
   simp only [Function.comp_apply]
-  by_cases hi : s - k ≤ i.1
-  · set j : Fin k := ⟨i.1 - (s - k), by omega⟩
+  by_cases hi : s - k ≤ i.val
+  · set j : Fin k := ⟨i.val - (s - k), by omega⟩
     have hi2 : i = eS2 (Sum.inr j) := by
       ext; simp [eS2, blockEquiv, j]; omega
-    have hσi : σ⁻¹ i = (eK j).1 := by
-      change (eS2.symm.trans eS) i = (eK j).1
+    have hσi : σ⁻¹ i = (eK j).val := by
+      change (eS2.symm.trans eS) i = (eK j).val
       rw [hi2]; simp [eS]
     rw [hσi, himgF_spec j, Option.map_some]
-    have hτj : τ (imgF j) = ⟨j.1, by omega⟩ := by
+    have hτj : τ (imgF j) = ⟨j.val, by omega⟩ := by
       have h1 : imgF j = eQ (Sum.inl j) := rfl
-      change blockEquiv hkq (eQ.symm (imgF j)) = ⟨j.1, by omega⟩
+      change blockEquiv hkq (eQ.symm (imgF j)) = ⟨j.val, by omega⟩
       rw [h1, Equiv.symm_apply_apply]
       ext; simp [blockEquiv]
     rw [hτj]
     simp [canonM, hi, j]
-  · set l : Fin (s - k) := ⟨i.1, by omega⟩
+  · set l : Fin (s - k) := ⟨i.val, by omega⟩
     have hi2 : i = eS2 (Sum.inl l) := by ext; simp [eS2, blockEquiv, l]
-    have hσi : σ⁻¹ i = (eKc l).1 := by
-      change (eS2.symm.trans eS) i = (eKc l).1
+    have hσi : σ⁻¹ i = (eKc l).val := by
+      change (eS2.symm.trans eS) i = (eKc l).val
       rw [hi2]; simp [eS]
-    have hnot : (eKc l).1 ∉ K := (Finset.mem_sdiff.1 (eKc l).2).2
-    have hnone : M (eKc l).1 = none :=
+    have hnot : (eKc l).val ∉ K := (Finset.mem_sdiff.1 (eKc l).property).2
+    have hnone : M (eKc l).val = none :=
       Option.not_isSome_iff_eq_none.1 (fun h => hnot (mem_msupp.2 h))
     rw [hσi, hnone, Option.map_none]
     simp [canonM, hi]
@@ -1654,7 +1655,8 @@ private theorem card_pinj_eq (s q k : ℕ) :
     · intro M hM
       have hMsupp : msupp M = K := (Finset.mem_filter.1 hM).2
       have hMpinj : IsPInj M := (Finset.mem_filter.1 (Finset.mem_filter.1 hM).1).2.1
-      have hSome : ∀ x : K, (M x.1).isSome := fun x => mem_msupp.1 (by rw [hMsupp]; exact x.2)
+      have hSome : ∀ x : K, (M x.val).isSome :=
+          fun x => mem_msupp.1 (by rw [hMsupp]; exact x.property)
       let e : K ↪ Fin q :=
         ⟨fun x : K => (Option.isSome_iff_exists.1 (hSome x)).choose,
           fun x₁ x₂ h => by
@@ -1777,21 +1779,22 @@ theorem isSymProd_factor_choose {q D : ℕ} {w : (Fin q → Fin D) → ℂ} (hw 
   let eT : Fin (q.choose k) ≃ T := (Fintype.equivFinOfCardEq (by rw [Fintype.card_coe,
     hTcard])).symm
   let uA : (A : T) → (Fin k → Fin D) → ℂ := fun A c =>
-    (q.factorial : ℂ)⁻¹ * ∑ eA : A.1 ≃ Fin k, ∏ j : A.1, y j.1 (c (eA j))
+    (q.factorial : ℂ)⁻¹ * ∑ eA : A.val ≃ Fin k, ∏ j : A.val, y j.val (c (eA j))
   let vA : (A : T) → (Fin (q - k) → Fin D) → ℂ := fun A gR =>
-    ∑ eAc : ((Finset.univ \ A.1 : Finset (Fin q))) ≃ Fin (q - k),
-      ∏ j : (Finset.univ \ A.1 : Finset (Fin q)), y j.1 (gR (eAc j))
+    ∑ eAc : ((Finset.univ \ A.val : Finset (Fin q))) ≃ Fin (q - k),
+      ∏ j : (Finset.univ \ A.val : Finset (Fin q)), y j.val (gR (eAc j))
   refine ⟨fun t => uA (eT t), fun t => vA (eT t), fun c gR => ?_⟩
   rw [hy (joinHead hkq c gR)]
   let preimg : Perm (Fin q) → Finset (Fin q) := fun τ => Finset.univ.filter fun j : Fin q =>
-    (τ j).1 < k
+    (τ j).val < k
   have hpre_mem : ∀ τ : Perm (Fin q), preimg τ ∈ T := fun τ => by
     rw [Finset.mem_powersetCard]
     refine ⟨Finset.subset_univ _, ?_⟩
-    have heq : preimg τ = (Finset.univ : Finset (Fin k)).image (fun i => τ⁻¹ ⟨i.1, by omega⟩) := by
+    have heq : preimg τ = (Finset.univ : Finset (Fin k)).image (fun i => τ⁻¹ ⟨i.val,
+        by omega⟩) := by
       ext j
       simp only [preimg, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image]
-      exact ⟨fun h => ⟨⟨(τ j).1, h⟩, by simp⟩, fun ⟨i, hi⟩ => by subst hi; simp⟩
+      exact ⟨fun h => ⟨⟨(τ j).val, h⟩, by simp⟩, fun ⟨i, hi⟩ => by subst hi; simp⟩
     rw [heq, Finset.card_image_of_injective _ (fun i₁ i₂ h => Fin.ext (by
       have := congrArg Fin.val (τ⁻¹.injective h); simpa using this)),
       Finset.card_univ, Fintype.card_fin]
@@ -1812,61 +1815,65 @@ theorem isSymProd_factor_choose {q D : ℕ} {w : (Fin q → Fin D) → ℂ} (hw 
   rw [← Fintype.sum_prod_type']
   -- Biject `{τ : Perm (Fin q) // preimg τ = A.1}` with `(A.1 ≃ Fin k) × ((univ \ A.1) ≃ Fin
   -- (q - k))`
-  let buildPerm : ((A.1 ≃ Fin k) × ((Finset.univ \ A.1 : Finset (Fin q)) ≃ Fin (q - k))) →
+  let buildPerm : ((A.val ≃ Fin k) × ((Finset.univ \ A.val : Finset (Fin q)) ≃ Fin (q - k))) →
     Perm (Fin q) :=
     fun p =>
-      { toFun := fun j => if h : j ∈ A.1 then blockEquiv hkq (Sum.inl (p.1 ⟨j, h⟩))
+      { toFun := fun j => if h : j ∈ A.val then blockEquiv hkq (Sum.inl (p.1 ⟨j, h⟩))
           else blockEquiv hkq (Sum.inr (p.2 ⟨j, Finset.mem_sdiff.2 ⟨Finset.mem_univ _, h⟩⟩))
-        invFun := fun i => Sum.elim (fun a => (p.1.symm a).1) (fun b => (p.2.symm b).1)
+        invFun := fun i => Sum.elim (fun a => (p.1.symm a).val) (fun b => (p.2.symm b).val)
           ((blockEquiv hkq).symm i)
         left_inv := fun j => by
-          by_cases h : j ∈ A.1
+          by_cases h : j ∈ A.val
           · simp [h]
           · simp [h]
         right_inv := fun i => by
           obtain ⟨s, rfl⟩ := (blockEquiv hkq).surjective i
           cases s with
-          | inl a => simp [(p.1.symm a).2]
-          | inr b => have hb := (Finset.mem_sdiff.1 (p.2.symm b).2).2; simp [hb] }
+          | inl a => simp [(p.1.symm a).property]
+          | inr b => have hb := (Finset.mem_sdiff.1 (p.2.symm b).property).2; simp [hb] }
   refine (Finset.sum_bij (fun p _ => buildPerm p) ?_ ?_ ?_ ?_).symm
   · intro p _
     refine Finset.mem_filter.2 ⟨Finset.mem_univ _, ?_⟩
     ext j
     simp only [preimg, Finset.mem_filter, Finset.mem_univ, true_and, buildPerm, Equiv.coe_fn_mk]
-    by_cases h : j ∈ A.1
+    by_cases h : j ∈ A.val
     · simp [h, blockEquiv]
     · simp only [h, ↓reduceDIte, blockEquiv, Equiv.trans_apply, finSumFinEquiv_apply_right,
         finCongr_apply, Fin.val_cast, Fin.val_natAdd, iff_false]
       omega
   · intro p₁ _ p₂ _ h
     ext x
-    · have hx := congrFun (congrArg DFunLike.coe h) x.1
-      simp only [buildPerm, Equiv.coe_fn_mk, x.2, ↓reduceDIte] at hx
+    · have hx := congrFun (congrArg DFunLike.coe h) x.val
+      simp only [buildPerm, Equiv.coe_fn_mk, x.property, ↓reduceDIte] at hx
       exact congrArg Fin.val (Sum.inl.inj ((blockEquiv hkq).injective hx))
-    · have hx := congrFun (congrArg DFunLike.coe h) x.1
-      have hnot : x.1 ∉ A.1 := (Finset.mem_sdiff.1 x.2).2
+    · have hx := congrFun (congrArg DFunLike.coe h) x.val
+      have hnot : x.val ∉ A.val := (Finset.mem_sdiff.1 x.property).2
       simp only [buildPerm, Equiv.coe_fn_mk, hnot, ↓reduceDIte] at hx
       exact congrArg Fin.val (Sum.inr.inj ((blockEquiv hkq).injective hx))
   · intro τ hτ
-    have hpre : preimg τ = A.1 := (Finset.mem_filter.1 hτ).2
-    have hmemA : ∀ j : Fin q, j ∈ A.1 ↔ (τ j).1 < k := fun j => by
+    have hpre : preimg τ = A.val := (Finset.mem_filter.1 hτ).2
+    have hmemA : ∀ j : Fin q, j ∈ A.val ↔ (τ j).val < k := fun j => by
       rw [← hpre]; simp [preimg]
-    have hAc : A.1.card = k := (Finset.mem_powersetCard.1 A.2).2
-    let eA : A.1 ≃ Fin k := Equiv.ofBijective (fun j => ⟨(τ j.1).1, (hmemA j.1).1 j.2⟩)
+    have hAc : A.val.card = k := (Finset.mem_powersetCard.1 A.property).2
+    let eA : A.val ≃ Fin k := Equiv.ofBijective (fun j => ⟨(τ j.val).val,
+        (hmemA j.val).1 j.property⟩)
       ((Fintype.bijective_iff_injective_and_card _).2
         ⟨fun j₁ j₂ h => by
             dsimp only at h
-            have hv : (τ j₁.1).1 = (τ j₂.1).1 := congrArg (Fin.val : Fin k → ℕ) h
+            have hv : (τ j₁.val).val = (τ j₂.val).val := congrArg (Fin.val : Fin k → ℕ) h
             exact Subtype.ext (τ.injective (Fin.ext hv)),
           by rw [Fintype.card_coe, hAc, Fintype.card_fin]⟩)
-    let eAc : (Finset.univ \ A.1 : Finset (Fin q)) ≃ Fin (q - k) :=
-      Equiv.ofBijective (fun j => ⟨(τ j.1).1 - k, by
-        have h1 : ¬ (τ j.1).1 < k := fun h => (Finset.mem_sdiff.1 j.2).2 ((hmemA j.1).2 h)
+    let eAc : (Finset.univ \ A.val : Finset (Fin q)) ≃ Fin (q - k) :=
+      Equiv.ofBijective (fun j => ⟨(τ j.val).val - k, by
+        have h1 : ¬ (τ j.val).val < k :=
+            fun h => (Finset.mem_sdiff.1 j.property).2 ((hmemA j.val).2 h)
         omega⟩)
       ((Fintype.bijective_iff_injective_and_card _).2
         ⟨fun j₁ j₂ h => by
-          have h1 : ¬ (τ j₁.1).1 < k := fun h' => (Finset.mem_sdiff.1 j₁.2).2 ((hmemA j₁.1).2 h')
-          have h2 : ¬ (τ j₂.1).1 < k := fun h' => (Finset.mem_sdiff.1 j₂.2).2 ((hmemA j₂.1).2 h')
+          have h1 : ¬ (τ j₁.val).val < k :=
+              fun h' => (Finset.mem_sdiff.1 j₁.property).2 ((hmemA j₁.val).2 h')
+          have h2 : ¬ (τ j₂.val).val < k :=
+              fun h' => (Finset.mem_sdiff.1 j₂.property).2 ((hmemA j₂.val).2 h')
           have hv := congrArg Fin.val h; simp at hv
           exact Subtype.ext (τ.injective (Fin.ext (by omega))),
           by rw [Fintype.card_coe, Finset.card_sdiff_of_subset (Finset.subset_univ _),
@@ -1874,21 +1881,21 @@ theorem isSymProd_factor_choose {q D : ℕ} {w : (Fin q → Fin D) → ℂ} (hw 
     refine ⟨(eA, eAc), Finset.mem_univ _, ?_⟩
     ext j
     simp only [buildPerm, Equiv.coe_fn_mk]
-    by_cases h : j ∈ A.1
+    by_cases h : j ∈ A.val
     · simp [h, eA, blockEquiv]
-    · have h1 : ¬ (τ j).1 < k := fun h' => h ((hmemA j).2 h')
+    · have h1 : ¬ (τ j).val < k := fun h' => h ((hmemA j).2 h')
       simp [h, eAc, blockEquiv]; omega
   · intro p _
-    have hdisj : Disjoint A.1 (Finset.univ \ A.1) := Finset.disjoint_sdiff
-    have hunion : A.1 ∪ (Finset.univ \ A.1) = Finset.univ :=
+    have hdisj : Disjoint A.val (Finset.univ \ A.val) := Finset.disjoint_sdiff
+    have hunion : A.val ∪ (Finset.univ \ A.val) = Finset.univ :=
       Finset.union_sdiff_of_subset (Finset.subset_univ _)
     conv_rhs => rw [← hunion, Finset.prod_union hdisj]
-    rw [← Finset.prod_coe_sort A.1, ← Finset.prod_coe_sort (Finset.univ \ A.1)]
+    rw [← Finset.prod_coe_sort A.val, ← Finset.prod_coe_sort (Finset.univ \ A.val)]
     congr 1
     · refine Finset.prod_congr rfl fun j _ => ?_
-      simp [buildPerm, j.2, joinHead, joinFin]
+      simp [buildPerm, j.property, joinHead, joinFin]
     · refine Finset.prod_congr rfl fun j _ => ?_
-      have hnot : j.1 ∉ A.1 := (Finset.mem_sdiff.1 j.2).2
+      have hnot : j.val ∉ A.val := (Finset.mem_sdiff.1 j.property).2
       simp [buildPerm, hnot, joinHead, joinFin]
 
 /-! ### Vanishing of `sliceWeight J (fullStrip γ)` for illegal `J ⊆ fullStrip γ` -/
@@ -2122,26 +2129,26 @@ private theorem trace_contractK_eq_contractK_full {s q D k : ℕ} (hkq : k ≤ q
         (by omega))) cR =
         joinTail hqs f0 (joinFin (show q - k ≤ q by omega) cM (cR ∘ finCongr (by omega))) := by
     intro cM cR; funext i
-    by_cases h1 : i.1 < s - q
+    by_cases h1 : i.val < s - q
     · rw [joinTail_apply_lt (hkq.trans hqs) _ _ i (by omega), joinTail_apply_lt hqs _ _ i h1]
-      have hi : (⟨i.1, by omega⟩ : Fin (s - k)) = blockEquiv (show s - q ≤
-        s - k by omega) (Sum.inl ⟨i.1, h1⟩) := by
+      have hi : (⟨i.val, by omega⟩ : Fin (s - k)) = blockEquiv (show s - q ≤
+        s - k by omega) (Sum.inl ⟨i.val, h1⟩) := by
         ext; simp [blockEquiv]
       rw [hi, joinFin_blockEquiv_inl]
-    · by_cases h2 : i.1 < s - k
+    · by_cases h2 : i.val < s - k
       · rw [joinTail_apply_lt (hkq.trans hqs) _ _ i h2, joinTail_apply_ge hqs _ _ i (by omega)]
-        have hi : (⟨i.1, h2⟩ : Fin (s - k)) =
-            blockEquiv (show s - q ≤ s - k by omega) (Sum.inr ⟨i.1 - (s - q), by omega⟩) := by
+        have hi : (⟨i.val, h2⟩ : Fin (s - k)) =
+            blockEquiv (show s - q ≤ s - k by omega) (Sum.inr ⟨i.val - (s - q), by omega⟩) := by
           ext; simp [blockEquiv]; omega
-        have hj : (⟨i.1 - (s - q), by omega⟩ : Fin q) =
-            blockEquiv (show q - k ≤ q by omega) (Sum.inl ⟨i.1 - (s - q), by omega⟩) := by
+        have hj : (⟨i.val - (s - q), by omega⟩ : Fin q) =
+            blockEquiv (show q - k ≤ q by omega) (Sum.inl ⟨i.val - (s - q), by omega⟩) := by
           ext; simp [blockEquiv]
         rw [hi, joinFin_blockEquiv_inr, hj, joinFin_blockEquiv_inl]
         rfl
       · rw [joinTail_apply_ge (hkq.trans hqs) _ _ i (by omega),
           joinTail_apply_ge hqs _ _ i (by omega)]
-        have hj : (⟨i.1 - (s - q), by omega⟩ : Fin q) =
-            blockEquiv (show q - k ≤ q by omega) (Sum.inr ⟨i.1 - (s - k), by omega⟩) := by
+        have hj : (⟨i.val - (s - q), by omega⟩ : Fin q) =
+            blockEquiv (show q - k ≤ q by omega) (Sum.inr ⟨i.val - (s - k), by omega⟩) := by
           ext; simp [blockEquiv]; omega
         rw [hj, joinFin_blockEquiv_inr]
         simp only [Function.comp_apply, finCongr_apply, Fin.cast_mk]
@@ -2152,7 +2159,7 @@ private theorem trace_contractK_eq_contractK_full {s q D k : ℕ} (hkq : k ≤ q
           star (w (joinFin (show q - k ≤ q by omega) cM (cR ∘ finCongr (by omega)))) := by
     have h0 : ∀ c : Fin q → Fin D, joinHead le_rfl c (Fin.elim0 ∘ finCongr (Nat.sub_self q)) =
       c := fun c => by
-      funext j; rw [joinHead_apply_lt le_rfl c _ j j.2]
+      funext j; rw [joinHead_apply_lt le_rfl c _ j j.isLt]
     simp_rw [h0]
     rw [sum_fin_eq_sum_joinFin (show q - k ≤ q by omega)]
     refine Finset.sum_congr rfl fun cM _ => ?_
@@ -2270,7 +2277,7 @@ theorem sharedSchmidt_mSumQ_eq_full {q s : ℕ} (hqs : q ≤ s)
   refine Finset.sum_congr rfl fun σ _ => Finset.sum_congr rfl fun f0 _ => ?_
   have hg0 : (Finset.univ : Finset (Fin (q - q) → Fin q)) = {elim0q} := by
     ext g; simp only [Finset.mem_univ, Finset.mem_singleton, true_iff]
-    funext i; exact absurd i.2 (by omega)
+    funext i; exact absurd i.isLt (by omega)
   rw [hg0, Finset.sum_singleton]
   have hP_eq : contractK q hqs le_rfl (tensorAction P *ᵥ (permTensorMat (d :=
     q) σ *ᵥ a)) w f0 elim0q =
@@ -2493,8 +2500,9 @@ private theorem shared_schmidt_trace {n s : ℕ} (γ : Nat.Partition s)
     let M : Perm (Fin s) → (Fin (s - q) → Fin q) → (Fin (q - k) → Fin q) → (Fin (q - k) →
       Fin q) → ℂ :=
       fun σ f0 cM gR =>
-        ∑ J ∈ L.attach, βJ J.1 *
-          contractK k hks hkle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w
+        ∑ J ∈ L.attach, βJ J.val *
+          contractK k hks hkle (tensorAction (eOf J.val J.property * P) *ᵥ (permTensorMat (d :=
+              q) σ *ᵥ a)) w
             (joinFin (show s - q ≤ s - k by omega) f0 (cM ∘ finCongr (by omega))) gR
     let elim0q : Fin (q - q) → Fin q := Fin.elim0 ∘ finCongr (Nat.sub_self q)
     ∀ σ f0,
@@ -2507,25 +2515,27 @@ private theorem shared_schmidt_trace {n s : ℕ} (γ : Nat.Partition s)
   simp only [M]
   rw [Finset.sum_comm]
   have hJterm : ∀ J : {J // J ∈ L},
-      ∑ cM : Fin (q - k) → Fin q, βJ J.1 *
-        contractK k hks hkle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w
+      ∑ cM : Fin (q - k) → Fin q, βJ J.val *
+        contractK k hks hkle (tensorAction (eOf J.val J.property * P) *ᵥ (permTensorMat (d :=
+            q) σ *ᵥ a)) w
           (joinFin (show s - q ≤ s - k by omega) f0 (cM ∘ finCongr (by omega))) cM =
-      βJ J.1 * ((sliceWeight J.1 Z / ((q.choose k : ℕ) : ℚ) : ℚ) : ℂ) *
+      βJ J.val * ((sliceWeight J.val Z / ((q.choose k : ℕ) : ℚ) : ℚ) : ℂ) *
         contractK q hqs le_rfl (tensorAction P *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w f0 elim0q := by
     intro J
-    have hα₀μ : YoungDiagram.ofPartition α₀ ≤ YoungDiagram.ofPartition (μOf J.1 J.2) := by
-      rw [hα₀_eq, hμOf_eq J.1 J.2, ← YoungDiagram.cells_subset_iff, removeDiag_cells hZleg,
-        removeDiag_cells (Finset.mem_filter.1 J.2).2]
+    have hα₀μ : YoungDiagram.ofPartition α₀ ≤ YoungDiagram.ofPartition (μOf J.val J.property) := by
+      rw [hα₀_eq, hμOf_eq J.val J.property, ← YoungDiagram.cells_subset_iff, removeDiag_cells hZleg,
+        removeDiag_cells (Finset.mem_filter.1 J.property).2]
       exact Finset.sdiff_subset_sdiff (Subset.refl _) (Finset.mem_powersetCard.1
-        (Finset.mem_filter.1 J.2).1).1
-    have hμγ : YoungDiagram.ofPartition (μOf J.1 J.2) ≤ γd := by
-      rw [hμOf_eq J.1 J.2]; exact (isHorizStripOver_removeDiag (Finset.mem_filter.1 J.2).2).1
-    have hsd1 : γd.cells \ (YoungDiagram.ofPartition (μOf J.1 J.2)).cells = J.1 := by
-      rw [hμOf_eq J.1 J.2]; exact sdiff_removeDiag_cells (Finset.mem_filter.1 J.2).2
+        (Finset.mem_filter.1 J.property).1).1
+    have hμγ : YoungDiagram.ofPartition (μOf J.val J.property) ≤ γd := by
+      rw [hμOf_eq J.val J.property]; exact (isHorizStripOver_removeDiag
+          (Finset.mem_filter.1 J.property).2).1
+    have hsd1 : γd.cells \ (YoungDiagram.ofPartition (μOf J.val J.property)).cells = J.val := by
+      rw [hμOf_eq J.val J.property]; exact sdiff_removeDiag_cells (Finset.mem_filter.1 J.property).2
     have hsd2 : γd.cells \ (YoungDiagram.ofPartition α₀).cells = Z := by
       rw [hα₀_eq]; exact sdiff_removeDiag_cells hZleg
     rw [← Finset.mul_sum, sharedSchmidt_trace_term hkle hqs γ α₀
-      (μOf J.1 J.2) hhorZ hα₀μ hμγ a w hwS σ f0]
+      (μOf J.val J.property) hhorZ hα₀μ hμγ a w hwS σ f0]
     simp only [γd] at hsd1 hsd2
     rw [hsd1, hsd2]
     simp only [P, elim0q, mul_assoc]
@@ -2576,17 +2586,18 @@ private theorem shared_schmidt_hilbert_schmidt_norm {n s : ℕ} (γ : Nat.Partit
     let M : Perm (Fin s) → (Fin (s - q) → Fin q) → (Fin (q - k) → Fin q) → (Fin (q - k) →
       Fin q) → ℂ :=
       fun σ f0 cM gR =>
-        ∑ J ∈ L.attach, βJ J.1 *
-          contractK k hks hkle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w
+        ∑ J ∈ L.attach, βJ J.val *
+          contractK k hks hkle (tensorAction (eOf J.val J.property * P) *ᵥ (permTensorMat (d :=
+              q) σ *ᵥ a)) w
             (joinFin (show s - q ≤ s - k by omega) f0 (cM ∘ finCongr (by omega))) gR
     ∀ σ : Perm (Fin s),
     ∑ f0 : Fin (s - q) → Fin q, ∑ cM : Fin (q - k) → Fin q, ∑ gR : Fin (q - k) → Fin q,
       star (M σ f0 cM gR) * M σ f0 cM gR =
-    ∑ J ∈ L.attach, ((∏ x ∈ J.1, ((q : ℝ) - (boxContent x : ℝ)) : ℝ) : ℂ) *
+    ∑ J ∈ L.attach, ((∏ x ∈ J.val, ((q : ℝ) - (boxContent x : ℝ)) : ℝ) : ℂ) *
       ∑ fL : Fin (s - k) → Fin q, ∑ gR : Fin (q - k) → Fin q,
-        star (contractK k hks hkle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d :=
+        star (contractK k hks hkle (tensorAction (eOf J.val J.property * P) *ᵥ (permTensorMat (d :=
           q) σ *ᵥ a)) w fL gR) *
-          contractK k hks hkle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d :=
+          contractK k hks hkle (tensorAction (eOf J.val J.property * P) *ᵥ (permTensorMat (d :=
             q) σ *ᵥ a)) w fL gR := by
   classical
   intro q Z γd hrow hZcard hqs hks hkle α₀d hα₀card α₀ P L hμJ_card μOf hμOf_inj hqmc_pos βJ
@@ -2602,22 +2613,23 @@ private theorem shared_schmidt_hilbert_schmidt_norm {n s : ℕ} (γ : Nat.Partit
     exact Fintype.sum_equiv eM _ _ fun _ => rfl
   simp_rw [M]
   rw [hrecomb (fun fL => ∑ gR : Fin (q - k) → Fin q,
-    star (∑ J ∈ L.attach, βJ J.1 * contractK k hks hkle
-        (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR) *
-      (∑ J ∈ L.attach, βJ J.1 * contractK k hks hkle
-        (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR))]
+    star (∑ J ∈ L.attach, βJ J.val * contractK k hks hkle
+        (tensorAction (eOf J.val J.property * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR) *
+      (∑ J ∈ L.attach, βJ J.val * contractK k hks hkle
+        (tensorAction (eOf J.val J.property * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR))]
   rw [Finset.sum_comm]
   have horth : ∀ gR : Fin (q - k) → Fin q,
       ∑ fL : Fin (s - k) → Fin q,
-        star (∑ J ∈ L.attach, βJ J.1 * contractK k hks hkle
-            (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR) *
-          (∑ J ∈ L.attach, βJ J.1 * contractK k hks hkle
-            (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR) =
-      ∑ J ∈ L.attach, (star (βJ J.1) * βJ J.1) *
+        star (∑ J ∈ L.attach, βJ J.val * contractK k hks hkle
+            (tensorAction (eOf J.val J.property * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR) *
+          (∑ J ∈ L.attach, βJ J.val * contractK k hks hkle
+            (tensorAction (eOf J.val J.property * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR) =
+      ∑ J ∈ L.attach, (star (βJ J.val) * βJ J.val) *
         ∑ fL : Fin (s - k) → Fin q,
-          star (contractK k hks hkle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d :=
+          star (contractK k hks hkle (tensorAction (eOf J.val J.property *
+              P) *ᵥ (permTensorMat (d :=
             q) σ *ᵥ a)) w fL gR) *
-            contractK k hks hkle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d :=
+            contractK k hks hkle (tensorAction (eOf J.val J.property * P) *ᵥ (permTensorMat (d :=
               q) σ *ᵥ a)) w fL gR := by
     intro gR
     simp_rw [star_sum, Finset.sum_mul, Finset.mul_sum]
@@ -2626,18 +2638,20 @@ private theorem shared_schmidt_hilbert_schmidt_norm {n s : ℕ} (γ : Nat.Partit
     rw [Finset.sum_comm, Finset.sum_eq_single J₁]
     · refine Finset.sum_congr rfl fun fL _ => by rw [star_mul']; ring
     · intro J₂ _ hJne
-      have hμne : μOf J₁.1 J₁.2 ≠ μOf J₂.1 J₂.2 := fun h =>
-        hJne (Subtype.ext (hμOf_inj J₁.1 J₁.2 J₂.1 J₂.2 h).symm)
+      have hμne : μOf J₁.val J₁.property ≠ μOf J₂.val J₂.property := fun h =>
+        hJne (Subtype.ext (hμOf_inj J₁.val J₁.property J₂.val J₂.property h).symm)
       have hdot := contractK_blockLeft_orth hks hkle hμne P (permTensorMat (d := q) σ *ᵥ a) w gR
       have hfact : ∑ fL : Fin (s - k) → Fin q,
-          star (βJ J₁.1 * contractK k hks hkle (tensorAction (eOf J₁.1 J₁.2 *
+          star (βJ J₁.val * contractK k hks hkle (tensorAction (eOf J₁.val J₁.property *
             P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR) *
-            (βJ J₂.1 * contractK k hks hkle (tensorAction (eOf J₂.1 J₂.2 *
+            (βJ J₂.val * contractK k hks hkle (tensorAction (eOf J₂.val J₂.property *
               P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR) =
-          (star (βJ J₁.1) * βJ J₂.1) * ∑ fL : Fin (s - k) → Fin q,
-            star (contractK k hks hkle (tensorAction (eOf J₁.1 J₁.2 * P) *ᵥ (permTensorMat (d :=
+          (star (βJ J₁.val) * βJ J₂.val) * ∑ fL : Fin (s - k) → Fin q,
+            star (contractK k hks hkle (tensorAction (eOf J₁.val J₁.property *
+                P) *ᵥ (permTensorMat (d :=
               q) σ *ᵥ a)) w fL gR) *
-              contractK k hks hkle (tensorAction (eOf J₂.1 J₂.2 * P) *ᵥ (permTensorMat (d :=
+              contractK k hks hkle (tensorAction (eOf J₂.val J₂.property *
+                  P) *ᵥ (permTensorMat (d :=
                 q) σ *ᵥ a)) w fL gR := by
         rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun fL _ => by rw [star_mul']; ring
       rw [hfact, hdot, mul_zero]
@@ -2647,9 +2661,9 @@ private theorem shared_schmidt_hilbert_schmidt_norm {n s : ℕ} (γ : Nat.Partit
   refine Finset.sum_congr rfl fun J _ => ?_
   rw [← Finset.mul_sum, Finset.sum_comm]
   congr 1
-  have hnn : 0 ≤ ∏ x ∈ J.1, ((q : ℝ) - (boxContent x : ℝ)) :=
+  have hnn : 0 ≤ ∏ x ∈ J.val, ((q : ℝ) - (boxContent x : ℝ)) :=
     Finset.prod_nonneg fun x hx => (hqmc_pos x ((Finset.mem_powersetCard.1
-      (Finset.mem_filter.1 J.2).1).1 hx)).le
+      (Finset.mem_filter.1 J.property).1).1 hx)).le
   simp only [βJ, Complex.star_def, Complex.conj_ofReal, ← Complex.ofReal_mul,
     Real.mul_self_sqrt hnn]
 
@@ -2722,8 +2736,9 @@ private theorem sharedSchmidt_ineq_C {n s : ℕ} (γ : Nat.Partition s)
   let M : Perm (Fin s) → (Fin (s - q) → Fin q) → (Fin (q - k) → Fin q) → (Fin (q - k) → Fin q) →
     ℂ :=
     fun σ f0 cM gR =>
-      ∑ J ∈ L.attach, βJ J.1 *
-        contractK k hks hkle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w
+      ∑ J ∈ L.attach, βJ J.val *
+        contractK k hks hkle (tensorAction (eOf J.val J.property * P) *ᵥ (permTensorMat (d :=
+            q) σ *ᵥ a)) w
           (joinFin (show s - q ≤ s - k by omega) f0 (cM ∘ finCongr (by omega))) gR
   -- Step 1: Rank `≤ C(q, k)` bound on each `(σ, f0)`
   have hM_rank : ∀ σ f0,
@@ -2731,8 +2746,8 @@ private theorem sharedSchmidt_ineq_C {n s : ℕ} (γ : Nat.Partition s)
         ((q.choose k : ℕ) : ℂ) * ∑ cM, ∑ gR, star (M σ f0 cM gR) * M σ f0 cM gR := by
     intro σ f0
     let U : Fin (q.choose k) → (Fin (q - k) → Fin q) → ℂ := fun t cM =>
-      ∑ J ∈ L.attach, βJ J.1 * ∑ c : Fin k → Fin q,
-        (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a))
+      ∑ J ∈ L.attach, βJ J.val * ∑ c : Fin k → Fin q,
+        (tensorAction (eOf J.val J.property * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a))
           (joinTail hks (joinFin (show s - q ≤ s - k by omega) f0 (cM ∘ finCongr (by omega))) c) *
           star (uW t c)
     refine HD7.trace_sq_le_rank_mul_hs U (fun t gR => star (vW t gR)) (M σ f0) fun cM gR => ?_
@@ -2757,11 +2772,12 @@ private theorem sharedSchmidt_ineq_C {n s : ℕ} (γ : Nat.Partition s)
   have hM_hs : ∀ σ : Perm (Fin s),
       ∑ f0 : Fin (s - q) → Fin q, ∑ cM : Fin (q - k) → Fin q, ∑ gR : Fin (q - k) → Fin q,
         star (M σ f0 cM gR) * M σ f0 cM gR =
-      ∑ J ∈ L.attach, ((∏ x ∈ J.1, ((q : ℝ) - (boxContent x : ℝ)) : ℝ) : ℂ) *
+      ∑ J ∈ L.attach, ((∏ x ∈ J.val, ((q : ℝ) - (boxContent x : ℝ)) : ℝ) : ℂ) *
         ∑ fL : Fin (s - k) → Fin q, ∑ gR : Fin (q - k) → Fin q,
-          star (contractK k hks hkle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d :=
+          star (contractK k hks hkle (tensorAction (eOf J.val J.property *
+              P) *ᵥ (permTensorMat (d :=
             q) σ *ᵥ a)) w fL gR) *
-            contractK k hks hkle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d :=
+            contractK k hks hkle (tensorAction (eOf J.val J.property * P) *ᵥ (permTensorMat (d :=
               q) σ *ᵥ a)) w fL gR :=
     shared_schmidt_hilbert_schmidt_norm γ a w hkq hrow hZcard hqs hks hkle hα₀card hμJ_card
       hμOf_inj hqmc_pos
@@ -2798,53 +2814,55 @@ private theorem sharedSchmidt_ineq_C {n s : ℕ} (γ : Nat.Partition s)
         ∑ f0 : Fin (s - q) → Fin q, ∑ cM, ∑ gR, star (M σ f0 cM gR) * M σ f0 cM gR) =
       (((s.descFactorial k : ℕ) : ℂ) / ((s.descFactorial q : ℕ) : ℂ)) *
         (∏ x ∈ Z, ((q : ℂ) - (boxContent x : ℂ))) *
-        ∑ J ∈ L.attach, markedNormSq k hks hkle (μOf J.1 J.2) a w := by
+        ∑ J ∈ L.attach, markedNormSq k hks hkle (μOf J.val J.property) a w := by
     simp_rw [hM_hs]
     rw [Finset.sum_comm, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum]
     refine Finset.sum_congr rfl fun J _ => ?_
-    have hα₀μ : YoungDiagram.ofPartition α₀ ≤ YoungDiagram.ofPartition (μOf J.1 J.2) := by
-      rw [hα₀_eq, hμOf_eq J.1 J.2, ← YoungDiagram.cells_subset_iff, removeDiag_cells hZleg,
-        removeDiag_cells (Finset.mem_filter.1 J.2).2]
+    have hα₀μ : YoungDiagram.ofPartition α₀ ≤ YoungDiagram.ofPartition (μOf J.val J.property) := by
+      rw [hα₀_eq, hμOf_eq J.val J.property, ← YoungDiagram.cells_subset_iff, removeDiag_cells hZleg,
+        removeDiag_cells (Finset.mem_filter.1 J.property).2]
       exact Finset.sdiff_subset_sdiff (Subset.refl _) (Finset.mem_powersetCard.1
-        (Finset.mem_filter.1 J.2).1).1
-    have hμγ : YoungDiagram.ofPartition (μOf J.1 J.2) ≤ γd := by
-      rw [hμOf_eq J.1 J.2]; exact (isHorizStripOver_removeDiag (Finset.mem_filter.1 J.2).2).1
+        (Finset.mem_filter.1 J.property).1).1
+    have hμγ : YoungDiagram.ofPartition (μOf J.val J.property) ≤ γd := by
+      rw [hμOf_eq J.val J.property]; exact (isHorizStripOver_removeDiag
+          (Finset.mem_filter.1 J.property).2).1
     have havg := avg_perm_contractK_pieriTail_eq hkle hqs α₀
-      (μOf J.1 J.2) γ hhorZ hα₀μ hμγ a ha w hwS
-    have hsd1 : γd.cells \ (YoungDiagram.ofPartition (μOf J.1 J.2)).cells = J.1 := by
-      rw [hμOf_eq J.1 J.2]; exact sdiff_removeDiag_cells (Finset.mem_filter.1 J.2).2
+      (μOf J.val J.property) γ hhorZ hα₀μ hμγ a ha w hwS
+    have hsd1 : γd.cells \ (YoungDiagram.ofPartition (μOf J.val J.property)).cells = J.val := by
+      rw [hμOf_eq J.val J.property]; exact sdiff_removeDiag_cells (Finset.mem_filter.1 J.property).2
     have hsd2 : γd.cells \ (YoungDiagram.ofPartition α₀).cells = Z := by
       rw [hα₀_eq]; exact sdiff_removeDiag_cells hZleg
     rw [hsd1, hsd2] at havg
     rw [← Finset.mul_sum, mul_left_comm (s.factorial : ℂ)⁻¹, havg]
-    have hratio := sliceWeight_mul_spechtChar_ratio hkle hqs γ α₀ (μOf J.1 J.2) hrow hcol hα₀_eq
-      (Finset.mem_filter.1 J.2).2 (Finset.mem_powersetCard.1 (Finset.mem_filter.1 J.2).1).2
-        (hμOf_eq J.1 J.2)
+    have hratio := sliceWeight_mul_spechtChar_ratio hkle hqs γ α₀ (μOf J.val J.property) hrow hcol
+      hα₀_eq (Finset.mem_filter.1 J.property).2
+      (Finset.mem_powersetCard.1 (Finset.mem_filter.1 J.property).1).2 (hμOf_eq J.val J.property)
     have hck : ((q.choose k : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.choose_pos hkle).ne'
-    have hprodC : ((∏ x ∈ J.1, ((q : ℝ) - (boxContent x : ℝ)) : ℝ) : ℂ) =
-        ∏ x ∈ J.1, ((q : ℂ) - (boxContent x : ℂ)) := by simp
+    have hprodC : ((∏ x ∈ J.val, ((q : ℝ) - (boxContent x : ℝ)) : ℝ) : ℂ) =
+        ∏ x ∈ J.val, ((q : ℂ) - (boxContent x : ℂ)) := by simp
     rw [hprodC, Rat.cast_div, Rat.cast_natCast]
-    calc ((q.choose k : ℕ) : ℂ) * ((∏ x ∈ J.1, ((q : ℂ) - (boxContent x : ℂ))) *
-          ((((sliceWeight J.1 Z : ℚ) : ℂ) / ((q.choose k : ℕ) : ℂ) *
-            (spechtChar α₀ 1 / spechtChar (μOf J.1 J.2) 1)) *
-              markedNormSq k hks hkle (μOf J.1 J.2) a w))
-        = (((sliceWeight J.1 Z : ℚ) : ℂ) * (spechtChar α₀ 1 / spechtChar (μOf J.1 J.2) 1) *
-            (∏ x ∈ J.1, ((q : ℂ) - (boxContent x : ℂ)))) *
-          markedNormSq k hks hkle (μOf J.1 J.2) a w := by field_simp [hck]
+    calc ((q.choose k : ℕ) : ℂ) * ((∏ x ∈ J.val, ((q : ℂ) - (boxContent x : ℂ))) *
+          ((((sliceWeight J.val Z : ℚ) : ℂ) / ((q.choose k : ℕ) : ℂ) *
+            (spechtChar α₀ 1 / spechtChar (μOf J.val J.property) 1)) *
+              markedNormSq k hks hkle (μOf J.val J.property) a w))
+        = (((sliceWeight J.val Z : ℚ) : ℂ) * (spechtChar α₀ 1 / spechtChar (μOf J.val J.property) 1)
+            *
+            (∏ x ∈ J.val, ((q : ℂ) - (boxContent x : ℂ)))) *
+          markedNormSq k hks hkle (μOf J.val J.property) a w := by field_simp [hck]
       _ = (((s.descFactorial k : ℕ) : ℂ) / ((s.descFactorial q : ℕ) : ℂ)) *
             (∏ x ∈ Z, ((q : ℂ) - (boxContent x : ℂ))) *
-            markedNormSq k hks hkle (μOf J.1 J.2) a w := by rw [hratio]
+            markedNormSq k hks hkle (μOf J.val J.property) a w := by rw [hratio]
   have hRHS_mSumK :
-      ∑ J ∈ L.attach, markedNormSq k hks hkle (μOf J.1 J.2) a w ≤
+      ∑ J ∈ L.attach, markedNormSq k hks hkle (μOf J.val J.property) a w ≤
         mSumK k a w / (((s.descFactorial k * q.choose k : ℕ) : ℂ)) := by
     have hmK := mSumK_eq_mul_sum_markedNormSq hks hkle a w hwS
     have hden : ((s.descFactorial k * q.choose k : ℕ) : ℂ) ≠ 0 :=
       Nat.cast_ne_zero.2 (Nat.mul_pos (Nat.descFactorial_pos.2 hks) (Nat.choose_pos hkle)).ne'
     rw [hmK, mul_div_cancel_left₀ _ hden]
-    have hinj : Function.Injective (fun J : {J // J ∈ L} => μOf J.1 J.2) := fun J₁ J₂ h =>
-      Subtype.ext (hμOf_inj J₁.1 J₁.2 J₂.1 J₂.2 h)
+    have hinj : Function.Injective (fun J : {J // J ∈ L} => μOf J.val J.property) := fun J₁ J₂ h =>
+      Subtype.ext (hμOf_inj J₁.val J₁.property J₂.val J₂.property h)
     rw [← Finset.sum_image (f := fun μ => markedNormSq k hks hkle μ a w)
-      (g := fun J : {J // J ∈ L} => μOf J.1 J.2) (fun _ _ _ _ h => hinj h)]
+      (g := fun J : {J // J ∈ L} => μOf J.val J.property) (fun _ _ _ _ h => hinj h)]
     exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
       fun μ _ _ => markedNormSq_nonneg k hks hkle μ a w
   rw [hLHS_eq, hRHS_eq] at hsum
@@ -3300,8 +3318,9 @@ private theorem youngWeightMat_hwFill_eq_zero_of_sum_rowLen_lt {N d : ℕ}
         simp_rw [hwFill_val]
         have hbij : #(univ.filter fun i : Fin N => YoungTab.rowOf (tabCell p₂) i ≤ k) =
             #((YoungDiagram.ofPartition p₂).cells.filter fun x : ℕ × ℕ => x.1 ≤ k) := by
-          refine Finset.card_bij (fun i _ => (tabCell p₂ i).1) ?_ ?_ ?_
-          · intro i hi; exact Finset.mem_filter.2 ⟨(tabCell p₂ i).2, (Finset.mem_filter.1 hi).2⟩
+          refine Finset.card_bij (fun i _ => (tabCell p₂ i).val) ?_ ?_ ?_
+          · intro i hi; exact Finset.mem_filter.2 ⟨(tabCell p₂ i).property,
+                (Finset.mem_filter.1 hi).2⟩
           · intro i₁ _ i₂ _ h; exact (tabCell p₂).injective (Subtype.ext h)
           · intro x hx
             exact ⟨(tabCell p₂).symm ⟨x, (Finset.mem_filter.1 hx).1⟩,
@@ -3680,7 +3699,7 @@ theorem tensorMat_mul_PsiM_of_unitary {s n : ℕ}
         (starRingEnd ℂ))) := by
   intro Um
   have hU_mul : Umᴴ * Um = 1 := by
-    have := U.2.1; rwa [Matrix.star_eq_conjTranspose] at this
+    have := U.property.1; rwa [Matrix.star_eq_conjTranspose] at this
   have hblk : ∀ (G : Fin (n + 1) → Fin (n + 2)) (a : Fin (n + 2)),
       ∑ G' : Fin (n + 1) → Fin (n + 2), (∏ y : Fin (n + 1), Um (G y) (G' y)) * epsLC a G' =
         Um.det * ∑ b : Fin (n + 2), starRingEnd ℂ (Um b a) * epsLC b G := by
@@ -4091,7 +4110,7 @@ private theorem trace_blockLeftAlg_mul_symIdemTail_of_central {a N : ℕ} (ha : 
       unfold symIdemTail
       have huniv : (Finset.univ : Finset (Perm (Fin (a - a)))) = {1} := by
         ext τ; simp only [Finset.mem_univ, Finset.mem_singleton, true_iff]
-        ext i; exact absurd i.2 (by omega)
+        ext i; exact absurd i.isLt (by omega)
       have hf0 : ((a - a).factorial : ℂ) = 1 := by rw [Nat.sub_self, Nat.factorial_zero,
         Nat.cast_one]
       rw [huniv, Finset.sum_singleton, hf0, inv_one, one_smul, blockPerm_one]; rfl
@@ -4399,21 +4418,21 @@ private theorem scalar_on_young_block {N : ℕ} (ν : Nat.Partition N)
   have hv0 : v0 ≠ 0 := fun h => hw0 (congrArg Subtype.val h)
   have hv0_span : ∀ w : LinearMap.range (spechtAct ν Yν), ∃ c : ℂ, c • v0 = w :=
     (finrank_eq_one_iff_of_ne_zero' v0 hv0).1 hdim1
-  have hXv0_mem : spechtAct ν X v0.1 ∈ LinearMap.range (spechtAct ν Yν) := by
-    obtain ⟨w, hw⟩ := v0.2
+  have hXv0_mem : spechtAct ν X v0.val ∈ LinearMap.range (spechtAct ν Yν) := by
+    obtain ⟨w, hw⟩ := v0.property
     refine ⟨spechtAct ν X w, ?_⟩
     rw [← hw, ← LinearMap.comp_apply, ← LinearMap.comp_apply, ← spechtAct_mul,
       ← spechtAct_mul, hXY_comm]
-  obtain ⟨cν, hcν⟩ := hv0_span ⟨spechtAct ν X v0.1, hXv0_mem⟩
+  obtain ⟨cν, hcν⟩ := hv0_span ⟨spechtAct ν X v0.val, hXv0_mem⟩
   refine ⟨cν, ?_⟩
   apply LinearMap.ext; intro w
   simp only [LinearMap.zero_apply, spechtAct_mul, LinearMap.comp_apply]
   obtain ⟨a0, ha0⟩ := hv0_span ⟨spechtAct ν Yν w, ⟨w, rfl⟩⟩
-  have hYw : spechtAct ν Yν w = a0 • v0.1 := (congrArg Subtype.val ha0).symm
-  have hF_v0 : spechtAct ν Fν v0.1 = v0.1 := by
-    obtain ⟨w1, hw1⟩ := v0.2
+  have hYw : spechtAct ν Yν w = a0 • v0.val := (congrArg Subtype.val ha0).symm
+  have hF_v0 : spechtAct ν Fν v0.val = v0.val := by
+    obtain ⟨w1, hw1⟩ := v0.property
     rw [← hw1, ← LinearMap.comp_apply, ← spechtAct_mul, hFY_eq]
-  have hXv0 : spechtAct ν X v0.1 = cν • v0.1 := congrArg Subtype.val hcν.symm
+  have hXv0 : spechtAct ν X v0.val = cν • v0.val := congrArg Subtype.val hcν.symm
   rw [hYw, spechtAct_sub, spechtAct_smul ν cν Fν, LinearMap.sub_apply, LinearMap.smul_apply,
     map_smul, map_smul, hXv0, hF_v0, smul_comm, sub_self]
 

@@ -323,7 +323,7 @@ noncomputable abbrev suppPerms (n k : ℕ) : Finset (Perm (Fin n)) :=
   univ.filter (fun σ : Perm (Fin n) => σ.supportFinset.card = k)
 
 theorem support_viaFintypeEmbedding {π : Perm (Fin k)} (hπ : ∀ x, π x ≠ x)
-    (f : Fin k ↪ Fin n) : (π.viaFintypeEmbedding f).support = univ.map f := by
+    (f : Fin k ↪ Fin n) : (π.viaFintypeEmbedding f).supportFinset = univ.map f := by
   ext b
   rw [Perm.mem_supportFinset_iff, Finset.mem_map]
   constructor
@@ -353,7 +353,7 @@ theorem spechtChar_viaFintypeEmbedding (p : Nat.Partition n) (hk : k ≤ n) (π 
 
 theorem prod_support_viaFintypeEmbedding {β : Type*} [CommMonoid β] {π : Perm (Fin k)}
     (hπ : ∀ x, π x ≠ x) (f : Fin k ↪ Fin n) (B : Fin n → Fin n → β) :
-    ∏ i ∈ (π.viaFintypeEmbedding f).support, B i (π.viaFintypeEmbedding f i) =
+    ∏ i ∈ (π.viaFintypeEmbedding f).supportFinset, B i (π.viaFintypeEmbedding f i) =
       ∏ x, B (f x) (f (π x)) := by
   rw [support_viaFintypeEmbedding hπ, Finset.prod_map]
   refine Finset.prod_congr rfl fun x _ => ?_
@@ -365,16 +365,16 @@ theorem card_embedding_map_eq {S : Finset (Fin n)} (hS : S.card = k) :
   have hmem : ∀ (f : Fin k ↪ Fin n), univ.map f = S → ∀ a, f a ∈ S := fun f hf a => by
     rw [← hf]; exact Finset.mem_map_of_mem f (mem_univ a)
   let E : {f : Fin k ↪ Fin n // univ.map f = S} ≃ (Fin k ≃ S) :=
-    { toFun := fun f => Equiv.ofBijective (fun a => ⟨f.1 a, hmem f.1 f.2 a⟩) (by
+    { toFun := fun f => Equiv.ofBijective (fun a => ⟨f.val a, hmem f.val f.property a⟩) (by
         refine (Fintype.bijective_iff_injective_and_card _).2 ⟨fun a b h =>
-          f.1.injective (congrArg Subtype.val h), ?_⟩
+          f.val.injective (congrArg Subtype.val h), ?_⟩
         simp [hS])
       invFun := fun e => ⟨e.toEmbedding.trans (Function.Embedding.subtype (· ∈ S)), by
           ext b
           simp only [Finset.mem_map, mem_univ, true_and, Function.Embedding.trans_apply,
             Equiv.coe_toEmbedding, Function.Embedding.subtype_apply]
           constructor
-          · rintro ⟨a, rfl⟩; exact (e a).2
+          · rintro ⟨a, rfl⟩; exact (e a).property
           · intro hb; exact ⟨e.symm ⟨b, hb⟩, by simp⟩⟩
       left_inv := fun f => by ext; rfl
       right_inv := fun e => by ext; rfl }
@@ -391,9 +391,9 @@ theorem sum_embedding_fpf_eq {M : Type*} [AddCommMonoid M] (g : Perm (Fin n) →
     (f := fun f π => g (π.viaFintypeEmbedding f))]
   have hR : k.factorial • ∑ σ ∈ suppPerms n k, g σ =
       ∑ q ∈ (suppPerms n k ×ˢ (univ : Finset (Fin k ↪ Fin n))).filter
-        (fun q => univ.map q.2 = q.1.support), g q.1 := by
+        (fun q => univ.map q.2 = q.1.supportFinset), g q.1 := by
     rw [Finset.sum_filter (p := fun q : Perm (Fin n) × (Fin k ↪ Fin n) =>
-      univ.map q.2 = q.1.support), Finset.sum_product, Finset.smul_sum]
+      univ.map q.2 = q.1.supportFinset), Finset.sum_product, Finset.smul_sum]
     refine Finset.sum_congr rfl fun σ hσ => ?_
     rw [← Finset.sum_filter]
     dsimp only
@@ -502,7 +502,7 @@ theorem sum_embedding_prod_absMat_le {k : ℕ} (hk : k ≤ n) {π : Perm (Fin k)
     rwa [rfrob_absMat, Fintype.card_fin] at h
 
 theorem card_support_embedPerm {k : ℕ} (hk : k ≤ n) {π : Perm (Fin k)} (hπ : ∀ x, π x ≠ x) :
-    (embedPerm hk π).support.card = k := by
+    (embedPerm hk π).supportFinset.card = k := by
   rw [embedPerm, support_viaFintypeEmbedding hπ, Finset.card_map, Finset.card_univ,
     Fintype.card_fin]
 

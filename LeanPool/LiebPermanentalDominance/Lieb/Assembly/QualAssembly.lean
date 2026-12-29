@@ -12,6 +12,7 @@ public import LeanPool.LiebPermanentalDominance.Lieb.Rep.SchurWeyl
 public import LeanPool.LiebPermanentalDominance.Lieb.Assembly.HeavyLightSplit
 
 import Mathlib.Algebra.Order.Chebyshev
+import Mathlib.Data.Fin.Tuple.Sort
 
 /-!
 # The qualitative assembly in `paper/paper.tex`
@@ -172,15 +173,15 @@ theorem exists_fin_gram_of_support {X : Type*} [Fintype X] (w : Fin n → X → 
     [DecidablePred p] (hw : ∀ i x, ¬ p x → w i x = 0) :
     ∃ q : Fin n → Fin (Fintype.card {x // p x}) → ℂ,
       ∀ i l, ∑ x, w i x * star (w l x) = ∑ r, q i r * star (q l r) := by
-  refine ⟨fun i r => w i ((Fintype.equivFin {x // p x}).symm r).1, fun i l => ?_⟩
-  have h1 : ∑ r, w i ((Fintype.equivFin {x // p x}).symm r).1 *
-      star (w l ((Fintype.equivFin {x // p x}).symm r).1) =
-      ∑ y : {x // p x}, w i y.1 * star (w l y.1) :=
+  refine ⟨fun i r => w i ((Fintype.equivFin {x // p x}).symm r).val, fun i l => ?_⟩
+  have h1 : ∑ r, w i ((Fintype.equivFin {x // p x}).symm r).val *
+      star (w l ((Fintype.equivFin {x // p x}).symm r).val) =
+      ∑ y : {x // p x}, w i y.val * star (w l y.val) :=
     Equiv.sum_comp (Fintype.equivFin {x // p x}).symm
-      (fun y : {x // p x} => w i y.1 * star (w l y.1))
+      (fun y : {x // p x} => w i y.val * star (w l y.val))
   rw [h1, ← Fintype.sum_subtype_add_sum_subtype p (fun x => w i x * star (w l x))]
-  have h0 : ∑ x : {x // ¬ p x}, w i x.1 * star (w l x.1) = 0 :=
-    Finset.sum_eq_zero fun x _ => by rw [hw i x.1 x.2, zero_mul]
+  have h0 : ∑ x : {x // ¬ p x}, w i x.val * star (w l x.val) = 0 :=
+    Finset.sum_eq_zero fun x _ => by rw [hw i x.val x.property, zero_mul]
   rw [h0, add_zero]
 
 /-- The pinching inequality `Q ≼ 2 Q_HH ⊕ 2 Q_LL`. -/

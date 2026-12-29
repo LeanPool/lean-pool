@@ -787,17 +787,17 @@ section TwoRowShape
 theorem card_cells_row (μ : YoungDiagram) (v : ℕ) :
     #{c : μ.cells | (c : ℕ × ℕ).1 = v} = μ.rowLen v := by
   rw [YoungDiagram.rowLen_eq_card]
-  refine Finset.card_bij (fun c _ => c.1) (fun c hc => ?_) (fun c _ c' _ h => Subtype.ext h)
+  refine Finset.card_bij (fun c _ => c.val) (fun c hc => ?_) (fun c _ c' _ h => Subtype.ext h)
     fun c hc => ?_
   · rw [YoungDiagram.mem_row_iff]
-    exact ⟨(μ.mem_cells _).1 c.2, (Finset.mem_filter.1 hc).2⟩
+    exact ⟨(μ.mem_cells _).1 c.property, (Finset.mem_filter.1 hc).2⟩
   · rw [YoungDiagram.mem_row_iff] at hc
     exact ⟨⟨c, (μ.mem_cells _).2 hc.1⟩, by simp [hc.2], rfl⟩
 
 theorem fst_lt_two_of_colLen_le_two {μ : YoungDiagram} (hμ : μ.colLen 0 ≤ 2) (c : μ.cells) :
     (c : ℕ × ℕ).1 < 2 := by
   have h1 : (c : ℕ × ℕ).1 < μ.colLen (c : ℕ × ℕ).2 :=
-    YoungDiagram.mem_iff_lt_colLen.1 ((μ.mem_cells _).1 c.2)
+    YoungDiagram.mem_iff_lt_colLen.1 ((μ.mem_cells _).1 c.property)
   have h2 := μ.colLen_anti 0 (c : ℕ × ℕ).2 (Nat.zero_le _)
   omega
 
@@ -828,8 +828,8 @@ theorem rowLen_one_le_labelCount (μ : YoungDiagram) (T : ssytBounded μ 2) :
   obtain ⟨⟨i, j⟩, hcm⟩ := c
   simp only at hc
   obtain ⟨-, rfl⟩ := hc
-  have h1 := ssyt_row_le_entry T.1 ((μ.mem_cells _).1 hcm)
-  have h2 := T.2 (1, j) hcm
+  have h1 := ssyt_row_le_entry T.val ((μ.mem_cells _).1 hcm)
+  have h2 := T.property (1, j) hcm
   apply Fin.ext
   simp only [ssytBounded.label, Fin.val_one]
   simp only at h1 h2
@@ -840,7 +840,7 @@ theorem labelCount_highestWeight (μ : YoungDiagram) (hμ : μ.colLen 0 ≤ 2) (
   rw [← card_cells_row, ssytBounded.labelCount]
   congr 1
   refine Finset.filter_congr fun c _ => ?_
-  have hc : (c : ℕ × ℕ) ∈ μ := (μ.mem_cells _).1 c.2
+  have hc : (c : ℕ × ℕ) ∈ μ := (μ.mem_cells _).1 c.property
   simp only [ssytBounded.label, ssytBounded.highestWeight, Fin.ext_iff]
   rw [SemistandardYoungTableau.highestWeight_apply]
   simp [hc]
@@ -1449,7 +1449,7 @@ theorem star_tensorVec_comp_dotProduct_tensorAction {n : ℕ} (v : Fin n → Fin
 
 theorem spechtAct_mul {n : ℕ} (ν : Nat.Partition n) (a b : MonoidAlgebra ℂ (Perm (Fin n))) :
     spechtAct ν (a * b) = spechtAct ν a ∘ₗ spechtAct ν b :=
-  LinearMap.ext fun v => Subtype.ext (mul_assoc a b v.1)
+  LinearMap.ext fun v => Subtype.ext (mul_assoc a b v.val)
 
 /-- The Pieri-cone coefficient `c_k(ν) = f^ν Tr_{V^ν}(e_β e_p E_k) / f^β`. -/
 @[expose] noncomputable def pieriCoeff (β : Nat.Partition t) (p k : ℕ) (ν : Nat.Partition (t + p)) :
@@ -1633,14 +1633,14 @@ theorem coeff_det_alternantMatrix {d : ℕ} (μ ν : YoungDiagram) (hμ : μ.col
           Finsupp.equivFunOnFinite.symm (shiftedRowLen μ d) := by
         ext j
         simp [_root_.sum_apply, Finsupp.single_apply]
-      rw [ite_eq_left he, ite_eq_left (⟨rfl, rfl⟩ : (1 : Perm (Fin d)) = 1 ∧ μ = μ)]
+      rw [ite_eq_left he.symm, ite_eq_left (⟨rfl, rfl⟩ : (1 : Perm (Fin d)) = 1 ∧ μ = μ)]
       simp
     · rw [ite_eq_right hc, ite_eq_right, smul_zero]
       intro he
       apply hc
       have hj : ∀ j, shiftedRowLen μ d (σ⁻¹ j) = shiftedRowLen ν d j := by
         intro j
-        have := congrArg (fun e => e j) he
+        have := congrArg (fun e => e j) he.symm
         simp only [_root_.sum_apply] at this
         rw [show (Finsupp.equivFunOnFinite.symm (shiftedRowLen ν d)) j = shiftedRowLen ν d j
           from rfl] at this

@@ -106,7 +106,7 @@ theorem embedPerm_embedPerm (h₁ : k ≤ l) (h₂ : l ≤ n) (σ : Perm (Fin k)
 
 theorem embedPerm_refl (σ : Perm (Fin n)) : embedPerm le_rfl σ = σ := by
   ext m
-  have e : m = Fin.castLE (le_refl n) ⟨m.val, m.2⟩ := Fin.ext rfl
+  have e : m = Fin.castLE (le_refl n) ⟨m.val, m.isLt⟩ := Fin.ext rfl
   rw [e, embedPerm_apply_castLE]
   rfl
 
@@ -152,8 +152,8 @@ theorem blockPerm_one_right {m : ℕ} (hm : m ≤ n) (σ : Perm (Fin m)) :
 
 theorem perm_eq_one_of_sub {m : ℕ} (τ : Perm (Fin (m + 1 - m))) : τ = 1 :=
   Equiv.ext fun i => Fin.ext (by
-    have h1 := i.2
-    have h2 := (τ i).2
+    have h1 := i.isLt
+    have h2 := (τ i).isLt
     simp only [Perm.one_apply]
     omega)
 
@@ -320,7 +320,7 @@ variable {n : ℕ}
 `c`. -/
 @[expose] noncomputable def extCellFun {Q P : YoungDiagram} (cellQ : Fin n ≃ Q.cells)
     (hsub : Q.cells ⊆ P.cells) {c : ℕ × ℕ} (hcP : c ∈ P.cells) (i : Fin (n + 1)) : P.cells :=
-  if h : i.val < n then ⟨(cellQ ⟨i.val, h⟩).1, hsub (cellQ ⟨i.val, h⟩).2⟩ else ⟨c, hcP⟩
+  if h : i.val < n then ⟨(cellQ ⟨i.val, h⟩).val, hsub (cellQ ⟨i.val, h⟩).property⟩ else ⟨c, hcP⟩
 
 theorem extCellFun_bijective {Q P : YoungDiagram} (cellQ : Fin n ≃ Q.cells)
     (hsub : Q.cells ⊆ P.cells) {c : ℕ × ℕ} (hcP : c ∈ P.cells) (hcQ : c ∉ Q.cells)
@@ -334,10 +334,10 @@ theorem extCellFun_bijective {Q P : YoungDiagram} (cellQ : Fin n ≃ Q.cells)
       have h3 := congrArg Fin.val h2
       exact Fin.ext h3
     · have h1 : ((cellQ ⟨i.val, hi⟩ : Q.cells) : ℕ × ℕ) = c := congrArg Subtype.val hij
-      exact absurd (h1 ▸ (cellQ ⟨i.val, hi⟩).2) hcQ
+      exact absurd (h1 ▸ (cellQ ⟨i.val, hi⟩).property) hcQ
     · have h1 : c = ((cellQ ⟨j.val, hj⟩ : Q.cells) : ℕ × ℕ) := congrArg Subtype.val hij
-      exact absurd (h1 ▸ (cellQ ⟨j.val, hj⟩).2) hcQ
-    · exact Fin.ext (by have := i.2; have := j.2; omega)
+      exact absurd (h1 ▸ (cellQ ⟨j.val, hj⟩).property) hcQ
+    · exact Fin.ext (by have := i.isLt; have := j.isLt; omega)
   · rw [Fintype.card_fin, Fintype.card_coe, ← YoungDiagram.card, hcard]
 
 theorem extCellFun_castLE {Q P : YoungDiagram} (cellQ : Fin n ≃ Q.cells)
@@ -346,7 +346,7 @@ theorem extCellFun_castLE {Q P : YoungDiagram} (cellQ : Fin n ≃ Q.cells)
   simp only [extCellFun]
   split_ifs with h
   · rfl
-  · exact absurd x.2 h
+  · exact absurd x.isLt h
 
 variable {Q P : YoungDiagram} (cellQ : Fin n ≃ Q.cells) (cellP : Fin (n + 1) ≃ P.cells)
 
@@ -389,7 +389,7 @@ theorem coeff_embedPerm_ysym
     have hY := congrArg (fun z => z.coeff (embedPerm (Nat.le_succ n) ρ))
       (YoungTab.invariant_ysym cellP _ (embedPerm_mem_colStab cellQ cellP H ha) _
         (embedPerm_mem_rowStab cellQ cellP H hb))
-    simp only [coeff_mul_single_apply, coeff_single_mul_apply, coeff_smul, smul_apply,
+    simp only [coeff_mul_single_apply, coeff_single_mul_apply, MonoidAlgebra.coeff_smul_apply,
       smul_eq_mul, one_mul, mul_one, sign_embedPerm] at hY ⊢
     rw [hy, hy, ← hY, embedPerm_mul, embedPerm_mul, embedPerm_inv, embedPerm_inv]
   have h1 := YoungTab.eq_smul_ysym_of_invariant cellQ hinv
@@ -644,7 +644,7 @@ theorem prod_eq_zero_of_not_isAddableRow (q : YoungDiagram) (r : Fin (q.colLen 0
   obtain ⟨hr0, hlt⟩ := hr
   have heq : q.rowLen r = q.rowLen (r - 1) :=
     le_antisymm (q.rowLen_anti _ _ (Nat.sub_le _ _)) hlt
-  have hrd := r.2
+  have hrd := r.isLt
   set j : Fin (q.colLen 0 + 1) := ⟨r - 1, by omega⟩
   have hj : j ∈ univ.erase r := mem_erase.2 ⟨fun h => by
     have := congrArg Fin.val h; simp [j] at this; omega, mem_univ _⟩
@@ -1221,13 +1221,13 @@ variable {n : ℕ}
 `T_k = (f^p)⁻¹ ∑_{|supp σ| = k} χ^p(σ) ∏_{i ∈ supp σ} E_{i σ(i)}`. -/
 @[expose] noncomputable def derangSum (p : Nat.Partition n) (E : Matrix (Fin n) (Fin n) ℂ)
     (k : ℕ) : ℂ :=
-  (spechtChar p 1)⁻¹ * ∑ σ ∈ univ.filter (fun σ : Perm (Fin n) => σ.support.card = k),
-    spechtChar p σ * ∏ i ∈ σ.support, E i (σ i)
+  (spechtChar p 1)⁻¹ * ∑ σ ∈ univ.filter (fun σ : Perm (Fin n) => σ.supportFinset.card = k),
+    spechtChar p σ * ∏ i ∈ σ.supportFinset, E i (σ i)
 
 theorem prod_one_add_of_diag_eq_zero (E : Matrix (Fin n) (Fin n) ℂ) (hE : ∀ i, E i i = 0)
     (σ : Perm (Fin n)) :
-    ∏ i, (1 + E) i (σ i) = ∏ i ∈ σ.support, E i (σ i) := by
-  rw [← Finset.prod_subset (Finset.subset_univ σ.support) fun i _ hi => by
+    ∏ i, (1 + E) i (σ i) = ∏ i ∈ σ.supportFinset, E i (σ i) := by
+  rw [← Finset.prod_subset (Finset.subset_univ σ.supportFinset) fun i _ hi => by
     rw [Perm.notMem_supportFinset_iff] at hi
     rw [hi, Matrix.add_apply, Matrix.one_apply_eq, hE, add_zero]]
   refine Finset.prod_congr rfl fun i hi => ?_
@@ -1238,12 +1238,12 @@ theorem prod_one_add_of_diag_eq_zero (E : Matrix (Fin n) (Fin n) ℂ) (hE : ∀ 
 theorem normImmanant_one_add_eq_sum_derangSum (p : Nat.Partition n)
     (E : Matrix (Fin n) (Fin n) ℂ) (hE : ∀ i, E i i = 0) :
     normImmanant p (1 + E) = 1 + ∑ k ∈ Finset.Icc 2 n, derangSum p E k := by
-  set F : ℕ → ℂ := fun k => ∑ σ ∈ univ.filter (fun σ : Perm (Fin n) => σ.support.card = k),
-    spechtChar p σ * ∏ i ∈ σ.support, E i (σ i) with hF
+  set F : ℕ → ℂ := fun k => ∑ σ ∈ univ.filter (fun σ : Perm (Fin n) => σ.supportFinset.card = k),
+    spechtChar p σ * ∏ i ∈ σ.supportFinset, E i (σ i) with hF
   have hsum : ∑ σ : Perm (Fin n), spechtChar p σ * ∏ i, (1 + E) i (σ i) =
       ∑ k ∈ range (n + 1), F k := by
     simp_rw [prod_one_add_of_diag_eq_zero E hE]
-    exact (Finset.sum_fiberwise_of_maps_to (g := fun σ : Perm (Fin n) => σ.support.card)
+    exact (Finset.sum_fiberwise_of_maps_to (g := fun σ : Perm (Fin n) => σ.supportFinset.card)
       (t := range (n + 1)) (fun σ _ => mem_range.2 (Nat.lt_succ_of_le
         ((Finset.card_le_univ _).trans_eq (Fintype.card_fin n)))) _).symm
   have hF1 : F 1 = 0 := Finset.sum_eq_zero fun σ hσ =>

@@ -61,7 +61,7 @@ theorem isSA_jucysMurphy (j : Fin n) : IsSA (jucysMurphy n j) := by
   simp only [jucysMurphy, MonoidAlgebra.coeff_sum, _root_.sum_apply,
     MonoidAlgebra.coeff_single, Finsupp.single_apply, star_sum]
   refine sum_congr rfl fun i _ => ?_
-  simp only [← inv_eq_iff_eq_inv, swap_inv]
+  simp only [inv_eq_iff_eq_inv, swap_inv]
   split <;> simp
 
 variable {H : Type*} [Group H] [Fintype H]

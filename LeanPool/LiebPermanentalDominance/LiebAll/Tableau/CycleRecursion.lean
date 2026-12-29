@@ -35,7 +35,7 @@ theorem cycleTrace_insert (p : Nat.Partition n) (z : ℂ) (i : Fin n) (Q : ℂ[X
   let A := ((i :: xs) ++ cs.flatten).toFinset
   have hi : i ∈ A := by simp [A]
   have hb' : b ∉ A := by simpa only [A, List.mem_toFinset] using hb
-  have hs : ((i :: xs).formPerm * cycles cs).support ⊆ A := by
+  have hs : ((i :: xs).formPerm * cycles cs).supportFinset ⊆ A := by
     intro a ha
     by_contra hnot
     have hni : a ∉ (i :: xs) ++ cs.flatten := fun e => hnot (List.mem_toFinset.mpr e)

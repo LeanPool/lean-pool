@@ -215,7 +215,7 @@ theorem sum_excited_row_le_rows {ν : YoungDiagram} {r D : ℕ} (g y : ℕ → �
         intro u hu hui
         exact hi (hui ▸ hD F hF u hu)
       rw [h0 E hE, h0 E' hE']
-  have hcy0 : ∀ i : Fin D, 0 ≤ c * y i := fun i => mul_nonneg hc.le (hy i i.2)
+  have hcy0 : ∀ i : Fin D, 0 ≤ c * y i := fun i => mul_nonneg hc.le (hy i i.isLt)
   calc ∑ E ∈ X, ∏ u ∈ E, (hookLength ν u : ℝ)
       ≤ ∑ E ∈ X, G * (c⁻¹ ^ r * ∏ i : Fin D, (c * y i) ^ v E i) := sum_le_sum hstep
     _ = G * c⁻¹ ^ r * ∑ w ∈ X.image v, ∏ i : Fin D, (c * y i) ^ w i := by
@@ -234,7 +234,7 @@ theorem sum_excited_row_le_rows {ν : YoungDiagram} {r D : ℕ} (g y : ℕ → �
     _ ≤ G * c⁻¹ ^ r * ∏ i : Fin D, (1 - c * y i)⁻¹ := by
         refine mul_le_mul_of_nonneg_left (prod_le_prod₀ (fun i _ => sum_nonneg fun k _ =>
           pow_nonneg (hcy0 i) _) fun i _ => ?_) (by positivity)
-        have h1 : 0 < 1 - c * y i := sub_pos.2 (hcy i i.2)
+        have h1 : 0 < 1 - c * y i := sub_pos.2 (hcy i i.isLt)
         rw [← one_div, le_div_iff₀ h1, geom_sum_mul_neg]
         linarith [pow_nonneg (hcy0 i) (r + 1)]
     _ = G * (c⁻¹ ^ r * ∏ i ∈ range D, (1 - c * y i)⁻¹) := by
@@ -2101,7 +2101,7 @@ theorem rangeCheck_sound {A B K0 K1 cN LN : ℕ} (hA1 : A ≤ 1024) (hB : 0 < B)
   -- the content prefix
   have hψ' : ∀ t : ℕ, 1 ≤ t → (t : ℝ) ≤ (K0 : ℝ) / 64 * s →
       0 < ψ t ∧ ψ t ≤ (t : ℝ) / s * hR A B ((t : ℝ) / s) := fun t ht1 ht2 =>
-    hψ t ht1 (by have : (t : ℝ) ≤ r := ht2.trans hr1 exact_mod_cast this)
+    hψ t ht1 (by exact_mod_cast ht2.trans hr1)
   have hC := content_prefix_le hA1 hK0 hall hs0 hTc0 ψ hψ'
   have hCmain : ∑ k ∈ range K0, (1 / 64 : ℝ) * Real.log (Ycell A B k / Tc) ≤
       ((Lpc : ℝ) / 2 ^ 40 + K0 * ((Lc : ℝ) / 2 ^ 40)) / 64 := by

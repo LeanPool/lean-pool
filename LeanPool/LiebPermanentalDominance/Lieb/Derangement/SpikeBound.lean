@@ -709,8 +709,7 @@ theorem spikeSum_diagonal_succ (ν : Nat.Partition N) :
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun α _ => Finset.sum_congr rfl fun L _ => ?_
   field_simp
-  linear_combination (t ^ (N - m) * stripCoeff ν α * (noneCount L).factorial *
-    normImmanant α (spikeMat D L)) * hch
+  linear_combination (t ^ (N - m) * stripCoeff ν α * normImmanant α (spikeMat D L)) * hch
 
 end Recursion
 
@@ -1121,7 +1120,7 @@ theorem exists_diagonal_factor {k n : ℕ} (W : Matrix (Fin k) (Fin n) ℂ) :
   refine ⟨star (U : Matrix (Fin k) (Fin k) ℂ) * W, hM.eigenvalues, hpsd.eigenvalues_nonneg, ?_, ?_⟩
   · rw [Matrix.conjTranspose_mul, ← Matrix.star_eq_conjTranspose (star _), star_star,
       Matrix.mul_assoc, ← Matrix.mul_assoc (U : Matrix (Fin k) (Fin k) ℂ),
-      Unitary.mul_star_self_of_mem U.2, Matrix.one_mul]
+      Unitary.mul_star_self_of_mem U.property, Matrix.one_mul]
   · have h := hM.conjStarAlgAut_star_eigenvectorUnitary
     rw [Unitary.conjStarAlgAut_apply] at h
     rw [Matrix.conjTranspose_mul, ← Matrix.star_eq_conjTranspose (star _), star_star]
@@ -1184,7 +1183,7 @@ theorem exists_rank_factor {n : ℕ} {Q : Matrix (Fin n) (Fin n) ℂ} (hQ : Q.Po
   rw [hlhs]
   refine Eq.trans ?_ hrhs.symm
   have h0 : ∑ j : {j // ¬ ev j ≠ 0}, (ev j : ℂ) * (U x j * star (U y j)) = 0 :=
-    Finset.sum_eq_zero fun j _ => by rw [not_not.1 j.2, Complex.ofReal_zero, zero_mul]
+    Finset.sum_eq_zero fun j _ => by rw [not_not.1 j.property, Complex.ofReal_zero, zero_mul]
   rw [Equiv.sum_comp e (fun j : {j // ev j ≠ 0} => (ev j : ℂ) * (U x j * star (U y j))),
     ← Fintype.sum_subtype_add_sum_subtype (fun j => ev j ≠ 0)
       (fun j => (ev j : ℂ) * (U x j * star (U y j))), h0, add_zero]

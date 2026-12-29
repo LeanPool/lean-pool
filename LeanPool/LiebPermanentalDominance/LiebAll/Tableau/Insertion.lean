@@ -88,7 +88,7 @@ theorem markedTrace_mul_X (p : Nat.Partition n) (z : ℂ) (i : Fin n) (Q : ℂ[X
 distinguished label and may include any number of other fixed labels. -/
 theorem markedTrace_insert (p : Nat.Partition n) (z : ℂ) (i : Fin n) (Q : ℂ[X])
     (σ : Perm (Fin n)) (A : Finset (Fin n)) (hi : i ∈ A)
-    (hσ : σ.support ⊆ A) {j : Fin n} (hj : j ∉ A) :
+    (hσ : σ.supportFinset ⊆ A) {j : Fin n} (hj : j ∉ A) :
     markedTrace p z i (Q * X) σ =
       z * (((n - A.card : ℕ) : ℂ) * markedTrace p z i Q (swap j i * σ) +
         ∑ a ∈ A.erase i, markedTrace p z i Q (swap a i * σ)) := by

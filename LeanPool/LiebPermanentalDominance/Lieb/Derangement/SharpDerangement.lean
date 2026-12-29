@@ -397,7 +397,7 @@ theorem sum_hookLength_diag (β : YoungDiagram) :
   rw [← sum_pieceLen β, Fintype.sum_prod_type,
     ← Fin.sum_univ_eq_sum_range (fun j => hookLength β (j, j))]
   refine sum_congr rfl fun j _ => ?_
-  have hj := mem_of_lt_durfeeRank j.2
+  have hj := mem_of_lt_durfeeRank j.isLt
   have h1 := β.mem_iff_lt_rowLen.1 hj
   have h2 := β.mem_iff_lt_colLen.1 hj
   simp only [Fintype.sum_bool, pieceLen, hookLength, Bool.false_eq_true, ↓reduceIte]
@@ -943,8 +943,8 @@ section FrobeniusHook
 
 theorem pieceLen_add_le (μ : YoungDiagram) (b : Bool) (i j : Fin (durfeeRank μ)) (hij : i < j) :
     pieceLen μ ((j : ℕ), b) + ((j : ℕ) - (i : ℕ)) ≤ pieceLen μ ((i : ℕ), b) := by
-  have hi := mem_of_lt_durfeeRank i.2
-  have hj := mem_of_lt_durfeeRank j.2
+  have hi := mem_of_lt_durfeeRank i.isLt
+  have hj := mem_of_lt_durfeeRank j.isLt
   have hij' : (i : ℕ) < j := hij
   have hri := μ.mem_iff_lt_rowLen.1 hi
   have hrj := μ.mem_iff_lt_rowLen.1 hj
@@ -1083,9 +1083,9 @@ theorem permLength_fpfExtLast {m : ℕ} (σ : Perm (Fin m)) :
   have h1 : permLength ((fpfExtLast σ).subtypePerm hp) = permLength σ := by
     let e : Fin m ≃ {x : Fin (m + 1) // p x} :=
       { toFun := fun i => ⟨i.castSucc, Fin.castSucc_ne_last i⟩
-        invFun := fun x => x.1.castPred x.2
+        invFun := fun x => x.val.castPred x.property
         left_inv := fun _ => Fin.castPred_castSucc
-        right_inv := fun x => Subtype.ext (Fin.castSucc_castPred x.1 x.2) }
+        right_inv := fun x => Subtype.ext (Fin.castSucc_castPred x.val x.property) }
     rw [← permLength_equiv_conj e σ]
     congr 1
     ext ⟨x, hx⟩

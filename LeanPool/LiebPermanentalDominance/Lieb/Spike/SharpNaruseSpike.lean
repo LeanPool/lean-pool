@@ -324,7 +324,7 @@ theorem sum_excited_row_le {ν : YoungDiagram} {r : ℕ} (g y : ℕ → ℝ) (hg
         intro u hu hui
         exact hi (hui ▸ hfst F hF u hu)
       rw [h0 E hE, h0 E' hE']
-  have hcy0 : ∀ i : Fin δ, 0 ≤ c * y i := fun i => mul_nonneg hc.le (hy i i.2)
+  have hcy0 : ∀ i : Fin δ, 0 ≤ c * y i := fun i => mul_nonneg hc.le (hy i i.isLt)
   calc ∑ E ∈ X, ∏ u ∈ E, (hookLength ν u : ℝ)
       ≤ ∑ E ∈ X, G * (c⁻¹ ^ r * ∏ i : Fin δ, (c * y i) ^ v E i) := sum_le_sum hstep
     _ = G * c⁻¹ ^ r * ∑ w ∈ X.image v, ∏ i : Fin δ, (c * y i) ^ w i := by
@@ -343,7 +343,7 @@ theorem sum_excited_row_le {ν : YoungDiagram} {r : ℕ} (g y : ℕ → ℝ) (hg
     _ ≤ G * c⁻¹ ^ r * ∏ i : Fin δ, (1 - c * y i)⁻¹ := by
         refine mul_le_mul_of_nonneg_left (prod_le_prod₀ (fun i _ => sum_nonneg fun k _ =>
           pow_nonneg (hcy0 i) _) fun i _ => ?_) (by positivity)
-        have h1 : 0 < 1 - c * y i := sub_pos.2 (hcy i i.2)
+        have h1 : 0 < 1 - c * y i := sub_pos.2 (hcy i i.isLt)
         rw [← one_div, le_div_iff₀ h1, geom_sum_mul_neg]
         linarith [pow_nonneg (hcy0 i) (r + 1)]
     _ = G * (c⁻¹ ^ r * ∏ i ∈ range δ, (1 - c * y i)⁻¹) := by

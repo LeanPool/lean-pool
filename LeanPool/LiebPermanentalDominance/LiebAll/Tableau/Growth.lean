@@ -29,7 +29,7 @@ theorem isSA_starSum (B : Finset (Fin n)) (i : Fin n) : IsSA (starSum B i) := by
   simp only [starSum, MonoidAlgebra.coeff_sum, _root_.sum_apply,
     MonoidAlgebra.coeff_single, Finsupp.single_apply, star_sum]
   refine sum_congr rfl fun j _ => ?_
-  simp only [← inv_eq_iff_eq_inv, swap_inv]
+  simp only [inv_eq_iff_eq_inv, swap_inv]
   split <;> simp
 
 /-- Permute the underlying labels in the complex group algebra. -/

@@ -201,7 +201,7 @@ private theorem ptQuad_unitary {a b D : ℕ}
   set Uc : Matrix (Fin D) (Fin D) ℂ := Um.map (starRingEnd ℂ)
   have hUc_unit : Ucᴴ * Uc = 1 := by
     have hUU : Umᴴ * Um = 1 := by
-      have := U.2.1; rwa [Matrix.star_eq_conjTranspose] at this
+      have := U.property.1; rwa [Matrix.star_eq_conjTranspose] at this
     ext i j
     have h1 := congrArg (starRingEnd ℂ) (congrFun (congrFun hUU i) j)
     simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, Matrix.one_apply, map_sum, map_mul,
@@ -695,16 +695,18 @@ private theorem contractK_tensorAction_blockLeftAlg_eq {s q D : ℕ} (k : ℕ) (
     have hcomp : joinTail hks fL c ∘ ⇑(blockPerm (Nat.sub_le s k) τ 1) =
       joinTail hks (fL ∘ ⇑τ) c := by
       funext i
-      by_cases hi : i.1 < s - k
-      · have hi1 : i = blockEquiv (Nat.sub_le s k) (Sum.inl ⟨i.1, hi⟩) := by ext; simp [blockEquiv]
+      by_cases hi : i.val < s - k
+      · have hi1 : i = blockEquiv (Nat.sub_le s k) (Sum.inl ⟨i.val, hi⟩) := by
+            ext; simp [blockEquiv]
         simp only [Function.comp_apply]
         conv_lhs => rw [hi1, blockPerm, Equiv.permCongr_apply, Equiv.symm_apply_apply]
-        have hi2 : blockEquiv (Nat.sub_le s k) (Sum.inl (τ ⟨i.1, hi⟩)) = ⟨(τ ⟨i.1, hi⟩).1,
+        have hi2 : blockEquiv (Nat.sub_le s k) (Sum.inl (τ ⟨i.val, hi⟩)) = ⟨(τ ⟨i.val, hi⟩).val,
           by omega⟩ := by
           ext; simp [blockEquiv]
-        rw [Perm.sumCongr_apply, Sum.map_inl, hi2, joinTail_apply_lt hks fL c _ (τ ⟨i.1, hi⟩).2,
+        rw [Perm.sumCongr_apply, Sum.map_inl, hi2, joinTail_apply_lt hks fL c _ (τ ⟨i.val,
+            hi⟩).isLt,
           joinTail_apply_lt hks (fL ∘ ⇑τ) c i hi]; rfl
-      · have hi1 : i = blockEquiv (Nat.sub_le s k) (Sum.inr ⟨i.1 - (s - k), by omega⟩) := by
+      · have hi1 : i = blockEquiv (Nat.sub_le s k) (Sum.inr ⟨i.val - (s - k), by omega⟩) := by
           ext; simp [blockEquiv]; omega
         simp only [Function.comp_apply]
         conv_lhs => rw [hi1, blockPerm, Equiv.permCongr_apply, Equiv.symm_apply_apply]
@@ -1030,7 +1032,7 @@ private theorem pullbackL_tensorMat_unitary {s n : ℕ} (k : ℕ) (hks : k ≤ s
         if d' = d'' then 1 else 0 := by
     intro d' d''
     have hUU : Umᴴ * Um = 1 := by
-      have := U.2.1; rwa [Matrix.star_eq_conjTranspose] at this
+      have := U.property.1; rwa [Matrix.star_eq_conjTranspose] at this
     have h1 : (tensorMat (fun _ : Fin k => Um))ᴴ * tensorMat (fun _ : Fin k => Um) = 1 := by
       rw [← tensorMat_conjTranspose, tensorMat_mul]
       have : (fun _ : Fin k => Umᴴ * Um) = fun _ => (1 : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ) := by
@@ -1246,7 +1248,7 @@ private theorem marked_operator_commutes_with_unitary :
   set TU := tensorMat (fun _ : Fin N => Um)
   have hTU_unit : TUᴴ * TU = 1 := by
     rw [← tensorMat_conjTranspose, tensorMat_mul]
-    have hUU : Umᴴ * Um = 1 := by have := U.2.1; rwa [Matrix.star_eq_conjTranspose] at this
+    have hUU : Umᴴ * Um = 1 := by have := U.property.1; rwa [Matrix.star_eq_conjTranspose] at this
     have : (fun _ : Fin N => Umᴴ * Um) = fun _ => (1 : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ) := by
       funext _; exact hUU
     rw [this, tensorMat_one]
@@ -1309,7 +1311,8 @@ private theorem marked_operator_commutes_with_unitary :
       rw [star_pow, ← mul_pow]
       have h1 : star Um.det * Um.det = 1 := by
         rw [← Matrix.det_conjTranspose, ← Matrix.det_mul]
-        have hUU : Umᴴ * Um = 1 := by have := U.2.1; rwa [Matrix.star_eq_conjTranspose] at this
+        have hUU : Umᴴ * Um = 1 := by
+          have := U.property.1; rwa [Matrix.star_eq_conjTranspose] at this
         rw [hUU, Matrix.det_one]
       rw [h1, one_pow]
     have hpt_sc : ∀ (c0 : ℂ) (Y : (Fin (s - k) → Fin (n + 2)) → (Fin (n + 2 - k) → Fin (n +
@@ -1329,7 +1332,8 @@ private theorem marked_operator_commutes_with_unitary :
   calc TU * Q0 = TU * (TUᴴ * Q0 * TU) := by rw [hconj]
     _ = (TU * TUᴴ) * Q0 * TU := by simp only [Matrix.mul_assoc]
     _ = Q0 * TU := by
-        have hUU : Um * Umᴴ = 1 := by have := U.2.2; rwa [Matrix.star_eq_conjTranspose] at this
+        have hUU : Um * Umᴴ = 1 := by
+          have := U.property.2; rwa [Matrix.star_eq_conjTranspose] at this
         have h1 : TU * TUᴴ = 1 := by
           rw [← tensorMat_conjTranspose, tensorMat_mul]
           have : (fun _ : Fin N => Um * Umᴴ) = fun _ => (1 : Matrix (Fin (n + 2)) (Fin (n +
@@ -1564,7 +1568,7 @@ private theorem trace_permTensorMat_mul_of_central {t d : ℕ} (η : Nat.Partiti
       unfold symIdemTail
       have huniv : (Finset.univ : Finset (Perm (Fin (t - t)))) = {1} := by
         ext τ; simp only [Finset.mem_univ, Finset.mem_singleton, true_iff]
-        ext i; exact absurd i.2 (by omega)
+        ext i; exact absurd i.isLt (by omega)
       have hf0 : ((t - t).factorial : ℂ) = 1 := by rw [Nat.sub_self, Nat.factorial_zero,
         Nat.cast_one]
       rw [huniv, Finset.sum_singleton, hf0, inv_one, one_smul, blockPerm_one]; rfl
@@ -1670,38 +1674,38 @@ private noncomputable def liftCoh {t N d : ℕ} (ht : t ≤ N)
     (A : Matrix (Fin t → Fin d) (Fin t → Fin d) ℂ) :
     Matrix (Fin N → Fin (d + 1)) (Fin N → Fin (d + 1)) ℂ :=
   Matrix.of fun F G =>
-    if hF : (∀ i : Fin t, (F (blockEquiv ht (Sum.inl i))).1 < d) ∧
+    if hF : (∀ i : Fin t, (F (blockEquiv ht (Sum.inl i))).val < d) ∧
             (∀ j : Fin (N - t), F (blockEquiv ht (Sum.inr j)) = Fin.last d) then
-      if hG : (∀ i : Fin t, (G (blockEquiv ht (Sum.inl i))).1 < d) ∧
+      if hG : (∀ i : Fin t, (G (blockEquiv ht (Sum.inl i))).val < d) ∧
               (∀ j : Fin (N - t), G (blockEquiv ht (Sum.inr j)) = Fin.last d) then
-        A (fun i => ⟨(F (blockEquiv ht (Sum.inl i))).1, hF.1 i⟩)
-          (fun i => ⟨(G (blockEquiv ht (Sum.inl i))).1, hG.1 i⟩)
+        A (fun i => ⟨(F (blockEquiv ht (Sum.inl i))).val, hF.1 i⟩)
+          (fun i => ⟨(G (blockEquiv ht (Sum.inl i))).val, hG.1 i⟩)
       else 0
     else 0
 
 private theorem liftCoh_embedLast {t N d : ℕ} (ht : t ≤ N)
     (A : Matrix (Fin t → Fin d) (Fin t → Fin d) ℂ) (f g : Fin t → Fin d) :
     liftCoh ht A (embedLast ht f) (embedLast ht g) = A f g := by
-  have hF : (∀ i : Fin t, (embedLast ht f (blockEquiv ht (Sum.inl i))).1 < d) ∧
+  have hF : (∀ i : Fin t, (embedLast ht f (blockEquiv ht (Sum.inl i))).val < d) ∧
       (∀ j : Fin (N - t), embedLast ht f (blockEquiv ht (Sum.inr j)) = Fin.last d) :=
-    ⟨fun i => by simp [embedLast, (f i).2], fun j => by simp [embedLast]⟩
-  have hG : (∀ i : Fin t, (embedLast ht g (blockEquiv ht (Sum.inl i))).1 < d) ∧
+    ⟨fun i => by simp [embedLast, (f i).isLt], fun j => by simp [embedLast]⟩
+  have hG : (∀ i : Fin t, (embedLast ht g (blockEquiv ht (Sum.inl i))).val < d) ∧
       (∀ j : Fin (N - t), embedLast ht g (blockEquiv ht (Sum.inr j)) = Fin.last d) :=
-    ⟨fun i => by simp [embedLast, (g i).2], fun j => by simp [embedLast]⟩
+    ⟨fun i => by simp [embedLast, (g i).isLt], fun j => by simp [embedLast]⟩
   simp only [liftCoh, Matrix.of_apply]
   rw [dite_eq_left hF, dite_eq_left hG]
   congr 1 <;> funext i <;> simp [embedLast]
 
 private theorem liftCoh_eq_zero_of_not_embed {t N d : ℕ} (ht : t ≤ N)
     (A : Matrix (Fin t → Fin d) (Fin t → Fin d) ℂ) (F G : Fin N → Fin (d + 1))
-    (hnot : ¬ ((∀ i : Fin t, (F (blockEquiv ht (Sum.inl i))).1 < d) ∧
+    (hnot : ¬ ((∀ i : Fin t, (F (blockEquiv ht (Sum.inl i))).val < d) ∧
       (∀ j : Fin (N - t), F (blockEquiv ht (Sum.inr j)) = Fin.last d))) :
     liftCoh ht A F G = 0 := by
   simp [liftCoh, hnot]
 
 private theorem sum_embedLast_of_support {t N d : ℕ} (ht : t ≤ N)
     (φ : (Fin N → Fin (d + 1)) → ℂ)
-    (hsupp : ∀ H, ¬ ((∀ i : Fin t, (H (blockEquiv ht (Sum.inl i))).1 < d) ∧
+    (hsupp : ∀ H, ¬ ((∀ i : Fin t, (H (blockEquiv ht (Sum.inl i))).val < d) ∧
       (∀ j : Fin (N - t), H (blockEquiv ht (Sum.inr j)) = Fin.last d)) → φ H = 0) :
     ∑ H : Fin N → Fin (d + 1), φ H = ∑ h : Fin t → Fin d, φ (embedLast ht h) := by
   rw [← Finset.sum_image (g := embedLast (d := d) ht) (fun _ _ _ _ h => embedLast_injective ht h)]
@@ -1710,7 +1714,7 @@ private theorem sum_embedLast_of_support {t N d : ℕ} (ht : t ≤ N)
   apply hsupp H
   intro hcond
   apply hH
-  refine Finset.mem_image.2 ⟨fun i => ⟨(H (blockEquiv ht (Sum.inl i))).1, hcond.1 i⟩,
+  refine Finset.mem_image.2 ⟨fun i => ⟨(H (blockEquiv ht (Sum.inl i))).val, hcond.1 i⟩,
     Finset.mem_univ _, ?_⟩
   funext x
   obtain ⟨u, rfl⟩ := (blockEquiv ht).surjective x
@@ -1723,19 +1727,19 @@ private theorem liftCoh_mul {t N d : ℕ} (ht : t ≤ N)
     liftCoh ht A * liftCoh ht B = liftCoh ht (A * B) := by
   ext F G
   rw [Matrix.mul_apply]
-  by_cases hF : (∀ i : Fin t, (F (blockEquiv ht (Sum.inl i))).1 < d) ∧
+  by_cases hF : (∀ i : Fin t, (F (blockEquiv ht (Sum.inl i))).val < d) ∧
       (∀ j : Fin (N - t), F (blockEquiv ht (Sum.inr j)) = Fin.last d)
-  · by_cases hG : (∀ i : Fin t, (G (blockEquiv ht (Sum.inl i))).1 < d) ∧
+  · by_cases hG : (∀ i : Fin t, (G (blockEquiv ht (Sum.inl i))).val < d) ∧
         (∀ j : Fin (N - t), G (blockEquiv ht (Sum.inr j)) = Fin.last d)
     · rw [sum_embedLast_of_support ht _ (fun H hnot => by simp [liftCoh, hnot])]
       simp only [liftCoh, Matrix.of_apply]
       rw [dite_eq_left hF, dite_eq_left hG, Matrix.mul_apply]
       refine Finset.sum_congr rfl fun h _ => ?_
-      have hH : (∀ i : Fin t, (embedLast ht h (blockEquiv ht (Sum.inl i))).1 < d) ∧
+      have hH : (∀ i : Fin t, (embedLast ht h (blockEquiv ht (Sum.inl i))).val < d) ∧
           (∀ j : Fin (N - t), embedLast ht h (blockEquiv ht (Sum.inr j)) = Fin.last d) :=
-        ⟨fun i => by simp [embedLast, (h i).2], fun j => by simp [embedLast]⟩
+        ⟨fun i => by simp [embedLast, (h i).isLt], fun j => by simp [embedLast]⟩
       rw [dite_eq_left hF, dite_eq_left hH, dite_eq_left hH, dite_eq_left hG]
-      have hh : (fun i : Fin t => (⟨(embedLast ht h (blockEquiv ht (Sum.inl i))).1,
+      have hh : (fun i : Fin t => (⟨(embedLast ht h (blockEquiv ht (Sum.inl i))).val,
         hH.1 i⟩ : Fin d)) = h :=
         funext fun i => by simp [embedLast]
       rw [hh]
@@ -1826,11 +1830,11 @@ private theorem liftCoh_one_mul_permTensorMat_mul_liftCoh_one {t N d : ℕ} (ht 
   ext F G
   rw [Matrix.zero_apply, Matrix.mul_apply]
   refine Finset.sum_eq_zero fun H _ => ?_
-  by_cases hG : (∀ i : Fin t, (G (blockEquiv ht (Sum.inl i))).1 < d) ∧
+  by_cases hG : (∀ i : Fin t, (G (blockEquiv ht (Sum.inl i))).val < d) ∧
       (∀ j : Fin (N - t), G (blockEquiv ht (Sum.inr j)) = Fin.last d)
-  · by_cases hF : (∀ i : Fin t, (F (blockEquiv ht (Sum.inl i))).1 < d) ∧
+  · by_cases hF : (∀ i : Fin t, (F (blockEquiv ht (Sum.inl i))).val < d) ∧
         (∀ j : Fin (N - t), F (blockEquiv ht (Sum.inr j)) = Fin.last d)
-    · by_cases hH : (∀ i : Fin t, (H (blockEquiv ht (Sum.inl i))).1 < d) ∧
+    · by_cases hH : (∀ i : Fin t, (H (blockEquiv ht (Sum.inl i))).val < d) ∧
           (∀ j : Fin (N - t), H (blockEquiv ht (Sum.inr j)) = Fin.last d)
       · rw [Matrix.mul_apply, sum_embedLast_of_support ht _ (fun K hK => by simp [liftCoh, hK])]
         have h1 : ∀ k : Fin t → Fin d,
@@ -1861,12 +1865,12 @@ private theorem liftCoh_one_mul_blockPerm_mul_liftCoh_one {t N d : ℕ} (ht : t 
     liftCoh (d := d) ht 1 * permTensorMat (d := d + 1) (blockPerm ht σ τ) * liftCoh (d := d) ht 1 =
       liftCoh ht (permTensorMat (d := d) σ) := by
   ext F G
-  by_cases hF : (∀ i : Fin t, (F (blockEquiv ht (Sum.inl i))).1 < d) ∧
+  by_cases hF : (∀ i : Fin t, (F (blockEquiv ht (Sum.inl i))).val < d) ∧
       (∀ j : Fin (N - t), F (blockEquiv ht (Sum.inr j)) = Fin.last d)
-  · by_cases hG : (∀ i : Fin t, (G (blockEquiv ht (Sum.inl i))).1 < d) ∧
+  · by_cases hG : (∀ i : Fin t, (G (blockEquiv ht (Sum.inl i))).val < d) ∧
         (∀ j : Fin (N - t), G (blockEquiv ht (Sum.inr j)) = Fin.last d)
-    · set f : Fin t → Fin d := fun i => ⟨(F (blockEquiv ht (Sum.inl i))).1, hF.1 i⟩
-      set g : Fin t → Fin d := fun i => ⟨(G (blockEquiv ht (Sum.inl i))).1, hG.1 i⟩
+    · set f : Fin t → Fin d := fun i => ⟨(F (blockEquiv ht (Sum.inl i))).val, hF.1 i⟩
+      set g : Fin t → Fin d := fun i => ⟨(G (blockEquiv ht (Sum.inl i))).val, hG.1 i⟩
       have hFe : F = embedLast ht f := by
         funext x; obtain ⟨u, rfl⟩ := (blockEquiv ht).surjective x
         cases u with
@@ -2113,9 +2117,9 @@ private theorem permTensorMat_blockPerm_mul_liftCoh {t N d : ℕ} (ht : t ≤ N)
   ext F G
   simp only [Matrix.mul_apply, permTensorMat_apply, ite_mul, one_mul, zero_mul,
     Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
-  have hiff : ((∀ i : Fin t, ((F ∘ ⇑(blockPerm ht σ τ)) (blockEquiv ht (Sum.inl i))).1 < d) ∧
+  have hiff : ((∀ i : Fin t, ((F ∘ ⇑(blockPerm ht σ τ)) (blockEquiv ht (Sum.inl i))).val < d) ∧
         (∀ j : Fin (N - t), (F ∘ ⇑(blockPerm ht σ τ)) (blockEquiv ht (Sum.inr j)) = Fin.last d)) ↔
-      ((∀ i : Fin t, (F (blockEquiv ht (Sum.inl i))).1 < d) ∧
+      ((∀ i : Fin t, (F (blockEquiv ht (Sum.inl i))).val < d) ∧
         (∀ j : Fin (N - t), F (blockEquiv ht (Sum.inr j)) = Fin.last d)) := by
     constructor
     · rintro ⟨h1, h2⟩
@@ -2126,10 +2130,10 @@ private theorem permTensorMat_blockPerm_mul_liftCoh {t N d : ℕ} (ht : t ≤ N)
       refine ⟨fun i => ?_, fun j => ?_⟩
       · simpa [blockPerm] using h1 (σ i)
       · simpa [blockPerm] using h2 (τ j)
-  by_cases hF : (∀ i : Fin t, (F (blockEquiv ht (Sum.inl i))).1 < d) ∧
+  by_cases hF : (∀ i : Fin t, (F (blockEquiv ht (Sum.inl i))).val < d) ∧
       (∀ j : Fin (N - t), F (blockEquiv ht (Sum.inr j)) = Fin.last d)
   · have hF' := hiff.2 hF
-    by_cases hG : (∀ i : Fin t, (G (blockEquiv ht (Sum.inl i))).1 < d) ∧
+    by_cases hG : (∀ i : Fin t, (G (blockEquiv ht (Sum.inl i))).val < d) ∧
         (∀ j : Fin (N - t), G (blockEquiv ht (Sum.inr j)) = Fin.last d)
     · simp only [liftCoh, Matrix.of_apply]
       rw [dite_eq_left hF', dite_eq_left hG, dite_eq_left hF, dite_eq_left hG]
@@ -2138,7 +2142,7 @@ private theorem permTensorMat_blockPerm_mul_liftCoh {t N d : ℕ} (ht : t ≤ N)
         Finset.mem_univ, ↓reduceIte]
       congr 1; funext i; ext; simp [blockPerm]
     · simp [liftCoh, hG]
-  · have hF' : ¬ ((∀ i : Fin t, ((F ∘ ⇑(blockPerm ht σ τ)) (blockEquiv ht (Sum.inl i))).1 < d) ∧
+  · have hF' : ¬ ((∀ i : Fin t, ((F ∘ ⇑(blockPerm ht σ τ)) (blockEquiv ht (Sum.inl i))).val < d) ∧
         (∀ j : Fin (N - t), (F ∘ ⇑(blockPerm ht σ τ)) (blockEquiv ht (Sum.inr j)) = Fin.last d)) :=
       fun h => hF (hiff.1 h)
     simp only [liftCoh, Matrix.of_apply]
@@ -2270,19 +2274,19 @@ private theorem branchLift_weightProj {t N d : ℕ} (ht : t ≤ N) (m : Fin d �
   · subst hFG
     rw [ite_eq_left rfl]
     have hterm : ∀ π : Perm (Fin N), liftCoh ht (weightProj (d := d) m) (F ∘ ⇑π) (F ∘ ⇑π) =
-          if (∀ i : Fin t, (F (π (blockEquiv ht (Sum.inl i)))).1 < d) ∧
+          if (∀ i : Fin t, (F (π (blockEquiv ht (Sum.inl i)))).val < d) ∧
              (∀ j : Fin (N - t), F (π (blockEquiv ht (Sum.inr j))) = Fin.last d) ∧
              fillContent F = Fin.snoc m (N - t) then 1 else 0 := by
       intro π
       simp only [liftCoh, Matrix.of_apply, weightProj, Matrix.diagonal_apply,
         Function.comp_apply, ↓reduceIte]
-      by_cases hcond : (∀ i : Fin t, (F (π (blockEquiv ht (Sum.inl i)))).1 < d) ∧
+      by_cases hcond : (∀ i : Fin t, (F (π (blockEquiv ht (Sum.inl i)))).val < d) ∧
           (∀ j : Fin (N - t), F (π (blockEquiv ht (Sum.inr j))) = Fin.last d)
       · rw [dite_eq_left hcond, dite_eq_left hcond]
-        have hfc : fillContent (fun i : Fin t => (⟨(F (π (blockEquiv ht (Sum.inl i)))).1,
+        have hfc : fillContent (fun i : Fin t => (⟨(F (π (blockEquiv ht (Sum.inl i)))).val,
           hcond.1 i⟩ : Fin d)) = m ↔ fillContent F = Fin.snoc m (N - t) := by
           have hval : ∀ v : Fin (d + 1), fillContent F v = Fin.snoc (α := fun _ => ℕ)
-                (fillContent (fun i : Fin t => (⟨(F (π (blockEquiv ht (Sum.inl i)))).1,
+                (fillContent (fun i : Fin t => (⟨(F (π (blockEquiv ht (Sum.inl i)))).val,
                   hcond.1 i⟩ : Fin d)))
                 (N - t) v := by
             intro v
@@ -2334,7 +2338,7 @@ private theorem branchLift_weightProj {t N d : ℕ} (ht : t ≤ N) (m : Fin d �
         by_cases h1 : fillContent F = Fin.snoc m (N - t)
         · rw [ite_eq_left (hfc.2 h1), ite_eq_left ⟨hcond.1, hcond.2, h1⟩]
         · rw [ite_eq_right (fun h => h1 (hfc.1 h)), ite_eq_right (fun h => h1 h.2.2)]
-      · have hnot : ¬ ((∀ i : Fin t, (F (π (blockEquiv ht (Sum.inl i)))).1 < d) ∧
+      · have hnot : ¬ ((∀ i : Fin t, (F (π (blockEquiv ht (Sum.inl i)))).val < d) ∧
             (∀ j : Fin (N - t), F (π (blockEquiv ht (Sum.inr j))) = Fin.last d) ∧
             fillContent F = Fin.snoc m (N - t)) := fun h => hcond ⟨h.1, h.2.1⟩
         rw [dite_eq_right hcond, ite_eq_right hnot]
@@ -2344,7 +2348,7 @@ private theorem branchLift_weightProj {t N d : ℕ} (ht : t ≤ N) (m : Fin d �
       -- Count permutations mapping `inl` to `{x | (F x).1 < d}` and `inr` to `{x | F x =
       -- Fin.last d}`
       set R : Finset (Fin N) := Finset.univ.filter fun x : Fin N => F x = Fin.last d
-      set L : Finset (Fin N) := Finset.univ.filter fun x : Fin N => (F x).1 < d
+      set L : Finset (Fin N) := Finset.univ.filter fun x : Fin N => (F x).val < d
       have hRcard : R.card = N - t := by
         have := congrFun hF (Fin.last d); simp only [fillContent, Fin.snoc_last] at this; exact this
       have hdisj : Disjoint L R := by
@@ -2354,26 +2358,26 @@ private theorem branchLift_weightProj {t N d : ℕ} (ht : t ≤ N) (m : Fin d �
       have hunion : L ∪ R = Finset.univ := by
         ext x; simp only [L, R, Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and,
           iff_true]
-        by_cases h : (F x).1 < d
+        by_cases h : (F x).val < d
         · exact Or.inl h
-        · exact Or.inr (Fin.ext (by have := (F x).2; simp; omega))
+        · exact Or.inr (Fin.ext (by have := (F x).isLt; simp; omega))
       have hLcard : L.card = t := by
         have h1 := Finset.card_union_of_disjoint hdisj
         rw [hunion, Finset.card_univ, Fintype.card_fin, hRcard] at h1; omega
       let eL : Fin t ≃ L := (Fintype.equivFinOfCardEq (by rw [Fintype.card_coe, hLcard])).symm
       let eR : Fin (N - t) ≃ R := (Fintype.equivFinOfCardEq (by rw [Fintype.card_coe, hRcard])).symm
       let eLR : Fin t ⊕ Fin (N - t) ≃ Fin N :=
-        Equiv.ofBijective (Sum.elim (fun i => (eL i).1) (fun j => (eR j).1)) <|
+        Equiv.ofBijective (Sum.elim (fun i => (eL i).val) (fun j => (eR j).val)) <|
           (Fintype.bijective_iff_injective_and_card _).2 ⟨by
             rintro (i₁ | j₁) (i₂ | j₂) h <;> simp only [Sum.elim_inl, Sum.elim_inr] at h
             · exact congrArg Sum.inl (eL.injective (Subtype.ext h))
-            · exact absurd (Finset.disjoint_left.1 hdisj (eL i₁).2 (h ▸ (eR j₂).2)) id
-            · exact absurd (Finset.disjoint_left.1 hdisj (h ▸ (eL i₂).2) (eR j₁).2) id
+            · exact absurd (Finset.disjoint_left.1 hdisj (eL i₁).property (h ▸ (eR j₂).property)) id
+            · exact absurd (Finset.disjoint_left.1 hdisj (h ▸ (eL i₂).property) (eR j₁).property) id
             · exact congrArg Sum.inr (eR.injective (Subtype.ext h)), by
             simp only [Fintype.card_sum, Fintype.card_fin]; omega⟩
       let π0 : Perm (Fin N) := (blockEquiv ht).symm.trans eLR
       have hcond_iff : ∀ π : Perm (Fin N),
-          ((∀ i : Fin t, (F (π (blockEquiv ht (Sum.inl i)))).1 < d) ∧
+          ((∀ i : Fin t, (F (π (blockEquiv ht (Sum.inl i)))).val < d) ∧
            (∀ j : Fin (N - t), F (π (blockEquiv ht (Sum.inr j))) = Fin.last d)) ↔
           ∃ (σ : Perm (Fin t)) (τ : Perm (Fin (N - t))), π = π0 * blockPerm ht σ τ := by
         intro π
@@ -2391,18 +2395,18 @@ private theorem branchLift_weightProj {t N d : ℕ} (ht : t ≤ N) (m : Fin d �
           exact ⟨σ, τ, by rw [← hστ, ← mul_assoc, mul_inv_cancel, one_mul]⟩
         · rintro ⟨σ, τ, rfl⟩
           refine ⟨fun i => ?_, fun j => ?_⟩
-          · have : (π0 * blockPerm ht σ τ) (blockEquiv ht (Sum.inl i)) = (eL (σ i)).1 := by
+          · have : (π0 * blockPerm ht σ τ) (blockEquiv ht (Sum.inl i)) = (eL (σ i)).val := by
               simp [π0, blockPerm, eLR]
-            rw [this]; exact (Finset.mem_filter.1 (eL (σ i)).2).2
-          · have : (π0 * blockPerm ht σ τ) (blockEquiv ht (Sum.inr j)) = (eR (τ j)).1 := by
+            rw [this]; exact (Finset.mem_filter.1 (eL (σ i)).property).2
+          · have : (π0 * blockPerm ht σ τ) (blockEquiv ht (Sum.inr j)) = (eR (τ j)).val := by
               simp [π0, blockPerm, eLR]
-            rw [this]; exact (Finset.mem_filter.1 (eR (τ j)).2).2
+            rw [this]; exact (Finset.mem_filter.1 (eR (τ j)).property).2
       have hcard : #(Finset.univ.filter fun π : Perm (Fin N) =>
-          (∀ i : Fin t, (F (π (blockEquiv ht (Sum.inl i)))).1 < d) ∧
+          (∀ i : Fin t, (F (π (blockEquiv ht (Sum.inl i)))).val < d) ∧
           (∀ j : Fin (N - t), F (π (blockEquiv ht (Sum.inr j))) = Fin.last d) ∧
           fillContent F = Fin.snoc m (N - t)) = t.factorial * (N - t).factorial := by
         have hset : (Finset.univ.filter fun π : Perm (Fin N) =>
-            (∀ i : Fin t, (F (π (blockEquiv ht (Sum.inl i)))).1 < d) ∧
+            (∀ i : Fin t, (F (π (blockEquiv ht (Sum.inl i)))).val < d) ∧
             (∀ j : Fin (N - t), F (π (blockEquiv ht (Sum.inr j))) = Fin.last d) ∧
             fillContent F = Fin.snoc m (N - t)) =
             (Finset.univ : Finset (Perm (Fin t) × Perm (Fin (N - t)))).image
@@ -2421,7 +2425,7 @@ private theorem branchLift_weightProj {t N d : ℕ} (ht : t ≤ N) (m : Fin d �
         mul_one, inv_mul_cancel₀ (Nat.cast_ne_zero.2 (Nat.mul_pos (Nat.factorial_pos _)
           (Nat.factorial_pos _)).ne')]
     · rw [ite_eq_right hF]
-      have h0 : ∑ π : Perm (Fin N), (if (∀ i : Fin t, (F (π (blockEquiv ht (Sum.inl i)))).1 < d) ∧
+      have h0 : ∑ π : Perm (Fin N), (if (∀ i : Fin t, (F (π (blockEquiv ht (Sum.inl i)))).val < d) ∧
               (∀ j : Fin (N - t), F (π (blockEquiv ht (Sum.inr j))) = Fin.last d) ∧
               fillContent F = Fin.snoc m (N - t) then (1 : ℂ) else 0) = 0 :=
         Finset.sum_eq_zero fun π _ => by simp [hF]
@@ -2741,33 +2745,33 @@ private theorem rankOne_idem_comm_eq_smul {I : Type*} [Fintype I]
     have hL : ∀ i : Fin (Module.finrank ℂ ↥R), b.repr (fH (b (Sum.inl i))) (Sum.inl i) = 1 :=
       fun i => by
       have hfix : fH (b (Sum.inl i)) = b (Sum.inl i) := by
-        obtain ⟨u, hu⟩ := (bR i).2
-        have hb : b (Sum.inl i) = (bR i).1 := by
+        obtain ⟨u, hu⟩ := (bR i).property
+        have hb : b (Sum.inl i) = (bR i).val := by
           simp only [b, eRK, Module.Basis.map_apply, Module.Basis.prod_apply]
-          change (R.subtype.coprod K.subtype) (bR i, 0) = (bR i).1; simp
+          change (R.subtype.coprod K.subtype) (bR i, 0) = (bR i).val; simp
         rw [hb, ← hu]; change H *ᵥ (H *ᵥ u) = H *ᵥ u; rw [Matrix.mulVec_mulVec, hH]
       rw [hfix, b.repr_self, Finsupp.single_eq_same]
     have hR : ∀ j : Fin (Module.finrank ℂ ↥K), b.repr (fH (b (Sum.inr j))) (Sum.inr j) = 0 :=
       fun j => by
       have hzero : fH (b (Sum.inr j)) = 0 := by
-        have hb : b (Sum.inr j) = (bK j).1 := by
+        have hb : b (Sum.inr j) = (bK j).val := by
           simp only [b, eRK, Module.Basis.map_apply, Module.Basis.prod_apply]
-          change (R.subtype.coprod K.subtype) (0, bK j) = (bK j).1; simp
-        rw [hb]; exact LinearMap.mem_ker.1 (bK j).2
+          change (R.subtype.coprod K.subtype) (0, bK j) = (bK j).val; simp
+        rw [hb]; exact LinearMap.mem_ker.1 (bK j).property
       rw [hzero, map_zero, _root_.zero_apply]
     simp_rw [hL, hR]
     simp
   have hfr : Module.finrank ℂ ↥R = 1 := by
     rw [htr] at htr_eq; exact_mod_cast htr_eq.symm
   let i0 : Fin (Module.finrank ℂ ↥R) := ⟨0, by omega⟩
-  set v0 : I → ℂ := (bR i0).1
+  set v0 : I → ℂ := (bR i0).val
   have hspan : ∀ w : ↥R, w = bR.repr w i0 • bR i0 := fun w => by
     conv_lhs => rw [← bR.sum_repr w]
     rw [Finset.sum_eq_single i0]
     · intro i _ hne; exfalso; apply hne; exact Fin.ext (by omega)
     · simp
   have hTv0_mem : T *ᵥ v0 ∈ R := by
-    obtain ⟨u, hu⟩ := (bR i0).2
+    obtain ⟨u, hu⟩ := (bR i0).property
     refine ⟨T *ᵥ u, ?_⟩
     change H *ᵥ (T *ᵥ u) = T *ᵥ v0
     rw [Matrix.mulVec_mulVec, ← hcomm, ← Matrix.mulVec_mulVec, show H *ᵥ u = v0 from hu]
@@ -2788,24 +2792,24 @@ private theorem rankOne_idem_comm_eq_smul {I : Type*} [Fintype I]
 private def blockDiagLast {d : ℕ} (M : Matrix (Fin d) (Fin d) ℂ) :
     Matrix (Fin (d + 1)) (Fin (d + 1)) ℂ :=
   Matrix.of fun i j =>
-    if hi : i.1 < d then
-      if hj : j.1 < d then M ⟨i.1, hi⟩ ⟨j.1, hj⟩ else 0
+    if hi : i.val < d then
+      if hj : j.val < d then M ⟨i.val, hi⟩ ⟨j.val, hj⟩ else 0
     else if j = Fin.last d then 1 else 0
 
 private theorem blockDiagLast_conjTranspose {d : ℕ} (M : Matrix (Fin d) (Fin d) ℂ) :
     (blockDiagLast M)ᴴ = blockDiagLast Mᴴ := by
   ext i j
   simp only [Matrix.conjTranspose_apply, blockDiagLast, Matrix.of_apply]
-  by_cases hi : i.1 < d <;> by_cases hj : j.1 < d
+  by_cases hi : i.val < d <;> by_cases hj : j.val < d
   · simp [hi, hj]
-  · have hj' : j = Fin.last d := Fin.ext (by have := j.2; simp; omega)
+  · have hj' : j = Fin.last d := Fin.ext (by have := j.isLt; simp; omega)
     have hine : i ≠ Fin.last d := fun h => by rw [h] at hi; simp at hi
     simp [hi, hj', hine]
-  · have hi' : i = Fin.last d := Fin.ext (by have := i.2; simp; omega)
+  · have hi' : i = Fin.last d := Fin.ext (by have := i.isLt; simp; omega)
     have hjne : j ≠ Fin.last d := fun h => by rw [h] at hj; simp at hj
     simp [hj, hi', hjne]
-  · have hi' : i = Fin.last d := Fin.ext (by have := i.2; simp; omega)
-    have hj' : j = Fin.last d := Fin.ext (by have := j.2; simp; omega)
+  · have hi' : i = Fin.last d := Fin.ext (by have := i.isLt; simp; omega)
+    have hj' : j = Fin.last d := Fin.ext (by have := j.isLt; simp; omega)
     simp [hi', hj']
 
 private theorem liftCoh_conjTranspose {t N d : ℕ} (ht : t ≤ N)
@@ -2821,18 +2825,18 @@ private theorem tensorMat_blockDiagLast_mul_liftCoh {t N d : ℕ} (ht : t ≤ N)
   ext F G
   rw [Matrix.mul_apply, sum_embedLast_of_support ht _ (fun H hH => by
     rw [liftCoh_eq_zero_of_not_embed ht A H G hH, mul_zero])]
-  by_cases hG : (∀ i : Fin t, (G (blockEquiv ht (Sum.inl i))).1 < d) ∧
+  by_cases hG : (∀ i : Fin t, (G (blockEquiv ht (Sum.inl i))).val < d) ∧
       (∀ j : Fin (N - t), G (blockEquiv ht (Sum.inr j)) = Fin.last d)
-  · by_cases hF : (∀ i : Fin t, (F (blockEquiv ht (Sum.inl i))).1 < d) ∧
+  · by_cases hF : (∀ i : Fin t, (F (blockEquiv ht (Sum.inl i))).val < d) ∧
         (∀ j : Fin (N - t), F (blockEquiv ht (Sum.inr j)) = Fin.last d)
     · simp only [liftCoh, Matrix.of_apply]
       rw [dite_eq_left hF, dite_eq_left hG, Matrix.mul_apply]
       refine Finset.sum_congr rfl fun h _ => ?_
-      have hH : (∀ i : Fin t, (embedLast ht h (blockEquiv ht (Sum.inl i))).1 < d) ∧
+      have hH : (∀ i : Fin t, (embedLast ht h (blockEquiv ht (Sum.inl i))).val < d) ∧
           (∀ j : Fin (N - t), embedLast ht h (blockEquiv ht (Sum.inr j)) = Fin.last d) :=
-        ⟨fun i => by simp [embedLast, (h i).2], fun j => by simp [embedLast]⟩
+        ⟨fun i => by simp [embedLast, (h i).isLt], fun j => by simp [embedLast]⟩
       rw [dite_eq_left hH, dite_eq_left hG]
-      have hh : (fun i : Fin t => (⟨(embedLast ht h (blockEquiv ht (Sum.inl i))).1,
+      have hh : (fun i : Fin t => (⟨(embedLast ht h (blockEquiv ht (Sum.inl i))).val,
         hH.1 i⟩ : Fin d)) = h :=
         funext fun i => by simp [embedLast]
       rw [hh]; congr 1
@@ -2844,25 +2848,25 @@ private theorem tensorMat_blockDiagLast_mul_liftCoh {t N d : ℕ} (ht : t ≤ N)
         Finset.prod_eq_one fun j _ => by simp [blockDiagLast, hF.2 j, embedLast]
       rw [hR, mul_one]
       refine Finset.prod_congr rfl fun i _ => ?_
-      simp [blockDiagLast, hF.1 i, embedLast, (h i).2]
+      simp [blockDiagLast, hF.1 i, embedLast, (h i).isLt]
     · rw [liftCoh_eq_zero_of_not_embed ht _ F G hF]
       refine Finset.sum_eq_zero fun h _ => ?_
       suffices h0 : tensorMat (fun _ : Fin N => blockDiagLast M) F (embedLast ht h) = 0 by
         rw [h0, zero_mul]
       unfold tensorMat
-      by_cases h1 : ∀ i : Fin t, (F (blockEquiv ht (Sum.inl i))).1 < d
+      by_cases h1 : ∀ i : Fin t, (F (blockEquiv ht (Sum.inl i))).val < d
       · have h2 : ∃ j : Fin (N - t), F (blockEquiv ht (Sum.inr j)) ≠ Fin.last d := by
           by_contra hc; push Not at hc; exact hF ⟨h1, hc⟩
         obtain ⟨j, hj⟩ := h2
         refine Finset.prod_eq_zero (Finset.mem_univ (blockEquiv ht (Sum.inr j))) ?_
-        have hlt : (F (blockEquiv ht (Sum.inr j))).1 < d := by
-          have := (F (blockEquiv ht (Sum.inr j))).2
+        have hlt : (F (blockEquiv ht (Sum.inr j))).val < d := by
+          have := (F (blockEquiv ht (Sum.inr j))).isLt
           by_contra hc; apply hj; exact Fin.ext (by simp; omega)
         simp [blockDiagLast, hlt, embedLast]
       · push Not at h1; obtain ⟨i, hi⟩ := h1
         refine Finset.prod_eq_zero (Finset.mem_univ (blockEquiv ht (Sum.inl i))) ?_
         have hne : embedLast ht h (blockEquiv ht (Sum.inl i)) ≠ Fin.last d := fun heq => by
-          have := congrArg Fin.val heq; simp [embedLast] at this; have := (h i).2; omega
+          have := congrArg Fin.val heq; simp [embedLast] at this; have := (h i).isLt; omega
         simp [blockDiagLast, hi, hne]
   · simp [liftCoh, hG]
 
@@ -3027,8 +3031,8 @@ private theorem insLastMat_comm_blockDiagLast {N p d : ℕ} (ν : Nat.Partition 
           (Fin.addCases H1 H2) (Fin.addCases G (fun _ => Fin.last d)) = 0 := by
         unfold tensorMat
         refine Finset.prod_eq_zero (Finset.mem_univ (Fin.natAdd N j)) ?_
-        have hlt : (H2 j).1 < d := by
-          have := (H2 j).2; by_contra hc; apply hj; exact Fin.ext (by simp; omega)
+        have hlt : (H2 j).val < d := by
+          have := (H2 j).isLt; by_contra hc; apply hj; exact Fin.ext (by simp; omega)
         simp [blockDiagLast, hlt]
       rw [h0, mul_zero]
     · simp
@@ -3143,12 +3147,12 @@ private theorem insLastMat_comm_branchLift_centralProj {t N p d : ℕ} (ht : t �
             (permTensorMat (d := d + 1) π₁⁻¹ * T * permTensorMat (d := d + 1) π₂) *
             liftCoh (d := d) ht 1 := by
           ext F G
-          by_cases hF : (∀ i : Fin t, (F (blockEquiv ht (Sum.inl i))).1 < d) ∧
+          by_cases hF : (∀ i : Fin t, (F (blockEquiv ht (Sum.inl i))).val < d) ∧
               (∀ j : Fin (N - t), F (blockEquiv ht (Sum.inr j)) = Fin.last d)
-          · by_cases hG : (∀ i : Fin t, (G (blockEquiv ht (Sum.inl i))).1 < d) ∧
+          · by_cases hG : (∀ i : Fin t, (G (blockEquiv ht (Sum.inl i))).val < d) ∧
                 (∀ j : Fin (N - t), G (blockEquiv ht (Sum.inr j)) = Fin.last d)
-            · set f : Fin t → Fin d := fun i => ⟨(F (blockEquiv ht (Sum.inl i))).1, hF.1 i⟩
-              set g : Fin t → Fin d := fun i => ⟨(G (blockEquiv ht (Sum.inl i))).1, hG.1 i⟩
+            · set f : Fin t → Fin d := fun i => ⟨(F (blockEquiv ht (Sum.inl i))).val, hF.1 i⟩
+              set g : Fin t → Fin d := fun i => ⟨(G (blockEquiv ht (Sum.inl i))).val, hG.1 i⟩
               have hFe : F = embedLast ht f := by
                 funext x; obtain ⟨u, rfl⟩ := (blockEquiv ht).surjective x
                 cases u with | inl i => ext; simp [embedLast, f] | inr j => simp [embedLast, hF.2 j]
@@ -3342,22 +3346,22 @@ private theorem trace_centralProj_mul_insLastMat_mul_liftCoh {t N p d : ℕ} (ht
         Fin.addCases (embedLast ht f) (fun _ : Fin p => Fin.last d) := fun f => by
     funext x; refine Fin.addCases (fun i => ?_) (fun j => ?_) x
     · rw [Fin.addCases_left]
-      by_cases hi : i.1 < t
-      · have h1 : Fin.castAdd p i = blockEquiv (ht.trans (Nat.le_add_right N p)) (Sum.inl ⟨i.1,
+      by_cases hi : i.val < t
+      · have h1 : Fin.castAdd p i = blockEquiv (ht.trans (Nat.le_add_right N p)) (Sum.inl ⟨i.val,
           hi⟩) := by
           ext; simp [blockEquiv]
-        have h2 : i = blockEquiv ht (Sum.inl ⟨i.1, hi⟩) := by ext; simp [blockEquiv]
+        have h2 : i = blockEquiv ht (Sum.inl ⟨i.val, hi⟩) := by ext; simp [blockEquiv]
         conv_lhs => rw [h1]; simp only [embedLast, Equiv.symm_apply_apply]
         conv_rhs => rw [h2]; simp only [embedLast, Equiv.symm_apply_apply]
       · have h1 : Fin.castAdd p i = blockEquiv (ht.trans (Nat.le_add_right N p))
-            (Sum.inr ⟨i.1 - t, by omega⟩) := by ext; simp [blockEquiv]; omega
-        have h2 : i = blockEquiv ht (Sum.inr ⟨i.1 - t, by omega⟩) :=
+            (Sum.inr ⟨i.val - t, by omega⟩) := by ext; simp [blockEquiv]; omega
+        have h2 : i = blockEquiv ht (Sum.inr ⟨i.val - t, by omega⟩) :=
           by ext; simp [blockEquiv]; omega
         conv_lhs => rw [h1]; simp only [embedLast, Equiv.symm_apply_apply]
         conv_rhs => rw [h2]; simp only [embedLast, Equiv.symm_apply_apply]
     · rw [Fin.addCases_right]
       have h1 : Fin.natAdd N j = blockEquiv (ht.trans (Nat.le_add_right N p))
-          (Sum.inr ⟨N + j.1 - t, by omega⟩) := by ext; simp [blockEquiv]; omega
+          (Sum.inr ⟨N + j.val - t, by omega⟩) := by ext; simp [blockEquiv]; omega
       conv_lhs => rw [h1]; simp only [embedLast, Equiv.symm_apply_apply]
   rw [← centralIdempotent_mul_comm ν, map_mul]
   simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply]
@@ -3506,9 +3510,9 @@ private theorem residual_mul_lift_eq_zero :
             funext H
             simp only [Matrix.mulVec, dotProduct, Pi.single_apply, mul_ite, mul_one, mul_zero,
               Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
-            by_cases hH : (∀ i : Fin t, (H (blockEquiv ht (Sum.inl i))).1 < d) ∧
+            by_cases hH : (∀ i : Fin t, (H (blockEquiv ht (Sum.inl i))).val < d) ∧
                 (∀ j : Fin (N - t), H (blockEquiv ht (Sum.inr j)) = Fin.last d)
-            · set h : Fin t → Fin d := fun i => ⟨(H (blockEquiv ht (Sum.inl i))).1, hH.1 i⟩
+            · set h : Fin t → Fin d := fun i => ⟨(H (blockEquiv ht (Sum.inl i))).val, hH.1 i⟩
               have hHe : H = embedLast ht h := by
                 funext x; obtain ⟨u, rfl⟩ := (blockEquiv ht).surjective x
                 cases u with | inl i => ext; simp [embedLast, h] | inr j => simp [embedLast,
@@ -3544,9 +3548,9 @@ private theorem residual_mul_lift_eq_zero :
     simpa [B] using this
   ext F G
   rw [Matrix.zero_apply]
-  by_cases hG : (∀ i : Fin t, (G (blockEquiv ht (Sum.inl i))).1 < d) ∧
+  by_cases hG : (∀ i : Fin t, (G (blockEquiv ht (Sum.inl i))).val < d) ∧
       (∀ j : Fin (N - t), G (blockEquiv ht (Sum.inr j)) = Fin.last d)
-  · set g : Fin t → Fin d := fun i => ⟨(G (blockEquiv ht (Sum.inl i))).1, hG.1 i⟩
+  · set g : Fin t → Fin d := fun i => ⟨(G (blockEquiv ht (Sum.inl i))).val, hG.1 i⟩
     have hGe : G = embedLast ht g := by
       funext x; obtain ⟨u, rfl⟩ := (blockEquiv ht).surjective x
       cases u with | inl i => ext; simp [embedLast, g] | inr j => simp [embedLast, hG.2 j]
@@ -4228,36 +4232,36 @@ private theorem cohMatB_mul_cohMatC (q p : ℕ) {T R : Finset (ℕ × ℕ)} (hRT
     (hpos : ∀ x ∈ T, (0 : ℤ) < (q : ℤ) - 1 + boxContent x) :
     ∑ K ∈ T.powerset, cohMatB q p T K * cohMatC q p K R = if T = R then 1 else 0 := by
   let I := {X : Finset (ℕ × ℕ) // X ∈ T.powerset}
-  let mC : Matrix I I ℚ := Matrix.of fun X Y => cohMatC q p X.1 Y.1
-  let mB : Matrix I I ℚ := Matrix.of fun X Y => cohMatB q p X.1 Y.1
+  let mC : Matrix I I ℚ := Matrix.of fun X Y => cohMatC q p X.val Y.val
+  let mB : Matrix I I ℚ := Matrix.of fun X Y => cohMatB q p X.val Y.val
   have hCB : mC * mB = 1 := by
     ext X Y
     rw [Matrix.mul_apply, Matrix.one_apply]
     simp only [mC, mB, Matrix.of_apply]
-    by_cases hYX : Y.1 ⊆ X.1
-    · have hXT : X.1 ⊆ T := Finset.mem_powerset.1 X.2
-      have hsum : ∑ Z : I, cohMatC q p X.1 Z.1 * cohMatB q p Z.1 Y.1 =
-          ∑ Z ∈ X.1.powerset, cohMatC q p X.1 Z * cohMatB q p Z Y.1 := by
-        have hcoe : ∑ Z : I, cohMatC q p X.1 Z.1 * cohMatB q p Z.1 Y.1 =
-            ∑ Z ∈ T.powerset, cohMatC q p X.1 Z * cohMatB q p Z Y.1 := by
+    by_cases hYX : Y.val ⊆ X.val
+    · have hXT : X.val ⊆ T := Finset.mem_powerset.1 X.property
+      have hsum : ∑ Z : I, cohMatC q p X.val Z.val * cohMatB q p Z.val Y.val =
+          ∑ Z ∈ X.val.powerset, cohMatC q p X.val Z * cohMatB q p Z Y.val := by
+        have hcoe : ∑ Z : I, cohMatC q p X.val Z.val * cohMatB q p Z.val Y.val =
+            ∑ Z ∈ T.powerset, cohMatC q p X.val Z * cohMatB q p Z Y.val := by
           rw [Finset.univ_eq_attach, Finset.sum_attach (s := T.powerset)
-            (f := fun Z => cohMatC q p X.1 Z * cohMatB q p Z Y.1)]
+            (f := fun Z => cohMatC q p X.val Z * cohMatB q p Z Y.val)]
         rw [hcoe]
         symm
         refine Finset.sum_subset (Finset.powerset_mono.2 hXT) fun Z _ hZX => ?_
-        have hnot : ¬ Z ⊆ X.1 := fun h => hZX (Finset.mem_powerset.2 h)
+        have hnot : ¬ Z ⊆ X.val := fun h => hZX (Finset.mem_powerset.2 h)
         simp [cohMatC, hnot]
       rw [hsum, cohMatC_mul_cohMatB q p hYX (hInj.mono (Finset.coe_subset.2 hXT))
         ((Finset.card_le_card hXT).trans hTp) (fun x hx => hpos x (hXT hx))]
       by_cases hXY : X = Y
       · subst hXY; simp
-      · have hne : X.1 ≠ Y.1 := fun h => hXY (Subtype.ext h)
+      · have hne : X.val ≠ Y.val := fun h => hXY (Subtype.ext h)
         simp [hXY, hne]
     · have hne : X ≠ Y := fun h => hYX (h ▸ Subset.refl _)
       rw [ite_eq_right hne]
       refine Finset.sum_eq_zero fun Z _ => ?_
-      by_cases hZX : Z.1 ⊆ X.1
-      · have hnot : ¬ Y.1 ⊆ Z.1 := fun h => hYX (h.trans hZX)
+      by_cases hZX : Z.val ⊆ X.val
+      · have hnot : ¬ Y.val ⊆ Z.val := fun h => hYX (h.trans hZX)
         simp [cohMatB, hnot]
       · simp [cohMatC, hZX]
   have hdet : IsUnit mC.det :=
@@ -4316,11 +4320,11 @@ private theorem schurPoly_compDiag_add_cols {d t s : ℕ} (η : YoungDiagram) (h
   set μ := compDiag η t d
   set μ' := compDiag η s d
   have hηrow : ∀ i, η.rowLen i ≤ t := fun i => hcard ▸ rowLen_le_card η i
-  have hrow_eq : ∀ j : Fin d, μ'.rowLen j.1 = k + μ.rowLen j.1 := by
+  have hrow_eq : ∀ j : Fin d, μ'.rowLen j.val = k + μ.rowLen j.val := by
     intro j
     rw [compDiag_rowLen, compDiag_rowLen]
-    simp only [compRows, j.2, ↓reduceIte]
-    have := hηrow (d - 1 - j.1); omega
+    simp only [compRows, j.isLt, ↓reduceIte]
+    have := hηrow (d - 1 - j.val); omega
   let X : Fin d → MvPolynomial (Fin d) ℝ := MvPolynomial.X
   have halt : alternantMatrix μ' X = Matrix.diagonal (fun i => X i ^ k) * alternantMatrix μ X := by
     apply Matrix.ext; intro i j
@@ -4612,7 +4616,7 @@ theorem compDiag_card_eq {d s : ℕ} (η : YoungDiagram) (hcol : η.colLen 0 ≤
 `# {k | F k = Fin.last (n + 1)} = # {l | (b l).1 < n + 1}`. -/
 private theorem fillContent_last_of_PsiM_ne_zero {s n : ℕ} {F : Fin (s * (n + 1)) → Fin (n + 2)}
     {b : Fin s → Fin (n + 2)} (hPsi : PsiM (s := s) (n := n) F b ≠ 0) :
-    fillContent F (Fin.last (n + 1)) = (univ.filter fun l : Fin s => (b l).1 < n + 1).card := by
+    fillContent F (Fin.last (n + 1)) = (univ.filter fun l : Fin s => (b l).val < n + 1).card := by
   have heps : ∀ l : Fin s, Function.Bijective
       (Fin.cons (b l) (fun y : Fin (n + 1) => F (eB (l, y))) : Fin (n + 2) → Fin (n + 2)) := by
     intro l
@@ -4622,10 +4626,10 @@ private theorem fillContent_last_of_PsiM_ne_zero {s n : ℕ} {F : Fin (s * (n + 
     exact hne (by unfold epsLC sgnC; rw [dite_eq_right hnot])
   have hblock : ∀ l : Fin s,
       (univ.filter fun y : Fin (n + 1) => F (eB (l, y)) = Fin.last (n + 1)).card =
-        if (b l).1 < n + 1 then 1 else 0 := by
+        if (b l).val < n + 1 then 1 else 0 := by
     intro l
     obtain ⟨hbl_not, hinj⟩ := (bijective_cons_iff (b l) (fun y => F (eB (l, y)))).1 (heps l)
-    by_cases hlt : (b l).1 < n + 1
+    by_cases hlt : (b l).val < n + 1
     · rw [ite_eq_left hlt]
       have hne_last : b l ≠ Fin.last (n + 1) := fun h => by
         have := congrArg Fin.val h; simp at this; omega
@@ -4640,7 +4644,7 @@ private theorem fillContent_last_of_PsiM_ne_zero {s n : ℕ} {F : Fin (s * (n + 
           exact ⟨fun h => hinj (h.trans hy0.symm), fun h => h ▸ hy0⟩
         rw [hset, Finset.card_singleton]
     · rw [ite_eq_right hlt]
-      have hbl_eq : b l = Fin.last (n + 1) := Fin.ext (by have := (b l).2; simp; omega)
+      have hbl_eq : b l = Fin.last (n + 1) := Fin.ext (by have := (b l).isLt; simp; omega)
       rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
       intro y _ hy
       exact hbl_not ⟨y, hy.trans hbl_eq.symm⟩
@@ -4672,7 +4676,7 @@ private theorem branchLift_one_apply {t N d : ℕ} (ht : t ≤ N) (F G : Fin N �
     simp_rw [liftCoh_sum, Matrix.mul_sum, Matrix.sum_mul]
     rw [Finset.sum_comm, Finset.smul_sum]
   have hone' : (1 : Matrix (Fin t → Fin d) (Fin t → Fin d) ℂ) =
-      ∑ m : Fin d → Fin (t + 1), weightProj (d := d) (fun a => (m a).1) := by
+      ∑ m : Fin d → Fin (t + 1), weightProj (d := d) (fun a => (m a).val) := by
     ext f g
     rw [Matrix.one_apply, Matrix.sum_apply]
     let mf : Fin d → Fin (t + 1) := fun a => ⟨fillContent f a, Nat.lt_succ_of_le (by
@@ -4683,7 +4687,7 @@ private theorem branchLift_one_apply {t N d : ℕ} (ht : t ≤ N) (F G : Fin N �
       rw [ite_eq_left rfl, Finset.sum_eq_single mf]
       · simp [weightProj, mf]
       · intro m _ hm
-        have hne : fillContent f ≠ fun a => (m a).1 := fun h => hm (funext fun a => Fin.ext
+        have hne : fillContent f ≠ fun a => (m a).val := fun h => hm (funext fun a => Fin.ext
           (congrFun h a).symm)
         simp [weightProj, hne]
       · simp
@@ -4714,13 +4718,14 @@ private theorem branchLift_one_apply {t N d : ℕ} (ht : t ≤ N) (F G : Fin N �
           (fun _ _ => Nat.zero_le _) (Finset.mem_univ a)
         omega)⟩
       rw [Finset.sum_eq_single mF]
-      · have hsnoc : fillContent F = Fin.snoc (α := fun _ => ℕ) (fun a => (mF a).1) (N - t) := by
+      · have hsnoc : fillContent F = Fin.snoc (α := fun _ => ℕ) (fun a => (mF a).val) (N - t) := by
           funext v; refine Fin.lastCases ?_ (fun a => ?_) v
           · simp [hlast]
           · simp [mF]
         simp [hsnoc]
       · intro m _ hm
-        have hne : fillContent F ≠ Fin.snoc (α := fun _ => ℕ) (fun a => (m a).1) (N - t) := fun h =>
+        have hne : fillContent F ≠ Fin.snoc (α := fun _ => ℕ) (fun a => (m a).val) (N - t) :=
+            fun h =>
           hm (funext fun a => Fin.ext (by
             have heq := congrFun h a.castSucc
             simpa [mF] using heq.symm))
@@ -4728,7 +4733,7 @@ private theorem branchLift_one_apply {t N d : ℕ} (ht : t ≤ N) (F G : Fin N �
       · simp
     · rw [ite_eq_right (fun h => hlast h.2)]
       refine Finset.sum_eq_zero fun m _ => ?_
-      have hne : fillContent F ≠ Fin.snoc (α := fun _ => ℕ) (fun a => (m a).1) (N - t) := fun h =>
+      have hne : fillContent F ≠ Fin.snoc (α := fun _ => ℕ) (fun a => (m a).val) (N - t) := fun h =>
         hlast (by have := congrFun h (Fin.last d); simpa using this)
       simp [hne]
   · rw [ite_eq_right (fun h => hFG h.1)]
@@ -4736,11 +4741,11 @@ private theorem branchLift_one_apply {t N d : ℕ} (ht : t ≤ N) (F G : Fin N �
 
 private theorem blockDiagLast_castSucc_castSucc {d : ℕ} (A : Matrix (Fin d) (Fin d) ℂ)
     (a b : Fin d) : blockDiagLast A a.castSucc b.castSucc = A a b := by
-  simp [blockDiagLast, a.2, b.2]
+  simp [blockDiagLast, a.isLt, b.isLt]
 
 private theorem blockDiagLast_castSucc_last {d : ℕ} (A : Matrix (Fin d) (Fin d) ℂ) (a : Fin d) :
     blockDiagLast A a.castSucc (Fin.last d) = 0 := by
-  simp [blockDiagLast, a.2]
+  simp [blockDiagLast, a.isLt]
 
 private theorem blockDiagLast_last_castSucc {d : ℕ} (A : Matrix (Fin d) (Fin d) ℂ) (b : Fin d) :
     blockDiagLast A (Fin.last d) b.castSucc = 0 := by
@@ -4799,7 +4804,7 @@ private theorem branchLift_one_mul_Psi :
               rw [ite_eq_right hne]
             · simp
           rw [hent] at hπ
-          have hcond : (∀ i : Fin t, (b (π (blockEquiv ht (Sum.inl i)))).1 < n + 1) ∧
+          have hcond : (∀ i : Fin t, (b (π (blockEquiv ht (Sum.inl i)))).val < n + 1) ∧
               (∀ j : Fin (s - t), b (π (blockEquiv ht (Sum.inr j))) = Fin.last (n + 1)) := by
             by_contra hnc
             exact hπ (liftCoh_eq_zero_of_not_embed ht Cη (b ∘ ⇑π) (G ∘ ⇑π) hnc)
@@ -4839,9 +4844,9 @@ private theorem branchLift_operator_commutes_with_unitary :
         1)) ℂ)) := by
   classical
   intro s n t ht η N Cη Pη X U
-  set Um : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ := U.1
-  have hUm_u : Umᴴ * Um = 1 := by have := U.2.1; rwa [Matrix.star_eq_conjTranspose] at this
-  have hUm_u' : Um * Umᴴ = 1 := by have := U.2.2; rwa [Matrix.star_eq_conjTranspose] at this
+  set Um : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ := U.val
+  have hUm_u : Umᴴ * Um = 1 := by have := U.property.1; rwa [Matrix.star_eq_conjTranspose] at this
+  have hUm_u' : Um * Umᴴ = 1 := by have := U.property.2; rwa [Matrix.star_eq_conjTranspose] at this
   have hBD_conj : ∀ A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ,
       (blockDiagLast A)ᴴ = blockDiagLast Aᴴ := fun A => by
     ext i j
@@ -4934,7 +4939,7 @@ private theorem branchLift_operator_commutes_with_unitary :
     rw [star_pow, ← mul_pow, ← Matrix.det_conjTranspose, ← Matrix.det_mul]
     have hUU : (Ub : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ) *
         (Ub : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ)ᴴ = 1 := by
-      have := Ub.2.2; rwa [Matrix.star_eq_conjTranspose] at this
+      have := Ub.property.2; rwa [Matrix.star_eq_conjTranspose] at this
     rw [hUU, Matrix.det_one, one_pow]
   have hconj_eq : tensorMat (fun _ : Fin N => blockDiagLast Um) * X *
       (tensorMat (fun _ : Fin N => blockDiagLast Um))ᴴ = X := by
@@ -4996,7 +5001,7 @@ private theorem branchLift_average_commutes_with_unitary :
         1)) ℂ)) := by
   classical
   intro s n t ht η N Cη Pη X Xavg hXU U
-  set Um : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ := U.1
+  set Um : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ := U.val
   have hcomm_p : ∀ π : Perm (Fin N),
       tensorMat (fun _ : Fin N => blockDiagLast Um) * permTensorMat π =
         permTensorMat π * tensorMat (fun _ : Fin N => blockDiagLast Um) := fun π => by
@@ -5092,14 +5097,14 @@ private theorem branchLift_reduction_commutes_with_unitary :
       Xred * tensorMat (fun _ : Fin M => (U : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ)) := by
   classical
   intro s n t ht η N M hM Cη Pη X Xavg hXavgU Xred U
-  set Um : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ := U.1
+  set Um : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ := U.val
   ext f g
   have h1 := congrFun (congrFun (hXavgU U) (embedLast hM f)) (embedLast hM g)
   have hBD_embL : ∀ (a : Fin M → Fin (n + 1)) (H : Fin N → Fin (n + 2)),
       tensorMat (fun _ : Fin N => blockDiagLast Um) (embedLast hM a) H =
-        if h : (∀ i : Fin M, (H (blockEquiv hM (Sum.inl i))).1 < n + 1) ∧
+        if h : (∀ i : Fin M, (H (blockEquiv hM (Sum.inl i))).val < n + 1) ∧
                (∀ j : Fin (N - M), H (blockEquiv hM (Sum.inr j)) = Fin.last (n + 1)) then
-          tensorMat (fun _ : Fin M => Um) a (fun i => ⟨(H (blockEquiv hM (Sum.inl i))).1, h.1 i⟩)
+          tensorMat (fun _ : Fin M => Um) a (fun i => ⟨(H (blockEquiv hM (Sum.inl i))).val, h.1 i⟩)
         else 0 := fun a H => by
     have hprod : tensorMat (fun _ : Fin N => blockDiagLast Um) (embedLast hM a) H =
         (∏ i : Fin M, blockDiagLast Um (a i).castSucc (H (blockEquiv hM (Sum.inl i)))) *
@@ -5117,34 +5122,34 @@ private theorem branchLift_reduction_commutes_with_unitary :
         Finset.prod_eq_one fun j _ => by rw [h.2 j]; simp [blockDiagLast]
       rw [hR1, mul_one]; unfold tensorMat
       refine Finset.prod_congr rfl fun i _ => ?_
-      have hH : H (blockEquiv hM (Sum.inl i)) = (⟨(H (blockEquiv hM (Sum.inl i))).1,
+      have hH : H (blockEquiv hM (Sum.inl i)) = (⟨(H (blockEquiv hM (Sum.inl i))).val,
         h.1 i⟩ : Fin (n + 1)).castSucc :=
         Fin.ext rfl
       rw [hH, blockDiagLast_castSucc_castSucc]
-    · by_cases h1 : ∀ i : Fin M, (H (blockEquiv hM (Sum.inl i))).1 < n + 1
+    · by_cases h1 : ∀ i : Fin M, (H (blockEquiv hM (Sum.inl i))).val < n + 1
       · have h2 : ¬ ∀ j : Fin (N - M), H (blockEquiv hM (Sum.inr j)) = Fin.last (n + 1) :=
           fun h2 => h ⟨h1, h2⟩
         push Not at h2; obtain ⟨j, hj⟩ := h2
         have h0 : blockDiagLast Um (Fin.last (n + 1)) (H (blockEquiv hM (Sum.inr j))) = 0 := by
-          have hlt : (H (blockEquiv hM (Sum.inr j))).1 < n + 1 := by
-            have := (H (blockEquiv hM (Sum.inr j))).2
+          have hlt : (H (blockEquiv hM (Sum.inr j))).val < n + 1 := by
+            have := (H (blockEquiv hM (Sum.inr j))).isLt
             by_contra hge; exact hj (Fin.ext (by simp; omega))
-          have hH : H (blockEquiv hM (Sum.inr j)) = (⟨(H (blockEquiv hM (Sum.inr j))).1,
+          have hH : H (blockEquiv hM (Sum.inr j)) = (⟨(H (blockEquiv hM (Sum.inr j))).val,
             hlt⟩ : Fin (n + 1)).castSucc :=
             Fin.ext rfl
           rw [hH, blockDiagLast_last_castSucc]
         rw [Finset.prod_eq_zero (Finset.mem_univ j) h0, mul_zero]
       · push Not at h1; obtain ⟨i, hi⟩ := h1
         have hH : H (blockEquiv hM (Sum.inl i)) = Fin.last (n + 1) :=
-          Fin.ext (by have := (H (blockEquiv hM (Sum.inl i))).2; simp; omega)
+          Fin.ext (by have := (H (blockEquiv hM (Sum.inl i))).isLt; simp; omega)
         have h0 : blockDiagLast Um (a i).castSucc (H (blockEquiv hM (Sum.inl i))) = 0 := by
           rw [hH, blockDiagLast_castSucc_last]
         rw [Finset.prod_eq_zero (Finset.mem_univ i) h0, zero_mul]
   have hBD_embR : ∀ (H : Fin N → Fin (n + 2)) (b : Fin M → Fin (n + 1)),
       tensorMat (fun _ : Fin N => blockDiagLast Um) H (embedLast hM b) =
-        if h : (∀ i : Fin M, (H (blockEquiv hM (Sum.inl i))).1 < n + 1) ∧
+        if h : (∀ i : Fin M, (H (blockEquiv hM (Sum.inl i))).val < n + 1) ∧
                (∀ j : Fin (N - M), H (blockEquiv hM (Sum.inr j)) = Fin.last (n + 1)) then
-          tensorMat (fun _ : Fin M => Um) (fun i => ⟨(H (blockEquiv hM (Sum.inl i))).1, h.1 i⟩) b
+          tensorMat (fun _ : Fin M => Um) (fun i => ⟨(H (blockEquiv hM (Sum.inl i))).val, h.1 i⟩) b
         else 0 := fun H b => by
     have hprod : tensorMat (fun _ : Fin N => blockDiagLast Um) H (embedLast hM b) =
         (∏ i : Fin M, blockDiagLast Um (H (blockEquiv hM (Sum.inl i))) (b i).castSucc) *
@@ -5162,26 +5167,26 @@ private theorem branchLift_reduction_commutes_with_unitary :
         Finset.prod_eq_one fun j _ => by rw [h.2 j, blockDiagLast_last_last]
       rw [hR1, mul_one]; unfold tensorMat
       refine Finset.prod_congr rfl fun i _ => ?_
-      have hH : H (blockEquiv hM (Sum.inl i)) = (⟨(H (blockEquiv hM (Sum.inl i))).1,
+      have hH : H (blockEquiv hM (Sum.inl i)) = (⟨(H (blockEquiv hM (Sum.inl i))).val,
         h.1 i⟩ : Fin (n + 1)).castSucc :=
         Fin.ext rfl
       rw [hH, blockDiagLast_castSucc_castSucc]
-    · by_cases h1 : ∀ i : Fin M, (H (blockEquiv hM (Sum.inl i))).1 < n + 1
+    · by_cases h1 : ∀ i : Fin M, (H (blockEquiv hM (Sum.inl i))).val < n + 1
       · have h2 : ¬ ∀ j : Fin (N - M), H (blockEquiv hM (Sum.inr j)) = Fin.last (n + 1) :=
           fun h2 => h ⟨h1, h2⟩
         push Not at h2; obtain ⟨j, hj⟩ := h2
         have h0 : blockDiagLast Um (H (blockEquiv hM (Sum.inr j))) (Fin.last (n + 1)) = 0 := by
-          have hlt : (H (blockEquiv hM (Sum.inr j))).1 < n + 1 := by
-            have := (H (blockEquiv hM (Sum.inr j))).2
+          have hlt : (H (blockEquiv hM (Sum.inr j))).val < n + 1 := by
+            have := (H (blockEquiv hM (Sum.inr j))).isLt
             by_contra hge; exact hj (Fin.ext (by simp; omega))
-          have hH : H (blockEquiv hM (Sum.inr j)) = (⟨(H (blockEquiv hM (Sum.inr j))).1,
+          have hH : H (blockEquiv hM (Sum.inr j)) = (⟨(H (blockEquiv hM (Sum.inr j))).val,
             hlt⟩ : Fin (n + 1)).castSucc :=
             Fin.ext rfl
           rw [hH, blockDiagLast_castSucc_last]
         rw [Finset.prod_eq_zero (Finset.mem_univ j) h0, mul_zero]
       · push Not at h1; obtain ⟨i, hi⟩ := h1
         have hH : H (blockEquiv hM (Sum.inl i)) = Fin.last (n + 1) :=
-          Fin.ext (by have := (H (blockEquiv hM (Sum.inl i))).2; simp; omega)
+          Fin.ext (by have := (H (blockEquiv hM (Sum.inl i))).isLt; simp; omega)
         have h0 : blockDiagLast Um (H (blockEquiv hM (Sum.inl i))) (b i).castSucc = 0 := by
           rw [hH, blockDiagLast_last_castSucc]
         rw [Finset.prod_eq_zero (Finset.mem_univ i) h0, zero_mul]
@@ -5193,15 +5198,15 @@ private theorem branchLift_reduction_commutes_with_unitary :
   rw [Matrix.mul_apply, Matrix.mul_apply]
   convert h1 using 1
   · refine Finset.sum_congr rfl fun h _ => ?_
-    have hh : (∀ i : Fin M, (embedLast hM h (blockEquiv hM (Sum.inl i))).1 < n + 1) ∧
+    have hh : (∀ i : Fin M, (embedLast hM h (blockEquiv hM (Sum.inl i))).val < n + 1) ∧
         (∀ j : Fin (N - M), embedLast hM h (blockEquiv hM (Sum.inr j)) = Fin.last (n + 1)) :=
-      ⟨fun i => by simp [embedLast, (h i).2], fun j => by simp [embedLast]⟩
+      ⟨fun i => by simp [embedLast, (h i).isLt], fun j => by simp [embedLast]⟩
     rw [hBD_embL f (embedLast hM h), dite_eq_left hh]
     congr 1; congr 1; funext i; ext; simp [embedLast]
   · refine Finset.sum_congr rfl fun h _ => ?_
-    have hh : (∀ i : Fin M, (embedLast hM h (blockEquiv hM (Sum.inl i))).1 < n + 1) ∧
+    have hh : (∀ i : Fin M, (embedLast hM h (blockEquiv hM (Sum.inl i))).val < n + 1) ∧
         (∀ j : Fin (N - M), embedLast hM h (blockEquiv hM (Sum.inr j)) = Fin.last (n + 1)) :=
-      ⟨fun i => by simp [embedLast, (h i).2], fun j => by simp [embedLast]⟩
+      ⟨fun i => by simp [embedLast, (h i).isLt], fun j => by simp [embedLast]⟩
     rw [hBD_embR (embedLast hM h) g, dite_eq_left hh]
     congr 1; congr 1; funext i; ext; simp [embedLast]
 
@@ -5380,10 +5385,10 @@ private theorem branchLift_other_block_annihilates_Psi :
         rw [sum_embedLast_of_support hM _ (fun H hH => by
           have h0 : liftCoh hM (centralProj (d := n + 1) α) (embedLast hM f) H = 0 := by
             unfold liftCoh
-            have hem : (∀ i : Fin M, (embedLast hM f (blockEquiv hM (Sum.inl i))).1 < n + 1) ∧
+            have hem : (∀ i : Fin M, (embedLast hM f (blockEquiv hM (Sum.inl i))).val < n + 1) ∧
                 (∀ j : Fin (N - M), embedLast hM f (blockEquiv hM (Sum.inr j)) = Fin.last (n +
                   1)) :=
-              ⟨fun i => by simpa [embedLast] using Nat.lt_succ_iff.1 (f i).2,
+              ⟨fun i => by simpa [embedLast] using Nat.lt_succ_iff.1 (f i).isLt,
                 fun j => by simp [embedLast]⟩
             rw [Matrix.of_apply, dite_eq_left hem, dite_eq_right hH]
           rw [h0, zero_mul])]
@@ -5620,10 +5625,10 @@ private theorem branchLift_trace_character_sum :
         sum_embedLast_of_support hM _ (fun H hH => by
           have h0 : liftCoh hM (centralProj (d := n + 1) α) (embedLast hM f) H = 0 := by
             unfold liftCoh
-            have hem : (∀ i : Fin M, (embedLast hM f (blockEquiv hM (Sum.inl i))).1 < n + 1) ∧
+            have hem : (∀ i : Fin M, (embedLast hM f (blockEquiv hM (Sum.inl i))).val < n + 1) ∧
                 (∀ j : Fin (N - M), embedLast hM f (blockEquiv hM (Sum.inr j)) =
                   Fin.last (n + 1)) :=
-              ⟨fun i => by simpa [embedLast] using Nat.lt_succ_iff.1 (f i).2,
+              ⟨fun i => by simpa [embedLast] using Nat.lt_succ_iff.1 (f i).isLt,
                 fun j => by simp [embedLast]⟩
             rw [Matrix.of_apply, dite_eq_left hem, dite_eq_right hH]
           rw [h0, zero_mul])]
@@ -7192,7 +7197,7 @@ equals `A (F ∘ e) (G ∘ e)` for any enumeration `e : Fin t ≃ {x | (F x).1 <
 private theorem branchLift_joinTail_last_eq_zero {t s k d : ℕ} (ht : t ≤ s) (hks : k ≤ s)
     (A : Matrix (Fin t → Fin d) (Fin t → Fin d) ℂ)
     (fL : Fin (s - k) → Fin (d + 1)) (G : Fin s → Fin (d + 1))
-    (hG : ¬ ∀ j : Fin k, G ⟨s - k + j.1, by omega⟩ = Fin.last d) :
+    (hG : ¬ ∀ j : Fin k, G ⟨s - k + j.val, by omega⟩ = Fin.last d) :
     branchLift ht A (joinTail hks fL (fun _ => Fin.last d)) G = 0 := by
   unfold branchLift
   rw [Matrix.smul_apply, Matrix.sum_apply, smul_eq_mul, mul_eq_zero]; right
@@ -7212,11 +7217,11 @@ private theorem branchLift_joinTail_last_eq_zero {t s k d : ℕ} (ht : t ≤ s) 
   rw [hent]
   by_contra hne
   have h1 : (∀ i : Fin t, ((joinTail hks fL (fun _ => Fin.last d)) (π (blockEquiv ht
-    (Sum.inl i)))).1 < d) ∧
+    (Sum.inl i)))).val < d) ∧
       (∀ j : Fin (s - t), (joinTail hks fL (fun _ => Fin.last d)) (π (blockEquiv ht
         (Sum.inr j))) = Fin.last d) := by
     by_contra hnc; exact hne (liftCoh_eq_zero_of_not_embed ht A _ _ hnc)
-  have h2 : (∀ i : Fin t, (G (π (blockEquiv ht (Sum.inl i)))).1 < d) ∧
+  have h2 : (∀ i : Fin t, (G (π (blockEquiv ht (Sum.inl i)))).val < d) ∧
       (∀ j : Fin (s - t), G (π (blockEquiv ht (Sum.inr j))) = Fin.last d) := by
     by_contra hnc
     apply hne; unfold liftCoh; rw [Matrix.of_apply]; split_ifs with _ h2'
@@ -7224,7 +7229,7 @@ private theorem branchLift_joinTail_last_eq_zero {t s k d : ℕ} (ht : t ≤ s) 
     · rfl
     · rfl
   apply hG; intro j
-  set x : Fin s := ⟨s - k + j.1, by omega⟩
+  set x : Fin s := ⟨s - k + j.val, by omega⟩
   have hFx : joinTail hks fL (fun _ => Fin.last d) x = Fin.last d := by
     rw [joinTail_apply_ge hks fL _ x (by simp [x])]
   cases hu : (blockEquiv ht).symm (π⁻¹ x) with
@@ -7247,26 +7252,26 @@ private theorem branchLift_restricted_permutation_term :
     ∀ (F : Fin N → Fin (d + 1)),
     ∀ (G : Fin N → Fin (d + 1)),
     ∀ (_hA_inv : ∀ (σ : Perm (Fin t)) (a b : Fin t → Fin d), A (a ∘ ⇑σ) (b ∘ ⇑σ) = A a b),
-    let SF : Finset (Fin N) := univ.filter fun x : Fin N => (F x).1 < d
-    let SG : Finset (Fin N) := univ.filter fun x : Fin N => (G x).1 < d
+    let SF : Finset (Fin N) := univ.filter fun x : Fin N => (F x).val < d
+    let SG : Finset (Fin N) := univ.filter fun x : Fin N => (G x).val < d
     ∀ (hFG : SF = SG),
     ∀ (hcard : SF.card = t),
-    let eF : Fin t ≃ {x : Fin N // (F x).1 < d} :=
+    let eF : Fin t ≃ {x : Fin N // (F x).val < d} :=
             (Fintype.equivFinOfCardEq (by rw [Fintype.card_subtype]; exact hcard)).symm
-    let val : ℂ := A (fun i => ⟨(F (eF i).1).1, (eF i).2⟩)
-            (fun i => ⟨(G (eF i).1).1,
-              (Finset.mem_filter.1 ((Finset.ext_iff.1 hFG (eF i).1).1
-                (Finset.mem_filter.2 ⟨Finset.mem_univ _, (eF i).2⟩))).2⟩)
+    let val : ℂ := A (fun i => ⟨(F (eF i).val).val, (eF i).property⟩)
+            (fun i => ⟨(G (eF i).val).val,
+              (Finset.mem_filter.1 ((Finset.ext_iff.1 hFG (eF i).val).1
+                (Finset.mem_filter.2 ⟨Finset.mem_univ _, (eF i).property⟩))).2⟩)
     ∀ π : Perm (Fin N),
     liftCoh hN A (F ∘ ⇑π) (G ∘ ⇑π) =
-      if (∀ i : Fin t, (F (π (blockEquiv hN (Sum.inl i)))).1 < d) ∧
+      if (∀ i : Fin t, (F (π (blockEquiv hN (Sum.inl i)))).val < d) ∧
          (∀ j : Fin (N - t), F (π (blockEquiv hN (Sum.inr j))) = Fin.last d) then val else 0 := by
   classical
   intro t s k d A N hN F G hA_inv SF SG hFG hcard eF val π
-  by_cases hcond : (∀ i : Fin t, (F (π (blockEquiv hN (Sum.inl i)))).1 < d) ∧
+  by_cases hcond : (∀ i : Fin t, (F (π (blockEquiv hN (Sum.inl i)))).val < d) ∧
       (∀ j : Fin (N - t), F (π (blockEquiv hN (Sum.inr j))) = Fin.last d)
   · rw [ite_eq_left hcond]
-    have hcondG : (∀ i : Fin t, (G (π (blockEquiv hN (Sum.inl i)))).1 < d) ∧
+    have hcondG : (∀ i : Fin t, (G (π (blockEquiv hN (Sum.inl i)))).val < d) ∧
         (∀ j : Fin (N - t), G (π (blockEquiv hN (Sum.inr j))) = Fin.last d) := by
       constructor
       · intro i
@@ -7278,7 +7283,7 @@ private theorem branchLift_restricted_permutation_term :
         have hnotSG : π (blockEquiv hN (Sum.inr j)) ∉ SG :=
           fun hm => hnotSF ((Finset.ext_iff.1 hFG _).2 hm)
         simp only [SG, Finset.mem_filter, Finset.mem_univ, true_and, not_lt] at hnotSG
-        exact Fin.ext (by have := (G (π (blockEquiv hN (Sum.inr j)))).2; simp; omega)
+        exact Fin.ext (by have := (G (π (blockEquiv hN (Sum.inr j)))).isLt; simp; omega)
     unfold liftCoh; rw [Matrix.of_apply]
     dsimp only [Function.comp_apply]
     rw [dite_eq_left hcond, dite_eq_left hcondG]
@@ -7287,13 +7292,13 @@ private theorem branchLift_restricted_permutation_term :
       ((Finite.injective_iff_bijective).1 fun i₁ i₂ heq =>
         Sum.inl.inj ((blockEquiv hN).injective (π.injective (congrArg Subtype.val
           (eF.symm.injective heq)))))
-    have hσF : (fun i => (⟨(F (π (blockEquiv hN (Sum.inl i)))).1, hcond.1 i⟩ : Fin d)) =
-        (fun i => ⟨(F (eF i).1).1, (eF i).2⟩) ∘ ⇑σ := by
+    have hσF : (fun i => (⟨(F (π (blockEquiv hN (Sum.inl i)))).val, hcond.1 i⟩ : Fin d)) =
+        (fun i => ⟨(F (eF i).val).val, (eF i).property⟩) ∘ ⇑σ := by
       funext i; ext; simp [σ]
-    have hσG : (fun i => (⟨(G (π (blockEquiv hN (Sum.inl i)))).1, hcondG.1 i⟩ : Fin d)) =
-        (fun i => ⟨(G (eF i).1).1,
-          (Finset.mem_filter.1 ((Finset.ext_iff.1 hFG (eF i).1).1
-            (Finset.mem_filter.2 ⟨Finset.mem_univ _, (eF i).2⟩))).2⟩) ∘ ⇑σ := by
+    have hσG : (fun i => (⟨(G (π (blockEquiv hN (Sum.inl i)))).val, hcondG.1 i⟩ : Fin d)) =
+        (fun i => ⟨(G (eF i).val).val,
+          (Finset.mem_filter.1 ((Finset.ext_iff.1 hFG (eF i).val).1
+            (Finset.mem_filter.2 ⟨Finset.mem_univ _, (eF i).property⟩))).2⟩) ∘ ⇑σ := by
       funext i; ext; simp [σ]
     rw [hσF, hσG, hA_inv σ]
   · rw [ite_eq_right hcond]
@@ -7308,28 +7313,30 @@ private theorem branchLift_selected_permutation_iff :
     ∀ {N : ℕ},
     ∀ (hN : t ≤ N),
     ∀ (F : Fin N → Fin (d + 1)),
-    let SF : Finset (Fin N) := univ.filter fun x : Fin N => (F x).1 < d
+    let SF : Finset (Fin N) := univ.filter fun x : Fin N => (F x).val < d
     ∀ (hcard : #{x | ↑(F x) < d} = t),
-    let eF : Fin t ≃ {x : Fin N // (F x).1 < d} :=
+    let eF : Fin t ≃ {x : Fin N // (F x).val < d} :=
             (Fintype.equivFinOfCardEq (by rw [Fintype.card_subtype]; exact hcard)).symm
     let R : Finset (Fin N) := univ.filter fun x : Fin N => F x = Fin.last d
     ∀ (hdisj : Disjoint SF R),
     ∀ (hRcard : R.card = N - t),
     let eR : Fin (N - t) ≃ R := (Fintype.equivFinOfCardEq (by rw [Fintype.card_coe, hRcard])).symm
     let eLR : Fin t ⊕ Fin (N - t) ≃ Fin N :=
-            Equiv.ofBijective (Sum.elim (fun i => (eF i).1) (fun j => (eR j).1)) <|
+            Equiv.ofBijective (Sum.elim (fun i => (eF i).val) (fun j => (eR j).val)) <|
               (Fintype.bijective_iff_injective_and_card _).2 ⟨by
                 rintro (i₁ | j₁) (i₂ | j₂) heq <;> simp only [Sum.elim_inl, Sum.elim_inr] at heq
                 · exact congrArg Sum.inl (eF.injective (Subtype.ext heq))
                 · exact absurd (Finset.disjoint_left.1 hdisj
-                    (Finset.mem_filter.2 ⟨Finset.mem_univ _, (eF i₁).2⟩) (heq ▸ (eR j₂).2)) id
+                    (Finset.mem_filter.2 ⟨Finset.mem_univ _,
+                        (eF i₁).property⟩) (heq ▸ (eR j₂).property)) id
                 · exact absurd (Finset.disjoint_left.1 hdisj
-                    (heq ▸ Finset.mem_filter.2 ⟨Finset.mem_univ _, (eF i₂).2⟩) (eR j₁).2) id
+                    (heq ▸ Finset.mem_filter.2 ⟨Finset.mem_univ _,
+                        (eF i₂).property⟩) (eR j₁).property) id
                 · exact congrArg Sum.inr (eR.injective (Subtype.ext heq)), by
                 simp only [Fintype.card_sum, Fintype.card_fin]; omega⟩
     let π0 : Perm (Fin N) := (blockEquiv hN).symm.trans eLR
     ∀ π : Perm (Fin N),
-    ((∀ i : Fin t, (F (π (blockEquiv hN (Sum.inl i)))).1 < d) ∧
+    ((∀ i : Fin t, (F (π (blockEquiv hN (Sum.inl i)))).val < d) ∧
      (∀ j : Fin (N - t), F (π (blockEquiv hN (Sum.inr j))) = Fin.last d)) ↔
     ∃ (σ : Perm (Fin t)) (τ : Perm (Fin (N - t))), π = π0 * blockPerm hN σ τ := by
   classical
@@ -7376,19 +7383,19 @@ private theorem branchLift_selected_permutation_iff :
     · simp only [Perm.mul_apply, blockPerm, Equiv.permCongr_apply, Equiv.symm_apply_apply,
         Equiv.sumCongr_apply, Sum.map_inl, π0, Equiv.trans_apply, eLR,
           Equiv.ofBijective_apply, Sum.elim_inl]
-      exact (eF (σ i)).2
+      exact (eF (σ i)).property
     · simp only [Perm.mul_apply, blockPerm, Equiv.permCongr_apply, Equiv.symm_apply_apply,
         Equiv.sumCongr_apply, Sum.map_inr, π0, Equiv.trans_apply, eLR,
           Equiv.ofBijective_apply, Sum.elim_inr]
-      exact (Finset.mem_filter.1 (eR (τ j)).2).2
+      exact (Finset.mem_filter.1 (eR (τ j)).property).2
 
 /-- Pointwise restriction of `branchLift ht A` to the `Fin.last d`-tail slice equals
 `branchLift ht' A`. -/
 private theorem filter_first_permutation_block {t N d : ℕ} (hN : t ≤ N)
     (F : Fin N → Fin (d + 1)) (π : Perm (Fin N))
-    (h : (∀ i : Fin t, (F (π (blockEquiv hN (Sum.inl i)))).1 < d) ∧
+    (h : (∀ i : Fin t, (F (π (blockEquiv hN (Sum.inl i)))).val < d) ∧
       (∀ j : Fin (N - t), F (π (blockEquiv hN (Sum.inr j))) = Fin.last d)) :
-    (univ.filter fun x : Fin N => (F x).1 < d) =
+    (univ.filter fun x : Fin N => (F x).val < d) =
       (univ : Finset (Fin t)).image (fun i => π (blockEquiv hN (Sum.inl i))) := by
   ext x; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image]
   constructor
@@ -7404,19 +7411,19 @@ private theorem filter_first_permutation_block {t N d : ℕ} (hN : t ≤ N)
 
 private theorem filter_joinTail_last {s k d : ℕ} (hks : k ≤ s)
     (hL : Fin (s - k) → Fin (d + 1)) :
-      (univ.filter fun x : Fin s => (joinTail hks hL (fun _ => Fin.last d) x).1 < d) =
-      (univ.filter fun i : Fin (s - k) => (hL i).1 < d).image (Fin.castLE (Nat.sub_le s k)) := by
+      (univ.filter fun x : Fin s => (joinTail hks hL (fun _ => Fin.last d) x).val < d) =
+      (univ.filter fun i : Fin (s - k) => (hL i).val < d).image (Fin.castLE (Nat.sub_le s k)) := by
   ext x
   simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image]
   constructor
   · intro hx
-    have hlt : x.1 < s - k := by
+    have hlt : x.val < s - k := by
       by_contra hge; push Not at hge
       rw [joinTail_apply_ge hks hL _ x hge] at hx; simp at hx
-    refine ⟨⟨x.1, hlt⟩, ?_, Fin.ext rfl⟩
+    refine ⟨⟨x.val, hlt⟩, ?_, Fin.ext rfl⟩
     rwa [joinTail_apply_lt hks hL _ x hlt] at hx
   · rintro ⟨i, hi, rfl⟩
-    rw [joinTail_apply_lt hks hL _ (Fin.castLE _ i) i.2]; exact hi
+    rw [joinTail_apply_lt hks hL _ (Fin.castLE _ i) i.isLt]; exact hi
 
 private theorem branchLift_joinTail_last_eq {t s k d : ℕ} (ht' : t ≤ s - k) (hks : k ≤ s)
     (A : Matrix (Fin t → Fin d) (Fin t → Fin d) ℂ)
@@ -7429,15 +7436,15 @@ private theorem branchLift_joinTail_last_eq {t s k d : ℕ} (ht' : t ≤ s - k) 
   -- Helper: evaluate `branchLift hM A F G` explicitly when `A` commutes with `S_t`!
   have hval : ∀ {N : ℕ} (hN : t ≤ N) (F G : Fin N → Fin (d + 1)),
       branchLift hN A F G =
-        if h : (univ.filter fun x : Fin N => (F x).1 < d) =
-          (univ.filter fun x : Fin N => (G x).1 < d) ∧
-               (univ.filter fun x : Fin N => (F x).1 < d).card = t then
-          let eF : Fin t ≃ {x : Fin N // (F x).1 < d} :=
+        if h : (univ.filter fun x : Fin N => (F x).val < d) =
+          (univ.filter fun x : Fin N => (G x).val < d) ∧
+               (univ.filter fun x : Fin N => (F x).val < d).card = t then
+          let eF : Fin t ≃ {x : Fin N // (F x).val < d} :=
             (Fintype.equivFinOfCardEq (by rw [Fintype.card_subtype]; exact h.2)).symm
-          A (fun i => ⟨(F (eF i).1).1, (eF i).2⟩)
-            (fun i => ⟨(G (eF i).1).1,
-              (Finset.mem_filter.1 ((Finset.ext_iff.1 h.1 (eF i).1).1
-                (Finset.mem_filter.2 ⟨Finset.mem_univ _, (eF i).2⟩))).2⟩)
+          A (fun i => ⟨(F (eF i).val).val, (eF i).property⟩)
+            (fun i => ⟨(G (eF i).val).val,
+              (Finset.mem_filter.1 ((Finset.ext_iff.1 h.1 (eF i).val).1
+                (Finset.mem_filter.2 ⟨Finset.mem_univ _, (eF i).property⟩))).2⟩)
         else 0 := by
     intro N hN F G
     have hA_inv : ∀ (σ : Perm (Fin t)) (a b : Fin t → Fin d), A (a ∘ ⇑σ) (b ∘ ⇑σ) = A a b :=
@@ -7461,19 +7468,19 @@ private theorem branchLift_joinTail_last_eq {t s k d : ℕ} (ht' : t ≤ s - k) 
     unfold branchLift
     rw [Matrix.smul_apply, Matrix.sum_apply, smul_eq_mul]
     simp_rw [hent]
-    set SF : Finset (Fin N) := univ.filter fun x : Fin N => (F x).1 < d
-    set SG : Finset (Fin N) := univ.filter fun x : Fin N => (G x).1 < d
+    set SF : Finset (Fin N) := univ.filter fun x : Fin N => (F x).val < d
+    set SG : Finset (Fin N) := univ.filter fun x : Fin N => (G x).val < d
     split_ifs with h
     · obtain ⟨hFG, hcard⟩ := h
-      let eF : Fin t ≃ {x : Fin N // (F x).1 < d} :=
+      let eF : Fin t ≃ {x : Fin N // (F x).val < d} :=
         (Fintype.equivFinOfCardEq (by rw [Fintype.card_subtype]; exact hcard)).symm
-      set val : ℂ := A (fun i => ⟨(F (eF i).1).1, (eF i).2⟩)
-        (fun i => ⟨(G (eF i).1).1,
-          (Finset.mem_filter.1 ((Finset.ext_iff.1 hFG (eF i).1).1
-            (Finset.mem_filter.2 ⟨Finset.mem_univ _, (eF i).2⟩))).2⟩)
+      set val : ℂ := A (fun i => ⟨(F (eF i).val).val, (eF i).property⟩)
+        (fun i => ⟨(G (eF i).val).val,
+          (Finset.mem_filter.1 ((Finset.ext_iff.1 hFG (eF i).val).1
+            (Finset.mem_filter.2 ⟨Finset.mem_univ _, (eF i).property⟩))).2⟩)
       have hterm : ∀ π : Perm (Fin N),
           liftCoh hN A (F ∘ ⇑π) (G ∘ ⇑π) =
-            if (∀ i : Fin t, (F (π (blockEquiv hN (Sum.inl i)))).1 < d) ∧
+            if (∀ i : Fin t, (F (π (blockEquiv hN (Sum.inl i)))).val < d) ∧
                (∀ j : Fin (N - t), F (π (blockEquiv hN (Sum.inr j))) =
                  Fin.last d) then val else 0 :=
         @branchLift_restricted_permutation_term t s k d A N hN F G hA_inv hFG hcard
@@ -7487,37 +7494,38 @@ private theorem branchLift_joinTail_last_eq {t s k d : ℕ} (ht' : t ≤ s - k) 
       have hunion : SF ∪ R = Finset.univ := by
         ext x; simp only [SF, R, Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and,
           iff_true]
-        by_cases hx : (F x).1 < d
+        by_cases hx : (F x).val < d
         · exact Or.inl hx
-        · exact Or.inr (Fin.ext (by have := (F x).2; simp; omega))
+        · exact Or.inr (Fin.ext (by have := (F x).isLt; simp; omega))
       have hRcard : R.card = N - t := by
         have h1 := Finset.card_union_of_disjoint hdisj
         rw [hunion, Finset.card_univ, Fintype.card_fin, hcard] at h1; omega
       let eR : Fin (N - t) ≃ R := (Fintype.equivFinOfCardEq (by rw [Fintype.card_coe, hRcard])).symm
       let eLR : Fin t ⊕ Fin (N - t) ≃ Fin N :=
-        Equiv.ofBijective (Sum.elim (fun i => (eF i).1) (fun j => (eR j).1)) <|
+        Equiv.ofBijective (Sum.elim (fun i => (eF i).val) (fun j => (eR j).val)) <|
           (Fintype.bijective_iff_injective_and_card _).2 ⟨by
             rintro (i₁ | j₁) (i₂ | j₂) heq <;> simp only [Sum.elim_inl, Sum.elim_inr] at heq
             · exact congrArg Sum.inl (eF.injective (Subtype.ext heq))
             · exact absurd (Finset.disjoint_left.1 hdisj (Finset.mem_filter.2 ⟨Finset.mem_univ _,
-                (eF i₁).2⟩) (heq ▸ (eR j₂).2)) id
+                (eF i₁).property⟩) (heq ▸ (eR j₂).property)) id
             · exact absurd (Finset.disjoint_left.1 hdisj
-                (heq ▸ Finset.mem_filter.2 ⟨Finset.mem_univ _, (eF i₂).2⟩) (eR j₁).2) id
+                (heq ▸ Finset.mem_filter.2 ⟨Finset.mem_univ _,
+                    (eF i₂).property⟩) (eR j₁).property) id
             · exact congrArg Sum.inr (eR.injective (Subtype.ext heq)), by
             simp only [Fintype.card_sum, Fintype.card_fin]; omega⟩
       let π0 : Perm (Fin N) := (blockEquiv hN).symm.trans eLR
       have hcond_iff : ∀ π : Perm (Fin N),
-          ((∀ i : Fin t, (F (π (blockEquiv hN (Sum.inl i)))).1 < d) ∧
+          ((∀ i : Fin t, (F (π (blockEquiv hN (Sum.inl i)))).val < d) ∧
            (∀ j : Fin (N - t), F (π (blockEquiv hN (Sum.inr j))) = Fin.last d)) ↔
           ∃ (σ : Perm (Fin t)) (τ : Perm (Fin (N - t))), π = π0 * blockPerm hN σ τ :=
         @branchLift_selected_permutation_iff t s k d N hN F hcard hdisj hRcard
       rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const, nsmul_eq_mul]
       have hcnt : (univ.filter fun π : Perm (Fin N) =>
-            (∀ i : Fin t, (F (π (blockEquiv hN (Sum.inl i)))).1 < d) ∧
+            (∀ i : Fin t, (F (π (blockEquiv hN (Sum.inl i)))).val < d) ∧
             (∀ j : Fin (N - t), F (π (blockEquiv hN (Sum.inr j))) = Fin.last d)).card =
           t.factorial * (N - t).factorial := by
         have himg : (univ.filter fun π : Perm (Fin N) =>
-              (∀ i : Fin t, (F (π (blockEquiv hN (Sum.inl i)))).1 < d) ∧
+              (∀ i : Fin t, (F (π (blockEquiv hN (Sum.inl i)))).val < d) ∧
               (∀ j : Fin (N - t), F (π (blockEquiv hN (Sum.inr j))) = Fin.last d)) =
             (univ : Finset (Perm (Fin t) × Perm (Fin (N - t)))).image (fun p => π0 *
               blockPerm hN p.1 p.2) := by
@@ -7534,10 +7542,10 @@ private theorem branchLift_joinTail_last_eq {t s k d : ℕ} (ht' : t ≤ s - k) 
     · rw [mul_eq_zero]; right
       refine Finset.sum_eq_zero fun π _ => ?_
       by_contra hne
-      have h1 : (∀ i : Fin t, (F (π (blockEquiv hN (Sum.inl i)))).1 < d) ∧
+      have h1 : (∀ i : Fin t, (F (π (blockEquiv hN (Sum.inl i)))).val < d) ∧
           (∀ j : Fin (N - t), F (π (blockEquiv hN (Sum.inr j))) = Fin.last d) := by
         by_contra hnc; exact hne (liftCoh_eq_zero_of_not_embed hN A _ _ hnc)
-      have h2 : (∀ i : Fin t, (G (π (blockEquiv hN (Sum.inl i)))).1 < d) ∧
+      have h2 : (∀ i : Fin t, (G (π (blockEquiv hN (Sum.inl i)))).val < d) ∧
           (∀ j : Fin (N - t), G (π (blockEquiv hN (Sum.inr j))) = Fin.last d) := by
         by_contra hnc; apply hne; unfold liftCoh; rw [Matrix.of_apply]; split_ifs with _ h2'
         · exact absurd h2' hnc
@@ -7556,12 +7564,12 @@ private theorem branchLift_joinTail_last_eq {t s k d : ℕ} (ht' : t ≤ s - k) 
   let F := joinTail hks fL (fun _ => Fin.last d)
   let G := joinTail hks gL (fun _ => Fin.last d)
   have himg (hL : Fin (s - k) → Fin (d + 1)) := filter_joinTail_last hks hL
-  have hiff : ((univ.filter fun x : Fin s => (F x).1 < d) =
-    (univ.filter fun x : Fin s => (G x).1 < d) ∧
-        (univ.filter fun x : Fin s => (F x).1 < d).card = t) ↔
-      ((univ.filter fun i : Fin (s - k) => (fL i).1 < d) =
-        (univ.filter fun i : Fin (s - k) => (gL i).1 < d) ∧
-        (univ.filter fun i : Fin (s - k) => (fL i).1 < d).card = t) := by
+  have hiff : ((univ.filter fun x : Fin s => (F x).val < d) =
+    (univ.filter fun x : Fin s => (G x).val < d) ∧
+        (univ.filter fun x : Fin s => (F x).val < d).card = t) ↔
+      ((univ.filter fun i : Fin (s - k) => (fL i).val < d) =
+        (univ.filter fun i : Fin (s - k) => (gL i).val < d) ∧
+        (univ.filter fun i : Fin (s - k) => (fL i).val < d).card = t) := by
     simp only [F, G, himg]
     constructor
     · rintro ⟨h1, h2⟩
@@ -7580,37 +7588,39 @@ private theorem branchLift_joinTail_last_eq {t s k d : ℕ} (ht' : t ≤ s - k) 
       rw [permTensorMat_mul_apply', mul_permTensorMat_apply'] at h
       rwa [show (b ∘ ⇑σ) ∘ ⇑σ⁻¹ = b from funext fun i => by simp] at h
     dsimp only
-    let eF : Fin t ≃ {x : Fin s // (F x).1 < d} :=
+    let eF : Fin t ≃ {x : Fin s // (F x).val < d} :=
       (Fintype.equivFinOfCardEq (by rw [Fintype.card_subtype]; exact h1.2)).symm
-    let efL : Fin t ≃ {i : Fin (s - k) // (fL i).1 < d} :=
+    let efL : Fin t ≃ {i : Fin (s - k) // (fL i).val < d} :=
       (Fintype.equivFinOfCardEq (by rw [Fintype.card_subtype]; exact h2.2)).symm
-    let eCast : {i : Fin (s - k) // (fL i).1 < d} ≃ {x : Fin s // (F x).1 < d} :=
-      Equiv.ofBijective (fun i => ⟨Fin.castLE (Nat.sub_le s k) i.1, by
-        simp only [F]; rw [joinTail_apply_lt hks fL _ (Fin.castLE _ i.1) i.1.2]; exact i.2⟩)
+    let eCast : {i : Fin (s - k) // (fL i).val < d} ≃ {x : Fin s // (F x).val < d} :=
+      Equiv.ofBijective (fun i => ⟨Fin.castLE (Nat.sub_le s k) i.val, by
+        simp only [F]; rw [joinTail_apply_lt hks fL _ (Fin.castLE _ i.val) i.val.isLt]; exact
+            i.property⟩)
         ((Fintype.bijective_iff_injective_and_card _).2 ⟨fun a b h =>
           Subtype.ext (Fin.castLE_injective (Nat.sub_le s k) (congrArg Subtype.val h)), by
           rw [Fintype.card_subtype, Fintype.card_subtype, h1.2, h2.2]⟩)
     let σ : Perm (Fin t) := eF.trans (eCast.symm.trans efL.symm)
-    have heF : ∀ i : Fin t, (eF i).1 = Fin.castLE (Nat.sub_le s k) (efL (σ i)).1 := fun i => by
+    have heF : ∀ i : Fin t, (eF i).val = Fin.castLE (Nat.sub_le s k) (efL (σ i)).val := fun i => by
       have h1' : efL (σ i) = eCast.symm (eF i) := by simp [σ]
       rw [h1']
       exact (congrArg Subtype.val (eCast.apply_symm_apply (eF i))).symm
-    have h1F : (fun i => (⟨(F (eF i).1).1, (eF i).2⟩ : Fin d)) =
-        (fun i => (⟨(fL (efL i).1).1, (efL i).2⟩ : Fin d)) ∘ ⇑σ := by
+    have h1F : (fun i => (⟨(F (eF i).val).val, (eF i).property⟩ : Fin d)) =
+        (fun i => (⟨(fL (efL i).val).val, (efL i).property⟩ : Fin d)) ∘ ⇑σ := by
       funext i; ext; dsimp only [Function.comp_apply]
       rw [heF i]; dsimp only [F]
-      rw [joinTail_apply_lt hks fL _ (Fin.castLE _ _) (efL (σ i)).1.2]; rfl
-    have h1G : (fun i => (⟨(G (eF i).1).1,
-            (Finset.mem_filter.1 ((Finset.ext_iff.1 h1.1 (eF i).1).1
-              (Finset.mem_filter.2 ⟨Finset.mem_univ _, (eF i).2⟩))).2⟩ : Fin d)) =
-        (fun i => (⟨(gL (efL i).1).1,
-            (Finset.mem_filter.1 ((Finset.ext_iff.1 h2.1 (efL i).1).1
-              (Finset.mem_filter.2 ⟨Finset.mem_univ _, (efL i).2⟩))).2⟩ : Fin d)) ∘ ⇑σ := by
+      rw [joinTail_apply_lt hks fL _ (Fin.castLE _ _) (efL (σ i)).val.isLt]; rfl
+    have h1G : (fun i => (⟨(G (eF i).val).val,
+            (Finset.mem_filter.1 ((Finset.ext_iff.1 h1.1 (eF i).val).1
+              (Finset.mem_filter.2 ⟨Finset.mem_univ _, (eF i).property⟩))).2⟩ : Fin d)) =
+        (fun i => (⟨(gL (efL i).val).val,
+            (Finset.mem_filter.1 ((Finset.ext_iff.1 h2.1 (efL i).val).1
+              (Finset.mem_filter.2 ⟨Finset.mem_univ _, (efL i).property⟩))).2⟩ : Fin d)) ∘ ⇑σ := by
       funext i; ext; dsimp only [Function.comp_apply]
       rw [heF i]; dsimp only [G]
-      rw [joinTail_apply_lt hks gL _ (Fin.castLE _ _) (efL (σ i)).1.2]; rfl
-    change A (fun i => (⟨(F (eF i).1).1, (eF i).2⟩ : Fin d)) _ = A (fun i => (⟨(fL (efL i).1).1,
-      (efL i).2⟩ : Fin d)) _
+      rw [joinTail_apply_lt hks gL _ (Fin.castLE _ _) (efL (σ i)).val.isLt]; rfl
+    change A (fun i => (⟨(F (eF i).val).val, (eF i).property⟩ : Fin d)) _ =
+        A (fun i => (⟨(fL (efL i).val).val,
+      (efL i).property⟩ : Fin d)) _
     rw [h1F, h1G, hA_inv σ]
   · exact absurd (hiff.1 h1) h2
   · exact absurd (hiff.2 h2) h1
@@ -7630,28 +7640,28 @@ private theorem branchLift_evalLast {t s k d : ℕ} (ht' : t ≤ s - k) (hks : k
   simp only [Matrix.mulVec, dotProduct]
   let e : (Fin (s - k) → Fin (d + 1)) × (Fin k → Fin (d + 1)) ≃ (Fin s → Fin (d + 1)) :=
     { toFun := fun p => joinTail hks p.1 p.2
-      invFun := fun G => (fun i => G ⟨i.1, by omega⟩, fun j => G ⟨s - k + j.1, by omega⟩)
+      invFun := fun G => (fun i => G ⟨i.val, by omega⟩, fun j => G ⟨s - k + j.val, by omega⟩)
       left_inv := fun ⟨a, b⟩ => Prod.ext
-        (funext fun i => joinTail_apply_lt hks a b ⟨i.1, by omega⟩ i.2)
+        (funext fun i => joinTail_apply_lt hks a b ⟨i.val, by omega⟩ i.isLt)
         (funext fun j => by
-          have := joinTail_apply_ge hks a b ⟨s - k + j.1, by omega⟩ (by simp)
+          have := joinTail_apply_ge hks a b ⟨s - k + j.val, by omega⟩ (by simp)
           simpa using this)
       right_inv := fun G => funext fun x => by
         dsimp only
-        by_cases hx : x.1 < s - k
+        by_cases hx : x.val < s - k
         · rw [joinTail_apply_lt hks _ _ x hx]
-        · have := joinTail_apply_ge hks (fun i : Fin (s - k) => G ⟨i.1, by omega⟩)
-            (fun j : Fin k => G ⟨s - k + j.1, by omega⟩) x (not_lt.1 hx)
+        · have := joinTail_apply_ge hks (fun i : Fin (s - k) => G ⟨i.val, by omega⟩)
+            (fun j : Fin k => G ⟨s - k + j.val, by omega⟩) x (not_lt.1 hx)
           rw [this]; congr 1; ext; dsimp; omega }
   rw [← Fintype.sum_equiv e _ _ (fun _ => rfl), Fintype.sum_prod_type]
   refine Finset.sum_congr rfl fun gL _ => ?_
   rw [Finset.sum_eq_single (fun _ : Fin k => Fin.last d)]
   · simp only [e, Equiv.coe_fn_mk, branchLift_joinTail_last_eq ht' hks A hAcomm]
   · intro c _ hc
-    have hnot : ¬ ∀ j : Fin k, joinTail hks gL c ⟨s - k + j.1, by omega⟩ = Fin.last d := by
+    have hnot : ¬ ∀ j : Fin k, joinTail hks gL c ⟨s - k + j.val, by omega⟩ = Fin.last d := by
       intro hall; apply hc; funext j
       have := hall j
-      rw [joinTail_apply_ge hks gL c ⟨s - k + j.1, by omega⟩ (by simp)] at this
+      rw [joinTail_apply_ge hks gL c ⟨s - k + j.val, by omega⟩ (by simp)] at this
       simpa using this
     rw [show e (gL, c) = joinTail hks gL c from rfl,
       branchLift_joinTail_last_eq_zero (ht'.trans (Nat.sub_le s k)) hks A fL _ hnot, zero_mul]
@@ -7708,8 +7718,10 @@ private theorem centralProj_joinTail_eq_insLastMat_aux {a b s d : ℕ} (hs : a +
     (hγ : YoungDiagram.ofPartition γ' = YoungDiagram.ofPartition γ)
     (fL gL : Fin a → Fin (d + 1))
     (F G : Fin s → Fin (d + 1))
-    (hF : ∀ i : Fin (a + b), F ⟨i.1, hs ▸ i.2⟩ = Fin.addCases fL (fun _ : Fin b => Fin.last d) i)
-    (hG : ∀ i : Fin (a + b), G ⟨i.1, hs ▸ i.2⟩ = Fin.addCases gL (fun _ : Fin b => Fin.last d) i) :
+    (hF : ∀ i : Fin (a + b), F ⟨i.val,
+        hs ▸ i.isLt⟩ = Fin.addCases fL (fun _ : Fin b => Fin.last d) i)
+    (hG : ∀ i : Fin (a + b), G ⟨i.val,
+        hs ▸ i.isLt⟩ = Fin.addCases gL (fun _ : Fin b => Fin.last d) i) :
     centralProj (d := d + 1) γ F G = insLastMat (N := a) (p := b) (d := d) γ' fL gL := by
   subst hs
   have hγeq : γ' = γ := ofPartition_injective hγ
@@ -7727,33 +7739,33 @@ private theorem centralProj_joinTail_eq_insLastMat {s k d : ℕ} (hks : k ≤ s)
       insLastMat (N := s - k) (p := k) (d := d) γ' fL gL := by
   refine centralProj_joinTail_eq_insLastMat_aux (Nat.sub_add_cancel hks) γ γ' hγ fL gL _ _ ?_ ?_
   · intro i
-    by_cases hi : i.1 < s - k
-    · have hL : joinTail hks fL (fun _ => Fin.last d) ⟨i.1, by omega⟩ = fL ⟨i.1, hi⟩ :=
-        joinTail_apply_lt hks fL _ ⟨i.1, by omega⟩ hi
-      have hR : Fin.addCases fL (fun _ : Fin k => Fin.last d) i = fL ⟨i.1, hi⟩ := by
-        have : i = Fin.castAdd k ⟨i.1, hi⟩ := Fin.ext rfl
+    by_cases hi : i.val < s - k
+    · have hL : joinTail hks fL (fun _ => Fin.last d) ⟨i.val, by omega⟩ = fL ⟨i.val, hi⟩ :=
+        joinTail_apply_lt hks fL _ ⟨i.val, by omega⟩ hi
+      have hR : Fin.addCases fL (fun _ : Fin k => Fin.last d) i = fL ⟨i.val, hi⟩ := by
+        have : i = Fin.castAdd k ⟨i.val, hi⟩ := Fin.ext rfl
         conv_lhs => rw [this, Fin.addCases_left]
       rw [hL, hR]
-    · have hge : s - k ≤ i.1 := not_lt.1 hi
-      have hL : joinTail hks fL (fun _ => Fin.last d) ⟨i.1, by omega⟩ = Fin.last d :=
-        joinTail_apply_ge hks fL _ ⟨i.1, by omega⟩ hge
+    · have hge : s - k ≤ i.val := not_lt.1 hi
+      have hL : joinTail hks fL (fun _ => Fin.last d) ⟨i.val, by omega⟩ = Fin.last d :=
+        joinTail_apply_ge hks fL _ ⟨i.val, by omega⟩ hge
       have hR : Fin.addCases fL (fun _ : Fin k => Fin.last d) i = Fin.last d := by
-        have : i = Fin.natAdd (s - k) ⟨i.1 - (s - k), by omega⟩ := Fin.ext (by simp; omega)
+        have : i = Fin.natAdd (s - k) ⟨i.val - (s - k), by omega⟩ := Fin.ext (by simp; omega)
         rw [this, Fin.addCases_right]
       rw [hL, hR]
   · intro i
-    by_cases hi : i.1 < s - k
-    · have hL : joinTail hks gL (fun _ => Fin.last d) ⟨i.1, by omega⟩ = gL ⟨i.1, hi⟩ :=
-        joinTail_apply_lt hks gL _ ⟨i.1, by omega⟩ hi
-      have hR : Fin.addCases gL (fun _ : Fin k => Fin.last d) i = gL ⟨i.1, hi⟩ := by
-        have : i = Fin.castAdd k ⟨i.1, hi⟩ := Fin.ext rfl
+    by_cases hi : i.val < s - k
+    · have hL : joinTail hks gL (fun _ => Fin.last d) ⟨i.val, by omega⟩ = gL ⟨i.val, hi⟩ :=
+        joinTail_apply_lt hks gL _ ⟨i.val, by omega⟩ hi
+      have hR : Fin.addCases gL (fun _ : Fin k => Fin.last d) i = gL ⟨i.val, hi⟩ := by
+        have : i = Fin.castAdd k ⟨i.val, hi⟩ := Fin.ext rfl
         conv_lhs => rw [this, Fin.addCases_left]
       rw [hL, hR]
-    · have hge : s - k ≤ i.1 := not_lt.1 hi
-      have hL : joinTail hks gL (fun _ => Fin.last d) ⟨i.1, by omega⟩ = Fin.last d :=
-        joinTail_apply_ge hks gL _ ⟨i.1, by omega⟩ hge
+    · have hge : s - k ≤ i.val := not_lt.1 hi
+      have hL : joinTail hks gL (fun _ => Fin.last d) ⟨i.val, by omega⟩ = Fin.last d :=
+        joinTail_apply_ge hks gL _ ⟨i.val, by omega⟩ hge
       have hR : Fin.addCases gL (fun _ : Fin k => Fin.last d) i = Fin.last d := by
-        have : i = Fin.natAdd (s - k) ⟨i.1 - (s - k), by omega⟩ := Fin.ext (by simp; omega)
+        have : i = Fin.natAdd (s - k) ⟨i.val - (s - k), by omega⟩ := Fin.ext (by simp; omega)
         rw [this, Fin.addCases_right]
       rw [hL, hR]
 
@@ -7793,20 +7805,20 @@ private theorem contractK_on_pure_tensor :
         gR = (fun _ : Fin (n + 2 - k) => Fin.last (n + 1)) := by
       constructor
       · intro h; funext j
-        have := congrFun h ⟨k + j.1, by omega⟩
-        have hge := joinHead_apply_ge hkq (fun _ : Fin k => Fin.last (n + 1)) gR ⟨k + j.1,
+        have := congrFun h ⟨k + j.val, by omega⟩
+        have hge := joinHead_apply_ge hkq (fun _ : Fin k => Fin.last (n + 1)) gR ⟨k + j.val,
           by omega⟩ (by simp)
         rw [hge] at this; simpa using this
       · intro h; subst h; funext j
-        by_cases hj : j.1 < k
+        by_cases hj : j.val < k
         · rw [joinHead_apply_lt hkq _ _ j hj]
         · rw [joinHead_apply_ge hkq _ _ j (not_lt.1 hj)]
     simp only [hiff]; split_ifs <;> simp
   · intro d _ hd
     have hne : joinHead hkq d gR ≠ fun _ : Fin (n + 2) => Fin.last (n + 1) := by
       intro h; apply hd; funext i
-      have := congrFun h ⟨i.1, by omega⟩
-      rwa [joinHead_apply_lt hkq d gR ⟨i.1, by omega⟩ i.2] at this
+      have := congrFun h ⟨i.val, by omega⟩
+      rwa [joinHead_apply_lt hkq d gR ⟨i.val, by omega⟩ i.isLt] at this
     simp [wy, hne]
   · simp
 
@@ -7916,18 +7928,18 @@ private theorem marked_branch_character_sum :
   simp_rw [hswap]
   let e : (Fin (s - k) → Fin (n + 2)) × (Fin k → Fin (n + 2)) ≃ (Fin s → Fin (n + 2)) :=
     { toFun := fun p => joinTail hks p.1 p.2
-      invFun := fun G => (fun i => G ⟨i.1, by omega⟩, fun j => G ⟨s - k + j.1, by omega⟩)
+      invFun := fun G => (fun i => G ⟨i.val, by omega⟩, fun j => G ⟨s - k + j.val, by omega⟩)
       left_inv := fun ⟨a, b⟩ => Prod.ext
-        (funext fun i => joinTail_apply_lt hks a b ⟨i.1, by omega⟩ i.2)
+        (funext fun i => joinTail_apply_lt hks a b ⟨i.val, by omega⟩ i.isLt)
         (funext fun j => by
-          have := joinTail_apply_ge hks a b ⟨s - k + j.1, by omega⟩ (by simp)
+          have := joinTail_apply_ge hks a b ⟨s - k + j.val, by omega⟩ (by simp)
           simpa using this)
       right_inv := fun G => funext fun x => by
         dsimp only
-        by_cases hx : x.1 < s - k
+        by_cases hx : x.val < s - k
         · rw [joinTail_apply_lt hks _ _ x hx]
-        · have := joinTail_apply_ge hks (fun i : Fin (s - k) => G ⟨i.1, by omega⟩)
-            (fun j : Fin k => G ⟨s - k + j.1, by omega⟩) x (not_lt.1 hx)
+        · have := joinTail_apply_ge hks (fun i : Fin (s - k) => G ⟨i.val, by omega⟩)
+            (fun j : Fin k => G ⟨s - k + j.val, by omega⟩) x (not_lt.1 hx)
           rw [this]; congr 1; ext; dsimp; omega }
   have hAR_ent : ∀ gL fL,
       A_R (joinTail hks gL (fun _ => Fin.last (n +
@@ -7947,11 +7959,11 @@ private theorem marked_branch_character_sum :
         show Pη = branchLift (d := n + 1) ht Cη from rfl,
         branchLift_joinTail_last_eq ht' hks Cη hCη_comm hL fL]
     · intro c _ hc
-      have hnot : ¬ ∀ j : Fin k, joinTail hks hL c ⟨s - k + j.1, by omega⟩ = Fin.last (n +
+      have hnot : ¬ ∀ j : Fin k, joinTail hks hL c ⟨s - k + j.val, by omega⟩ = Fin.last (n +
         1) := by
         intro hall; apply hc; funext j
         have := hall j
-        rw [joinTail_apply_ge hks hL c ⟨s - k + j.1, by omega⟩ (by simp)] at this
+        rw [joinTail_apply_ge hks hL c ⟨s - k + j.val, by omega⟩ (by simp)] at this
         simpa using this
       have hP0 : Pη (joinTail hks hL c) (joinTail hks fL (fun _ => Fin.last (n + 1))) =
         0 := by
@@ -8263,24 +8275,24 @@ private theorem marked_branch_projection_vanishes :
         refine liftCoh_eq_zero_of_not_embed ht Cη _ _ ?_
         rintro ⟨h1, _⟩
         have hcard_lt : (univ.filter fun x : Fin s => (joinTail hks fL (fun _ => Fin.last (n +
-          1)) x).1 < n + 1).card ≤ s - k := by
+          1)) x).val < n + 1).card ≤ s - k := by
           have hsub : (univ.filter fun x : Fin s => (joinTail hks fL (fun _ => Fin.last (n +
-            1)) x).1 < n + 1) ⊆
+            1)) x).val < n + 1) ⊆
               (univ : Finset (Fin (s - k))).image (Fin.castLE (Nat.sub_le s k)) := by
             intro x hx
-            have hlt : x.1 < s - k := by
+            have hlt : x.val < s - k := by
               by_contra hge; push Not at hge
               have := (Finset.mem_filter.1 hx).2
               rw [joinTail_apply_ge hks fL _ x hge] at this; simp at this
-            exact Finset.mem_image.2 ⟨⟨x.1, hlt⟩, Finset.mem_univ _, Fin.ext rfl⟩
+            exact Finset.mem_image.2 ⟨⟨x.val, hlt⟩, Finset.mem_univ _, Fin.ext rfl⟩
           exact (Finset.card_le_card hsub).trans (by
             rw [Finset.card_image_of_injective _ (Fin.castLE_injective (Nat.sub_le s k)),
               Finset.card_univ, Fintype.card_fin])
         have hcard_ge : t ≤ (univ.filter fun x : Fin s => (joinTail hks fL (fun _ => Fin.last
-          (n + 1)) x).1 < n + 1).card := by
+          (n + 1)) x).val < n + 1).card := by
           have hsub : (univ : Finset (Fin t)).image (fun i => π (blockEquiv ht (Sum.inl i))) ⊆
               univ.filter fun x : Fin s => (joinTail hks fL (fun _ => Fin.last (n +
-                1)) x).1 < n + 1 := by
+                1)) x).val < n + 1 := by
             intro x hx; obtain ⟨i, _, rfl⟩ := Finset.mem_image.1 hx
             exact Finset.mem_filter.2 ⟨Finset.mem_univ _, h1 i⟩
           exact (by

@@ -87,7 +87,7 @@ theorem sum_markedTrace_one (p : Nat.Partition n) (z : ℂ) (Q : ℂ[X]) (j : Fi
 
 /-- The fixed-label endpoint identity before scaling by the falling factorial. -/
 theorem markedTrace_fixed_average (p : Nat.Partition n) (z : ℂ) (Q : ℂ[X]) (σ : Perm (Fin n))
-    (A : Finset (Fin n)) (hσ : σ.support ⊆ A) {j : Fin n} (hj : j ∉ A) :
+    (A : Finset (Fin n)) (hσ : σ.supportFinset ⊆ A) {j : Fin n} (hj : j ∉ A) :
     ((n - A.card : ℕ) : ℂ) * markedTrace p z j Q σ =
       n * markedTrace p z j Q 1 * (spechtChar p σ / spechtChar p 1) -
         ∑ i ∈ A, markedTrace p z i Q σ := by

@@ -68,21 +68,21 @@ variable {n : ℕ}
   ∏ j : Fin ((YoungDiagram.ofPartition p).rowLen 0),
     (B.submatrix
       (Fin.castLE (le_trans
-        ((YoungDiagram.ofPartition p).colLen_anti 0 j.1 (Nat.zero_le j.1)) hcol))
+        ((YoungDiagram.ofPartition p).colLen_anti 0 j.val (Nat.zero_le j.val)) hcol))
       (Fin.castLE (le_trans
-        ((YoungDiagram.ofPartition p).colLen_anti 0 j.1 (Nat.zero_le j.1)) hcol))).det
+        ((YoungDiagram.ofPartition p).colLen_anti 0 j.val (Nat.zero_le j.val)) hcol))).det
 
 /-- The sum over tuples of column subsets `S_j` of sizes `λ'_j` covering `{0, …, n - 1}` of
 `∏_j |det W_{[λ'_j], S_j}|²`. -/
 @[expose] noncomputable def disjointMinorSum (p : Nat.Partition n) (d : ℕ)
     (hcol : (YoungDiagram.ofPartition p).colLen 0 ≤ d) (W : Matrix (Fin d) (Fin n) ℂ) : ℝ :=
   ∑ S : (j : Fin ((YoungDiagram.ofPartition p).rowLen 0)) →
-      {s : Finset (Fin n) // s.card = (YoungDiagram.ofPartition p).colLen j.1},
-    if (Finset.univ.biUnion fun j => (S j).1) = Finset.univ then
+      {s : Finset (Fin n) // s.card = (YoungDiagram.ofPartition p).colLen j.val},
+    if (Finset.univ.biUnion fun j => (S j).val) = Finset.univ then
       ∏ j, ‖(W.submatrix
         (Fin.castLE (le_trans
-        ((YoungDiagram.ofPartition p).colLen_anti 0 j.1 (Nat.zero_le j.1)) hcol))
-        (fun k => (S j).1.orderEmbOfFin (S j).2 k)).det‖ ^ 2
+        ((YoungDiagram.ofPartition p).colLen_anti 0 j.val (Nat.zero_le j.val)) hcol))
+        (fun k => (S j).val.orderEmbOfFin (S j).property k)).det‖ ^ 2
     else 0
 
 /-- The partial Gram sum `∑_{i ∈ T} v_i v_i^*` of the columns of `V`. -/
@@ -195,7 +195,7 @@ theorem tensorPoly_hermitian_eq_zero_of_unitary {d : ℕ}
     {H : Matrix (Fin d) (Fin d) ℂ} (hH : H.IsHermitian) :
     ∑ a, ∑ b, C a b * tensorMat (fun _ : Fin n => H) a b = 0 := by
   rw [hH.spectral_theorem, Unitary.conjStarAlgAut_apply]
-  exact tensorPoly_conj_diagonal_eq_zero_of_unitary C h hH.eigenvectorUnitary.2 _
+  exact tensorPoly_conj_diagonal_eq_zero_of_unitary C h hH.eigenvectorUnitary.property _
 
 /-- A tensor polynomial in the entries of a matrix that vanishes on the unitary group vanishes
 on all matrices. -/
@@ -360,8 +360,8 @@ theorem spechtChar_one_mul_normImmanant_eq_sum_subset {d : ℕ} (p : Nat.Partiti
 theorem det_mul_eq_sum_det_submatrix {R : Type*} [CommRing R] {r m : ℕ}
     (A : Matrix (Fin r) (Fin m) R) (B : Matrix (Fin m) (Fin r) R) :
     (A * B).det = ∑ S : {s : Finset (Fin m) // s.card = r},
-      (A.submatrix id (fun k => S.1.orderEmbOfFin S.2 k)).det *
-        (B.submatrix (fun k => S.1.orderEmbOfFin S.2 k) id).det := by
+      (A.submatrix id (fun k => S.val.orderEmbOfFin S.property k)).det *
+        (B.submatrix (fun k => S.val.orderEmbOfFin S.property k) id).det := by
   have step1 : (A * B).det =
       ∑ h : Fin r → Fin m, (∏ c, B (h c) c) * (A.submatrix id h).det := by
     simp only [det_apply', Matrix.mul_apply, Finset.prod_univ_sum, Finset.mul_sum,
@@ -371,26 +371,27 @@ theorem det_mul_eq_sum_det_submatrix {R : Type*} [CommRing R] {r m : ℕ}
     rw [Finset.prod_mul_distrib]
     ring
   have step2 : ∀ S : {s : Finset (Fin m) // s.card = r},
-      (A.submatrix id (fun k => S.1.orderEmbOfFin S.2 k)).det *
-        (B.submatrix (fun k => S.1.orderEmbOfFin S.2 k) id).det =
-      ∑ τ : Perm (Fin r), (∏ c, B (S.1.orderEmbOfFin S.2 (τ c)) c) *
-        (A.submatrix id (fun c => S.1.orderEmbOfFin S.2 (τ c))).det := by
+      (A.submatrix id (fun k => S.val.orderEmbOfFin S.property k)).det *
+        (B.submatrix (fun k => S.val.orderEmbOfFin S.property k) id).det =
+      ∑ τ : Perm (Fin r), (∏ c, B (S.val.orderEmbOfFin S.property (τ c)) c) *
+        (A.submatrix id (fun c => S.val.orderEmbOfFin S.property (τ c))).det := by
     intro S
     rw [det_apply' (B.submatrix _ id), Finset.mul_sum]
     refine Finset.sum_congr rfl fun τ _ => ?_
-    have : A.submatrix id (fun c => S.1.orderEmbOfFin S.2 (τ c)) =
-        (A.submatrix id (fun k => S.1.orderEmbOfFin S.2 k)).submatrix id τ := rfl
+    have : A.submatrix id (fun c => S.val.orderEmbOfFin S.property (τ c)) =
+        (A.submatrix id (fun k => S.val.orderEmbOfFin S.property k)).submatrix id τ := rfl
     rw [this, det_permute']
     simp only [submatrix_apply, id]
     ring
   rw [step1, Fintype.sum_congr _ _ step2, ← Fintype.sum_prod_type']
   symm
-  apply Finset.sum_of_injOn (fun p => fun c => p.1.1.orderEmbOfFin p.1.2 (p.2 c))
+  apply Finset.sum_of_injOn (fun p => fun c => p.1.val.orderEmbOfFin p.1.property (p.2 c))
   · rintro ⟨S, τ⟩ - ⟨S', τ'⟩ - h
     have key : ∀ (S : {s : Finset (Fin m) // s.card = r}) (τ : Perm (Fin r)),
-        Set.range (fun c => S.1.orderEmbOfFin S.2 (τ c)) = S.1 := by
+        Set.range (fun c => S.val.orderEmbOfFin S.property (τ c)) = S.val := by
       intro S τ
-      rw [show (fun c => S.1.orderEmbOfFin S.2 (τ c)) = (S.1.orderEmbOfFin S.2) ∘ τ from rfl,
+      rw [show (fun c => S.val.orderEmbOfFin S.property (τ c)) = (S.val.orderEmbOfFin S.property) ∘
+          τ from rfl,
         τ.surjective.range_comp, range_orderEmbOfFin]
     have hS : S = S' := by
       have := congrArg (fun f : Fin r → Fin m => Set.range f) h
@@ -399,7 +400,7 @@ theorem det_mul_eq_sum_det_submatrix {R : Type*} [CommRing R] {r m : ℕ}
     subst hS
     have hτ : τ = τ' := by
       ext c
-      exact congrArg Fin.val ((S.1.orderEmbOfFin S.2).injective (congrFun h c))
+      exact congrArg Fin.val ((S.val.orderEmbOfFin S.property).injective (congrFun h c))
     rw [hτ]
   · intro _ _
     simp
@@ -429,7 +430,7 @@ theorem det_mul_eq_sum_det_submatrix {R : Type*} [CommRing R] {r m : ℕ}
 /-- Cauchy–Binet for `A Aᴴ`. -/
 theorem det_mul_conjTranspose_eq_sum {r m : ℕ} (A : Matrix (Fin r) (Fin m) ℂ) :
     (A * Aᴴ).det = ∑ S : {s : Finset (Fin m) // s.card = r},
-      ((‖(A.submatrix id (fun k => S.1.orderEmbOfFin S.2 k)).det‖ ^ 2 : ℝ) : ℂ) := by
+      ((‖(A.submatrix id (fun k => S.val.orderEmbOfFin S.property k)).det‖ ^ 2 : ℝ) : ℂ) := by
   rw [det_mul_eq_sum_det_submatrix]
   refine Fintype.sum_congr _ _ fun S => ?_
   rw [← conjTranspose_submatrix, det_conjTranspose]
@@ -440,13 +441,14 @@ theorem det_submatrix_colGramSum_eq_sum {d r : ℕ} (W : Matrix (Fin d) (Fin n) 
     (f : Fin r → Fin d) (T : Finset (Fin n)) :
     ((colGramSum W T).submatrix f f).det =
       ∑ S : {s : Finset (Fin n) // s.card = r},
-        if S.1 ⊆ T then ((‖(W.submatrix f (fun k => S.1.orderEmbOfFin S.2 k)).det‖ ^ 2 : ℝ) : ℂ)
+        if S.val ⊆ T then ((‖(W.submatrix f (fun k => S.val.orderEmbOfFin S.property k)).det‖ ^ 2 :
+            ℝ) : ℂ)
         else 0 := by
   let A : Matrix (Fin r) (Fin n) ℂ := Matrix.of fun a i => if i ∈ T then W (f a) i else 0
   have hA : (colGramSum W T).submatrix f f = A * Aᴴ := by
     ext a b
     simp [colGramSum, A, Matrix.mul_apply, Matrix.sum_apply, vecMulVec_apply,
-      apply_ite (starRingEnd ℂ), ite_mul, Finset.sum_ite_mem]
+      ite_mul, Finset.sum_ite_mem]
   rw [hA, det_mul_conjTranspose_eq_sum]
   refine Fintype.sum_congr _ _ fun S => ?_
   split_ifs with hST
@@ -454,7 +456,7 @@ theorem det_submatrix_colGramSum_eq_sum {d r : ℕ} (W : Matrix (Fin d) (Fin n) 
     ext a k
     simp [A, hST (orderEmbOfFin_mem _ _ _)]
   · obtain ⟨i, hiS, hiT⟩ := not_subset.mp hST
-    obtain ⟨k, hk⟩ : i ∈ Set.range (S.1.orderEmbOfFin S.2) := by simpa using hiS
+    obtain ⟨k, hk⟩ : i ∈ Set.range (S.val.orderEmbOfFin S.property) := by simpa using hiS
     rw [det_eq_zero_of_column_eq_zero k (fun a => by simp [A, hk, hiT])]
     simp
 
@@ -466,7 +468,8 @@ theorem sum_neg_one_pow_flagMinorProd_colGramSum (p : Nat.Partition n) (d : ℕ)
     Fintype.prod_ite_zero, Finset.mul_sum]
   rw [Finset.sum_comm, disjointMinorSum, Complex.ofReal_sum]
   refine Fintype.sum_congr _ _ fun S => ?_
-  have hsub : ∀ T : Finset (Fin n), (∀ j, (S j).1 ⊆ T) ↔ (univ.biUnion fun j => (S j).1) ⊆ T := by
+  have hsub : ∀ T : Finset (Fin n), (∀ j, (S j).val ⊆ T) ↔
+      (univ.biUnion fun j => (S j).val) ⊆ T := by
     intro T
     simp
   simp only [hsub, mul_ite, mul_zero, ← ite_zero_mul]
@@ -507,26 +510,26 @@ theorem hwConst_ne_zero (p : Nat.Partition n) : hwConst p ≠ 0 := by
     (Nat.cast_ne_zero.2 (card_ne_zero_of_mem (YoungTab.one_mem_colStab _)))
 
 theorem rowOf_tabCell_symm (p : Nat.Partition n) (x : (YoungDiagram.ofPartition p).cells) :
-    YoungTab.rowOf (tabCell p) ((tabCell p).symm x) = x.1.1 := by
+    YoungTab.rowOf (tabCell p) ((tabCell p).symm x) = x.val.1 := by
   simp [YoungTab.rowOf]
 
 theorem colOf_tabCell_symm (p : Nat.Partition n) (x : (YoungDiagram.ofPartition p).cells) :
-    YoungTab.colOf (tabCell p) ((tabCell p).symm x) = x.1.2 := by
+    YoungTab.colOf (tabCell p) ((tabCell p).symm x) = x.val.2 := by
   simp [YoungTab.colOf]
 
 /-- The positions in column `j` of `tabCell p`, numbered by their rows. -/
 noncomputable def colCellEquiv (p : Nat.Partition n) (j : ℕ) :
     Fin ((YoungDiagram.ofPartition p).colLen j) ≃
       {a : Fin n // YoungTab.colOf (tabCell p) a = j} where
-  toFun i := ⟨(tabCell p).symm ⟨(i.1, j), (YoungDiagram.mem_cells _).2
-    (YoungDiagram.mem_iff_lt_colLen.2 i.2)⟩, colOf_tabCell_symm p _⟩
-  invFun a := ⟨YoungTab.rowOf (tabCell p) a.1, by
-    have h := mem_of_cell (tabCell p) a.1
-    rw [a.2] at h
+  toFun i := ⟨(tabCell p).symm ⟨(i.val, j), (YoungDiagram.mem_cells _).2
+    (YoungDiagram.mem_iff_lt_colLen.2 i.isLt)⟩, colOf_tabCell_symm p _⟩
+  invFun a := ⟨YoungTab.rowOf (tabCell p) a.val, by
+    have h := mem_of_cell (tabCell p) a.val
+    rw [a.property] at h
     exact YoungDiagram.mem_iff_lt_colLen.1 h⟩
   left_inv i := Fin.ext (rowOf_tabCell_symm p _)
   right_inv a := Subtype.ext (YoungTab.eq_of_rowOf_colOf (tabCell p) (rowOf_tabCell_symm p _)
-    ((colOf_tabCell_symm p _).trans a.2.symm))
+    ((colOf_tabCell_symm p _).trans a.property.symm))
 
 theorem image_colOf_tabCell (p : Nat.Partition n) :
     univ.image (YoungTab.colOf (tabCell p)) = range ((YoungDiagram.ofPartition p).rowLen 0) := by
@@ -567,7 +570,8 @@ theorem sum_colStab_sign_mul_prod_eq_flagMinorProd (p : Nat.Partition n) (d : �
   congr 1
   ext i k
   change (if c _ = c _ then _ else _) = _
-  rw [ite_eq_left (((colCellEquiv p j) i).2.trans ((colCellEquiv p j) k).2.symm), submatrix_apply]
+  rw [ite_eq_left (((colCellEquiv p j) i).property.trans ((colCellEquiv p j) k).property.symm),
+      submatrix_apply]
   congr 1 <;> exact Fin.ext ((hwFill_val p d hcol _).trans (rowOf_tabCell_symm p _))
 
 theorem hwFill_apply_of_mem_rowStab (p : Nat.Partition n) (d : ℕ)
@@ -692,13 +696,13 @@ theorem ssytBounded.eq_highestWeight_of_labelCount_eq {μ : YoungDiagram} {d : �
     (hd : μ.colLen 0 ≤ d) {T : ssytBounded μ d}
     (h : T.labelCount = (ssytBounded.highestWeight hd).labelCount) :
     T = ssytBounded.highestWeight hd := by
-  have hhw : ∀ c : μ.cells, ((ssytBounded.highestWeight hd).label c : ℕ) = c.1.1 := fun c => by
+  have hhw : ∀ c : μ.cells, ((ssytBounded.highestWeight hd).label c : ℕ) = c.val.1 := fun c => by
     simp [ssytBounded.label, ssytBounded.highestWeight,
-      SemistandardYoungTableau.highestWeight_apply, (μ.mem_cells _).1 c.2]
+      SemistandardYoungTableau.highestWeight_apply, (μ.mem_cells _).1 c.property]
   have hle : ∀ c ∈ (univ : Finset μ.cells),
       ((ssytBounded.highestWeight hd).label c : ℕ) ≤ (T.label c : ℕ) := fun c _ => by
     rw [hhw]
-    exact ssyt_row_le_entry T.1 ((μ.mem_cells _).1 c.2)
+    exact ssyt_row_le_entry T.val ((μ.mem_cells _).1 c.property)
   have hsum : ∑ c, ((ssytBounded.highestWeight hd).label c : ℕ) = ∑ c, (T.label c : ℕ) := by
     rw [ssytBounded.sum_label_eq, ssytBounded.sum_label_eq, h]
   refine ssytBounded.label_injective (funext fun c => Fin.ext ?_)
@@ -733,8 +737,9 @@ theorem exists_youngWeightMat_mulVec_eq_smul_hwVec (p : Nat.Partition n) (d : �
   set A := youngWeightMat (d := d) p (fillContent (hwFill p d hcol))
   have hmem : hwVec p d hcol ∈ LinearMap.range A.mulVecLin :=
     ⟨Pi.single (hwFill p d hcol) 1, youngWeightMat_mulVec_single_hwFill p d hcol⟩
-  have hrank : Module.finrank ℂ (LinearMap.range A.mulVecLin) = 1 :=
-    rank_youngWeightMat_hwFill p d hcol
+  have hrank : Module.finrank ℂ (LinearMap.range A.mulVecLin) = 1 := by
+    rw [Matrix.finrank_range_mulVecLin]
+    exact rank_youngWeightMat_hwFill p d hcol
   obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_ne_zero' (⟨hwVec p d hcol, hmem⟩ :
     LinearMap.range A.mulVecLin) (fun h => hwVec_ne_zero p d hcol
       (congrArg Subtype.val h))).1 hrank ⟨A *ᵥ x, x, rfl⟩

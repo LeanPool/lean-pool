@@ -137,9 +137,9 @@ theorem exists_circuit {l : ℕ} (π : Perm (Fin l)) (hπ : ∀ i, π i ≠ i) :
       π.cycleType.card = a+b ∧
       ∃ e : Fin l ≃ Circuit a k, ∀ i, e (π i) = circuitPerm a k (e i) := by
   obtain ⟨a,b,k,h,hc,hm⟩ := splitLengths π.cycleType (fun _ => two_le_of_mem_cycleType)
-  have hs : π.support = univ := by
+  have hs : π.supportFinset = univ := by
     ext i
-    simp only [mem_support, mem_univ, iff_true]
+    simp only [mem_supportFinset_iff, mem_univ, iff_true]
     exact hπ i
   rw [sum_cycleType, hs, card_univ, Fintype.card_fin] at hm
   refine ⟨a,b,k,hm,hc,?_⟩
@@ -152,8 +152,8 @@ theorem exists_circuit {l : ℕ} (π : Perm (Fin l)) (hπ : ∀ i, π i ≠ i) :
     exact h
   obtain ⟨g,hg⟩ := isConj_iff.mp hconj
   refine ⟨e.trans g,fun i => ?_⟩
-  rw [← hg, trans_apply, trans_apply, mul_apply,
-    show g⁻¹ (g (e i)) = e i from g.symm_apply_apply _, mul_apply,
+  rw [← hg, trans_apply, trans_apply, Perm.mul_apply,
+    show g⁻¹ (g (e i)) = e i from g.symm_apply_apply _, Perm.mul_apply,
     permCongr_apply, symm_apply_apply]
 
 theorem embedding_sum_equiv {n : ℕ} {α β : Type*} [Fintype α] [Fintype β]

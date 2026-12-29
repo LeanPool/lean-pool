@@ -90,9 +90,8 @@ theorem trace_spechtAct_blockLeftAlg_centralIdempotent {m : ℕ} (μ : Nat.Parti
 
 theorem matrix_eq_zero_of_rank_eq_zero {d : ℕ} (A : Matrix (Fin d) (Fin d) ℂ) (h : A.rank = 0) :
     A = 0 := by
-  rw [Matrix.rank, Submodule.finrank_eq_zero, LinearMap.range_eq_bot] at h
-  have : Matrix.toLin' A = 0 := by rw [Matrix.toLin'_apply']; exact h
-  simpa using this
+  rw [← Matrix.finrank_range_mulVecLin, Submodule.finrank_eq_zero, LinearMap.range_eq_bot] at h
+  exact Matrix.toLin'.injective (by rw [Matrix.toLin'_apply', h, map_zero])
 
 /-- An idempotent endomorphism of trace zero vanishes. -/
 theorem linearMap_eq_zero_of_mul_self_of_trace {V : Type*} [AddCommGroup V] [Module ℂ V]
@@ -332,7 +331,7 @@ theorem IsRealAlg.sum {n : ℕ} {ι : Type*} (s : Finset ι) (y : ι → MonoidA
 theorem IsRealAlg.smul {n : ℕ} {y : MonoidAlgebra ℂ (Perm (Fin n))} (hy : IsRealAlg y) {c : ℂ}
     (hc : starRingEnd ℂ c = c) : IsRealAlg (c • y) := by
   intro g
-  rw [coeff_smul, smul_apply, smul_eq_mul, map_mul, hc, hy g]
+  rw [MonoidAlgebra.coeff_smul_apply, smul_eq_mul, map_mul, hc, hy g]
 
 theorem isRealAlg_single {n : ℕ} (g : Perm (Fin n)) : IsRealAlg (single g (1 : ℂ)) := by
   intro h
@@ -383,8 +382,8 @@ theorem trace_spechtAct_sum_smul {n : ℕ} (ν : Nat.Partition n) {ι : Type*} (
     (c : ι → ℂ) (y : ι → MonoidAlgebra ℂ (Perm (Fin n))) :
     LinearMap.trace ℂ (spechtSpace ν) (spechtAct ν (∑ i ∈ s, c i • y i)) =
       ∑ i ∈ s, c i * LinearMap.trace ℂ (spechtSpace ν) (spechtAct ν (y i)) := by
-  simp_rw [trace_spechtAct, coeff_sum, _root_.sum_apply, coeff_smul, smul_apply,
-    smul_eq_mul, Finset.sum_mul, Finset.mul_sum]
+  simp_rw [trace_spechtAct, coeff_sum, _root_.sum_apply,
+    MonoidAlgebra.coeff_smul_apply, smul_eq_mul, Finset.sum_mul, Finset.mul_sum]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun g _ => ?_
   ring
@@ -1823,7 +1822,7 @@ theorem qPoly_tail (S : Finset ℕ) (hS : S.card ≤ r) :
         (if h : j < m then (Λ.rowLen 0 : ℝ) - rhoR Λ (emb ⟨j, h⟩) else 0)) := by
       rw [Finset.prod_range, ← Finset.map_orderEmbOfFin_univ S hm.symm, Finset.prod_map]
       refine Finset.prod_congr rfl fun j _ => ?_
-      rw [dite_eq_left j.2]
+      rw [dite_eq_left j.isLt]
       simp only [Fin.eta, RelEmbedding.coe_toEmbedding, hemb]
       ring
     rw [hsign, hfall, hS']

@@ -11,6 +11,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
 import Mathlib.Algebra.MvPolynomial.Funext
+import Mathlib.Data.Fintype.CardEmbedding
 
 /-!
 # The sharp width drop at `C_* = 1019 / 250`
@@ -1038,9 +1039,9 @@ theorem card_bijective_cons {m : ℕ} (e : Fin (m + 1)) :
   rw [← Fintype.card_subtype]
   have e1 : {G : Fin m → Fin (m + 1) // e ∉ Set.range G ∧ Function.Injective G} ≃
       (Fin m ↪ {x : Fin (m + 1) // x ≠ e}) :=
-    { toFun := fun G => ⟨fun i => ⟨G.1 i, fun h => G.2.1 ⟨i, h⟩⟩,
-        fun i j h => G.2.2 (congrArg Subtype.val h)⟩
-      invFun := fun f => ⟨fun i => (f i).1, fun ⟨i, h⟩ => (f i).2 h,
+    { toFun := fun G => ⟨fun i => ⟨G.val i, fun h => G.property.1 ⟨i, h⟩⟩,
+        fun i j h => G.property.2 (congrArg Subtype.val h)⟩
+      invFun := fun f => ⟨fun i => (f i).val, fun ⟨i, h⟩ => (f i).property h,
         fun i j h => f.injective (Subtype.ext h)⟩
       left_inv := fun G => rfl
       right_inv := fun f => rfl }
@@ -1123,10 +1124,11 @@ theorem sum_eps2_sq {n : ℕ} (a b : Fin (n + 2)) :
     have e1 : {H : Fin n → Fin (n + 2) //
         a ≠ b ∧ a ∉ Set.range H ∧ b ∉ Set.range H ∧ Function.Injective H} ≃
         (Fin n ↪ {x : Fin (n + 2) // x ≠ a ∧ x ≠ b}) :=
-      { toFun := fun H => ⟨fun i => ⟨H.1 i, fun h => H.2.2.1 ⟨i, h⟩, fun h => H.2.2.2.1 ⟨i, h⟩⟩,
-          fun i j h => H.2.2.2.2 (congrArg Subtype.val h)⟩
-        invFun := fun f => ⟨fun i => (f i).1, hab, fun ⟨i, h⟩ => (f i).2.1 h,
-          fun ⟨i, h⟩ => (f i).2.2 h, fun i j h => f.injective (Subtype.ext h)⟩
+      { toFun := fun H => ⟨fun i => ⟨H.val i, fun h => H.property.2.1 ⟨i, h⟩,
+          fun h => H.property.2.2.1 ⟨i, h⟩⟩,
+          fun i j h => H.property.2.2.2 (congrArg Subtype.val h)⟩
+        invFun := fun f => ⟨fun i => (f i).val, hab, fun ⟨i, h⟩ => (f i).property.1 h,
+          fun ⟨i, h⟩ => (f i).property.2 h, fun i j h => f.injective (Subtype.ext h)⟩
         left_inv := fun H => rfl
         right_inv := fun f => rfl }
     rw [Fintype.card_congr e1, Fintype.card_embedding_eq, Fintype.card_fin]
@@ -3753,9 +3755,9 @@ theorem exists_equiv_split (H : Finset (Fin t)) :
   refine ⟨(Equiv.sumCongr (Fintype.equivOfCardEq c1) (Fintype.equivOfCardEq c2)).trans
     (Equiv.sumCompl (fun l => l ∉ H)), fun i => ?_, fun j => ?_⟩
   · simp only [Equiv.trans_apply, Equiv.sumCongr_apply, Sum.map_inl, Equiv.sumCompl_apply_inl]
-    exact (Fintype.equivOfCardEq c1 i).2
+    exact (Fintype.equivOfCardEq c1 i).property
   · simp only [Equiv.trans_apply, Equiv.sumCongr_apply, Sum.map_inr, Equiv.sumCompl_apply_inr]
-    exact not_not.1 (Fintype.equivOfCardEq c2 j).2
+    exact not_not.1 (Fintype.equivOfCardEq c2 j).property
 
 theorem slT_patR (hqd : q ≤ d) (e : Fin s ⊕ Fin (t - s) ≃ Fin t) {H : Finset (Fin t)}
     (h1 : ∀ i, e (Sum.inl i) ∉ H) (h2 : ∀ j, e (Sum.inr j) ∈ H) (u : (Fin t → Fin d) → ℂ)
@@ -3777,7 +3779,7 @@ theorem slT_patR (hqd : q ≤ d) (e : Fin s ⊕ Fin (t - s) ≃ Fin t) {H : Fins
       rcases y with i | j
       · simp only [Sum.elim_inl, Function.comp_apply, Fin.val_castLE]
         constructor
-        · intro hq; exact absurd hq (not_le.2 (f i).2)
+        · intro hq; exact absurd hq (not_le.2 (f i).isLt)
         · intro hm; exact absurd hm (h1 i)
       · simp only [Sum.elim_inr]
         exact ⟨fun _ => h2 j, fun _ => h j⟩
