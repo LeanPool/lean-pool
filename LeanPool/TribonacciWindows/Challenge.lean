@@ -14,6 +14,7 @@ public import LeanPool.TribonacciWindows.Shift45
 public import LeanPool.TribonacciWindows.Shift80
 public import LeanPool.TribonacciWindows.Shift81
 public import LeanPool.TribonacciWindows.Shift82
+public import LeanPool.TribonacciWindows.TotalShift
 public import LeanPool.TribonacciWindows.Weight149
 public import LeanPool.TribonacciWindows.Weight274
 public import LeanPool.TribonacciWindows.Weight504
@@ -26,6 +27,8 @@ meta import LeanPoolLinters.Challenge
 The first three statements concern digit weights, shifts from 0 through 32 and
 the drop from shift 13 to shift 14. Twelve more shifts use the same machine model.
 The inputs range over all finite binary words, including invalid and padded words.
+The last two statements count all states when rejection is a fourth output.
+They give a general conversion and the resulting minima for six of the same shifts.
 -/
 
 challenge_pair
@@ -91,4 +94,13 @@ public theorem problem_shift504 :
 
 public theorem problem_shift927 :
     Exact 927 200 :=
+  sorry
+
+public theorem problem_complete :
+    ∀ {s n : Nat}, Exact s n → ExactTotal s (n + 1) :=
+  sorry
+
+public theorem problem_six_total :
+    ExactTotal 33 38 ∧ ExactTotal 34 45 ∧ ExactTotal 43 56 ∧
+      ExactTotal 45 56 ∧ ExactTotal 80 79 ∧ ExactTotal 82 61 :=
   sorry

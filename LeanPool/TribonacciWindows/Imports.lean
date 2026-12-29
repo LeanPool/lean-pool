@@ -50,6 +50,7 @@ public import LeanPool.TribonacciWindows.Shift81
 public import LeanPool.TribonacciWindows.Shift82
 public import LeanPool.TribonacciWindows.Shift9
 public import LeanPool.TribonacciWindows.Submission
+public import LeanPool.TribonacciWindows.TotalShift
 public import LeanPool.TribonacciWindows.TribonacciSpec
 public import LeanPool.TribonacciWindows.Weight149
 public import LeanPool.TribonacciWindows.Weight149Data

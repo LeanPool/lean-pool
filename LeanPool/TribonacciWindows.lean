@@ -14,6 +14,7 @@ public import LeanPool.TribonacciWindows.Shift45
 public import LeanPool.TribonacciWindows.Shift80
 public import LeanPool.TribonacciWindows.Shift81
 public import LeanPool.TribonacciWindows.Shift82
+public import LeanPool.TribonacciWindows.TotalShift
 public import LeanPool.TribonacciWindows.Weight149
 public import LeanPool.TribonacciWindows.Weight274
 public import LeanPool.TribonacciWindows.Weight504
@@ -31,7 +32,8 @@ Main declarations: `Tribonacci.numeral_weights`, `Tribonacci.exact_first_33`,
   `Tribonacci.Shift80.exact_count`, `Tribonacci.Shift82.exact_count`,
   `Tribonacci.Shift44.exact_count`, `Tribonacci.Shift81.exact_count`,
   `Tribonacci.Shift149.exact_count`, `Tribonacci.Shift274.exact_count`,
-  `Tribonacci.Shift504.exact_count`, `Tribonacci.Shift927.exact_count`
+  `Tribonacci.Shift504.exact_count`, `Tribonacci.Shift927.exact_count`, `Tribonacci.Exact.complete`,
+  `Tribonacci.six_total`
 Tags: automata, automatic-sequences, tribonacci, state-complexity
 MSC: 68Q45, 68R15
 -/
@@ -44,6 +46,14 @@ At the place values 44 and 81 the live counts are 44 and 65. The three counts
 starting at shift 43 are 55, 44, 55. Those starting at 80 are 78, 65, 60.
 The next four place values 149, 274, 504 and 927 require 90, 106, 150 and 200 live states.
 The counts can also be evaluated from Zixuan He’s general quotient theorem.
+
+When illegal inputs must produce a fourth output, add one state to the live minimum.
+The forward construction adds a rejecting sink. For the converse, keep every state
+whose output is a letter. A rejected prefix has no extension with a letter output,
+so this restriction gives a correct partial machine. It omits at least the state
+reached by 111. No reachability assumption is needed. TotalShift proves this for
+any shift with a certified live minimum and applies it to six of the same shifts.
+See Section 2 of Zixuan He's WRS-P006010-v1 for the counting convention.
 
 To regenerate the original 41 data files with Python 3.10 or later, use generate.py from
 Ranbaixin/tribonacci-shift-complexity at commit
