@@ -360,9 +360,9 @@ lemma pair_integral_eq (N : PoissonRandomMeasure P ν) (V : levySimpleModule N)
             exact integral_congr_ae (Filter.Eventually.of_forall fun ω => by ring)
   -- the integrand pairing equals the same, by Fubini
   have hRHS : ∫ p, (V.val ba p.1 * (indexBox ba).indicator (fun _ => (1 : ℝ)) p.2)
-        * (V.1 bb p.1 * (indexBox bb).indicator (fun _ => (1 : ℝ)) p.2)
+        * (V.val bb p.1 * (indexBox bb).indicator (fun _ => (1 : ℝ)) p.2)
           ∂(P.prod (referenceIntensity ν))
-      = (∫ ω, V.1 ba ω * V.1 bb ω ∂P)
+      = (∫ ω, V.val ba ω * V.val bb ω ∂P)
           * (referenceIntensity ν (indexBox ba ∩ indexBox bb)).toReal := by
     have hind : (fun z : ℝ × E => (indexBox ba).indicator (fun _ => (1 : ℝ)) z
           * (indexBox bb).indicator (fun _ => (1 : ℝ)) z)
@@ -370,12 +370,12 @@ lemma pair_integral_eq (N : PoissonRandomMeasure P ν) (V : levySimpleModule N)
       funext z; by_cases hzi : z ∈ indexBox ba <;> by_cases hzj : z ∈ indexBox bb <;>
         simp [Set.indicator_of_mem, Set.indicator_of_notMem, Set.mem_inter_iff, hzi, hzj]
     rw [show (fun p : Ω × (ℝ × E) =>
-            (V.1 ba p.1 * (indexBox ba).indicator (fun _ => (1 : ℝ)) p.2)
-              * (V.1 bb p.1 * (indexBox bb).indicator (fun _ => (1 : ℝ)) p.2))
-          = fun p => (V.1 ba p.1 * V.1 bb p.1)
+            (V.val ba p.1 * (indexBox ba).indicator (fun _ => (1 : ℝ)) p.2)
+              * (V.val bb p.1 * (indexBox bb).indicator (fun _ => (1 : ℝ)) p.2))
+          = fun p => (V.val ba p.1 * V.val bb p.1)
               * ((indexBox ba).indicator (fun _ => (1 : ℝ)) p.2
                   * (indexBox bb).indicator (fun _ => (1 : ℝ)) p.2) from by funext p; ring,
-      integral_prod_mul (fun ω => V.1 ba ω * V.1 bb ω)
+      integral_prod_mul (fun ω => V.val ba ω * V.val bb ω)
         (fun z => (indexBox ba).indicator (fun _ => (1 : ℝ)) z
           * (indexBox bb).indicator (fun _ => (1 : ℝ)) z),
       hind, integral_indicator (hboxams.inter hboxbms), setIntegral_const, smul_eq_mul, mul_one,
@@ -437,7 +437,7 @@ theorem embCorestrict_denseRange (N : PoissonRandomMeasure P ν) :
       = Set.range (emb N) := by
     rw [← Set.range_comp]; rfl
   rw [himg, ← LinearMap.coe_range, ← Submodule.topologicalClosure_coe]
-  exact x.2
+  exact x.property
 
 /-- **The Itô–Lévy compensated-Poisson integral as a CLM** on the `L²` closure of the marked simple
 integrands: the norm-continuous extension of the elementary integral `intAssembly` along the dense

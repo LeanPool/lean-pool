@@ -134,7 +134,7 @@ private lemma discreteSample_martingale
     exact hM.stronglyAdapted (n : ℝ)
   · intro i j hij
     have hij' : (i : ℝ) ≤ (j : ℝ) := by exact_mod_cast hij
-    exact hM.condExp_ae_eq (i : ℝ) (j : ℝ) hij'
+    exact hM.condExp_ae_eq hij'
 
 /-- L^1-norm bound from L^p-norm bound on a finite measure space (Hölder). -/
 lemma eLpNorm_one_le_of_eLpNorm_p
@@ -206,7 +206,7 @@ private lemma discreteSampleLimit_integrable
         ((natTimeSubfiltration 𝓕).le _)).aestronglyMeasurable
   have h_memLp : MemLp (discreteSampleLimit μ 𝓕 M) 1 μ :=
     MeasureTheory.Filtration.memLp_limitProcess_of_eLpNorm_bdd hAE
-      ((iSup_le hR').trans_lt ENNReal.coe_lt_top)
+      ((iSup_le hR').trans_lt ENNReal.coe_lt_top) one_ne_zero
   exact h_memLp.integrable le_rfl
 
 /-- Theorem 4.3.10 (Saporito Ch 4.3), natural-time formulation.
@@ -260,7 +260,8 @@ theorem lp_continuous_martingale_tendsto_eLpNorm_at_naturals
           ENNReal.ofReal_le_ofReal (h.trans (le_abs_self _)))
   exact tendsto_Lp_finite_of_tendsto_ae hp_one_enn ENNReal.ofReal_ne_top h_sample_meas
     (Submartingale.memLp_limitProcess (discreteSample_martingale hM).submartingale
-      ((iSup_le fun (n : ℕ) ↦ hbound (n : ℝ)).trans_lt ENNReal.ofReal_lt_top))
+      ((iSup_le fun (n : ℕ) ↦ hbound (n : ℝ)).trans_lt ENNReal.ofReal_lt_top)
+      (zero_lt_one.trans_le hp_one_enn).ne')
     hui.unifIntegrable (discreteSample_ae_tendsto_limitProcess hp.le hM hbound)
 
 /-! ### Step 4: Continuous-time bridge. -/
@@ -289,7 +290,7 @@ noncomputable def incrementProc (M : ℝ → Ω → ℝ) (n : ℕ) (t : ℝ≥0)
 private lemma shiftedProc_martingale {μ : Measure Ω} {𝓕 : Filtration ℝ mΩ}
     {M : ℝ → Ω → ℝ} (hM : Martingale M 𝓕 μ) (n : ℕ) :
     Martingale (shiftedProc M n) (shiftedFiltration 𝓕 n) μ := by
-  refine ⟨fun t ↦ hM.stronglyMeasurable _, fun s t hst ↦ ?_⟩
+  refine ⟨fun t ↦ hM.stronglyMeasurable _, fun {s t} hst ↦ ?_⟩
   have h_le : (n : ℝ) + (s : ℝ) ≤ (n : ℝ) + (t : ℝ) := by
     have hs_le_t : (s : ℝ) ≤ (t : ℝ) := by
       exact_mod_cast hst
@@ -304,7 +305,7 @@ private lemma constProc_martingale {μ : Measure Ω} [IsFiniteMeasure μ] {𝓕 
     𝓕.mono (by
       have hs_nonneg : (0 : ℝ) ≤ (s : ℝ) := s.coe_nonneg
       linarith)
-  refine ⟨fun t ↦ (hM.stronglyMeasurable _).mono (h_le_shifted t), fun s _t _hst ↦ ?_⟩
+  refine ⟨fun t ↦ (hM.stronglyMeasurable _).mono (h_le_shifted t), fun {s _t} _hst ↦ ?_⟩
   have hM_meas : StronglyMeasurable[(shiftedFiltration 𝓕 n).seq s] (M (n : ℝ)) :=
     (hM.stronglyMeasurable _).mono (h_le_shifted s)
   change μ[fun ω ↦ M (n : ℝ) ω | (shiftedFiltration 𝓕 n).seq s] =ᵐ[μ] fun ω ↦ M (n : ℝ) ω
@@ -352,7 +353,8 @@ lemma eLpNorm_increment_p_tendsto_zero
     ((hM.stronglyMeasurable _).mono (𝓕.le _)).aestronglyMeasurable
   have h_meas_L : AEStronglyMeasurable L μ :=
     (Submartingale.memLp_limitProcess (discreteSample_martingale hM).submartingale
-      ((iSup_le fun (n : ℕ) ↦ hbound (n : ℝ)).trans_lt ENNReal.ofReal_lt_top)).aestronglyMeasurable
+      ((iSup_le fun (n : ℕ) ↦ hbound (n : ℝ)).trans_lt ENNReal.ofReal_lt_top)
+      (ENNReal.ofReal_pos.mpr (zero_lt_one.trans hp)).ne').aestronglyMeasurable
   have h_one_le_p : (1 : ℝ≥0∞) ≤ ENNReal.ofReal p := ENNReal.one_le_ofReal.mpr hp.le
   -- step 5 gives ‖M n - L‖_p → 0
   have hL_step5 : Tendsto (fun n : ℕ ↦ eLpNorm
@@ -472,7 +474,8 @@ private lemma sup_increment_measure_tendsto_zero
       rw [NNReal.coe_one]
     rw [h_endpoint]
     have hmem (t : ℝ) : MemLp (M t) (ENNReal.ofReal p) μ :=
-      (hbound t).trans_lt ENNReal.ofReal_lt_top
+      (memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.mpr (zero_lt_one.trans hp))).mpr
+        ((hbound t).trans_lt ENNReal.ofReal_lt_top)
     have hint : Integrable (fun ω ↦ M ((n : ℝ) + 1) ω - M (n : ℝ) ω) μ :=
       ((hmem _).sub (hmem _)).integrable (ENNReal.one_le_ofReal.mpr hp.le)
     exact setIntegral_le_integral hint.norm (Filter.Eventually.of_forall fun _ ↦ norm_nonneg _)

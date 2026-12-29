@@ -188,7 +188,7 @@ martingale stopped at the horizon, and is what `isEMM_noArbitrageSimple` uses. -
 theorem martingale_comp_monotone {Q : Measure Ω} {S : ℝ≥0 → Ω → F}
     (hS : Martingale S 𝓕 Q) {t : ℕ → ℝ≥0} (ht : Monotone t) :
     Martingale (fun n ↦ S (t n)) (sampledFiltration 𝓕 ht) Q :=
-  ⟨fun n ↦ hS.stronglyAdapted (t n), fun i j hij ↦ hS.condExp_ae_eq (t i) (t j) (ht hij)⟩
+  ⟨fun n ↦ hS.stronglyAdapted (t n), fun hij ↦ hS.condExp_ae_eq (ht hij)⟩
 
 namespace SimpleStrategy
 

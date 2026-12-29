@@ -414,7 +414,7 @@ theorem stepAssembly_denseRange (T : ℝ≥0) :
   have h_orth : ∀ i : StepIndex T, ⟪stepIndicatorLp T i, g⟫_ℝ = 0 := fun i ↦
     h_mem _ ⟨Finsupp.single i 1, by simp [stepAssembly, Finsupp.linearCombination_single]⟩
   exact (Lp.eq_zero_iff_ae_eq_zero (f := g)).mpr <|
-    Lp.ae_eq_zero_of_forall_setIntegral_eq_zero g (by norm_num) (by simp)
+    Lp.ae_eq_zero_of_forall_setIntegral_eq_zero g (by simp)
       (fun _ _ _ ↦ ((Lp.memLp g).integrable one_le_two).integrableOn)
       (fun s hs _ ↦ setIntegral_eq_zero_of_orthogonal g h_orth s hs)
 

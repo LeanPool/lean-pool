@@ -425,7 +425,7 @@ theorem oneStep_of_martingale (hq0 : 0 < q) (hq1 : q < 1) {M : ℕ → (ℕ → 
     stronglyMeasurable_flipFiltration_iff.1 (hM.stronglyAdapted (n + 1))
   have hn : PathAdaptedAt n (M n) := stronglyMeasurable_flipFiltration_iff.1 (hM.stronglyAdapted n)
   have hae := (condExp_flipFiltration_succ hq1.le hn1).symm.trans
-    (hM.condExp_ae_eq n (n + 1) n.le_succ)
+    (hM.condExp_ae_eq n.le_succ)
   refine PathAdaptedAt.eq_of_ae_eq hq0 hq1 (fun ω ω' h ↦ ?_) hn hae ω
   have h1 := hn1.fixFlip true ω ω' h
   have h2 := hn1.fixFlip false ω ω' h
@@ -514,10 +514,10 @@ theorem supermartingale_snell (hZ : ∀ n, PathAdaptedAt n (Z n)) (N : ℕ) :
   have hsuper := snellEnvelope_supermartingale (P := coinFlipMeasure q hq)
     (𝓕 := flipFiltration) (X := {i | N - i ∈ E})
     (fun n ↦ (stronglyMeasurable_flipFiltration_iff.2 (hZ n)).measurable) hZ' N
-  refine ⟨fun k ↦ stronglyMeasurable_flipFiltration_iff.2 ?_, fun i j hij ↦ ?_, fun k ↦ ?_⟩
+  refine ⟨fun k ↦ stronglyMeasurable_flipFiltration_iff.2 ?_, fun {i j} hij ↦ ?_, fun k ↦ ?_⟩
   · exact (pathAdaptedAt_snellAux (E := E) (q := (q : ℝ)) hZ (N - min k N) (min k N)).mono
       (min_le_left k N)
-  · exact (condExp_congr_ae (key j)).trans_le ((hsuper.2.1 i j hij).trans_eq (key i).symm)
+  · exact (condExp_congr_ae (key j)).trans_le ((hsuper.condExp_ae_le hij).trans_eq (key i).symm)
   · exact (hsuper.integrable k).congr (key k).symm
 
 /-- **The Bermudan price is the Snell envelope of the discounted payoff.** Under i.i.d.
