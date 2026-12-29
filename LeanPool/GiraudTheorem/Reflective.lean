@@ -51,7 +51,7 @@ theorem giraudAxioms_of_reflective {C : Type v} [SmallCategory C] {L : (Cᵒᵖ 
     GiraudAxioms T := by
   let r : Reflective N := { L := L, adj := adj }
   have h0 : HasFiniteLimits T := ⟨fun J _ _ => hasLimitsOfShape_of_reflective N⟩
-  have h1 : HasCoproducts.{v} T := fun ι => hasColimitsOfShape_of_reflective N
+  have h1 : HasCoproducts.{v} T := ⟨fun ι => hasColimitsOfShape_of_reflective N⟩
   have hLpres : PreservesColimitsOfSize.{v, v} L := adj.leftAdjoint_preservesColimits
   have hcop : ∀ {ι : Type v} {Xs : ι → T} (c : Cofan Xs), IsColimit c → IsUniversalColimit c :=
     fun c hc => isUniversalColimit_of_reflective adj (fun _ hd => isUniversalColimit_presheaf hd) hc
