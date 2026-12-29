@@ -50,12 +50,13 @@ main_results:
     summable Haar Fourier coefficients whose absolute values sum to at most M,
     with M at least 1. Suppose its modulus differs from one by at most tolerance M
     at every point. After normalization, f is a character times the exponential
-    of i times a continuous real phase P, with log(2 + |P(x) − P(y)|) bounded by
+    of i times a bounded continuous real phase P, with log(2 + |P(x) − P(y)|) bounded by
     C M⁸ (log 2M)² for all pairs of group elements. The character is unique and
     the phase is unique up to a constant integer multiple of 2π among such
     continuous factorizations. For a unimodular f that is not a constant multiple
-    of a character, each signed power satisfies the lower bound of Corollary 2
-    with d equal to the attained maximum of |P(x) − P(y)| over group elements.
+    of a character, the signed power n satisfies the lower bound of Corollary 2 when
+    |n|d is at least exp(exp(1)), with d equal to the attained maximum of
+    |P(x) − P(y)| over group elements.
 tags:
 - beurling-helson-theorem
 - wiener-algebra

@@ -94,11 +94,11 @@ variable {G : Type*} [AddCommGroup G] [TopologicalSpace G] [IsTopologicalAddGrou
 /-- Corollary 12: on a compact connected abelian group, let `M ≥ 1` bound the sum of the
 absolute Haar Fourier coefficients of a function whose coefficients are absolutely summable.
 Suppose the modulus differs from one everywhere by at most `tolerance M`. After normalization
-the function factors as a character times
-the exponential of i times a continuous real phase. Among such factorizations the character is
-unique, and the phase is unique up to a constant integer multiple of `2π`. For a unimodular function
-that is not a multiple of a character, the Wiener norms of its signed powers obey the bound
-of Corollary 2 with `d` given by the attained oscillation of the compact-group phase. -/
+the function factors as a character times the exponential of i times a bounded continuous real
+phase. Among continuous phase factorizations the character is unique, and the phase is unique up
+to a constant integer multiple of `2π`. For a unimodular function that is not a multiple of a
+character, the Wiener norm of its signed power `n` obeys the bound of Corollary 2 when `|n|d` is
+at least `exp (exp 1)`, with `d` given by the attained oscillation of the compact-group phase. -/
 theorem corollary12 :
     (∀ (f : C(G, ℂ))
       (_hs : Summable (fun γ => ‖nativeHaarCoeff f γ‖))
