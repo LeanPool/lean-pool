@@ -404,8 +404,8 @@ theorem blocks : ∃ B : ∀ l, Amp.Blocks.{0, 0} ((𝕊).H l), ∀ l (Q : (B l)
   -- the representatives run in the component `Q`
   have key : ∀ x, (𝕊).HArc l x → (𝕊).Aligned l x → (𝕊).comp l (x 0) ∈ Bl.verts Q → (𝕊).comp l (x
       1) ∈ Bl.verts Q → ∃ g : C(I, ℂ), Hom ((𝕊).Fl l) x (inc.comp g) ∧
-      g 0 ∈ closure Q.1 ∩ DT a p l ∧ g 1 ∈ closure Q.1 ∩ DT a p l ∧ (∀ t, t ≠ 0 → t ≠ 1 → g t ∈
-          Q.1) ∧ (𝕊).comp l (x 0) = jj (connectedComponentIn (DT a p l) (g 0)) := by
+      g 0 ∈ closure Q.val ∩ DT a p l ∧ g 1 ∈ closure Q.val ∩ DT a p l ∧ (∀ t, t ≠ 0 → t ≠ 1 → g t ∈
+          Q.val) ∧ (𝕊).comp l (x 0) = jj (connectedComponentIn (DT a p l) (g 0)) := by
     intro x hx ha v0 v1
     have hne := ends_ne hS hBJ M Mo hJ hAF l x hx ha
     obtain ⟨g, h1, X, hX, k0, k1, k2, -⟩ := rep' hS hBJ M Mo hJ hAF hx ha
@@ -419,11 +419,11 @@ theorem blocks : ∃ B : ∀ l, Amp.Blocks.{0, 0} ((𝕊).H l), ∀ l (Q : (B l)
     exact ⟨g, h1, k0, k1, k2, e0⟩
   obtain ⟨g, h1, k0, k1, k2, e0⟩ := key x hx ha v0 v1
   obtain ⟨g', h1', k0', k1', k2', e0'⟩ := key x' hx' ha' (h0 ▸ v0) v1'
-  have g0 : g 0 = g' 0 := B.one Q.2 k0.1 k0'.1 k0.2 (by
+  have g0 : g 0 = g' 0 := B.one Q.property k0.1 k0'.1 k0.2 (by
     rw [e0, e0'] at h0; rw [jj_inj h0]; exact mem_connectedComponentIn k0'.2)
   have g1 : g 1 = g' 1 := by
     by_contra hne
-    have hE := ed_image M hJ hAF (B.ed Q.2 k1.1 k1'.1 k1.2 k1'.2 hne)
+    have hE := ed_image M hJ hAF (B.ed Q.property k1.1 k1'.1 k1.2 k1'.2 hne)
     have hF : (𝕊).it l ⁻¹' (𝕊).Fl 0 = (𝕊).Fl l := by rw [← (𝕊).Fl_add, zero_add]
     have m1 : Hom ((𝕊).Fl 0) (((𝕊).it l).comp x) (((𝕊).it l).comp (inc.comp g)) :=
         Hom.map _ (by rw [hF]; exact h1)
@@ -442,7 +442,7 @@ theorem blocks : ∃ B : ∀ l, Amp.Blocks.{0, 0} ((𝕊).H l), ∀ l (Q : (B l)
     have e : (𝕊).comp 0 ((𝕊).it l ((g 1 : ℂ) : Sph)) = (𝕊).comp 0 ((𝕊).it l ((g' 1 : ℂ) : Sph)) := e
     rw [it, it, comp_coe hS hBJ Mo 0 hE.xE, comp_coe hS hBJ Mo 0 hE.yE] at e
     exact (dk M Mo hJ hAF 0).ends' hE (jj_inj e)
-  exact (h1.trans (hom_X hS hBJ M Mo hJ hAF Q.2 g g' k0 k1 g0 g1 k2 k2')).trans h1'.symm
+  exact (h1.trans (hom_X hS hBJ M Mo hJ hAF Q.property g g' k0 k1 g0 g1 k2 k2')).trans h1'.symm
 
 /-- **`KahnTree.dist`** [Kah06, Corollary 4.10]; [Jas26a, (2.2)]. -/
 theorem dist (l : ℕ) (x : C(I, Sph)) (hx : (𝕊).HArc 0 x) (ha : (𝕊).Aligned 0 x) :
