@@ -100,13 +100,18 @@ lemma exists_contDiff_witt {J : Matrix m m ℂ} (hJ : Jᴴ = J) {x : Matrix m b 
   let L a := (a * x * w - x * w * aᴴ) * J
   let p y := 1 - (x - y) * w * J
   obtain ⟨derivative, i⟩ := (by fun_prop : ContDiff ℝ 1 L).differentiable_one 1
-  open Norms.L2Operator in have hT := (HasFDerivAt.comp 1 (by simpa [L] using
-    hasFDerivAt_exp_zero) i).fun_mul' ((hasFDerivAt_id 1).fun_sub i)
+  have zeroAtOne : L 1 = 0 := by simp [L]
+  have expDerivative : HasFDerivAt (fun a ↦ NormedSpace.exp (L a)) derivative 1 := by
+    have atZero : HasFDerivAt NormedSpace.exp (ContinuousLinearMap.id ℝ (Matrix m m ℂ)) (L 1) := by
+      rw [zeroAtOne]
+      open Norms.L2Operator in exact hasFDerivAt_exp_zero (𝕂 := ℝ) (𝔸 := Matrix m m ℂ)
+    exact (atZero.comp 1 i).congr_fderiv (ContinuousLinearMap.id_comp derivative)
+  open Norms.L2Operator in have hT := expDerivative.fun_mul' ((hasFDerivAt_id 1).fun_sub i)
   have ⟨A, smoothA, e⟩ := exists_contDiff_eventuallyEq (.to_localInverse (f' := 1) (by fun_prop)
     (hT.congr_fderiv (by
-      have zeroAtOne : L 1 = 0 := by simp [L]
-      simp only [Function.comp_apply, id_eq, zeroAtOne, sub_zero, NormedSpace.exp_zero,
+      simp only [id_eq, zeroAtOne, sub_zero, NormedSpace.exp_zero,
         one_smul, MulOpposite.op_one, ContinuousLinearEquiv.toContinuousLinearMap_one]
+      erw [one_smul]
       exact sub_add_cancel (ContinuousLinearMap.id ℝ (Matrix m m ℂ)) derivative)) (by simp))
   refine ⟨(expU ⟨L <| A <| p ·, by simp [unitaryLie, L, w, *, conjTranspose_nonsing_inv]⟩),
     ?_, .mono ((by fun_prop : Continuous p).tendsto' _ _ (by simp [L, p]) ((e.fun_comp _).trans

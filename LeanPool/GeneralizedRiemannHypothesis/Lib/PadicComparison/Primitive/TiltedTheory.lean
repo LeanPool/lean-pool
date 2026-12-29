@@ -77,7 +77,9 @@ lemma killsGeneric_of_tiltNearZeros {c d : PadicTest} {f : c ⟶ d}
   let ι : c.ProdRing →+* c.GenericRing := algebraMap c.ProdRing c.GenericRing
   obtain ⟨r, associated⟩ : ∃ r : c.ProdRing, Associated (ι r) a := exists_associated_localization a
   suffices vanishes : f.toRingHom r = 0 from
-    mem_of_dvd _ associated.dvd (by rw [mem_ker, mapGeneric_algebraMap, vanishes, map_zero])
+    mem_of_dvd _ associated.dvd (by
+      change mapGeneric f (algebraMap _ _ r) = 0
+      rw [mapGeneric_algebraMap, vanishes, map_zero])
   refine eq_of_forall_pow_dvd_sub (p : d.ProdRing) fun n ↦ ?_
   obtain ⟨e, idempotent, hdiv, hdiv'⟩ := c.isTest.isComparableRing r (p ^ n)
   have eMem : ι e ∈ I := I.mem_of_dvd
@@ -127,7 +129,7 @@ def tiltTheory (ac : IsAcyclicOnPerfect (moduleCoeff (tensorCoeff M))) :
     (B · · |>.1 (ULift.map_surjective.2 (LinearMap.rTensor_surjective _ exists_rep))),
     fun c I x h n _ l ↦ (mem_span.1 ((range_map_eq_span_tmul ..).le ((rTensor_mkQ M ((J c
     I).restrictScalars OFlat)).le congr($((B ..).2 x h).down))) (c.nearZeros I ((tilt ⋙ tensorCoeff
-    M).map · |>.1.ker)) (by
+    M).map · |>.hom'.ker)) (by
       rintro _ ⟨y, m, rfl⟩
       obtain ⟨a, ha, dies⟩ := y.property
       refine ⟨a, ha, fun d f hf ↦ ?_⟩

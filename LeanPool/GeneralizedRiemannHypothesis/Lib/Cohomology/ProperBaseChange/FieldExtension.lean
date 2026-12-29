@@ -50,7 +50,9 @@ over R, ℓ a prime invertible in R, and S → T algebraically closed fields ove
 Known result: Proper base change; invariance under extension of algebraically closed fields. -/
 lemma IsProperOver.isCohomEquiv_field_extension {a b} {φ : S ⟶ T} (e : a ≫ φ = b) (hS :
   IsField S) (hT : IsField T) (iS : IsAIC S) (iT : IsAIC T) :
-  Components ⟨ZMod ℓ⟩ (baseChangeTransition s _ e) := e.rec fun n ↦ by
+  Components ⟨ZMod ℓ⟩ (baseChangeTransition s _ e) := by
+  subst e
+  intro n
   algebraize [φ.hom']; let := hS.toField; let := hT.toField
   rcases iS.isAlgClosed, iT.isAlgClosed; have β (t : Finset T) := (nullstellensatz_exists_le_ker
     (f := .adjoin_of_finite (R := S) t.finite_toSet) bot_ne_top).choose

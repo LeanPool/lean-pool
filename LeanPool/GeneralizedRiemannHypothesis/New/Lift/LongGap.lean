@@ -560,7 +560,10 @@ lemma JumpLattice.coeff_mem_constantsModE {l A : ℕ} {i : Letter} {o : ℤ → 
     refine ⟨?a, mem_withExponents_of_le (mem_withExponents_of_deep (lo := shiftedStd l (1 ⊓ o ·))
     ((add_mem_cancel_left (by simpa using! (frobEUnit_zpow_mem_withExponents 0 1
     (sub_mem (sum_smul_mem _ _ fun a _ ↦ (hv a).1.2) (smul_mem _ _ hc.1.2))))).1
-    (mem_withExponents_of_le K)) ?a.2)⟩
+    (mem_withExponents_of_le K fun a u _ ↦ by
+      clear * -
+      dsimp only [shiftedStd]
+      split_ifs <;> lia)) ?a.2)⟩
     exact sub_mem (sum_mem fun a _ ↦
     ⟨smul_mem (locLetterPart ..) _ (hv a).1, fun ⟨_, γ, rfl⟩ ↦ by simpa [fixes,
     S_smul, frobGroup_smul_smul, smul_sub] using (smul_mem _ _ ((hv a).2 ⟨_, γ, rfl⟩))⟩) (by bound)
@@ -605,7 +608,12 @@ lemma PairingSide.pointsOver_nonempty_of_long_gap {l : ℕ} (hl : 0 < l) (hk :
     (by simpa [Algebra.smul_def] using k.exists_dvd_sub_sum_z_pow 0 (by simp [hk.2] : _ = 1) ·)
   obtain ⟨⟨⟨b, d⟩, d₁⟩, a, d₂⟩ := coeff_mem_constantsModE hl et
     (letterProj_mem_constantsModE hl i <| v · |>.property) (ZeroMemClass.zero_mem _) N r 0
-    (min_le_left _ <| g - ·) (by simpa [E] using nsmul_mem (mem_withExponents_of_le H) _),
+    (min_le_left _ <| g - ·) (by simpa [E] using nsmul_mem (mem_withExponents_of_le H
+      fun a u member ↦ by
+        have small := fun inside ↦ hg a inside u member
+        clear * - small hl
+        dsimp only [shiftedStd, stdExponent]
+        split_ifs <;> lia) _),
     coeff_mem_constantsModE hl et (letterProj_mem_constantsModE hl i <| v · |>.property.imp (.imp
     S.projTriv.wittMap_mem_frobKisinAinf fun H _ ↦ H _ ∘ S.projTriv.comp_wittMap_mem_forms) fun H
     _ ↦ H _ ∘ S.projTriv.comp_wittMap_mem_forms) ⟨constantAt_mem_locLetterPart c,

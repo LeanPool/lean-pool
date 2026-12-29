@@ -162,7 +162,7 @@ lemma surjOn_cone_integral_detVectors β z (hz : 1 ≤ z) (hn : card n' = 2 * (k
   have K x g (h : ∀ w, g w ∈ blockDiagAlg t') u :
       realPairWeil (card n' / 2 - (k + m ·) ·) 0 (1, g) (R x) u = detVectorFn s' t' k m x G u := by
     erw [realPairWeil_polyVector _ _ (by simp) h, IsVacuum.smul_apply, polyVector_apply,
-      comp_aeval_apply]
+      comp_aeval_apply _ (aeval _)]
     set f := fun _ : _ × _ ↦ _
     simp [detVectorFn, pow_add, hn, zpow_sub₀, two_mul k, (by
       simpa [hn, two_mul, ← add_assoc] using negCount_neg_add s' :), fun w σ ↦ show
