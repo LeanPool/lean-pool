@@ -67,7 +67,7 @@ theorem analyticCubeResolvent_smul (mu : PositiveShift) (c : ℝ)
       (isOpenBoundedConvexDomain_wholeSpaceCube d m) A.hnu
       A.hnu (A.cubeEllipticity m) A.hsymm
       (A.skewContinuousOnCube m) A.hd mu c
-      (hf.comp measurable_subtype_coe) (fun y => hfD y) (fun y => hcf y) hx).symm
+      (hf.comp measurable_subtypeVal) (fun y => hfD y) (fun y => hcf y) hx).symm
   · rw [analyticCubeResolvent, dite_eq_right hx, analyticCubeResolvent, dite_eq_right hx,
       mul_zero]
 
@@ -83,27 +83,27 @@ theorem analyticCubeResolvent_eq_of_eqOn (mu : PositiveShift)
   · rw [analyticCubeResolvent, dite_eq_left hx, analyticCubeResolvent, dite_eq_left hx]
     let hU := isOpenBoundedConvexDomain_wholeSpaceCube d m
     have hdatum : boundedMeasurableToScalarL2 hU
-        (hf.comp measurable_subtype_coe) (fun y ↦ hfD y) =
+        (hf.comp measurable_subtypeVal) (fun y ↦ hfD y) =
         boundedMeasurableToScalarL2 hU
-          (hg.comp measurable_subtype_coe) (fun y ↦ hgE y) := by
+          (hg.comp measurable_subtypeVal) (fun y ↦ hgE y) := by
       refine (Lp.ext_iff).2 ?_
       filter_upwards [boundedMeasurableToScalarL2_coeFn hU
-          (hf.comp measurable_subtype_coe) (fun y ↦ hfD y),
+          (hf.comp measurable_subtypeVal) (fun y ↦ hfD y),
         boundedMeasurableToScalarL2_coeFn hU
-          (hg.comp measurable_subtype_coe) (fun y ↦ hgE y),
+          (hg.comp measurable_subtypeVal) (fun y ↦ hgE y),
         ae_restrict_mem hU.isOpen.measurableSet] with y hyF hyG hyU
       rw [hyF, hyG, domainExtension_of_mem hyU, domainExtension_of_mem hyU]
       exact hfg hyU
     exact continuousCoeffBoundedResolvent_eq_of_continuousOn_of_ae_eq A.a hU A.hnu
       A.hnu (A.cubeEllipticity m) A.hsymm (A.skewContinuousOnCube m) A.hd mu
-      (hg.comp measurable_subtype_coe) (fun y ↦ hgE y)
+      (hg.comp measurable_subtypeVal) (fun y ↦ hgE y)
       (continuousOn_continuousCoeffBoundedResolvent A.a hU A.hnu A.hnu
         (A.cubeEllipticity m) A.hsymm (A.skewContinuousOnCube m) A.hd mu
-        (hf.comp measurable_subtype_coe) (fun y ↦ hfD y)) (by
+        (hf.comp measurable_subtypeVal) (fun y ↦ hfD y)) (by
           rw [← hdatum]
           exact continuousCoeffBoundedResolvent_ae A.a hU A.hnu A.hnu
             (A.cubeEllipticity m) A.hsymm (A.skewContinuousOnCube m) A.hd mu
-            (hf.comp measurable_subtype_coe) (fun y ↦ hfD y)) hx
+            (hf.comp measurable_subtypeVal) (fun y ↦ hfD y)) hx
   · rw [analyticCubeResolvent, dite_eq_right hx, analyticCubeResolvent, dite_eq_right hx]
 
 private theorem analyticCubeResolvent_bound_irrel (mu : PositiveShift)

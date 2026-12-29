@@ -69,8 +69,7 @@ theorem setLIntegral_matImage {L : Mat d} (hL : IsUnit L.det) {U : Set (Vec d)}
       ((Matrix.isUnit_iff_isUnit_det L).mpr hL)).injOn
   have hTdet : T.det = L.det := by
     dsimp [T]
-    rw [← Matrix.toLin'_apply']
-    exact LinearMap.det_toLin' L
+    exact Matrix.det_mulVecLin L
   have hchange :=
     lintegral_image_eq_lintegral_abs_det_fderiv_mul volume hU hderiv hinj f
   change (∫⁻ x in matVecMul L '' U, f x ∂volume) = _

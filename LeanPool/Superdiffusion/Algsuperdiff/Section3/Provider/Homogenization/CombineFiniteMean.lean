@@ -192,61 +192,48 @@ private theorem starredComparatorQuadratic_centeredDescendantSum_root_le
     (B : FullBlockMat d) (C : BlockMat d) (q : FullBlockVec d)
     {child parent : ℤ} (hchildParent : child ≤ parent) {K : ℝ}
     (hK : 0 ≤ K)
-    (hOriginInt : Integrable
-      (fun a =>
+    (hOriginInt : Integrable (fun a =>
         |Book.Ch04.restrictionCenteredOriginObservable P child
           (starredComparatorQuadratic B C q) a| ^ (2 : ℕ)) P)
-    (hOriginRoot :
-      (∫ a,
+    (hOriginRoot : (∫ a,
         |Book.Ch04.restrictionCenteredOriginObservable P child
           (starredComparatorQuadratic B C q) a| ^ (2 : ℕ) ∂P) ^
           (1 / (2 : ℝ)) ≤ K) :
-    Integrable
-        (fun a =>
+    Integrable (fun a =>
           |∑ R ∈ descendantsAtScale (originCube d parent) child,
             (starredComparatorQuadratic B C q (cubeSet R) a -
               ∫ b, starredComparatorQuadratic B C q
                 (cubeSet (originCube d child)) b ∂P)| ^ (2 : ℕ)) P ∧
       (∫ a,
         |∑ R ∈ descendantsAtScale (originCube d parent) child,
-          (starredComparatorQuadratic B C q (cubeSet R) a -
-            ∫ b, starredComparatorQuadratic B C q
+          (starredComparatorQuadratic B C q (cubeSet R) a - ∫ b, starredComparatorQuadratic B C q
               (cubeSet (originCube d child)) b ∂P)| ^ (2 : ℕ) ∂P) ^
           (1 / (2 : ℝ)) ≤
         Book.Ch04.rosenthalDescendantsAtScaleLpConst d child 2 *
-            ((descendantsAtScale (originCube d parent) child).card : ℝ) ^
-              (1 / (2 : ℝ)) * K +
-          Book.Ch04.rosenthalDescendantsAtScaleSqrtConst d child 2 *
-            Real.sqrt
+            ((descendantsAtScale (originCube d parent) child).card : ℝ) ^ (1 / (2 : ℝ)) * K +
+          Book.Ch04.rosenthalDescendantsAtScaleSqrtConst d child 2 * Real.sqrt
               ((descendantsAtScale (originCube d parent) child).card : ℝ) * K := by
   let : IsProbabilityMeasure P := hP.isProbability
   let Q : TriadicCube d := originCube d parent
   let D : Finset (TriadicCube d) := descendantsAtScale Q child
-  let X : Set (Vec d) → RegCoeffField d → ℝ :=
-    starredComparatorQuadratic B C q
+  let X : Set (Vec d) → RegCoeffField d → ℝ := starredComparatorQuadratic B C q
   let mu0 : ℝ := ∫ a, X (cubeSet (originCube d child)) a ∂P
-  let Z : TriadicCube d → RegCoeffField d → ℝ :=
-    fun R a => X (cubeSet R) a - mu0
+  let Z : TriadicCube d → RegCoeffField d → ℝ := fun R a => X (cubeSet R) a - mu0
   have hX0Meas : AEMeasurable (X (cubeSet (originCube d child))) P := by
-    simpa only [X] using
-      aemeasurable_starredComparatorQuadratic_cubeSet
+    simpa only [X] using aemeasurable_starredComparatorQuadratic_cubeSet
         hP B C q (originCube d child)
   have hZ0Meas : AEMeasurable (Z (originCube d child)) P := by
     simpa only [Z, X, mu0] using! hX0Meas.sub aemeasurable_const
-  have hZ0Int : Integrable
-      (fun a => |Z (originCube d child) a| ^ (2 : ℕ)) P := by
-    simpa only [Z, X, mu0, Book.Ch04.restrictionCenteredOriginObservable]
-      using hOriginInt
+  have hZ0Int : Integrable (fun a => |Z (originCube d child) a| ^ (2 : ℕ)) P := by
+    simpa only [Z, X, mu0, Book.Ch04.restrictionCenteredOriginObservable] using hOriginInt
   have hZ0Mem : MemLp (Z (originCube d child)) (2 : ENNReal) P := by
     rw [memLp_two_iff_integrable_sq hZ0Meas.aestronglyMeasurable]
     refine hZ0Int.congr ?_
     filter_upwards with a
     rw [sq_abs]
-  have hZ0L1 : Integrable (Z (originCube d child)) P :=
-    hZ0Mem.integrable (by norm_num)
+  have hZ0L1 : Integrable (Z (originCube d child)) P := hZ0Mem.integrable (by norm_num)
   have hX0Int : Integrable (X (cubeSet (originCube d child))) P := by
-    have heq : X (cubeSet (originCube d child)) =
-        fun a => Z (originCube d child) a + mu0 := by
+    have heq : X (cubeSet (originCube d child)) = fun a => Z (originCube d child) a + mu0 := by
       funext a
       simp [Z, mu0]
     rw [heq]
@@ -262,26 +249,21 @@ private theorem starredComparatorQuadratic_centeredDescendantSum_root_le
     have hgeom : cubeSet R =
         translateSet (triadicCubeShift R) (cubeSet (originCube d child)) := by
       calc
-        cubeSet R = translateSet (triadicCubeShift R)
-            (cubeSet (originCube d R.scale)) :=
+        cubeSet R = translateSet (triadicCubeShift R) (cubeSet (originCube d R.scale)) :=
           cubeSet_eq_translateSet_originCube_of_triadicCube R
         _ = translateSet (triadicCubeShift R)
             (cubeSet (originCube d child)) := by rw [hScale R hR]
     dsimp only [Z, X]
     rw [hgeom]
-    exact congrArg (fun t : ℝ => t - mu0)
-      (starredComparatorQuadraticRaw_translation_covariant
+    exact congrArg (fun t : ℝ => t - mu0) (starredComparatorQuadraticRaw_translation_covariant
         B C q (cubeSet (originCube d child)) (triadicCubeShift R) a.toFun)
   have hZMeas : ∀ R ∈ D, AEMeasurable (Z R) P := by
     intro R hR
-    simpa only [Z, X] using!
-      (aemeasurable_starredComparatorQuadratic_cubeSet hP B C q R).sub
+    simpa only [Z, X] using! (aemeasurable_starredComparatorQuadratic_cubeSet hP B C q R).sub
         aemeasurable_const
-  have hZInt : ∀ R ∈ D,
-      Integrable (fun a => |Z R a| ^ (2 : ℕ)) P := by
+  have hZInt : ∀ R ∈ D, Integrable (fun a => |Z R a| ^ (2 : ℕ)) P := by
     intro R hR
-    have hcompInt :=
-      (show MeasurePreserving (translateReg (triadicCubeShift R)) P P from
+    have hcompInt := (show MeasurePreserving (translateReg (triadicCubeShift R)) P P from
         ⟨measurable_translateReg (triadicCubeShift R), hstat (triadicCubeShift
           R)⟩).integrable_comp_of_integrable
         hZ0Int
@@ -290,29 +272,24 @@ private theorem starredComparatorQuadratic_centeredDescendantSum_root_le
     simp only [Function.comp_apply, hComp R hR]
   have hZMean := @centeredComparatorQuadratic_integral_bound (d) (P) (hstat) (B) (C) (q) (child)
     (parent) (this) (hX0Int) (hScale) (hComp)
-  have hZRoot : ∀ R ∈ D,
-      (∫ a, |Z R a| ^ (2 : ℕ) ∂P) ^ (1 / (2 : ℝ)) ≤ K := by
+  have hZRoot : ∀ R ∈ D, (∫ a, |Z R a| ^ (2 : ℕ) ∂P) ^ (1 / (2 : ℝ)) ≤ K := by
     intro R hR
     have hIntegral : ∫ a, |Z R a| ^ (2 : ℕ) ∂P =
         ∫ a, |Z (originCube d child) a| ^ (2 : ℕ) ∂P := by
       calc
-        ∫ a, |Z R a| ^ (2 : ℕ) ∂P =
-            ∫ a, |Z (originCube d child)
+        ∫ a, |Z R a| ^ (2 : ℕ) ∂P = ∫ a, |Z (originCube d child)
               (translateReg (triadicCubeShift R) a)| ^ (2 : ℕ) ∂P := by
           apply integral_congr_ae
           filter_upwards with a
           rw [congrFun (hComp R hR) a]
-        _ = ∫ a, |Z (originCube d child) a| ^ (2 : ℕ) ∂P :=
-          integral_comp_eq_of_map_eq
+        _ = ∫ a, |Z (originCube d child) a| ^ (2 : ℕ) ∂P := integral_comp_eq_of_map_eq
             (measurable_translateReg (triadicCubeShift R))
             (hstat (triadicCubeShift R)) _
             hZ0Int.aestronglyMeasurable
     rw [hIntegral]
-    simpa only [Z, X, mu0, Book.Ch04.restrictionCenteredOriginObservable]
-      using hOriginRoot
+    simpa only [Z, X, mu0, Book.Ch04.restrictionCenteredOriginObservable] using hOriginRoot
   let Y : TriadicCube d → RegCoeffField d → ℝ := fun R =>
-    Classical.choose
-      (exists_localRep_starredComparatorQuadratic_cubeSet hP B C q R)
+    Classical.choose (exists_localRep_starredComparatorQuadratic_cubeSet hP B C q R)
   let Zlocal : TriadicCube d → RegCoeffField d → ℝ :=
     fun R a => Y R a - mu0
   have hZEq : ∀ R, Z R =ᵐ[P] Zlocal R := by
@@ -346,9 +323,7 @@ private theorem starredComparatorQuadratic_centeredDescendantSum_root_le
   have hZlocalRoot : ∀ R ∈ D,
       (∫ a, |Zlocal R a| ^ (2 : ℕ) ∂P) ^ (1 / (2 : ℝ)) ≤ K := by
     intro R hR
-    have hIntegral :
-        ∫ a, |Zlocal R a| ^ (2 : ℕ) ∂P =
-          ∫ a, |Z R a| ^ (2 : ℕ) ∂P := by
+    have hIntegral : ∫ a, |Zlocal R a| ^ (2 : ℕ) ∂P = ∫ a, |Z R a| ^ (2 : ℕ) ∂P := by
       apply integral_congr_ae
       filter_upwards [hZEq R] with a ha
       rw [ha]

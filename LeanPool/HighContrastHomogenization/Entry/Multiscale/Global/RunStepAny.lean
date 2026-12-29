@@ -245,27 +245,17 @@ hypotheses are not assumed: they are unused by this conclusion, contradictory wi
 `comparison_choice` binder at the same `C`, and needed only by `run_stop_output` at the output
 constant. The stop disjunct is `RunStopData … Cbase`, which carries the Alternative-2 bridge
 sandwich and output bound. -/
-theorem run_step_any {d : ℕ} (hd : 2 ≤ d) (γ : ℝ) (hγ : γ ∈ Set.Ico (0 : ℝ) 1)
-    (S : SelectionData) (hS : S.Selects d γ)
-    (hh : 2 * bigQ d γ ≤ S.h)
-    (hL : ∀ ε σ : ℝ, ε ∈ Set.Ioc (0 : ℝ) S.eps0 → σ ∈ Set.Ioc (0 : ℝ) ε → 1 ≤ S.L ε σ) :
-    ∃ Csrc : ℝ, 0 < Csrc ∧ ∃ Cbase : ℝ, 0 < Cbase ∧
-      ∀ (P : Measure (CoeffSpace d)) (E : BlockMat d) (Ψ : ℝ → ℝ) (K : ℝ)
-        (Src : CoeffSpace d → ℝ),
-        IsProbabilityMeasure P →
-        IsStationaryLaw P →
-        IsUnitRangeLaw P →
-        CoarseEllipticityDagger P γ E Ψ K Src →
-        ∀ ε σ B : ℝ, ε ∈ Set.Ioc (0 : ℝ) S.eps0 → σ ∈ Set.Ioc (0 : ℝ) ε → S.B0 ε σ ≤ B →
-          ∀ H jStar : ℕ, max 4 S.h ≤ H → 2 * d ≤ 3 ^ jStar →
-            (∀ C' : ℝ, 0 < C' → C' ≤ Csrc → ⌈C' * Real.logb 3 (2 * K)⌉ ≤ (jStar : ℤ)) →
-            ∀ n₀ : ℤ, (jStar : ℤ) + ⌈B * Real.logb 3 (2 + aspectRatio E)⌉ ≤ n₀ →
-              ∀ Cinit : ℝ, 0 ≤ Cinit →
-                n₀ ≤ (jStar : ℤ) + ⌈B * Real.logb 3 (2 + aspectRatio E)⌉ +
-                  ⌈Cinit * Real.logb 3 (2 + aspectRatio E)⌉ →
-              ∀ a c C w : ℝ, 1 ≤ C → (d : ℝ) ≤ C → Cbase ≤ C → 1 ≤ a → (d : ℝ) ≤ a →
-                w = a * C / d →
-                c = 1 / 2 * S.eta ε σ * Real.log (16 / 9) →
+theorem run_step_any {d : ℕ} (hd : 2 ≤ d) (γ : ℝ) (hγ : γ ∈ Set.Ico (0 : ℝ) 1) (S : SelectionData)
+    (hS : S.Selects d γ) (hh : 2 * bigQ d γ ≤ S.h) (hL : ∀ ε σ : ℝ, ε ∈ Set.Ioc (0 : ℝ) S.eps0 → σ
+    ∈ Set.Ioc (0 : ℝ) ε → 1 ≤ S.L ε σ) : ∃ Csrc : ℝ, 0 < Csrc ∧ ∃ Cbase : ℝ, 0 < Cbase ∧ ∀ (P :
+    Measure (CoeffSpace d)) (E : BlockMat d) (Ψ : ℝ → ℝ) (K : ℝ) (Src : CoeffSpace d → ℝ),
+    IsProbabilityMeasure P → IsStationaryLaw P → IsUnitRangeLaw P → CoarseEllipticityDagger P γ E
+    Ψ K Src → ∀ ε σ B : ℝ, ε ∈ Set.Ioc (0 : ℝ) S.eps0 → σ ∈ Set.Ioc (0 : ℝ) ε → S.B0 ε σ ≤ B → ∀ H
+    jStar : ℕ, max 4 S.h ≤ H → 2 * d ≤ 3 ^ jStar → (∀ C' : ℝ, 0 < C' → C' ≤ Csrc → ⌈C' * Real.logb
+    3 (2 * K)⌉ ≤ (jStar : ℤ)) → ∀ n₀ : ℤ, (jStar : ℤ) + ⌈B * Real.logb 3 (2 + aspectRatio E)⌉ ≤ n₀
+    → ∀ Cinit : ℝ, 0 ≤ Cinit → n₀ ≤ (jStar : ℤ) + ⌈B * Real.logb 3 (2 + aspectRatio E)⌉ + ⌈Cinit *
+    Real.logb 3 (2 + aspectRatio E)⌉ → ∀ a c C w : ℝ, 1 ≤ C → (d : ℝ) ≤ C → Cbase ≤ C → 1 ≤ a → (d
+    : ℝ) ≤ a → w = a * C / d → c = 1 / 2 * S.eta ε σ * Real.log (16 / 9) →
                 -- `weight_choice_ge_d`, all three conjuncts
                 4 * (bigQ d γ : ℝ) * max 1 C ≤ a * C / d →
                 Real.log (1 + C * (S.h : ℝ)) + c ≤ a * ε / 2 →
@@ -273,41 +263,31 @@ theorem run_step_any {d : ℕ} (hd : 2 ≤ d) (γ : ℝ) (hγ : γ ∈ Set.Ico (
                   a * C * ε * σ →
                 0 ≤ Real.log (1 + C * (H : ℝ)) →
                 -- `comparison_choice` at `δ = √ε σ`
-                1 / 2 * Real.log ((1 + Real.sqrt ε * σ) / (1 - Real.sqrt ε * σ)) +
-                    2 * C * ((S.h : ℝ) + 2) * Real.log (1 + Real.sqrt ε * σ) ≤
-                  min (ε / 2) (C * σ / 4) →
+                1 / 2 * Real.log ((1 + Real.sqrt ε * σ) / (1 - Real.sqrt ε * σ)) + 2 * C * ((S.h :
+                  ℝ) + 2) * Real.log (1 + Real.sqrt ε * σ) ≤ min (ε / 2) (C * σ / 4) →
                 ∀ J : ℕ,
                   -- `containment_arith` at its free real argument `d := 4d`
-                  (∀ j : ℤ,
-                      j ≤ n₀ + (2 * (S.L ε σ : ℤ) + (H : ℤ) + (S.h : ℤ)) * ((J : ℤ) + 2) →
-                      (j : ℝ) +
-                          (Real.logb 3 (2 * Real.sqrt (4 * (d : ℝ))) +
-                            ε * ((J : ℝ) + 1) / Real.log 3) ≤
-                        2 * (jStar : ℝ)) →
-                  (∀ st : RunState P γ S ε σ B E H jStar n₀, st.i ≤ J →
-                      HighContrast.adaptedCell (Geometry.explicitRoundedGrid jStar st.m)
-                            (st.n + 2 * (S.L ε σ : ℤ)) ∪
-                          HighContrast.adaptedCell (Geometry.explicitRoundedGrid jStar
-                            (geometryUpdate ε st.m
-                            (explicitCanonicalMetric (adaptedMean P
-                              (Geometry.explicitRoundedGrid jStar st.m)
-                              (st.n + 2 * (S.L ε σ : ℤ)))))) (st.n + (S.L ε σ : ℤ)) ⊆
-                        HighContrast.centeredCube d (2 * (jStar : ℤ))) ∧
-                    (∀ st : RunState P γ S ε σ B E H jStar n₀, st.i ≤ J →
-                      (∃ st' : RunState P γ S ε σ B E H jStar n₀, st'.i = st.i + 1 ∧
-                          runGauge P γ jStar (S.eta ε σ) a w S.h st'.m st'.k st'.n -
-                            runGauge P γ jStar (S.eta ε σ) a w S.h st.m st.k st.n ≤ -c) ∨
-                        RunStopData P γ S ε σ B E H jStar n₀ Cbase st) := by
+                  (∀ j : ℤ, j ≤ n₀ + (2 * (S.L ε σ : ℤ) + (H : ℤ) + (S.h : ℤ)) * ((J : ℤ) + 2) →
+                      (j : ℝ) + (Real.logb 3 (2 * Real.sqrt (4 * (d : ℝ))) + ε * ((J : ℝ) + 1) /
+                      Real.log 3) ≤ 2 * (jStar : ℝ)) →
+                  (∀ st : RunState P γ S ε σ B E H jStar n₀, st.i ≤ J → HighContrast.adaptedCell
+                    (Geometry.explicitRoundedGrid jStar st.m) (st.n + 2 * (S.L ε σ : ℤ)) ∪
+                    HighContrast.adaptedCell (Geometry.explicitRoundedGrid jStar (geometryUpdate ε
+                    st.m (explicitCanonicalMetric (adaptedMean P (Geometry.explicitRoundedGrid
+                    jStar st.m) (st.n + 2 * (S.L ε σ : ℤ)))))) (st.n + (S.L ε σ : ℤ)) ⊆
+                    HighContrast.centeredCube d (2 * (jStar : ℤ))) ∧ (∀ st : RunState P γ S ε σ B
+                    E H jStar n₀, st.i ≤ J → (∃ st' : RunState P γ S ε σ B E H jStar n₀, st'.i =
+                    st.i + 1 ∧ runGauge P γ jStar (S.eta ε σ) a w S.h st'.m st'.k st'.n - runGauge
+                    P γ jStar (S.eta ε σ) a w S.h st.m st.k st.n ≤ -c) ∨ RunStopData P γ S ε σ B E
+                    H jStar n₀ Cbase st) := by
   classical
   have : NeZero d := ⟨by omega⟩
   obtain ⟨⟨Csel, hCsel, Cssrc, hCssrc, hsel, hbrC3⟩, -, -, -⟩ := hS
   obtain ⟨Cps, hCps, Cprop, hCprop, hprovider⟩ :=
     Entry.fixed_geometry_one_grid_propagation_full d hd γ hγ
-  refine ⟨max Cssrc Cps, lt_max_of_lt_left hCssrc,
-    max Csel Cprop, lt_max_of_lt_left hCsel, ?_⟩
+  refine ⟨max Cssrc Cps, lt_max_of_lt_left hCssrc, max Csel Cprop, lt_max_of_lt_left hCsel, ?_⟩
   intro P E Ψ K Src hP hstat hunit hce ε σ B hε hσ hB H jStar hH hjStar hsrcAll
-    n₀ hn₀ Cinit hCinit hn₀' a c C w hC hCd hCbase ha1 ha hw hcc hwq hwh hwL hlogH hcomp
-    J hcontA
+    n₀ hn₀ Cinit hCinit hn₀' a c C w hC hCd hCbase ha1 ha hw hcc hwq hwh hwL hlogH hcomp J hcontA
   let : IsProbabilityMeasure P := hP
   have hd0 : 0 < d := by omega
   have hdR : (0 : ℝ) < (d : ℝ) := by exact_mod_cast hd0
@@ -325,40 +305,33 @@ theorem run_step_any {d : ℕ} (hd : 2 ≤ d) (γ : ℝ) (hγ : γ ∈ Set.Ico (
   have hCpropC : Cprop ≤ C := le_trans (le_max_right _ _) hCbase
   have hsrcS : ⌈Cssrc * Real.logb 3 (2 * K)⌉ ≤ (jStar : ℤ) :=
     hsrcAll Cssrc hCssrc (le_max_left _ _)
-  have hsrcP : ⌈Cps * Real.logb 3 (2 * K)⌉ ≤ (jStar : ℤ) :=
-    hsrcAll Cps hCps (le_max_right _ _)
+  have hsrcP : ⌈Cps * Real.logb 3 (2 * K)⌉ ≤ (jStar : ℤ) := hsrcAll Cps hCps (le_max_right _ _)
   have hlog3 : (1 : ℝ) < Real.log 3 := by
     have h9 := Real.exp_one_lt_d9
     have h3 : Real.exp 1 < 3 := by linarith only [h9]
     have h4 := Real.log_lt_log (Real.exp_pos 1) h3
     rwa [Real.log_exp] at h4
   -- the conjunct-8 span propagation, at the run's own constant `C`
-  have hspanC : ∀ Lz : ℤ, 1 ≤ Lz → ∀ metric : Mat d, metric.PosDef → ∀ n m : ℤ,
-      (jStar : ℤ) ≤ n → n ≤ m → (m = n ∨ n + (S.h : ℤ) ≤ m) →
-      profile P γ (Geometry.explicitRoundedGrid jStar metric) jStar n m +
-          determinantDrift P γ (Geometry.explicitRoundedGrid jStar metric) jStar m ≤ 1 →
-      profile P γ (Geometry.explicitRoundedGrid jStar metric) jStar n (m + Lz) +
-          determinantDrift P γ (Geometry.explicitRoundedGrid jStar metric) jStar (m + Lz) ≤
-        C * (Lz : ℝ) *
-          (profile P γ (Geometry.explicitRoundedGrid jStar metric) jStar n m +
-            determinantDrift P γ (Geometry.explicitRoundedGrid jStar metric) jStar m +
-            (Real.exp ((bigQ d γ : ℝ) *
-              detIncrement P (Geometry.explicitRoundedGrid jStar metric) m (m + Lz)) - 1)) :=
-    run_span_propagation_monotone hd γ P E Ψ K Src hstat hce S jStar hjStar Cprop C hCpropC
-      (fun Lz hLz metric hmetric n m hn hnm hguard hone => by
-        simpa only [add_sub_assoc] using
-          (hprovider P E Ψ K Src hP hstat hunit hce S.h hh Lz hLz jStar hjStar hsrcP
-            metric hmetric n m hn hnm).2.2.2.2.2.2.2 hguard hone)
+  have hspanC : ∀ Lz : ℤ, 1 ≤ Lz → ∀ metric : Mat d, metric.PosDef → ∀ n m : ℤ, (jStar : ℤ) ≤ n →
+    n ≤ m → (m = n ∨ n + (S.h : ℤ) ≤ m) → profile P γ (Geometry.explicitRoundedGrid jStar metric)
+    jStar n m + determinantDrift P γ (Geometry.explicitRoundedGrid jStar metric) jStar m ≤ 1 →
+    profile P γ (Geometry.explicitRoundedGrid jStar metric) jStar n (m + Lz) + determinantDrift P
+    γ (Geometry.explicitRoundedGrid jStar metric) jStar (m + Lz) ≤ C * (Lz : ℝ) * (profile P γ
+    (Geometry.explicitRoundedGrid jStar metric) jStar n m + determinantDrift P γ
+    (Geometry.explicitRoundedGrid jStar metric) jStar m + (Real.exp ((bigQ d γ : ℝ) * detIncrement
+    P (Geometry.explicitRoundedGrid jStar metric) m (m + Lz)) - 1)) :=
+    run_span_propagation_monotone hd γ P E Ψ K Src hstat hce S jStar hjStar Cprop C hCpropC (fun
+    Lz hLz metric hmetric n m hn hnm hguard hone => by
+        simpa only [add_sub_assoc] using (hprovider P E Ψ K Src hP hstat hunit hce S.h hh Lz hLz
+          jStar hjStar hsrcP metric hmetric n m hn hnm).2.2.2.2.2.2.2 hguard hone)
   -- (1) the containment clause
-  have hcontFull : ∀ st : RunState P γ S ε σ B E H jStar n₀, st.i ≤ J →
-      HighContrast.adaptedCell (Geometry.explicitRoundedGrid jStar st.m)
-            (st.n + 2 * (S.L ε σ : ℤ)) ∪
-          HighContrast.adaptedCell (Geometry.explicitRoundedGrid jStar (geometryUpdate ε st.m
-            (explicitCanonicalMetric (adaptedMean P (Geometry.explicitRoundedGrid jStar st.m)
-              (st.n + 2 * (S.L ε σ : ℤ)))))) (st.n + (S.L ε σ : ℤ)) ⊆
-        HighContrast.centeredCube d (2 * (jStar : ℤ)) :=
-    run_state_entry_containment hd γ P E Ψ K Src hstat hce S ε σ B H jStar n₀ J
-      hjStar hεpos hε1 hH4 hh1 hlog3 hcontA
+  have hcontFull : ∀ st : RunState P γ S ε σ B E H jStar n₀, st.i ≤ J → HighContrast.adaptedCell
+    (Geometry.explicitRoundedGrid jStar st.m) (st.n + 2 * (S.L ε σ : ℤ)) ∪
+    HighContrast.adaptedCell (Geometry.explicitRoundedGrid jStar (geometryUpdate ε st.m
+    (explicitCanonicalMetric (adaptedMean P (Geometry.explicitRoundedGrid jStar st.m) (st.n + 2 *
+    (S.L ε σ : ℤ)))))) (st.n + (S.L ε σ : ℤ)) ⊆ HighContrast.centeredCube d (2 * (jStar : ℤ)) :=
+    run_state_entry_containment hd γ P E Ψ K Src hstat hce S ε σ B H jStar n₀ J hjStar hεpos hε1
+    hH4 hh1 hlog3 hcontA
   refine ⟨hcontFull, ?_⟩
   -- (2) the five-way step analysis
   intro st hiJ
@@ -446,8 +419,7 @@ theorem run_step_any {d : ℕ} (hd : 2 ≤ d) (γ : ℝ) (hγ : γ ∈ Set.Ico (
           (adaptedMean P (Geometry.explicitRoundedGrid jStar st.m) st.k) :=
         Annealed.adaptedMean_antitone d hd P γ E Ψ K Src hstat hce jStar hjStar st.m st.hm
           st.k (st.n + 2 * (S.L ε σ : ℤ)) st.hk
-          (by have h1 := st.hkn; have h2 : (0 : ℤ) ≤ (S.L ε σ : ℤ) := Int.natCast_nonneg _;
-              omega)
+          (by have h1 := st.hkn; have h2 : (0 : ℤ) ≤ (S.L ε σ : ℤ) := Int.natCast_nonneg _; omega)
       obtain ⟨st', -, -, -, hi', hg'⟩ := run_step_change hd γ hγ P E Ψ K Src hP hstat hunit hce
         S ε σ B hε hσ H jStar hjStar n₀ a c C w hC hCd ha1 ha hw hcc hh1 hL1 hwh
         (le_trans hcomp (min_le_left _ _)) st st.hlt hsmall3 heq hfar hbr₁ hbr₂ hmono honeP

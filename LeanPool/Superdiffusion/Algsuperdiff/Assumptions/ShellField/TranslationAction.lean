@@ -51,7 +51,7 @@ def valuePath (j : ShellField d) : C(Vec d, Mat d) :=
   j.1.1
 
 theorem continuous_valuePath : Continuous (valuePath (d := d)) :=
-  continuous_subtype_val.fst
+  continuous_subtypeVal.fst
 
 theorem measurable_valuePath : Measurable (valuePath (d := d)) :=
   continuous_valuePath.measurable

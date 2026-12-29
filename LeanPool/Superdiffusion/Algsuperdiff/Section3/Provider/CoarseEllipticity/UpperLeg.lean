@@ -1184,74 +1184,44 @@ dimension-only constant is selected before the model and every scale; the
 small-scale branch is handled above, while the large-scale branch constructs
 the twelve-lane per-descendant split and aggregates all finite and infinite
 exponents. -/
-theorem superposedFlux_coarse_ellipticity_upper_leg (d : ℕ) :
-    ∃ Cup : ℝ, 0 < Cup ∧
-      ∀ (M : ABKModel d) (m : ℤ)
-        (E : {E : ℝ // 1 ≤ E}),
+theorem superposedFlux_coarse_ellipticity_upper_leg (d : ℕ) : ∃ Cup : ℝ, 0 < Cup ∧
+      ∀ (M : ABKModel d) (m : ℤ) (E : {E : ℝ // 1 ≤ E}),
         Algsuperdiff.Frozen.Section3.inductionState M (m - 1) E →
         ∀ sigma : ℝ, sigma ∈ Set.Ioc 0 (1 / 2) →
           max (Real.exp (Cup / sigma)) (Disorder.cstar M)⁻¹ ≤ (E : ℝ) →
           (E : ℝ) ≤ M.gamma ^ (-(1 / 5 : ℝ)) →
-          ∀ q : CoarseEllipticityExponent,
-            ∀ s : ℝ,
-              ∀ hsWindow : s ∈ Set.Icc
-                (M.gamma / 2 +
-                  Real.exp
-                    (-(Cup⁻¹ * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹))) 1,
+          ∀ q : CoarseEllipticityExponent, ∀ s : ℝ, ∀ hsWindow : s ∈ Set.Icc (M.gamma / 2 +
+                  Real.exp (-(Cup⁻¹ * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹))) 1,
               Probability.IsDeterministicShiftTwoTermOneSidedOrlicz
                 (Cutoff.cutoffSampleLaw M).toMeasure
                 (HCPolySupport.IndependentSums.gammaSigma 1)
-                (HCPolySupport.IndependentSums.gammaSigma
-                  ((1 - sigma) / 3))
+                (HCPolySupport.IndependentSums.gammaSigma ((1 - sigma) / 3))
                 (fun omega =>
-                  Observable.cutoffUpperEllipticity
-                      M m m s
-                      (by
-                        exact
-                          (add_pos
-                            (div_pos M.shellPrefix.gamma_pos (by norm_num))
-                          (Real.exp_pos
-                            (-(Cup⁻¹ * ((E : ℝ)⁻¹) ^ 2 *
+                  Observable.cutoffUpperEllipticity M m m s (by
+                        exact (add_pos (div_pos M.shellPrefix.gamma_pos (by norm_num))
+                          (Real.exp_pos (-(Cup⁻¹ * ((E : ℝ)⁻¹) ^ 2 *
                                 M.gamma⁻¹)))).trans_le hsWindow.1)
                       q omega *
                     (Annealed.sigmaBar M (m - 1) : ℝ)⁻¹)
                 Cup
-                (Cup * (Disorder.cstar M)⁻¹ * s * M.gamma *
-                  (2 * s - M.gamma)⁻¹ ^ 3)
-                (Real.exp
-                  (-(Cup⁻¹ * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹))) := by
-  let previousLaneOutput : ℝ := max
-    (goodHeadTunedOutputConst d)
-    (max
+                (Cup * (Disorder.cstar M)⁻¹ * s * M.gamma * (2 * s - M.gamma)⁻¹ ^ 3)
+                (Real.exp (-(Cup⁻¹ * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹))) := by
+  let previousLaneOutput : ℝ := max (goodHeadTunedOutputConst d) (max
       (probeSharpBandMeanTunedOutputConst d)
-      (max
-        (probeSharpDeepBandTailTunedOutputConst d)
-        (max
+      (max (probeSharpDeepBandTailTunedOutputConst d) (max
           (probeSharpCollarBaseTunedOutputConst d)
-          (max
-            (collarHeadTunedPerDescendantOutputConst d)
-            (max
+          (max (collarHeadTunedPerDescendantOutputConst d) (max
               (collarAfterBandTunedOutputConst d)
-              (max
-                (probeSharpWaveTailTunedOutputConst d)
-                (max
+              (max (probeSharpWaveTailTunedOutputConst d) (max
                   (Provider.Multiscale.probeSharpGoodBaseConst d)
-                  (max
-                    (collarBandMeanTunedOutputConst d)
+                  (max (collarBandMeanTunedOutputConst d)
                     (collarDeepTailTunedOutputConst d)))))))))
-  let laneOutput : ℝ := max previousLaneOutput (max
-    (probeSharpAfterBandTunedOutputConst d)
+  let laneOutput : ℝ := max previousLaneOutput (max (probeSharpAfterBandTunedOutputConst d)
     (probeSharpCollarWaveTailTunedOutputConst d))
-  let Clane : ℝ :=
-    max 4 (max
-      (directSmallUpperMassConst d)
-      (max
-        (profileAuxiliaryConst d)
-        (max
+  let Clane : ℝ := max 4 (max (directSmallUpperMassConst d) (max (profileAuxiliaryConst d) (max
           (collarBandMeanDepthThreshold d)
           laneOutput)))
-  let Cblock : ℝ :=
-    (12 + 12 * HCPolySupport.IndependentSums.gammaTriangleConst 1) * Clane
+  let Cblock : ℝ := (12 + 12 * HCPolySupport.IndependentSums.gammaTriangleConst 1) * Clane
   let Cmerge : ℝ := coarseEllipticityUpperMergeConst d
   let Cup : ℝ := Cblock * Cmerge
   obtain ⟨hlanePos, hlaneBlock, hblockPos, hmergeOne, hblockCup, hfour, hgoodHeadOutput,
@@ -1282,8 +1252,7 @@ theorem superposedFlux_coarse_ellipticity_upper_leg (d : ℕ) :
     let : NeZero d := ⟨by omega⟩
     have hsigma0 : 0 < sigma := hsigma.1
     have hsigmaHalf : sigma ≤ 1 / 2 := hsigma.2
-    have hgamma : M.gamma ≤ (E : ℝ) ^ (-5 : ℤ) :=
-      gamma_le_zpow_neg_five_of_frozenGate
+    have hgamma : M.gamma ≤ (E : ℝ) ^ (-5 : ℤ) := gamma_le_zpow_neg_five_of_frozenGate
         E.property M.shellPrefix.gamma_pos hE2
     have hX : Cup ≤ (E : ℝ)⁻¹ ^ 2 * M.gamma⁻¹ := by
       exact outputConst_le_invSq_mul_gammaInv_of_gate
@@ -1329,14 +1298,10 @@ theorem superposedFlux_coarse_ellipticity_upper_leg (d : ℕ) :
     have hperDescendant :
       ∀ (k : ℕ) (R : TriadicCube d),
         R ∈ descendantsAtScale (originCube d m) (m - 1 - (k : ℤ)) →
-          ∃ Uone Uexp : Cutoff.CutoffSample d → ℝ,
-            (∀ omega, 0 ≤ Uone omega) ∧
-            Measurable Uone ∧
+          ∃ Uone Uexp : Cutoff.CutoffSample d → ℝ, (∀ omega, 0 ≤ Uone omega) ∧ Measurable Uone ∧
             (∀ omega, 0 ≤ Uexp omega) ∧
             Measurable Uexp ∧
-            (∀ omega,
-              cutoffBBlockFamily
-                  M m (Annealed.sigmaBar M (m - 1) : ℝ)⁻¹ R omega ≤
+            (∀ omega, cutoffBBlockFamily M m (Annealed.sigmaBar M (m - 1) : ℝ)⁻¹ R omega ≤
                 Cblock + Uone omega + Uexp omega) ∧
             HCPolySupport.IndependentSums.IsBigOWith
               (Cutoff.cutoffSampleLaw M).toMeasure

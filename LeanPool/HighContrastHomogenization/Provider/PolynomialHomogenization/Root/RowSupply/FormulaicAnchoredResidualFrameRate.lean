@@ -51,17 +51,14 @@ theorem RowRetainingPrintOrderGoodScale.exists_formulaicAnchoredResidualFrameRes
     {U : Set (Vec d)} {rho Rad r Cflux : ℝ}
     (system : EnlargedMarginRuledTriadicWhitneySystem U rho Rad)
     (hU : IsOpenBoundedConvexDomain U) (hRad : 0 < Rad)
-    (hGauge : U ⊆ {z : Vec d |
-      vecNormSq z ≤ specBound (symmPart abar)⁻¹})
+    (hGauge : U ⊆ {z : Vec d | vecNormSq z ≤ specBound (symmPart abar)⁻¹})
     (hresponseOrder : responseWindowOrder g < r)
     (hrateOrder : kappaRate ≤ r)
     (hCflux : 0 ≤ Cflux)
     (aObs : system.CellIndex → Book.Ch03.CoeffFamily d)
-    (hObs : ∀ i,
-      ((aObs i).coeffOn (ruledObservationCube system i)).toCoeffField
+    (hObs : ∀ i, ((aObs i).coeffOn (ruledObservationCube system i)).toCoeffField
         =ᵐ[volumeMeasureOn (openCubeSet (ruledObservationCube system i))]
-      fun y ↦ affineCoefficient (matSqrt (symmPart abar))
-        (isUnit_det_matSqrt hS)
+      fun y ↦ affineCoefficient (matSqrt (symmPart abar)) (isUnit_det_matSqrt hS)
         (fun z ↦ scaledCoeff epsilon a z - skewPart abar)
         (y + ruledObservationCenter system i)) :
     ∃ (N G J : ℕ) (lambda deltaScaled : ℝ)
@@ -72,92 +69,66 @@ theorem RowRetainingPrintOrderGoodScale.exists_formulaicAnchoredResidualFrameRes
       aScaled = Quenched.physicalScaleCoefficient N a ∧
       deltaScaled = triadicallyScaledRowAmplitude h.delta
         (h.activationScale a) N (2 * kappaRate) ∧
-      witnessEccentricity (symmPart abar) * Real.sqrt d ≤
-          (3 : ℝ) ^ (G : ℤ) ∧
-      (3 : ℝ) ^ (G : ℤ) ≤
-          1 + 3 * (witnessEccentricity (symmPart abar) * Real.sqrt d) ∧
+      witnessEccentricity (symmPart abar) * Real.sqrt d ≤ (3 : ℝ) ^ (G : ℤ) ∧
+      (3 : ℝ) ^ (G : ℤ) ≤ 1 + 3 * (witnessEccentricity (symmPart abar) * Real.sqrt d) ∧
       L = Certificate.formulaicNormalizedReferenceTailShift d
-          (responseWindowOrder g) (Certificate.printRowOrder g)
-            (2 * kappaRate) G ∧
-      (L : ℝ) < max 0 (Real.logb 3
-          (Certificate.shiftedTailAbsorptionPrefactor d
-            (responseWindowOrder g) (Certificate.printRowOrder g) G) /
-              (2 * kappaRate)) + 1 ∧
+          (responseWindowOrder g) (Certificate.printRowOrder g) (2 * kappaRate) G ∧
+      (L : ℝ) < max 0 (Real.logb 3 (Certificate.shiftedTailAbsorptionPrefactor d
+            (responseWindowOrder g) (Certificate.printRowOrder g) G) / (2 * kappaRate)) + 1 ∧
       2 * Rad ≤ (3 : ℝ) ^ (J : ℤ) ∧
       (3 : ℝ) ^ (J : ℤ) ≤ 1 + 3 * (2 * Rad) ∧
       M = max (max (L : ℤ) ((J : ℤ) + 1)) 1 ∧
-      Kframe =
-        Cflux * r⁻¹ *
-          Book.Ch03.constantCoeffMatrixNormHalf
+      Kframe = Cflux * r⁻¹ * Book.Ch03.constantCoeffMatrixNormHalf
             (identityConstantCoeffMatrix d) *
           responseOneFromTwoGapFactor (responseWindowOrder g) r *
-          Real.sqrt
-            (observationFillingCoefficient d lambda abar *
-              (Book.Ch02.geometricDiscount
+          Real.sqrt (observationFillingCoefficient d lambda abar * (Book.Ch02.geometricDiscount
                 (1 - 2 * responseWindowOrder g) 1)⁻¹) *
-          Real.rpow (3 : ℝ)
-            ((r - kappaRate) * (M : ℝ) + kappaRate * (L : ℝ) - r) *
+          Real.rpow (3 : ℝ) ((r - kappaRate) * (M : ℝ) + kappaRate * (L : ℝ) - r) *
           Real.sqrt h.delta ∧
-      (∀ Q : TriadicCube d,
-        (aRef.coeffOn Q).toCoeffField =
+      (∀ Q : TriadicCube d, (aRef.coeffOn Q).toCoeffField =
           affineCoefficient (Selection.normalizedRoot (symmPart abar))
-            ((Matrix.isUnit_iff_isUnit_det _).mp
-              (normalizedRoot_posDef_of_posDef hS).isUnit)
+            ((Matrix.isUnit_iff_isUnit_det _).mp (normalizedRoot_posDef_of_posDef hS).isUnit)
             ⇑(normalizedCenteredCoeff aScaled abar hS).1) ∧
       ScalarIdentityPowerTail aRef (responseWindowOrder g)
         (Real.sqrt deltaScaled) kappaRate ((3 : ℝ) ^ (L : ℤ)) ∧
       (L : ℤ) ≤ M ∧
       (∀ i, (ruledObservationCube system i).scale ≤ M) ∧
-      (∀ i, responseBound i =
-        Real.sqrt
-          (observationFillingCoefficient d lambda abar *
-              (Book.Ch02.geometricDiscount
-                (1 - 2 * responseWindowOrder g) 1)⁻¹) *
-          Real.rpow (3 : ℝ)
-            (responseWindowOrder g *
-              ((M : ℝ) -
+      (∀ i, responseBound i = Real.sqrt (observationFillingCoefficient d lambda abar *
+              (Book.Ch02.geometricDiscount (1 - 2 * responseWindowOrder g) 1)⁻¹) *
+          Real.rpow (3 : ℝ) (responseWindowOrder g * ((M : ℝ) -
                 (((ruledObservationCube system i).scale : ℤ) : ℝ))) *
           Real.sqrt deltaScaled *
-          Real.rpow (3 : ℝ)
-            (-kappaRate * ((M : ℝ) - (L : ℝ)))) ∧
-      (∀ i,
-        Book.Ch02.HomogenizationErrorOnCube
+          Real.rpow (3 : ℝ) (-kappaRate * ((M : ℝ) - (L : ℝ)))) ∧
+      (∀ i, Book.Ch02.HomogenizationErrorOnCube
             (ruledObservationCube system i) (responseWindowOrder g)
             .infinity (.finite 2) (aObs i)
               (identityConstantCoeffMatrix d).matrix ≤ responseBound i) ∧
       PhysicalFluxEpsilonFrameBound system (responseWindowOrder g) r Cflux
         responseBound epsilon x kappaRate Kframe := by
   obtain ⟨N, G, lambda, deltaScaled, aScaled, aRef, L, hlambda,
-    hlambdaRange, haScaled, hdeltaScaled, hG, hGupper, hLeq, hLupper,
-      haRef, hTail⟩ :=
+    hlambdaRange, haScaled, hdeltaScaled, hG, hGupper, hLeq, hLupper, haRef, hTail⟩ :=
     h.exists_formulaicScaledResponseWindowTail hS hg hkappa hx hepsilon hscale
   have hscaledCoeff : scaledCoeff lambda aScaled =ᵐ[volume]
       scaledCoeff epsilon a := by
     rw [hlambda, haScaled]
     exact scaledCoeff_mul_pow_physicalScaleCoeff_ae hepsilon N a
-  have hObsScaled : ∀ i,
-      ((aObs i).coeffOn (ruledObservationCube system i)).toCoeffField
+  have hObsScaled : ∀ i, ((aObs i).coeffOn (ruledObservationCube system i)).toCoeffField
         =ᵐ[volumeMeasureOn (openCubeSet (ruledObservationCube system i))]
-      fun y ↦ affineCoefficient (matSqrt (symmPart abar))
-        (isUnit_det_matSqrt hS)
+      fun y ↦ affineCoefficient (matSqrt (symmPart abar)) (isUnit_det_matSqrt hS)
         (fun z ↦ scaledCoeff lambda aScaled z - skewPart abar)
         (y + ruledObservationCenter system i) := fun i ↦
-    (hObs i).trans
-      (affineTranslatedCenteredCoeff_congr_ae (matSqrt (symmPart abar))
+    (hObs i).trans (affineTranslatedCenteredCoeff_congr_ae (matSqrt (symmPart abar))
         (isUnit_det_matSqrt hS) (skewPart abar) hscaledCoeff
         (ruledObservationCenter system i)
         (openCubeSet (ruledObservationCube system i))).symm
-  have haRefLocal : ∀ R : TriadicCube d,
-      (aRef.coeffOn R).toCoeffField =
+  have haRefLocal : ∀ R : TriadicCube d, (aRef.coeffOn R).toCoeffField =
         affineCoefficient (Selection.normalizedRoot (symmPart abar))
-          ((Matrix.isUnit_iff_isUnit_det _).mp
-            (normalizedRoot_posDef_of_posDef hS).isUnit)
+          ((Matrix.isUnit_iff_isUnit_det _).mp (normalizedRoot_posDef_of_posDef hS).isUnit)
           ((normalizedCenteredCoeff aScaled abar hS).coeffOn
             (Response.adaptedDomain (normalizedRoot_posDef_of_posDef hS) 0)).toCoeffField := by
     intro R
     simpa only [CoeffSpace.coeffOn_toCoeffField] using haRef R
-  obtain ⟨J, hJ, hJupper⟩ :=
-    Entry.exists_pow_three_bracket (x := 2 * Rad) (by positivity)
+  obtain ⟨J, hJ, hJupper⟩ := Entry.exists_pow_three_bracket (x := 2 * Rad) (by positivity)
   have hcellScale : ∀ i : system.CellIndex, system.scale i ≤ (J : ℤ) := by
     intro i
     apply (zpow_le_zpow_iff_right₀ (by norm_num : (1 : ℝ) < 3)).mp
@@ -172,23 +143,19 @@ theorem RowRetainingPrintOrderGoodScale.exists_formulaicAnchoredResidualFrameRes
     rw [hobs]
     exact (add_le_add_left (hcellScale i) 1).trans
       ((le_max_right (L : ℤ) ((J : ℤ) + 1)).trans hnM)
-  have hEnclose : ∀ i,
-      adaptedCellTranslate (epsilonAffineGrid lambda abar)
+  have hEnclose : ∀ i, adaptedCellTranslate (epsilonAffineGrid lambda abar)
           (ruledObservationCube system i).scale
-          (lambda⁻¹ • matVecMul (matSqrt (symmPart abar))
-              (ruledObservationCenter system i) +
+          (lambda⁻¹ • matVecMul (matSqrt (symmPart abar)) (ruledObservationCenter system i) +
             adaptedCellCenter (epsilonAffineGrid lambda abar)
               (ruledObservationCube system i).scale 0) ⊆
         adaptedCell (Selection.normalizedRoot (symmPart abar)) M := by
     intro i
     exact (residualObservationTarget_subset_matImage system abar i).trans hparent
   have hsData := midpointResponseOrder_margins hg
-  let responseBound : system.CellIndex → ℝ := fun i ↦
-    Real.sqrt
+  let responseBound : system.CellIndex → ℝ := fun i ↦ Real.sqrt
       (observationParentConvolutionFactor d (responseWindowOrder g)
           lambda abar M (ruledObservationCube system i).scale *
-        (Real.sqrt deltaScaled *
-          (((3 : ℝ) ^ M) / ((3 : ℝ) ^ (L : ℤ))) ^ (-kappaRate)) ^ 2)
+        (Real.sqrt deltaScaled * (((3 : ℝ) ^ M) / ((3 : ℝ) ^ (L : ℤ))) ^ (-kappaRate)) ^ 2)
   have hfixed : ∀ i,
       Book.Ch02.HomogenizationErrorOnCube
           (ruledObservationCube system i) (responseWindowOrder g)
@@ -214,9 +181,7 @@ theorem RowRetainingPrintOrderGoodScale.exists_formulaicAnchoredResidualFrameRes
           (observationFillingCoefficient d lambda abar *
             (Book.Ch02.geometricDiscount
               (1 - 2 * responseWindowOrder g) 1)⁻¹) *
-        Real.rpow (3 : ℝ)
-          (responseWindowOrder g *
-            ((M : ℝ) -
+        Real.rpow (3 : ℝ) (responseWindowOrder g * ((M : ℝ) -
               (((ruledObservationCube system i).scale : ℤ) : ℝ))) *
         Real.sqrt deltaScaled *
         Real.rpow (3 : ℝ)

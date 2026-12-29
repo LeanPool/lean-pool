@@ -234,7 +234,7 @@ private theorem memLp_comp_measurableEquiv {alpha beta : Type*}
     (he : MeasurePreserving (fun x => e x) mu nu) {p : ℝ≥0∞} (hp0 : p ≠ 0)
     (hpt : p ≠ ∞) {f : beta → E} (hf : MemLp f p nu) :
     MemLp (fun x => f (e x)) p mu := by
-  rw [memLp_iff, ← eLpNorm_comp_measurableEquiv e he hp0 hpt f]
+  rw [memLp_iff_eLpNorm_of_ne_zero hp0, ← eLpNorm_comp_measurableEquiv e he hp0 hpt f]
   exact hf.eLpNorm_lt_top
 
 omit [NormedSpace ℝ E] in

@@ -106,7 +106,7 @@ theorem measurable_upperGradPartialSum (n : ℤ) (y : Vec d) (q : ℕ) :
   Finset.measurable_sum _ fun _ _ =>
     (Section4.Support.measurable_shellW1InfGradNorm n).comp
       ((ShellField.measurable_translate y).comp
-        ((measurable_pi_apply _).comp measurable_subtype_coe))
+        ((measurable_pi_apply _).comp measurable_subtypeVal))
 
 /-! ## 2. The two bounded-partial-sum conditions -/
 
@@ -175,7 +175,7 @@ theorem measurable_sharpGradientGauge (ell n : ℤ) :
     Measurable (sharpGradientGauge (d := d) ell n) :=
   measurable_const.mul
     ((Algsuperdiff.Section3.Provider.Stream.measurable_largeCubeDerivGauge ell n).comp
-      ((measurable_pi_apply n).comp measurable_subtype_coe))
+      ((measurable_pi_apply n).comp measurable_subtypeVal))
 
 /-- The sharp two-sided shell estimate with polynomial power one. -/
 def SharpTailBounded (gamma : ℝ) (C : ℕ) (omega : CutoffSample d) : Prop :=
@@ -204,7 +204,7 @@ theorem measurableSet_sharpTailBounded (gamma : ℝ) (C : ℕ) :
   exact MeasurableSet.iInter fun n => MeasurableSet.iInter fun ell =>
     (measurableSet_le
       ((measurable_localCubeControl ell).comp
-        ((measurable_pi_apply n).comp measurable_subtype_coe)) measurable_const).inter
+        ((measurable_pi_apply n).comp measurable_subtypeVal)) measurable_const).inter
       (measurableSet_le (measurable_sharpGradientGauge ell n) measurable_const)
 
 theorem measurableSet_sharpTailGood (gamma : ℝ) :

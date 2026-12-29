@@ -123,7 +123,7 @@ theorem measurable_lambdaAnnulusAtom (M : ABKModel d) (k : ℤ) (z : Vec d) :
 
 private theorem measurable_shellAt (k : ℤ) :
     Measurable fun omega : Cutoff.CutoffSample d => omega.1 k :=
-  (measurable_pi_apply k).comp measurable_subtype_coe
+  (measurable_pi_apply k).comp measurable_subtypeVal
 
 /-- The event `𝒢₀(m)` of `d.good.event.for.lambda`:
 

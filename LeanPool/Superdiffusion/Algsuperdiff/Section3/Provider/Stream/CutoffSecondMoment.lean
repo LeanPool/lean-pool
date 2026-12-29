@@ -247,7 +247,7 @@ theorem integral_cutoffSampleLaw_comp_val (M : ABKModel d) {f : ShellSeq d → �
     ∫ omega : CutoffSample d, f omega.1 ∂(cutoffSampleLaw M).toMeasure =
       ∫ omega : ShellSeq d, f omega ∂M.P.toMeasure := by
   conv_rhs => rw [← map_cutoffSampleLaw_val M]
-  exact (integral_map measurable_subtype_coe.aemeasurable
+  exact (integral_map measurable_subtypeVal.aemeasurable
     hf.aestronglyMeasurable).symm
 
 /-! ## The lower-infinite limit -/
@@ -430,7 +430,7 @@ theorem integral_frobeniusMass_cutoff (M : ABKModel d) (m : ℤ) (x : Vec d) :
       have := measurable_frobeniusMass_finsetSum (d := d)
         (Finset.Ioc (m - (q : ℤ)) m) x
       simpa only [hrewrite] using this
-    exact (hbase.comp measurable_subtype_coe).aestronglyMeasurable
+    exact (hbase.comp measurable_subtypeVal).aestronglyMeasurable
   have hdct : Tendsto
       (fun q : ℕ => ∫ omega : CutoffSample d,
         matrixFrobeniusNormSq (finiteLowerCutoff m q omega.1 x)

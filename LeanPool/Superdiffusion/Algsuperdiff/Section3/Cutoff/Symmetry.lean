@@ -203,7 +203,7 @@ theorem translateCutoffSample_val (z : Vec d) (omega : CutoffSample d) :
 theorem measurable_translateCutoffSample (z : Vec d) :
     Measurable (translateCutoffSample (d := d) z) := by
   apply Measurable.subtype_mk
-  exact (ShellField.measurable_translateSequence z).comp measurable_subtype_coe
+  exact (ShellField.measurable_translateSequence z).comp measurable_subtypeVal
 
 private theorem translateSequence_add (z w : Vec d) (omega : ShellSeq d) :
     ShellField.translateSequence z (ShellField.translateSequence w omega) =
@@ -278,7 +278,7 @@ theorem map_translateCutoffSample_cutoffSampleLaw (M : ABKModel d) (z : Vec d) :
         (measurableSet_lowerTailGoodSet d) M.P.toMeasure u)
   rw [hcomap]
   have ht_image : MeasurableSet ((Subtype.val : CutoffSample d → ShellSeq d) '' t) :=
-    ((MeasurableEmbedding.subtype_coe (measurableSet_lowerTailGoodSet d)).measurableSet_image).2 ht
+    ((MeasurableEmbedding.subtypeVal (measurableSet_lowerTailGoodSet d)).measurableSet_image).2 ht
   calc
     M.P.toMeasure ((Subtype.val : CutoffSample d → ShellSeq d) ''
         (translateCutoffSample z ⁻¹' t)) =
@@ -332,7 +332,7 @@ theorem negateCutoffSample_involutive (omega : CutoffSample d) :
 theorem measurable_negateCutoffSample :
     Measurable (negateCutoffSample (d := d)) := by
   apply Measurable.subtype_mk
-  exact ShellField.measurable_negateSequence.comp measurable_subtype_coe
+  exact ShellField.measurable_negateSequence.comp measurable_subtypeVal
 
 private theorem negateCutoffSample_preimage_image (t : Set (CutoffSample d)) :
     (Subtype.val : CutoffSample d → ShellSeq d) ''
@@ -370,7 +370,7 @@ theorem map_negateCutoffSample_cutoffSampleLaw (M : ABKModel d) :
         (measurableSet_lowerTailGoodSet d) M.P.toMeasure u)
   rw [hcomap]
   have ht_image : MeasurableSet ((Subtype.val : CutoffSample d → ShellSeq d) '' t) :=
-    ((MeasurableEmbedding.subtype_coe (measurableSet_lowerTailGoodSet d)).measurableSet_image).2 ht
+    ((MeasurableEmbedding.subtypeVal (measurableSet_lowerTailGoodSet d)).measurableSet_image).2 ht
   have hJ3 := congrArg ProbabilityMeasure.toMeasure M.J3.negation
   change Measure.map ShellField.negateSequence M.P.toMeasure = M.P.toMeasure at hJ3
   calc
@@ -595,7 +595,7 @@ theorem rotateCutoffSample_val (R : Mat d) (hR : IsSignedPermutationMatrix R)
 theorem measurable_rotateCutoffSample (R : Mat d) (hR : IsSignedPermutationMatrix R) :
     Measurable (rotateCutoffSample (d := d) R hR) := by
   apply Measurable.subtype_mk
-  exact (ShellField.measurable_rotateSequence R hR).comp measurable_subtype_coe
+  exact (ShellField.measurable_rotateSequence R hR).comp measurable_subtypeVal
 
 private theorem matVecMul_one_local (x : Vec d) :
     matVecMul (1 : Mat d) x = x := by
@@ -710,7 +710,7 @@ theorem map_rotateCutoffSample_cutoffSampleLaw (M : ABKModel d)
         (measurableSet_lowerTailGoodSet d) M.P.toMeasure u)
   rw [hcomap]
   have ht_image : MeasurableSet ((Subtype.val : CutoffSample d → ShellSeq d) '' t) :=
-    ((MeasurableEmbedding.subtype_coe (measurableSet_lowerTailGoodSet d)).measurableSet_image).2 ht
+    ((MeasurableEmbedding.subtypeVal (measurableSet_lowerTailGoodSet d)).measurableSet_image).2 ht
   have hJ3 := congrArg ProbabilityMeasure.toMeasure (M.J3.hyperoctahedral R hR)
   change Measure.map (ShellField.rotateSequence R hR) M.P.toMeasure = M.P.toMeasure at hJ3
   calc

@@ -210,7 +210,7 @@ theorem measurable_sourceOptimizerStateReadout_local {U : Book.Ch02.Domain d}
               ⟨i', j', φ, hcont, hcpt, hsupp, t, ht, rfl⟩
           exact hentry.comp
             ((Source.Coarse.measurable_coarseToRegular_smoothLocal (U : Set (Vec d))
-              hUopen.measurableSet).comp measurable_subtype_coe)
+              hUopen.measurableSet).comp measurable_subtypeVal)
         exact measurable_integral_weighted_optimizerBlockState hUopen hUfin hvol
           (A := fun x : cover (some k) =>
             Source.Coarse.coarseToRegular (x : Source.Coarse.Carrier d))

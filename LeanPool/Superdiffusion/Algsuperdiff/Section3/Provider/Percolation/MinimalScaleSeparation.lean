@@ -175,7 +175,7 @@ private theorem exp_neg_three_rpow_le_geom {alpha : ℝ} (halpha : 0 < alpha) (j
           Real.log 3 * (alpha * (k : ℝ)))) := Real.exp_le_exp.2 (by linarith)
     _ = Real.exp (-(3 : ℝ) ^ (alpha * (j : ℝ))) *
           Real.exp (-(alpha * Real.log 3)) ^ k := by
-        rw [← Real.exp_nat_mul, ← Real.exp_add]
+        rw [← Real.exp_natCast_mul, ← Real.exp_add]
         congr 1
         ring
 

@@ -117,7 +117,7 @@ theorem isSourceLocalRandomVariable_Mu_cubeSet {d : ℕ}
                 ⟨i', j', φ, hφ_cont, hφ_compact, hφ_support, t, ht, rfl⟩
             exact hentry_smooth.comp
               ((Source.Coarse.measurable_coarseToRegular_smoothLocal
-                (cubeSet Q) (measurableSet_cubeSet Q)).comp measurable_subtype_coe)
+                (cubeSet Q) (measurableSet_cubeSet Q)).comp measurable_subtypeVal)
           simpa [f] using
             measurable_Mu_comp_aeeSlice_of_measurable_entryTest Q
               (A := fun x : cover (some k) =>

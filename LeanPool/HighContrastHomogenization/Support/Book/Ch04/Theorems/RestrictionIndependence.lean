@@ -153,19 +153,19 @@ theorem iIndepFun_descendantsAtScaleScaleColorClass_of_restrictionUnitRangeDepen
     {X : ∀ R, RegCoeffField d → β R}
     (hP : RestrictionUnitRangeDependentLaw P)
     (hX : ∀ R,
-      IsRestrictionLocalRandomVariable (cubeSet R.1) (measurableSet_cubeSet R.1) (X R)) :
+      IsRestrictionLocalRandomVariable (cubeSet R.val) (measurableSet_cubeSet R.val) (X R)) :
     ProbabilityTheory.iIndepFun X P := by
   classical
   let I : Type := {R : TriadicCube d // R ∈ descendantsAtScaleScaleColorClass Q k c}
-  let U : I → Set (Vec d) := fun R => cubeSet R.1
-  have hU : ∀ R : I, MeasurableSet (U R) := fun R => measurableSet_cubeSet R.1
+  let U : I → Set (Vec d) := fun R => cubeSet R.val
+  have hU : ∀ R : I, MeasurableSet (U R) := fun R => measurableSet_cubeSet R.val
   have hXU : ∀ R : I, IsRestrictionLocalRandomVariable (U R) (hU R) (X R) := by
     intro R
     simpa [I, U] using hX R
   have hsep : Pairwise fun R S : I => AreUnitSeparated (U R) (U S) := by
     intro R S hRS x y hx hy
     exact one_le_dist_of_ne_of_mem_descendantsAtScaleScaleColorClass
-      (hR := R.2) (hS := S.2)
+      (hR := R.property) (hS := S.property)
       (hneq := by
         intro h
         apply hRS

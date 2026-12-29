@@ -547,7 +547,7 @@ private theorem exists_reflected_source_row_setup
           · simp [hji]
         rw [hs]
         exact PiLp.norm_single (2 : ℝ≥0∞) (fun _ : Fin d ↦ ℝ) i (FR x)
-    rw [memLp_iff, hnorm]
+    rw [memLp_iff_eLpNorm_of_isFiniteMeasure, hnorm]
     exact hFRq.eLpNorm_lt_top
   have hbnorm : eLpNorm (hilbertifyVecField b) q.exponent
       (normalizedCubeMeasure (originCube d (m + 1))) =
@@ -1297,12 +1297,10 @@ private theorem scalar_single_hilbert_memLp_and_norm
   have hmeas : AEStronglyMeasurable (fun x ↦ HilbertVec.ofVec (Pi.single i (f x))) μ := by
     change AEStronglyMeasurable (L ∘ f) μ
     exact L.continuous.comp_aestronglyMeasurable hf.aestronglyMeasurable
-  have henorm : eLpNorm (fun x ↦ HilbertVec.ofVec (Pi.single i (f x))) p μ =
-      eLpNorm f p μ := by
-    apply eLpNorm_congr_norm_ae hmeas hf.aestronglyMeasurable
-    apply ae_of_all; intro x
-    exact PiLp.norm_single (2 : ℝ≥0∞) (fun _ : Fin d ↦ ℝ) i (f x)
-  exact ⟨by rw [memLp_iff, henorm]; exact hf.eLpNorm_lt_top, henorm⟩
+  have hnorm : ∀ᵐ x ∂μ, ‖HilbertVec.ofVec (Pi.single i (f x))‖ = ‖f x‖ :=
+    ae_of_all _ fun x ↦ PiLp.norm_single (2 : ℝ≥0∞) (fun _ : Fin d ↦ ℝ) i (f x)
+  exact ⟨hf.congr_norm hmeas (hnorm.mono fun _ hx ↦ hx.symm),
+    eLpNorm_congr_norm_ae hmeas hf.aestronglyMeasurable hnorm⟩
 
 private theorem localized_Hterm_raw_bound
     {d : ℕ} (Q : TriadicCube d) (q : FiniteLpExponent) (i : Fin d)
@@ -2472,39 +2470,32 @@ private theorem row_eLpNorm_of_raw_term_bounds
     rw [← ENNReal.ofReal_toReal q.lt_top.ne]
     apply INTERNAL.eLpNorm_le_of_truncated_cross_bound hqreal hRtwo.aestronglyMeasurable
     exact source_hessian_row_htrunc_of_raw_term_bounds q Hsrc i hKtop hterms
-  refine ⟨lt_of_le_of_lt hbound hKtop.lt_top, ?_⟩
+  refine ⟨memLp_iff_eLpNorm_of_isFiniteMeasure.mpr (hbound.trans_lt hKtop.lt_top), ?_⟩
   simpa only [R] using hbound
 
-private theorem source_hessian_row_raw_term_package
-    {d : ℕ} [NeZero d] {q : FiniteLpExponent}
-    (hq : q.exponent.toReal < 2) :
-    ∃ Crow : ℝ≥0∞, Crow < ∞ ∧ ∀ (m : ℤ) (F : Vec d → ℝ),
+private theorem source_hessian_row_raw_term_package {d : ℕ} [NeZero d] {q : FiniteLpExponent}
+    (hq : q.exponent.toReal < 2) : ∃ Crow : ℝ≥0∞, Crow < ∞ ∧ ∀ (m : ℤ) (F : Vec d → ℝ),
       MemLp F 2 (normalizedCubeMeasure (originCube d m)) →
       MemLp F q.exponent (normalizedCubeMeasure (originCube d m)) →
       ∀ (u : H10Function (openCubeSet (originCube d m))),
       CubeDirichletWeakPoissonProblem (originCube d m) u F →
       ∀ (H : HasWeakHessianOn (openCubeSet (originCube d m)) u.toH1Function)
-      (i : Fin d),
-        MemLp (fun x ↦ HilbertVec.ofVec (fun j ↦ H.hess i j x)) q.exponent
+      (i : Fin d), MemLp (fun x ↦ HilbertVec.ofVec (fun j ↦ H.hess i j x)) q.exponent
           (normalizedCubeMeasure (originCube d m)) ∧
         eLpNorm (fun x ↦ HilbertVec.ofVec (fun j ↦ H.hess i j x)) q.exponent
           (normalizedCubeMeasure (originCube d m)) ≤
           Crow * eLpNorm F q.exponent (normalizedCubeMeasure (originCube d m)) := by
   obtain ⟨Csrc, hCsrcTop, hCsrc⟩ := source_gradient_below_two_bound (d := d) hq
-  have hqconj : 2 < q.conjugate.exponent.toReal :=
-    INTERNAL.conjugate_toReal_gt_two_of_lt_two q hq
-  obtain ⟨Ccz, P, hCczTop, hPTop, hAdj⟩ :=
-    exists_parent_adjoint_value_bound d q.conjugate hqconj
+  have hqconj : 2 < q.conjugate.exponent.toReal := INTERNAL.conjugate_toReal_gt_two_of_lt_two q hq
+  obtain ⟨Ccz, P, hCczTop, hPTop, hAdj⟩ := exists_parent_adjoint_value_bound d q.conjugate hqconj
   let ratio : ℝ := (3 : ℝ) ^ d
   let kg : ℝ := 24 * d * quantitativeCubeCutoffGradientConst d
   let kl : ℝ := 192 * d * quantitativeCubeCutoffHessianConst d
-  let K0 : ℝ≥0∞ := ENNReal.ofReal
-    (ratio * Ccz.toReal *
+  let K0 : ℝ≥0∞ := ENNReal.ofReal (ratio * Ccz.toReal *
       (1 + kg * P.toReal + 2 * kg * Csrc.toReal + kl * Csrc.toReal * P.toReal))
   refine ⟨K0, ENNReal.ofReal_lt_top, ?_⟩
   intro m F hF2 hFq u hweak H i
-  let K : ℝ≥0∞ := K0 * eLpNorm F q.exponent
-    (normalizedCubeMeasure (originCube d m))
+  let K : ℝ≥0∞ := K0 * eLpNorm F q.exponent (normalizedCubeMeasure (originCube d m))
   have hKtop : K ≠ ∞ := by
     exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top hFq.eLpNorm_ne_top
   apply row_eLpNorm_of_raw_term_bounds q H i hKtop
@@ -2527,8 +2518,7 @@ private theorem source_hessian_row_raw_term_package
   have hBtop : B < ∞ := by
     exact ENNReal.mul_lt_top (ENNReal.mul_lt_top hCsrcTop ENNReal.ofReal_lt_top)
       hFq.eLpNorm_lt_top
-  obtain ⟨r, b, D, E, A, Hterm, _, _, hid, hD, hE, hA, hH, hbNorm,
-    hrNorm, hvval, hvgrad⟩ :=
+  obtain ⟨r, b, D, E, A, Hterm, _, _, hid, hD, hE, hA, hH, hbNorm, hrNorm, hvval, hvgrad⟩ :=
     actual_mutual_raw_term_bounds q hF2 hFq hBtop hweak H i hgrad hAdj n
   let Kg : ℝ := (d : ℝ) * (quantitativeCubeCutoffGradientConst d /
     (((5 / 12 : ℝ) - 1 / 3) * cubeRadius Qp))
@@ -2540,13 +2530,11 @@ private theorem source_hessian_row_raw_term_package
       (sourceParentFiniteLpExtension m q.conjugate G).toField
       (memVectorL2_sourceParentFiniteLpExtension m q.conjugate G)).toH1Function.grad)
     q.conjugate.exponent (normalizedCubeMeasure Qp)
-  let Vval : ℝ≥0∞ := eLpNorm
-    (openCubeSetScalarDivergenceSolution Qp (by norm_num : (0 : ℝ) < 1)
+  let Vval : ℝ≥0∞ := eLpNorm (openCubeSetScalarDivergenceSolution Qp (by norm_num : (0 : ℝ) < 1)
       (sourceParentFiniteLpExtension m q.conjugate G).toField
       (memVectorL2_sourceParentFiniteLpExtension m q.conjugate G)).toH1Function.toFun
     q.conjugate.exponent (normalizedCubeMeasure Qp)
-  let Rval : ℝ≥0∞ := eLpNorm r.toFun q.exponent
-    ((normalizedCubeMeasure Qp).restrict U)
+  let Rval : ℝ≥0∞ := eLpNorm r.toFun q.exponent ((normalizedCubeMeasure Qp).restrict U)
   let BD : ℝ := |D| / cubeVolume Q
   let BE : ℝ := |E| / cubeVolume Q
   let BA : ℝ := |A| / cubeVolume Q
@@ -2561,8 +2549,7 @@ private theorem source_hessian_row_raw_term_package
   · have hGP : (sourceParentFiniteLpExtension m q.conjugate G).toField =
         openParentDatumExtension (openCubeSet Q) G.toField := by
       simpa only [Q, G] using sourceParentFiniteLpExtension_toField m q.conjugate G
-    have hid' :
-        (∫ x in U, vecDot (openParentDatumExtension (openCubeSet Q) G.toField x)
+    have hid' : (∫ x in U, vecDot (openParentDatumExtension (openCubeSet Q) G.toField x)
           (fun j => η x * cubeDirichletOddReflectionHessianRowVectorField Q i R x j +
             r x * (fderiv ℝ (η : Vec d → ℝ) x) (basisVec j)) ∂volume) =
           D + E - 2 * A - Hterm := by
@@ -2582,8 +2569,7 @@ private theorem source_hessian_row_raw_term_package
     rw [mul_div_cancel₀ _ (cubeVolume_pos Q).ne']
   · change |Hterm| ≤ cubeVolume Q * (|Hterm| / cubeVolume Q)
     rw [mul_div_cancel₀ _ (cubeVolume_pos Q).ne']
-  · obtain ⟨hKg, hKl, hKgsp, hKgss, hKlsssp⟩ :=
-      cutoff_coefficient_nonneg_and_bounds (d := d) m
+  · obtain ⟨hKg, hKl, hKgsp, hKgss, hKlsssp⟩ := cutoff_coefficient_nonneg_and_bounds (d := d) m
     have hratio : 0 ≤ ratio := by dsimp [ratio]; positivity
     have hCcz : 0 ≤ Ccz.toReal := ENNReal.toReal_nonneg
     have hP : 0 ≤ P.toReal := ENNReal.toReal_nonneg
@@ -2597,8 +2583,7 @@ private theorem source_hessian_row_raw_term_package
       have h := ENNReal.toReal_mono hright (by
         simpa only [Q, Qp, G, Nn, Vgrad] using hvgrad)
       simpa only [ENNReal.toReal_mul] using h
-    have hVval : Vval.toReal ≤ P.toReal * centeredCubeScale (m + 1) *
-        Ccz.toReal * Nn.toReal := by
+    have hVval : Vval.toReal ≤ P.toReal * centeredCubeScale (m + 1) * Ccz.toReal * Nn.toReal := by
       have hscale : 0 ≤ centeredCubeScale (m + 1) := (centeredCubeScale_pos _).le
       have hright : P * ENNReal.ofReal (centeredCubeScale (m + 1)) * Ccz * Nn ≠ ∞ :=
         ENNReal.mul_ne_top (ENNReal.mul_ne_top (ENNReal.mul_ne_top hPTop.ne
@@ -2649,8 +2634,7 @@ private theorem source_hessian_row_raw_term_package
       (Ccz := Ccz.toReal) (P := P.toReal) (Csrc := Csrc.toReal)
       (ss := centeredCubeScale m) (sp := centeredCubeScale (m + 1))
       (F := FqNorm.toReal) (Nn := Nn.toReal)
-      hratio hKg hKl hCcz hP hCsrc hss hF hNn hFbound hVgrad hVval hRval
-      hKgsp hKgss hKlsssp
+      hratio hKg hKl hCcz hP hCsrc hss hF hNn hFbound hVgrad hVval hRval hKgsp hKgss hKlsssp
       (by rw [abs_of_nonneg (div_nonneg (abs_nonneg _) (cubeVolume_pos Q).le)]; exact hDdiv)
       (by rw [abs_of_nonneg (div_nonneg (abs_nonneg _) (cubeVolume_pos Q).le)]; exact hEdiv)
       (by rw [abs_of_nonneg (div_nonneg (abs_nonneg _) (cubeVolume_pos Q).le)]; exact hAdiv)
@@ -2668,8 +2652,7 @@ private theorem source_hessian_row_raw_term_package
       (Fq := FqNorm) (ratio := ratio) (kg := kg) (kl := kl)
       (Ccz := Ccz.toReal) (P := P.toReal) (Csrc := Csrc.toReal) (Nn := Nn.toReal)
       hratio hCcz hP hCsrc hkg hkl
-    have hNmoment : Nn =
-        (∫⁻ x, INTERNAL.truncatedMoment q.exponent.toReal n
+    have hNmoment : Nn = (∫⁻ x, INTERNAL.truncatedMoment q.exponent.toReal n
           (fun x => HilbertVec.ofVec (fun j => H.hess i j x)) x ∂
           normalizedCubeMeasure Q) ^ (1 - q.exponent.toReal⁻¹) := by
       simpa only [Q, G, Nn] using source_hessian_row_radial_norm_eq_moment_rpow q H i n
@@ -2683,8 +2666,7 @@ private theorem source_hessian_row_raw_term_package
         simpa only [abs_of_nonneg (div_nonneg (abs_nonneg _) (cubeVolume_pos Q).le)] using hsum
       _ = K.toReal * Nn.toReal := by
         simpa only [K, ENNReal.toReal_mul, K0, FqNorm] using hKcoeff.symm
-      _ = K.toReal *
-          ((∫⁻ x, INTERNAL.truncatedMoment q.exponent.toReal n
+      _ = K.toReal * ((∫⁻ x, INTERNAL.truncatedMoment q.exponent.toReal n
             (fun x => HilbertVec.ofVec (fun j => H.hess i j x)) x ∂
             normalizedCubeMeasure Q) ^ (1 - q.exponent.toReal⁻¹)).toReal := by rw [hNmoment]
 

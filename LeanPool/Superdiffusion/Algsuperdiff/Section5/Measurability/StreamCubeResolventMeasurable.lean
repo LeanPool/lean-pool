@@ -73,7 +73,7 @@ theorem measurable_analyticCubeResolvent_stream
   have hUfin : volume U ≠ ⊤ := hUdom.volume_lt_top.ne
   have hUsub : U ⊆ cubeSetAt (0 : Vec d) n := wholeSpaceCube_subset_outerCube m
   let fU : ScalarL2 U := boundedMeasurableToScalarL2 hUdom
-    (hf.comp measurable_subtype_coe) (fun y => hfD y)
+    (hf.comp measurable_subtypeVal) (fun y => hfD y)
   let coeff : FullSample d M.gamma → ellipticCube M.nu (0 : Vec d) n := fun omega =>
     ⟨streamCoefficientRestrict M.nu (closedCubeAt (0 : Vec d) n) omega,
       streamCoefficientRestrict_mem_ellipticCube M omega m⟩

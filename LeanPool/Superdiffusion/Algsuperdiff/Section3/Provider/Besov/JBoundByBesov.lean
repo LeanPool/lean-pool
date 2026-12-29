@@ -986,22 +986,19 @@ ellipticity ratio raised to `s/(1-2s)`, times the square of the multiscale
 average sum of the centred gradient plus the length of the comparison vector,
 plus the literal depth-one sum of twice the response defects. -/
 theorem exists_responseJ_centralChild_le_jBoundByBesovDisplay (d : ℕ) [NeZero d] :
-    ∃ C : ℝ, 0 < C ∧
-      ∀ (a : RegCoeffField d) (ha : Ch04.AELocallyUniformlyEllipticField a) (m : ℤ)
+    ∃ C : ℝ, 0 < C ∧ ∀ (a : RegCoeffField d) (ha : Ch04.AELocallyUniformlyEllipticField a) (m : ℤ)
         (p q : Vec d) {s : ℝ}, 0 < s → s ≤ 1 / 4 →
         Ch02.responseJ (Ch02.cubeDomain (originCube d (m - 1)))
             ((Ch04.triadicCoeffFamilyOfAELocallyUniformlyEllipticField a ha).coeffOn
               (originCube d (m - 1))) p q ≤
-          C *
-                Ch02.LambdaS (originCube d m) s
+          C * Ch02.LambdaS (originCube d m) s
                   (Ch04.triadicCoeffFamilyOfAELocallyUniformlyEllipticField a ha) *
                 Real.rpow (Ch02.ThetaRatio (originCube d m) s s
                     (Ch04.triadicCoeffFamilyOfAELocallyUniformlyEllipticField a ha))
                   (s / (1 - 2 * s)) *
                 (centredMultiscaleAverageSum a ha m p q +
                     Real.sqrt (vecNormSq (coarseScaleSeparation a ha (originCube d m) p q))) ^ 2 +
-            ∑ R ∈ descendantsAtDepth (originCube d m) 1,
-              2 * (Ch02.responseJ (Ch02.cubeDomain R)
+            ∑ R ∈ descendantsAtDepth (originCube d m) 1, 2 * (Ch02.responseJ (Ch02.cubeDomain R)
                       ((Ch04.triadicCoeffFamilyOfAELocallyUniformlyEllipticField a ha).coeffOn R)
                       p q -
                     Ch02.responseJ (Ch02.cubeDomain (originCube d m))
@@ -1021,41 +1018,34 @@ theorem exists_responseJ_centralChild_le_jBoundByBesovDisplay (d : ℕ) [NeZero 
   intro a ha m p q s hs hs_quarter
   have hst : s + s < 1 := by linarith
   -- the objects of the display
-  have hLambdaNonneg :
-      0 ≤ Ch02.LambdaS (originCube d m) s
+  have hLambdaNonneg : 0 ≤ Ch02.LambdaS (originCube d m) s
         (Ch04.triadicCoeffFamilyOfAELocallyUniformlyEllipticField a ha) :=
     Ch02.LambdaSq_finite_nonneg (originCube d m)
       (Ch04.triadicCoeffFamilyOfAELocallyUniformlyEllipticField a ha) hs le_rfl
-  have hThetaNonneg :
-      0 ≤ Real.rpow (Ch02.ThetaRatio (originCube d m) s s
+  have hThetaNonneg : 0 ≤ Real.rpow (Ch02.ThetaRatio (originCube d m) s s
           (Ch04.triadicCoeffFamilyOfAELocallyUniformlyEllipticField a ha))
         (s / (1 - 2 * s)) :=
     Real.rpow_nonneg (Ch02.ThetaRatio_nonneg (originCube d m)
       (Ch04.triadicCoeffFamilyOfAELocallyUniformlyEllipticField a ha) hs hs) _
   have hSumNonneg := sum_cubeBesovCircNorm_maximizerGradient_nonneg a ha m p q
   have hcentring := sum_cubeBesovCircNorm_maximizerGradient_le a ha m p q
-  have hprefNonneg :
-      0 ≤ caccioppoliPrefactor C₆ (originCube d m)
+  have hprefNonneg : 0 ≤ caccioppoliPrefactor C₆ (originCube d m)
         (Ch04.triadicCoeffFamilyOfAELocallyUniformlyEllipticField a ha) s s :=
     caccioppoliPrefactor_nonneg hC₆pos.le hs hs hst
-  have hoscNonneg :=
-    interiorCaccioppoliParentOscillationL2Sq_nonneg (originCube d m)
+  have hoscNonneg := interiorCaccioppoliParentOscillationL2Sq_nonneg (originCube d m)
       (Ch04.triadicCoeffFamilyOfAELocallyUniformlyEllipticField a ha)
       (canonicalCubeMaximizerSolution a ha (originCube d m) p q)
   have hosc :=
     interiorCaccioppoliParentOscillationL2Sq_le_sq_sum_cubeBesovCircNorm (originCube d m)
       (Ch04.triadicCoeffFamilyOfAELocallyUniformlyEllipticField a ha)
       (canonicalCubeMaximizerSolution a ha (originCube d m) p q)
-  have hpref :=
-    caccioppoliPrefactor_diag_le_jBesovEnvelope C₆ hC₆pos.le (originCube d m)
+  have hpref := caccioppoliPrefactor_diag_le_jBesovEnvelope C₆ hC₆pos.le (originCube d m)
       (Ch04.triadicCoeffFamilyOfAELocallyUniformlyEllipticField a ha) hs hs_quarter
   rw [rpow_three_neg_two_scale m] at hpref
-  have hcaccRHS :=
-    hcacc a ha (originCube d m) p q hs hs hst
+  have hcaccRHS := hcacc a ha (originCube d m) p q hs hs hst
   rw [interiorCaccioppoliRHS] at hcaccRHS
   -- the energy bound
-  have henergy :
-      centralChildCaccioppoliEnergy (originCube d m)
+  have henergy : centralChildCaccioppoliEnergy (originCube d m)
           (Ch04.triadicCoeffFamilyOfAELocallyUniformlyEllipticField a ha)
           (canonicalCubeMaximizerSolution a ha (originCube d m) p q) ≤
         jBesovCaccioppoliEnvelope C₆ * (oscillationMultiscalePoincareConstant d ^ 2 + 1) *
@@ -1067,58 +1057,45 @@ theorem exists_responseJ_centralChild_le_jBoundByBesovDisplay (d : ℕ) [NeZero 
               (s / (1 - 2 * s)) *
             (centredMultiscaleAverageSum a ha m p q +
               Real.sqrt (vecNormSq (coarseScaleSeparation a ha (originCube d m) p q))) ^ 2 := by
-    have hscaled :
-        (3 : ℝ) ^ (-m) *
-            ∑ i : Fin d,
-              cubeBesovCircNorm (originCube d m) 1 (2 : ℝ≥0∞) (1 : ℝ≥0∞)
-                (fun x =>
+    have hscaled : (3 : ℝ) ^ (-m) * ∑ i : Fin d,
+              cubeBesovCircNorm (originCube d m) 1 (2 : ℝ≥0∞) (1 : ℝ≥0∞) (fun x =>
                   (canonicalCubeMaximizerSolution a ha (originCube d m) p q).toH1.grad x i) ≥ 0 :=
       mul_nonneg (by positivity) hSumNonneg
-    have hsq :
-        ((3 : ℝ) ^ (-m)) ^ 2 *
-            (∑ i : Fin d,
-              cubeBesovCircNorm (originCube d m) 1 (2 : ℝ≥0∞) (1 : ℝ≥0∞)
-                (fun x =>
+    have hsq : ((3 : ℝ) ^ (-m)) ^ 2 * (∑ i : Fin d,
+              cubeBesovCircNorm (originCube d m) 1 (2 : ℝ≥0∞) (1 : ℝ≥0∞) (fun x =>
                   (canonicalCubeMaximizerSolution a ha (originCube d m) p q).toH1.grad x i)) ^ 2 ≤
           (3 / 2 * Real.sqrt 2 * (d : ℝ) * Real.sqrt (d : ℝ)) ^ 2 *
             (centredMultiscaleAverageSum a ha m p q +
               Real.sqrt (vecNormSq (coarseScaleSeparation a ha (originCube d m) p q))) ^ 2 := by
       simpa only [mul_pow] using pow_le_pow_left₀ hscaled hcentring 2
     have hstep1 := hcaccRHS
-    have hstep2 :
-        caccioppoliPrefactor C₆ (originCube d m)
+    have hstep2 : caccioppoliPrefactor C₆ (originCube d m)
               (Ch04.triadicCoeffFamilyOfAELocallyUniformlyEllipticField a ha) s s *
             interiorCaccioppoliParentOscillationL2Sq (originCube d m)
               (Ch04.triadicCoeffFamilyOfAELocallyUniformlyEllipticField a ha)
               (canonicalCubeMaximizerSolution a ha (originCube d m) p q) ≤
-          (jBesovCaccioppoliEnvelope C₆ *
-              (Real.rpow (Ch02.ThetaRatio (originCube d m) s s
+          (jBesovCaccioppoliEnvelope C₆ * (Real.rpow (Ch02.ThetaRatio (originCube d m) s s
                   (Ch04.triadicCoeffFamilyOfAELocallyUniformlyEllipticField a ha))
                 (s / (1 - 2 * s)) *
                 Ch02.LambdaS (originCube d m) s
                   (Ch04.triadicCoeffFamilyOfAELocallyUniformlyEllipticField a ha) *
                 ((3 : ℝ) ^ (-m)) ^ 2)) *
-            (oscillationMultiscalePoincareConstant d *
-              ∑ i : Fin d,
-                cubeBesovCircNorm (originCube d m) 1 (2 : ℝ≥0∞) (1 : ℝ≥0∞)
-                  (fun x =>
+            (oscillationMultiscalePoincareConstant d * ∑ i : Fin d,
+                cubeBesovCircNorm (originCube d m) 1 (2 : ℝ≥0∞) (1 : ℝ≥0∞) (fun x =>
                     (canonicalCubeMaximizerSolution a ha (originCube d m) p q).toH1.grad x i)) ^
               2 :=
-      mul_le_mul hpref hosc hoscNonneg
-        (by
+      mul_le_mul hpref hosc hoscNonneg (by
           refine mul_nonneg hEpos.le (mul_nonneg (mul_nonneg hThetaNonneg hLambdaNonneg) ?_)
           positivity)
     refine hstep1.trans (hstep2.trans ?_)
-    have hfactor :
-        (jBesovCaccioppoliEnvelope C₆ *
+    have hfactor : (jBesovCaccioppoliEnvelope C₆ *
               (Real.rpow (Ch02.ThetaRatio (originCube d m) s s
                   (Ch04.triadicCoeffFamilyOfAELocallyUniformlyEllipticField a ha))
                 (s / (1 - 2 * s)) *
                 Ch02.LambdaS (originCube d m) s
                   (Ch04.triadicCoeffFamilyOfAELocallyUniformlyEllipticField a ha) *
                 ((3 : ℝ) ^ (-m)) ^ 2)) *
-            (oscillationMultiscalePoincareConstant d *
-              ∑ i : Fin d,
+            (oscillationMultiscalePoincareConstant d * ∑ i : Fin d,
                 cubeBesovCircNorm (originCube d m) 1 (2 : ℝ≥0∞) (1 : ℝ≥0∞)
                   (fun x =>
                     (canonicalCubeMaximizerSolution a ha (originCube d m) p q).toH1.grad x i)) ^

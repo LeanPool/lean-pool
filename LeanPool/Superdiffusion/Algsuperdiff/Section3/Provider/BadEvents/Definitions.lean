@@ -179,7 +179,7 @@ theorem measurable_shellOscGauge (Q : TriadicCube d) (L : ℤ) :
       (fun omega : CutoffSample d =>
         ShellField.translate (cubeBasePoint Q) (omega.1 L)) :=
     (ShellField.measurable_translate (cubeBasePoint Q)).comp
-      ((measurable_pi_apply L).comp measurable_subtype_coe)
+      ((measurable_pi_apply L).comp measurable_subtypeVal)
   exact
     (((measurable_localCubeSecondDerivNorm Q.scale).comp hbase).const_mul _).max
       (((measurable_localCubeDerivNorm Q.scale).comp hbase).const_mul _)

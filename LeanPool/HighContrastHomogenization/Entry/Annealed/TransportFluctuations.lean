@@ -483,7 +483,7 @@ theorem exists_transport_lattice_row_moment (d : ℕ) (hd : 2 ≤ d)
     exact mul_le_mul_of_nonneg_left hcoef (by positivity)
   have hp := pow_le_pow_left₀ (hR.lqSchattenNorm_eq_eLpNorm_toReal hQ1).2.1 hn (bigQ d γ)
   rw [transport_lq_moment hQ R hR, mul_pow, mul_pow,
-    transport_lq_moment hQ (normalizedFluctuationSelf P q r) hV, ← Real.exp_nat_mul] at hp
+    transport_lq_moment hQ (normalizedFluctuationSelf P q r) hV, ← Real.exp_natCast_mul] at hp
   exact hp
 /-- The old-history half of the bulk family retains one common envelope
 under the joint maximum. Its exact coefficient is recorded before absorption. -/
@@ -692,8 +692,7 @@ theorem transport_old_bulk_profile_bound (d : ℕ) (hd : 2 ≤ d)
 /-- The boundary rows above k are paid by the final profile sum. Weighted
 convexity is applied before exchanging the target and source generations. -/
 theorem exists_transport_high_boundary_profile (d : ℕ) (hd : 2 ≤ d)
-    (γ : ℝ) (hγ : γ ∈ Set.Ico (0 : ℝ) 1) :
-    ∃ Csrc : ℝ, 0 < Csrc ∧
+    (γ : ℝ) (hγ : γ ∈ Set.Ico (0 : ℝ) 1) : ∃ Csrc : ℝ, 0 < Csrc ∧
     ∀ (P : Measure (CoeffSpace d)) (E : BlockMat d) (Ψ : ℝ → ℝ) (K : ℝ)
       (S : CoeffSpace d → ℝ) (_hP : IsProbabilityMeasure P),
       IsStationaryLaw P → IsUnitRangeLaw P → CoarseEllipticityDagger P γ E Ψ K S →
@@ -715,8 +714,7 @@ theorem exists_transport_high_boundary_profile (d : ℕ) (hd : 2 ≤ d)
       (∀ i ∈ I, ∀ r ∈ T i.1, 0 ≤ v i r) →
       (∀ i ∈ I, ∀ r ∈ T i.1, (∑ _z ∈ Z i r, v i r ^ 2) ^ ((1 : ℝ) / 2) ≤
         D * (3 : ℝ) ^ (-((d : ℝ) + 1) / 2 * ((i.1 : ℝ) - r))) →
-      (∫ a, (⨆ i ∈ (I : Set (ℤ × (Fin d → ℤ))),
-        (3 : ℝ) ^ (-rhoMax d γ * ((n : ℝ) + L - i.1)) *
+      (∫ a, (⨆ i ∈ (I : Set (ℤ × (Fin d → ℤ))), (3 : ℝ) ^ (-rhoMax d γ * ((n : ℝ) + L - i.1)) *
           ∑ r ∈ T i.1, absSchattenNorm (Q : ℝ) (ofFullBlockMat (∑ z ∈ Z i r, v i r •
             toFullBlockMat (normalizedFluctuation P q r (n + 2 * (L : ℤ)) z a)))) ^ (Q : ℝ) ∂P) ≤
         M ^ (Q + 1) * ((Q : ℝ) * (3 : ℝ) ^ ((d : ℝ) / 2) * D) ^ Q *
@@ -751,8 +749,7 @@ theorem exists_transport_high_boundary_profile (d : ℕ) (hd : 2 ≤ d)
   have hθ (j r) : 0 < θ j r := by dsimp only [θ]; positivity
   have himage : ∀ i ∈ I, i.1 ∈ I.image Prod.fst := fun i hi => Finset.mem_image.mpr ⟨i, hi, rfl⟩
   have hR (i r) : SchattenMemLp P (Q : ℝ) (R i r) := memLqSchatten_normalizedCentered_sum d hd P
-    γ E Ψ K S hstat hdag jStar hj m hm
-      r (adaptedMean P q t) Q hQ1 (Z i r) (fun _ => v i r) id
+    γ E Ψ K S hstat hdag jStar hj m hm r (adaptedMean P q t) Q hQ1 (Z i r) (fun _ => v i r) id
   have hR0 (i r) : ∀ᵐ a ∂P, 0 ≤ absSchattenNorm (Q : ℝ) (R i r a) :=
     (hR i r).symmetric.mono fun _ ha => absSchattenNorm_nonneg ((toFullBlockMat_isHermitian_iff
       _).2 ha) hQ1
@@ -794,13 +791,11 @@ theorem exists_transport_high_boundary_profile (d : ℕ) (hd : 2 ≤ d)
       rw [show (Q : ℝ) * (3 : ℝ) ^ ((d : ℝ) / 2) * (D * b i.1 r) =
         ((Q : ℝ) * (3 : ℝ) ^ ((d : ℝ) / 2) * D) * b i.1 r by ring, mul_pow]
       ring
-    have hpow : (f i) ^ (Q : ℝ) =
-        fun a : CoeffSpace d => w i.1 ^ Q *
+    have hpow : (f i) ^ (Q : ℝ) = fun a : CoeffSpace d => w i.1 ^ Q *
           (∑ r ∈ T i.1, absSchattenNorm (Q : ℝ) (R i r a)) ^ Q := by
       funext a
       simp only [Pi.pow_apply, f, Real.rpow_natCast, mul_pow]
-    have hmoment : (∫ a, f i a ^ (Q : ℝ) ∂P) =
-        w i.1 ^ Q * ∫ a,
+    have hmoment : (∫ a, f i a ^ (Q : ℝ) ∂P) = w i.1 ^ Q * ∫ a,
           (∑ r ∈ T i.1, absSchattenNorm (Q : ℝ) (R i r a)) ^ Q ∂P := by
       calc
         _ = ∫ a, ((f i) ^ (Q : ℝ)) a ∂P := by simp only [Pi.pow_apply]
@@ -843,8 +838,7 @@ theorem exists_transport_high_boundary_profile (d : ℕ) (hd : 2 ≤ d)
         dsimp only [F, c]; simp only [t, Int.cast_add, Int.cast_mul, Int.cast_ofNat,
           Int.cast_natCast]
         calc
-          _ = (3 : ℝ) ^ ((1 - γ) / 4 * (L : ℝ)) * θ i.1 r *
-              ((θ i.1 r)⁻¹ ^ Q * θ i.1 r ^ Q) *
+          _ = (3 : ℝ) ^ ((1 - γ) / 4 * (L : ℝ)) * θ i.1 r * ((θ i.1 r)⁻¹ ^ Q * θ i.1 r ^ Q) *
               ((3 : ℝ) ^ (-((1 - γ) / 4) * ((n : ℝ) + 2 * L - r)) * V r) := by ring
           _ = _ := by rw [he]; ring
   have hconv : (∑ j ∈ I.image Prod.fst, ∑ r ∈ T j, θ j r * F r) ≤

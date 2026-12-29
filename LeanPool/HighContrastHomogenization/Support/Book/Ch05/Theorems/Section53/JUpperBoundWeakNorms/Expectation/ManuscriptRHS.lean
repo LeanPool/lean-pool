@@ -235,14 +235,10 @@ theorem integral_jUpperWeakNormManuscriptPointwiseRHSAtScale_le_manuscriptExpect
       Integrable
         (fun a : RegCoeffField d => Ch04.canonicalScalarResponseFluxWeakNormCubeSet
           (originCube d m) t p q q0 a.toFun) P)
-    (hGradSq :
-      Integrable
-        (fun a : RegCoeffField d =>
+    (hGradSq : Integrable (fun a : RegCoeffField d =>
           (Ch04.canonicalScalarResponseGradientWeakNormCubeSet
             (originCube d m) s p q p0 a.toFun) ^ 2) P)
-    (hFluxSq :
-      Integrable
-        (fun a : RegCoeffField d =>
+    (hFluxSq : Integrable (fun a : RegCoeffField d =>
           (Ch04.canonicalScalarResponseFluxWeakNormCubeSet
             (originCube d m) t p q q0 a.toFun) ^ 2) P) :
     ∫ a,
@@ -303,9 +299,7 @@ theorem integral_jUpperWeakNormManuscriptPointwiseRHSAtScale_le_manuscriptExpect
     filter_upwards with a
     simpa [childAverage, Q, j] using
       descendantsAverage_restrictionResponseJObservableCubeSet_nonneg Q j p q a
-  have hSqrtProdInt :
-      Integrable
-        (fun a : RegCoeffField d =>
+  have hSqrtProdInt : Integrable (fun a : RegCoeffField d =>
           Real.sqrt (responseJAdditivityDefectAtScale m k p q a) *
             Real.sqrt (childAverage a)) P :=
     integrable_sqrt_mul_sqrt_of_integrable_of_ae_nonneg
@@ -364,39 +358,28 @@ theorem integral_jUpperWeakNormManuscriptPointwiseRHSAtScale_le_manuscriptExpect
       ∫ a, oscPoint a ∂P =
         Cosc * scaleSep * Ch04.expectedResponseJCubeSet P Q p q := by
     simp [oscPoint, Ch04.expectedResponseJCubeSet, integral_const_mul, mul_assoc]
-  have hGradIntegral :
-      ∫ a, gradPoint a ∂P =
-        (1 / 2 : ℝ) * ‖q0‖ *
+  have hGradIntegral : ∫ a, gradPoint a ∂P = (1 / 2 : ℝ) * ‖q0‖ *
           (((Fintype.card (Fin d) : ℝ) * gradCoeff) *
             ∫ a, gradWeak a ∂P) := by
     simp [gradPoint, integral_const_mul, mul_assoc]
-  have hFluxIntegral :
-      ∫ a, fluxPoint a ∂P =
-        (1 / 2 : ℝ) * ‖p0‖ *
+  have hFluxIntegral : ∫ a, fluxPoint a ∂P = (1 / 2 : ℝ) * ‖p0‖ *
           (((Fintype.card (Fin d) : ℝ) * fluxCoeff) *
             ∫ a, fluxWeak a ∂P) := by
     simp [fluxPoint, integral_const_mul, mul_assoc]
-  have hCauchy :
-      ∫ a, scaledGrad a * scaledFlux a ∂P ≤
-        Real.sqrt (∫ a, (scaledGrad a) ^ 2 ∂P) *
+  have hCauchy : ∫ a, scaledGrad a * scaledFlux a ∂P ≤ Real.sqrt (∫ a, (scaledGrad a) ^ 2 ∂P) *
           Real.sqrt (∫ a, (scaledFlux a) ^ 2 ∂P) :=
     integral_mul_le_sqrt_integral_sq_mul_sqrt_integral_sq_of_ae_nonneg
       (X := scaledGrad) (Y := scaledFlux)
       (by simpa [scaledGrad, gradWeak, Q] using hGradSq)
       (by simpa [scaledFlux, fluxWeak, Q] using hFluxSq)
       hGradNonneg hFluxNonneg
-  have hProductBound :
-      ∫ a, productPoint a ∂P ≤
-        Cprod *
-          (Real.sqrt (∫ a, (scaledGrad a) ^ 2 ∂P) *
+  have hProductBound : ∫ a, productPoint a ∂P ≤ Cprod * (Real.sqrt (∫ a, (scaledGrad a) ^ 2 ∂P) *
             Real.sqrt (∫ a, (scaledFlux a) ^ 2 ∂P)) := by
     calc
       ∫ a, productPoint a ∂P =
           Cprod * ∫ a, scaledGrad a * scaledFlux a ∂P := by
             simp [productPoint, integral_const_mul]
-      _ ≤
-          Cprod *
-            (Real.sqrt (∫ a, (scaledGrad a) ^ 2 ∂P) *
+      _ ≤ Cprod * (Real.sqrt (∫ a, (scaledGrad a) ^ 2 ∂P) *
               Real.sqrt (∫ a, (scaledFlux a) ^ 2 ∂P)) :=
             mul_le_mul_of_nonneg_left hCauchy hCprod
   calc
@@ -404,13 +387,9 @@ theorem integral_jUpperWeakNormManuscriptPointwiseRHSAtScale_le_manuscriptExpect
         jUpperWeakNormManuscriptPointwiseRHSAtScale m k s t
           C Cosc scaleSep BφS BφT Cprod p q p0 q0 a ∂P
         =
-      ∫ a, addPoint a ∂P +
-        (∫ a, oscPoint a ∂P +
-          ((∫ a, gradPoint a ∂P + ∫ a, fluxPoint a ∂P) +
+      ∫ a, addPoint a ∂P + (∫ a, oscPoint a ∂P + ((∫ a, gradPoint a ∂P + ∫ a, fluxPoint a ∂P) +
             ∫ a, productPoint a ∂P)) := hIntegral_eq
-    _ ≤
-      (2 * C) *
-          (Real.sqrt (tauAtScale P m k p q) *
+    _ ≤ (2 * C) * (Real.sqrt (tauAtScale P m k p q) *
             Real.sqrt (Ch04.expectedResponseJCubeSet P (originCube d k) p q)) +
         (∫ a, oscPoint a ∂P +
           ((∫ a, gradPoint a ∂P + ∫ a, fluxPoint a ∂P) +

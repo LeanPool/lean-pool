@@ -35,23 +35,19 @@ free `k_c ≤ m-1`; the coarse clause-(B) record accordingly sits at `□_{k_c+1
 against its own `σ_{k_c+1}`, which is what lets the record come from the
 Step-3 good event instead of the uncontrolled top scale. -/
 theorem rootClauseB_display_interior_freeCoarse (d : ℕ) [NeZero d] :
-    ∃ Cch Cc : ℝ, 0 < Cch ∧ 0 < Cc ∧
-      ∀ (M : ABKModel d) (m0 : ℤ) (Ecap : {E : ℝ // 1 ≤ E}),
+    ∃ Cch Cc : ℝ, 0 < Cch ∧ 0 < Cc ∧ ∀ (M : ABKModel d) (m0 : ℤ) (Ecap : {E : ℝ // 1 ≤ E}),
         Algsuperdiff.Frozen.Section3.inductionState M m0 Ecap →
         M.gamma < 1 / 2 →
-        ∀ (L : ℤ) {alpha : ℝ} {n m kc n' : ℤ} {z : Vec d}
-          (omega : Cutoff.CutoffSample d)
+        ∀ (L : ℤ) {alpha : ℝ} {n m kc n' : ℤ} {z : Vec d} (omega : Cutoff.CutoffSample d)
           (uglob hdat : H1Function (openCubeSet (originCube d m)))
           {gsrc : Vec d → Vec d}
           {Khol Kd CB CBc Cdel Cosc CdM C1 delta Cest : ℝ} {B : ℕ},
           z ∈ openCubeSet (originCube d (m - 1)) → m ≤ m0 →
           n' ≤ m - 1 → n + 1 ≤ n' - 2 → n ≤ m →
           n' ≤ kc → kc ≤ m - 1 → m - (kc + 1) ≤ (B : ℤ) + 1 →
-          Support.IsDirichletSolutionOn
-              (Cutoff.coefficientCutoff M.nu L omega).toCoeffField
+          Support.IsDirichletSolutionOn (Cutoff.coefficientCutoff M.nu L omega).toCoeffField
               (originCube d m) uglob hdat gsrc →
-          MemLp gsrc 2
-              (Support.normalizedVolumeMeasureOn (openCubeSet (originCube d m))) →
+          MemLp gsrc 2 (Support.normalizedVolumeMeasureOn (openCubeSet (originCube d m))) →
           MemLp (Gagliardo.gagliardoKernel stepOneS 2 gsrc) 2
               (Support.normalizedGagliardoMeasureOn (openCubeSet (originCube d m))) →
           0 ≤ Khol → 0 ≤ Kd → 0 ≤ CB → 0 ≤ CBc → 0 ≤ Cdel → 0 ≤ Cosc → 0 ≤ CdM →
@@ -73,16 +69,11 @@ theorem rootClauseB_display_interior_freeCoarse (d : ℕ) [NeZero d] :
               (Support.fluxCorrectedCoeffFamily M L (n' + 1) (originCube d (n' + 1))
                 (Cutoff.translateCutoffSample z omega))
               (fun x => -gsrc (x + z)) ≤
-            CdM * (Real.sqrt ((Annealed.sigmaBar M m : ℝ))⁻¹ *
-              edFinalDataOscG Khol m) →
-          ((3 : ℝ) ^ (-n') *
-              normalizedL2On (truncatedWindow z m n')
-                (fun x => uglob.toFun x -
+            CdM * (Real.sqrt ((Annealed.sigmaBar M m : ℝ))⁻¹ * edFinalDataOscG Khol m) →
+          ((3 : ℝ) ^ (-n') * normalizedL2On (truncatedWindow z m n') (fun x => uglob.toFun x -
                   volumeAverage (truncatedWindow z m n') uglob.toFun) ≤
-            Cosc * Real.rpow (3 : ℝ) (1 / 2 * stepSixExponent alpha n m) *
-                ((3 : ℝ) ^ (-kc) *
-                  normalizedL2On (truncatedWindow z m kc)
-                    (fun x => uglob.toFun x -
+            Cosc * Real.rpow (3 : ℝ) (1 / 2 * stepSixExponent alpha n m) * ((3 : ℝ) ^ (-kc) *
+                  normalizedL2On (truncatedWindow z m kc) (fun x => uglob.toFun x -
                       volumeAverage (truncatedWindow z m kc) uglob.toFun)) +
               Cosc * Real.rpow (3 : ℝ) (1 / 2 * stepSixExponent alpha n m) *
                 (edFinalDataG M Cdel

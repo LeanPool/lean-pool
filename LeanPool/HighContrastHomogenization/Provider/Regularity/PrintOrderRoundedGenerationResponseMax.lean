@@ -252,41 +252,27 @@ theorem exists_summable_roundedGenerationResponseMaxRow_le_scalarIdentityWeakErr
     (a : CoeffSpace d) (abar : Mat d)
     (hS : (symmPart abar).PosDef) (t : ℤ)
     (aRef : Book.Ch03.CoeffFamily d)
-    (haRef : ∀ R : TriadicCube d,
-      (aRef.coeffOn R).toCoeffField =
+    (haRef : ∀ R : TriadicCube d, (aRef.coeffOn R).toCoeffField =
         affineCoefficient (Selection.normalizedRoot (symmPart abar))
-          ((Matrix.isUnit_iff_isUnit_det _).mp
-            (normalizedRoot_posDef_of_posDef hS).isUnit)
-          ((normalizedCenteredCoeff a abar hS).coeffOn
-            (Response.adaptedDomain
+          ((Matrix.isUnit_iff_isUnit_det _).mp (normalizedRoot_posDef_of_posDef hS).isUnit)
+          ((normalizedCenteredCoeff a abar hS).coeffOn (Response.adaptedDomain
               (normalizedRoot_posDef_of_posDef hS) t)).toCoeffField)
     {s : ℝ} (hs : 0 < s) (hsHalf : s < 1 / 2) (M : ℤ) :
-    ∃ G : ℕ, ∃ Z : ℕ → Finset (Fin d → ℤ),
-      (3 : ℝ) ^ (G : ℤ) ≤
-          1 + 3 * ((100 / 99 : ℝ) *
+    ∃ G : ℕ, ∃ Z : ℕ → Finset (Fin d → ℤ), (3 : ℝ) ^ (G : ℤ) ≤ 1 + 3 * ((100 / 99 : ℝ) *
             witnessEccentricity (symmPart abar) * Real.sqrt d) ∧
-      (∀ u : ℕ,
-        ↑(Z u) = {w : Fin d → ℤ |
-          adaptedCellCenter (roundedGrid l (symmPart abar))
+      (∀ u : ℕ, ↑(Z u) = {w : Fin d → ℤ | adaptedCellCenter (roundedGrid l (symmPart abar))
               (M - (u : ℤ)) w ∈
             adaptedCell (roundedGrid l (symmPart abar)) M}) ∧
       (∀ u : ℕ, (Z u).card = 3 ^ (d * u)) ∧
-      Summable (fun u : ℕ ↦
-        Book.Ch02.geometricWeight s 2 u *
-          Book.Ch02.finsetSupReal (Z u) (fun w ↦
-            roundedNormalizedDoubledResponseMaxAtGeneration
+      Summable (fun u : ℕ ↦ Book.Ch02.geometricWeight s 2 u *
+          Book.Ch02.finsetSupReal (Z u) (fun w ↦ roundedNormalizedDoubledResponseMaxAtGeneration
               l a abar hS (M - (u : ℤ)) w)) ∧
-      (∑' u : ℕ,
-          Book.Ch02.geometricWeight s 2 u *
-            Book.Ch02.finsetSupReal (Z u) (fun w ↦
-              roundedNormalizedDoubledResponseMaxAtGeneration
-                l a abar hS (M - (u : ℤ)) w)) ≤
-        (max 1
-            (6 * (d : ℝ) * Real.sqrt d *
+      (∑' u : ℕ, Book.Ch02.geometricWeight s 2 u * Book.Ch02.finsetSupReal (Z u) (fun w ↦
+              roundedNormalizedDoubledResponseMaxAtGeneration l a abar hS (M - (u : ℤ)) w)) ≤
+        (max 1 (6 * (d : ℝ) * Real.sqrt d *
               ((101 / 100 : ℝ) * witnessEccentricity (symmPart abar))) *
             (Book.Ch02.geometricDiscount (1 - 2 * s) 1)⁻¹) *
-          Real.rpow 3 (2 * s * (G : ℝ)) *
-            scalarIdentityWeakError aRef s (M + (G : ℤ)) ^ 2 := by
+          Real.rpow 3 (2 * s * (G : ℝ)) * scalarIdentityWeakError aRef s (M + (G : ℤ)) ^ 2 := by
   classical
   obtain ⟨G, Z, hG, hZ, hcard, hEnclose⟩ :=
     exists_outerCellIndices_enclosed_by_normalizedRoot_at_generation hl hS M
@@ -294,17 +280,14 @@ theorem exists_summable_roundedGenerationResponseMaxRow_le_scalarIdentityWeakErr
   let parentScale : ℤ := M + (G : ℤ)
   let q : Mat d := Selection.normalizedRoot (symmPart abar)
   let parent : TriadicCube d := originCube d parentScale
-  let rawBoundary : ℝ :=
-    6 * (d : ℝ) * Real.sqrt d *
+  let rawBoundary : ℝ := 6 * (d : ℝ) * Real.sqrt d *
       ((101 / 100 : ℝ) * witnessEccentricity (symmPart abar))
   let C : ℝ := max 1 rawBoundary
-  let A : ℕ → ℝ := fun n ↦
-    Book.Ch02.maxDescendantNormalizedBlockResponseAtScale
+  let A : ℕ → ℝ := fun n ↦ Book.Ch02.maxDescendantNormalizedBlockResponseAtScale
       parent (parentScale - (n : ℤ)) aRef (1 : Mat d)
   let B : ℤ → ℝ := fun r ↦
     if r ≤ parentScale then
-      Book.Ch02.maxDescendantNormalizedBlockResponseAtScale
-        parent r aRef (1 : Mat d)
+      Book.Ch02.maxDescendantNormalizedBlockResponseAtScale parent r aRef (1 : Mat d)
     else 0
   have hq : q.PosDef := by
     simpa only [q] using normalizedRoot_posDef_of_posDef hS
@@ -312,8 +295,7 @@ theorem exists_summable_roundedGenerationResponseMaxRow_le_scalarIdentityWeakErr
     have hecc0 : 0 ≤ witnessEccentricity (symmPart abar) :=
       (Transport.zero_lt_witnessEccentricity hS).le
     dsimp only [rawBoundary]
-    exact mul_nonneg
-      (mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 6)
+    exact mul_nonneg (mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 6)
         (Nat.cast_nonneg d)) (Real.sqrt_nonneg _))
       (mul_nonneg (by norm_num : (0 : ℝ) ≤ 101 / 100) hecc0)
   have hC0 : 0 ≤ C := zero_le_one.trans (le_max_left _ _)
@@ -362,9 +344,7 @@ theorem exists_summable_roundedGenerationResponseMaxRow_le_scalarIdentityWeakErr
     obtain ⟨Zfill, hZfill, haggregate⟩ :=
       exists_coeffSpaceDoubledResponse_roundedGrid_le_rowMajorant
         hl hS j j y a P Q
-    have hcellB : ∀ (v : ℕ) (z : Fin d → ℤ),
-        z ∈ Zfill (j - (v : ℤ)) →
-        Book.Ch02.doubledResponseJ
+    have hcellB : ∀ (v : ℕ) (z : Fin d → ℤ), z ∈ Zfill (j - (v : ℤ)) → Book.Ch02.doubledResponseJ
             (Response.adaptedDomainAt hq (j - (v : ℤ)) z)
             (a.coeffOn (Response.adaptedDomainAt hq
               (j - (v : ℤ)) z)) P Q ≤ B (j - (v : ℤ)) := by
@@ -453,9 +433,7 @@ theorem exists_summable_roundedGenerationResponseMaxRow_le_scalarIdentityWeakErr
       (Book.Ch02.homogenizationErrorOnCube_infinity_two_sq_eq_tsum
         (originCube d parentScale) hs aRef (1 : Mat d)).symm
   calc
-    (∑' u : ℕ,
-        Book.Ch02.geometricWeight s 2 u *
-          Book.Ch02.finsetSupReal (Z u) (fun w ↦
+    (∑' u : ℕ, Book.Ch02.geometricWeight s 2 u * Book.Ch02.finsetSupReal (Z u) (fun w ↦
             roundedNormalizedDoubledResponseMaxAtGeneration
               l a abar hS (M - (u : ℤ)) w)) ≤
         ∑' u : ℕ, Book.Ch02.geometricWeight s 2 u *

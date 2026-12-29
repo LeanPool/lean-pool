@@ -330,7 +330,7 @@ theorem measurable_largeScaleShellTerm (M : ABKModel d) (n k : ℤ) (y : Vec d) 
   Measurable.const_mul
     (((Section4.Support.measurable_shellW1InfGradNorm n).comp
         (ShellField.measurable_translate y)).comp
-      ((measurable_pi_apply k).comp measurable_subtype_coe)) _
+      ((measurable_pi_apply k).comp measurable_subtypeVal)) _
 
 /-- **The shell term of the cube `y + □_n` reads only the shell `k` on the
 closed cube.** -/

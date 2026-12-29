@@ -58,7 +58,7 @@ def domainExtension (f : U → ℝ) : Vec d → ℝ :=
 
 theorem measurable_domainExtension (hU : MeasurableSet U) {f : U → ℝ}
     (hf : Measurable f) : Measurable (domainExtension f) :=
-  (MeasurableEmbedding.subtype_coe hU).measurable_extend hf measurable_const
+  (MeasurableEmbedding.subtypeVal hU).measurable_extend hf measurable_const
 
 theorem abs_domainExtension_le {f : U → ℝ} {D : ℝ} (hfD : ∀ y, |f y| ≤ D)
     (x : Vec d) : |domainExtension f x| ≤ |D| := by

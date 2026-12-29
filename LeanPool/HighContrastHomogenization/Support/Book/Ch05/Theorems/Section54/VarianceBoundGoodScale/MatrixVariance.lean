@@ -129,48 +129,30 @@ theorem fullBlockNormalizedFluctuationOperatorNormSqAtScale_integral_le_probeBou
     (m j : ℕ)
     (Ccoord : BlockCoord d → ℝ)
     (Cplus Cminus : BlockCoord d → BlockCoord d → ℝ)
-    (hcoord_int :
-      ∀ α : BlockCoord d,
-        Integrable
-          (fun a : RegCoeffField d =>
+    (hcoord_int : ∀ α : BlockCoord d, Integrable (fun a : RegCoeffField d =>
             (fullBlockQuadratic
               (normalizedFluctuationMatrix hP hStruct (m : ℤ)
                 (cubeSet (originCube d (j : ℤ))) a)
               (fullBlockCoordinateProbe α)) ^ (2 : ℕ)) P)
-    (hplus_int :
-      ∀ α β : BlockCoord d,
-        Integrable
-          (fun a : RegCoeffField d =>
+    (hplus_int : ∀ α β : BlockCoord d, Integrable (fun a : RegCoeffField d =>
             (fullBlockQuadratic
               (normalizedFluctuationMatrix hP hStruct (m : ℤ)
                 (cubeSet (originCube d (j : ℤ))) a)
               (fullBlockPlusProbe α β)) ^ (2 : ℕ)) P)
-    (hminus_int :
-      ∀ α β : BlockCoord d,
-        Integrable
-          (fun a : RegCoeffField d =>
+    (hminus_int : ∀ α β : BlockCoord d, Integrable (fun a : RegCoeffField d =>
             (fullBlockQuadratic
               (normalizedFluctuationMatrix hP hStruct (m : ℤ)
                 (cubeSet (originCube d (j : ℤ))) a)
               (fullBlockMinusProbe α β)) ^ (2 : ℕ)) P)
-    (hcoord :
-      ∀ α : BlockCoord d,
-        (∫ a,
-          (fullBlockQuadratic
+    (hcoord : ∀ α : BlockCoord d, (∫ a, (fullBlockQuadratic
             (normalizedFluctuationMatrix hP hStruct (m : ℤ)
               (cubeSet (originCube d (j : ℤ))) a)
             (fullBlockCoordinateProbe α)) ^ (2 : ℕ) ∂P) ≤ Ccoord α)
-    (hplus :
-      ∀ α β : BlockCoord d,
-        (∫ a,
-          (fullBlockQuadratic
+    (hplus : ∀ α β : BlockCoord d, (∫ a, (fullBlockQuadratic
             (normalizedFluctuationMatrix hP hStruct (m : ℤ)
               (cubeSet (originCube d (j : ℤ))) a)
             (fullBlockPlusProbe α β)) ^ (2 : ℕ) ∂P) ≤ Cplus α β)
-    (hminus :
-      ∀ α β : BlockCoord d,
-        (∫ a,
-          (fullBlockQuadratic
+    (hminus : ∀ α β : BlockCoord d, (∫ a, (fullBlockQuadratic
             (normalizedFluctuationMatrix hP hStruct (m : ℤ)
               (cubeSet (originCube d (j : ℤ))) a)
             (fullBlockMinusProbe α β)) ^ (2 : ℕ) ∂P) ≤ Cminus α β) :
@@ -179,54 +161,38 @@ theorem fullBlockNormalizedFluctuationOperatorNormSqAtScale_integral_le_probeBou
           hP hStruct (m : ℤ) (originCube d (j : ℤ)) a ∂P ≤
       ((Fintype.card (BlockCoord d) : ℝ) ^ (2 : ℕ)) *
         ((Fintype.card (BlockCoord d) : ℝ) *
-          ∑ α : BlockCoord d,
-            (Fintype.card (BlockCoord d) : ℝ) *
-              ∑ β : BlockCoord d,
+          ∑ α : BlockCoord d, (Fintype.card (BlockCoord d) : ℝ) * ∑ β : BlockCoord d,
                 3 * (Ccoord α + Cplus α β + Cminus α β)) := by
   let : IsProbabilityMeasure P := hP.isProbability
   let Q : TriadicCube d := originCube d (j : ℤ)
   let M : RegCoeffField d → FullBlockMat d := fun a =>
     normalizedFluctuationMatrix hP hStruct (m : ℤ) (cubeSet Q) a
-  have hF_int :
-      Integrable
-        (Ch04.fullBlockNormalizedFluctuationOperatorNormSqAtScale
+  have hF_int : Integrable (Ch04.fullBlockNormalizedFluctuationOperatorNormSqAtScale
           hP hStruct (m : ℤ) Q) P := by
     simpa [Q] using
       integrable_fullBlockFluctuationNormSquare_of_P4_atScale
         hP hStruct hP4 (m : ℤ) j
-  have hterm_int : ∀ α β : BlockCoord d,
-      Integrable
-        (fun a : RegCoeffField d =>
+  have hterm_int : ∀ α β : BlockCoord d, Integrable (fun a : RegCoeffField d =>
           3 * ((fullBlockQuadratic (M a) (fullBlockCoordinateProbe α)) ^ (2 : ℕ) +
             (fullBlockQuadratic (M a) (fullBlockPlusProbe α β)) ^ (2 : ℕ) +
             (fullBlockQuadratic (M a) (fullBlockMinusProbe α β)) ^ (2 : ℕ))) P := by
     intro α β
-    have hsum :
-        Integrable
-              (fun a : RegCoeffField d =>
+    have hsum : Integrable (fun a : RegCoeffField d =>
             (fullBlockQuadratic (M a) (fullBlockCoordinateProbe α)) ^ (2 : ℕ) +
               (fullBlockQuadratic (M a) (fullBlockPlusProbe α β)) ^ (2 : ℕ) +
               (fullBlockQuadratic (M a) (fullBlockMinusProbe α β)) ^ (2 : ℕ)) P := by
-      have hci :
-          Integrable
-            (fun a : RegCoeffField d =>
+      have hci : Integrable (fun a : RegCoeffField d =>
               (fullBlockQuadratic (M a) (fullBlockCoordinateProbe α)) ^ (2 : ℕ)) P := by
         simpa [M, Q] using hcoord_int α
-      have hpi :
-          Integrable
-            (fun a : RegCoeffField d =>
+      have hpi : Integrable (fun a : RegCoeffField d =>
               (fullBlockQuadratic (M a) (fullBlockPlusProbe α β)) ^ (2 : ℕ)) P := by
         simpa [M, Q] using hplus_int α β
-      have hmi :
-          Integrable
-            (fun a : RegCoeffField d =>
+      have hmi : Integrable (fun a : RegCoeffField d =>
               (fullBlockQuadratic (M a) (fullBlockMinusProbe α β)) ^ (2 : ℕ)) P := by
         simpa [M, Q] using hminus_int α β
       exact (hci.add hpi).add hmi
     exact hsum.const_mul 3
-  have hbudget_int :
-      Integrable
-        (fun a : RegCoeffField d =>
+  have hbudget_int : Integrable (fun a : RegCoeffField d =>
           fullBlockProbeSqBudget (M a)) P := by
     unfold fullBlockProbeSqBudget
     refine (MeasureTheory.integrable_finsetSum _ ?_).const_mul _
@@ -245,27 +211,15 @@ theorem fullBlockNormalizedFluctuationOperatorNormSqAtScale_integral_le_probeBou
     simpa [M, Q] using
       fullBlockNormalizedFluctuationOperatorNormSqAtScale_le_probeSqBudget_ae
         hP hStruct (m : ℤ) Q
-  have hfirst :
-      ∫ a,
-        Ch04.fullBlockNormalizedFluctuationOperatorNormSqAtScale
+  have hfirst : ∫ a, Ch04.fullBlockNormalizedFluctuationOperatorNormSqAtScale
           hP hStruct (m : ℤ) Q a ∂P ≤
-        ∫ a,
-          ((Fintype.card (BlockCoord d) : ℝ) ^ (2 : ℕ)) *
-            fullBlockProbeSqBudget (M a) ∂P := by
+        ∫ a, ((Fintype.card (BlockCoord d) : ℝ) ^ (2 : ℕ)) * fullBlockProbeSqBudget (M a) ∂P := by
     exact integral_mono_ae hF_int (hbudget_int.const_mul _) hpoint
-  have hbudget_eval :
-      ∫ a, fullBlockProbeSqBudget (M a) ∂P =
-        (Fintype.card (BlockCoord d) : ℝ) *
-          ∑ α : BlockCoord d,
-            (Fintype.card (BlockCoord d) : ℝ) *
-              ∑ β : BlockCoord d,
-                3 *
-                  (∫ a,
+  have hbudget_eval : ∫ a, fullBlockProbeSqBudget (M a) ∂P = (Fintype.card (BlockCoord d) : ℝ) *
+          ∑ α : BlockCoord d, (Fintype.card (BlockCoord d) : ℝ) * ∑ β : BlockCoord d, 3 * (∫ a,
                       (fullBlockQuadratic (M a) (fullBlockCoordinateProbe α)) ^
                         (2 : ℕ) ∂P +
-                    ∫ a,
-                      (fullBlockQuadratic (M a) (fullBlockPlusProbe α β)) ^
-                        (2 : ℕ) ∂P +
+                    ∫ a, (fullBlockQuadratic (M a) (fullBlockPlusProbe α β)) ^ (2 : ℕ) ∂P +
                     ∫ a,
                       (fullBlockQuadratic (M a) (fullBlockMinusProbe α β)) ^
                         (2 : ℕ) ∂P) := by
@@ -310,18 +264,12 @@ theorem fullBlockNormalizedFluctuationOperatorNormSqAtScale_integral_le_probeBou
                 (fullBlockQuadratic (M a) (fullBlockMinusProbe α β)) ^ (2 : ℕ) ∂P := by
                 simpa [Pi.add_apply, add_assoc] using
                   integral_add (hci.add hpi) hmi
-          _ =
-            (∫ a,
-                (fullBlockQuadratic (M a) (fullBlockCoordinateProbe α)) ^ (2 : ℕ) ∂P +
-              ∫ a,
+          _ = (∫ a, (fullBlockQuadratic (M a) (fullBlockCoordinateProbe α)) ^ (2 : ℕ) ∂P + ∫ a,
                 (fullBlockQuadratic (M a) (fullBlockPlusProbe α β)) ^ (2 : ℕ) ∂P) +
               ∫ a,
                 (fullBlockQuadratic (M a) (fullBlockMinusProbe α β)) ^ (2 : ℕ) ∂P := by
                 rw [integral_add hci hpi]
-          _ =
-            ∫ a,
-                (fullBlockQuadratic (M a) (fullBlockCoordinateProbe α)) ^ (2 : ℕ) ∂P +
-              ∫ a,
+          _ = ∫ a, (fullBlockQuadratic (M a) (fullBlockCoordinateProbe α)) ^ (2 : ℕ) ∂P + ∫ a,
                 (fullBlockQuadratic (M a) (fullBlockPlusProbe α β)) ^ (2 : ℕ) ∂P +
               ∫ a,
                 (fullBlockQuadratic (M a) (fullBlockMinusProbe α β)) ^ (2 : ℕ) ∂P := by

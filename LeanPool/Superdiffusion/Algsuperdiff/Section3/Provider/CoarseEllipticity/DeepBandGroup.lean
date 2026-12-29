@@ -246,7 +246,7 @@ theorem measurable_cubeStreamIncrementLpTail_rpow_cutoff_probe (M : ABKModel d)
         rw [streamIncrementLpTail, ite_eq_right hc]
       rw [heq]
       exact hmass
-  exact ((htail.comp measurable_subtype_coe).pow_const _)
+  exact ((htail.comp measurable_subtypeVal).pow_const _)
 
 theorem probeDeepBandTail_measurable (M : ABKModel d) (Q : TriadicCube d)
     (top : ℤ) (k₀ N : ℕ) :

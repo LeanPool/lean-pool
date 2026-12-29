@@ -217,7 +217,7 @@ theorem homGapAbsorbAt {M : Section3.ABKModel d} (hlog : 4 ≤ |Real.log M.gamma
     ring
   have hgam : M.gamma ^ (5 : ℕ) = Real.exp (-(5 * u)) := by
     have hexp : Real.exp (Real.log M.gamma) = M.gamma := Real.exp_log hgpos
-    rw [← hexp, ← Real.exp_nat_mul]
+    rw [← hexp, ← Real.exp_natCast_mul]
     congr 1
     rw [habs]
     ring

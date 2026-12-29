@@ -48,13 +48,13 @@ variable (P : WholeSpaceBarrierData A)
 theorem boundedMeasurableToScalarL2_cubeBarrier (m : ℕ)
     (hVU : P.V ⊆ wholeSpaceCube d m) :
     boundedMeasurableToScalarL2 (isOpenBoundedConvexDomain_wholeSpaceCube d m)
-        ((P.measurable_cubeBarrier m).comp measurable_subtype_coe)
+        ((P.measurable_cubeBarrier m).comp measurable_subtypeVal)
         (fun y => P.abs_cubeBarrier_le m y) =
       ZeroTraceSobolev.toL2 (P.cubeRemainder m hVU) := by
   refine (Lp.ext_iff).2 ?_
   filter_upwards [boundedMeasurableToScalarL2_coeFn
       (isOpenBoundedConvexDomain_wholeSpaceCube d m)
-      ((P.measurable_cubeBarrier m).comp measurable_subtype_coe)
+      ((P.measurable_cubeBarrier m).comp measurable_subtypeVal)
       (fun y => P.abs_cubeBarrier_le m y),
     P.cubeBarrier_ae m hVU,
     self_mem_ae_restrict
@@ -76,7 +76,7 @@ theorem mul_analyticCubeResolvent_cubeBarrier_le (m : ℕ)
       A.hnu (A.cubeEllipticity m)
       (boundedMeasurableToScalarL2
         (isOpenBoundedConvexDomain_wholeSpaceCube d m)
-        (P.hf.comp measurable_subtype_coe) (fun y => P.hfD y))
+        (P.hf.comp measurable_subtypeVal) (fun y => P.hfD y))
       (ae_nonneg_boundedMeasurableToScalarL2
         (isOpenBoundedConvexDomain_wholeSpaceCube d m) P.hf P.hf0 P.hfD)
     rw [P.partSolution_eq_of_cube m hVU] at hae

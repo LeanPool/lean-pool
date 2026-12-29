@@ -1343,8 +1343,7 @@ theorem ENNReal_ofReal_norm_cubeAverageVec_source_fluxDefect_le_localCoarseGrain
             ENNReal.ofReal (Book.Ch02.HomogenizationErrorOnCube R s.1 .infinity (.finite 1)
               (rootPointwiseCoeffFamily R a) (scalarMatrix (d := d) sigma0)) *
             localSymmetricEnergyENorm R a u +
-          ENNReal.ofReal (Real.rpow s.1 (-(9 / 2 : ℝ))) *
-            (1 + ENNReal.ofReal
+          ENNReal.ofReal (Real.rpow s.1 (-(9 / 2 : ℝ))) * (1 + ENNReal.ofReal
               (Book.Ch02.HomogenizationErrorOnCube R (s.1 / 2) .infinity (.finite 2)
                 (rootPointwiseCoeffFamily R a) (scalarMatrix (d := d) sigma0)) ^ 2) *
             ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.1 g)) := by
@@ -1356,14 +1355,12 @@ theorem ENNReal_ofReal_norm_cubeAverageVec_source_fluxDefect_le_localCoarseGrain
     (rootPointwiseCoeffFamily R a) a0
   let E : ℝ := Real.sqrt (cubeAverage R (coefficientEnergyDensity A u.toCubeSet.grad))
   let B : ℝ := cubeBesovPositiveVectorSeminormTwo R s.1 g
-  let M : ℝ :=
-    _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d 1
+  let M : ℝ := _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d 1
   let X : ℝ := s.1⁻¹ * Real.sqrt sigma0 * H1 * E
   let Y : ℝ := Real.rpow s.1 (-(9 / 2 : ℝ)) * (H2 ^ 2 + 1) * B
   have hBdd : BddAbove (Set.range fun N : ℕ =>
       cubeBesovPositiveVectorPartialSeminormTwo R s.1 N g) :=
-    cubeBesovPositiveVectorPartialSeminormTwo_bddAbove_of_memLp_finiteP
-      R s s2 hss2 p hp g hg
+    cubeBesovPositiveVectorPartialSeminormTwo_bddAbove_of_memLp_finiteP R s s2 hss2 p hp g hg
   have hBneg : cubeBesovPositiveVectorSeminormTwo R s.1 (fun x => -g x) = B := by
     dsimp [B]
     exact cubeBesovPositiveVectorSeminormTwo_neg_of_memLp R s.1 g
@@ -1381,12 +1378,9 @@ theorem ENNReal_ofReal_norm_cubeAverageVec_source_fluxDefect_le_localCoarseGrain
   have hE_nonneg : 0 ≤ E := Real.sqrt_nonneg _
   have hd_nonneg : 0 ≤ (d : ℝ) := Nat.cast_nonneg d
   have hs_inv_nonneg : 0 ≤ s.1⁻¹ := inv_nonneg.mpr s.2.1.le
-  have hrpow52_nonneg : 0 ≤ Real.rpow s.1 (-(5 / 2 : ℝ)) :=
-    Real.rpow_nonneg s.2.1.le _
-  have hrpow9_nonneg : 0 ≤ Real.rpow s.1 (-(9 / 2 : ℝ)) :=
-    Real.rpow_nonneg s.2.1.le _
-  have hrpow3_nonneg : 0 ≤ Real.rpow s.1 (-3 : ℝ) :=
-    Real.rpow_nonneg s.2.1.le _
+  have hrpow52_nonneg : 0 ≤ Real.rpow s.1 (-(5 / 2 : ℝ)) := Real.rpow_nonneg s.2.1.le _
+  have hrpow9_nonneg : 0 ≤ Real.rpow s.1 (-(9 / 2 : ℝ)) := Real.rpow_nonneg s.2.1.le _
+  have hrpow3_nonneg : 0 ≤ Real.rpow s.1 (-3 : ℝ) := Real.rpow_nonneg s.2.1.le _
   have hX_nonneg : 0 ≤ X := by
     dsimp [X]
     exact mul_nonneg (mul_nonneg (mul_nonneg hs_inv_nonneg (Real.sqrt_nonneg _)) hH1_nonneg)
@@ -1412,16 +1406,14 @@ theorem ENNReal_ofReal_norm_cubeAverageVec_source_fluxDefect_le_localCoarseGrain
     rpow_neg_five_halves_le_rpow_neg_nine_halves s.2.1 s.2.2.le
   have hpow3 : Real.rpow s.1 (-3 : ℝ) ≤ Real.rpow s.1 (-(9 / 2 : ℝ)) :=
     rpow_neg_three_le_rpow_neg_nine_halves s.2.1 s.2.2.le
-  have hPublicEnvelopes :=
-    localCoarseGrainingPublicCorrectionEnvelopes R a sigma0 hsigma0 s
+  have hPublicEnvelopes := localCoarseGrainingPublicCorrectionEnvelopes R a sigma0 hsigma0 s
   have hH1eq : HomogenizationErrorOnCube R s.1 .infinity (.finite 1) A a0 = H1 := by
     dsimp [A, H1]
     exact homogenizationErrorOnCube_publicCoeffField_infinity_one_eq_ch02
       (rootPointwiseCoeffFamily R a) R s.1 a0
   obtain ⟨hresponseRaw, hweakRaw, hpoincareRaw⟩ :=
     localCoarseGrainingInternalCorrectionEnvelopes R a sigma0 hsigma0 s hPublicEnvelopes
-  have henergy :
-      (2 *
+  have henergy : (2 *
         _root_.HCPolySupport.ZeroTraceDirichletCorrectorData.zeroTraceFluxApexConstant d s.1) *
         coarseFluxResponseRHSEnergyBound R A a0 s.1 u.toCubeSet.grad ≤
       (2 * M * (d : ℝ)) * X :=

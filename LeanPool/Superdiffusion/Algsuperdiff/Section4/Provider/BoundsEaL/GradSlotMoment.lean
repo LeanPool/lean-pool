@@ -81,7 +81,7 @@ theorem measurable_gradLayerGauge (k : ℤ) (v : Fin d → ℤ) (i : ℤ) :
     Measurable fun omega : Cutoff.CutoffSample d => gradLayerGauge k v omega i :=
   ((Support.measurable_shellW1InfGradNorm k).comp
     (ShellField.measurable_translate (Support.triadicLatticePoint k v))).comp
-    ((measurable_pi_apply i).comp measurable_subtype_coe)
+    ((measurable_pi_apply i).comp measurable_subtypeVal)
 
 /-- The layer term of the D block: the layers whose shell index is at least the
 cube scale, where the proved per-shell display applies. -/

@@ -350,7 +350,7 @@ theorem measureReal_exists_cubeSupBound_gt_le (hd : 2 ≤ d) (M : ABKModel d) (m
         rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast, mul_pow,
           Real.sq_sqrt hnn]
       simp only [IndependentSums.gammaSigma]
-      rw [hsq, ← Real.exp_neg, hqdef, ← Real.exp_nat_mul]
+      rw [hsq, ← Real.exp_neg, hqdef, ← Real.exp_natCast_mul]
       congr 1
       push_cast
       ring

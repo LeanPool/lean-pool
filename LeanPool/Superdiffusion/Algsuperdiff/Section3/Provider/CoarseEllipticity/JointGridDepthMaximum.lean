@@ -129,7 +129,7 @@ private theorem summable_exp_neg_two_mul_succ {t : ℝ} (ht : 1 ≤ t) :
     ((summable_geometric_of_lt_one hq0 hq1).mul_right _).congr
       fun k => (pow_succ _ k).symm
   refine hgeom.congr fun k => ?_
-  rw [← Real.exp_nat_mul]
+  rw [← Real.exp_natCast_mul]
   congr 1
   push_cast
   ring
@@ -154,7 +154,7 @@ private theorem tsum_exp_neg_two_mul_succ_le {t : ℝ} (ht : 1 ≤ t) :
         Real.exp (-(2 * ((k : ℝ) + 1) * t)) = q ^ (k + 1) := by
       intro k
       dsimp [q]
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       congr 1
       push_cast
       ring
@@ -326,7 +326,7 @@ private theorem summable_exp_neg_natCast_add_one :
     summable_geometric_of_lt_one hq0 hq1
   refine (hgeom.mul_right q).congr fun n => ?_
   dsimp [q]
-  rw [← Real.exp_nat_mul, ← Real.exp_add]
+  rw [← Real.exp_natCast_mul, ← Real.exp_add]
   congr 1
   ring
 
@@ -456,7 +456,7 @@ theorem card_descendantsAtScale_originCube_le_exp (d : ℕ) (m : ℤ) (k : ℕ) 
   rw [hcast]
   have hexp : (3 : ℝ) ^ (d * (k + 1)) =
       Real.exp (((d * (k + 1) : ℕ) : ℝ) * Real.log 3) := by
-    rw [Real.exp_nat_mul, Real.exp_log (by norm_num : (0 : ℝ) < 3)]
+    rw [Real.exp_natCast_mul, Real.exp_log (by norm_num : (0 : ℝ) < 3)]
   rw [hexp]
   apply le_of_eq
   congr 1

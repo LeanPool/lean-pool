@@ -827,45 +827,33 @@ private theorem exists_const_integral_switchCubeEnergy_mul_principalBadEvent_ind
     ∃ Cbase c C : ℝ, 1 ≤ Cbase ∧ (d : ℝ) ^ 6 ≤ Cbase ∧ 0 < c ∧ 0 < C ∧
       ∀ (M : ABKModel d) (E : {E : ℝ // 1 ≤ E}) (m h : ℤ) (a : ℕ)
         (R : TriadicCube d) (P : CutoffSample d → BlockVec d),
-        Algsuperdiff.Frozen.Section3.inductionState M (m - 1) E →
-        0 < h →
-        a ≤ 32 →
+        Algsuperdiff.Frozen.Section3.inductionState M (m - 1) E → 0 < h → a ≤ 32 →
         R.scale = recurrenceMesoScale a M.gamma m h →
         max (Real.exp (2 * C)) (Disorder.cstar M)⁻¹ ≤ (E : ℝ) →
         c⁻¹ * (Disorder.cstar M)⁻¹ ≤ (E : ℝ) →
         (E : ℝ) ≤ M.gamma ^ (-(1 / 5 : ℝ)) →
         M.gamma / 2 + Real.exp (-(C⁻¹ * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹)) ≤ M.gamma →
-        M.gamma ≤ 1 / 1089 →
-        (h : ℝ) ≤ 6 * Disorder.cstar M * M.gamma⁻¹ →
-        AEStronglyMeasurable
+        M.gamma ≤ 1 / 1089 → (h : ℝ) ≤ 6 * Disorder.cstar M * M.gamma⁻¹ → AEStronglyMeasurable
             (fun omega : CutoffSample d => switchCubeEnergy M m R (P omega) omega)
             (cutoffSampleLaw M).toMeasure →
-        AEStronglyMeasurable
-            (fun omega : CutoffSample d =>
+        AEStronglyMeasurable (fun omega : CutoffSample d =>
               Real.sqrt (annealedSqrtNormSq (Annealed.sigmaBar M (m - 1)) (P omega)))
             (cutoffSampleLaw M).toMeasure →
-        Integrable
-            (fun omega : CutoffSample d =>
+        Integrable (fun omega : CutoffSample d =>
               annealedSqrtNormSq (Annealed.sigmaBar M (m - 1)) (P omega) ^ (2 : ℕ))
             (cutoffSampleLaw M).toMeasure →
-          Integrable
-              (fun omega : CutoffSample d =>
+          Integrable (fun omega : CutoffSample d =>
                 switchCubeEnergy M m R (P omega) omega *
-                  (principalBadEvent M (2 * Cbase) R (m - h)).indicator
-                    (fun _ => (1 : ℝ)) omega)
+                  (principalBadEvent M (2 * Cbase) R (m - h)).indicator (fun _ => (1 : ℝ)) omega)
               (cutoffSampleLaw M).toMeasure ∧
-          ∫ omega : CutoffSample d,
-              switchCubeEnergy M m R (P omega) omega *
-                (principalBadEvent M (2 * Cbase) R (m - h)).indicator
-                  (fun _ => (1 : ℝ)) omega
+          ∫ omega : CutoffSample d, switchCubeEnergy M m R (P omega) omega *
+                (principalBadEvent M (2 * Cbase) R (m - h)).indicator (fun _ => (1 : ℝ)) omega
               ∂(cutoffSampleLaw M).toMeasure ≤
-            (3 : ℝ) ^ (22 : ℝ) * (2 * (C * (Disorder.cstar M)⁻¹ * M.gamma⁻¹)) *
-                Real.sqrt
+            (3 : ℝ) ^ (22 : ℝ) * (2 * (C * (Disorder.cstar M)⁻¹ * M.gamma⁻¹)) * Real.sqrt
                   (∫ omega : CutoffSample d,
                     annealedSqrtNormSq (Annealed.sigmaBar M (m - 1)) (P omega) ^ (2 : ℕ)
                     ∂(cutoffSampleLaw M).toMeasure) *
-              (Real.exp
-                  (-(c * Disorder.cstar M * M.gamma⁻¹ *
+              (Real.exp (-(c * Disorder.cstar M * M.gamma⁻¹ *
                     (3 : ℝ) ^ (-5 * Provider.BadEvents.scaleGapPos (m - h) R.scale) *
                     (3 : ℝ) ^ Provider.BadEvents.scaleGapPos R.scale (m - h))) +
                 Real.exp (-Real.exp (c * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹))) ^
@@ -894,8 +882,7 @@ private theorem exists_const_integral_switchCubeEnergy_mul_principalBadEvent_ind
     have := mul_le_mul_of_nonneg_left (le_max_right C Kgate) hroot20
     nlinarith [this, hroot2, hKgate0]
   refine ⟨Cbase, c, Cout, hCbase, hCbased, hc, hCout0, ?_⟩
-  intro M E m h a R P hstate hh0 ha hRscale hEexp hEadm hEgamma hwindow hgamma hh
-    hXm hVm hVint
+  intro M E m h a R P hstate hh0 ha hRscale hEexp hEadm hEgamma hwindow hgamma hh hXm hVm hVint
   let : NeZero d := Algsuperdiff.Section3.Provider.BadEvents.neZeroOfModel M
   obtain ⟨hgpos, hcstar0, hginv0, hwindowC, hEexpC, hKgateE, hA0, hW0, hCb0, hRm, hRn⟩ :=
     (show ((0 : ℝ) < M.gamma) ∧ ((0 : ℝ) < Disorder.cstar M) ∧ ((0 : ℝ) < M.gamma⁻¹) ∧ (M.gamma /
@@ -912,10 +899,8 @@ private theorem exists_const_integral_switchCubeEnergy_mul_principalBadEvent_ind
   have hG0 : ∀ omega : CutoffSample d,
       0 ≤ coarseEnvelopeCentred M m (Annealed.sigmaBar M (m - 1)) m M.gamma
         coarseExponentOne.1 omega := fun omega =>
-    coarseEnvelopeCentred_nonneg M m m hgpos coarseExponentOne
-      (Annealed.sigmaBar M (m - 1)) omega
-  obtain ⟨hF0, hBmem, hBm, hBmom⟩ :=
-    (show (∀ omega : CutoffSample d,
+    coarseEnvelopeCentred_nonneg M m m hgpos coarseExponentOne (Annealed.sigmaBar M (m - 1)) omega
+  obtain ⟨hF0, hBmem, hBm, hBmom⟩ := (show (∀ omega : CutoffSample d,
       0 ≤ coarseEnvelopeCentred M m (Annealed.sigmaBar M (m - 1)) R.scale M.gamma
         coarseExponentOne.1 omega) ∧ (MemLp
       (fun omega : CutoffSample d =>
@@ -932,8 +917,7 @@ private theorem exists_const_integral_switchCubeEnergy_mul_principalBadEvent_ind
       ((3 : ℝ) ^ (22 : ℝ) * (2 * (C * (Disorder.cstar M)⁻¹ * M.gamma⁻¹))) ^ (8 : ℝ)) from
       @principalComplementEnergy_comparisonBounds1 (d) (C) (M) (m) (h) (a) (R) (ha) (hRscale)
         (hgamma) (hh) (hgpos) (hA0) (hW0) (hRm) (hGmem) (hGmom) (hG0))
-  have hBn : eLpNorm
-      (fun omega : CutoffSample d =>
+  have hBn : eLpNorm (fun omega : CutoffSample d =>
         coarseEnvelopeCentred M m (Annealed.sigmaBar M (m - 1)) R.scale M.gamma
           coarseExponentOne.1 (translateCutoffSample (triadicCubeShift R) omega))
       8 (cutoffSampleLaw M).toMeasure ≤ ENNReal.ofReal
@@ -943,8 +927,7 @@ private theorem exists_const_integral_switchCubeEnergy_mul_principalBadEvent_ind
   have hN0 : ∀ omega : CutoffSample d,
       0 ≤ annealedSqrtNormSq (Annealed.sigmaBar M (m - 1)) (P omega) := fun omega =>
     annealedSqrtNormSq_nonneg _ _
-  have hVmem : MemLp
-      (fun omega : CutoffSample d =>
+  have hVmem : MemLp (fun omega : CutoffSample d =>
         Real.sqrt (annealedSqrtNormSq (Annealed.sigmaBar M (m - 1)) (P omega)))
       4 (cutoffSampleLaw M).toMeasure :=
     memLp_sqrt_four_of_integrable_sq hN0 hVm hVint
@@ -971,14 +954,12 @@ private theorem exists_const_integral_switchCubeEnergy_mul_principalBadEvent_ind
       rw [← Real.rpow_mul hm40]
       norm_num
     rw [hroot, integral_congr_ae (Filter.Eventually.of_forall hV4), ← hm4]
-  have hVn : eLpNorm
-      (fun omega : CutoffSample d =>
+  have hVn : eLpNorm (fun omega : CutoffSample d =>
         Real.sqrt (annealedSqrtNormSq (Annealed.sigmaBar M (m - 1)) (P omega)))
       4 (cutoffSampleLaw M).toMeasure ≤ ENNReal.ofReal (m4 ^ ((1 : ℝ) / 4)) :=
     eLpNorm_four_le_ofReal_of_moment (fun omega => Real.sqrt_nonneg _) hVmem hCv0 hVmom
   -- the pointwise domination, the nonnegativity and the event
-  have hdom : ∀ omega : CutoffSample d,
-      switchCubeEnergy M m R (P omega) omega ≤
+  have hdom : ∀ omega : CutoffSample d, switchCubeEnergy M m R (P omega) omega ≤
         coarseEnvelopeCentred M m (Annealed.sigmaBar M (m - 1)) R.scale M.gamma
             coarseExponentOne.1 (translateCutoffSample (triadicCubeShift R) omega) *
           Real.sqrt (annealedSqrtNormSq (Annealed.sigmaBar M (m - 1)) (P omega)) ^ (2 : ℕ) :=
@@ -989,9 +970,7 @@ private theorem exists_const_integral_switchCubeEnergy_mul_principalBadEvent_ind
     fun _ => blockVecDot_coarseBlockMatrix_nonneg _ _ _
   have hE : MeasurableSet (principalBadEvent M (2 * Cbase) R (m - h)) :=
     measurableSet_principalBadEvent M (2 * Cbase) R (m - h)
-  set t : ℝ :=
-    Real.exp
-        (-(c * Disorder.cstar M * M.gamma⁻¹ *
+  set t : ℝ := Real.exp (-(c * Disorder.cstar M * M.gamma⁻¹ *
           (3 : ℝ) ^ (-5 * Provider.BadEvents.scaleGapPos (m - h) R.scale) *
           (3 : ℝ) ^ Provider.BadEvents.scaleGapPos R.scale (m - h))) +
       Real.exp (-Real.exp (c * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹)) with htdef
@@ -1013,8 +992,7 @@ private theorem exists_const_integral_switchCubeEnergy_mul_principalBadEvent_ind
     (fun omega => hF0 _) (fun _ => Real.sqrt_nonneg _) hX0 hdom hXm hBm hVm hCb0
     hCv0 hBn hVn hE htail
   have hsq : (m4 ^ ((1 : ℝ) / 4)) ^ (2 : ℕ) = Real.sqrt m4 := by
-    rw [← Real.rpow_natCast (m4 ^ ((1 : ℝ) / 4)) 2, ← Real.rpow_mul hm40,
-      Real.sqrt_eq_rpow]
+    rw [← Real.rpow_natCast (m4 ^ ((1 : ℝ) / 4)) 2, ← Real.rpow_mul hm40, Real.sqrt_eq_rpow]
     norm_num
   rw [hsq] at hmain
   refine ⟨hint, le_trans hmain ?_⟩
@@ -1024,8 +1002,7 @@ private theorem exists_const_integral_switchCubeEnergy_mul_principalBadEvent_ind
   have ht38 : (0 : ℝ) ≤ t ^ ((3 : ℝ) / 8) := Real.rpow_nonneg ht0 _
   have hS0 : (0 : ℝ) ≤ Real.sqrt m4 := Real.sqrt_nonneg _
   have hab : (0 : ℝ) ≤ (3 : ℝ) ^ (22 : ℝ) * 2 * (Disorder.cstar M)⁻¹ * M.gamma⁻¹ :=
-    mul_nonneg (mul_nonneg (mul_nonneg hW0.le (by norm_num))
-      (inv_pos.2 hcstar0).le) hginv0.le
+    mul_nonneg (mul_nonneg (mul_nonneg hW0.le (by norm_num)) (inv_pos.2 hcstar0).le) hginv0.le
   have hconst : (3 : ℝ) ^ (22 : ℝ) * (2 * (C * (Disorder.cstar M)⁻¹ * M.gamma⁻¹)) *
         (2 : ℝ) ^ ((3 : ℝ) / 8) ≤
       (3 : ℝ) ^ (22 : ℝ) * (2 * (Cout * (Disorder.cstar M)⁻¹ * M.gamma⁻¹)) := by

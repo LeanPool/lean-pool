@@ -159,7 +159,7 @@ theorem forgetShell_apply (j : ShellField d) (x : Vec d) :
 /-- Evaluation at a fixed point is continuous in the compact-open topology. -/
 theorem continuous_eval (x : Vec d) :
     Continuous (fun j : ShellField d ↦ j x) :=
-  (continuous_eval_const x).comp continuous_subtype_val.fst
+  (continuous_eval_const x).comp continuous_subtypeVal.fst
 
 theorem measurable_eval (x : Vec d) :
     Measurable (fun j : ShellField d ↦ j x) :=
@@ -174,13 +174,13 @@ theorem measurable_eval_entry (x : Vec d) (i k : Fin d) :
 in the compact-open topology. -/
 theorem continuous_eval_deriv (x : Vec d) :
     Continuous (fun j : ShellField d ↦ deriv j x) :=
-  (continuous_eval_const x).comp continuous_subtype_val.snd.fst
+  (continuous_eval_const x).comp continuous_subtypeVal.snd.fst
 
 /-- Evaluation of the stored second derivative at a fixed point is continuous
 in the compact-open topology. -/
 theorem continuous_eval_secondDeriv (x : Vec d) :
     Continuous (fun j : ShellField d ↦ secondDeriv j x) :=
-  (continuous_eval_const x).comp continuous_subtype_val.snd.snd
+  (continuous_eval_const x).comp continuous_subtypeVal.snd.snd
 
 private theorem measurable_forgetShell_entryTest (i k : Fin d)
     (phi : Vec d → ℝ) (hphi : IsProbeR phi) :
@@ -190,7 +190,7 @@ private theorem measurable_forgetShell_entryTest (i k : Fin d)
   have hFcont : Continuous (fun q : ShellField d × Vec d ↦ q.1 q.2 i k) := by
     have hval : Continuous (fun q : ShellField d × Vec d ↦ q.1 q.2) :=
       ContinuousEval.continuous_eval.comp
-        (((continuous_subtype_val.comp continuous_fst).fst).prodMk continuous_snd)
+        (((continuous_subtypeVal.comp continuous_fst).fst).prodMk continuous_snd)
     exact (continuous_apply k).comp ((continuous_apply i).comp hval)
   have hFmeas : Measurable F :=
     hFcont.measurable.mul (hphi.measurable.comp measurable_snd)

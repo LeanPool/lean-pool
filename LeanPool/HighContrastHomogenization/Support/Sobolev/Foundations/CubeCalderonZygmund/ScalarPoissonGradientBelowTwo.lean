@@ -700,7 +700,7 @@ theorem centeredCubeH10ScalarPoisson_gradient_cz_of_lt_two
       exact hvCZ
     have hVq : MemLp (hilbertifyVecField v.toH1Function.grad)
         q.conjugate.exponent μ := by
-      exact lt_of_le_of_lt hVgradBound <| ENNReal.mul_lt_top
+      refine memLp_iff_eLpNorm_of_isFiniteMeasure.mpr <| hVgradBound.trans_lt <| ENNReal.mul_lt_top
         (ENNReal.mul_lt_top hCczTop
           (ENNReal.inv_lt_top.mpr (ENNReal.ofReal_pos.mpr hsigma0)))
         hGq.eLpNorm_lt_top
@@ -715,7 +715,7 @@ theorem centeredCubeH10ScalarPoisson_gradient_cz_of_lt_two
       simpa only [v, μ] using
         ScalarPoissonGradientBelowTwo.centeredCube_memLp_value_two v
     have hVvalueQ : MemLp v.toH1Function.toFun q.conjugate.exponent μ := by
-      exact lt_of_le_of_lt hVvalueBound <| ENNReal.mul_lt_top
+      refine memLp_iff_eLpNorm_of_isFiniteMeasure.mpr <| hVvalueBound.trans_lt <| ENNReal.mul_lt_top
         (ENNReal.mul_lt_top hPTop.lt_top ENNReal.ofReal_lt_top)
         hVq.eLpNorm_lt_top
     have hFV : Integrable (fun x => F x * v.toH1Function.toFun x) μ := by

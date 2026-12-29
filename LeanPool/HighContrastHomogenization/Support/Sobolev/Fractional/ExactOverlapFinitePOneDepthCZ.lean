@@ -99,7 +99,7 @@ private theorem cubeDirichletDivergenceProblem_grad_memLp
       MeasureTheory.eLpNorm_norm _ hhq.aestronglyMeasurable, hField] using
       hC m 1 hField w (by norm_num)
         (cubeDirichletDivergenceProblem_to_centered_normalized m hh2 hw)
-  exact lt_of_le_of_lt hbound (by
+  exact memLp_iff_eLpNorm_of_isFiniteMeasure.mpr <| hbound.trans_lt (by
     simpa only [ENNReal.ofReal_one, inv_one, mul_one] using
       ENNReal.mul_lt_top hCtop hhq.eLpNorm_lt_top)
 

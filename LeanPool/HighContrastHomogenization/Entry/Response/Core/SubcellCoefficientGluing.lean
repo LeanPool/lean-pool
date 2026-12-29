@@ -117,7 +117,7 @@ theorem measurable_canonicalOptimizerStateReadout_of_sliceCover
     intro k
     exact measurable_integral_weighted_canonicalOptimizerBlockState hUopen hUfin hvol
       (A := fun w : slice k ↦ A w.1) (fun w ↦ w.2)
-      (fun i j φ hφ hc hs ↦ (hEntry i j hφ hc hs).comp measurable_subtype_coe)
+      (fun i j φ hφ hc hs ↦ (hEntry i j hφ hc hs).comp measurable_subtypeVal)
       (fun w ↦ responseCoeffOnOfSlice U (A w.1) w.2) (fun _ ↦ rfl) p q α hη
   have heq : (fun w : Om ↦ canonicalOptimizerStateReadout U (aU w) p q α η) =
       Set.liftCover slice f hagree hslices := by

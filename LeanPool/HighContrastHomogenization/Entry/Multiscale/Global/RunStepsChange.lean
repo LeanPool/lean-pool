@@ -345,91 +345,63 @@ The step carries two hypotheses beyond the printed statement:
 `hspan`, the conjunct-8 instance of `fixed_geometry_one_grid_propagation_full` spelled at the
 statement's own `C` — the theorem Skolemizes its own constant, so the instance cannot be built
 from `hsrc`/`hC`. -/
-theorem run_step_failed_test {d : ℕ} (hd : 2 ≤ d) (γ : ℝ) (hγ : γ ∈ Set.Ico (0 : ℝ) 1)
-    (P : Measure (CoeffSpace d)) (E : BlockMat d) (Ψ : ℝ → ℝ) (K : ℝ)
-    (Src : CoeffSpace d → ℝ) (hP : IsProbabilityMeasure P) (hst : IsStationaryLaw P)
-    (hur : IsUnitRangeLaw P) (hce : CoarseEllipticityDagger P γ E Ψ K Src)
-    (S : SelectionData) (ε σ B : ℝ) (hε : ε ∈ Set.Ioc (0 : ℝ) S.eps0)
-    (hσ : σ ∈ Set.Ioc (0 : ℝ) ε) (H jStar : ℕ) (hH : max 4 S.h ≤ H)
-    (hjStar : 2 * d ≤ 3 ^ jStar) (n₀ : ℤ)
-    (Csrc : ℝ) (hsrc : ⌈Csrc * Real.logb 3 (2 * K)⌉ ≤ (jStar : ℤ))
-    (a c C w : ℝ) (hC : 1 ≤ C) (ha1 : 1 ≤ a) (ha : (d : ℝ) ≤ a) (hw : w = a * C / d)
-    (hc : c = 1 / 2 * S.eta ε σ * Real.log (16 / 9)) (hL1 : 1 ≤ S.L ε σ)
-    (hweight : 4 * (Real.log (1 + 2 * C * (S.L ε σ : ℝ)) + Real.log (1 + C * (H : ℝ)) + c) ≤
-      a * C * ε * σ)
-    (hcomp : 1 / 2 * Real.log ((1 + Real.sqrt ε * σ) / (1 - Real.sqrt ε * σ)) +
-        2 * C * ((S.h : ℝ) + 2) * Real.log (1 + Real.sqrt ε * σ) ≤ C * σ / 4)
-    (st : RunState P γ S ε σ B E H jStar n₀)
-    (hlt : st.k < st.n)
-    (hsmall : profile P γ (Geometry.explicitRoundedGrid jStar st.m) jStar st.k st.n +
-        determinantDrift P γ (Geometry.explicitRoundedGrid jStar st.m) jStar st.n ≤ S.eta ε σ)
-    (heq : geometryUpdate ε st.m
-        (explicitCanonicalMetric (adaptedMean P (Geometry.explicitRoundedGrid jStar st.m)
-          (st.n + 2 * (S.L ε σ : ℤ)))) =
-      explicitCanonicalMetric (adaptedMean P (Geometry.explicitRoundedGrid jStar st.m)
-        (st.n + 2 * (S.L ε σ : ℤ))))
-    (hbr₁ : BlockMatLoewnerLE
-      (blockScale (1 - Real.sqrt ε * σ)
-        (adaptedMean P (Geometry.explicitRoundedGrid jStar st.m) (st.n + 2 * (S.L ε σ : ℤ))))
-      (adaptedMean P (Geometry.explicitRoundedGrid jStar (geometryUpdate ε st.m
-        (explicitCanonicalMetric (adaptedMean P (Geometry.explicitRoundedGrid jStar st.m)
-          (st.n + 2 * (S.L ε σ : ℤ)))))) (st.n + (S.L ε σ : ℤ))))
-    (hbr₂ : BlockMatLoewnerLE
-      (adaptedMean P (Geometry.explicitRoundedGrid jStar (geometryUpdate ε st.m
-        (explicitCanonicalMetric (adaptedMean P (Geometry.explicitRoundedGrid jStar st.m)
-          (st.n + 2 * (S.L ε σ : ℤ)))))) (st.n + (S.L ε σ : ℤ)))
-      (blockScale (1 + Real.sqrt ε * σ)
-        (adaptedMean P (Geometry.explicitRoundedGrid jStar st.m) (st.n + 2 * (S.L ε σ : ℤ)))))
-    (honeP : profile P γ (Geometry.explicitRoundedGrid jStar (geometryUpdate ε st.m
-          (explicitCanonicalMetric (adaptedMean P (Geometry.explicitRoundedGrid jStar st.m)
-            (st.n + 2 * (S.L ε σ : ℤ)))))) jStar
-          (st.n + (S.L ε σ : ℤ)) (st.n + (S.L ε σ : ℤ)) +
-        determinantDrift P γ (Geometry.explicitRoundedGrid jStar (geometryUpdate ε st.m
-          (explicitCanonicalMetric (adaptedMean P (Geometry.explicitRoundedGrid jStar st.m)
-            (st.n + 2 * (S.L ε σ : ℤ)))))) jStar (st.n + (S.L ε σ : ℤ)) ≤ 1)
-    (heccP : 1 / 2 * Real.log (‖geometryUpdate ε st.m
-          (explicitCanonicalMetric (adaptedMean P (Geometry.explicitRoundedGrid jStar st.m)
-            (st.n + 2 * (S.L ε σ : ℤ))))‖ *
-        ‖(geometryUpdate ε st.m
-          (explicitCanonicalMetric (adaptedMean P (Geometry.explicitRoundedGrid jStar st.m)
-            (st.n + 2 * (S.L ε σ : ℤ)))))⁻¹‖) ≤
-      ε / (S.L ε σ : ℝ) *
-        (((st.n : ℝ) + (S.L ε σ : ℝ)) - (jStar : ℝ) -
-          (⌈B * Real.logb 3 (2 + aspectRatio E)⌉ : ℤ)))
-    (htest : ¬ ((d : ℝ)⁻¹ *
-      detIncrement P (Geometry.explicitRoundedGrid jStar (geometryUpdate ε st.m
-        (explicitCanonicalMetric (adaptedMean P (Geometry.explicitRoundedGrid jStar st.m)
-          (st.n + 2 * (S.L ε σ : ℤ)))))) (st.n + (S.L ε σ : ℤ))
-        (st.n + (S.L ε σ : ℤ) + (H : ℤ)) < σ))
-    (haQ : 4 * (bigQ d γ : ℝ) * max 1 C ≤ a * C / d)
-    (hspan : profile P γ (Geometry.explicitRoundedGrid jStar (geometryUpdate ε st.m
-          (explicitCanonicalMetric (adaptedMean P (Geometry.explicitRoundedGrid jStar st.m)
-            (st.n + 2 * (S.L ε σ : ℤ)))))) jStar (st.n + (S.L ε σ : ℤ))
-          (st.n + (S.L ε σ : ℤ) + (H : ℤ)) +
-        determinantDrift P γ (Geometry.explicitRoundedGrid jStar (geometryUpdate ε st.m
-          (explicitCanonicalMetric (adaptedMean P (Geometry.explicitRoundedGrid jStar st.m)
-            (st.n + 2 * (S.L ε σ : ℤ)))))) jStar (st.n + (S.L ε σ : ℤ) + (H : ℤ)) ≤
-      C * (H : ℝ) *
-        (profile P γ (Geometry.explicitRoundedGrid jStar (geometryUpdate ε st.m
-            (explicitCanonicalMetric (adaptedMean P (Geometry.explicitRoundedGrid jStar st.m)
-              (st.n + 2 * (S.L ε σ : ℤ)))))) jStar (st.n + (S.L ε σ : ℤ))
-            (st.n + (S.L ε σ : ℤ)) +
-          determinantDrift P γ (Geometry.explicitRoundedGrid jStar (geometryUpdate ε st.m
-            (explicitCanonicalMetric (adaptedMean P (Geometry.explicitRoundedGrid jStar st.m)
-              (st.n + 2 * (S.L ε σ : ℤ)))))) jStar (st.n + (S.L ε σ : ℤ)) +
-          (Real.exp ((bigQ d γ : ℝ) *
-            detIncrement P (Geometry.explicitRoundedGrid jStar (geometryUpdate ε st.m
-              (explicitCanonicalMetric (adaptedMean P (Geometry.explicitRoundedGrid jStar st.m)
-                (st.n + 2 * (S.L ε σ : ℤ)))))) (st.n + (S.L ε σ : ℤ))
-              (st.n + (S.L ε σ : ℤ) + (H : ℤ))) - 1))) :
-    ∃ st' : RunState P γ S ε σ B E H jStar n₀,
-      st'.m = geometryUpdate ε st.m
-          (explicitCanonicalMetric (adaptedMean P (Geometry.explicitRoundedGrid jStar st.m)
-            (st.n + 2 * (S.L ε σ : ℤ)))) ∧
-        st'.k = st.n + (S.L ε σ : ℤ) ∧ st'.n = st.n + (S.L ε σ : ℤ) + (H : ℤ) ∧
-        st'.i = st.i + 1 ∧
-        runGauge P γ jStar (S.eta ε σ) a w S.h st'.m st'.k st'.n -
-            runGauge P γ jStar (S.eta ε σ) a w S.h st.m st.k st.n ≤ -c := by
+theorem run_step_failed_test {d : ℕ} (hd : 2 ≤ d) (γ : ℝ) (hγ : γ ∈ Set.Ico (0 : ℝ) 1) (P :
+    Measure (CoeffSpace d)) (E : BlockMat d) (Ψ : ℝ → ℝ) (K : ℝ) (Src : CoeffSpace d → ℝ) (hP :
+    IsProbabilityMeasure P) (hst : IsStationaryLaw P) (hur : IsUnitRangeLaw P) (hce :
+    CoarseEllipticityDagger P γ E Ψ K Src) (S : SelectionData) (ε σ B : ℝ) (hε : ε ∈ Set.Ioc (0 :
+    ℝ) S.eps0) (hσ : σ ∈ Set.Ioc (0 : ℝ) ε) (H jStar : ℕ) (hH : max 4 S.h ≤ H) (hjStar : 2 * d ≤ 3
+    ^ jStar) (n₀ : ℤ) (Csrc : ℝ) (hsrc : ⌈Csrc * Real.logb 3 (2 * K)⌉ ≤ (jStar : ℤ)) (a c C w : ℝ)
+    (hC : 1 ≤ C) (ha1 : 1 ≤ a) (ha : (d : ℝ) ≤ a) (hw : w = a * C / d) (hc : c = 1 / 2 * S.eta ε σ
+    * Real.log (16 / 9)) (hL1 : 1 ≤ S.L ε σ) (hweight : 4 * (Real.log (1 + 2 * C * (S.L ε σ : ℝ))
+    + Real.log (1 + C * (H : ℝ)) + c) ≤ a * C * ε * σ) (hcomp : 1 / 2 * Real.log ((1 + Real.sqrt ε
+    * σ) / (1 - Real.sqrt ε * σ)) + 2 * C * ((S.h : ℝ) + 2) * Real.log (1 + Real.sqrt ε * σ) ≤ C *
+    σ / 4) (st : RunState P γ S ε σ B E H jStar n₀) (hlt : st.k < st.n) (hsmall : profile P γ
+    (Geometry.explicitRoundedGrid jStar st.m) jStar st.k st.n + determinantDrift P γ
+    (Geometry.explicitRoundedGrid jStar st.m) jStar st.n ≤ S.eta ε σ) (heq : geometryUpdate ε st.m
+    (explicitCanonicalMetric (adaptedMean P (Geometry.explicitRoundedGrid jStar st.m) (st.n + 2 *
+    (S.L ε σ : ℤ)))) = explicitCanonicalMetric (adaptedMean P (Geometry.explicitRoundedGrid jStar
+    st.m) (st.n + 2 * (S.L ε σ : ℤ)))) (hbr₁ : BlockMatLoewnerLE (blockScale (1 - Real.sqrt ε * σ)
+    (adaptedMean P (Geometry.explicitRoundedGrid jStar st.m) (st.n + 2 * (S.L ε σ : ℤ))))
+    (adaptedMean P (Geometry.explicitRoundedGrid jStar (geometryUpdate ε st.m
+    (explicitCanonicalMetric (adaptedMean P (Geometry.explicitRoundedGrid jStar st.m) (st.n + 2 *
+    (S.L ε σ : ℤ)))))) (st.n + (S.L ε σ : ℤ)))) (hbr₂ : BlockMatLoewnerLE (adaptedMean P
+    (Geometry.explicitRoundedGrid jStar (geometryUpdate ε st.m (explicitCanonicalMetric
+    (adaptedMean P (Geometry.explicitRoundedGrid jStar st.m) (st.n + 2 * (S.L ε σ : ℤ)))))) (st.n
+    + (S.L ε σ : ℤ))) (blockScale (1 + Real.sqrt ε * σ) (adaptedMean P
+    (Geometry.explicitRoundedGrid jStar st.m) (st.n + 2 * (S.L ε σ : ℤ))))) (honeP : profile P γ
+    (Geometry.explicitRoundedGrid jStar (geometryUpdate ε st.m (explicitCanonicalMetric
+    (adaptedMean P (Geometry.explicitRoundedGrid jStar st.m) (st.n + 2 * (S.L ε σ : ℤ)))))) jStar
+    (st.n + (S.L ε σ : ℤ)) (st.n + (S.L ε σ : ℤ)) + determinantDrift P γ
+    (Geometry.explicitRoundedGrid jStar (geometryUpdate ε st.m (explicitCanonicalMetric
+    (adaptedMean P (Geometry.explicitRoundedGrid jStar st.m) (st.n + 2 * (S.L ε σ : ℤ)))))) jStar
+    (st.n + (S.L ε σ : ℤ)) ≤ 1) (heccP : 1 / 2 * Real.log (‖geometryUpdate ε st.m
+    (explicitCanonicalMetric (adaptedMean P (Geometry.explicitRoundedGrid jStar st.m) (st.n + 2 *
+    (S.L ε σ : ℤ))))‖ * ‖(geometryUpdate ε st.m (explicitCanonicalMetric (adaptedMean P
+    (Geometry.explicitRoundedGrid jStar st.m) (st.n + 2 * (S.L ε σ : ℤ)))))⁻¹‖) ≤ ε / (S.L ε σ :
+    ℝ) * (((st.n : ℝ) + (S.L ε σ : ℝ)) - (jStar : ℝ) - (⌈B * Real.logb 3 (2 + aspectRatio E)⌉ :
+    ℤ))) (htest : ¬ ((d : ℝ)⁻¹ * detIncrement P (Geometry.explicitRoundedGrid jStar
+    (geometryUpdate ε st.m (explicitCanonicalMetric (adaptedMean P (Geometry.explicitRoundedGrid
+    jStar st.m) (st.n + 2 * (S.L ε σ : ℤ)))))) (st.n + (S.L ε σ : ℤ)) (st.n + (S.L ε σ : ℤ) + (H :
+    ℤ)) < σ)) (haQ : 4 * (bigQ d γ : ℝ) * max 1 C ≤ a * C / d) (hspan : profile P γ
+    (Geometry.explicitRoundedGrid jStar (geometryUpdate ε st.m (explicitCanonicalMetric
+    (adaptedMean P (Geometry.explicitRoundedGrid jStar st.m) (st.n + 2 * (S.L ε σ : ℤ)))))) jStar
+    (st.n + (S.L ε σ : ℤ)) (st.n + (S.L ε σ : ℤ) + (H : ℤ)) + determinantDrift P γ
+    (Geometry.explicitRoundedGrid jStar (geometryUpdate ε st.m (explicitCanonicalMetric
+    (adaptedMean P (Geometry.explicitRoundedGrid jStar st.m) (st.n + 2 * (S.L ε σ : ℤ)))))) jStar
+    (st.n + (S.L ε σ : ℤ) + (H : ℤ)) ≤ C * (H : ℝ) * (profile P γ (Geometry.explicitRoundedGrid
+    jStar (geometryUpdate ε st.m (explicitCanonicalMetric (adaptedMean P
+    (Geometry.explicitRoundedGrid jStar st.m) (st.n + 2 * (S.L ε σ : ℤ)))))) jStar (st.n + (S.L ε
+    σ : ℤ)) (st.n + (S.L ε σ : ℤ)) + determinantDrift P γ (Geometry.explicitRoundedGrid jStar
+    (geometryUpdate ε st.m (explicitCanonicalMetric (adaptedMean P (Geometry.explicitRoundedGrid
+    jStar st.m) (st.n + 2 * (S.L ε σ : ℤ)))))) jStar (st.n + (S.L ε σ : ℤ)) + (Real.exp ((bigQ d γ
+    : ℝ) * detIncrement P (Geometry.explicitRoundedGrid jStar (geometryUpdate ε st.m
+    (explicitCanonicalMetric (adaptedMean P (Geometry.explicitRoundedGrid jStar st.m) (st.n + 2 *
+    (S.L ε σ : ℤ)))))) (st.n + (S.L ε σ : ℤ)) (st.n + (S.L ε σ : ℤ) + (H : ℤ))) - 1))) : ∃ st' :
+    RunState P γ S ε σ B E H jStar n₀, st'.m = geometryUpdate ε st.m (explicitCanonicalMetric
+    (adaptedMean P (Geometry.explicitRoundedGrid jStar st.m) (st.n + 2 * (S.L ε σ : ℤ)))) ∧ st'.k
+    = st.n + (S.L ε σ : ℤ) ∧ st'.n = st.n + (S.L ε σ : ℤ) + (H : ℤ) ∧ st'.i = st.i + 1 ∧ runGauge
+    P γ jStar (S.eta ε σ) a w S.h st'.m st'.k st'.n - runGauge P γ jStar (S.eta ε σ) a w S.h st.m
+    st.k st.n ≤ -c := by
   classical
   let := hP
   have : NeZero d := ⟨by omega⟩
@@ -467,8 +439,7 @@ theorem run_step_failed_test {d : ℕ} (hd : 2 ≤ d) (γ : ℝ) (hγ : γ ∈ S
   have hstgen := st.hgen
   have hc0 : 0 ≤ c := by
     rw [hc]
-    exact mul_nonneg (mul_nonneg (by norm_num) hη0.le)
-      (Real.log_nonneg (by norm_num))
+    exact mul_nonneg (mul_nonneg (by norm_num) hη0.le) (Real.log_nonneg (by norm_num))
   have hlogL : 0 ≤ Real.log (1 + 2 * C * (S.L ε σ : ℝ)) := by
     have hprod : (0 : ℝ) ≤ 2 * C * (S.L ε σ : ℝ) :=
       mul_nonneg (mul_nonneg (by norm_num) (le_trans zero_le_one hC)) (Nat.cast_nonneg _)
@@ -500,8 +471,7 @@ theorem run_step_failed_test {d : ℕ} (hd : 2 ≤ d) (γ : ℝ) (hγ : γ ∈ S
       (explicitCanonicalMetric (adaptedMean P (Geometry.explicitRoundedGrid jStar st.m) st.k)) :=
     Geometry.projectiveDistance_nonneg st.hm
       (explicitCanonicalMetric_posDef _ (Recurrence.isSymmetricBlockMat_adaptedMean _ _ _)
-        (run_adaptedMean_blockPosDef hd P γ E Ψ K Src hP hst hce jStar hjStar
-          st.m st.hm st.k))
+        (run_adaptedMean_blockPosDef hd P γ E Ψ K Src hP hst hce jStar hjStar st.m st.hm st.k))
   have hx0 := profile_add_determinantDrift_nonneg d hd P γ E Ψ K Src hst hce jStar hjStar
     st.m st.hm st.k st.n st.hk st.hkn
   have hxP0 := profile_add_determinantDrift_nonneg d hd P γ E Ψ K Src hst hce jStar hjStar
@@ -547,12 +517,9 @@ theorem run_step_failed_test {d : ℕ} (hd : 2 ≤ d) (γ : ℝ) (hγ : γ ∈ S
           (st.n + 2 * (S.L ε σ : ℤ)))))) (st.n + (S.L ε σ : ℤ))
         (st.n + (S.L ε σ : ℤ) + (H : ℤ)))
       S.h st.k st.n (st.n + 2 * (S.L ε σ : ℤ)) (st.n + (S.L ε σ : ℤ))
-      (st.n + (S.L ε σ : ℤ) + (H : ℤ))
-      hw
-      (by rw [hw]
+      (st.n + (S.L ε σ : ℤ) + (H : ℤ)) hw (by rw [hw]
           exact div_nonneg (mul_nonneg (by linarith only [ha1] : (0 : ℝ) ≤ a) (by linarith only
-            [hC] : (0 : ℝ) ≤ C))
-            (Nat.cast_nonneg d))
+            [hC] : (0 : ℝ) ≤ C)) (Nat.cast_nonneg d))
       hδ0 hstk hstkn (by omega) (by omega) (by omega) (by omega) hbr₂ hft (by linarith only [hΔ])
 end
 

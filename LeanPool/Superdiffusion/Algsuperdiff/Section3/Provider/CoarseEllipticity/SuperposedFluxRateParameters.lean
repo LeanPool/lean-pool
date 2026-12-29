@@ -148,7 +148,7 @@ private theorem three_le_rate_and_two_mul_overlap_le_exp_rate_div_eight
   have hmul : (18 : ℝ) * (99 : ℝ) ^ d ≤ Real.exp 18 * (Real.exp 99) ^ d :=
     mul_le_mul heighteen hpow (by positivity) (Real.exp_pos _).le
   have hexpPow : (Real.exp 99) ^ d = Real.exp (99 * (d : ℝ)) := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     ring
   refine ⟨by nlinarith [hlinear], ?_⟩

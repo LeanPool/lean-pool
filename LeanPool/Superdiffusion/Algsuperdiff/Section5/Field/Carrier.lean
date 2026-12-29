@@ -153,7 +153,7 @@ theorem ae_mem_range_fullSample_val (M : ABKModel d) :
 noncomputable def fullSampleLaw (M : ABKModel d) : ProbabilityMeasure (FullSample d M.gamma) :=
   ⟨Measure.comap (Subtype.val : FullSample d M.gamma → CutoffSample d)
       (cutoffSampleLaw M).toMeasure,
-    (MeasurableEmbedding.subtype_coe
+    (MeasurableEmbedding.subtypeVal
       (measurableSet_fullTailGood d M.gamma)).isProbabilityMeasure_comap
       (ae_mem_range_fullSample_val M)⟩
 
@@ -166,7 +166,7 @@ theorem map_fullSampleLaw_val (M : ABKModel d) :
     Measure.map (Subtype.val : FullSample d M.gamma → CutoffSample d)
         (fullSampleLaw M).toMeasure =
         (cutoffSampleLaw M).toMeasure.restrict {omega | FullTailGood M.gamma omega} :=
-      map_comap_subtype_coe (measurableSet_fullTailGood d M.gamma)
+      map_comap_subtypeVal (measurableSet_fullTailGood d M.gamma)
         (cutoffSampleLaw M).toMeasure
     _ = (cutoffSampleLaw M).toMeasure :=
       Measure.restrict_eq_self_of_ae_mem (ae_fullTailGood M)

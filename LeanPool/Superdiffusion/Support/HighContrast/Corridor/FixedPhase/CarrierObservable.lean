@@ -403,7 +403,7 @@ theorem measurable_coreLocalEnergyR {ℓ : ℝ} {σ : Vec d} {Θ : ℝ} (hΘ : 1
   have hEntry : ∀ (i j : Fin d) {φ : Vec d → ℝ}, IsProbeR φ →
       Function.support φ ⊆ V →
       Measurable (fun ω : ↥G => entryTestR i j φ (ω : RegCoeffField d)) :=
-    fun i j φ hφ _ => (measurable_entryTestR i j hφ).comp measurable_subtype_coe
+    fun i j φ hφ _ => (measurable_entryTestR i j hφ).comp measurable_subtypeVal
   have hEntrySmooth : ∀ (i j : Fin d) {φ : Vec d → ℝ},
       ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ → tsupport φ ⊆ V →
       Measurable (fun ω : ↥G => entryTestR i j φ (ω : RegCoeffField d)) := by

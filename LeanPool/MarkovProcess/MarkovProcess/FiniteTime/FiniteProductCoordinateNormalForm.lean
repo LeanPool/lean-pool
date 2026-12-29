@@ -35,18 +35,18 @@ structure CoordinateProductTerm (I α : Type*) [TopologicalSpace α] where
 
 /-- The continuous function represented by one coordinate-product term. -/
 def CoordinateProductTerm.toContinuousMap (t : CoordinateProductTerm I α) : C(I → α, ℝ) :=
-  t.coefficient • (t.factors.map (fun p ↦ coordinate p.1 (p.2 : C(α, ℝ)))).prod
+  t.coefficient • (t.factors.map (fun p ↦ coordinate p.1 p.2.toContinuousMap)).prod
 
 @[simp]
 theorem CoordinateProductTerm.toContinuousMap_apply
     (t : CoordinateProductTerm I α) (x : I → α) :
     t.toContinuousMap x = t.coefficient * (t.factors.map (fun p ↦ p.2 (x p.1))).prod := by
-  rw [CoordinateProductTerm.toContinuousMap, ContinuousMap.smul_apply, smul_eq_mul]
+  rw [CoordinateProductTerm.toContinuousMap, smul_apply, smul_eq_mul]
   congr 1
   induction t.factors with
   | nil => rfl
   | cons p factors ih =>
-      simp only [List.map_cons, List.prod_cons, ContinuousMap.mul_apply, coordinate_apply]
+      simp only [List.map_cons, List.prod_cons, mul_apply, coordinate_apply]
       change p.2 (x p.1) * _ = p.2 (x p.1) * _
       exact congrArg (fun z ↦ p.2 (x p.1) * z) ih
 
@@ -62,7 +62,7 @@ theorem coordinatePolynomial_apply (terms : List (CoordinateProductTerm I α)) (
   | nil => rfl
   | cons t terms ih =>
       rw [coordinatePolynomial]
-      simp only [List.map_cons, List.sum_cons, ContinuousMap.add_apply,
+      simp only [List.map_cons, List.sum_cons, add_apply,
         CoordinateProductTerm.toContinuousMap_apply]
       change _ + coordinatePolynomial terms x = _
       rw [ih]
@@ -95,7 +95,7 @@ theorem CoordinateProductTerm.toContinuousMap_mul
     (s.mul t).toContinuousMap = s.toContinuousMap * t.toContinuousMap := by
   ext x
   simp only [CoordinateProductTerm.toContinuousMap_apply, CoordinateProductTerm.mul,
-    List.map_append, List.prod_append, ContinuousMap.mul_apply]
+    List.map_append, List.prod_append, mul_apply]
   ac_rfl
 
 @[simp]
@@ -134,7 +134,7 @@ theorem exists_coordinateProductTerms_of_mem_coordinateC0Subalgebra
     {h : C(I → α, ℝ)} (hh : h ∈ coordinateC0Subalgebra (I := I) (α := α)) :
     ∃ terms : List (CoordinateProductTerm I α), h = coordinatePolynomial terms := by
   change h ∈ Algebra.adjoin ℝ
-    {g | ∃ (i : I) (f : C₀(α, ℝ)), g = coordinate i (f : C(α, ℝ))} at hh
+    {g | ∃ (i : I) (f : C₀(α, ℝ)), g = coordinate i f.toContinuousMap} at hh
   induction hh using Algebra.adjoin_induction with
   | mem g hg =>
       obtain ⟨i, f, rfl⟩ := hg

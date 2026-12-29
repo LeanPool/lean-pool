@@ -107,7 +107,8 @@ theorem memLp_volumeRestrict_of_normalizedL2Norm_ne_top
     exact AEStronglyMeasurable.mono_ac Measure.smul_absolutelyContinuous
       hvmeas.restrict
   have hmemNorm : MemLp v 2 (volumeNormalizedMeasure V) := by
-    rw [memLp_iff, ← normalizedL2Norm_eq_eLpNorm_volumeNormalizedMeasure V v hmeasNorm]
+    rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero,
+      ← normalizedL2Norm_eq_eLpNorm_volumeNormalizedMeasure V v hmeasNorm]
     exact lt_top_iff_ne_top.2 hnorm
   have hscaled := hmemNorm.smul_measure hVtop
   simpa only [volumeNormalizedMeasure, smul_smul,

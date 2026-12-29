@@ -274,6 +274,36 @@ private theorem vecDot_cellPart_eq_integral_cellPairing {d : ℕ} {ι α : Type*
       = vecDot Ncell.1 Y.2 + vecDot Y.1 Ncell.2 := hM.symm
   rw [hInt_split, hcm, hcn, sub_zero]
 
+/-- The mean of a subcell optimizer field is the block response mean of the coarse block of that
+subcell, minus sign. -/
+private theorem cellAverage_subcellOptimizer_respCoeffMinus_eq {d : ℕ} [NeZero d]
+    {jStar : ℕ} (hjStar : 2 * d ≤ 3 ^ jStar) {F : BlockMat d}
+    (hm : (explicitCanonicalMetric F).PosDef) {H : ℕ} {s t : ℤ} (ht : t = s + (H : ℤ))
+    (p q : Vec d) {w : Fin d → ℤ} (hw : w ∈ triadicIndexBox d H) (a : CoeffSpace d)
+    (v : AHarmonicFunction (respCoeffMinus F a) (adaptedCellAtCenter (respGrid jStar F) s w))
+    (hv : IsResponseMaximizer (adaptedCellAtCenter (respGrid jStar F) s w) p q
+      (respCoeffMinus F a) v) :
+    cellAverage (adaptedCellAtCenter (respGrid jStar F) s w)
+        (optimizerField (respCoeffMinus F a) v) =
+      blockResponseMean (coarseBlockMatrix (adaptedCellAtCenter (respGrid jStar F) s w)
+        (respCoeffMinus F a)) (-p, q) := by
+  have hq : IsUnit (respGrid jStar F) := Geometry.isUnit_roundedGrid hjStar hm
+  obtain ⟨lam, Lam, f, _hlam, _hle, hEll, hae⟩ :=
+    exists_elliptic_representative_respCell_respCoeffMinus hjStar hm t a
+  have hstH : t - (H : ℤ) = s := by omega
+  have hVU : adaptedCellAtCenter (respGrid jStar F) s w ⊆ respCell jStar F t := by
+    simpa only [hstH, respCell] using
+      adaptedCellAtCenter_subset_adaptedCell (respGrid jStar F) t H hw
+  have hVmeas : MeasurableSet (adaptedCellAtCenter (respGrid jStar F) s w) :=
+    (isOpen_adaptedCellAtCenter_of_isUnit hq s w).measurableSet
+  have hEllV : IsEllipticFieldOn lam Lam (adaptedCellAtCenter (respGrid jStar F) s w) f :=
+    isEllipticFieldOn_subset hEll hVU hVmeas
+  have haeV : respCoeffMinus F a
+      =ᵐ[volumeMeasureOn (adaptedCellAtCenter (respGrid jStar F) s w)] f :=
+    MeasureTheory.ae_mono (MeasureTheory.Measure.restrict_mono hVU le_rfl) hae
+  exact cellAverage_optimizerField_adaptedCellAtCenter_eq_blockResponseMean (q := respGrid jStar F)
+    hq s w hEllV haeV p q v hv
+
 /-- **The cell half of the cutoff-mean row on the carriers, minus sign.**  Let `Ncell` be the cell
 part of the cutoff-mean defect of `p.response.transfer` produced by the centred cutoff
 decomposition of the terminal optimizer state of the recentred coefficient `a_- = a - g`, namely
@@ -284,28 +314,21 @@ cell-pairing row at the concrete crossing of the difference between the terminal
 optimizer means, discharges its pathwise bound by the direct full-dual pairing estimate, discharges
 its deficit value by the rescaling of the mean subcell deficit, and rewrites its flat average back
 to `Ncell` with the crossed-pairing linearity and the cancellation of the constant cell means. -/
-theorem abs_vecDot_cellPart_respYMinus_le {d : ℕ} [NeZero d]
-    (P : Measure (CoeffSpace d)) [IsProbabilityMeasure P] (hstat : IsStationaryLaw P)
-    (jStar : ℕ) (hjStar : 2 * d ≤ 3 ^ jStar) (F : BlockMat d)
-    (hm : (explicitCanonicalMetric F).PosDef)
-    (H : ℕ) (s t : ℤ) (ht : t = s + (H : ℤ)) (hjs : (jStar : ℤ) ≤ s) (e : Vec d)
-    (φ : Vec d → ℝ) (hφ : IsResponseCutoff (respGrid jStar F) t φ)
-    (uM : (a : CoeffSpace d) → AHarmonicFunction (respCoeffMinus F a) (respCell jStar F t))
-    (hmax : ∀ a, IsResponseMaximizer (respCell jStar F t) (respP (respMean P jStar F t) e)
-      (respqMinus P jStar F t e) (respCoeffMinus F a) (uM a))
-    (v : (w : Fin d → ℤ) → (a : CoeffSpace d) →
-      AHarmonicFunction (respCoeffMinus F a) (adaptedCellAtCenter (respGrid jStar F) s w))
-    (hmaxV : ∀ w ∈ triadicIndexBox d H, ∀ a,
-      IsResponseMaximizer (adaptedCellAtCenter (respGrid jStar F) s w)
-        (respP (respMean P jStar F t) e) (respqMinus P jStar F t e) (respCoeffMinus F a) (v w a))
-    (hsum : Summable (respSourceLoadSummand P jStar F s (respCoeffMinus F)
-      (respYMinus P jStar F t e)))
-    (hblk : ∀ w : Fin d → ℤ,
-      HasIntegrableCoarseBlock P (adaptedCellAtCenter (respGrid jStar F) s w))
-    (hrespint : ∀ a, MeasureTheory.IntegrableOn
-      (scalarResponseIntegrand (respCell jStar F t) (respCoeffMinus F a)
-        (respP (respMean P jStar F t) e) (respqMinus P jStar F t e) (uM a))
-      (respCell jStar F t))
+theorem abs_vecDot_cellPart_respYMinus_le {d : ℕ} [NeZero d] (P : Measure (CoeffSpace d))
+    [IsProbabilityMeasure P] (hstat : IsStationaryLaw P) (jStar : ℕ) (hjStar : 2 * d ≤ 3 ^ jStar)
+    (F : BlockMat d) (hm : (explicitCanonicalMetric F).PosDef) (H : ℕ) (s t : ℤ) (ht : t = s + (H
+    : ℤ)) (hjs : (jStar : ℤ) ≤ s) (e : Vec d) (φ : Vec d → ℝ) (hφ : IsResponseCutoff (respGrid
+    jStar F) t φ) (uM : (a : CoeffSpace d) → AHarmonicFunction (respCoeffMinus F a) (respCell
+    jStar F t)) (hmax : ∀ a, IsResponseMaximizer (respCell jStar F t) (respP (respMean P jStar F
+    t) e) (respqMinus P jStar F t e) (respCoeffMinus F a) (uM a)) (v : (w : Fin d → ℤ) → (a :
+    CoeffSpace d) → AHarmonicFunction (respCoeffMinus F a) (adaptedCellAtCenter (respGrid jStar F)
+    s w)) (hmaxV : ∀ w ∈ triadicIndexBox d H, ∀ a, IsResponseMaximizer (adaptedCellAtCenter
+    (respGrid jStar F) s w) (respP (respMean P jStar F t) e) (respqMinus P jStar F t e)
+    (respCoeffMinus F a) (v w a)) (hsum : Summable (respSourceLoadSummand P jStar F s
+    (respCoeffMinus F) (respYMinus P jStar F t e))) (hblk : ∀ w : Fin d → ℤ,
+    HasIntegrableCoarseBlock P (adaptedCellAtCenter (respGrid jStar F) s w)) (hrespint : ∀ a,
+    MeasureTheory.IntegrableOn (scalarResponseIntegrand (respCell jStar F t) (respCoeffMinus F a)
+    (respP (respMean P jStar F t) e) (respqMinus P jStar F t e) (uM a)) (respCell jStar F t))
     (hJint : ∀ w ∈ triadicIndexBox d H, Integrable (fun a =>
       ResponseJ (adaptedCellAtCenter (respGrid jStar F) s w) (respP (respMean P jStar F t) e)
         (respqMinus P jStar F t e) (respCoeffMinus F a)) P)
@@ -317,14 +340,12 @@ theorem abs_vecDot_cellPart_respYMinus_le {d : ℕ} [NeZero d]
       (respqMinus P jStar F t e) (respCoeffMinus F a)) P)
     (hJs : Integrable (fun a => respJ (respGrid jStar F) s (respP (respMean P jStar F t) e)
       (respqMinus P jStar F t e) (respCoeffMinus F a)) P)
-    (hUL : ∀ w ∈ triadicIndexBox d H, ∀ a : CoeffSpace d, 0 ≤
-      vecDot (respYMinus P jStar F t e).1 (matVecMul (coarseBlockMatrix
-        (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffMinus F a)).upperLeft
-        (respYMinus P jStar F t e).1))
-    (hLR : ∀ w ∈ triadicIndexBox d H, ∀ a : CoeffSpace d, 0 ≤
-      vecDot (respYMinus P jStar F t e).2 (matVecMul (coarseBlockMatrix
-        (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffMinus F a)).lowerRight
-        (respYMinus P jStar F t e).2))
+    (hUL : ∀ w ∈ triadicIndexBox d H, ∀ a : CoeffSpace d, 0 ≤ vecDot (respYMinus P jStar F t e).1
+      (matVecMul (coarseBlockMatrix (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffMinus F
+      a)).upperLeft (respYMinus P jStar F t e).1))
+    (hLR : ∀ w ∈ triadicIndexBox d H, ∀ a : CoeffSpace d, 0 ≤ vecDot (respYMinus P jStar F t e).2
+      (matVecMul (coarseBlockMatrix (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffMinus F
+      a)).lowerRight (respYMinus P jStar F t e).2))
     (hentUL : ∀ w ∈ triadicIndexBox d H, ∀ i j : Fin d, Integrable (fun a =>
       (coarseBlockMatrix (adaptedCellAtCenter (respGrid jStar F) s w)
         (respCoeffMinus F a)).upperLeft i j) P)
@@ -332,88 +353,65 @@ theorem abs_vecDot_cellPart_respYMinus_le {d : ℕ} [NeZero d]
       (coarseBlockMatrix (adaptedCellAtCenter (respGrid jStar F) s w)
         (respCoeffMinus F a)).lowerRight i j) P)
     (hqUL : ∀ w ∈ triadicIndexBox d H, Integrable (fun a =>
-      vecDot (respYMinus P jStar F t e).1 (matVecMul (coarseBlockMatrix
-        (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffMinus F a)).upperLeft
-        (respYMinus P jStar F t e).1)) P)
+      vecDot (respYMinus P jStar F t e).1 (matVecMul (coarseBlockMatrix (adaptedCellAtCenter
+        (respGrid jStar F) s w) (respCoeffMinus F a)).upperLeft (respYMinus P jStar F t e).1)) P)
     (hqLR : ∀ w ∈ triadicIndexBox d H, Integrable (fun a =>
-      vecDot (respYMinus P jStar F t e).2 (matVecMul (coarseBlockMatrix
-        (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffMinus F a)).lowerRight
-        (respYMinus P jStar F t e).2)) P)
+      vecDot (respYMinus P jStar F t e).2 (matVecMul (coarseBlockMatrix (adaptedCellAtCenter
+        (respGrid jStar F) s w) (respCoeffMinus F a)).lowerRight (respYMinus P jStar F t e).2)) P)
     (hcross : ∀ w ∈ triadicIndexBox d H, Integrable (fun a =>
       Real.sqrt (vecDot (respYMinus P jStar F t e).1 (matVecMul (coarseBlockMatrix
-            (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffMinus F a)).upperLeft
-            (respYMinus P jStar F t e).1))
-        * Real.sqrt (vecDot (respYMinus P jStar F t e).2 (matVecMul (coarseBlockMatrix
-            (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffMinus F a)).lowerRight
-            (respYMinus P jStar F t e).2))) P)
+        (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffMinus F a)).upperLeft (respYMinus P
+        jStar F t e).1)) * Real.sqrt (vecDot (respYMinus P jStar F t e).2 (matVecMul
+        (coarseBlockMatrix (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffMinus F
+        a)).lowerRight (respYMinus P jStar F t e).2))) P)
     (hsq : ∀ w ∈ triadicIndexBox d H, Integrable (fun a =>
       (Real.sqrt (vecDot (respYMinus P jStar F t e).1 (matVecMul (coarseBlockMatrix
-              (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffMinus F a)).upperLeft
-              (respYMinus P jStar F t e).1))
-          + Real.sqrt (vecDot (respYMinus P jStar F t e).2 (matVecMul (coarseBlockMatrix
-              (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffMinus F a)).lowerRight
-              (respYMinus P jStar F t e).2))) ^ 2) P)
-    (hFint : Integrable (fun a => ((triadicIndexBox d H).card : ℝ)⁻¹ *
-      ∑ w ∈ triadicIndexBox d H,
+          (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffMinus F a)).upperLeft (respYMinus
+          P jStar F t e).1)) + Real.sqrt (vecDot (respYMinus P jStar F t e).2 (matVecMul
+          (coarseBlockMatrix (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffMinus F
+          a)).lowerRight (respYMinus P jStar F t e).2))) ^ 2) P)
+    (hFint : Integrable (fun a => ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈ triadicIndexBox d H,
         (Real.sqrt (vecDot (respYMinus P jStar F t e).1 (matVecMul (coarseBlockMatrix
-                (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffMinus F a)).upperLeft
-                (respYMinus P jStar F t e).1))
-            + Real.sqrt (vecDot (respYMinus P jStar F t e).2 (matVecMul (coarseBlockMatrix
-                (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffMinus F a)).lowerRight
-                (respYMinus P jStar F t e).2))) ^ 2) P)
-    (hDint : Integrable (fun a => ((triadicIndexBox d H).card : ℝ)⁻¹ *
-      ∑ w ∈ triadicIndexBox d H, 2 *
-        (ResponseJ (adaptedCellAtCenter (respGrid jStar F) s w) (respP (respMean P jStar F t) e)
-            (respqMinus P jStar F t e) (respCoeffMinus F a)
-          - volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
-              (scalarResponseIntegrand (respCell jStar F t) (respCoeffMinus F a)
-                (respP (respMean P jStar F t) e) (respqMinus P jStar F t e) (uM a)))) P)
+        (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffMinus F a)).upperLeft (respYMinus P
+        jStar F t e).1)) + Real.sqrt (vecDot (respYMinus P jStar F t e).2 (matVecMul
+        (coarseBlockMatrix (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffMinus F
+        a)).lowerRight (respYMinus P jStar F t e).2))) ^ 2) P)
+    (hDint : Integrable (fun a => ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈ triadicIndexBox d H,
+      2 * (ResponseJ (adaptedCellAtCenter (respGrid jStar F) s w) (respP (respMean P jStar F t) e)
+      (respqMinus P jStar F t e) (respCoeffMinus F a) - volumeAverage (adaptedCellAtCenter
+      (respGrid jStar F) s w) (scalarResponseIntegrand (respCell jStar F t) (respCoeffMinus F a)
+      (respP (respMean P jStar F t) e) (respqMinus P jStar F t e) (uM a)))) P)
     (hMidint : Integrable (fun a =>
-      Real.sqrt (((triadicIndexBox d H).card : ℝ)⁻¹ *
-        ∑ w ∈ triadicIndexBox d H,
-          (Real.sqrt (vecDot (respYMinus P jStar F t e).1 (matVecMul (coarseBlockMatrix
-                  (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffMinus F a)).upperLeft
-                  (respYMinus P jStar F t e).1))
-              + Real.sqrt (vecDot (respYMinus P jStar F t e).2 (matVecMul (coarseBlockMatrix
-                  (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffMinus F a)).lowerRight
-                  (respYMinus P jStar F t e).2))) ^ 2)
-        * Real.sqrt (((triadicIndexBox d H).card : ℝ)⁻¹ *
-            ∑ w ∈ triadicIndexBox d H, 2 *
-              (ResponseJ (adaptedCellAtCenter (respGrid jStar F) s w) (respP (respMean P jStar F
-                t) e)
-                  (respqMinus P jStar F t e) (respCoeffMinus F a)
-                - volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
-                    (scalarResponseIntegrand (respCell jStar F t) (respCoeffMinus F a)
-                      (respP (respMean P jStar F t) e) (respqMinus P jStar F t e) (uM a))))) P)
-    (hPint : Integrable (fun a => ((triadicIndexBox d H).card : ℝ)⁻¹ *
-      ∑ w ∈ triadicIndexBox d H,
+      Real.sqrt (((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈ triadicIndexBox d H, (Real.sqrt
+        (vecDot (respYMinus P jStar F t e).1 (matVecMul (coarseBlockMatrix (adaptedCellAtCenter
+        (respGrid jStar F) s w) (respCoeffMinus F a)).upperLeft (respYMinus P jStar F t e).1)) +
+        Real.sqrt (vecDot (respYMinus P jStar F t e).2 (matVecMul (coarseBlockMatrix
+        (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffMinus F a)).lowerRight (respYMinus
+        P jStar F t e).2))) ^ 2) * Real.sqrt (((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈
+        triadicIndexBox d H, 2 * (ResponseJ (adaptedCellAtCenter (respGrid jStar F) s w) (respP
+        (respMean P jStar F t) e) (respqMinus P jStar F t e) (respCoeffMinus F a) - volumeAverage
+        (adaptedCellAtCenter (respGrid jStar F) s w) (scalarResponseIntegrand (respCell jStar F t)
+        (respCoeffMinus F a) (respP (respMean P jStar F t) e) (respqMinus P jStar F t e) (uM
+        a))))) P)
+    (hPint : Integrable (fun a => ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈ triadicIndexBox d H,
         (volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) (fun x => φ x - 1)) *
         (Real.sqrt ((Real.sqrt (vecDot (respYMinus P jStar F t e).1 (matVecMul (coarseBlockMatrix
-                    (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffMinus F a)).upperLeft
-                    (respYMinus P jStar F t e).1))
-                + Real.sqrt (vecDot (respYMinus P jStar F t e).2 (matVecMul (coarseBlockMatrix
-                    (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffMinus F a)).lowerRight
-                    (respYMinus P jStar F t e).2))) ^ 2)
-          * Real.sqrt (2 *
-              (ResponseJ (adaptedCellAtCenter (respGrid jStar F) s w) (respP (respMean P jStar F
-                t) e)
-                  (respqMinus P jStar F t e) (respCoeffMinus F a)
-                - volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
-                    (scalarResponseIntegrand (respCell jStar F t) (respCoeffMinus F a)
-                      (respP (respMean P jStar F t) e) (respqMinus P jStar F t e) (uM a)))))) P)
-    (hPint' : Integrable (fun a => ((triadicIndexBox d H).card : ℝ)⁻¹ *
-      ∑ w ∈ triadicIndexBox d H,
-        (volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) (fun x => φ x - 1)) *
-          (vecDot ((cellAverage (adaptedCellAtCenter (respGrid jStar F) s w)
-                (optimizerField (respCoeffMinus F a) (uM a)))
-              - (cellAverage (adaptedCellAtCenter (respGrid jStar F) s w)
-                (optimizerField (respCoeffMinus F a) (v w a)))).1
-            (respYMinus P jStar F t e).2
-          + vecDot (respYMinus P jStar F t e).1
-              ((cellAverage (adaptedCellAtCenter (respGrid jStar F) s w)
-                (optimizerField (respCoeffMinus F a) (uM a)))
-              - (cellAverage (adaptedCellAtCenter (respGrid jStar F) s w)
-                (optimizerField (respCoeffMinus F a) (v w a)))).2)) P)
+        (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffMinus F a)).upperLeft (respYMinus P
+        jStar F t e).1)) + Real.sqrt (vecDot (respYMinus P jStar F t e).2 (matVecMul
+        (coarseBlockMatrix (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffMinus F
+        a)).lowerRight (respYMinus P jStar F t e).2))) ^ 2) * Real.sqrt (2 * (ResponseJ
+        (adaptedCellAtCenter (respGrid jStar F) s w) (respP (respMean P jStar F t) e) (respqMinus
+        P jStar F t e) (respCoeffMinus F a) - volumeAverage (adaptedCellAtCenter (respGrid jStar
+        F) s w) (scalarResponseIntegrand (respCell jStar F t) (respCoeffMinus F a) (respP
+        (respMean P jStar F t) e) (respqMinus P jStar F t e) (uM a)))))) P)
+    (hPint' : Integrable (fun a => ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈ triadicIndexBox d H,
+        (volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) (fun x => φ x - 1)) * (vecDot
+        ((cellAverage (adaptedCellAtCenter (respGrid jStar F) s w) (optimizerField (respCoeffMinus
+        F a) (uM a))) - (cellAverage (adaptedCellAtCenter (respGrid jStar F) s w) (optimizerField
+        (respCoeffMinus F a) (v w a)))).1 (respYMinus P jStar F t e).2 + vecDot (respYMinus P
+        jStar F t e).1 ((cellAverage (adaptedCellAtCenter (respGrid jStar F) s w) (optimizerField
+        (respCoeffMinus F a) (uM a))) - (cellAverage (adaptedCellAtCenter (respGrid jStar F) s w)
+        (optimizerField (respCoeffMinus F a) (v w a)))).2)) P)
     (hmeasBlk : ∀ α β : BlockCoord d, AEStronglyMeasurable (fun a => blockMatEntry
       (coarseBlockMatrix (HighContrast.adaptedCell (respGrid jStar F) s) (respCoeffMinus F a)) α
         β) P)
@@ -430,20 +428,15 @@ theorem abs_vecDot_cellPart_respYMinus_le {d : ℕ} [NeZero d]
       (cellAverage (adaptedCellAtCenter (respGrid jStar F) s w)
         (optimizerField (respCoeffMinus F a) (v w a))).2 i) P)
     (Ncell : BlockVec d)
-    (hNcell : Ncell = ((fun i => ∫ a, ((triadicIndexBox d H).card : ℝ)⁻¹ *
-        ∑ w ∈ triadicIndexBox d H,
-          (volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) (fun x => φ x - 1))
-            * volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
-                (fun x => (optimizerField (respCoeffMinus F a) (uM a) x).1 i) ∂P),
-      (fun i => ∫ a, ((triadicIndexBox d H).card : ℝ)⁻¹ *
-        ∑ w ∈ triadicIndexBox d H,
-          (volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) (fun x => φ x - 1))
-            * volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
-                (fun x => (optimizerField (respCoeffMinus F a) (uM a) x).2 i) ∂P))) :
-    |vecDot Ncell.1 (respYMinus P jStar F t e).2
-        + vecDot (respYMinus P jStar F t e).1 Ncell.2|
-      ≤ Real.sqrt (respLsMinus P jStar F s t e)
-        * Real.sqrt (2 * respTauMinus P jStar F s t e) := by
+    (hNcell : Ncell = ((fun i => ∫ a, ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈ triadicIndexBox d
+      H, (volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) (fun x => φ x - 1)) *
+      volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) (fun x => (optimizerField
+      (respCoeffMinus F a) (uM a) x).1 i) ∂P), (fun i => ∫ a, ((triadicIndexBox d H).card : ℝ)⁻¹ *
+      ∑ w ∈ triadicIndexBox d H, (volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) (fun
+      x => φ x - 1)) * volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) (fun x =>
+      (optimizerField (respCoeffMinus F a) (uM a) x).2 i) ∂P))) :
+    |vecDot Ncell.1 (respYMinus P jStar F t e).2 + vecDot (respYMinus P jStar F t e).1 Ncell.2| ≤
+      Real.sqrt (respLsMinus P jStar F s t e) * Real.sqrt (2 * respTauMinus P jStar F s t e) := by
   have hq : IsUnit (respGrid jStar F) := Geometry.isUnit_roundedGrid hjStar hm
   let c : (Fin d → ℤ) → ℝ :=
     fun w => volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) (fun x => φ x - 1)
@@ -464,8 +457,7 @@ theorem abs_vecDot_cellPart_respYMinus_le {d : ℕ} [NeZero d]
       Y.2))
   let pairing : (Fin d → ℤ) → CoeffSpace d → ℝ := fun w a =>
     vecDot ((M w a - Ns w a)).1 Y.2 + vecDot Y.1 ((M w a - Ns w a)).2
-  have hc : ∀ w ∈ triadicIndexBox d H, |c w| ≤ 1 := by
-    intro w _
+  have hc : ∀ w ∈ triadicIndexBox d H, |c w| ≤ 1 := fun w _ => by
     simpa only [c, V] using
       abs_volumeAverage_sub_one_isResponseCutoff_le_one (qq := respGrid jStar F) hq hφ s w
   have hD : ∀ w ∈ triadicIndexBox d H, ∀ a, 0 ≤ D w a := by
@@ -482,44 +474,25 @@ theorem abs_vecDot_cellPart_respYMinus_le {d : ℕ} [NeZero d]
     simpa only [D, G, V, M, Ns, Y, p, q] using! h
   have hDval : (∫ a, ((triadicIndexBox d H).card : ℝ)⁻¹ *
       ∑ w ∈ triadicIndexBox d H, 2 * D w a ∂P) = 2 * respTauMinus P jStar F s t e := by
-    simpa only [D, V, p, q] using
-      integral_avsum_two_subcellDeficit_eq_two_respTauMinus P hstat jStar hjStar F hm H s t ht hjs e
-        uM hmax hblk hrespint hJint hRint hJt hJs
-  have hMv : ∀ w ∈ triadicIndexBox d H, ∀ a : CoeffSpace d,
-      Ns w a = blockResponseMean (coarseBlockMatrix (V w) (respCoeffMinus F a)) (-p, q) := by
-    intro w hw a
-    obtain ⟨lam, Lam, f, _hlam, _hle, hEll, hae⟩ :=
-      exists_elliptic_representative_respCell_respCoeffMinus hjStar hm t a
-    have hstH : t - (H : ℤ) = s := by omega
-    have hVU : V w ⊆ respCell jStar F t := by
-      simpa only [V, hstH, respCell] using
-        adaptedCellAtCenter_subset_adaptedCell (respGrid jStar F) t H hw
-    have hVmeas : MeasurableSet (V w) := (isOpen_adaptedCellAtCenter_of_isUnit hq s w).measurableSet
-    have hEllV : IsEllipticFieldOn lam Lam (V w) f := isEllipticFieldOn_subset hEll hVU hVmeas
-    have haeV : respCoeffMinus F a =ᵐ[volumeMeasureOn (V w)] f :=
-      MeasureTheory.ae_mono (MeasureTheory.Measure.restrict_mono hVU le_rfl) hae
-    simpa only [Ns, V] using
-      cellAverage_optimizerField_adaptedCellAtCenter_eq_blockResponseMean (q := respGrid jStar F)
-        hq s w hEllV haeV p q (v w a) (hmaxV w hw a)
+    simpa only [D, V, p, q] using integral_avsum_two_subcellDeficit_eq_two_respTauMinus P hstat
+      jStar hjStar F hm H s t ht hjs e uM hmax hblk hrespint hJint hRint hJt hJs
+  have hMv : ∀ w ∈ triadicIndexBox d H, ∀ a : CoeffSpace d, Ns w a = blockResponseMean
+    (coarseBlockMatrix (V w) (respCoeffMinus F a)) (-p, q) := fun w hw a =>
+    cellAverage_subcellOptimizer_respCoeffMinus_eq hjStar hm ht p q hw a (v w a) (hmaxV w hw a)
   let A : BlockMat d := annealedBlockOf P (HighContrast.adaptedCell (respGrid jStar F) s)
     (respCoeffMinus F)
-  have hann : ∀ w ∈ triadicIndexBox d H, annealedBlockOf P (V w) (respCoeffMinus F) = A := by
-    intro w hw
-    simpa only [A, V, respGrid] using
-      annealedBlockOf_adaptedCellAtCenter_respCoeffMinus_eq_full P hstat jStar
-        (explicitCanonicalMetric F) F s hjs w
-        hmeasBlk
+  have hann : ∀ w ∈ triadicIndexBox d H, annealedBlockOf P (V w) (respCoeffMinus F) = A :=
+    fun w _ => by
+    simpa only [A, V, respGrid] using annealedBlockOf_adaptedCellAtCenter_respCoeffMinus_eq_full P
+      hstat jStar (explicitCanonicalMetric F) F s hjs w hmeasBlk
   have hquad : ∀ w ∈ triadicIndexBox d H, ∀ a : CoeffSpace d,
-      HasQuadraticMu (V w) (⇑a.1 : CoeffField d) := by
-    intro w _ a
+      HasQuadraticMu (V w) (⇑a.1 : CoeffField d) := fun w _ a => by
     simpa only [V] using hasQuadraticMu_adaptedCellAtCenter (respGrid jStar F) hq s w a
-  have hintNs : ∀ w ∈ triadicIndexBox d H, ∀ i : Fin d,
-      Integrable (fun a => (Ns w a).1 i) P ∧ Integrable (fun a => (Ns w a).2 i) P :=
-    fun w hw i => ⟨hintNs1 w hw i, hintNs2 w hw i⟩
-  have hNsMean : (fun i => ((triadicIndexBox d H).card : ℝ)⁻¹ *
-        ∑ w ∈ triadicIndexBox d H, c w * ∫ a, (Ns w a).1 i ∂P) = 0 ∧
-      (fun i => ((triadicIndexBox d H).card : ℝ)⁻¹ *
-        ∑ w ∈ triadicIndexBox d H, c w * ∫ a, (Ns w a).2 i ∂P) = 0 := by
+  have hintNs : ∀ w ∈ triadicIndexBox d H, ∀ i : Fin d, Integrable (fun a => (Ns w a).1 i) P ∧
+    Integrable (fun a => (Ns w a).2 i) P := fun w hw i => ⟨hintNs1 w hw i, hintNs2 w hw i⟩
+  have hNsMean : (fun i => ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈ triadicIndexBox d H, c w * ∫
+      a, (Ns w a).1 i ∂P) = 0 ∧ (fun i => ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈
+      triadicIndexBox d H, c w * ∫ a, (Ns w a).2 i ∂P) = 0 := by
     have hc3 := avsum_weighted_integral_cellAverage_subcellOptimizer_eq_zero P jStar F H s t e φ
       hq hφ ht Ns A hMv hann hintNs (fun w _ => hblk w) hquad
     exact ⟨by simpa only [c] using! funext hc3.1, by simpa only [c] using! funext hc3.2⟩
@@ -531,25 +504,46 @@ theorem abs_vecDot_cellPart_respYMinus_le {d : ℕ} [NeZero d]
       (coarseBlockMatrix (HighContrast.adaptedCell (respGrid jStar F) s)
         (respCoeffMinus F a)).lowerRight i k) P :=
     fun i k => by simpa only [blockMatEntry] using hmeasBlk (Sum.inr i) (Sum.inr k)
-  have hmain := abs_integral_avsum_weighted_pairing_le_respLsMinus
-    (P := P) (hstat := hstat) (jStar := jStar) (F := F) (H := H) (s := s) (t := t) (e := e)
-    (hjs := hjs) (c := c) (hc := hc) (pairing := pairing) (D := D)
-    (hsum := hsum) (hD := hD) (hbd := hbd) (hDval := hDval)
-    (hUL := hUL) (hLR := hLR) (hentUL := hentUL) (hentLR := hentLR)
-    (hqUL := hqUL) (hqLR := hqLR) (hcross := hcross) (hsq := hsq)
-    (hmeas := hmeas) (hmeas' := hmeas') (hFint := hFint) (hDint := hDint)
+  have hmain := abs_integral_avsum_weighted_pairing_le_respLsMinus (P := P) (hstat := hstat)
+    (jStar := jStar) (F := F) (H := H) (s := s) (t := t) (e := e) (hjs := hjs) (c := c) (hc := hc)
+    (pairing := pairing) (D := D) (hsum := hsum) (hD := hD) (hbd := hbd) (hDval := hDval) (hUL :=
+    hUL) (hLR := hLR) (hentUL := hentUL) (hentLR := hentLR) (hqUL := hqUL) (hqLR := hqLR) (hcross
+    := hcross) (hsq := hsq) (hmeas := hmeas) (hmeas' := hmeas') (hFint := hFint) (hDint := hDint)
     (hMidint := hMidint) (hPint := hPint) (hPint' := hPint')
-  have hmain' : |∫ a, ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈ triadicIndexBox d H,
-        c w * (vecDot ((M w a - Ns w a)).1 Y.2 + vecDot Y.1 ((M w a - Ns w a)).2) ∂P|
-      ≤ Real.sqrt (respLsMinus P jStar F s t e)
-        * Real.sqrt (2 * respTauMinus P jStar F s t e) := by
-    simpa only [pairing] using hmain
   have hrewrite := vecDot_cellPart_eq_integral_cellPairing (P := P)
     (Z := triadicIndexBox d H) (c := c) (Y := Y) (M := M) (Ns := Ns) (Ncell := Ncell)
-    (by simpa only [M, V, c, cellAverage] using hNcell)
-    hNsMean hintM1 hintM2 hintNs1 hintNs2
-  rw [← hrewrite] at hmain'
-  simpa only [Y] using hmain'
+    (by simpa only [M, V, c, cellAverage] using hNcell) hNsMean hintM1 hintM2 hintNs1 hintNs2
+  exact (congrArg (fun x : ℝ => |x|) hrewrite).trans_le hmain
+
+/-- The mean of a subcell optimizer field is the block response mean of the coarse block of that
+subcell, plus sign. -/
+private theorem cellAverage_subcellOptimizer_respCoeffPlus_eq {d : ℕ} [NeZero d]
+    {jStar : ℕ} (hjStar : 2 * d ≤ 3 ^ jStar) {F : BlockMat d}
+    (hm : (explicitCanonicalMetric F).PosDef) {H : ℕ} {s t : ℤ} (ht : t = s + (H : ℤ))
+    (p q : Vec d) {w : Fin d → ℤ} (hw : w ∈ triadicIndexBox d H) (a : CoeffSpace d)
+    (v : AHarmonicFunction (respCoeffPlus F a) (adaptedCellAtCenter (respGrid jStar F) s w))
+    (hv : IsResponseMaximizer (adaptedCellAtCenter (respGrid jStar F) s w) p q
+      (respCoeffPlus F a) v) :
+    cellAverage (adaptedCellAtCenter (respGrid jStar F) s w)
+        (optimizerField (respCoeffPlus F a) v) =
+      blockResponseMean (coarseBlockMatrix (adaptedCellAtCenter (respGrid jStar F) s w)
+        (respCoeffPlus F a)) (-p, q) := by
+  have hq : IsUnit (respGrid jStar F) := Geometry.isUnit_roundedGrid hjStar hm
+  obtain ⟨lam, Lam, f, _hlam, _hle, hEll, hae⟩ :=
+    exists_elliptic_representative_respCell_respCoeffPlus hjStar hm t a
+  have hstH : t - (H : ℤ) = s := by omega
+  have hVU : adaptedCellAtCenter (respGrid jStar F) s w ⊆ respCell jStar F t := by
+    simpa only [hstH, respCell] using
+      adaptedCellAtCenter_subset_adaptedCell (respGrid jStar F) t H hw
+  have hVmeas : MeasurableSet (adaptedCellAtCenter (respGrid jStar F) s w) :=
+    (isOpen_adaptedCellAtCenter_of_isUnit hq s w).measurableSet
+  have hEllV : IsEllipticFieldOn lam Lam (adaptedCellAtCenter (respGrid jStar F) s w) f :=
+    isEllipticFieldOn_subset hEll hVU hVmeas
+  have haeV : respCoeffPlus F a
+      =ᵐ[volumeMeasureOn (adaptedCellAtCenter (respGrid jStar F) s w)] f :=
+    MeasureTheory.ae_mono (MeasureTheory.Measure.restrict_mono hVU le_rfl) hae
+  exact cellAverage_optimizerField_adaptedCellAtCenter_eq_blockResponseMean (q := respGrid jStar F)
+    hq s w hEllV haeV p q v hv
 
 /-- **The cell half of the cutoff-mean row on the carriers, plus sign.**  The adjoint twin of
 `abs_vecDot_cellPart_respYMinus_le`: `Ncell` is the cell part of the cutoff-mean defect for the
@@ -557,29 +551,21 @@ adjoint recentred coefficient `a_+ = aᵗ + g`, built from the terminal optimize
 modulus of its crossed pairing against `Y^+` is at most `√(L_s^+) * √(2 tau^+)`.  The proof is the
 same as for the minus sign, with the adjoint per-cell pairing bound, the adjoint deficit rescaling
 and the adjoint mean cancellation. -/
-theorem abs_vecDot_cellPart_respYPlus_le {d : ℕ} [NeZero d]
-    (P : Measure (CoeffSpace d)) [IsProbabilityMeasure P] (hstat : IsStationaryLaw P)
-    (jStar : ℕ) (hjStar : 2 * d ≤ 3 ^ jStar) (F : BlockMat d)
-    (hm : (explicitCanonicalMetric F).PosDef)
-    (H : ℕ) (s t : ℤ) (ht : t = s + (H : ℤ)) (hjs : (jStar : ℤ) ≤ s) (e : Vec d)
-    (φ : Vec d → ℝ) (hφ : IsResponseCutoff (respGrid jStar F) t φ)
-    (uP : (a : CoeffSpace d) → AHarmonicFunction (respCoeffPlus F a) (respCell jStar F t))
-    (hmax : ∀ a, IsResponseMaximizer (respCell jStar F t) (respP (respMean P jStar F t) e)
-      (respqPlus P jStar F t e) (respCoeffPlus F a) (uP a))
-    (v : (w : Fin d → ℤ) → (a : CoeffSpace d) →
-      AHarmonicFunction (respCoeffPlus F a) (adaptedCellAtCenter (respGrid jStar F) s w))
-    (hmaxV : ∀ w ∈ triadicIndexBox d H, ∀ a,
-      IsResponseMaximizer (adaptedCellAtCenter (respGrid jStar F) s w)
-        (respP (respMean P jStar F t) e) (respqPlus P jStar F t e) (respCoeffPlus F a) (v w a))
-    (hsum : Summable (respSourceLoadSummand P jStar F s (respCoeffPlus F)
-      (respYPlus P jStar F t e)))
-    (hblk : ∀ w : Fin d → ℤ,
-      HasIntegrableCoarseBlock P (adaptedCellAtCenter (respGrid jStar F) s w))
-    (hrespint : ∀ a, MeasureTheory.IntegrableOn
-      (scalarResponseIntegrand (respCell jStar F t) (respCoeffPlus F a)
-        (respP (respMean P jStar F t) e) (respqPlus P jStar F t e) (uP a))
-      (respCell jStar F t))
-    (hJint : ∀ w ∈ triadicIndexBox d H, Integrable (fun a =>
+theorem abs_vecDot_cellPart_respYPlus_le {d : ℕ} [NeZero d] (P : Measure (CoeffSpace d))
+    [IsProbabilityMeasure P] (hstat : IsStationaryLaw P) (jStar : ℕ) (hjStar : 2 * d ≤ 3 ^ jStar)
+    (F : BlockMat d) (hm : (explicitCanonicalMetric F).PosDef) (H : ℕ) (s t : ℤ) (ht : t = s + (H
+    : ℤ)) (hjs : (jStar : ℤ) ≤ s) (e : Vec d) (φ : Vec d → ℝ) (hφ : IsResponseCutoff (respGrid
+    jStar F) t φ) (uP : (a : CoeffSpace d) → AHarmonicFunction (respCoeffPlus F a) (respCell jStar
+    F t)) (hmax : ∀ a, IsResponseMaximizer (respCell jStar F t) (respP (respMean P jStar F t) e)
+    (respqPlus P jStar F t e) (respCoeffPlus F a) (uP a)) (v : (w : Fin d → ℤ) → (a : CoeffSpace
+    d) → AHarmonicFunction (respCoeffPlus F a) (adaptedCellAtCenter (respGrid jStar F) s w))
+    (hmaxV : ∀ w ∈ triadicIndexBox d H, ∀ a, IsResponseMaximizer (adaptedCellAtCenter (respGrid
+    jStar F) s w) (respP (respMean P jStar F t) e) (respqPlus P jStar F t e) (respCoeffPlus F a)
+    (v w a)) (hsum : Summable (respSourceLoadSummand P jStar F s (respCoeffPlus F) (respYPlus P
+    jStar F t e))) (hblk : ∀ w : Fin d → ℤ, HasIntegrableCoarseBlock P (adaptedCellAtCenter
+    (respGrid jStar F) s w)) (hrespint : ∀ a, MeasureTheory.IntegrableOn (scalarResponseIntegrand
+    (respCell jStar F t) (respCoeffPlus F a) (respP (respMean P jStar F t) e) (respqPlus P jStar F
+    t e) (uP a)) (respCell jStar F t)) (hJint : ∀ w ∈ triadicIndexBox d H, Integrable (fun a =>
       ResponseJ (adaptedCellAtCenter (respGrid jStar F) s w) (respP (respMean P jStar F t) e)
         (respqPlus P jStar F t e) (respCoeffPlus F a)) P)
     (hRint : ∀ w ∈ triadicIndexBox d H, Integrable (fun a =>
@@ -590,14 +576,12 @@ theorem abs_vecDot_cellPart_respYPlus_le {d : ℕ} [NeZero d]
       (respqPlus P jStar F t e) (respCoeffPlus F a)) P)
     (hJs : Integrable (fun a => respJ (respGrid jStar F) s (respP (respMean P jStar F t) e)
       (respqPlus P jStar F t e) (respCoeffPlus F a)) P)
-    (hUL : ∀ w ∈ triadicIndexBox d H, ∀ a : CoeffSpace d, 0 ≤
-      vecDot (respYPlus P jStar F t e).1 (matVecMul (coarseBlockMatrix
-        (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffPlus F a)).upperLeft
-        (respYPlus P jStar F t e).1))
-    (hLR : ∀ w ∈ triadicIndexBox d H, ∀ a : CoeffSpace d, 0 ≤
-      vecDot (respYPlus P jStar F t e).2 (matVecMul (coarseBlockMatrix
-        (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffPlus F a)).lowerRight
-        (respYPlus P jStar F t e).2))
+    (hUL : ∀ w ∈ triadicIndexBox d H, ∀ a : CoeffSpace d, 0 ≤ vecDot (respYPlus P jStar F t e).1
+      (matVecMul (coarseBlockMatrix (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffPlus F
+      a)).upperLeft (respYPlus P jStar F t e).1))
+    (hLR : ∀ w ∈ triadicIndexBox d H, ∀ a : CoeffSpace d, 0 ≤ vecDot (respYPlus P jStar F t e).2
+      (matVecMul (coarseBlockMatrix (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffPlus F
+      a)).lowerRight (respYPlus P jStar F t e).2))
     (hentUL : ∀ w ∈ triadicIndexBox d H, ∀ i j : Fin d, Integrable (fun a =>
       (coarseBlockMatrix (adaptedCellAtCenter (respGrid jStar F) s w)
         (respCoeffPlus F a)).upperLeft i j) P)
@@ -605,88 +589,65 @@ theorem abs_vecDot_cellPart_respYPlus_le {d : ℕ} [NeZero d]
       (coarseBlockMatrix (adaptedCellAtCenter (respGrid jStar F) s w)
         (respCoeffPlus F a)).lowerRight i j) P)
     (hqUL : ∀ w ∈ triadicIndexBox d H, Integrable (fun a =>
-      vecDot (respYPlus P jStar F t e).1 (matVecMul (coarseBlockMatrix
-        (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffPlus F a)).upperLeft
-        (respYPlus P jStar F t e).1)) P)
+      vecDot (respYPlus P jStar F t e).1 (matVecMul (coarseBlockMatrix (adaptedCellAtCenter
+        (respGrid jStar F) s w) (respCoeffPlus F a)).upperLeft (respYPlus P jStar F t e).1)) P)
     (hqLR : ∀ w ∈ triadicIndexBox d H, Integrable (fun a =>
-      vecDot (respYPlus P jStar F t e).2 (matVecMul (coarseBlockMatrix
-        (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffPlus F a)).lowerRight
-        (respYPlus P jStar F t e).2)) P)
+      vecDot (respYPlus P jStar F t e).2 (matVecMul (coarseBlockMatrix (adaptedCellAtCenter
+        (respGrid jStar F) s w) (respCoeffPlus F a)).lowerRight (respYPlus P jStar F t e).2)) P)
     (hcross : ∀ w ∈ triadicIndexBox d H, Integrable (fun a =>
       Real.sqrt (vecDot (respYPlus P jStar F t e).1 (matVecMul (coarseBlockMatrix
-            (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffPlus F a)).upperLeft
-            (respYPlus P jStar F t e).1))
-        * Real.sqrt (vecDot (respYPlus P jStar F t e).2 (matVecMul (coarseBlockMatrix
-            (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffPlus F a)).lowerRight
-            (respYPlus P jStar F t e).2))) P)
+        (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffPlus F a)).upperLeft (respYPlus P
+        jStar F t e).1)) * Real.sqrt (vecDot (respYPlus P jStar F t e).2 (matVecMul
+        (coarseBlockMatrix (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffPlus F
+        a)).lowerRight (respYPlus P jStar F t e).2))) P)
     (hsq : ∀ w ∈ triadicIndexBox d H, Integrable (fun a =>
       (Real.sqrt (vecDot (respYPlus P jStar F t e).1 (matVecMul (coarseBlockMatrix
-              (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffPlus F a)).upperLeft
-              (respYPlus P jStar F t e).1))
-          + Real.sqrt (vecDot (respYPlus P jStar F t e).2 (matVecMul (coarseBlockMatrix
-              (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffPlus F a)).lowerRight
-              (respYPlus P jStar F t e).2))) ^ 2) P)
-    (hFint : Integrable (fun a => ((triadicIndexBox d H).card : ℝ)⁻¹ *
-      ∑ w ∈ triadicIndexBox d H,
+          (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffPlus F a)).upperLeft (respYPlus P
+          jStar F t e).1)) + Real.sqrt (vecDot (respYPlus P jStar F t e).2 (matVecMul
+          (coarseBlockMatrix (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffPlus F
+          a)).lowerRight (respYPlus P jStar F t e).2))) ^ 2) P)
+    (hFint : Integrable (fun a => ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈ triadicIndexBox d H,
         (Real.sqrt (vecDot (respYPlus P jStar F t e).1 (matVecMul (coarseBlockMatrix
-                (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffPlus F a)).upperLeft
-                (respYPlus P jStar F t e).1))
-            + Real.sqrt (vecDot (respYPlus P jStar F t e).2 (matVecMul (coarseBlockMatrix
-                (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffPlus F a)).lowerRight
-                (respYPlus P jStar F t e).2))) ^ 2) P)
-    (hDint : Integrable (fun a => ((triadicIndexBox d H).card : ℝ)⁻¹ *
-      ∑ w ∈ triadicIndexBox d H, 2 *
-        (ResponseJ (adaptedCellAtCenter (respGrid jStar F) s w) (respP (respMean P jStar F t) e)
-            (respqPlus P jStar F t e) (respCoeffPlus F a)
-          - volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
-              (scalarResponseIntegrand (respCell jStar F t) (respCoeffPlus F a)
-                (respP (respMean P jStar F t) e) (respqPlus P jStar F t e) (uP a)))) P)
+        (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffPlus F a)).upperLeft (respYPlus P
+        jStar F t e).1)) + Real.sqrt (vecDot (respYPlus P jStar F t e).2 (matVecMul
+        (coarseBlockMatrix (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffPlus F
+        a)).lowerRight (respYPlus P jStar F t e).2))) ^ 2) P)
+    (hDint : Integrable (fun a => ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈ triadicIndexBox d H,
+      2 * (ResponseJ (adaptedCellAtCenter (respGrid jStar F) s w) (respP (respMean P jStar F t) e)
+      (respqPlus P jStar F t e) (respCoeffPlus F a) - volumeAverage (adaptedCellAtCenter (respGrid
+      jStar F) s w) (scalarResponseIntegrand (respCell jStar F t) (respCoeffPlus F a) (respP
+      (respMean P jStar F t) e) (respqPlus P jStar F t e) (uP a)))) P)
     (hMidint : Integrable (fun a =>
-      Real.sqrt (((triadicIndexBox d H).card : ℝ)⁻¹ *
-        ∑ w ∈ triadicIndexBox d H,
-          (Real.sqrt (vecDot (respYPlus P jStar F t e).1 (matVecMul (coarseBlockMatrix
-                  (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffPlus F a)).upperLeft
-                  (respYPlus P jStar F t e).1))
-              + Real.sqrt (vecDot (respYPlus P jStar F t e).2 (matVecMul (coarseBlockMatrix
-                  (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffPlus F a)).lowerRight
-                  (respYPlus P jStar F t e).2))) ^ 2)
-        * Real.sqrt (((triadicIndexBox d H).card : ℝ)⁻¹ *
-            ∑ w ∈ triadicIndexBox d H, 2 *
-              (ResponseJ (adaptedCellAtCenter (respGrid jStar F) s w) (respP (respMean P jStar F
-                t) e)
-                  (respqPlus P jStar F t e) (respCoeffPlus F a)
-                - volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
-                    (scalarResponseIntegrand (respCell jStar F t) (respCoeffPlus F a)
-                      (respP (respMean P jStar F t) e) (respqPlus P jStar F t e) (uP a))))) P)
-    (hPint : Integrable (fun a => ((triadicIndexBox d H).card : ℝ)⁻¹ *
-      ∑ w ∈ triadicIndexBox d H,
+      Real.sqrt (((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈ triadicIndexBox d H, (Real.sqrt
+        (vecDot (respYPlus P jStar F t e).1 (matVecMul (coarseBlockMatrix (adaptedCellAtCenter
+        (respGrid jStar F) s w) (respCoeffPlus F a)).upperLeft (respYPlus P jStar F t e).1)) +
+        Real.sqrt (vecDot (respYPlus P jStar F t e).2 (matVecMul (coarseBlockMatrix
+        (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffPlus F a)).lowerRight (respYPlus P
+        jStar F t e).2))) ^ 2) * Real.sqrt (((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈
+        triadicIndexBox d H, 2 * (ResponseJ (adaptedCellAtCenter (respGrid jStar F) s w) (respP
+        (respMean P jStar F t) e) (respqPlus P jStar F t e) (respCoeffPlus F a) - volumeAverage
+        (adaptedCellAtCenter (respGrid jStar F) s w) (scalarResponseIntegrand (respCell jStar F t)
+        (respCoeffPlus F a) (respP (respMean P jStar F t) e) (respqPlus P jStar F t e) (uP a)))))
+        P)
+    (hPint : Integrable (fun a => ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈ triadicIndexBox d H,
         (volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) (fun x => φ x - 1)) *
         (Real.sqrt ((Real.sqrt (vecDot (respYPlus P jStar F t e).1 (matVecMul (coarseBlockMatrix
-                    (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffPlus F a)).upperLeft
-                    (respYPlus P jStar F t e).1))
-                + Real.sqrt (vecDot (respYPlus P jStar F t e).2 (matVecMul (coarseBlockMatrix
-                    (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffPlus F a)).lowerRight
-                    (respYPlus P jStar F t e).2))) ^ 2)
-          * Real.sqrt (2 *
-              (ResponseJ (adaptedCellAtCenter (respGrid jStar F) s w) (respP (respMean P jStar F
-                t) e)
-                  (respqPlus P jStar F t e) (respCoeffPlus F a)
-                - volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
-                    (scalarResponseIntegrand (respCell jStar F t) (respCoeffPlus F a)
-                      (respP (respMean P jStar F t) e) (respqPlus P jStar F t e) (uP a)))))) P)
-    (hPint' : Integrable (fun a => ((triadicIndexBox d H).card : ℝ)⁻¹ *
-      ∑ w ∈ triadicIndexBox d H,
-        (volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) (fun x => φ x - 1)) *
-          (vecDot ((cellAverage (adaptedCellAtCenter (respGrid jStar F) s w)
-                (optimizerField (respCoeffPlus F a) (uP a)))
-              - (cellAverage (adaptedCellAtCenter (respGrid jStar F) s w)
-                (optimizerField (respCoeffPlus F a) (v w a)))).1
-            (respYPlus P jStar F t e).2
-          + vecDot (respYPlus P jStar F t e).1
-              ((cellAverage (adaptedCellAtCenter (respGrid jStar F) s w)
-                (optimizerField (respCoeffPlus F a) (uP a)))
-              - (cellAverage (adaptedCellAtCenter (respGrid jStar F) s w)
-                (optimizerField (respCoeffPlus F a) (v w a)))).2)) P)
+        (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffPlus F a)).upperLeft (respYPlus P
+        jStar F t e).1)) + Real.sqrt (vecDot (respYPlus P jStar F t e).2 (matVecMul
+        (coarseBlockMatrix (adaptedCellAtCenter (respGrid jStar F) s w) (respCoeffPlus F
+        a)).lowerRight (respYPlus P jStar F t e).2))) ^ 2) * Real.sqrt (2 * (ResponseJ
+        (adaptedCellAtCenter (respGrid jStar F) s w) (respP (respMean P jStar F t) e) (respqPlus P
+        jStar F t e) (respCoeffPlus F a) - volumeAverage (adaptedCellAtCenter (respGrid jStar F) s
+        w) (scalarResponseIntegrand (respCell jStar F t) (respCoeffPlus F a) (respP (respMean P
+        jStar F t) e) (respqPlus P jStar F t e) (uP a)))))) P)
+    (hPint' : Integrable (fun a => ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈ triadicIndexBox d H,
+        (volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) (fun x => φ x - 1)) * (vecDot
+        ((cellAverage (adaptedCellAtCenter (respGrid jStar F) s w) (optimizerField (respCoeffPlus
+        F a) (uP a))) - (cellAverage (adaptedCellAtCenter (respGrid jStar F) s w) (optimizerField
+        (respCoeffPlus F a) (v w a)))).1 (respYPlus P jStar F t e).2 + vecDot (respYPlus P jStar F
+        t e).1 ((cellAverage (adaptedCellAtCenter (respGrid jStar F) s w) (optimizerField
+        (respCoeffPlus F a) (uP a))) - (cellAverage (adaptedCellAtCenter (respGrid jStar F) s w)
+        (optimizerField (respCoeffPlus F a) (v w a)))).2)) P)
     (hmeasBlk : ∀ α β : BlockCoord d, AEStronglyMeasurable (fun a => blockMatEntry
       (coarseBlockMatrix (HighContrast.adaptedCell (respGrid jStar F) s) (respCoeffPlus F a)) α
         β) P)
@@ -703,20 +664,15 @@ theorem abs_vecDot_cellPart_respYPlus_le {d : ℕ} [NeZero d]
       (cellAverage (adaptedCellAtCenter (respGrid jStar F) s w)
         (optimizerField (respCoeffPlus F a) (v w a))).2 i) P)
     (Ncell : BlockVec d)
-    (hNcell : Ncell = ((fun i => ∫ a, ((triadicIndexBox d H).card : ℝ)⁻¹ *
-        ∑ w ∈ triadicIndexBox d H,
-          (volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) (fun x => φ x - 1))
-            * volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
-                (fun x => (optimizerField (respCoeffPlus F a) (uP a) x).1 i) ∂P),
-      (fun i => ∫ a, ((triadicIndexBox d H).card : ℝ)⁻¹ *
-        ∑ w ∈ triadicIndexBox d H,
-          (volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) (fun x => φ x - 1))
-            * volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w)
-                (fun x => (optimizerField (respCoeffPlus F a) (uP a) x).2 i) ∂P))) :
-    |vecDot Ncell.1 (respYPlus P jStar F t e).2
-        + vecDot (respYPlus P jStar F t e).1 Ncell.2|
-      ≤ Real.sqrt (respLsPlus P jStar F s t e)
-        * Real.sqrt (2 * respTauPlus P jStar F s t e) := by
+    (hNcell : Ncell = ((fun i => ∫ a, ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈ triadicIndexBox d
+      H, (volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) (fun x => φ x - 1)) *
+      volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) (fun x => (optimizerField
+      (respCoeffPlus F a) (uP a) x).1 i) ∂P), (fun i => ∫ a, ((triadicIndexBox d H).card : ℝ)⁻¹ *
+      ∑ w ∈ triadicIndexBox d H, (volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) (fun
+      x => φ x - 1)) * volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) (fun x =>
+      (optimizerField (respCoeffPlus F a) (uP a) x).2 i) ∂P))) :
+    |vecDot Ncell.1 (respYPlus P jStar F t e).2 + vecDot (respYPlus P jStar F t e).1 Ncell.2|
+      ≤ Real.sqrt (respLsPlus P jStar F s t e) * Real.sqrt (2 * respTauPlus P jStar F s t e) := by
   have hq : IsUnit (respGrid jStar F) := Geometry.isUnit_roundedGrid hjStar hm
   let c : (Fin d → ℤ) → ℝ :=
     fun w => volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) (fun x => φ x - 1)
@@ -737,8 +693,7 @@ theorem abs_vecDot_cellPart_respYPlus_le {d : ℕ} [NeZero d]
       Y.2))
   let pairing : (Fin d → ℤ) → CoeffSpace d → ℝ := fun w a =>
     vecDot ((M w a - Ns w a)).1 Y.2 + vecDot Y.1 ((M w a - Ns w a)).2
-  have hc : ∀ w ∈ triadicIndexBox d H, |c w| ≤ 1 := by
-    intro w _
+  have hc : ∀ w ∈ triadicIndexBox d H, |c w| ≤ 1 := fun w _ => by
     simpa only [c, V] using
       abs_volumeAverage_sub_one_isResponseCutoff_le_one (qq := respGrid jStar F) hq hφ s w
   have hD : ∀ w ∈ triadicIndexBox d H, ∀ a, 0 ≤ D w a := by
@@ -755,44 +710,25 @@ theorem abs_vecDot_cellPart_respYPlus_le {d : ℕ} [NeZero d]
     simpa only [D, G, V, M, Ns, Y, p, q] using! h
   have hDval : (∫ a, ((triadicIndexBox d H).card : ℝ)⁻¹ *
       ∑ w ∈ triadicIndexBox d H, 2 * D w a ∂P) = 2 * respTauPlus P jStar F s t e := by
-    simpa only [D, V, p, q] using
-      integral_avsum_two_subcellDeficit_eq_two_respTauPlus P hstat jStar hjStar F hm H s t ht hjs e
-        uP hmax hblk hrespint hJint hRint hJt hJs
-  have hMv : ∀ w ∈ triadicIndexBox d H, ∀ a : CoeffSpace d,
-      Ns w a = blockResponseMean (coarseBlockMatrix (V w) (respCoeffPlus F a)) (-p, q) := by
-    intro w hw a
-    obtain ⟨lam, Lam, f, _hlam, _hle, hEll, hae⟩ :=
-      exists_elliptic_representative_respCell_respCoeffPlus hjStar hm t a
-    have hstH : t - (H : ℤ) = s := by omega
-    have hVU : V w ⊆ respCell jStar F t := by
-      simpa only [V, hstH, respCell] using
-        adaptedCellAtCenter_subset_adaptedCell (respGrid jStar F) t H hw
-    have hVmeas : MeasurableSet (V w) := (isOpen_adaptedCellAtCenter_of_isUnit hq s w).measurableSet
-    have hEllV : IsEllipticFieldOn lam Lam (V w) f := isEllipticFieldOn_subset hEll hVU hVmeas
-    have haeV : respCoeffPlus F a =ᵐ[volumeMeasureOn (V w)] f :=
-      MeasureTheory.ae_mono (MeasureTheory.Measure.restrict_mono hVU le_rfl) hae
-    simpa only [Ns, V] using
-      cellAverage_optimizerField_adaptedCellAtCenter_eq_blockResponseMean (q := respGrid jStar F)
-        hq s w hEllV haeV p q (v w a) (hmaxV w hw a)
+    simpa only [D, V, p, q] using integral_avsum_two_subcellDeficit_eq_two_respTauPlus P hstat
+      jStar hjStar F hm H s t ht hjs e uP hmax hblk hrespint hJint hRint hJt hJs
+  have hMv : ∀ w ∈ triadicIndexBox d H, ∀ a : CoeffSpace d, Ns w a = blockResponseMean
+    (coarseBlockMatrix (V w) (respCoeffPlus F a)) (-p, q) := fun w hw a =>
+    cellAverage_subcellOptimizer_respCoeffPlus_eq hjStar hm ht p q hw a (v w a) (hmaxV w hw a)
   let A : BlockMat d := annealedBlockOf P (HighContrast.adaptedCell (respGrid jStar F) s)
     (respCoeffPlus F)
-  have hann : ∀ w ∈ triadicIndexBox d H, annealedBlockOf P (V w) (respCoeffPlus F) = A := by
-    intro w hw
-    simpa only [A, V, respGrid] using
-      annealedBlockOf_adaptedCellAtCenter_respCoeffPlus_eq_full P hstat jStar
-        (explicitCanonicalMetric F) F s hjs w
-        hmeasBlk
+  have hann : ∀ w ∈ triadicIndexBox d H, annealedBlockOf P (V w) (respCoeffPlus F) = A :=
+    fun w _ => by
+    simpa only [A, V, respGrid] using annealedBlockOf_adaptedCellAtCenter_respCoeffPlus_eq_full P
+      hstat jStar (explicitCanonicalMetric F) F s hjs w hmeasBlk
   have hquad : ∀ w ∈ triadicIndexBox d H, ∀ a : CoeffSpace d,
-      HasQuadraticMu (V w) (⇑a.1 : CoeffField d) := by
-    intro w _ a
+      HasQuadraticMu (V w) (⇑a.1 : CoeffField d) := fun w _ a => by
     simpa only [V] using hasQuadraticMu_adaptedCellAtCenter (respGrid jStar F) hq s w a
-  have hintNs : ∀ w ∈ triadicIndexBox d H, ∀ i : Fin d,
-      Integrable (fun a => (Ns w a).1 i) P ∧ Integrable (fun a => (Ns w a).2 i) P :=
-    fun w hw i => ⟨hintNs1 w hw i, hintNs2 w hw i⟩
-  have hNsMean : (fun i => ((triadicIndexBox d H).card : ℝ)⁻¹ *
-        ∑ w ∈ triadicIndexBox d H, c w * ∫ a, (Ns w a).1 i ∂P) = 0 ∧
-      (fun i => ((triadicIndexBox d H).card : ℝ)⁻¹ *
-        ∑ w ∈ triadicIndexBox d H, c w * ∫ a, (Ns w a).2 i ∂P) = 0 := by
+  have hintNs : ∀ w ∈ triadicIndexBox d H, ∀ i : Fin d, Integrable (fun a => (Ns w a).1 i) P ∧
+    Integrable (fun a => (Ns w a).2 i) P := fun w hw i => ⟨hintNs1 w hw i, hintNs2 w hw i⟩
+  have hNsMean : (fun i => ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈ triadicIndexBox d H, c w * ∫
+      a, (Ns w a).1 i ∂P) = 0 ∧ (fun i => ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈
+      triadicIndexBox d H, c w * ∫ a, (Ns w a).2 i ∂P) = 0 := by
     have hc3 := avsum_weighted_integral_cellAverage_subcellOptimizerPlus_eq_zero P jStar F H s t
       e φ hq hφ ht Ns A hMv hann hintNs (fun w _ => hblk w) hquad
     exact ⟨by simpa only [c] using! funext hc3.1, by simpa only [c] using! funext hc3.2⟩
@@ -804,25 +740,16 @@ theorem abs_vecDot_cellPart_respYPlus_le {d : ℕ} [NeZero d]
       (coarseBlockMatrix (HighContrast.adaptedCell (respGrid jStar F) s)
         (respCoeffPlus F a)).lowerRight i k) P :=
     fun i k => by simpa only [blockMatEntry] using hmeasBlk (Sum.inr i) (Sum.inr k)
-  have hmain := abs_integral_avsum_weighted_pairing_le_respLsPlus
-    (P := P) (hstat := hstat) (jStar := jStar) (F := F) (H := H) (s := s) (t := t) (e := e)
-    (hjs := hjs) (c := c) (hc := hc) (pairing := pairing) (D := D)
-    (hsum := hsum) (hD := hD) (hbd := hbd) (hDval := hDval)
-    (hUL := hUL) (hLR := hLR) (hentUL := hentUL) (hentLR := hentLR)
-    (hqUL := hqUL) (hqLR := hqLR) (hcross := hcross) (hsq := hsq)
-    (hmeas := hmeas) (hmeas' := hmeas') (hFint := hFint) (hDint := hDint)
+  have hmain := abs_integral_avsum_weighted_pairing_le_respLsPlus (P := P) (hstat := hstat) (jStar
+    := jStar) (F := F) (H := H) (s := s) (t := t) (e := e) (hjs := hjs) (c := c) (hc := hc)
+    (pairing := pairing) (D := D) (hsum := hsum) (hD := hD) (hbd := hbd) (hDval := hDval) (hUL :=
+    hUL) (hLR := hLR) (hentUL := hentUL) (hentLR := hentLR) (hqUL := hqUL) (hqLR := hqLR) (hcross
+    := hcross) (hsq := hsq) (hmeas := hmeas) (hmeas' := hmeas') (hFint := hFint) (hDint := hDint)
     (hMidint := hMidint) (hPint := hPint) (hPint' := hPint')
-  have hmain' : |∫ a, ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈ triadicIndexBox d H,
-        c w * (vecDot ((M w a - Ns w a)).1 Y.2 + vecDot Y.1 ((M w a - Ns w a)).2) ∂P|
-      ≤ Real.sqrt (respLsPlus P jStar F s t e)
-        * Real.sqrt (2 * respTauPlus P jStar F s t e) := by
-    simpa only [pairing] using hmain
   have hrewrite := vecDot_cellPart_eq_integral_cellPairing (P := P)
     (Z := triadicIndexBox d H) (c := c) (Y := Y) (M := M) (Ns := Ns) (Ncell := Ncell)
-    (by simpa only [M, V, c, cellAverage] using hNcell)
-    hNsMean hintM1 hintM2 hintNs1 hintNs2
-  rw [← hrewrite] at hmain'
-  simpa only [Y] using hmain'
+    (by simpa only [M, V, c, cellAverage] using hNcell) hNsMean hintM1 hintM2 hintNs1 hintNs2
+  exact (congrArg (fun x : ℝ => |x|) hrewrite).trans_le hmain
 
 end
 

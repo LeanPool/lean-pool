@@ -85,27 +85,18 @@ private abbrev earlyExitConfinementModel_rates_statement : Prop :=
       ∀ (_ : delta ≤ (1 : ℝ)) (_ : (0 : ℝ) < delta)
        (_ : (128 : ℝ) * (3 : ℝ) ^ d * delta * costBar ≤ Cchain * kappa),
        let jbase : ℕ := earlyExitBaseScale d;
-       ∀
-        (_ :
-         ∀ (M : ABKModel d),
-          Disorder.cstar M = cstar →
-           M.gamma ≤ gammaT →
+       ∀ (_ : ∀ (M : ABKModel d), Disorder.cstar M = cstar → M.gamma ≤ gammaT →
             Cfloor * √M.gamma * |Real.log M.gamma|.rpow (7 / 2 : ℝ) ≤ ep ∧
              ∀ ep ∈ Set.Icc (Cfloor * √M.gamma * |Real.log M.gamma|.rpow (7 / 2 : ℝ))
               (1 / 4 : ℝ),
-              ep ≤ csmall →
-               ∀ (m : ℤ),
-                ∃ (Y : Cutoff.CutoffSample d → ℕ),
-                 Measurable Y ∧
+              ep ≤ csmall → ∀ (m : ℤ), ∃ (Y : Cutoff.CutoffSample d → ℕ), Measurable Y ∧
                   (∀ (N : ℕ),
                     (1 : ℕ) ≤ N →
                      ((↑(fullSampleLaw M) : Measure (FullSample d M.gamma)) :
                         (a : Set (FullSample d M.gamma)) → ℝ≥0∞)
                        {omegaFull : FullSample d M.gamma |
                         N ≤ Y (↑omegaFull : Cutoff.CutoffSample d)} ≤
-                      ENNReal.ofReal
-                       (Real.exp
-                        (-(ctail * ep ^ (2 : ℕ) * M.gamma⁻¹ * |Real.log
+                      ENNReal.ofReal (Real.exp (-(ctail * ep ^ (2 : ℕ) * M.gamma⁻¹ * |Real.log
                          M.gamma| ^ (-6 : ℤ) *
                           (3 : ℝ) ^ N)))) ∧
                    ∀ᵐ (omegaFull :
@@ -114,18 +105,11 @@ private abbrev earlyExitConfinementModel_rates_statement : Prop :=
                     ∀ n ≤ m - (↑(Y (↑omegaFull : Cutoff.CutoffSample d)) : ℤ),
                      ∀ (_i : Fin d) (Good : Percolation.Site d → Prop)
                       [DecidablePred Good],
-                      (∀ (z : Percolation.Site d),
-                        Good z ↔
-                         (↑omegaFull : Cutoff.CutoffSample d) ∈
+                      (∀ (z : Percolation.Site d), Good z ↔ (↑omegaFull : Cutoff.CutoffSample d) ∈
                           qEvent M Creg Cev n (rescaledLatticePoint n z)
                            ep) →
-                       ∀ (delta : ℝ),
-                        (0 : ℝ) < delta →
-                         delta ≤ (1 : ℝ) →
-                          ∀ (t : ℝ≥0),
-                           (0 : ℝ) < (↑t : ℝ) →
-                            (3 : ℝ) ^ n ≤
-                              auxiliaryScaleBound M.nu
+                       ∀ (delta : ℝ), (0 : ℝ) < delta → delta ≤ (1 : ℝ) → ∀ (t : ℝ≥0),
+                           (0 : ℝ) < (↑t : ℝ) → (3 : ℝ) ^ n ≤ auxiliaryScaleBound M.nu
                                (Disorder.cstar M) M.gamma delta
                                (↑t : ℝ) m →
                              auxiliaryScaleBound M.nu (Disorder.cstar
@@ -139,39 +123,24 @@ private abbrev earlyExitConfinementModel_rates_statement : Prop :=
                                   earlyExitProfileCost
                                    (Disorder.cstar M) M.gamma ≤
                                  Cchain * kappa →
-                                jbase ≤ (3 : ℕ) ^ (m - n).toNat →
-                                 ∀
-                                  x ∈
+                                jbase ≤ (3 : ℕ) ^ (m - n).toNat → ∀ x ∈
                                    Metric.closedBall (0 : Vec d)
                                     ((1 / 2 : ℝ) * (3 : ℝ) ^
                                      (m - (1 : ℤ))),
-                                  ((streamProcess M omegaFull :
-                                       (a : OnePoint (Vec
-                                        d)) →
-                                        Measure
-                                         (ContinuousPath
-                                          (OnePoint (Vec
-                                           d))))
+                                  ((streamProcess M omegaFull : (a : OnePoint (Vec d)) → Measure
+                                         (ContinuousPath (OnePoint (Vec d))))
                                       (↑x : OnePoint (Vec
                                        d)) :
-                                     (a : Set (ContinuousPath
-                                      (OnePoint (Vec d)))) →
-                                      ℝ≥0∞)
+                                     (a : Set (ContinuousPath (OnePoint (Vec d)))) → ℝ≥0∞)
                                     {eta : ContinuousPath
                                      (OnePoint (Vec d)) |
-                                     ContinuousPath.exitTime
-                                       (OnePoint.some ''
-                                        openCubeSet
+                                     ContinuousPath.exitTime (OnePoint.some '' openCubeSet
                                          (originCube d m))
                                        eta ≤
                                       (↑t : ℝ≥0∞)} ≤
-                                   ENNReal.ofReal
-                                    (Real.exp
-                                     (-earlyExitDecayConstant
+                                   ENNReal.ofReal (Real.exp (-earlyExitDecayConstant
                                       d M.gamma delta kappa *
-                                      displacementMinScale
-                                       M.nu (Disorder.cstar
-                                        M)
+                                      displacementMinScale M.nu (Disorder.cstar M)
                                        M.gamma (↑t : ℝ) m))),
         let cbar : ℝ := kappa * delta ^ (2 : ℕ) / ((192 : ℝ) * (3 : ℝ) ^ d);
         ∀ (_ : (0 : ℝ) <
@@ -182,51 +151,32 @@ private abbrev earlyExitConfinementModel_rates_statement : Prop :=
           (_ : Disorder.cstar M = cstar) (_ : M.gamma ≤ min (min gammaT gammaL) (min
            gammaR cstar))
           (Kmin : ℝ),
-          M.gamma ≤ gammaL ∧
-           M.gamma ≤ gammaR ∧
-            M.gamma ≤ cstar ∧
-             (0 : ℝ) < M.gamma ∧
-              M.gamma ≤ (1 / 4 : ℝ) ∧
-               M.gamma < (1 : ℝ) ∧
-                (0 : ℕ) < d ∧
+          M.gamma ≤ gammaL ∧ M.gamma ≤ gammaR ∧ M.gamma ≤ cstar ∧ (0 : ℝ) < M.gamma ∧
+              M.gamma ≤ (1 / 4 : ℝ) ∧ M.gamma < (1 : ℝ) ∧ (0 : ℕ) < d ∧
                  Cfloor * √M.gamma * |Real.log M.gamma|.rpow (7 / 2 : ℝ) ≤ ep ∧
                   (∀ ep ∈ Set.Icc (Cfloor * √M.gamma * |Real.log M.gamma|.rpow
-                   (7 / 2 : ℝ)) (1 / 4 : ℝ),
-                    ep ≤ csmall →
-                     ∀ (m : ℤ),
-                      ∃ (Y : Cutoff.CutoffSample d → ℕ),
-                       Measurable Y ∧
-                        (∀ (N : ℕ),
-                          (1 : ℕ) ≤ N →
+                   (7 / 2 : ℝ)) (1 / 4 : ℝ), ep ≤ csmall → ∀ (m : ℤ),
+                      ∃ (Y : Cutoff.CutoffSample d → ℕ), Measurable Y ∧ (∀ (N : ℕ), (1 : ℕ) ≤ N →
                            ((↑(fullSampleLaw M) : Measure (FullSample d
                             M.gamma)) :
                               (a : Set (FullSample d M.gamma)) → ℝ≥0∞)
                              {omegaFull : FullSample d M.gamma |
                               N ≤ Y (↑omegaFull :
                                Cutoff.CutoffSample d)} ≤
-                            ENNReal.ofReal
-                             (Real.exp
-                              (-(ctail * ep ^ (2 : ℕ) * M.gamma⁻¹ *
+                            ENNReal.ofReal (Real.exp (-(ctail * ep ^ (2 : ℕ) * M.gamma⁻¹ *
                                  |Real.log M.gamma| ^ (-6 : ℤ) *
                                 (3 : ℝ) ^ N)))) ∧
-                         ∀ᵐ (omegaFull :
-                          FullSample d
-                           M.gamma) ∂(↑(fullSampleLaw M) : Measure
+                         ∀ᵐ (omegaFull : FullSample d M.gamma) ∂(↑(fullSampleLaw M) : Measure
                             (FullSample d M.gamma)),
                           ∀ n ≤ m - (↑(Y (↑omegaFull :
                            Cutoff.CutoffSample d)) : ℤ),
-                           ∀ (_i : Fin d) (Good : Percolation.Site d →
-                            Prop)
-                            [DecidablePred Good],
+                           ∀ (_i : Fin d) (Good : Percolation.Site d → Prop) [DecidablePred Good],
                             (∀ (z : Percolation.Site d),
                               Good z ↔
                                (↑omegaFull : Cutoff.CutoffSample d) ∈
                                 qEvent M Creg Cev n
                                  (rescaledLatticePoint n z) ep) →
-                             ∀ (delta : ℝ),
-                              (0 : ℝ) < delta →
-                               delta ≤ (1 : ℝ) →
-                                ∀ (t : ℝ≥0),
+                             ∀ (delta : ℝ), (0 : ℝ) < delta → delta ≤ (1 : ℝ) → ∀ (t : ℝ≥0),
                                  (0 : ℝ) < (↑t : ℝ) →
                                   (3 : ℝ) ^ n ≤
                                     auxiliaryScaleBound M.nu
@@ -246,30 +196,17 @@ private abbrev earlyExitConfinementModel_rates_statement : Prop :=
                                         earlyExitProfileCost (Disorder.cstar M)
                                          M.gamma ≤
                                        Cchain * kappa →
-                                      jbase ≤ (3 : ℕ) ^ (m -
-                                       n).toNat →
-                                       ∀
-                                        x ∈
+                                      jbase ≤ (3 : ℕ) ^ (m - n).toNat → ∀ x ∈
                                          Metric.closedBall (0 : Vec d)
                                           ((1 / 2 : ℝ) *
                                            (3 : ℝ) ^ (m
                                             - (1 : ℤ))),
-                                        ((streamProcess M
-                                         omegaFull :
-                                             (a :
-                                              OnePoint (Vec d)) →
+                                        ((streamProcess M omegaFull : (a : OnePoint (Vec d)) →
                                               Measure
                                                (ContinuousPath
                                                 (OnePoint (Vec d))))
-                                            (↑x :
-                                             OnePoint
-                                              (Vec
-                                               d)) :
-                                           (a :
-                                             Set
-                                              (ContinuousPath
-                                               (OnePoint (Vec d)))) →
-                                            ℝ≥0∞)
+                                            (↑x : OnePoint (Vec d)) :
+                                           (a : Set (ContinuousPath (OnePoint (Vec d)))) → ℝ≥0∞)
                                           {eta :
                                            ContinuousPath (OnePoint (Vec d)) |
                                            ContinuousPath.exitTime
@@ -300,31 +237,18 @@ private abbrev earlyExitConfinementModel_rates_statement : Prop :=
                          kappa ∧
                          earlyExitDecayConstant d M.gamma delta kappa ≤
                           (1 : ℝ) ∧
-                          cbar ≤ earlyExitDecayConstant d M.gamma delta
-                           kappa ∧
-                           (1 : ℝ) ≤
-                             max
-                              (max
+                          cbar ≤ earlyExitDecayConstant d M.gamma delta kappa ∧ (1 : ℝ) ≤ max (max
                                (max (1 : ℝ)
                                 √((100 : ℝ) /
                                  earlyExitDecayConstant d M.gamma
                                   delta kappa))
                                √((3 : ℝ) ^ jbase))
                               Kmin ∧
-                            Kmin ≤
-                              max
-                               (max
-                                (max (1 : ℝ)
-                                 √((100 : ℝ) /
-                                   earlyExitDecayConstant d
+                            Kmin ≤ max (max (max (1 : ℝ) √((100 : ℝ) / earlyExitDecayConstant d
                                     M.gamma delta kappa))
                                 √((3 : ℝ) ^ jbase))
                                Kmin ∧
-                             (100 : ℝ) ≤
-                               earlyExitDecayConstant d M.gamma
-                                delta kappa *
-                                max
-                                  (max
+                             (100 : ℝ) ≤ earlyExitDecayConstant d M.gamma delta kappa * max (max
                                    (max (1 : ℝ)
                                     √((100 : ℝ) /
                                       earlyExitDecayConstant
@@ -333,22 +257,14 @@ private abbrev earlyExitConfinementModel_rates_statement : Prop :=
                                    √((3 : ℝ) ^ jbase))
                                   Kmin ^
                                  (2 : ℕ) ∧
-                              (3 : ℝ) ^ jbase ≤
-                                max
-                                  (max
-                                   (max (1 : ℝ)
-                                    √((100 : ℝ) /
+                              (3 : ℝ) ^ jbase ≤ max (max (max (1 : ℝ) √((100 : ℝ) /
                                       earlyExitDecayConstant
                                        d M.gamma delta
                                         kappa))
                                    √((3 : ℝ) ^ jbase))
                                   Kmin ^
                                  (2 : ℕ) ∧
-                               max
-                                 (max
-                                  (max (1 : ℝ)
-                                   √((100 : ℝ) /
-                                     earlyExitDecayConstant d
+                               max (max (max (1 : ℝ) √((100 : ℝ) / earlyExitDecayConstant d
                                       M.gamma delta kappa))
                                   √((3 : ℝ) ^ jbase))
                                  Kmin ≤
@@ -858,7 +774,7 @@ private theorem earlyExitConfinementModel_momentBounds1 :
       measurableSet_le measurable_const (hYmeas i)
     have hEq : (Cutoff.cutoffSampleLaw M).toMeasure {omega | N ≤ Yfam i omega} =
         (fullSampleLaw M).toMeasure {omegaFull | N ≤ Yfam i omegaFull.1} := by
-      rw [← map_fullSampleLaw_val M, Measure.map_apply measurable_subtype_coe hSet]
+      rw [← map_fullSampleLaw_val M, Measure.map_apply measurable_subtypeVal hSet]
       rfl
     rw [hEq]
     exact hYtail i N hN

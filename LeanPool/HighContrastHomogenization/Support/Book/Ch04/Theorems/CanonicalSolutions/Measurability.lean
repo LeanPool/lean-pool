@@ -170,7 +170,7 @@ private theorem measurable_canonicalMuHilbertMinimizerCubeSet_localSigmaR
           have hφ_support' : Function.support φ ⊆ cubeSet Q :=
             (Function.support_subset_iff.2 fun x hx => subset_tsupport φ hx).trans hφ_support
           exact (measurable_entryTestR_localSigmaR i' j' hφ_probe hφ_support').comp
-            measurable_subtype_coe
+            measurable_subtypeVal
         have hsm :=
           stronglyMeasurable_canonicalMinimizer_carrier
             (mΩ := (inferInstance : MeasurableSpace (cover (some k)))) Q
@@ -319,7 +319,7 @@ private theorem measurable_canonicalMuHilbertEnergyBilinFixedCubeSet_localSigmaR
           have hφ_support' : Function.support φ ⊆ cubeSet Q :=
             (Function.support_subset_iff.2 fun x hx => subset_tsupport φ hx).trans hφ_support
           exact (measurable_entryTestR_localSigmaR i' j' hφ_probe hφ_support').comp
-            measurable_subtype_coe
+            measurable_subtypeVal
         exact
           measurable_energyBilin_fixed_canonicalMinimizer_carrier
             (mΩ := (inferInstance : MeasurableSpace (cover (some k)))) Q

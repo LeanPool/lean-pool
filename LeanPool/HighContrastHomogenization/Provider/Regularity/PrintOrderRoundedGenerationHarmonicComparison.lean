@@ -1312,58 +1312,42 @@ theorem exists_roundedGenerationHarmonicComparisonSpecializationConstant
     (d : ℕ) [NeZero d] (geom : RoundedGenerationAnalyticGeometry d)
     (s Cdual : ℝ) (hs : 0 < s)
     (hs_lt : s < (1 : ℝ) / 2) (hCdual : 0 ≤ Cdual) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (a : CoeffSpace d) (abar : Mat d)
-        (hS : (symmPart abar).PosDef)
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (a : CoeffSpace d) (abar : Mat d) (hS : (symmPart abar).PosDef)
         (aRounded : Book.Ch03.CoeffFamily d),
-        (∀ R : TriadicCube d,
-          (aRounded.coeffOn R).toCoeffField =
+        (∀ R : TriadicCube d, (aRounded.coeffOn R).toCoeffField =
             (⇑(geom.centeredCoeffSpace abar hS a).1 : CoeffField d)) →
-        ∀ (m : ℤ)
-          (u : H1Function
-            (Book.Ch02.cubeDomain (originCube d m) : Set (Vec d)))
-          (hu : IsWeakSolutionOn
-            (aRounded.coeffOn (originCube d m)).toCoeffField
+        ∀ (m : ℤ) (u : H1Function (Book.Ch02.cubeDomain (originCube d m) : Set (Vec d)))
+          (hu : IsWeakSolutionOn (aRounded.coeffOn (originCube d m)).toCoeffField
             (Book.Ch02.cubeDomain (originCube d m) : Set (Vec d)) u.grad),
-          (∀ {w F : Vec d → Vec d},
-            MemVectorL2 (cubeSet (originCube d m)) F →
+          (∀ {w F : Vec d → Vec d}, MemVectorL2 (cubeSet (originCube d m)) F →
             IsPotentialZeroTraceOn (cubeSet (originCube d m)) w →
             IsSolenoidalOn (cubeSet (originCube d m)) (fun x ↦
               matVecMul (geom.referenceMatrix abar hS) (w x) + F x) →
-            cubeScaleNormalizedDualNegativeBesovVectorNormTwo
-                (originCube d m) s (fun x ↦
+            cubeScaleNormalizedDualNegativeBesovVectorNormTwo (originCube d m) s (fun x ↦
                   matVecMul (geom.referenceMatrix abar hS) (w x)) ≤
-              Cdual * cubeScaleNormalizedDualNegativeBesovVectorNormTwo
-                (originCube d m) s F ∧
-            cubeScaleNormalizedDualNegativeBesovVectorNormTwo
-                (originCube d m) s (fun x ↦
+              Cdual * cubeScaleNormalizedDualNegativeBesovVectorNormTwo (originCube d m) s F ∧
+            cubeScaleNormalizedDualNegativeBesovVectorNormTwo (originCube d m) s (fun x ↦
                   matVecMul (geom.referenceMatrix abar hS) (w x) + F x) ≤
-              Cdual * cubeScaleNormalizedDualNegativeBesovVectorNormTwo
-                (originCube d m) s F) →
+              Cdual * cubeScaleNormalizedDualNegativeBesovVectorNormTwo (originCube d m) s F) →
           let W := geom.harmonicReplacementDatum abar hS aRounded m u hu
           let E := geom.spatialWeakError a abar hS s m
-          let A := Book.Ch03.h1EnergyNormOnCube
-            (originCube d m) aRounded u
+          let A := Book.Ch03.h1EnergyNormOnCube (originCube d m) aRounded u
           cubeScaleNormalizedDualNegativeBesovVectorNormTwo
               (originCube d m) s (fun x ↦ u.grad x - W.v.grad x) ≤
             C * E * A ∧
-          cubeScaleNormalizedDualNegativeBesovVectorNormTwo
-              (originCube d m) s
-              (Book.Ch03.homogenizationComparisonFluxField
-                (originCube d m) aRounded
+          cubeScaleNormalizedDualNegativeBesovVectorNormTwo (originCube d m) s
+              (Book.Ch03.homogenizationComparisonFluxField (originCube d m) aRounded
                 (geom.referenceConstantCoeffMatrix abar hS) u W.v) ≤
             C * E * A ∧
           cubeBesovScaleWeight (1 : ℝ) (originCube d m) *
               cubeLpNorm (originCube d (m - 1)) (2 : ℝ≥0∞)
                 (fun x ↦ u.toFun x - W.v.toFun x) ≤ C * E * A := by
   let M : ℝ := ∑ _i : Fin d, ∑ _j : Fin d, (101 / 100 : ℝ)
-  let Kr : ℝ := Real.rpow (Book.Ch02.geometricDiscount s 2) (-1 / 2 : ℝ) *
-    Real.sqrt ((4 : ℝ) * M)
+  let Kr : ℝ := Real.rpow (Book.Ch02.geometricDiscount s 2) (-1 / 2 : ℝ) * Real.sqrt ((4 : ℝ) * M)
   let Kd : ℝ := (d : ℝ) * Real.rpow 3 ((d : ℝ) + s)
   let Ki : ℝ := (d : ℝ) * (100 / 99 : ℝ)
   let Kg : ℝ := besovExponentLossGap (2 * s) s
-  let Kp : ℝ :=
-    ((((d : ℝ) * Legacy.cubeNeumannW22CalderonZygmundConstant d *
+  let Kp : ℝ := ((((d : ℝ) * Legacy.cubeNeumannW22CalderonZygmundConstant d *
           (3 : ℝ) ^ ((d : ℝ) + 1) * (d : ℝ)) +
         2 * (3 : ℝ) ^ ((d : ℝ) + 1)) *
       Real.sqrt ((1 - Real.rpow 3 (-2 * ((1 / 2 : ℝ) - s)))⁻¹))
@@ -1387,18 +1371,15 @@ theorem exists_roundedGenerationHarmonicComparisonSpecializationConstant
   have huWeak :=
     Book.Ch03.isH1DirichletRhsWeakSolutionOn_publicCoeffField_cubeSet_of_isForcedEquation
       (isForcedEquation_zero_of_isWeakSolutionOn u hu)
-  let uh : AHarmonicFunction (Book.Ch03.publicCoeffField Q aRounded)
-      (cubeSet Q) :=
+  let uh : AHarmonicFunction (Book.Ch03.publicCoeffField Q aRounded) (cubeSet Q) :=
     { toH1 := Book.Ch03.publicH1ToCubeSet u
       isHarmonic := ⟨(Book.Ch03.publicH1ToCubeSet u).isPotentialOn, by
         simpa [Book.Ch03.publicH1ToCubeSet_grad] using
           huWeak.residual_solenoidal hEll MeasureTheory.MemLp.zero⟩ }
-  let energy := scalarVariationEnergyIntegrand
-    (Book.Ch03.publicCoeffField Q aRounded) uh
+  let energy := scalarVariationEnergyIntegrand (Book.Ch03.publicCoeffField Q aRounded) uh
   let := isFiniteMeasureVolumeMeasureOnCubeSet Q
   have henergy0 : ∀ x ∈ cubeSet Q, 0 ≤ energy x := by
-    exact scalarVariationEnergyIntegrand_nonneg_of_isEllipticFieldOn
-      (cubeSet Q) _ hEll uh
+    exact scalarVariationEnergyIntegrand_nonneg_of_isEllipticFieldOn (cubeSet Q) _ hEll uh
   have henergyInt : IntegrableOn energy (cubeSet Q) volume := by
     exact ResponseLinearIntegrabilityData.energy
       (ResponseLinearIntegrabilityData.of_isEllipticFieldOn hEll) uh
@@ -1408,8 +1389,7 @@ theorem exists_roundedGenerationHarmonicComparisonSpecializationConstant
       cubeAverageFluxResponseControl_of_aHarmonicFunction Q
         (Book.Ch03.publicCoeffField Q aRounded) A0 hEll
         (geom.reference_elliptic abar hS)
-        (isSymm_of_isHermitian
-          (geom.reference_posDef abar hS).isHermitian) uh
+        (isSymm_of_isHermitian (geom.reference_posDef abar hS).isHermitian) uh
   have hrec := cubeBesovNegativeVectorSeminormTwo_le_responseError
     Q aRounded A0 s hs F energy henergy0 henergyInt hresp
   have henergyFun : energy = coefficientEnergyDensity
@@ -1438,8 +1418,7 @@ theorem exists_roundedGenerationHarmonicComparisonSpecializationConstant
         (Q := Q) (R := Q) (a := aRounded) (a0 := a0) (j := 0) u (by simp)
   have hKd : 0 ≤ Kd := by
     exact mul_nonneg (Nat.cast_nonneg d) (Real.rpow_nonneg (by norm_num) _)
-  have hFdual : cubeScaleNormalizedDualNegativeBesovVectorNormTwo Q s F ≤
-      B * E * A := by
+  have hFdual : cubeScaleNormalizedDualNegativeBesovVectorNormTwo Q s F ≤ B * E * A := by
     have hraw :=
       Book.Ch03.normalizedDualNegativeBesovNormTwo_le_constant_mul_negativeBesovSeminormTwo
         Q s F hs hFmem
@@ -1457,8 +1436,7 @@ theorem exists_roundedGenerationHarmonicComparisonSpecializationConstant
   rw [hWu] at hpair
   have hpot : IsPotentialZeroTraceOn (cubeSet Q) wdiff := by
     simpa only [wdiff, W, Book.Ch03.publicH1ToCubeSet_grad] using hpair.2
-  have hsol : IsSolenoidalOn (cubeSet Q)
-      (fun x ↦ matVecMul A0 (wdiff x) + F x) := by
+  have hsol : IsSolenoidalOn (cubeSet Q) (fun x ↦ matVecMul A0 (wdiff x) + F x) := by
     simpa only [wdiff, F, A0, W, geom.referenceConstantCoeffMatrix_matrix,
       Book.Ch03.publicH1ToCubeSet_grad] using! hpair.comparisonPair_solenoidal
   obtain ⟨hAw, hflux⟩ := hdual hFmem hpot hsol
@@ -1470,8 +1448,7 @@ theorem exists_roundedGenerationHarmonicComparisonSpecializationConstant
     exact memVectorL2_matVecMul_of_isEllipticFieldOn
       (isEllipticFieldOn_constantCoeffField (measurableSet_cubeSet Q)
         (geom.reference_elliptic abar hS)) hwmem
-  have hgrad0 : cubeScaleNormalizedDualNegativeBesovVectorNormTwo Q s wdiff ≤
-      Cg * E * A := by
+  have hgrad0 : cubeScaleNormalizedDualNegativeBesovVectorNormTwo Q s wdiff ≤ Cg * E * A := by
     calc
       cubeScaleNormalizedDualNegativeBesovVectorNormTwo Q s wdiff ≤
           Ki * cubeScaleNormalizedDualNegativeBesovVectorNormTwo Q s
@@ -1484,45 +1461,37 @@ theorem exists_roundedGenerationHarmonicComparisonSpecializationConstant
       _ ≤ Ki * (Cdual * (B * E * A)) := by gcongr
       _ = Cg * E * A := by dsimp only [Cg]; ring
   have hfluxAE : Book.Ch03.homogenizationComparisonFluxField Q aRounded a0 u W.v
-      =ᵐ[volumeMeasureOn (cubeSet Q)]
-        fun x ↦ matVecMul A0 (wdiff x) + F x :=
+      =ᵐ[volumeMeasureOn (cubeSet Q)] fun x ↦ matVecMul A0 (wdiff x) + F x :=
     comparisonFlux_ae_eq_referenceGradient_add_defect Q aRounded a0 u W.v
   have hflux0 : cubeScaleNormalizedDualNegativeBesovVectorNormTwo Q s
       (Book.Ch03.homogenizationComparisonFluxField Q aRounded a0 u W.v) ≤
       Cf * E * A := by
-    rw [cubeScaleNormalizedDualNegativeBesovVectorNormTwo_eq_of_ae_eq_on_cubeSet
-      s hfluxAE]
+    rw [cubeScaleNormalizedDualNegativeBesovVectorNormTwo_eq_of_ae_eq_on_cubeSet s hfluxAE]
     calc
       _ ≤ Cdual * cubeScaleNormalizedDualNegativeBesovVectorNormTwo Q s F := hflux
       _ ≤ Cdual * (B * E * A) := mul_le_mul_of_nonneg_left hFdual hCdual
       _ = Cf * E * A := by dsimp only [Cf]; ring
   obtain ⟨w, hw⟩ := W.zeroTraceDifference
   rw [hWu] at hw
-  have hzeroTrace := zeroTraceDifference_childDistance_le_dualGradient
-    m s hs hs_lt u W.v w hw
+  have hzeroTrace := zeroTraceDifference_childDistance_le_dualGradient m s hs hs_lt u W.v w hw
   have hgap : 0 ≤ Kg := besovExponentLossGap_nonneg hs (by nlinarith only [hs])
   have hKp : 0 ≤ Kp := by
-    exact mul_nonneg
-      (add_nonneg
-        (mul_nonneg (mul_nonneg (mul_nonneg (Nat.cast_nonneg d)
+    exact mul_nonneg (add_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (Nat.cast_nonneg d)
           (Legacy.cubeNeumannW22CalderonZygmundConstant_nonneg d))
           (Real.rpow_nonneg (by norm_num) _)) (Nat.cast_nonneg d))
         (mul_nonneg (by norm_num) (Real.rpow_nonneg (by norm_num) _)))
       (Real.sqrt_nonneg _)
-  have hl20 : cubeBesovScaleWeight (1 : ℝ) Q *
-      cubeLpNorm (originCube d (m - 1)) (2 : ℝ≥0∞)
+  have hl20 : cubeBesovScaleWeight (1 : ℝ) Q * cubeLpNorm (originCube d (m - 1)) (2 : ℝ≥0∞)
         (fun x ↦ u.toFun x - W.v.toFun x) ≤ Cl * E * A := by
     calc
       _ ≤ Kc * Kp * Kg *
           cubeScaleNormalizedDualNegativeBesovVectorNormTwo Q s wdiff := hzeroTrace
       _ ≤ Kc * Kp * Kg * (Cg * E * A) := by gcongr
       _ = Cl * E * A := by dsimp only [Cl]; ring
-  have hEA : 0 ≤ E * A := mul_nonneg
-    (geom.spatialWeakError_nonneg a abar hS s m)
+  have hEA : 0 ≤ E * A := mul_nonneg (geom.spatialWeakError_nonneg a abar hS s m)
     (by dsimp [A, Book.Ch03.h1EnergyNormOnCube]; exact Real.sqrt_nonneg _)
   have hCgC : Cg ≤ C := (le_max_left _ _).trans (le_max_right _ _)
-  have hCfC : Cf ≤ C :=
-    ((le_max_left _ _).trans (le_max_right _ _)).trans (le_max_right _ _)
+  have hCfC : Cf ≤ C := ((le_max_left _ _).trans (le_max_right _ _)).trans (le_max_right _ _)
   have hClC : Cl ≤ C :=
     ((le_max_right _ _).trans (le_max_right _ _)).trans (le_max_right _ _)
   refine ⟨?_, ?_, ?_⟩

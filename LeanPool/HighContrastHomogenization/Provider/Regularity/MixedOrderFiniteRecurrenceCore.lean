@@ -66,39 +66,27 @@ open FiniteLipschitzCoreInternal
 /-- A fixed-step affine recurrence and three response-row analytic estimates
 imply the finite energy recurrence, without assigning a fractional order to
 the response row. -/
-theorem exists_mixedResponseFiniteLipschitzEnergyRecurrenceConstant
-    (d : ℕ)
+theorem exists_mixedResponseFiniteLipschitzEnergyRecurrenceConstant (d : ℕ)
     (N : ℕ) (hN : 0 < N) (Cstep : ℝ) (hCstep : 0 ≤ Cstep)
     (Cc : ℝ) (hCc : 0 < Cc) (Ct : ℝ) (hCt : 0 < Ct)
     (Ce : ℝ) (hCe : 0 < Ce) :
-    ∃ C : ℝ, 1 ≤ C ∧
-      ∀ (aRounded : Book.Ch03.CoeffFamily d) (R : ℤ → ℝ),
-        (∀ j : ℤ, 0 ≤ R j) →
-        (∀ (m : ℤ) (u : Book.Ch03.CubeSolution
-            (originCube d m) aRounded) (k : ℤ), k ≤ m →
+    ∃ C : ℝ, 1 ≤ C ∧ ∀ (aRounded : Book.Ch03.CoeffFamily d) (R : ℤ → ℝ), (∀ j : ℤ, 0 ≤ R j) →
+        (∀ (m : ℤ) (u : Book.Ch03.CubeSolution (originCube d m) aRounded) (k : ℤ), k ≤ m →
           finiteLipschitzAffineErrorRow aRounded m u (k - (N : ℤ)) ≤
             (1 / 8 : ℝ) * finiteLipschitzAffineErrorRow aRounded m u k +
               Cstep * R k * finiteLipschitzEnergyRow aRounded m u k) →
-        (∀ (k : ℤ) (u : Book.Ch03.CubeSolution
-            (originCube d k) aRounded) (c : ℝ) (e : Vec d),
-          R k ≤ 1 →
-            Book.Ch03.h1EnergyNormOnCube (originCube d (k - 2)) aRounded
-                (finiteCubeSolutionRestriction aRounded
-                  (by omega : k - 2 ≤ k) u).toH1 ≤
+        (∀ (k : ℤ) (u : Book.Ch03.CubeSolution (originCube d k) aRounded) (c : ℝ) (e : Vec d),
+          R k ≤ 1 → Book.Ch03.h1EnergyNormOnCube (originCube d (k - 2)) aRounded
+                (finiteCubeSolutionRestriction aRounded (by omega : k - 2 ≤ k) u).toH1 ≤
               Cc * (normalizedAffineCandidateError
                 (originCube d k) u.toH1.toFun c e + euclideanNorm e)) →
-        (∀ (m : ℤ) (u : Book.Ch03.CubeSolution
-            (originCube d m) aRounded),
-          R m ≤ 1 →
+        (∀ (m : ℤ) (u : Book.Ch03.CubeSolution (originCube d m) aRounded), R m ≤ 1 →
             euclideanNorm (finiteLipschitzBestSlope aRounded m u m) ≤
               Ct * finiteLipschitzEnergyRow aRounded m u m) →
-        (∀ (m : ℤ) (u : Book.Ch03.CubeSolution
-            (originCube d m) aRounded) (k : ℤ) (_hkm : k ≤ m),
-          R k ≤ 1 →
-            finiteLipschitzAffineErrorRow aRounded m u k ≤
+        (∀ (m : ℤ) (u : Book.Ch03.CubeSolution (originCube d m) aRounded) (k : ℤ) (_hkm : k ≤ m),
+          R k ≤ 1 → finiteLipschitzAffineErrorRow aRounded m u k ≤
               Ce * finiteLipschitzEnergyRow aRounded m u k) →
-        ∀ (n m : ℤ)
-          (u : Book.Ch03.CubeSolution (originCube d m) aRounded), n ≤ m →
+        ∀ (n m : ℤ) (u : Book.Ch03.CubeSolution (originCube d m) aRounded), n ≤ m →
           (∀ k ∈ Finset.Icc n m, R k ≤ 1) →
           ∀ h ∈ Finset.Icc n m,
             finiteLipschitzEnergyRow aRounded m u h ≤
@@ -140,9 +128,7 @@ theorem exists_mixedResponseFiniteLipschitzEnergyRecurrenceConstant
     simp only [Finset.Ioc_self, Finset.sum_empty, mul_zero, add_zero]
     simpa only [one_mul] using mul_le_mul_of_nonneg_right hC (hD m)
   by_cases hpred : h = m - 1
-  · have hrestrict :=
-      h1EnergyNormOnCube_finiteCubeSolutionRestriction_sub_one_le
-        aRounded m u
+  · have hrestrict := h1EnergyNormOnCube_finiteCubeSolutionRestriction_sub_one_le aRounded m u
     have hrow : D (m - 1) ≤ L * D m := by
       calc
         D (m - 1) = Book.Ch03.h1EnergyNormOnCube

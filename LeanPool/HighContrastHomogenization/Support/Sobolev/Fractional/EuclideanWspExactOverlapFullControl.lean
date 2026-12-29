@@ -105,7 +105,7 @@ private theorem exactOverlapRootMean_enorm_le_normalizedEuclideanLp
 
 private theorem exactOverlapRootWeight_rpow_eq_wspScalePowerWeight
     {d : ℕ} (Q : TriadicCube d) (s : FractionalOrder) (p : FiniteLpExponent) :
-    (exactOverlapRootWeight Q s.1) ^ p.exponent.toReal =
+    (exactOverlapRootWeight Q s.val) ^ p.exponent.toReal =
       cubeEuclideanWspScalePowerWeight Q s p := by
   unfold exactOverlapRootWeight cubeEuclideanWspScalePowerWeight cubeScaleFactor
   rw [← ENNReal.rpow_mul]
@@ -117,18 +117,18 @@ private theorem exactOverlapRootWeight_rpow_eq_wspScalePowerWeight
   rw [hthree, hbase]
   calc
     (ENNReal.ofReal (3 : ℝ)) ^
-        ((-((Q.scale : ℤ) : ℝ) * s.1) * p.exponent.toReal) =
+        ((-((Q.scale : ℤ) : ℝ) * s.val) * p.exponent.toReal) =
       (ENNReal.ofReal (3 : ℝ)) ^
-        ((Q.scale : ℝ) * (-s.1 * p.exponent.toReal)) := by
+        ((Q.scale : ℝ) * (-s.val * p.exponent.toReal)) := by
         congr 1
         ring
     _ = ((ENNReal.ofReal (3 : ℝ)) ^ (Q.scale : ℝ)) ^
-        (-s.1 * p.exponent.toReal) := ENNReal.rpow_mul _ _ _
+        (-s.val * p.exponent.toReal) := ENNReal.rpow_mul _ _ _
 
 private theorem exactOverlapRootWeight_mul_normalizedEuclideanLpENorm_le_wspFull
     {d : ℕ} (Q : TriadicCube d) (s : FractionalOrder)
     (p : FiniteLpExponent) (F : CubeEuclideanWspField Q s p) :
-    exactOverlapRootWeight Q s.1 *
+    exactOverlapRootWeight Q s.val *
         (cubeBoundedMeasurableDomain Q).normalizedEuclideanLpENorm p.exponent
           F.toField ≤
       cubeEuclideanWspFullENorm Q s p F.toField := by
@@ -141,16 +141,16 @@ private theorem exactOverlapRootWeight_mul_normalizedEuclideanLpENorm_le_wspFull
     ENNReal.toReal_pos (ne_of_gt (lt_trans zero_lt_one p.one_lt)) p.lt_top.ne
   have hpower : W * L ^ t ≤ W * L ^ t + S ^ t := le_add_of_nonneg_right bot_le
   have hroot := ENNReal.rpow_le_rpow hpower (inv_nonneg.mpr ht.le)
-  have hweight : (exactOverlapRootWeight Q s.1) ^ t = W := by
+  have hweight : (exactOverlapRootWeight Q s.val) ^ t = W := by
     simpa only [W, t] using
       exactOverlapRootWeight_rpow_eq_wspScalePowerWeight Q s p
   rw [cubeEuclideanWspFullENorm]
-  change exactOverlapRootWeight Q s.1 * L ≤ (W * L ^ t + S ^ t) ^ t⁻¹
+  change exactOverlapRootWeight Q s.val * L ≤ (W * L ^ t + S ^ t) ^ t⁻¹
   calc
-    exactOverlapRootWeight Q s.1 * L =
-        (exactOverlapRootWeight Q s.1 * L) ^ (t * t⁻¹) := by
+    exactOverlapRootWeight Q s.val * L =
+        (exactOverlapRootWeight Q s.val * L) ^ (t * t⁻¹) := by
           rw [mul_inv_cancel₀ ht.ne', ENNReal.rpow_one]
-    _ = ((exactOverlapRootWeight Q s.1 * L) ^ t) ^ t⁻¹ := by
+    _ = ((exactOverlapRootWeight Q s.val * L) ^ t) ^ t⁻¹ := by
       rw [ENNReal.rpow_mul]
     _ = (W * L ^ t) ^ t⁻¹ := by
       rw [ENNReal.mul_rpow_of_nonneg _ _ ht.le, hweight]
@@ -216,22 +216,22 @@ theorem exactOverlapScalarPFullNorm_le_dimensionConstant_mul_cubeEuclideanWspFul
             (mul_le_mul_left (cubeEuclideanWspESeminorm_le_fullENorm Q s p F) C)
             (d : ℝ≥0∞)
       _ = (d : ℝ≥0∞) * C * N := by ring
-  have hmean : exactOverlapRootWeight Q s.1 *
+  have hmean : exactOverlapRootWeight Q s.val *
       ENNReal.ofReal |exactOverlapRootMean Q (fun x => F.toField x i) hscalar.root| ≤ N := by
     calc
-      exactOverlapRootWeight Q s.1 *
+      exactOverlapRootWeight Q s.val *
           ENNReal.ofReal |exactOverlapRootMean Q (fun x => F.toField x i) hscalar.root| ≤
-        exactOverlapRootWeight Q s.1 * L := by
+        exactOverlapRootWeight Q s.val * L := by
           simpa [mul_comm] using mul_le_mul_left
             (exactOverlapRootMean_enorm_le_normalizedEuclideanLp Q s p F i hscalar)
-            (exactOverlapRootWeight Q s.1)
+            (exactOverlapRootWeight Q s.val)
       _ ≤ N := exactOverlapRootWeight_mul_normalizedEuclideanLpENorm_le_wspFull
         Q s p F
   rw [exactOverlapFiniteNorm_eq]
   calc
     exactOverlapFiniteSeminorm (exactOverlapScalarPParameters s p) Q
         (fun x => F.toField x i) hscalar +
-          exactOverlapRootWeight Q s.1 *
+          exactOverlapRootWeight Q s.val *
             ENNReal.ofReal |exactOverlapRootMean Q (fun x => F.toField x i) hscalar.root| ≤
       (d : ℝ≥0∞) * C * N + N := add_le_add hseminorm hmean
     _ = (1 + (d : ℝ≥0∞) * C) * N := by ring

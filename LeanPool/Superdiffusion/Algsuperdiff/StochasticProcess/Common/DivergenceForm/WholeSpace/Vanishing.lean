@@ -53,7 +53,7 @@ def cubeDatumResolventH10 (mu : PositiveShift) {f : Vec d → ℝ}
       (A.cubeEllipticity m)
       (boundedMeasurableToScalarL2
         (isOpenBoundedConvexDomain_wholeSpaceCube d m)
-        (hf.comp measurable_subtype_coe) (fun y => hfD y))))
+        (hf.comp measurable_subtypeVal) (fun y => hfD y))))
 
 theorem cubeDatumResolventH10_value (mu : PositiveShift) {f : Vec d → ℝ}
     (hf : Measurable f) {D : ℝ} (hfD : ∀ x, |f x| ≤ D) (m : ℕ) :
@@ -62,7 +62,7 @@ theorem cubeDatumResolventH10_value (mu : PositiveShift) {f : Vec d → ℝ}
         (A.cubeEllipticity m)
         (boundedMeasurableToScalarL2
           (isOpenBoundedConvexDomain_wholeSpaceCube d m)
-          (hf.comp measurable_subtype_coe) (fun y => hfD y)) := by
+          (hf.comp measurable_subtypeVal) (fun y => hfD y)) := by
   simpa only [alphaShiftedResolvent_apply] using!
     (Classical.choose_spec (ZeroTraceSobolev.exists_h10Function
       (isOpenBoundedConvexDomain_wholeSpaceCube d m)
@@ -70,7 +70,7 @@ theorem cubeDatumResolventH10_value (mu : PositiveShift) {f : Vec d → ℝ}
         (A.cubeEllipticity m)
         (boundedMeasurableToScalarL2
           (isOpenBoundedConvexDomain_wholeSpaceCube d m)
-          (hf.comp measurable_subtype_coe) (fun y => hfD y))))).1
+          (hf.comp measurable_subtypeVal) (fun y => hfD y))))).1
 
 /-- The chosen local representative solves the scalar shifted equation with
 the canonical `L²` representative of the datum. -/
@@ -79,7 +79,7 @@ theorem cubeDatumResolventH10_isScalarForcedWeakSolution
     {D : ℝ} (hfD : ∀ x, |f x| ≤ D) (m : ℕ) :
     let F := boundedMeasurableToScalarL2
       (isOpenBoundedConvexDomain_wholeSpaceCube d m)
-      (hf.comp measurable_subtype_coe) (fun y => hfD y)
+      (hf.comp measurable_subtypeVal) (fun y => hfD y)
     IsScalarForcedWeakSolution A.a (wholeSpaceCube d m)
       (fun y => F y - (mu : ℝ) *
         (A.cubeDatumResolventH10 mu hf hfD m).toH1Function.toFun y)
@@ -87,7 +87,7 @@ theorem cubeDatumResolventH10_isScalarForcedWeakSolution
   dsimp only
   let hU := isOpenBoundedConvexDomain_wholeSpaceCube d m
   let F : ScalarL2 (wholeSpaceCube d m) :=
-    boundedMeasurableToScalarL2 hU (hf.comp measurable_subtype_coe)
+    boundedMeasurableToScalarL2 hU (hf.comp measurable_subtypeVal)
       (fun y => hfD y)
   let z : H10Function (wholeSpaceCube d m) := A.cubeDatumResolventH10 mu hf hfD m
   have hzclass : ZeroTraceSobolev.ofH10Function z =
@@ -123,7 +123,7 @@ theorem mul_toReal_analyticMinimalResolvent_le_localizedTail
     let m := k + N
     let hU := isOpenBoundedConvexDomain_wholeSpaceCube d m
     let F : ScalarL2 (wholeSpaceCube d m) :=
-      boundedMeasurableToScalarL2 hU (hf.comp measurable_subtype_coe)
+      boundedMeasurableToScalarL2 hU (hf.comp measurable_subtypeVal)
         (fun y ↦ hf1 y)
     let z : H10Function (wholeSpaceCube d m) :=
       A.cubeDatumResolventH10 mu hf hf1 m
@@ -133,7 +133,7 @@ theorem mul_toReal_analyticMinimalResolvent_le_localizedTail
     have hFM : ∀ᵐ y ∂volumeMeasureOn (wholeSpaceCube d m), |F y| ≤ 1 := by
       simpa only [F, hU, abs_one] using
         abs_boundedMeasurableToScalarL2_le hU
-          (hf.comp measurable_subtype_coe) (fun y ↦ hf1 y)
+          (hf.comp measurable_subtypeVal) (fun y ↦ hf1 y)
     have hresBound := abs_alpha_mul_alphaShiftedResolvent_le_ae A.a hU
       mu.property A.hnu (A.cubeEllipticity m) F 1 (by norm_num) hFM
     have hzcoe := z.toH1Function.coeFn_toScalarL2
@@ -148,7 +148,7 @@ theorem mul_toReal_analyticMinimalResolvent_le_localizedTail
       rw [abs_mul, abs_of_pos mu.property] at hb
       exact (le_div_iff₀ mu.property).2 (by simpa only [mul_comm] using hb)
     have hFcoe := boundedMeasurableToScalarL2_coeFn hU
-      (hf.comp measurable_subtype_coe) (fun y ↦ hf1 y)
+      (hf.comp measurable_subtypeVal) (fun y ↦ hf1 y)
     have hgzero : ∀ᵐ y ∂volume, y ∈ euclideanBall x r → F y = 0 := by
       have hae := (ae_restrict_iff' hU.isOpen.measurableSet).mp hFcoe
       filter_upwards [hae] with y hy hyball

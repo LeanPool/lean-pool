@@ -200,9 +200,7 @@ theorem section52LargeScalarAbsorptionConst_absorbs
   have hLp_const :=
     section52_rosenthalDescendantsAtScaleLpConst_zero_le_color_mul_xi
       (d := d) (ξ := ξ) hξ_one
-  have hTwoLp_const :
-      2 * Ch04.rosenthalDescendantsAtScaleLpConst d 0 ξ ≤
-        4 * A * (ξ : ℝ) := by
+  have hTwoLp_const : 2 * Ch04.rosenthalDescendantsAtScaleLpConst d 0 ξ ≤ 4 * A * (ξ : ℝ) := by
     calc
       2 * Ch04.rosenthalDescendantsAtScaleLpConst d 0 ξ ≤
           2 * (2 * (ξ : ℝ) * A) :=
@@ -223,17 +221,13 @@ theorem section52LargeScalarAbsorptionConst_absorbs
             (by norm_num)
       _ = 8 * Ch04.rosenthalBennettIntegralConst * Real.sqrt A * (ξ : ℝ) := by
           ring
-  have hLp_factor :
-      (2 * Ch04.rosenthalDescendantsAtScaleLpConst d 0 ξ) *
-          geometricDiscount s 1 ≤
+  have hLp_factor : (2 * Ch04.rosenthalDescendantsAtScaleLpConst d 0 ξ) * geometricDiscount s 1 ≤
         (4 * A * (ξ : ℝ)) * 1 :=
     mul_le_mul hTwoLp_const hdisc_s_le_one hdisc_s_nonneg
       (by positivity)
   have hLp_factor_nonneg : 0 ≤ (4 * A * (ξ : ℝ)) * 1 := by
     positivity
-  have hLp_term :
-      ((2 * Ch04.rosenthalDescendantsAtScaleLpConst d 0 ξ) *
-          geometricDiscount s 1) *
+  have hLp_term : ((2 * Ch04.rosenthalDescendantsAtScaleLpConst d 0 ξ) * geometricDiscount s 1) *
           (geometricDiscount ((d : ℝ) - s) 1)⁻¹ ≤
         20 * B * A * ((ξ : ℝ) * δ⁻¹) := by
     calc
@@ -267,9 +261,7 @@ theorem section52LargeScalarAbsorptionConst_absorbs
           mul_le_mul hSqrt_factor hinv_delta hinv_delta_nonneg hSqrt_factor_nonneg
       _ = 40 * B * Ch04.rosenthalBennettIntegralConst * Real.sqrt A *
           ((ξ : ℝ) * δ⁻¹) := by ring
-  have hcomponent :
-      (2 * Ch04.rosenthalDescendantsAtScaleLpConst d 0 ξ *
-            geometricDiscount s 1) *
+  have hcomponent : (2 * Ch04.rosenthalDescendantsAtScaleLpConst d 0 ξ * geometricDiscount s 1) *
           (geometricDiscount ((d : ℝ) - s) 1)⁻¹ +
         (2 * Ch04.rosenthalDescendantsAtScaleSqrtConst d 0 ξ *
             geometricDiscount s 1) *
@@ -295,9 +287,7 @@ theorem section52LargeScalarAbsorptionConst_absorbs
           40 * B * Ch04.rosenthalBennettIntegralConst * Real.sqrt A *
             ((ξ : ℝ) * δ⁻¹) :=
           add_le_add hLp_term hSqrt_term
-      _ =
-        (20 * B * A +
-          40 * B * Ch04.rosenthalBennettIntegralConst * Real.sqrt A) *
+      _ = (20 * B * A + 40 * B * Ch04.rosenthalBennettIntegralConst * Real.sqrt A) *
           ((ξ : ℝ) * δ⁻¹) := by ring
   have hentry_nonneg :
       0 ≤ (Fintype.card (Fin d) : ℝ) * (Fintype.card (Fin d) : ℝ) := by
@@ -318,9 +308,7 @@ theorem section52LargeScalarAbsorptionConst_absorbs
               geometricDiscount s 1) *
             (geometricDiscount δ 1)⁻¹) := by
         simp [δ]
-    _ ≤
-      (Fintype.card (Fin d) : ℝ) * (Fintype.card (Fin d) : ℝ) *
-        ((20 * B * A +
+    _ ≤ (Fintype.card (Fin d) : ℝ) * (Fintype.card (Fin d) : ℝ) * ((20 * B * A +
           40 * B * Ch04.rosenthalBennettIntegralConst * Real.sqrt A) *
           ((ξ : ℝ) * δ⁻¹)) := by
         exact mul_le_mul_of_nonneg_left hcomponent hentry_nonneg

@@ -289,14 +289,14 @@ theorem measure_exitTime_le_exp_neg_displacementMinScale_streamProcess_v2_of_mod
       measurableSet_le measurable_const hYmeas
     have hEq : (fullSampleLaw M).toMeasure {omegaFull | N ≤ Y omegaFull.1} =
         (Cutoff.cutoffSampleLaw M).toMeasure {omega | N ≤ Y omega} := by
-      rw [← map_fullSampleLaw_val M, Measure.map_apply measurable_subtype_coe hS]
+      rw [← map_fullSampleLaw_val M, Measure.map_apply measurable_subtypeVal hS]
       rfl
     rw [hEq]
     exact hYtail N hN
   · have hcut := hYcross
     rw [← map_fullSampleLaw_val M] at hcut
     have htransport := ae_of_ae_map (μ := (fullSampleLaw M).toMeasure)
-      measurable_subtype_coe.aemeasurable hcut
+      measurable_subtypeVal.aemeasurable hcut
     filter_upwards [htransport] with omegaFull homega
     intro n hn _i Good instGood hGood delta hdelta hdelta1 t ht hnLower hnUpper hscale
       hdeltaSmall hlarge x hx

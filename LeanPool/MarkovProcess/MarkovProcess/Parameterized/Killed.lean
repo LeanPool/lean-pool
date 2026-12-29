@@ -46,7 +46,7 @@ theorem IsConservative.measurable_killedKernelOn_family :
         (hP q.1) U hU q.2.1 q.2.2 := by
   refine Measure.measurable_of_measurable_coe _ fun B hB ↦ ?_
   have hB' : MeasurableSet (Subtype.val '' B) :=
-    (MeasurableEmbedding.subtype_coe hU.measurableSet).measurableSet_image.mpr hB
+    (MeasurableEmbedding.subtypeVal hU.measurableSet).measurableSet_image.mpr hB
   have hfun : (fun q : Theta × (NNReal × U) ↦
       SubMarkovKernelSemigroup.IsConservative.killedKernelOn (P.toSubMarkovKernelSemigroup q.1)
         (hP q.1) U hU q.2.1 q.2.2 B) =
@@ -57,7 +57,7 @@ theorem IsConservative.measurable_killedKernelOn_family :
       _ _ hB, IsConservative.continuousProcess_apply]
   rw [hfun]
   have hg : Measurable fun q : Theta × (NNReal × U) ↦ (q.1, (q.2.2 : alpha)) :=
-    measurable_fst.prodMk (measurable_subtype_coe.comp (measurable_snd.comp measurable_snd))
+    measurable_fst.prodMk (measurable_subtypeVal.comp (measurable_snd.comp measurable_snd))
   have heval : Measurable fun p : NNReal × ContinuousPath alpha ↦ p.2 p.1 :=
     (ContinuousEval.continuous_eval.comp continuous_swap).measurable
   have hS : MeasurableSet {p : (Theta × (NNReal × U)) × ContinuousPath alpha |

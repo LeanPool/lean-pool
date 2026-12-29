@@ -434,7 +434,7 @@ theorem measurable_volumeAverage_cutoff_quadratic_canonicalRespCoeffMinus_full
       (fun w => w.2)
       (fun i j φ hcont hcpt _hs =>
         (measurable_entryTest_selectionRespCoeffMinusReg F i j hcont hcpt).comp
-          measurable_subtype_coe)
+          measurable_subtypeVal)
       (fun w : slice k => canonicalRespCoeffMinusOn q hq t F w.1)
       (fun w => by
         rw [canonicalRespCoeffMinusOn_toFun, selectionRespCoeffMinusReg_toFun])
@@ -514,7 +514,7 @@ theorem measurable_volumeAverage_cutoff_quadratic_canonicalRespCoeffPlus_full
       (fun w => w.2)
       (fun i j φ hcont hcpt _hs =>
         (measurable_entryTest_selectionRespCoeffPlusReg F i j hcont hcpt).comp
-          measurable_subtype_coe)
+          measurable_subtypeVal)
       (fun w : slice k => canonicalRespCoeffPlusOn q hq t F w.1)
       (fun w => by
         rw [canonicalRespCoeffPlusOn_toFun, selectionRespCoeffPlusReg_toFun])
@@ -591,7 +591,7 @@ theorem measurable_volumeAverage_weighted_quadratic_canonicalRespCoeffMinus
       (fun w => w.2)
       (fun i j φ hcont hcpt _hs =>
         (measurable_entryTest_selectionRespCoeffMinusReg F i j hcont hcpt).comp
-          measurable_subtype_coe)
+          measurable_subtypeVal)
       (fun w : slice k => canonicalRespCoeffMinusOn q hq t F w.1)
       (fun w => by
         rw [canonicalRespCoeffMinusOn_toFun, selectionRespCoeffMinusReg_toFun])
@@ -668,7 +668,7 @@ theorem measurable_volumeAverage_weighted_quadratic_canonicalRespCoeffPlus
       (fun w => w.2)
       (fun i j φ hcont hcpt _hs =>
         (measurable_entryTest_selectionRespCoeffPlusReg F i j hcont hcpt).comp
-          measurable_subtype_coe)
+          measurable_subtypeVal)
       (fun w : slice k => canonicalRespCoeffPlusOn q hq t F w.1)
       (fun w => by
         rw [canonicalRespCoeffPlusOn_toFun, selectionRespCoeffPlusReg_toFun])

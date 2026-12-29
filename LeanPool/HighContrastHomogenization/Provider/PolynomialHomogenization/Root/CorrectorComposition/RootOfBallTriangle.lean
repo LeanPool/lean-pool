@@ -65,33 +65,25 @@ signature is the frozen one — `(d : ℕ) (hd : 2 ≤ d)` — with the `NeZero 
 instance *derived* from `hd` rather than taken as a binder. -/
 theorem polynomial_homogenization_root_of_ballTriangle (d : ℕ) (hd : 2 ≤ d)
     (htri : @CorrectorComposition.ExactRootBallTriangle d ⟨by omega⟩) :
-    ∃ (cd : ℝ) (C₀ : ℝ → ℝ → ℝ → ℝ), 0 < cd ∧
-      (∀ s₀ ρ Rad : ℝ, 0 < C₀ s₀ ρ Rad) ∧
-      ∀ g : ℝ, g ∈ Set.Ico (0 : ℝ) 1 →
-        ∃ (C cSrc κ : ℝ) (C₁ : ℝ → ℝ),
+    ∃ (cd : ℝ) (C₀ : ℝ → ℝ → ℝ → ℝ), 0 < cd ∧ (∀ s₀ ρ Rad : ℝ, 0 < C₀ s₀ ρ Rad) ∧
+      ∀ g : ℝ, g ∈ Set.Ico (0 : ℝ) 1 → ∃ (C cSrc κ : ℝ) (C₁ : ℝ → ℝ),
           0 < C ∧ 0 < cSrc ∧ 0 < κ ∧ (∀ ϑ : ℝ, 0 < C₁ ϑ) ∧
           ∀ (P : MeasureTheory.Measure (HCPolySupport.HighContrast.CoeffSpace d)) (E :
             HCPolySupport.BlockMat d) (Ψ : ℝ → ℝ)
             (K : ℝ) (S : HCPolySupport.HighContrast.CoeffSpace d → ℝ),
-            MeasureTheory.IsProbabilityMeasure P →
-            HCPoly.Frozen.IsStationaryLaw P →
-            HCPoly.Frozen.IsUnitRangeLaw P →
-            HCPoly.Frozen.CoarseEllipticityDagger P g E Ψ K S →
+            MeasureTheory.IsProbabilityMeasure P → HCPoly.Frozen.IsStationaryLaw P →
+            HCPoly.Frozen.IsUnitRangeLaw P → HCPoly.Frozen.CoarseEllipticityDagger P g E Ψ K S →
             ∃ (abar : HCPolySupport.Mat d) (Lpoly : ℝ) (X :
               HCPolySupport.HighContrast.CoeffSpace d → ℝ)
               (Phi : HCPolySupport.Vec d → HCPolySupport.HighContrast.CoeffSpace d →
                 HCPolySupport.Vec d → ℝ)
               (gradPhi : HCPolySupport.Vec d → HCPolySupport.HighContrast.CoeffSpace d
                 → HCPolySupport.Vec d → HCPolySupport.Vec d),
-              1 ≤ Lpoly ∧
-              Measurable X ∧
-              (∀ a, 1 ≤ X a) ∧
+              1 ≤ Lpoly ∧ Measurable X ∧ (∀ a, 1 ≤ X a) ∧
               -- the family is linear in the slope
               (∀ (c : ℝ) (e e' : HCPolySupport.Vec d) (a :
-                HCPolySupport.HighContrast.CoeffSpace d),
-                gradPhi (c • e + e') a
-                  =ᵐ[MeasureTheory.volume] fun x => c • gradPhi e a x + gradPhi e' a x)
-                    ∧
+                HCPolySupport.HighContrast.CoeffSpace d), gradPhi (c • e + e') a
+                  =ᵐ[MeasureTheory.volume] fun x => c • gradPhi e a x + gradPhi e' a x) ∧
               -- and stationary under integer translations
               (∀ (z : Fin d → ℤ) (e : HCPolySupport.Vec d) (a :
                 HCPolySupport.HighContrast.CoeffSpace d),
@@ -101,27 +93,21 @@ theorem polynomial_homogenization_root_of_ballTriangle (d : ℕ) (hd : 2 ≤ d)
               -- ...length
               Lpoly ≤ (2 + HCPolySupport.HighContrast.aspectRatio E * K) ^ C ∧
               -- ...tail
-              (∀ t : ℝ, 1 ≤ t →
-                P.real {a | C * Lpoly * t ≤ X a} ≤
+              (∀ t : ℝ, 1 ≤ t → P.real {a | C * Lpoly * t ≤ X a} ≤
                   Real.exp (-cd * t ^ ((d : ℝ) - 2 * g)) + (Ψ (cSrc * t))⁻¹) ∧
               -- the symmetric part of the homogenized matrix is positive definite
               (∀ x : HCPolySupport.Vec d, x ≠ 0 → 0 < HCPolySupport.vecDot x
                 (HCPolySupport.matVecMul (HCPolySupport.symmPart abar) x)) ∧
-              ∃ Ωend : Set (HCPolySupport.HighContrast.CoeffSpace d),
-                MeasurableSet Ωend ∧
+              ∃ Ωend : Set (HCPolySupport.HighContrast.CoeffSpace d), MeasurableSet Ωend ∧
                 P.real Ωend = 1 ∧
-                (∀ z : Fin d → ℤ, HCPolySupport.HighContrast.translateCoeff z ⁻¹' Ωend
-                  = Ωend) ∧
+                (∀ z : Fin d → ℤ, HCPolySupport.HighContrast.translateCoeff z ⁻¹' Ωend = Ωend) ∧
                 -- (1) ...dirichlet
                 (∀ s₀ : ℝ, s₀ ∈ Set.Ico ((1 + g) / 4) (1 / 2 : ℝ) →
                     ∀ (ρ Rad : ℝ) (U : Set (HCPolySupport.Vec d)),
-                      (∃ j : ℤ, ∃ z : HCPolySupport.Vec d,
-                        U = (fun x : HCPolySupport.Vec d =>
-                          z + HCPolySupport.matVecMul
-                            (HCPolySupport.HighContrast.matSqrt
+                      (∃ j : ℤ, ∃ z : HCPolySupport.Vec d, U = (fun x : HCPolySupport.Vec d =>
+                          z + HCPolySupport.matVecMul (HCPolySupport.HighContrast.matSqrt
                               (HCPolySupport.symmPart abar)) x) ''
-                            HCPolySupport.openCubeSet
-                              (HCPolySupport.originCube d j)) →
+                            HCPolySupport.openCubeSet (HCPolySupport.originCube d j)) →
                       HCPolySupport.HighContrast.HasBallSandwich
                         (HCPolySupport.HighContrast.matImage
                           ((HCPolySupport.HighContrast.matSqrt (HCPolySupport.symmPart
@@ -139,74 +125,52 @@ theorem polynomial_homogenization_root_of_ballTriangle (d : ℕ) (hd : 2 ≤ d)
                               HCPolySupport.HighContrast.MemAffineH10 U g₀ h →
                               HCPolySupport.HighContrast.IsWeakSolutionOn (fun _ =>
                                 abar) U h.grad →
-                              ∀ (uFun : HCPolySupport.Vec d → ℝ) (uGrad :
-                                HCPolySupport.Vec d → HCPolySupport.Vec d),
-                                HCPolySupport.HighContrast.MemH1a0
-                                  (HCPolySupport.HighContrast.scaledCoeff ε a) U
-                                  (fun x => uFun x - g₀.toFun x)
-                                  (fun x => uGrad x - g₀.grad x) →
+                              ∀ (uFun : HCPolySupport.Vec d → ℝ) (uGrad : HCPolySupport.Vec d →
+                                HCPolySupport.Vec d), HCPolySupport.HighContrast.MemH1a0
+                                (HCPolySupport.HighContrast.scaledCoeff ε a) U (fun x => uFun x -
+                                g₀.toFun x) (fun x => uGrad x - g₀.grad x) →
                                 HCPolySupport.HighContrast.IsWeakSolutionOn
-                                  (HCPolySupport.HighContrast.scaledCoeff ε a) U uGrad
-                                  →
-                                HCPolySupport.HighContrast.negSobolevNorm U s₀
-                                    (fun x => HCPolySupport.matVecMul
-                                      (HCPolySupport.HighContrast.matSqrt
-                                      (HCPolySupport.symmPart abar))
-                                      (uGrad x - h.grad x)) +
-                                  HCPolySupport.HighContrast.negSobolevNorm U s₀
-                                    (fun x => HCPolySupport.matVecMul
-                                      (HCPolySupport.HighContrast.matSqrt
-                                      (HCPolySupport.symmPart abar))⁻¹
-                                      (HCPolySupport.matVecMul
-                                          (HCPolySupport.HighContrast.scaledCoeff ε a x
-                                            - HCPolySupport.skewPart abar)
-                                          (uGrad x) -
-                                        HCPolySupport.matVecMul
-                                          (HCPolySupport.symmPart abar)
-                                          (h.grad x))) ≤
-                                  ENNReal.ofReal
-                                      (C₀ s₀ ρ Rad * (ε * X a) ^ κ) *
-                                    HCPolySupport.HighContrast.hsNormSq U s₀
-                                        (fun x => HCPolySupport.matVecMul
-                                          (HCPolySupport.HighContrast.matSqrt
-                                            (HCPolySupport.symmPart abar)) (g₀.grad x))
-                                            ^
-                                      (1 / 2 : ℝ)) ∧
+                                (HCPolySupport.HighContrast.scaledCoeff ε a) U uGrad →
+                                HCPolySupport.HighContrast.negSobolevNorm U s₀ (fun x =>
+                                HCPolySupport.matVecMul (HCPolySupport.HighContrast.matSqrt
+                                (HCPolySupport.symmPart abar)) (uGrad x - h.grad x)) +
+                                HCPolySupport.HighContrast.negSobolevNorm U s₀ (fun x =>
+                                HCPolySupport.matVecMul (HCPolySupport.HighContrast.matSqrt
+                                (HCPolySupport.symmPart abar))⁻¹ (HCPolySupport.matVecMul
+                                (HCPolySupport.HighContrast.scaledCoeff ε a x -
+                                HCPolySupport.skewPart abar) (uGrad x) - HCPolySupport.matVecMul
+                                (HCPolySupport.symmPart abar) (h.grad x))) ≤ ENNReal.ofReal (C₀ s₀
+                                ρ Rad * (ε * X a) ^ κ) * HCPolySupport.HighContrast.hsNormSq U s₀
+                                (fun x => HCPolySupport.matVecMul
+                                (HCPolySupport.HighContrast.matSqrt (HCPolySupport.symmPart abar))
+                                (g₀.grad x)) ^ (1 / 2 : ℝ)) ∧
                 -- (2a) ...corrector.equation
                 (∀ a ∈ Ωend, ∀ e : HCPolySupport.Vec d,
                   HCPolySupport.HasWeakGradientOn Set.univ (Phi e a) (gradPhi e a) ∧
-                    HCPolySupport.HighContrast.IsWeakSolutionOn (fun x => a.1 x)
-                      Set.univ
+                    HCPolySupport.HighContrast.IsWeakSolutionOn (fun x => a.1 x) Set.univ
                       (fun x => e + gradPhi e a x)) ∧
                 -- (2b) ...corrector: the inverse-radius factor is written on
                 -- each summand rather than absorbed into the constant
-                (∀ a ∈ Ωend, ∀ e : HCPolySupport.Vec d, ∀ r : ℝ, X a ≤ r →
-                  ENNReal.ofReal r⁻¹ *
+                (∀ a ∈ Ωend, ∀ e : HCPolySupport.Vec d, ∀ r : ℝ, X a ≤ r → ENNReal.ofReal r⁻¹ *
                       HCPolySupport.HighContrast.negOneNorm
                         (HCPolySupport.HighContrast.ellipsoid abar r)
                         (fun x => HCPolySupport.matVecMul
-                          (HCPolySupport.HighContrast.matSqrt (HCPolySupport.symmPart
-                          abar))
+                          (HCPolySupport.HighContrast.matSqrt (HCPolySupport.symmPart abar))
                           (gradPhi e a x)) +
-                    ENNReal.ofReal r⁻¹ *
-                      HCPolySupport.HighContrast.negOneNorm
+                    ENNReal.ofReal r⁻¹ * HCPolySupport.HighContrast.negOneNorm
                         (HCPolySupport.HighContrast.ellipsoid abar r)
                         (fun x => HCPolySupport.matVecMul
-                          (HCPolySupport.HighContrast.matSqrt (HCPolySupport.symmPart
-                          abar))⁻¹
+                          (HCPolySupport.HighContrast.matSqrt (HCPolySupport.symmPart abar))⁻¹
                           (HCPolySupport.matVecMul (a.1 x - HCPolySupport.skewPart abar)
                               (e + gradPhi e a x) -
                             HCPolySupport.matVecMul (HCPolySupport.symmPart abar) e)) ≤
-                    ENNReal.ofReal
-                      (C * Real.sqrt (HCPolySupport.vecDot e (HCPolySupport.matVecMul
-                        (HCPolySupport.symmPart abar) e)) *
-                        (r / X a) ^ (-κ))) ∧
+                    ENNReal.ofReal (C * Real.sqrt (HCPolySupport.vecDot e (HCPolySupport.matVecMul
+                        (HCPolySupport.symmPart abar) e)) * (r / X a) ^ (-κ))) ∧
                 -- (3) ...liouville (double inclusion)
                 (∀ a ∈ Ωend, ∀ ϑ : ℝ, ϑ ∈ Set.Ioo (0 : ℝ) 1 →
                   (∀ (v : HCPolySupport.Vec d → ℝ) (Dv : HCPolySupport.Vec d →
                     HCPolySupport.Vec d),
-                    HCPolySupport.HighContrast.MemLiouvilleClass (fun x => a.1 x) ϑ v
-                      Dv →
+                    HCPolySupport.HighContrast.MemLiouvilleClass (fun x => a.1 x) ϑ v Dv →
                     ∃ (e : HCPolySupport.Vec d) (c : ℝ),
                       v =ᵐ[MeasureTheory.volume] fun x => HCPolySupport.vecDot e x +
                         Phi e a x + c) ∧
@@ -217,15 +181,13 @@ theorem polynomial_homogenization_root_of_ballTriangle (d : ℕ) (hd : 2 ≤ d)
                 -- (4) ...lipschitz and (5) ...C1
                 (∀ a ∈ Ωend, ∀ R : ℝ, X a ≤ R →
                   ∀ (u : HCPolySupport.Vec d → ℝ) (Du : HCPolySupport.Vec d →
-                    HCPolySupport.Vec d),
-                    HCPolySupport.HighContrast.MemH1a (fun x => a.1 x)
+                    HCPolySupport.Vec d), HCPolySupport.HighContrast.MemH1a (fun x => a.1 x)
                       (HCPolySupport.HighContrast.ellipsoid abar R) u Du →
                     HCPolySupport.HighContrast.IsWeakSolutionOn (fun x => a.1 x)
                       (HCPolySupport.HighContrast.ellipsoid abar R) Du →
                     (∀ r : ℝ, r ∈ Set.Icc (X a) R →
                       HCPolySupport.HighContrast.weightedGradNorm (fun x => a.1 x)
-                        (HCPolySupport.HighContrast.ellipsoid abar r) Du ≤
-                        ENNReal.ofReal C *
+                        (HCPolySupport.HighContrast.ellipsoid abar r) Du ≤ ENNReal.ofReal C *
                           HCPolySupport.HighContrast.weightedGradNorm (fun x => a.1 x)
                             (HCPolySupport.HighContrast.ellipsoid abar R) Du) ∧
                     (∀ ϑ : ℝ, ϑ ∈ Set.Ioo (0 : ℝ) 1 →
@@ -234,60 +196,44 @@ theorem polynomial_homogenization_root_of_ballTriangle (d : ℕ) (hd : 2 ≤ d)
                           (HCPolySupport.HighContrast.ellipsoid abar r)
                             (fun x => Du x - (e + gradPhi e a x)) ≤
                           ENNReal.ofReal (C₁ ϑ * (r / R) ^ ϑ) *
-                            HCPolySupport.HighContrast.weightedGradNorm (fun x => a.1
-                              x)
+                            HCPolySupport.HighContrast.weightedGradNorm (fun x => a.1 x)
                               (HCPolySupport.HighContrast.ellipsoid abar R) Du)) := by
   classical
   have : NeZero d := ⟨by omega⟩
-  obtain ⟨cStar, hcStar⟩ := CorrectorComposition.exists_commonCeiling
-      (fun _ _ => True) _
-      (fun g c => ∀ hg : g ∈ Set.Ico (0 : ℝ) 1,
-        c ≤ canonicalCorrectorSmallness d g hg)
+  obtain ⟨cStar, hcStar⟩ := CorrectorComposition.exists_commonCeiling (fun _ _ => True) _
+      (fun g c => ∀ hg : g ∈ Set.Ico (0 : ℝ) 1, c ≤ canonicalCorrectorSmallness d g hg)
       (fun _ _ => True) (fun _ _ => True)
     (fun _g _hg => ⟨1 / 2, ⟨by norm_num, by norm_num⟩, fun _c _ _ => trivial⟩)
     (CorrectorComposition.exists_largeScaleLipschitz_of_reconciledRootGoodScale d)
-    (fun g hg => ⟨canonicalCorrectorSmallness d g hg,
-      canonicalCorrectorSmallness_mem d g hg,
+    (fun g hg => ⟨canonicalCorrectorSmallness d g hg, canonicalCorrectorSmallness_mem d g hg,
       fun _c _hc hcc _hg => hcc⟩)
     (fun _g _hg => ⟨1 / 2, ⟨by norm_num, by norm_num⟩, fun _c _ _ => trivial⟩)
     (fun _g _hg => ⟨1 / 2, ⟨by norm_num, by norm_num⟩, fun _c _ _ => trivial⟩)
-  have hceil : ∀ (g : ℝ) (hg : g ∈ Set.Ico (0 : ℝ) 1),
-      cStar g ∈ Set.Ioo (0 : ℝ) 1 ∧
+  have hceil : ∀ (g : ℝ) (hg : g ∈ Set.Ico (0 : ℝ) 1), cStar g ∈ Set.Ioo (0 : ℝ) 1 ∧
       cStar g ≤ canonicalCorrectorSmallness d g hg :=
     fun g hg => ⟨(hcStar g hg).1, (hcStar g hg).2.2.2.1 hg⟩
-  have hcore : ∀ g : ℝ, g ∈ Set.Ico (0 : ℝ) 1 →
-      ∃ cSc : ℝ, 0 < cSc ∧
+  have hcore : ∀ g : ℝ, g ∈ Set.Ico (0 : ℝ) 1 → ∃ cSc : ℝ, 0 < cSc ∧
         ∃ alpha Cdelay : ℝ, 0 < alpha ∧ 0 ≤ Cdelay ∧
           ∀ (cStar' gBase : ℝ) (Pbase : MeasureTheory.Measure (CoeffSpace d))
-            (Ebase : BlockMat d) (PsiBase : ℝ → ℝ) (Kbase : ℝ)
-            (Sbase : CoeffSpace d → ℝ),
-            cStar' ∈ Set.Ioo 0 cSc →
-            gBase = (1 + g) / 2 →
-            MeasureTheory.IsProbabilityMeasure Pbase →
-            HCPoly.Frozen.IsStationaryLaw Pbase →
+            (Ebase : BlockMat d) (PsiBase : ℝ → ℝ) (Kbase : ℝ) (Sbase : CoeffSpace d → ℝ),
+            cStar' ∈ Set.Ioo 0 cSc → gBase = (1 + g) / 2 →
+            MeasureTheory.IsProbabilityMeasure Pbase → HCPoly.Frozen.IsStationaryLaw Pbase →
             HCPoly.Frozen.IsUnitRangeLaw Pbase →
-            HCPoly.Frozen.CoarseEllipticityDagger
-              Pbase gBase Ebase PsiBase Kbase Sbase →
-            annealedContrast Pbase 0 - 1 ≤ cStar' →
-            blockContrast Ebase ≤ 1 + cSc →
-            ∃ m0 : ℕ,
-              (3 : ℝ) ^ m0 ≤ (2 + aspectRatio Ebase * Kbase) ^ Cdelay ∧
-              ∀ j : ℕ,
-                annealedContrast Pbase ((m0 + j : ℕ) : ℤ) - 1 ≤
-                  (3 : ℝ) ^ (-alpha * (j : ℝ)) := by
+            HCPoly.Frozen.CoarseEllipticityDagger Pbase gBase Ebase PsiBase Kbase Sbase →
+            annealedContrast Pbase 0 - 1 ≤ cStar' → blockContrast Ebase ≤ 1 + cSc →
+            ∃ m0 : ℕ, (3 : ℝ) ^ m0 ≤ (2 + aspectRatio Ebase * Kbase) ^ Cdelay ∧ ∀ j : ℕ,
+                annealedContrast Pbase ((m0 + j : ℕ) : ℤ) - 1 ≤ (3 : ℝ) ^ (-alpha * (j : ℝ)) := by
     intro g hg
     obtain ⟨cSc, hcSc, alpha, Cdelay, halpha, hCdelay, hbody⟩ :=
       endpoint_hcore_body_corrected d hd g hg
     exact ⟨cSc, hcSc, alpha, Cdelay, halpha, hCdelay,
       fun cStar' gBase Pbase Ebase PsiBase Kbase Sbase hcStar' =>
-        hbody cStar' gBase Pbase Ebase PsiBase Kbase Sbase
-          ⟨hcStar'.1, hcStar'.2.le⟩⟩
+        hbody cStar' gBase Pbase Ebase PsiBase Kbase Sbase ⟨hcStar'.1, hcStar'.2.le⟩⟩
   refine RootInterface.polynomial_homogenization_of_quenched_scale d hd
     (CorrectorComposition.reconciledRootGoodScaleOn d cStar)
     (Root.RootPushCorrectorFamilyPredicate d)
     (Quenched.exists_quenched_minimal_scale_of_coupled_providers d hd hcore
-      (Quenched.exists_prop211_rebase_provider d hd)
-      (Quenched.exists_coupledWitnessAssembly d hd
+      (Quenched.exists_prop211_rebase_provider d hd) (Quenched.exists_coupledWitnessAssembly d hd
         (Quenched.exists_coupledWitnessEngineData_of_endpoint d hd)))
     ?_ ?_ ?_ ?_ ?_ ?_ ?_
   · -- hhomogenized, at the event-retaining certificate
@@ -320,8 +266,7 @@ theorem polynomial_homogenization_root_of_ballTriangle (d : ℕ) (hd : 2 ≤ d)
       (CorrectorComposition.reconciledRootGoodScaleOn d cStar g κc)
       (Root.RootPushCorrectorFamilyPredicate d)
       (fun abar a x h => CorrectorComposition.rootGoodScaleAt_posDef h.1)
-      (CorrectorComposition.pushforwardMarker_linear d)
-      (fun eta heta =>
+      (CorrectorComposition.pushforwardMarker_linear d) (fun eta heta =>
         CorrectorComposition.exactRootGaugeTerminal_onReconciled_of_ballTriangle d htri cStar hg
           (hceil g hg).1.1 hκc heta)
 

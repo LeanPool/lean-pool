@@ -306,7 +306,7 @@ private theorem measurable_shellTailSum (M : ABKModel d) (n : ℤ) :
   refine ENNReal.measurable_ofReal.comp ?_
   refine measurable_const.mul ?_
   exact (Section4.Support.measurable_shellW1InfGradNorm n).comp
-    ((measurable_pi_apply k.1).comp measurable_subtype_coe)
+    ((measurable_pi_apply k.1).comp measurable_subtypeVal)
 
 theorem measurableSet_largeScaleEventBase (M : ABKModel d) (n : ℤ) (theta : ℝ) :
     MeasurableSet (largeScaleEventBase M n theta) :=

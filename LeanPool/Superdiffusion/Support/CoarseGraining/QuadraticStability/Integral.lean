@@ -111,15 +111,24 @@ theorem le_sq_of_le_mul_sqrt {G C : ℝ} (hG : 0 ≤ G) (hC : 0 ≤ C)
 
 /-! ## Data and hypotheses for B′3 -/
 
+/-- Absorbing the square root of `G` in the Cauchy–Schwarz bound for the defect energy. -/
+private theorem le_four_mul_mul_of_le_sqrt {G K ES : ℝ} (hG0 : 0 ≤ G) (hK0 : 0 ≤ K)
+    (hES0 : 0 ≤ ES) (hStep : G ≤ 2 * Real.sqrt K * Real.sqrt ES * Real.sqrt G) :
+    G ≤ 4 * K * ES := by
+  have := le_sq_of_le_mul_sqrt hG0 (by positivity) hStep
+  have hsq : (2 * Real.sqrt K * Real.sqrt ES) ^ 2 = 4 * K * ES := by
+    have hKe : Real.sqrt K ^ 2 = K := Real.sq_sqrt hK0
+    have hEe : Real.sqrt ES ^ 2 = ES := Real.sq_sqrt hES0
+    nlinarith [hKe, hEe]
+  rwa [hsq] at this
+
 /-- **B′3.**  Stability of the two quadratic minima under an `L∞`-comparable,
 `S`-supported perturbation.  Constant `6K`. -/
 theorem abs_setIntegral_energy_sub_le
     {U S : Set (Vec d)} {B Bt : Vec d → BlockMat d} {Z Zt : Vec d → BlockVec d} {K : ℝ}
-    (hU : MeasurableSet U) (hS : MeasurableSet S) (hSU : S ⊆ U)
-    (hK : 1 ≤ K)
+    (hU : MeasurableSet U) (hS : MeasurableSet S) (hSU : S ⊆ U) (hK : 1 ≤ K)
     -- (h1)+(h2, a.e. part) bundled: pointwise matrix facts a.e. on `U`.
-    (hae : ∀ᵐ x ∂(volume.restrict U),
-      IsSymmetricBlockMat (B x) ∧ IsSymmetricBlockMat (Bt x) ∧
+    (hae : ∀ᵐ x ∂(volume.restrict U), IsSymmetricBlockMat (B x) ∧ IsSymmetricBlockMat (Bt x) ∧
       (∀ W : BlockVec d, 0 ≤ blockVecDot W (blockMatVecMul (B x) W)) ∧
       (∀ W : BlockVec d, 0 ≤ blockVecDot W (blockMatVecMul (Bt x) W)) ∧
       BlockMatLoewnerLE (Bt x) (K • B x) ∧ BlockMatLoewnerLE (B x) (K • Bt x))
@@ -130,10 +139,8 @@ theorem abs_setIntegral_energy_sub_le
     (hIntBtZZ : IntegrableOn (fun x => blockVecDot (Z x) (blockMatVecMul (Bt x) (Z x))) U)
     (hIntBtYY : IntegrableOn
       (fun x => blockVecDot (Zt x - Z x) (blockMatVecMul (Bt x) (Zt x - Z x))) U)
-    (hIntBtZY : IntegrableOn
-      (fun x => blockVecDot (Z x) (blockMatVecMul (Bt x) (Zt x - Z x))) U)
-    (hIntBZY : IntegrableOn
-      (fun x => blockVecDot (Z x) (blockMatVecMul (B x) (Zt x - Z x))) U)
+    (hIntBtZY : IntegrableOn (fun x => blockVecDot (Z x) (blockMatVecMul (Bt x) (Zt x - Z x))) U)
+    (hIntBZY : IntegrableOn (fun x => blockVecDot (Z x) (blockMatVecMul (B x) (Zt x - Z x))) U)
     -- (h5) the two scalar Euler identities at the single test field `Y`.
     (hEulerB : ∫ x in U, blockVecDot (Zt x - Z x) (blockMatVecMul (B x) (Z x)) = 0)
     (hEulerBt : ∫ x in U, blockVecDot (Zt x - Z x) (blockMatVecMul (Bt x) (Zt x)) = 0) :
@@ -237,8 +244,7 @@ theorem abs_setIntegral_energy_sub_le
   have hIh1_S : IntegrableOn h1 S := by
     refine Integrable.mono' (g := fun x => Real.sqrt K * (eB x + eBtY x))
       ((hIA_S.add hID_S).const_mul (Real.sqrt K)) hh1_meas ?_
-    filter_upwards [heB0S, (ae_mono (Measure.restrict_mono hSU le_rfl) heBtY0U)]
-      with x hxB hxD
+    filter_upwards [heB0S, (ae_mono (Measure.restrict_mono hSU le_rfl) heBtY0U)] with x hxB hxD
     have hle := sqrt_mul_sqrt_le_half_add hxB hxD
     rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
     have hK' : (0 : ℝ) ≤ Real.sqrt K := Real.sqrt_nonneg _
@@ -274,13 +280,7 @@ theorem abs_setIntegral_energy_sub_le
           mul_le_mul_of_nonneg_left hcs (by positivity)
       _ ≤ 2 * Real.sqrt K * (Real.sqrt ES * Real.sqrt G) := by gcongr
       _ = 2 * Real.sqrt K * Real.sqrt ES * Real.sqrt G := by ring
-  have hG4 : G ≤ 4 * K * ES := by
-    have := le_sq_of_le_mul_sqrt hG0 (by positivity) hStep
-    have hsq : (2 * Real.sqrt K * Real.sqrt ES) ^ 2 = 4 * K * ES := by
-      have hKe : Real.sqrt K ^ 2 = K := Real.sq_sqrt hK0
-      have hEe : Real.sqrt ES ^ 2 = ES := Real.sq_sqrt hES0
-      nlinarith [hKe, hEe]
-    rwa [hsq] at this
+  have hG4 : G ≤ 4 * K * ES := le_four_mul_mul_of_le_sqrt hG0 hK0 hES0 hStep
   ------------------------------------------------------------------
   -- Step (iii): the exact identity `Ettot − Etot = ∫_S δ2 − G`.
   ------------------------------------------------------------------
@@ -324,8 +324,7 @@ theorem abs_setIntegral_energy_sub_le
     have hb2 := abs_blockVecDot_sub_le_of_blockMatLoewnerLE
       hx.1 hx.2.1 hx.2.2.1 hx.2.2.2.1 hK hx.2.2.2.2.1 hx.2.2.2.2.2 (Z x) (Z x)
     -- `eBtZ x ≤ K·eB x`
-    have hloew : eBtZ x ≤ K * eB x :=
-      blockVecDot_le_smul_of_blockMatLoewnerLE hx.2.2.2.2.1 (Z x)
+    have hloew : eBtZ x ≤ K * eB x := blockVecDot_le_smul_of_blockMatLoewnerLE hx.2.2.2.2.1 (Z x)
     have heBx : 0 ≤ eB x := hx.2.2.1 (Z x)
     -- turn the B′2 sqrt-bound into `2K·eB`
     have hsqrtle : Real.sqrt (eBtZ x) ≤ Real.sqrt K * Real.sqrt (eB x) := by
@@ -350,8 +349,7 @@ theorem abs_setIntegral_energy_sub_le
       simpa [Real.norm_eq_abs] using norm_integral_le_integral_norm (μ := volume.restrict S) δ2
     have hle2 : (∫ x in S, |δ2 x|) ≤ ∫ x in S, 2 * K * eB x :=
       setIntegral_mono_ae_restrict hID2_S.abs (hIA_S.const_mul _) hbound2
-    have hrw : (∫ x in S, 2 * K * eB x) = 2 * K * ES := by
-      rw [hES]; exact integral_const_mul _ _
+    have hrw : (∫ x in S, 2 * K * eB x) = 2 * K * ES := by rw [hES]; exact integral_const_mul _ _
     linarith [hle1, hle2, hrw.le, hrw.ge]
   ------------------------------------------------------------------
   -- Step (v): combine.  `|Ettot − Etot| ≤ 2K·ES + 4K·ES = 6K·ES`.

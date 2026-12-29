@@ -247,14 +247,14 @@ omit [NeZero d] in
 theorem map_matVecMul_volume {q : Mat d} (hq : IsUnit q) :
     Measure.map (matVecMul q) (volume : Measure (Vec d))
       = ENNReal.ofReal |q.det|⁻¹ • volume := by
-  have hdet : LinearMap.det (Matrix.toLin' q) ≠ 0 := by
-    rw [LinearMap.det_toLin']
+  have hdet : LinearMap.det (Matrix.mulVecLin q) ≠ 0 := by
+    rw [Matrix.det_mulVecLin]
     exact ((Matrix.isUnit_iff_isUnit_det q).mp hq).ne_zero
   have h := Measure.map_linearMap_addHaar_eq_smul_addHaar (volume : Measure (Vec d)) hdet
-  rw [LinearMap.det_toLin', abs_inv] at h
-  have hfun : ⇑(Matrix.toLin' q) = matVecMul q := by
+  rw [Matrix.det_mulVecLin, abs_inv] at h
+  have hfun : ⇑(Matrix.mulVecLin q) = matVecMul q := by
     funext v
-    simp [Matrix.toLin'_apply, Geometry.matVecMul_eq_mulVec]
+    simp [Matrix.mulVecLin_apply, Geometry.matVecMul_eq_mulVec]
   rwa [hfun] at h
 
 omit [NeZero d] in

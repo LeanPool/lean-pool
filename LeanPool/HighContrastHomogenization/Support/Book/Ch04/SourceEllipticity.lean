@@ -53,20 +53,20 @@ pointwise source-ball ellipticity from carrier membership. -/
 theorem exists_source_isAEEllipticFieldOn_cubeSet {d : ℕ}
     (a : Source.Coarse.Carrier d) (Q : TriadicCube d) :
     ∃ ε : ℝ, 0 < ε ∧ ε ≤ 1 ∧
-      IsAEEllipticFieldOn ε ε⁻¹ (cubeSet Q) a.1 := by
+      IsAEEllipticFieldOn ε ε⁻¹ (cubeSet Q) a.val := by
   classical
   obtain ⟨R, hR, hQR⟩ := cubeSet_subset_sourceEuclideanBall Q
-  obtain ⟨ε, hε_pos, hε_le_one, hEll⟩ := a.2.2 R hR
+  obtain ⟨ε, hε_pos, hε_le_one, hEll⟩ := a.property.2 R hR
   have hmeas :
-      Measurable (fun x i j => if x ∈ cubeSet Q then a.1 x i j else 0) := by
+      Measurable (fun x i j => if x ∈ cubeSet Q then a.val x i j else 0) := by
     refine (measurable_pi_iff).2 fun i => (measurable_pi_iff).2 fun j => ?_
-    have heq : (fun x => if x ∈ cubeSet Q then a.1 x i j else 0) =
-        Set.indicator (cubeSet Q) (fun x => a.1 x i j) := by
+    have heq : (fun x => if x ∈ cubeSet Q then a.val x i j else 0) =
+        Set.indicator (cubeSet Q) (fun x => a.val x i j) := by
       funext x
       by_cases hx : x ∈ cubeSet Q <;> simp [hx]
     rw [heq]
-    exact (a.2.1 i j).indicator (measurableSet_cubeSet Q)
-  have hEll_cube : IsEllipticFieldOn ε ε⁻¹ (cubeSet Q) a.1 :=
+    exact (a.property.1 i j).indicator (measurableSet_cubeSet Q)
+  have hEll_cube : IsEllipticFieldOn ε ε⁻¹ (cubeSet Q) a.val :=
     ⟨hmeas, fun x hx => hEll x (hQR hx)⟩
   exact ⟨ε, hε_pos, hε_le_one,
     IsAEEllipticFieldOn.of_isEllipticFieldOn hEll_cube⟩
@@ -75,7 +75,7 @@ theorem exists_source_isAEEllipticFieldOn_cubeSet {d : ℕ}
 slice on every triadic cube. -/
 theorem exists_source_aeeQuantitativeEllipticSlice_cubeSet {d : ℕ}
     (a : Source.Coarse.Carrier d) (Q : TriadicCube d) :
-    ∃ k : ℕ, AEEQuantitativeEllipticSlice (cubeSet Q) k a.1 := by
+    ∃ k : ℕ, AEEQuantitativeEllipticSlice (cubeSet Q) k a.val := by
   obtain ⟨ε, hε_pos, -, hEll⟩ := exists_source_isAEEllipticFieldOn_cubeSet a Q
   exact AEEQuantitativeEllipticSlice.exists_of_aeeEllipticOn hε_pos hEll
 

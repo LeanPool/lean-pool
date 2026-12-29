@@ -921,31 +921,24 @@ private theorem transport_profile_centered_weighted_integrability {d Q : ℕ}
 
 /-- The complete printed profile comparison. All constants precede the law,
 geometry and comparison error; both source amplitudes retain their asymmetry. -/
-theorem exists_two_grid_profile_comparison (d : ℕ) (hd : 2 ≤ d)
-    (K₀ : ℝ) (hK₀ : 1 ≤ K₀) (γ : ℝ) (hγ : γ ∈ Set.Ico (0 : ℝ) 1) :
-    ∃ Csrc C : ℝ, 0 < Csrc ∧ 0 < C ∧
-    ∀ (P : Measure (CoeffSpace d)) [IsProbabilityMeasure P]
-      (E : BlockMat d) (Ψ : ℝ → ℝ) (K : ℝ) (S : CoeffSpace d → ℝ),
-      IsStationaryLaw P → IsUnitRangeLaw P → CoarseEllipticityDagger P γ E Ψ K S →
-      ∀ jStar : ℕ, 2 * d ≤ 3 ^ jStar → ⌈Csrc * Real.logb 3 (2 * K)⌉ ≤ (jStar : ℤ) →
-      ∀ m mPlus : Mat d, m.PosDef → mPlus.PosDef →
-        gridRatio (explicitRoundedGrid jStar m) (explicitRoundedGrid jStar mPlus) ≤ K₀ →
-      ∀ k n : ℤ, (jStar : ℤ) ≤ k → k ≤ n → ∀ L : ℕ, 1 ≤ L →
-        adaptedCell (explicitRoundedGrid jStar m) (n + 2 * (L : ℤ)) ∪
-          adaptedCell (explicitRoundedGrid jStar mPlus) (n + (L : ℤ)) ⊆ centeredCube d (2 *
-            (jStar : ℤ)) →
-      ∀ δ : ℝ, δ ∈ Set.Icc (0 : ℝ) (1 / 4) →
-        BlockMatLoewnerLE (blockScale (1 - δ) (adaptedMean P (explicitRoundedGrid jStar m) (n +
-          2 * (L : ℤ))))
-          (adaptedMean P (explicitRoundedGrid jStar mPlus) (n + (L : ℤ))) →
-        BlockMatLoewnerLE (adaptedMean P (explicitRoundedGrid jStar mPlus) (n + (L : ℤ)))
-          (blockScale (1 + δ) (adaptedMean P (explicitRoundedGrid jStar m) (n + 2 * (L : ℤ)))) →
-      profile P γ (explicitRoundedGrid jStar mPlus) jStar (n + (L : ℤ)) (n + (L : ℤ)) ≤
-        C * (3 : ℝ) ^ ((1 - γ) / 2 * (L : ℝ)) * profile P γ (explicitRoundedGrid jStar m) jStar
-          k (n + 2 * (L : ℤ)) + C * δ +
-        C * (1 + aspectRatio E * (K₀ * Real.sqrt (‖m‖ * ‖m⁻¹‖) * Real.sqrt (‖mPlus‖ * ‖mPlus⁻¹‖) +
-          Real.sqrt (‖mPlus‖ * ‖mPlus⁻¹‖) ^ 2)) ^ bigQ d γ *
-          (3 : ℝ) ^ (-((1 - γ) / 4) * ((n : ℝ) - jStar)) := by
+theorem exists_two_grid_profile_comparison (d : ℕ) (hd : 2 ≤ d) (K₀ : ℝ) (hK₀ : 1 ≤ K₀) (γ : ℝ)
+    (hγ : γ ∈ Set.Ico (0 : ℝ) 1) : ∃ Csrc C : ℝ, 0 < Csrc ∧ 0 < C ∧ ∀ (P : Measure (CoeffSpace d))
+    [IsProbabilityMeasure P] (E : BlockMat d) (Ψ : ℝ → ℝ) (K : ℝ) (S : CoeffSpace d → ℝ),
+    IsStationaryLaw P → IsUnitRangeLaw P → CoarseEllipticityDagger P γ E Ψ K S → ∀ jStar : ℕ, 2 *
+    d ≤ 3 ^ jStar → ⌈Csrc * Real.logb 3 (2 * K)⌉ ≤ (jStar : ℤ) → ∀ m mPlus : Mat d, m.PosDef →
+    mPlus.PosDef → gridRatio (explicitRoundedGrid jStar m) (explicitRoundedGrid jStar mPlus) ≤ K₀
+    → ∀ k n : ℤ, (jStar : ℤ) ≤ k → k ≤ n → ∀ L : ℕ, 1 ≤ L → adaptedCell (explicitRoundedGrid jStar
+    m) (n + 2 * (L : ℤ)) ∪ adaptedCell (explicitRoundedGrid jStar mPlus) (n + (L : ℤ)) ⊆
+    centeredCube d (2 * (jStar : ℤ)) → ∀ δ : ℝ, δ ∈ Set.Icc (0 : ℝ) (1 / 4) → BlockMatLoewnerLE
+    (blockScale (1 - δ) (adaptedMean P (explicitRoundedGrid jStar m) (n + 2 * (L : ℤ))))
+    (adaptedMean P (explicitRoundedGrid jStar mPlus) (n + (L : ℤ))) → BlockMatLoewnerLE
+    (adaptedMean P (explicitRoundedGrid jStar mPlus) (n + (L : ℤ))) (blockScale (1 + δ)
+    (adaptedMean P (explicitRoundedGrid jStar m) (n + 2 * (L : ℤ)))) → profile P γ
+    (explicitRoundedGrid jStar mPlus) jStar (n + (L : ℤ)) (n + (L : ℤ)) ≤ C * (3 : ℝ) ^ ((1 - γ) /
+    2 * (L : ℝ)) * profile P γ (explicitRoundedGrid jStar m) jStar k (n + 2 * (L : ℤ)) + C * δ + C
+    * (1 + aspectRatio E * (K₀ * Real.sqrt (‖m‖ * ‖m⁻¹‖) * Real.sqrt (‖mPlus‖ * ‖mPlus⁻¹‖) +
+    Real.sqrt (‖mPlus‖ * ‖mPlus⁻¹‖) ^ 2)) ^ bigQ d γ * (3 : ℝ) ^ (-((1 - γ) / 4) * ((n : ℝ) -
+    jStar)) := by
   classical
   let : NeZero d := ⟨by omega⟩
   obtain ⟨Cr, Cf, Cm, hCr, hCf, hCm, hred⟩ := exists_transport_whitney_reduction d hd K₀ hK₀ γ hγ
@@ -986,11 +979,9 @@ theorem exists_two_grid_profile_comparison (d : ℕ) (hd : 2 ≤ d)
     (le_max_left _ _))
   obtain ⟨Y, hY0, hY, hYN, hYi, hEY, hearly⟩ := hearly P E Ψ K S hstat hdag jStar hj (hs Cs
     ((le_max_left _ _).trans (le_max_right _ _)))
-  have hsB := hs CbSrc ((le_max_left _ _).trans ((le_max_right _ _).trans (le_max_right _ _)))
-  have hsD := hs CdSrc ((le_max_left _ _).trans ((le_max_right _ _).trans ((le_max_right _
-    _).trans (le_max_right _ _))))
-  have hsO := hs Co ((le_max_right _ _).trans ((le_max_right _ _).trans ((le_max_right _
-    _).trans (le_max_right _ _))))
+  have hsB := hs CbSrc (by simp only [Csrc, le_max_iff, le_refl, true_or, or_true])
+  have hsD := hs CdSrc (by simp only [Csrc, le_max_iff, le_refl, true_or, or_true])
+  have hsO := hs Co (by simp only [Csrc, le_max_iff, le_refl, or_true])
   let q := explicitRoundedGrid jStar m
   let qPlus := explicitRoundedGrid jStar mPlus
   let t := n + (L : ℤ)
@@ -1081,9 +1072,7 @@ theorem exists_two_grid_profile_comparison (d : ℕ) (hd : 2 ≤ d)
     (fun p hp => by simpa only [Graw] using! (hOrd p hp).2.1)
     (fun p hp => by simpa only [Graw] using! (hOrd p hp).2.2.1.mono fun _ h => h.2)
   have hEarly (p) (hp : p ∈ I) := transport_target_source_moments (Nat.one_le_iff_ne_zero.mpr
-    hQ.ne')
-    (F p) (hFmem p hp) (ae_of_all P ((hFdata p hp).2.1)) Y hYi hEY Ce B hCe.le hB
-    (by
+    hQ.ne') (F p) (hFmem p hp) (ae_of_all P ((hFdata p hp).2.1)) Y hYi hEY Ce B hCe.le hB (by
       filter_upwards [hearly] with aa haa
       have hh := haa mPlus hmPlus t ht htW p.1 ((hIeq p).mp hp).1.1 (adaptedCellCenter qPlus p.1
         p.2) (hCell p hp)
@@ -1098,15 +1087,12 @@ theorem exists_two_grid_profile_comparison (d : ℕ) (hd : 2 ≤ d)
       (3 : ℝ) ^ (-(1 - γ) * ((j : ℝ) - r)) * pen r) + δ + B ^ Q * (decay j + decay j ^ Q))
   have hMeans := transport_weighted_mean_accumulation d hd P γ hγ E Ψ K S hstat hdag jStar hj m hm
     k n hk hkn L hL Cm Em δ B hCm.le hEm hδ.1 hB0
-  have hM0 (j) (hjj : j ∈ Finset.Icc (jStar : ℤ) t) : 0 ≤ M j := hMeans.1 j hjj
-  have hLate (p) (hp : p ∈ U) :=
-    (hred m mPlus hm hmPlus hratio s t p.1 (hgen p hp).2 (ell p.1) (hell p.1).1
-      (hcap p hp).1 (hcap p hp).2 htW p.2 (hcenter p hp) δ hδ hlow hup).2
-  have hMbound := transport_profile_selected_mean_bound (Q := Q) jStar L I F Graw
-    (fun j => pen (cap j) + (∑ r ∈ Finset.Icc (jStar : ℤ) (cap j - 1),
-      (3 : ℝ) ^ (-(1 - γ) * ((j : ℝ) - r)) * pen r) + δ)
-    decay Cm Em B Bf hCm.le hBf0 hBf (fun _ => three_rpow_nonneg _)
-    (fun p hp => (hEarly p hp).2) (fun p hp => (hLate p hp).2)
+  have hLate (p) (hp : p ∈ U) := (hred m mPlus hm hmPlus hratio s t p.1 (hgen p hp).2 (ell p.1)
+    (hell p.1).1 (hcap p hp).1 (hcap p hp).2 htW p.2 (hcenter p hp) δ hδ hlow hup).2
+  have hMbound := transport_profile_selected_mean_bound (Q := Q) jStar L I F Graw (fun j => pen
+    (cap j) + (∑ r ∈ Finset.Icc (jStar : ℤ) (cap j - 1), (3 : ℝ) ^ (-(1 - γ) * ((j : ℝ) - r)) *
+    pen r) + δ) decay Cm Em B Bf hCm.le hBf0 hBf (fun _ => three_rpow_nonneg _) (fun p hp =>
+    (hEarly p hp).2) (fun p hp => (hLate p hp).2)
   let f := fun p aa => weight p * absSchattenNorm (Q : ℝ) (blockSub (G p aa) (MG p))
   obtain ⟨hf0, hf⟩ := transport_profile_centered_weighted_integrability I hQ1 weight
     (fun _ => three_rpow_nonneg _) G hGmem
@@ -1122,26 +1108,18 @@ theorem exists_two_grid_profile_comparison (d : ℕ) (hd : 2 ≤ d)
     hCd.le hH hB0 hroot hXbm hXdm hXsm (by rw [mul_pow, mul_pow, hrootpow]) (by
       dsimp only [Fb]) (by dsimp only [Fs]) hdecay hfbound
   let Sm := ∑ j ∈ Finset.Icc (jStar : ℤ) t, (3 : ℝ) ^ (-a * ((n : ℝ) + L - j)) * M j
-  have hSm : Sm ≤ Mb * grow * H + Md * δ + Ms * B ^ Q * R := by
-    calc
-      _ ≤ Cm * ((2 + G₃) * (2 + G₁) * grow * H + G₁ * δ + 2 * G₃ * B ^ Q * R) + Em * G₁ * B ^ Q
-        * R := hMeans.2
-      _ = _ := by dsimp only [Mb, Md, Ms]; ring
-  have hmeanHistory := transport_profile_mean_history_control d hd P γ hγ qPlus jStar n L I
-    hIeq hzero F G M hM0 hFmem hGmem hFmean hIF hFG hMbound
-  have hdet := hmeanHistory.1
-  have hMH := hmeanHistory.2
-  have hFluc := transport_profile_fluctuation_history_control (d := d) (Q := Q) (P := P) γ
-    qPlus jStar t I hI weight (fun _ => three_rpow_nonneg _) G hQ2
-    (Fb * grow * H + Fs * B ^ Q * R) Sm hFmem hGmem
-    (fun p hp => ae_of_all P ((hFdata p hp).2.1)) hFG hIF hFmean
-    (by simpa only [t, Int.cast_add, Int.cast_natCast] using hhist)
-    (by simpa only [f] using hflucG) hdet
+  have hSm : Sm ≤ Mb * grow * H + Md * δ + Ms * B ^ Q * R :=
+    hMeans.2.trans_eq (by dsimp only [Mb, Md, Ms]; ring)
+  obtain ⟨hdet, hMH⟩ := transport_profile_mean_history_control d hd P γ hγ qPlus jStar n L I
+    hIeq hzero F G M hMeans.1 hFmem hGmem hFmean hIF hFG hMbound
+  have hFluc := transport_profile_fluctuation_history_control (d := d) (Q := Q) (P := P) γ qPlus
+    jStar t I hI weight (fun _ => three_rpow_nonneg _) G hQ2 (Fb * grow * H + Fs * B ^ Q * R) Sm
+    hFmem hGmem (fun p hp => ae_of_all P ((hFdata p hp).2.1)) hFG hIF hFmean (by simpa only [t,
+    Int.cast_add, Int.cast_natCast] using hhist) (by simpa only [f] using hflucG) hdet
   rw [transport_profile_self d hd P γ E Ψ K S hstat hdag jStar hj mPlus hmPlus]
-  have htotal := transport_profile_scalar_accumulation Ag Bg Fb Fs Mb Md Ms a (grow * H) δ
-    (B ^ Q * R) Sm _ _ hAg hBg hFb hFs hMb hMd hMs (mul_nonneg hgrow hH) hδ.1
-    (mul_nonneg hBpow hR) (by simpa only [mul_assoc] using hSm)
-    (by simpa only [Ag, Bg, mul_assoc] using hFluc) hMH
+  have htotal := transport_profile_scalar_accumulation Ag Bg Fb Fs Mb Md Ms a (grow * H) δ (B ^ Q
+    * R) Sm _ _ hAg hBg hFb hFs hMb hMd hMs (mul_nonneg hgrow hH) hδ.1 (mul_nonneg hBpow hR) (by
+    simpa only [mul_assoc] using hSm) (by simpa only [Ag, Bg, mul_assoc] using hFluc) hMH
   simpa only [C, grow, H, q, qPlus, t, s, R, a, Q, B, mul_assoc] using htotal
 
 end

@@ -473,17 +473,12 @@ private theorem shiftedG0Lane_estimate1 :
     _ ≤ theta * (Disorder.cstar M) ^ (16 : ℕ) := hcore8
     _ = (Disorder.cstar M) ^ (16 : ℕ) * theta := by ring
 
-theorem exists_ratioTail_eventG0_uniform_shift (d : ℕ) :
-    ∃ r : ℕ, 1 ≤ r ∧ ∃ C : ℝ, 6 ≤ C ∧
-      ∀ M : ABKModel d, M.gamma ≤ (C⁻¹) ^ 10 * (Disorder.cstar M) ^ 10 →
-        ∀ theta : ℝ, 0 < theta → theta * ((r : ℝ) + 1) < 1 →
-          C ^ (9 : ℕ) * M.gamma ^ (2 : ℕ) ≤ theta * (Disorder.cstar M) ^ (8 : ℕ) →
-            ∀ c1 : ℝ, 0 ≤ c1 → c1 * M.gamma ≤ 1 → ∀ (m0 : ℤ) (n : ℕ),
-              (Cutoff.cutoffSampleLaw M).toMeasure
-                  {omega | theta < scaleProp
-                    (fun k => (Support.eventG0 M (Support.cgEllipLowerConstant d) (m0 + k))ᶜ)
-                    n omega}
-                ≤ ENNReal.ofReal (Real.exp (-c1 * (n : ℝ)) / 3) := by
+theorem exists_ratioTail_eventG0_uniform_shift (d : ℕ) : ∃ r : ℕ, 1 ≤ r ∧ ∃ C : ℝ, 6 ≤ C ∧ ∀ M :
+    ABKModel d, M.gamma ≤ (C⁻¹) ^ 10 * (Disorder.cstar M) ^ 10 → ∀ theta : ℝ, 0 < theta → theta *
+    ((r : ℝ) + 1) < 1 → C ^ (9 : ℕ) * M.gamma ^ (2 : ℕ) ≤ theta * (Disorder.cstar M) ^ (8 : ℕ) → ∀
+    c1 : ℝ, 0 ≤ c1 → c1 * M.gamma ≤ 1 → ∀ (m0 : ℤ) (n : ℕ), (Cutoff.cutoffSampleLaw M).toMeasure
+    {omega | theta < scaleProp (fun k => (Support.eventG0 M (Support.cgEllipLowerConstant d) (m0 +
+    k))ᶜ) n omega} ≤ ENNReal.ofReal (Real.exp (-c1 * (n : ℝ)) / 3) := by
   classical
   have hCcg0 : (0 : ℝ) < Support.cgEllipLowerConstant d := Support.cgEllipLowerConstant_pos d
   have hCs0 : (0 : ℝ) < Cstar := Cstar_pos
@@ -618,8 +613,7 @@ theorem exists_ratioTail_eventG0_uniform_shift (d : ℕ) :
   have hK0 : 0 < K := by
     rw [hKdef]
     exact mul_pos hgtc0 hSsum0
-  have htail : ∀ m : ℤ, IsBigOWith (Cutoff.cutoffSampleLaw M).toMeasure
-      (gammaSigma (1 / 3 : ℝ))
+  have htail : ∀ m : ℤ, IsBigOWith (Cutoff.cutoffSampleLaw M).toMeasure (gammaSigma (1 / 3 : ℝ))
       (Ycal M (Support.cgEllipLowerConstant d) (M.gamma / 4) m) K := by
     intro m
     rw [hKdef, hSsumdef]
@@ -673,8 +667,7 @@ theorem exists_ratioTail_eventG0_uniform_shift (d : ℕ) :
     (fun k => Support.eventG0 M (Support.cgEllipLowerConstant d) k ∪
       (goodRowSet M (Support.cgEllipLowerConstant d) (M.gamma / 4))ᶜ) m0
     (by norm_num : (0 : ℝ) < 1 / 3) hK0 hD0 hp1 hsprime0 hsprime1 hsp hr1
-    (by norm_num : (1 : ℝ) ≤ 3) htheta0 hthetar hc10 hrate htail hnorm
-    hrgap
+    (by norm_num : (1 : ℝ) ≤ 3) htheta0 hthetar hc10 hrate htail hnorm hrgap
     (fun m => measurable_Ycal_annulusRegion_local M (Support.cgEllipLowerConstant d)
       (M.gamma / 4) m)
     (hreduce_eventG0_all M (Support.cgEllipLowerConstant d) hD0 hthr)

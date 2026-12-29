@@ -553,11 +553,11 @@ noncomputable instance : CompleteSpace (H10GraphClosedSpace (d := d) U) := by
 
 /-- Scalar value component of a closed `H¹₀` graph point. -/
 abbrev value (z : H10GraphClosedSpace (d := d) U) : ScalarL2 U :=
-  z.1.1
+  z.val.1
 
 /-- Gradient component of a closed `H¹₀` graph point. -/
 abbrev gradient (z : H10GraphClosedSpace (d := d) U) : HilbertVectorL2 U :=
-  z.1.2
+  z.val.2
 
 /-- Continuous scalar-value projection from the closed `H¹₀` graph. -/
 @[expose]
@@ -590,7 +590,7 @@ theorem exists_norm_value_le_mul_norm_gradient
         ‖value (U := U) z‖ ≤ C * ‖gradient (U := U) z‖ := by
   rcases h10GraphClosedSubmodule_exists_norm_value_le_mul_norm_gradient
       (U := U) hU with ⟨C, hC, hbound⟩
-  exact ⟨C, hC, fun z => hbound z.1 z.2⟩
+  exact ⟨C, hC, fun z => hbound z.val z.property⟩
 
 /-- The closed graph norm is controlled by the gradient norm on bounded open
 convex domains. -/
@@ -610,7 +610,7 @@ theorem exists_norm_le_mul_norm_gradient
     simpa [a, b] using hbound z
   calc
     ‖z‖ = max a b := by
-      change ‖(z.1 : ScalarL2 U × HilbertVectorL2 U)‖ = max a b
+      change ‖(z.val : ScalarL2 U × HilbertVectorL2 U)‖ = max a b
       rw [Prod.norm_def]
     _ ≤ (C + 1) * b := by
       refine max_le ?_ ?_

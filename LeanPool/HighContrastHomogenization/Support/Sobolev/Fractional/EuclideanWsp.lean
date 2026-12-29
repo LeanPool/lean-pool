@@ -99,7 +99,8 @@ theorem memCubeEuclideanWsp_iff {d : ℕ} {Q : TriadicCube d}
       AEStronglyMeasurable (cubeEuclideanWspKernel s p F)
           (Gagliardo.gagliardoCubeMeasure Q) ∧
         cubeEuclideanWspESeminorm Q s p F < ∞ :=
-  ⟨fun h => ⟨MemLp.aestronglyMeasurable h, h⟩, fun h => h.2⟩
+  ⟨fun h => ⟨MemLp.aestronglyMeasurable h, h.eLpNorm_lt_top⟩, fun h =>
+    (memLp_iff_eLpNorm_of_pos (zero_lt_one.trans p.one_lt)).mpr h.2⟩
 
 theorem MemCubeEuclideanWsp.aestronglyMeasurable {d : ℕ}
     {Q : TriadicCube d} {s : FractionalOrder} {p : FiniteLpExponent}

@@ -354,7 +354,7 @@ theorem zpow_neg_five_le_three_halves_mul_of_exp_div_le
         ((Real.exp (C / sigma))⁻¹) ^ 5 =
             (Real.exp (-(C / sigma))) ^ 5 := by rw [Real.exp_neg]
         _ = Real.exp ((5 : ℝ) * (-(C / sigma))) :=
-          (Real.exp_nat_mul (-(C / sigma)) 5).symm
+          (Real.exp_natCast_mul 5 (-(C / sigma))).symm
         _ = Real.exp (-(5 * C / sigma)) := by
           congr 1
           ring_nf

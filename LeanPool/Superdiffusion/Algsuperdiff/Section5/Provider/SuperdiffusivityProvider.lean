@@ -156,8 +156,7 @@ theorem superdiffusivity_v2_provider_of_removalBounds
     ∃ gamma0 C : ℝ, 0 < gamma0 ∧ 0 < C ∧
       ∀ M : ABKModel d, Disorder.cstar M = cstar → M.gamma ≤ gamma0 →
       ∀ t : ℝ, 0 < t →
-      ∀ p : ℝ, 1 ≤ p →
-        p ≤ C⁻¹ * M.gamma⁻¹ * |Real.log M.gamma| ^ (-6 : ℤ) →
+      ∀ p : ℝ, 1 ≤ p → p ≤ C⁻¹ * M.gamma⁻¹ * |Real.log M.gamma| ^ (-6 : ℤ) →
         (∫⁻ omega : FullSample d M.gamma,
             (letI := (streamExhaustionTailInput M omega).toOnePointRegular.metricSpace
              letI := (streamExhaustionTailInput M omega).toOnePointRegular.completeSpace
@@ -173,8 +172,7 @@ theorem superdiffusivity_v2_provider_of_removalBounds
         (∫⁻ omega : FullSample d M.gamma,
             (letI := (streamExhaustionTailInput M omega).toOnePointRegular.metricSpace
              letI := (streamExhaustionTailInput M omega).toOnePointRegular.completeSpace
-             ENNReal.ofReal
-                (vecNormSq (∫ path, onePointRetract (0 : Vec d) (path t.toNNReal)
+             ENNReal.ofReal (vecNormSq (∫ path, onePointRetract (0 : Vec d) (path t.toNNReal)
                     ∂((streamExhaustionTailInput M omega).wholeSpaceProcess
                         ((0 : Vec d) : OnePoint (Vec d))))) ^ p)
             ∂(fullSampleLaw M).toMeasure) ≤
@@ -187,8 +185,7 @@ theorem superdiffusivity_v2_provider_of_removalBounds
     have hdim : 2 ≤ d := M0.shellPrefix.dimension
     obtain ⟨gammaE, Cscale, CSbar, Kbar, cbar, hgammaE, hCscale, hCSbar, hKbar,
       hcbar, hcbar1, hlift⟩ :=
-      measureReal_exitEvent_confinementScale_le_pow_of_threshold
-        d hdim cstar hcstar
+      measureReal_exitEvent_confinementScale_le_pow_of_threshold d hdim cstar hcstar
     obtain ⟨gammaR, Cren, hgammaR, hCren, hren⟩ :=
       exists_renormalizationFamily_corrector d cstar hcstar
     obtain ⟨gamma4, C4, C6, Kc, hgamma4, hgamma4eq, hC4nn, hC6nn, hKc,
@@ -200,8 +197,7 @@ theorem superdiffusivity_v2_provider_of_removalBounds
     obtain ⟨gammaD, hgammaD, hsmallD⟩ :=
       exists_sqrt_mul_abs_log_rpow_le (K := (d : ℝ) * (1 + 2 * Cren))
         (q := 1) (eps := 1 / 2) hdimCoeff (by norm_num) (by norm_num)
-    let gammaBase := min (min (min gammaE gammaR) (min gamma4 gammaS))
-      (min gammaD cstar)
+    let gammaBase := min (min (min gammaE gammaR) (min gamma4 gammaS)) (min gammaD cstar)
     have hgammaBase : 0 < gammaBase := by
       exact lt_min (lt_min (lt_min hgammaE hgammaR) (lt_min hgamma4 hgammaS))
         (lt_min hgammaD hcstar)
@@ -219,8 +215,7 @@ theorem superdiffusivity_v2_provider_of_removalBounds
       hMsmall.trans (le_trans (min_le_left _ _) (le_trans (min_le_right _ _) (min_le_left _ _)))
     have hMS : M.gamma ≤ gammaS :=
       hMsmall.trans (le_trans (min_le_left _ _) (le_trans (min_le_right _ _) (min_le_right _ _)))
-    have hMD : M.gamma ≤ gammaD :=
-      hMsmall.trans (le_trans (min_le_right _ _) (min_le_left _ _))
+    have hMD : M.gamma ≤ gammaD := hMsmall.trans (le_trans (min_le_right _ _) (min_le_left _ _))
     apply Classical.choice
     let Kmin := max (Real.sqrt (2 * (d : ℝ))) Kc
     obtain ⟨S, K, L, c, CS, pS, hK, hKmin, hc, hc1, hcbarle, hL, hSform,
@@ -232,8 +227,7 @@ theorem superdiffusivity_v2_provider_of_removalBounds
     have hsqrtK : Real.sqrt (2 * (d : ℝ)) ≤ K := (le_max_left _ _).trans hKmin
     have hKd : 2 * (d : ℝ) ≤ K ^ (2 : ℕ) := by
       have hnonneg : (0 : ℝ) ≤ 2 * (d : ℝ) := by positivity
-      exact (Real.sq_sqrt hnonneg).ge.trans
-        (pow_le_pow_left₀ (Real.sqrt_nonneg _) hsqrtK 2)
+      exact (Real.sq_sqrt hnonneg).ge.trans (pow_le_pow_left₀ (Real.sqrt_nonneg _) hsqrtK 2)
     have hKcTop : Kc ≤ Ktop := by
       rw [hKceq]
       exact hKbar.trans (le_max_left _ _)

@@ -121,28 +121,20 @@ theorem cutoffProductTerm_eq_neg_half_cubeMean_fluxPotentialDefect_smul_cutoffGr
     (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
     (hφ_compact : HasCompactSupport φ)
     (hφ_sub : tsupport φ ⊆ openCubeSet Q) :
-    cutoffProductTermOnCube Q a φ p q p0 q0 =
-      -(1 / 2 : ℝ) *
-        cubeAverage Q
-          (fun x =>
+    cutoffProductTermOnCube Q a φ p q p0 q0 = -(1 / 2 : ℝ) * cubeAverage Q (fun x =>
             vecDot (canonicalMaximizerFluxDefectOnCube Q a p q q0 x)
               (canonicalMaximizerPotentialDefectOnCube Q a p q p0 x •
                 scalarCutoffGradientField φ x)) := by
   classical
   let U : Set (Vec d) := ((Ch02.cubeDomain Q : Ch02.Domain d) : Set (Vec d))
-  let v : Ch02.Solution (Ch02.cubeDomain Q) a :=
-    canonicalMaximizerSolutionOnCube Q a p q
-  let flux : Vec d → Vec d :=
-    fun x => matVecMul (a.toCoeffField x) (v.toH1.grad x)
+  let v : Ch02.Solution (Ch02.cubeDomain Q) a := canonicalMaximizerSolutionOnCube Q a p q
+  let flux : Vec d → Vec d := fun x => matVecMul (a.toCoeffField x) (v.toH1.grad x)
   let fluxDef : Vec d → Vec d := fun x => flux x - q0
-  let u : H1Function U :=
-    canonicalMaximizerPotentialDefectH1OnCube Q a p q p0
+  let u : H1Function U := canonicalMaximizerPotentialDefectH1OnCube Q a p q p0
   let uφ : H1Function U := u.mulContDiffHasCompactSupport hφ hφ_compact
   have hφ_sub_U : tsupport φ ⊆ U := by
     simpa [U, Ch02.cubeDomain_coe] using hφ_sub
-  rcases
-      (show MemH10 U (fun x => φ x * u x) from
-        memH10_mul_of_contDiff_hasCompactSupport
+  rcases (show MemH10 U (fun x => φ x * u x) from memH10_mul_of_contDiff_hasCompactSupport
           (Ch02.cubeDomain Q).isDomain hφ hφ_compact hφ_sub_U u.memH1) with
     ⟨ψ, hψ_toFun⟩
   have hflux_mem : MemVectorL2 U flux := by
@@ -170,9 +162,7 @@ theorem cutoffProductTerm_eq_neg_half_cubeMean_fluxPotentialDefect_smul_cutoffGr
       MeasureTheory.IntegrableOn
         (fun x => vecDot (fluxDef x) (u x • scalarCutoffGradientField φ x)) U :=
     integrableOn_vecDot_of_memVectorL2 hfluxDef_mem hpair_vec_mem
-  have hprod_int :
-      MeasureTheory.IntegrableOn
-        (fun x => vecDot (fluxDef x) (uφ.grad x)) U :=
+  have hprod_int : MeasureTheory.IntegrableOn (fun x => vecDot (fluxDef x) (uφ.grad x)) U :=
     integrableOn_vecDot_of_memVectorL2 hfluxDef_mem uφ.grad_memVectorL2
   have hcoord_ae :
       ∀ i : Fin d,
@@ -214,9 +204,7 @@ theorem cutoffProductTerm_eq_neg_half_cubeMean_fluxPotentialDefect_smul_cutoffGr
     fun x => φ x * vecDot (fluxDef x) (u.grad x)
   let bridge : Vec d → ℝ :=
     fun x => vecDot (fluxDef x) (u x • scalarCutoffGradientField φ x)
-  have hprod_split :
-      (fun x => vecDot (fluxDef x) (uφ.grad x)) =
-        fun x => first x + bridge x := by
+  have hprod_split : (fun x => vecDot (fluxDef x) (uφ.grad x)) = fun x => first x + bridge x := by
     funext x
     have huφ_grad :
         uφ.grad x = φ x • u.grad x + u x • scalarCutoffGradientField φ x := by
@@ -304,9 +292,7 @@ theorem cutoffProductTerm_eq_neg_half_cubeMean_fluxPotentialDefect_smul_cutoffGr
           ring
       _ = (1 / 2 : ℝ) * cubeAverage Q first := by
           rw [cubeAverage_const_mul]
-  have hbridge_as_goal :
-      bridge =
-        fun x =>
+  have hbridge_as_goal : bridge = fun x =>
           vecDot (canonicalMaximizerFluxDefectOnCube Q a p q q0 x)
             (canonicalMaximizerPotentialDefectOnCube Q a p q p0 x •
               scalarCutoffGradientField φ x) := by
@@ -319,10 +305,7 @@ theorem cutoffProductTerm_eq_neg_half_cubeMean_fluxPotentialDefect_smul_cutoffGr
     _ = -(1 / 2 : ℝ) * cubeAverage Q bridge := by
         rw [hfirst_avg]
         ring
-    _ =
-        -(1 / 2 : ℝ) *
-          cubeAverage Q
-            (fun x =>
+    _ = -(1 / 2 : ℝ) * cubeAverage Q (fun x =>
               vecDot (canonicalMaximizerFluxDefectOnCube Q a p q q0 x)
                 (canonicalMaximizerPotentialDefectOnCube Q a p q p0 x •
                   scalarCutoffGradientField φ x)) := by

@@ -511,7 +511,7 @@ theorem ae_renormalizationCorrector_fullSample (M : ABKModel d) {sigmaBar : ℤ 
                 (KhInf + Real.rpow 3 ((m : ℝ) / 2) * Kh)) := by
   have hall := ae_all_iff.2 hdir
   rw [← map_fullSampleLaw_val M] at hall
-  exact ae_of_ae_map measurable_subtype_coe.aemeasurable hall
+  exact ae_of_ae_map measurable_subtypeVal.aemeasurable hall
 
 end
 

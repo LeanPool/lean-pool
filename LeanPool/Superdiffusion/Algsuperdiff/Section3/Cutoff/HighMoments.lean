@@ -418,14 +418,14 @@ private theorem isBigOWith_gammaSigma_cutoffSample_lowerShell (M : ABKModel d)
   have hf : Measurable f :=
     (measurable_localCubeControl ell).comp (measurable_pi_apply (m - r))
   have hF : Measurable F := hf.comp
-    (MeasurableEmbedding.subtype_coe (measurableSet_lowerTailGoodSet d)).measurable
+    (MeasurableEmbedding.subtypeVal (measurableSet_lowerTailGoodSet d)).measurable
   have hmap : Measure.map F (cutoffSampleLaw M).toMeasure = Measure.map f M.P.toMeasure := by
     calc
       Measure.map F (cutoffSampleLaw M).toMeasure =
           Measure.map f (Measure.map Subtype.val (cutoffSampleLaw M).toMeasure) := by
         simpa only [F, f, Function.comp_apply] using!
           (Measure.map_map hf
-            (MeasurableEmbedding.subtype_coe (measurableSet_lowerTailGoodSet d)).measurable).symm
+            (MeasurableEmbedding.subtypeVal (measurableSet_lowerTailGoodSet d)).measurable).symm
       _ = Measure.map f M.P.toMeasure := by rw [map_cutoffSampleLaw_val]
   exact Algsuperdiff.Probability.isBigOWith_gammaSigma_of_map_eq hF hf hmap
     (isBigOWith_gammaSigma_localCubeControl_lowerShell M m ell r)
@@ -447,7 +447,7 @@ theorem isBigO_gammaSigma_cutoffLocalControl (M : ABKModel d) (ell m : ℤ) :
   have hXm : ∀ r, Measurable (X r) := fun r =>
     (measurable_localCubeControl ell).comp
       ((measurable_pi_apply (m - r)).comp
-        (MeasurableEmbedding.subtype_coe (measurableSet_lowerTailGoodSet d)).measurable)
+        (MeasurableEmbedding.subtypeVal (measurableSet_lowerTailGoodSet d)).measurable)
   have hX : ∀ r, IndependentSums.IsBigO (cutoffSampleLaw M).toMeasure
       (IndependentSums.gammaSigma 2) (X r) (a r) := by
     intro r
@@ -473,7 +473,7 @@ theorem measurable_cutoffLocalControl (ell m : ℤ) :
   have hXm : ∀ r, Measurable (X r) := fun r =>
     (measurable_localCubeControl ell).comp
       ((measurable_pi_apply (m - r)).comp
-        (MeasurableEmbedding.subtype_coe (measurableSet_lowerTailGoodSet d)).measurable)
+        (MeasurableEmbedding.subtypeVal (measurableSet_lowerTailGoodSet d)).measurable)
   have hsum : ∀ omega, HasSum (fun r => X r omega) (cutoffLocalControl ell m omega) := by
     intro omega
     simpa only [X] using! (summable_cutoffLocalControl ell m omega).hasSum

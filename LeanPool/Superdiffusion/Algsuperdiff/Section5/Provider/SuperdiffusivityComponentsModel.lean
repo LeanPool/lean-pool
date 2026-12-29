@@ -110,7 +110,7 @@ private theorem lintegral_fullSample_comp_val (M : ABKModel d)
         ∫⁻ omega, f omega
           ∂Measure.map (Subtype.val : FullSample d M.gamma → Cutoff.CutoffSample d)
             (fullSampleLaw M).toMeasure :=
-      (lintegral_map hf measurable_subtype_coe).symm
+      (lintegral_map hf measurable_subtypeVal).symm
     _ = ∫⁻ omega, f omega ∂(Cutoff.cutoffSampleLaw M).toMeasure := by
       rw [map_fullSampleLaw_val M]
 
@@ -141,7 +141,7 @@ theorem selectedRenormalizationError_aemeasurable (M : ABKModel d)
       EB (confinementScale S L omega.1) omega.1) (fullSampleLaw M).toMeasure := by
   have hm : Measurable fun omega : Cutoff.CutoffSample d => confinementScale S L omega :=
     measurable_confinementScale hSmeas L
-  exact (measurable_intFamily_apply hEBmeas hm).comp measurable_subtype_coe |>.aemeasurable
+  exact (measurable_intFamily_apply hEBmeas hm).comp measurable_subtypeVal |>.aemeasurable
 
 /-- The selected triadic confinement radius is almost everywhere measurable
 on the full-sample carrier. -/
@@ -153,7 +153,7 @@ theorem selectedConfinementRadius_aemeasurable (M : ABKModel d)
   have hm : Measurable fun omega : Cutoff.CutoffSample d => confinementScale S L omega :=
     measurable_confinementScale hSmeas L
   exact ((measurable_of_countable fun n : ℤ => (3 : ℝ) ^ n).comp hm).comp
-    measurable_subtype_coe |>.aemeasurable
+    measurable_subtypeVal |>.aemeasurable
 
 /-! ## Exponent and amplitude arithmetic -/
 

@@ -140,37 +140,29 @@ theorem exists_scalarLeg_le_displayLegs_of_epsPin_errorWeighted (d : ℕ) [NeZer
                 A * Support.fluxCorrectedErrorRepresentative M L (n + 3)
                     ⟨s / 8, by linarith only [hs]⟩
                     (Cutoff.translateCutoffSample z omega) ≤ s ^ (4 : ℕ) →
-                ∀ (u hdat : H1Function (openCubeSet (originCube d m)))
-                  (g : Vec d → Vec d),
+                ∀ (u hdat : H1Function (openCubeSet (originCube d m))) (g : Vec d → Vec d),
                   Support.IsDirichletSolutionOn
                       (Cutoff.coefficientCutoff M.nu L omega).toCoeffField
                       (originCube d m) u hdat g →
-                  MemLp g 2 (Support.normalizedVolumeMeasureOn
-                    (openCubeSet (originCube d m))) →
-                  MemLp (Gagliardo.gagliardoKernel s 2 g) 2
-                    (Support.normalizedGagliardoMeasureOn
+                  MemLp g 2 (Support.normalizedVolumeMeasureOn (openCubeSet (originCube d m))) →
+                  MemLp (Gagliardo.gagliardoKernel s 2 g) 2 (Support.normalizedGagliardoMeasureOn
                       (openCubeSet (originCube d m))) →
                   MemLp (Gagliardo.gagliardoKernel s 2 hdat.grad) 2
-                    (Support.normalizedGagliardoMeasureOn
-                      (openCubeSet (originCube d m))) →
-                  Real.rpow s (-(4 : ℝ)) *
-                      Support.fluxCorrectedErrorRepresentative M L (n + 3)
+                    (Support.normalizedGagliardoMeasureOn (openCubeSet (originCube d m))) →
+                  Real.rpow s (-(4 : ℝ)) * Support.fluxCorrectedErrorRepresentative M L (n + 3)
                         ⟨s / 8, by linarith only [hs]⟩
                         (Cutoff.translateCutoffSample z omega) *
                       |volumeAverage ((fun y => wellPlacedCentre x m (n + 2) + y) ''
                         openCubeSet (originCube d (n + 2)))
                         (fun y => u.toFun y - hdat.toFun y)| ≤
-                    Cout *
-                      (Real.rpow s (-(4 : ℝ)) *
+                    Cout * (Real.rpow s (-(4 : ℝ)) *
                           Support.fluxCorrectedErrorRepresentative M L (n + 3)
                             ⟨s / 8, by linarith only [hs]⟩
                             (Cutoff.translateCutoffSample z omega) *
-                          (eLpNorm (fun y => u.toFun y -
-                              volumeAverage ((((fun y' => z + y') ''
+                          (eLpNorm (fun y => u.toFun y - volumeAverage ((((fun y' => z + y') ''
                                   openCubeSet (originCube d (n + 3))) ∩
                                 openCubeSet (originCube d m))) u.toFun) 2
-                            (Support.normalizedVolumeMeasureOn
-                              ((((fun y' => z + y') ''
+                            (Support.normalizedVolumeMeasureOn ((((fun y' => z + y') ''
                                   openCubeSet (originCube d (n + 3))) ∩
                                 openCubeSet (originCube d m))))).toReal +
                         Real.rpow s (-(6 : ℝ)) *

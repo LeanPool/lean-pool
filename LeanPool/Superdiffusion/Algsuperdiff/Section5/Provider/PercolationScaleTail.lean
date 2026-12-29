@@ -75,7 +75,7 @@ theorem one_add_two_mul_le_three_pow (i : ℕ) : (1 : ℝ) + 2 * i ≤ 3 ^ i := 
 `exp(-2u)`. -/
 theorem exp_mul_three_pow_le {u : ℝ} (hu : 0 < u) (i : ℕ) :
     Real.exp (-(u * 3 ^ i)) ≤ Real.exp (-u) * Real.exp (-(2 * u)) ^ i := by
-  rw [← Real.exp_nat_mul, ← Real.exp_add]
+  rw [← Real.exp_natCast_mul, ← Real.exp_add]
   refine Real.exp_le_exp.mpr ?_
   have h := one_add_two_mul_le_three_pow i
   have h' : u * (1 + 2 * i) ≤ u * 3 ^ i := mul_le_mul_of_nonneg_left h hu.le

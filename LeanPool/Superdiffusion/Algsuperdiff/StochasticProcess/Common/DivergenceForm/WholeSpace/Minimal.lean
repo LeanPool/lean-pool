@@ -104,7 +104,7 @@ def analyticCubeResolvent (mu : PositiveShift) (f : Vec d → ℝ)
         (isOpenBoundedConvexDomain_wholeSpaceCube d m) A.hnu
         A.hnu (A.cubeEllipticity m) A.hsymm
         (A.skewContinuousOnCube m) A.hd mu
-        (hf.comp measurable_subtype_coe) (fun y => hfD y) x
+        (hf.comp measurable_subtypeVal) (fun y => hfD y) x
     else 0
 
 /-- The nonnegative extended-real form of a local analytic resolvent. -/
@@ -155,10 +155,10 @@ private theorem restrictedDatum_nonneg_ae {f : Vec d → ℝ} (hf : Measurable f
     ∀ᵐ x ∂volumeMeasureOn (wholeSpaceCube d m),
       0 ≤ boundedMeasurableToScalarL2
         (isOpenBoundedConvexDomain_wholeSpaceCube d m)
-        (hf.comp measurable_subtype_coe) (fun y => hfD y) x := by
+        (hf.comp measurable_subtypeVal) (fun y => hfD y) x := by
   filter_upwards [boundedMeasurableToScalarL2_coeFn
       (isOpenBoundedConvexDomain_wholeSpaceCube d m)
-      (hf.comp measurable_subtype_coe) (fun y => hfD y),
+      (hf.comp measurable_subtypeVal) (fun y => hfD y),
     ae_restrict_mem
       (isOpenBoundedConvexDomain_wholeSpaceCube d m).isOpen.measurableSet] with x hx hxmem
   rw [hx, domainExtension_of_mem hxmem]
@@ -172,28 +172,28 @@ theorem restrict_boundedMeasurableToScalarL2_succ
         (isOpenBoundedConvexDomain_wholeSpaceCube d (m + 1)).isOpen.measurableSet
         (boundedMeasurableToScalarL2
           (isOpenBoundedConvexDomain_wholeSpaceCube d (m + 1))
-          (hf.comp measurable_subtype_coe) (fun y => hfD y)) =
+          (hf.comp measurable_subtypeVal) (fun y => hfD y)) =
       boundedMeasurableToScalarL2
         (isOpenBoundedConvexDomain_wholeSpaceCube d m)
-        (hf.comp measurable_subtype_coe) (fun y => hfD y) := by
+        (hf.comp measurable_subtypeVal) (fun y => hfD y) := by
   let hV := isOpenBoundedConvexDomain_wholeSpaceCube d m
   let hU := isOpenBoundedConvexDomain_wholeSpaceCube d (m + 1)
   let fU : ScalarL2 (wholeSpaceCube d (m + 1)) :=
-    boundedMeasurableToScalarL2 hU (hf.comp measurable_subtype_coe)
+    boundedMeasurableToScalarL2 hU (hf.comp measurable_subtypeVal)
       (fun y => hfD y)
   let fV : ScalarL2 (wholeSpaceCube d m) :=
-    boundedMeasurableToScalarL2 hV (hf.comp measurable_subtype_coe)
+    boundedMeasurableToScalarL2 hV (hf.comp measurable_subtypeVal)
       (fun y => hfD y)
   change restrictScalarL2ToPart hU.isOpen.measurableSet fU = fV
   refine (Lp.ext_iff).2 ?_
   have hrestrict := restrictScalarL2ToPart_coeFn hV.isOpen.measurableSet
     hU.isOpen.measurableSet (wholeSpaceCube_subset_succ d m) fU
   have hlarge := boundedMeasurableToScalarL2_coeFn hU
-    (hf.comp measurable_subtype_coe) (fun y => hfD y)
+    (hf.comp measurable_subtypeVal) (fun y => hfD y)
   have hlargeV := ae_restrict_of_ae_restrict_of_subset
     (wholeSpaceCube_subset_succ d m) hlarge
   have hsmall := boundedMeasurableToScalarL2_coeFn hV
-    (hf.comp measurable_subtype_coe) (fun y => hfD y)
+    (hf.comp measurable_subtypeVal) (fun y => hfD y)
   have hmem : ∀ᵐ x ∂volumeMeasureOn (wholeSpaceCube d m),
       x ∈ wholeSpaceCube d m := self_mem_ae_restrict hV.isOpen.measurableSet
   filter_upwards [hrestrict, hlargeV, hsmall, hmem]
@@ -218,19 +218,19 @@ theorem analyticCubeResolvent_nonneg (mu : PositiveShift) {f : Vec d → ℝ}
         (isOpenBoundedConvexDomain_wholeSpaceCube d m) A.hnu
         A.hnu (A.cubeEllipticity m) A.hsymm
         (A.skewContinuousOnCube m) A.hd mu
-        (hf.comp measurable_subtype_coe) (fun y => hfD y)) ?_ x hx
+        (hf.comp measurable_subtypeVal) (fun y => hfD y)) ?_ x hx
     filter_upwards [continuousCoeffBoundedResolvent_ae A.a
         (isOpenBoundedConvexDomain_wholeSpaceCube d m) A.hnu
         A.hnu (A.cubeEllipticity m) A.hsymm
         (A.skewContinuousOnCube m) A.hd mu
-        (hf.comp measurable_subtype_coe) (fun y => hfD y),
+        (hf.comp measurable_subtypeVal) (fun y => hfD y),
       alphaShiftedResolvent_nonneg_ae A.a
         (isOpenBoundedConvexDomain_wholeSpaceCube d m) mu.property
         A.hnu
         (A.cubeEllipticity m)
         (boundedMeasurableToScalarL2
           (isOpenBoundedConvexDomain_wholeSpaceCube d m)
-          (hf.comp measurable_subtype_coe) (fun y => hfD y))
+          (hf.comp measurable_subtypeVal) (fun y => hfD y))
         (restrictedDatum_nonneg_ae hf hf0 hfD m)] with y hy hnonneg
     rw [hy]
     exact hnonneg
@@ -250,7 +250,7 @@ theorem analyticCubeResolvent_le_succ (mu : PositiveShift) {f : Vec d → ℝ}
     let hV := isOpenBoundedConvexDomain_wholeSpaceCube d m
     let hU := isOpenBoundedConvexDomain_wholeSpaceCube d (m + 1)
     let fU : ScalarL2 (wholeSpaceCube d (m + 1)) :=
-      boundedMeasurableToScalarL2 hU (hf.comp measurable_subtype_coe)
+      boundedMeasurableToScalarL2 hU (hf.comp measurable_subtypeVal)
         (fun y => hfD y)
     have hfU : ∀ᵐ y ∂volumeMeasureOn (wholeSpaceCube d (m + 1)), 0 ≤ fU y :=
       restrictedDatum_nonneg_ae hf hf0 hfD (m + 1)
@@ -259,18 +259,18 @@ theorem analyticCubeResolvent_le_succ (mu : PositiveShift) {f : Vec d → ℝ}
       (A.cubeEllipticity (m + 1)) fU hfU
     have hrestrict := restrict_boundedMeasurableToScalarL2_succ hf hfD m
     have hrestrict' : restrictScalarL2ToPart hU.isOpen.measurableSet fU =
-        boundedMeasurableToScalarL2 hV (hf.comp measurable_subtype_coe)
+        boundedMeasurableToScalarL2 hV (hf.comp measurable_subtypeVal)
           (fun y => hfD y) := by
       simpa only [fU, hU, hV] using hrestrict
     rw [hrestrict'] at hrem
     have hsolutionWitness :
         alphaShiftedSolution A.a mu.property A.hnu (A.cubeEllipticity m)
-            (boundedMeasurableToScalarL2 hV (hf.comp measurable_subtype_coe)
+            (boundedMeasurableToScalarL2 hV (hf.comp measurable_subtypeVal)
               (fun y => hfD y)) =
           alphaShiftedSolution A.a mu.property A.hnu
             ((A.cubeEllipticity (m + 1)).mono hV.isOpen.measurableSet
               (wholeSpaceCube_subset_succ d m))
-            (boundedMeasurableToScalarL2 hV (hf.comp measurable_subtype_coe)
+            (boundedMeasurableToScalarL2 hV (hf.comp measurable_subtypeVal)
               (fun y => hfD y)) :=
       alphaShiftedSolution_eq_of_ellipticityWitness A.a mu.property A.hnu A.hnu
         (A.cubeEllipticity m)
@@ -285,18 +285,18 @@ theorem analyticCubeResolvent_le_succ (mu : PositiveShift) {f : Vec d → ℝ}
         (wholeSpaceCube_subset_succ d m)
         (alphaShiftedSolution A.a mu.property A.hnu
           (A.cubeEllipticity m)
-          (boundedMeasurableToScalarL2 hV (hf.comp measurable_subtype_coe)
+          (boundedMeasurableToScalarL2 hV (hf.comp measurable_subtypeVal)
             (fun y => hfD y))))
     have hbig := ae_restrict_of_ae_restrict_of_subset
       (wholeSpaceCube_subset_succ d m)
       (continuousCoeffBoundedResolvent_ae A.a hU A.hnu A.hnu
         (A.cubeEllipticity (m + 1)) A.hsymm
         (A.skewContinuousOnCube (m + 1)) A.hd mu
-        (hf.comp measurable_subtype_coe) (fun y => hfD y))
+        (hf.comp measurable_subtypeVal) (fun y => hfD y))
     have hsmall := continuousCoeffBoundedResolvent_ae A.a hV A.hnu
       A.hnu (A.cubeEllipticity m) A.hsymm
       (A.skewContinuousOnCube m) A.hd mu
-      (hf.comp measurable_subtype_coe) (fun y => hfD y)
+      (hf.comp measurable_subtypeVal) (fun y => hfD y)
     have hsubU := Lp.coeFn_sub
       (ZeroTraceSobolev.toL2
         (alphaShiftedSolution A.a mu.property A.hnu
@@ -306,7 +306,7 @@ theorem analyticCubeResolvent_le_succ (mu : PositiveShift) {f : Vec d → ℝ}
           (wholeSpaceCube_subset_succ d m)
           (alphaShiftedSolution A.a mu.property A.hnu
             (A.cubeEllipticity m)
-            (boundedMeasurableToScalarL2 hV (hf.comp measurable_subtype_coe)
+            (boundedMeasurableToScalarL2 hV (hf.comp measurable_subtypeVal)
               (fun y => hfD y)))))
     have hsub := ae_restrict_of_ae_restrict_of_subset
       (wholeSpaceCube_subset_succ d m) hsubU
@@ -314,11 +314,11 @@ theorem analyticCubeResolvent_le_succ (mu : PositiveShift) {f : Vec d → ℝ}
       (continuousOn_continuousCoeffBoundedResolvent A.a hV A.hnu
         A.hnu (A.cubeEllipticity m) A.hsymm
         (A.skewContinuousOnCube m) A.hd mu
-        (hf.comp measurable_subtype_coe) (fun y => hfD y))
+        (hf.comp measurable_subtypeVal) (fun y => hfD y))
       ((continuousOn_continuousCoeffBoundedResolvent A.a hU A.hnu
         A.hnu (A.cubeEllipticity (m + 1)) A.hsymm
         (A.skewContinuousOnCube (m + 1)) A.hd mu
-        (hf.comp measurable_subtype_coe) (fun y => hfD y)).mono
+        (hf.comp measurable_subtypeVal) (fun y => hfD y)).mono
           (wholeSpaceCube_subset_succ d m)) ?_ x hx
     filter_upwards [hremV, hext, hbig, hsmall, hsub,
       ae_restrict_mem hV.isOpen.measurableSet]
@@ -345,13 +345,13 @@ theorem measurable_analyticCubeResolvent (mu : PositiveShift) {f : Vec d → ℝ
   let v : wholeSpaceCube d m → ℝ := fun y =>
     continuousCoeffBoundedResolvent A.a hU A.hnu A.hnu
       (A.cubeEllipticity m) A.hsymm (A.skewContinuousOnCube m) A.hd mu
-      (hf.comp measurable_subtype_coe)
+      (hf.comp measurable_subtypeVal)
       (fun z => hfD z) y
   have hv : Measurable v :=
     ((continuousOn_continuousCoeffBoundedResolvent A.a hU A.hnu
       A.hnu (A.cubeEllipticity m) A.hsymm
       (A.skewContinuousOnCube m) A.hd mu
-      (hf.comp measurable_subtype_coe) (fun z => hfD z)).domRestrict).measurable
+      (hf.comp measurable_subtypeVal) (fun z => hfD z)).domRestrict).measurable
   have heq : A.analyticCubeResolvent mu f hf hfD m = domainExtension v := by
     funext x
     by_cases hx : x ∈ wholeSpaceCube d m
@@ -374,7 +374,7 @@ theorem continuousOn_analyticCubeResolvent (mu : PositiveShift)
   refine (continuousOn_continuousCoeffBoundedResolvent A.a hU A.hnu
     A.hnu (A.cubeEllipticity m) A.hsymm
     (A.skewContinuousOnCube m) A.hd mu
-    (hf.comp measurable_subtype_coe) (fun y => hfD y)).congr ?_
+    (hf.comp measurable_subtypeVal) (fun y => hfD y)).congr ?_
   intro x hx
   rw [analyticCubeResolvent, dite_eq_left hx]
 
@@ -388,12 +388,12 @@ theorem analyticCubeResolvent_ae (mu : PositiveShift) {f : Vec d → ℝ}
         (A.cubeEllipticity m)
         (boundedMeasurableToScalarL2
           (isOpenBoundedConvexDomain_wholeSpaceCube d m)
-          (hf.comp measurable_subtype_coe) (fun y => hfD y)) := by
+          (hf.comp measurable_subtypeVal) (fun y => hfD y)) := by
   filter_upwards [continuousCoeffBoundedResolvent_ae A.a
       (isOpenBoundedConvexDomain_wholeSpaceCube d m) A.hnu
       A.hnu (A.cubeEllipticity m) A.hsymm
       (A.skewContinuousOnCube m) A.hd mu
-      (hf.comp measurable_subtype_coe) (fun y => hfD y),
+      (hf.comp measurable_subtypeVal) (fun y => hfD y),
     ae_restrict_mem
       (isOpenBoundedConvexDomain_wholeSpaceCube d m).isOpen.measurableSet]
       with x hrep hx
@@ -419,16 +419,16 @@ theorem analyticCubeResolvent_mono (mu : PositiveShift)
   · rw [analyticCubeResolvent, dite_eq_left hx, analyticCubeResolvent, dite_eq_left hx]
     let hU := isOpenBoundedConvexDomain_wholeSpaceCube d m
     let F : ScalarL2 (wholeSpaceCube d m) :=
-      boundedMeasurableToScalarL2 hU (hf.comp measurable_subtype_coe)
+      boundedMeasurableToScalarL2 hU (hf.comp measurable_subtypeVal)
         (fun y => hfD y)
     let G : ScalarL2 (wholeSpaceCube d m) :=
-      boundedMeasurableToScalarL2 hU (hg.comp measurable_subtype_coe)
+      boundedMeasurableToScalarL2 hU (hg.comp measurable_subtypeVal)
         (fun y => hgE y)
     have hFG : ∀ᵐ y ∂volumeMeasureOn (wholeSpaceCube d m), F y ≤ G y := by
       filter_upwards [boundedMeasurableToScalarL2_coeFn hU
-          (hf.comp measurable_subtype_coe) (fun y => hfD y),
+          (hf.comp measurable_subtypeVal) (fun y => hfD y),
         boundedMeasurableToScalarL2_coeFn hU
-          (hg.comp measurable_subtype_coe) (fun y => hgE y),
+          (hg.comp measurable_subtypeVal) (fun y => hgE y),
         ae_restrict_mem hU.isOpen.measurableSet] with y hF hG hy
       rw [hF, hG, domainExtension_of_mem hy, domainExtension_of_mem hy]
       exact hfg y
@@ -436,18 +436,18 @@ theorem analyticCubeResolvent_mono (mu : PositiveShift)
       (continuousOn_continuousCoeffBoundedResolvent A.a hU A.hnu
         A.hnu (A.cubeEllipticity m) A.hsymm
         (A.skewContinuousOnCube m) A.hd mu
-        (hf.comp measurable_subtype_coe) (fun y => hfD y))
+        (hf.comp measurable_subtypeVal) (fun y => hfD y))
       (continuousOn_continuousCoeffBoundedResolvent A.a hU A.hnu
         A.hnu (A.cubeEllipticity m) A.hsymm
         (A.skewContinuousOnCube m) A.hd mu
-        (hg.comp measurable_subtype_coe) (fun y => hgE y)) ?_ x hx
+        (hg.comp measurable_subtypeVal) (fun y => hgE y)) ?_ x hx
     filter_upwards [continuousCoeffBoundedResolvent_ae A.a hU A.hnu
         A.hnu (A.cubeEllipticity m) A.hsymm
         (A.skewContinuousOnCube m) A.hd mu
-        (hf.comp measurable_subtype_coe) (fun y => hfD y),
+        (hf.comp measurable_subtypeVal) (fun y => hfD y),
       continuousCoeffBoundedResolvent_ae A.a hU A.hnu A.hnu
         (A.cubeEllipticity m) A.hsymm (A.skewContinuousOnCube m) A.hd mu
-        (hg.comp measurable_subtype_coe) (fun y => hgE y),
+        (hg.comp measurable_subtypeVal) (fun y => hgE y),
       alphaShiftedResolvent_mono_ae A.a hU mu.property A.hnu
         (A.cubeEllipticity m) F G hFG] with y hrepF hrepG hle
     rw [hrepF, hrepG]
@@ -502,7 +502,7 @@ theorem analyticCubeResolvent_add (mu : PositiveShift)
       (isOpenBoundedConvexDomain_wholeSpaceCube d m) A.hnu
       A.hnu (A.cubeEllipticity m) A.hsymm
       (A.skewContinuousOnCube m) A.hd mu
-      (hf.comp measurable_subtype_coe) (hg.comp measurable_subtype_coe)
+      (hf.comp measurable_subtypeVal) (hg.comp measurable_subtypeVal)
       (fun y => hfD y) (fun y => hgE y) (fun y => hfg y) hx).symm
   · rw [analyticCubeResolvent, dite_eq_right hx, analyticCubeResolvent, dite_eq_right hx,
       analyticCubeResolvent, dite_eq_right hx, add_zero]
@@ -555,7 +555,7 @@ theorem abs_analyticCubeResolvent_le (mu : PositiveShift) {f : Vec d → ℝ}
         (isOpenBoundedConvexDomain_wholeSpaceCube d m) A.hnu
         A.hnu (A.cubeEllipticity m) A.hsymm
         (A.skewContinuousOnCube m) A.hd mu
-        (hf.comp measurable_subtype_coe) (fun y => hfD y) x hx)
+        (hf.comp measurable_subtypeVal) (fun y => hfD y) x hx)
   · rw [abs_zero]
     exact div_nonneg hD mu.property.le
 
@@ -597,16 +597,16 @@ theorem analyticCubeResolvent_resolvent_identity (mu nu : PositiveShift)
             (A.abs_analyticCubeResolvent_le mu hf hD hfD m) m x := by
   let hU := isOpenBoundedConvexDomain_wholeSpaceCube d m
   let F : ScalarL2 (wholeSpaceCube d m) :=
-    boundedMeasurableToScalarL2 hU (hf.comp measurable_subtype_coe)
+    boundedMeasurableToScalarL2 hU (hf.comp measurable_subtypeVal)
       (fun y => hfD y)
   let rmu : Vec d → ℝ := continuousCoeffBoundedResolvent A.a hU A.hnu
     A.hnu (A.cubeEllipticity m) A.hsymm
     (A.skewContinuousOnCube m) A.hd mu
-    (hf.comp measurable_subtype_coe) (fun y => hfD y)
+    (hf.comp measurable_subtypeVal) (fun y => hfD y)
   let rnu : Vec d → ℝ := continuousCoeffBoundedResolvent A.a hU A.hnu
     A.hnu (A.cubeEllipticity m) A.hsymm
     (A.skewContinuousOnCube m) A.hd nu
-    (hf.comp measurable_subtype_coe) (fun y => hfD y)
+    (hf.comp measurable_subtypeVal) (fun y => hfD y)
   let g : Vec d → ℝ := A.analyticCubeResolvent mu f hf hfD m
   let hg : Measurable g := A.measurable_analyticCubeResolvent mu hf hfD m
   let hgD : ∀ y, |g y| ≤ D / (mu : ℝ) :=
@@ -614,22 +614,22 @@ theorem analyticCubeResolvent_resolvent_identity (mu nu : PositiveShift)
   let router : Vec d → ℝ := continuousCoeffBoundedResolvent A.a hU A.hnu
     A.hnu (A.cubeEllipticity m) A.hsymm
     (A.skewContinuousOnCube m) A.hd nu
-    (hg.comp measurable_subtype_coe) (fun y => hgD y)
+    (hg.comp measurable_subtypeVal) (fun y => hgD y)
   by_cases hx : x ∈ wholeSpaceCube d m
   · rw [analyticCubeResolvent, dite_eq_left hx, analyticCubeResolvent, dite_eq_left hx,
       analyticCubeResolvent, dite_eq_left hx]
     change rmu x = rnu x + ((nu : ℝ) - (mu : ℝ)) * router x
     have hclass : boundedMeasurableToScalarL2 hU
-          (hg.comp measurable_subtype_coe) (fun y => hgD y) =
+          (hg.comp measurable_subtypeVal) (fun y => hgD y) =
         alphaShiftedResolvent A.a mu.property A.hnu
           (A.cubeEllipticity m) F := by
       refine (Lp.ext_iff).2 ?_
       filter_upwards [boundedMeasurableToScalarL2_coeFn hU
-          (hg.comp measurable_subtype_coe) (fun y => hgD y),
+          (hg.comp measurable_subtypeVal) (fun y => hgD y),
         continuousCoeffBoundedResolvent_ae A.a hU A.hnu
           A.hnu (A.cubeEllipticity m) A.hsymm
           (A.skewContinuousOnCube m) A.hd mu
-          (hf.comp measurable_subtype_coe) (fun y => hfD y),
+          (hf.comp measurable_subtypeVal) (fun y => hfD y),
         ae_restrict_mem hU.isOpen.measurableSet] with y hdatum hrep hy
       rw [hdatum, domainExtension_of_mem hy]
       change g y = _
@@ -641,28 +641,28 @@ theorem analyticCubeResolvent_resolvent_identity (mu nu : PositiveShift)
     have heq := continuousCoeffBoundedResolvent_eq_of_continuousOn_of_ae_eq
       A.a hU A.hnu A.hnu (A.cubeEllipticity m) A.hsymm
       (A.skewContinuousOnCube m) A.hd mu
-      (hf.comp measurable_subtype_coe) (fun y => hfD y)
+      (hf.comp measurable_subtypeVal) (fun y => hfD y)
       (v := fun y => rnu y + ((nu : ℝ) - (mu : ℝ)) * router y)
       ((continuousOn_continuousCoeffBoundedResolvent A.a hU A.hnu
         A.hnu (A.cubeEllipticity m) A.hsymm
         (A.skewContinuousOnCube m) A.hd nu
-        (hf.comp measurable_subtype_coe) (fun y => hfD y)).add
+        (hf.comp measurable_subtypeVal) (fun y => hfD y)).add
         (continuousOn_const.mul
           (continuousOn_continuousCoeffBoundedResolvent A.a hU A.hnu
             A.hnu (A.cubeEllipticity m) A.hsymm
             (A.skewContinuousOnCube m) A.hd nu
-            (hg.comp measurable_subtype_coe) (fun y => hgD y)))) ?_
+            (hg.comp measurable_subtypeVal) (fun y => hgD y)))) ?_
     · exact (heq hx).symm
     · rw [hL2]
       have hinner := continuousCoeffBoundedResolvent_ae A.a hU A.hnu
         A.hnu (A.cubeEllipticity m) A.hsymm
         (A.skewContinuousOnCube m) A.hd nu
-        (hg.comp measurable_subtype_coe) (fun y => hgD y)
+        (hg.comp measurable_subtypeVal) (fun y => hgD y)
       rw [hclass] at hinner
       filter_upwards [continuousCoeffBoundedResolvent_ae A.a hU A.hnu
           A.hnu (A.cubeEllipticity m) A.hsymm
           (A.skewContinuousOnCube m) A.hd nu
-          (hf.comp measurable_subtype_coe) (fun y => hfD y), hinner,
+          (hf.comp measurable_subtypeVal) (fun y => hfD y), hinner,
         Lp.coeFn_add
           (alphaShiftedResolvent A.a nu.property A.hnu
             (A.cubeEllipticity m) F)

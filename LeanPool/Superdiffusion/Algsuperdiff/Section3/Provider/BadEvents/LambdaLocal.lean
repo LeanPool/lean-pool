@@ -145,7 +145,7 @@ theorem measurable_Mu_coefficientCutoff_cutoffSampleLocal (M : ABKModel d) (m : 
       ((Function.support_subset_iff.2 fun x hx => subset_tsupport φ hx).trans hsupp).trans hRU
     exact ((HCPolySupport.measurable_entryTestR_localSigmaR i j hφ_probe
         hφ_support).comp (measurable_coefficientCutoff_local M m U)).comp
-      measurable_subtype_coe
+      measurable_subtypeVal
   have heq : (fun omega : CutoffSample d =>
       Mu (cubeSet R) P0 (coefficientCutoff M.nu m omega).toFun) =
       Set.liftCover cover f hagree hcover := by
@@ -628,7 +628,7 @@ theorem measurableSet_cutoffSampleLocalSigma_of_ae_eq (M : ABKModel d) (m : ℤ)
   obtain ⟨B, hBmeas, hBpre⟩ := MeasurableSpace.measurableSet_comap.1 hN1meas
   have hB0 : M.P.toMeasure B = 0 := by
     rw [← map_cutoffSampleLaw_val M,
-      Measure.map_apply measurable_subtype_coe hBmeas, hBpre]
+      Measure.map_apply measurable_subtypeVal hBmeas, hBpre]
     exact hN1zero
   set t1 : Set (ShellSeq d) :=
     (t0 \ B) ∪ Subtype.val '' (s ∩ (Subtype.val ⁻¹' B)) with ht1def

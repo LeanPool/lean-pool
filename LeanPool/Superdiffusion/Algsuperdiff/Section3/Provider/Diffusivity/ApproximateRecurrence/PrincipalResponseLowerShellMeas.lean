@@ -412,7 +412,7 @@ private theorem integral_blockMatEntry_eq_of_representative
       rw [hmap]
     _ = ∫ w : CutoffSample d, blockMatEntry (B w.1) alpha beta
           ∂(cutoffSampleLaw M).toMeasure :=
-      MeasureTheory.integral_map measurable_subtype_coe.aemeasurable
+      MeasureTheory.integral_map measurable_subtypeVal.aemeasurable
         (by rw [hmap]; exact hmeas)
     _ = ∫ w : CutoffSample d,
           blockMatEntry (switchCubeMatrix M lowScale R w) alpha beta
