@@ -54,16 +54,17 @@ theorem kronecker_sub [Ring K] (A : Matrix m n K) (B B' : Matrix p q K) :
     A ⊗ₖ (B - B') = A ⊗ₖ B - A ⊗ₖ B' :=
   Matrix.ext fun _ _ => mul_sub ..
 
-variable [Finite m] [Fintype n] [Finite p] [Fintype q]
-
 namespace LowRank
 
 variable [Field K]
 
-theorem kronecker (h : LowRank r A) (h' : LowRank s B) :
+theorem kronecker [Finite m] [Finite n] [Finite p] [Finite q]
+    (h : LowRank r A) (h' : LowRank s B) :
     LowRank (r * s) (A ⊗ₖ B) := by
   rw [LowRank, rank_kronecker, Nat.cast_mul]
   exact mul_le_mul h h' (Nat.cast_nonneg _) h.nonneg
+
+variable [Finite m] [Fintype n] [Finite p] [Fintype q]
 
 theorem kronecker_sub_kronecker (h : LowRank r (A - A')) (h' : LowRank s (B - B')) :
     LowRank (r * Fintype.card q + Fintype.card n * s) (A ⊗ₖ B - A' ⊗ₖ B') := by
@@ -76,23 +77,29 @@ namespace Near
 
 variable [NormedField K]
 
-theorem kronecker_right_of_rank (h : Near r e A A') (hB : MatSmall b B) (kB : LowRank s B) :
+theorem kronecker_right_of_rank [Finite m] [Finite n] [Finite p] [Finite q]
+    (h : Near r e A A') (hB : MatSmall b B) (kB : LowRank s B) :
     Near (r * s) (e + b) (A ⊗ₖ B) (A' ⊗ₖ B) := by
   obtain ⟨X, hX, g⟩ := h
   exact ⟨_, hX.kronecker kB, by simpa only [sub_kronecker] using g.kronecker hB⟩
 
-theorem kronecker_left_of_rank (h : Near s f B B') (hA : MatSmall a A) (kA : LowRank r A) :
+theorem kronecker_left_of_rank [Finite m] [Finite n] [Finite p] [Finite q]
+    (h : Near s f B B') (hA : MatSmall a A) (kA : LowRank r A) :
     Near (r * s) (a + f) (A ⊗ₖ B) (A ⊗ₖ B') := by
   obtain ⟨X, hX, g⟩ := h
   exact ⟨_, kA.kronecker hX, by simpa only [kronecker_sub] using hA.kronecker g⟩
 
-theorem kronecker_right (h : Near r e A A') (hB : MatSmall b B) :
+theorem kronecker_right [Finite m] [Finite n] [Finite p] [Fintype q]
+    (h : Near r e A A') (hB : MatSmall b B) :
     Near (r * Fintype.card q) (e + b) (A ⊗ₖ B) (A' ⊗ₖ B) :=
   h.kronecker_right_of_rank hB (LowRank.width B)
 
-theorem kronecker_left (h : Near s f B B') (hA : MatSmall a A) :
+theorem kronecker_left [Finite m] [Fintype n] [Finite p] [Finite q]
+    (h : Near s f B B') (hA : MatSmall a A) :
     Near (Fintype.card n * s) (a + f) (A ⊗ₖ B) (A ⊗ₖ B') :=
   h.kronecker_left_of_rank hA (LowRank.width A)
+
+variable [Finite m] [Fintype n] [Finite p] [Fintype q]
 
 theorem kronecker_cross (h : Near r e A A') (h' : Near s f B B')
     (hA : MatSmall a A') (hB : MatSmall b B) :
@@ -176,16 +183,16 @@ theorem rank_piKronecker [∀ i, Finite (n i)] (A : ∀ i, Matrix (m i) (n i) K)
     rw [← piKronecker_mul, ← piKronecker_mul, ← piKronecker_one]
     exact congrArg _ (funext e)
 
-variable [DecidableEq ι] [∀ i, Fintype (n i)]
-
-theorem LowRank.piKronecker (h : ∀ i, LowRank (r i) (A i)) :
+theorem LowRank.piKronecker [∀ i, Finite (n i)] (h : ∀ i, LowRank (r i) (A i)) :
     LowRank (∏ i, r i) (piKronecker A) := by
   rw [LowRank, rank_piKronecker, Nat.cast_prod]
   exact Finset.prod_le_prod₀ (fun _ _ => Nat.cast_nonneg _) (fun i _ => h i)
 
 open Finset
 
-theorem piKronecker_lowRank_diff (h : ∀ i, LowRank (r i) (A i - B i))
+variable [DecidableEq ι]
+
+theorem piKronecker_lowRank_diff [∀ i, Finite (n i)] (h : ∀ i, LowRank (r i) (A i - B i))
     (hA : ∀ i, LowRank (a i) (A i)) (hB : ∀ i, LowRank (a i) (B i)) :
     LowRank (∑ i, r i * ∏ j ∈ univ.erase i, a j)
       (piKronecker A - piKronecker B) := by
@@ -200,7 +207,7 @@ theorem piKronecker_lowRank_diff (h : ∀ i, LowRank (r i) (A i - B i))
   · rw [he]; exact hA j
   · rw [he]; exact hB j
 
-theorem piKronecker_lowRank_width (h : ∀ i, LowRank (r i) (A i - B i)) :
+theorem piKronecker_lowRank_width [∀ i, Fintype (n i)] (h : ∀ i, LowRank (r i) (A i - B i)) :
     LowRank (∑ i, r i * ∏ j ∈ univ.erase i, (Fintype.card (n j) : ℝ))
       (piKronecker A - piKronecker B) :=
   piKronecker_lowRank_diff h (fun _ => .width _) (fun _ => .width _)
@@ -396,34 +403,34 @@ end MatSmall
 
 namespace Near
 
-variable [Fintype n] {r s : ℝ} {C : Matrix m n K}
+variable {r s : ℝ} {C : Matrix m n K}
 
-theorem trans_ultra (h : Near r a A B) (h' : Near s a B C) : Near (r + s) a A C := by
+theorem trans_ultra [Finite n] (h : Near r a A B) (h' : Near s a B C) : Near (r + s) a A C := by
   obtain ⟨X, hX, e⟩ := h
   obtain ⟨Y, hY, f⟩ := h'
   exact ⟨_, hX.add hY, by
     rw [show A - C - (X + Y) = (A - B - X) + (B - C - Y) by abel]; exact e.add_ultra f⟩
 
-theorem sum_ultra [Fintype ι] {A B : ι → Matrix m n K} {r : ι → ℝ}
+theorem sum_ultra [Finite n] [Fintype ι] {A B : ι → Matrix m n K} {r : ι → ℝ}
     (h : ∀ i, Near (r i) a (A i) (B i)) :
     Near (∑ i, r i) a (∑ i, A i) (∑ i, B i) := by
   unfold Near at h
   choose X hX e using h
   exact ⟨_, LowRank.sum hX, by simpa only [Finset.sum_sub_distrib] using MatSmall.sum_ultra e⟩
 
-theorem mul_left_ultra [Fintype m] {L : Matrix p m K}
+theorem mul_left_ultra [Fintype m] [Finite n] {L : Matrix p m K}
     (h : Near r a A B) (hL : MatSmall b L) :
     Near r (b + a) (L * A) (L * B) := by
   obtain ⟨X, hX, e⟩ := h
   exact ⟨_, hX.mul_left L, by simpa only [Matrix.mul_sub] using hL.mul_ultra e⟩
 
-theorem mul_right_ultra [Fintype p] {R : Matrix n p K}
+theorem mul_right_ultra [Fintype n] [Finite p] {R : Matrix n p K}
     (h : Near r a A B) (hR : MatSmall b R) :
     Near r (a + b) (A * R) (B * R) := by
   obtain ⟨X, hX, e⟩ := h
   exact ⟨_, hX.mul_right R, by simpa only [Matrix.sub_mul] using e.mul_ultra hR⟩
 
-theorem mul_ultra [Fintype p] {C D : Matrix n p K} {c : ℝ}
+theorem mul_ultra [Fintype n] [Finite p] {C D : Matrix n p K} {c : ℝ}
     (h : Near r (a - c) A B) (h' : Near s (b - c) C D)
     (hA : MatSmall a A) (hC : MatSmall b C) (hc : 0 ≤ c) :
     Near (r + s) (a + b - c) (A * C) (B * D) := by
