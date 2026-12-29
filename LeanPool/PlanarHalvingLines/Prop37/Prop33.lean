@@ -42,23 +42,24 @@ theorem dcell_sN_link {π : Proc N Φ C} {T : Segments.FlagTree Φ} {θs : ℝ} 
 open Classical in
 theorem mass_atom_A33 (π : Proc N Φ C) (l : ℕ) (T : Segments.FlagTree Φ) (dep : C → ℕ) (lam0 : ℝ)
     (g : Φ) (s : Finset Φ) (hs : ∀ x ∈ s, π.hist l x = π.hist l g) :
-    Covariance.mass ((sdOf π l T dep lam0).σ (π.hist l g)) {f | f.1 ∈ s} =
+    Covariance.mass ((sdOf π l T dep lam0).σ (π.hist l g)) {f | f.val ∈ s} =
       (∑ x ∈ s, π.μ x) / hm π l g := by
   have key : ∀ f : (sdOf π l T dep lam0).Om (π.hist l g),
-      {f : (sdOf π l T dep lam0).Om (π.hist l g) | f.1 ∈ s}.indicator
+      {f : (sdOf π l T dep lam0).Om (π.hist l g) | f.val ∈ s}.indicator
         ((sdOf π l T dep lam0).σ (π.hist l g)) f =
-        if f.1 ∈ s then π.μ f.1 / hm π l g else 0 := by
+        if f.val ∈ s then π.μ f.val / hm π l g else 0 := by
     intro f
-    by_cases hf : f.1 ∈ s
+    by_cases hf : f.val ∈ s
     · rw [Set.indicator_of_mem
-        (show f ∈ {f : (sdOf π l T dep lam0).Om (π.hist l g) | f.1 ∈ s} from hf), ite_eq_left hf]
-      change π.μ f.1 / (sdOf π l T dep lam0).hm (π.hist l g) = π.μ f.1 / hm π l g
+        (show f ∈ {f : (sdOf π l T dep lam0).Om (π.hist l g) | f.val ∈ s} from hf), ite_eq_left hf]
+      change π.μ f.val / (sdOf π l T dep lam0).hm (π.hist l g) = π.μ f.val / hm π l g
       rw [hm_sdOf]
     · rw [Set.indicator_of_notMem
-        (show f ∉ {f : (sdOf π l T dep lam0).Om (π.hist l g) | f.1 ∈ s} from hf), ite_eq_right hf]
+        (show f ∉ {f : (sdOf π l T dep lam0).Om (π.hist l g) | f.val ∈ s} from hf), ite_eq_right hf]
   have e2 : ∑ x ∈ univ.filter (fun x => π.hist l x = π.hist l g),
       (if x ∈ s then π.μ x / hm π l g else 0) =
-      ∑ f : (sdOf π l T dep lam0).Om (π.hist l g), (if f.1 ∈ s then π.μ f.1 / hm π l g else 0) :=
+      ∑ f : (sdOf π l T dep lam0).Om (π.hist l g), (if f.val ∈ s then π.μ f.val / hm π l g else
+          0) :=
     Finset.sum_subtype (univ.filter (fun x => π.hist l x = π.hist l g))
       (fun x => by simp only [mem_filter, mem_univ, true_and]; exact Iff.rfl)
       (fun x => if x ∈ s then π.μ x / hm π l g else 0)
@@ -140,9 +141,9 @@ open Classical in
 theorem scell_A33 (π : Proc M.N M.Φ (ℕ × ℤ)) (hI : π.toInput = treeInput M σ) (l : ℕ) (g : M.Φ)
     (f : (sdOf π l M.flagTree Prod.fst σ.lam0).Om (π.hist l g)) (t : ℕ) :
     Prop71.scell ((sdOf π l M.flagTree Prod.fst σ.lam0).Sf (π.hist l g)) t f =
-      M.flagTree.key (dpt M σ l g + t) f.1 - 2 ^ t * (cF M σ l g).2 := by
-  have e : π.hist l f.1 = π.hist l g := f.2
-  change Covariance.dcell t (sN π l f.1 f.1) = _
+      M.flagTree.key (dpt M σ l g + t) f.val - 2 ^ t * (cF M σ l g).2 := by
+  have e : π.hist l f.val = π.hist l g := f.property
+  change Covariance.dcell t (sN π l f.val f.val) = _
   rw [sN_hist e, dcell_sN_A33 π hI]
 
 open Classical in
@@ -185,15 +186,16 @@ theorem good_A33 (π : Proc M.N M.Φ (ℕ × ℤ)) (hI : π.toInput = treeInput 
     rw [← hm_sdOf π l M.flagTree Prod.fst σ.lam0 g]
     exact (sdOf π l M.flagTree Prod.fst σ.lam0).hm_pos π.μ_pos g
   have hσ0 : ∀ f, 0 ≤ (sdOf π l M.flagTree Prod.fst σ.lam0).σ (π.hist l g) f := fun f =>
-    div_nonneg (π.μ_pos f.1).le ((sdOf π l M.flagTree Prod.fst σ.lam0).hm_pos π.μ_pos g).le
+    div_nonneg (π.μ_pos f.val).le ((sdOf π l M.flagTree Prod.fst σ.lam0).hm_pos π.μ_pos g).le
   have hs0 : ∀ t, Prop71.scell ((sdOf π l M.flagTree Prod.fst σ.lam0).Sf (π.hist l g)) t ⟨g, rfl⟩ =
       M.flagTree.key (dpt M σ l g + t) g - 2 ^ t * (cF M σ l g).2 := fun t =>
     scell_A33 π hI l g ⟨g, rfl⟩ t
   have hA : ∀ f' : (sdOf π l M.flagTree Prod.fst σ.lam0).Om (π.hist l g),
       ((sdOf π l M.flagTree Prod.fst σ.lam0).Pf (π.hist l g) f' =
-          (sdOf π l M.flagTree Prod.fst σ.lam0).Pf (π.hist l g) ⟨g, rfl⟩ ↔ M.pt f'.1 = M.pt g) := by
+          (sdOf π l M.flagTree Prod.fst σ.lam0).Pf (π.hist l g) ⟨g,
+              rfl⟩ ↔ M.pt f'.val = M.pt g) := by
     intro f'
-    change π.P f'.1 = π.P g ↔ _
+    change π.P f'.val = π.P g ↔ _
     rw [hP]
   have hcellH : ∀ x ∈ M.flagTree.cellP M.pt (dpt M σ l g + i) g, π.hist l x = π.hist l g := by
     intro x hx
@@ -204,18 +206,18 @@ theorem good_A33 (π : Proc M.N M.Φ (ℕ × ℤ)) (hI : π.toInput = treeInput 
           (sdOf π l M.flagTree Prod.fst σ.lam0).Pf (π.hist l g) ⟨g, rfl⟩ ∧
       Prop71.scell ((sdOf π l M.flagTree Prod.fst σ.lam0).Sf (π.hist l g)) i f' = Prop71.scell
           ((sdOf π l M.flagTree Prod.fst σ.lam0).Sf (π.hist l g)) i ⟨g, rfl⟩} =
-      {f' | f'.1 ∈ M.flagTree.cellP M.pt (dpt M σ l g + i) g} := by
+      {f' | f'.val ∈ M.flagTree.cellP M.pt (dpt M σ l g + i) g} := by
     ext f'
     simp only [Set.mem_ofPred_eq, Segments.FlagTree.mem_cellP]
     rw [scell_A33 π hI l g f' i, hs0 i, sub_left_inj, hA f']
   have hmc : Covariance.mass ((sdOf π l M.flagTree Prod.fst σ.lam0).σ
-      (π.hist l g)) {f' | f'.1 ∈ M.flagTree.cellP M.pt (dpt M σ l g + i) g} =
+      (π.hist l g)) {f' | f'.val ∈ M.flagTree.cellP M.pt (dpt M σ l g + i) g} =
       M.flagTree.cmP M.pt (dpt M σ l g + i) g / hm π l g := by
     rw [mass_atom_A33 π l M.flagTree Prod.fst σ.lam0 g _ hcellH]
     congr 1
     exact sum_congr rfl fun x _ => hμ x
   have hfine_eq : ∀ k : ℤ, Covariance.mass ((sdOf π l M.flagTree Prod.fst σ.lam0).σ (π.hist l g))
-      {f' | f'.1 ∈ (M.flagTree.cellP M.pt (dpt M σ l g + i) g).filter
+      {f' | f'.val ∈ (M.flagTree.cellP M.pt (dpt M σ l g + i) g).filter
         (fun ω' => M.flagTree.key (dpt M σ l g + i + 1 + σ.r0) ω' = k)} =
       M.flagTree.mass ((M.flagTree.cellP M.pt (dpt M σ l g + i) g).filter
         (fun ω' => M.flagTree.key (dpt M σ l g + i + 1 + σ.r0) ω' = k)) / hm π l g := by
@@ -224,7 +226,7 @@ theorem good_A33 (π : Proc M.N M.Φ (ℕ × ℤ)) (hI : π.toInput = treeInput 
     congr 1
     exact sum_congr rfl fun x _ => hμ x
   have hfine : ∀ k : ℤ, Covariance.mass ((sdOf π l M.flagTree Prod.fst σ.lam0).σ (π.hist l g))
-      {f' | f'.1 ∈ (M.flagTree.cellP M.pt (dpt M σ l g + i) g).filter
+      {f' | f'.val ∈ (M.flagTree.cellP M.pt (dpt M σ l g + i) g).filter
         (fun ω' => M.flagTree.key (dpt M σ l g + i + 1 + σ.r0) ω' = k)} ≤
       Covariance.mass ((sdOf π l M.flagTree Prod.fst σ.lam0).σ (π.hist l g))
         {f' | (sdOf π l M.flagTree Prod.fst σ.lam0).Pf (π.hist l g) f' =

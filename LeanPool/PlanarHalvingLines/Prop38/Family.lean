@@ -35,7 +35,7 @@ theorem flags_A {M : TreeModel} {σ : SegPar} {π : Proc M.N M.Φ (ℕ × ℤ)}
   intro g
   rcases π with ⟨I0, Pa, θ⟩
   obtain rfl : I0 = treeInput M σ := hI
-  exact ⟨g.1, g.2, rfl, rfl⟩
+  exact ⟨g.val, g.property, rfl, rfl⟩
 
 open Classical in
 theorem rpos_holds : RposStmt := by
@@ -43,7 +43,7 @@ theorem rpos_holds : RposStmt := by
   rcases π with ⟨I0, Pa, θ⟩
   obtain rfl : I0 = treeInput M σ := hI
   intro g I U hS hP
-  exact flag_r_pos M.F g.2 (subset_ocHull I hS) hP
+  exact flag_r_pos M.F g.property (subset_ocHull I hS) hP
 
 open Classical in
 theorem paths_holds : PathsStmt := by
@@ -70,8 +70,8 @@ private theorem sum_conditioned_subtype {N : ℕ} {Φ : Type} [Fintype Φ] {C : 
     [DecidableEq C] (π : Proc N Φ C) (l : ℕ) (g : Φ)
     (Fs : Finset Φ) (Q : Φ → Prop) [DecidablePred Q] :
     ∑ ω ∈ Fs with Q ω, condH π l g ω =
-      ∑ x : {ω // ω ∈ hAt π.model l g} with (x.1 ∈ Fs ∧ Q x.1),
-        π.μ x.1 / π.model.toFilt.am (3 * l) g := by
+      ∑ x : {ω // ω ∈ hAt π.model l g} with (x.val ∈ Fs ∧ Q x.val),
+        π.μ x.val / π.model.toFilt.am (3 * l) g := by
   refine Eq.trans ?_ (sum_sub_filter (hAt π.model l g) (fun ω => ω ∈ Fs ∧ Q ω)
     (fun ω => π.μ ω / π.model.toFilt.am (3 * l) g)).symm
   unfold condH
@@ -87,11 +87,11 @@ private theorem sum_conditioned_scale {N : ℕ} {Φ : Type} [Fintype Φ] {C : Ty
     (ham : 0 < π.model.toFilt.am (3 * l) g) (X : Φ → ℝ) :
     ∑ ω ∈ hAt π.model l g, π.model.μ ω * X ω =
       π.model.toFilt.am (3 * l) g *
-        ∑ x : {ω // ω ∈ hAt π.model l g}, π.μ x.1 / π.model.toFilt.am (3 * l) g * X x.1 := by
+        ∑ x : {ω // ω ∈ hAt π.model l g}, π.μ x.val / π.model.toFilt.am (3 * l) g * X x.val := by
   rw [Finset.mul_sum, ← Finset.sum_coe_sort (hAt π.model l g)]
   refine Finset.sum_congr rfl fun x _ => ?_
-  change π.μ x.1 * X x.1 = π.model.toFilt.am (3 * l) g *
-    (π.μ x.1 / π.model.toFilt.am (3 * l) g * X x.1)
+  change π.μ x.val * X x.val = π.model.toFilt.am (3 * l) g *
+    (π.μ x.val / π.model.toFilt.am (3 * l) g * X x.val)
   field_simp
 
 open Classical in
@@ -146,26 +146,27 @@ theorem hypL62_of_flags_oc {p : ℝ} (hp : 1 < p) (h4 : Lemma62.Hyp_eq2_1 p) (h5
   have hks : ∀ ω ∈ hAt π.model l g, π.sc (π.cOf l ω) ∈ ks := fun ω hω =>
     Finset.mem_image_of_mem _ (Finset.mem_image_of_mem _ hω)
   let Φ' := {ω // ω ∈ hAt π.model l g}
-  let cell : Φ' → Fin ks.card := fun x => eo.symm ⟨π.sc (π.cOf l x.1), hks x.1 x.2⟩
+  let cell : Φ' → Fin ks.card := fun x => eo.symm ⟨π.sc (π.cOf l x.val), hks x.val x.property⟩
   have hcJ : ∀ J : Fin ks.card, ∃ c ∈ cs, π.sc c = (eo J : ℝ) := fun J =>
-    Finset.mem_image.1 (eo J).2
+    Finset.mem_image.1 (eo J).property
   choose cJ hcJm hcJs using hcJ
   let Jc : Fin ks.card → Set ℝ := fun J => π.Icell (cJ J)
-  have hcell_c : ∀ x : Φ', cJ (cell x) = π.cOf l x.1 := by
+  have hcell_c : ∀ x : Φ', cJ (cell x) = π.cOf l x.val := by
     intro x
-    apply hscinj _ (hcJm _) _ (Finset.mem_image_of_mem _ x.2)
+    apply hscinj _ (hcJm _) _ (Finset.mem_image_of_mem _ x.property)
     rw [hcJs]
-    change ((eo (eo.symm ⟨π.sc (π.cOf l x.1), hks x.1 x.2⟩) : {x // x ∈ ks}) : ℝ) = _
+    change ((eo (eo.symm ⟨π.sc (π.cOf l x.val), hks x.val x.property⟩) : {x // x ∈ ks}) : ℝ) = _
     rw [OrderIso.apply_symm_apply]
-  have hcell_iff : ∀ x y : Φ', cell y = cell x ↔ π.cOf l y.1 = π.cOf l x.1 := by
+  have hcell_iff : ∀ x y : Φ', cell y = cell x ↔ π.cOf l y.val = π.cOf l x.val := by
     intro x y
     constructor
     · intro h
       rw [← hcell_c x, ← hcell_c y, h]
     · intro h
-      change eo.symm ⟨π.sc (π.cOf l y.1), hks y.1 y.2⟩ = eo.symm ⟨π.sc (π.cOf l x.1), hks x.1 x.2⟩
+      change eo.symm ⟨π.sc (π.cOf l y.val), hks y.val y.property⟩ = eo.symm ⟨π.sc (π.cOf l x.val),
+          hks x.val x.property⟩
       congr 1
-      exact Subtype.ext (show π.sc (π.cOf l y.1) = π.sc (π.cOf l x.1) by rw [h])
+      exact Subtype.ext (show π.sc (π.cOf l y.val) = π.sc (π.cOf l x.val) by rw [h])
   have hord : ∀ J J' : Fin ks.card, J < J' → ∀ s ∈ Jc J, ∀ s' ∈ Jc J', s < s' := by
     intro J J' h
     have h1 : (eo J : ℝ) < eo J' := Subtype.coe_lt_coe.2 (eo.strictMono h)
@@ -186,19 +187,19 @@ theorem hypL62_of_flags_oc {p : ℝ} (hp : 1 < p) (h4 : Lemma62.Hyp_eq2_1 p) (h5
     apply Subtype.ext
     change π.sc (π.cOf l ω) = (eo J : ℝ)
     rw [hc, hcJs]
-  have hflJ : ∀ x : Φ', F.flagSlope (fl x.1) ∈ Jc (cell x) := by
+  have hflJ : ∀ x : Φ', F.flagSlope (fl x.val) ∈ Jc (cell x) := by
     intro x
-    change F.flagSlope (fl x.1) ∈ π.Icell (cJ (cell x))
+    change F.flagSlope (fl x.val) ∈ π.Icell (cJ (cell x))
     rw [hcell_c, ← hflS]
-    exact hH.mem_cell (l + 1) x.1
-  have hflU : ∀ x : Φ', (fl x.1).2 ∈ Usp (π.hist l g).2 := by
+    exact hH.mem_cell (l + 1) x.val
+  have hflU : ∀ x : Φ', (fl x.val).2 ∈ Usp (π.hist l g).2 := by
     intro x
-    rw [← hflP, ← hmemH.1 x.2]
-    exact (Proc.hist_props hH l x.1).2.1
-  let ν : Φ' → ℝ := fun x => π.μ x.1 / π.model.toFilt.am (3 * l) g
-  have hν0 : ∀ x, 0 ≤ ν x := fun x => div_nonneg (π.μ_pos x.1).le ham.le
+    rw [← hflP, ← hmemH.1 x.property]
+    exact (Proc.hist_props hH l x.val).2.1
+  let ν : Φ' → ℝ := fun x => π.μ x.val / π.model.toFilt.am (3 * l) g
+  have hν0 : ∀ x, 0 ≤ ν x := fun x => div_nonneg (π.μ_pos x.val).le ham.le
   have hν1 : ∑ x, ν x = 1 := by
-    change ∑ x : Φ', π.μ x.1 / π.model.toFilt.am (3 * l) g = 1
+    change ∑ x : Φ', π.μ x.val / π.model.toFilt.am (3 * l) g = 1
     rw [Finset.sum_coe_sort (hAt π.model l g) (fun ω => π.μ ω / π.model.toFilt.am (3 * l) g),
       ← Finset.sum_div, hsumH, div_self ham.ne']
   have hz_eq : ∀ ω, Yof π x0 y0 ω = F.aS (fl ω) - F.flagSlope (fl ω) * x0 + y0 := by
@@ -206,38 +207,39 @@ theorem hypL62_of_flags_oc {p : ℝ} (hp : 1 < p) (h4 : Lemma62.Hyp_eq2_1 p) (h5
     unfold Yof Flags.FlagSetup.aS
     rw [hflS ω, hflP ω, hx, hy]
   obtain ⟨hDz, hDα, hDb⟩ := hD
-  let Fs' : Finset Φ' := univ.filter (fun x => x.1 ∈ Fs)
-  have hz' : ∀ x ∈ Fs', F.aS (fl x.1) - F.flagSlope (fl x.1) * x0 + y0 ≠ 0 := by
+  let Fs' : Finset Φ' := univ.filter (fun x => x.val ∈ Fs)
+  have hz' : ∀ x ∈ Fs', F.aS (fl x.val) - F.flagSlope (fl x.val) * x0 + y0 ≠ 0 := by
     intro x hx'
     rw [← hz_eq]
-    exact hDz x.1 (Finset.mem_filter.1 hx').2
+    exact hDz x.val (Finset.mem_filter.1 hx').2
   have hα' : α ≤ ∑ x ∈ Fs', ν x := by
     have h := sum_conditioned_subtype π l g Fs (fun _ => True)
     rw [Finset.filter_true_of_mem (fun _ _ => trivial)] at h
     simpa only [and_true, ν, Fs'] using hDα.trans_eq h
-  have hdyadicRange' : ∀ (pos : Bool) (i : ℤ), ∑ x ∈ Fs' with SDyadicRange pos i (F.aS (fl x.1) -
-      F.flagSlope (fl x.1) * x0 + y0), ν x ≤ (2 : ℝ) ^ (-u0) := by
+  have hdyadicRange' : ∀ (pos : Bool) (i : ℤ), ∑ x ∈ Fs' with SDyadicRange pos i (F.aS (fl x.val) -
+      F.flagSlope (fl x.val) * x0 + y0), ν x ≤ (2 : ℝ) ^ (-u0) := by
     intro pos i
     have h := sum_conditioned_subtype π l g Fs (fun ω => SDyadicRange pos i (Yof π x0 y0 ω))
     simpa only [Fs', Finset.filter_filter, hz_eq, ν, and_comm] using h.symm.le.trans (hDb pos i)
-  have ham_x : ∀ x : Φ', π.model.toFilt.am (3 * l) x.1 = π.model.toFilt.am (3 * l) g := by
+  have ham_x : ∀ x : Φ', π.model.toFilt.am (3 * l) x.val = π.model.toFilt.am (3 * l) g := by
     intro x
-    exact π.model.toFilt.am_congr (3 * l) ((mem_hAt π.model).1 x.2)
-  have ham1 : ∀ x : Φ', π.model.toFilt.am (3 * l + 1) x.1 =
-      ∑ ω ∈ hAt π.model l g with π.cOf l ω = π.cOf l x.1, π.μ ω := by
+    exact π.model.toFilt.am_congr (3 * l) ((mem_hAt π.model).1 x.property)
+  have ham1 : ∀ x : Φ', π.model.toFilt.am (3 * l + 1) x.val =
+      ∑ ω ∈ hAt π.model l g with π.cOf l ω = π.cOf l x.val, π.μ ω := by
     intro x
     unfold Filt.am atomMass massOf
     refine Finset.sum_congr ?_ fun _ _ => rfl
     ext ω
     rw [Finset.mem_filter, Finset.mem_filter, hmemH]
     simp only [Finset.mem_univ, true_and]
-    rw [show π.model.obs (3 * l + 1) ω = π.model.obs (3 * l + 1) x.1 ↔
-      π.hist l ω = π.hist l x.1 ∧ π.cOf l ω = π.cOf l x.1 from π.obs31_eq l ω x.1, hmemH.1 x.2]
-  have hprc : ∀ x : Φ', ∑ y with cell y = cell x, ν y = π.model.toFilt.cond (3 * l) x.1 := by
+    rw [show π.model.obs (3 * l + 1) ω = π.model.obs (3 * l + 1) x.val ↔
+      π.hist l ω = π.hist l x.val ∧ π.cOf l ω =
+          π.cOf l x.val from π.obs31_eq l ω x.val, hmemH.1 x.property]
+  have hprc : ∀ x : Φ', ∑ y with cell y = cell x, ν y = π.model.toFilt.cond (3 * l) x.val := by
     intro x
-    have e1 : ∑ y with cell y = cell x, ν y = ∑ y : Φ' with π.cOf l y.1 = π.cOf l x.1, ν y :=
+    have e1 : ∑ y with cell y = cell x, ν y = ∑ y : Φ' with π.cOf l y.val = π.cOf l x.val, ν y :=
       Finset.sum_congr (Finset.filter_congr fun y _ => hcell_iff x y) fun _ _ => rfl
-    have e2 := sum_sub_filter (hAt π.model l g) (fun ω => π.cOf l ω = π.cOf l x.1)
+    have e2 := sum_sub_filter (hAt π.model l g) (fun ω => π.cOf l ω = π.cOf l x.val)
       (fun ω => π.μ ω / π.model.toFilt.am (3 * l) g)
     rw [e1]
     refine e2.trans ?_
@@ -247,7 +249,7 @@ theorem hypL62_of_flags_oc {p : ℝ} (hp : 1 < p) (h4 : Lemma62.Hyp_eq2_1 p) (h5
       (∑ x with cell x = J, ν x) ≤ α / 4 := by
     rw [sum_fiber_filter cell ν (fun J => (2 : ℝ) ^ (-(c2 * u0)) < ∑ x with cell x = J, ν x)]
     have e1 : ∑ x with (2 : ℝ) ^ (-(c2 * u0)) < ∑ y with cell y = cell x, ν y, ν x =
-        ∑ x : Φ' with (2 : ℝ) ^ (-(c2 * u0)) < π.model.toFilt.cond (3 * l) x.1, ν x :=
+        ∑ x : Φ' with (2 : ℝ) ^ (-(c2 * u0)) < π.model.toFilt.cond (3 * l) x.val, ν x :=
       Finset.sum_congr (Finset.filter_congr fun x _ => by rw [hprc x]) fun _ _ => rfl
     have e2 := sum_sub_filter (hAt π.model l g) (fun ω => (2 : ℝ) ^ (-(c2 * u0)) <
       π.model.toFilt.cond (3 * l) ω) (fun ω => π.μ ω / π.model.toFilt.am (3 * l) g)
@@ -255,12 +257,12 @@ theorem hypL62_of_flags_oc {p : ℝ} (hp : 1 < p) (h4 : Lemma62.Hyp_eq2_1 p) (h5
     refine (e2.trans (Finset.sum_div _ _ _).symm).le.trans ?_
     rw [div_le_iff₀ ham]
     exact h57
-  have key := hK u0 hu0 F (π.Icell (π.hist l g).1) (Usp (π.hist l g).2) Jc ν (fun x => fl x.1)
+  have key := hK u0 hu0 F (π.Icell (π.hist l g).1) (Usp (π.hist l g).2) Jc ν (fun x => fl x.val)
     cell Fs' x0 y0 (by unfold Proc.Icell; exact Set.ordConnected_Ico) (fun J => by
       change (π.Icell (cJ J)).OrdConnected
       unfold Proc.Icell
       exact Set.ordConnected_Ico)
-    hJI hord (fun x => hflm x.1) hflJ hflU hcellJ hν0 hν1 hz' hα' hdyadicRange' h57'
+    hJI hord (fun x => hflm x.val) hflJ hflU hcellJ hν0 hν1 hz' hα' hdyadicRange' h57'
   have hfib : ∀ h : Fin ks.card → ℝ,
       ∑ J, (∑ x with cell x = J, ν x) * h J = ∑ x, ν x * h (cell x) := by
     intro h
@@ -270,18 +272,18 @@ theorem hypL62_of_flags_oc {p : ℝ} (hp : 1 < p) (h4 : Lemma62.Hyp_eq2_1 p) (h5
     refine Finset.sum_congr rfl fun x hx => ?_
     rw [(Finset.mem_filter.1 hx).2]
   have hlhs : ∑ J, (∑ x with cell x = J, ν x) * (-Real.logb 2 (∑ x with cell x = J, ν x)) =
-      ∑ x : Φ', ν x * π.model.tl l x.1 := by
+      ∑ x : Φ', ν x * π.model.tl l x.val := by
     rw [hfib (fun J => -Real.logb 2 (∑ x with cell x = J, ν x))]
     refine Finset.sum_congr rfl fun x _ => ?_
     change ν x * -Real.logb 2 (∑ y with cell y = cell x, ν y) =
-      ν x * -Real.logb 2 (π.model.toFilt.cond (3 * l) x.1)
+      ν x * -Real.logb 2 (π.model.toFilt.cond (3 * l) x.val)
     rw [hprc x]
   have hrhs : ∑ J, (∑ x with cell x = J, ν x) * Real.logb 2 (F.r (π.Icell (π.hist l g).1) (Usp
       (π.hist l g).2) / F.r (Jc J) (Usp (π.hist l g).2)) = ∑ x : Φ', ν x * Real.logb 2 (π.rr (3 *
-      l) x.1 / π.rr (3 * l + 1) x.1) := by
+      l) x.val / π.rr (3 * l + 1) x.val) := by
     rw [hfib]
     refine Finset.sum_congr rfl fun x _ => ?_
-    rw [π.rr_three, π.rr_three1, hmemH.1 x.2, hr, hr]
+    rw [π.rr_three, π.rr_three1, hmemH.1 x.property, hr, hr]
     change ν x * Real.logb 2 (F.r (π.Icell (π.hist l g).1) (Usp (π.hist l g).2) /
         F.r (π.Icell (cJ (cell x))) (Usp (π.hist l g).2)) = _
     rw [hcell_c]

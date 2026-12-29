@@ -116,14 +116,14 @@ theorem card_transpositionSlopes_le (ε : ℝ) (hε : 0 < ε) :
         (by rw [h, show σ + δ - σ = δ by ring, abs_of_pos hδ])
   set n' := Q.card with hn'
   let e := Q.orderIsoOfFin hn'.symm
-  let s : Fin n' → ℝ := fun t => (e t).1
+  let s : Fin n' → ℝ := fun t => (e t).val
   have hs : StrictMono s := fun t t' h => Subtype.coe_lt_coe.mpr (e.strictMono h)
-  have hsQ : ∀ t, s t ∈ Q := fun t => (e t).2
+  have hsQ : ∀ t, s t ∈ Q := fun t => (e t).property
   have hsgen : ∀ t, C.Generic (s t) := fun t => hQgen _ (hsQ t)
   let idx : ∀ z ∈ Q, Fin n' := fun z hz => e.symm ⟨z, hz⟩
   have hsidx : ∀ z (hz : z ∈ Q), s (idx z hz) = z := by
     intro z hz
-    change (e (e.symm ⟨z, hz⟩)).1 = z
+    change (e (e.symm ⟨z, hz⟩)).val = z
     rw [e.apply_symm_apply]
   choose θ hθ using fun t => exists_threshold C (a + 1) (s t)
   let T : TSys (Fin N) n' := ⟨C.x, C.y, fun _ => 1, s, θ⟩
@@ -247,7 +247,7 @@ theorem card_transpositionSlopes_le (ε : ℝ) (hε : 0 < ε) :
     omega
   have hin : TSys.Inside I t₀ t₁ := fun j =>
     ⟨by change 0 ≤ ((lo j : Fin n') : ℕ); omega,
-      by change ((hi j : Fin n') : ℕ) ≤ n' - 1; have := (hi j).2; omega⟩
+      by change ((hi j : Fin n') : ℕ) ≤ n' - 1; have := (hi j).isLt; omega⟩
   have hbig := hsh T hv hrat hrank I h01 hin (2 * (r : ℝ)) hact_le
   have hlow : (m : ℝ) ≤ ∑ j, T.act (I.t₀ j) (I.t₁ j) ^ (1 + ε) := by
     calc (m : ℝ) = ∑ _j : Fin m, (1 : ℝ) := by simp

@@ -389,8 +389,8 @@ theorem horizontal_bounds_inst (hd : dExp < 1) (hnextS : NextSegStmt) (hrposS : 
     hq' herr
   have hup := Prop37.prop3_7_final M σ Pa (ks Pa κx) Jt n hA1 hδK0 hR hCc1 (n := n) (J := Jt)
     le_rfl le_rfl hJt (fun ω l g => hdep ω _ l g) 2 hκx0 hκx1 hoK hα0 hα1 hg10 hLam hδν hΛ₀Λ hΛ hP
-    hCB H Rd hRr hCs hDselCs hrest (W := W) (Ncal := M.L2 / σ.K) rfl hNcal0 hnCs (by rw [ks_two];
-    push_cast; exact hu1) hu2 hu3 hu4 hu5 hu6
+    hCB H Rd hRr hCs hDselCs hrest (W := W) (Ncal := M.L2 / σ.K) rfl hNcal0 hnCs
+    (by rw [ks_two]; push_cast; exact hu1) hu2 hu3 hu4 hu5 hu6
   exact ⟨hW0, ((sub_le_sub_left hsmall _).trans hlow).trans hup⟩
 
 end Prop38
