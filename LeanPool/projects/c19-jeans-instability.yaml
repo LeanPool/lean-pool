@@ -1,0 +1,51 @@
+slug: c19-jeans-instability
+title: Density instability and the cold-wave Jeans cutoff on a cubic lattice
+summary: >-
+  One occupied orbit of the exact centered two-field cubic-lattice update
+  supports a growing long-wave density tangent and a bounded short-wave tangent.
+  Both density responses are derivatives of freely evolved native histories.
+  A polynomial characterizes the real growing branch, and exact centered roots
+  approach the cold coherent-wave Jeans dispersion in the resolved-axis limit.
+branch: mathematical physics
+entry_module: LeanPool.C19JeansInstability
+authors:
+- G. D. Partin
+source:
+  title: LeanJeansDerivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanJeansDerivation
+  github_repo: gpartin/LeanJeansDerivation
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: >-
+  G. D. Partin directed the choice and scope of the investigation.
+  AI assistants wrote the Lean implementation and downstream port.
+main_declarations:
+- C19Jeans.native_jeans_pair
+- C19Jeans.unstable_below_unique_cutoff
+- C19Jeans.resolved_occupied_roots_close
+- C19Jeans.standard_wave_form
+main_results:
+- declaration: C19Jeans.native_jeans_pair
+  informal: One exact orbit on a periodic twelve-cube side supports two distinct
+    density responses. The longer ripple grows and the shorter ripple oscillates.
+- declaration: C19Jeans.unstable_below_unique_cutoff
+  informal: Below the unique positive cutoff a positive real temporal root exists.
+    This is a criterion for the real growing branch.
+- declaration: C19Jeans.resolved_occupied_roots_close
+  informal: For every nonzero resolved axis wave number, bare centered roots enter
+    every prescribed neighborhood of the cold-wave limit at small enough occupation.
+- declaration: C19Jeans.standard_wave_form
+  informal: The resolved squared frequency is quartic in wave number with a
+    negative constant term.
+tags:
+- mathematical-physics
+- continuum-limit
+- difference-equations
+- spectral-theory
+msc:
+- 37M05
+- 39A30
+- 35Q55
