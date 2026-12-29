@@ -45,8 +45,8 @@ theorem exists_integral_relation_from_presentation {J K : Type*} [Fintype J]
     rw [Finset.sum_comm]
     apply Finset.sum_congr rfl
     intro i _
-    simp only [F, Matrix.mulVecLin_apply, Matrix.mulVec, dotProduct, ← Finset.sum_smul, Aq,
-      Matrix.map_apply, mul_comm]
+    simp only [F, Matrix.toLin'_apply', Matrix.mulVecLin_apply, Matrix.mulVec, dotProduct,
+      ← Finset.sum_smul, Aq, Matrix.map_apply, mul_comm]
     rfl
   have hker : E.ker = F.ker := by
     apply Submodule.ext
