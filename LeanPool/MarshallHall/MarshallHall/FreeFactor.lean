@@ -225,7 +225,7 @@ theorem repr_subsetBasisHom {X K : Type u} [Group K]
       _ = (FreeGroup.map (fun y : Y => (y : X)) x) *
           (FreeGroup.map (fun y : Y => (y : X)) y) := congrArg₂ (fun a b => a * b) ihx ihy
       _ = FreeGroup.map (fun y : Y => (y : X)) (x * y) :=
-        (FreeGroup.map_mul (fun y : Y => (y : X)) x y).symm
+        (map_mul (FreeGroup.map fun y : Y => (y : X)) x y).symm
 
 theorem repr_subsetBasisEquiv {X K : Type u} [Group K]
     (B : FreeGroupBasis X K) (Y : Set X) (h : generatedByBasis B Y) :
