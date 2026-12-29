@@ -141,7 +141,7 @@ private theorem residue_finrank_le_of_dominating_valuation
         rw [hψcoe]
         rw [← IsScalarTower.algebraMap_apply K A E]
         exact (hscalar c).symm }
-  have hker : m.asIdeal = RingHom.ker θ := by
+  have hker : m.asIdeal = RingHom.ker (θ : A →+* IsLocalRing.ResidueField R) := by
     ext a
     rw [RingHom.mem_ker]
     change a ∈ m.asIdeal ↔ IsLocalRing.residue R (ψ a) = 0
@@ -219,7 +219,7 @@ def squareExtensionPointMaximalIdeal
   let : Finite R := inferInstance
   let : IsDomain R := inferInstance
   let : Field R := IsField.toField (Finite.isField_of_domain R)
-  refine ⟨RingHom.ker φ, ?_⟩
+  refine ⟨RingHom.ker (φ : PlaneCurveCoordinateRing f →+* SquareExtension K p), ?_⟩
   rw [← AlgHom.ker_rangeRestrict φ]
   exact RingHom.ker_isMaximal_of_surjective φ.rangeRestrict.toRingHom
     φ.rangeRestrict_surjective
@@ -230,7 +230,8 @@ theorem squareExtensionPointMaximalIdeal_asIdeal
     (f : MvPolynomial (Fin 2) K)
     (z : SquareExtensionAffinePoint K p f) :
     (squareExtensionPointMaximalIdeal K p f z).asIdeal =
-      RingHom.ker (squareExtensionPointEval K p f z) := by
+      RingHom.ker (squareExtensionPointEval K p f z :
+        PlaneCurveCoordinateRing f →+* SquareExtension K p) := by
   simp [squareExtensionPointMaximalIdeal]
 
 /-- Closed affine centres arising from quadratic-extension points. -/
@@ -285,7 +286,8 @@ def squareExtensionFiberResidueAlgHom
   let φ := squareExtensionPointEval K p f z.val
   have hm : squareExtensionPointMaximalIdeal K p f z.val = m.val :=
     congrArg Subtype.val z.property
-  have hker : m.val.asIdeal = RingHom.ker φ := by
+  have hker : m.val.asIdeal =
+      RingHom.ker (φ : PlaneCurveCoordinateRing f →+* SquareExtension K p) := by
     rw [← hm]
     exact squareExtensionPointMaximalIdeal_asIdeal K p f z.val
   apply Ideal.ResidueField.liftₐ m.val.asIdeal φ hker.le

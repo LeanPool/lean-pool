@@ -108,6 +108,7 @@ theorem functionFieldNormalClosureConstantRestriction_surjective [Finite K] :
   let : Fintype K := Fintype.ofFinite K
   let N := FunctionFieldNormalClosure K L
   let C := FunctionFieldNormalClosureConstantField K L
+  let : Algebra K C := SubalgebraClass.toAlgebra (FunctionFieldNormalClosureConstantField K L)
   let rho := functionFieldNormalClosureConstantRestriction K L
   suffices hfixed : IntermediateField.fixedField rho.range =
       (⊥ : IntermediateField K C) from

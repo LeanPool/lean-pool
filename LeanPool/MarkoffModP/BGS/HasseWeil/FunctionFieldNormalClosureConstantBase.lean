@@ -106,6 +106,9 @@ noncomputable instance functionFieldNormalClosure_isGalois_over_constantBase :
 
 section Extension
 
+-- Find the scalar action of the kernel fixed field through its algebra structure first.
+attribute [local instance high] Algebra.toSMul
+
 variable (S : Type*) [Field S]
   [Algebra (FunctionFieldNormalClosureConstantField K L) S]
   [FiniteDimensional (FunctionFieldNormalClosureConstantField K L) S]
