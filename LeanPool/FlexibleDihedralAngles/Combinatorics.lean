@@ -1044,7 +1044,8 @@ section ModifiedSteffen
   modSteffenEdgeData.map fun p ↦ (p.1, p.2.1)
 
 /-- The $14$ triangular faces of the modified Steffen polyhedron $\mathscr{M}$ on `Fin 9`
-(`0 = T₁, 1 = T₂, 2 = T₃, 3 = T₄, 4 = C₂, 5 = A₂, 6 = B₁, 7 = Ā₂, 8 = B̄₁`). -/
+(`0 = T₁, 1 = T₂, 2 = T₃, 3 = T₄, 4 = C₂, 5 = A₂, 6 = B₁`,
+7 = $\overline{A}_2$, 8 = $\overline{B}_1$). -/
 @[expose] def modSteffenTriangles : Finset (Finset (Fin 9)) :=
   listToTris modSteffenTriList
 /-- The $21$ edges of the modified Steffen polyhedron $\mathscr{M}$ on `Fin 9`. -/

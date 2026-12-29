@@ -171,7 +171,8 @@ private lemma steffenRotL_verts :
    by ext i; fin_cases i <;> simp [steffenC2_def]⟩
 
 /-- Canonical $9$-vertex coordinate map of the unmodified Steffen polyhedron $\mathscr{S}$:
-`0 = T₁`, `1 = T₂`, `2 = T₃`, `3 = T₄`, `4 = C₂`, `5 = A₂`, `6 = B₁`, `7 = Ā₂`, `8 = B̄₁`. -/
+`0 = T₁`, `1 = T₂`, `2 = T₃`, `3 = T₄`, `4 = C₂`, `5 = A₂`, `6 = B₁`,
+7 = $\overline{A}_2$, 8 = $\overline{B}_1$. -/
 noncomputable def steffenPos : Fin 9 → EuclideanSpace ℝ (Fin 3)
   | 0 => steffenT1 | 1 => steffenT2 | 2 => steffenT3 | 3 => steffenT4 | 4 => steffenC2
   | 5 => steffenA2 | 6 => steffenB1 | 7 => steffenA2b | 8 => steffenB1b
