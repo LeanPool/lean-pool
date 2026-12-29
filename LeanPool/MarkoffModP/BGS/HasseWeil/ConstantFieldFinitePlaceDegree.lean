@@ -128,8 +128,8 @@ def finitePlaceResidueFieldBaseChangeAlgEquiv
     (by
       change Q.asIdeal =
         (Q.asIdeal.comap
-          (ratFuncFiniteIntegralClosureRingEquiv K E L hcomm).symm).comap
-            (ratFuncFiniteIntegralClosureRingEquiv K E L hcomm)
+          (ratFuncFiniteIntegralClosureRingEquiv K E L hcomm).symm.toRingHom).comap
+            (ratFuncFiniteIntegralClosureRingEquiv K E L hcomm).toRingHom
       exact (Ideal.comap_of_equiv
         (ratFuncFiniteIntegralClosureRingEquiv K E L hcomm)).symm)
 
