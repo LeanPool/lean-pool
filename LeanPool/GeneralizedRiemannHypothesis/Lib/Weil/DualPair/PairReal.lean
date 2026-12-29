@@ -94,6 +94,12 @@ lemma realPairWeil_polyVector (hx : ∀ w, ↑(x w) ∈ blockDiagAlg s) (hy : �
     simp only [← e, isUnit_iff_ne_zero, ne_eq, GeneralLinearGroup.det_ne_zero, not_false_eq_true,
       mul_nonsing_inv, one_mulVec, mul_eq_mul_right_iff, Complex.exp_ne_zero, or_false]
     convert! (map_aeval ..).symm
+    · rename_i v
+      have constants : (eval (holCoord (realSigns E (homSigns s s')) v)).comp
+          (algebraMap ℂ (MvPolynomial (NumberField.InfinitePlace E × n' × n) ℂ)) =
+          RingHom.id ℂ := by ext <;> simp [algebraMap_eq]
+      rw [constants]
+      rfl
     nth_rw 1 [holCoord_eq, e]; norm_cast
   · simp only [pairSign, one_mul, mul_eq_one_iff_eq_inv, Int.units_inv_eq_self, pairHomInf, pairHom,
       MonoidHom.coe_comp, Function.comp_apply, val_blockU_apply_coe, MonoidHom.pi_apply,
@@ -110,7 +116,7 @@ lemma realPairWeil_polyVector (hx : ∀ w, ↑(x w) ∈ blockDiagAlg s) (hy : �
       RingHomCompTriple.comp_apply,
       RingHom.id_apply, ← map_inv, Prod.inv_mk, Pi.inv_apply, InvMemClass.coe_inv, coe_units_inv,
       inv_inv_of_invertible,
-      holCoord_eq, apply_ite, map_sum, eval₂Hom_smul, eval₂Hom_X', smul_eq_mul]
+      holCoord_eq, apply_ite, map_sum, smul_eval, eval_X]
     split <;> grind [mul_eq_zero, mem_blockDiagAlg, → blockDiagAlg.inv_mem]
   · simp only [det_eq_prod_principalMinor, UnitsInt.univ, mem_singleton, units_ne_neg_self,
       not_false_eq_true,

@@ -40,7 +40,8 @@ lemma grunwald [NumberField.IsTotallyComplex E] {p S} (hp : p.Prime) (hS : Set.F
     chebotarev (.sdiff Fact.out (isClosed_setOf_smul _ (· = _))) (Set.not_subset.1 fun h ↦
     ((pow_mem_range_pow_of_coprime (.of_dvd_left (by grw [finrank_fixedFieldOf, index_ker,
     card_subgroup_dvd_card, Nat.card_units]) (by simp [hp.one_le])) _).1
-    ⟨Algebra.norm E (⟨_, (h ·.2)⟩ : fixedFieldOf (cycCharMod Ω p).ker), (map_pow ..).symm.trans
+    ⟨Algebra.norm E (⟨_, (h ·.property)⟩ : fixedFieldOf (cycCharMod Ω p).ker),
+        (map_pow ..).symm.trans
     ((congrArg _ (by bound)).trans (Algebra.norm_algebraMap q.val.out.val.val))⟩).elim
     fun z e ↦ q.property ((Units.ofPow _ z hp.ne_zero e ^ p).ext e ▸ by simp [t])) f
   let R q := (powMonoidHom p).range.comap (ideleAt (v q))

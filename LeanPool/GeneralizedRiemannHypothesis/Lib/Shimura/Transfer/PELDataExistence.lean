@@ -103,7 +103,7 @@ lemma exists_test_function {w₀ w₁ J χ π} {φ : W} (h₂ : φ ∈ levelSpac
   have C : Commute (b₀ * c) _ := Subtype.ext (Commute.span_left (Set.forall_mem_image.2 fun _ h ↦
     .span_right (by simp (maxDischargeDepth := 3) [commute_conjAtSplit h, commute_scalar_GL]) _ u₁)
     _ o)
-  have d := spanOn.mul (D'' := {g | ∃ s, StrictMono (v <| s · |>.1) ∧
+  have d := spanOn.mul (D'' := {g | ∃ s, StrictMono (v <| s · |>.val) ∧
     ∃ k l : proIwahori, dualComponent _ g = k.val * diagGL s * l.val}) u₁ o
     (fun | _, ⟨j, rfl⟩, g, p => ⟨(.mk0 N (mod_cast n) * t ·), by
        simpa [StrictMono, _root_.pos_iff_ne_zero, n], j, 1, by
@@ -448,7 +448,7 @@ lemma exists_pel n {d E} [Field E] [NumberField E] [IsCMField E] [HasQuadSubfiel
     (coprime_of_no_prime_ge fun P c l o ↦ ?_).sup_eq, v, mt v.ext n, by
     simpa [← e] using! And.intro (H (w.below _)) hb⟩
   simp only [Submodule.span_singleton_le_iff_mem, span_insert, o.mul_le, sup_le_iff] at c l
-  exact l.elim (hw <| w.isMaximal.eq_of_le o.1 · ▸ c) fun ⟨_, h⟩ ↦ h' ⟨P, o, (h0 <| ·.le c)⟩
+  exact l.elim (hw <| w.isMaximal.eq_of_le o.ne_top' · ▸ c) fun ⟨_, h⟩ ↦ h' ⟨P, o, (h0 <| ·.le c)⟩
     (((H _).2 (by simpa)).resolve_left (IsPrime.notMem_of_isCoprime_of_mem t hb <|
     · ▸ by simpa [ha] using! h)) c⟩) (by use {v₀ := mk σ, mk_Φ := ?_, Φ v := (ite (v.embedding.comp
     i = σ.comp i ↔ v ≠ mk σ) star id v.embedding)} <;> dsimp +instances <;> grind [mk_embedding,

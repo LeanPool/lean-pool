@@ -157,7 +157,7 @@ lemma IsBijOnCompletion.of_dvd_sub_of_pow_dvd {C} [CommRing C] [Algebra S C] (κ
   ∀ y, ∃ x, ↑p ∣ y - κ x) (k : ∀
   n x, (p : C) ^ n ∣ κ x → (p : B) ^ n ∣ x) : IsBijOnCompletion p κ.toLinearMap := by
   use fun _ _ e ↦ AdicCompletion.ext fun n ↦ Injective.of_ker
-    (κ.toLinearMap.reduceModIdeal (span {(p : S)} ^ n)) ?_ (congrArg (·.1 n) e),
+    (κ.toLinearMap.reduceModIdeal (span {(p : S)} ^ n)) ?_ (congrArg (·.val n) e),
     map_surjective_of_mkQ_comp_surjective ?_ <;> rintro ⟨⟩ <;> simp_all [quot_mk_eq_mk,
     Submodule.Quotient.eq, span_singleton_pow, mem_span_singleton, dvd_sub_comm]
 
@@ -198,12 +198,13 @@ lemma FP.isBijective_of_isReductionMod {Θ : C ⥤ CommAlg W} (hN : FP N) (hW : 
   ∀ A, IsCompleteTorsionFree (X.obj A)) (hj : ∀ A {Y : Type} [AddCommGroup Y] (q : _ →+ Y),
   IsReductionMod p q → IsReductionMod p (q ∘ j.app A)) : (ofModuleHom _ j).IsBijective (𝟙 N) := by
   let q := (asModules X).whiskerLeft ({app _ := ↟(Submodule.mkQ _)} :
-    𝟭 _ ⟶ .mk _ (ofHom <| QuotSMulTop.map ↑p ·.1))
+    𝟭 _ ⟶ .mk _ (ofHom <| QuotSMulTop.map ↑p ·.hom'))
   have E {A} : IsReductionMod p (q A).hom'.toAddMonoidHom := ⟨Quot.exists_rep, by
     simpa [← Nat.cast_smul_eq_nsmul S] using! exact_lsmul_mkQ_smul_top _ _⟩
   use .of_mod (q := coeffMap (j ≫ q)) (q' := coeffMap q) (modShortExact_of_isReductionMod fun A ↦
     ⟨fun _ _ e ↦ (hΘ A).isSMulRegular_natCast.lTensor S (mod_cast e), hj A _ E⟩)
-    (modShortExact_of_isReductionMod (⟨hX · |>.1, E⟩)) rfl (.congr (.ofBijective _ (hN ..)) <| by
+    (modShortExact_of_isReductionMod (⟨hX · |>.regular,
+        E⟩)) rfl (.congr (.ofBijective _ (hN ..)) <| by
     simpa using IsDerivedComplete.baseChange h (.cohomology (hΘ · |>.isDerivedComplete) ..)
       hW.isDerivedComplete (mod_cast hS.isDerivedComplete) <| hf · ·)
     (.cohomology (hX · |>.isDerivedComplete) _) (IsCohomEquiv.of_isIso _).bij
@@ -217,7 +218,7 @@ def algCompletion.of : 𝟭 _ ⟶ algCompletion S p :=
 
 /-- The functor sending an S-module to its p-adic completion. -/
 def moduleCompletion : ModuleCat S ⥤ ModuleCat S :=
-  .mk _ (ofHom <| .restrictScalars _ <| map (span {↑p}) ·.1)
+  .mk _ (ofHom <| .restrictScalars _ <| map (span {↑p}) ·.hom')
 
 instance : (moduleCompletion S p).Additive := ⟨hom_ext (map_ext'' _ rfl)⟩
 
@@ -271,7 +272,7 @@ lemma isPeriodRingPair_OC : IsPeriodRingPair p OC ℂ_[p] := ⟨⟨.of_ne_zero N
 two tests into products. -/
 lemma hasPartitions_periodAlg (θ : asModules (tilt ⋙ periodAlg S) ⋙ tensorWith K K ≅ Ψ) :
   HasPartitions ringFunctor (moduleCoeff Ψ) := by
-  let e {R : Type} : WittVector p R ≃ (ℕ → R) :=
+  let e {R : Type} [CommRing R] : WittVector p R ≃ (ℕ → R) :=
     ⟨WittVector.coeff, WittVector.mk p, fun _ ↦ rfl, fun _ ↦ rfl⟩
   let θ := Functor.isoWhiskerRight
     ((_ ⋙ _ ⋙ algBaseChange S).isoWhiskerLeft (moduleCompletionIso ..)) _ ≪≫ θ
@@ -305,12 +306,12 @@ abbrev underlyingSet := forget (CommAlg OC) ⋙ uliftFunctor
 /-- The functor on O_C-algebras times Bℕ sending A to the characters ℚ≥0 → A; the map (f, k)
 applies f, then multiplies by the k-th power of a ↦ (ε^a)^♯. -/
 def rootSystems : TimesBNat (CommAlg OC) ⥤ Type 1 := by refine ⟨(ULift <| _ →* ·.1), fun f ↦
-  ↾(⟨((algebraMap ..).1.comp (untilt.comp epsNonneg) * ·)^[f.2.toAdd] <|
-      .comp f.1.hom ·.1⟩),
+  ↾(⟨((algebraMap ..).toMonoidHom.comp (untilt.comp epsNonneg) * ·)^[f.2.toAdd] <|
+      .comp f.1.hom ·.down⟩),
   ?_, ?_⟩ <;> intros <;> ext <;> simp [id_as_one, comp_as_mul, @toAdd_mul ℕ, pow_add]; ring
 
 /-- The natural map, on O_C-algebras times Bℕ, sending a character ℚ≥0 → A to its value at 1. -/
-def rootSystems.atOne : rootSystems ⟶ fst _ ⋙ underlyingSet := ⟨fun _ ↦ ↾(⟨·.1 (.ofAdd 1)⟩), by
+def rootSystems.atOne : rootSystems ⟶ fst _ ⋙ underlyingSet := ⟨fun _ ↦ ↾(⟨·.down (.ofAdd 1)⟩), by
   intros
   ext
   simp only [Functor.comp_obj, uliftFunctor_obj, rootSystems, prod_Hom, RingHom.toMonoidHom_eq_coe,

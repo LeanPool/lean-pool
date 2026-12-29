@@ -72,7 +72,7 @@ forms. -/
 lemma Space.IsForm.mem_rapidFunctions (h : V.IsForm e F) : F ∈ V.rapidFunctions :=
     ⟨h.toIsAutomorphic,
         (⟨_, exists_norm_mul_height_pow_le he _ · |>.choose_spec h h.exists_level.choose_spec
-  h.2.choose_spec⟩)⟩
+  h.bounded.choose_spec⟩)⟩
 
 /-- If e is a cusp kernel on G_∞ and K is an open subgroup of G_f, the forms of type e fixed by
 K make up a finite-dimensional complex vector space. -/
@@ -82,7 +82,7 @@ lemma Space.finite_levelSpace : Module.Finite ℂ (levelSpace (V.formRep e) K) :
   mem_interior_iff_mem_nhds.2 (eventually_norm_realConv_sub_le K
   he.toIsIdempotentKernel.integrable one_half_pos)⟩).elim fun t ht ↦
   .of_injective (.domRestrict (.domRestrict (.funLeft _ _
-  (·.1⁻¹ : t → _)) _) _) (.of_ker _ fun ⟨⟨F, y⟩, k⟩ h ↦ have k := mem_levelSpace_formRep_iff.1 k
+  (·.val⁻¹ : t → _)) _) _) (.of_ker _ fun ⟨⟨F, y⟩, k⟩ h ↦ have k := mem_levelSpace_formRep_iff.1 k
   by congr; simpa [funext_iff] using le_of_halving y.bounded.choose_spec le_rfl fun M _ b g ↦
     or_not.imp_right fun _ ↦ have ⟨_, _, m⟩ := hC g (by nlinarith [d y k b g, V.height_pos g])
     have ⟨a, ha, m⟩ := mem_iUnion₂.1 (ht m)
@@ -100,7 +100,7 @@ lemma Space.isForm_realConv : V.IsAutomorphic F → (∀ g, Integrable fun x ↦
     AECover.integral_tendsto_of_countably_generated (l := .atTop) ⟨.of_forall (by aesop), m ·⟩ (ht
     _))) (.of_forall fun t ↦ exists_form_eq_realConv K ⟨c.stronglyMeasurable.indicator
     (c.norm.measurable (measurableSet_Iic (a := t))), |t|, ?_⟩ ?_ ?_ he.toIsIdempotentKernel)).elim
-        (·.1.2 |> ·.subst)
+        (·.val.property |> ·.subst)
     <;> simp +contextual [realConv, indicator, *, apply_ite, ← integral_indicator]; grind)
 
 omit he

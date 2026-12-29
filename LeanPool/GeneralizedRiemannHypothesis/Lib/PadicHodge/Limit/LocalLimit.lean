@@ -58,7 +58,7 @@ private def WeightedTraceLimit {ℓ} [ThePrime ℓ] {G m I : Type} [Group G] [Fi
     (a : ∀ η, ι η → PadicAlgCl ℓ) (ρ : ∀ η, ι η → PadicRep G ℓ)
     (b : PadicAlgCl ℓ) (c : ∀ η, ι η → PadicAlgCl ℓ) : Prop :=
   TendstoUniformly (fun η g ↦ ∑ x, (a * c) η x * ((ρ η x).rep g).val.trace)
-    ((b * ·.1.trace) ∘ r) F
+    ((b * ·.val.trace) ∘ r) F
 
 private lemma weightedTraceLimit_groupRing {ℓ} [ThePrime ℓ] {G m I : Type} [Group G] [Fintype m]
     {r : G →* GL m (PadicAlgCl ℓ)} {ι : I → Type} [∀ η, Fintype (ι η)]
@@ -101,7 +101,8 @@ lemma local_clauses_of_trace_limit {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E m I : 
   r) R {R' J} {ι : I → Type} [∀ η, Fintype (ι η)] F [NeBot F] (a J' : ∀ _ _, _) (ρ : ∀ η, ι η →
   PadicRep _ ℓ) (hc : ∀ η i, Continuous (ρ η i).rep) (hU : ∀ η i, IsGoodAt (ρ η i).rep A) (hJ :
   ∀ η i, JumpsRelAt (ρ η i).rep A R' (J' η i)) (hS : Finite I ∨ ∀ η i, HasJumpsAt (ρ η i).rep A J)
-  (T : TendstoUniformly (fun η g ↦ ∑ i, a η i * ((ρ η i).rep g).val.trace) (r · |>.1.trace) F) (h' :
+  (T : TendstoUniformly (fun η g ↦ ∑ i, a η i * ((ρ η i).rep g).val.trace) (r · |>.val.trace) F)
+      (h' :
   ∀ τ u (x : ∀ _ _, ℕ) (n : ℕ), (∀ η i, R' ((J' η i τ).count u) (x η i)) → F.Tendsto (fun η ↦ ∑ i,
   a η i * x η i) (nhds n) → R ((J τ).count u) n) : IsGoodAt r A ∧ JumpsRelAt r A R J ∧
   ∀ ⦃s N P⦄ ⦃Q : ∀ _ _, _⦄, natDegree P < N → (∀ η i, natDegree (Q η i) < N ∧ PolyKillsAt
@@ -109,7 +110,7 @@ lemma local_clauses_of_trace_limit {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E m I : 
   ((ρ η i).rep g).val.trace) (fun g ↦ P.coeff l * (r g).val.trace) F) → PolyKillsAt r A s P := by
   classical
   let W b c := TendstoUniformly (fun η g ↦ ∑ x, (a * c) η x * ((ρ η x).rep g).val.trace)
-    ((b * ·.1.trace) ∘ r) F
+    ((b * ·.val.trace) ∘ r) F
   obtain ⟨⟨t₀⟩, T : W 1 1⟩ := F.nonempty_of_neBot, by simpa [W]
   have B {b c} (H : W b c) η hη := weightedTraceLimit_groupRing H (ε := η) hη
   have Z S {b c : ℕ → _} (H : ∀ {l}, W (b l) (c l)) (y : ∀ _ _, _)
@@ -139,7 +140,8 @@ lemma local_clauses_of_trace_limit {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E m I : 
       (ρ := actionRep _ (L η) (.domRestrict ((lift _ _ _).symm (q η)) _)).rec fun _ h ↦ (finite_Icc
       ..).subset (h · ∘ mt fun e o γ ↦ jump_eq_zero_iff.2 fun f a ↦ f.ext fun v ↦ (congrArg f (by
       simp [asSemilinear])).trans congr($(jump_eq_zero_iff.1 e _
-      (pull (asSemilinear (applyVec (u _ o)) (v, γ)) (by simp [hu, asSemilinear]) ⟨_, a⟩).2) 1))
+      (pull (asSemilinear (applyVec (u _ o)) (v, γ)) (by simp [hu, asSemilinear]) ⟨_,
+          a⟩).property) 1))
     have ⟨d, hd⟩ := ((hS.elim (fun _ ↦ .all b) fun H ↦ ((b t₀).and (∑ τ, J
       τ).finite_toSet.compl_mem_cofinite).mono fun k h η ↦ (·.rec (h.1 none) fun x γ ↦ by
       simp at h; erw [← H η x (hg γ)]; simp [*])).image Int.natAbs).bddAbove

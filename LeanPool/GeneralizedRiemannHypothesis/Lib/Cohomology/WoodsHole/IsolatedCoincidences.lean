@@ -51,13 +51,14 @@ lemma exists_isCoincidenceSet [IsAlgClosed k] [hX : IsSepFunctor X] (h : ∀ x,
   obtain ⟨i, ⟨φ : (a i).R ⟶ K⟩, (rfl : W.map φ (a i).point = x)⟩ :=
     ha K hK x coincident
   have : IsDomain K := hK.isDomain
-  have : (RingHom.ker φ.hom).IsPrime := RingHom.ker_isPrime φ.hom
-  obtain ⟨p, minimal, belowKer⟩ := exists_minimalPrimes_le ((hJ (a i).point K φ).mp coincident)
+  have : (RingHom.ker φ.hom.toRingHom).IsPrime := RingHom.ker_isPrime φ.hom.toRingHom
+  obtain ⟨p, minimal, belowKer⟩ := exists_minimalPrimes_le (J := RingHom.ker φ.hom.toRingHom)
+    ((hJ (a i).point K φ).mp coincident)
   have tangent (v : (a i).R →ₐ[k] k[ε]) (_ : ∀ r, (v r).fst = o minimal.isPrime.ne_top' r)
       (hv : J (a i).point ≤ RingHom.ker v.toRingHom) (r : (a i).R) : (v r).snd = 0 := by
     have constantTangent := (a i).eq_comp_of_map_point_eq _
       (h _ ((hJ (a i).point _ (ofHom v)).mpr hv))
-    exact congr(($constantTangent r).2)
+    exact congr(($constantTangent r).snd)
   obtain ⟨b, hb, nonzero⟩ := exists_mem_colon_of_tangent (k := k) rfl
     (minimal.le.trans (j minimal.isPrime.ne_top')) tangent
   have kerLe : RingHom.ker (o minimal.isPrime.ne_top').toRingHom ≤ p := fun r hr ↦
@@ -101,7 +102,7 @@ lemma IsTangentPoly.hasJacobianRatio {X} {c u : W ⟶ restrictAlg E k ⋙ X} {w 
   c d t (P.eval t / P.eval 1) w) ∧ ∀ v, W.map fst v = w → ConstIfCoincident u c v := by
   obtain ⟨_, v, T, hT, ⟨⟩, h, hu, p⟩ := hP
   obtain ⟨⟨S, ⟨⟩⟩, V, _⟩ := (⟨(1 - T).equivOfDetNeZero (by grind [one_smul]), by simp⟩ : T ∈ range
-    (1 - ·.1)),
+    (1 - ·.toLinearMap)),
     EtaleChart.tangent_mem_range_of_jet _ hT v (hW.exists_chart _ (Field.toIsField k) _).choose_spec
         h.of_comp
   use fun t A hw ↦ ?_, (V · · |>.elim fun | φ, rfl, e => ((by simpa using h (e.trans (hu φ)).symm)
