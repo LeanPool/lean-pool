@@ -299,6 +299,7 @@ jobs:
       # the PR head, which may predate that action. Workflow Lint keeps the
       # two identical.
       - name: Free runner disk space
+        id: disk-preparation
         env:
           LEAN_POOL_CLEANUP_PATHS: |-
             /usr/share/dotnet
@@ -324,12 +325,20 @@ jobs:
             /opt/pipx
             /home/runner/.rustup
         run: |
-          docker system prune --all --force > /dev/null &
-          printf '%s\n' /usr/local/lib/android/sdk/* "$LEAN_POOL_CLEANUP_PATHS" \
-            | sudo xargs -d '\n' -r -n 1 -P 0 rm -rf --
-          sudo rm -rf /usr/local/lib/android
-          wait
-          df -h /
+          status="$RUNNER_TEMP/disk-cleanup.status"
+          rm -f -- "$status"
+          (
+            set -euo pipefail
+            trap 'printf "%s\n" "$?" > "$status.tmp"; mv -- "$status.tmp" "$status"' EXIT
+            docker system prune --all --force > /dev/null &
+            docker_pid=$!
+            printf '%s\n' /usr/local/lib/android/sdk/* "$LEAN_POOL_CLEANUP_PATHS" \
+              | sudo xargs -d '\n' -r -n 1 -P 0 rm -rf --
+            sudo rm -rf /usr/local/lib/android
+            wait "$docker_pid"
+            df -h /
+            echo "Disk cleanup finished after $SECONDS seconds."
+          ) > "$RUNNER_TEMP/disk-cleanup.log" 2>&1 < /dev/null &
 
       # Inline copy of the same action's second step, for the same reason.
       - name: Keep .lake on a compressed filesystem
@@ -359,6 +368,24 @@ jobs:
           key: LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ needs.plan.outputs.head_sha }}
           restore-keys: |
             LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+
+      - name: Check disk cleanup
+        if: ${{ !cancelled() && steps.disk-preparation.outcome == 'success' }}
+        run: |
+          status="$RUNNER_TEMP/disk-cleanup.status"
+          deadline=$((SECONDS + 300))
+          while [ ! -s "$status" ] && [ "$SECONDS" -lt "$deadline" ]; do
+            sleep 1
+          done
+          log="$RUNNER_TEMP/disk-cleanup.log"
+          if [ -f "$log" ]; then
+            cat "$log"
+          fi
+          if [ -s "$status" ] && [ "$(cat "$status")" = 0 ]; then
+            exit 0
+          fi
+          echo "::error::Runner disk cleanup failed or did not finish within five minutes."
+          exit 1
 
       - name: Restore Lean dependencies
         id: dependency-cache
@@ -481,6 +508,7 @@ jobs:
       # the PR head, which may predate that action. Workflow Lint keeps the
       # two identical.
       - name: Free runner disk space
+        id: disk-preparation
         env:
           LEAN_POOL_CLEANUP_PATHS: |-
             /usr/share/dotnet
@@ -506,12 +534,20 @@ jobs:
             /opt/pipx
             /home/runner/.rustup
         run: |
-          docker system prune --all --force > /dev/null &
-          printf '%s\n' /usr/local/lib/android/sdk/* "$LEAN_POOL_CLEANUP_PATHS" \
-            | sudo xargs -d '\n' -r -n 1 -P 0 rm -rf --
-          sudo rm -rf /usr/local/lib/android
-          wait
-          df -h /
+          status="$RUNNER_TEMP/disk-cleanup.status"
+          rm -f -- "$status"
+          (
+            set -euo pipefail
+            trap 'printf "%s\n" "$?" > "$status.tmp"; mv -- "$status.tmp" "$status"' EXIT
+            docker system prune --all --force > /dev/null &
+            docker_pid=$!
+            printf '%s\n' /usr/local/lib/android/sdk/* "$LEAN_POOL_CLEANUP_PATHS" \
+              | sudo xargs -d '\n' -r -n 1 -P 0 rm -rf --
+            sudo rm -rf /usr/local/lib/android
+            wait "$docker_pid"
+            df -h /
+            echo "Disk cleanup finished after $SECONDS seconds."
+          ) > "$RUNNER_TEMP/disk-cleanup.log" 2>&1 < /dev/null &
 
       # Inline copy of the same action's second step, for the same reason.
       - name: Keep .lake on a compressed filesystem
@@ -541,6 +577,24 @@ jobs:
           key: LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ needs.plan.outputs.head_sha }}
           restore-keys: |
             LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+
+      - name: Check disk cleanup
+        if: ${{ !cancelled() && steps.disk-preparation.outcome == 'success' }}
+        run: |
+          status="$RUNNER_TEMP/disk-cleanup.status"
+          deadline=$((SECONDS + 300))
+          while [ ! -s "$status" ] && [ "$SECONDS" -lt "$deadline" ]; do
+            sleep 1
+          done
+          log="$RUNNER_TEMP/disk-cleanup.log"
+          if [ -f "$log" ]; then
+            cat "$log"
+          fi
+          if [ -s "$status" ] && [ "$(cat "$status")" = 0 ]; then
+            exit 0
+          fi
+          echo "::error::Runner disk cleanup failed or did not finish within five minutes."
+          exit 1
 
       - name: Restore Lean dependencies
         id: dependency-cache

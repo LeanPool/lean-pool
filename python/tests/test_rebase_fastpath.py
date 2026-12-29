@@ -7,6 +7,7 @@ import json
 import subprocess
 import tarfile
 import zipfile
+from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
@@ -34,6 +35,38 @@ def _commit(root: Path, message: str) -> str:
     _run(root, "add", ".")
     _run(root, "commit", "-qm", message)
     return _git(root, "rev-parse", "HEAD")
+
+
+def test_project_build_files_never_walks_other_projects(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Walking the whole pool's build to keep one project took over a minute."""
+    kept = {
+        ".lake/build/ir/LeanPool/B.setup.json",
+        ".lake/build/ir/LeanPool/B/Deep/File.c",
+        ".lake/build/lib/lean/LeanPool/B.olean",
+        ".lake/build/lib/lean/LeanPool/B/File.olean",
+    }
+    others = {
+        ".lake/build/ir/LeanPool/A/File.c",
+        ".lake/build/lib/lean/LeanPool/BB.olean",
+        ".lake/build/lib/lean/LeanPool/BB/File.olean",
+    }
+    for name in kept | others:
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(name)
+    walked = []
+    walk = Path.rglob
+
+    def record(self: Path, pattern: str) -> Iterator[Path]:
+        walked.append(self.relative_to(tmp_path / ".lake/build").as_posix())
+        return walk(self, pattern)
+
+    monkeypatch.setattr(Path, "rglob", record)
+    files = rebase_fastpath.project_build_files(tmp_path, {"B"})
+    assert {path.relative_to(tmp_path).as_posix() for path in files} == kept
+    assert walked == ["ir/LeanPool/B", "lib/lean/LeanPool/B"]
 
 
 @pytest.fixture
