@@ -90,7 +90,7 @@ omit [Fintype n] in
 lemma IsProfiniteRing.of_addEquiv_pi [Finite n] (o : IsProfiniteRing R) (b : B ≃+ (n → R)) :
     IsProfiniteRing B := by
   let := Fintype.ofFinite n
-  refine of_retract (R := n → R) ?_ b b.symm b.1.3
+  refine of_retract (R := n → R) ?_ b b.symm b.toEquiv.left_inv
   intro x
   choose L _ using forall_existsUnique_iff.1 (o <| swap x ·)
   simp_all [pi_dvd_iff, @forall_comm _ n, ← funext_iff]
@@ -100,7 +100,7 @@ subring fixed by σ is profinite. -/
 lemma IsProfiniteRing.eqLocus (o : IsProfiniteRing R) : IsTameAtLevel σ p 0 →
   IsProfiniteRing (σ.eqLocus 1) := fun ⟨_, ⟨e, _⟩, h, _⟩ ↦
   o.of_retract (.mk' (↑) (by simp)) (.mk' (fun x ↦ ⟨_, fixed_sum σ (σ^[·] (e * x)) congr($h _)⟩)
-  (by simp [mul_add])) (by simp_all [iterate_fixed ·.2, ← sum_mul])
+  (by simp [mul_add])) (by simp_all [iterate_fixed ·.property, ← sum_mul])
 
 namespace IsTameAtLevel
 
@@ -144,7 +144,7 @@ lemma exists_smul_mem_span_fixedPoints (hτ : ∀ v, τ^[p] v = v) P [i : IsPrim
   refine ⟨_, ?_, fun v ↦ ((∑ z ∈ range p, (LinearMap.proj z).smulRight (τ^[z] v)).map_span_le ..).2
     ?_ ⟨_, (adjoin_eq_span ..).le (prod_mem (by aesop) : ∏ x ∈ Ioo 0 p, ((σ ^ x) (u x) • 1 - (σ ^ ·
     <| u x)) ∈ adjoin R (RingHom.pi (σ ^ ·)).range), (LinearMap.sum_apply ..).trans (sum_eq_single 0
-    (by simp_all [prod_eq_zero (i := ·), zero_lt_iff]) ?_)⟩⟩
+    (by simp_all [prod_eq_zero (i := ·), pos_iff_ne_zero]) ?_)⟩⟩
   · simp_all only [IsTameAtLevel, RingHom.coe_pow, RingHom.ext_iff, RingHom.coe_one, id_eq,
       Set.mem_Ioo, and_imp, LinearMap.coe_proj, Function.eval, Finset.prod_apply, Pi.sub_apply,
       Pi.smul_apply, Pi.one_apply, smul_eq_mul, mul_one, iterate_zero, i.prod_mem_iff, mem_Ioo,
@@ -167,8 +167,9 @@ invertible k ≡ 1 mod m.
 Known result: Hilbert 90 for GL_n and norm surjectivity on units, cyclic action, congruence
 level. -/
 lemma hilbert90_gl (h : IsArtinianRing R ∨ IsProfiniteRing R) (c : GL n R) {Y} (hY :
-  c.1 = 1 + m • Y)
-  (hc : twistedNorm (.map σ) p c = 1) : ∃ k : GL n R, ∃ W, c * k.1.map σ = k ∧ k.1 = 1 + m • W := by
+  c.val = 1 + m • Y)
+  (hc : twistedNorm (.map σ) p c = 1) : ∃ k : GL n R, ∃ W, c * k.val.map σ = k ∧ k.val = 1 +
+      m • W := by
   wlog f : IsArtinianRing R
   · choose Λ H _ T using t.exists_algHom_of_finite_quotients (by lia); choose k W a b using fun N ↦
       this (T N) (by tauto) (.map
@@ -176,7 +177,7 @@ lemma hilbert90_gl (h : IsArtinianRing R ∨ IsProfiniteRing R) (c : GL n R) {Y}
     let L := Λ.mapMatrix.comp (piAlgEquiv (n := n) R).symm.toAlgHom
     exact ⟨(piUnits.symm k).map L, _, by convert ← map_mul L .. ▸ congrArg L (funext
       a) <;> bound [Λ.2], by simpa using! congrArg L (funext b : _ = 1 + m • W)⟩
-  let τ := .mulLeft R c.1 ∘ₛₗ σ.toSemilinearMap.mapMatrix
+  let τ := .mulLeft R c.val ∘ₛₗ σ.toSemilinearMap.mapMatrix
   have ⟨_, ⟨e, w, trace_eq⟩, hσ, _, _⟩ := t
   choose hτ _ using fun i v ↦
     (by induction i with simp_all [τ, ↓twistedNorm_succ', twistedNorm, ↓iterate_succ', map_add] :
@@ -199,13 +200,13 @@ lemma hilbert90_gl (h : IsArtinianRing R ∨ IsProfiniteRing R) (c : GL n R) {Y}
   choose _ _ G E using Submodule.mem_span_set'.1 (E 1)
   apply mt congr($Eᵀ.det ∈ M).mp (by simp_all [← eq_zero_iff_mem])
   erw [transpose_sum, det, sum_fn, MultilinearMap.map_sum]
-  refine sum_mem fun _ _ ↦ (det_mul_column ..).symm.subst (M.2 _ (by_contra ((fun v (o : τ
+  refine sum_mem fun _ _ ↦ (det_mul_column ..).symm.subst (M.smul_mem' _ (by_contra ((fun v (o : τ
     v = v) (j : vᵀ.det ∉ M) ↦ @hmax (g - N • (g - v)) ⟨by
       rw [map_sub, LinearMap.map_smulₛₗ, map_sub, hg, o]
       erw [isFixedPt_norm hσ],
     _, by rw [hW, k, mul_smul, smul_sub m, add_sub]⟩ (fun ⟨m, _⟩ j ↦ have := (by
     simpa [by simpa [pow_succ, mt eq_zero_iff_mem.1 j] using congr(mk m $e)] using map_dvd (mk m)
-      D); ?_) ⟨M, i⟩ ?_ H) _ (ext (congrFun₂ (G _).2 · ·))))) <;>
+      D); ?_) ⟨M, i⟩ ?_ H) _ (ext (congrFun₂ (G _).property · ·))))) <;>
     simpa [← eq_zero_iff_mem, RingHom.map_det, g.map_sub, this] using j
 
 include h in
@@ -229,7 +230,7 @@ lemma exists_norm (h : Finite R ∨ IsProfiniteRing R) (hu : IsUnit x) (hf : σ 
     refine ⟨(piUnits.symm z).map Λ, ?_, ?_, ?_⟩
     · simpa [map_sub, MulEquiv.piUnits] using D d
     · simpa [map_sub, MulEquiv.piUnits] using D d'
-    · simpa [← H.iterate_right .., ← prod_fn] using! congr(Λ $(funext e)).trans (Λ.2 x)
+    · simpa [← H.iterate_right .., ← prod_fn] using! congr(Λ $(funext e)).trans (Λ.commutes' x)
   let H := ofDiv {x : Rˣ | m ∣ x - 1} ⟨1, by simp⟩ fun x h y k ↦ by
     simpa [sub_mul] using! (h.sub k).mul_right ↑y⁻¹
   let s i : H →* H := (Units.map ↑(σ ^ i)).restrict fun _ ↦
@@ -237,9 +238,10 @@ lemma exists_norm (h : Finite R ∨ IsProfiniteRing R) (hu : IsUnit x) (hf : σ 
   choose z hz using (eq_of_le_of_card_ge (fun | _, ⟨z, rfl⟩ => div_eq_one.2 (by
     ext; simpa using! (isFixedPt_norm t.2.2.1).symm)) (index_ker ((range p).prod s) ▸
     index_range (f := s 0 / s 1).ge.trans (index_antitone fun c hc ↦ (t.hilbert90_unit (by tauto)
-    (by simp) c.2 (by simpa using! congr($hc.1.1))).elim fun a e ↦ ⟨⟨a, e.1⟩, div_eq_of_eq_mul''
+    (by simp) c.property (by simpa using! congr($hc.val.val))).elim fun a e ↦ ⟨⟨a,
+        e.1⟩, div_eq_of_eq_mul''
     (by ext; tauto)⟩))).ge (x := ⟨hu.unit, h₁⟩) (div_eq_one.2 (by ext; tauto))
-  use z, z.2, z⁻¹.2, by simpa using! congr($hz.1.1)
+  use z, z.property, z⁻¹.property, by simpa using! congr($hz.val.val)
 
 end IsTameAtLevel
 

@@ -1763,34 +1763,27 @@ private theorem gerver_tail_contact_faces (K : SpecialCapSpace) (B D : ConvexBod
     rwa [hcast _ _ (show Real.pi / 2 + Real.pi = 3 * Real.pi / 2 by ring)] at h
   exact ⟨hDface, hBface, hDend, hBstart, hDstart, hBend, hDouter, hBouter⟩
 
-theorem gerver_tailGeometry (K : SpecialCapSpace) (B D : ConvexBody Point)
-    (hK : (K.val.val : Set Point) = capOfSofa paperGerverSofa (Real.pi / 2))
-    (hB : (B : Set Point) = (canonicalTailSets K).1)
-    (hD : (D : Set Point) = (canonicalTailSets K).2) :
-    (∀ t ∈ Set.Ioo (gerverStageTimes 0) (gerverStageTimes 2),
-      edgeVertices D ((3 * Real.pi / 2 + t : ℝ) : Real.Angle) =
-        (paperGerverContacts t 3, paperGerverContacts t 3)) ∧
-    (∀ t ∈ Set.Ioo (gerverStageTimes 3) (gerverStageTimes 5),
-      edgeVertices B ((Real.pi + t : ℝ) : Real.Angle) =
-        (paperGerverContacts t 1, paperGerverContacts t 1)) ∧
-    (distinguishedCapSides K.val).2.corner = paperGerverContacts (gerverStageTimes 2) 3 ∧
-    (rightLeftTailArcs B D).2.endPoint = paperGerverContacts (gerverStageTimes 2) 3 ∧
-    edgeVertices D ((3 * Real.pi / 2 + gerverStageTimes 2 : ℝ) : Real.Angle) =
-      (paperGerverContacts (gerverStageTimes 2) 3, paperGerverContacts (gerverStageTimes 2) 3) ∧
-    ParametrizesDirectedArc (fun t ↦ paperGerverContacts t 3)
-      (gerverStageTimes 0) (gerverStageTimes 2) (rightLeftTailArcs B D).2 ∧
-    (distinguishedCapSides K.val).1.corner = paperGerverContacts (gerverStageTimes 3) 1 ∧
-    (rightLeftTailArcs B D).1.startPoint = paperGerverContacts (gerverStageTimes 3) 1 ∧
-    edgeVertices B ((Real.pi + gerverStageTimes 3 : ℝ) : Real.Angle) =
-      (paperGerverContacts (gerverStageTimes 3) 1, paperGerverContacts (gerverStageTimes 3) 1) ∧
-    ParametrizesDirectedArc (fun t ↦ paperGerverContacts t 1)
-      (gerverStageTimes 3) (gerverStageTimes 5) (rightLeftTailArcs B D).1 ∧
-    (∀ t ∈ Set.Icc (gerverStageTimes 0) (gerverStageTimes 2),
-      supportValue K.val.val ((Real.pi / 2 + t : ℝ) : Real.Angle) +
-        supportValue D ((3 * Real.pi / 2 + t : ℝ) : Real.Angle) = 1) ∧
-    (∀ t ∈ Set.Icc (gerverStageTimes 3) (gerverStageTimes 5),
-      supportValue K.val.val (t : Real.Angle) +
-        supportValue B ((Real.pi + t : ℝ) : Real.Angle) = 1) := by
+theorem gerver_tailGeometry (K : SpecialCapSpace) (B D : ConvexBody Point) (hK : (K.val.val : Set
+    Point) = capOfSofa paperGerverSofa (Real.pi / 2)) (hB : (B : Set Point) = (canonicalTailSets
+    K).1) (hD : (D : Set Point) = (canonicalTailSets K).2) : (∀ t ∈ Set.Ioo (gerverStageTimes 0)
+    (gerverStageTimes 2), edgeVertices D ((3 * Real.pi / 2 + t : ℝ) : Real.Angle) =
+    (paperGerverContacts t 3, paperGerverContacts t 3)) ∧ (∀ t ∈ Set.Ioo (gerverStageTimes 3)
+    (gerverStageTimes 5), edgeVertices B ((Real.pi + t : ℝ) : Real.Angle) = (paperGerverContacts t
+    1, paperGerverContacts t 1)) ∧ (distinguishedCapSides K.val).2.corner = paperGerverContacts
+    (gerverStageTimes 2) 3 ∧ (rightLeftTailArcs B D).2.endPoint = paperGerverContacts
+    (gerverStageTimes 2) 3 ∧ edgeVertices D ((3 * Real.pi / 2 + gerverStageTimes 2 : ℝ) :
+    Real.Angle) = (paperGerverContacts (gerverStageTimes 2) 3, paperGerverContacts
+    (gerverStageTimes 2) 3) ∧ ParametrizesDirectedArc (fun t ↦ paperGerverContacts t 3)
+    (gerverStageTimes 0) (gerverStageTimes 2) (rightLeftTailArcs B D).2 ∧ (distinguishedCapSides
+    K.val).1.corner = paperGerverContacts (gerverStageTimes 3) 1 ∧ (rightLeftTailArcs B
+    D).1.startPoint = paperGerverContacts (gerverStageTimes 3) 1 ∧ edgeVertices B ((Real.pi +
+    gerverStageTimes 3 : ℝ) : Real.Angle) = (paperGerverContacts (gerverStageTimes 3) 1,
+    paperGerverContacts (gerverStageTimes 3) 1) ∧ ParametrizesDirectedArc (fun t ↦
+    paperGerverContacts t 1) (gerverStageTimes 3) (gerverStageTimes 5) (rightLeftTailArcs B D).1 ∧
+    (∀ t ∈ Set.Icc (gerverStageTimes 0) (gerverStageTimes 2), supportValue K.val.val ((Real.pi / 2
+    + t : ℝ) : Real.Angle) + supportValue D ((3 * Real.pi / 2 + t : ℝ) : Real.Angle) = 1) ∧ (∀ t ∈
+    Set.Icc (gerverStageTimes 3) (gerverStageTimes 5), supportValue K.val.val (t : Real.Angle) +
+    supportValue B ((Real.pi + t : ℝ) : Real.Angle) = 1) := by
   -- ### One cap serves every clause, and it carries the literal contact geometry
   obtain ⟨-, hGeq, -, -, hcapeq, -, -⟩ := gerver_capSupport_identification
   have hcarrier : (K.val.val : Set Point) = gerverOuterCap := by rw [hK, hGeq, hcapeq]
@@ -1798,8 +1791,7 @@ theorem gerver_tailGeometry (K : SpecialCapSpace) (B D : ConvexBody Point)
     paperGerver_contact_geometry
   have hKeq : K' = K.val := Subtype.ext (SetLike.coe_injective (hK'set.trans hK.symm))
   subst hKeq
-  obtain ⟨hstrictD, hstrictB, hDmem, hBmem⟩ :=
-    gerver_tail_membership K B D hK hB hD
+  obtain ⟨hstrictD, hstrictB, hDmem, hBmem⟩ := gerver_tail_membership K B D hK hB hD
   obtain ⟨hsupu, hsupv, hmDval, hmDsup, hmDderiv, hmBderiv, hDle, hBle, hDtouch, hBtouch⟩ :=
     gerver_tail_support_lines K B D hK hB hD
   obtain ⟨hDface, hBface, hDend, hBstart, hDstart, hBend, hDouter, hBouter⟩ :=
@@ -1824,8 +1816,7 @@ theorem gerver_tailGeometry (K : SpecialCapSpace) (B D : ConvexBody Point)
   have h24 : gerverStageTimes 2 < gerverStageTimes 4 := by linarith only [h23, h34]
   have hl4I : gerverStageTimes 4 ∈ Set.Icc (0 : ℝ) (Real.pi / 2) :=
     ⟨by linarith only [h01, h12, h23, h34], h45.le⟩
-  have hmemD0 : (0 : ℝ) ∈ Set.Icc (gerverStageTimes 0) (gerverStageTimes 2) :=
-    ⟨ht0.le, h02.le⟩
+  have hmemD0 : (0 : ℝ) ∈ Set.Icc (gerverStageTimes 0) (gerverStageTimes 2) := ⟨ht0.le, h02.le⟩
   have hmemD2 : gerverStageTimes 2 ∈ Set.Icc (gerverStageTimes 0) (gerverStageTimes 2) :=
     ⟨by linarith only [ht0.le, h02], le_rfl⟩
   have hmemB3 : gerverStageTimes 3 ∈ Set.Icc (gerverStageTimes 3) (gerverStageTimes 5) :=
@@ -1833,14 +1824,12 @@ theorem gerver_tailGeometry (K : SpecialCapSpace) (B D : ConvexBody Point)
   have hmemB5 : Real.pi / 2 ∈ Set.Icc (gerverStageTimes 3) (gerverStageTimes 5) :=
     ⟨by linarith only [h34, h45], ht5.ge⟩
   -- ### Injectivity of the two contact parametrizations
-  have hinjD : Set.InjOn (fun t ↦ paperGerverContacts t 3)
-      (Set.Icc (gerverStageTimes 0) (gerverStageTimes 2)) := fun x hx y hy hxy ↦
-    hstrictD.injOn hx hy (by
+  have hinjD : Set.InjOn (fun t ↦ paperGerverContacts t 3) (Set.Icc (gerverStageTimes 0)
+    (gerverStageTimes 2)) := fun x hx y hy hxy ↦ hstrictD.injOn hx hy (by
       simpa only using congrArg (fun p : Point ↦ inner ℝ p
         (tangentVector ((gerverStageTimes 4 : ℝ) : Real.Angle))) hxy)
-  have hinjB : Set.InjOn (fun t ↦ paperGerverContacts t 1)
-      (Set.Icc (gerverStageTimes 3) (gerverStageTimes 5)) := fun x hx y hy hxy ↦
-    hstrictB.injOn hx hy (by
+  have hinjB : Set.InjOn (fun t ↦ paperGerverContacts t 1) (Set.Icc (gerverStageTimes 3)
+    (gerverStageTimes 5)) := fun x hx y hy hxy ↦ hstrictB.injOn hx hy (by
       simpa only using congrArg (fun p : Point ↦ inner ℝ p
         (normalVector ((gerverStageTimes 1 : ℝ) : Real.Angle))) hxy)
   -- ### Assembling the twelve conclusions
@@ -1870,9 +1859,8 @@ theorem gerver_tailGeometry (K : SpecialCapSpace) (B D : ConvexBody Point)
     exact hDend
   · refine ⟨by linarith only [ht0.le, h02], (continuous_paperGerverContact 3).continuousOn,
       hinjD, ?_, ?_, ?_⟩
-    · change (fun t ↦ paperGerverContacts t 3) ''
-        Set.Icc (gerverStageTimes 0) (gerverStageTimes 2) =
-        convexBoundaryArc D (3 * Real.pi / 2) (3 * Real.pi / 2 + paperGerverConstants.2.2)
+    · change (fun t ↦ paperGerverContacts t 3) '' Set.Icc (gerverStageTimes 0) (gerverStageTimes
+        2) = convexBoundaryArc D (3 * Real.pi / 2) (3 * Real.pi / 2 + paperGerverConstants.2.2)
       rw [hl, convexBoundaryArc]
       refine Set.Subset.antisymm ?_ ?_
       · rintro p ⟨t, ht, rfl⟩
@@ -1887,18 +1875,16 @@ theorem gerver_tailGeometry (K : SpecialCapSpace) (B D : ConvexBody Point)
           exact ⟨0, hmemD0, hp.symm⟩
         · obtain ⟨s, hs, hps⟩ := Set.mem_iUnion₂.1 hp
           rcases le_or_gt (s - 3 * Real.pi / 2) (gerverStageTimes 2) with h | h
-          · have hmem : s - 3 * Real.pi / 2 ∈
-                Set.Ioc (gerverStageTimes 0) (gerverStageTimes 2) :=
+          · have hmem : s - 3 * Real.pi / 2 ∈ Set.Ioc (gerverStageTimes 0) (gerverStageTimes 2) :=
               ⟨by linarith only [hs.1, ht0.le], h⟩
             have hface := hDface (s - 3 * Real.pi / 2) hmem
             rw [hcast _ _ (show 3 * Real.pi / 2 + (s - 3 * Real.pi / 2) = s by ring)] at hface
             rw [hface, Set.mem_singleton_iff] at hps
             exact ⟨s - 3 * Real.pi / 2, ⟨hmem.1.le, hmem.2⟩, hps.symm⟩
-          · have hface := exposedEdge_eq_singleton_of_mem_exposedEdge_of_mem_Ioo
-              (L := D) (a := 3 * Real.pi / 2 + gerverStageTimes 2)
-              (b := 3 * Real.pi / 2 + gerverStageTimes 4) (s := s)
-              (by linarith only [h45, h02, Real.pi_pos])
-              ⟨by linarith only [h], hs.2⟩ hDinner hDouter
+          · have hface := exposedEdge_eq_singleton_of_mem_exposedEdge_of_mem_Ioo (L := D) (a := 3
+              * Real.pi / 2 + gerverStageTimes 2) (b := 3 * Real.pi / 2 + gerverStageTimes 4) (s
+              := s) (by linarith only [h45, h02, Real.pi_pos]) ⟨by linarith only [h], hs.2⟩
+              hDinner hDouter
             rw [hface, Set.mem_singleton_iff] at hps
             exact ⟨gerverStageTimes 2, hmemD2, hps.symm⟩
         · rw [Set.mem_singleton_iff, hDend] at hp
@@ -1917,9 +1903,8 @@ theorem gerver_tailGeometry (K : SpecialCapSpace) (B D : ConvexBody Point)
     exact hBstart
   · refine ⟨by linarith only [h34, h45, ht5.ge], (continuous_paperGerverContact 1).continuousOn,
       hinjB, ?_, ?_, ?_⟩
-    · change (fun t ↦ paperGerverContacts t 1) ''
-        Set.Icc (gerverStageTimes 3) (gerverStageTimes 5) =
-        convexBoundaryArc B (Real.pi + paperGerverConstants.2.1) (3 * Real.pi / 2)
+    · change (fun t ↦ paperGerverContacts t 1) '' Set.Icc (gerverStageTimes 3) (gerverStageTimes
+        5) = convexBoundaryArc B (Real.pi + paperGerverConstants.2.1) (3 * Real.pi / 2)
       rw [hr, convexBoundaryArc]
       refine Set.Subset.antisymm ?_ ?_
       · rintro p ⟨t, ht, rfl⟩
@@ -1934,11 +1919,10 @@ theorem gerver_tailGeometry (K : SpecialCapSpace) (B D : ConvexBody Point)
           exact ⟨gerverStageTimes 3, hmemB3, hp.symm⟩
         · obtain ⟨s, hs, hps⟩ := Set.mem_iUnion₂.1 hp
           rcases lt_or_ge (s - Real.pi) (gerverStageTimes 3) with h | h
-          · have hface := exposedEdge_eq_singleton_of_mem_exposedEdge_of_mem_Ioo
-              (L := B) (a := Real.pi + gerverStageTimes 1)
-              (b := Real.pi + gerverStageTimes 3) (s := s)
-              (by linarith only [h34, h45, h01, Real.pi_pos])
-              ⟨hs.1, by linarith only [h]⟩ hBouter hBinner
+          · have hface := exposedEdge_eq_singleton_of_mem_exposedEdge_of_mem_Ioo (L := B) (a :=
+              Real.pi + gerverStageTimes 1) (b := Real.pi + gerverStageTimes 3) (s := s) (by
+              linarith only [h34, h45, h01, Real.pi_pos]) ⟨hs.1, by linarith only [h]⟩ hBouter
+              hBinner
             rw [hface, Set.mem_singleton_iff] at hps
             exact ⟨gerverStageTimes 3, hmemB3, hps.symm⟩
           · have hmem : s - Real.pi ∈ Set.Ico (gerverStageTimes 3) (gerverStageTimes 5) :=
@@ -5091,15 +5075,13 @@ private theorem exists_normalization_of_width {s : Set Point} {ω : ℝ}
 /-- A sofa of rotation angle `ω` that can be placed at height between zero and one in every
 intermediate rotated position admits, after rotating by `π/2 - ω`, a motion of rotation
 angle `π/2`. -/
-private theorem hasRotationAngle_rotationMap_of_normalization {s : Set Point} {ω : ℝ}
-    (hlt : ω < Real.pi / 2) (hconn : IsConnected s) (hcpt : IsCompact s)
-    (hrot : HasRotationAngle s ω) (low : ℝ → ℝ) (M : ℝ) (hlowcont : Continuous low)
-    (hhoriz : ∀ d : ℝ, ∀ p ∈ s, (rotationMap ((d : ℝ) : Real.Angle) p) 0 ≤ M)
-    (hloleq : ∀ d : ℝ, ∀ p ∈ s, low d ≤ (rotationMap ((d : ℝ) : Real.Angle) p) 1)
-    (hupleq : ∀ d : ℝ, 0 ≤ d → d ≤ Real.pi / 2 - ω → ∀ p ∈ s,
-      (rotationMap ((d : ℝ) : Real.Angle) p) 1 - low d ≤ 1) :
-    HasRotationAngle (rotationMap ((Real.pi / 2 - ω : ℝ) : Real.Angle) '' s)
-      (Real.pi / 2) := by
+private theorem hasRotationAngle_rotationMap_of_normalization {s : Set Point} {ω : ℝ} (hlt : ω <
+    Real.pi / 2) (hconn : IsConnected s) (hcpt : IsCompact s) (hrot : HasRotationAngle s ω) (low :
+    ℝ → ℝ) (M : ℝ) (hlowcont : Continuous low) (hhoriz : ∀ d : ℝ, ∀ p ∈ s, (rotationMap ((d : ℝ) :
+    Real.Angle) p) 0 ≤ M) (hloleq : ∀ d : ℝ, ∀ p ∈ s, low d ≤ (rotationMap ((d : ℝ) : Real.Angle)
+    p) 1) (hupleq : ∀ d : ℝ, 0 ≤ d → d ≤ Real.pi / 2 - ω → ∀ p ∈ s, (rotationMap ((d : ℝ) :
+    Real.Angle) p) 1 - low d ≤ 1) : HasRotationAngle (rotationMap ((Real.pi / 2 - ω : ℝ) :
+    Real.Angle) '' s) (Real.pi / 2) := by
   have hrot0 : ∀ p : Point, rotationMap ((0 : ℝ) : Real.Angle) p = p := by
     intro p
     rw [rotationMap, Real.Angle.coe_zero, Orientation.rotation_zero]
@@ -5113,9 +5095,8 @@ private theorem hasRotationAngle_rotationMap_of_normalization {s : Set Point} {�
   have hinit : ∀ p ∈ s, p 0 + v 0 ≤ 1 ∧ 0 ≤ p 1 + v 1 ∧ p 1 + v 1 ≤ 1 := by
     intro p hp
     exact mem_horizontalHallway_coordinates (hm₀.2.2.2.2.2.1 ⟨p, hp, hv p⟩)
-  have hmcam : Continuous
-      (fun t : unitInterval ↦ (m₀ t).toAffineIsometry.toContinuousAffineMap) :=
-    continuous_induced_dom.comp hm₀.2.2.1
+  have hmcam : Continuous (fun t : unitInterval ↦ (m₀ t).toAffineIsometry.toContinuousAffineMap)
+    := continuous_induced_dom.comp hm₀.2.2.1
   -- the reparametrized motion of the rotated sofa
   have hτmem : ∀ r : unitInterval, max (3 * (r : ℝ) - 2) 0 ∈ unitInterval :=
     fun r ↦ ⟨le_max_right _ _, max_le (by linarith [r.2.2]) (by norm_num)⟩
@@ -5125,22 +5106,19 @@ private theorem hasRotationAngle_rotationMap_of_normalization {s : Set Point} {�
   set σ : unitInterval → ℝ := fun r ↦ min (max (3 * (r : ℝ) - 1) 0) 1 with hσdef
   set C : unitInterval → Point := fun r ↦
     (1 - σ r) • (!₂[-M, -low (dd r)] : Point) + σ r • v + (m₀ (τ r) 0 - v) with hCdef
-  set n : unitInterval → Point ≃ᵃⁱ[ℝ] Point := fun r ↦
-    (EuclideanGeometry.o.rotation ((Θ r : ℝ) : Real.Angle)).toAffineIsometryEquiv.trans
-      (AffineIsometryEquiv.vaddConst ℝ (C r)) with hndef
+  set n : unitInterval → Point ≃ᵃⁱ[ℝ] Point := fun r ↦ (EuclideanGeometry.o.rotation ((Θ r : ℝ) :
+    Real.Angle)).toAffineIsometryEquiv.trans (AffineIsometryEquiv.vaddConst ℝ (C r)) with hndef
   have hnapp : ∀ (r : unitInterval) (p : Point),
       n r p = rotationMap ((Θ r : ℝ) : Real.Angle) p + C r := fun _ _ ↦ rfl
   have hn0eq : ∀ r : unitInterval, n r 0 = C r := by
     intro r
     rw [hnapp, rotationMap]
     simp
-  have hcompose : ∀ (r : unitInterval) (p : Point),
-      n r (rotationMap ((δ₀ : ℝ) : Real.Angle) p) =
+  have hcompose : ∀ (r : unitInterval) (p : Point), n r (rotationMap ((δ₀ : ℝ) : Real.Angle) p) =
         rotationMap ((dd r + α₀ (τ r) : ℝ) : Real.Angle) p + C r := by
     intro r p
     have hΘsum : Θ r + δ₀ = dd r + α₀ (τ r) := by
-      change -δ₀ * min (3 * (r : ℝ)) 1 + α₀ (τ r) + δ₀ =
-        δ₀ * (1 - min (3 * (r : ℝ)) 1) + α₀ (τ r)
+      change -δ₀ * min (3 * (r : ℝ)) 1 + α₀ (τ r) + δ₀ = δ₀ * (1 - min (3 * (r : ℝ)) 1) + α₀ (τ r)
       ring
     rw [hnapp]
     congr 1
@@ -5263,8 +5241,7 @@ private theorem hasRotationAngle_rotationMap_of_normalization {s : Set Point} {�
     fun_prop
   have hCcont : Continuous C := by
     rw [hCdef]
-    exact (((continuous_const.sub hσcont).smul hbasecont).add
-        (hσcont.smul continuous_const)).add
+    exact (((continuous_const.sub hσcont).smul hbasecont).add (hσcont.smul continuous_const)).add
       (((hmcam.eval_const 0).comp hτcont).sub continuous_const)
   have hncont : Continuous n := by
     rw [hndef]
@@ -5402,13 +5379,10 @@ theorem balancedMaximumSofa_rightAngle (s : Set Point) (ω : ℝ)
     hasRotationAngle_rotationMap_of_normalization hlt hconn hcpt hrot low M hlowcont
       hhoriz hloleq hupleq⟩
 
-private theorem hasRotationAngle_right_of_reaches_right (S : Set Point)
-    (m : unitInterval → Point ≃ᵃⁱ[ℝ] Point) (hm : IsMovingSofa S m)
-    (α : unitInterval → ℝ) (e : unitInterval → Point)
-    (hαc : Continuous α) (hα0 : α 0 = 0)
-    (hlift : ∀ t p, m t p = rotationMap (α t : Real.Angle) p + e t)
-    (ts : unitInterval) (hts : α ts = -(Real.pi / 2)) :
-    HasRotationAngle S (Real.pi / 2) := by
+private theorem hasRotationAngle_right_of_reaches_right (S : Set Point) (m : unitInterval → Point
+    ≃ᵃⁱ[ℝ] Point) (hm : IsMovingSofa S m) (α : unitInterval → ℝ) (e : unitInterval → Point) (hαc :
+    Continuous α) (hα0 : α 0 = 0) (hlift : ∀ t p, m t p = rotationMap (α t : Real.Angle) p + e t)
+    (ts : unitInterval) (hts : α ts = -(Real.pi / 2)) : HasRotationAngle S (Real.pi / 2) := by
   have hcoord : ∀ (u v : Point) (i : Fin 2), (u + v) i = u i + v i := fun _ _ _ ↦ rfl
   have hH : ∀ p ∈ S, 0 ≤ p 1 ∧ p 1 ≤ 1 := by
     intro p hp

@@ -225,6 +225,205 @@ private theorem helper_hclosed_201.{u_1, u_2} :
   have upper : graph.degree (path.getVert n) ≤ 2 := hdegreeBound (path.getVert n)
   omega
 
+private theorem helper_stableSecond_588_part1.{u_1, u_2} {V : Type u_1} {E : Type u_2} [Fintype V]
+    [Fintype E] [DecidableEq E] (G : LooplessMultigraph V E) (k rounds : ℕ) (e0 : E)
+    (input : PartialEdgeColoring E k) (series : TashkinovSeries G k rounds e0 input)
+    (q : Fin rounds) (sigma : PartialEdgeColoring E k)
+    (hsigmaProper : IsProperEdgeColoring G sigma)
+    (hsigmaOneUncolored : IsOneEdgeUncolored sigma e0)
+    (hsigmaStable : StableColoring (series.data.tree q.succ.castSucc)
+          (TashkinovStoredColors series.data q.succ) (series.data.coloring q.succ)
+          sigma) (chosenGamma : Fin k) (secondStable : PartialEdgeColoring E k)
+    (choice : MaximumDefectiveChoice G e0 (series.data.tree q.succ.castSucc)
+          (TashkinovStoredColors series.data q.castSucc) (series.data.coloring q.castSucc))
+    (currentColoring : series.data.coloring q.succ =
+          TwoColorComponentSwap G secondStable chosenGamma choice.color
+            (Sum.inl choice.vertex))
+    (currentProper : IsProperEdgeColoring G (series.data.coloring q.succ))
+    (currentOneUncolored : IsOneEdgeUncolored (series.data.coloring q.succ) e0)
+    (hchoiceSecond : secondStable choice.edge = some choice.color)
+    (htreeEdge : ∀ (e : E),
+          TreeIncidentEdge (series.data.tree q.succ.castSucc) e →
+            Sum.inr e ∈
+                TwoColorComponent G secondStable chosenGamma choice.color
+                  (Sum.inl choice.vertex) →
+              e = choice.edge) (undone : PartialEdgeColoring E k)
+    (currentControl : ∀
+          c ∈
+            TreeMissingColors choice.selected (series.data.tree q.succ.castSucc) ∪
+              insert choice.color (TashkinovStoredColors series.data q.castSucc),
+          c ∈
+            TreeMissingColors (series.data.coloring q.succ)
+                (series.data.tree q.succ.castSucc) ∪
+              TashkinovStoredColors series.data q.succ)
+    (gammaControl : chosenGamma ∈
+          TreeMissingColors choice.selected (series.data.tree q.succ.castSucc) ∪
+            insert choice.color (TashkinovStoredColors series.data q.castSucc)) (f : E)
+    (hf : TreeIncidentEdge (series.data.tree q.succ.castSucc) f) (c : Fin k)
+    (hc : c ∈
+          TreeMissingColors choice.selected (series.data.tree q.succ.castSucc) ∪
+            insert choice.color (TashkinovStoredColors series.data q.castSucc))
+    (hcf : undone f = some c)
+    (hsf : Sum.inr f ∉
+          TwoColorComponent G sigma chosenGamma choice.color (Sum.inl choice.vertex))
+    (hu : undone f = sigma f) :
+    sigma f = secondStable f := by
+  by_cases ha : Sum.inr f ∈
+      TwoColorComponent G secondStable chosenGamma choice.color
+        (Sum.inl choice.vertex)
+  · have he := htreeEdge f hf ha
+    subst f
+    have hcGamma := currentControl chosenGamma gammaControl
+    have hsGamma := hsigmaStable.1 choice.edge
+      ⟨choice.vertex, choice.vertexDefective.1, choice.edgeIncident⟩
+      ⟨chosenGamma, hcGamma, by
+        rw [currentColoring]
+        simp [TwoColorComponentSwap, ha, hchoiceSecond]⟩
+    have hcurGamma : series.data.coloring q.succ choice.edge =
+        some chosenGamma := by
+      rw [currentColoring]
+      simp [TwoColorComponentSwap, ha, hchoiceSecond]
+    have hsigGamma : sigma choice.edge = some chosenGamma :=
+      hsGamma.trans hcurGamma
+    have hmem : Sum.inr choice.edge ∈
+        TwoColorComponent G sigma chosenGamma choice.color
+          (Sum.inl choice.vertex) := by
+      apply SimpleGraph.ConnectedComponent.connectedComponentMk_eq_of_adj
+      simp [TwoColorIncidenceGraph, choice.edgeIncident, hsigGamma]
+    exact (hsf hmem).elim
+  · have hsigmaValue : sigma f = some c := hu.symm.trans hcf
+    have hsig := ((sc1 G e0 (series.data.tree q.succ.castSucc)
+      (TashkinovStoredColors series.data q.succ)
+      (series.data.coloring q.succ) sigma currentProper currentOneUncolored
+      hsigmaProper hsigmaOneUncolored).mp hsigmaStable) f hf
+      (Or.inr ⟨c, currentControl c hc, hsigmaValue⟩)
+    have hcur : series.data.coloring q.succ f = some c :=
+      (Eq.symm hsig).trans hsigmaValue
+    have hsecond : secondStable f = some c := by
+      have hcs : series.data.coloring q.succ f = secondStable f := by
+        rw [currentColoring]
+        simp [TwoColorComponentSwap, ha]
+      exact hcs.symm.trans hcur
+    exact hsig.trans (hcur.trans hsecond.symm)
+
+private theorem helper_stableSecond_588_part2.{u_1, u_2} {V : Type u_1} {E : Type u_2} [Fintype V]
+    [Fintype E] [DecidableEq E] (G : LooplessMultigraph V E) (k rounds : ℕ) (e0 : E)
+    (input : PartialEdgeColoring E k) (series : TashkinovSeries G k rounds e0 input)
+    (q : Fin rounds) (sigma : PartialEdgeColoring E k)
+    (hsigmaStable : StableColoring (series.data.tree q.succ.castSucc)
+          (TashkinovStoredColors series.data q.succ) (series.data.coloring q.succ)
+          sigma) (chosenGamma : Fin k) (secondStable : PartialEdgeColoring E k)
+    (choice : MaximumDefectiveChoice G e0 (series.data.tree q.succ.castSucc)
+          (TashkinovStoredColors series.data q.castSucc) (series.data.coloring q.castSucc))
+    (currentColoring : series.data.coloring q.succ =
+          TwoColorComponentSwap G secondStable chosenGamma choice.color
+            (Sum.inl choice.vertex))
+    (hchoiceSecond : secondStable choice.edge = some choice.color)
+    (currentControl : ∀
+          c ∈
+            TreeMissingColors choice.selected (series.data.tree q.succ.castSucc) ∪
+              insert choice.color (TashkinovStoredColors series.data q.castSucc),
+          c ∈
+            TreeMissingColors (series.data.coloring q.succ)
+                (series.data.tree q.succ.castSucc) ∪
+              TashkinovStoredColors series.data q.succ)
+    (gammaControl : chosenGamma ∈
+          TreeMissingColors choice.selected (series.data.tree q.succ.castSucc) ∪
+            insert choice.color (TashkinovStoredColors series.data q.castSucc))
+    (hsf : Sum.inr choice.edge ∉
+          TwoColorComponent G sigma chosenGamma choice.color (Sum.inl choice.vertex))
+    (ha : Sum.inr choice.edge ∈
+          TwoColorComponent G secondStable chosenGamma choice.color (Sum.inl choice.vertex)) :
+    sigma choice.edge = secondStable choice.edge := by
+  have hcGamma := currentControl chosenGamma gammaControl
+  have hsGamma := hsigmaStable.1 choice.edge
+    ⟨choice.vertex, choice.vertexDefective.1, choice.edgeIncident⟩
+    ⟨chosenGamma, hcGamma, by
+      rw [currentColoring]
+      simp [TwoColorComponentSwap, ha, hchoiceSecond]⟩
+  have hcurGamma : series.data.coloring q.succ choice.edge =
+      some chosenGamma := by
+    rw [currentColoring]
+    simp [TwoColorComponentSwap, ha, hchoiceSecond]
+  have hsigGamma : sigma choice.edge = some chosenGamma :=
+    hsGamma.trans hcurGamma
+  have hmem : Sum.inr choice.edge ∈
+      TwoColorComponent G sigma chosenGamma choice.color
+        (Sum.inl choice.vertex) := by
+    apply SimpleGraph.ConnectedComponent.connectedComponentMk_eq_of_adj
+    simp [TwoColorIncidenceGraph, choice.edgeIncident, hsigGamma]
+  exact (hsf hmem).elim
+
+private theorem helper_stableSecond_588_part3.{u_1, u_2} {V : Type u_1} {E : Type u_2} [Fintype V]
+    [Fintype E] [DecidableEq E] (G : LooplessMultigraph V E) (k rounds : ℕ) (e0 : E)
+    (input : PartialEdgeColoring E k) (series : TashkinovSeries G k rounds e0 input)
+    (q : Fin rounds) (sigma : PartialEdgeColoring E k) (chosenGamma : Fin k)
+    (secondStable : PartialEdgeColoring E k)
+    (choice : MaximumDefectiveChoice G e0 (series.data.tree q.succ.castSucc)
+          (TashkinovStoredColors series.data q.castSucc) (series.data.coloring q.castSucc))
+    (hchoiceSecond : secondStable choice.edge = some choice.color)
+    (hsigmaEdge : ∀ (e : E),
+          TreeIncidentEdge (series.data.tree q.succ.castSucc) e →
+            Sum.inr e ∈
+                TwoColorComponent G sigma chosenGamma choice.color
+                  (Sum.inl choice.vertex) →
+              e = choice.edge) :
+    let undone : PartialEdgeColoring E k := TwoColorComponentSwap G sigma chosenGamma choice.color
+      (Sum.inl choice.vertex)
+    ∀ (sigmaComponentColor : ∀ (e : E),
+          Sum.inr e ∈
+              TwoColorComponent G sigma chosenGamma choice.color
+                (Sum.inl choice.vertex) →
+            sigma e = some chosenGamma ∨ sigma e = some choice.color),
+    ∀ (sigmaColorMissing : choice.color ∈ MissingColors G sigma choice.vertex),
+    ∀ (f : E),
+    ∀ (hf : TreeIncidentEdge (series.data.tree q.succ.castSucc) f),
+    ∀ (c : Fin k),
+    ∀ (hcf : undone f = some c),
+    ∀ (hsf : Sum.inr f ∈
+          TwoColorComponent G sigma chosenGamma choice.color (Sum.inl choice.vertex)),
+    undone f = secondStable f := by
+  intro undone sigmaComponentColor sigmaColorMissing f hf c hcf hsf
+  have ef := hsigmaEdge f hf hsf
+  subst f
+  rcases sigmaComponentColor choice.edge hsf with hec | hec
+  · simp [undone, TwoColorComponentSwap, hsf, hec, hchoiceSecond]
+  · exfalso
+    have hnot : choice.color ∉ PresentColors G sigma choice.vertex := by
+      simpa [MissingColors] using sigmaColorMissing
+    apply hnot
+    simp only [PresentColors, Finset.mem_filter, Finset.mem_univ, true_and]
+    exact ⟨choice.edge, choice.edgeIncident, hec⟩
+
+private theorem helper_stableSecond_588_part4.{u_1, u_2} {V : Type u_1} {E : Type u_2} [Fintype V]
+    [Fintype E] [DecidableEq E] (G : LooplessMultigraph V E) (k rounds : ℕ) (e0 : E)
+    (input : PartialEdgeColoring E k) (series : TashkinovSeries G k rounds e0 input)
+    (q : Fin rounds) (sigma : PartialEdgeColoring E k) (chosenGamma : Fin k)
+    (secondStable : PartialEdgeColoring E k)
+    (choice : MaximumDefectiveChoice G e0 (series.data.tree q.succ.castSucc)
+          (TashkinovStoredColors series.data q.castSucc) (series.data.coloring q.castSucc))
+    (hchoiceSecond : secondStable choice.edge = some choice.color) :
+    let undone : PartialEdgeColoring E k := TwoColorComponentSwap G sigma chosenGamma choice.color
+      (Sum.inl choice.vertex)
+    ∀ (sigmaComponentColor : ∀ (e : E),
+          Sum.inr e ∈
+              TwoColorComponent G sigma chosenGamma choice.color
+                (Sum.inl choice.vertex) →
+            sigma e = some chosenGamma ∨ sigma e = some choice.color),
+    ∀ (sigmaColorMissing : choice.color ∈ MissingColors G sigma choice.vertex),
+    ∀ (hsf : Sum.inr choice.edge ∈
+          TwoColorComponent G sigma chosenGamma choice.color (Sum.inl choice.vertex)),
+    undone choice.edge = secondStable choice.edge := by
+  intro undone sigmaComponentColor sigmaColorMissing hsf
+  rcases sigmaComponentColor choice.edge hsf with hec | hec
+  · simp [undone, TwoColorComponentSwap, hsf, hec, hchoiceSecond]
+  · exfalso
+    have hnot : choice.color ∉ PresentColors G sigma choice.vertex := by
+      simpa [MissingColors] using sigmaColorMissing
+    apply hnot
+    simp only [PresentColors, Finset.mem_filter, Finset.mem_univ, true_and]
+    exact ⟨choice.edge, choice.edgeIncident, hec⟩
+
 private theorem helper_stableSecond_588.{u_1, u_2} :
     open scoped Classical in
     ∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq
@@ -366,14 +565,8 @@ private theorem helper_stableSecond_588.{u_1, u_2} :
         TwoColorComponent G sigma chosenGamma choice.color (Sum.inl choice.vertex)
     · have ef := hsigmaEdge f hf hsf
       subst f
-      rcases sigmaComponentColor choice.edge hsf with hec | hec
-      · simp [undone, TwoColorComponentSwap, hsf, hec, hchoiceSecond]
-      · exfalso
-        have hnot : choice.color ∉ PresentColors G sigma choice.vertex := by
-          simpa [MissingColors] using sigmaColorMissing
-        apply hnot
-        simp only [PresentColors, Finset.mem_filter, Finset.mem_univ, true_and]
-        exact ⟨choice.edge, choice.edgeIncident, hec⟩
+      exact helper_stableSecond_588_part4 G k rounds e0 input series q sigma chosenGamma
+        secondStable choice hchoiceSecond sigmaComponentColor sigmaColorMissing hsf
     · have hu : undone f = sigma f := by
         change (if Sum.inr f ∈
           TwoColorComponent G sigma chosenGamma choice.color (Sum.inl choice.vertex) then
@@ -389,24 +582,9 @@ private theorem helper_stableSecond_588.{u_1, u_2} :
             (Sum.inl choice.vertex)
       · have he := htreeEdge f hf ha
         subst f
-        have hcGamma := currentControl chosenGamma gammaControl
-        have hsGamma := hsigmaStable.1 choice.edge
-          ⟨choice.vertex, choice.vertexDefective.1, choice.edgeIncident⟩
-          ⟨chosenGamma, hcGamma, by
-            rw [currentColoring]
-            simp [TwoColorComponentSwap, ha, hchoiceSecond]⟩
-        have hcurGamma : series.data.coloring q.succ choice.edge =
-            some chosenGamma := by
-          rw [currentColoring]
-          simp [TwoColorComponentSwap, ha, hchoiceSecond]
-        have hsigGamma : sigma choice.edge = some chosenGamma :=
-          hsGamma.trans hcurGamma
-        have hmem : Sum.inr choice.edge ∈
-            TwoColorComponent G sigma chosenGamma choice.color
-              (Sum.inl choice.vertex) := by
-          apply SimpleGraph.ConnectedComponent.connectedComponentMk_eq_of_adj
-          simp [TwoColorIncidenceGraph, choice.edgeIncident, hsigGamma]
-        exact (hsf hmem).elim
+        exact helper_stableSecond_588_part2 G k rounds e0 input series q sigma hsigmaStable
+          chosenGamma secondStable choice currentColoring hchoiceSecond currentControl
+          gammaControl hsf ha
       · have hcur : series.data.coloring q.succ f = some c := by
           rw [currentColoring]
           simp [TwoColorComponentSwap, ha, hcf]
@@ -416,16 +594,9 @@ private theorem helper_stableSecond_588.{u_1, u_2} :
   · rcases h with ⟨c, hc, hcf⟩
     by_cases hsf : Sum.inr f ∈
         TwoColorComponent G sigma chosenGamma choice.color (Sum.inl choice.vertex)
-    · have ef := hsigmaEdge f hf hsf
-      subst f
-      rcases sigmaComponentColor choice.edge hsf with hec | hec
-      · simp [undone, TwoColorComponentSwap, hsf, hec, hchoiceSecond]
-      · exfalso
-        have hnot : choice.color ∉ PresentColors G sigma choice.vertex := by
-          simpa [MissingColors] using sigmaColorMissing
-        apply hnot
-        simp only [PresentColors, Finset.mem_filter, Finset.mem_univ, true_and]
-        exact ⟨choice.edge, choice.edgeIncident, hec⟩
+    · exact helper_stableSecond_588_part3 G k rounds e0 input series q sigma chosenGamma
+        secondStable choice hchoiceSecond hsigmaEdge sigmaComponentColor sigmaColorMissing f hf c
+        hcf hsf
     · have hu : undone f = sigma f := by
         change (if Sum.inr f ∈
           TwoColorComponent G sigma chosenGamma choice.color (Sum.inl choice.vertex) then
@@ -437,43 +608,10 @@ private theorem helper_stableSecond_588.{u_1, u_2} :
       clear hdegree hdegreeBound hclosed hpathComponent hcompEdge
         hsigmaEdge sigmaComponentColor
       rw [treeSecondSelected] at hc
-      by_cases ha : Sum.inr f ∈
-          TwoColorComponent G secondStable chosenGamma choice.color
-            (Sum.inl choice.vertex)
-      · have he := htreeEdge f hf ha
-        subst f
-        have hcGamma := currentControl chosenGamma gammaControl
-        have hsGamma := hsigmaStable.1 choice.edge
-          ⟨choice.vertex, choice.vertexDefective.1, choice.edgeIncident⟩
-          ⟨chosenGamma, hcGamma, by
-            rw [currentColoring]
-            simp [TwoColorComponentSwap, ha, hchoiceSecond]⟩
-        have hcurGamma : series.data.coloring q.succ choice.edge =
-            some chosenGamma := by
-          rw [currentColoring]
-          simp [TwoColorComponentSwap, ha, hchoiceSecond]
-        have hsigGamma : sigma choice.edge = some chosenGamma :=
-          hsGamma.trans hcurGamma
-        have hmem : Sum.inr choice.edge ∈
-            TwoColorComponent G sigma chosenGamma choice.color
-              (Sum.inl choice.vertex) := by
-          apply SimpleGraph.ConnectedComponent.connectedComponentMk_eq_of_adj
-          simp [TwoColorIncidenceGraph, choice.edgeIncident, hsigGamma]
-        exact (hsf hmem).elim
-      · have hsigmaValue : sigma f = some c := hu.symm.trans hcf
-        have hsig := ((sc1 G e0 (series.data.tree q.succ.castSucc)
-          (TashkinovStoredColors series.data q.succ)
-          (series.data.coloring q.succ) sigma currentProper currentOneUncolored
-          hsigmaProper hsigmaOneUncolored).mp hsigmaStable) f hf
-          (Or.inr ⟨c, currentControl c hc, hsigmaValue⟩)
-        have hcur : series.data.coloring q.succ f = some c :=
-          (Eq.symm hsig).trans hsigmaValue
-        have hsecond : secondStable f = some c := by
-          have hcs : series.data.coloring q.succ f = secondStable f := by
-            rw [currentColoring]
-            simp [TwoColorComponentSwap, ha]
-          exact hcs.symm.trans hcur
-        exact hsig.trans (hcur.trans hsecond.symm)
+      exact helper_stableSecond_588_part1 G k rounds e0 input series q sigma hsigmaProper
+        hsigmaOneUncolored hsigmaStable chosenGamma secondStable choice currentColoring
+        currentProper currentOneUncolored hchoiceSecond htreeEdge undone currentControl
+        gammaControl f hf c hc hcf hsf hu
 
 private theorem helper_stableSelected_718.{u_1, u_2} :
     open scoped Classical in
@@ -955,56 +1093,35 @@ private theorem helper_branch_1407.{u_1, u_2} :
     (Or.inl ⟨c, hc2, hsel.trans hcf⟩)
   exact hstable.trans hsel
 
-theorem ParallelExtensionUndoStable {V E : Type*}
-    [Fintype V] [Fintype E] [DecidableEq E]
-    (G : LooplessMultigraph V E) (k rounds : ℕ) (e0 : E)
-    (input : PartialEdgeColoring E k)
-    (series : TashkinovSeries G k rounds e0 input) (q : Fin rounds)
-    (v : V) (gamma delta : Fin k)
-    (hkind : series.data.kind q.succ = some TashkinovExtensionKind.PE)
-    (hvertex : series.data.chosenVertex q.succ = some v)
-    (hgamma : series.data.gamma q.succ = some gamma)
-    (hdelta : series.data.delta q.succ = some delta)
-    (sigma : PartialEdgeColoring E k)
-    (hsigmaProper : IsProperEdgeColoring G sigma)
-    (hsigmaOneUncolored : IsOneEdgeUncolored sigma e0)
-    (hsigmaStable : StableColoring (series.data.tree q.succ.castSucc)
-      (TashkinovStoredColors series.data q.succ)
-      (series.data.coloring q.succ) sigma)
-    (hv : v ∈ TreeSequenceVertexSet (series.data.tree q.succ.castSucc))
-    (hcomponent : ∀ w,
-      w ∈ TreeSequenceVertexSet (series.data.tree q.succ.castSucc) →
-      (Sum.inl w ∈ TwoColorComponent G sigma gamma delta (Sum.inl v) ↔
-        w = v)) :
-    ∃ selected secondStable : PartialEdgeColoring E k,
-      IsProperEdgeColoring G selected ∧
-      IsOneEdgeUncolored selected e0 ∧
-      StableColoring (series.data.tree q.succ.castSucc)
-        (TashkinovStoredColors series.data q.castSucc)
-        (series.data.coloring q.castSucc) selected ∧
-      IsProperEdgeColoring G secondStable ∧
-      IsOneEdgeUncolored secondStable e0 ∧
-      StableColoring (series.data.tree q.succ.castSucc)
-        (insert delta (TashkinovStoredColors series.data q.castSucc))
-        selected secondStable ∧
-      series.data.coloring q.succ =
-        TwoColorComponentSwap G secondStable gamma delta (Sum.inl v) ∧
-      StableColoring (series.data.tree q.succ.castSucc)
-          (insert delta (TashkinovStoredColors series.data q.castSucc))
-          secondStable (TwoColorComponentSwap G sigma gamma delta (Sum.inl v)) ∧
-        StableColoring (series.data.tree q.succ.castSucc)
-          (insert delta (TashkinovStoredColors series.data q.castSucc))
-          selected (TwoColorComponentSwap G sigma gamma delta (Sum.inl v)) ∧
-        StableColoring (series.data.tree q.succ.castSucc)
-          (TashkinovStoredColors series.data q.castSucc)
-          (series.data.coloring q.castSucc) (TwoColorComponentSwap G sigma gamma delta (Sum.inl
-              v)) := by
+theorem ParallelExtensionUndoStable {V E : Type*} [Fintype V] [Fintype E] [DecidableEq E] (G :
+    LooplessMultigraph V E) (k rounds : ℕ) (e0 : E) (input : PartialEdgeColoring E k) (series :
+    TashkinovSeries G k rounds e0 input) (q : Fin rounds) (v : V) (gamma delta : Fin k) (hkind :
+    series.data.kind q.succ = some TashkinovExtensionKind.PE) (hvertex : series.data.chosenVertex
+    q.succ = some v) (hgamma : series.data.gamma q.succ = some gamma) (hdelta : series.data.delta
+    q.succ = some delta) (sigma : PartialEdgeColoring E k) (hsigmaProper : IsProperEdgeColoring G
+    sigma) (hsigmaOneUncolored : IsOneEdgeUncolored sigma e0) (hsigmaStable : StableColoring
+    (series.data.tree q.succ.castSucc) (TashkinovStoredColors series.data q.succ)
+    (series.data.coloring q.succ) sigma) (hv : v ∈ TreeSequenceVertexSet (series.data.tree
+    q.succ.castSucc)) (hcomponent : ∀ w, w ∈ TreeSequenceVertexSet (series.data.tree
+    q.succ.castSucc) → (Sum.inl w ∈ TwoColorComponent G sigma gamma delta (Sum.inl v) ↔ w = v)) :
+    ∃ selected secondStable : PartialEdgeColoring E k, IsProperEdgeColoring G selected ∧
+    IsOneEdgeUncolored selected e0 ∧ StableColoring (series.data.tree q.succ.castSucc)
+    (TashkinovStoredColors series.data q.castSucc) (series.data.coloring q.castSucc) selected ∧
+    IsProperEdgeColoring G secondStable ∧ IsOneEdgeUncolored secondStable e0 ∧ StableColoring
+    (series.data.tree q.succ.castSucc) (insert delta (TashkinovStoredColors series.data
+    q.castSucc)) selected secondStable ∧ series.data.coloring q.succ = TwoColorComponentSwap G
+    secondStable gamma delta (Sum.inl v) ∧ StableColoring (series.data.tree q.succ.castSucc)
+    (insert delta (TashkinovStoredColors series.data q.castSucc)) secondStable
+    (TwoColorComponentSwap G sigma gamma delta (Sum.inl v)) ∧ StableColoring (series.data.tree
+    q.succ.castSucc) (insert delta (TashkinovStoredColors series.data q.castSucc)) selected
+    (TwoColorComponentSwap G sigma gamma delta (Sum.inl v)) ∧ StableColoring (series.data.tree
+    q.succ.castSucc) (TashkinovStoredColors series.data q.castSucc) (series.data.coloring
+    q.castSucc) (TwoColorComponentSwap G sigma gamma delta (Sum.inl v)) := by
   classical
   generalize target_eq : q.succ = target
   cases series.certified target with
   | initial triple seedLength initialColoring initialStored initialEdges
-      initialKind initialVertex initialOutside initialDelta initialGamma
-      initialClosure =>
+      initialKind initialVertex initialOutside initialDelta initialGamma initialClosure =>
     exact (Fin.succ_ne_zero q target_eq).elim
   | SE ci previousProper previousOneUncolored previousClosed
       previousNotStronglyClosed noRevisiting choice seriesAlternative
@@ -1015,8 +1132,7 @@ theorem ParallelExtensionUndoStable {V E : Type*}
   | RE ci previousProper previousOneUncolored previousClosed
       previousNotStronglyClosed available currentColoring currentStored
       currentEdges currentKind currentVertex currentOutside currentDelta
-      currentGamma adjoined adjoinedExactly closedExtension orderedExtension
-      strictExtension =>
+      currentGamma adjoined adjoinedExactly closedExtension orderedExtension strictExtension =>
           apply helper_branch_1110 <;> assumption
   | PE ci previousProper previousOneUncolored previousClosed
       previousNotStronglyClosed noRevisiting choice seriesAlternativeFails
@@ -1038,8 +1154,7 @@ theorem ParallelExtensionUndoStable {V E : Type*}
     subst v
     refine ⟨choice.selected, secondStable, choice.selectedProper,
       choice.selectedOneUncolored, choice.selectedStable,
-      secondStableProper, secondStableOneUncolored, secondStableRelation,
-      currentColoring, ?_⟩
+      secondStableProper, secondStableOneUncolored, secondStableRelation, currentColoring, ?_⟩
     dsimp
     have hmissing : chosenGamma ∈ MissingColors G secondStable choice.vertex := by
       exact (secondStableRelation.2 choice.vertex choice.vertexDefective.1).symm ▸ gammaRule.1
@@ -1063,8 +1178,7 @@ theorem ParallelExtensionUndoStable {V E : Type*}
         (TwoColorIncidenceGraph G secondStable chosenGamma choice.color).Adj x y →
         y ∈ path.support := by
       apply helper_hclosed_201 <;> assumption
-    have hpathComponent : ∀ y,
-        y ∈ TwoColorComponent G secondStable chosenGamma choice.color
+    have hpathComponent : ∀ y, y ∈ TwoColorComponent G secondStable chosenGamma choice.color
           (Sum.inl choice.vertex) → y ∈ path.support := by
       apply helper_hpathComponent_1164; assumption
     have hcompEdge :
@@ -1078,8 +1192,7 @@ theorem ParallelExtensionUndoStable {V E : Type*}
     have hneq : chosenGamma ≠ choice.color := by
       apply helper_hneq_1198 <;> assumption
     have hfcomponent : Sum.inr choice.edge ∈
-        TwoColorComponent G secondStable chosenGamma choice.color
-          (Sum.inl choice.vertex) := by
+        TwoColorComponent G secondStable chosenGamma choice.color (Sum.inl choice.vertex) := by
       apply SimpleGraph.ConnectedComponent.connectedComponentMk_eq_of_adj
       simp [TwoColorIncidenceGraph, choice.edgeIncident, hchoiceSecond]
     have htreeEdge :
@@ -1089,8 +1202,7 @@ theorem ParallelExtensionUndoStable {V E : Type*}
     have hsigmaEdge := series.stableSwapComponentIncidentEdgeUnique q sigma hsigmaProper
       hsigmaStable chosenGamma secondStable choice currentColoring currentStored hcomponent
       hmissing hchoiceSecond hneq
-    let undone := TwoColorComponentSwap G sigma chosenGamma choice.color
-      (Sum.inl choice.vertex)
+    let undone := TwoColorComponentSwap G sigma chosenGamma choice.color (Sum.inl choice.vertex)
     have undoneProper : IsProperEdgeColoring G undone := by
       exact TwoColorComponentSwapProper G sigma chosenGamma choice.color hneq
         hsigmaProper (Sum.inl choice.vertex)
@@ -1102,8 +1214,7 @@ theorem ParallelExtensionUndoStable {V E : Type*}
         TreeMissingColors a (series.data.tree q.succ.castSucc) =
           TreeMissingColors b (series.data.tree q.succ.castSucc) := by
       apply helper_treeMissingTransport_1268
-    have treeSecondSelected :
-        TreeMissingColors secondStable (series.data.tree q.succ.castSucc) =
+    have treeSecondSelected : TreeMissingColors secondStable (series.data.tree q.succ.castSucc) =
           TreeMissingColors choice.selected (series.data.tree q.succ.castSucc) :=
       treeMissingTransport secondStable choice.selected (by
         intro w hw
@@ -1117,8 +1228,7 @@ theorem ParallelExtensionUndoStable {V E : Type*}
         inferInstance inferInstance (@G) (@k) (@rounds) (@e0) (@input) (@series) (@q) (@chosenGamma)
         (@secondStable) (@secondStableProper) (@choice) (@currentColoring) (@hmissing) (@hcompEdge)
         (@hchoiceSecond) (@hneq) (@hfcomponent)
-    have sigmaColorMissing : choice.color ∈
-        MissingColors G sigma choice.vertex := by
+    have sigmaColorMissing : choice.color ∈ MissingColors G sigma choice.vertex := by
       rw [hsigmaStable.2 choice.vertex hv]
       exact currentColorMissing
     have treeSelectedPrevious :
@@ -1141,8 +1251,7 @@ theorem ParallelExtensionUndoStable {V E : Type*}
         TreeMissingColors choice.selected (series.data.tree q.succ.castSucc) ∪
           insert choice.color (TashkinovStoredColors series.data q.castSucc) := by
       apply helper_gammaControl_1367 <;> assumption
-    have stableSecond : StableColoring
-        (series.data.tree q.succ.castSucc)
+    have stableSecond : StableColoring (series.data.tree q.succ.castSucc)
         (insert choice.color (TashkinovStoredColors series.data q.castSucc))
         secondStable undone := by
       apply GoldbergSeymour.helper_stableSecond_588 <;> assumption
@@ -1152,17 +1261,13 @@ theorem ParallelExtensionUndoStable {V E : Type*}
         (@secondStableRelation) (@undoneProper) (@undoneOne) (@treeSecondSelected) (@stableSecond)
     exact ⟨stableSecond, stableSelected, by
       apply (sc1 G e0 (series.data.tree q.succ.castSucc)
-        (TashkinovStoredColors series.data q.castSucc)
-        (series.data.coloring q.castSucc) undone
-        (by exact previousProper) (by exact previousOneUncolored)
-        undoneProper undoneOne).2
-      have selectedCriterion :=
-        ((sc1 G e0 (series.data.tree q.succ.castSucc)
+        (TashkinovStoredColors series.data q.castSucc) (series.data.coloring q.castSucc) undone
+        (by exact previousProper) (by exact previousOneUncolored) undoneProper undoneOne).2
+      have selectedCriterion := ((sc1 G e0 (series.data.tree q.succ.castSucc)
           (insert choice.color (TashkinovStoredColors series.data q.castSucc))
           choice.selected undone choice.selectedProper choice.selectedOneUncolored
           undoneProper undoneOne).mp stableSelected)
-      have previousCriterion :=
-        ((sc1 G e0 (series.data.tree q.succ.castSucc)
+      have previousCriterion := ((sc1 G e0 (series.data.tree q.succ.castSucc)
           (TashkinovStoredColors series.data q.castSucc)
           (series.data.coloring q.castSucc) choice.selected
           previousProper previousOneUncolored choice.selectedProper
@@ -1172,15 +1277,13 @@ theorem ParallelExtensionUndoStable {V E : Type*}
       · apply helper_branch_1407 <;> assumption
       · rcases h with ⟨c, hc, hcf⟩
         have hc2 := hc
-        have hc2 : c ∈ TreeMissingColors choice.selected
-            (series.data.tree q.succ.castSucc) ∪
+        have hc2 : c ∈ TreeMissingColors choice.selected (series.data.tree q.succ.castSucc) ∪
             insert choice.color (TashkinovStoredColors series.data q.castSucc) := by
           rcases Finset.mem_union.mp hc with hc | hc
           · exact Finset.mem_union.mpr (Or.inl (by rw [treeSelectedPrevious]; exact hc))
           · exact Finset.mem_union.mpr (Or.inr (Finset.mem_insert_of_mem hc))
         have hstable := selectedCriterion f hf (Or.inr ⟨c, hc2, hcf⟩)
-        have hsel := previousCriterion f hf
-          (Or.inr ⟨c, hc, hstable.symm.trans hcf⟩)
+        have hsel := previousCriterion f hf (Or.inr ⟨c, hc, hstable.symm.trans hcf⟩)
         exact hstable.trans hsel⟩
 
 end GoldbergSeymour

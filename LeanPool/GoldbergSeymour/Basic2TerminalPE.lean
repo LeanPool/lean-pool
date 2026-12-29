@@ -289,8 +289,7 @@ private theorem helper_continuation_618.{u_1, u_2} :
   intro V E _ _ _ G k e0 input T generating ett hpositive hlower orderTransfer sigma delta v hvFinal
       q vi hkind hchosen hvN w
   set terminal : Fin (ett.rounds + (1 : ℕ)) := Fin.last ett.rounds
-  set previous : Fin ett.rounds := (⟨ett.rounds - (1 : ℕ), by omega⟩ :
-                        Fin ett.rounds)
+  set previous : Fin ett.rounds := (⟨ett.rounds - (1 : ℕ), by omega⟩ : Fin ett.rounds)
   intro htreeTerminal gamma choice
   set recovered : PartialEdgeColoring E k := TwoColorComponentSwap G sigma gamma choice.color
       (Sum.inl choice.vertex)
@@ -311,12 +310,10 @@ private theorem helper_continuation_618.{u_1, u_2} :
     apply Fin.ext
     simp [r, terminal]
     omega
-  have hvLower : v ∈ TreeSequenceVertexSet
-      (ett.series.data.tree ⟨r + 1, by omega⟩) := by
+  have hvLower : v ∈ TreeSequenceVertexSet (ett.series.data.tree ⟨r + 1, by omega⟩) := by
     rw [hdisplay]
     exact hvN
-  rcases hdata nLower with
-    ⟨hnColor, hnRawStored, hnEdges, hnKind, hnVertex, hnOutside,
+  rcases hdata nLower with ⟨hnColor, hnRawStored, hnEdges, hnKind, hnVertex, hnOutside,
       hnDelta, hnGamma, hnStored, hnCert⟩
   have hnColor' : lower.series.data.coloring nLower =
       ett.series.data.coloring previous.castSucc := by
@@ -324,13 +321,11 @@ private theorem helper_continuation_618.{u_1, u_2} :
   have hnStored' : TashkinovStoredColors lower.series.data nLower =
       TashkinovStoredColors ett.series.data previous.castSucc := by
     rw [hnStored, hnCast]
-  have hnTree' : lower.series.data.tree nLower.castSucc =
-      ett.series.data.tree ⟨r, by omega⟩ := by
+  have hnTree' : lower.series.data.tree nLower.castSucc = ett.series.data.tree ⟨r, by omega⟩ := by
     rw [htree nLower.castSucc, hnTreeCast, ← hrTree]
   have hstableR := hrecoveredStable.mono hRTerminal.vertexSet_subset
     (fun _ membership => membership)
-  have hstableLower : StableColoring
-      (lower.series.data.tree nLower.castSucc)
+  have hstableLower : StableColoring (lower.series.data.tree nLower.castSucc)
       (TashkinovStoredColors lower.series.data nLower)
       (lower.series.data.coloring nLower) recovered := by
     rw [hnTree', hnStored', hnColor']
@@ -339,12 +334,9 @@ private theorem helper_continuation_618.{u_1, u_2} :
   have hqCast : Fin.castLE (by omega) qLower.succ = q.succ := by
     apply Fin.ext
     rfl
-  rcases hdata qLower.succ with
-    ⟨_, _, _, hqKind, hqVertex, _, _, _, _, _⟩
-  have hkindLower : lower.series.data.kind qLower.succ =
-        some TashkinovExtensionKind.PE ∨
-      lower.series.data.kind qLower.succ =
-        some TashkinovExtensionKind.SE := by
+  rcases hdata qLower.succ with ⟨_, _, _, hqKind, hqVertex, _, _, _, _, _⟩
+  have hkindLower : lower.series.data.kind qLower.succ = some TashkinovExtensionKind.PE ∨
+      lower.series.data.kind qLower.succ = some TashkinovExtensionKind.SE := by
     rw [hqKind, hqCast]
     exact hkind
   have hchosenLower : lower.series.data.chosenVertex qLower.succ =
@@ -374,21 +366,17 @@ private theorem helper_continuation_618.{u_1, u_2} :
       delta w := by
     rw [hnTree']
     exact hwBoundaryR
-  have hwvLower : TreeVertexOrder
-      (lower.series.data.tree nLower.castSucc) w v := by
+  have hwvLower : TreeVertexOrder (lower.series.data.tree nLower.castSucc) w v := by
     rw [hnTree']
     exact hwvR
-  have hlowerFive :=
-    (hlower lower (by omega) (by omega) hmaxLower).2.2.2.2.1
+  have hlowerFive := (hlower lower (by omega) (by omega) hmaxLower).2.2.2.2.1
   have hresult := hlowerFive recovered hrecoveredProper hrecoveredOne
     hstableLower delta hdefectiveLower v hvBoundaryLower
-    ⟨w, hwBoundaryLower, hwvLower⟩ hvLower qLower vi hkindLower
-    hchosenLower hfirstLower
+    ⟨w, hwBoundaryLower, hwvLower⟩ hvLower qLower vi hkindLower hchosenLower hfirstLower
   rcases hresult with heq | horder
   · exact Or.inl heq
   · apply Or.inr
-    have hdisplayToT : TreeSequenceInitialSegment
-        (ett.series.data.tree ⟨r + 1, by omega⟩) T := by
+    have hdisplayToT : TreeSequenceInitialSegment (ett.series.data.tree ⟨r + 1, by omega⟩) T := by
       rw [hdisplay]
       rw [htreeTerminal]
       exact ett.abovePenultimate

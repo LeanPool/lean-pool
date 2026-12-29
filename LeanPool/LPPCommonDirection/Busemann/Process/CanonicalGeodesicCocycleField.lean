@@ -108,50 +108,38 @@ version. Strong Existence, B-def, B_u and lm:B-cK, lines 1007–1038. -/
 theorem exists_forward_real_cocycle_of_coalescing_geodesic_family
     (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (hμ : LPPStatements.NotAPointMass μ)
-    (hmoment : ∃ p : ℝ, 2 < p ∧
-      (∫⁻ t, ENNReal.ofReal (|t| ^ p) ∂μ) < ∞)
+    (hmoment : ∃ p : ℝ, 2 < p ∧ (∫⁻ t, ENNReal.ofReal (|t| ^ p) ∂μ) < ∞)
     (π : Lattice → Environment → (ℕ → Lattice))
     (hMeas : ∀ u : Lattice, Measurable (π u))
-    (hGeo : ∀ u : Lattice, ∀ᵐ ω ∂environmentLaw μ,
-      IsLocallyRightmostGeodesic ω u (π u ω))
+    (hGeo : ∀ u : Lattice, ∀ᵐ ω ∂environmentLaw μ, IsLocallyRightmostGeodesic ω u (π u ω))
     (hShift : ∀ u : Lattice, ∀ᵐ ω ∂environmentLaw μ,
       π u ω = (fun n : ℕ => π 0 (environmentTranslationEquiv u ω) n + u))
-    (hCoal : ∀ u v : Lattice, ∀ᵐ ω ∂environmentLaw μ,
-      pathsCoalesce u v (π u ω) (π v ω)) :
-    ∃ C : Lattice → Lattice → Environment → ℝ,
-      isShiftCovariantCocycle (environmentLaw μ)
+    (hCoal : ∀ u v : Lattice, ∀ᵐ ω ∂environmentLaw μ, pathsCoalesce u v (π u ω) (π v ω)) :
+    ∃ C : Lattice → Lattice → Environment → ℝ, isShiftCovariantCocycle (environmentLaw μ)
         (fun z ω => environmentTranslationEquiv z ω) C ∧
-      recoversWeightMapAE (environmentLaw μ)
-        (fun ω : Environment => ω) C ∧
+      recoversWeightMapAE (environmentLaw μ) (fun ω : Environment => ω) C ∧
       IsForwardMeasurable C ∧
       ∀ᵐ ω ∂environmentLaw μ, ∀ u : Lattice,
         hasPassageDifferenceLimits ω (π u ω) (fun x y => C x y ω) := by
   classical
   let P : Measure Environment := environmentLaw μ
   obtain ⟨A, hAmeas, hAone, hAfield⟩ :=
-    exists_full_event_unique_real_cocycle_of_coalescing_geodesic_family
-      μ hμ hmoment
-  have hAae : ∀ᵐ ω ∂P, ω ∈ A :=
-    (mem_ae_iff_prob_eq_one hAmeas).mpr hAone
-  have hGeoAll : ∀ᵐ ω ∂P, ∀ u : Lattice,
-      IsLocallyRightmostGeodesic ω u (π u ω) :=
+    exists_full_event_unique_real_cocycle_of_coalescing_geodesic_family μ hμ hmoment
+  have hAae : ∀ᵐ ω ∂P, ω ∈ A := (mem_ae_iff_prob_eq_one hAmeas).mpr hAone
+  have hGeoAll : ∀ᵐ ω ∂P, ∀ u : Lattice, IsLocallyRightmostGeodesic ω u (π u ω) :=
     ae_all_iff.mpr hGeo
-  have hCoalAll : ∀ᵐ ω ∂P, ∀ u v : Lattice,
-      pathsCoalesce u v (π u ω) (π v ω) :=
+  have hCoalAll : ∀ᵐ ω ∂P, ∀ u v : Lattice, pathsCoalesce u v (π u ω) (π v ω) :=
     ae_all_iff.mpr fun u => ae_all_iff.mpr (hCoal u)
   -- Select the forward versions of this same original-space family.
-  have hSystem : IsShiftCovariantCoalescingGeodesicSystem μ π :=
-    ⟨hMeas, hGeo, hShift, hCoal⟩
+  have hSystem : IsShiftCovariantCoalescingGeodesicSystem μ π := ⟨hMeas, hGeo, hShift, hCoal⟩
   have hVersions := hSystem.exists_forward_measurable_versions
   choose F hFMeas hFEq using hVersions
-  have hFAll : ∀ᵐ ω ∂P, ∀ u : Lattice, π u ω = F u ω :=
-    ae_all_iff.mpr hFEq
+  have hFAll : ∀ᵐ ω ∂P, ∀ u : Lattice, π u ω = F u ω := ae_all_iff.mpr hFEq
   let D (x y : Lattice) (n : ℕ) (ω : Environment) : ℝ :=
     let v := F (x ⊓ y) ω n
     lastPassage ω x ((v.1 - x.1).toNat, (v.2 - x.2).toNat) -
       lastPassage ω y ((v.1 - y.1).toNat, (v.2 - y.2).toNat)
-  let C : Lattice → Lattice → Environment → ℝ :=
-    fun x y ω => limUnder atTop (fun n => D x y n ω)
+  let C : Lattice → Lattice → Environment → ℝ := fun x y ω => limUnder atTop (fun n => D x y n ω)
   -- A finite passage at the versioned random endpoint reads only forward weights.
   have hDMeas (u x y : Lattice) (hux : u ≤ x) (huy : u ≤ y)
       (n : ℕ) :
@@ -262,9 +250,7 @@ theorem exists_forward_real_cocycle_of_coalescing_geodesic_family
       rw [hRay N]
       rcases hy with ⟨hy₁, hy₂⟩
       constructor <;> simp only [Prod.fst_add, Prod.snd_add] <;> omega
-    have hSeq (n : ℕ) :
-        lastPassage ω (x + z)
-          ((((π z ω) (N + n)).1 - (x + z).1).toNat,
+    have hSeq (n : ℕ) : lastPassage ω (x + z) ((((π z ω) (N + n)).1 - (x + z).1).toNat,
            (((π z ω) (N + n)).2 - (x + z).2).toNat) -
         lastPassage ω (y + z)
           ((((π z ω) (N + n)).1 - (y + z).1).toNat,
@@ -313,12 +299,8 @@ theorem exists_forward_real_cocycle_of_coalescing_geodesic_family
   have hLimits : ∀ᵐ ω ∂P, ∀ u x y : Lattice, ∀ N : ℕ,
       x ≤ π u ω N → y ≤ π u ω N →
       Tendsto (fun n : ℕ =>
-        lastPassage ω x
-          ((((π u ω) (N + n)).1 - x.1).toNat,
-           (((π u ω) (N + n)).2 - x.2).toNat) -
-        lastPassage ω y
-          ((((π u ω) (N + n)).1 - y.1).toNat,
-           (((π u ω) (N + n)).2 - y.2).toNat))
+        lastPassage ω x ((((π u ω) (N + n)).1 - x.1).toNat, (((π u ω) (N + n)).2 - x.2).toNat) -
+        lastPassage ω y ((((π u ω) (N + n)).1 - y.1).toNat, (((π u ω) (N + n)).2 - y.2).toNat))
         atTop (𝓝 (C x y ω)) := by
     filter_upwards [hMain] with ω hω
     exact hω.1

@@ -148,14 +148,12 @@ theorem heatRegEnergy_integral_hasDerivAt {b : Vec3 → Vec3}
     {t η : ℝ} (ht : 0 < t) (hη : 0 < η) :
     HasDerivAt (fun s : ℝ =>
       ∫ x : Vec3, heatRegEnergy η (heatConvVec3 s b x))
-      (∫ x : Vec3, ∑ i : Fin 3,
-        heatRegTest η (heatConvVec3 t b x) i *
+      (∫ x : Vec3, ∑ i : Fin 3, heatRegTest η (heatConvVec3 t b x) i *
           heatConv t (CKN.spatialLaplacian (fun y => b y i)) x) t := by
   have hLap (i : Fin 3) : ContDiff ℝ (⊤ : ℕ∞)
       (fun x => CKN.spatialLaplacian (fun y => b y i) x) :=
     CKN.contDiff_spatialLaplacian_smooth (hb i)
-  have hLapC (i : Fin 3) : HasCompactSupport
-      (fun x => CKN.spatialLaplacian (fun y => b y i) x) :=
+  have hLapC (i : Fin 3) : HasCompactSupport (fun x => CKN.spatialLaplacian (fun y => b y i) x) :=
     CKN.hasCompactSupport_spatialLaplacian (hbc i)
   let bLap : Vec3 → Vec3 := fun x i =>
     CKN.spatialLaplacian (fun y => b y i) x
@@ -271,14 +269,10 @@ theorem heatRegEnergy_integral_hasDerivAt {b : Vec3 → Vec3}
         _ = M ^ 2 * N / (1 + vec3EuclideanNorm x) ^ 6 := by
           rw [div_pow, ← pow_mul]
           ring
-    have hsum : |∑ i : Fin 3,
-        heatRegTest η (heatConvVec3 s b x) i *
-          heatConvVec3 s bLap x i| ≤
+    have hsum : |∑ i : Fin 3, heatRegTest η (heatConvVec3 s b x) i * heatConvVec3 s bLap x i| ≤
         3 * (M ^ 2 * N / (1 + vec3EuclideanNorm x) ^ 6) := by
       calc
-        |∑ i : Fin 3,
-            heatRegTest η (heatConvVec3 s b x) i *
-              heatConvVec3 s bLap x i| ≤
+        |∑ i : Fin 3, heatRegTest η (heatConvVec3 s b x) i * heatConvVec3 s bLap x i| ≤
           ∑ i : Fin 3, |heatRegTest η (heatConvVec3 s b x) i *
             heatConvVec3 s bLap x i| := Finset.abs_sum_le_sum_abs _ _
         _ ≤ ∑ _i : Fin 3, M ^ 2 * N /
@@ -288,9 +282,7 @@ theorem heatRegEnergy_integral_hasDerivAt {b : Vec3 → Vec3}
           exact hterm i
         _ = 3 * (M ^ 2 * N / (1 + vec3EuclideanNorm x) ^ 6) := by
           simp
-    have hcompare :
-        3 * (M ^ 2 * N / (1 + vec3EuclideanNorm x) ^ 6) ≤
-          B / (1 + ‖x‖) ^ 6 := by
+    have hcompare : 3 * (M ^ 2 * N / (1 + vec3EuclideanNorm x) ^ 6) ≤ B / (1 + ‖x‖) ^ 6 := by
       dsimp [B]
       have hquot : M ^ 2 * N / (1 + vec3EuclideanNorm x) ^ 6 ≤
           M ^ 2 * N / (1 + ‖x‖) ^ 6 :=

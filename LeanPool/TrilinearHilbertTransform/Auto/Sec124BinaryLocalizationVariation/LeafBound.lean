@@ -101,52 +101,39 @@ given an expansion of the upper guard input in pure bounded charts of vertices o
 mask, the form of the leaf inputs is the sum over the current groups of the forms of their ball
 outputs, up to the old-source (`τ_o`), matching (`τ_m`), separation (`τ₂`) and residual (`τ_r`)
 errors; the first ball outputs expand with coefficient sums at most `colBudget √N_t S`. -/
-theorem leaf_bound (cat : Fin 4 → List (CatCol bf.Vtx))
-    (hT : ∀ l, ∀ e ∈ cat l, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
-      e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-    (htag : ∀ l, ∀ e ∈ cat l, bf.occAvail e.tag.2.1 e.tag.1)
-    {I : ℤ × ℤ} (hI : I ∈ A.cells) (x : Fin 4 → ColumnL2 (bf.Lab ⊕ Fin fp.Mc)) {τ : ℕ → ℝ}
-    (hpass : ∀ l (w : fp.TestName I Unit), (fp.testOf l I (fun _ => x l) w).Pass A.G
-      (bf.origCols l) I A.csrc A.Hsrc bf.vtag (A.w I) (τ (fp.testOf l I (fun _ => x l) w).r)
-        fp.mH (cat l))
-    (hsucc : ∀ w ∈ bf.admT.X (bf.admAt I),
-      fp.K.Success (fp.K.colorData (bf.admT.st (bf.admAt I)) w))
-    {fuel : ℕ} {up₀ : Fin 4} (hL1 : 1 ≤ fp.Lc) (hfuel : fp.Lc - 1 < 2 ^ fuel)
-    (hmH : fuel ≤ fp.mH) {s : ℕ} (hs : s < (searchList fuel fp.Lc up₀).length)
-    {τo τm τr τ₂ Sz Nt : ℝ} (hτo : 0 ≤ τo) (hτm : 0 ≤ τm) (hτr : 0 ≤ τr) (hτ₂ : 0 < τ₂)
-    (hτ₂1 : τ₂ ≤ 1)
-    (hHed : Real.exp (A.Dg * (1 + Real.log A.Hsrc + Real.log τ₂⁻¹) ^ A.Dg) ≤ fp.Hed)
-    (hτo' : τ (fp.crank ((leafAt fuel fp.Lc up₀ s).k - 1)) ≤ τo) (hτm' : τ (fp.Lc + 1) ≤ τm)
-    (hτr' : ∀ j, 2 ≤ j → j ≤ 4 → τ (fp.Lc + j) ≤ τr) (hSz0 : 0 < Sz)
-    (hSz : ∀ l, ‖x l‖ / Real.sqrt (dyadicGridLength A.G I.1) ≤ Sz) (d : bf.Vtx)
-    {ι : Type} (S : Finset ι) (a : ι → ℂ) (φ : ι → ColumnL2 (bf.Lab ⊕ Fin fp.Mc))
-    (hx : fp.inputL cat I x (leafAt fuel fp.Lc up₀ s).layers (leafAt fuel fp.Lc up₀ s).up =
-      ∑ v ∈ S, a v • φ v)
-    (hsrc : ∀ v ∈ S, ∃ (y : bf.Vtx) (hpad : ℕ),
-      hpad ≤ fp.cbase (leafAt fuel fp.Lc up₀ s).k + fp.P + 1 ∧
-      y ∈ fp.K.cumMask bf.admT A.famVtxBound (leafAt fuel fp.Lc up₀ s).k hpad (bf.admAt I) ∧
-      ∃ Ay : QuadraticChartData (bf.vtag y).dim, QuadraticChartComplexity A.csrc A.Hsrc Ay ∧
-        IsBoundedQuadraticChart Ay ∧ Ay.horizontal = (bf.vtag y).θ ∧
-        Ay.matrix = (slotCoeff (leafAt fuel fp.Lc up₀ s).up : ℚ) • (bf.vtag y).C ∧
-        Ay.quadratic = slotCoeff (leafAt fuel fp.Lc up₀ s).up * (bf.vtag y).lam ∧
-        ∀ᵐ z ∂volume, z ∈ dyadicGridCell A.G I.1 I.2 → augPhys (φ v) z = quadraticChartAtom Ay z)
-    (hNt : ∀ G ∈ fp.groupsAt I (leafAt fuel fp.Lc up₀ s).k,
-      ((mainLabelsM A.G fp.Mc (bf.origCols (thirdSlot (leafAt fuel fp.Lc up₀ s).up
-        (leafAt fuel fp.Lc up₀ s).low)) (cat (thirdSlot (leafAt fuel fp.Lc up₀ s).up
-          (leafAt fuel fp.Lc up₀ s).low)) I (fp.Lc + 1)
-            (fun y => ∃ p : Fin fp.P, fp.bmask I G 1 (p + 1) y) d).card : ℝ) ≤ Nt) :
-    ‖cellForm (dyadicGridLength_pos A.G I.1) (A.adm I hI) (bf.Lab ⊕ Fin fp.Mc)
-        (fp.inputL cat I x (leafAt fuel fp.Lc up₀ s).layers) -
-      ∑ G ∈ fp.groupsAt I (leafAt fuel fp.Lc up₀ s).k,
-        cellForm (dyadicGridLength_pos A.G I.1) (A.adm I hI) (bf.Lab ⊕ Fin fp.Mc)
-          (fun l => fp.ballFilt l (cat l) I G ((leafAt fuel fp.Lc up₀ s).role l)
-            (fp.inputL cat I x (leafAt fuel fp.Lc up₀ s).layers l))‖ ≤
-      (∑ v ∈ S, ‖a v‖) * (((fp.groupsAt I (leafAt fuel fp.Lc up₀ s).k).card + 1) *
-          (τo * Sz * Sz * Sz) + τm * Sz * Sz * Sz +
-          (fp.groupsAt I (leafAt fuel fp.Lc up₀ s).k).card *
-            (τ₂ * Sz * Sz * (A.colBudget * Real.sqrt Nt * Sz))) +
-        (fp.groupsAt I (leafAt fuel fp.Lc up₀ s).k).card *
-          (3 * ((A.colBudget * Real.sqrt Nt * Sz) * (τr * Sz * Sz * Sz))) := by
+theorem leaf_bound (cat : Fin 4 → List (CatCol bf.Vtx)) (hT : ∀ l, ∀ e ∈ cat l, ∃ R ∈ residueBox
+    (bf.vtag e.tag).dim 9, ∃ γ : ℝ, e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
+    (htag : ∀ l, ∀ e ∈ cat l, bf.occAvail e.tag.2.1 e.tag.1) {I : ℤ × ℤ} (hI : I ∈ A.cells) (x :
+    Fin 4 → ColumnL2 (bf.Lab ⊕ Fin fp.Mc)) {τ : ℕ → ℝ} (hpass : ∀ l (w : fp.TestName I Unit),
+    (fp.testOf l I (fun _ => x l) w).Pass A.G (bf.origCols l) I A.csrc A.Hsrc bf.vtag (A.w I) (τ
+    (fp.testOf l I (fun _ => x l) w).r) fp.mH (cat l)) (hsucc : ∀ w ∈ bf.admT.X (bf.admAt I),
+    fp.K.Success (fp.K.colorData (bf.admT.st (bf.admAt I)) w)) {fuel : ℕ} {up₀ : Fin 4} (hL1 : 1 ≤
+    fp.Lc) (hfuel : fp.Lc - 1 < 2 ^ fuel) (hmH : fuel ≤ fp.mH) {s : ℕ} (hs : s < (searchList fuel
+    fp.Lc up₀).length) {τo τm τr τ₂ Sz Nt : ℝ} (hτo : 0 ≤ τo) (hτm : 0 ≤ τm) (hτr : 0 ≤ τr) (hτ₂ :
+    0 < τ₂) (hτ₂1 : τ₂ ≤ 1) (hHed : Real.exp (A.Dg * (1 + Real.log A.Hsrc + Real.log τ₂⁻¹) ^ A.Dg)
+    ≤ fp.Hed) (hτo' : τ (fp.crank ((leafAt fuel fp.Lc up₀ s).k - 1)) ≤ τo) (hτm' : τ (fp.Lc + 1) ≤
+    τm) (hτr' : ∀ j, 2 ≤ j → j ≤ 4 → τ (fp.Lc + j) ≤ τr) (hSz0 : 0 < Sz) (hSz : ∀ l, ‖x l‖ /
+    Real.sqrt (dyadicGridLength A.G I.1) ≤ Sz) (d : bf.Vtx) {ι : Type} (S : Finset ι) (a : ι → ℂ)
+    (φ : ι → ColumnL2 (bf.Lab ⊕ Fin fp.Mc)) (hx : fp.inputL cat I x (leafAt fuel fp.Lc up₀
+    s).layers (leafAt fuel fp.Lc up₀ s).up = ∑ v ∈ S, a v • φ v) (hsrc : ∀ v ∈ S, ∃ (y : bf.Vtx)
+    (hpad : ℕ), hpad ≤ fp.cbase (leafAt fuel fp.Lc up₀ s).k + fp.P + 1 ∧ y ∈ fp.K.cumMask bf.admT
+    A.famVtxBound (leafAt fuel fp.Lc up₀ s).k hpad (bf.admAt I) ∧ ∃ Ay : QuadraticChartData
+    (bf.vtag y).dim, QuadraticChartComplexity A.csrc A.Hsrc Ay ∧ IsBoundedQuadraticChart Ay ∧
+    Ay.horizontal = (bf.vtag y).θ ∧ Ay.matrix = (slotCoeff (leafAt fuel fp.Lc up₀ s).up : ℚ) •
+    (bf.vtag y).C ∧ Ay.quadratic = slotCoeff (leafAt fuel fp.Lc up₀ s).up * (bf.vtag y).lam ∧ ∀ᵐ z
+    ∂volume, z ∈ dyadicGridCell A.G I.1 I.2 → augPhys (φ v) z = quadraticChartAtom Ay z) (hNt : ∀
+    G ∈ fp.groupsAt I (leafAt fuel fp.Lc up₀ s).k, ((mainLabelsM A.G fp.Mc (bf.origCols (thirdSlot
+    (leafAt fuel fp.Lc up₀ s).up (leafAt fuel fp.Lc up₀ s).low)) (cat (thirdSlot (leafAt fuel
+    fp.Lc up₀ s).up (leafAt fuel fp.Lc up₀ s).low)) I (fp.Lc + 1) (fun y => ∃ p : Fin fp.P,
+    fp.bmask I G 1 (p + 1) y) d).card : ℝ) ≤ Nt) : ‖cellForm (dyadicGridLength_pos A.G I.1) (A.adm
+    I hI) (bf.Lab ⊕ Fin fp.Mc) (fp.inputL cat I x (leafAt fuel fp.Lc up₀ s).layers) - ∑ G ∈
+    fp.groupsAt I (leafAt fuel fp.Lc up₀ s).k, cellForm (dyadicGridLength_pos A.G I.1) (A.adm I
+    hI) (bf.Lab ⊕ Fin fp.Mc) (fun l => fp.ballFilt l (cat l) I G ((leafAt fuel fp.Lc up₀ s).role
+    l) (fp.inputL cat I x (leafAt fuel fp.Lc up₀ s).layers l))‖ ≤ (∑ v ∈ S, ‖a v‖) *
+    (((fp.groupsAt I (leafAt fuel fp.Lc up₀ s).k).card + 1) * (τo * Sz * Sz * Sz) + τm * Sz * Sz *
+    Sz + (fp.groupsAt I (leafAt fuel fp.Lc up₀ s).k).card * (τ₂ * Sz * Sz * (A.colBudget *
+    Real.sqrt Nt * Sz))) + (fp.groupsAt I (leafAt fuel fp.Lc up₀ s).k).card * (3 * ((A.colBudget *
+    Real.sqrt Nt * Sz) * (τr * Sz * Sz * Sz))) := by
   obtain ⟨-, hk1, hkL, hinv⟩ := leafAt_facts hL1 hfuel hs
   obtain ⟨hlowup, -, hlow⟩ := hinv
   have hmemL := leafAt_mem hs
@@ -170,14 +157,12 @@ theorem leaf_bound (cat : Fin 4 → List (CatCol bf.Vtx))
   have hcN0 : ∀ l, 0 ≤ cellNorm A.G I (x l) := fun l => Real.sqrt_nonneg _
   set Gs := fp.groupsAt I Lf.k with hGs
   -- the sources of the upper guard
-  have hsrc' : ∀ v : S, ∃ (y : bf.Vtx) (hpad : ℕ), hpad ≤ fp.cbase Lf.k + fp.P + 1 ∧
-      y ∈ fp.K.cumMask bf.admT A.famVtxBound Lf.k hpad (bf.admAt I) ∧
-      ∃ Ay : QuadraticChartData (bf.vtag y).dim, QuadraticChartComplexity A.csrc A.Hsrc Ay ∧
-        IsBoundedQuadraticChart Ay ∧ Ay.horizontal = (bf.vtag y).θ ∧
-        Ay.matrix = (slotCoeff u : ℚ) • (bf.vtag y).C ∧
-        Ay.quadratic = slotCoeff u * (bf.vtag y).lam ∧
-        ∀ᵐ z ∂volume, z ∈ dyadicGridCell A.G I.1 I.2 → augPhys (φ v) z = quadraticChartAtom Ay z :=
-    fun v => hsrc v v.2
+  have hsrc' : ∀ v : S, ∃ (y : bf.Vtx) (hpad : ℕ), hpad ≤ fp.cbase Lf.k + fp.P + 1 ∧ y ∈
+    fp.K.cumMask bf.admT A.famVtxBound Lf.k hpad (bf.admAt I) ∧ ∃ Ay : QuadraticChartData (bf.vtag
+    y).dim, QuadraticChartComplexity A.csrc A.Hsrc Ay ∧ IsBoundedQuadraticChart Ay ∧ Ay.horizontal
+    = (bf.vtag y).θ ∧ Ay.matrix = (slotCoeff u : ℚ) • (bf.vtag y).C ∧ Ay.quadratic = slotCoeff u *
+    (bf.vtag y).lam ∧ ∀ᵐ z ∂volume, z ∈ dyadicGridCell A.G I.1 I.2 → augPhys (φ v) z =
+    quadraticChartAtom Ay z := fun v => hsrc v v.2
   choose X hpad hpadle hXm Ax hAx hAb hθ hM hq hae using hsrc'
   -- the groups of the sources
   set! grp : S → Option bf.Grp := fun v =>
@@ -207,16 +192,15 @@ theorem leaf_bound (cat : Fin 4 → List (CatCol bf.Vtx))
     (fun p y hy => ⟨p, hy⟩) d (xs t)
   choose c hc hcb using hexp0
   -- the charts of the main labels of the slot `t`
-  have hch : ∀ v ∈ mainLabels A.G fp.Mc (bf.origCols t) (cat t) I (fp.Lc + 1),
-      ∃ A' : QuadraticChartData (bf.vtag (labelTag (bf.origCols t) (cat t) I d v)).dim,
-        QuadraticChartComplexity A.csrc A.Hsrc A' ∧ IsBoundedQuadraticChart A' ∧
-        A'.horizontal = (bf.vtag (labelTag (bf.origCols t) (cat t) I d v)).θ ∧
-        A'.matrix = (slotCoeff t : ℚ) • (bf.vtag (labelTag (bf.origCols t) (cat t) I d v)).C ∧
-        A'.quadratic = slotCoeff t * (bf.vtag (labelTag (bf.origCols t) (cat t) I d v)).lam ∧
-        ∀ᵐ y ∂volume, y ∈ dyadicGridCell A.G I.1 I.2 →
-          augPhys (mainCol A.G fp.Mc (bf.origCols t) (cat t) I v) y = quadraticChartAtom A' y :=
-    fun v hv => (bf.mainLabel_source t (cat t) (hT t) (htag t) I (fp.Lc + 1) (fun _ => True) d
-      (mem_mainLabelsM.mpr ⟨hv, trivial⟩)).2
+  have hch : ∀ v ∈ mainLabels A.G fp.Mc (bf.origCols t) (cat t) I (fp.Lc + 1), ∃ A' :
+    QuadraticChartData (bf.vtag (labelTag (bf.origCols t) (cat t) I d v)).dim,
+    QuadraticChartComplexity A.csrc A.Hsrc A' ∧ IsBoundedQuadraticChart A' ∧ A'.horizontal =
+    (bf.vtag (labelTag (bf.origCols t) (cat t) I d v)).θ ∧ A'.matrix = (slotCoeff t : ℚ) •
+    (bf.vtag (labelTag (bf.origCols t) (cat t) I d v)).C ∧ A'.quadratic = slotCoeff t * (bf.vtag
+    (labelTag (bf.origCols t) (cat t) I d v)).lam ∧ ∀ᵐ y ∂volume, y ∈ dyadicGridCell A.G I.1 I.2 →
+    augPhys (mainCol A.G fp.Mc (bf.origCols t) (cat t) I v) y = quadraticChartAtom A' y := fun v
+    hv => (bf.mainLabel_source t (cat t) (hT t) (htag t) I (fp.Lc + 1) (fun _ => True) d
+    (mem_mainLabelsM.mpr ⟨hv, trivial⟩)).2
   choose Ach hAch using hch
   set! Y : bf.Lab ⊕ Fin fp.Mc → ℝ → ℂ := fun m =>
     if h : m ∈ mainLabels A.G fp.Mc (bf.origCols t) (cat t) I (fp.Lc + 1) then
@@ -227,23 +211,19 @@ theorem leaf_bound (cat : Fin 4 → List (CatCol bf.Vtx))
     fun G m hm => mainLabelsM_subset _ _ _ _ _ hm
   have hP1 : 1 ≤ fp.P := fp.hP
   -- the residual tests of the ball levels
-  have hball : ∀ G ∈ Gs, ∀ l (j : ℕ), 1 ≤ j → j ≤ 4 →
-      ResidOK A.G I A.csrc A.Hsrc bf.vtag (A.w I) l (fun y => ∀ p : Fin fp.P,
-          fp.bmask I G j (p + 1) y)
-        (xs l - fp.ballFilt l (cat l) I G j (xs l)) (τ (fp.Lc + j) * cellNorm A.G I (x l)) := by
+  have hball : ∀ G ∈ Gs, ∀ l (j : ℕ), 1 ≤ j → j ≤ 4 → ResidOK A.G I A.csrc A.Hsrc bf.vtag (A.w I)
+      l (fun y => ∀ p : Fin fp.P, fp.bmask I G j (p + 1) y) (xs l - fp.ballFilt l (cat l) I G j
+      (xs l)) (τ (fp.Lc + j) * cellNorm A.G I (x l)) := by
     expose_names
     exact @leaf_bound_hball κ c₀ A bf fp cat I hI x τ hpass fuel up₀ s hk1 hkL hlen hle gv hgv
   have h := leaf_error_resid (A.adm I hI) xs (fun G l => fp.ballFilt l (cat l) I G (Lf.role l))
     (fun G l y => fp.norm_ballFilt_apply_le l (cat l) I G _ y) hut hpu.symm hqu.symm hpt.symm
-    hqt.symm hpq hSz0 hSz' S.attach (fun v => a v) (fun v => φ v) X Ax
-    (by rw [Finset.sum_attach S (fun v => a v • φ v)]; exact hx)
-    (fun v _ => ⟨hAx v, hθ v, hM v, hq v, hae v⟩) Gs grp F c
-    (mainCol A.G fp.Mc (bf.origCols t) (cat t) I) Y
-    (labelTag (bf.origCols t) (cat t) I d)
-    (βo := τo * Sz) (βm := τm * Sz) (βr := τr * Sz) (τ₂ := τ₂)
-    (Ct := A.colBudget * Real.sqrt Nt * Sz) (by positivity) (by positivity) (by positivity)
-    hτ₂.le (by have := A.two_le_colBudget; positivity)
-    (fun v _ hg => by
+    hqt.symm hpq hSz0 hSz' S.attach (fun v => a v) (fun v => φ v) X Ax (by rw [Finset.sum_attach S
+    (fun v => a v • φ v)]; exact hx) (fun v _ => ⟨hAx v, hθ v, hM v, hq v, hae v⟩) Gs grp F c
+    (mainCol A.G fp.Mc (bf.origCols t) (cat t) I) Y (labelTag (bf.origCols t) (cat t) I d) (βo :=
+    τo * Sz) (βm := τm * Sz) (βr := τr * Sz) (τ₂ := τ₂) (Ct := A.colBudget * Real.sqrt Nt * Sz)
+    (by positivity) (by positivity) (by positivity) hτ₂.le (by have := A.two_le_colBudget;
+    positivity) (fun v _ hg => by
       have hnot : ¬ ∃ G ∈ Gs, ∀ p' : ℕ, fp.bmask I G 1 (p' + 1) (X v) := by
         intro hcx
         have e : grp v = some (Classical.choose hcx) := dite_eq_left_of_eq_true (eq_true hcx)
@@ -265,8 +245,7 @@ theorem leaf_bound (cat : Fin 4 → List (CatCol bf.Vtx))
           have hcr : 1 ≤ fp.crank (Lf.k - 1) := by unfold crank; omega
           have hcrL : fp.crank (Lf.k - 1) - 1 < fp.Lc + 5 := by unfold crank; omega
           have hR := fp.layer_residOK' (A.adm I hI) g (cat g) (x g) ls' hls' hlen'
-            ⟨fp.crank (Lf.k - 1) - 1, hcrL⟩ (rk := fp.crank (Lf.k - 1))
-            (by simp only; omega)
+            ⟨fp.crank (Lf.k - 1) - 1, hcrL⟩ (rk := fp.crank (Lf.k - 1)) (by simp only; omega)
             (fun p => Sum.inl (⟨Lf.k - 1, by omega⟩, ⟨fp.cbase (Lf.k - 1) + p + 1, by
               have := fp.cbase_le (m := Lf.k - 1) (p := p) p.2.le; omega⟩))
             (fun p y => fp.cmask I (Lf.k - 1) (p + 1) y) (fun p => rfl)
@@ -275,9 +254,8 @@ theorem leaf_bound (cat : Fin 4 → List (CatCol bf.Vtx))
                 (Sum.inl (⟨Lf.k - 1, by omega⟩, ⟨fp.cbase (Lf.k - 1) + pc.1 + 1, by
                   have := fp.cbase_le (m := Lf.k - 1) (p := pc.1) pc.1.2.le; omega⟩))
                 ls' hls' hlen' pc.2)
-              have hr : (fp.testOf g I (fun _ => x g) (fp.layerName I
-                  ⟨fp.crank (Lf.k - 1) - 1, hcrL⟩
-                  (Sum.inl (⟨Lf.k - 1, by omega⟩, ⟨fp.cbase (Lf.k - 1) + pc.1 + 1, by
+              have hr : (fp.testOf g I (fun _ => x g) (fp.layerName I ⟨fp.crank (Lf.k - 1) - 1,
+                  hcrL⟩ (Sum.inl (⟨Lf.k - 1, by omega⟩, ⟨fp.cbase (Lf.k - 1) + pc.1 + 1, by
                     have := fp.cbase_le (m := Lf.k - 1) (p := pc.1) pc.1.2.le; omega⟩))
                   ls' hls' hlen' pc.2)).r = fp.crank (Lf.k - 1) := by
                 change fp.crank (Lf.k - 1) - 1 + 1 = _; omega

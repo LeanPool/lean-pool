@@ -578,68 +578,50 @@ is the prefix's (`c3PreWork`) plus both routes'; the children are `StepChild |W|
 
 The Johnson route's hypotheses (`hBg1'`, `hD'`, `hu`) carry the premise `CJFacts` of the coloured
 pair (stage 14j-5c, `PLAN-14.md` §14.8 item 4); `RunsWithin.m5Case3CJProg` states them without. -/
-theorem RunsWithin.m5Case3CJProg_jp (hOc : MeetsContractOn DV Case3.c3Ops X.O)
-    (hPc : ∀ op x, Case3.c3Ops op → GroupPre DV op x → X.Pre op x)
-    (hO : MeetsContractOn DV rdOps X.O)
-    (hPre : ∀ op x, rdOps op → GroupPre DV op x → X.Pre op x)
-    (hI : HInstValid DV (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D))
-    {hC : CertSetting (GensData.denote N gs) n} {φ : strGroup hC →* Perm (Fin (N - n))}
-    (hφ : IsPhi hC φ)
-    (halt : alternatingGroup (Fin (N - n)) ≤ (baseHom _ n hC.base).range)
-    (hwS : ∀ u : Fin N, u.val < n → u ∈ w.denote N)
-    {Fmap : (Fin N → ℕ) → Subgroup (Perm (Fin N))}
-    (hloc : ∀ x x', (∀ u ∈ w.denote N, x u = x' u) → Fmap x = Fmap x')
-    (heq : ∀ g ∈ GensData.denote N gs, ∀ x,
-      Fmap (relabel g x) = (Fmap x).map (MulAut.conj g).toMonoidHom)
-    {Fx Fy : Subgroup (Perm (Fin N))} (hFxe : Fx = Fmap (xy.1.denote N))
-    (hFye : Fy = Fmap (xy.2.denote N)) (hFxi : IsInvariant Fx (baseSet n N))
-    (hFyi : IsInvariant Fy (baseSet n N))
-    {Vx Vy : List ℕ} (hVx : ∀ v ∈ Vx, v < N - n) (hVxn : Vx.Nodup)
-    (hVy : ∀ v ∈ Vy, v < N - n) (hVyn : Vy.Nodup)
-    (hVxF : ∀ v : Fin (N - n), v.val ∈ Vx ↔ ∀ f ∈ (baseHom Fx n hFxi).range, f v = v)
-    (hVyF : ∀ v : Fin (N - n), v.val ∈ Vy ↔ ∀ f ∈ (baseHom Fy n hFyi).range, f v = v)
-    (hm : 6 ≤ Vx.length) (hVx2 : N - n ≤ 2 * Vx.length) {k : ℕ} (h5 : 5 ≤ k)
-    (hk : k + 2 ≤ N - n)
-    {G₀ : Subgroup (Perm (Fin N))} (B : BackendBounds X DV N sIn G₀) (hgs : gs.length ≤ sIn)
-    (hGG₀ : GensData.denote N gs ≤ G₀) {sk : ℕ} (Bk' : BackendBounds X DV k sk ⊤)
-    (hsk : sIn ≤ k * (sk + 1)) {Bgk Bl Bgs : ℕ}
-    (hBgk : ∀ gs' : GensData, GensData.AllValid N gs' →
-      gs'.length ≤ k.factorial * (sIn + 1) → GensData.denote N gs' ≤ GensData.denote N gs →
-        X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ Bgk)
-    (hBl : ∀ π : PermData, X.B.call GroupOp.lift ((N, gs, d), (baseWin n N, π))
-      (liftModel X.O n (N, gs, d) π) ≤ Bl)
-    (hBgs : ∀ al : List ℕ, al.Nodup → al.length = k → (∀ a ∈ al, a < N - n) → ∀ b₁ b₂,
-      X.B.call GroupOp.generate (N, giantGens X.O n (N, gs, d) al b₁ b₂)
-        (giantSetStabModel X.O n (N, gs, d) al b₁ b₂) ≤ Bgs)
-    {BgP Bmem Bker Bg1' uB : ℕ}
-    (hBgP : X.B.call GroupOp.generate (N - n, gs.map (baseD n N))
-      (X.O.run GroupOp.generate (N - n, gs.map (baseD n N))) ≤ BgP)
-    (hBmem : ∀ g : PermData, g.Valid (N - n) → X.B.call GroupOp.mem (pModel X.O n (N, gs, d), g)
-      (X.O.run GroupOp.mem (pModel X.O n (N, gs, d), g)) ≤ Bmem)
-    (hBker : X.B.call GroupOp.kernel ((N, gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤
-      Bker)
-    (hsub : HSubSolves X body DV sub
-      (fun J => SizeChild sIn (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D)
-        J ∧ StepChild w.1.length (N - n) (J.winSize, J.baseOpt)) C s)
-    (hCmono : ∀ a b, a ≤ b → C a none ≤ C b none)
-    (hB : RDBounds X DV n N sIn Lg Blift Bgen Bo Bk Bcr) (hs : s ≤ sIn)
+theorem RunsWithin.m5Case3CJProg_jp (hOc : MeetsContractOn DV Case3.c3Ops X.O) (hPc : ∀ op x,
+    Case3.c3Ops op → GroupPre DV op x → X.Pre op x) (hO : MeetsContractOn DV rdOps X.O) (hPre : ∀
+    op x, rdOps op → GroupPre DV op x → X.Pre op x) (hI : HInstValid DV (((xy, w, PermData.one N,
+    N, gs, d), n₀, n, some L) : HInstData D)) {hC : CertSetting (GensData.denote N gs) n} {φ :
+    strGroup hC →* Perm (Fin (N - n))} (hφ : IsPhi hC φ) (halt : alternatingGroup (Fin (N - n)) ≤
+    (baseHom _ n hC.base).range) (hwS : ∀ u : Fin N, u.val < n → u ∈ w.denote N) {Fmap : (Fin N →
+    ℕ) → Subgroup (Perm (Fin N))} (hloc : ∀ x x', (∀ u ∈ w.denote N, x u = x' u) → Fmap x = Fmap
+    x') (heq : ∀ g ∈ GensData.denote N gs, ∀ x, Fmap (relabel g x) = (Fmap x).map (MulAut.conj
+    g).toMonoidHom) {Fx Fy : Subgroup (Perm (Fin N))} (hFxe : Fx = Fmap (xy.1.denote N)) (hFye :
+    Fy = Fmap (xy.2.denote N)) (hFxi : IsInvariant Fx (baseSet n N)) (hFyi : IsInvariant Fy
+    (baseSet n N)) {Vx Vy : List ℕ} (hVx : ∀ v ∈ Vx, v < N - n) (hVxn : Vx.Nodup) (hVy : ∀ v ∈ Vy,
+    v < N - n) (hVyn : Vy.Nodup) (hVxF : ∀ v : Fin (N - n), v.val ∈ Vx ↔ ∀ f ∈ (baseHom Fx n
+    hFxi).range, f v = v) (hVyF : ∀ v : Fin (N - n), v.val ∈ Vy ↔ ∀ f ∈ (baseHom Fy n hFyi).range,
+    f v = v) (hm : 6 ≤ Vx.length) (hVx2 : N - n ≤ 2 * Vx.length) {k : ℕ} (h5 : 5 ≤ k) (hk : k + 2
+    ≤ N - n) {G₀ : Subgroup (Perm (Fin N))} (B : BackendBounds X DV N sIn G₀) (hgs : gs.length ≤
+    sIn) (hGG₀ : GensData.denote N gs ≤ G₀) {sk : ℕ} (Bk' : BackendBounds X DV k sk ⊤) (hsk : sIn
+    ≤ k * (sk + 1)) {Bgk Bl Bgs : ℕ} (hBgk : ∀ gs' : GensData, GensData.AllValid N gs' →
+    gs'.length ≤ k.factorial * (sIn + 1) → GensData.denote N gs' ≤ GensData.denote N gs → X.B.call
+    GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ Bgk) (hBl : ∀ π : PermData,
+    X.B.call GroupOp.lift ((N, gs, d), (baseWin n N, π)) (liftModel X.O n (N, gs, d) π) ≤ Bl)
+    (hBgs : ∀ al : List ℕ, al.Nodup → al.length = k → (∀ a ∈ al, a < N - n) → ∀ b₁ b₂, X.B.call
+    GroupOp.generate (N, giantGens X.O n (N, gs, d) al b₁ b₂) (giantSetStabModel X.O n (N, gs, d)
+    al b₁ b₂) ≤ Bgs) {BgP Bmem Bker Bg1' uB : ℕ} (hBgP : X.B.call GroupOp.generate (N - n, gs.map
+    (baseD n N)) (X.O.run GroupOp.generate (N - n, gs.map (baseD n N))) ≤ BgP) (hBmem : ∀ g :
+    PermData, g.Valid (N - n) → X.B.call GroupOp.mem (pModel X.O n (N, gs, d), g) (X.O.run
+    GroupOp.mem (pModel X.O n (N, gs, d), g)) ≤ Bmem) (hBker : X.B.call GroupOp.kernel ((N, gs,
+    d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤ Bker) (hsub : HSubSolves X body DV sub (fun J
+    => SizeChild sIn (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D) J ∧
+    StepChild w.1.length (N - n) (J.winSize, J.baseOpt)) C s) (hCmono : ∀ a b, a ≤ b → C a none ≤
+    C b none) (hB : RDBounds X DV n N sIn Lg Blift Bgen Bo Bk Bcr) (hs : s ≤ sIn)
     -- 14j-4's route
     {Wold Fold : ℕ}
-    (hold : (∀ X₀, C3First φ (strOn hC.le (xy.1.denote N)) (N - n) k Vx X₀ → X₀.1 ≠ 2) →
-      ∃ (ans : AnswerData D) (ch : List (ℕ × Option ℕ)),
-      RunsWithin X body (Main.m5Case3Prog sub
-          (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D) n₀ n L st k xy w
-          (N, gs, d) Vx Vy) ans
-        ((ch.map fun x => C x.1 x.2).sum + c3Count Vx.length k n * C (n / k) none + Wold) ∧
-        AnsOK DV N (w.denote N) 1 (GensData.denote N gs) (xy.1.denote N) (xy.2.denote N) ans ∧
-        (∀ c : CosetData D, ans = some c → c.2.gens.length ≤ sIn) ∧
-        ChildList w.1.length Fold (StepChild w.1.length (N - n)) ch)
+    (hold : (∀ X₀, C3First φ (strOn hC.le (xy.1.denote N)) (N - n) k Vx X₀ → X₀.1 ≠ 2) → ∃ (ans :
+      AnswerData D) (ch : List (ℕ × Option ℕ)), RunsWithin X body (Main.m5Case3Prog sub (((xy, w,
+      PermData.one N, N, gs, d), n₀, n, some L) : HInstData D) n₀ n L st k xy w (N, gs, d) Vx Vy)
+      ans ((ch.map fun x => C x.1 x.2).sum + c3Count Vx.length k n * C (n / k) none + Wold) ∧
+      AnsOK DV N (w.denote N) 1 (GensData.denote N gs) (xy.1.denote N) (xy.2.denote N) ans ∧ (∀ c
+      : CosetData D, ans = some c → c.2.gens.length ≤ sIn) ∧ ChildList w.1.length Fold (StepChild
+      w.1.length (N - n)) ch)
     -- the Johnson route
     (hBg1' : ∀ cXX X₀, ColChar φ (strOn hC.le (xy.1.denote N)) (strOn hC.le (xy.1.denote N)) k
         Vx.length Vx Vx cXX → firstStructD (N - n) k Vx (colXD cXX k Vx.length) = some X₀ →
       X₀.1 = 2 → CJFacts (N - n) (cjFirst3D (N - n) k Vx (colXD cXX k Vx.length) X₀) →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
+      X.B.call GroupOp.generate (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
           (cjohnGensD (N - n) (cjFirst3D (N - n) k Vx (colXD cXX k Vx.length) X₀)))).map
           (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
         (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
@@ -647,36 +629,28 @@ theorem RunsWithin.m5Case3CJProg_jp (hOc : MeetsContractOn DV Case3.c3Ops X.O)
     (hLY : c3R k Vy.length (sojZ (N - n)) * (sIn + 1) ≤ Lg)
     (hLg' : max (N - n) uB.factorial * (sIn + 1) ≤ Lg) (hm5 : 5 ≤ N - n)
     (hD' : ∀ cXX X₀, ColChar φ (strOn hC.le (xy.1.denote N)) (strOn hC.le (xy.1.denote N)) k
-        Vx.length Vx Vx cXX → firstStructD (N - n) k Vx (colXD cXX k Vx.length) = some X₀ →
-      X₀.1 = 2 → CJFacts (N - n) (cjFirst3D (N - n) k Vx (colXD cXX k Vx.length) X₀) →
-        ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst3D (N - n) k Vx (colXD cXX k Vx.length) X₀)).2.1 sIn gs' d' O' →
-      RDOrbit X body DV n N w L (2, cjFirst3D (N - n) k Vx (colXD cXX k Vx.length) X₀) sIn Bd
-        gs' d' O')
+      Vx.length Vx Vx cXX → firstStructD (N - n) k Vx (colXD cXX k Vx.length) = some X₀ → X₀.1 = 2
+      → CJFacts (N - n) (cjFirst3D (N - n) k Vx (colXD cXX k Vx.length) X₀) → ∀ gs' d' O', RDSet
+      DV n N gs w L (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n)) (cjFirst3D (N - n) k Vx
+      (colXD cXX k Vx.length) X₀)).2.1 sIn gs' d' O' → RDOrbit X body DV n N w L (2, cjFirst3D (N
+      - n) k Vx (colXD cXX k Vx.length) X₀) sIn Bd gs' d' O')
     (hu : ∀ cXX X₀, ColChar φ (strOn hC.le (xy.1.denote N)) (strOn hC.le (xy.1.denote N)) k
-        Vx.length Vx Vx cXX → firstStructD (N - n) k Vx (colXD cXX k Vx.length) = some X₀ →
-      X₀.1 = 2 → CJFacts (N - n) (cjFirst3D (N - n) k Vx (colXD cXX k Vx.length) X₀) →
-        ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst3D (N - n) k Vx (colXD cXX k Vx.length) X₀)).2.1 sIn gs' d' O' →
-      ((labJUD X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2 L O').getD
-        (O'.headD 0) []).length ≤ uB) :
-    ∃ (ans : AnswerData D) (ch : List (ℕ × Option ℕ)),
-      RunsWithin X body (Main.m5Case3CJProg sub
-          (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D) n₀ n L st k xy w
-          (N, gs, d) Vx Vy) ans
-        ((ch.map fun x => C x.1 x.2).sum + 2 * (c3Count Vx.length k n * C (n / k) none) +
-          (c3PreWork N n sIn k Vx.length Vy.length B.Bstab B.Btr B.Borb Bk'.Bgen Bk'.Borb
-              Bk'.Bstab Bgk Bl Bgs w.1.length (sojZ (N - n)) +
-            c3CJCost n N sIn gs.length k Vx.length Vy.length (sojZ (N - n)) BgP Bmem Bker Bl Bg1'
-              Bgen (w.1.length * rdOrbitWork N n w.1.length s sIn (max (N - n) uB.factorial) Bd
-                Blift Bgen Bo 0 + dynSeqCost N w.1.length Bo + 5) +
-            Wold)) ∧
-      AnsOK DV N (w.denote N) 1 (GensData.denote N gs) (xy.1.denote N) (xy.2.denote N) ans ∧
-      (∀ c : CosetData D, ans = some c → c.2.gens.length ≤ sIn) ∧
-      ChildList w.1.length (c3R k Vy.length (sojZ (N - n)) * max (N - n) uB.factorial + Fold)
-        (StepChild w.1.length (N - n)) ch := by
+      Vx.length Vx Vx cXX → firstStructD (N - n) k Vx (colXD cXX k Vx.length) = some X₀ → X₀.1 = 2
+      → CJFacts (N - n) (cjFirst3D (N - n) k Vx (colXD cXX k Vx.length) X₀) → ∀ gs' d' O', RDSet
+      DV n N gs w L (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n)) (cjFirst3D (N - n) k Vx
+      (colXD cXX k Vx.length) X₀)).2.1 sIn gs' d' O' → ((labJUD X₀.2.2.2.1.length (markArr (N - n)
+      X₀.2.2.1) X₀.2.2.2.2.2 L O').getD (O'.headD 0) []).length ≤ uB) :
+    ∃ (ans : AnswerData D) (ch : List (ℕ × Option ℕ)), RunsWithin X body (Main.m5Case3CJProg sub
+      (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D) n₀ n L st k xy w (N, gs,
+      d) Vx Vy) ans ((ch.map fun x => C x.1 x.2).sum + 2 * (c3Count Vx.length k n * C (n / k)
+      none) + (c3PreWork N n sIn k Vx.length Vy.length B.Bstab B.Btr B.Borb Bk'.Bgen Bk'.Borb
+      Bk'.Bstab Bgk Bl Bgs w.1.length (sojZ (N - n)) + c3CJCost n N sIn gs.length k Vx.length
+      Vy.length (sojZ (N - n)) BgP Bmem Bker Bl Bg1' Bgen (w.1.length * rdOrbitWork N n w.1.length
+      s sIn (max (N - n) uB.factorial) Bd Blift Bgen Bo 0 + dynSeqCost N w.1.length Bo + 5) +
+      Wold)) ∧ AnsOK DV N (w.denote N) 1 (GensData.denote N gs) (xy.1.denote N) (xy.2.denote N)
+      ans ∧ (∀ c : CosetData D, ans = some c → c.2.gens.length ≤ sIn) ∧ ChildList w.1.length (c3R
+      k Vy.length (sojZ (N - n)) * max (N - n) uB.factorial + Fold) (StepChild w.1.length (N - n))
+      ch := by
   classical
   have hGv : GroupValid DV N gs d := hI.valid.group
   have hw : w.Valid N := hI.valid.win
@@ -705,12 +679,11 @@ theorem RunsWithin.m5Case3CJProg_jp (hOc : MeetsContractOn DV Case3.c3Ops X.O)
   have hFold : Fold ≤ c3R k Vy.length (sojZ (N - n)) * max (N - n) uB.factorial + Fold :=
     Nat.le_add_left _ _
   -- the comparisons' sub-solver
-  have hPcmp : ∀ (xy' : StrData × StrData) (J : InstData D),
-      StepSubP (DV := DV) (GensData.denote N gs) xy' n k sIn J →
-      SizeChild sIn (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D)
-          ((J, n₀, n, none) : HInstData D) ∧
-        StepChild w.1.length (N - n) (HInstData.winSize ((J, n₀, n, none) : HInstData D),
-          HInstData.baseOpt ((J, n₀, n, none) : HInstData D)) := by
+  have hPcmp : ∀ (xy' : StrData × StrData) (J : InstData D), StepSubP (DV := DV) (GensData.denote
+      N gs) xy' n k sIn J → SizeChild sIn (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) :
+      HInstData D) ((J, n₀, n, none) : HInstData D) ∧ StepChild w.1.length (N - n)
+      (HInstData.winSize ((J, n₀, n, none) : HInstData D), HInstData.baseOpt ((J, n₀, n, none) :
+      HInstData D)) := by
     intro xy' J hJ
     obtain ⟨-, -, hdeg, -, hkw, -, hgl⟩ := hJ
     have h5w := Nat.mul_le_mul_right J.2.1.1.length h5
@@ -722,10 +695,9 @@ theorem RunsWithin.m5Case3CJProg_jp (hOc : MeetsContractOn DV Case3.c3Ops X.O)
       omega
     · change 2 * J.2.1.1.length ≤ w.1.length
       omega
-  have hcmp : ∀ xy' : StrData × StrData,
-      SubSolves X body DV (fun J => Main.c3Sub sub n₀ n L st w.1.length J)
-        (StepSubP (DV := DV) (GensData.denote N gs) xy' n k sIn)
-        (fun _ => C (n / k) none + 4 + w.1.length + 6) sIn := fun xy' =>
+  have hcmp : ∀ xy' : StrData × StrData, SubSolves X body DV (fun J => Main.c3Sub sub n₀ n L st
+      w.1.length J) (StepSubP (DV := DV) (GensData.denote N gs) xy' n k sIn) (fun _ => C (n / k)
+      none + 4 + w.1.length + 6) sIn := fun xy' =>
     m5_subSolves_mono (m5_c3Sub_cmp (m5_stepSub hsub hCmono (by omega) hC xy' (hPcmp xy'))
       (fun J hJ => by
         obtain ⟨-, -, -, -, hkw, -, -⟩ := hJ

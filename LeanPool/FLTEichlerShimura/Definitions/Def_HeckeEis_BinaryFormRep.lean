@@ -179,7 +179,8 @@ theorem evalRow_eq_of_unit_mul {F : MvPolynomial (Fin 2) K} (hF : F ∈ BinaryFo
     evalRow p K F w = evalRow p K F v := by
   have hu : (ZMod.castHom (dvd_refl p) K (u : ZMod p)) ^ (p - 1) = 1 := by
     rw [← map_pow, ZMod.pow_card_sub_one_eq_one (Units.ne_zero u), map_one]
-  have hvec : (![ZMod.castHom (dvd_refl p) K w.val.1, ZMod.castHom (dvd_refl p) K w.val.2] : Fin 2 → K)
+  have hvec : (![ZMod.castHom (dvd_refl p) K w.val.1, ZMod.castHom (dvd_refl p) K w.val.2] : Fin 2 →
+      K)
       = (ZMod.castHom (dvd_refl p) K (u : ZMod p)) •
           ![ZMod.castHom (dvd_refl p) K v.val.1, ZMod.castHom (dvd_refl p) K v.val.2] := by
     funext i

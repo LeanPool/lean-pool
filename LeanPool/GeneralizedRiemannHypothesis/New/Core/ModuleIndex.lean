@@ -99,17 +99,17 @@ lemma IndexDvd.of_det_dvd [IsDomain O] [ValuationRing O] [Fintype ι] {A : Matri
   · exact .trans ⟨_, by
       simpa [mul_left_comm, (ext (by tauto) : D.toBlocks₁₂ = 0)] using
         (D.fromBlocks_toBlocks ▸ congr(($factor).det) :)⟩ h
-  · refine ⟨fun j ↦ U⁻¹.1 (Sum.inl i) (Sum.inr j), ⟨⟩, funext ?_⟩
+  · refine ⟨fun j ↦ U⁻¹.val (Sum.inl i) (Sum.inr j), ⟨⟩, funext ?_⟩
     intro j
-    have upperLeft : D.toBlocks₁₁ = (U⁻¹).1.submatrix Sum.inl Sum.inl := by
+    have upperLeft : D.toBlocks₁₁ = (U⁻¹).val.submatrix Sum.inl Sum.inl := by
       rw [← entries]
       ext v w
-      change ((U⁻¹).1 * fromBlocks 1 (-of Φ) 0 Aᵀ) (Sum.inl v) (Sum.inl w) = _
+      change ((U⁻¹).val * fromBlocks 1 (-of Φ) 0 Aᵀ) (Sum.inl v) (Sum.inl w) = _
       rw [Matrix.mul_apply, Fintype.sum_sum_type]
       simp
     have cross := @triangular (Sum.inl i) (Sum.inr j) (by simp)
     rw [← entries] at cross
-    change ((U⁻¹).1 * fromBlocks 1 (-of Φ) 0 Aᵀ) (Sum.inl i) (Sum.inr j) = 0 at cross
+    change ((U⁻¹).val * fromBlocks 1 (-of Φ) 0 Aᵀ) (Sum.inl i) (Sum.inr j) = 0 at cross
     rw [Matrix.mul_apply, Fintype.sum_sum_type] at cross
     rw [upperLeft]
     apply eq_of_sub_eq_zero

@@ -110,7 +110,8 @@ theorem dcMap_injective (hfree : ∀ g : G, ∀ k ∈ K, g * k * g⁻¹ ∈ Γ �
   subst hq
   have h'' : q₁.out * ((k₂ : G) * (k₁ : G)⁻¹) * q₁.out⁻¹ ∈ Γ := by
     simpa only [mul_inv_rev, mul_assoc] using h'
-  have hk : (k₂ : G) * (k₁ : G)⁻¹ = 1 := hfree q₁.out _ (K.mul_mem k₂.property (K.inv_mem k₁.property)) h''
+  have hk : (k₂ : G) * (k₁ : G)⁻¹ = 1 :=
+      hfree q₁.out _ (K.mul_mem k₂.property (K.inv_mem k₁.property)) h''
   rw [mul_inv_eq_one] at hk
   rw [Subtype.ext hk]
 

@@ -122,7 +122,7 @@ abbrev nablaFam := nabla R (@Sigma.fst _ n) (diagramWeight (rankAt n) κ)
 
 /-- For a family i of chosen standard fillings, the polynomial that is the product over places τ
 of the minor product of i_τ in the rows of block τ. -/
-def nablaBasis (i : WeylIndexFam n κ) := ∏ τ, tableauPoly (m := Σ τ, n τ) R (Sigma.mk τ) (i τ).1
+def nablaBasis (i : WeylIndexFam n κ) := ∏ τ, tableauPoly (m := Σ τ, n τ) R (Sigma.mk τ) (i τ).val
 
 /-- The polynomial product over places τ and h<N_τ of the leading principal h×h minor of the
 variables in block τ raised to κ_τ(h). -/
@@ -200,13 +200,13 @@ def schur := of (invFun (Fintype.linearCombination R
 
 /-- For a family i of fillings, a place τ and a row a, the number of entries of the filling i_τ
 equal to a. -/
-def tableauWeight {κ} (i : WeylIndexFam n κ) τ a := ∑ h, ∑ j, #{s | (i τ).1 h j s = a}
+def tableauWeight {κ} (i : WeylIndexFam n κ) τ a := ∑ h, ∑ j, #{s | (i τ).val h j s = a}
 
 variable (n) [Fintype m] (z : Matrix m σ R) {R'} [CommRing R'] [Fintype σ]
 
 /-- For an array y over R, the polynomial x ↦ f(yᵀx), taken blockwise with the first |n_τ|
 columns of y, f the product of leading minors `highestPoly`. -/
-def weylKernel := rowSubst (fun τ ↦ of fun i ↦ (y ⟨⟨τ, ·⟩, i.1⟩)) (highestPoly R κ (rankAt n))
+def weylKernel := rowSubst (fun τ ↦ of fun i ↦ (y ⟨⟨τ, ·⟩, i.val⟩)) (highestPoly R κ (rankAt n))
 
 /-- The Gram matrix: the integer matrix G of coefficients of the kernel f(yᵀx) in the
 minor-product basis, so that the kernel is Σ G_ij b_i(x) b_j(y). -/
@@ -228,7 +228,7 @@ def linSubst : MvPolynomial σ R →ₐ[R] MvPolynomial m R := aeval (∑ t, z t
 lemma fockPairing_linSubst f : ∀ g, fockPairing R f (linSubst z g) = fockPairing R (linSubst zᵀ f)
   g := by have ⦃f i⦄ : (linSubst z f).pderiv i = ∑ a, z i a • linSubst z (f.pderiv a) <;> apply
   f.induction_on <;> simp_all [linSubst, fockPairing_C, fockPairing_mul_X,
-  @Finset.mul_sum σ, -fockPairing, hom_bind₁, apply_ite]
+  @Finset.mul_sum σ, -fockPairing, apply_ite]
 
 variable {n} (a : ℕ) (ψ : R →+* R') (A B : Matrix σ σ R)
 
@@ -251,11 +251,11 @@ lemma linSubst_mul : linSubst (A * B) f =
   linSubst A (linSubst B f) := by simp [linSubst_eq_bind₁, bind₁_bind₁]
 
 lemma map_linSubst : MvPolynomial.map ψ (linSubst A f) =
-  linSubst (A.map ψ) (MvPolynomial.map ψ f) := by simp [linSubst, map_bind₁]
+  linSubst (A.map ψ) (MvPolynomial.map ψ f) := by simp [linSubst]
 
 variable {a f} {S} [Fintype S] (α : Monomials σ a)
 
-lemma Monomials.degree_eq : α.1.degree = a := by aesop
+lemma Monomials.degree_eq : α.val.degree = a := by aesop
 
 lemma Monomials.isHomogeneous_linSubst : (linSubst A (monomial α 1)).IsHomogeneous a := by
   simpa [linSubst_eq_bind₁] using!
@@ -268,14 +268,14 @@ lemma sum_monomials_eq_of_isHomogeneous (hf : f.IsHomogeneous a) : ∑ β : Mono
 /-- The a-th symmetric power: the homomorphism sending a square matrix A to the matrix, in the
 monomial basis, of `linSubst` A on forms of degree a. -/
 def symPowMatrix a := MonoidHom.mk ⟨fun A ↦ @of _ _ R fun β α : Monomials σ a ↦
-  (linSubst A (monomial α.1 1)).coeff β.1, by simp [eq_comm]⟩ fun A
+  (linSubst A (monomial α.val 1)).coeff β.val, by simp [eq_comm]⟩ fun A
   B ↦ by ext; simpa [linSubst_mul, @mul_comm R, coeff_sum, Matrix.mul_apply] using congr((linSubst
   A $(sum_monomials_eq_of_isHomogeneous (Monomials.isHomogeneous_linSubst ..))).coeff _).symm
 
 /-- For a family β of degree-a exponent vectors indexed by s, the single exponent vector on
 variables (b,s) taking the value β_s(b). -/
 def exponentOf : (S → Monomials σ a) ↪ σ × S →₀ ℕ :=
-  ⟨fun β ↦ equivFunOnFinite.symm fun x ↦ (β x.2).1 x.1, id fun _ _ h ↦ by ext; congrm $h (_, _)⟩
+  ⟨fun β ↦ equivFunOnFinite.symm fun x ↦ (β x.2).val x.1, id fun _ _ h ↦ by ext; congrm $h (_, _)⟩
 
 /-- For a coefficient function F on families β of degree-a exponents, the polynomial ∑_β F(β)
 x^β in the variables (b,s). -/
@@ -301,7 +301,8 @@ lemma exists_le_cost_of_vanishing {K ι S : Type} [Field K] [Fintype ι] [Fintyp
   let J := LinearMap.pi fun y : S × Γ ↦ lcoeff K y.2 ∘ₗ (T (z y.1)).toLinearMap
   have hJ {p} y h : J p y = 0 := (mem_pow_idealOfVars_iff' ..).1 (le_comap_pow (T _) d
     (pow_right_mono (fun p ↦ by simpa [T, degree_eq_zero_iff, hom_bind₁, ← constantCoeff_eq] using
-    (mem_pow_idealOfVars_iff' 1 (T _ p)).2) (I := vanishingIdeal K {z y.1}) d h)) _ (hΓ.le y.2.2)
+    (mem_pow_idealOfVars_iff' 1 (T _ p)).2) (I := vanishingIdeal K {z y.1}) d h)) _
+        (hΓ.le y.2.property)
   -- the products `b α γ` = x^α ∏_u (x_u^κ_u − g_u)^γ_u
   let b α γ := monomial α 1 * bind₁ (fun u ↦ X u ^ κ u - g u) (monomial γ 1)
   let v (x : univ.finsupp (range ∘ κ) × Γ) := b x.1 x.2

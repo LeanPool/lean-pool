@@ -171,7 +171,7 @@ theorem preservesSet_yosidaOperator_of_scaledOperator
     PreservesSet (R.yosidaOperator α t) C C := by
   intro x hx
   let c : ℝ := (t : ℝ) * (α : ℝ)
-  have hc : 0 ≤ c := mul_nonneg t.property α.property.le
+  have hc : 0 ≤ c := mul_nonneg t.val_nonneg α.property.le
   have hpowers : ∀ n, ((R.scaledOperator α) ^ n) x ∈ C :=
     fun n ↦ R.preservesSet_scaledOperator_pow C α hQ n hx
   have hmem := Convex.tsum_mem_of_tsum_le_one

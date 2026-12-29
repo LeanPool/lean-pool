@@ -33,7 +33,7 @@ open AddChar Finset Function Matrix MulAction TensorProduct
 and ψ an additive character of F with ψ(tO) = 1 exactly for t in O. Then π(x) ↦ ψ(gx) is a
 primitive additive character of R. -/
 lemma exists_primitive_residue_addChar {R F} [CommRing R] [CommRing F] {O : Subring F} {π : O →+* R}
-  {g} {ψ : AddChar F ℂ} (h : Surjective π ∧ ∀ x, π x = 0 ↔ g * x.1 ∈ O) (hψ : ∀ t, (∀ s ∈ O,
+  {g} {ψ : AddChar F ℂ} (h : Surjective π ∧ ∀ x, π x = 0 ↔ g * x.val ∈ O) (hψ : ∀ t, (∀ s ∈ O,
   ψ (t * s) = 1) ↔ t ∈ O) : ∃ φ : AddChar R ℂ, φ.IsPrimitive ∧ ∀ x, φ (π x) = ψ (g * x) := by
   have e := FactorsThrough.extend_apply (f := π) (fun x y k ↦ eq_of_div_eq_one
     (by simpa [mul_sub, map_sub_eq_div] using (hψ (g * ↑(x - y))).2 (by grind) 1)) 1
@@ -88,8 +88,8 @@ square matrices d for invertible g. Then SHat(y) = χ⁻¹(det y)SHat(1). The pr
 with the conjugate of ∑_v χ(det v)ψ(tr v) equals S(1)·#{matrices}.
 
 Known result: Gauss sums of a character of the determinant over matrix rings. -/
-lemma matrix_gauss_sum (hχ : IsPrimitiveMulChar χ) S (h : ∀ (g : GL a R) d, S (g.1 * d) =
-  χ g.1.det * S d) : (∀ y, matrixFourier ψ S y = χ⁻¹ y.det * matrixFourier ψ S 1) ∧
+lemma matrix_gauss_sum (hχ : IsPrimitiveMulChar χ) S (h : ∀ (g : GL a R) d, S (g.val * d) =
+  χ g.val.det * S d) : (∀ y, matrixFourier ψ S y = χ⁻¹ y.det * matrixFourier ψ S 1) ∧
   star (matrixFourier ψ (a := a) (χ ·.det) 1) * matrixFourier ψ S 1 = S 1 * Fintype.card (Matrix a a
   R) := have h y (g : GL a R) : χ g.det * matrixFourier ψ S (y * g) = matrixFourier ψ S y :=
     .trans (by simp_all [matrixFourier, mul_sum, mul_assoc]) (g.mulLeft_bijective.sum_comp

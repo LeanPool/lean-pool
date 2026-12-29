@@ -1113,18 +1113,13 @@ segment contributes exactly its length to the arc-length measure.
 
 The quantifier over `g` is inside the conclusion: one interpolating curve works for every
 Lipschitz weight simultaneously (the curve depends only on the chain). -/
-theorem exists_lipschitz_interpolation {n : ℕ} (hn : 1 ≤ n) (z : Fin (n + 1) → ℂ)
-    {h : ℝ} (h0 : 0 < h)
-    (hstep : ∀ i : Fin n, dist (z i.castSucc) (z i.succ) ≤ h) {L : ℝ}
-    (hL : ∑ i : Fin n, dist (z i.castSucc) (z i.succ) ≤ L) :
-    ∃ γ : ℝ → ℂ, γ 0 = z 0 ∧ γ 1 = z (Fin.last n) ∧
-      LipschitzWith (Real.toNNReal L) γ ∧
-      (∀ t ∈ Set.Icc (0 : ℝ) 1, ∃ i : Fin n, γ t ∈ segment ℝ (z i.castSucc) (z i.succ)) ∧
-      ∀ (g : ℂ → ℝ) (Kg : ℝ≥0), LipschitzWith Kg g → (∀ w, 0 ≤ g w) →
-        arcLengthLineIntegral (fun w => ENNReal.ofReal (g w)) γ
-          ≤ ENNReal.ofReal
-              (∑ i : Fin n, g (z i.castSucc) * dist (z i.castSucc) (z i.succ)
-                + Kg * h * L) := by
+theorem exists_lipschitz_interpolation {n : ℕ} (hn : 1 ≤ n) (z : Fin (n + 1) → ℂ) {h : ℝ} (h0 : 0
+    < h) (hstep : ∀ i : Fin n, dist (z i.castSucc) (z i.succ) ≤ h) {L : ℝ} (hL : ∑ i : Fin n, dist
+    (z i.castSucc) (z i.succ) ≤ L) : ∃ γ : ℝ → ℂ, γ 0 = z 0 ∧ γ 1 = z (Fin.last n) ∧ LipschitzWith
+    (Real.toNNReal L) γ ∧ (∀ t ∈ Set.Icc (0 : ℝ) 1, ∃ i : Fin n, γ t ∈ segment ℝ (z i.castSucc) (z
+    i.succ)) ∧ ∀ (g : ℂ → ℝ) (Kg : ℝ≥0), LipschitzWith Kg g → (∀ w, 0 ≤ g w) →
+    arcLengthLineIntegral (fun w => ENNReal.ofReal (g w)) γ ≤ ENNReal.ofReal (∑ i : Fin n, g (z
+    i.castSucc) * dist (z i.castSucc) (z i.succ) + Kg * h * L) := by
   classical
   -- ℕ-indexed vertices, constant beyond index `n`.
   set Z : ℕ → ℂ := fun k => z ⟨min k n, Nat.lt_succ_of_le (min_le_right k n)⟩ with hZdef
@@ -1157,8 +1152,7 @@ theorem exists_lipschitz_interpolation {n : ℕ} (hn : 1 ≤ n) (z : Fin (n + 1)
       rwa [← hZcs ⟨i, hi⟩, ← hZsu ⟨i, hi⟩, ← hd_eq] at this
     · have hZeq : Z i = Z (i + 1) := by
         rw [hZdef]
-        exact congrArg z (Fin.ext
-          ((min_eq_right (not_lt.mp hi)).trans
+        exact congrArg z (Fin.ext ((min_eq_right (not_lt.mp hi)).trans
             (min_eq_right ((not_lt.mp hi).trans (Nat.le_succ i))).symm))
       rw [hd_eq, ← hZeq, dist_self]
       exact h0.le
@@ -1195,8 +1189,7 @@ theorem exists_lipschitz_interpolation {n : ℕ} (hn : 1 ≤ n) (z : Fin (n + 1)
       ?_, ?_⟩
     · intro t _
       refine ⟨⟨0, hn⟩, ?_⟩
-      have h00 : (⟨0, hn⟩ : Fin n).castSucc = (0 : Fin (n + 1)) := by
-        ext; simp
+      have h00 : (⟨0, hn⟩ : Fin n).castSucc = (0 : Fin (n + 1)) := by ext; simp
       rw [h00]
       exact left_mem_segment ℝ _ _
     · intro g Kg hglip hg0
@@ -1230,9 +1223,8 @@ theorem exists_lipschitz_interpolation {n : ℕ} (hn : 1 ≤ n) (z : Fin (n + 1)
     -- The interpolating curve.
     set γ : ℝ → ℂ := fun t =>
       Z 0 + ∑ i ∈ Finset.range n, ((u i t - c i) * (S / d i)) • (Z (i + 1) - Z i) with hγdef
-    have hγ_eq : ∀ t, γ t
-        = Z 0 + ∑ i ∈ Finset.range n, ((u i t - c i) * (S / d i)) • (Z (i + 1) - Z i) :=
-      fun t => by rw [hγdef]
+    have hγ_eq : ∀ t, γ t = Z 0 + ∑ i ∈ Finset.range n, ((u i t - c i) * (S / d i)) • (Z (i + 1) -
+      Z i) := fun t => by rw [hγdef]
     -- A completed piece contributes exactly its segment vector.
     have hterm_full : ∀ i,
         ((c (i + 1) - c i) * (S / d i)) • (Z (i + 1) - Z i) = Z (i + 1) - Z i := by
@@ -1251,8 +1243,7 @@ theorem exists_lipschitz_interpolation {n : ℕ} (hn : 1 ≤ n) (z : Fin (n + 1)
     -- Endpoints.
     have hγ0 : γ 0 = z 0 := by
       rw [hγ_eq]
-      have hzero : ∀ i ∈ Finset.range n,
-          ((u i 0 - c i) * (S / d i)) • (Z (i + 1) - Z i) = 0 := by
+      have hzero : ∀ i ∈ Finset.range n, ((u i 0 - c i) * (S / d i)) • (Z (i + 1) - Z i) = 0 := by
         intro i _
         have hui : u i 0 = c i := by
           rw [hu_eq, max_eq_right (hc_nonneg i)]

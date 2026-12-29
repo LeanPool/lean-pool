@@ -3736,13 +3736,11 @@ orbit
 `u_m, …, u_{q-m}` and then compares it with a displaced one by the integrals `H_s`. Here the
 polygon of the
 displaced orbit is used directly. For `x₀ = 0` this is (16.6). -/
-lemma middle {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1 / 500) (hεc : 4 * π * ε ≤ cw) :
-    ∃ C κ : ℝ, 0 < C ∧ 0 < κ ∧ ∃ k₀ q₀ : ℕ, ∀ i, k₀ ≤ (S i).k → ∀ q : ℕ, q₀ ≤ q → ∀ τ : ℂ,
-      ‖τ‖ ≤ κ * q → ∀ v : ℂ, v = 2 * π * I / (q + τ) → ∀ m : ℕ, m = ⌊ε * q⌋₊ →
-      ε * q / 2 ≤ m ∧ 2 * m ≤ q ∧ ‖m * v‖ ≤ cw ∧ ∀ x₀ : ℂ, ‖x₀‖ ≤ κ →
-        ∃ y : ℂ, y ∈ ball (-1 / 2 : ℂ) (1 / 200) ∧
-          ((S i).F v)^[q - 2 * m] ((S i).ch m v x₀) = (S i).ch m v y ∧
-          ‖(S i).bx m v y - (τ - (S i).Ax m v x₀)‖ ≤ C / q := by
+lemma middle {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1 / 500) (hεc : 4 * π * ε ≤ cw) : ∃ C κ : ℝ, 0 < C ∧
+    0 < κ ∧ ∃ k₀ q₀ : ℕ, ∀ i, k₀ ≤ (S i).k → ∀ q : ℕ, q₀ ≤ q → ∀ τ : ℂ, ‖τ‖ ≤ κ * q → ∀ v : ℂ, v =
+    2 * π * I / (q + τ) → ∀ m : ℕ, m = ⌊ε * q⌋₊ → ε * q / 2 ≤ m ∧ 2 * m ≤ q ∧ ‖m * v‖ ≤ cw ∧ ∀ x₀
+    : ℂ, ‖x₀‖ ≤ κ → ∃ y : ℂ, y ∈ ball (-1 / 2 : ℂ) (1 / 200) ∧ ((S i).F v)^[q - 2 * m] ((S i).ch m
+    v x₀) = (S i).ch m v y ∧ ‖(S i).bx m v y - (τ - (S i).Ax m v x₀)‖ ≤ C / q := by
   have hε1' : ε < 1 := by linarith
   have hπ := Real.pi_pos
   obtain ⟨C6, hC6, h6⟩ := passage_segment_error
@@ -3765,8 +3763,7 @@ lemma middle {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1 / 500) (hεc : 4 * π * ε
   obtain ⟨m1, m2, m3⟩ := floor_turn_bounds (by linarith only [hε1]) b1 hm
   have hmpos : (0 : ℝ) < m := by linarith only [b1, m1]
   obtain ⟨t1, hv0, v1, v2⟩ := passage_parameter_bounds hκ1 hq100 hτ hv
-  have hsmallτ : ‖τ / q‖ < δt :=
-    (t1.trans hκ2).trans_lt (by linarith only [hδt])
+  have hsmallτ : ‖τ / q‖ < δt := (t1.trans hκ2).trans_lt (by linarith only [hδt])
   have hmv := (passage_norm_turn hqpos m2 v1).trans hεc
   refine ⟨m1, m3, hmv, fun x₀ hx₀ => ?_⟩
   set c := S i with hc
@@ -3785,8 +3782,7 @@ lemma middle {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1 / 500) (hεc : 4 * π * ε
     calc _ ≤ 2 * ‖v‖ := norm_exp_sub_one_le_twice (v2.trans (by norm_num))
       _ ≤ 2 * (4 * π / q) := mul_le_mul_of_nonneg_left v1 (by norm_num)
       _ = _ := by ring
-  have hmem (j : ℕ) (hlo : m ≤ j) (hhi : j ≤ q - m) :=
-    turn_fraction_mem hqpos m1 m3 hlo hhi
+  have hmem (j : ℕ) (hlo : m ≤ j) (hhi : j ≤ q - m) := turn_fraction_mem hqpos m1 m3 hlo hhi
   have hlog (j : ℕ) (hj : 0 < j) := passage_log_turn hqne hv hv0 hj
   have hmposNat : 0 < m := by exact_mod_cast hmpos
   have hJm : m ≤ q - m := by omega
@@ -3871,10 +3867,8 @@ lemma middle {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1 / 500) (hεc : 4 * π * ε
   have en' : ‖xP n - gam (1 - ξ 0)‖ ≤ 3 * d / 4 := by simpa only [hξn] using en
   obtain ⟨him0, hre0, himn, hren⟩ :=
     passage_end_signs hξ0'.1 hξ0'.2 hd1 (hPg 0 (Nat.zero_le _)) en'
-  have h0end : xP 0 ∈ U ∧ (xP 0).im < 0 ∧ 0 < (xP 0).re :=
-    ⟨hPU 0 (Nat.zero_le _), him0, hre0⟩
-  have hnend : xP n ∈ U ∧ (xP n).im < 0 ∧ (xP n).re < 0 :=
-    ⟨hPU n le_rfl, himn, hren⟩
+  have h0end : xP 0 ∈ U ∧ (xP 0).im < 0 ∧ 0 < (xP 0).re := ⟨hPU 0 (Nat.zero_le _), him0, hre0⟩
+  have hnend : xP n ∈ U ∧ (xP n).im < 0 ∧ (xP n).re < 0 := ⟨hPU n le_rfl, himn, hren⟩
   -- the residue theorem
   have hres := residue (c := c) (s := s) (by rw [hes]; exact hE.diff)
     (H.fixed i s (by rw [hes]; exact hvr)) (H.mult i s (by rw [hes]; exact hvr)) hd0
@@ -3942,8 +3936,7 @@ lemma middle {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1 / 500) (hεc : 4 * π * ε
     push_cast at he
     exact he
   calc
-    _ ≤ 20 * (4 * π / q) + C6 * (8 * π * L / d) ^ 2 / q :=
-      passage_chord_bound hE hxN hyN hres hnC
+    _ ≤ 20 * (4 * π / q) + C6 * (8 * π * L / d) ^ 2 / q := passage_chord_bound hE hxN hyN hres hnC
         (hasy.trans (mul_le_mul_of_nonneg_left v1 (by norm_num))) hsum
     _ = _ := by ring
 

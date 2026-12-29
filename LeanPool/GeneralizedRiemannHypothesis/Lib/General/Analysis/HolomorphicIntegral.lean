@@ -73,12 +73,13 @@ lemma isAnalyticFamily_of_differentiable (hf : ∀ᶠ x in nhds p, ∀ k, Contin
       let : ContinuousSMul ℂ (ULift.{u} (Fin n → ℂ)) := IsBoundedSMul.continuousSMul
       let : ContinuousSMul ℂ (ℂ × ULift.{u} (Fin n → ℂ)) := Prod.continuousSMul
       exact .ofFinrankEq (by simpa [add_comm])
-    choose r o s using (nhds_basis_closedBall.1 _).1 (e.symm_map_nhds_eq _ ▸ hf)
+    choose r o s using (nhds_basis_closedBall.mem_iff' _).1 (e.symm_map_nhds_eq _ ▸ hf)
     let u (w : ℂ) : C(K × sphere (e p).1 r, ℂ) := .mk (·.2) - w • 1
     have U {w} (_ : dist w (e p).1 < r) := (u w).isUnit_iff_forall_isUnit.2 (by
       simp [u]; grind [dist_eq_norm])
     refine (i (f := fun x q ↦ u (e p).1 q * .I * f (e.symm (q.2, x)) q.1 / (2 * π * .I)) (.mono
-      (ball_mem_nhds _ o) fun x h k ↦ (s (max_le k.2.2.le h.le) _).imp (by fun_prop) (by fun_prop))
+      (ball_mem_nhds _ o) fun x h k ↦ (s (max_le k.2.property.le h.le) _).imp (by fun_prop)
+          (by fun_prop))
       (by simp)).elim fun H ⟨a, g⟩ ↦ ⟨_, ((contractSndCLM (strongIntegral ((volume.restrict (.Icc 0
       (2 * π))).map (⟨_, circleMap_mem_sphere _ o.le ·⟩)) (evalCLM ℂ))).analyticAt _).comp (((((
       analyticOnNhd_inverse _ (U (by simpa))).comp (by fun_prop)).comp analyticAt_fst).mul (a.comp
@@ -155,7 +156,7 @@ lemma eventually_differentiableAt_integral {f : E → X → F} {z g} [FiniteDime
   have d := .of_forall (k.self_of_nhds · |>.1.hasFDerivAt)
   ⟨_, (hasFDerivAt_integral_of_dominated_loc_of_lip' (ball_mem_nhds z o) (by tauto) (by simp_all
     [i.mono']) ((((finBasis ℂ E).equivFunL.arrowCongr 1).trans (.piRing _)).isHomeomorph.isEmbedding
-  |>.aestronglyMeasurable_comp_iff.1 (.of_eval fun _ ↦ memLp_zero_iff_aestronglyMeasurable.2
+  |>.aestronglyMeasurable_comp_iff.1 (.of_eval fun _ ↦ memLp_zero_iff.2
   (aestronglyMeasurable_of_tendsto_ae _ (by
   fun_prop) (d.mono fun _ d ↦ (d.hasLineDerivAt _).tendsto_slope_zero)) : MemLp _ 0
     _).aestronglyMeasurable

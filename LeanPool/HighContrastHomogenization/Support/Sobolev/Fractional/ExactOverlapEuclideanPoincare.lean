@@ -120,22 +120,22 @@ private theorem exactOverlapDepthAverage_two_zero {d : ℕ} (Q : TriadicCube d)
     else 0
   rw [exactOverlapDepthAverage_eq]
   have hsum : D.attach.sum (fun S =>
-      (exactOverlapLocalOscillation S.1 (ENNReal.ofReal 2) u
-        (hu.overlap 0 S.1 S.2)) ^ (2 : ℝ)) = D.sum g := by
+      (exactOverlapLocalOscillation S.val (ENNReal.ofReal 2) u
+        (hu.overlap 0 S.val S.property)) ^ (2 : ℝ)) = D.sum g := by
     calc
       D.attach.sum (fun S =>
-          (exactOverlapLocalOscillation S.1 (ENNReal.ofReal 2) u
-            (hu.overlap 0 S.1 S.2)) ^ (2 : ℝ)) =
-          D.attach.sum (fun S => g S.1) := by
+          (exactOverlapLocalOscillation S.val (ENNReal.ofReal 2) u
+            (hu.overlap 0 S.val S.property)) ^ (2 : ℝ)) =
+          D.attach.sum (fun S => g S.val) := by
         apply Finset.sum_congr rfl
         intro S _
-        simp only [g, dite_eq_left S.2]
+        simp only [g, dite_eq_left S.property]
         norm_num
       _ = D.sum g := Finset.sum_attach D g
   change ((D.card : ℝ≥0∞)⁻¹) *
       D.attach.sum (fun S =>
-        (exactOverlapLocalOscillation S.1 (ENNReal.ofReal 2) u
-          (hu.overlap 0 S.1 S.2)) ^ (2 : ℝ)) = _
+        (exactOverlapLocalOscillation S.val (ENNReal.ofReal 2) u
+          (hu.overlap 0 S.val S.property)) ^ (2 : ℝ)) = _
   rw [hsum]
   simp only [D, ScalarOverlap.centersAtDepth_zero, Finset.card_singleton,
     Nat.cast_one, inv_one, one_mul, Finset.sum_singleton, g,
@@ -144,8 +144,8 @@ private theorem exactOverlapDepthAverage_two_zero {d : ℕ} (Q : TriadicCube d)
 private theorem exactOverlapDepthTerm_two_zero {d : ℕ}
     (s : Set.Ioo (0 : ℝ) 1) (Q : TriadicCube d)
     (u : Vec d → ℝ) (hu : ExactOverlapIntegrable Q u) :
-    exactOverlapDepthTerm Q s.1 2 u hu 0 =
-      exactOverlapRootWeight Q s.1 *
+    exactOverlapDepthTerm Q s.val 2 u hu 0 =
+      exactOverlapRootWeight Q s.val *
         exactOverlapLocalOscillation (ScalarOverlap.middleChildCube Q) 2 u
           (hu.overlap 0 _ (by simp)) := by
   rw [exactOverlapDepthTerm_eq, exactOverlapDepthAverage_two_zero,
@@ -156,25 +156,25 @@ private theorem exactOverlapDepthTerm_two_zero {d : ℕ}
 private theorem exactOverlapRootWeight_mul_localOscillation_le_finiteSeminorm
     {d : ℕ} (s : Set.Ioo (0 : ℝ) 1) (Q : TriadicCube d)
     (u : Vec d → ℝ) (hu : ExactOverlapIntegrable Q u) :
-    exactOverlapRootWeight Q s.1 *
+    exactOverlapRootWeight Q s.val *
         exactOverlapLocalOscillation (ScalarOverlap.middleChildCube Q) 2 u
           (hu.overlap 0 _ (by simp)) ≤
       exactOverlapFiniteSeminorm (exactOverlapTwoParameters s) Q u hu := by
   rw [← exactOverlapDepthTerm_two_zero s Q u hu]
   rw [exactOverlapFiniteSeminorm_eq]
-  change exactOverlapDepthTerm Q s.1 2 u hu 0 ≤
-    (∑' j : ℕ, (exactOverlapDepthTerm Q s.1 2 u hu j) ^ (2 : ℝ)) ^
+  change exactOverlapDepthTerm Q s.val 2 u hu 0 ≤
+    (∑' j : ℕ, (exactOverlapDepthTerm Q s.val 2 u hu j) ^ (2 : ℝ)) ^
       ((2 : ℝ)⁻¹)
   calc
-    exactOverlapDepthTerm Q s.1 2 u hu 0 =
-        ((exactOverlapDepthTerm Q s.1 2 u hu 0) ^ (2 : ℝ)) ^
+    exactOverlapDepthTerm Q s.val 2 u hu 0 =
+        ((exactOverlapDepthTerm Q s.val 2 u hu 0) ^ (2 : ℝ)) ^
           ((2 : ℝ)⁻¹) := by
       rw [← ENNReal.rpow_mul]
       norm_num
-    _ ≤ (∑' j : ℕ, (exactOverlapDepthTerm Q s.1 2 u hu j) ^ (2 : ℝ)) ^
+    _ ≤ (∑' j : ℕ, (exactOverlapDepthTerm Q s.val 2 u hu j) ^ (2 : ℝ)) ^
         ((2 : ℝ)⁻¹) := by
       apply ENNReal.rpow_le_rpow
-        (le_tsum (f := fun j => (exactOverlapDepthTerm Q s.1 2 u hu j) ^ (2 : ℝ)) 0)
+        (le_tsum (f := fun j => (exactOverlapDepthTerm Q s.val 2 u hu j) ^ (2 : ℝ)) 0)
       norm_num
 
 private theorem exactOverlapLocalOscillation_middleChildCube_two {d : ℕ}
@@ -200,7 +200,7 @@ private theorem mul_euclideanENorm_le_euclideanENorm_of_mul_le {d : ℕ}
     intro i _
     calc
       c ^ 2 * a i ^ 2 = (c * a i) ^ 2 := by ring
-      _ ≤ b i ^ 2 := pow_le_pow_left' (h i) 2
+      _ ≤ b i ^ 2 := pow_le_pow_left (h i) 2
   calc
     c * (∑ i : Fin d, a i ^ 2) ^ ((2 : ℝ)⁻¹) =
         (c ^ 2 * ∑ i : Fin d, a i ^ 2) ^ ((2 : ℝ)⁻¹) := by
@@ -223,7 +223,7 @@ private theorem exactOverlapRootWeight_mul_rootFluctuation_le_seminorm
     (hF : MemLp (fun x => HilbertVec.ofVec (F x)) (2 : ℝ≥0∞)
       (normalizedCubeMeasure Q)) :
     let hI := exactOverlapEuclideanIntegrable_of_euclidean_memLp Q F hF
-    exactOverlapRootWeight Q s.1 *
+    exactOverlapRootWeight Q s.val *
         eLpNorm (fun x => HilbertVec.ofVec (F x - exactOverlapRootMeanVec Q F hI))
           (2 : ℝ≥0∞) (normalizedCubeMeasure Q) ≤
       exactOverlapEuclideanSeminormTwo s Q F hI := by
@@ -233,7 +233,7 @@ private theorem exactOverlapRootWeight_mul_rootFluctuation_le_seminorm
       (normalizedCubeMeasure Q) := by
     have hsub := hF.sub (memLp_const (HilbertVec.ofVec M))
     simpa only [Pi.sub_apply, map_sub] using! hsub
-  change exactOverlapRootWeight Q s.1 *
+  change exactOverlapRootWeight Q s.val *
       eLpNorm (fun x => HilbertVec.ofVec (F x - M)) (2 : ℝ≥0∞)
         (normalizedCubeMeasure Q) ≤
     exactOverlapEuclideanSeminormTwo s Q F hI
@@ -241,7 +241,7 @@ private theorem exactOverlapRootWeight_mul_rootFluctuation_le_seminorm
     exactOverlapEuclideanSeminormTwo_eq]
   apply mul_euclideanENorm_le_euclideanENorm_of_mul_le
   intro i
-  change exactOverlapRootWeight Q s.1 *
+  change exactOverlapRootWeight Q s.val *
       eLpNorm (fun x => F x i - M i) (2 : ℝ≥0∞) (normalizedCubeMeasure Q) ≤
     exactOverlapFiniteSeminorm (exactOverlapTwoParameters s) Q (fun x => F x i)
       (hI.coordinate i)
@@ -308,7 +308,7 @@ theorem exactOverlapRootWeight_mul_eLpNorm_le_exactOverlapEuclideanNormTwo
     (hF : MemLp (fun x => HilbertVec.ofVec (F x)) (2 : ℝ≥0∞)
       (normalizedCubeMeasure Q)) :
     let hI := exactOverlapEuclideanIntegrable_of_euclidean_memLp Q F hF
-    exactOverlapRootWeight Q s.1 *
+    exactOverlapRootWeight Q s.val *
         eLpNorm (fun x => HilbertVec.ofVec (F x)) 2 (normalizedCubeMeasure Q) ≤
       exactOverlapEuclideanNormTwo s Q F hI := by
   let hI := exactOverlapEuclideanIntegrable_of_euclidean_memLp Q F hF
@@ -317,21 +317,21 @@ theorem exactOverlapRootWeight_mul_eLpNorm_le_exactOverlapEuclideanNormTwo
   have hconstant := eLpNorm_const_rootMeanVec_eq Q F hI
   have hfluctuation :=
     exactOverlapRootWeight_mul_rootFluctuation_le_seminorm s Q F hF
-  change exactOverlapRootWeight Q s.1 *
+  change exactOverlapRootWeight Q s.val *
       eLpNorm (fun x => HilbertVec.ofVec (F x)) 2 (normalizedCubeMeasure Q) ≤
     exactOverlapEuclideanNormTwo s Q F hI
   rw [exactOverlapEuclideanNormTwo_eq]
   calc
-    exactOverlapRootWeight Q s.1 *
+    exactOverlapRootWeight Q s.val *
         eLpNorm (fun x => HilbertVec.ofVec (F x)) 2
           (normalizedCubeMeasure Q) ≤
       exactOverlapEuclideanSeminormTwo s Q F hI +
-        exactOverlapRootWeight Q s.1 *
+        exactOverlapRootWeight Q s.val *
           eLpNorm (fun _ : Vec d => HilbertVec.ofVec M) 2
             (normalizedCubeMeasure Q) :=
       mul_le_add_mul_of_le_add_of_mul_le _ _ _ _ _ htriangle hfluctuation
     _ = exactOverlapEuclideanSeminormTwo s Q F hI +
-        exactOverlapRootWeight Q s.1 *
+        exactOverlapRootWeight Q s.val *
           exactOverlapEuclideanRootMeanENorm Q F hI := by rw [hconstant]
 
 namespace UnitCubeEuclideanL2Field

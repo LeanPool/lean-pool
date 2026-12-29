@@ -31,8 +31,7 @@ Adapted from Wesley Pegden’s Trellis formalization at
 namespace GoldbergSeymour
 
 private noncomputable abbrev helperHW360.{u_1, u_2} :
-    open scoped Classical in
-      {V : Type u_1} →
+    open scoped Classical in {V : Type u_1} →
   {E : Type u_2} →
   [ Fintype V] →
   [ Fintype E] →
@@ -54,124 +53,65 @@ private noncomputable abbrev helperHW360.{u_1, u_2} :
   (H : TashkinovHierarchy corrU.replacementETT baseU) →
   let d : ℕ := H.dividerCount;
   let N : ℕ := d + (1 : ℕ);
-  (∀ (X : TreeSequence G e0)
-      (corr :
-        CorrespondingExtendedTashkinovTree G k e0 ett
-          phi X),
-      corr.replacementETT.series.data.tree
-            (Fin.last
-                corr.replacementETT.rounds).castSucc =
-          ett.series.data.tree
-            (Fin.last ett.rounds).castSucc ∧
-        corr.replacementETT.series.data.kind
-              (Fin.last corr.replacementETT.rounds) =
-            ett.series.data.kind (Fin.last ett.rounds) ∧
-          TashkinovStoredColors
-              corr.replacementETT.series.data
-              (Fin.last corr.replacementETT.rounds) =
-            TashkinovStoredColors ett.series.data
-              (Fin.last ett.rounds)) →
-  let stageW :
-    Fin (N + (2 : ℕ)) → TreeSequence G e0 :=
-    fun (j : Fin (N + (2 : ℕ))) ↦
+  (∀ (X : TreeSequence G e0) (corr : CorrespondingExtendedTashkinovTree G k e0 ett phi X),
+      corr.replacementETT.series.data.tree (Fin.last corr.replacementETT.rounds).castSucc =
+      ett.series.data.tree (Fin.last ett.rounds).castSucc ∧ corr.replacementETT.series.data.kind
+      (Fin.last corr.replacementETT.rounds) = ett.series.data.kind (Fin.last ett.rounds) ∧
+      TashkinovStoredColors corr.replacementETT.series.data (Fin.last corr.replacementETT.rounds)
+      = TashkinovStoredColors ett.series.data (Fin.last ett.rounds)) →
+  let stageW : Fin (N + (2 : ℕ)) → TreeSequence G e0 := fun (j : Fin (N + (2 : ℕ))) ↦
     if hj : (↑j : ℕ) = d + (2 : ℕ) then W
     else
-      H.stage
-        (⟨(↑j : ℕ),
-            (by
+      H.stage (⟨(↑j : ℕ), (by
               have := corrU.rungAgreement;
               have := T.positive; have := U.positive;
               omega)⟩ :
           Fin (H.dividerCount + (2 : ℕ)));
   (hsize : W.length = U.length + (1 : ℕ)) →
   TreeSequenceInitialSegment U W →
-  (∀ {A B : TreeSequence G e0}
-      (hAB : TreeSequenceInitialSegment A B),
-      A =
-        TreeSequencePrefix B A.length A.positive
-          hAB.1) →
-  (∀ (p : ℕ) (hp : (1 : ℕ) ≤ p)
-      (hpU : p ≤ U.length),
-      TreeSequencePrefix U p hp hpU =
-        TreeSequencePrefix W p hp
-          ((by have := W.positive; omega))) →
-  (∀ (j : Fin (N + (2 : ℕ)))
-      (hj : (↑j : ℕ) ≤ d + (1 : ℕ)),
-      stageW j =
-        H.stage
-          (⟨(↑j : ℕ),
-              (by
+  (∀ {A B : TreeSequence G e0} (hAB : TreeSequenceInitialSegment A B), A =
+        TreeSequencePrefix B A.length A.positive hAB.1) →
+  (∀ (p : ℕ) (hp : (1 : ℕ) ≤ p) (hpU : p ≤ U.length), TreeSequencePrefix U p hp hpU =
+        TreeSequencePrefix W p hp ((by have := W.positive; omega))) →
+  (∀ (j : Fin (N + (2 : ℕ))) (hj : (↑j : ℕ) ≤ d + (1 : ℕ)), stageW j = H.stage (⟨(↑j : ℕ), (by
                 have := corrU.rungAgreement;
                 have := T.positive;
                 have := U.positive; omega)⟩ :
             Fin (H.dividerCount + (2 : ℕ)))) →
-  (∀ (j : Fin (d + (2 : ℕ))),
-      stageW
-          (⟨(↑j : ℕ),
-              (by
+  (∀ (j : Fin (d + (2 : ℕ))), stageW (⟨(↑j : ℕ), (by
                 have := corrU.rungAgreement;
                 have := T.positive;
                 have := U.positive;
                 omega)⟩ :
             Fin (N + (2 : ℕ))) =
         H.stage j) →
-  stageW
-        (⟨d + (2 : ℕ),
-            (by
+  stageW (⟨d + (2 : ℕ), (by
               have := corrU.rungAgreement;
               have := T.positive;
               have := U.positive;
               omega)⟩ :
           Fin (N + (2 : ℕ))) =
       W →
-  let _ :
-    Fin N → Fin (W.length + (1 : ℕ)) :=
-    fun (i : Fin N) ↦
+  let _ : Fin N → Fin (W.length + (1 : ℕ)) := fun (i : Fin N) ↦
     if hi : (↑i : ℕ) < d then
-      (⟨(↑(H.dividerPosition
-                (⟨(↑i : ℕ), hi⟩ :
-                  Fin H.dividerCount)) :
-            ℕ),
-          have hpos :
-            (↑(H.dividerPosition
-                    (⟨(↑i : ℕ), hi⟩ :
-                      Fin
-                        H.dividerCount)) :
-                ℕ) <
-              U.length + (1 : ℕ) :=
-            (by
-              have :=
-                corrU.rungAgreement;
+      (⟨(↑(H.dividerPosition (⟨(↑i : ℕ), hi⟩ : Fin H.dividerCount)) : ℕ),
+          have hpos : (↑(H.dividerPosition (⟨(↑i : ℕ), hi⟩ : Fin H.dividerCount)) : ℕ) < U.length
+            + (1 : ℕ) := (by
+              have := corrU.rungAgreement;
               have := T.positive;
               have := U.positive;
               omega);
-          have _ :
-            W.length =
-              U.length + (1 : ℕ) :=
-            hsize;
-          Decidable.byContradiction
-            fun
-              (a :
-                ¬(↑(H.dividerPosition
-                          (⟨(↑i : ℕ),
-                              hi⟩ :
-                            Fin
-                              H.dividerCount)) :
-                      ℕ) <
-                    W.length +
-                      (1 : ℕ)) ↦
-            (by omega)⟩ :
+          have _ : W.length = U.length + (1 : ℕ) := hsize;
+          Decidable.byContradiction fun (a : ¬(↑(H.dividerPosition (⟨(↑i : ℕ), hi⟩ : Fin
+            H.dividerCount)) : ℕ) < W.length + (1 : ℕ)) ↦ (by omega)⟩ :
         Fin (W.length + (1 : ℕ)))
     else
-      (⟨U.length,
-          (by
+      (⟨U.length, (by
             have := U.positive;
             have := W.positive;
             omega)⟩ :
         Fin (W.length + (1 : ℕ)));
-  (∀ (i : Fin d),
-      (↑(H.dividerPosition i) : ℕ) <
-        U.length) →
+  (∀ (i : Fin d), (↑(H.dividerPosition i) : ℕ) < U.length) →
   TashkinovHierarchy
     corrW.replacementETT baseW := by
   classical
@@ -183,15 +123,12 @@ private noncomputable abbrev helperHW360.{u_1, u_2} :
     stage := stageW
     baseStage := by
       calc
-        stageW 0 = H.stage 0 := by
-          simpa using stageOld (0 : Fin (d + 2))
+        stageW 0 = H.stage 0 := by simpa using stageOld (0 : Fin (d + 2))
         _ = corrU.replacementETT.series.data.tree
               (Fin.last corrU.replacementETT.rounds).castSucc := H.baseStage
-        _ = ett.series.data.tree (Fin.last ett.rounds).castSucc :=
-          (corrTerminal U corrU).1
-        _ = corrW.replacementETT.series.data.tree
-              (Fin.last corrW.replacementETT.rounds).castSucc :=
-          (corrTerminal W corrW).1.symm
+        _ = ett.series.data.tree (Fin.last ett.rounds).castSucc := (corrTerminal U corrU).1
+        _ = corrW.replacementETT.series.data.tree (Fin.last corrW.replacementETT.rounds).castSucc
+          := (corrTerminal W corrW).1.symm
     terminalStage := by
       have hidx : Fin.last (N + 1) = (⟨d + 2, by omega⟩ : Fin (N + 2)) := by
         apply Fin.ext
@@ -269,8 +206,7 @@ private noncomputable abbrev helperHW360.{u_1, u_2} :
     dividerIncreasing := by
       intro i j hij
       by_cases hi : i.val < d <;> by_cases hj : j.val < d
-      · simpa [divW, hi, hj] using
-          H.dividerIncreasing ⟨i.val, hi⟩ ⟨j.val, hj⟩ hij
+      · simpa [divW, hi, hj] using H.dividerIncreasing ⟨i.val, hi⟩ ⟨j.val, hj⟩ hij
       · have hpos := dividerBeforeTerminal ⟨i.val, hi⟩
         simp only [hi, ↓reduceDIte, hj, gt_iff_lt, divW]
         exact hpos
@@ -290,13 +226,11 @@ private noncomputable abbrev helperHW360.{u_1, u_2} :
           apply Fin.ext
           simp [j, oldI]
         rw [hidx]
-        have hidx2 : oldI.succ.castSucc =
-            (⟨oldI.val + 1, by omega⟩ : Fin (d + 2)) := Fin.ext rfl
+        have hidx2 : oldI.succ.castSucc = (⟨oldI.val + 1, by omega⟩ : Fin (d + 2)) := Fin.ext rfl
         rw [hidx2, H.dividerStage oldI]
         have hp : (H.dividerPosition oldI).val ≤ U.length :=
           Nat.le_of_lt_succ (H.dividerPosition oldI).isLt
-        rw [prefixTransfer (H.dividerPosition oldI).val
-          (H.dividerPositive oldI) hp]
+        rw [prefixTransfer (H.dividerPosition oldI).val (H.dividerPositive oldI) hp]
         simp [oldI, divW, hi]
       · have hlast : i.val = d := by have := i.isLt; omega
         have hidx : (⟨i.val + 1, by omega⟩ : Fin (N + 2)) =
@@ -308,12 +242,10 @@ private noncomputable abbrev helperHW360.{u_1, u_2} :
           let jOld : Fin (N + 2) := ⟨d + 1, by simp [N]⟩
           have hjOld : jOld.val ≤ d + 1 := by change d + 1 ≤ d + 1; omega
           have hold := stageAtOld jOld hjOld
-          have hindex : jOld = (⟨d + 1, by simp [N]⟩ : Fin (N + 2)) :=
-            Fin.ext rfl
+          have hindex : jOld = (⟨d + 1, by simp [N]⟩ : Fin (N + 2)) := Fin.ext rfl
           change stageW (⟨d + 1, by simp [N]⟩ : Fin (N + 2)) = U
           rw [← hindex, hold]
-          have heq : (⟨d + 1, by omega⟩ : Fin (d + 2)) = Fin.last (d + 1) :=
-            Fin.ext rfl
+          have heq : (⟨d + 1, by omega⟩ : Fin (d + 2)) = Fin.last (d + 1) := Fin.ext rfl
           rw [heq, H.terminalStage]
         rw [hstage]
         simpa [divW, hi] using (prefixEqOfSegment hUW)
@@ -340,15 +272,13 @@ private noncomputable abbrev helperHW360.{u_1, u_2} :
           exact H.terminalStage
         rw [hterminal] at hcoreU
         exact hcoreU
-      · have hfirst : stageW ⟨1, by omega⟩ = H.stage ⟨1, by omega⟩ := by
-          simp [stageW, d]
+      · have hfirst : stageW ⟨1, by omega⟩ = H.stage ⟨1, by omega⟩ := by simp [stageW, d]
         rw [hfirst, hcore]
         exact H.coreInsideFirst
   }
 
 private noncomputable abbrev helperGoodW888.{u_1, u_2} :
-    open scoped Classical in
-      {V : Type u_1} →
+    open scoped Classical in {V : Type u_1} →
   {E : Type u_2} →
   [ Fintype V] →
   [ Fintype E] →
@@ -370,198 +300,70 @@ private noncomputable abbrev helperGoodW888.{u_1, u_2} :
   baseW.closure = baseU.closure →
   (H : TashkinovHierarchy corrU.replacementETT baseU) →
   (good : GoodHierarchy H) →
-  ColoredVertexSetElementary G phi
-      (TreeSequenceVertexSet U) →
+  ColoredVertexSetElementary G phi (TreeSequenceVertexSet U) →
   (eta beta gammaOne gammaTwo : Fin k) →
   (f : E) →
   eta ∈ HierarchyTerminalStoredColors H →
-  beta ∈
-      good.gamma (Fin.last H.dividerCount)
-        eta →
+  beta ∈ good.gamma (Fin.last H.dividerCount) eta →
   phi f = some beta →
   gammaOne ≠ gammaTwo →
-  gammaOne ∈
-      (TreeSequenceVertexSet U \
-            TreeSequenceVertexSet
-              (HierarchyStarredStage H
-                (Fin.last
-                  H.dividerCount))).biUnion
-        (MissingColors G phi) →
-  gammaTwo ∈
-      (TreeSequenceVertexSet U \
-            TreeSequenceVertexSet
-              (HierarchyStarredStage
-                H
-                (Fin.last
-                  H.dividerCount))).biUnion
-        (MissingColors G phi) →
-  Disjoint
-      (insert gammaOne
-          ({ gammaTwo } :
-            Finset (Fin k)) :
-        Finset (Fin k))
-      ((HierarchyTerminalStoredColors
-            H).biUnion
-        (good.gamma
-          (Fin.last
-            H.dividerCount))) →
-  TreeColorSetMinusClosed G phi
-      U
-      ((HierarchyTerminalStoredColors
-            H).biUnion
-        (good.gamma
-          (Fin.last
+  gammaOne ∈ (TreeSequenceVertexSet U \ TreeSequenceVertexSet (HierarchyStarredStage H (Fin.last
+      H.dividerCount))).biUnion (MissingColors G phi) →
+  gammaTwo ∈ (TreeSequenceVertexSet U \ TreeSequenceVertexSet (HierarchyStarredStage H (Fin.last
+      H.dividerCount))).biUnion (MissingColors G phi) →
+  Disjoint (insert gammaOne ({ gammaTwo } : Finset (Fin k)) : Finset (Fin k))
+      ((HierarchyTerminalStoredColors H).biUnion (good.gamma (Fin.last H.dividerCount))) →
+  TreeColorSetMinusClosed G phi U ((HierarchyTerminalStoredColors H).biUnion (good.gamma (Fin.last
             H.dividerCount))) →
   let d : ℕ := H.dividerCount;
   let N : ℕ := d + (1 : ℕ);
-  (corrTerminal :
-      ∀
-        (X :
-          TreeSequence G e0)
-        (corr :
-          CorrespondingExtendedTashkinovTree
-            G k e0 ett phi X),
-        corr.replacementETT.series.data.tree
-              (Fin.last
-                  corr.replacementETT.rounds).castSucc =
-            ett.series.data.tree
-              (Fin.last
-                  ett.rounds).castSucc ∧
-          corr.replacementETT.series.data.kind
-                (Fin.last
-                  corr.replacementETT.rounds) =
-              ett.series.data.kind
-                (Fin.last
-                  ett.rounds) ∧
-            TashkinovStoredColors
-                corr.replacementETT.series.data
-                (Fin.last
-                  corr.replacementETT.rounds) =
-              TashkinovStoredColors
-                ett.series.data
-                (Fin.last
-                  ett.rounds)) →
-  let stageW :
-    Fin (N + (2 : ℕ)) →
+  (corrTerminal : ∀ (X : TreeSequence G e0) (corr : CorrespondingExtendedTashkinovTree G k e0 ett
+      phi X), corr.replacementETT.series.data.tree (Fin.last corr.replacementETT.rounds).castSucc
+      = ett.series.data.tree (Fin.last ett.rounds).castSucc ∧ corr.replacementETT.series.data.kind
+      (Fin.last corr.replacementETT.rounds) = ett.series.data.kind (Fin.last ett.rounds) ∧
+      TashkinovStoredColors corr.replacementETT.series.data (Fin.last corr.replacementETT.rounds)
+      = TashkinovStoredColors ett.series.data (Fin.last ett.rounds)) →
+  let stageW : Fin (N + (2 : ℕ)) →
       TreeSequence G e0 :=
-    fun
-      (j :
-        Fin (N + (2 : ℕ))) ↦
-    if hj :
-        (↑j : ℕ) =
-          d + (2 : ℕ) then
+    fun (j : Fin (N + (2 : ℕ))) ↦
+    if hj : (↑j : ℕ) = d + (2 : ℕ) then
       W
     else
-      H.stage
-        (⟨(↑j : ℕ),
-            have _ :
-              corrU.replacementETT.rounds =
+      H.stage (⟨(↑j : ℕ),
+            have _ : corrU.replacementETT.rounds =
                 ett.rounds :=
               corrU.rungAgreement;
-            have _ :
-              (1 : ℕ) ≤
+            have _ : (1 : ℕ) ≤
                 T.length :=
               T.positive;
-            have _ :
-              (1 : ℕ) ≤
+            have _ : (1 : ℕ) ≤
                 U.length :=
               U.positive;
-            Decidable.byContradiction
-              fun
-                (a :
-                  ¬(↑j :
-                        ℕ) <
-                      H.dividerCount +
-                        (2 :
-                          ℕ)) ↦
+            Decidable.byContradiction fun (a : ¬(↑j : ℕ) < H.dividerCount + (2 : ℕ)) ↦
               (by omega)⟩ :
-          Fin
-            (H.dividerCount +
-              (2 : ℕ)));
-  (hsize :
-      W.length =
-        U.length +
-          (1 : ℕ)) →
-  (hUW :
-      TreeSequenceInitialSegment
-        U W) →
-  W.edge
-        (Fin.cast
-          (have _ :
-            (1 : ℕ) ≤
+          Fin (H.dividerCount + (2 : ℕ)));
+  (hsize : W.length = U.length + (1 : ℕ)) →
+  (hUW : TreeSequenceInitialSegment U W) →
+  W.edge (Fin.cast (have _ : (1 : ℕ) ≤
               U.length :=
             U.positive;
-          have _ :
-            (1 : ℕ) ≤
+          have _ : (1 : ℕ) ≤
               W.length :=
             W.positive;
-          Decidable.byContradiction
-            fun
-              (a :
-                ¬U.length +
-                      (1 :
-                        ℕ) =
-                    W.length) ↦
-            (by omega))
-          (Fin.last
-            U.length)) =
+          Decidable.byContradiction fun (a : ¬U.length + (1 : ℕ) = W.length) ↦ (by omega))
+          (Fin.last U.length)) =
       f →
-  (prefixEqOfSegment :
-      ∀
-        {A B :
-          TreeSequence
-            G e0}
-        (hAB :
-          TreeSequenceInitialSegment
-            A B),
-        A =
-          TreeSequencePrefix
-            B A.length
-            A.positive
-            hAB.1) →
-  (prefixTransfer :
-      ∀ (p : ℕ)
-        (hp :
-          (1 : ℕ) ≤
-            p)
-        (hpU :
-          p ≤
-            U.length),
-        TreeSequencePrefix
-            U p hp
-            hpU =
-          TreeSequencePrefix
-            W p hp
-            (have
+  (prefixEqOfSegment : ∀ {A B : TreeSequence G e0} (hAB : TreeSequenceInitialSegment A B), A =
+          TreeSequencePrefix B A.length A.positive hAB.1) →
+  (prefixTransfer : ∀ (p : ℕ) (hp : (1 : ℕ) ≤ p) (hpU : p ≤ U.length), TreeSequencePrefix U p hp
+      hpU = TreeSequencePrefix W p hp (have
               _ :
-              (1 :
-                  ℕ) ≤
+              (1 : ℕ) ≤
                 W.length :=
               W.positive;
-            Decidable.byContradiction
-              fun
-                (a :
-                  ¬p ≤
-                      W.length) ↦
-              (by
-                omega))) →
-  (stageAtOld :
-      ∀
-        (j :
-          Fin
-            (N +
-              (2 :
-                ℕ)))
-        (hj :
-          (↑j :
-              ℕ) ≤
-            d +
-              (1 :
-                ℕ)),
-        stageW j =
-          H.stage
-            (⟨(↑j :
-                  ℕ),
+            Decidable.byContradiction fun (a : ¬p ≤ W.length) ↦ (by omega))) →
+  (stageAtOld : ∀ (j : Fin (N + (2 : ℕ))) (hj : (↑j : ℕ) ≤ d + (1 : ℕ)), stageW j = H.stage
+            (⟨(↑j : ℕ),
                 have
                   _ :
                   corrU.replacementETT.rounds =
@@ -569,40 +371,18 @@ private noncomputable abbrev helperGoodW888.{u_1, u_2} :
                   corrU.rungAgreement;
                 have
                   _ :
-                  (1 :
-                      ℕ) ≤
+                  (1 : ℕ) ≤
                     T.length :=
                   T.positive;
                 have
                   _ :
-                  (1 :
-                      ℕ) ≤
+                  (1 : ℕ) ≤
                     U.length :=
                   U.positive;
-                Decidable.byContradiction
-                  fun
-                    (a :
-                      ¬(↑j :
-                            ℕ) <
-                          H.dividerCount +
-                            (2 :
-                              ℕ)) ↦
-                  (by
+                Decidable.byContradiction fun (a : ¬(↑j : ℕ) < H.dividerCount + (2 : ℕ)) ↦ (by
                     omega)⟩ :
-              Fin
-                (H.dividerCount +
-                  (2 :
-                    ℕ)))) →
-  (stageOld :
-      ∀
-        (j :
-          Fin
-            (d +
-              (2 :
-                ℕ))),
-        stageW
-            (⟨(↑j :
-                  ℕ),
+              Fin (H.dividerCount + (2 : ℕ)))) →
+  (stageOld : ∀ (j : Fin (d + (2 : ℕ))), stageW (⟨(↑j : ℕ),
                 have
                   _ :
                   corrU.replacementETT.rounds =
@@ -610,37 +390,18 @@ private noncomputable abbrev helperGoodW888.{u_1, u_2} :
                   corrU.rungAgreement;
                 have
                   _ :
-                  (1 :
-                      ℕ) ≤
+                  (1 : ℕ) ≤
                     T.length :=
                   T.positive;
                 have
                   _ :
-                  (1 :
-                      ℕ) ≤
+                  (1 : ℕ) ≤
                     U.length :=
                   U.positive;
-                Decidable.byContradiction
-                  fun
-                    (a :
-                      ¬(↑j :
-                            ℕ) <
-                          N +
-                            (2 :
-                              ℕ)) ↦
-                  (by
-                    omega)⟩ :
-              Fin
-                (N +
-                  (2 :
-                    ℕ))) =
-          H.stage
-            j) →
-  (stageNew :
-      stageW
-          (⟨d +
-                (2 :
-                  ℕ),
+                Decidable.byContradiction fun (a : ¬(↑j : ℕ) < N + (2 : ℕ)) ↦ (by omega)⟩ :
+              Fin (N + (2 : ℕ))) =
+          H.stage j) →
+  (stageNew : stageW (⟨d + (2 : ℕ),
               have
                 _ :
                 corrU.replacementETT.rounds =
@@ -648,88 +409,25 @@ private noncomputable abbrev helperGoodW888.{u_1, u_2} :
                 corrU.rungAgreement;
               have
                 _ :
-                (1 :
-                    ℕ) ≤
+                (1 : ℕ) ≤
                   T.length :=
                 T.positive;
               have
                 _ :
-                (1 :
-                    ℕ) ≤
+                (1 : ℕ) ≤
                   U.length :=
                 U.positive;
-              Decidable.byContradiction
-                fun
-                  (a :
-                    ¬d +
-                          (2 :
-                            ℕ) <
-                        N +
-                          (2 :
-                            ℕ)) ↦
-                (by
-                  omega)⟩ :
-            Fin
-              (N +
-                (2 :
-                  ℕ))) =
+              Decidable.byContradiction fun (a : ¬d + (2 : ℕ) < N + (2 : ℕ)) ↦ (by omega)⟩ :
+            Fin (N + (2 : ℕ))) =
         W) →
-  (dividerBeforeTerminal :
-      ∀
-        (i :
-          Fin
-            d),
-        (↑(H.dividerPosition
-                i) :
-            ℕ) <
-          U.length) →
-  let HW :
-    TashkinovHierarchy
-      corrW.replacementETT
+  (dividerBeforeTerminal : ∀ (i : Fin d), (↑(H.dividerPosition i) : ℕ) < U.length) →
+  let HW : TashkinovHierarchy corrW.replacementETT
       baseW :=
-    helperHW360
-      G k
-      e0
-      input
-      T
-      phi
-      ett
-      U W
-      corrU
-      corrW
-      baseU
-      baseW
-      hcore
-      H
-      corrTerminal
-      hsize
-      hUW
-      (fun
-          {A
-            B :
-            TreeSequence
-              G
-              e0} ↦
-        prefixEqOfSegment)
-      prefixTransfer
-      stageAtOld
-      stageOld
-      stageNew
-      dividerBeforeTerminal;
-  (hcountW :
-      HW.dividerCount =
-        H.dividerCount +
-          (1 :
-            ℕ)) →
-  (∀
-      (j :
-        Fin
-          (d +
-            (2 :
-              ℕ))),
-      HW.stage
-          (Fin.castLE
-            (have
+    helperHW360 G k e0 input T phi ett U W corrU corrW baseU baseW hcore H corrTerminal hsize hUW
+      (fun {A B : TreeSequence G e0} ↦ prefixEqOfSegment) prefixTransfer stageAtOld stageOld
+      stageNew dividerBeforeTerminal;
+  (hcountW : HW.dividerCount = H.dividerCount + (1 : ℕ)) →
+  (∀ (j : Fin (d + (2 : ℕ))), HW.stage (Fin.castLE (have
               _ :
               corrU.replacementETT.rounds =
                 ett.rounds :=
@@ -741,53 +439,24 @@ private noncomputable abbrev helperGoodW888.{u_1, u_2} :
               corrW.rungAgreement;
             have
               _ :
-              (1 :
-                  ℕ) ≤
+              (1 : ℕ) ≤
                 T.length :=
               T.positive;
             have
               _ :
-              (1 :
-                  ℕ) ≤
+              (1 : ℕ) ≤
                 U.length :=
               U.positive;
             have
               _ :
-              (1 :
-                  ℕ) ≤
+              (1 : ℕ) ≤
                 W.length :=
               W.positive;
-            Decidable.byContradiction
-              fun
-                (a :
-                  ¬d +
-                        (2 :
-                          ℕ) ≤
-                      HW.dividerCount +
-                        (2 :
-                          ℕ)) ↦
-              (by
+            Decidable.byContradiction fun (a : ¬d + (2 : ℕ) ≤ HW.dividerCount + (2 : ℕ)) ↦ (by
                 omega))
             j) =
-        H.stage
-          j) →
-  let
-    oldIndex :
-    Fin
-        (d +
-          (1 :
-            ℕ)) →
-      Fin
-        (N +
-          (1 :
-            ℕ)) :=
-    fun
-      (j :
-        Fin
-          (d +
-            (1 :
-              ℕ))) ↦
-    (⟨(↑j :
+        H.stage j) →
+  let oldIndex : Fin (d + (1 : ℕ)) → Fin (N + (1 : ℕ)) := fun (j : Fin (d + (1 : ℕ))) ↦ (⟨(↑j :
           ℕ),
         have
           _ :
@@ -796,235 +465,48 @@ private noncomputable abbrev helperGoodW888.{u_1, u_2} :
           corrU.rungAgreement;
         have
           _ :
-          (1 :
-              ℕ) ≤
+          (1 : ℕ) ≤
             T.length :=
           T.positive;
         have
           _ :
-          (1 :
-              ℕ) ≤
+          (1 : ℕ) ≤
             U.length :=
           U.positive;
-        Decidable.byContradiction
-          fun
-            (a :
-              ¬(↑j :
-                    ℕ) <
-                  N +
-                    (1 :
-                      ℕ)) ↦
-          (by
-            omega)⟩ :
-      Fin
-        (N +
-          (1 :
-            ℕ)));
-  (∀
-      (j :
-        Fin
-          (d +
-            (1 :
-              ℕ))),
-      HierarchyStarredStage
-          HW
-          (oldIndex
-            j) =
-        HierarchyStarredStage
-          H
+        Decidable.byContradiction fun (a : ¬(↑j : ℕ) < N + (1 : ℕ)) ↦ (by omega)⟩ :
+      Fin (N + (1 : ℕ)));
+  (∀ (j : Fin (d + (1 : ℕ))), HierarchyStarredStage HW (oldIndex j) = HierarchyStarredStage H j) →
+  (∀ (j : Fin (d + (1 : ℕ))), HierarchyStageMissingColors HW (oldIndex j) =
+        HierarchyStageMissingColors H j) →
+  (∀ (j : Fin (d + (1 : ℕ))), HierarchyStoredColorsAt HW (oldIndex j) = HierarchyStoredColorsAt H
           j) →
-  (∀
-      (j :
-        Fin
-          (d +
-            (1 :
-              ℕ))),
-      HierarchyStageMissingColors
-          HW
-          (oldIndex
-            j) =
-        HierarchyStageMissingColors
-          H
-          j) →
-  (∀
-      (j :
-        Fin
-          (d +
-            (1 :
-              ℕ))),
-      HierarchyStoredColorsAt
-          HW
-          (oldIndex
-            j) =
-        HierarchyStoredColorsAt
-          H
-          j) →
-  HierarchyStarredStage
-        HW
-        (Fin.last
-          HW.dividerCount) =
-      U →
-  HierarchyStoredColorsAt
-        HW
-        (Fin.last
-          HW.dividerCount) =
-      HierarchyTerminalStoredColors
-        H →
-  HW.stage
-        (Fin.last
-            HW.dividerCount).castSucc =
-      U →
-  (∀
-      (j :
-        Fin
-          (d +
-            (1 :
-              ℕ)))
-      (theta :
-        Fin
-          k),
-      HierarchySegmentColors
-          HW
-          (oldIndex
-            j)
-          theta =
-        HierarchySegmentColors
-          H
-          j
-          theta) →
-  TreeSequenceInitialSegment
-      (HierarchyStarredStage
-        H
-        (Fin.last
-          d))
-      U →
-  let
-    newIndex :
-    Fin
-      (N +
-        (1 :
-          ℕ)) :=
-    Fin.last
-      N;
-  let
-    gammaW :
-    Fin
-        (N +
-          (1 :
-            ℕ)) →
-      Fin
-          k →
-        Finset
-          (Fin
-            k) :=
-    fun
-      (j :
-        Fin
-          (N +
-            (1 :
-              ℕ)))
-      (theta :
-        Fin
-          k) ↦
-    if
-        hj :
-        (↑j :
-            ℕ) ≤
-          d then
-      good.gamma
-        (⟨(↑j :
-              ℕ),
-            (by
-              have :=
-                corrU.rungAgreement;
-              have :=
-                T.positive;
-              have :=
-                U.positive;
+  HierarchyStarredStage HW (Fin.last HW.dividerCount) = U →
+  HierarchyStoredColorsAt HW (Fin.last HW.dividerCount) = HierarchyTerminalStoredColors H →
+  HW.stage (Fin.last HW.dividerCount).castSucc = U →
+  (∀ (j : Fin (d + (1 : ℕ))) (theta : Fin k), HierarchySegmentColors HW (oldIndex j) theta =
+        HierarchySegmentColors H j theta) →
+  TreeSequenceInitialSegment (HierarchyStarredStage H (Fin.last d)) U →
+  let newIndex : Fin (N + (1 : ℕ)) := Fin.last N;
+  let gammaW : Fin (N + (1 : ℕ)) → Fin k → Finset (Fin k) := fun (j : Fin (N + (1 : ℕ))) (theta :
+        Fin k) ↦
+    if hj : (↑j : ℕ) ≤ d then
+      good.gamma (⟨(↑j : ℕ), (by
+              have := corrU.rungAgreement;
+              have := T.positive;
+              have := U.positive;
               omega)⟩ :
-          Fin
-            (H.dividerCount +
-              (1 :
-                ℕ)))
+          Fin (H.dividerCount + (1 : ℕ)))
         theta
     else
-      if
-          theta =
-            eta then
-        (insert
-            gammaOne
-            ({
-                gammaTwo } :
-              Finset
-                (Fin
-                  k)) :
-          Finset
-            (Fin
-              k))
+      if theta = eta then
+        (insert gammaOne ({ gammaTwo } : Finset (Fin k)) : Finset (Fin k))
       else
-        good.gamma
-          (Fin.last
-            d)
-          theta;
-  (∀
-      (j :
-        Fin
-          (d +
-            (1 :
-              ℕ)))
-      (theta :
-        Fin
-          k),
-      gammaW
-          (oldIndex
-            j)
-          theta =
-        good.gamma
-          j
-          theta) →
-  (∀
-      (S :
-        Finset
-          (Fin
-            k))
-      (j :
-        Fin
-          (d +
-            (1 :
-              ℕ))),
-      S.biUnion
-          (gammaW
-            (oldIndex
-              j)) =
-        S.biUnion
-          (good.gamma
-            j)) →
-  gammaW
-        newIndex
-        eta =
-      (insert
-          gammaOne
-          ({
-              gammaTwo } :
-            Finset
-              (Fin
-                k)) :
-        Finset
-          (Fin
-            k)) →
-  (∀
-      (theta :
-        Fin
-          k),
-      theta ≠
-          eta →
-        gammaW
-            newIndex
-            theta =
-          good.gamma
-            (Fin.last
-              d)
-            theta) →
+        good.gamma (Fin.last d) theta;
+  (∀ (j : Fin (d + (1 : ℕ))) (theta : Fin k), gammaW (oldIndex j) theta = good.gamma j theta) →
+  (∀ (S : Finset (Fin k)) (j : Fin (d + (1 : ℕ))), S.biUnion (gammaW (oldIndex j)) = S.biUnion
+          (good.gamma j)) →
+  gammaW newIndex eta = (insert gammaOne ({ gammaTwo } : Finset (Fin k)) : Finset (Fin k)) →
+  (∀ (theta : Fin k), theta ≠ eta → gammaW newIndex theta = good.gamma (Fin.last d) theta) →
   GoodHierarchy
     HW := by
   classical
@@ -1072,9 +554,8 @@ private noncomputable abbrev helperGoodW888.{u_1, u_2} :
           exact hc
         have hold := good.avoidance jo theta holdMem hcOld
         rw [hjEq]
-        exact Finset.mem_sdiff.mpr ⟨
-          (by simpa [missingCopy jo] using (Finset.mem_sdiff.mp hold).1),
-          (by simpa [segmentCopy jo theta] using (Finset.mem_sdiff.mp hold).2)⟩
+        exact Finset.mem_sdiff.mpr ⟨ (by simpa [missingCopy jo] using (Finset.mem_sdiff.mp
+          hold).1), (by simpa [segmentCopy jo theta] using (Finset.mem_sdiff.mp hold).2)⟩
       · have hjlast : j = newIndex := Fin.ext (by
           apply le_antisymm
           · have := j.isLt; simp [newIndex, N, d] at this ⊢; omega
@@ -1101,8 +582,7 @@ private noncomputable abbrev helperGoodW888.{u_1, u_2} :
             have hmiss := (Finset.mem_sdiff.mp (hold hcOld)).1
             have hmissStar : c ∈ TreeMissingColors phi
                 (HierarchyStarredStage H (Fin.last d)) := by
-              have hreserved :=
-                (GoodHierarchyReservedDisjoint good (Fin.last d)).1 theta hmem
+              have hreserved := (GoodHierarchyReservedDisjoint good (Fin.last d)).1 theta hmem
               exact hreserved hcOld
             have hmissTree : c ∈ TreeMissingColors phi U := by
               rcases Finset.mem_biUnion.mp hmissStar with ⟨v, hv, hmissV⟩
@@ -1116,11 +596,9 @@ private noncomputable abbrev helperGoodW888.{u_1, u_2} :
         rw [hstageMissing]
         refine Finset.mem_sdiff.mpr ⟨hmissingU, ?_⟩
         intro hseg
-        have hseg' : ∃ r : Fin (HW.stage newIndex.succ).length,
-            U.length ≤ r.val ∧
-            r.val < min (HierarchyFirstMissingPosition phi W theta).val
-              (HW.stage newIndex.succ).length ∧
-            phi ((HW.stage newIndex.succ).edge r) = some c := by
+        have hseg' : ∃ r : Fin (HW.stage newIndex.succ).length, U.length ≤ r.val ∧ r.val < min
+            (HierarchyFirstMissingPosition phi W theta).val (HW.stage newIndex.succ).length ∧ phi
+            ((HW.stage newIndex.succ).edge r) = some c := by
           change c ∈ HierarchySegmentColors HW newIndex theta at hseg
           dsimp [HierarchySegmentColors] at hseg
           have hnewIndex : newIndex = Fin.last HW.dividerCount := by
@@ -1142,8 +620,7 @@ private noncomputable abbrev helperGoodW888.{u_1, u_2} :
         have hrval : r.val = U.length := by
           have hrlt : r.val < U.length + 1 := by simpa [hsize] using r.isLt
           omega
-        have hrEq : r = Fin.cast (by omega : U.length + 1 = W.length)
-            (Fin.last U.length) := by
+        have hrEq : r = Fin.cast (by omega : U.length + 1 = W.length) (Fin.last U.length) := by
           apply Fin.ext
           simp [hrval]
         have hrEdge : W.edge r = f := by
@@ -1156,9 +633,8 @@ private noncomputable abbrev helperGoodW888.{u_1, u_2} :
         subst c
         by_cases hte : theta = eta
         · subst theta
-          have hbUnion : beta ∈
-              (HierarchyTerminalStoredColors H).biUnion (good.gamma (Fin.last d)) :=
-            Finset.mem_biUnion.mpr ⟨eta, heta, hbeta⟩
+          have hbUnion : beta ∈ (HierarchyTerminalStoredColors H).biUnion (good.gamma (Fin.last
+            d)) := Finset.mem_biUnion.mpr ⟨eta, heta, hbeta⟩
           have hcPair : beta ∈ ({gammaOne, gammaTwo} : Finset (Fin k)) := by
             simpa [gammaNewEta] using hc
           exact (Finset.disjoint_left.mp hfresh) hcPair hbUnion
@@ -1293,10 +769,8 @@ private noncomputable abbrev helperGoodW888.{u_1, u_2} :
             rw [hlastIndex, hindexNew]
             have hstarIndex : (Fin.last d).castSucc = oldIndex (Fin.last d) := Fin.ext rfl
             calc
-              gammaW newIndex theta = good.gamma (Fin.last d) theta :=
-                gammaNewOther theta hne'
-              _ = gammaW (oldIndex (Fin.last d)) theta :=
-                (gammaCopy (Fin.last d) theta).symm
+              gammaW newIndex theta = good.gamma (Fin.last d) theta := gammaNewOther theta hne'
+              _ = gammaW (oldIndex (Fin.last d)) theta := (gammaCopy (Fin.last d) theta).symm
               _ = gammaW ((Fin.last d).castSucc) theta := by rw [hstarIndex]
         · intro theta htheta
           by_cases hte : theta = eta
@@ -1351,10 +825,8 @@ private noncomputable abbrev helperGoodW888.{u_1, u_2} :
     parallelBase := by
       dsimp
       intro hpe
-      have hkind : corrW.replacementETT.series.data.kind
-          (Fin.last corrW.replacementETT.rounds) =
-        corrU.replacementETT.series.data.kind
-          (Fin.last corrU.replacementETT.rounds) :=
+      have hkind : corrW.replacementETT.series.data.kind (Fin.last corrW.replacementETT.rounds) =
+        corrU.replacementETT.series.data.kind (Fin.last corrU.replacementETT.rounds) :=
         (corrTerminal W corrW).2.1.trans (corrTerminal U corrU).2.1.symm
       have hpeU : corrU.replacementETT.series.data.kind
           (Fin.last corrU.replacementETT.rounds) = some TashkinovExtensionKind.PE := by
@@ -1368,8 +840,7 @@ private noncomputable abbrev helperGoodW888.{u_1, u_2} :
       have old := good.parallelBase hpeU
       have htree : corrW.replacementETT.series.data.tree
           (Fin.last corrW.replacementETT.rounds).castSucc =
-          corrU.replacementETT.series.data.tree
-            (Fin.last corrU.replacementETT.rounds).castSucc :=
+          corrU.replacementETT.series.data.tree (Fin.last corrU.replacementETT.rounds).castSucc :=
         (corrTerminal W corrW).1.trans (corrTerminal U corrU).1.symm
       rw [hcore, hclosure, hzero, htree]
       exact old
@@ -1383,8 +854,7 @@ private noncomputable abbrev helperGoodW888.{u_1, u_2} :
         have hprev : i.castSucc = oldIndex io.castSucc := by
           apply Fin.ext
           simp [oldIndex, io]
-        have hstage : i.succ.castSucc =
-            Fin.castLE (by omega) io.succ.castSucc := by
+        have hstage : i.succ.castSucc = Fin.castLE (by omega) io.succ.castSucc := by
           apply Fin.ext
           simp [io]
         rw [hstage, stageCopy io.succ.castSucc, hnext, hprev, storedCopy io.succ,

@@ -2958,8 +2958,7 @@ for `γ.rowLen 0 = q`, `γ.colLen 0 < q`, and a legal horizontal removal `J` of 
 `w(J, Z) * s_γ(1^q) / s_{γ \ J}(1^q) = ∏_{x ∈ J} (q + c(x)) / (q - c(x))`. -/
 theorem sliceWeight_mul_schurPoly_ratio {q : ℕ} {γ : YoungDiagram} {J : Finset (ℕ × ℕ)}
     (hrow : γ.rowLen 0 = q) (hcol : γ.colLen 0 < q) (hJ : IsLegalRemoval γ J) :
-    (sliceWeight J (fullStrip γ) : ℝ) *
-      (schurPoly γ (fun _ : Fin q => (1 : ℝ)) /
+    (sliceWeight J (fullStrip γ) : ℝ) * (schurPoly γ (fun _ : Fin q => (1 : ℝ)) /
         schurPoly (removeDiag γ J) (fun _ : Fin q => (1 : ℝ))) =
       ∏ x ∈ J, (((q : ℝ) + (boxContent x : ℝ)) / ((q : ℝ) - (boxContent x : ℝ))) := by
   set Z := fullStrip γ
@@ -2994,8 +2993,7 @@ theorem sliceWeight_mul_schurPoly_ratio {q : ℕ} {γ : YoungDiagram} {J : Finse
               fun hJ' => ?_⟩
             have hsd := sdiff_removeDiag_cells hJ
             have hcol_eq : (γ.colLen j - 2, j) = (γ.colLen j - 1, j) :=
-              (isHorizStripOver_removeDiag hJ).2 _ (hsd.symm ▸ hJ') _
-                (hsd.symm ▸ hmem) rfl
+              (isHorizStripOver_removeDiag hJ).2 _ (hsd.symm ▸ hJ') _ (hsd.symm ▸ hmem) rfl
             have := (Prod.mk.inj hcol_eq).1; omega
           have := (YoungDiagram.mem_iff_lt_colLen).1 ((YoungDiagram.mem_cells _).1 hprev)
           omega
@@ -3093,12 +3091,10 @@ theorem sliceWeight_mul_schurPoly_ratio {q : ℕ} {γ : YoungDiagram} {J : Finse
   -- Ratio of `setVand (Z.image b') / setVand (Z.image b) = sliceWeight J Z`
   have hV_ratio : setVand (Z.image b') = sliceWeight J Z * setVand (Z.image b) :=
     setVand_shifted_content γ rfl hJZ b hb_eq hb_inj hb'_inj
-  have hP_ratio :
-      (∏ u ∈ Z.image b', ((u.factorial : ℚ) * ((2 * q - 1 - u).factorial : ℚ))) *
-        (∏ x ∈ J, ((q : ℚ) - (boxContent x : ℚ))) =
-      (∏ u ∈ Z.image b, ((u.factorial : ℚ) * ((2 * q - 1 - u).factorial : ℚ))) *
-        (∏ x ∈ J, ((q : ℚ) + (boxContent x : ℚ))) := factorial_prod_shifted_content hJZ b hb_eq
-          hb_inj hb'_inj
+  have hP_ratio : (∏ u ∈ Z.image b', ((u.factorial : ℚ) * ((2 * q - 1 - u).factorial : ℚ))) * (∏ x
+      ∈ J, ((q : ℚ) - (boxContent x : ℚ))) = (∏ u ∈ Z.image b, ((u.factorial : ℚ) * ((2 * q - 1 -
+      u).factorial : ℚ))) * (∏ x ∈ J, ((q : ℚ) + (boxContent x : ℚ))) :=
+      factorial_prod_shifted_content hJZ b hb_eq hb_inj hb'_inj
   -- Put everything together via `setVand_mul_prod_compl` and `schurPoly_ones_mul_prod`
   have hAγ_sub := shiftedRowLen_image_subset γ hrow.le
   have hAμ_sub := shiftedRowLen_image_subset μ hμrow
@@ -3121,8 +3117,7 @@ theorem sliceWeight_mul_schurPoly_ratio {q : ℕ} {γ : YoungDiagram} {J : Finse
   -- sliceWeight * setVand (Z.image b) * U`:
   have hQ_id : sliceWeight J Z * Vγ * (∏ x ∈ J, ((q : ℚ) - (boxContent x : ℚ))) =
       Vμ * (∏ x ∈ J, ((q : ℚ) + (boxContent x : ℚ))) := by
-    have h1 : sliceWeight J Z * (Vγ * Pγ) = Vμ * Pμ := by
-      rw [hMγ, hMμ, hV_ratio]; ring
+    have h1 : sliceWeight J Z * (Vγ * Pγ) = Vμ * Pμ := by rw [hMγ, hMμ, hV_ratio]; ring
     have h2 : (sliceWeight J Z * Vγ * ∏ x ∈ J, ((q : ℚ) - (boxContent x : ℚ))) * Pγ =
         (Vμ * ∏ x ∈ J, ((q : ℚ) + (boxContent x : ℚ))) * Pγ := by
       calc (sliceWeight J Z * Vγ * ∏ x ∈ J, ((q : ℚ) - (boxContent x : ℚ))) * Pγ
@@ -4919,23 +4914,19 @@ private theorem partition_chain_product_eq_zero {m p : ℕ} :
 
 private theorem sum_stripPathIdem_eq {m p : ℕ} (β : Nat.Partition m) (α : Nat.Partition (m + p))
     (hhor : IsHorizStripOver (YoungDiagram.ofPartition β) (YoungDiagram.ofPartition α))
-    (eX : Fin p ≃ (stripCells β α : Finset (ℕ × ℕ))) :
-    ∑ π : Perm (Fin p), stripPathIdem β eX π =
+    (eX : Fin p ≃ (stripCells β α : Finset (ℕ × ℕ))) : ∑ π : Perm (Fin p), stripPathIdem β eX π =
       blockLeftAlg (Nat.le_add_right m p) (centralIdempotent β) * centralIdempotent α := by
   classical
-  let chainProd (f : (r : Fin (p + 1)) → Nat.Partition (m + r.1)) :
-      MonoidAlgebra ℂ (Perm (Fin (m + p))) :=
-    (List.ofFn fun r : Fin (p + 1) =>
+  let chainProd (f : (r : Fin (p + 1)) → Nat.Partition (m + r.1)) : MonoidAlgebra ℂ (Perm (Fin (m
+    + p))) := (List.ofFn fun r : Fin (p + 1) =>
       blockLeftAlg (show m + r.1 ≤ m + p by omega) (centralIdempotent (f r))).prod
-  have htotal : ∑ f : (r : Fin (p + 1)) → Nat.Partition (m + r.1),
-      (if f 0 = β ∧ f (Fin.last p) = α then chainProd f else 0) =
-      blockLeftAlg (Nat.le_add_right m p) (centralIdempotent β) * centralIdempotent α :=
-    sum_partition_chain_between β α
+  have htotal : ∑ f : (r : Fin (p + 1)) → Nat.Partition (m + r.1), (if f 0 = β ∧ f (Fin.last p) =
+    α then chainProd f else 0) = blockLeftAlg (Nat.le_add_right m p) (centralIdempotent β) *
+    centralIdempotent α := sum_partition_chain_between β α
   rw [← htotal]
-  have hchain_zero_of_not_mono : ∀ f : (r : Fin (p + 1)) → Nat.Partition (m + r.1),
-      (∃ r : Fin p, ¬ YoungDiagram.ofPartition (f r.castSucc) ≤
-        YoungDiagram.ofPartition (f r.succ)) →
-      chainProd f = 0 := partition_chain_product_eq_zero
+  have hchain_zero_of_not_mono : ∀ f : (r : Fin (p + 1)) → Nat.Partition (m + r.1), (∃ r : Fin p,
+      ¬ YoungDiagram.ofPartition (f r.castSucc) ≤ YoungDiagram.ofPartition (f r.succ)) → chainProd
+      f = 0 := partition_chain_product_eq_zero
   have hL_sub : ∑ π : Perm (Fin p), stripPathIdem β eX π =
       ∑ π ∈ univ.filter (fun π : Perm (Fin p) => stripIsLegal β eX π), stripPathIdem β eX π := by
     rw [← Finset.sum_subset (Finset.filter_subset (fun π : Perm
@@ -4946,16 +4937,14 @@ private theorem sum_stripPathIdem_eq {m p : ℕ} (β : Nat.Partition m) (α : Na
   have hR_sub : ∑ f : (r : Fin (p + 1)) → Nat.Partition (m + r.1),
       (if f 0 = β ∧ f (Fin.last p) = α then chainProd f else 0) =
       ∑ f ∈ univ.filter (fun f : (r : Fin (p + 1)) → Nat.Partition (m + r.1) =>
-        f 0 = β ∧ f (Fin.last p) = α ∧
-          ∀ r : Fin p, YoungDiagram.ofPartition (f r.castSucc) ≤
+        f 0 = β ∧ f (Fin.last p) = α ∧ ∀ r : Fin p, YoungDiagram.ofPartition (f r.castSucc) ≤
             YoungDiagram.ofPartition (f r.succ)),
         (if f 0 = β ∧ f (Fin.last p) = α then chainProd f else 0) := by
     refine (Finset.sum_subset (Finset.filter_subset _ univ) ?_).symm
     intro f _ hnot
-    have hnf : ¬ (f 0 = β ∧ f (Fin.last p) = α ∧
-        ∀ r : Fin p, YoungDiagram.ofPartition (f r.castSucc) ≤
-          YoungDiagram.ofPartition (f r.succ)) :=
-      fun h => hnot (Finset.mem_filter.2 ⟨Finset.mem_univ _, h⟩)
+    have hnf : ¬ (f 0 = β ∧ f (Fin.last p) = α ∧ ∀ r : Fin p, YoungDiagram.ofPartition (f
+      r.castSucc) ≤ YoungDiagram.ofPartition (f r.succ)) := fun h => hnot (Finset.mem_filter.2
+      ⟨Finset.mem_univ _, h⟩)
     by_cases h0 : f 0 = β ∧ f (Fin.last p) = α
     · rw [ite_eq_left h0]
       have hex : ∃ r : Fin p, ¬ YoungDiagram.ofPartition (f r.castSucc) ≤
@@ -5020,9 +5009,8 @@ private theorem sum_stripPathIdem_eq {m p : ℕ} (β : Nat.Partition m) (α : Na
     have hle_chain : ∀ a b : Fin (p + 1), a ≤ b →
         (YoungDiagram.ofPartition (f a)).cells ⊆ (YoungDiagram.ofPartition (f b)).cells := by
       intro a b hab
-      have : ∀ d : ℕ, ∀ a' : Fin (p + 1), ∀ hd : a'.1 + d ≤ p,
-          (YoungDiagram.ofPartition (f a')).cells ⊆
-            (YoungDiagram.ofPartition (f ⟨a'.1 + d, by omega⟩)).cells := by
+      have : ∀ d : ℕ, ∀ a' : Fin (p + 1), ∀ hd : a'.1 + d ≤ p, (YoungDiagram.ofPartition (f
+          a')).cells ⊆ (YoungDiagram.ofPartition (f ⟨a'.1 + d, by omega⟩)).cells := by
         intro d
         induction d with
         | zero => intro a' _ _; simp
@@ -5034,8 +5022,7 @@ private theorem sum_stripPathIdem_eq {m p : ℕ} (β : Nat.Partition m) (α : Na
           exact (ih a' (by omega)).trans hm
       have h := this (b.1 - a.1) a (by have := Fin.le_def.1 hab; omega)
       have hab' := Fin.le_def.1 hab
-      have hb : (⟨a.1 + (b.1 - a.1), by omega⟩ : Fin (p + 1)) = b :=
-        Fin.ext (by simp; omega)
+      have hb : (⟨a.1 + (b.1 - a.1), by omega⟩ : Fin (p + 1)) = b := Fin.ext (by simp; omega)
       rwa [hb] at h
     have hstep_card : ∀ r : Fin p,
         ((YoungDiagram.ofPartition (f r.succ)).cells \ (YoungDiagram.ofPartition

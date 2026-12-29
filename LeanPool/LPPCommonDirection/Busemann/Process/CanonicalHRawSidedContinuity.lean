@@ -134,99 +134,66 @@ private theorem raw_edge_limits_and_sided_continuity
     (μ : Measure ℝ) (hμ : LPPStatements.NotAPointMass μ)
     (hmoment : ∃ p : ℝ, 2 < p ∧ (∫⁻ t, ENNReal.ofReal (|t| ^ p) ∂μ) < ∞)
     (C : StrongField μ) (D : Set (CoalescingTilt μ))
-    (left right : CoalescingTilt μ → ℕ → CoalescingTilt μ)
-    (hSequences : ∀ h : CoalescingTilt μ,
+    (left right : CoalescingTilt μ → ℕ → CoalescingTilt μ) (hSequences : ∀ h : CoalescingTilt μ,
       (h ∈ D → left h = (fun _ => h) ∧ right h = (fun _ => h)) ∧
-      (h ∉ D →
-        (∀ n, left h n ∈ D ∧ (left h n).val.1 < h.val.1) ∧
-        StrictMono (fun n => (left h n).val.1) ∧
-        Tendsto (left h) atTop (𝓝 h) ∧
+      (h ∉ D → (∀ n, left h n ∈ D ∧ (left h n).val.1 < h.val.1) ∧
+        StrictMono (fun n => (left h n).val.1) ∧ Tendsto (left h) atTop (𝓝 h) ∧
         (∀ n, right h n ∈ D ∧ h.val.1 < (right h n).val.1) ∧
-        StrictAnti (fun n => (right h n).val.1) ∧
-        Tendsto (right h) atTop (𝓝 h)))
+        StrictAnti (fun n => (right h n).val.1) ∧ Tendsto (right h) atTop (𝓝 h)))
     (Bm Bp : StrongField μ)
-    (hRaw : ∀ h x y ω,
-      Bm h x y ω = limUnder atTop (fun n => C (left h n) x y ω) ∧
+    (hRaw : ∀ h x y ω, Bm h x y ω = limUnder atTop (fun n => C (left h n) x y ω) ∧
       Bp h x y ω = limUnder atTop (fun n => C (right h n) x y ω))
     (ω : Environment)
-    (hOrder :
-      ∀ a b : {d : CoalescingTilt μ // d ∈ D},
-        a.val.val.1 < b.val.val.1 → ∀ x : Lattice,
-          C b.val x (x + finiteEdgeStep 0) ω ≤
-            C a.val x (x + finiteEdgeStep 0) ω ∧
-          C a.val x (x + finiteEdgeStep 1) ω ≤
-            C b.val x (x + finiteEdgeStep 1) ω)
-    (hSample :
-      ∀ d : CoalescingTilt μ, d ∈ D → ∀ x y : Lattice,
-        (∀ hs : ℕ → CoalescingTilt μ,
-          (∀ n, hs n ∈ D ∧ (hs n).val.1 < d.val.1) →
-          Tendsto hs atTop (𝓝 d) →
+    (hOrder : ∀ a b : {d : CoalescingTilt μ // d ∈ D}, a.val.val.1 < b.val.val.1 → ∀ x : Lattice,
+          C b.val x (x + finiteEdgeStep 0) ω ≤ C a.val x (x + finiteEdgeStep 0) ω ∧
+          C a.val x (x + finiteEdgeStep 1) ω ≤ C b.val x (x + finiteEdgeStep 1) ω)
+    (hSample : ∀ d : CoalescingTilt μ, d ∈ D → ∀ x y : Lattice, (∀ hs : ℕ → CoalescingTilt μ,
+          (∀ n, hs n ∈ D ∧ (hs n).val.1 < d.val.1) → Tendsto hs atTop (𝓝 d) →
           Tendsto (fun n => C (hs n) x y ω) atTop (𝓝 (C d x y ω))) ∧
-        (∀ hs : ℕ → CoalescingTilt μ,
-          (∀ n, hs n ∈ D ∧ d.val.1 < (hs n).val.1) →
-          Tendsto hs atTop (𝓝 d) →
-          Tendsto (fun n => C (hs n) x y ω) atTop (𝓝 (C d x y ω)))) :
+        (∀ hs : ℕ → CoalescingTilt μ, (∀ n, hs n ∈ D ∧ d.val.1 < (hs n).val.1) →
+          Tendsto hs atTop (𝓝 d) → Tendsto (fun n => C (hs n) x y ω) atTop (𝓝 (C d x y ω)))) :
     (∀ (q : CoalescingTilt μ) (z : Lattice) (i : Fin 2),
       Tendsto (fun n => C (left q n) z (z + finiteEdgeStep i) ω)
         atTop (𝓝 (Bm q z (z + finiteEdgeStep i) ω)) ∧
       Tendsto (fun n => C (right q n) z (z + finiteEdgeStep i) ω)
         atTop (𝓝 (Bp q z (z + finiteEdgeStep i) ω))) ∧
-    (∀ (q : CoalescingTilt μ) (z : Lattice) (i : Fin 2)
-      (hs : ℕ → CoalescingTilt μ)
-      (_hSide : ∀ n, (hs n).val.1 < q.val.1)
-      (_hLim : Tendsto hs atTop (𝓝 q)),
+    (∀ (q : CoalescingTilt μ) (z : Lattice) (i : Fin 2) (hs : ℕ → CoalescingTilt μ)
+      (_hSide : ∀ n, (hs n).val.1 < q.val.1) (_hLim : Tendsto hs atTop (𝓝 q)),
       Tendsto (fun n => Bm (hs n) z (z + finiteEdgeStep i) ω) atTop
         (𝓝 (Bm q z (z + finiteEdgeStep i) ω)) ∧
       Tendsto (fun n => Bp (hs n) z (z + finiteEdgeStep i) ω) atTop
         (𝓝 (Bm q z (z + finiteEdgeStep i) ω))) ∧
-    (∀ (q : CoalescingTilt μ) (z : Lattice) (i : Fin 2)
-      (hs : ℕ → CoalescingTilt μ)
-      (_hSide : ∀ n, q.val.1 < (hs n).val.1)
-      (_hLim : Tendsto hs atTop (𝓝 q)),
+    (∀ (q : CoalescingTilt μ) (z : Lattice) (i : Fin 2) (hs : ℕ → CoalescingTilt μ)
+      (_hSide : ∀ n, q.val.1 < (hs n).val.1) (_hLim : Tendsto hs atTop (𝓝 q)),
       Tendsto (fun n => Bm (hs n) z (z + finiteEdgeStep i) ω) atTop
         (𝓝 (Bp q z (z + finiteEdgeStep i) ω)) ∧
       Tendsto (fun n => Bp (hs n) z (z + finiteEdgeStep i) ω) atTop
         (𝓝 (Bp q z (z + finiteEdgeStep i) ω))) := by
   classical
-  have hEastOrder (z : Lattice) :
-      ∀ a b : CoalescingTilt μ, a ∈ D → b ∈ D →
-        a.val.1 < b.val.1 →
-        C b z (z + finiteEdgeStep 0) ω ≤
-          C a z (z + finiteEdgeStep 0) ω := by
+  have hEastOrder (z : Lattice) : ∀ a b : CoalescingTilt μ, a ∈ D → b ∈ D → a.val.1 < b.val.1 →
+        C b z (z + finiteEdgeStep 0) ω ≤ C a z (z + finiteEdgeStep 0) ω := by
     intro a b ha hb hab
     exact (hOrder ⟨a, ha⟩ ⟨b, hb⟩ hab z).1
-  have hNorthNegOrder (z : Lattice) :
-      ∀ a b : CoalescingTilt μ, a ∈ D → b ∈ D →
+  have hNorthNegOrder (z : Lattice) : ∀ a b : CoalescingTilt μ, a ∈ D → b ∈ D →
         a.val.1 < b.val.1 →
-        -(C b z (z + finiteEdgeStep 1) ω) ≤
-          -(C a z (z + finiteEdgeStep 1) ω) := by
+        -(C b z (z + finiteEdgeStep 1) ω) ≤ -(C a z (z + finiteEdgeStep 1) ω) := by
     intro a b ha hb hab
     exact neg_le_neg (hOrder ⟨a, ha⟩ ⟨b, hb⟩ hab z).2
-  have hEastSample (z : Lattice) :
-      ∀ d : CoalescingTilt μ, d ∈ D →
-        (∀ hs : ℕ → CoalescingTilt μ,
-          (∀ n, hs n ∈ D ∧ (hs n).val.1 < d.val.1) →
-          Tendsto hs atTop (𝓝 d) →
+  have hEastSample (z : Lattice) : ∀ d : CoalescingTilt μ, d ∈ D → (∀ hs : ℕ → CoalescingTilt μ,
+          (∀ n, hs n ∈ D ∧ (hs n).val.1 < d.val.1) → Tendsto hs atTop (𝓝 d) →
           Tendsto (fun n => C (hs n) z (z + finiteEdgeStep 0) ω)
             atTop (𝓝 (C d z (z + finiteEdgeStep 0) ω))) ∧
-        (∀ hs : ℕ → CoalescingTilt μ,
-          (∀ n, hs n ∈ D ∧ d.val.1 < (hs n).val.1) →
-          Tendsto hs atTop (𝓝 d) →
-          Tendsto (fun n => C (hs n) z (z + finiteEdgeStep 0) ω)
+        (∀ hs : ℕ → CoalescingTilt μ, (∀ n, hs n ∈ D ∧ d.val.1 < (hs n).val.1) →
+          Tendsto hs atTop (𝓝 d) → Tendsto (fun n => C (hs n) z (z + finiteEdgeStep 0) ω)
             atTop (𝓝 (C d z (z + finiteEdgeStep 0) ω))) := by
     intro d hd
     exact hSample d hd z (z + finiteEdgeStep 0)
-  have hNorthNegSample (z : Lattice) :
-      ∀ d : CoalescingTilt μ, d ∈ D →
-        (∀ hs : ℕ → CoalescingTilt μ,
-          (∀ n, hs n ∈ D ∧ (hs n).val.1 < d.val.1) →
-          Tendsto hs atTop (𝓝 d) →
-          Tendsto (fun n => -(C (hs n) z (z + finiteEdgeStep 1) ω))
+  have hNorthNegSample (z : Lattice) : ∀ d : CoalescingTilt μ, d ∈ D →
+        (∀ hs : ℕ → CoalescingTilt μ, (∀ n, hs n ∈ D ∧ (hs n).val.1 < d.val.1) →
+          Tendsto hs atTop (𝓝 d) → Tendsto (fun n => -(C (hs n) z (z + finiteEdgeStep 1) ω))
             atTop (𝓝 (-(C d z (z + finiteEdgeStep 1) ω)))) ∧
-        (∀ hs : ℕ → CoalescingTilt μ,
-          (∀ n, hs n ∈ D ∧ d.val.1 < (hs n).val.1) →
-          Tendsto hs atTop (𝓝 d) →
-          Tendsto (fun n => -(C (hs n) z (z + finiteEdgeStep 1) ω))
+        (∀ hs : ℕ → CoalescingTilt μ, (∀ n, hs n ∈ D ∧ d.val.1 < (hs n).val.1) →
+          Tendsto hs atTop (𝓝 d) → Tendsto (fun n => -(C (hs n) z (z + finiteEdgeStep 1) ω))
             atTop (𝓝 (-(C d z (z + finiteEdgeStep 1) ω)))) := by
     intro d hd
     constructor
@@ -241,10 +208,8 @@ private theorem raw_edge_limits_and_sided_continuity
         atTop (𝓝 (Bp q z (z + finiteEdgeStep i) ω)) := by
     fin_cases i
     · have hf := (canonical_H_scalar_raw_limits_and_order μ D left right
-          hSequences (fun d => C d z (z + finiteEdgeStep 0) ω)
-          (hEastOrder z)).1 q
-      have hh :
-          Tendsto (fun n => C (left q n) z (z + finiteEdgeStep 0) ω) atTop
+          hSequences (fun d => C d z (z + finiteEdgeStep 0) ω) (hEastOrder z)).1 q
+      have hh : Tendsto (fun n => C (left q n) z (z + finiteEdgeStep 0) ω) atTop
             (𝓝 (Bm q z (z + finiteEdgeStep 0) ω)) ∧
           Tendsto (fun n => C (right q n) z (z + finiteEdgeStep 0) ω) atTop
             (𝓝 (Bp q z (z + finiteEdgeStep 0) ω)) := by
@@ -255,10 +220,8 @@ private theorem raw_edge_limits_and_sided_continuity
           exact hf.2
       simpa using hh
     · have hf := (canonical_H_scalar_raw_limits_and_order μ D left right
-          hSequences (fun d => -(C d z (z + finiteEdgeStep 1) ω))
-          (hNorthNegOrder z)).1 q
-      have hh :
-          Tendsto (fun n => C (left q n) z (z + finiteEdgeStep 1) ω) atTop
+          hSequences (fun d => -(C d z (z + finiteEdgeStep 1) ω)) (hNorthNegOrder z)).1 q
+      have hh : Tendsto (fun n => C (left q n) z (z + finiteEdgeStep 1) ω) atTop
             (𝓝 (Bm q z (z + finiteEdgeStep 1) ω)) ∧
           Tendsto (fun n => C (right q n) z (z + finiteEdgeStep 1) ω) atTop
             (𝓝 (Bp q z (z + finiteEdgeStep 1) ω)) := by
@@ -270,8 +233,7 @@ private theorem raw_edge_limits_and_sided_continuity
       simpa using hh
   have hEastCont (z : Lattice) :=
     canonical_H_scalar_raw_sided_continuity μ hμ hmoment D left right
-      hSequences (fun d => C d z (z + finiteEdgeStep 0) ω)
-      (hEastOrder z) (hEastSample z)
+      hSequences (fun d => C d z (z + finiteEdgeStep 0) ω) (hEastOrder z) (hEastSample z)
   have hNorthNegCont (z : Lattice) :=
     canonical_H_scalar_raw_sided_continuity μ hμ hmoment D left right
       hSequences (fun d => -(C d z (z + finiteEdgeStep 1) ω))
@@ -284,28 +246,21 @@ private theorem raw_edge_limits_and_sided_continuity
       limUnder atTop (fun n => -(C (right q n) z (z + finiteEdgeStep 1) ω)) =
         -(Bp q z (z + finiteEdgeStep 1) ω) :=
     ((hEdgeFinite q z 1).2.neg).limUnder_eq
-  have hEdgeLeft (q : CoalescingTilt μ) (z : Lattice) (i : Fin 2)
-      (hs : ℕ → CoalescingTilt μ)
-      (hSide : ∀ n, (hs n).val.1 < q.val.1)
-      (hLim : Tendsto hs atTop (𝓝 q)) :
+  have hEdgeLeft (q : CoalescingTilt μ) (z : Lattice) (i : Fin 2) (hs : ℕ → CoalescingTilt μ)
+      (hSide : ∀ n, (hs n).val.1 < q.val.1) (hLim : Tendsto hs atTop (𝓝 q)) :
       Tendsto (fun n => Bm (hs n) z (z + finiteEdgeStep i) ω) atTop
         (𝓝 (Bm q z (z + finiteEdgeStep i) ω)) ∧
       Tendsto (fun n => Bp (hs n) z (z + finiteEdgeStep i) ω) atTop
         (𝓝 (Bm q z (z + finiteEdgeStep i) ω)) := by
     fin_cases i
     · have hc := (hEastCont z).1 q hs hSide hLim
-      have hBmSeq :
-          (fun n => Bm (hs n) z (z + finiteEdgeStep 0) ω) =
-          (fun n => limUnder atTop
+      have hBmSeq : (fun n => Bm (hs n) z (z + finiteEdgeStep 0) ω) = (fun n => limUnder atTop
             (fun m => C (left (hs n) m) z (z + finiteEdgeStep 0) ω)) :=
         funext fun n => (hRaw (hs n) z (z + finiteEdgeStep 0) ω).1
-      have hBpSeq :
-          (fun n => Bp (hs n) z (z + finiteEdgeStep 0) ω) =
-          (fun n => limUnder atTop
+      have hBpSeq : (fun n => Bp (hs n) z (z + finiteEdgeStep 0) ω) = (fun n => limUnder atTop
             (fun m => C (right (hs n) m) z (z + finiteEdgeStep 0) ω)) :=
         funext fun n => (hRaw (hs n) z (z + finiteEdgeStep 0) ω).2
-      have hh :
-          Tendsto (fun n => Bm (hs n) z (z + finiteEdgeStep 0) ω) atTop
+      have hh : Tendsto (fun n => Bm (hs n) z (z + finiteEdgeStep 0) ω) atTop
             (𝓝 (Bm q z (z + finiteEdgeStep 0) ω)) ∧
           Tendsto (fun n => Bp (hs n) z (z + finiteEdgeStep 0) ω) atTop
             (𝓝 (Bm q z (z + finiteEdgeStep 0) ω)) := by
@@ -313,19 +268,16 @@ private theorem raw_edge_limits_and_sided_continuity
         exact hc
       simpa using hh
     · have hc := (hNorthNegCont z).1 q hs hSide hLim
-      have hBmSeq :
-          (fun n => limUnder atTop
+      have hBmSeq : (fun n => limUnder atTop
             (fun m => -(C (left (hs n) m) z (z + finiteEdgeStep 1) ω))) =
           (fun n => -(Bm (hs n) z (z + finiteEdgeStep 1) ω)) :=
         funext fun n => hNegBm (hs n) z
-      have hBpSeq :
-          (fun n => limUnder atTop
+      have hBpSeq : (fun n => limUnder atTop
             (fun m => -(C (right (hs n) m) z (z + finiteEdgeStep 1) ω))) =
           (fun n => -(Bp (hs n) z (z + finiteEdgeStep 1) ω)) :=
         funext fun n => hNegBp (hs n) z
       rw [hBmSeq, hBpSeq, hNegBm q z] at hc
-      have hh :
-          Tendsto (fun n => Bm (hs n) z (z + finiteEdgeStep 1) ω) atTop
+      have hh : Tendsto (fun n => Bm (hs n) z (z + finiteEdgeStep 1) ω) atTop
             (𝓝 (Bm q z (z + finiteEdgeStep 1) ω)) ∧
           Tendsto (fun n => Bp (hs n) z (z + finiteEdgeStep 1) ω) atTop
             (𝓝 (Bm q z (z + finiteEdgeStep 1) ω)) := by
@@ -333,8 +285,7 @@ private theorem raw_edge_limits_and_sided_continuity
         · simpa only [neg_neg] using hc.1.neg
         · simpa only [neg_neg] using hc.2.neg
       simpa using hh
-  have hEdgeRight (q : CoalescingTilt μ) (z : Lattice) (i : Fin 2)
-      (hs : ℕ → CoalescingTilt μ)
+  have hEdgeRight (q : CoalescingTilt μ) (z : Lattice) (i : Fin 2) (hs : ℕ → CoalescingTilt μ)
       (hSide : ∀ n, q.val.1 < (hs n).val.1)
       (hLim : Tendsto hs atTop (𝓝 q)) :
       Tendsto (fun n => Bm (hs n) z (z + finiteEdgeStep i) ω) atTop
@@ -343,18 +294,13 @@ private theorem raw_edge_limits_and_sided_continuity
         (𝓝 (Bp q z (z + finiteEdgeStep i) ω)) := by
     fin_cases i
     · have hc := (hEastCont z).2 q hs hSide hLim
-      have hBmSeq :
-          (fun n => Bm (hs n) z (z + finiteEdgeStep 0) ω) =
-          (fun n => limUnder atTop
+      have hBmSeq : (fun n => Bm (hs n) z (z + finiteEdgeStep 0) ω) = (fun n => limUnder atTop
             (fun m => C (left (hs n) m) z (z + finiteEdgeStep 0) ω)) :=
         funext fun n => (hRaw (hs n) z (z + finiteEdgeStep 0) ω).1
-      have hBpSeq :
-          (fun n => Bp (hs n) z (z + finiteEdgeStep 0) ω) =
-          (fun n => limUnder atTop
+      have hBpSeq : (fun n => Bp (hs n) z (z + finiteEdgeStep 0) ω) = (fun n => limUnder atTop
             (fun m => C (right (hs n) m) z (z + finiteEdgeStep 0) ω)) :=
         funext fun n => (hRaw (hs n) z (z + finiteEdgeStep 0) ω).2
-      have hh :
-          Tendsto (fun n => Bm (hs n) z (z + finiteEdgeStep 0) ω) atTop
+      have hh : Tendsto (fun n => Bm (hs n) z (z + finiteEdgeStep 0) ω) atTop
             (𝓝 (Bp q z (z + finiteEdgeStep 0) ω)) ∧
           Tendsto (fun n => Bp (hs n) z (z + finiteEdgeStep 0) ω) atTop
             (𝓝 (Bp q z (z + finiteEdgeStep 0) ω)) := by
@@ -362,19 +308,16 @@ private theorem raw_edge_limits_and_sided_continuity
         exact hc
       simpa using hh
     · have hc := (hNorthNegCont z).2 q hs hSide hLim
-      have hBmSeq :
-          (fun n => limUnder atTop
+      have hBmSeq : (fun n => limUnder atTop
             (fun m => -(C (left (hs n) m) z (z + finiteEdgeStep 1) ω))) =
           (fun n => -(Bm (hs n) z (z + finiteEdgeStep 1) ω)) :=
         funext fun n => hNegBm (hs n) z
-      have hBpSeq :
-          (fun n => limUnder atTop
+      have hBpSeq : (fun n => limUnder atTop
             (fun m => -(C (right (hs n) m) z (z + finiteEdgeStep 1) ω))) =
           (fun n => -(Bp (hs n) z (z + finiteEdgeStep 1) ω)) :=
         funext fun n => hNegBp (hs n) z
       rw [hBmSeq, hBpSeq, hNegBp q z] at hc
-      have hh :
-          Tendsto (fun n => Bm (hs n) z (z + finiteEdgeStep 1) ω) atTop
+      have hh : Tendsto (fun n => Bm (hs n) z (z + finiteEdgeStep 1) ω) atTop
             (𝓝 (Bp q z (z + finiteEdgeStep 1) ω)) ∧
           Tendsto (fun n => Bp (hs n) z (z + finiteEdgeStep 1) ω) atTop
             (𝓝 (Bp q z (z + finiteEdgeStep 1) ω)) := by

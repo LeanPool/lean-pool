@@ -44,9 +44,9 @@ theorem fullCycleType_sum {n : ℕ} (π : Perm (Fin n)) :
   rw [fullCycleType, Multiset.sum_add,
     Multiset.sum_replicate, smul_eq_mul, mul_one]
   have h1 := π.sum_cycleType
-  have h2 : π.support.card ≤ n := by
+  have h2 : π.supportFinset.card ≤ n := by
     have := Finset.card_le_card
-      (Finset.subset_univ π.support)
+      (Finset.subset_univ π.supportFinset)
     rwa [Finset.card_univ, Fintype.card_fin] at this
   omega
 

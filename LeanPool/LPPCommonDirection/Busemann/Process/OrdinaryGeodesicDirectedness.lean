@@ -212,41 +212,30 @@ pages 6 and 18; accepted Strong Existence g400(a), line 1661. -/
 theorem exists_full_event_ordinary_geodesics_directed_into_support_faces
     (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (hμ : LPPStatements.NotAPointMass μ)
-    (hmoment : ∃ p : ℝ, 2 < p ∧
-      (∫⁻ t, ENNReal.ofReal (|t| ^ p) ∂μ) < ∞) :
+    (hmoment : ∃ p : ℝ, 2 < p ∧ (∫⁻ t, ENNReal.ofReal (|t| ^ p) ∂μ) < ∞) :
     ∃ g : Quadrant → ℝ, IsExpectedRateShape μ g ∧
-    ∃ hL hR : InteriorDirection → SupportTilt g,
-      (∀ ξ : InteriorDirection,
+    ∃ hL hR : InteriorDirection → SupportTilt g, (∀ ξ : InteriorDirection,
         SupportsAt g ξ (hL ξ).1 ∧ SupportsAt g ξ (hR ξ).1 ∧
-        ∀ h : SupportTilt g, SupportsAt g ξ h.1 →
-          (hL ξ).1.1 ≤ h.1.1 ∧ h.1.1 ≤ (hR ξ).1.1) ∧
-    ∃ A : Set LPPDifferentiability.Environment,
-      MeasurableSet A ∧ environmentLaw μ A = 1 ∧
-      ∀ ω ∈ A, ∀ u : Lattice, ∀ γ : ℕ → Lattice,
-        γ 0 = u →
-        (∀ n : ℕ,
-          γ (n + 1) = γ n + ((1 : ℤ), (0 : ℤ)) ∨
-            γ (n + 1) = γ n + ((0 : ℤ), (1 : ℤ))) →
+        ∀ h : SupportTilt g, SupportsAt g ξ h.1 → (hL ξ).1.1 ≤ h.1.1 ∧ h.1.1 ≤ (hR ξ).1.1) ∧
+    ∃ A : Set LPPDifferentiability.Environment, MeasurableSet A ∧ environmentLaw μ A = 1 ∧
+      ∀ ω ∈ A, ∀ u : Lattice, ∀ γ : ℕ → Lattice, γ 0 = u → (∀ n : ℕ,
+          γ (n + 1) = γ n + ((1 : ℤ), (0 : ℤ)) ∨ γ (n + 1) = γ n + ((0 : ℤ), (1 : ℤ))) →
         LPPDifferentiability.hasMaximizingSegments ω γ →
         let v : ℕ → ℝ × ℝ := fun n =>
           (((γ n).1 : ℝ) / (n : ℝ), ((γ n).2 : ℝ) / (n : ℝ))
-        ∃ ξ : Quadrant, ξ ∈ closedUnitDirections ∧
-          ((ξ = ((0 : ℝ≥0), (1 : ℝ≥0)) ∧
+        ∃ ξ : Quadrant, ξ ∈ closedUnitDirections ∧ ((ξ = ((0 : ℝ≥0), (1 : ℝ≥0)) ∧
             ∀ η : ℝ × ℝ, MapClusterPt η atTop v → η = ((0 : ℝ), (1 : ℝ))) ∨
           (ξ = ((1 : ℝ≥0), (0 : ℝ≥0)) ∧
             ∀ η : ℝ × ℝ, MapClusterPt η atTop v → η = ((1 : ℝ), (0 : ℝ))) ∨
-          ∃ ξI : InteriorDirection, ξI.1 = ξ ∧
-            ∀ η : ℝ × ℝ, MapClusterPt η atTop v →
-              ∃ ηI : InteriorDirection,
-                (((ηI.1.1 : ℝ), (ηI.1.2 : ℝ)) : ℝ × ℝ) = η ∧
+          ∃ ξI : InteriorDirection, ξI.1 = ξ ∧ ∀ η : ℝ × ℝ, MapClusterPt η atTop v →
+              ∃ ηI : InteriorDirection, (((ηI.1.1 : ℝ), (ηI.1.2 : ℝ)) : ℝ × ℝ) = η ∧
                 ηI ∈ supportFacesUnion g (hL ξI) (hR ξI)) := by
   classical
   have hMomentSource := hmoment
   obtain ⟨g, hg, D, hL, hR, left, right, hDense, _hDiff, hExtreme,
     hEndpoints, hGradient, _hContact, P, Bminus, Bplus, C, E,
     hNative, hBoundary, hEMeas, hESub, hEProb, _hEq, hRays⟩ :=
-    exists_native_dense_calibrated_barriers_with_boundary_edge_limits
-      μ hμ hMomentSource
+    exists_native_dense_calibrated_barriers_with_boundary_edge_limits μ hμ hMomentSource
   let : IsProbabilityMeasure P := (isProbabilityMeasure_iff).mpr hNative.1
   obtain ⟨ξE, ξN, _kE, _kN, _hMonoE, _hAntiN, _hSupport,
     hξE, hξN, _hMeanE, _hMeanN⟩ := exists_ordered_boundary_contacts μ hMomentSource g hg
@@ -255,62 +244,49 @@ theorem exists_full_event_ordinary_geodesics_directed_into_support_faces
   -- Boundary limits make the actual plus-cocycle rays stabilize on finite
   -- prefixes. Both axis approaches are passed to the bundled theorem.
   have hPrefix (s : ProcessSample) (hs : s ∈ E) (u : Lattice) :
-      ∀ M : ℕ, ∀ᶠ k : ℕ in atTop, ∀ j : ℕ, j ≤ M →
-        rightmostCocyclePath
+      ∀ M : ℕ, ∀ᶠ k : ℕ in atTop, ∀ j : ℕ, j ≤ M → rightmostCocyclePath
           (fun a b => Bplus (hL (D (iN k))) a b s) u j =
           u + ((0 : ℤ), (j : ℤ)) := by
     let Be (k : ℕ) (a b : Lattice) : ℝ := Bplus (hL (D (iE k))) a b s
     let Bn (k : ℕ) (a b : Lattice) : ℝ := Bplus (hL (D (iN k))) a b s
     have hsC : s ∈ C := hESub hs
-    have hELimits (x : Lattice) :=
-      (hBoundary s hsC x Bplus (Or.inr rfl)
+    have hELimits (x : Lattice) := (hBoundary s hsC x Bplus (Or.inr rfl)
         (fun k => D (iE k)) (fun k => hL (D (iE k)))
         (fun k => (hExtreme (D (iE k))).1)).1 hApproachE
-    have hNLimits (x : Lattice) :=
-      (hBoundary s hsC x Bplus (Or.inr rfl)
+    have hNLimits (x : Lattice) := (hBoundary s hsC x Bplus (Or.inr rfl)
         (fun k => D (iN k)) (fun k => hL (D (iN k)))
         (fun k => (hExtreme (D (iN k))).1)).2 hApproachN
-    have hEastFinite (j : ℕ) : ∃ a : ℝ,
-        Tendsto (fun k => Be k (u + ((j : ℤ), (0 : ℤ)))
+    have hEastFinite (j : ℕ) : ∃ a : ℝ, Tendsto (fun k => Be k (u + ((j : ℤ), (0 : ℤ)))
           (u + ((j : ℤ), (0 : ℤ)) + ((1 : ℤ), (0 : ℤ)))) atTop (𝓝 a) := by
       exact ⟨(processEnvironment s) (u + ((j : ℤ), (0 : ℤ))),
         (hELimits (u + ((j : ℤ), (0 : ℤ)))).1⟩
-    have hEastTransverse (j : ℕ) :
-        Tendsto (fun k => Be k (u + ((j : ℤ), (0 : ℤ)))
+    have hEastTransverse (j : ℕ) : Tendsto (fun k => Be k (u + ((j : ℤ), (0 : ℤ)))
           (u + ((j : ℤ), (0 : ℤ)) + ((0 : ℤ), (1 : ℤ)))) atTop atTop :=
       (hELimits (u + ((j : ℤ), (0 : ℤ)))).2
-    have hNorthFinite (j : ℕ) : ∃ a : ℝ,
-        Tendsto (fun k => Bn k (u + ((0 : ℤ), (j : ℤ)))
+    have hNorthFinite (j : ℕ) : ∃ a : ℝ, Tendsto (fun k => Bn k (u + ((0 : ℤ), (j : ℤ)))
           (u + ((0 : ℤ), (j : ℤ)) + ((0 : ℤ), (1 : ℤ)))) atTop (𝓝 a) := by
       exact ⟨(processEnvironment s) (u + ((0 : ℤ), (j : ℤ))),
         (hNLimits (u + ((0 : ℤ), (j : ℤ)))).1⟩
-    have hNorthTransverse (j : ℕ) :
-        Tendsto (fun k => Bn k (u + ((0 : ℤ), (j : ℤ)))
+    have hNorthTransverse (j : ℕ) : Tendsto (fun k => Bn k (u + ((0 : ℤ), (j : ℤ)))
           (u + ((0 : ℤ), (j : ℤ)) + ((1 : ℤ), (0 : ℤ)))) atTop atTop :=
       (hNLimits (u + ((0 : ℤ), (j : ℤ)))).2
     exact (rightmostCocyclePath_axis_prefix_stabilizes
       u Be Bn hEastFinite hEastTransverse hNorthFinite hNorthTransverse).2
   -- All following arguments take place at a single good process sample.
   -- The final image step will quantify over every ordinary ray at once.
-  have hProcess (s : ProcessSample) (hs : s ∈ E)
-      (u : Lattice) (γ : ℕ → Lattice)
+  have hProcess (s : ProcessSample) (hs : s ∈ E) (u : Lattice) (γ : ℕ → Lattice)
       (hstart : γ 0 = u)
-      (hsteps : ∀ n : ℕ,
-        γ (n + 1) = γ n + ((1 : ℤ), (0 : ℤ)) ∨
+      (hsteps : ∀ n : ℕ, γ (n + 1) = γ n + ((1 : ℤ), (0 : ℤ)) ∨
           γ (n + 1) = γ n + ((0 : ℤ), (1 : ℤ)))
-      (hsegments : LPPDifferentiability.hasMaximizingSegments
-        (processEnvironment s) γ) :
+      (hsegments : LPPDifferentiability.hasMaximizingSegments (processEnvironment s) γ) :
       let v : ℕ → ℝ × ℝ := fun n =>
         (((γ n).1 : ℝ) / (n : ℝ), ((γ n).2 : ℝ) / (n : ℝ))
-      ∃ ξ : Quadrant, ξ ∈ closedUnitDirections ∧
-        ((ξ = ((0 : ℝ≥0), (1 : ℝ≥0)) ∧
+      ∃ ξ : Quadrant, ξ ∈ closedUnitDirections ∧ ((ξ = ((0 : ℝ≥0), (1 : ℝ≥0)) ∧
           ∀ η : ℝ × ℝ, MapClusterPt η atTop v → η = ((0 : ℝ), (1 : ℝ))) ∨
         (ξ = ((1 : ℝ≥0), (0 : ℝ≥0)) ∧
           ∀ η : ℝ × ℝ, MapClusterPt η atTop v → η = ((1 : ℝ), (0 : ℝ))) ∨
-        ∃ ξI : InteriorDirection, ξI.1 = ξ ∧
-          ∀ η : ℝ × ℝ, MapClusterPt η atTop v →
-            ∃ ηI : InteriorDirection,
-              (((ηI.1.1 : ℝ), (ηI.1.2 : ℝ)) : ℝ × ℝ) = η ∧
+        ∃ ξI : InteriorDirection, ξI.1 = ξ ∧ ∀ η : ℝ × ℝ, MapClusterPt η atTop v →
+            ∃ ηI : InteriorDirection, (((ηI.1.1 : ℝ), (ηI.1.2 : ℝ)) : ℝ × ℝ) = η ∧
               ηI ∈ supportFacesUnion g (hL ξI) (hR ξI)) := by
     let a : ℕ → ℝ := fun n => (((γ n).1 - u.1 : ℤ) : ℝ) / (n : ℝ)
     let v : ℕ → ℝ × ℝ := fun n =>
@@ -323,22 +299,16 @@ theorem exists_full_event_ordinary_geodesics_directed_into_support_faces
     have hAbove : (atTop : Filter ℕ).IsBoundedUnder (· ≤ ·) a :=
       isBoundedUnder_of_eventually_le (Filter.Eventually.of_forall fun n => (hABounds n).2)
     have hb0 : 0 ≤ b := hBNonneg
-    have hb1 : b ≤ 1 :=
-      (liminf_le_limsup hAbove hBelow).trans hSupOne
-    let ray (k : ℕ) : ℕ → Lattice :=
-      rightmostCocyclePath (fun x y => Bplus (hL (D k)) x y s) u
-    have hRayData (k : ℕ) :
-        IsLocallyRightmostGeodesic (processEnvironment s) u (ray k) ∧
-        ∃ d : ℕ → ℕ × ℕ,
-          (∀ n, (d n).1 + (d n).2 = n ∧
+    have hb1 : b ≤ 1 := (liminf_le_limsup hAbove hBelow).trans hSupOne
+    let ray (k : ℕ) : ℕ → Lattice := rightmostCocyclePath (fun x y => Bplus (hL (D k)) x y s) u
+    have hRayData (k : ℕ) : IsLocallyRightmostGeodesic (processEnvironment s) u (ray k) ∧
+        ∃ d : ℕ → ℕ × ℕ, (∀ n, (d n).1 + (d n).2 = n ∧
             ray k n = u + (((d n).1 : ℤ), ((d n).2 : ℤ))) ∧
           approachesFaceInterval d (left (D k)) (right (D k)) := by
       have h := hRays s hs k true u
       change IsLocallyRightmostGeodesic (processEnvironment s) u (ray k) ∧
-        (∀ j : ℕ, Bplus (hL (D k)) (ray k j) (ray k (j + 1)) s =
-          processEnvironment s (ray k j)) ∧
-        ∃ d : ℕ → ℕ × ℕ,
-          (∀ n, (d n).1 + (d n).2 = n ∧
+        (∀ j : ℕ, Bplus (hL (D k)) (ray k j) (ray k (j + 1)) s = processEnvironment s (ray k j)) ∧
+        ∃ d : ℕ → ℕ × ℕ, (∀ n, (d n).1 + (d n).2 = n ∧
             ray k n = u + (((d n).1 : ℤ), ((d n).2 : ℤ))) ∧
           approachesFaceInterval d (left (D k)) (right (D k)) at h
       exact ⟨h.1, h.2.2⟩

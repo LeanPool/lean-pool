@@ -3277,17 +3277,16 @@ three paragraphs), for one index: from the odd perturbation `q` of `normal_form`
 `‖Dq‖, |q| ≤ e ≤ 1/8` one gets the diffeomorphism `φ(w) = w + z_p q(w/z_p)` such that `F = f_c ∘
 φ` with the cycle `F^i(z_p K(g))` is a planar pair as in Section 6, with `ε = b/2` and dilatation
 `((1+e)²/(1-2e))⁸` up to time `8p`. The bounds do not involve `p`. -/
-theorem changed_map (hDC : DiskChart) (hCF : CollapseFact) {c a : ℂ} {p : ℕ} {E V : Set ℂ}
-    (A : Adm c p E V) (hcl : ClassIn c p V a) (hp2 : 2 ≤ p) (hc4 : ‖c‖ < 4)
-    (hZ : z c p ≠ 0) {D : ℕ → Set ℂ} (hD : Basin a p D) {g : ℂ → ℂ} {U' U K : Set ℂ}
-        (H : QuadLike g U' U K) (hs : ∀ ζ ∈ K, -ζ ∈ K) (h0K : (0 : ℂ) ∈ K) (hg1 : g 0 = 1)
-    {C W : Set ℂ} (hCc : IsCompact C) (hCE : ∀ ζ ∈ C, z c p * ζ ∈ E) (hWo : IsOpen W)
-        (hKW : K ⊆ W) (hWC : W ⊆ C) {b : ℝ} (hCb : ∀ ζ ∈ C, infDist ζ K ≤ b / 2 * diam K)
-    {q : ℂ → ℂ} (hq : ContDiff ℝ (⊤ : ℕ∞) q) (hodd : ∀ ζ, q (-ζ) = -q ζ) (hoffq : ∀ ζ ∉ C, q ζ =
-        0) {e : ℝ} (he : e ≤ 1 / 8) (hDq : ∀ ζ, ‖fderiv ℝ q ζ‖ ≤ e) (hqn : ∀ ζ, ‖q ζ‖ ≤ e)
-    (hqh : DifferentiableOn ℂ q W) (heq : ∀ ζ ∈ W, (f c)^[p] (z c p * (ζ + q ζ)) / z c p = g ζ) :
-    ∃ φ : ℂ ≃ₜ ℂ, PlanarPair c φ p (((1 + e) ^ 2 / (1 - 2 * e)) ^ 8) (b / 2) (fun i => (fun w => f
-        c (φ w))^[i] '' ((fun ζ => z c p * ζ) '' K)) := by
+theorem changed_map (hDC : DiskChart) (hCF : CollapseFact) {c a : ℂ} {p : ℕ} {E V : Set ℂ} (A :
+    Adm c p E V) (hcl : ClassIn c p V a) (hp2 : 2 ≤ p) (hc4 : ‖c‖ < 4) (hZ : z c p ≠ 0) {D : ℕ →
+    Set ℂ} (hD : Basin a p D) {g : ℂ → ℂ} {U' U K : Set ℂ} (H : QuadLike g U' U K) (hs : ∀ ζ ∈ K,
+    -ζ ∈ K) (h0K : (0 : ℂ) ∈ K) (hg1 : g 0 = 1) {C W : Set ℂ} (hCc : IsCompact C) (hCE : ∀ ζ ∈ C,
+    z c p * ζ ∈ E) (hWo : IsOpen W) (hKW : K ⊆ W) (hWC : W ⊆ C) {b : ℝ} (hCb : ∀ ζ ∈ C, infDist ζ
+    K ≤ b / 2 * diam K) {q : ℂ → ℂ} (hq : ContDiff ℝ (⊤ : ℕ∞) q) (hodd : ∀ ζ, q (-ζ) = -q ζ)
+    (hoffq : ∀ ζ ∉ C, q ζ = 0) {e : ℝ} (he : e ≤ 1 / 8) (hDq : ∀ ζ, ‖fderiv ℝ q ζ‖ ≤ e) (hqn : ∀
+    ζ, ‖q ζ‖ ≤ e) (hqh : DifferentiableOn ℂ q W) (heq : ∀ ζ ∈ W, (f c)^[p] (z c p * (ζ + q ζ)) / z
+    c p = g ζ) : ∃ φ : ℂ ≃ₜ ℂ, PlanarPair c φ p (((1 + e) ^ 2 / (1 - 2 * e)) ^ 8) (b / 2) (fun i
+    => (fun w => f c (φ w))^[i] '' ((fun ζ => z c p * ζ) '' K)) := by
   have hp : 0 < p := by omega
   have he0 : 0 ≤ e := (norm_nonneg _).trans (hqn 0)
   set Z := z c p with hZdef
@@ -3481,8 +3480,7 @@ theorem changed_map (hDC : DiskChart) (hCF : CollapseFact) {c a : ℂ} {p : ℕ}
     obtain ⟨ζ, hζ, rfl⟩ := h1
     rw [hKc0]
     obtain ⟨k, hk, h2⟩ := H.isCompact_K.exists_infDist_eq_dist H.conn.nonempty ζ
-    have h3 : diam K₀ = ‖Z‖ * diam K := by
-      rw [← diam_smul₀]; rfl
+    have h3 : diam K₀ = ‖Z‖ * diam K := by rw [← diam_smul₀]; rfl
     calc infDist (Z * ζ) K₀ ≤ dist (Z * ζ) (Z * k) := infDist_le_dist_of_mem ⟨k, hk, rfl⟩
       _ = ‖Z‖ * infDist ζ K := by rw [h2, dist_eq_norm, dist_eq_norm, ← mul_sub, norm_mul]
       _ ≤ ‖Z‖ * (b / 2 * diam K) := mul_le_mul_of_nonneg_left (hCb ζ hζ) (norm_nonneg _)

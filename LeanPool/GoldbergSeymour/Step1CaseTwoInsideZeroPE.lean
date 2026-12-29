@@ -213,127 +213,68 @@ private theorem helper_continuation_382.{u_1, u_2} :
     (fun z hz => by rw [hs₂] at hz; rw [hs₃]; exact hpaths₂₃ z hz)
     ha₂₃ (hkind.mp hPE)
 
-lemma Step1CaseTwoInsideZeroPE {V E : Type*}
-    [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq E]
-    (G : LooplessMultigraph V E) (k : ℕ) (e0 : E)
-    (input : PartialEdgeColoring E k) (T : TreeSequence G e0)
-    (phi : PartialEdgeColoring E k)
-    (ett : ExtendedTashkinovTree G k e0 input T phi)
-    (hMP : MaximumProperty ett) (hpositive : 0 < ett.rounds)
-    (hproper : IsProperEdgeColoring G phi)
-    (hone : IsOneEdgeUncolored phi e0)
-    (hlower : LowerRoundInductionHypothesis G k e0 ett.rounds)
-    (base : HierarchyBase ett phi)
-    (H : TashkinovHierarchy ett base) (good : GoodHierarchy H)
-    (q : ℕ) (_ : H.dividerCount < q)
-    (_ : ∀ {input' : PartialEdgeColoring E k}
-      {T' : TreeSequence G e0}
-      {generating' : PartialEdgeColoring E k}
-      (other : ExtendedTashkinovTree G k e0 input' T' generating'),
-      other.rounds = ett.rounds → MaximumProperty other →
-      ∀ (base' : HierarchyBase other generating')
-        (K : TashkinovHierarchy other base'),
-        GoodHierarchy K → K.dividerCount < q →
-        ColoredVertexSetElementary G generating'
-          (TreeSequenceVertexSet T'))
-    (_ : 2 * ett.rounds + 11 ≤
-      (TreeMissingColors phi
-        (ett.series.data.tree (Fin.last ett.rounds).castSucc)).card)
-    (_ : TreeColorSetMinusClosed G phi T
-      ((HierarchyTerminalStoredColors H).biUnion
-        (good.gamma (Fin.last H.dividerCount))))
-    (_ : ColoredVertexSetElementary G phi
-      (TreeSequenceVertexSet T))
-    (alpha beta : Fin k) (_ : alpha ∈ TreeMissingColors phi T)
-    (hclosed : TreeColorSetClosed G phi T {alpha})
-    (hne : alpha ≠ beta) (_ : beta ∉ TreeMissingColors phi T)
-    (a₁ b₁ a₂ b₂ a₃ b₃ : V)
-    (P₁ : (TwoColorIncidenceGraph G phi alpha beta).Walk
-      (Sum.inl a₁) (Sum.inl b₁))
-    (P₂ : (TwoColorIncidenceGraph G phi alpha beta).Walk
-      (Sum.inl a₂) (Sum.inl b₂))
-    (P₃ : (TwoColorIncidenceGraph G phi alpha beta).Walk
-      (Sum.inl a₃) (Sum.inl b₃))
-    (hP₁ : TreeExitPath T phi alpha beta a₁ b₁ P₁)
-    (hP₂ : TreeExitPath T phi alpha beta a₂ b₂ P₂)
-    (hP₃ : TreeExitPath T phi alpha beta a₃ b₃ P₃)
-    (_ : ∀ x, x ∈ P₁.support → x ∉ P₂.support)
-    (_ : ∀ x, x ∈ P₁.support → x ∉ P₃.support)
-    (hpaths₂₃ : ∀ x, x ∈ P₂.support → x ∉ P₃.support)
-    (_ : a₁ ≠ a₂) (_ : a₁ ≠ a₃) (ha₂₃ : a₂ ≠ a₃)
-    (_ : b₁ ≠ b₂) (_ : b₁ ≠ b₃) (_ : b₂ ≠ b₃)
-    (horder₁₂ : TreeVertexOrder T b₁ b₂)
-    (horder₂₃ : TreeVertexOrder T b₂ b₃)
-    (f₁ f₂ f₃ : E)
-    (_ : f₁ ∈ BoundaryColorEdges G phi (TreeSequenceVertexSet T) beta)
-    (_ : f₂ ∈ BoundaryColorEdges G phi (TreeSequenceVertexSet T) beta)
-    (_ : f₃ ∈ BoundaryColorEdges G phi (TreeSequenceVertexSet T) beta)
-    (_ : Incident G b₁ f₁) (_ : Incident G b₂ f₂)
-    (_ : Incident G b₃ f₃)
-    (_ : Sum.inr f₁ ∈ P₁.support)
-    (_ : Sum.inr f₂ ∈ P₂.support)
-    (_ : Sum.inr f₃ ∈ P₃.support)
-    (hinside : b₃ ∈ TreeSequenceVertexSet
-      (HierarchyStarredStage H (Fin.last H.dividerCount)))
-    (theta : Fin k) (hthetaAlpha : theta ≠ alpha)
-    (hthetaBeta : theta ≠ beta)
-    (hthetaMissing : theta ∈ TreeMissingColors phi
-      (HierarchyStarredStage H (Fin.last H.dividerCount)))
-    (hthetaClosedStar : TreeColorSetClosed G phi
-      (HierarchyStarredStage H (Fin.last H.dividerCount)) {theta})
-    (hthetaClosed : TreeColorSetClosed G phi T {theta})
-    (_ :
-      ∀ (sigma : PartialEdgeColoring E k) (T' : TreeSequence G e0)
-        (corr : CorrespondingExtendedTashkinovTree G k e0 ett sigma T'),
-        IsProperEdgeColoring G sigma → IsOneEdgeUncolored sigma e0 →
-        StableColoring
-          (ett.series.data.tree (Fin.last ett.rounds).castSucc)
-          (TashkinovStoredColors ett.series.data (Fin.last ett.rounds))
-          phi sigma →
-        MaximumProperty corr.replacementETT →
-        ∀ (base' : HierarchyBase corr.replacementETT sigma)
-          (K : TashkinovHierarchy corr.replacementETT base')
-          (good' : GoodHierarchy K),
-          K.dividerCount < H.dividerCount →
-          2 * corr.replacementETT.rounds + 11 ≤
-            (TreeMissingColors sigma
-              (corr.replacementETT.series.data.tree
-                (Fin.last corr.replacementETT.rounds).castSucc)).card →
-          TreeColorSetMinusClosed G sigma T'
-            ((HierarchyTerminalStoredColors K).biUnion
-              (good'.gamma (Fin.last K.dividerCount))) →
-          ∀ (a b : Fin k), a ≠ b →
-            a ∈ TreeMissingColors sigma T' →
-            TreeColorSetClosed G sigma T' {a} →
-            ∀ (u₁ v₁ u₂ v₂ : V)
-              (Q₁ : (TwoColorIncidenceGraph G sigma a b).Walk
-                (Sum.inl u₁) (Sum.inl v₁))
-              (Q₂ : (TwoColorIncidenceGraph G sigma a b).Walk
-                (Sum.inl u₂) (Sum.inl v₂)),
-              TreeExitPath T' sigma a b u₁ v₁ Q₁ →
-              TreeExitPath T' sigma a b u₂ v₂ Q₂ →
-              (∀ x, x ∈ Q₁.support → x ∉ Q₂.support) →
-              u₁ ≠ u₂ → False)
-    (hdividerZero : H.dividerCount = 0)
-    (hPE : ett.series.data.kind (Fin.last ett.rounds) =
-      some TashkinovExtensionKind.PE) :
+lemma Step1CaseTwoInsideZeroPE {V E : Type*} [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq
+    E] (G : LooplessMultigraph V E) (k : ℕ) (e0 : E) (input : PartialEdgeColoring E k) (T :
+    TreeSequence G e0) (phi : PartialEdgeColoring E k) (ett : ExtendedTashkinovTree G k e0 input T
+    phi) (hMP : MaximumProperty ett) (hpositive : 0 < ett.rounds) (hproper : IsProperEdgeColoring
+    G phi) (hone : IsOneEdgeUncolored phi e0) (hlower : LowerRoundInductionHypothesis G k e0
+    ett.rounds) (base : HierarchyBase ett phi) (H : TashkinovHierarchy ett base) (good :
+    GoodHierarchy H) (q : ℕ) (_ : H.dividerCount < q) (_ : ∀ {input' : PartialEdgeColoring E k}
+    {T' : TreeSequence G e0} {generating' : PartialEdgeColoring E k} (other :
+    ExtendedTashkinovTree G k e0 input' T' generating'), other.rounds = ett.rounds →
+    MaximumProperty other → ∀ (base' : HierarchyBase other generating') (K : TashkinovHierarchy
+    other base'), GoodHierarchy K → K.dividerCount < q → ColoredVertexSetElementary G generating'
+    (TreeSequenceVertexSet T')) (_ : 2 * ett.rounds + 11 ≤ (TreeMissingColors phi
+    (ett.series.data.tree (Fin.last ett.rounds).castSucc)).card) (_ : TreeColorSetMinusClosed G
+    phi T ((HierarchyTerminalStoredColors H).biUnion (good.gamma (Fin.last H.dividerCount)))) (_ :
+    ColoredVertexSetElementary G phi (TreeSequenceVertexSet T)) (alpha beta : Fin k) (_ : alpha ∈
+    TreeMissingColors phi T) (hclosed : TreeColorSetClosed G phi T {alpha}) (hne : alpha ≠ beta)
+    (_ : beta ∉ TreeMissingColors phi T) (a₁ b₁ a₂ b₂ a₃ b₃ : V) (P₁ : (TwoColorIncidenceGraph G
+    phi alpha beta).Walk (Sum.inl a₁) (Sum.inl b₁)) (P₂ : (TwoColorIncidenceGraph G phi alpha
+    beta).Walk (Sum.inl a₂) (Sum.inl b₂)) (P₃ : (TwoColorIncidenceGraph G phi alpha beta).Walk
+    (Sum.inl a₃) (Sum.inl b₃)) (hP₁ : TreeExitPath T phi alpha beta a₁ b₁ P₁) (hP₂ : TreeExitPath
+    T phi alpha beta a₂ b₂ P₂) (hP₃ : TreeExitPath T phi alpha beta a₃ b₃ P₃) (_ : ∀ x, x ∈
+    P₁.support → x ∉ P₂.support) (_ : ∀ x, x ∈ P₁.support → x ∉ P₃.support) (hpaths₂₃ : ∀ x, x ∈
+    P₂.support → x ∉ P₃.support) (_ : a₁ ≠ a₂) (_ : a₁ ≠ a₃) (ha₂₃ : a₂ ≠ a₃) (_ : b₁ ≠ b₂) (_ :
+    b₁ ≠ b₃) (_ : b₂ ≠ b₃) (horder₁₂ : TreeVertexOrder T b₁ b₂) (horder₂₃ : TreeVertexOrder T b₂
+    b₃) (f₁ f₂ f₃ : E) (_ : f₁ ∈ BoundaryColorEdges G phi (TreeSequenceVertexSet T) beta) (_ : f₂
+    ∈ BoundaryColorEdges G phi (TreeSequenceVertexSet T) beta) (_ : f₃ ∈ BoundaryColorEdges G phi
+    (TreeSequenceVertexSet T) beta) (_ : Incident G b₁ f₁) (_ : Incident G b₂ f₂) (_ : Incident G
+    b₃ f₃) (_ : Sum.inr f₁ ∈ P₁.support) (_ : Sum.inr f₂ ∈ P₂.support) (_ : Sum.inr f₃ ∈
+    P₃.support) (hinside : b₃ ∈ TreeSequenceVertexSet (HierarchyStarredStage H (Fin.last
+    H.dividerCount))) (theta : Fin k) (hthetaAlpha : theta ≠ alpha) (hthetaBeta : theta ≠ beta)
+    (hthetaMissing : theta ∈ TreeMissingColors phi (HierarchyStarredStage H (Fin.last
+    H.dividerCount))) (hthetaClosedStar : TreeColorSetClosed G phi (HierarchyStarredStage H
+    (Fin.last H.dividerCount)) {theta}) (hthetaClosed : TreeColorSetClosed G phi T {theta}) (_ : ∀
+    (sigma : PartialEdgeColoring E k) (T' : TreeSequence G e0) (corr :
+    CorrespondingExtendedTashkinovTree G k e0 ett sigma T'), IsProperEdgeColoring G sigma →
+    IsOneEdgeUncolored sigma e0 → StableColoring (ett.series.data.tree (Fin.last
+    ett.rounds).castSucc) (TashkinovStoredColors ett.series.data (Fin.last ett.rounds)) phi sigma
+    → MaximumProperty corr.replacementETT → ∀ (base' : HierarchyBase corr.replacementETT sigma) (K
+    : TashkinovHierarchy corr.replacementETT base') (good' : GoodHierarchy K), K.dividerCount <
+    H.dividerCount → 2 * corr.replacementETT.rounds + 11 ≤ (TreeMissingColors sigma
+    (corr.replacementETT.series.data.tree (Fin.last corr.replacementETT.rounds).castSucc)).card →
+    TreeColorSetMinusClosed G sigma T' ((HierarchyTerminalStoredColors K).biUnion (good'.gamma
+    (Fin.last K.dividerCount))) → ∀ (a b : Fin k), a ≠ b → a ∈ TreeMissingColors sigma T' →
+    TreeColorSetClosed G sigma T' {a} → ∀ (u₁ v₁ u₂ v₂ : V) (Q₁ : (TwoColorIncidenceGraph G sigma
+    a b).Walk (Sum.inl u₁) (Sum.inl v₁)) (Q₂ : (TwoColorIncidenceGraph G sigma a b).Walk (Sum.inl
+    u₂) (Sum.inl v₂)), TreeExitPath T' sigma a b u₁ v₁ Q₁ → TreeExitPath T' sigma a b u₂ v₂ Q₂ →
+    (∀ x, x ∈ Q₁.support → x ∉ Q₂.support) → u₁ ≠ u₂ → False) (hdividerZero : H.dividerCount = 0)
+    (hPE : ett.series.data.kind (Fin.last ett.rounds) = some TashkinovExtensionKind.PE) :
     False := by
   classical
   let A := HierarchyStarredStage H (Fin.last H.dividerCount)
   have hlast : Fin.last H.dividerCount = (0 : Fin (H.dividerCount + 1)) :=
     Fin.ext (by simp [hdividerZero])
-  have hAcore : A = base.core := by
-    simp [A, hlast, HierarchyStarredStage]
-  have hAT : TreeSequenceInitialSegment A T := by
-    exact H.lastStarredInitialSegment
+  have hAcore : A = base.core := by simp [A, hlast, HierarchyStarredStage]
+  have hAT : TreeSequenceInitialSegment A T := by exact H.lastStarredInitialSegment
   have hAsub := TreeSequenceInitialSegmentVertexSetSubset hAT
   have beforeInside : ∀ {u v : V}, TreeVertexOrder T u v →
       v ∈ TreeSequenceVertexSet A → u ∈ TreeSequenceVertexSet A := by
     intro u v huv hv
     obtain ⟨i, j, hi, hj, hij⟩ := huv
     obtain ⟨r, hr⟩ := by
-      simpa only [TreeSequenceVertexSet, Finset.mem_image,
-        Finset.mem_univ, true_and] using hv
+      simpa only [TreeSequenceVertexSet, Finset.mem_image, Finset.mem_univ, true_and] using hv
     have hrj : Fin.castLE (Nat.succ_le_succ hAT.1) r = j :=
       T.vertex_injective ((hAT.2.1 r).trans (hr.trans hj.symm))
     have hval : r.val = j.val := congrArg Fin.val hrj
@@ -359,9 +300,8 @@ lemma Step1CaseTwoInsideZeroPE {V E : Type*}
         Finset.mem_filter.mpr ⟨hf, hc⟩
       rw [hthetaClosed theta (by simp)] at hm
       exact Finset.notMem_empty _ hm
-  have boundaryOfOutside : ∀ {v : V} {f : E},
-      v ∉ TreeSequenceVertexSet T → Incident G v f → TreeIncidentEdge T f →
-      f ∈ BoundaryEdges G (TreeSequenceVertexSet T) := by
+  have boundaryOfOutside : ∀ {v : V} {f : E}, v ∉ TreeSequenceVertexSet T → Incident G v f →
+      TreeIncidentEdge T f → f ∈ BoundaryEdges G (TreeSequenceVertexSet T) := by
     intro v f hv hvf ⟨w, hw, hwf⟩
     have hwv : w ≠ v := by intro h; exact hv (h ▸ hw)
     simp only [BoundaryEdges, Finset.mem_filter, Finset.mem_univ, true_and]
@@ -396,8 +336,7 @@ lemma Step1CaseTwoInsideZeroPE {V E : Type*}
       else if phi f = some theta then some alpha else phi f
     else phi f
   have outsideComponents : ∀ z ∈ roots, ∀ v : V,
-      Sum.inl v ∈ TwoColorComponent G phi alpha theta z →
-      v ∉ TreeSequenceVertexSet T := by
+      Sum.inl v ∈ TwoColorComponent G phi alpha theta z → v ∉ TreeSequenceVertexSet T := by
     intro z hz v hv
     have hzS : z ∈ S := by
       cases z with
@@ -408,13 +347,11 @@ lemma Step1CaseTwoInsideZeroPE {V E : Type*}
     have hr : J.Reachable z (Sum.inl v) := by
       change J.connectedComponentMk (Sum.inl v) = J.connectedComponentMk z at hv
       exact (SimpleGraph.ConnectedComponent.eq.mp hv).symm
-    exact hr.mem_subgraphVerts
-      (H := (⊤ : J.Subgraph).induce S)
+    exact hr.mem_subgraphVerts (H := (⊤ : J.Subgraph).induce S)
       (fun x hx y hxy => ⟨hx, outsideStep x hx y hxy, hxy⟩) hzS
   have hrecolor : OutsideKempeRecoloring T phi nu alpha theta :=
     ⟨hthetaAlpha.symm, roots, outsideComponents, fun _ => rfl⟩
-  have selectedOfOutside : ∀ (u : V), u ∉ TreeSequenceVertexSet T →
-      ∀ (f : E), Incident G u f →
+  have selectedOfOutside : ∀ (u : V), u ∉ TreeSequenceVertexSet T → ∀ (f : E), Incident G u f →
       (phi f = some alpha ∨ phi f = some theta) → selected f := by
     intro u hu f huf hcolor
     refine ⟨Sum.inl u, by simp [roots, hu], ?_⟩
@@ -425,8 +362,7 @@ lemma Step1CaseTwoInsideZeroPE {V E : Type*}
     by_cases hs : selected f <;> by_cases ha : phi f = some alpha <;>
       by_cases ht : phi f = some theta <;>
       simp [nu, hs, ha, ht, hne, hthetaBeta, hthetaAlpha]
-  have thetaPreimage : ∀ (u : V), u ∉ TreeSequenceVertexSet T →
-      ∀ (f : E), Incident G u f →
+  have thetaPreimage : ∀ (u : V), u ∉ TreeSequenceVertexSet T → ∀ (f : E), Incident G u f →
       (nu f = some theta ↔ phi f = some alpha) := by
     intro u hu f huf
     by_cases ha : phi f = some alpha
@@ -440,26 +376,21 @@ lemma Step1CaseTwoInsideZeroPE {V E : Type*}
       c ∈ MissingColors G p v ↔ ∀ f, Incident G v f → p f ≠ some c := by
     intro p v c
     simp [MissingColors, PresentColors]
-  have remoteMissing : ∀ u, u ∉ TreeSequenceVertexSet T →
-      (alpha ∈ MissingColors G phi u ∨ beta ∈ MissingColors G phi u) →
-      theta ∈ MissingColors G nu u ∨ beta ∈ MissingColors G nu u := by
+  have remoteMissing : ∀ u, u ∉ TreeSequenceVertexSet T → (alpha ∈ MissingColors G phi u ∨ beta ∈
+      MissingColors G phi u) → theta ∈ MissingColors G nu u ∨ beta ∈ MissingColors G nu u := by
     intro u hu hm
     rcases hm with hm | hm
     · left
       apply (missingIff nu u theta).mpr
       intro f huf hf
-      exact (missingIff phi u alpha).mp hm f huf
-        ((thetaPreimage u hu f huf).mp hf)
+      exact (missingIff phi u alpha).mp hm f huf ((thetaPreimage u hu f huf).mp hf)
     · right
       apply (missingIff nu u beta).mpr
       intro f huf hf
       exact (missingIff phi u beta).mp hm f huf ((betaFixed f).mp hf)
-  have pathEdgeOutside : ∀ (u v : V)
-      (P : (TwoColorIncidenceGraph G phi alpha beta).Walk
-        (Sum.inl u) (Sum.inl v)),
-      TreeExitPath T phi alpha beta u v P →
-      ∀ f : E, Sum.inr f ∈ P.support →
-        ∃ w : V, w ∉ TreeSequenceVertexSet T ∧ Incident G w f := by
+  have pathEdgeOutside : ∀ (u v : V) (P : (TwoColorIncidenceGraph G phi alpha beta).Walk (Sum.inl
+      u) (Sum.inl v)), TreeExitPath T phi alpha beta u v P → ∀ f : E, Sum.inr f ∈ P.support → ∃ w
+      : V, w ∉ TreeSequenceVertexSet T ∧ Incident G w f := by
     intro u v P hExit f hf
     obtain ⟨m, hm, hmle⟩ := SimpleGraph.Walk.mem_support_iff_exists_getVert.mp hf
     have hmpos : 0 < m := by
@@ -492,8 +423,7 @@ lemma Step1CaseTwoInsideZeroPE {V E : Type*}
           rw [← hwPrev]; exact P.getVert_mem_support _)
         have hzv : z = v := (hExit.2.2.2.2.2 z hzT).mp (by
           rw [← hzNext]; exact P.getVert_mem_support _)
-        have heq : P.getVert (m - 1) = P.getVert (m + 1) := by
-          rw [hwPrev, hzNext, hwv, hzv]
+        have heq : P.getVert (m - 1) = P.getVert (m + 1) := by rw [hwPrev, hzNext, hwv, hzv]
         have hindices := hExit.1.getVert_injOn
           (show m - 1 ≤ P.length by omega) (show m + 1 ≤ P.length by omega) heq
         omega

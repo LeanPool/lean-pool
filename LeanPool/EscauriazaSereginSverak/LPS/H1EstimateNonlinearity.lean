@@ -234,24 +234,18 @@ private theorem lps_h1_integral_mul_le_real_l2_norms
 /-- At almost every strong `H²` slice, the finite Serrin interpolation bounds
 the convection term paired with the Laplacian. This is the spatial estimate
 used before Young absorption in `lem:lps-H1-estimate`. -/
-theorem lps_h1_finite_nonlinear_pairing_bound
-    {s : ℝ} (hs : 3 < s)
+theorem lps_h1_finite_nonlinear_pairing_bound {s : ℝ} (hs : 3 < s)
     {u : Vec3 → Vec3} {Du : Vec3 → Fin 3 → Vec3}
     {D2u : Vec3 → Fin 3 → Fin 3 → Vec3} {lap : Vec3 → Vec3}
     (huMeas : AEStronglyMeasurable u volume)
-    (huS : MemLp (fun x : Vec3 => vec3EuclideanNorm (u x))
-      (ENNReal.ofReal s) volume)
+    (huS : MemLp (fun x : Vec3 => vec3EuclideanNorm (u x)) (ENNReal.ofReal s) volume)
     (hDu2 : MemLp Du 2 volume) (hD2u2 : MemLp D2u 2 volume)
-    (hgrad : ∀ i j : Fin 3,
-      HasWeakGradientOn (Set.univ : Set Vec3)
+    (hgrad : ∀ i j : Fin 3, HasWeakGradientOn (Set.univ : Set Vec3)
         (fun x => Du x i j) (fun x k => D2u x i j k))
     (hlap : ∀ x i, lap x i = ∑ j : Fin 3, D2u x i j j) :
-    |∫ x : Vec3,
-      ∑ i : Fin 3, (∑ j : Fin 3, u x j * Du x i j) * lap x i| ≤
-      243 * (gagliardoNirenbergSobolevConstant.toReal) ^ (3 / s) *
-        (2 : ℝ) ^ (3 / s) *
-        (eLpNorm (fun x : Vec3 => vec3EuclideanNorm (u x))
-          (ENNReal.ofReal s) volume).toReal *
+    |∫ x : Vec3, ∑ i : Fin 3, (∑ j : Fin 3, u x j * Du x i j) * lap x i| ≤
+      243 * (gagliardoNirenbergSobolevConstant.toReal) ^ (3 / s) * (2 : ℝ) ^ (3 / s) *
+        (eLpNorm (fun x : Vec3 => vec3EuclideanNorm (u x)) (ENNReal.ofReal s) volume).toReal *
         (eLpNorm Du 2 volume).toReal ^ ((s - 3) / s) *
         (eLpNorm D2u 2 volume).toReal ^ (1 + 3 / s) := by
   let q : ℝ := 2 * s / (s - 2)
@@ -277,8 +271,7 @@ theorem lps_h1_finite_nonlinear_pairing_bound
     rw [← ENNReal.ofReal_inv_of_pos hs0, ← ENNReal.ofReal_inv_of_pos hqpos,
       ← ENNReal.ofReal_inv_of_pos (by norm_num : (0 : ℝ) < 2),
       ← ENNReal.ofReal_add (by positivity) (by positivity), hrecip]
-  have hSobTop : gagliardoNirenbergSobolevConstant < ⊤ :=
-    lt_top_iff_ne_top.mpr
+  have hSobTop : gagliardoNirenbergSobolevConstant < ⊤ := lt_top_iff_ne_top.mpr
       (Classical.choose_spec CKN.sobolev_L6_global).1
   have hSobPowTop : gagliardoNirenbergSobolevConstant ^ (3 / s) < ⊤ :=
     ENNReal.rpow_lt_top_of_nonneg (by positivity) hSobTop.ne
@@ -289,13 +282,9 @@ theorem lps_h1_finite_nonlinear_pairing_bound
   have hD2PowTop : (eLpNorm D2u 2 volume) ^ θ₁ < ⊤ :=
     ENNReal.rpow_lt_top_of_nonneg (by positivity) hD2u2.eLpNorm_ne_top
   have hInterp := lps_h1_gradient_interpolation hs hDu2 hD2u2 hgrad
-  have hRTop :
-      (9 : ℝ≥0∞) * gagliardoNirenbergSobolevConstant ^ (3 / s) *
-        (2 : ℝ≥0∞) ^ (3 / s) * (eLpNorm Du 2 volume) ^ θ₀ *
-          (eLpNorm D2u 2 volume) ^ θ₁ < ⊤ := by
-    exact ENNReal.mul_lt_top
-      (ENNReal.mul_lt_top
-        (ENNReal.mul_lt_top
+  have hRTop : (9 : ℝ≥0∞) * gagliardoNirenbergSobolevConstant ^ (3 / s) *
+        (2 : ℝ≥0∞) ^ (3 / s) * (eLpNorm Du 2 volume) ^ θ₀ * (eLpNorm D2u 2 volume) ^ θ₁ < ⊤ := by
+    exact ENNReal.mul_lt_top (ENNReal.mul_lt_top (ENNReal.mul_lt_top
           (ENNReal.mul_lt_top (by norm_num) hSobPowTop) hTwoPowTop)
         hDuPowTop)
       hD2PowTop
@@ -303,12 +292,10 @@ theorem lps_h1_finite_nonlinear_pairing_bound
     dsimp [H]
     apply lps_h1_aesm_finset_sum
     intro i
-    exact continuous_norm.comp_aestronglyMeasurable
-      ((hDu2.eval i).aestronglyMeasurable)
+    exact continuous_norm.comp_aestronglyMeasurable ((hDu2.eval i).aestronglyMeasurable)
   have hHbound : eLpNorm H (ENNReal.ofReal q) volume ≤
       (9 : ℝ≥0∞) * gagliardoNirenbergSobolevConstant ^ (3 / s) *
-        (2 : ℝ≥0∞) ^ (3 / s) * (eLpNorm Du 2 volume) ^ θ₀ *
-          (eLpNorm D2u 2 volume) ^ θ₁ := by
+        (2 : ℝ≥0∞) ^ (3 / s) * (eLpNorm Du 2 volume) ^ θ₀ * (eLpNorm D2u 2 volume) ^ θ₁ := by
     simpa only [H, q, θ₀, θ₁] using hInterp
   have hH : MemLp H (ENNReal.ofReal q) volume := by
     rw [memLp_iff]
@@ -328,36 +315,26 @@ theorem lps_h1_finite_nonlinear_pairing_bound
         simp)
     simpa [ENNReal.smul_def, F, one_mul] using h
   have hL : MemLp L (ENNReal.ofReal 2) volume := by
-    simpa only [L, show ENNReal.ofReal (2 : ℝ) = (2 : ℝ≥0∞) by norm_num] using
-      hD2u2.norm
+    simpa only [L, show ENNReal.ofReal (2 : ℝ) = (2 : ℝ≥0∞) by norm_num] using hD2u2.norm
   have hProd : Integrable (fun x : Vec3 => F x * L x) volume := by
     have hHolder : (2 : ℝ).HolderConjugate 2 := by
       rw [Real.holderConjugate_iff]
       norm_num
-    exact memLp_one_iff_integrable.mp
-      (MemLp.mul hF hL (hpqr := hHolder.ennrealOfReal))
+    exact memLp_one_iff_integrable.mp (MemLp.mul hF hL (hpqr := hHolder.ennrealOfReal))
   have hPmeas := lps_h1_convection_laplacian_aestronglyMeasurable huMeas hDu2 hD2u2 hlap
-  have hPbound : ∀ x : Vec3,
-      ‖∑ i : Fin 3,
+  have hPbound : ∀ x : Vec3, ‖∑ i : Fin 3,
         (∑ j : Fin 3, u x j * Du x i j) * lap x i‖ ≤ 27 * (F x * L x) :=
     lps_h1_convection_hessian_pointwise hlap
-  have hPint : Integrable
-      (fun x : Vec3 => ∑ i : Fin 3,
+  have hPint : Integrable (fun x : Vec3 => ∑ i : Fin 3,
         (∑ j : Fin 3, u x j * Du x i j) * lap x i) volume :=
     (hProd.const_mul 27).mono' hPmeas (Filter.Eventually.of_forall fun x => by
       simpa only [Real.norm_eq_abs] using hPbound x)
-  have hPabs : |∫ x : Vec3,
-      ∑ i : Fin 3, (∑ j : Fin 3, u x j * Du x i j) * lap x i| ≤
-        ∫ x : Vec3, |∑ i : Fin 3,
-          (∑ j : Fin 3, u x j * Du x i j) * lap x i| := by
-    simpa only [Real.norm_eq_abs] using
-      (norm_integral_le_integral_norm
-        (fun x : Vec3 => ∑ i : Fin 3,
-          (∑ j : Fin 3, u x j * Du x i j) * lap x i))
-  have hMajorInt : Integrable (fun x : Vec3 => 27 * (F x * L x)) volume :=
-    hProd.const_mul 27
-  have hPtoMajor : ∫ x : Vec3, |∑ i : Fin 3,
-      (∑ j : Fin 3, u x j * Du x i j) * lap x i| ≤
+  have hPabs : |∫ x : Vec3, ∑ i : Fin 3, (∑ j : Fin 3, u x j * Du x i j) * lap x i| ≤
+        ∫ x : Vec3, |∑ i : Fin 3, (∑ j : Fin 3, u x j * Du x i j) * lap x i| := by
+    simpa only [Real.norm_eq_abs] using (norm_integral_le_integral_norm
+        (fun x : Vec3 => ∑ i : Fin 3, (∑ j : Fin 3, u x j * Du x i j) * lap x i))
+  have hMajorInt : Integrable (fun x : Vec3 => 27 * (F x * L x)) volume := hProd.const_mul 27
+  have hPtoMajor : ∫ x : Vec3, |∑ i : Fin 3, (∑ j : Fin 3, u x j * Du x i j) * lap x i| ≤
         ∫ x : Vec3, 27 * (F x * L x) := by
     apply integral_mono_ae hPint.norm hMajorInt
     filter_upwards [] with x

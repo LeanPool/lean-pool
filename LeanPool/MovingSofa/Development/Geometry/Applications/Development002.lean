@@ -2832,8 +2832,7 @@ theorem maximumPolygonCap_surfaceAtom_bound (n : ℕ) (hn : 2 ≤ n)
           rintro q ⟨hq1, hq2⟩
           have hq1' : (0 : ℝ) < inner ℝ q (normalVector ((Real.pi / 2 : ℝ) : Real.Angle)) := hq1
           exact ⟨⟨hq1'.le, hq1'.le⟩, hq2⟩
-        have hquad : ∀ u : ℝ,
-            (u = 0 ∨ u = Real.pi / 2 ∨ u ∈ (rightAngleSet n hn2).directions) →
+        have hquad : ∀ u : ℝ, (u = 0 ∨ u = Real.pi / 2 ∨ u ∈ (rightAngleSet n hn2).directions) →
             p ∉ innerQuadrant (P.val.val : Set Point) u := by
           rintro u (rfl | rfl | hu)
           · intro hq
@@ -2844,8 +2843,7 @@ theorem maximumPolygonCap_surfaceAtom_bound (n : ℕ) (hn : 2 ≤ n)
             linarith
           · intro hq
             have h1 : inner ℝ p (normalVector ((Real.pi / 2 : ℝ) : Real.Angle)) <
-                supportValue (P.val.val : Set Point)
-                  ((Real.pi / 2 : ℝ) : Real.Angle) - 1 := hq.1
+                supportValue (P.val.val : Set Point) ((Real.pi / 2 : ℝ) : Real.Angle) - 1 := hq.1
             rw [hcap] at h1
             linarith
           · intro hq
@@ -2866,11 +2864,9 @@ theorem maximumPolygonCap_surfaceAtom_bound (n : ℕ) (hn : 2 ≤ n)
         (frontier (polygonNiche (rightAngleSet n hn2) P.val) ∩
           (rotatingHallwayParts (P.val.val : Set Point) (t : Real.Angle)).bRay) ≤
         ENNReal.ofReal (Real.tan (polygonStepSize n) *
-            max 0 ((tangentArmLengths P.val t).2.2 - 1 +
-              Real.tan (polygonStepSize n / 2))) +
+            max 0 ((tangentArmLengths P.val t).2.2 - 1 + Real.tan (polygonStepSize n / 2))) +
           ENNReal.ofReal (Real.tan (polygonStepSize n) *
-            max 0 (1 - (tangentArmLengths P.val t).2.1 +
-              Real.tan (polygonStepSize n / 2))) +
+            max 0 (1 - (tangentArmLengths P.val t).2.1 + Real.tan (polygonStepSize n / 2))) +
           ENNReal.ofReal (max 0 (2 * Real.tan (polygonStepSize n / 2) -
             (surfaceAreaMeasure P.val.val {(t : Real.Angle)}).toReal)) := by
       have hAB : Measure.hausdorffMeasure 1
@@ -2879,13 +2875,11 @@ theorem maximumPolygonCap_surfaceAtom_bound (n : ℕ) (hn : 2 ≤ n)
             ((rotatingHallwayParts (P.val.val : Set Point) (t : Real.Angle)).bRay ∩
               (innerWallUpperHalfPlanes P.val (t - polygonStepSize n)).2)) ≤
           ENNReal.ofReal (Real.tan (polygonStepSize n) *
-            max 0 ((tangentArmLengths P.val t).2.2 - 1 +
-              Real.tan (polygonStepSize n / 2))) := by
+            max 0 ((tangentArmLengths P.val t).2.2 - 1 + Real.tan (polygonStepSize n / 2))) := by
         refine (measure_union_le _ _).trans ?_
         rw [hz, hlegs.1, zero_add]
       exact (measure_mono hsubset).trans ((measure_union_le _ _).trans
-        (add_le_add ((measure_union_le _ _).trans
-          (add_le_add hAB (le_of_eq hlegs.2))) hslice))
+        (add_le_add ((measure_union_le _ _).trans (add_le_add hAB (le_of_eq hlegs.2))) hslice))
     have harm := (maximumPolygonCap_arm_bound n P.val ⟨hn2, hdy, P, rfl, hmax⟩).2 t
       ⟨htIoo.1.le, htIoo.2.le⟩
     have hgp0 : 0 ≤ (tangentArmLengths P.val t).2.1 := harm.2.2.1.1

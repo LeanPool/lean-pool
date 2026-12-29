@@ -292,8 +292,7 @@ abbrev helperContinuation1474Conditions.{u_1, u_2} : Prop :=
     ⟩ : Fin (S.length + (1 : ℕ))), S.vertex (⟨(5 : ℕ) + (2 : ℕ) * (↑i : ℕ) + (↑j : ℕ),
     have this : (1 : ℕ) ≤ S.length := S.positive; Decidable.byContradiction fun (a : ¬(5 : ℕ) + (2
         : ℕ) * (↑i : ℕ) + (↑j : ℕ) < S.length + (1 : ℕ)) ↦
-    by
-              omega
+    by omega
     ⟩ : Fin (S.length + (1 : ℕ))))) ∧ (
     ∀ (i j : Fin (2 : ℕ)), psi (S.edge (⟨(4 : ℕ) + (2 : ℕ) * (↑i : ℕ) + (↑j : ℕ),
     have this : (1 : ℕ) ≤ S.length := S.positive; Decidable.byContradiction fun (a : ¬(4 : ℕ) + (2
@@ -413,8 +412,7 @@ abbrev helperContinuation1474Conditions.{u_1, u_2} : Prop :=
     ⟩ : Fin S.length) : ℕ) + (1 : ℕ))), G.ends b0 = s(y5, S.vertex (p0.castLT (
     have this : (1 : ℕ) ≤ S.length := S.positive; Decidable.byContradiction fun (a : ¬(↑p0 : ℕ) <
         S.length + (1 : ℕ)) ↦
-    by
-        omega
+    by omega
     ))) →
     ∀ (p1 : Fin ((↑(⟨(5 : ℕ),
     have this : (1 : ℕ) ≤ S.length := S.positive; Decidable.byContradiction fun (a : ¬(5 : ℕ) <
@@ -423,8 +421,7 @@ abbrev helperContinuation1474Conditions.{u_1, u_2} : Prop :=
     ⟩ : Fin S.length) : ℕ) + (1 : ℕ))), G.ends b1 = s(y6, S.vertex (p1.castLT (
     have this : (1 : ℕ) ≤ S.length := S.positive; Decidable.byContradiction fun (a : ¬(↑p1 : ℕ) <
         S.length + (1 : ℕ)) ↦
-    by
-        omega
+    by omega
     ))) → (↑p1 : ℕ) ≠ (5 : ℕ) →
     ∀ (f1 f2 f3 : E) (v1 v2 : V), psi f1 = some g0 → psi f2 = some g0 → psi f3 = some g0 → v1 ≠
         S.vertex (⟨(0 : ℕ),
@@ -445,31 +442,23 @@ abbrev helperContinuation1474Conditions.{u_1, u_2} : Prop :=
         some M.beta → M.alpha ≠ M.beta → g0 ≠ M.alpha → g0 ≠ M.beta →
     let r6' : Fin S.length := (⟨(6 : ℕ),
     by
-     have :=
-      GoldbergSeymour.TreeSequence.positive S
-     have :=
-      GoldbergSeymour.TreeSequence.positive S
+     have := GoldbergSeymour.TreeSequence.positive S
+     have := GoldbergSeymour.TreeSequence.positive S
      omega
     ⟩ : Fin S.length);
     let r7' : Fin S.length := (⟨(7 : ℕ),
     by
-     have :=
-      GoldbergSeymour.TreeSequence.positive S
-     have :=
-      GoldbergSeymour.TreeSequence.positive S
+     have := GoldbergSeymour.TreeSequence.positive S
+     have := GoldbergSeymour.TreeSequence.positive S
      omega
     ⟩ : Fin S.length);
     ∀ (w : Fin ((↑r6' : ℕ) + (1 : ℕ))) (g1 : Fin k), psi c1 = some g1 → psi c0 = some g1 → g1 ∈
         MissingColors G psi (S.vertex (⟨(↑w : ℕ),
     by
-        have :=
-         GoldbergSeymour.TreeSequence.positive
-          S
+        have := GoldbergSeymour.TreeSequence.positive S
         have := Fin.isLt r6'
         have := Fin.isLt w
-        have :=
-         GoldbergSeymour.TreeSequence.positive
-          S
+        have := GoldbergSeymour.TreeSequence.positive S
         omega
     ⟩ : Fin (S.length + (1 : ℕ)))) →
     ∀ (pc : Fin ((↑r6' : ℕ) + (1 : ℕ))),
@@ -479,15 +468,11 @@ abbrev helperContinuation1474Conditions.{u_1, u_2} : Prop :=
      omega
     ⟩ : Fin (7 : ℕ)); G.ends c0 = s(y7, S.vertex (⟨(↑pc' : ℕ),
     by
-        have :=
-         GoldbergSeymour.TreeSequence.positive
-          S
+        have := GoldbergSeymour.TreeSequence.positive S
         have := Fin.isLt r6'
         have := Fin.isLt pc
         have := Fin.isLt pc'
-        have :=
-         GoldbergSeymour.TreeSequence.positive
-          S
+        have := GoldbergSeymour.TreeSequence.positive S
         omega
     ⟩ : Fin (S.length + (1 : ℕ)))) → c0 ≠ f3 → c0 ≠ alpha56 → c0 ≠ beta56 → c0 ≠ M.closingEdge → (
     ∀ {f : E} {u v : V}, G.ends f = s(u, v) → u ≠ y7 → v ≠ y7 → ¬Incident G y7 f) → y0 ≠ y7 → y1 ≠
@@ -500,9 +485,8 @@ abbrev helperContinuation1474Conditions.{u_1, u_2} : Prop :=
 Keeping this interface separate avoids repeating its dependent hypotheses and data.
 -/
 abbrev helperContinuation2887Conditions.{u_1, u_2} : Prop :=
- open scoped Classical in
-    ∀ {V : Type u_1} {E : Type u_2} [ Fintype V] [ Fintype E] [ DecidableEq E] (G :
-        LooplessMultigraph V E) (k : ℕ), ScheideGraphHeight G = (5 : ℕ) →
+ open scoped Classical in ∀ {V : Type u_1} {E : Type u_2} [ Fintype V] [ Fintype E] [ DecidableEq
+    E] (G : LooplessMultigraph V E) (k : ℕ), ScheideGraphHeight G = (5 : ℕ) →
     let Good : {e : E} → (psi : PartialEdgeColoring E k) → (S : TreeSequence G e) →
         NormalGlobalMaximumTriple G k e psi S → Prop := fun {e : E} (psi : PartialEdgeColoring E
         k) (S : TreeSequence G e) (M : NormalGlobalMaximumTriple G k e psi S) ↦
@@ -531,8 +515,7 @@ abbrev helperContinuation2887Conditions.{u_1, u_2} : Prop :=
     have this_1 : (↑j : ℕ) < (2 : ℕ) := j.isLt;
     have this_2 : (1 : ℕ) ≤ S.length := S.positive; Decidable.byContradiction fun (a : ¬(5 : ℕ) +
         (2 : ℕ) * (↑i : ℕ) + (↑j : ℕ) < S.length + (1 : ℕ)) ↦
-    by
-              omega
+    by omega
     ⟩ : Fin (S.length + (1 : ℕ))))) ∧ (
     ∀ (i j : Fin (2 : ℕ)), psi (S.edge (⟨(4 : ℕ) + (2 : ℕ) * (↑i : ℕ) + (↑j : ℕ),
     have this : (1 : ℕ) ≤ S.length := S.positive;
@@ -727,142 +710,88 @@ abbrev helperContinuation2887Conditions.{u_1, u_2} : Prop :=
     ∃ (S' : TreeSequence G e) (M' : NormalGlobalMaximumTriple G k e psi S') (x : S'.length = (8 :
         ℕ)) (_ : M'.height = (5 : ℕ)), BalancedGlobalMaximumTriple M' ∧ S'.vertex (⟨(0 : ℕ),
     by
-           have :=
-            GoldbergSeymour.TreeSequence.positive S'
-           have :=
-            GoldbergSeymour.TreeSequence.positive S'
+           have := GoldbergSeymour.TreeSequence.positive S'
+           have := GoldbergSeymour.TreeSequence.positive S'
            omega
     ⟩ : Fin (S'.length + (1 : ℕ))) = y0 ∧ S'.vertex (⟨(1 : ℕ),
     by
-            have :=
-             GoldbergSeymour.TreeSequence.positive S'
-            have :=
-             GoldbergSeymour.TreeSequence.positive S'
+            have := GoldbergSeymour.TreeSequence.positive S'
+            have := GoldbergSeymour.TreeSequence.positive S'
             omega
     ⟩ : Fin (S'.length + (1 : ℕ))) = y1 ∧ S'.vertex (⟨(2 : ℕ),
     by
-             have :=
-              GoldbergSeymour.TreeSequence.positive S'
-             have :=
-              GoldbergSeymour.TreeSequence.positive S'
+             have := GoldbergSeymour.TreeSequence.positive S'
+             have := GoldbergSeymour.TreeSequence.positive S'
              omega
     ⟩ : Fin (S'.length + (1 : ℕ))) = v1 ∧ S'.vertex (⟨(3 : ℕ),
     by
-              have :=
-               GoldbergSeymour.TreeSequence.positive S'
-              have :=
-               GoldbergSeymour.TreeSequence.positive S'
+              have := GoldbergSeymour.TreeSequence.positive S'
+              have := GoldbergSeymour.TreeSequence.positive S'
               omega
     ⟩ : Fin (S'.length + (1 : ℕ))) = v2 ∧ S'.vertex (⟨(4 : ℕ),
     by
-               have :=
-                GoldbergSeymour.TreeSequence.positive S'
-               have :=
-                GoldbergSeymour.TreeSequence.positive S'
+               have := GoldbergSeymour.TreeSequence.positive S'
+               have := GoldbergSeymour.TreeSequence.positive S'
                omega
     ⟩ : Fin (S'.length + (1 : ℕ))) = y4 ∧ S'.vertex (⟨(5 : ℕ),
     by
-                have :=
-                 GoldbergSeymour.TreeSequence.positive S'
-                have :=
-                 GoldbergSeymour.TreeSequence.positive S'
+                have := GoldbergSeymour.TreeSequence.positive S'
+                have := GoldbergSeymour.TreeSequence.positive S'
                 omega
     ⟩ : Fin (S'.length + (1 : ℕ))) = y2 ∧ S'.vertex (⟨(6 : ℕ),
     by
-                 have :=
-                  GoldbergSeymour.TreeSequence.positive S'
-                 have :=
-                  GoldbergSeymour.TreeSequence.positive S'
+                 have := GoldbergSeymour.TreeSequence.positive S'
+                 have := GoldbergSeymour.TreeSequence.positive S'
                  omega
     ⟩ : Fin (S'.length + (1 : ℕ))) = y3 ∧ S'.vertex (⟨(7 : ℕ),
     by
-                  have :=
-                   GoldbergSeymour.TreeSequence.positive
-                    S'
-                  have :=
-                   GoldbergSeymour.TreeSequence.positive
-                    S'
+                  have := GoldbergSeymour.TreeSequence.positive S'
+                  have := GoldbergSeymour.TreeSequence.positive S'
                   omega
     ⟩ : Fin (S'.length + (1 : ℕ))) = y7 ∧ S'.vertex (⟨(8 : ℕ),
     by
-                   have :=
-                    GoldbergSeymour.TreeSequence.positive
-                     S'
-                   have :=
-                    GoldbergSeymour.TreeSequence.positive
-                     S'
+                   have := GoldbergSeymour.TreeSequence.positive S'
+                   have := GoldbergSeymour.TreeSequence.positive S'
                    omega
     ⟩ : Fin (S'.length + (1 : ℕ))) = y8 ∧ S'.edge (⟨(0 : ℕ),
     by
-                    have :=
-                     GoldbergSeymour.TreeSequence.positive
-                      S'
-                    have :=
-                     GoldbergSeymour.TreeSequence.positive
-                      S'
+                    have := GoldbergSeymour.TreeSequence.positive S'
+                    have := GoldbergSeymour.TreeSequence.positive S'
                     omega
     ⟩ : Fin S'.length) = a0 ∧ S'.edge (⟨(1 : ℕ),
     by
-                     have :=
-                      GoldbergSeymour.TreeSequence.positive
-                       S'
-                     have :=
-                      GoldbergSeymour.TreeSequence.positive
-                       S'
+                     have := GoldbergSeymour.TreeSequence.positive S'
+                     have := GoldbergSeymour.TreeSequence.positive S'
                      omega
     ⟩ : Fin S'.length) = f1 ∧ S'.edge (⟨(2 : ℕ),
     by
-                      have :=
-                       GoldbergSeymour.TreeSequence.positive
-                        S'
-                      have :=
-                       GoldbergSeymour.TreeSequence.positive
-                        S'
+                      have := GoldbergSeymour.TreeSequence.positive S'
+                      have := GoldbergSeymour.TreeSequence.positive S'
                       omega
     ⟩ : Fin S'.length) = beta56 ∧ S'.edge (⟨(3 : ℕ),
     by
-                       have :=
-                        GoldbergSeymour.TreeSequence.positive
-                         S'
-                       have :=
-                        GoldbergSeymour.TreeSequence.positive
-                         S'
+                       have := GoldbergSeymour.TreeSequence.positive S'
+                       have := GoldbergSeymour.TreeSequence.positive S'
                        omega
     ⟩ : Fin S'.length) = f2 ∧ S'.edge (⟨(4 : ℕ),
     by
-                        have :=
-                         GoldbergSeymour.TreeSequence.positive
-                          S'
-                        have :=
-                         GoldbergSeymour.TreeSequence.positive
-                          S'
+                        have := GoldbergSeymour.TreeSequence.positive S'
+                        have := GoldbergSeymour.TreeSequence.positive S'
                         omega
     ⟩ : Fin S'.length) = a1 ∧ S'.edge (⟨(5 : ℕ),
     by
-                         have :=
-                          GoldbergSeymour.TreeSequence.positive
-                           S'
-                         have :=
-                          GoldbergSeymour.TreeSequence.positive
-                           S'
+                         have := GoldbergSeymour.TreeSequence.positive S'
+                         have := GoldbergSeymour.TreeSequence.positive S'
                          omega
     ⟩ : Fin S'.length) = a3 ∧ S'.edge (⟨(6 : ℕ),
     by
-                          have :=
-                           GoldbergSeymour.TreeSequence.positive
-                            S'
-                          have :=
-                           GoldbergSeymour.TreeSequence.positive
-                            S'
+                          have := GoldbergSeymour.TreeSequence.positive S'
+                          have := GoldbergSeymour.TreeSequence.positive S'
                           omega
     ⟩ : Fin S'.length) = c0 ∧ S'.edge (⟨(7 : ℕ),
     by
-                           have :=
-                            GoldbergSeymour.TreeSequence.positive
-                             S'
-                           have :=
-                            GoldbergSeymour.TreeSequence.positive
-                             S'
+                           have := GoldbergSeymour.TreeSequence.positive S'
+                           have := GoldbergSeymour.TreeSequence.positive S'
                            omega
     ⟩ : Fin S'.length) = c1 ∧ M'.alpha = g0 ∧ M'.beta = M.beta) →
     ∃ (e' : E) (psi' : PartialEdgeColoring E k) (S' : TreeSequence G e') (M' :
@@ -1094,121 +1023,84 @@ abbrev helperClassifyFirst2342Conditions.{u_1, u_2} : Prop :=
 Keeping this interface separate avoids repeating its dependent hypotheses and data.
 -/
 noncomputable abbrev helperS3810.{u_1, u_2} :
-    open scoped Classical in
-      {V : Type u_1} →
+    open scoped Classical in {V : Type u_1} →
   {E : Type u_2} →
   [ DecidableEq E] →
   (G : LooplessMultigraph V E) →
   {e : E} →
   (S : TreeSequence G e) →
   (hlen : S.length = (8 : ℕ)) →
-  let y0 : V :=
-    S.vertex
-      (⟨(0 : ℕ),
+  let y0 : V := S.vertex (⟨(0 : ℕ),
           have _ : (1 : ℕ) ≤ S.length := S.positive;
           have _ : (1 : ℕ) ≤ S.length := S.positive;
           have _ : (1 : ℕ) ≤ S.length := S.positive;
-          Decidable.byContradiction
-            fun (a : ¬(0 : ℕ) < S.length + (1 : ℕ)) ↦ by omega⟩ :
+          Decidable.byContradiction fun (a : ¬(0 : ℕ) < S.length + (1 : ℕ)) ↦ by omega⟩ :
         Fin (S.length + (1 : ℕ)));
-  let y1 : V :=
-    S.vertex
-      (⟨(1 : ℕ),
+  let y1 : V := S.vertex (⟨(1 : ℕ),
           have _ : (1 : ℕ) ≤ S.length := S.positive;
           have _ : (1 : ℕ) ≤ S.length := S.positive;
           have _ : (1 : ℕ) ≤ S.length := S.positive;
-          Decidable.byContradiction
-            fun (a : ¬(1 : ℕ) < S.length + (1 : ℕ)) ↦ by omega⟩ :
+          Decidable.byContradiction fun (a : ¬(1 : ℕ) < S.length + (1 : ℕ)) ↦ by omega⟩ :
         Fin (S.length + (1 : ℕ)));
-  let y2 : V :=
-    S.vertex
-      (⟨(2 : ℕ),
+  let y2 : V := S.vertex (⟨(2 : ℕ),
           have _ : (1 : ℕ) ≤ S.length := S.positive;
           have _ : (1 : ℕ) ≤ S.length := S.positive;
           have _ : (1 : ℕ) ≤ S.length := S.positive;
-          Decidable.byContradiction
-            fun (a : ¬(2 : ℕ) < S.length + (1 : ℕ)) ↦ by omega⟩ :
+          Decidable.byContradiction fun (a : ¬(2 : ℕ) < S.length + (1 : ℕ)) ↦ by omega⟩ :
         Fin (S.length + (1 : ℕ)));
-  let y3 : V :=
-    S.vertex
-      (⟨(3 : ℕ),
+  let y3 : V := S.vertex (⟨(3 : ℕ),
           have _ : (1 : ℕ) ≤ S.length := S.positive;
           have _ : (1 : ℕ) ≤ S.length := S.positive;
           have _ : (1 : ℕ) ≤ S.length := S.positive;
-          Decidable.byContradiction
-            fun (a : ¬(3 : ℕ) < S.length + (1 : ℕ)) ↦ by omega⟩ :
+          Decidable.byContradiction fun (a : ¬(3 : ℕ) < S.length + (1 : ℕ)) ↦ by omega⟩ :
         Fin (S.length + (1 : ℕ)));
-  let y4 : V :=
-    S.vertex
-      (⟨(4 : ℕ),
+  let y4 : V := S.vertex (⟨(4 : ℕ),
           have _ : (1 : ℕ) ≤ S.length := S.positive;
           have _ : (1 : ℕ) ≤ S.length := S.positive;
           have _ : (1 : ℕ) ≤ S.length := S.positive;
-          Decidable.byContradiction
-            fun (a : ¬(4 : ℕ) < S.length + (1 : ℕ)) ↦ by omega⟩ :
+          Decidable.byContradiction fun (a : ¬(4 : ℕ) < S.length + (1 : ℕ)) ↦ by omega⟩ :
         Fin (S.length + (1 : ℕ)));
-  let y7 : V :=
-    S.vertex
-      (⟨(7 : ℕ),
+  let y7 : V := S.vertex (⟨(7 : ℕ),
           have _ : (1 : ℕ) ≤ S.length := S.positive;
           have _ : (1 : ℕ) ≤ S.length := S.positive;
           have _ : (1 : ℕ) ≤ S.length := S.positive;
-          Decidable.byContradiction
-            fun (a : ¬(7 : ℕ) < S.length + (1 : ℕ)) ↦ by omega⟩ :
+          Decidable.byContradiction fun (a : ¬(7 : ℕ) < S.length + (1 : ℕ)) ↦ by omega⟩ :
         Fin (S.length + (1 : ℕ)));
-  let y8 : V :=
-    S.vertex
-      (⟨(8 : ℕ),
+  let y8 : V := S.vertex (⟨(8 : ℕ),
           have _ : (1 : ℕ) ≤ S.length := S.positive;
           have _ : (1 : ℕ) ≤ S.length := S.positive;
           have _ : (1 : ℕ) ≤ S.length := S.positive;
-          Decidable.byContradiction
-            fun (a : ¬(8 : ℕ) < S.length + (1 : ℕ)) ↦ by omega⟩ :
+          Decidable.byContradiction fun (a : ¬(8 : ℕ) < S.length + (1 : ℕ)) ↦ by omega⟩ :
         Fin (S.length + (1 : ℕ)));
-  let a1 : E :=
-    S.edge
-      (⟨(1 : ℕ),
+  let a1 : E := S.edge (⟨(1 : ℕ),
           have _ : (1 : ℕ) ≤ S.length := S.positive;
           have _ : (1 : ℕ) ≤ S.length := S.positive;
           have _ : (1 : ℕ) ≤ S.length := S.positive;
-          Decidable.byContradiction fun (a : ¬(1 : ℕ) < S.length) ↦ by
-            omega⟩ :
+          Decidable.byContradiction fun (a : ¬(1 : ℕ) < S.length) ↦ by omega⟩ :
         Fin S.length);
-  let a3 : E :=
-    S.edge
-      (⟨(3 : ℕ),
+  let a3 : E := S.edge (⟨(3 : ℕ),
           have _ : (1 : ℕ) ≤ S.length := S.positive;
           have _ : (1 : ℕ) ≤ S.length := S.positive;
           have _ : (1 : ℕ) ≤ S.length := S.positive;
-          Decidable.byContradiction fun (a : ¬(3 : ℕ) < S.length) ↦ by
-            omega⟩ :
+          Decidable.byContradiction fun (a : ¬(3 : ℕ) < S.length) ↦ by omega⟩ :
         Fin S.length);
-  let b0 : E :=
-    S.edge
-      (⟨(4 : ℕ),
+  let b0 : E := S.edge (⟨(4 : ℕ),
           have _ : (1 : ℕ) ≤ S.length := S.positive;
           have _ : (1 : ℕ) ≤ S.length := S.positive;
           have _ : (1 : ℕ) ≤ S.length := S.positive;
-          Decidable.byContradiction fun (a : ¬(4 : ℕ) < S.length) ↦ by
-            omega⟩ :
+          Decidable.byContradiction fun (a : ¬(4 : ℕ) < S.length) ↦ by omega⟩ :
         Fin S.length);
-  let c0 : E :=
-    S.edge
-      (⟨(6 : ℕ),
+  let c0 : E := S.edge (⟨(6 : ℕ),
           have _ : (1 : ℕ) ≤ S.length := S.positive;
           have _ : (1 : ℕ) ≤ S.length := S.positive;
           have _ : (1 : ℕ) ≤ S.length := S.positive;
-          Decidable.byContradiction fun (a : ¬(6 : ℕ) < S.length) ↦ by
-            omega⟩ :
+          Decidable.byContradiction fun (a : ¬(6 : ℕ) < S.length) ↦ by omega⟩ :
         Fin S.length);
-  let c1 : E :=
-    S.edge
-      (⟨(7 : ℕ),
+  let c1 : E := S.edge (⟨(7 : ℕ),
           have _ : (1 : ℕ) ≤ S.length := S.positive;
           have _ : (1 : ℕ) ≤ S.length := S.positive;
           have _ : (1 : ℕ) ≤ S.length := S.positive;
-          Decidable.byContradiction fun (a : ¬(7 : ℕ) < S.length) ↦ by
-            omega⟩ :
+          Decidable.byContradiction fun (a : ¬(7 : ℕ) < S.length) ↦ by omega⟩ :
         Fin S.length);
   (f1 f2 : E) →
   (v1 v2 : V) →
@@ -1218,78 +1110,54 @@ noncomputable abbrev helperS3810.{u_1, u_2} :
   G.ends beta56 = s(v1, v2) →
   G.ends a1 = s(y1, y2) →
   G.ends a3 = s(y3, y4) →
-  let r6' : Fin S.length :=
-    (⟨(6 : ℕ),
+  let r6' : Fin S.length := (⟨(6 : ℕ),
         have _ : (1 : ℕ) ≤ S.length := S.positive;
         have _ : (1 : ℕ) ≤ S.length := S.positive;
         by omega⟩ :
       Fin S.length);
-  let r7' : Fin S.length :=
-    (⟨(7 : ℕ),
+  let r7' : Fin S.length := (⟨(7 : ℕ),
         have _ : (1 : ℕ) ≤ S.length := S.positive;
         have _ : (1 : ℕ) ≤ S.length := S.positive;
         by omega⟩ :
       Fin S.length);
   (w pc : Fin ((↑r6' : ℕ) + (1 : ℕ))) →
-  let pc' : Fin (7 : ℕ) :=
-    (⟨(↑pc : ℕ),
+  let pc' : Fin (7 : ℕ) := (⟨(↑pc : ℕ),
         have this : (↑pc : ℕ) < (↑r6' : ℕ) + (1 : ℕ) :=
           have _ : (1 : ℕ) ≤ S.length := S.positive;
           have _ : (↑r6' : ℕ) < S.length := r6'.isLt;
-          have this :
-            (↑pc : ℕ) < (↑r6' : ℕ) + (1 : ℕ) := pc.isLt;
+          have this : (↑pc : ℕ) < (↑r6' : ℕ) + (1 : ℕ) := pc.isLt;
           have _ : (1 : ℕ) ≤ S.length := S.positive;
           this;
         this⟩ :
       Fin (7 : ℕ));
-  G.ends c0 =
-      s(y7,
-        S.vertex
-          (⟨(↑pc' : ℕ),
+  G.ends c0 = s(y7, S.vertex (⟨(↑pc' : ℕ),
               have _ : (1 : ℕ) ≤ S.length := S.positive;
-              have _ : (↑r6' : ℕ) < S.length :=
-                r6'.isLt;
-              have _ :
-                (↑pc : ℕ) < (↑r6' : ℕ) + (1 : ℕ) :=
-                have _ : (1 : ℕ) ≤ S.length :=
-                  S.positive;
-                have _ : (↑r6' : ℕ) < S.length :=
-                  r6'.isLt;
-                have this :
-                  (↑pc : ℕ) < (↑r6' : ℕ) + (1 : ℕ) :=
-                  pc.isLt;
-                have _ : (1 : ℕ) ≤ S.length :=
-                  S.positive;
+              have _ : (↑r6' : ℕ) < S.length := r6'.isLt;
+              have _ : (↑pc : ℕ) < (↑r6' : ℕ) + (1 : ℕ) :=
+                have _ : (1 : ℕ) ≤ S.length := S.positive;
+                have _ : (↑r6' : ℕ) < S.length := r6'.isLt;
+                have this : (↑pc : ℕ) < (↑r6' : ℕ) + (1 : ℕ) := pc.isLt;
+                have _ : (1 : ℕ) ≤ S.length := S.positive;
                 this;
-              have this : (↑pc' : ℕ) < (7 : ℕ) :=
-                pc'.isLt;
+              have this : (↑pc' : ℕ) < (7 : ℕ) := pc'.isLt;
               have _ : (1 : ℕ) ≤ S.length := S.positive;
               by omega⟩ :
             Fin (S.length + (1 : ℕ)))) →
-  let a0 : E :=
-    S.edge
-      (⟨(0 : ℕ),
+  let a0 : E := S.edge (⟨(0 : ℕ),
           have _ : (1 : ℕ) ≤ S.length := S.positive;
           have _ : (1 : ℕ) ≤ S.length := S.positive;
-          Decidable.byContradiction
-            fun (a : ¬(0 : ℕ) < S.length) ↦ by
-            omega⟩ :
+          Decidable.byContradiction fun (a : ¬(0 : ℕ) < S.length) ↦ by omega⟩ :
         Fin S.length);
   a0 = e →
   G.ends a0 = s(y1, y0) →
-  let cast9 :
-    Fin (9 : ℕ) ≃ Fin (S.length + (1 : ℕ)) :=
-    finCongr (by omega);
+  let cast9 : Fin (9 : ℕ) ≃ Fin (S.length + (1 : ℕ)) := finCongr (by omega);
   let permA : Equiv.Perm (Fin (9 : ℕ)) := firstPermutation;
   let permB : Equiv.Perm (Fin (9 : ℕ)) := secondPermutation;
   let newVertex : Fin (9 : ℕ) → V :=
       rebasedVertices (fun index => S.vertex (cast9 index)) permA permB (b0 = f1);
-  let edgeList : List E :=
-    [a0, f1, beta56, f2, a1, a3, c0, c1];
+  let edgeList : List E := [a0, f1, beta56, f2, a1, a3, c0, c1];
   (hedgeListLength : edgeList.length = (8 : ℕ)) →
-  let newEdge : Fin (8 : ℕ) → E :=
-    fun (i : Fin (8 : ℕ)) ↦
-    edgeList.get
+  let newEdge : Fin (8 : ℕ) → E := fun (i : Fin (8 : ℕ)) ↦ edgeList.get
       (Fin.cast (Eq.symm hedgeListLength) i);
   newVertex (0 : Fin (9 : ℕ)) = y0 →
   newVertex (1 : Fin (9 : ℕ)) = y1 →
@@ -1298,118 +1166,44 @@ noncomputable abbrev helperS3810.{u_1, u_2} :
   newVertex (4 : Fin (9 : ℕ)) = y4 →
   newVertex (5 : Fin (9 : ℕ)) = y2 →
   newVertex (6 : Fin (9 : ℕ)) = y3 →
-  newVertex (7 : Fin (9 : ℕ)) =
-      y7 →
-  newVertex (8 : Fin (9 : ℕ)) =
-      y8 →
-  newEdge (0 : Fin (8 : ℕ)) =
-      a0 →
-  newEdge
-        (1 : Fin (8 : ℕ)) =
-      f1 →
-  newEdge
-        (2 :
-          Fin (8 : ℕ)) =
-      beta56 →
-  newEdge
-        (3 :
-          Fin (8 : ℕ)) =
-      f2 →
-  newEdge
-        (4 :
-          Fin
-            (8 : ℕ)) =
-      a1 →
-  newEdge
-        (5 :
-          Fin
-            (8 :
-              ℕ)) =
-      a3 →
-  newEdge
-        (6 :
-          Fin
-            (8 :
-              ℕ)) =
-      c0 →
-  newEdge
-        (7 :
-          Fin
-            (8 :
-              ℕ)) =
-      c1 →
-  Function.Injective
-      newVertex →
-  Function.Injective
-      newEdge →
-  (pc1 :
-      Fin
-        ((↑r7' :
-            ℕ) +
-          (1 :
-            ℕ))) →
-  let
-    pc1' :
-    Fin
-      (8 :
-        ℕ) :=
-    (⟨(↑pc1 :
-          ℕ),
+  newVertex (7 : Fin (9 : ℕ)) = y7 →
+  newVertex (8 : Fin (9 : ℕ)) = y8 →
+  newEdge (0 : Fin (8 : ℕ)) = a0 →
+  newEdge (1 : Fin (8 : ℕ)) = f1 →
+  newEdge (2 : Fin (8 : ℕ)) = beta56 →
+  newEdge (3 : Fin (8 : ℕ)) = f2 →
+  newEdge (4 : Fin (8 : ℕ)) = a1 →
+  newEdge (5 : Fin (8 : ℕ)) = a3 →
+  newEdge (6 : Fin (8 : ℕ)) = c0 →
+  newEdge (7 : Fin (8 : ℕ)) = c1 →
+  Function.Injective newVertex →
+  Function.Injective newEdge →
+  (pc1 : Fin ((↑r7' : ℕ) + (1 : ℕ))) →
+  let pc1' : Fin (8 : ℕ) := (⟨(↑pc1 : ℕ),
         by
         omega⟩ :
-      Fin
-        (8 :
-          ℕ));
-  G.ends
-        c1 =
-      s(y8,
-        S.vertex
-          (⟨(↑pc1' :
-                ℕ),
+      Fin (8 : ℕ));
+  G.ends c1 = s(y8, S.vertex (⟨(↑pc1' : ℕ),
               by
               omega⟩ :
-            Fin
-              (S.length +
-                (1 :
-                  ℕ)))) →
-  (tc0 :
-      Fin
-        (7 :
-          ℕ)) →
-  newVertex
-        (Fin.castLE
-          (by
+            Fin (S.length + (1 : ℕ)))) →
+  (tc0 : Fin (7 : ℕ)) →
+  newVertex (Fin.castLE (by
             omega)
           tc0) =
-      S.vertex
-        (⟨(↑pc' :
-              ℕ),
+      S.vertex (⟨(↑pc' : ℕ),
             by
             omega⟩ :
-          Fin
-            (S.length +
-              (1 :
-                ℕ))) →
-  (tc1 :
-      Fin
-        (8 :
-          ℕ)) →
-  newVertex
-        (Fin.castLE
-          (by
+          Fin (S.length + (1 : ℕ))) →
+  (tc1 : Fin (8 : ℕ)) →
+  newVertex (Fin.castLE (by
             omega)
           tc1) =
-      S.vertex
-        (⟨(↑pc1' :
-              ℕ),
+      S.vertex (⟨(↑pc1' : ℕ),
             by
             omega⟩ :
-          Fin
-            (S.length +
-              (1 :
-                ℕ))) →
-  TreeSequence
-    G
+          Fin (S.length + (1 : ℕ))) →
+  TreeSequence G
     e := by
   classical
   intro V E _ G e S hlen y0 y1 y2 y3 y4 y7 y8 a1 a3 b0 c0 c1 f1 f2 v1 v2 hf1ends' hf2ends' beta56
@@ -1452,13 +1246,11 @@ noncomputable abbrev helperS3810.{u_1, u_2} :
         rw [ne5, nv4, nv6]
         exact ha3ends
       · refine ⟨tc0, ?_⟩
-        change G.ends (newEdge 6) =
-          s(newVertex 7, newVertex (Fin.castLE (by omega) tc0))
+        change G.ends (newEdge 6) = s(newVertex 7, newVertex (Fin.castLE (by omega) tc0))
         rw [ne6, nv7]
         exact hc0ends.trans (congrArg (fun z ↦ s(y7, z)) htc0.symm)
       · refine ⟨tc1, ?_⟩
-        change G.ends (newEdge 7) =
-          s(newVertex 8, newVertex (Fin.castLE (by omega) tc1))
+        change G.ends (newEdge 7) = s(newVertex 8, newVertex (Fin.castLE (by omega) tc1))
         rw [ne7, nv8]
         exact hc1ends.trans (congrArg (fun z ↦ s(y8, z)) htc1.symm) }
 

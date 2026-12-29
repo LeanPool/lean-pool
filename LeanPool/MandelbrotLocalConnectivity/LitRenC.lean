@@ -56,12 +56,10 @@ private lemma positive_interval_simplyConnected {T : ℝ} (hT : 0 < T) :
 
 /-- **An arc outside the filled Julia set that is mapped into itself lands at the landing point of
 the ray `0`.** -/
-theorem arc_lands {Y : ℂ → ℂ → ℂ} (hY : RecordWire.Boe Y) {y b v : ℂ} (h0 : Gr y 0 = 0)
-    (hb : Tendsto (Crossing.rayG (fun w => Y w y) 0) (𝓝[>] 0) (𝓝 b))
-    {γ : ℝ → ℂ} {T q : ℝ} (hT : 0 < T) (hq : 2 ≤ q) (hc : ContinuousOn γ (Ioo 0 T))
-        (hpos : ∀ t ∈ Ioo 0 T, 0 < Gr y (γ t)) (hinv : ∀ t, 0 < t → q * t < T → f y (γ t) =
-        γ (q * t))
-    (hv : Tendsto γ (𝓝[>] 0) (𝓝 v)) : v = b := by
+theorem arc_lands {Y : ℂ → ℂ → ℂ} (hY : RecordWire.Boe Y) {y b v : ℂ} (h0 : Gr y 0 = 0) (hb :
+    Tendsto (Crossing.rayG (fun w => Y w y) 0) (𝓝[>] 0) (𝓝 b)) {γ : ℝ → ℂ} {T q : ℝ} (hT : 0 < T)
+    (hq : 2 ≤ q) (hc : ContinuousOn γ (Ioo 0 T)) (hpos : ∀ t ∈ Ioo 0 T, 0 < Gr y (γ t)) (hinv : ∀
+    t, 0 < t → q * t < T → f y (γ t) = γ (q * t)) (hv : Tendsto γ (𝓝[>] 0) (𝓝 v)) : v = b := by
   set B : ℂ → ℂ := fun w => Y w y with hB
   set D : Set ℂ := {w | 1 < ‖w‖} with hD
   have hDo : IsOpen D := isOpen_lt continuous_const continuous_norm
@@ -92,9 +90,8 @@ theorem arc_lands {Y : ℂ → ℂ → ℂ} (hY : RecordWire.Boe Y) {y b v : ℂ
     refine hBi a3 a5 ?_
     rw [a4, ← hinv t ht h1, ← a2]; exact hY.dyn _ y a1 (hgr _ a1)
   -- the logarithm
-  obtain ⟨ζ, hζ, hζe⟩ :=
-    Complex.exists_continuousOn_eqOn_exp_comp (positive_interval_simplyConnected hT) isOpen_Ioo hwc
-    (by
+  obtain ⟨ζ, hζ, hζe⟩ := Complex.exists_continuousOn_eqOn_exp_comp
+    (positive_interval_simplyConnected hT) isOpen_Ioo hwc (by
     rintro ⟨t, ht, h1⟩
     have h2 : 1 < ‖w t‖ := (hwD t ht).1
     rw [h1, norm_zero] at h2; linarith)

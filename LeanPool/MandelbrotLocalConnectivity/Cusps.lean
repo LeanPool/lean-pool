@@ -4815,16 +4815,12 @@ lemma spacing_b1 (hC : Cycle c n b) (hn : 2 ≤ n) {r' L : ℝ} (hr : Moduli n b
   nlinarith
 /-- The part of Proposition 2.6 before the limit, with a bound `L₀` on `L` that depends on `T`
 only. -/
-theorem prop_2_6_quant (hU : Uniformization) {T : ℝ} (hT : 1 ≤ T) :
-    ∃ L₀ : ℝ, 1 ≤ L₀ ∧ ∀ (c : ℂ) (n : ℕ) (b : ℕ → ℂ) (r' : ℝ), Cycle c n b → 2 ≤ n → Moduli n b r'
-        → ‖mult n b‖ ≤ 2 →
-      L₀ ≤ r' / ‖b 0‖ →
-      InjOn (fun z => z ^ 2 + c)^[n - 1] (ball (b 1) (T * ‖b 0‖ ^ 2)) ∧
-      HasDerivAt (fun z => z ^ 2 + c)^[n - 1] (mult n b / (2 * b 0)) (b 1) ∧
-      ∀ l, l + 2 ≤ n →
-        MapsTo (fun z => z ^ 2 + c)^[l] (ball (b 1) (T * ‖b 0‖ ^ 2))
-          (ball (b (l + 1)) (spacing (orb n b) (b (l + 1)) / 3)) ∧
-        Disjoint ((fun z => z ^ 2 + c)^[l] '' ball (b 1) (T * ‖b 0‖ ^ 2)) (ball 0 (T * ‖b 0‖)) := by
+theorem prop_2_6_quant (hU : Uniformization) {T : ℝ} (hT : 1 ≤ T) : ∃ L₀ : ℝ, 1 ≤ L₀ ∧ ∀ (c : ℂ)
+    (n : ℕ) (b : ℕ → ℂ) (r' : ℝ), Cycle c n b → 2 ≤ n → Moduli n b r' → ‖mult n b‖ ≤ 2 → L₀ ≤ r' /
+    ‖b 0‖ → InjOn (fun z => z ^ 2 + c)^[n - 1] (ball (b 1) (T * ‖b 0‖ ^ 2)) ∧ HasDerivAt (fun z =>
+    z ^ 2 + c)^[n - 1] (mult n b / (2 * b 0)) (b 1) ∧ ∀ l, l + 2 ≤ n → MapsTo (fun z => z ^ 2 +
+    c)^[l] (ball (b 1) (T * ‖b 0‖ ^ 2)) (ball (b (l + 1)) (spacing (orb n b) (b (l + 1)) / 3)) ∧
+    Disjoint ((fun z => z ^ 2 + c)^[l] '' ball (b 1) (T * ‖b 0‖ ^ 2)) (ball 0 (T * ‖b 0‖)) := by
   obtain ⟨C₂, hC2, H⟩ := lemma_2_4_b hU
   have hu := u₀_pos hU
   have hu1 := u₀_le hU
@@ -4833,8 +4829,7 @@ theorem prop_2_6_quant (hU : Uniformization) {T : ℝ} (hT : 1 ≤ T) :
   have hQ0 : 0 < Q := by positivity
   -- the choice of `L₀`
   have hev : ∀ᶠ L : ℝ in atTop, Q / L ≤ u₀ / 2 ∧ 8 * (Q / L) * (Real.log 2 + 3 * Real.log L + 3 *
-      C₂) ≤ 1 / 8 ∧
-      2 * T + 2 ≤ L := by
+      C₂) ≤ 1 / 8 ∧ 2 * T + 2 ≤ L := by
     have c1 : Tendsto (fun L : ℝ => Q / L) atTop (𝓝 0) := tendsto_const_nhds.div_atTop tendsto_id
     have c2 : Tendsto (fun L : ℝ => Real.log L / L) atTop (𝓝 0) :=
         Real.isLittleO_log_id_atTop.tendsto_div_nhds_zero
@@ -4843,8 +4838,7 @@ theorem prop_2_6_quant (hU : Uniformization) {T : ℝ} (hT : 1 ≤ T) :
       have := ((c1.const_mul 8).mul_const (Real.log 2 + 3 * C₂)).add (c2.const_mul (24 * Q))
       simpa using this
     filter_upwards [c1.eventually_lt_const (half_pos hu), c3.eventually_lt_const (by norm_num : (0
-        : ℝ) < 1 / 8),
-      eventually_ge_atTop (2 * T + 2)] with L h1 h2 h3
+      : ℝ) < 1 / 8), eventually_ge_atTop (2 * T + 2)] with L h1 h2 h3
     refine ⟨h1.le, le_trans (le_of_eq ?_) h2.le, h3⟩
     ring
   obtain ⟨L₀, hL₀⟩ := eventually_atTop.1 hev
@@ -4869,8 +4863,7 @@ theorem prop_2_6_quant (hU : Uniformization) {T : ℝ} (hT : 1 ≤ T) :
   set κs : ℕ → ℝ := fun i => cost B (pre c (B ∪ {c})) (b i) with hκs
   set κ : ℕ → ℝ := fun i => cost B (B ∪ {c}) (b i) with hκ
   have s0 : ∀ i, 0 ≤ κs i ∧ 0 ≤ κ i := fun i => ⟨cost_nonneg hU hBf hBn (pre_finite c hAd.fin')
-      hAd.subset_pre (hAd.cycle i),
-    cost_nonneg hU hBf hBn hAd.fin' subset_union_left (hAd.cycle i)⟩
+    hAd.subset_pre (hAd.cycle i), cost_nonneg hU hBf hBn hAd.fin' subset_union_left (hAd.cycle i)⟩
   set K := Real.log 2 + Real.log L + 2 * C₂ with hK
   have hsS : ∀ m, m + 1 ≤ n → ∑ j ∈ Finset.range m, κs (1 + j) ≤ K := fun m hm => by
     have h1 : ∑ j ∈ Finset.range m, κs (1 + j) = ∑ i ∈ Finset.Ico 1 (m + 1), κs i := by
@@ -4922,8 +4915,7 @@ theorem prop_2_6_quant (hU : Uniformization) {T : ℝ} (hT : 1 ≤ T) :
     intro l hl
     refine chain hU hC hb hAd hpr' 1 hρ hρ1 hrc1 l (fun m hm => ?_) fun m hm => ?_
     · have h1 : κs (1 + m) ≤ K := (Finset.single_le_sum (f := fun j => κs (1 + j))
-        (fun j _ => (s0 _).1)
-        (Finset.self_mem_range_succ m)).trans (hsS (m + 1) (by omega))
+        (fun j _ => (s0 _).1) (Finset.self_mem_range_succ m)).trans (hsS (m + 1) (by omega))
       have h2 : κ (1 + m + 1) ≤ 2 * Real.log L + C₂ := (Finset.single_le_sum (f :=
           fun j => κ (1 + j + 1))
         (fun j _ => (s0 _).2) (Finset.self_mem_range_succ m)).trans (hsκ (m + 1) (by omega))
@@ -4933,8 +4925,7 @@ theorem prop_2_6_quant (hU : Uniformization) {T : ℝ} (hT : 1 ≤ T) :
       linarith
     · refine le_trans ?_ hrcρ
       change rc * Real.exp (∑ j ∈ Finset.range m, (κs (1 + j) - κ (1 + j + 1)) + A₁ ρ * ∑ j ∈
-          Finset.range m,
-        (κs (1 + j) + κ (1 + j + 1)) + (1 + A₁ ρ) * κs (1 + m)) ≤ _
+        Finset.range m, (κs (1 + j) + κ (1 + j + 1)) + (1 + A₁ ρ) * κs (1 + m)) ≤ _
       refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_) hrc0.le
       have h1 := hsS (m + 1) (by omega)
       rw [Finset.sum_range_succ] at h1
@@ -4995,9 +4986,8 @@ theorem prop_2_6_quant (hU : Uniformization) {T : ℝ} (hT : 1 ≤ T) :
     rw [hφ1 z (hsub hz)] at h1
     rw [hφ1 w (hsub hw)] at h2
     rw [h1, h2] at hzw
-    have h3 := HS.inj (hφm z hz) (hφm w hw)
-      ((hub _).1 (himg _ (by omega) ζ Er HS _ (hφm z hz)) (himg _ (by omega) ζ Er HS _ (hφm w hw))
-          hzw)
+    have h3 := HS.inj (hφm z hz) (hφm w hw) ((hub _).1 (himg _ (by omega) ζ Er HS _ (hφm z hz))
+      (himg _ (by omega) ζ Er HS _ (hφm w hw)) hzw)
     rw [← hφ1 z (hsub hz), h3, hφ1 w (hsub hw)]
   · have h1 := (hasDerivAt_iterate_cycle hC 1 (n - 1)).1
     refine h1.congr_deriv ?_

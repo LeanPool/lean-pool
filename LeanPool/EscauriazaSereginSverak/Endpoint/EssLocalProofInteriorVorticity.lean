@@ -87,10 +87,10 @@ theorem essLocal_regularCompact_velocityBound
   by_cases hKempty : K = ∅
   · refine ⟨0, le_rfl, ?_⟩
     simp [hKempty]
-  · have hKne : K.Nonempty := Set.nonempty_iff_ne_empty.mpr hKempty
+  · have hKne : K.Nonempty := Set.ne_empty_iff_nonempty.mp hKempty
     let Index := {z : ParabolicPoint // z ∈ K}
     choose N hNopen hzN hNsub M hM hbound using
-      fun z : Index => essLocal_regularPoint_velocityBound (hKreg z.2)
+      fun z : Index => essLocal_regularPoint_velocityBound (hKreg z.property)
     have hcover : K ⊆ ⋃ z : Index, N z := by
       intro z hz
       exact Set.mem_iUnion.mpr ⟨⟨z, hz⟩, hzN ⟨z, hz⟩⟩

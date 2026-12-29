@@ -2734,64 +2734,43 @@ within their blocks, there are common cut cells of total length at most `ρ |R|`
 absolute near-band sums over the uses below no cut cell obey `eq:near-band`, with the stack
 energies `E_a, E_b` of the configurations of each side (paid with the number of configurations of
 the other side) and the hull mass `|K_a| |K_b| M_u |R|` of the indices `(m, k_a, k_b)`. -/
-theorem near_band_stacksM (κ : LocalKernelClass) {q : ℝ} (hq2 : 2 < q) (hq3 : q < 3) :
-    ∃ Cq : ℝ, 0 ≤ Cq ∧ ∀ {c₀ : ℕ} (A : ActiveSetup κ c₀) (bf : A.BasicFamilies) (fp :
-        bf.FamParams) (K Nd : ℕ),
-      A.DepthWin Nd → 1 ≤ K → A.AncClosed →
-      ∀ {M : Type*} (Ms : Finset M) (U : M → Finset (ℤ × ℤ)) (bs : M → ℤ),
-      (∀ m ∈ Ms, U m ⊆ A.cells) → (∀ m ∈ Ms, ∀ c ∈ U m, bs m ≤ c.1 ∧ c.1 < bs m + K) →
-      ∀ {Ka Kb : Type} [Fintype Ka] [Fintype Kb] {ι κ' β : Type}
-        (u : M → Finset β) {a b c : Fin 4}, a ≠ b → a ≠ c → b ≠ c →
-      ∀ (F : M → Fin 4 → ColumnL2 (bf.Lab ⊕ Fin fp.Mc)) (Y : M → β → ColumnL2 (bf.Lab ⊕ Fin fp.Mc))
-        (va : M → ℤ × ℤ → β → ColumnL2 (bf.Lab ⊕ Fin fp.Mc)) (vb : M → ℤ × ℤ → ColumnL2 (bf.Lab ⊕
-            Fin fp.Mc))
-        (actA : Ka → ℤ × ℤ → Prop) (selA : Ka → ℤ × ℤ → ι)
-        (valA : M → Ka → ι → β → ColumnL2 (bf.Lab ⊕ Fin fp.Mc))
-        (actB : Kb → ℤ × ℤ → Prop) (selB : Kb → ℤ × ℤ → κ')
-        (valB : M → Kb → κ' → ColumnL2 (bf.Lab ⊕ Fin fp.Mc)),
-      (∀ m ∈ Ms, ∀ I ∈ U m, ∀ p ∈ u m, columnL2Restriction (dyadicGridCell A.G I.1 I.2)
-        (dyadicGridCell_measurable A.G I.1 I.2) (va m I p) =
-          ∑ k ∈ Finset.univ.filter (fun k => actA k I), columnL2Restriction
-            (dyadicGridCell A.G I.1 I.2) (dyadicGridCell_measurable A.G I.1 I.2)
-              (valA m k (selA k I) p)) →
-      (∀ m ∈ Ms, ∀ I ∈ U m, columnL2Restriction (dyadicGridCell A.G I.1 I.2)
-        (dyadicGridCell_measurable A.G I.1 I.2) (vb m I) =
-          ∑ k ∈ Finset.univ.filter (fun k => actB k I), columnL2Restriction
-            (dyadicGridCell A.G I.1 I.2) (dyadicGridCell_measurable A.G I.1 I.2)
-              (valB m k (selB k I))) →
-      ∀ {Ea Eb ρ Mu : ℝ}, 0 ≤ Ea → 0 ≤ Eb → 0 ≤ Mu → 0 < ρ → ρ < 1 →
-      ∑ m ∈ Ms, ∑ k, ∑ i ∈ ((U m).filter (actA k)).image (selA k), ∑ p ∈ u m,
-        ‖gluedStack A.G ((U m).filter (actA k)) (selA k) (fun i => valA m k i p) i‖ ^ 2 ≤
-          Ea * dyadicGridLength A.G A.R.1 →
-      ∑ m ∈ Ms, ∑ k, ∑ i ∈ ((U m).filter (actB k)).image (selB k),
-        ‖gluedStack A.G ((U m).filter (actB k)) (selB k) (valB m k) i‖ ^ 2 ≤
-          Eb * dyadicGridLength A.G A.R.1 →
-      (∀ y, ∑ m ∈ Ms, ((U m).filter fun c => y ∈ dyadicGridCell A.G c.1 c.2).card ≤ Mu) →
-      ∀ {Bc Bd : ℝ}, 0 ≤ Bc → 0 ≤ Bd →
-      (∀ m ∈ Ms, ∀ c' ∈ U m, ∀ d ∈ A.cells,
-        dyadicGridCell A.G c'.1 c'.2 ⊆ dyadicGridCell A.G d.1 d.2 → bs m ≤ d.1 →
-        dyadicEnergyAverage A.G
-          (fun r => ENNReal.ofReal (∑ p ∈ u m, ‖augPhys (Y m p) r‖ ^ 2)) d ≤
-            ENNReal.ofReal (Bc ^ 2)) →
-      (∀ m ∈ Ms, ∀ j, j ≠ a → j ≠ b → j ≠ c → ∀ c' ∈ U m, ∀ d ∈ A.cells,
-        dyadicGridCell A.G c'.1 c'.2 ⊆ dyadicGridCell A.G d.1 d.2 → bs m ≤ d.1 →
-        dyadicEnergyAverage A.G (fun r => ‖augPhys (F m j) r‖ₑ ^ 2) d ≤
-          ENNReal.ofReal (Bd ^ 2)) →
-      ∃ C : Finset (ℤ × ℤ), C ⊆ A.cells ∧
-        dyadicRootLength A.G (maximalDyadicCells A.G C) ≤ ρ * dyadicGridLength A.G A.R.1 ∧
-        7 * ∑ m ∈ Ms, ∑ I ∈ (U m).filter (fun I => ¬ ∃ e ∈ C,
-            dyadicGridCell A.G I.1 I.2 ⊆ dyadicGridCell A.G e.1 e.2),
-          ‖(dyadicGridLength A.G I.1 : ℂ) * ∑ p ∈ u m,
-            fp.Λc I (Function.update (Function.update (Function.update (F m) a
-              (va m I p)) b (vb m I)) c (Y m p))‖ₑ ≤
-          8 * ENNReal.ofReal (Cq * (1 + finiteDepthConstant κ q Nd) *
-            (1 + Real.log ((K : ℝ) + 2)) * ((K : ℝ) + 2) ^ (2 * (q - 2) / (q - 1)) *
-              (64 * Bc * Bd)) *
-            ((ENNReal.ofReal (hullCutConstant (ρ / 2) * (Fintype.card Kb * Ea) *
-                (1 + Real.log (2 + Fintype.card Ka * Fintype.card Kb * Mu))) *
-              ENNReal.ofReal (hullCutConstant (ρ / 2) * (Fintype.card Ka * Eb) *
-                (1 + Real.log (2 + Fintype.card Ka * Fintype.card Kb * Mu)))) ^
-                (1 / 2 : ℝ) * ENNReal.ofReal (dyadicGridLength A.G A.R.1)) := by
+theorem near_band_stacksM (κ : LocalKernelClass) {q : ℝ} (hq2 : 2 < q) (hq3 : q < 3) : ∃ Cq : ℝ, 0
+    ≤ Cq ∧ ∀ {c₀ : ℕ} (A : ActiveSetup κ c₀) (bf : A.BasicFamilies) (fp : bf.FamParams) (K Nd :
+    ℕ), A.DepthWin Nd → 1 ≤ K → A.AncClosed → ∀ {M : Type*} (Ms : Finset M) (U : M → Finset (ℤ ×
+    ℤ)) (bs : M → ℤ), (∀ m ∈ Ms, U m ⊆ A.cells) → (∀ m ∈ Ms, ∀ c ∈ U m, bs m ≤ c.1 ∧ c.1 < bs m +
+    K) → ∀ {Ka Kb : Type} [Fintype Ka] [Fintype Kb] {ι κ' β : Type} (u : M → Finset β) {a b c :
+    Fin 4}, a ≠ b → a ≠ c → b ≠ c → ∀ (F : M → Fin 4 → ColumnL2 (bf.Lab ⊕ Fin fp.Mc)) (Y : M → β →
+    ColumnL2 (bf.Lab ⊕ Fin fp.Mc)) (va : M → ℤ × ℤ → β → ColumnL2 (bf.Lab ⊕ Fin fp.Mc)) (vb : M →
+    ℤ × ℤ → ColumnL2 (bf.Lab ⊕ Fin fp.Mc)) (actA : Ka → ℤ × ℤ → Prop) (selA : Ka → ℤ × ℤ → ι)
+    (valA : M → Ka → ι → β → ColumnL2 (bf.Lab ⊕ Fin fp.Mc)) (actB : Kb → ℤ × ℤ → Prop) (selB : Kb
+    → ℤ × ℤ → κ') (valB : M → Kb → κ' → ColumnL2 (bf.Lab ⊕ Fin fp.Mc)), (∀ m ∈ Ms, ∀ I ∈ U m, ∀ p
+    ∈ u m, columnL2Restriction (dyadicGridCell A.G I.1 I.2) (dyadicGridCell_measurable A.G I.1
+    I.2) (va m I p) = ∑ k ∈ Finset.univ.filter (fun k => actA k I), columnL2Restriction
+    (dyadicGridCell A.G I.1 I.2) (dyadicGridCell_measurable A.G I.1 I.2) (valA m k (selA k I) p))
+    → (∀ m ∈ Ms, ∀ I ∈ U m, columnL2Restriction (dyadicGridCell A.G I.1 I.2)
+    (dyadicGridCell_measurable A.G I.1 I.2) (vb m I) = ∑ k ∈ Finset.univ.filter (fun k => actB k
+    I), columnL2Restriction (dyadicGridCell A.G I.1 I.2) (dyadicGridCell_measurable A.G I.1 I.2)
+    (valB m k (selB k I))) → ∀ {Ea Eb ρ Mu : ℝ}, 0 ≤ Ea → 0 ≤ Eb → 0 ≤ Mu → 0 < ρ → ρ < 1 → ∑ m ∈
+    Ms, ∑ k, ∑ i ∈ ((U m).filter (actA k)).image (selA k), ∑ p ∈ u m, ‖gluedStack A.G ((U
+    m).filter (actA k)) (selA k) (fun i => valA m k i p) i‖ ^ 2 ≤ Ea * dyadicGridLength A.G A.R.1
+    → ∑ m ∈ Ms, ∑ k, ∑ i ∈ ((U m).filter (actB k)).image (selB k), ‖gluedStack A.G ((U m).filter
+    (actB k)) (selB k) (valB m k) i‖ ^ 2 ≤ Eb * dyadicGridLength A.G A.R.1 → (∀ y, ∑ m ∈ Ms, ((U
+    m).filter fun c => y ∈ dyadicGridCell A.G c.1 c.2).card ≤ Mu) → ∀ {Bc Bd : ℝ}, 0 ≤ Bc → 0 ≤ Bd
+    → (∀ m ∈ Ms, ∀ c' ∈ U m, ∀ d ∈ A.cells, dyadicGridCell A.G c'.1 c'.2 ⊆ dyadicGridCell A.G d.1
+    d.2 → bs m ≤ d.1 → dyadicEnergyAverage A.G (fun r => ENNReal.ofReal (∑ p ∈ u m, ‖augPhys (Y m
+    p) r‖ ^ 2)) d ≤ ENNReal.ofReal (Bc ^ 2)) → (∀ m ∈ Ms, ∀ j, j ≠ a → j ≠ b → j ≠ c → ∀ c' ∈ U m,
+    ∀ d ∈ A.cells, dyadicGridCell A.G c'.1 c'.2 ⊆ dyadicGridCell A.G d.1 d.2 → bs m ≤ d.1 →
+    dyadicEnergyAverage A.G (fun r => ‖augPhys (F m j) r‖ₑ ^ 2) d ≤ ENNReal.ofReal (Bd ^ 2)) → ∃ C
+    : Finset (ℤ × ℤ), C ⊆ A.cells ∧ dyadicRootLength A.G (maximalDyadicCells A.G C) ≤ ρ *
+    dyadicGridLength A.G A.R.1 ∧ 7 * ∑ m ∈ Ms, ∑ I ∈ (U m).filter (fun I => ¬ ∃ e ∈ C,
+    dyadicGridCell A.G I.1 I.2 ⊆ dyadicGridCell A.G e.1 e.2), ‖(dyadicGridLength A.G I.1 : ℂ) * ∑
+    p ∈ u m, fp.Λc I (Function.update (Function.update (Function.update (F m) a (va m I p)) b (vb
+    m I)) c (Y m p))‖ₑ ≤ 8 * ENNReal.ofReal (Cq * (1 + finiteDepthConstant κ q Nd) * (1 + Real.log
+    ((K : ℝ) + 2)) * ((K : ℝ) + 2) ^ (2 * (q - 2) / (q - 1)) * (64 * Bc * Bd)) * ((ENNReal.ofReal
+    (hullCutConstant (ρ / 2) * (Fintype.card Kb * Ea) * (1 + Real.log (2 + Fintype.card Ka *
+    Fintype.card Kb * Mu))) * ENNReal.ofReal (hullCutConstant (ρ / 2) * (Fintype.card Ka * Eb) *
+    (1 + Real.log (2 + Fintype.card Ka * Fintype.card Kb * Mu)))) ^ (1 / 2 : ℝ) * ENNReal.ofReal
+    (dyadicGridLength A.G A.R.1)) := by
   obtain ⟨Cq, hCq, hnc⟩ := near_band_cutM κ hq2 hq3
   refine ⟨Cq, hCq, ?_⟩
   intro c₀ A bf fp K Nd hKN hK hanc M Ms U bs hUc hUb Ka Kb _ _ ι κ' β u a b c hab hac hbc F Y va vb
@@ -2829,19 +2808,17 @@ theorem near_band_stacksM (κ : LocalKernelClass) {q : ℝ} (hq2 : 2 < q) (hq3 :
       _ ≤ _ := mul_le_mul_of_nonneg_left h1 (by positivity)
   have! hXe' : ∑ n ∈ Ns, ∑ i ∈ (U' n).image (selA n.2.1), ∑ p ∈ u n.1, ‖X n i p‖ ^ 2 ≤
       (Fintype.card Kb * Ea) * dyadicGridLength A.G A.R.1 := by
-    have! hn : ∀ n ∈ Ns, ∑ i ∈ (U' n).image (selA n.2.1), ∑ p ∈ u n.1, ‖X n i p‖ ^ 2 ≤
-        ∑ i ∈ ((U n.1).filter (actA n.2.1)).image (selA n.2.1), ∑ p ∈ u n.1,
-          ‖gluedStack A.G ((U n.1).filter (actA n.2.1)) (selA n.2.1)
-            (fun i => valA n.1 n.2.1 i p) i‖ ^ 2 := by
+    have! hn : ∀ n ∈ Ns, ∑ i ∈ (U' n).image (selA n.2.1), ∑ p ∈ u n.1, ‖X n i p‖ ^ 2 ≤ ∑ i ∈ ((U
+        n.1).filter (actA n.2.1)).image (selA n.2.1), ∑ p ∈ u n.1, ‖gluedStack A.G ((U n.1).filter
+        (actA n.2.1)) (selA n.2.1) (fun i => valA n.1 n.2.1 i p) i‖ ^ 2 := by
       intro n _
       refine (Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun p _ =>
         gluedStack_norm_sq_mono A.G (hU'A n) _ _ i).trans ?_
       exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.image_subset_image (hU'A n))
         fun i _ _ => Finset.sum_nonneg fun p _ => by positivity
     refine (Finset.sum_le_sum hn).trans ?_
-    calc _ = Fintype.card Kb * ∑ m ∈ Ms, ∑ k, ∑ i ∈ ((U m).filter (actA k)).image (selA k),
-          ∑ p ∈ u m, ‖gluedStack A.G ((U m).filter (actA k)) (selA k)
-            (fun i => valA m k i p) i‖ ^ 2 := by
+    calc _ = Fintype.card Kb * ∑ m ∈ Ms, ∑ k, ∑ i ∈ ((U m).filter (actA k)).image (selA k), ∑ p ∈
+        u m, ‖gluedStack A.G ((U m).filter (actA k)) (selA k) (fun i => valA m k i p) i‖ ^ 2 := by
           simp only [Ns, Finset.sum_product, Finset.sum_const, Finset.card_univ, nsmul_eq_mul,
             Finset.mul_sum]
       _ ≤ Fintype.card Kb * (Ea * dyadicGridLength A.G A.R.1) :=
@@ -2865,14 +2842,13 @@ theorem near_band_stacksM (κ : LocalKernelClass) {q : ℝ} (hq2 : 2 < q) (hq3 :
       _ ≤ Fintype.card Ka * (Eb * dyadicGridLength A.G A.R.1) :=
           mul_le_mul_of_nonneg_left hWe (by positivity)
       _ = _ := by ring
-  obtain ⟨C, hCS, hClen, hb⟩ := hnc A bf fp K Nd hKN hK hanc Ns U' (fun n => bs n.1)
-    (fun n hn => (hU'U n).trans (hUc n.1 (Finset.mem_product.mp hn).1))
-    (fun n hn I hI => hUb n.1 (Finset.mem_product.mp hn).1 I (hU'U n hI))
-    (fun n => (U' n).image (selA n.2.1)) (fun n => (U' n).image (selB n.2.2))
-    (fun n => u n.1) hab hac hbc (fun n => F n.1) X W (fun n => Y n.1) (by positivity)
-    (by positivity) (by positivity) hρ hρ1 hXe' hWe' hMu' hBc hBd
-    (fun n hn c' hc' d hd h1 h2 => hYb n.1 (Finset.mem_product.mp hn).1 c' (hU'U n hc') d hd h1 h2)
-    (fun n hn j h1 h2 h3 c' hc' d hd h4 h5 =>
+  obtain ⟨C, hCS, hClen, hb⟩ := hnc A bf fp K Nd hKN hK hanc Ns U' (fun n => bs n.1) (fun n hn =>
+    (hU'U n).trans (hUc n.1 (Finset.mem_product.mp hn).1)) (fun n hn I hI => hUb n.1
+    (Finset.mem_product.mp hn).1 I (hU'U n hI)) (fun n => (U' n).image (selA n.2.1)) (fun n => (U'
+    n).image (selB n.2.2)) (fun n => u n.1) hab hac hbc (fun n => F n.1) X W (fun n => Y n.1) (by
+    positivity) (by positivity) (by positivity) hρ hρ1 hXe' hWe' hMu' hBc hBd (fun n hn c' hc' d
+    hd h1 h2 => hYb n.1 (Finset.mem_product.mp hn).1 c' (hU'U n hc') d hd h1 h2) (fun n hn j h1 h2
+    h3 c' hc' d hd h4 h5 =>
       hFb n.1 (Finset.mem_product.mp hn).1 j h1 h2 h3 c' (hU'U n hc') d hd h4 h5)
     (fun n => selA n.2.1) (fun n => selB n.2.2)
     (fun n _ I hI => Finset.mem_image_of_mem _ hI) (fun n _ I hI => Finset.mem_image_of_mem _ hI)
@@ -2883,53 +2859,45 @@ theorem near_band_stacksM (κ : LocalKernelClass) {q : ℝ} (hq2 : 2 < q) (hq3 :
     ‖(dyadicGridLength A.G I.1 : ℂ) * ∑ p ∈ u n.1, fp.Λc I (Function.update (Function.update
       (Function.update (F n.1) a (X n (selA n.2.1 I) p)) b (W n (selB n.2.2 I))) c (Y n.1 p))‖ₑ
   have! hre : ∀ (x : Fin 4 → ColumnL2 (bf.Lab ⊕ Fin fp.Mc)) (v₁ v₂ v₃ : ColumnL2 (bf.Lab ⊕ Fin
-      fp.Mc)),
-      Function.update (Function.update (Function.update x a v₁) b v₂) c v₃ =
+      fp.Mc)), Function.update (Function.update (Function.update x a v₁) b v₂) c v₃ =
         Function.update (Function.update (Function.update x c v₃) a v₁) b v₂ := by
     intro x v₁ v₂ v₃
     rw [Function.update_comm hbc, Function.update_comm hac]
-  have! hcell : ∀ m ∈ Ms, ∀ I ∈ U m,
-      ‖(dyadicGridLength A.G I.1 : ℂ) * ∑ p ∈ u m, fp.Λc I (Function.update (Function.update
-        (Function.update (F m) a (va m I p)) b (vb m I)) c (Y m p))‖ₑ ≤
-      ∑ ka, ∑ kb, if actA ka I ∧ actB kb I then T (m, ka, kb) I else 0 := by
+  have! hcell : ∀ m ∈ Ms, ∀ I ∈ U m, ‖(dyadicGridLength A.G I.1 : ℂ) * ∑ p ∈ u m, fp.Λc I
+      (Function.update (Function.update (Function.update (F m) a (va m I p)) b (vb m I)) c (Y m
+      p))‖ₑ ≤ ∑ ka, ∑ kb, if actA ka I ∧ actB kb I then T (m, ka, kb) I else 0 := by
     intro m hm I hI
-    have! hexp : ∀ p ∈ u m, fp.Λc I (Function.update (Function.update
-        (Function.update (F m) a (va m I p)) b (vb m I)) c (Y m p)) =
-        ∑ ka ∈ Finset.univ.filter (fun k => actA k I),
-          ∑ kb ∈ Finset.univ.filter (fun k => actB k I),
-            fp.Λc I (Function.update (Function.update (Function.update (F m) a
-              (X (m, ka, kb) (selA ka I) p)) b (W (m, ka, kb) (selB kb I))) c (Y m p)) := by
+    have! hexp : ∀ p ∈ u m, fp.Λc I (Function.update (Function.update (Function.update (F m) a (va
+        m I p)) b (vb m I)) c (Y m p)) = ∑ ka ∈ Finset.univ.filter (fun k => actA k I), ∑ kb ∈
+        Finset.univ.filter (fun k => actB k I), fp.Λc I (Function.update (Function.update
+        (Function.update (F m) a (X (m, ka, kb) (selA ka I) p)) b (W (m, ka, kb) (selB kb I))) c
+        (Y m p)) := by
       intro p hp
       rw [hre]
       simp_rw [hre]
       have! hmem : ∀ ka kb, actA ka I → actB kb I → I ∈ U' (m, ka, kb) := fun ka kb h1 h2 =>
         Finset.mem_filter.mpr ⟨hI, h1, h2⟩
-      exact fp.Λc_stacks_expandM hab _ (va m I p) (vb m I) _ _
-        (fun k => valA m k (selA k I) p) (fun k => valB m k (selB k I))
-        (fun ka kb => X (m, ka, kb) (selA ka I) p) (fun ka kb => W (m, ka, kb) (selB kb I))
-        (fun ka hka kb hkb => gluedStack_restrict A.G (selA ka) _
-          (hmem ka kb (Finset.mem_filter.mp hka).2 (Finset.mem_filter.mp hkb).2))
-        (fun ka hka kb hkb => gluedStack_restrict A.G (selB kb) _
-          (hmem ka kb (Finset.mem_filter.mp hka).2 (Finset.mem_filter.mp hkb).2))
-        (hrepA m hm I hI p hp) (hrepB m hm I hI)
+      exact fp.Λc_stacks_expandM hab _ (va m I p) (vb m I) _ _ (fun k => valA m k (selA k I) p)
+        (fun k => valB m k (selB k I)) (fun ka kb => X (m, ka, kb) (selA ka I) p) (fun ka kb => W
+        (m, ka, kb) (selB kb I)) (fun ka hka kb hkb => gluedStack_restrict A.G (selA ka) _ (hmem
+        ka kb (Finset.mem_filter.mp hka).2 (Finset.mem_filter.mp hkb).2)) (fun ka hka kb hkb =>
+        gluedStack_restrict A.G (selB kb) _ (hmem ka kb (Finset.mem_filter.mp hka).2
+        (Finset.mem_filter.mp hkb).2)) (hrepA m hm I hI p hp) (hrepB m hm I hI)
     set! f : Ka → Kb → β → ℂ := fun ka kb p => fp.Λc I (Function.update (Function.update
       (Function.update (F m) a (X (m, ka, kb) (selA ka I) p)) b (W (m, ka, kb) (selB kb I))) c
         (Y m p))
     rw [Finset.sum_congr rfl hexp]
-    calc ‖(dyadicGridLength A.G I.1 : ℂ) * ∑ p ∈ u m,
-          ∑ ka ∈ Finset.univ.filter (fun k => actA k I),
-            ∑ kb ∈ Finset.univ.filter (fun k => actB k I), f ka kb p‖ₑ
-        = ‖∑ ka ∈ Finset.univ.filter (fun k => actA k I),
-            ∑ kb ∈ Finset.univ.filter (fun k => actB k I),
-              (dyadicGridLength A.G I.1 : ℂ) * ∑ p ∈ u m, f ka kb p‖ₑ := by
+    calc ‖(dyadicGridLength A.G I.1 : ℂ) * ∑ p ∈ u m, ∑ ka ∈ Finset.univ.filter (fun k => actA k
+        I), ∑ kb ∈ Finset.univ.filter (fun k => actB k I), f ka kb p‖ₑ = ‖∑ ka ∈
+        Finset.univ.filter (fun k => actA k I), ∑ kb ∈ Finset.univ.filter (fun k => actB k I),
+        (dyadicGridLength A.G I.1 : ℂ) * ∑ p ∈ u m, f ka kb p‖ₑ := by
           rw [Finset.sum_comm, Finset.mul_sum]
           congr 1
           refine Finset.sum_congr rfl fun ka _ => ?_
           rw [Finset.sum_comm, Finset.mul_sum]
-      _ ≤ ∑ ka ∈ Finset.univ.filter (fun k => actA k I),
-            ∑ kb ∈ Finset.univ.filter (fun k => actB k I),
-              ‖(dyadicGridLength A.G I.1 : ℂ) * ∑ p ∈ u m, f ka kb p‖ₑ :=
-          (eNorm_sum_le _ _).trans (Finset.sum_le_sum fun ka _ => eNorm_sum_le _ _)
+      _ ≤ ∑ ka ∈ Finset.univ.filter (fun k => actA k I), ∑ kb ∈ Finset.univ.filter (fun k => actB
+          k I), ‖(dyadicGridLength A.G I.1 : ℂ) * ∑ p ∈ u m, f ka kb p‖ₑ := (eNorm_sum_le _
+          _).trans (Finset.sum_le_sum fun ka _ => eNorm_sum_le _ _)
       _ = ∑ ka, ∑ kb, if actA ka I ∧ actB kb I then T (m, ka, kb) I else 0 := by
           rw [Finset.sum_filter]
           refine Finset.sum_congr rfl fun ka _ => ?_

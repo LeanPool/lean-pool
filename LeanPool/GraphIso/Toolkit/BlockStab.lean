@@ -251,33 +251,24 @@ private theorem block_transversal_length {N t : ℕ} {w : WinData} {bs : List (L
 of base positions (the blocks of the window `w`) permuted by `G = ⟨gs⟩` and `t < |bs|`, the
 result is the preimage of the setwise stabilizer of block `t` under the base action, given by
 generators, together with at most `|bs|` coset representatives covering `G`. -/
-theorem RunsWithin.blockStabProg (hO : MeetsContractOn DV blockStabOps X.O)
-    (hPre : ∀ op x, blockStabOps op → GroupPre DV op x → X.Pre op x)
-    {n N : ℕ} {w : WinData} {bs : List (List ℕ)} {gs : GensData} {t : ℕ}
-    (hG : IsInvariant (GensData.denote N gs) (baseSet n N)) (hw : w.Valid N)
-    (hwb : ∀ i ∈ w.1, n ≤ i) (hbs : IsBlockList w bs)
-    (hGb : PermutesBlocks (GensData.denote N gs) bs) (hgs : GensData.AllValid N gs)
-    (ht : t < bs.length) {Bge Bst Btr Bgt : ℕ}
-    (hBge : X.B.call GroupOp.generate (N + bs.length, extendGens N bs gs)
-      (extGroup X.O N bs gs) ≤ Bge)
-    (hBst : X.B.call GroupOp.stabilizer (extGroup X.O N bs gs, N + t)
-      (bsStab X.O N bs gs t) ≤ Bst)
-    (hBtr : X.B.call GroupOp.orbitTransversal (extGroup X.O N bs gs, N + t)
-      (bsTrans X.O N bs gs t) ≤ Btr)
-    (hBgt : X.B.call GroupOp.generate (N, (bsStab X.O N bs gs t).2.1.map (PermData.truncTo N))
-      (blockStabModel X.O N bs gs t).1 ≤ Bgt) :
-    RunsWithin X body (Toolkit.blockStabProg N gs bs t) (blockStabModel X.O N bs gs t)
-        (blockStabCost N bs.flatten.length bs.length gs.length
-          (bsStab X.O N bs gs t).2.1.length (bsTrans X.O N bs gs t).length Bge Bst Btr Bgt) ∧
-      (blockStabModel X.O N bs gs t).1.1 = N ∧
-      GroupValid DV N (blockStabModel X.O N bs gs t).1.2.1
-        (blockStabModel X.O N bs gs t).1.2.2 ∧
-      GensData.denote N (blockStabModel X.O N bs gs t).1.2.1 =
-        (Recursion.blockStab (baseHom (GensData.denote N gs) n hG)
-          (baseBlockSet n N bs[t])).map (GensData.denote N gs).subtype ∧
-      (∀ r ∈ (blockStabModel X.O N bs gs t).2, PermData.Valid N r) ∧
-      IsLeftCover (GensData.denote N gs) (GensData.denote N (blockStabModel X.O N bs gs t).1.2.1)
-        (fun i : Fin (blockStabModel X.O N bs gs t).2.length =>
+theorem RunsWithin.blockStabProg (hO : MeetsContractOn DV blockStabOps X.O) (hPre : ∀ op x,
+    blockStabOps op → GroupPre DV op x → X.Pre op x) {n N : ℕ} {w : WinData} {bs : List (List ℕ)}
+    {gs : GensData} {t : ℕ} (hG : IsInvariant (GensData.denote N gs) (baseSet n N)) (hw : w.Valid
+    N) (hwb : ∀ i ∈ w.1, n ≤ i) (hbs : IsBlockList w bs) (hGb : PermutesBlocks (GensData.denote N
+    gs) bs) (hgs : GensData.AllValid N gs) (ht : t < bs.length) {Bge Bst Btr Bgt : ℕ} (hBge :
+    X.B.call GroupOp.generate (N + bs.length, extendGens N bs gs) (extGroup X.O N bs gs) ≤ Bge)
+    (hBst : X.B.call GroupOp.stabilizer (extGroup X.O N bs gs, N + t) (bsStab X.O N bs gs t) ≤
+    Bst) (hBtr : X.B.call GroupOp.orbitTransversal (extGroup X.O N bs gs, N + t) (bsTrans X.O N bs
+    gs t) ≤ Btr) (hBgt : X.B.call GroupOp.generate (N, (bsStab X.O N bs gs t).2.1.map
+    (PermData.truncTo N)) (blockStabModel X.O N bs gs t).1 ≤ Bgt) : RunsWithin X body
+    (Toolkit.blockStabProg N gs bs t) (blockStabModel X.O N bs gs t) (blockStabCost N
+    bs.flatten.length bs.length gs.length (bsStab X.O N bs gs t).2.1.length (bsTrans X.O N bs gs
+    t).length Bge Bst Btr Bgt) ∧ (blockStabModel X.O N bs gs t).1.1 = N ∧ GroupValid DV N
+    (blockStabModel X.O N bs gs t).1.2.1 (blockStabModel X.O N bs gs t).1.2.2 ∧ GensData.denote N
+    (blockStabModel X.O N bs gs t).1.2.1 = (Recursion.blockStab (baseHom (GensData.denote N gs) n
+    hG) (baseBlockSet n N bs[t])).map (GensData.denote N gs).subtype ∧ (∀ r ∈ (blockStabModel X.O
+    N bs gs t).2, PermData.Valid N r) ∧ IsLeftCover (GensData.denote N gs) (GensData.denote N
+    (blockStabModel X.O N bs gs t).1.2.1) (fun i : Fin (blockStabModel X.O N bs gs t).2.length =>
           PermData.denote N ((blockStabModel X.O N bs gs t).2.get i)) ∧
       (blockStabModel X.O N bs gs t).2.length ≤ bs.length := by
   set G0 := GensData.denote N gs with hG0
@@ -286,8 +277,7 @@ theorem RunsWithin.blockStabProg (hO : MeetsContractOn DV blockStabOps X.O)
   have hegv := GensData.allValid_extendTo hw hbs hGb hgs
   have hegden := GensData.denote_extendTo hw hbs hGb hgs
   have hgpost := hO .generate (N + bs.length, extendGens N bs gs) (Or.inl rfl) hegv
-  rcases hGe' : X.O.run GroupOp.generate (N + bs.length, extendGens N bs gs) with
-    ⟨N₁, egs, d₁⟩
+  rcases hGe' : X.O.run GroupOp.generate (N + bs.length, extendGens N bs gs) with ⟨N₁, egs, d₁⟩
   have hGe : extGroup X.O N bs gs = (N₁, egs, d₁) := hGe'
   rw [hGe'] at hgpost
   obtain ⟨hN₁, hGev, hGeden⟩ := hgpost
@@ -300,8 +290,7 @@ theorem RunsWithin.blockStabProg (hO : MeetsContractOn DV blockStabOps X.O)
   -- the stabilizer of the block point
   have hpreS : GroupPre DV .stabilizer ((N + bs.length, egs, d₁), N + t) := ⟨hGev, hk⟩
   have hSpost := hO .stabilizer _ (Or.inr (Or.inl rfl)) hpreS
-  rcases hS : X.O.run GroupOp.stabilizer ((N + bs.length, egs, d₁), N + t) with
-    ⟨N₂, ses, e₂⟩
+  rcases hS : X.O.run GroupOp.stabilizer ((N + bs.length, egs, d₁), N + t) with ⟨N₂, ses, e₂⟩
   have hSm : bsStab X.O N bs gs t = (N₂, ses, e₂) := by
     rw [bsStab, hGe]
     exact hS
@@ -309,8 +298,7 @@ theorem RunsWithin.blockStabProg (hO : MeetsContractOn DV blockStabOps X.O)
   obtain ⟨hN₂, hSv, hSden⟩ := hSpost
   change N₂ = N + bs.length at hN₂
   subst N₂
-  have hSden' : GensData.denote _ ses = pointStab (GensData.denote _ egs) ⟨N + t, hk⟩ :=
-    hSden hk
+  have hSden' : GensData.denote _ ses = pointStab (GensData.denote _ egs) ⟨N + t, hk⟩ := hSden hk
   -- the transversal of the block point
   have hpreT : GroupPre DV .orbitTransversal ((N + bs.length, egs, d₁), N + t) := ⟨hGev, hk⟩
   have hTpost := hO .orbitTransversal _ (Or.inr (Or.inr rfl)) hpreT
@@ -337,8 +325,7 @@ theorem RunsWithin.blockStabProg (hO : MeetsContractOn DV blockStabOps X.O)
     rw [blockStabModel, hSm, hTm]
     exact congrArg (fun z => (z, tr.map fun vr => PermData.truncTo N vr.2)) hH
   -- the denotation of the stabilizer
-  have hHden' : GensData.denote N hs =
-      ((pointStab (extendHom hw hbs hGb).range ⟨N + t, hk⟩).comap
+  have hHden' : GensData.denote N hs = ((pointStab (extendHom hw hbs hGb).range ⟨N + t, hk⟩).comap
         (extendHom hw hbs hGb)).map G0.subtype := by
     change GensData.denote N hs = GensData.denote N (ses.map (PermData.truncTo N)) at hHden
     rw [hHden, htden, hSden', hE]
@@ -364,9 +351,8 @@ theorem RunsWithin.blockStabProg (hO : MeetsContractOn DV blockStabOps X.O)
       (f := fun vr => .bind (.op1 .snd vr) fun r => Programs.truncProg N r) fun vr _ =>
         RunsWithin.bind_le (RunsWithin.prim _ _) (RunsWithin.truncProg N vr.2)
           (by simp [Prim.cost]; omega)
-    have hGe2 : X.O.run GroupOp.generate
-        (N + bs.length, gs.map (PermData.extendTo N (blockIdx N bs) (blockReps bs))) =
-        (N + bs.length, egs, d₁) := hGe'
+    have hGe2 : X.O.run GroupOp.generate (N + bs.length, gs.map (PermData.extendTo N (blockIdx N
+        bs) (blockReps bs))) = (N + bs.length, egs, d₁) := hGe'
     have hBst2 : X.B.call GroupOp.stabilizer ((N + bs.length, egs, d₁), N + t)
         (N + bs.length, ses, e₂) ≤ Bst := by
       rw [← hSm, ← hGe]
@@ -412,11 +398,9 @@ theorem RunsWithin.blockStabProg (hO : MeetsContractOn DV blockStabOps X.O)
     case hc =>
       simp only [Prim.cost, Prim.eval, Args.head_cons, hlr]
       simp only [blockStabCost, hSm, hTm]
-      have e1 : X.B.call GroupOp.generate
-          (N + bs.length, List.map (PermData.extendTo N (blockIdx N bs) (blockReps bs)) gs)
-          (X.O.run GroupOp.generate
-            (N + bs.length, List.map (PermData.extendTo N (blockIdx N bs) (blockReps bs)) gs))
-            ≤ Bge := hBge
+      have e1 : X.B.call GroupOp.generate (N + bs.length, List.map (PermData.extendTo N (blockIdx
+          N bs) (blockReps bs)) gs) (X.O.run GroupOp.generate (N + bs.length, List.map
+          (PermData.extendTo N (blockIdx N bs) (blockReps bs)) gs)) ≤ Bge := hBge
       have e2 : X.B.call GroupOp.stabilizer ((N + bs.length, egs, d₁), N + t)
           (X.O.run GroupOp.stabilizer ((N + bs.length, egs, d₁), N + t)) ≤ Bst := by
         rw [hS]
@@ -429,11 +413,9 @@ theorem RunsWithin.blockStabProg (hO : MeetsContractOn DV blockStabOps X.O)
           (X.O.run GroupOp.generate (N, List.map (PermData.truncTo N) ses)) ≤ Bgt := by
         rw [hH]
         exact hBgt2
-      generalize X.B.call GroupOp.generate
-          (N + bs.length, List.map (PermData.extendTo N (blockIdx N bs) (blockReps bs)) gs)
-          (X.O.run GroupOp.generate
-            (N + bs.length, List.map (PermData.extendTo N (blockIdx N bs) (blockReps bs)) gs))
-          = B₁ at e1 ⊢
+      generalize X.B.call GroupOp.generate (N + bs.length, List.map (PermData.extendTo N (blockIdx
+          N bs) (blockReps bs)) gs) (X.O.run GroupOp.generate (N + bs.length, List.map
+          (PermData.extendTo N (blockIdx N bs) (blockReps bs)) gs)) = B₁ at e1 ⊢
       generalize X.B.call GroupOp.stabilizer ((N + bs.length, egs, d₁), N + t)
           (X.O.run GroupOp.stabilizer ((N + bs.length, egs, d₁), N + t)) = B₂ at e2 ⊢
       generalize X.B.call GroupOp.orbitTransversal ((N + bs.length, egs, d₁), N + t)
@@ -479,8 +461,7 @@ theorem RunsWithin.blockStabProg (hO : MeetsContractOn DV blockStabOps X.O)
       refine ⟨gr⁻¹ * ⟨g, hg⟩, ?_, rfl⟩
       rw [SetLike.mem_coe, Subgroup.mem_comap, mem_pointStab]
       refine ⟨⟨_, rfl⟩, ?_⟩
-      rw [map_mul, map_inv, Perm.mul_apply, Perm.inv_eq_iff_eq, hgr,
-        PermData.denote_apply hvv]
+      rw [map_mul, map_inv, Perm.mul_apply, Perm.inv_eq_iff_eq, hgr, PermData.denote_apply hvv]
       apply Fin.ext
       change v = get vr.2.1 (N + t)
       rw [hvu, hvr1]

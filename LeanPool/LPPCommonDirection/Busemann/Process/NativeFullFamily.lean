@@ -30,8 +30,7 @@ namespace LPP.Busemann
 /-- The original native moment assumptions give one full tilt family with the
 process clauses of JR1810.03580v3, Theorem 4.8 after (4.18)-(4.20). Geometry and
 endpoint squeezing are separate conclusions and are not asserted here. -/
-theorem exists_native_full_family
-    (μ : Measure ℝ) [IsProbabilityMeasure μ]
+theorem exists_native_full_family (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (hμ : LPPStatements.NotAPointMass μ)
     (hmoment : LPPStatements.HasAbsoluteMomentAbove μ 2)
     (g : Quadrant → ℝ) (hg : IsExpectedRateShape μ g) :
@@ -63,33 +62,25 @@ theorem exists_native_full_family
       (∀ s ∈ C, ∀ h : SupportTilt g,
         recoversEnvironment (processEnvironment s) (fun x y => Bminus h x y s) ∧
         recoversEnvironment (processEnvironment s) (fun x y => Bplus h x y s)) ∧
-      (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x : Lattice,
-        Bminus h x (x + ((1 : ℤ), (0 : ℤ))) s ≥
+      (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x : Lattice, Bminus h x (x + ((1 : ℤ), (0 : ℤ))) s ≥
           Bplus h x (x + ((1 : ℤ), (0 : ℤ))) s ∧
-        Bminus h x (x + ((0 : ℤ), (1 : ℤ))) s ≤
-          Bplus h x (x + ((0 : ℤ), (1 : ℤ))) s) ∧
+        Bminus h x (x + ((0 : ℤ), (1 : ℤ))) s ≤ Bplus h x (x + ((0 : ℤ), (1 : ℤ))) s) ∧
       (∀ s ∈ C, ∀ h h' : SupportTilt g, h.1.1 < h'.1.1 → ∀ x : Lattice,
-        Bplus h x (x + ((1 : ℤ), (0 : ℤ))) s ≥
-          Bminus h' x (x + ((1 : ℤ), (0 : ℤ))) s ∧
-        Bplus h x (x + ((0 : ℤ), (1 : ℤ))) s ≤
-          Bminus h' x (x + ((0 : ℤ), (1 : ℤ))) s) ∧
-      (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x y : Lattice,
-        ∀ hs : ℕ → SupportTilt g,
+        Bplus h x (x + ((1 : ℤ), (0 : ℤ))) s ≥ Bminus h' x (x + ((1 : ℤ), (0 : ℤ))) s ∧
+        Bplus h x (x + ((0 : ℤ), (1 : ℤ))) s ≤ Bminus h' x (x + ((0 : ℤ), (1 : ℤ))) s) ∧
+      (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x y : Lattice, ∀ hs : ℕ → SupportTilt g,
           (∀ n, (hs n).1.1 < h.1.1) → Tendsto hs atTop (𝓝 h) →
             Tendsto (fun n => Bminus (hs n) x y s) atTop (𝓝 (Bminus h x y s)) ∧
             Tendsto (fun n => Bplus (hs n) x y s) atTop (𝓝 (Bminus h x y s))) ∧
-      (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x y : Lattice,
-        ∀ hs : ℕ → SupportTilt g,
+      (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x y : Lattice, ∀ hs : ℕ → SupportTilt g,
           (∀ n, h.1.1 < (hs n).1.1) → Tendsto hs atTop (𝓝 h) →
             Tendsto (fun n => Bminus (hs n) x y s) atTop (𝓝 (Bplus h x y s)) ∧
             Tendsto (fun n => Bplus (hs n) x y s) atTop (𝓝 (Bplus h x y s))) ∧
-      (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x y : Lattice,
-        Bminus h x y s = Bplus h x y s →
+      (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x y : Lattice, Bminus h x y s = Bplus h x y s →
         ∀ hs : ℕ → SupportTilt g, Tendsto hs atTop (𝓝 h) →
           Tendsto (fun n => Bminus (hs n) x y s) atTop (𝓝 (Bminus h x y s)) ∧
           Tendsto (fun n => Bplus (hs n) x y s) atTop (𝓝 (Bminus h x y s))) ∧
-      (∀ h : SupportTilt g, ∃ E : Set ProcessSample,
-        MeasurableSet E ∧ E ⊆ C ∧ P E = 1 ∧
+      (∀ h : SupportTilt g, ∃ E : Set ProcessSample, MeasurableSet E ∧ E ⊆ C ∧ P E = 1 ∧
         ∀ s ∈ E, ∀ x y : Lattice,
           Bminus h x y s = Bplus h x y s) := by
   classical

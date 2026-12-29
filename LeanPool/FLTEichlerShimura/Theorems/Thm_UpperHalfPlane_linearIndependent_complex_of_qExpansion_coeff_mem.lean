@@ -558,7 +558,8 @@ private theorem linearIndependent_complex_of_kPole [NeZero N] (K : IntermediateF
     fun t c' ↦ finsetSum_smul_eq_zero_iff_qCoeff t c' M (fun j _ ↦ hhol j)
       (fun j _ ↦ hper j) (fun j _ ↦ hbd j)
   set vK : s → ℕ → ↥K := fun j n ↦
-    ⟨(qExpansion N (f j * ⇑CuspForm.discriminant ^ M)).coeff n, (hKPM j j.property).2.2 n⟩ with hvK_def
+    ⟨(qExpansion N (f j * ⇑CuspForm.discriminant ^ M)).coeff n,
+        (hKPM j j.property).2.2 n⟩ with hvK_def
   have halg : ∀ x : ↥K, (x : ℂ) = algebraMap ↥K ℂ x := fun _ ↦ rfl
   have hvKcoe : ∀ (j : s) n, algebraMap ↥K ℂ (vK j n)
       = (qExpansion N (f j * ⇑CuspForm.discriminant ^ M)).coeff n := fun _ _ ↦ rfl

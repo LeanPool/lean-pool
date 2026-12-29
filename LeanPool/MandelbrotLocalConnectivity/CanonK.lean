@@ -315,8 +315,7 @@ theorem build (hQ : QuadMap) (H : Sys (U \ ⋃ i, K i) (allF U K) (allP P P₀) 
   have nb : ∀ i O, IsOpen O → K i ⊆ O → O ∈ allF U K (some i) := fun i O o1 o2 => o1.mem_nhdsSet.2
       o2
   obtain ⟨hcard', hinc, herr'⟩ := incidence_bounds H G R κ hcard herr kh kv hs ht vs hse hte vse
-  let D : Canon U K (fun i => 1 / h i) C :=
-    { m := Hs.card
+  let D : Canon U K (fun i => 1 / h i) C := { m := Hs.card
       n := Vs.card
       XH := fun a => (R (kh a)).W - 2
       XV := fun a => (R (kv a)).W - 2
@@ -371,8 +370,7 @@ theorem build (hQ : QuadMap) (H : Sys (U \ ⋃ i, K i) (allF U K) (allP P P₀) 
     change (orr H A R (kh α.1, !α.2)).Φ (rot ((R (kh α.1)).W - 2) _ + 1) = _
     rw [rot_shift, sub_add_cancel, orr_bar H A R (kh α.1) α.2 h1]
     exact congrArg _ ((orr H A R (u α)).r z hz')
-  let Q : D.Quads h P :=
-    { Φ := Φ
+  let Q : D.Quads h P := { Φ := Φ
       lo := fun α => (orr H A R (u α)).lo
       hi := fun α => (orr H A R (u α)).hi
       lt := fun α => (orr H A R (u α)).lt

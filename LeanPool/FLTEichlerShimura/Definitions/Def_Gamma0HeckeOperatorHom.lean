@@ -217,7 +217,8 @@ variable [NeZero ℓ]
 /-- The special linear matrix obtained by diagonal conjugation of a matrix in `heckeUpperSL`. -/
 def heckeConjSL (γ : heckeUpper N ℓ) : SL(2, ℤ) :=
   ⟨heckeConjMat ℓ ((γ : Gamma0 N) : SL(2, ℤ)), by
-    rw [det_heckeConjMat (Int.natCast_ne_zero.mpr (NeZero.ne ℓ)) ((mem_heckeUpper N ℓ).mp γ.property)]
+    rw [det_heckeConjMat (Int.natCast_ne_zero.mpr (NeZero.ne ℓ))
+        ((mem_heckeUpper N ℓ).mp γ.property)]
     exact ((γ : Gamma0 N) : SL(2, ℤ)).property⟩
 
 @[simp]

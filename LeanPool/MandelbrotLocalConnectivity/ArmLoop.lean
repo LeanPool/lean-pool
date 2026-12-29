@@ -1734,16 +1734,13 @@ private lemma radial_distance_sub {R : ℝ} (hR0 : 0 ≤ R) (hR1 : R < 1)
 /-- **Short paths do not wind**, [Jas26b, pp. 55-56]. If the ends of a path of `Y` of length at
 most `S` lie on `Σ_h`, and
 `C e^S` is less than `2^h`, then the change of `log (z - w)` along the path is that along `D₁`. -/
-theorem no_winding (hJI : JordanIndex) (H : WindData X Y q g M w) {r A S : ℝ} (hr0 : 0 < r)
-    (hr1 : r ≤ 1)
-    (hinj : ∀ b ∈ S₀, ∀ P : ℂ → ℂ, Univ X P → P 0 = g b → InjOn P (ball 0 r)) {P Φ ℓ : ℂ → ℂ}
-        (hP : Univ Y P)
-    (hΦ : ContinuousOn Φ (ball 0 1)) (hΦe : ∀ z : ℂ, ‖z‖ < 1 → exp (Φ z) = P z - w)
-        (hℓ : ContinuousOn ℓ (closedBall 0 1))
-    (hℓe : ∀ b : ℂ, ‖b‖ ≤ 1 → exp (ℓ b) = g b - w) (hA : ∀ b ∈ S₀, ∀ b' ∈ S₀, ‖ℓ b' - ℓ b‖ ≤ A)
-    (hS : 32 / r * Real.exp S + A < 2 * π * M) {u v b b' : ℂ} (hu : ‖u‖ < 1) (hv : ‖v‖ < 1)
-        (hb : b ∈ Sh M) (hb' : b' ∈ Sh M)
-    (e : P u = g b) (e' : P v = g b') (huv : dd u v ≤ S) : Φ v - Φ u = ℓ b' - ℓ b := by
+theorem no_winding (hJI : JordanIndex) (H : WindData X Y q g M w) {r A S : ℝ} (hr0 : 0 < r) (hr1 :
+    r ≤ 1) (hinj : ∀ b ∈ S₀, ∀ P : ℂ → ℂ, Univ X P → P 0 = g b → InjOn P (ball 0 r)) {P Φ ℓ : ℂ →
+    ℂ} (hP : Univ Y P) (hΦ : ContinuousOn Φ (ball 0 1)) (hΦe : ∀ z : ℂ, ‖z‖ < 1 → exp (Φ z) = P z
+    - w) (hℓ : ContinuousOn ℓ (closedBall 0 1)) (hℓe : ∀ b : ℂ, ‖b‖ ≤ 1 → exp (ℓ b) = g b - w) (hA
+    : ∀ b ∈ S₀, ∀ b' ∈ S₀, ‖ℓ b' - ℓ b‖ ≤ A) (hS : 32 / r * Real.exp S + A < 2 * π * M) {u v b b'
+    : ℂ} (hu : ‖u‖ < 1) (hv : ‖v‖ < 1) (hb : b ∈ Sh M) (hb' : b' ∈ Sh M) (e : P u = g b) (e' : P v
+    = g b') (huv : dd u v ≤ S) : Φ v - Φ u = ℓ b' - ℓ b := by
   by_contra hbad
   obtain ⟨Q, Θ, R, a, a', hQ, hΘ, hΘe, hR0, hR1, ha, ha', e0, eR, hbad', hd, hmin⟩ :=
     exists_shortest H hP hΦ hΦe hℓ hℓe hu hv hb hb' e e' hbad
@@ -1754,8 +1751,7 @@ theorem no_winding (hJI : JordanIndex) (H : WindData X Y q g M w) {r A S : ℝ} 
     rcases eq_or_lt_of_le hR0 with h | h
     · exfalso; rw [← h] at eR hbad'
       have h1 : a = a' := H.gi (mem_closedBall_zero_iff.2 (Sh_norm hM ha).1)
-          (mem_closedBall_zero_iff.2 (Sh_norm hM ha').1)
-        (by rw [← e0, ← eR]; simp)
+        (mem_closedBall_zero_iff.2 (Sh_norm hM ha').1) (by rw [← e0, ← eR]; simp)
       exact hbad' (by simp [h1])
     · exact h
   have hz : ∀ t ∈ Icc (0 : ℝ) 1, ‖(t : ℂ) * R‖ < 1 := fun t ht => (ray_in hR0 hR1 ht).2
@@ -1856,15 +1852,13 @@ theorem no_winding (hJI : JordanIndex) (H : WindData X Y q g M w) {r A S : ℝ} 
         (cat_exp (f := fun z => z - w) (fun t ht => hΘe _ (hz t ht)) fun t ht => by
           rw [exp_add, hEa, mul_one, hℓe _ (hκb' t ht)])
       rw [cat_one, cat_zero, hκ1] at hw1
-      refine jordan_contra hJI (J := cat J₁ J₂) H.ne H.mult hM (cat_cont hJ₁c hJ₂c hj1)
-          (by rw [cat_zero, cat_one, hj2])
-        (cat_inj hsimple (fun s hs t ht hst => hκi hs ht (H.gi (hκb hs) (hκb ht) hst))
-            hj1 hj2 fun s hs t ht h => ?_)
-        (cat_forall (p := fun _ z => q.eval z ≠ w) (fun t ht => hqw _ (hz t ht)) fun t ht => ?_)
-            (fun h0 => ?_)
-        (Ψ := cat (fun t => Ψ (t * R)) fun t => ℓ (κ t ^ M) + (Ψ R - ℓ (a' ^ M)))
-        (cat_cont hΨc ((hℓ.comp (by fun_prop) hκMc).add continuousOn_const) (by simp [hκ0]))
-        (cat_exp (f := fun z => q.eval z - w) (fun t ht => hΨe _ (hz t ht)) fun t ht => ?_) ?_
+      refine jordan_contra hJI (J := cat J₁ J₂) H.ne H.mult hM (cat_cont hJ₁c hJ₂c hj1) (by rw
+        [cat_zero, cat_one, hj2]) (cat_inj hsimple (fun s hs t ht hst => hκi hs ht (H.gi (hκb hs)
+        (hκb ht) hst)) hj1 hj2 fun s hs t ht h => ?_) (cat_forall (p := fun _ z => q.eval z ≠ w)
+        (fun t ht => hqw _ (hz t ht)) fun t ht => ?_) (fun h0 => ?_) (Ψ := cat (fun t => Ψ (t *
+        R)) fun t => ℓ (κ t ^ M) + (Ψ R - ℓ (a' ^ M))) (cat_cont hΨc ((hℓ.comp (by fun_prop)
+        hκMc).add continuousOn_const) (by simp [hκ0])) (cat_exp (f := fun z => q.eval z - w) (fun
+        t ht => hΨe _ (hz t ht)) fun t ht => ?_) ?_
       · rcases hκS t ht with h1 | h1
         · exact hint s hs _ h1 h
         · exact hin s hs ⟨_, h1, h.symm⟩
@@ -1896,12 +1890,10 @@ theorem no_winding (hJI : JordanIndex) (H : WindData X Y q g M w) {r A S : ℝ} 
     · -- remove the loop
       obtain ⟨γ, k1, k2, k3, k4, k5⟩ := transfer hQ hQ (hz t ht) (hz s hs) hrep
       have hγR := mem_ball1.1 (k2 (mem_ball1.2 hRn))
-      have h1 : Θ (γ R) - Θ (γ (t * R)) = Θ R - Θ (t * R) :=
-        log_unique (S := ball (0 : ℂ) 1) (convex_ball _ _).isPreconnected (L₁ := fun z => Θ (γ z))
-            (hΘ.comp k1.continuousOn k2) hΘ
-          (fun z hz => by rw [hΘe _ (mem_ball1.1 (k2 hz)), hΘe _ (mem_ball1.1 hz),
-              k3 z (mem_ball1.1 hz)])
-          (mem_ball1.2 (hz t ht)) (mem_ball1.2 hRn)
+      have h1 : Θ (γ R) - Θ (γ (t * R)) = Θ R - Θ (t * R) := log_unique (S := ball (0 : ℂ) 1)
+        (convex_ball _ _).isPreconnected (L₁ := fun z => Θ (γ z)) (hΘ.comp k1.continuousOn k2) hΘ
+        (fun z hz => by rw [hΘe _ (mem_ball1.1 (k2 hz)), hΘe _ (mem_ball1.1 hz), k3 z (mem_ball1.1
+        hz)]) (mem_ball1.2 (hz t ht)) (mem_ball1.2 hRn)
       rw [k4, hwz] at h1
       have h2 := hmin 0 (γ R) a a' (by simp) hγR ha ha' e0 (by rw [k3 _ hRn, eR])
           fun h => hbad' (by linear_combination h - h1)

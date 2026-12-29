@@ -162,39 +162,31 @@ private theorem measurable_quantiles_from_integer_thresholds
 /-- The published rational-infimum and real-left-supremum quantiles form one
 jointly measurable path family with their geodesic CDF characterization.
 Strong Existence, public source lines 754–835. -/
-theorem exists_measurable_real_rightmost_quantile_family
-    (μ : Measure ℝ) [IsProbabilityMeasure μ]
+theorem exists_measurable_real_rightmost_quantile_family (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (P : Measure ProcessSample) [IsProbabilityMeasure P]
     (hMarginal : P.map processEnvironment = environmentLaw μ)
     (B : Lattice → Lattice → ProcessSample → ℝ)
     (hB : IsGeneralizedBusemann P processShift processEnvironment B) :
-    let κ : Lattice → Kernel Environment (ℕ → Lattice) :=
-      fun u => condDistrib
+    let κ : Lattice → Kernel Environment (ℕ → Lattice) := fun u => condDistrib
         (fun a : ProcessSample =>
           rightmostCocyclePath (fun x y => B x y a) u)
         processEnvironment P
-    ∃ q : Lattice → Environment → unitInterval → (ℕ → Lattice),
-      (∀ u : Lattice, Measurable
+    ∃ q : Lattice → Environment → unitInterval → (ℕ → Lattice), (∀ u : Lattice, Measurable
         (fun a : Environment × unitInterval => q u a.1 a.2)) ∧
       (∀ᵐ ω ∂environmentLaw μ, ∀ (u : Lattice) (s : unitInterval),
         IsLocallyRightmostGeodesic ω u (q u ω s) ∧
-        ∀ γ : ℕ → Lattice, IsLocallyRightmostGeodesic ω u γ →
-          (pathSoutheastLE (q u ω s) γ ↔
-            ENNReal.ofReal (s : ℝ) ≤
-              (κ u) ω {η : ℕ → Lattice | pathSoutheastLE η γ})) := by
+        ∀ γ : ℕ → Lattice, IsLocallyRightmostGeodesic ω u γ → (pathSoutheastLE (q u ω s) γ ↔
+            ENNReal.ofReal (s : ℝ) ≤ (κ u) ω {η : ℕ → Lattice | pathSoutheastLE η γ})) := by
   classical
-  let κ : Lattice → Kernel Environment (ℕ → Lattice) :=
-    fun u => condDistrib
+  let κ : Lattice → Kernel Environment (ℕ → Lattice) := fun u => condDistrib
       (fun a : ProcessSample =>
         rightmostCocyclePath (fun x y => B x y a) u)
       processEnvironment P
   -- Retain the two source families together. The rational CDF uniquely
   -- characterizes the rational-infimum family, and the real family
   -- is precisely its left supremum, not a newly sampled kernel path.
-  let Good (u : Lattice) (ω : Environment) : Prop :=
-    ∃ Q : ∀ r : ℚ, 0 ≤ r → r ≤ 1 → (ℕ → Lattice),
-      (∀ (r : ℚ) (hr0 : 0 ≤ r) (hr1 : r ≤ 1),
-        IsLocallyRightmostGeodesic ω u (Q r hr0 hr1) ∧
+  let Good (u : Lattice) (ω : Environment) : Prop := ∃ Q : ∀ r : ℚ, 0 ≤ r → r ≤ 1 → (ℕ → Lattice),
+      (∀ (r : ℚ) (hr0 : 0 ≤ r) (hr1 : r ≤ 1), IsLocallyRightmostGeodesic ω u (Q r hr0 hr1) ∧
         ∀ γ : ℕ → Lattice, IsLocallyRightmostGeodesic ω u γ →
           (pathSoutheastLE (Q r hr0 hr1) γ ↔
             ENNReal.ofReal (r : ℝ) ≤
@@ -307,9 +299,7 @@ theorem exists_measurable_real_rightmost_quantile_family
           (qSource u a.1 hω a.2.val a.2.property.1 a.2.property.2)
           hValid n
     · simp [q, hω]; omega
-  have hCoordinateThresholdOfBarrier
-      (u : Lattice) (n k : ℕ) (β : ℕ → Lattice)
-      (hβroot : β 0 = u)
+  have hCoordinateThresholdOfBarrier (u : Lattice) (n k : ℕ) (β : ℕ → Lattice) (hβroot : β 0 = u)
       (hβstep : ∀ t : ℕ,
         β (t + 1) = β t + ((1 : ℤ), (0 : ℤ)) ∨
           β (t + 1) = β t + ((0 : ℤ), (1 : ℤ)))
@@ -318,9 +308,7 @@ theorem exists_measurable_real_rightmost_quantile_family
           (pathSoutheastLE γ β ↔ (γ n).1 ≤ u.1 + (k : ℤ)))
       (hβnonempty : ∀ ω : Environment, ∃ γ : ℕ → Lattice,
         IsLocallyRightmostGeodesic ω u γ ∧ pathSoutheastLE γ β) :
-      MeasurableSet
-        {a : Environment × unitInterval |
-          (q u a.1 a.2 n).1 ≤ u.1 + (k : ℤ)} := by
+      MeasurableSet {a : Environment × unitInterval | (q u a.1 a.2 n).1 ≤ u.1 + (k : ℤ)} := by
     have hPointwise (a : Environment × unitInterval) (ha : a.1 ∈ C) :
         ((q u a.1 a.2 n).1 ≤ u.1 + (k : ℤ) ↔
           ENNReal.ofReal (a.2 : ℝ) ≤

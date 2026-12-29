@@ -492,7 +492,8 @@ theorem nX_mk {φ : Additive (Gamma0 N) →+ K} (hφ : IsParabolicHom (Gamma0 N)
   unfold nX
   rw [hγ]
   unfold nSL
-  rw [_root_.mul_inv_rev, mul_assoc, Ppot_mul_left hφ c (inv_mem γ.property), Ppot_mul_left hφ c (inv_mem
+  rw [_root_.mul_inv_rev, mul_assoc, Ppot_mul_left hφ c (inv_mem γ.property),
+      Ppot_mul_left hφ c (inv_mem
     γ.property)]
   ring
 

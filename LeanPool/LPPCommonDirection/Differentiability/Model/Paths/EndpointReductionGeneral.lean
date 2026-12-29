@@ -122,8 +122,7 @@ weights in `Q` are at most `t_k`, a path in the region with a defect below `-ε 
 gives a crossing between two coarse levels with defect below `-ε s_k / 2` in the strip of
 half-width `(R + 2 c₁) s_k`. -/
 theorem endpoint_pair_of_mem_general (ω : Environment) (a G0 dl dr K c1 A R ε T : ℝ)
-    (M k J m1 K1 : ℕ)
-    (Q : Set Lattice) :
+    (M k J m1 K1 : ℕ) (Q : Set Lattice) :
   let θ₁ : ℝ := min a (1 - a) / 5
   let reach : Environment → ℝ → Lattice → Set Lattice := fun ω T z =>
     {y | ∃ (d : ℕ × ℕ) (q : Path z d), z + ((d.1 : ℤ), (d.2 : ℤ)) = y ∧
@@ -141,12 +140,10 @@ theorem endpoint_pair_of_mem_general (ω : Environment) (a G0 dl dr K c1 A R ε 
   let collar : Set Lattice → ℕ → Set Lattice := fun Q c =>
     {z | ∃ y ∈ Q, |z.1 - y.1| + |z.2 - y.2| ≤ (c : ℤ)}
   let Egeo : Environment → ℝ → Set Lattice → Prop := fun ω T Q =>
-    (¬ ∃ f : Fin (K1 + 1) → Lattice, Function.Injective f ∧
-        (∀ i, f i ∈ collar Q (c0 + m1 ^ 2) ∧ ω (f i) < -T) ∧
-        ∀ i : Fin (K1 + 1), 0 < i.val → ∃ j : Fin (K1 + 1), j.val < i.val ∧
+    (¬ ∃ f : Fin (K1 + 1) → Lattice, Function.Injective f ∧ (∀ i, f i ∈ collar Q (c0 + m1 ^ 2) ∧ ω
+        (f i) < -T) ∧ ∀ i : Fin (K1 + 1), 0 < i.val → ∃ j : Fin (K1 + 1), j.val < i.val ∧
           |(f i).1 - (f j).1| + |(f i).2 - (f j).2| ≤ d0) ∧
-    ∀ z ∈ collar Q c0,
-      ((reach ω T z).Finite → (reach ω T z).ncard < m1 ^ 2) ∧
+    ∀ z ∈ collar Q c0, ((reach ω T z).Finite → (reach ω T z).ncard < m1 ^ 2) ∧
       ((reachBack ω T z).Finite → (reachBack ω T z).ncard < m1 ^ 2)
   let gf : Lattice → ℕ → Lattice := fun u t =>
     GreedyAttachment.vertex u a {y | (reach ω T y).Finite} t
@@ -164,50 +161,34 @@ theorem endpoint_pair_of_mem_general (ω : Environment) (a G0 dl dr K c1 A R ε 
     |(1 - a) * (u.1 : ℝ) - a * (u.2 : ℝ)| ≤ R * 2 ^ k →
     ∀ j : ℕ, J ≤ j → j ≤ ⌈((M : ℝ) - 1) / 4⌉₊ →
     ∀ I : ℤ, ((2 ^ (M - 4 * j - 1) : ℕ) : ℤ) ∣ I → |(I : ℝ)| ≤ (A + 4) * 2 ^ M →
-    ((-T ≤ ω u ∧ ¬ (reachBack ω T u).Finite) →
-      (⌊((u.1 + u.2 : ℤ) : ℝ) / ((2 ^ (M - 4 * J - 1) : ℕ) : ℝ)⌋ - 1) *
-        ((2 ^ (M - 4 * J - 1) : ℕ) : ℤ) ≤ I →
-      I + ((2 ^ (M - 4 * j - 1) : ℕ) : ℤ) ≤ u.1 + u.2 →
-      ∀ z₀ z₁ : Lattice, z₀ = gb u (u.1 + u.2 - I).toNat →
-        z₁ = gb u (u.1 + u.2 - (I + ((2 ^ (M - 4 * j - 1) : ℕ) : ℤ))).toNat →
-      ∃ (D : ℕ × ℕ) (y : Path z₀ D),
-        z₀ + ((D.1 : ℤ), (D.2 : ℤ)) = z₁ ∧
-        Path.supportDefect a G0 dl ω y ≤
-          c1 * ((j : ℝ) ^ 2 * ((2 ^ (k - j) : ℕ) : ℝ)) + 2 * (ε / 512 * 2 ^ k / (k : ℝ)) ∧
-        Path.supportDefect a G0 dr ω y ≤
-          c1 * ((j : ℝ) ^ 2 * ((2 ^ (k - j) : ℕ) : ℝ)) + 2 * (ε / 512 * 2 ^ k / (k : ℝ)) ∧
-        ∀ i, |(1 - a) * ((y.vertex i).1 : ℝ) - a * ((y.vertex i).2 : ℝ) -
-            ((1 - a) * (u.1 : ℝ) - a * (u.2 : ℝ))| ≤
-          c1 * ((j : ℝ) ^ 2 * ((2 ^ (k - j) : ℕ) : ℝ))) ∧
-    (¬ (reach ω T u).Finite →
-      u.1 + u.2 ≤ I →
-      I + ((2 ^ (M - 4 * j - 1) : ℕ) : ℤ) ≤
-        (⌈((u.1 + u.2 : ℤ) : ℝ) / ((2 ^ (M - 4 * J - 1) : ℕ) : ℝ)⌉ + 1) *
-          ((2 ^ (M - 4 * J - 1) : ℕ) : ℤ) →
-      ∀ z₀ z₁ : Lattice, z₀ = gf u (I - (u.1 + u.2)).toNat →
-        z₁ = gf u (I + ((2 ^ (M - 4 * j - 1) : ℕ) : ℤ) - (u.1 + u.2)).toNat →
-      ∃ (D : ℕ × ℕ) (y : Path z₀ D),
-        z₀ + ((D.1 : ℤ), (D.2 : ℤ)) = z₁ ∧
-        Path.supportDefect a G0 dl ω y ≤
-          c1 * ((j : ℝ) ^ 2 * ((2 ^ (k - j) : ℕ) : ℝ)) + 2 * (ε / 512 * 2 ^ k / (k : ℝ)) ∧
-        Path.supportDefect a G0 dr ω y ≤
-          c1 * ((j : ℝ) ^ 2 * ((2 ^ (k - j) : ℕ) : ℝ)) + 2 * (ε / 512 * 2 ^ k / (k : ℝ)) ∧
-        ∀ i, |(1 - a) * ((y.vertex i).1 : ℝ) - a * ((y.vertex i).2 : ℝ) -
-            ((1 - a) * (u.1 : ℝ) - a * (u.2 : ℝ))| ≤
-          c1 * ((j : ℝ) ^ 2 * ((2 ^ (k - j) : ℕ) : ℝ)))) →
+    ((-T ≤ ω u ∧ ¬ (reachBack ω T u).Finite) → (⌊((u.1 + u.2 : ℤ) : ℝ) / ((2 ^ (M - 4 * J - 1) :
+      ℕ) : ℝ)⌋ - 1) * ((2 ^ (M - 4 * J - 1) : ℕ) : ℤ) ≤ I → I + ((2 ^ (M - 4 * j - 1) : ℕ) : ℤ) ≤
+      u.1 + u.2 → ∀ z₀ z₁ : Lattice, z₀ = gb u (u.1 + u.2 - I).toNat → z₁ = gb u (u.1 + u.2 - (I +
+      ((2 ^ (M - 4 * j - 1) : ℕ) : ℤ))).toNat → ∃ (D : ℕ × ℕ) (y : Path z₀ D), z₀ + ((D.1 : ℤ),
+      (D.2 : ℤ)) = z₁ ∧ Path.supportDefect a G0 dl ω y ≤ c1 * ((j : ℝ) ^ 2 * ((2 ^ (k - j) : ℕ) :
+      ℝ)) + 2 * (ε / 512 * 2 ^ k / (k : ℝ)) ∧ Path.supportDefect a G0 dr ω y ≤ c1 * ((j : ℝ) ^ 2 *
+      ((2 ^ (k - j) : ℕ) : ℝ)) + 2 * (ε / 512 * 2 ^ k / (k : ℝ)) ∧ ∀ i, |(1 - a) * ((y.vertex i).1
+      : ℝ) - a * ((y.vertex i).2 : ℝ) - ((1 - a) * (u.1 : ℝ) - a * (u.2 : ℝ))| ≤ c1 * ((j : ℝ) ^ 2
+      * ((2 ^ (k - j) : ℕ) : ℝ))) ∧
+    (¬ (reach ω T u).Finite → u.1 + u.2 ≤ I → I + ((2 ^ (M - 4 * j - 1) : ℕ) : ℤ) ≤ (⌈((u.1 + u.2
+      : ℤ) : ℝ) / ((2 ^ (M - 4 * J - 1) : ℕ) : ℝ)⌉ + 1) * ((2 ^ (M - 4 * J - 1) : ℕ) : ℤ) → ∀ z₀
+      z₁ : Lattice, z₀ = gf u (I - (u.1 + u.2)).toNat → z₁ = gf u (I + ((2 ^ (M - 4 * j - 1) : ℕ)
+      : ℤ) - (u.1 + u.2)).toNat → ∃ (D : ℕ × ℕ) (y : Path z₀ D), z₀ + ((D.1 : ℤ), (D.2 : ℤ)) = z₁
+      ∧ Path.supportDefect a G0 dl ω y ≤ c1 * ((j : ℝ) ^ 2 * ((2 ^ (k - j) : ℕ) : ℝ)) + 2 * (ε /
+      512 * 2 ^ k / (k : ℝ)) ∧ Path.supportDefect a G0 dr ω y ≤ c1 * ((j : ℝ) ^ 2 * ((2 ^ (k - j)
+      : ℕ) : ℝ)) + 2 * (ε / 512 * 2 ^ k / (k : ℝ)) ∧ ∀ i, |(1 - a) * ((y.vertex i).1 : ℝ) - a *
+      ((y.vertex i).2 : ℝ) - ((1 - a) * (u.1 : ℝ) - a * (u.2 : ℝ))| ≤ c1 * ((j : ℝ) ^ 2 * ((2 ^ (k
+      - j) : ℕ) : ℝ)))) →
   (∃ (u : Lattice) (e : ℕ × ℕ) (q : Path u e),
     (∀ i, |((q.vertex i).1 : ℝ) + ((q.vertex i).2 : ℝ)| ≤ A * 2 ^ M ∧
       |(1 - a) * ((q.vertex i).1 : ℝ) - a * ((q.vertex i).2 : ℝ)| ≤ R * 2 ^ k) ∧
     Path.minimumSupportDefect a G0 dl dr ω q < -(ε * 2 ^ k)) →
-  ∃ p : ℤ × ℤ, (((2 ^ (M - 4 * J - 1) : ℕ) : ℤ) ∣ p.1 ∧ |(p.1 : ℝ)| ≤ (A + 4) * 2 ^ M) ∧
-    (((2 ^ (M - 4 * J - 1) : ℕ) : ℤ) ∣ p.2 ∧ |(p.2 : ℝ)| ≤ (A + 4) * 2 ^ M) ∧
-    2 * ((2 ^ (M - 4 * J - 1) : ℕ) : ℤ) ≤ p.2 - p.1 ∧
-    ∃ sl : ℝ, (sl = dr ∨ sl = dl) ∧
-    ∃ u : Lattice, u.1 + u.2 = p.1 ∧ ∃ e : ℕ × ℕ, e.1 + e.2 = (p.2 - p.1).toNat ∧
-    ∃ q : Path u e,
-      (∀ i, |(1 - a) * ((q.vertex i).1 : ℝ) - a * ((q.vertex i).2 : ℝ)| ≤
-        (R + 2 * c1) * 2 ^ k) ∧
-      Path.supportDefect a G0 sl ω q < -(ε / 2 * 2 ^ k) := by
+  ∃ p : ℤ × ℤ, (((2 ^ (M - 4 * J - 1) : ℕ) : ℤ) ∣ p.1 ∧ |(p.1 : ℝ)| ≤ (A + 4) * 2 ^ M) ∧ (((2 ^ (M
+    - 4 * J - 1) : ℕ) : ℤ) ∣ p.2 ∧ |(p.2 : ℝ)| ≤ (A + 4) * 2 ^ M) ∧ 2 * ((2 ^ (M - 4 * J - 1) : ℕ)
+    : ℤ) ≤ p.2 - p.1 ∧ ∃ sl : ℝ, (sl = dr ∨ sl = dl) ∧ ∃ u : Lattice, u.1 + u.2 = p.1 ∧ ∃ e : ℕ ×
+    ℕ, e.1 + e.2 = (p.2 - p.1).toNat ∧ ∃ q : Path u e, (∀ i, |(1 - a) * ((q.vertex i).1 : ℝ) - a *
+    ((q.vertex i).2 : ℝ)| ≤ (R + 2 * c1) * 2 ^ k) ∧ Path.supportDefect a G0 sl ω q < -(ε / 2 * 2 ^
+    k) := by
   intro θ₁ reach reachBack Ntr _W0 L r0 _D1 _d0 _c0 _collar _Egeo gf gb ha0 ha1 hm1 hK1 hc1 hε hJ1
     hJ hjk hk hJε hdl hdr hscal hQ hE hω hgrid hev
   have hr0 : r0 = K1 * (2 * L + 1) + Ntr := rfl
@@ -242,9 +223,8 @@ theorem endpoint_pair_of_mem_general (ω : Environment) (a G0 dl dr K c1 A R ε 
     have h2 : 0 ≤ K := (abs_nonneg sl).trans hKs
     rw [hBd]; linarith
   have hscal' : 2 * (r0 : ℝ) * Bd ≤ ε * 2 ^ k / 64 := by rw [hBd]; linarith
-  have hlowQ : ∀ {u' : Lattice} {d' : ℕ × ℕ} (q : Path u' d'),
-      (∀ i, ∃ j, q.vertex i = x.vertex j) →
-      -(((d'.1 : ℝ) + (d'.2 : ℝ)) * Bd) ≤ Path.supportDefect a G0 sl ω q := fun q hq => by
+  have hlowQ : ∀ {u' : Lattice} {d' : ℕ × ℕ} (q : Path u' d'), (∀ i, ∃ j, q.vertex i = x.vertex j)
+      → -(((d'.1 : ℝ) + (d'.2 : ℝ)) * Bd) ≤ Path.supportDefect a G0 sl ω q := fun q hq => by
     rw [hBd]
     exact support_defect_lower_bound ω a G0 sl K _ Q ha0 ha1 hKs hω q (fun i => by
       obtain ⟨j, hj⟩ := hq i
@@ -267,18 +247,14 @@ theorem endpoint_pair_of_mem_general (ω : Environment) (a G0 dl dr K c1 A R ε 
     have h2 := min_le_right a (1 - a)
     change min a (1 - a) / 5 ≤ 1 / 10
     linarith
-  have htrim : ∀ s : ℕ, s + r0 ≤ e.1 + e.2 →
-      (∀ i : Fin (e.1 + e.2 + 1), s ≤ i.val → i.val ≤ s + r0 → x.vertex i ∈ Q) →
-      (∃ i : Fin (e.1 + e.2 + 1), s ≤ i.val ∧ i.val ≤ s + r0 ∧
-        ¬ (reach ω T (x.vertex i)).Finite) ∧
-      (∃ i : Fin (e.1 + e.2 + 1), s ≤ i.val ∧ i.val ≤ s + r0 ∧
-        -T ≤ ω (x.vertex i) ∧ ¬ (reachBack ω T (x.vertex i)).Finite) :=
-    fun s hs hQs =>
+  have htrim : ∀ s : ℕ, s + r0 ≤ e.1 + e.2 → (∀ i : Fin (e.1 + e.2 + 1), s ≤ i.val → i.val ≤ s +
+    r0 → x.vertex i ∈ Q) → (∃ i : Fin (e.1 + e.2 + 1), s ≤ i.val ∧ i.val ≤ s + r0 ∧ ¬ (reach ω T
+    (x.vertex i)).Finite) ∧ (∃ i : Fin (e.1 + e.2 + 1), s ≤ i.val ∧ i.val ≤ s + r0 ∧ -T ≤ ω
+    (x.vertex i) ∧ ¬ (reachBack ω T (x.vertex i)).Finite) := fun s hs hQs =>
       ⟨(stair_trim ω T θ₁ m1 K1 Q hθ hθ' hm1 hK1 hE u e x s hs hQs).2.1,
        (stair_trim ω T θ₁ m1 K1 Q hθ hθ' hm1 hK1 hE u e x s hs hQs).2.2⟩
   obtain ⟨-, i0, hi0a, hi0b, hωu, hnb⟩ := htrim 0 (by omega) (fun i _ _ => hxQ i)
-  obtain ⟨⟨i1, hi1a, hi1b, hnr⟩, -⟩ :=
-    htrim (e.1 + e.2 - r0) (by omega) (fun i _ _ => hxQ i)
+  obtain ⟨⟨i1, hi1a, hi1b, hnr⟩, -⟩ := htrim (e.1 + e.2 - r0) (by omega) (fun i _ _ => hxQ i)
   have hi01 : i0.val ≤ i1.val := by omega
   obtain ⟨w, hw, dP, dM, dT, xP, xM, xT, hsplit, hmid, hdP, hdT, hPv, hMv, hTv⟩ :=
     split_three ω a G0 sl x i0 i1 hi01
@@ -302,8 +278,7 @@ theorem endpoint_pair_of_mem_general (ω : Environment) (a G0 dl dr K c1 A R ε 
     intro v I hI
     have h := GreedyAttachment.level (-v) a {y | ω (-y) < -T ∨ (reachBack ω T (-y)).Finite}
       (v.1 + v.2 - I).toNat
-    have ht : (((v.1 + v.2 - I).toNat : ℕ) : ℤ) = v.1 + v.2 - I :=
-      Int.toNat_of_nonneg (by omega)
+    have ht : (((v.1 + v.2 - I).toNat : ℕ) : ℤ) = v.1 + v.2 - I := Int.toNat_of_nonneg (by omega)
     simp only [gb, Prod.fst_neg, Prod.snd_neg] at h ⊢
     omega
   have hlevf : ∀ (v : Lattice) (I : ℤ), v.1 + v.2 ≤ I →
@@ -317,16 +292,14 @@ theorem endpoint_pair_of_mem_general (ω : Environment) (a G0 dl dr K c1 A R ε 
   have hg0 := hgrid (x.vertex i0) (hul i0) (hreg i0).2
   have hg1 := hgrid (x.vertex i1) (hul i1) (hreg i1).2
   -- The entrance path of the trimmed start and the exit path of the trimmed end.
-  obtain ⟨z, D1, y1, -, hzl, hD1, a1, b1, c1b⟩ :=
-    grid_entrance_chain_of_points ω a G0 dl dr c1 A ε M k J
-      (fun I => gb (x.vertex i0) ((x.vertex i0).1 + (x.vertex i0).2 - I).toNat) (x.vertex i0)
-      hc1' hε hJ1 hJ hjk hk hJε (hul i0) (hPb _) (fun I hI => hlevb _ I hI)
-      (fun j h1 h2 I hd hI hlo hhi => (hg0 j h1 h2 I hd hI).1 ⟨hωu, hnb⟩ hlo hhi)
-  obtain ⟨z2, D2, y2, -, hz2l, hD2, a2, b2, c2b⟩ :=
-    grid_exit_chain_of_points ω a G0 dl dr c1 A ε M k J
-      (fun I => gf (x.vertex i1) (I - ((x.vertex i1).1 + (x.vertex i1).2)).toNat) (x.vertex i1)
-      hc1' hε hJ1 hJ hjk hk hJε (hul i1) (hPf _) (fun I hI => hlevf _ I hI)
-      (fun j h1 h2 I hd hI hlo hhi => (hg1 j h1 h2 I hd hI).2 hnr hlo hhi)
+  obtain ⟨z, D1, y1, -, hzl, hD1, a1, b1, c1b⟩ := grid_entrance_chain_of_points ω a G0 dl dr c1 A
+    ε M k J (fun I => gb (x.vertex i0) ((x.vertex i0).1 + (x.vertex i0).2 - I).toNat) (x.vertex
+    i0) hc1' hε hJ1 hJ hjk hk hJε (hul i0) (hPb _) (fun I hI => hlevb _ I hI) (fun j h1 h2 I hd hI
+    hlo hhi => (hg0 j h1 h2 I hd hI).1 ⟨hωu, hnb⟩ hlo hhi)
+  obtain ⟨z2, D2, y2, -, hz2l, hD2, a2, b2, c2b⟩ := grid_exit_chain_of_points ω a G0 dl dr c1 A ε
+    M k J (fun I => gf (x.vertex i1) (I - ((x.vertex i1).1 + (x.vertex i1).2)).toNat) (x.vertex
+    i1) hc1' hε hJ1 hJ hjk hk hJε (hul i1) (hPf _) (fun I hI => hlevf _ I hI) (fun j h1 h2 I hd hI
+    hlo hhi => (hg1 j h1 h2 I hd hI).2 hnr hlo hhi)
   have hy1 : G0 * ((D1.1 : ℝ) + (D1.2 : ℝ)) + sl * ((1 - a) * (D1.1 : ℝ) - a * (D1.2 : ℝ)) -
       pathWeight ω y1 ≤ ε * 2 ^ k / 8 + ε * 2 ^ k / 16 := by
     rcases hsl with h | h <;> rw [h] <;> assumption
@@ -345,12 +318,10 @@ theorem endpoint_pair_of_mem_general (ω : Environment) (a G0 dl dr K c1 A R ε 
     have : (i0.val : ℤ) ≤ i1.val := by exact_mod_cast hi01
     omega
   have hgap := grid_level_endpoints_gap hl0 hle
-  generalize (⌊(((x.vertex i0).1 + (x.vertex i0).2 : ℤ) : ℝ) /
-    ((2 ^ (M - 4 * J - 1) : ℕ) : ℝ)⌋ - 1) * ((2 ^ (M - 4 * J - 1) : ℕ) : ℤ) = Im
-    at hzl hdv1 hb1 hgap
-  generalize (⌈(((x.vertex i1).1 + (x.vertex i1).2 : ℤ) : ℝ) /
-    ((2 ^ (M - 4 * J - 1) : ℕ) : ℝ)⌉ + 1) * ((2 ^ (M - 4 * J - 1) : ℕ) : ℤ) = Ip
-    at hz2l hdv2 hb2 hgap
+  generalize (⌊(((x.vertex i0).1 + (x.vertex i0).2 : ℤ) : ℝ) / ((2 ^ (M - 4 * J - 1) : ℕ) : ℝ)⌋ -
+    1) * ((2 ^ (M - 4 * J - 1) : ℕ) : ℤ) = Im at hzl hdv1 hb1 hgap
+  generalize (⌈(((x.vertex i1).1 + (x.vertex i1).2 : ℤ) : ℝ) / ((2 ^ (M - 4 * J - 1) : ℕ) : ℝ)⌉ +
+    1) * ((2 ^ (M - 4 * J - 1) : ℕ) : ℤ) = Ip at hz2l hdv2 hb2 hgap
   have hzz : z + ((E2.1 : ℤ), (E2.2 : ℤ)) = z2 := hE2.trans (hE1.trans hD2)
   have hzf := congrArg Prod.fst hzz
   have hzs := congrArg Prod.snd hzz

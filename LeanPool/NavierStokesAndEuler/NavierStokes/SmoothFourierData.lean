@@ -422,9 +422,9 @@ def liftX : ℂ →L[ℝ] (Plane →L[ℝ] ℂ) := ContinuousLinearMap.smulRight
 def liftY : ℂ →L[ℝ] (Plane →L[ℝ] ℂ) := ContinuousLinearMap.smulRightL ℝ ℝ ℝ Plane ℂ dy
 
 @[simp] theorem liftX_apply (c : ℂ) (x : Plane) : liftX c x = x.1 • c := by
-  simp only [liftX, ContinuousLinearMap.smulRightL_apply_apply, dx, ContinuousLinearMap.coe_fst']
+  simp only [liftX, ContinuousLinearMap.smulRightL_apply_apply, dx]
 @[simp] theorem liftY_apply (c : ℂ) (x : Plane) : liftY c x = x.2 • c := by
-  simp only [liftY, ContinuousLinearMap.smulRightL_apply_apply, dy, ContinuousLinearMap.coe_snd']
+  simp only [liftY, ContinuousLinearMap.smulRightL_apply_apply, dy]
 
 /-- Phase, given by `liftX (freqX k) + liftY (freqY k)`. -/
 def phase (k : Frequency) : Plane →L[ℝ] ℂ := liftX (freqX k) + liftY (freqY k)
@@ -1425,7 +1425,8 @@ theorem coefficient_lift_eq_torus (f : C(Torus, ℂ)) (k : Frequency) :
     (fun x => f ((x : UnitAddCircle), (y : UnitAddCircle))) k.1) k.2 = _
   have hinner : (fun y : ℝ => unitCoeff
       (fun x => f ((x : UnitAddCircle), (y : UnitAddCircle))) k.1) =
-      (fun y : ℝ => AddCircle.fourierCoeff (fun x : UnitAddCircle => f (x, (y : UnitAddCircle))) k.1) := by
+      (fun y : ℝ => AddCircle.fourierCoeff (fun x : UnitAddCircle => f (x, (y : UnitAddCircle)))
+          k.1) := by
     funext y
     exact unitCoeff_torusLift (fun x : UnitAddCircle => f (x, (y : UnitAddCircle))) k.1
   rw [hinner, unitCoeff_torusLift

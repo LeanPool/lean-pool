@@ -206,8 +206,7 @@ private theorem vorticityEnergy_timePartial_zero_off_compact
 /-- A smooth, compactly supported solution of the linear vorticity equation
 satisfies the time-integrated energy bound obtained from its spatial energy
 inequality (manuscript `lem:localized-vorticity-energy`). -/
-theorem smoothVorticityEnergyGronwall
-    {a b M e₀ : ℝ}
+theorem smoothVorticityEnergyGronwall {a b M e₀ : ℝ}
     {v z : Vec3 × ℝ → Vec3} {F : Vec3 × ℝ → Fin 3 → Fin 3 → ℝ}
     {g : Vec3 × ℝ → Vec3}
     (hab : a ≤ b) (hM : 0 ≤ M)
@@ -215,18 +214,14 @@ theorem smoothVorticityEnergyGronwall
     (hz : ContDiff ℝ (⊤ : ℕ∞) z)
     (hF : ∀ j i, ContDiff ℝ (⊤ : ℕ∞) (fun w : Vec3 × ℝ => F w j i))
     (hg : ContDiff ℝ (⊤ : ℕ∞) g)
-    (hcommon : ∃ K : Set Vec3, IsCompact K ∧
-      ∀ x, x ∉ K → ∀ t,
+    (hcommon : ∃ K : Set Vec3, IsCompact K ∧ ∀ x, x ∉ K → ∀ t,
         z (x, t) = 0 ∧ (∀ j i, F (x, t) j i = 0) ∧ g (x, t) = 0)
-    (heq : ∀ (x : Vec3) (t : ℝ) (i : Fin 3),
-      CKN.timePartial (fun w : Vec3 × ℝ => z w i) (x, t) -
+    (heq : ∀ (x : Vec3) (t : ℝ) (i : Fin 3), CKN.timePartial (fun w : Vec3 × ℝ => z w i) (x, t) -
         ∑ j : Fin 3, CKN.spatialSecondPartial
           (show ParabolicPoint → ℝ from fun w => z w i) j j (x, t) =
-      -(∑ j : Fin 3, CKN.spatialPartial
-          (show ParabolicPoint → ℝ from fun w =>
+      -(∑ j : Fin 3, CKN.spatialPartial (show ParabolicPoint → ℝ from fun w =>
             v w j * z w i - z w j * v w i) j (x, t)) +
-        ∑ j : Fin 3, CKN.spatialPartial
-          (show ParabolicPoint → ℝ from fun w => F w j i) j (x, t) +
+        ∑ j : Fin 3, CKN.spatialPartial (show ParabolicPoint → ℝ from fun w => F w j i) j (x, t) +
         g (x, t) i)
     (hvbound : ∀ x t, vec3EuclideanNorm (v (x, t)) ≤ M)
     (hinit : (∫ x : Vec3, ∑ i : Fin 3, (z (x, a) i) ^ 2) ≤ e₀) :
@@ -235,27 +230,20 @@ theorem smoothVorticityEnergyGronwall
       (CKN.spatialPartial (fun w : Vec3 × ℝ => z w i) j (x, t)) ^ 2
     let f := fun t => 2 * (∫ x : Vec3, ∑ j : Fin 3, ∑ i : Fin 3,
       (F (x, t) j i) ^ 2) + (∫ x : Vec3, ∑ i : Fin 3, (g (x, t) i) ^ 2)
-    (∀ t ∈ Icc a b,
-      e t ≤ Real.exp ((72 * M ^ 2 + 1) * (b - a)) *
-        (e₀ + (∫ s in a..b, f s))) ∧
-    (∫ t in a..b, d t ≤ e₀ + (72 * M ^ 2 + 1) * (b - a) *
-      (Real.exp ((72 * M ^ 2 + 1) * (b - a)) *
+    (∀ t ∈ Icc a b, e t ≤ Real.exp ((72 * M ^ 2 + 1) * (b - a)) * (e₀ + (∫ s in a..b, f s))) ∧
+    (∫ t in a..b, d t ≤ e₀ + (72 * M ^ 2 + 1) * (b - a) * (Real.exp ((72 * M ^ 2 + 1) * (b - a)) *
         (e₀ + (∫ s in a..b, f s))) + (∫ s in a..b, f s)) := by
   rcases hcommon with ⟨K, hK, hzero⟩
   let E : ℝ → Vec3 → ℝ := fun t x => ∑ i : Fin 3, (z (x, t) i) ^ 2
   let DE : ℝ → Vec3 → ℝ := fun t x =>
-    2 * ∑ i : Fin 3,
-      CKN.timePartial (fun w : Vec3 × ℝ => z w i) (x, t) * z (x, t) i
+    2 * ∑ i : Fin 3, CKN.timePartial (fun w : Vec3 × ℝ => z w i) (x, t) * z (x, t) i
   let D : ℝ → Vec3 → ℝ := fun t x => ∑ j : Fin 3, ∑ i : Fin 3,
     (CKN.spatialPartial (fun w : Vec3 × ℝ => z w i) j (x, t)) ^ 2
-  let P : ℝ → Vec3 → ℝ := fun t x => ∑ j : Fin 3, ∑ i : Fin 3,
-    (F (x, t) j i) ^ 2
+  let P : ℝ → Vec3 → ℝ := fun t x => ∑ j : Fin 3, ∑ i : Fin 3, (F (x, t) j i) ^ 2
   let R : ℝ → Vec3 → ℝ := fun t x => ∑ i : Fin 3, (g (x, t) i) ^ 2
-  have hzcomp (i : Fin 3) : ContDiff ℝ (⊤ : ℕ∞)
-      (fun w : Vec3 × ℝ => z w i) :=
+  have hzcomp (i : Fin 3) : ContDiff ℝ (⊤ : ℕ∞) (fun w : Vec3 × ℝ => z w i) :=
     vorticityEnergy_fieldComponent_contDiff hz i
-  have hswap : ContDiff ℝ (⊤ : ℕ∞)
-      (fun p : ℝ × Vec3 => (p.2, p.1)) :=
+  have hswap : ContDiff ℝ (⊤ : ℕ∞) (fun p : ℝ × Vec3 => (p.2, p.1)) :=
     contDiff_snd.prodMk contDiff_fst
   have hEcont : Continuous (Function.uncurry E) := by
     have h : ContDiff ℝ (⊤ : ℕ∞) (Function.uncurry E) := by
@@ -267,8 +255,7 @@ theorem smoothVorticityEnergyGronwall
   have hDEcont : Continuous (Function.uncurry DE) := by
     simpa [DE] using vorticityEnergy_densityDerivative_continuous hzcomp
   have hDcont : Continuous (Function.uncurry D) := by
-    have hgrad (i j : Fin 3) : ContDiff ℝ (⊤ : ℕ∞)
-        (fun w : Vec3 × ℝ =>
+    have hgrad (i j : Fin 3) : ContDiff ℝ (⊤ : ℕ∞) (fun w : Vec3 × ℝ =>
           CKN.spatialPartial (fun y : Vec3 × ℝ => z y i) j w) :=
       CKN.spatialPartial_contDiff (hzcomp i) j
     have h : ContDiff ℝ (⊤ : ℕ∞) (Function.uncurry D) := by
@@ -289,8 +276,7 @@ theorem smoothVorticityEnergyGronwall
       exact ((hF j i).comp (hswap)).pow 2
     exact h.continuous
   have hRcont : Continuous (Function.uncurry R) := by
-    have hgcomp (i : Fin 3) : ContDiff ℝ (⊤ : ℕ∞)
-        (fun w : Vec3 × ℝ => g w i) :=
+    have hgcomp (i : Fin 3) : ContDiff ℝ (⊤ : ℕ∞) (fun w : Vec3 × ℝ => g w i) :=
       (contDiff_apply ℝ (fun _ : Fin 3 => ℝ) i).comp hg
     have h : ContDiff ℝ (⊤ : ℕ∞) (Function.uncurry R) := by
       simp only [R]
@@ -308,12 +294,10 @@ theorem smoothVorticityEnergyGronwall
   have hDEzero : ∀ t x, x ∉ K → DE t x = 0 := by
     intro t x hx
     simp only [DE]
-    rw [show (∑ i : Fin 3,
-      CKN.timePartial (fun w : Vec3 × ℝ => z w i) (x, t) * z (x, t) i) = 0 by
+    rw [show (∑ i : Fin 3, CKN.timePartial (fun w : Vec3 × ℝ => z w i) (x, t) * z (x, t) i) = 0 by
         apply Finset.sum_eq_zero
         intro i hi
-        rw [vorticityEnergy_timePartial_zero_off_compact (fun x hx t => (hzero x hx t).1)
-          hx t i,
+        rw [vorticityEnergy_timePartial_zero_off_compact (fun x hx t => (hzero x hx t).1) hx t i,
           congrFun (hzero x hx t).1 i]
         simp]
     ring

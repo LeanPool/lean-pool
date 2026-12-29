@@ -433,17 +433,15 @@ private lemma reverse_unit_curve {g : ℝ → ℂ} {S : Set ℂ} {x y : ℂ}
 /-- **The construction at time 0** (`GapEx.md`, section 3): lifts `β d` of the ends of the two
 rays; a curve of the class `a` that starts on one of them and is over the outer side; and the
 short curves from the second ray to the first one. -/
-theorem Stg.zero (H : Stg b c n t t' ρ y y' K x J l p U C L Y pr fs is h P a W δ Φ X i) :
-    ∃ (β : Bool → ℝ → ℂ) (ξ : Bool → ℝ) (ε : ℝ), 0 < ε ∧ (∀ d, ContinuousOn (β d) (Ioo 0 ε)
-        ∧ (∀ u ∈ Ioo 0 ε, β d u ∈ S (h a.e) ∧ pr 0 (P a.e (β d u)) = Rb c (if d then e2 l n t t' i
-        1 else e1 l n t t' i 1) u) ∧ Tendsto (β d) (𝓝[>] 0) (𝓝 (ξ d : ℂ))) ∧
-      (∃ (d : Bool) (m : ℤ) (γ : ℝ → ℂ), ContinuousOn γ (Ico 0 1) ∧ (∀ v ∈ Ico (0 : ℝ) 1,
-          γ v ∈ S (h a.e)) ∧ (∃ u ∈ Ioo 0 ε, γ 0 = β d u + m) ∧ (∀ v ∈ Ioo (0 : ℝ) 1,
-          pr 0 (P a.e (γ v)) ∈ Ws c l n t t' x i 1) ∧
-        Tendsto (fun v => (a.T (γ v)).im) (𝓝[<] 1) (𝓝 0)) ∧
-      ∀ m : ℤ, ∃ σ ∈ Ioo 0 ε, ∃ (m' : ℤ) (κ : ℝ → ℂ), ContinuousOn κ (Icc 0 1) ∧ (∀ v ∈ Icc (0 :
-          ℝ) 1, κ v ∈ S (h a.e)) ∧ κ 0 = β false σ + m' ∧ κ 1 = β true σ + m ∧ ∀ v ∈ Ioo (0 : ℝ)
-          1, pr 0 (P a.e (κ v)) ∈ Ws c l n t t' x i 1 := by
+theorem Stg.zero (H : Stg b c n t t' ρ y y' K x J l p U C L Y pr fs is h P a W δ Φ X i) : ∃ (β :
+    Bool → ℝ → ℂ) (ξ : Bool → ℝ) (ε : ℝ), 0 < ε ∧ (∀ d, ContinuousOn (β d) (Ioo 0 ε) ∧ (∀ u ∈ Ioo
+    0 ε, β d u ∈ S (h a.e) ∧ pr 0 (P a.e (β d u)) = Rb c (if d then e2 l n t t' i 1 else e1 l n t
+    t' i 1) u) ∧ Tendsto (β d) (𝓝[>] 0) (𝓝 (ξ d : ℂ))) ∧ (∃ (d : Bool) (m : ℤ) (γ : ℝ → ℂ),
+    ContinuousOn γ (Ico 0 1) ∧ (∀ v ∈ Ico (0 : ℝ) 1, γ v ∈ S (h a.e)) ∧ (∃ u ∈ Ioo 0 ε, γ 0 = β d
+    u + m) ∧ (∀ v ∈ Ioo (0 : ℝ) 1, pr 0 (P a.e (γ v)) ∈ Ws c l n t t' x i 1) ∧ Tendsto (fun v =>
+    (a.T (γ v)).im) (𝓝[<] 1) (𝓝 0)) ∧ ∀ m : ℤ, ∃ σ ∈ Ioo 0 ε, ∃ (m' : ℤ) (κ : ℝ → ℂ), ContinuousOn
+    κ (Icc 0 1) ∧ (∀ v ∈ Icc (0 : ℝ) 1, κ v ∈ S (h a.e)) ∧ κ 0 = β false σ + m' ∧ κ 1 = β true σ +
+    m ∧ ∀ v ∈ Ioo (0 : ℝ) 1, pr 0 (P a.e (κ v)) ∈ Ws c l n t t' x i 1 := by
   have Z := H.stage
   have T := Z.tower
   have D := dynM H.lvs.mem
@@ -465,10 +463,9 @@ theorem Stg.zero (H : Stg b c n t t' ρ y y' K x J l p U C L Y pr fs is h P a W 
   have LY : ∀ j, L 0 j ⊆ Y 0 := fun j => by rw [Z.li]; exact inter_subset_left
   have Cc : IsClosed (⋃ j ∈ {j : ZMod p | j ≠ e}, C 0 j) := (toFinite _).isClosed_biUnion fun j _
       => ((T.holes 0).compact j).isClosed
-  obtain ⟨N, n1, n2, n3, V, vS, ε₀, ε0, v1, v2, v3⟩ := A.collar_int (A := L 0 e) (O :=
-      O₁ \ ⋃ j ∈ {j : ZMod p | j ≠ e}, C 0 j) (disjoint_left.2 fun z hz hz' => hz'.2 (mem_iUnion.2
-      ⟨_, hz⟩)) ((T.holes 0).compact e) ((T.holes 0).conn e) ((T.holes 0).full e)
-      ((T.holes 0).nontriv e)
+  obtain ⟨N, n1, n2, n3, V, vS, ε₀, ε0, v1, v2, v3⟩ := A.collar_int (A := L 0 e) (O := O₁ \ ⋃ j ∈
+    {j : ZMod p | j ≠ e}, C 0 j) (disjoint_left.2 fun z hz hz' => hz'.2 (mem_iUnion.2 ⟨_, hz⟩))
+    ((T.holes 0).compact e) ((T.holes 0).conn e) ((T.holes 0).full e) ((T.holes 0).nontriv e)
     (Z.little.cpt 0 e) (Z.little.conn 0 e) (Z.little.full 0 e) (Z.little.sub 0 e) (o1.sdiff Cc)
     (fun z hz => ⟨o2 (LY e hz), fun h => by
       obtain ⟨j, hj, h⟩ := mem_iUnion₂.1 h
@@ -540,8 +537,7 @@ theorem Stg.zero (H : Stg b c n t t' ρ y y' K x J l p U C L Y pr fs is h P a W 
     have g2' := g2 y₁ ⟨y1.1, by linarith [y1.2]⟩
     -- Match the height of the first ray to the beginning of the collar passage.
     obtain ⟨u₁, u1, u2⟩ := matching_strip_height ε0' g2'.1
-      ((b1 false).mono fun u hu => hu' false u hu)
-      (b3 false) y3.le
+      ((b1 false).mono fun u hu => hu' false u hu) (b3 false) y3.le
     obtain ⟨g', τ₁, k1, ht, g'0, p1, p2, k3⟩ :=
       glue_collar_passage y1 g1 g2 g5 g6 u2 fun w hw he =>
         e3' w hw (by rw [he]; exact y2)

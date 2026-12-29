@@ -1364,8 +1364,7 @@ theorem motion123 (F : CenterFacts) (hS : Transport.Slodkowski) (hExt : Centers.
   set Dm := ball (0 : ℂ) 1 ∪ ball ζ εₛ with hDmd
   have hD : ball (0 : ℂ) 1 ⊆ Dm := subset_union_left
   have hε9 : ε' ≤ K₀.c₉ := min_le_right _ _
-  have hεₛ9 : εₛ ≤ K₀.c₉ := hεₛ16.trans
-    ((div_le_self hε'.le (by norm_num)).trans hε9)
+  have hεₛ9 : εₛ ≤ K₀.c₉ := hεₛ16.trans ((div_le_self hε'.le (by norm_num)).trans hε9)
   obtain ⟨hnorm, hDm, hbD, hDD⟩ := motionDomains K₀ hζ hεₛ hεₛ9 (hεₛδ.le.trans hζδ)
   -- the labels
   have h00 : (0 : ℂ) ∈ H.W 0 := by rw [hHW0]; exact ⟨0, by rw [X.at_.w]; exact K.w_zero⟩
@@ -1425,8 +1424,7 @@ theorem motion123 (F : CenterFacts) (hS : Transport.Slodkowski) (hExt : Centers.
     exact ⟨by linarith only [b1, hc9'], fun h => by
       rw [h, sub_self, norm_zero] at b2
       linarith only [b2, hδ]⟩
-  have hcrit (l : ℕ) : (f (H.ψ 0))^[l] 0 = w l 0 :=
-    labeled_critical_orbit B h0D hw0 l
+  have hcrit (l : ℕ) : (f (H.ψ 0))^[l] 0 = w l 0 := labeled_critical_orbit B h0D hw0 l
   obtain ⟨Is, hIs0, hDA⟩ := disk_family (w := w) (Y := Y) (a := a) (b := b) (s := s) (N := N)
       h0E hϖ (A := Bδ ^ CE) (min_le_left c₇ c₇') hPiE (by positivity) (fun h => (H73' h).1)
       CL.I_cont CL.I_maps CL.I_zero CL.I_eq
@@ -1437,8 +1435,7 @@ theorem motion123 (F : CenterFacts) (hS : Transport.Slodkowski) (hExt : Centers.
   have hBT : Bδ ≤ T := by rw [hT]; linarith only [hlN]
   have hTB := hBpB.trans hBT
   have hOn : O.n = H.k * H.nm := rfl
-  have hM : N * (H.k * H.nm) + (N + 2) * O.n ≤ 4 * N * O.n :=
-    expanded_orbit_bound hN1 O.n
+  have hM : N * (H.k * H.nm) + (N + 2) * O.n ≤ 4 * N * O.n := expanded_orbit_bound hN1 O.n
   have hz0 : ∀ i, 1 ≤ i → i ≤ O.n → ∃ j, O.z i 0 = O.w j 0 := fun i _ _ => ⟨i, hcrit i⟩
   have hlog : Real.log (32 / εₛ) ≤ 3 * T :=
     logarithm_epsilon_bound hε' hN1 (by linarith only [hBδ2]) hT
@@ -1447,8 +1444,7 @@ theorem motion123 (F : CenterFacts) (hS : Transport.Slodkowski) (hExt : Centers.
     exclude_critical_orbit_on_radius (s := s) (CE := CE) L F.basin hD hκ.1 hcomp hHW hw0 hζ hBδ2
       (fun r h0 h1 => by
         have hk' := satellite_power_le hBδ2 hk
-        obtain ⟨A₀, b1, b2, b3⟩ :=
-          (H73' hk').2.2 _ (hPi7 (ray_mem_Pi hζ hζδ hδ h0 h1))
+        obtain ⟨A₀, b1, b2, b3⟩ := (H73' hk').2.2 _ (hPi7 (ray_mem_Pi hζ hζδ hδ h0 h1))
         have hb : 0 ≤ LoopLength.Bp p := zero_le_one.trans (LoopLength.one_le_Bp p)
         exact ⟨A₀, (K₀.one_le_a₁.trans (le_max_left _ _)).trans b1,
           b2.trans (pow_le_pow_left₀ hb hBpB _), b3⟩)
@@ -1468,8 +1464,7 @@ theorem motion123 (F : CenterFacts) (hS : Transport.Slodkowski) (hExt : Centers.
   obtain ⟨j, hj, hcap⟩ := H124 O Dm N B hN1 ζ δ εₛ Bδ (LoopLength.Lp p) T (N * (H.k * H.nm))
       (fun μ => ϖ μ s) Is u hζ hδ hδ1 hζδ hεₛ hεₛ1 hεₛc subset_rfl
     (((le_max_left _ _).trans n1).trans hTB) (by linarith only [hBδ2]) hBT
-      (hδB.trans hBT) n4 (n2.trans hTB) hlog
-        (Nat.le_mul_of_pos_left _ hN1)
+      (hδB.trans hBT) n4 (n2.trans hTB) hlog (Nat.le_mul_of_pos_left _ hN1)
     hM h71 (fun h => hDA h) (fun h => obj_eq74 L hDD hD hrs0 hrs
         (by linarith only [hBδ2]) (fun φ s₁ g1 g2 => (H73' h).2.1 φ s₁ g1 (hPi7 g2))
         fun μ hμ => hϖ μ (hDD hμ))
@@ -1488,8 +1483,7 @@ theorem motion123 (F : CenterFacts) (hS : Transport.Slodkowski) (hExt : Centers.
     linarith only [min_le_right ρΔ (rs / 4), hrs]
   obtain ⟨Φ, hΦ, hΦ0⟩ := L.coords F.basin hD hκ.1 hcomp hHW hw0 hρ₃1
   set l := ⌈4 * LoopLength.Lp p ^ 2⌉₊ with hl
-  have hℓM : (l + 1) * O.n ≤ N * (H.k * H.nm) :=
-    Nat.mul_le_mul_right O.n (by omega)
+  have hℓM : (l + 1) * O.n ≤ N * (H.k * H.nm) := Nat.mul_le_mul_right O.n (by omega)
   have hℓN := (Nat.add_le_add_right hℓM ((N + 2) * O.n)).trans hM
   have hq0 : 0 < c₈ * δ ^ 2 / (O.k : ℝ) := by
     have : (0 : ℝ) < O.k := by exact_mod_cast (by have := B.two_le; omega : 0 < O.k)

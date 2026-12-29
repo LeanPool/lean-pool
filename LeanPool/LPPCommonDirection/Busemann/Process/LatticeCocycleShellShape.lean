@@ -47,23 +47,19 @@ private theorem mem_nonnegative_shell {n : ℕ} {x : Lattice}
 
 /-- A recovering cocycle has sublinear centered fluctuations uniformly on each nonnegative shell.
 This is JR arXiv:1810.03580v3, Appendix B, Theorem B.3. -/
-theorem ae_uniform_recovering_cocycle_shell_shape_of_action
-    (μ : Measure ℝ) [IsProbabilityMeasure μ]
-    (hmoment : ∃ p : ℝ, 2 < p ∧ (∫⁻ t, ENNReal.ofReal (|t| ^ p) ∂μ) < ∞)
-    {Ω : Type*} [mΩ : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
-    (T : Lattice → Ω → Ω) (weights : Ω → Environment) (hWeightsMeas : Measurable weights)
-    (hMarginal : P.map weights = environmentLaw μ)
-    (hzero : ∀ ω, T 0 ω = ω) (hadd : ∀ z w ω, T (z + w) ω = T z (T w ω))
-    (hShift : ∀ z, MeasurePreserving (T z) P P)
-    (B : Lattice → Lattice → Ω → ℝ) (hB : isShiftCovariantCocycle P T B)
-    (hInt : ∀ x y, Integrable (B x y) P) (hRec : recoversWeightMapAE P weights B) :
+theorem ae_uniform_recovering_cocycle_shell_shape_of_action (μ : Measure ℝ) [IsProbabilityMeasure
+    μ] (hmoment : ∃ p : ℝ, 2 < p ∧ (∫⁻ t, ENNReal.ofReal (|t| ^ p) ∂μ) < ∞) {Ω : Type*} [mΩ :
+    MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (T : Lattice → Ω → Ω) (weights : Ω
+    → Environment) (hWeightsMeas : Measurable weights) (hMarginal : P.map weights = environmentLaw
+    μ) (hzero : ∀ ω, T 0 ω = ω) (hadd : ∀ z w ω, T (z + w) ω = T z (T w ω)) (hShift : ∀ z,
+    MeasurePreserving (T z) P P) (B : Lattice → Lattice → Ω → ℝ) (hB : isShiftCovariantCocycle P T
+    B) (hInt : ∀ x y, Integrable (B x y) P) (hRec : recoversWeightMapAE P weights B) :
     let mΩ0 : MeasurableSpace Ω := inferInstance
     let I : MeasurableSpace Ω := @latticeInvariantSigma Ω mΩ0 T
     letI : MeasurableSpace Ω := mΩ0
     let u : Fin 2 → Ω → ℝ := fun i => P[B 0 (finiteEdgeStep i) | I]
-    let S : ℕ → Finset Lattice := fun n => insert ((n : ℤ), 0)
-      (((Finset.Icc (0 : ℤ) (n : ℤ)).product (Finset.Icc (0 : ℤ) (n : ℤ))).filter
-        (fun x => x.1 + x.2 = (n : ℤ)))
+    let S : ℕ → Finset Lattice := fun n => insert ((n : ℤ), 0) (((Finset.Icc (0 : ℤ) (n :
+      ℤ)).product (Finset.Icc (0 : ℤ) (n : ℤ))).filter (fun x => x.1 + x.2 = (n : ℤ)))
     ∀ᵐ ω ∂P, Tendsto (fun n : ℕ =>
       (S n).sup' (by dsimp [S]; exact Finset.insert_nonempty _ _)
         (fun x => |B 0 x ω - (u 0 ω * (x.1 : ℝ) + u 1 ω * (x.2 : ℝ))|) / (n : ℝ))
@@ -73,9 +69,8 @@ theorem ae_uniform_recovering_cocycle_shell_shape_of_action
   let I : MeasurableSpace Ω := @latticeInvariantSigma Ω mΩ0 T
   let : MeasurableSpace Ω := mΩ0
   let u : Fin 2 → Ω → ℝ := fun i => P[B 0 (finiteEdgeStep i) | I]
-  let S : ℕ → Finset Lattice := fun n => insert ((n : ℤ), 0)
-    (((Finset.Icc (0 : ℤ) (n : ℤ)).product (Finset.Icc (0 : ℤ) (n : ℤ))).filter
-      (fun x => x.1 + x.2 = (n : ℤ)))
+  let S : ℕ → Finset Lattice := fun n => insert ((n : ℤ), 0) (((Finset.Icc (0 : ℤ) (n :
+    ℤ)).product (Finset.Icc (0 : ℤ) (n : ℤ))).filter (fun x => x.1 + x.2 = (n : ℤ)))
   let coord : Fin 2 → Lattice → ℤ := fun i x => if i = 0 then x.1 else x.2
   let Fbar : Lattice → Ω → ℝ := fun x s =>
     B 0 x s - ∑ i : Fin 2, u i s * ((coord i x : ℤ) : ℝ)
@@ -84,10 +79,9 @@ theorem ae_uniform_recovering_cocycle_shell_shape_of_action
   let R₁ : ℕ → ℕ → ℕ → Finset ℤ := fun j k n => Finset.Ico (a j k n) (a j (k + 1) n)
   let R₂ : ℕ → (ℕ × ℕ) → ℕ → Finset Lattice := fun j k n =>
     (R₁ j k.1 n).product (R₁ j k.2 n)
-  let C : ℕ → Finset Lattice := fun n => insert 0
-    (((Finset.Icc (-(2 * (n : ℤ))) (2 * (n : ℤ))).product
-      (Finset.Icc (-(2 * (n : ℤ))) (2 * (n : ℤ)))).filter
-        (fun z => z.1.natAbs + z.2.natAbs ≤ 2 * n))
+  let C : ℕ → Finset Lattice := fun n => insert 0 (((Finset.Icc (-(2 * (n : ℤ))) (2 * (n :
+    ℤ))).product (Finset.Icc (-(2 * (n : ℤ))) (2 * (n : ℤ)))).filter (fun z => z.1.natAbs +
+    z.2.natAbs ≤ 2 * n))
   let K : ℕ → Finset (ℕ × ℕ) := fun j =>
     (Finset.range (⌈8 / δ j⌉₊ + 1)).product (Finset.range (⌈8 / δ j⌉₊ + 1))
   let J : Finset (Finset (Fin 2)) := (Finset.univ : Finset (Fin 2)).powerset.erase ∅
@@ -97,8 +91,7 @@ theorem ae_uniform_recovering_cocycle_shell_shape_of_action
       (if (1 : Fin 2) ∈ p.1 then R₁ j p.2.2 n else {0})
   change ∀ᵐ s ∂P, Tendsto (fun n : ℕ =>
     (S n).sup' (by dsimp [S]; exact Finset.insert_nonempty _ _)
-      (fun x => |B 0 x s - (u 0 s * (x.1 : ℝ) + u 1 s * (x.2 : ℝ))|) /
-        (n : ℝ)) atTop (𝓝 0)
+      (fun x => |B 0 x s - (u 0 s * (x.1 : ℝ) + u 1 s * (x.2 : ℝ))|) / (n : ℝ)) atTop (𝓝 0)
   -- One event contains every mesh label and every real window tolerance.
   have hCells := ae_tendsto_mesh_centered_cell_averages_of_action P T hzero hadd hShift B hB hInt
   have hWindows := ae_eventually_small_real_short_weight_windows_of_weight_map μ hmoment P weights
@@ -108,14 +101,12 @@ theorem ae_uniform_recovering_cocycle_shell_shape_of_action
       (∑ t ∈ R₁ j k n, Fbar (t • finiteEdgeStep i) s) /
         ((n : ℝ) * ((R₁ j k n).card : ℝ))) atTop (𝓝 0)) ∧
     (∀ (j : ℕ) (k : ℕ × ℕ), Tendsto (fun n : ℕ =>
-      (∑ z ∈ R₂ j k n, Fbar z s) / ((n : ℝ) * ((R₂ j k n).card : ℝ)))
-        atTop (𝓝 0)) at hcells
+      (∑ z ∈ R₂ j k n, Fbar z s) / ((n : ℝ) * ((R₂ j k n).card : ℝ))) atTop (𝓝 0)) at hcells
   let W : Fin 2 → ℝ → ℕ → ℝ := fun i d n =>
     (C n).sup' (by dsimp [C]; exact Finset.insert_nonempty _ _) (fun z =>
       (∑ t ∈ Finset.range (⌊(n : ℝ) * d⌋₊ + 1),
         |weights s (z + (t : ℤ) • finiteEdgeStep i)|) / (n : ℝ))
-  change ∀ η : ℝ, 0 < η → ∃ d₀ : ℝ, 0 < d₀ ∧ d₀ ≤ 1 ∧
-    ∀ d : ℝ, 0 < d → d ≤ d₀ → ∀ i : Fin 2,
+  change ∀ η : ℝ, 0 < η → ∃ d₀ : ℝ, 0 < d₀ ∧ d₀ ≤ 1 ∧ ∀ d : ℝ, 0 < d → d ≤ d₀ → ∀ i : Fin 2,
       ∀ᶠ n : ℕ in atTop, W i d n < 2 * η at hw
   -- Recovery bounds the outgoing edges of -B; -B need not recover.
   let A : Lattice → Lattice → ℝ := fun x y => -B x y s
@@ -130,16 +121,13 @@ theorem ae_uniform_recovering_cocycle_shell_shape_of_action
   have hUpper (z : Lattice) (i : Fin 2) : A z (z + finiteEdgeStep i) ≤ V i z := by
     have hr := hrec z
     fin_cases i
-    · have hh := min_le_left (B z (z + ((1 : ℤ), (0 : ℤ))) s)
-        (B z (z + ((0 : ℤ), (1 : ℤ))) s)
+    · have hh := min_le_left (B z (z + ((1 : ℤ), (0 : ℤ))) s) (B z (z + ((0 : ℤ), (1 : ℤ))) s)
       rw [hr] at hh
       simpa [A, V, finiteEdgeStep] using neg_le_neg hh
-    · have hh := min_le_right (B z (z + ((1 : ℤ), (0 : ℤ))) s)
-        (B z (z + ((0 : ℤ), (1 : ℤ))) s)
+    · have hh := min_le_right (B z (z + ((1 : ℤ), (0 : ℤ))) s) (B z (z + ((0 : ℤ), (1 : ℤ))) s)
       rw [hr] at hh
       simpa [A, V, finiteEdgeStep] using neg_le_neg hh
-  have hCenter (x : Lattice) :
-      A 0 x - (m 0 * ((x.1 - (0 : Lattice).1 : ℤ) : ℝ) +
+  have hCenter (x : Lattice) : A 0 x - (m 0 * ((x.1 - (0 : Lattice).1 : ℤ) : ℝ) +
         m 1 * ((x.2 - (0 : Lattice).2 : ℤ) : ℝ)) = g x := by
     simp only [A, m, g, Prod.fst_zero, Prod.snd_zero, sub_zero]
     ring
@@ -157,16 +145,13 @@ theorem ae_uniform_recovering_cocycle_shell_shape_of_action
     simp_rw [hRaw] at h
     simpa only [Finset.sum_neg_distrib, neg_div, neg_neg, neg_zero] using h.neg
   -- Every nonempty coordinate mask is genuinely one- or two-dimensional.
-  have hMask (j : ℕ) (p : Finset (Fin 2) × (ℕ × ℕ)) (hp : p.1.Nonempty) :
-      Tendsto (fun n : ℕ => (∑ z ∈ Rmask j p n, g z) /
-        ((n : ℝ) * ((Rmask j p n).card : ℝ))) atTop (𝓝 0) := by
+  have hMask (j : ℕ) (p : Finset (Fin 2) × (ℕ × ℕ)) (hp : p.1.Nonempty) : Tendsto (fun n : ℕ => (∑
+      z ∈ Rmask j p n, g z) / ((n : ℝ) * ((Rmask j p n).card : ℝ))) atTop (𝓝 0) := by
     by_cases h0 : (0 : Fin 2) ∈ p.1
     · by_cases h1 : (1 : Fin 2) ∈ p.1
       · simpa only [Rmask, h0, h1, ite_true, R₂] using hRect j p.2
-      · have heq (n : ℕ) : (∑ z ∈ Rmask j p n, g z) /
-            ((n : ℝ) * ((Rmask j p n).card : ℝ)) =
-          (∑ t ∈ R₁ j p.2.1 n, g (t • finiteEdgeStep 0)) /
-            ((n : ℝ) * ((R₁ j p.2.1 n).card : ℝ)) := by
+      · have heq (n : ℕ) : (∑ z ∈ Rmask j p n, g z) / ((n : ℝ) * ((Rmask j p n).card : ℝ)) = (∑ t
+          ∈ R₁ j p.2.1 n, g (t • finiteEdgeStep 0)) / ((n : ℝ) * ((R₁ j p.2.1 n).card : ℝ)) := by
           simp only [Rmask, h0, h1, ite_true, ite_false, sum_axis_product,
             card_actual_product, Finset.card_singleton, mul_one]
         exact (hRay j p.2.1 0).congr' (Eventually.of_forall (fun n => (heq n).symm))
@@ -175,10 +160,8 @@ theorem ae_uniform_recovering_cocycle_shell_shape_of_action
         fin_cases i
         · exact (h0 hi).elim
         · exact hi
-      have heq (n : ℕ) : (∑ z ∈ Rmask j p n, g z) /
-            ((n : ℝ) * ((Rmask j p n).card : ℝ)) =
-          (∑ t ∈ R₁ j p.2.2 n, g (t • finiteEdgeStep 1)) /
-            ((n : ℝ) * ((R₁ j p.2.2 n).card : ℝ)) := by
+      have heq (n : ℕ) : (∑ z ∈ Rmask j p n, g z) / ((n : ℝ) * ((Rmask j p n).card : ℝ)) = (∑ t ∈
+          R₁ j p.2.2 n, g (t • finiteEdgeStep 1)) / ((n : ℝ) * ((R₁ j p.2.2 n).card : ℝ)) := by
         simp only [Rmask, h0, h1, ite_true, ite_false, sum_product_axis,
           card_actual_product, Finset.card_singleton, one_mul]
       exact (hRay j p.2.2 1).congr' (Eventually.of_forall (fun n => (heq n).symm))
@@ -233,19 +216,15 @@ theorem ae_uniform_recovering_cocycle_shell_shape_of_action
   obtain ⟨hlow, hhigh, hsize, hnpos, hw0, hw1⟩ := hN n hn
   have hPoint (x : Lattice) (hx0 : 0 ≤ x.1) (hx1 : 0 ≤ x.2)
       (hxsum : x.1 + x.2 = (n : ℤ)) : |g x / (n : ℝ)| < ε := by
-    obtain ⟨k, hk, _, _, hLower⟩ :=
-      shell_point_lower_bound_by_rectangle A hA V hUpper m n (δ j) (hδ j)
-        (hδ1 j) hsize x hx0 hx1 hxsum
-    obtain ⟨p, hp, _, _, _, _, _, hUpper'⟩ :=
-      shell_point_upper_bound_by_masked_rectangle A hA V hUpper m n (δ j) (hδ j)
-        (hδ1 j) hsize x hx0 hx1 hxsum
+    obtain ⟨k, hk, _, _, hLower⟩ := shell_point_lower_bound_by_rectangle A hA V hUpper m n (δ j)
+      (hδ j) (hδ1 j) hsize x hx0 hx1 hxsum
+    obtain ⟨p, hp, _, _, _, _, _, hUpper'⟩ := shell_point_upper_bound_by_masked_rectangle A hA V
+      hUpper m n (δ j) (hδ j) (hδ1 j) hsize x hx0 hx1 hxsum
     simp only [hCenter] at hLower hUpper'
     simp only [V, abs_neg, m] at hLower hUpper'
-    change g x / (n : ℝ) ≥
-      (∑ y ∈ R₂ j k n, g y) / ((n : ℝ) * ((R₂ j k n).card : ℝ)) -
+    change g x / (n : ℝ) ≥ (∑ y ∈ R₂ j k n, g y) / ((n : ℝ) * ((R₂ j k n).card : ℝ)) -
         W 0 (δ j) n - W 1 (δ j) n - δ j * M at hLower
-    change g x / (n : ℝ) ≤
-      (∑ y ∈ Rmask j p n, g y) / ((n : ℝ) * ((Rmask j p n).card : ℝ)) +
+    change g x / (n : ℝ) ≤ (∑ y ∈ Rmask j p n, g y) / ((n : ℝ) * ((Rmask j p n).card : ℝ)) +
         W 0 (δ j) n + W 1 (δ j) n + δ j * M at hUpper'
     have hL := (abs_lt.mp (hlow k hk)).1
     have hH := (abs_lt.mp (hhigh p hp)).2
@@ -253,8 +232,7 @@ theorem ae_uniform_recovering_cocycle_shell_shape_of_action
     constructor <;> dsimp only [η] at hw0 hw1 hL hH <;>
       linarith only [hLower, hUpper', hL, hH, hw0, hw1, hDrift, hε]
   have hSup : (S n).sup' (by dsimp [S]; exact Finset.insert_nonempty _ _)
-      (fun x => |B 0 x s - (u 0 s * (x.1 : ℝ) + u 1 s * (x.2 : ℝ))|) <
-        ε * (n : ℝ) := by
+      (fun x => |B 0 x s - (u 0 s * (x.1 : ℝ) + u 1 s * (x.2 : ℝ))|) < ε * (n : ℝ) := by
     apply (Finset.sup'_lt_iff (by dsimp [S]; exact Finset.insert_nonempty _ _)).mpr
     intro x hx
     obtain ⟨hx0, hx1, hxsum⟩ := mem_nonnegative_shell hx

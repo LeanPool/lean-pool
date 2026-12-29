@@ -117,7 +117,8 @@ theorem oneParticle_spatialDeriv (m : ℝ) (F : RealTestFunction)
       (fun x _ => (he x).differentiableAt) (fun x _ => (hg x).differentiableAt)
   calc oneParticle m (spatialDeriv F v) p
       = ∫ x : Spacetime,
-          Complex.exp (phaseCLM m p x) * fderiv ℝ (fun y => ((F.val y : ℝ) : ℂ)) x ((0 : ℝ), v) := by
+          Complex.exp (phaseCLM m p x) * fderiv ℝ (fun y => ((F.val y : ℝ) : ℂ)) x ((0 : ℝ), v) :=
+              by
         rw [oneParticle_eq_integral, hfun2]
     _ = - ∫ x : Spacetime,
           fderiv ℝ (fun y => Complex.exp (phaseCLM m p y)) x ((0 : ℝ), v) * ((F.val x : ℝ) : ℂ) :=

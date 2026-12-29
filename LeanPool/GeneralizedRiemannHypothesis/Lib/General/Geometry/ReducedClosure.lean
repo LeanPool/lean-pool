@@ -54,7 +54,7 @@ def PointFn.IsRegularOn (f : PointFn X) U := ∀ ⦃A B⦄ φ t, LandsIn t U →
 
 /-- For a point t: Spec A → X landing in U, the ring map Γ(X, U) → A evaluating sections at t. -/
 noncomputable def PointFn.evalSection {A} t (h : LandsIn t U') :=
-  t.appLE U' ⊤ h ≫ (Scheme.ΓSpecIso A).1
+  t.appLE U' ⊤ h ≫ (Scheme.ΓSpecIso A).hom
 
 /-- The function on points given by a section s over U: its value at t is t*s if t lands in U,
 and 0 otherwise. -/
@@ -91,7 +91,7 @@ noncomputable instance :
 /-- The pull-back of the line bundle (U_i, g_ij) along p: Y → X, with cover p⁻¹U_i and
 transition functions p*g_ij. -/
 @[simps] noncomputable def LineBundle.pull :=
-  mk _ (L.transition · · |>.pull p) (p.iSup_preimage_eq_top L.3)
+  mk _ (L.transition · · |>.pull p) (p.iSup_preimage_eq_top L.cover)
 
 /-- The trivial line bundle on X: the single open set X and the transition function 1. -/
 @[simps] def LineBundle.one : LineBundle X Unit where opens _ := ⊤; transition _ _ := 1
@@ -166,6 +166,6 @@ lemma exists_reduced_closure : ∃ Y i e, IsClosedImmersion i ∧ (∀ z, e z �
   ⟨_, _, _, inferInstance, h, @.of_openCover _ (subschemeCover _).cover fun _ ↦
   (affine_isReduced_iff _).2 ((Ideal.isRadical_iff_quotient_reduced _).1
   (PrimeSpectrum.isRadical_vanishingIdeal _)), (subschemeι _).isEmbedding.dense_iff.2
-  (closure_mono (by grind [Scheme.Hom.comp_apply]) ·.2)⟩
+  (closure_mono (by grind [Scheme.Hom.comp_apply]) ·.property)⟩
 
 end GRH

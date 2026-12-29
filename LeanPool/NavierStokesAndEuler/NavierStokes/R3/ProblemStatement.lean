@@ -222,11 +222,11 @@ theorem zero_force_has_global_solution (ν : ℝ) :
   }⟩
   · intro t ht x
     simp only [NavierStokes.ProblemStatement.spatialDivergence,
-        NavierStokes.ProblemStatement.spatialDerivative, fderiv_fun_const, Pi.zero_apply,
+        NavierStokes.ProblemStatement.spatialDerivative, fderiv_fun_const,
         zero_apply, PiLp.zero_apply, Finset.sum_const_zero]
   · intro t ht x
     simp only [navierStokesResidual, NavierStokes.ProblemStatement.temporalDerivative,
-        fderiv_fun_const, Pi.zero_apply, zero_apply, NavierStokes.ProblemStatement.advection,
+        fderiv_fun_const, zero_apply, NavierStokes.ProblemStatement.advection,
         NavierStokes.ProblemStatement.spatialDerivative, add_zero,
         NavierStokes.ProblemStatement.spatialLaplacian, Finset.sum_const_zero, smul_zero, sub_self,
         NavierStokes.ProblemStatement.pressureGradient, zero_smul]

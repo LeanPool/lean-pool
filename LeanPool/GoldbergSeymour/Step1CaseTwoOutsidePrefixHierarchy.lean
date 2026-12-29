@@ -318,28 +318,13 @@ private noncomputable abbrev helperKC712.{u_1, u_2} :
             (1 : ℕ) then
       C
     else H.stage j;
-  (∀
-      (j :
-        Fin
-          (H.dividerCount +
-            (2 : ℕ))),
-      (↑j : ℕ) ≤
-          H.dividerCount →
-        stageC j =
-          H.stage j) →
+  (∀ (j : Fin (H.dividerCount + (2 : ℕ))), (↑j : ℕ) ≤ H.dividerCount → stageC j = H.stage j) →
   stageC
         (Fin.last
           (H.dividerCount +
             (1 : ℕ))) =
       C →
-  (∀
-      (i :
-        Fin
-          H.dividerCount),
-      (↑(H.dividerPosition
-              i) :
-          ℕ) ≤
-        C.length) →
+  (∀ (i : Fin H.dividerCount), (↑(H.dividerPosition i) : ℕ) ≤ C.length) →
   TashkinovHierarchy
     rep baseC := by
   classical
@@ -427,91 +412,49 @@ private theorem helper_peSupport_740.{u_1, u_2} :
         ⟨choice.vertex, choice.otherEndpoint, choice.edge, vertex, edges,
           choice.vertexDefective.1, choice.otherOutside, choice.edgeEnds⟩)
 
-lemma Step1CaseTwoOutsidePrefixHierarchy {V E : Type*}
-    [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq E]
-    (G : LooplessMultigraph V E) (k : ℕ) (e0 : E)
-    (input : PartialEdgeColoring E k) (T : TreeSequence G e0)
-    (phi : PartialEdgeColoring E k)
-    (ett : ExtendedTashkinovTree G k e0 input T phi)
-    (hMP : MaximumProperty ett) (hpositive : 0 < ett.rounds)
-    (hlower : ∀ {input' : PartialEdgeColoring E k}
-      {T' : TreeSequence G e0}
-      {generating' : PartialEdgeColoring E k}
-      (lower : ExtendedTashkinovTree G k e0 input' T' generating'),
-      0 < lower.rounds → lower.rounds < ett.rounds → MaximumProperty lower →
-      (open scoped Classical in LowerRoundProperties lower))
-    (base : HierarchyBase ett phi)
-    (H : TashkinovHierarchy ett base) (good : GoodHierarchy H)
-    (hlarge : 2 * ett.rounds + 11 ≤
-      (TreeMissingColors phi
-        (ett.series.data.tree (Fin.last ett.rounds).castSucc)).card)
-    (_ : ColoredVertexSetElementary G phi
-      (TreeSequenceVertexSet T))
-    (beta gamma : Fin k) (hbeta : beta ∉ TreeMissingColors phi T)
-    (mu : PartialEdgeColoring E k)
-    (_ : gamma ≠ beta)
-    (hproperMu : IsProperEdgeColoring G mu)
-    (honeMu : IsOneEdgeUncolored mu e0)
-    (hstable : StableColoring
-      (ett.series.data.tree (Fin.last ett.rounds).castSucc)
-      (TashkinovStoredColors ett.series.data (Fin.last ett.rounds))
-      phi mu)
-    (Bminus C : TreeSequence G e0)
-    (hfixed : ∀ e, TreeIncidentEdge Bminus e → mu e = phi e)
-    (hmissingFixed : ∀ v, v ∈ TreeSequenceVertexSet Bminus →
-      MissingColors G mu v = MissingColors G phi v)
-    (_ : gamma ∈ MissingColors G phi
-      (C.vertex (Fin.last C.length)))
-    (_ : beta ∈ MissingColors G mu
-      (C.vertex (Fin.last C.length)))
-    (f₃ : E) (_ : Incident G (C.vertex (Fin.last C.length)) f₃)
-    (_ : mu f₃ = some gamma)
-    (_ : ∀ v, v ∈ TreeSequenceVertexSet C → ∀ eta,
-      eta ≠ gamma → eta ≠ beta →
-      (eta ∈ MissingColors G mu v ↔ eta ∈ MissingColors G phi v))
-    (hgammaReserved : gamma ∉ (HierarchyStoredColorsAt H
-      (Fin.last H.dividerCount)).biUnion
-        (good.gamma (Fin.last H.dividerCount)))
-    (hAB : TreeSequenceInitialSegment
-      (HierarchyStarredStage H (Fin.last H.dividerCount)) Bminus)
-    (hBCstrict : Bminus.length < C.length)
-    (hCT : TreeSequenceInitialSegment C T)
-    (hBC : ∃ g, TreeSequenceAdjoinEdge Bminus g C) :
-    ∃ (corrC : CorrespondingExtendedTashkinovTree G k e0 ett mu C)
-      (baseC : HierarchyBase corrC.replacementETT mu)
-      (KC : TashkinovHierarchy corrC.replacementETT baseC)
-      (goodC : GoodHierarchy KC),
-      ModColoring ett mu ∧
-      MaximumProperty corrC.replacementETT ∧
-      ((ett.series.data.kind (Fin.last ett.rounds) =
-          some TashkinovExtensionKind.PE ∧
-          TashkinovAugmentationSequence mu
-            (ett.series.data.tree (Fin.last ett.rounds).castSucc) C) ∨
-        ((ett.series.data.kind (Fin.last ett.rounds) =
-              some TashkinovExtensionKind.SE ∨
-            ett.series.data.kind (Fin.last ett.rounds) =
-              some TashkinovExtensionKind.RE) ∧
-          ∃ (f : E) (seed : TreeSequence G e0),
-            ett.series.data.connectingEdges (Fin.last ett.rounds) = {f} ∧
-            TreeSequenceAdjoinEdge
-              (ett.series.data.tree (Fin.last ett.rounds).castSucc) f seed ∧
-            TashkinovAugmentationSequence mu seed C)) ∧
-      KC.dividerCount = H.dividerCount ∧
-      2 * corrC.replacementETT.rounds + 11 ≤
-        (TreeMissingColors mu
-          (corrC.replacementETT.series.data.tree
-            (Fin.last corrC.replacementETT.rounds).castSucc)).card ∧
-      gamma ∉ (HierarchyStoredColorsAt KC
-        (Fin.last KC.dividerCount)).biUnion
-          (goodC.gamma (Fin.last KC.dividerCount)) ∧
-      beta ∉ (HierarchyStoredColorsAt KC
-        (Fin.last KC.dividerCount)).biUnion
-          (goodC.gamma (Fin.last KC.dividerCount)) := by
+lemma Step1CaseTwoOutsidePrefixHierarchy {V E : Type*} [Fintype V] [Fintype E] [DecidableEq V]
+    [DecidableEq E] (G : LooplessMultigraph V E) (k : ℕ) (e0 : E) (input : PartialEdgeColoring E
+    k) (T : TreeSequence G e0) (phi : PartialEdgeColoring E k) (ett : ExtendedTashkinovTree G k e0
+    input T phi) (hMP : MaximumProperty ett) (hpositive : 0 < ett.rounds) (hlower : ∀ {input' :
+    PartialEdgeColoring E k} {T' : TreeSequence G e0} {generating' : PartialEdgeColoring E k}
+    (lower : ExtendedTashkinovTree G k e0 input' T' generating'), 0 < lower.rounds → lower.rounds
+    < ett.rounds → MaximumProperty lower → (open scoped Classical in LowerRoundProperties lower))
+    (base : HierarchyBase ett phi) (H : TashkinovHierarchy ett base) (good : GoodHierarchy H)
+    (hlarge : 2 * ett.rounds + 11 ≤ (TreeMissingColors phi (ett.series.data.tree (Fin.last
+    ett.rounds).castSucc)).card) (_ : ColoredVertexSetElementary G phi (TreeSequenceVertexSet T))
+    (beta gamma : Fin k) (hbeta : beta ∉ TreeMissingColors phi T) (mu : PartialEdgeColoring E k)
+    (_ : gamma ≠ beta) (hproperMu : IsProperEdgeColoring G mu) (honeMu : IsOneEdgeUncolored mu e0)
+    (hstable : StableColoring (ett.series.data.tree (Fin.last ett.rounds).castSucc)
+    (TashkinovStoredColors ett.series.data (Fin.last ett.rounds)) phi mu) (Bminus C : TreeSequence
+    G e0) (hfixed : ∀ e, TreeIncidentEdge Bminus e → mu e = phi e) (hmissingFixed : ∀ v, v ∈
+    TreeSequenceVertexSet Bminus → MissingColors G mu v = MissingColors G phi v) (_ : gamma ∈
+    MissingColors G phi (C.vertex (Fin.last C.length))) (_ : beta ∈ MissingColors G mu (C.vertex
+    (Fin.last C.length))) (f₃ : E) (_ : Incident G (C.vertex (Fin.last C.length)) f₃) (_ : mu f₃ =
+    some gamma) (_ : ∀ v, v ∈ TreeSequenceVertexSet C → ∀ eta, eta ≠ gamma → eta ≠ beta → (eta ∈
+    MissingColors G mu v ↔ eta ∈ MissingColors G phi v)) (hgammaReserved : gamma ∉
+    (HierarchyStoredColorsAt H (Fin.last H.dividerCount)).biUnion (good.gamma (Fin.last
+    H.dividerCount))) (hAB : TreeSequenceInitialSegment (HierarchyStarredStage H (Fin.last
+    H.dividerCount)) Bminus) (hBCstrict : Bminus.length < C.length) (hCT :
+    TreeSequenceInitialSegment C T) (hBC : ∃ g, TreeSequenceAdjoinEdge Bminus g C) : ∃ (corrC :
+    CorrespondingExtendedTashkinovTree G k e0 ett mu C) (baseC : HierarchyBase
+    corrC.replacementETT mu) (KC : TashkinovHierarchy corrC.replacementETT baseC) (goodC :
+    GoodHierarchy KC), ModColoring ett mu ∧ MaximumProperty corrC.replacementETT ∧
+    ((ett.series.data.kind (Fin.last ett.rounds) = some TashkinovExtensionKind.PE ∧
+    TashkinovAugmentationSequence mu (ett.series.data.tree (Fin.last ett.rounds).castSucc) C) ∨
+    ((ett.series.data.kind (Fin.last ett.rounds) = some TashkinovExtensionKind.SE ∨
+    ett.series.data.kind (Fin.last ett.rounds) = some TashkinovExtensionKind.RE) ∧ ∃ (f : E) (seed
+    : TreeSequence G e0), ett.series.data.connectingEdges (Fin.last ett.rounds) = {f} ∧
+    TreeSequenceAdjoinEdge (ett.series.data.tree (Fin.last ett.rounds).castSucc) f seed ∧
+    TashkinovAugmentationSequence mu seed C)) ∧ KC.dividerCount = H.dividerCount ∧ 2 *
+    corrC.replacementETT.rounds + 11 ≤ (TreeMissingColors mu
+    (corrC.replacementETT.series.data.tree (Fin.last corrC.replacementETT.rounds).castSucc)).card
+    ∧ gamma ∉ (HierarchyStoredColorsAt KC (Fin.last KC.dividerCount)).biUnion (goodC.gamma
+    (Fin.last KC.dividerCount)) ∧ beta ∉ (HierarchyStoredColorsAt KC (Fin.last
+    KC.dividerCount)).biUnion (goodC.gamma (Fin.last KC.dividerCount)) := by
   classical
   have segRefl (S : TreeSequence G e0) : TreeSequenceInitialSegment S S :=
     ⟨le_rfl, fun _ => rfl, fun _ => rfl⟩
-  have segTrans {S U W : TreeSequence G e0}
-      (hSU : TreeSequenceInitialSegment S U)
+  have segTrans {S U W : TreeSequence G e0} (hSU : TreeSequenceInitialSegment S U)
       (hUW : TreeSequenceInitialSegment U W) :
       TreeSequenceInitialSegment S W := by
     exact hSU.trans hUW
@@ -535,8 +478,7 @@ lemma Step1CaseTwoOutsidePrefixHierarchy {V E : Type*}
       hAB
   have starredToB (j : Fin (H.dividerCount + 1)) :
       TreeSequenceInitialSegment (HierarchyStarredStage H j) Bminus := by
-    exact (H.starredStageInitialSegmentOfLE j (Fin.last H.dividerCount) (Fin.le_last _)).trans
-      hAB
+    exact (H.starredStageInitialSegmentOfLE j (Fin.last H.dividerCount) (Fin.le_last _)).trans hAB
   have vertexMem (S : TreeSequence G e0) (i : Fin (S.length + 1)) :
       S.vertex i ∈ TreeSequenceVertexSet S := by
     simp only [TreeSequenceVertexSet, Finset.mem_image, Finset.mem_univ, true_and]
@@ -552,25 +494,20 @@ lemma Step1CaseTwoOutsidePrefixHierarchy {V E : Type*}
     change Bminus.vertex ib ∈ G.ends (C.edge j)
     rw [hi, hv]
     exact Sym2.mem_mk_right _ _
-  have missingEq (S : TreeSequence G e0)
-      (hS : TreeSequenceVertexSet S ⊆ TreeSequenceVertexSet Bminus) :
-      TreeMissingColors mu S = TreeMissingColors phi S := by
+  have missingEq (S : TreeSequence G e0) (hS : TreeSequenceVertexSet S ⊆ TreeSequenceVertexSet
+      Bminus) : TreeMissingColors mu S = TreeMissingColors phi S := by
     unfold TreeMissingColors
     apply Finset.biUnion_congr rfl
     intro v hv
     exact hmissingFixed v (hS hv)
-  have hmod : ModColoring ett mu :=
-    Td G k e0 input T phi ett hMP hpositive hlower mu hproperMu honeMu
-      (by simpa [ett.generatingColoring] using hstable)
-  have terminalRoute :
-      (ett.series.data.kind (Fin.last ett.rounds) = some TashkinovExtensionKind.PE ∧
-        TashkinovAugmentationSequence mu Tn C) ∨
-      ((ett.series.data.kind (Fin.last ett.rounds) = some TashkinovExtensionKind.SE ∨
-        ett.series.data.kind (Fin.last ett.rounds) = some TashkinovExtensionKind.RE) ∧
-        ∃ (f : E) (seed : TreeSequence G e0),
-          ett.series.data.connectingEdges (Fin.last ett.rounds) = {f} ∧
-          TreeSequenceAdjoinEdge Tn f seed ∧
-          TashkinovAugmentationSequence mu seed C) := by
+  have hmod : ModColoring ett mu := Td G k e0 input T phi ett hMP hpositive hlower mu hproperMu
+    honeMu (by simpa [ett.generatingColoring] using hstable)
+  have terminalRoute : (ett.series.data.kind (Fin.last ett.rounds) = some
+      TashkinovExtensionKind.PE ∧ TashkinovAugmentationSequence mu Tn C) ∨ ((ett.series.data.kind
+      (Fin.last ett.rounds) = some TashkinovExtensionKind.SE ∨ ett.series.data.kind (Fin.last
+      ett.rounds) = some TashkinovExtensionKind.RE) ∧ ∃ (f : E) (seed : TreeSequence G e0),
+      ett.series.data.connectingEdges (Fin.last ett.rounds) = {f} ∧ TreeSequenceAdjoinEdge Tn f
+      seed ∧ TashkinovAugmentationSequence mu seed C) := by
     exact ett.series.terminalRouteColoringTransport hpositive phi ett.generatingColoring
       C TnToC TnStrictC (segTrans hCT ett.belowFinal) mu Bminus hBtoC hlenC
       (fun t _ => fixedC t) hmissingFixed
@@ -593,8 +530,7 @@ lemma Step1CaseTwoOutsidePrefixHierarchy {V E : Type*}
       simpa only [hq, Tn] using htrees q
     have hkind := hkinds (Fin.last ett.rounds)
     have chosenAgree (hp : ett.series.data.kind (Fin.last ett.rounds) =
-        some TashkinovExtensionKind.PE) :
-        newSeries.data.chosenVertex (Fin.last ett.rounds) =
+        some TashkinovExtensionKind.PE) : newSeries.data.chosenVertex (Fin.last ett.rounds) =
           ett.series.data.chosenVertex (Fin.last ett.rounds) := by
       obtain ⟨v, u, f, hv, hf, hvin, huout, hends⟩ :=
         helper_peSupport_740 G k e0 ett.series q (by simpa [hq] using hp)
@@ -622,14 +558,12 @@ lemma Step1CaseTwoOutsidePrefixHierarchy {V E : Type*}
     -- The closure need not be an ordered prefix of the core.
     have closureMu (hp : ett.series.data.kind (Fin.last ett.rounds) =
         some TashkinovExtensionKind.PE) :
-        TashkinovClosure mu
-          (TreeSequencePrefix Tn base.supportPosition.val base.supportPositive
+        TashkinovClosure mu (TreeSequencePrefix Tn base.supportPosition.val base.supportPositive
             (Nat.le_of_lt_succ base.supportPosition.isLt)) base.closure := by
       exact TashkinovClosure.transport_of_fixed hfixed hmissingFixed
         (closureVertices hp) (base.parallel hp).2.1
-    let pos : Fin ((newSeries.data.tree (Fin.last ett.rounds).castSucc).length + 1) :=
-      Fin.cast (congrArg (fun S : TreeSequence G e0 => S.length + 1) htree.symm)
-        base.supportPosition
+    let pos : Fin ((newSeries.data.tree (Fin.last ett.rounds).castSucc).length + 1) := Fin.cast
+      (congrArg (fun S : TreeSequence G e0 => S.length + 1) htree.symm) base.supportPosition
     let baseC := @helperBaseC598 (@V) (@E) inferInstance inferInstance inferInstance inferInstance
         (@G) (@k) (@e0) (@input) (@T) (@phi) (@ett) (@base) (@mu) (@C) (@newInput) (@newSeries)
         (@rp) (@above) (@strict) (@below) (@gen) (@htree) (@hkind) (@chosenAgree) (@closureMu)
@@ -648,8 +582,7 @@ lemma Step1CaseTwoOutsidePrefixHierarchy {V E : Type*}
         (@hBCstrict) (@hCT) (@segTrans) (@coreToB) (@hBtoC) (@stageToB) (@newInput) (@newSeries)
         (@rp) (@above) (@strict) (@below) (@gen) (@htree) (@hkind) (@chosenAgree) (@closureMu)
         (@stageOld) (@stageLast) (@divBound)
-    have ordinaryEq (j : Fin (H.dividerCount + 1)) :
-        KC.stage j.castSucc = H.stage j.castSucc :=
+    have ordinaryEq (j : Fin (H.dividerCount + 1)) : KC.stage j.castSucc = H.stage j.castSucc :=
       stageOld j.castSucc (Nat.le_of_lt_succ j.isLt)
     have starredEq (j : Fin (H.dividerCount + 1)) :
         HierarchyStarredStage KC j = HierarchyStarredStage H j := by
@@ -673,10 +606,9 @@ lemma Step1CaseTwoOutsidePrefixHierarchy {V E : Type*}
     let goodC : GoodHierarchy KC := good.transportOfPrefixColoringAgreement KC rfl rfl rfl
       htree hkind storedEq Bminus hfixed hmissingFixed coreToB closureVertices ordinaryEq starredEq
       stageToB starredToB hCT hBtoC hlenC fixedC nextPrefix
-    have indexedStoredEq (j : Fin (H.dividerCount + 1)) :
-        HierarchyStoredColorsAt KC j = HierarchyStoredColorsAt H j :=
-      H.storedColors_eq_of_agreement KC j j storedEq (starredEq j)
-        (missingEq _ (starredToB j).vertexSet_subset)
+    have indexedStoredEq (j : Fin (H.dividerCount + 1)) : HierarchyStoredColorsAt KC j =
+      HierarchyStoredColorsAt H j := H.storedColors_eq_of_agreement KC j j storedEq (starredEq j)
+      (missingEq _ (starredToB j).vertexSet_subset)
     refine ⟨KC, goodC, hmod, hMPC, terminalRoute, rfl, ?_, ?_, ?_⟩
     · change 2 * ett.rounds + 11 ≤
         (TreeMissingColors mu (newSeries.data.tree (Fin.last ett.rounds).castSucc)).card
@@ -694,8 +626,7 @@ lemma Step1CaseTwoOutsidePrefixHierarchy {V E : Type*}
       have hm := (GoodHierarchyReservedDisjoint good (Fin.last H.dividerCount)).1 eta he hbe
       obtain ⟨v, hv, hbv⟩ := Finset.mem_biUnion.mp hm
       apply hbeta
-      exact Finset.mem_biUnion.mpr ⟨v,
-        TreeSequenceInitialSegmentVertexSetSubset
+      exact Finset.mem_biUnion.mpr ⟨v, TreeSequenceInitialSegmentVertexSetSubset
           (segTrans (segTrans (starredToB _) hBtoC) hCT) hv, hbv⟩
 end GoldbergSeymour
 

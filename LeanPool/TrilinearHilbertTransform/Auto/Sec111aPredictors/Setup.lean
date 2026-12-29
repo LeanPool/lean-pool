@@ -186,18 +186,14 @@ theorem hasCompactSupport_of_zero_outside_Ico {f : ℝ → ℂ} {a r : ℝ}
 mean-zero bumps on disjoint cells of length `r` are jointly Bessel, with a frequency
 weight vanishing quadratically at the modulation frequency and decaying to fourth
 order away from it. -/
-theorem cell_bump_square_function {ι : Type*} (S : Finset ι) (a : ι → ℝ) {r A c : ℝ}
-    (hr : 0 < r) (hA : 0 ≤ A)
-    (hdisj : (S : Set ι).PairwiseDisjoint (fun i => Set.Ico (a i) (a i + r)))
-    (θ Θ : ι → ℝ → ℂ) (hΘ : ∀ i, ContDiff ℝ 1 (Θ i)) (hθ : ∀ i, ContDiff ℝ 2 (θ i))
-    (hΘd : ∀ i, deriv (Θ i) = θ i)
-    (hΘs : ∀ i y, y ∉ Set.Ico (a i) (a i + r) → Θ i y = 0)
-    (hθ2s : ∀ i y, y ∉ Set.Ico (a i) (a i + r) → deriv (deriv (θ i)) y = 0)
-    (hΘb : ∀ i y, ‖Θ i y‖ ≤ A * r) (hθ2b : ∀ i y, ‖deriv (deriv (θ i)) y‖ ≤ A / r ^ 2)
-    (F : Lp ℂ 2 (volume : Measure ℝ)) :
-    ∑ i ∈ S, r⁻¹ * ‖∫ y, conj ((Real.fourierChar (c * y) : ℂ) * θ i y) * F y‖ ^ 2 ≤
-      2 * A ^ 2 * ∫ ξ, bumpMultiplier (r * (ξ - c)) *
-        ‖(𝓕 F : Lp ℂ 2 (volume : Measure ℝ)) ξ‖ ^ 2 := by
+theorem cell_bump_square_function {ι : Type*} (S : Finset ι) (a : ι → ℝ) {r A c : ℝ} (hr : 0 < r)
+    (hA : 0 ≤ A) (hdisj : (S : Set ι).PairwiseDisjoint (fun i => Set.Ico (a i) (a i + r))) (θ Θ :
+    ι → ℝ → ℂ) (hΘ : ∀ i, ContDiff ℝ 1 (Θ i)) (hθ : ∀ i, ContDiff ℝ 2 (θ i)) (hΘd : ∀ i, deriv (Θ
+    i) = θ i) (hΘs : ∀ i y, y ∉ Set.Ico (a i) (a i + r) → Θ i y = 0) (hθ2s : ∀ i y, y ∉ Set.Ico (a
+    i) (a i + r) → deriv (deriv (θ i)) y = 0) (hΘb : ∀ i y, ‖Θ i y‖ ≤ A * r) (hθ2b : ∀ i y, ‖deriv
+    (deriv (θ i)) y‖ ≤ A / r ^ 2) (F : Lp ℂ 2 (volume : Measure ℝ)) : ∑ i ∈ S, r⁻¹ * ‖∫ y, conj
+    ((Real.fourierChar (c * y) : ℂ) * θ i y) * F y‖ ^ 2 ≤ 2 * A ^ 2 * ∫ ξ, bumpMultiplier (r * (ξ
+    - c)) * ‖(𝓕 F : Lp ℂ 2 (volume : Measure ℝ)) ξ‖ ^ 2 := by
   set Fh : Lp ℂ 2 (volume : Measure ℝ) := 𝓕 F with hFh
   have hπ : 0 < 2 * Real.pi := by positivity
   -- frequency multipliers on the low and high regions
@@ -209,8 +205,7 @@ theorem cell_bump_square_function {ι : Type*} (S : Finset ι) (a : ι → ℝ) 
     measurableSet_le (by fun_prop) measurable_const
   have hmLm : Measurable mL := Measurable.ite hlowm (by fun_prop) measurable_const
   have hmHm : Measurable mH := Measurable.ite hlowm measurable_const (by fun_prop)
-  have hnorm : ∀ ξ : ℝ, ‖(2 * Real.pi * Complex.I * ((ξ : ℂ) - c))‖ =
-      2 * Real.pi * |ξ - c| := by
+  have hnorm : ∀ ξ : ℝ, ‖(2 * Real.pi * Complex.I * ((ξ : ℂ) - c))‖ = 2 * Real.pi * |ξ - c| := by
     intro ξ
     rw [show ((ξ : ℂ) - c) = ((ξ - c : ℝ) : ℂ) by push_cast; ring, norm_mul, norm_mul,
       norm_mul, Complex.norm_I, mul_one, Complex.norm_real, Complex.norm_real,
@@ -364,18 +359,15 @@ theorem cell_bump_square_function {ι : Type*} (S : Finset ι) (a : ι → ℝ) 
     rw [← Lp_norm_sq_eq_integral, ← Lp.norm_fourier_eq KH, hFKH, hKhH,
       norm_sq_toLp_mul hmHm hmHb Fh]
   have hFh2i : Integrable (fun ξ => ‖Fh ξ‖ ^ 2) := hFh2.integrable_norm_pow two_ne_zero
-  have hmLi : Integrable (fun ξ => ‖mL ξ‖ ^ 2 * ‖Fh ξ‖ ^ 2) :=
-    hFh2i.bdd_mul (c := (2 * Real.pi / r) ^ 2) (hmLm.norm.pow_const 2).aestronglyMeasurable
-      (Filter.Eventually.of_forall fun ξ => by
+  have hmLi : Integrable (fun ξ => ‖mL ξ‖ ^ 2 * ‖Fh ξ‖ ^ 2) := hFh2i.bdd_mul (c := (2 * Real.pi /
+    r) ^ 2) (hmLm.norm.pow_const 2).aestronglyMeasurable (Filter.Eventually.of_forall fun ξ => by
         rw [Real.norm_of_nonneg (by positivity)]
         exact pow_le_pow_left₀ (norm_nonneg _) (hmLb ξ) 2)
-  have hmHi : Integrable (fun ξ => ‖mH ξ‖ ^ 2 * ‖Fh ξ‖ ^ 2) :=
-    hFh2i.bdd_mul (c := (r ^ 2) ^ 2) (hmHm.norm.pow_const 2).aestronglyMeasurable
-      (Filter.Eventually.of_forall fun ξ => by
+  have hmHi : Integrable (fun ξ => ‖mH ξ‖ ^ 2 * ‖Fh ξ‖ ^ 2) := hFh2i.bdd_mul (c := (r ^ 2) ^ 2)
+    (hmHm.norm.pow_const 2).aestronglyMeasurable (Filter.Eventually.of_forall fun ξ => by
         rw [Real.norm_of_nonneg (by positivity)]
         exact pow_le_pow_left₀ (norm_nonneg _) (hmHb ξ) 2)
-  have hpw : ∀ ξ, r ^ 2 * ‖mL ξ‖ ^ 2 + (r ^ 4)⁻¹ * ‖mH ξ‖ ^ 2 =
-      bumpMultiplier (r * (ξ - c)) := by
+  have hpw : ∀ ξ, r ^ 2 * ‖mL ξ‖ ^ 2 + (r ^ 4)⁻¹ * ‖mH ξ‖ ^ 2 = bumpMultiplier (r * (ξ - c)) := by
     intro ξ
     simp only [hmL, hmH, bumpMultiplier]
     split_ifs with h

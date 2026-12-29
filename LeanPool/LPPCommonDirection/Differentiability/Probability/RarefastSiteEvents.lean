@@ -189,19 +189,14 @@ private theorem rarefast_translation_mem_region
 /-- Steps 1–5 of the proof of Proposition 3.4 of the differentiability preprint: from a positive
 lower bound on the rare-fast crossing probability, good coarse sites with the required
 witnesses. -/
-theorem exists_rarefast_coarse_site_events
-    (μ : Measure ℝ) [IsProbabilityMeasure μ]
-    (hneg : ∃ p : ℝ, 1 < p ∧
-      (∫⁻ x, ENNReal.ofReal ((max (-x) 0) ^ p) ∂μ) < ∞)
-    (hpos : (∫⁻ t in Ioi (0 : ℝ), (μ (Ioi t)) ^ (1 / 2 : ℝ)) < ∞)
-    (g : Quadrant → ℝ) (hgcont : Continuous g)
-    (hghom : ∀ (c : ℝ≥0) (x : Quadrant), g (c * x.1, c * x.2) = (c : ℝ) * g x)
-    (hgconc : ∀ (x y : Quadrant) (r t : ℝ≥0), r + t = 1 →
-      (r : ℝ) * g x + (t : ℝ) * g y ≤ g (r * x.1 + t * y.1, r * x.2 + t * y.2))
-    (hgshape : ∀ᵐ ω ∂environmentLaw μ, ∀ ε : ℝ, 0 < ε →
-      ∃ N : ℕ, 1 ≤ N ∧ ∀ d : ℕ × ℕ, N ≤ d.1 + d.2 →
-        |lastPassage ω 0 d - g ((d.1 : ℝ≥0), (d.2 : ℝ≥0))| ≤
-          ε * ((d.1 + d.2 : ℕ) : ℝ))
+theorem exists_rarefast_coarse_site_events (μ : Measure ℝ) [IsProbabilityMeasure μ] (hneg : ∃ p :
+    ℝ, 1 < p ∧ (∫⁻ x, ENNReal.ofReal ((max (-x) 0) ^ p) ∂μ) < ∞) (hpos : (∫⁻ t in Ioi (0 : ℝ), (μ
+    (Ioi t)) ^ (1 / 2 : ℝ)) < ∞) (g : Quadrant → ℝ) (hgcont : Continuous g) (hghom : ∀ (c : ℝ≥0)
+    (x : Quadrant), g (c * x.1, c * x.2) = (c : ℝ) * g x) (hgconc : ∀ (x y : Quadrant) (r t :
+    ℝ≥0), r + t = 1 → (r : ℝ) * g x + (t : ℝ) * g y ≤ g (r * x.1 + t * y.1, r * x.2 + t * y.2))
+    (hgshape : ∀ᵐ ω ∂environmentLaw μ, ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, 1 ≤ N ∧ ∀ d : ℕ × ℕ, N ≤ d.1 +
+    d.2 →
+        |lastPassage ω 0 d - g ((d.1 : ℝ≥0), (d.2 : ℝ≥0))| ≤ ε * ((d.1 + d.2 : ℕ) : ℝ))
     (a : ℝ) (ha₀ : 0 < a) (ha₁ : a < 1)
     (R ε σ : ℝ) (hR : 0 < R) (hε : 0 < ε) (hσ : σ = 1 ∨ σ = -1) :
     let H : ℝ → ℝ := fun h => quadrantExtension g (a + h, 1 - a - h)
@@ -209,10 +204,9 @@ theorem exists_rarefast_coarse_site_events
       if σ = 1 then derivWithin H (Ioi 0) 0 else derivWithin H (Iio 0) 0
     let rho : Lattice → ℝ := fun z => (1 - a) * (z.1 : ℝ) - a * (z.2 : ℝ)
     let f : Lattice → ℝ := fun z => H 0 * ((z.1 : ℝ) + (z.2 : ℝ)) + slope * rho z
-    let E : ℝ → ℕ → Set Environment := fun s n => {ω | ∃ u : Lattice,
-      u.1 + u.2 = 0 ∧ ∃ e : ℕ × ℕ, e.1 + e.2 = n ∧ ∃ q : Path u e,
-        (∀ i, |rho (q.vertex i)| ≤ R * s) ∧
-        f (q.vertex (Fin.last (e.1 + e.2)) - u) - pathWeight ω q < -(ε * s)}
+    let E : ℝ → ℕ → Set Environment := fun s n => {ω | ∃ u : Lattice, u.1 + u.2 = 0 ∧ ∃ e : ℕ × ℕ,
+      e.1 + e.2 = n ∧ ∃ q : Path u e, (∀ i, |rho (q.vertex i)| ≤ R * s) ∧ f (q.vertex (Fin.last
+      (e.1 + e.2)) - u) - pathWeight ω q < -(ε * s)}
     ∀ ζ : ℝ, 0 < ζ → ∀ p₀ : ℝ, 0 < p₀ →
     ∃ T : ℕ, 1 ≤ T ∧ ∃ D₀ : ℝ, 1 ≤ D₀ ∧ ∃ s₂ : ℝ, 1 ≤ s₂ ∧
     ∀ (s : ℝ) (n : ℕ), s₂ ≤ s → p₀ ≤ (environmentLaw μ).real (E s n) →
@@ -221,33 +215,19 @@ theorem exists_rarefast_coarse_site_events
       let t : ℕ × ℕ → ℕ := fun v => v.1 + v.2
       let Y : ℕ × ℕ → ℝ := fun v => σ * ((v.1 + 2 * v.2 : ℕ) : ℝ) * S
       let Reg : ℕ × ℕ → Set Lattice := fun v =>
-        {z | ((t v * L : ℕ) : ℤ) ≤ z.1 + z.2 ∧
-          z.1 + z.2 ≤ (((t v + 1) * L : ℕ) : ℤ) ∧
+        {z | ((t v * L : ℕ) : ℤ) ≤ z.1 + z.2 ∧ z.1 + z.2 ≤ (((t v + 1) * L : ℕ) : ℤ) ∧
           |rho z - Y v| ≤ 4 * S}
-      ∃ G : ℕ × ℕ → Set Environment,
-        (∀ v, MeasurableSet (G v)) ∧
-        (∀ v, (environmentLaw μ).real ((G v)ᶜ) ≤ ζ) ∧
-        (∀ F : Finset (ℕ × ℕ),
-          (∀ u ∈ F, ∀ v ∈ F, u ≠ v →
-            10 < Nat.dist u.1 v.1 ∨ 10 < Nat.dist u.2 v.2) →
-          iIndepSet (fun v : {u : ℕ × ℕ // u ∈ F} => G v.1) (environmentLaw μ)) ∧
-        (∀ v (ω ω' : Environment), (∀ z ∈ Reg v, ω z = ω' z) →
-          (ω ∈ G v ↔ ω' ∈ G v)) ∧
-        ∀ v, ∀ ω ∈ G v,
-          (∃ c : ℝ, |c - Y v| + R * s ≤ S / 4 ∧
-            ∃ u : Lattice, u.1 + u.2 = ((t v * L : ℕ) : ℤ) ∧
-            ∃ e : ℕ × ℕ, e.1 + e.2 = n ∧ ∃ q : Path u e,
-              (∀ i, |rho (q.vertex i) - c| ≤ R * s) ∧
-              f (q.vertex (Fin.last (e.1 + e.2)) - u) - pathWeight ω q <
-                -(ε * s)) ∧
-          (∀ v' : ℕ × ℕ, (v' = v + (1, 0) ∨ v' = v + (0, 1)) →
-            ∀ u u' : Lattice,
-              u.1 + u.2 = ((t v * L + n : ℕ) : ℤ) → |rho u - Y v| ≤ S / 4 →
-              u'.1 + u'.2 = (((t v + 1) * L : ℕ) : ℤ) → |rho u' - Y v'| ≤ S / 4 →
-              ∃ e : ℕ × ℕ, ∃ q : Path u e,
-                q.vertex (Fin.last (e.1 + e.2)) = u' ∧
-                f (u' - u) - pathWeight ω q ≤ ε * s / 2 ∧
-                ∀ i, |rho (q.vertex i) - Y v| ≤ 4 * S) := by
+      ∃ G : ℕ × ℕ → Set Environment, (∀ v, MeasurableSet (G v)) ∧ (∀ v, (environmentLaw μ).real
+        ((G v)ᶜ) ≤ ζ) ∧ (∀ F : Finset (ℕ × ℕ), (∀ u ∈ F, ∀ v ∈ F, u ≠ v → 10 < Nat.dist u.1 v.1 ∨
+        10 < Nat.dist u.2 v.2) → iIndepSet (fun v : {u : ℕ × ℕ // u ∈ F} => G v.1) (environmentLaw
+        μ)) ∧ (∀ v (ω ω' : Environment), (∀ z ∈ Reg v, ω z = ω' z) → (ω ∈ G v ↔ ω' ∈ G v)) ∧ ∀ v,
+        ∀ ω ∈ G v, (∃ c : ℝ, |c - Y v| + R * s ≤ S / 4 ∧ ∃ u : Lattice, u.1 + u.2 = ((t v * L : ℕ)
+        : ℤ) ∧ ∃ e : ℕ × ℕ, e.1 + e.2 = n ∧ ∃ q : Path u e, (∀ i, |rho (q.vertex i) - c| ≤ R * s)
+        ∧ f (q.vertex (Fin.last (e.1 + e.2)) - u) - pathWeight ω q < -(ε * s)) ∧ (∀ v' : ℕ × ℕ,
+        (v' = v + (1, 0) ∨ v' = v + (0, 1)) → ∀ u u' : Lattice, u.1 + u.2 = ((t v * L + n : ℕ) :
+        ℤ) → |rho u - Y v| ≤ S / 4 → u'.1 + u'.2 = (((t v + 1) * L : ℕ) : ℤ) → |rho u' - Y v'| ≤ S
+        / 4 → ∃ e : ℕ × ℕ, ∃ q : Path u e, q.vertex (Fin.last (e.1 + e.2)) = u' ∧ f (u' - u) -
+        pathWeight ω q ≤ ε * s / 2 ∧ ∀ i, |rho (q.vertex i) - Y v| ≤ 4 * S) := by
   intro H slope rho f E ζ hζ p₀ hp₀
   have hrho : ∀ z : Lattice, rho z = (1 - a) * (z.1 : ℝ) - a * (z.2 : ℝ) := fun _ => rfl
   -- Step 1: the number of trials `T` with `(1 - p₀)^T < ζ/2`.
@@ -259,12 +239,10 @@ theorem exists_rarefast_coarse_site_events
     (pow_le_pow_of_le_one hy0 hy1 (Nat.le_succ N)).trans_lt hN
   -- Steps 3–4: the connector scale for `C₀ = 200 T (R+1)`.
   have hT1 : (1 : ℝ) ≤ ((N + 1 : ℕ) : ℝ) := by exact_mod_cast Nat.le_add_left 1 N
-  have hTR : 1 ≤ ((N + 1 : ℕ) : ℝ) * (R + 1) :=
-    one_le_mul_of_one_le_of_one_le hT1 (by linarith)
+  have hTR : 1 ≤ ((N + 1 : ℕ) : ℝ) * (R + 1) := one_le_mul_of_one_le_of_one_le hT1 (by linarith)
   have hC₀ : 1 ≤ 200 * ((N + 1 : ℕ) : ℝ) * (R + 1) := by linarith
-  obtain ⟨D₀, hDC, s₁, -, p, -, hpt, hconn⟩ :=
-    exists_rarefast_connector_scale μ hneg hpos g hgcont hghom hgconc hgshape a ha₀ ha₁
-      ε σ (200 * ((N + 1 : ℕ) : ℝ) * (R + 1)) hε hσ hC₀
+  obtain ⟨D₀, hDC, s₁, -, p, -, hpt, hconn⟩ := exists_rarefast_connector_scale μ hneg hpos g
+    hgcont hghom hgconc hgshape a ha₀ ha₁ ε σ (200 * ((N + 1 : ℕ) : ℝ) * (R + 1)) hε hσ hC₀
   have hD1 : 1 ≤ D₀ := by linarith
   obtain ⟨s₃, hs₃⟩ := eventually_atTop.1 (hpt.eventually (lt_mem_nhds
     (by linarith : 1 - ζ / 4 < (1 : ℝ))))
@@ -314,21 +292,18 @@ theorem exists_rarefast_coarse_site_events
   obtain ⟨cz, hczl, hF4, hdisjv⟩ :=
     exists_rarefast_block_centres a R s S N n L K Y t rho hrho hR hspos hK hSdef hB3 hRsB hTB
   -- Membership in the region of a site.
-  have hmemReg : ∀ v (z : Lattice), ((t v * L : ℕ) : ℤ) ≤ z.1 + z.2 →
-      z.1 + z.2 ≤ ((t v * L + n : ℕ) : ℤ) + (⌈D₀ * s⌉₊ : ℤ) → |rho z - Y v| ≤ 4 * S →
-      z ∈ Reg v := by
+  have hmemReg : ∀ v (z : Lattice), ((t v * L : ℕ) : ℤ) ≤ z.1 + z.2 → z.1 + z.2 ≤ ((t v * L + n :
+      ℕ) : ℤ) + (⌈D₀ * s⌉₊ : ℤ) → |rho z - Y v| ≤ 4 * S → z ∈ Reg v := by
     intro v z h1 h2 h3
     change _ ∧ _ ∧ _
     exact ⟨h1, by rw [hlev]; exact h2, h3⟩
   have hblock :=
     rarefast_translation_mem_region a R s S D₀ n L K Y t rho hrho Reg cz hK hczl hF4 hmemReg
   -- Steps 3–4: the connection events.
-  let Conn : ℕ × ℕ → ℕ × ℕ → Set Environment := fun v v' => {ω | ∀ u u' : Lattice,
-    u.1 + u.2 = ((t v * L + n : ℕ) : ℤ) → |rho u - Y v| ≤ S / 4 →
-    u'.1 + u'.2 = ((t v * L + n : ℕ) : ℤ) + (⌈D₀ * s⌉₊ : ℤ) → |rho u' - Y v'| ≤ S / 4 →
-    ∃ e : ℕ × ℕ, ∃ q : Path u e, q.vertex (Fin.last (e.1 + e.2)) = u' ∧
-      f (u' - u) - pathWeight ω q ≤ ε * s / 2 ∧
-      ∀ i, |rho (q.vertex i) - Y v| ≤ 4 * S}
+  let Conn : ℕ × ℕ → ℕ × ℕ → Set Environment := fun v v' => {ω | ∀ u u' : Lattice, u.1 + u.2 = ((t
+    v * L + n : ℕ) : ℤ) → |rho u - Y v| ≤ S / 4 → u'.1 + u'.2 = ((t v * L + n : ℕ) : ℤ) + (⌈D₀ *
+    s⌉₊ : ℤ) → |rho u' - Y v'| ≤ S / 4 → ∃ e : ℕ × ℕ, ∃ q : Path u e, q.vertex (Fin.last (e.1 +
+    e.2)) = u' ∧ f (u' - u) - pathWeight ω q ≤ ε * s / 2 ∧ ∀ i, |rho (q.vertex i) - Y v| ≤ 4 * S}
   have hConn : ∀ v v', (v' = v + (1, 0) ∨ v' = v + (0, 1)) →
       MeasurableSet (Conn v v') ∧ p s ≤ (environmentLaw μ).real (Conn v v') := by
     intro v v' hv'
@@ -356,11 +331,9 @@ theorem exists_rarefast_coarse_site_events
     rw [hend] at hlast
     simp only [Fin.val_last] at hlast
     rw [← pathWeight_congr_vertices q ω ω' fun i => hag _ (hmemReg v _
-      (by have := q.level i; omega)
-      (by have := q.level i; have := i.isLt; omega) (htube i))]
+      (by have := q.level i; omega) (by have := q.level i; have := i.isLt; omega) (htube i))]
     exact hdef
-  have hGdir : ∀ v (ω ω' : Environment), (∀ z ∈ Reg v, ω z = ω' z) →
-      ω ∈ G v → ω' ∈ G v := by
+  have hGdir : ∀ v (ω ω' : Environment), (∀ z ∈ Reg v, ω z = ω' z) → ω ∈ G v → ω' ∈ G v := by
     intro v ω ω' hag hω
     simp only [G, Set.mem_inter_iff, Set.mem_iUnion, Set.mem_preimage] at hω ⊢
     obtain ⟨⟨⟨j, hj'⟩, h1⟩, h2⟩ := hω
@@ -376,8 +349,7 @@ theorem exists_rarefast_coarse_site_events
       ((t v * L : ℕ) : ℤ) L (by linarith)
     refine ⟨Q, fun z => ?_⟩
     rw [hQ z]
-    have hcast : (((t v + 1) * L : ℕ) : ℤ) = ((t v * L : ℕ) : ℤ) + (L : ℤ) := by
-      push_cast; ring
+    have hcast : (((t v + 1) * L : ℕ) : ℤ) = ((t v * L : ℕ) : ℤ) + (L : ℤ) := by push_cast; ring
     constructor
     · rintro ⟨h1, h2, h3⟩
       exact hmemReg v z h1 (by rw [← hlev, hcast]; exact h2) h3

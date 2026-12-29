@@ -1372,51 +1372,38 @@ theorem preCost_mono {n N k k' Bk Bl Bg : ℕ} (h : k ≤ k') :
 
 /-- **Align.** If every isomorphism of `x` with `y` in `G` carries `X` to one of the
 candidates `Ys`, the answer is correct for `G`. -/
-theorem RunsWithin.alignProg {τ : Ty} {O : Type} {n N : ℕ} [MulAction (Perm (Fin (N - n))) O]
-    (hO : MeetsContractOn DV alignOps X.O)
-    (hPre : ∀ op x, alignOps op → GroupPre DV op x → X.Pre op x)
-    {gs : GensData} {d : D.denote} (hGv : GroupValid DV N gs d)
-    (hG : IsInvariant (GensData.denote N gs) (baseSet n N))
-    (halt : alternatingGroup (Fin (N - n)) ≤ (baseHom _ n hG).range)
-    {S : StructOps (N - n) τ.denote O} {Valid : τ.denote → Prop} (hS : S.Spec Valid)
-    {gensP : τ.denote → Prog (groupSig D) (a, b) Ty.denote Ty.gens} {cG : ℕ}
-    (hgensP : ∀ x, Valid x → RunsWithin X body (gensP x) (S.gens x) cG)
-    {isoP : τ.denote → τ.denote → Prog (groupSig D) (a, b) Ty.denote (.option Ty.perm)}
-    {cI : ℕ} (hisoP : ∀ x y, Valid x → Valid y → RunsWithin X body (isoP x y) (S.iso x y) cI)
-    {X₀ : τ.denote} {Ys : List τ.denote} (hX : Valid X₀) (hYs : ∀ Y ∈ Ys, Valid Y)
-    {xy : StrData × StrData} {w : WinData} (hw : w.Valid N)
-    (hWG : IsInvariant (GensData.denote N gs) (w.denote N))
-    (halign : ∀ g ∈ iso (w.denote N) 1 (GensData.denote N gs) (xy.1.denote N) (xy.2.denote N),
-      ∃ Y ∈ Ys, ∃ h : g ∈ GensData.denote N gs, baseHom _ n hG ⟨g, h⟩ • S.dec X₀ = S.dec Y)
-    {Cb s BgP Bmem Bk Bl Bg1 Bgen : ℕ}
-    (hBgP : X.B.call GroupOp.generate (N - n, gs.map (baseD n N))
-      (X.O.run GroupOp.generate (N - n, gs.map (baseD n N))) ≤ BgP)
+theorem RunsWithin.alignProg {τ : Ty} {O : Type} {n N : ℕ} [MulAction (Perm (Fin (N - n))) O] (hO
+    : MeetsContractOn DV alignOps X.O) (hPre : ∀ op x, alignOps op → GroupPre DV op x → X.Pre op
+    x) {gs : GensData} {d : D.denote} (hGv : GroupValid DV N gs d) (hG : IsInvariant
+    (GensData.denote N gs) (baseSet n N)) (halt : alternatingGroup (Fin (N - n)) ≤ (baseHom _ n
+    hG).range) {S : StructOps (N - n) τ.denote O} {Valid : τ.denote → Prop} (hS : S.Spec Valid)
+    {gensP : τ.denote → Prog (groupSig D) (a, b) Ty.denote Ty.gens} {cG : ℕ} (hgensP : ∀ x, Valid
+    x → RunsWithin X body (gensP x) (S.gens x) cG) {isoP : τ.denote → τ.denote → Prog (groupSig D)
+    (a, b) Ty.denote (.option Ty.perm)} {cI : ℕ} (hisoP : ∀ x y, Valid x → Valid y → RunsWithin X
+    body (isoP x y) (S.iso x y) cI) {X₀ : τ.denote} {Ys : List τ.denote} (hX : Valid X₀) (hYs : ∀
+    Y ∈ Ys, Valid Y) {xy : StrData × StrData} {w : WinData} (hw : w.Valid N) (hWG : IsInvariant
+    (GensData.denote N gs) (w.denote N)) (halign : ∀ g ∈ iso (w.denote N) 1 (GensData.denote N gs)
+    (xy.1.denote N) (xy.2.denote N), ∃ Y ∈ Ys, ∃ h : g ∈ GensData.denote N gs, baseHom _ n hG ⟨g,
+    h⟩ • S.dec X₀ = S.dec Y) {Cb s BgP Bmem Bk Bl Bg1 Bgen : ℕ} (hBgP : X.B.call GroupOp.generate
+    (N - n, gs.map (baseD n N)) (X.O.run GroupOp.generate (N - n, gs.map (baseD n N))) ≤ BgP)
     (hBmem : ∀ g : PermData, g.Valid (N - n) → X.B.call GroupOp.mem (pModel X.O n (N, gs, d), g)
-      (X.O.run GroupOp.mem (pModel X.O n (N, gs, d), g)) ≤ Bmem)
-    (hBk : X.B.call GroupOp.kernel ((N, gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤ Bk)
-    (hBl : ∀ π : PermData, X.B.call GroupOp.lift ((N, gs, d), (baseWin n N, π))
-      (liftModel X.O n (N, gs, d) π) ≤ Bl)
-    (hBg1 : X.B.call GroupOp.generate
-      (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (S.gens X₀))).map
-        (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-      (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-        (S.gens X₀)))) ≤ Bg1)
-    (hBgen : ∀ gs' : GensData, GensData.AllValid N gs' → gs'.length ≤ Ys.length * (s + 1) →
-      GensData.denote N gs' ≤ GensData.denote N gs →
-      X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ Bgen)
-    {sub : InstData D → Prog (groupSig D) (a, b) Ty.denote (Ty.answer D)}
-    (hsub : SubSolves X body DV sub (fun I => I.1 = xy ∧ I.2.1 = w ∧
-      I.2.2.2 = preModel X.O n (N, gs, d)
-        (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (S.gens X₀))) ∧ I.Valid DV)
-      (fun _ => Cb) s) :
-    ∃ ans : AnswerData D,
-      RunsWithin X body (Align.alignProg sub gensP isoP n xy w (N, gs, d) X₀ Ys) ans
-        (alignCost n N gs.length (S.gens X₀).length Ys.length cG cI BgP Bmem Bk Bl Bg1 Bgen Cb
-          s) ∧
-      AnsOK DV N (w.denote N) 1 (GensData.denote N gs) (xy.1.denote N) (xy.2.denote N) ans ∧
-      ∀ sGen, (∀ gs', GensData.AllValid N gs' → GensData.denote N gs' ≤ GensData.denote N gs →
-          (X.O.run GroupOp.generate (N, gs')).2.1.length ≤ sGen) →
-        ∀ c : CosetData D, ans = some c → c.2.gens.length ≤ sGen := by
+    (X.O.run GroupOp.mem (pModel X.O n (N, gs, d), g)) ≤ Bmem) (hBk : X.B.call GroupOp.kernel ((N,
+    gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤ Bk) (hBl : ∀ π : PermData, X.B.call
+    GroupOp.lift ((N, gs, d), (baseWin n N, π)) (liftModel X.O n (N, gs, d) π) ≤ Bl) (hBg1 :
+    X.B.call GroupOp.generate (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (S.gens
+    X₀))).map (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1) (preModel X.O n (N,
+    gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (S.gens X₀)))) ≤ Bg1) (hBgen : ∀
+    gs' : GensData, GensData.AllValid N gs' → gs'.length ≤ Ys.length * (s + 1) → GensData.denote N
+    gs' ≤ GensData.denote N gs → X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N,
+    gs')) ≤ Bgen) {sub : InstData D → Prog (groupSig D) (a, b) Ty.denote (Ty.answer D)} (hsub :
+    SubSolves X body DV sub (fun I => I.1 = xy ∧ I.2.1 = w ∧ I.2.2.2 = preModel X.O n (N, gs, d)
+    (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (S.gens X₀))) ∧ I.Valid DV) (fun _ => Cb)
+    s) : ∃ ans : AnswerData D, RunsWithin X body (Align.alignProg sub gensP isoP n xy w (N, gs, d)
+    X₀ Ys) ans (alignCost n N gs.length (S.gens X₀).length Ys.length cG cI BgP Bmem Bk Bl Bg1 Bgen
+    Cb s) ∧ AnsOK DV N (w.denote N) 1 (GensData.denote N gs) (xy.1.denote N) (xy.2.denote N) ans ∧
+    ∀ sGen, (∀ gs', GensData.AllValid N gs' → GensData.denote N gs' ≤ GensData.denote N gs →
+    (X.O.run GroupOp.generate (N, gs')).2.1.length ≤ sGen) → ∀ c : CosetData D, ans = some c →
+    c.2.gens.length ≤ sGen := by
   -- `P`
   have hgenO : MeetsContractOn DV (· = .generate) X.O := fun op x h hx => hO op x (Or.inl h) hx
   have hgenP : ∀ x, GroupPre DV .generate x → X.Pre .generate x :=
@@ -1430,8 +1417,7 @@ theorem RunsWithin.alignProg {τ : Ty} {O : Type} {n N : ℕ} [MulAction (Perm (
     · exact Or.inr (Or.inr (Or.inl h))
     · exact Or.inr (Or.inr (Or.inr h))
     · exact Or.inl h) hx
-  have hpreP : ∀ op x, preOps op → GroupPre DV op x → X.Pre op x := fun op x h hx => hPre op x
-    (by
+  have hpreP : ∀ op x, preOps op → GroupPre DV op x → X.Pre op x := fun op x h hx => hPre op x (by
       rcases h with h | h | h
       · exact Or.inr (Or.inr (Or.inl h))
       · exact Or.inr (Or.inr (Or.inr h))
@@ -1483,8 +1469,7 @@ theorem RunsWithin.alignProg {τ : Ty} {O : Type} {n N : ℕ} [MulAction (Perm (
       (S.dec X₀)).comap (baseHom _ n hG)).map (GensData.denote N₁ gs).subtype := by
     rw [hG1den, hLcl, al_comap_inf_range]
   -- the candidates
-  have hcall : ∀ Y ∈ Ys, ∃ ans : AnswerData D,
-      RunsWithin X body
+  have hcall : ∀ Y ∈ Ys, ∃ ans : AnswerData D, RunsWithin X body
         (Align.alignCall sub isoP n xy w (N₁, gs, d) (N₁ - n, ps, e) (N₁, g1s, e1) gfs X₀ Y)
         ans (alignCallCost n N₁ gfs.length cI Bmem Bl Cb) ∧
       (Answer.denote (ans.denote N₁) = isoTo (w.denote N₁) (GensData.denote N₁ gs)

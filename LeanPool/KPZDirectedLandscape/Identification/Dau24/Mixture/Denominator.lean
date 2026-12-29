@@ -177,23 +177,18 @@ theorem outerExcess_nonneg (hS0 : -S ≤ 0) (hTS : (T : ℝ) ≤ S) (x y : ℝ)
 /-- **DAU-L32′ (one line).** With `θ = h / (2 (S - T))`, `κ = (1/S + 1/(S - T)) / 4` and the tube
 probability `p` of the bridge on `[0, T]`:
 `G(NI_J)⁵ ≤ (32 e^{4κh²} / p⁴) G(NI)⁴ ∫_{NI_J} e^{4θY} dG`. -/
-theorem bridge_avoid_ratio_bound (hS : -S < S) (hS0 : -S < 0) (hT : (0 : ℝ) < T)
-    (hTS : (T : ℝ) < S) {p : ℝ≥0∞} (hp0 : 0 < p) (hp1 : p ≤ 1)
-    (hp : ∀ x' y' : ℝ, (brownianBridgeLaw hT x' y' (scaledPathLaw 2 standardWienerPathLaw) :
-      Measure C(Icc 0 (T : ℝ), ℝ)) {Z | ‖Z - brownianBridgePath hT x' y' 0‖ < 1} = p)
-    (x y : ℝ) (g : C(ℝ, ℝ)) (H : ℝ) (hg : ∀ u ∈ Icc 0 (T : ℝ), g u ≤ H - 1)
-    (hpos : 0 < (brownianBridgeLaw hS x y (scaledPathLaw 2 standardWienerPathLaw) :
-        Measure C(Icc (-S) S, ℝ)) (wallAvoid (-S) S g)) :
-    (brownianBridgeLaw hS x y (scaledPathLaw 2 standardWienerPathLaw) :
-        Measure C(Icc (-S) S, ℝ)) (jAvoid S T g) ^ 5 ≤
-      ENNReal.ofReal (32 * Real.exp (4 * ((1 / S + 1 / (S - T)) / 4) *
-          liftHeight T g H ^ 2) / p.toReal ^ 4) *
-        (brownianBridgeLaw hS x y (scaledPathLaw 2 standardWienerPathLaw) :
-          Measure C(Icc (-S) S, ℝ)) (wallAvoid (-S) S g) ^ 4 *
-        ∫⁻ X in jAvoid S T g, ENNReal.ofReal (Real.exp (4 * (liftHeight T g H / (2 * (S - T))) *
-          outerExcess hS0.le hTS.le x y X))
-          ∂(brownianBridgeLaw hS x y (scaledPathLaw 2 standardWienerPathLaw) :
-            Measure C(Icc (-S) S, ℝ)) := by
+theorem bridge_avoid_ratio_bound (hS : -S < S) (hS0 : -S < 0) (hT : (0 : ℝ) < T) (hTS : (T : ℝ) <
+    S) {p : ℝ≥0∞} (hp0 : 0 < p) (hp1 : p ≤ 1) (hp : ∀ x' y' : ℝ, (brownianBridgeLaw hT x' y'
+    (scaledPathLaw 2 standardWienerPathLaw) : Measure C(Icc 0 (T : ℝ), ℝ)) {Z | ‖Z -
+    brownianBridgePath hT x' y' 0‖ < 1} = p) (x y : ℝ) (g : C(ℝ, ℝ)) (H : ℝ) (hg : ∀ u ∈ Icc 0 (T
+    : ℝ), g u ≤ H - 1) (hpos : 0 < (brownianBridgeLaw hS x y (scaledPathLaw 2
+    standardWienerPathLaw) : Measure C(Icc (-S) S, ℝ)) (wallAvoid (-S) S g)) : (brownianBridgeLaw
+    hS x y (scaledPathLaw 2 standardWienerPathLaw) : Measure C(Icc (-S) S, ℝ)) (jAvoid S T g) ^ 5
+    ≤ ENNReal.ofReal (32 * Real.exp (4 * ((1 / S + 1 / (S - T)) / 4) * liftHeight T g H ^ 2) /
+    p.toReal ^ 4) * (brownianBridgeLaw hS x y (scaledPathLaw 2 standardWienerPathLaw) : Measure
+    C(Icc (-S) S, ℝ)) (wallAvoid (-S) S g) ^ 4 * ∫⁻ X in jAvoid S T g, ENNReal.ofReal (Real.exp (4
+    * (liftHeight T g H / (2 * (S - T))) * outerExcess hS0.le hTS.le x y X)) ∂(brownianBridgeLaw
+    hS x y (scaledPathLaw 2 standardWienerPathLaw) : Measure C(Icc (-S) S, ℝ)) := by
   set G := (brownianBridgeLaw hS x y (scaledPathLaw 2 standardWienerPathLaw) :
     Measure C(Icc (-S) S, ℝ))
   set h := liftHeight T g H
@@ -211,8 +206,7 @@ theorem bridge_avoid_ratio_bound (hS : -S < S) (hS0 : -S < 0) (hT : (0 : ℝ) < 
   have hh : 1 ≤ h := le_max_of_le_left (by linarith)
   have hθ : 0 ≤ θ := div_nonneg (by linarith) (by linarith)
   have hYm := measurable_outerExcess hS0.le hTS.le x y
-  have hf : Measurable f :=
-    (Real.measurable_exp.comp (measurable_const.mul hYm)).ennreal_ofReal
+  have hf : Measurable f := (Real.measurable_exp.comp (measurable_const.mul hYm)).ennreal_ofReal
   have hp_top : p ≠ ⊤ := ne_top_of_le_ne_top ENNReal.one_ne_top hp1
   have hpr : 0 < p.toReal := ENNReal.toReal_pos hp0.ne' hp_top
   have hAB : A ≤ B := measure_mono fun X hX u _ => hX u
@@ -276,10 +270,9 @@ theorem bridge_avoid_ratio_bound (hS : -S < S) (hS0 : -S < 0) (hT : (0 : ℝ) < 
     exact ENNReal.ofReal_le_ofReal (by linarith)
   -- Cameron–Martin shift by the tent of height `h` (DAU-L33).
   set m := Real.exp (-lam - κ * h ^ 2)
-  have hshift := dau24_bridge_tent_shift_lower 2 (by norm_num) hS hS0 hT.le hTS h x y
-    (E := jAvoid S T g) (S := S' ∩ jAvoid S T g) hJ (hS'.inter hJ)
-    (fun X hX => dau24_avoid_add_tent (c := h) hS0 hTS (by linarith) g
-      {r | r ≤ 0 ∨ (T : ℝ) ≤ r} X hX) m (by
+  have hshift := dau24_bridge_tent_shift_lower 2 (by norm_num) hS hS0 hT.le hTS h x y (E := jAvoid
+    S T g) (S := S' ∩ jAvoid S T g) hJ (hS'.inter hJ) (fun X hX => dau24_avoid_add_tent (c := h)
+    hS0 hTS (by linarith) g {r | r ≤ 0 ∨ (T : ℝ) ≤ r} X hX) m (by
         rintro X ⟨⟨hX1, -⟩, -⟩
         unfold dau24TentDensity
         apply ENNReal.ofReal_le_ofReal
@@ -297,22 +290,19 @@ theorem bridge_avoid_ratio_bound (hS : -S < S) (hS0 : -S < 0) (hT : (0 : ℝ) < 
           have e1 : -h * (X (ptZero hS0.le hTS.le) - x) / S ≥
               -(h * max (X (ptZero hS0.le hTS.le) - x) 0 / (S - T)) := by
             rw [neg_mul, neg_div, ge_iff_le, neg_le_neg_iff]
-            calc h * (X (ptZero hS0.le hTS.le) - x) / S
-                ≤ h * max (X (ptZero hS0.le hTS.le) - x) 0 / S :=
-                  div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hY0 (by linarith))
-                    hSpos.le
+            calc h * (X (ptZero hS0.le hTS.le) - x) / S ≤ h * max (X (ptZero hS0.le hTS.le) - x) 0
+                / S := div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hY0 (by linarith))
+                hSpos.le
               _ ≤ h * max (X (ptZero hS0.le hTS.le) - x) 0 / (S - T) := by
                   rw [div_eq_mul_one_div, div_eq_mul_one_div (h * _)]
                   exact mul_le_mul_of_nonneg_left hinv (mul_nonneg (by linarith) hm0)
           have e2 : -h * (X (ptT hS0.le hTS.le) - y) / (S - T) ≥
               -(h * max (X (ptT hS0.le hTS.le) - y) 0 / (S - T)) := by
             rw [neg_mul, neg_div, ge_iff_le, neg_le_neg_iff]
-            exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hYT (by linarith))
-              hST.le
-          have e3 : 2 * θ * (max (X (ptZero hS0.le hTS.le) - x) 0 +
-              max (X (ptT hS0.le hTS.le) - y) 0) =
-              h * max (X (ptZero hS0.le hTS.le) - x) 0 / (S - T) +
-                h * max (X (ptT hS0.le hTS.le) - y) 0 / (S - T) := by
+            exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hYT (by linarith)) hST.le
+          have e3 : 2 * θ * (max (X (ptZero hS0.le hTS.le) - x) 0 + max (X (ptT hS0.le hTS.le) -
+              y) 0) = h * max (X (ptZero hS0.le hTS.le) - x) 0 / (S - T) + h * max (X (ptT hS0.le
+              hTS.le) - y) 0 / (S - T) := by
             simp only [θ]; field_simp
           linarith
         have hκ : ((-h) ^ 2 / (0 - -S) + (-h) ^ 2 / (S - T)) / (2 * ((2 : ℝ≥0) : ℝ)) =
@@ -358,8 +348,7 @@ theorem bridge_avoid_ratio_bound (hS : -S < S) (hS0 : -S < 0) (hT : (0 : ℝ) < 
             ENNReal.ofReal_toReal hp_top, mul_assoc]
       _ ≤ p * (ENNReal.ofReal m * G (S' ∩ jAvoid S T g)) :=
           mul_le_mul_right (mul_le_mul_right hgood _) _
-      _ ≤ p * G (jAvoid S T g ∩ {X | H ≤ X (ptZero hS0.le hTS.le) ∧
-            H ≤ X (ptT hS0.le hTS.le)}) :=
+      _ ≤ p * G (jAvoid S T g ∩ {X | H ≤ X (ptZero hS0.le hTS.le) ∧ H ≤ X (ptT hS0.le hTS.le)}) :=
           mul_le_mul_right (hshift.trans (measure_mono htarget)) _
       _ ≤ A := hA1
   have hchainR : p.toReal * m * (b / 2) ≤ a := by

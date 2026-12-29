@@ -1028,21 +1028,16 @@ than `0` is ever mapped into `D`, `Φ` is the Riemann map of `D` with `Φ(i) = 0
 and `|ϕ| < CB` on the
 hyperbolic ball of radius `log 4` about `0`. -/
 theorem inverse_diameter (Q : Polynomial ℂ) (hQ : Q.natDegree ≠ 0) {F : ℂ → ℂ} (hFQ : ∀ z, F z =
-    Q.eval (z ^ 2))
-    {D : Set ℂ} {ϕ Φ : ℂ → ℂ} (hΦ : Conf Φ D) (hΦI : Φ I = 0) (hΦ2 : Φ (2 * I) = F 0)
-        (hFD : MapsTo F D D)
-    (hcrit : ∀ z, Q.derivative.eval (z ^ 2) = 0 → ∀ i, F^[i + 1] z ∉ D)
-    (hϕ : ∀ z ∈ D, ϕ (F z) = ϕ z + 1) (hϕ0 : ϕ 0 = 0) {CB : ℕ}
-    (hCB : ∀ ζ : ℍ, dist ζ UpperHalfPlane.I < Real.log 4 → ‖ϕ (Φ ζ)‖ < CB)
-    {a m : ℕ} (hma : m < a) {Ω : Set ℂ}
-    (hΩ : Ω = connectedComponentIn {z | z ∈ D ∧ ϕ z ∈ ball (a : ℂ) (m + 1 / 2)} (F^[a] 0))
-    (hu : ∀ j : ℕ, ‖(j : ℂ) - a‖ < m + 1 / 2 → F^[j] 0 ∈ Ω)
-    {φ₀ : ℂ → ℂ} (hφ₀ : Conf φ₀ Ω) (hφ₀ϕ : ∀ w ∈ Hp, ϕ (φ₀ w) = a + (m + 1 / 2) * chi w)
-    (L : ℕ) {p : ℂ} (hp : F^[L] p ∈ Ω) :
-    (∃ φ, Conf φ (connectedComponentIn (F^[L] ⁻¹' Ω) p)) ∧
-      ∀ z ∈ connectedComponentIn (F^[L] ⁻¹' Ω) p, ∀ w ∈ connectedComponentIn (F^[L] ⁻¹' Ω) p,
-        ‖ϕ (F^[L] z) - a‖ ≤ m → ‖ϕ (F^[L] w) - a‖ ≤ m →
-          hypDist (connectedComponentIn (F^[L] ⁻¹' Ω) p) z w ≤ COm CB * (m + 1) := by
+    Q.eval (z ^ 2)) {D : Set ℂ} {ϕ Φ : ℂ → ℂ} (hΦ : Conf Φ D) (hΦI : Φ I = 0) (hΦ2 : Φ (2 * I) = F
+    0) (hFD : MapsTo F D D) (hcrit : ∀ z, Q.derivative.eval (z ^ 2) = 0 → ∀ i, F^[i + 1] z ∉ D)
+    (hϕ : ∀ z ∈ D, ϕ (F z) = ϕ z + 1) (hϕ0 : ϕ 0 = 0) {CB : ℕ} (hCB : ∀ ζ : ℍ, dist ζ
+    UpperHalfPlane.I < Real.log 4 → ‖ϕ (Φ ζ)‖ < CB) {a m : ℕ} (hma : m < a) {Ω : Set ℂ} (hΩ : Ω =
+    connectedComponentIn {z | z ∈ D ∧ ϕ z ∈ ball (a : ℂ) (m + 1 / 2)} (F^[a] 0)) (hu : ∀ j : ℕ,
+    ‖(j : ℂ) - a‖ < m + 1 / 2 → F^[j] 0 ∈ Ω) {φ₀ : ℂ → ℂ} (hφ₀ : Conf φ₀ Ω) (hφ₀ϕ : ∀ w ∈ Hp, ϕ
+    (φ₀ w) = a + (m + 1 / 2) * chi w) (L : ℕ) {p : ℂ} (hp : F^[L] p ∈ Ω) : (∃ φ, Conf φ
+    (connectedComponentIn (F^[L] ⁻¹' Ω) p)) ∧ ∀ z ∈ connectedComponentIn (F^[L] ⁻¹' Ω) p, ∀ w ∈
+    connectedComponentIn (F^[L] ⁻¹' Ω) p, ‖ϕ (F^[L] z) - a‖ ≤ m → ‖ϕ (F^[L] w) - a‖ ≤ m → hypDist
+    (connectedComponentIn (F^[L] ⁻¹' Ω) p) z w ≤ COm CB * (m + 1) := by
   have hFc : Continuous F := by
     have : F = fun z => Q.eval (z ^ 2) := funext hFQ
     rw [this]; exact Q.continuous.comp (continuous_pow 2)
@@ -1115,9 +1110,8 @@ theorem inverse_diameter (Q : Polynomial ℂ) (hQ : Q.natDegree ≠ 0) {F : ℂ 
     have h3 := hint' _ h2.1 h2.2
     refine ⟨h2, hVF j hj 0 h0, ?_⟩
     rw [← Function.iterate_succ_apply, hϕu]; exact h3
-  have tri : ∀ j ≤ L, ∀ x ∈ V j, ∀ y ∈ V j, ∀ z ∈ V j,
-      hypDist (V j) x z ≤ hypDist (V j) x y + hypDist (V j) y z ∧ hypDist (V j) x y =
-          hypDist (V j) y x := by
+  have tri : ∀ j ≤ L, ∀ x ∈ V j, ∀ y ∈ V j, ∀ z ∈ V j, hypDist (V j) x z ≤ hypDist (V j) x y +
+      hypDist (V j) y z ∧ hypDist (V j) x y = hypDist (V j) y x := by
     intro j hj x hx y hy z hz
     obtain ⟨φ, hφ⟩ := hconf j hj
     exact hypDist_triangle_and_comm hφ hx hy hz
@@ -1177,12 +1171,10 @@ theorem inverse_diameter (Q : Polynomial ℂ) (hQ : Q.natDegree ≠ 0) {F : ℂ 
     rwa [hι5] at h
   -- assemble
   refine ⟨by have := hconf L le_rfl; simpa [hV, hx] using this, ?_⟩
-  have main := recursion (CB := CB) (L := L) hma (D := fun j X => ∀ z ∈ K j, ∀ w ∈ K j,
-      hypDist (V j) z w ≤ X)
-    (R := fun j X => ∀ z ∈ K j, hypDist (V j) 0 z ≤ X) (br := fun j => (0 : ℂ) ∈ V j)
+  have main := recursion (CB := CB) (L := L) hma (D := fun j X => ∀ z ∈ K j, ∀ w ∈ K j, hypDist (V
+    j) z w ≤ X) (R := fun j X => ∀ z ∈ K j, hypDist (V j) 0 z ≤ X) (br := fun j => (0 : ℂ) ∈ V j)
     (fun j X Y h hXY z hz w hw => (h z hz w hw).trans hXY) (fun j X Y h hXY z hz => (h z hz).trans
-        hXY)
-    ?_ ?_ ?_ ?_ ?_ L le_rfl
+    hXY) ?_ ?_ ?_ ?_ ?_ L le_rfl
   · intro z hz w hw hz' hw'
     have h1 : V L = connectedComponentIn (F^[L] ⁻¹' Ω) p := by simp [hV, hx]
     rw [← h1] at hz hw ⊢
@@ -2124,12 +2116,7 @@ The estimate of the orbits of `g` in the proof of Proposition 18.2(a): the orbit
 the hyperbolic
 distance `b` of `i` satisfies `|ζ_j - i y_j| ≤ W/y_j` with `i y_j = g^j(i)` and `y_j² ≥ 1 + 2j`.
 -/
-theorem g_orbit (b : ℝ) :
-    ∃ W : ℝ,
-      0 < W ∧
-        ∀ ζ : ℍ,
-          dist ζ UpperHalfPlane.I ≤ b →
-            ∀ j : ℕ,
+theorem g_orbit (b : ℝ) : ∃ W : ℝ, 0 < W ∧ ∀ ζ : ℍ, dist ζ UpperHalfPlane.I ≤ b → ∀ j : ℕ,
               gm^[j] ζ ∈ Hp ∧
                 ∃ y : ℝ,
                   0 < y ∧
@@ -2262,12 +2249,7 @@ theorem g_orbit (b : ℝ) :
         mul_le_mul_of_nonneg_right (min_le_right _ _) (by positivity)
       linarith
   -- the orbit of `i`, and the comparison
-  have main :
-    ∀ j : ℕ,
-      ∃ y : ℝ,
-        0 < y ∧
-          gm^[j] I = y * I ∧
-            1 + 2 * (j : ℝ) ≤ y ^ 2 ∧
+  have main : ∀ j : ℕ, ∃ y : ℝ, 0 < y ∧ gm^[j] I = y * I ∧ 1 + 2 * (j : ℝ) ≤ y ^ 2 ∧
               ‖s j ^ 2 + y ^ 2‖ ≤ M * Real.exp (2 * D - 2 * D / (j + 1)) :=
     by
     intro j
@@ -4585,13 +4567,11 @@ private lemma im_shift_bound {ϖ β y : ℂ} {l : ℕ} (hl0 : (0 : ℝ) < l)
 /-- **Proposition 18.7**, with `E` and `G` written out: `y ∈ E` if `F_*^j(Ψ(y)) ∈ D₀` for some
 `j`, and
 `G(y) = y + ϕ(F_*^j(Ψ(y))) - j`. The constants `Y` and `C₇` do not depend on the component. -/
-theorem prop_18_7 (C : ℝ) (j₀ J : ℕ) : ∃ Y C₇ : ℝ, 1 ≤ Y ∧ 0 < C₇ ∧ C₇ ≤ Y ∧ ∀ (R : Root)
-    (c : Comp), Loc R c C j₀ →
-    Fine c δ7 J →
-    (∀ y : ℂ, Y < y.im → ∀ j : ℕ, R.F^[j] (c.psi y) ∉ R.D 0) ∧
-    ∀ y : ℂ, y.im < -Y → (∃ j : ℕ, R.F^[j] (c.psi y) ∈ R.D 0) ∧
-      ∀ j : ℕ, R.F^[j] (c.psi y) ∈ R.D 0 → ‖y + c.phi (R.F^[j] (c.psi y)) - j‖ ≤ C₇ / |y.im| ∧
-        ‖y + c.phi (R.F^[j] (c.psi y)) - j‖ ≤ 1 := by
+theorem prop_18_7 (C : ℝ) (j₀ J : ℕ) : ∃ Y C₇ : ℝ, 1 ≤ Y ∧ 0 < C₇ ∧ C₇ ≤ Y ∧ ∀ (R : Root) (c :
+    Comp), Loc R c C j₀ → Fine c δ7 J → (∀ y : ℂ, Y < y.im → ∀ j : ℕ, R.F^[j] (c.psi y) ∉ R.D 0) ∧
+    ∀ y : ℂ, y.im < -Y → (∃ j : ℕ, R.F^[j] (c.psi y) ∈ R.D 0) ∧ ∀ j : ℕ, R.F^[j] (c.psi y) ∈ R.D 0
+    → ‖y + c.phi (R.F^[j] (c.psi y)) - j‖ ≤ C₇ / |y.im| ∧ ‖y + c.phi (R.F^[j] (c.psi y)) - j‖ ≤ 1
+    := by
   obtain ⟨K, hK, hsum⟩ := sum_steps
   have hCg := Cg7_ge
   set l₁ : ℝ := 1000 * Real.exp Cg7 * Cg7 ^ 2 with hl₁
@@ -4757,8 +4737,7 @@ theorem prop_18_7 (C : ℝ) (j₀ J : ℕ) : ∃ Y C₇ : ℝ, 1 ≤ Y ∧ 0 < C
     have hyp : 0 < |y.im| := abs_pos.2 hy0.ne
     -- the function `w + ϕ(Ψ(w))` is invariant
     have inv : ∀ (w : ℂ) (a : ℕ), c.psi w ∈ R.D 0 → c.psi (w - a) ∈ R.D 0 ∧ (w - a)
-        + c.phi (c.psi (w - a))
-        = w + c.phi (c.psi w) := fun w a hw => by
+        + c.phi (c.psi (w - a)) = w + c.phi (c.psi w) := fun w a hw => by
       have := L.mapsD.iterate a hw
       rw [back] at this
       refine ⟨this, ?_⟩

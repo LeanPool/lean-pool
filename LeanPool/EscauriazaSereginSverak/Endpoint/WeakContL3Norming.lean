@@ -328,13 +328,11 @@ private theorem weakContL3_cube_bound {J C : ℝ} (hJ : 0 ≤ J) (hC : 0 ≤ C)
   exact hcube
 
 /-- A uniform bound against `L²` tests controls the `L³` norm of the field. -/
-theorem weakContL3_norming_bound
-    {μ : Measure Vec3} [IsFiniteMeasure μ]
+theorem weakContL3_norming_bound {μ : Measure Vec3} [IsFiniteMeasure μ]
     (v : Lp L2Vec3 2 μ) (C : ℝ) (hC : 0 ≤ C)
     (hbound : ∀ w : Lp L2Vec3 2 μ,
       |inner ℝ v w| ≤ C * ‖weakContL3L2ToLThreeHalves μ w‖) :
-    MemLp (fun x : Vec3 => v x) 3 μ ∧
-      eLpNorm (fun x : Vec3 => v x) 3 μ ≤ ENNReal.ofReal C := by
+    MemLp (fun x : Vec3 => v x) 3 μ ∧ eLpNorm (fun x : Vec3 => v x) 3 μ ≤ ENNReal.ofReal C := by
   classical
   let q : ℕ → Vec3 → L2Vec3 := fun n x =>
     min (‖v x‖) ((n + 1 : ℕ) : ℝ) • v x
@@ -343,26 +341,20 @@ theorem weakContL3_norming_bound
     fun_prop
   have hqmeas (n : ℕ) : AEStronglyMeasurable (q n) μ :=
     (hqcontinuous n).comp_aestronglyMeasurable (Lp.aestronglyMeasurable v)
-  have hqnorm (n : ℕ) (x : Vec3) :
-      ‖q n x‖ = min (‖v x‖) ((n + 1 : ℕ) : ℝ) * ‖v x‖ := by
+  have hqnorm (n : ℕ) (x : Vec3) : ‖q n x‖ = min (‖v x‖) ((n + 1 : ℕ) : ℝ) * ‖v x‖ := by
     change ‖min (‖v x‖) ((n + 1 : ℕ) : ℝ) • v x‖ = _
-    rw [norm_smul, Real.norm_eq_abs,
-      abs_of_nonneg (le_min (norm_nonneg _) (by positivity))]
-  have hqbound (n : ℕ) (x : Vec3) :
-      ‖q n x‖ ≤ ((n + 1 : ℕ) : ℝ) * ‖v x‖ := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (le_min (norm_nonneg _) (by positivity))]
+  have hqbound (n : ℕ) (x : Vec3) : ‖q n x‖ ≤ ((n + 1 : ℕ) : ℝ) * ‖v x‖ := by
     rw [hqnorm]
     exact mul_le_mul_of_nonneg_right (min_le_right _ _) (norm_nonneg _)
-  have hq₂ (n : ℕ) : MemLp (q n) 2 μ :=
-    (Lp.memLp v).of_le_mul (hqmeas n)
+  have hq₂ (n : ℕ) : MemLp (q n) 2 μ := (Lp.memLp v).of_le_mul (hqmeas n)
       (Filter.Eventually.of_forall (hqbound n))
   have hq₃₂ (n : ℕ) : MemLp (q n) (ENNReal.ofReal (3 / 2 : ℝ)) μ :=
     (hq₂ n).mono_exponent (by norm_num)
-  have hmap (n : ℕ) :
-      weakContL3L2ToLThreeHalves μ ((hq₂ n).toLp (q n)) =
+  have hmap (n : ℕ) : weakContL3L2ToLThreeHalves μ ((hq₂ n).toLp (q n)) =
         (hq₃₂ n).toLp (q n) := by
     apply Lp.ext
-    filter_upwards [
-      ((Lp.memLp ((hq₂ n).toLp (q n))).mono_exponent
+    filter_upwards [ ((Lp.memLp ((hq₂ n).toLp (q n))).mono_exponent
         (p := ENNReal.ofReal (3 / 2 : ℝ)) (q := (2 : ℝ≥0∞))
         (by norm_num)).coeFn_toLp,
       (hq₃₂ n).coeFn_toLp,

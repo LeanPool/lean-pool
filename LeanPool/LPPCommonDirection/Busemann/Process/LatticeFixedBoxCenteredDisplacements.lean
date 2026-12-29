@@ -78,32 +78,24 @@ private theorem rectangle_difference (l₀ u₀ l₁ u₁ : ℕ) (h₀ : l₀ �
 
 /-- The canonical centered displacements for a lattice action have vanishing fixed-box averages, as
 in JR arXiv:1810.03580v3, Appendix B, Lemma B.6. -/
-theorem ae_tendsto_fixed_box_centered_displacements_of_action
-    {Ω : Type*} [mΩ : MeasurableSpace Ω]
-    (P : Measure Ω) [IsProbabilityMeasure P]
-    (T : Lattice → Ω → Ω)
-    (hzero : ∀ s : Ω, T 0 s = s)
+theorem ae_tendsto_fixed_box_centered_displacements_of_action {Ω : Type*} [mΩ : MeasurableSpace Ω]
+    (P : Measure Ω) [IsProbabilityMeasure P] (T : Lattice → Ω → Ω) (hzero : ∀ s : Ω, T 0 s = s)
     (hadd : ∀ (z w : Lattice) (s : Ω), T (z + w) s = T z (T w s))
-    (hShift : ∀ z : Lattice, MeasurePreserving (T z) P P)
-    (B : Lattice → Lattice → Ω → ℝ)
-    (hB : isShiftCovariantCocycle P T B)
-    (hInt : ∀ x y, Integrable (B x y) P)
+    (hShift : ∀ z : Lattice, MeasurePreserving (T z) P P) (B : Lattice → Lattice → Ω → ℝ)
+    (hB : isShiftCovariantCocycle P T B) (hInt : ∀ x y, Integrable (B x y) P)
     (a b : Fin 2 → ℝ) (ha : ∀ j, 0 ≤ a j) (hab : ∀ j, a j < b j) :
     let mΩ0 : MeasurableSpace Ω := inferInstance
     let I : MeasurableSpace Ω := @latticeInvariantSigma Ω mΩ0 T
     letI : MeasurableSpace Ω := mΩ0
-    let u : Fin 2 → Ω → ℝ :=
-      fun i => P[B 0 (finiteEdgeStep i) | I]
+    let u : Fin 2 → Ω → ℝ := fun i => P[B 0 (finiteEdgeStep i) | I]
     let coord : Fin 2 → Lattice → ℤ := fun i x => if i = 0 then x.1 else x.2
     let Fbar : Lattice → Ω → ℝ := fun x s =>
       B 0 x s - ∑ i : Fin 2, u i s * ((coord i x : ℤ) : ℝ)
     let Q : Fin 2 → ℕ → Finset ℤ := fun j n =>
-      Finset.Ico ((⌊(n : ℝ) * a j⌋₊ : ℕ) : ℤ)
-        ((⌊(n : ℝ) * b j⌋₊ : ℕ) : ℤ)
+      Finset.Ico ((⌊(n : ℝ) * a j⌋₊ : ℕ) : ℤ) ((⌊(n : ℝ) * b j⌋₊ : ℕ) : ℤ)
     let X : Equiv.Perm (Fin 2) → (ℤ × ℤ) → Lattice :=
       fun σ k => k.1 • finiteEdgeStep (σ 0) + k.2 • finiteEdgeStep (σ 1)
-    ∀ᵐ s ∂P,
-      (∀ i : Fin 2, Tendsto (fun n : ℕ =>
+    ∀ᵐ s ∂P, (∀ i : Fin 2, Tendsto (fun n : ℕ =>
         (∑ k ∈ Q 0 n, Fbar (k • finiteEdgeStep i) s) / (n : ℝ)^2)
         atTop (𝓝 0)) ∧
       (∀ σ : Equiv.Perm (Fin 2), Tendsto (fun n : ℕ =>
@@ -140,8 +132,7 @@ theorem ae_tendsto_fixed_box_centered_displacements_of_action
     have hp := (hShift z).quasiMeasurePreserving.ae he.symm
     filter_upwards [hp] with s hs
     exact hs.trans (hU.2 i z s)
-  have hCov : ∀ᵐ s ∂P, ∀ x y z : Lattice,
-      B (x + z) (y + z) s = B x y (T z s) := by
+  have hCov : ∀ᵐ s ∂P, ∀ x y z : Lattice, B (x + z) (y + z) s = B x y (T z s) := by
     apply ae_all_iff.mpr; intro x
     apply ae_all_iff.mpr; intro y
     exact ae_all_iff.mpr (fun z => hB.2.1 x y z)
@@ -173,10 +164,8 @@ theorem ae_tendsto_fixed_box_centered_displacements_of_action
       fin_cases i <;>
         simp [C, Fbar, coord, Fin.sum_univ_two, finiteEdgeStep, v, F, hm'] at * <;>
         linarith only [hadd', hc']
-    have hray (i : Fin 2) (n : ℕ) :
-        (∑ k ∈ Z (β 0) n, Fbar (k • finiteEdgeStep i) s) =
-        ∑ k ∈ Z (β 0) n, ((⌊(n : ℝ) * β 0⌋₊ : ℝ) - ((k + 1 : ℤ) : ℝ)) *
-          v i (k • finiteEdgeStep i) := by
+    have hray (i : Fin 2) (n : ℕ) : (∑ k ∈ Z (β 0) n, Fbar (k • finiteEdgeStep i) s) = ∑ k ∈ Z (β
+        0) n, ((⌊(n : ℝ) * β 0⌋₊ : ℝ) - ((k + 1 : ℤ) : ℝ)) * v i (k • finiteEdgeStep i) := by
       dsimp only [Z]
       rw [sum_int_prefix, sum_int_prefix]
       have h := sum_additive_ray_prefix_eq_weighted_edges C hC v hedge 0 i ⌊(n : ℝ) * β 0⌋₊
@@ -196,13 +185,10 @@ theorem ae_tendsto_fixed_box_centered_displacements_of_action
       filter_upwards [] with n
       rw [hray]
       simpa only [pow_one] using (weighted_div_succ (Z (β 0) n) (fun k => v i
-        (k • finiteEdgeStep i))
-        (fun k => ((k + 1 : ℤ) : ℝ)) (⌊(n : ℝ) * β 0⌋₊ : ℝ) n 1).symm
+        (k • finiteEdgeStep i)) (fun k => ((k + 1 : ℤ) : ℝ)) (⌊(n : ℝ) * β 0⌋₊ : ℝ) n 1).symm
     refine ⟨hRayLimit, ?_⟩
     intro σ
-    have hbox (n : ℕ) :
-        (∑ k ∈ R β n, Fbar (X σ k) s) =
-        (⌊(n : ℝ) * β 1⌋₊ : ℝ) *
+    have hbox (n : ℕ) : (∑ k ∈ R β n, Fbar (X σ k) s) = (⌊(n : ℝ) * β 1⌋₊ : ℝ) *
           (∑ k ∈ Z (β 0) n, Fbar (k • finiteEdgeStep (σ 0)) s) +
         ∑ k ∈ R β n, ((⌊(n : ℝ) * β 1⌋₊ : ℝ) - ((k.2 + 1 : ℤ) : ℝ)) * v (σ 1) (X σ k) := by
       dsimp only [R, Z]
@@ -224,8 +210,7 @@ theorem ae_tendsto_fixed_box_centered_displacements_of_action
       intro l _
       simp only [X, z, Int.cast_add, Int.cast_natCast, Int.cast_one]
       ring
-    have h0 : Tendsto (fun n : ℕ => (∑ k ∈ R β n, v (σ 1) (X σ k)) / (n : ℝ)^2)
-        atTop (𝓝 0) := by
+    have h0 : Tendsto (fun n : ℕ => (∑ k ∈ R β n, v (σ 1) (X σ k)) / (n : ℝ)^2) atTop (𝓝 0) := by
       simpa only [one_mul, zero_mul, add_zero, v] using hs.2 σ 1 1 0
     have h1 : Tendsto (fun n : ℕ =>
         (∑ k ∈ R β n, (((k.2 + 1 : ℤ) : ℝ) / (n : ℝ)) * v (σ 1) (X σ k)) /
@@ -242,9 +227,8 @@ theorem ae_tendsto_fixed_box_centered_displacements_of_action
     congr 1
     ring
   -- Zero endpoints are empty; the affine parent is called only at positive aspects.
-  have hRay (β : ℝ) (hβ : 0 ≤ β) : ∀ᵐ s ∂P, ∀ i : Fin 2,
-      Tendsto (fun n : ℕ => (∑ k ∈ Z β n, Fbar (k • finiteEdgeStep i) s) /
-        (n : ℝ)^2) atTop (𝓝 0) := by
+  have hRay (β : ℝ) (hβ : 0 ≤ β) : ∀ᵐ s ∂P, ∀ i : Fin 2, Tendsto (fun n : ℕ => (∑ k ∈ Z β n, Fbar
+      (k • finiteEdgeStep i) s) / (n : ℝ)^2) atTop (𝓝 0) := by
     by_cases hz : β = 0
     · subst β
       filter_upwards [] with s i

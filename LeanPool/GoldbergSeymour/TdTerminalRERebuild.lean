@@ -53,13 +53,11 @@ private abbrev revisitingFirstCrossingStatement.{u_1, u_2} : Prop :=
   (ett.series.data.tree (Fin.last ett.rounds).castSucc).length < Tstar.length →
   ∀ (fstar : E) (seed : TreeSequence G e0),
   ett.series.data.connectingEdges (Fin.last ett.rounds) = { fstar } →
-  TreeSequenceAdjoinEdge (ett.series.data.tree (Fin.last ett.rounds).castSucc) fstar
-    seed →
+  TreeSequenceAdjoinEdge (ett.series.data.tree (Fin.last ett.rounds).castSucc) fstar seed →
   ∀ (closureTree : TreeSequence G e0),
   TashkinovClosure sigma seed closureTree →
   TreeSequenceInitialSegment Tstar closureTree →
-  TreeSequenceInitialSegment (ett.series.data.tree (Fin.last ett.rounds).castSucc)
-    closureTree →
+  TreeSequenceInitialSegment (ett.series.data.tree (Fin.last ett.rounds).castSucc) closureTree →
   let q : Fin ett.rounds := (⟨ett.rounds - 1, (by omega)⟩ : Fin ett.rounds);
   q.succ = Fin.last ett.rounds →
   q.castSucc = (⟨ett.rounds - 1, (by omega)⟩ : Fin (ett.rounds + 1)) →
@@ -72,401 +70,184 @@ private abbrev revisitingFirstCrossingStatement.{u_1, u_2} : Prop :=
   ett.series.data.stored q.succ = { available.delta, available.gamma } →
   ett.series.data.connectingEdges q.succ = { available.edge } →
   ett.series.data.kind q.succ = some TashkinovExtensionKind.RE →
-  ∀ (hroundLarge : 1 < ett.rounds)
-   (originalPrefix :
-    ExtendedTashkinovTree G k e0 input
+  ∀ (hroundLarge : 1 < ett.rounds) (originalPrefix : ExtendedTashkinovTree G k e0 input
      (ett.series.data.tree (Fin.last ett.rounds).castSucc)
-     (ett.series.data.coloring
-      (⟨ett.rounds - 1, (by omega)⟩ : Fin (ett.rounds + 1))))
+     (ett.series.data.coloring (⟨ett.rounds - 1, (by omega)⟩ : Fin (ett.rounds + 1))))
    (hr : originalPrefix.rounds = ett.rounds - 1),
   (
   ∀ (i : Fin (originalPrefix.rounds + 2)),
-  originalPrefix.series.data.tree i =
-   ett.series.data.tree (Fin.castLE ((by omega)) i)) →
+  originalPrefix.series.data.tree i = ett.series.data.tree (Fin.castLE ((by omega)) i)) →
   (
   ∀ (i : Fin (originalPrefix.rounds + 1)),
-  originalPrefix.series.data.coloring i =
-    ett.series.data.coloring (Fin.castLE ((by omega)) i) ∧
-   originalPrefix.series.data.stored i =
-     ett.series.data.stored (Fin.castLE ((by omega)) i) ∧
+  originalPrefix.series.data.coloring i = ett.series.data.coloring (Fin.castLE ((by omega)) i) ∧
+   originalPrefix.series.data.stored i = ett.series.data.stored (Fin.castLE ((by omega)) i) ∧
     originalPrefix.series.data.connectingEdges i =
       ett.series.data.connectingEdges (Fin.castLE ((by omega)) i) ∧
-     originalPrefix.series.data.kind i =
-       ett.series.data.kind (Fin.castLE ((by omega)) i) ∧
-      TashkinovStoredColors originalPrefix.series.data i =
-       TashkinovStoredColors ett.series.data
+     originalPrefix.series.data.kind i = ett.series.data.kind (Fin.castLE ((by omega)) i) ∧
+      TashkinovStoredColors originalPrefix.series.data i = TashkinovStoredColors ett.series.data
         (Fin.castLE ((by omega)) i)) →
-  ∀
-   (corr :
-    CorrespondingExtendedTashkinovTree G k e0 originalPrefix sigma
+  ∀ (corr : CorrespondingExtendedTashkinovTree G k e0 originalPrefix sigma
      (ett.series.data.tree (Fin.last ett.rounds).castSucc)),
-  corr.replacementSeries.data.tree
-     (Fin.last (originalPrefix.rounds + 1)) =
+  corr.replacementSeries.data.tree (Fin.last (originalPrefix.rounds + 1)) =
     ett.series.data.tree (Fin.last ett.rounds).castSucc →
-  corr.replacementSeries.data.coloring
-     (Fin.last originalPrefix.rounds) =
-    sigma →
+  corr.replacementSeries.data.coloring (Fin.last originalPrefix.rounds) = sigma →
   MaximumProperty corr.replacementETT →
-  ∀
-   (earlierPrefixBound :
-    (↑available.earlier : ℕ) < originalPrefix.rounds + 1),
+  ∀ (earlierPrefixBound : (↑available.earlier : ℕ) < originalPrefix.rounds + 1),
   let earlierPrefix : Fin (originalPrefix.rounds + 1) :=
-   (⟨(↑available.earlier : ℕ), earlierPrefixBound⟩ :
-    Fin (originalPrefix.rounds + 1));
+   (⟨(↑available.earlier : ℕ), earlierPrefixBound⟩ : Fin (originalPrefix.rounds + 1));
   Fin.castLE ((by omega)) earlierPrefix = available.earlier →
   0 < (↑earlierPrefix : ℕ) →
-  corr.replacementSeries.data.kind earlierPrefix =
-    some TashkinovExtensionKind.PE →
-  ∀ (oldi : Fin ett.rounds)
-   (oldChoice :
-    MaximumDefectiveChoice G e0
+  corr.replacementSeries.data.kind earlierPrefix = some TashkinovExtensionKind.PE →
+  ∀ (oldi : Fin ett.rounds) (oldChoice : MaximumDefectiveChoice G e0
      (ett.series.data.tree oldi.succ.castSucc)
      (TashkinovStoredColors ett.series.data oldi.castSucc)
      (ett.series.data.coloring oldi.castSucc))
    (oldGamma : Fin k),
   available.earlier = oldi.succ →
-  ∀ (newi : Fin originalPrefix.rounds)
-   (newChoice :
-    MaximumDefectiveChoice G e0
+  ∀ (newi : Fin originalPrefix.rounds) (newChoice : MaximumDefectiveChoice G e0
      (corr.replacementSeries.data.tree newi.succ.castSucc)
-     (TashkinovStoredColors corr.replacementSeries.data
-      newi.castSucc)
+     (TashkinovStoredColors corr.replacementSeries.data newi.castSucc)
      (corr.replacementSeries.data.coloring newi.castSucc))
    (newGamma : Fin k),
-  corr.replacementSeries.data.delta newi.succ =
-    some newChoice.color →
-  corr.replacementSeries.data.gamma newi.succ =
-    some newGamma →
+  corr.replacementSeries.data.delta newi.succ = some newChoice.color →
+  corr.replacementSeries.data.gamma newi.succ = some newGamma →
   newi.succ = earlierPrefix →
-  ∀
-   (htree :
-    corr.replacementSeries.data.tree newi.succ.castSucc =
+  ∀ (htree : corr.replacementSeries.data.tree newi.succ.castSucc =
      ett.series.data.tree oldi.succ.castSucc),
-  let oldChoiceOnNew :
-   MaximumDefectiveChoice G e0
-    (corr.replacementSeries.data.tree
+  let oldChoiceOnNew : MaximumDefectiveChoice G e0 (corr.replacementSeries.data.tree
      newi.succ.castSucc)
-    (TashkinovStoredColors ett.series.data
-     oldi.castSucc)
+    (TashkinovStoredColors ett.series.data oldi.castSucc)
     (ett.series.data.coloring oldi.castSucc) :=
    transportDefectiveChoice htree.symm oldChoice;
-  ∀
-   (holdColorCast :
-    oldChoiceOnNew.color = oldChoice.color),
-  s(oldChoiceOnNew.vertex,
-     oldChoiceOnNew.otherEndpoint) =
+  ∀ (holdColorCast : oldChoiceOnNew.color = oldChoice.color),
+  s(oldChoiceOnNew.vertex, oldChoiceOnNew.otherEndpoint) =
     s(newChoice.vertex, newChoice.otherEndpoint) →
-  ∀ (holdColorNe : oldGamma ≠ oldChoice.color)
-   (hnewColorNe : newGamma ≠ newChoice.color)
-   (hidentifiedDelta :
-    newChoice.color = oldChoiceOnNew.color)
+  ∀ (holdColorNe : oldGamma ≠ oldChoice.color) (hnewColorNe : newGamma ≠ newChoice.color)
+   (hidentifiedDelta : newChoice.color = oldChoiceOnNew.color)
    (hidentifiedGamma : newGamma = oldGamma)
-   (holdDeltaAvailable :
-    oldChoice.color = available.delta)
+   (holdDeltaAvailable : oldChoice.color = available.delta)
    (holdGammaAvailable : oldGamma = available.gamma),
   newChoice.color = available.delta →
   newGamma = available.gamma →
-  let replacementLast :
-   Fin (originalPrefix.rounds + 1) :=
-   Fin.last originalPrefix.rounds;
-  Fin.castLE ((by omega)) replacementLast =
-    q.castSucc →
-  available.delta ∈
-    MissingColors G sigma newChoice.vertex →
+  let replacementLast : Fin (originalPrefix.rounds + 1) := Fin.last originalPrefix.rounds;
+  Fin.castLE ((by omega)) replacementLast = q.castSucc →
+  available.delta ∈ MissingColors G sigma newChoice.vertex →
   available.gamma ≠ available.delta →
-  newChoice.vertex ∈
-    TreeSequenceVertexSet
-     (ett.series.data.tree
-      (Fin.last ett.rounds).castSucc) →
-  TwoColorNontrivialPathComponent G sigma
-    available.gamma available.delta
+  newChoice.vertex ∈ TreeSequenceVertexSet (ett.series.data.tree (Fin.last ett.rounds).castSucc) →
+  TwoColorNontrivialPathComponent G sigma available.gamma available.delta
     (Sum.inl newChoice.vertex) →
-  (∃
-    v ∈
-     TreeSequenceVertexSet
-      (ett.series.data.tree
-       (Fin.last ett.rounds).castSucc),
-    Sum.inl v ∈
-     TwoColorComponent G sigma available.gamma
-      available.delta
-      (Sum.inl newChoice.vertex)) →
-  StableColoring
-    (ett.series.data.tree q.succ.castSucc)
-    (TashkinovStoredColors ett.series.data
+  (∃ v ∈ TreeSequenceVertexSet (ett.series.data.tree (Fin.last ett.rounds).castSucc), Sum.inl v ∈
+     TwoColorComponent G sigma available.gamma available.delta (Sum.inl newChoice.vertex)) →
+  StableColoring (ett.series.data.tree q.succ.castSucc) (TashkinovStoredColors ett.series.data
      q.castSucc)
     (ett.series.data.coloring q.castSucc)
     sigma →
-  let sigmaReturnGraph :
-   SimpleGraph (V ⊕ E) :=
-   TwoColorIncidenceGraph G sigma
+  let sigmaReturnGraph : SimpleGraph (V ⊕ E) := TwoColorIncidenceGraph G sigma
     available.gamma available.delta;
-  ∀
-   (returnEdgeTransfer :
-    ∀ edge ∈ available.returnPath.edges,
-     edge ∈ sigmaReturnGraph.edgeSet),
-  let sigmaReturnPath :
-   sigmaReturnGraph.Walk
-    (Sum.inr available.edge)
+  ∀ (returnEdgeTransfer : ∀ edge ∈ available.returnPath.edges, edge ∈ sigmaReturnGraph.edgeSet),
+  let sigmaReturnPath : sigmaReturnGraph.Walk (Sum.inr available.edge)
     (Sum.inl available.returnVertex) :=
-   available.returnPath.transfer
-    sigmaReturnGraph returnEdgeTransfer;
+   available.returnPath.transfer sigmaReturnGraph returnEdgeTransfer;
   sigmaReturnPath.IsPath →
   (
   ∀ (z : V ⊕ E),
-  z ∈ sigmaReturnPath.support ↔
-   z ∈ available.returnPath.support) →
-  Sum.inl available.returnVertex ∈
-    TwoColorComponent G sigma
-     available.gamma available.delta
+  z ∈ sigmaReturnPath.support ↔ z ∈ available.returnPath.support) →
+  Sum.inl available.returnVertex ∈ TwoColorComponent G sigma available.gamma available.delta
      (Sum.inr available.edge) →
-  Sum.inl available.outsideEndpoint ∈
-    TwoColorComponent G sigma
-     available.gamma available.delta
+  Sum.inl available.outsideEndpoint ∈ TwoColorComponent G sigma available.gamma available.delta
      (Sum.inr available.edge) →
-  available.returnVertex ∈
-    TreeSequenceVertexSet
-     (corr.replacementSeries.data.tree
+  available.returnVertex ∈ TreeSequenceVertexSet (corr.replacementSeries.data.tree
       earlierPrefix.castSucc) →
-  available.returnVertex ∈
-    TreeSequenceVertexSet
-     (ett.series.data.tree
-      (Fin.last
+  available.returnVertex ∈ TreeSequenceVertexSet (ett.series.data.tree (Fin.last
         ett.rounds).castSucc) →
-  TwoColorComponent G sigma
-     available.gamma available.delta
-     (Sum.inl newChoice.vertex) ≠
-    TwoColorComponent G sigma
-     available.gamma available.delta
-     (Sum.inr available.edge) →
-  (∃
-    v ∈
-     TreeSequenceVertexSet
-      (ett.series.data.tree
-       (Fin.last
-         ett.rounds).castSucc),
-    Sum.inl v ∈
-     TwoColorComponent G sigma
-      available.gamma
-      available.delta
-      (Sum.inr available.edge)) →
+  TwoColorComponent G sigma available.gamma available.delta (Sum.inl newChoice.vertex) ≠
+    TwoColorComponent G sigma available.gamma available.delta (Sum.inr available.edge) →
+  (∃ v ∈ TreeSequenceVertexSet (ett.series.data.tree (Fin.last ett.rounds).castSucc), Sum.inl v ∈
+     TwoColorComponent G sigma available.gamma available.delta (Sum.inr available.edge)) →
   0 < corr.replacementETT.rounds →
-  corr.replacementETT.rounds <
-    ett.rounds →
+  corr.replacementETT.rounds < ett.rounds →
   (
-  ∀
-   (C :
-    CorrespondingExtendedTashkinovTree
-     G k e0 originalPrefix sigma
-     (ett.series.data.tree
-      (Fin.last
-        ett.rounds).castSucc)),
-  C.replacementETT.series.data.tree
-    (Fin.last
-     (C.replacementETT.rounds +
-      1)) =
-   C.replacementSeries.data.tree
-    (Fin.last
-     (originalPrefix.rounds +
-      1))) →
-  corr.replacementETT.series.data.tree
-     (Fin.last
-      (corr.replacementETT.rounds +
-       1)) =
-    corr.replacementSeries.data.tree
-     (Fin.last
-      (originalPrefix.rounds +
-       1)) →
-  corr.replacementETT.series.data.coloring
-     (Fin.last
-      corr.replacementETT.rounds) =
-    sigma →
-  StableColoring
-    (corr.replacementETT.series.data.tree
-     (Fin.last
-      (corr.replacementETT.rounds +
+  ∀ (C : CorrespondingExtendedTashkinovTree G k e0 originalPrefix sigma (ett.series.data.tree
+      (Fin.last ett.rounds).castSucc)),
+  C.replacementETT.series.data.tree (Fin.last (C.replacementETT.rounds + 1)) =
+   C.replacementSeries.data.tree (Fin.last (originalPrefix.rounds + 1))) →
+  corr.replacementETT.series.data.tree (Fin.last (corr.replacementETT.rounds + 1)) =
+    corr.replacementSeries.data.tree (Fin.last (originalPrefix.rounds + 1)) →
+  corr.replacementETT.series.data.coloring (Fin.last corr.replacementETT.rounds) = sigma →
+  StableColoring (corr.replacementETT.series.data.tree (Fin.last (corr.replacementETT.rounds +
        1)))
-    (TashkinovStoredColors
-     corr.replacementETT.series.data
-     (Fin.last
-      corr.replacementETT.rounds))
-    (corr.replacementETT.series.data.coloring
-     (Fin.last
-      corr.replacementETT.rounds))
+    (TashkinovStoredColors corr.replacementETT.series.data (Fin.last corr.replacementETT.rounds))
+    (corr.replacementETT.series.data.coloring (Fin.last corr.replacementETT.rounds))
     sigma →
-  corr.replacementETT.series.data.tree
-     (Fin.last
-      (corr.replacementETT.rounds +
-       1)) =
-    ett.series.data.tree
-     (Fin.last
-       ett.rounds).castSucc →
-  available.delta ∈
-    TreeMissingColors sigma
-     (corr.replacementETT.series.data.tree
-      (Fin.last
-       (corr.replacementETT.rounds +
-        1))) →
-  LowerRoundProperties
-    corr.replacementETT →
-  TreeInterchangeable G
-    (corr.replacementETT.series.data.tree
-     (Fin.last
+  corr.replacementETT.series.data.tree (Fin.last (corr.replacementETT.rounds + 1)) =
+    ett.series.data.tree (Fin.last ett.rounds).castSucc →
+  available.delta ∈ TreeMissingColors sigma (corr.replacementETT.series.data.tree (Fin.last
+       (corr.replacementETT.rounds + 1))) →
+  LowerRoundProperties corr.replacementETT →
+  TreeInterchangeable G (corr.replacementETT.series.data.tree (Fin.last
       (corr.replacementETT.rounds +
        1)))
     sigma available.gamma
     available.delta →
-  TreeInterchangeable G
-    (ett.series.data.tree
-     (Fin.last
-       ett.rounds).castSucc)
+  TreeInterchangeable G (ett.series.data.tree (Fin.last ett.rounds).castSucc)
     sigma available.gamma
     available.delta →
-  ∀
-   (replacementCycle :
-    TwoColorCycle G
-     sigma
-     available.gamma
-     available.delta),
+  ∀ (replacementCycle : TwoColorCycle G sigma available.gamma available.delta),
   (
   ∀ (x : V ⊕ E),
-  x ∈
-    replacementCycle.walk.support ↔
-   x ∈
-    TwoColorComponent
-     G sigma
-     available.gamma
+  x ∈ replacementCycle.walk.support ↔ x ∈ TwoColorComponent G sigma available.gamma
      available.delta
      (Sum.inr
       available.edge)) →
-  ColoredVertexSetClosed
-    G sigma
-    (TreeSequenceVertexSet
-     (ett.series.data.tree
-      q.succ.castSucc)) →
-  ColoredVertexSetClosed
-    G sigma
-    (TreeSequenceVertexSet
-     (ett.series.data.tree
-      (Fin.last
+  ColoredVertexSetClosed G sigma (TreeSequenceVertexSet (ett.series.data.tree q.succ.castSucc)) →
+  ColoredVertexSetClosed G sigma (TreeSequenceVertexSet (ett.series.data.tree (Fin.last
         ett.rounds).castSucc)) →
   (
-  have
-   replacementLast :
-   Fin
-    (originalPrefix.rounds +
-     1) :=
-   Fin.last
-    originalPrefix.rounds;
-  corr.replacementSeries.data.tree
-    replacementLast.succ =
-   ett.series.data.tree
-    (Fin.last
+  have replacementLast : Fin (originalPrefix.rounds + 1) := Fin.last originalPrefix.rounds;
+  corr.replacementSeries.data.tree replacementLast.succ = ett.series.data.tree (Fin.last
       ett.rounds).castSucc) →
-  q.castSucc.succ =
-    (Fin.last
-      ett.rounds).castSucc →
-  ett.series.data.tree
-     q.castSucc.succ =
-    ett.series.data.tree
-     (Fin.last
-       ett.rounds).castSucc →
+  q.castSucc.succ = (Fin.last ett.rounds).castSucc →
+  ett.series.data.tree q.castSucc.succ = ett.series.data.tree (Fin.last ett.rounds).castSucc →
   let
    currentTree :
    Finset V :=
-   TreeSequenceVertexSet
-    (ett.series.data.tree
-     q.succ.castSucc);
-  ∀
-   (hreturnCycle :
-    Sum.inl
-      available.returnVertex ∈
-     replacementCycle.walk.support),
-  Sum.inl
-     available.outsideEndpoint ∈
-    replacementCycle.walk.support →
+   TreeSequenceVertexSet (ett.series.data.tree q.succ.castSucc);
+  ∀ (hreturnCycle : Sum.inl available.returnVertex ∈ replacementCycle.walk.support),
+  Sum.inl available.outsideEndpoint ∈ replacementCycle.walk.support →
   available.returnVertex ∈
     currentTree →
   available.outsideEndpoint ∉
     currentTree →
-  let
-   rootedCycle :
-   (TwoColorIncidenceGraph
-      G sigma
-      available.gamma
-      available.delta).Walk
-    (Sum.inl
+  let rootedCycle : (TwoColorIncidenceGraph G sigma available.gamma available.delta).Walk (Sum.inl
      available.returnVertex)
     (Sum.inl
      available.returnVertex) :=
-   replacementCycle.walk.rotate
-    (Sum.inl
-     available.returnVertex)
-    hreturnCycle;
+   replacementCycle.walk.rotate (Sum.inl available.returnVertex) hreturnCycle;
   rootedCycle.IsCycle →
-  Sum.inl
-     available.outsideEndpoint ∈
-    rootedCycle.support →
-  let
-   outsideIndices :
-   Finset
-    (Fin
-     (rootedCycle.length +
-      1)) :=
-   {i :
-    Fin
-     (rootedCycle.length +
+  Sum.inl available.outsideEndpoint ∈ rootedCycle.support →
+  let outsideIndices : Finset (Fin (rootedCycle.length + 1)) := {i : Fin (rootedCycle.length +
       1) |
-    ∃ (v :
-     V),
-     rootedCycle.getVert
-        (↑i :
-         ℕ) =
-       Sum.inl
-        v ∧
-      v ∉
-       currentTree};
-  ∀
-   (outsideIndicesNonempty :
-    outsideIndices.Nonempty),
-  let
-   firstOutside :
-   Fin
-    (rootedCycle.length +
-     1) :=
-   outsideIndices.min'
-    outsideIndicesNonempty;
-  Nonempty
-   (CorrespondingExtendedTashkinovTree
-    G k e0
-    ett
-    sigma
-    Tstar)
+    ∃ (v : V), rootedCycle.getVert (↑i : ℕ) = Sum.inl v ∧ v ∉ currentTree};
+  ∀ (outsideIndicesNonempty : outsideIndices.Nonempty),
+  let firstOutside : Fin (rootedCycle.length + 1) := outsideIndices.min' outsideIndicesNonempty;
+  Nonempty (CorrespondingExtendedTashkinovTree G k e0 ett sigma Tstar)
 
 private abbrev revisitingReturnCrossingStatement.{u_1, u_2} : Prop :=
- open scoped Classical Sym2 in
-  ∀ {V : Type u_1} {E : Type u_2} [ Fintype V] [ Fintype E] [ DecidableEq V]
-   [ DecidableEq E] (G : LooplessMultigraph V E) (k : ℕ) (e0 : E)
-   (input : PartialEdgeColoring E k) (T : TreeSequence G e0) (generating : PartialEdgeColoring E k)
-   (ett : ExtendedTashkinovTree G k e0 input T generating) (hpositive : 0 < ett.rounds),
-  LowerRoundInductionHypothesis G k e0 ett.rounds →
-  ∀ (sigma : PartialEdgeColoring E k),
-  IsProperEdgeColoring G sigma →
-  IsOneEdgeUncolored sigma e0 →
-  StableColoring (ett.series.data.tree (Fin.last ett.rounds).castSucc)
-    (TashkinovStoredColors ett.series.data (Fin.last ett.rounds))
-    (ett.series.data.coloring (Fin.last ett.rounds)) sigma →
-  ∀ (Tstar : TreeSequence G e0),
-  TreeSequenceInitialSegment (ett.series.data.tree (Fin.last ett.rounds).castSucc) Tstar →
-  (ett.series.data.tree (Fin.last ett.rounds).castSucc).length < Tstar.length →
-  ∀ (fstar : E) (seed : TreeSequence G e0),
-  ett.series.data.connectingEdges (Fin.last ett.rounds) = { fstar } →
-  TreeSequenceAdjoinEdge (ett.series.data.tree (Fin.last ett.rounds).castSucc) fstar
-    seed →
-  ∀ (closureTree : TreeSequence G e0),
-  TashkinovClosure sigma seed closureTree →
-  TreeSequenceInitialSegment Tstar closureTree →
-  TreeSequenceInitialSegment (ett.series.data.tree (Fin.last ett.rounds).castSucc)
-    closureTree →
+ open scoped Classical Sym2 in ∀ {V : Type u_1} {E : Type u_2} [ Fintype V] [ Fintype E] [
+  DecidableEq V] [ DecidableEq E] (G : LooplessMultigraph V E) (k : ℕ) (e0 : E) (input :
+  PartialEdgeColoring E k) (T : TreeSequence G e0) (generating : PartialEdgeColoring E k) (ett :
+  ExtendedTashkinovTree G k e0 input T generating) (hpositive : 0 < ett.rounds),
+  LowerRoundInductionHypothesis G k e0 ett.rounds → ∀ (sigma : PartialEdgeColoring E k),
+  IsProperEdgeColoring G sigma → IsOneEdgeUncolored sigma e0 → StableColoring
+  (ett.series.data.tree (Fin.last ett.rounds).castSucc) (TashkinovStoredColors ett.series.data
+  (Fin.last ett.rounds)) (ett.series.data.coloring (Fin.last ett.rounds)) sigma → ∀ (Tstar :
+  TreeSequence G e0), TreeSequenceInitialSegment (ett.series.data.tree (Fin.last
+  ett.rounds).castSucc) Tstar → (ett.series.data.tree (Fin.last ett.rounds).castSucc).length <
+  Tstar.length → ∀ (fstar : E) (seed : TreeSequence G e0), ett.series.data.connectingEdges
+  (Fin.last ett.rounds) = { fstar } → TreeSequenceAdjoinEdge (ett.series.data.tree (Fin.last
+  ett.rounds).castSucc) fstar seed → ∀ (closureTree : TreeSequence G e0), TashkinovClosure sigma
+  seed closureTree → TreeSequenceInitialSegment Tstar closureTree → TreeSequenceInitialSegment
+  (ett.series.data.tree (Fin.last ett.rounds).castSucc) closureTree →
   let q : Fin ett.rounds := (⟨ett.rounds - 1, (by omega)⟩ : Fin ett.rounds);
   q.succ = Fin.last ett.rounds →
   q.castSucc = (⟨ett.rounds - 1, (by omega)⟩ : Fin (ett.rounds + 1)) →
@@ -479,605 +260,207 @@ private abbrev revisitingReturnCrossingStatement.{u_1, u_2} : Prop :=
   ett.series.data.stored q.succ = { available.delta, available.gamma } →
   ett.series.data.connectingEdges q.succ = { available.edge } →
   ett.series.data.kind q.succ = some TashkinovExtensionKind.RE →
-  ∀ (hroundLarge : 1 < ett.rounds)
-   (originalPrefix :
-    ExtendedTashkinovTree G k e0 input
-     (ett.series.data.tree (Fin.last ett.rounds).castSucc)
-     (ett.series.data.coloring
-      (⟨ett.rounds - 1, (by omega)⟩ : Fin (ett.rounds + 1))))
-   (hr : originalPrefix.rounds = ett.rounds - 1),
+  ∀ (hroundLarge : 1 < ett.rounds) (originalPrefix : ExtendedTashkinovTree G k e0 input
+   (ett.series.data.tree (Fin.last ett.rounds).castSucc) (ett.series.data.coloring (⟨ett.rounds -
+   1, (by omega)⟩ : Fin (ett.rounds + 1)))) (hr : originalPrefix.rounds = ett.rounds - 1),
   (
   ∀ (i : Fin (originalPrefix.rounds + 2)),
-  originalPrefix.series.data.tree i =
-   ett.series.data.tree (Fin.castLE ((by omega)) i)) →
+  originalPrefix.series.data.tree i = ett.series.data.tree (Fin.castLE ((by omega)) i)) →
   (
   ∀ (i : Fin (originalPrefix.rounds + 1)),
-  originalPrefix.series.data.coloring i =
-    ett.series.data.coloring (Fin.castLE ((by omega)) i) ∧
-   originalPrefix.series.data.stored i =
-     ett.series.data.stored (Fin.castLE ((by omega)) i) ∧
-    originalPrefix.series.data.connectingEdges i =
-      ett.series.data.connectingEdges (Fin.castLE ((by omega)) i) ∧
-     originalPrefix.series.data.kind i =
-       ett.series.data.kind (Fin.castLE ((by omega)) i) ∧
-      TashkinovStoredColors originalPrefix.series.data i =
-       TashkinovStoredColors ett.series.data
-        (Fin.castLE ((by omega)) i)) →
-  ∀
-   (corr :
-    CorrespondingExtendedTashkinovTree G k e0 originalPrefix sigma
+  originalPrefix.series.data.coloring i = ett.series.data.coloring (Fin.castLE ((by omega)) i) ∧
+   originalPrefix.series.data.stored i = ett.series.data.stored (Fin.castLE ((by omega)) i) ∧
+   originalPrefix.series.data.connectingEdges i = ett.series.data.connectingEdges (Fin.castLE ((by
+   omega)) i) ∧ originalPrefix.series.data.kind i = ett.series.data.kind (Fin.castLE ((by omega))
+   i) ∧ TashkinovStoredColors originalPrefix.series.data i = TashkinovStoredColors ett.series.data
+   (Fin.castLE ((by omega)) i)) →
+  ∀ (corr : CorrespondingExtendedTashkinovTree G k e0 originalPrefix sigma
      (ett.series.data.tree (Fin.last ett.rounds).castSucc)),
-  corr.replacementSeries.data.tree
-     (Fin.last (originalPrefix.rounds + 1)) =
+  corr.replacementSeries.data.tree (Fin.last (originalPrefix.rounds + 1)) =
     ett.series.data.tree (Fin.last ett.rounds).castSucc →
-  corr.replacementSeries.data.coloring
-     (Fin.last originalPrefix.rounds) =
-    sigma →
+  corr.replacementSeries.data.coloring (Fin.last originalPrefix.rounds) = sigma →
   MaximumProperty corr.replacementETT →
-  ∀
-   (earlierPrefixBound :
-    (↑available.earlier : ℕ) < originalPrefix.rounds + 1),
+  ∀ (earlierPrefixBound : (↑available.earlier : ℕ) < originalPrefix.rounds + 1),
   let earlierPrefix : Fin (originalPrefix.rounds + 1) :=
-   (⟨(↑available.earlier : ℕ), earlierPrefixBound⟩ :
-    Fin (originalPrefix.rounds + 1));
+   (⟨(↑available.earlier : ℕ), earlierPrefixBound⟩ : Fin (originalPrefix.rounds + 1));
   Fin.castLE ((by omega)) earlierPrefix = available.earlier →
   0 < (↑earlierPrefix : ℕ) →
-  corr.replacementSeries.data.kind earlierPrefix =
-    some TashkinovExtensionKind.PE →
-  ∀ (oldi : Fin ett.rounds)
-   (oldChoice :
-    MaximumDefectiveChoice G e0
-     (ett.series.data.tree oldi.succ.castSucc)
-     (TashkinovStoredColors ett.series.data oldi.castSucc)
-     (ett.series.data.coloring oldi.castSucc))
-   (oldGamma : Fin k),
+  corr.replacementSeries.data.kind earlierPrefix = some TashkinovExtensionKind.PE →
+  ∀ (oldi : Fin ett.rounds) (oldChoice : MaximumDefectiveChoice G e0 (ett.series.data.tree
+   oldi.succ.castSucc) (TashkinovStoredColors ett.series.data oldi.castSucc)
+   (ett.series.data.coloring oldi.castSucc)) (oldGamma : Fin k),
   available.earlier = oldi.succ →
-  ∀ (newi : Fin originalPrefix.rounds)
-   (newChoice :
-    MaximumDefectiveChoice G e0
-     (corr.replacementSeries.data.tree newi.succ.castSucc)
-     (TashkinovStoredColors corr.replacementSeries.data
-      newi.castSucc)
-     (corr.replacementSeries.data.coloring newi.castSucc))
-   (newGamma : Fin k),
-  corr.replacementSeries.data.delta newi.succ =
-    some newChoice.color →
-  corr.replacementSeries.data.gamma newi.succ =
-    some newGamma →
+  ∀ (newi : Fin originalPrefix.rounds) (newChoice : MaximumDefectiveChoice G e0
+   (corr.replacementSeries.data.tree newi.succ.castSucc) (TashkinovStoredColors
+   corr.replacementSeries.data newi.castSucc) (corr.replacementSeries.data.coloring
+   newi.castSucc)) (newGamma : Fin k),
+  corr.replacementSeries.data.delta newi.succ = some newChoice.color →
+  corr.replacementSeries.data.gamma newi.succ = some newGamma →
   newi.succ = earlierPrefix →
-  ∀
-   (htree :
-    corr.replacementSeries.data.tree newi.succ.castSucc =
+  ∀ (htree : corr.replacementSeries.data.tree newi.succ.castSucc =
      ett.series.data.tree oldi.succ.castSucc),
-  let oldChoiceOnNew :
-   MaximumDefectiveChoice G e0
-    (corr.replacementSeries.data.tree
-     newi.succ.castSucc)
-    (TashkinovStoredColors ett.series.data
-     oldi.castSucc)
-    (ett.series.data.coloring oldi.castSucc) :=
-   transportDefectiveChoice htree.symm oldChoice;
-  ∀
-   (holdColorCast :
-    oldChoiceOnNew.color = oldChoice.color),
-  s(oldChoiceOnNew.vertex,
-     oldChoiceOnNew.otherEndpoint) =
+  let oldChoiceOnNew : MaximumDefectiveChoice G e0 (corr.replacementSeries.data.tree
+   newi.succ.castSucc) (TashkinovStoredColors ett.series.data oldi.castSucc)
+   (ett.series.data.coloring oldi.castSucc) := transportDefectiveChoice htree.symm oldChoice;
+  ∀ (holdColorCast : oldChoiceOnNew.color = oldChoice.color),
+  s(oldChoiceOnNew.vertex, oldChoiceOnNew.otherEndpoint) =
     s(newChoice.vertex, newChoice.otherEndpoint) →
-  ∀ (holdColorNe : oldGamma ≠ oldChoice.color)
-   (hnewColorNe : newGamma ≠ newChoice.color)
-   (hidentifiedDelta :
-    newChoice.color = oldChoiceOnNew.color)
-   (hidentifiedGamma : newGamma = oldGamma)
-   (holdDeltaAvailable :
-    oldChoice.color = available.delta)
-   (holdGammaAvailable : oldGamma = available.gamma),
+  ∀ (holdColorNe : oldGamma ≠ oldChoice.color) (hnewColorNe : newGamma ≠ newChoice.color)
+   (hidentifiedDelta : newChoice.color = oldChoiceOnNew.color) (hidentifiedGamma : newGamma =
+   oldGamma) (holdDeltaAvailable : oldChoice.color = available.delta) (holdGammaAvailable :
+   oldGamma = available.gamma),
   newChoice.color = available.delta →
   newGamma = available.gamma →
-  let replacementLast :
-   Fin (originalPrefix.rounds + 1) :=
-   Fin.last originalPrefix.rounds;
-  Fin.castLE ((by omega)) replacementLast =
-    q.castSucc →
-  available.delta ∈
-    MissingColors G sigma newChoice.vertex →
+  let replacementLast : Fin (originalPrefix.rounds + 1) := Fin.last originalPrefix.rounds;
+  Fin.castLE ((by omega)) replacementLast = q.castSucc →
+  available.delta ∈ MissingColors G sigma newChoice.vertex →
   available.gamma ≠ available.delta →
-  newChoice.vertex ∈
-    TreeSequenceVertexSet
-     (ett.series.data.tree
-      (Fin.last ett.rounds).castSucc) →
-  TwoColorNontrivialPathComponent G sigma
-    available.gamma available.delta
+  newChoice.vertex ∈ TreeSequenceVertexSet (ett.series.data.tree (Fin.last ett.rounds).castSucc) →
+  TwoColorNontrivialPathComponent G sigma available.gamma available.delta
     (Sum.inl newChoice.vertex) →
-  (∃
-    v ∈
-     TreeSequenceVertexSet
-      (ett.series.data.tree
-       (Fin.last ett.rounds).castSucc),
-    Sum.inl v ∈
-     TwoColorComponent G sigma available.gamma
-      available.delta
-      (Sum.inl newChoice.vertex)) →
-  StableColoring
-    (ett.series.data.tree q.succ.castSucc)
-    (TashkinovStoredColors ett.series.data
-     q.castSucc)
-    (ett.series.data.coloring q.castSucc)
-    sigma →
-  let sigmaReturnGraph :
-   SimpleGraph (V ⊕ E) :=
-   TwoColorIncidenceGraph G sigma
+  (∃ v ∈ TreeSequenceVertexSet (ett.series.data.tree (Fin.last ett.rounds).castSucc), Sum.inl v ∈
+     TwoColorComponent G sigma available.gamma available.delta (Sum.inl newChoice.vertex)) →
+  StableColoring (ett.series.data.tree q.succ.castSucc) (TashkinovStoredColors ett.series.data
+    q.castSucc) (ett.series.data.coloring q.castSucc) sigma →
+  let sigmaReturnGraph : SimpleGraph (V ⊕ E) := TwoColorIncidenceGraph G sigma
     available.gamma available.delta;
-  ∀
-   (returnEdgeTransfer :
-    ∀ edge ∈ available.returnPath.edges,
-     edge ∈ sigmaReturnGraph.edgeSet),
-  let sigmaReturnPath :
-   sigmaReturnGraph.Walk
-    (Sum.inr available.edge)
-    (Sum.inl available.returnVertex) :=
-   available.returnPath.transfer
-    sigmaReturnGraph returnEdgeTransfer;
+  ∀ (returnEdgeTransfer : ∀ edge ∈ available.returnPath.edges, edge ∈ sigmaReturnGraph.edgeSet),
+  let sigmaReturnPath : sigmaReturnGraph.Walk (Sum.inr available.edge) (Sum.inl
+   available.returnVertex) := available.returnPath.transfer sigmaReturnGraph returnEdgeTransfer;
   sigmaReturnPath.IsPath →
   (
   ∀ (z : V ⊕ E),
-  z ∈ sigmaReturnPath.support ↔
-   z ∈ available.returnPath.support) →
-  Sum.inl available.returnVertex ∈
-    TwoColorComponent G sigma
-     available.gamma available.delta
+  z ∈ sigmaReturnPath.support ↔ z ∈ available.returnPath.support) →
+  Sum.inl available.returnVertex ∈ TwoColorComponent G sigma available.gamma available.delta
      (Sum.inr available.edge) →
-  Sum.inl available.outsideEndpoint ∈
-    TwoColorComponent G sigma
-     available.gamma available.delta
+  Sum.inl available.outsideEndpoint ∈ TwoColorComponent G sigma available.gamma available.delta
      (Sum.inr available.edge) →
-  available.returnVertex ∈
-    TreeSequenceVertexSet
-     (corr.replacementSeries.data.tree
+  available.returnVertex ∈ TreeSequenceVertexSet (corr.replacementSeries.data.tree
       earlierPrefix.castSucc) →
-  available.returnVertex ∈
-    TreeSequenceVertexSet
-     (ett.series.data.tree
-      (Fin.last
+  available.returnVertex ∈ TreeSequenceVertexSet (ett.series.data.tree (Fin.last
         ett.rounds).castSucc) →
-  TwoColorComponent G sigma
-     available.gamma available.delta
-     (Sum.inl newChoice.vertex) ≠
-    TwoColorComponent G sigma
-     available.gamma available.delta
-     (Sum.inr available.edge) →
-  (∃
-    v ∈
-     TreeSequenceVertexSet
-      (ett.series.data.tree
-       (Fin.last
-         ett.rounds).castSucc),
-    Sum.inl v ∈
-     TwoColorComponent G sigma
-      available.gamma
-      available.delta
-      (Sum.inr available.edge)) →
+  TwoColorComponent G sigma available.gamma available.delta (Sum.inl newChoice.vertex) ≠
+    TwoColorComponent G sigma available.gamma available.delta (Sum.inr available.edge) →
+  (∃ v ∈ TreeSequenceVertexSet (ett.series.data.tree (Fin.last ett.rounds).castSucc), Sum.inl v ∈
+     TwoColorComponent G sigma available.gamma available.delta (Sum.inr available.edge)) →
   0 < corr.replacementETT.rounds →
-  corr.replacementETT.rounds <
-    ett.rounds →
+  corr.replacementETT.rounds < ett.rounds →
   (
-  ∀
-   (C :
-    CorrespondingExtendedTashkinovTree
-     G k e0 originalPrefix sigma
-     (ett.series.data.tree
-      (Fin.last
-        ett.rounds).castSucc)),
-  C.replacementETT.series.data.tree
-    (Fin.last
-     (C.replacementETT.rounds +
-      1)) =
-   C.replacementSeries.data.tree
-    (Fin.last
-     (originalPrefix.rounds +
-      1))) →
-  corr.replacementETT.series.data.tree
-     (Fin.last
-      (corr.replacementETT.rounds +
-       1)) =
-    corr.replacementSeries.data.tree
-     (Fin.last
-      (originalPrefix.rounds +
-       1)) →
-  corr.replacementETT.series.data.coloring
-     (Fin.last
-      corr.replacementETT.rounds) =
-    sigma →
-  StableColoring
-    (corr.replacementETT.series.data.tree
-     (Fin.last
-      (corr.replacementETT.rounds +
+  ∀ (C : CorrespondingExtendedTashkinovTree G k e0 originalPrefix sigma (ett.series.data.tree
+      (Fin.last ett.rounds).castSucc)),
+  C.replacementETT.series.data.tree (Fin.last (C.replacementETT.rounds + 1)) =
+   C.replacementSeries.data.tree (Fin.last (originalPrefix.rounds + 1))) →
+  corr.replacementETT.series.data.tree (Fin.last (corr.replacementETT.rounds + 1)) =
+    corr.replacementSeries.data.tree (Fin.last (originalPrefix.rounds + 1)) →
+  corr.replacementETT.series.data.coloring (Fin.last corr.replacementETT.rounds) = sigma →
+  StableColoring (corr.replacementETT.series.data.tree (Fin.last (corr.replacementETT.rounds +
        1)))
-    (TashkinovStoredColors
-     corr.replacementETT.series.data
-     (Fin.last
-      corr.replacementETT.rounds))
-    (corr.replacementETT.series.data.coloring
-     (Fin.last
-      corr.replacementETT.rounds))
-    sigma →
-  corr.replacementETT.series.data.tree
-     (Fin.last
-      (corr.replacementETT.rounds +
-       1)) =
-    ett.series.data.tree
-     (Fin.last
-       ett.rounds).castSucc →
-  available.delta ∈
-    TreeMissingColors sigma
-     (corr.replacementETT.series.data.tree
-      (Fin.last
-       (corr.replacementETT.rounds +
-        1))) →
-  LowerRoundProperties
-    corr.replacementETT →
-  TreeInterchangeable G
-    (corr.replacementETT.series.data.tree
-     (Fin.last
-      (corr.replacementETT.rounds +
-       1)))
-    sigma available.gamma
-    available.delta →
-  TreeInterchangeable G
-    (ett.series.data.tree
-     (Fin.last
-       ett.rounds).castSucc)
-    sigma available.gamma
-    available.delta →
-  ∀
-   (replacementCycle :
-    TwoColorCycle G
-     sigma
-     available.gamma
-     available.delta),
+    (TashkinovStoredColors corr.replacementETT.series.data (Fin.last corr.replacementETT.rounds))
+    (corr.replacementETT.series.data.coloring (Fin.last corr.replacementETT.rounds)) sigma →
+  corr.replacementETT.series.data.tree (Fin.last (corr.replacementETT.rounds + 1)) =
+    ett.series.data.tree (Fin.last ett.rounds).castSucc →
+  available.delta ∈ TreeMissingColors sigma (corr.replacementETT.series.data.tree (Fin.last
+       (corr.replacementETT.rounds + 1))) →
+  LowerRoundProperties corr.replacementETT →
+  TreeInterchangeable G (corr.replacementETT.series.data.tree (Fin.last
+    (corr.replacementETT.rounds + 1))) sigma available.gamma available.delta →
+  TreeInterchangeable G (ett.series.data.tree (Fin.last ett.rounds).castSucc)
+    sigma available.gamma available.delta →
+  ∀ (replacementCycle : TwoColorCycle G sigma available.gamma available.delta),
   (
   ∀ (x : V ⊕ E),
-  x ∈
-    replacementCycle.walk.support ↔
-   x ∈
-    TwoColorComponent
-     G sigma
-     available.gamma
-     available.delta
-     (Sum.inr
-      available.edge)) →
-  ColoredVertexSetClosed
-    G sigma
-    (TreeSequenceVertexSet
-     (ett.series.data.tree
-      q.succ.castSucc)) →
-  ColoredVertexSetClosed
-    G sigma
-    (TreeSequenceVertexSet
-     (ett.series.data.tree
-      (Fin.last
+  x ∈ replacementCycle.walk.support ↔ x ∈ TwoColorComponent G sigma available.gamma
+     available.delta (Sum.inr available.edge)) →
+  ColoredVertexSetClosed G sigma (TreeSequenceVertexSet (ett.series.data.tree q.succ.castSucc)) →
+  ColoredVertexSetClosed G sigma (TreeSequenceVertexSet (ett.series.data.tree (Fin.last
         ett.rounds).castSucc)) →
   (
-  have
-   replacementLast :
-   Fin
-    (originalPrefix.rounds +
-     1) :=
-   Fin.last
-    originalPrefix.rounds;
-  corr.replacementSeries.data.tree
-    replacementLast.succ =
-   ett.series.data.tree
-    (Fin.last
+  have replacementLast : Fin (originalPrefix.rounds + 1) := Fin.last originalPrefix.rounds;
+  corr.replacementSeries.data.tree replacementLast.succ = ett.series.data.tree (Fin.last
       ett.rounds).castSucc) →
-  q.castSucc.succ =
-    (Fin.last
-      ett.rounds).castSucc →
-  ett.series.data.tree
-     q.castSucc.succ =
-    ett.series.data.tree
-     (Fin.last
-       ett.rounds).castSucc →
-  let
-   currentTree :
+  q.castSucc.succ = (Fin.last ett.rounds).castSucc →
+  ett.series.data.tree q.castSucc.succ = ett.series.data.tree (Fin.last ett.rounds).castSucc →
+  let currentTree :
    Finset V :=
-   TreeSequenceVertexSet
-    (ett.series.data.tree
-     q.succ.castSucc);
-  ∀
-   (hreturnCycle :
-    Sum.inl
-      available.returnVertex ∈
-     replacementCycle.walk.support),
-  Sum.inl
-     available.outsideEndpoint ∈
-    replacementCycle.walk.support →
-  available.returnVertex ∈
-    currentTree →
-  available.outsideEndpoint ∉
-    currentTree →
-  let
-   rootedCycle :
-   (TwoColorIncidenceGraph
-      G sigma
-      available.gamma
-      available.delta).Walk
-    (Sum.inl
-     available.returnVertex)
-    (Sum.inl
-     available.returnVertex) :=
-   replacementCycle.walk.rotate
-    (Sum.inl
-     available.returnVertex)
-    hreturnCycle;
+   TreeSequenceVertexSet (ett.series.data.tree q.succ.castSucc);
+  ∀ (hreturnCycle : Sum.inl available.returnVertex ∈ replacementCycle.walk.support),
+  Sum.inl available.outsideEndpoint ∈ replacementCycle.walk.support →
+  available.returnVertex ∈ currentTree →
+  available.outsideEndpoint ∉ currentTree →
+  let rootedCycle : (TwoColorIncidenceGraph G sigma available.gamma available.delta).Walk (Sum.inl
+   available.returnVertex) (Sum.inl available.returnVertex) := replacementCycle.walk.rotate
+   (Sum.inl available.returnVertex) hreturnCycle;
   rootedCycle.IsCycle →
-  Sum.inl
-     available.outsideEndpoint ∈
-    rootedCycle.support →
-  let
-   outsideIndices :
-   Finset
-    (Fin
-     (rootedCycle.length +
-      1)) :=
-   {i :
-    Fin
-     (rootedCycle.length +
-      1) |
-    ∃ (v :
-     V),
-     rootedCycle.getVert
-        (↑i :
-         ℕ) =
-       Sum.inl
-        v ∧
-      v ∉
-       currentTree};
-  ∀
-   (outsideIndicesNonempty :
-    outsideIndices.Nonempty),
-  let
-   firstOutside :
-   Fin
-    (rootedCycle.length +
-     1) :=
-   outsideIndices.min'
-    outsideIndicesNonempty;
-  ∀
-   (outsideOne :
-    V),
-  rootedCycle.getVert
-     (↑(outsideIndices.min'
-        outsideIndicesNonempty) :
-      ℕ) =
-    Sum.inl
-     outsideOne →
-  outsideOne ∉
-    currentTree →
+  Sum.inl available.outsideEndpoint ∈ rootedCycle.support →
+  let outsideIndices : Finset (Fin (rootedCycle.length + 1)) := {i : Fin (rootedCycle.length + 1)
+    | ∃ (v : V), rootedCycle.getVert (↑i : ℕ) = Sum.inl v ∧ v ∉ currentTree};
+  ∀ (outsideIndicesNonempty : outsideIndices.Nonempty),
+  let firstOutside : Fin (rootedCycle.length + 1) := outsideIndices.min' outsideIndicesNonempty;
+  ∀ (outsideOne : V),
+  rootedCycle.getVert (↑(outsideIndices.min' outsideIndicesNonempty) : ℕ) = Sum.inl outsideOne →
+  outsideOne ∉ currentTree →
   (
-  ∀
-   (idx :
-    Fin
-     (rootedCycle.length +
-      1)),
-  (↑idx :
-     ℕ) <
-    (↑firstOutside :
-     ℕ) →
-  ∀
-   (v :
-    V),
-  rootedCycle.getVert
-     (↑idx :
-      ℕ) =
-    Sum.inl
-     v →
-  v ∈
-   currentTree) →
-  0 <
-    (↑firstOutside :
-     ℕ) →
-  (↑firstOutside :
-     ℕ) <
-    rootedCycle.length →
-  (↑firstOutside :
-     ℕ) ≠
-    1 →
-  2 ≤
-    (↑firstOutside :
-     ℕ) →
-  (TwoColorIncidenceGraph
-      G
-      sigma
-      available.gamma
-      available.delta).Adj
-    (rootedCycle.getVert
-     ((↑firstOutside :
-       ℕ) -
-      1))
-    (rootedCycle.getVert
-     ((↑firstOutside :
-        ℕ) -
-       1 +
-      1)) →
-  (↑firstOutside :
-       ℕ) -
-      1 +
-     1 =
-    (↑firstOutside :
-     ℕ) →
-  ∀
-   (firstEdge :
-    E),
-  rootedCycle.getVert
-     ((↑firstOutside :
-       ℕ) -
-      1) =
-    Sum.inr
-     firstEdge →
-  Incident
-    G
-    outsideOne
-    firstEdge →
-  sigma
-      firstEdge =
-     some
-      available.gamma ∨
-    sigma
-      firstEdge =
-     some
-      available.delta →
-  (TwoColorIncidenceGraph
-      G
-      sigma
-      available.gamma
-      available.delta).Adj
-    (rootedCycle.getVert
-     ((↑firstOutside :
-       ℕ) -
-      2))
-    (rootedCycle.getVert
-     ((↑firstOutside :
-        ℕ) -
-       2 +
-      1)) →
-  (↑firstOutside :
-       ℕ) -
-      2 +
-     1 =
-    (↑firstOutside :
-      ℕ) -
-     1 →
-  ∀
-   (insideOne :
-    V),
-  rootedCycle.getVert
-     ((↑firstOutside :
-       ℕ) -
-      2) =
-    Sum.inl
-     insideOne →
-  insideOne ∈
-    currentTree →
-  Incident
-    G
-    insideOne
-    firstEdge →
+  ∀ (idx : Fin (rootedCycle.length + 1)),
+  (↑idx : ℕ) < (↑firstOutside : ℕ) →
+  ∀ (v : V),
+  rootedCycle.getVert (↑idx : ℕ) = Sum.inl v →
+  v ∈ currentTree) →
+  0 < (↑firstOutside : ℕ) →
+  (↑firstOutside : ℕ) < rootedCycle.length →
+  (↑firstOutside : ℕ) ≠ 1 →
+  2 ≤ (↑firstOutside : ℕ) →
+  (TwoColorIncidenceGraph G sigma available.gamma available.delta).Adj (rootedCycle.getVert
+    ((↑firstOutside : ℕ) - 1)) (rootedCycle.getVert ((↑firstOutside : ℕ) - 1 + 1)) →
+  (↑firstOutside : ℕ) - 1 + 1 = (↑firstOutside : ℕ) →
+  ∀ (firstEdge : E),
+  rootedCycle.getVert ((↑firstOutside : ℕ) - 1) = Sum.inr firstEdge →
+  Incident G outsideOne firstEdge →
+  sigma firstEdge = some available.gamma ∨ sigma firstEdge = some available.delta →
+  (TwoColorIncidenceGraph G sigma available.gamma available.delta).Adj (rootedCycle.getVert
+    ((↑firstOutside : ℕ) - 2)) (rootedCycle.getVert ((↑firstOutside : ℕ) - 2 + 1)) →
+  (↑firstOutside : ℕ) - 2 + 1 = (↑firstOutside : ℕ) - 1 →
+  ∀ (insideOne : V),
+  rootedCycle.getVert ((↑firstOutside : ℕ) - 2) = Sum.inl insideOne →
+  insideOne ∈ currentTree →
+  Incident G insideOne firstEdge →
   (
-  ∀
-   {f :
-    E}
-   {a
-    b :
-    V},
-  Incident
-    G
-    a
-    f →
-  Incident
-    G
-    b
-    f →
-  a ≠
-    b →
-  G.ends
-    f =
-   s(a,
-    b)) →
-  insideOne ≠
-    outsideOne →
-  G.ends
-     firstEdge =
-    s(insideOne,
-     outsideOne) →
-  firstEdge ∈
-    BoundaryEdges
-     G
-     currentTree →
-  let
-   laterInsideIndices :
-   Finset
-    (Fin
-     (rootedCycle.length +
-      1)) :=
-   {idx :
-    Fin
-     (rootedCycle.length +
-      1) |
-    (↑firstOutside :
-       ℕ) <
-      (↑idx :
-       ℕ) ∧
-     ∃
-      (v
-      :
-      V),
-      rootedCycle.getVert
-         (↑idx :
-          ℕ) =
-        Sum.inl
-         v ∧
-       v ∈
-        currentTree};
-  ∀
-   (laterInsideNonempty :
-    laterInsideIndices.Nonempty),
-  let
-   firstReturn :
-   Fin
-    (rootedCycle.length +
-     1) :=
-   laterInsideIndices.min'
-    laterInsideNonempty;
-  laterInsideIndices.min'
-     laterInsideNonempty ∈
-    laterInsideIndices →
-  (↑firstOutside :
-     ℕ) <
-    (↑firstReturn :
-     ℕ) →
-  ∀
-   (insideTwo :
-    V),
-  rootedCycle.getVert
-     (↑(laterInsideIndices.min'
-        laterInsideNonempty) :
-      ℕ) =
-    Sum.inl
-     insideTwo →
-  insideTwo ∈
-    currentTree →
-  (↑firstReturn :
-     ℕ) ≠
-    (↑firstOutside :
-      ℕ) +
-     1 →
+  ∀ {f : E} {a b : V},
+  Incident G a f →
+  Incident G b f →
+  a ≠ b →
+  G.ends f = s(a, b)) →
+  insideOne ≠ outsideOne →
+  G.ends firstEdge = s(insideOne, outsideOne) →
+  firstEdge ∈ BoundaryEdges G currentTree →
+  let laterInsideIndices : Finset (Fin (rootedCycle.length + 1)) := {idx : Fin (rootedCycle.length
+    + 1) | (↑firstOutside : ℕ) < (↑idx : ℕ) ∧ ∃ (v : V), rootedCycle.getVert (↑idx : ℕ) = Sum.inl
+    v ∧ v ∈ currentTree};
+  ∀ (laterInsideNonempty : laterInsideIndices.Nonempty),
+  let firstReturn : Fin (rootedCycle.length + 1) := laterInsideIndices.min' laterInsideNonempty;
+  laterInsideIndices.min' laterInsideNonempty ∈ laterInsideIndices →
+  (↑firstOutside : ℕ) < (↑firstReturn : ℕ) →
+  ∀ (insideTwo : V),
+  rootedCycle.getVert (↑(laterInsideIndices.min' laterInsideNonempty) : ℕ) = Sum.inl insideTwo →
+  insideTwo ∈ currentTree →
+  (↑firstReturn : ℕ) ≠ (↑firstOutside : ℕ) + 1 →
   Nonempty (CorrespondingExtendedTashkinovTree G k e0 ett sigma Tstar)
 
 private abbrev revisitingCertificateTransportStatement.{u_1, u_2} : Prop :=
- open scoped Classical Sym2 in
-  ∀ {V : Type u_1} {E : Type u_2} [ Fintype V] [ Fintype E] [ DecidableEq V]
-   [ DecidableEq E] (G : LooplessMultigraph V E) (k : ℕ) (e0 : E)
-   (input : PartialEdgeColoring E k) (T : TreeSequence G e0) (generating : PartialEdgeColoring E k)
-   (ett : ExtendedTashkinovTree G k e0 input T generating) (hpositive : 0 < ett.rounds),
-  LowerRoundInductionHypothesis G k e0 ett.rounds →
-  ∀ (sigma : PartialEdgeColoring E k),
-  IsProperEdgeColoring G sigma →
-  IsOneEdgeUncolored sigma e0 →
-  StableColoring (ett.series.data.tree (Fin.last ett.rounds).castSucc)
-    (TashkinovStoredColors ett.series.data (Fin.last ett.rounds))
-    (ett.series.data.coloring (Fin.last ett.rounds)) sigma →
-  ∀ (Tstar : TreeSequence G e0),
-  TreeSequenceInitialSegment (ett.series.data.tree (Fin.last ett.rounds).castSucc) Tstar →
-  (ett.series.data.tree (Fin.last ett.rounds).castSucc).length < Tstar.length →
-  ∀ (fstar : E) (seed : TreeSequence G e0),
-  ett.series.data.connectingEdges (Fin.last ett.rounds) = { fstar } →
-  TreeSequenceAdjoinEdge (ett.series.data.tree (Fin.last ett.rounds).castSucc) fstar
-    seed →
-  ∀ (closureTree : TreeSequence G e0),
-  TashkinovClosure sigma seed closureTree →
-  TreeSequenceInitialSegment Tstar closureTree →
-  TreeSequenceInitialSegment (ett.series.data.tree (Fin.last ett.rounds).castSucc)
-    closureTree →
+ open scoped Classical Sym2 in ∀ {V : Type u_1} {E : Type u_2} [ Fintype V] [ Fintype E] [
+  DecidableEq V] [ DecidableEq E] (G : LooplessMultigraph V E) (k : ℕ) (e0 : E) (input :
+  PartialEdgeColoring E k) (T : TreeSequence G e0) (generating : PartialEdgeColoring E k) (ett :
+  ExtendedTashkinovTree G k e0 input T generating) (hpositive : 0 < ett.rounds),
+  LowerRoundInductionHypothesis G k e0 ett.rounds → ∀ (sigma : PartialEdgeColoring E k),
+  IsProperEdgeColoring G sigma → IsOneEdgeUncolored sigma e0 → StableColoring
+  (ett.series.data.tree (Fin.last ett.rounds).castSucc) (TashkinovStoredColors ett.series.data
+  (Fin.last ett.rounds)) (ett.series.data.coloring (Fin.last ett.rounds)) sigma → ∀ (Tstar :
+  TreeSequence G e0), TreeSequenceInitialSegment (ett.series.data.tree (Fin.last
+  ett.rounds).castSucc) Tstar → (ett.series.data.tree (Fin.last ett.rounds).castSucc).length <
+  Tstar.length → ∀ (fstar : E) (seed : TreeSequence G e0), ett.series.data.connectingEdges
+  (Fin.last ett.rounds) = { fstar } → TreeSequenceAdjoinEdge (ett.series.data.tree (Fin.last
+  ett.rounds).castSucc) fstar seed → ∀ (closureTree : TreeSequence G e0), TashkinovClosure sigma
+  seed closureTree → TreeSequenceInitialSegment Tstar closureTree → TreeSequenceInitialSegment
+  (ett.series.data.tree (Fin.last ett.rounds).castSucc) closureTree →
   let q : Fin ett.rounds := (⟨ett.rounds - 1, (by omega)⟩ : Fin ett.rounds);
   q.succ = Fin.last ett.rounds →
   q.castSucc = (⟨ett.rounds - 1, (by omega)⟩ : Fin (ett.rounds + 1)) →
@@ -1090,892 +473,251 @@ private abbrev revisitingCertificateTransportStatement.{u_1, u_2} : Prop :=
   ett.series.data.stored q.succ = { available.delta, available.gamma } →
   ett.series.data.connectingEdges q.succ = { available.edge } →
   ett.series.data.kind q.succ = some TashkinovExtensionKind.RE →
-  ∀ (hroundLarge : 1 < ett.rounds)
-   (originalPrefix :
-    ExtendedTashkinovTree G k e0 input
-     (ett.series.data.tree (Fin.last ett.rounds).castSucc)
-     (ett.series.data.coloring
-      (⟨ett.rounds - 1, (by omega)⟩ : Fin (ett.rounds + 1))))
-   (hr : originalPrefix.rounds = ett.rounds - 1),
+  ∀ (hroundLarge : 1 < ett.rounds) (originalPrefix : ExtendedTashkinovTree G k e0 input
+   (ett.series.data.tree (Fin.last ett.rounds).castSucc) (ett.series.data.coloring (⟨ett.rounds -
+   1, (by omega)⟩ : Fin (ett.rounds + 1)))) (hr : originalPrefix.rounds = ett.rounds - 1),
   (
   ∀ (i : Fin (originalPrefix.rounds + 2)),
-  originalPrefix.series.data.tree i =
-   ett.series.data.tree (Fin.castLE ((by omega)) i)) →
+  originalPrefix.series.data.tree i = ett.series.data.tree (Fin.castLE ((by omega)) i)) →
   (
   ∀ (i : Fin (originalPrefix.rounds + 1)),
-  originalPrefix.series.data.coloring i =
-    ett.series.data.coloring (Fin.castLE ((by omega)) i) ∧
-   originalPrefix.series.data.stored i =
-     ett.series.data.stored (Fin.castLE ((by omega)) i) ∧
-    originalPrefix.series.data.connectingEdges i =
-      ett.series.data.connectingEdges (Fin.castLE ((by omega)) i) ∧
-     originalPrefix.series.data.kind i =
-       ett.series.data.kind (Fin.castLE ((by omega)) i) ∧
-      TashkinovStoredColors originalPrefix.series.data i =
-       TashkinovStoredColors ett.series.data
-        (Fin.castLE ((by omega)) i)) →
-  ∀
-   (corr :
-    CorrespondingExtendedTashkinovTree G k e0 originalPrefix sigma
+  originalPrefix.series.data.coloring i = ett.series.data.coloring (Fin.castLE ((by omega)) i) ∧
+   originalPrefix.series.data.stored i = ett.series.data.stored (Fin.castLE ((by omega)) i) ∧
+   originalPrefix.series.data.connectingEdges i = ett.series.data.connectingEdges (Fin.castLE ((by
+   omega)) i) ∧ originalPrefix.series.data.kind i = ett.series.data.kind (Fin.castLE ((by omega))
+   i) ∧ TashkinovStoredColors originalPrefix.series.data i = TashkinovStoredColors ett.series.data
+   (Fin.castLE ((by omega)) i)) →
+  ∀ (corr : CorrespondingExtendedTashkinovTree G k e0 originalPrefix sigma
      (ett.series.data.tree (Fin.last ett.rounds).castSucc)),
-  corr.replacementSeries.data.tree
-     (Fin.last (originalPrefix.rounds + 1)) =
+  corr.replacementSeries.data.tree (Fin.last (originalPrefix.rounds + 1)) =
     ett.series.data.tree (Fin.last ett.rounds).castSucc →
-  corr.replacementSeries.data.coloring
-     (Fin.last originalPrefix.rounds) =
-    sigma →
+  corr.replacementSeries.data.coloring (Fin.last originalPrefix.rounds) = sigma →
   MaximumProperty corr.replacementETT →
-  ∀
-   (earlierPrefixBound :
-    (↑available.earlier : ℕ) < originalPrefix.rounds + 1),
+  ∀ (earlierPrefixBound : (↑available.earlier : ℕ) < originalPrefix.rounds + 1),
   let earlierPrefix : Fin (originalPrefix.rounds + 1) :=
-   (⟨(↑available.earlier : ℕ), earlierPrefixBound⟩ :
-    Fin (originalPrefix.rounds + 1));
+   (⟨(↑available.earlier : ℕ), earlierPrefixBound⟩ : Fin (originalPrefix.rounds + 1));
   Fin.castLE ((by omega)) earlierPrefix = available.earlier →
   0 < (↑earlierPrefix : ℕ) →
-  corr.replacementSeries.data.kind earlierPrefix =
-    some TashkinovExtensionKind.PE →
-  ∀ (oldi : Fin ett.rounds)
-   (oldChoice :
-    MaximumDefectiveChoice G e0
-     (ett.series.data.tree oldi.succ.castSucc)
-     (TashkinovStoredColors ett.series.data oldi.castSucc)
-     (ett.series.data.coloring oldi.castSucc))
-   (oldGamma : Fin k),
+  corr.replacementSeries.data.kind earlierPrefix = some TashkinovExtensionKind.PE →
+  ∀ (oldi : Fin ett.rounds) (oldChoice : MaximumDefectiveChoice G e0 (ett.series.data.tree
+   oldi.succ.castSucc) (TashkinovStoredColors ett.series.data oldi.castSucc)
+   (ett.series.data.coloring oldi.castSucc)) (oldGamma : Fin k),
   available.earlier = oldi.succ →
-  ∀ (newi : Fin originalPrefix.rounds)
-   (newChoice :
-    MaximumDefectiveChoice G e0
-     (corr.replacementSeries.data.tree newi.succ.castSucc)
-     (TashkinovStoredColors corr.replacementSeries.data
-      newi.castSucc)
-     (corr.replacementSeries.data.coloring newi.castSucc))
-   (newGamma : Fin k),
-  corr.replacementSeries.data.delta newi.succ =
-    some newChoice.color →
-  corr.replacementSeries.data.gamma newi.succ =
-    some newGamma →
+  ∀ (newi : Fin originalPrefix.rounds) (newChoice : MaximumDefectiveChoice G e0
+   (corr.replacementSeries.data.tree newi.succ.castSucc) (TashkinovStoredColors
+   corr.replacementSeries.data newi.castSucc) (corr.replacementSeries.data.coloring
+   newi.castSucc)) (newGamma : Fin k),
+  corr.replacementSeries.data.delta newi.succ = some newChoice.color →
+  corr.replacementSeries.data.gamma newi.succ = some newGamma →
   newi.succ = earlierPrefix →
-  ∀
-   (htree :
-    corr.replacementSeries.data.tree newi.succ.castSucc =
+  ∀ (htree : corr.replacementSeries.data.tree newi.succ.castSucc =
      ett.series.data.tree oldi.succ.castSucc),
-  let oldChoiceOnNew :
-   MaximumDefectiveChoice G e0
-    (corr.replacementSeries.data.tree
-     newi.succ.castSucc)
-    (TashkinovStoredColors ett.series.data
-     oldi.castSucc)
-    (ett.series.data.coloring oldi.castSucc) :=
-   transportDefectiveChoice htree.symm oldChoice;
-  ∀
-   (holdColorCast :
-    oldChoiceOnNew.color = oldChoice.color),
-  s(oldChoiceOnNew.vertex,
-     oldChoiceOnNew.otherEndpoint) =
+  let oldChoiceOnNew : MaximumDefectiveChoice G e0 (corr.replacementSeries.data.tree
+   newi.succ.castSucc) (TashkinovStoredColors ett.series.data oldi.castSucc)
+   (ett.series.data.coloring oldi.castSucc) := transportDefectiveChoice htree.symm oldChoice;
+  ∀ (holdColorCast : oldChoiceOnNew.color = oldChoice.color),
+  s(oldChoiceOnNew.vertex, oldChoiceOnNew.otherEndpoint) =
     s(newChoice.vertex, newChoice.otherEndpoint) →
-  ∀ (holdColorNe : oldGamma ≠ oldChoice.color)
-   (hnewColorNe : newGamma ≠ newChoice.color)
-   (hidentifiedDelta :
-    newChoice.color = oldChoiceOnNew.color)
-   (hidentifiedGamma : newGamma = oldGamma)
-   (holdDeltaAvailable :
-    oldChoice.color = available.delta)
-   (holdGammaAvailable : oldGamma = available.gamma),
+  ∀ (holdColorNe : oldGamma ≠ oldChoice.color) (hnewColorNe : newGamma ≠ newChoice.color)
+   (hidentifiedDelta : newChoice.color = oldChoiceOnNew.color) (hidentifiedGamma : newGamma =
+   oldGamma) (holdDeltaAvailable : oldChoice.color = available.delta) (holdGammaAvailable :
+   oldGamma = available.gamma),
   newChoice.color = available.delta →
   newGamma = available.gamma →
-  let replacementLast :
-   Fin (originalPrefix.rounds + 1) :=
-   Fin.last originalPrefix.rounds;
-  Fin.castLE ((by omega)) replacementLast =
-    q.castSucc →
-  available.delta ∈
-    MissingColors G sigma newChoice.vertex →
+  let replacementLast : Fin (originalPrefix.rounds + 1) := Fin.last originalPrefix.rounds;
+  Fin.castLE ((by omega)) replacementLast = q.castSucc →
+  available.delta ∈ MissingColors G sigma newChoice.vertex →
   available.gamma ≠ available.delta →
-  newChoice.vertex ∈
-    TreeSequenceVertexSet
-     (ett.series.data.tree
-      (Fin.last ett.rounds).castSucc) →
-  TwoColorNontrivialPathComponent G sigma
-    available.gamma available.delta
+  newChoice.vertex ∈ TreeSequenceVertexSet (ett.series.data.tree (Fin.last ett.rounds).castSucc) →
+  TwoColorNontrivialPathComponent G sigma available.gamma available.delta
     (Sum.inl newChoice.vertex) →
-  (∃
-    v ∈
-     TreeSequenceVertexSet
-      (ett.series.data.tree
-       (Fin.last ett.rounds).castSucc),
-    Sum.inl v ∈
-     TwoColorComponent G sigma available.gamma
-      available.delta
-      (Sum.inl newChoice.vertex)) →
-  StableColoring
-    (ett.series.data.tree q.succ.castSucc)
-    (TashkinovStoredColors ett.series.data
-     q.castSucc)
-    (ett.series.data.coloring q.castSucc)
-    sigma →
-  let sigmaReturnGraph :
-   SimpleGraph (V ⊕ E) :=
-   TwoColorIncidenceGraph G sigma
+  (∃ v ∈ TreeSequenceVertexSet (ett.series.data.tree (Fin.last ett.rounds).castSucc), Sum.inl v ∈
+     TwoColorComponent G sigma available.gamma available.delta (Sum.inl newChoice.vertex)) →
+  StableColoring (ett.series.data.tree q.succ.castSucc) (TashkinovStoredColors ett.series.data
+    q.castSucc) (ett.series.data.coloring q.castSucc) sigma →
+  let sigmaReturnGraph : SimpleGraph (V ⊕ E) := TwoColorIncidenceGraph G sigma
     available.gamma available.delta;
-  ∀
-   (returnEdgeTransfer :
-    ∀ edge ∈ available.returnPath.edges,
-     edge ∈ sigmaReturnGraph.edgeSet),
-  let sigmaReturnPath :
-   sigmaReturnGraph.Walk
-    (Sum.inr available.edge)
-    (Sum.inl available.returnVertex) :=
-   available.returnPath.transfer
-    sigmaReturnGraph returnEdgeTransfer;
+  ∀ (returnEdgeTransfer : ∀ edge ∈ available.returnPath.edges, edge ∈ sigmaReturnGraph.edgeSet),
+  let sigmaReturnPath : sigmaReturnGraph.Walk (Sum.inr available.edge) (Sum.inl
+   available.returnVertex) := available.returnPath.transfer sigmaReturnGraph returnEdgeTransfer;
   sigmaReturnPath.IsPath →
   (
   ∀ (z : V ⊕ E),
-  z ∈ sigmaReturnPath.support ↔
-   z ∈ available.returnPath.support) →
-  Sum.inl available.returnVertex ∈
-    TwoColorComponent G sigma
-     available.gamma available.delta
+  z ∈ sigmaReturnPath.support ↔ z ∈ available.returnPath.support) →
+  Sum.inl available.returnVertex ∈ TwoColorComponent G sigma available.gamma available.delta
      (Sum.inr available.edge) →
-  Sum.inl available.outsideEndpoint ∈
-    TwoColorComponent G sigma
-     available.gamma available.delta
+  Sum.inl available.outsideEndpoint ∈ TwoColorComponent G sigma available.gamma available.delta
      (Sum.inr available.edge) →
-  available.returnVertex ∈
-    TreeSequenceVertexSet
-     (corr.replacementSeries.data.tree
+  available.returnVertex ∈ TreeSequenceVertexSet (corr.replacementSeries.data.tree
       earlierPrefix.castSucc) →
-  available.returnVertex ∈
-    TreeSequenceVertexSet
-     (ett.series.data.tree
-      (Fin.last
+  available.returnVertex ∈ TreeSequenceVertexSet (ett.series.data.tree (Fin.last
         ett.rounds).castSucc) →
-  TwoColorComponent G sigma
-     available.gamma available.delta
-     (Sum.inl newChoice.vertex) ≠
-    TwoColorComponent G sigma
-     available.gamma available.delta
-     (Sum.inr available.edge) →
-  (∃
-    v ∈
-     TreeSequenceVertexSet
-      (ett.series.data.tree
-       (Fin.last
-         ett.rounds).castSucc),
-    Sum.inl v ∈
-     TwoColorComponent G sigma
-      available.gamma
-      available.delta
-      (Sum.inr available.edge)) →
+  TwoColorComponent G sigma available.gamma available.delta (Sum.inl newChoice.vertex) ≠
+    TwoColorComponent G sigma available.gamma available.delta (Sum.inr available.edge) →
+  (∃ v ∈ TreeSequenceVertexSet (ett.series.data.tree (Fin.last ett.rounds).castSucc), Sum.inl v ∈
+     TwoColorComponent G sigma available.gamma available.delta (Sum.inr available.edge)) →
   0 < corr.replacementETT.rounds →
-  corr.replacementETT.rounds <
-    ett.rounds →
+  corr.replacementETT.rounds < ett.rounds →
   (
-  ∀
-   (C :
-    CorrespondingExtendedTashkinovTree
-     G k e0 originalPrefix sigma
-     (ett.series.data.tree
-      (Fin.last
-        ett.rounds).castSucc)),
-  C.replacementETT.series.data.tree
-    (Fin.last
-     (C.replacementETT.rounds +
-      1)) =
-   C.replacementSeries.data.tree
-    (Fin.last
-     (originalPrefix.rounds +
-      1))) →
-  corr.replacementETT.series.data.tree
-     (Fin.last
-      (corr.replacementETT.rounds +
-       1)) =
-    corr.replacementSeries.data.tree
-     (Fin.last
-      (originalPrefix.rounds +
-       1)) →
-  corr.replacementETT.series.data.coloring
-     (Fin.last
-      corr.replacementETT.rounds) =
-    sigma →
-  StableColoring
-    (corr.replacementETT.series.data.tree
-     (Fin.last
-      (corr.replacementETT.rounds +
+  ∀ (C : CorrespondingExtendedTashkinovTree G k e0 originalPrefix sigma (ett.series.data.tree
+      (Fin.last ett.rounds).castSucc)),
+  C.replacementETT.series.data.tree (Fin.last (C.replacementETT.rounds + 1)) =
+   C.replacementSeries.data.tree (Fin.last (originalPrefix.rounds + 1))) →
+  corr.replacementETT.series.data.tree (Fin.last (corr.replacementETT.rounds + 1)) =
+    corr.replacementSeries.data.tree (Fin.last (originalPrefix.rounds + 1)) →
+  corr.replacementETT.series.data.coloring (Fin.last corr.replacementETT.rounds) = sigma →
+  StableColoring (corr.replacementETT.series.data.tree (Fin.last (corr.replacementETT.rounds +
        1)))
-    (TashkinovStoredColors
-     corr.replacementETT.series.data
-     (Fin.last
-      corr.replacementETT.rounds))
-    (corr.replacementETT.series.data.coloring
-     (Fin.last
-      corr.replacementETT.rounds))
-    sigma →
-  corr.replacementETT.series.data.tree
-     (Fin.last
-      (corr.replacementETT.rounds +
-       1)) =
-    ett.series.data.tree
-     (Fin.last
-       ett.rounds).castSucc →
-  available.delta ∈
-    TreeMissingColors sigma
-     (corr.replacementETT.series.data.tree
-      (Fin.last
-       (corr.replacementETT.rounds +
-        1))) →
-  LowerRoundProperties
-    corr.replacementETT →
-  TreeInterchangeable G
-    (corr.replacementETT.series.data.tree
-     (Fin.last
-      (corr.replacementETT.rounds +
-       1)))
-    sigma available.gamma
-    available.delta →
-  TreeInterchangeable G
-    (ett.series.data.tree
-     (Fin.last
-       ett.rounds).castSucc)
-    sigma available.gamma
-    available.delta →
-  ∀
-   (replacementCycle :
-    TwoColorCycle G
-     sigma
-     available.gamma
-     available.delta),
+    (TashkinovStoredColors corr.replacementETT.series.data (Fin.last corr.replacementETT.rounds))
+    (corr.replacementETT.series.data.coloring (Fin.last corr.replacementETT.rounds)) sigma →
+  corr.replacementETT.series.data.tree (Fin.last (corr.replacementETT.rounds + 1)) =
+    ett.series.data.tree (Fin.last ett.rounds).castSucc →
+  available.delta ∈ TreeMissingColors sigma (corr.replacementETT.series.data.tree (Fin.last
+       (corr.replacementETT.rounds + 1))) →
+  LowerRoundProperties corr.replacementETT →
+  TreeInterchangeable G (corr.replacementETT.series.data.tree (Fin.last
+    (corr.replacementETT.rounds + 1))) sigma available.gamma available.delta →
+  TreeInterchangeable G (ett.series.data.tree (Fin.last ett.rounds).castSucc)
+    sigma available.gamma available.delta →
+  ∀ (replacementCycle : TwoColorCycle G sigma available.gamma available.delta),
   (
   ∀ (x : V ⊕ E),
-  x ∈
-    replacementCycle.walk.support ↔
-   x ∈
-    TwoColorComponent
-     G sigma
-     available.gamma
-     available.delta
-     (Sum.inr
-      available.edge)) →
-  ColoredVertexSetClosed
-    G sigma
-    (TreeSequenceVertexSet
-     (ett.series.data.tree
-      q.succ.castSucc)) →
-  ColoredVertexSetClosed
-    G sigma
-    (TreeSequenceVertexSet
-     (ett.series.data.tree
-      (Fin.last
+  x ∈ replacementCycle.walk.support ↔ x ∈ TwoColorComponent G sigma available.gamma
+     available.delta (Sum.inr available.edge)) →
+  ColoredVertexSetClosed G sigma (TreeSequenceVertexSet (ett.series.data.tree q.succ.castSucc)) →
+  ColoredVertexSetClosed G sigma (TreeSequenceVertexSet (ett.series.data.tree (Fin.last
         ett.rounds).castSucc)) →
   (
-  have
-   replacementLast :
-   Fin
-    (originalPrefix.rounds +
-     1) :=
-   Fin.last
-    originalPrefix.rounds;
-  corr.replacementSeries.data.tree
-    replacementLast.succ =
-   ett.series.data.tree
-    (Fin.last
+  have replacementLast : Fin (originalPrefix.rounds + 1) := Fin.last originalPrefix.rounds;
+  corr.replacementSeries.data.tree replacementLast.succ = ett.series.data.tree (Fin.last
       ett.rounds).castSucc) →
-  q.castSucc.succ =
-    (Fin.last
-      ett.rounds).castSucc →
-  ett.series.data.tree
-     q.castSucc.succ =
-    ett.series.data.tree
-     (Fin.last
-       ett.rounds).castSucc →
-  let
-   currentTree :
+  q.castSucc.succ = (Fin.last ett.rounds).castSucc →
+  ett.series.data.tree q.castSucc.succ = ett.series.data.tree (Fin.last ett.rounds).castSucc →
+  let currentTree :
    Finset V :=
-   TreeSequenceVertexSet
-    (ett.series.data.tree
-     q.succ.castSucc);
-  ∀
-   (hreturnCycle :
-    Sum.inl
-      available.returnVertex ∈
-     replacementCycle.walk.support),
-  Sum.inl
-     available.outsideEndpoint ∈
-    replacementCycle.walk.support →
-  available.returnVertex ∈
-    currentTree →
-  available.outsideEndpoint ∉
-    currentTree →
-  let
-   rootedCycle :
-   (TwoColorIncidenceGraph
-      G sigma
-      available.gamma
-      available.delta).Walk
-    (Sum.inl
-     available.returnVertex)
-    (Sum.inl
-     available.returnVertex) :=
-   replacementCycle.walk.rotate
-    (Sum.inl
-     available.returnVertex)
-    hreturnCycle;
+   TreeSequenceVertexSet (ett.series.data.tree q.succ.castSucc);
+  ∀ (hreturnCycle : Sum.inl available.returnVertex ∈ replacementCycle.walk.support),
+  Sum.inl available.outsideEndpoint ∈ replacementCycle.walk.support →
+  available.returnVertex ∈ currentTree →
+  available.outsideEndpoint ∉ currentTree →
+  let rootedCycle : (TwoColorIncidenceGraph G sigma available.gamma available.delta).Walk (Sum.inl
+   available.returnVertex) (Sum.inl available.returnVertex) := replacementCycle.walk.rotate
+   (Sum.inl available.returnVertex) hreturnCycle;
   rootedCycle.IsCycle →
-  Sum.inl
-     available.outsideEndpoint ∈
-    rootedCycle.support →
-  let
-   outsideIndices :
-   Finset
-    (Fin
-     (rootedCycle.length +
-      1)) :=
-   {i :
-    Fin
-     (rootedCycle.length +
-      1) |
-    ∃ (v :
-     V),
-     rootedCycle.getVert
-        (↑i :
-         ℕ) =
-       Sum.inl
-        v ∧
-      v ∉
-       currentTree};
-  ∀
-   (outsideIndicesNonempty :
-    outsideIndices.Nonempty),
-  let
-   firstOutside :
-   Fin
-    (rootedCycle.length +
-     1) :=
-   outsideIndices.min'
-    outsideIndicesNonempty;
-  ∀
-   (outsideOne :
-    V),
-  rootedCycle.getVert
-     (↑(outsideIndices.min'
-        outsideIndicesNonempty) :
-      ℕ) =
-    Sum.inl
-     outsideOne →
-  outsideOne ∉
-    currentTree →
+  Sum.inl available.outsideEndpoint ∈ rootedCycle.support →
+  let outsideIndices : Finset (Fin (rootedCycle.length + 1)) := {i : Fin (rootedCycle.length + 1)
+    | ∃ (v : V), rootedCycle.getVert (↑i : ℕ) = Sum.inl v ∧ v ∉ currentTree};
+  ∀ (outsideIndicesNonempty : outsideIndices.Nonempty),
+  let firstOutside : Fin (rootedCycle.length + 1) := outsideIndices.min' outsideIndicesNonempty;
+  ∀ (outsideOne : V),
+  rootedCycle.getVert (↑(outsideIndices.min' outsideIndicesNonempty) : ℕ) = Sum.inl outsideOne →
+  outsideOne ∉ currentTree →
   (
-  ∀
-   (idx :
-    Fin
-     (rootedCycle.length +
-      1)),
-  (↑idx :
-     ℕ) <
-    (↑firstOutside :
-     ℕ) →
-  ∀
-   (v :
-    V),
-  rootedCycle.getVert
-     (↑idx :
-      ℕ) =
-    Sum.inl
-     v →
-  v ∈
-   currentTree) →
-  0 <
-    (↑firstOutside :
-     ℕ) →
-  (↑firstOutside :
-     ℕ) <
-    rootedCycle.length →
-  (↑firstOutside :
-     ℕ) ≠
-    1 →
-  2 ≤
-    (↑firstOutside :
-     ℕ) →
-  (TwoColorIncidenceGraph
-      G
-      sigma
-      available.gamma
-      available.delta).Adj
-    (rootedCycle.getVert
-     ((↑firstOutside :
-       ℕ) -
-      1))
-    (rootedCycle.getVert
-     ((↑firstOutside :
-        ℕ) -
-       1 +
-      1)) →
-  (↑firstOutside :
-       ℕ) -
-      1 +
-     1 =
-    (↑firstOutside :
-     ℕ) →
-  ∀
-   (firstEdge :
-    E),
-  rootedCycle.getVert
-     ((↑firstOutside :
-       ℕ) -
-      1) =
-    Sum.inr
-     firstEdge →
-  Incident
-    G
-    outsideOne
-    firstEdge →
-  sigma
-      firstEdge =
-     some
-      available.gamma ∨
-    sigma
-      firstEdge =
-     some
-      available.delta →
-  (TwoColorIncidenceGraph
-      G
-      sigma
-      available.gamma
-      available.delta).Adj
-    (rootedCycle.getVert
-     ((↑firstOutside :
-       ℕ) -
-      2))
-    (rootedCycle.getVert
-     ((↑firstOutside :
-        ℕ) -
-       2 +
-      1)) →
-  (↑firstOutside :
-       ℕ) -
-      2 +
-     1 =
-    (↑firstOutside :
-      ℕ) -
-     1 →
-  ∀
-   (insideOne :
-    V),
-  rootedCycle.getVert
-     ((↑firstOutside :
-       ℕ) -
-      2) =
-    Sum.inl
-     insideOne →
-  insideOne ∈
-    currentTree →
-  Incident
-    G
-    insideOne
-    firstEdge →
+  ∀ (idx : Fin (rootedCycle.length + 1)),
+  (↑idx : ℕ) < (↑firstOutside : ℕ) →
+  ∀ (v : V),
+  rootedCycle.getVert (↑idx : ℕ) = Sum.inl v →
+  v ∈ currentTree) →
+  0 < (↑firstOutside : ℕ) →
+  (↑firstOutside : ℕ) < rootedCycle.length →
+  (↑firstOutside : ℕ) ≠ 1 →
+  2 ≤ (↑firstOutside : ℕ) →
+  (TwoColorIncidenceGraph G sigma available.gamma available.delta).Adj (rootedCycle.getVert
+    ((↑firstOutside : ℕ) - 1)) (rootedCycle.getVert ((↑firstOutside : ℕ) - 1 + 1)) →
+  (↑firstOutside : ℕ) - 1 + 1 = (↑firstOutside : ℕ) →
+  ∀ (firstEdge : E),
+  rootedCycle.getVert ((↑firstOutside : ℕ) - 1) = Sum.inr firstEdge →
+  Incident G outsideOne firstEdge →
+  sigma firstEdge = some available.gamma ∨ sigma firstEdge = some available.delta →
+  (TwoColorIncidenceGraph G sigma available.gamma available.delta).Adj (rootedCycle.getVert
+    ((↑firstOutside : ℕ) - 2)) (rootedCycle.getVert ((↑firstOutside : ℕ) - 2 + 1)) →
+  (↑firstOutside : ℕ) - 2 + 1 = (↑firstOutside : ℕ) - 1 →
+  ∀ (insideOne : V),
+  rootedCycle.getVert ((↑firstOutside : ℕ) - 2) = Sum.inl insideOne →
+  insideOne ∈ currentTree →
+  Incident G insideOne firstEdge →
   (
-  ∀
-   {f :
-    E}
-   {a
-    b :
-    V},
-  Incident
-    G
-    a
-    f →
-  Incident
-    G
-    b
-    f →
-  a ≠
-    b →
-  G.ends
-    f =
-   s(a,
-    b)) →
-  insideOne ≠
-    outsideOne →
-  G.ends
-     firstEdge =
-    s(insideOne,
-     outsideOne) →
-  firstEdge ∈
-    BoundaryEdges
-     G
-     currentTree →
-  let
-   laterInsideIndices :
-   Finset
-    (Fin
-     (rootedCycle.length +
-      1)) :=
-   {idx :
-    Fin
-     (rootedCycle.length +
-      1) |
-    (↑firstOutside :
-       ℕ) <
-      (↑idx :
-       ℕ) ∧
-     ∃
-      (v
-      :
-      V),
-      rootedCycle.getVert
-         (↑idx :
-          ℕ) =
-        Sum.inl
-         v ∧
-       v ∈
-        currentTree};
-  ∀
-   (laterInsideNonempty :
-    laterInsideIndices.Nonempty),
-  let
-   firstReturn :
-   Fin
-    (rootedCycle.length +
-     1) :=
-   laterInsideIndices.min'
-    laterInsideNonempty;
-  laterInsideIndices.min'
-     laterInsideNonempty ∈
-    laterInsideIndices →
-  (↑firstOutside :
-     ℕ) <
-    (↑firstReturn :
-     ℕ) →
-  ∀
-   (insideTwo :
-    V),
-  rootedCycle.getVert
-     (↑(laterInsideIndices.min'
-        laterInsideNonempty) :
-      ℕ) =
-    Sum.inl
-     insideTwo →
-  insideTwo ∈
-    currentTree →
-  (↑firstReturn :
-     ℕ) ≠
-    (↑firstOutside :
-      ℕ) +
-     1 →
-  (↑firstOutside :
-      ℕ) +
-     2 ≤
-    (↑firstReturn :
-     ℕ) →
-  (TwoColorIncidenceGraph
-      G
-      sigma
-      available.gamma
-      available.delta).Adj
-    (rootedCycle.getVert
-     ((↑firstReturn :
-       ℕ) -
-      1))
-    (rootedCycle.getVert
-     ((↑firstReturn :
-        ℕ) -
-       1 +
-      1)) →
-  (↑firstReturn :
-       ℕ) -
-      1 +
-     1 =
-    (↑firstReturn :
-     ℕ) →
-  ∀
-   (secondEdge :
-    E),
-  rootedCycle.getVert
-     ((↑firstReturn :
-       ℕ) -
-      1) =
-    Sum.inr
-     secondEdge →
-  Incident
-    G
-    insideTwo
-    secondEdge →
-  sigma
-      secondEdge =
-     some
-      available.gamma ∨
-    sigma
-      secondEdge =
-     some
-      available.delta →
-  (TwoColorIncidenceGraph
-      G
-      sigma
-      available.gamma
-      available.delta).Adj
-    (rootedCycle.getVert
-     ((↑firstReturn :
-       ℕ) -
-      2))
-    (rootedCycle.getVert
-     ((↑firstReturn :
-        ℕ) -
-       2 +
-      1)) →
-  (↑firstReturn :
-       ℕ) -
-      2 +
-     1 =
-    (↑firstReturn :
-      ℕ) -
-     1 →
-  ∀
-   (outsideTwo :
-    V),
-  rootedCycle.getVert
-     ((↑firstReturn :
-       ℕ) -
-      2) =
-    Sum.inl
-     outsideTwo →
-  outsideTwo ∉
-    currentTree →
-  Incident
-    G
-    outsideTwo
-    secondEdge →
-  outsideTwo ≠
-    insideTwo →
-  G.ends
-     secondEdge =
-    s(insideTwo,
-     outsideTwo) →
-  secondEdge ∈
-    BoundaryEdges
-     G
-     currentTree →
-  firstEdge ≠
-    secondEdge →
-  newChoice.vertex ∈
-    currentTree →
-  sigma
-     firstEdge =
-    some
-     available.gamma →
-  sigma
-     secondEdge =
-    some
-     available.gamma →
-  ¬ColoredVertexSetStronglyClosed
-     G
-     sigma
-     currentTree →
-  corr.replacementSeries.data.coloring
-     replacementLast =
-    sigma →
-  let
-   castReturnWalk :
-  (phi
-    psi :
-    PartialEdgeColoring
-     E
-     k) →
-  phi =
-    psi →
-  (TwoColorIncidenceGraph
-      G
-      psi
-      available.gamma
-      available.delta).Walk
-    (Sum.inr
-     available.edge)
-    (Sum.inl
-     available.returnVertex) →
-  (TwoColorIncidenceGraph
-     G
-     phi
-     available.gamma
-     available.delta).Walk
-   (Sum.inr
-    available.edge)
-   (Sum.inl
-    available.returnVertex) :=
-   fun
-    (phi
-      psi :
-     PartialEdgeColoring
-      E
-      k)
-    (hphi :
-     phi =
-      psi)
-    (P :
-     (TwoColorIncidenceGraph
-        G
-        psi
-        available.gamma
-        available.delta).Walk
-      (Sum.inr
-       available.edge)
-      (Sum.inl
-       available.returnVertex)) ↦
-   Eq.ndrec
-    (motive :=
-    fun
-     (psi :
-      PartialEdgeColoring
-       E
-       k) ↦
-  (TwoColorIncidenceGraph
-      G
-      psi
-      available.gamma
-      available.delta).Walk
-    (Sum.inr
-     available.edge)
-    (Sum.inl
-     available.returnVertex) →
-  (TwoColorIncidenceGraph
-     G
-     phi
-     available.gamma
-     available.delta).Walk
-   (Sum.inr
-    available.edge)
-   (Sum.inl
-    available.returnVertex))
-    (fun
-      (P :
-       (TwoColorIncidenceGraph
-          G
-          phi
-          available.gamma
-          available.delta).Walk
-        (Sum.inr
-         available.edge)
-        (Sum.inl
-         available.returnVertex)) ↦
-     P)
-    hphi
-    P;
+  ∀ {f : E} {a b : V},
+  Incident G a f →
+  Incident G b f →
+  a ≠ b →
+  G.ends f = s(a, b)) →
+  insideOne ≠ outsideOne →
+  G.ends firstEdge = s(insideOne, outsideOne) →
+  firstEdge ∈ BoundaryEdges G currentTree →
+  let laterInsideIndices : Finset (Fin (rootedCycle.length + 1)) := {idx : Fin (rootedCycle.length
+    + 1) | (↑firstOutside : ℕ) < (↑idx : ℕ) ∧ ∃ (v : V), rootedCycle.getVert (↑idx : ℕ) = Sum.inl
+    v ∧ v ∈ currentTree};
+  ∀ (laterInsideNonempty : laterInsideIndices.Nonempty),
+  let firstReturn : Fin (rootedCycle.length + 1) := laterInsideIndices.min' laterInsideNonempty;
+  laterInsideIndices.min' laterInsideNonempty ∈ laterInsideIndices →
+  (↑firstOutside : ℕ) < (↑firstReturn : ℕ) →
+  ∀ (insideTwo : V),
+  rootedCycle.getVert (↑(laterInsideIndices.min' laterInsideNonempty) : ℕ) = Sum.inl insideTwo →
+  insideTwo ∈ currentTree →
+  (↑firstReturn : ℕ) ≠ (↑firstOutside : ℕ) + 1 →
+  (↑firstOutside : ℕ) + 2 ≤ (↑firstReturn : ℕ) →
+  (TwoColorIncidenceGraph G sigma available.gamma available.delta).Adj (rootedCycle.getVert
+    ((↑firstReturn : ℕ) - 1)) (rootedCycle.getVert ((↑firstReturn : ℕ) - 1 + 1)) →
+  (↑firstReturn : ℕ) - 1 + 1 = (↑firstReturn : ℕ) →
+  ∀ (secondEdge : E),
+  rootedCycle.getVert ((↑firstReturn : ℕ) - 1) = Sum.inr secondEdge →
+  Incident G insideTwo secondEdge →
+  sigma secondEdge = some available.gamma ∨ sigma secondEdge = some available.delta →
+  (TwoColorIncidenceGraph G sigma available.gamma available.delta).Adj (rootedCycle.getVert
+    ((↑firstReturn : ℕ) - 2)) (rootedCycle.getVert ((↑firstReturn : ℕ) - 2 + 1)) →
+  (↑firstReturn : ℕ) - 2 + 1 = (↑firstReturn : ℕ) - 1 →
+  ∀ (outsideTwo : V),
+  rootedCycle.getVert ((↑firstReturn : ℕ) - 2) = Sum.inl outsideTwo →
+  outsideTwo ∉ currentTree →
+  Incident G outsideTwo secondEdge →
+  outsideTwo ≠ insideTwo →
+  G.ends secondEdge = s(insideTwo, outsideTwo) →
+  secondEdge ∈ BoundaryEdges G currentTree →
+  firstEdge ≠ secondEdge →
+  newChoice.vertex ∈ currentTree →
+  sigma firstEdge = some available.gamma →
+  sigma secondEdge = some available.gamma →
+  ¬ColoredVertexSetStronglyClosed G sigma currentTree →
+  corr.replacementSeries.data.coloring replacementLast = sigma →
+  let castReturnWalk :
+  (phi psi : PartialEdgeColoring E k) →
+  phi = psi →
+  (TwoColorIncidenceGraph G psi available.gamma available.delta).Walk (Sum.inr available.edge)
+    (Sum.inl available.returnVertex) →
+  (TwoColorIncidenceGraph G phi available.gamma available.delta).Walk (Sum.inr available.edge)
+   (Sum.inl available.returnVertex) := fun (phi psi : PartialEdgeColoring E k) (hphi : phi = psi)
+   (P : (TwoColorIncidenceGraph G psi available.gamma available.delta).Walk (Sum.inr
+   available.edge) (Sum.inl available.returnVertex)) ↦ Eq.ndrec (motive := fun (psi :
+   PartialEdgeColoring E k) ↦
+  (TwoColorIncidenceGraph G psi available.gamma available.delta).Walk (Sum.inr available.edge)
+    (Sum.inl available.returnVertex) →
+  (TwoColorIncidenceGraph G phi available.gamma available.delta).Walk (Sum.inr available.edge)
+   (Sum.inl available.returnVertex)) (fun (P : (TwoColorIncidenceGraph G phi available.gamma
+   available.delta).Walk (Sum.inr available.edge) (Sum.inl available.returnVertex)) ↦ P) hphi P;
   (
-  ∀
-   (phi
-    psi :
-    PartialEdgeColoring
-     E
-     k)
-   (hphi :
-    phi =
-     psi)
-   (P :
-    (TwoColorIncidenceGraph
-       G
-       psi
-       available.gamma
-       available.delta).Walk
-     (Sum.inr
-      available.edge)
-     (Sum.inl
-      available.returnVertex)),
+  ∀ (phi psi : PartialEdgeColoring E k) (hphi : phi = psi) (P : (TwoColorIncidenceGraph G psi
+       available.gamma available.delta).Walk
+     (Sum.inr available.edge) (Sum.inl available.returnVertex)),
   P.IsPath →
-  (castReturnWalk
-    phi
-    psi
-    hphi
-    P).IsPath) →
+  (castReturnWalk phi psi hphi P).IsPath) →
   (
-  ∀
-   (phi
-    psi :
-    PartialEdgeColoring
-     E
-     k)
-   (hphi :
-    phi =
-     psi)
-   (P :
-    (TwoColorIncidenceGraph
-       G
-       psi
-       available.gamma
-       available.delta).Walk
-     (Sum.inr
-      available.edge)
-     (Sum.inl
-      available.returnVertex))
-   (z :
-    V ⊕
-     E),
-  z ∈
-    (castReturnWalk
-      phi
-      psi
-      hphi
-      P).support ↔
-   z ∈
-    P.support) →
-  let
-   castCycle :
-  (phi
-    psi :
-    PartialEdgeColoring
-     E
-     k) →
-  phi =
-    psi →
-  TwoColorCycle
-    G
-    psi
-    available.gamma
-    available.delta →
-  TwoColorCycle
-   G
-   phi
-   available.gamma
+  ∀ (phi psi : PartialEdgeColoring E k) (hphi : phi = psi) (P : (TwoColorIncidenceGraph G psi
+   available.gamma available.delta).Walk (Sum.inr available.edge) (Sum.inl
+   available.returnVertex)) (z : V ⊕ E),
+  z ∈ (castReturnWalk phi psi hphi P).support ↔ z ∈ P.support) →
+  let castCycle :
+  (phi psi : PartialEdgeColoring E k) →
+  phi = psi →
+  TwoColorCycle G psi available.gamma available.delta →
+  TwoColorCycle G phi available.gamma
    available.delta :=
-   fun
-    (phi
-      psi :
-     PartialEdgeColoring
-      E
-      k)
-    (hphi :
-     phi =
-      psi)
-    (C :
-     TwoColorCycle
-      G
-      psi
-      available.gamma
-      available.delta) ↦
-   Eq.ndrec
-    (motive :=
-    fun
-     (psi :
-      PartialEdgeColoring
-       E
-       k) ↦
-  TwoColorCycle
-    G
-    psi
-    available.gamma
-    available.delta →
-  TwoColorCycle
-   G
-   phi
-   available.gamma
-   available.delta)
-    (fun
-      (C :
-       TwoColorCycle
-        G
-        phi
-        available.gamma
-        available.delta) ↦
-     C)
-    hphi
-    C;
+   fun (phi psi : PartialEdgeColoring E k) (hphi : phi = psi) (C : TwoColorCycle G psi
+      available.gamma available.delta) ↦
+   Eq.ndrec (motive := fun (psi : PartialEdgeColoring E k) ↦
+  TwoColorCycle G psi available.gamma available.delta →
+  TwoColorCycle G phi available.gamma available.delta) (fun (C : TwoColorCycle G phi
+    available.gamma available.delta) ↦ C) hphi C;
   Nonempty (CorrespondingExtendedTashkinovTree G k e0 ett sigma Tstar)
 
 theorem helper_lastStep_6001.{u_1, u_2} :
@@ -2810,9 +1552,7 @@ theorem helper_continuation_3509.{u_1, u_2} :
     exact @helper_returnEdgeTransfer_1018 (@V) (@E) inferInstance inferInstance
         inferInstance (@G) (@k) (@e0) (@input) (@T) (@generating) (@ett)
         (@hpositive) (@sigma) (@Tstar) (@available) (@copyReturnEdge)
-  let sigmaReturnPath :=
-    available.returnPath.transfer sigmaReturnGraph
-      returnEdgeTransfer
+  let sigmaReturnPath := available.returnPath.transfer sigmaReturnGraph returnEdgeTransfer
   have hsigmaReturnIsPath : sigmaReturnPath.IsPath := by
     exact available.returnPathIsPath.transfer returnEdgeTransfer
   have hsigmaReturnSupport : ∀ z,
@@ -2845,9 +1585,7 @@ theorem helper_continuation_3509.{u_1, u_2} :
           earlierPrefix.castSucc) := by
     rw [← hnewIndex, htree]
     simpa only [holdIndex] using available.returnInEarlier
-  have hreturnInTn : available.returnVertex ∈
-      TreeSequenceVertexSet
-        (ett.series.data.tree
+  have hreturnInTn : available.returnVertex ∈ TreeSequenceVertexSet (ett.series.data.tree
           (Fin.last ett.rounds).castSucc) := by
     have hvFinal : available.returnVertex ∈
         TreeSequenceVertexSet
@@ -2882,9 +1620,7 @@ theorem helper_continuation_3509.{u_1, u_2} :
         (ett.series.data.coloring q.castSucc)
         available.gamma available.delta).neighborSet
           (Sum.inl newChoice.vertex)) := by
-    let : Fintype
-        ((TwoColorIncidenceGraph G
-          (ett.series.data.coloring q.castSucc)
+    let : Fintype ((TwoColorIncidenceGraph G (ett.series.data.coloring q.castSucc)
           available.gamma available.delta).neighborSet
             (Sum.inl newChoice.vertex)) := Fintype.ofFinite _
     rw [← SimpleGraph.card_neighborSet_eq_degree] at holdLeafDegree

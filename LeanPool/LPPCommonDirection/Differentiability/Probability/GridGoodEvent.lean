@@ -185,26 +185,18 @@ theorem coarse_grid_failure_bound_and_paths
           G0 * (n : ℝ) - K * (w : ℝ) < pathWeight ω q})
     (I h : ℤ) :
     let Bad := coarseGridFailure a G0 E K t I h l ⌈cstar * ((j : ℝ) ^ 2 * (w : ℝ))⌉₊ j w
-    MeasurableSet Bad ∧
-      (environmentLaw μ).real Bad ≤ Real.exp (-(q0 * (j : ℝ) ^ 2)) +
-        Real.exp (-t ^ 2 / (16 * cstar * (k : ℝ) ^ 2 * s * M ^ 2)) *
-          (60 * (j : ℝ) ^ 2 * (w : ℝ) ^ 2) ∧
-      ∀ ω : Environment, ω ∉ Bad → ∀ ρ : ℝ, (h : ℝ) * (w : ℝ) ≤ ρ → ρ < ((h : ℝ) + 1) * (w : ℝ) →
-        ∀ z₀ z₁ : Lattice,
-        (z₀.1 + z₀.2 = I ∧ ρ - 1 < (1 - a) * (z₀.1 : ℝ) - a * (z₀.2 : ℝ) ∧
-          (1 - a) * (z₀.1 : ℝ) - a * (z₀.2 : ℝ) ≤ ρ) →
-        (z₁.1 + z₁.2 = I + (l : ℤ) ∧ ρ - 1 < (1 - a) * (z₁.1 : ℝ) - a * (z₁.2 : ℝ) ∧
-          (1 - a) * (z₁.1 : ℝ) - a * (z₁.2 : ℝ) ≤ ρ) →
-        ∃ (D : ℕ × ℕ) (y : Path z₀ D),
-          z₀ + ((D.1 : ℤ), (D.2 : ℤ)) = z₁ ∧
-          G0 * ((D.1 : ℝ) + (D.2 : ℝ)) + dl * ((1 - a) * (D.1 : ℝ) - a * (D.2 : ℝ)) -
-              pathWeight ω y ≤
-            (8 * cstar * (G0 - E) + 2 * K + 3 * cstar) * ((j : ℝ) ^ 2 * (w : ℝ)) + 2 * t ∧
-          G0 * ((D.1 : ℝ) + (D.2 : ℝ)) + dr * ((1 - a) * (D.1 : ℝ) - a * (D.2 : ℝ)) -
-              pathWeight ω y ≤
-            (8 * cstar * (G0 - E) + 2 * K + 3 * cstar) * ((j : ℝ) ^ 2 * (w : ℝ)) + 2 * t ∧
-          ∀ i, |(1 - a) * ((y.vertex i).1 : ℝ) - a * ((y.vertex i).2 : ℝ) - ρ| ≤
-            (8 * cstar * (G0 - E) + 2 * K + 3 * cstar) * ((j : ℝ) ^ 2 * (w : ℝ)) := by
+    MeasurableSet Bad ∧ (environmentLaw μ).real Bad ≤ Real.exp (-(q0 * (j : ℝ) ^ 2)) + Real.exp
+      (-t ^ 2 / (16 * cstar * (k : ℝ) ^ 2 * s * M ^ 2)) * (60 * (j : ℝ) ^ 2 * (w : ℝ) ^ 2) ∧ ∀ ω :
+      Environment, ω ∉ Bad → ∀ ρ : ℝ, (h : ℝ) * (w : ℝ) ≤ ρ → ρ < ((h : ℝ) + 1) * (w : ℝ) → ∀ z₀
+      z₁ : Lattice, (z₀.1 + z₀.2 = I ∧ ρ - 1 < (1 - a) * (z₀.1 : ℝ) - a * (z₀.2 : ℝ) ∧ (1 - a) *
+      (z₀.1 : ℝ) - a * (z₀.2 : ℝ) ≤ ρ) → (z₁.1 + z₁.2 = I + (l : ℤ) ∧ ρ - 1 < (1 - a) * (z₁.1 : ℝ)
+      - a * (z₁.2 : ℝ) ∧ (1 - a) * (z₁.1 : ℝ) - a * (z₁.2 : ℝ) ≤ ρ) → ∃ (D : ℕ × ℕ) (y : Path z₀
+      D), z₀ + ((D.1 : ℤ), (D.2 : ℤ)) = z₁ ∧ G0 * ((D.1 : ℝ) + (D.2 : ℝ)) + dl * ((1 - a) * (D.1 :
+      ℝ) - a * (D.2 : ℝ)) - pathWeight ω y ≤ (8 * cstar * (G0 - E) + 2 * K + 3 * cstar) * ((j : ℝ)
+      ^ 2 * (w : ℝ)) + 2 * t ∧ G0 * ((D.1 : ℝ) + (D.2 : ℝ)) + dr * ((1 - a) * (D.1 : ℝ) - a * (D.2
+      : ℝ)) - pathWeight ω y ≤ (8 * cstar * (G0 - E) + 2 * K + 3 * cstar) * ((j : ℝ) ^ 2 * (w :
+      ℝ)) + 2 * t ∧ ∀ i, |(1 - a) * ((y.vertex i).1 : ℝ) - a * ((y.vertex i).2 : ℝ) - ρ| ≤ (8 *
+      cstar * (G0 - E) + 2 * K + 3 * cstar) * ((j : ℝ) ^ 2 * (w : ℝ)) := by
   classical
   intro Bad
   subst hE
@@ -264,8 +256,7 @@ theorem coarse_grid_failure_bound_and_paths
     exact htrial (l - 2 * m) (by omega) (by omega)
   obtain ⟨F, hFc, hFm⟩ := coarse_attachment_staircases a I l m j w h c
   let BS : Lattice × (ℕ × ℕ) → Set Environment := fun p =>
-    {ω | pathWeight ω (horizontalFirst p.1 p.2) <
-      ((p.2.1 + p.2.2 : ℕ) : ℝ) * ∫ x : ℝ, x ∂μ - t}
+    {ω | pathWeight ω (horizontalFirst p.1 p.2) < ((p.2.1 + p.2.2 : ℕ) : ℝ) * ∫ x : ℝ, x ∂μ - t}
   have hBS : ∀ p ∈ F, (environmentLaw μ).real (BS p) ≤
       Real.exp (-t ^ 2 / (16 * cstar * (k : ℝ) ^ 2 * s * M ^ 2)) := by
     intro p hp

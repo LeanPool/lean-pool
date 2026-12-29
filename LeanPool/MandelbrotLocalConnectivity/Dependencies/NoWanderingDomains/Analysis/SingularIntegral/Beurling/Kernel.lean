@@ -127,8 +127,7 @@ instance isTwoSidedKernel_beurlingKernel : IsTwoSidedKernel 4 beurlingKernel := 
   refine { measurable_K := ?_, norm_K_le_vol_inv := ?_, norm_K_sub_le := ?_,
            enorm_K_sub_le' := ?_ }
   · -- Field 1: measurability of `(p.1 - p.2)⁻²`.
-    have heq : Function.uncurry beurlingKernel
-        = fun p : ℂ × ℂ => ((p.1 - p.2) ^ 2)⁻¹ := by
+    have heq : Function.uncurry beurlingKernel = fun p : ℂ × ℂ => ((p.1 - p.2) ^ 2)⁻¹ := by
       funext p; rw [Function.uncurry, beurlingKernel, zpow_neg, zpow_two, sq]
     rw [heq]
     exact ((measurable_fst.sub measurable_snd).pow_const 2).inv
@@ -312,8 +311,7 @@ instance isTwoSidedKernel_beurlingKernel : IsTwoSidedKernel 4 beurlingKernel := 
     simp_rw [← ofReal_norm, ← ofReal_vol, ← ofReal_coe_nnreal, edist_dist]
     calc
       _ ≤ ENNReal.ofReal ((dist x x' / dist x y) ^ ((4 : ℝ))⁻¹ * (↑(kernelBound (4 : ℝ))
-        / Real.vol x y))
-          := by
+        / Real.vol x y)) := by
           gcongr
       _ ≤ _ := by
           rw [ENNReal.ofReal_mul']; swap

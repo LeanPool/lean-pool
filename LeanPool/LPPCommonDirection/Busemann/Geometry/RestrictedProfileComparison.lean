@@ -51,14 +51,12 @@ private theorem support_coordinates_straddle
   · linarith only [hp, hdl, hpositive]
   · linarith only [hq, hdt, hnonnegative]
 
-private theorem left_profile_comparison
-    (g : Quadrant → ℝ)
+private theorem left_profile_comparison (g : Quadrant → ℝ)
     (hhom : ∀ (c : ℝ≥0) (z : Quadrant), g (c • z) = (c : ℝ) * g z)
     (hconc : ∀ (a b : Quadrant) (c d : ℝ≥0), c + d = 1 →
       (c : ℝ) * g a + (d : ℝ) * g b ≤ g (c • a + d • b))
     (α β : ℝ)
-    (hmajorant : ∀ z : Quadrant,
-      g z ≤ α * (z.1 : ℝ) + β * (z.2 : ℝ))
+    (hmajorant : ∀ z : Quadrant, g z ≤ α * (z.1 : ℝ) + β * (z.2 : ℝ))
     (l : ℝ) (hl0 : 0 < l) (hl1 : l < 1)
     (hcontactL : g (Real.toNNReal l, Real.toNNReal (1 - l)) = α * l + β * (1 - l))
     (t : ℝ) (ht0 : 0 ≤ t) (ht1 : t ≤ 1) (htl : t < l)
@@ -67,8 +65,7 @@ private theorem left_profile_comparison
       g (Real.toNNReal (t - u), Real.toNNReal (1 - t)) + α * u) '' Set.Icc 0 t)
     let V : ℝ := sSup ((fun u : ℝ =>
       g (Real.toNNReal t, Real.toNNReal (1 - t - u)) + β * u) '' Set.Icc 0 (1 - t))
-    H = g (Real.toNNReal t, Real.toNNReal (1 - t)) ∧
-      V = α * t + β * (1 - t) ∧ H < V := by
+    H = g (Real.toNNReal t, Real.toNNReal (1 - t)) ∧ V = α * t + β * (1 - t) ∧ H < V := by
   let q : Quadrant := (Real.toNNReal t, Real.toNNReal (1 - t))
   let L : ℝ := α * t + β * (1 - t)
   let fH : ℝ → ℝ := fun u =>
@@ -80,19 +77,16 @@ private theorem left_profile_comparison
   change sSup SH = g q ∧ sSup SV = L ∧ sSup SH < sSup SV
   have hOneMinusT : 0 ≤ 1 - t := by linarith
   have hOneMinusL : 0 < 1 - l := by linarith
-  have hscale (c : ℝ) (hc : 0 ≤ c) :
-      g (Real.toNNReal (c * l), Real.toNNReal (c * (1 - l))) =
+  have hscale (c : ℝ) (hc : 0 ≤ c) : g (Real.toNNReal (c * l), Real.toNNReal (c * (1 - l))) =
         α * (c * l) + β * (c * (1 - l)) := by
     let cn : ℝ≥0 := Real.toNNReal c
     have hcoords : cn • (Real.toNNReal l, Real.toNNReal (1 - l)) =
         (Real.toNNReal (c * l), Real.toNNReal (c * (1 - l))) := by
       apply Prod.ext <;> apply NNReal.coe_injective
-      · change (cn : ℝ) * (Real.toNNReal l : ℝ) =
-          (Real.toNNReal (c * l) : ℝ)
+      · change (cn : ℝ) * (Real.toNNReal l : ℝ) = (Real.toNNReal (c * l) : ℝ)
         rw [Real.coe_toNNReal _ hc, Real.coe_toNNReal _ hl0.le,
           Real.coe_toNNReal _ (mul_nonneg hc hl0.le)]
-      · change (cn : ℝ) * (Real.toNNReal (1 - l) : ℝ) =
-          (Real.toNNReal (c * (1 - l)) : ℝ)
+      · change (cn : ℝ) * (Real.toNNReal (1 - l) : ℝ) = (Real.toNNReal (c * (1 - l)) : ℝ)
         rw [Real.coe_toNNReal _ hc, Real.coe_toNNReal _ hOneMinusL.le,
           Real.coe_toNNReal _ (mul_nonneg hc hOneMinusL.le)]
     rw [← hcoords, hhom, hcontactL, Real.coe_toNNReal _ hc]
@@ -105,10 +99,8 @@ private theorem left_profile_comparison
   have hSHupper : ∀ y ∈ SH, y ≤ L := by
     rintro y ⟨u, hu, rfl⟩
     have htu : 0 ≤ t - u := by linarith [hu.2]
-    have hsecond : (Real.toNNReal (1 - t) : ℝ) = 1 - t :=
-      Real.coe_toNNReal _ hOneMinusT
-    have hfirst : (Real.toNNReal (t - u) : ℝ) = t - u :=
-      Real.coe_toNNReal _ htu
+    have hsecond : (Real.toNNReal (1 - t) : ℝ) = 1 - t := Real.coe_toNNReal _ hOneMinusT
+    have hfirst : (Real.toNNReal (t - u) : ℝ) = t - u := Real.coe_toNNReal _ htu
     have hm := hmajorant (Real.toNNReal (t - u), Real.toNNReal (1 - t))
     rw [hfirst, hsecond] at hm
     dsimp [fH, L]
@@ -117,8 +109,7 @@ private theorem left_profile_comparison
     rintro y ⟨u, hu, rfl⟩
     have htu : 0 ≤ 1 - t - u := by linarith [hu.2]
     have hfirst : (Real.toNNReal t : ℝ) = t := Real.coe_toNNReal _ ht0
-    have hsecond : (Real.toNNReal (1 - t - u) : ℝ) = 1 - t - u :=
-      Real.coe_toNNReal _ htu
+    have hsecond : (Real.toNNReal (1 - t - u) : ℝ) = 1 - t - u := Real.coe_toNNReal _ htu
     have hm := hmajorant (Real.toNNReal t, Real.toNNReal (1 - t - u))
     rw [hfirst, hsecond] at hm
     dsimp [fV, L]
@@ -170,37 +161,28 @@ private theorem left_profile_comparison
       exact ⟨le_antisymm hSHle hSHge, by rw [hVequal]; exact hstrict⟩
     · have htPos : 0 < t := lt_of_le_of_ne ht0 (Ne.symm htZero)
       have htLtOne : t < 1 := lt_trans htl hl1
-      let ξ : InteriorDirection :=
-        ⟨(Real.toNNReal t, Real.toNNReal (1 - t)),
-          ⟨Real.toNNReal_pos.mpr htPos,
-            Real.toNNReal_pos.mpr (sub_pos.mpr htLtOne), by
-              rw [Real.coe_toNNReal t ht0,
-                Real.coe_toNNReal (1 - t) hOneMinusT]
+      let ξ : InteriorDirection := ⟨(Real.toNNReal t, Real.toNNReal (1 - t)),
+          ⟨Real.toNNReal_pos.mpr htPos, Real.toNNReal_pos.mpr (sub_pos.mpr htLtOne), by
+              rw [Real.coe_toNNReal t ht0, Real.coe_toNNReal (1 - t) hOneMinusT]
               ring⟩⟩
       have hξFirst : (ξ.1.1 : ℝ) = t := Real.coe_toNNReal t ht0
-      have hξSecond : (ξ.1.2 : ℝ) = 1 - t :=
-        Real.coe_toNNReal (1 - t) hOneMinusT
+      have hξSecond : (ξ.1.2 : ℝ) = 1 - t := Real.coe_toNNReal (1 - t) hOneMinusT
       let a : ℝ := (ξ.1.1 : ℝ)
       let U1 : ℝ → ℝ := fun s => quadrantExtension g (a + s, 1 - a)
       let U2 : ℝ → ℝ := fun s => quadrantExtension g (a, 1 - a + s)
-      let kL : ℝ × ℝ :=
-        (-derivWithin U1 (Iio 0) 0, -derivWithin U2 (Ioi 0) 0)
-      let kR : ℝ × ℝ :=
-        (-derivWithin U1 (Ioi 0) 0, -derivWithin U2 (Iio 0) 0)
+      let kL : ℝ × ℝ := (-derivWithin U1 (Iio 0) 0, -derivWithin U2 (Ioi 0) 0)
+      let kR : ℝ × ℝ := (-derivWithin U1 (Ioi 0) 0, -derivWithin U2 (Iio 0) 0)
       have hcanonical := coordinate_extreme_tilts_support_and_order g hconc hhom ξ
       change SupportsAt g ξ kL ∧ SupportsAt g ξ kR ∧
         (∀ k : ℝ × ℝ, SupportsAt g ξ k → kL.1 ≤ k.1 ∧ k.1 ≤ kR.1)
         at hcanonical
-      have hcoordinates (k : ℝ × ℝ) (hk : SupportsAt g ξ k) :
-          α < -k.1 ∧ -k.2 < β := by
-        have hs := (supportsAt_iff_through_origin_majorant_and_contact
-          g ξ k hhom).mp hk
+      have hcoordinates (k : ℝ × ℝ) (hk : SupportsAt g ξ k) : α < -k.1 ∧ -k.2 < β := by
+        have hs := (supportsAt_iff_through_origin_majorant_and_contact g ξ k hhom).mp hk
         have htouched : g q = (-k.1) * t + (-k.2) * (1 - t) := by
           simpa only [hξFirst, hξSecond] using hs.2
         have hbounded : α * l + β * (1 - l) ≤ (-k.1) * l + (-k.2) * (1 - l) := by
           have hm := hs.1 (Real.toNNReal l, Real.toNNReal (1 - l))
-          rw [Real.coe_toNNReal _ hl0.le,
-            Real.coe_toNNReal _ hOneMinusL.le] at hm
+          rw [Real.coe_toNNReal _ hl0.le, Real.coe_toNNReal _ hOneMinusL.le] at hm
           linarith only [hm, hcontactL]
         exact support_coordinates_straddle t l α β (-k.1) (-k.2)
           (g q) ht0 htl hl1 hstrict htouched hbounded
@@ -219,10 +201,8 @@ private theorem left_profile_comparison
         have hm := ((supportsAt_iff_through_origin_majorant_and_contact
           g ξ kL hhom).mp hcanonical.1).1
           (Real.toNNReal (t - u), Real.toNNReal (1 - t))
-        rw [Real.coe_toNNReal _ htu,
-          Real.coe_toNNReal _ hOneMinusT] at hm
-        have hgain : 0 ≤ (-kL.1 - α) * u :=
-          mul_nonneg (sub_nonneg.mpr hpL.le) hu.1
+        rw [Real.coe_toNNReal _ htu, Real.coe_toNNReal _ hOneMinusT] at hm
+        have hgain : 0 ≤ (-kL.1 - α) * u := mul_nonneg (sub_nonneg.mpr hpL.le) hu.1
         change fH u ≤ g q
         dsimp only [fH]
         linarith only [hm, hleftTouch, hgain]

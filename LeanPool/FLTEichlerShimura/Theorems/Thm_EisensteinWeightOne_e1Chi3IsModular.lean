@@ -998,7 +998,7 @@ theorem slash_eq_self_of_mem_Gamma1
     (hT : F ∣[(1 : ℤ)] ModularGroup.T = F) (hU : F ∣[(1 : ℤ)] U₃ = F)
     {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma1 3) :
     F ∣[(1 : ℤ)] γ = F := by
-  rw [slash_eq_chi3_smul F hT hU (Gamma1_in_Gamma0 3 hγ), chi3_eq_one_of_mem_Gamma1 hγ]
+  rw [slash_eq_chi3_smul F hT hU (Gamma1_le_Gamma0 3 hγ), chi3_eq_one_of_mem_Gamma1 hγ]
   simp
 
 end Sweep

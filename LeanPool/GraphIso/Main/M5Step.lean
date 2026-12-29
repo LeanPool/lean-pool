@@ -151,18 +151,15 @@ most `|wP| / k` points, `m5CH` on windows of at most `|wP| / 2`). -/
 theorem RunsWithin.m5StepProg (hO : MeetsContractOn DV m5Ops X.O)
     (hPre : ∀ op x, m5Ops op → GroupPre DV op x → X.Pre op x)
     -- the parent
-    (hIP : HInstValid DV
-      (((xyP, (wP, (σP, (NP, gsP, dP)))), (n₀, (nP, some LP))) : HInstData D))
+    (hIP : HInstValid DV (((xyP, (wP, (σP, (NP, gsP, dP)))), (n₀, (nP, some LP))) : HInstData D))
     {hBP : IsInvariant (GensData.denote NP gsP) (baseSet nP NP)}
     (haltP : alternatingGroup (Fin (NP - nP)) ≤ (baseHom (GensData.denote NP gsP) nP hBP).range)
     {sm : ℕ → ℕ}
-    (hsubP : HSubSolves X body DV sub
-      (fun J => SizeChild (max sIn (supTo sm (wP.1.length / 2)))
+    (hsubP : HSubSolves X body DV sub (fun J => SizeChild (max sIn (supTo sm (wP.1.length / 2)))
         (((xyP, (wP, (σP, (NP, gsP, dP)))), (n₀, (nP, some LP))) : HInstData D) J ∧
         StepChild wP.1.length (NP - nP) (J.winSize, J.baseOpt)) C s)
     -- the restricted instance
-    (hG' : X.O.run GroupOp.generate ((rbPts nP NP wP).length, rbGens nP NP wP gsP) =
-      (N, gs, d))
+    (hG' : X.O.run GroupOp.generate ((rbPts nP NP wP).length, rbGens nP NP wP gsP) = (N, gs, d))
     (hxy : xy = (StrData.restrictTo (rbPts nP NP wP) xyP.1,
       StrData.restrictComp (rbPts nP NP wP) xyP.2 σP))
     (hw : w = WinData.ofPoints N (List.range wP.1.length)) (hn : n = wP.1.length)
@@ -181,8 +178,7 @@ theorem RunsWithin.m5StepProg (hO : MeetsContractOn DV m5Ops X.O)
       (X.O.run GroupOp.generate (N - n, gs.map (baseD n N))) ≤ β.BgP)
     (hBmem : ∀ g : PermData, g.Valid (N - n) → X.B.call GroupOp.mem (pModel X.O n (N, gs, d), g)
       (X.O.run GroupOp.mem (pModel X.O n (N, gs, d), g)) ≤ β.Bmem)
-    (hBkA : X.B.call GroupOp.kernel ((N, gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤
-      β.BkA)
+    (hBkA : X.B.call GroupOp.kernel ((N, gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤ β.BkA)
     (hBlA : ∀ π : PermData, X.B.call GroupOp.lift ((N, gs, d), (baseWin n N, π))
       (liftModel X.O n (N, gs, d) π) ≤ β.BlA)
     (hBg : ∀ M ≤ N - n, ∀ gs' : GensData, GensData.AllValid M gs' → gs'.length ≤ sIn →
@@ -196,130 +192,95 @@ theorem RunsWithin.m5StepProg (hO : MeetsContractOn DV m5Ops X.O)
     (hBF : ∀ gs' : GensData, GensData.AllValid N gs' → gs'.length ≤ 2 * sIn →
       GensData.denote N gs' ≤ GensData.denote N gs →
         X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.BF)
-    (hBk3 : X.B.call GroupOp.kernel ((N, gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤
-      β.Bk3)
+    (hBk3 : X.B.call GroupOp.kernel ((N, gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤ β.Bk3)
     (hBo3 : X.B.call GroupOp.orbits (kerModel X.O n (N, gs, d), w)
       (krOrbits X.O n (N, gs, d) w) ≤ β.Bo3)
     (hBcr3 : X.B.call GroupOp.cosetReps ((N, gs, d), kerModel X.O n (N, gs, d))
       (kerReps X.O n (N, gs, d)) ≤ β.Bcr3)
-    (hB3 : ∀ hs : GensData, GensData.AllValid N hs →
-      hs.length ≤ (kerReps X.O n (N, gs, d)).length *
-        (max s (kerModel X.O n (N, gs, d)).2.1.length + 1) →
-      GensData.denote N hs ≤ GensData.denote N gs →
-      X.B.call GroupOp.generate (N, hs) (X.O.run GroupOp.generate (N, hs)) ≤ β.Bgen3)
+    (hB3 : ∀ hs : GensData, GensData.AllValid N hs → hs.length ≤ (kerReps X.O n (N, gs, d)).length
+      * (max s (kerModel X.O n (N, gs, d)).2.1.length + 1) → GensData.denote N hs ≤
+      GensData.denote N gs → X.B.call GroupOp.generate (N, hs) (X.O.run GroupOp.generate (N, hs))
+      ≤ β.Bgen3)
     -- Case 1
-    (hBox : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      X.B.call GroupOp.orbits ((N, fs, e), baseWin n N)
-        (Giant.baseOrbits X.O n N (N, fs, e)) ≤ β.Box)
-    (hBoy : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e →
-      X.B.call GroupOp.orbits ((N, fs, e), baseWin n N)
-        (Giant.baseOrbits X.O n N (N, fs, e)) ≤ β.Boy)
-    (hBg1₁ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → X.B.call GroupOp.generate
-      (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-        (partGensD (N - n) (Giant.orbitPartModel X.O n N (N, fs, e))))).map
-        (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-      (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-        (partGensD (N - n) (Giant.orbitPartModel X.O n N (N, fs, e)))))) ≤ β.Bg1₁)
-    (hD₁ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      ∀ gs' d' O', RDSet DV n N gs w L (Giant.g1Model X.O n (N, gs, d) (partOps (N - n))
-        (Giant.orbitPartModel X.O n N (N, fs, e))).2.1 sIn gs' d' O' →
-      RDOrbit X body DV n N w L st sIn Bd gs' d' O')
+    (hBox : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N - n))),
+      IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → X.B.call GroupOp.orbits ((N, fs, e),
+      baseWin n N) (Giant.baseOrbits X.O n N (N, fs, e)) ≤ β.Box)
+    (hBoy : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N - n))),
+      IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → X.B.call GroupOp.orbits ((N, fs, e),
+      baseWin n N) (Giant.baseOrbits X.O n N (N, fs, e)) ≤ β.Boy)
+    (hBg1₁ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N -
+      n))), IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → X.B.call GroupOp.generate (N,
+      (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (partGensD (N - n) (Giant.orbitPartModel
+      X.O n N (N, fs, e))))).map (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
+      (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (partGensD (N
+      - n) (Giant.orbitPartModel X.O n N (N, fs, e)))))) ≤ β.Bg1₁)
+    (hD₁ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N - n))),
+      IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ gs' d' O', RDSet DV n N gs w L
+      (Giant.g1Model X.O n (N, gs, d) (partOps (N - n)) (Giant.orbitPartModel X.O n N (N, fs,
+      e))).2.1 sIn gs' d' O' → RDOrbit X body DV n N w L st sIn Bd gs' d' O')
     -- Case 2a
-    (hBg1₂ₐ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → X.B.call GroupOp.generate
-      (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-        ((setOps (N - n)).gens (m5Cs X.O n N (N, fs, e)).2))).map
-        (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-      (Giant.g1Model X.O n (N, gs, d) (setOps (N - n)) (m5Cs X.O n N (N, fs, e)).2) ≤
-        β.Bg1₂ₐ)
+    (hBg1₂ₐ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N -
+      n))), IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → X.B.call GroupOp.generate (N,
+      (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) ((setOps (N - n)).gens (m5Cs X.O n N (N,
+      fs, e)).2))).map (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
+      (Giant.g1Model X.O n (N, gs, d) (setOps (N - n)) (m5Cs X.O n N (N, fs, e)).2) ≤ β.Bg1₂ₐ)
     (hBgen₂ₐ : ∀ gs' : GensData, GensData.AllValid N gs' → gs'.length ≤ sIn + 1 →
       GensData.denote N gs' ≤ GensData.denote N gs →
       X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₂ₐ)
     (hBpb : ∀ gs', GensData.AllValid N gs' →
       gs'.length ≤ (sIn + 1) * (sIn + 1) + sIn + sIn → GensData.denote N gs' ≤ G₀ →
       X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bpb)
-    (hBgm : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote),
-      Giant.PbSubP DV G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') →
-      X.B.call GroupOp.generate (w'.1.length, GensData.restrictTo (WinData.pos N w') w'.1 gs')
-        (X.O.run GroupOp.generate
-          (w'.1.length, GensData.restrictTo (WinData.pos N w') w'.1 gs')) ≤ β.Bgm)
-    (hBlift : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote),
-      Giant.PbSubP DV G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') → ∀ π' : PermData,
-      X.B.call GroupOp.lift ((N, gs', d'), (w', π'))
-        (X.O.run GroupOp.lift ((N, gs', d'), (w', π'))) ≤ β.Blift)
-    (hBker : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote),
-      Giant.PbSubP DV G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') →
-      X.B.call GroupOp.kernel ((N, gs', d'), w') (X.O.run GroupOp.kernel ((N, gs', d'), w')) ≤
-        β.Bker)
+    (hBgm : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote), Giant.PbSubP DV G₀
+      xy w.1.length sIn (xy, w', σ', N, gs', d') → X.B.call GroupOp.generate (w'.1.length,
+      GensData.restrictTo (WinData.pos N w') w'.1 gs') (X.O.run GroupOp.generate (w'.1.length,
+      GensData.restrictTo (WinData.pos N w') w'.1 gs')) ≤ β.Bgm)
+    (hBlift : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote), Giant.PbSubP DV
+      G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') → ∀ π' : PermData, X.B.call GroupOp.lift ((N,
+      gs', d'), (w', π')) (X.O.run GroupOp.lift ((N, gs', d'), (w', π'))) ≤ β.Blift)
+    (hBker : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote), Giant.PbSubP DV G₀
+      xy w.1.length sIn (xy, w', σ', N, gs', d') → X.B.call GroupOp.kernel ((N, gs', d'), w')
+      (X.O.run GroupOp.kernel ((N, gs', d'), w')) ≤ β.Bker)
     (hsK : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote),
       Giant.PbSubP DV G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') →
       (X.O.run GroupOp.kernel ((N, gs', d'), w')).2.1.length ≤ β.sK)
-    (hBgn : ∀ hs : GensData, GensData.AllValid N hs → hs.length ≤ β.sK + s →
-      GensData.denote N hs ≤ G₀ →
-      X.B.call GroupOp.generate (N, hs) (X.O.run GroupOp.generate (N, hs)) ≤ β.Bgn)
+    (hBgn : ∀ hs : GensData, GensData.AllValid N hs → hs.length ≤ β.sK + s → GensData.denote N hs
+      ≤ G₀ → X.B.call GroupOp.generate (N, hs) (X.O.run GroupOp.generate (N, hs)) ≤ β.Bgn)
     -- Case 2b
-    (hBg1₂ᵦ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀ : SoJTree.OutD,
-      m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some X₀ →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀)))) ≤ β.Bg1₂ᵦ)
-    (hBgen₂ᵦ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → ∀ gs' : GensData,
-      GensData.AllValid N gs' →
-      gs'.length ≤ Case2b.c2bR N n (m5Cs X.O n N (N, fs, e)).2.length
-        (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1)
-        (Case2b.sojZ (N - n)) * (sIn + 1) →
-      GensData.denote N gs' ≤ GensData.denote N gs →
-      X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₂ᵦ)
-    (hD₂ᵦ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀,
-      m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some X₀ →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (Case2b.outOps (N - n)) X₀).2.1 sIn gs' d' O' →
-      RDOrbit X body DV n N w L st sIn Bd gs' d' O')
+    (hBg1₂ᵦ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N -
+      n))), IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀ : SoJTree.OutD, m5Leaf2b
+      X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some X₀ → X.B.call GroupOp.generate (N,
+      (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (Case2b.outGensD (N - n) X₀))).map
+      (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1) (preModel X.O n (N, gs, d)
+      (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (Case2b.outGensD (N - n) X₀)))) ≤
+      β.Bg1₂ᵦ)
+    (hBgen₂ᵦ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N -
+      n))), IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → ∀ gs' : GensData,
+      GensData.AllValid N gs' → gs'.length ≤ Case2b.c2bR N n (m5Cs X.O n N (N, fs, e)).2.length
+      (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) (Case2b.sojZ (N - n)) *
+      (sIn + 1) → GensData.denote N gs' ≤ GensData.denote N gs → X.B.call GroupOp.generate (N,
+      gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₂ᵦ)
+    (hD₂ᵦ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N - n))),
+      IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀, m5Leaf2b X.O N n (N, fs, e)
+      (m5Cs X.O n N (N, fs, e)).2 = some X₀ → ∀ gs' d' O', RDSet DV n N gs w L (Giant.g1Model X.O
+      n (N, gs, d) (Case2b.outOps (N - n)) X₀).2.1 sIn gs' d' O' → RDOrbit X body DV n N w L st
+      sIn Bd gs' d' O')
     -- Case 3
-    (hBg1₃ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀ : SoJTree.OutD,
-      Case3.C3First φ (strOn hC.le (xy.1.denote N)) (N - n) k
-        (fixPtsD (m5Os X.O n N (N, fs, e))) X₀ →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀)))) ≤ β.Bg1₃)
-    (hBgen₃ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → ∀ gs' : GensData,
-      GensData.AllValid N gs' →
-      gs'.length ≤ Case3.c3R k (fixPtsD (m5Os X.O n N (N, fs, e))).length
-        (Case2b.sojZ (N - n)) * (sIn + 1) →
-      GensData.denote N gs' ≤ GensData.denote N gs →
-      X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₃)
-    (hD₃ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀,
-      Case3.C3First φ (strOn hC.le (xy.1.denote N)) (N - n) k
-        (fixPtsD (m5Os X.O n N (N, fs, e))) X₀ →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (Case2b.outOps (N - n)) X₀).2.1 sIn gs' d' O' →
+    (hBg1₃ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N -
+      n))), IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀ : SoJTree.OutD,
+      Case3.C3First φ (strOn hC.le (xy.1.denote N)) (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
+      X₀ → X.B.call GroupOp.generate (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
+      (Case2b.outGensD (N - n) X₀))).map (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs,
+      d)).2.1) (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
+      (Case2b.outGensD (N - n) X₀)))) ≤ β.Bg1₃)
+    (hBgen₃ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N -
+      n))), IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → ∀ gs' : GensData,
+      GensData.AllValid N gs' → gs'.length ≤ Case3.c3R k (fixPtsD (m5Os X.O n N (N, fs,
+      e))).length (Case2b.sojZ (N - n)) * (sIn + 1) → GensData.denote N gs' ≤ GensData.denote N gs
+      → X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₃)
+    (hD₃ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N - n))),
+      IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀, Case3.C3First φ (strOn hC.le
+      (xy.1.denote N)) (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e))) X₀ → ∀ gs' d' O', RDSet DV n
+      N gs w L (Giant.g1Model X.O n (N, gs, d) (Case2b.outOps (N - n)) X₀).2.1 sIn gs' d' O' →
       RDOrbit X body DV n N w L st sIn Bd gs' d' O')
     -- the restriction's charges
     {sKR BgmR BliftR BkerR BgnR : ℕ}
@@ -333,27 +294,21 @@ theorem RunsWithin.m5StepProg (hO : MeetsContractOn DV m5Ops X.O)
     (hBgnR : ∀ hs : GensData, GensData.AllValid NP hs → hs.length ≤ sKR + sIn →
       GensData.denote NP hs ≤ GensData.denote NP gsP →
       X.B.call GroupOp.generate (NP, hs) (X.O.run GroupOp.generate (NP, hs)) ≤ BgnR) :
-    ∃ (fxs fys : GensData) (ex ey : D.denote) (ans : AnswerData D) (ch : List (ℕ × Option ℕ)),
-      (∃ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N - n))),
-        IsPhi hC φ ∧ M5Full DV hC φ k sIn xy.1 fxs ex ∧ M5Full DV hC φ k sIn xy.2 fys ey) ∧
-      RunsWithin X body (Main.m5StepProg sub
-          (((xyP, (wP, (σP, (NP, gsP, dP)))), (n₀, (nP, some LP))) : HInstData D) LP k st) ans
-        (rbCost NP wP.1.length (NP - nP) gsP.length
-          ((ch.map fun x => C x.1 x.2).sum + 2 * certCount N n k * C (n / k) none +
-            m5CK X.O n N k (N, fxs, ex) (N, fys, ey) * C (n / k) none +
-            m5CH X.O n N sIn w.1.length (N, fxs, ex) (N, fys, ey) * C (w.1.length / 2) none +
-            m5CoreWork X.O n N k s sIn Bgen Blift Bo Bk Bcr Bd (N, gs, d) (N, fxs, ex)
-              (N, fys, ey) w.1.length β B.Bstab B.Btr B.Borb Bk'.Bgen Bk'.Borb Bk'.Bstab
-              (fun M => (Bm M).Borb) (fun M => (Bm M).Bstab) (fun M => (Bm M).Btr))
-          sIn sKR BgmR BliftR BkerR BgnR) ∧
-      AnsOK DV NP (wP.denote NP) (PermData.denote NP σP) (GensData.denote NP gsP)
-        (xyP.1.denote NP) (xyP.2.denote NP) ans ∧
-      (∀ sGen, (∀ hs, GensData.AllValid NP hs →
-          GensData.denote NP hs ≤ GensData.denote NP gsP →
-          (X.O.run GroupOp.generate (NP, hs)).2.1.length ≤ sGen) →
-        ∀ c : CosetData D, ans = some c → c.2.gens.length ≤ sGen) ∧
-      ChildList wP.1.length (m5CF X.O n N k (N, fxs, ex) (N, fys, ey))
-        (StepChild wP.1.length (NP - nP)) ch := by
+    ∃ (fxs fys : GensData) (ex ey : D.denote) (ans : AnswerData D) (ch : List (ℕ × Option ℕ)), (∃
+      (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi
+      hC φ ∧ M5Full DV hC φ k sIn xy.1 fxs ex ∧ M5Full DV hC φ k sIn xy.2 fys ey) ∧ RunsWithin X
+      body (Main.m5StepProg sub (((xyP, (wP, (σP, (NP, gsP, dP)))), (n₀, (nP, some LP))) :
+      HInstData D) LP k st) ans (rbCost NP wP.1.length (NP - nP) gsP.length ((ch.map fun x => C
+      x.1 x.2).sum + 2 * certCount N n k * C (n / k) none + m5CK X.O n N k (N, fxs, ex) (N, fys,
+      ey) * C (n / k) none + m5CH X.O n N sIn w.1.length (N, fxs, ex) (N, fys, ey) * C (w.1.length
+      / 2) none + m5CoreWork X.O n N k s sIn Bgen Blift Bo Bk Bcr Bd (N, gs, d) (N, fxs, ex) (N,
+      fys, ey) w.1.length β B.Bstab B.Btr B.Borb Bk'.Bgen Bk'.Borb Bk'.Bstab (fun M => (Bm
+      M).Borb) (fun M => (Bm M).Bstab) (fun M => (Bm M).Btr)) sIn sKR BgmR BliftR BkerR BgnR) ∧
+      AnsOK DV NP (wP.denote NP) (PermData.denote NP σP) (GensData.denote NP gsP) (xyP.1.denote
+      NP) (xyP.2.denote NP) ans ∧ (∀ sGen, (∀ hs, GensData.AllValid NP hs → GensData.denote NP hs
+      ≤ GensData.denote NP gsP → (X.O.run GroupOp.generate (NP, hs)).2.1.length ≤ sGen) → ∀ c :
+      CosetData D, ans = some c → c.2.gens.length ≤ sGen) ∧ ChildList wP.1.length (m5CF X.O n N k
+      (N, fxs, ex) (N, fys, ey)) (StepChild wP.1.length (NP - nP)) ch := by
   subst hxy hw hn hL
   -- the parent's facts
   obtain ⟨⟨hwP, hσP, hgvP, hWP⟩, hleP, hBP', hwinP, -, -⟩ := id hIP
@@ -384,12 +339,10 @@ theorem RunsWithin.m5StepProg (hO : MeetsContractOn DV m5Ops X.O)
       (restrictHom hU (WinData.reindex hUv)).range := hden0.trans hg'den
   have hm : (rbPts nP NP wP).length - wP.1.length = NP - nP := by omega
   -- the restricted instance
-  have hIeq : rbHInst X.O xyP wP σP NP gsP n₀ nP LP =
-      ((((StrData.restrictTo (rbPts nP NP wP) xyP.1,
-          StrData.restrictComp (rbPts nP NP wP) xyP.2 σP),
-        (WinData.ofPoints (rbPts nP NP wP).length (List.range wP.1.length),
-          (PermData.one (rbPts nP NP wP).length, ((rbPts nP NP wP).length, gs, d)))),
-        (n₀, (wP.1.length, some (rbLabels wP LP)))) : HInstData D) := by
+  have hIeq : rbHInst X.O xyP wP σP NP gsP n₀ nP LP = ((((StrData.restrictTo (rbPts nP NP wP)
+      xyP.1, StrData.restrictComp (rbPts nP NP wP) xyP.2 σP), (WinData.ofPoints (rbPts nP NP
+      wP).length (List.range wP.1.length), (PermData.one (rbPts nP NP wP).length, ((rbPts nP NP
+      wP).length, gs, d)))), (n₀, (wP.1.length, some (rbLabels wP LP)))) : HInstData D) := by
     simp only [rbHInst]
     rw [hG']
   have hI' := rbHInst_valid (hB := hBP) hOg hIP haltP (by omega)
@@ -397,24 +350,21 @@ theorem RunsWithin.m5StepProg (hO : MeetsContractOn DV m5Ops X.O)
   have hC : CertSetting (GensData.denote (rbPts nP NP wP).length gs) wP.1.length :=
     ⟨hI'.le, hI'.base_inv, hI'.faithful⟩
   obtain ⟨φ, hφ⟩ := exists_phi hC
-  have halt' : alternatingGroup (Fin ((rbPts nP NP wP).length - wP.1.length)) ≤
-      (baseHom _ wP.1.length hC.base).range :=
-    m5s_giant hUv hU hwinP hBP' haltP hden hC.base
+  have halt' : alternatingGroup (Fin ((rbPts nP NP wP).length - wP.1.length)) ≤ (baseHom _
+    wP.1.length hC.base).range := m5s_giant hUv hU hwinP hBP' haltP hden hC.base
   have hwS : ∀ u : Fin (rbPts nP NP wP).length, u.val < wP.1.length →
       u ∈ (WinData.ofPoints (rbPts nP NP wP).length (List.range wP.1.length)).denote
         (rbPts nP NP wP).length := fun u hu => List.mem_range.2 hu
   -- the sub-solver of the restricted instance
   have e1 : (WinData.ofPoints (rbPts nP NP wP).length
       (List.range wP.1.length)).1.length = wP.1.length := List.length_range
-  have hsubR := hsubP.mono (Q := fun J => SizeChild (max sIn (supTo sm
-      ((WinData.ofPoints (rbPts nP NP wP).length (List.range wP.1.length)).1.length / 2)))
-      ((((StrData.restrictTo (rbPts nP NP wP) xyP.1, StrData.restrictComp (rbPts nP NP wP)
-        xyP.2 σP),
-        (WinData.ofPoints (rbPts nP NP wP).length (List.range wP.1.length),
-          (PermData.one (rbPts nP NP wP).length, ((rbPts nP NP wP).length, gs, d)))),
-        (n₀, (wP.1.length, some (rbLabels wP LP)))) : HInstData D) J ∧
+  have hsubR := hsubP.mono (Q := fun J => SizeChild (max sIn (supTo sm ((WinData.ofPoints (rbPts
+      nP NP wP).length (List.range wP.1.length)).1.length / 2))) ((((StrData.restrictTo (rbPts nP
+      NP wP) xyP.1, StrData.restrictComp (rbPts nP NP wP) xyP.2 σP), (WinData.ofPoints (rbPts nP
+      NP wP).length (List.range wP.1.length), (PermData.one (rbPts nP NP wP).length, ((rbPts nP NP
+      wP).length, gs, d)))), (n₀, (wP.1.length, some (rbLabels wP LP)))) : HInstData D) J ∧
       StepChild (WinData.ofPoints (rbPts nP NP wP).length (List.range wP.1.length)).1.length
-        ((rbPts nP NP wP).length - wP.1.length) (J.winSize, J.baseOpt)) (by
+      ((rbPts nP NP wP).length - wP.1.length) (J.winSize, J.baseOpt)) (by
     rintro J ⟨hS, hSt⟩
     refine ⟨⟨hS.n₀, le_trans hS.n_le hwlen, ?_, by have := hS.gens_le; rwa [e1] at this,
       fun hIL => hS.lab ⟨le_trans hwlen hIL.n_le, fun L' hL' => by
@@ -429,18 +379,16 @@ theorem RunsWithin.m5StepProg (hO : MeetsContractOn DV m5Ops X.O)
     · rw [e1, hm] at hSt
       exact hSt)
   -- M5 on the restricted instance
-  obtain ⟨fxs, fys, ex, ey, ans', ch, hFx, hFy, hrun', hok', hg', hch⟩ :=
-    RunsWithin.m5CoreProg (X := X) (body := body) (sub := sub) (hC := hC) hO hPre hI' hφ halt'
-      hwS h5 (by omega) (by omega) (by omega) B hgs hGG₀ Bk' hsk Bm hsubR hCmono hs hB
-      (by rw [hm]; exact hLg) hst β hBgP hBmem hBkA hBlA hBg hBgk hBgs hBF hBk3 hBo3 hBcr3 hB3
-      (hBox hC φ hφ) (hBoy hC φ hφ) (hBg1₁ hC φ hφ) (hD₁ hC φ hφ) (hBg1₂ₐ hC φ hφ) hBgen₂ₐ
-      hBpb hBgm hBlift hBker hsK hBgn (hBg1₂ᵦ hC φ hφ) (hBgen₂ᵦ hC φ hφ) (hD₂ᵦ hC φ hφ)
-      (hBg1₃ hC φ hφ) (hBgen₃ hC φ hφ) (hD₃ hC φ hφ)
+  obtain ⟨fxs, fys, ex, ey, ans', ch, hFx, hFy, hrun', hok', hg', hch⟩ := RunsWithin.m5CoreProg (X
+    := X) (body := body) (sub := sub) (hC := hC) hO hPre hI' hφ halt' hwS h5 (by omega) (by omega)
+    (by omega) B hgs hGG₀ Bk' hsk Bm hsubR hCmono hs hB (by rw [hm]; exact hLg) hst β hBgP hBmem
+    hBkA hBlA hBg hBgk hBgs hBF hBk3 hBo3 hBcr3 hB3 (hBox hC φ hφ) (hBoy hC φ hφ) (hBg1₁ hC φ hφ)
+    (hD₁ hC φ hφ) (hBg1₂ₐ hC φ hφ) hBgen₂ₐ hBpb hBgm hBlift hBker hsK hBgn (hBg1₂ᵦ hC φ hφ)
+    (hBgen₂ᵦ hC φ hφ) (hD₂ᵦ hC φ hφ) (hBg1₃ hC φ hφ) (hBgen₃ hC φ hφ) (hD₃ hC φ hφ)
   -- the restriction around it
-  obtain ⟨ans, hrun, hok, hgen⟩ := RunsWithin.restrictBaseProg (X := X) (body := body)
-    (cont := fun I => Main.m5CoreProg sub I k st) hOr hPr hIP (s' := sIn)
-    ⟨ans', by rw [hIeq]; exact hrun', by rw [hIeq]; exact hok', hg'⟩
-    hBgmR hBliftR hBkerR hsKR hBgnR
+  obtain ⟨ans, hrun, hok, hgen⟩ := RunsWithin.restrictBaseProg (X := X) (body := body) (cont :=
+    fun I => Main.m5CoreProg sub I k st) hOr hPr hIP (s' := sIn) ⟨ans', by rw [hIeq]; exact hrun',
+    by rw [hIeq]; exact hok', hg'⟩ hBgmR hBliftR hBkerR hsKR hBgnR
   refine ⟨fxs, fys, ex, ey, ans, ch, ⟨hC, φ, hφ, hFx, hFy⟩, hrun, hok, hgen, ?_⟩
   rw [e1, hm] at hch
   exact hch

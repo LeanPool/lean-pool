@@ -148,8 +148,7 @@ theorem matrixSimpleSpectrum_exists_unitary_schur (n : ℕ)
   have hmat : LinearMap.toMatrix s.toBasis s.toBasis f = G := by
     ext i j
     simp [LinearMap.toMatrix_apply, s, f, e, EuclideanSpace.basisFun_apply,
-      OrthonormalBasis.coe_toBasis_repr_apply, EuclideanSpace.basisFun_repr,
-      Matrix.toLin'_apply]
+      OrthonormalBasis.coe_toBasis_repr_apply, EuclideanSpace.basisFun_repr]
   exact ⟨Q, T, hQ, hT, hmat ▸ he⟩
 
 theorem matrixGaussian_exists_unitary_schur_ae (n : ℕ) :

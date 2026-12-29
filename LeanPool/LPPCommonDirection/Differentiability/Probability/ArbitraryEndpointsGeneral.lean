@@ -86,19 +86,14 @@ private theorem tendsto_sub_of_pow_ratio (m : ℕ → ℕ)
 changes of Section B.3. Under the grid good event `hgridγ` and the characteristic-length
 hypotheses, a path in the region around `z0` has defect below `-ε s_k` with probability
 at most `ε`. -/
-theorem arbitrary_endpoints_defect_le_general
-    (μ : Measure ℝ) [IsProbabilityMeasure μ]
-    (hneg : ∃ p : ℝ, 1 < p ∧
-      (∫⁻ x, ENNReal.ofReal ((max (-x) 0) ^ p) ∂μ) < ∞)
-    (hpos : (∫⁻ t in Ioi (0 : ℝ), (μ (Ioi t)) ^ (1 / 2 : ℝ)) < ∞)
-    (g : Quadrant → ℝ) (hgcont : Continuous g)
-    (hghom : ∀ (c : ℝ≥0) (x : Quadrant), g (c * x.1, c * x.2) = (c : ℝ) * g x)
-    (hgconc : ∀ (x y : Quadrant) (r t : ℝ≥0), r + t = 1 →
-      (r : ℝ) * g x + (t : ℝ) * g y ≤ g (r * x.1 + t * y.1, r * x.2 + t * y.2))
-    (hgshape : ∀ᵐ ω ∂environmentLaw μ, ∀ ε : ℝ, 0 < ε →
-      ∃ N : ℕ, 1 ≤ N ∧ ∀ d : ℕ × ℕ, N ≤ d.1 + d.2 →
-        |lastPassage ω 0 d - g ((d.1 : ℝ≥0), (d.2 : ℝ≥0))| ≤
-          ε * ((d.1 + d.2 : ℕ) : ℝ))
+theorem arbitrary_endpoints_defect_le_general (μ : Measure ℝ) [IsProbabilityMeasure μ] (hneg : ∃ p
+    : ℝ, 1 < p ∧ (∫⁻ x, ENNReal.ofReal ((max (-x) 0) ^ p) ∂μ) < ∞) (hpos : (∫⁻ t in Ioi (0 : ℝ),
+    (μ (Ioi t)) ^ (1 / 2 : ℝ)) < ∞) (g : Quadrant → ℝ) (hgcont : Continuous g) (hghom : ∀ (c :
+    ℝ≥0) (x : Quadrant), g (c * x.1, c * x.2) = (c : ℝ) * g x) (hgconc : ∀ (x y : Quadrant) (r t :
+    ℝ≥0), r + t = 1 → (r : ℝ) * g x + (t : ℝ) * g y ≤ g (r * x.1 + t * y.1, r * x.2 + t * y.2))
+    (hgshape : ∀ᵐ ω ∂environmentLaw μ, ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, 1 ≤ N ∧ ∀ d : ℕ × ℕ, N ≤ d.1 +
+    d.2 →
+        |lastPassage ω 0 d - g ((d.1 : ℝ≥0), (d.2 : ℝ≥0))| ≤ ε * ((d.1 + d.2 : ℕ) : ℝ))
     (a : ℝ) (ha₀ : 0 < a) (ha₁ : a < 1)
     (k0 : ℕ) (m : ℕ → ℕ) (Kset : Set ℕ)
     (hmtop : Tendsto (fun k : ℕ => (2 : ℝ) ^ m k / 2 ^ k) atTop atTop)
@@ -130,12 +125,10 @@ theorem arbitrary_endpoints_defect_le_general
       let collar : Set Lattice → ℕ → Set Lattice := fun Q c =>
         {z | ∃ y ∈ Q, |z.1 - y.1| + |z.2 - y.2| ≤ (c : ℤ)}
       let Egeo : Environment → ℝ → Set Lattice → Prop := fun ω T Q =>
-        (¬ ∃ f : Fin (K1 + 1) → Lattice, Function.Injective f ∧
-            (∀ i, f i ∈ collar Q (c0 + m1 ^ 2) ∧ ω (f i) < -T) ∧
-            ∀ i : Fin (K1 + 1), 0 < i.val → ∃ j : Fin (K1 + 1), j.val < i.val ∧
+        (¬ ∃ f : Fin (K1 + 1) → Lattice, Function.Injective f ∧ (∀ i, f i ∈ collar Q (c0 + m1 ^ 2)
+            ∧ ω (f i) < -T) ∧ ∀ i : Fin (K1 + 1), 0 < i.val → ∃ j : Fin (K1 + 1), j.val < i.val ∧
               |(f i).1 - (f j).1| + |(f i).2 - (f j).2| ≤ d0) ∧
-        ∀ z ∈ collar Q c0,
-          ((reach ω T z).Finite → (reach ω T z).ncard < m1 ^ 2) ∧
+        ∀ z ∈ collar Q c0, ((reach ω T z).Finite → (reach ω T z).ncard < m1 ^ 2) ∧
           ((reachBack ω T z).Finite → (reachBack ω T z).ncard < m1 ^ 2)
       let C₁ : ℝ := 8 * cstar * (G0 + 2 * Cm) + 2 * K + 2 * (r0 : ℝ) + 3 * cstar + 1
       let Gγ : ℝ → ℝ → ℝ → ℕ → ℕ → Set Environment := fun A R ε₀ k J =>
@@ -152,41 +145,28 @@ theorem arbitrary_endpoints_defect_le_general
             |(1 - a) * (u.1 : ℝ) - a * (u.2 : ℝ)| ≤ R * 2 ^ k →
             ∀ j : ℕ, J ≤ j → j ≤ ⌈((m k : ℝ) - 1) / 4⌉₊ →
             ∀ I : ℤ, ((2 ^ (m k - 4 * j - 1) : ℕ) : ℤ) ∣ I → |(I : ℝ)| ≤ (A + 4) * 2 ^ m k →
-            ((-T ≤ ω u ∧ ¬ (reachBack ω T u).Finite) →
-              (⌊((u.1 + u.2 : ℤ) : ℝ) / ((2 ^ (m k - 4 * J - 1) : ℕ) : ℝ)⌋ - 1) *
-                ((2 ^ (m k - 4 * J - 1) : ℕ) : ℤ) ≤ I →
-              I + ((2 ^ (m k - 4 * j - 1) : ℕ) : ℤ) ≤ u.1 + u.2 →
-              ∀ z₀ z₁ : Lattice, z₀ = gb u (u.1 + u.2 - I).toNat →
-                z₁ = gb u (u.1 + u.2 - (I + ((2 ^ (m k - 4 * j - 1) : ℕ) : ℤ))).toNat →
-              ∃ (D : ℕ × ℕ) (y : Path z₀ D),
-                z₀ + ((D.1 : ℤ), (D.2 : ℤ)) = z₁ ∧
-                G0 * ((D.1 : ℝ) + (D.2 : ℝ)) + dl * ((1 - a) * (D.1 : ℝ) - a * (D.2 : ℝ)) -
-                    pathWeight ω y ≤
-                  C₁ * ((j : ℝ) ^ 2 * ((2 ^ (k - j) : ℕ) : ℝ)) + 2 * (ε₀ * 2 ^ k / (k : ℝ)) ∧
-                G0 * ((D.1 : ℝ) + (D.2 : ℝ)) + dr * ((1 - a) * (D.1 : ℝ) - a * (D.2 : ℝ)) -
-                    pathWeight ω y ≤
-                  C₁ * ((j : ℝ) ^ 2 * ((2 ^ (k - j) : ℕ) : ℝ)) + 2 * (ε₀ * 2 ^ k / (k : ℝ)) ∧
-                ∀ i, |(1 - a) * ((y.vertex i).1 : ℝ) - a * ((y.vertex i).2 : ℝ) -
-                    ((1 - a) * (u.1 : ℝ) - a * (u.2 : ℝ))| ≤
-                  C₁ * ((j : ℝ) ^ 2 * ((2 ^ (k - j) : ℕ) : ℝ))) ∧
-            (¬ (reach ω T u).Finite →
-              u.1 + u.2 ≤ I →
-              I + ((2 ^ (m k - 4 * j - 1) : ℕ) : ℤ) ≤
-                (⌈((u.1 + u.2 : ℤ) : ℝ) / ((2 ^ (m k - 4 * J - 1) : ℕ) : ℝ)⌉ + 1) *
-                  ((2 ^ (m k - 4 * J - 1) : ℕ) : ℤ) →
-              ∀ z₀ z₁ : Lattice, z₀ = gf u (I - (u.1 + u.2)).toNat →
-                z₁ = gf u (I + ((2 ^ (m k - 4 * j - 1) : ℕ) : ℤ) - (u.1 + u.2)).toNat →
-              ∃ (D : ℕ × ℕ) (y : Path z₀ D),
-                z₀ + ((D.1 : ℤ), (D.2 : ℤ)) = z₁ ∧
-                G0 * ((D.1 : ℝ) + (D.2 : ℝ)) + dl * ((1 - a) * (D.1 : ℝ) - a * (D.2 : ℝ)) -
-                    pathWeight ω y ≤
-                  C₁ * ((j : ℝ) ^ 2 * ((2 ^ (k - j) : ℕ) : ℝ)) + 2 * (ε₀ * 2 ^ k / (k : ℝ)) ∧
-                G0 * ((D.1 : ℝ) + (D.2 : ℝ)) + dr * ((1 - a) * (D.1 : ℝ) - a * (D.2 : ℝ)) -
-                    pathWeight ω y ≤
-                  C₁ * ((j : ℝ) ^ 2 * ((2 ^ (k - j) : ℕ) : ℝ)) + 2 * (ε₀ * 2 ^ k / (k : ℝ)) ∧
-                ∀ i, |(1 - a) * ((y.vertex i).1 : ℝ) - a * ((y.vertex i).2 : ℝ) -
-                    ((1 - a) * (u.1 : ℝ) - a * (u.2 : ℝ))| ≤
-                  C₁ * ((j : ℝ) ^ 2 * ((2 ^ (k - j) : ℕ) : ℝ)))}
+            ((-T ≤ ω u ∧ ¬ (reachBack ω T u).Finite) → (⌊((u.1 + u.2 : ℤ) : ℝ) / ((2 ^ (m k - 4 *
+              J - 1) : ℕ) : ℝ)⌋ - 1) * ((2 ^ (m k - 4 * J - 1) : ℕ) : ℤ) ≤ I → I + ((2 ^ (m k - 4
+              * j - 1) : ℕ) : ℤ) ≤ u.1 + u.2 → ∀ z₀ z₁ : Lattice, z₀ = gb u (u.1 + u.2 - I).toNat
+              → z₁ = gb u (u.1 + u.2 - (I + ((2 ^ (m k - 4 * j - 1) : ℕ) : ℤ))).toNat → ∃ (D : ℕ ×
+              ℕ) (y : Path z₀ D), z₀ + ((D.1 : ℤ), (D.2 : ℤ)) = z₁ ∧ G0 * ((D.1 : ℝ) + (D.2 : ℝ))
+              + dl * ((1 - a) * (D.1 : ℝ) - a * (D.2 : ℝ)) - pathWeight ω y ≤ C₁ * ((j : ℝ) ^ 2 *
+              ((2 ^ (k - j) : ℕ) : ℝ)) + 2 * (ε₀ * 2 ^ k / (k : ℝ)) ∧ G0 * ((D.1 : ℝ) + (D.2 : ℝ))
+              + dr * ((1 - a) * (D.1 : ℝ) - a * (D.2 : ℝ)) - pathWeight ω y ≤ C₁ * ((j : ℝ) ^ 2 *
+              ((2 ^ (k - j) : ℕ) : ℝ)) + 2 * (ε₀ * 2 ^ k / (k : ℝ)) ∧ ∀ i, |(1 - a) * ((y.vertex
+              i).1 : ℝ) - a * ((y.vertex i).2 : ℝ) - ((1 - a) * (u.1 : ℝ) - a * (u.2 : ℝ))| ≤ C₁ *
+              ((j : ℝ) ^ 2 * ((2 ^ (k - j) : ℕ) : ℝ))) ∧
+            (¬ (reach ω T u).Finite → u.1 + u.2 ≤ I → I + ((2 ^ (m k - 4 * j - 1) : ℕ) : ℤ) ≤
+              (⌈((u.1 + u.2 : ℤ) : ℝ) / ((2 ^ (m k - 4 * J - 1) : ℕ) : ℝ)⌉ + 1) * ((2 ^ (m k - 4 *
+              J - 1) : ℕ) : ℤ) → ∀ z₀ z₁ : Lattice, z₀ = gf u (I - (u.1 + u.2)).toNat → z₁ = gf u
+              (I + ((2 ^ (m k - 4 * j - 1) : ℕ) : ℤ) - (u.1 + u.2)).toNat → ∃ (D : ℕ × ℕ) (y :
+              Path z₀ D), z₀ + ((D.1 : ℤ), (D.2 : ℤ)) = z₁ ∧ G0 * ((D.1 : ℝ) + (D.2 : ℝ)) + dl *
+              ((1 - a) * (D.1 : ℝ) - a * (D.2 : ℝ)) - pathWeight ω y ≤ C₁ * ((j : ℝ) ^ 2 * ((2 ^
+              (k - j) : ℕ) : ℝ)) + 2 * (ε₀ * 2 ^ k / (k : ℝ)) ∧ G0 * ((D.1 : ℝ) + (D.2 : ℝ)) + dr
+              * ((1 - a) * (D.1 : ℝ) - a * (D.2 : ℝ)) - pathWeight ω y ≤ C₁ * ((j : ℝ) ^ 2 * ((2 ^
+              (k - j) : ℕ) : ℝ)) + 2 * (ε₀ * 2 ^ k / (k : ℝ)) ∧ ∀ i, |(1 - a) * ((y.vertex i).1 :
+              ℝ) - a * ((y.vertex i).2 : ℝ) - ((1 - a) * (u.1 : ℝ) - a * (u.2 : ℝ))| ≤ C₁ * ((j :
+              ℝ) ^ 2 * ((2 ^ (k - j) : ℕ) : ℝ)))}
       ∀ A R : ℝ, 0 < A → 0 < R → ∃ β : ℕ → ℝ, Tendsto β atTop (𝓝 0) ∧
         ∀ ε₀ : ℝ, 0 < ε₀ → ∀ J : ℕ, 1 ≤ J → ∃ k1 : ℕ, ∀ k ∈ Kset, k1 ≤ k →
           (environmentLaw μ).real (Gγ A R ε₀ k J)ᶜ ≤ 2 * β J) :
@@ -194,18 +174,15 @@ theorem arbitrary_endpoints_defect_le_general
   let dl : ℝ := derivWithin H (Iio 0) 0
   let dr : ℝ := derivWithin H (Ioi 0) 0
   let G0 : ℝ := H 0
-  ∀ A R ε ε'' : ℝ, 0 < A → 0 < R → 0 < ε → 0 < ε'' →
-    ∃ k1 : ℕ, ∀ k ∈ Kset, k1 ≤ k → ∀ z0 : Lattice,
-      (environmentLaw μ).real {ω : Environment |
-        ∃ (u : Lattice) (e : ℕ × ℕ) (q : Path u e),
-          (∀ i, |((q.vertex i).1 : ℝ) + ((q.vertex i).2 : ℝ) - ((z0.1 : ℝ) + (z0.2 : ℝ))| ≤
-              A * 2 ^ m k ∧
+  ∀ A R ε ε'' : ℝ, 0 < A → 0 < R → 0 < ε → 0 < ε'' → ∃ k1 : ℕ, ∀ k ∈ Kset, k1 ≤ k → ∀ z0 :
+    Lattice, (environmentLaw μ).real {ω : Environment | ∃ (u : Lattice) (e : ℕ × ℕ) (q : Path u
+    e), (∀ i, |((q.vertex i).1 : ℝ) + ((q.vertex i).2 : ℝ) - ((z0.1 : ℝ) + (z0.2 : ℝ))| ≤ A * 2 ^
+    m k ∧
             |(1 - a) * ((q.vertex i).1 : ℝ) - a * ((q.vertex i).2 : ℝ) -
               ((1 - a) * (z0.1 : ℝ) - a * (z0.2 : ℝ))| ≤ R * 2 ^ k) ∧
           min (G0 * ((e.1 : ℝ) + (e.2 : ℝ)) + dl * ((1 - a) * (e.1 : ℝ) - a * (e.2 : ℝ)) -
-              pathWeight ω q)
-            (G0 * ((e.1 : ℝ) + (e.2 : ℝ)) + dr * ((1 - a) * (e.1 : ℝ) - a * (e.2 : ℝ)) -
-              pathWeight ω q) < -(ε * 2 ^ k)} ≤ ε'' := by
+            pathWeight ω q) (G0 * ((e.1 : ℝ) + (e.2 : ℝ)) + dr * ((1 - a) * (e.1 : ℝ) - a * (e.2 :
+            ℝ)) - pathWeight ω q) < -(ε * 2 ^ k)} ≤ ε'' := by
   intro H dl dr G0 A R ε ε'' hA hR hε hε''
   classical
   obtain ⟨β, hβ, hβk⟩ := hgridγ A R hA hR
@@ -293,11 +270,9 @@ theorem arbitrary_endpoints_defect_le_general
   have hev : ∀ᶠ k : ℕ in atTop, k1g ≤ k ∧ 3 ≤ k ∧ s1p ≤ 2 ^ k ∧ s1m ≤ 2 ^ k ∧
       max Np Nm ≤ 2 * (2 : ℝ) ^ (m k - 4 * J - 1) / 2 ^ k ∧ 4 * J + 1 ≤ m k ∧
       2 * (r0 : ℝ) * (ε / 512 * 2 ^ k / (k : ℝ) + |G0| + K) ≤ ε * 2 ^ k / 64 := by
-    filter_upwards [eventually_ge_atTop k1g, eventually_ge_atTop 3,
-      h2k.eventually_ge_atTop s1p, h2k.eventually_ge_atTop s1m,
-      hlen.eventually_ge_atTop (max Np Nm),
-      hmk.eventually_ge_atTop ((4 * J + 1 : ℕ) : ℤ),
-      scalar_trim_eventually r0 ε G0 K hε] with k h1 h2 h3 h4 h5 h6 h7
+    filter_upwards [eventually_ge_atTop k1g, eventually_ge_atTop 3, h2k.eventually_ge_atTop s1p,
+      h2k.eventually_ge_atTop s1m, hlen.eventually_ge_atTop (max Np Nm), hmk.eventually_ge_atTop
+      ((4 * J + 1 : ℕ) : ℤ), scalar_trim_eventually r0 ε G0 K hε] with k h1 h2 h3 h4 h5 h6 h7
     exact ⟨h1, h2, h3, h4, h5, by omega, h7⟩
   obtain ⟨k1, hk1⟩ := eventually_atTop.1 hev
   refine ⟨k1, fun k hk hkk z0 => ?_⟩
@@ -324,8 +299,7 @@ theorem arbitrary_endpoints_defect_le_general
   let vp : ℤ × ℤ → Lattice := fun p => (⌊a * (p.1 : ℝ)⌋, p.1 - ⌊a * (p.1 : ℝ)⌋)
   let X : ℝ → ℤ × ℤ → Set Environment := fun sl p => {ω : Environment |
     ∃ u : Lattice, u.1 + u.2 = (vp p).1 + (vp p).2 ∧ ∃ e : ℕ × ℕ, e.1 + e.2 = (p.2 - p.1).toNat ∧
-    ∃ q : Path u e,
-      (∀ i, |(1 - a) * ((q.vertex i).1 : ℝ) - a * ((q.vertex i).2 : ℝ) -
+    ∃ q : Path u e, (∀ i, |(1 - a) * ((q.vertex i).1 : ℝ) - a * ((q.vertex i).2 : ℝ) -
         ((1 - a) * ((vp p).1 : ℝ) - a * ((vp p).2 : ℝ))| ≤ R' * 2 ^ k) ∧
       fl sl (q.vertex (Fin.last (e.1 + e.2)) - u) - pathWeight ω q < -(ε / 2 * 2 ^ k)}
   have hX : ∀ sl p, (environmentLaw μ).real (X sl p) =
@@ -358,9 +332,7 @@ theorem arbitrary_endpoints_defect_le_general
     obtain ⟨hE, hcap, hconn⟩ := hG
     obtain ⟨p, hp1, hp2, hgap, sl, hsl, u, hu, e, he, q, hr, hd⟩ :=
       endpoint_pair_of_mem_general ω a G0 dl dr K C₁ A R ε (ε / 512 * 2 ^ k / (k : ℝ) / (4 *
-        (K2 : ℝ)))
-        (m k) k J m1 K1
-        {z | |((z.1 + z.2 : ℤ) : ℝ)| ≤ (A + 5) * 2 ^ m k ∧
+        (K2 : ℝ))) (m k) k J m1 K1 {z | |((z.1 + z.2 : ℤ) : ℝ)| ≤ (A + 5) * 2 ^ m k ∧
           |(1 - a) * (z.1 : ℝ) - a * (z.2 : ℝ)| ≤ (R + 2 * C₁ + 10) * 2 ^ k}
         ha₀ ha₁ hm1 hK1 hC1 hε hJ1 hJs hjk (by omega) hJε hdlr.1 hdlr.2 hscal
         (fun z h1 h2 => ⟨by linarith [(by positivity : (0 : ℝ) ≤ 2 ^ m k)],

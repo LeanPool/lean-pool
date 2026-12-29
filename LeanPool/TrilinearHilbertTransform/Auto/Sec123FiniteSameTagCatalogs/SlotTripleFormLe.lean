@@ -2442,21 +2442,17 @@ tag `v` in slot `i ≠ j` (a chart of complexity `H` with matrix `c_i C_v`, quad
 arbitrary linear modulation), against a residual `z_j ∈ L²` and two normalized `L²` spectators,
 has form norm at most `H₀` times the moment of the residual against some template with some
 linear modulation, where `H₀ = exp(D (1 + log H)^D)` is independent of the linear modulation. -/
-theorem sameTagTemplateTest (κ : LocalKernelClass) (c₀ : ℕ) (hc : 1 ≤ c₀) :
-    ∃ D : ℕ, 1 ≤ D ∧ ∀ (H : ℝ), Real.exp 2 ≤ H → ∀ (v : ChartTag), 1 ≤ v.dim →
-    ∀ {i j a b : Fin 4}, i ≠ j → i ≠ a → i ≠ b → j ≠ a → j ≠ b → a ≠ b →
-    ∀ (A : QuadraticChartData v.dim), QuadraticChartComplexity c₀ H A →
-    A.horizontal = v.θ → A.matrix = (slotCoeff i : ℚ) • v.C →
-    A.quadratic = slotCoeff i * v.lam →
-    ∀ {a₀ r : ℝ}, 0 < r → ∀ {w : ℝ × ℝ → ℂ}, IsAdmissibleLocalKernel κ a₀ r w →
-    ∀ (z : Fin 4 → ℝ → ℂ), z i = quadraticChartAtom A → Measurable (z j) →
-    Measurable (z a) → Measurable (z b) → MemLp (z j) 2 (normalizedIntervalMeasure a₀ r) →
-    eLpNorm (z a) 2 (normalizedIntervalMeasure a₀ r) ≤ 1 →
-    eLpNorm (z b) 2 (normalizedIntervalMeasure a₀ r) ≤ 1 →
-    ∃ R ∈ residueBox v.dim 9, ∃ γ : ℝ,
-      ‖localProgressionForm r w z‖ ≤ Real.exp (D * (1 + Real.log H) ^ D) *
-        ‖∫ y, z j y * (starRingEnd ℂ) (quadraticChartAtom (tagTemplateData v.θ v.C v.lam j R) y *
-          (Real.fourierChar (γ * y) : ℂ)) ∂(normalizedIntervalMeasure a₀ r)‖ := by
+theorem sameTagTemplateTest (κ : LocalKernelClass) (c₀ : ℕ) (hc : 1 ≤ c₀) : ∃ D : ℕ, 1 ≤ D ∧ ∀ (H
+    : ℝ), Real.exp 2 ≤ H → ∀ (v : ChartTag), 1 ≤ v.dim → ∀ {i j a b : Fin 4}, i ≠ j → i ≠ a → i ≠
+    b → j ≠ a → j ≠ b → a ≠ b → ∀ (A : QuadraticChartData v.dim), QuadraticChartComplexity c₀ H A
+    → A.horizontal = v.θ → A.matrix = (slotCoeff i : ℚ) • v.C → A.quadratic = slotCoeff i * v.lam
+    → ∀ {a₀ r : ℝ}, 0 < r → ∀ {w : ℝ × ℝ → ℂ}, IsAdmissibleLocalKernel κ a₀ r w → ∀ (z : Fin 4 → ℝ
+    → ℂ), z i = quadraticChartAtom A → Measurable (z j) → Measurable (z a) → Measurable (z b) →
+    MemLp (z j) 2 (normalizedIntervalMeasure a₀ r) → eLpNorm (z a) 2 (normalizedIntervalMeasure a₀
+    r) ≤ 1 → eLpNorm (z b) 2 (normalizedIntervalMeasure a₀ r) ≤ 1 → ∃ R ∈ residueBox v.dim 9, ∃ γ
+    : ℝ, ‖localProgressionForm r w z‖ ≤ Real.exp (D * (1 + Real.log H) ^ D) * ‖∫ y, z j y *
+    (starRingEnd ℂ) (quadraticChartAtom (tagTemplateData v.θ v.C v.lam j R) y * (Real.fourierChar
+    (γ * y) : ℂ)) ∂(normalizedIntervalMeasure a₀ r)‖ := by
   obtain ⟨D₁, hD₁, hbud⟩ := tagPieceEnv_budget c₀
   obtain ⟨D, hD, hfin⟩ := sameTag_final_budget κ D₁
   refine ⟨D, by omega, ?_⟩
@@ -2494,26 +2490,22 @@ theorem sameTagTemplateTest (κ : LocalKernelClass) (c₀ : ℕ) (hc : 1 ≤ c�
   -- the bound for one term
   have! hterm : ∀ (q : Fin v.dim → ℤ) (k₃ : Fin v.dim → ℤ) (s₃ : Fin v.dim → ℕ) (k₄ : Fin v.dim → ℤ)
       (s₄ : Fin v.dim → ℕ), s₃ ∈ residueBox v.dim 9 → s₄ ∈ residueBox v.dim 9 →
-      let S := quadraticChartAtom (tagSourceChart v.θ
-        (A.linear + chartMatrixPhase ((slotCoeff i : ℚ) • v.C) v.θ (fun a => (q a : ℝ)))
-        (tagPiece_smooth A.smooth q) (tagPiece_hasCompactSupport A.amplitude q)
-        (tagSigma i s₃ s₄))
+      let S := quadraticChartAtom (tagSourceChart v.θ (A.linear + chartMatrixPhase ((slotCoeff i :
+        ℚ) • v.C) v.θ (fun a => (q a : ℝ))) (tagPiece_smooth A.smooth q)
+        (tagPiece_hasCompactSupport A.amplitude q) (tagSigma i s₃ s₄))
       let T := fun l => quadraticChartAtom (tagFactorAt v.θ v.C v.lam i k₃ s₃ k₄ s₄ l)
-      Integrable (fun p : ℝ × ℝ => w p * (tagCoef k₃ s₃ k₄ s₄ *
-        (S (realProgressionCoordinate i p) *
-          ((z j (realProgressionCoordinate j p) * T j (realProgressionCoordinate j p)) *
-            (z a (realProgressionCoordinate a p) * T a (realProgressionCoordinate a p)) *
-            (z b (realProgressionCoordinate b p) * T b (realProgressionCoordinate b p)))))) ∧
-      ‖(r : ℂ)⁻¹ ^ 2 * ∫ p : ℝ × ℝ, w p * (tagCoef k₃ s₃ k₄ s₄ *
-        (S (realProgressionCoordinate i p) *
-          ((z j (realProgressionCoordinate j p) * T j (realProgressionCoordinate j p)) *
-            (z a (realProgressionCoordinate a p) * T a (realProgressionCoordinate a p)) *
-            (z b (realProgressionCoordinate b p) * T b (realProgressionCoordinate b p)))))‖ ≤
-        ((9 : ℝ) ^ v.dim)⁻¹ * ((9 : ℝ) ^ v.dim)⁻¹ * (kernelFourierConst κ * (3 * t) * B) := by
+      Integrable (fun p : ℝ × ℝ => w p * (tagCoef k₃ s₃ k₄ s₄ * (S (realProgressionCoordinate i p)
+        * ((z j (realProgressionCoordinate j p) * T j (realProgressionCoordinate j p)) * (z a
+        (realProgressionCoordinate a p) * T a (realProgressionCoordinate a p)) * (z b
+        (realProgressionCoordinate b p) * T b (realProgressionCoordinate b p)))))) ∧
+      ‖(r : ℂ)⁻¹ ^ 2 * ∫ p : ℝ × ℝ, w p * (tagCoef k₃ s₃ k₄ s₄ * (S (realProgressionCoordinate i
+        p) * ((z j (realProgressionCoordinate j p) * T j (realProgressionCoordinate j p)) * (z a
+        (realProgressionCoordinate a p) * T a (realProgressionCoordinate a p)) * (z b
+        (realProgressionCoordinate b p) * T b (realProgressionCoordinate b p)))))‖ ≤ ((9 : ℝ) ^
+        v.dim)⁻¹ * ((9 : ℝ) ^ v.dim)⁻¹ * (kernelFourierConst κ * (3 * t) * B) := by
     intro q k₃ s₃ k₄ s₄ hs₃ hs₄ S T
-    obtain ⟨c, β, hS, hcs, hmass, hcont⟩ := tag_source_expansion hd hA hc v.θ
-      (A.linear + chartMatrixPhase ((slotCoeff i : ℚ) • v.C) v.θ (fun a => (q a : ℝ))) q
-      (tagSigma i s₃ s₄)
+    obtain ⟨c, β, hS, hcs, hmass, hcont⟩ := tag_source_expansion hd hA hc v.θ (A.linear +
+      chartMatrixPhase ((slotCoeff i : ℚ) • v.C) v.θ (fun a => (q a : ℝ))) q (tagSigma i s₃ s₄)
     have! hS' : ∀ y, HasSum (fun ν => c ν * (Real.fourierChar (β ν * y) : ℂ)) (S y) := by
       intro y; simp only [S]; exact hS y
     have! hmassB : ∑' ν, ‖c ν‖ ≤ B :=
@@ -2562,19 +2554,17 @@ theorem sameTagTemplateTest (κ : LocalKernelClass) (c₀ : ℕ) (hc : 1 ≤ c�
     have! hint1 : Integrable (fun p : ℝ × ℝ => w p * S (realProgressionCoordinate i p) *
         Gj (realProgressionCoordinate j p) * Ga (realProgressionCoordinate a p) *
         Gb (realProgressionCoordinate b p)) := by
-      have! h := hint0.bdd_mul (c := B)
-        (hScont.comp (continuous_realProgressionCoordinate i)).aestronglyMeasurable
-        (Filter.Eventually.of_forall fun p => hSb _)
+      have! h := hint0.bdd_mul (c := B) (hScont.comp (continuous_realProgressionCoordinate
+        i)).aestronglyMeasurable (Filter.Eventually.of_forall fun p => hSb _)
       refine h.congr (Filter.Eventually.of_forall fun p => ?_)
       simp only [Function.comp]; ring
-    have! heq : (fun p : ℝ × ℝ => w p * (tagCoef k₃ s₃ k₄ s₄ *
-        (S (realProgressionCoordinate i p) *
-          ((z j (realProgressionCoordinate j p) * T j (realProgressionCoordinate j p)) *
-            (z a (realProgressionCoordinate a p) * T a (realProgressionCoordinate a p)) *
-            (z b (realProgressionCoordinate b p) * T b (realProgressionCoordinate b p)))))) =
-        fun p => tagCoef k₃ s₃ k₄ s₄ * (w p * S (realProgressionCoordinate i p) *
-          Gj (realProgressionCoordinate j p) * Ga (realProgressionCoordinate a p) *
-          Gb (realProgressionCoordinate b p)) := by
+    have! heq : (fun p : ℝ × ℝ => w p * (tagCoef k₃ s₃ k₄ s₄ * (S (realProgressionCoordinate i p)
+        * ((z j (realProgressionCoordinate j p) * T j (realProgressionCoordinate j p)) * (z a
+        (realProgressionCoordinate a p) * T a (realProgressionCoordinate a p)) * (z b
+        (realProgressionCoordinate b p) * T b (realProgressionCoordinate b p)))))) = fun p =>
+        tagCoef k₃ s₃ k₄ s₄ * (w p * S (realProgressionCoordinate i p) * Gj
+        (realProgressionCoordinate j p) * Ga (realProgressionCoordinate a p) * Gb
+        (realProgressionCoordinate b p)) := by
       funext p; simp only [Gj, Ga, Gb]; ring
     refine ⟨?_, ?_⟩
     · rw [heq]; exact hint1.const_mul _
@@ -2590,21 +2580,17 @@ theorem sameTagTemplateTest (κ : LocalKernelClass) (c₀ : ℕ) (hc : 1 ≤ c�
   -- the full expansion
   set! Tset := slowValueBox v.dim (⌈H⌉₊ + 2) ×ˢ (slowValueBox v.dim 4 ×ˢ (residueBox v.dim 9 ×ˢ
     (slowValueBox v.dim 4 ×ˢ residueBox v.dim 9))) with hTset
-  set! g : (Fin v.dim → ℤ) × (Fin v.dim → ℤ) × (Fin v.dim → ℕ) × (Fin v.dim → ℤ) ×
-      (Fin v.dim → ℕ) → ℝ × ℝ → ℂ := fun τ p => w p * (tagCoef τ.2.1 τ.2.2.1 τ.2.2.2.1 τ.2.2.2.2 *
-      (quadraticChartAtom (tagSourceChart v.θ
-        (A.linear + chartMatrixPhase ((slotCoeff i : ℚ) • v.C) v.θ (fun a => (τ.1 a : ℝ)))
-        (tagPiece_smooth A.smooth τ.1) (tagPiece_hasCompactSupport A.amplitude τ.1)
-        (tagSigma i τ.2.2.1 τ.2.2.2.2)) (realProgressionCoordinate i p) *
-        ((z j (realProgressionCoordinate j p) * quadraticChartAtom
-            (tagFactorAt v.θ v.C v.lam i τ.2.1 τ.2.2.1 τ.2.2.2.1 τ.2.2.2.2 j)
-            (realProgressionCoordinate j p)) *
-          (z a (realProgressionCoordinate a p) * quadraticChartAtom
-            (tagFactorAt v.θ v.C v.lam i τ.2.1 τ.2.2.1 τ.2.2.2.1 τ.2.2.2.2 a)
-            (realProgressionCoordinate a p)) *
-          (z b (realProgressionCoordinate b p) * quadraticChartAtom
-            (tagFactorAt v.θ v.C v.lam i τ.2.1 τ.2.2.1 τ.2.2.2.1 τ.2.2.2.2 b)
-            (realProgressionCoordinate b p))))) with hg
+  set! g : (Fin v.dim → ℤ) × (Fin v.dim → ℤ) × (Fin v.dim → ℕ) × (Fin v.dim → ℤ) × (Fin v.dim → ℕ)
+      → ℝ × ℝ → ℂ := fun τ p => w p * (tagCoef τ.2.1 τ.2.2.1 τ.2.2.2.1 τ.2.2.2.2 *
+      (quadraticChartAtom (tagSourceChart v.θ (A.linear + chartMatrixPhase ((slotCoeff i : ℚ) •
+      v.C) v.θ (fun a => (τ.1 a : ℝ))) (tagPiece_smooth A.smooth τ.1) (tagPiece_hasCompactSupport
+      A.amplitude τ.1) (tagSigma i τ.2.2.1 τ.2.2.2.2)) (realProgressionCoordinate i p) * ((z j
+      (realProgressionCoordinate j p) * quadraticChartAtom (tagFactorAt v.θ v.C v.lam i τ.2.1
+      τ.2.2.1 τ.2.2.2.1 τ.2.2.2.2 j) (realProgressionCoordinate j p)) * (z a
+      (realProgressionCoordinate a p) * quadraticChartAtom (tagFactorAt v.θ v.C v.lam i τ.2.1
+      τ.2.2.1 τ.2.2.2.1 τ.2.2.2.2 a) (realProgressionCoordinate a p)) * (z b
+      (realProgressionCoordinate b p) * quadraticChartAtom (tagFactorAt v.θ v.C v.lam i τ.2.1
+      τ.2.2.1 τ.2.2.2.1 τ.2.2.2.2 b) (realProgressionCoordinate b p))))) with hg
   have! hexp : ∀ p : ℝ × ℝ, w p * ∏ l, z l (realProgressionCoordinate l p) =
       ∑ τ ∈ Tset, g τ p := by
     intro p
@@ -2656,9 +2642,8 @@ theorem sameTagTemplateTest (κ : LocalKernelClass) (c₀ : ℕ) (hc : 1 ≤ c�
   have! hF0 : ‖F‖ = 0 := by linarith [norm_nonneg F]
   have := hcon (fun _ => 0) (zero_mem_residueBox v.dim) 0
   rw [hF0] at this
-  have! h0 := mul_nonneg hH₀.le (norm_nonneg (∫ y, z j y * (starRingEnd ℂ)
-    (quadraticChartAtom (tagTemplateData v.θ v.C v.lam j (fun _ => 0)) y *
-      (Real.fourierChar (0 * y) : ℂ)) ∂μ))
+  have! h0 := mul_nonneg hH₀.le (norm_nonneg (∫ y, z j y * (starRingEnd ℂ) (quadraticChartAtom
+    (tagTemplateData v.θ v.C v.lam j (fun _ => 0)) y * (Real.fourierChar (0 * y) : ℂ)) ∂μ))
   linarith
 
 /-- Blueprint line 1798: the templates are bounded pure columns of the tag in slot `j`, of a

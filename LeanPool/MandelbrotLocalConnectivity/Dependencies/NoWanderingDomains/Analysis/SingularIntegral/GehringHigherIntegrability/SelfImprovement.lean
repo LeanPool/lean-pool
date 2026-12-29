@@ -120,27 +120,20 @@ stopping lower bound `lamᵠ·vol(Qᵢ) ≤ ∫_{ball s}wᵠ ≤ Wm`, side `ρ�
 so its `4×` enlargement `Eᵢ = ball cᵢ(4ρᵢ) ⊆ ball x₀(t+5ρᵢ) ⊆ ball x₀ s` is engine-able.
 Hence the boundary collar of the core vanishes on the `ball t` super-level set, giving the
 collar-FREE good-λ that the consumer integrates on the high range `(λ₁,∞)`. -/
-private theorem gehring_goodLambda_integral_noCollar {q A : ℝ} (hq : 1 < q) (hA : 0 ≤ A)
-    {w b : ℂ → ℝ≥0∞} (hwmeas : AEMeasurable w volume) (hbmeas : AEMeasurable b volume)
-    (hRH : ∀ (x : ℂ) (r : ℝ), 0 < r →
-      (⨍⁻ z in Metric.ball x r, w z ^ q ∂volume) ^ (1 / q) ≤
-        ENNReal.ofReal A * (⨍⁻ z in Metric.ball x (4 * r), w z ∂volume) +
-          ENNReal.ofReal A * (⨍⁻ z in Metric.ball x (4 * r), b z ^ q ∂volume) ^ (1 / q))
-    (x₀ : ℂ) (R₀ : ℝ) (hR₀ : 0 < R₀)
-    (hWfin : ∫⁻ z in Metric.ball x₀ (16 * R₀), w z ^ q < ⊤)
-    (hBfin : ∫⁻ z in Metric.ball x₀ (16 * R₀), b z ^ q < ⊤)
-    (t s : ℝ) (ht : 4 * R₀ ≤ t) (hts : t < s) (hs : s ≤ 16 * R₀)
-    (lam : ℝ) (hlam : 0 < lam)
-    (hlam0cond : (⨍⁻ z in Metric.ball x₀ s, w z ^ q ∂volume) ≤ (ENNReal.ofReal lam) ^ q)
-    (hlam1 : 5 * Real.sqrt ((∫⁻ z in Metric.ball x₀ (16 * R₀), w z ^ q).toReal)
-            ≤ (s - t) * lam ^ (q / 2)) :
-    ∫⁻ z in Metric.ball x₀ t ∩ {z | lam < (w z).toReal}, w z ^ q
-      ≤ ENNReal.ofReal (256 * (Real.pi ^ (1 / q) * A + 1) * lam ^ (q - 1))
-          * (∫⁻ z in Metric.ball x₀ s ∩
-              {z | 1 / (4 * (Real.pi ^ (1 / q) * A + 1)) * lam < (w z).toReal}, w z)
-        + ENNReal.ofReal (64 * (4 * (Real.pi ^ (1 / q) * A + 1)) ^ q)
-          * (∫⁻ z in Metric.ball x₀ s ∩
-              {z | 1 / (4 * (Real.pi ^ (1 / q) * A + 1)) * lam < (b z).toReal}, b z ^ q) := by
+private theorem gehring_goodLambda_integral_noCollar {q A : ℝ} (hq : 1 < q) (hA : 0 ≤ A) {w b : ℂ
+    → ℝ≥0∞} (hwmeas : AEMeasurable w volume) (hbmeas : AEMeasurable b volume) (hRH : ∀ (x : ℂ) (r
+    : ℝ), 0 < r → (⨍⁻ z in Metric.ball x r, w z ^ q ∂volume) ^ (1 / q) ≤ ENNReal.ofReal A * (⨍⁻ z
+    in Metric.ball x (4 * r), w z ∂volume) + ENNReal.ofReal A * (⨍⁻ z in Metric.ball x (4 * r), b
+    z ^ q ∂volume) ^ (1 / q)) (x₀ : ℂ) (R₀ : ℝ) (hR₀ : 0 < R₀) (hWfin : ∫⁻ z in Metric.ball x₀ (16
+    * R₀), w z ^ q < ⊤) (hBfin : ∫⁻ z in Metric.ball x₀ (16 * R₀), b z ^ q < ⊤) (t s : ℝ) (ht : 4
+    * R₀ ≤ t) (hts : t < s) (hs : s ≤ 16 * R₀) (lam : ℝ) (hlam : 0 < lam) (hlam0cond : (⨍⁻ z in
+    Metric.ball x₀ s, w z ^ q ∂volume) ≤ (ENNReal.ofReal lam) ^ q) (hlam1 : 5 * Real.sqrt ((∫⁻ z
+    in Metric.ball x₀ (16 * R₀), w z ^ q).toReal) ≤ (s - t) * lam ^ (q / 2)) : ∫⁻ z in Metric.ball
+    x₀ t ∩ {z | lam < (w z).toReal}, w z ^ q ≤ ENNReal.ofReal (256 * (Real.pi ^ (1 / q) * A + 1) *
+    lam ^ (q - 1)) * (∫⁻ z in Metric.ball x₀ s ∩ {z | 1 / (4 * (Real.pi ^ (1 / q) * A + 1)) * lam
+    < (w z).toReal}, w z) + ENNReal.ofReal (64 * (4 * (Real.pi ^ (1 / q) * A + 1)) ^ q) * (∫⁻ z in
+    Metric.ball x₀ s ∩ {z | 1 / (4 * (Real.pi ^ (1 / q) * A + 1)) * lam < (b z).toReal}, b z ^ q)
+    := by
   classical
   have hq0 : 0 < q := lt_trans one_pos hq
   have hst : 0 < s - t := by linarith
@@ -183,11 +176,9 @@ private theorem gehring_goodLambda_integral_noCollar {q A : ℝ} (hq : 1 < q) (h
   -- Full (un-restricted) reverse-Hölder levels `lwf = lam/(2Ã)`, `lbf = (lam/(2Ã))^q`.
   set lwf : ℝ≥0∞ := ENNReal.ofReal (lam / (2 * Ã)) with hlwfdef
   set lbf : ℝ≥0∞ := ENNReal.ofReal ((lam / (2 * Ã)) ^ q) with hlbfdef
-  have hdich : ∀ i ∈ B,
-      (lwf * volume (Metric.ball (cI i) (4 * ρI i))
-        ≤ ∫⁻ z in Metric.ball (cI i) (4 * ρI i), w z) ∨
-      (lbf * volume (Metric.ball (cI i) (4 * ρI i))
-        ≤ ∫⁻ z in Metric.ball (cI i) (4 * ρI i), b z ^ q) := by
+  have hdich : ∀ i ∈ B, (lwf * volume (Metric.ball (cI i) (4 * ρI i)) ≤ ∫⁻ z in Metric.ball (cI i)
+      (4 * ρI i), w z) ∨ (lbf * volume (Metric.ball (cI i) (4 * ρI i)) ≤ ∫⁻ z in Metric.ball (cI
+      i) (4 * ρI i), b z ^ q) := by
     intro i hi
     have hlowfull : (ENNReal.ofReal lam) ^ q < ⨍⁻ z in dyadicSquare i.1 i.2, w z ^ q ∂volume := by
       refine lt_of_lt_of_le (hBlow i hi) ?_
@@ -206,11 +197,9 @@ private theorem gehring_goodLambda_integral_noCollar {q A : ℝ} (hq : 1 < q) (h
   set Inn : Set (ℤ × (ℤ × ℤ)) :=
     {i ∈ B | Metric.ball (cI i) (4 * ρI i) ⊆ Metric.ball x₀ s} with hInndef
   -- The w-good and b-good inner subfamilies.
-  set Sw : Set (ℤ × (ℤ × ℤ)) := {i ∈ Inn |
-      lwf * volume (Metric.ball (cI i) (4 * ρI i))
+  set Sw : Set (ℤ × (ℤ × ℤ)) := {i ∈ Inn | lwf * volume (Metric.ball (cI i) (4 * ρI i))
         ≤ ∫⁻ z in Metric.ball (cI i) (4 * ρI i), w z} with hSwdef
-  set Sb : Set (ℤ × (ℤ × ℤ)) := {i ∈ Inn |
-      lbf * volume (Metric.ball (cI i) (4 * ρI i))
+  set Sb : Set (ℤ × (ℤ × ℤ)) := {i ∈ Inn | lbf * volume (Metric.ball (cI i) (4 * ρI i))
         ≤ ∫⁻ z in Metric.ball (cI i) (4 * ρI i), b z ^ q} with hSbdef
   have hSwsub : Sw ⊆ B := fun i hi => hi.1.1
   have hSbsub : Sb ⊆ B := fun i hi => hi.1.1
@@ -301,8 +290,7 @@ private theorem gehring_goodLambda_integral_noCollar {q A : ℝ} (hq : 1 < q) (h
     refine measure_mono_null ?_ hBcov
     intro z hz
     obtain ⟨hzS, hznotcov⟩ := hz
-    have hzs : z ∈ Metric.ball x₀ s ∩ {z : ℂ | lam < (w z).toReal} :=
-      ⟨htsub hzS.1, hzS.2⟩
+    have hzs : z ∈ Metric.ball x₀ s ∩ {z : ℂ | lam < (w z).toReal} := ⟨htsub hzS.1, hzS.2⟩
     refine ⟨hzs, ?_⟩
     intro hzcov
     apply hznotcov
@@ -324,12 +312,10 @@ private theorem gehring_goodLambda_integral_noCollar {q A : ℝ} (hq : 1 < q) (h
     rw [h2] at h1
     rw [setLIntegral_congr h1.symm]
     exact lintegral_mono_set Set.inter_subset_right
-  have hInnerSum := lintegral_biUnion_inter_le hInnct
-    (fun i => measurableSet_dyadicSquare i.1 i.2) measurableSet_ball
-    (Set.Pairwise.mono hInnsubB hBdisj) (fun i hi => hBup i (hInnsubB hi))
+  have hInnerSum := lintegral_biUnion_inter_le hInnct (fun i => measurableSet_dyadicSquare i.1
+    i.2) measurableSet_ball (Set.Pairwise.mono hInnsubB hBdisj) (fun i hi => hBup i (hInnsubB hi))
   -- `vol(⋃_{Inn} Qᵢ) ≤ vol(⋃_{Sw} Eᵢ) + vol(⋃_{Sb} Eᵢ)`.
-  have hQcover : (⋃ i ∈ Inn, dyadicSquare i.1 i.2)
-      ⊆ (⋃ i ∈ Sw, Metric.ball (cI i) (4 * ρI i))
+  have hQcover : (⋃ i ∈ Inn, dyadicSquare i.1 i.2) ⊆ (⋃ i ∈ Sw, Metric.ball (cI i) (4 * ρI i))
         ∪ (⋃ i ∈ Sb, Metric.ball (cI i) (4 * ρI i)) := by
     apply Set.iUnion₂_subset
     intro i hi
@@ -344,10 +330,9 @@ private theorem gehring_goodLambda_integral_noCollar {q A : ℝ} (hq : 1 < q) (h
     · have hiSb : i ∈ Sb := ⟨hi, hb⟩
       exact hQE.trans (Set.subset_union_of_subset_right
         (Set.subset_biUnion_of_mem (u := fun i => Metric.ball (cI i) (4 * ρI i)) hiSb) _)
-  have hQvol : volume (⋃ i ∈ Inn, dyadicSquare i.1 i.2)
-      ≤ volume (⋃ i ∈ Sw, Metric.ball (cI i) (4 * ρI i))
-        + volume (⋃ i ∈ Sb, Metric.ball (cI i) (4 * ρI i)) :=
-    le_trans (measure_mono hQcover) (measure_union_le _ _)
+  have hQvol : volume (⋃ i ∈ Inn, dyadicSquare i.1 i.2) ≤ volume (⋃ i ∈ Sw, Metric.ball (cI i) (4
+    * ρI i)) + volume (⋃ i ∈ Sb, Metric.ball (cI i) (4 * ρI i)) := le_trans (measure_mono hQcover)
+    (measure_union_le _ _)
   -- COEFFICIENT TRANSFER (identical to the core).
   set Cw : ℝ := 256 * Ã * lam ^ (q - 1) with hCwdef
   set Cb : ℝ := 64 * (4 * Ã) ^ q with hCbdef
@@ -361,21 +346,17 @@ private theorem gehring_goodLambda_integral_noCollar {q A : ℝ} (hq : 1 < q) (h
     rw [hCwdef, hÃdef, hPdef]
   have hCb_goal : (64 : ℝ) * (4 * (Real.pi ^ (1 / q) * A + 1)) ^ q = Cb := by
     rw [hCbdef, hÃdef, hPdef]
-  have hgoal : ∫⁻ z in S, w z ^ q
-      ≤ ENNReal.ofReal Cw * (∫⁻ z in Metric.ball x₀ s ∩ Esub, w z)
+  have hgoal : ∫⁻ z in S, w z ^ q ≤ ENNReal.ofReal Cw * (∫⁻ z in Metric.ball x₀ s ∩ Esub, w z)
           + ENNReal.ofReal Cb * (∫⁻ z in Metric.ball x₀ s ∩ Fsub, b z ^ q) :=
-    calc ∫⁻ z in S, w z ^ q
-        ≤ ∫⁻ z in ⋃ i ∈ Inn, Cset i, w z ^ q := hLHS1
+    calc ∫⁻ z in S, w z ^ q ≤ ∫⁻ z in ⋃ i ∈ Inn, Cset i, w z ^ q := hLHS1
       _ ≤ ENNReal.ofReal (4 * lam ^ q) * volume (⋃ i ∈ Inn, dyadicSquare i.1 i.2) := hInnerSum
-      _ ≤ ENNReal.ofReal (4 * lam ^ q)
-              * (volume (⋃ i ∈ Sw, Metric.ball (cI i) (4 * ρI i))
+      _ ≤ ENNReal.ofReal (4 * lam ^ q) * (volume (⋃ i ∈ Sw, Metric.ball (cI i) (4 * ρI i))
                 + volume (⋃ i ∈ Sb, Metric.ball (cI i) (4 * ρI i))) := mul_le_mul_right hQvol _
       _ = ENNReal.ofReal (4 * lam ^ q) * volume (⋃ i ∈ Sw, Metric.ball (cI i) (4 * ρI i))
             + ENNReal.ofReal (4 * lam ^ q) * volume (⋃ i ∈ Sb, Metric.ball (cI i) (4 * ρI i)) := by
           rw [mul_add]
-      _ ≤ ENNReal.ofReal Cw * (∫⁻ z in Metric.ball x₀ s ∩ Esub, w z)
-            + ENNReal.ofReal Cb * (∫⁻ z in Metric.ball x₀ s ∩ Fsub, b z ^ q) :=
-          add_le_add hTransW hTransB
+      _ ≤ ENNReal.ofReal Cw * (∫⁻ z in Metric.ball x₀ s ∩ Esub, w z) + ENNReal.ofReal Cb * (∫⁻ z
+          in Metric.ball x₀ s ∩ Fsub, b z ^ q) := add_le_add hTransW hTransB
   exact hgoal
 
 
@@ -832,11 +813,10 @@ private theorem gehring_toReal_conv {q κ κ' ε Cb β : ℝ} {w b : ℂ → ℝ
 -- The hole-fill lemma: assembles pillars + good-λ + toReal into the ∃ C₁ shape.
 -- Large but elementary threshold/collar bookkeeping; a modest heartbeat bump avoids spurious
 -- `whnf` timeouts on the heavy `(∫⁻…).toReal` master-mass terms.
-private theorem gehring_holeFill {q A ε : ℝ} (hq : 1 < q) (hA : 0 ≤ A)
-    (hεpos : 0 < ε) (hεle : ε ≤ 1)
-    {w b : ℂ → ℝ≥0∞} (hwmeas : AEMeasurable w volume) (hbmeas : AEMeasurable b volume)
-    (x₀ : ℂ) (R₀ : ℝ) (hR₀ : 0 < R₀)
-    (κ Cw Cb β : ℝ) (hCw : 0 ≤ Cw) (hCb : 0 ≤ Cb) (hβ0 : 0 < β) (hβ1 : β < 1)
+private theorem gehring_holeFill {q A ε : ℝ} (hq : 1 < q) (hA : 0 ≤ A) (hεpos : 0 < ε) (hεle : ε ≤
+    1) {w b : ℂ → ℝ≥0∞} (hwmeas : AEMeasurable w volume) (hbmeas : AEMeasurable b volume) (x₀ : ℂ)
+    (R₀ : ℝ) (hR₀ : 0 < R₀) (κ Cw Cb β : ℝ) (hCw : 0 ≤ Cw) (hCb : 0 ≤ Cb) (hβ0 : 0 < β) (hβ1 : β <
+    1)
     -- the κ'≤κ constant fit:
     (hκfit : Cw / ((q + ε - 1) * β ^ (q + ε - 1)) ≤ κ) (_hκ0 : 0 ≤ κ)
     -- master finiteness:
@@ -846,15 +826,12 @@ private theorem gehring_holeFill {q A ε : ℝ} (hq : 1 < q) (hA : 0 ≤ A)
     -- the honest, COLLAR-FREE exponent-1 good-λ (FULL `w^q` LHS, TRUNCATED super-level RHS w-mass),
     -- valid on the HIGH range `⨍_{ball s} w^q ≤ (ofReal lam)^q` (i.e. `lam ≥ lam₀`) AND above the
     -- structural collar-killing threshold `5·√Wmaster ≤ (s−t)·lam^{q/2}` (i.e. `lam ≥ lam₁`):
-    (hGL : ∀ (N : ℕ) (t s : ℝ), 4 * R₀ ≤ t → t < s → s ≤ 16 * R₀ → ∀ lam : ℝ, 0 < lam →
-      (⨍⁻ z in Metric.ball x₀ s, w z ^ q ∂volume) ≤ (ENNReal.ofReal lam) ^ q →
-      5 * Real.sqrt ((∫⁻ z in Metric.ball x₀ (16 * R₀), w z ^ q).toReal)
-          ≤ (s - t) * lam ^ (q / 2) →
-      ∫⁻ z in Metric.ball x₀ t ∩ {z | lam < (min (w z) (N : ℝ≥0∞)).toReal}, w z ^ q
-        ≤ ENNReal.ofReal (Cw * lam ^ (q - 1))
-            * (∫⁻ z in Metric.ball x₀ s ∩ {z | β * lam < (min (w z) (N : ℝ≥0∞)).toReal}, w z)
-          + ENNReal.ofReal Cb
-            * (∫⁻ z in Metric.ball x₀ s ∩ {z | β * lam < (b z).toReal}, b z ^ q)) :
+    (hGL : ∀ (N : ℕ) (t s : ℝ), 4 * R₀ ≤ t → t < s → s ≤ 16 * R₀ → ∀ lam : ℝ, 0 < lam → (⨍⁻ z in
+      Metric.ball x₀ s, w z ^ q ∂volume) ≤ (ENNReal.ofReal lam) ^ q → 5 * Real.sqrt ((∫⁻ z in
+      Metric.ball x₀ (16 * R₀), w z ^ q).toReal) ≤ (s - t) * lam ^ (q / 2) → ∫⁻ z in Metric.ball
+      x₀ t ∩ {z | lam < (min (w z) (N : ℝ≥0∞)).toReal}, w z ^ q ≤ ENNReal.ofReal (Cw * lam ^ (q -
+      1)) * (∫⁻ z in Metric.ball x₀ s ∩ {z | β * lam < (min (w z) (N : ℝ≥0∞)).toReal}, w z) +
+      ENNReal.ofReal Cb * (∫⁻ z in Metric.ball x₀ s ∩ {z | β * lam < (b z).toReal}, b z ^ q)) :
     ∃ C₁ : ℝ, 0 ≤ C₁ ∧ ∀ N : ℕ, ∀ t s : ℝ, 4 * R₀ ≤ t → t < s → s ≤ 16 * R₀ →
       (∫⁻ z in Metric.ball x₀ t, w z ^ q * (min (w z) (N : ℝ≥0∞)) ^ ε).toReal
         ≤ (κ * ε) * (∫⁻ z in Metric.ball x₀ s, w z ^ q * (min (w z) (N : ℝ≥0∞)) ^ ε).toReal
@@ -964,12 +941,10 @@ private theorem gehring_holeFill {q A ε : ℝ} (hq : 1 < q) (hA : 0 ≤ A)
       _ ≤ ∫⁻ z in Metric.ball x₀ (16 * R₀), w z ^ q :=
           lintegral_mono_set (Metric.ball_subset_ball (by linarith))
   -- The good-λ as consumed by the assembly: valid for `lam ≥ lam₀`.
-  have hGLhigh : ∀ lam : ℝ, 0 < lam → lam₀ ≤ lam →
-      ∫⁻ z in Metric.ball x₀ t ∩ {z | lam < (min (w z) (N : ℝ≥0∞)).toReal}, w z ^ q
-        ≤ ENNReal.ofReal (Cw * lam ^ (q - 1))
-            * (∫⁻ z in Metric.ball x₀ s ∩ {z | β * lam < (min (w z) (N : ℝ≥0∞)).toReal}, w z)
-          + ENNReal.ofReal Cb
-            * (∫⁻ z in Metric.ball x₀ s ∩ {z | β * lam < (b z).toReal}, b z ^ q) := by
+  have hGLhigh : ∀ lam : ℝ, 0 < lam → lam₀ ≤ lam → ∫⁻ z in Metric.ball x₀ t ∩ {z | lam < (min (w
+      z) (N : ℝ≥0∞)).toReal}, w z ^ q ≤ ENNReal.ofReal (Cw * lam ^ (q - 1)) * (∫⁻ z in Metric.ball
+      x₀ s ∩ {z | β * lam < (min (w z) (N : ℝ≥0∞)).toReal}, w z) + ENNReal.ofReal Cb * (∫⁻ z in
+      Metric.ball x₀ s ∩ {z | β * lam < (b z).toReal}, b z ^ q) := by
     intro lam hlam hlamge
     refine hGL N t s ht hts hs lam hlam ?_ ?_
     · -- average condition: `lam ≥ lamA`.
@@ -981,8 +956,7 @@ private theorem gehring_holeFill {q A ε : ℝ} (hq : 1 < q) (hA : 0 ≤ A)
         Real.rpow_le_rpow hlamC0 hlamCge (by positivity)
       calc 5 * Real.sqrt Wmaster = (s - t) * lamC ^ (q / 2) := by
             rw [hlamCq2]; field_simp
-        _ ≤ (s - t) * lam ^ (q / 2) := by
-            apply mul_le_mul_of_nonneg_left hpowmono hst.le
+        _ ≤ (s - t) * lam ^ (q / 2) := by apply mul_le_mul_of_nonneg_left hpowmono hst.le
   -- ENNReal inequality from the THRESHOLD-SPLIT assembly.
   have hENN := gehring_assembly hq hA hεpos hεle hwmeas hbmeas x₀ R₀ hR₀ Cw Cb β hCw hCb hβ0 hβ1
     N t s ht hts hs lam₀ hlam₀0 Wlow hWlowtop hWlowbound hGLhigh
@@ -1018,14 +992,12 @@ private theorem gehring_holeFill {q A ε : ℝ} (hq : 1 < q) (hA : 0 ≤ A)
         apply ENNReal.toReal_mono hWfin16.ne
         exact lintegral_mono_set (Metric.ball_subset_ball (by linarith))
       · rw [Complex.volume_ball]
-        have hpi : (↑NNReal.pi : ℝ≥0∞).toReal = Real.pi := by
-          rw [← NNReal.coe_real_pi]; simp
+        have hpi : (↑NNReal.pi : ℝ≥0∞).toReal = Real.pi := by rw [← NNReal.coe_real_pi]; simp
         have hs0 : (0 : ℝ) ≤ s := by linarith
         rw [ENNReal.toReal_mul, ← ENNReal.ofReal_pow hs0, ENNReal.toReal_ofReal (by positivity),
           hpi]
         have h4Rs : 4 * R₀ ≤ s := by linarith only [ht, hst.le]
-        have hsq : (4 * R₀) ^ 2 ≤ s ^ 2 := by
-          apply pow_le_pow_left₀ (by positivity) h4Rs
+        have hsq : (4 * R₀) ^ 2 ≤ s ^ 2 := by apply pow_le_pow_left₀ (by positivity) h4Rs
         rw [mul_comm (s^2) Real.pi]
         exact mul_le_mul_of_nonneg_left hsq Real.pi_pos.le
     have hlamAε : lamA ^ ε = Av.toReal ^ (ε / q) := by
@@ -1036,9 +1008,8 @@ private theorem gehring_holeFill {q A ε : ℝ} (hq : 1 < q) (hA : 0 ≤ A)
       Real.rpow_le_rpow hAvnn hbase_le (by positivity)
     have hAcollar : lamA ^ ε * (s - t) ^ (2 : ℝ) ≤ Cthr := by
       rw [hlamAε, hCthrdef]
-      calc Av.toReal ^ (ε / q) * (s - t) ^ (2 : ℝ)
-          ≤ (Wmaster / (Real.pi * (4 * R₀) ^ 2) + 1) ^ (ε / q) * (s - t) ^ (2 : ℝ) :=
-            mul_le_mul_of_nonneg_right hpow_le hst2pos.le
+      calc Av.toReal ^ (ε / q) * (s - t) ^ (2 : ℝ) ≤ (Wmaster / (Real.pi * (4 * R₀) ^ 2) + 1) ^ (ε
+          / q) * (s - t) ^ (2 : ℝ) := mul_le_mul_of_nonneg_right hpow_le hst2pos.le
         _ ≤ (Wmaster / (Real.pi * (4 * R₀) ^ 2) + 1) ^ (ε / q) * (12 * R₀) ^ (2 : ℝ) := by
             apply mul_le_mul_of_nonneg_left _ (by positivity)
             exact Real.rpow_le_rpow hst.le hst12 (by norm_num)
@@ -1062,11 +1033,9 @@ private theorem gehring_holeFill {q A ε : ℝ} (hq : 1 < q) (hA : 0 ≤ A)
       · have hle2 : lamC ^ ε ≤ lamC ^ q :=
           Real.rpow_le_rpow_of_exponent_le hgt.le (le_trans hεle (le_of_lt hq))
         linarith only [hle2]
-    have hst2le : (s - t) ^ 2 ≤ (12 * R₀) ^ 2 := by
-      apply pow_le_pow_left₀ hst.le hst12
+    have hst2le : (s - t) ^ 2 ≤ (12 * R₀) ^ 2 := by apply pow_le_pow_left₀ hst.le hst12
     have hCcollar : lamC ^ ε * (s - t) ^ (2 : ℝ) ≤ Cthr1 := by
-      calc lamC ^ ε * (s - t) ^ (2 : ℝ)
-          ≤ (1 + lamC ^ q) * (s - t) ^ (2 : ℝ) :=
+      calc lamC ^ ε * (s - t) ^ (2 : ℝ) ≤ (1 + lamC ^ q) * (s - t) ^ (2 : ℝ) :=
             mul_le_mul_of_nonneg_right hlamCε_le hst2pos.le
         _ = (s - t) ^ 2 + lamC ^ q * (s - t) ^ 2 := by rw [hst2eq]; ring
         _ = (s - t) ^ 2 + 25 * Wmaster := by rw [hlamCq_mul]
@@ -1082,10 +1051,9 @@ private theorem gehring_holeFill {q A ε : ℝ} (hq : 1 < q) (hA : 0 ≤ A)
     rcases le_total (lamA ^ ε) (lamC ^ ε) with h | h
     · rw [max_eq_right h]; exact le_trans hCcollar hCthr1ge
     · rw [max_eq_left h]; exact le_trans hAcollar hCthrge
-  exact gehring_toReal_conv (κ' := Cw / ((q + ε - 1) * β ^ (q + ε - 1)))
-    (Wmaster := Wmaster) (Bmaster := Bmaster) N hκfit hκ'0
-    hεpos.le hCbβ0 hWmaster0 hst Low hLowfin (hNfin t (by linarith)) (hNfin s hs) hZbsfin hZbBm hENN
-    C₁ hC₁ge hC₁0 hLowbd
+  exact gehring_toReal_conv (κ' := Cw / ((q + ε - 1) * β ^ (q + ε - 1))) (Wmaster := Wmaster)
+    (Bmaster := Bmaster) N hκfit hκ'0 hεpos.le hCbβ0 hWmaster0 hst Low hLowfin (hNfin t (by
+    linarith)) (hNfin s hs) hZbsfin hZbBm hENN C₁ hC₁ge hC₁0 hLowbd
 
 
 private lemma gehring_ball_holeFill {q A ε : ℝ} (hq : 1 < q) (hA : 0 ≤ A)

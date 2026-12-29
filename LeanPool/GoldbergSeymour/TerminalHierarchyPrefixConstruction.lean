@@ -28,68 +28,35 @@ open scoped Sym2
 Keeping this interface separate avoids repeating its dependent hypotheses and data.
 -/
 noncomputable abbrev helperHB477.{u_1, u_2} :
-    open scoped Classical in
-      {V : Type u_1} →
-        {E : Type u_2} →
-          [ Fintype V] →
-            [ Fintype E] →
-              [ DecidableEq V] →
-                [ DecidableEq E] →
-                  (G : LooplessMultigraph V E) →
-                    (k : ℕ) →
-                      (e0 : E) →
-                        (input : PartialEdgeColoring E k) →
-                          (T : TreeSequence G e0) →
-                            (generating phi : PartialEdgeColoring E k) →
-                              (ett : ExtendedTashkinovTree G k e0 input T generating) →
-                                (base : HierarchyBase ett phi) →
-                                  (H : TashkinovHierarchy ett base) →
-                                    (B : TreeSequence G e0) →
-                                      (hAB :
-                                          TreeSequenceInitialSegment
-                                            (HierarchyStarredStage H (Fin.last H.dividerCount)) B) →
-                                        (hBT : TreeSequenceInitialSegment B T) →
-                                          (segmentTrans :
-                                              ∀ {A B C : TreeSequence G e0}
-                                                (_ : TreeSequenceInitialSegment A B)
-                                                (_ : TreeSequenceInitialSegment B C),
-                                                TreeSequenceInitialSegment A C) →
-                                            (stageSegment :
-                                                ∀ (a d : ℕ)
-                                                  (hbound : a + d ≤ H.dividerCount + (1 : ℕ)),
-                                                  TreeSequenceInitialSegment
-                                                    (H.stage
-                                                      (⟨a, by omega⟩ :
-                                                        Fin (H.dividerCount + (2 : ℕ))))
-                                                    (H.stage
-                                                      (⟨a + d, by omega⟩ :
-                                                        Fin (H.dividerCount + (2 : ℕ))))) →
+    open scoped Classical in {V : Type u_1} → {E : Type u_2} → [ Fintype V] → [ Fintype E] → [
+        DecidableEq V] → [ DecidableEq E] → (G : LooplessMultigraph V E) → (k : ℕ) → (e0 : E) →
+        (input : PartialEdgeColoring E k) → (T : TreeSequence G e0) → (generating phi :
+        PartialEdgeColoring E k) → (ett : ExtendedTashkinovTree G k e0 input T generating) → (base
+        : HierarchyBase ett phi) → (H : TashkinovHierarchy ett base) → (B : TreeSequence G e0) →
+        (hAB : TreeSequenceInitialSegment (HierarchyStarredStage H (Fin.last H.dividerCount)) B) →
+        (hBT : TreeSequenceInitialSegment B T) → (segmentTrans : ∀ {A B C : TreeSequence G e0} (_
+        : TreeSequenceInitialSegment A B) (_ : TreeSequenceInitialSegment B C),
+        TreeSequenceInitialSegment A C) → (stageSegment : ∀ (a d : ℕ) (hbound : a + d ≤
+        H.dividerCount + (1 : ℕ)), TreeSequenceInitialSegment (H.stage (⟨a, by omega⟩ : Fin
+        (H.dividerCount + (2 : ℕ)))) (H.stage (⟨a + d, by omega⟩ : Fin (H.dividerCount + (2 :
+        ℕ))))) →
                                               let lastStage : TreeSequence G e0 :=
                                                 HierarchyStarredStage H (Fin.last H.dividerCount);
-                                              (lastZero :
-                                                  H.dividerCount = (0 : ℕ) →
+                                              (lastZero : H.dividerCount = (0 : ℕ) →
                                                     lastStage = base.core) →
                                                 (lastPositive :
                                                     have lastStage : TreeSequence G e0 :=
                                                       HierarchyStarredStage H
                                                         (Fin.last H.dividerCount);
-                                                    H.dividerCount ≠ (0 : ℕ) →
-                                                      lastStage =
-                                                        H.stage
+                                                    H.dividerCount ≠ (0 : ℕ) → lastStage = H.stage
                                                           (⟨H.dividerCount, by omega⟩ :
                                                             Fin (H.dividerCount + (2 : ℕ)))) →
-                                                  (lastToB :
-                                                      TreeSequenceInitialSegment lastStage B) →
-                                                    (firstToB :
-                                                        TreeSequenceInitialSegment
-                                                          (ett.series.data.tree
-                                                            (Fin.last ett.rounds).castSucc)
-                                                          B) →
-                                                      (strictFirst :
-                                                          (ett.series.data.tree
-                                                                (Fin.last
-                                                                    ett.rounds).castSucc).length <
-                                                            B.length) →
+                                                  (lastToB : TreeSequenceInitialSegment lastStage
+                                                    B) → (firstToB : TreeSequenceInitialSegment
+                                                    (ett.series.data.tree (Fin.last
+                                                    ett.rounds).castSucc) B) → (strictFirst :
+                                                    (ett.series.data.tree (Fin.last
+                                                    ett.rounds).castSucc).length < B.length) →
                                                         let ettB :
                                                           ExtendedTashkinovTree G k e0 input B
                                                             generating :=
@@ -116,96 +83,69 @@ noncomputable abbrev helperHB477.{u_1, u_2} :
                                                           Fin (H.dividerCount + (2 : ℕ)) →
                                                             TreeSequence G e0 :=
                                                           fun (j : Fin (H.dividerCount + (2 : ℕ))) ↦
-                                                          if
-                                                              (↑j : ℕ) =
+                                                          if (↑j : ℕ) =
                                                                 H.dividerCount + (1 : ℕ) then
                                                             B
                                                           else
-                                                            H.stage
-                                                              (⟨(↑j : ℕ), by omega⟩ :
+                                                            H.stage (⟨(↑j : ℕ), by omega⟩ :
                                                                 Fin (H.dividerCount + (2 : ℕ)));
                                                         (hbStageAt :
                                                             ∀ (j : Fin (H.dividerCount + (2 : ℕ)))
                                                               (hj : (↑j : ℕ) ≤ H.dividerCount),
-                                                              hbStage j =
-                                                                H.stage
-                                                                  (⟨(↑j : ℕ), by omega⟩ :
-                                                                    Fin
+                                                              hbStage j = H.stage
+                                                                  (⟨(↑j : ℕ), by omega⟩ : Fin
                                                                       (H.dividerCount + (2 : ℕ)))) →
-                                                          (hbNested :
-                                                              ∀
-                                                                (j :
+                                                          (hbNested : ∀ (j :
                                                                   Fin (H.dividerCount + (1 : ℕ))),
-                                                                TreeSequenceInitialSegment
-                                                                  ((fun
-                                                                        (j :
-                                                                          Fin
-                                                                            (H.dividerCount +
+                                                                TreeSequenceInitialSegment ((fun
+                                                                        (j : Fin (H.dividerCount +
                                                                               (2 : ℕ))) ↦
-                                                                      if
-                                                                          (↑j : ℕ) =
+                                                                      if (↑j : ℕ) =
                                                                             H.dividerCount +
                                                                               (1 : ℕ) then
                                                                         B
                                                                       else
                                                                         H.stage
                                                                           (⟨(↑j : ℕ), by omega⟩ :
-                                                                            Fin
-                                                                              (H.dividerCount +
+                                                                            Fin (H.dividerCount +
                                                                                 (2 : ℕ))))
                                                                     j.castSucc)
-                                                                  ((fun
-                                                                        (j :
-                                                                          Fin
-                                                                            (H.dividerCount +
+                                                                  ((fun (j : Fin (H.dividerCount +
                                                                               (2 : ℕ))) ↦
-                                                                      if
-                                                                          (↑j : ℕ) =
+                                                                      if (↑j : ℕ) =
                                                                             H.dividerCount +
                                                                               (1 : ℕ) then
                                                                         B
                                                                       else
                                                                         H.stage
                                                                           (⟨(↑j : ℕ), by omega⟩ :
-                                                                            Fin
-                                                                              (H.dividerCount +
+                                                                            Fin (H.dividerCount +
                                                                                 (2 : ℕ))))
                                                                     j.succ)) →
-                                                            (hbStrict :
-                                                                ∀
-                                                                  (j :
+                                                            (hbStrict : ∀ (j :
                                                                     Fin (H.dividerCount + (1 : ℕ))),
-                                                                  ((fun
-                                                                            (j :
-                                                                              Fin
-                                                                                (H.dividerCount +
+                                                                  ((fun (j : Fin (H.dividerCount +
                                                                                   (2 : ℕ))) ↦
-                                                                          if
-                                                                              (↑j : ℕ) =
+                                                                          if (↑j : ℕ) =
                                                                                 H.dividerCount +
                                                                                   (1 : ℕ) then
                                                                             B
                                                                           else
-                                                                            H.stage
-                                                                              (⟨(↑j : ℕ), by
+                                                                            H.stage (⟨(↑j : ℕ), by
                                                                                   omega⟩ :
                                                                                 Fin
                                                                                   (H.dividerCount +
                                                                                     (2 : ℕ))))
                                                                         j.castSucc).length <
-                                                                    ((fun
-                                                                            (j :
-                                                                              Fin
+                                                                    ((fun (j : Fin
                                                                                 (H.dividerCount +
                                                                                   (2 : ℕ))) ↦
-                                                                          if
-                                                                              (↑j : ℕ) =
+                                                                          if (↑j : ℕ) =
                                                                                 H.dividerCount +
                                                                                   (1 : ℕ) then
                                                                             B
                                                                           else
-                                                                            H.stage
-                                                                              (⟨(↑j : ℕ), by
+                                                                            H.stage (⟨(↑j : ℕ), by
                                                                                   omega⟩ :
                                                                                 Fin
                                                                                   (H.dividerCount +
@@ -228,16 +168,13 @@ noncomputable abbrev helperHB477.{u_1, u_2} :
     dividerPosition := fun i => ⟨(H.dividerPosition i).val, by
       have hd := H.dividerStage i
       have hi : i.val + 1 ≤ H.dividerCount := Nat.succ_le_of_lt i.isLt
-      have hlastB : TreeSequenceInitialSegment
-          (H.stage ⟨H.dividerCount, by omega⟩) B := by
+      have hlastB : TreeSequenceInitialSegment (H.stage ⟨H.dividerCount, by omega⟩) B := by
         rw [← lastPositive (by omega)]
         exact lastToB
-      have hseg := stageSegment (i.val + 1)
-        (H.dividerCount - (i.val + 1)) (by omega)
+      have hseg := stageSegment (i.val + 1) (H.dividerCount - (i.val + 1)) (by omega)
       have heq : i.val + 1 + (H.dividerCount - (i.val + 1)) = H.dividerCount :=
         Nat.add_sub_of_le hi
-      have hseg' : TreeSequenceInitialSegment
-          (H.stage ⟨i.val + 1, by omega⟩)
+      have hseg' : TreeSequenceInitialSegment (H.stage ⟨i.val + 1, by omega⟩)
           (H.stage ⟨H.dividerCount, by omega⟩) := by
         convert hseg using 1
         · congr 1
@@ -245,8 +182,7 @@ noncomputable abbrev helperHB477.{u_1, u_2} :
           exact heq.symm
       have hp := (segmentTrans hseg' hlastB).1
       have he := congrArg TreeSequence.length hd
-      have he' : (H.stage ⟨i.val + 1, by omega⟩).length =
-          (H.dividerPosition i).val := by
+      have he' : (H.stage ⟨i.val + 1, by omega⟩).length = (H.dividerPosition i).val := by
         rw [TreeSequencePrefix] at he
         simpa using he
       exact Nat.lt_succ_of_le (by
@@ -257,8 +193,7 @@ noncomputable abbrev helperHB477.{u_1, u_2} :
     dividerStage := by
       intro i
       have hi : i.val + 1 ≤ H.dividerCount := Nat.succ_le_of_lt i.isLt
-      have he : hbStage ⟨i.val + 1, by omega⟩ =
-          H.stage ⟨i.val + 1, by omega⟩ := by
+      have he : hbStage ⟨i.val + 1, by omega⟩ = H.stage ⟨i.val + 1, by omega⟩ := by
         exact hbStageAt ⟨i.val + 1, by omega⟩ hi
       rw [he]
       have hpos :=

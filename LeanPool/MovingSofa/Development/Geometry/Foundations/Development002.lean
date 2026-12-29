@@ -7344,19 +7344,15 @@ theorem le_of_threePieceRoof {r l α β cc : ℝ} (hrl : r < l) (f : ℝ → Poi
 /-- The closed region under a strictly monotone three-piece roof whose two side segments begin
 and end on the line `y = -h` has area equal to the signed area of the four-piece loop that
 bounds it: the base segment, the two side segments and the arc. -/
-theorem area_region_under_strictMono_roof {r l h : ℝ} (hrl : r < l)
-    (c : ContinuousBVPaths r l) (f : ℝ → Point) (P Q : Point) (γ : ContinuousBVPaths 0 3)
-    (hf : ∀ (t : ℝ) (ht : t ∈ Set.Icc r l), c.val ⟨t, ht⟩ = f t)
-    (hP : P 1 = -h) (hQ : Q 1 = -h)
-    (hγ0 : ∀ s : Set.Icc (0 : ℝ) 3, (s : ℝ) ≤ 1 → γ.val s = P + (s : ℝ) • (f l - P))
-    (hγ1 : ∀ s : Set.Icc (0 : ℝ) 3, 1 ≤ (s : ℝ) → (s : ℝ) ≤ 2 →
-      γ.val s = f (l + ((s : ℝ) - 1) * (r - l)))
-    (hγ2 : ∀ s : Set.Icc (0 : ℝ) 3, 2 ≤ (s : ℝ) → γ.val s = f r + ((s : ℝ) - 2) • (Q - f r))
-    (hγmono : StrictMono fun s ↦ γ.val s 0)
-    (hγlow : ∀ s : Set.Icc (0 : ℝ) 3, -h ≤ γ.val s 1) :
-    ClassicalResults.area {p : Point | ∃ s : Set.Icc (0 : ℝ) 3,
-        p 0 = γ.val s 0 ∧ -h ≤ p 1 ∧ p 1 ≤ γ.val s 1} =
-      segmentArea Q (f r) + curveAreaFunctional c + segmentArea (f l) P + segmentArea P Q := by
+theorem area_region_under_strictMono_roof {r l h : ℝ} (hrl : r < l) (c : ContinuousBVPaths r l) (f
+    : ℝ → Point) (P Q : Point) (γ : ContinuousBVPaths 0 3) (hf : ∀ (t : ℝ) (ht : t ∈ Set.Icc r l),
+    c.val ⟨t, ht⟩ = f t) (hP : P 1 = -h) (hQ : Q 1 = -h) (hγ0 : ∀ s : Set.Icc (0 : ℝ) 3, (s : ℝ) ≤
+    1 → γ.val s = P + (s : ℝ) • (f l - P)) (hγ1 : ∀ s : Set.Icc (0 : ℝ) 3, 1 ≤ (s : ℝ) → (s : ℝ) ≤
+    2 → γ.val s = f (l + ((s : ℝ) - 1) * (r - l))) (hγ2 : ∀ s : Set.Icc (0 : ℝ) 3, 2 ≤ (s : ℝ) →
+    γ.val s = f r + ((s : ℝ) - 2) • (Q - f r)) (hγmono : StrictMono fun s ↦ γ.val s 0) (hγlow : ∀
+    s : Set.Icc (0 : ℝ) 3, -h ≤ γ.val s 1) : ClassicalResults.area {p : Point | ∃ s : Set.Icc (0 :
+    ℝ) 3, p 0 = γ.val s 0 ∧ -h ≤ p 1 ∧ p 1 ≤ γ.val s 1} = segmentArea Q (f r) +
+    curveAreaFunctional c + segmentArea (f l) P + segmentArea P Q := by
   have h03 : (0 : ℝ) < 3 := by norm_num
   have h02 : (0 : ℝ) ≤ 2 := by norm_num
   have hadd : ∀ (x y : Point) (i : Fin 2), (x + y) i = x i + y i := fun _ _ _ ↦ by simp
@@ -7393,9 +7389,8 @@ theorem area_region_under_strictMono_roof {r l h : ℝ} (hrl : r < l)
     rw [hγ'coord, hv1]
     linarith only [hγlow s]
   -- the region is the roof region of the shifted path, translated back down
-  have hregion : {p : Point | ∃ s : Set.Icc (0 : ℝ) 3,
-        p 0 = γ.val s 0 ∧ -h ≤ p 1 ∧ p 1 ≤ γ.val s 1} =
-      (fun q : Point ↦ q + v) ⁻¹' monotoneRoofRegion h03 γ' := by
+  have hregion : {p : Point | ∃ s : Set.Icc (0 : ℝ) 3, p 0 = γ.val s 0 ∧ -h ≤ p 1 ∧ p 1 ≤ γ.val s
+      1} = (fun q : Point ↦ q + v) ⁻¹' monotoneRoofRegion h03 γ' := by
     rw [monotoneRoofRegion_eq_param h03 γ' hγ'mono]
     ext p
     simp only [Set.mem_preimage, Set.mem_ofPred_eq, hadd, hγ'coord, hv0, hv1, add_zero]
@@ -7539,8 +7534,7 @@ theorem area_region_under_strictMono_roof {r l h : ℝ} (hrl : r < l)
     funext t
     have ht0 : (1 : ℝ) ≤ (t : ℝ) := t.property.1
     have ht1 : (t : ℝ) ≤ 2 := t.property.2
-    rw [hres e3 e4 hle34 t ⟨(t : ℝ), by linarith, by linarith⟩ rfl,
-      hloopHigh _ ht0]
+    rw [hres e3 e4 hle34 t ⟨(t : ℝ), by linarith, by linarith⟩ rfl, hloopHigh _ ht0]
     change _ = Path.segment (P + v) (Q + v) (φ₄ t)
     rw [segment_eq_add_smul, hφ₄v t,
       show (0 : ℝ) + ((t : ℝ) - ((e3 : ℝ))) / (((e4 : ℝ)) - ((e3 : ℝ))) * (1 - 0) =

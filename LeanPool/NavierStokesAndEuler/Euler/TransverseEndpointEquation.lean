@@ -315,7 +315,7 @@ theorem coordinateVelocity_eq_forward (hTpos : 0 < T)
   rw [map_zero]
   apply evolution.solution_unique 0 _ (coordinateVelocityPath T hT Q Q₁ c hc hQ H u) _ rfl t
   intro s
-  simpa only [ContinuousMap.zero_apply, add_zero] using
+  simpa only [zero_apply, add_zero] using
     coordinateVelocityPath_hasDerivWithinAt_generator T hT Q Q₁ Q₂ c hc hQ H
       hTpos hd hd₁ hframe u hweak huRange s
 

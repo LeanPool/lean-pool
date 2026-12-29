@@ -260,8 +260,7 @@ private theorem helper_havoid_126.{u_1, u_2} :
       (p : (TwoColorIncidenceGraph G phi (↑d : Fin k) beta).Walk (Sum.inl v) (Sum.inl z)),
     beta ∈ MissingColors G phi v →
     let X : Finset V := TreeSequenceVertexSet T;
-    let U : Finset V :=
-      {C.blockVertex (D.gammaIndex d) (0 : Fin (2 : ℕ)),
+    let U : Finset V := {C.blockVertex (D.gammaIndex d) (0 : Fin (2 : ℕ)),
         C.blockVertex (D.gammaIndex d) (1 : Fin (2 : ℕ))};
     let Z : Finset V := X \ U;
     let _ : SimpleGraph (V ⊕ E) := TwoColorIncidenceGraph G phi (↑d : Fin k) beta;
@@ -270,28 +269,23 @@ private theorem helper_havoid_126.{u_1, u_2} :
     ColoredVertexSetClosed G phi X →
     (∀ (j : Fin (2 : ℕ)), C.blockVertex (D.gammaIndex d) j ∈ X) →
     (∀ (j : Fin (2 : ℕ)), C.blockVertex (D.gammaIndex d) j ∈ U) →
-    (∀ (f : E),
-        phi f = some beta →
-          ∀ (j : Fin (2 : ℕ)),
+    (∀ (f : E), phi f = some beta → ∀ (j : Fin (2 : ℕ)),
             Incident G (C.blockVertex (D.gammaIndex d) j) f → ∀ w ∈ Z, ¬Incident G w f) →
     ∀ (h : E) (i0 i1 i2 i3 i4 qv qf : Fin (p.length + (1 : ℕ))),
     (↑i1 : ℕ) = (↑i0 : ℕ) + (1 : ℕ) →
     (↑i2 : ℕ) = (↑i1 : ℕ) + (1 : ℕ) →
     (↑i3 : ℕ) = (↑i2 : ℕ) + (1 : ℕ) →
     (↑i4 : ℕ) = (↑i3 : ℕ) + (1 : ℕ) →
-    p.getVert (↑i0 : ℕ) = Sum.inr R.f1 ∧
-          p.getVert (↑i1 : ℕ) = Sum.inl R.u1 ∧
+    p.getVert (↑i0 : ℕ) = Sum.inr R.f1 ∧ p.getVert (↑i1 : ℕ) = Sum.inl R.u1 ∧
             p.getVert (↑i2 : ℕ) = Sum.inr h ∧
               p.getVert (↑i3 : ℕ) = Sum.inl R.u2 ∧ p.getVert (↑i4 : ℕ) = Sum.inr R.f2 ∨
-        p.getVert (↑i0 : ℕ) = Sum.inr R.f2 ∧
-          p.getVert (↑i1 : ℕ) = Sum.inl R.u2 ∧
+        p.getVert (↑i0 : ℕ) = Sum.inr R.f2 ∧ p.getVert (↑i1 : ℕ) = Sum.inl R.u2 ∧
             p.getVert (↑i2 : ℕ) = Sum.inr h ∧
               p.getVert (↑i3 : ℕ) = Sum.inl R.u1 ∧ p.getVert (↑i4 : ℕ) = Sum.inr R.f1 →
     (↑i4 : ℕ) < (↑qv : ℕ) →
     (↑qf : ℕ) = (↑qv : ℕ) + (1 : ℕ) →
     p.getVert (↑qf : ℕ) = Sum.inr (D.f0 d) →
-    (∀ (r : Fin (p.length + (1 : ℕ))),
-        (↑qv : ℕ) < (↑r : ℕ) →
+    (∀ (r : Fin (p.length + (1 : ℕ))), (↑qv : ℕ) < (↑r : ℕ) →
           ∀ (w : V), p.getVert (↑r : ℕ) = Sum.inl w → w ∉ TreeSequenceVertexSet T) →
     p.IsPath →
     (∀ (r : Fin (p.length + (1 : ℕ))), (↑r : ℕ) ≤ p.length) →
@@ -301,12 +295,10 @@ private theorem helper_havoid_126.{u_1, u_2} :
   intro V E _ _ _ _ G k e0 phi T C D d R beta v z p hbeta X U Z H hvZ hvX hclosed hblockX hblockU
       no_beta_cross h i0 i1 i2 i3 i4 qv qf hi01 hi12 hi23 hi34 horient hi4qv hqfv hqfNode hafter
       hpath fin_le j hjSupport
-  let blockIndices : Finset (Fin (p.length + 1)) :=
-    Finset.univ.filter fun r => ∃ a : Fin 2,
+  let blockIndices : Finset (Fin (p.length + 1)) := Finset.univ.filter fun r => ∃ a : Fin 2,
       p.getVert r.val = Sum.inl (C.blockVertex (D.gammaIndex d) a)
   have hblockIndices : blockIndices.Nonempty := by
-    obtain ⟨n, hn, hnle⟩ :=
-      SimpleGraph.Walk.mem_support_iff_exists_getVert.mp hjSupport
+    obtain ⟨n, hn, hnle⟩ := SimpleGraph.Walk.mem_support_iff_exists_getVert.mp hjSupport
     refine ⟨⟨n, by omega⟩, ?_⟩
     simp only [blockIndices, Finset.mem_filter, Finset.mem_univ, true_and]
     exact ⟨j, hn⟩
@@ -314,8 +306,7 @@ private theorem helper_havoid_126.{u_1, u_2} :
   have htMem : t ∈ blockIndices := Finset.min'_mem blockIndices hblockIndices
   obtain ⟨jt, htNode⟩ : ∃ a : Fin 2,
       p.getVert t.val = Sum.inl (C.blockVertex (D.gammaIndex d) a) := by
-    simpa only [blockIndices, Finset.mem_filter, Finset.mem_univ, true_and]
-      using htMem
+    simpa only [blockIndices, Finset.mem_filter, Finset.mem_univ, true_and] using htMem
   have htMinimal : ∀ r : Fin (p.length + 1), r ∈ blockIndices → t.val ≤ r.val := by
     intro r hr
     exact_mod_cast Finset.min'_le blockIndices r hr

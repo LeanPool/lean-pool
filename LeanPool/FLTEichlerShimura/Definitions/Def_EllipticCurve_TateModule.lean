@@ -98,7 +98,8 @@ namespace TateModule
 
 variable {p : ℕ} {M : Type} [AddCommGroup M]
 
-theorem torsion (x : TateModule p M) (n : ℕ) : ((p ^ n : ℕ) : ℤ) • (x : ℕ → M) n = 0 := (x.property n).1
+theorem torsion (x : TateModule p M) (n : ℕ) : ((p ^ n : ℕ) : ℤ) • (x : ℕ → M) n = 0 :=
+    (x.property n).1
 
 theorem compat (x : TateModule p M) (n : ℕ) : ((p : ℕ) : ℤ) • (x : ℕ → M) (n + 1) = (x : ℕ → M) n :=
   (x.property n).2
