@@ -3,8 +3,9 @@ name: Lean Action CI
 # The build runs in one of three modes, decided per run by a cheap `plan` job
 # (scripts/ci/plan-build-shards.py) from the diff and the cache state:
 #
-# - `skip`: an exact README-only change. It still reports the
-#   protected `Build project` check without spending hours rebuilding Lean.
+# - `skip`: a change that no step below reads, such as documentation, another
+#   workflow or the review tooling. It still reports the protected
+#   `Build project` check, in the two minutes that planning takes.
 # - `single`: the classic one-job pipeline. This is the fast path for the
 #   common case — a PR that adds or edits a project or three.
 # - `rebase`: reuse an earlier green PR build after the automatic merge of
@@ -58,7 +59,6 @@ on:
       - 'scripts/nolints-style.txt'
       - 'scripts/nolints.json'
       - 'scripts/ci/**'
-      - '.github/CODE_QUALITY.md'
       - '.github/workflows/lean_action_ci.yml'
   pull_request:
     branches:
@@ -128,6 +128,11 @@ jobs:
         uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff
         with:
           enable-cache: true
+          # The default patterns search the whole checkout, which takes three
+          # minutes once the pool build is restored. These are what they find.
+          cache-dependency-glob: |
+            python/pyproject.toml
+            python/uv.lock
 
       - name: Validate project formalization metadata
         run: >-
@@ -207,8 +212,14 @@ jobs:
           esac
           echo "diff_base=$diff_base" >> "$GITHUB_OUTPUT"
           minimal_build=false
-          if [ "$EVENT_NAME" = pull_request ] && grep -Eq '^(python/lean_pool/(exposition/|ci_artifacts.py$)|scripts/exposition/|.github/workflows/exposition-verify.yml$)' "$changed_files"; then
-            minimal_build=true
+          if [ "$EVENT_NAME" = pull_request ]; then
+            # Match Exposition Verify's event-base comparison. Its base can
+            # trail the tested merge commit's first parent.
+            exposition_files="$RUNNER_TEMP/exposition-changed-files.txt"
+            git diff --name-only "$BASE_SHA"...HEAD > "$exposition_files"
+            if grep -Eq '^(python/lean_pool/(exposition/|ci_artifacts.py$)|scripts/exposition/|.github/workflows/exposition-verify.yml$)' "$changed_files" "$exposition_files"; then
+              minimal_build=true
+            fi
           fi
           echo "minimal_build=$minimal_build" >> "$GITHUB_OUTPUT"
           dependency_tests=true
@@ -223,8 +234,9 @@ jobs:
           cold=false
           if [ -z "$CACHE_MATCHED" ]; then cold=true; fi
           plan=$(CHANGED_FILES_PATH="$changed_files" DIFF_AVAILABLE="$diff_available" \
-                 COLD="$cold" FORCE_FULL="$FORCE_FULL" \
+                 COLD="$cold" FORCE_FULL="$FORCE_FULL" MINIMAL_BUILD="$minimal_build" \
                  python3 scripts/ci/plan-build-shards.py)
+          planned_mode=$(echo "$plan" | python3 -c 'import json,sys; print(json.load(sys.stdin)["mode"])')
           # Main cannot read merge-queue caches, so after a toolchain bump it
           # would rebuild the whole pool again; restore the queue's build instead.
           queue_build=false
@@ -237,7 +249,7 @@ jobs:
           echo "queue_build=$queue_build" >> "$GITHUB_OUTPUT"
           reuse_run_id=""
           previous_head=""
-          if [ "$EVENT_NAME" = "pull_request" ] && [ "$FORCE_FULL" != "true" ] && [ "$minimal_build" != true ]; then
+          if [ "$EVENT_NAME" = "pull_request" ] && [ "$FORCE_FULL" != "true" ] && [ "$minimal_build" != true ] && [ "$planned_mode" != skip ]; then
             reuse=$(PYTHONPATH=python uv run --project python --locked python -m lean_pool.rebase_fastpath decide \
               --repository "$REPOSITORY" --number "$PR_NUMBER" \
               --head "$PR_HEAD" --base "$BASE_SHA")
@@ -306,6 +318,11 @@ jobs:
         uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff
         with:
           enable-cache: true
+          # The default patterns search the whole checkout, which takes three
+          # minutes once the pool build is restored. These are what they find.
+          cache-dependency-glob: |
+            python/pyproject.toml
+            python/uv.lock
 
       - name: Check compiled artifact dependency tracking with pinned Lean
         if: needs.plan.outputs.dependency_tests == 'true'
@@ -697,6 +714,11 @@ jobs:
         uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff
         with:
           enable-cache: true
+          # The default patterns search the whole checkout, which takes three
+          # minutes once the pool build is restored. These are what they find.
+          cache-dependency-glob: |
+            python/pyproject.toml
+            python/uv.lock
 
       - name: Reuse compiled files from this PR's successful runs
         if: github.event_name == 'pull_request' && steps.cache.outputs.cache-hit != 'true'
@@ -875,6 +897,11 @@ jobs:
         uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff
         with:
           enable-cache: true
+          # The default patterns search the whole checkout, which takes three
+          # minutes once the pool build is restored. These are what they find.
+          cache-dependency-glob: |
+            python/pyproject.toml
+            python/uv.lock
 
       - name: Check compiled artifact dependency tracking with pinned Lean
         if: needs.plan.outputs.dependency_tests == 'true'
@@ -1245,6 +1272,11 @@ jobs:
         uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff
         with:
           enable-cache: true
+          # The default patterns search the whole checkout, which takes three
+          # minutes once the pool build is restored. These are what they find.
+          cache-dependency-glob: |
+            python/pyproject.toml
+            python/uv.lock
 
       - name: Reuse newly merged projects while the main cache warms
         if: steps.main-build.outputs.cache-hit != 'true'

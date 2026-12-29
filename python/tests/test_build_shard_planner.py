@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import runpy
 from pathlib import Path
 
@@ -154,7 +155,14 @@ def _plan(
 ) -> dict:
     """Run the planner's entry point against the repository tree."""
     monkeypatch.chdir(ROOT)
-    for name in ("COLD", "FORCE_FULL", "DIFF_AVAILABLE", "CHANGED_FILES_PATH"):
+    for name in (
+        "COLD",
+        "FORCE_FULL",
+        "DIFF_AVAILABLE",
+        "CHANGED_FILES_PATH",
+        "EVENT_NAME",
+        "MINIMAL_BUILD",
+    ):
         monkeypatch.delenv(name, raising=False)
     for name, value in environment.items():
         monkeypatch.setenv(name, value)
@@ -285,6 +293,163 @@ def test_formalization_metadata_does_not_add_dirty_projects(
         for shard in mixed["matrix"]["include"]
         for project in shard["projects"].split()
     ) == sorted(largest)
+
+
+# The files of PR 1741, whose Lean job took 40 minutes to check nothing.
+REVIEW_TOOLING_CHANGE = [
+    ".github/CODE_QUALITY.md",
+    ".github/review-rubrics/significance.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "CONTRIBUTING.md",
+    "python/lean_pool/queue_guard.py",
+    "python/lean_pool/review.py",
+    "python/tests/test_queue_guard.py",
+    "python/tests/test_review.py",
+]
+
+
+@pytest.mark.parametrize(
+    ("environment", "mode"),
+    [
+        ({"EVENT_NAME": "pull_request"}, "skip"),
+        ({"EVENT_NAME": "pull_request", "COLD": "true"}, "skip"),
+        ({"EVENT_NAME": "merge_group"}, "skip"),
+        ({"EVENT_NAME": "merge_group", "COLD": "true"}, "sharded"),
+        ({"EVENT_NAME": "push"}, "single"),
+        ({}, "single"),
+        ({"EVENT_NAME": "pull_request", "MINIMAL_BUILD": "true"}, "single"),
+        ({"EVENT_NAME": "pull_request", "FORCE_FULL": "true"}, "sharded"),
+        ({"EVENT_NAME": "pull_request", "DIFF_AVAILABLE": "false"}, "sharded"),
+    ],
+)
+def test_change_without_lean_inputs_skips_only_when_no_build_is_needed(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    tmp_path: Path,
+    environment: dict[str, str],
+    mode: str,
+) -> None:
+    """Main, a cold queue group and Exposition Verify still need the build."""
+    environment["CHANGED_FILES_PATH"] = str(tmp_path / "changed.txt")
+    plan = _plan(monkeypatch, capsys, REVIEW_TOOLING_CHANGE, **environment)
+    assert plan["mode"] == mode
+
+
+@pytest.mark.parametrize(
+    ("environment", "mode"),
+    [
+        ({"EVENT_NAME": "merge_group", "COLD": "true"}, "sharded"),
+        ({"EVENT_NAME": "merge_group"}, "skip"),
+        ({"EVENT_NAME": "pull_request", "MINIMAL_BUILD": "true"}, "single"),
+    ],
+)
+def test_required_build_guard_precedes_readme_shortcut(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    tmp_path: Path,
+    environment: dict[str, str],
+    mode: str,
+) -> None:
+    """A README-only change still produces an artifact when another job needs it."""
+    plan = _plan(
+        monkeypatch,
+        capsys,
+        ["README.md"],
+        CHANGED_FILES_PATH=str(tmp_path / "changed.txt"),
+        **environment,
+    )
+    assert plan["mode"] == mode
+
+
+def test_dynamic_python_dependency_is_a_build_input(tmp_path: Path) -> None:
+    """A relative dynamic import cannot make a changed helper skippable."""
+    package = tmp_path / "python/lean_pool"
+    package.mkdir(parents=True)
+    workflow = tmp_path / PLANNER["LEAN_WORKFLOW"]
+    workflow.parent.mkdir(parents=True)
+    workflow.write_text("run: python -m lean_pool.entry\n")
+    (package / "entry.py").write_text(
+        "from importlib import import_module\nimport_module('.helper', __package__)\n"
+    )
+    (package / "helper.py").touch()
+    reached = PLANNER["lean_job_python"](tmp_path)
+    helper = "python/lean_pool/helper.py"
+    assert PLANNER["is_lean_input"](helper, reached)
+    for path in PLANNER["REVIEW_ONLY_PYTHON"]:
+        assert PLANNER["is_lean_input"](path, reached)
+
+
+def test_one_lean_input_among_skippable_files_builds(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    tmp_path: Path,
+) -> None:
+    """Unknown, deleted and quoted paths count as inputs along with known ones."""
+    listing = str(tmp_path / "changed.txt")
+    for path in (
+        "LeanPool/CramerWold.lean",
+        "LeanPool/projects/new-project.yaml",
+        "LICENSE",
+        "docbuild/lakefile.toml",
+        ".github/actions/install-lean/action.yml",
+        "python/tests/conftest.py",
+        "python/lean_pool/schemas/formalization-v0.4.schema.json",
+        "scripts/ci/deleted-helper.py",
+        "a-new-directory/notes.md",
+        '"caf\\303\\251.md"',
+    ):
+        plan = _plan(
+            monkeypatch,
+            capsys,
+            [*REVIEW_TOOLING_CHANGE, path],
+            CHANGED_FILES_PATH=listing,
+            EVENT_NAME="pull_request",
+        )
+        assert plan["mode"] != "skip", path
+
+
+def test_receipt_and_build_inputs_are_never_skippable() -> None:
+    """The skip rule agrees with every other list of Lean inputs."""
+    python = PLANNER["lean_job_python"]()
+    for path in PLANNER["GLOBAL_BUILD_INPUTS"] | set(GLOBAL_INPUTS):
+        assert PLANNER["is_lean_input"](path, python), path
+
+
+def test_every_module_the_lean_workflow_runs_is_an_input() -> None:
+    """Commands in the workflow, and what they import, are found in its text."""
+    python = PLANNER["lean_job_python"]()
+    workflow = (ROOT / PLANNER["LEAN_WORKFLOW"]).read_text()
+    commands = set(re.findall(r"-m lean_pool\.(\w+)", workflow))
+    assert {"quality", "challenges", "ci_cache"} <= commands
+    for name in commands:
+        assert f"python/lean_pool/{name}.py" in python
+    # Reached only through imports, at the top of a file and inside a function.
+    assert "python/lean_pool/registry.py" in python
+    assert "python/lean_pool/exposition/source_text.py" in python
+
+
+def test_imports_are_followed_in_every_spelling(tmp_path: Path) -> None:
+    """Relative, nested, plain and subprocess uses of a module all count."""
+    package = tmp_path / "python/lean_pool"
+    (package / "nested").mkdir(parents=True)
+    workflow = tmp_path / PLANNER["LEAN_WORKFLOW"]
+    workflow.parent.mkdir(parents=True)
+    workflow.write_text("run: python -m lean_pool.entry\n")
+    (package / "entry.py").write_text(
+        "import lean_pool.plain\n"
+        "from lean_pool import listed as renamed\n"
+        "def later():\n"
+        "    from .nested import deep\n"
+        "    run(['python', '-m', 'lean_pool.command'])\n"
+    )
+    (package / "nested/deep.py").write_text("from ..parent import value\n")
+    (package / "unrelated.py").write_text("import lean_pool.entry\n")
+    reached = PLANNER["lean_job_python"](tmp_path)
+    for name in ("entry", "plain", "listed", "nested/deep", "command", "parent"):
+        assert f"python/lean_pool/{name}.py" in reached, name
+    assert "python/lean_pool/nested/__init__.py" in reached
+    assert "python/lean_pool/unrelated.py" not in reached
 
 
 def test_checked_in_costs_are_well_formed() -> None:
