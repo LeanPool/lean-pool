@@ -291,7 +291,7 @@ theorem exists_isolating_nhds_periodSubgroup (hg : 1 ≤ genus X) (hupgrade : Di
       : (Fin (genus X) → ℂ) →ₗ[ℂ] (Fin (genus X) → ℂ)) ≠ 0
     have hcoe : ((Matrix.mulVecLin A).toContinuousLinearMap
         : (Fin (genus X) → ℂ) →ₗ[ℂ] (Fin (genus X) → ℂ)) = Matrix.mulVecLin A := rfl
-    rw [hcoe, ← Matrix.toLin'_apply', LinearMap.det_toLin']
+    rw [hcoe, Matrix.det_mulVecLin]
     exact hAdet
   set Aequiv := ((Matrix.mulVecLin A).toContinuousLinearMap
     : (Fin (genus X) → ℂ) →L[ℂ] (Fin (genus X) → ℂ)).toContinuousLinearEquivOfDetNeZero hACLMdet
