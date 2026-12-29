@@ -139,7 +139,7 @@ theorem exists_uniform_native_degree_approximations
     calc
       ∏ d : Fin s, (n d : ℝ) ≤ ∏ _d : Fin s, Real.exp (nativeDependentDenominatorBudget s P) :=
         Finset.prod_le_prod₀ (fun _ _ => Nat.cast_nonneg _) (fun d _ => hnB d)
-      _ = _ := by rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin, ← Real.exp_nat_mul]
+      _ = _ := by rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin, ← Real.exp_natCast_mul]
   have hdvd (d : Fin s) : n d ∣ n₀ := Finset.dvd_prod_of_mem n (Finset.mem_univ d)
   let d₀ : Fin s := ⟨0, by omega⟩
   refine ⟨m, hm, f, hf, n₀, hn₀, hn₀B, (hln d₀).trans (hdvd d₀), ?_⟩

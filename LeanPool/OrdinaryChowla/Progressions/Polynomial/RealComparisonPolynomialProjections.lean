@@ -34,7 +34,7 @@ noncomputable def realComparisonLog (p : F.realification.adaptedLieSubalgebra) :
 theorem realComparisonLog_coefficient (p : F.realification.adaptedLieSubalgebra) (a : σ →₀ ℕ) :
     coefficients (F.realComparisonLog π p) a = F.realComparisonCoefficient π p a := by
   classical
-  simp only [realComparisonLog, map_sum, Finsupp.finsetSum_apply]
+  simp only [realComparisonLog, map_sum, sum_apply]
   rw [Finset.sum_eq_single a]
   · rw [coefficients_monomial, Finsupp.single_eq_same]
   · intro b _ hba

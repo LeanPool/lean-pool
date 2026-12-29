@@ -108,19 +108,19 @@ noncomputable def realificationLinearEquiv :
     change coefficients (f ⊗ₜ[ℚ] (a ⊗ₜ[ℚ] v)) α = _
     rw [coefficients_tmul, coefficients_tmul, TensorProduct.tmul_smul]
   | add p q hp hq =>
-    simp only [TensorProduct.tmul_add, map_add, Finsupp.add_apply, hp, hq]
+    simp only [TensorProduct.tmul_add, map_add, add_apply, hp, hq]
 
 theorem realificationLinearEquiv_eq_zero_iff
     (x : ℝ ⊗[ℚ] VectorPolynomial σ ℚ V) :
     x = 0 ↔ ∀ α, coefficients (realificationLinearEquiv x) α = 0 := by
   constructor
   · rintro rfl α
-    simp only [map_zero, Finsupp.zero_apply]
+    simp only [map_zero, zero_apply]
   · intro hx
     apply realificationLinearEquiv.injective
     apply coefficients.injective
     ext α
-    simpa only [map_zero, Finsupp.zero_apply] using hx α
+    simpa only [map_zero, zero_apply] using hx α
 
 end Linear
 
@@ -177,7 +177,7 @@ noncomputable def realificationLieEquiv :
     rw [realificationLieEquiv_tmul_tmul, coefficients_tmul, coefficients_tmul,
       TensorProduct.tmul_smul]
   | add p q hp hq =>
-    simp only [TensorProduct.tmul_add, map_add, Finsupp.add_apply, hp, hq]
+    simp only [TensorProduct.tmul_add, map_add, add_apply, hp, hq]
 
 end Erdos3.VectorPolynomial
 
@@ -235,7 +235,7 @@ theorem coefficients_realification_smul (a : ℝ)
     rw [TensorProduct.smul_tmul', coefficients_realificationLinearEquiv_tmul,
       coefficients_realificationLinearEquiv_tmul, TensorProduct.smul_tmul']
   | add x y hx hy =>
-    simp only [smul_add, map_add, Finsupp.add_apply, hx, hy]
+    simp only [smul_add, map_add, add_apply, hx, hy]
 
 @[simp] theorem coefficients_smul_real (a : ℝ)
     (P : VectorPolynomial σ ℚ (ℝ ⊗[ℚ] V)) (α : σ →₀ ℕ) :
@@ -248,7 +248,7 @@ theorem coefficients_realification_smul (a : ℝ)
 noncomputable def realCoefficient (α : σ →₀ ℕ) :
     VectorPolynomial σ ℚ (ℝ ⊗[ℚ] V) →ₗ[ℝ] ℝ ⊗[ℚ] V where
   toFun P := coefficients P α
-  map_add' P Q := by simp only [map_add, Finsupp.add_apply]
+  map_add' P Q := by simp only [map_add, add_apply]
   map_smul' a P := coefficients_smul_real a P α
 
 @[simp] theorem realCoefficient_apply (α : σ →₀ ℕ)
@@ -335,8 +335,8 @@ theorem ofSupportedCoordinates_single {σ ι R S V : Type*}
   apply Finsupp.ext
   rintro ⟨α, i⟩
   rw [mixedCoordinates_apply, coefficients_monomial]
-  by_cases hα : z.val.1 = α <;> by_cases hi : z.val.2 = i <;>
-    simp [Finsupp.single_apply, Prod.ext_iff, hα, hi]
+  by_cases hα : α = z.val.1 <;> by_cases hi : i = z.val.2 <;>
+    simp [Prod.ext_iff, hα, hi]
 
 end VectorPolynomial
 
@@ -359,7 +359,7 @@ noncomputable def gradedSymbolPolynomial :
     (F.associatedGradedBasis b ω hlayers).repr
       (coefficients (F.gradedSymbolPolynomial b ω hlayers w x) z.val.1) z.val.2 =
       (F.polynomialSymbolBasis b ω hlayers w).repr x z := by
-  dsimp only [gradedSymbolPolynomial, LinearMap.comp_apply, LinearEquiv.coe_coe]
+  dsimp only [gradedSymbolPolynomial, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   generalize (F.polynomialSymbolBasis b ω hlayers w).repr x = c
   have h := ofSupportedCoordinates_apply (R := ℚ) (F.associatedGradedBasis b ω hlayers)
     {z : (σ →₀ ℕ) × ι | Finsupp.weight w z.1 = ω z.2}
@@ -370,7 +370,7 @@ theorem gradedSymbolPolynomial_coefficient_of_ne (x : F.PolynomialSymbol w)
     (α : σ →₀ ℕ) (i : ι) (h : Finsupp.weight w α ≠ ω i) :
     (F.associatedGradedBasis b ω hlayers).repr
       (coefficients (F.gradedSymbolPolynomial b ω hlayers w x) α) i = 0 := by
-  dsimp only [gradedSymbolPolynomial, LinearMap.comp_apply, LinearEquiv.coe_coe]
+  dsimp only [gradedSymbolPolynomial, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   generalize (F.polynomialSymbolBasis b ω hlayers w).repr x = c
   have hh := ofSupportedCoordinates_apply_of_not_mem (R := ℚ) (F.associatedGradedBasis b ω hlayers)
     {z : (σ →₀ ℕ) × ι | Finsupp.weight w z.1 = ω z.2}
@@ -380,7 +380,8 @@ theorem gradedSymbolPolynomial_coefficient_of_ne (x : F.PolynomialSymbol w)
 theorem gradedSymbolPolynomial_basis (z : SymbolBasisIndex w ω) :
     F.gradedSymbolPolynomial b ω hlayers w (F.polynomialSymbolBasis b ω hlayers w z) =
       monomial z.val.1 (F.associatedGradedBasis b ω hlayers z.val.2) := by
-  simp only [gradedSymbolPolynomial, LinearMap.comp_apply, LinearEquiv.coe_coe, Basis.repr_self]
+  simp only [gradedSymbolPolynomial, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+      Basis.repr_self]
   have h := ofSupportedCoordinates_single (R := ℚ) (F.associatedGradedBasis b ω hlayers)
     {z : (σ →₀ ℕ) × ι | Finsupp.weight w z.1 = ω z.2} z (1 : ℚ)
   simpa only [one_smul] using h
@@ -420,7 +421,7 @@ theorem gradedSymbolPolynomial_lie_basis (u v : SymbolBasisIndex w ω) :
         simpa only [map_add, u.property, v.property] using hd
       rw [ite_eq_right hgrade]
       exact F.gradedSymbolPolynomial_coefficient_of_ne b ω hlayers w _ _ _ hd
-  · rw [Finsupp.single_eq_of_ne (Ne.symm hα), map_zero, Finsupp.zero_apply]
+  · rw [Finsupp.single_eq_of_ne (Ne.symm hα), map_zero, zero_apply]
     by_cases hd : Finsupp.weight w α = ω i
     · have hc := F.gradedSymbolPolynomial_coefficient b ω hlayers w
         ⁅F.polynomialSymbolBasis b ω hlayers w u, F.polynomialSymbolBasis b ω hlayers w v⁆
@@ -484,7 +485,7 @@ theorem realGradedSymbolPolynomial_coordinate (x : F.RealPolynomialSymbol w)
   | tmul a x =>
     rw [F.realGradedSymbolPolynomial_coefficient_tmul, Basis.baseChange_repr_tmul,
       F.gradedSymbolPolynomial_coefficient, Basis.baseChange_repr_tmul]
-  | add x y hx hy => simp only [map_add, Finsupp.add_apply, hx, hy]
+  | add x y hx hy => simp only [map_add, add_apply, hx, hy]
 
 theorem realGradedSymbolPolynomial_coordinate_of_ne (x : F.RealPolynomialSymbol w)
     (α : σ →₀ ℕ) (i : ι) (h : Finsupp.weight w α ≠ ω i) :
@@ -494,7 +495,7 @@ theorem realGradedSymbolPolynomial_coordinate_of_ne (x : F.RealPolynomialSymbol 
   | tmul a x =>
     rw [F.realGradedSymbolPolynomial_coefficient_tmul, Basis.baseChange_repr_tmul,
       F.gradedSymbolPolynomial_coefficient_of_ne b ω hlayers w x α i h, zero_smul]
-  | add x y hx hy => simp only [map_add, Finsupp.add_apply, hx, hy, add_zero]
+  | add x y hx hy => simp only [map_add, add_apply, hx, hy, add_zero]
 
 theorem realGradedSymbolPolynomial_injective :
     Function.Injective (F.realGradedSymbolPolynomial b ω hlayers w) := by
@@ -513,7 +514,7 @@ theorem realGradedSymbolPolynomial_map_coefficient {W : Type*} [AddCommGroup W] 
     rw [LinearMap.baseChange_tmul, coefficients_realificationLinearEquiv_tmul,
       LinearMap.comp_apply, coefficients_map, F.realGradedSymbolPolynomial_coefficient_tmul,
       LinearMap.baseChange_tmul]
-  | add x y hx hy => simp only [map_add, Finsupp.add_apply, hx, hy]
+  | add x y hx hy => simp only [map_add, add_apply, hx, hy]
 
 end Erdos3.NilpotentLieFiltration
 

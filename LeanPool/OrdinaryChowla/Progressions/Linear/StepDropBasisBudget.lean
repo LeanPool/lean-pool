@@ -28,7 +28,7 @@ theorem stepDropBracketHeight_le_exp (n H : ℕ) {p : ℝ} (hp : 0 ≤ p)
     rw [show 2 * p = p + p by ring, Real.exp_add]
     exact mul_le_mul hH hH (Nat.cast_nonneg _) (Real.exp_nonneg _)
   have hpow := pow_le_pow_left₀ (mul_nonneg (Nat.cast_nonneg H) (Nat.cast_nonneg H)) hh (n ^ 2)
-  rw [← Real.exp_nat_mul] at hpow
+  rw [← Real.exp_natCast_mul] at hpow
   have hinner : (((n ^ 2 + 1) * (H * H) ^ (n ^ 2)) * H : ℕ) ≤
       Real.exp ((n : ℝ) ^ 2 + n ^ 2 * (2 * p) + p) := by
     push_cast
@@ -38,7 +38,7 @@ theorem stepDropBracketHeight_le_exp (n H : ℕ) {p : ℝ} (hp : 0 ≤ p)
       (by simpa only [Nat.cast_pow] using hpow) (by positivity) (Real.exp_nonneg _)
   have hout := pow_le_pow_left₀
     (Nat.cast_nonneg (((n ^ 2 + 1) * (H * H) ^ (n ^ 2)) * H)) hinner n
-  rw [← Real.exp_nat_mul] at hout
+  rw [← Real.exp_natCast_mul] at hout
   have htotal : (stepDropBracketHeight n H : ℝ) ≤
       Real.exp ((n : ℝ) + n * (n ^ 2 + n ^ 2 * (2 * p) + p)) := by
     unfold stepDropBracketHeight

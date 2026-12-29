@@ -35,7 +35,7 @@ theorem bch_low_coordinate (i : ℕ) (a : L) {b : L} (hb : b ∈ basisTail e i)
     (k : Fin d) (hk : k.val ≤ i) :
     e.repr (lieBCH s a b) k = e.repr a k + e.repr b k := by
   have h := he.bch_remainder_mem_tail hnil i a hb k (Nat.lt_succ_of_le hk)
-  rw [map_sub, Finsupp.sub_apply, map_add, Finsupp.add_apply] at h
+  rw [map_sub, sub_apply, map_add, add_apply] at h
   exact sub_eq_zero.mp h
 
 theorem peel_mem_tail (j : Fin d) (g : NilpotentLieBCHGroup L s hnil)
@@ -54,7 +54,7 @@ theorem leading_coordinate (j : Fin d) (t : ℚ) (r : NilpotentLieBCHGroup L s h
   change e.repr (lieBCH s (t • e j) r.coord) j = t
   rw [he.bch_low_coordinate hnil j.val (t • e j)
     (basisTail_antitone e (Nat.le_succ j.val) hr) j le_rfl]
-  simp only [map_smul, Finsupp.smul_apply, Basis.repr_self, Finsupp.single_eq_same,
+  simp only [map_smul, smul_apply, Basis.repr_self, Finsupp.single_eq_same,
     smul_eq_mul, mul_one, hr j (Nat.lt_succ_self j.val), add_zero]
 
 end Erdos3.IsCentralLieBasis

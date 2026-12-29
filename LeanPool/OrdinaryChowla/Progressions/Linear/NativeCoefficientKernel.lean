@@ -452,7 +452,7 @@ theorem real_rankProjection_coordinates
   | tmul a x =>
     simp only [LinearMap.baseChange_tmul, Basis.baseChange_repr_tmul]
     exact congrArg (fun q : ℚ => q • a) (I.rankProjection_coordinates i x j)
-  | add x y hx hy => simp only [map_add, Finsupp.add_apply, hx, hy]
+  | add x y hx hy => simp only [map_add, add_apply, hx, hy]
 
 theorem real_rankProjection_abs_bound
     (x : ℝ ⊗[ℚ] (∀ k : Option (Fin 4), optionLieSpace (I.expansion.L i) (fun _ : Fin 4 => W.L) k))

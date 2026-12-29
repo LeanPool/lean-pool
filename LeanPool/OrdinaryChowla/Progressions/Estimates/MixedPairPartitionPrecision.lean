@@ -485,7 +485,7 @@ theorem exists_mixed_pair_local_partition (n a : ℕ) :
   · simp only [Fintype.card_fun, Fintype.card_fin, Nat.cast_pow]
     calc
       _ ≤ (Real.exp ((t + B) ^ B)) ^ (n + 2) := pow_le_pow_left₀ (Nat.cast_nonneg _) hcard (n + 2)
-      _ = Real.exp (((n + 2 : ℕ) : ℝ) * (t + B) ^ B) := (Real.exp_nat_mul _ (n + 2)).symm
+      _ = Real.exp (((n + 2 : ℕ) : ℝ) * (t + B) ^ B) := (Real.exp_natCast_mul (n + 2) _).symm
       _ ≤ _ := Real.exp_le_exp.mpr hdimCost
   · intro k out
     have hE := cyclicWrapExceptional_density_le (0 : ZMod N) hρ.le

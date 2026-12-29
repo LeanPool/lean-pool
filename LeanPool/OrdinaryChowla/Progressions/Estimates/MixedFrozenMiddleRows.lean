@@ -508,7 +508,7 @@ theorem exists_mixedOriginalWeightCorrection_expansion (s : ℕ) :
       _ ≤ Real.exp (tensorPowerBudget n p) ^ (s + 3) :=
         pow_le_pow_left₀ (Nat.cast_nonneg _) W.mixedIntegrationRoot.output_bound _
       _ = Real.exp (((s + 3 : ℕ) : ℝ) * tensorPowerBudget n p) :=
-        (Real.exp_nat_mul (tensorPowerBudget n p) (s + 3)).symm
+        (Real.exp_natCast_mul (s + 3) (tensorPowerBudget n p)).symm
       _ ≤ _ := by
         apply Real.exp_le_exp.mpr
         have heq : (((s + 3 : ℕ) : ℝ) * tensorPowerBudget n p) = (K : ℝ) * (p + 1) := by

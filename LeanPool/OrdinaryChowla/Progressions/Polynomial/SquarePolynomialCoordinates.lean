@@ -118,7 +118,7 @@ theorem square_polynomial_ext {r q : F.squareFiltration.adaptedLieSubalgebra w}
   intro α
   rw [F.squareSndPolynomialMap_coefficient]
   change (coefficients (F.relativeSquarePolynomial w hw p) α).val.2 = coefficients 0 α
-  rw [F.relativeSquarePolynomial_coefficient, map_zero, Finsupp.zero_apply]
+  rw [F.relativeSquarePolynomial_coefficient, map_zero, zero_apply]
 
 /-- Map of polynomial symbols induced by the diagonal into the square Lie algebra. -/
 noncomputable def squareDiagonalSymbolMap :

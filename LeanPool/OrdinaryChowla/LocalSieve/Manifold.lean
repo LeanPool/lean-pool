@@ -173,13 +173,13 @@ theorem room_of_power (hu : 0 ≤ u) (hD : 2 ≤ D)
               (exp_pos _).le) (exp_pos _).le)
           (pow_le_pow_left₀ ht' ht _) (by positivity) (by positivity)
       _ = _ := by
-        rw [← exp_nat_mul, ← exp_nat_mul, ← exp_add, ← exp_add, ← exp_add]
+        rw [← exp_natCast_mul, ← exp_natCast_mul, ← exp_add, ← exp_add, ← exp_add]
         congr 1
         push_cast
         ring
   have hsq : A ^ 2 ≤ (H₀ : ℝ) := by
     apply (pow_le_pow_left₀ (by unfold A; positivity) hA 2).trans
-    rw [← exp_nat_mul, Nat.cast_ofNat]
+    rw [← exp_natCast_mul, Nat.cast_ofNat]
     exact (exp_le_exp.mpr (enlarge hu hD)).trans hsize
   have hlog : log P ≤ √(H₀ : ℝ) := by
     rw [sqrt_eq_rpow]

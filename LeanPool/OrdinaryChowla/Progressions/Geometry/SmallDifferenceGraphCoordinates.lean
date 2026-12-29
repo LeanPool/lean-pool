@@ -48,7 +48,7 @@ theorem exists_small_difference_graph_coordinates {I : Type*} [Fintype I]
         apply Real.exp_le_exp.mpr
         nlinarith [Nat.cast_nonneg (α := ℝ) (Fintype.card I)]
       _ = Real.exp (p + 13 * Fintype.card I) ^ 6 := by
-        rw [← Real.exp_nat_mul]
+        rw [← Real.exp_natCast_mul]
         norm_num
       _ ≤ K := le_mul_of_one_le_left (by positivity) (by norm_num)
   have hAsmall : ((A - A).card : ℝ) ≤ K * A.card := by

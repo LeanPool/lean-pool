@@ -126,7 +126,7 @@ theorem bound (q₀ : ℝ) (h₀ : 0 ≤ q₀) :
       _ = (3 * C) * (q + d) := by ring
       _ ≤ (q + d) ^ 2 := by rw [sq]; exact mul_le_mul_of_nonneg_right (by linarith) (by linarith)
   refine h₁.trans ((pow_le_pow_left₀ (by positivity) h₂ C).trans ?_)
-  rw [← exp_nat_mul]
+  rw [← exp_natCast_mul]
   exact exp_le_exp.mpr h₃
 
 end Chowla.Direct.ProductScale

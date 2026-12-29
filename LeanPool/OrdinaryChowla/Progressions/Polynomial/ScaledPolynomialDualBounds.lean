@@ -157,7 +157,7 @@ theorem polynomialRationalGrid_constant (l : ℕ) (c : F.realification.Group)
   · simpa only [h, ite_true, Finsupp.single_eq_same, Pi.smul_apply, smul_eq_mul] using
       congrFun ha z.2
   · simp only [h, ite_false, Int.cast_zero, Finsupp.single_eq_of_ne h, map_zero,
-      Finsupp.zero_apply, mul_zero]
+      zero_apply, mul_zero]
 
 theorem polynomialRationalGrid_groupHom_iff (ω : ι → ℕ)
     (hlayers : ∀ j, F.layer j = Submodule.span ℚ (b '' {i | j ≤ ω i}))
@@ -215,7 +215,7 @@ theorem polynomialSlowBound_inv_iff (T : σ → ℝ) (M : ℝ)
     F.PolynomialSlowBound b w T M g⁻¹ ↔ F.PolynomialSlowBound b w T M g := by
   change (∀ α i, |(b.baseChange ℝ).repr
     (coefficients (-(g.coord : VectorPolynomial σ ℚ (ℝ ⊗[ℚ] L))) α) i| ≤ M / monomialScale T α) ↔ _
-  simp only [map_neg, Finsupp.neg_apply, abs_neg, PolynomialSlowBound]
+  simp only [map_neg, neg_apply, abs_neg, PolynomialSlowBound]
 
 theorem polynomialSlowBound_mono (T : σ → ℝ) (hT : ∀ i, 0 < T i)
     {M N : ℝ} (hMN : M ≤ N) (g : (F.realification.adaptedPolynomialFiltration w).Group)
@@ -233,7 +233,7 @@ theorem polynomialSlowBound_constant (T : σ → ℝ) (hT : ∀ i, 0 < T i)
   by_cases hα : α = 0
   · subst α
     simpa only [Finsupp.single_eq_same, monomialScale_zero, div_one] using hc i
-  · rw [Finsupp.single_eq_of_ne hα, map_zero, Finsupp.zero_apply, abs_zero]
+  · rw [Finsupp.single_eq_of_ne hα, map_zero, zero_apply, abs_zero]
     exact div_nonneg hM (monomialScale_pos T hT α).le
 
 theorem polynomialSlowBound_groupHom_iff (ω : ι → ℕ)
@@ -405,7 +405,7 @@ theorem polynomialSlowBound_linear (b : Basis ι ℚ L)
     rw [coefficients_linearPolynomial_single]
     simpa [monomialScale] using ha i j
   · rw [coefficients_linearPolynomial_of_ne a α (by simpa only [not_exists] using h),
-      map_zero, Finsupp.zero_apply, abs_zero]
+      map_zero, zero_apply, abs_zero]
     exact div_nonneg hM (monomialScale_pos T hT α).le
 
 theorem polynomialRationalGrid_linear (b : Basis ι ℚ L) (m : ℕ) (a : σ → ℝ ⊗[ℚ] L)
@@ -428,7 +428,7 @@ theorem polynomialRationalGrid_linear (b : Basis ι ℚ L) (m : ℕ) (a : σ →
     exact congrFun hn (h.choose, z.2)
   · rw [dite_eq_right h, Int.cast_zero,
       coefficients_linearPolynomial_of_ne a z.1 (by simpa only [not_exists] using h),
-      map_zero, Finsupp.zero_apply, mul_zero]
+      map_zero, zero_apply, mul_zero]
 
 end Erdos3.NilpotentLieFiltration
 

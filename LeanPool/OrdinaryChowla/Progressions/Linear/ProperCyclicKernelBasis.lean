@@ -459,9 +459,9 @@ def prefixIndexEquivIio {n : ℕ} (i : Fin n) :
     Fin i.val ≃ {j : Fin n // j ∈ Finset.Iio i} where
   toFun j := ⟨prefixIndex i j, Finset.mem_Iio.mpr (prefixIndex_lt i j)⟩
   invFun j :=
-    { val := j.1.val
+    { val := j.val.val
       isLt := by
-        have hji : j.1 < i := Finset.mem_Iio.mp j.2
+        have hji : j.val < i := Finset.mem_Iio.mp j.property
         exact hji }
   left_inv j := by ext; rfl
   right_inv j := by ext; rfl
@@ -617,7 +617,7 @@ theorem exists_centeredReduction_of_rawFlagReduction {n : ℕ}
         (b.repr (x i) i : ℝ) * (if i = h then 1 else 0) := by
       change xb.repr (integralEmbed (e i)) h = _
       rw [hembedprim]
-      simp [Finsupp.single_apply]
+      simp [Finsupp.single_apply, @eq_comm _ h i]
     have habove : ∀ j, i < j → a i j = 0 := by
       intro j hij
       rw [haprim]
@@ -966,7 +966,7 @@ theorem exists_lattice_basis_bounded_expansion
     change (b₀.repr (w i) j : ℝ) = (b₀.ofZLatticeBasis ℝ Λ).repr (w i : E) j
     rw [Basis.ofZLatticeBasis_repr_apply]
   have hxi : LinearIndependent ℝ (fun i => IntegerBasisReduction.Mahler.integralEmbed (x i)) := by
-    simpa only [hcoord, Function.comp_def, LinearEquiv.coe_coe] using
+    simpa only [hcoord, Function.comp_def, LinearEquiv.coe_toLinearMap] using
       hli.map_injOn B.toLinearMap B.injective.injOn
   obtain ⟨c, a, hred⟩ := IntegerBasisReduction.Mahler.exists_centeredReduction_of_linearIndependent
     x hxi

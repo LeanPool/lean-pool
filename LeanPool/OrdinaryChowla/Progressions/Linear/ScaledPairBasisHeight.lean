@@ -38,7 +38,7 @@ theorem exists_scaledPair_basis_height {ι α β L : Type*} [Finite α] [Finite 
   let c := (a.prod b).map (scaledPairLayerEquiv P Q hQP q)
   have hHK : H ≤ H * K := Nat.le_mul_of_pos_right H (by omega)
   have hz (k : ι) : RationalHeightLE (e.repr 0 k) (H * K) := by
-    simpa only [map_zero, Finsupp.zero_apply] using rationalHeightLE_zero (hH.trans hHK)
+    simpa only [map_zero, zero_apply] using rationalHeightLE_zero (hH.trans hHK)
   have hc (j : α ⊕ β) (k : ι) :
       RationalHeightLE (e.repr (c j).val.1 k) (H * K) ∧
         RationalHeightLE (e.repr (c j).val.2 k) (H * K) := by

@@ -142,7 +142,7 @@ theorem exists_sparse_anchors (D : R.CommonData P) : Nonempty D.SparseAnchors :=
     nonempty := hS
     density := ?_
     relations := hmem }⟩
-  simpa only [← Real.exp_nat_mul, Nat.cast_ofNat, mul_neg] using hsize
+  simpa only [← Real.exp_natCast_mul, Nat.cast_ofNat, mul_neg] using hsize
 
 namespace SparseAnchors
 

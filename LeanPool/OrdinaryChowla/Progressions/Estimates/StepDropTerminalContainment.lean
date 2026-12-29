@@ -60,7 +60,7 @@ theorem basisGradeProjection_one_lie_eq_zero [Finite ι]
   have hb (i j : ι) : basisGradeProjection b w 1 ⁅b i, b j⁆ = 0 := by
     apply b.repr.injective
     ext k
-    simp only [basisGradeProjection_repr, map_zero, Finsupp.zero_apply]
+    simp only [basisGradeProjection_repr, map_zero, zero_apply]
     split_ifs with hk
     · exact hgraded i j k (by have := hw i; have := hw j; omega)
     · rfl
@@ -326,7 +326,7 @@ theorem stepDrop_quotient_mem_iff {ρ : Type*} (V : Submodule ℚ L)
     apply (Submodule.Quotient.mk_eq_zero V).mp
     apply f.repr.injective
     ext i
-    simpa only [map_zero, Finsupp.zero_apply] using h i
+    simpa only [map_zero, zero_apply] using h i
 
 theorem stepDropSystem_ker [Finite κ] (b : Basis μ ℚ L) (w : μ → ℕ)
     (U : LieSubalgebra ℚ L) (V K : Submodule ℚ L)
@@ -378,16 +378,16 @@ theorem stepDropSystem_basis_height (b : Basis μ ℚ L) (w : μ → ℕ)
     rw [hp]
     split_ifs
     · exact (hK i j).mono (Nat.le_max_left H B)
-    · simpa only [map_zero, Finsupp.zero_apply] using hzero
+    · simpa only [map_zero, zero_apply] using hzero
   · change RationalHeightLE (fV.repr (V.mkQ ⁅basisGradeProjection b w 1 (b j), (eK z : L)⁆) i) _
     rw [hp]
     split_ifs
     · exact (hbr i j z).mono (Nat.le_max_right H B)
-    · simpa only [zero_lie, map_zero, Finsupp.zero_apply] using hzero
+    · simpa only [zero_lie, map_zero, zero_apply] using hzero
   · change RationalHeightLE (fV.repr (V.mkQ (b j - basisGradeProjection b w 1 (b j))) i) _
     rw [hp]
     split_ifs
-    · simpa only [sub_self, map_zero, Finsupp.zero_apply] using hzero
+    · simpa only [sub_self, map_zero, zero_apply] using hzero
     · simpa only [sub_zero] using (hV i j).mono (Nat.le_max_left H B)
 
 end Erdos3

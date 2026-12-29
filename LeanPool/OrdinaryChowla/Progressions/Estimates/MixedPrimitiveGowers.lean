@@ -834,7 +834,7 @@ theorem exists_retained_mixed_original_integration (d : ℕ) {A : ℕ}
   have hd : (W.outputDim : ℝ) ≤ Real.exp u :=
     W.output_bound.trans (Real.exp_le_exp.mpr hqu)
   have hpow : (W.outputDim : ℝ) ^ L ≤ Real.exp ((L : ℝ) * u) :=
-    (pow_le_pow_left₀ (Nat.cast_nonneg _) hd L).trans_eq (Real.exp_nat_mul u L).symm
+    (pow_le_pow_left₀ (Nat.cast_nonneg _) hd L).trans_eq (Real.exp_natCast_mul L u).symm
   have hrootDim : (W.mixedIntegrationRoot.outputDim : ℝ) ^ (d + 3) ≤ Real.exp ((L : ℝ) * u) := by
     simpa only [W.mixedIntegrationRoot_outputDim, Nat.cast_pow, ← pow_mul, L] using hpow
   have herror : (W.mixedIntegrationRoot.outputDim : ℝ) ^ (d + 3) * Real.exp (-accuracy) ≤
@@ -1066,7 +1066,7 @@ theorem exists_mixed_primitive_rows (d : ℕ) {I : ℕ} (hI : CyclicNativeInvers
   have hD : (B.outputDim : ℝ) ≤ Real.exp r :=
     B.output_bound.trans (Real.exp_le_exp.mpr hroot)
   have hDL : (B.outputDim : ℝ) ^ L ≤ Real.exp ((L : ℝ) * r) :=
-    (pow_le_pow_left₀ (Nat.cast_nonneg _) hD L).trans_eq (Real.exp_nat_mul r L).symm
+    (pow_le_pow_left₀ (Nat.cast_nonneg _) hD L).trans_eq (Real.exp_natCast_mul L r).symm
   let J := ((Fin B.outputDim × Fin B.outputDim) × (MixedMiddleCorner d → Fin B.outputDim)) × Fin
     B.outputDim
   let z (abc : J) := 𝔼 h : ZMod N, ‖𝔼 n : ZMod N,
