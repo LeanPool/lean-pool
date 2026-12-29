@@ -8,7 +8,10 @@ Emits a JSON plan on stdout for the `Lean Action CI` workflow:
      "shard_seconds": [<predicted CPU seconds per shard>, ...],
      "reason": "<human-readable explanation>"}
 
-`skip` handles an exact README-only change. `single` keeps the
+`skip` handles a change that the Lean jobs never read: an exact README-only
+change, or a pull request or queue group that touches only documentation,
+other workflows and Python the Lean jobs cannot import (`is_lean_input`;
+anything unrecognized counts as an input). `single` keeps the
 classic one-job pipeline — the fast path for a typical PR that adds or edits
 one project. `sharded` splits the build across
 parallel jobs for the cases that take hours serially: a cold cache, a
@@ -38,12 +41,18 @@ Environment:
                     (workflow_dispatch, force-push); default "true".
     COLD            "true" when no warm Actions build cache matched.
     FORCE_FULL      "true" to shard-build the whole pool regardless.
+    EVENT_NAME      The triggering event. Beyond README-only changes, only
+                    `pull_request` and `merge_group` may skip. A push to main
+                    replaces a pending run, whose build is then never saved, so
+                    it must build whatever the cache still lacks.
+    MINIMAL_BUILD   "true" when Exposition Verify waits for this run's build.
 """
 
 import ast
 import json
 import math
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -68,6 +77,116 @@ BUILD_COSTS_PATH = Path(__file__).with_name("build-costs.json")
 VALIDATION_CACHE_PATH = (
     Path(__file__).resolve().parents[2] / "python/lean_pool/validation_cache.py"
 )
+REPOSITORY = Path(__file__).resolve().parents[2]
+LEAN_WORKFLOW = ".github/workflows/lean_action_ci.yml"
+SKIPPABLE_EVENTS = {"pull_request", "merge_group"}
+# Files that no step of the Lean jobs reads. Python CI and Workflow Lint still
+# check them.
+NON_INPUTS = re.compile(
+    r"[^/]+\.md|NOTICE|NOTICE\.extra\.yml|\.github/.+\.md"
+    r"|\.github/workflows/[^/]+\.yml"
+)
+# Python that following imports can rule out. Everything else under `python/`
+# (conftest.py, fixtures, schemas, the lock file) counts as an input.
+TRACED_PYTHON = re.compile(r"python/(?:lean_pool/.+|tests/test_[^/]+)\.py")
+MODULE_MENTION = re.compile(r"\blean_pool((?:[./]\w+)+)")
+TEST_MENTION = re.compile(r"\bpython/tests/test_\w+\.py\b")
+
+
+def _module_files(name: str) -> set[str]:
+    """Every file that importing the dotted `lean_pool` name could execute."""
+    parts = name.split(".")
+    files = {"python/lean_pool/__init__.py"}
+    for length in range(2, len(parts) + 1):
+        stem = "python/" + "/".join(parts[:length])
+        files |= {f"{stem}.py", f"{stem}/__init__.py"}
+    return files
+
+
+def _mentioned_files(text: str) -> set[str]:
+    """Modules and tests that a workflow, action or build script names."""
+    files = set(TEST_MENTION.findall(text))
+    for mention in MODULE_MENTION.findall(text):
+        name = "lean_pool" + mention.replace("/", ".")
+        files |= _module_files(name.removesuffix(".py"))
+    return files
+
+
+def _imported_files(path: Path, root: Path) -> set[str]:
+    """Files that a module imports anywhere in its code or runs by module name."""
+    package = path.relative_to(root / "python").parent.parts
+    files: set[str] = set()
+    for node in ast.walk(ast.parse(path.read_text())):
+        names: list[str] = []
+        if isinstance(node, ast.Import):
+            names = [alias.name for alias in node.names]
+        elif isinstance(node, ast.ImportFrom):
+            parents = package[: len(package) - node.level + 1] if node.level else ()
+            base = ".".join((*parents, *filter(None, [node.module])))
+            names = [f"{base}.{alias.name}" for alias in node.names]
+        elif isinstance(node, ast.Constant) and isinstance(node.value, str):
+            # `python -m lean_pool.<module>` in a subprocess call.
+            names = [node.value] if MODULE_MENTION.fullmatch(node.value) else []
+        for name in names:
+            if name.split(".")[0] == "lean_pool":
+                files |= _module_files(name)
+    return files
+
+
+def lean_job_python(root: Path = REPOSITORY) -> set[str]:
+    """Python files that the Lean jobs can execute, following every import.
+
+    Starts from each module and test that the workflow, the composite actions
+    and the build scripts name, so new steps and imports count without a list
+    to maintain. A name without a file stays in the result, so deleting a
+    module that is still imported counts as an input change.
+    """
+    entries = [
+        root / LEAN_WORKFLOW,
+        *sorted((root / ".github/actions").rglob("*.yml")),
+        *sorted((root / "scripts").glob("*")),
+        *sorted((root / "scripts/ci").rglob("*")),
+    ]
+    pending = {"python/tests/conftest.py"}.union(
+        *(_mentioned_files(path.read_text()) for path in entries if path.is_file())
+    )
+    reached: set[str] = set()
+    while pending:
+        name = pending.pop()
+        reached.add(name)
+        if (root / name).is_file():
+            pending |= _imported_files(root / name, root) - reached
+    return reached
+
+
+def is_lean_input(path: str, python: set[str]) -> bool:
+    """Whether the Lean jobs may read a changed path; unknown paths count."""
+    if path == LEAN_WORKFLOW:
+        return True
+    if TRACED_PYTHON.fullmatch(path):
+        return path in python
+    return NON_INPUTS.fullmatch(path) is None
+
+
+def skip_reason(changed_files: list[str]) -> str | None:
+    """Why this change needs no Lean job, or None when it needs one."""
+    if changed_files == ["README.md"]:
+        return "README-only change"
+    event = os.environ.get("EVENT_NAME")
+    # A cold queue group follows a queued toolchain bump. Main reuses the build
+    # of the last group in the queue, so that group has to produce one.
+    cold_queue = event == "merge_group" and os.environ.get("COLD") == "true"
+    if (
+        not changed_files
+        or event not in SKIPPABLE_EVENTS
+        or cold_queue
+        or os.environ.get("MINIMAL_BUILD") == "true"
+    ):
+        return None
+    python = lean_job_python()
+    if any(is_lean_input(path, python) for path in changed_files):
+        return None
+    return f"the Lean jobs read none of the {len(changed_files)} changed files"
 
 
 def validation_inputs(path: Path = VALIDATION_CACHE_PATH) -> set[str]:
@@ -229,19 +348,20 @@ def main() -> None:
     """Read the change set from the environment and print the build plan."""
     changed_files_path = os.environ.get("CHANGED_FILES_PATH", "")
     changed_files = (
-        Path(changed_files_path).read_text().split() if changed_files_path else []
+        Path(changed_files_path).read_text().splitlines() if changed_files_path else []
     )
     diff_available = os.environ.get("DIFF_AVAILABLE", "true") != "false"
     cold = os.environ.get("COLD", "") == "true"
     force_full = os.environ.get("FORCE_FULL", "") == "true"
 
-    if diff_available and changed_files == ["README.md"] and not force_full:
+    skipped = skip_reason(changed_files) if diff_available and not force_full else None
+    if skipped:
         plan = {
             "mode": "skip",
             "shard_count": 0,
             # Keep the matrix expression valid even though its jobs are skipped.
             "matrix": {"include": [{"shard": "00", "projects": ""}]},
-            "reason": "README-only change",
+            "reason": skipped,
         }
         print(json.dumps(plan))
         return

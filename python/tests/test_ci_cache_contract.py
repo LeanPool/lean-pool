@@ -279,6 +279,27 @@ def test_yaml_aware_recovery_has_a_declared_runtime_in_every_job() -> None:
                     )
 
 
+def test_uv_setup_names_its_files_once_the_pool_build_is_restored() -> None:
+    """The action's default patterns walk the restored build for three minutes."""
+    checked = 0
+    for filename in ("lean_action_ci.yml", "docs-publish.yml"):
+        workflow = yaml.safe_load((WORKFLOWS / filename).read_text())
+        for job in workflow["jobs"].values():
+            restored = False
+            for step in job.get("steps", []):
+                uses = str(step.get("uses", ""))
+                settings = step.get("with", {})
+                if uses.startswith("actions/cache/restore@"):
+                    restored |= ".lake/build" in settings["path"].split()
+                if uses.startswith("astral-sh/setup-uv@") and restored:
+                    checked += 1
+                    assert settings["cache-dependency-glob"].split() == [
+                        "python/pyproject.toml",
+                        "python/uv.lock",
+                    ], (filename, step)
+    assert checked >= 4
+
+
 def test_required_scoped_checks_fail_closed_when_classification_fails() -> None:
     """A broken classifier cannot turn a required validation into a passing skip."""
     for filename, names in (

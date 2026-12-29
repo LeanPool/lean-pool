@@ -78,6 +78,41 @@ neither fail nor pass the run by itself.
 
 `MAX_SHARDS` is 14: beyond that the costliest project fills a shard alone.
 
+### Changes the Lean jobs never read
+
+Until December 28, 2026 only an exact README-only change skipped the Lean jobs.
+[PR 1741](https://github.com/LeanPool/lean-pool/pull/1741) changed review
+prompts and review tooling, and its job still restored the 31.6 GB build archive
+and validated the pool for about 40 minutes.
+
+The planner now skips when no changed path can reach a Lean job. It follows
+Python imports from every module and test that the workflow, the composite
+actions and the build scripts name, so the list maintains itself. Root and
+`.github` Markdown, `NOTICE` and other workflows are known non-inputs. Any path
+it does not recognize counts as an input. Python CI and Workflow Lint still run.
+
+Three cases build anyway. A push to main replaces a pending main run, whose
+build would then never reach the cache. Main restores a toolchain bump's build
+from the last group in the merge queue. Exposition Verify waits for the build of
+the pull request it checks.
+
+### Reading the pool once
+
+An ordinary run then spent 43 minutes with one file to compile
+([job](https://github.com/LeanPool/lean-pool/actions/runs/52401642884/job/162092195381)).
+Three steps read far more than they needed:
+
+- `setup-uv` looked for `pyproject.toml` and `uv.lock` in the whole restored
+  build, for 3 minutes 14 seconds. `cache-dependency-glob` now names both files.
+- The quality checker's text checks took 8 minutes 25 seconds on 3.5 GB of
+  sources. Each check read and stripped every file again, and tried one large
+  regular expression on every line. One pass per file now serves all of them, on
+  every core, and a pattern runs only on lines that contain its plain-text
+  literals.
+- The challenge pairs took 6 minutes 46 seconds although 712 of 713 were cached.
+  Their fingerprints read and hashed every compiled file the pairs can load.
+  They now use the content hash that Lake stores beside each file and trusts.
+
 Documentation retains its separate, integrity-checked SQLite checkpoints. They
 still depend on available cache capacity; this change reduces duplicate data
 instead of changing the repository's paid storage limit.

@@ -347,6 +347,56 @@ def test_inventory_fallback_preserves_discovered_external_dependencies(
     ]
 
 
+def _challenge_fingerprint(root: Path) -> str:
+    """Fingerprint a pair from scratch, as each CI run does."""
+    cache = ValidationCache(root, root / ".lake/validation-cache/v1")
+    return cache.fingerprint(["LeanPool.A"], kind="challenge")
+
+
+def test_challenge_fingerprint_trusts_the_hash_lake_stored(repository: Path) -> None:
+    """A compiled file with a stored hash is identified by it, without a read."""
+    olean = repository / ".lake/build/lib/lean/LeanPool/A.olean"
+    olean.parent.mkdir(parents=True)
+    missing = _challenge_fingerprint(repository)
+    olean.write_bytes(b"compiled")
+    sidecar = olean.with_name("A.olean.hash")
+    sidecar.write_text("0123456789abcdef")
+    stored = _challenge_fingerprint(repository)
+    assert stored != missing
+    olean.write_bytes(b"compiled again to the same content")
+    assert _challenge_fingerprint(repository) == stored
+    sidecar.write_text("0123456789abcdee")
+    assert _challenge_fingerprint(repository) != stored
+    olean.unlink()
+    assert _challenge_fingerprint(repository) == missing
+
+
+@pytest.mark.parametrize(
+    "sidecar", [None, b"", b"0123", b"0123456789ABCDEF", b"0123456789abcdef0", b"\xff"]
+)
+def test_challenge_fingerprint_hashes_files_without_a_usable_stored_hash(
+    repository: Path, sidecar: bytes | None
+) -> None:
+    """A missing or malformed stored hash cannot hide a changed compiled file."""
+    olean = repository / ".lake/build/lib/lean/LeanPool/A.olean"
+    olean.parent.mkdir(parents=True)
+    olean.write_bytes(b"compiled")
+    if sidecar is not None:
+        olean.with_name("A.olean.hash").write_bytes(sidecar)
+    before = _challenge_fingerprint(repository)
+    olean.write_bytes(b"compiled differently")
+    assert _challenge_fingerprint(repository) != before
+
+
+def test_source_fingerprints_ignore_stored_hashes(repository: Path) -> None:
+    """Only Lake's own outputs may be identified by a hash file beside them."""
+    source = repository / "LeanPool/A.lean"
+    source.with_name("A.lean.hash").write_text("0123456789abcdef")
+    before = _challenge_fingerprint(repository)
+    source.write_text("-- edited\n")
+    assert _challenge_fingerprint(repository) != before
+
+
 def test_validation_workers_default_and_override(monkeypatch) -> None:
     """Workers default to at most four and can be configured, never to zero."""
     monkeypatch.delenv(WORKERS_VARIABLE, raising=False)
