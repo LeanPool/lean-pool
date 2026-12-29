@@ -205,7 +205,7 @@ theorem exists_fieldProjection_moment_le {K Ω : Type*} [MetricSpace K] [Measura
     have hd (e : s × s) (he : e ∈ E n) : nndist e.1 e.2 ≤ d := by
       apply NNReal.coe_le_coe.mp
       simpa only [d, NNReal.coe_mul, NNReal.coe_pow, NNReal.coe_div, NNReal.coe_one,
-        NNReal.coe_two, dist_nndist] using (hE n hn).2 e he
+        NNReal.coe_two, dist_nnDist] using (hE n hn).2 e he
     have hcard : ((E n).card : ℝ≥0) ≤ C₀ * (δ * (1 / 2 : ℝ≥0) ^ (n + 2)) ^ (-Q) := by
       apply NNReal.coe_le_coe.mp
       simpa only [NNReal.coe_natCast, NNReal.coe_mul, NNReal.coe_rpow, NNReal.coe_pow,

@@ -88,10 +88,10 @@ private theorem fold_map_measurable {k : ℕ} {Ω : TopologicalSpace.Opens (Fin 
   let A : Set ↥(closure (Ω : Set (Fin (k + 1) → ℝ))) := Subtype.val ⁻¹' O
   have hA : MeasurableSet A := by
     obtain ⟨W, hW, rfl⟩ := hO.2.2
-    exact measurable_subtype_coe (hW.measurableSet.inter isClosed_closure.measurableSet)
+    exact measurable_subtypeVal (hW.measurableSet.inter isClosed_closure.measurableSet)
   have hc : Continuous fun x : A => Ψ.symm (x.1 : Fin (k + 1) → ℝ) :=
     Ψ.continuousOn_symm.comp_continuous
-      (continuous_subtype_val.comp continuous_subtype_val) fun x => (hO.2.1 x.2).1
+      (continuous_subtypeVal.comp continuous_subtypeVal) fun x => (hO.2.1 x.2).1
   apply measurable_of_restrict_of_restrict_compl hA
   · convert hc.measurable using 1
     funext x
@@ -141,7 +141,7 @@ private theorem fold_unsigned {k : ℕ} {Ω : TopologicalSpace.Opens (Fin (k + 1
   let Z := closure (Ω : Set (Fin (k + 1) → ℝ))
   have hA : MeasurableSet ((Subtype.val : Z → _) ⁻¹' O) := by
     obtain ⟨W, hW, rfl⟩ := hO.2.2
-    exact measurable_subtype_coe (hW.measurableSet.inter isClosed_closure.measurableSet)
+    exact measurable_subtypeVal (hW.measurableSet.inter isClosed_closure.measurableSet)
   let a := fun x : Z => if (x : Fin (k + 1) → ℝ) ∈ O then Ψ.symm x else 0
   have ha : Measurable a := fold_map_measurable hO
   let ν := (μ.restrict (Subtype.val ⁻¹' O)).map a
@@ -182,9 +182,9 @@ private theorem comap_ball_parts {n : ℕ} {Q B : TopologicalSpace.Opens (Fin n 
     (μ.comap (Subtype.val : Q → Fin n → ℝ)).comap (Set.inclusion hBQ : B → Q) =
        μ.comap (Subtype.val : B → Fin n → ℝ) := by
   have hQ : MeasurableEmbedding (Subtype.val : Q → Fin n → ℝ) :=
-    MeasurableEmbedding.subtype_coe Q.isOpen.measurableSet
+    MeasurableEmbedding.subtypeVal Q.isOpen.measurableSet
   have hB : MeasurableEmbedding (Subtype.val : B → Fin n → ℝ) :=
-    MeasurableEmbedding.subtype_coe B.isOpen.measurableSet
+    MeasurableEmbedding.subtypeVal B.isOpen.measurableSet
   let e : B → Q := Set.inclusion hBQ
   have he : MeasurableEmbedding e :=
     (TopologicalSpace.Opens.isOpenEmbedding_of_le hBQ).measurableEmbedding
@@ -211,12 +211,12 @@ private theorem comap_ball_test {n : ℕ} {Q B : TopologicalSpace.Opens (Fin n �
   have ha : a.Integrable (fun x => φ x) := by
     change Integrable (fun x : B => φ x) a.variation
     rw [Measure.variation_toSignedMeasure]
-    exact Integrable.of_bound (hφ.comp continuous_subtype_val).aestronglyMeasurable C
+    exact Integrable.of_bound (hφ.comp continuous_subtypeVal).aestronglyMeasurable C
       (Eventually.of_forall fun x : B => hC x)
   have hb : b.Integrable (fun x => φ x) := by
     change Integrable (fun x : B => φ x) b.variation
     rw [Measure.variation_toSignedMeasure]
-    exact Integrable.of_bound (hφ.comp continuous_subtype_val).aestronglyMeasurable C
+    exact Integrable.of_bound (hφ.comp continuous_subtypeVal).aestronglyMeasurable C
       (Eventually.of_forall fun x : B => hC x)
   refine ⟨ha.sub_vectorMeasure hb, ?_⟩
   rw [VectorMeasure.integral_sub_vectorMeasure ha hb,
@@ -276,7 +276,7 @@ private theorem folded_source_types {k : ℕ} (Ω : TopologicalSpace.Opens (Fin 
   intro X Z e μ μZ α α₀ ζ ζ₀ hfi hSeq' hm' δ
   obtain ⟨_, _, _, _, _, _, _, _, hF5d, hF5p, _, _⟩ :=
     foldlem Ω hΩb hΩc hΩL p hp hpn Ψ O hO OΩ hOΩ Q hQ
-  have he : MeasurableEmbedding e := MeasurableEmbedding.subtype_coe isClosed_closure.measurableSet
+  have he : MeasurableEmbedding e := MeasurableEmbedding.subtypeVal isClosed_closure.measurableSet
   have hmap : μZ.map e = μ := by
     change (μ.comap e).map e = μ
     rw [he.map_comap, show range e = Z from Subtype.range_coe]
@@ -398,7 +398,7 @@ private theorem folded_source_types {k : ℕ} (Ω : TopologicalSpace.Opens (Fin 
         exact measure_mono_null inter_subset_left (hsep.diffuse i hd S hS hSpos)
       rw [hm₀, SignedMeasure.totalVariation_eq_variation, Measure.variation_toSignedMeasure] at hFT
       have hEmb : MeasurableEmbedding (Subtype.val : Q → X) :=
-        MeasurableEmbedding.subtype_coe Q.isOpen.measurableSet
+        MeasurableEmbedding.subtypeVal Q.isOpen.measurableSet
       rw [hM.2, hEmb.comap_apply]
       exact hFT
     · intro hp'
@@ -408,10 +408,10 @@ private theorem folded_source_types {k : ℕ} (Ω : TopologicalSpace.Opens (Fin 
           rw [SignedMeasure.totalVariation_eq_variation, Measure.variation_toSignedMeasure]
           exact measure_mono_null inter_subset_left hS0⟩
       let Y : Set Q := Subtype.val ⁻¹' F
-      refine ⟨Y, measurable_subtype_coe hF, isPolar_mono (image_preimage_subset _ _) hFp, ?_⟩
+      refine ⟨Y, measurable_subtypeVal hF, isPolar_mono (image_preimage_subset _ _) hFp, ?_⟩
       rw [hm₀, SignedMeasure.totalVariation_eq_variation, Measure.variation_toSignedMeasure] at hF0
       have hEmb : MeasurableEmbedding (Subtype.val : Q → X) :=
-        MeasurableEmbedding.subtype_coe Q.isOpen.measurableSet
+        MeasurableEmbedding.subtypeVal Q.isOpen.measurableSet
       rw [hM.2, hEmb.comap_apply]
       exact measure_mono_null (by rintro x ⟨y, hy, rfl⟩; exact hy) hF0
   · have hDis (l : Fin 4) : Disjoint O (Subtype.val '' K l) := by
@@ -540,13 +540,13 @@ private theorem folded_flux {k : ℕ} (Ω OΩ Q : TopologicalSpace.Opens (Fin (k
     let ψ : X → ℝ := Function.extend (Subtype.val : Q → X) φ 0
     have hc : Continuous ψ :=
       HasCompactSupport.continuous_extend_zero Q.isOpen φ.continuous φ.hasCompactSupport
-    have hs : HasCompactSupport ψ := φ.hasCompactSupport.extend_zero continuous_subtype_val
+    have hs : HasCompactSupport ψ := φ.hasCompactSupport.extend_zero continuous_subtypeVal
     have hψ (x : Q) : ψ x = φ x := Subtype.val_injective.extend_apply _ _ x
     have hz : ∀ x ∉ (Q : Set X), ψ x = 0 := fun x hx =>
       Function.extend_apply' _ _ _ (by rintro ⟨y, rfl⟩; exact hx y.2)
     have hsQ : tsupport ψ ⊆ (Q : Set X) := by
       have hclosed : IsClosed ((Subtype.val : Q → X) '' tsupport φ) :=
-        (φ.hasCompactSupport.image continuous_subtype_val).isClosed
+        (φ.hasCompactSupport.image continuous_subtypeVal).isClosed
       refine (closure_minimal (fun x hx => ?_) hclosed).trans (fun x ⟨y, _, hxy⟩ => hxy ▸ y.2)
       have hxQ : x ∈ (Q : Set X) := by by_contra h; exact hx (hz x h)
       exact ⟨⟨x, hxQ⟩, subset_closure (fun h => hx ((hψ ⟨x, hxQ⟩).trans h)), rfl⟩
@@ -577,7 +577,7 @@ private theorem folded_flux {k : ℕ} (Ω OΩ Q : TopologicalSpace.Opens (Fin (k
         rw [comap_ball_parts hBQ]
         refine ⟨?_⟩
         have hEmb : MeasurableEmbedding (Subtype.val : B → X) :=
-          MeasurableEmbedding.subtype_coe B.isOpen.measurableSet
+          MeasurableEmbedding.subtypeVal B.isOpen.measurableSet
         rw [hEmb.comap_apply]
         exact measure_lt_top _ _
       let _ : IsFiniteMeasure ((mSeq ι j).pos.comap incl) := by rw [(hSeq' ι j).1]; exact hfin _
@@ -641,7 +641,7 @@ private theorem neumann_patch_data {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (
     dsimp only [Z, μ]
     rw [closure_eq_self_union_frontier, Measure.restrict_union hd isClosed_frontier.measurableSet,
       Measure.restrict_zero_set (lipschitz_frontier_null Ω hΩb hΩL), add_zero]
-  have he : MeasurableEmbedding e := MeasurableEmbedding.subtype_coe isClosed_closure.measurableSet
+  have he : MeasurableEmbedding e := MeasurableEmbedding.subtypeVal isClosed_closure.measurableSet
   have hmap : μZ.map e = μ := by
     change (μ.comap e).map e = μ
     rw [he.map_comap, show range e = Z from Subtype.range_coe]

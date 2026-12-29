@@ -52,7 +52,7 @@ theorem exists_le_rank_eq_finrank {Z : Set E} (hZ : PolytopeSet Z) (G : Face Z)
   have := hZ.finite_face
   set T : Face Z := ⟨Z, IsFaceOf.self hZ.convex⟩
   have hZne : Z.Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     rintro rfl
     exact hG (subset_empty_iff.1 G.isFaceOf.isExtreme.subset)
   have hT : T.rank = Module.finrank ℝ (vectorSpan ℝ Z) + 1 :=
@@ -71,7 +71,7 @@ theorem exists_le_rank_eq_finrank {Z : Set E} (hZ : PolytopeSet Z) (G : Face Z)
   have hTY := hΨ ⟨T, hFT.le, le_rfl⟩
   have hYne : Y.Nonempty := by
     obtain ⟨y, hy⟩ : ((Ψ ⟨T, hFT.le, le_rfl⟩ : Face Y) : Set E).Nonempty := by
-      rw [nonempty_iff_ne_empty, Ne, ← rank_eq_zero_iff]
+      rw [← ne_empty_iff_nonempty, Ne, ← rank_eq_zero_iff]
       change (Ψ ⟨T, hFT.le, le_rfl⟩).rank + F.rank = T.rank at hTY
       omega
     exact ⟨y, (Ψ _).isFaceOf.isExtreme.subset hy⟩

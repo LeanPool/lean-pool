@@ -199,7 +199,7 @@ theorem ae_uniform_recovering_cocycle_shell_shape_of_action (μ : Measure ℝ) [
     intro p hp
     have hpJ := (Finset.mem_product.mp hp).1
     have hpne : p.1 ≠ ∅ := (Finset.mem_erase.mp hpJ).1
-    have hh := (hMask j p (Finset.nonempty_iff_ne_empty.mpr hpne)).abs
+    have hh := (hMask j p (Finset.ne_empty_iff_nonempty.mp hpne)).abs
     exact hh.eventually (by simpa only [abs_zero] using gt_mem_nhds hη)
   have hSize : ∀ᶠ n : ℕ in atTop, 8 ≤ (n : ℝ) * δ j := by
     have hh := tendsto_natCast_atTop_atTop.eventually (eventually_ge_atTop (8 / δ j))

@@ -174,16 +174,11 @@ theorem WeightedFormBound.planarHeatFactor_of_eval {X Y : Type*}
     (hp : 1 < p) (ha : 0 ≤ a)
     (hN : Measurable N) (hη : Measurable η)
     (hR : Measurable (Function.uncurry R))
-    (hEval : ∀ s : ℝ, 0 < s → ∀ y : Plane, ∀ ψ : Plane → ℝ≥0∞,
-      Measurable ψ →
-        (∫⁻ ξ : Plane,
+    (hEval : ∀ s : ℝ, 0 < s → ∀ y : Plane, ∀ ψ : Plane → ℝ≥0∞, Measurable ψ → (∫⁻ ξ : Plane,
           ENNReal.ofReal (heatKernel s (y - ξ)) * ψ ξ ∂volume) ≤
-          ENNReal.ofReal (c * s ^ (-1 / p)) *
-            (∫⁻ ξ : Plane, ψ ξ ^ p ∂volume) ^ (1 / p))
-    (hbound : WeightedFormBound μ ν (fun x => a * N x) (fun _ : Y => 0)
-      2 p R d) :
-    ∀ s : ℝ, 0 < s →
-      WeightedFormBound (μ.prod volume) ν
+          ENNReal.ofReal (c * s ^ (-1 / p)) * (∫⁻ ξ : Plane, ψ ξ ^ p ∂volume) ^ (1 / p))
+    (hbound : WeightedFormBound μ ν (fun x => a * N x) (fun _ : Y => 0) 2 p R d) :
+    ∀ s : ℝ, 0 < s → WeightedFormBound (μ.prod volume) ν
         (fun q : X × Plane => a * (N q.1 + planeOneNorm q.2))
         (fun _ : Y => 0) 2 p
         (fun q y => ENNReal.ofReal (heatKernel s (η y - q.2)) * R q.1 y)
@@ -208,14 +203,12 @@ theorem WeightedFormBound.planarHeatFactor_of_eval {X Y : Type*}
     dsimp [Gξ]
     exact hg.mul (hEξ.comp measurable_snd)
   have hGξp : Measurable (fun q : X × Plane => Gξ q ^ p) := by fun_prop
-  have hSpow : Measurable (fun x : X => ∫⁻ ξ : Plane, Gξ (x, ξ) ^ p) :=
-    hGξp.lintegral_prod_right'
+  have hSpow : Measurable (fun x : X => ∫⁻ ξ : Plane, Gξ (x, ξ) ^ p) := hGξp.lintegral_prod_right'
   have hS : Measurable S := by
     dsimp [S]
     exact (ENNReal.continuous_rpow_const (y := (1 / p : ℝ))).measurable.comp hSpow
   have hNormEq := lintegral_weighted_planar_section_norm (μ := μ) (a := a) hp0 hN hg
-  have hpoint (x : X) (y : Y) :
-      (∫⁻ ξ : Plane,
+  have hpoint (x : X) (y : Y) : (∫⁻ ξ : Plane,
         ENNReal.ofReal (heatKernel s (η y - ξ)) * g (x, ξ) ∂volume) ≤
         ENNReal.ofReal (c * s ^ (-1 / p)) * S x := by
     have hexp (ξ : Plane) : 1 ≤ Eξ ξ := by
@@ -224,11 +217,8 @@ theorem WeightedFormBound.planarHeatFactor_of_eval {X Y : Type*}
       apply ENNReal.ofReal_le_ofReal
       simpa only [Real.exp_zero] using
         (Real.exp_le_exp.mpr (mul_nonneg ha (planeOneNorm_nonneg ξ)))
-    have hmono :
-        (∫⁻ ξ : Plane,
-          ENNReal.ofReal (heatKernel s (η y - ξ)) * g (x, ξ) ∂volume) ≤
-        ∫⁻ ξ : Plane,
-          ENNReal.ofReal (heatKernel s (η y - ξ)) * Gξ (x, ξ) ∂volume := by
+    have hmono : (∫⁻ ξ : Plane, ENNReal.ofReal (heatKernel s (η y - ξ)) * g (x, ξ) ∂volume) ≤
+        ∫⁻ ξ : Plane, ENNReal.ofReal (heatKernel s (η y - ξ)) * Gξ (x, ξ) ∂volume := by
       apply lintegral_mono
       intro ξ
       exact mul_le_mul' le_rfl (by
@@ -245,8 +235,7 @@ theorem WeightedFormBound.planarHeatFactor_of_eval {X Y : Type*}
   have hAction : Measurable (fun q : X × Plane =>
       ∫⁻ y : Y, K q y * f y ∂ν) := measurable_kernelAction ν hK hf
   have hF : Measurable (fun q : (X × Plane) × Y =>
-      g q.1 * ENNReal.ofReal (heatKernel s (η q.2 - q.1.2)) *
-        R q.1.1 q.2 * f q.2) := by
+      g q.1 * ENNReal.ofReal (heatKernel s (η q.2 - q.1.2)) * R q.1.1 q.2 * f q.2) := by
     have hG : Measurable (fun q : (X × Plane) × Y => g q.1) := hg.comp measurable_fst
     have hH : Measurable (fun q : (X × Plane) × Y =>
         ENNReal.ofReal (heatKernel s (η q.2 - q.1.2))) := by
@@ -256,28 +245,22 @@ theorem WeightedFormBound.planarHeatFactor_of_eval {X Y : Type*}
       hR.comp (measurable_fst.fst.prodMk measurable_snd)
     have hff : Measurable (fun q : (X × Plane) × Y => f q.2) := hf.comp measurable_snd
     exact (((hG.mul hH).mul hR').mul hff)
-  have hL :
-      (∫⁻ q : X × Plane, g q * (∫⁻ y : Y, K q y * f y ∂ν) ∂(μ.prod volume)) =
-        ∫⁻ x : X, ∫⁻ ξ : Plane, ∫⁻ y : Y,
-          g (x, ξ) * ENNReal.ofReal (heatKernel s (η y - ξ)) *
+  have hL : (∫⁻ q : X × Plane, g q * (∫⁻ y : Y, K q y * f y ∂ν) ∂(μ.prod volume)) =
+        ∫⁻ x : X, ∫⁻ ξ : Plane, ∫⁻ y : Y, g (x, ξ) * ENNReal.ofReal (heatKernel s (η y - ξ)) *
             R x y * f y ∂ν ∂volume ∂μ := by
     simpa only [K, mul_assoc] using lintegral_planar_kernel_pairing μ ν hK hg hf
-  have hSwap (x : X) :
-      (∫⁻ ξ : Plane, ∫⁻ y : Y,
+  have hSwap (x : X) : (∫⁻ ξ : Plane, ∫⁻ y : Y,
         g (x, ξ) * ENNReal.ofReal (heatKernel s (η y - ξ)) * R x y * f y ∂ν ∂volume) =
       ∫⁻ y : Y, ∫⁻ ξ : Plane,
         g (x, ξ) * ENNReal.ofReal (heatKernel s (η y - ξ)) * R x y * f y ∂volume ∂ν := by
     apply lintegral_lintegral_swap
     have hSection : Measurable (fun z : Plane × Y =>
-        g (x, z.1) * ENNReal.ofReal (heatKernel s (η z.2 - z.1)) *
-          R x z.2 * f z.2) := by
+        g (x, z.1) * ENNReal.ofReal (heatKernel s (η z.2 - z.1)) * R x z.2 * f z.2) := by
       exact hF.comp ((measurable_const.prodMk measurable_fst).prodMk measurable_snd)
     exact hSection.aemeasurable
-  have hpointFactor (x : X) (y : Y) :
-      (∫⁻ ξ : Plane,
+  have hpointFactor (x : X) (y : Y) : (∫⁻ ξ : Plane,
         g (x, ξ) * ENNReal.ofReal (heatKernel s (η y - ξ)) * R x y * f y ∂volume) ≤
-      ENNReal.ofReal (c * s ^ (-1 / p)) *
-        (S x * (R x y * f y)) := by
+      ENNReal.ofReal (c * s ^ (-1 / p)) * (S x * (R x y * f y)) := by
     have hHeat : Measurable (fun ξ : Plane =>
         ENNReal.ofReal (heatKernel s (η y - ξ))) := by
       exact ((measurable_heatKernel s).comp

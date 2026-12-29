@@ -236,7 +236,7 @@ theorem IsContinuousBrownianIntegral.finite_stopped_input
     apply tendsto_iff_norm_sub_tendsto_zero.mpr
     exact squeeze_zero (fun n => norm_nonneg _) hb (by simpa only [Function.comp_def, sub_self,
       norm_zero] using
-      ((((continuous_subtype_val.tendsto f).comp hF).sub_const f.1).norm))
+      ((((continuous_subtypeVal.tendsto f).comp hF).sub_const f.1).norm))
   have hemem := isClosed_elementaryIntegralDomain_provider.mem_of_tendsto hde
     (Eventually.of_forall (fun n => (d n).2))
   let g : elementaryIntegralDomain ℱ T P := ⟨e, hemem⟩
@@ -363,7 +363,7 @@ theorem IsContinuousBrownianIntegral.stopped_input
       by_cases hz : z.1 ≤ (τ z.2).1
       · exact Eventually.of_forall (fun n => by
           simp only [x, v, ite_eq_left (hz.trans (hge n z.2)), ite_eq_left hz])
-      have ht := (continuous_subtype_val.tendsto (τ z.2)).comp (hσlim z.2)
+      have ht := (continuous_subtypeVal.tendsto (τ z.2)).comp (hσlim z.2)
       filter_upwards [(tendsto_order.1 ht).2 _ (lt_of_not_ge hz)] with n hn
       change (σ n z.2).1 < z.1 at hn
       simp only [x, v, ite_eq_right (not_le_of_gt hn), ite_eq_right hz]

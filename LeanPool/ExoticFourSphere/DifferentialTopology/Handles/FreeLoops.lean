@@ -37,7 +37,7 @@ def planeCircleParam (t : timeParameter) := sphereIsometry circleIsometry (circl
   (continuous_iff_continuousAt.mpr fun x => (smoothAt_sphereIsometry circleIsometry
     x).continuousAt).comp
     ((continuous_iff_continuousAt.mpr fun x => (smoothAt_circleParam x).continuousAt).comp
-      continuous_subtype_val)
+      continuous_subtypeVal)
 
 lemma planeCircleParam_surj : Surjective planeCircleParam := by
  intro x

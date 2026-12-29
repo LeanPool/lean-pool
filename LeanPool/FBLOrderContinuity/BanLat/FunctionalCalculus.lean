@@ -229,10 +229,10 @@ noncomputable def posHomFunctions (n : ℕ) :
         simp
       add_mem' := by
         intro f g hf hg c hc x
-        simp only [ContinuousMap.add_apply, hf c hc x, hg c hc x, smul_add]
+        simp only [add_apply, hf c hc x, hg c hc x, smul_add]
       smul_mem' := by
         intro a f hf c hc x
-        simp only [ContinuousMap.smul_apply, hf c hc x, smul_smul, mul_comm]
+        simp only [smul_apply, hf c hc x, smul_smul, mul_comm]
     }
   sup_mem' := by
     intro f g hf hg c hc x
@@ -340,7 +340,7 @@ noncomputable def restrict :
   refine
     { toFun := fun f =>
         ⟨fun x => f (x : Fin n → ℝ),
-          f.1.continuous.comp continuous_subtype_val⟩
+          f.1.continuous.comp continuous_subtypeVal⟩
       map_add' := ?_
       map_smul' := ?_
       map_sup' := ?_
@@ -364,8 +364,8 @@ noncomputable def normalize :
 /-- Normalization is continuous away from the origin. -/
 theorem continuous_normalize : Continuous (normalize (n := n)) := by
   apply continuous_induced_rng.mpr
-  exact (continuous_norm.comp continuous_subtype_val).inv₀
-    (fun x => norm_ne_zero_iff.mpr x.2) |>.smul continuous_subtype_val
+  exact (continuous_norm.comp continuous_subtypeVal).inv₀
+    (fun x => norm_ne_zero_iff.mpr x.2) |>.smul continuous_subtypeVal
 
 /-- For every `x ∈ ℝⁿ, x ≠ 0`, `‖x‖_∞ · normalize x = x`. -/
 lemma norm_smul_normalize (x : {x : Fin n → ℝ // x ≠ 0}) :
@@ -509,7 +509,7 @@ noncomputable def extend : C(ellInfinityUnitSphere n, ℝ) → posHomFunctions n
       rw [continuousOn_iff_continuous_domRestrict]
       change Continuous (fun y : {y : Fin n → ℝ // y ≠ 0} => radialExtension f y)
       apply Continuous.congr
-        ((continuous_norm.comp continuous_subtype_val).smul
+        ((continuous_norm.comp continuous_subtypeVal).smul
           (f.continuous.comp (continuous_normalize (n := n))))
       intro y
       exact (radialExtension_of_ne f y.2).symm

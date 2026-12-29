@@ -109,38 +109,27 @@ private theorem dirs_endpoint_angle {N a₀ i j : ℤ} {t₀ L α β F : ℝ}
 /-- Aperture Lemma dirs, for the terminal minimum and for both ends of a free chord. -/
 theorem exists_angle_le_of_regAbove_of_bounds (μ : PtNorm 1) (t₀ : ℝ) (ht₀ : |t₀| ≤ 1)
     (d₀ D₀ b₀ δ r : ℝ) (hd₀ : 0 < d₀) (hD₀ : 0 < D₀) (hδ : 1 / 2 < δ) (hδ₁ : δ ≤ 1) (hr : 0 < r)
-    (hG : ∀ v : ℝ, |v| ≤ r →
-      d₀ * v ^ 2 ≤ slopeCost μ (t₀ + v) - slopeCost μ t₀ - b₀ * v ∧
-        slopeCost μ (t₀ + v) - slopeCost μ t₀ - b₀ * v ≤ D₀ * |v| ^ (1 + δ))
-    (α L : ℝ) (hα : 0 < α) (hL : 0 < L)
-    (v : ℝ≥0) (θ aS C c₁ Cs : ℝ) (hθ : 0 < θ) (haS : 1 / 2 < aS)
-    (haS₁ : aS < 0.6) (haSδ : aS < δ) (hC : 0 < C) (hc₁ : 0 < c₁) (hCs : 0 < Cs) :
-    ∃ A η l₀ : ℝ, 0 < A ∧ 0 < η ∧ η < 1 / 10 ∧ 1 ≤ l₀ ∧
-      (∀ (N : ℤ), 2 ≤ N → ∀ (p : Vertex 1), InStrip 0 N p →
-        ∀ l : ℝ, l₀ ≤ l → 4 * l ≤ ((N - p.1 : ℤ) : ℝ) →
-        ∀ (ω : Config 1), RegAbove μ v θ aS C c₁ Cs N p l ω →
-        ∀ f : ℤ → ℝ,
-          (∀ i j : ℤ, |(f i + b₀ * i) - (f j + b₀ * j)| ≤ L * (N : ℝ) ^ (-α) * |(i : ℝ) - j|) →
-          ∀ (j : ℤ) (γ : (latticeGraph 1).Walk p (vtx N j)),
-            IsStripWalk 0 N γ → γ.IsPath →
-            (((walkCost ω γ : ℝ) + f j : ℝ) : EReal) = termCost N ω f p →
-            ∀ z ∈ γ.support, l ≤ ‖point z - point p‖ →
-              InnerProductGeometry.angle (point z - point p) (pt2 1 t₀) ≤
-                A * ‖point z - point p‖ ^ (-η)) ∧
-      (∀ (N : ℤ), 2 ≤ N → ∀ a i j : ℤ,
+    (hG : ∀ v : ℝ, |v| ≤ r → d₀ * v ^ 2 ≤ slopeCost μ (t₀ + v) - slopeCost μ t₀ - b₀ * v ∧
+    slopeCost μ (t₀ + v) - slopeCost μ t₀ - b₀ * v ≤ D₀ * |v| ^ (1 + δ)) (α L : ℝ) (hα : 0 < α)
+    (hL : 0 < L) (v : ℝ≥0) (θ aS C c₁ Cs : ℝ) (hθ : 0 < θ) (haS : 1 / 2 < aS) (haS₁ : aS < 0.6)
+    (haSδ : aS < δ) (hC : 0 < C) (hc₁ : 0 < c₁) (hCs : 0 < Cs) : ∃ A η l₀ : ℝ, 0 < A ∧ 0 < η ∧ η <
+    1 / 10 ∧ 1 ≤ l₀ ∧ (∀ (N : ℤ), 2 ≤ N → ∀ (p : Vertex 1), InStrip 0 N p → ∀ l : ℝ, l₀ ≤ l → 4 *
+    l ≤ ((N - p.1 : ℤ) : ℝ) → ∀ (ω : Config 1), RegAbove μ v θ aS C c₁ Cs N p l ω → ∀ f : ℤ → ℝ,
+    (∀ i j : ℤ, |(f i + b₀ * i) - (f j + b₀ * j)| ≤ L * (N : ℝ) ^ (-α) * |(i : ℝ) - j|) → ∀
+    (j : ℤ) (γ : (latticeGraph 1).Walk p (vtx N j)), IsStripWalk 0 N γ → γ.IsPath →
+    (((walkCost ω γ : ℝ) + f j : ℝ) : EReal) = termCost N ω f p → ∀ z ∈ γ.support, l ≤ ‖point z -
+    point p‖ → InnerProductGeometry.angle (point z - point p) (pt2 1 t₀) ≤ A * ‖point z - point p‖
+    ^ (-η)) ∧ (∀ (N : ℤ), 2 ≤ N → ∀ a i j : ℤ,
         |((j : ℝ) - i) / N - t₀| ≤ L * (N : ℝ) ^ (-α) →
         ∀ l : ℝ, l₀ ≤ l → 4 * l ≤ N → ∀ ω : Config 1,
         RegAbove μ v θ aS C c₁ Cs N (vtx a i) l ω →
         RegAbove μ v θ aS C c₁ Cs N (vtx (a + N) j) l ω →
-        ∀ γ : (latticeGraph 1).Walk (vtx a i) (vtx (a + N) j), γ.IsPath →
-          walkCost ω γ = passageTime ω (vtx a i) (vtx (a + N) j) →
-          ∀ z ∈ γ.support,
-            (l ≤ ‖point z - point (vtx a i)‖ →
-              InnerProductGeometry.angle (point z - point (vtx a i)) (pt2 1 t₀) ≤
-                A * ‖point z - point (vtx a i)‖ ^ (-η)) ∧
-            (l ≤ ‖point (vtx (a + N) j) - point z‖ →
-              InnerProductGeometry.angle (point (vtx (a + N) j) - point z) (pt2 1 t₀) ≤
-                A * ‖point (vtx (a + N) j) - point z‖ ^ (-η))) := by
+        ∀ γ : (latticeGraph 1).Walk (vtx a i) (vtx (a + N) j), γ.IsPath → walkCost ω γ =
+          passageTime ω (vtx a i) (vtx (a + N) j) → ∀ z ∈ γ.support, (l ≤ ‖point z - point
+          (vtx a i)‖ → InnerProductGeometry.angle (point z - point (vtx a i)) (pt2 1 t₀) ≤ A *
+          ‖point z - point (vtx a i)‖ ^ (-η)) ∧ (l ≤ ‖point (vtx (a + N) j) - point z‖ →
+          InnerProductGeometry.angle (point (vtx (a + N) j) - point z) (pt2 1 t₀) ≤ A * ‖point
+          (vtx (a + N) j) - point z‖ ^ (-η))) := by
   let a := (aS + δ) / 2
   have ha : aS < a := by dsimp [a]; linarith
   have haδ : a < δ := by dsimp [a]; linarith
@@ -152,27 +141,24 @@ theorem exists_angle_le_of_regAbove_of_bounds (μ : PtNorm 1) (t₀ : ℝ) (ht�
     exists_regAbove_estimates μ v θ aS C c₁ Cs hθ haS haS₁ hC hc₁ hCs
   obtain ⟨H, T₂, hH, _, hchord⟩ :=
     dirs_exists_strip_chord_upper μ v θ aS C c₁ Cs a hθ haS haS₁ hC hc₁ hCs ha
-  obtain ⟨M, F, T₃, hM, hF, _, hterminal⟩ :=
-    dirs_exists_terminal_bounds μ t₀ ht₀ d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG α L hα hL
-      v θ aS C c₁ Cs a β hθ haS haS₁ hC hc₁ hCs ha hβ hβa hβα
+  obtain ⟨M, F, T₃, hM, hF, _, hterminal⟩ := dirs_exists_terminal_bounds μ t₀ ht₀ d₀ D₀ b₀ δ r hd₀
+    hD₀ hδ hδ₁ hr hG α L hα hL v θ aS C c₁ Cs a β hθ haS haS₁ hC hc₁ hCs ha hβ hβa hβα
   obtain ⟨B, ε, hB, hε, hgeom⟩ :=
     dirs_exists_angle_triangle_bound μ t₀ ht₀ d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG
   let M' := max M (2 * A)
   let F' := max F (L * (2 + L) ^ β)
   let K := 3 * A + H
   have hK : 0 < K := by positivity
-  obtain ⟨η, T₄, hη, hη', _, hiter⟩ :=
-    dirs_exists_induction_cutoff t₀ a δ β K M' F' ε B (by linarith) haδ hδ₁ hβ hK
-      (hM.trans (le_max_left _ _)) (hF.trans_le (le_max_left _ _)) hε hB
+  obtain ⟨η, T₄, hη, hη', _, hiter⟩ := dirs_exists_induction_cutoff t₀ a δ β K M' F' ε B
+    (by linarith) haδ hδ₁ hβ hK (hM.trans (le_max_left _ _)) (hF.trans_le (le_max_left _ _)) hε hB
   let T := max T₁ (max T₂ (max T₃ T₄))
   have hT : 1 ≤ T := hT₁.trans (le_max_left _ _)
   have hTT₂ : T₂ ≤ T := (le_max_left _ _).trans (le_max_right _ _)
   have hTT₃ : T₃ ≤ T := (le_max_left _ _).trans ((le_max_right _ _).trans (le_max_right _ _))
   have hTT₄ : T₄ ≤ T := (le_max_right _ _).trans ((le_max_right _ _).trans (le_max_right _ _))
-  have hwalk {N : ℤ} (hN : 2 ≤ N) {p y : Vertex 1} {l : ℝ} (hl : T ≤ l)
-      {ω : Config 1} (hreg : RegAbove μ v θ aS C c₁ Cs N p l ω)
-      (γ : (latticeGraph 1).Walk p y) (σ : ℝ) (hσ : σ = 1 ∨ σ = -1)
-      (hend : l ≤ ‖point y - point p‖)
+  have hwalk {N : ℤ} (hN : 2 ≤ N) {p y : Vertex 1} {l : ℝ} (hl : T ≤ l) {ω : Config 1}
+      (hreg : RegAbove μ v θ aS C c₁ Cs N p l ω) (γ : (latticeGraph 1).Walk p y) (σ : ℝ)
+      (hσ : σ = 1 ∨ σ = -1) (hend : l ≤ ‖point y - point p‖)
       (hconf : ∀ z ∈ γ.support, ‖point z - point p‖ ≤ M' * ‖point y - point p‖)
       (hfin : angle (σ • (point y - point p)) (pt2 1 t₀) ≤ F' * ‖point y - point p‖ ^ (-β))
       (hup : ∀ j ≤ γ.length, ∀ R : ℝ, l ≤ R → ‖point (γ.getVert j) - point p‖ ≤ R →
@@ -244,10 +230,8 @@ theorem exists_angle_le_of_regAbove_of_bounds (μ : PtNorm 1) (t₀ : ℝ) (ht�
       linarith only [dirs_term_compare hN ω f hp γ hmin j]
     rw [one_mul]
     conv_lhs => rw [← one_smul ℝ (point z - point p)]
-    refine hwalk hN hl hreg γ 1 (Or.inl rfl) hend
-      (fun z hz => (hconf z hz).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (norm_nonneg
-        _)))
-      ?_ ?_ z hz hzl
+    refine hwalk hN hl hreg γ 1 (Or.inl rfl) hend (fun z hz => (hconf z hz).trans
+      (mul_le_mul_of_nonneg_right (le_max_left _ _) (norm_nonneg _))) ?_ ?_ z hz hzl
     · rw [one_smul]
       exact hfin.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity))
     · intro k _ R hR hk hs
@@ -262,8 +246,7 @@ theorem exists_angle_le_of_regAbove_of_bounds (μ : PtNorm 1) (t₀ : ℝ) (ht�
         simpa only [ENNReal.coe_toReal, contactDist] using h
       have hcost := dirs_prefix_cost_le γ ω (hgeod.trans (contactDist_triangle hN ω hp hks hy)) hle
       have hupper := hchord N hN p l (hTT₂.trans hl) ω hreg R hR p (γ.getVert k)
-        (by simpa using (show 0 ≤ R by linarith only [hT, hl, hR])) hk hp hks
-        (by
+        (by simpa using (show 0 ≤ R by linarith only [hT, hl, hR])) hk hp hks (by
           change |((γ.getVert k).2 0 : ℝ) - p.2 0| ≤ 2 * |((γ.getVert k).1 : ℝ) - p.1| at hs
           simpa only [Int.cast_sub] using hs)
       exact hcost.trans (hupper.trans (by
@@ -278,8 +261,7 @@ theorem exists_angle_le_of_regAbove_of_bounds (μ : PtNorm 1) (t₀ : ℝ) (ht�
     have hls : l ≤ s := by linarith only [hT, hl, hN', hNs]
     have hfree {u w : Vertex 1} (q : (latticeGraph 1).Walk u w) (hq : q.IsPath)
         (heq : walkCost ω q = passageTime ω u w) (hreg : RegAbove μ v θ aS C c₁ Cs N u l ω)
-        (σ : ℝ) (hσ : σ = 1 ∨ σ = -1)
-        (hs' : ‖point w - point u‖ = s)
+        (σ : ℝ) (hσ : σ = 1 ∨ σ = -1) (hs' : ‖point w - point u‖ = s)
         (hθ' : angle (σ • (point w - point u)) (pt2 1 t₀) ≤ F' * s ^ (-β))
         (z : Vertex 1) (hz : z ∈ q.support) (hzl : l ≤ ‖point z - point u‖) :
         angle (σ • (point z - point u)) (pt2 1 t₀) ≤ ‖point z - point u‖ ^ (-η) := by

@@ -122,7 +122,7 @@ theorem IsBrownianVectorOn.restrict_provider
   refine ⟨hB.probability, hB.posSemidef, hB.zero, ?_, ?_, ?_, ?_⟩
   · exact fun u => hB.adapted ⟨u.1, u.2.trans hST⟩
   · filter_upwards [hB.continuous] with ω hω
-    exact hω.comp (continuous_subtype_val.subtype_mk _)
+    exact hω.comp (continuous_subtypeVal.subtype_mk _)
   · exact fun s t hst => hB.hasLaw_sub _ _ hst
   · exact fun s t hst => hB.indep_past _ _ hst
 
@@ -316,7 +316,7 @@ theorem isBrownianVectorOn_pi_provider
     exact le_iSup₂_of_le u.1 le_rfl le_rfl
   · exact Filter.Eventually.of_forall fun w =>
       (PiLp.continuous_toLp 2 (fun _ : ι => ℝ)).comp (continuous_pi fun i =>
-        (w i).continuous.comp continuous_subtype_val)
+        (w i).continuous.comp continuous_subtypeVal)
   · intro s t hst
     -- Independent scalar Gaussian increments combine to the isotropic vector law.
     have hscalar (i : ι) := VectorFiltrationAux.scalar_hasLaw_sub (hW i) hst
@@ -375,7 +375,7 @@ theorem isBrownianReal_iff_forall_isBrownianVectorOn_provider
     · exact fun u => hemb.comp (hmad u.1)
     · filter_upwards [h.cont] with ω hω
       exact (PiLp.continuous_toLp 2 (fun _ : Fin 1 => ℝ)).comp
-        (continuous_pi fun _ => hω.comp continuous_subtype_val)
+        (continuous_pi fun _ => hω.comp continuous_subtypeVal)
     · intro s t hst
       have hl := VectorFiltrationAux.hasLaw_scalar_vector
         (VectorFiltrationAux.scalar_hasLaw_sub h hst)

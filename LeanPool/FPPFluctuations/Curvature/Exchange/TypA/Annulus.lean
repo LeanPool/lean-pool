@@ -222,7 +222,7 @@ theorem typA_annulus_failures_le (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         exact mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by norm_num) hJ) (Real.exp_pos _).le
       _ = Real.exp (-(20 * P / c) * R.card) := by
         rw [show (2 : ℝ) ^ R.card = Real.exp (R.card * Real.log 2) by
-          rw [Real.exp_nat_mul, Real.exp_log (by norm_num)], ← Real.exp_add]
+          rw [Real.exp_natCast_mul, Real.exp_log (by norm_num)], ← Real.exp_add]
         congr 1
         dsimp [u, a]
         field_simp

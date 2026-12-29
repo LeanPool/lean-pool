@@ -34,12 +34,12 @@ def coeff (χ : Space) : Space →L[ℂ] ℂ :=
     (show Space →ₗ[ℂ] ℂ from
       { toFun := fun f => ∫ q, χ q * f q ∂μ
         map_add' := fun f g => by
-          simp only [ContinuousMap.add_apply, mul_add]
+          simp only [add_apply, mul_add]
           exact
             integral_add (int (χ.continuous.mul f.continuous))
               (int (χ.continuous.mul g.continuous))
         map_smul' := fun c f => by
-          simp only [ContinuousMap.smul_apply, smul_eq_mul, RingHom.id_apply,
+          simp only [smul_apply, smul_eq_mul, RingHom.id_apply,
             ← integral_const_mul, mul_left_comm c] })
     ‖χ‖
     (fun f => by

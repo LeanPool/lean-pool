@@ -77,7 +77,7 @@ private theorem zero_pairing_of_cutoff
     change Tendsto (fun j => M (z j)) atTop (𝓝 (φ : SobolevSpace Ω p))
     rw [← hfix]
     exact (M.continuous.tendsto (φ : SobolevSpace Ω p)).comp
-      ((continuous_subtype_val.tendsto φ).comp hzlim)
+      ((continuous_subtypeVal.tendsto φ).comp hzlim)
   have hw : ∀ j, L (w j) = 0 := by
     intro j
     obtain ⟨hs, hc, hsupport, hv, -⟩ := hz j

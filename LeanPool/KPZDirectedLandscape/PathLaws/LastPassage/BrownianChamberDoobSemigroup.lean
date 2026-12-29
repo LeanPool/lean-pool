@@ -105,7 +105,7 @@ theorem brownianChamberDoobKernel_lintegral {n : ℕ} (t : ℝ≥0) (ht : 0 < t)
     apply continuous_pi; intro j
     change Continuous (fun y : Fin n → ℝ => y i ^ (j : ℕ))
     fun_prop
-  rw [← lintegral_map hf measurable_subtype_coe,
+  rw [← lintegral_map hf measurable_subtypeVal,
     brownianChamberDoobKernel_map_eq_standard_killed_tilt t ht x,
     lintegral_withDensity_eq_lintegral_mul _ hv hf]
   rfl
@@ -140,7 +140,7 @@ theorem brownianChamberDoobKernel_lintegral_comp {n : ℕ} (s q : ℝ≥0)
     ∫⁻ z, f z.1 ∂((brownianChamberDoobKernel q) ∘ₖ (brownianChamberDoobKernel s)) x =
         ∫⁻ y, G y.1 ∂brownianChamberDoobKernel s x := by
           rw [Kernel.lintegral_comp _ _ _ (show Measurable (fun z : BrownianChamber n => f z.1) from
-            hf.comp measurable_subtype_coe)]
+            hf.comp measurable_subtypeVal)]
           exact lintegral_congr fun y => hinner y
     _ = ∫⁻ y, R x.1 y * G y ∂brownianChamberKernel n s x.1 :=
         brownianChamberDoobKernel_lintegral s hs x G hG
@@ -182,21 +182,21 @@ theorem brownianChamberDoobKernel_semigroup (n : ℕ) (s q : ℝ≥0) :
     simpa only [add_zero] using (brownianChamberDoobKernel_comp_zero (n := n) s).2.symm
   -- At positive times, ambient test integrals identify the subtype laws.
   ext x : 1
-  apply (MeasurableEmbedding.subtype_coe (measurableSet_brownian_chamber n)).map_injective
+  apply (MeasurableEmbedding.subtypeVal (measurableSet_brownian_chamber n)).map_injective
   ext A hA
   let f : (Fin n → ℝ) → ℝ≥0∞ := A.indicator 1
   have hf : Measurable f := measurable_const.indicator hA
   calc
     (brownianChamberDoobKernel (s + q) x).map Subtype.val A =
         ∫⁻ z, f z.1 ∂brownianChamberDoobKernel (s + q) x := by
-          rw [← lintegral_map hf measurable_subtype_coe]
+          rw [← lintegral_map hf measurable_subtypeVal]
           exact (lintegral_indicator_one hA).symm
     _ = ∫⁻ z, f z.1 ∂((brownianChamberDoobKernel q) ∘ₖ (brownianChamberDoobKernel s)) x :=
         (brownianChamberDoobKernel_lintegral_comp s q (pos_iff_ne_zero.mpr hs)
           (pos_iff_ne_zero.mpr hq) x f hf).symm
     _ = (((brownianChamberDoobKernel q) ∘ₖ (brownianChamberDoobKernel s)) x).map
         Subtype.val A := by
-          rw [← lintegral_map hf measurable_subtype_coe]
+          rw [← lintegral_map hf measurable_subtypeVal]
           exact lintegral_indicator_one hA
 
 end PathLaws

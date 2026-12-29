@@ -81,7 +81,7 @@ theorem measurable_gluePhysicalPaths : Measurable gluePhysicalPaths := by
   have ht : Measurable (fun f : {f : ∀ i : I, C(K i, ℝ) // Compatible K f} =>
       (⟨liftedRectanglePaths f.1, liftedRectanglePaths_compatible f.1 f.2⟩ :
         {g : ∀ i : I, C(S i, ℝ) // Compatible S g})) :=
-    (measurable_liftedRectanglePaths.comp measurable_subtype_coe).subtype_mk
+    (measurable_liftedRectanglePaths.comp measurable_subtypeVal).subtype_mk
   have hg : Measurable (PathLaws.glue S liftedRectangle_interior_cover) := by
     exact (PathLaws.continuous_glue S liftedRectangle_interior_cover
       isCompact_strictTimeLiftedRectangle).measurable
@@ -127,7 +127,7 @@ theorem exists_globalLaw_of_compatible
   let T := {f : ∀ i : I, C(K i, ℝ) // Compatible K f}
   let ν : Measure T := (Q : Measure (∀ i : I, C(K i, ℝ))).comap Subtype.val
   have hme : MeasurableEmbedding (Subtype.val : T → ∀ i : I, C(K i, ℝ)) :=
-    MeasurableEmbedding.subtype_coe (isClosed_compatible K).measurableSet
+    MeasurableEmbedding.subtypeVal (isClosed_compatible K).measurableSet
   -- Full mass on the closed compatibility set recovers the joint law.
   have hmap : ν.map Subtype.val = (Q : Measure (∀ i : I, C(K i, ℝ))) := by
     rw [hme.map_comap]

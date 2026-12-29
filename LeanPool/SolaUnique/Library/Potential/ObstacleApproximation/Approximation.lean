@@ -259,9 +259,9 @@ theorem OA4_comap_eq {n : ℕ} {Q D : TopologicalSpace.Opens (Fin n → ℝ)}
     (Measure.comap Subtype.val (μ.map Subtype.val) : Measure D) =
       Measure.comap (fun x : D => (⟨x.1, hDQ x.2⟩ : Q)) μ := by
   have hD : MeasurableEmbedding (Subtype.val : D → Fin n → ℝ) :=
-    MeasurableEmbedding.subtype_coe D.isOpen.measurableSet
+    MeasurableEmbedding.subtypeVal D.isOpen.measurableSet
   have hQ : MeasurableEmbedding (Subtype.val : Q → Fin n → ℝ) :=
-    MeasurableEmbedding.subtype_coe Q.isOpen.measurableSet
+    MeasurableEmbedding.subtypeVal Q.isOpen.measurableSet
   have hI : MeasurableEmbedding (fun x : D => (⟨x.1, hDQ x.2⟩ : Q)) :=
     (OA4_isOpenEmbedding_inclusion hDQ).measurableEmbedding
   ext t ht
@@ -279,9 +279,9 @@ theorem OA4_integral_comap {n : ℕ} {Q D : TopologicalSpace.Opens (Fin n → �
     {φ : (Fin n → ℝ) → ℝ} (hφ : ∀ x, x ∉ (D : Set (Fin n → ℝ)) → φ x = 0) :
     ∫ y : D, φ y ∂(Measure.comap Subtype.val (μ.map Subtype.val)) = ∫ y : Q, φ y ∂μ := by
   have hD : MeasurableEmbedding (Subtype.val : D → Fin n → ℝ) :=
-    MeasurableEmbedding.subtype_coe D.isOpen.measurableSet
+    MeasurableEmbedding.subtypeVal D.isOpen.measurableSet
   have hQ : MeasurableEmbedding (Subtype.val : Q → Fin n → ℝ) :=
-    MeasurableEmbedding.subtype_coe Q.isOpen.measurableSet
+    MeasurableEmbedding.subtypeVal Q.isOpen.measurableSet
   rw [← hD.integral_map φ, hD.map_comap, Subtype.range_coe,
     setIntegral_eq_integral_of_forall_compl_eq_zero hφ, hQ.integral_map]
 

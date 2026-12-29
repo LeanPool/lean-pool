@@ -51,7 +51,7 @@ theorem brownianChamberDoobPathLaw_mass_pos {n : ℕ} (T : ℝ≥0) (hT : 0 < T)
   let := brownianChamberDoobKernel_isMarkov (n := n) T
   have h := congrArg (fun μ => μ Set.univ) (brownianChamberDoobPathLaw_endpoint T hT x)
   rw [Measure.map_apply he MeasurableSet.univ,
-    Measure.map_apply measurable_subtype_coe MeasurableSet.univ] at h
+    Measure.map_apply measurable_subtypeVal MeasurableSet.univ] at h
   simpa only [Set.preimage_univ, measure_univ] using h
 
 /-- At zero time the literal compact tilt is the constant initial path, by
@@ -405,7 +405,7 @@ def brownianChamberPathRestrict {n : ℕ} (s q : ℝ≥0)
     Fin n → C(Set.Icc (0 : ℝ) s, ℝ) :=
   fun i => (X i).comp ⟨fun t => ⟨t.1, t.2.1, t.2.2.trans (by exact_mod_cast (le_self_add : s ≤ s +
     q))⟩,
-    continuous_subtype_val.subtype_mk _⟩
+    continuous_subtypeVal.subtype_mk _⟩
 
 /-- Restriction of compact paths is measurable, by `ContinuousMap.measurable_iff_eval`. -/
 theorem measurable_brownianChamberPathRestrict {n : ℕ} (s q : ℝ≥0) :

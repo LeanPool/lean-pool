@@ -447,7 +447,7 @@ theorem detrended_ordered_clock_interval_source (s : ℝ)
   classical
   let v (L : PathLaws.LastPassage.AiryIntervalSource s) (j : ℕ) := L.1 j s
   have hv : Measurable v := Measurable.of_eval fun j =>
-    (ContinuousMap.measurable_eval s).comp ((measurable_pi_apply j).comp measurable_subtype_coe)
+    (ContinuousMap.measurable_eval s).comp ((measurable_pi_apply j).comp measurable_subtypeVal)
   have hord : ∀ᵐ x ∂(P : Measure (ℕ → ℝ)), StrictAnti x ∧ Tendsto x atTop atBot := by
     rw [← hμ]
     exact (ae_map_iff hv.aemeasurable measurableSet_ranked_clock_good).mpr
@@ -573,17 +573,17 @@ theorem exists_detrended_ordered_clock_interval_configuration (s a b : ℝ) (hab
     apply Measurable.subtype_mk
     exact Measurable.of_eval fun j =>
       (ContinuousMap.continuous_const' (X := ℝ)).measurable.comp
-        ((measurable_pi_apply j).comp measurable_subtype_coe)
+        ((measurable_pi_apply j).comp measurable_subtypeVal)
   let read (L : PathLaws.LastPassage.AiryIntervalSource s) (j : ℕ) := L.1 j s
   have hread : Measurable read := Measurable.of_eval fun j =>
-    (ContinuousMap.measurable_eval s).comp ((measurable_pi_apply j).comp measurable_subtype_coe)
+    (ContinuousMap.measurable_eval s).comp ((measurable_pi_apply j).comp measurable_subtypeVal)
   -- Restrict to the full-measure good sequences before lifting the ranks.
   let μ := Q.map lift
   have hμ : μ.map read = (P : Measure (ℕ → ℝ)) := by
     change (Q.map lift).map read = _
     rw [Measure.map_map hread hlift]
     change Q.map Subtype.val = _
-    rw [map_comap_subtype_coe measurableSet_ranked_clock_good]
+    rw [map_comap_subtypeVal measurableSet_ranked_clock_good]
     exact Measure.restrict_eq_self_of_ae_mem (s := G) hord
   exact ⟨P, μ, hord, hP, hμ,
     detrended_ordered_clock_interval_factorial_correlation s a b hab P hP μ hμ⟩

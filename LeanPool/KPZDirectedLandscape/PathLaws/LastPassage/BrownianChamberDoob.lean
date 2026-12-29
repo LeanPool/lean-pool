@@ -70,7 +70,7 @@ theorem measurable_brownian_chamber_density {n : ℕ} (t : ℝ≥0) :
         (Matrix.vandermonde p.2).det) / (Matrix.vandermonde p.1.1).det)) := by
   -- The Gaussian and both determinants are continuous in their coordinates.
   have hx : Continuous (fun p : BrownianChamber n × (Fin n → ℝ) => p.1.1) :=
-    continuous_subtype_val.comp continuous_fst
+    continuous_subtypeVal.comp continuous_fst
   apply Measurable.ennreal_ofReal
   apply Measurable.div
   · apply Continuous.measurable
@@ -110,7 +110,7 @@ noncomputable def brownianChamberAmbientKernel {n : ℕ} (t : ℝ≥0) :
 noncomputable def brownianChamberPositiveKernel {n : ℕ} (t : ℝ≥0) :
     Kernel (BrownianChamber n) (BrownianChamber n) :=
   (brownianChamberAmbientKernel t).comapRight
-    (MeasurableEmbedding.subtype_coe (measurableSet_brownian_chamber n))
+    (MeasurableEmbedding.subtypeVal (measurableSet_brownian_chamber n))
 
 /-- The chamber transition uses the identity at zero. -/
 noncomputable def brownianChamberDoobKernel {n : ℕ} (t : ℝ≥0) :
@@ -182,7 +182,7 @@ theorem brownianChamberDoobKernel_map {n : ℕ} (t : ℝ≥0) (ht : 0 < t)
   -- Map the subtype comap back to its measurable ambient support.
   rw [brownianChamberDoobKernel, ite_eq_right (ne_of_gt ht),
     brownianChamberPositiveKernel, Kernel.comapRight_apply,
-    map_comap_subtype_coe (measurableSet_brownian_chamber n),
+    map_comap_subtypeVal (measurableSet_brownian_chamber n),
     brownianChamberAmbientKernel, Kernel.restrict_apply, Kernel.withDensity_apply _
       (measurable_brownian_chamber_density t), Kernel.const_apply, Measure.restrict_restrict,
     Set.inter_self]

@@ -143,7 +143,7 @@ theorem Q2_isClosed_ge_one {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : �
     IsClosed {w : SobolevSpace Ω r | ∀ᵐ y ∂volume.restrict G, 1 ≤ w.value y} := by
   refine IsSeqClosed.isClosed fun z w hz hzw => ?_
   have hc : Continuous fun w : SobolevSpace Ω r => w.value :=
-    (WithLp.continuous_fst ..).comp continuous_subtype_val
+    (WithLp.continuous_fst ..).comp continuous_subtypeVal
   have hm := tendstoInMeasure_of_tendsto_Lp ((hc.tendsto w).comp hzw)
   obtain ⟨ns, -, hns⟩ := hm.exists_seq_tendsto_ae
   have hall : ∀ᵐ y ∂volume.restrict G, ∀ i, 1 ≤ (z (ns i)).value y :=

@@ -221,7 +221,7 @@ theorem comp_of (hT : Tun.DHT) : Tun.Comp := fun n t t' r τ m s s' u σ P T P�
     have h1 : (0 : ℂ) = 1 / 4 := congrArg Subtype.val h; norm_num at h1
   obtain ⟨a, a', v, P₃, h1⟩ :=
     one_copy (p := n * m) off_conn ⟨_, hz⟩
-      (continuous_subtype_val.comp (T.cont.comp T₂.cont)) fun y hy => by
+      (continuous_subtypeVal.comp (T.cont.comp T₂.cont)) fun y hy => by
       obtain ⟨-, a, a', v, h2, h3, -⟩ := key y hy; exact ⟨a, a', v, h2, h3⟩
   have h2 : ∀ y : M, y ≠ q4 → ((τ (σ y) : M) : ℂ) ≠ v ∧ (SameOrb a a' ↔ SameOrb s s') :=
     fun y hy => by

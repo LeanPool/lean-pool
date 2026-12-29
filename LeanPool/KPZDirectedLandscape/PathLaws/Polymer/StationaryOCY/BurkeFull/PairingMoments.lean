@@ -292,7 +292,7 @@ theorem pairing_kernel_limits_of_deps
         fun M => K0 M.val k x y := funext fun M => (hSign M k x y).2.symm
     rw [he]
     change Measurable (fun M : PolyModel β n.val => K M.val primitive0 k x y)
-    exact (measurable_kernel primitive0 k x y).comp measurable_subtype_coe
+    exact (measurable_kernel primitive0 k x y).comp measurable_subtypeVal
   constructor
   · intro y J hJ hy
     -- The analytic full-kernel limit is identified by the mixed-sign contract.

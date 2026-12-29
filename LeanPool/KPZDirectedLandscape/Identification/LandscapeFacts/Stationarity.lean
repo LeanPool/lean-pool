@@ -36,7 +36,7 @@ open PathLaws.DL PathLaws.DL.Draft
   toFun u := ⟨![u.1 0, u.1 1, u.1 2 + r, u.1 3 + r], by simpa using u.2⟩
   continuous_toFun := by
     have hc (j : Fin 4) : Continuous fun u : DirectedLandscapeDomain => u.1 j :=
-      (continuous_apply j).comp continuous_subtype_val
+      (continuous_apply j).comp continuous_subtypeVal
     refine Continuous.subtype_mk (continuous_pi fun i => ?_) _
     fin_cases i
     · exact hc 0
@@ -62,7 +62,7 @@ open PathLaws.DL PathLaws.DL.Draft
   toFun u := ⟨![u.1 0 + c, u.1 1 + c, u.1 2, u.1 3], by simpa using u.2⟩
   continuous_toFun := by
     have hc (j : Fin 4) : Continuous fun u : DirectedLandscapeDomain => u.1 j :=
-      (continuous_apply j).comp continuous_subtype_val
+      (continuous_apply j).comp continuous_subtypeVal
     refine Continuous.subtype_mk (continuous_pi fun i => ?_) _
     fin_cases i
     · exact (hc 0).add continuous_const

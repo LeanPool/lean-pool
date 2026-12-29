@@ -817,12 +817,9 @@ theorem polymerSubseqLimit_cutoffProduct_joint_tendstoInDistribution
     {s₀ s₁ s₂ : ℝ} (hs₀D : s₀ ∈ D) (hs₁D : s₁ ∈ D) (hs₂D : s₂ ∈ D)
     (hs₀ : 0 ≤ s₀) (hs₀₁ : s₀ < s₁) (hs₁₂ : s₁ < s₂)
     (Φ : C_c(Plane × Plane, ℝ)) (k : Plane → ℝ) (hk : Continuous k) (R : ℝ) :
-    TendstoInDistribution
-      (fun n (ω : Disorder) =>
-        (∫ q, Φ (q.1.1, q.2.2) * k (q.1.2 - q.2.1) *
-            ballCutoff R q.1.2 * ballCutoff R q.2.1 ∂
-              ((polymerMeasure ϑ (ψ n) s₀ s₁ ω).prod
-                (polymerMeasure ϑ (ψ n) s₁ s₂ ω)),
+    TendstoInDistribution (fun n (ω : Disorder) =>
+        (∫ q, Φ (q.1.1, q.2.2) * k (q.1.2 - q.2.1) * ballCutoff R q.1.2 * ballCutoff R q.2.1 ∂
+              ((polymerMeasure ϑ (ψ n) s₀ s₁ ω).prod (polymerMeasure ϑ (ψ n) s₁ s₂ ω)),
           ∫ p, Φ p ∂polymerMeasure ϑ (ψ n) s₀ s₂ ω))
       atTop
       (fun ω =>
@@ -834,16 +831,14 @@ theorem polymerSubseqLimit_cutoffProduct_joint_tendstoInDistribution
   obtain ⟨K, hK, C, hC, m, f, g, happrox, hsumSupport, hFsupport⟩ :=
     exists_cutoffProduct_compactTensor_approximation Φ k hk R
   let F : ((Plane × Plane) × (Plane × Plane)) → ℝ := fun q =>
-    Φ (q.1.1, q.2.2) * k (q.1.2 - q.2.1) *
-      ballCutoff R q.1.2 * ballCutoff R q.2.1
+    Φ (q.1.1, q.2.2) * k (q.1.2 - q.2.1) * ballCutoff R q.1.2 * ballCutoff R q.2.1
   have hΦouter : Continuous (fun q : (Plane × Plane) × (Plane × Plane) =>
       (q.1.1, q.2.2)) := by fun_prop
   have hkdiff : Continuous (fun q : (Plane × Plane) × (Plane × Plane) =>
       q.1.2 - q.2.1) := by fun_prop
   have hFcont : Continuous F := by
     change Continuous (fun q : (Plane × Plane) × (Plane × Plane) =>
-      Φ (q.1.1, q.2.2) * k (q.1.2 - q.2.1) *
-        ballCutoff R q.1.2 * ballCutoff R q.2.1)
+      Φ (q.1.1, q.2.2) * k (q.1.2 - q.2.1) * ballCutoff R q.1.2 * ballCutoff R q.2.1)
     exact (((Φ.continuous.comp hΦouter).mul (hk.comp hkdiff)).mul
       ((continuous_ballCutoff R).comp (by fun_prop))).mul
         ((continuous_ballCutoff R).comp (by fun_prop))
@@ -897,11 +892,9 @@ theorem polymerSubseqLimit_cutoffProduct_joint_tendstoInDistribution
     simpa [TjN, TjL, YN, YL, μN, νN] using
       polymerSubseqLimit_cutoffTensorSum_joint_tendstoInDistribution
         ϑ D ψ P Z hZ hs₀D hs₁D hs₂D hs₀₁ hs₁₂ (m j) (f j) (g j) Φ
-  have hY (j : ℕ) : TendstoInDistribution (Y j) atTop (Ylim j)
-      (fun _ => disorderLaw) P := by
+  have hY (j : ℕ) : TendstoInDistribution (Y j) atTop (Ylim j) (fun _ => disorderLaw) P := by
     have h := (hjoint j).continuous_comp hencode
-    exact h.congr
-      (fun n => Filter.Eventually.of_forall fun ω => by simp [Y])
+    exact h.congr (fun n => Filter.Eventually.of_forall fun ω => by simp [Y])
       (Filter.Eventually.of_forall fun ω => by simp [Ylim])
   have hYjNmeas (j n : ℕ) : AEMeasurable (TjN j n) disorderLaw := by
     have h := (measurable_fst.comp_aemeasurable ((hjoint j).forall_aemeasurable n))
@@ -909,40 +902,33 @@ theorem polymerSubseqLimit_cutoffProduct_joint_tendstoInDistribution
   have hYjLmeas (j : ℕ) : AEMeasurable (TjL j) P := by
     have h := measurable_fst.comp_aemeasurable (hjoint j).aemeasurable_limit
     exact h.congr (Filter.Eventually.of_forall fun ω => by simp [TjL])
-  have hmassN (n : ℕ) (ω : Disorder) :
-      ((μN n ω).prod (νN n ω)).real K ≤ U n ω * V n ω := by
+  have hmassN (n : ℕ) (ω : Disorder) : ((μN n ω).prod (νN n ω)).real K ≤ U n ω * V n ω := by
     have hμ : IsLocallyFiniteMeasure (μN n ω) :=
       isLocallyFiniteMeasure_polymerMeasure ϑ (ψ n) s₀ s₁ ω
     have hν : IsLocallyFiniteMeasure (νN n ω) :=
       isLocallyFiniteMeasure_polymerMeasure ϑ (ψ n) s₁ s₂ ω
-    have h := @hmass (μN n ω) (νN n ω) hν
-      (isLocallyFiniteMeasure_polymerMarginal ϑ (ψ n) s₀ s₁ ω)
+    have h := @hmass (μN n ω) (νN n ω) hν (isLocallyFiniteMeasure_polymerMarginal ϑ (ψ n) s₀ s₁ ω)
       (isLocallyFiniteMeasure_polymerMarginal ϑ (ψ n) s₁ s₂ ω)
     simpa [U, V, μN, νN] using h
-  have hloc₀ : ∀ᵐ ω ∂P,
-      IsLocallyFiniteMeasure (Z s₀ s₁ ω) ∧
+  have hloc₀ : ∀ᵐ ω ∂P, IsLocallyFiniteMeasure (Z s₀ s₁ ω) ∧
         IsLocallyFiniteMeasure ((Z s₀ s₁ ω).map Prod.fst) :=
     (hZ.1 s₀ hs₀D s₁ hs₁D hs₀₁).2
-  have hloc₁ : ∀ᵐ ω ∂P,
-      IsLocallyFiniteMeasure (Z s₁ s₂ ω) ∧
+  have hloc₁ : ∀ᵐ ω ∂P, IsLocallyFiniteMeasure (Z s₁ s₂ ω) ∧
         IsLocallyFiniteMeasure ((Z s₁ s₂ ω).map Prod.fst) :=
     (hZ.1 s₁ hs₁D s₂ hs₂D hs₁₂).2
-  have hmassL : ∀ᵐ ω ∂P,
-      ((Z s₀ s₁ ω).prod (Z s₁ s₂ ω)).real K ≤ UL ω * VL ω := by
+  have hmassL : ∀ᵐ ω ∂P, ((Z s₀ s₁ ω).prod (Z s₁ s₂ ω)).real K ≤ UL ω * VL ω := by
     filter_upwards [hloc₀, hloc₁] with ω h₀ h₁
     have h := @hmass (Z s₀ s₁ ω) (Z s₁ s₂ ω) h₁.1 h₀.2 h₁.2
     simpa [UL, VL] using h
   have hTNpoint (j n : ℕ) (ω : Disorder) :
-      |TN n ω - TjN j n ω| ≤
-        C / ((j : ℝ) + 1) * ((μN n ω).prod (νN n ω)).real K :=
+      |TN n ω - TjN j n ω| ≤ C / ((j : ℝ) + 1) * ((μN n ω).prod (νN n ω)).real K :=
     @cutoffProduct_integral_tensorSum_error (μN n ω) (νN n ω)
       (isLocallyFiniteMeasure_polymerMeasure ϑ (ψ n) s₀ s₁ ω)
       (isLocallyFiniteMeasure_polymerMeasure ϑ (ψ n) s₁ s₂ ω)
       K hK C F hFcont hFsupport' m f g happrox hsumSupport j
   have hTLpoint (j : ℕ) (ω : Ω)
       (h₀ : IsLocallyFiniteMeasure (Z s₀ s₁ ω)) (h₁ : IsLocallyFiniteMeasure (Z s₁ s₂ ω)) :
-      |TL ω - TjL j ω| ≤
-        C / ((j : ℝ) + 1) * ((Z s₀ s₁ ω).prod (Z s₁ s₂ ω)).real K :=
+      |TL ω - TjL j ω| ≤ C / ((j : ℝ) + 1) * ((Z s₀ s₁ ω).prod (Z s₁ s₂ ω)).real K :=
     @cutoffProduct_integral_tensorSum_error (Z s₀ s₁ ω) (Z s₁ s₂ ω) h₀ h₁
       K hK C F hFcont hFsupport' m f g happrox hsumSupport j
   have hTnmeas (n : ℕ) : AEMeasurable (TN n) disorderLaw := by
@@ -981,8 +967,7 @@ theorem polymerSubseqLimit_cutoffProduct_joint_tendstoInDistribution
       filter_upwards [hloc₀, hloc₁, hmassL] with ω h₀ h₁ hmassω
       rw [abs_sub_comm]
       exact (hTLpoint j ω h₀.1 h₁.1).trans (mul_le_mul_of_nonneg_left hmassω hcoef)
-    have h := lintegral_encoded_pair_sub_le P
-      (G := YL) (hYjLmeas j) hTLmeas hULmeas hVLmeas
+    have h := lintegral_encoded_pair_sub_le P (G := YL) (hYjLmeas j) hTLmeas hULmeas hVLmeas
       hC₀LInt hC₁LInt hC₀Lbound hC₁Lbound hcoef hpoint
     exact h.trans (ENNReal.ofReal_le_ofReal (by
       rwa [div_mul_eq_mul_div]))
@@ -990,16 +975,14 @@ theorem polymerSubseqLimit_cutoffProduct_joint_tendstoInDistribution
   let tDirect : Fin 1 → ℝ := fun _ => s₂
   let φDirect : Fin 1 → C_c(Plane × Plane, ℝ) := fun _ => Φ
   let χDirect : Fin 1 → C_c(Plane, ℝ) := fun _ => 0
-  have hDirectTimes : ∀ i : Fin 1,
-      sDirect i ∈ D ∧ tDirect i ∈ D ∧ sDirect i < tDirect i := by
+  have hDirectTimes : ∀ i : Fin 1, sDirect i ∈ D ∧ tDirect i ∈ D ∧ sDirect i < tDirect i := by
     intro i
     fin_cases i
     exact ⟨hs₀D, hs₂D, by linarith⟩
   have hDirectDist := hZ.2 1 sDirect tDirect hDirectTimes φDirect χDirect
   have hYNmeas (n : ℕ) : AEMeasurable (YN n) disorderLaw := by
     have h := measurable_fst.comp_aemeasurable
-      ((measurable_pi_apply (0 : Fin 1)).comp_aemeasurable
-        (hDirectDist.forall_aemeasurable n))
+      ((measurable_pi_apply (0 : Fin 1)).comp_aemeasurable (hDirectDist.forall_aemeasurable n))
     exact h.congr (Filter.Eventually.of_forall fun ω => by
       simp [YN, φDirect, sDirect, tDirect, χDirect])
   have hYLmeas : AEMeasurable YL P := by

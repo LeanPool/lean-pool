@@ -79,7 +79,7 @@ lemma Boe.bot {Y : ℂ → ℂ → ℂ} (hY : Boe Y) (c : ℂ) : Bot c (fun ζ =
   sq ζ
     hζ := by
     obtain ⟨h1, h2⟩ := one_lt_exp (c := c) hζ
-    rw [hY.dyn _ _ h1 h2, ← Complex.exp_nat_mul]; norm_num
+    rw [hY.dyn _ _ h1 h2, ← Complex.exp_natCast_mul]; norm_num
   per ζ _ := by rw [Complex.exp_periodic ζ]
   inj ζ ζ' h h'
     he := by
@@ -146,7 +146,7 @@ noncomputable def Ang.portrait {ψ : ℂ → ℂ} {nm k : ℕ} {V : ℂ → ℂ}
     obtain ⟨h1, h2⟩ :=
       one_lt_exp (c := ψ μ) (ζ := dp (θ j) d) (by rw [hG]; exact dp_pos _ _)
     obtain ⟨m, hm⟩ := h.dyn j
-    rw [hY.dyn _ _ h1 h2, ← Complex.exp_nat_mul]
+    rw [hY.dyn _ _ h1 h2, ← Complex.exp_natCast_mul]
     have := dp_mul (θ j) d 1
     simp only [pow_one, Nat.cast_one] at this
     rw [Nat.cast_ofNat, this, hm, Y_int]

@@ -194,7 +194,7 @@ lemma near_word (hF : ∀ n, {i : T.P | T.period i = n}.Finite) (w : List T.P) (
     by_cases h : v = w ++ [i]
     · exact Eventually.of_forall fun _ _ => h
     · have hc : IsClosed (Subtype.val '' T.copy v : Set ℂ) :=
-        ((isCompact_range (T.continuous_comp v)).image continuous_subtype_val).isClosed
+        ((isCompact_range (T.continuous_comp v)).image continuous_subtypeVal).isClosed
       refine
         (hc.isOpen_compl.mem_nhds ?_ |> fun k =>
               (show ∀ᶠ c in 𝓝 (pt T w i y₀), c ∈ (Subtype.val '' T.copy v : Set ℂ)ᶜ from

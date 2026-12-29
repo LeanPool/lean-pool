@@ -194,7 +194,8 @@ theorem memTriebelLizorkin_of_hasWeakLineDeriv [Nontrivial V] (hp1 : 1 < p) (hp 
 `F^m_{p,2}(V)`; the weak derivatives of order `m` along the basis vectors suffice
 (`Rd.memTriebelLizorkin_of_hasWeakLineDeriv`). -/
 theorem memTriebelLizorkin_of_memSobolev [Nontrivial V] (hp1 : 1 < p) (hp : p ≠ ∞) {m : ℕ}
-    {f : Lp ℂ p (volume : Measure V)} (hf : MemSobolev m f) : MemTriebelLizorkin (m : ℝ) 2 f := by
+    {f : Lp ℂ p (volume : Measure V)} (hf : MemSobolev m (SeminormLp.ofLp f)) :
+    MemTriebelLizorkin (m : ℝ) 2 f := by
   have hd : ∀ i : Fin m → Fin (finrank ℝ V), ∃ g : Lp ℂ p (volume : Measure V),
       HasWeakLineDeriv ⊤ (fun k => gridBasis V (i k)) f g := fun i =>
     (memSobolev_iff_exists_hasWeakLineDeriv_of_pos f).1 hf m le_rfl _
@@ -455,7 +456,8 @@ theorem exists_hasWeakLineDeriv_of_memTriebelLizorkin_of_le [Nontrivial V] (hp1 
 /-- **`F^m_{p,2} ⊆ W^m_p`**: in dimension `n ≥ 1`, for `1 < p < ∞`, every `f ∈ F^m_{p,2}(V)` lies
 in `W^m_p(V)` (`Rd.exists_hasWeakLineDeriv_of_memTriebelLizorkin_of_le`). -/
 theorem memSobolev_of_memTriebelLizorkin [Nontrivial V] (hp1 : 1 < p) (hp : p ≠ ∞) {m : ℕ}
-    {f : Lp ℂ p (volume : Measure V)} (hf : MemTriebelLizorkin (m : ℝ) 2 f) : MemSobolev m f :=
+    {f : Lp ℂ p (volume : Measure V)} (hf : MemTriebelLizorkin (m : ℝ) 2 f) :
+    MemSobolev m (SeminormLp.ofLp f) :=
   (memSobolev_iff_exists_hasWeakLineDeriv_of_pos f).2 fun _ hk w =>
     (exists_hasWeakLineDeriv_of_memTriebelLizorkin_of_le hp1 hp hk w hf).imp fun _ hg => hg.1
 
@@ -464,7 +466,8 @@ theorem memSobolev_of_memTriebelLizorkin [Nontrivial V] (hp1 : 1 < p) (hp : p �
 `Rd.triebelLizorkinNorm_le_of_hasWeakLineDeriv` and
 `Rd.exists_hasWeakLineDeriv_of_memTriebelLizorkin_of_le`. -/
 theorem memSobolev_iff_memTriebelLizorkin [Nontrivial V] (hp1 : 1 < p) (hp : p ≠ ∞) {m : ℕ}
-    (f : Lp ℂ p (volume : Measure V)) : MemSobolev m f ↔ MemTriebelLizorkin (m : ℝ) 2 f :=
+    (f : Lp ℂ p (volume : Measure V)) :
+    MemSobolev m (SeminormLp.ofLp f) ↔ MemTriebelLizorkin (m : ℝ) 2 f :=
   ⟨memTriebelLizorkin_of_memSobolev hp1 hp, memSobolev_of_memTriebelLizorkin hp1 hp⟩
 
 /-! ### The Besov sandwich -/
@@ -473,7 +476,7 @@ theorem memSobolev_iff_memTriebelLizorkin [Nontrivial V] (hp1 : 1 < p) (hp : p �
 `f ∈ W^m_p(V)` lies in the approximation space `A^m_{max(p,2)}` of the band-limited scheme, the
 Besov space `B^m_{p,max(p,2)}(V)` (`Rd.memApprox_of_memTriebelLizorkin`). -/
 theorem memApprox_of_memSobolev [Nontrivial V] (hp1 : 1 < p) (hp : p ≠ ∞) {m : ℕ} (hm : 1 ≤ m)
-    {f : Lp ℂ p (volume : Measure V)} (hf : MemSobolev m f) :
+    {f : Lp ℂ p (volume : Measure V)} (hf : MemSobolev m (SeminormLp.ofLp f)) :
     (bandScheme hp).MemApprox (m : ℝ) (max p 2) f :=
   memApprox_of_memTriebelLizorkin hp (Nat.cast_pos.2 hm) one_le_two
     (memTriebelLizorkin_of_memSobolev hp1 hp hf)
@@ -483,7 +486,7 @@ theorem memApprox_of_memSobolev [Nontrivial V] (hp1 : 1 < p) (hp : p ≠ ∞) {m
 `B^m_{p,min(p,2)}(V)`, lies in `W^m_p(V)` (`Rd.memTriebelLizorkin_two_of_memApprox`). -/
 theorem memSobolev_of_memApprox [Nontrivial V] (hp1 : 1 < p) (hp : p ≠ ∞) {m : ℕ}
     {f : Lp ℂ p (volume : Measure V)} (hf : (bandScheme hp).MemApprox (m : ℝ) (min p 2) f) :
-    MemSobolev m f :=
+    MemSobolev m (SeminormLp.ofLp f) :=
   memSobolev_of_memTriebelLizorkin hp1 hp
     (memTriebelLizorkin_two_of_memApprox hp1 hp (Nat.cast_nonneg m) hf)
 
@@ -494,7 +497,7 @@ band-limited scheme, the Besov space `B^m_{2,2}(V)`, since `F^m_{2,2} = B^m_{2,2
 (`Rd.memSobolev_one_iff_memApprox`). -/
 theorem memSobolev_two_iff_memApprox [Nontrivial V] {m : ℕ} (hm : 1 ≤ m)
     (f : Lp ℂ 2 (volume : Measure V)) :
-    MemSobolev m f ↔ (bandScheme (V := V) two_ne_top).MemApprox (m : ℝ) 2 f := by
+    MemSobolev m (SeminormLp.ofLp f) ↔ (bandScheme (V := V) two_ne_top).MemApprox (m : ℝ) 2 f := by
   rw [memSobolev_iff_memTriebelLizorkin ENNReal.one_lt_two two_ne_top,
     memTriebelLizorkin_iff_memApprox two_ne_top (Nat.cast_pos.2 hm)]
 

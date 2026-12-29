@@ -265,7 +265,7 @@ private theorem cs_card_packing_ball (r : ℝ) (hr : 0 ≤ r) :
     have hdist := hP.dist_ge_two (hT ▸ hu) (hT ▸ hv) hne
     rw [Function.onFun, disjoint_iff_inter_eq_empty]
     by_contra hne'
-    obtain ⟨w, hwu, hwv⟩ := Set.nonempty_iff_ne_empty.mpr hne'
+    obtain ⟨w, hwu, hwv⟩ := Set.ne_empty_iff_nonempty.mp hne'
     rw [Metric.mem_ball] at hwu hwv
     linarith [dist_triangle u w v, dist_comm u w]
   have hsubB : (⋃ v ∈ T, Metric.ball v 1) ⊆ Metric.ball 0 (r + 1) := by

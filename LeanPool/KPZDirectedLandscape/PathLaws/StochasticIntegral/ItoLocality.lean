@@ -44,7 +44,7 @@ theorem IsContinuousBrownianIntegral.tendsto_restricted_leftEndpointSum
       atTop (I u) := by
   have : IsProbabilityMeasure P := hB.probability
   let inc := fun v : Set.Iic u.1 => (⟨v.1, v.2.trans u.2⟩ : Set.Iic T)
-  have hi : Continuous inc := continuous_subtype_val.subtype_mk _
+  have hi : Continuous inc := continuous_subtypeVal.subtype_mk _
   have hf' : ∀ᵐ z ∂timeProbabilityMeasure u.1 P, ∀ hz : z.1 ≤ u.1,
       (restrictClosedElementaryDomain u f).1 z = H (inc ⟨z.1, hz⟩) z.2 := by
     filter_upwards [restrictElementaryDomain_ae u f,

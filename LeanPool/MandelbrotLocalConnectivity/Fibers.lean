@@ -181,7 +181,7 @@ theorem lcAt_of_lines (h : ∀ y ∈ M, y ≠ c → ∃ L v, Line L v ∧ c ∉ 
         ((hsc y hy).1.1.isOpen_compl.connectedComponentIn).mem_nhds
           (mem_connectedComponentIn (hsc y hy).2)
     refine
-      mem_of_superset (continuous_subtype_val.continuousAt.preimage_mem_nhds h4) fun x hx =>
+      mem_of_superset (continuous_subtypeVal.continuousAt.preimage_mem_nhds h4) fun x hx =>
         ⟨x.2, ?_⟩
     exact mem_iInter₂.2 fun y hy => Or.inl (mem_iInter₂.1 hx y hy)
   · by_contra hxW
@@ -693,7 +693,7 @@ theorem stay (hN : IsPreconnected N) (hNR : N ⊆ Mrep) (hR : Rays R) (hΘ : ∀
     separated_const h1 h2 (u := fun s' : N => R s' s (1 / 2)) (v := fun s' : N => z s' i)
       (hR.cont.comp_continuous (f := fun s' : N => ((s' : ℂ), s, (1 / 2 : ℝ))) (by fun_prop)
         fun s' => ⟨(hNR s'.2).1, mem_univ _, show (0 : ℝ) < 1 / 2 by norm_num⟩)
-      ((MLC.Thurston.continuous_z i).comp continuous_subtype_val)
+      ((MLC.Thurston.continuous_z i).comp continuous_subtypeVal)
       (fun s' x hx => base_notMem_graph hR hΘ hs (hNR s'.2) (hx ▸ hin s' x))
       (fun s' x hx => orbit_notMem_graph hR hΘ (hNR s'.2) i (hx ▸ hin s' x)) (s₀ := ⟨y, hy⟩)
       (by rw [h3]; exact hcon) ⟨c, hc⟩

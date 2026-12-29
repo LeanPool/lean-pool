@@ -317,9 +317,9 @@ theorem outerCoverExists (hU : PlaneUnif) (hRM : Ident.RiemannMapping) : OuterCo
         invFun := fun x => ⟨σ x, σY x x.2⟩
         left_inv := fun v => Subtype.ext (στY v v.2)
         right_inv := fun x => Subtype.ext (τσ x (YK x.2))
-        continuous_toFun := (τd.continuousOn.comp_continuous continuous_subtype_val fun v =>
+        continuous_toFun := (τd.continuousOn.comp_continuous continuous_subtypeVal fun v =>
             v.2).subtype_mk _
-        continuous_invFun := ((σc.mono YK).comp_continuous continuous_subtype_val fun v =>
+        continuous_invFun := ((σc.mono YK).comp_continuous continuous_subtypeVal fun v =>
             v.2).subtype_mk _ }
     exact (A.covering hYo).homeomorph_comp g
   · have hs : S (h / 2) ⊆ S h := S_mono (by linarith [A.h_pos])

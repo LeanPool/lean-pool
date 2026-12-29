@@ -140,7 +140,7 @@ private def Elliptic.HigherHomology.DeckHomology.productTranslationHomotopy {X :
       Continuous
         (fun p : unitInterval × (Elliptic.HigherHomology.DeckHomology.Circle × X) =>
           (p.1 : ℝ) * s) :=
-      (continuous_subtype_val.comp continuous_fst).mul_const s
+      (continuous_subtypeVal.comp continuous_fst).mul_const s
     have hc :
       Continuous
         (fun p : unitInterval × (Elliptic.HigherHomology.DeckHomology.Circle × X) =>

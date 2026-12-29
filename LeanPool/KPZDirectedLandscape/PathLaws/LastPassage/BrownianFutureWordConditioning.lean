@@ -211,7 +211,7 @@ private theorem reversedRootInputReadout_output {n : ℕ} {p q : Fin n} (hpq : p
   have hg0 : gap 0 = 0 := by simp [gap, hf]
   have hgap : out p - out q = g := by
     ext u
-    simp only [out, ContinuousMap.sub_apply, ContinuousMap.add_apply, ContinuousMap.smul_apply,
+    simp only [out, sub_apply, add_apply, smul_apply,
       smul_eq_mul, futureWordRoot, ite_true, ite_eq_right hpq, ite_eq_right hpq.symm,
       sub_zero, zero_sub, gap]
     ring
@@ -219,15 +219,15 @@ private theorem reversedRootInputReadout_output {n : ℕ} {p q : Fin n} (hpq : p
       reversedIncrementHalfPath 0 g := by
     ext u
     rw [← hgap]
-    simp only [ContinuousMap.sub_apply, reversedIncrementHalfPath_apply]
+    simp only [sub_apply, reversedIncrementHalfPath_apply]
     ring
   have hrecover := reverseQueueInputReadout_output gap hneg hpos hg0 t
   have hlin :
       reversedIncrementHalfPath 0 (out j) t = reversedIncrementHalfPath 0 (f j) t +
         futureWordRoot p q j / 2 *
           (reversedIncrementHalfPath 0 g t - reversedIncrementHalfPath 0 gap t) := by
-    simp only [out, reversedIncrementHalfPath_apply, ContinuousMap.add_apply,
-      ContinuousMap.smul_apply, ContinuousMap.sub_apply, smul_eq_mul]
+    simp only [out, reversedIncrementHalfPath_apply, add_apply,
+      smul_apply, sub_apply, smul_eq_mul]
     ring
   rw [reversedRootInputReadout, hread, hlin]
   change reversedIncrementHalfPath 0 g t - 2 *
@@ -303,7 +303,7 @@ theorem reversedRootWorkload_twoSidedRootUpdate {n : ℕ} {p q : Fin n} (hpq : p
     (reversedIncrementHalfPath 0 (twoSidedRootUpdate p q f p) -
       reversedIncrementHalfPath 0 (twoSidedRootUpdate p q f q)) = _
   rw [reversed_root_output_gap hpq f hpos]
-  simpa only [NNReal.coe_zero, neg_zero, ContinuousMap.sub_apply, hf, sub_self, zero_sub]
+  simpa only [NNReal.coe_zero, neg_zero, sub_apply, hf, sub_self, zero_sub]
     using reversedHalfQueueReadout_output (f p - f q) hneg hpos
       (by simp [hf]) 0
 
@@ -369,7 +369,7 @@ private theorem brownian_gap_good
   obtain ⟨R, hR⟩ := (hlin (δ / 4) (by positivity)).1
   -- Bound the centered gap by half of its deterministic drift at either tail.
   have he (j : Fin n) (t : ℝ) : Z j ω t = X j ω t - μ j * t := by
-    simp only [Z, ContinuousMap.sub_apply, linearDriftPath, ContinuousMap.coe_mk]
+    simp only [Z, sub_apply, linearDriftPath, ContinuousMap.coe_mk]
   refine ⟨hω, tendsto_atBot.mpr ?_, tendsto_atTop.mpr ?_⟩
   · intro b
     filter_upwards [eventually_le_atBot (min (-(R : ℝ)) (2 * b / δ))] with t ht
@@ -588,7 +588,7 @@ theorem brownian_shifted_start_conditioned_word_law
     simp [reanchorPath, Z, hω i]
   have he : E = {ω | ∀ t : ℝ≥0, StrictAnti (fun j => x j + X j ω (t : ℝ))} := by
     ext ω
-    simp only [E, Z, mem_ofPred_eq, ContinuousMap.add_apply, ContinuousMap.const_apply, add_comm]
+    simp only [E, Z, mem_ofPred_eq, add_apply, ContinuousMap.const_apply, add_comm]
   have hout : (fun ω j => forwardIncrementHalfPath 0
       (brownianFutureWordOutput (pitmanCanonicalWord (n + 1)).reverse
         (fun i => reanchorPath 0 (Z ω i)) j)) =ᵐ[ProbabilityTheory.cond P E]

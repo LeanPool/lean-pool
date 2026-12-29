@@ -336,7 +336,7 @@ theorem chi_low_iff (hlow : ∀ ε > 0, ∃ δ > 0, ∀ z ∈ S h, z.im < δ →
   obtain ⟨g, g1, g2', g3⟩ := X.exists_sec c hδ hδ₂ (fun v hv => (hP v hv).2) hw hwδ
   -- it is low
   obtain ⟨-, -, i3⟩ := strip_inst hδ
-  have k1 : Continuous fun v : S δ => ((g v : S h) : ℂ) := continuous_subtype_val.comp g.continuous
+  have k1 : Continuous fun v : S δ => ((g v : S h) : ℂ) := continuous_subtypeVal.comp g.continuous
   have k2 : ∀ v : S δ, G (g v) ∈ O := fun v => by
     by_contra hO
     have h1 : f (G (g v)) ∈ f '' Oᶜ := mem_image_of_mem f hO

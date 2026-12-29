@@ -662,7 +662,7 @@ private theorem abs_corrExpect_le [Fintype ι] (hρ : ρ ^ 2 ≤ 1) {G : MvPolyn
     {t : ℕ} (hG : G.totalDegree ≤ 2 * t) :
     |corrExpect ρ G| ≤ ((2 * t - 1)‼ : ℝ) ^ (2 * Fintype.card ι) * (2 ^ t * coeffNorm1 G) := by
   set P := corrSubst ρ G
-  have hP : P.totalDegree ≤ 2 * t := (totalDegree_aeval_le (D := 1) G (fun j ↦ by
+  have hP : P.totalDegree ≤ 2 * t := (totalDegree_aeval_le (D := 1) G (fun j _ ↦ by
     rcases j with j | j
     · exact (totalDegree_X _).le
     · exact (totalDegree_add _ _).trans (max_le ((totalDegree_smul_le _ _).trans

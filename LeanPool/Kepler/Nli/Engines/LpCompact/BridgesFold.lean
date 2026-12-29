@@ -734,15 +734,13 @@ theorem fold_mkDirtyDerivNodes {root : CBox6} (hcond : LpDeltaCond root)
     rw [heq]; exact idxGetG_cons_top fdih (mdih ++ acc0)
   set fAtan : (Fin 6 → ℝ) → ℝ := fun x => fdih x * ((25 / 13 : ℝ) * const1)
   have hfoldAtan : FoldI evalLpFunI [mk2 4 (51 + (lpDihBlock kDirty.val tag 51).length - 1) 22]
-    accDih =
-      some (fAtan :: accDih) := by
+    accDih = some (fAtan :: accDih) := by
     refine fold_cons_eq ?_ rfl
     simp only [evalLpFunI, evalLpFun, mk2]
     rw [hdih_get, hinvDih.hRhoSlope]
   -- Proceed by `fin_cases kDirty` so all 6 indices `(i1..i6)` are concrete `Fin 6` literals
   have hstep_k : ∀ (i1 i2 i3 i4 i5 i6 : Fin 6) (acc1 : List ((Fin 6 → ℝ) → ℝ))
-      (hinv1 : LpDeltaInv acc1) (hb1 : acc1.length = b + 1)
-      (hAtan1 : idxGetG acc1 b = some fAtan)
+      (hinv1 : LpDeltaInv acc1) (hb1 : acc1.length = b + 1) (hAtan1 : idxGetG acc1 b = some fAtan)
       (hpermS : ∀ x : Fin 6 → ℝ, x i1 * x i1 + x i2 * x i2 + x i3 * x i3 + x i4 * x i4 + x i5 * x i5
         + x i6 * x i6 = sumX x),
       let b4 := b + 1 + 12 + 2 + 27
@@ -760,9 +758,7 @@ theorem fold_mkDirtyDerivNodes {root : CBox6} (hcond : LpDeltaCond root)
       let e1 := if i1.val == 0 then b6 + 1 else r1
       let e2 := if i2.val == 0 then b6 + 1 else r2
       let e3 := if i3.val == 0 then b6 + 1 else r3
-      ∃ ff fs,
-        FoldI evalLpFunI
-          (upsBlock (6 + i1.val) (6 + i2.val) (6 + i6.val) (b + 1) ++
+      ∃ ff fs, FoldI evalLpFunI (upsBlock (6 + i1.val) (6 + i2.val) (6 + i6.val) (b + 1) ++
            upsBlock (6 + i1.val) (6 + i3.val) (6 + i5.val) (b + 1 + 6) ++
            [mk2 5 (b + 1 + 5) 0, mk2 5 (b + 1 + 11) 0] ++
            d4Block (6 + i1.val) (6 + i2.val) (6 + i3.val) (6 + i4.val) (6 + i5.val) (6 + i6.val) 49
@@ -780,9 +776,7 @@ theorem fold_mkDirtyDerivNodes {root : CBox6} (hcond : LpDeltaCond root)
             mk2 4 (b4+15) (b4+20), mk2 5 i3.val 0, mk2 4 i1.val (b4+22),
             mk2 3 (6 + i3.val) (6 + i2.val), mk2 2 (b4+24) (6 + i4.val), mk2 3 12 (b4+25),
             mk2 4 d43 (b4+10), mk2 2 (b4+26) (b4+27), mk2 4 (b4+23) (b4+28)] ++
-           rhoBlock i1.val b5 ++
-           rhoBlock i2.val (b5 + 3) ++
-           rhoBlock i3.val (b5 + 6) ++
+           rhoBlock i1.val b5 ++ rhoBlock i2.val (b5 + 3) ++ rhoBlock i3.val (b5 + 6) ++
            [mkc aDih, mk2 2 (if i1.val == 0 then r1 else if i2.val == 0 then r2 else r3) b6] ++
            [mk2 4 e1 (b4 + 13), mk2 4 e2 (b4 + 21),
             mk2 2 b7 (b7+1), mk2 4 e3 (b4 + 29), mk2 2 (b7+2) (b7+3),
@@ -867,8 +861,7 @@ theorem fold_mkDirtyDerivNodes {root : CBox6} (hcond : LpDeltaCond root)
     · simp only [↓reduceIte]
       set t8 : (Fin 6 → ℝ) → ℝ := fun x => 0 - t7 x
       have hq8 := fold_dirtyNegation hlenA hlenFin hinvA (by omega) t7
-      refine ⟨t8, t7 :: mFin ++ accA, ?_, fun x _ => by
-        simp only [t8, zero_sub, ht7_eq x]⟩
+      refine ⟨t8, t7 :: mFin ++ accA, ?_, fun x _ => by simp only [t8, zero_sub, ht7_eq x]⟩
       simpa only [List.append_assoc] using fold_append_chain hchain_main hq8
   have hpre : FoldI evalLpFunI (lpPreludeNodes ++ lpDeltaBlock s0 s1 s2 s3 24 ++
       lpDihBlock kDirty.val tag 51 ++ [mk2 4 (51 + (lpDihBlock kDirty.val tag 51).length - 1) 22])

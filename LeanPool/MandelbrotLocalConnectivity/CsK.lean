@@ -534,7 +534,7 @@ def base {E : D.Quads h P} (Tu : Tuned E t₀ η) {N : ℕ} (hN : n = N * p)
   finμ := finite_comap Z.meas_L
   noatom
     ℓ := by
-    rw [(MeasurableEmbedding.subtype_coe Z.meas_L).comap_apply]
+    rw [(MeasurableEmbedding.subtypeVal Z.meas_L).comap_apply]
     exact measure_mono_null (by simp) (lm_noatom (X := D.XH) (ℓ : Fin D.m × ℝ))
   start ℓ := Z.start ℓ
   slen ℓ := Z.N ℓ
@@ -568,7 +568,7 @@ lemma base_Esc {E : D.Quads h P} (Tu : Tuned E t₀ η) {N : ℕ} (hN : n = N * 
 
 /-- the mass of the leaves of `L` is the mass of all escaping leaves -/
 lemma mass_L : ((lm D.XH).comap ((↑) : Z.L → Fin D.m × ℝ)) univ = lm D.XH Γ.Esc := by
-  rw [(MeasurableEmbedding.subtype_coe Z.meas_L).comap_apply, image_univ, Subtype.range_coe]
+  rw [(MeasurableEmbedding.subtypeVal Z.meas_L).comap_apply, image_univ, Subtype.range_coe]
   have h1 := measure_sdiff_add_inter (μ := lm D.XH) Γ.Esc Z.meas_L
   rwa [Z.null, zero_add, inter_eq_right.2 Z.L_sub] at h1
 

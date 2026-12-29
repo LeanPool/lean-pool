@@ -66,7 +66,7 @@ def GS (f : R.Sg o) : ℂ := ft F 0 n (R.vp o f)
 
 lemma gp_eq_GS (f : R.Sg o) : Pw.gp o f.1 = R.Ψ (R.GS o f) := rfl
 
-lemma cont_vp : Continuous (R.vp o) := (Pw.cont_apply o).comp continuous_subtype_val
+lemma cont_vp : Continuous (R.vp o) := (Pw.cont_apply o).comp continuous_subtypeVal
 lemma cont_GS : Continuous (R.GS o) := (ft_cont' R.dbl 0 n).comp (R.cont_vp o)
 
 lemma GS_loc (f : R.Sg o) : ∃ V ∈ 𝓝 f, InjOn (R.GS o) V :=
@@ -74,7 +74,7 @@ lemma GS_loc (f : R.Sg o) : ∃ V ∈ 𝓝 f, InjOn (R.GS o) V :=
   obtain ⟨ε, h1, h2⟩ := Pw.locHomeo_gp R.cont_G R.locHomeo_G o (f := f.1) (R.Fr_sub o f.2)
   refine
     ⟨Subtype.val ⁻¹' ε.source,
-      continuous_subtype_val.continuousAt.preimage_mem_nhds (ε.open_source.mem_nhds h1),
+      continuous_subtypeVal.continuousAt.preimage_mem_nhds (ε.open_source.mem_nhds h1),
       fun u hu v hv h => ?_⟩
   refine Subtype.ext (ε.injOn hu hv ?_)
   rw [← h2, R.gp_eq_GS, R.gp_eq_GS, h]
@@ -85,7 +85,7 @@ noncomputable instance instMulActionSg : MulAction R.Mon (R.Sg o) where
   mul_smul σ τ f := Subtype.ext (mul_smul (σ : Equiv.Perm R.Sheet) (τ : Equiv.Perm R.Sheet) f.1)
 
 lemma cont_smul (σ : R.Mon) : Continuous fun f : R.Sg o => σ • f :=
-  ((Pw.cont_act (σ : Equiv.Perm R.Sheet)).comp continuous_subtype_val).subtype_mk _
+  ((Pw.cont_act (σ : Equiv.Perm R.Sheet)).comp continuous_subtypeVal).subtype_mk _
 
 lemma GS_smul (σ : R.Mon) (f : R.Sg o) : R.GS o (σ • f) = R.GS o f :=
   R.Ψ.injective (Pw.gp_act o (σ : Equiv.Perm R.Sheet) f.1)

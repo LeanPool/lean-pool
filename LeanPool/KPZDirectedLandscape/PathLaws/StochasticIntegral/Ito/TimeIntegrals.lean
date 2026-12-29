@@ -34,7 +34,7 @@ theorem C12Function.continuousOn_timeDeriv
   rw [continuousOn_iff_continuous_domRestrict]
   have htime : Continuous (fun t : Set.Icc (0 : ℝ) (T : ℝ) =>
       (⟨⟨t.1, t.2.1⟩, t.2.2⟩ : Set.Iic T)) :=
-    (continuous_subtype_val.subtype_mk _).subtype_mk _
+    (continuous_subtypeVal.subtype_mk _).subtype_mk _
   exact F.continuous_timeDeriv.comp (htime.prodMk continuous_const)
 
 /-- Time increments are the ordinary integral of the declared within-time
@@ -244,7 +244,7 @@ theorem vectorMeasure_restrictHorizon_map
       (fun v : Set.Iic u.1 => (⟨v.1, v.2.trans u.2⟩ : Set.Iic T)) =
         hA.vectorMeasure.restrict (Set.Iic u) := by
   let inc := fun v : Set.Iic u.1 => (⟨v.1, v.2.trans u.2⟩ : Set.Iic T)
-  have hi : Continuous inc := continuous_subtype_val.subtype_mk _
+  have hi : Continuous inc := continuous_subtypeVal.subtype_mk _
   have hci : Continuous (fun v : Set.Iic u.1 => A (inc v)) := hc.comp hi
   apply VectorMeasure.ext_of_Icc
   intro s t hst
@@ -307,7 +307,7 @@ theorem stieltjes_integral_restrictHorizon
           u).vectorMeasure]) =
         ∫ᵛ v in Set.Iic u, L v ∂[(ContinuousLinearMap.apply ℝ G).flip; hA.vectorMeasure] := by
   let inc := fun v : Set.Iic u.1 => (⟨v.1, v.2.trans u.2⟩ : Set.Iic T)
-  have hi : Continuous inc := continuous_subtype_val.subtype_mk _
+  have hi : Continuous inc := continuous_subtypeVal.subtype_mk _
   have hinj : Function.Injective inc := fun v w h =>
     Subtype.ext (congrArg (fun t : Set.Iic T => t.1) h)
   have he := (hi.isClosedEmbedding hinj).integral_map_vectorMeasure
@@ -328,7 +328,7 @@ theorem time_integral_restrictHorizon
       (∫ v : Set.Iic u.1, g ⟨v.1, v.2.trans u.2⟩ ∂occupationTimeMeasure u.1) =
         ∫ v in Set.Iic u, g v ∂occupationTimeMeasure T := by
   let inc := fun v : Set.Iic u.1 => (⟨v.1, v.2.trans u.2⟩ : Set.Iic T)
-  have hi : Continuous inc := continuous_subtype_val.subtype_mk _
+  have hi : Continuous inc := continuous_subtypeVal.subtype_mk _
   have hinj : Function.Injective inc := fun v w h =>
     Subtype.ext (congrArg (fun t : Set.Iic T => t.1) h)
   have he := (hi.isClosedEmbedding hinj).measurableEmbedding.integral_map

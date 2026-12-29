@@ -227,7 +227,7 @@ theorem Good.local_eq (hU : IsOpen U) (hQU : Q ⊆ U) (hT : IsCompact T) (hTQ : 
     obtain rfl : x' = y := Str.strUnique _ _ _ _ _ hm.ql h1 hy
     -- the classes are in a finite set
     have hfin : ({c : ℂ | (f c)^[n] 0 = 0} \ {(x' : ℂ)}).Finite := (centers_fin hn).sdiff
-    have h2 := ((continuous_subtype_val.tendsto x').comp hl).eventually_mem
+    have h2 := ((continuous_subtypeVal.tendsto x').comp hl).eventually_mem
         (hfin.isClosed.isOpen_compl.mem_nhds fun h => h.2 rfl)
     obtain ⟨j, hj⟩ := h2.exists
     have h3 : (x (φ j) : ℂ) = x' := by

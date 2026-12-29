@@ -54,7 +54,7 @@ theorem tendsto_topBlock_exterior_interior_test
   have hY : Continuous Y := by
     apply continuous_pi
     intro i
-    have hc := (ContinuousMap.continuous_precomp (⟨Subtype.val, continuous_subtype_val⟩ : C(Set.Icc
+    have hc := (ContinuousMap.continuous_precomp (⟨Subtype.val, continuous_subtypeVal⟩ : C(Set.Icc
       a b, ℝ))).comp (continuous_apply i.val : Continuous (fun L : LineEnsemble => L i.val))
     convert hc using 1
     funext L
@@ -281,7 +281,7 @@ theorem map_physical_variance_two_bridge_to_unit {a b : ℝ} (hab : a < b) (x y 
   have hcomp : T ∘ S = bridgeTimeChange hab := by
     funext p
     ext u
-    simp only [Function.comp_apply, T, S, bridgeTimeChange, ContinuousMap.smul_apply,
+    simp only [Function.comp_apply, T, S, bridgeTimeChange, smul_apply,
       ContinuousMap.comp_apply, smul_eq_mul]
     simp [hr]
   -- Undo the height scaling before applying the affine clock to each path.
@@ -360,7 +360,7 @@ theorem map_physical_topBlock_normalized_to_unit {m : ℕ} {a b : ℝ} (hab : a 
   have hA : A = T ⁻¹' B := by
     ext z
     simpa only [A, B, T, Set.mem_ofPred_eq, Set.mem_preimage,
-      ContinuousMap.smul_apply, smul_eq_mul] using
+      smul_apply, smul_eq_mul] using
       (topBlock_physical_event_iff_unit hab wall z)
   have hG : G.map T = H := map_physical_topBlock_free_to_unit hab x y
   have hmass : G A = H B := by
@@ -381,7 +381,7 @@ theorem topBlock_restore_physical {m : ℕ} {a b : ℝ} (hab : a < b)
   have hr : Real.sqrt 2 ≠ 0 := ne_of_gt (Real.sqrt_pos.2 (by norm_num))
   funext i
   ext t
-  simp only [Fin.rev_rev, ContinuousMap.smul_apply, ContinuousMap.comp_apply,
+  simp only [Fin.rev_rev, smul_apply, ContinuousMap.comp_apply,
     bridgeTimeChange, smul_eq_mul, bridgeUnitTime_topBlockInverseClock]
   simp [hr]
 

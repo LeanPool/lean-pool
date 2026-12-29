@@ -296,7 +296,7 @@ theorem RR4_integrable_dot_bdd {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     → ℝ)
     (hφ : Problem.dirichlet.IsSmoothTest Ω φ) : C₀(↥(Problem.dirichlet.carrier Ω), ℝ) where
   toFun := fun x => φ x
-  continuous_toFun := hφ.1.continuous.comp continuous_subtype_val
+  continuous_toFun := hφ.1.continuous.comp continuous_subtypeVal
   zero_at_infty' := by
     have hψcs : HasCompactSupport (fun x : Problem.dirichlet.carrier Ω => φ x) := by
       have hT : IsCompact (Subtype.val ⁻¹' tsupport φ : Set (Problem.dirichlet.carrier Ω)) := by
@@ -304,7 +304,7 @@ theorem RR4_integrable_dot_bdd {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
         convert hφ.2.1.isCompact using 1
         exact Set.inter_eq_right.2 hφ.2.2
       exact hT.of_isClosed_subset (isClosed_tsupport _)
-        (tsupport_comp_subset_preimage φ continuous_subtype_val)
+        (tsupport_comp_subset_preimage φ continuous_subtypeVal)
     exact hψcs.is_zero_at_infty
 
 theorem RR4_testC0_apply {Ω : TopologicalSpace.Opens (Fin n → ℝ)} (φ : (Fin n → ℝ) → ℝ)

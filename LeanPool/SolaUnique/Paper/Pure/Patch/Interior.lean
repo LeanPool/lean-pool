@@ -86,7 +86,7 @@ private theorem compact_energy {k : ℕ} (P : Problem)
   let μ : Measure M := volume.comap Subtype.val
   let α : ℕ → SignedMeasure M := fun j => μ.withDensityᵥ (fun x => f j (x : X))
   have hmap : μ.map (Subtype.val : M → X) = volume.restrict (Ω : Set X) := by
-    rw [(MeasurableEmbedding.subtype_coe (carrier_measurable P Ω)).map_comap, Subtype.range_coe,
+    rw [(MeasurableEmbedding.subtypeVal (carrier_measurable P Ω)).map_comap, Subtype.range_coe,
       carrier_volume P Ω hΩb hΩL]
   have hI : IsFiniteMeasure (volume.restrict (Ω : Set X)) :=
     isFiniteMeasure_restrict.2 hΩb.measure_lt_top.ne
@@ -95,7 +95,7 @@ private theorem compact_energy {k : ℕ} (P : Problem)
   have hvar : ∀ j, (α j).totalVariation univ =
       eLpNorm (f j) 1 (volume.restrict (Ω : Set X)) := by
     intro j
-    have he : MeasurableEmbedding (Subtype.val : M → X) := MeasurableEmbedding.subtype_coe
+    have he : MeasurableEmbedding (Subtype.val : M → X) := MeasurableEmbedding.subtypeVal
         (carrier_measurable P Ω)
     have hfi : Integrable (fun x : M => f j (x : X)) μ :=
       he.integrable_map_iff.mp (by rw [hmap]; exact MemLp.integrable le_top (hf.memLp j))
@@ -121,7 +121,7 @@ private theorem compact_energy {k : ℕ} (P : Problem)
     exact ⟨C, fun j => hC _ (mem_range_self j)⟩
   | neumann =>
     refine ⟨fun j => ?_, hbdry⟩
-    have he : MeasurableEmbedding (Subtype.val : M → X) := MeasurableEmbedding.subtype_coe
+    have he : MeasurableEmbedding (Subtype.val : M → X) := MeasurableEmbedding.subtypeVal
         isClosed_closure.measurableSet
     have hfi : Integrable (fun x : M => f j (x : X)) μ :=
       he.integrable_map_iff.mp (hmap.symm ▸ MemLp.integrable le_top (hf.memLp j))
@@ -145,7 +145,7 @@ private theorem density_map_carrier {k : ℕ} (P : Problem)
     (((volume : Measure (Fin (k + 1) → ℝ)).comap (Subtype.val : P.carrier Ω → _)).withDensityᵥ
       (fun x => f x)).map Subtype.val = (volume.restrict (Ω : Set _)).withDensityᵥ f := by
   let e : P.carrier Ω → (Fin (k + 1) → ℝ) := Subtype.val
-  have he : MeasurableEmbedding e := MeasurableEmbedding.subtype_coe (carrier_measurable P Ω)
+  have he : MeasurableEmbedding e := MeasurableEmbedding.subtypeVal (carrier_measurable P Ω)
   have hmap : (volume.comap e).map e = volume.restrict (Ω : Set _) := by
     rw [he.map_comap, Subtype.range_coe, carrier_volume P Ω hΩb hΩL]
   have hi : Integrable (fun x => f (e x)) (volume.comap e) :=
@@ -176,11 +176,11 @@ private theorem local_density_on {n : ℕ} {Ω Q B : TopologicalSpace.Opens (Fin
   change m.pos = ζ.toJordanDecomposition.posPart.comap (Subtype.val : Q → _) ∧
     m.neg = ζ.toJordanDecomposition.negPart.comap (Subtype.val : Q → _) at hm
   let e : B → (Fin n → ℝ) := Subtype.val
-  have hE : MeasurableEmbedding e := MeasurableEmbedding.subtype_coe B.isOpen.measurableSet
+  have hE : MeasurableEmbedding e := MeasurableEmbedding.subtypeVal B.isOpen.measurableSet
   have hIncl : MeasurableEmbedding incl := (TopologicalSpace.Opens.isOpenEmbedding_of_le
       hBQ).measurableEmbedding
   have hQ : MeasurableEmbedding (Subtype.val : Q → Fin n → ℝ) :=
-    MeasurableEmbedding.subtype_coe Q.isOpen.measurableSet
+    MeasurableEmbedding.subtypeVal Q.isOpen.measurableSet
   have hmap : (volume.comap e).map e = volume.restrict (B : Set _) := by
     calc
       _ = volume.restrict (range e) := hE.map_comap _
@@ -220,7 +220,7 @@ private theorem ball_energy_density {n : ℕ} (x : Fin n → ℝ) (r : ℝ) (hr 
   let ζ : SignedMeasure B := μ.withDensityᵥ g
   have hB := Metric.isBounded_ball.subset (euclidBall_subset_ball x r)
   have he : MeasurableEmbedding (Subtype.val : B → Fin n → ℝ) :=
-    MeasurableEmbedding.subtype_coe B.isOpen.measurableSet
+    MeasurableEmbedding.subtypeVal B.isOpen.measurableSet
   have hmap : μ.map (Subtype.val : B → Fin n → ℝ) = volume.restrict (B : Set _) := by
     change (volume.comap (Subtype.val : B → Fin n → ℝ)).map Subtype.val = _
     rw [he.map_comap, Subtype.range_coe]
@@ -255,7 +255,7 @@ private theorem ball_energy_density {n : ℕ} (x : Fin n → ℝ) (r : ℝ) (hr 
   · obtain ⟨D, hD⟩ := hφ.1.continuous.bounded_above_of_compact_support hφ.2.1
     change Integrable (fun y : B => φ y) ζ.variation
     exact @Integrable.of_bound B ℝ _ _ ζ.variation hFinite _
-      (hφ.1.continuous.comp continuous_subtype_val).aestronglyMeasurable D
+      (hφ.1.continuous.comp continuous_subtypeVal).aestronglyMeasurable D
       (Eventually.of_forall fun y : B => hD y)
   have hp : (1 : ℝ≥0∞) ≤ ENNReal.ofReal p := by
     simpa using ENNReal.ofReal_le_ofReal (Fact.out : 1 ≤ p)
@@ -326,7 +326,7 @@ private theorem restrict_jordan {X : Type*} [MeasurableSpace X] (ζ : SignedMeas
 private theorem comap_restrict_subtype {X : Type*} [MeasurableSpace X]
     {O : Set X} (hO : MeasurableSet O) (μ : Measure X) :
     (μ.restrict O).comap (Subtype.val : O → X) = μ.comap Subtype.val := by
-  have he := MeasurableEmbedding.subtype_coe hO
+  have he := MeasurableEmbedding.subtypeVal hO
   ext1 A hA
   rw [he.comap_apply, he.comap_apply]
   exact Measure.restrict_eq_self μ (by rintro x ⟨y, _, rfl⟩; exact y.2)
@@ -359,7 +359,7 @@ private theorem gap_to_boundary_pos {n : ℕ} (Ω : TopologicalSpace.Opens (Fin 
   · have hfront : IsCompact (frontier (Ω : Set (Fin n → ℝ))) :=
       hΩb.isCompact_closure.of_isClosed_subset isClosed_frontier frontier_subset_closure
     have hc : Continuous (fun w : Ω × (Fin n → ℝ) => len ((w.1 : Fin n → ℝ) - w.2)) :=
-      A17_continuous_len_sub (continuous_subtype_val.comp continuous_fst) continuous_snd
+      A17_continuous_len_sub (continuous_subtypeVal.comp continuous_fst) continuous_snd
     obtain ⟨w, hw, hmin⟩ := (hK.prod hfront).exists_isMinOn hne hc.continuousOn
     have hpos : 0 < len ((w.1 : Fin n → ℝ) - w.2) := by
       refine lt_of_le_of_ne (Real.sqrt_nonneg _) fun hzero => ?_
@@ -390,7 +390,7 @@ private theorem density_map_of_support {X : Type*} [MeasurableSpace X] {O : Set 
     {f : X → ℝ} (hf : Integrable f μ) :
     ((μ.comap (Subtype.val : O → X)).withDensityᵥ (fun x => f x)).map Subtype.val =
       μ.withDensityᵥ f := by
-  have he := MeasurableEmbedding.subtype_coe hO
+  have he := MeasurableEmbedding.subtypeVal hO
   have hmap : (μ.comap (Subtype.val : O → X)).map Subtype.val = μ := by
     rw [he.map_comap, Subtype.range_coe, hμ]
   have hi : Integrable (fun x : O => f x) (μ.comap Subtype.val) :=
@@ -411,7 +411,7 @@ private theorem separated_away {n : ℕ} {P : Problem} {Ω : TopologicalSpace.Op
     (hl : Disjoint O (Subtype.val '' K l)) :
     ((lam l : Measure ↥(P.carrier Ω)).map Subtype.val).restrict O = 0 := by
   rw [Measure.restrict_eq_zero]
-  rw [Measure.map_apply measurable_subtype_coe hO]
+  rw [Measure.map_apply measurable_subtypeVal hO]
   exact measure_mono_null (show Subtype.val ⁻¹' O ⊆ (K l)ᶜ from
     fun x hx hk => Set.disjoint_left.mp hl hx ⟨x, hk, rfl⟩)
     (hsep.carried l)
@@ -432,24 +432,24 @@ private theorem local_separated {n : ℕ} (P : Problem)
   congr 1
   change (((lam i : Measure ↥(P.carrier Ω)).toSignedMeasure.map Subtype.val).restrict O) = _
   ext1 A hA
-  rw [VectorMeasure.restrict_apply _ hO hA, VectorMeasure.map_apply _ measurable_subtype_coe
+  rw [VectorMeasure.restrict_apply _ hO hA, VectorMeasure.map_apply _ measurable_subtypeVal
       (hA.inter hO),
-    Measure.toSignedMeasure_apply_measurable (measurable_subtype_coe (hA.inter hO)),
+    Measure.toSignedMeasure_apply_measurable (measurable_subtypeVal (hA.inter hO)),
     Measure.toSignedMeasure_apply_measurable hA, Measure.real_def, Measure.real_def,
-    Measure.restrict_apply hA, Measure.map_apply measurable_subtype_coe (hA.inter hO)]
+    Measure.restrict_apply hA, Measure.map_apply measurable_subtypeVal (hA.inter hO)]
 
 private theorem local_piece_apply {n : ℕ} {P : Problem} {Ω Q : TopologicalSpace.Opens (Fin n → ℝ)}
     (μ : Measure ↥(P.carrier Ω)) {E : Set Q} (hE : MeasurableSet E) :
     (((μ.map Subtype.val : Measure (Fin n → ℝ)).restrict (Q : Set (Fin n → ℝ))).comap
       (Subtype.val : Q → (Fin n → ℝ))) E = μ (Subtype.val ⁻¹' (Subtype.val '' E)) := by
   have he : MeasurableEmbedding (Subtype.val : Q → Fin n → ℝ) :=
-    MeasurableEmbedding.subtype_coe Q.isOpen.measurableSet
+    MeasurableEmbedding.subtypeVal Q.isOpen.measurableSet
   rw [he.comap_apply]
   have hsub : (Subtype.val : Q → Fin n → ℝ) '' E ⊆ Q := by
     rintro x ⟨y, _, rfl⟩
     exact y.2
   rw [Measure.restrict_eq_self _ hsub,
-    Measure.map_apply measurable_subtype_coe (he.measurableSet_image' hE)]
+    Measure.map_apply measurable_subtypeVal (he.measurableSet_image' hE)]
 
 private theorem local_energy_identity {k : ℕ} (P : Problem)
     (Ω Q : TopologicalSpace.Opens (Fin (k + 1) → ℝ)) (hQ : Q ≤ Ω)
@@ -499,7 +499,7 @@ private theorem local_energy_identity {k : ℕ} (P : Problem)
         setIntegral_eq_integral_of_forall_compl_eq_zero (fun x hx => hz x fun hx' => hx (hQ hx'))]
     _ = _ := by
       rw [← integral_congr_ae hl, hI, hvEq, zero_apply, add_zero,
-        ← (MeasurableEmbedding.subtype_coe (carrier_measurable P Ω)).integral_map_vectorMeasure,
+        ← (MeasurableEmbedding.subtypeVal (carrier_measurable P Ω)).integral_map_vectorMeasure,
         density_map_carrier P Ω hΩb hΩL hf]
 
 private theorem interior_measure_type {k : ℕ} (P : Problem)
@@ -645,12 +645,12 @@ private theorem interior_measure_type {k : ℕ} (P : Problem)
     refine ⟨htyped.1, htyped.2.1, ?_, ?_⟩
     · intro hiD E hE hpol
       rw [htyped.2.2, local_piece_apply _ hE]
-      refine hsep.diffuse i hiD _ (measurable_subtype_coe (MeasurableSet.subtype_image hQm hE)) ?_
+      refine hsep.diffuse i hiD _ (measurable_subtypeVal (MeasurableSet.subtype_image hQm hE)) ?_
       exact isPolar_mono (image_preimage_subset _ _) hpol
     · intro hiC
       obtain ⟨E, hE, hpol, hmE⟩ := hsep.concentrated i hiC
       let F : Set Q := Subtype.val ⁻¹' (Subtype.val '' E)
-      have hFm : MeasurableSet F := measurable_subtype_coe
+      have hFm : MeasurableSet F := measurable_subtypeVal
         (MeasurableSet.subtype_image (carrier_measurable P Ω) hE)
       refine ⟨F, hFm, isPolar_mono (image_preimage_subset _ _) hpol, ?_⟩
       rw [htyped.2.2, local_piece_apply _ hFm.compl]
@@ -852,14 +852,14 @@ theorem lem_patch.interior {k : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens 
     let ψ : X → ℝ := Function.extend (Subtype.val : Q → X) φ 0
     have hψc : Continuous ψ :=
       HasCompactSupport.continuous_extend_zero Q.isOpen φ.continuous φ.hasCompactSupport
-    have hψs : HasCompactSupport ψ := φ.hasCompactSupport.extend_zero continuous_subtype_val
+    have hψs : HasCompactSupport ψ := φ.hasCompactSupport.extend_zero continuous_subtypeVal
     have hψq (x : Q) : ψ x = φ x := Subtype.val_injective.extend_apply _ _ x
     have hψ0 : ∀ x ∉ (Q : Set X), ψ x = 0 := by
       intro x hx
       exact Function.extend_apply' _ _ _ (by rintro ⟨y, rfl⟩; exact hx y.2)
     obtain ⟨C, hC⟩ := hψc.bounded_above_of_compact_support hψs
-    let φZ : C(Z, ℝ) := ⟨ψ ∘ Subtype.val, hψc.comp continuous_subtype_val⟩
-    have he := MeasurableEmbedding.subtype_coe (s := Z) isClosed_closure.measurableSet
+    let φZ : C(Z, ℝ) := ⟨ψ ∘ Subtype.val, hψc.comp continuous_subtypeVal⟩
+    have he := MeasurableEmbedding.subtypeVal (s := Z) isClosed_closure.measurableSet
     let e : ↥(P.carrier Ω) → Z := Set.inclusion (carrier_subset_closure P Ω)
     let ζZ : SignedMeasure Z := (separatedCombination P Ω lam).map e
     have hmap : ζZ.map Subtype.val = ζ₀ := by
@@ -868,7 +868,7 @@ theorem lem_patch.interior {k : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens 
       rw [VectorMeasure.map_apply _ he.measurable hE,
         VectorMeasure.map_apply _ (measurable_inclusion _) (he.measurable hE)]
       change _ = (separatedCombination P Ω lam).map Subtype.val E
-      rw [VectorMeasure.map_apply _ measurable_subtype_coe hE]
+      rw [VectorMeasure.map_apply _ measurable_subtypeVal hE]
       rfl
     have hμ : μ.restrict Z = μ := Measure.restrict_eq_self_of_ae_mem
       ((ae_restrict_mem Ω.isOpen.measurableSet).mono fun _ hx => subset_closure hx)

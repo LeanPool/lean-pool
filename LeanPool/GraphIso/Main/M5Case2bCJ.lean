@@ -421,7 +421,7 @@ theorem RunsWithin.c2bCJProg_jp (hOc : MeetsContractOn DV Case2b.c2bOps X.O) (hP
         omega
     · change iso (w.denote N) 1 (GensData.denote N gs) (xy.1.denote N) (xy.2.denote N) = ∅
       by_contra hiso
-      obtain ⟨g, hg⟩ := Set.nonempty_iff_ne_empty.2 hiso
+      obtain ⟨g, hg⟩ := Set.ne_empty_iff_nonempty.1 hiso
       obtain ⟨hgG, hP, hΦσ⟩ := hconj g hg
       exact hdeg (cp2_degD_eq hOd hPd B Bm hFxv hFyv hFxs hFys hFx₀ hFy₀ hFxi hFyi hΦxn hΦxl
         hΦyn hΦyl ⟨γx, hγx⟩ ⟨γy, hγy⟩ _ hP hΦσ)

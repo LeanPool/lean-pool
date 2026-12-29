@@ -74,7 +74,7 @@ theorem isClosed_selectedPart : IsClosed selectedPart := by
     · intro hx
       exact x.property.resolve_left hx
   rw [he]
-  exact isOpen_principals.isClosed_compl.preimage continuous_subtype_val
+  exact isOpen_principals.isClosed_compl.preimage continuous_subtypeVal
 
 /-- The principal points are dense in the carrier. -/
 theorem denseRange_nat : DenseRange nat := by
@@ -89,7 +89,7 @@ theorem exists_extension_compact {Y : Type*} [TopologicalSpace Y] [CompactSpace 
     ⟨Ultrafilter.extend (fun n ↦ f (nat n)), continuous_ultrafilter_extend _⟩
   refine ⟨g, ?_⟩
   have he : (fun x : Carrier ↦ g x.val) = f :=
-    denseRange_nat.equalizer (g.continuous.comp continuous_subtype_val) f.continuous
+    denseRange_nat.equalizer (g.continuous.comp continuous_subtypeVal) f.continuous
       (by funext n; exact ultrafilter_extend_pure _ n)
   exact congrFun he
 
@@ -99,7 +99,7 @@ theorem selected_extension_of_normal (hn : NormalSpace Carrier)
     ∃ g : C(Ultrafilter ℕ, unitInterval), ∀ x : selectedPart, g x.val.val = f x := by
   let := hn
   let fr : C(selectedPart, ℝ) :=
-    ⟨fun x ↦ (f x).val, continuous_subtype_val.comp f.continuous⟩
+    ⟨fun x ↦ (f x).val, continuous_subtypeVal.comp f.continuous⟩
   obtain ⟨hr, hm, hh⟩ := fr.exists_restrict_eq_forall_mem_of_closed
     (fun x ↦ (f x).property) (show (unitInterval : Set ℝ).Nonempty from ⟨0, by simp⟩)
     isClosed_selectedPart

@@ -63,7 +63,7 @@ private theorem diffuse_rep_measurable {n : ℕ} (P : Problem)
           exact ⟨⟨x, hx⟩, h, rfl⟩
       rw [heq]
       exact hq
-    exact (hf.comp measurable_subtype_coe).aemeasurable.congr ha
+    exact (hf.comp measurable_subtypeVal).aemeasurable.congr ha
   refine aemeasurable_of_tendsto_metrizable_ae (atTop : Filter ℕ)
     (fun m => hm ((m : ℝ) + 1) (Nat.cast_add_one_pos m)) (ae_of_all _ fun x => ?_)
   refine tendsto_const_nhds.congr' ?_
@@ -180,9 +180,9 @@ theorem step2 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
         Measure.restrict_le_self) hg'
     · exact integrable_dot (E.comp_memLp' hf) hg'
   refine ⟨fun i => ⟨hmeas i, hi i, hzero i⟩, ?_⟩
-  have hemb := MeasurableEmbedding.subtype_coe Ω.isOpen.measurableSet
+  have hemb := MeasurableEmbedding.subtypeVal Ω.isOpen.measurableSet
   have hpres : MeasurePreserving (Subtype.val : Ω → Fin n → ℝ) (lemSlicing.domainVolume Ω) m :=
-    ⟨measurable_subtype_coe, map_comap_subtype_coe Ω.isOpen.measurableSet volume⟩
+    ⟨measurable_subtypeVal, map_comap_subtypeVal Ω.isOpen.measurableSet volume⟩
   have hslices (i s : Bool) := lemSlicing Ω u Du hDu (if s then 1 else -1)
     (by cases s <;> simp) (fun x => ρ i x)
     ((aemeasurable_restrict_iff_comap_subtype Ω.isOpen.measurableSet).1 (hmeas i))

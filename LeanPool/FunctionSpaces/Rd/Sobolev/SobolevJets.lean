@@ -122,8 +122,8 @@ theorem weakSobolevJet.snd_eq_of_fst_eq {O : Opens V}
 /-- Two jets of `W^1_p(O)` with the same value are equal
 (`Rd.weakSobolevJet.snd_eq_of_fst_eq`). -/
 theorem weakSobolevJet.ext_of_fst_eq {O : Opens V} {u v : weakSobolevJet p O}
-    (h : u.1.1 = v.1.1) : u = v :=
-  Subtype.ext (Prod.ext h (weakSobolevJet.snd_eq_of_fst_eq u.2 v.2 h))
+    (h : u.val.1 = v.val.1) : u = v :=
+  Subtype.ext (Prod.ext h (weakSobolevJet.snd_eq_of_fst_eq u.property v.property h))
 
 /-- Every Sobolev function is the value of a jet of finite-seminorm classes, at every exponent. -/
 theorem exists_mem_weakSobolevJet_of_memWeakSobolev {O : Opens V} {f : V → ℂ}
@@ -180,8 +180,8 @@ theorem sobolevJet.snd_eq_of_fst_eq
 
 /-- Two jets of `W^1_p(V)` with the same value are equal (`Rd.sobolevJet.snd_eq_of_fst_eq`). -/
 theorem sobolevJet.ext_of_fst_eq {u v : sobolevJet (V := V) p}
-    (h : u.1.1 = v.1.1) : u = v :=
-  Subtype.ext (Prod.ext h (sobolevJet.snd_eq_of_fst_eq u.2 v.2 h))
+    (h : u.val.1 = v.val.1) : u = v :=
+  Subtype.ext (Prod.ext h (sobolevJet.snd_eq_of_fst_eq u.property v.property h))
 
 /-! ### Linear maps into the jets -/
 
@@ -203,7 +203,7 @@ theorem sobolevJet.lift_apply_fst {M : Type*} [AddCommGroup M] [Module ℂ M]
     (L : M →ₗ[ℂ] Lp ℂ p (volume : Measure V))
     (h : ∀ u i, ∃ G : Lp ℂ p (volume : Measure V),
       HasWeakLineDeriv ⊤ (fun _ : Fin 1 => gridBasis V i) (L u) G) (u : M) :
-    (sobolevJet.lift L h u).1.1 = L u :=
+    (sobolevJet.lift L h u).val.1 = L u :=
   rfl
 
 /-- The derivatives of `Rd.sobolevJet.lift L h u` are the weak derivatives of `L u`: every weak
@@ -214,7 +214,7 @@ theorem sobolevJet.lift_apply_snd {M : Type*} [AddCommGroup M] [Module ℂ M]
       HasWeakLineDeriv ⊤ (fun _ : Fin 1 => gridBasis V i) (L u) G) (u : M) (i : Fin (finrank ℝ V))
     {G : Lp ℂ p (volume : Measure V)}
     (hG : HasWeakLineDeriv ⊤ (fun _ : Fin 1 => gridBasis V i) (L u) G) :
-    (sobolevJet.lift L h u).1.2 i = G :=
+    (sobolevJet.lift L h u).val.2 i = G :=
   (h u i).choose_spec.eq_of_top hG
 
 /-! ### The restriction -/
@@ -229,19 +229,19 @@ noncomputable def sobolevJet.restrictL (O : Opens V) :
   (((LpToLpRestrictCLM V ℂ ℂ volume p O).prodMap (ContinuousLinearMap.pi fun i =>
       (LpToLpRestrictCLM V ℂ ℂ volume p O).comp (ContinuousLinearMap.proj i))).comp
     (sobolevJet p).subtypeL).codRestrict (weakSobolevJet p O) fun u i =>
-  ((u.2 i).mono le_top).congr_ae (LpToLpRestrictCLM_coeFn ℂ _ _).symm
+  ((u.property i).mono le_top).congr_ae (LpToLpRestrictCLM_coeFn ℂ _ _).symm
     (LpToLpRestrictCLM_coeFn ℂ _ _).symm
 
 /-- The value of the restricted jet is the restriction of the value. -/
 theorem sobolevJet.restrictL_apply_fst (O : Opens V) (u : sobolevJet (V := V) p) :
-    (sobolevJet.restrictL O u).1.1 = LpToLpRestrictCLM V ℂ ℂ volume p O u.1.1 :=
+    (sobolevJet.restrictL O u).val.1 = LpToLpRestrictCLM V ℂ ℂ volume p O u.val.1 :=
   rfl
 
 /-- The derivatives of the restricted jet are the restrictions of the derivatives. -/
 theorem sobolevJet.restrictL_apply_snd (O : Opens V) (u : sobolevJet (V := V) p)
     (i : Fin (finrank ℝ V)) :
-    (sobolevJet.restrictL O u).1.2 i =
-      LpToLpRestrictCLM V ℂ ℂ volume p O (u.1.2 i) :=
+    (sobolevJet.restrictL O u).val.2 i =
+      LpToLpRestrictCLM V ℂ ℂ volume p O (u.val.2 i) :=
   rfl
 
 end Rd

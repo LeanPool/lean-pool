@@ -196,7 +196,7 @@ theorem measurable_orderedBrownianBridgeKernel_start {n : ℕ} (T : ℝ≥0)
       orderedBrownianBridgeKernel T hT x.1 y) := by
   have hm : Measurable (fun x : {x : Fin n → ℝ // StrictMono x} =>
       orderedBridgeRestricted T hT x.1 y.1) :=
-    (measurable_orderedBridgeRestricted_start T hT y.1).comp measurable_subtype_coe
+    (measurable_orderedBridgeRestricted_start T hT y.1).comp measurable_subtypeVal
   -- Both the survival mass and the restricted law depend measurably on the start.
   apply Measure.measurable_of_measurable_coe
   intro E hE
@@ -306,7 +306,7 @@ theorem measurable_orderedBrownianBridgeKernel_start_lintegral {n : ℕ} (T : �
   have hG : Measurable (fun p : {x : Fin n → ℝ // StrictMono x} ×
       (Fin n → C(Icc (0 : ℝ) (T : ℝ), ℝ)) =>
       F (p.1.1, fun i => BrownianBridgeGibbs.bridgeTimeChange hT (p.2 i))) :=
-    hF.comp ((measurable_subtype_coe.comp measurable_fst).prodMk (hU.comp measurable_snd))
+    hF.comp ((measurable_subtypeVal.comp measurable_fst).prodMk (hU.comp measurable_snd))
   -- Integrate the jointly measurable test against the measurable law.
   exact hG.lintegral_kernel_prod_right' (κ := K)
 
@@ -361,7 +361,7 @@ theorem lintegral_orderedBridgeRestricted_cut_suffix {n : ℕ} (T s : ℝ≥0)
     (BrownianBridgeGibbs.measurable_prefixPath hs.le).comp (measurable_pi_apply i)
   have hw : Measurable w := (productSuffixKernel hs y.1).measurable_coe hB
   have hg : Measurable g := measurable_orderedBrownianBridgeKernel_start_lintegral _ hq y F hF
-  have hG : Measurable G := (MeasurableEmbedding.subtype_coe hC).measurable_extend hg
+  have hG : Measurable G := (MeasurableEmbedding.subtypeVal hC).measurable_extend hg
     measurable_const
   have hF' : Measurable (fun v : (Fin n → C(Icc (0 : ℝ) (s : ℝ), ℝ)) ×
       (Fin n → C(Icc (0 : ℝ) 1, ℝ)) => F (e v.1, v.2)) :=

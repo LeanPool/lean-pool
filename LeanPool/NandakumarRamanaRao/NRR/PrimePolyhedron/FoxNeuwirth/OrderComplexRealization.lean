@@ -259,7 +259,7 @@ theorem continuous_relabel (sigma : Equiv.Perm (Fin p)) :
     Continuous fun x : Realization p => relabel sigma x := by
   rw [continuous_induced_rng]
   exact continuous_pi fun c =>
-    (continuous_apply (c.relabel sigma.symm)).comp continuous_subtype_val
+    (continuous_apply (c.relabel sigma.symm)).comp continuous_subtypeVal
 
 /-- Every realization point has a nonempty coordinate support. -/
 theorem support_nonempty (x : Realization p) :
@@ -425,14 +425,14 @@ theorem continuous_xCoord (i : Fin p) :
     Continuous fun x : Realization p => x.xCoord i := by
   unfold xCoord
   exact continuous_finsetSum _ fun c _ =>
-    ((continuous_apply c).comp continuous_subtype_val).mul continuous_const
+    ((continuous_apply c).comp continuous_subtypeVal).mul continuous_const
 
 /-- The second barycentric coordinate sum is continuous. -/
 theorem continuous_yCoord (i : Fin p) :
     Continuous fun x : Realization p => x.yCoord i := by
   unfold yCoord
   exact continuous_finsetSum _ fun c _ =>
-    ((continuous_apply c).comp continuous_subtype_val).mul continuous_const
+    ((continuous_apply c).comp continuous_subtypeVal).mul continuous_const
 
 /-- The barycentric site map is continuous. -/
 theorem continuous_site :

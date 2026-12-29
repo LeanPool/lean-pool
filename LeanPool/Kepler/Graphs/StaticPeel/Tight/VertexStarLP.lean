@@ -2193,8 +2193,7 @@ private theorem floorVertexBoundWithoutExceptional (V : Set V3) (hfan : FAN 0 V 
     push_cast
     linarith)
 
-private theorem totalFloorVertexBound (V : Set V3) (hfan : FAN 0 V (ESTD V))
-    (hc : Contravening V)
+private theorem totalFloorVertexBound (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contravening V)
     (hlpineq : LpIneqs) (hmain : lpMainEstimate) :
     letI : DecidableEq (V3 × V3) := Kepler.Text.dartDecEq3
     let H := kcH V hfan
@@ -2234,8 +2233,7 @@ private theorem totalFloorVertexBound (V : Set V3) (hfan : FAN 0 V (ESTD V))
   set r5 := (setOfPentMeetingNode H d).ncard
   set r6 := (setOfHexMeetingNode H d).ncard
   have hdeg_lo : 3 ≤ t + q + (r5 + r6) := by have := h11a d hd; omega
-  have htype_eq : typeOfNode H d = (t, q, r5 + r6) := by
-    unfold typeOfNode; rw [hE]
+  have htype_eq : typeOfNode H d = (t, q, r5 + r6) := by unfold typeOfNode; rw [hE]
   unfold Kepler.Graphs.TameTight.squanderVertexS7
   dsimp only
   -- Branch 1: `r5 + r6 = 0` → `Adm2Floor`
@@ -2274,9 +2272,8 @@ private theorem totalFloorVertexBound (V : Set V3) (hfan : FAN 0 V (ESTD V))
   -- Linear branch dispatch on each `(t, q, r5, r6)` case
   by_cases h5010 : t = 5 ∧ q = 0 ∧ r5 = 1 ∧ r6 = 0
   · rw [ite_eq_left h5010]
-    exact node_tot_floor_case V hfan hc hlpineq hmain hd_dof h9
-      h5010.1 h5010.2.1 h5010.2.2.1 h5010.2.2.2 (by omega)
-      (1.2166 : ℝ) (by norm_num) star_tot_5_0_1_0
+    exact node_tot_floor_case V hfan hc hlpineq hmain hd_dof h9 h5010.1 h5010.2.1 h5010.2.2.1
+      h5010.2.2.2 (by omega) (1.2166 : ℝ) (by norm_num) star_tot_5_0_1_0
   rw [ite_eq_right h5010]
   by_cases h5001 : t = 5 ∧ q = 0 ∧ r5 = 0 ∧ r6 = 1
   · rw [ite_eq_left h5001]
@@ -2298,9 +2295,8 @@ private theorem totalFloorVertexBound (V : Set V3) (hfan : FAN 0 V (ESTD V))
   rw [ite_eq_right h2001]
   by_cases h3110 : t = 3 ∧ q = 1 ∧ r5 = 1 ∧ r6 = 0
   · rw [ite_eq_left h3110]
-    exact node_tot_floor_case V hfan hc hlpineq hmain hd_dof h9
-      h3110.1 h3110.2.1 h3110.2.2.1 h3110.2.2.2 (by omega)
-      (0.8968 : ℝ) (by norm_num) star_tot_3_1_1_0
+    exact node_tot_floor_case V hfan hc hlpineq hmain hd_dof h9 h3110.1 h3110.2.1 h3110.2.2.1
+      h3110.2.2.2 (by omega) (0.8968 : ℝ) (by norm_num) star_tot_3_1_1_0
   rw [ite_eq_right h3110]
   by_cases h3101 : t = 3 ∧ q = 1 ∧ r5 = 0 ∧ r6 = 1
   · rw [ite_eq_left h3101]
@@ -2310,9 +2306,8 @@ private theorem totalFloorVertexBound (V : Set V3) (hfan : FAN 0 V (ESTD V))
   rw [ite_eq_right h3101]
   by_cases h2210 : t = 2 ∧ q = 2 ∧ r5 = 1 ∧ r6 = 0
   · rw [ite_eq_left h2210]
-    exact node_tot_floor_case V hfan hc hlpineq hmain hd_dof h9
-      h2210.1 h2210.2.1 h2210.2.2.1 h2210.2.2.2 (by omega)
-      (1.3471 : ℝ) (by norm_num) star_tot_2_2_1_0
+    exact node_tot_floor_case V hfan hc hlpineq hmain hd_dof h9 h2210.1 h2210.2.1 h2210.2.2.1
+      h2210.2.2.2 (by omega) (1.3471 : ℝ) (by norm_num) star_tot_2_2_1_0
   rw [ite_eq_right h2210]
   by_cases h2201 : t = 2 ∧ q = 2 ∧ r5 = 0 ∧ r6 = 1
   · rw [ite_eq_left h2201]
@@ -2322,9 +2317,8 @@ private theorem totalFloorVertexBound (V : Set V3) (hfan : FAN 0 V (ESTD V))
   rw [ite_eq_right h2201]
   by_cases h2120 : t = 2 ∧ q = 1 ∧ r5 = 2 ∧ r6 = 0
   · rw [ite_eq_left h2120]
-    exact node_tot_floor_case V hfan hc hlpineq hmain hd_dof h9
-      h2120.1 h2120.2.1 h2120.2.2.1 h2120.2.2.2 (by omega)
-      (1.4397 : ℝ) (by norm_num) star_tot_2_1_2_0
+    exact node_tot_floor_case V hfan hc hlpineq hmain hd_dof h9 h2120.1 h2120.2.1 h2120.2.2.1
+      h2120.2.2.2 (by omega) (1.4397 : ℝ) (by norm_num) star_tot_2_1_2_0
   rw [ite_eq_right h2120]
   by_cases h2111 : t = 2 ∧ q = 1 ∧ r5 = 1 ∧ r6 = 1
   · rw [ite_eq_left h2111]
@@ -2348,9 +2342,8 @@ private theorem totalFloorVertexBound (V : Set V3) (hfan : FAN 0 V (ESTD V))
   rw [ite_eq_right h131]
   by_cases h4010 : t = 4 ∧ q = 0 ∧ r5 = 1 ∧ r6 = 0
   · rw [ite_eq_left h4010]
-    exact node_tot_floor_case V hfan hc hlpineq hmain hd_dof h9
-      h4010.1 h4010.2.1 h4010.2.2.1 h4010.2.2.2 (by omega)
-      (0.5920 : ℝ) (by norm_num) star_tot_4_0_1_0
+    exact node_tot_floor_case V hfan hc hlpineq hmain hd_dof h9 h4010.1 h4010.2.1 h4010.2.2.1
+      h4010.2.2.2 (by omega) (0.5920 : ℝ) (by norm_num) star_tot_4_0_1_0
   rw [ite_eq_right h4010]
   by_cases h4001 : t = 4 ∧ q = 0 ∧ r5 = 0 ∧ r6 = 1
   · rw [ite_eq_left h4001]
@@ -2360,15 +2353,13 @@ private theorem totalFloorVertexBound (V : Set V3) (hfan : FAN 0 V (ESTD V))
   rw [ite_eq_right h4001]
   by_cases h3020 : t = 3 ∧ q = 0 ∧ r5 = 2 ∧ r6 = 0
   · rw [ite_eq_left h3020]
-    exact node_tot_floor_case V hfan hc hlpineq hmain hd_dof h9
-      h3020.1 h3020.2.1 h3020.2.2.1 h3020.2.2.2 (by omega)
-      (1.1824 : ℝ) (by norm_num) star_tot_3_0_2_0
+    exact node_tot_floor_case V hfan hc hlpineq hmain hd_dof h9 h3020.1 h3020.2.1 h3020.2.2.1
+      h3020.2.2.2 (by omega) (1.1824 : ℝ) (by norm_num) star_tot_3_0_2_0
   rw [ite_eq_right h3020]
   by_cases h2020 : t = 2 ∧ q = 0 ∧ r5 = 2 ∧ r6 = 0
   · rw [ite_eq_left h2020]
-    exact node_tot_floor_case V hfan hc hlpineq hmain hd_dof h9
-      h2020.1 h2020.2.1 h2020.2.2.1 h2020.2.2.2 (by omega)
-      (0.9920 : ℝ) (by norm_num) star_tot_2_0_2_0
+    exact node_tot_floor_case V hfan hc hlpineq hmain hd_dof h9 h2020.1 h2020.2.1 h2020.2.2.1
+      h2020.2.2.2 (by omega) (0.9920 : ℝ) (by norm_num) star_tot_2_0_2_0
   rw [ite_eq_right h2020]
   by_cases h2030 : t = 2 ∧ q = 0 ∧ r5 = 3 ∧ r6 = 0
   · rw [ite_eq_left h2030]
@@ -2377,15 +2368,13 @@ private theorem totalFloorVertexBound (V : Set V3) (hfan : FAN 0 V (ESTD V))
   rw [ite_eq_right h2030]
   by_cases h3011 : t = 3 ∧ q = 0 ∧ r5 = 1 ∧ r6 = 1
   · rw [ite_eq_left h3011]
-    exact node_tot_floor_case V hfan hc hlpineq hmain hd_dof h9
-      h3011.1 h3011.2.1 h3011.2.2.1 h3011.2.2.2 (by omega)
-      (1.2719 : ℝ) (by norm_num) star_tot_3_0_1_1
+    exact node_tot_floor_case V hfan hc hlpineq hmain hd_dof h9 h3011.1 h3011.2.1 h3011.2.2.1
+      h3011.2.2.2 (by omega) (1.2719 : ℝ) (by norm_num) star_tot_3_0_1_1
   rw [ite_eq_right h3011]
   by_cases h0310 : t = 0 ∧ q = 3 ∧ r5 = 1 ∧ r6 = 0
   · rw [ite_eq_left h0310]
-    exact node_tot_floor_case V hfan hc hlpineq hmain hd_dof h9
-      h0310.1 h0310.2.1 h0310.2.2.1 h0310.2.2.2 (by omega)
-      (1.1559 : ℝ) (by norm_num) star_tot_0_3_1_0
+    exact node_tot_floor_case V hfan hc hlpineq hmain hd_dof h9 h0310.1 h0310.2.1 h0310.2.2.1
+      h0310.2.2.2 (by omega) (1.1559 : ℝ) (by norm_num) star_tot_0_3_1_0
   rw [ite_eq_right h0310]
   -- Fallback `2058 * q + 4819 * r5 + 7120 * r6` from `Adm1Floor`
   have hq_ge : 2058 * q ≤ nsum (setOfTQMeetingNode H d) w := by

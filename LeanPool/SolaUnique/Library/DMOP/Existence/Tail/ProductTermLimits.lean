@@ -89,28 +89,23 @@ theorem DE1_tendsto_flux {n : ℕ} (hn : 2 ≤ n) {Ω : TopologicalSpace.Opens (
     (hΩ : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
     (hpn : p ≤ (n : ℝ)) {a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)} (ha : IsCaratheodory Ω a)
     {Λ : ℝ} (hΛ : 0 < Λ) {k₀ : (Fin n → ℝ) → ℝ}
-    (hk₀ : MemLp k₀ (ENNReal.ofReal (p / (p - 1))) (volume.restrict (Ω : Set (Fin n → ℝ))))
-    (hgrow : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), 0 ≤ k₀ x ∧
-      ∀ z : Fin n → ℝ, len (a x z) ≤ Λ * (k₀ x + len z ^ (p - 1)))
-    {w : ℕ → SobolevSpace Ω p} {C : ℝ}
-    (hC : ∀ j (k : ℝ) (hk : 0 < k), ∃ v : SobolevSpace Ω p, v ∈ zeroTraceSubspace Ω p ∧
-      v.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk ((w j).value x)) ∧
-      ⇑v.grad =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
-        (fun x => if |(w j).value x| < k then (w j).grad x else 0) ∧
-      ‖v.grad‖ ^ p ≤ C * k)
-    {u : (Fin n → ℝ) → ℝ} {G : (Fin n → ℝ) → (Fin n → ℝ)}
-    (hu : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))),
-      Tendsto (fun j => (w j).value x) atTop (𝓝 (u x)))
-    (hG : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))),
-      Tendsto (fun j => WithLp.ofLp ((w j).grad x)) atTop (𝓝 (G x)))
-    {h : ℝ → ℝ} (hh : Continuous h) {Ch : ℝ} (hCh : ∀ t, |h t| ≤ Ch)
-    {r : ℝ} (hr : (n : ℝ) < r) {Gφ : (Fin n → ℝ) → (Fin n → ℝ)}
-    (hGφ : MemLp Gφ (ENNReal.ofReal r) (volume.restrict (Ω : Set (Fin n → ℝ)))) :
-    Integrable (fun x => h (u x) * dot (a x (G x)) (Gφ x))
-        (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
-      Tendsto (fun j => ∫ x in (Ω : Set (Fin n → ℝ)),
-          h ((w j).value x) * dot (a x (WithLp.ofLp ((w j).grad x))) (Gφ x)) atTop
-        (𝓝 (∫ x in (Ω : Set (Fin n → ℝ)), h (u x) * dot (a x (G x)) (Gφ x))) := by
+    (hk₀ : MemLp k₀ (ENNReal.ofReal (p / (p - 1))) (volume.restrict (Ω : Set (Fin n → ℝ)))) (hgrow
+    : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), 0 ≤ k₀ x ∧ ∀ z : Fin n → ℝ, len (a x z) ≤ Λ *
+    (k₀ x + len z ^ (p - 1))) {w : ℕ → SobolevSpace Ω p} {C : ℝ} (hC : ∀ j (k : ℝ) (hk : 0 < k), ∃
+    v : SobolevSpace Ω p, v ∈ zeroTraceSubspace Ω p ∧ v.value
+    =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk ((w j).value x)) ∧ ⇑v.grad
+    =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
+    (fun x => if |(w j).value x| < k then (w j).grad x else 0) ∧ ‖v.grad‖ ^ p ≤ C * k)
+    {u : (Fin n → ℝ) → ℝ} {G : (Fin n → ℝ) → (Fin n → ℝ)} (hu : ∀ᵐ x
+    ∂(volume.restrict (Ω : Set (Fin n → ℝ))), Tendsto (fun j => (w j).value x) atTop (𝓝 (u x)))
+    (hG : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), Tendsto
+    (fun j => WithLp.ofLp ((w j).grad x)) atTop (𝓝 (G x))) {h : ℝ → ℝ} (hh : Continuous h)
+    {Ch : ℝ} (hCh : ∀ t, |h t| ≤ Ch) {r : ℝ} (hr : (n : ℝ) < r) {Gφ : (Fin n → ℝ) → (Fin n → ℝ)}
+    (hGφ : MemLp Gφ (ENNReal.ofReal r) (volume.restrict (Ω : Set (Fin n → ℝ)))) : Integrable
+    (fun x => h (u x) * dot (a x (G x)) (Gφ x)) (volume.restrict (Ω : Set (Fin n → ℝ))) ∧ Tendsto
+    (fun j => ∫ x in (Ω : Set (Fin n → ℝ)), h ((w j).value x) * dot
+    (a x (WithLp.ofLp ((w j).grad x))) (Gφ x)) atTop
+    (𝓝 (∫ x in (Ω : Set (Fin n → ℝ)), h (u x) * dot (a x (G x)) (Gφ x))) := by
   have : IsFiniteMeasure (volume.restrict (Ω : Set (Fin n → ℝ))) :=
     isFiniteMeasure_restrict.2 hΩ.measure_lt_top.ne
   have hn2 : (2 : ℝ) ≤ n := by exact_mod_cast hn
@@ -285,8 +280,7 @@ theorem DE1_tendsto_flux {n : ℕ} (hn : 2 ≤ n) {Ω : TopologicalSpace.Opens (
     _ ≤ (∫ x in (Ω : Set (Fin n → ℝ)), len (h ((w j).value x) •
           a x (WithLp.ofLp ((w j).grad x)) - h (u x) • a x (G x)) ^ s) ^ (1 / s) * K := by
         rw [hKd]
-        exact integral_mul_le_Lp_mul_Lq_of_nonneg hss
-          (Eventually.of_forall fun x => len_nonneg _)
+        exact integral_mul_le_Lp_mul_Lq_of_nonneg hss (Eventually.of_forall fun x => len_nonneg _)
           (Eventually.of_forall fun x => len_nonneg _) hDl hGφl
     _ = _ := by
         congr 1

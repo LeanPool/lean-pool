@@ -35,7 +35,7 @@ private theorem measurable_chamber_path_ratio {n : ℕ} (T : ℝ≥0) :
     Measurable.of_eval fun i =>
       (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)
   exact (((hv.measurable.comp he).comp measurable_snd).div
-    (hv.measurable.comp (measurable_subtype_coe.comp measurable_fst))).ennreal_ofReal
+    (hv.measurable.comp (measurable_subtypeVal.comp measurable_fst))).ennreal_ofReal
 
 
 /-- The compact Doob path kernel is the killed Wiener path kernel tilted by
@@ -47,7 +47,7 @@ noncomputable def brownianChamberDoobPathKernel (n : ℕ) (T : ℝ≥0) :
     exact Kernel.IsMarkovKernel.map _ (continuous_brownianChamberPaths_joint T).measurable
   (((brownianChamberPathsKernel n T).restrict
     (measurableSet_ordered_paths (n := n) (a := 0) (b := T))).comap
-      Subtype.val measurable_subtype_coe).withDensity
+      Subtype.val measurable_subtypeVal).withDensity
     (fun x X => ENNReal.ofReal ((Matrix.vandermonde (brownianChamberEndpoint T X)).det /
       (Matrix.vandermonde x.1).det))
 
@@ -113,7 +113,7 @@ def brownianChamberPathSuffix {n : ℕ} (s q : ℝ≥0)
     Fin n → C(Set.Icc (0 : ℝ) q, ℝ) :=
   fun i => (X i).comp ⟨fun t => ⟨(s : ℝ) + t.1, add_nonneg s.2 t.2.1,
     by simpa only [NNReal.coe_add, add_comm] using add_le_add_left t.2.2 (s : ℝ)⟩,
-    (continuous_const.add continuous_subtype_val).subtype_mk _⟩
+    (continuous_const.add continuous_subtypeVal).subtype_mk _⟩
 
 /-- The translated suffix is measurable by `ContinuousMap.measurable_iff_eval`. -/
 theorem measurable_brownianChamberPathSuffix {n : ℕ} (s q : ℝ≥0) :
@@ -143,7 +143,7 @@ theorem brownianChamberDoobPathKernel_endpoint {n : ℕ} (q : ℝ≥0)
     have he : Measurable (brownianChamberEndpoint (n := n) 0) :=
       Measurable.of_eval fun i =>
         (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)
-    rw [Measure.map_dirac' he _, Measure.map_dirac' measurable_subtype_coe _]
+    rw [Measure.map_dirac' he _, Measure.map_dirac' measurable_subtypeVal _]
     rfl
   · exact brownianChamberDoobPathLaw_endpoint q (pos_iff_ne_zero.mpr hq) x
 
@@ -158,10 +158,10 @@ theorem brownianChamberEntranceWindow_endpoint (n : ℕ) (a q : ℝ≥0) (ha : 0
     Measurable.of_eval fun i =>
       (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)
   rw [brownianChamberEntranceWindow, Measure.map_comp _ _ he,
-    ← brownianChamberEntranceMeasure_comp a q ha, Measure.map_comp _ _ measurable_subtype_coe]
+    ← brownianChamberEntranceMeasure_comp a q ha, Measure.map_comp _ _ measurable_subtypeVal]
   congr 1
   ext x
-  rw [Kernel.map_apply _ he, Kernel.map_apply _ measurable_subtype_coe,
+  rw [Kernel.map_apply _ he, Kernel.map_apply _ measurable_subtypeVal,
     brownianChamberDoobPathKernel_endpoint]
 
 /-- Reconstruct compact paths from a cut position and relative increments, as in
@@ -537,7 +537,7 @@ theorem brownianChamberDoobPathLaw_suffix {n : ℕ} (s q : ℝ≥0)
   -- The weighted position measure is identified through its ambient pushforward.
   change (∫⁻ p, H p ∂μ.prod (P.map (brownianVectorPathOn q))) = ∫⁻ y, (R * F) y ∂μ at hprod
   rw [← lintegral_withDensity_eq_lintegral_mul _ hR hF,
-    brownianChamber_weighted_position_law s x, lintegral_map hF measurable_subtype_coe] at hprod
+    brownianChamber_weighted_position_law s x, lintegral_map hF measurable_subtypeVal] at hprod
   have hFeq (y : BrownianChamber n) : F y.1 = brownianChamberDoobPathKernel n q y E :=
     dite_eq_left y.2
   simp only [hFeq] at hprod

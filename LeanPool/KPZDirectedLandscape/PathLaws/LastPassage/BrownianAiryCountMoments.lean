@@ -310,7 +310,7 @@ theorem brownianChamberEntranceHistoryLaw_interval_count_moments (N : ℕ)
         (Y 0).1 i / Real.sqrt (t 0 : ℝ) ∈ B} := by
       have hm : Measurable (fun Y : Fin 1 → BrownianChamber N =>
           (Y 0).1 i / Real.sqrt (t 0 : ℝ)) :=
-        ((measurable_pi_apply i).comp (measurable_subtype_coe.comp
+        ((measurable_pi_apply i).comp (measurable_subtypeVal.comp
           (measurable_pi_apply (0 : Fin 1)))).div_const _
       exact hB.preimage hm
     have he : C = fun Y => ∑ i : Fin N, if (Y 0).1 i / Real.sqrt (t 0 : ℝ) ∈ B then 1 else 0 := by
@@ -474,7 +474,7 @@ theorem brownianMelonLaw_interval_count_moments_normalized (N : ℕ)
   have hE : Measurable E := Measurable.of_eval fun _ => Measurable.of_eval fun i =>
     (ContinuousMap.measurable_eval _).comp (measurable_pi_apply (Fin.rev i))
   have hV : Measurable V := Measurable.of_eval fun l =>
-    measurable_subtype_coe.comp (measurable_pi_apply l)
+    measurable_subtypeVal.comp (measurable_pi_apply l)
   -- The interval count is a finite sum of measurable indicators on the common carrier.
   have hQ : Measurable Q := by
     have hi (i : Fin N) : MeasurableSet {v : Fin 1 → Fin N → ℝ |

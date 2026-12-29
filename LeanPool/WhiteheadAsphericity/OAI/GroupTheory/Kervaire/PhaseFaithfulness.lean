@@ -134,7 +134,7 @@ theorem vectorPhase_add_star_le (U : Operator H) (hU : U ∈ unitary (Operator H
   let _ := isStarNormal_of_mem_unitary (Unitary.star_mem hU)
   have hi : Integrable (fun z : spectrum ℂ U => phase (star (z : ℂ))) (vectorMeasure U ξ) := by
     apply Integrable.mono' (integrable_const (1 : ℝ))
-      (measurable_phase.comp (continuous_subtype_val.star.measurable)).aestronglyMeasurable
+      (measurable_phase.comp (continuous_subtypeVal.star.measurable)).aestronglyMeasurable
     filter_upwards [] with z
     change |phase (star (z : ℂ))| ≤ 1
     rw [abs_of_nonneg (phase_nonneg _)]

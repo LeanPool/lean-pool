@@ -120,7 +120,7 @@ theorem realcompactSpace_of_lindelofSpace [CompletelyRegularSpace X] [T0Space X]
     obtain ⟨f, hfcont, hfx, hfU⟩ :=
       CompletelyRegularSpace.completely_regular_isOpen x (U x) (hUo x) (hxU x)
     let g : C(X, ℝ) :=
-      ⟨fun y ↦ 1 - (f y : ℝ), continuous_const.sub (continuous_subtype_val.comp hfcont)⟩
+      ⟨fun y ↦ 1 - (f y : ℝ), continuous_const.sub (continuous_subtypeVal.comp hfcont)⟩
     refine ⟨g, fun y ↦ ?_, ?_, fun y hy ↦ ?_⟩
     · have h0 : (0 : ℝ) ≤ (f y : ℝ) := (f y).property.1
       have h1 : (f y : ℝ) ≤ 1 := (f y).property.2
@@ -292,7 +292,7 @@ theorem realcompactSpace_of_discreteTopology_of_mk_eq_continuum [DiscreteTopolog
     have hpre : (Subtype.val : A → ℝₗ × ℝₗ) ⁻¹' ((Subtype.val : A → ℝₗ × ℝₗ) '' s) = s :=
       preimage_image_eq s Subtype.val_injective
     rw [← hpre]
-    exact hs.preimage continuous_subtype_val
+    exact hs.preimage continuous_subtypeVal
   have hAcard : #(ULift.{u} A) = 𝔠 := by
     rw [Cardinal.mk_uLift, SorgenfreyLine.cardinal_antidiagonal 0, Cardinal.lift_continuum]
   have heq : Nonempty (X ≃ ULift.{u} A) := Cardinal.eq.1 (hcard.trans hAcard.symm)
@@ -1239,7 +1239,7 @@ private theorem realcompactSpace_of_continuous_injective_metric {M : Type u} [Me
       simpa [d, Function.comp_def, dist_self] using h0
     let k : X → ℝ := fun x ↦ d x + (1 - (h x : ℝ))
     have hk_cont : Continuous k :=
-      hd_cont.add (continuous_const.sub (continuous_subtype_val.comp hhcont))
+      hd_cont.add (continuous_const.sub (continuous_subtypeVal.comp hhcont))
     have hk_pos : ∀ x : X, 0 < k x := by
       intro x
       have h1 : 0 ≤ 1 - (h x : ℝ) := sub_nonneg.2 (h x).property.2

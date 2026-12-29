@@ -37,7 +37,7 @@ open PathLaws PathLaws.DL PathLaws.DL.Draft PathLaws.BrownianBridgeGibbs
 theorem u7mDrift_sub (ℓ : ℝ≥0) (σ τ : ℝ) :
     u7mDrift ℓ σ - u7mDrift ℓ τ = u7mDrift ℓ (σ - τ) := by
   ext u
-  simp only [ContinuousMap.sub_apply, u7mDrift, ContinuousMap.coe_mk]
+  simp only [sub_apply, u7mDrift, ContinuousMap.coe_mk]
   ring
 
 /-- **DAU-STAT.** For a parabolic Airy line ensemble, `A(a + ·) - A(a)` on `[0, ℓ]` has the law
@@ -73,7 +73,7 @@ theorem map_airyIncrementWindow_shift {P : ProbabilityMeasure LineEnsemble}
   have hRT : R0 ∘ T = fun f => Ra f + u7mDrift ℓ (2 * a) := by
     funext f
     ext u
-    simp only [Function.comp_apply, R0, Ra, T, u7mDrift, ContinuousMap.add_apply,
+    simp only [Function.comp_apply, R0, Ra, T, u7mDrift, add_apply,
       ContinuousMap.comp_apply, ContinuousMap.coe_mk]
     ring_nf
   have hS : ((P : Measure LineEnsemble).map proj).map T = (P : Measure LineEnsemble).map proj := by

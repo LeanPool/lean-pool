@@ -2578,8 +2578,8 @@ private def SpecialPeriods.Threefold.subspacePreimageHomeomorph {X : Type*} [Top
   invFun x := ⟨⟨x.val, hBA x.property⟩, x.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
-  continuous_toFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
-  continuous_invFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
+  continuous_toFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
+  continuous_invFun := (continuous_subtypeVal.subtype_mk _).subtype_mk _
 
 private def
     SpecialPeriods.Threefold.subspacePreimageInterHomeomorph {X : Type*} [TopologicalSpace X]
@@ -2589,11 +2589,11 @@ private def
 
 private def SpecialPeriods.Threefold.attachmentLeft (s : Finset Puncture) (i : Puncture) :
     TopologicalSpace.Opens (partialPatch (Insert.insert i s)) :=
-  TopologicalSpace.Opens.comap ⟨Subtype.val, continuous_subtype_val⟩ (partialPatch s)
+  TopologicalSpace.Opens.comap ⟨Subtype.val, continuous_subtypeVal⟩ (partialPatch s)
 
 private def SpecialPeriods.Threefold.attachmentRight (s : Finset Puncture) (i : Puncture) :
     TopologicalSpace.Opens (partialPatch (Insert.insert i s)) :=
-  TopologicalSpace.Opens.comap ⟨Subtype.val, continuous_subtype_val⟩ (liftedPatch (Option.some i))
+  TopologicalSpace.Opens.comap ⟨Subtype.val, continuous_subtypeVal⟩ (liftedPatch (Option.some i))
 
 private def SpecialPeriods.Threefold.attachmentBase (s : Finset Puncture) (i : Puncture) :
     partialPatch (Insert.insert i s) :=
@@ -2692,11 +2692,11 @@ private abbrev SpecialPeriods.Threefold.RegularOverlapGroup (i : Puncture) :=
 
 private def SpecialPeriods.Threefold.previousStageInclusion (s : Finset Puncture) (i : Puncture) :
     C(partialPatch s, partialPatch (Insert.insert i s)) :=
-  ⟨fun x => ⟨x.val, partialPatch_le_insert s i x.property⟩, continuous_subtype_val.subtype_mk _⟩
+  ⟨fun x => ⟨x.val, partialPatch_le_insert s i x.property⟩, continuous_subtypeVal.subtype_mk _⟩
 
 private def SpecialPeriods.Threefold.overlapFillingInclusion (i : Puncture) :
     C(RegularOverlap i, liftedPatch (Option.some i)) :=
-  ⟨fun x => ⟨x.val, x.property.2⟩, continuous_subtype_val.subtype_mk _⟩
+  ⟨fun x => ⟨x.val, x.property.2⟩, continuous_subtypeVal.subtype_mk _⟩
 
 private def SpecialPeriods.Threefold.previousStageHom (s : Finset Puncture) (i : Puncture) :
     PreviousStageGroup s i →* AttachmentGroup s i :=
@@ -2755,7 +2755,7 @@ private def SpecialPeriods.Threefold.fullStageHomeomorph : partialPatch Finset.u
   invFun x := ⟨x, by rw [partialPatch_univ]; trivial⟩
   left_inv _ := rfl
   right_inv _ := rfl
-  continuous_toFun := continuous_subtype_val
+  continuous_toFun := continuous_subtypeVal
   continuous_invFun :=
     continuous_id.subtype_mk (fun x : Space => by rw [partialPatch_univ]; trivial)
 

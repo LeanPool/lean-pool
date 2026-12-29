@@ -539,7 +539,7 @@ theorem int_local_variance_tests_of_inputs
         P (intWindowLinks μ t' b W hW a a₃ s R
           (C * D * q + (k : ℝ) * (-(η / 4) * q) + C * D * q) U V) := by
     rw [ENNReal.ofReal_pow hr.le]
-    refine (pow_le_pow_right_of_le_one' (by simpa using ENNReal.ofReal_le_ofReal hr₁)
+    refine (pow_le_pow_right_of_le_one (by simpa using ENNReal.ofReal_le_ofReal hr₁)
       (Nat.add_le_add_right hkK 2)).trans ?_
     rw [pow_succ, pow_succ, mul_comm ((ENNReal.ofReal r) ^ k) (ENNReal.ofReal r)]
     exact hjoin

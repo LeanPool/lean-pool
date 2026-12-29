@@ -587,7 +587,7 @@ theorem brownianMelonLaw_edge_fredholm_count (N k r : ℕ)
   have hE : Measurable E := Measurable.of_eval fun _ => Measurable.of_eval fun i =>
     (ContinuousMap.measurable_eval _).comp (measurable_pi_apply (Fin.rev i))
   have hV : Measurable V := Measurable.of_eval fun l =>
-    measurable_subtype_coe.comp (measurable_pi_apply l)
+    measurable_subtypeVal.comp (measurable_pi_apply l)
   -- The positive affine scale preserves strict tests and Fin.revPerm preserves their counts.
   have hh : 0 < Real.sqrt h := Real.sqrt_pos.mpr
     (Real.rpow_pos_of_pos (by exact_mod_cast hN) _)

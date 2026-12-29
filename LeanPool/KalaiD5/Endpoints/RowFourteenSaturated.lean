@@ -57,7 +57,7 @@ theorem CentralAt.exists_isFullFacet_P0_polar_of_ncard_eq_fourteen [FiniteDimens
   have h4 : ∀ F : Face X, F.rank = 5 → finrank ℝ (vectorSpan ℝ (F : Set E)) = 4 := by
     intro F hF
     have hne : (F : Set E).Nonempty := by
-      rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff]; omega
+      rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff]; omega
     have := F.rank_eq_finrank_vectorSpan_add_one hne
     omega
   have hg0 : ∀ F : Face X, F.rank = 5 → 0 ≤ toricG2 (F : Set E) := fun F hF ↦

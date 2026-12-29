@@ -160,8 +160,8 @@ theorem amp_profile_eq (I J : Set (Pt 1)) [Nonempty (I × J)] {f : Pt 1 × Pt 1 
     (hb : BddAbove (range fun p : I × J => |f (p.1, p.2) - dist p.1.val p.2.val|)) :
     ampProfile I J f = ⨆ x : I, ⨆ y : J, |f (x, y) - dist x.val y.val| := by
   let g : I × J → Pt 1 × Pt 1 := fun q => (q.1, q.2)
-  have hg : Continuous g := (continuous_subtype_val.comp continuous_fst).prodMk
-    (continuous_subtype_val.comp continuous_snd)
+  have hg : Continuous g := (continuous_subtypeVal.comp continuous_fst).prodMk
+    (continuous_subtypeVal.comp continuous_snd)
   have hb' : BddAbove (range (fun q => |(f ∘ g - (fun p : Pt 1 × Pt 1 => dist p.1 p.2) ∘ g) q|)) :=
   by
     simpa only [Pi.sub_apply, Function.comp_apply, g] using hb

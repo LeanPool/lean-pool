@@ -138,7 +138,7 @@ theorem hasDerivAt_vasicekBondV {κ : ℝ} (hκ : κ ≠ 0) (T : ℝ) :
     ((hasDerivAt_id' T).const_mul (2 * κ)).neg.exp.congr_deriv
       (by simp only [Pi.neg_apply, mul_one])
   have hE : Real.exp (-(2 * κ * T)) = Real.exp (-(κ * T)) ^ 2 := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     push_cast
     ring

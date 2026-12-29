@@ -197,7 +197,7 @@ theorem pi_brownianLaw_lemma43_le {v : ℝ≥0} (hv : 0 < v) (a : Fin 3 → ℝ)
       have hlt := mul_lt_mul_of_pos_left (h1 _ htI) hu
       apply lemma43_strictMono_fin2
       rw [r0, r1]
-      simp only [ContinuousMap.neg_apply, negHalf_apply, Matrix.cons_val_zero,
+      simp only [neg_apply, negHalf_apply, Matrix.cons_val_zero,
         Matrix.cons_val_one, Fin.val_zero, Fin.val_one, Nat.cast_zero, Nat.cast_one,
         div_eq_mul_inv, ← hs_def]
       linarith
@@ -216,7 +216,7 @@ theorem pi_brownianLaw_lemma43_le {v : ℝ≥0} (hv : 0 < v) (a : Fin 3 → ℝ)
           Fin.val_one, Nat.cast_zero, Nat.cast_one, div_eq_mul_inv, ← hs_def]
         linarith
       · rw [r3, r4]
-        simp only [ContinuousMap.neg_apply, posHalf_apply, Matrix.cons_val_one,
+        simp only [neg_apply, posHalf_apply, Matrix.cons_val_one,
           Matrix.cons_val_two, Fin.val_one, Fin.val_two, Nat.cast_one, Nat.cast_ofNat,
           div_eq_mul_inv, ← hs_def, Matrix.vecHead, Matrix.vecTail, Function.comp_apply,
           Matrix.cons_val_succ, Matrix.cons_val_zero]

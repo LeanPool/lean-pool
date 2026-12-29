@@ -37,7 +37,7 @@ theorem finite_nonempty_locallyFinite_open {ι : Type*} {U : ι → Set X}
   choose g hg hgx hgone using hex
   let f : ℕ → X → ℝ := fun n z ↦ (n : ℝ) * (1 - (g n z : ℝ))
   have hf : ∀ n, Continuous (f n) := fun n ↦
-    continuous_const.mul (continuous_const.sub (continuous_subtype_val.comp (hg n)))
+    continuous_const.mul (continuous_const.sub (continuous_subtypeVal.comp (hg n)))
   have hnonneg (n : ℕ) (z : X) : 0 ≤ f n z :=
     mul_nonneg (Nat.cast_nonneg n) (sub_nonneg.2 (g n z).property.2)
   have hsupport (n : ℕ) : Function.support (f n) ⊆ U (e n) := by

@@ -1101,18 +1101,15 @@ with separately narrowly convergent diffuse level measures) for the capacitary d
 admissible pair of tail partners. -/
 theorem isTail_of_isLevel {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩ : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) (p : ℝ) [Fact (1 ≤ p)] (hp : 1 < p)
-    (hpn : p ≤ (n : ℝ))
-    (a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (ν Λ : ℝ) (k₀ : (Fin n → ℝ) → ℝ)
-    (ha : IsCaratheodory Ω a) (hν : 0 < ν) (hΛ : 0 < Λ)
+    (hpn : p ≤ (n : ℝ)) (a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (ν Λ : ℝ)
+    (k₀ : (Fin n → ℝ) → ℝ) (ha : IsCaratheodory Ω a) (hν : 0 < ν) (hΛ : 0 < Λ)
     (hk₀ : MemLp k₀ (ENNReal.ofReal (p / (p - 1))) (volume.restrict (Ω : Set (Fin n → ℝ))))
-    (hfield : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), 0 ≤ k₀ x ∧
-      (∀ z : Fin n → ℝ, ν * len z ^ p ≤ dot (a x z) z ∧
-        len (a x z) ≤ Λ * (k₀ x + len z ^ (p - 1))) ∧
-      ∀ z y : Fin n → ℝ, z ≠ y → 0 < dot (a x z - a x y) (z - y))
-    (μ μd : SignedMeasure ↥(Problem.dirichlet.carrier Ω))
+    (hfield : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), 0 ≤ k₀ x ∧ (∀ z : Fin n → ℝ, ν * len
+    z ^ p ≤ dot (a x z) z ∧ len (a x z) ≤ Λ * (k₀ x + len z ^ (p - 1))) ∧ ∀ z y : Fin n → ℝ, z ≠ y
+    → 0 < dot (a x z - a x y) (z - y)) (μ μd : SignedMeasure ↥(Problem.dirichlet.carrier Ω))
     (μp μm : FiniteMeasure ↥(Problem.dirichlet.carrier Ω))
-    (hd : IsCapacitaryDecomposition p Problem.dirichlet Ω hΩ μ μd μp μm)
-    {u : (Fin n → ℝ) → ℝ} {G : (Fin n → ℝ) → (Fin n → ℝ)} {U : (Fin n → ℝ) → EReal}
+    (hd : IsCapacitaryDecomposition p Problem.dirichlet Ω hΩ μ μd μp μm) {u : (Fin n → ℝ) → ℝ}
+    {G : (Fin n → ℝ) → (Fin n → ℝ)} {U : (Fin n → ℝ) → EReal}
     (hL : IsLevel hn Ω hΩ p hp a μd μp μm u G U) :
     IsTail hn Ω hΩ p hp a μd μp μm u G U := by
   -- the Carathéodory property is not needed: measurability of the flux comes from the level laws
@@ -1125,9 +1122,8 @@ theorem isTail_of_isLevel {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens 
   have hfinV : IsFiniteMeasure μd.variation := by
     rw [← SignedMeasure.totalVariation_eq_variation]
     infer_instance
-  have hcoer : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))),
-      ∀ z : Fin n → ℝ, ν * len z ^ p ≤ dot (a x z) z :=
-    hfield.mono fun x hx z => (hx.2.1 z).1
+  have hcoer : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), ∀ z : Fin n → ℝ, ν * len z ^ p ≤ dot
+    (a x z) z := hfield.mono fun x hx z => (hx.2.1 z).1
   -- step 1: `U` is finite quasi everywhere, hence `|μd|`-a.e.
   have hinf : ∀ s : EReal, s = ⊤ ∨ s = ⊥ →
       ∀ᵐ (x : ↥(Problem.dirichlet.carrier Ω)) ∂μd.variation, U x ≠ s := by
@@ -1148,24 +1144,21 @@ theorem isTail_of_isLevel {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens 
   have hn2 : (2 : ℝ) ≤ n := by exact_mod_cast hn
   have hr1 : (1 : ℝ) < r := by linarith
   -- bounds
-  obtain ⟨M, hM0, hMq⟩ : ∃ M : ℝ, 0 ≤ M ∧
-      QuasiEverywhereOn p (Ω : Set (Fin n → ℝ)) (fun x => |wt x| ≤ M) :=
-    ⟨_, lpNorm_nonneg, DR1_qe_bound hp lpNorm_nonneg hwtq hwtw
-      ((ae_le_lpNorm_exponent_top hwb).mono fun x hx => by rwa [Real.norm_eq_abs] at hx)⟩
+  obtain ⟨M, hM0, hMq⟩ : ∃ M : ℝ, 0 ≤ M ∧ QuasiEverywhereOn p (Ω : Set (Fin n → ℝ))
+    (fun x => |wt x| ≤ M) := ⟨_, lpNorm_nonneg, DR1_qe_bound hp lpNorm_nonneg hwtq hwtw
+    ((ae_le_lpNorm_exponent_top hwb).mono fun x hx => by rwa [Real.norm_eq_abs] at hx)⟩
   have hMd : ∀ᵐ (x : ↥(Problem.dirichlet.carrier Ω)) ∂μd.variation, |wt x| ≤ M :=
     DR1_ae_of_qe hp hdiff hMq
   obtain ⟨Cp, -, hCp⟩ := DR1_bound_of_continuousOn hwpc hwpb
   obtain ⟨Cm, -, hCm⟩ := DR1_bound_of_continuousOn hwmc hwmb
   let φp : BoundedContinuousFunction ↥(Problem.dirichlet.carrier Ω) ℝ :=
     BoundedContinuousFunction.ofNormedAddCommGroup
-      (fun x : ↥(Problem.dirichlet.carrier Ω) => wp x) hwpc.domRestrict Cp
-      (fun x => by
+      (fun x : ↥(Problem.dirichlet.carrier Ω) => wp x) hwpc.domRestrict Cp (fun x => by
         rw [Real.norm_eq_abs]
         exact hCp x x.2)
   let φm : BoundedContinuousFunction ↥(Problem.dirichlet.carrier Ω) ℝ :=
     BoundedContinuousFunction.ofNormedAddCommGroup
-      (fun x : ↥(Problem.dirichlet.carrier Ω) => wm x) hwmc.domRestrict Cm
-      (fun x => by
+      (fun x : ↥(Problem.dirichlet.carrier Ω) => wm x) hwmc.domRestrict Cm (fun x => by
         rw [Real.norm_eq_abs]
         exact hCm x x.2)
   -- the heights `k + 1 + j`
@@ -1208,8 +1201,7 @@ theorem isTail_of_isLevel {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens 
     have hk' := hkjk j
     have hk'0 := hkj0 j
     set k' := kj j
-    have hψ : Continuous fun t : ℝ => max 0 (min 1 ((-t - k) / (k' - k))) :=
-      continuous_const.max
+    have hψ : Continuous fun t : ℝ => max 0 (min 1 ((-t - k) / (k' - k))) := continuous_const.max
         (continuous_const.min ((continuous_neg.sub continuous_const).div_const _))
     have hae : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))),
         max 0 (min 1 ((-trunc k' hk'0 (u x) - k) / (k' - k))) ≠ 0 → wt x = wm x := by
@@ -1232,9 +1224,8 @@ theorem isTail_of_isLevel {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens 
     tendsto_const_nhds.congr' ((hev |u x|).mono fun j hj =>
       (Set.indicator_of_mem (show x ∈ {x | |u x| < kj j} from hj) _).symm)
   have hmeas : AEStronglyMeasurable (fun x => dot (a x (G x)) (WithLp.ofLp (w.grad x)))
-      (volume.restrict (Ω : Set (Fin n → ℝ))) :=
-    aestronglyMeasurable_of_tendsto_ae atTop (fun j => (hlev j).1.aestronglyMeasurable)
-      (ae_of_all _ hind)
+    (volume.restrict (Ω : Set (Fin n → ℝ))) := aestronglyMeasurable_of_tendsto_ae atTop
+    (fun j => (hlev j).1.aestronglyMeasurable) (ae_of_all _ hind)
   obtain ⟨v, -, -, hgrad, -⟩ := hT.2.2.2.2 (k + 1) (by linarith)
   have hDp := DR1_grad_eq_on hΩ _ w hGp hwp
   have hDm := DR1_grad_eq_on hΩ _ w hGm hwm

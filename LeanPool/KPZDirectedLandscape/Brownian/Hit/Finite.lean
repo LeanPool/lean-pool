@@ -75,7 +75,7 @@ private theorem lowerHit_reflect {W : PathLaw} (hW : isTwoSidedWiener₂ W)
     ext f
     have hneg : ∀ t : ℝ, (-f) (s + t) - (-f) s = -(f (s + t) - f s) := by
       intro t
-      simp only [ContinuousMap.neg_apply, neg_sub_neg, neg_sub]
+      simp only [neg_apply, neg_sub_neg, neg_sub]
     change ((∃ t ∈ Icc (0 : ℝ) (T : ℝ), u ≤ (-f) (s + t) - (-f) s) ∧
         -((-f) (s + T) - (-f) s) ∈ A) ↔
       (∃ t : Icc (0 : ℝ) (T : ℝ), f (s + t) - f s ≤ -u) ∧ X f ∈ A
@@ -89,7 +89,7 @@ private theorem lowerHit_reflect {W : PathLaw} (hW : isTwoSidedWiener₂ W)
       (fun f => -2 * u - X f) ⁻¹' A := by
     ext f
     change -(2 * u - ((-f) (s + T) - (-f) s)) ∈ A ↔ (-2 * u - X f) ∈ A
-    simp only [ContinuousMap.neg_apply, X]
+    simp only [neg_apply, X]
     ring_nf
   have hm₂ : Measurable (fun f => 2 * u - X f) := measurable_const.sub hX
   calc

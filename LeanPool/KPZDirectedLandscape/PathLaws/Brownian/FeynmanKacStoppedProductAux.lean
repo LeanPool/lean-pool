@@ -40,7 +40,7 @@ theorem feynmanKac_exists_continuous_log_gradient {ι : Type*} [Fintype ι] [Dec
   have hq (u : Iic T) : q u ∈ Icc 0 (T : ℝ) := by
     exact ⟨sub_nonneg.mpr (by exact_mod_cast u.2), sub_le_self _ u.1.2⟩
   have hmap : Continuous (fun p : Iic T × EuclideanSpace ℝ ι => (q p.1, p.2))
-    := (continuous_const.sub (NNReal.continuous_coe.comp continuous_fst.subtype_val)).prodMk
+    := (continuous_const.sub (NNReal.continuous_coe.comp continuous_fst.subtypeVal)).prodMk
     continuous_snd
   have hd : Continuous (fun p : Iic T × EuclideanSpace ℝ ι => fderiv ℝ (L (q p.1)) p.2)
     := hD.comp_continuous hmap (fun p => ⟨hq p.1, mem_univ _⟩)
@@ -70,7 +70,7 @@ def C12Function.ofClosedSlabBackward {ι : Type*} [Fintype ι] {T : ℝ≥0} (H 
   have hmem (u : Iic T) : (T : ℝ) - (u.1 : ℝ) ∈ Icc 0 (T : ℝ) := ⟨sub_nonneg.mpr (by exact_mod_cast
     u.2), sub_le_self _ u.1.2⟩
   have hm : Continuous (fun p : Iic T × EuclideanSpace ℝ ι => ((T : ℝ) - (p.1.1 : ℝ), p.2))
-    := (continuous_const.sub (NNReal.continuous_coe.comp continuous_fst.subtype_val)).prodMk
+    := (continuous_const.sub (NNReal.continuous_coe.comp continuous_fst.subtypeVal)).prodMk
       continuous_snd
   have hmaps (p : Iic T × EuclideanSpace ℝ ι) : ((T : ℝ) - (p.1.1 : ℝ), p.2) ∈ Icc 0 (T : ℝ) ×ˢ univ
     := ⟨hmem p.1, mem_univ _⟩

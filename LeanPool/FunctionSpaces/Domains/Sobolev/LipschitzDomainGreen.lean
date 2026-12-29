@@ -124,9 +124,9 @@ functions `w₁, w₂` (Mathlib's `SchwartzMap.integral_mul_lineDerivOp_right_eq
 theorem integral_lineDerivOp_mul_add_eq_zero (v : V) (w₁ w₂ : 𝓢(V, ℂ)) :
     ∫ x, (∂_{v} w₁) x * w₂ x + w₁ x * (∂_{v} w₂) x = 0 := by
   have i1 : Integrable fun x => (∂_{v} w₁) x * w₂ x :=
-    ((∂_{v} w₁).memLp 2 volume).integrable_mul (w₂.memLp 2 volume)
+    ((∂_{v} w₁).memLp 2 two_ne_zero volume).integrable_mul (w₂.memLp 2 two_ne_zero volume)
   have i2 : Integrable fun x => w₁ x * (∂_{v} w₂) x :=
-    (w₁.memLp 2 volume).integrable_mul ((∂_{v} w₂).memLp 2 volume)
+    (w₁.memLp 2 two_ne_zero volume).integrable_mul ((∂_{v} w₂).memLp 2 two_ne_zero volume)
   rw [integral_add i1 i2, SchwartzMap.integral_mul_lineDerivOp_right_eq_neg_left w₁ w₂ v,
     add_neg_cancel]
 
@@ -143,8 +143,9 @@ theorem integral_weakDeriv_mul_add_eq_zero (v : V) (U W : H^{1}(V)) :
   rw [← integral_lineDerivOp_mul_add_eq_zero v w₁ w₂]
   refine integral_congr_ae ?_
   rw [weakDerivL2_ofSchwartz, weakDerivL2_ofSchwartz, toL2_ofSchwartz, toL2_ofSchwartz]
-  filter_upwards [(∂_{v} w₁).coeFn_toLp 2 volume, (∂_{v} w₂).coeFn_toLp 2 volume,
-    w₁.coeFn_toLp 2 volume, w₂.coeFn_toLp 2 volume] with x h1 h2 h3 h4
+  filter_upwards [(∂_{v} w₁).coeFn_toLp two_ne_zero volume,
+    (∂_{v} w₂).coeFn_toLp two_ne_zero volume, w₁.coeFn_toLp two_ne_zero volume,
+    w₂.coeFn_toLp two_ne_zero volume] with x h1 h2 h3 h4
   rw [h1, h2, h3, h4]
 
 /-- **Integration by parts for `W^1_2(V)` functions**: for `f, g ∈ L_2(V)` with
@@ -152,7 +153,8 @@ theorem integral_weakDeriv_mul_add_eq_zero (v : V) (U W : H^{1}(V)) :
 `L_2(V)`, `∫ f_v g + f g_v = 0`. Here `f = ι U`, `g = ι W` for `U, W ∈ H^1(V)`
 (`Rd.exists_toL2_eq_of_memSobolev`), so this is `Rd.integral_weakDeriv_mul_add_eq_zero`. -/
 theorem integral_mul_add_eq_zero_of_hasWeakLineDeriv (f g : Lp ℂ 2 (volume : Measure V))
-    (hf : MemSobolev 1 f) (hg : MemSobolev 1 g) (v : V) {fv gv : Lp ℂ 2 (volume : Measure V)}
+    (hf : MemSobolev 1 (SeminormLp.ofLp f))
+    (hg : MemSobolev 1 (SeminormLp.ofLp g)) (v : V) {fv gv : Lp ℂ 2 (volume : Measure V)}
     (hfv : HasWeakLineDeriv ⊤ (fun _ : Fin 1 => v) f fv)
     (hgv : HasWeakLineDeriv ⊤ (fun _ : Fin 1 => v) g gv) :
     ∫ x, fv x * g x + f x * gv x = 0 := by
@@ -795,7 +797,8 @@ weak derivatives `f_v = ∂_v f`, `g_v = ∂_v g` in `L_2(V)`,
 `∫_Ω f_v g + f g_v = ∑_j ∫_{H_j} ψ_j(γ_j x') Tr_j f Tr_j g n^j_v dx'`
 (`Rd.BoundedLipschitzDomain.setIntegral_green_besselPotentialSpace`). -/
 theorem setIntegral_green (ψ : Ω.BoundaryPartition) (f g : Lp ℂ 2 (volume : Measure V))
-    (hf : MemSobolev 1 f) (hg : MemSobolev 1 g) (v : V) {fv gv : Lp ℂ 2 (volume : Measure V)}
+    (hf : MemSobolev 1 (SeminormLp.ofLp f))
+    (hg : MemSobolev 1 (SeminormLp.ofLp g)) (v : V) {fv gv : Lp ℂ 2 (volume : Measure V)}
     (hfv : HasWeakLineDeriv ⊤ (fun _ : Fin 1 => v) f fv)
     (hgv : HasWeakLineDeriv ⊤ (fun _ : Fin 1 => v) g gv) :
     ∫ x in Ω.carrier, fv x * g x + f x * gv x =
@@ -843,11 +846,11 @@ theorem hasWeakLineDeriv_indicatorLp_of_mem_traceKer {u : Ω.SobolevOne} (hu : u
   obtain ⟨W, hWdef⟩ : ∃ W : H^{1}(V), W = ofSchwartz 1 (testSchwartz φ) := ⟨_, rfl⟩
   have hW : (toL2 W : V → ℂ) =ᵐ[volume] fun x => (φ x : ℂ) := by
     rw [hWdef, toL2_ofSchwartz]
-    filter_upwards [(testSchwartz φ).coeFn_toLp 2 volume] with x hx
+    filter_upwards [(testSchwartz φ).coeFn_toLp two_ne_zero volume] with x hx
     rw [hx, testSchwartz_apply]
   have hdW : (weakDerivL2 v W : V → ℂ) =ᵐ[volume] fun x => ((∂_{v} φ) x : ℂ) := by
     rw [hWdef, weakDerivL2_ofSchwartz, lineDerivOp_testSchwartz]
-    filter_upwards [(testSchwartz (∂_{v} φ)).coeFn_toLp 2 volume] with x hx
+    filter_upwards [(testSchwartz (∂_{v} φ)).coeFn_toLp two_ne_zero volume] with x hx
     rw [hx, testSchwartz_apply]
   have h0 := Ω.setIntegral_green_of_mem_traceKer hu W v
   have i1 : Integrable (fun x => weakDerivL2 v (u : H^{1}(V)) x * toL2 W x)
@@ -867,7 +870,7 @@ trace kernel, `1_Ω u ∈ W^1_2(V)`, with the weak derivatives `1_Ω ∂_v u`
 (`Rd.BoundedLipschitzDomain.hasWeakLineDeriv_indicatorLp_of_mem_traceKer`,
 `Rd.memSobolev_one_of_forall_hasWeakLineDeriv`). -/
 theorem memSobolev_indicatorLp_of_mem_traceKer {u : Ω.SobolevOne} (hu : u ∈ Ω.traceKer) :
-    MemSobolev 1 (indicatorLp Ω.measurableSet (toL2 (u : H^{1}(V)))) :=
+    MemSobolev 1 (SeminormLp.ofLp (indicatorLp Ω.measurableSet (toL2 (u : H^{1}(V))))) :=
   memSobolev_one_of_forall_hasWeakLineDeriv fun v =>
     ⟨_, Ω.hasWeakLineDeriv_indicatorLp_of_mem_traceKer hu v⟩
 
@@ -878,7 +881,8 @@ trace of `u` is the trace of `F = 1_Ω u` (they agree on `Ω_j ∩ B_j`,
 `B_j`, which lies outside `Ω`, so its trace vanishes
 (`Rd.LipschitzGraph.traceH1_ae_eq_zero_of_lower`). -/
 theorem mem_traceKer_of_memSobolev_indicatorLp {u : Ω.SobolevOne}
-    (hu : MemSobolev 1 (indicatorLp Ω.measurableSet (toL2 (u : H^{1}(V))))) : u ∈ Ω.traceKer := by
+    (hu : MemSobolev 1 (SeminormLp.ofLp (indicatorLp Ω.measurableSet (toL2 (u : H^{1}(V)))))) :
+    u ∈ Ω.traceKer := by
   obtain ⟨F, hF⟩ := exists_toL2_eq_of_memSobolev hu
   have hFe : (toL2 F : V → ℂ) =ᵐ[volume] Ω.carrier.indicator (toL2 (u : H^{1}(V))) := by
     rw [hF]
@@ -909,7 +913,8 @@ theorem mem_traceKer_of_memSobolev_indicatorLp {u : Ω.SobolevOne}
 (`Rd.BoundedLipschitzDomain.memSobolev_indicatorLp_of_mem_traceKer`,
 `Rd.BoundedLipschitzDomain.mem_traceKer_of_memSobolev_indicatorLp`). -/
 theorem memSobolev_indicatorLp_iff_mem_traceKer (u : Ω.SobolevOne) :
-    MemSobolev 1 (indicatorLp Ω.measurableSet (toL2 (u : H^{1}(V)))) ↔ u ∈ Ω.traceKer :=
+    MemSobolev 1 (SeminormLp.ofLp (indicatorLp Ω.measurableSet (toL2 (u : H^{1}(V))))) ↔
+      u ∈ Ω.traceKer :=
   ⟨Ω.mem_traceKer_of_memSobolev_indicatorLp, Ω.memSobolev_indicatorLp_of_mem_traceKer⟩
 
 end BoundedLipschitzDomain

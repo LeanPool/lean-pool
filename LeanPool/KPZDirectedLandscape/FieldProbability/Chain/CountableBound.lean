@@ -149,7 +149,7 @@ theorem exists_countable_fieldPair_moment_le (C₀ Q : ℝ) (p : ℝ≥0) (q : �
       have hAn (x y : D) :
           ∫⁻ ω, (↑(nndist (U x ω) (U y ω) ^ (p : ℝ)) : ℝ≥0∞) ∂μ ≤
             (↑(A * nndist x y ^ q) : ℝ≥0∞) := by
-        simpa only [← ENNReal.ofReal_coe_nnreal, NNReal.coe_mul, NNReal.coe_rpow, dist_nndist]
+        simpa only [← ENNReal.ofReal_coe_nnreal, NNReal.coe_mul, NNReal.coe_rpow, dist_nnDist]
           using hA x y
       let _ : Countable D := hD.to_subtype
       exact lintegral_fieldPairSup_le_of_finset μ U hU hpR.le b _ fun s =>

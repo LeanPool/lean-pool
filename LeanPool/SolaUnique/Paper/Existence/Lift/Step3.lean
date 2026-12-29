@@ -64,7 +64,7 @@ private theorem cancel_limits
     rw [VectorMeasure.integral_toSignedMeasure, VectorMeasure.integral_toSignedMeasure]
     obtain ⟨C, hC⟩ := hη.continuous.bounded_above_of_compact_support hc
     let ψ : ↥(Problem.dirichlet.carrier Ω) →ᵇ ℝ :=
-      ⟨⟨fun x => η x, hη.continuous.comp continuous_subtype_val⟩,
+      ⟨⟨fun x => η x, hη.continuous.comp continuous_subtypeVal⟩,
         ⟨C + C, fun x y => (dist_le_norm_add_norm _ _).trans (add_le_add (hC _) (hC _))⟩⟩
     exact sub_eq_zero.mp (tendsto_nhds_unique
       ((FiniteMeasure.tendsto_iff_forall_integral_tendsto.mp hP ψ).sub
@@ -277,7 +277,7 @@ private theorem cancel_tests
     ((-(j : ℝ) : ℝ) : EReal) < V x ∧ V x < ((j : ℝ) : EReal)}
   obtain ⟨C, hC⟩ := hη.continuous.bounded_above_of_compact_support hc
   have hlim := diffuse_limit μd (fun x => η x) (fun x => u₀t x)
-    (hη.continuous.measurable.comp measurable_subtype_coe) (hm.comp measurable_subtype_coe)
+    (hη.continuous.measurable.comp measurable_subtypeVal) (hm.comp measurable_subtypeVal)
     (fun x => hC x) E (fun j => (measurableSet_lt measurable_const hLL.1).inter
       (measurableSet_lt hLL.1 measurable_const))
   obtain ⟨B, hB, he⟩ := energy_rate hp hpn ha hd hT hLL
@@ -409,7 +409,7 @@ theorem step3
   obtain ⟨P, hP⟩ := weights βp h₀ hp1
   obtain ⟨M, hM⟩ := weights βm h₀ hp1
   have he := continuous_abs.measurable.comp (hm.comp
-    (measurable_subtype_coe (p := fun x => x ∈ Problem.dirichlet.carrier Ω)))
+    (measurable_subtypeVal (p := fun x => x ∈ Problem.dirichlet.carrier Ω)))
   have hζ (j : ℕ) : Measurable (ζ j) :=
     measurable_const.min ((measurable_const.mul he).div_const _)
   have h0 (j : ℕ) (x) : 0 ≤ ζ j x := by unfold ζ; positivity

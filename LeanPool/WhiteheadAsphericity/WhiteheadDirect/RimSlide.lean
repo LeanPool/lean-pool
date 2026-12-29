@@ -59,7 +59,7 @@ def rimSlide : C(I × Period.S,X) where
       (H.continuous.comp (continuous_fst.prodMk (continuous_U.comp
         (rimMap.continuous.comp continuous_snd))))
       (H.continuous.comp (continuous_fst.prodMk continuous_const))
-      (continuous_subtype_val.comp (continuous_Vt.comp (rimMap.continuous.comp continuous_snd)))
+      (continuous_subtypeVal.comp (continuous_Vt.comp (rimMap.continuous.comp continuous_snd)))
       continuous_const ?_
     rintro ⟨t,z⟩ he
     change (Vt (rimMap z)).val = (1 : ℝ) / 2 at he

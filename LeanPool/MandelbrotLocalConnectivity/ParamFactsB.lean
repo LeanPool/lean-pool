@@ -452,12 +452,12 @@ lemma chart_inv [T.Quarter] {w : List T.P} (hw : ∀ j ∈ w, T.satellite j) {χ
   let g : closedBall (0 : ℂ) 1 → M := fun l =>
     ⟨_, cardioid_mem (mem_closedBall_zero_iff.1 l.2)⟩
   have hg : Continuous g :=
-    Continuous.subtype_mk (Chart.cardioid_diff.continuous.comp continuous_subtype_val) _
+    Continuous.subtype_mk (Chart.cardioid_diff.continuous.comp continuous_subtypeVal) _
   have hG : Continuous fun l => ((T.comp w (g l) : M) : ℂ) :=
-    continuous_subtype_val.comp ((continuous_comp T w).comp hg)
+    continuous_subtypeVal.comp ((continuous_comp T w).comp hg)
   obtain ⟨u, hus, huo, hu⟩ := _root_.mem_nhds_iff.1 hs
   have hK : IsCompact ((fun l => ((T.comp w (g l) : M) : ℂ)) '' {l | (l : ℂ) ∉ u}) :=
-    (IsClosed.isCompact (huo.isClosed_compl.preimage continuous_subtype_val)).image hG
+    (IsClosed.isCompact (huo.isClosed_compl.preimage continuous_subtypeVal)).image hG
   filter_upwards [hK.isClosed.isOpen_compl.mem_nhds
       (by
         rintro ⟨l, hl, e⟩

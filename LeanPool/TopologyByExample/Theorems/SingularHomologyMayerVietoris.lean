@@ -739,7 +739,7 @@ private theorem weights_stdFaceMap_apply {n : ℕ} (k : Fin (n + 2))
     (stdFaceMap k t).weights j =
       ∑ i : Fin (n + 1), if k.succAbove i = j then t.weights i else 0 := by
   change (StdSimplex.map k.succAbove t).weights j = _
-  rw [StdSimplex.weights_map, Finsupp.mapDomain_fintype, Finsupp.coe_finsetSum, Finset.sum_apply]
+  rw [StdSimplex.weights_map, Finsupp.mapDomain_fintype, FunLike.coe_sum, Finset.sum_apply]
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   rw [Finsupp.single_apply]
 
@@ -1828,7 +1828,7 @@ private theorem mem_support_finset_sum {α ι M : Type*} [AddCommMonoid M]
   by_contra h
   push Not at h
   have h0 : (∑ i ∈ S, f i) x = 0 := by
-    rw [Finsupp.coe_finsetSum, Finset.sum_apply, Finset.sum_eq_zero]
+    rw [FunLike.coe_sum, Finset.sum_apply, Finset.sum_eq_zero]
     intro i hi
     exact Finsupp.notMem_support_iff.mp (h i hi)
   exact Finsupp.mem_support_iff.mp hx h0
@@ -3385,11 +3385,11 @@ def mvInclUVToV {X : Type u} [TopologicalSpace X] (U V : Set X) :
 
 /-- Inclusion `U → X` as a continuous map. -/
 def mvInclUToX {X : Type u} [TopologicalSpace X] (U : Set X) : C((U : Set X), X) :=
-  ⟨Subtype.val, continuous_subtype_val⟩
+  ⟨Subtype.val, continuous_subtypeVal⟩
 
 /-- Inclusion `V → X` as a continuous map. -/
 def mvInclVToX {X : Type u} [TopologicalSpace X] (V : Set X) : C((V : Set X), X) :=
-  ⟨Subtype.val, continuous_subtype_val⟩
+  ⟨Subtype.val, continuous_subtypeVal⟩
 
 private theorem concreteMapChain_injective (R : Type) [CommRing R] {X Y : Type u}
     [TopologicalSpace X] [TopologicalSpace Y] {f : C(X, Y)} (hf : Function.Injective f) (n : ℕ) :
@@ -3613,7 +3613,7 @@ theorem mayerVietorisShortExact (R : Type) [CommRing R] {X : Type u} [Topologica
         by_cases hs : s ∈ a.support
         · let sUV : C(StdSimplex ℝ (Fin (n + 1)), (U ∩ V : Set X)) :=
             ⟨fun t ↦ ⟨(s t).val, (s t).property, hsuppV s hs t⟩,
-              Continuous.subtype_mk (continuous_subtype_val.comp s.continuous) _⟩
+              Continuous.subtype_mk (continuous_subtypeVal.comp s.continuous) _⟩
           have hs_eq : s = (mvInclUVToU U V).comp sUV := by ext t; rfl
           rw [hs_eq]
           change Finsupp.mapDomain (fun u ↦ (mvInclUVToU U V).comp u) c
@@ -4197,7 +4197,7 @@ def euclSphereZeroHomeomorphBool : EuclSphere 0 ≃ₜ Bool where
     rw [continuous_discrete_rng]
     intro b
     have hcont : Continuous (fun x : EuclSphere 0 ↦ x.val 0) :=
-      (PiLp.continuous_apply 2 (fun _ : Fin 1 ↦ ℝ) 0).comp continuous_subtype_val
+      (PiLp.continuous_apply 2 (fun _ : Fin 1 ↦ ℝ) 0).comp continuous_subtypeVal
     cases b
     · have heq : (fun x : EuclSphere 0 ↦ decide (0 ≤ x.val 0)) ⁻¹' {false} =
           (fun x : EuclSphere 0 ↦ x.val 0) ⁻¹' Set.Iio 0 := by
@@ -4244,8 +4244,8 @@ def circleHomeomorphEuclSphereOne : Circle ≃ₜ EuclSphere 1 where
   continuous_toFun := by
     refine Continuous.subtype_mk ((PiLp.continuous_toLp 2 _).comp (continuous_pi fun i ↦ ?_)) _
     fin_cases i
-    · exact Complex.continuous_re.comp continuous_subtype_val
-    · exact Complex.continuous_im.comp continuous_subtype_val
+    · exact Complex.continuous_re.comp continuous_subtypeVal
+    · exact Complex.continuous_im.comp continuous_subtypeVal
   continuous_invFun := by
     refine Continuous.subtype_mk ?_ _
     have heq : (fun x : EuclSphere 1 ↦ (⟨x.val 0, x.val 1⟩ : ℂ)) =
@@ -4254,9 +4254,9 @@ def circleHomeomorphEuclSphereOne : Circle ≃ₜ EuclSphere 1 where
       apply Complex.ext <;> simp
     rw [heq]
     exact (Complex.continuous_ofReal.comp
-        ((PiLp.continuous_apply 2 (fun _ : Fin 2 ↦ ℝ) 0).comp continuous_subtype_val)).add
+        ((PiLp.continuous_apply 2 (fun _ : Fin 2 ↦ ℝ) 0).comp continuous_subtypeVal)).add
       ((Complex.continuous_ofReal.comp
-        ((PiLp.continuous_apply 2 (fun _ : Fin 2 ↦ ℝ) 1).comp continuous_subtype_val)).mul
+        ((PiLp.continuous_apply 2 (fun _ : Fin 2 ↦ ℝ) 1).comp continuous_subtypeVal)).mul
         continuous_const)
 
 private def euclSphereSouthPole (k : ℕ) : EuclSphere (k + 1) :=
@@ -4275,13 +4275,13 @@ def euclSphereUpper (k : ℕ) : Set (EuclSphere (k + 1)) :=
 /-- `euclSphereLower k` is open in `EuclSphere (k + 1)`. -/
 theorem isOpen_euclSphereLower (k : ℕ) : IsOpen (euclSphereLower k) :=
   isOpen_lt ((PiLp.continuous_apply 2 (fun _ : Fin (k + 2) ↦ ℝ) (Fin.last (k + 1))).comp
-    continuous_subtype_val) continuous_const
+    continuous_subtypeVal) continuous_const
 
 /-- `euclSphereUpper k` is open in `EuclSphere (k + 1)`. -/
 theorem isOpen_euclSphereUpper (k : ℕ) : IsOpen (euclSphereUpper k) :=
   isOpen_lt continuous_const
     ((PiLp.continuous_apply 2 (fun _ : Fin (k + 2) ↦ ℝ) (Fin.last (k + 1))).comp
-      continuous_subtype_val)
+      continuous_subtypeVal)
 
 /-- `euclSphereLower k` and `euclSphereUpper k` cover `EuclSphere (k + 1)`. -/
 theorem euclSphereLower_union_upper (k : ℕ) :
@@ -4303,9 +4303,9 @@ theorem euclSphereLower_contractible (k : ℕ) :
     fun p ↦ (1 - (p.1 : ℝ)) • p.2.val.val + (p.1 : ℝ) • (euclSphereSouthPole k).val
   have hw_cont : Continuous w := by
     have ht : Continuous (fun p : unitInterval × (euclSphereLower k : Set (EuclSphere (k + 1))) ↦
-        (p.1 : ℝ)) := continuous_subtype_val.comp continuous_fst
+        (p.1 : ℝ)) := continuous_subtypeVal.comp continuous_fst
     have hx : Continuous (fun p : unitInterval × (euclSphereLower k : Set (EuclSphere (k + 1))) ↦
-        p.2.val.val) := continuous_subtype_val.comp (continuous_subtype_val.comp continuous_snd)
+        p.2.val.val) := continuous_subtypeVal.comp (continuous_subtypeVal.comp continuous_snd)
     exact ((continuous_const.sub ht).smul hx).add (ht.smul continuous_const)
   have hw_ne : ∀ p, w p ≠ 0 := by
     rintro ⟨⟨t, ht0, ht1⟩, ⟨x, hxU⟩⟩ h0
@@ -4444,9 +4444,9 @@ private def euclSphereLowerHomeomorphUpper (k : ℕ) :
   left_inv x := by apply Subtype.ext; apply Subtype.ext; exact neg_neg x.val.val
   right_inv y := by apply Subtype.ext; apply Subtype.ext; exact neg_neg y.val.val
   continuous_toFun := Continuous.subtype_mk
-    (Continuous.subtype_mk (continuous_subtype_val.comp continuous_subtype_val).neg _) _
+    (Continuous.subtype_mk (continuous_subtypeVal.comp continuous_subtypeVal).neg _) _
   continuous_invFun := Continuous.subtype_mk
-    (Continuous.subtype_mk (continuous_subtype_val.comp continuous_subtype_val).neg _) _
+    (Continuous.subtype_mk (continuous_subtypeVal.comp continuous_subtypeVal).neg _) _
 
 /-- `euclSphereUpper k` is contractible (homeomorphic to `euclSphereLower k` via negation). -/
 theorem euclSphereUpper_contractible (k : ℕ) :
@@ -4467,7 +4467,7 @@ def euclSphereInterHomotopyEquiv (k : ℕ) :
   have hproj_cont : Continuous proj :=
     (PiLp.continuous_toLp 2 _).comp (continuous_pi fun i ↦
       (PiLp.continuous_apply 2 (fun _ : Fin (k + 2) ↦ ℝ) i.castSucc).comp
-        (continuous_subtype_val.comp continuous_subtype_val))
+        (continuous_subtypeVal.comp continuous_subtypeVal))
   have hproj_norm_sq : ∀ x : ISet,
       ‖proj x‖ ^ 2 = 1 - (x.val.val (Fin.last (k + 1))) ^ 2 := by
     intro x
@@ -4518,7 +4518,7 @@ def euclSphereInterHomotopyEquiv (k : ℕ) :
       · simp only [Fin.snoc_last]; exact continuous_const
       · simp only [Fin.snoc_castSucc]
         exact (PiLp.continuous_apply 2 (fun _ : Fin (k + 1) ↦ ℝ) j).comp
-          continuous_subtype_val⟩
+          continuous_subtypeVal⟩
   have hright : toFun.comp invFun = ContinuousMap.id _ := by
     ext y
     have hp : proj (invFun y) = y.val := by
@@ -4535,12 +4535,12 @@ def euclSphereInterHomotopyEquiv (k : ℕ) :
     refine (PiLp.continuous_toLp 2 _).comp (continuous_pi fun i ↦ ?_)
     refine Fin.lastCases ?_ (fun j ↦ ?_) i
     · simp only [Fin.snoc_last]
-      exact (continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul
+      exact (continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).mul
         ((PiLp.continuous_apply 2 (fun _ : Fin (k + 2) ↦ ℝ) (Fin.last (k + 1))).comp
-          (continuous_subtype_val.comp (continuous_subtype_val.comp continuous_snd)))
+          (continuous_subtypeVal.comp (continuous_subtypeVal.comp continuous_snd)))
     · simp only [Fin.snoc_castSucc]
       exact (PiLp.continuous_apply 2 (fun _ : Fin (k + 2) ↦ ℝ) j.castSucc).comp
-        (continuous_subtype_val.comp (continuous_subtype_val.comp continuous_snd))
+        (continuous_subtypeVal.comp (continuous_subtypeVal.comp continuous_snd))
   have hv_norm_sq : ∀ p : unitInterval × ISet,
       ‖v p‖ ^ 2 =
         ‖proj p.2‖ ^ 2 + ((1 - (p.1 : ℝ)) * p.2.val.val (Fin.last (k + 1))) ^ 2 := by
@@ -4669,10 +4669,10 @@ theorem euclSphere_pathConnected (k : ℕ) : PathConnectedSpace (EuclSphere (k +
     rcases hx with hxU | hxV
     · exact (PathConnectedSpace.joined
         (⟨z, hzU⟩ : (euclSphereLower k : Set (EuclSphere (k + 1))))
-        ⟨x, hxU⟩).map continuous_subtype_val
+        ⟨x, hxU⟩).map continuous_subtypeVal
     · exact (PathConnectedSpace.joined
         (⟨z, hzV⟩ : (euclSphereUpper k : Set (EuclSphere (k + 1))))
-        ⟨x, hxV⟩).map continuous_subtype_val
+        ⟨x, hxV⟩).map continuous_subtypeVal
   exact ⟨⟨z⟩, fun x y ↦ (hjoin x).symm.trans (hjoin y)⟩
 
 /-- Top-degree singular homology of the `k`-sphere `EuclSphere k`:
@@ -4856,7 +4856,7 @@ def boolProdSingularHomologyEquiv (R : Type) [CommRing R]
         · exact hb.symm
         · rfl
       continuous_toFun := Continuous.subtype_mk (continuous_const.prodMk continuous_id) _
-      continuous_invFun := continuous_snd.comp continuous_subtype_val }
+      continuous_invFun := continuous_snd.comp continuous_subtypeVal }
   let eT : Y ≃ₜ (V : Set (Bool × Y)) :=
     { toFun := fun y ↦ ⟨(true, y), rfl, trivial⟩
       invFun := fun x ↦ x.val.2
@@ -4866,7 +4866,7 @@ def boolProdSingularHomologyEquiv (R : Type) [CommRing R]
         · exact hb.symm
         · rfl
       continuous_toFun := Continuous.subtype_mk (continuous_const.prodMk continuous_id) _
-      continuous_invFun := continuous_snd.comp continuous_subtype_val }
+      continuous_invFun := continuous_snd.comp continuous_subtypeVal }
   ((homotopyEquivSingularHomologyEquiv R eF.toHomotopyEquiv n).prodCongr
     (homotopyEquivSingularHomologyEquiv R eT.toHomotopyEquiv n)).trans
     (LinearEquiv.ofBijective (mayerVietorisOut R U V n) hout)
@@ -4934,10 +4934,10 @@ def prodSetUnivHomeomorph {A B : Type} [TopologicalSpace A] [TopologicalSpace B]
   left_inv := fun ⟨⟨_, _⟩, _, _⟩ ↦ rfl
   right_inv := fun ⟨⟨_, _⟩, _⟩ ↦ rfl
   continuous_toFun :=
-    (Continuous.subtype_mk (continuous_fst.comp continuous_subtype_val) _).prodMk
-      (continuous_snd.comp continuous_subtype_val)
+    (Continuous.subtype_mk (continuous_fst.comp continuous_subtypeVal) _).prodMk
+      (continuous_snd.comp continuous_subtypeVal)
   continuous_invFun := Continuous.subtype_mk
-    ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd) _
+    ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd) _
 
 /-- Product of a homotopy equivalence `A ≃ₕ B` on the left with the identity on `Y`. -/
 def homotopyEquivProdRight {A B Y : Type} [TopologicalSpace A] [TopologicalSpace B]
@@ -5011,10 +5011,10 @@ def singularHomologyCircleProdSuccEquiv (R : Type) [CommRing R]
       left_inv := fun ⟨⟨_, _⟩, ⟨_, _⟩, ⟨_, _⟩⟩ ↦ rfl
       right_inv := fun ⟨⟨_, _, _⟩, _⟩ ↦ rfl
       continuous_toFun :=
-        (Continuous.subtype_mk (continuous_fst.comp continuous_subtype_val) _).prodMk
-          (continuous_snd.comp continuous_subtype_val)
+        (Continuous.subtype_mk (continuous_fst.comp continuous_subtypeVal) _).prodMk
+          (continuous_snd.comp continuous_subtypeVal)
       continuous_invFun := Continuous.subtype_mk
-        ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd) _ }
+        ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd) _ }
   let hUVEq : ContinuousMap.HomotopyEquiv (U ∩ V : Set X) (Bool × Y) :=
     homeoUV.toHomotopyEquiv.trans
       (homotopyEquivProdRight

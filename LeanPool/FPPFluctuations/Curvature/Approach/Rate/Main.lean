@@ -38,7 +38,7 @@ private theorem rate_trial_power {ε : ℝ} (hε : 0 < ε) (K J : ℕ) :
   rw [← ENNReal.ofReal_pow hε.le]
   congr 1
   rw [show -(-((J : ℝ) * Real.log ε) * K) = ((K * J : ℕ) : ℝ) * Real.log ε by push_cast; ring,
-    Real.exp_nat_mul, Real.exp_log hε]
+    Real.exp_natCast_mul, Real.exp_log hε]
 
 private theorem rate_trial_amplification {μ : PtNorm 1} {t s l c₁ B : ℝ} {K J : ℕ}
     (hQl : 0 ≤ scaleR μ l t) (hJ : 2 * B ≤ c₁ * Real.sqrt J)
@@ -218,7 +218,7 @@ private theorem approach_rate_bad_witness_bound {F : Measure ℝ≥0} [IsProbabi
   apply add_le_add hbad
   have hd := measure_disjointSegmentSavingEvent_le hP μ t L κ (κ + b)
     (bandRegion μ t L ρ b κ y 3) hsav
-  exact hd.trans (pow_le_pow_left' hup 2)
+  exact hd.trans (pow_le_pow_left hup 2)
 
 private theorem approach_rate_grid_estimates {K N : ℕ} {CB γ B B₁ Hmax M₀ T₀ Qr : ℝ}
     (hKpos : 0 < (K : ℝ)) (hγ : 0 < γ) (hNgrid : CB ≤ (N : ℝ) * (γ / 2))
@@ -369,7 +369,7 @@ private theorem approach_rate_choose_parameters {c C c₁ C₁ M₀ ξ : ℝ}
   let η := Real.exp (-(γ * (K : ℝ) / 2))
   have herr : 1250 * η + 3 * pmin ^ 2 ≤ ξ / 2 := by
     dsimp only [η, pmin]
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     have he : (2 : ℕ) * (-(CB * (K : ℝ))) = -(2 * CB * K) := by push_cast; ring
     rw [he]
     exact hKc K (by dsimp only [K]; omega)
@@ -472,7 +472,7 @@ theorem approach_rate_of_useful_of_inputs
   have hpmin₁ : pmin ≤ 1 := Real.exp_le_one_iff.mpr (neg_nonpos.mpr (by positivity))
   have hδeq : δ = pmin ^ 3 := by
     dsimp only [δ, pmin]
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     push_cast
     ring_nf
   obtain ⟨ρ₀, hpick⟩ := approachTrialBlockCount_spec μ g D K hg hD hKreal hJ

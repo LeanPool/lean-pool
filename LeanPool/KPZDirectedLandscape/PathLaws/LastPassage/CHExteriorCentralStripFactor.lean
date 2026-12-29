@@ -136,8 +136,8 @@ theorem ch_exterior_central_strip_factor
   -- The union of the two closed exterior strips is compact.
   have hcompact : IsCompact S := by
     apply isCompact_univ.of_isClosed_subset _ (subset_univ _)
-    exact (isClosed_le continuous_subtype_val continuous_const).union
-      (isClosed_le continuous_const continuous_subtype_val)
+    exact (isClosed_le continuous_subtypeVal continuous_const).union
+      (isClosed_le continuous_const continuous_subtypeVal)
   let B : Set (Fin (n + 1) → C(Icc (0 : ℝ) (T : ℝ), ℝ)) :=
     {p | (∀ t ∈ S, StrictMono (fun i => p i t)) ∧
       ∃ δ : ℝ, 0 < δ ∧ ∀ t ∈ S, f t + δ ≤ p 0 t}

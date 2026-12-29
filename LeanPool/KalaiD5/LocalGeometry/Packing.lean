@@ -161,7 +161,7 @@ theorem disjointFacetPairs_eq_two_mul (hX : PolytopeSet X) :
         (s : Set (Face X)).Pairwise fun K K' => Disjoint (K : Set E) (K' : Set E)} := by
   have := hX.finite_face
   have hne : ∀ K : Face X, K.rank = 4 → (K : Set E).Nonempty := fun K hK ↦
-    nonempty_iff_ne_empty.2 fun h ↦ by simp [(Face.rank_eq_zero_iff K).2 h] at hK
+    ne_empty_iff_nonempty.1 fun h ↦ by simp [(Face.rank_eq_zero_iff K).2 h] at hK
   rw [disjointFacetPairs, natCard_rel_eq_two_mul
     (r := fun K K' : Face X ↦ K.rank = 4 ∧ K'.rank = 4 ∧ Disjoint (K : Set E) (K' : Set E))
     (fun _ _ h ↦ ⟨h.2.1, h.1, h.2.2.symm⟩)

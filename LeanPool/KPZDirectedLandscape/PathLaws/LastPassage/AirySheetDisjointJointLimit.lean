@@ -31,9 +31,9 @@ theorem continuous_scaleField_positive : Continuous
     apply continuous_iff_continuousAt.mpr
     intro c
     exact (Real.continuousAt_rpow_const _ _ (Or.inl (ne_of_gt c.2))).comp
-      continuous_subtype_val.continuousAt
+      continuous_subtypeVal.continuousAt
   have hq : Continuous (fun c : {c : ℝ // 0 < c} => c.1 ^ ((1 : ℝ) / 3)) :=
-    (Real.continuous_rpow_const (by norm_num)).comp continuous_subtype_val
+    (Real.continuous_rpow_const (by norm_num)).comp continuous_subtypeVal
   exact ((hq.comp (continuous_snd.comp continuous_fst)).mul
     (continuous_eval.comp ((continuous_fst.comp continuous_fst).prodMk
       (((continuous_fst.comp continuous_snd).mul (hp.comp (continuous_snd.comp

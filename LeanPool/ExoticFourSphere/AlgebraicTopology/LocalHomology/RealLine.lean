@@ -48,8 +48,8 @@ abbrev PuncturedLine := Punctured (0 : ℝ)
 abbrev negativeRay : Set PuncturedLine := {x | x.val < 0}
 /-- The subset of `x` satisfying `0 < x.val`. -/
 abbrev positiveRay : Set PuncturedLine := {x | 0 < x.val}
-lemma isOpen_neg : IsOpen negativeRay := isOpen_lt continuous_subtype_val continuous_const
-lemma isOpen_pos : IsOpen positiveRay := isOpen_lt continuous_const continuous_subtype_val
+lemma isOpen_neg : IsOpen negativeRay := isOpen_lt continuous_subtypeVal continuous_const
+lemma isOpen_pos : IsOpen positiveRay := isOpen_lt continuous_const continuous_subtypeVal
 lemma disjoint_halfLines : Disjoint negativeRay positiveRay :=
     Set.disjoint_left.mpr fun x h e => lt_asymm (show x.val < 0 from h) e
 lemma rays_cover : negativeRay ∪ positiveRay = Set.univ :=

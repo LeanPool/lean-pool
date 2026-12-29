@@ -84,7 +84,7 @@ theorem expandedMap (S : (P.expand H ess).Space.{u}) (T : (P.expandTarget H ess)
       f ((P.expand H ess).walk S.G a t) =
         (P.expandTarget H ess).walk T.G (m.expandLabel a) t := edge a t
   let l : C(S.A.disks.lower, T.A.stage.carrier) :=
-    ⟨fun x => (T.A.base (f (S.A.base.symm x))).val, continuous_subtype_val.comp
+    ⟨fun x => (T.A.base (f (S.A.base.symm x))).val, continuous_subtypeVal.comp
       (T.A.base.continuous.comp (f.continuous.comp S.A.base.symm.continuous))⟩
   have base (x : S.G.space) : l (S.A.base x) = (T.A.base (f x)).val := by
     change (T.A.base (f (S.A.base.symm (S.A.base x)))).val = _

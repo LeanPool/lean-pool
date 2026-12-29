@@ -192,7 +192,7 @@ theorem isCompact_modulusSet (A : ℝ) (δ : ℕ → ℕ → ℝ) (hδ : ∀ N k
   let U := {x : ℝ × ℝ | ∃ B : ℝ, ∀ f : S, |(f : FieldMap) x| ≤ B}
   have horigin : (0, 0) ∈ U := ⟨A, fun f => f.property.1⟩
   have hU : U = univ := (isClopen_iff.mp (isOpen_pointwise_bounded hequi)).resolve_left
-    (nonempty_iff_ne_empty.mp ⟨_, horigin⟩)
+    (ne_empty_iff_nonempty.mpr ⟨_, horigin⟩)
   rw [← hS_closed.closure_eq]
   refine ArzelaAscoli.isCompact_closure_of_isClosedEmbedding
     (F := fun (f : FieldMap) (z : ℝ × ℝ) => f z)

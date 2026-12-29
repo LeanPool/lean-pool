@@ -822,8 +822,7 @@ theorem abs_setIntegral_familyTerm_mul_le (A : ℝ) :
   refine ⟨C₀, ρ₀, C, hC₀pos, hρ₀gt, hC1, ?_⟩
   intro ρ hρ
   have hρmρ : ρm ≤ ρ := le_trans (le_max_left _ _) hρ
-  have hρinner : max ρs (Real.exp ((C * C₀) ^ 2) + 1) ≤ ρ :=
-    le_trans (le_max_right _ _) hρ
+  have hρinner : max ρs (Real.exp ((C * C₀) ^ 2) + 1) ≤ ρ := le_trans (le_max_right _ _) hρ
   have hρsρ : ρs ≤ ρ := le_trans (le_max_left _ _) hρinner
   have hexpPlus : Real.exp ((C * C₀) ^ 2) + 1 ≤ ρ := by
     exact le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) hρ
@@ -837,10 +836,8 @@ theorem abs_setIntegral_familyTerm_mul_le (A : ℝ) :
   have hsqrtCmp : C * C₀ ≤ Real.sqrt (Real.log ρ) := by
     have hsq := Real.sq_sqrt (le_of_lt hlogpos)
     nlinarith [sq_nonneg (C * C₀)]
-  have hNclock : ∀ᶠ N : ℕ in atTop,
-      ⌈2 * ρ₀ / (ρ₀ - 1)⌉₊ ≤ N := Filter.eventually_ge_atTop _
-  filter_upwards [hMean ρ hρmρ, hSq ρ hρsρ, hNclock]
-    with N hMeanN hSqN hNclock
+  have hNclock : ∀ᶠ N : ℕ in atTop, ⌈2 * ρ₀ / (ρ₀ - 1)⌉₊ ≤ N := Filter.eventually_ge_atTop _
+  filter_upwards [hMean ρ hρmρ, hSq ρ hρsρ, hNclock] with N hMeanN hSqN hNclock
   intro ϑ hϑ r s hr hrs hsK F hF G hG
   let β : ℝ := criticalBeta ϑ N
   let t : ℕ → ℕ := blockTime N ρ
@@ -859,8 +856,7 @@ theorem abs_setIntegral_familyTerm_mul_le (A : ℝ) :
   have hγ1 : γ ≤ 1 := by
     dsimp [γ]
     calc
-      C * C₀ / Real.sqrt (Real.log ρ) ≤
-          Real.sqrt (Real.log ρ) / Real.sqrt (Real.log ρ) :=
+      C * C₀ / Real.sqrt (Real.log ρ) ≤ Real.sqrt (Real.log ρ) / Real.sqrt (Real.log ρ) :=
         div_le_div_of_nonneg_right hsqrtCmp hsqrtpos.le
       _ = 1 := div_self hsqrtpos.ne'
   have hαm₀ : αm ≤ α₀ := by
@@ -870,8 +866,7 @@ theorem abs_setIntegral_familyTerm_mul_le (A : ℝ) :
     dsimp [αs, α₀]
     exact div_le_div_of_nonneg_right hC₀s hsqrtpos.le
   have ht : Monotone t := by
-    exact Critical2DKPZ.MomentBounds.blockTime_monotone_of_large_horizon
-      hρ₀gt hρ hNclock
+    exact Critical2DKPZ.MomentBounds.blockTime_monotone_of_large_horizon hρ₀gt hρ hNclock
   have hsK' : s < K := by dsimp [K]; omega
   have hMeanComponent {c : ℕ × ℕ} (hc : c ∈ pairComponents r s F G) :
       |∫ ω, truncatedCorrector β t c.1 c.2 ω ∂disorderLaw| ≤
@@ -882,8 +877,7 @@ theorem abs_setIntegral_familyTerm_mul_le (A : ℝ) :
     have hstop := Finset.mem_Icc.mp hcspan.2
     have hstrict : c.1 < c.2 := hc'.2.1
     have hMeanRaw := hMeanN ϑ hϑ c.1 c.2 (by omega) hstrict (by omega)
-    have hcoeff' := coefficient_mul_pow_le_pow hC1 hCmle hαm0 hαm₀
-      hα₀0 (by omega : 1 ≤ c.2 - c.1)
+    have hcoeff' := coefficient_mul_pow_le_pow hC1 hCmle hαm0 hαm₀ hα₀0 (by omega : 1 ≤ c.2 - c.1)
     have hcoeff : Cm * αm ^ (c.2 - c.1) ≤ γ ^ (c.2 - c.1) := by
       calc
         Cm * αm ^ (c.2 - c.1) ≤ (C * α₀) ^ (c.2 - c.1) := hcoeff'
@@ -911,11 +905,9 @@ theorem abs_setIntegral_familyTerm_mul_le (A : ℝ) :
       · exact (Finset.mem_filter.mp hIG).2
     have hIvalid : 1 ≤ I.1 ∧ I.1 < I.2 ∧ I.2 + 1 ≤ blockCount N ρ := by
       rcases Finset.mem_union.mp hI with hIF | hIG
-      · have hB := (intervalFamilies_mem_iff r s F).mp hF |>.1 I
-          (Finset.mem_filter.mp hIF).1
+      · have hB := (intervalFamilies_mem_iff r s F).mp hF |>.1 I (Finset.mem_filter.mp hIF).1
         exact ⟨by omega, hB.2.2.2.2, by omega⟩
-      · have hB := (intervalFamilies_mem_iff r s G).mp hG |>.1 I
-          (Finset.mem_filter.mp hIG).1
+      · have hB := (intervalFamilies_mem_iff r s G).mp hG |>.1 I (Finset.mem_filter.mp hIG).1
         exact ⟨by omega, hB.2.2.2.2, by omega⟩
     let ℓ : ℕ := I.2 - I.1
     have hraw := hSqN ϑ hϑ I.1 I.2 hIvalid.1 hIvalid.2.1 hIvalid.2.2
@@ -924,8 +916,7 @@ theorem abs_setIntegral_familyTerm_mul_le (A : ℝ) :
       exact div_le_div_of_nonneg_right hC₀s hsqrtpos.le
     have hαs₀ : αs ≤ α₀ := by simpa [α₀] using hαsβ
     have hlen : 1 ≤ ℓ := by dsimp only [ℓ]; omega
-    have hcoeff' := coefficient_mul_pow_le_pow hC1 hCsle hαs0 hαs₀
-      (by positivity) hlen
+    have hcoeff' := coefficient_mul_pow_le_pow hC1 hCsle hαs0 hαs₀ (by positivity) hlen
     have hcoeff : |Cs| * αs ^ ℓ ≤ γ ^ ℓ := by
       calc
         |Cs| * αs ^ ℓ ≤ (C * α₀) ^ ℓ := hcoeff'
@@ -934,8 +925,7 @@ theorem abs_setIntegral_familyTerm_mul_le (A : ℝ) :
       calc
         (Cs * αs ^ ℓ) ^ 2 = (|Cs| * αs ^ ℓ) ^ 2 := by
           rw [← sq_abs, abs_mul, abs_of_nonneg (pow_nonneg hαs0 _)]
-        _ ≤ (γ ^ ℓ) ^ 2 :=
-          (sq_le_sq₀ (mul_nonneg (abs_nonneg _) (pow_nonneg hαs0 _))
+        _ ≤ (γ ^ ℓ) ^ 2 := (sq_le_sq₀ (mul_nonneg (abs_nonneg _) (pow_nonneg hαs0 _))
             (pow_nonneg hγ0 _)).2 hcoeff
     have hraw' : ∫ ω, truncatedCorrector β t I.1 I.2 ω ^ 2 ∂disorderLaw ≤
         (Cs * αs ^ ℓ) ^ 2 /

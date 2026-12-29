@@ -289,7 +289,7 @@ theorem toricG2_pos_of_three_dvd (hX : PolytopeSet X) (h4 : finrank ℝ (vectorS
 /-- A four-polytope has at least `5` vertices. -/
 theorem vertexSurplus_nonneg (hX : PolytopeSet X) (h4 : finrank ℝ (vectorSpan ℝ X) = 4) :
     0 ≤ vertexSurplus X := by
-  have hne : X.Nonempty := nonempty_iff_ne_empty.2 fun h0 ↦ by
+  have hne : X.Nonempty := ne_empty_iff_nonempty.1 fun h0 ↦ by
     rw [h0, vectorSpan_empty, finrank_bot] at h4
     omega
   have := hX.finrank_vectorSpan_add_one_le_ncard hne

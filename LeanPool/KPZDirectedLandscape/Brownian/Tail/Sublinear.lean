@@ -52,7 +52,7 @@ private theorem dyadicAbsHit_measure_le {W : PathLaw} (hW : isTwoSidedWiener₂ 
     mul_le_mul_of_nonpos_left hn (neg_nonpos.mpr (by positivity))
   rw [he] at h
   refine h.trans ?_
-  rw [← ENNReal.ofReal_pow (Real.exp_pos _).le, ← Real.exp_nat_mul, mul_comm (n : ℝ),
+  rw [← ENNReal.ofReal_pow (Real.exp_pos _).le, ← Real.exp_natCast_mul, mul_comm (n : ℝ),
     ← ENNReal.ofReal_ofNat, ← ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 4)]
   exact ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left
     (Real.exp_le_exp.mpr hmul) (by norm_num))

@@ -122,7 +122,7 @@ def cellHomeomorph (c : FoxNeuwirthTopCell p) :
   continuous_toFun :=
     (continuous_cellParam c).subtype_mk fun _ => rfl
   continuous_invFun :=
-    continuous_snd.comp continuous_subtype_val
+    continuous_snd.comp continuous_subtypeVal
 
 end FoxNeuwirthTopCellModelPoint
 

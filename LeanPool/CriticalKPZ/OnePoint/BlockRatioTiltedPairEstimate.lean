@@ -557,18 +557,15 @@ integrability companion for the good-set integrand is
 `integrableOn_familyTermPair_mul_invBlockProduct`. -/
 theorem abs_tilted_setIntegral_familyTerm_mul_le (A : ℝ) :
     ∃ C₀ ρ₀ C : ℝ, 0 < C₀ ∧ 1 < ρ₀ ∧ 1 ≤ C ∧ ∀ ρ : ℝ, ρ₀ ≤ ρ →
-      ∀ᶠ N : ℕ in atTop, ∀ ϑ ∈ Set.Icc (-A) A, ∀ r s : ℕ,
-        1 ≤ r → r ≤ s → s + 1 ≤ blockCount N ρ →
+      ∀ᶠ N : ℕ in atTop, ∀ ϑ ∈ Set.Icc (-A) A, ∀ r s : ℕ, 1 ≤ r → r ≤ s → s + 1 ≤ blockCount N ρ →
         ∀ F ∈ intervalFamilies r s, ∀ G ∈ intervalFamilies r s,
           |∫ ω in blockGoodSet (criticalBeta ϑ N) (blockTime N ρ) r s,
             familyTerm (criticalBeta ϑ N) (blockTime N ρ) F ω *
-              familyTerm (criticalBeta ϑ N) (blockTime N ρ) G ω *
-              ∏ i ∈ Finset.Icc r s,
+              familyTerm (criticalBeta ϑ N) (blockTime N ρ) G ω * ∏ i ∈ Finset.Icc r s,
                 (blockMass (criticalBeta ϑ N) (blockTime N ρ) i ω)⁻¹ ∂disorderLaw| /
           (∫ ω, ∏ i ∈ Finset.Icc r s,
             (blockMass (criticalBeta ϑ N) (blockTime N ρ) i ω)⁻¹ ∂disorderLaw) ≤
-          ∏ c ∈ pairComponents r s F G,
-            componentWeight (C * C₀ / Real.sqrt (Real.log ρ))
+          ∏ c ∈ pairComponents r s F G, componentWeight (C * C₀ / Real.sqrt (Real.log ρ))
               (blockCount N ρ) F G c := by
   classical
   obtain ⟨Cs₀, ρs, Cs, hCs₀, hρs, hSq⟩ := integral_truncatedCorrector_sq_le A
@@ -601,8 +598,7 @@ theorem abs_tilted_setIntegral_familyTerm_mul_le (A : ℝ) :
   refine ⟨C₀, ρ₀, C, hC₀pos, hρ₀, hC1, ?_⟩
   intro ρ hρ
   have hρsρ : ρs ≤ ρ := le_trans (le_max_left _ _) hρ
-  have hρinner : max ρt (Real.exp ((C * C₀) ^ 2) + 1) ≤ ρ :=
-    le_trans (le_max_right _ _) hρ
+  have hρinner : max ρt (Real.exp ((C * C₀) ^ 2) + 1) ≤ ρ := le_trans (le_max_right _ _) hρ
   have hρtρ : ρt ≤ ρ := (le_max_left _ _).trans hρinner
   have hexp : Real.exp ((C * C₀) ^ 2) < ρ :=
     (lt_add_one _).trans_le ((le_max_right _ _).trans hρinner)
@@ -613,10 +609,8 @@ theorem abs_tilted_setIntegral_familyTerm_mul_le (A : ℝ) :
   have hsqrtCmp : C * C₀ ≤ Real.sqrt (Real.log ρ) := by
     have hsq := Real.sq_sqrt (le_of_lt hlogpos)
     nlinarith [sq_nonneg (C * C₀)]
-  have hNclock : ∀ᶠ N : ℕ in atTop,
-      ⌈2 * ρ₀ / (ρ₀ - 1)⌉₊ ≤ N := Filter.eventually_ge_atTop _
-  filter_upwards [hSq ρ hρsρ, hTiltMean ρ hρtρ, hNclock]
-    with N hSqN hTiltMeanN hNclock
+  have hNclock : ∀ᶠ N : ℕ in atTop, ⌈2 * ρ₀ / (ρ₀ - 1)⌉₊ ≤ N := Filter.eventually_ge_atTop _
+  filter_upwards [hSq ρ hρsρ, hTiltMean ρ hρtρ, hNclock] with N hSqN hTiltMeanN hNclock
   intro ϑ hϑ r s hr hrs hsK F hF G hG
   let β : ℝ := criticalBeta ϑ N
   let t : ℕ → ℕ := blockTime N ρ
@@ -633,8 +627,7 @@ theorem abs_tilted_setIntegral_familyTerm_mul_le (A : ℝ) :
   have hγ1 : γ ≤ 1 := by
     dsimp [γ]
     calc
-      C * C₀ / Real.sqrt (Real.log ρ) ≤
-          Real.sqrt (Real.log ρ) / Real.sqrt (Real.log ρ) :=
+      C * C₀ / Real.sqrt (Real.log ρ) ≤ Real.sqrt (Real.log ρ) / Real.sqrt (Real.log ρ) :=
         div_le_div_of_nonneg_right hsqrtCmp hsqrtpos.le
       _ = 1 := div_self hsqrtpos.ne'
   have hαSα₀ : αS ≤ α₀ := by
@@ -644,8 +637,7 @@ theorem abs_tilted_setIntegral_familyTerm_mul_le (A : ℝ) :
     dsimp [αT, α₀]
     exact div_le_div_of_nonneg_right hC₀t hsqrtpos.le
   have hγS4 : 4 * γS ≤ γ := by
-    have hmul : (4 * Dsq) * Cs₀ ≤ C * C₀ :=
-      mul_le_mul hC4Dsq hC₀s (by positivity) (by positivity)
+    have hmul : (4 * Dsq) * Cs₀ ≤ C * C₀ := mul_le_mul hC4Dsq hC₀s (by positivity) (by positivity)
     have hmulDiv : ((4 * Dsq) * Cs₀) / Real.sqrt (Real.log ρ) ≤
         (C * C₀) / Real.sqrt (Real.log ρ) :=
       div_le_div_of_nonneg_right hmul hsqrtpos.le
@@ -655,11 +647,9 @@ theorem abs_tilted_setIntegral_familyTerm_mul_le (A : ℝ) :
         ring
       _ ≤ (C * C₀) / Real.sqrt (Real.log ρ) := hmulDiv
       _ = γ := rfl
-  have hγS1 : γS ≤ 1 := by
-    nlinarith [hγS4, hγ1]
+  have hγS1 : γS ≤ 1 := by nlinarith [hγS4, hγ1]
   have ht : Monotone t := by
-    exact Critical2DKPZ.MomentBounds.blockTime_monotone_of_large_horizon
-      hρ₀ hρ hNclock
+    exact Critical2DKPZ.MomentBounds.blockTime_monotone_of_large_horizon hρ₀ hρ hNclock
   have hsK : s < K := by dsimp [K]; omega
   have hSqComponent {c : ℕ × ℕ} (hc : c ∈ pairComponents r s F G)
       (I : ℕ × ℕ) (hI : I ∈ restrictIntervalFamily F c ∪ restrictIntervalFamily G c) :
@@ -674,11 +664,9 @@ theorem abs_tilted_setIntegral_familyTerm_mul_le (A : ℝ) :
       · exact (Finset.mem_filter.mp hIG).2
     have hIvalid : 1 ≤ I.1 ∧ I.1 < I.2 ∧ I.2 + 1 ≤ blockCount N ρ := by
       rcases Finset.mem_union.mp hI with hIF | hIG
-      · have hB := (intervalFamilies_mem_iff r s F).mp hF |>.1 I
-          (Finset.mem_filter.mp hIF).1
+      · have hB := (intervalFamilies_mem_iff r s F).mp hF |>.1 I (Finset.mem_filter.mp hIF).1
         exact ⟨by omega, hB.2.2.2.2, by omega⟩
-      · have hB := (intervalFamilies_mem_iff r s G).mp hG |>.1 I
-          (Finset.mem_filter.mp hIG).1
+      · have hB := (intervalFamilies_mem_iff r s G).mp hG |>.1 I (Finset.mem_filter.mp hIG).1
         exact ⟨by omega, hB.2.2.2.2, by omega⟩
     have hraw := hSqN ϑ hϑ I.1 I.2 hIvalid.1 hIvalid.2.1 hIvalid.2.2
     exact corrector_square_integral_le_component_bound β t K I c
@@ -698,10 +686,8 @@ theorem abs_tilted_setIntegral_familyTerm_mul_le (A : ℝ) :
     have hcoeff := coefficient_mul_pow_le_pow_tilted hDtilt1 hCtDtilt hαT0
       hαTα₀ (by positivity) hlen
     have hbase : Dtilt * α₀ ≤ γ := by
-      have hmul : Dtilt * C₀ ≤ C * C₀ :=
-        mul_le_mul_of_nonneg_right hCDtilt (le_of_lt hC₀pos)
-      have hmulDiv : Dtilt * C₀ / Real.sqrt (Real.log ρ) ≤
-          C * C₀ / Real.sqrt (Real.log ρ) :=
+      have hmul : Dtilt * C₀ ≤ C * C₀ := mul_le_mul_of_nonneg_right hCDtilt (le_of_lt hC₀pos)
+      have hmulDiv : Dtilt * C₀ / Real.sqrt (Real.log ρ) ≤ C * C₀ / Real.sqrt (Real.log ρ) :=
         div_le_div_of_nonneg_right hmul hsqrtpos.le
       calc
         Dtilt * α₀ = Dtilt * C₀ / Real.sqrt (Real.log ρ) := by
@@ -734,10 +720,8 @@ theorem abs_tilted_setIntegral_familyTerm_mul_le (A : ℝ) :
       exact sub_pos.mpr (by exact_mod_cast hnat)
     calc
       _ ≤ |Ct| * αT ^ ℓ / ((K : ℝ) - c.2) ^ ((3 : ℝ) / 2) := hraw'
-      _ ≤ γ ^ ℓ / ((K : ℝ) - c.2) ^ ((3 : ℝ) / 2) :=
-        div_le_div_of_nonneg_right hcoeff' hdenpos.le
-      _ = γ ^ (c.2 - c.1) / ((K : ℝ) - c.2) ^ ((3 : ℝ) / 2) := by
-        simp [ℓ]
+      _ ≤ γ ^ ℓ / ((K : ℝ) - c.2) ^ ((3 : ℝ) / 2) := div_le_div_of_nonneg_right hcoeff' hdenpos.le
+      _ = γ ^ (c.2 - c.1) / ((K : ℝ) - c.2) ^ ((3 : ℝ) / 2) := by simp [ℓ]
   have hComponentBound {c : ℕ × ℕ} (hc : c ∈ pairComponents r s F G) :
       Integrable (pairWeightedFactorValue β t F G (Sum.inl ⟨c, hc⟩)) disorderLaw ∧
         |∫ ω, pairWeightedFactorValue β t F G (Sum.inl ⟨c, hc⟩) ω ∂disorderLaw| ≤
@@ -759,8 +743,7 @@ theorem abs_tilted_setIntegral_familyTerm_mul_le (A : ℝ) :
           (4 * γS) ^ (c.2 - c.1) / ((K : ℝ) - c.2) ^ 2 := by
         unfold componentWeight
         simp [hiso, Real.rpow_neg (le_of_lt hdpos), div_eq_mul_inv]
-      have hweightB : componentWeight γ K F G c =
-          γ ^ (c.2 - c.1) / ((K : ℝ) - c.2) ^ 2 := by
+      have hweightB : componentWeight γ K F G c = γ ^ (c.2 - c.1) / ((K : ℝ) - c.2) ^ 2 := by
         unfold componentWeight
         simp [hiso, Real.rpow_neg (le_of_lt hdpos), div_eq_mul_inv]
       refine ⟨hnon.1, ?_⟩

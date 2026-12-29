@@ -300,7 +300,7 @@ lemma lift_eq {T : Type*} [TopologicalSpace T] {S : Set T} (hS : IsPreconnected 
         by_cases h : f x = g x
         · filter_upwards [h1 x hx h] with s hs; simp [hs, h]
         · filter_upwards [h2 x hx h] with s hs; simp [hs, h]
-      rw [nhdsWithin_eq_map_subtype_coe hx] at this
+      rw [nhdsWithin_eq_map_subtypeVal hx] at this
       exact this
     intro x hx y hy
     have := isPreconnected_iff_preconnectedSpace.1 hS
@@ -428,7 +428,7 @@ theorem _root_.MLC.Cusp.Univ.lift_convex (h : Univ X P) (hX : IsOpen X) {K : Set
   · rw [continuousOn_iff_continuous_domRestrict]
     have : K.domRestrict G = fun y => δ y 1 := funext fun y => hG y y.2
     rw [this]
-    exact continuous_subtype_val.comp (hcont.comp (Continuous.prodMk_right (1 : I)))
+    exact continuous_subtypeVal.comp (hcont.comp (Continuous.prodMk_right (1 : I)))
   · rw [hG y₀ hy₀, ← h4 ⟨y₀, hy₀⟩]
     have : (fun t : I => δ ⟨y₀, hy₀⟩ t) = fun _ => δ ⟨y₀, hy₀⟩ 0 :=
       funext fun t =>
@@ -1028,7 +1028,7 @@ lemma wind_const {J : ℝ → ℂ} (hJ : ContinuousOn J (Icc 0 1)) (h01 : J 0 = 
     rw [IsLocallyConstant.iff_eventually_eq]
     rintro ⟨q, hq⟩
     have := (hloc q hq).filter_mono (nhdsWithin_le_nhds (s := S))
-    rw [nhdsWithin_eq_map_subtype_coe hq] at this
+    rw [nhdsWithin_eq_map_subtypeVal hq] at this
     exact this
   have := isPreconnected_iff_preconnectedSpace.1 hS
   exact key.apply_eq_of_preconnectedSpace ⟨x, hx⟩ ⟨y, hy⟩
@@ -1063,7 +1063,7 @@ lemma log_poly {R : Polynomial ℂ} (hR : R ≠ 0) {J : ℝ → ℂ} {L : ℂ �
         rw [hΨe t ht, hev, exp_add, exp_log hlc, exp_sum]
         congr 1
         refine Finset.prod_congr rfl fun r hr => ?_
-        rw [exp_nat_mul, (hL r (Multiset.mem_toFinset.1 hr)).2 t ht])
+        rw [exp_natCast_mul, (hL r (Multiset.mem_toFinset.1 hr)).2 t ht])
       (left_mem_Icc.2 zero_le_one) (right_mem_Icc.2 zero_le_one)
   rw [h1, add_sub_add_left_eq_sub, ← Finset.sum_sub_distrib]
   exact Finset.sum_congr rfl fun r _ => by ring
@@ -2411,7 +2411,7 @@ theorem loop_of_net (hO : OuterBoundary) {E : Set ℂ} (hE : E.Finite) (hE' : E.
     obtain ⟨ℓ, hℓ, hℓe⟩ := exists_log_disk hg (hgw i)
     -- lift the curve
     have hJc' : Continuous fun t : unitInterval => J t := hJc.comp_continuous
-        continuous_subtype_val fun t => t.2
+        continuous_subtypeVal fun t => t.2
     obtain ⟨u₀, hu₀, hu₀'⟩ := hJY 0 ⟨le_rfl, zero_le_one⟩
     obtain ⟨δ, hδc, hδ1, hδP, hδ0⟩ := hP.path_lift hYo hJc' (fun t => by
       obtain ⟨u, h1, h2⟩ := hJY t t.2; rw [← h2]; exact hP.maps (mem_ball1.2 h1)) hu₀ hu₀'
@@ -3024,7 +3024,7 @@ lemma spoke (h : ℕ) {P : ℂ → ℂ} (hP : Univ (G.Wm (h * G.n))ᶜ P) {ζ : 
   have hQT : ∀ z : ℂ, ‖z‖ < 1 → (f G.c)^[h * G.n] (P (T z)) = G.pr z := fun z hz => by
     rw [← G.Q_eval]; exact k3 z hz
   have hpow : ∀ y : ℂ, (ζ * exp (-y / 2 ^ h)) ^ 2 ^ h = exp (-y) := fun y => by
-    rw [mul_pow, hζ, one_mul, ← exp_nat_mul]; congr 1; push_cast; field_simp
+    rw [mul_pow, hζ, one_mul, ← exp_natCast_mul]; congr 1; push_cast; field_simp
   have hle : ∀ y ∈ Hr, ‖ζ * exp (-y / 2 ^ h)‖ ≤ 1 := fun y hy =>
     by
     refine (pow_le_one_iff_of_nonneg (norm_nonneg _) hM.ne').1 ?_
@@ -3470,7 +3470,7 @@ theorem net (hC : 1 ≤ C) :
     (Multiset.toFinset_card_le _).trans (Polynomial.card_nthRoots _ _)
   have hpow : ∀ ζ y : ℂ, ζ ^ 2 ^ h = 1 → (ζ * exp (-y / 2 ^ h)) ^ 2 ^ h = exp (-y) :=
     fun ζ y hζ => by
-    rw [mul_pow, hζ, one_mul, ← exp_nat_mul]
+    rw [mul_pow, hζ, one_mul, ← exp_natCast_mul]
     congr 1
     push_cast
     field_simp
@@ -3629,7 +3629,7 @@ lemma pow_two_bounds {C₁₈ x : ℝ} (hC : 0 ≤ C₁₈) (hx : 0 ≤ x) :
   have l1 := Real.log_two_gt_d9
   have l2 := Real.log_two_lt_d9
   have e : (2 : ℝ) ^ ⌈C₁₈ * x⌉₊ = Real.exp (⌈C₁₈ * x⌉₊ * Real.log 2) := by
-    rw [Real.exp_nat_mul, Real.exp_log two_pos]
+    rw [Real.exp_natCast_mul, Real.exp_log two_pos]
   rw [e]
   constructor
   · rw [Real.exp_le_exp]; nlinarith
@@ -3819,7 +3819,7 @@ lemma ex_eq {s t : ℝ} : ex s = ex t ↔ ∃ m : ℤ, s = t + m := by
 lemma ex_int (m : ℤ) : ex m = 1 := ex_eq_one.2 ⟨m, rfl⟩
 lemma ex_zero : ex 0 = 1 := by simp [ex]
 lemma ex_pow (t : ℝ) (m : ℕ) : ex t ^ m = ex (m * t) := by
-  rw [ex, ex, ← exp_nat_mul]; congr 1; push_cast; ring
+  rw [ex, ex, ← exp_natCast_mul]; congr 1; push_cast; ring
 
 lemma ex_cont : Continuous ex := by unfold ex; fun_prop
 
@@ -5053,7 +5053,8 @@ theorem lemma_11_2b (hU : Uniformization) (hP : G.Portrait) {ϑ : ℝ} (hϑ : G.
     rw [Hr, mem_ofPred_eq, e1]; exact mul_nonneg (by positivity) hy
   have hgc : Continuous g := by fun_prop
   have hge : ∀ y, exp (g y) = exp y ^ 2 ^ G.n := fun y => by
-    rw [hg]; simp only; rw [exp_sub, exp_int_mul_two_pi_mul_I, div_one, ← exp_nat_mul]; push_cast;
+    rw [hg]; simp only; rw [exp_sub, exp_int_mul_two_pi_mul_I, div_one,
+        ← exp_natCast_mul]; push_cast;
         rfl
   have hg0 : ∀ t : ℂ, g (t / 2 ^ G.n + 2 * π * ϑ * I) = t + 2 * π * ϑ * I := fun t => by
     rw [hg]; simp only
@@ -5158,7 +5159,7 @@ lemma turns (hC : 1 ≤ C) : ∃ K₄ : ℝ, 1 ≤ K₄ ∧ ∀ (p : ℝ) (G : R
       rw [← exp_dd_zero hu]; refine (Real.exp_le_exp.2 hd).trans ?_; rw [Real.exp_add,
           Real.exp_log hk0]
     have h5 : q ^ N * Real.exp X ≤ 1 := by
-      have h7 : q ^ N = Real.exp (N * Real.log q) := by rw [Real.exp_nat_mul, Real.exp_log hq0]
+      have h7 : q ^ N = Real.exp (N * Real.log q) := by rw [Real.exp_natCast_mul, Real.exp_log hq0]
       rw [h7, ← Real.exp_add]
       refine Real.exp_le_one_iff.2 ?_
       have h6 := Nat.le_ceil (X / -Real.log q)
@@ -5203,7 +5204,7 @@ lemma turns (hC : 1 ≤ C) : ∃ K₄ : ℝ, 1 ≤ K₄ ∧ ∀ (p : ℝ) (G : R
           gcongr
           · linarith
           · linarith [Real.add_one_le_exp (-(c₇ / G.D.k))]
-      _ = Real.exp (-(c₇ / G.D.k * m)) := by rw [← Real.exp_nat_mul]; congr 1; ring
+      _ = Real.exp (-(c₇ / G.D.k * m)) := by rw [← Real.exp_natCast_mul]; congr 1; ring
       _ ≤ _ := by
         rw [Real.exp_le_exp, neg_le_neg_iff]
         rw [div_le_iff₀ hc0] at hm
@@ -5535,7 +5536,7 @@ lemma Cons.halve (hP : G.Portrait) {v : ℤ} {a b : ℝ} (hc : G.Cons v a b) {i 
   obtain ⟨L, hL, hLe⟩ := hP.sec_log v a b hc _ hcS
   set K := G.Sec a b ∪ (G.Ray a ∪ G.Ray b) with hK
   have hsq : ∀ z ∈ K, exp (L z / 2) ^ 2 = z - G.c := fun z hz => by
-    rw [← hLe z hz, ← exp_nat_mul]; congr 1; push_cast; ring
+    rw [← hLe z hz, ← exp_natCast_mul]; congr 1; push_cast; ring
   have hsc : ContinuousOn (fun z => exp (L z / 2)) K := (hL.div_const 2).cexp
   have hvK : G.β v 1 ∈ K :=
     Or.inr
@@ -5583,7 +5584,7 @@ lemma Cons.halve (hP : G.Portrait) {v : ℤ} {a b : ℝ} (hc : G.Cons v a b) {i 
         G.ψ (exp ((x.1 / 2 : ℝ) + 2 * π * (x.2 / 2 : ℝ) * I)) ^ 2 :=
     fun x hx => by
     rw [hSq _ (hEK x hx), G.ψ_sq (one_le_exp (ray_Hr (half_pos hx.1).le _)), e2, ←
-      exp_nat_mul];
+      exp_natCast_mul];
     congr 3; push_cast; ring
   have hsign :=
     hEc.eq_or_eq_neg_of_sq_eq hc1 hc2 (fun x hx => hsqE x hx)
@@ -5871,7 +5872,7 @@ lemma exists_lift (hU : Uniformization) {g : ℂ → ℂ} (hg : ContinuousOn g (
   set E : ℂ → ℂ := fun y => exp ((-y + Λ (exp (-y))) / 2 ^ l) with hE
   have hEp : ∀ y, E y ^ 2 ^ l = exp (-y) * exp (Λ (exp (-y))) := fun y => by
     rw [hE]; simp only
-    rw [← exp_nat_mul, ← exp_add]; congr 1; push_cast; field_simp
+    rw [← exp_natCast_mul, ← exp_add]; congr 1; push_cast; field_simp
   have hE1 : ∀ y, exp (-y) ∈ ball (0 : ℂ) ρ → ‖E y‖ < 1 := fun y hy => by
     have h1 := (hκ _ hy).1
     rw [← hEp, norm_pow] at h1
@@ -5962,7 +5963,7 @@ lemma exists_lift (hU : Uniformization) {g : ℂ → ℂ} (hg : ContinuousOn g (
     rw [h2, hexm, h5, mul_one]
   · have h1 : exp (-y) = exp (-y') := by
       have e : ∀ y : ℂ, exp (-y) = exp (-y / 2 ^ l) ^ 2 ^ l :=
-          fun y => by rw [← exp_nat_mul]; congr 1; push_cast; field_simp
+          fun y => by rw [← exp_natCast_mul]; congr 1; push_cast; field_simp
       rw [e, e, h]
     obtain ⟨m, hm⟩ := exp_eq_exp_iff_exists_int.1 h1
     have h2 : y' = y + m * (2 * π * I) := by linear_combination hm
@@ -6026,7 +6027,7 @@ lemma exists_pow_log (l : ℕ) {z : ℂ} (hz : z ≠ 0) (hz1 : ‖z‖ ≤ 1) :
   · rw [neg_neg, mul_div_cancel_left₀ _ hM, Complex.exp_log hz]
   · rw [neg_neg,
       show (2 : ℂ) ^ l * Complex.log z = ((2 ^ l : ℕ) : ℂ) * Complex.log z by push_cast; rfl,
-      exp_nat_mul, Complex.exp_log hz]
+      exp_natCast_mul, Complex.exp_log hz]
 
 lemma punct_conn : IsPreconnected (ball (0 : ℂ) 1 \ {0}) :=
   by
@@ -6176,7 +6177,7 @@ theorem exists_Pl (hU : Uniformization) (hP : G.Portrait) {a b : ℝ} (hc : G.Co
   have hHgl : ∀ y ∈ Hr, H y = gl (exp (-y / 2 ^ l)) := fun y hy => by
     have h1 : ‖exp (-y / 2 ^ l)‖ ≤ 1 := by
       have : exp (-y / 2 ^ l) ^ 2 ^ l = exp (-y) :=
-        by rw [← exp_nat_mul]; congr 1; push_cast; field_simp
+        by rw [← exp_natCast_mul]; congr 1; push_cast; field_simp
       have h2 := exp_Hr hy
       rw [← this, norm_pow] at h2
       exact (pow_le_one_iff_of_nonneg (norm_nonneg _) (by positivity)).1 h2
@@ -6345,7 +6346,7 @@ namespace MLC.ArmLoop
 open MLC.Cusp MLC.Center MLC.LoopLength
 
 lemma pow_exp (m : ℕ) (y : ℂ) : exp ((2 : ℂ) ^ m * y) = exp y ^ 2 ^ m := by
-  rw [← exp_nat_mul]; push_cast; rfl
+  rw [← exp_natCast_mul]; push_cast; rfl
 
 lemma two_pow_mul_Hr {m : ℕ} {y : ℂ} (hy : y ∈ Hr) : (2 : ℂ) ^ m * y ∈ Hr := by
   rw [Hr, mem_ofPred_eq, show (2 : ℂ) ^ m = ((2 ^ m : ℝ) : ℂ) by push_cast; rfl,
@@ -6361,7 +6362,7 @@ lemma polar_root {m : ℕ} {s θ : ℝ} {w : ℂ} (h : w ^ 2 ^ m = exp (s + 2 * 
   have h1 : ‖w‖ = Real.exp (s / 2 ^ m) :=
     by
     refine (pow_left_inj₀ (norm_nonneg _) (Real.exp_pos _).le hM).1 ?_
-    rw [← norm_pow, h, Rays.exp_ray_norm, ← Real.exp_nat_mul]; congr 1; push_cast;
+    rw [← norm_pow, h, Rays.exp_ray_norm, ← Real.exp_natCast_mul]; congr 1; push_cast;
     field_simp
   have hw0 : (‖w‖ : ℂ) ≠ 0 := by rw [h1]; exact_mod_cast (Real.exp_pos _).ne'
   obtain ⟨ϑ, hϑ⟩ :=
@@ -6372,7 +6373,7 @@ lemma polar_root {m : ℕ} {s θ : ℝ} {w : ℂ} (h : w ^ 2 ^ m = exp (s + 2 * 
   refine ⟨ϑ, h2, ex_eq.1 ?_⟩
   have h3 :
     exp ((s / 2 ^ m : ℝ) + 2 * π * ϑ * I) ^ 2 ^ m = exp (s + 2 * π * (2 ^ m * ϑ : ℝ) * I) :=
-    by rw [← exp_nat_mul]; congr 1; push_cast; field_simp
+    by rw [← exp_natCast_mul]; congr 1; push_cast; field_simp
   rw [← h2, h, exp_ray, exp_ray] at h3
   exact (mul_left_cancel₀ (by exact_mod_cast (Real.exp_pos s).ne') h3).symm
 
@@ -6752,7 +6753,7 @@ lemma cap_near (G : Rays C p) {m : ℕ} {P : ℂ → ℂ} (hP : Univ (G.Wm m)ᶜ
     calc
       (49 : ℝ) ≤ 2.7 ^ 4 := by norm_num
       _ ≤ Real.exp 1 ^ 4 := by gcongr
-      _ = Real.exp 4 := by rw [← Real.exp_nat_mul]; norm_num
+      _ = Real.exp 4 := by rw [← Real.exp_natCast_mul]; norm_num
   nlinarith [norm_nonneg (hpi y y')]
 
 /-- **(11.2) for the sides**: the end of the lift of the segment lies on a spoke -/
@@ -6819,7 +6820,7 @@ lemma side_near (_hU : Uniformization) {h : ℕ} {P : ℂ → ℂ} (hP : Univ (G
   refine
     ⟨ζ * exp (-(t : ℂ) / 2 ^ h), ?_, T (B (s + 2 * π * ϑ' * I)), T (G.A t), k1 _ (b2 _ hsH),
       k1 _ (G.A_lt (real_Hr ht.1)), ?_, k5 _ (real_Hr ht.1), ?_⟩
-  · rw [Sh, mem_ofPred_eq, mul_pow, hζ1, one_mul, ← exp_nat_mul]
+  · rw [Sh, mem_ofPred_eq, mul_pow, hζ1, one_mul, ← exp_natCast_mul]
     have e2 : ((2 ^ h : ℕ) : ℂ) * (-(t : ℂ) / 2 ^ h) = -(t : ℂ) := by push_cast; field_simp
     rw [e2]; exact Dyn.exp_S₀ ht.1 ht.2
   · rw [key _ hsH]; congr 2

@@ -400,7 +400,7 @@ theorem lem_finite.local {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : ℝ)) 
   let : LocallyCompactSpace (Q : Set (Fin n → ℝ)) := Q.isOpen.locallyCompactSpace
   let K := CompactExhaustion.choice (Q : Set (Fin n → ℝ))
   let L (j : ℕ) : Set (Fin n → ℝ) := Subtype.val '' K j
-  have hL (j : ℕ) : IsCompact (L j) := (K.isCompact j).image continuous_subtype_val
+  have hL (j : ℕ) : IsCompact (L j) := (K.isCompact j).image continuous_subtypeVal
   have hLQ (j : ℕ) : L j ⊆ (Q : Set (Fin n → ℝ)) := fun _ ⟨x, _, hx⟩ => hx ▸ x.2
   have hpQ (j : ℕ) := hloc (L j) (hL j) (hLQ j)
   unfold QuasiEverywhereOn at hpQ ⊢

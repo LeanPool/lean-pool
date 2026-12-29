@@ -152,7 +152,7 @@ theorem measurable_upperCellDriftedPath (b mprime eps : ℝ) :
     Measurable fun p : ScalarBrownianPath × ScalarBrownianPath =>
       (upperCellDriftedPath b mprime eps p).1 t i
   have h : Measurable (fun p : ScalarBrownianPath => p.1 t) :=
-    (ContinuousMap.measurable_eval t).comp measurable_subtype_coe
+    (ContinuousMap.measurable_eval t).comp measurable_subtypeVal
   have h₀ : Measurable (fun p : ScalarBrownianPath × ScalarBrownianPath => p.1.1 t) :=
     h.comp measurable_fst
   have h₁ : Measurable (fun p : ScalarBrownianPath × ScalarBrownianPath => p.2.1 t) :=
@@ -248,7 +248,7 @@ theorem measurePreserving_upperCellPhysicalFlow (L b mprime eps : ℝ) [Fact (0 
       inferInstance
   have hf : Measurable f :=
     (continuous_liftedPathTorusQuotient _).measurable.comp
-      ((ContinuousMap.measurable_eval s).comp measurable_subtype_coe)
+      ((ContinuousMap.measurable_eval s).comp measurable_subtypeVal)
   have ht := measurePreserving_independentHaarTranslate η ν hf
   have hs := measurePreserving_upperCellIncrementShift b mprime eps hW s
   have hi :

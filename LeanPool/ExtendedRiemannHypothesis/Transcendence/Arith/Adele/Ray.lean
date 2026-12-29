@@ -101,7 +101,7 @@ lemma isCompact_pi (ha : ∀ i, IsOpen (A i)) (hU : ∀ i, IsCompact (U i))
     ⟨fun i => y i, he.mono fun i hi => hi (y i).2⟩
   have hc : Continuous f :=
     continuous_iff_continuousAt.mpr fun _ => (tendsto_iff ha).mpr
-      ⟨fun i => (continuous_subtype_val.comp (continuous_apply i)).tendsto _,
+      ⟨fun i => (continuous_subtypeVal.comp (continuous_apply i)).tendsto _,
         _, he, .of_forall fun y i hi => hi (y i).2⟩
   have hr : Set.range f = pi U := by
     apply Set.Subset.antisymm
@@ -693,7 +693,7 @@ lemma continuous_extend [TopologicalSpace G] [IsTopologicalGroup G] (hc : Contin
 open scoped Classical in
 lemma isOpen_ker_extend (hc : IsOpen (f.ker : Set (level S))) :
     IsOpen ((extend h f hf).ker : Set (Idele K)) := by
-  have ho := ((isOpen_level S).isOpenMap_subtype_val _ hc)
+  have ho := ((isOpen_level S).isOpenMap_subtypeVal _ hc)
   apply Subgroup.isOpen_of_mem_nhds _ (g := 1)
   refine mem_of_superset (ho.mem_nhds ⟨1, f.ker.one_mem, rfl⟩) ?_
   rintro _ ⟨x, hx, rfl⟩

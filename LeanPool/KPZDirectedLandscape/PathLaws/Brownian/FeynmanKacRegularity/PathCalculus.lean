@@ -327,7 +327,7 @@ theorem time_integral_real_formula {E Z : Type*}
   let f := fun r : ℝ => φ (X r.toNNReal)
   have hc : Continuous f := hφ.comp (X.continuous.comp continuous_real_toNNReal)
   have ht : Continuous (fun u : Iic q => φ (X u.1)) :=
-    hφ.comp (X.continuous.comp continuous_subtype_val)
+    hφ.comp (X.continuous.comp continuous_subtypeVal)
   refine ⟨ht.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _),
     hc.intervalIntegrable _ _, ?_⟩
   have hm : MeasurableEmbedding (fun u : Iic q => (u.1 : ℝ)) :=
@@ -419,7 +419,7 @@ theorem continuous_brownian_expectation {ι A Z : Type*} [Fintype ι] [Decidable
     (fun p => (hF.comp (continuous_const.prodMk (continuous_const.add
       (hv.comp (continuous_const.prodMk continuous_id))))).aestronglyMeasurable)
     (fun w => hF.comp (continuous_fst.fst.prodMk (continuous_snd.add
-      (hv.comp (continuous_fst.snd.subtype_val.prodMk continuous_const)))))
+      (hv.comp (continuous_fst.snd.subtypeVal.prodMk continuous_const)))))
   intro x
   -- A common exponential envelope gives local dominated continuity.
   let R := fun w : ι → C(ℝ≥0, ℝ) => ‖vectorPathOn T w‖

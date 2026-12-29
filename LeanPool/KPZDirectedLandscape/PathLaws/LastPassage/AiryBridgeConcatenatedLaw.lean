@@ -47,7 +47,7 @@ theorem assignRows_eq_of_fiber {n ℓ : ℕ} {δ : ℝ} (T : ℝ≥0)
 def intervalClock (a b : ℝ) :
     C(Set.Icc a b, Set.Icc (0 : ℝ) (b - a)) where
   toFun x := ⟨x.1 - a, sub_nonneg.mpr x.2.1, sub_le_sub_right x.2.2 a⟩
-  continuous_toFun := (continuous_subtype_val.sub continuous_const).subtype_mk _
+  continuous_toFun := (continuous_subtypeVal.sub continuous_const).subtype_mk _
 
 /-- Translation of a zero-based path to its physical interval is measurable,
 by `ContinuousMap.continuous_precomp` (DOV Definition D:bridge-rep). -/
@@ -80,7 +80,7 @@ theorem measurable_concatenateRows (n : ℕ) (t : ℝ) (ht : 0 < t)
         C(Set.Icc (meshTime t ℓ r.castSucc) (meshTime t ℓ r.succ), ℝ) //
           AdjacentMatching t ℓ (physicalCells t ht ℓ hℓ g)})) := by
     apply Measurable.subtype_mk
-    exact (measurable_pi_apply i).comp measurable_subtype_coe
+    exact (measurable_pi_apply i).comp measurable_subtypeVal
   exact (measurable_concatenate_physical t ht ℓ hℓ).comp hrow
 
 /-- Physical cell paths with the same observed grid endpoints match on
@@ -235,7 +235,7 @@ theorem measurable_compatibleConcatenation {n ℓ : ℕ} {δ : ℝ} (t : ℝ) (h
   -- Map the sample subtype into the compatible physical-cell subtype.
   apply (measurable_concatenateRows n t ht ℓ hℓ).comp
   apply Measurable.subtype_mk
-  exact (measurable_assignedPhysicalCells t ht hℓ a x).comp measurable_subtype_coe
+  exact (measurable_assignedPhysicalCells t ht hℓ a x).comp measurable_subtypeVal
 
 /-- The physical cell assignment is almost surely compatible, by
 `ae_assignRows_adjacentMatching` (DOV Definition D:bridge-rep). -/
@@ -302,7 +302,7 @@ theorem map_endpointSampleLaw {n ℓ : ℕ} {δ : ℝ} (T : ℝ≥0) (hT : (0 : 
     (a : Vertex n ℓ → Vertex n ℓ → Bool) (x : LegalFiber δ a) :
     (endpointSampleLaw T hT a x).map Subtype.val = componentProductLaw T hT a x := by
   -- Restricting to the endpoint event loses no mass.
-  rw [endpointSampleLaw, map_comap_subtype_coe (measurableSet_endpointSamples T hT a x)]
+  rw [endpointSampleLaw, map_comap_subtypeVal (measurableSet_endpointSamples T hT a x)]
   exact Measure.restrict_eq_self_of_ae_mem (ae_assignRows_endpoints T hT a x)
 
 /-- Endpoint-compatible samples give compatible physical rows, by
@@ -351,7 +351,7 @@ theorem measurable_endpointConcatenation {n ℓ : ℕ} {δ : ℝ} (t : ℝ) (ht 
   -- Form the compatible physical family and apply measurable concatenation.
   apply (measurable_concatenateRows n t ht ℓ hℓ).comp
   apply Measurable.subtype_mk
-  exact (measurable_assignedPhysicalCells t ht hℓ a x).comp measurable_subtype_coe
+  exact (measurable_assignedPhysicalCells t ht hℓ a x).comp measurable_subtypeVal
 
 /-- The conditional concatenated law on a fixed legal fiber
 (DOV Definition D:bridge-rep). -/
@@ -410,7 +410,7 @@ theorem concatenatedLaw_cell_marginal {n ℓ : ℕ} {δ : ℝ} (t : ℝ) (ht : 0
     (endpointSampleLaw T hT a x) = Measure.map P (varianceTwoBridgeLaw T hT
       (componentEndpointPair a (vertexLabel a x (i, r)).1 x).1
       (componentEndpointPair a (vertexLabel a x (i, r)).1 x).2)
-  rw [← Measure.map_map (hP.comp (measurable_pi_apply _)) measurable_subtype_coe,
+  rw [← Measure.map_map (hP.comp (measurable_pi_apply _)) measurable_subtypeVal,
     map_endpointSampleLaw]
   rw [← Measure.map_map hP (measurable_pi_apply _), componentProductLaw_marginal]
 
@@ -472,7 +472,7 @@ theorem measurable_compatibleSampleLaw {n ℓ : ℕ} {δ : ℝ} (t : ℝ) (ht : 
   let K : ProbabilityTheory.Kernel (LegalFiber δ a) _ :=
     ⟨_, measurable_componentProductLaw ⟨t / ℓ, by positivity⟩
       (by change 0 < t / (ℓ : ℝ); positivity) a⟩
-  have he := MeasurableEmbedding.subtype_coe (measurableSet_compatibleSamples t ht hℓ a x)
+  have he := MeasurableEmbedding.subtypeVal (measurableSet_compatibleSamples t ht hℓ a x)
   have hK : (K.comapRight he : LegalFiber δ a → Measure _) =
       compatibleSampleLaw t ht hℓ a x :=
     funext (ProbabilityTheory.Kernel.comapRight_apply K he)
@@ -494,7 +494,7 @@ theorem map_compatibleSampleLaw {n ℓ : ℕ} {δ : ℝ} (t : ℝ) (ht : 0 < t) 
     filter_upwards [ae_assignedPhysicalCells_matching t ht hℓ a y] with X hX
     rw [assignedPhysicalCells_eq_of_fiber t ht hℓ a x y X]
     exact hX
-  exact (map_comap_subtype_coe (measurableSet_compatibleSamples t ht hℓ a x) _).trans
+  exact (map_comap_subtypeVal (measurableSet_compatibleSamples t ht hℓ a x) _).trans
     (Measure.restrict_eq_self_of_ae_mem hf)
 
 /-- Common-subtype concatenation is the endpoint construction on every fiber,
@@ -514,16 +514,16 @@ theorem compatibleConcatenation_map {n ℓ : ℕ} {δ : ℝ} (t : ℝ) (ht : 0 <
             (physicalCells t ht ℓ hℓ (assignedPhysicalCells t ht hℓ a x X i))})
   have hE : Measurable E := by
     apply Measurable.subtype_mk
-    exact measurable_subtype_coe
+    exact measurable_subtypeVal
   have hmap : (endpointSampleLaw ⟨t / ℓ, by positivity⟩ (by
       change 0 < t / (ℓ : ℝ); positivity) a y).map E =
       compatibleSampleLaw t ht hℓ a x y := by
-    apply (MeasurableEmbedding.subtype_coe (measurableSet_compatibleSamples t ht hℓ a
+    apply (MeasurableEmbedding.subtypeVal (measurableSet_compatibleSamples t ht hℓ a
       x)).map_injective
     calc
       _ = (endpointSampleLaw ⟨t / ℓ, by positivity⟩ (by
           change 0 < t / (ℓ : ℝ); positivity) a y).map (Subtype.val ∘ E) :=
-        Measure.map_map measurable_subtype_coe hE
+        Measure.map_map measurable_subtypeVal hE
       _ = _ := by
         change (endpointSampleLaw _ _ a y).map Subtype.val = _
         exact (map_endpointSampleLaw ⟨t / ℓ, by positivity⟩ (by
@@ -576,7 +576,7 @@ theorem compatibleSampleLaw_isProbability {n ℓ : ℕ} {δ : ℝ} (t : ℝ) (ht
     infer_instance
   have hm : IsProbabilityMeasure ((compatibleSampleLaw t ht hℓ a x y).map Subtype.val) :=
     (map_compatibleSampleLaw t ht hℓ a x y).symm ▸ hp
-  exact Measure.isProbabilityMeasure_of_map measurable_subtype_coe.aemeasurable
+  exact Measure.isProbabilityMeasure_of_map measurable_subtypeVal.aemeasurable
 
 end
 end PathLaws.LastPassage.AiryBridgeConcatenatedLaw

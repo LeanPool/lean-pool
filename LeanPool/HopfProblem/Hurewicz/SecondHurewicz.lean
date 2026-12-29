@@ -55,7 +55,7 @@ private theorem SecondHurewicz.SimplyConnected.isClosed_simplexBoundary (n : ℕ
     IsClosed (simplexBoundary n) := by
   have h : IsClosed (⋃ i : Fin (n + 1), {s : FirstHurewicz.Simplex n | s i = 0}) :=
     isClosed_iUnion_of_finite fun i =>
-      isClosed_eq ((continuous_apply i).comp continuous_subtype_val) continuous_const
+      isClosed_eq ((continuous_apply i).comp continuous_subtypeVal) continuous_const
   simpa only [simplexBoundary, Set.ofPred_exists] using h
 
 private theorem SecondHurewicz.SimplyConnected.simplexFace_mem_boundary (n : ℕ) (i : Fin (n + 2))
@@ -73,7 +73,7 @@ private def SecondHurewicz.SimplyConnected.sideInclusion (n : ℕ) :
     where
   toFun u := ⟨(u.1, u.2.val), Or.inr u.2.property⟩
   continuous_toFun :=
-    (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)).subtype_mk _
+    (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd)).subtype_mk _
 
 private def HigherHurewicz.flatSimplexSet (n : ℕ) : Set (Fin n → ℝ) :=
   {v | (∀ i, 0 ≤ v i) ∧ ∑ i, v i ≤ 1}
@@ -142,10 +142,10 @@ private def HigherHurewicz.realCubeHomeomorph (n : ℕ) : ↥(realCubeSet n) ≃
   continuous_toFun := by
     apply continuous_pi
     intro i
-    exact ((continuous_apply i).comp continuous_subtype_val).subtype_mk _
+    exact ((continuous_apply i).comp continuous_subtypeVal).subtype_mk _
   continuous_invFun := by
     apply Continuous.subtype_mk
-    exact continuous_pi fun i => continuous_subtype_val.comp (continuous_apply i)
+    exact continuous_pi fun i => continuous_subtypeVal.comp (continuous_apply i)
 
 private theorem HigherHurewicz.realCubeHomeomorph_mem_boundary_iff (n : ℕ) (v : ↥(realCubeSet n)) :
     realCubeHomeomorph n v ∈ Cube.boundary (Fin n) ↔ v.val ∈ frontier (realCubeSet n) := by
@@ -180,7 +180,7 @@ private def
 
 private theorem HigherHurewicz.continuous_simplexFlat (n : ℕ) : Continuous (simplexFlat n) := by
   apply Continuous.subtype_mk
-  exact continuous_pi fun i => (continuous_apply i.succ).comp continuous_subtype_val
+  exact continuous_pi fun i => (continuous_apply i.succ).comp continuous_subtypeVal
 
 private theorem HigherHurewicz.continuous_flatSimplex (n : ℕ) : Continuous (flatSimplex n) := by
   apply Continuous.subtype_mk
@@ -189,8 +189,8 @@ private theorem HigherHurewicz.continuous_flatSimplex (n : ℕ) : Continuous (fl
   refine Fin.cases ?_ (fun j => ?_) i
   · exact
       continuous_const.sub <|
-        continuous_finsetSum _ fun j _ => (continuous_apply j).comp continuous_subtype_val
-  · exact (continuous_apply j).comp continuous_subtype_val
+        continuous_finsetSum _ fun j _ => (continuous_apply j).comp continuous_subtypeVal
+  · exact (continuous_apply j).comp continuous_subtypeVal
 
 @[simp]
 private theorem HigherHurewicz.flatSimplex_simplexFlat (n : ℕ) (s : FirstHurewicz.Simplex n) :
@@ -480,8 +480,8 @@ private def SecondHurewicz.SimplyConnected.simplexFaceInverse (n : ℕ) (i : Fin
     apply continuous_pi
     intro k
     have hc : Continuous (fun s : FirstHurewicz.Simplex (n + 1) => s (i.succAbove k)) :=
-      (continuous_apply (i.succAbove k)).comp continuous_subtype_val
-    exact hc.comp continuous_subtype_val
+      (continuous_apply (i.succAbove k)).comp continuous_subtypeVal
+    exact hc.comp continuous_subtypeVal
 
 @[simp]
 private theorem SecondHurewicz.SimplyConnected.simplexFace_inverse (n : ℕ) (i : Fin (n + 2))
@@ -728,7 +728,7 @@ private theorem SecondHurewicz.SimplyConnected.exists_coordinate_eq_minimum {n :
 
 private theorem SecondHurewicz.SimplyConnected.continuous_minimumCoordinate (n : ℕ) :
     Continuous (minimumCoordinate (n := n)) :=
-  Continuous.finset_inf'_apply _ fun i _ => (continuous_apply i).comp continuous_subtype_val
+  Continuous.finset_inf'_apply _ fun i _ => (continuous_apply i).comp continuous_subtypeVal
 
 private theorem SecondHurewicz.SimplyConnected.minimumCoordinate_eq_zero_of_mem_boundary {n : ℕ}
     {s : FirstHurewicz.Simplex n} (hs : s ∈ simplexBoundary n) : minimumCoordinate s = 0 := by
@@ -791,7 +791,7 @@ private theorem SecondHurewicz.SimplyConnected.coordinateDenominator_le {n : ℕ
 
 private theorem SecondHurewicz.SimplyConnected.continuous_cylinderDenominator (n : ℕ) :
     Continuous (cylinderDenominator (n := n)) :=
-  (continuous_const.sub ((continuous_subtype_val.comp continuous_fst).div_const 2)).max
+  (continuous_const.sub ((continuous_subtypeVal.comp continuous_fst).div_const 2)).max
     (continuous_const.sub
       (continuous_const.mul ((continuous_minimumCoordinate n).comp continuous_snd)))
 
@@ -832,7 +832,7 @@ private theorem SecondHurewicz.SimplyConnected.continuous_retractedTime (n : ℕ
     Continuous (retractedTime (n := n)) := by
   apply Continuous.subtype_mk
   exact
-    (((continuous_subtype_val.comp continuous_fst).add
+    (((continuous_subtypeVal.comp continuous_fst).add
               (continuous_const.mul (continuous_cylinderDenominator n))).sub
           continuous_const).div
       (continuous_cylinderDenominator n) cylinderDenominator_ne_zero
@@ -888,7 +888,7 @@ private theorem SecondHurewicz.SimplyConnected.continuous_retractedSimplex (n : 
   apply continuous_pi
   intro i
   exact
-    (((continuous_apply i).comp (continuous_subtype_val.comp continuous_snd)).add
+    (((continuous_apply i).comp (continuous_subtypeVal.comp continuous_snd)).add
           (((continuous_cylinderDenominator n).sub continuous_const).mul continuous_const)).div
       (continuous_cylinderDenominator n) cylinderDenominator_ne_zero
 
@@ -991,22 +991,22 @@ private theorem SecondHurewicz.SimplyConnected.continuous_gluedBoundaryFunction_
   let B : Set (↥(bottomOrSide n)) := {u | u.val.1 = 0}
   let S : Set (↥(bottomOrSide n)) := {u | u.val.2 ∈ simplexBoundary n}
   have hB : IsClosed B :=
-    isClosed_eq (continuous_fst.comp continuous_subtype_val) continuous_const
+    isClosed_eq (continuous_fst.comp continuous_subtypeVal) continuous_const
   have hS : IsClosed S :=
-    (isClosed_simplexBoundary n).preimage (continuous_snd.comp continuous_subtype_val)
+    (isClosed_simplexBoundary n).preimage (continuous_snd.comp continuous_subtypeVal)
   have hcover : B ∪ S = Set.univ := by
     apply Set.eq_univ_of_forall
     intro u
     exact u.property
   have hbottom : ContinuousOn (gluedBoundaryFunction_mo1973_6129 f h) B :=
-    (f.continuous.comp (continuous_snd.comp continuous_subtype_val)).continuousOn.congr
+    (f.continuous.comp (continuous_snd.comp continuous_subtypeVal)).continuousOn.congr
       (fun u hu => gluedBoundaryFunction_bottom_mo1973_6130 f h u hu)
   have hside : ContinuousOn (gluedBoundaryFunction_mo1973_6129 f h) S := by
     apply continuousOn_iff_continuous_domRestrict.mpr
     have hc : Continuous (fun u : S => h (u.val.val.1, ⟨u.val.val.2, u.property⟩)) :=
       h.continuous.comp
-        ((continuous_fst.comp (continuous_subtype_val.comp continuous_subtype_val)).prodMk
-          ((continuous_snd.comp (continuous_subtype_val.comp continuous_subtype_val)).subtype_mk
+        ((continuous_fst.comp (continuous_subtypeVal.comp continuous_subtypeVal)).prodMk
+          ((continuous_snd.comp (continuous_subtypeVal.comp continuous_subtypeVal)).subtype_mk
             _))
     exact hc.congr fun u => (gluedBoundaryFunction_side_mo1973_6131 f h h0 u.val u.property).symm
   apply continuousOn_univ.mp
@@ -1565,7 +1565,7 @@ private def SecondHurewicz.mapGenLoop {N X Y : Type} [TopologicalSpace X] [Topol
     where
   toFun p := ⟨f.comp p.val, fun t ht => congrArg f (p.property t ht)⟩
   continuous_toFun :=
-    ((ContinuousMap.continuous_postcomp f).comp continuous_subtype_val).subtype_mk _
+    ((ContinuousMap.continuous_postcomp f).comp continuous_subtypeVal).subtype_mk _
 
 @[simp]
 private theorem
@@ -2822,12 +2822,12 @@ private def SecondHurewicz.SimplyConnected.tetrahedronSimplexBlendMap {n : ℕ} 
     change
       Continuous fun p : (unitInterval) × Y => (1 - (p.1 : ℝ)) * f p.2 i + (p.1 : ℝ) * g p.2 i
     have hf : Continuous fun p : (unitInterval) × Y => f p.2 i :=
-      (continuous_apply i).comp (continuous_subtype_val.comp (f.continuous.comp continuous_snd))
+      (continuous_apply i).comp (continuous_subtypeVal.comp (f.continuous.comp continuous_snd))
     have hg : Continuous fun p : (unitInterval) × Y => g p.2 i :=
-      (continuous_apply i).comp (continuous_subtype_val.comp (g.continuous.comp continuous_snd))
+      (continuous_apply i).comp (continuous_subtypeVal.comp (g.continuous.comp continuous_snd))
     exact
-      ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul hf).add
-        ((continuous_subtype_val.comp continuous_fst).mul hg)
+      ((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).mul hf).add
+        ((continuous_subtypeVal.comp continuous_fst).mul hg)
 
 private theorem SecondHurewicz.SimplyConnected.tetrahedronSimplexBlend_zero_coordinate {n : ℕ}
     (t : (unitInterval)) (a b : FirstHurewicz.Simplex n) (i : Fin (n + 1)) (ha : a i = 0)
@@ -2969,10 +2969,10 @@ private def SecondHurewicz.SimplyConnected.tetrahedronQuarterShift :
     apply continuous_pi
     intro i
     fin_cases i
-    · exact (continuous_apply 3).comp continuous_subtype_val
-    · exact (continuous_apply 0).comp continuous_subtype_val
-    · exact (continuous_apply 1).comp continuous_subtype_val
-    · exact (continuous_apply 2).comp continuous_subtype_val
+    · exact (continuous_apply 3).comp continuous_subtypeVal
+    · exact (continuous_apply 0).comp continuous_subtypeVal
+    · exact (continuous_apply 1).comp continuous_subtypeVal
+    · exact (continuous_apply 2).comp continuous_subtypeVal
 
 private def SecondHurewicz.SimplyConnected.tetrahedronQuarterIndex : Fin 4 ≃ Fin 4
     where
@@ -3158,7 +3158,7 @@ private theorem SecondHurewicz.SimplyConnected.rotationDenominator_continuous :
   · apply Continuous.norm
     exact
       rotationBlend_continuous.comp
-        ((continuous_subtype_val.comp continuous_fst).prodMk
+        ((continuous_subtypeVal.comp continuous_fst).prodMk
           (rotationCentered_continuous.comp continuous_snd))
 
 private def SecondHurewicz.SimplyConnected.rotationNormalized (t : (unitInterval))
@@ -3177,7 +3177,7 @@ private theorem SecondHurewicz.SimplyConnected.rotationNormalized_continuous :
       rotationDenominator_continuous.inv₀ (fun z => ne_of_gt (rotationDenominator_pos z.1 z.2))
   · exact
       rotationBlend_continuous.comp
-        ((continuous_subtype_val.comp continuous_fst).prodMk
+        ((continuous_subtypeVal.comp continuous_fst).prodMk
           (rotationCentered_continuous.comp continuous_snd))
 
 private theorem SecondHurewicz.SimplyConnected.rotationNormalized_norm_le (t : (unitInterval))
@@ -3466,9 +3466,9 @@ private def SecondHurewicz.SimplyConnected.triangleCyclicPermutation :
     apply continuous_pi
     intro i
     fin_cases i
-    · exact (continuous_apply 1).comp continuous_subtype_val
-    · exact (continuous_apply 2).comp continuous_subtype_val
-    · exact (continuous_apply 0).comp continuous_subtype_val
+    · exact (continuous_apply 1).comp continuous_subtypeVal
+    · exact (continuous_apply 2).comp continuous_subtypeVal
+    · exact (continuous_apply 0).comp continuous_subtypeVal
 
 private theorem SecondHurewicz.SimplyConnected.triangleCyclicPermutation_boundary
     (s : FirstHurewicz.Simplex 2) (hs : s ∈ triangleBoundary) :
@@ -3721,8 +3721,8 @@ private def SecondHurewicz.SimplyConnected.subdivisionLowerProductMap :
     · change Continuous fun u : SubdivisionSquare => u 0 * u 1
       apply Continuous.subtype_mk
       exact
-        (continuous_subtype_val.comp (continuous_apply 0)).mul
-          (continuous_subtype_val.comp (continuous_apply 1))
+        (continuous_subtypeVal.comp (continuous_apply 0)).mul
+          (continuous_subtypeVal.comp (continuous_apply 1))
 
 private def SecondHurewicz.SimplyConnected.subdivisionUpperProductMap :
     C(SubdivisionSquare, SubdivisionSquare)

@@ -139,7 +139,7 @@ theorem freeNormExt_smul (c : ℝ) (f : C(FVLv.dualUnitBall E, ℝ)) :
   congr with φ
   rw [ENNReal.mul_iSup]
   congr with hφ
-  simp only [ContinuousMap.coe_smul, Pi.smul_apply, smul_eq_mul, abs_mul]
+  simp only [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, abs_mul]
   rw [← ENNReal.ofReal_mul (abs_nonneg c)]
   congr 1
   rw [Finset.mul_sum]

@@ -98,7 +98,7 @@ lemma P_maps {i : ι} {z : ℂ} (hz : z ∈ S (Y.h i)) : Y.P i z ∈ Y.U \ ⋃ j
   (Y.P_cov i).choose hz
 lemma P_cont (i : ι) : ContinuousOn (Y.P i) (S (Y.h i)) := by
   obtain ⟨hm, hc⟩ := Y.P_cov i
-  exact continuousOn_iff_continuous_domRestrict.2 (continuous_subtype_val.comp hc.continuous)
+  exact continuousOn_iff_continuous_domRestrict.2 (continuous_subtypeVal.comp hc.continuous)
 lemma S₀ (i : ι) : S Y.t₀ ⊆ S (Y.h i / 2) := S_mono (Y.t₀_lt i).le
 lemma S₁ (i : ι) : S (Y.h i / 2) ⊆ S (Y.h i) := S_mono (by linarith [Y.h_pos i])
 lemma S₂ (i : ι) : S Y.t₀ ⊆ S (Y.h i) := (Y.S₀ i).trans (Y.S₁ i)

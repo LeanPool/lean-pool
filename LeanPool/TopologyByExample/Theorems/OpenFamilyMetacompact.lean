@@ -32,7 +32,7 @@ theorem exists_pointFinite_refinement_of_metacompact_union
   obtain ⟨V, hVo, hV, hVf, hVU⟩ := MetacompactSpace.pointFinite_refinement
     (preimage e '' U) (by
       rintro _ ⟨u, hu, rfl⟩
-      exact (hUo u hu).preimage continuous_subtype_val) (by
+      exact (hUo u hu).preimage continuous_subtypeVal) (by
       apply eq_univ_of_forall
       intro x
       obtain ⟨u, hu, hxu⟩ := mem_sUnion.mp x.property

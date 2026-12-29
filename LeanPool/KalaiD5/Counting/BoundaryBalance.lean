@@ -245,7 +245,7 @@ private theorem natCard_edges_face_decomp (hX : PolytopeSet X) (C : Face X) :
     refine congrArg Finset.card (Finset.ext fun K ↦ ?_)
     simp [T2]
   have hne : ∀ K ∈ T2, (K : Set E).Nonempty := fun K hK ↦ by
-    refine nonempty_iff_ne_empty.2 fun h0 ↦ ?_
+    refine ne_empty_iff_nonempty.1 fun h0 ↦ ?_
     have := (Finset.mem_filter.1 hK).2
     rw [(Face.rank_eq_zero_iff K).2 h0] at this
     omega

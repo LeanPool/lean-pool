@@ -132,7 +132,7 @@ theorem powTree_exists_edge_envelope
     exact mul_nonneg (Real.rpow_nonneg (div_nonneg (by linarith) (Nat.cast_nonneg _)) _) hH
   have hB : 0 < B := by dsimp [B]; positivity
   have hT (i) : Measurable (T i) ∧ Integrable (T i) P :=
-    ⟨(continuous_subtype_val : Continuous ((↑) : ℝ≥0 → ℝ)).measurable.comp
+    ⟨(continuous_subtypeVal : Continuous ((↑) : ℝ≥0 → ℝ)).measurable.comp
       (measurable_passageTime _ _), integrable_passageTime_of_exp F hexp P hP _ _⟩
   obtain ⟨b, hb, hi⟩ := hexp
   have hF := integrable_coe_of_exp hb hi

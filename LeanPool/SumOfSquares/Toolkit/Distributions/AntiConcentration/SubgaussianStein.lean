@@ -95,7 +95,7 @@ private theorem doubleFactorial_le (j : ℕ) : (2 * j - 1)‼ ≤ 2 ^ j * j ! :=
 private theorem two_le_log {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) : 2 ≤ Real.log (112 / δ) := by
   rw [Real.le_log_iff_exp_le (by positivity)]
   have h1 := Real.exp_one_lt_d9
-  have h2 : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_nat_mul]; norm_num
+  have h2 : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_natCast_mul]; norm_num
   have h3 : (112 : ℝ) ≤ 112 / δ := by rw [le_div_iff₀ hδ]; nlinarith
   nlinarith [Real.exp_pos 1]
 

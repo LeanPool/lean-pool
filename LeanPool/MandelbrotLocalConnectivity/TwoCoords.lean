@@ -412,7 +412,7 @@ lemma comp_covering {F : ℂ → ℂ} (hFc : Continuous F) (hcl : IsClosedMap F)
   have hVo : IsOpen V := (hV'.preimage hFc).connectedComponentIn
   have hVs : V ⊆ F ⁻¹' V' := connectedComponentIn_subset _ _
   set q : V → V' := fun x => ⟨F x, hVs x.2⟩ with hq
-  have hqc : Continuous q := (hFc.comp continuous_subtype_val).subtype_mk _
+  have hqc : Continuous q := (hFc.comp continuous_subtypeVal).subtype_mk _
   have hclosed : IsClosedMap q :=
     by
     have h1 : IsClosedMap (V'.restrictPreimage F) := hcl.restrictPreimage V'
@@ -492,7 +492,7 @@ theorem lift_component (P : Polynomial ℂ) (hP : P.natDegree ≠ 0) {φ : ℂ �
   have hψc : ContinuousOn ψ Hp :=
     by
     rw [continuousOn_iff_continuous_domRestrict]
-    refine (continuous_subtype_val.comp Λ.continuous).congr fun y => ?_
+    refine (continuous_subtypeVal.comp Λ.continuous).congr fun y => ?_
     rw [domRestrict_apply, hψ _ y.2]; rfl
   have hψi : InjOn ψ Hp := fun a ha b hb h => hφ.inj ha hb (by rw [← hPψ a ha, h, hPψ b hb])
   have hψd : DifferentiableOn ℂ ψ Hp := fun w hw => by
@@ -585,7 +585,7 @@ theorem lift_branch (Q : Polynomial ℂ) (hQ : Q.natDegree ≠ 0) {φ : ℂ → 
   have hκ2 : ∀ w ∈ ball (0 : ℂ) 1, κ w ^ 2 = f (w ^ 2) := fun w hw => by
     rw [hfg, hκ]; dsimp only
     have h1 : Complex.exp (l (w ^ 2) / 2) ^ 2 = g (w ^ 2) / g 0 := by
-      rw [← hlg _ (hsq w hw), ← Complex.exp_nat_mul]; congr 1; push_cast; ring
+      rw [← hlg _ (hsq w hw), ← Complex.exp_natCast_mul]; congr 1; push_cast; ring
     rw [mul_pow, mul_pow, h1, hs₀, mul_div_cancel₀ _ (hg0 0 hb0)]
   have hκd : DifferentiableOn ℂ κ (ball 0 1) :=
     differentiableOn_id.mul ((((hl.comp (differentiableOn_pow 2) hsq).div_const 2).cexp).const_mul
@@ -4353,7 +4353,7 @@ lemma path_norm {w : ℂ} (h1 : 1 / 12000 ≤ |w.im|) (h2 : ‖w‖ ≤ 4) :
     have he : (12000 : ℝ) ≤ Real.exp 12 :=
       by
       have a1 : (2.7 : ℝ) ≤ Real.exp 1 := by linarith [Real.exp_one_gt_d9]
-      have a2 : Real.exp 12 = Real.exp 1 ^ 12 := by rw [← Real.exp_nat_mul]; norm_num
+      have a2 : Real.exp 12 = Real.exp 1 ^ 12 := by rw [← Real.exp_natCast_mul]; norm_num
       rw [a2]; exact le_trans (by norm_num) (pow_le_pow_left₀ (by norm_num) a1 12)
     constructor
     · rw [Real.le_log_iff_exp_le (by linarith), Real.exp_neg,

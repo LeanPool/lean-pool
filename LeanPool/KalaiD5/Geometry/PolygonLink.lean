@@ -44,7 +44,7 @@ private theorem exists_polygon_model {X : Set E} (hX : PolytopeSet X) {d : ℕ}
     ∃ Y : Set E, PolytopeSet Y ∧ finrank ℝ (vectorSpan ℝ Y) = 2 ∧
       ∃ Ψ : {H : Face X // C ≤ H} ≃o Face Y, ∀ H, (Ψ H).rank + C.rank = H.1.rank := by
   have hXne : X.Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     rintro rfl
     rw [vectorSpan_empty, finrank_bot] at hd
     omega
@@ -71,7 +71,7 @@ private theorem exists_polygon_model {X : Set E} (hX : PolytopeSet X) {d : ℕ}
     rw [← hTY] at this
     change TY.rank + C.rank = T.rank at this
     omega
-  have hYne : Y.Nonempty := nonempty_iff_ne_empty.2 fun h ↦ by
+  have hYne : Y.Nonempty := ne_empty_iff_nonempty.1 fun h ↦ by
     have := (Face.rank_eq_zero_iff TY).2 h
     omega
   refine ⟨Y, hY, ?_, Ψ', hrk⟩

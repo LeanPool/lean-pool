@@ -77,7 +77,7 @@ lemma Cov.exists_injOn {q : ℂ → ℂ} {U X : Set ℂ} (h : Cov q U X) {u : �
     (hX : q u ∈ X) :
     ∃ V, IsOpen V ∧ u ∈ V ∧ V ⊆ U ∧ InjOn q V := by
   obtain ⟨e, he, hq⟩ := h.cover.isLocalHomeomorphOn ⟨u, hu⟩ hX
-  refine ⟨Subtype.val '' e.source, h.isOpen.isOpenMap_subtype_val _ e.open_source, ⟨_, he, rfl⟩,
+  refine ⟨Subtype.val '' e.source, h.isOpen.isOpenMap_subtypeVal _ e.open_source, ⟨_, he, rfl⟩,
       ?_, ?_⟩
   · rintro _ ⟨x, -, rfl⟩; exact x.2
   · rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩ hxy
@@ -642,7 +642,7 @@ lemma cuspChart_id : CuspChart ({0} ∪ (ball (0 : ℂ) 1)ᶜ) 0 id := by
   refine ⟨differentiableOn_id, rfl, by simp, fun t ht h0 => by simpa [h0] using ht, ?_⟩
   rw [hc]
   have hO' : IsOpen ((ball (0 : ℂ) 1 \ {0}).domRestrict id ⁻¹' (ball (0 : ℂ) 1 \ {0})) :=
-    hO.preimage continuous_subtype_val
+    hO.preimage continuous_subtypeVal
   refine IsCoveringMapOn.of_isCoveringMap_restrictPreimage _ hO hO' ?_
   have : IsCoveringMap (fun x : (((ball (0 : ℂ) 1 \ {0}).domRestrict id) ⁻¹' (ball (0 : ℂ)
       1 \ {0})) => x.1) := by
@@ -1367,7 +1367,7 @@ lemma GoodY.two_lt {Y : ℝ} (h : GoodY Y) : 2 < Y := by
   by_contra hc
   have h1 : Real.exp (-2) ≤ Real.exp (-Y) := Real.exp_le_exp.2 (by linarith [not_lt.1 hc])
   have h2 : Real.exp (-2) = (Real.exp 1 ^ 2)⁻¹ := by
-    rw [← Real.exp_nat_mul, ← Real.exp_neg]; norm_num
+    rw [← Real.exp_natCast_mul, ← Real.exp_neg]; norm_num
   have h3 : Real.exp 1 ^ 2 < 8 := by nlinarith [Real.exp_one_lt_d9, Real.exp_pos 1]
   have h4 : (1 : ℝ) / 8 < (Real.exp 1 ^ 2)⁻¹ := by
     rw [one_div]; exact inv_strictAnti₀ (by positivity) h3

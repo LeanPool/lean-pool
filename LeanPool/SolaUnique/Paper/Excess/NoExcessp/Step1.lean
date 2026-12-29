@@ -141,7 +141,7 @@ private theorem smooth_ext {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens 
   obtain ⟨L, hL⟩ := Radon.c0Action_bijective.1 s
   obtain ⟨K, hK⟩ := Radon.c0Action_bijective.1 t
   have hd : DenseRange (smoothTestSubmodule P Ω hΩb).subtype :=
-    (dense_smooth_testSpace P Ω hΩb).denseRange_val
+    (dense_smooth_testSpace P Ω hΩb).denseRange_subtypeVal
   have he : ⇑L = ⇑K := by
     refine hd.equalizer L.continuous K.continuous (funext fun f => ?_)
     obtain ⟨φ, hφ, hf⟩ := M4_exists_of_mem P Ω hΩb f.property
@@ -168,7 +168,7 @@ private theorem on_carrier {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens 
   have ho : IsOpenEmbedding (Set.inclusion i) := by
     apply IsOpenEmbedding.inclusion
     cases P with
-    | dirichlet => exact Ω.isOpen.preimage continuous_subtype_val
+    | dirichlet => exact Ω.isOpen.preimage continuous_subtypeVal
     | neumann =>
       have he : (Subtype.val ⁻¹' Problem.neumann.carrier Ω : Set ↥V) = Set.univ :=
         Set.eq_univ_of_forall fun x => x.property
@@ -186,7 +186,7 @@ private theorem on_carrier {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens 
         let f := Function.extend Subtype.val (⇑φ) 0
         have hf : Continuous f :=
           HasCompactSupport.continuous_extend_zero Ω.isOpen φ.continuous φ.hasCompactSupport
-        refine ⟨fun y => f y, hf.comp continuous_subtype_val,
+        refine ⟨fun y => f y, hf.comp continuous_subtypeVal,
           fun x => Subtype.val_injective.extend_apply _ _ x, fun y hy => ?_⟩
         exact Function.extend_apply' _ _ _ (fun ⟨x, hx⟩ => hy ⟨x, Subtype.ext hx⟩)
     let g : ↥V →ᵇ ℝ := (Radon.r3Incl (⟨⟨ψ, hc⟩, HasCompactSupport.of_compactSpace _⟩ : C_c(↥V,
@@ -397,7 +397,7 @@ theorem step1 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
     lem_trunc P Ω hΩb _hΩc hΩL p hp hpn ν Λ hν hνΛ a _ha _hgrowth _ha0 u _hu M₀ _hT m _hm
   obtain ⟨htm, hsign⟩ := hts ut _hutm _hut
   have huv : Measurable (fun x : ↥(P.carrier Ω) => ut (x : Fin n → ℝ)) :=
-    _hutm.comp measurable_subtype_coe
+    _hutm.comp measurable_subtypeVal
   have he := unique_middle t mstar _ huv (fun k hk => (htm k hk).symm.trans (_hmstar k hk))
   subst t
   have hg : G =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] G' := by

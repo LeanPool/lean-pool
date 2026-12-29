@@ -39,7 +39,7 @@ private theorem finrank_vectorSpan_insert_of_notMem_affineSpan {Y : Set E} {v y�
     (hY : Y.Finite) (hy₀ : y₀ ∈ Y) (hv : v ∉ affineSpan ℝ Y) :
     finrank ℝ (vectorSpan ℝ (insert v Y)) = finrank ℝ (vectorSpan ℝ Y) + 1 := by
   have hfd : FiniteDimensional ℝ (vectorSpan ℝ (insert v Y)) :=
-    finiteDimensional_vectorSpan_of_finite ℝ (hY.insert v)
+    finite_vectorSpan_of_finite ℝ (hY.insert v)
   have hlt : vectorSpan ℝ Y < vectorSpan ℝ (insert v Y) := by
     refine lt_of_le_of_ne (vectorSpan_mono ℝ (Set.subset_insert v Y)) fun h => ?_
     have hmem : v -ᵥ y₀ ∈ vectorSpan ℝ (insert v Y) :=

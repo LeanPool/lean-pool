@@ -28,7 +28,7 @@ def dvBridgeUnitClock (T : ℝ≥0) (u : Icc (0 : ℝ) 1) : Icc (0 : ℝ) (T : �
 /-- The affine clock is continuous, as used in Dauvergne–Virág Proposition 3.5. -/
 theorem continuous_dvBridgeUnitClock (T : ℝ≥0) : Continuous (dvBridgeUnitClock T) := by
   apply Continuous.subtype_mk
-  exact continuous_const.mul continuous_subtype_val
+  exact continuous_const.mul continuous_subtypeVal
 
 /-- A chord-centered strict-pin bridge sample on the unit interval, scaled by
 its duration, as in Dauvergne–Virág Proposition 3.5. -/
@@ -38,7 +38,7 @@ noncomputable def dvBridgeUnitSample {n : ℕ} (T : ℝ≥0)
   toFun u := (X r (dvBridgeUnitClock T u) - x r - (y r - x r) * (u : ℝ)) / Real.sqrt T
   continuous_toFun := by
     exact ((((X r).continuous.comp (continuous_dvBridgeUnitClock T)).sub continuous_const).sub
-      (continuous_const.mul continuous_subtype_val)).div_const _
+      (continuous_const.mul continuous_subtypeVal)).div_const _
 
 /-- The normalized sample is measurable on the original path space, as required
 for the chaining step in Dauvergne–Virág Proposition 3.5. -/

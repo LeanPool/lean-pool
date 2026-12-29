@@ -69,7 +69,7 @@ theorem area_lower (C : BodySpace K A) :
 /-- The projection to the underlying subbody is continuous (it is the subtype inclusion). -/
 theorem continuous_body :
     Continuous (BodySpace.body (K := K) (A := A)) :=
-  continuous_subtype_val
+  continuous_subtypeVal
 
 /-- **Closedness of the lower-area condition.** The locus of subbodies with area at least `A` is
 closed in the hyperspace `ConvexSubbody K`, since the area functional is continuous. -/
@@ -134,7 +134,7 @@ theorem continuous_toGeometryConvexBody
     funext C
     exact _root_.ConvexBody.ext rfl
   rw [h]
-  exact continuous_subtype_val.comp continuous_body
+  exact continuous_subtypeVal.comp continuous_body
 
 /-- **Frontier-complement equivalence** on `BodySpace K A`: off the frontier of the limit body,
 membership in the approximating bodies eventually agrees with membership in the limit body. -/

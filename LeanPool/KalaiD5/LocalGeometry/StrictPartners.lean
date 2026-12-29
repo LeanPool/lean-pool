@@ -155,7 +155,7 @@ private theorem three_le_natCard_facets_mem {F : Set E} (hF : PolytopeSet F)
   obtain ⟨Y, hY, hdY, hcard⟩ := hF.exists_vertexFigure_card hu (d := 2) h3
   rw [hcard 2]
   have hYne : Y.Nonempty := by
-    refine nonempty_iff_ne_empty.2 fun h0 ↦ ?_
+    refine ne_empty_iff_nonempty.1 fun h0 ↦ ?_
     rw [h0, vectorSpan_empty, finrank_bot] at hdY
     omega
   have hE := hY.sum_range_neg_one_pow_natCard_rank hYne hdY

@@ -56,7 +56,7 @@ private theorem finrank_facet_eq_three (hX : PolytopeSet X)
     PolytopeSet (R : Set E) ∧ (R : Set E).Nonempty ∧
       finrank ℝ (vectorSpan ℝ (R : Set E)) = 3 := by
   have hne : (R : Set E).Nonempty := by
-    refine Set.nonempty_iff_ne_empty.2 fun h ↦ ?_
+    refine Set.ne_empty_iff_nonempty.1 fun h ↦ ?_
     have := (Face.rank_eq_zero_iff R).2 h
     omega
   have := Face.rank_eq_finrank_vectorSpan_add_one R hne

@@ -353,7 +353,7 @@ instance : DiscreteTopology (principal K) := by
       intro v
       change 0 ∈ U v
       cases v <;> simp [U]
-  exact he ▸ ho.preimage continuous_subtype_val
+  exact he ▸ ho.preimage continuous_subtypeVal
 
 end Adele
 
@@ -363,7 +363,7 @@ open scoped Classical in
 instance : DiscreteTopology (diag (K := K)).range := by
   let f (x : (diag (K := K)).range) : Adele.principal K :=
     ⟨toAdele x, by obtain ⟨_, a, rfl⟩ := x; exact ⟨_, (toAdele_diag a).symm⟩⟩
-  have hc : Continuous f := (continuous_toAdele.comp continuous_subtype_val).subtype_mk _
+  have hc : Continuous f := (continuous_toAdele.comp continuous_subtypeVal).subtype_mk _
   have hi : Function.Injective f :=
     fun _ _ e => Subtype.ext (toAdele_injective (congrArg Subtype.val e))
   apply discreteTopology_of_isOpen_singleton_one

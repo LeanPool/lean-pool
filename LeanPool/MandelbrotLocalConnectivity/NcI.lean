@@ -198,7 +198,7 @@ theorem land {β : ℝ → ℂ} (b1 : ContinuousOn β (Icc 0 1)) (b2 : β 0 ∈ 
       ⟨fun t => if h : t ∈ Ioc (0 : ℝ) 1 then F ⟨t, h⟩ else 0, ?_, fun t ht => ?_, ?_,
         fun t ht => ?_⟩
     · rw [continuousOn_iff_continuous_domRestrict]
-      convert continuous_subtype_val.comp f1 using 1
+      convert continuous_subtypeVal.comp f1 using 1
       funext w; simp [domRestrict]
     · simp only [ht, dite_true]; exact (F _).2
     · simp only [ht₀, dite_true, f2]

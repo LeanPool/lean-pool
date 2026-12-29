@@ -73,7 +73,7 @@ theorem PolytopeSet.twenty_six_le_natCard_isStrictlyAntipodal_of_P0_polar
     (hnp : ∀ (R : Set E) (a : E), ¬ IsPyramid X R a) :
     26 ≤ Nat.card {p : E × E // IsStrictlyAntipodal X p.1 p.2} := by
   have hne : X.Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     rintro rfl
     rw [vectorSpan_empty, finrank_bot] at h4
     omega
@@ -187,7 +187,7 @@ theorem CentralAt.two_hundred_forty_seven_le_faceCount_of_isFullFacet_P0_polar {
     intro K hK
     have h3 := Face.finrank_vectorSpan_of_rank_eq_add_one K (k := 3) hK
     have hKne : (K : Set E).Nonempty := by
-      rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff]; omega
+      rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff]; omega
     have := (K.isFaceOf.polytopeSet hFpoly :
       PolytopeSet (K : Set E)).finrank_vectorSpan_add_one_le_ncard hKne
     omega

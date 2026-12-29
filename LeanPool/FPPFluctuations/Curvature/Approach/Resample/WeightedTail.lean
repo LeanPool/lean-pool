@@ -135,7 +135,7 @@ theorem resample_weighted_max_tail {Ω : Type*} [MeasurableSpace Ω]
     have hd₁ : b * d j ≤ (u j) ^ κ := by rw [huκ]; linarith only [Real.add_one_le_exp (b * d j)]
     have hd₂ : 1 ≤ (u j) ^ κ := by rw [huκ]; exact Real.one_le_exp_iff.mpr hd
     dsimp only [q]
-    rw [← Real.exp_nat_mul, ← Real.exp_add, Real.mul_rpow hs (hu j).le]
+    rw [← Real.exp_natCast_mul, ← Real.exp_add, Real.mul_rpow hs (hu j).le]
     apply Real.exp_le_exp.mpr
     have hh₁ := mul_le_mul_of_nonneg_left hd₂ (by positivity : 0 ≤ (c / 2) * s ^ κ)
     have hh₂ := mul_le_mul_of_nonneg_right hsκ (by positivity : 0 ≤ (c / 2) * (u j) ^ κ)

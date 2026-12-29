@@ -187,7 +187,7 @@ theorem ae_of_isPolar_exception {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] {S : Set (F
       rw [← ENNReal.ofReal_zero]
       exact ENNReal.tendsto_ofReal tendsto_one_div_add_atTop_nhds_zero_nat
     exact le_antisymm (ge_of_tendsto' hlim hle) bot_le
-  have hE : MeasurableSet (Subtype.val ⁻¹' (⋂ k, O k) : Set S) := measurable_subtype_coe hNm
+  have hE : MeasurableSet (Subtype.val ⁻¹' (⋂ k, O k) : Set S) := measurable_subtypeVal hNm
   have hEp : IsPolar p (Subtype.val '' (Subtype.val ⁻¹' (⋂ k, O k) : Set S)) :=
     le_antisymm ((capacity_mono (Set.image_preimage_subset _ _)).trans hN.le) bot_le
   refine ae_iff.2 (measure_mono_null (fun x hx => ?_) (hρ _ hE hEp))

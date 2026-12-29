@@ -409,7 +409,7 @@ private theorem figure_counts (hX : PolytopeSet X) (h4 : finrank ℝ (vectorSpan
     exact this
   have hne : Y.Nonempty := by
     rw [← hYtop]
-    refine nonempty_iff_ne_empty.2 fun h ↦ ?_
+    refine ne_empty_iff_nonempty.1 fun h ↦ ?_
     have := (Face.rank_eq_zero_iff (Ψ top)).2 h
     omega
   refine ⟨hne, ?_, ?_, ?_⟩

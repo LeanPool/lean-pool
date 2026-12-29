@@ -198,7 +198,7 @@ private theorem pair_rotated_connection {X : Setting.{u} 1} {M t δ θ E : ℝ}
   have hmeas : AEMeasurable (fun ω => ⨆ z : K, F ω z) X.P := by
     refine aemeasurable_iSup_of_continuous (fun ω => ?_) hb
       (fun z => ((aemeasurable_passTime x (g z)).sub_const _).sub_const E)
-    have hg' : Continuous (fun z : K => g z) := g.continuous.comp continuous_subtype_val
+    have hg' : Continuous (fun z : K => g z) := g.continuous.comp continuous_subtypeVal
     exact (((continuous_passTime hM ω).comp (continuous_const.prodMk hg')).sub
       ((hg'.sub continuous_const).inner continuous_const)).sub continuous_const
   let Z (ω : X.Ω) := max 0 (⨆ z : K, F ω z)

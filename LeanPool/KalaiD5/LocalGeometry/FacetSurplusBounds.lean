@@ -72,7 +72,7 @@ private theorem exists_vertexSurplus_eq_mul_of_facetSurplus_eq_one (hX : Polytop
 theorem vertexSurplus_le_four_mul_facetSurplus (hX : PolytopeSet X)
     (h4 : finrank ℝ (vectorSpan ℝ X) = 4) (h11 : (extremePoints ℝ X).ncard ≤ 11) :
     vertexSurplus X ≤ 4 * facetSurplus X := by
-  have hne : X.Nonempty := nonempty_iff_ne_empty.2 fun h0 ↦ by
+  have hne : X.Nonempty := ne_empty_iff_nonempty.1 fun h0 ↦ by
     rw [h0, vectorSpan_empty, finrank_bot] at h4
     omega
   have he := hX.facetSurplus_nonneg h4
@@ -102,7 +102,7 @@ theorem vertexSurplus_le_two_mul_facetSurplus_or_typeA (hX : PolytopeSet X)
     vertexSurplus X ≤ 2 * facetSurplus X ∨
       (CombEquiv X (simplexModel 3 ×ˢ simplexModel 1) ∧ vertexSurplus X = 3 ∧
         facetSurplus X = 1) := by
-  have hne : X.Nonempty := nonempty_iff_ne_empty.2 fun h0 ↦ by
+  have hne : X.Nonempty := ne_empty_iff_nonempty.1 fun h0 ↦ by
     rw [h0, vectorSpan_empty, finrank_bot] at h4
     omega
   have he := hX.facetSurplus_nonneg h4

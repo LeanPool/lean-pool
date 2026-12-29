@@ -267,7 +267,7 @@ private theorem summable_interpolated_steps {Ω : Type*} [MeasurableSpace Ω]
     have hExpR : (Real.exp (-(n : ℝ) / 40)) ^ α = r ^ n := by
       rw [Real.rpow_def_of_pos (Real.exp_pos _), Real.log_exp]
       dsimp [r]
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       congr 1
       ring
     have hAα : A ^ α = (4 * C0) ^ α * r ^ n := by
@@ -320,20 +320,14 @@ private theorem summable_interpolated_steps {Ω : Type*} [MeasurableSpace Ω]
 the higher `Lᵖ` norm. The bound holds uniformly for sufficiently small regularization widths. -/
 theorem highLp_difference_log_bound
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
-    (Y : ℝ → Ω → ℝ) (X : Ω → ℝ) (c d C q : ℝ)
-    (hc : 0 < c) (hd : 0 < d) (hq : 2 < q)
-    (hRate : ∀ δ ∈ Set.Ioo 0 d,
-      eLpNorm (fun ω => Y δ ω - X ω) 2 P ≤
+    (Y : ℝ → Ω → ℝ) (X : Ω → ℝ) (c d C q : ℝ) (hc : 0 < c) (hd : 0 < d) (hq : 2 < q)
+    (hRate : ∀ δ ∈ Set.Ioo 0 d, eLpNorm (fun ω => Y δ ω - X ω) 2 P ≤
         ENNReal.ofReal (C * |Real.log (δ / c)| ^ (-(1 : ℝ) / 40)))
-    (hMoment : ∃ M : ℝ, 0 ≤ M ∧ ∀ δ ∈ Set.Ioo 0 d,
-      AEStronglyMeasurable (Y δ) P ∧
+    (hMoment : ∃ M : ℝ, 0 ≤ M ∧ ∀ δ ∈ Set.Ioo 0 d, AEStronglyMeasurable (Y δ) P ∧
       Integrable (fun ω => |Y δ ω| ^ (2 * q)) P ∧
-      ∫ ω, |Y δ ω| ^ (2 * q) ∂P ≤
-        M * (1 + Real.log (1 + |Real.log δ|)) ^ (2 * q))
-    (hconvSeq : TendstoInMeasure P
-      (fun n : ℕ => Y (c * Real.exp (-Real.exp (n : ℝ)))) atTop X) :
-    ∃ Cp : ℝ, 0 ≤ Cp ∧ ∀ δ ∈ Set.Ioo 0 d,
-      eLpNorm (fun ω => Y δ ω - X ω) (ENNReal.ofReal q) P ≤
+      ∫ ω, |Y δ ω| ^ (2 * q) ∂P ≤ M * (1 + Real.log (1 + |Real.log δ|)) ^ (2 * q))
+    (hconvSeq : TendstoInMeasure P (fun n : ℕ => Y (c * Real.exp (-Real.exp (n : ℝ)))) atTop X) :
+    ∃ Cp : ℝ, 0 ≤ Cp ∧ ∀ δ ∈ Set.Ioo 0 d, eLpNorm (fun ω => Y δ ω - X ω) (ENNReal.ofReal q) P ≤
         ENNReal.ofReal (Cp * (1 + Real.log (1 + |Real.log δ|))) := by
   classical
   let δseq : ℕ → ℝ := fun n => c * Real.exp (-Real.exp (n : ℝ))
@@ -342,14 +336,11 @@ theorem highLp_difference_log_bound
     have hexp := Real.tendsto_exp_atTop.comp hn
     have hsmall := Real.tendsto_exp_neg_atTop_nhds_zero.comp hexp
     simpa [δseq] using hsmall.const_mul c
-  obtain ⟨N, hN⟩ := Filter.eventually_atTop.1
-    (hδseq.eventually (Iio_mem_nhds hd))
+  obtain ⟨N, hN⟩ := Filter.eventually_atTop.1 (hδseq.eventually (Iio_mem_nhds hd))
   have hshift : Tendsto (fun n : ℕ => n + N) atTop atTop :=
     tendsto_atTop_mono (fun n => Nat.le_add_right n N) tendsto_id
-  let f : ℕ → Ω → ℝ :=
-    (fun k : ℕ => Y (c * Real.exp (-Real.exp (k : ℝ)))) ∘ (fun n : ℕ => n + N)
-  have hfconv : TendstoInMeasure P f atTop X := by
-    exact hconvSeq.comp hshift
+  let f : ℕ → Ω → ℝ := (fun k : ℕ => Y (c * Real.exp (-Real.exp (k : ℝ)))) ∘ (fun n : ℕ => n + N)
+  have hfconv : TendstoInMeasure P f atTop X := by exact hconvSeq.comp hshift
   obtain ⟨M, hM, hMoment⟩ := hMoment
   let B : ℝ → ℝ := fun δ => 1 + Real.log (1 + |Real.log δ|)
   let D0 : ℝ := 1 + (N : ℝ) + Real.log (2 + |Real.log c|)
@@ -402,8 +393,7 @@ theorem highLp_difference_log_bound
     rw [memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.mpr (by linarith : 0 < q))]
     have hqle : ENNReal.ofReal q ≤ ENNReal.ofReal (2 * q) :=
       ENNReal.ofReal_le_ofReal (by linarith)
-    exact lt_of_le_of_lt
-      ((eLpNorm_le_eLpNorm_of_exponent_le hqle).trans hraw')
+    exact lt_of_le_of_lt ((eLpNorm_le_eLpNorm_of_exponent_le hqle).trans hraw')
       ENNReal.ofReal_lt_top
   let C0 : ℝ := max C 0
   have hC0 : 0 ≤ C0 := by dsimp [C0]; exact le_max_right _ _
@@ -429,21 +419,18 @@ theorem highLp_difference_log_bound
           ENNReal.ofReal (2 * C0 * Real.exp (-((n.succ : ℕ) : ℝ) / 40)) :=
         add_le_add (hL2 n) (hL2 n.succ)
       _ = _ := by
-        exact (ENNReal.ofReal_add
-          (p := 2 * C0 * Real.exp (-(n : ℝ) / 40))
+        exact (ENNReal.ofReal_add (p := 2 * C0 * Real.exp (-(n : ℝ) / 40))
           (q := 2 * C0 * Real.exp (-((n.succ : ℕ) : ℝ) / 40))
           (by positivity) (by positivity)).symm
   have hstep2' (n : ℕ) : eLpNorm (fun ω => f n ω - f n.succ ω) 2 P ≤
       ENNReal.ofReal (4 * C0 * Real.exp (-(n : ℝ) / 40)) := by
     have hmon : Real.exp (-((n.succ : ℕ) : ℝ) / 40) ≤ Real.exp (-(n : ℝ) / 40) := by
       apply Real.exp_le_exp.mpr
-      have hcast : ((n.succ : ℕ) : ℝ) = (n : ℝ) + 1 := by
-        exact_mod_cast Nat.cast_succ n
+      have hcast : ((n.succ : ℕ) : ℝ) = (n : ℝ) + 1 := by exact_mod_cast Nat.cast_succ n
       rw [hcast]
       nlinarith
     have hreal : 2 * C0 * Real.exp (-(n : ℝ) / 40) +
-        2 * C0 * Real.exp (-((n.succ : ℕ) : ℝ) / 40) ≤
-        4 * C0 * Real.exp (-(n : ℝ) / 40) := by
+        2 * C0 * Real.exp (-((n.succ : ℕ) : ℝ) / 40) ≤ 4 * C0 * Real.exp (-(n : ℝ) / 40) := by
       have hmul := mul_le_mul_of_nonneg_left hmon (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hC0)
       nlinarith
     exact (hstep2 n).trans (ENNReal.ofReal_le_ofReal hreal)
@@ -492,9 +479,7 @@ theorem highLp_difference_log_bound
           eLpNorm (f n.succ) (ENNReal.ofReal (2 * q)) P := htriangle
       _ ≤ _ := add_le_add hrawn hraws
       _ ≤ ENNReal.ofReal (K * B (δseq (n + N)) + K * B (δseq (n.succ + N))) := by
-        rw [← ENNReal.ofReal_add
-          (mul_nonneg hK.le (hBpos _))
-          (mul_nonneg hK.le (hBpos _))]
+        rw [← ENNReal.ofReal_add (mul_nonneg hK.le (hBpos _)) (mul_nonneg hK.le (hBpos _))]
       _ ≤ _ := ENNReal.ofReal_le_ofReal hsum
   have hsummable := summable_interpolated_steps P hq hC0 hK hD0 f hstep2' hstepHigh
   have hXq : MemLp X (ENNReal.ofReal q) P :=
@@ -524,8 +509,7 @@ theorem highLp_difference_log_bound
     _ ≤ ENNReal.ofReal (K * B δ) + ENNReal.ofReal DX :=
       add_le_add (hqY δ hδ) (le_of_eq hDXeq.symm)
     _ = ENNReal.ofReal (K * B δ + DX) := by
-      rw [← ENNReal.ofReal_add
-        (mul_nonneg hK.le (le_trans (by norm_num) (hBge δ hδ))) hDX]
+      rw [← ENNReal.ofReal_add (mul_nonneg hK.le (le_trans (by norm_num) (hBge δ hδ))) hDX]
     _ ≤ ENNReal.ofReal ((K + DX) * B δ) := by
       apply ENNReal.ofReal_le_ofReal
       have := hBge δ hδ

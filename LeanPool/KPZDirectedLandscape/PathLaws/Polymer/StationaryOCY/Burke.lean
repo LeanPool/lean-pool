@@ -138,12 +138,12 @@ theorem is_standard_brownian_on_univ_iff_provider {Ω : Type*} [MeasurableSpace 
       have he : nndist ((t j.succ).val : ℝ) ((t j.castSucc).val : ℝ) =
           (t j.succ).val - (t j.castSucc).val := by
         apply NNReal.coe_injective
-        rw [coe_nndist, Real.dist_eq, NNReal.coe_sub hle,
+        rw [coe_nnDist, Real.dist_eq, NNReal.coe_sub hle,
           abs_of_nonneg (sub_nonneg.mpr (show ((t j.castSucc).val : ℝ) ≤ (t j.succ).val from hle))]
       rw [← he]
       exact hX.toIsPreBrownianReal.hasLaw_sub (t j.succ).val (t j.castSucc).val
     · filter_upwards [hX.cont] with ω hω
-      exact hω.comp continuous_subtype_val
+      exact hω.comp continuous_subtypeVal
 
 namespace R
 

@@ -235,7 +235,7 @@ theorem powSave_fresh_detour_probability (F : Measure ℝ≥0) [IsProbabilityMea
     _))).trans ?_
     simpa only [r, Walk.length_darts, Walk.length_append, Nat.add_assoc] using hlen
   calc
-    _ ≤ F (Iic b) ^ D.card := pow_le_pow_right_of_le_one' (prob_le_one : F (Iic b) ≤ 1) hcard
+    _ ≤ F (Iic b) ^ D.card := pow_le_pow_right_of_le_one (prob_le_one : F (Iic b) ≤ 1) hcard
     _ = P {ξ : Config 1 | ∀ d ∈ D, ξ d ≤ b} := (powSave_measure_fresh_bound F P hP D b).symm
     _ ≤ _ := by
       apply measure_mono

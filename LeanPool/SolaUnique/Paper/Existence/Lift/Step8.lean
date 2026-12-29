@@ -87,7 +87,7 @@ private theorem smooth_approx (Ω : TopologicalSpace.Opens (Fin n → ℝ))
       ∃ ψ : ↥(Problem.dirichlet.carrier Ω) →ᵇ ℝ, (∀ x, ψ x = η x) ∧
         ∀ x, |φ x - ψ x| ≤ δ := by
   let K := Subtype.val '' tsupport φ
-  have hK : IsCompact K := φ.hasCompactSupport.isCompact.image continuous_subtype_val
+  have hK : IsCompact K := φ.hasCompactSupport.isCompact.image continuous_subtypeVal
   have hsub : K ⊆ (Ω : Set (Fin n → ℝ)) := by rintro _ ⟨x, -, rfl⟩; exact x.2
   let g : (Fin n → ℝ) → ℝ := fun x => if h : x ∈ Problem.dirichlet.carrier Ω then φ ⟨x,h⟩ else 0
   have hzero (x) (hx : x ∉ K) : g x = 0 := by
@@ -113,7 +113,7 @@ private theorem smooth_approx (Ω : TopologicalSpace.Opens (Fin n → ℝ))
       exact continuousAt_const.congr h.symm
   obtain ⟨η, hη, hc, hs, hd⟩ := M1_exists_smooth_approx Ω.isOpen hK hsub hcont hzero hδ
   obtain ⟨C, hC⟩ := hη.continuous.bounded_above_of_compact_support hc
-  refine ⟨η, hη, hc, hs, ⟨⟨fun x => η x, hη.continuous.comp continuous_subtype_val⟩,
+  refine ⟨η, hη, hc, hs, ⟨⟨fun x => η x, hη.continuous.comp continuous_subtypeVal⟩,
     ⟨C + C, fun x y => (dist_le_norm_add_norm _ _).trans (add_le_add (hC _) (hC _))⟩⟩,
     fun _ => rfl, fun x => ?_⟩
   have h := hd x

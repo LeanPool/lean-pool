@@ -126,7 +126,7 @@ private lemma projected_disk_mem_push {S Y : Set X} {p : ℂ → Y} {g : X ≃�
       rw [kJ] at hw; obtain ⟨z, hz, rfl⟩ := hw
       exact disjoint_left.1 A4 h (by rw [hBq]; exact mem_image_of_mem _ (hqS z hz))) ⟨x, hx, A2⟩
   have h3 : IsClosed (Subtype.val '' (p '' (k '' Metric.closedBall 0 1)) : Set X) :=
-      (((disk_compact k).image hp.continuous).image continuous_subtype_val).isClosed
+      (((disk_compact k).image hp.continuous).image continuous_subtypeVal).isClosed
   have h4 : A ⊆ Subtype.val '' (p '' (k '' Metric.closedBall 0 1)) :=
       by rw [← h1]; exact image_mono (h2.trans (image_mono (disk_sub k)))
   obtain ⟨w, -, rfl⟩ := closure_minimal h4 h3 r1
@@ -291,7 +291,7 @@ theorem rectFact (hS : Annul.Schoenflies) (_ : CovFact) (_ : PlaneUniformization
   have d1 := projected_disk_mem_push hp hYS hYsub g3 kJ hBq hqS
   obtain ⟨Op, hOd⟩ : ∃ Op : Set X, Op = g.symm '' (Subtype.val '' (p '' (k '' Metric.ball 0 1)))
       := ⟨_, rfl⟩
-  have Oo : IsOpen Op := hOd ▸ g.symm.isOpenMap _ (hYo.isOpenMap_subtype_val _ (hpl.isOpenMap _
+  have Oo : IsOpen Op := hOd ▸ g.symm.isOpenMap _ (hYo.isOpenMap_subtypeVal _ (hpl.isOpenMap _
       (disk_open k)))
   have Om : ∀ x ∈ k '' Metric.ball 0 1, g.symm (p x) ∈ Op := fun x hx => hOd ▸ mem_image_of_mem _
       (mem_image_of_mem _ (mem_image_of_mem _ hx))
@@ -314,7 +314,7 @@ theorem rectFact (hS : Annul.Schoenflies) (_ : CovFact) (_ : PlaneUniformization
   have hinj := inj_disk hpl hJ d3
   -- 4. the rectangle
   obtain ⟨Φ, hΦd⟩ : ∃ Φ : Sq → X, Φ = fun z => g.symm (p (Ψ z)) := ⟨_, rfl⟩
-  have Φc : Continuous Φ := hΦd ▸ g.symm.continuous.comp (continuous_subtype_val.comp
+  have Φc : Continuous Φ := hΦd ▸ g.symm.continuous.comp (continuous_subtypeVal.comp
       (hp.continuous.comp Ψc))
   have Φq : ∀ z ∈ Osᶜ, Φ z = q z := fun z hz => by rw [hΦd]; dsimp only; rw [ΨB z hz, hBq,
       g.symm_apply_apply]

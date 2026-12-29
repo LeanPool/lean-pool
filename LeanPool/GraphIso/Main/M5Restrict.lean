@@ -236,7 +236,7 @@ theorem rb_proper_label (hh : IsHint (baseHom G n hinv) W lab) (hT : Transitive 
   refine ⟨u, hu, ?_⟩
   by_cases hemp : lab u = ∅
   · exact absurd (by rw [hvl, hemp, Finset.smul_finset_empty]) hne
-  obtain ⟨a, ha⟩ := Finset.nonempty_iff_ne_empty.2 hemp
+  obtain ⟨a, ha⟩ := Finset.ne_empty_iff_nonempty.1 hemp
   by_cases huniv : lab u = Finset.univ
   · exact absurd (by rw [hvl, huniv, Finset.smul_finset_univ]) hne
   obtain ⟨b, hb⟩ : ∃ b, b ∉ lab u := by

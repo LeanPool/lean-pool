@@ -730,7 +730,7 @@ theorem RunsWithin.m5Case3CJProg_jp (hOc : MeetsContractOn DV Case3.c3Ops X.O) (
         omega
     · change iso (w.denote N) 1 (GensData.denote N gs) (xy.1.denote N) (xy.2.denote N) = ∅
       by_contra hne
-      obtain ⟨g, hg⟩ := Set.nonempty_iff_ne_empty.2 hne
+      obtain ⟨g, hg⟩ := Set.ne_empty_iff_nonempty.1 hne
       obtain ⟨hgG, hσ⟩ := hmove g hg
       exact hlen (c3p_length_eq hVx hVxn hVy hVyn _ hσ)
   -- the colourings

@@ -187,10 +187,10 @@ theorem map_restrict_updateKernel {a b : ℝ} (h : a < b)
     (hW : IsBrownianReal (fun u w => w u) (W : Measure C(ℝ≥0, ℝ)))
     (f : C(ℝ, ℝ)) :
     (updateKernel h W f).map
-        (fun g => g.comp ⟨Subtype.val, continuous_subtype_val⟩) =
+        (fun g => g.comp ⟨Subtype.val, continuous_subtypeVal⟩) =
       (brownianBridgeLaw h (f a) (f b) W : Measure C(Set.Icc a b, ℝ)) := by
   have hr : Measurable (fun g : C(ℝ, ℝ) =>
-      g.comp (⟨Subtype.val, continuous_subtype_val⟩ : C(Set.Icc a b, ℝ))) := by
+      g.comp (⟨Subtype.val, continuous_subtypeVal⟩ : C(Set.Icc a b, ℝ))) := by
     apply ContinuousMap.measurable_iff_eval.mpr
     intro t
     exact ContinuousMap.measurable_eval t.1

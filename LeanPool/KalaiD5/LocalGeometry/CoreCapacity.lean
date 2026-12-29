@@ -130,7 +130,7 @@ omit e he in
 private theorem facet_aux {Y : Set E} (hY : PolytopeSet Y) (G : Face Y) (hG : G.rank = 5) :
     PolytopeSet (G : Set E) ∧ finrank ℝ (vectorSpan ℝ (G : Set E)) = 4 := by
   refine ⟨G.isFaceOf.polytopeSet hY, ?_⟩
-  have hne : (G : Set E).Nonempty := nonempty_iff_ne_empty.2 fun h0 ↦ by
+  have hne : (G : Set E).Nonempty := ne_empty_iff_nonempty.1 fun h0 ↦ by
     have := (Face.rank_eq_zero_iff G).2 h0
     omega
   have := Face.rank_eq_finrank_vectorSpan_add_one G hne

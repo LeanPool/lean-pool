@@ -211,7 +211,7 @@ theorem exists_push :
     fun x hx c hc' h0 h1 s => by
     rw [hR s x hx]
     have c1 : Continuous fun s : unitInterval => (L (s, ⟨x, hx⟩) : X) :=
-      continuous_subtype_val.comp
+      continuous_subtypeVal.comp
         (L.continuous.comp (Continuous.prodMk continuous_id continuous_const))
     exact
       Surf.lift_unique Y.cov (isPreconnected_univ (α := unitInterval)) (g₁ := fun s =>

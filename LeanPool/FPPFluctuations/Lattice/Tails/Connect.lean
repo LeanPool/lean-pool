@@ -497,7 +497,7 @@ private theorem apBlock_discrete_joint {Ω : Type*} [MeasurableSpace Ω] (P : Me
   have hs : ∑ i ∈ I, v i = (J : ℝ) * (∑ i, (q i : ℝ)) - I.card * Real.log K := by
     simp only [v, Finset.sum_sub_distrib, ← Finset.mul_sum, Finset.sum_const, nsmul_eq_mul, hq]
   change Real.exp (-(∑ i ∈ I, v i) / J) ≤ _
-  rw [← Real.exp_log hK₀, ← Real.exp_nat_mul, ← Real.exp_add, hs]
+  rw [← Real.exp_log hK₀, ← Real.exp_natCast_mul, ← Real.exp_add, hs]
   apply Real.exp_le_exp.mpr
   rw [div_le_iff₀ hJ']
   have hJ₁ : 1 ≤ (J : ℝ) := by exact_mod_cast hJ
@@ -624,7 +624,7 @@ theorem exists_measure_aperture_upper_equal_pieces_le
     apply (lt_of_mul_lt_mul_left ?_ (mul_nonneg hG.le (zero_le_one.trans hQ)))
     nlinarith only [hpass, hnorm, hsum', hround, hω]
   · have hDK : 0 < D₂ * K := by positivity
-    rw [← Real.exp_log hDK, ← Real.exp_nat_mul, mul_assoc, ← Real.exp_add, div_one, one_mul]
+    rw [← Real.exp_log hDK, ← Real.exp_natCast_mul, mul_assoc, ← Real.exp_add, div_one, one_mul]
     apply mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr ?_) hD₁.le
     have hm : d * M = |Real.log (D₂ * K)| + 1 := by dsimp [M]; field_simp
     rw [← mul_assoc, hm]

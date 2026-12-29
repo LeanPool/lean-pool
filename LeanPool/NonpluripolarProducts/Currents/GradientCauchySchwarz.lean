@@ -17,7 +17,8 @@ public import LeanPool.NonpluripolarProducts.Foundations.Analysis.Pending.LocalC
 Xia's gradient density and pairing formulas describe a positive semidefinite density
 matrix for a positive current. The Lean lemma below gives a pointwise, real bilinear estimate
 with a parameter `t > 0`. It is related to the pointwise pairing used in
-[Xia's proof of the integrated Cauchy–Schwarz estimate](https://github.com/MingchenXia/foundations-of-pluripotential-theory/blob/5d7f16338ae82d4933193a0cb331365e737824db/chapters/inputs/q08-current-gradients.tex#L92-L99),
+[Xia's proof of the integrated Cauchy–Schwarz
+estimate](https://github.com/MingchenXia/foundations-of-pluripotential-theory/blob/5d7f16338ae82d4933193a0cb331365e737824db/chapters/inputs/q08-current-gradients.tex#L92-L99),
 which combines the pointwise pairing with integral Cauchy–Schwarz for the weighted test.
 
 Let `T` be a positive current of bidimension `(q+1,q+1)` on an open set `U ⊆ ℂⁿ`
@@ -36,7 +37,8 @@ positive current of bidimension `(1,1)`.  In the real coordinates `x_a` of `ℂ�
   of the Hermitian gradient density in Xia. Lean uses the trace of `T`.
   Xia normalizes the matrix with respect to the trace of the bidimension-one current
   `Θ = γ ∧ T`.
-  [Xia's choice of reference measure](https://github.com/MingchenXia/foundations-of-pluripotential-theory/blob/5d7f16338ae82d4933193a0cb331365e737824db/chapters/inputs/q08-current-gradients.tex#L5-L19).
+  [Xia's choice of reference
+  measure](https://github.com/MingchenXia/foundations-of-pluripotential-theory/blob/5d7f16338ae82d4933193a0cb331365e737824db/chapters/inputs/q08-current-gradients.tex#L5-L19).
 * **The Cauchy–Schwarz inequality** in the arithmetic–geometric form
   `2 |L_x(Q(ξ, ζ))| ≤ t L_x(Q(ξ, ξ)) + L_x(Q(ζ, ζ)) / t` for all `t > 0`
   (`ae_two_mul_abs_densityForm_quadForm_le`), from the general
@@ -107,7 +109,7 @@ theorem testForm_sum_smul (a : Fin (n * 2)) (c : Fin (n * 2) → ℝ)
     testForm a (∑ b, c b • ℓ b) = ∑ b, c b • testForm a (ℓ b) := by
   ext w
   rw [ClosedProductCurrents.eq_vec_two w, testForm_apply]
-  simp only [ContinuousAlternatingMap.sum_apply, ContinuousAlternatingMap.smul_apply,
+  simp only [sum_apply, smul_apply,
     testForm_apply, FunLike.coe_sum, Finset.sum_apply,
     FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
   rw [← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib,
@@ -203,7 +205,7 @@ def quadTwoForm (ξ : Fin (n * 2) → ℝ) : RealForm n 2 :=
 theorem quadTwoForm_apply_line (ξ : Fin (n * 2) → ℝ) (v : (ComplexModel n)) :
     quadTwoForm ξ ![v, Complex.I • v] =
       (∑ a, ξ a * coordCLM n a v) ^ 2 + (∑ a, ξ a * coordCLM n a (Complex.I • v)) ^ 2 := by
-  simp only [quadTwoForm, ContinuousAlternatingMap.sum_apply, ContinuousAlternatingMap.smul_apply,
+  simp only [quadTwoForm, sum_apply, smul_apply,
     coeffForm_apply, I_smul_I_smul, map_neg, smul_eq_mul, sq, Finset.sum_mul_sum,
     ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
@@ -212,8 +214,8 @@ theorem quadTwoForm_apply_line (ξ : Fin (n * 2) → ℝ) (v : (ComplexModel n))
 theorem isSemipositiveOneOne_quadTwoForm (ξ : Fin (n * 2) → ℝ) :
     IsSemipositiveOneOne (quadTwoForm ξ) := by
   refine ⟨fun u v => ?_, fun v => ?_⟩
-  · simp only [quadTwoForm, ContinuousAlternatingMap.sum_apply,
-      ContinuousAlternatingMap.smul_apply, isOneOne_coeffForm _ _ u v]
+  · simp only [quadTwoForm, sum_apply,
+      smul_apply, isOneOne_coeffForm _ _ u v]
   · change 0 ≤ quadTwoForm ξ ![v, Complex.I • v]
     rw [quadTwoForm_apply_line]
     positivity

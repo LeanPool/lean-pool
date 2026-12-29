@@ -42,7 +42,7 @@ theorem map_bridge_add_chord (T : ℝ≥0) (hT : (0 : ℝ) < T)
   funext w
   ext u
   simp only [Function.comp_apply, pinChord, brownianBridgePath,
-    ContinuousMap.add_apply, ContinuousMap.coe_mk]
+    add_apply, ContinuousMap.coe_mk]
   ring
 theorem map_ordered_transport {n : ℕ} (T : ℝ≥0) (hT : (0 : ℝ) < T)
     (x y x' y' : Fin n → ℝ) (hy : StrictMono y) (hy' : StrictMono y')
@@ -78,7 +78,7 @@ theorem map_ordered_add_chord {n : ℕ} (T : ℝ≥0) (hT : (0 : ℝ) < T)
   apply map_ordered_transport T hT
   · fun_prop
   · intro X
-    simp only [ContinuousMap.add_apply, StrictMono, add_lt_add_iff_right]
+    simp only [add_apply, StrictMono, add_lt_add_iff_right]
   · rw [Measure.pi_map_pi (fun _ => (by fun_prop :
       Measurable (fun p : BridgePath T => p + pinChord T a b)).aemeasurable)]
     simp only [map_bridge_add_chord]
@@ -242,7 +242,7 @@ private theorem coalesced_projected_upper {n : ℕ} (T : ℝ≥0) (hT : (0 : ℝ
     congr 1
     funext X
     ext u
-    simp only [Function.comp_apply, S, pinChord, ContinuousMap.add_apply,
+    simp only [Function.comp_apply, S, pinChord, add_apply,
       ContinuousMap.const_apply, ContinuousMap.coe_mk]
     ring
   have hfirst (j : ℕ) : (Q j).map Prod.fst = (Q 0).map Prod.fst := by
@@ -278,8 +278,8 @@ private theorem map_bridge_neg (T : ℝ≥0) (hT : (0 : ℝ) < T) (x y : ℝ) :
   congr 1
   funext p
   ext u
-  simp only [Function.comp_apply, N, pinChord, ContinuousMap.neg_apply,
-    ContinuousMap.add_apply, ContinuousMap.coe_mk]
+  simp only [Function.comp_apply, N, pinChord, neg_apply,
+    add_apply, ContinuousMap.coe_mk]
   ring
 private theorem strictMono_neg_rev {n : ℕ} (x : Fin n → ℝ) (hx : StrictMono x) :
     StrictMono (fun i : Fin n => -x i.rev) :=
@@ -295,7 +295,7 @@ private theorem map_ordered_reflect {n : ℕ} (T : ℝ≥0) (hT : (0 : ℝ) < T)
     constructor
     · intro h u i j hij
       have hh := h u (Fin.rev_lt_rev.mpr hij)
-      simpa only [ContinuousMap.neg_apply, Fin.rev_rev, neg_lt_neg_iff] using hh
+      simpa only [neg_apply, Fin.rev_rev, neg_lt_neg_iff] using hh
     · intro h u
       exact strictMono_neg_rev (fun i => X i u) (h u)
   · -- Reverse the finite product indices, then push each factor through negation.
@@ -420,8 +420,8 @@ private theorem coalesced_projected_lower {n : ℕ} (T : ℝ≥0) (hT : (0 : ℝ
           (fun X => -X (Fin.last r.rev.val)) := by
       funext X
       ext u
-      simp only [Function.comp_apply, N, pinChord, a, b, Fin.rev_rev, ContinuousMap.neg_apply,
-        ContinuousMap.add_apply, ContinuousMap.coe_mk]
+      simp only [Function.comp_apply, N, pinChord, a, b, Fin.rev_rev, neg_apply,
+        add_apply, ContinuousMap.coe_mk]
       ring
     rw [he, ← Measure.map_map (by fun_prop) (by fun_prop)]
     have hsym := congrArg ProbabilityMeasure.toMeasure (coalesced_neg_top_eq_bottom T hT B hB)
@@ -435,7 +435,7 @@ private theorem coalesced_projected_lower {n : ℕ} (T : ℝ≥0) (hT : (0 : ℝ
     rw [ProbabilityMeasure.toMeasure_map, Measure.map_apply hJ hclosed.measurableSet]
     have he : J ⁻¹' {z | ∀ u, z.2 u ≤ z.1 u} = {z | ∀ u, z.1 u ≤ z.2 u} := by
       ext z
-      simp only [mem_preimage, mem_ofPred_eq, J, N, ContinuousMap.neg_apply, neg_le_neg_iff]
+      simp only [mem_preimage, mem_ofPred_eq, J, N, neg_apply, neg_le_neg_iff]
     rwa [he]
 theorem tendsto_dvCoalescedBridge (n : ℕ) (T : ℝ≥0) (hT : (0 : ℝ) < T) :
     Tendsto (spacedBridge T hT) (Filter.comap Subtype.val (𝓝[>] (0 : ℝ)))
@@ -495,7 +495,7 @@ private theorem dv_centered_eval_le {n k : ℕ} (T : ℝ≥0) (hT : (0 : ℝ) < 
   have he : Measurable (fun X : Fin (k + 1) → BridgePath T => σ * X i u) :=
     measurable_const.mul ((ContinuousMap.measurable_eval u).comp (measurable_pi_apply i))
   rw [ProbabilityMeasure.toMeasure_map, lintegral_map hf he]
-  simpa only [F, ContinuousMap.add_apply, add_sub_cancel_right] using h
+  simpa only [F, add_apply, add_sub_cancel_right] using h
 private theorem dv_centered_eval_upper {n : ℕ} (r : Fin (n + 1)) (L : ℝ≥0) (hL : (0 : ℝ) < L) (a b :
   Fin (n + 1) → ℝ)
     (ha : StrictMono a) (hb : StrictMono b) (t : Icc (0 : ℝ) (L : ℝ))

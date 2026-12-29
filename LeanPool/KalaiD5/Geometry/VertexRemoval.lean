@@ -148,7 +148,7 @@ private theorem affineSpan_eq_of_vectorSpan_eq {C S : Set E} (hSC : S ⊆ C) (hn
 /-- A set whose vector span has positive dimension is nonempty. -/
 private theorem nonempty_of_finrank_vectorSpan_ne_zero {S : Set E}
     (h : Module.finrank ℝ (vectorSpan ℝ S) ≠ 0) : S.Nonempty := by
-  rw [nonempty_iff_ne_empty]
+  rw [← ne_empty_iff_nonempty]
   rintro rfl
   rw [vectorSpan_empty, finrank_bot] at h
   exact h rfl

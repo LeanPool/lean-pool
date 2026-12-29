@@ -361,7 +361,7 @@ theorem comparison_short_tail : ∃ c d : ℝ, 0 < c ∧ 0 < d ∧
   have hmap := map_legalObservationLaw j l x μ hlegal
   have hprob : IsProbabilityMeasure (ν.map Subtype.val) := by rw [hmap]; infer_instance
   let : IsProbabilityMeasure ν := Measure.isProbabilityMeasure_of_map
-    measurable_subtype_coe.aemeasurable
+    measurable_subtypeVal.aemeasurable
   let toActual (L : LineEnsemble) (p : Fin j) := restrictedRow x p.val L
   have hactual : Measurable toActual := Measurable.of_eval fun p => measurable_restrictedRow x p.val
   have hproj : Measurable projectTop := Measurable.of_eval fun _ => measurable_pi_apply _
@@ -410,9 +410,9 @@ theorem comparison_short_tail : ∃ c d : ℝ, 0 < c ∧ 0 < d ∧
   -- Charge exceptional grids at mass one and integrate the conditional tail.
   have hbnd := bind_bad_le ν K (measurable_conditionalLaw x hx hl δ)
     (conditional_mass_one hx hl) (hE.preimage hproj)
-    (hbad.preimage measurable_subtype_coe).compl hcond
+    (hbad.preimage measurable_subtypeVal).compl hcond
   rw [show Gᶜ = Subtype.val ⁻¹' bad by simp [G],
-    ← Measure.map_apply measurable_subtype_coe hbad, hmap] at hbnd
+    ← Measure.map_apply measurable_subtypeVal hbad, hmap] at hbnd
   change B (projectTop ⁻¹' E) ≤ _ at hbnd
   have hreal := ENNReal.toReal_mono (by finiteness) hbnd
   rwa [ENNReal.toReal_add (measure_ne_top _ _) ENNReal.ofReal_ne_top,

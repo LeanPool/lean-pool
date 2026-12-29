@@ -29,7 +29,7 @@ theorem continuous_selectorFlow_parameter :
   have hpos : Continuous (fun z : ℝ≥0 × P × SelectorState => z.2.2.1) := by fun_prop
   have hb : Continuous (fun z : ℝ≥0 × P × SelectorState => z.2.2.2) := by fun_prop
   have hv : Continuous (fun z : ℝ≥0 × P × SelectorState => z.2.2.2.1 z.1) :=
-    continuous_eval.comp ((continuous_subtype_val.comp hb).prodMk continuous_fst)
+    continuous_eval.comp ((continuous_subtypeVal.comp hb).prodMk continuous_fst)
   exact
     (hpos.add
           ((AddCircle.continuous_mk' 1).comp
@@ -77,7 +77,7 @@ theorem continuous_jointDisplacement :
   intro j _
   exact
     (continuous_eval.comp
-          ((continuous_subtype_val.comp ((continuous_apply (i, j)).comp hb)).prodMk hi)).smul
+          ((continuous_subtypeVal.comp ((continuous_apply (i, j)).comp hb)).prodMk hi)).smul
       continuous_const
 
 include hg hw in

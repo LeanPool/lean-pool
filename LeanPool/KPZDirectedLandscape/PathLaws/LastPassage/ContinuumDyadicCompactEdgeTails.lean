@@ -117,7 +117,7 @@ theorem dyadic_compact_coordinate_tails
       exact mul_le_mul ((le_max_left _ _).trans (le_max_left _ _)) (Real.exp_le_exp.mpr
         (mul_le_mul_of_nonneg_right (neg_le_neg hDle) (sq_nonneg m)))
         (Real.exp_pos _).le hC.le
-    simpa [dyadicStationary, ContinuousMap.add_apply, ContinuousMap.coe_mk] using hs.trans hcoef
+    simpa [dyadicStationary, add_apply, ContinuousMap.coe_mk] using hs.trans hcoef
   · intro I J x y b ε m hb hε hm hx hy hI hJ τ hcut
     by_cases hτ : τ = 0
     · -- At zero time distance, both slab endpoints agree and the event is empty.

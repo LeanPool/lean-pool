@@ -129,7 +129,7 @@ lemma cir_fin (I : R.Isl o) : Finite ((𝐘).rim.Cir I) := (Geo.Cir.card (Y := �
 
 include hmp in
 lemma st_meas : Measurable (𝐒).st := by
-  have h1 := at_meas o Z hmp (f := fun ℓ => Z.a ℓ) (Z.meas_a.comp measurable_subtype_coe)
+  have h1 := at_meas o Z hmp (f := fun ℓ => Z.a ℓ) (Z.meas_a.comp measurable_subtypeVal)
   convert h1 using 1
   funext ℓ; exact congrArg (gm o Z pos ℓ) (Z.c_zero ℓ.1 ℓ.1.2)
 

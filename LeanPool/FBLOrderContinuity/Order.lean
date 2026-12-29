@@ -710,7 +710,7 @@ def restrictOperator (T : F →L[ℝ] E) (M : Submodule ℝ F) (N : Submodule �
   toFun x := ⟨T x, h x⟩
   map_add' x y := Subtype.ext (map_add T (x : F) (y : F))
   map_smul' r x := Subtype.ext (map_smul T r (x : F))
-  cont := (T.continuous.comp continuous_subtype_val).subtype_mk h
+  cont := (T.continuous.comp continuous_subtypeVal).subtype_mk h
 
 /-- A countable set can be closed under a countable family of finitary operations. -/
 private theorem countable_finitary_hull {X : Type*} {I : ℕ → Type*}
@@ -1146,7 +1146,7 @@ theorem separable_reduction [CompleteSpace E] [CompleteSpace F]
   let : CompleteSpace N := hN.1.isComplete.completeSpace_coe
   have hTN (x : M) : T x ∈ N := by
     have hc : IsClosed {x : M | T x ∈ N} :=
-      hN.1.preimage (T.continuous.comp continuous_subtype_val)
+      hN.1.preimage (T.continuous.comp continuous_subtypeVal)
     exact hc.closure_subset_iff.mpr (fun y hy => hBN (Or.inr ⟨y, hy, rfl⟩)) (hDd x)
   obtain ⟨gN, hgN⟩ := hBg N hN (fun x hx => hBN (Or.inl hx))
   refine ⟨M, N, hTN, hM, hN, hMs, hNs, hMtop, ?_⟩
@@ -1354,7 +1354,7 @@ theorem finite_dimensional_escape [CompleteSpace E] (u : ℕ → E)
     let := hM
     let K : Set E := Subtype.val '' Metric.closedBall (0 : M) (C + ε / 2)
     have hK : IsCompact K := (isCompact_closedBall (0 : M) (C + ε / 2)).image
-      continuous_subtype_val
+      continuous_subtypeVal
     obtain ⟨s, hs, hcover⟩ := Metric.totallyBounded_iff.mp hK.totallyBounded
       (ε / 2) (by positivity)
     refine ⟨s, hs, ?_⟩
@@ -1624,7 +1624,7 @@ theorem compactSupport_continuous {K : Set E} (hK : IsCompact K) :
           dist_zero_right] using φ.2
       exact_mod_cast h)
   · intro x
-    exact (WeakDual.eval_continuous x).comp continuous_subtype_val
+    exact (WeakDual.eval_continuous x).comp continuous_subtypeVal
 
 private theorem compactSupport_le {K : Set E} (hK : IsCompact K)
     (φ : Dual E) {x : E} (hx : x ∈ K) : |φ x| ≤ compactSupport K φ :=

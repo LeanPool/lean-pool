@@ -150,7 +150,7 @@ theorem ApexChoice.exists_isAntipodal {P : Set E} (hP : PolytopeSet P) (hc : Cen
   have hσrank : ∀ C, (σ C).rank = C.rank := fun C ↦ Face.rank_eq_of_coe_eq_neg rfl
   have hfix : ∀ C ∈ {C : Face P | C.rank = 3}, σ C ≠ C := by
     intro C (hC : C.rank = 3) h
-    obtain ⟨x, hx⟩ : (C : Set E).Nonempty := nonempty_iff_ne_empty.2 fun h' ↦ by
+    obtain ⟨x, hx⟩ : (C : Set E).Nonempty := ne_empty_iff_nonempty.1 fun h' ↦ by
       rw [(Face.rank_eq_zero_iff C).2 h'] at hC
       omega
     have hx' : -x ∈ (C : Set E) := by

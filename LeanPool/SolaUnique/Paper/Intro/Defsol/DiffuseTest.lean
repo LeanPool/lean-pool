@@ -187,7 +187,7 @@ theorem defsol.diffuse_test {n : ℕ} (P : Problem) (Ω : Opens (Fin n → ℝ))
         exact ⟨x.property, hx⟩) hq)
   have hBInt : MeasureTheory.Integrable (fun x : ↥(P.carrier Ω) => wB x) μd.totalVariation :=
     (integrable_const ((eLpNorm w.value ⊤ m).toReal)).mono'
-      (hwBm.comp measurable_subtype_coe).aestronglyMeasurable
+      (hwBm.comp measurable_subtypeVal).aestronglyMeasurable
       (Eventually.of_forall fun x => by simpa [Real.norm_eq_abs] using hwBb x)
   have hFInt : μd.Integrable (fun x => F x) := by
     change MeasureTheory.Integrable (fun x : ↥(P.carrier Ω) => F x) μd.variation

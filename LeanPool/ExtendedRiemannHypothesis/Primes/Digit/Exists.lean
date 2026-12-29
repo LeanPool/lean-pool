@@ -65,7 +65,7 @@ private lemma approx_int (x : K) :
   apply widthLE_of_coordK
   intro i
   have he : (RingOfIntegers.basis K).repr y i = round (f i) := congrFun hy i
-  rw [map_sub, Finsupp.sub_apply, RingOfIntegers.coe_eq_algebraMap, integralBasis_repr_apply,
+  rw [map_sub, sub_apply, RingOfIntegers.coe_eq_algebraMap, integralBasis_repr_apply,
     he, algebraMap_int_eq, eq_intCast, Rat.cast_sub, Rat.cast_intCast, Real.exp_zero]
   exact (abs_sub_round (f i)).trans (by norm_num)
 

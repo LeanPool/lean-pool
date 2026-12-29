@@ -610,11 +610,10 @@ private theorem fold_sol_tan_finish (negSign useSq : Bool) (uc0 : OxI.QR)
       x, he8_clean x, h_e9]; simp
 
 theorem fold_mkSolTanNodes (negSign useSq : Bool) (uc0 : OxI.QR) (uy : Fin 6 → OxI.QR)
-    (remQ s0 s1 s2 s3 : OxI.QR) :
-    ∃ ff fs, FoldI evalLpFunI (mkSolTanNodes negSign useSq uc0 uy remQ s0 s1 s2 s3) [] =
-      some (ff :: fs) ∧
-      (∀ x, ff x = solTanTarget negSign useSq (qrToQ uc0 : ℝ) (fun i => (qrToQ (uy i) : ℝ)) (qrToQ
-        remQ : ℝ) x) := by
+    (remQ s0 s1 s2 s3 : OxI.QR) : ∃ ff fs, FoldI evalLpFunI
+    (mkSolTanNodes negSign useSq uc0 uy remQ s0 s1 s2 s3) [] = some (ff :: fs) ∧ (∀ x, ff x =
+    solTanTarget negSign useSq (qrToQ uc0 : ℝ) (fun i => (qrToQ (uy i) : ℝ)) (qrToQ remQ : ℝ) x)
+    := by
   obtain ⟨acc0, hf0, hl0, hinv0⟩ := fold_lpPreludeNodes
   set fU0 : (Fin 6 → ℝ) → ℝ := fun _ => (qrToQ uc0 : ℝ)
   have hfU0 : FoldI evalLpFunI [mkc uc0] acc0 = some (fU0 :: acc0) := rfl
@@ -659,8 +658,7 @@ theorem fold_mkSolTanNodes (negSign useSq : Bool) (uc0 : OxI.QR) (uy : Fin 6 →
   set a3_1 : (Fin 6 → ℝ) → ℝ := fun x => a3_0 x - x 5 * x 5
   set mA := [a3_1, a3_0, a2_1, a2_0, a1_1, a1_0]
   have hfA : FoldI evalLpFunI [mk2 2 7 8, mk2 3 b1 9, mk2 2 6 8, mk2 3 (b1+2) 10, mk2 2 6 7, mk2 3
-    (b1+4) 11] accCS =
-      some (mA ++ accCS) := by
+    (b1+4) 11] accCS = some (mA ++ accCS) := by
     have h24 : 24 ≤ accCS.length := hinvCS.hlen
     have gx : ∀ m (j : Fin 6) (k : Nat), k = 6 + j.val → idxGetG (m ++ accCS) k = some (fun x => x j
       * x j) := fun m j k hk => by
@@ -702,8 +700,7 @@ theorem fold_mkSolTanNodes (negSign useSq : Bool) (uc0 : OxI.QR) (uy : Fin 6 →
     a2_0, a1_1, a1_0].length from by simp [hlCS_eq, b1]]
     exact get_head_lp a3_1 _ accCS
   obtain ⟨fDel, mDel, hfDel, hlDel, hfDel_eq⟩ := fold_deltaFromABlock 6 7 8 (b1+1) (b1+3) (b1+5)
-    accA
-    (fun x => x 0 * x 0) (fun x => x 1 * x 1) (fun x => x 2 * x 2) a1_1 a2_1 a3_1 hinvA
+    accA (fun x => x 0 * x 0) (fun x => x 1 * x 1) (fun x => x 2 * x 2) a1_1 a2_1 a3_1 hinvA
     (hinvA.hx 0) (by have := hinvA.hlen; omega) (hinvA.hx 1) (by have := hinvA.hlen; omega)
     (hinvA.hx 2) (by have := hinvA.hlen; omega) hga1 (by omega) hga2 (by omega) hga3 (by omega)
   rw [hlA] at hfDel
@@ -729,11 +726,9 @@ theorem fold_mkSolTanNodes (negSign useSq : Bool) (uc0 : OxI.QR) (uy : Fin 6 →
     simp only [h_e8, h_e7, h_e6, h_e5, h_e4, h_e3, h_e2, h_e1, h_e0, a1_1, a1_0, a2_1, a2_0, a3_1,
       a3_0]
   set mEA := [e9, e8, e7, e6, e5, e4, e3, e2, e1, e0]
-  have hfEA : FoldI evalLpFunI
-      [mk2 4 1 2, mk2 4 0 b3, mk2 4 (b3+1) 14, mk2 4 0 (b1+1), mk2 4 1 (b1+3),
-       mk2 2 (b3+3) (b3+4), mk2 4 2 (b1+5), mk2 2 (b3+5) (b3+6), mk2 2 (b3+2) (b3+7), mkc remQ] accD
-         =
-      some (mEA ++ accD) := by
+  have hfEA : FoldI evalLpFunI [mk2 4 1 2, mk2 4 0 b3, mk2 4 (b3+1) 14, mk2 4 0 (b1+1), mk2 4 1
+      (b1+3), mk2 2 (b3+3) (b3+4), mk2 4 2 (b1+5), mk2 2 (b3+5) (b3+6), mk2 2 (b3+2) (b3+7), mkc
+      remQ] accD = some (mEA ++ accD) := by
     have h24 : 24 ≤ accD.length := hinvD.hlen
     have gy : ∀ m (j : Fin 6) (k : Nat), k = j.val → idxGetG (m ++ accD) k = some (fun x => x j) :=
       fun m j k hk => by
@@ -801,13 +796,12 @@ theorem fold_mkSolTanNodes (negSign useSq : Bool) (uc0 : OxI.QR) (uy : Fin 6 →
     rw [show b3 + 9 = accD.length + [e8, e7, e6, e5, e4, e3, e2, e1, e0].length from by simp [hlD,
       b3]]
     exact get_head_lp e9 _ accD
-  have hpreE : FoldI evalLpFunI
-      (lpPreludeNodes ++ [mkc uc0] ++ appendAffineTerms uy 0 24 25 ++ cosSinPolyBlock uIdx b ++
-       [mk2 2 7 8, mk2 3 b1 9, mk2 2 6 8, mk2 3 (b1+2) 10, mk2 2 6 7, mk2 3 (b1+4) 11] ++
-       deltaFromABlock 6 7 8 (b1+1) (b1+3) (b1+5) (b1+6) ++
-       [mk2 4 1 2, mk2 4 0 b3, mk2 4 (b3+1) 14, mk2 4 0 (b1+1), mk2 4 1 (b1+3),
-        mk2 2 (b3+3) (b3+4), mk2 4 2 (b1+5), mk2 2 (b3+5) (b3+6), mk2 2 (b3+2) (b3+7), mkc remQ]) []
-          = some accE := by
+  have hpreE : FoldI evalLpFunI (lpPreludeNodes ++ [mkc uc0] ++ appendAffineTerms uy 0 24 25 ++
+      cosSinPolyBlock uIdx b ++
+      [mk2 2 7 8, mk2 3 b1 9, mk2 2 6 8, mk2 3 (b1+2) 10, mk2 2 6 7, mk2 3 (b1+4) 11] ++
+      deltaFromABlock 6 7 8 (b1+1) (b1+3) (b1+5) (b1+6) ++ [mk2 4 1 2, mk2 4 0 b3, mk2 4 (b3+1)
+      14, mk2 4 0 (b1+1), mk2 4 1 (b1+3), mk2 2 (b3+3) (b3+4), mk2 4 2 (b1+5), mk2 2 (b3+5)
+      (b3+6), mk2 2 (b3+2) (b3+7), mkc remQ]) [] = some accE := by
     have hall := fold_append_chain (fold_append_chain (fold_append_chain (fold_append_chain
       (fold_append_chain (fold_append_chain hf0 hfU0) hfUAff) hfCS) hfA) hfDel) hfEA
     simp only [List.append_assoc] at hall ⊢; exact hall

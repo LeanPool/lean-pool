@@ -745,7 +745,7 @@ theorem mamikon_integral (K : ConvexBody Point) (a b : ℝ) (hab : a < b) (hba :
       fin_cases i
       · exact Real.Angle.continuous_cos
       · exact Real.Angle.continuous_sin
-    exact (h.comp (Real.Angle.continuous_coe.comp continuous_subtype_val)).congr
+    exact (h.comp (Real.Angle.continuous_coe.comp continuous_subtypeVal)).congr
       fun t ↦ (hU i t).symm
   have hTc : ∀ i, Continuous (T i).toFun := by
     intro i
@@ -753,7 +753,7 @@ theorem mamikon_integral (K : ConvexBody Point) (a b : ℝ) (hab : a < b) (hba :
       fin_cases i
       · exact Real.Angle.continuous_sin.neg
       · exact Real.Angle.continuous_cos
-    exact (h.comp (Real.Angle.continuous_coe.comp continuous_subtype_val)).congr
+    exact (h.comp (Real.Angle.continuous_coe.comp continuous_subtypeVal)).congr
       fun t ↦ (hT i t).symm
   choose D hD hDm using fun i : Fin 2 ↦
     intervalStieltjes_linear_combination a b (Z i) (W i) 1 (-1)
@@ -4374,7 +4374,7 @@ private theorem gerver_literal_standard_position
       (-paperGerverPath (r.val * (Real.pi / 2))),
     ⟨gerver_literal_connected, hGcomp.isClosed, ?_, ⟨0, ?_⟩, ?_, ?_, ?_, ?_⟩,
     fun r => -(r.val * (Real.pi / 2)),
-    (continuous_subtype_val.mul continuous_const).neg,
+    (continuous_subtypeVal.mul continuous_const).neg,
     by simp, by simp, ?_⟩,
     hTpos, le_rfl, hsv1, hsv1⟩
   · exact hmotioncont
@@ -4493,8 +4493,8 @@ theorem gerver_capSupport_identification :
     have hpair : Continuous fun r : unitInterval =>
         ((((-(r.val * (Real.pi / 2))) : ℝ) : Real.Angle),
           -paperGerverPath (r.val * (Real.pi / 2))) :=
-      (Real.Angle.continuous_coe.comp (continuous_subtype_val.mul continuous_const).neg).prodMk
-        ((hpathcont.comp (continuous_subtype_val.mul continuous_const)).neg)
+      (Real.Angle.continuous_coe.comp (continuous_subtypeVal.mul continuous_const).neg).prodMk
+        ((hpathcont.comp (continuous_subtypeVal.mul continuous_const)).neg)
     have heq : (fun r : unitInterval =>
           rotateTranslate ((-(r.val * (Real.pi / 2)) : ℝ) : Real.Angle)
             (-paperGerverPath (r.val * (Real.pi / 2)))) =

@@ -306,7 +306,7 @@ theorem CentralAt.natCard_edges_eq_add_mixed_of_isFullFacet {Q : Set E} (hQ : Po
     rw [subset_inter_iff]
     refine ⟨fun ⟨⟨⟨hKG, hK2⟩, _⟩, hKF⟩ ↦ ⟨⟨hKF, hKG⟩, hK2⟩,
       fun ⟨⟨hKF, hKG⟩, hK2⟩ ↦ ⟨⟨⟨hKG, hK2⟩, fun hKF' ↦ ?_⟩, hKF⟩⟩
-    obtain ⟨z, hz⟩ := nonempty_iff_ne_empty.2 fun h ↦ by
+    obtain ⟨z, hz⟩ := ne_empty_iff_nonempty.1 fun h ↦ by
       rw [(Face.rank_eq_zero_iff K).2 h] at hK2
       exact absurd hK2 (by norm_num)
     exact hFn (-z) (hKF hz) (by rw [neg_neg]; exact hKF' hz)

@@ -85,7 +85,7 @@ theorem map_physicalBridge_eq_normalized (L : ℝ≥0) (hL : 0 < L) (a x y : ℝ
   have hs : 0 < s := Real.sqrt_pos.2 (by exact_mod_cast hL)
   let F : C(Set.Icc (0 : ℝ) 1, ℝ) → C(Set.Icc (0 : ℝ) 1, ℝ) :=
     fun p => ContinuousMap.const _ x + (y - x) •
-      (⟨fun u => (u : ℝ), continuous_subtype_val⟩ : C(Set.Icc (0 : ℝ) 1, ℝ)) + s • p
+      (⟨fun u => (u : ℝ), continuous_subtypeVal⟩ : C(Set.Icc (0 : ℝ) 1, ℝ)) + s • p
   have hF : Measurable F := by
     apply Continuous.measurable
     dsimp [F]
@@ -253,7 +253,7 @@ theorem tendsto_physicalBridge_avoiding_expectation {n : ℕ}
   -- Continuity of the square root converts convergence of positive lengths.
   have hs : Filter.Tendsto (fun k => Real.sqrt (Ls k).1) Filter.atTop
       (nhds (Real.sqrt L.1)) :=
-    Real.continuous_sqrt.continuousAt.tendsto.comp (continuous_subtype_val.continuousAt.tendsto.comp
+    Real.continuous_sqrt.continuousAt.tendsto.comp (continuous_subtypeVal.continuousAt.tendsto.comp
       hL)
   have hspos : 0 < Real.sqrt (L.1 : ℝ) := Real.sqrt_pos.2 (by exact_mod_cast L.2)
   have hm := (tendsto_normalizedBridge_avoiding_numerator x y barrier (Real.sqrt L.1)

@@ -83,7 +83,7 @@ theorem feynmanKac_time_integrable_provider {ι : Type*} [Fintype ι]
       (occupationTimeMeasure q) := by
   -- Continuous translated paths on the compact time carrier are integrable.
   have hpath : Continuous (fun u : Iic q => brownianVectorEval u.1 w) :=
-    continuous_brownianVectorEval.comp (continuous_subtype_val.prodMk continuous_const)
+    continuous_brownianVectorEval.comp (continuous_subtypeVal.prodMk continuous_const)
   have hm : AEStronglyMeasurable
       (fun u : Iic q => D.potential (x + brownianVectorEval u.1 w))
       (occupationTimeMeasure q) :=
@@ -128,7 +128,7 @@ private theorem measurable_feynmanKacWeight {ι : Type*} [Fintype ι]
   -- Joint continuity of path evaluations makes the running integral measurable.
   have he : Continuous (fun p : (ι → C(ℝ≥0, ℝ)) × Iic q =>
       brownianVectorEval p.2.1 p.1) :=
-    continuous_vector_eval.comp ((continuous_subtype_val.comp continuous_snd).prodMk
+    continuous_vector_eval.comp ((continuous_subtypeVal.comp continuous_snd).prodMk
       continuous_fst)
   have hi : StronglyMeasurable (fun w : ι → C(ℝ≥0, ℝ) =>
       ∫ u : Iic q, D.potential (x + brownianVectorEval u.1 w) ∂occupationTimeMeasure q) :=

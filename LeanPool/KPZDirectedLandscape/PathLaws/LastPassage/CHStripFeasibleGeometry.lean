@@ -205,8 +205,8 @@ def cellCover (T : ℝ) : Bool → Set (Interval T)
 /-- The closed-cover cells for the two pieces of Corwin–Hammond Lemma 5.10 are closed. -/
 theorem closed_cover (T : ℝ) (b : Bool) : IsClosed (cellCover T b) := by
   cases b
-  · exact isClosed_le continuous_subtype_val continuous_const
-  · exact isClosed_le continuous_const continuous_subtype_val
+  · exact isClosed_le continuous_subtypeVal continuous_const
+  · exact isClosed_le continuous_const continuous_subtypeVal
 
 /-- The two cells in Corwin–Hammond Lemma 5.10 cover the physical interval. -/
 theorem union_cover (T : ℝ) : ⋃ b, cellCover T b = univ := by
@@ -269,9 +269,9 @@ theorem measurable_glue (T : ℝ) (hT : 1 ≤ T) : Measurable (glue T hT) := by
   intro b
   cases b
   · exact (ContinuousMap.continuous_precomp (leftMap T)).measurable.comp
-      (measurable_fst.comp measurable_subtype_coe)
+      (measurable_fst.comp measurable_subtypeVal)
   · exact (ContinuousMap.continuous_precomp (rightMap T)).measurable.comp
-      (measurable_snd.comp measurable_subtype_coe)
+      (measurable_snd.comp measurable_subtypeVal)
 
 
 /-- The glued residual recovers either physical piece, as in Corwin–Hammond

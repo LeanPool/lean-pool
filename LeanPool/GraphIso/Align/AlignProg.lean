@@ -109,7 +109,7 @@ theorem denote_baseD (hG : IsInvariant G (baseSet n N)) {g : PermData} (hg : g.V
     (hgG : PermData.denote N g ∈ G) :
     PermData.denote (N - n) (baseD n N g) = baseHom G n hG ⟨_, hgG⟩ := by
   ext j
-  rw [PermData.val_denote_apply (baseD_valid hG hg hgG), baseD, al_get_range_map _ _ j.2]
+  rw [PermData.val_denote_apply (baseD_valid hG hg hgG), baseD, al_get_range_map _ _ j.isLt]
   change _ = (PermData.denote N g (basePos j)).val - n
   rw [PermData.val_denote_apply hg]
   rfl
@@ -1154,7 +1154,7 @@ theorem iso_eq_isoTo {W : Set (Fin N)} {G : Subgroup (Perm (Fin N))} {ψ : G →
     have hgG : g ∈ G := by
       have e : g = t * (k : Perm (Fin N)) := by rw [hkg']; group
       rw [e]
-      exact G.mul_mem ht k.2
+      exact G.mul_mem ht k.property
     refine ⟨mem_iso_one.2 ⟨hgG, hm⟩, hgG, ?_⟩
     have hgk : (⟨g, hgG⟩ : G) = ⟨t, ht⟩ * k := by
       ext1

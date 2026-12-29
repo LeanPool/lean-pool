@@ -117,7 +117,7 @@ private theorem SpecialPeriods.CuspFamily.logBaseTranslate_holomorphic (ε : ℝ
       ContMDiffAt (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) ω (logBaseTranslate ε k)
         s :=
     ChartedSpace.liftPropWithinAt_subtypeVal_comp_iff ..
-  exact he.mp ((contMDiff_subtype_val.sub contMDiff_const) s)
+  exact he.mp ((contMDiff_subtypeVal.sub contMDiff_const) s)
 
 private theorem SpecialPeriods.CuspFamily.logBase_action_holomorphic (ε : ℝ) :
     letI := logBaseAction ε
@@ -264,7 +264,7 @@ private theorem SpecialPeriods.CuspFamily.logCoverProductEquiv_holomorphic (ε :
   have hb :
     ContMDiff (modelWithCornersSelf ℂ (ℂ × ComplexPlane₂)) (modelWithCornersSelf ℂ ℂ) ω
       (fun p : CuspUniformization.LogCover ε => p.1.1) :=
-    contDiff_fst.contMDiff.comp contMDiff_subtype_val
+    contDiff_fst.contMDiff.comp contMDiff_subtypeVal
   have hb' :
     ContMDiff (modelWithCornersSelf ℂ (ℂ × ComplexPlane₂)) (modelWithCornersSelf ℂ ℂ) ω
       (fun p : CuspUniformization.LogCover ε => (⟨p.1.1, p.2⟩ : LogBase ε)) := by
@@ -279,7 +279,7 @@ private theorem SpecialPeriods.CuspFamily.logCoverProductEquiv_holomorphic (ε :
   have hz :
     ContMDiff (modelWithCornersSelf ℂ (ℂ × ComplexPlane₂)) (modelWithCornersSelf ℂ ComplexPlane₂)
       ω (fun p : CuspUniformization.LogCover ε => p.1.2) :=
-    contDiff_snd.contMDiff.comp contMDiff_subtype_val
+    contDiff_snd.contMDiff.comp contMDiff_subtypeVal
   rw [modelWithCornersSelf_prod]
   exact hb'.prodMk hz
 
@@ -300,7 +300,7 @@ private theorem SpecialPeriods.CuspFamily.logCoverProductEquiv_symm_holomorphic 
     ContMDiff (modelWithCornersSelf ℂ (ℂ × ComplexPlane₂))
       (modelWithCornersSelf ℂ (ℂ × ComplexPlane₂)) ω
       (fun p : LogBase ε × ComplexPlane₂ => ((p.1 : ℂ), p.2)) :=
-    (contMDiff_subtype_val.comp hb).prodMk_space hz
+    (contMDiff_subtypeVal.comp hb).prodMk_space hz
   intro p
   have he :
     ContMDiffAt (modelWithCornersSelf ℂ (ℂ × ComplexPlane₂))
@@ -377,16 +377,16 @@ private theorem SpecialPeriods.CuspFamily.Data.correction_entry_holomorphic
   exact
     hC.comp s
       ((CuspUniformization.exponential_holomorphic.contMDiff.comp
-          contMDiff_subtype_val).contMDiffAt)
+          contMDiff_subtypeVal).contMDiffAt)
 
 private def SpecialPeriods.CuspFamily.Data.periods (D : SpecialPeriods.CuspFamily.Data) :
     HolomorphicPeriodMap ℂ (SpecialPeriods.CuspFamily.LogBase D.radius)
     where
   point := D.point
-  holomorphic_tau := contMDiff_subtype_val.add (D.correction_entry_holomorphic 0 1)
+  holomorphic_tau := contMDiff_subtypeVal.add (D.correction_entry_holomorphic 0 1)
   holomorphic_mu := D.correction_entry_holomorphic 1 1
   holomorphic_beta := by
-    convert (D.correction_entry_holomorphic 1 0).sub contMDiff_subtype_val using 1
+    convert (D.correction_entry_holomorphic 1 0).sub contMDiff_subtypeVal using 1
     funext s
     change
       D.b (CuspUniformization.exponential (s : ℂ)) - (s : ℂ) -

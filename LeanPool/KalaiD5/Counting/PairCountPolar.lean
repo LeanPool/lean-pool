@@ -133,7 +133,7 @@ theorem natCard_disjoint_facets_eq_ncard_noncofacial_polar_sub (hH : PolytopeSet
     change polarFace _ ((fun y ↦ y - c) '' (∅ : Set E)) = _
     rw [Set.image_empty, polarFace_empty]
   have hne : ∀ K : {K : Face H // K.rank = k + 2}, (K.1 : Set E).Nonempty := fun K ↦
-    nonempty_iff_ne_empty.2 fun h0 ↦ by
+    ne_empty_iff_nonempty.1 fun h0 ↦ by
       have h1 := (Face.rank_eq_zero_iff K.1).2 h0
       have h2 := K.2
       omega
@@ -191,7 +191,7 @@ private theorem exists_inf_face (K K' : Face H) : ∃ J : Face H, (J : Set E) = 
 /-- A face of rank `k + 2` of a polytope is nonempty. -/
 private theorem nonempty_of_rank_eq {K : Face H} {k : ℕ} (h : K.rank = k + 2) :
     (K : Set E).Nonempty :=
-  nonempty_iff_ne_empty.2 fun h0 ↦ by
+  ne_empty_iff_nonempty.1 fun h0 ↦ by
     have := (Face.rank_eq_zero_iff K).2 h0
     omega
 

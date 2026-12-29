@@ -54,8 +54,8 @@ theorem rootStructureConstant_jacobi
   simp only [rootVectorBracket_single_single, one_mul, one_smul] at h
   simp only [rootVectorBracket_single_rootBracket] at h
   have hcoeff := congrArg (fun z : RootVector r => z ε) h
-  simpa only [Finsupp.coe_add, Finsupp.coe_finsetSum, Finsupp.coe_smul, Pi.add_apply,
-    Finset.sum_apply, Pi.smul_apply, rootBracket_apply, smul_eq_mul, Finsupp.coe_zero,
+  simpa only [FunLike.coe_add, FunLike.coe_sum, FunLike.coe_smul, Pi.add_apply,
+    Finset.sum_apply, Pi.smul_apply, rootBracket_apply, smul_eq_mul, FunLike.coe_zero,
     Pi.zero_apply] using hcoeff
 
 theorem actualExteriorRootCreation_anticommute
@@ -3693,7 +3693,7 @@ theorem columnWeightComponent_ne_zero_of_coeff_ne_zero {m : ℕ}
   intro hzero
   have hcoeff := congrArg (·.coeff d) hzero
   exact hd (by simpa only [coeff_columnWeightComponent, ↓reduceIte,
-                 AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] using hcoeff)
+                 AddMonoidAlgebra.coeff_zero, zero_apply] using hcoeff)
 
 end ArbitraryRankColumnWeightProjection
 
@@ -3739,7 +3739,7 @@ theorem sourceColumnDegree_add {m : ℕ}
     (d e : Fin m × Fin m →₀ ℕ) (column : Fin m) :
     sourceColumnDegree (d + e) column =
       sourceColumnDegree d column + sourceColumnDegree e column := by
-  simp only [sourceColumnDegree, Finsupp.coe_add, Pi.add_apply, Finset.sum_add_distrib]
+  simp only [sourceColumnDegree, FunLike.coe_add, Pi.add_apply, Finset.sum_add_distrib]
 
 theorem sourceColumnDegree_single {m : ℕ}
     (row column target : Fin m) (degree : ℕ) :
@@ -3983,7 +3983,7 @@ theorem columnWeightComponent_columnHighest
   intro d
   rw [coeff_sourceColumnRoot_columnWeightComponent ν p i j
     (ne_of_lt hij) d, hhighest]
-  simp only [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply, ite_self]
+  simp only [AddMonoidAlgebra.coeff_zero, zero_apply, ite_self]
 
 theorem columnWeightComponent_columnHighest_all
     {m : ℕ} (ν : Fin m → ℕ) (p : SourceMatrix m)
@@ -7584,7 +7584,7 @@ theorem jointEigenComponent_mem_of_invariant_sum
           · simp only [hz, Finset.notMem_empty] at hc
           · exact hz
         simpa only [hsingleton, Finset.sum_singleton] using husum
-      · obtain ⟨d, hdErase⟩ := Finset.nonempty_iff_ne_empty.mpr hempty
+      · obtain ⟨d, hdErase⟩ := Finset.ne_empty_iff_nonempty.mp hempty
         have hdc : d ≠ c := (Finset.mem_erase.mp hdErase).1
         have hd : d ∈ U := (Finset.mem_erase.mp hdErase).2
         obtain ⟨i, hi⟩ := huseparated c hc d hd (Ne.symm hdc)

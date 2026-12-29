@@ -91,7 +91,7 @@ theorem stressSpace_ne_bot_iff {B : Set (Sym2 E)} :
 /-- A face of rank `3` (a 2-face) has a two-dimensional vector span. -/
 theorem Face.finrank_vectorSpan_eq_two_of_rank_eq_three {P : Set E} {C : Face P}
     (h : C.rank = 3) : finrank ℝ (vectorSpan ℝ (C : Set E)) = 2 := by
-  have hne : (C : Set E).Nonempty := nonempty_iff_ne_empty.2 fun h0 ↦ by
+  have hne : (C : Set E).Nonempty := ne_empty_iff_nonempty.1 fun h0 ↦ by
     rw [(Face.rank_eq_zero_iff C).2 h0] at h
     omega
   have := C.rank_eq_finrank_vectorSpan_add_one hne
@@ -120,7 +120,7 @@ theorem barRow_apply_of_notMem {e : Sym2 E} {p : E} (hp : p ∉ e) : barRow e p 
   induction e using Sym2.ind with
   | h u v =>
     rw [Sym2.mem_iff, not_or] at hp
-    rw [barRow_mk, Finsupp.add_apply, Finsupp.single_apply, Finsupp.single_apply,
+    rw [barRow_mk, add_apply, Finsupp.single_apply, Finsupp.single_apply,
       ite_eq_right fun h ↦ hp.1 h.symm, ite_eq_right fun h ↦ hp.2 h.symm, add_zero]
 
 /-- A combination of rows of bars missing `p` vanishes at `p`. -/
@@ -128,7 +128,7 @@ theorem linearCombination_barRow_apply_of_notMem {f : Sym2 E →₀ ℝ} {p : E}
     (h : ∀ e ∈ f.support, p ∉ e) : Finsupp.linearCombination ℝ barRow f p = 0 := by
   rw [Finsupp.linearCombination_apply, Finsupp.sum_apply, Finsupp.sum]
   refine Finset.sum_eq_zero fun e he ↦ ?_
-  rw [Finsupp.smul_apply, barRow_apply_of_notMem (h e he), smul_zero]
+  rw [smul_apply, barRow_apply_of_notMem (h e he), smul_zero]
 
 /-- A combination of rows of bars with both endpoints in `S` is an equilibrium load on `S`. -/
 theorem linearCombination_barRow_mem_eqLoads {f : Sym2 E →₀ ℝ} {S : Set E}
@@ -174,7 +174,7 @@ theorem eq_zero_of_support_subset_pair {P : Set E} {x y z : E}
   rw [Finsupp.linearCombination_apply,
     Finsupp.sum_of_support_subset f hsupp (fun e c ↦ c • barRow e) fun e _ ↦ zero_smul ℝ _,
     Finset.sum_pair hne] at h0
-  simp only [Finsupp.add_apply, Finsupp.smul_apply, barRow_mk, Finsupp.single_apply, ite_true,
+  simp only [add_apply, smul_apply, barRow_mk, Finsupp.single_apply, ite_true,
     ite_eq_right hxy.symm, ite_eq_right hxz.symm, add_zero] at h0
   obtain ⟨h1, h2⟩ := eq_zero_of_smul_sub_add_smul_sub hy hz hx hyz hxy.symm hxz.symm h0
   ext e

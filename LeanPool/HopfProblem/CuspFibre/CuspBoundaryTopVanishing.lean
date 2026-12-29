@@ -130,7 +130,7 @@ private abbrev CuspBoundaryTopVanishing.AxisAnnulus (a : ℝ) :=
 
 private def CuspBoundaryTopVanishing.axisAnnulusInclusion (a : ℝ) :
     C(AxisAnnulus a, CuspCentralHomology.Radial.Annulus a) :=
-  ⟨Subtype.val, continuous_subtype_val⟩
+  ⟨Subtype.val, continuous_subtypeVal⟩
 
 private theorem
     CuspBoundaryTopVanishing.axisAnnulus_ne_zero (a : ℝ) (ha : 0 ≤ a) (x : AxisAnnulus a) :
@@ -183,10 +183,10 @@ private theorem CuspBoundaryTopVanishing.axisAnnulusBlend_continuous (a : ℝ) :
     Continuous (fun p : unitInterval × AxisAnnulus a => axisAnnulusBlend a p.1 p.2) := by
   have hx :
     Continuous (fun p : unitInterval × AxisAnnulus a => (p.2.1 : (CuspHoneycombTiling.Plane))) :=
-    continuous_subtype_val.comp (continuous_subtype_val.comp continuous_snd)
+    continuous_subtypeVal.comp (continuous_subtypeVal.comp continuous_snd)
   exact
-    ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).smul hx).add
-      ((continuous_subtype_val.comp continuous_fst).smul continuous_const)
+    ((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).smul hx).add
+      ((continuous_subtypeVal.comp continuous_fst).smul continuous_const)
 
 private def
     CuspBoundaryTopVanishing.axisAnnulusRadius (a : ℝ) (s : unitInterval) (x : AxisAnnulus a) :
@@ -215,11 +215,11 @@ private theorem CuspBoundaryTopVanishing.axisAnnulusRadius_continuous (a : ℝ) 
     Continuous (fun p : unitInterval × AxisAnnulus a => axisAnnulusRadius a p.1 p.2) := by
   have hx :
     Continuous (fun p : unitInterval × AxisAnnulus a => (p.2.1 : (CuspHoneycombTiling.Plane))) :=
-    continuous_subtype_val.comp (continuous_subtype_val.comp continuous_snd)
+    continuous_subtypeVal.comp (continuous_subtypeVal.comp continuous_snd)
   exact
-    ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul
+    ((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).mul
           (CuspCentralHomology.Radial.cellGauge_continuous.comp hx)).add
-      ((continuous_subtype_val.comp continuous_fst).mul continuous_const)
+      ((continuous_subtypeVal.comp continuous_fst).mul continuous_const)
 
 private def
     CuspBoundaryTopVanishing.axisAnnulusContractionPoint (a : ℝ) (ha : 0 ≤ a) (ha1 : a < 1) :
@@ -878,7 +878,7 @@ private def CuspBoundaryTopVanishingCircle.normCircleIntoClosed (C : ℂ → Mat
     (r η ρ : ℝ) (hρη : ρ ≤ η) : C(NormCircle C r ρ, CuspRetraction.ClosedQuotient C r η)
     where
   toFun q := ⟨q.1, q.2.trans_le hρη⟩
-  continuous_toFun := continuous_subtype_val.subtype_mk _
+  continuous_toFun := continuous_subtypeVal.subtype_mk _
 
 private theorem CuspBoundaryTopVanishingCircle.normCircle_projection_ne_zero
     (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (r ρ : ℝ) (hρ : 0 < ρ) (q : NormCircle C r ρ) :
@@ -965,7 +965,7 @@ private theorem
     funext (controlledRetraction_actualFibre_eq C r hr η ρ hρη hηr R hEnd t ht hnorm)
   rw [← he]
   exact
-    (R.continuous.comp continuous_subtype_val).comp
+    (R.continuous.comp continuous_subtypeVal).comp
       (CuspControlledRetraction.quotientLevelFibreHomeomorph C r η t
           (hnorm.trans_le hρη)).symm.continuous
 
@@ -1171,7 +1171,7 @@ private def CuspBoundaryTopVanishing.gammaBoundaryToPunctured (D : SpecialPeriod
 private def CuspBoundaryTopVanishing.gammaBoundaryToFull (D : SpecialPeriods.CuspFamily.Data)
     (h : ThreefoldOverlapMappingTorus.Cusp.Height D.radius) :
     C(CuspBoundaryGammaZero.Boundary, CuspQuotient.QuotientSpace D.correction D.radius) :=
-  (⟨Subtype.val, continuous_subtype_val⟩ :
+  (⟨Subtype.val, continuous_subtypeVal⟩ :
         C(CuspUniformization.PuncturedQuotient D.correction D.radius,
           CuspQuotient.QuotientSpace D.correction D.radius)).comp
     (gammaBoundaryToPunctured D h)
@@ -1273,7 +1273,7 @@ private def
         (ThreefoldOverlapMappingTorus.Cusp.heightContraction D.radius h₀ (p.1, h₁),
           CuspBoundaryGammaZero.boundaryMap p.2)).val
   continuous_toFun :=
-    continuous_subtype_val.comp
+    continuous_subtypeVal.comp
       ((ThreefoldOverlapMappingTorus.Cusp.puncturedProductHomeomorph D).symm.continuous.comp
         (((ThreefoldOverlapMappingTorus.Cusp.heightContraction D.radius h₀).continuous.comp
               (continuous_fst.prodMk continuous_const)).prodMk
@@ -1397,7 +1397,7 @@ private def
     where
   toFun p := (H (p.1, gammaBoundaryToClosed D h η hη p.2)).val
   continuous_toFun :=
-    continuous_subtype_val.comp
+    continuous_subtypeVal.comp
       (H.continuous.comp
         (continuous_fst.prodMk ((gammaBoundaryToClosed D h η hη).continuous.comp continuous_snd)))
   map_zero_left q := congrArg Subtype.val (H.map_zero_left (gammaBoundaryToClosed D h η hη q))
@@ -2035,7 +2035,7 @@ private theorem CuspNegation.tubeNegation_involutive (D : TopologicalSpace.Opens
 
 private theorem CuspNegation.tubeNegation_continuous (D : TopologicalSpace.Opens ℂ) :
     Continuous (tubeNegation D) :=
-  (toricNegation_holomorphic.continuous.comp continuous_subtype_val).subtype_mk _
+  (toricNegation_holomorphic.continuous.comp continuous_subtypeVal).subtype_mk _
 
 private theorem CuspNegation.tubeNegation_translate (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ)
     (D : TopologicalSpace.Opens ℂ) (v : Fin 2 → ℤ) (x : ToricSpace.Tube D) :

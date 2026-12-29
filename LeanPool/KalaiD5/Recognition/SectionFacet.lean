@@ -81,7 +81,7 @@ theorem isFullFacet_of_two_mul_ncard_extremePoints_eq {X : Set E}
     (h2 : 2 * (Set.extremePoints ℝ (F : Set E)).ncard = (Set.extremePoints ℝ X).ncard) :
     IsFullFacet F := by
   have hXne : X.Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     rintro rfl
     have := hfull
     simp [FullDim] at this
@@ -110,7 +110,7 @@ theorem isFullFacet_and_faceCount_eq_of_faceCount_le (hP : PolytopeSet P) (hfull
     (h243 : faceCount P ≤ 243) (h81 : 81 ≤ faceCount (F : Set E)) :
     IsFullFacet F ∧ faceCount (F : Set E) = 81 := by
   have hFne : (F : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff, hF5]; omega
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff, hF5]; omega
   have hFf : IsFaceOf (F : Set E) P := F.isFaceOf
   have hFP : (F : Set E) ≠ P := fun h ↦ by
     have := Face.rank_eq_finrank_vectorSpan_add_one F hFne

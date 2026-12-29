@@ -70,9 +70,9 @@ theorem actualTopPowerDensity_le_add {A B : CoordinateRealTwoForm n} (hA : IsOne
     (hApos : CoefficientSemipositive A) (hB : IsOneOne B) (hBpos : CoefficientSemipositive B) :
     actualTopPowerDensity A ≤ actualTopPowerDensity (A + B) := by
   have hAB : IsOneOne (A + B) := fun u v => by
-    simp only [ContinuousAlternatingMap.add_apply, hA u v, hB u v]
+    simp only [add_apply, hA u v, hB u v]
   have hABpos : CoefficientSemipositive (A + B) := fun v => by
-    simpa only [ContinuousAlternatingMap.add_apply] using add_nonneg (hApos v) (hBpos v)
+    simpa only [add_apply] using add_nonneg (hApos v) (hBpos v)
   obtain ⟨S, hS⟩ := exists_linearMap_eq_standard_compContinuousLinearMap hA hApos
   obtain ⟨R, hR⟩ := exists_linearMap_eq_standard_compContinuousLinearMap hB hBpos
   obtain ⟨W, hW⟩ := exists_linearMap_eq_standard_compContinuousLinearMap hAB hABpos
@@ -81,7 +81,7 @@ theorem actualTopPowerDensity_le_add {A B : CoordinateRealTwoForm n} (hA : IsOne
     have h := congrArg (fun F : CoordinateRealTwoForm n => F ![v, w]) hW
     have hA' := congrArg (fun F : CoordinateRealTwoForm n => F ![v, w]) hS
     have hB' := congrArg (fun F : CoordinateRealTwoForm n => F ![v, w]) hR
-    simp only [ContinuousAlternatingMap.add_apply,
+    simp only [add_apply,
       standardHermitianTwoForm_compContinuousLinearMap_apply] at h hA' hB'
     rw [← h, ← hA', ← hB']
   rw [hW, hS, actualTopPowerDensity_standard_comp, actualTopPowerDensity_standard_comp]
@@ -120,9 +120,9 @@ theorem pow_mul_le_actualTopPowerDensity {A : CoordinateRealTwoForm n} (hA : IsO
     rw [hBapply, ← standardHermitianTwoForm_apply, standardHermitianTwoForm_apply_I_smul_self]
     positivity
   have hD : IsOneOne (A - B) := fun u v => by
-    simp only [ContinuousAlternatingMap.sub_apply, hA u v, hB u v]
+    simp only [sub_apply, hA u v, hB u v]
   have hDpos : CoefficientSemipositive (A - B) := fun v => by
-    simp only [ContinuousAlternatingMap.sub_apply, sub_nonneg]
+    simp only [sub_apply, sub_nonneg]
     rw [hBapply, ← standardHermitianTwoForm_apply, standardHermitianTwoForm_apply_I_smul_self]
     exact hcoer v
   have hmono := actualTopPowerDensity_le_add hB hBpos hD hDpos

@@ -177,7 +177,7 @@ lemma le_depth_iff_subset {d : ℝ} : ENNReal.ofReal d ≤ depth O x ↔ ball x 
 lemma depth_pos_iff_mem (hO : IsOpen O) : 0 < depth O x ↔ x ∈ O := by
   constructor <;> intro h
   · contrapose! h; simp_rw [nonpos_iff_eq_zero, depth, iSup_eq_zero]; intro d hd
-    by_contra! dpos; apply absurd _ h; rw [coe_ne_zero, ← zero_lt_iff] at dpos
+    by_contra! dpos; apply absurd _ h; rw [coe_ne_zero, ← pos_iff_ne_zero] at dpos
     exact hd (mem_ball_self dpos)
   · obtain ⟨ε, εpos, hε⟩ := Metric.mem_nhds_iff.mp (hO.mem_nhds h)
     lift ε to ℝ≥0 using εpos.le
@@ -669,7 +669,7 @@ private lemma globalMaximalFunction_preimage_finite
       refine rpow_le_rpow ?_ (by norm_num)
       refine le_trans (setLIntegral_mono_ae ?_ ?_) (setLIntegral_le_lintegral s _)
       · exact measurable_maximalFunction.aemeasurable.pow_const 2 |>.restrict
-      · exact Eventually.of_forall fun x hx ↦ pow_le_pow_left' (le_of_lt <| by simpa [s] using hx) 2
+      · exact Eventually.of_forall fun x hx ↦ pow_le_pow_left (le_of_lt <| by simpa [s] using hx) 2
     _ = eLpNorm (globalMaximalFunction volume 1 f) 2 volume := by
       have hm : AEStronglyMeasurable (globalMaximalFunction volume 1 f) volume :=
         measurable_maximalFunction.aestronglyMeasurable
@@ -1039,7 +1039,7 @@ lemma eLpNorm_czRemainder_le {hf : BoundedFiniteSupport f}
       exact mul_le_mul_right (a := 2) <| ENNReal.div_lt_iff (Or.inl (NeZero.ne _))
         (Or.inl this.measure_univ_lt_top.ne) |>.mp hα |>.le
     _ ≤ 2 ^ (2 * a + 1) * α * volume (univ : Set X) := by
-      rw [← mul_assoc]; gcongr; simpa using pow_le_pow_right' one_le_two (Nat.le_add_left 1 (2 * a))
+      rw [← mul_assoc]; gcongr; simpa using pow_le_pow_right one_le_two (Nat.le_add_left 1 (2 * a))
 
 /-- Part of Lemma 10.2.5, equation (10.2.22) (general case). -/
 lemma tsum_volume_czBall3_le (hf : BoundedFiniteSupport f)
@@ -1684,7 +1684,7 @@ lemma distribution_czOperatorBound (ha : 4 ≤ a) (hf : BoundedFiniteSupport f)
       · refine ((AEMeasurable.tsum fun i ↦ ?_).const_mul _).restrict
         refine AEMeasurable.div ?_ measurable_vol₁.aemeasurable
         refine ((AEMeasurable.const_div ?_ _).pow_const _).mul_const _
-        simp only [coe_nnreal_ennreal_nndist]
+        simp only [coe_nnreal_ennreal_nnDist]
         exact aemeasurable_id'.edist aemeasurable_const
       · simp [αpos.ne']
       · finiteness
@@ -1695,7 +1695,7 @@ lemma distribution_czOperatorBound (ha : 4 ≤ a) (hf : BoundedFiniteSupport f)
       rw [lintegral_const_mul' _ _ (by finiteness), ENNReal.div_eq_inv_mul,
         ENNReal.inv_div (.inr αlt.ne) (.inr αpos.ne'), ← mul_assoc, ← mul_assoc,
         ← ENNReal.mul_div_right_comm, ENNReal.div_mul_cancel αpos.ne' αlt.ne]
-      simp only [coe_nnreal_ennreal_nndist]
+      simp only [coe_nnreal_ennreal_nnDist]
       rw [lintegral_tsum]; swap
       · refine fun i ↦ (AEMeasurable.div ?_ measurable_vol₁.aemeasurable).restrict
         refine ((AEMeasurable.const_div ?_ _).pow_const _).mul_const _

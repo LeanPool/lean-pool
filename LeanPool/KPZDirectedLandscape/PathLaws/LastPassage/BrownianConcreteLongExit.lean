@@ -100,9 +100,9 @@ private theorem horizontal_profile (n : ℕ+) (a : ℝ)
     (t : ℝ) (ht : 0 ≤ t) :
     rateOneHorizontalProfiles n (rectangleDriftInputs n a g) i t =
       g i (Real.toNNReal t) + if i = 0 then a * t else 0 := by
-  simp only [rateOneHorizontalProfiles, rectangleDriftInputs, ContinuousMap.add_apply,
+  simp only [rateOneHorizontalProfiles, rectangleDriftInputs, add_apply,
     ContinuousMap.comp_apply, ContinuousMap.coe_mk]
-  split_ifs <;> simp only [ContinuousMap.coe_mk, ContinuousMap.zero_apply,
+  split_ifs <;> simp only [ContinuousMap.coe_mk, zero_apply,
     ContinuousMap.id_apply, Real.coe_toNNReal _ ht] <;> ring
 
 private theorem length_cut (n : ℕ+) (a : ℝ) (p T : ℝ≥0) (hpT : p ≤ T)
@@ -302,7 +302,7 @@ private theorem prefix_indep_increments (n : ℕ+) (a : ℝ) (p : ℝ≥0)
     have hm : Measurable (fun f : Fin (n.val + 1) → C(ℝ≥0, ℝ) => f i.rev t) :=
       (ContinuousMap.measurable_eval t).comp (measurable_pi_apply i.rev)
     by_cases hi : i = 0
-    · simpa only [S, hi, ite_true, ContinuousMap.neg_apply, Function.comp_def] using
+    · simpa only [S, hi, ite_true, neg_apply, Function.comp_def] using
         (measurable_neg.comp hm)
     · simpa only [S, hi, ite_false] using hm
   have hd : Measurable (fun f : Fin (n.val + 1) → C(ℝ≥0, ℝ) =>
@@ -314,7 +314,7 @@ private theorem prefix_indep_increments (n : ℕ+) (a : ℝ) (p : ℝ≥0)
   have he (M : StationaryOCY.LastPassageModel n.val) :
       -(forwardIncrementHalfPath (-(p : ℝ)) (M.val (Fin.last n.val)) p) + a * (p : ℝ) =
         rectangleBrownianInput M 0 p - rectangleBrownianInput M 0 0 + a * (p : ℝ) := by
-    simp only [rectangleBrownianInput, ite_true, ContinuousMap.neg_apply, Fin.rev_zero,
+    simp only [rectangleBrownianInput, ite_true, neg_apply, Fin.rev_zero,
       reversedIncrementHalfPath_apply, forwardIncrementHalfPath_apply, neg_add_cancel,
       zero_sub, NNReal.coe_zero, neg_zero]
     ring
@@ -325,7 +325,7 @@ private theorem prefix_indep_increments (n : ℕ+) (a : ℝ) (p : ℝ≥0)
     ext t
     simp only [S, rectangleBrownianInput, brownianIncrementPath, ContinuousMap.coe_mk]
     have ht : -(p : ℝ) - t = -((p : ℝ) + t) := by ring
-    split_ifs <;> simp only [ContinuousMap.neg_apply, reversedIncrementHalfPath_apply,
+    split_ifs <;> simp only [neg_apply, reversedIncrementHalfPath_apply,
       NNReal.coe_add, zero_sub, ht] <;> ring
   have hi' := hi.congr (Filter.Eventually.of_forall he) (Filter.Eventually.of_forall hs)
   have hl := input_family_law n P hB hind
@@ -391,7 +391,7 @@ private theorem prefix_law (n : ℕ+) (a : ℝ) (p : ℝ≥0)
   obtain ⟨_, _, hG, _⟩ := rectangle_input_law n P hB hind
   have hv : nndist (p : ℝ) ((0 : ℝ≥0) : ℝ) = p := by
     apply NNReal.eq
-    rw [coe_nndist, Real.dist_eq, NNReal.coe_zero, sub_zero]
+    rw [coe_nnDist, Real.dist_eq, NNReal.coe_zero, sub_zero]
     exact abs_of_nonneg (NNReal.coe_nonneg p)
   have hi : HasLaw (fun M => rectangleBrownianInput M 0 p - rectangleBrownianInput M 0 0)
       (gaussianReal 0 p) P := by

@@ -659,7 +659,7 @@ theorem exists_clopen_separating {x y : MisraSubspace} (hxy : x ≠ y)
   obtain ⟨U, hU, hxU, hsub⟩ := MisraE0.exists_isClopen_subset_of_ne_apex hx
     (isClosed_singleton.isOpen_compl : IsOpen ({y.val}ᶜ : Set MisraE0))
     (show x.val ∈ ({y.val}ᶜ : Set MisraE0) from fun h ↦ hxy (Subtype.ext h))
-  exact ⟨Subtype.val ⁻¹' U, hU.preimage continuous_subtype_val, hxU,
+  exact ⟨Subtype.val ⁻¹' U, hU.preimage continuous_subtypeVal, hxU,
     fun hyU ↦ hsub hyU rfl⟩
 
 instance : T25Space MisraSubspace where
@@ -711,7 +711,7 @@ theorem row_mem_interior_closure_preimage {U : Set MisraE0} {α : OmegaOne}
     row α ∈ interior (closure ((Subtype.val : MisraSubspace → MisraE0) ⁻¹' U)) := by
   let C : Set OmegaOne := {β | MisraE0.cell false α β ∉ U}
   let V : Set MisraSubspace := Subtype.val ⁻¹' MisraE0.rowTail α C
-  have hV : IsOpen V := (MisraE0.isOpen_rowTail α hU).preimage continuous_subtype_val
+  have hV : IsOpen V := (MisraE0.isOpen_rowTail α hU).preimage continuous_subtypeVal
   apply mem_interior_iff_mem_nhds.2
   refine Filter.mem_of_superset (hV.mem_nhds ?_) ?_
   · change MisraE0.row α ∈ MisraE0.rowTail α C
@@ -752,7 +752,7 @@ theorem not_semiregularSpace : ¬SemiregularSpace MisraSubspace := by
   intro h
   let U : Set MisraSubspace := Subtype.val ⁻¹' MisraE0.apexPart false univ
   have hU : IsOpen U :=
-    (MisraE0.isOpen_apexPart isOpen_univ (mem_univ _)).preimage continuous_subtype_val
+    (MisraE0.isOpen_apexPart isOpen_univ (mem_univ _)).preimage continuous_subtypeVal
   have haU : apex ∈ U := rfl
   obtain ⟨V, hV, haV, hVU⟩ :=
     (semiregularSpace_iff_isRegularOpen.1 h).exists_subset_of_mem_open haU hU
@@ -914,7 +914,7 @@ theorem isClosed_row_image (A : Set OmegaOne) : IsClosed (row '' A) := by
     · rintro ⟨α, hα, hx⟩
       exact ⟨α, hα, Subtype.ext hx⟩
   rw [he]
-  exact (MisraE0.isClosed_row_image A).preimage continuous_subtype_val
+  exact (MisraE0.isClosed_row_image A).preimage continuous_subtypeVal
 
 /-- An open set with uncountably many row points accumulates at the retained apex. -/
 theorem apex_mem_closure_of_uncountable_rows {U : Set MisraSubspace} (hU : IsOpen U)

@@ -72,7 +72,7 @@ theorem tube_subset_wallAvoid {T' : ℝ} (hT : 0 < T') {x' y' H : ℝ} (hx : H �
   intro Z hZ u
   have hdist : |Z u - brownianBridgePath hT x' y' 0 u| < 1 := by
     have := (Z - brownianBridgePath hT x' y' 0).norm_coe_le_norm u
-    rw [ContinuousMap.sub_apply, Real.norm_eq_abs] at this
+    rw [sub_apply, Real.norm_eq_abs] at this
     exact this.trans_lt hZ
   rw [dau24_brownianBridgePath_zero_apply] at hdist
   have hfrac : 0 ≤ (u.1 - 0) / (T' - 0) ∧ (u.1 - 0) / (T' - 0) ≤ 1 := by
@@ -328,13 +328,13 @@ theorem bridge_avoid_ratio_bound (hS : -S < S) (hS0 : -S < 0) (hT : (0 : ℝ) < 
     refine ⟨hX, ?_, ?_⟩
     · have h1 := hXJ (ptZero hS0.le hTS.le) (Or.inl le_rfl)
       have h2 := dau24Tent_of_mem (c := h) hS0 hTS (ptZero hS0.le hTS.le) ⟨le_rfl, hT.le⟩
-      rw [ContinuousMap.sub_apply, h2] at h1
+      rw [sub_apply, h2] at h1
       have : H - g 0 ≤ h := le_max_left _ _
       change g 0 < _ at h1
       linarith
     · have h1 := hXJ (ptT hS0.le hTS.le) (Or.inr le_rfl)
       have h2 := dau24Tent_of_mem (c := h) hS0 hTS (ptT hS0.le hTS.le) ⟨hT.le, le_rfl⟩
-      rw [ContinuousMap.sub_apply, h2] at h1
+      rw [sub_apply, h2] at h1
       have : H - g T ≤ h := le_max_right _ _
       change g T < _ at h1
       linarith
@@ -356,7 +356,7 @@ theorem bridge_avoid_ratio_bound (hS : -S < S) (hS0 : -S < 0) (hT : (0 : ℝ) < 
     rwa [ENNReal.toReal_ofReal (by positivity)] at this
   -- Real algebra: `b⁵ ≤ 32 e^{4κh²} a⁴ n / p⁴`.
   have hm4 : m ^ 4 * (2 * n / b) * Real.exp (4 * κ * h ^ 2) = 1 := by
-    rw [← hlam, ← Real.exp_nat_mul, ← Real.exp_add, ← Real.exp_add]
+    rw [← hlam, ← Real.exp_natCast_mul, ← Real.exp_add, ← Real.exp_add]
     simp only [Nat.cast_ofNat]
     rw [← Real.exp_zero]; congr 1; ring
   have hmpos : 0 < m := Real.exp_pos _

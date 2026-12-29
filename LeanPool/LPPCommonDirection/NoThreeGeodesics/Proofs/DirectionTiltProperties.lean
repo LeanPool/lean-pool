@@ -132,7 +132,7 @@ private theorem directionTilt_continuous_of_supports
       have hval : Tendsto
           (fun n => ((H (e.symm (u' n))).1)) atTop
           (𝓝 ((H (e.symm t)).1)) :=
-        continuous_subtype_val.tendsto (H (e.symm t)) |>.comp htilt
+        continuous_subtypeVal.tendsto (H (e.symm t)) |>.comp htilt
       have hF' : Tendsto (fun n => F (u' n)) atTop (𝓝 (F t)) := by
         simpa only [F, H, Subtype.coe_mk] using hval
       change Tendsto (fun n => F (u n)) atTop (𝓝 (F t))
@@ -170,7 +170,7 @@ private theorem directionTilt_continuous_of_supports
       have hval : Tendsto
           (fun n => ((H (e.symm (u' n))).1)) atTop
           (𝓝 ((H (e.symm t)).1)) :=
-        continuous_subtype_val.tendsto (H (e.symm t)) |>.comp htilt
+        continuous_subtypeVal.tendsto (H (e.symm t)) |>.comp htilt
       have hF' : Tendsto (fun n => F (u' n)) atTop (𝓝 (F t)) := by
         simpa only [F, H, Subtype.coe_mk] using hval
       change Tendsto (fun n => F (u n)) atTop (𝓝 (F t))

@@ -146,12 +146,12 @@ private theorem measurable_prefixMarkedEvent
   -- Restrict the selector to its measurable extendability, sign and nontriviality domain.
   let S : Set E := {a | a.1 ∈ signEqualityEvent P D ∧ IsNontrivialRay (π a)}
   have hS : MeasurableSet S :=
-    ((measurable_sign_equality_event P D hDcount).preimage measurable_subtype_coe).inter
+    ((measurable_sign_equality_event P D hDcount).preimage measurable_subtypeVal).inter
       (measurable_nontrivial_ray π hπ)
   let env : S → WeightEnvironment := fun a => a.1.1
   let ray : S → (ℕ → Lattice) := fun a => π a.1
-  have hEnv : Measurable env := measurable_subtype_coe.comp measurable_subtype_coe
-  have hRay : Measurable ray := hπ.comp measurable_subtype_coe
+  have hEnv : Measurable env := measurable_subtypeVal.comp measurable_subtypeVal
+  have hRay : Measurable ray := hπ.comp measurable_subtypeVal
   let s : S → ℝ := fun a => liminfEastCoordinate (ray a)
   have hs : Measurable s := Proof.measurable_liminfEastCoordinate ray hRay
   have hGeodesic (a : S) : ray a ∈ 𝒢[env a,u] :=
@@ -257,8 +257,8 @@ private theorem measurable_prefixMarkedEvent
       exact ⟨representative a, hDirected, ha⟩
   -- Measurable subtype inclusions return the witness set to the full environment space.
   have hEmbedding : MeasurableEmbedding env :=
-    (MeasurableEmbedding.subtype_coe (Proof.eastFirstExtension_spec σ).1).comp
-      (MeasurableEmbedding.subtype_coe hS)
+    (MeasurableEmbedding.subtypeVal (Proof.eastFirstExtension_spec σ).1).comp
+      (MeasurableEmbedding.subtypeVal hS)
   have hImage : prefixMarkedEvent P D ζ₁ ζ₂ δ z σ = env '' W := by
     ext ω
     constructor

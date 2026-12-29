@@ -65,14 +65,14 @@ def complementInterval (t : unitInterval) : ComplementSpace :=
 
 /-- The original interval parametrization is continuous. -/
 theorem continuous_originalInterval : Continuous originalInterval :=
-  (continuous_subtype_val.add_const 5).subtype_mk _
+  (continuous_subtypeVal.add_const 5).subtype_mk _
 
 /-- The original set is disconnected across the missing point three. -/
 theorem not_preconnected_original : ¬PreconnectedSpace OriginalSpace := by
   intro h
   have hp : IsPreconnected original := by
     simpa only [Subtype.range_coe] using
-      (isPreconnected_range (continuous_subtype_val : Continuous (Subtype.val : OriginalSpace → ℝ)))
+      (isPreconnected_range (continuous_subtypeVal : Continuous (Subtype.val : OriginalSpace → ℝ)))
   have hleft : (5 / 2 : ℝ) ∈ original := Or.inr (Or.inl (Or.inl (by norm_num)))
   have hright : (7 / 2 : ℝ) ∈ original := Or.inr (Or.inl (Or.inr (by norm_num)))
   exact three_not_mem_original (hp.ordConnected.out hleft hright (by norm_num))
@@ -82,7 +82,7 @@ theorem not_preconnected_complement : ¬PreconnectedSpace ComplementSpace := by
   intro h
   have hp : IsPreconnected originalᶜ := by
     simpa only [Subtype.range_coe] using
-      (isPreconnected_range (continuous_subtype_val :
+      (isPreconnected_range (continuous_subtypeVal :
         Continuous (Subtype.val : ComplementSpace → ℝ)))
   have hleft : (-1 : ℝ) ∈ originalᶜ := fun hx ↦ by
     have := positive_of_mem_original hx
@@ -93,7 +93,7 @@ theorem not_preconnected_complement : ¬PreconnectedSpace ComplementSpace := by
 
 /-- The complementary interval parametrization is continuous. -/
 theorem continuous_complementInterval : Continuous complementInterval :=
-  (continuous_subtype_val.sub continuous_const).subtype_mk _
+  (continuous_subtypeVal.sub continuous_const).subtype_mk _
 
 private theorem interval_obstruction {X : Type*} [TopologicalSpace X]
     (f : unitInterval → X) (hf : Continuous f) (hne : f 0 ≠ f 1) :

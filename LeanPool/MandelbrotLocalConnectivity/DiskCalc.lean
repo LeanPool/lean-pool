@@ -257,7 +257,7 @@ lemma pow_bounds (hC : 1 ≤ Cξ) (hk : 4 * Cξ ≤ k) {j : ℕ} (hj : j ≤ k) 
       intro i hi
       have hi' : (i : ℝ) ≤ k := by exact_mod_cast hi
       have h4 : ‖lam‖ ^ i ≤ Real.exp (i * e) := by
-        rw [Real.exp_nat_mul]; gcongr
+        rw [Real.exp_natCast_mul]; gcongr
         linarith [Real.add_one_le_exp e]
       have h5 : i * e ≤ 1 / 4 :=
         by
@@ -446,7 +446,7 @@ lemma exists_root {k : ℕ} (hk : 2 ≤ k) {ζ : ℂ} (hζ : IsPrimitiveRoot ζ 
   have h1 := abs_sub_round (t * k / (2 * π))
   have hr : (exp (2 * π * I * n / k)) ^ k = 1 :=
     by
-    rw [← exp_nat_mul,
+    rw [← exp_natCast_mul,
       show (k : ℂ) * (2 * π * I * n / k) = n * (2 * π * I)
         by
         have : (k : ℂ) ≠ 0 := by exact_mod_cast hk0.ne'

@@ -78,7 +78,7 @@ private theorem collar_geometry {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n �
       exact hmem.elim
     · have hcont : Continuous fun yz : ↥(Problem.dirichlet.carrier Ω) × (Fin n → ℝ) =>
           len ((yz.1 : Fin n → ℝ) - yz.2) :=
-        A17_continuous_len_sub (continuous_subtype_val.comp continuous_fst) continuous_snd
+        A17_continuous_len_sub (continuous_subtypeVal.comp continuous_fst) continuous_snd
       obtain ⟨yz, hyz, hmin⟩ := ((hK i).prod hf).exists_isMinOn hne hcont.continuousOn
       have hy : (yz.1 : Fin n → ℝ) ∈ (Ω : Set (Fin n → ℝ)) := yz.1.property
       have hz : yz.2 ∉ (Ω : Set (Fin n → ℝ)) := by
@@ -177,9 +177,9 @@ private theorem density_variation {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n 
   dsimp only
   let μ := volume.comap (Subtype.val : ↥(Problem.dirichlet.carrier Ω) → (Fin n → ℝ))
   have he : MeasurableEmbedding (Subtype.val : ↥(Problem.dirichlet.carrier Ω) → (Fin n → ℝ)) :=
-    MeasurableEmbedding.subtype_coe Ω.isOpen.measurableSet
+    MeasurableEmbedding.subtypeVal Ω.isOpen.measurableSet
   have hp : MeasurePreserving (Subtype.val : ↥(Problem.dirichlet.carrier Ω) → (Fin n → ℝ))
-      μ (volume.restrict (Ω : Set (Fin n → ℝ))) := ⟨he.measurable, map_comap_subtype_coe
+      μ (volume.restrict (Ω : Set (Fin n → ℝ))) := ⟨he.measurable, map_comap_subtypeVal
           Ω.isOpen.measurableSet _⟩
   have : IsFiniteMeasure (volume.restrict (Ω : Set (Fin n → ℝ))) := isFiniteMeasure_restrict.2
       hΩb.measure_lt_top.ne

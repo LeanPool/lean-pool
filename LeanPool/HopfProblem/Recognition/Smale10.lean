@@ -2631,7 +2631,7 @@ private def Smale.SublevelDisk.map {n : ℕ} {M : Type*} [TopologicalSpace M] {f
     (d : Smale.SublevelDisk n f a) : C(Smale.Hemisphere.Ball n, M)
     where
   toFun v := (d.homeomorph v).1
-  continuous_toFun := continuous_subtype_val.comp d.homeomorph.continuous
+  continuous_toFun := continuous_subtypeVal.comp d.homeomorph.continuous
 
 private theorem
     Smale.SublevelDisk.map_injective {n : ℕ} {M : Type*} [TopologicalSpace M] {f : M → ℝ}
@@ -2651,7 +2651,7 @@ private def
         (by simpa only [Smale.DiskDouble.boundary, mem_sphere_zero_iff_norm] using z.2)⟩
   continuous_toFun :=
     (d.map.continuous.comp
-          (continuous_subtype_val.subtype_mk
+          (continuous_subtypeVal.subtype_mk
             (fun z => Metric.sphere_subset_closedBall z.2))).subtype_mk
       _
 
@@ -2858,9 +2858,9 @@ private def Smale.FlowConstruction.regularSublevelHomeomorphOfFlow {X : Type*} [
   left_inv x := Subtype.ext (stretchFlow_inverse F hF hca hcb ha hb x.2)
   right_inv x := Subtype.ext (stretchFlow_inverse F hF hcb hca hb ha x.2)
   continuous_toFun :=
-    ((continuous_stretchFlow F f hf c _).comp continuous_subtype_val).subtype_mk _
+    ((continuous_stretchFlow F f hf c _).comp continuous_subtypeVal).subtype_mk _
   continuous_invFun :=
-    ((continuous_stretchFlow F f hf c _).comp continuous_subtype_val).subtype_mk _
+    ((continuous_stretchFlow F f hf c _).comp continuous_subtypeVal).subtype_mk _
 
 private theorem Smale.FlowConstruction.regularSublevelHomeomorphOfFlow_level_iff {X : Type*}
     [TopologicalSpace X] (F : Flow ℝ X) {f : X → ℝ} {c d a b : ℝ}
@@ -3078,7 +3078,7 @@ private def Smale.FlowConstruction.sublevelInclusion {M : Type*} [TopologicalSpa
     {a b : ℝ} (hab : a ≤ b) : C({ x : M // f x ≤ a }, { x : M // f x ≤ b })
     where
   toFun x := ⟨x.1, x.2.trans hab⟩
-  continuous_toFun := continuous_subtype_val.subtype_mk _
+  continuous_toFun := continuous_subtypeVal.subtype_mk _
 
 private theorem Smale.FlowConstruction.sublevel_deformation_height {M : Type*} [TopologicalSpace M]
     {f : M → ℝ} {a b : ℝ} (F : Flow ℝ M)
@@ -3120,8 +3120,8 @@ private def Smale.FlowConstruction.sublevelRetraction {M : Type*} [TopologicalSp
     where
   toFun x := ⟨F (Min.min 0 (a - f x.1)) x.1, sublevel_retraction_mem F hF x.2⟩
   continuous_toFun :=
-    (F.continuous (continuous_const.min (continuous_const.sub (hf.comp continuous_subtype_val)))
-          continuous_subtype_val).subtype_mk
+    (F.continuous (continuous_const.min (continuous_const.sub (hf.comp continuous_subtypeVal)))
+          continuous_subtypeVal).subtype_mk
       _
 
 private theorem Smale.FlowConstruction.sublevelRetraction_inclusion {M : Type*} [TopologicalSpace M]
@@ -3144,10 +3144,10 @@ private def Smale.FlowConstruction.sublevelDeformation {M : Type*} [TopologicalS
     p := ⟨F (p.1.1 * Min.min 0 (a - f p.2.1)) p.2.1, sublevel_deformation_mem F hF p.2.2 p.1.2⟩
   continuous_toFun :=
     (F.continuous
-          ((continuous_subtype_val.comp continuous_fst).mul
+          ((continuous_subtypeVal.comp continuous_fst).mul
             (continuous_const.min
-              (continuous_const.sub (hf.comp (continuous_subtype_val.comp continuous_snd)))))
-          (continuous_subtype_val.comp continuous_snd)).subtype_mk
+              (continuous_const.sub (hf.comp (continuous_subtypeVal.comp continuous_snd)))))
+          (continuous_subtypeVal.comp continuous_snd)).subtype_mk
       _
   map_zero_left
     x := by
@@ -3323,8 +3323,8 @@ private def Smale.FlowConstruction.regularLevelHomeomorphOfFlow {M : Type*} [Top
       invFun := fun y => ⟨F (a - b) y, hdown y⟩
       left_inv := ?_
       right_inv := ?_
-      continuous_toFun := (F.continuous continuous_const continuous_subtype_val).subtype_mk _
-      continuous_invFun := (F.continuous continuous_const continuous_subtype_val).subtype_mk _ }
+      continuous_toFun := (F.continuous continuous_const continuous_subtypeVal).subtype_mk _
+      continuous_invFun := (F.continuous continuous_const continuous_subtypeVal).subtype_mk _ }
   · intro x
     apply Subtype.ext
     change F (a - b) (F (b - a) x) = x
@@ -5103,7 +5103,7 @@ private theorem Smale.RadialFilling.contMDiffAt_direction {n : ℕ} (b : Smale.H
   have hnorm :
     ContMDiff 𝓘(ℝ, Smale.Hemisphere.Ambient (n + 1)) 𝓘(ℝ, Smale.Hemisphere.Ambient (n + 1)) ∞
       (fun w : V => NormedSpace.normalize (w : Smale.Hemisphere.Ambient (n + 1))) :=
-    NoExotic.contMDiff_normalize contMDiff_subtype_val (fun w => w.2)
+    NoExotic.contMDiff_normalize contMDiff_subtypeVal (fun w => w.2)
   have hmem (w : V) :
     NormedSpace.normalize (w : Smale.Hemisphere.Ambient (n + 1)) ∈
       Metric.sphere (0 : Smale.Hemisphere.Ambient (n + 1)) 1 := by
@@ -5329,7 +5329,7 @@ private theorem MorseCancel.exists_actual_regular_level_disk_of_index_cut {E M :
     Degree.FlowCancellation.exists_native_level_flow_cylinder hf hreg S.smooth S.flow S.integral
       (fun y hy => S.descent y (hreg y hy)) z₀
   have hcont : Continuous (fun z : Smale.Hemisphere.Ball 2 => Φ.symm (g z.val)) :=
-    Φ.contMDiffOn_invFun.continuousOn.comp_continuous (g.continuous.comp continuous_subtype_val)
+    Φ.contMDiffOn_invFun.continuousOn.comp_continuous (g.continuous.comp continuous_subtypeVal)
       (fun z => htarget.symm ▸ hbasin z)
   let D : C(Smale.Hemisphere.Ball 2, { y : M // f y = a }) :=
     ⟨fun z => (Φ.symm (g z.val)).1, continuous_fst.comp hcont⟩
@@ -5471,7 +5471,7 @@ private theorem
         (∀ z, Function.Injective (mfderiv (𝓡 1) 𝓘(ℝ, Smale.RegularLevel.Model E) γ z)) → _
   intro hγ hγi hγd
   let γM : C(Smale.Hemisphere.Sphere 1, M) :=
-    ⟨Subtype.val ∘ γ, continuous_subtype_val.comp γ.continuous⟩
+    ⟨Subtype.val ∘ γ, continuous_subtypeVal.comp γ.continuous⟩
   have hγM : ContMDiff (𝓡 1) 𝓘(ℝ, E) ∞ γM :=
     (Smale.RegularLevel.contMDiff_inclusion hf hreg).comp hγ
   have hγMi : Function.Injective γM := Subtype.val_injective.comp hγi

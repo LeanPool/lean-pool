@@ -3998,7 +3998,7 @@ theorem graph_motion_of (hN : IsPreconnected N) (hNM : N ⊆ M) (hR : Rays R) {l
     have h5 : MapsTo (fun x : N × ℝ => ((x.1 : ℂ), x.2)) {x | (x.1 : ℂ) ∈ B ∧ 0 ≤ x.2}
         ((B ∩ M) ×ˢ Ici 0) := fun x hx => ⟨⟨hx.1, hNM x.1.2⟩, hx.2⟩
     have h7 : ContinuousOn (fun x : N × ℝ => ((x.1 : ℂ), x.2)) {x | (x.1 : ℂ) ∈ B ∧ 0 ≤ x.2} :=
-      ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd).continuousOn
+      ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd).continuousOn
     refine (v3.comp h7 h5).congr fun x hx => ?_
     simp only [Function.comp]
     rw [(hY1 θ h x.1).unique (v2 x.1 ⟨hx.1, hNM x.1.2⟩)]
@@ -4008,7 +4008,7 @@ theorem graph_motion_of (hN : IsPreconnected N) (hNM : N ⊆ M) (hR : Rays R) {l
       have := h1.comp (f := fun c : N => (c, (0 : ℝ))) (s := {c : N | (c : ℂ) ∈ B})
           (Continuous.continuousOn (by fun_prop)) fun c hc => ⟨hc, le_rfl⟩
       exact this.congr fun c _ => (withEnd_zero _ _).symm
-    exact h2.continuousAt (continuous_subtype_val.continuousAt.preimage_mem_nhds hB)
+    exact h2.continuousAt (continuous_subtypeVal.continuousAt.preimage_mem_nhds hB)
   -- rays landing together at one parameter do so at all parameters
   have together : ∀ θ ∈ Θ, ∀ θ' ∈ Θ, ∀ c c' : N, Y θ c = Y θ' c → Y θ' c' = Y θ c' := by
     intro θ h θ' h' c c' hcc
@@ -4084,7 +4084,7 @@ theorem graph_motion_of (hN : IsPreconnected N) (hNM : N ⊆ M) (hR : Rays R) {l
         obtain ⟨B, hB, h1⟩ := stab θ θ.2 c₀
         have h2 := h1.comp (f := fun x : N × unitInterval => (x.1, (x.2 : ℝ))) (s :=
             {x | (x.1 : ℂ) ∈ B}) (Continuous.continuousOn (by fun_prop)) fun x hx => ⟨hx, x.2.2.1⟩
-        exact h2.continuousAt ((continuous_subtype_val.comp
+        exact h2.continuousAt ((continuous_subtypeVal.comp
             continuous_fst).continuousAt.preimage_mem_nhds hB)
     have h1 : Continuous fun x : Option Θ × (N × unitInterval) => Φ (x.2.1, (x.1, x.2.2))
         := continuous_prod_of_discrete_left.2 hj
@@ -4212,7 +4212,7 @@ theorem faces (S : SmallCopy N a p K) (hR : Rays R) (hΘ : ∀ θ ∈ Θ, ∃ l 
   have hzm : ∀ c ∈ N, ∀ i < p, z c i ∈ (graph R Θ c)ᶜ := fun c hc i hi => graph_miss S hR
       hΘ hc hi (S.z_mem hc i)
   have hzc : ∀ i, Continuous fun s : N => z (s : ℂ) i := fun i => (continuous_z i).comp
-      continuous_subtype_val
+      continuous_subtypeVal
   have hzΦ : ∀ i < p, ∀ (s : N) x, Φ (s, x) ≠ z s i := fun i hi s x h => hzm s s.2 i hi
       (by rw [← h3 s]; exact ⟨x, h⟩)
   have h0g : (0 : ℂ) ∈ (graph R Θ c)ᶜ := hzm c hc 0 S.pos
@@ -4273,7 +4273,7 @@ theorem lemma_7_2 (hDC : DiskChart) (hCF : CollapseFact) (S : SmallCopy N a p K)
     obtain ⟨q₀, -, -, h3⟩ := hsame s (W s) (hWd s) (hWb s) (hKW s) (hWm s)
     exact (Quotient.sound (h3 (Q s) (hQ1 s) (Or.inl (hQ2 s)))).trans (Quotient.sound (h3 q h1
         (Or.inl h2))).symm
-  have hzc : Continuous fun s : N => z (s : ℂ) p := (continuous_z p).comp continuous_subtype_val
+  have hzc : Continuous fun s : N => z (s : ℂ) p := (continuous_z p).comp continuous_subtypeVal
   have hcont : Continuous fun s : N => (⟦Q s⟧ : Cp p) := by
     rw [continuous_iff_continuousAt]
     intro s₀
@@ -4324,8 +4324,8 @@ theorem lemma_7_2 (hDC : DiskChart) (hCF : CollapseFact) (S : SmallCopy N a p K)
     obtain ⟨O, hO, oO, h0O⟩ := _root_.eventually_nhds_iff.1 hnear
     let q : O → PathSpace p := fun s => ⟨((s : N), G s), S.sub_Xp (s : N).2, hG0 s, hG1 s,
         fun t i h4 h5 h6 => hWm s i h4 h5 (h6 ▸ hO s s.2 t)⟩
-    have hqc : Continuous q := Continuous.subtype_mk ((continuous_subtype_val.comp
-        continuous_subtype_val).prodMk (hGc.comp continuous_subtype_val)) _
+    have hqc : Continuous q := Continuous.subtype_mk ((continuous_subtypeVal.comp
+        continuous_subtypeVal).prodMk (hGc.comp continuous_subtypeVal)) _
     have h4 : ContinuousOn (fun s : N => (⟦Q s⟧ : Cp p)) O := by
       rw [continuousOn_iff_continuous_domRestrict]
       have h5 : O.domRestrict (fun s : N => (⟦Q s⟧ : Cp p)) = fun s => ⟦q s⟧ := by

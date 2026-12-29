@@ -59,7 +59,7 @@ theorem cov_compact {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [T2S
         (fun x => ((H.symm x : f ⁻¹' W) : X)) ''
           (((Subtype.val : W → Y) ⁻¹' N) ×ˢ (univ : Set (f ⁻¹' { y }))),
         (h1.prod finite_univ.isCompact).image
-          (continuous_subtype_val.comp H.symm.continuous),
+          (continuous_subtypeVal.comp H.symm.continuous),
         fun x hx => ?_⟩
     have hx' : x ∈ f ⁻¹' W := n3 hx
     exact ⟨H ⟨x, hx'⟩, ⟨by rw [mem_preimage, w3]; exact hx, mem_univ _⟩, by simp⟩
@@ -93,7 +93,7 @@ theorem cov_compact_on (hU : IsOpen U) (hC : IsCompact C)
     rw [Topology.IsInducing.subtypeVal.isCompact_iff, Subtype.image_preimage_coe,
       inter_eq_right.2 hMU];
     exact hM
-  have h2 := (cov_compact cov (fun y => ?_) h1).image continuous_subtype_val
+  have h2 := (cov_compact cov (fun y => ?_) h1).image continuous_subtypeVal
   · convert h2 using 1
     ext z; constructor
     · rintro ⟨hz, hz'⟩; exact ⟨⟨z, hz, fun h => (hMU hz').2 h⟩, hz', rfl⟩

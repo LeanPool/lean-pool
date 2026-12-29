@@ -39,7 +39,7 @@ private theorem wolffPotential_eq_wolff {n : ℕ} (Q : TopologicalSpace.Opens (F
   change _ = (((μ.map Subtype.val) (euclidBall (x : Fin n → ℝ) t : Set (Fin n → ℝ)) /
     (ENNReal.ofReal t) ^ ((n : ℝ) - p)) ^ (1 / (p - 1))) / ENNReal.ofReal t
   rw [ENNReal.ofReal_rpow_of_pos ht.1,
-    Measure.map_apply (μ := μ) measurable_subtype_coe (euclidBall (x : Fin n → ℝ)
+    Measure.map_apply (μ := μ) measurable_subtypeVal (euclidBall (x : Fin n → ℝ)
         t).isOpen.measurableSet]
 
 /-- `thm:potential#wolff`. One structural constant gives

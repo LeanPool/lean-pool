@@ -190,7 +190,7 @@ theorem redPoint_diskPointInf (f : O[X]) (hf : f.Monic) (hodd : Odd f.natDegree)
   · apply redPoint_eq_infinity_of_lt
     rw [map_inv₀]
     refine (one_lt_inv₀ ?_).mpr ?_
-    · refine zero_lt_iff.mpr ((Valuation.ne_zero_iff _).mpr ?_)
+    · refine pos_iff_ne_zero.mpr ((Valuation.ne_zero_iff _).mpr ?_)
       exact (map_ne_zero_iff _ (IsFractionRing.injective O K)).mpr (infRoot_ne_zero f hf ht ht0)
     · rw [HeightOneSpectrum.valuation_lt_one_iff_mem]; exact infRoot_mem f hf ht
 

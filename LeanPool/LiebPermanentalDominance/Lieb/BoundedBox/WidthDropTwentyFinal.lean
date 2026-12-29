@@ -332,7 +332,7 @@ theorem IsRealAlg.sum {n : ℕ} {ι : Type*} (s : Finset ι) (y : ι → MonoidA
 theorem IsRealAlg.smul {n : ℕ} {y : MonoidAlgebra ℂ (Perm (Fin n))} (hy : IsRealAlg y) {c : ℂ}
     (hc : starRingEnd ℂ c = c) : IsRealAlg (c • y) := by
   intro g
-  rw [coeff_smul, Finsupp.smul_apply, smul_eq_mul, map_mul, hc, hy g]
+  rw [coeff_smul, smul_apply, smul_eq_mul, map_mul, hc, hy g]
 
 theorem isRealAlg_single {n : ℕ} (g : Perm (Fin n)) : IsRealAlg (single g (1 : ℂ)) := by
   intro h
@@ -383,7 +383,7 @@ theorem trace_spechtAct_sum_smul {n : ℕ} (ν : Nat.Partition n) {ι : Type*} (
     (c : ι → ℂ) (y : ι → MonoidAlgebra ℂ (Perm (Fin n))) :
     LinearMap.trace ℂ (spechtSpace ν) (spechtAct ν (∑ i ∈ s, c i • y i)) =
       ∑ i ∈ s, c i * LinearMap.trace ℂ (spechtSpace ν) (spechtAct ν (y i)) := by
-  simp_rw [trace_spechtAct, coeff_sum, Finsupp.finsetSum_apply, coeff_smul, Finsupp.smul_apply,
+  simp_rw [trace_spechtAct, coeff_sum, _root_.sum_apply, coeff_smul, smul_apply,
     smul_eq_mul, Finset.sum_mul, Finset.mul_sum]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun g _ => ?_

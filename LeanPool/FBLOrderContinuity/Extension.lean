@@ -856,7 +856,7 @@ theorem locallyComplemented_poe (p : Exponent) (_hp : p.IsFinite)
   let g : ∀ x : E, B x := (U.map z).lim
   have hg : Tendsto z (U : Filter (Finset E)) (𝓝 g) := (U.map z).le_nhds_lim
   have hpoint (x : E) : Tendsto (fun A => s A x) (U : Filter (Finset E)) (𝓝 (g x : FiniteLp p n)) :=
-    continuous_subtype_val.continuousAt.tendsto.comp ((tendsto_pi_nhds.mp hg) x)
+    continuous_subtypeVal.continuousAt.tendsto.comp ((tendsto_pi_nhds.mp hg) x)
   have hmem (x : E) : ∀ᶠ A in (U : Filter (Finset E)), x ∈ V A := by
     apply Filter.Eventually.filter_mono (Ultrafilter.of_le atTop)
     filter_upwards [eventually_ge_atTop ({x} : Finset E)] with A hA
@@ -950,7 +950,7 @@ private theorem continuousMap_approximate_retraction
     apply ((P (T f) - f).norm_le hε.le).mpr
     intro y
     have heq : (P (T f) - f) y = ∑ i : t, ρ i y * (f i - f y) := by
-      simp only [ContinuousMap.sub_apply, hPval, heval]
+      simp only [sub_apply, hPval, heval]
       simp only [mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul, hsum, one_mul]
     rw [Real.norm_eq_abs, heq]
     calc
@@ -1078,7 +1078,7 @@ private theorem finiteLp_extension_of_approximations {ι : Type w}
   let g : ∀ x : E, B x := (U.map z).lim
   have hg : Tendsto z (U : Filter ι) (𝓝 g) := (U.map z).le_nhds_lim
   have hpoint (x : E) : Tendsto (fun k => S k x) (U : Filter ι) (𝓝 (g x : FiniteLp p n)) :=
-    continuous_subtype_val.continuousAt.tendsto.comp ((tendsto_pi_nhds.mp hg) x)
+    continuous_subtypeVal.continuousAt.tendsto.comp ((tendsto_pi_nhds.mp hg) x)
   let L : E →ₗ[ℝ] FiniteLp p n :=
     { toFun := fun x => g x
       map_add' := fun x y => tendsto_nhds_unique

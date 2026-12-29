@@ -134,7 +134,7 @@ private theorem charge_eq_zero_of_vertexSurplus_eq_zero
     (hX : PolytopeSet X) {F : Face X} (hF : F.rank = 5) (hv : vertexSurplus (F : Set E) = 0) :
       charge (F : Set E) = 0 := by
   have hFne : (F : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff, hF]; omega
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff, hF]; omega
   have hr := Face.rank_eq_finrank_vectorSpan_add_one F hFne
   have h4 : finrank ℝ (vectorSpan ℝ (F : Set E)) = 4 := by omega
   exact ((F.isFaceOf.polytopeSet hX).squareCost_eq_three_of_vertexSurplus_eq_zero h4 hv).1
@@ -151,7 +151,7 @@ private theorem squareCost_eq_of_charge_lt_two (hX : PolytopeSet X)
     {F : Face X} (hF : F.rank = 5) (hu : charge (F : Set E) < 2) :
     squareCost (F : Set E) = if vertexSurplus (F : Set E) = 0 then 3 else 0 := by
   have hFne : (F : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff, hF]; omega
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff, hF]; omega
   have hFf : IsFaceOf (F : Set E) X := F.isFaceOf
   have hFp : PolytopeSet (F : Set E) := hFf.polytopeSet hX
   have hr := Face.rank_eq_finrank_vectorSpan_add_one F hFne
@@ -263,7 +263,7 @@ theorem squareCost_nonneg_of_ncard_eq_sixteen (hX : PolytopeSet X)
     {F : Face X} (hF : F.rank = 5) (hu : 2 ≤ charge (F : Set E)) :
     0 ≤ squareCost (F : Set E) := by
   have hFne : (F : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff, hF]; omega
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff, hF]; omega
   have hFf : IsFaceOf (F : Set E) X := F.isFaceOf
   have hFp : PolytopeSet (F : Set E) := hFf.polytopeSet hX
   have hr := Face.rank_eq_finrank_vectorSpan_add_one F hFne

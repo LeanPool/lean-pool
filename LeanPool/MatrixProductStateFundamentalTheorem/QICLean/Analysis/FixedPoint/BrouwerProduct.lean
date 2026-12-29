@@ -44,8 +44,8 @@ noncomputable def unitIntervalHomeomorphProbabilityVectors :
   continuous_toFun := by
     apply Continuous.subtype_mk
     exact continuous_pi <| Fin.forall_fin_two.2
-      ⟨continuous_const.sub continuous_subtype_val, continuous_subtype_val⟩
-  continuous_invFun := .subtype_mk ((continuous_apply 1).comp continuous_subtype_val) _
+      ⟨continuous_const.sub continuous_subtypeVal, continuous_subtypeVal⟩
+  continuous_invFun := .subtype_mk ((continuous_apply 1).comp continuous_subtypeVal) _
 
 /-- Identify a cube with a product of one-dimensional simplices coordinatewise. -/
 noncomputable def unitCubeHomeomorphProductSimplices

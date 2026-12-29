@@ -384,7 +384,7 @@ theorem trace_spechtAct_swapSum (p : Nat.Partition n) :
     LinearMap.trace ℂ (spechtSpace p) (spechtAct p (swapSum n)) =
       ∑ a : Fin n, ∑ b : Fin n, spechtChar p (swap a b) := by
   rw [trace_spechtAct, swapSum]
-  simp_rw [coeff_sum, Finsupp.finsetSum_apply, coeff_single, Finsupp.single_apply,
+  simp_rw [coeff_sum, sum_apply, coeff_single, Finsupp.single_apply,
     Finset.sum_mul, ite_mul, one_mul, zero_mul]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun a _ => ?_

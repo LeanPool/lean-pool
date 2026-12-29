@@ -139,7 +139,7 @@ theorem nativeStationarySignedWeakTorusWindow_moment (P : ProbabilityMeasure Ω)
   have hTm : Measurable (fun p : Icc (0 : ℝ) (h : ℝ) × Ω => T p.1 p.2) :=
     (continuous_torusTrajectoryPositionEval period).measurable.comp
       ((hξ.comp measurable_snd).prodMk
-        ((continuous_real_toNNReal.comp continuous_subtype_val).measurable.comp
+        ((continuous_real_toNNReal.comp continuous_subtypeVal).measurable.comp
           measurable_fst))
   have hDriftm : Measurable (D.drift vis) := (D.continuous_drift vis).measurable
   obtain ⟨u, hu, _⟩ := F.solution.equation r vis

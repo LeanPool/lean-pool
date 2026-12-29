@@ -44,16 +44,16 @@ lemma poissonCubeCloud_apply {d : ℕ} (z : Fin d → ℤ)
     (c : PoissonFiniteCloud (Poisson.cube z)) {B : Set (Poisson.E d)} (hB : MeasurableSet B) :
     poissonCubeCloud z c B = (poissonCubeCount z c B : ℝ≥0∞) := by
   classical
-  rw [poissonCubeCloud, Measure.map_apply measurable_subtype_coe hB]
+  rw [poissonCubeCloud, Measure.map_apply measurable_subtypeVal hB]
   simp only [poissonFiniteCloudMeasure, FunLike.coe_sum, Finset.sum_apply,
     poissonCubeCount, Nat.cast_sum]
   apply Finset.sum_congr rfl
   intro i _
   by_cases h : (c.2.val i).val ∈ B <;>
-    simp [Measure.dirac_apply' _ (hB.preimage measurable_subtype_coe), h]
+    simp [Measure.dirac_apply' _ (hB.preimage measurable_subtypeVal), h]
 
 lemma measurable_poissonCubeCloud {d : ℕ} (z : Fin d → ℤ) : Measurable (poissonCubeCloud z) :=
-  (Measure.measurable_map _ measurable_subtype_coe).comp (measurable_poissonFiniteCloudMeasure _)
+  (Measure.measurable_map _ measurable_subtypeVal).comp (measurable_poissonFiniteCloudMeasure _)
 
 /-- Decode all local clouds into their locally finite counting measure. -/
 noncomputable def poissonConfigurationMeasure {d : ℕ} (c : PoissonConfiguration d) :
@@ -117,7 +117,7 @@ theorem poissonConfigurationMeasure_injective {d : ℕ} :
   intro c c' h
   funext z
   apply poissonFiniteCloudMeasure_injective
-  apply (MeasurableEmbedding.subtype_coe (Poisson.measurableSet_cube z)).map_injective
+  apply (MeasurableEmbedding.subtypeVal (Poisson.measurableSet_cube z)).map_injective
   have hh := congrArg (fun μ : Measure (Poisson.E d) => μ.restrict (Poisson.cube z)) h
   simpa only [poissonConfigurationMeasure_restrict_cube, poissonCubeCloud] using hh
 

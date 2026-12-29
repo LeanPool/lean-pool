@@ -297,7 +297,7 @@ private theorem CuspUniformization.exponential_logarithmicPeriod (C : ℂ → Ma
         (2 * Real.pi * Complex.I : ℂ) * (s * (ToricSpace.cuspVector v i : ℂ)) =
           (ToricSpace.cuspVector v i : ℂ) * (2 * Real.pi * Complex.I * s)
         by ring,
-      Complex.exp_int_mul]
+      Complex.exp_intCast_mul]
   rw [he]
   exact mul_comm _ _
 
@@ -797,7 +797,7 @@ private theorem CuspUniformization.mem_logDomain (ε : ℝ) (p : ℂ × ComplexP
 private def CuspUniformization.puncturedTubeOpen (ε : ℝ) :
     TopologicalSpace.Opens (ToricSpace.Tube (CuspQuotient.disc ε)) :=
   ⟨{x | ToricSpace.time (x : ToricSpace.Space) ≠ 0},
-    isOpen_ne_fun (ToricSpace.time_holomorphic.continuous.comp continuous_subtype_val)
+    isOpen_ne_fun (ToricSpace.time_holomorphic.continuous.comp continuous_subtypeVal)
       continuous_const⟩
 
 private abbrev CuspUniformization.PuncturedTube (ε : ℝ) :=
@@ -885,7 +885,7 @@ private theorem CuspUniformization.totalExponentialLift_holomorphic (ε : ℝ) :
       ContMDiffAt (modelWithCornersSelf ℂ (ℂ × ComplexPlane₂))
         (modelWithCornersSelf ℂ (ToricCharts.CoordinateSpace 3)) ω (totalExponentialLift ε) p :=
     ChartedSpace.liftPropWithinAt_subtypeVal_comp_iff ..
-  exact he.mp (totalExponentialPoint_holomorphic.comp contMDiff_subtype_val p)
+  exact he.mp (totalExponentialPoint_holomorphic.comp contMDiff_subtypeVal p)
 
 private theorem CuspUniformization.puncturedExponential_surjective (ε : ℝ) :
     Function.Surjective (puncturedExponential ε) := by
@@ -1208,7 +1208,7 @@ private theorem
   apply he.mp
   have h := (logDeckTransform_holomorphic C ε hC g).contMDiffOn
   exact
-    (h.contMDiffAt ((logDomain ε).isOpen.mem_nhds x.2)).comp x contMDiff_subtype_val.contMDiffAt
+    (h.contMDiffAt ((logDomain ε).isOpen.mem_nhds x.2)).comp x contMDiff_subtypeVal.contMDiffAt
 
 private theorem
     CuspUniformization.logCover_continuousConstSMul (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ)

@@ -90,7 +90,7 @@ theorem exists_countable_subset_closure [SecondCountableTopology X] (S : Set X) 
   obtain ⟨T, hTc, hTd⟩ := exists_countable_dense S
   refine ⟨Subtype.val '' T, image_subset_iff.2 fun x _ => x.property, hTc.image _, fun x hx => ?_⟩
   have : (⟨x, hx⟩ : S) ∈ closure T := hTd.closure_eq ▸ mem_univ _
-  exact image_closure_subset_closure_image continuous_subtype_val ⟨_, this, rfl⟩
+  exact image_closure_subset_closure_image continuous_subtypeVal ⟨_, this, rfl⟩
 
 variable [SecondCountableTopology X] [CountableDenseHomogeneousSpace X]
 
@@ -274,7 +274,7 @@ theorem exists_isCompact_interior_inter_orbit (p : X) :
     exact hG.preimage h.symm.continuous
   -- Two disjoint dense `G_δ` subsets of the Baire space `P`.
   have hEP : (Subtype.val ⁻¹' E : Set P).Countable := hEc.preimage Subtype.val_injective
-  have hG1 : IsGδ (Subtype.val ⁻¹' (O \ E)ᶜ : Set P) := hG'.preimage continuous_subtype_val
+  have hG1 : IsGδ (Subtype.val ⁻¹' (O \ E)ᶜ : Set P) := hG'.preimage continuous_subtypeVal
   have hG1d : Dense (Subtype.val ⁻¹' (O \ E)ᶜ : Set P) :=
     hTd.mono fun y hy hyOE => hyOE.2 (Or.inl ⟨y, hy, rfl⟩)
   have hG2d : Dense (Subtype.val ⁻¹' E : Set P)ᶜ := by

@@ -348,14 +348,14 @@ private theorem padded_top_order {n m : ℕ} (hk : m + 1 < n + 1)
       obtain ⟨u, rfl⟩ := ht y
       have h := hw hk i.rev u
       simp only [Fin.rev_rev] at h
-      simpa only [s, ContinuousMap.smul_apply, smul_eq_mul, mul_comm] using (div_lt_iff₀ hs).mp h
+      simpa only [s, smul_apply, smul_eq_mul, mul_comm] using (div_lt_iff₀ hs).mp h
   · rintro ⟨ho, hw⟩
     constructor
     · intro u i j hij
       exact (mul_lt_mul_iff_of_pos_left hs).mp (ho (t u) (Fin.rev_lt_rev.mpr hij))
     · intro _ i u
       apply (div_lt_iff₀ hs).mpr
-      simpa only [s, ContinuousMap.smul_apply, smul_eq_mul, mul_comm] using hw i.rev (t u)
+      simpa only [s, smul_apply, smul_eq_mul, mul_comm] using hw i.rev (t u)
 
 /-- For the actual padded DOV `T:airy-line` laws, the finite exterior tests of
 Corwin–Hammond Definition 2.2 satisfy the top-block identity in Proposition

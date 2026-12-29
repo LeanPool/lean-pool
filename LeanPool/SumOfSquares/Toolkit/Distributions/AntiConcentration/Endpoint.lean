@@ -84,7 +84,7 @@ theorem isSumSq_scaledBoxMajorant (u δ : ℝ) : IsSumSq (scaledBoxMajorant u δ
 /-- The rescaled box majorant has degree at most `4 ⌊u²/(8δ²)⌋`. -/
 theorem totalDegree_scaledBoxMajorant_le (u δ : ℝ) :
     (scaledBoxMajorant u δ).totalDegree ≤ 4 * boxIndex (δ / u) := by
-  refine (totalDegree_aeval_le (D := 1) _ fun _ ↦ (totalDegree_C_mul_le _ _).trans
+  refine (totalDegree_aeval_le (D := 1) _ fun _ _ ↦ (totalDegree_C_mul_le _ _).trans
     (totalDegree_X _).le).trans ?_
   rw [mul_one]
   exact totalDegree_boxMajorant_le _
@@ -119,7 +119,7 @@ private theorem coeff_aeval_C_mul_X (a : ℝ) (p : MvPolynomial (Fin 1) ℝ) (n 
         hmn (Finsupp.single_injective 0 h)
       simp only [h, ↓reduceIte, mul_zero]
   | add p q hp hq =>
-    simp only [map_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hp, hq, mul_add]
+    simp only [map_add, AddMonoidAlgebra.coeff_add, add_apply, hp, hq, mul_add]
 
 private theorem aeval_neg_boxPoly (n : ℕ) :
     aeval (fun _ ↦ C (-1) * X 0 : Fin 1 → MvPolynomial (Fin 1) ℝ) (boxPoly n) = boxPoly n := by

@@ -509,7 +509,7 @@ private theorem activeBoxRows_negated {k m : ℕ} (f : RowProfiles k)
   unfold activeBoxRows
   apply Finset.filter_congr
   intro j _
-  simp only [negatedRows, ContinuousMap.neg_apply, neg_ne_zero]
+  simp only [negatedRows, neg_apply, neg_ne_zero]
 
 /-- T:airy-lp, Step 3: both attained passage values satisfy the sparse-box bound. -/
 theorem passage_abs_le_sparse_boxes {k m : ℕ} (f : RowProfiles k) (xy : TimeInterval)
@@ -555,11 +555,11 @@ theorem passage_abs_le_sparse_boxes {k m : ℕ} (f : RowProfiles k) (xy : TimeIn
   -- The opposite maximizing tuples give the matching lower bounds by negation.
   have hnegγ : pathLength (negatedRows f) xy γ = -lastPassage f xy := by
     rw [show pathLength (negatedRows f) xy γ = -pathLength f xy γ by
-      simp only [pathLength, negatedRows, ContinuousMap.neg_apply,
+      simp only [pathLength, negatedRows, neg_apply,
         neg_sub_neg, ← Finset.sum_neg_distrib, neg_sub], hγ]
   have hγδ : pathLength f xy δ = -lastPassage (negatedRows f) xy := by
     rw [show pathLength f xy δ = -pathLength (negatedRows f) xy δ by
-      simp only [pathLength, negatedRows, ContinuousMap.neg_apply,
+      simp only [pathLength, negatedRows, neg_apply,
         neg_sub_neg, ← Finset.sum_neg_distrib, neg_sub], hδ]
   have hlowf : -(((m + m - 1 : ℕ) : ℝ) * ((N : ℝ) * D)) ≤ lastPassage f xy := by
     calc

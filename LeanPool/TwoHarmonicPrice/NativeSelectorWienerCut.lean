@@ -40,7 +40,7 @@ theorem retain_cont : Continuous (Function.uncurry retain) := by
   apply ContinuousMap.continuous_of_continuous_uncurry
   exact
     continuous_eval.comp
-      ((continuous_subtype_val.comp (continuous_snd.comp continuous_fst)).prodMk
+      ((continuous_subtypeVal.comp (continuous_snd.comp continuous_fst)).prodMk
         (continuous_snd.min (continuous_fst.comp continuous_fst)))
 
 theorem retain_m (t : ℝ≥0) : Measurable (retain t) :=

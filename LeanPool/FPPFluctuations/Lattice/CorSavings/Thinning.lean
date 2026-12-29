@@ -185,11 +185,11 @@ theorem corSavings_undo_thinning (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     {B : ℝ} (h : ENNReal.ofReal (Real.exp (-B)) ≤ corThinLaw F A α E) :
     ENNReal.ofReal (Real.exp (-(2 * B + A.card * (α.1 : ℝ) ^ 2))) ≤ P E := by
   let V := (A.card : ℝ) * (α.1 : ℝ) ^ 2
-  have ht := (pow_le_pow_left' h 2).trans (corThinLaw_measure_sq_le F P hP A α E hE)
+  have ht := (pow_le_pow_left h 2).trans (corThinLaw_measure_sq_le F P hP A α E hE)
   have he : ENNReal.ofReal (Real.exp (-(2 * B + V))) * ENNReal.ofReal (Real.exp V) =
       ENNReal.ofReal (Real.exp (-B)) ^ 2 := by
     rw [← ENNReal.ofReal_mul (Real.exp_nonneg _), ← Real.exp_add, ← ENNReal.ofReal_pow
-      (Real.exp_nonneg _), ← Real.exp_nat_mul]
+      (Real.exp_nonneg _), ← Real.exp_natCast_mul]
     congr 2
     push_cast
     ring

@@ -75,7 +75,7 @@ lemma exists_sqrt {S : Set V} (hS : IsOpen S) (hc : Convex ℝ S) {g : V → ℂ
   · exact continuousOn_const.mul ((h1.sub continuousOn_const).div_const 2).cexp
   · have e1 : exp (L x) = g x := h2 hx
     have e2 : exp (L a) = g a := h2 ha
-    rw [mul_pow, ← exp_nat_mul, hb,
+    rw [mul_pow, ← exp_natCast_mul, hb,
       show ((2 : ℕ) : ℂ) * ((L x - L a) / 2) = L x - L a by push_cast; ring, exp_sub, e1,
       e2, mul_div_cancel₀ _ (h0 a ha)]
 

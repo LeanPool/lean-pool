@@ -2487,29 +2487,17 @@ theorem lagrange4_1BQCutSP_pos_j4 (cDih r1 c0 : OxI.QR) (cHalfSub cTwoDih cR1 c0
       obtain ⟨fSol, fD0, fD1, fD2, hSol, hD0, hD1, hD2, hDelPos, hSolEq, hD0Eq, hD1Eq, hD2Eq⟩ :=
         j4_geom_sound true hb hin hsq hinv hd0 hd1 hd2
           (sActiveEncl_of_eqOn (Y := (mkTetraPre56 box).delta) (j4ToSJet_isFull _ _ _)
-            (j4ToSJet_hess_rows _ _ hin _)
-            (j4TetraPreAxis5_delta_eqOn box ha3c ha4c)
-            hDel0)
+            (j4ToSJet_hess_rows _ _ hin _) (j4TetraPreAxis5_delta_eqOn box ha3c ha4c) hDel0)
           (sActiveEncl_of_eqOn (Y := mkEulerA2Jet56 box.a (mkTetraPre56 box)) (j4ToSJet_isFull _ _
-            _) (j4ToSJet_hess_rows _ _ hin _)
-            (j4TetraPreAxis5_eulerA2_eqOn box ha3c ha4c)
-            hEA20)
+            _) (j4ToSJet_hess_rows _ _ hin _) (j4TetraPreAxis5_eulerA2_eqOn box ha3c ha4c) hEA20)
           (sActiveEncl_of_eqOn (Y := mkD4Jet0 box.a (mkTetraPre56 box)) (j4ToSJet_isFull _ _ _)
-            (j4ToSJet_hess_rows _ _ hin _)
-            (j4TetraPreAxis5_dih0_eqOn box ha3c ha4c)
-            hD4_00)
+            (j4ToSJet_hess_rows _ _ hin _) (j4TetraPreAxis5_dih0_eqOn box ha3c ha4c) hD4_00)
           (sActiveEncl_of_eqOn (Y := mkD4Jet1 box.a (mkTetraPre56 box)) (j4ToSJet_isFull _ _ _)
-            (j4ToSJet_hess_rows _ _ hin _)
-            (j4TetraPreAxis5_dih1_eqOn box ha3c ha4c)
-            hD4_10)
+            (j4ToSJet_hess_rows _ _ hin _) (j4TetraPreAxis5_dih1_eqOn box ha3c ha4c) hD4_10)
           (sActiveEncl_of_eqOn (Y := mkD4Jet2 box.a (mkTetraPre56 box)) (j4ToSJet_isFull _ _ _)
-            (j4ToSJet_hess_rows _ _ hin _)
-            (j4TetraPreAxis5_dih2_eqOn box ha3c ha4c)
-            hD4_20)
+            (j4ToSJet_hess_rows _ _ hin _) (j4TetraPreAxis5_dih2_eqOn box ha3c ha4c) hD4_20)
       have hw0 := fj_linAff0_encl (b := cur) ((1 / 2 : ℝ) * ((25 / 13 : ℝ) * const1)) (2 * (qrToQ
-        cDih : ℝ))
-        ph_siMem_halfRhoSlope
-        (by rw [add_comm]; exact V2Sound.siMem_add
+        cDih : ℝ)) ph_siMem_halfRhoSlope (by rw [add_comm]; exact V2Sound.siMem_add
               (V2Sound.siMem_mul56 (V2Sound.siMem_sub (hb.c_mem 0) fj_siMem_two)
                 ph_siMem_halfRhoSlope) hTwo)
       have hw1 := fj_linAff1_encl (b := cur) ((1 / 2 : ℝ) * ((25 / 13 : ℝ) * const1)) 0
@@ -2541,18 +2529,15 @@ theorem lagrange4_1BQCutSP_pos_j4 (cDih r1 c0 : OxI.QR) (cHalfSub cTwoDih cR1 c0
       have h12 := sActiveEncl_of_eqOn (j4ToSJet_isFull _ _ _) (j4ToSJet_hess_rows _ _ hin _)
         (j4_eqOn_add true box.a hin _ _) (by
           rw [sAddJet56K_eq]
-          exact V2Sound.sActiveEncl_add hb
-            hwd0 hwd1)
+          exact V2Sound.sActiveEncl_add hb hwd0 hwd1)
       have h123 := sActiveEncl_of_eqOn (j4ToSJet_isFull _ _ _) (j4ToSJet_hess_rows _ _ hin _)
         (j4_eqOn_add true box.a hin _ _) (by
           rw [sAddJet56K_eq]
-          exact V2Sound.sActiveEncl_add hb
-            h12 hwd2)
+          exact V2Sound.sActiveEncl_add hb h12 hwd2)
       have hmain := sActiveEncl_of_eqOn (j4ToSJet_isFull _ _ _) (j4ToSJet_hess_rows _ _ hin _)
         (j4_eqOn_add true box.a hin _ _) (by
           rw [sAddJet56K_eq]
-          exact V2Sound.sActiveEncl_add hb
-            hsK h123)
+          exact V2Sound.sActiveEncl_add hb hsK h123)
       have hlinE : V2Sound.SActiveEncl box cur
           (fun y => (-(sol0 * (1 / 2 : ℝ)) - Real.pi * (qrToQ cDih : ℝ) + (qrToQ c0 : ℝ)) +
             (y 0 * 2 - (y 1 + y 2)) * (qrToQ r1 : ℝ))
@@ -2575,10 +2560,8 @@ theorem lagrange4_1BQCutSP_pos_j4 (cDih r1 c0 : OxI.QR) (cHalfSub cTwoDih cR1 c0
           · ext v; dsimp only [f]; simp only [Pi.add_apply, Pi.sub_apply,
             ContinuousLinearMap.proj_apply]
           · ext v; change (2 * (qrToQ r1 : ℝ)) * v 0 + (-(qrToQ r1 : ℝ)) * v 1 + (-(qrToQ r1 : ℝ)) *
-            v 2 =
-              0 + (qrToQ r1 : ℝ) * (2 * v 0 - (v 1 + v 2)); ring
-        have hp1 : ∀ (i : Fin 6) (x : Fin 6 → ℝ),
-            OxCompact.Partial2.partial1 i f x =
+            v 2 = 0 + (qrToQ r1 : ℝ) * (2 * v 0 - (v 1 + v 2)); ring
+        have hp1 : ∀ (i : Fin 6) (x : Fin 6 → ℝ), OxCompact.Partial2.partial1 i f x =
               match i.val with
               | 0 => 2 * (qrToQ r1 : ℝ)
               | 1 => -(qrToQ r1 : ℝ)

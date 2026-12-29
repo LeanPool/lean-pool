@@ -222,7 +222,7 @@ private theorem fresh_candidate_bound {C ℓ p c B A h : ℝ} {k : ℕ}
     linarith only [card_gateCands_le ℓ, hsq]
   have hrate := mul_le_mul_of_nonneg_right hB (Nat.cast_nonneg (α := ℝ) k)
   have heq : p ^ k = Real.exp (Real.log p * k) := by
-    rw [mul_comm, Real.exp_nat_mul, Real.exp_log hp]
+    rw [mul_comm, Real.exp_natCast_mul, Real.exp_log hp]
   calc
     _ ≤ ((4 * Real.pi + 4) * ℓ ^ 2) *
         (C * ℓ ^ C * Real.exp (-(c * B * k)) / (p ^ k / 2)) :=

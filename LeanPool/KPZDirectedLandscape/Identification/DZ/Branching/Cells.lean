@@ -43,7 +43,7 @@ theorem isClosed_nearMaxOn (a b e : ℝ) : IsClosed (nearMaxOn a b e) := by
     simp only [S, ofPred_forall]
     refine isClosed_iInter fun u => ?_
     have hx : Continuous fun q : (C(ℝ, ℝ) × C(ℝ, ℝ)) × Icc a b => (q.2 : ℝ) :=
-      continuous_subtype_val.comp continuous_snd
+      continuous_subtypeVal.comp continuous_snd
     have h1 : Continuous fun q : (C(ℝ, ℝ) × C(ℝ, ℝ)) × Icc a b => q.1.1 :=
       continuous_fst.comp continuous_fst
     have h2 : Continuous fun q : (C(ℝ, ℝ) × C(ℝ, ℝ)) × Icc a b => q.1.2 :=

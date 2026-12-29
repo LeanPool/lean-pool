@@ -113,7 +113,7 @@ theorem weightDifference_eq_of_equalArea
   have hpowerDist_cont (q : Fin n) :
       Continuous fun x : X => PowerDiagram.powerDist s w' q x.1 := by
     unfold PowerDiagram.powerDist
-    exact (((continuous_subtype_val.sub continuous_const).norm.pow 2).sub
+    exact (((continuous_subtypeVal.sub continuous_const).norm.pow 2).sub
       continuous_const)
   have hUopen : IsOpen U := by
     rw [hUO]
@@ -122,7 +122,7 @@ theorem weightDifference_eq_of_equalArea
         isOpen_lt (hpowerDist_cont i.1) (hpowerDist_cont j.1)
   have hUclosed : IsClosed U := by
     exact isClosed_iUnion_of_finite fun i =>
-      (PowerDiagram.cell_isClosed s w i.1).preimage continuous_subtype_val
+      (PowerDiagram.cell_isClosed s w i.1).preimage continuous_subtypeVal
   have hUnonempty : U.Nonempty := by
     have hK : 0 < K.area :=
       (NRR.SolidConvexBody.ofConvexBody K).area_pos

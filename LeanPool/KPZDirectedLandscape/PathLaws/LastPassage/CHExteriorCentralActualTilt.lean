@@ -101,8 +101,8 @@ theorem ch_central_graph_nullMeasurable
   let C : Set (Icc (0 : ℝ) (T : ℝ)) := {u | (1 : ℝ) ≤ u ∧ (u : ℝ) ≤ (T : ℝ) - 1}
   have hC : IsCompact C := by
     apply isCompact_univ.of_isClosed_subset _ (subset_univ _)
-    exact (isClosed_le continuous_const continuous_subtype_val).inter
-      (isClosed_le continuous_subtype_val continuous_const)
+    exact (isClosed_le continuous_const continuous_subtypeVal).inter
+      (isClosed_le continuous_subtypeVal continuous_const)
   let E : Set (Fin (n + 1) → C(Icc (0 : ℝ) (T : ℝ), ℝ)) :=
     {p | (∀ u ∈ C, StrictMono (fun i => p i u)) ∧ ∀ u ∈ C, f u < p 0 u}
   let H : Set (Fin (n + 1) → C(Icc (0 : ℝ) (T : ℝ), ℝ)) :=
@@ -361,8 +361,8 @@ theorem ch_exterior_central_full_split
   have hF : Measurable F := (ch_brownian_bridge_vector_exterior_central_split_law hs hst htT x y).1
   have hS : IsCompact S := by
     apply isCompact_univ.of_isClosed_subset _ (subset_univ _)
-    exact (isClosed_le continuous_subtype_val continuous_const).union
-      (isClosed_le continuous_const continuous_subtype_val)
+    exact (isClosed_le continuous_subtypeVal continuous_const).union
+      (isClosed_le continuous_const continuous_subtypeVal)
   obtain ⟨_, hAnull, _, hApos, _⟩ := ch_bridge_product_measurable_wall_conditioning
     T (by linarith) n x y hx hy S hS f g hfg hxg hyg
   change NullMeasurableSet A μ at hAnull
@@ -370,8 +370,8 @@ theorem ch_exterior_central_full_split
   let C : Set (Icc (0 : ℝ) (T : ℝ)) := {u | (1 : ℝ) ≤ u ∧ (u : ℝ) ≤ (T : ℝ)-1}
   have hC : IsCompact C := by
     apply isCompact_univ.of_isClosed_subset _ (subset_univ _)
-    exact (isClosed_le continuous_const continuous_subtype_val).inter
-      (isClosed_le continuous_subtype_val continuous_const)
+    exact (isClosed_le continuous_const continuous_subtypeVal).inter
+      (isClosed_le continuous_subtypeVal continuous_const)
   let E : Set (Fin (n + 1) → C(Icc (0 : ℝ) (T : ℝ), ℝ)) :=
     {p | (∀ u ∈ C, StrictMono (fun i => p i u)) ∧ ∀ u ∈ C, f u < p 0 u}
   obtain ⟨_, hEnull, _, _, _⟩ := ch_bridge_product_measurable_wall_conditioning
@@ -483,8 +483,8 @@ theorem ch_exterior_central_actual_tilt
   -- The exterior law is a probability measure after positive strip conditioning.
   have hS : IsCompact S := by
     apply isCompact_univ.of_isClosed_subset _ (subset_univ _)
-    exact (isClosed_le continuous_subtype_val continuous_const).union
-      (isClosed_le continuous_const continuous_subtype_val)
+    exact (isClosed_le continuous_subtypeVal continuous_const).union
+      (isClosed_le continuous_const continuous_subtypeVal)
   obtain ⟨_, _, _, hApos, _⟩ := ch_bridge_product_measurable_wall_conditioning
     T (by linarith) n x y hx hy S hS f g hfg hxg hyg
   change 0 < μ A at hApos

@@ -29,7 +29,7 @@ def brownianChamberPathFreezeAt {n : ℕ} (s r : ℝ≥0)
     (X : Fin n → C(Set.Icc (0 : ℝ) s, ℝ)) : Fin n → C(Set.Icc (0 : ℝ) s, ℝ) :=
   fun i => (X i).comp ⟨fun t => ⟨max t.1 (↑(min r s) : ℝ),
     t.2.1.trans (le_max_left _ _), max_le t.2.2 (by exact_mod_cast min_le_right r s)⟩,
-    (continuous_subtype_val.max continuous_const).subtype_mk _⟩
+    (continuous_subtypeVal.max continuous_const).subtype_mk _⟩
 
 private theorem measurable_freezeAt {n : ℕ} (s r : ℝ≥0) :
     Measurable (brownianChamberPathFreezeAt (n := n) s r) := by
@@ -64,7 +64,7 @@ def brownianChamberPathExtendSuffix {n : ℕ} (a q : ℝ≥0)
       have h : max t.1 (a : ℝ) ≤ (a : ℝ) + q :=
         max_le (by simpa only [NNReal.coe_add] using t.2.2) (by exact le_add_of_nonneg_right q.2)
       linarith⟩,
-    ((continuous_subtype_val.max continuous_const).sub continuous_const).subtype_mk _⟩
+    ((continuous_subtypeVal.max continuous_const).sub continuous_const).subtype_mk _⟩
 /-- The frozen compact path is determined by its relative-clock suffix, by
 `brownianChamberPathSuffix` (DOV `SS:brownian`). -/
 theorem brownianChamberPathExtendSuffix_suffix {n : ℕ} (a q : ℝ≥0)

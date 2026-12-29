@@ -75,11 +75,11 @@ theorem corSavings_rate_of_block
   have hp : ENNReal.ofReal (Real.exp (-((r : ℝ) * B + Real.log 2))) ≤
       P (corFreeEvent 0 (n.val • z.1) (n.val * t)) := by
     rw [neg_add, Real.exp_add, ENNReal.ofReal_mul (Real.exp_nonneg _), hhalf,
-      show -((r : ℝ) * B) = (r : ℝ) * (-B) by ring, Real.exp_nat_mul, ENNReal.ofReal_pow
+      show -((r : ℝ) * B) = (r : ℝ) * (-B) by ring, Real.exp_natCast_mul, ENNReal.ofReal_pow
         (Real.exp_nonneg _)]
     calc
       _ ≤ P (corFreeEvent 0 (r • w) ((r : ℝ) * b)) * P (corFreeEvent 0 q ((r : ℝ) * L)) :=
-        mul_le_mul' ((pow_le_pow_left' hblock r).trans
+        mul_le_mul' ((pow_le_pow_left hblock r).trans
           (corSavings_repeat_probability hP w b r)) hclose
       _ ≤ P (corFreeEvent 0 (n.val • z.1) (n.val * t)) := by
         refine (corFreeEvent_measure_mul_le hP _ _ _ _).trans ?_

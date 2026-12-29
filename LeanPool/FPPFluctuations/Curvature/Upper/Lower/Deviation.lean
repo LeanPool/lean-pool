@@ -352,19 +352,16 @@ theorem upper_large_lowerDeviation (F : Measure ℝ≥0) [IsProbabilityMeasure F
     (hμ : IsTimeConstant P μ) (ρ : ℝ) (hρ : 0 < ρ) (hρ' : ρ < 1 / 2) :
     ∃ X₀ A₁ : ℝ, 1 ≤ X₀ ∧ 1 ≤ A₁ ∧ ∀ (n : ℕ) (A : ℝ), 1 ≤ n → A₁ ≤ A →
       UpperRecordTail P μ ρ n A → ∀ y : ℤ, |(y : ℝ)| ≤ n → ∀ x : ℝ, X₀ ≤ x →
-        ENNReal.ofReal (Real.exp (-x)) <
-          P {ω | envelopeB μ ρ (A * x) n ((y : ℝ) / n) / 4 <
+        ENNReal.ofReal (Real.exp (-x)) < P {ω | envelopeB μ ρ (A * x) n ((y : ℝ) / n) / 4 <
             |(passageTime ω 0 (vtx n y) : ℝ) - n * slopeCost μ ((y : ℝ) / n)|} →
         P {ω | (passageTime ω 0 (vtx n y) : ℝ) - n * slopeCost μ ((y : ℝ) / n) <
-            -(envelopeB μ ρ (A * x) n ((y : ℝ) / n) / 4)} ≤
-          ENNReal.ofReal (Real.exp (-x) / 2) := by
+          -(envelopeB μ ρ (A * x) n ((y : ℝ) / n) / 4)} ≤ ENNReal.ofReal (Real.exp (-x) / 2) := by
   classical
   obtain ⟨q, Cw, hq, hCw, hScales⟩ := upper_failure_scales F hF P hP μ hμ ρ hρ hρ'
   let W := max 1 Cw
   have hW : 1 ≤ W := le_max_left _ _
   have hW₀ := zero_lt_one.trans_le hW
-  obtain ⟨C, θ₀, hC, hθ₀, hExt⟩ :=
-    upperLower_extension F hF P hP μ hμ ρ hρ hρ' W (1 + W * 80) hW₀
+  obtain ⟨C, θ₀, hC, hθ₀, hExt⟩ := upperLower_extension F hF P hP μ hμ ρ hρ hρ' W (1 + W * 80) hW₀
   obtain ⟨M, hM, hMbig⟩ := scLargeLower_exists_cap hρ hρ' hC
   have hM₁ : 1 ≤ (M : ℝ) := by exact_mod_cast hM
   have hMpos := zero_lt_one.trans_le hM₁
@@ -455,8 +452,7 @@ theorem upper_large_lowerDeviation (F : Measure ℝ≥0) [IsProbabilityMeasure F
   swap
   · exact hWide n y A x Q w ((show 1 ≤ n from hn)) hy
       ((le_max_left _ _).trans ((le_max_right _ _).trans hA)) hx₁ hQ.le (le_of_not_ge hwε) hwQ
-  obtain ⟨hwW, hQlin, hqAx⟩ :=
-    upper_lower_linear_scale μ hn hρ hρ' ht hq hZ hw hwC hQlow rfl rfl
+  obtain ⟨hwW, hQlin, hqAx⟩ := upper_lower_linear_scale μ hn hρ hρ' ht hq hZ hw hwC hQlow rfl rfl
   have ⟨hxsmall, hQsmall⟩ := hSmall hnR ((le_max_left _ _).trans hA) hx₁ hqAx hQlin
     (hQup.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity)))
   have hV : 0 < 2 + b₀ * (k : ℝ) ^ ρ * (d + s₀) := by positivity
@@ -480,8 +476,7 @@ theorem upper_large_lowerDeviation (F : Measure ℝ≥0) [IsProbabilityMeasure F
   let tilt (cap : Bool) := if cap then symmSecant μ t (w / n) else b
   have htilt (cap : Bool) := upper_lower_tilt_bounds μ hn' hw hQ heq hb cap
   have hprofile := upperTailProfile_of_upperRecordTail P μ hρ hρ' hA' hx₁ hreg
-  have hExt' (a' : ℝ) (hal : a ≤ a') (hau : a' ≤ 1) (cap : Bool)
-      (i j : ScLargeLowerCell B) :=
+  have hExt' (a' : ℝ) (hal : a ≤ a') (hau : a' ≤ 1) (cap : Bool) (i j : ScLargeLowerCell B) :=
     hExt₁ n Z x t a' ((le_max_left _ _).trans hnN) hal hau hZ hx₁ ht hprofile
       hwQ hwW cap (tilt cap) (htilt cap).1 i j
   let Back : Set (Config 1) := {ω | ∃ p z : Vertex 1, ‖point p‖ ≤ K * n ∧ ‖point z‖ ≤ K * n ∧
@@ -492,8 +487,7 @@ theorem upper_large_lowerDeviation (F : Measure ℝ≥0) [IsProbabilityMeasure F
   have hGood (cap : Bool) {ω : Config 1} (hω : ω ∉ Back) {p z : Vertex 1}
       (hp : max |scCoordR n p| |scCoordY t w p| ≤ J)
       (hz : max |scCoordR n z| |scCoordY t w z| ≤ J)
-      (hd : max |scCoordR n (z - p)| |scCoordY t w (z - p)| ≤ J)
-      (hr : scCoordR n (z - p) ≤ -η) :
+      (hd : max |scCoordR n (z - p)| |scCoordY t w (z - p)| ≤ J) (hr : scCoordR n (z - p) ≤ -η) :
       Dback ≤ ((passageTime ω p z : ℝ) - scLinear μ t (tilt cap) (z - p)) / Q := by
     exact upperLower_good_backward F P hP μ hμ hn' hw hQ (by dsimp [J]; positivity)
       hη hεback.le hg ht hwW le_rfl hεK hQback hb hζ (htilt cap).2 hω hp hz hd hr
@@ -516,8 +510,7 @@ theorem upper_large_lowerDeviation (F : Measure ℝ≥0) [IsProbabilityMeasure F
       linarith only [hh, hc, hδ', hH]
     · intro r Y R v hv hr hτ
       exact hExt' a le_rfl ha' cap i j hr hτ v hv
-  have hrem (i j : ScLargeLowerCell B) :
-      P (scLargeLowerRemainderBad μ n t w Q (tilt true) H D
+  have hrem (i j : ScLargeLowerCell B) : P (scLargeLowerRemainderBad μ n t w Q (tilt true) H D
         (scLargeLowerCell n t w h i) (scLargeLowerCell n t w h j)) ≤
         ENNReal.ofReal (C * Real.exp (-(4 * x))) := by
     refine scLargeLower_remainder_measure μ i j hn' hw hd hH
@@ -528,10 +521,9 @@ theorem upper_large_lowerDeviation (F : Measure ℝ≥0) [IsProbabilityMeasure F
       (hExt' 1 ha' le_rfl true i j (by simpa only [mul_one] using hr)
         (by simpa only [mul_one] using hτ.trans (show (5 / 2 : ℝ) ≤ 1 + W * 80 by
           linarith only [hW])) (4 * x) hv)
-  let Events : I → Set (Config 1) :=
-    Sum.elim (fun ij => scLargeLowerRemainderBad μ n t w Q (tilt true) H D
-      (scLargeLowerCell n t w h ij.1) (scLargeLowerCell n t w h ij.2))
-      (scLargeLowerListEvent μ n t w Q h δ loss k M tilt)
+  let Events : I → Set (Config 1) := Sum.elim (fun ij => scLargeLowerRemainderBad μ n t w Q
+    (tilt true) H D (scLargeLowerCell n t w h ij.1) (scLargeLowerCell n t w h ij.2))
+    (scLargeLowerListEvent μ n t w Q h δ loss k M tilt)
   have hEvents (i : I) : P (Events i) ≤ ENNReal.ofReal (max C Ck * Real.exp (-(2 * x))) := by
     cases i with
     | inl ij =>
@@ -539,8 +531,7 @@ theorem upper_large_lowerDeviation (F : Measure ℝ≥0) [IsProbabilityMeasure F
         (mul_le_mul (le_max_left _ _) (Real.exp_le_exp.mpr (by linarith only [hxpos]))
           (Real.exp_nonneg _) (hC.le.trans (le_max_left _ _))))
     | inr l =>
-      have hm : (l.1.val : ℝ) ≤ (M : ℝ) * k := by
-        exact_mod_cast Nat.lt_succ_iff.mp l.1.isLt
+      have hm : (l.1.val : ℝ) ≤ (M : ℝ) * k := by exact_mod_cast Nat.lt_succ_iff.mp l.1.isLt
       have hp := hGridk hP hm hxpos _ (fun i s hs hu => hshort l.2.1 (l.2.2 i.castSucc) (l.2.2
         i.succ) s hs hu)
       refine hp.trans (ENNReal.ofReal_le_ofReal (mul_le_mul (le_max_right _ _)
@@ -548,10 +539,9 @@ theorem upper_large_lowerDeviation (F : Measure ℝ≥0) [IsProbabilityMeasure F
         (Real.exp_nonneg _) (hCk.le.trans (le_max_right _ _))))
   have hae := CurvatureVariance.Infra.Geodesics.ae_exists_isPath_walkCost_eq_passageTime
     (m := 1) le_rfl F hF.assumptionW.2 P hP
-  have hcover : P {ω | (passageTime ω 0 (vtx n y) : ℝ) - n * slopeCost μ t < -(Q / 4)} ≤
-      P ((⋃ i, Events i) ∪ Back) :=
-    upper_lower_path_cover P μ Back tilt hk hM hn' hw hQ hh hloss hmass hMbig'
-      hnstep hwstep hδ' ht₂ hae (hGood true)
+  have hcover : P {ω | (passageTime ω 0 (vtx n y) : ℝ) - n * slopeCost μ t < -(Q / 4)} ≤ P
+    ((⋃ i, Events i) ∪ Back) := upper_lower_path_cover P μ Back tilt hk hM hn' hw hQ hh hloss
+    hmass hMbig' hnstep hwstep hδ' ht₂ hae (hGood true)
   refine upper_lower_finish_measure P _ Back Events hC.le hEvents hBackP hcover ?_
     ((le_max_left _ _).trans ((le_max_right _ _).trans hx))
   have hv : 0 ≤ b₀ * (k : ℝ) ^ ρ * (d + s₀) := by positivity

@@ -328,7 +328,7 @@ lemma change_le {u : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
   choose! p q hp hq hac using h
   obtain ⟨t, t0, tm, ⟨m, hm⟩, ht⟩ :=
     exists_monotone_Icc_subset_open_cover_Icc hab (c := fun x : Icc a b =>
-      Subtype.val ⁻¹' Ioo (p x) (q x)) (fun x => isOpen_Ioo.preimage continuous_subtype_val)
+      Subtype.val ⁻¹' Ioo (p x) (q x)) (fun x => isOpen_Ioo.preimage continuous_subtypeVal)
       fun x _ => mem_iUnion.2 ⟨x, hp x x.2, hq x x.2⟩
   have key : ∀ n, ENNReal.ofReal |u (t n) - u a| ≤ ∫⁻ x in Ioc a (t n : ℝ), ‖deriv u x‖ₑ :=
     fun n => by

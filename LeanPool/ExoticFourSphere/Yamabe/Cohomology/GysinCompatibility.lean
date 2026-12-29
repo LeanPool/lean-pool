@@ -215,7 +215,7 @@ lemma lift_open (hi : Function.Injective i) : IsOpenEmbedding h.lift := by
   have ho : IsOpen ((V : Set Y) ∩ R) :=
     (continuousOn_iff_continuous_domRestrict.mpr eb.continuous).fst.isOpen_inter_preimage
       V.isOpen ea.isOpen_range
-  refine mem_of_superset ((ho.preimage continuous_subtype_val).mem_nhds ?_) ?_
+  refine mem_of_superset ((ho.preimage continuous_subtypeVal).mem_nhds ?_) ?_
   · exact ⟨hxV, ⟨⟨x, hxU⟩, (congrArg Prod.fst h1.self_of_nhds).symm⟩⟩
   · rintro y ⟨hy, z, he⟩
     obtain ⟨hzW, hz, hzV⟩ := hU z.property
@@ -302,7 +302,7 @@ lemma closed_pull (hb : GoodLift i g b) (h : t.ProductCharts u i g o) :
 end GoodLift
 
 /-- Fiber incl defined by `⟨_, continuous_subtype_val⟩`. -/
-@[expose] def fiberIncl : C(↥(g ⁻¹' ({0} : Set E)), Y) := ⟨_, continuous_subtype_val⟩
+@[expose] def fiberIncl : C(↥(g ⁻¹' ({0} : Set E)), Y) := ⟨_, continuous_subtypeVal⟩
 
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MetrizableSpace Y] in
 lemma fiberIncl_closed : IsClosedEmbedding (fiberIncl g) :=
@@ -431,7 +431,7 @@ lemma localGenerator (hi : Function.Injective i) (h0 : ∀ z, g (i z) = 0)
     (inter_mem h1 (i.continuous.continuousAt (V.isOpen.mem_nhds L.mem)))
   let j : C(U,V) :=
     ⟨fun z => ⟨i z.1, (hU z.2).2⟩,
-      (i.continuous.comp continuous_subtype_val).subtype_mk _⟩
+      (i.continuous.comp continuous_subtypeVal).subtype_mk _⟩
   let ca : C(U,F) := ⟨_, e.continuous⟩
   refine ⟨?_, F, _, _, _, p, a, U, ca, hp, hx, fun _ => rfl, e, ?_⟩
   · exact fun z hz => hi (L.supp_at ⟨supp_pull _ _ hz, h0 z⟩)

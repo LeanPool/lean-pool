@@ -35,7 +35,7 @@ theorem dvCoalescedBridge_top_eval_map (k : ℕ) (T : ℝ≥0) (hT : (0 : ℝ) <
   have hg : Measurable (fun x : BrownianChamber (k + 1) =>
       fun i => Real.sqrt ((u : ℝ) * (T - u) / T) * x.1 i) :=
     Measurable.of_eval fun i => measurable_const.mul
-      ((measurable_pi_apply i).comp measurable_subtype_coe)
+      ((measurable_pi_apply i).comp measurable_subtypeVal)
   have h' := congrArg (Measure.map (fun x : Fin (k + 1) → ℝ => x (Fin.last k))) h
   rw [Measure.map_map he hf, Measure.map_map he hg] at h'
   exact h'
@@ -58,7 +58,7 @@ theorem dvCoalescedBridge_signed_eval_map (k : ℕ) (T : ℝ≥0) (hT : (0 : ℝ
     rw [Measure.map_map (ContinuousMap.measurable_eval u) (by fun_prop)] at h'
     rw [Measure.map_map (ContinuousMap.measurable_eval u)
       (measurable_pi_apply (Fin.last k))] at h'
-    simpa only [Function.comp_def, ContinuousMap.neg_apply] using
+    simpa only [Function.comp_def, neg_apply] using
       h'.trans (dvCoalescedBridge_top_eval_map k T hT u hu huT)
   · simp only [ite_true, ProbabilityMeasure.toMeasure_map]
     exact dvCoalescedBridge_top_eval_map k T hT u hu huT
@@ -145,10 +145,10 @@ theorem dvCoalescedBridge_signed_sum_map (k l : ℕ) (T q : ℝ≥0)
     brownianChamberEntranceMeasure_isProbabilityMeasure _ _ (by norm_num)
   have hfk : Measurable (fun x : BrownianChamber (k + 1) =>
       Real.sqrt ((u : ℝ) * (T - u) / T) * x.1 (Fin.last k)) :=
-    measurable_const.mul ((measurable_pi_apply _).comp measurable_subtype_coe)
+    measurable_const.mul ((measurable_pi_apply _).comp measurable_subtypeVal)
   have hfl : Measurable (fun x : BrownianChamber (l + 1) =>
       Real.sqrt ((v : ℝ) * (q - v) / q) * x.1 (Fin.last l)) :=
-    measurable_const.mul ((measurable_pi_apply _).comp measurable_subtype_coe)
+    measurable_const.mul ((measurable_pi_apply _).comp measurable_subtypeVal)
   rw [hD, hC, Measure.map_prod_map _ _ hfk hfl,
     Measure.map_map (by fun_prop) (hfk.prodMap hfl)]
   congr 1

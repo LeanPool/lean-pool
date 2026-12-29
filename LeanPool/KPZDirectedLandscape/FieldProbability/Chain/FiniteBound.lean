@@ -185,7 +185,7 @@ theorem lintegral_fieldFinitePair_moment_le (C₀ Δ : ℝ≥0) (hΔ : 0 < Δ)
   let G := fieldShellMajorant C Δ (q - Q) b q K₀ K₁
   have hG : Summable G := summable_fieldShellMajorant C Δ (q - Q) b q hba K₀ K₁
   have hdist (x y : s) : nndist x y ≤ Δ := NNReal.coe_le_coe.mp (by
-    rw [← hdiam, ← dist_nndist]
+    rw [← hdiam, ← dist_nnDist]
     exact Metric.dist_le_diam_of_mem (Bornology.isBounded_univ.mpr inferInstance) (mem_univ (x : K))
       (mem_univ (y : K)))
   have hδle (j : ℕ) : (fieldDyadicRadius Δ j : ℝ) ≤ Metric.diam (univ : Set K) := by

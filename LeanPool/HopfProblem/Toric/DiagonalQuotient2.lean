@@ -70,7 +70,7 @@ private def CuspQuotient.sectionLift (ε : ℝ) (t : disc ε) : ToricSpace.Tube 
 private theorem CuspQuotient.sectionLift_continuous (ε : ℝ) : Continuous (sectionLift ε) :=
   (((ToricSpace.inclusion_openEmbedding ToricSpace.referenceTriangle).continuous.comp
             sectionCoordinates_holomorphic.continuous).comp
-        continuous_subtype_val).subtype_mk
+        continuous_subtypeVal).subtype_mk
     _
 
 private def CuspQuotient.zeroSection (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ) :

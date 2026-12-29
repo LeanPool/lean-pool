@@ -1302,7 +1302,7 @@ private theorem banlatLinearEquiv_apply (f : Free Exponent.one E)
   have hcL : Continuous (fun g : Free Exponent.one E => banlatLinearEquiv g ψ) :=
     (banlatEvaluation ψ).continuous.comp banlatLinearEquiv.continuous
   have hcR : Continuous (fun g : Free Exponent.one E => g φ) :=
-    (hpEvaluation Exponent.one φ).continuous.comp continuous_subtype_val
+    (hpEvaluation Exponent.one φ).continuous.comp continuous_subtypeVal
   have hEq := (denseRange_ofFVL Exponent.one (E := E)).equalizer hcL hcR (by
     funext v
     change banlatLinearEquiv (ofFVL Exponent.one (E := E) v) ψ =
@@ -1413,12 +1413,12 @@ theorem weakDual_isClosed_compactlyGenerated_iff [CompleteSpace E]
     let : CompactSpace (weakDualNormBall (E := E) R) :=
       isCompact_iff_compactSpace.mp hBcompact
     let K : CompHaus.{u} := CompHaus.of (weakDualNormBall (E := E) R)
-    let g : C(K, WeakDual ℝ E) := ⟨Subtype.val, continuous_subtype_val⟩
+    let g : C(K, WeakDual ℝ E) := ⟨Subtype.val, continuous_subtypeVal⟩
     have hpre : IsClosed (g ⁻¹' s) := hk K g
     have himage : IsClosed
         ((Subtype.val : weakDualNormBall (E := E) R → WeakDual ℝ E) ''
           ((Subtype.val : weakDualNormBall (E := E) R → WeakDual ℝ E) ⁻¹' s)) :=
-      hBclosed.isClosedMap_subtype_val _ hpre
+      hBclosed.isClosedMap_subtypeVal _ hpre
     convert himage using 1
     ext φ
     simp [weakDualNormBall, and_comm]
@@ -1454,7 +1454,7 @@ theorem inFree_infinity_imp (f : Dual E → ℝ)
   · have hc : Continuous (fun ψ : FVLv.dualUnitBall E =>
         g (WeakDual.toStrongDual ψ.1)) :=
       (weakStar_continuous_bounded Exponent.infinity g 1).comp_continuous
-        continuous_subtype_val (fun ψ => by
+        continuous_subtypeVal (fun ψ => by
           have hψ := ψ.2
           change WeakDual.toStrongDual ψ.1 ∈
             Metric.closedBall (0 : Dual E) 1 at hψ
@@ -2125,10 +2125,10 @@ private theorem parameterExtension_norm_le {p q : Exponent} (hpq : p ≤ q)
 private theorem parameterExtension_apply {p q : Exponent} (hpq : p ≤ q)
     (f : Free p E) (φ : Dual E) : parameterExtension hpq f φ = f φ := by
   have hleft : Continuous (fun g : Free p E => parameterExtension hpq g φ) :=
-    ((hpEvaluation q φ).continuous.comp continuous_subtype_val).comp
+    ((hpEvaluation q φ).continuous.comp continuous_subtypeVal).comp
       (parameterExtension hpq).continuous
   have hright : Continuous (fun g : Free p E => g φ) :=
-    (hpEvaluation p φ).continuous.comp continuous_subtype_val
+    (hpEvaluation p φ).continuous.comp continuous_subtypeVal
   have heq := (denseRange_ofFVL p (E := E)).equalizer hleft hright (by
     funext v
     change parameterExtension hpq (ofFVL p (E := E) v) φ = ofFVL p (E := E) v φ
@@ -2572,8 +2572,8 @@ theorem positive_dual_scalarPSum_le (p : Exponent) {n : ℕ} (x : Fin n → X)
     change (∑ i, a i • PosHomFunction.coordinate i : posHomFunctions n) z ≤ scalarPSum p z
     change ((posHomFunctions n).toSubmodule.subtype
       (∑ i, a i • PosHomFunction.coordinate i)) z ≤ _
-    simp only [map_sum, map_smul, ContinuousMap.sum_apply,
-      ContinuousMap.smul_apply, smul_eq_mul]
+    simp only [map_sum, map_smul, sum_apply,
+      smul_apply, smul_eq_mul]
     change (∑ i, a i * z i) ≤ scalarPSum p z
     rw [hlin, scalarPSum_eq_piLp_norm]
     exact (le_abs_self _).trans ((l.le_opNorm _).trans
@@ -4081,7 +4081,7 @@ theorem induced_denseRange_of (p : Exponent) (T : F →L[ℝ] E)
 private theorem induced_denseRange_dual_ker (p : Exponent) (T : F →L[ℝ] E)
     (hD : DenseRange (induced p T)) (φ : Dual E) (hφ : φ.comp T = 0) : φ = 0 := by
   have heval : Continuous (fun g : Free p E => g φ) := by
-    exact (hpEvaluation p φ).continuous.comp continuous_subtype_val
+    exact (hpEvaluation p φ).continuous.comp continuous_subtypeVal
   have hclosed : IsClosed {g : Free p E | g φ = 0} :=
     isClosed_eq heval continuous_const
   have hsub : Set.range (induced p T) ⊆ {g : Free p E | g φ = 0} := by

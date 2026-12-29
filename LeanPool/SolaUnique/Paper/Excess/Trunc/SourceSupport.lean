@@ -150,7 +150,7 @@ private theorem positive_source_level_support {n : ℕ} (P : Problem)
     β.totalVariation {x | ut (x : Fin n → ℝ) ≠ k} = 0 := by
   intro X B β hPos hzero
   have := locallyCompactSpace_problemCarrier P Ω
-  have hBm : MeasurableSet B := (hut.comp measurable_subtype_coe) measurableSet_Ici
+  have hBm : MeasurableSet B := (hut.comp measurable_subtypeVal) measurableSet_Ici
   let J := fun t => ramp k 1 zero_lt_one t
   have hJpos (t : ℝ) (ht : k < t) : 0 < J t := by
     unfold J ramp
@@ -165,8 +165,8 @@ private theorem positive_source_level_support {n : ℕ} (P : Problem)
     obtain ⟨hc, C, hC'⟩ := sourceSmoothBound P Ω hΩb hφ
     have hI : Integrable (fun x : X => φ x * J (ut x)) β.totalVariation := by
       obtain ⟨_, hJL⟩ : ∃ K : NNReal, LipschitzWith K J := positiveRamp_lip k 1 zero_lt_one
-      refine Integrable.of_bound ((hc.measurable.comp measurable_subtype_coe).mul
-        (hJL.continuous.measurable.comp (hut.comp measurable_subtype_coe))).aestronglyMeasurable C
+      refine Integrable.of_bound ((hc.measurable.comp measurable_subtypeVal).mul
+        (hJL.continuous.measurable.comp (hut.comp measurable_subtypeVal))).aestronglyMeasurable C
         (Eventually.of_forall fun x => ?_)
       rw [norm_mul, Real.norm_eq_abs (J (ut x))]
       exact (mul_le_of_le_one_right (norm_nonneg _) (hJb _)).trans (hC' x)
@@ -189,7 +189,7 @@ private theorem positive_source_level_support {n : ℕ} (P : Problem)
       | dirichlet =>
         let C := (Subtype.val : X → (Fin n → ℝ)) '' K j
         obtain ⟨φ, hφ, hφc, hφs, hφb, U, _, hCU, _, hφ1⟩ :=
-          exists_smooth_cutoff_eq_one Ω.isOpen ((K.isCompact j).image continuous_subtype_val)
+          exists_smooth_cutoff_eq_one Ω.isOpen ((K.isCompact j).image continuous_subtypeVal)
             (show C ⊆ (Ω : Set (Fin n → ℝ)) from by rintro x ⟨y, _, rfl⟩; exact y.2)
         exact ht φ ⟨hφ, hφc, hφs⟩ (fun x => (hφb x).1)
           (fun x hx => hφ1 _ (hCU ⟨x, hx, rfl⟩))
@@ -204,13 +204,13 @@ private theorem positive_source_level_support {n : ℕ} (P : Problem)
     rw [show β = m.restrict B from rfl, SignedMeasure.totalVariation_eq_variation,
       VectorMeasure.variation_restrict hBm, Measure.restrict_apply, ←
           SignedMeasure.totalVariation_eq_variation]
-    exact ((hut.comp measurable_subtype_coe) (measurableSet_singleton k)).compl]
+    exact ((hut.comp measurable_subtypeVal) (measurableSet_singleton k)).compl]
   have hBE : {x : X | ut (x : Fin n → ℝ) ≠ k} ∩ B = E := by
     ext x
     change (ut (x : Fin n → ℝ) ≠ k ∧ k ≤ ut (x : Fin n → ℝ)) ↔ k < ut (x : Fin n → ℝ)
     exact ⟨fun ⟨hne, hle⟩ => lt_of_le_of_ne hle hne.symm, fun h => ⟨h.ne', h.le⟩⟩
   rw [hBE]
-  have hEm : MeasurableSet E := (hut.comp measurable_subtype_coe) measurableSet_Ioi
+  have hEm : MeasurableSet E := (hut.comp measurable_subtypeVal) measurableSet_Ioi
   have hEB : E ⊆ B := by
     intro x hx
     exact (show k < ut (x : Fin n → ℝ) from hx).le
@@ -267,7 +267,7 @@ private theorem positiveSource {n : ℕ} (P : Problem)
   have hS := cutoffCarrierMeasurable P Ω
   have := locallyCompactSpace_problemCarrier P Ω
   let B := {x : X | k ≤ ut (x : Fin n → ℝ)}
-  have hBm : MeasurableSet B := (hut.comp measurable_subtype_coe) measurableSet_Ici
+  have hBm : MeasurableSet B := (hut.comp measurable_subtypeVal) measurableSet_Ici
   let β : SignedMeasure X := (m k).restrict B
   have hEq := (eq_T_eq P Ω hΩb _hΩc hΩL p hp hpn ν Λ hν hνΛ a _ha _hgrowth _ha0
     u _hu M₀ _hT).2.1 m _hm
@@ -388,8 +388,8 @@ private theorem positiveSource {n : ℕ} (P : Problem)
         (integrable_const _) ?_ ?_
       · intro j
         obtain ⟨_, hFj⟩ := hF j
-        exact ((hφc.measurable.comp measurable_subtype_coe).mul
-          (hFj.continuous.measurable.comp (hut.comp measurable_subtype_coe))).aestronglyMeasurable
+        exact ((hφc.measurable.comp measurable_subtypeVal).mul
+          (hFj.continuous.measurable.comp (hut.comp measurable_subtypeVal))).aestronglyMeasurable
       · intro j
         exact Eventually.of_forall fun x => by
           rw [norm_mul, Real.norm_eq_abs (F j (ut x))]
@@ -522,7 +522,7 @@ theorem lem_trunc.source_support {n : ℕ} (P : Problem) (Ω : TopologicalSpace.
   let B := {x : X | k ≤ ut x}
   let C := {x : X | ut x ≤ -k}
   let mₖ := m k
-  have hm : Measurable (fun x : X => ut (x : Fin n → ℝ)) := hut.comp measurable_subtype_coe
+  have hm : Measurable (fun x : X => ut (x : Fin n → ℝ)) := hut.comp measurable_subtypeVal
   have hA : MeasurableSet A := (continuous_abs.measurable.comp hm) measurableSet_Iio
   have hB : MeasurableSet B := hm measurableSet_Ici
   have hC : MeasurableSet C := hm measurableSet_Iic

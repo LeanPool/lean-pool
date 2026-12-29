@@ -401,7 +401,7 @@ theorem exists_smooth_approx_L2grad_local {f gx gy : ℂ → ℂ}
           ← ENNReal.rpow_natCast (eLpNorm' D (ENNReal.toReal 2) volume) 2]
         norm_num
       rw [heq]
-      exact pow_le_pow_left' hD 2
+      exact pow_le_pow_left hD 2
     -- Assemble: each summand `≤ (ofReal δ)²`, and `2 δ² ≤ ε`.
     refine le_trans (add_le_add (hbound Dx hNGx) (hbound Dy hNGy)) ?_
     rw [← two_mul]
@@ -567,7 +567,7 @@ private lemma exists_energy_majorant_of_l2_errors {μ : Measure ℂ}
   have hEn_le_bound : ∀ n, Nxn n ^ 2 + Nyn n ^ 2 ≤ bound n := by
     intro n
     rw [hbound_def]
-    exact add_le_add (pow_le_pow_left' (hNxn_le n) 2) (pow_le_pow_left' (hNyn_le n) 2)
+    exact add_le_add (pow_le_pow_left (hNxn_le n) 2) (pow_le_pow_left (hNyn_le n) 2)
   have hbound_tendsto : Tendsto bound atTop (𝓝 (Nx ^ 2 + Ny ^ 2)) := by
     have h1 : Tendsto (fun n => Nx + Dxn n) atTop (𝓝 (Nx + 0)) :=
       tendsto_const_nhds.add hDxn_zero

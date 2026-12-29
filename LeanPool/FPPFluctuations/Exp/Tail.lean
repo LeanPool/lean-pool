@@ -244,7 +244,7 @@ theorem measure_abs_TRV_gt_of_growth (m M : ℝ) : ∀ CR B ν : ℝ, 0 < B → 
       ENNReal.ofReal (Real.exp (D * j)) := by
     simp_rw [div_mul_eq_mul_div]
     refine hbound.trans (ENNReal.ofReal_le_ofReal ?_)
-    rw [mul_comm D, Real.exp_nat_mul]
+    rw [mul_comm D, Real.exp_natCast_mul]
     calc
       C ^ j ≤ |C ^ j| := le_abs_self _
       _ = |C| ^ j := abs_pow _ _

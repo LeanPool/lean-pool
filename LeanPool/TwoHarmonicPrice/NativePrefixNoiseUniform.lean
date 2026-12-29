@@ -48,7 +48,7 @@ private theorem prefixClock_continuous {a b : ℝ} (ab : a ≤ b) {n : ℕ} (hn 
         simp only [nativeUniformWindowTime, min_assoc, min_self]]
     exact native_uniform_window_time_val r.2.1 hn (min_le_right _ _)
   simp only [eq, nativeUniformPhysicalDate]
-  have h : Continuous ((↑) : Icc a b → ℝ) := continuous_subtype_val
+  have h : Continuous ((↑) : Icc a b → ℝ) := continuous_subtypeVal
   exact continuous_const.add (((h.sub continuous_const).mul continuous_const).div_const _)
 
 /-- Fixed native prefix sums are continuous in the right endpoint on the

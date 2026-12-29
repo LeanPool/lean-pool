@@ -82,7 +82,7 @@ noncomputable def fourIntervalBoxRetraction (M : ℝ) (l u : Fin 4 → ℝ)
       ((Set.Icc (l 0) (u 0) × Set.Icc (l 1) (u 1)) × Set.Icc (l 2) (u 2)) ×
         Set.Icc (l 3) (u 3)) :=
   ⟨fun x => fourIntervalProjection l u h x.1,
-    (fourIntervalProjection_lipschitz l u h).continuous.comp continuous_subtype_val⟩
+    (fourIntervalProjection_lipschitz l u h).continuous.comp continuous_subtypeVal⟩
 
 /-- The fixed-box retraction is 1-Lipschitz, by `fourIntervalProjection_lipschitz`. -/
 theorem fourIntervalBoxRetraction_lipschitz (M : ℝ) (l u : Fin 4 → ℝ)

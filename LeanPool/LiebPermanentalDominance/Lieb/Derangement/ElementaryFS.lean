@@ -1132,11 +1132,13 @@ private lemma bipCount_star_peel {U V : Type} [Fintype U] [Fintype V]
     { toFun := fun ⟨⟨f, g⟩, hfg⟩ =>
         (⟨g v₀, fun u => ⟨(f u.val).val,
             YoungDiagram.mem_iff_lt_rowLen.mp (hfg (u.val, v₀) ((hS u.val).mp u.property))⟩⟩,
-         ⟨⟨fun u => f u.val, fun v => g v.val⟩, fun e he => hfg (e.1.val, e.2.val) (Finset.mem_filter.mp
+         ⟨⟨fun u => f u.val, fun v => g v.val⟩,
+             fun e he => hfg (e.1.val, e.2.val) (Finset.mem_filter.mp
            he).2⟩)
       invFun := fun ⟨⟨r, hs⟩, ⟨⟨f', g'⟩, hfg'⟩⟩ =>
         ⟨⟨fun u => if hu : u ∈ S then
-            ⟨(hs ⟨u, hu⟩).val, lt_of_lt_of_le (hs ⟨u, hu⟩).isLt (μ.rowLen_anti 0 r.val (Nat.zero_le _))⟩
+            ⟨(hs ⟨u, hu⟩).val, lt_of_lt_of_le (hs ⟨u,
+                hu⟩).isLt (μ.rowLen_anti 0 r.val (Nat.zero_le _))⟩
           else f' ⟨u, hu⟩,
           fun v => if hv : v = v₀ then r else g' ⟨v, hv⟩⟩,
          fun ⟨u, v⟩ huv => by
@@ -1199,7 +1201,7 @@ private lemma bipCount_star_forest_aux :
           ⟨fun q => Quotient.inductionOn q (Sum.elim isEmptyElim isEmptyElim)⟩
         exact Fintype.card_eq_zero
       simp [hbc, hcomp]
-    · obtain ⟨⟨u₀, v₀⟩, h0⟩ := Finset.ne_empty_iff_nonempty.mpr hE
+    · obtain ⟨⟨u₀, v₀⟩, h0⟩ := Finset.ne_empty_iff_nonempty.mp hE
       -- Single star-peeling helper when u₀ has degree 1
       have hpeel : ∀ (ν : YoungDiagram) {U₁ V₁ : Type} [Fintype U₁] [Fintype V₁]
           (E₁ : Finset (U₁ × V₁)) (u₁ : U₁) (v₁ : V₁),
@@ -2687,7 +2689,8 @@ theorem card_geodesic_eq_prod_catalan.{u} {α : Type u} [Fintype α] [DecidableE
               refine Fintype.card_congr ?_
               exact
                 { toFun := fun ⟨x, hx⟩ =>
-                    ⟨x.val, Quotient.sound (Equiv.Perm.sameCycle_subtypePerm.mp (Quotient.exact hx))⟩
+                    ⟨x.val, Quotient.sound (Equiv.Perm.sameCycle_subtypePerm.mp
+                        (Quotient.exact hx))⟩
                   invFun := fun ⟨x, hx⟩ =>
                     ⟨⟨x, a.property.trans (Quotient.exact hx).symm⟩,
                      Quotient.sound (Equiv.Perm.sameCycle_subtypePerm.mpr (Quotient.exact hx))⟩
@@ -2700,7 +2703,8 @@ theorem card_geodesic_eq_prod_catalan.{u} {α : Type u} [Fintype α] [DecidableE
               refine Fintype.card_congr ?_
               exact
                 { toFun := fun ⟨x, hx⟩ =>
-                    ⟨x.val, Quotient.sound (Equiv.Perm.sameCycle_subtypePerm.mp (Quotient.exact hx))⟩
+                    ⟨x.val, Quotient.sound (Equiv.Perm.sameCycle_subtypePerm.mp
+                        (Quotient.exact hx))⟩
                   invFun := fun ⟨x, hx⟩ =>
                     ⟨⟨x, fun hpx => a.property (hpx.trans (Quotient.exact hx))⟩,
                      Quotient.sound (Equiv.Perm.sameCycle_subtypePerm.mpr (Quotient.exact hx))⟩

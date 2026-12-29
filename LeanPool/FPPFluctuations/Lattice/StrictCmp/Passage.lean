@@ -60,7 +60,7 @@ private theorem ae_eventually_not_fewHeavy {P : Measure (Config 1)} {v : ℝ≥0
       hc))).mul_left _
   have hB (n : ℕ) : P (B n) ≤ ENNReal.ofReal (C * Real.exp (-c) ^ n) := by
     refine (hbound (n + 1) (by omega)).trans (ENNReal.ofReal_le_ofReal ?_)
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     exact mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (by push_cast; linarith)) hC
   have hfin : (∑' n, P (B n)) ≠ ∞ := by
     refine ne_top_of_le_ne_top ?_ (tsum_le_tsum hB)

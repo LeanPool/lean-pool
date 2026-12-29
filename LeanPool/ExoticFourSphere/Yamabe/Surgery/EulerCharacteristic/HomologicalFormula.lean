@@ -109,7 +109,7 @@ private def slide (p : I × E) : E := (max ‖p.2‖ p.1.val / ‖p.2‖) • p.
 
 private lemma slide_continuous {u : Set (I × E)} (h : ∀ p ∈ u, p.2 ≠ 0) :
     ContinuousOn slide u :=
-  (((continuous_snd.norm.max (continuous_subtype_val.comp continuous_fst)).continuousOn.div
+  (((continuous_snd.norm.max (continuous_subtypeVal.comp continuous_fst)).continuousOn.div
     continuous_snd.norm.continuousOn (fun p hp => norm_ne_zero_iff.mpr (h p hp))).smul
       continuous_snd.continuousOn)
 
@@ -204,10 +204,10 @@ theorem retract (ha : IsClosed a) (hc : IsClosed (f '' ball 0 1 ∪ a)) :
     Nonempty (a ≃ₕ ↥((f '' ball 0 1 ∪ a) \ {f 0})) := by
   let i : C(a, rest f a) := ⟨fun x => ⟨x.1, Or.inr x.2, fun (h : x.1 = _) =>
     disjoint_right.mp hd x.2 ⟨0, mem_ball_self zero_lt_one, h.symm⟩⟩,
-    continuous_subtype_val.subtype_mk _⟩
+    continuous_subtypeVal.subtype_mk _⟩
   let h : C(I × rest f a, X) := ⟨fun p => flow f (p.1, p.2.1),
     (flow_continuous hf hd ha).comp_continuous
-      (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
+      (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))
       (fun p => ⟨mem_univ _, p.2.2⟩)⟩
   let j : C(rest f a, a) := ⟨fun x => ⟨h (1, x), (flow_mem hf hd hc 1 x.2).2 rfl⟩,
     (h.continuous.comp (continuous_const.prodMk continuous_id)).subtype_mk _⟩
@@ -296,8 +296,8 @@ private lemma attach [FiniteDimensional ℝ E] (f : E ≃ₜ s)
     (HasEulerCharacteristic.homeomorph (nest sdiff_subset hB) h)
     (HasEulerCharacteristic.homeomorph (nest (sdiff_subset.trans subset_union_left) hI)
       (puncture f hx).characteristic)
-  have oA : IsOpen A := ha.isOpen_compl.preimage continuous_subtype_val
-  have oB : IsOpen B := isClosed_singleton.isOpen_compl.preimage continuous_subtype_val
+  have oA : IsOpen A := ha.isOpen_compl.preimage continuous_subtypeVal
+  have oB : IsOpen B := isClosed_singleton.isOpen_compl.preimage continuous_subtypeVal
   rw [oA.interior_eq, oB.interior_eq]
   intro z _
   rcases eq_or_ne z.1 x with rfl | hz

@@ -3502,7 +3502,7 @@ theorem no_left (hJI : JordanIndex) {θ' φ' : ℝ} (hθ' : θ' ∈ Ioo a θ) (h
   have hexp : Real.exp (1 / 2) < 2 :=
     by
     have h1 := Real.exp_one_lt_d9
-    have h2 : Real.exp (1 / 2) ^ 2 = Real.exp 1 := by rw [← Real.exp_nat_mul]; norm_num
+    have h2 : Real.exp (1 / 2) ^ 2 = Real.exp 1 := by rw [← Real.exp_natCast_mul]; norm_num
     nlinarith [Real.exp_pos (1 / 2)]
   have hun : ∀ ζ ∈ ball (0 : ℂ) (1 / 2), u ζ ∈ ball (0 : ℂ) 1 := fun ζ hζ =>
     by

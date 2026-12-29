@@ -314,7 +314,7 @@ theorem hom_lift (hC : ∀ e, Cusp.Cov (P e) (S (h e)) Y) (a : Arc P h) {G : ℝ
   obtain ⟨Γ, k1, k2, k3, k4, -⟩ :=
     (hC a.e).homotopy (A := Ioo (0 : ℝ) 1) (H := fun x => G (x.1, x.2))
       (hG.comp_continuous (by fun_prop) hmem) (fun x => hGY (hmem x)) (f₀ := fun t => g₀ t)
-      (g1.comp_continuous continuous_subtype_val fun t => t.2) (fun t => (g2 t t.2).1)
+      (g1.comp_continuous continuous_subtypeVal fun t => t.2) (fun t => (g2 t t.2).1)
       (fun t => by simpa using (g2 t t.2).2.symm)
   have k5 : ∀ t : Ioo (0 : ℝ) 1, Γ (0, t) = g₀ t := k4
   have near :

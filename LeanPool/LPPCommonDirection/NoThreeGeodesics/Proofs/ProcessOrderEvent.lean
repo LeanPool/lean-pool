@@ -50,7 +50,7 @@ private theorem exists_dense_direction_in_face
   obtain ⟨i, hiSide, hiLim⟩ :=
     GeodesicGeometry.exists_dense_directions_from_right q hq lower
   have hcoord :=
-    ((continuous_fst.comp continuous_subtype_val).tendsto lower).comp hiLim
+    ((continuous_fst.comp continuous_subtypeVal).tendsto lower).comp hiLim
   obtain ⟨n, hn⟩ := ((tendsto_order.mp hcoord).2 upper.1.1 hlt).exists
   have hBounds :
       (faceLeft center).1.1 ≤ (q (i n)).1.1 ∧

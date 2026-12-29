@@ -49,7 +49,7 @@ theorem pastQueue_isLUB {W g : C(ℝ, ℝ)} (hd : FutureDecay (reflectPath W - r
     refine ⟨b, ?_⟩
     rintro _ ⟨u, hu, rfl⟩
     refine (le_of_eq ?_).trans (hb ⟨-u, neg_le_neg (mem_Iic.1 hu), rfl⟩)
-    simp only [ContinuousMap.sub_apply, reflectPath_apply, neg_neg]
+    simp only [sub_apply, reflectPath_apply, neg_neg]
     ring
   have hL := isLUB_csSup (⟨_, T, le_rfl, rfl⟩ : ((g - W) '' Iic T).Nonempty) hb
   constructor
@@ -61,7 +61,7 @@ theorem pastQueue_isLUB {W g : C(ℝ, ℝ)} (hd : FutureDecay (reflectPath W - r
       refine hL.2 ?_
       rintro _ ⟨u, hu, rfl⟩
       have := hB ⟨u, hu, rfl⟩
-      simp only [ContinuousMap.sub_apply]
+      simp only [sub_apply]
       linarith
     linarith
 
@@ -89,7 +89,7 @@ theorem lastPassage_isLUB_lastRow (n : ℕ) (W : RowProfiles (n + 1)) {x T : ℝ
     rfl
   have hcont : Continuous F := by
     have h0 : Continuous fun z : Set.Icc x T => (⟨(x, z.1), z.2.1⟩ : TimeInterval) :=
-      (continuous_const.prodMk continuous_subtype_val).subtype_mk _
+      (continuous_const.prodMk continuous_subtypeVal).subtype_mk _
     have h1 := (continuous_lastPassage_endpoints (fun j : Fin (n + 1) => W j.castSucc)).comp h0
     exact h1.add (by fun_prop)
   have : Nonempty (Set.Icc x T) := ⟨⟨x, le_rfl, h⟩⟩

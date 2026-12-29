@@ -242,10 +242,10 @@ private theorem directional_support_tilt_tendsto_from_left
   | true =>
     have hLfirst : Tendsto (fun n => (hL (ξs n)).1.1) atTop
         (𝓝 (hL ξ).1.1) :=
-      (continuous_fst.comp continuous_subtype_val).tendsto _ |>.comp hLlim
+      (continuous_fst.comp continuous_subtypeVal).tendsto _ |>.comp hLlim
     have hLsecond : Tendsto (fun n => (hL (ξs n)).1.2) atTop
         (𝓝 (hL ξ).1.2) :=
-      (continuous_snd.comp continuous_subtype_val).tendsto _ |>.comp hLlim
+      (continuous_snd.comp continuous_subtypeVal).tendsto _ |>.comp hLlim
     have hlowFirst (n : ℕ) : (hL (ξs n)).1.1 ≤ (hR (ξs n)).1.1 :=
       (hExtreme (ξs n)).2.2 (hR (ξs n)) (hExtreme (ξs n)).2.1 |>.1
     have huppFirst (n : ℕ) : (hR (ξs n)).1.1 ≤ (hL ξ).1.1 :=
@@ -285,10 +285,10 @@ private theorem directional_support_tilt_tendsto_from_right
   | false =>
     have hRfirst : Tendsto (fun n => (hR (ξs n)).1.1) atTop
         (𝓝 (hR ξ).1.1) :=
-      (continuous_fst.comp continuous_subtype_val).tendsto _ |>.comp hRlim
+      (continuous_fst.comp continuous_subtypeVal).tendsto _ |>.comp hRlim
     have hRsecond : Tendsto (fun n => (hR (ξs n)).1.2) atTop
         (𝓝 (hR ξ).1.2) :=
-      (continuous_snd.comp continuous_subtype_val).tendsto _ |>.comp hRlim
+      (continuous_snd.comp continuous_subtypeVal).tendsto _ |>.comp hRlim
     have hlowFirst (n : ℕ) : (hR ξ).1.1 ≤ (hL (ξs n)).1.1 :=
       support_first_coord_le_of_direction_lt g hShape.2.1 ξ (ξs n)
         (hR ξ) (hL (ξs n)) (hside n) (hExtreme ξ).2.1 (hExtreme (ξs n)).1
@@ -450,7 +450,7 @@ private theorem directional_field_tendsto_on_sequence
         μ g hShape ξ ξs (fun n => by simpa using hSide n) hξlim sourceRight
   have hIndexLimit : Tendsto hs atTop (𝓝 target) := by
     apply tendsto_subtype_rng.mpr
-    convert (continuous_subtype_val.tendsto targetSupport).comp hSupportLimit using 1
+    convert (continuous_subtypeVal.tendsto targetSupport).comp hSupportLimit using 1
     · funext n
       exact hSourceValue n
     · exact congrArg 𝓝 hTargetValue

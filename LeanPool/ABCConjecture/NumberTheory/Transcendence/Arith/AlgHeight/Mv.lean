@@ -53,7 +53,8 @@ variable {K L : Type*} [Field K] [CharZero K] [Field L] [CharZero L]
 
 /-- Simultaneous bounds on the degree, joint degree of the coefficients, and height of a
 multivariate polynomial. -/
-@[mk_iff mvSize_iff] structure MvSize (d e h : ℝ) (f : MvPolynomial ι K) : Prop where
+@[mk_iff mvSize_iff] structure MvSize (d e h : ℝ)
+    (f : MvPolynomial ι K) : Prop where
   deg : f.totalDegree ≤ d
   extDeg : jointDegree f.coeff ≤ e
   height : affineHeight f.coeff ≤ h

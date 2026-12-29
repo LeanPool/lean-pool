@@ -60,7 +60,7 @@ private theorem two_le_disjointFacetPairs (hX : PolytopeSet X) {G G' : Face X} (
     rw [Set.disjoint_iff_inter_eq_empty]
     by_contra hne
     have hP : PolytopeSet ((G : Set E) ∩ G') := (G.isFaceOf.inter G'.isFaceOf).polytopeSet hX
-    obtain ⟨y, hy⟩ := hP.extremePoints_nonempty (Set.nonempty_iff_ne_empty.2 hne)
+    obtain ⟨y, hy⟩ := hP.extremePoints_nonempty (Set.ne_empty_iff_nonempty.1 hne)
     have hy' := (Set.ext_iff.1 (G.isFaceOf.extremePoints_inter G'.isFaceOf) y).1 hy
     exact Set.disjoint_left.1 hGG' hy'.1 hy'.2
   have := hX.finite_face

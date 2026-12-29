@@ -130,7 +130,7 @@ private theorem free_joint_law (N : ℕ) (W : ProbabilityMeasure C(ℝ≥0, ℝ)
 private instance finite_arc_time (t : ℝ≥0) :
     IsFiniteMeasure (volume.comap (Subtype.val : Icc (0 : ℝ) (t : ℝ) → ℝ)) := by
   constructor
-  rw [(MeasurableEmbedding.subtype_coe measurableSet_Icc).comap_apply,
+  rw [(MeasurableEmbedding.subtypeVal measurableSet_Icc).comap_apply,
     Subtype.coe_image_univ]
   exact isCompact_Icc.measure_lt_top
 

@@ -121,7 +121,7 @@ theorem corCheapPath_tube_lower (F : Measure ℝ≥0) [IsProbabilityMeasure F]
   have hprod :
       (∏ i, P (corTubeSegment k m 0 (u i) (t i)) ^ n i) =
         ENNReal.ofReal (Real.exp (-(∑ i, (n i : ℝ) * ρ i))) := by
-    simp_rw [← fun i => (hρ i).2, ← ENNReal.ofReal_pow (Real.exp_nonneg _), ← Real.exp_nat_mul]
+    simp_rw [← fun i => (hρ i).2, ← ENNReal.ofReal_pow (Real.exp_nonneg _), ← Real.exp_natCast_mul]
     rw [corTube_prod_exp, ← Finset.sum_neg_distrib]
     simp only [mul_neg]
   change (∏ i, P (corTubeSegment k m 0 (u i) (t i)) ^ n i) ≤ P (corCheapPath T 0 x c) at hPseg

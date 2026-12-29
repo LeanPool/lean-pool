@@ -222,7 +222,7 @@ private theorem level_boundary_mass_limit {n : ℕ} (Ω : TopologicalSpace.Opens
   have hJ (s : ℝ) : MeasurableSet (J s) := Ω.isOpen.measurableSet.inter
     (measurableSet_lt hK.continuous.measurable measurable_const)
   have hS (s : ℝ) : MeasurableSet (S s) :=
-    measurableSet_lt (hK.continuous.measurable.comp measurable_subtype_coe) measurable_const
+    measurableSet_lt (hK.continuous.measurable.comp measurable_subtypeVal) measurable_const
   have hJS (s : ℝ) (hs : 0 < s) : J s = boundaryStrip Ω s hs := by
     ext x
     change x ∈ (Ω : Set (Fin n → ℝ)) ∧ d x < s ↔
@@ -238,7 +238,7 @@ private theorem level_boundary_mass_limit {n : ℕ} (Ω : TopologicalSpace.Opens
       Tendsto (fun s : ℝ => σ.real (S (c * s))) (𝓝[>] 0) (𝓝 0) := by
     simpa only [integral_const, smul_eq_mul, mul_one, Set.mem_univ, true_and,
       measureReal_restrict_apply MeasurableSet.univ, univ_inter, S, d, Function.comp_apply] using
-      (strip_integral_vanishes (hK.continuous.measurable.comp measurable_subtype_coe)
+      (strip_integral_vanishes (hK.continuous.measurable.comp measurable_subtypeVal)
         (integrable_const (μ := σ) (1 : ℝ)) univ MeasurableSet.univ
         (fun x _ => hdpos x x.property) hc)
   let A (x : Fin n → ℝ) := a x (WithLp.ofLp (W.grad x))
@@ -484,12 +484,12 @@ theorem lem_level.step3 {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
   obtain ⟨⟨K, hK⟩, hdfin, hdpos, hdfront⟩ := boundary_geometry Ω hΩb hΩc hn
   have hη (s : ℝ) (hs : 0 < s) := cutoff_bound (Ω := Ω) hs hK
   have hS (s : ℝ) : MeasurableSet (S s) :=
-    measurableSet_lt (hK.continuous.measurable.comp measurable_subtype_coe) measurable_const
+    measurableSet_lt (hK.continuous.measurable.comp measurable_subtypeVal) measurable_const
   have hSlim (σ : Measure X) [IsFiniteMeasure σ] {c : ℝ} (hc : 0 < c) :
       Tendsto (fun s : ℝ => σ.real (S (c * s))) (𝓝[>] 0) (𝓝 0) := by
     simpa only [integral_const, smul_eq_mul, mul_one, Set.mem_univ, true_and,
       measureReal_restrict_apply MeasurableSet.univ, univ_inter, S, d, Function.comp_apply] using
-      (strip_integral_vanishes (hK.continuous.measurable.comp measurable_subtype_coe)
+      (strip_integral_vanishes (hK.continuous.measurable.comp measurable_subtypeVal)
         (integrable_const (μ := σ) (1 : ℝ)) univ MeasurableSet.univ
         (fun x _ => hdpos x x.property) hc)
   obtain ⟨hτlim, hηInt, hτle⟩ := level_boundary_mass_limit Ω hΩb hΩc hΩL p hp hpn ν Λ hν hνΛ a
@@ -502,7 +502,7 @@ theorem lem_level.step3 {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     have hC0 : 0 ≤ C := (norm_nonneg (φ 0)).trans (hC 0)
     have hφi : Integrable (fun x : X => φ x) ς :=
       Integrable.mono' (integrable_const C)
-        (hφ.continuous.measurable.comp measurable_subtype_coe).aestronglyMeasurable (ae_of_all _
+        (hφ.continuous.measurable.comp measurable_subtypeVal).aestronglyMeasurable (ae_of_all _
             fun x => hC x)
     have hErr (s : ℝ) (hs : 0 < s) :
         |Lφ - ∫ x : X, φ x ∂ς| ≤ (2 * C) * τ s + C * ς.real (S ((1 / 2) * s)) := by
@@ -528,7 +528,7 @@ theorem lem_level.step3 {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
         exact (mul_le_mul_of_nonneg_left (hχr x).2 (norm_nonneg _)).trans (by simpa using hC x)
       have hψi : Integrable (fun x : X => ψ x) ς :=
         Integrable.mono' (integrable_const C)
-          (hψ.continuous.measurable.comp measurable_subtype_coe).aestronglyMeasurable
+          (hψ.continuous.measurable.comp measurable_subtypeVal).aestronglyMeasurable
           (ae_of_all _ fun x => hψC x)
       have hχ1 {x : Fin n → ℝ} (hx : x ∈ (Ω : Set (Fin n → ℝ))) (hdx : s / 2 ≤ d x) :
           χ x = 1 := hχone x (hKU ⟨subset_closure hx, hdx⟩)
@@ -614,12 +614,12 @@ theorem lem_level.step3 {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
   obtain ⟨C, hC⟩ := hφ.continuous.bounded_above_of_compact_support hφc
   have hsplit : (m k).restrict {x : X | (ℓ : ℝ) < ut x} =
       mstar.restrict {x : X | (ℓ : ℝ) < ut x ∧ ut x < k} + (m k).restrict {x : X | k ≤ ut x} :=
-    Radon.split_upper_restriction (hutm.comp measurable_subtype_coe) (by positivity) hk (m k) mstar
+    Radon.split_upper_restriction (hutm.comp measurable_subtypeVal) (by positivity) hk (m k) mstar
       (hmstar k (lt_of_le_of_lt (by positivity) hk))
   have hi (σ : SignedMeasure X) : σ.Integrable (fun x : X => φ x) := by
     rw [VectorMeasure.Integrable, ← SignedMeasure.totalVariation_eq_variation]
     exact Integrable.mono' (integrable_const C)
-      (hφ.continuous.measurable.comp measurable_subtype_coe).aestronglyMeasurable (ae_of_all _
+      (hφ.continuous.measurable.comp measurable_subtypeVal).aestronglyMeasurable (ae_of_all _
           fun x => hC x)
   rw [hsplit, VectorMeasure.integral_add_vectorMeasure (hi _) (hi _)] at hEq
   linarith

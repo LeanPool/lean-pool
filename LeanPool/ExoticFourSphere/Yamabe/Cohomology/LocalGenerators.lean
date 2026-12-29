@@ -400,7 +400,7 @@ lemma LocalGenerator.eqExactOn (ha : t.LocalGenerator x a) (hb : t.LocalGenerato
   · intro z hz
     obtain rfl := (hx z).mp hz
     simp only [hα, hβ]
-    exact hl.comp_tendsto (continuous_subtype_val.tendsto z₀)
+    exact hl.comp_tendsto (continuous_subtypeVal.tendsto z₀)
   · exact congrArg Subtype.val ((hx z).mp hz)
 
 end Yamabe.Cohomology.AlexanderSpanier.TraceAtlas

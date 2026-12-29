@@ -108,7 +108,7 @@ theorem combEquiv_typeD_of_toricG2_pos (hX : PolytopeSet X)
   have he0 := hX.facetSurplus_nonneg h4
   have hv : vertexSurplus X ≤ 6 := by simp only [vertexSurplus]; omega
   have hne : X.Nonempty := by
-    rw [Set.nonempty_iff_ne_empty]
+    rw [← Set.ne_empty_iff_nonempty]
     rintro rfl
     rw [vectorSpan_empty, finrank_bot] at h4
     omega
@@ -197,7 +197,7 @@ private theorem five_le_ncard_extremePoints_cut (hX : PolytopeSet X)
     (hgX : ∃ x ∈ X, g x ≠ δ) : 5 ≤ (extremePoints ℝ (X ∩ {x | δ ≤ g x})).ncard := by
   have h41 := finrank_cut_of_flagDefect_eq_six hX h4 hu hz hgN hgX
   have hne : (X ∩ {x | δ ≤ g x}).Nonempty := by
-    rw [Set.nonempty_iff_ne_empty]
+    rw [← Set.ne_empty_iff_nonempty]
     intro h0
     rw [h0, vectorSpan_empty, finrank_bot] at h41
     omega

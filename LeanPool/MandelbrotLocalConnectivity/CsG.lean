@@ -98,7 +98,7 @@ lemma lift_P {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] (i : ZMod
       ?_⟩
   · rw [continuousOn_iff_continuous_domRestrict]
     exact
-      (continuous_subtype_val.comp G.continuous).congr fun y => by simp [Set.domRestrict]
+      (continuous_subtypeVal.comp G.continuous).congr fun y => by simp [Set.domRestrict]
   · simp only [hy, dite_true]; exact (G ⟨y, hy⟩).2
   · simp only [hy, dite_true]; exact congrArg Subtype.val (h2 ⟨y, hy⟩)
   · simp [hc, h1]

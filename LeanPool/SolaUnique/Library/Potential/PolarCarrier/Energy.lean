@@ -245,19 +245,19 @@ theorem PC1_map_comap_val {n : ℕ} (T : TopologicalSpace.Opens (Fin n → ℝ))
     (ν : Measure (Fin n → ℝ)) :
     (Measure.comap ((↑) : T → Fin n → ℝ) ν).map ((↑) : T → Fin n → ℝ) =
       ν.restrict (T : Set (Fin n → ℝ)) :=
-  map_comap_subtype_coe T.isOpen.measurableSet ν
+  map_comap_subtypeVal T.isOpen.measurableSet ν
 
 /-- The pull-back to an open `T` of a measure on `ℝⁿ`, evaluated on a set. -/
 theorem PC1_comap_val_apply {n : ℕ} (T : TopologicalSpace.Opens (Fin n → ℝ))
     (ν : Measure (Fin n → ℝ)) (s : Set T) :
     Measure.comap ((↑) : T → Fin n → ℝ) ν s = ν (((↑) : T → Fin n → ℝ) '' s) :=
-  comap_subtype_coe_apply T.isOpen.measurableSet ν s
+  comap_subtypeVal_apply T.isOpen.measurableSet ν s
 
 /-- An integral over the subtype of an open `T` is the integral against the extension. -/
 theorem PC1_integral_val {n : ℕ} (T : TopologicalSpace.Opens (Fin n → ℝ)) (ν : Measure T)
     (g : (Fin n → ℝ) → ℝ) :
     ∫ y : T, g y ∂ν = ∫ x, g x ∂(ν.map ((↑) : T → Fin n → ℝ)) :=
-  ((MeasurableEmbedding.subtype_coe T.isOpen.measurableSet).integral_map g).symm
+  ((MeasurableEmbedding.subtypeVal T.isOpen.measurableSet).integral_map g).symm
 
 /-- The Riesz measure restricts: for an open `T ≤ Q`, the pull-back to `↥T` of the extension of
 `μ` is a Riesz measure of `u - c` in `T`. -/
@@ -276,8 +276,8 @@ theorem PC1_isRieszMeasure_restrict {n : ℕ} {Q T : TopologicalSpace.Opens (Fin
   have hcpt : IsFiniteMeasureOnCompacts
       (Measure.comap ((↑) : T → Fin n → ℝ) (μ.map ((↑) : Q → Fin n → ℝ))) := by
     refine ⟨fun K hK => ?_⟩
-    have hK' : IsCompact (((↑) : T → Fin n → ℝ) '' K) := hK.image continuous_subtype_val
-    rw [PC1_comap_val_apply, Measure.map_apply continuous_subtype_val.measurable
+    have hK' : IsCompact (((↑) : T → Fin n → ℝ) '' K) := hK.image continuous_subtypeVal
+    rw [PC1_comap_val_apply, Measure.map_apply continuous_subtypeVal.measurable
       hK'.isClosed.measurableSet]
     refine (PC1_isCompact_preimage hK' ?_).measure_lt_top
     rintro _ ⟨z, -, rfl⟩
@@ -416,7 +416,7 @@ theorem exists_finite_wolffEnergy_restrict_compact {n : ℕ} (p : ℝ) (hp : 2 <
       (PC1_wolff_mono _ fun t _ => Measure.le_iff'.1 Measure.restrict_le_self _).trans
         (hpt y (by exact hy))
   · rw [lintegral_const, Measure.restrict_apply_univ,
-      Measure.map_apply continuous_subtype_val.measurable hK.measurableSet]
+      Measure.map_apply continuous_subtypeVal.measurable hK.measurableSet]
     exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top (PC1_isCompact_preimage hK hKQ).measure_lt_top
 
 end PLaplace

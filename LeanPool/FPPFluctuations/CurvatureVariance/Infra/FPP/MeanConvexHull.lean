@@ -90,7 +90,7 @@ theorem skeleton_term_le {C c a μhi M r n Kr : ℝ} (q : ℕ) (hC : 0 ≤ C) (h
         (Real.sqrt (((m : ℝ) + 2) * M * (μhi + 5) / (c * a)) * meanRate r) ^ 2 / (Kr + 1)))) ≤
       (((2 + r) ^ (m + 2))⁻¹) ^ q := by
     refine (Real.exp_le_exp.2 (neg_le_neg hexp)).trans_eq ?_
-    rw [← mul_neg, Real.exp_nat_mul, Real.exp_neg, Real.exp_nat_mul, hL, Real.exp_log h2r]
+    rw [← mul_neg, Real.exp_natCast_mul, Real.exp_neg, Real.exp_natCast_mul, hL, Real.exp_log h2r]
   have h2Mr : 0 < 2 * (M * r) + 1 := by linarith only [mul_pos hM0 hr0]
   have hbase : (2 * (M * r) + 1) ^ (m + 1) / (2 + r) ^ (m + 2) ≤ (3 * M) ^ (m + 1) / (2 + r) := by
     rw [pow_succ (2 + r) (m + 1), ← div_div, ← div_pow]

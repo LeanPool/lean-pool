@@ -147,7 +147,7 @@ theorem exists_sparse_good_coarse_path_cutoff (ρ : ℝ) (hρ₀ : 0 < ρ) (hρ�
   refine ⟨2, Real.log 2, by norm_num, Real.log_pos (by norm_num), ?_⟩
   intro m _
   have hexp : Real.exp (-(Real.log 2 * m)) = (2⁻¹ : ℝ) ^ m := by
-    rw [show -(Real.log 2 * (m : ℝ)) = (m : ℝ) * (-Real.log 2) by ring, Real.exp_nat_mul,
+    rw [show -(Real.log 2 * (m : ℝ)) = (m : ℝ) * (-Real.log 2) by ring, Real.exp_natCast_mul,
       Real.exp_neg, Real.exp_log (by norm_num)]
   rw [hexp]
   -- the number of sites that must fail

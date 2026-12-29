@@ -53,7 +53,7 @@ theorem space_based [Finite V] [Finite E] [Finite J] [Finite K] [Finite L]
       W.word_interval B j.1 p u v word t s time]
   let l : C(A.disks.lower, B.stage.carrier) :=
     ⟨fun x => (f (A.base.symm x)).val,
-      continuous_subtype_val.comp (f.continuous.comp A.base.symm.continuous)⟩
+      continuous_subtypeVal.comp (f.continuous.comp A.base.symm.continuous)⟩
   let d (i : K) := B.disks.chart (W.face.symm i).1
   have rim (i : K) (z : Disk 2) (hz : ‖z.val‖ = 1) :
       d i z = l ⟨A.disks.chart i z, A.disks.boundary i z hz⟩ := by

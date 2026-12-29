@@ -64,7 +64,7 @@ theorem stabilizer_square (c : Continuous D)
   have k := c.tendsto 1
   rw [map_one] at k
   have j := s _ (inter_mem v (k.eventually (pull_square P)))
-  filter_upwards [(continuous_subtype_val.tendsto (1:stabilizer D P)).eventually j] with x hx
+  filter_upwards [(continuous_subtypeVal.tendsto (1:stabilizer D P)).eventually j] with x hx
   obtain ⟨y,⟨a,b⟩,e⟩ := hx
   have t : y ∈ stabilizer D P := b (by rw [← map_mul,e];exact x.property)
   exact ⟨⟨y,t⟩,i (show (⟨y,t⟩:stabilizer D P) ∈ Subtype.val ⁻¹' V from a),Subtype.ext e⟩
@@ -73,8 +73,8 @@ omit [IsTopologicalGroup X] in
 theorem subgroup_cost (Z : Subgroup X) (c : Balanced.LocalCost X) : Balanced.LocalCost Z := by
   obtain ⟨f,e,h,k⟩ := c
   refine ⟨fun x => f x,e,?_,?_⟩
-  · filter_upwards [(continuous_subtype_val.tendsto (1:Z)).eventually h] with x i
-    exact ⟨i.1.comp continuous_subtype_val.continuousAt,
+  · filter_upwards [(continuous_subtypeVal.tendsto (1:Z)).eventually h] with x i
+    exact ⟨i.1.comp continuous_subtypeVal.continuousAt,
       fun a => i.2 (fun b => a (Subtype.ext b))⟩
   have t : Continuous (fun p : Z × Z => (p.1.val,p.2.val)) := by fun_prop
   filter_upwards [(t.tendsto (1,1)).eventually k] with p i

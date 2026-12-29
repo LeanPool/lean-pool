@@ -1189,7 +1189,7 @@ lemma memLp_kernelSection (x : ℂ) (R : ℝ) (hR : 0 < R) :
   -- bound ‖beurlingKernel x y‖ₑ^2 ≤ ((‖x-y‖ₑ^2)⁻¹)^2
   have hkb : ∀ y, ‖beurlingKernel x y‖ₑ ^ 2 ≤ ((‖x - y‖ₑ ^ 2)⁻¹) ^ 2 := by
     intro y
-    apply pow_le_pow_left'
+    apply pow_le_pow_left
     by_cases h : x = y
     · subst h; simp [beurlingKernel]
     · have hne : x - y ≠ 0 := sub_ne_zero.mpr h
@@ -1540,7 +1540,7 @@ lemma volume_simpleNontangential_ge_le {g : ℂ → ℂ} (hg : MemLp g 2 volume)
   simp only [ENNReal.toReal_ofNat, eNorm_eq_self] at hcheb
   rw [show ((2 : ℝ)) = ((2 : ℕ):ℝ) by norm_num, ENNReal.rpow_natCast, ENNReal.rpow_natCast] at hcheb
   refine le_trans hcheb (mul_le_mul' (le_refl (a⁻¹ ^ 2)) ?_)
-  exact pow_le_pow_left' (eLpNorm_simpleNontangential_beurling_le_L2 hg) 2
+  exact pow_le_pow_left (eLpNorm_simpleNontangential_beurling_le_L2 hg) 2
 
 /-- **A net Cauchy criterion via `edist`.** If for every `ε > 0` the values
 `F r` are eventually within `edist < ε` of each other (along `𝓝[>] 0` squared),

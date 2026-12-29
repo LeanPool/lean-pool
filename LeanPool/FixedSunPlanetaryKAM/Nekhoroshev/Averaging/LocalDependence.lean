@@ -56,13 +56,13 @@ theorem continuousOn_intervalIntegral_param {V : Type*} [NormedAddCommGroup V] [
     refine hg.comp_continuous (f := fun q : ↥(Icc (-a) a ×ˢ closedBall x₀ r) × ℝ =>
       ((Set.projIcc (-a) a (neg_le_self ha) q.2 : ℝ), (q.1 : ℝ × E).2)) ?_ fun q =>
       ⟨(Set.projIcc (-a) a (neg_le_self ha) q.2).2, (mem_prod.1 q.1.2).2⟩
-    exact ((continuous_subtype_val.comp continuous_projIcc).comp continuous_snd).prodMk
-      (continuous_snd.comp (continuous_subtype_val.comp continuous_fst))
+    exact ((continuous_subtypeVal.comp continuous_projIcc).comp continuous_snd).prodMk
+      (continuous_snd.comp (continuous_subtypeVal.comp continuous_fst))
   have h2 := intervalIntegral.continuous_parametric_intervalIntegral_of_continuous
     (μ := MeasureTheory.volume)
     (f := fun (q : ↥(Icc (-a) a ×ˢ closedBall x₀ r)) τ =>
       g (Set.projIcc (-a) a (neg_le_self ha) τ : ℝ) (q : ℝ × E).2) (a₀ := 0) hc
-    (continuous_fst.comp continuous_subtype_val)
+    (continuous_fst.comp continuous_subtypeVal)
   refine h2.congr fun q => ?_
   have hq := (mem_prod.1 q.2).1
   refine intervalIntegral.integral_congr fun τ hτ => ?_

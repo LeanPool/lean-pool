@@ -167,7 +167,7 @@ private theorem signed_band {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ
           simpa [smoothTerm] using ((tendH (v x)).mul_const (a x))))
   have := m.pos_lf
   have hφInt : Integrable (fun x : Q => φ x) m.pos := by
-    apply Continuous.integrable_of_hasCompactSupport (hφ.continuous.comp continuous_subtype_val)
+    apply Continuous.integrable_of_hasCompactSupport (hφ.continuous.comp continuous_subtypeVal)
     apply HasCompactSupport.of_support_subset_isCompact
       (show IsCompact (Subtype.val ⁻¹' tsupport φ : Set Q) by
         rw [Subtype.isCompact_iff, image_preimage_eq_of_subset]

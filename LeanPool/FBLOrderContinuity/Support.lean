@@ -614,7 +614,7 @@ private theorem latticePSum_abs_sub_le {X : Type u} [NormedAddCommGroup X] [Latt
     rw [scalarPSum_eq_piLp_norm, scalarPSum_eq_piLp_norm]
     refine hnorm.trans (hle.trans_eq ?_)
     simp only [AddSubmonoidClass.coe_finsetSum, ContinuousMap.toFun_eq_coe,
-      ContinuousMap.coe_sum, Finset.sum_apply]
+      FunLike.coe_sum, Finset.sum_apply]
     change scalarPSum Exponent.one
         (fun i => a (Fin.castAdd n i) - a (Fin.natAdd n i)) =
       ∑ i, |a (Fin.castAdd n i) - a (Fin.natAdd n i)|
@@ -1063,7 +1063,7 @@ def coefficientSeries (p : Exponent) (hp : p.IsFinite)
     { toFun := fun x => ∑' n, t.1 n • x n
       map_add' := by
         intro x y
-        simpa only [lp.coeFn_add, Pi.add_apply, smul_add] using
+        simpa only [FunLike.coe_add, Pi.add_apply, smul_add] using
           ((coefficient_series_bound p hp x t).1.tsum_add
             (coefficient_series_bound p hp y t).1)
       map_smul' := by
@@ -1101,7 +1101,7 @@ private theorem coefficientSeries_continuous (p : Exponent) (hp : p.IsFinite)
       coefficientSeries p hp t (xN N)) := by
     simp only [xN, map_sum, coefficientSeries_single]
     exact continuous_finsetSum _ (fun n _ =>
-      ((continuous_apply n).comp continuous_subtype_val).smul continuous_const)
+      ((continuous_apply n).comp continuous_subtypeVal).smul continuous_const)
   have hu : TendstoUniformly (fun N (t : coefficientBall (conjugate p)) =>
       coefficientSeries p hp t (xN N)) (fun t => coefficientSeries p hp t x) atTop := by
     apply Metric.tendstoUniformly_iff.mpr
@@ -1145,7 +1145,7 @@ theorem summable_disk_compact [CompleteSpace E] (p : Exponent) (K : Set E)
       refine ⟨c • t, ?_, ?_⟩
       · simpa only [norm_smul, mul_one] using
           (mul_le_mul hc ht (norm_nonneg t) zero_le_one)
-      · simpa only [lp.coeFn_smul, Pi.smul_apply, smul_smul, smul_eq_mul] using htz.const_smul c
+      · simpa only [FunLike.coe_smul, Pi.smul_apply, smul_smul, smul_eq_mul] using htz.const_smul c
     · intro y hy z hz c d hc hd hcd
       obtain ⟨t, ht, hty⟩ := hy
       obtain ⟨s, hs, hsz⟩ := hz
@@ -1154,7 +1154,7 @@ theorem summable_disk_compact [CompleteSpace E] (p : Exponent) (K : Set E)
         rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs,
           abs_of_nonneg hc, abs_of_nonneg hd]
         nlinarith
-      · simpa only [lp.coeFn_add, lp.coeFn_smul, Pi.add_apply, Pi.smul_apply,
+      · simpa only [FunLike.coe_add, FunLike.coe_smul, Pi.add_apply, Pi.smul_apply,
           add_smul, smul_smul, smul_eq_mul] using (hty.const_smul c).add (hsz.const_smul d)
   · rw [heq]
     let : CompactSpace (coefficientBall (conjugate p)) :=
@@ -1217,7 +1217,7 @@ private theorem exists_conjugate_norming (p : Exponent) (hp : p.IsFinite)
         (Real.rpow_add_one' (y := p.1.toReal - 1) (abs_nonneg (b n))
           (by simpa only [sub_add_cancel] using hpq.ne_zero)).symm
     have hab (n : ℕ) : a n = ‖a‖ * b n := by
-      simp [b, lp.coeFn_smul, smul_eq_mul, ha0.ne']
+      simp [b, FunLike.coe_smul, smul_eq_mul, ha0.ne']
     calc
       _ = ∑' n, ‖a‖ * (t n * b n) := tsum_congr (fun n => by rw [hab n]; ring)
       _ = ‖a‖ * (∑' n, ‖b n‖ ^ p.1.toReal) := by simp_rw [hprod]; rw [tsum_mul_left]
@@ -1325,7 +1325,7 @@ private theorem lpSupport_finite (p : Exponent) (hp : p.IsFinite) (x : ℕ → E
       ∑ n ∈ Finset.range N, lp.single p.1 n (φ (x n)) := by
     ext k
     change φ ((∑ n ∈ Finset.range N, lp.single p.1 n (x n)) k) = _
-    simp only [lp.coeFn_sum, lp.coeFn_single, Finset.sum_apply, Finset.sum_pi_single]
+    simp only [FunLike.coe_sum, lp.coeFn_single, Finset.sum_apply, Finset.sum_pi_single]
     split_ifs <;> simp
   rw [heq]
   change ‖∑ n ∈ Finset.range N, lp.single p.1 n (φ (x n))‖ =
@@ -3017,7 +3017,7 @@ theorem seriesDisk_properties [CompleteSpace E] (K : ℕ → Set E) (c : ℕ →
     let (n : ℕ) : CompactSpace (K n) := isCompact_iff_compactSpace.mp (hK n).2.2
     let S : Z → E := fun z => ∑' n, (z n : E)
     have hS : Continuous S := continuous_tsum
-      (fun n => continuous_subtype_val.comp (continuous_apply n)) hs (fun n z => hb n _ (z n).2)
+      (fun n => continuous_subtypeVal.comp (continuous_apply n)) hs (fun n z => hb n _ (z n).2)
     have heq : seriesDisk K = Set.range S := by
       ext y
       constructor

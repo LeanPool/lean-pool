@@ -748,7 +748,7 @@ private theorem
       change 0 < σ * Matrix.det (scalarDiagonal i (Matrix.det (A : Matrix ι ι ℝ)) * L.val)
       rw [Matrix.det_mul, det_scalarDiagonal, L.property, mul_one]
       exact A.property⟩
-  have hψ : Continuous ψ := (continuous_const.mul continuous_subtype_val).subtype_mk _
+  have hψ : Continuous ψ := (continuous_const.mul continuous_subtypeVal).subtype_mk _
   have h0 : ψ 1 = diagonalPoint i A := by
     apply Subtype.ext
     change scalarDiagonal i (Matrix.det (A : Matrix ι ι ℝ)) * 1 = _
@@ -1621,7 +1621,7 @@ private theorem MorseCancel.isotopicToIdentity_joined {E H M : Type*} [NormedAdd
   obtain ⟨A, hA, hzero, hone, -⟩ := hd
   exact
     ⟨{  toFun := fun t => A ((t : ℝ), x)
-        continuous_toFun := hA.continuous.comp (continuous_subtype_val.prodMk continuous_const)
+        continuous_toFun := hA.continuous.comp (continuous_subtypeVal.prodMk continuous_const)
         source' := hzero x
         target' := hone x }⟩
 
@@ -1842,11 +1842,11 @@ private theorem Smale.exists_smooth_path_avoiding_finite {G H N : Type*} [Normed
   let Z := EuclideanSpace ℝ (Fin 0)
   let : ChartedSpace Z S := ChartedSpace.ofDiscreteTopology
   let : IsManifold 𝓘(ℝ, Z) ∞ S := IsManifold.of_discreteTopology _
-  let g : C(S, N) := ⟨Subtype.val, continuous_subtype_val⟩
+  let g : C(S, N) := ⟨Subtype.val, continuous_subtypeVal⟩
   have hg : ContMDiff 𝓘(ℝ, Z) J ∞ g := contMDiff_of_discreteTopology
   have hrange : Set.range g = S := by ext z; simp [g]
   obtain ⟨f, hf, hf0, hf1⟩ := exists_smooth_connecting_curve (J := J) γ
-  let fI : C(unitInterval, N) := ⟨fun t => f t, f.continuous.comp continuous_subtype_val⟩
+  let fI : C(unitInterval, N) := ⟨fun t => f t, f.continuous.comp continuous_subtypeVal⟩
   have hfI : ContMDiff (𝓡∂ 1) J ∞ fI := hf.comp contMDiff_subtypeVal_Icc
   have hdim' :
     Module.finrank ℝ (EuclideanSpace ℝ (Fin 1)) + Module.finrank ℝ Z < Module.finrank ℝ G := by
@@ -2414,7 +2414,7 @@ private theorem
       (fun i => hpcompatible i.1) hself hobstacle hK hderiv hO hmaps Finset.univ
   refine ⟨f', hf', hhom, ?_, hderiv', hnoNew, hmaps', ?_⟩
   · let : CompactSpace K := isCompact_iff_compactSpace.mp hK
-    apply (f'.continuous.comp continuous_subtype_val).isClosedEmbedding
+    apply (f'.continuous.comp continuous_subtypeVal).isClosedEmbedding
     intro x y hxy
     exact Subtype.ext (hinj x.property y.property (hnoNew x y hxy))
   · intro x hx
@@ -2888,7 +2888,7 @@ private theorem
       ⟨Smale.ChartMapPerturbation.variableHomotopyRel c f.continuous hβ.continuous hsupport
           hd.continuous hvalid hbound (fun _ hx => Or.inl hx)⟩
   · let : CompactSpace K := isCompact_iff_compactSpace.mp hK
-    apply (g.continuous.comp continuous_subtype_val).isClosedEmbedding
+    apply (g.continuous.comp continuous_subtypeVal).isClosedEmbedding
     intro x y hxy
     change g x = g y at hxy
     apply Subtype.ext
@@ -3285,7 +3285,7 @@ private theorem Smale.ManifoldImmersion.exists_embedding_of_finite_separating_pa
       hmaps Finset.univ
   refine ⟨g, hg, hhom, ?_, hinjg⟩
   let : CompactSpace K := isCompact_iff_compactSpace.mp hK
-  apply (g.continuous.comp continuous_subtype_val).isClosedEmbedding
+  apply (g.continuous.comp continuous_subtypeVal).isClosedEmbedding
   intro x y hxy
   apply Subtype.ext
   by_contra hne
@@ -3672,7 +3672,7 @@ private theorem
       rw [Hrel.eq_fst t hpreC]
       exact congrArg f (e.apply_symm_apply x)
   · let : CompactSpace K := isCompact_iff_compactSpace.mp hK
-    apply (g.continuous.comp continuous_subtype_val).isClosedEmbedding
+    apply (g.continuous.comp continuous_subtypeVal).isClosedEmbedding
     intro x y hxy
     apply Subtype.ext
     apply e.symm.injective
@@ -3813,7 +3813,7 @@ private def Smale.OpenObstacle.restrict {Y N : Type*} [TopologicalSpace Y] [Topo
     (g : C(Y, N)) (U : TopologicalSpace.Opens N) : C(source g U, U)
     where
   toFun y := ⟨g y, y.property⟩
-  continuous_toFun := (g.continuous.comp continuous_subtype_val).subtype_mk _
+  continuous_toFun := (g.continuous.comp continuous_subtypeVal).subtype_mk _
 
 private theorem Smale.OpenObstacle.mem_range_restrict_iff {Y N : Type*} [TopologicalSpace Y]
     [TopologicalSpace N] (g : C(Y, N)) (U : TopologicalSpace.Opens N) (x : U) :
@@ -3839,7 +3839,7 @@ private theorem Smale.OpenObstacle.isClosed_range_restrict {Y N : Type*} [Topolo
     (hclosed : IsClosed (Set.range g)) : IsClosed (Set.range (Smale.OpenObstacle.restrict g U)) :=
   by
   rw [Smale.OpenObstacle.range_restrict]
-  exact hclosed.preimage continuous_subtype_val
+  exact hclosed.preimage continuous_subtypeVal
 
 private theorem
     Smale.OpenObstacle.image_restrict {Y N : Type*} [TopologicalSpace Y] [TopologicalSpace N]
@@ -3861,7 +3861,7 @@ private theorem Smale.OpenObstacle.isClosed_image_restrict {Y N : Type*} [Topolo
     (hclosed : IsClosed (g '' A)) :
     IsClosed (Smale.OpenObstacle.restrict g U '' ((Subtype.val : source g U → Y) ⁻¹' A)) := by
   rw [Smale.OpenObstacle.image_restrict]
-  exact hclosed.preimage continuous_subtype_val
+  exact hclosed.preimage continuous_subtypeVal
 
 private theorem
     Smale.OpenObstacle.contMDiff_restrict {E' G H H' Y N : Type*} [NormedAddCommGroup E']
@@ -3871,7 +3871,7 @@ private theorem
     (U : TopologicalSpace.Opens N) (hg : ContMDiff I' J ∞ g) :
     ContMDiff I' J ∞ (Smale.OpenObstacle.restrict g U) := by
   apply (ContMDiff.subtypeVal_comp_iff U (Smale.OpenObstacle.restrict g U)).mp
-  exact hg.comp contMDiff_subtype_val
+  exact hg.comp contMDiff_subtypeVal
 
 private theorem MorseCancel.exists_smooth_path_avoiding_closed_image {E G H H' N Y : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup G]
@@ -3883,7 +3883,7 @@ private theorem MorseCancel.exists_smooth_path_avoiding_closed_image {E G H H' N
     (hdim : 1 + Module.finrank ℝ E < Module.finrank ℝ G) (hx : x ∉ Set.range g)
     (hy : y ∉ Set.range g) : ∃ η : Path x y, ContMDiff (𝓡∂ 1) J ∞ η ∧ ∀ t, η t ∉ Set.range g := by
   obtain ⟨f, hf, hf0, hf1⟩ := Smale.exists_smooth_connecting_curve (J := J) γ
-  let fI : C(unitInterval, N) := ⟨fun t => f t, f.continuous.comp continuous_subtype_val⟩
+  let fI : C(unitInterval, N) := ⟨fun t => f t, f.continuous.comp continuous_subtypeVal⟩
   have hfI : ContMDiff (𝓡∂ 1) J ∞ fI := hf.comp contMDiff_subtypeVal_Icc
   have hdim' :
     Module.finrank ℝ (EuclideanSpace ℝ (Fin 1)) + Module.finrank ℝ E < Module.finrank ℝ G := by
@@ -4575,7 +4575,7 @@ private theorem Smale.ManifoldImmersion.exists_relative_curve_avoiding_finite {G
   let Z := EuclideanSpace ℝ (Fin 0)
   let : ChartedSpace Z S := ChartedSpace.ofDiscreteTopology
   let : IsManifold 𝓘(ℝ, Z) ∞ S := IsManifold.of_discreteTopology _
-  let g : C(S, N) := ⟨Subtype.val, continuous_subtype_val⟩
+  let g : C(S, N) := ⟨Subtype.val, continuous_subtypeVal⟩
   have hg : ContMDiff 𝓘(ℝ, Z) J ∞ g := contMDiff_of_discreteTopology
   have hrange : Set.range g = S := by ext y; simp [g]
   have hobs : 1 + Module.finrank ℝ Z < Module.finrank ℝ G := by
@@ -4980,7 +4980,7 @@ private theorem Smale.exists_clean_tubularNeighborhood_of_embedded_starConvex {E
     exists_local_tubularNeighborhood_of_embedded_starConvex hf hK hz hstar hU hKU hinj hi n hcodim
       hO hfO
   have hbase : IsOpen {x : U | ((x : D), (0 : EuclideanSpace ℝ (Fin n))) ∈ Φ.source} :=
-    Φ.open_source.preimage (continuous_subtype_val.prodMk continuous_const)
+    Φ.open_source.preimage (continuous_subtypeVal.prodMk continuous_const)
   obtain ⟨A, hA, hpreA⟩ := hemb.isInducing.isOpen_iff.mp hbase
   have haxis {x : D} (hx : x ∈ U) (hxA : f x ∈ A) : (x, 0) ∈ Φ.source := by
     have hx' : (⟨x, hx⟩ : U) ∈ (fun u : U => f u) ⁻¹' A := hxA

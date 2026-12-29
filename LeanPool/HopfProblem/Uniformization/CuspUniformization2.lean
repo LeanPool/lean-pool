@@ -612,7 +612,7 @@ private def CuspUniformization.fibreInclusionFundamentalGroupMap (C : ℂ → Ma
         (fibreBasePoint C ε s hs hlog hRp) →*
       FundamentalGroup (CuspQuotient.QuotientSpace C ε)
         (CuspQuotient.quotientMap C ε (exponentialLift ε s hs 0)) :=
-  FundamentalGroup.map ⟨Subtype.val, continuous_subtype_val⟩ (fibreBasePoint C ε s hs hlog hRp)
+  FundamentalGroup.map ⟨Subtype.val, continuous_subtypeVal⟩ (fibreBasePoint C ε s hs hlog hRp)
 
 private theorem CuspUniformization.fibreInclusionFundamentalGroupMap_comp_homeomorph
     (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ) (s : ℂ) (hs : ‖exponential s‖ < ε)

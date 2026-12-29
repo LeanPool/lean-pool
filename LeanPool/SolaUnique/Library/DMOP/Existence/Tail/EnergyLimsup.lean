@@ -37,7 +37,7 @@ theorem DE1_int_carrier_le {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ
     (hμ : (μ : Measure ↥(Problem.dirichlet.carrier Ω)) (Subtype.val ⁻¹' K)ᶜ ≤ ENNReal.ofReal η) :
     ∫ x, φ (x : Fin n → ℝ) ∂(μ : Measure ↥(Problem.dirichlet.carrier Ω)) ≤ η := by
   have hs : MeasurableSet (Subtype.val ⁻¹' K : Set ↥(Problem.dirichlet.carrier Ω))ᶜ :=
-    (hK.measurableSet.preimage measurable_subtype_coe).compl
+    (hK.measurableSet.preimage measurable_subtypeVal).compl
   calc ∫ x, φ (x : Fin n → ℝ) ∂(μ : Measure ↥(Problem.dirichlet.carrier Ω))
       ≤ ∫ x, (Subtype.val ⁻¹' K : Set ↥(Problem.dirichlet.carrier Ω))ᶜ.indicator 1 x
           ∂(μ : Measure ↥(Problem.dirichlet.carrier Ω)) := by

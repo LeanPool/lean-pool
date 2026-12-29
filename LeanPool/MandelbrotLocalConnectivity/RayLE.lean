@@ -354,7 +354,7 @@ lemma ply_aux (hΦ : Boettcher c Φ) {l : ℕ} (hl : 0 < l) {x : ℂ} (hx : (f c
     rw [Gr_iter, psi_Gr hΦ _ hw, exp_re, line_re, line_im] at h6
     have h8 : (2 : ℝ) ^ (l * n) = Real.exp (n * T) := by
       rw [hT, show (n : ℝ) * (l * Real.log 2) = ((l * n : ℕ) : ℝ) * Real.log 2 by push_cast; ring,
-          Real.exp_nat_mul, Real.exp_log two_pos]
+          Real.exp_natCast_mul, Real.exp_log two_pos]
     rw [h8, ← mul_assoc, ← Real.exp_add] at h6
     have h9 : Real.exp S ≤ Real.exp (n * T + s) := Real.exp_le_exp.2 (by linarith)
     have h10 : g₀ ≤ Real.exp (n * T + s) * Real.cos a := mul_le_mul h9 (hcosa a ha)

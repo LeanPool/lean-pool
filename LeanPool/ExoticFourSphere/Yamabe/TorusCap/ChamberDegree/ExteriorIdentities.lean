@@ -180,7 +180,7 @@ private lemma flag_closed (c : Chamber) :
   simp only [flagRow_eq_zero_iff]
   refine isClosed_eq ?_ continuous_const
   exact (((continuousOn_reject c).domRestrict).comp continuous_fst).clm_apply
-    (continuous_snd.sub (referenceTrace.continuous.comp (continuous_subtype_val.comp
+    (continuous_snd.sub (referenceTrace.continuous.comp (continuous_subtypeVal.comp
       continuous_fst)))
 
 /-- The guarded flag-test zeros (modulo gauges) satisfy UpperCompact over

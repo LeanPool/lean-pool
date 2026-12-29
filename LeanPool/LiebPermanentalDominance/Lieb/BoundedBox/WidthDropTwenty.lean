@@ -1528,10 +1528,10 @@ theorem matchPerm_ne_lrPerm (K : Finset (Fin t)) (hK : K.Nonempty) (h : Fin K.ca
 
 theorem coeff_matchingAvg_lrPerm {k : ℕ} (hk : 1 ≤ k) (α : Perm (Fin t)) (β : Perm (Fin p)) :
     (matchingAvg t p k).coeff (lrPerm α β) = 0 := by
-  rw [matchingAvg, matchingSum, coeff_smul, Finsupp.smul_apply, coeff_sum,
-    Finsupp.finsetSum_apply, Finset.sum_eq_zero, smul_zero]
+  rw [matchingAvg, matchingSum, coeff_smul, _root_.smul_apply, coeff_sum,
+    _root_.sum_apply, Finset.sum_eq_zero, smul_zero]
   intro K hK
-  rw [coeff_sum, Finsupp.finsetSum_apply]
+  rw [coeff_sum, _root_.sum_apply]
   refine Finset.sum_eq_zero fun h _ => ?_
   have hKn : K.Nonempty := by
     rw [← Finset.card_pos, (Finset.mem_powersetCard.1 hK).2]
@@ -1544,11 +1544,11 @@ theorem sum_pieriCoeff_eq_zero (β : Nat.Partition t) (p : ℕ) {k : ℕ} (hk : 
   set y := blockLeftAlg (Nat.le_add_right t p) (centralIdempotent β) * symIdemRight t p *
     matchingAvg t p k with hy
   have hy1 : y.coeff 1 = 0 := by
-    rw [hy, pieriIdem_eq, Finset.sum_mul, coeff_sum, Finsupp.finsetSum_apply]
+    rw [hy, pieriIdem_eq, Finset.sum_mul, coeff_sum, _root_.sum_apply]
     refine Finset.sum_eq_zero fun σ _ => ?_
-    rw [Finset.sum_mul, coeff_sum, Finsupp.finsetSum_apply]
+    rw [Finset.sum_mul, coeff_sum, _root_.sum_apply]
     refine Finset.sum_eq_zero fun τ _ => ?_
-    rw [smul_mul_assoc, coeff_smul, Finsupp.smul_apply, coeff_single_mul_apply, mul_one, lrPerm_inv,
+    rw [smul_mul_assoc, coeff_smul, _root_.smul_apply, coeff_single_mul_apply, mul_one, lrPerm_inv,
       coeff_matchingAvg_lrPerm hk, mul_zero, smul_zero]
   have hsum : ∑ ν : Nat.Partition (t + p), spechtChar ν 1 *
       LinearMap.trace ℂ (spechtSpace ν) (spechtAct ν y) = 0 := by
@@ -1632,7 +1632,7 @@ theorem coeff_det_alternantMatrix {d : ℕ} (μ ν : YoungDiagram) (hμ : μ.col
       have he : ∑ i, Finsupp.single ((1 : Perm (Fin d)) i) (shiftedRowLen μ d i) =
           Finsupp.equivFunOnFinite.symm (shiftedRowLen μ d) := by
         ext j
-        simp [Finsupp.finsetSum_apply, Finsupp.single_apply]
+        simp [_root_.sum_apply, Finsupp.single_apply]
       rw [ite_eq_left he, ite_eq_left (⟨rfl, rfl⟩ : (1 : Perm (Fin d)) = 1 ∧ μ = μ)]
       simp
     · rw [ite_eq_right hc, ite_eq_right, smul_zero]
@@ -1641,7 +1641,7 @@ theorem coeff_det_alternantMatrix {d : ℕ} (μ ν : YoungDiagram) (hμ : μ.col
       have hj : ∀ j, shiftedRowLen μ d (σ⁻¹ j) = shiftedRowLen ν d j := by
         intro j
         have := congrArg (fun e => e j) he
-        simp only [Finsupp.finsetSum_apply] at this
+        simp only [_root_.sum_apply] at this
         rw [show (Finsupp.equivFunOnFinite.symm (shiftedRowLen ν d)) j = shiftedRowLen ν d j
           from rfl] at this
         rw [← this, Finset.sum_eq_single (σ⁻¹ j)]

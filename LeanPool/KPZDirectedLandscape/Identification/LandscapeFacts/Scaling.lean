@@ -35,7 +35,7 @@ open PathLaws.DL PathLaws.DL.Draft
     simpa using mul_lt_mul_of_pos_left u.2 (by positivity : 0 < (q ^ 3)⁻¹)⟩
   continuous_toFun := by
     have hc (j : Fin 4) : Continuous fun u : DirectedLandscapeDomain => u.1 j :=
-      (continuous_apply j).comp continuous_subtype_val
+      (continuous_apply j).comp continuous_subtypeVal
     refine Continuous.subtype_mk (continuous_pi fun i => ?_) _
     fin_cases i
     · change Continuous (fun u : DirectedLandscapeDomain => (q ^ 2)⁻¹ * u.1 0)
@@ -122,7 +122,7 @@ theorem landscapeSheetScale_comp_scaleSheet (q d : ℝ) (hq : 0 < q) (hd : 0 < d
   funext f
   ext p
   simp only [Function.comp_apply, landscapeSheetScale, continuumLandscapeScaleSheet,
-    ContinuousMap.smul_apply, ContinuousMap.comp_apply, ContinuousMap.coe_mk, smul_eq_mul,
+    smul_apply, ContinuousMap.comp_apply, ContinuousMap.coe_mk, smul_eq_mul,
     rpow_third_scale q d hq hd, rpow_neg_two_thirds_scale q d hq hd]
   rw [show (q ^ 2)⁻¹ * p.1 * (q ^ 2 * d ^ (-(2 : ℝ) / 3)) = p.1 * d ^ (-(2 : ℝ) / 3) by
       field_simp,

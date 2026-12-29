@@ -49,7 +49,7 @@ private theorem measurable_killing_integral (N : ℕ) (t : ℝ≥0) :
         (TodaState N × InputPaths N) × Iic t => z.1.1 j + z.1.2 j z.2.1) :=
       ((continuous_apply j).comp continuous_fst.fst).add
         (continuous_eval.comp (((continuous_apply j).comp continuous_fst.snd).prodMk
-          continuous_snd.subtype_val))
+          continuous_snd.subtypeVal))
     exact ((he i.succ).sub (he i.castSucc)).rexp
   have hm := hc.stronglyMeasurable.integral_prod_right'
     (ν := occupationTimeMeasure t)

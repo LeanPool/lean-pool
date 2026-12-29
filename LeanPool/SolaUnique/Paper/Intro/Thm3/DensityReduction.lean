@@ -33,10 +33,10 @@ private theorem density_totalVariation_univ {n : ℕ}
   let m := volume.comap (Subtype.val : ↥(Problem.dirichlet.carrier Ω) → (Fin n → ℝ))
   have hmap : Measure.map (Subtype.val : ↥(Problem.dirichlet.carrier Ω) → (Fin n → ℝ)) m =
       volume.restrict (Ω : Set (Fin n → ℝ)) :=
-    map_comap_subtype_coe Ω.isOpen.measurableSet _
+    map_comap_subtypeVal Ω.isOpen.measurableSet _
   have he : MeasurableEmbedding
       (Subtype.val : ↥(Problem.dirichlet.carrier Ω) → (Fin n → ℝ)) :=
-    MeasurableEmbedding.subtype_coe Ω.isOpen.measurableSet
+    MeasurableEmbedding.subtypeVal Ω.isOpen.measurableSet
   have hf' : MemLp (fun x : ↥(Problem.dirichlet.carrier Ω) => f x) 1 m :=
     he.memLp_map_measure_iff.mp (hmap.symm ▸ hf)
   change SignedMeasure.totalVariation (m.withDensityᵥ (fun x => f (x : Fin n → ℝ))) Set.univ = _

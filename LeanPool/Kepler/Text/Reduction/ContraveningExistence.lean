@@ -126,7 +126,7 @@ private theorem packingCardLe64 {V : Set V3} (hV : Packing V) (hsub : V ⊆ ball
     intro u hu v hv hne
     rw [Function.onFun, disjoint_iff_inter_eq_empty]
     by_contra hne'
-    obtain ⟨w, hwu, hwv⟩ := Set.nonempty_iff_ne_empty.mpr hne'
+    obtain ⟨w, hwu, hwv⟩ := Set.ne_empty_iff_nonempty.mp hne'
     have hdist := hV.dist_ge_two (hmem u hu) (hmem v hv) hne
     rw [Metric.mem_ball] at hwu hwv
     linarith [dist_triangle u w v, dist_comm u w]
@@ -205,7 +205,7 @@ theorem perturbationLemma (d : ℝ) (hd : 0 < d) {n : Kepler.Geom.V3} (hn : n �
   by_cases hS0 : S = ∅
   · exact ⟨v, rfl, fun _ hw => (hS0 ▸ hw).elim, by rwa [dist_self]⟩
   have hv0 : v ≠ 0 := by
-    rintro rfl; obtain ⟨w, hwS⟩ := Set.nonempty_iff_ne_empty.mpr hS0
+    rintro rfl; obtain ⟨w, hwS⟩ := Set.ne_empty_iff_nonempty.mp hS0
     have := (hS w hwS).2; rw [inner_zero_right] at this; exact lt_irrefl 0 this
   have hvv : 0 < inner ℝ v v := by
     rw [real_inner_self_eq_norm_sq]
@@ -409,7 +409,7 @@ private theorem notSurroundedECTC {V : Set V3} (hpack : Packing V) (hsub : V ⊆
       (∀ u ∈ V, ‖u‖ = ‖f u‖) ∧ setOfEdge (f v) W (ECTC W) = ∅ := by
   classical
   have hfin : V.Finite := packingFiniteOfBallAnnulus hpack hsub
-  have hVne : V ≠ ∅ := Set.nonempty_iff_ne_empty.mp ⟨v, hv⟩
+  have hVne : V ≠ ∅ := Set.ne_empty_iff_nonempty.mpr ⟨v, hv⟩
   have hvb : v ∈ ballAnnulus := hsub hv
   have hECTCsub : ECTC V ⊆ ESTD V := fun _ ⟨a, b, he, ha, hb, hne, hd⟩ =>
     ⟨a, b, he, ha, hb, hne, by rw [hd]; norm_num [ContraFan.two_h0]⟩
@@ -429,7 +429,7 @@ private theorem notSurroundedECTC {V : Set V3} (hpack : Packing V) (hsub : V ⊆
   obtain ⟨e, he0, he1, hYbound⟩ : ∃ e : ℝ, 0 < e ∧ e ≤ 1 ∧ ∀ y ∈ Y, e + 2 ≤ dist y v := by
     by_cases hY0 : Y = ∅
     · exact ⟨1, one_pos, le_rfl, fun _ hy => (hY0 ▸ hy).elim⟩
-    · obtain ⟨y0, hy0⟩ := Set.nonempty_iff_ne_empty.mpr hY0
+    · obtain ⟨y0, hy0⟩ := Set.ne_empty_iff_nonempty.mp hY0
       set S := finY.toFinset.image fun y : V3 => dist y v - 2
       have hSne : S.Nonempty := ⟨dist y0 v - 2, Finset.mem_image.mpr ⟨y0, finY.mem_toFinset.mpr hy0,
         rfl⟩⟩
@@ -446,7 +446,7 @@ private theorem notSurroundedECTC {V : Set V3} (hpack : Packing V) (hsub : V ⊆
   obtain ⟨u, hunorm, hdlt, hduv⟩ :=
     perturbationLemma e he0 hn0 hvn (setOfEdge v V (ECTC V)) fun w hw => ⟨hwn w hw, hXv w hw⟩
   have hvu : v ≠ u := fun hcon => by
-    obtain ⟨x, hx⟩ := Set.nonempty_iff_ne_empty.mpr hX0
+    obtain ⟨x, hx⟩ := Set.ne_empty_iff_nonempty.mp hX0
     exact lt_irrefl _ (hcon ▸ hdlt x hx)
   have huV : u ∉ V := fun hu => by
     have := hpack.dist_ge_two hu hv hvu.symm; rw [dist_comm] at hduv; linarith
@@ -1104,7 +1104,7 @@ private theorem fnjlbxsCore {V : Set V3} (hpack : Packing V) (hsub : V ⊆ ballA
             _⟩⟩
     set dy : ℝ := fnxNnDist xst r
     have hdyh0 : dy ≤ 2 * h0 := by
-      obtain ⟨z, ⟨⟨a, b, hab, _, _, hne, hd⟩, hzW⟩⟩ := Set.nonempty_iff_ne_empty.mpr hiso
+      obtain ⟨z, ⟨⟨a, b, hab, _, _, hne, hd⟩, hzW⟩⟩ := Set.ne_empty_iff_nonempty.mp hiso
       have hzne : z ≠ xst r := by
         rcases fnxPairEnds (x := xst r) (y := z) hab.symm hne with ⟨hzc, hvc⟩ | ⟨hzc, hvc⟩
         · exact fun h => hne ((hzc.symm.trans h.symm).trans hvc)

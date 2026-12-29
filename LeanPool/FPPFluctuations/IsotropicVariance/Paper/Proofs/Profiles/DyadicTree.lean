@@ -262,8 +262,8 @@ theorem dyadicTree_bound (X : Setting m) {Bd : ℝ} (hBd : ∀ ω x, X.ρ ω x �
   have hmeas : AEMeasurable (fun ω => ⨆ z : (g '' stdBox r₀ r),
       (X.passTime ω x z - ⟪(z : Pt m) - x, e⟫)) X.P := by
     refine aemeasurable_iSup_of_continuous (fun ω => ?_) hbdd fun z => ?_
-    · exact ((continuous_passTime hBd ω).comp (continuous_const.prodMk continuous_subtype_val)).sub
-        ((continuous_subtype_val.sub continuous_const).inner continuous_const)
+    · exact ((continuous_passTime hBd ω).comp (continuous_const.prodMk continuous_subtypeVal)).sub
+        ((continuous_subtypeVal.sub continuous_const).inner continuous_const)
     · exact (aemeasurable_passTime x z).sub_const _
   have hle : ∀ ω, ⨆ z : (g '' stdBox r₀ r), (X.passTime ω x z - ⟪(z : Pt m) - x, e⟫) ≤
       Z ω + D := by

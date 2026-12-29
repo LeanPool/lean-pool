@@ -278,8 +278,8 @@ private theorem smooth_slice_integral {m : ℕ} (Q : Problem)
   obtain ⟨C, hbound⟩ := hΩb.isCompact_closure.bddAbove_image hφ.norm.continuousOn
   change (∫ᵛ x : Q.carrier Ω, φ x ∂<•ν.withDensityᵥ (fun x : Q.carrier Ω => ψ x)) = _
   rw [integrate_weight (ψ := fun x : Q.carrier Ω => ψ x) (φ := fun x : Q.carrier Ω => φ x)
-        (hψ.continuous.measurable.comp measurable_subtype_coe)
-        (hφ.measurable.comp measurable_subtype_coe) hψi
+        (hψ.continuous.measurable.comp measurable_subtypeVal)
+        (hφ.measurable.comp measurable_subtypeVal) hψi
         (C := C) (fun x => hbound (mem_image_of_mem _ (hCΩ x.property))),
     show ν = μ.comap Subtype.val from rfl, integral_subtype_comap hC (fun x => ψ x * φ x), hμC, hμ,
     he.measurableEmbedding.integral_map]
@@ -363,7 +363,7 @@ private theorem tested_pairing_limit {m : ℕ} (Q : Problem)
   have hw (j : ℕ) : ContDiff ℝ 1 (w j) :=
     ((hφs j).comp (join m).contDiff).of_le (by simp)
   have hz' : Tendsto (fun j => (z j : SobolevSpace Ω p)) atTop (𝓝 V) :=
-    continuous_subtype_val.continuousAt.tendsto.comp hz
+    continuous_subtypeVal.continuousAt.tendsto.comp hz
   have hzv := (continuous_sobolev_value.continuousAt.tendsto.comp hz')
   have hzG := ((π.compLpL (p := ENNReal.ofReal p) (μ := μ)).continuous.continuousAt.tendsto.comp
     (continuous_sobolev_grad.continuousAt.tendsto.comp hz'))

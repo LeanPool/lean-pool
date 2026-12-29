@@ -135,7 +135,7 @@ lemma to_infty {u v : ℂ} {A : Set ℂ} (hA : Arc u v A) (huv : u ≠ v) (hv : 
     have : Icc (0 : ℝ) 1 = Icc 0 (1 / 2) ∪ Icc (1 / 2) 1 := (Icc_union_Icc_eq_Icc (by norm_num)
         (by norm_num)).symm
     rw [this]; exact c1.union_of_isClosed c2 isClosed_Icc isClosed_Icc
-  let γ : C(I, Sph) := ⟨fun t => G t, hcont.comp_continuous continuous_subtype_val fun t => t.2⟩
+  let γ : C(I, Sph) := ⟨fun t => G t, hcont.comp_continuous continuous_subtypeVal fun t => t.2⟩
   have cs : ∀ t : I, ((t : ℝ) ≤ 1 / 2 ∧ γ t = ((α (l t) : ℂ) : Sph) ∧ l t ∈ Icc a b)
       ∨ (1 / 2 < (t : ℝ) ∧ (t : ℝ) < 1 ∧ γ t = ((((2 - 2 * t)⁻¹ : ℝ) * v : ℂ) : Sph)) ∨ (t =
       1 ∧ γ t = OnePoint.infty) := fun t => by

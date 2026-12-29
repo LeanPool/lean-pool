@@ -59,7 +59,7 @@ def unpack : C(Disk n, Square n) where
     intro i
     apply Continuous.subtype_mk
     have hv : Continuous (fun x : Disk n => x.val i) :=
-      (continuous_apply i).comp continuous_subtype_val
+      (continuous_apply i).comp continuous_subtypeVal
     exact (hv.add (continuous_const (y := (1 : ℝ)))).div_const (2 : ℝ)
 
 theorem pack_unpack (x : Disk n) : pack (unpack x) = x := by

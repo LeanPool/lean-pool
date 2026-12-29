@@ -261,10 +261,10 @@ theorem IsDyadicSheetCompositionLaw.of_conull
   -- Inclusion sends the subtype law back to the original product law.
   let μG := μ.comap (Subtype.val : G → Sheet × Sheet)
   have hincl : μG.map Subtype.val = μ :=
-    (map_comap_subtype_coe hG μ).trans (Measure.restrict_eq_self_of_ae_mem hconull)
+    (map_comap_subtypeVal hG μ).trans (Measure.restrict_eq_self_of_ae_mem hconull)
   change μ.map airySheetRealSeamComposition = _ ∧ _
   constructor
-  · rw [← hincl, Measure.map_map measurable_airySheetRealSeamComposition measurable_subtype_coe]
+  · rw [← hincl, Measure.map_map measurable_airySheetRealSeamComposition measurable_subtypeVal]
     exact (congrArg (fun f => μG.map f) (funext heq)).trans hlaw
   · -- Transfer the simultaneous bounds and attainment on the same conull event.
     filter_upwards [hconull] with q hq

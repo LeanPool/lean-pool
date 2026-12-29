@@ -77,7 +77,7 @@ theorem hereditarilyDecomposableSpace_of_injective_real
   intro S hSc hS hI
   let : CompactSpace S := isCompact_iff_compactSpace.mp hSc
   let : PreconnectedSpace S := isPreconnected_iff_preconnectedSpace.mp hS
-  have hsub := hI.subsingleton_of_injective_real (hf.comp continuous_subtype_val)
+  have hsub := hI.subsingleton_of_injective_real (hf.comp continuous_subtypeVal)
     (hinj.comp Subtype.val_injective)
   intro x hx y hy
   exact congrArg Subtype.val (@Subsingleton.elim S hsub ⟨x, hx⟩ ⟨y, hy⟩)
@@ -99,7 +99,7 @@ theorem hereditarilyDecomposableSpace_resolution (hX : HereditarilyDecomposableS
   let R := projection p '' S
   let q : S → R := fun z ↦ ⟨projection p z.val, mem_image_of_mem _ z.property⟩
   have hq : Continuous q :=
-    ((projection p).continuous.comp continuous_subtype_val).subtype_mk _
+    ((projection p).continuous.comp continuous_subtypeVal).subtype_mk _
   have hqs : Function.Surjective q := by
     rintro ⟨_, z, hz, rfl⟩
     exact ⟨⟨z, hz⟩, rfl⟩
@@ -118,7 +118,7 @@ theorem hereditarilyDecomposableSpace_resolution (hX : HereditarilyDecomposableS
     apply Prod.ext _ he
     exact hR (mem_image_of_mem _ a.property) (mem_image_of_mem _ b.property)
   have hsub := hI.subsingleton_of_injective_real
-    (continuous_snd.comp (continuous_subtype_val.comp continuous_subtype_val)) hinj
+    (continuous_snd.comp (continuous_subtypeVal.comp continuous_subtypeVal)) hinj
   intro x hx y hy
   exact congrArg Subtype.val (@Subsingleton.elim S hsub ⟨x, hx⟩ ⟨y, hy⟩)
 

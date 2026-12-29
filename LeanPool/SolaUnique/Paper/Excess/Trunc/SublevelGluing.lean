@@ -371,7 +371,7 @@ theorem lem_trunc.sublevel_gluing {n : ℕ} (P : Problem) (Ω : TopologicalSpace
   let X := ↥(P.carrier Ω)
   let A := fun k : ℝ => {x : X | |ut₀ x| < k}
   have hAm (k : ℝ) : MeasurableSet (A k) :=
-    ((continuous_abs.measurable.comp hut₀).comp measurable_subtype_coe) measurableSet_Iio
+    ((continuous_abs.measurable.comp hut₀).comp measurable_subtypeVal) measurableSet_Iio
   have hAmn : Monotone A := fun _ _ hkl _ hx => lt_of_lt_of_le hx hkl
   have hEq := (eq_T_eq P Ω hΩb _hΩc hΩL p hp hpn ν Λ hν hνΛ a _ha _hgrowth _ha0
     u _hu M₀ _hT).2.1 m _hm
@@ -441,7 +441,7 @@ theorem lem_trunc.sublevel_gluing {n : ℕ} (P : Problem) (Ω : TopologicalSpace
           hzg' (Set.mem_singleton_iff.2 (hzv' (le_of_not_gt hx)))
         simp only [hz', dot, Pi.zero_apply, mul_zero, Finset.sum_const_zero]
     have hT (s : SignedMeasure X) := truncOpenCutoff_integral s
-      (hut₀.comp measurable_subtype_coe) (hφs.continuous.measurable.comp measurable_subtype_coe)
+      (hut₀.comp measurable_subtypeVal) (hφs.continuous.measurable.comp measurable_subtypeVal)
           hC' k
     exact tendsto_nhds_unique (hT (m k)) ((hT (m l)).congr (fun j => (he j).symm))
   obtain ⟨mstar, hmsB, hmsD, hRestrict⟩ := glue_compatible_restrictions m A hAm hAmn hpair
@@ -450,7 +450,7 @@ theorem lem_trunc.sublevel_gluing {n : ℕ} (P : Problem) (Ω : TopologicalSpace
   intro ut hut hrep k hk
   let B := {x : X | |ut x| < k}
   have hBm : MeasurableSet B :=
-    ((continuous_abs.measurable.comp hut).comp measurable_subtype_coe) measurableSet_Iio
+    ((continuous_abs.measurable.comp hut).comp measurable_subtypeVal) measurableSet_Iio
   obtain ⟨w, hw, _⟩ := _hT k hk
   have hwt : MemLp (w : SobolevSpace Ω p).value ⊤ dx := by
     refine memLp_top_of_bound (Lp.aestronglyMeasurable _) k ?_

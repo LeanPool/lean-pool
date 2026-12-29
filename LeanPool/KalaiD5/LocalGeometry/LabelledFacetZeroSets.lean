@@ -269,7 +269,7 @@ theorem exists_labelled_zeroSet_family_of_facets (hX : PolytopeSet X)
       labelledOmitPairs L ∅ + ∑ J ∈ 𝓙, labelledOmitPairs L J ≤
         Nat.card {p : E × E // IsStrictlyAntipodal X p.1 p.2} := by
   have hne : X.Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     rintro rfl
     rw [vectorSpan_empty, finrank_bot] at h4
     exact absurd h4 (by norm_num)

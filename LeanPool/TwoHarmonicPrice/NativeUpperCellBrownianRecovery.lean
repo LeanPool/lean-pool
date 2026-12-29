@@ -71,7 +71,7 @@ theorem upperCellRecoveredHidden_eval (b mprime : ℝ) (g : HalfLinePath CellVec
 theorem continuous_upperCellRecoveredPair (b mprime eps : ℝ) :
     Continuous (upperCellRecoveredPair b mprime eps) := by
   have heval : Continuous (fun p : HalfLinePath CellVector × ℝ≥0 => p.1.1 p.2) :=
-    continuous_eval.comp ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+    continuous_eval.comp ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd)
   apply Continuous.prodMk
   · apply Continuous.subtype_mk
     apply ContinuousMap.continuous_of_continuous_uncurry

@@ -192,8 +192,8 @@ theorem centralIdempotent_eq_sum_conj (p : Nat.Partition n) :
     centralIdempotent p = (spechtChar p 1 / (n.factorial : ℂ)) ^ 2 •
       ∑ g : Perm (Fin n), single g (1 : ℂ) * youngSymmetrizer p * single g⁻¹ 1 := by
   ext h
-  rw [coeff_centralIdempotent, coeff_smul, Finsupp.smul_apply, smul_eq_mul, coeff_sum,
-    Finsupp.finsetSum_apply]
+  rw [coeff_centralIdempotent, coeff_smul, _root_.smul_apply, smul_eq_mul, coeff_sum,
+    _root_.sum_apply]
   have hsum : ∑ g : Perm (Fin n), (single g (1 : ℂ) * youngSymmetrizer p * single g⁻¹ 1).coeff h
       = youngKappa p * spechtChar p h := by
     rw [← spechtChar_inv p h, youngKappa_mul_spechtChar, inv_inv]
@@ -953,7 +953,7 @@ theorem twistAction_apply (x : MonoidAlgebra ℂ (Perm (Fin n))) (f g : Fin n �
   | add x y hx hy =>
     rw [map_add, Matrix.add_apply, hx, hy, ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun π _ => ?_
-    rw [coeff_add, Finsupp.add_apply]
+    rw [coeff_add, _root_.add_apply]
     ring
   | single σ r =>
     rw [twistAction_single, Finset.sum_eq_single σ]
@@ -1124,7 +1124,7 @@ theorem tensorAction_apply (x : MonoidAlgebra ℂ (Perm (Fin n))) (f g : Fin n �
   | add x y hx hy =>
     rw [map_add, Matrix.add_apply, hx, hy, ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun π _ => ?_
-    rw [coeff_add, Finsupp.add_apply]
+    rw [coeff_add, _root_.add_apply]
     ring
   | single σ r =>
     rw [tensorAction_single, Finset.sum_eq_single σ]
@@ -1344,13 +1344,13 @@ theorem sum_coeff_smul_single_mul {ι : Type*} (s : Finset ι) (c : ι → ℂ) 
     (F : Perm (Fin n) → ℂ) :
     ∑ g : Perm (Fin n), (∑ i ∈ s, c i • single (b i) (1 : ℂ)).coeff g * F g =
       ∑ i ∈ s, c i * F (b i) := by
-  simp_rw [coeff_sum, Finsupp.finsetSum_apply, Finset.sum_mul]
+  simp_rw [coeff_sum, _root_.sum_apply, Finset.sum_mul]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [Finset.sum_eq_single (b i)]
-  · rw [coeff_smul, Finsupp.smul_apply, coeff_single, Finsupp.single_eq_same, smul_eq_mul, mul_one]
+  · rw [coeff_smul, _root_.smul_apply, coeff_single, Finsupp.single_eq_same, smul_eq_mul, mul_one]
   · intro g _ hg
-    rw [coeff_smul, Finsupp.smul_apply, coeff_single, Finsupp.single_eq_of_ne hg,
+    rw [coeff_smul, _root_.smul_apply, coeff_single, Finsupp.single_eq_of_ne hg,
       smul_zero, zero_mul]
   · simp
 

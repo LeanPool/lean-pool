@@ -213,7 +213,7 @@ theorem inv_rules (b : Bool) (x : ℝ) :
     L b (x⁻¹) = -ₗ L b x ∧
     (0 < x → 0 < x⁻¹) ∧ (x < 0 → x⁻¹ < 0) ∧
     (0 ≤ x → 0 ≤ x⁻¹) ∧ (x ≤ 0 → x⁻¹ ≤ 0) := by
-  exact ⟨by simp [L_eq, RealTerm.neg, neg_div], inv_pos.mpr, inv_neg''.mpr,
+  exact ⟨by simp [L_eq, RealTerm.neg, neg_div], inv_pos.mpr, inv_neg_iff.mpr,
     inv_nonneg.mpr, inv_nonpos.mpr⟩
 
 theorem div_rule (x y : ℝ) : x / y = x * y⁻¹ := div_eq_mul_inv x y

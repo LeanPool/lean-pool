@@ -28,7 +28,7 @@ private theorem chord_compare {a b : ℝ} (hab : a < b) (x z m ρ : ℝ)
   have he : (p - brownianBridgePath hab x m (ContinuousMap.const NNReal 0)) u =
       (p - brownianBridgePath hab x z (ContinuousMap.const NNReal 0)) u +
         ((u : ℝ) - a) / (b - a) * (z - m) := by
-    simp only [ContinuousMap.sub_apply, brownianBridgePath, ContinuousMap.coe_mk,
+    simp only [sub_apply, brownianBridgePath, ContinuousMap.coe_mk,
       ContinuousMap.const, sub_zero, mul_zero]
     ring
   have hu : 0 ≤ ((u : ℝ) - a) / (b - a) := div_nonneg (sub_nonneg.mpr u.2.1) (sub_pos.mpr hab).le
@@ -56,7 +56,7 @@ private theorem chord_compare_left {a b : ℝ} (hab : a < b) (y z m ρ : ℝ)
   have he : (p - brownianBridgePath hab m y (ContinuousMap.const NNReal 0)) u =
       (p - brownianBridgePath hab z y (ContinuousMap.const NNReal 0)) u +
         (1 - ((u : ℝ) - a) / (b - a)) * (z - m) := by
-    simp only [ContinuousMap.sub_apply, brownianBridgePath, ContinuousMap.coe_mk,
+    simp only [sub_apply, brownianBridgePath, ContinuousMap.coe_mk,
       ContinuousMap.const, sub_zero, mul_zero]
     ring
   have hu : 0 ≤ ((u : ℝ) - a) / (b - a) := div_nonneg (sub_nonneg.mpr u.2.1) (sub_pos.mpr hab).le

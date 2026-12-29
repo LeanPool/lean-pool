@@ -1288,7 +1288,7 @@ theorem finite_of_countable_of_t1_of_noetherian_of_baire
       rintro _ ⟨x, hxs, rfl⟩
       exact ⟨{x.val}, singleton_subset_iff.2 ⟨x, hxs, rfl⟩, x.property, rfl⟩
     rw [← Set.preimage_image_eq s Subtype.val_injective]
-    exact hopenX.preimage continuous_subtype_val
+    exact hopenX.preimage continuous_subtypeVal
   have hIfin : I.Finite :=
     (isCompact_iff_compactSpace.1 (NoetherianSpace.isCompact I)).isCompact_univ.finite_of_discrete
       |> fun h ↦ by

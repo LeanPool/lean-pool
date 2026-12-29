@@ -998,7 +998,7 @@ theorem rowLen_le_sqrt_bound {N : ℕ} {C x : ℝ} (hC : 0 ≤ C) (hx : x ≤ C 
 theorem tau_pow48 (hn : 1 ≤ n) {τ : ℝ} (hτ : τ = Real.exp (Real.log n / 48)) :
     τ ^ 48 = n := by
   have hnpos : (0 : ℝ) < n := by exact_mod_cast hn
-  rw [hτ, ← Real.exp_nat_mul]
+  rw [hτ, ← Real.exp_natCast_mul]
   push_cast
   rw [show (48 : ℝ) * (Real.log n / 48) = Real.log n by ring, Real.exp_log hnpos]
 

@@ -250,7 +250,7 @@ omit [DecidableEq ι] in
 theorem totalDegree_aeval_interpPoly_le (ρ : ℝ) (μ x : ι → ℝ) (g : ℝ)
     (p : MvPolynomial (Fin 1) ℝ) :
     (aeval (fun _ ↦ interpPoly ρ μ x g) p).totalDegree ≤ p.totalDegree := by
-  simpa using totalDegree_aeval_le p fun _ ↦ totalDegree_interpPoly_le ρ μ x g
+  simpa using totalDegree_aeval_le p fun _ _ ↦ totalDegree_interpPoly_le ρ μ x g
 
 theorem IsL2.integrable_eval_gAvg (hY : SteinPair P Y H r m) (L : PseudoExpectation ι ℓ)
     {D : Ω → MvPolynomial ι ℝ} (hD : IsL2 P D)

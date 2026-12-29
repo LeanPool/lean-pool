@@ -151,7 +151,7 @@ private theorem preimage_connection {Y Z : Type} [TopologicalSpace Y]
     · rintro _ ⟨x, h, rfl⟩
       exact ⟨x.2, (he _ x.2).mp h.2⟩
   rw [eqn]
-  exact hp.image _ continuous_subtype_val.continuousOn
+  exact hp.image _ continuous_subtypeVal.continuousOn
 
 /-- For either face chart, density of healthy bases. -/
 private theorem face_connection (f : CollarProduct → BlockPoint) (s : Set BlockPoint)

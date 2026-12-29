@@ -83,7 +83,7 @@ theorem cell_neighborhood_in_sphere (d : Nonempty (X ≃ₜ S4)) (h : Nonempty (
  obtain ⟨F, u, q, v'⟩ := cell_neighborhood_two_fibers f l.isOpenEmbedding ⟨a,
    second_mem_puncture n⟩ ⟨b, first_mem_puncture n⟩ A (fun s => g (congrArg Subtype.val s))
    (Subtype.val ⁻¹' W)
-    (o.preimage continuous_subtype_val) (fun _ y => x (congrArg Subtype.val (A.mem_fiber ..
+    (o.preimage continuous_subtypeVal) (fun _ y => x (congrArg Subtype.val (A.mem_fiber ..
       |>.mp y)))
  refine ⟨Subtype.val ∘ F, isOpen_compl_singleton.isOpenEmbedding_subtypeVal.comp u,
    fun y b => ?_, fun _ k => ?_⟩
@@ -123,7 +123,7 @@ theorem interior_homeomorphic_of_double (q : Double e Y) (b : Nonempty (Y ≃ₜ
    oi).locallyCompactSpace
  apply AlgebraicTopology.OpenCell.homeomorphic_of_compact_engulfing
  intro K h
- have hp := h.image continuous_subtype_val
+ have hp := h.image continuous_subtypeVal
  obtain ⟨u, p, v⟩ := e.exists_depth_disjoint _ hp (by rintro _ w ⟨x, k, rfl⟩; exact x.prop w)
  let : Nonempty (UnitSphere E4) := nonempty_subtype.mpr (NormedSpace.sphere_nonempty.mpr
    zero_le_one)

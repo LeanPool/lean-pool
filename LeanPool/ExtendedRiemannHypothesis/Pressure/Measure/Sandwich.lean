@@ -167,11 +167,11 @@ private theorem majorize (g : Tests) : ∃ p : PL, IsSum p ∧ ∀ x : X, g x �
   have hz : f =ᶠ[𝓝 0] 0 := by
     apply notMem_tsupport_iff_eventuallyEq.mp
     intro h
-    obtain ⟨x, _, hx⟩ := g.hasCompactSupport.tsupport_extend_zero_subset continuous_subtype_val h
+    obtain ⟨x, _, hx⟩ := g.hasCompactSupport.tsupport_extend_zero_subset continuous_subtypeVal h
     exact x.prop hx
   have hc : Continuous f :=
     g.hasCompactSupport.continuous_extend_zero isClosed_singleton.isOpen_compl g.continuous
-  have hs : HasCompactSupport f := g.hasCompactSupport.extend_zero continuous_subtype_val
+  have hs : HasCompactSupport f := g.hasCompactSupport.extend_zero continuous_subtypeVal
   obtain ⟨c, hu⟩ := (hs.isCompact_range hc).bddAbove
   obtain ⟨p, hp, h⟩ := exists_sum hz ⟨|c|, fun x =>
     (hu (mem_range_self x)).trans ((le_abs_self c).trans

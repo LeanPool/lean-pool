@@ -368,7 +368,7 @@ private theorem lpFanNodeCardLe {V : Set V3} {E : Set (Set V3)} (hlpfan : LpFan 
   have hex : ∀ v : V3, ∃ w : V3, v ∈ V → {v, w} ∈ E := by
     intro v
     by_cases hv : v ∈ V
-    · obtain ⟨w, hw⟩ := Set.nonempty_iff_ne_empty.mpr (lpFan_setOfEdge_ne hlpfan hv)
+    · obtain ⟨w, hw⟩ := Set.ne_empty_iff_nonempty.mp (lpFan_setOfEdge_ne hlpfan hv)
       exact ⟨w, fun _ => hw.1⟩
     · exact ⟨v, fun hv' => absurd hv' hv⟩
   choose w hw using hex
@@ -485,7 +485,7 @@ private theorem lpNodeMapsTo {V : Set V3} {E : Set (Set V3)} {L : fgraph ℕ}
         ↑(hypermapOfList L hL).darts)
     (hdecomp : ∀ d ∈ dart1OfFan V E, f d = (h' d.1, h' d.2)) {v : V3} (hv : v ∈ V) :
     h' v ∈ elementsOfList L := by
-  obtain ⟨w, hw⟩ := Set.nonempty_iff_ne_empty.mpr (lpFan_setOfEdge_ne hlpfan hv)
+  obtain ⟨w, hw⟩ := Set.ne_empty_iff_nonempty.mp (lpFan_setOfEdge_ne hlpfan hv)
   have hd : (v, w) ∈ dart1OfFan V E := Set.mem_ofPred.mpr hw.1
   have hfd : f (v, w) ∈ (↑(hypermapOfList L hL).darts : Set (ℕ × ℕ)) :=
     hisoDart.mapsTo (Finset.mem_coe.mpr (mem_dartsTl hd))
@@ -1322,7 +1322,7 @@ theorem lpExistsHdecomp {V : Set V3} {E : Set (Set V3)} {L : fgraph ℕ}
   have hex : ∀ x : V3, ∃ wx : V3, x ∈ V → wx ∈ setOfEdge x V E := by
     intro x
     by_cases hx : x ∈ V
-    · obtain ⟨wv, hwv⟩ := Set.nonempty_iff_ne_empty.mpr (lpFan_setOfEdge_ne hlpfan hx)
+    · obtain ⟨wv, hwv⟩ := Set.ne_empty_iff_nonempty.mp (lpFan_setOfEdge_ne hlpfan hx)
       exact ⟨wv, fun _ => hwv⟩
     · exact ⟨x, fun hv => absurd hv hx⟩
   choose w hw using hex

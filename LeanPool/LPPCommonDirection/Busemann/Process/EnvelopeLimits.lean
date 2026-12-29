@@ -136,7 +136,7 @@ let ePlus := fun h x i s => (Eplus h x i s).toReal
     have hraw : ∀ i, Tendsto (fun n => X (a n) x i s) atTop (𝓝 (eMinus h x i s)) :=
       hlower s hs h a hma (fun n => (hab n).1) hla x
     have hcoord : Tendsto (fun n => (v n).1.1) atTop (𝓝 h.1.1) :=
-      (continuous_fst.tendsto h.1).comp ((continuous_subtype_val.tendsto h).comp hlim)
+      (continuous_fst.tendsto h.1).comp ((continuous_subtypeVal.tendsto h).comp hlim)
     have hside (m : ℕ) : ∀ᶠ n in atTop, (D (a m)).1.1 < (v n).1.1 :=
       hcoord.eventually_const_lt ((hab m).1)
     fin_cases i
@@ -171,7 +171,7 @@ let ePlus := fun h x i s => (Eplus h x i s).toReal
     have hraw : ∀ i, Tendsto (fun n => X (b n) x i s) atTop (𝓝 (ePlus h x i s)) :=
       hupper s hs h b hmb (fun n => (hab n).2) hlb x
     have hcoord : Tendsto (fun n => (v n).1.1) atTop (𝓝 h.1.1) :=
-      (continuous_fst.tendsto h.1).comp ((continuous_subtype_val.tendsto h).comp hlim)
+      (continuous_fst.tendsto h.1).comp ((continuous_subtypeVal.tendsto h).comp hlim)
     have hside (m : ℕ) : ∀ᶠ n in atTop, (v n).1.1 < (D (b m)).1.1 :=
       hcoord.eventually_lt_const ((hab m).2)
     fin_cases i

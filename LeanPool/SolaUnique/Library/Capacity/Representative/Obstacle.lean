@@ -369,19 +369,14 @@ of the softened tests is admissible for every compact subset of the union of all
 sets. -/
 theorem PR5_key {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
     {D : TopologicalSpace.Opens (Fin n → ℝ)} {E S₁ S₂ : Set (Fin n → ℝ)}
-    (h₁ : condenser D p S₁ = 0) (h₂ : condenser D p S₂ = 0)
-    {φ : ℕ → (Fin n → ℝ) → ℝ}
-    (hφ : ∀ m, ContDiff ℝ ∞ (φ m) ∧ HasCompactSupport (φ m) ∧
-      tsupport (φ m) ⊆ (D : Set (Fin n → ℝ)))
-    {a : ℝ} (ha : 0 ≤ a)
-    (he0 : ∀ m, pr5Energy D p (φ m) ≤ ENNReal.ofReal (a + (1 / 4 : ℝ) ^ m))
-    (he1 : ∀ m, pr5Energy D p (fun x => φ (m + 1) x - φ m x) ≤
-      ENNReal.ofReal (2 * (1 / 4 : ℝ) ^ m))
+    (h₁ : condenser D p S₁ = 0) (h₂ : condenser D p S₂ = 0) {φ : ℕ → (Fin n → ℝ) → ℝ} (hφ : ∀ m,
+    ContDiff ℝ ∞ (φ m) ∧ HasCompactSupport (φ m) ∧ tsupport (φ m) ⊆ (D : Set (Fin n → ℝ))) {a : ℝ}
+    (ha : 0 ≤ a) (he0 : ∀ m, pr5Energy D p (φ m) ≤ ENNReal.ofReal (a + (1 / 4 : ℝ) ^ m)) (he1 : ∀
+    m, pr5Energy D p (fun x => φ (m + 1) x - φ m x) ≤ ENNReal.ofReal (2 * (1 / 4 : ℝ) ^ m))
     {f : (Fin n → ℝ) → ℝ}
-    (hE : ∀ x ∈ E, x ∈ S₁ ∨ x ∈ S₂ ∨ (1 ≤ f x ∧ Tendsto (fun m => φ m x) atTop (𝓝 (f x))))
-    {j : ℕ} (hj : 3 ≤ j) :
-    condenser D p E ≤ ENNReal.ofReal ((1 - 4 * (1 / 2 : ℝ) ^ j)⁻¹ * (a + (1 / 4 : ℝ) ^ j) +
-      12 * (1 / 2 : ℝ) ^ j) ^ p := by
+    (hE : ∀ x ∈ E, x ∈ S₁ ∨ x ∈ S₂ ∨ (1 ≤ f x ∧ Tendsto (fun m => φ m x) atTop (𝓝 (f x)))) {j : ℕ}
+    (hj : 3 ≤ j) : condenser D p E ≤ ENNReal.ofReal
+    ((1 - 4 * (1 / 2 : ℝ) ^ j)⁻¹ * (a + (1 / 4 : ℝ) ^ j) + 12 * (1 / 2 : ℝ) ^ j) ^ p := by
   have hp0 : 0 < p := by linarith
   have hr0 : (0 : ℝ) < (1 / 2 : ℝ) ^ j := by positivity
   have hr8 : (1 / 2 : ℝ) ^ j ≤ 1 / 8 := by
@@ -516,9 +511,8 @@ theorem PR5_key {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
     · have : 1 < g₀ x := hx
       linarith [hW0 x, h30 x, h40 x]
     · obtain ⟨i, hi, hxi⟩ := Set.mem_iUnion₂.1 hx
-      have h1 : g (j + i) x ≤ W x :=
-        Finset.single_le_sum (f := fun i => g (j + i) x) (fun i _ => (hgs (j + i)).1.2.2.2 x)
-          (Finset.mem_range.2 hi)
+      have h1 : g (j + i) x ≤ W x := Finset.single_le_sum (f := fun i => g (j + i) x)
+        (fun i _ => (hgs (j + i)).1.2.2.2 x) (Finset.mem_range.2 hi)
       have : 1 < g (j + i) x := hxi
       linarith [h0 x, h30 x, h40 x]
     · have h1 := hg₃s.2.1 x
@@ -561,9 +555,8 @@ theorem PR5_key {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
   have hΦe : pr5Energy D p (fun x => g₀ x + W x + g₃ x + g₄ x) ≤
       ENNReal.ofReal (c₀ * (a + (1 / 4 : ℝ) ^ j) + 12 * (1 / 2 : ℝ) ^ j) := by
     have ha0 : 0 ≤ c₀ * (a + (1 / 4 : ℝ) ^ j) := mul_nonneg hc₀.le (add_nonneg ha (by positivity))
-    calc pr5Energy D p (fun x => g₀ x + W x + g₃ x + g₄ x)
-        ≤ pr5Energy D p (fun x => g₀ x + W x + g₃ x) + pr5Energy D p g₄ :=
-          PR5_energy_add hA3.1 hg₄s.1.1
+    calc pr5Energy D p (fun x => g₀ x + W x + g₃ x + g₄ x) ≤ pr5Energy D p
+        (fun x => g₀ x + W x + g₃ x) + pr5Energy D p g₄ := PR5_energy_add hA3.1 hg₄s.1.1
       _ ≤ pr5Energy D p (fun x => g₀ x + W x) + pr5Energy D p g₃ + pr5Energy D p g₄ := by
           gcongr
           exact PR5_energy_add hA2.1 hg₃s.1.1
@@ -574,13 +567,11 @@ theorem PR5_key {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
             ENNReal.ofReal (2 * (1 / 2 : ℝ) ^ j) + ENNReal.ofReal (2 * (1 / 2 : ℝ) ^ j) := by
           gcongr
       _ = ENNReal.ofReal (c₀ * (a + (1 / 4 : ℝ) ^ j) + 12 * (1 / 2 : ℝ) ^ j) := by
-          rw [← ENNReal.ofReal_add ha0 (by positivity),
-            ← ENNReal.ofReal_add (by positivity) (by positivity),
-            ← ENNReal.ofReal_add (by positivity) (by positivity)]
+          rw [← ENNReal.ofReal_add ha0 (by positivity), ← ENNReal.ofReal_add (by positivity)
+            (by positivity), ← ENNReal.ofReal_add (by positivity) (by positivity)]
           congr 1
           ring
-  exact (PR5_smoothCost_le hA4.1 hA4.2.1 hA4.2.2.1 hO).trans
-    (ENNReal.rpow_le_rpow hΦe hp0.le)
+  exact (PR5_smoothCost_le hA4.1 hA4.2.1 hA4.2.2.1 hO).trans (ENNReal.rpow_le_rpow hΦe hp0.le)
 
 end PR5Helpers
 

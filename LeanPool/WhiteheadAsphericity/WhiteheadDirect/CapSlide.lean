@@ -65,10 +65,10 @@ private def slide (D : Simplices K L) (a b : K) :
   let g (z : ↥(D.chart l ⁻¹' S) × (I × I)) := f (z.2, D.restrictChart S l z.1)
   apply Tile.continuous_tile l g
   · have hs : Continuous (fun z : ↥(D.chart l ⁻¹' S) × (I × I) => (z.2.1 : ℝ)) :=
-      continuous_subtype_val.comp (continuous_fst.comp continuous_snd)
+      continuous_subtypeVal.comp (continuous_fst.comp continuous_snd)
     exact Nerve.blend_continuous (continuous_snd.comp continuous_snd)
       ((Tile.continuous_wt a (continuous_const.sub hs)).add (Tile.continuous_wt b hs))
-      (continuous_subtype_val.comp (continuous_subtype_val.comp continuous_fst))
+      (continuous_subtypeVal.comp (continuous_subtypeVal.comp continuous_fst))
   · exact fun z => segment a b z.2.1 z.2.2 (D.restrictChart S l z.1) l z.1.val.property
 
 private theorem path (r : C(Period.S, D.Space)) {n : ℕ} (g : RimGrid n) (p : Fin n → K)

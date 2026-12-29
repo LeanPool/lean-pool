@@ -217,8 +217,9 @@ theorem continuous_iterate_fwdDiff {f : ℝ → ℂ} (hf : Continuous f) (r : �
 every `r ∈ ℕ` and every `h ∈ ℝ`, since `‖Δ_h^r f‖_p ≤ 2^r ‖f‖_p` (`Rd.eLpNorm_higherDiff_le`). -/
 theorem memLp_iterate_fwdDiff {f : ℝ → ℂ} {p : ℝ≥0∞} (hf : MemLp f p) (hp : 1 ≤ p) (r : ℕ)
     (h : ℝ) : MemLp ((fwdDiff h)^[r] f) p :=
-  (Rd.eLpNorm_higherDiff_le hf.aestronglyMeasurable hp r h).trans_lt
-    (ENNReal.mul_lt_top (by simp) hf)
+  (memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le hp)).2
+    ((Rd.eLpNorm_higherDiff_le hf.aestronglyMeasurable hp r h).trans_lt
+      (ENNReal.mul_lt_top (by simp) hf.eLpNorm_lt_top))
 
 /-- **The `L²` norm as an integral**: `‖g‖_2 = (∫ ‖g(x)‖² dμ(x))^(1/2)` for every `g ∈ L²(μ)`
 with values in a normed group, on every measure space. The left side is Mathlib's

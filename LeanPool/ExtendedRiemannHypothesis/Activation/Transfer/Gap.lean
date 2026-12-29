@@ -157,7 +157,7 @@ of the failure. -/
 lemma first_tag (hy : T.Taps y 0) (hp : P ∈ g.spec i (x * y)) :
     ∃ a < i, g.spec a x = ∅ ∧ (g.spec (a + 1) x).Nonempty := by
   have hex : ∃ j ≤ i, (g.spec j x).Nonempty :=
-    ⟨i, le_rfl, nonempty_iff_ne_empty.mpr (fun h => (g.empty_mul h hy).subset hp)⟩
+    ⟨i, le_rfl, ne_empty_iff_nonempty.mp (fun h => (g.empty_mul h hy).subset hp)⟩
   classical
   obtain ⟨j, ⟨hji, hj⟩, hmin⟩ := Nat.findX hex
   cases j with

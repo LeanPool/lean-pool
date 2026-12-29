@@ -1203,7 +1203,7 @@ theorem prop_16_5a {ε : ℝ} (hε : 0 < ε) (hε' : ε < 2 * π) (R : ℝ) {δ 
         intro h0
         have h8 : (J : ℂ) * v * hq (J * v) ≠ 0 := by
           refine mul_ne_zero (mul_ne_zero hJne hv0) (hq_ne (by rw [hv]; linarith))
-        rw [hq_mul, Complex.exp_nat_mul, sub_eq_zero.1 h0, one_pow, sub_self] at h8
+        rw [hq_mul, Complex.exp_natCast_mul, sub_eq_zero.1 h0, one_pow, sub_self] at h8
         exact h8 rfl
       have h7 : (S i).ch J v x = (S i).w0 s + (S i).d0 s * y := by
         have h8 : (S i).u J v = (S i).w0 s + (S i).d0 s * y₀ := by
@@ -3430,7 +3430,7 @@ private lemma turn_growth_bound {q L κ d : ℝ} {k : ℕ}
       (1 + 8 * π * L / q) ^ k ≤ (Real.exp (8 * π * L / q)) ^ k :=
         pow_le_pow_left₀ (by positivity)
           (by linarith only [Real.add_one_le_exp (8 * π * L / q)]) _
-      _ = Real.exp (k * (8 * π * L / q)) := by rw [← Real.exp_nat_mul]
+      _ = Real.exp (k * (8 * π * L / q)) := by rw [← Real.exp_natCast_mul]
       _ ≤ Real.exp (8 * π * L) := by
         apply Real.exp_le_exp.2
         calc

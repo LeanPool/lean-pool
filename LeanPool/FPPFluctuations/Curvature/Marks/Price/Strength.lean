@@ -160,7 +160,7 @@ private theorem priceTrial_exp_bound {ε M H : ℝ} {J : ℕ} (hε : 0 < ε) (h�
   calc
     _ ≤ ENNReal.ofReal (Real.exp ((J : ℝ) * Real.log ε)) :=
       ENNReal.ofReal_le_ofReal (Real.exp_le_exp.mpr (by linarith only [hm]))
-    _ = _ := by rw [Real.exp_nat_mul, Real.exp_log hε, ENNReal.ofReal_pow hε.le]
+    _ = _ := by rw [Real.exp_natCast_mul, Real.exp_log hε, ENNReal.ofReal_pow hε.le]
 
 private theorem priceTrial_saving (μ : PtNorm 1) (t : ℝ) {s l c H : ℝ} {J : ℕ}
     (hl : 0 < l) (hJ : 1 ≤ J) (hs : s = (4 * J) * l)

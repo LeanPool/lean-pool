@@ -67,7 +67,7 @@ private theorem oriented_tsum_lattice_exp {a : ℝ} (ha : 0 < a) (x : Vertex 1) 
   have hterms (y : Vertex 1) :
       ENNReal.ofReal (Real.exp (-(a * (l1Dist x y : ℝ)))) =
         ENNReal.ofReal q ^ (xy y).1.natAbs * ENNReal.ofReal q ^ (xy y).2.natAbs := by
-    rw [← pow_add, ← ENNReal.ofReal_pow hq₀, ← hd, ← Real.exp_nat_mul]
+    rw [← pow_add, ← ENNReal.ofReal_pow hq₀, ← hd, ← Real.exp_natCast_mul]
     congr 1
     congr 1
     ring

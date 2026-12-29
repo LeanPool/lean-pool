@@ -68,7 +68,7 @@ theorem positiveEdge_level_sum (G a x : ℝ) (hG : 0 ≤ G) (hx : 1 ≤ x)
       Real.exp (-a * x * ((n : ℝ) + 1)) ≤ Real.exp (-a * x) * q ^ n := by
     have he : Real.exp (-(n : ℝ)) = q ^ n := by
       dsimp [q]
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       congr 1
       ring
     rw [← he]

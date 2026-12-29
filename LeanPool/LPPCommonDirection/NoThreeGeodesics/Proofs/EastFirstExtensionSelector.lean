@@ -74,7 +74,7 @@ theorem measurable_eastFirstExtension {u : Lattice} {d : ℕ × ℕ} (σ : Path 
       funext ω
       exact eastFirstExtension_after_prefix σ ω n hn
     rw [h]
-    exact hendpoint.comp (hiter.comp measurable_subtype_coe)
+    exact hendpoint.comp (hiter.comp measurable_subtypeVal)
 
 -- Translating a finite path commutes with either one-step extension.
 private theorem eastPathExtension_translate {u : Lattice} {d : ℕ × ℕ}

@@ -38,7 +38,7 @@ theorem brownian_shift_interval
     apply Subtype.ext
     exact add_zero _
   have hc : Continuous (intervalTime s t hst) :=
-    (continuous_const.add continuous_subtype_val).subtype_mk _
+    (continuous_const.add continuous_subtypeVal).subtype_mk _
   refine ⟨F, fun _ => rfl, hB.probability, hB.posSemidef, ?_, ?_, ?_, ?_, ?_⟩
   · exact Filter.Eventually.of_forall fun ω => by rw [hz, sub_self]
   · intro u
@@ -81,7 +81,7 @@ theorem lintegral_prefix_add_interval {T : ℝ≥0} (f : Iic T → ℝ≥0∞)
   let μ := occupationTimeMeasure T
   have hp (r : Iic T) : (∫⁻ u, f (prefixTime r u) ∂occupationTimeMeasure r.1) = ∫⁻ u in Iic r,
     f u ∂μ := by
-    have hc : Continuous (prefixTime r) := continuous_subtype_val.subtype_mk _
+    have hc : Continuous (prefixTime r) := continuous_subtypeVal.subtype_mk _
     have he := (hc.isClosedEmbedding (fun u v h => Subtype.ext (congrArg (fun w : Iic T => w.1)
       h))).measurableEmbedding
     exact (show MeasurePreserving (prefixTime r) (occupationTimeMeasure r.1) (μ.restrict (Iic r))
@@ -90,7 +90,7 @@ theorem lintegral_prefix_add_interval {T : ℝ≥0} (f : Iic T → ℝ≥0∞)
   have hb : (∫⁻ u, f (intervalTime s t hst u) ∂occupationTimeMeasure (t.1 - s.1)) = ∫⁻ u in Icc s t,
     f u ∂μ := by
     have hc : Continuous (intervalTime s t hst) := (continuous_const.add
-      continuous_subtype_val).subtype_mk _
+      continuous_subtypeVal).subtype_mk _
     have he := (hc.isClosedEmbedding (fun u v h =>
       Subtype.ext (add_left_cancel (congrArg Subtype.val h)))).measurableEmbedding
     exact (show MeasurePreserving (intervalTime s t hst) (occupationTimeMeasure (t.1 - s.1))

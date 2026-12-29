@@ -314,7 +314,7 @@ private theorem sub_smooth_pairing {n : ℕ} (P : Problem)
     · exact hφ.1.continuous
     · exact (show ContDiff ℝ ∞ φ from hφ).continuous
   obtain ⟨C, hCφ⟩ := hΩb.isCompact_closure.bddAbove_image hφc.norm.continuousOn
-  have hg : Measurable g := hφc.measurable.comp measurable_subtype_coe
+  have hg : Measurable g := hφc.measurable.comp measurable_subtypeVal
   have hgC (x : X) : ‖g x‖ ≤ C := hCφ ⟨x, hsub x.property, rfl⟩
   have hp := isFiniteMeasure_withDensity_ofReal hi.2
   have hm := isFiniteMeasure_withDensity_ofReal hi.neg.2

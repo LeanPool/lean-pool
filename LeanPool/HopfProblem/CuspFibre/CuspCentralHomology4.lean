@@ -378,7 +378,7 @@ private def CuspCentralHomology.dualSidePoint (k : Fin 6) (t : unitInterval) :
 private theorem
     CuspCentralHomology.dualSidePoint_continuous (k : Fin 6) : Continuous (dualSidePoint k) :=
   CuspHoneycombTiling.dualStandardPlaneHomeomorph.symm.continuous.comp
-    (continuous_subtype_val.comp (CuspHoneycombHexagon.sideIntervalHomeomorph k).continuous)
+    (continuous_subtypeVal.comp (CuspHoneycombHexagon.sideIntervalHomeomorph k).continuous)
 
 private theorem CuspCentralHomology.edgeArcBase_eq_dualSidePoint (C₀ : Matrix (Fin 2) (Fin 2) ℂ)
     (k : Fin 6) (t : unitInterval) :
@@ -875,7 +875,7 @@ private theorem CuspCentralHomology.thetaShearCylinder_continuous (C₀ : Matrix
             ((edgeCharacter_continuous (ToricComponent.hexagonRay (thetaEdgeIndex j))).comp
               ((continuous_snd.comp continuous_fst).mul
                 ((CuspSpecialization.sourcePhaseCharacter_continuous C₀).comp
-                  ((continuous_subtype_val.comp (continuous_fst.comp continuous_fst)).smul
+                  ((continuous_subtypeVal.comp (continuous_fst.comp continuous_fst)).smul
                     ((orientedEdgeBasePoint_continuous j).comp continuous_snd)))))))
   exact
     h.comp
@@ -953,14 +953,14 @@ private def CuspCentralHomology.rightPreimageHomeomorph (X Y : Type) [Topologica
   left_inv _ := rfl
   right_inv _ := rfl
   continuous_toFun :=
-    (continuous_fst.comp continuous_subtype_val).prodMk
-      ((continuous_snd.comp continuous_subtype_val).subtype_mk _)
+    (continuous_fst.comp continuous_subtypeVal).prodMk
+      ((continuous_snd.comp continuous_subtypeVal).subtype_mk _)
   continuous_invFun :=
-    (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)).subtype_mk _
+    (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd)).subtype_mk _
 
 private def CuspCentralHomology.rightPreimageProjection (X Y : Type) [TopologicalSpace X]
     [TopologicalSpace Y] (S : Set Y) : C((Prod.snd ⁻¹' S : Set (X × Y)), X) :=
-  ⟨fun p => p.1.1, continuous_fst.comp continuous_subtype_val⟩
+  ⟨fun p => p.1.1, continuous_fst.comp continuous_subtypeVal⟩
 
 private def
     CuspCentralHomology.rightPreimageContractibleHomotopyEquiv (X Y : Type) [TopologicalSpace X]
@@ -2178,7 +2178,7 @@ private theorem CuspCentralHomology.BaseCover.basePoint_sub_latticePoint
 
 private def CuspCentralHomology.BaseCover.cellMap : C(CuspHoneycombTiling.baseCell, BaseTorus) :=
   ⟨fun y => basePoint (y : (CuspHoneycombTiling.Plane)),
-    CuspCentralHomology.baseTorusPoint_continuous.comp continuous_subtype_val⟩
+    CuspCentralHomology.baseTorusPoint_continuous.comp continuous_subtypeVal⟩
 
 private theorem CuspCentralHomology.BaseCover.cellMap_surjective : Function.Surjective cellMap := by
   intro q
@@ -2254,7 +2254,7 @@ private theorem CuspCentralHomology.BaseCover.cellGauge_eq_of_cellMap_eq
 
 private def CuspCentralHomology.BaseCover.cellRadius : C(CuspHoneycombTiling.baseCell, ℝ) :=
   ⟨fun y => CuspCentralHomology.Radial.cellGauge (y : (CuspHoneycombTiling.Plane)),
-    CuspCentralHomology.Radial.cellGauge_continuous.comp continuous_subtype_val⟩
+    CuspCentralHomology.Radial.cellGauge_continuous.comp continuous_subtypeVal⟩
 
 private def CuspCentralHomology.BaseCover.radius : C(BaseTorus, ℝ)
     where
@@ -2533,7 +2533,7 @@ private theorem CuspCentralHomology.BaseCover.thetaBaseMap_boundaryThetaHomeomor
   congrArg Subtype.val (thetaBoundaryHomeomorph.apply_symm_apply q)
 
 private def CuspCentralHomology.BaseCover.boundaryInclusion : C(boundary, BaseTorus) :=
-  ⟨Subtype.val, continuous_subtype_val⟩
+  ⟨Subtype.val, continuous_subtypeVal⟩
 
 private def CuspCentralHomology.BaseCover.frontierBoundaryMap :
     C(frontier CuspHoneycombTiling.baseCell, boundary) :=
@@ -2542,7 +2542,7 @@ private def CuspCentralHomology.BaseCover.frontierBoundaryMap :
         ⟨(y : (CuspHoneycombTiling.Plane)),
           CuspHoneycombTiling.baseCell_isClosed.frontier_subset y.2⟩,
       (cellMap_mem_boundary_iff _).mpr y.2⟩,
-    (cellMap.continuous.comp (continuous_subtype_val.subtype_mk _)).subtype_mk _⟩
+    (cellMap.continuous.comp (continuous_subtypeVal.subtype_mk _)).subtype_mk _⟩
 
 private def CuspCentralHomology.BaseCover.circleBoundaryMap : C(Circle, boundary) :=
   frontierBoundaryMap.comp
@@ -2573,7 +2573,7 @@ private def CuspCentralHomology.BaseCover.collarCellInclusion (a : ℝ)
 
 private theorem CuspCentralHomology.BaseCover.collarCellInclusion_continuous (a : ℝ) :
     Continuous (collarCellInclusion a) :=
-  continuous_subtype_val.subtype_mk _
+  continuous_subtypeVal.subtype_mk _
 
 private theorem CuspCentralHomology.BaseCover.collarCellInclusion_injective (a : ℝ) :
     Function.Injective (collarCellInclusion a) := by
@@ -2626,7 +2626,7 @@ private def CuspCentralHomology.BaseCover.collarPreimageHomeomorph (a : ℝ) :
   left_inv _ := rfl
   right_inv _ := rfl
   continuous_toFun := (collarCellInclusion_continuous a).subtype_mk _
-  continuous_invFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
+  continuous_invFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
 
 private theorem CuspCentralHomology.BaseCover.collarCellMap_isProperMap (a : ℝ) :
     IsProperMap (collarCellMap a) := by
@@ -2667,7 +2667,7 @@ private def CuspCentralHomology.BaseCover.outerRegionBoundaryInclusion (a : ℝ)
     C(boundary, outerRegion a)
     where
   toFun x := ⟨x, boundary_subset_outerRegion a ha1 x.2⟩
-  continuous_toFun := continuous_subtype_val.subtype_mk _
+  continuous_toFun := continuous_subtypeVal.subtype_mk _
 
 private def CuspCentralHomology.BaseCover.outerRegionDeformation (a : ℝ) (ha : 0 ≤ a) (ha1 : a < 1)
     (s : unitInterval) (x : outerRegion a) : outerRegion a :=
@@ -2746,7 +2746,7 @@ private def CuspCentralHomology.BaseCover.outerRegionRetraction (a : ℝ) (ha : 
   toFun
     x := ⟨outerRegionDeformation a ha ha1 1 x, outerRegionDeformation_one_mem_boundary a ha ha1 x⟩
   continuous_toFun :=
-    (continuous_subtype_val.comp
+    (continuous_subtypeVal.comp
           ((outerRegionDeformation_continuous a ha ha1).comp
             (continuous_const.prodMk continuous_id))).subtype_mk
       _
@@ -2809,7 +2809,7 @@ private def CuspCentralHomology.BaseCover.interiorCellInclusion :
     C(CuspCentralHomology.Radial.InteriorCell, CuspHoneycombTiling.baseCell)
     where
   toFun y := ⟨(y : (CuspHoneycombTiling.Plane)), interior_subset y.property⟩
-  continuous_toFun := continuous_subtype_val.subtype_mk _
+  continuous_toFun := continuous_subtypeVal.subtype_mk _
 
 private def CuspCentralHomology.BaseCover.interiorCellMap :
     C(CuspCentralHomology.Radial.InteriorCell, BaseTorus) :=
@@ -2859,7 +2859,7 @@ private def CuspCentralHomology.BaseCover.interiorPreimageHomeomorph :
   continuous_toFun := interiorCellInclusion.continuous.subtype_mk _
   continuous_invFun := by
     apply Continuous.subtype_mk
-    exact continuous_subtype_val.comp continuous_subtype_val
+    exact continuous_subtypeVal.comp continuous_subtypeVal
 
 private theorem CuspCentralHomology.BaseCover.interiorCellToInnerRegion_isProperMap :
     IsProperMap interiorCellToInnerRegion := by
@@ -2908,18 +2908,18 @@ private def CuspCentralHomology.BaseCover.overlapRegion (a : ℝ) : Set BaseToru
 
 private def
     CuspCentralHomology.BaseCover.overlapIntoInner (a : ℝ) : C(overlapRegion a, innerRegion) :=
-  ⟨fun q => ⟨(q : BaseTorus), q.property.2⟩, continuous_subtype_val.subtype_mk _⟩
+  ⟨fun q => ⟨(q : BaseTorus), q.property.2⟩, continuous_subtypeVal.subtype_mk _⟩
 
 private def
     CuspCentralHomology.BaseCover.overlapIntoOuter (a : ℝ) : C(overlapRegion a, outerRegion a) :=
-  ⟨fun q => ⟨(q : BaseTorus), q.property.1⟩, continuous_subtype_val.subtype_mk _⟩
+  ⟨fun q => ⟨(q : BaseTorus), q.property.1⟩, continuous_subtypeVal.subtype_mk _⟩
 
 private def CuspCentralHomology.BaseCover.annulusCellInclusion (a : ℝ) :
     C(CuspCentralHomology.Radial.Annulus a, CuspCentralHomology.Radial.InteriorCell) :=
   ⟨fun y =>
     ⟨(y : (CuspHoneycombTiling.Plane)),
       (CuspCentralHomology.Radial.mem_interior_baseCell_iff _).mpr y.property.2⟩,
-    continuous_subtype_val.subtype_mk _⟩
+    continuous_subtypeVal.subtype_mk _⟩
 
 @[simp]
 private theorem CuspCentralHomology.BaseCover.annulusCellInclusion_coe (a : ℝ)
@@ -2956,7 +2956,7 @@ private def CuspCentralHomology.BaseCover.overlapCellMap (a : ℝ) :
         exact y.property.1
       · exact (interiorCellHomeomorph (annulusCellInclusion a y)).property⟩
   continuous_toFun :=
-    (continuous_subtype_val.comp
+    (continuous_subtypeVal.comp
           (interiorCellHomeomorph.continuous.comp (annulusCellInclusion a).continuous)).subtype_mk
       _
 
@@ -2979,7 +2979,7 @@ private def CuspCentralHomology.BaseCover.overlapCellInverse (a : ℝ) :
         exact q.property.1
       · exact (CuspCentralHomology.Radial.mem_interior_baseCell_iff _).mp y.property⟩
   continuous_toFun :=
-    (continuous_subtype_val.comp
+    (continuous_subtypeVal.comp
           (interiorCellHomeomorph.symm.continuous.comp
             (overlapIntoInner a).continuous)).subtype_mk
       _
@@ -3092,8 +3092,8 @@ private def CuspCentralHomology.BaseCover.baseBoundaryNullhomotopy :
           (CuspHoneycombTiling.Plane)))
   continuous_toFun :=
     CuspCentralHomology.baseTorusPoint_continuous.comp
-      ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).smul
-        (continuous_subtype_val.comp
+      ((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).smul
+        (continuous_subtypeVal.comp
           (CuspCentralHomology.Radial.frontierCellCircleHomeomorph.symm.continuous.comp
             continuous_snd)))
   map_zero_left
@@ -3162,10 +3162,10 @@ private def CuspCentralHomology.BaseCover.phaseRegionProductHomeomorph_mo1973_14
   left_inv _ := rfl
   right_inv _ := rfl
   continuous_toFun :=
-    (continuous_fst.comp continuous_subtype_val).prodMk
-      ((continuous_snd.comp continuous_subtype_val).subtype_mk _)
+    (continuous_fst.comp continuous_subtypeVal).prodMk
+      ((continuous_snd.comp continuous_subtypeVal).subtype_mk _)
   continuous_invFun :=
-    (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)).subtype_mk _
+    (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd)).subtype_mk _
 
 private def CuspCentralHomology.BaseCover.phaseOuterRegionHomeomorph (a : ℝ) :
     phaseOuterRegion a ≃ₜ ToricSpace.CompactFibreTorus × outerRegion a :=
@@ -3181,11 +3181,11 @@ private def CuspCentralHomology.BaseCover.phaseOverlapRegionHomeomorph (a : ℝ)
 
 private def CuspCentralHomology.BaseCover.phaseOverlapIntoInner (a : ℝ) :
     C(phaseOverlapRegion a, phaseInnerRegion) :=
-  ⟨fun p => ⟨(p : PhaseBase), p.property.2⟩, continuous_subtype_val.subtype_mk _⟩
+  ⟨fun p => ⟨(p : PhaseBase), p.property.2⟩, continuous_subtypeVal.subtype_mk _⟩
 
 private def CuspCentralHomology.BaseCover.phaseOverlapIntoOuter (a : ℝ) :
     C(phaseOverlapRegion a, phaseOuterRegion a) :=
-  ⟨fun p => ⟨(p : PhaseBase), p.property.1⟩, continuous_subtype_val.subtype_mk _⟩
+  ⟨fun p => ⟨(p : PhaseBase), p.property.1⟩, continuous_subtypeVal.subtype_mk _⟩
 
 private def CuspCentralHomology.BaseCover.phaseOuterThetaHomotopyEquiv (a : ℝ) (ha : 0 ≤ a)
     (ha1 : a < 1) :
@@ -3320,7 +3320,7 @@ private def
       (productCollapse_mem_overlap_iff C ε hε a p).mpr p.property⟩
   continuous_toFun := by
     apply Continuous.subtype_mk
-    exact (CuspSpecialization.productCollapse C ε hε).continuous.comp continuous_subtype_val
+    exact (CuspSpecialization.productCollapse C ε hε).continuous.comp continuous_subtypeVal
 
 @[simp]
 private theorem
@@ -3371,12 +3371,12 @@ private def CuspCentralHomology.SpecializationCover.phaseCellShear (C₀ : Matri
   continuous_toFun :=
     (continuous_fst.mul
           ((CuspSpecialization.sourcePhaseCharacter_continuous C₀).comp
-            (continuous_subtype_val.comp continuous_snd))).prodMk
+            (continuous_subtypeVal.comp continuous_snd))).prodMk
       continuous_snd
   continuous_invFun :=
     (continuous_fst.mul
           (((CuspSpecialization.sourcePhaseCharacter_continuous C₀).comp
-              (continuous_subtype_val.comp continuous_snd)).inv)).prodMk
+              (continuous_subtypeVal.comp continuous_snd)).inv)).prodMk
       continuous_snd
 
 @[simp]
@@ -3406,8 +3406,8 @@ private def
       Continuous
         (fun p : unitInterval × (ToricSpace.CompactFibreTorus × s) =>
           (p.1 : ℝ) • (p.2.2 : (CuspHoneycombTiling.Plane))) :=
-      (continuous_subtype_val.comp continuous_fst).smul
-        (continuous_subtype_val.comp (continuous_snd.comp continuous_snd))
+      (continuous_subtypeVal.comp continuous_fst).smul
+        (continuous_subtypeVal.comp (continuous_snd.comp continuous_snd))
     have hχ :
       Continuous
         (fun p : unitInterval × (ToricSpace.CompactFibreTorus × s) =>
@@ -4553,7 +4553,7 @@ private def
   toFun q := ⟨q.1, by rw [q.2]; exact htη⟩
   continuous_toFun := by
     apply Continuous.subtype_mk
-    exact continuous_subtype_val
+    exact continuous_subtypeVal
 
 private theorem CuspCentralHomology.exists_controlled_retraction_all_levels
     (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) {r : ℝ} (hr : 0 < r)

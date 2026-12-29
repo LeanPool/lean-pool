@@ -82,8 +82,8 @@ theorem measure_encounter_majority_fail {ι : Type*} (F : Measure ℝ≥0) [IsPr
     change (2 : ℝ) ^ R.card * ξ ^ m ≤ n ^ (-D)
     have hm : (R.card : ℝ) ≤ 2 * m := by exact_mod_cast (show R.card ≤ 2 * m by dsimp [m]; omega)
     rw [← Real.exp_log (show (0 : ℝ) < 2 by norm_num), show ξ = Real.exp _ from rfl,
-      ← Real.exp_nat_mul,
-      ← Real.exp_nat_mul, ← Real.exp_add, Real.rpow_def_of_pos (zero_lt_one.trans_le hn)]
+      ← Real.exp_natCast_mul,
+      ← Real.exp_natCast_mul, ← Real.exp_add, Real.rpow_def_of_pos (zero_lt_one.trans_le hn)]
     apply Real.exp_le_exp.mpr
     have h₀ : 0 ≤ Real.log 2 + D / a :=
       add_nonneg (Real.log_nonneg (by norm_num)) (div_nonneg hD.le ha.le)

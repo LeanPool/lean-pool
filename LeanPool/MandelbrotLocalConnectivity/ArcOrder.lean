@@ -1150,10 +1150,10 @@ lemma E_top : Tendsto E atTop (𝓝[>] 0) :=
       Eventually.of_forall fun s => (E_mem s).1⟩
 
 lemma exp_shift (e : ℕ) (s : ℝ) : Real.exp (s + e * Real.log 2) = 2 ^ e * Real.exp s := by
-  rw [Real.exp_add, Real.exp_nat_mul, Real.exp_log two_pos, mul_comm]
+  rw [Real.exp_add, Real.exp_natCast_mul, Real.exp_log two_pos, mul_comm]
 
 lemma E_pow (e : ℕ) (s : ℝ) : (E s : ℂ) ^ 2 ^ e = E (s + e * Real.log 2) := by
-  rw [E, E, exp_shift, ← ofReal_pow, ← Real.exp_nat_mul]; congr 2; push_cast; ring
+  rw [E, E, exp_shift, ← ofReal_pow, ← Real.exp_natCast_mul]; congr 2; push_cast; ring
 
 section rays
 variable {c : ℂ} {Φ : ℂ → ℂ} (hΦ : Boettcher c Φ)
@@ -1447,7 +1447,7 @@ theorem exists_fan (two_le : 2 ≤ k) (nm_pos : 0 < nm) (v_per : ∀ i, v (i + n
     congr 1
     obtain ⟨m, hm⟩ := hR.rot r
     simp only [hW]
-    rw [← exp_nat_mul, exp_eq_exp_iff_exists_int, exp_shift]
+    rw [← exp_natCast_mul, exp_eq_exp_iff_exists_int, exp_shift]
     have hm' : (2 : ℂ) ^ nm * th r = th (r + ν) + m := by exact_mod_cast hm
     exact ⟨m, by push_cast; linear_combination (2 * π * I : ℂ) * hm'⟩
   · rw [(hRl r).eq, sub_left_inj] at h

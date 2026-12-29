@@ -260,9 +260,9 @@ theorem ae_transfer_subtype {E : Type*} [MeasurableSpace E] (s t : Set E)
   have hc : ν = μ.comap (Subtype.val : s → E) := by
     ext A hA
     obtain ⟨B, hB, rfl⟩ := hA
-    rw [← Measure.map_apply measurable_subtype_coe hB, hν,
-      Measure.comap_preimage _ _ Subtype.val_injective measurable_subtype_coe
-        (fun _ => Measure.MeasurableSet.nullMeasurableSet_subtype_coe hsn) hB,
+    rw [← Measure.map_apply measurable_subtypeVal hB, hν,
+      Measure.comap_preimage _ _ Subtype.val_injective measurable_subtypeVal
+        (fun _ => Measure.MeasurableSet.nullMeasurableSet_subtypeVal hsn) hB,
       Subtype.range_coe]
     apply measure_congr
     filter_upwards [hs] with z hz
@@ -273,11 +273,11 @@ theorem ae_transfer_subtype {E : Type*} [MeasurableSpace E] (s t : Set E)
     exact iff_of_true hz (mem_univ z)
   have himg := Measure.ae_eq_image_of_ae_eq_comap (Subtype.val : s → E) μ
     Subtype.val_injective
-    (fun _ => Measure.MeasurableSet.nullMeasurableSet_subtype_coe hsn) hg
+    (fun _ => Measure.MeasurableSet.nullMeasurableSet_subtypeVal hsn) hg
   have hraw : ∀ᵐ z ∂μ, z ∈ (Subtype.val : s → E) '' {z : s | q (T z)} := by
     filter_upwards [himg, hs] with z hz hzs
     exact hz.mpr ⟨⟨z, hzs⟩, mem_univ _, rfl⟩
-  filter_upwards [ae_of_ae_map measurable_subtype_coe.aemeasurable hraw] with z hz
+  filter_upwards [ae_of_ae_map measurable_subtypeVal.aemeasurable hraw] with z hz
   obtain ⟨w, hw, heq⟩ := hz
   have hval : T w = z := Subtype.ext ((hT w).trans heq)
   exact hval ▸ hw

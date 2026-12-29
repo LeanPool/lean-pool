@@ -204,9 +204,9 @@ lemma EscData.meas_IT {X : Type*} [MeasurableSpace X] {f : X → Z.L} {g : X →
     MeasurableSet {z | g z ∈ Ico (Z.a (f z)) (Γ.s (f z))} :=
   by
   have h1 : MeasurableSet {z | Z.a (f z) ≤ g z} :=
-    measurableSet_le (Z.meas_a.comp (measurable_subtype_coe.comp hf)) hg
+    measurableSet_le (Z.meas_a.comp (measurable_subtypeVal.comp hf)) hg
   have h2 : Measurable fun z => (((f z : Fin D.m × ℝ), g z) : (Fin D.m × ℝ) × ℝ) :=
-    (measurable_subtype_coe.comp hf).prodMk hg
+    (measurable_subtypeVal.comp hf).prodMk hg
   convert h1.inter (h2 Γ.isOpen_Dom.measurableSet) using 1
   ext z; exact ⟨fun h => ⟨h.1, Z.L_Lv (f z).2, Z.pos_of _ h⟩, fun h => ⟨h.1, h.2.2.2⟩⟩
 
@@ -318,7 +318,7 @@ lemma liftsS_one (ℓ₁ : Z.L) :
       ⟨_, hC hma⟩
   have e : ∀ ℓ : Z.L, ℓ.1 = ℓ₁.1 → ℓ = ℓ₁ := fun ℓ hℓ => Subtype.ext hℓ
   have hN : MeasurableSet {ℓ : Z.L | ℓ.1 = ℓ₁.1} :=
-    (measurableSet_singleton ℓ₁.1).preimage measurable_subtype_coe
+    (measurableSet_singleton ℓ₁.1).preimage measurable_subtypeVal
   refine liftsS_key o Z hN (G := fun z => s z.1 z.2.2) (fun a => ?_) fun ℓ hℓ => ?_
   · refine (h1 a).1.comp continuousOn_snd fun z hz => ?_
     have h3 : z.2 ∈ Ico (Z.a z.1) (Γ.s z.1) := hz.2
@@ -358,7 +358,7 @@ theorem exists_liftsS :
         (measurableSet_eq_fun (f := fun ℓ : Z.L => ℓ.1.1) (g := fun _ => κ.1.1)
               (by fun_prop) (by fun_prop)).inter
           (measurableSet_Ioo.preimage (by fun_prop))
-    · exact (measurableSet_singleton ℓ₀.1.1).preimage measurable_subtype_coe
+    · exact (measurableSet_singleton ℓ₀.1.1).preimage measurable_subtypeVal
   have hcov : ∀ ℓ, ∃ i, ℓ ∈ M i := by
     intro ℓ
     by_cases hℓ : ℓ.1 ∈ bad

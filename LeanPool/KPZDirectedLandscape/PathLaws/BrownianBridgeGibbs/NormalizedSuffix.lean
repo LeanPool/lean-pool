@@ -29,10 +29,10 @@ noncomputable def unitBridgeSample (L : {l : ℝ // 0 < l}) (x y : ℝ) (w : �
       u.1 * w (NNReal.mk L.1 L.2.le) + x + u.1 * (y - x), by
     have ht : Continuous (fun u : Set.Icc (0 : ℝ) 1 =>
         NNReal.mk (L.1 * u.1) (mul_nonneg L.2.le u.2.1)) :=
-      (continuous_const.mul continuous_subtype_val).subtype_mk _
+      (continuous_const.mul continuous_subtypeVal).subtype_mk _
     exact (((w.continuous.comp ht).sub
-      (continuous_subtype_val.mul continuous_const)).add continuous_const).add
-        (continuous_subtype_val.mul continuous_const)⟩
+      (continuous_subtypeVal.mul continuous_const)).add continuous_const).add
+        (continuous_subtypeVal.mul continuous_const)⟩
 
 /-- Unit-interval bridge sampling is jointly continuous in the positive
 duration, endpoints and reference path.
@@ -54,9 +54,9 @@ theorem continuous_unitBridgeSample :
     apply Continuous.subtype_mk
     fun_prop
   exact (((Continuous.eval continuous_fst.snd ht).sub
-    (continuous_snd.subtype_val.mul (Continuous.eval continuous_fst.snd hL))).add
+    (continuous_snd.subtypeVal.mul (Continuous.eval continuous_fst.snd hL))).add
       continuous_fst.fst.snd.fst).add
-        (continuous_snd.subtype_val.mul
+        (continuous_snd.subtypeVal.mul
           (continuous_fst.fst.snd.snd.sub continuous_fst.fst.snd.fst))
 
 /-- The increasing affine parametrization of a nondegenerate interval.

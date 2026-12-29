@@ -52,7 +52,7 @@ def reprPt (q : Pt) : CoverPt :=
   (liftPoint q.1, ((AddCircle.measurableEquivIco 1 0) q.2).1)
 theorem repr_meas : Measurable reprPt :=
   (measurable_liftPoint.comp measurable_fst).prodMk
-    (measurable_subtype_coe.comp
+    (measurable_subtypeVal.comp
       ((AddCircle.measurableEquivIco _ _).measurable.comp measurable_snd))
 
 @[simp]

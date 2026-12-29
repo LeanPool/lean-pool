@@ -114,7 +114,7 @@ lemma mem_of_tendsto {ι : Type*} {l : Filter ι} {y : ι → M} {u : ι → ℂ
         u₀)) := by
       have t1 : Tendsto (fun i => (((T.comp w (y i) : M) : ℂ), u i)) l (𝓝 ((T.comp w y₀ : M), u₀))
           :=
-        ((continuous_subtype_val.comp (T.continuous_comp w)).continuousAt.tendsto.comp
+        ((continuous_subtypeVal.comp (T.continuous_comp w)).continuousAt.tendsto.comp
             hy).prodMk_nhds hu
       have := ((cont_iter2 (T.wordPeriod w * k)).tendsto _).comp t1
       simp only [Function.comp_def, Function.iterate_mul] at this
@@ -192,7 +192,7 @@ theorem cycle_meets [T.Quarter] (hM : IsPreconnected M) (S : Prim.SmallJuliaSets
       [Prim.comp_snoc]
   have hUt : ∀ t : M, ((T.comp w (T.τ i t) : M) : ℂ) ∈ U := fun t => by rw [← hcop]; exact hsub ⟨_,
     ⟨t, rfl⟩, rfl⟩
-  have hcw : Continuous fun y : M => ((T.comp w y : M) : ℂ) := continuous_subtype_val.comp
+  have hcw : Continuous fun y : M => ((T.comp w y : M) : ℂ) := continuous_subtypeVal.comp
       (T.continuous_comp w)
   have huc : ∀ j t, ContinuousAt (u j) (T.τ i t) := fun j t => by
     have h1 : ContinuousAt x ((T.comp w (T.τ i t) : M) : ℂ) := (hx.differentiableAt (hU.mem_nhds
@@ -229,7 +229,7 @@ theorem cycle_meets [T.Quarter] (hM : IsPreconnected M) (S : Prim.SmallJuliaSets
     have h3 : ∃ᶠ y in 𝓝 (T.τ i t₀), ∃ j < n, u j y ∈ 𝒦 w y := by
       rw [e0] at hatt
       have h4 : ∀ᶠ y : M in 𝓝 (T.τ i t₀), (y : ℂ) ≠ 1 / 4 :=
-          continuous_subtype_val.continuousAt.eventually_ne (T.quarter_notMem i t₀)
+          continuous_subtypeVal.continuousAt.eventually_ne (T.quarter_notMem i t₀)
       refine ((mem_closure_iff_frequently.1 h1).and_eventually ((hcw.continuousAt.eventually
           hatt).and h4)).mono ?_
       rintro y ⟨a1, a2, a3⟩
@@ -271,7 +271,7 @@ theorem mult_eq (hM : IsPreconnected M) {v : List T.P} {U U' A : Set ℂ} {g h :
         (hA' : T.root v ∉ A) (he : ∀ᶠ c in 𝓝 (T.root v), c ∈ A → g c = h c) :
     ∀ c ∈ Subtype.val '' T.copy v, g c = h c := by
   have : PreconnectedSpace M := isPreconnected_iff_preconnectedSpace.1 hM
-  have hcw : Continuous fun y : M => ((T.comp v y : M) : ℂ) := continuous_subtype_val.comp
+  have hcw : Continuous fun y : M => ((T.comp v y : M) : ℂ) := continuous_subtypeVal.comp
       (T.continuous_comp v)
   have hm : ∀ t : M, ((T.comp v t : M) : ℂ) ∈ Subtype.val '' T.copy v := fun t => ⟨_, ⟨t, rfl⟩, rfl⟩
   have ag : ∀ t : M, AnalyticAt ℂ g (T.comp v t : M) := fun t => hg.analyticAt (hU.mem_nhds (hs
@@ -321,7 +321,7 @@ lemma coprime_of_prim {p : ℕ} (hp : 0 < p) {t : ℝ} {a : ℤ} (ht : t = a / p
   obtain ⟨p', hp'⟩ : d ∣ p := by exact_mod_cast (Int.gcd_dvd_right a (p : ℤ))
   have hp'0 : 0 < p' := Nat.pos_of_ne_zero fun h0 => by rw [h0] at hp'; omega
   have h1 : Chart.e t ^ p' = 1 := by
-    rw [Chart.e, ← exp_nat_mul, Complex.exp_eq_one_iff]
+    rw [Chart.e, ← exp_natCast_mul, Complex.exp_eq_one_iff]
     refine ⟨a', ?_⟩
     have e1 : (a : ℂ) = d * a' := by exact_mod_cast ha'
     have e2 : (p : ℂ) = d * p' := by exact_mod_cast hp'

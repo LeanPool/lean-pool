@@ -190,7 +190,7 @@ theorem many_integral_near_inf (c : InfinitePlace K → K) {t : ℝ} (ht : 0 ≤
     refine le_trans ?_ (mul_le_mul_of_nonneg_left (hw w) (exp_pos _).le)
     rw [Finset.mul_sum]
     refine Finset.sum_le_sum fun i _ => ?_
-    rw [Rat.smul_def, map_mul, InfinitePlace.map_ratCast, map_sub, Finsupp.sub_apply, repr]
+    rw [Rat.smul_def, map_mul, InfinitePlace.map_ratCast, map_sub, sub_apply, repr]
     exact mul_le_mul_of_nonneg_right
       (floor_shift _ (one_le_exp ht) (n i)) (w.1.nonneg _)
   rw [← sub_add_sub_cancel (x n) y,

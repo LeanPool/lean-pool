@@ -531,7 +531,7 @@ lemma exists_root {m : ℝ} (hm : 0 < m) {G : ℂ → ℂ} (hG : DifferentiableO
       (by rintro ⟨z, hz, h⟩; exact h0 z hz h)
   have hLe : ∀ z ∈ S m, exp (L z) = G z := fun z hz => hLe hz
   have hsq : ∀ z ∈ S m, exp (L z / 2) ^ 2 = G z := fun z hz => by
-    rw [← exp_nat_mul, ← hLe z hz]; congr 1; push_cast; ring
+    rw [← exp_natCast_mul, ← hLe z hz]; congr 1; push_cast; ring
   have hc : ∀ z ∈ S m, ∀ w ∈ S m, L (z + 1) - L z = L (w + 1) - L w := fun z hz w hw =>
     const_of_exp_eq_one (f := fun z => L (z + 1) - L z) (convex_S m).isPreconnected
       ((hL.comp (by fun_prop) fun z hz => add_one_mem hz).sub hL)
@@ -542,7 +542,7 @@ lemma exists_root {m : ℝ} (hm : 0 < m) {G : ℂ → ℂ} (hG : DifferentiableO
   have hz₀ : z₀ ∈ S m := mid_mem hm
   set k := L (z₀ + 1) - L z₀ with hk
   have hk1 : exp (k / 2) ^ 2 = 1 := by
-    rw [← exp_nat_mul,
+    rw [← exp_natCast_mul,
       show ((2 : ℕ) : ℂ) * (k / 2) = L (z₀ + 1) - L z₀ by rw [← hk]; push_cast; ring,
       exp_sub, hLe _ (add_one_mem hz₀), hLe _ hz₀, hp _ hz₀, div_self (h0 _ hz₀)]
   refine

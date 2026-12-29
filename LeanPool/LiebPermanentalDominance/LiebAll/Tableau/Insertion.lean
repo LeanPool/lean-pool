@@ -100,7 +100,7 @@ theorem markedTrace_insert (p : Nat.Partition n) (z : ℂ) (i : Fin n) (Q : ℂ[
   have hd : Disjoint (univ \ A) (A.erase i) :=
     disjoint_left.2 fun _ hx ha => (mem_sdiff.1 hx).2 (mem_erase.1 ha).2
   have hf : ∀ a ∉ A, σ a = a :=
-    fun a ha => Perm.notMem_support.mp fun h => ha (hσ h)
+    fun a ha => Perm.notMem_supportFinset_iff.mp fun h => ha (hσ h)
   rw [markedTrace_mul_X, hs, sum_union hd]
   have hcard : (univ \ A).card = n - A.card := by
     rw [card_sdiff_of_subset (subset_univ _), card_univ, Fintype.card_fin]

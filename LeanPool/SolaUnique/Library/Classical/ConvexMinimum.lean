@@ -62,7 +62,7 @@ theorem C1_isClosed_sublevel {E : Type*} [NormedAddCommGroup E] {K : Set E} (hK 
     · rintro ⟨⟨y, hy⟩, hJ, rfl⟩
       exact ⟨hy, hJ⟩
   rw [hS]
-  exact hK.isClosedMap_subtype_val _ (hlsc.isClosed_preimage _)
+  exact hK.isClosedMap_subtypeVal _ (hlsc.isClosed_preimage _)
 
 /-- A convex norm-closed set is weakly closed. -/
 theorem C1_isClosed_weak_preimage {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

@@ -60,7 +60,7 @@ private theorem CoveringComposition.exists_sheet_family {E X I : Type*} [Topolog
   let U : I → Set E := fun i ↦ Subtype.val '' {e : f ⁻¹' V | (H e).2 = i}
   refine ⟨V, hxV, hV, U, ?_, ?_, ?_, ?_⟩
   · intro i
-    apply hfV.isOpenMap_subtype_val
+    apply hfV.isOpenMap_subtypeVal
     exact (isOpen_discrete ({ i } : Set I)).preimage (continuous_snd.comp H.continuous)
   · intro i j hij
     apply Set.disjoint_left.mpr
@@ -243,7 +243,7 @@ private def
     restrictedRetraction {A X : Type*} [TopologicalSpace A] [TopologicalSpace X] (r : C(X, A))
     (K : Set X) : C(K, A) where
   toFun x := r x
-  continuous_toFun := r.continuous.comp continuous_subtype_val
+  continuous_toFun := r.continuous.comp continuous_subtypeVal
 
 private theorem restrictedRetraction_comp_inclusion {A X : Type*} [TopologicalSpace A]
     [TopologicalSpace X] (i : C(A, X)) (r : C(X, A)) (hir : r.comp i = ContinuousMap.id A)
@@ -263,7 +263,7 @@ private def restrictedRetractionHomotopy {A X : Type*} [TopologicalSpace A] [Top
   toFun tx := ⟨H (tx.1, tx.2.val), hstable tx.1 tx.2.val tx.2.property⟩
   continuous_toFun :=
     (H.continuous.comp
-          (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))).subtype_mk
+          (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))).subtype_mk
       _
   map_zero_left x := Subtype.ext (H.map_zero_left x.val)
   map_one_left x := Subtype.ext (H.map_one_left x.val)

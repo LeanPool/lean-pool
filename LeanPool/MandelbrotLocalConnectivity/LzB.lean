@@ -273,7 +273,7 @@ theorem hyperbolic_diameterB (I : SizeBase T Ω B L)
         max_frontier (φ := fun y => g (T.comp (w ++ [i]) y : M)) ?_ ?_ (fun x hx => ?_) y,
         hgr _ (hsub y)⟩
     · exact
-        hgd.continuousOn.comp_continuous (continuous_subtype_val.comp (T.continuous_comp _))
+        hgd.continuousOn.comp_continuous (continuous_subtypeVal.comp (T.continuous_comp _))
           hsub
     · intro a b e
       have h1 := congrArg ω e

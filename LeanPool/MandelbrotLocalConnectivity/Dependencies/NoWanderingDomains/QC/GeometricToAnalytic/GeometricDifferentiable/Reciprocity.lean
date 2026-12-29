@@ -276,7 +276,7 @@ theorem exists_finiteVariation_path_of_connected_finite_hausdorff {Γ : Set ℂ}
   have hcs : CompactSpace (↥I) := by rw [hI]; exact isCompact_iff_compactSpace.mp isCompact_Icc
   set F : ℕ → BoundedContinuousFunction (↥I) ℂ :=
     fun k => BoundedContinuousFunction.mkOfCompact
-      ⟨fun x => δ k x.1, ((hδcont k).comp continuous_subtype_val)⟩ with hFdef
+      ⟨fun x => δ k x.1, ((hδcont k).comp continuous_subtypeVal)⟩ with hFdef
   set A : Set (BoundedContinuousFunction (↥I) ℂ) := Set.range F with hAdef
   have hFmem : ∀ (f : BoundedContinuousFunction (↥I) ℂ) (x : ↥I),
       f ∈ A → f x ∈ K0 := by
@@ -502,7 +502,7 @@ theorem geodesicMinimizer_of_connected_finite_hausdorff {Γ : Set ℂ}
   have hcs : CompactSpace (↥I) := by rw [hI]; exact isCompact_iff_compactSpace.mp isCompact_Icc
   set F : ℕ → BoundedContinuousFunction (↥I) ℂ :=
     fun n => BoundedContinuousFunction.mkOfCompact
-      ⟨fun x => g n x.1, ((hgcont n).comp continuous_subtype_val)⟩ with hFdef
+      ⟨fun x => g n x.1, ((hgcont n).comp continuous_subtypeVal)⟩ with hFdef
   set A : Set (BoundedContinuousFunction (↥I) ℂ) := Set.range F with hAdef
   have hFmem : ∀ (f : BoundedContinuousFunction (↥I) ℂ) (x : ↥I),
       f ∈ A → f x ∈ Γ := by
@@ -938,7 +938,7 @@ private lemma hasDerivWithinAt_reverse_area_with_error {δ : ℝ → ℂ} (hδco
     have key := hanti.le_hausdorffMeasure_image (by norm_num : (0 : ℝ) ≤ 1) (univ : Set ↥t)
     rw [ENNReal.rpow_one] at key
     have him1 : μH[1] (Subtype.val '' (univ : Set ↥t)) = μH[1] (univ : Set ↥t) :=
-      isometry_subtype_coe.hausdorffMeasure_image (Or.inl (by norm_num)) _
+      isometry_subtypeVal.hausdorffMeasure_image (Or.inl (by norm_num)) _
     have himt : (Subtype.val '' (univ : Set ↥t)) = t := by simp
     rw [himt] at him1
     have himg : (t.domRestrict δ) '' (univ : Set ↥t) = δ '' t := by

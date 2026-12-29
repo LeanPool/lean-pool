@@ -362,7 +362,7 @@ theorem chart_lim [T.Quarter] {w : List T.P} (hw : ∀ j ∈ w, T.satellite j) {
     filter_upwards [self_mem_nhdsWithin] with l hl using (hg l hl).symm
   have h3 :
     Tendsto (fun l => ((T.comp w (g l) : M) : ℂ)) (𝓝[ball 0 1] ξ) (𝓝 (T.comp w y : M)) :=
-    (continuous_subtype_val.tendsto _).comp (((continuous_comp T w).tendsto y).comp h2)
+    (continuous_subtypeVal.tendsto _).comp (((continuous_comp T w).tendsto y).comp h2)
   refine h3.congr' ?_
   filter_upwards [self_mem_nhdsWithin] with l hl
   have h4 :=
@@ -1085,7 +1085,7 @@ theorem copy_sub_wake (hΦ : ExtMap Φ) (hM : IsPreconnected (M \ {1 / 4})) (w :
     · rintro ⟨y, hy, rfl⟩; exact ⟨y.2, hy⟩
     · rintro ⟨hx, h⟩; exact ⟨⟨x, hx⟩, h, rfl⟩
   have hI : IsPreconnected ((fun y => ((T.comp w y : M) : ℂ)) '' D) :=
-    hD.image _ (continuous_subtype_val.comp (continuous_comp T w)).continuousOn
+    hD.image _ (continuous_subtypeVal.comp (continuous_comp T w)).continuousOn
   have hne : ∀ y ∈ D, ((T.comp w y : M) : ℂ) ≠ T.root w := fun y hy h =>
     hy (congrArg Subtype.val (T.comp_injective w (Subtype.ext h)))
   have hsub : (fun y => ((T.comp w y : M) : ℂ)) '' D ⊆ (cut Φ t t' (T.root w))ᶜ :=

@@ -1130,7 +1130,7 @@ theorem hasRotationAngle_of_subset_supportingHallways (s S : Set Point) (ω : �
   refine ⟨hSconn,
     hSclosed,
     (continuous_inverse_supportingPlacement s hsne hscompact).comp
-      (continuous_const.mul continuous_subtype_val), ?_, ?_, ?_, hall, ?_⟩
+      (continuous_const.mul continuous_subtypeVal), ?_, ?_, ?_, hall, ?_⟩
   · refine ⟨-supportCorner s 0, ?_⟩
     intro p
     simp [m, supportingPlacementEquiv_symm_apply,
@@ -2551,10 +2551,10 @@ theorem capUpperBoundary_connected {ω : ℝ} (K : CapSpace ω) :
   let _ : ConnectedSpace I := Subtype.connectedSpace hI
   have hnormal : Continuous (fun q : I × Point ↦
       normalVector (((q.1 : I) : ℝ) : Real.Angle)) :=
-    continuous_normalVector_real.comp (continuous_subtype_val.comp continuous_fst)
+    continuous_normalVector_real.comp (continuous_subtypeVal.comp continuous_fst)
   have hsupport : Continuous (fun q : I × Point ↦
       supportValue K.val (((q.1 : I) : ℝ) : Real.Angle)) :=
-    (continuous_supportValue_real K.val).comp (continuous_subtype_val.comp continuous_fst)
+    (continuous_supportValue_real K.val).comp (continuous_subtypeVal.comp continuous_fst)
   have heq : IsClosed {q : I × Point |
       inner ℝ q.2 (normalVector (((q.1 : I) : ℝ) : Real.Angle)) =
         supportValue K.val (((q.1 : I) : ℝ) : Real.Angle)} :=
@@ -2569,7 +2569,7 @@ theorem capUpperBoundary_connected {ω : ℝ} (K : CapSpace ω) :
     exact (isCompact_univ.prod K.val.isCompact).inter_right heq
   let _ : CompactSpace G := isCompact_iff_compactSpace.mp hG
   let π : G → I := fun q ↦ q.1.1
-  have hπcont : Continuous π := continuous_fst.comp continuous_subtype_val
+  have hπcont : Continuous π := continuous_fst.comp continuous_subtypeVal
   have hπsurj : Function.Surjective π := by
     intro t
     obtain ⟨x, hx⟩ := exposedEdge_nonempty K.val ((t : ℝ) : Real.Angle)
@@ -2581,7 +2581,7 @@ theorem capUpperBoundary_connected {ω : ℝ} (K : CapSpace ω) :
     let e : E → G := fun x ↦ ⟨(t, x), x.property⟩
     have hecont : Continuous e := by
       apply Continuous.subtype_mk
-      exact continuous_const.prodMk continuous_subtype_val
+      exact continuous_const.prodMk continuous_subtypeVal
     have himage : e '' Set.univ = π ⁻¹' {t} := by
       ext q
       constructor
@@ -2615,7 +2615,7 @@ theorem capUpperBoundary_connected {ω : ℝ} (K : CapSpace ω) :
     · rintro ⟨t, ht, hx⟩
       exact ⟨⟨(⟨t, ht⟩, x), hx⟩, rfl⟩
   rw [← himage]
-  exact hGconn.image _ (continuous_snd.comp continuous_subtype_val).continuousOn
+  exact hGconn.image _ (continuous_snd.comp continuous_subtypeVal).continuousOn
 
 private theorem CapSpace.mem_interior_of_mem_not_upperBoundary {ω : ℝ}
     (K : CapSpace ω) {p : Point} (hpK : p ∈ (K.val : Set Point))
@@ -2642,7 +2642,7 @@ theorem capUpperBoundary_relativeBoundary {ω : ℝ} (K : CapSpace ω) :
     exact ⟨z, hz, rfl⟩
   · rintro ⟨z, hzfront, rfl⟩
     let S : Set (capFan ω) := {p | (p : Point) ∈ (K.val : Set Point)}
-    have hSclosed : IsClosed S := K.val.isClosed.preimage continuous_subtype_val
+    have hSclosed : IsClosed S := K.val.isClosed.preimage continuous_subtypeVal
     have hzS : z ∈ S := by
       apply hSclosed.closure_subset
       exact frontier_subset_closure hzfront
@@ -3397,7 +3397,7 @@ theorem exists_positiveVertex_intervalBV (K : ConvexBody Point) {a b : ℝ} (hab
         (fun s : Set.Icc a b ↦ (edgeVertices K ((s : ℝ) : Real.Angle)).1)
         (Set.Ici t) t := h.comp
       (show ContinuousWithinAt (fun s : Set.Icc a b ↦ (s : ℝ)) (Set.Ici t) t from
-        continuous_subtype_val.continuousWithinAt) (fun _ hy ↦ hy)
+        continuous_subtypeVal.continuousWithinAt) (fun _ hy ↦ hy)
     exact (PiLp.proj (𝕜 := ℝ) 2 (fun _ : Fin 2 ↦ ℝ) i).continuous.continuousAt
       |>.comp_continuousWithinAt hcomp
   exact ⟨fun i ↦ ⟨_, hc i, hr i⟩, fun _ _ ↦ rfl⟩
@@ -3426,7 +3426,7 @@ theorem measurable_positiveVertex_coordinate_Ioc (K : ConvexBody Point) {a b : �
   have hpos := measurable_positiveVertex_coordinate K hab i
   have hmem (t : Set.Ioc a b) : (t : ℝ) ∈ Set.Icc a b := ⟨t.property.1.le, t.property.2⟩
   have hcont : Continuous fun t : Set.Ioc a b ↦ (⟨(t : ℝ), hmem t⟩ : Set.Icc a b) :=
-    Continuous.subtype_mk continuous_subtype_val hmem
+    Continuous.subtype_mk continuous_subtypeVal hmem
   have hcomp : Measurable
       ((fun s : Set.Icc a b ↦ (edgeVertices K (((s : ℝ) : Real.Angle))).1 i) ∘
         fun t : Set.Ioc a b ↦ (⟨(t : ℝ), hmem t⟩ : Set.Icc a b)) :=
@@ -3455,7 +3455,7 @@ theorem measurable_negativeVertex_coordinate (K : ConvexBody Point) {a b : ℝ}
     have hcont : Continuous fun t : Set.Ioc a b ↦ (⟨max a ((t : ℝ) - 1 / (n + 1 : ℝ)),
         hmem n t⟩ : Set.Icc a b) :=
       Continuous.subtype_mk
-        (continuous_const.max (continuous_subtype_val.sub continuous_const)) (hmem n)
+        (continuous_const.max (continuous_subtypeVal.sub continuous_const)) (hmem n)
     have hcomp : Measurable
         ((fun s : Set.Icc a b ↦ (edgeVertices K (((s : ℝ) : Real.Angle))).1 i) ∘
           fun t : Set.Ioc a b ↦ (⟨max a ((t : ℝ) - 1 / (n + 1 : ℝ)),
@@ -3870,7 +3870,7 @@ theorem intervalStieltjesMeasure_variation_eq_zero_off_properEdgeNormals
   intro x hx
   have hconst := eventuallyEq_positiveVertex_of_eq_convexHull K V hKV (x : ℝ) hx.2
   have hconst' : (f i).toFun =ᶠ[𝓝 x] fun _ ↦ (f i).toFun x := by
-    filter_upwards [continuousAt_subtype_val.eventually hconst] with y hy
+    filter_upwards [continuousAt_subtypeVal.eventually hconst] with y hy
     rw [hf i y, hf i x, hy]
   obtain ⟨U, hU, hUzero⟩ :=
     BoundedVariationOn.exists_nhds_variation_vectorMeasure_eq_zero_of_eventuallyEq_const
@@ -4071,7 +4071,7 @@ theorem integral_surfaceAreaMeasure_image_eq_sum_properEdgeNormal_lifts
   have hAmeas : MeasurableSet (c '' E) :=
     hE.image_of_continuousOn_injOn
       ((Real.Angle.continuous_coe : Continuous fun x : ℝ ↦ (x : Real.Angle)).comp
-        continuous_subtype_val).continuousOn hinj
+        continuous_subtypeVal).continuousOn hinj
   rw [integral_surfaceAreaMeasure_eq_sum_properEdgeNormals K V hKV φ (c '' E) hAmeas]
   let F := ((finite_properEdgeNormal_lifts K V hKV hturn).inter_of_left E).toFinset
   let G := ((finite_properEdgeNormal_angles K V hKV).inter_of_left (c '' E)).toFinset
@@ -4662,7 +4662,7 @@ theorem surfaceAreaMeasure_angleImage_eq_setLIntegral (K : ConvexBody Point) {a 
     exact hGdens
   -- the sum over the two coordinates of the Stieltjes integrals
   set E : Set (Icc a b) := {x : Icc a b | (x : ℝ) ∈ S} with hE
-  have hEmeas : MeasurableSet E := hS.preimage measurable_subtype_coe
+  have hEmeas : MeasurableSet E := hS.preimage measurable_subtypeVal
   have hEa : ∀ t ∈ E, a < (t : ℝ) := fun t ht ↦ (hSsub ht).1
   have himage : (fun t : Icc a b ↦ ((t : ℝ) : Real.Angle)) '' E =
       (fun s : ℝ ↦ (s : Real.Angle)) '' S := by
@@ -4681,7 +4681,7 @@ theorem surfaceAreaMeasure_angleImage_eq_setLIntegral (K : ConvexBody Point) {a 
         ∫ s in S, tangentVector (s : Real.Angle) i * ψ i s := by
     intro i
     have hq : Continuous fun t : Icc a b ↦ tangentVector ((t : ℝ) : Real.Angle) i :=
-      (hcontT i).comp continuous_subtype_val
+      (hcontT i).comp continuous_subtypeVal
     rw [intervalStieltjesIntegral_eq_integral_mul_of_density (f i) (hdens i) hq E hEmeas]
     rw [MeasureTheory.integral_subtype_preimage measurableSet_Icc hS
       (fun s ↦ tangentVector (s : Real.Angle) i * ψ i s)]
@@ -4913,7 +4913,7 @@ theorem exists_positiveVertex_frame_products
       · exact Real.Angle.continuous_cos
       · exact Real.Angle.continuous_sin :
           Continuous (fun u : Real.Angle ↦ normalVector u i))).comp
-          (Real.Angle.continuous_coe.comp continuous_subtype_val) using 1
+          (Real.Angle.continuous_coe.comp continuous_subtypeVal) using 1
     funext t
     exact hn i t
   have hτc (i : Fin 2) : Continuous (τ i).toFun := by
@@ -4922,7 +4922,7 @@ theorem exists_positiveVertex_frame_products
       · exact Real.Angle.continuous_sin.neg
       · exact Real.Angle.continuous_cos :
           Continuous (fun u : Real.Angle ↦ tangentVector u i))).comp
-          (Real.Angle.continuous_coe.comp continuous_subtype_val) using 1
+          (Real.Angle.continuous_coe.comp continuous_subtypeVal) using 1
     funext t
     exact hτ i t
   obtain ⟨H, hH, hHm⟩ := intervalStieltjes_inner_fin_two v n hnc
@@ -4959,7 +4959,7 @@ theorem exists_positiveVertex_frame_products
       simpa only [hτfun] using htangent
     have hfinite : IsFiniteMeasure (volume.comap (Subtype.val : Icc a b → ℝ)) :=
       ⟨by
-        rw [comap_subtype_coe_apply measurableSet_Icc]
+        rw [comap_subtypeVal_apply measurableSet_Icc]
         simp only [image_univ, Subtype.range_val]
         exact measure_Icc_lt_top⟩
     let _ := hfinite
@@ -4984,7 +4984,7 @@ theorem exists_positiveVertex_frame_products
           · exact Real.Angle.continuous_sin.neg
           · exact Real.Angle.continuous_cos :
               Continuous (fun u : Real.Angle ↦ tangentVector u i))).comp
-              (Real.Angle.continuous_coe.comp continuous_subtype_val) |>.aestronglyMeasurable
+              (Real.Angle.continuous_coe.comp continuous_subtypeVal) |>.aestronglyMeasurable
       · filter_upwards with t
         fin_cases i
         · simpa [tangentVector, frame] using Real.abs_sin_le_one (t : ℝ)
@@ -4998,14 +4998,14 @@ theorem exists_positiveVertex_frame_products
           · exact Real.Angle.continuous_cos.neg
           · exact Real.Angle.continuous_sin.neg :
               Continuous (fun u : Real.Angle ↦ -normalVector u i))).comp
-              (Real.Angle.continuous_coe.comp continuous_subtype_val) |>.aestronglyMeasurable
+              (Real.Angle.continuous_coe.comp continuous_subtypeVal) |>.aestronglyMeasurable
       · filter_upwards with t
         fin_cases i
         · simpa [normalVector, frame] using Real.abs_cos_le_one (t : ℝ)
         · simpa [normalVector, frame] using Real.abs_sin_le_one (t : ℝ)
     let R := (Subtype.val : Icc a b → ℝ) '' E
     have hR : MeasurableSet R :=
-      (MeasurableEmbedding.subtype_coe measurableSet_Icc).measurableSet_image' hE
+      (MeasurableEmbedding.subtypeVal measurableSet_Icc).measurableSet_image' hE
     have hRsub : R ⊆ Icc a b := by
       rintro x ⟨t, -, rfl⟩
       exact t.property
@@ -5105,7 +5105,7 @@ theorem positiveArm_stieltjes_surface (K : RightAngleCapSpace) :
       HC.toFun t = supportValue K.val (((t : ℝ) : Real.Angle)) := by
     rw [hHC, (edgeVertices_fst_mem K.val (((t : ℝ) : Real.Angle))).2]
   have hHCc : Continuous HC.toFun := by
-    convert (continuous_supportValue_real K.val).comp continuous_subtype_val using 1
+    convert (continuous_supportValue_real K.val).comp continuous_subtypeVal using 1
     funext t
     exact hHC_support t
   obtain ⟨Hs, hHs, hHsm⟩ := exists_intervalBV_shift_from_zero hT.le HC hHCc
@@ -5122,7 +5122,7 @@ theorem positiveArm_stieltjes_surface (K : RightAngleCapSpace) :
       ⟨(t : ℝ) + (Real.pi / 2), by constructor <;> linarith only [t.property.1, t.property.2]⟩
     let R := (Subtype.val : Icc 0 (Real.pi / 2) → ℝ) '' E
     have hR : MeasurableSet R :=
-      (MeasurableEmbedding.subtype_coe measurableSet_Icc).measurableSet_image' hE
+      (MeasurableEmbedding.subtypeVal measurableSet_Icc).measurableSet_image' hE
     have hφE : MeasurableSet (φ '' E) := by
       let ψ : Icc (0 + (Real.pi / 2)) ((Real.pi / 2) + (Real.pi / 2)) →
           Icc 0 (Real.pi / 2) := fun t ↦
@@ -5136,8 +5136,8 @@ theorem positiveArm_stieltjes_surface (K : RightAngleCapSpace) :
           invFun := ψ
           left_inv := fun x ↦ by apply Subtype.ext; simp [φ, ψ]
           right_inv := fun x ↦ by apply Subtype.ext; simp [φ, ψ]
-          continuous_toFun := (continuous_subtype_val.add_const (Real.pi / 2)).subtype_mk _
-          continuous_invFun := (continuous_subtype_val.sub continuous_const).subtype_mk _ }
+          continuous_toFun := (continuous_subtypeVal.add_const (Real.pi / 2)).subtype_mk _
+          continuous_invFun := (continuous_subtypeVal.sub continuous_const).subtype_mk _ }
       exact e.measurableEmbedding.measurableSet_image' hE
     have hφleft : ∀ t ∈ φ '' E, 0 + (Real.pi / 2) < (t : ℝ) := by
       rintro t ⟨s, hs, rfl⟩
@@ -5284,8 +5284,8 @@ theorem surfaceAreaMeasure_convexBodyCombination (t : I)
   let E : Set (Set.Icc (0 : ℝ) (2 * Real.pi)) :=
     {x | 0 < (x : ℝ) ∧ (((x : ℝ) : Real.Angle)) ∈ A}
   have hE : MeasurableSet E := by
-    exact (measurableSet_Ioi.preimage measurable_subtype_coe).inter
-      (hA.preimage (Real.Angle.continuous_coe.comp continuous_subtype_val).measurable)
+    exact (measurableSet_Ioi.preimage measurable_subtypeVal).inter
+      (hA.preimage (Real.Angle.continuous_coe.comp continuous_subtypeVal).measurable)
   have hEa : ∀ x ∈ E, 0 < (x : ℝ) := fun _ hx ↦ hx.1
   have himage : (fun x : Set.Icc (0 : ℝ) (2 * Real.pi) ↦
       (((x : ℝ) : Real.Angle))) '' E = A := by
@@ -5325,7 +5325,7 @@ theorem surfaceAreaMeasure_convexBodyCombination (t : I)
         fin_cases i
         · exact Real.Angle.continuous_sin.neg
         · exact Real.Angle.continuous_cos
-      exact hi.comp (Real.Angle.continuous_coe.comp continuous_subtype_val)
+      exact hi.comp (Real.Angle.continuous_coe.comp continuous_subtypeVal)
     have hrint : (r • VectorMeasure.restrict (intervalStieltjesMeasure (fK i)) E).Integrable
         (fun x ↦ tangentVector (((x : ℝ) : Real.Angle)) i) :=
       ((fK i).integrable_of_continuous hq).integrableOn.smul_vectorMeasure r
@@ -8333,7 +8333,7 @@ private theorem halfSupportIntegral_eq_openIntervalCrossIntegral
   have hWcoord : ∀ u : Real.Angle,
       W u 0 * tangentVector u 1 - W u 1 * tangentVector u 0 = supportValue K u := hWsupp
   have hE : MeasurableSet {t : Icc a b | a < (t : ℝ) ∧ (t : ℝ) < b} :=
-    measurableSet_Ioo.preimage measurable_subtype_coe
+    measurableSet_Ioo.preimage measurable_subtypeVal
   have hEa : ∀ t ∈ {t : Icc a b | a < (t : ℝ) ∧ (t : ℝ) < b}, a < (t : ℝ) :=
     fun _ ht ↦ ht.1
   have himg : (fun t : Icc a b ↦ ((t : ℝ) : Real.Angle)) ''
@@ -8531,7 +8531,7 @@ theorem IsReverseArcTraversal.curveAreaFunctional_eq {γ : RectifiablePathData}
       constructor <;> linarith [(ψ s).property.1, (ψ s).property.2]⟩ with hρdef
   have hcomp : ∀ s, γ.path.val (φ s) = p.path.val (ρ s) := heq
   have hρc : Continuous ρ :=
-    (continuous_const.sub (continuous_subtype_val.comp hψc)).subtype_mk _
+    (continuous_const.sub (continuous_subtypeVal.comp hψc)).subtype_mk _
   have hρa : Antitone ρ := fun s t hst ↦
     Subtype.coe_le_coe.mp (by
       simp only [hρdef]
@@ -8649,7 +8649,7 @@ private def doubleParam_jordan : Set.Icc (0 : ℝ) 1 → Set.Icc (0 : ℝ) 2 :=
   fun t ↦ ⟨2 * (t : ℝ), by constructor <;> nlinarith [t.property.1, t.property.2]⟩
 
 private lemma continuous_doubleParam_jordan : Continuous doubleParam_jordan :=
-  Continuous.subtype_mk (continuous_const.mul continuous_subtype_val) _
+  Continuous.subtype_mk (continuous_const.mul continuous_subtypeVal) _
 
 private lemma monotone_doubleParam_jordan : Monotone doubleParam_jordan := by
   intro s t hst
@@ -8821,7 +8821,7 @@ private theorem isPathConcatenation_concatThreeUnitPaths_jordan
         (cuts (Fin.succ 0) : ℝ) := fun t ↦ ⟨(t : ℝ) / 2, by
           change (0 : ℝ) ≤ (t : ℝ) / 2 ∧ (t : ℝ) / 2 ≤ 1 / 2
           constructor <;> nlinarith only [t.property.1, t.property.2]⟩
-    refine ⟨φ, id, Continuous.subtype_mk (continuous_subtype_val.div_const 2) _,
+    refine ⟨φ, id, Continuous.subtype_mk (continuous_subtypeVal.div_const 2) _,
       ?_, ?_, continuous_id, monotone_id, Function.surjective_id, ?_⟩
     · intro s t hst
       exact Subtype.coe_le_coe.mp (div_le_div_of_nonneg_right hst (by norm_num))
@@ -8841,7 +8841,7 @@ private theorem isPathConcatenation_concatThreeUnitPaths_jordan
           change (1 / 2 : ℝ) ≤ (1 + (t : ℝ)) / 2 ∧ (1 + (t : ℝ)) / 2 ≤ 1
           constructor <;> nlinarith only [t.property.1, t.property.2]⟩
     refine ⟨φ, id, Continuous.subtype_mk
-      ((continuous_const.add continuous_subtype_val).div_const 2) _, ?_, ?_,
+      ((continuous_const.add continuous_subtypeVal).div_const 2) _, ?_, ?_,
       continuous_id, monotone_id, Function.surjective_id, ?_⟩
     · intro s t hst
       apply Subtype.coe_le_coe.mp
@@ -8864,7 +8864,7 @@ private theorem isPathConcatenation_concatThreeUnitPaths_jordan
           change (1 : ℝ) ≤ 1 + (t : ℝ) ∧ 1 + (t : ℝ) ≤ 2
           constructor <;> nlinarith only [t.property.1, t.property.2]⟩
     refine ⟨φ, id, Continuous.subtype_mk
-      (continuous_const.add continuous_subtype_val) _, ?_, ?_,
+      (continuous_const.add continuous_subtypeVal) _, ?_, ?_,
       continuous_id, monotone_id, Function.surjective_id, ?_⟩
     · intro s t hst
       apply Subtype.coe_le_coe.mp
@@ -9179,7 +9179,7 @@ private theorem arcUnitPath_range {A : OrientedJordanArc}
 private theorem isJordanCurve_of_tau {Γ : Set Point} (hΓ : TauCeti.IsJordanCurve Γ) :
     IsJordanCurve Γ := by
   obtain ⟨e⟩ := hΓ
-  refine ⟨fun z ↦ (e.symm z : Point), continuous_subtype_val.comp e.symm.continuous,
+  refine ⟨fun z ↦ (e.symm z : Point), continuous_subtypeVal.comp e.symm.continuous,
     fun z w h ↦ e.symm.injective (Subtype.ext h), ?_⟩
   apply Set.Subset.antisymm
   · rintro z ⟨u, rfl⟩

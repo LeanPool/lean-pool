@@ -87,7 +87,7 @@ theorem AC_of {U 𝒦 K₀ : Set ℂ} {h : ℝ} {P : ℂ → ℂ} (C : Height.An
         (D.domRestrict fun y => if h : y ∈ D then (L ⟨y, h⟩ : ℂ) else 0) = fun y =>
           (L y : ℂ) :=
         by ext y; simp [Set.domRestrict]
-      rw [this]; exact continuous_subtype_val.comp L.continuous
+      rw [this]; exact continuous_subtypeVal.comp L.continuous
     · simp only [hy, dite_true]; exact (L ⟨y, hy⟩).2
     · simp only [hy, dite_true]; rw [h2]
     · simp only [hy, dite_true]; rw [h1]

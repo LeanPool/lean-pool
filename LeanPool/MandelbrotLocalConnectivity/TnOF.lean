@@ -68,7 +68,7 @@ theorem disks (hT : Tun.DHT) : Annul.DiskChoice T (KK T) := fun w hw y₀ h0 => 
     have hp := npos P
     set n := T.wordPeriod (w ++ [i])
     have hc : Continuous fun y : M => ((T.comp (w ++ [i]) y : M) : ℂ) :=
-        continuous_subtype_val.comp (PrimCopy.continuous_comp _)
+        continuous_subtypeVal.comp (PrimCopy.continuous_comp _)
     have hm : ∀ y : M, ((T.comp (w ++ [i]) y : M) : ℂ) ∈ Co n s s' (T.root (w ++ [i])) :=
         fun y => by rw [← h.img]; exact ⟨_, ⟨y, rfl⟩, rfl⟩
     have hr : ((T.comp (w ++ [i]) y₀ : M) : ℂ) ≠ T.root (w ++ [i]) := fun e => hy (congrArg
@@ -106,7 +106,7 @@ theorem disks (hT : Tun.DHT) : Annul.DiskChoice T (KK T) := fun w hw y₀ h0 => 
     · rw [kk_snoc, kn_of hp a1 a2 a3, ← e]; exact Primitive.quadLike_of_ql b2 hVb (e ▸ a3)
     filter_upwards [(tendsto_nhdsWithin_iff.2 ⟨ht, Eventually.of_forall hm⟩).eventually h1,
         ht.eventually (b4 C hCU hC), ht.eventually b3,
-        continuous_subtype_val.continuousAt.eventually_ne hy] with y k1 k2 k3 k4
+        continuous_subtypeVal.continuousAt.eventually_ne hy] with y k1 k2 k3 k4
     obtain ⟨U₁, V₁, d1, d2, d3, -⟩ := h.cls y (Or.inl fun e => k4 (congrArg Subtype.val e))
     have k5 : Kn (T.comp (w ++ [i]) y : M) n ⊆ W (T.comp (w ++ [i]) y : M) := k1.trans
         (interior_subset.trans k2)

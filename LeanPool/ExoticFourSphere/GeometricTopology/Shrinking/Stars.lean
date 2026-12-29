@@ -73,7 +73,7 @@ def move (x : Ball E) := movePoint x ⟨p.factor x, p.bound x⟩
 omit [FiniteDimensional ℝ E] in
 theorem move_val : (p.move x).val = p.factor x • x.val := rfl
 omit [FiniteDimensional ℝ E] in
-theorem continuous_move : Continuous p.move := (p.cont.smul continuous_subtype_val).subtype_mk _
+theorem continuous_move : Continuous p.move := (p.cont.smul continuous_subtypeVal).subtype_mk _
 omit [FiniteDimensional ℝ E] in
 theorem move_center : p.move center = center := Subtype.ext (smul_zero ..)
 
@@ -92,9 +92,9 @@ theorem surjective_move (y : Ball E) : ∃ x, p.move x = y := by
   have i : movePoint x 1 = x := Subtype.ext (one_smul ..)
   have v : f 1 = 1 := by unfold f; rw [i, p.one_on_rim _ V]; simp
   obtain ⟨t, -, u⟩ := intermediate_value_Icc (show (0 : I) ≤ 1 from zero_le_one)
-    (show ContinuousOn f _ from (p.cont.comp ((continuous_subtype_val.smul
+    (show ContinuousOn f _ from (p.cont.comp ((continuous_subtypeVal.smul
       continuous_const).subtype_mk
-      (fun t : I => (movePoint x t).prop)) |>.mul continuous_subtype_val).continuousOn)
+      (fun t : I => (movePoint x t).prop)) |>.mul continuous_subtypeVal).continuousOn)
     (show α ∈ Icc (f 0) _ from ⟨W.symm ▸ h.le, v.symm ▸ ball_bound y⟩)
   refine ⟨movePoint x t, Subtype.ext ?_⟩
   change _ • (t.val • (α⁻¹ • y.val)) = _; rw [smul_smul, (show p.factor (movePoint x t) * _

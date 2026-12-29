@@ -36,7 +36,7 @@ variable (V : J → Set X)
 def star (j : J) : Set (Nerve V) := {y | 0 < y.val j}
 
 theorem opened (i : J) : IsOpen (star V i) :=
-  isOpen_lt continuous_const ((continuous_apply i).comp continuous_subtype_val)
+  isOpen_lt continuous_const ((continuous_apply i).comp continuous_subtypeVal)
 
 theorem cover (y : Nerve V) : ∃ i, y ∈ star V i := by
   by_contra hn
@@ -64,7 +64,7 @@ theorem blend_continuous {t : Y → I} {a b : Y → J → ℝ}
     (ht : Continuous t) (ha : Continuous a) (hb : Continuous b) :
     Continuous (fun y => blend (t y) (a y) (b y)) := by
   refine continuous_pi fun i => ?_
-  have h := continuous_subtype_val.comp ht
+  have h := continuous_subtypeVal.comp ht
   exact ((continuous_const.sub h).mul ((continuous_apply i).comp ha)).add
     (h.mul ((continuous_apply i).comp hb))
 
@@ -89,8 +89,8 @@ theorem homotopic (f g : C(Y, Nerve V))
   refine ⟨{
     toFun := fun p => ⟨_,blend_mem p.1 (f p.2) (g p.2) (h p.2)⟩
     continuous_toFun := (blend_continuous continuous_fst
-      (continuous_subtype_val.comp (f.continuous.comp continuous_snd))
-      (continuous_subtype_val.comp (g.continuous.comp continuous_snd))).subtype_mk _
+      (continuous_subtypeVal.comp (f.continuous.comp continuous_snd))
+      (continuous_subtypeVal.comp (g.continuous.comp continuous_snd))).subtype_mk _
     map_zero_left := ?_
     map_one_left := ?_ }⟩
   · intro y
@@ -148,7 +148,7 @@ theorem pair_contractible (i j : J) (h : (V i ∩ V j).Nonempty) :
     map_zero_left := ?_
     map_one_left := ?_ }⟩⟩
   · exact ((blend_continuous continuous_fst
-      (continuous_subtype_val.comp (continuous_subtype_val.comp continuous_snd))
+      (continuous_subtypeVal.comp (continuous_subtypeVal.comp continuous_snd))
       continuous_const).subtype_mk _).subtype_mk _
   · intro y
     exact Subtype.ext (Subtype.ext (funext fun k => by simp [g,blend]))

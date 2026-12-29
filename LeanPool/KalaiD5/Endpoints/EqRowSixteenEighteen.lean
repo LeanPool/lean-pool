@@ -73,7 +73,7 @@ theorem two_mul_finsum_pairLift_toricG2_le_or_of_ncard_le_eighteen {X : Set E}
         charge ((G.1 : Face X) : Set E) := by
     intro G
     have hGne : ((G.1 : Face X) : Set E).Nonempty := by
-      rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff, G.2]; omega
+      rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff, G.2]; omega
     have hGf : IsFaceOf ((G.1 : Face X) : Set E) X := G.1.isFaceOf
     have hGp : PolytopeSet ((G.1 : Face X) : Set E) := hGf.polytopeSet hX
     have hr := Face.rank_eq_finrank_vectorSpan_add_one G.1 hGne

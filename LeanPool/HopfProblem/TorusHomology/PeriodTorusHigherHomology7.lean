@@ -3964,14 +3964,14 @@ private theorem PeriodTorusHigherHomology.coordinateH1_four_eq_periodMarking (p 
   apply (Pi.basisFun ℤ (Fin 4)).ext
   intro i
   rw [coordinateH1_basis, LinearMap.comp_apply]
-  simp only [LinearEquiv.coe_coe]
+  simp only [LinearEquiv.coe_toLinearMap]
   rw [p.singularH1Equiv_symm_apply, periodTorusCircle_inducedHomology_periodLoop]
   simp only [Pi.basisFun_apply]
 
 private theorem PeriodTorusHigherHomology.coordinateH1_four_apply (p : PeriodDomain) (v : Lattice) :
     coordinateH1 4 v = FirstHurewicz.loopHomologyClass (coordinatePeriodLoop 4 v) := by
   rw [coordinateH1_four_eq_periodMarking p, LinearMap.comp_apply]
-  simp only [LinearEquiv.coe_coe]
+  simp only [LinearEquiv.coe_toLinearMap]
   rw [p.singularH1Equiv_symm_apply, periodTorusCircle_inducedHomology_periodLoop]
 
 private theorem PeriodTorusHigherHomology.coordinateH1_four_bijective (p : PeriodDomain) :

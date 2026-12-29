@@ -390,7 +390,7 @@ theorem local_copy {n : ℕ} {t t' : ℝ} {r : ℂ} {τ : M → M} (P : Po n t t
     ⟨(1 + (K₁ - 1) / (K₁ + 1)) / (1 - (K₁ - 1) / (K₁ + 1)), δ / 2, Z, half_pos hδ, hZ,
       fun z hz => (hAs (subset_closure (hZA hz))).1, ?_⟩
       -- the maps near the base map
-  have hcont : Continuous fun x : M => ((τ x : M) : ℂ) := continuous_subtype_val.comp T.cont
+  have hcont : Continuous fun x : M => ((τ x : M) : ℂ) := continuous_subtypeVal.comp T.cont
   have ev1 : ∀ᶠ x : M in 𝓝 x₀, Kn (τ x : M) n ⊆ N :=
     (tendsto_nhdsWithin_iff.2 ⟨hcont.tendsto x₀, .of_forall hco⟩ :
           Tendsto (fun x : M => ((τ x : M) : ℂ)) (𝓝 x₀)

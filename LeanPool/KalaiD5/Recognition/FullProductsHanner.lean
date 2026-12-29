@@ -232,7 +232,7 @@ theorem CentralAt.hanner_of_isFullFacet_combEquiv_three_one [FiniteDimensional �
   obtain ⟨hdimF, -⟩ := hFpoly.exists_facetEquiv_of_combEquiv_simplexModel_prod
     (p := 3) (q := 1) (by norm_num) (by norm_num) hT
   have hFne : (F : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     intro h
     rw [h, vectorSpan_empty, finrank_bot] at hdimF
     omega

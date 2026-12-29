@@ -97,7 +97,7 @@ private theorem eq_of_le_of_rank_eq (hX : PolytopeSet X) {A B : Face X} (hAB : A
 private theorem nonempty_and_ne_of_rank_eq (hfull : FullDim X) (hd : 1 ≤ finrank ℝ E)
     {G : Face X} (hG : G.rank = finrank ℝ E) : (G : Set E).Nonempty ∧ (G : Set E) ≠ X := by
   have hne : (G : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff, hG]
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff, hG]
     omega
   refine ⟨hne, fun h ↦ ?_⟩
   have := Face.rank_eq_finrank_vectorSpan_add_one G hne

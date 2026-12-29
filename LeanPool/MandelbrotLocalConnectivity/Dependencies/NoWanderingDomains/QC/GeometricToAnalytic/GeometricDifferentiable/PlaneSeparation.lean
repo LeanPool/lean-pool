@@ -237,7 +237,7 @@ private theorem rectLevel_exists_isClopen_separating {K : Type*} [TopologicalSpa
     intro x hxP
     rw [disjoint_iff_inter_eq_empty]
     by_contra hne
-    rw [← Ne, ← nonempty_iff_ne_empty] at hne
+    rw [← Ne, ne_empty_iff_nonempty] at hne
     exact hsep (connectedComponent x) isConnected_connectedComponent.isPreconnected
       ⟨x, mem_connectedComponent, hxP⟩ hne
   choose! C hCclopen hxC hCQ using fun x (hx : x ∈ P) =>
@@ -312,11 +312,11 @@ private theorem rectLevel_split_of_no_continuum {K Bot Top : Set ℂ} (hK : IsCo
   have : CompactSpace K := isCompact_iff_compactSpace.mp hK
   set P : Set K := Subtype.val ⁻¹' Bot with hP
   set Q : Set K := Subtype.val ⁻¹' Top with hQ
-  have hPc : IsClosed P := hBotcl.preimage continuous_subtype_val
-  have hQc : IsClosed Q := hTopcl.preimage continuous_subtype_val
+  have hPc : IsClosed P := hBotcl.preimage continuous_subtypeVal
+  have hQc : IsClosed Q := hTopcl.preimage continuous_subtypeVal
   have hsep' : ∀ S : Set K, IsPreconnected S → (S ∩ P).Nonempty → (S ∩ Q).Nonempty → False := by
     intro S hScon hSP hSQ
-    refine hsep (Subtype.val '' S) (hScon.image _ continuous_subtype_val.continuousOn)
+    refine hsep (Subtype.val '' S) (hScon.image _ continuous_subtypeVal.continuousOn)
       (Subtype.coe_image_subset _ _) ?_ ?_
     · obtain ⟨z, hzS, hzP⟩ := hSP
       exact ⟨z.1, ⟨z, hzS, rfl⟩, hzP⟩
@@ -324,8 +324,8 @@ private theorem rectLevel_split_of_no_continuum {K Bot Top : Set ℂ} (hK : IsCo
       exact ⟨z.1, ⟨z, hzS, rfl⟩, hzQ⟩
   obtain ⟨U, hUclopen, hPU, hUQ⟩ := rectLevel_exists_isClopen_separating hPc hQc hsep'
   refine ⟨Subtype.val '' U, Subtype.val '' Uᶜ, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · exact (hUclopen.1.isCompact).image continuous_subtype_val
-  · exact (hUclopen.compl.1.isCompact).image continuous_subtype_val
+  · exact (hUclopen.1.isCompact).image continuous_subtypeVal
+  · exact (hUclopen.compl.1.isCompact).image continuous_subtypeVal
   · rw [Set.disjoint_left]
     rintro z ⟨x, hxU, rfl⟩ ⟨y, hyU, hxy⟩
     have : y = x := Subtype.val_injective hxy

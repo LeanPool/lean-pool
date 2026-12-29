@@ -52,8 +52,8 @@ theorem cont_op : Continuous (unshifted R g) := by
           ((g.d j).shift_c.comp proj_quot.continuous))
 
 theorem zero_op (x : CoverPt) : unshifted R g (projectPt x) 0 = operator R g.f x := by
-  simp only [expand, unshifted, ContinuousMap.add_apply, ContinuousMap.sum_apply,
-    ContinuousMap.smul_apply, smul_eq_mul, Func.shift, ContinuousMap.coe_mk, sub_zero,
+  simp only [expand, unshifted, add_apply, sum_apply,
+    smul_apply, smul_eq_mul, Func.shift, ContinuousMap.coe_mk, sub_zero,
     Func.read]
   rfl
 

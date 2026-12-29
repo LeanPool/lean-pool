@@ -99,7 +99,7 @@ theorem gaussianExpect_mul_self_pos [Finite ι] {p : MvPolynomial ι ℝ} (hp : 
   obtain ⟨w, rfl⟩ := Gaussian.exists_eq_sum_hermiteMv p
   rw [gaussianExpect_apply, ← sq, Finsupp.sum, Gaussian.expect_sum_C_mul_hermiteMv_sq]
   have hne : w.support.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]
+    rw [← Finset.ne_empty_iff_nonempty]
     intro h
     exact hp (by simp [Finsupp.sum, h])
   exact sum_pos (fun α hα ↦ by have := Finsupp.mem_support_iff.1 hα; positivity) hne

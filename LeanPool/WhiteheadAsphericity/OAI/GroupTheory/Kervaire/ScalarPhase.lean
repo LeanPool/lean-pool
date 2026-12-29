@@ -189,7 +189,7 @@ theorem tendsto_smoothPhase_cut {z : ℂ} (hz : ‖z‖ = 1) :
       filter_upwards [self_mem_nhdsWithin] with ε hε
       rw [show 1 - cutApproach ε = (ε : ℂ) * ((ε : ℂ) - Complex.I) by
         unfold cutApproach; push_cast; ring]
-      exact Complex.arg_real_mul _ hε
+      exact Complex.arg_ofReal_mul _ hε
     have ht' := ht.congr' he.symm
     have heq : (1/2 : ℝ) + (-Complex.I).arg / Real.pi = 0 := by
       rw [Complex.arg_neg_I]

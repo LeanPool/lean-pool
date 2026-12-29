@@ -35,14 +35,14 @@ theorem translateRoad_clock (R : ParametrizedWalk) (z : ℤ × ℤ) (u : ℝ) :
 
 theorem measurable_road_rule_iff {Ω : Type*} [MeasurableSpace Ω]
     (f : Ω → ParametrizedWalk) : Measurable f ↔ Measurable (fun ω => (f ω).1) :=
-  ⟨fun h => measurable_subtype_coe.comp h, fun h => h.subtype_mk⟩
+  ⟨fun h => measurable_subtypeVal.comp h, fun h => h.subtype_mk⟩
 
 theorem measurable_translateRoad :
     Measurable (fun x : ParametrizedWalk × (ℤ × ℤ) => translateRoad x.1 x.2) := by
   apply (measurable_road_rule_iff _).mpr
   have hv : Measurable (fun x : ParametrizedWalk × (ℤ × ℤ) => fun i : ℤ => x.1.1.1 i + x.2) :=
     measurable_pi_iff.mpr fun i =>
-      ((measurable_pi_apply i).comp ((measurable_fst.comp measurable_subtype_coe).comp
+      ((measurable_pi_apply i).comp ((measurable_fst.comp measurable_subtypeVal).comp
         measurable_fst)).add measurable_snd
   exact hv.prodMk (measurable_clock.comp measurable_fst)
 

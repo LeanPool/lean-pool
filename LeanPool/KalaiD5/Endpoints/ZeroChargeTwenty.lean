@@ -53,7 +53,7 @@ variable {F : Type*} [AddCommGroup F] [Module ℝ F]
 private theorem facet_aux {X : Set F} (hX : PolytopeSet X) (G : Face X) (hG : G.rank = 5) :
     PolytopeSet (G : Set F) ∧ finrank ℝ (vectorSpan ℝ (G : Set F)) = 4 := by
   refine ⟨G.isFaceOf.polytopeSet hX, ?_⟩
-  have hne : (G : Set F).Nonempty := nonempty_iff_ne_empty.2 fun h0 ↦ by
+  have hne : (G : Set F).Nonempty := ne_empty_iff_nonempty.1 fun h0 ↦ by
     have := (Face.rank_eq_zero_iff G).2 h0
     omega
   have := Face.rank_eq_finrank_vectorSpan_add_one G hne

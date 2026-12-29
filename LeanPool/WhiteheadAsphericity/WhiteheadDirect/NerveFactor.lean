@@ -88,7 +88,7 @@ theorem factor [LocallyPathConnectedSpace X] [CompactSpace X] (f : C(X, Nerve U)
       (C : Coloring V U φ), Refinement V g ∧ f.Homotopic (C.push.comp g) := by
   let W (j : J) := f ⁻¹' star U j
   let b : C(X,J → ℝ) :=
-    ⟨fun x => (f x).val,continuous_subtype_val.comp f.continuous⟩
+    ⟨fun x => (f x).val,continuous_subtypeVal.comp f.continuous⟩
   obtain ⟨n,V,φ,g,_,_,hp,sub,distinct,hs⟩ :=
     refine_nerve W (fun j => (opened U j).preimage f.continuous)
       (fun x => cover U (f x)) b (fun _ _ => Iff.rfl)

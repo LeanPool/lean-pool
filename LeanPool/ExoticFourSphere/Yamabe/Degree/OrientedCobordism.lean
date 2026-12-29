@@ -63,7 +63,7 @@ private theorem graph_count [MetrizableSpace B]
     (k 0).Finite ∧
     (∑ᶠ x ∈ k 0, (s 0 x : ℤ)) = (∑ᶠ x ∈ k 1, (s 1 x : ℤ)) := by
   let : MetrizableSpace (Graph k) := IsEmbedding.subtypeVal.metrizableSpace
-  let p : C(Graph k, ℝ) := ⟨fun z => z.1.1, continuous_subtype_val.fst⟩
+  let p : C(Graph k, ℝ) := ⟨fun z => z.1.1, continuous_subtypeVal.fst⟩
   let q : Graph k → B := fun z => z.1.2
   have prop (K : Set ℝ) (hK : IsCompact K) : IsCompact (p ⁻¹' K) := by
     rw [IsEmbedding.subtypeVal.isCompact_iff]

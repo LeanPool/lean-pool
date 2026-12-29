@@ -166,7 +166,7 @@ noncomputable def realizationContinuousMap (s : Simplex p d) :
     C(Delta d, Realization p) where
   toFun w := s.realizationPoint (StandardSimplex.ofDelta w)
   continuous_toFun := s.continuous_realizationPoint.comp
-    (continuous_induced_rng.2 continuous_subtype_val)
+    (continuous_induced_rng.2 continuous_subtypeVal)
 
 end Simplex
 
@@ -223,7 +223,7 @@ noncomputable def refinedVertex
 theorem continuous_refinedPoint (N : Nat) (rho : RefinementWord p N) :
     Continuous (s.refinedPoint N rho) :=
   (s.refinedContinuousMap N rho).continuous.comp
-    (continuous_induced_rng.2 continuous_subtype_val)
+    (continuous_induced_rng.2 continuous_subtypeVal)
 
 end Simplex
 

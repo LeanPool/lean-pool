@@ -359,8 +359,8 @@ theorem centered_bridge_pair_drift_no_touch (T : ℝ≥0) (hT : (0 : ℝ) < T)
     have hm := (measurableSet_nonnegative_touch_path g).preimage
       (show Measurable (fun p : C(Set.Icc (0 : ℝ) (T : ℝ), ℝ) =>
         f + Real.sqrt 2 • p) by fun_prop)
-    simpa only [Set.preimage_ofPred_eq, ContinuousMap.add_apply,
-      ContinuousMap.smul_apply, smul_eq_mul, hg, and_assoc] using hm
+    simpa only [Set.preimage_ofPred_eq, add_apply,
+      smul_apply, smul_eq_mul, hg, and_assoc] using hm
   -- The single centered bridge has no contact after scaling by sqrt two.
   have hn : μ A = 0 := by
     change ((standardWienerPathLaw : Measure NonnegativePath).map
@@ -420,8 +420,8 @@ theorem brownianBridge_pair_no_interior_touch (T : ℝ≥0) (hT : (0 : ℝ) < T)
     have hm := (measurableSet_nonnegative_touch_path g).preimage
       (show Measurable (fun p : C(Set.Icc (0 : ℝ) (T : ℝ), ℝ) ×
         C(Set.Icc (0 : ℝ) (T : ℝ), ℝ) => f + p.2 - p.1) by fun_prop)
-    simpa only [Set.preimage_ofPred_eq, ContinuousMap.sub_apply,
-      ContinuousMap.add_apply, hg, and_assoc] using hm
+    simpa only [Set.preimage_ofPred_eq, sub_apply,
+      add_apply, hg, and_assoc] using hm
   -- Pull the no-touch result for independent centered paths back to Wiener noise.
   have hn : (μ.prod μ) A = 0 := centered_bridge_pair_drift_no_touch T hT f
   have hB : Measurable B := measurable_brownianBridgePath hT 0 0

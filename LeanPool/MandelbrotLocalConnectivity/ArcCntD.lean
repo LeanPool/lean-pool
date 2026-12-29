@@ -227,9 +227,9 @@ theorem count_inn0 (hA : ArcBound) (hP : PunctRank) {Y : Type} [TopologicalSpace
   · rcases key i i t t' (g5 (congrArg Subtype.val e)) with ⟨-, h⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
     exacts [h, rfl, rfl]
   · exact (key i j t t' (g5 (congrArg Subtype.val e))).resolve_left fun h => hij h.1
-  · have h1 : (c i).Homotopic (c j) := iso_cancel g1 g2 (d := (b i).map continuous_subtype_val)
-      (d' := (b j).map continuous_subtype_val) (fun _ => rfl) (fun _ => rfl)
-      (hH.map ⟨Subtype.val, continuous_subtype_val⟩)
+  · have h1 : (c i).Homotopic (c j) := iso_cancel g1 g2 (d := (b i).map continuous_subtypeVal)
+      (d' := (b j).map continuous_subtypeVal) (fun _ => rfl) (fun _ => rfl)
+      (hH.map ⟨Subtype.val, continuous_subtypeVal⟩)
     have h2 : (1 / 2 : ℝ) ∈ Ioo (0 : ℝ) 1 := by norm_num
     have h3 : ∀ i, Hom univ (strip C) (strip C') (c i) (m i) := fun i => sand _ _ _ (seg_strip C
         (hs i)) fun u => seg_strip C' (hs' i) _

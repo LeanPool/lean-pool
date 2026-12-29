@@ -164,9 +164,9 @@ private def Degree.CylinderBall.forward {V : Type*} [NormedAddCommGroup V] :
       mem_closedBall_zero_iff.mpr
         (max_le (time_norm_le p.1) (mem_closedBall_zero_iff.mp p.2.property))⟩
   continuous_toFun :=
-    (((continuous_const.mul (continuous_subtype_val.comp continuous_fst)).sub
+    (((continuous_const.mul (continuous_subtypeVal.comp continuous_fst)).sub
               continuous_const).prodMk
-          (continuous_subtype_val.comp continuous_snd)).subtype_mk
+          (continuous_subtypeVal.comp continuous_snd)).subtype_mk
       _
 
 private def Degree.CylinderBall.inverseTime {V : Type*} [NormedAddCommGroup V]
@@ -189,7 +189,7 @@ private def Degree.CylinderBall.inverse {V : Type*} [NormedAddCommGroup V] :
   continuous_toFun := by
     have ht : Continuous (fun z : Degree.DiskCylinder.Disk (E := ℝ × V) => (z.val.1 + 1) / 2) := by
       fun_prop
-    exact (ht.subtype_mk _).prodMk ((continuous_snd.comp continuous_subtype_val).subtype_mk _)
+    exact (ht.subtype_mk _).prodMk ((continuous_snd.comp continuous_subtypeVal).subtype_mk _)
 
 private def Degree.CylinderBall.homeomorph {V : Type*} [NormedAddCommGroup V] :
     ((unitInterval) × Degree.DiskCylinder.Disk (E := V)) ≃ₜ Degree.DiskCylinder.Disk (E := ℝ × V)
@@ -245,7 +245,7 @@ private def Degree.CylinderBall.diskSphereHomeomorph {V : Type*} [NormedAddCommG
   invFun s := ⟨Degree.DiskCylinder.boundaryToDisk s, mem_sphere_zero_iff_norm.mp s.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
-  continuous_toFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
+  continuous_toFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
   continuous_invFun := Degree.DiskCylinder.boundaryToDisk.continuous.subtype_mk _
 
 private def Degree.CylinderBall.boundaryHomeomorph {V : Type*} [NormedAddCommGroup V] :
@@ -255,7 +255,7 @@ private def Degree.CylinderBall.boundaryHomeomorph {V : Type*} [NormedAddCommGro
 private def Degree.CylinderBoundary.lower {V : Type*} [NormedAddCommGroup V] :
     C(Degree.DiskCylinder.bottomOrSide (E := V), Degree.CylinderBall.boundary (V := V)) :=
   ⟨fun p => ⟨p.val, p.property.elim Or.inl (fun h => Or.inr (Or.inr h))⟩,
-    continuous_subtype_val.subtype_mk _⟩
+    continuous_subtypeVal.subtype_mk _⟩
 
 private def Degree.CylinderBoundary.top {V : Type*} [NormedAddCommGroup V] :
     C(Degree.DiskCylinder.Disk (E := V), Degree.CylinderBall.boundary (V := V)) :=
@@ -280,7 +280,7 @@ private theorem Degree.CylinderBoundary.quotient_isQuotientMap {V : Type*} [Norm
     [NormedSpace ℝ V] [FiniteDimensional ℝ V] : Topology.IsQuotientMap (quotient (V := V)) := by
   have hclosed : IsClosed (Degree.DiskCylinder.bottomOrSide (E := V)) :=
     (isClosed_eq continuous_fst continuous_const).union
-      (isClosed_eq (continuous_subtype_val.comp continuous_snd).norm continuous_const)
+      (isClosed_eq (continuous_subtypeVal.comp continuous_snd).norm continuous_const)
   let : CompactSpace (Degree.DiskCylinder.bottomOrSide (E := V)) :=
     isCompact_iff_compactSpace.mp hclosed.isCompact
   exact .of_surjective_continuous quotient_surjective quotient.continuous
@@ -691,7 +691,7 @@ private def Degree.Attachment.familyOnSum {K M : Type*} [TopologicalSpace K] [To
       Continuous
         (fun p : (unitInterval) × A =>
           (⟨p.2.val, Or.inl p.2.property⟩ : Degree.Attachment.Union A h)) :=
-      (continuous_subtype_val.comp continuous_snd).subtype_mk _
+      (continuous_subtypeVal.comp continuous_snd).subtype_mk _
     have hk :
       Continuous
         (fun p : (unitInterval) × K =>
@@ -803,19 +803,19 @@ private theorem Degree.Handle.continuous_interpolate {N P : Type*} [NormedAddCom
     [NormedSpace ℝ N] [NormedAddCommGroup P] [NormedSpace ℝ P] :
     Continuous (fun tz : (unitInterval) × Space (N := N) (P := P) => interpolate tz.1 tz.2) := by
   have ht : Continuous (fun tz : (unitInterval) × Space (N := N) (P := P) => (tz.1 : ℝ)) :=
-    continuous_subtype_val.comp continuous_fst
+    continuous_subtypeVal.comp continuous_fst
   have hu : Continuous (fun tz : (unitInterval) × Space (N := N) (P := P) => (tz.2.1 : N)) :=
-    continuous_subtype_val.comp (continuous_fst.comp continuous_snd)
+    continuous_subtypeVal.comp (continuous_fst.comp continuous_snd)
   have hv : Continuous (fun tz : (unitInterval) × Space (N := N) (P := P) => (tz.2.2 : P)) :=
-    continuous_subtype_val.comp (continuous_snd.comp continuous_snd)
+    continuous_subtypeVal.comp (continuous_snd.comp continuous_snd)
   have hr : Continuous (fun tz : (unitInterval) × Space (N := N) (P := P) => retraction tz.2) :=
     retraction.continuous.comp continuous_snd
   exact
     (((continuous_const.sub ht).smul hu).add
-            (ht.smul (continuous_subtype_val.comp (continuous_fst.comp hr)))).subtype_mk
+            (ht.smul (continuous_subtypeVal.comp (continuous_fst.comp hr)))).subtype_mk
         _ |>.prodMk
       ((((continuous_const.sub ht).smul hv).add
-            (ht.smul (continuous_subtype_val.comp (continuous_snd.comp hr)))).subtype_mk
+            (ht.smul (continuous_subtypeVal.comp (continuous_snd.comp hr)))).subtype_mk
         _)
 
 @[simp]
@@ -930,7 +930,7 @@ private def
   ⟨fun x =>
     ⟨x.val,
       x.property.elim Or.inl (fun hx => Or.inr (by obtain ⟨z, _, hz⟩ := hx; exact ⟨z, hz⟩))⟩,
-    continuous_subtype_val.subtype_mk _⟩
+    continuous_subtypeVal.subtype_mk _⟩
 
 private def Degree.CoreAttachment.reduce {N P M : Type*} [NormedAddCommGroup N] [NormedSpace ℝ N]
     [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ N] [FiniteDimensional ℝ P]
@@ -938,7 +938,7 @@ private def Degree.CoreAttachment.reduce {N P M : Type*} [NormedAddCommGroup N] 
     (h : C(Degree.Handle.Space (N := N) (P := P), M)) (hinj : Function.Injective h)
     (hface : ∀ z, h z ∈ A ↔ z ∈ Face) : C(Degree.Attachment.Union A h, CoreUnion A h) :=
   ⟨fun x => ⟨(family A h hinj hface (1, x)).val, family_one_mem_coreUnion A h hinj hface x⟩,
-    ((continuous_subtype_val.comp (family A h hinj hface).continuous).comp
+    ((continuous_subtypeVal.comp (family A h hinj hface).continuous).comp
           (continuous_const.prodMk continuous_id)).subtype_mk
       _⟩
 
@@ -2452,7 +2452,7 @@ private theorem AdaptedWindows.exists_canonical_middle_family {E M : Type} [Norm
 
 private def MorseCancel.levelSublevelMap {M : Type} [TopologicalSpace M] (f : M → ℝ) {a b : ℝ}
     (hab : a ≤ b) : C({ y : M // f y = a }, { y : M // f y ≤ b }) :=
-  ⟨fun y => ⟨y.val, y.property.le.trans hab⟩, continuous_subtype_val.subtype_mk _⟩
+  ⟨fun y => ⟨y.val, y.property.le.trans hab⟩, continuous_subtypeVal.subtype_mk _⟩
 
 private theorem
     AdaptedWindows.level_transport_homotopic_in_sublevel {E M X : Type} [NormedAddCommGroup E]
@@ -2478,7 +2478,7 @@ private theorem
     exact
       ContinuousAt.comp (f := fun y : X => (g y).val)
         (htime.continuousOn.continuousAt (hB.mem_nhds (hreach x)))
-        (continuous_subtype_val.comp g.continuous).continuousAt
+        (continuous_subtypeVal.comp g.continuous).continuousAt
   have hhit (x : X) : f (S.flow (θ x) (g x).val) = a :=
     Degree.FlowCancellation.signedLevelTime_hits S.flow f a (hreach x)
   have hθpos (x : X) : 0 < θ x := by
@@ -2507,8 +2507,8 @@ private theorem
     ⟨{  toFun := fun z => ⟨S.flow ((z.1 : ℝ) * θ z.2) (g z.2).val, hstay z.1 z.2⟩
         continuous_toFun :=
           (S.flow.continuous
-                ((continuous_subtype_val.comp continuous_fst).mul (hθ.comp continuous_snd))
-                (continuous_subtype_val.comp (g.continuous.comp continuous_snd))).subtype_mk
+                ((continuous_subtypeVal.comp continuous_fst).mul (hθ.comp continuous_snd))
+                (continuous_subtypeVal.comp (g.continuous.comp continuous_snd))).subtype_mk
             _
         map_zero_left := ?_
         map_one_left := ?_ }⟩
@@ -2538,7 +2538,7 @@ private theorem
 private def
     MorseCancel.sublevelMap {M : Type} [TopologicalSpace M] (f : M → ℝ) {a b : ℝ} (hab : a ≤ b) :
     C({ y : M // f y ≤ a }, { y : M // f y ≤ b }) :=
-  ⟨fun y => ⟨y.val, y.property.trans hab⟩, continuous_subtype_val.subtype_mk _⟩
+  ⟨fun y => ⟨y.val, y.property.trans hab⟩, continuous_subtypeVal.subtype_mk _⟩
 
 private def MorseCancel.middleSectionClass {M : Type} [TopologicalSpace M] {f : M → ℝ} {a : ℝ}
     (γ : C((Smale.Hemisphere.Sphere 2), { y : M // f y = a })) :
@@ -2629,7 +2629,7 @@ private theorem AdaptedWindows.exists_core_inclusion_homology_comparison {E M : 
   let d := S.data p
   let A := PeriodTorusHigherHomology.homotopyEquivHomologyEquiv B k
   let old :=
-    (⟨Subtype.val, continuous_subtype_val⟩ :
+    (⟨Subtype.val, continuous_subtypeVal⟩ :
       C((d.coreCellPresentation hf.continuous).old,
         ↥({y : M | f y ≤ S.toSurgeryWindows.lower p} ∪ Set.range d.coreMap)))
   have hmaps :
@@ -3371,7 +3371,7 @@ private def MorseCancel.equalCutSection {M : Type} [TopologicalSpace M] {f g : M
     (hlevel : ∀ y, g y = a ↔ f y = a) (γ : C((Smale.Hemisphere.Sphere 2), { y : M // f y = a })) :
     C((Smale.Hemisphere.Sphere 2), { y : M // g y = a }) :=
   ⟨fun x => ⟨(γ x).val, (hlevel _).mpr (γ x).property⟩,
-    (continuous_subtype_val.comp γ.continuous).subtype_mk _⟩
+    (continuous_subtypeVal.comp γ.continuous).subtype_mk _⟩
 
 private def
     MorseCancel.equalCutSublevelHomeomorph {M : Type} [TopologicalSpace M] {f g : M → ℝ} {a : ℝ}
@@ -3381,8 +3381,8 @@ private def
   invFun y := ⟨y.val, (hsub y).mp y.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
-  continuous_toFun := continuous_subtype_val.subtype_mk _
-  continuous_invFun := continuous_subtype_val.subtype_mk _
+  continuous_toFun := continuous_subtypeVal.subtype_mk _
+  continuous_invFun := continuous_subtypeVal.subtype_mk _
 
 private def MorseCancel.equalCutHomologyEquiv {M : Type} [TopologicalSpace M] {f g : M → ℝ} {a : ℝ}
     (hsub : ∀ y, g y ≤ a ↔ f y ≤ a) :

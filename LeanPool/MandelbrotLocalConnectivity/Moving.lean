@@ -102,7 +102,7 @@ lemma sqrt_section {ρ : ℝ} (hρ : 0 < ρ) {g : ℂ → ℂ} (hg : Differentia
   · have h1 := hle _ (hin' s hs)
     rw [mul_div_cancel₀ _ hρc, mul_zero] at h1
     have h2 : g 0 ≠ 0 := h0 0 (mem_ball_self hρ)
-    rw [mul_pow, ← exp_nat_mul, hy,
+    rw [mul_pow, ← exp_natCast_mul, hy,
       show ((2 : ℕ) : ℂ) * (l (s / ρ) / 2) = l (s / ρ) by push_cast; ring, h1,
       mul_div_cancel₀ _ h2]
 
@@ -1394,7 +1394,7 @@ lemma isEvenlyCovered_of_sheets {n : ℕ} {S : ℂ → Set ℂ} {s₀ : ℂ} (hs
   obtain ⟨U, hU, hUo, hs₀U⟩ := _root_.mem_nhds_iff.1 h1
   set E := {p : ℂ × ℂ | p.1 ∈ ball (0 : ℂ) 1 ∧ p.2 ∈ S p.1} with hE
   set P : E → ℂ := fun e => e.1.1 with hP
-  have hPc : Continuous P := continuous_fst.comp continuous_subtype_val
+  have hPc : Continuous P := continuous_fst.comp continuous_subtypeVal
   have hex : ∀ e : P ⁻¹' U, ∃ i, v i e.1.1.1 = e.1.1.2 := fun e =>
     by
     have h2 := e.1.2.2
@@ -1411,11 +1411,11 @@ lemma isEvenlyCovered_of_sheets {n : ℕ} {S : ℂ → Set ℂ} {s₀ : ℂ} (hs
       · exact .of_forall fun _ h => absurd hj h
       · have c1 : ContinuousAt (fun e' : P ⁻¹' U => e'.1.1.2) e :=
           (continuous_snd.comp
-              (continuous_subtype_val.comp continuous_subtype_val)).continuousAt
+              (continuous_subtypeVal.comp continuous_subtypeVal)).continuousAt
         have c2 : ContinuousAt (fun e' : P ⁻¹' U => v j e'.1.1.1) e :=
           ((hU e.2).2.1 j).comp (f := fun e' : P ⁻¹' U => e'.1.1.1)
             (continuous_fst.comp
-                (continuous_subtype_val.comp continuous_subtype_val)).continuousAt
+                (continuous_subtypeVal.comp continuous_subtypeVal)).continuousAt
         have h3 : e.1.1.2 - v j e.1.1.1 ≠ 0 := by
           rw [← hix e, sub_ne_zero]
           exact fun h => hj ((hU e.2).1.1 h).symm
@@ -1438,14 +1438,14 @@ lemma isEvenlyCovered_of_sheets {n : ℕ} {S : ℂ → Set ℂ} {s₀ : ℂ} (hs
   · rintro ⟨s, i⟩
     refine Prod.ext rfl ?_
     exact (hU s.2).1.1 (hix ⟨⟨(s.1, v i s.1), _⟩, s.2⟩)
-  · exact (Continuous.subtype_mk (hPc.comp continuous_subtype_val) _).prodMk hixc
+  · exact (Continuous.subtype_mk (hPc.comp continuous_subtypeVal) _).prodMk hixc
   · refine Continuous.subtype_mk (Continuous.subtype_mk ?_ _) _
-    refine (continuous_subtype_val.comp continuous_fst).prodMk ?_
+    refine (continuous_subtypeVal.comp continuous_fst).prodMk ?_
     rw [continuous_iff_continuousAt]
     rintro ⟨s, i⟩
     have h2 : ContinuousAt (fun q : U × Fin n => v i q.1.1) (s, i) :=
       ((hU s.2).2.1 i).comp (f := fun q : U × Fin n => q.1.1)
-        (continuous_subtype_val.comp continuous_fst).continuousAt
+        (continuous_subtypeVal.comp continuous_fst).continuousAt
     refine h2.congr ?_
     have h4 : ∀ᶠ x in 𝓝 i, x = i := by rw [nhds_discrete]; exact rfl
     have h3 : ∀ᶠ q : U × Fin n in 𝓝 (s, i), q.2 = i :=
@@ -1475,7 +1475,7 @@ lemma exists_section {n : ℕ} (hn : 0 < n) {S : ℂ → Set ℂ}
   have : LocallyPathConnectedSpace (ball (0 : ℂ) 1) := isOpen_ball.locallyPathConnectedSpace
   obtain ⟨F, ⟨-, h2⟩, -⟩ :=
     hcov.existsUnique_continuousMap_lifts
-      (⟨fun s : ball (0 : ℂ) 1 => s.1, continuous_subtype_val⟩ : C(ball (0 : ℂ) 1, ℂ))
+      (⟨fun s : ball (0 : ℂ) 1 => s.1, continuous_subtypeVal⟩ : C(ball (0 : ℂ) 1, ℂ))
       (a₀ := ⟨0, zero_D⟩) (e₀ := ⟨(0, v₀ ⟨0, hn⟩ 0), zero_D, he⟩) rfl fun s => s.2
   let y : ℂ → ℂ := fun s => if h : s ∈ ball (0 : ℂ) 1 then (F ⟨s, h⟩).1.2 else 0
   have hy : ∀ s (h : s ∈ ball (0 : ℂ) 1), y s = (F ⟨s, h⟩).1.2 := fun s h => dite_eq_left h
@@ -1488,7 +1488,7 @@ lemma exists_section {n : ℕ} (hn : 0 < n) {S : ℂ → Set ℂ}
     by
     rw [continuousOn_iff_continuous_domRestrict]
     refine
-      (continuous_snd.comp (continuous_subtype_val.comp F.continuous)).congr fun s => ?_
+      (continuous_snd.comp (continuous_subtypeVal.comp F.continuous)).congr fun s => ?_
     rw [domRestrict_apply, hy _ s.2]; rfl
   refine ⟨y, fun s₀ hs₀ => ?_, hyS⟩
   obtain ⟨v, hv, hS⟩ := hloc s₀ hs₀
@@ -1553,7 +1553,7 @@ lemma cyc_facts {c w m : ℂ} {n : ℕ} (h : IsCycle c n w m) {y : ℂ}
         j + i * (n - 1))
     rw [hper] at h1
     have h2 : (((j + i * (n - 1) : ℕ) : ℤ) % n).toNat = (j + i * (n - 1)) % n := by
-      rw [← Int.natCast_mod, Int.toNat_natCast]
+      rw [← Int.natCast_emod, Int.toNat_natCast]
     simp only [h2]
     rw [h1, ← Function.iterate_add_apply]
     have h3 : j + i * (n - 1) + i = j + n * i :=
@@ -2339,12 +2339,12 @@ lemma uniq_loc {X : Type*} [TopologicalSpace X] {S : Set X} (hS : IsPreconnected
     · rw [← isOpen_compl_iff, isOpen_iff_mem_nhds]
       intro x hx
       have := hne x x.2 hx
-      rw [nhdsWithin_eq_map_subtype_coe x.2] at this
+      rw [nhdsWithin_eq_map_subtypeVal x.2] at this
       exact this
     · rw [isOpen_iff_mem_nhds]
       intro x hx
       have := heq x x.2 hx
-      rw [nhdsWithin_eq_map_subtype_coe x.2] at this
+      rw [nhdsWithin_eq_map_subtypeVal x.2] at this
       exact this
   rcases isClopen_iff.1 hcl with h2 | h2
   · have : (⟨x₀, h₀⟩ : S) ∈ {x : S | F x = G x} := h1
@@ -2945,7 +2945,7 @@ theorem eq_7_1 (K : Consts) :
     (‖deriv (f (H.ψ μ))^[H.nm] (H.V i μ)‖ ^ H.k)⁻¹ = Real.exp (-((H.Z μ).re / H.k)) :=
     by
     rw [H.mult i μ hb, norm_mul, H.prim.norm'_eq_one (by have := H.two_le; omega), one_mul,
-      norm_exp, ← Real.exp_nat_mul, ← Real.exp_neg]
+      norm_exp, ← Real.exp_natCast_mul, ← Real.exp_neg]
     congr 2
     have : (H.Z μ / (H.k : ℂ) ^ 2).re = (H.Z μ).re / (H.k : ℝ) ^ 2 := by
       rw [show ((H.k : ℂ) ^ 2) = (((H.k : ℝ) ^ 2 : ℝ) : ℂ) by push_cast; rfl, div_ofReal_re]
@@ -3218,7 +3218,7 @@ theorem number_of_steps (K : Consts) {r : ℝ} (hr : 0 < r) (hr1 : r ≤ 1 / 2) 
             by
             rw [Real.le_log_iff_exp_le (by norm_num)]
             have h7 : Real.exp (1 / 3) ^ 3 ≤ (3 / 2) ^ 3 := by
-              rw [← Real.exp_nat_mul]
+              rw [← Real.exp_natCast_mul]
               norm_num
               linarith [Real.exp_one_lt_d9]
             exact le_of_pow_le_pow_left₀ (by norm_num) (by norm_num) h7

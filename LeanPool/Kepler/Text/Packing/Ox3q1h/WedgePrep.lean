@@ -341,7 +341,7 @@ theorem CELL_CLUSTER_ESTIMATE_REDUCE (V : Set V3) (_hp : Packing V) (_hs : satur
   by_cases hempty : {X : Set V3 | e ∈ criticalEdgeX V X ∧ X ∈ mcellSet V} = ∅
   · rw [hempty]; simp [setSum]
   · obtain ⟨X0, ⟨u, v, rfl, ⟨a, b, heqab, -, -, hab⟩, hlo, hhi⟩, -⟩ :=
-      Set.nonempty_iff_ne_empty.mpr hempty
+      Set.ne_empty_iff_nonempty.mp hempty
     have huv : u ≠ v := by
       rintro rfl
       rcases Set.pair_eq_pair_iff.mp heqab with ⟨h1, h2⟩ | ⟨h1, h2⟩
@@ -570,7 +570,7 @@ theorem NOT_COPLANAR_AFF_3 (s : Set V3) (hnc : ¬ Coplanar s) : affDim s = 3 := 
       refine Submodule.mem_span_pair.mpr ⟨c, 0, ?_⟩
       rw [zero_smul, add_zero]
       exact congrArg Subtype.val hc
-  obtain ⟨p, hp⟩ := Set.nonempty_iff_ne_empty.mpr hsne
+  obtain ⟨p, hp⟩ := Set.ne_empty_iff_nonempty.mp hsne
   refine hnc ⟨p, p + v1, p + v2, fun q hq => ?_⟩
   have hqp : q -ᵥ p ∈ vectorSpan ℝ s :=
     direction_affineSpan ℝ s ▸ AffineSubspace.vsub_mem_direction
@@ -714,7 +714,7 @@ private theorem p25rpi_coplanar_combo {u0 u1 w1 w2 : V3}
     tauto
   have hdT : Module.finrank ℝ (vectorSpan ℝ T) = 2 := by
     have hdim := NOT_COLLINEAR_AFF_DIM2 u0 u1 w1 hw1
-    have hne : T ≠ ∅ := Set.nonempty_iff_ne_empty.mp ⟨u0, Set.mem_insert _ _⟩
+    have hne : T ≠ ∅ := Set.ne_empty_iff_nonempty.mpr ⟨u0, Set.mem_insert _ _⟩
     rw [affDim_ne_empty hne] at hdim
     exact_mod_cast hdim
   have hpair : Module.finrank ℝ (Submodule.span ℝ ({q - p, r - p} : Set V3)) ≤ 2 := by

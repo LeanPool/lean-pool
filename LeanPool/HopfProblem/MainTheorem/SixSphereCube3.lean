@@ -147,13 +147,13 @@ private def
   continuous_toFun := by
     refine continuous_pi fun i => ?_
     have hi : Continuous (fun u : CubeInteriorN n => u.val i) :=
-      (continuous_apply i).comp continuous_subtype_val
-    exact (continuous_subtype_val.comp hi).subtype_mk _
+      (continuous_apply i).comp continuous_subtypeVal
+    exact (continuous_subtypeVal.comp hi).subtype_mk _
   continuous_invFun := by
     refine Continuous.subtype_mk ?_ _
     refine continuous_pi fun i => ?_
     have hi : Continuous (fun v : Fin n → OpenUnitInterval => v i) := continuous_apply i
-    exact (continuous_subtype_val.comp hi).subtype_mk _
+    exact (continuous_subtypeVal.comp hi).subtype_mk _
 
 private def SixSphereCube.cubeInteriorEuclideanHomeomorph (n : ℕ) :
     CubeInteriorN n ≃ₜ EuclideanSpace ℝ (Fin n) :=

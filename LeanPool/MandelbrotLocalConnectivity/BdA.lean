@@ -52,7 +52,7 @@ lemma cik_iff (c : M) : Cik M c ↔ LCAt c :=
   · intro h δ hδ
     obtain ⟨V, h1, h2, h3⟩ := h (ball c δ) (ball_mem_nhds _ hδ)
     refine
-      ⟨Subtype.val '' V, ?_, h3.isPreconnected.image _ continuous_subtype_val.continuousOn,
+      ⟨Subtype.val '' V, ?_, h3.isPreconnected.image _ continuous_subtypeVal.continuousOn,
         ⟨c, mem_of_mem_nhds h1, rfl⟩, (mem_nhds_subtype_iff_nhdsWithin).1 h1⟩
     rintro _ ⟨x, hx, rfl⟩; exact ⟨x.2, h2 hx⟩
 
@@ -84,7 +84,7 @@ lemma bump (hX : IsPreconnected X) (hc : IsCompact X) {x : ℂ} (hx : x ∈ X)
     connectedComponentIn Z x = Subtype.val '' connectedComponent (⟨x, hxZ⟩ : Z) :=
     connectedComponentIn_eq_image hxZ
   have hS : IsOpen {z : Z | (z : ℂ) ∉ sphere p ε} :=
-    (isClosed_sphere.preimage continuous_subtype_val).isOpen_compl
+    (isClosed_sphere.preimage continuous_subtypeVal).isOpen_compl
   have hsub :
     (⋂ s : { s : Set Z // IsClopen s ∧ (⟨x, hxZ⟩ : Z) ∈ s }, (s : Set Z)) ⊆
       {z : Z | (z : ℂ) ∉ sphere p ε} :=
@@ -105,9 +105,9 @@ lemma bump (hX : IsPreconnected X) (hc : IsCompact X) {x : ℂ} (hx : x ∈ X)
       (hS.mem_nhdsSet.2 hsub)
         -- it is clopen in `X`
   set A : Set ℂ := Subtype.val '' (s : Set Z) with hA
-  have hAc : IsClosed A := (s.2.1.isClosed.isCompact.image continuous_subtype_val).isClosed
+  have hAc : IsClosed A := (s.2.1.isClosed.isCompact.image continuous_subtypeVal).isClosed
   have hBc : IsClosed (Subtype.val '' (s : Set Z)ᶜ ∪ (X \ ball p ε)) :=
-    ((s.2.1.compl.isClosed.isCompact.image continuous_subtype_val).isClosed).union
+    ((s.2.1.compl.isClosed.isCompact.image continuous_subtypeVal).isClosed).union
       (hc.isClosed.sdiff isOpen_ball)
   have hxA : x ∈ A := ⟨_, s.2.2, rfl⟩
   obtain ⟨y, hy, hyb⟩ := hout

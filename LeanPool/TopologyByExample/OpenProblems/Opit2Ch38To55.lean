@@ -203,7 +203,7 @@ abbrev IsDeterminedAbelianGroup (G : Type) [CommGroup G] [TopologicalSpace G] : 
   IsTopologicalGroup G ∧ T2Space G ∧
   ∀ D : Subgroup G, Dense (D : Set G) →
     let res : CharDual G → CharDual D := fun χ =>
-      ⟨⟨fun d => χ.val d.val, χ.val.continuous.comp continuous_subtype_val⟩,
+      ⟨⟨fun d => χ.val d.val, χ.val.continuous.comp continuous_subtypeVal⟩,
         fun x y => χ.property x.val y.val⟩
     Bijective res ∧ Continuous res ∧ IsOpenMap res
 

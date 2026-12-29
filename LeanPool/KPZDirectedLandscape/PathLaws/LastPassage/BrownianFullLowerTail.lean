@@ -41,7 +41,7 @@ theorem rectangle_brownian_row_increment_law (n : ℕ+)
     exact hs
   have hv : nndist (T : ℝ) ((0 : ℝ≥0) : ℝ) = T := by
     apply NNReal.eq
-    rw [coe_nndist, Real.dist_eq, NNReal.coe_zero, sub_zero]
+    rw [coe_nnDist, Real.dist_eq, NNReal.coe_zero, sub_zero]
     exact abs_of_nonneg (NNReal.coe_nonneg T)
   have hi : HasLaw (fun M => rectangleBrownianInput M i T - rectangleBrownianInput M i 0)
       (gaussianReal 0 T) P := by

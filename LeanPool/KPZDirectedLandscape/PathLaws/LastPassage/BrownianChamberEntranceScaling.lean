@@ -198,13 +198,13 @@ theorem brownianChamberEntranceMeasure_sqrt_scale (n : ℕ) (t : ℝ≥0) (ht : 
   have hg : Measurable g := by dsimp [g]; fun_prop
   have hf : Measurable f := by
     apply Measurable.subtype_mk
-    exact hg.comp measurable_subtype_coe
+    exact hg.comp measurable_subtypeVal
   -- Compare the pushforwards under the measurable chamber embedding.
-  apply (MeasurableEmbedding.subtype_coe (measurableSet_brownian_chamber n)).map_injective
+  apply (MeasurableEmbedding.subtypeVal (measurableSet_brownian_chamber n)).map_injective
   change Measure.map Subtype.val (Measure.map f (brownianChamberEntranceMeasure n 1)) = _
-  rw [Measure.map_map measurable_subtype_coe hf]
+  rw [Measure.map_map measurable_subtypeVal hf]
   have hcomp : Subtype.val ∘ f = g ∘ Subtype.val := rfl
-  rw [hcomp, ← Measure.map_map hg measurable_subtype_coe,
+  rw [hcomp, ← Measure.map_map hg measurable_subtypeVal,
     brownianChamberEntranceMeasure_map, brownianChamberEntranceMeasure_map]
   -- Transfer the established ambient density scaling back to the subtype.
   simpa only [g, NNReal.coe_one, one_mul] using

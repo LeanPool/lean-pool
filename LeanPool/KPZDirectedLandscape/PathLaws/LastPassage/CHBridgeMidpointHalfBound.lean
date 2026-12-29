@@ -60,7 +60,7 @@ private theorem bridge_mean_half {s t : ℝ} (hst : s < t) (x y : ℝ)
     ext p
     change m ≤ A p u ↔ 0 ≤ B p u
     rw [hpath p]
-    rw [ContinuousMap.add_apply]
+    rw [add_apply]
     have hm : brownianBridgePath hst x y (ContinuousMap.const ℝ≥0 0) u = m := by
       change (0 - (u.1 - s) / (t - s) * 0 + x +
         (u.1 - s) / (t - s) * (y - x)) = m

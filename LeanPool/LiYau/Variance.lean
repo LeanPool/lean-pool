@@ -56,7 +56,7 @@ lemma lintegral_sq_le_of_mass {α : Type*} [MeasurableSpace α] {μ : Measure α
   rw [e1, e2]
   calc (∫⁻ y, g y ∂μ.withDensity a) ^ 2
       ≤ ((∫⁻ y, g y ^ 2 ∂μ.withDensity a) ^ (1 / 2 : ℝ) *
-          (μ.withDensity a univ) ^ (1 / 2 : ℝ)) ^ 2 := pow_le_pow_left' hH 2
+          (μ.withDensity a univ) ^ (1 / 2 : ℝ)) ^ 2 := pow_le_pow_left hH 2
     _ = (∫⁻ y, g y ^ 2 ∂μ.withDensity a) * μ.withDensity a univ := by rw [mul_pow, hsq, hsq]
     _ ≤ (∫⁻ y, g y ^ 2 ∂μ.withDensity a) * 1 := by gcongr
     _ = _ := mul_one _
@@ -227,7 +227,7 @@ lemma qBE2_of_qBE {s : ℝ} (hs : 0 < s) {c : ℝ} (hc : 0 ≤ c) (g : X → ℝ
       = ENNReal.ofReal (Real.sqrt (G.Γ (fun z => ∫ y, G.p s z y * g y ∂G.μ) x)) ^ 2 := by
         rw [← ENNReal.ofReal_pow (Real.sqrt_nonneg _), Real.sq_sqrt (G.Γ_nonneg _ _)]
     _ ≤ (ENNReal.ofReal c * ∫⁻ y, ENNReal.ofReal (G.p s x y) *
-          ENNReal.ofReal (Real.sqrt (G.Γ g y)) ∂G.μ) ^ 2 := pow_le_pow_left' hx 2
+          ENNReal.ofReal (Real.sqrt (G.Γ g y)) ∂G.μ) ^ 2 := pow_le_pow_left hx 2
     _ = ENNReal.ofReal (c ^ 2) * (∫⁻ y, ENNReal.ofReal (G.p s x y) *
           ENNReal.ofReal (Real.sqrt (G.Γ g y)) ∂G.μ) ^ 2 := by
         rw [mul_pow, ENNReal.ofReal_pow hc]

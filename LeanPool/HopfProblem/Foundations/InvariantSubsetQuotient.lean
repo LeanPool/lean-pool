@@ -41,10 +41,10 @@ private def ProductRestriction.productPreimageHomeomorph {K X Y : Type*} [Topolo
   left_inv _ := rfl
   right_inv _ := rfl
   continuous_toFun :=
-    (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)).subtype_mk _
+    (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd)).subtype_mk _
   continuous_invFun :=
-    (continuous_fst.comp continuous_subtype_val).prodMk
-      ((continuous_snd.comp continuous_subtype_val).subtype_mk _)
+    (continuous_fst.comp continuous_subtypeVal).prodMk
+      ((continuous_snd.comp continuous_subtypeVal).subtype_mk _)
 
 private def
     ProductRestriction.productRestriction {K X Y : Type*} (f : K × X → Y) (B : Set X) (C : Set Y)
@@ -85,7 +85,7 @@ private theorem
     InvariantSubsetQuotient.imageProject_continuous {M Q : Type*} {q : M → Q} {S : Set M}
     [TopologicalSpace M] [TopologicalSpace Q] (hq : Continuous q) :
     Continuous (imageProject q S) :=
-  (hq.comp continuous_subtype_val).subtype_mk _
+  (hq.comp continuous_subtypeVal).subtype_mk _
 
 private theorem InvariantSubsetQuotient.preimage_image_eq {M Q : Type*} {q : M → Q} {S : Set M}
     [TopologicalSpace M] [TopologicalSpace Q] {G : Type*} [Group G] [MulAction G M]
@@ -124,7 +124,7 @@ private theorem InvariantSubsetQuotient.subtypeAction_continuousConstSMul {M Q :
     g := by
     apply Topology.IsInducing.subtypeVal.continuous_iff.mpr
     simpa only [Function.comp_def, hcompat] using
-      (hq.continuous_const_smul g).comp continuous_subtype_val
+      (hq.continuous_const_smul g).comp continuous_subtypeVal
 
 private theorem InvariantSubsetQuotient.imageProject_eq_iff_mem_orbit {M Q : Type*} {q : M → Q}
     {S : Set M} [TopologicalSpace M] [TopologicalSpace Q] {G : Type*} [Group G] [MulAction G M]
@@ -153,7 +153,7 @@ private theorem InvariantSubsetQuotient.imageProject_isQuotientCoveringMap {M Q 
     x := by
     obtain ⟨U, hU, hdisj⟩ := hq.disjoint (x : M)
     refine
-      ⟨Subtype.val ⁻¹' U, continuous_subtype_val.continuousAt.preimage_mem_nhds hU, fun g hg =>
+      ⟨Subtype.val ⁻¹' U, continuous_subtypeVal.continuousAt.preimage_mem_nhds hU, fun g hg =>
         ?_⟩
     obtain ⟨y, ⟨z, hz, hzy⟩, hy⟩ := hg
     apply hdisj g

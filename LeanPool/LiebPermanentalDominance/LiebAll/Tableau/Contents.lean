@@ -58,7 +58,7 @@ theorem exists_added_box (hk : k < n) (q : Nat.Partition k) (r : Nat.Partition (
 
 theorem isSA_jucysMurphy (j : Fin n) : IsSA (jucysMurphy n j) := by
   intro σ
-  simp only [jucysMurphy, MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply,
+  simp only [jucysMurphy, MonoidAlgebra.coeff_sum, _root_.sum_apply,
     MonoidAlgebra.coeff_single, Finsupp.single_apply, star_sum]
   refine sum_congr rfl fun i _ => ?_
   simp only [← inv_eq_iff_eq_inv, swap_inv]

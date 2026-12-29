@@ -98,7 +98,7 @@ lemma push_image (w : SupportedIn A x) : SupportedIn (f '' A) ((mapChains f).f x
 -- inclusion from subspace. Show range precisely masks A. General isInducing & injective.
 
 /-- Subtype map defined by `⟨Subtype.val, continuous_subtype_val⟩`. -/
-def subtypeMap (A : Set X) : C(A, X) := ⟨Subtype.val, continuous_subtype_val⟩
+def subtypeMap (A : Set X) : C(A, X) := ⟨Subtype.val, continuous_subtypeVal⟩
 lemma embed_range (w : IsEmbedding f) : LinearMap.range
     ((mapChains f).f : ChainGroup k X n →ₗ[k] ChainGroup k Y n) =
     (supportedComplex k (Set.range f)).S := by

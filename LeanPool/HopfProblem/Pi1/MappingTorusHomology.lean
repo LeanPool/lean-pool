@@ -158,7 +158,7 @@ private def ThreefoldOverlapMappingTorus.Elliptic.boundaryRadiusPhaseHomotopy (j
             (continuous_fst.prodMk continuous_const)).prodMk
         ((ThreefoldOverlapMappingTorus.timeShift_jointly_continuous
               (Elliptic.flatTorusAffine j v)).comp
-          (((continuous_subtype_val.comp continuous_fst).mul continuous_const).prodMk
+          (((continuous_subtypeVal.comp continuous_fst).mul continuous_const).prodMk
             continuous_snd)))
   map_zero_left
     x := by
@@ -303,14 +303,14 @@ private def MappingTorusHomology.Covering.uTime (t : unitInterval) : Set.Ioo (0 
   ⟨(1 / 4 : ℝ) + (t : ℝ) / 2, by constructor <;> linarith [t.property.1, t.property.2]⟩
 
 private theorem MappingTorusHomology.Covering.uTime_continuous : Continuous uTime :=
-  (continuous_const.add (continuous_subtype_val.div_const 2)).subtype_mk _
+  (continuous_const.add (continuous_subtypeVal.div_const 2)).subtype_mk _
 
 private def
     MappingTorusHomology.Covering.vTime (t : unitInterval) : Set.Ioo (-(1 / 2 : ℝ)) (1 / 2) :=
   ⟨-(1 / 4 : ℝ) + (t : ℝ) / 2, by constructor <;> linarith [t.property.1, t.property.2]⟩
 
 private theorem MappingTorusHomology.Covering.vTime_continuous : Continuous vTime :=
-  (continuous_const.add (continuous_subtype_val.div_const 2)).subtype_mk _
+  (continuous_const.add (continuous_subtypeVal.div_const 2)).subtype_mk _
 
 private def
     MappingTorusHomology.Covering.uStrip {X : Type} [TopologicalSpace X] (f : X ≃ₜ X) (k : ℕ) :
@@ -546,7 +546,7 @@ private theorem
 private def MappingTorusHomology.Covering.affineRealArc (a b : ℝ) : Path a b
     where
   toFun t := a + (b - a) * (t : ℝ)
-  continuous_toFun := continuous_const.add (continuous_const.mul continuous_subtype_val)
+  continuous_toFun := continuous_const.add (continuous_const.mul continuous_subtypeVal)
   source' := by simp
   target' := by simp
 

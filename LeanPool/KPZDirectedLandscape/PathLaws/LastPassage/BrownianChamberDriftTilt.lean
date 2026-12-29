@@ -71,7 +71,7 @@ private theorem brownianSegment_drift_tilt (W : ProbabilityMeasure Paths)
     (hW : IsBrownianReal (fun u w => w u) (W : Measure Paths))
     (T : ℝ≥0) (hT : (0 : ℝ) < T) (x a : ℝ) :
     let shift : Seg[T] → Seg[T] := fun p => p +
-      ⟨fun s => a * s.1, continuous_const.mul continuous_subtype_val⟩
+      ⟨fun s => a * s.1, continuous_const.mul continuous_subtypeVal⟩
     let zT : Set.Icc (0 : ℝ) (T : ℝ) := ⟨T, T.2, le_rfl⟩
     ((W : Measure Paths).map (brownianSegment T x)).map shift =
       ((W : Measure Paths).map (brownianSegment T x)).withDensity
@@ -121,7 +121,7 @@ private theorem brownianSegment_drift_tilt (W : ProbabilityMeasure Paths)
 theorem brownianChamberPathsKernel_map_drift {n : ℕ} (T : ℝ≥0)
     (hT : (0 : ℝ) < T) (x ξ : Fin n → ℝ) :
     (brownianChamberPathsKernel n T x).map
-      (fun p i => p i + ⟨fun s => ξ i * s.1, continuous_const.mul continuous_subtype_val⟩) =
+      (fun p i => p i + ⟨fun s => ξ i * s.1, continuous_const.mul continuous_subtypeVal⟩) =
     (brownianChamberPathsKernel n T x).withDensity
       (fun p => ENNReal.ofReal (Real.exp (∑ i, (ξ i *
         (p i ⟨T, T.2, le_rfl⟩ - x i) - ξ i ^ 2 * (T : ℝ) / 2)))) := by
@@ -131,12 +131,12 @@ theorem brownianChamberPathsKernel_map_drift {n : ℕ} (T : ℝ≥0)
   have hmap := Measure.pi_map_pi (μ := fun i : Fin n =>
     (DL.standardWienerPathLaw : Measure Paths).map (brownianChamberPath T (x i)))
     (f := fun i (p : Seg[T]) => p +
-      ⟨fun s => ξ i * s.1, continuous_const.mul continuous_subtype_val⟩)
+      ⟨fun s => ξ i * s.1, continuous_const.mul continuous_subtypeVal⟩)
     (fun i => by fun_prop)
   rw [hmap]
   have hs (i : Fin n) :
       ((DL.standardWienerPathLaw : Measure Paths).map (brownianChamberPath T (x i))).map
-        (fun p => p + ⟨fun s => ξ i * s.1, continuous_const.mul continuous_subtype_val⟩) =
+        (fun p => p + ⟨fun s => ξ i * s.1, continuous_const.mul continuous_subtypeVal⟩) =
       ((DL.standardWienerPathLaw : Measure Paths).map (brownianChamberPath T (x i))).withDensity
         (fun p => ENNReal.ofReal (Real.exp (ξ i * (p ⟨T, T.2, le_rfl⟩ - x i) -
           ξ i ^ 2 * (T : ℝ) / 2))) := by

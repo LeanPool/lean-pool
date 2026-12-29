@@ -112,8 +112,8 @@ theorem ch_scalar_bridge_strict_survival (T : ℝ≥0) (hT : (0 : ℝ) < T)
         (show IsOpen (Set.Ioi (0 : ℝ)) from isOpen_Ioi))
   have hpre : F ⁻¹' {p | ∀ t, 0 < p t} = {X | ∀ t, StrictMono (fun i => X i t)} := by
     ext X
-    simp only [Set.mem_preimage, Set.mem_ofPred_eq, F, ContinuousMap.smul_apply,
-      ContinuousMap.sub_apply, smul_eq_mul]
+    simp only [Set.mem_preimage, Set.mem_ofPred_eq, F, smul_apply,
+      sub_apply, smul_eq_mul]
     constructor
     · intro h t i j hij
       have ht := h t

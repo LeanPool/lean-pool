@@ -32,10 +32,10 @@ lemma poissonCubeCloud_eq_sum_dirac {d : ℕ} (z : Fin d → ℤ)
     (c : PoissonFiniteCloud (Poisson.cube z)) :
     poissonCubeCloud z c = ∑ i : Fin c.1, Measure.dirac ((c.2.val i).val) := by
   rw [poissonCubeCloud, poissonFiniteCloudMeasure,
-    Measure.map_finset_sum' measurable_subtype_coe.aemeasurable]
+    Measure.map_finset_sum' measurable_subtypeVal.aemeasurable]
   apply Finset.sum_congr rfl
   intro i _
-  exact Measure.map_dirac' measurable_subtype_coe _
+  exact Measure.map_dirac' measurable_subtypeVal _
 
 /-- A countable locally finite family, including repetitions, has a canonical representation. -/
 theorem exists_poissonConfiguration_of_points {d : ℕ} {ι : Type*}
@@ -52,11 +52,11 @@ theorem exists_poissonConfiguration_of_points {d : ℕ} {ι : Type*}
     (fun i : I z => (⟨p i.val, i.property⟩ : Poisson.cube z))
   have hcloud (z : Fin d → ℤ) : poissonCubeCloud z (c z) =
       Measure.sum (fun i : I z => Measure.dirac (p i.val)) := by
-    rw [poissonCubeCloud, hc z, Measure.map_finset_sum' measurable_subtype_coe.aemeasurable,
+    rw [poissonCubeCloud, hc z, Measure.map_finset_sum' measurable_subtypeVal.aemeasurable,
       Measure.sum_fintype]
     apply Finset.sum_congr rfl
     intro i _
-    exact Measure.map_dirac' measurable_subtype_coe _
+    exact Measure.map_dirac' measurable_subtypeVal _
   refine ⟨c, ?_⟩
   ext B hB
   simp only [poissonConfigurationMeasure, Measure.sum_apply _ hB, hcloud]

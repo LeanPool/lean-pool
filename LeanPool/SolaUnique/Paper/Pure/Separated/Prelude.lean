@@ -221,7 +221,7 @@ noncomputable def localDatum {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → �
     (ζ : SignedMeasure (Fin n → ℝ)) : Radon.LocalSigned Q := by
   let J := ζ.toJordanDecomposition
   have hval : MeasurableEmbedding (Subtype.val : Q → (Fin n → ℝ)) :=
-    MeasurableEmbedding.subtype_coe Q.isOpen.measurableSet
+    MeasurableEmbedding.subtypeVal Q.isOpen.measurableSet
   haveI := J.posPart_finite
   haveI := J.negPart_finite
   exact ⟨J.posPart.comap Subtype.val, J.negPart.comap Subtype.val, inferInstance,

@@ -94,8 +94,8 @@ theorem strip_mesh_sign_eventually (a b : ℝ) (ha : 0 ≤ a)
   let K : Set (Set.Icc (0 : ℝ) 1) := {u | (u : ℝ) ≤ a ∨ b ≤ (u : ℝ)}
   have hK : IsCompact K := by
     apply IsClosed.isCompact
-    exact (isClosed_le continuous_subtype_val continuous_const).union
-      (isClosed_le continuous_const continuous_subtype_val)
+    exact (isClosed_le continuous_subtypeVal continuous_const).union
+      (isClosed_le continuous_const continuous_subtypeVal)
   rcases hgap with hpos | ⟨u, hu, hneg⟩
   · -- Compactness gives a uniform margin on the strips.
     obtain ⟨v, hv, hmin⟩ := hK.exists_isMinOn
@@ -155,8 +155,8 @@ theorem strip_mesh_minima_tendsto (a b : ℝ) (ha : 0 ≤ a)
   let K : Set (Set.Icc (0 : ℝ) 1) := {u | (u : ℝ) ≤ a ∨ b ≤ (u : ℝ)}
   have hK : IsCompact K := by
     apply IsClosed.isCompact
-    exact (isClosed_le continuous_subtype_val continuous_const).union
-      (isClosed_le continuous_const continuous_subtype_val)
+    exact (isClosed_le continuous_subtypeVal continuous_const).union
+      (isClosed_le continuous_const continuous_subtypeVal)
   -- Choose a minimum of the continuous gap on the compact strips.
   obtain ⟨v, hv, hvmin⟩ := hK.exists_isMinOn
     ⟨⟨0, by norm_num⟩, Or.inl ha⟩ g.continuous.continuousOn
@@ -226,7 +226,7 @@ theorem strip_mesh_wall_minima_tendsto (a b : ℝ) (ha : 0 ≤ a)
         Tendsto (fun m => ps m (stripMeshPoint m (j m)) - ws m (stripMeshPoint m (j m)))
           atTop (nhds (p v - w v)) := by
   -- Subtract first, then apply the gap minimum theorem.
-  simpa only [ContinuousMap.sub_apply] using
+  simpa only [sub_apply] using
     strip_mesh_minima_tendsto a b ha (p - w) (fun m => ps m - ws m) (hp.sub hw)
 
 end PathLaws.DL

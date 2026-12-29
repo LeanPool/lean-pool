@@ -29,7 +29,7 @@ theorem isOpen_strict_wall {J : Type*} [TopologicalSpace J] [CompactSpace J]
   have h := ContinuousMap.isOpen_setOfPred_range_subset (X := J)
     (show IsOpen (Ioi (0 : ℝ)) from isOpen_Ioi)
   simpa only [range_subset_iff, mem_Ioi, preimage_ofPred_eq, Pi.sub_apply, id_eq,
-    ContinuousMap.sub_apply, sub_pos]
+    sub_apply, sub_pos]
     using h.preimage (continuous_id.sub (continuous_const : Continuous (fun _ : C(J, ℝ) => f)))
 
 /-- The clock `bridgeUnitTime` covers the full closed interval, as used for
@@ -378,7 +378,7 @@ theorem rounded_scalar_capped_coupling (T : ℝ) (hT : 0 < T) (m : ℕ)
   have hB : (A c).Nonempty := by
     rw [hμ, Measure.map_apply (measurable_of_countable I) hE] at hp
     have hne : (S ∩ I ⁻¹' E).Nonempty :=
-      Set.nonempty_iff_ne_empty.mpr fun he => hp.ne'
+      Set.ne_empty_iff_nonempty.mp fun he => hp.ne'
         ((uniformOn_eq_zero_iff (Set.toFinite S)).mpr he)
     rw [← hc_image] at hne
     exact hne.of_image

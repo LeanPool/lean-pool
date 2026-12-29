@@ -301,7 +301,7 @@ theorem ncard_extremePoints_of_natCard_facets_eq_add_one {X : Set E} {d : ℕ} (
         Nat.card {G : Face X // G.rank = finrank ℝ (vectorSpan ℝ X)} := by omega
     obtain ⟨R, hR⟩ := (hX.natCard_facets_mem_add_one_eq_iff hv).1 h3
     have hRne : R.Nonempty := by
-      refine Set.nonempty_iff_ne_empty.2 fun hR0 ↦ ?_
+      refine Set.ne_empty_iff_nonempty.1 fun hR0 ↦ ?_
       have hX1 := hR.eq_convexHull
       rw [hR0, insert_empty_eq, convexHull_singleton] at hX1
       have h0 : finrank ℝ (vectorSpan ℝ X) = 0 := by

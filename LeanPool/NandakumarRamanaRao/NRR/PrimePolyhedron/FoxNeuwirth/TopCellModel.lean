@@ -154,7 +154,7 @@ theorem continuous_relabel (σ : Equiv.Perm (Fin p)) :
     Continuous fun w : FoxNeuwirthWeights p => relabel σ w := by
   rw [continuous_induced_rng]
   exact continuous_pi fun i =>
-    (continuous_apply (σ.symm i)).comp continuous_subtype_val
+    (continuous_apply (σ.symm i)).comp continuous_subtypeVal
 
 end FoxNeuwirthWeights
 
@@ -257,7 +257,7 @@ theorem continuous_toConfig :
     intro j
     fin_cases j
     · exact (continuous_apply i).comp
-        ((continuous_subtype_val : Continuous (Subtype.val :
+        ((continuous_subtypeVal : Continuous (Subtype.val :
           FoxNeuwirthWeights p → (Fin p → ℝ))).comp continuous_snd)
     · exact ((continuous_of_discreteTopology :
         Continuous fun c : FoxNeuwirthTopCell p =>
@@ -273,7 +273,7 @@ noncomputable def reference
 theorem continuous_reference (hp : Nat.Prime p) :
     Continuous (reference hp : FoxNeuwirthTopCellModelPoint p → ZeroSum p) := by
   exact (coordinateDeviation hp.pos).continuous_of_finiteDimensional.comp
-    continuous_subtype_val |>.comp continuous_snd
+    continuous_subtypeVal |>.comp continuous_snd
 
 /-- The reference map is equivariant. -/
 theorem reference_smul

@@ -163,7 +163,7 @@ private theorem rank_self_eq_six (hX : PolytopeSet X)
     (hd : Module.finrank ℝ (vectorSpan ℝ X) = 5) :
     (⟨X, IsFaceOf.self hX.convex⟩ : Face X).rank = 6 := by
   have hne : X.Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     rintro rfl
     rw [vectorSpan_empty, finrank_bot] at hd
     omega
@@ -176,7 +176,7 @@ private theorem rank_self_eq_six (hX : PolytopeSet X)
 private theorem finrank_vectorSpan_facet (G : Face X) (hG : G.rank = 5) :
     Module.finrank ℝ (vectorSpan ℝ (G : Set E)) = 4 := by
   have hne : (G : Set E).Nonempty :=
-    nonempty_iff_ne_empty.2 fun h0 ↦ by simp [(Face.rank_eq_zero_iff G).2 h0] at hG
+    ne_empty_iff_nonempty.1 fun h0 ↦ by simp [(Face.rank_eq_zero_iff G).2 h0] at hG
   have := Face.rank_eq_finrank_vectorSpan_add_one G hne
   omega
 

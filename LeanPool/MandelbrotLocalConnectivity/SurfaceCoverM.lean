@@ -319,7 +319,7 @@ lemma lifts_one (ℓ₁ : Z.L) :
       (fun u hu => (hCO hu).2) ⟨_, hC hma⟩
   have e : ∀ ℓ : Z.L, ℓ.1 = ℓ₁.1 → ℓ = ℓ₁ := fun ℓ hℓ => Subtype.ext hℓ
   have hN : MeasurableSet {ℓ : Z.L | ℓ.1 = ℓ₁.1} :=
-    (measurableSet_singleton ℓ₁.1).preimage measurable_subtype_coe
+    (measurableSet_singleton ℓ₁.1).preimage measurable_subtypeVal
   refine lifts_key o Z hN (G := fun z => s z.1 z.2.2) (fun a => ?_) fun ℓ hℓ => ?_
   · refine (h1 a).1.comp continuousOn_snd fun z hz => ?_
     have h3 : z.2 ∈ Icc (Z.a z.1) (Z.b z.1) := hz.2
@@ -358,7 +358,7 @@ theorem exists_lifts :
         (measurableSet_eq_fun (f := fun ℓ : Z.L => ℓ.1.1) (g := fun _ => κ.1.1)
               (by fun_prop) (by fun_prop)).inter
           (measurableSet_Ioo.preimage (by fun_prop))
-    · exact (measurableSet_singleton ℓ₀.1.1).preimage measurable_subtype_coe
+    · exact (measurableSet_singleton ℓ₀.1.1).preimage measurable_subtypeVal
   have hcov : ∀ ℓ, ∃ i, ℓ ∈ M i := by
     intro ℓ
     by_cases hℓ : ℓ.1 ∈ bad

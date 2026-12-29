@@ -8994,7 +8994,7 @@ private def projectG : G → GProjection := fun q =>
   ⟨q.1.1, ⟨q.1, q.2, rfl⟩⟩
 
 private theorem projectG_continuous : Continuous projectG := by
-  exact (continuous_fst.comp continuous_subtype_val).subtype_mk _
+  exact (continuous_fst.comp continuous_subtypeVal).subtype_mk _
 
 private theorem projectG_surjective : Function.Surjective projectG := by
   rintro ⟨x, q, hq, hqx⟩
@@ -9012,7 +9012,7 @@ private theorem projectG_fiber_connected (x : GProjection) :
     isConnected_iff_connectedSpace.mp hsection
   let e : GVerticalSection x.1 → G := fun q => ⟨q.1, q.2.1⟩
   have he : Continuous e := by
-    exact continuous_subtype_val.subtype_mk _
+    exact continuous_subtypeVal.subtype_mk _
   have hrange : Set.range e = projectG ⁻¹' {x} := by
     ext q
     constructor

@@ -6030,7 +6030,7 @@ lemma no_sine {v : ℂ → ℂ} (hv : Differentiable ℂ v) (hv1 : ∀ x ∈ ZZ,
   have hEne : ∀ x, E x ≠ 0 := fun x => Complex.exp_ne_zero _
   have hEW : ∀ x, WW x = E x ^ 2 := fun x => by
     simp only [E]
-    rw [WW, ← Complex.exp_nat_mul]
+    rw [WW, ← Complex.exp_natCast_mul]
     congr 1
     push_cast
     ring

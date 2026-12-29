@@ -79,7 +79,7 @@ instance instContinuousNeg : ContinuousNeg (ZeroSum n) where
     refine continuous_induced_rng.2 ?_
     change Continuous (fun a : ZeroSum n => fun i => -a i)
     exact continuous_pi fun i =>
-      ((continuous_apply i).comp continuous_subtype_val).neg
+      ((continuous_apply i).comp continuous_subtypeVal).neg
 
 instance instIsTopologicalAddGroup : IsTopologicalAddGroup (ZeroSum n) :=
   IsTopologicalAddGroup.mk

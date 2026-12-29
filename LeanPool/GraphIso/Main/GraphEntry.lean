@@ -494,7 +494,7 @@ theorem gensData_denote (n : ℕ) : GensData.denote (gN n) (gensData n) = (liftP
       rw [finRotate_apply]
       simp
     have htop := Perm.closure_cycle_adjacent_swap (isCycle_finRotate_of_le (by omega))
-      (support_finRotate_of_le (by omega)) (⟨0, by omega⟩ : Fin n)
+      (supportFinset_finRotate_of_le (by omega)) (⟨0, by omega⟩ : Fin n)
     rw [h1] at htop
     rw [GensData.denote, GensData.denoteSet_cons, GensData.denoteSet_cons,
       GensData.denoteSet_nil, hr, hs, MonoidHom.range_eq_map, ← htop, MonoidHom.map_closure]

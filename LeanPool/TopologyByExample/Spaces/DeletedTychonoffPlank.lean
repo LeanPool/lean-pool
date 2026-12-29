@@ -121,7 +121,7 @@ instance totallySeparatedSpace : TotallySeparatedSpace DeletedTychonoffPlank :=
   have : TotallySeparatedSpace (OnePoint ℕ) :=
     totallySeparatedSpace_of_injective (onePointHomeomorphWithTop ℕ).continuous
       (onePointHomeomorphWithTop ℕ).injective
-  totallySeparatedSpace_of_injective continuous_subtype_val Subtype.val_injective
+  totallySeparatedSpace_of_injective continuous_subtypeVal Subtype.val_injective
 
 /-- The deleted plank is weakly locally compact: it is an open subspace of the compact Hausdorff
 plank, hence locally compact. -/
@@ -133,7 +133,7 @@ instance weaklyLocallyCompactSpace : WeaklyLocallyCompactSpace DeletedTychonoffP
 /-- The deleted plank is scattered, as a subspace of the scattered plank. -/
 theorem scatteredSpace : ScatteredSpace DeletedTychonoffPlank :=
   have : ScatteredSpace OmegaOne := OmegaOne.scatteredSpace
-  .of_injective Subtype.val_injective continuous_subtype_val
+  .of_injective Subtype.val_injective continuous_subtypeVal
 
 /-! ### Continuous functions: pseudocompactness -/
 
@@ -241,9 +241,9 @@ theorem not_countablyParacompactSpace : ¬CountablyParacompactSpace DeletedTycho
   let F : ℕ → Set DeletedTychonoffPlank := fun n ↦
     {p | p.val.1 = ∞ ∧ p.val.2 ∈ ((↑) '' Iio n : Set (OnePoint ℕ))ᶜ}
   have hFc (n : ℕ) : IsClosed (F n) :=
-    (isClosed_eq (continuous_fst.comp continuous_subtype_val) continuous_const).inter
+    (isClosed_eq (continuous_fst.comp continuous_subtypeVal) continuous_const).inter
       ((isOpen_image_coe.2 (isOpen_discrete _)).isClosed_compl.preimage
-        (continuous_snd.comp continuous_subtype_val))
+        (continuous_snd.comp continuous_subtypeVal))
   have hFa : Antitone F := fun n m hnm p hp ↦
     ⟨hp.1, fun h ↦ hp.2 (image_mono (Iio_subset_Iio hnm) h)⟩
   have hF : ⋂ n, F n = ∅ := by
@@ -270,7 +270,7 @@ theorem not_countablyParacompactSpace : ¬CountablyParacompactSpace DeletedTycho
 into the deleted plank. -/
 theorem isOpenEmbedding_mkCoe_zero : IsOpenEmbedding fun x : OmegaOne ↦ mkCoe x (0 : ℕ) := by
   refine ⟨IsEmbedding.of_comp (continuous_mkCoe_left _)
-    (continuous_fst.comp continuous_subtype_val) isOpenEmbedding_coe.isEmbedding, ?_⟩
+    (continuous_fst.comp continuous_subtypeVal) isOpenEmbedding_coe.isEmbedding, ?_⟩
   have : range (fun x : OmegaOne ↦ mkCoe x (0 : ℕ)) =
       Subtype.val ⁻¹' (range ((↑) : OmegaOne → OnePoint OmegaOne) ×ˢ
         ((↑) '' {0} : Set (OnePoint ℕ))) := by
@@ -284,7 +284,7 @@ theorem isOpenEmbedding_mkCoe_zero : IsOpenEmbedding fun x : OmegaOne ↦ mkCoe 
       exact ⟨y, rfl⟩
   rw [this]
   exact (isOpen_range_coe.prod (isOpen_image_coe.2 (isOpen_discrete _))).preimage
-    continuous_subtype_val
+    continuous_subtypeVal
 
 /-- **The deleted plank does not satisfy the countable chain condition**: it contains `ω₁` as an
 open subspace, which has uncountably many isolated points. -/
@@ -312,12 +312,12 @@ theorem not_sequentialSpace : ¬SequentialSpace DeletedTychonoffPlank := by
     intro u p hu hp
     choose y hy using hu
     have h2 : p.val.2 = ((0 : ℕ) : OnePoint ℕ) :=
-      (isClosed_eq (continuous_snd.comp continuous_subtype_val) continuous_const).mem_of_tendsto
+      (isClosed_eq (continuous_snd.comp continuous_subtypeVal) continuous_const).mem_of_tendsto
         hp (Eventually.of_forall fun n ↦ by rw [← hy n]; rfl)
     have h1 : p.val.1 ∈ range ((↑) : OmegaOne → OnePoint OmegaOne) :=
       OmegaOnePlusOne.isSeqClosed_range_coe
         (fun n ↦ ⟨y n, by rw [Function.comp_apply, Function.comp_apply, ← hy n]; rfl⟩)
-        (((continuous_fst.comp continuous_subtype_val).tendsto p).comp hp)
+        (((continuous_fst.comp continuous_subtypeVal).tendsto p).comp hp)
     obtain ⟨x, hx⟩ := h1
     exact ⟨x, Subtype.ext (Prod.ext hx h2.symm)⟩
   have hcl : mkNat ∞ 0 ∈ closure S := by

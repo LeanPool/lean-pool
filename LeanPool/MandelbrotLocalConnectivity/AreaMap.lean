@@ -1035,7 +1035,7 @@ lemma inverse_branch' (c : ℂ) {U : Set ℂ} (hU : IsOpen U) (hUc : Convex ℝ 
     set s : ℂ → ℂ := fun z => exp (l z / 2)
     have hs : DifferentiableOn ℂ s U := (hl.div_const 2).cexp
     have hs2 : ∀ z ∈ U, s z ^ 2 = G z - c := fun z hz => by
-      simp only [s]; rw [← exp_nat_mul, ← hl2 z hz]; congr 1; push_cast; ring
+      simp only [s]; rw [← exp_natCast_mul, ← hl2 z hz]; congr 1; push_cast; ring
     have hsw : s ((f c)^[j] (f c w)) ^ 2 = w ^ 2 := by rw [hs2 _ hw, hGw, hfe]; ring
     have hstep : ∀ z ∈ U, ∀ y, y ^ 2 = s z ^ 2 → (f c)^[j + 1] y = z := fun z hz y hy => by
       rw [iterate_succ_apply, hfe, hy, hs2 z hz, sub_add_cancel, hGr z hz]
@@ -4535,7 +4535,7 @@ lemma nu_eq {k : ℕ} (hk : 0 < k) {mm : ℂ → ℂ} {ξ : ℂ} (hξ : ξ ^ k =
   have huk : ∀ μ ∈ ball (0 : ℂ) 1, u μ ^ k = 1 := fun μ hμ =>
     by
     simp only [u]
-    rw [mul_pow, ← exp_nat_mul, show (k : ℂ) * -(ν μ / k) = -ν μ by field_simp, exp_neg,
+    rw [mul_pow, ← exp_natCast_mul, show (k : ℂ) * -(ν μ / k) = -ν μ by field_simp, exp_neg,
       (hν μ hμ).1, mul_inv_cancel₀ (pow_ne_zero _ (hm0 μ hμ))]
   have hur : Tendsto (fun x : ℝ => u x) (𝓝[<] 1) (𝓝 ξ) :=
     by
@@ -4612,7 +4612,7 @@ lemma PhiG_center : PhiG 0 1 fun u => exp (I * u) :=
     simpa [sub_eq_zero] using h1
   · rw [mem_ball_zero_iff, Complex.norm_exp, Real.exp_lt_one_iff]
     simpa using hu
-  · rw [Bl_center, bet_center, ← exp_nat_mul]; congr 1; push_cast; ring
+  · rw [Bl_center, bet_center, ← exp_natCast_mul]; congr 1; push_cast; ring
 
 open MLC.Lin MLC.Bound in
 /-- **The rotation number of the arms** at a repelling point `y` of period `n₋` at a center, in
@@ -4675,7 +4675,7 @@ theorem arms_ccw {c y : ℂ} {nm k : ℕ} (hk : 0 < k) {Φ₀ : ℂ → ℂ} (h0
     linarith
   have hτs : ∀ t, τ (t + 1) ^ 2 = τ t := fun t => by
     simp only [τ]
-    rw [← Real.exp_nat_mul]; congr 1
+    rw [← Real.exp_natCast_mul]; congr 1
     rw [neg_add, Real.rpow_add two_pos, Real.rpow_neg_one]; push_cast; ring
   have hτl : Tendsto τ atTop (𝓝[<] 1) := by
     refine tendsto_nhdsWithin_iff.2 ⟨?_, Eventually.of_forall fun t => (hτ t).2⟩

@@ -702,7 +702,7 @@ namespace TopologyByExample.MisraSubspace
 
 instance : ScatteredSpace MisraSubspace :=
   ScatteredSpace.of_injective (f := (Subtype.val : MisraSubspace → MisraE0))
-    Subtype.val_injective continuous_subtype_val
+    Subtype.val_injective continuous_subtypeVal
 
 instance : MetacompactSpace MisraSubspace := by
   have h : IsClosedEmbedding (Subtype.val : MisraSubspace → MisraE0) :=
@@ -717,7 +717,7 @@ theorem isOpen_singleton_cell (α β : OmegaOne) : IsOpen ({cell α β} : Set Mi
     change x.val = MisraE0.cell false α β ↔ x = cell α β
     exact ⟨fun h ↦ Subtype.ext h, fun h ↦ congrArg Subtype.val h⟩
   exact heq ▸ (MisraE0.isOpen_singleton_cell false α β).preimage
-    (continuous_subtype_val : Continuous (Subtype.val : MisraSubspace → MisraE0))
+    (continuous_subtypeVal : Continuous (Subtype.val : MisraSubspace → MisraE0))
 
 /-- The retained isolated cells violate the countable chain condition. -/
 theorem not_countableChainCondition :

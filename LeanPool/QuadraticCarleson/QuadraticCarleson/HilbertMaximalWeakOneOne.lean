@@ -135,7 +135,7 @@ theorem continuous_zeroHilbertTruncation_positiveRadii
   rw [continuous_iff_continuousAt]
   intro ε
   exact (continuousAt_zeroHilbertTruncation_radius ε.2 hf x).comp
-    continuousAt_subtype_val
+    continuousAt_subtypeVal
 
 theorem continuous_enorm_zeroHilbertTruncation_positiveRadii
     {f : ℝ → ℂ} (hf : Integrable f) (x : ℝ) :

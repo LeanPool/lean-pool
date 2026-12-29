@@ -193,7 +193,7 @@ theorem preconnectedSpace : PreconnectedSpace ScatteredOmegaOneInterval := by
 theorem not_stronglyConnectedSpace : ¬ StronglyConnectedSpace ScatteredOmegaOneInterval := by
   intro h
   let f : C(ScatteredOmegaOneInterval, ℝ) :=
-    ⟨fun p ↦ (p.coord : ℝ), continuous_subtype_val.comp continuous_coord⟩
+    ⟨fun p ↦ (p.coord : ℝ), continuous_subtypeVal.comp continuous_coord⟩
   have heq := h.apply_eq_apply f ⟨0, ⊥⟩ ⟨1, ⊥⟩
   change ((0 : unitInterval) : ℝ) = ((1 : unitInterval) : ℝ) at heq
   norm_num at heq
@@ -530,7 +530,7 @@ theorem not_normalSpace : ¬ NormalSpace ScatteredOmegaOneDoubleTop := by
 theorem not_stronglyConnectedSpace : ¬ StronglyConnectedSpace ScatteredOmegaOneDoubleTop := by
   intro h
   let f : C(ScatteredOmegaOneDoubleTop, ℝ) :=
-    ⟨fun x ↦ (proj x : ℝ), continuous_subtype_val.comp continuous_proj⟩
+    ⟨fun x ↦ (proj x : ℝ), continuous_subtypeVal.comp continuous_proj⟩
   have heq := h.apply_eq_apply f (top false) (base ⟨1, ⊥⟩)
   change ((0 : unitInterval) : ℝ) = ((1 : unitInterval) : ℝ) at heq
   norm_num at heq

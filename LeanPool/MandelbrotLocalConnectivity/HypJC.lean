@@ -152,7 +152,7 @@ theorem jordan_of_ext (hS : Annul.Schoenflies) (H : RiemannMap φ (cp c w) w)
   have hn : ∀ z : sphere (0 : ℂ) 1, ‖(z : ℂ)‖ = 1 := fun z => mem_sphere_zero_iff_norm.1 z.2
   refine
     ⟨fun z => g z,
-      hg.comp_continuous continuous_subtype_val fun z => sphere_subset_closedBall z.2,
+      hg.comp_continuous continuous_subtypeVal fun z => sphere_subset_closedBall z.2,
       fun a b h => Subtype.ext (circle_inj hS H hg he (hn a) (hn b) h), ?_⟩
   ext x
   rw [cp_open.frontier_eq]

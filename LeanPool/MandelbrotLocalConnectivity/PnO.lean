@@ -51,9 +51,9 @@ theorem ext_log {G : ℂ → ℂ} {R : ℝ} (hR : 1 < R) (cG : ContinuousOn G Ex
   have cnm : Continuous nm :=
     by
     have h1 : Continuous fun q : unitInterval × A => ‖(q.2 : ℂ)‖ :=
-      (continuous_subtype_val.comp continuous_snd).norm
+      (continuous_subtypeVal.comp continuous_snd).norm
     have h2 : Continuous fun q : unitInterval × A => (q.1 : ℝ) :=
-      continuous_subtype_val.comp continuous_fst
+      continuous_subtypeVal.comp continuous_fst
     exact (h2.mul h1).add ((continuous_const.sub h2).mul (h1.min continuous_const))
   have nm1 : ∀ q, 1 < nm q := fun q =>
     by
@@ -67,9 +67,9 @@ theorem ext_log {G : ℂ → ℂ} {R : ℝ} (hR : 1 < R) (cG : ContinuousOn G Ex
   let σ : unitInterval × A → ℂ := fun q => (nm q / ‖(q.2 : ℂ)‖ : ℝ) * q.2
   have cσ : Continuous σ :=
     (continuous_ofReal.comp
-          (cnm.div (continuous_subtype_val.comp continuous_snd).norm fun q =>
+          (cnm.div (continuous_subtypeVal.comp continuous_snd).norm fun q =>
             (p0 q.2).ne')).mul
-      (continuous_subtype_val.comp continuous_snd)
+      (continuous_subtypeVal.comp continuous_snd)
   have nσ : ∀ q, ‖σ q‖ = nm q := fun q =>
     by
     have h := nm1 q

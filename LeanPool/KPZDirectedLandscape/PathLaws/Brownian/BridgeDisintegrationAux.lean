@@ -443,7 +443,7 @@ private theorem map_terminal_scaled
     exact Real.sq_sqrt v.coe_nonneg
   have h := gaussianReal_const_add
     (gaussianReal_const_mul (hW.hasLaw_eval T) (Real.sqrt (v : ℝ))) x
-  simpa only [hs, mul_zero, zero_add, Function.comp_def, ContinuousMap.smul_apply,
+  simpa only [hs, mul_zero, zero_add, Function.comp_def, smul_apply,
     smul_eq_mul] using h.map_eq
 
 /-- The independent endpoint and centered path reconstruct the Brownian segment law in [BI-4.3]. -/

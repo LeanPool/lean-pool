@@ -29,7 +29,7 @@ theorem countablyMetacompactSpace_of_closed_discrete_locallyCompact_compl
   apply countablyMetacompactSpace_of_closed_gdelta
   intro A hA
   let U : Set (Dᶜ : Set X) := Subtype.val ⁻¹' Aᶜ
-  have hU : IsOpen U := hA.isOpen_compl.preimage continuous_subtype_val
+  have hU : IsOpen U := hA.isOpen_compl.preimage continuous_subtypeVal
   let : LocallyCompactSpace U := hU.locallyCompactSpace
   have hs : IsSigmaCompact U := isSigmaCompact_iff_sigmaCompactSpace.mpr inferInstance
   have hi : Subtype.val '' U = Aᶜ ∩ Dᶜ := by
@@ -42,7 +42,7 @@ theorem countablyMetacompactSpace_of_closed_discrete_locallyCompact_compl
       exact ⟨x, hxD, hxA, rfl⟩
   have hs' : IsSigmaCompact (Aᶜ ∩ Dᶜ) := by
     rw [← hi]
-    exact hs.image continuous_subtype_val
+    exact hs.image continuous_subtypeVal
   obtain ⟨K, hK, hKU⟩ := hs'
   have he : IsClosed (Aᶜ ∩ D) :=
     isClosed_of_subset_discrete_closed inter_subset_right hDd hDc

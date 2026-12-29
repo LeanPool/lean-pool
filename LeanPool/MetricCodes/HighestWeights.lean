@@ -4118,7 +4118,7 @@ theorem polynomialImaginaryPart_complexification
   intro d
   simp only [polynomialComplexification_apply, coeff_polynomialImaginaryPart,
     MvPolynomial.coeff_map, Complex.ofRealHom_eq_coe, Complex.ofReal_im,
-    AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply]
+    AddMonoidAlgebra.coeff_zero, FunLike.coe_zero, Pi.zero_apply]
 
 theorem polynomialRealPart_complex_smul {r n : ℕ} (c : ℂ)
     (p : MvPolynomial (Fin ((r + 1) * n)) ℂ) :
@@ -4138,7 +4138,7 @@ theorem polynomialImaginaryPart_complex_smul {r n : ℕ} (c : ℂ)
   apply MvPolynomial.ext
   intro d
   simp only [coeff_polynomialImaginaryPart, MvPolynomial.coeff_smul, smul_eq_mul, Complex.mul_im,
-    AddMonoidAlgebra.coeff_add, Finsupp.add_apply, coeff_polynomialRealPart]
+    AddMonoidAlgebra.coeff_add, add_apply, coeff_polynomialRealPart]
 
 /-- The polynomial complex span used in the spherical-code argument. -/
 def polynomialComplexSpan {r n : ℕ}
@@ -4202,10 +4202,10 @@ theorem polynomialComplexSpan_inf_eq_bot_of_inf_eq_bot
     apply MvPolynomial.ext
     intro d
     apply Complex.ext
-    · simpa only [AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply, Complex.zero_re,
+    · simpa only [AddMonoidAlgebra.coeff_zero, FunLike.coe_zero, Pi.zero_apply, Complex.zero_re,
         coeff_polynomialRealPart] using
         congrArg (fun p : PolynomialSpace r n => p.coeff d) hreal
-    · simpa only [AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply, Complex.zero_im,
+    · simpa only [AddMonoidAlgebra.coeff_zero, FunLike.coe_zero, Pi.zero_apply, Complex.zero_im,
         coeff_polynomialImaginaryPart] using
         congrArg (fun p : PolynomialSpace r n => p.coeff d) himag
   simp only [hz0, zero_mem]
@@ -5227,10 +5227,10 @@ def sourceDiagonalExponent {m : ℕ} (lam : Fin m → ℕ) :
   classical
   by_cases hij : i = j
   · subst j
-    simp only [sourceDiagonalExponent, Finsupp.coe_finsetSum, Finset.sum_apply,
+    simp only [sourceDiagonalExponent, FunLike.coe_sum, Finset.sum_apply,
       Finsupp.single_apply, Prod.mk.injEq, and_self, Finset.sum_ite_eq', Finset.mem_univ,
       ↓reduceIte]
-  · simp only [sourceDiagonalExponent, Finsupp.coe_finsetSum, Finset.sum_apply,
+  · simp only [sourceDiagonalExponent, FunLike.coe_sum, Finset.sum_apply,
       Finsupp.single_apply, Prod.mk.injEq, hij, ↓reduceIte, Finset.sum_eq_zero_iff, Finset.mem_univ,
       ite_eq_right_iff, and_imp, forall_const, forall_eq, IsEmpty.forall_iff]
 
@@ -5372,7 +5372,7 @@ theorem belowDiagonalMass_add_single {m : ℕ}
       belowDiagonalMass d + belowDiagonalWeight z * k := by
   classical
   unfold belowDiagonalMass
-  simp_rw [Finsupp.add_apply, Finsupp.single_apply, mul_add,
+  simp_rw [add_apply, Finsupp.single_apply, mul_add,
     Finset.sum_add_distrib]
   simp only [mul_ite, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte]
 
@@ -5385,9 +5385,9 @@ theorem belowDiagonalMass_sub_single_add {m : ℕ}
     ext w
     by_cases hw : w = z
     · subst w
-      simp only [Finsupp.coe_add, Finsupp.coe_tsub, Pi.add_apply, Pi.sub_apply,
+      simp only [FunLike.coe_add, Finsupp.coe_tsub, Pi.add_apply, Pi.sub_apply,
         Finsupp.single_eq_same, Nat.sub_add_cancel hz]
-    · simp only [Finsupp.coe_add, Finsupp.coe_tsub, Pi.add_apply, Pi.sub_apply,
+    · simp only [FunLike.coe_add, Finsupp.coe_tsub, Pi.add_apply, Pi.sub_apply,
         Finsupp.single_eq_of_ne hw, tsub_zero, add_zero]
   have hmass := belowDiagonalMass_add_single
     (d - Finsupp.single z 1) z 1
@@ -5416,15 +5416,15 @@ theorem upperRootSourceExponent_self {m : ℕ}
   by_cases hji : z = (j, i)
   · subst z
     simp only [upperRootSourceExponent, upperRootTargetExponent, add_tsub_cancel_right,
-      Finsupp.coe_add, Finsupp.coe_tsub, Pi.add_apply, Pi.sub_apply, Finsupp.single_eq_same,
+      FunLike.coe_add, Finsupp.coe_tsub, Pi.add_apply, Pi.sub_apply, Finsupp.single_eq_same,
       Nat.sub_add_cancel hpositive]
   · by_cases hii : z = (i, i)
     · subst z
       simp only [upperRootSourceExponent, upperRootTargetExponent, add_tsub_cancel_right,
-        Finsupp.coe_add, Finsupp.coe_tsub, Pi.add_apply, Pi.sub_apply, ne_eq, Prod.mk.injEq,
+        FunLike.coe_add, Finsupp.coe_tsub, Pi.add_apply, Pi.sub_apply, ne_eq, Prod.mk.injEq,
         ne_of_lt hij, and_true, not_false_eq_true, Finsupp.single_eq_of_ne, tsub_zero, add_zero]
     · simp only [upperRootSourceExponent, upperRootTargetExponent, add_tsub_cancel_right,
-        Finsupp.coe_add, Finsupp.coe_tsub, Pi.add_apply, Pi.sub_apply, Finsupp.single_eq_of_ne hji,
+        FunLike.coe_add, Finsupp.coe_tsub, Pi.add_apply, Pi.sub_apply, Finsupp.single_eq_of_ne hji,
         tsub_zero, add_zero]
 
 theorem upperRootTarget_coefficient_eq_zero {m : ℕ}
@@ -5493,7 +5493,7 @@ theorem belowDiagonalMass_upperRootSource_lt {m : ℕ}
 @[simp] theorem upperRootTargetExponent_diagonal {m : ℕ}
     (d : Fin m × Fin m →₀ ℕ) (i j : Fin m) (hij : i < j) :
     upperRootTargetExponent d i j (i, i) = d (i, i) + 1 := by
-  simp only [upperRootTargetExponent, Finsupp.coe_add, Finsupp.coe_tsub, Pi.add_apply, Pi.sub_apply,
+  simp only [upperRootTargetExponent, FunLike.coe_add, Finsupp.coe_tsub, Pi.add_apply, Pi.sub_apply,
     ne_eq, Prod.mk.injEq, ne_of_lt hij, and_true, not_false_eq_true, Finsupp.single_eq_of_ne,
     tsub_zero, Finsupp.single_eq_same]
 
@@ -5501,7 +5501,7 @@ theorem upperRootTargetExponent_below_add_one {m : ℕ}
     (d : Fin m × Fin m →₀ ℕ) (i j : Fin m)
     (hij : i < j) (hpositive : 0 < d (j, i)) :
     upperRootTargetExponent d i j (j, i) + 1 = d (j, i) := by
-  simp only [upperRootTargetExponent, Finsupp.coe_add, Finsupp.coe_tsub, Pi.add_apply, Pi.sub_apply,
+  simp only [upperRootTargetExponent, FunLike.coe_add, Finsupp.coe_tsub, Pi.add_apply, Pi.sub_apply,
     Finsupp.single_eq_same, ne_eq, Prod.mk.injEq, ne_of_gt hij, and_true, not_false_eq_true,
     Finsupp.single_eq_of_ne, add_zero, Nat.sub_add_cancel hpositive]
 
@@ -5509,7 +5509,7 @@ theorem upperRootTargetExponent_earlierRow_of_ne {m : ℕ}
     (d : Fin m × Fin m →₀ ℕ) (i j k : Fin m)
     (hij : i < j) (hki : k ≠ i) :
     upperRootTargetExponent d i j (i, k) = d (i, k) := by
-  simp only [upperRootTargetExponent, Finsupp.coe_add, Finsupp.coe_tsub, Pi.add_apply, Pi.sub_apply,
+  simp only [upperRootTargetExponent, FunLike.coe_add, Finsupp.coe_tsub, Pi.add_apply, Pi.sub_apply,
     ne_eq, Prod.mk.injEq, ne_of_lt hij, hki, and_self, not_false_eq_true, Finsupp.single_eq_of_ne,
     tsub_zero, and_false, add_zero]
 
@@ -5625,7 +5625,7 @@ theorem eq_zero_of_upperRoots_of_massZero_coeff
           exact ih (belowDiagonalMass e) (by omega) e rfl
   apply MvPolynomial.ext
   intro d
-  simpa only [AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply] using
+  simpa only [AddMonoidAlgebra.coeff_zero, FunLike.coe_zero, Pi.zero_apply] using
     hcoeff (belowDiagonalMass d) d rfl
 
 theorem belowDiagonal_entry_eq_zero_of_mass_eq_zero {m : ℕ}

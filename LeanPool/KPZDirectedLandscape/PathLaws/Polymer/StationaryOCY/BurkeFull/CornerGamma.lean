@@ -242,7 +242,7 @@ theorem corner_gamma_stein_of_deps (hidentity : ∀ {β : PositiveReal} {n : ℕ
     let q₀ := fun M : PolyModel β n.val => expCorner β.val (rawMap p q (r + 1) (z₀ M))
     have heval M : q₀ M = C M.val x k s t ℓ a := vertex_eval M x k hk s t ℓ a
     have hz₀ : Measurable z₀ := Measurable.of_eval fun j =>
-      (measurable_Z_F (level j)).2.comp (measurable_subtype_coe.prodMk measurable_const)
+      (measurable_Z_F (level j)).2.comp (measurable_subtypeVal.prodMk measurable_const)
     have hQ ε : Measurable (qε ε) := (continuous_exp_corner β.val).measurable.comp
       ((rawMap p q (r + 1)).continuous.measurable.comp (measurable_smoothed_vector φ ε y level))
     have hq₀ : Measurable q₀ := (continuous_exp_corner β.val).measurable.comp
@@ -388,7 +388,7 @@ theorem corner_gamma_stein_of_deps (hidentity : ∀ {β : PositiveReal} {n : ℕ
         (hadd.trans ((congrArg (fun u => (∫ M, V M ∂ν) + u) hsub).trans hcancel))
     -- Return to the given model carrier after completing the bounded limit.
     have hiMap := hmap.symm ▸ hiP
-    have hemap := integral_map (μ := ν) measurable_subtype_coe.aemeasurable
+    have hemap := integral_map (μ := ν) measurable_subtypeVal.aemeasurable
       hiMap.aestronglyMeasurable
     rw [hmap] at hemap
     exact ⟨hiP, hemap.trans heν⟩

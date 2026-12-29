@@ -148,12 +148,12 @@ theorem ae_density_nonneg (hT : IsPositive T) {γ : formSpan n q} (hγ : γ ∈ 
     intro x
     obtain ⟨s, hs, hfin⟩ := hT.traceMeasureOn.finiteAt_nhds x
     refine ⟨s, hs, Measure.integrableOn_of_bounded (M := D) hfin.ne
-      ((hT.measurable_density γ).comp measurable_subtype_coe).aestronglyMeasurable
+      ((hT.measurable_density γ).comp measurable_subtypeVal).aestronglyMeasurable
       (Eventually.of_forall fun y => ?_)⟩
     rw [Real.norm_eq_abs]
     exact hD y
   have h := Pending.ae_nonneg_of_positiveDistribution_integral (hT.positiveDistribution hγ)
-    hT.traceMeasureOn ((hT.measurable_density γ).comp measurable_subtype_coe) hloc
+    hT.traceMeasureOn ((hT.measurable_density γ).comp measurable_subtypeVal) hloc
     fun φ => by rw [hT.apply_eq_integral_density, hT.integral_traceMeasure_eq]; rfl
   rw [show hT.traceMeasure = hT.traceMeasureOn.map Subtype.val from rfl,
     (IsPositive.measurableEmbedding_val (U := U)).ae_map_iff]

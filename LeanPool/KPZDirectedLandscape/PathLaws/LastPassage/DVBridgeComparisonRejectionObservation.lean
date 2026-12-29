@@ -78,7 +78,7 @@ theorem measurableSet_dvBridgeGood {k ℓ : ℕ} (t : ℝ) (ht : 0 < t) (hℓ : 
     (MeasurableSet.of_discrete (s := {a : Vertex (2 * k) ℓ → Vertex (2 * k) ℓ → Bool |
       ∀ v, (AiryBridgeRepresentationLaw.componentRows a v).card ≤ Nat.floor U})).preimage
         ((measurable_adjacency _).comp measurable_fst)
-  exact (hw.measurableSet.inter (hm.measurableSet.inter hc)).preimage measurable_subtype_coe
+  exact (hw.measurableSet.inter (hm.measurableSet.inter hc)).preimage measurable_subtypeVal
 
 /-- A cell of the observation graph inherits its component caps from the full
 mesh. This Lean derivation supplies the transfer needed for DV (63). -/
@@ -223,7 +223,7 @@ theorem dv_bridge_clearance_cell_failure {k ℓ : ℕ} (hk : 3 ≤ k) (t : ℝ) 
   let e := (AiryBridgeCellGluing.cellHomeomorph t ht ℓ hℓ r).symm
   let w : BridgePath T :=
     ⟨fun u => h.val.2 (e (dvSuffixCellTime t ℓ r u)).val,
-      h.val.2.continuous.comp (continuous_subtype_val.comp
+      h.val.2.continuous.comp (continuous_subtypeVal.comp
         (e.continuous.comp (dvSuffixCellTime t ℓ r).continuous))⟩
   let W := w + pinChord T (s 0) (s 1)
   let L : ℝ → ℝ := fun u => W (Set.projIcc 0 (T : ℝ) hT.le u)
@@ -569,7 +569,7 @@ theorem dv_bridge_good_exterior_probability : ∃ c d₀ : ℝ, 0 < c ∧ 0 < d�
     rw [mul_add, mul_add] at hbnd
     linarith only [hbnd, mul_nonneg hℓpos.le hnon, hcl, hch]
   have hsmeas := DVBridgeSpliceEvents.measurableSet_legalObservations k ℓ t ht hℓ (by omega)
-  have he := MeasurableEmbedding.subtype_coe hsmeas
+  have he := MeasurableEmbedding.subtypeVal hsmeas
   have hbad := (measurableSet_dvBridgeGood t ht hℓ (by omega : 0 < k) γ).compl
   change (μ.map H).comap Subtype.val _ ≤ _
   rw [he.comap_apply, Measure.map_apply (measurable_gridObservation k ℓ t)

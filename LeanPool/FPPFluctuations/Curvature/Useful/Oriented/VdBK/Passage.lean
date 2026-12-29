@@ -135,7 +135,7 @@ theorem le_timeConstant_of_measure_walkCost_le {P : Measure (Config 1)} [IsProba
   have hq : q < 1 := Real.exp_lt_one_iff.mpr (neg_lt_zero.mpr (mul_pos hD₀ hd))
   have hB (n : ℕ) : P (B n) ≤ ENNReal.ofReal (q ^ n) := by
     refine (h (n • z)).trans_eq (congrArg ENNReal.ofReal ?_)
-    rw [oriented_l1Dist_nsmul, ← Real.exp_nat_mul]
+    rw [oriented_l1Dist_nsmul, ← Real.exp_natCast_mul]
     change Real.exp (-(D₀ * (n * d))) = Real.exp (n * -(D₀ * d))
     congr 1
     ring

@@ -68,12 +68,12 @@ theorem measurable_white_density_joint {m : ℕ}
     (Paper.Noise.info Paper.Noise.white U) _ _ _ _
   intro x
   obtain ⟨χ, hχ, r, hr, hplateau⟩ := exists_local_unitBall_cutoff hU x.val x.property
-  refine ⟨Subtype.val ⁻¹' ball x.val r, isOpen_ball.preimage continuous_subtype_val,
+  refine ⟨Subtype.val ⁻¹' ball x.val r, isOpen_ball.preimage continuous_subtypeVal,
     mem_ball_self hr, (fun p => ρ (localizeWhite χ p.1) p.2.val), ?_, ?_⟩
   · have hmap : Measurable[(Paper.Noise.info Paper.Noise.white U).prod inferInstance]
         (fun p : WhiteNoiseConfig (Pt m) × {x : Pt m // closedBall x 1 ⊆ U} =>
           (localizeWhite χ p.1, p.2.val)) :=
-      (measurable_localizeWhite χ hχ).prodMap measurable_subtype_coe
+      (measurable_localizeWhite χ hχ).prodMap measurable_subtypeVal
     exact hρ.measurable.comp hmap
   · intro ν y hy
     exact white_density_localize_eq hρ χ ν y.val (hplateau y.val hy)

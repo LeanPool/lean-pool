@@ -116,7 +116,7 @@ theorem exists_dense_ordered_support_family_of_absolute_moment
   refine ⟨D, hD, ?_⟩
   intro h
   let f : SupportTilt g → ℝ := fun k => k.1.1
-  have hf : Continuous f := continuous_fst.comp continuous_subtype_val
+  have hf : Continuous f := continuous_fst.comp continuous_subtypeVal
   -- Nearby native supports witness the nonempty relative open slices.
   have hbelow : ∀ l : ℝ, l < f h → ∀ r : ℝ, 0 < r →
       ∃ y : SupportTilt g, dist y h < r ∧ l < f y ∧ f y < f h := by
@@ -182,8 +182,8 @@ theorem exists_dense_ordered_support_family_of_absolute_moment
     ⟨((supportTilt_coordinate_order g hhom (D (a n)) h).1 (haSide n)).1,
       ((supportTilt_coordinate_order g hhom h (D (b n))).1 (hbSide n)).1⟩
   exact ⟨a, b, haMono, hbAnti, fun n => ⟨haSide n, hbSide n⟩,
-    continuous_subtype_val.continuousAt.tendsto.comp haConv,
-    continuous_subtype_val.continuousAt.tendsto.comp hbConv,
+    continuous_subtypeVal.continuousAt.tendsto.comp haConv,
+    continuous_subtypeVal.continuousAt.tendsto.comp hbConv,
     haSecond, hbSecond, hsecondSides⟩
 
 end LPP.Busemann

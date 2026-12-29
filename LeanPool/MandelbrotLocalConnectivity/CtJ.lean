@@ -72,7 +72,7 @@ lemma lift_eqOn (hV : IsOpen V) (hd : DifferentiableOn ℂ φ V) (hi : ∀ z ∈
     intro v
     obtain ⟨O, h1, h2, h3, h4⟩ := imm_inj hV hd hi v.2
     exact
-      ⟨Subtype.val ⁻¹' O, h1.preimage continuous_subtype_val, h2, fun a ha b hb e =>
+      ⟨Subtype.val ⁻¹' O, h1.preimage continuous_subtypeVal, h2, fun a ha b hb e =>
         Subtype.ext (h4 ha hb e)⟩
   have hsep : IsSeparatedMap fun v : V => φ v := T2Space.isSeparatedMap _
   have h1 : f' = g' :=

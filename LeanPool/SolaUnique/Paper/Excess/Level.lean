@@ -242,7 +242,7 @@ theorem lem_level {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n �
     have hfi (σ : SignedMeasure X) : σ.Integrable (fun x : X => φ x) := by
       rw [VectorMeasure.Integrable, ← SignedMeasure.totalVariation_eq_variation]
       exact Integrable.mono' (integrable_const C)
-        (hφs.continuous.measurable.comp measurable_subtype_coe).aestronglyMeasurable
+        (hφs.continuous.measurable.comp measurable_subtypeVal).aestronglyMeasurable
         (ae_of_all _ fun x => by rw [Real.norm_eq_abs]; exact hC x)
     have hEq := hTestEnergy φ hφ
     rw [VectorMeasure.integral_sub_vectorMeasure (hfi _) (hfi _),

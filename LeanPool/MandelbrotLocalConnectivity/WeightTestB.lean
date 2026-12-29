@@ -46,7 +46,7 @@ lemma ACov.inj_near {V A B : Set ℂ} {G : ℂ → ℂ} {r : ℝ} (C : ACov V A 
   by
   obtain ⟨e, he, hq⟩ := C.cov.isLocalHomeomorph ⟨z, hz⟩
   refine
-    ⟨Subtype.val '' e.source, (isOpen_S r).isOpenMap_subtype_val _ e.open_source,
+    ⟨Subtype.val '' e.source, (isOpen_S r).isOpenMap_subtypeVal _ e.open_source,
       ⟨_, he, rfl⟩, ?_, ?_⟩
   · rintro _ ⟨x, -, rfl⟩; exact x.2
   · rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩ hxy

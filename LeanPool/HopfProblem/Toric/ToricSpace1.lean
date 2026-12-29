@@ -1952,7 +1952,7 @@ private theorem CuspQuotient.proper_action (C : ℂ → Matrix (Fin 2) (Fin 2) �
   constructor
   intro K L hK hL
   let K' : Set ToricSpace.Space := Subtype.val '' (K ∪ L)
-  have hK' : IsCompact K' := (hK.union hL).image continuous_subtype_val
+  have hK' : IsCompact K' := (hK.union hL).image continuous_subtypeVal
   have hKt : ∀ x ∈ K', ‖ToricSpace.time x‖ < ε := by
     rintro _ ⟨x, _, rfl⟩
     have hx : ToricSpace.time (x : ToricSpace.Space) ∈ Metric.ball 0 ε := x.2
@@ -2033,7 +2033,7 @@ private def
 
 private theorem CuspQuotient.projection_continuous (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ) :
     Continuous (projection C ε) :=
-  (ToricSpace.time_holomorphic.continuous.comp continuous_subtype_val).quotient_lift _
+  (ToricSpace.time_holomorphic.continuous.comp continuous_subtypeVal).quotient_lift _
 
 private theorem CuspQuotient.baseMap_continuous (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ) :
     Continuous (baseMap C ε) :=
@@ -2450,7 +2450,7 @@ private theorem CuspQuotient.mem_quotientRepresentatives (C : ℂ → Matrix (Fi
     (quotientRepresentatives_compact C ε hηε).isClosed.preimage (quotientMap_continuous C ε)
   let U : Set (ToricSpace.Tube (disc ε)) := {p | ‖ToricSpace.time (p : ToricSpace.Space)‖ < η}
   have hU : IsOpen U :=
-    isOpen_lt (ToricSpace.time_holomorphic.continuous.comp continuous_subtype_val).norm
+    isOpen_lt (ToricSpace.time_holomorphic.continuous.comp continuous_subtypeVal).norm
       continuous_const
   by_contra hn
   have hxU : x ∈ U := by simpa [U, hzero] using hη
@@ -2487,7 +2487,7 @@ private theorem CuspQuotient.baseMap_proper (C : ℂ → Matrix (Fin 2) (Fin 2) 
   intro K hK
   rcases K.eq_empty_or_nonempty with rfl | hne
   · simp
-  obtain ⟨t, ht, hmax⟩ := hK.exists_isMaxOn hne continuous_subtype_val.norm.continuousOn
+  obtain ⟨t, ht, hmax⟩ := hK.exists_isMaxOn hne continuous_subtypeVal.norm.continuousOn
   have htε : ‖(t : ℂ)‖ < ε := by
     have htball : (t : ℂ) ∈ Metric.ball 0 ε := t.2
     simpa only [Metric.mem_ball, dist_zero_right] using htball
@@ -2613,7 +2613,7 @@ private def
 
 private theorem CuspQuotient.centralLift_continuous (ε : ℝ) (hε : 0 < ε) (s : ToricFan.Triangle) :
     Continuous (centralLift ε hε s) :=
-  ((ToricSpace.inclusion_openEmbedding s).continuous.comp continuous_subtype_val).subtype_mk _
+  ((ToricSpace.inclusion_openEmbedding s).continuous.comp continuous_subtypeVal).subtype_mk _
 
 private def CuspQuotient.centralChartMap (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ) (hε : 0 < ε)
     (s : ToricFan.Triangle) : centralAffine → QuotientSpace C ε :=

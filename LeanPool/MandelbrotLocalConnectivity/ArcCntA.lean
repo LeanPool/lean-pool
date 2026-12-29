@@ -128,7 +128,7 @@ lemma pushes_cont [T2Space X] [Finite ι] :
       have hc : Continuous fun z : I × ℝ × ℝ => (z.2.1, pf z.1 z.2.2) :=
         (continuous_fst.comp continuous_snd).prodMk
           (pf_cont.comp
-            ((continuous_subtype_val.comp continuous_fst).prodMk
+            ((continuous_subtypeVal.comp continuous_fst).prodMk
               (continuous_snd.comp continuous_snd)))
       exact
         (E_contAt (F.R i) (z := (s, pf t r)) (hm t hr')).tendsto.comp
@@ -208,7 +208,7 @@ structure Inn (Y : Type) [TopologicalSpace Y] (Yo : Set Y) : Prop where
 theorem inn_cover {X : Type} [TopologicalSpace X] [T2Space X] (hX : Sf.Hyp X) {π : X → ℂ}
     (hπ : IsLocalHomeomorph π) {S : Set X} (hS : Surf S) {x₁ : X} {Z : Type} [TopologicalSpace Z]
     {p : Z → pathComponentIn S x₁} (hp : IsCoveringMap p) : Inn Z {z | (p z : X) ∈ interior S} := by
-  have hc : Continuous fun z => (p z : X) := continuous_subtype_val.comp hp.continuous
+  have hc : Continuous fun z => (p z : X) := continuous_subtypeVal.comp hp.continuous
   have hO : IsOpen {z | (p z : X) ∈ interior S} := isOpen_interior.preimage hc
   have hPS : pathComponentIn S x₁ ⊆ S := pathComponentIn_subset
   refine ⟨hO, ?_, fun K hK => ?_⟩
@@ -222,7 +222,7 @@ theorem inn_cover {X : Type} [TopologicalSpace X] [T2Space X] (hX : Sf.Hyp X) {�
       refine ⟨?_, pathComponentIn_subset hy⟩
       rw [← pathComponentIn_congr hx]; exact pathComponentIn_mono interior_subset hy
     let U : Set (pathComponentIn S x₁) := {y | (y : X) ∈ interior S}
-    have hU : IsOpen U := isOpen_interior.preimage continuous_subtype_val
+    have hU : IsOpen U := isOpen_interior.preimage continuous_subtypeVal
     have h2 : IsOpenEmbedding fun y : U => ((y : pathComponentIn S x₁) : X) := by
       refine ⟨IsEmbedding.subtypeVal.comp IsEmbedding.subtypeVal, ?_⟩
       convert h1
@@ -305,7 +305,7 @@ lemma Inn.pc [PathConnectedSpace Y] : PathConnectedSpace Yo :=
     exact ((j x).trans k).trans (j x').symm
 
 /-- the inclusion -/
-def inc (Yo : Set Y) : C(Yo, Y) := ⟨Subtype.val, continuous_subtype_val⟩
+def inc (Yo : Set Y) : C(Yo, Y) := ⟨Subtype.val, continuous_subtypeVal⟩
 
 /-- **The interior has the same fundamental group.** -/
 theorem Inn.bij (x : Yo) : Bijective (FundamentalGroup.map (inc Yo) x) :=

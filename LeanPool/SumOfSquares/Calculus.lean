@@ -192,8 +192,8 @@ theorem apply {B : System τ} {b : MvPolynomial τ ℝ} (h : DerivesEq B k Z b)
     have hdt := hdeg t ht
     rw [map_mul]
     refine ((hEq t.1 (cert.mem_eq t ht)).mul_left (aeval φ t.2)).mono ?_ ?_
-    · have h₁ := totalDegree_aeval_le t.2 fun i ↦ hφ i
-      have h₂ := totalDegree_aeval_le t.1 fun i ↦ hφ i
+    · have h₁ := totalDegree_aeval_le t.2 fun i _ ↦ hφ i
+      have h₂ := totalDegree_aeval_le t.1 fun i _ ↦ hφ i
       have h₃ : (t.2.totalDegree + t.1.totalDegree) * e ≤ k * e := Nat.mul_le_mul_right e hdt
       rw [add_mul] at h₃
       omega
@@ -388,7 +388,7 @@ theorem apply {B : System τ} {g : MvPolynomial τ ℝ} (h : Derives B k q Z g)
   have hn : ∀ p : MvPolynomial τ ℝ, coeffNorm1 (aeval φ p) ≤ coeffNorm1 p * L ^ p.totalDegree :=
     fun p ↦ coeffNorm1_aeval_le φ hL hφn p
   have hdg : ∀ p : MvPolynomial τ ℝ, (aeval φ p).totalDegree ≤ p.totalDegree * e :=
-    fun p ↦ totalDegree_aeval_le p fun i ↦ hφ i
+    fun p ↦ totalDegree_aeval_le p fun i _ ↦ hφ i
   -- One term `s ∏_{b ∈ S} b` at a time.
   have hpos : ∀ t ∈ cert.pos, Derives A (k * e + max q 1 * d) (q * q')
       (K * (coeffNorm1 t.2 * ∏ b ∈ t.1, coeffNorm1 b)) (aeval φ (t.2 * ∏ b ∈ t.1, b)) := by

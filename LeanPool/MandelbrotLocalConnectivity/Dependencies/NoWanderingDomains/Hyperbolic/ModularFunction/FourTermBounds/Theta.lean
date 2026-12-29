@@ -161,7 +161,7 @@ theorem jacobiTheta₂_half_sub_four_term_norm_le_of_im_ge_one {τ : ℂ} (hτ :
   refine (norm_add_le _ _).trans ?_
   -- ‖exp(20πi τ)‖ = r¹⁰ (where r = exp(-2π τ.im)).
   have h_norm_exp_20 : ‖Complex.exp (20 * Real.pi * Complex.I * τ)‖ = r^10 := by
-    rw [Complex.norm_exp, hr_def, ← Real.exp_nat_mul]
+    rw [Complex.norm_exp, hr_def, ← Real.exp_natCast_mul]
     congr 1
     have h_eq : (20 * Real.pi * Complex.I * τ : ℂ) =
         ((20 * Real.pi : ℝ) : ℂ) * (Complex.I * τ) := by push_cast; ring
@@ -181,9 +181,9 @@ theorem jacobiTheta₂_half_sub_four_term_norm_le_of_im_ge_one {τ : ℂ} (hτ :
     refine (norm_add_le _ _).trans ?_
     have h_bound_eq : r^10 * (r^5)^n = Real.exp ((10 + 5 * (n : ℝ)) * (-2 * Real.pi * τ.im)) := by
       have h_r10_eq : r^10 = Real.exp (10 * (-2 * Real.pi * τ.im)) := by
-        rw [hr_def, ← Real.exp_nat_mul]; push_cast; ring_nf
+        rw [hr_def, ← Real.exp_natCast_mul]; push_cast; ring_nf
       have h_r5_pow_eq : (r^5)^n = Real.exp ((5 * (n : ℝ)) * (-2 * Real.pi * τ.im)) := by
-        rw [hr_def, ← Real.exp_nat_mul, ← Real.exp_nat_mul]
+        rw [hr_def, ← Real.exp_natCast_mul, ← Real.exp_natCast_mul]
         congr 1; push_cast; ring
       rw [h_r10_eq, h_r5_pow_eq, ← Real.exp_add]
       congr 1; ring
@@ -245,7 +245,7 @@ theorem jacobiTheta₂_half_sub_four_term_norm_le_of_im_ge_one {τ : ℂ} (hτ :
       positivity
     linarith
   have hr10_eq : r^10 = Real.exp (-20 * Real.pi * τ.im) := by
-    rw [hr_def, ← Real.exp_nat_mul]; congr 1; push_cast; ring
+    rw [hr_def, ← Real.exp_natCast_mul]; congr 1; push_cast; ring
   calc r^10 + ‖∑' n : ℕ, (jacobiTheta₂_term (((n + 5) : ℕ) : ℤ) (τ/2) τ +
         jacobiTheta₂_term (-(((n + 5) : ℕ) : ℤ)) (τ/2) τ)‖
       ≤ r^10 + 2 * r^10 * (1 - r^5)⁻¹ := by linarith [h_step]
@@ -400,9 +400,9 @@ theorem theta3_sub_four_term_norm_le_of_im_ge_one {τ : ℂ} (hτ : 1 ≤ τ.im)
     have h_bound_eq : r^16 * (r^8)^n =
         Real.exp ((16 + 8 * (n : ℝ)) * (-Real.pi * τ.im)) := by
       have h_r16_eq : r^16 = Real.exp (16 * (-Real.pi * τ.im)) := by
-        rw [hr_def, ← Real.exp_nat_mul]; push_cast; ring_nf
+        rw [hr_def, ← Real.exp_natCast_mul]; push_cast; ring_nf
       have h_r8_pow_eq : (r^8)^n = Real.exp ((8 * (n : ℝ)) * (-Real.pi * τ.im)) := by
-        rw [hr_def, ← Real.exp_nat_mul, ← Real.exp_nat_mul]
+        rw [hr_def, ← Real.exp_natCast_mul, ← Real.exp_natCast_mul]
         congr 1; push_cast; ring
       rw [h_r16_eq, h_r8_pow_eq, ← Real.exp_add]
       congr 1; ring
@@ -434,7 +434,7 @@ theorem theta3_sub_four_term_norm_le_of_im_ge_one {τ : ℂ} (hτ : 1 ≤ τ.im)
       mul_le_mul_of_nonneg_left h_inv_le_2 hr16_pos.le
     linarith
   have hr16_eq : r^16 = Real.exp (-16 * Real.pi * τ.im) := by
-    rw [hr_def, ← Real.exp_nat_mul]; congr 1; ring
+    rw [hr_def, ← Real.exp_natCast_mul]; congr 1; ring
   calc (2 : ℝ) * ‖∑' n : ℕ,
         Complex.exp (Real.pi * Complex.I * (((n + 3 : ℕ) : ℂ) + 1)^2 * τ)‖
       ≤ 2 * (r^16 * (1 - r^8)⁻¹) := by

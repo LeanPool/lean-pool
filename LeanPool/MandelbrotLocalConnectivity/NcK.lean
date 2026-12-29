@@ -314,7 +314,7 @@ lemma lift_low {j : ZMod p} {β : ℝ → ℂ} (b1 : ContinuousOn β (Icc 0 1)) 
   have g1 : ContinuousOn g (Ioo 0 1) :=
     by
     rw [continuousOn_iff_continuous_domRestrict]
-    convert continuous_subtype_val.comp f1 using 1
+    convert continuous_subtypeVal.comp f1 using 1
     funext w; exact dite_eq_left w.2
   have g2 : ∀ v ∈ Ioo (0 : ℝ) 1, g v ∈ S (h j) ∧ P j (g v) = β v := fun v hv => by
     simp only [g, hv, dite_true];

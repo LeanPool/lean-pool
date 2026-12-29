@@ -168,7 +168,7 @@ theorem lastPassage_positive_smul {n : ℕ} (f : RowProfiles n) (xy : TimeInterv
   rcases xy with ⟨⟨a, b⟩, hab⟩
   have hprofile (i : Fin (n + 1)) (u : ℝ) :
       f i u = (c • f i) (0 + 1 * u) / c - 0 := by
-    simp only [ContinuousMap.smul_apply, smul_eq_mul, one_mul, zero_add, sub_zero]
+    simp only [smul_apply, smul_eq_mul, one_mul, zero_add, sub_zero]
     rw [mul_comm, mul_div_cancel_right₀ _ hc.ne']
   simpa only [one_mul, zero_add] using
     brownian_fixed_slab_lastPassage_affine (fun i => c • f i) f

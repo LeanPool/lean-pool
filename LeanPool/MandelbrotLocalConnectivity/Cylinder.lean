@@ -298,9 +298,10 @@ theorem lemma_3_6 {β : ℝ} (hβ : 1 < β) {lam : ℂ} (hlam : 1 < ‖lam‖) (
   refine cylinder_bound hb (by rw [hΛ]; exact Real.log_pos hlam) hd
     (fun s hs => by rw [← hconst s hs]; ring) fun s hs s' hs' m n h => ?_
   obtain ⟨k, hk⟩ := hEinj _ _ (him s hs) (him s' hs') n (by
-    rw [← hℓ s hs, ← hℓ s' hs', ← exp_sub, h, exp_add, exp_int_mul, exp_int_mul, exp_two_pi_mul_I,
+    rw [← hℓ s hs, ← hℓ s' hs', ← exp_sub, h, exp_add, exp_intCast_mul, exp_intCast_mul,
+        exp_two_pi_mul_I,
       one_zpow, one_mul, exp_log hlam0])
-  rw [← exp_sub, ← hexpb, ← exp_int_mul, exp_eq_exp_iff_exists_int] at hk
+  rw [← exp_sub, ← hexpb, ← exp_intCast_mul, exp_eq_exp_iff_exists_int] at hk
   obtain ⟨j, hj⟩ := hk
   refine ⟨k, ?_⟩
   -- the imaginary parts differ by less than `π`, so there is no extra `2πi`

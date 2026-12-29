@@ -300,7 +300,7 @@ theorem equispaced_drift_conditioned_prefix_test {n : ℕ} (T : ℝ≥0)
       ∀ t : ℝ≥0, StrictMono (fun i => x.1 i + w i t + ξ i * (t : ℝ))}
     let Q := (ProbabilityTheory.cond (DL.brownianRowLaw n) S).map
       (fun w i => brownianChamberPath T (x.1 i) (w i) +
-        ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtype_val⟩)
+        ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtypeVal⟩)
     Integrable f Q → Integrable f Q ∧
     IntegrableOn (fun p => f p * (Real.exp (∑ i : Fin n,
       (r * (i : ℝ) * (brownianChamberEndpoint T p i - x.1 i) -
@@ -311,7 +311,7 @@ theorem equispaced_drift_conditioned_prefix_test {n : ℕ} (T : ℝ≥0)
       (brownianChamberSurvival T) (brownianChamberPathsKernel n T x.1) ∧
     (∫ p, f p ∂((ProbabilityTheory.cond (DL.brownianRowLaw n) S).map
       (fun w i => brownianChamberPath T (x.1 i) (w i) +
-        ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtype_val⟩))) =
+        ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtypeVal⟩))) =
     ∫ p in brownianChamberSurvival T,
       f p * (Real.exp (∑ i : Fin n, (r * (i : ℝ) * (brownianChamberEndpoint T p i - x.1 i) -
         (r * (i : ℝ)) ^ 2 * (T : ℝ) / 2)) *
@@ -437,7 +437,7 @@ theorem tendsto_equispaced_drift_conditioned_prefix_test {n : ℕ} (T : ℝ≥0)
         ∀ t : ℝ≥0, StrictMono (fun i => x.1 i + w i t + ξ i * (t : ℝ))}
       Integrable f ((ProbabilityTheory.cond (DL.brownianRowLaw n) S).map
         (fun w i => brownianChamberPath T (x.1 i) (w i) +
-          ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtype_val⟩))) ∧
+          ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtypeVal⟩))) ∧
     Integrable f (brownianChamberDoobPathLaw T x) ∧
     Tendsto (fun r : ℝ =>
       let ξ : Fin n → ℝ := fun i => r * (i : ℝ)
@@ -445,7 +445,7 @@ theorem tendsto_equispaced_drift_conditioned_prefix_test {n : ℕ} (T : ℝ≥0)
         ∀ t : ℝ≥0, StrictMono (fun i => x.1 i + w i t + ξ i * (t : ℝ))}
       ∫ p, f p ∂((ProbabilityTheory.cond (DL.brownianRowLaw n) S).map
         (fun w i => brownianChamberPath T (x.1 i) (w i) +
-          ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtype_val⟩)))
+          ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtypeVal⟩)))
       (𝓝[>] 0) (𝓝 (∫ p, f p ∂brownianChamberDoobPathLaw T x)) := by
   -- The conditioned law and the Doob law are probability measures.
   have hi (r : ℝ) (hr : 0 < r) :
@@ -454,7 +454,7 @@ theorem tendsto_equispaced_drift_conditioned_prefix_test {n : ℕ} (T : ℝ≥0)
         ∀ t : ℝ≥0, StrictMono (fun i => x.1 i + w i t + ξ i * (t : ℝ))}
       Integrable f ((ProbabilityTheory.cond (DL.brownianRowLaw n) S).map
         (fun w i => brownianChamberPath T (x.1 i) (w i) +
-          ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtype_val⟩)) := by
+          ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtypeVal⟩)) := by
     let ξ : Fin n → ℝ := fun i => r * (i : ℝ)
     let S := {w : Fin n → C(ℝ≥0, ℝ) |
       ∀ t : ℝ≥0, StrictMono (fun i => x.1 i + w i t + ξ i * (t : ℝ))}
@@ -466,7 +466,7 @@ theorem tendsto_equispaced_drift_conditioned_prefix_test {n : ℕ} (T : ℝ≥0)
     exact BoundedContinuousFunction.integrable (μ := (ProbabilityTheory.cond (DL.brownianRowLaw n)
       S).map
       (fun w i => brownianChamberPath T (x.1 i) (w i) +
-        ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtype_val⟩)) f
+        ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtypeVal⟩)) f
   have hd : Integrable f (brownianChamberDoobPathLaw T x) := by
     let : IsProbabilityMeasure (brownianChamberDoobPathLaw T x) :=
       ⟨brownianChamberDoobPathLaw_mass T x⟩
@@ -564,7 +564,7 @@ theorem tendsto_equispaced_drift_conditioned_prefix {n : ℕ} (T : ℝ≥0)
         {w : Fin n → C(ℝ≥0, ℝ) | ∀ t : ℝ≥0,
           StrictMono (fun i => x.1 i + w i t + (r.1 * (i : ℝ)) * (t : ℝ))}).map
         (fun w i => brownianChamberPath T (x.1 i) (w i) +
-          ⟨fun u => (r.1 * (i : ℝ)) * u.1, continuous_const.mul continuous_subtype_val⟩), by
+          ⟨fun u => (r.1 * (i : ℝ)) * u.1, continuous_const.mul continuous_subtypeVal⟩), by
             have hp := cond_isProbabilityMeasure
               (equispaced_drift_survival_mass_ne_zero x.1 x.2 r.1 r.2)
             apply (Measure.isProbabilityMeasure_map_iff ?_).2 hp

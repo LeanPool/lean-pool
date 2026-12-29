@@ -6,7 +6,7 @@ Authors: Kaarel Kurik
 -- Adapted for Lean Pool from Kaarel Kurik’s upstream formalization.
 module
 
-public import TauCeti.Analysis.Complex.Conformal.Montel.Basic
+public import TauCeti.Analysis.Complex.HolomorphicFunctions.Montel.Basic
 public import TauCeti.Analysis.Complex.Conformal.Hurwitz
 public import TauCeti.Analysis.Complex.Conformal.SquareRoots
 public import TauCeti.Analysis.Convex.SimplyConnected

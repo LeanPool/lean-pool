@@ -86,7 +86,7 @@ private theorem powContact_marked_le {B C t r : ℝ}
   calc
     _ ≤ C * (2 * Real.exp t) ^ 6 * Real.exp ((6 / 5 : ℝ) * t) := by gcongr
     _ = (64 * C) * Real.exp (6 * t) * Real.exp ((6 / 5 : ℝ) * t) := by
-      rw [mul_pow, ← Real.exp_nat_mul]
+      rw [mul_pow, ← Real.exp_natCast_mul]
       norm_num
       ring
     _ ≤ Real.exp t * Real.exp (6 * t) * Real.exp ((6 / 5 : ℝ) * t) := by gcongr

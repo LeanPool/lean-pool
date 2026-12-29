@@ -293,15 +293,15 @@ private theorem hasDispersionPoint_t2_punctiform {X : Type*} [TopologicalSpace X
         have : z.val = pK := Subtype.ext hzp
         exact z.property (this ▸ hpU)
       have hconn : IsPreconnected ((fun z : F ↦ z.val.val) '' s) :=
-        hs.image _ (continuous_subtype_val.comp continuous_subtype_val).continuousOn
+        hs.image _ (continuous_subtypeVal.comp continuous_subtypeVal).continuousOn
       exact Subtype.ext (Subtype.ext (hp _ hsub hconn ⟨x, hx, rfl⟩ ⟨y, hy, rfl⟩))
     have hVF : V ⊆ F := Set.disjoint_left.1 hVU
     let qF : F := ⟨qK, hVF hqV⟩
     obtain ⟨C', hC'cl, hqC', hC'V⟩ := exists_clopen_of_closed_subset_open (X := F)
-      (isClosed_singleton (x := qF)) (hVo.preimage continuous_subtype_val)
+      (isClosed_singleton (x := qF)) (hVo.preimage continuous_subtypeVal)
       (singleton_subset_iff.2 hqV)
     let C : Set K := Subtype.val '' C'
-    have hCc : IsClosed C := (hC'cl.isClosed.isCompact.image continuous_subtype_val).isClosed
+    have hCc : IsClosed C := (hC'cl.isClosed.isCompact.image continuous_subtypeVal).isClosed
     have hCo : IsOpen C := by
       obtain ⟨G, hGo, hGpre⟩ := isOpen_induced_iff.1 hC'cl.isOpen
       have hCGV : C = G ∩ V := by
@@ -625,13 +625,13 @@ theorem irrationalCoordinatePlane_not_contractible :
   let i : C(Circle, IrrationalCoordinatePlane) :=
     { toFun := fun z ↦ ⟨(√3 * (z : ℂ).re, √3 * (z : ℂ).im), hmem z⟩
       continuous_toFun :=
-        ((continuous_const.mul (Complex.continuous_re.comp continuous_subtype_val)).prodMk
-          (continuous_const.mul (Complex.continuous_im.comp continuous_subtype_val))).subtype_mk
+        ((continuous_const.mul (Complex.continuous_re.comp continuous_subtypeVal)).prodMk
+          (continuous_const.mul (Complex.continuous_im.comp continuous_subtypeVal))).subtype_mk
             hmem }
   let toC : IrrationalCoordinatePlane → ℂ := fun p ↦ ⟨p.val.1, p.val.2⟩
   have htoC_cont : Continuous toC :=
-    (Complex.continuous_ofReal.comp (continuous_fst.comp continuous_subtype_val)).add
-      ((Complex.continuous_ofReal.comp (continuous_snd.comp continuous_subtype_val)).mul
+    (Complex.continuous_ofReal.comp (continuous_fst.comp continuous_subtypeVal)).add
+      ((Complex.continuous_ofReal.comp (continuous_snd.comp continuous_subtypeVal)).mul
         (continuous_const (y := Complex.I))) |>.congr fun p ↦ by
           apply Complex.ext <;> simp [toC]
   have htoC_ne : ∀ p : IrrationalCoordinatePlane, toC p ≠ 0 := by
@@ -684,14 +684,14 @@ private def irrationalCoordinatePlaneShift :
   left_inv p := Subtype.ext (Prod.ext (by ring) rfl)
   right_inv p := Subtype.ext (Prod.ext (by ring) rfl)
   continuous_toFun :=
-    (((continuous_fst.comp continuous_subtype_val).add continuous_const).prodMk
-      (continuous_snd.comp continuous_subtype_val)).subtype_mk fun p ↦ by
+    (((continuous_fst.comp continuous_subtypeVal).add continuous_const).prodMk
+      (continuous_snd.comp continuous_subtypeVal)).subtype_mk fun p ↦ by
         rcases p.property with h | h
         · exact Or.inl (by simpa using h.add_intCast 1)
         · exact Or.inr h
   continuous_invFun :=
-    (((continuous_fst.comp continuous_subtype_val).sub continuous_const).prodMk
-      (continuous_snd.comp continuous_subtype_val)).subtype_mk fun p ↦ by
+    (((continuous_fst.comp continuous_subtypeVal).sub continuous_const).prodMk
+      (continuous_snd.comp continuous_subtypeVal)).subtype_mk fun p ↦ by
         rcases p.property with h | h
         · exact Or.inl (by simpa [sub_eq_add_neg] using h.add_intCast (-1))
         · exact Or.inr h
@@ -779,8 +779,8 @@ theorem rationalTangentDisc_not_nowhereLocallyCompact :
     ⟨RationalTangentDisc.ofHalfPlane ⟨(0, 1), by norm_num⟩,
       RationalTangentDisc.ofHalfPlane_mem_upper ⟨(0, 1), by norm_num⟩⟩
   obtain ⟨K', hK'cmp, hK'nhds⟩ := exists_compact_mem_nhds p₀
-  refine ⟨p₀.val, Subtype.val '' K', ?_, hK'cmp.image continuous_subtype_val⟩
-  exact hupper_open.isOpenMap_subtype_val.image_mem_nhds hK'nhds
+  refine ⟨p₀.val, Subtype.val '' K', ?_, hK'cmp.image continuous_subtypeVal⟩
+  exact hupper_open.isOpenMap_subtypeVal.image_mem_nhds hK'nhds
 
 /-- The rational tangent disc topology is not locally compact. -/
 theorem rationalTangentDisc_not_locallyCompact : ¬LocallyCompactSpace RationalTangentDisc :=
@@ -815,13 +815,13 @@ theorem rationalTangentDisc_contractible : ContractibleSpace RationalTangentDisc
   let raw : unitInterval × RationalTangentDisc → ℝ × ℝ := fun x ↦
     ((1 - (x.1 : ℝ)) * x.2.val.toPlane.1, (1 - (x.1 : ℝ)) * x.2.val.toPlane.2 + (x.1 : ℝ))
   have hraw_cont : Continuous raw :=
-    ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul
+    ((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).mul
       (continuous_fst.comp (Niemytzki.continuous_toPlane.comp
         (RationalTangentDisc.continuous_val.comp continuous_snd)))).prodMk
-    (((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul
+    (((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).mul
       (continuous_snd.comp (Niemytzki.continuous_toPlane.comp
         (RationalTangentDisc.continuous_val.comp continuous_snd)))).add
-      (continuous_subtype_val.comp continuous_fst))
+      (continuous_subtypeVal.comp continuous_fst))
   have hraw_nonneg : ∀ x : unitInterval × RationalTangentDisc, 0 ≤ (raw x).2 := fun x ↦ by
     have ht0 : 0 ≤ (x.1 : ℝ) := unitInterval.nonneg x.1
     have ht1 : 0 ≤ 1 - (x.1 : ℝ) := sub_nonneg.2 (unitInterval.le_one x.1)
@@ -883,7 +883,7 @@ theorem rationalTangentDisc_contractible : ContractibleSpace RationalTangentDisc
       set δ : ℝ := min (1 / 2) (r / (2 * ((q : ℝ) ^ 2 + 1)))
       have hδ : 0 < δ := lt_min (by norm_num) (by positivity)
       let T : Set unitInterval := Subtype.val ⁻¹' Iio δ
-      have hT : T ∈ 𝓝 t := (isOpen_Iio.preimage continuous_subtype_val).mem_nhds (by
+      have hT : T ∈ 𝓝 t := (isOpen_Iio.preimage continuous_subtypeVal).mem_nhds (by
         change (t : ℝ) < δ; linarith)
       let S : Set RationalTangentDisc :=
         RationalTangentDisc.val ⁻¹' insert (Niemytzki.axisPt q) (Niemytzki.disc q (r / 4))
@@ -1191,9 +1191,9 @@ theorem rationalTangentDisc_countableDimensional :
           left_inv := fun x ↦ Subtype.ext (Subtype.ext rfl)
           right_inv := fun y ↦ Subtype.ext rfl
           continuous_toFun :=
-            (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
+            (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
           continuous_invFun :=
-            (continuous_subtype_val.subtype_mk hy_upper).subtype_mk hy_B }
+            (continuous_subtypeVal.subtype_mk hy_upper).subtype_mk hy_B }
       exact (Homeomorph.zeroDimensionalSpace_iff ek).1 inferInstance
 
 /-- The rational tangent disc topology is weakly infinite-dimensional. -/
@@ -1251,14 +1251,14 @@ private def hyperbolicRegionNeg : HyperbolicRegion ≃ₜ HyperbolicRegion where
   left_inv p := Subtype.ext (Prod.ext (neg_neg _) (neg_neg _))
   right_inv p := Subtype.ext (Prod.ext (neg_neg _) (neg_neg _))
   continuous_toFun :=
-    ((continuous_fst.comp continuous_subtype_val).neg.prodMk
-      (continuous_snd.comp continuous_subtype_val).neg).subtype_mk fun p ↦ by
+    ((continuous_fst.comp continuous_subtypeVal).neg.prodMk
+      (continuous_snd.comp continuous_subtypeVal).neg).subtype_mk fun p ↦ by
         have hp : 1 ≤ p.val.1 * p.val.2 := p.property
         change 1 ≤ (-p.val.1) * (-p.val.2)
         linarith
   continuous_invFun :=
-    ((continuous_fst.comp continuous_subtype_val).neg.prodMk
-      (continuous_snd.comp continuous_subtype_val).neg).subtype_mk fun p ↦ by
+    ((continuous_fst.comp continuous_subtypeVal).neg.prodMk
+      (continuous_snd.comp continuous_subtypeVal).neg).subtype_mk fun p ↦ by
         have hp : 1 ≤ p.val.1 * p.val.2 := p.property
         change 1 ≤ (-p.val.1) * (-p.val.2)
         linarith
@@ -1374,15 +1374,15 @@ private def dispersionDoubleFlip : DispersionDouble.Space ≃ₜ DispersionDoubl
   left_inv z := Subtype.ext (Prod.ext rfl (neg_neg _))
   right_inv z := Subtype.ext (Prod.ext rfl (neg_neg _))
   continuous_toFun :=
-    ((continuous_fst.comp continuous_subtype_val).prodMk
-      (continuous_snd.comp continuous_subtype_val).neg).subtype_mk fun z ↦ by
+    ((continuous_fst.comp continuous_subtypeVal).prodMk
+      (continuous_snd.comp continuous_subtypeVal).neg).subtype_mk fun z ↦ by
         dsimp only [Function.comp_apply, Pi.neg_apply]
         rcases z.property with h | h
         · exact Or.inr (by linarith)
         · exact Or.inl (by linarith)
   continuous_invFun :=
-    ((continuous_fst.comp continuous_subtype_val).prodMk
-      (continuous_snd.comp continuous_subtype_val).neg).subtype_mk fun z ↦ by
+    ((continuous_fst.comp continuous_subtypeVal).prodMk
+      (continuous_snd.comp continuous_subtypeVal).neg).subtype_mk fun z ↦ by
         dsimp only [Function.comp_apply, Pi.neg_apply]
         rcases z.property with h | h
         · exact Or.inr (by linarith)
@@ -1502,7 +1502,7 @@ theorem bucketHandle_not_homogeneous : ¬HomogeneousSpace BucketHandle.Space := 
     exact h.injective hwx ▸ hw)
   obtain ⟨n, hn⟩ := BucketHandle.exists_injOn_projection hKcmp hKconn hKne
   let π : BucketHandle.Space → ℝ := fun x ↦ (x.val n : ℝ)
-  have hπ_cont : Continuous π := continuous_subtype_val.comp
+  have hπ_cont : Continuous π := continuous_subtypeVal.comp
     (SequentialInverseLimit.projection (X := fun _ ↦ unitInterval) (fun _ ↦ BucketHandle.tent)
       n).continuous
   have hπ_inj : InjOn π K := fun x hx y hy hxy ↦ hn hx hy (Subtype.ext hxy)
@@ -1528,7 +1528,7 @@ theorem bucketHandle_not_homogeneous : ¬HomogeneousSpace BucketHandle.Space := 
     let fK : K → ℝ := fun x ↦ π x.val
     have _ : CompactSpace K := isCompact_iff_compactSpace.1 hKcmp
     have hfK_emb : Topology.IsEmbedding fK :=
-      ((hπ_cont.comp continuous_subtype_val).isClosedEmbedding
+      ((hπ_cont.comp continuous_subtypeVal).isClosedEmbedding
         (fun a b hab ↦ Subtype.ext (hπ_inj a.property b.property hab))).isEmbedding
     let S : Set K := {x : K | x.val ≠ z₀}
     have hfKS : fK '' S = π '' (K \ {z₀}) := by
@@ -1543,7 +1543,7 @@ theorem bucketHandle_not_homogeneous : ¬HomogeneousSpace BucketHandle.Space := 
       constructor
       · rintro ⟨w, hwS, rfl⟩; exact ⟨w.property, hwS⟩
       · rintro ⟨hxK, hxz⟩; exact ⟨⟨x, hxK⟩, hxz, rfl⟩
-    exact hSimg ▸ hSconn.image Subtype.val continuous_subtype_val.continuousOn
+    exact hSimg ▸ hSconn.image Subtype.val continuous_subtypeVal.continuousOn
   have hAdiff_conn : IsPreconnected (A \ {z₁}) := by
     have heq : h.symm '' (K \ {z₀}) = A \ {z₁} := by
       ext x
@@ -1573,9 +1573,9 @@ theorem bucketHandle_not_homogeneous : ¬HomogeneousSpace BucketHandle.Space := 
   have hI_conn : IsPreconnected ({BucketHandle.midpoint}ᶜ : Set unitInterval) :=
     (harc_emb.isInducing.isPreconnected_image).1 (himg_eq ▸ hAdiff_conn)
   have hU : IsOpen ({t : unitInterval | (t : ℝ) < 1 / 2}) :=
-    isOpen_lt continuous_subtype_val continuous_const
+    isOpen_lt continuous_subtypeVal continuous_const
   have hV : IsOpen ({t : unitInterval | 1 / 2 < (t : ℝ)}) :=
-    isOpen_lt continuous_const continuous_subtype_val
+    isOpen_lt continuous_const continuous_subtypeVal
   have hcov : ({BucketHandle.midpoint}ᶜ : Set unitInterval) ⊆
       {t : unitInterval | (t : ℝ) < 1 / 2} ∪ {t : unitInterval | 1 / 2 < (t : ℝ)} := by
     intro t ht

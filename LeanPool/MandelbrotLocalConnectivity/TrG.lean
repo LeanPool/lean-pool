@@ -270,9 +270,9 @@ theorem sides (P : Po n t t' r) (E : Ends n A B t t') (H : Tuned n t t' r τ) {M
       · exact (lt_or_gt_of_ne n2).resolve_left fun h2 => lt_asymm h.2 (hb.mono E hc h2)
   -- the statement is locally constant
   have hloc : ∀ x : M, x ≠ v → ∀ᶠ y in 𝓝 x, y ≠ v ∧ (D y ↔ D x) := fun x hxv => by
-    have g1 := continuous_subtype_val.continuousAt.eventually (side_near l1 l2 (cut_M v.2 l1 l2
+    have g1 := continuous_subtypeVal.continuousAt.eventually (side_near l1 l2 (cut_M v.2 l1 l2
         x.2 (hne hxv)))
-    have g2 := (continuous_subtype_val.comp H.cont).continuousAt.eventually (side_near l1' l2'
+    have g2 := (continuous_subtypeVal.comp H.cont).continuousAt.eventually (side_near l1' l2'
         (cut_M (τ v).2 l1' l2' (τ x).2 (hne' hxv)))
     filter_upwards [g1, g2, isOpen_ne.mem_nhds hxv] with y h1 h2 h3
     refine ⟨h3, ?_⟩

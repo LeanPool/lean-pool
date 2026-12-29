@@ -92,7 +92,7 @@ noncomputable def deltaCast {m n : Nat} (h : m = n) : Delta m → Delta n :=
     cofacePoint n k x (k.succAbove i) = x i := by
   unfold cofacePoint
   simp +decide only [FiniteSimplex.map_coe]
-  simp +decide only [FunOnFinite.linearMap, LinearMap.coe_comp, LinearEquiv.coe_coe,
+  simp +decide only [FunOnFinite.linearMap, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
     Function.comp_apply, Finsupp.lmapDomain_apply, Finsupp.linearEquivFunOnFinite_apply]
   simp +decide only [Finsupp.mapDomain, Finsupp.sum_apply, Finsupp.single_apply,
     Fin.succAbove_inj, Finsupp.sum_ite_eq', Finsupp.mem_support_iff,

@@ -381,7 +381,7 @@ variable (X)
 theorem bounded_cochainComplex : Germs.Bounded (cochainComplex X) :=
   ⟨-1, fun n hn a ha => ha.eq.symm.trans (cochainComplex.p_negative n (by omega) a)⟩
 
-def inc (p : C(E, B)) (y : B) : C(p ⁻¹' {y}, E) := ⟨Subtype.val,continuous_subtype_val⟩
+def inc (p : C(E, B)) (y : B) : C(p ⁻¹' {y}, E) := ⟨Subtype.val,continuous_subtypeVal⟩
 
 def ptMap := ContinuousMap.const X ()
 

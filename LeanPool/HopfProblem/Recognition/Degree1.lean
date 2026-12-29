@@ -199,7 +199,7 @@ private theorem
   obtain ⟨f, hf, hfa, hfb⟩ :=
     exists_smooth_curve_with_endpoint_germs a' b' ha' hb' (γ.cast hstart hend)
   refine
-    ⟨fun t => (f t : B), ((contMDiff_subtype_val (I := 𝓘(ℝ, B)) (U := S)).comp hf).contDiff,
+    ⟨fun t => (f t : B), ((contMDiff_subtypeVal (I := 𝓘(ℝ, B)) (U := S)).comp hf).contDiff,
       fun t => (f t).property, ?_, ?_⟩
   · filter_upwards [Iio_mem_nhds (show (0 : ℝ) < 1 / 8 by norm_num), heqa] with t ht hta
     change t < 1 / 8 at ht
@@ -249,7 +249,7 @@ private theorem
       change 0 < σ * (e.symm C).toLinearMap.det
       rw [← hd]
       exact C.property⟩
-  have hψ : Continuous ψ := (e.symm.continuous.comp continuous_subtype_val).subtype_mk _
+  have hψ : Continuous ψ := (e.symm.continuous.comp continuous_subtypeVal).subtype_mk _
   have hA : ψ A' = A := Subtype.ext (e.symm_apply_apply A)
   have hB : ψ B' = B := Subtype.ext (e.symm_apply_apply B)
   have h := (joined_determinantComponent A' B').map hψ
@@ -2515,7 +2515,7 @@ private theorem MorseCancel.joinedIn_sublevel_of_forward_limit {X : Type*} [Topo
   have hsegment : JoinedIn {y : X | f y ≤ a} x (F T x) := by
     let γ : Path x (F T x) :=
       { toFun := fun u => F ((u : ℝ) * T) x
-        continuous_toFun := F.continuous (continuous_subtype_val.mul_const T) continuous_const
+        continuous_toFun := F.continuous (continuous_subtypeVal.mul_const T) continuous_const
         source' := by simp
         target' := by simp }
     refine ⟨γ, fun u => ?_⟩
@@ -2546,7 +2546,7 @@ private theorem MorseCancel.joinedIn_open_forward_basin {X : Type*} [Topological
   have htail : JoinedIn B (F T x) p := (show JoinedIn B p (F T x) from hT).symm
   let γ : Path x (F T x) :=
     { toFun := fun u => F ((u : ℝ) * T) x
-      continuous_toFun := F.continuous (continuous_subtype_val.mul_const T) continuous_const
+      continuous_toFun := F.continuous (continuous_subtypeVal.mul_const T) continuous_const
       source' := by simp
       target' := by simp }
   have hsegment : JoinedIn B x (F T x) := by
@@ -2829,7 +2829,7 @@ private theorem AdaptedWindows.joinedIn_regular_level_of_endpoint_dimensions {E 
     rwa [he] at hi
   let ξ : Path x y :=
     { toFun := fun t => (Φ.symm (η t)).1.val
-      continuous_toFun := continuous_subtype_val.comp (continuous_fst.comp hcont)
+      continuous_toFun := continuous_subtypeVal.comp (continuous_fst.comp hcont)
       source' := by
         rw [η.source]
         exact congrArg (fun z : { w : M // f w = a } × ℝ => z.1.val) (hinverse xL)
@@ -3345,7 +3345,7 @@ private def
     where
   toFun u := ⟨c + r • u.val, h u⟩
   continuous_toFun :=
-    (continuous_const.add (continuous_const.smul continuous_subtype_val)).subtype_mk _
+    (continuous_const.add (continuous_const.smul continuous_subtypeVal)).subtype_mk _
 
 private theorem Degree.PassageHomology.puncturedSphereMap_homotopic_of_family {E : Type}
     [NormedAddCommGroup E] [NormedSpace ℝ E] (p : E) (c : C(unitInterval, E))
@@ -3360,7 +3360,7 @@ private theorem Degree.PassageHomology.puncturedSphereMap_homotopic_of_family {E
         continuous_toFun :=
           ((c.continuous.comp continuous_fst).add
                 ((r.continuous.comp continuous_fst).smul
-                  (continuous_subtype_val.comp continuous_snd))).subtype_mk
+                  (continuous_subtypeVal.comp continuous_snd))).subtype_mk
             _
         map_zero_left := ?_
         map_one_left := ?_ }⟩
@@ -3380,8 +3380,8 @@ private theorem Degree.PassageHomology.puncturedSphereMap_radius_homotopic {E : 
     (puncturedSphereMap p p r₀ h₀).Homotopic (puncturedSphereMap p p r₁ h₁) := by
   let r : C(unitInterval, ℝ) :=
     ⟨fun t => (1 - (t : ℝ)) * r₀ + (t : ℝ) * r₁,
-      ((continuous_const.sub continuous_subtype_val).mul continuous_const).add
-        (continuous_subtype_val.mul continuous_const)⟩
+      ((continuous_const.sub continuous_subtypeVal).mul continuous_const).add
+        (continuous_subtypeVal.mul continuous_const)⟩
   apply
     puncturedSphereMap_homotopic_of_family p (ContinuousMap.const _ p) r rfl rfl (by simp [r])
       (by simp [r]) _ h₀ h₁
@@ -3400,7 +3400,7 @@ private theorem Degree.PassageHomology.puncturedSphereMap_center_homotopic {E : 
     (puncturedSphereMap p c r h₀).Homotopic (puncturedSphereMap p p r h₁) := by
   let cpath : C(unitInterval, E) :=
     ⟨fun t => p + (1 - (t : ℝ)) • (c - p),
-      continuous_const.add ((continuous_const.sub continuous_subtype_val).smul continuous_const)⟩
+      continuous_const.add ((continuous_const.sub continuous_subtypeVal).smul continuous_const)⟩
   have hc0 : cpath 0 = c := by simp [cpath]
   have hc1 : cpath 1 = p := by simp [cpath]
   apply
@@ -3428,7 +3428,7 @@ private theorem Degree.PassageHomology.puncturedSphereMap_outside_nullhomotopic 
     simpa only [zero_smul, add_zero] using hcp
   let rpath : C(unitInterval, ℝ) :=
     ⟨fun t => (1 - (t : ℝ)) * r,
-      (continuous_const.sub continuous_subtype_val).mul continuous_const⟩
+      (continuous_const.sub continuous_subtypeVal).mul continuous_const⟩
   have H :=
     puncturedSphereMap_homotopic_of_family p (ContinuousMap.const _ c) rpath rfl rfl
       (by simp [rpath]) (by simp [rpath]) (h₀ := h) (h₁ := hzero)
@@ -3453,7 +3453,7 @@ private def Degree.PassageHomology.twoPunctureSphereMap {E : Type} [NormedAddCom
     where
   toFun u := ⟨c + r • u.val, hp u, hq u⟩
   continuous_toFun :=
-    (continuous_const.add (continuous_const.smul continuous_subtype_val)).subtype_mk _
+    (continuous_const.add (continuous_const.smul continuous_subtypeVal)).subtype_mk _
 
 private def
     Degree.PassageHomology.innerSphere {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (b : E)
@@ -3616,15 +3616,15 @@ private def Degree.PassageHomology.puncturedCylinderHomeomorph {E : Type} [Norme
       congrArg (fun w : ({0}ᶜ : Set E) => w.val)
         ((radialCylinderHomeomorph E).apply_symm_apply ⟨z.val, z.property.1⟩)
   continuous_toFun :=
-    (continuous_subtype_val.comp
-          ((radialCylinderHomeomorph E).continuous.comp continuous_subtype_val)).subtype_mk
+    (continuous_subtypeVal.comp
+          ((radialCylinderHomeomorph E).continuous.comp continuous_subtypeVal)).subtype_mk
       _
   continuous_invFun := by
     have hc :
       Continuous
         (fun z : twoPunctureSet 0 (cylinderPuncture τ u) =>
           (⟨z.val, z.property.1⟩ : ({0}ᶜ : Set E))) :=
-      continuous_subtype_val.subtype_mk _
+      continuous_subtypeVal.subtype_mk _
     exact ((radialCylinderHomeomorph E).symm.continuous.comp hc).subtype_mk _
 
 private def Degree.PassageHomology.cylinderSlice {E : Type} [NormedAddCommGroup E] (τ : ℝ)
@@ -3754,9 +3754,9 @@ private def Degree.PassageHomology.puncturedPassageTrace {E X : Type} [NormedAdd
   continuous_toFun := by
     have ht :
       Continuous (fun p : ({(τ, u)}ᶜ : Set (ℝ × Metric.sphere (0 : E) 1)) => clampTime p.val.1) :=
-      clampTime.continuous.comp (continuous_fst.comp continuous_subtype_val)
+      clampTime.continuous.comp (continuous_fst.comp continuous_subtypeVal)
     have hv : Continuous (fun p : ({(τ, u)}ᶜ : Set (ℝ × Metric.sphere (0 : E) 1)) => p.val.2) :=
-      continuous_snd.comp continuous_subtype_val
+      continuous_snd.comp continuous_subtypeVal
     exact (H.continuous.comp (ht.prodMk hv)).subtype_mk _
 
 private theorem Degree.PassageHomology.puncturedPassageTrace_on_interval {E X : Type}
@@ -3819,7 +3819,7 @@ private theorem MorseCancel.exists_embedded_native_open_arc_with_local_germs {G 
       rw [heqa.mfderiv_eq']
       exact hia
     rw [mfderiv_comp 0
-        ((contMDiff_subtype_val (I := J) (U := S) (n := ∞)).mdifferentiableAt (by simp))
+        ((contMDiff_subtypeVal (I := J) (U := S) (n := ∞)).mdifferentiableAt (by simp))
         (ha'.mdifferentiableAt (by simp))] at hi
     intro x y hxy
     exact hi (congrArg (mfderiv J J (Subtype.val : S → N) (a' 0)) hxy)
@@ -3828,7 +3828,7 @@ private theorem MorseCancel.exists_embedded_native_open_arc_with_local_germs {G 
       rw [heqb.mfderiv_eq']
       exact hib
     rw [mfderiv_comp 1
-        ((contMDiff_subtype_val (I := J) (U := S) (n := ∞)).mdifferentiableAt (by simp))
+        ((contMDiff_subtypeVal (I := J) (U := S) (n := ∞)).mdifferentiableAt (by simp))
         (hb'.mdifferentiableAt (by simp))] at hi
     intro x y hxy
     exact hi (congrArg (mfderiv J J (Subtype.val : S → N) (b' 1)) hxy)
@@ -4103,12 +4103,12 @@ private theorem
       continuous_iff_continuousAt.mpr
         (fun s =>
           (hα.continuousOn.continuousAt (isOpen_Ioo.mem_nhds s.property)).comp
-            continuous_subtype_val.continuousAt)⟩
+            continuous_subtypeVal.continuousAt)⟩
   have hq : ContMDiff 𝓘(ℝ, ℝ) J ∞ q := by
     intro s
     exact
       (hα.contMDiffAt (isOpen_Ioo.mem_nhds s.property)).comp s
-        (contMDiff_subtype_val (n := ∞)).contMDiffAt
+        (contMDiff_subtypeVal (n := ∞)).contMDiffAt
   let A : Set Q := {s | (s : ℝ) ∈ Set.Icc (-r) r}
   have hsub : Set.Icc (-r) r ⊆ Set.Ioo (-R) R := fun s hs =>
     ⟨by linarith [hs.1], by linarith [hs.2]⟩
@@ -4629,7 +4629,7 @@ private theorem Smale.NativeOpenSubmanifold.injective_mfderiv_subtype_val {E H M
   have hg : ContMDiffAt I I ∞ g (p : M) := by
     apply (ContMDiffAt.subtypeVal_comp_iff U g (p : M)).mp
     exact contMDiffAt_id.congr_of_eventuallyEq hval
-  have hv : ContMDiff I I ∞ (Subtype.val : U → M) := contMDiff_subtype_val
+  have hv : ContMDiff I I ∞ (Subtype.val : U → M) := contMDiff_subtypeVal
   have hleft : g ∘ (Subtype.val : U → M) = id := by
     funext x
     apply Subtype.ext
@@ -4660,7 +4660,7 @@ private theorem
   obtain ⟨b, hb, hb0, hb1, hemb, hbd, havoid⟩ :=
     exists_disjoint_embedded_return_arc S hr hrR hα hinj hderiv hplus hminus η hdim
   let β : ℝ → N := Subtype.val ∘ b
-  have hβ : ContMDiff 𝓘(ℝ, ℝ) J ∞ β := contMDiff_subtype_val.comp hb
+  have hβ : ContMDiff 𝓘(ℝ, ℝ) J ∞ β := contMDiff_subtypeVal.comp hb
   have hβi : Set.InjOn β (Set.Icc (0 : ℝ) 1) := by
     intro x hx y hy hxy
     have hbx : b x = b y := Subtype.ext hxy
@@ -4668,7 +4668,7 @@ private theorem
   have hβd : ∀ t ∈ Set.Icc (0 : ℝ) 1, Function.Injective (mfderiv 𝓘(ℝ, ℝ) J β t) := by
     intro t ht
     rw [show β = Subtype.val ∘ b from rfl,
-      mfderiv_comp t ((contMDiff_subtype_val (n := ∞)).mdifferentiableAt (by simp))
+      mfderiv_comp t ((contMDiff_subtypeVal (n := ∞)).mdifferentiableAt (by simp))
         (hb.mdifferentiableAt (by simp))]
     exact (Smale.NativeOpenSubmanifold.injective_mfderiv_subtype_val S (b t)).comp (hbd t ht)
   have h0 : β 0 = α r := by simpa only [zero_add] using hb0.eq_of_nhds
@@ -4841,12 +4841,12 @@ private theorem
     Degree.Handle.continuous_negative {N P : Type*} [NormedAddCommGroup N] [NormedSpace ℝ N]
     [NormedAddCommGroup P] : Continuous (negative (N := N) (P := P)) :=
   (continuous_denominator.inv₀ (fun z => (denominator_pos z).ne')).smul
-    (continuous_subtype_val.comp continuous_fst)
+    (continuous_subtypeVal.comp continuous_fst)
 
 private theorem Degree.Handle.continuous_positive {N P : Type*} [NormedAddCommGroup N]
     [NormedAddCommGroup P] [NormedSpace ℝ P] : Continuous (positive (N := N) (P := P)) := by
   have hv : Continuous (fun z : Space (N := N) (P := P) => (z.2 : P)) :=
-    continuous_subtype_val.comp continuous_snd
+    continuous_subtypeVal.comp continuous_snd
   apply continuous_iff_continuousAt.mpr
   intro z
   by_cases hz : (z.2 : P) = 0
@@ -4938,7 +4938,7 @@ private def Degree.DiskCylinder.toHandle {E : Type*} [NormedAddCommGroup E] :
             rw [Real.norm_of_nonneg p.1.property.1]
             exact p.1.property.2)⟩)
   continuous_toFun :=
-    continuous_snd.prodMk ((continuous_subtype_val.comp continuous_fst).subtype_mk _)
+    continuous_snd.prodMk ((continuous_subtypeVal.comp continuous_fst).subtype_mk _)
 
 private def Degree.DiskCylinder.retractedTime {E : Type*} [NormedAddCommGroup E]
     (p : (unitInterval) × Disk (E := E)) : (unitInterval) :=
@@ -4996,7 +4996,7 @@ private theorem
 private def Degree.DiskCylinder.boundaryToDisk {E : Type*} [NormedAddCommGroup E] :
     C(Sphere (E := E), Disk (E := E)) :=
   ⟨fun u => ⟨u.val, Metric.sphere_subset_closedBall u.property⟩,
-    continuous_subtype_val.subtype_mk _⟩
+    continuous_subtypeVal.subtype_mk _⟩
 
 private def Degree.DiskCylinder.bottomMap {E : Type*} [NormedAddCommGroup E] :
     C(Disk (E := E), bottomOrSide (E := E)) :=
@@ -5163,8 +5163,8 @@ private def Degree.DiskCone.radial {E : Type*} [NormedAddCommGroup E] [NormedSpa
             mem_sphere_zero_iff_norm.mp p.2.property, mul_one]
           exact p.1.property.2)⟩
   continuous_toFun :=
-    ((continuous_subtype_val.comp continuous_fst).smul
-          (continuous_subtype_val.comp continuous_snd)).subtype_mk
+    ((continuous_subtypeVal.comp continuous_fst).smul
+          (continuous_subtypeVal.comp continuous_snd)).subtype_mk
       _
 
 private theorem Degree.DiskCone.radial_norm {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -5294,9 +5294,9 @@ private def Degree.UnitSphereEquiv.map {E F : Type*} [NormedAddCommGroup E] [Nor
   continuous_toFun := by
     apply Continuous.subtype_mk
     exact
-      (((L.continuous.comp continuous_subtype_val).norm.inv₀
+      (((L.continuous.comp continuous_subtypeVal).norm.inv₀
             (fun u => norm_ne_zero_iff.mpr (image_ne_zero L u))).smul
-        (L.continuous.comp continuous_subtype_val))
+        (L.continuous.comp continuous_subtypeVal))
 
 private theorem
     Degree.UnitSphereEquiv.map_inverse {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -5466,7 +5466,7 @@ private theorem
         rw [show γ s = c - s from hs]
         exact hIU ⟨by linarith only [s.property.2], by linarith only [s.property.1]⟩
       have heq := local_affine_height_germ hγ hU hd hsU
-      filter_upwards [continuous_subtype_val.continuousAt heq] with r hr
+      filter_upwards [continuous_subtypeVal.continuousAt heq] with r hr
       apply propext
       constructor
       · intro _
@@ -5479,7 +5479,7 @@ private theorem
     · have hn : (s : ℝ) ∈ {r : ℝ | γ r = c - r}ᶜ := hs
       have hopen : IsOpen {r : ℝ | γ r = c - r}ᶜ :=
         (isClosed_eq hγ ((continuous_const (y := c)).sub continuous_id)).isOpen_compl
-      filter_upwards [continuous_subtype_val.continuousAt (hopen.mem_nhds hn)] with r hr
+      filter_upwards [continuous_subtypeVal.continuousAt (hopen.mem_nhds hn)] with r hr
       exact propext ⟨fun h => (hr h).elim, fun h => (hs h).elim⟩
   let s₀ : J := ⟨0, ⟨by linarith only [hc, hc.2], by linarith only [hc, hc.1]⟩⟩
   let s₁ : J := ⟨t, ⟨by linarith only [ht, ht.2], by linarith only [ht, ht.1]⟩⟩

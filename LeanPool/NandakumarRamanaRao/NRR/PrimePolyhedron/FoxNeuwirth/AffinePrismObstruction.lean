@@ -96,7 +96,7 @@ theorem continuous_globalValue
     Continuous F.globalValue := by
   exact continuous_pi fun i =>
     continuous_finsetSum _ fun c _ =>
-      ((continuous_apply c).comp continuous_subtype_val).mul continuous_const
+      ((continuous_apply c).comp continuous_subtypeVal).mul continuous_const
 
 /-- Fixed difference-coordinate representation of the zero-sum/deviation part. -/
 noncomputable def deviation

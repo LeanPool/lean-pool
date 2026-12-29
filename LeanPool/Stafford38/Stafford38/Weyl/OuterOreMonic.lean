@@ -149,7 +149,7 @@ theorem coeff_flattenPairSymbols_monomial (n a p a' p' : ℕ)
               Finsupp.single (.inl (0 : Fin (n + 1))) a) ≤
             pairExponent n a p m := by
         intro i
-        simp only [pairExponent, extendPhaseExponent, Finsupp.add_apply]
+        simp only [pairExponent, extendPhaseExponent, add_apply]
         omega
       rw [ite_eq_left hle]
       have hsub :
@@ -213,7 +213,7 @@ theorem coeff_flattenPairSymbols (n a p : ℕ)
       induction r using Polynomial.induction_on' with
       | add r₁ r₂ h₁ h₂ =>
           rw [map_add (Polynomial.monomial p') r₁ r₂]
-          simp only [map_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply,
+          simp only [map_add, AddMonoidAlgebra.coeff_add, add_apply,
             Polynomial.coeff_monomial]
           by_cases hp : p' = p
           · subst p'

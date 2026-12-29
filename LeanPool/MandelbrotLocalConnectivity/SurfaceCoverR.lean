@@ -93,7 +93,7 @@ lemma emb_q (a : Fin m) : MeasurableEmbedding fun ζ : Bx (X a) => q a ζ :=
 omit [PolishSpace Sg] [BorelSpace Sg] in
 lemma rr_meas (a : Fin m) : Measurable (rr X q g a) :=
   (Y.emb_q a).measurable_extend
-    ((((Y.sp_meas a).div (Y.dt_meas a)).ennreal_ofReal).comp measurable_subtype_coe)
+    ((((Y.sp_meas a).div (Y.dt_meas a)).ennreal_ofReal).comp measurable_subtypeVal)
     measurable_zero
 
 omit [PolishSpace Sg] in
@@ -346,10 +346,10 @@ lemma push_int {S : Set Sg} (hS : MeasurableSet S) (hi : InjOn (fun z => g (Y.vp
     hS.image_of_continuousOn_injOn Y.Gcont.continuousOn hi
   have := hS.standardBorel
   have hE : MeasurableEmbedding fun z : S => G z :=
-    (hGm.comp measurable_subtype_coe).measurableEmbedding (injOn_iff_injective.1 hi)
+    (hGm.comp measurable_subtypeVal).measurableEmbedding (injOn_iff_injective.1 hi)
   let ψ : ℂ → ℝ≥0∞ := extend (fun z : S => G z) (fun z => φ z) 0
   have hψ : Measurable ψ :=
-    hE.measurable_extend (hφ.comp measurable_subtype_coe) measurable_zero
+    hE.measurable_extend (hφ.comp measurable_subtypeVal) measurable_zero
   have hψ' : ∀ z ∈ S, ψ (G z) = φ z := fun z hz =>
     hE.injective.extend_apply (fun z : S => φ z) 0 ⟨z, hz⟩
   have h1 : (AS.restrict S).map G = volume.restrict (G '' S) :=

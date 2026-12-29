@@ -126,7 +126,7 @@ theorem corFill_measure_badChain_le_of_tileMark (F : Measure ℝ≥0) [IsProbabi
   apply ENNReal.ofReal_le_ofReal
   dsimp only [e]
   change _ ≤ 361 * Real.exp ((q : ℝ) * Real.log 36 - _)
-  rw [sub_eq_add_neg, Real.exp_add, Real.exp_nat_mul, Real.exp_log (by norm_num : (0 : ℝ) < 36)]
+  rw [sub_eq_add_neg, Real.exp_add, Real.exp_natCast_mul, Real.exp_log (by norm_num : (0 : ℝ) < 36)]
   rw [show (36 : ℝ) = 4 * 9 by norm_num, mul_pow]
   exact le_of_eq (by ring)
 

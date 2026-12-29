@@ -35,13 +35,13 @@ namespace PLaplace.Paper.lemSeparation
 @[expose] def closureTest {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (φ : C(↥(closure (Ω : Set (Fin n → ℝ))), ℝ)) : C(↥(P.carrier Ω), ℝ) :=
   φ.comp ⟨fun y => ⟨y, carrier_subset_closure P Ω y.2⟩,
-    continuous_subtype_val.subtype_mk _⟩
+    continuous_subtypeVal.subtype_mk _⟩
 
 private theorem pieceDistance_eq_at_min {n : ℕ} {S : Set (Fin n → ℝ)}
     {K : Set S} (hK : IsCompact K) (hKn : K.Nonempty) (x : Fin n → ℝ) :
     ∃ y ∈ K, pieceDistance K x = ENNReal.ofReal (len (x - (y : Fin n → ℝ))) := by
   obtain ⟨y, hy, hmin⟩ := hK.exists_isMinOn hKn
-    (A17_continuous_len_sub continuous_const continuous_subtype_val).continuousOn
+    (A17_continuous_len_sub continuous_const continuous_subtypeVal).continuousOn
   exact ⟨y, hy, le_antisymm (iInf₂_le y hy) (le_iInf₂ fun z hz =>
     ENNReal.ofReal_le_ofReal (isMinOn_iff.mp hmin z hz))⟩
 
@@ -75,7 +75,7 @@ private theorem compact_distance_le {n : ℕ} {S : Set (Fin n → ℝ)}
       rw [add_comm, add_sub_cancel_right]
       exact hz
   rw [hh]
-  exact ((hK.image continuous_subtype_val).prod hB).image (continuous_fst.add continuous_snd)
+  exact ((hK.image continuous_subtypeVal).prod hB).image (continuous_fst.add continuous_snd)
 
 private theorem open_distance_lt {n : ℕ} {S : Set (Fin n → ℝ)} (K : Set S) (a : ENNReal) :
     IsOpen {x | pieceDistance K x < a} := by
@@ -437,7 +437,7 @@ theorem diagonal {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n →
   choose θ hsmooth hcompact hθ hθone hθzero using
     fun i l => exists_smooth_cutoff (hK i) l
   let incl : X → Y := fun x => ⟨x, carrier_subset_closure P Ω x.2⟩
-  have hincl : Continuous incl := continuous_subtype_val.subtype_mk _
+  have hincl : Continuous incl := continuous_subtypeVal.subtype_mk _
   let : CompactSpace Y := isCompact_iff_compactSpace.mp
     (Metric.isCompact_of_isClosed_isBounded isClosed_closure hΩb.closure)
   have hposInt (i : Fin 4) (j : ℕ) : Integrable (fun x : X => pos i j x) m :=
@@ -445,7 +445,7 @@ theorem diagonal {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n →
   have hretInt (i : Fin 4) (l j : ℕ) :
       Integrable (fun x : X => θ i l x * pos i j x) m := by
     refine (hposInt i j).mono' (((hsmooth i l).continuous.measurable.comp
-      measurable_subtype_coe).aestronglyMeasurable.mul (hposInt i j).1) ?_
+      measurable_subtypeVal).aestronglyMeasurable.mul (hposInt i j).1) ?_
     exact Eventually.of_forall fun x => by
       rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg (hθ i l x).1 (le_max_right _ _))]
       exact mul_le_of_le_one_left (le_max_right _ _) (hθ i l x).2
@@ -458,7 +458,7 @@ theorem diagonal {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n →
     by_cases h : i = 0 ∨ i = 2 <;> simp [Jpart, jp, h]
   have hθInt (i : Fin 4) (l : ℕ) : Integrable (fun x : X => θ i l x) (Jpart i : Measure X) :=
     (integrable_const (1 : ℝ)).mono'
-      ((hsmooth i l).continuous.measurable.comp measurable_subtype_coe).aestronglyMeasurable
+      ((hsmooth i l).continuous.measurable.comp measurable_subtypeVal).aestronglyMeasurable
       (Eventually.of_forall fun x => by
         rw [Real.norm_eq_abs, abs_of_nonneg (hθ i l x).1]; exact (hθ i l x).2)
   let B (i : Fin 4) (l : ℕ) : FiniteMeasure X :=
@@ -478,10 +478,10 @@ theorem diagonal {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n →
   have hFixed (i : Fin 4) (l : ℕ) (φ : C(Y, ℝ)) :
       Tendsto (fun j => ∫ x, closureTest P Ω φ x ∂(A i l j : Measure X)) atTop
         (𝓝 (∫ x, closureTest P Ω φ x ∂(B i l : Measure X))) := by
-    let ψ : C(Y, ℝ) := φ * ⟨fun x => θ i l x, (hsmooth i l).continuous.comp continuous_subtype_val⟩
+    let ψ : C(Y, ℝ) := φ * ⟨fun x => θ i l x, (hsmooth i l).continuous.comp continuous_subtypeVal⟩
     simp_rw [hAint]
     rw [hBint]
-    simpa only [ψ, closureTest, ContinuousMap.comp_apply, ContinuousMap.mul_apply,
+    simpa only [ψ, closureTest, ContinuousMap.comp_apply, mul_apply,
       ContinuousMap.coe_mk, mul_assoc] using hweak i ψ
   have hLimit (i : Fin 4) (φ : C(Y, ℝ)) :
       Tendsto (fun l => ∫ x, closureTest P Ω φ x ∂(B i l : Measure X)) atTop
@@ -496,7 +496,7 @@ theorem diagonal {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n →
       (Eventually.of_forall fun x => φ.norm_coe_le_norm _)
     exact integral_mul_cutoff_limit (jp i) ψ hψI (fun l x => θ i l x)
       (fun l => ((hsmooth i l).continuous.measurable.comp
-        measurable_subtype_coe).aestronglyMeasurable)
+        measurable_subtypeVal).aestronglyMeasurable)
       (fun l x => hθ i l x) (hK i).isClosed.measurableSet
       (cutoff_tendsto (hK i) (θ i) (hθone i) (hθzero i))
   let push (ρ : FiniteMeasure X) : SignedMeasure Y :=

@@ -37,8 +37,8 @@ namespace PuncturedProduct
 /-- The subset of `w : PuncturedProduct x` satisfying `e*w.val.1>0 ∨ w.val.2 ≠ x`. -/
 abbrev Side (e : ℝ) := {w : PuncturedProduct x | e*w.val.1>0 ∨ w.val.2 ≠ x}
 theorem open_s [T2Space V] (e : ℝ) : IsOpen (Side x e) :=
- (isOpen_lt continuous_const (continuous_const.mul continuous_subtype_val.fst)).union
-   (isOpen_ne_fun continuous_subtype_val.snd continuous_const)
+ (isOpen_lt continuous_const (continuous_const.mul continuous_subtypeVal.fst)).union
+   (isOpen_ne_fun continuous_subtypeVal.snd continuous_const)
 lemma cover_interiors [T2Space V] : Set.univ ⊆ interior (Side x 1) ∪ interior (Side x (-1)) := by
  rw [(open_s x 1).interior_eq, (open_s x (-1)).interior_eq]; rintro y _
  by_cases p : y.val.2 = x
@@ -60,7 +60,7 @@ def mk' {e : ℝ} (a : ℝ) (y : V) (p : e * a > 0 ∨ y ≠ x) : Side x e :=
 variable (x)
 /-- The projection continuous map of type `C(Side x e, V)`. -/
 def projection (e : ℝ) : C(Side x e, V) :=
-    ⟨fun z => z.val.val.2, (continuous_subtype_val.comp continuous_subtype_val).snd⟩
+    ⟨fun z => z.val.val.2, (continuous_subtypeVal.comp continuous_subtypeVal).snd⟩
 variable {e : ℝ} (h : 0 < e * e)
 /-- The constant section continuous map of type `C(V, Side x e)`. -/
 def constantSection : C(V, Side x e) where

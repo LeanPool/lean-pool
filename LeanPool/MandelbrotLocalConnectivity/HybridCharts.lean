@@ -1795,9 +1795,9 @@ lemma link_disk {p : ℕ} {c b : ℂ} {V : Set ℂ} {φ : ℂ → ℂ} (hφ : Un
   have hLm : ∀ q, L q ∈ ball (0 : ℂ) 1 := fun q =>
     convex_ball (0 : ℂ) 1 (hm (hγ _)) (hm (hγ' _)) (sub_nonneg.2 q.1.2.2) q.1.2.1 (by ring)
   have hLc : Continuous L :=
-    ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).smul
+    ((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).smul
           ((hg hγ).comp continuous_snd)).add
-      ((continuous_subtype_val.comp continuous_fst).smul ((hg hγ').comp continuous_snd))
+      ((continuous_subtypeVal.comp continuous_fst).smul ((hg hγ').comp continuous_snd))
   have hFc : Continuous fun q => φ (L q) := hφ.diff.continuousOn.comp_continuous hLc hLm
   have hFV : ∀ q, φ (L q) ∈ V := fun q => by
     rw [← hφ.image]
@@ -1822,13 +1822,13 @@ lemma mv_cont (p : ℕ) (c₀ : ℂ) (γ : C(unitInterval, ℂ)) :
   by
   have h := (continuous_orbit p).comp (continuous_fst (X := ℂ) (Y := unitInterval))
   have h2 : Continuous fun q : ℂ × unitInterval => ((q.2 : ℝ) : ℂ) :=
-    Complex.continuous_ofReal.comp (continuous_subtype_val.comp continuous_snd)
+    Complex.continuous_ofReal.comp (continuous_subtypeVal.comp continuous_snd)
   exact ((map_continuous γ).comp continuous_snd).add (h2.mul (h.sub continuous_const))
 
 /-- The motion of a continuous path to another parameter. -/
 noncomputable def mvC (p : ℕ) (c₀ : ℂ) (γ : C(unitInterval, ℂ)) (c : ℂ) : C(unitInterval, ℂ) :=
   ⟨fun t => mv p c₀ γ c t, (map_continuous γ).add
-    ((Complex.continuous_ofReal.comp continuous_subtype_val).mul continuous_const)⟩
+    ((Complex.continuous_ofReal.comp continuous_subtypeVal).mul continuous_const)⟩
 
 lemma eventually_forall_I {P : ℂ → unitInterval → Prop} {c₀ : ℂ}
     (hP : IsOpen {q : ℂ × unitInterval | P q.1 q.2}) (h : ∀ t, P c₀ t) :
@@ -2781,7 +2781,7 @@ lemma montel {U Up : Set ℂ} (hU : IsOpen U) (hb : Bornology.IsBounded U) (h0 :
       fun_prop
     rw [dist_self, dist_self, mul_zero, add_zero] at h1
     filter_upwards [h1.eventually_lt_const hη,
-      continuous_subtype_val.continuousAt.eventually_mem (ball_mem_nhds (z : ℂ) hε)] with w
+      continuous_subtypeVal.continuousAt.eventually_mem (ball_mem_nhds (z : ℂ) hε)] with w
       h2 h3
     rintro ⟨_, n, rfl⟩
     change dist ((h n).1 z) ((h n).1 w) < η

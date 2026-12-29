@@ -30,7 +30,7 @@ lemma cov_away {X : Type} [TopologicalSpace X] {G : X → ℂ} {O : Set ℂ}
   have key : ∀ i : G ⁻¹' { w }, ∀ᶠ v : V in 𝓝 ⟨w, hwV⟩, (H.symm (v, i)).1 ∉ C := fun i =>
     by
     have h1 : Continuous fun v : V => (H.symm (v, i)).1 :=
-      continuous_subtype_val.comp (H.symm.continuous.comp (by fun_prop))
+      continuous_subtypeVal.comp (H.symm.continuous.comp (by fun_prop))
     refine
       h1.continuousAt.eventually_mem (hC.isOpen_compl.mem_nhds fun h2 => hwC ⟨_, h2, ?_⟩)
     have := hH (H.symm (⟨w, hwV⟩, i)); rw [H.apply_symm_apply] at this; exact this.symm
@@ -56,7 +56,7 @@ theorem Geo.gen (hP : PunctFact) {ι X Isl : Type} [TopologicalSpace X] [T2Space
     by
     refine hβ.isInducing.continuous_iff.2 ?_
     have : β ∘ f = fun y : Y.ile I => Y.G y := funext hf
-    rw [this]; exact Y.cont.comp continuous_subtype_val
+    rw [this]; exact Y.cont.comp continuous_subtypeVal
   have hoff : ∀ y, f y ∉ β ⁻¹' Y.CV := fun y h => Y.off y (by rw [← hf y]; exact h)
   have hO : IsOpen (β ⁻¹' Y.CV)ᶜ := (hCV.preimage hβ.continuous).isOpen_compl
   have hfib : ∀ w, f ⁻¹' { w } ⊆ Subtype.val ⁻¹' (Y.G ⁻¹' {β w}) :=
@@ -96,7 +96,7 @@ theorem Geo.gen (hP : PunctFact) {ι X Isl : Type} [TopologicalSpace X] [T2Space
       have h2 := cov_away Y.cov (w := β w) hw (hfin _) isClosed_closure h1
       have h3 :
         ∀ᶠ v : ↥(β ⁻¹' Y.CV)ᶜ in 𝓝 ⟨w, hw⟩, β v ∉ Y.G '' closure (Subtype.val '' C) :=
-        ((hβ.continuous.comp continuous_subtype_val).tendsto
+        ((hβ.continuous.comp continuous_subtypeVal).tendsto
               (⟨w, hw⟩ : ↥(β ⁻¹' Y.CV)ᶜ)).eventually
           h2
       filter_upwards [h3] with v hv

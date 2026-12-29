@@ -179,18 +179,15 @@ private theorem tube_excludes_detour (X : Setting.{u} 1) {M : ℝ} (hM : 0 ≤ M
 
 /-- Lemma `tube` of the pinned draft, lines 234–250, using the two estimates of
 Lemma `cells` as explicit inputs. -/
-theorem tube_of_trialScale_of_cells (m M : ℝ)
-    (hCell : cellEstimate.{u} m M) (hRect : rectangleEstimate.{u} m M) :
-    ∀ c₁ : ℝ, 0 < c₁ → c₁ ≤ 1 → ∃ C c₀ ε₀ L₀ : ℝ, 0 < c₀ ∧ 0 < ε₀ ∧
-    ∀ (X : Setting.{u} 1) (_ : X.IsNormalized) (_ : 0 < m)
-    (_ : ∀ ω x, m ≤ X.ρ ω x ∧ X.ρ ω x ≤ M) (L A : ℝ), L₀ ≤ L → TrialScale X L A → A ≤ ε₀ * L →
-    ∀ s : ℝ, c₁ * L ≤ s → s ≤ L → ∀ t₀ y₀ y₁ H : ℝ, |y₁ - y₀| ≤ s → 1 ≤ H →
-      X.P {ω | ∃ v ∈ vseg t₀ y₀ (trialW L A s), ∃ w ∈ vseg (t₀ + s) y₁ (trialW L A s),
-        ∃ γ : RectifiableCurve (Pt 1), IsOneOptimal (X.ρ ω) Set.univ v w γ ∧
-          ∃ t ∈ Set.Icc (0 : ℝ) 1, H * trialW L A s <
-            Metric.infDist (γ.toFun t) (line[ℝ, Strip.pt t₀ y₀, Strip.pt (t₀ + s) y₁] : Set (Pt 1))}
-            ≤
-      ENNReal.ofReal (C * Real.exp (-c₀ * H ^ 2)) := by
+theorem tube_of_trialScale_of_cells (m M : ℝ) (hCell : cellEstimate.{u} m M)
+    (hRect : rectangleEstimate.{u} m M) : ∀ c₁ : ℝ, 0 < c₁ → c₁ ≤ 1 → ∃ C c₀ ε₀ L₀ : ℝ, 0 < c₀ ∧ 0
+    < ε₀ ∧ ∀ (X : Setting.{u} 1) (_ : X.IsNormalized) (_ : 0 < m)
+    (_ : ∀ ω x, m ≤ X.ρ ω x ∧ X.ρ ω x ≤ M) (L A : ℝ), L₀ ≤ L → TrialScale X L A → A ≤ ε₀ * L → ∀ s
+    : ℝ, c₁ * L ≤ s → s ≤ L → ∀ t₀ y₀ y₁ H : ℝ, |y₁ - y₀| ≤ s → 1 ≤ H → X.P {ω | ∃ v ∈ vseg t₀ y₀
+    (trialW L A s), ∃ w ∈ vseg (t₀ + s) y₁ (trialW L A s), ∃ γ : RectifiableCurve (Pt 1),
+    IsOneOptimal (X.ρ ω) Set.univ v w γ ∧ ∃ t ∈ Set.Icc (0 : ℝ) 1, H * trialW L A s <
+    Metric.infDist (γ.toFun t) (line[ℝ, Strip.pt t₀ y₀, Strip.pt (t₀ + s) y₁] : Set (Pt 1))} ≤
+    ENNReal.ofReal (C * Real.exp (-c₀ * H ^ 2)) := by
   intro c₁ hc₁ hc₁'
   by_cases hm : 0 < m
   swap
@@ -224,9 +221,8 @@ theorem tube_of_trialScale_of_cells (m M : ℝ)
   have hLr : Lr ≤ L := (le_max_right Lc Lr).trans ((le_max_right _ _).trans hL)
   have hεc : A ≤ εc * L := hA.trans <|
     mul_le_mul_of_nonneg_right ((min_le_right _ _).trans (min_le_left _ _)) (zero_le_one.trans hT.1)
-  have hεr : A ≤ εr * L := hA.trans <|
-    mul_le_mul_of_nonneg_right ((min_le_right _ _).trans (min_le_right _ _)) (zero_le_one.trans
-    hT.1)
+  have hεr : A ≤ εr * L := hA.trans <| mul_le_mul_of_nonneg_right
+    ((min_le_right _ _).trans (min_le_right _ _)) (zero_le_one.trans hT.1)
   have hs₁ : 1 ≤ s := ((div_le_iff₀ hc₁).mp ((le_max_left _ _).trans hL)).trans
     (by simpa only [mul_comm L c₁] using hcs)
   have hs : 0 < s := zero_lt_one.trans_le hs₁
@@ -266,8 +262,7 @@ theorem tube_of_trialScale_of_cells (m M : ℝ)
   let er (i j : ℤ) (b : Bool) (ω : X.Ω) := cellDev X {endPt b} (box i j) ω
   have hI₀ : I false = vseg t₀ y₀ W := by simp [I, center, p]
   have hI₁ : I true = vseg (t₀ + s) y₁ W := by simp [I, center, q]
-  have hcp {v w : Pt 1} (hv : v ∈ I false) (hw : w ∈ I true) :
-      dist v w ≤ 3 * s := by
+  have hcp {v w : Pt 1} (hv : v ∈ I false) (hw : w ∈ I true) : dist v w ≤ 3 * s := by
     rw [hI₀] at hv
     rw [hI₁] at hw
     have hh := dist_triangle4 v p q w
@@ -279,17 +274,14 @@ theorem tube_of_trialScale_of_cells (m M : ℝ)
     simpa only [tube_pt_eta] using tube_cell_center_dist hz
   have hep (b : Bool) {z : Pt 1} (hz : z ∈ I b) :=
     tube_end_cell_dist hs hR hWsmall (hept b) (hend b hz)
-  have hrow (i j : ℤ) (b : Bool) (hij : Good i j) :=
-    tube_row_connector (r := r) (i := i) (j := j) g hs hW.le hWs hR hrs hr
-      (a := axis b) (by cases b <;> simp [axis]) hij.1 hij.2
-  have hMoment (a c : Pt 1) (J : Set (Pt 1)) (h₁ : s ≤ dist a c)
-      (h₂ : dist a c ≤ D * s) (hJ : IsRectBox J c)
-      (hdiam : ∀ z ∈ J, ∀ z' ∈ J, dist z z' ≤ dist a c / 128)
-      (hline : ∀ z ∈ J, infDist z (line[ℝ, a, c] : Set (Pt 1)) ≤ trialW L A (dist a c)) :=
-    hRect X hX hm hρ L A hLr hT hεr (dist a c) (hcs.trans h₁)
-      (h₂.trans (mul_le_mul_of_nonneg_left hsL hD₀.le)) a c {a} J rfl
-      (tube_singleton_isRectBox a) hJ
-      (fun z hz z' hz' => by
+  have hrow (i j : ℤ) (b : Bool) (hij : Good i j) := tube_row_connector (r := r) (i := i) (j := j)
+    g hs hW.le hWs hR hrs hr (a := axis b) (by cases b <;> simp [axis]) hij.1 hij.2
+  have hMoment (a c : Pt 1) (J : Set (Pt 1)) (h₁ : s ≤ dist a c) (h₂ : dist a c ≤ D * s)
+    (hJ : IsRectBox J c) (hdiam : ∀ z ∈ J, ∀ z' ∈ J, dist z z' ≤ dist a c / 128)
+    (hline : ∀ z ∈ J, infDist z (line[ℝ, a, c] : Set (Pt 1)) ≤ trialW L A (dist a c)) := hRect X
+    hX hm hρ L A hLr hT hεr (dist a c) (hcs.trans h₁)
+    (h₂.trans (mul_le_mul_of_nonneg_left hsL hD₀.le)) a c {a} J rfl (tube_singleton_isRectBox a)
+    hJ (fun z hz z' hz' => by
         rw [mem_singleton_iff.mp hz, mem_singleton_iff.mp hz', dist_self]
         exact div_nonneg dist_nonneg (by norm_num)) hdiam
       (fun z hz => by
@@ -298,8 +290,7 @@ theorem tube_of_trialScale_of_cells (m M : ℝ)
         exact (tube_infDist_first_le (a := a) (p := c) (z := a)).trans
           (by rw [dist_self]; exact hW.le.trans hwu))
       (by simpa only [one_mul] using hline)
-  have rectangle_tail :=
-    tube_rectangle_tail X hM hρM hL₀ hA₀ hs hD hQ₀ rfl rfl hlam hk hkD
+  have rectangle_tail := tube_rectangle_tail X hM hρM hL₀ hA₀ hs hD hQ₀ rfl rfl hlam hk hkD
       ((le_max_right _ _).trans (le_max_right _ _)) hC' hMoment
   have heTail (b : Bool) (t : ℝ) :
       X.P {ω | t ≤ ee b ω / Q} ≤ ENNReal.ofReal (C' * Real.exp (-k * t)) := by
@@ -362,14 +353,12 @@ theorem tube_of_trialScale_of_cells (m M : ℝ)
     have hij : Good i j := ⟨hix, hjy⟩
     have hindex : |(i : ℝ)| ≤ K * (|(j : ℝ)| + 1) := tube_grid_index_bound hs hix
     have hzJ : γ.toFun t ∈ box i j := ⟨z, hzbox, hz⟩
-    have hnu (a : Fin 3) : ω ∉ Upper a :=
-      fun ha => hn (Or.inl (mem_iUnion_of_mem a ha))
+    have hnu (a : Fin 3) : ω ∉ Upper a := fun ha => hn (Or.inl (mem_iUnion_of_mem a ha))
     have hnl (b : Bool) : ω ∉ Lower i j b := fun hb =>
       hn (Or.inr (mem_iUnion_of_mem i (mem_iUnion_of_mem j (mem_iUnion_of_mem b
         (mem_iUnion_of_mem hindex hb)))))
     have hc : ec ω < Q * (δ * H ^ 2) := by
-      have hh : ec ω / Q < δ * H ^ 2 :=
-        lt_of_not_ge fun h => hnu 0 (by simpa [Upper] using h)
+      have hh : ec ω / Q < δ * H ^ 2 := lt_of_not_ge fun h => hnu 0 (by simpa [Upper] using h)
       simpa only [mul_comm] using (div_lt_iff₀ hQ₀).mp hh
     have he (b : Bool) : ee b ω < Q * (δ * H ^ 2) := by
       have hh : ee b ω / Q < δ * H ^ 2 := by
@@ -381,13 +370,11 @@ theorem tube_of_trialScale_of_cells (m M : ℝ)
       have hh : er i j b ω / Q < δ * (H ^ 2 + (j : ℝ) ^ 2) - 5 :=
         lt_of_not_ge (fun h => hnl b ⟨hij, h⟩)
       simpa only [mul_comm] using (div_lt_iff₀ hQ₀).mp hh
-    exact tube_excludes_detour X hM hρM ω hs hR hD hW hWsmall hWQ hQ hH hrs
-      g hg₀ hg₁ hγ ht hz hzlon hHeight hzbox.2 (hend false hv) (hend true hw) hv hw hzJ
-      (fun _ hv _ hw => (hcp hv hw).trans (mul_le_mul_of_nonneg_right
-        (show 3 ≤ D by dsimp [D]; linarith) hs.le))
-      (fun _ hz => hep false hz) (fun _ hz => hep true hz)
-      (hrow i j false hij).2.2.2.2.2 (hrow i j true hij).2.2.2.2.2 hc
-      (fun b => by cases b <;> exact he _) hl
+    exact tube_excludes_detour X hM hρM ω hs hR hD hW hWsmall hWQ hQ hH hrs g hg₀ hg₁ hγ ht hz
+      hzlon hHeight hzbox.2 (hend false hv) (hend true hw) hv hw hzJ (fun _ hv _ hw =>
+      (hcp hv hw).trans (mul_le_mul_of_nonneg_right (show 3 ≤ D by dsimp [D]; linarith) hs.le))
+      (fun _ hz => hep false hz) (fun _ hz => hep true hz) (hrow i j false hij).2.2.2.2.2
+      (hrow i j true hij).2.2.2.2.2 hc (fun b => by cases b <;> exact he _) hl
   · exact tube_measure_cover X.P (zero_le_one.trans hC') hk hδ hK H Upper Lower hUpper hLower
 
 end FPPFluctuations.Tube

@@ -80,7 +80,7 @@ theorem right_ne_left : (right : SignedInterval) ≠ left :=
 
 /-- The coordinate projection is continuous (it is the subtype coercion). -/
 theorem continuous_coord : Continuous (coord : SignedInterval → ℝ) :=
-  continuous_subtype_val
+  continuous_subtypeVal
 
 /-- The whole signed interval is compact. -/
 theorem compact_univ : IsCompact (Set.univ : Set SignedInterval) :=

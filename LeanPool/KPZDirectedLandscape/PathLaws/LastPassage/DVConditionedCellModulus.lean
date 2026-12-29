@@ -119,7 +119,7 @@ theorem brownianChamber_unit_top_law (n : ℕ) :
     :=
     Measurable.of_eval fun i => (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i.rev)
   rw [Measure.map_map (measurable_pi_apply _) hm,
-    Measure.map_map (measurable_pi_apply _) measurable_subtype_coe] at h
+    Measure.map_map (measurable_pi_apply _) measurable_subtypeVal] at h
   -- The melon is the pushforward of independent Wiener rows.
   rw [brownianMelonLaw, ProbabilityMeasure.toMeasure_map] at h
   simp only [Function.comp_def, Fin.rev_last] at h
@@ -200,7 +200,7 @@ theorem brownianChamber_unit_top_upper_tail (n : ℕ) (x : ℝ) (hx : 0 ≤ x) :
   have he := congrArg (fun μ : Measure ℝ => μ.real S)
     (rectangle_bulk_unit_chamber_top_law n P hP hPi)
   have hc : Measurable (fun z : BrownianChamber (n + 1) => z.val (Fin.last n)) :=
-    (measurable_pi_apply _).comp measurable_subtype_coe
+    (measurable_pi_apply _).comp measurable_subtypeVal
   rw [measureReal_def, measureReal_def,
     Measure.map_apply (measurable_shortExitBulkValue ⟨n + 1, Nat.succ_pos n⟩ 0 1 zero_le) hS,
     Measure.map_apply hc hS] at he
@@ -369,7 +369,7 @@ private theorem unit_top_sum_map_tail (k l n : ℕ) (hk : k ≤ n) (hl : l ≤ n
   let : IsProbabilityMeasure (brownianChamberEntranceMeasure (l + 1) 1) :=
     brownianChamberEntranceMeasure_isProbabilityMeasure _ _ (by norm_num)
   have htop (j : ℕ) : Measurable (fun z : BrownianChamber (j + 1) => z.1 (Fin.last j)) :=
-    (measurable_pi_apply _).comp measurable_subtype_coe
+    (measurable_pi_apply _).comp measurable_subtypeVal
   have hm : Measurable (fun p : BrownianChamber (k + 1) × BrownianChamber (l + 1) =>
       A * p.1.1 (Fin.last k) + B * p.2.1 (Fin.last l)) :=
     (measurable_const.mul ((htop k).comp measurable_fst)).add
@@ -459,7 +459,7 @@ private theorem initial_comparator_map_tail (k n : ℕ) (hk : k ≤ n) (T : ℝ�
   have hmap : (C : Measure ℝ) = μ.map (fun z => B * z.1 (Fin.last k)) :=
     dvCoalescedBridge_signed_eval_map_all k T hT t upper
   have hm : Measurable (fun z : BrownianChamber (k + 1) => B * z.1 (Fin.last k)) :=
-    measurable_const.mul ((measurable_pi_apply _).comp measurable_subtype_coe)
+    measurable_const.mul ((measurable_pi_apply _).comp measurable_subtypeVal)
   rw [hmap, Measure.map_apply hm measurableSet_Ioi]
   -- The single bridge coefficient is bounded by the elapsed-time scale, including at the pins.
   have hB : B ≤ Real.sqrt t := by
@@ -547,7 +547,7 @@ theorem dv_varianceTwo_signed_increment_tail {n : ℕ} (T : ℝ≥0) (hT : (0 : 
       {X | a * Real.sqrt h < σ * (X r v - X r u - (y.1 r - x.1 r) * h / T)} =
       {X | (a / c) * Real.sqrt h < σ * (X r v - X r u - (y' r - x' r) * h / T)} := by
     ext X
-    simp only [mem_preimage, mem_ofPred_eq, ContinuousMap.smul_apply, smul_eq_mul]
+    simp only [mem_preimage, mem_ofPred_eq, smul_apply, smul_eq_mul]
     conv_rhs => rw [← mul_lt_mul_iff_right₀ hc]
     have hchord : c * ((y' r - x' r) * h / T) = (y.1 r - x.1 r) * h / T := by
       dsimp [x', y']

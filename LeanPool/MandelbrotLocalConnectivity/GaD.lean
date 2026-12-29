@@ -439,7 +439,7 @@ lemma square {γ γ' : ℝ → ℂ} (h1 : ContinuousOn γ (Icc 0 1)) (h2 : Conti
   by
   let P : ℝ → ℝ := fun s => (projIcc (0 : ℝ) 1 zero_le_one s : ℝ)
   have hP : ∀ s, P s ∈ Icc (0 : ℝ) 1 := fun s => (projIcc (0 : ℝ) 1 zero_le_one s).2
-  have cP : Continuous P := continuous_subtype_val.comp continuous_projIcc
+  have cP : Continuous P := continuous_subtypeVal.comp continuous_projIcc
   have eP : ∀ s ∈ Icc (0 : ℝ) 1, P s = s := fun s hs => by
     simp only [P]
     rw [projIcc_of_mem _ hs]

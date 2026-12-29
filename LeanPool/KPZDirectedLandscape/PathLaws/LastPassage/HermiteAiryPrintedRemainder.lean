@@ -154,7 +154,7 @@ theorem hermite_complementary_absolute_summable
   intro j
   have he : Real.exp (-(j : ℝ) * d) = q^j := by
     dsimp [q]
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     ring
   rw [abs_mul, abs_mul, abs_mul, abs_of_nonneg (Real.sqrt_nonneg _),
@@ -207,7 +207,7 @@ theorem hermite_complementary_tail_bound
     intro j
     have he : Real.exp (-((L+j : ℕ) : ℝ) * d) = q^L * q^j := by
       dsimp [q]
-      rw [← Real.exp_nat_mul, ← Real.exp_nat_mul, ← Real.exp_add]
+      rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul, ← Real.exp_add]
       congr 1
       push_cast
       ring
@@ -299,7 +299,7 @@ theorem hermite_complementary_log_cutoff_bound
     (mul_pos ha hh)
   -- Rewrite the geometric numerator as the exponential at the omitted index.
   have he : Real.exp (-(a * h))^L = Real.exp (-a * ((L : ℝ) * h)) := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     ring
   rw [hermite_complementary_rank_mesh_factor C n hnpos, he] at hb

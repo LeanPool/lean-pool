@@ -59,7 +59,7 @@ private theorem ncard_extremePoints_facet (h5 : finrank ℝ (vectorSpan ℝ P) =
     (extremePoints ℝ (F : Set E)).ncard = finrank ℝ (vectorSpan ℝ (F : Set E)) + 1 ∧
       finrank ℝ (vectorSpan ℝ (F : Set E)) = 4 := by
   have hFne : (F : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff]
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff]
     omega
   have hrk := Face.rank_eq_finrank_vectorSpan_add_one F hFne
   have := hs F (by rw [hF, h5])
@@ -81,7 +81,7 @@ a facet, which is a simplex. -/
 private theorem ncard_extremePoints_face_of_rank_le (hP : PolytopeSet P)
     (h5 : finrank ℝ (vectorSpan ℝ P) = 5) (hs : IsSimplicial P) (G : Face P) (hG : G.rank ≤ 5) :
     (extremePoints ℝ (G : Set E)).ncard = G.rank := by
-  have hPne : P.Nonempty := nonempty_iff_ne_empty.2 fun h0 ↦ by
+  have hPne : P.Nonempty := ne_empty_iff_nonempty.1 fun h0 ↦ by
     rw [h0, vectorSpan_empty, finrank_bot] at h5
     exact absurd h5 (by norm_num)
   let top : Face P := ⟨P, IsFaceOf.self hP.convex⟩

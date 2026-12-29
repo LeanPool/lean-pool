@@ -153,7 +153,7 @@ theorem exists_strips {T : Type} [TopologicalSpace T] [T2Space T] [SecondCountab
     have hC : ∀ c : C, C.domRestrict E c = ℓ c.1.1 c.1.2.1 := fun ⟨⟨i, x, y⟩, hy⟩ => by
       obtain rfl : y = 0 := hy
       exact hE0 i x
-    refine .of_continuous_injective_isClosedMap (hEl.continuous.comp continuous_subtype_val)
+    refine .of_continuous_injective_isClosedMap (hEl.continuous.comp continuous_subtypeVal)
         (fun c c' e => ?_) fun A hA => ?_
     · rw [hC, hC] at e
       obtain ⟨⟨i, x, y⟩, hy⟩ := c

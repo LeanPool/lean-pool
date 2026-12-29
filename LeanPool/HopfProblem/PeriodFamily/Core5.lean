@@ -129,11 +129,11 @@ private def PeriodFamily.Homology.familyFibreInclusion
 
 private def PeriodFamily.Homology.upperFamilyInclusion
     (D : PeriodFamily.Data ℂ SpecialPeriods.TriangleRegularPoint) : C(upperFamily D, D.Space) :=
-  ⟨Subtype.val, continuous_subtype_val⟩
+  ⟨Subtype.val, continuous_subtypeVal⟩
 
 private def PeriodFamily.Homology.lowerFamilyInclusion
     (D : PeriodFamily.Data ℂ SpecialPeriods.TriangleRegularPoint) : C(lowerFamily D, D.Space) :=
-  ⟨Subtype.val, continuous_subtype_val⟩
+  ⟨Subtype.val, continuous_subtypeVal⟩
 
 private def PeriodFamily.Homology.upperContractionToBasepoint :
     Path (PeriodTorusHigherHomology.CircleTopology.contractionPoint upperBase) upperBasePoint :=
@@ -2176,7 +2176,7 @@ private def PeriodFamily.Boundary.realCurveLoop (c : C(ℝ, SpecialPeriods.Trian
     (hperiod : ∀ t : ℝ, c (t + 1) = c t) : Path (c 0) (c 0)
     where
   toFun t := c t
-  continuous_toFun := c.continuous.comp continuous_subtype_val
+  continuous_toFun := c.continuous.comp continuous_subtypeVal
   source' := rfl
   target' := by
     change c (1 : ℝ) = c 0
@@ -2488,11 +2488,11 @@ private def PeriodFamily.Boundary.Cusp.planeInverse :
   left_inv z := Subtype.ext (inv_inv (z : ℂ))
   right_inv z := Subtype.ext (inv_inv (z : ℂ))
   continuous_toFun :=
-    (continuous_subtype_val.inv₀
+    (continuous_subtypeVal.inv₀
           (fun z : SpecialPeriods.Triangle.TwicePuncturedPlane => z.property.1)).subtype_mk
       _
   continuous_invFun :=
-    (continuous_subtype_val.inv₀
+    (continuous_subtypeVal.inv₀
           (fun z : SpecialPeriods.Triangle.TwicePuncturedPlane => z.property.1)).subtype_mk
       _
 
@@ -2692,10 +2692,10 @@ private def PeriodFamily.BoundaryLoopSquares.loopIntervalHomeomorph : unitInterv
   left_inv _ := rfl
   right_inv _ := rfl
   continuous_toFun :=
-    continuous_subtype_val.subtype_mk
+    continuous_subtypeVal.subtype_mk
       (fun t => by simpa only [LoopInterval, unitInterval, zero_add] using t.property)
   continuous_invFun :=
-    continuous_subtype_val.subtype_mk
+    continuous_subtypeVal.subtype_mk
       (fun t => by simpa only [LoopInterval, unitInterval, zero_add] using t.property)
 
 private def PeriodFamily.BoundaryLoopSquares.loopQuotientMap (t : unitInterval) : LoopQuotient :=
@@ -3101,8 +3101,8 @@ private def PeriodFamily.Boundary.Cusp.heightSegment
                   ThreefoldOverlapMappingTorus.Cusp.specialData.radius)))
           a.property b.property (sub_nonneg.mpr s.property.2) s.property.1
           (sub_add_cancel 1 (s : ℝ))⟩,
-    (((continuous_const.sub continuous_subtype_val).mul continuous_const).add
-          (continuous_subtype_val.mul continuous_const)).subtype_mk
+    (((continuous_const.sub continuous_subtypeVal).mul continuous_const).add
+          (continuous_subtypeVal.mul continuous_const)).subtype_mk
       _⟩
 
 attribute [local instance] SpecialPeriods.triangleTorusAction
@@ -3624,7 +3624,7 @@ private theorem PeriodFamily.Boundary.Cusp.outerLift_interval_unique_mo1973_2668
   exact
     congrFun
       (SpecialPeriods.triangleRegularProject_covering.isCoveringMap.eq_of_comp_eq
-        (outerClockwiseLift.continuous.comp continuous_subtype_val) s.continuous
+        (outerClockwiseLift.continuous.comp continuous_subtypeVal) s.continuous
         (by
           funext u
           exact (outerClockwiseLift_projection u).trans (hs u).symm)
@@ -3642,7 +3642,7 @@ private theorem PeriodFamily.Boundary.Cusp.outerClockwiseLift_lower_initial (t :
       ⟨outerClockwiseRegularCurve s,
         outerClockwiseRegularCurve_mem_lower_piece s s.property.1 (by linarith [s.property.2])
           (Or.inl s.property.2)⟩,
-      (outerClockwiseRegularCurve.continuous.comp continuous_subtype_val).subtype_mk _⟩
+      (outerClockwiseRegularCurve.continuous.comp continuous_subtypeVal).subtype_mk _⟩
   apply
     outerLift_interval_unique_mo1973_26683
       ((PeriodFamily.Homology.lowerLift PeriodFamily.Homology.normalizedSlitBaseLift).comp q)
@@ -3690,7 +3690,7 @@ private theorem PeriodFamily.Boundary.Cusp.outerClockwiseLift_upper_middle (t : 
     ⟨fun s =>
       ⟨outerClockwiseRegularCurve s,
         outerClockwiseRegularCurve_mem_upper_piece s s.property.1 s.property.2⟩,
-      (outerClockwiseRegularCurve.continuous.comp continuous_subtype_val).subtype_mk _⟩
+      (outerClockwiseRegularCurve.continuous.comp continuous_subtypeVal).subtype_mk _⟩
   let s : C(Set.Icc (1 / 4 : ℝ) (3 / 4), SpecialPeriods.TriangleRegularPoint) :=
     ⟨fun u =>
       SpecialPeriods.triangleGenerator₁ •
@@ -3746,7 +3746,7 @@ private theorem PeriodFamily.Boundary.Cusp.outerClockwiseLift_lower_final (t : �
       ⟨outerClockwiseRegularCurve s,
         outerClockwiseRegularCurve_mem_lower_piece s (by linarith [s.property.1]) s.property.2
           (Or.inr s.property.1)⟩,
-      (outerClockwiseRegularCurve.continuous.comp continuous_subtype_val).subtype_mk _⟩
+      (outerClockwiseRegularCurve.continuous.comp continuous_subtypeVal).subtype_mk _⟩
   let s : C(Set.Icc (3 / 4 : ℝ) 1, SpecialPeriods.TriangleRegularPoint) :=
     ⟨fun u =>
       (SpecialPeriods.triangleGenerator₁ * SpecialPeriods.triangleGenerator₂) •
@@ -4077,25 +4077,25 @@ private def PeriodFamily.Boundary.RefinedWang.upperParam_mo1973_26735 {X : Type}
 private theorem PeriodFamily.Boundary.RefinedWang.lowerParam_continuous_mo1973_26736 {X : Type}
     [TopologicalSpace X] (φ : X ≃ₜ X) : Continuous (lowerParam_mo1973_26734 φ) :=
   ((MappingTorus.mk_continuous φ).comp
-        ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)).subtype_mk
+        ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd)).subtype_mk
     _
 
 private theorem PeriodFamily.Boundary.RefinedWang.upperParam_continuous_mo1973_26737 {X : Type}
     [TopologicalSpace X] (φ : X ≃ₜ X) : Continuous (upperParam_mo1973_26735 φ) :=
   ((MappingTorus.mk_continuous φ).comp
-        ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)).subtype_mk
+        ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd)).subtype_mk
     _
 
 private theorem PeriodFamily.Boundary.RefinedWang.lowerParam_open_mo1973_26738 {X : Type}
     [TopologicalSpace X] (φ : X ≃ₜ X) : IsOpenMap (lowerParam_mo1973_26734 φ) :=
   ((MappingTorus.mk_open φ).comp
-        (isOpen_Ioo.isOpenMap_subtype_val.prodMap IsOpenMap.id)).subtype_mk
+        (isOpen_Ioo.isOpenMap_subtypeVal.prodMap IsOpenMap.id)).subtype_mk
     _
 
 private theorem PeriodFamily.Boundary.RefinedWang.upperParam_open_mo1973_26739 {X : Type}
     [TopologicalSpace X] (φ : X ≃ₜ X) : IsOpenMap (upperParam_mo1973_26735 φ) :=
   ((MappingTorus.mk_open φ).comp
-        (isOpen_Ioo.isOpenMap_subtype_val.prodMap IsOpenMap.id)).subtype_mk
+        (isOpen_Ioo.isOpenMap_subtypeVal.prodMap IsOpenMap.id)).subtype_mk
     _
 
 private theorem PeriodFamily.Boundary.RefinedWang.lowerParam_inclusion_mo1973_26740 {X : Type}
@@ -5547,7 +5547,7 @@ private theorem PeriodFamily.Boundary.chosenAttachingPeriodicLift_unit (j : Elli
   exact
     congr_fun
       (SpecialPeriods.triangleRegularProject_covering.isCoveringMap.eq_of_comp_eq
-        ((chosenAttachingPeriodicLift j).continuous.comp continuous_subtype_val)
+        ((chosenAttachingPeriodicLift j).continuous.comp continuous_subtypeVal)
         (chosenNativeLift j).continuous he 0 (chosenAttachingPeriodicLift_zero j))
       t
 

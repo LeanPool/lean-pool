@@ -167,7 +167,7 @@ private theorem antipode_ne_self (hc : CentralAt 0 P) {k : ℕ} (hk1 : 1 ≤ k)
     antipode hc G ≠ G := by
   intro h
   have hG : (G.1 : Set E).Nonempty :=
-    nonempty_iff_ne_empty.2 fun h0 ↦ by
+    ne_empty_iff_nonempty.1 fun h0 ↦ by
       have := (Face.rank_eq_zero_iff G.1).2 h0
       omega
   refine hc.neg_ne_self G.1.isFaceOf hG (fun hGP ↦ ?_) (congrArg (fun K ↦ (K.1 : Set E)) h)
@@ -254,7 +254,7 @@ private theorem finsum_charge_facets_nonneg {X : Set E} (hX : PolytopeSet X) :
   refine finsum_nonneg fun G ↦ (G.1.isFaceOf.polytopeSet hX).charge_nonneg_of_finrank_eq_four ?_
   have hG5 := G.2
   have hG : (G.1 : Set E).Nonempty :=
-    nonempty_iff_ne_empty.2 fun h0 ↦ by
+    ne_empty_iff_nonempty.1 fun h0 ↦ by
       have := (Face.rank_eq_zero_iff G.1).2 h0
       omega
   have := Face.rank_eq_finrank_vectorSpan_add_one G.1 hG

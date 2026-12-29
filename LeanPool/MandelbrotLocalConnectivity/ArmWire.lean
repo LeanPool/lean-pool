@@ -2477,7 +2477,7 @@ lemma root_near {z : ℂ} (hz : z ≠ 0) {N : ℕ} (hN : 0 < N) :
       (continuousAt_id.div_const _).clog (by simp [div_self h0])
     exact continuousAt_const.mul (continuous_exp.continuousAt.comp (h1.div_const _))
   · simp only
-    rw [mul_pow, ← Complex.exp_nat_mul, mul_div_cancel₀ _ hN0, exp_log (div_ne_zero hζ h0),
+    rw [mul_pow, ← Complex.exp_natCast_mul, mul_div_cancel₀ _ hN0, exp_log (div_ne_zero hζ h0),
       mul_div_cancel₀ _ h0]
 
 /--
@@ -2582,9 +2582,9 @@ theorem sub_closure_Pl {C p : ℝ} {G : ArmLoop.Rays C p} {a b : ℝ} (hc : G.Co
   -- connectedness
   have := isPreconnected_iff_preconnectedSpace.1 hK
   have hclopen : IsClopen {x : K | (x : ℂ) ∈ closure (G.Pl a b l)} := by
-    refine ⟨isClosed_closure.preimage continuous_subtype_val, isOpen_iff_mem_nhds.2 fun x hx => ?_⟩
+    refine ⟨isClosed_closure.preimage continuous_subtypeVal, isOpen_iff_mem_nhds.2 fun x hx => ?_⟩
     have h1 := key x x.2 hx
-    rwa [nhdsWithin_eq_map_subtype_coe x.2, eventually_map] at h1
+    rwa [nhdsWithin_eq_map_subtypeVal x.2, eventually_map] at h1
   have huniv := hclopen.eq_univ ⟨⟨G.w 1, hw⟩, subset_closure (h.W.symm.subset rfl).2⟩
   exact fun x hx => (huniv.symm.subset (mem_univ (⟨x, hx⟩ : K)) : _)
 

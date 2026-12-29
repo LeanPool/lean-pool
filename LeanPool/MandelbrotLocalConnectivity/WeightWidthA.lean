@@ -118,7 +118,7 @@ theorem le_width_qc {A B κ : ℝ} (hA : 0 < A) (hB : 0 < B) (hκ : 0 ≤ κ) {G
       (by rw [Bx, vol_Bx']; simp)
   have k5 : ENNReal.ofReal (A ^ 2) ≤ ENNReal.ofReal (A * (κ * B)) := by
     rw [ENNReal.ofReal_pow hA.le, ENNReal.ofReal_mul hA.le, ENNReal.ofReal_mul hκ]
-    exact (pow_le_pow_left' k1 2).trans (k2.trans (mul_le_mul' k4 k3))
+    exact (pow_le_pow_left k1 2).trans (k2.trans (mul_le_mul' k4 k3))
   rw [ENNReal.ofReal_le_ofReal_iff (by positivity)] at k5
   nlinarith
 

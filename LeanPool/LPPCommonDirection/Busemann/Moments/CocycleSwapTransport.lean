@@ -37,7 +37,7 @@ def swapInteriorDirection (ξ : InteriorDirection) : InteriorDirection :=
 
 /-- Coordinate exchange is continuous on the interior directions. -/
 theorem continuous_swapInteriorDirection : Continuous swapInteriorDirection :=
-  Continuous.subtype_mk (continuous_swap.comp continuous_subtype_val) _
+  Continuous.subtype_mk (continuous_swap.comp continuous_subtypeVal) _
 
 /-- Coordinate exchange sends compact contact sets to compact contact sets. -/
 theorem isCompact_image_swapInteriorDirection {K : Set InteriorDirection} (hK : IsCompact K) :

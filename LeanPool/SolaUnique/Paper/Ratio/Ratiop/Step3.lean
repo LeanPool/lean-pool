@@ -68,8 +68,8 @@ private theorem comparisons {P : Measure (↥Q' × unitInterval)}
   let v := fun t : unitInterval => (1 - (t : ℝ)) ^ (p - 1)
   have hu0 (t) : 0 ≤ u t := Real.rpow_nonneg t.2.1 _
   have hv0 (t) : 0 ≤ v t := Real.rpow_nonneg (sub_nonneg.mpr t.2.2) _
-  have hum : Measurable u := measurable_subtype_coe.pow_const _
-  have hvm : Measurable v := (measurable_const.sub measurable_subtype_coe).pow_const _
+  have hum : Measurable u := measurable_subtypeVal.pow_const _
+  have hvm : Measurable v := (measurable_const.sub measurable_subtypeVal).pow_const _
   have add (f : unitInterval → ℝ) (hf : ∀ t, 0 ≤ f t) {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
       marginal P (fun t => f t + a * u t + b * v t) =
         marginal P f + ENNReal.ofReal (a + b) • μ := by

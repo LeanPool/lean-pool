@@ -259,7 +259,7 @@ theorem measurable_brownianChamberDoobPathLaw_lintegral {n : ℕ} (T : ℝ≥0)
   let F := fun p : BrownianChamber n × (Fin n → C(ℝ≥0, ℝ)) =>
     fun i => brownianChamberPath T (p.1.1 i) (p.2 i)
   have hF : Measurable F := (continuous_brownianChamberPaths_joint T).measurable.comp
-    ((measurable_subtype_coe.comp measurable_fst).prodMk measurable_snd)
+    ((measurable_subtypeVal.comp measurable_fst).prodMk measurable_snd)
   have hdet : Continuous (fun y : Fin n → ℝ => (Matrix.vandermonde y).det) := by
     apply Continuous.matrix_det
     apply continuous_pi; intro i
@@ -269,13 +269,13 @@ theorem measurable_brownianChamberDoobPathLaw_lintegral {n : ℕ} (T : ℝ≥0)
   have hterminal : Measurable (fun p : BrownianChamber n × (Fin n → C(ℝ≥0, ℝ)) =>
       fun i => p.1.1 i + p.2 i T) := by
     apply Measurable.of_eval; intro i
-    exact ((measurable_pi_apply i).comp (measurable_subtype_coe.comp measurable_fst)).add
+    exact ((measurable_pi_apply i).comp (measurable_subtypeVal.comp measurable_fst)).add
       (((continuous_eval_const T).measurable).comp ((measurable_pi_apply i).comp measurable_snd))
   have hv : Measurable (fun p : BrownianChamber n × (Fin n → C(ℝ≥0, ℝ)) =>
       ENNReal.ofReal ((Matrix.vandermonde (fun i => p.1.1 i + p.2 i T)).det /
         (Matrix.vandermonde p.1.1).det) * f (F p)) :=
     ((hdet.measurable.comp hterminal).div
-      (hdet.measurable.comp (measurable_subtype_coe.comp measurable_fst))).ennreal_ofReal.mul
+      (hdet.measurable.comp (measurable_subtypeVal.comp measurable_fst))).ennreal_ofReal.mul
         (hf.comp hF)
   -- Express survival by a measurable indicator on the joint start-row space.
   have hS : MeasurableSet (F ⁻¹' brownianChamberSurvival T) :=
@@ -307,7 +307,7 @@ theorem brownianChamberEntranceMeasure_one_lintegral {n : ℕ}
         (y j - y i) / ((1 : ℝ) * ((j : ℝ) - (i : ℝ)))))
   let F : (Fin n → ℝ) → ℝ≥0∞ := Function.extend Subtype.val f (fun _ => 0)
   have hF : Measurable F :=
-    (MeasurableEmbedding.subtype_coe (measurableSet_brownian_chamber n)).measurable_extend
+    (MeasurableEmbedding.subtypeVal (measurableSet_brownian_chamber n)).measurable_extend
       hf measurable_const
   have hFeq (x : BrownianChamber n) : F x.1 = f x :=
     Subtype.val_injective.extend_apply f (fun _ => 0) x
@@ -321,7 +321,7 @@ theorem brownianChamberEntranceMeasure_one_lintegral {n : ℕ}
         fun_prop
     · fun_prop
   -- Push the chamber test forward, then expand the restricted density.
-  have hmap := (MeasurableEmbedding.subtype_coe
+  have hmap := (MeasurableEmbedding.subtypeVal
     (measurableSet_brownian_chamber n)).lintegral_map
       (μ := brownianChamberEntranceMeasure n 1) F
   rw [brownianChamberEntranceMeasure_map] at hmap

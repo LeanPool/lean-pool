@@ -358,9 +358,9 @@ private def PeriodFamily.Boundary.EllipticGaugeLinearization.gaugeInterpolation 
     (v : Lattice) (a : C(ℝ, RealPlane₄)) :
     C(unitInterval × ℝ, RealPlane₄) :=
   ⟨fun p => (1 - (p.1 : ℝ)) • a p.2 + (p.1 : ℝ) • linearGauge j v p.2,
-    ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).smul
+    ((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).smul
           (a.continuous.comp continuous_snd)).add
-      ((continuous_subtype_val.comp continuous_fst).smul
+      ((continuous_subtypeVal.comp continuous_fst).smul
         ((linearGauge j v).continuous.comp continuous_snd))⟩
 
 @[simp]

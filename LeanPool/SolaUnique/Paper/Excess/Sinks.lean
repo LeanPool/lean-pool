@@ -212,7 +212,7 @@ theorem eq_sinks {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n →
           ςp.toSignedMeasure) E + sp.real E := by
   intro sp sm
   let f : P.carrier Ω → ℝ := fun x => ut (x : Fin n → ℝ)
-  have hf : Measurable f := _hutm.comp measurable_subtype_coe
+  have hf : Measurable f := _hutm.comp measurable_subtypeVal
   -- The truncation identity determines the supplied `mstar` on all of the carrier.
   obtain ⟨_, _, _, _, _, _, _, μ, hμmass, hμpolar, hμtrunc, _⟩ :=
     lem_trunc P Ω hΩb _hΩc hΩL p hp hpn ν Λ hν hνΛ a _ha _hgrowth _ha0 u _hu M₀ _hT m _hm

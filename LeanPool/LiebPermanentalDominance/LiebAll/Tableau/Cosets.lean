@@ -95,7 +95,7 @@ theorem coeff_starSum (p : Nat.Partition n) (hk : k < n) (i : Fin k) (σ : Perm 
     (starSum (tailLabels n k) (Fin.castLE hk.le i) * centralIdempotent p).coeff
       (embedPerm hk.le σ) = ((n - k : ℕ) : ℂ) *
         (centralIdempotent p).coeff (swap ⟨k, hk⟩ (Fin.castLE hk.le i) * embedPerm hk.le σ) := by
-  simp only [starSum, sum_mul, coeff_sum, Finsupp.finsetSum_apply, coeff_single_mul_apply,
+  simp only [starSum, sum_mul, coeff_sum, _root_.sum_apply, coeff_single_mul_apply,
     one_mul, swap_inv]
   rw [sum_congr (show tailLabels n k = _ from rfl) (fun j hj =>
     coeff_swap_embed p hk.le σ i (a := j) (mem_filter.1 hj).2

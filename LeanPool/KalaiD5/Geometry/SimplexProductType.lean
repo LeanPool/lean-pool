@@ -67,7 +67,7 @@ theorem CombEquiv.faceCount_eq {X : Set E} {Y : Set F} (h : CombEquiv X Y) :
     faceCount X = faceCount Y := by
   obtain ⟨e⟩ := h
   exact Nat.card_congr (e.toEquiv.subtypeEquiv fun G ↦ by
-    simp only [nonempty_iff_ne_empty, ne_eq, OrderIso.coe_toEquiv,
+    simp only [ne_empty_iff_nonempty.symm, ne_eq, OrderIso.coe_toEquiv,
       coe_orderIso_apply_eq_empty_iff e G])
 
 /-- The standard `n`-simplex has `2 ^ (n + 1) - 1` nonempty faces, stated without natural-number
@@ -88,7 +88,7 @@ theorem faceCount_simplexModel (n : ℕ) : faceCount (simplexModel n) + 1 = 2 ^ 
       exact bot_le
   have h1 : faceCount (simplexModel n) = Nat.card {b : Fin (n + 1) → Bool // b ≠ ⊥} :=
     Nat.card_congr (e.toEquiv.subtypeEquiv fun G ↦ by
-      simp only [nonempty_iff_ne_empty, ne_eq, OrderIso.coe_toEquiv, hbot G])
+      simp only [ne_empty_iff_nonempty.symm, ne_eq, OrderIso.coe_toEquiv, hbot G])
   rw [h1, Nat.card_eq_fintype_card, Fintype.card_subtype_compl, Fintype.card_subtype_eq]
   have : Fintype.card (Fin (n + 1) → Bool) = 2 ^ (n + 1) := by simp
   have h2 : 0 < Fintype.card (Fin (n + 1) → Bool) := Fintype.card_pos
@@ -200,7 +200,7 @@ theorem exists_facetEquiv_of_combEquiv_simplexModel_prod {X : Set E} (hX : Polyt
     have hrX : tX.rank = p + q + 1 := by
       rw [← hrY, ← hΨ, Face.rank_orderIso_apply hX hY Ψ]
     have hXne : X.Nonempty := by
-      rw [nonempty_iff_ne_empty]
+      rw [← ne_empty_iff_nonempty]
       intro h
       have := (Face.rank_eq_zero_iff tX).2 h
       omega

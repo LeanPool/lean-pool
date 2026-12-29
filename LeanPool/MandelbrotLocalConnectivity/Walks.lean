@@ -283,7 +283,7 @@ theorem length_area {ρ : Y → ℝ≥0∞} (hρ : Measurable ρ) {S : Set Λ} {
       ≤ L ^ 2 * μ {ℓ | L ^ 2 ≤ ∫⁻ y in Ioo (0 : ℝ) 1, (ρ (F.pos (ℓ, y)) * F.speed (ℓ, y)) ^ 2} := by
         gcongr
         intro ℓ hℓ
-        exact (pow_le_pow_left' (h ℓ hℓ) 2).trans
+        exact (pow_le_pow_left (h ℓ hℓ) 2).trans
           (sq_lintegral_unit_le (hm.comp (measurable_const.prodMk measurable_id)))
     _ ≤ ∫⁻ ℓ, (∫⁻ y in Ioo (0 : ℝ) 1, (ρ (F.pos (ℓ, y)) * F.speed (ℓ, y)) ^ 2) ∂μ :=
         mul_meas_ge_le_lintegral hm2 _

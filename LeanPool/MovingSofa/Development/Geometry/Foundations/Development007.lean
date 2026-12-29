@@ -5259,7 +5259,7 @@ def armIntegralOperator (f : C(Set.Icc (0 : ℝ) (Real.pi / 2), NNReal)) :
       fun_prop
     exact continuous_const.add
       ((intervalIntegral.differentiable_integral_of_continuous hf).continuous.comp
-        continuous_subtype_val)
+        continuous_subtypeVal)
 
 /-- Iteratively improve the nonnegative arm lower bound by taking the maximum with its
 integral update. -/
@@ -5276,7 +5276,7 @@ def armLowerBoundSequence : ℕ → C(Set.Icc (0 : ℝ) (Real.pi / 2), NNReal)
 def lowerBoundProfile (c : Set.Icc (0 : ℝ) 1) :
     C(Set.Icc (0 : ℝ) (Real.pi / 2), ℝ) where
   toFun x := max (1 - (x : ℝ)) (c : ℝ)
-  continuous_toFun := (continuous_const.sub continuous_subtype_val).max continuous_const
+  continuous_toFun := (continuous_const.sub continuous_subtypeVal).max continuous_const
 
 end MovingSofa
 
@@ -6780,7 +6780,7 @@ private theorem isOpen_capNiche_subtype {ω : ℝ} (K : CapSpace ω) :
     change ((p : Point) ∈ capNiche K) ↔ (p : Point) ∈ U
     simp only [capNiche, Set.mem_inter_iff, p.property, true_and, U]
   rw [heq]
-  exact hU.preimage continuous_subtype_val
+  exact hU.preimage continuous_subtypeVal
 
 private theorem capNiche_disjoint_upperBoundary_of_subset {ω : ℝ} (K : CapSpace ω)
     (hsub : capNiche K ⊆ (K.val : Set Point)) :
@@ -8646,12 +8646,12 @@ private theorem continuous_nondegenerateCapData_arms (K : RightAngleCapSpace)
     Continuous (nondegenerateCapData K hD).2.1 ∧
     Continuous (nondegenerateCapData K hD).2.2 := by
   have hy := (continuous_outerCorner K.1).comp
-    (continuous_subtype_val : Continuous (fun t : Icc (0 : ℝ) (Real.pi / 2) ↦ (t : ℝ)))
+    (continuous_subtypeVal : Continuous (fun t : Icc (0 : ℝ) (Real.pi / 2) ↦ (t : ℝ)))
   have hn := continuous_normalVector_real.comp
-    (continuous_subtype_val : Continuous (fun t : Icc (0 : ℝ) (Real.pi / 2) ↦ (t : ℝ)))
+    (continuous_subtypeVal : Continuous (fun t : Icc (0 : ℝ) (Real.pi / 2) ↦ (t : ℝ)))
   have hv := (continuous_iff_continuousAt.mpr fun t ↦
     (hasDerivAt_tangentVector t).continuousAt).comp
-      (continuous_subtype_val : Continuous (fun t : Icc (0 : ℝ) (Real.pi / 2) ↦ (t : ℝ)))
+      (continuous_subtypeVal : Continuous (fun t : Icc (0 : ℝ) (Real.pi / 2) ↦ (t : ℝ)))
   constructor
   · apply ((hy.sub (continuous_nondegenerateCapData_right K hD)).inner hv).congr
     intro t
@@ -8727,10 +8727,10 @@ theorem nondegenerateCap_continuity (K : RightAngleCapSpace)
   have hC := continuous_nondegenerateCapData_left K hD
   obtain ⟨hf, hg⟩ := continuous_nondegenerateCapData_arms K hD
   have hn := continuous_normalVector_real.comp
-    (continuous_subtype_val : Continuous (fun t : Icc (0 : ℝ) (Real.pi / 2) ↦ (t : ℝ)))
+    (continuous_subtypeVal : Continuous (fun t : Icc (0 : ℝ) (Real.pi / 2) ↦ (t : ℝ)))
   have hv := (continuous_iff_continuousAt.mpr fun t ↦
     (hasDerivAt_tangentVector t).continuousAt).comp
-      (continuous_subtype_val : Continuous (fun t : Icc (0 : ℝ) (Real.pi / 2) ↦ (t : ℝ)))
+      (continuous_subtypeVal : Continuous (fun t : Icc (0 : ℝ) (Real.pi / 2) ↦ (t : ℝ)))
   refine ⟨hA, hC, hf, hg, ?_, ?_, nondegenerateCap_hasDerivWithinAt K hD⟩
   · exact contDiffOn_one_of_continuous_derivative
       (uniqueDiffOn_Icc (by positivity)) _ _

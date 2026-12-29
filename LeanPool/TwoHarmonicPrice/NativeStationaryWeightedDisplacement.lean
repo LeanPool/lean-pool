@@ -279,7 +279,7 @@ theorem torusDuration_weakMoment {Ω ι : Type*} [MeasurableSpace Ω] [Fintype �
   have hXm : Measurable (fun p : Icc (0 : ℝ) (h : ℝ) × Ω => X p.1 p.2) :=
     (continuous_torusTrajectoryPositionEval period).measurable.comp
       ((hξ.comp measurable_snd).prodMk
-        ((continuous_real_toNNReal.comp continuous_subtype_val).measurable.comp
+        ((continuous_real_toNNReal.comp continuous_subtypeVal).measurable.comp
           measurable_fst))
   have hπ (t : Icc (0 : ℝ) (h : ℝ)) : HasLaw (X t) π μ :=
     torusTrajectory_position_hasLaw period μ ξ hξ hStat t.1.toNNReal

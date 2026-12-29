@@ -359,7 +359,7 @@ lemma zetaTwist_apply (s : ℂ) (t) :
 
 open scoped Classical in
 @[fun_prop] lemma continuous_zetaTwist (s : ℂ) : Continuous (ψ.zetaTwist s) :=
-  (continuous_subtype_val.comp ψ.continuous).mul
+  (continuous_subtypeVal.comp ψ.continuous).mul
     ((Complex.continuous_ofReal.comp Idele.continuous_moduleCharacter).cpow continuous_const
       (fun t => Complex.ofReal_mem_slitPlane.mpr (Idele.moduleCharacter_pos t)))
 

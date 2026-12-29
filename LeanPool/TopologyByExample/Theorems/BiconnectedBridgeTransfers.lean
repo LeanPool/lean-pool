@@ -54,7 +54,7 @@ private theorem extendBridge (D F₀ F₁ : Set (T B)) (h₀ : IsClosed F₀) (h
   classical
   let V := copy w ⁻¹' D
   let j : V → T B := copy w ∘ Subtype.val
-  have hj : Continuous j := (continuous_copy w).comp continuous_subtype_val
+  have hj : Continuous j := (continuous_copy w).comp continuous_subtypeVal
   let P : Set V := Subtype.val ⁻¹' insert neg (range topPt)
   have hP : ∀ s ⊆ P, IsClosed s := by
     intro s hs
@@ -62,7 +62,7 @@ private theorem extendBridge (D F₀ F₁ : Set (T B)) (h₀ : IsClosed F₀) (h
     have he : (Subtype.val : V → Space) ⁻¹' (Subtype.val '' s) = s :=
       Set.preimage_image_eq _ Subtype.val_injective
     rw [← he]
-    exact hc.preimage continuous_subtype_val
+    exact hc.preimage continuous_subtypeVal
   let K₀ := j ⁻¹' F₀
   let K₁ := j ⁻¹' F₁
   have hc₀ : IsClosed K₀ := h₀.preimage hj

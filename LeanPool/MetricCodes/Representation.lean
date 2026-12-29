@@ -2233,7 +2233,7 @@ theorem coeff_X_mul_pderiv {R σ : Type*} [CommSemiring R]
   classical
   induction p using MvPolynomial.induction_on' with
   | add p q hp hq =>
-      simp only [map_add, mul_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hp,
+      simp only [map_add, mul_add, AddMonoidAlgebra.coeff_add, add_apply, hp,
         nsmul_eq_mul, hq, smul_add]
   | monomial m c =>
       rw [MvPolynomial.X_mul_pderiv_monomial,
@@ -4729,9 +4729,9 @@ theorem youngMultihomogeneous_pderiv_eq_zero_of_rowDegree_zero
         rowExponent (d + Finsupp.single (variableIndex a k) 1) a = 0 :=
       (Finsupp.degree_eq_zero_iff _).mp (hdegree.trans ha)
     have hcoordinate := congrArg (fun e : Fin n →₀ ℕ => e k) hrow
-    simp only [rowExponent_apply, Finsupp.coe_add, Pi.add_apply, Finsupp.single_eq_same,
-      Finsupp.coe_zero, Pi.zero_apply, Nat.add_eq_zero_iff, one_ne_zero, and_false] at hcoordinate
-  simp only [hcoeff, zero_mul, AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply]
+    simp only [rowExponent_apply, FunLike.coe_add, Pi.add_apply, Finsupp.single_eq_same,
+      FunLike.coe_zero, Pi.zero_apply, Nat.add_eq_zero_iff, one_ne_zero, and_false] at hcoordinate
+  simp only [hcoeff, zero_mul, AddMonoidAlgebra.coeff_zero, FunLike.coe_zero, Pi.zero_apply]
 
 theorem youngMultihomogeneous_polarization_eq_zero_of_rowDegree_zero
     {r n : ℕ} (lam : Fin (r + 1) → ℕ)
@@ -4892,7 +4892,7 @@ theorem polynomialRealPart_ne_zero_or_polynomialImaginaryPart_ne_zero
   · right
     intro him
     have hi : (p.coeff d).im = 0 := by
-      simpa only [coeff_polynomialImaginaryPart, AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero,
+      simpa only [coeff_polynomialImaginaryPart, AddMonoidAlgebra.coeff_zero, FunLike.coe_zero,
         Pi.zero_apply] using
         congrArg (fun q : MvPolynomial σ ℝ => q.coeff d) him
     apply hd
@@ -4900,7 +4900,7 @@ theorem polynomialRealPart_ne_zero_or_polynomialImaginaryPart_ne_zero
   · left
     intro hreal
     exact hre (by
-      simpa only [coeff_polynomialRealPart, AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero,
+      simpa only [coeff_polynomialRealPart, AddMonoidAlgebra.coeff_zero, FunLike.coe_zero,
         Pi.zero_apply] using
         congrArg (fun q : MvPolynomial σ ℝ => q.coeff d) hreal)
 
@@ -7555,7 +7555,7 @@ theorem vars_appendZeroYoung_subset_range {r n : ℕ}
     calc
       d a = d (variableIndex z.1 z.2) := congrArg d hindex.symm
       _ = d (variableIndex (Fin.last (r + 1)) z.2) := by rw [hlast]
-      _ = 0 := by simpa only [rowExponent_apply, Finsupp.coe_zero, Pi.zero_apply] using hatcoord
+      _ = 0 := by simpa only [rowExponent_apply, FunLike.coe_zero, Pi.zero_apply] using hatcoord
   obtain ⟨i, hi⟩ := Fin.exists_castSucc_eq.mpr hrow
   refine ⟨variableIndex i z.2, ?_⟩
   rw [zeroRowVariableIndex_variableIndex, hi, hindex]
@@ -8408,7 +8408,7 @@ theorem polynomialInner_youngGramRadialIdeal_eq_zero_of_traceFree
         intro a
         rw [mul_comm a, polynomialInner_rowPairing_trace i j a p, hp i j]
         simp only [SpherePacking.Fischer.polynomialInner, AddMonoidAlgebra.coeff_zero,
-          Finsupp.coe_zero, Pi.zero_apply, mul_zero, Finsupp.sum_fun_zero]
+          FunLike.coe_zero, Pi.zero_apply, mul_zero, Finsupp.sum_fun_zero]
     | zero =>
         intro a
         simp only [SpherePacking.Fischer.polynomialInner, mul_zero, AddMonoidAlgebra.coeff_zero,

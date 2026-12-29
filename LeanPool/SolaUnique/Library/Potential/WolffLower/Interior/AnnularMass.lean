@@ -36,37 +36,29 @@ with `η - φ ≥ 0`, for the
 rescaled cutoff `η = η₀((· - x)/r)` (`η = 1` on `B(x, r)`, support in `B(x, 5r/4)`,
 `|Dη| ≤ M/r`), gives `∫ b(·, G_k) · Dφ ≤ ∫ b(·, G_k) · Dη ≤ (Λ M / r) ∫_{B(x, 4r/3)} |G_k|^{p-1}`,
 and the gradient estimate, with `ℓ = m_k(2r)` and `m = m_k(r)`, bounds the last integral. -/
-theorem WI2_cap_of_super_grad {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : ℝ))
-    (ν Λ : ℝ) (hν : 0 < ν) (hΛ : 0 < Λ)
-    (hd : ∃ C : ℝ, 1 ≤ C ∧ ∀ (U : TopologicalSpace.Opens (Fin n → ℝ))
-      (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)), Positive.StructureOn U p ν Λ b →
-      ∀ (x : Fin n → ℝ) (r : ℝ), 0 < r → {y | len (y - x) ≤ 2 * r} ⊆ (U : Set (Fin n → ℝ)) →
-      ∀ (v : (Fin n → ℝ) → ℝ) (H : (Fin n → ℝ) → (Fin n → ℝ)),
-        Positive.IsSupersolution U p b v H →
-      ∀ ℓ m : ℝ, (∀ᵐ y ∂(volume.restrict (euclidBall x (2 * r) : Set (Fin n → ℝ))), ℓ ≤ v y) →
-        essInf (fun y => (v y : EReal)) (volume.restrict (euclidBall x r : Set (Fin n → ℝ))) =
-          (m : EReal) →
-        IntegrableOn (fun y => len (H y) ^ (p - 1)) (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ))
-          volume ∧
-        ∫ y in (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ)), len (H y) ^ (p - 1) ≤
-          C * r ^ ((n : ℝ) - p + 1) * (m - ℓ) ^ (p - 1)) :
-    ∃ C₁ : ℝ, 1 ≤ C₁ ∧ ∀ (U : TopologicalSpace.Opens (Fin n → ℝ))
-      (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)), Positive.StructureOn U p ν Λ b →
-      (∀ᵐ x ∂(volume.restrict (U : Set (Fin n → ℝ))), ∀ ξ η : Fin n → ℝ, ξ ≠ η →
-        0 < dot (b x ξ - b x η) (ξ - η)) →
-      ∀ (x : Fin n → ℝ) (r : ℝ), 0 < r → {y | len (y - x) ≤ 2 * r} ⊆ (U : Set (Fin n → ℝ)) →
-      ∀ u : (Fin n → ℝ) → EReal, Positive.IsSuperharmonic U p b u →
-        (∀ y ∈ (euclidBall x (2 * r) : Set (Fin n → ℝ)), 0 ≤ u y) →
-      ∀ (k : ℝ) (Gk : (Fin n → ℝ) → (Fin n → ℝ)),
-        MemSobolevLoc U p (by linarith) (fun y => (min (u y) (k : EReal)).toReal) Gk →
-      ∀ φ : (Fin n → ℝ) → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →
-        tsupport φ ⊆ (euclidBall x r : Set (Fin n → ℝ)) → (∀ y, 0 ≤ φ y) → (∀ y, φ y ≤ 1) →
-        ∫ y in (U : Set (Fin n → ℝ)), dot (b y (Gk y)) (fun i => fderiv ℝ φ y (Pi.single i 1)) ≤
-          C₁ ^ (p - 1) * r ^ ((n : ℝ) - p) *
-            ((min (essInf u (volume.restrict (euclidBall x r : Set (Fin n → ℝ))))
-                (k : EReal)).toReal -
-              (min (essInf u (volume.restrict (euclidBall x (2 * r) : Set (Fin n → ℝ))))
-                (k : EReal)).toReal) ^ (p - 1) := by
+theorem WI2_cap_of_super_grad {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : ℝ)) (ν Λ : ℝ)
+    (hν : 0 < ν) (hΛ : 0 < Λ) (hd : ∃ C : ℝ, 1 ≤ C ∧ ∀ (U : TopologicalSpace.Opens (Fin n → ℝ))
+    (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)), Positive.StructureOn U p ν Λ b → ∀
+    (x : Fin n → ℝ) (r : ℝ), 0 < r → {y | len (y - x) ≤ 2 * r} ⊆ (U : Set (Fin n → ℝ)) → ∀
+    (v : (Fin n → ℝ) → ℝ) (H : (Fin n → ℝ) → (Fin n → ℝ)), Positive.IsSupersolution U p b v H → ∀
+    ℓ m : ℝ, (∀ᵐ y ∂(volume.restrict (euclidBall x (2 * r) : Set (Fin n → ℝ))), ℓ ≤ v y) → essInf
+    (fun y => (v y : EReal)) (volume.restrict (euclidBall x r : Set (Fin n → ℝ))) = (m : EReal) →
+    IntegrableOn (fun y => len (H y) ^ (p - 1)) (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ))
+    volume ∧ ∫ y in (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ)), len (H y) ^ (p - 1) ≤ C * r ^
+    ((n : ℝ) - p + 1) * (m - ℓ) ^ (p - 1)) : ∃ C₁ : ℝ, 1 ≤ C₁ ∧ ∀
+    (U : TopologicalSpace.Opens (Fin n → ℝ)) (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)),
+    Positive.StructureOn U p ν Λ b → (∀ᵐ x ∂(volume.restrict (U : Set (Fin n → ℝ))), ∀ ξ η : Fin n
+    → ℝ, ξ ≠ η → 0 < dot (b x ξ - b x η) (ξ - η)) → ∀ (x : Fin n → ℝ) (r : ℝ), 0 < r →
+    {y | len (y - x) ≤ 2 * r} ⊆ (U : Set (Fin n → ℝ)) → ∀ u : (Fin n → ℝ) → EReal,
+    Positive.IsSuperharmonic U p b u → (∀ y ∈ (euclidBall x (2 * r) : Set (Fin n → ℝ)), 0 ≤ u y) →
+    ∀ (k : ℝ) (Gk : (Fin n → ℝ) → (Fin n → ℝ)), MemSobolevLoc U p (by linarith)
+    (fun y => (min (u y) (k : EReal)).toReal) Gk → ∀ φ : (Fin n → ℝ) → ℝ, ContDiff ℝ ∞ φ →
+    HasCompactSupport φ → tsupport φ ⊆ (euclidBall x r : Set (Fin n → ℝ)) → (∀ y, 0 ≤ φ y) →
+    (∀ y, φ y ≤ 1) → ∫ y in (U : Set (Fin n → ℝ)), dot (b y (Gk y))
+    (fun i => fderiv ℝ φ y (Pi.single i 1)) ≤ C₁ ^ (p - 1) * r ^ ((n : ℝ) - p) *
+    ((min (essInf u (volume.restrict (euclidBall x r : Set (Fin n → ℝ)))) (k : EReal)).toReal -
+    (min (essInf u (volume.restrict (euclidBall x (2 * r) : Set (Fin n → ℝ))))
+    (k : EReal)).toReal) ^ (p - 1) := by
   obtain ⟨C, hC1, hC⟩ := hd
   obtain ⟨η₀, hη₀s, hη₀r, hη₀1, hη₀ne, -, M, hM0, hM⟩ :=
     WI2_exists_unit_cutoff n (c := 5 / 4) (by norm_num)
@@ -74,18 +66,15 @@ theorem WI2_cap_of_super_grad {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : �
   have hK0 : 0 ≤ Λ * M * C := by positivity
   refine ⟨max 1 ((Λ * M * C) ^ (1 / (p - 1))), le_max_left _ _, ?_⟩
   intro U b hb hm x r hr hsub u hu hnn k Gk hGk φ hφs hφc hφB hφ0 hφ1
-  have hball_mono : ∀ s s' : ℝ, s ≤ s' →
-      (euclidBall x s : Set (Fin n → ℝ)) ⊆ (euclidBall x s' : Set (Fin n → ℝ)) :=
-    fun s s' h y hy => lt_of_lt_of_le hy h
-  have hBU : ∀ s : ℝ, s ≤ 2 * r →
-      (euclidBall x s : Set (Fin n → ℝ)) ⊆ (U : Set (Fin n → ℝ)) :=
+  have hball_mono : ∀ s s' : ℝ, s ≤ s' → (euclidBall x s : Set (Fin n → ℝ)) ⊆
+    (euclidBall x s' : Set (Fin n → ℝ)) := fun s s' h y hy => lt_of_lt_of_le hy h
+  have hBU : ∀ s : ℝ, s ≤ 2 * r → (euclidBall x s : Set (Fin n → ℝ)) ⊆ (U : Set (Fin n → ℝ)) :=
     fun s hs y hy => hsub (le_of_lt (lt_of_lt_of_le hy hs))
   -- the cap is a weak supersolution, with gradient `G_k` a.e.
   obtain ⟨Gc, hGc⟩ := Positive.super_upperCap_of_bSuper ⟨hp, hpn⟩ ⟨hν, le_max_right Λ ν⟩
     (WI2_structureOn_max hb) hm hu k
-  have hGcGk : Gc =ᵐ[volume.restrict (U : Set (Fin n → ℝ))] Gk :=
-    WI2_ae_eq_of_hasWeakGradient hGc.2.1.2.2 hGk.2.2 (WI2_memLpLoc_one _ hGc.2.1.2.1)
-      (WI2_memLpLoc_one _ hGk.2.1)
+  have hGcGk : Gc =ᵐ[volume.restrict (U : Set (Fin n → ℝ))] Gk := WI2_ae_eq_of_hasWeakGradient
+    hGc.2.1.2.2 hGk.2.2 (WI2_memLpLoc_one _ hGc.2.1.2.1) (WI2_memLpLoc_one _ hGk.2.1)
   -- the rescaled cutoff
   set η : (Fin n → ℝ) → ℝ := fun y => η₀ (r⁻¹ • (y - x)) with hηdef
   have hηs : ContDiff ℝ ∞ η := hη₀s.comp ((contDiff_id.sub contDiff_const).const_smul r⁻¹)
@@ -101,10 +90,9 @@ theorem WI2_cap_of_super_grad {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : �
     have h := hη₀ne _ hy
     rw [hlenA, inv_mul_lt_iff₀ hr] at h
     linarith
-  have htsη : tsupport η ⊆ {y | len (y - x) ≤ 5 / 4 * r} :=
-    closure_minimal (fun y hy => (hηne y hy).le)
-      (isClosed_le (PLaplace.continuous_len.comp (continuous_id.sub continuous_const))
-          continuous_const)
+  have htsη : tsupport η ⊆ {y | len (y - x) ≤ 5 / 4 * r} := closure_minimal
+    (fun y hy => (hηne y hy).le) (isClosed_le
+    (PLaplace.continuous_len.comp (continuous_id.sub continuous_const)) continuous_const)
   have hηc : HasCompactSupport η :=
     (PLaplace.isCompact_euclidClosedBall x _).of_isClosed_subset (isClosed_tsupport _) htsη
   have htsηB : tsupport η ⊆ (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ)) := fun y hy => by
@@ -184,8 +172,7 @@ theorem WI2_cap_of_super_grad {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : �
     have hcongr : (fun y => (((min (u y) (k : EReal)).toReal : ℝ) : EReal)) =ᵐ[volume.restrict
         (euclidBall x r : Set (Fin n → ℝ))] fun y => min (u y) (k : EReal) := by
       filter_upwards [ae_restrict_mem (euclidBall x r).isOpen.measurableSet] with y hy
-      exact EReal.coe_toReal (hmin_top _)
-        (hmin_bot _ (hu.2.2.1 y (hBU r (by linarith) hy)))
+      exact EReal.coe_toReal (hmin_top _) (hmin_bot _ (hu.2.2.1 y (hBU r (by linarith) hy)))
     rw [essInf_congr_ae hcongr, WI2_essInf_min hrnz, hmm,
       EReal.coe_toReal (hmin_top _) (hmin_bot _ hm1bot)]
   have hℓv : ∀ᵐ y ∂(volume.restrict (euclidBall x (2 * r) : Set (Fin n → ℝ))),
@@ -211,9 +198,8 @@ theorem WI2_cap_of_super_grad {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : �
           ≤ |dot (b y (Gc y)) (fun i => fderiv ℝ η y (Pi.single i 1))| := le_abs_self _
         _ ≤ len (b y (Gc y)) * len (fun i => fderiv ℝ η y (Pi.single i 1)) :=
             PLaplace.abs_dot_le _ _
-        _ ≤ (Λ * len (Gc y) ^ (p - 1)) * (M / r) :=
-            mul_le_mul (hy (Gc y)).2 (hDη y) (Real.sqrt_nonneg _)
-              (mul_nonneg hΛ.le (Real.rpow_nonneg (Real.sqrt_nonneg _) _))
+        _ ≤ (Λ * len (Gc y) ^ (p - 1)) * (M / r) := mul_le_mul (hy (Gc y)).2 (hDη y)
+            (Real.sqrt_nonneg _) (mul_nonneg hΛ.le (Real.rpow_nonneg (Real.sqrt_nonneg _) _))
         _ = Λ * (M / r) * len (Gc y) ^ (p - 1) := by ring
     · rw [Set.indicator_of_notMem hyB, hDη0 y hyB]
       simp [dot]
@@ -243,9 +229,8 @@ theorem WI2_cap_of_super_grad {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : �
     calc Λ * M * C = ((Λ * M * C) ^ (1 / (p - 1))) ^ (p - 1) := by
           rw [← Real.rpow_mul hK0, one_div, inv_mul_cancel₀ hp1.ne', Real.rpow_one]
       _ ≤ _ := Real.rpow_le_rpow (Real.rpow_nonneg hK0 _) (le_max_right _ _) hp1.le
-  calc ∫ y in (U : Set (Fin n → ℝ)), dot (b y (Gc y)) (fun i => fderiv ℝ φ y (Pi.single i 1))
-      ≤ ∫ y in (U : Set (Fin n → ℝ)),
-          dot (b y (Gc y)) (fun i => fderiv ℝ η y (Pi.single i 1)) := hφle
+  calc ∫ y in (U : Set (Fin n → ℝ)), dot (b y (Gc y)) (fun i => fderiv ℝ φ y (Pi.single i 1)) ≤ ∫
+      y in (U : Set (Fin n → ℝ)), dot (b y (Gc y)) (fun i => fderiv ℝ η y (Pi.single i 1)) := hφle
     _ ≤ Λ * (M / r) *
           ∫ y in (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ)), len (Gc y) ^ (p - 1) := hflux
     _ ≤ Λ * (M / r) * (C * r ^ ((n : ℝ) - p + 1) * (mm - ℓ) ^ (p - 1)) :=
@@ -253,9 +238,8 @@ theorem WI2_cap_of_super_grad {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : �
     _ = Λ * M * C * r ^ ((n : ℝ) - p) * (mm - ℓ) ^ (p - 1) := by
         rw [hrp]
         field_simp
-    _ ≤ (max 1 ((Λ * M * C) ^ (1 / (p - 1)))) ^ (p - 1) * r ^ ((n : ℝ) - p) *
-          (mm - ℓ) ^ (p - 1) :=
-        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hC₁ (by positivity)) hmm0
+    _ ≤ (max 1 ((Λ * M * C) ^ (1 / (p - 1)))) ^ (p - 1) * r ^ ((n : ℝ) - p) * (mm - ℓ) ^ (p - 1)
+        := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hC₁ (by positivity)) hmm0
 
 /-- **The annular estimate at a fixed cap height.**
 For `2 < p < n` and `ν, Λ > 0` there is `C₁ = C₁(n, p, ν, Λ) ≥ 1` such that for every open `U`,
@@ -452,15 +436,15 @@ theorem WI2_annular_of_cap {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : ℝ)
       ENNReal.ofReal (C₁ ^ (p - 1) * r ^ ((n : ℝ) - p) * (M1 - M2) ^ (p - 1)) := by
     have hBmeas : MeasurableSet {y : Fin n → ℝ | len (y - x) < r} :=
       (euclidBall x r).isOpen.measurableSet
-    rw [Measure.map_apply measurable_subtype_coe hBmeas]
+    rw [Measure.map_apply measurable_subtypeVal hBmeas]
     have hO : IsOpen (Subtype.val ⁻¹' {y : Fin n → ℝ | len (y - x) < r} : Set U) :=
-      (euclidBall x r).isOpen.preimage continuous_subtype_val
+      (euclidBall x r).isOpen.preimage continuous_subtypeVal
     have : μ.Regular := hμ.2.1
     have : IsLocallyFiniteMeasure μ := hμ.2.2.1
     rw [hO.measure_eq_iSup_isCompact μ]
     refine iSup₂_le fun K hKO => iSup_le fun hK => ?_
     -- a smooth cutoff `φ`, equal to `1` on `K`, with compact support in `B(x, r)`
-    have hK' : IsCompact (Subtype.val '' K) := hK.image continuous_subtype_val
+    have hK' : IsCompact (Subtype.val '' K) := hK.image continuous_subtypeVal
     have hK'B : Subtype.val '' K ⊆ (euclidBall x r : Set (Fin n → ℝ)) := by
       rintro _ ⟨y, hy, rfl⟩
       exact hKO hy
@@ -498,7 +482,7 @@ theorem WI2_annular_of_cap {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : ℝ)
         exact hφc
       · intro y hy
         exact image_eq_zero_of_notMem_tsupport hy
-    have hφUcont : Continuous (fun y : U => φ y) := hφs.continuous.comp continuous_subtype_val
+    have hφUcont : Continuous (fun y : U => φ y) := hφs.continuous.comp continuous_subtypeVal
     have hφUint : Integrable (fun y : U => φ y) μ :=
       hφUcont.integrable_of_hasCompactSupport hφUc
     have hKle : μ K ≤ ENNReal.ofReal (∫ y : U, φ y ∂μ) := by

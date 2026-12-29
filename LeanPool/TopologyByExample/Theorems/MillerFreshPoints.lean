@@ -197,12 +197,12 @@ theorem exists_fresh_point {ι : Type*} [Countable ι]
   rcases lt_or_gt_of_ne hqx with hqx | hxq
   · obtain ⟨z, hz⟩ := exists_cantor_between_left hx hqx
     apply exists_fresh_point_over_window hJb hD (fun z hz ↦ (hRB hz).1) hRy
-      (isOpen_Ioo.preimage continuous_subtype_val) ⟨z, hz⟩
+      (isOpen_Ioo.preimage continuous_subtypeVal) ⟨z, hz⟩
     intro z hz
     exact hi.out (mem_image_of_mem _ hqR) hxR ⟨hz.1.le, hz.2.le⟩
   · obtain ⟨z, hz⟩ := exists_cantor_between_right hx hxq
     apply exists_fresh_point_over_window hJb hD (fun z hz ↦ (hRB hz).1) hRy
-      (isOpen_Ioo.preimage continuous_subtype_val) ⟨z, hz⟩
+      (isOpen_Ioo.preimage continuous_subtypeVal) ⟨z, hz⟩
     intro z hz
     exact hi.out hxR (mem_image_of_mem _ hqR) ⟨hz.1.le, hz.2.le⟩
 

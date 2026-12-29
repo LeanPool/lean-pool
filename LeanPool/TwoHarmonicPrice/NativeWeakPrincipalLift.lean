@@ -37,7 +37,7 @@ theorem measurable_nativePrincipalTorusLift {d : ℕ} (period : Fin d → ℝ)
   have heval : Measurable (fun q : LiftedPathTorus period ↦ q i) :=
     (continuous_apply i).measurable
   exact
-    (measurable_subtype_coe.comp
+    (measurable_subtypeVal.comp
           (AddCircle.measurableEquivIco (period i) (0 : ℝ)).measurable).comp
       heval
 

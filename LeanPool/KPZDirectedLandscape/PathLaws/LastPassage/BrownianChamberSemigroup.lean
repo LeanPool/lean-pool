@@ -32,7 +32,7 @@ theorem continuous_brownianChamberPath_joint (T : ℝ≥0) :
     p.1.1 + p.1.2 ⟨p.2.1, p.2.2.1⟩)
   have ht : Continuous (fun p : (ℝ × C(ℝ≥0, ℝ)) × Set.Icc (0 : ℝ) T =>
       (⟨p.2.1, p.2.2.1⟩ : ℝ≥0)) := by
-    exact continuous_snd.subtype_val.subtype_mk _
+    exact continuous_snd.subtypeVal.subtype_mk _
   exact continuous_fst.fst.add (continuous_eval.comp (continuous_fst.snd.prodMk ht))
 
 /-- The vector of compact paths in `brownian_chamber_killed_transition` is

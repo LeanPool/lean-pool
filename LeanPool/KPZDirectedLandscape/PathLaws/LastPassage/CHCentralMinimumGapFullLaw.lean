@@ -112,8 +112,8 @@ private theorem strip_cut_order (T : ℝ≥0) (hT : (3 : ℝ) ≤ T) (n : ℕ)
   intro hs hm ht I μ S A E B
   have hS : IsCompact S := by
     apply isCompact_univ.of_isClosed_subset _ (subset_univ _)
-    exact (isClosed_le continuous_subtype_val continuous_const).union
-      (isClosed_le continuous_const continuous_subtype_val)
+    exact (isClosed_le continuous_subtypeVal continuous_const).union
+      (isClosed_le continuous_const continuous_subtypeVal)
   obtain ⟨_, hA, _, _, _⟩ := ch_bridge_product_measurable_wall_conditioning
     T (by linarith) n x y hx hy S hS f g hfg hxg hyg
   have hA' : NullMeasurableSet A μ := hA
@@ -201,8 +201,8 @@ private theorem physical_gap_bound (T : ℝ≥0) (hT : (3 : ℝ) ≤ T) (n : ℕ
   let E := chCentralReconstructedSmallGap hs hm ht n δ
   have hS : IsCompact S := by
     apply isCompact_univ.of_isClosed_subset _ (subset_univ _)
-    exact (isClosed_le continuous_subtype_val continuous_const).union
-      (isClosed_le continuous_const continuous_subtype_val)
+    exact (isClosed_le continuous_subtypeVal continuous_const).union
+      (isClosed_le continuous_const continuous_subtypeVal)
   obtain ⟨_, _, _, hApos, _⟩ := ch_bridge_product_measurable_wall_conditioning
     T (by linarith) n x y hx hy S hS f g hfg hxg hyg
   have hApos' : 0 < μ A := hApos

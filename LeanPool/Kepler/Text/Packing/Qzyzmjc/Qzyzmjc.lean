@@ -350,7 +350,7 @@ private theorem mcellSetNotEmpty (V : Set V3) (v : V3) (hs : saturated V)
       rw [hL]
       have h0mem : v ∈ ((truncateSimplex 0 ul).toFinset : Set V3) := by rw [htr]; simp
       exact TRUNCATE_SIMPLEX_SUBSET ul (i - 1) 0 (by omega) (by omega) h0mem
-    exact Set.nonempty_iff_ne_empty.mp ⟨mcell i V ul, hcellset, hnull, hv1⟩
+    exact Set.ne_empty_iff_nonempty.mpr ⟨mcell i V ul, hcellset, hnull, hv1⟩
 
 /-! ## QZYZMJC (QZYZMJC.hl:36-39, 503-1108) -/
 
@@ -434,7 +434,7 @@ private theorem cellsContainingFinite (V : Set V3) (v : V3)
         rw [LEPJBDJ_0 V ul hs hp hb] at hvcell
         exact absurd hvcell (Set.notMem_empty v)
       · rw [LEPJBDJ V ul i hs hp hb hi1 (by omega)
-          (Set.nonempty_iff_ne_empty.mp (Set.nonempty_of_mem hvcell.2))] at hvcell
+          (Set.ne_empty_iff_nonempty.mpr (Set.nonempty_of_mem hvcell.2))] at hvcell
         exact (SET_OF_LIST_TRUNCATE_SIMPLEX_SUBSET ul (i - 1) (by omega)) hvcell
     have hV := BARV_SUBSET V 3 ul hb
     have hB := barV3ImpFinite2 hp hs hb hvsl
@@ -523,7 +523,7 @@ theorem QZYZMJC : ∀ (V : Set V3) (v : V3), saturated V → Packing V → v ∈
     have hne : ((hFfin.toFinset.filter fun X : Set V3 =>
         X ∈ {X : Set V3 | X ∈ mcellSet V ∧ ¬nullSet X ∧ v ∈ V ∩ X} : Finset (Set V3))).Nonempty :=
           by
-      obtain ⟨X, hXS⟩ := Set.nonempty_iff_ne_empty.mpr hneS
+      obtain ⟨X, hXS⟩ := Set.ne_empty_iff_nonempty.mp hneS
       exact ⟨X, Finset.mem_filter.mpr
         ⟨(Set.Finite.mem_toFinset hFfin).mpr ⟨hXS.1, hXS.2.2⟩, hXS⟩⟩
     have himg : (((hFfin.toFinset.filter fun X : Set V3 =>
@@ -721,7 +721,7 @@ private theorem p16_open_voronoi (v : V3) (V : Set V3) (hV : Packing V) (hs : sa
     by_cases hFe : F = ∅
     · exact ⟨1, one_pos, fun w hw => (hFe ▸ hw).elim⟩
     · have hne : hFfin.toFinset.Nonempty := by
-        obtain ⟨w, hw⟩ := Set.nonempty_iff_ne_empty.mpr hFe
+        obtain ⟨w, hw⟩ := Set.ne_empty_iff_nonempty.mp hFe
         exact ⟨w, hFfin.mem_toFinset.mpr hw⟩
       have htne := hne.image (fun w => dist x₀ w - dist x₀ v)
       refine ⟨(hFfin.toFinset.image (fun w => dist x₀ w - dist x₀ v)).min' htne, ?_, ?_⟩

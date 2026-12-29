@@ -53,23 +53,23 @@ private theorem split_act : HasLocalSections
   obtain ⟨t,ht,eq⟩ := local_section a s
   let V : Set (a.orbitProjection '' U) := Subtype.val ⁻¹' (a.orbitProjection '' s.U)
   have ct : Continuous (fun z : V => t z.val.val) :=
-    ht.comp_continuous (continuous_subtype_val.comp continuous_subtype_val) (fun z => z.property)
+    ht.comp_continuous (continuous_subtypeVal.comp continuous_subtypeVal) (fun z => z.property)
   have tm (z : V) : t z.val.val ∈ U := by
     obtain ⟨w,hw,e⟩ := z.val.property
     obtain ⟨g,hg⟩ := a.q_eq_q.mp (e.trans (eq _).symm)
     exact hg ▸ hs g hw
-  exact ⟨V, (a.isOpenMap_q _ s.isOpen).preimage continuous_subtype_val, ⟨y,s.mem,h⟩,
+  exact ⟨V, (a.isOpenMap_q _ s.isOpen).preimage continuous_subtypeVal, ⟨y,s.mem,h⟩,
     ⟨_, ct.subtype_mk tm⟩, fun z => Subtype.ext (eq _)⟩
 
 include hs slices in
 public theorem principal_act : Nonempty (Principal G U ↥(a.orbitProjection '' U)) :=
   ⟨{
     p x := ⟨a.orbitProjection x,x,x.property,rfl⟩
-    cont := (a.continuous_q.comp continuous_subtype_val).subtype_mk _
+    cont := (a.continuous_q.comp continuous_subtypeVal).subtype_mk _
     split := split_act a U hs slices
     act g x := ⟨a.act g x, hs g x.property⟩
     action := (a.continuous_act.comp (continuous_fst.prodMk
-      (continuous_subtype_val.comp continuous_snd))).subtype_mk _
+      (continuous_subtypeVal.comp continuous_snd))).subtype_mk _
     one x := Subtype.ext (a.one_act _)
     mul g h x := Subtype.ext (a.mul_act _ _ _)
     free x := by
@@ -81,8 +81,8 @@ public theorem principal_act : Nonempty (Principal G U ↥(a.orbitProjection '' 
       rw [Subtype.ext_iff, a.q_eq_q]
       exact exists_congr fun _ => ⟨fun e => Subtype.ext e, fun e => congrArg Subtype.val e⟩
     track x g hx hy := by
-      have cx := continuous_subtype_val.comp hx
-      have cy := continuous_subtype_val.comp hy
+      have cx := continuous_subtypeVal.comp hx
+      have cy := continuous_subtypeVal.comp hy
       refine continuous_iff_continuousAt.mpr fun z => ?_
       obtain ⟨_,⟨s⟩⟩ := slices (x z) (x z).property
       have c₁ := s.smooth.continuousOn.continuousAt (s.isOpen.mem_nhds s.mem)

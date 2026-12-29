@@ -3551,7 +3551,7 @@ private theorem TriangleUniformizationGluing.halfFordHomeomorphExtension_continu
   change
     Continuous (fun z : SpecialPeriods.Triangle.halfFordRegion => halfFordHomeomorphExtension e z)
   simp only [halfFordHomeomorphExtension_coe]
-  exact continuous_subtype_val.comp e.continuous
+  exact continuous_subtypeVal.comp e.continuous
 
 private theorem TriangleUniformizationGluing.halfFordHomeomorphExtension_isProperMap {k : ℝ}
     (e : SpecialPeriods.Triangle.halfFordRegion ≃ₜ RiemannSphere.closedOrientedHalfPlane k) :
@@ -3715,7 +3715,7 @@ private theorem RiemannMapping.isCompact_discHomeomorph_preimage_closedBall {U :
     IsCompact
       ((Subtype.val : U → ℂ) ''
         (e ⁻¹' ((Subtype.val : Metric.ball (0 : ℂ) 1 → ℂ) ⁻¹' Metric.closedBall 0 r))) := by
-  apply IsCompact.image _ continuous_subtype_val
+  apply IsCompact.image _ continuous_subtypeVal
   apply e.isCompact_preimage.mpr
   apply
     Topology.IsInducing.subtypeVal.isCompact_preimage' (ProperSpace.isCompact_closedBall _ _) ?_
@@ -4023,7 +4023,7 @@ private theorem RiemannMapping.uniformity_isCountablyGenerated {U : Set ℂ} (hU
   let φ : CompactExhaustion U := Inhabited.default
   apply UniformOnFun.isCountablyGenerated_uniformity (t := fun n => (↑) '' φ n)
   · intro n
-    exact ⟨Set.image_val_subset, (φ.isCompact n).image continuous_subtype_val⟩
+    exact ⟨Set.image_val_subset, (φ.isCompact n).image continuous_subtypeVal⟩
   · exact Set.monotone_image.comp φ.subset
   · rintro K ⟨hKU, hKc⟩
     lift K to Set U using hKU

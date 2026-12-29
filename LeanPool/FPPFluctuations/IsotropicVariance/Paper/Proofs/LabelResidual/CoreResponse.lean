@@ -55,7 +55,7 @@ theorem lintegral_coreResponse_pow_le_of_label_eq {Λ : X.LabelFamily} {b A ℓ 
   apply (lintegral_mono_ae ?_).trans (lintegral_profileError_pair_pow_le_of_measurePreserving (z :=
     z) hε h hi hold hnew)
   filter_upwards [heq] with ω hω
-  exact pow_le_pow_left' (coreResponse_le_profileError_pair hω) _
+  exact pow_le_pow_left (coreResponse_le_profileError_pair hω) _
 
 /-- A grid-cube pair inside a block core has positive response bounded by the core response. -/
 theorem ofReal_blockGain_div_le_coreResponse {b A ℓ : ℝ} {K L i : ℕ} {z j k : Fin m → ℤ}

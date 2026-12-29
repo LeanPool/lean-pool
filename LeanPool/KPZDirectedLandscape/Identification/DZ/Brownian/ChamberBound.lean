@@ -35,12 +35,12 @@ theorem rowLaw_survival_eq_kernel (n : ℕ) (x ξ : Fin n → ℝ) :
     (PathLaws.DL.brownianRowLaw n : Measure (Fin n → C(ℝ≥0, ℝ)))
       {w | ∀ t : ℝ≥0, t ≤ 1 → StrictMono (fun i => x i + w i t + ξ i * (t : ℝ))} =
     ((PathLaws.brownianChamberPathsKernel n 1 x).map
-      (fun p i => p i + ⟨fun s => ξ i * s.1, continuous_const.mul continuous_subtype_val⟩))
+      (fun p i => p i + ⟨fun s => ξ i * s.1, continuous_const.mul continuous_subtypeVal⟩))
       (PathLaws.brownianChamberSurvival 1) := by
   classical
   let F := fun (w : Fin n → C(ℝ≥0, ℝ)) (i : Fin n) =>
     PathLaws.brownianChamberPath 1 (x i) (w i) +
-      (⟨fun s => ξ i * s.1, continuous_const.mul continuous_subtype_val⟩ :
+      (⟨fun s => ξ i * s.1, continuous_const.mul continuous_subtypeVal⟩ :
         C(Set.Icc (0 : ℝ) ((1 : ℝ≥0) : ℝ), ℝ))
   have hB : Measurable (fun w : Fin n → C(ℝ≥0, ℝ) =>
       fun i => PathLaws.brownianChamberPath (1 : ℝ≥0) (x i) (w i)) := by
@@ -49,7 +49,7 @@ theorem rowLaw_survival_eq_kernel (n : ℕ) (x ξ : Fin n → ℝ) :
     exact (PathLaws.continuous_brownianChamberPath_joint 1).measurable.comp
       (measurable_const.prodMk (measurable_pi_apply i))
   have hshift : Measurable (fun p : Fin n → C(Set.Icc (0 : ℝ) ((1 : ℝ≥0) : ℝ), ℝ) =>
-      fun i => p i + ⟨fun s => ξ i * s.1, continuous_const.mul continuous_subtype_val⟩) := by
+      fun i => p i + ⟨fun s => ξ i * s.1, continuous_const.mul continuous_subtypeVal⟩) := by
     fun_prop
   have hF : Measurable F := hshift.comp hB
   have hEeq : {w : Fin n → C(ℝ≥0, ℝ) |
@@ -80,7 +80,7 @@ theorem measurableSet_rowChamber (n : ℕ) (x ξ : Fin n → ℝ) :
       ∀ t : ℝ≥0, t ≤ 1 → StrictMono (fun i => x i + w i t + ξ i * (t : ℝ))} := by
   let F := fun (w : Fin n → C(ℝ≥0, ℝ)) (i : Fin n) =>
     PathLaws.brownianChamberPath 1 (x i) (w i) +
-      (⟨fun s => ξ i * s.1, continuous_const.mul continuous_subtype_val⟩ :
+      (⟨fun s => ξ i * s.1, continuous_const.mul continuous_subtypeVal⟩ :
         C(Set.Icc (0 : ℝ) ((1 : ℝ≥0) : ℝ), ℝ))
   have hB : Measurable (fun w : Fin n → C(ℝ≥0, ℝ) =>
       fun i => PathLaws.brownianChamberPath (1 : ℝ≥0) (x i) (w i)) := by
@@ -89,7 +89,7 @@ theorem measurableSet_rowChamber (n : ℕ) (x ξ : Fin n → ℝ) :
     exact (PathLaws.continuous_brownianChamberPath_joint 1).measurable.comp
       (measurable_const.prodMk (measurable_pi_apply i))
   have hshift : Measurable (fun p : Fin n → C(Set.Icc (0 : ℝ) ((1 : ℝ≥0) : ℝ), ℝ) =>
-      fun i => p i + ⟨fun s => ξ i * s.1, continuous_const.mul continuous_subtype_val⟩) := by
+      fun i => p i + ⟨fun s => ξ i * s.1, continuous_const.mul continuous_subtypeVal⟩) := by
     fun_prop
   have hF : Measurable F := hshift.comp hB
   have hEeq : {w : Fin n → C(ℝ≥0, ℝ) |
@@ -163,7 +163,7 @@ theorem rowLaw_equispaced_survival_le_lintegral (n : ℕ) {ε : ℝ} (hε : 0 < 
   let h : (Fin n → ℝ) → ℝ := fun y => (ε * (2 * ∑ i, |y i|)) ^ chamberDegree n
   have hmass := rowLaw_survival_eq_kernel n x ξ
   have hfin : ((PathLaws.brownianChamberPathsKernel n 1 x).map
-      (fun p i => p i + ⟨fun s => ξ i * s.1, continuous_const.mul continuous_subtype_val⟩))
+      (fun p i => p i + ⟨fun s => ξ i * s.1, continuous_const.mul continuous_subtypeVal⟩))
       (PathLaws.brownianChamberSurvival 1) ≠ ∞ := by
     rw [← hmass]
     exact measure_ne_top _ _

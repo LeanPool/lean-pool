@@ -4014,9 +4014,9 @@ private theorem Smale.exists_clean_simultaneous_sheetChart {E M D Z : Type*} [No
   obtain ⟨a, ha, Φ, hprod, hsource, htarget, hleft, hright⟩ :=
     exists_simultaneous_sheetChart hU hV h0U h0V hf hg hzero hdim ht hO h0O
   have hballU : IsOpen {x : U | (x : D) ∈ Metric.ball 0 a} :=
-    Metric.isOpen_ball.preimage continuous_subtype_val
+    Metric.isOpen_ball.preimage continuous_subtypeVal
   have hballV : IsOpen {z : V | (z : Z) ∈ Metric.ball 0 a} :=
-    Metric.isOpen_ball.preimage continuous_subtype_val
+    Metric.isOpen_ball.preimage continuous_subtypeVal
   obtain ⟨A, hA, hpreA⟩ := hembf.isInducing.isOpen_iff.mp hballU
   obtain ⟨B, hB, hpreB⟩ := hembg.isInducing.isOpen_iff.mp hballV
   have h0A : f 0 ∈ A := by

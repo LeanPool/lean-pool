@@ -529,7 +529,7 @@ private theorem capExp_single_add {a : τ} {b : ℕ} {f : τ →₀ ℕ} (ha : a
   classical
   ext i
   rw [Finsupp.mem_support_iff, not_not] at ha
-  simp only [capExp_apply, Finsupp.add_apply, Finsupp.single_apply]
+  simp only [capExp_apply, add_apply, Finsupp.single_apply]
   split_ifs with h
   · subst h
     rw [ha]

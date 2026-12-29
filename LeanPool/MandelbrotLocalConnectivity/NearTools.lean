@@ -351,7 +351,7 @@ theorem exists_branch (P : Polynomial ℂ) {a : ℂ} {R : ℝ} (hR : 0 < R)
   have hGc : ContinuousOn G (ball b R) :=
     by
     rw [continuousOn_iff_continuous_domRestrict]
-    refine (continuous_subtype_val.comp g.continuous).congr fun y => ?_
+    refine (continuous_subtypeVal.comp g.continuous).congr fun y => ?_
     rw [Set.domRestrict_apply, hGe _ y.2]; rfl
   have hGa : G b = a := by rw [hGe b hb, hg0]
   have hder : ∀ y ∈ ball b R, HasDerivAt G (P.derivative.eval (G y))⁻¹ y := fun y h =>

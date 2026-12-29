@@ -342,7 +342,7 @@ theorem compact_uniform_mollification {n : ℕ} (B : Environment n)
     ∃ f : ℝ≥0 → C(K, ℝ),
       (∀ ε t, Integrable (fun r => φ r * (B i (t.val - ε.val * r) - B i (-(ε.val * r)))) ∧
         f ε t = ∫ r, φ r * (B i (t.val - ε.val * r) - B i (-(ε.val * r)))) ∧
-      Continuous f ∧ f 0 = ⟨fun t => B i t.val, (B i).continuous.comp continuous_subtype_val⟩ := by
+      Continuous f ∧ f 0 = ⟨fun t => B i t.val, (B i).continuous.comp continuous_subtypeVal⟩ := by
   have hφc : Continuous φ := hφ.1.continuous
   let H : ℝ≥0 × ℝ → C(K, ℝ) := fun z =>
     ⟨fun t => B i (t.val - z.1.val * z.2) - B i (-(z.1.val * z.2)), by fun_prop⟩

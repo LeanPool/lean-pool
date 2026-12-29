@@ -757,7 +757,7 @@ theorem RunsWithin.case3Prog_canonical (hO : MeetsContractOn DV c3Ops X.O)
     refine ⟨?_, fun _ _ c hc => by cases hc⟩
     change iso _ _ _ _ _ = ∅
     by_contra hne
-    obtain ⟨g, hg⟩ := Set.nonempty_iff_ne_empty.2 hne
+    obtain ⟨g, hg⟩ := Set.ne_empty_iff_nonempty.1 hne
     obtain ⟨hgG, hσ⟩ := hmove g hg
     exact hlen (c3p_length_eq hVx hVxn hVy hVyn _ hσ)
   have hVyl : 6 ≤ Vy.length := hlen ▸ hm

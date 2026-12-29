@@ -57,7 +57,7 @@ private theorem denominator_estimate {M L R τ r : ℝ} {m : ℕ}
         ring
       _ = Real.exp ((2 * (m : ℝ) + 1) * Real.log 16) := by
         rw [show 2 * (m : ℝ) + 1 = ((2 * m + 1 : ℕ) : ℝ) by push_cast; ring,
-          Real.exp_nat_mul, Real.exp_log (by norm_num)]
+          Real.exp_natCast_mul, Real.exp_log (by norm_num)]
       _ ≤ _ := Real.exp_le_exp.mpr hr_exp
   exact he
 

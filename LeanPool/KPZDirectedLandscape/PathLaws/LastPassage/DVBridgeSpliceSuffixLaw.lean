@@ -95,7 +95,7 @@ theorem measurableSet_suffixEvent {k ℓ : ℕ} (t : ℝ) (ht : 0 < t) (hℓ : 0
   let wall : C(Icc (AiryBridgeGraph.meshTime t ℓ r.castSucc)
       (AiryBridgeGraph.meshTime t ℓ r.succ), ℝ) :=
     h.2.comp ⟨fun u => ((AiryBridgeCellGluing.cellHomeomorph t ht ℓ hℓ r).symm u).val,
-      continuous_subtype_val.comp (AiryBridgeCellGluing.cellHomeomorph t ht ℓ hℓ r).symm.continuous⟩
+      continuous_subtypeVal.comp (AiryBridgeCellGluing.cellHomeomorph t ht ℓ hℓ r).symm.continuous⟩
   have he : suffixEvent t ht hℓ δ hk r h =
       (⋂ i, ⋂ j, {z | i.val < j.val → ∀ u, z j u < z i u}) ∩
       (⋂ i, {z | ∀ u, wall u < z i u}) := by

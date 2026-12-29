@@ -48,7 +48,7 @@ private lemma dense_synthesis {s : ℝ} (hs : (Fintype.card (Fin 3) : ℝ) / 2 <
         Modes.single (-n) (((a.re + a.im) / 2) • v), ?_⟩
       simp only [ContinuousLinearMap.coe_coe]
       ext x
-      rw [map_add, ContinuousMap.add_apply, Modes.coe_toContinuous, Modes.coe_toContinuous,
+      rw [map_add, add_apply, Modes.coe_toContinuous, Modes.coe_toContinuous,
         Modes.eval_single, Modes.eval_single, smul_smul, smul_smul, ← add_smul]
       change _ = (a * mFourier n x).re • v
       congr 1

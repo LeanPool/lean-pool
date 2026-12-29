@@ -48,7 +48,7 @@ private theorem facet_finrank_eq_four (hX : PolytopeSet X)
     {F : Face X} (hF : F.rank = 5) :
     PolytopeSet (F : Set E) ∧ finrank ℝ (vectorSpan ℝ (F : Set E)) = 4 := by
   have hFne : (F : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff, hF]; omega
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff, hF]; omega
   have hr := Face.rank_eq_finrank_vectorSpan_add_one F hFne
   exact ⟨F.isFaceOf.polytopeSet hX, by omega⟩
 

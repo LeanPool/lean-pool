@@ -154,7 +154,7 @@ private theorem landscapeSheetShift_scale (d : ℝ) (hd : 0 < d) (α β : ℝ) :
   rintro ⟨x, y⟩
   -- Conjugate both shifts by the spatial dilation.
   simp only [Function.comp_apply, landscapeSheetShift, continuumLandscapeScaleSheet,
-    ContinuousMap.coe_mk, ContinuousMap.smul_apply, ContinuousMap.comp_apply, smul_eq_mul,
+    ContinuousMap.coe_mk, smul_apply, ContinuousMap.comp_apply, smul_eq_mul,
     terminalShift_unit_apply, airySheetDiagonalShift,
     div_eq_mul_inv α, div_eq_mul_inv (β - α),
     div_eq_mul_inv (2 * (y - x) * (β - α) + (β - α) ^ 2) d, hk]
@@ -301,7 +301,7 @@ theorem landscapeSheet_diagonal_scaled_law (σ : ProbabilityMeasure C(ℝ × ℝ
     apply ContinuousMap.ext
     rintro ⟨x, y⟩
     simp only [Function.comp_apply, airySheetDiagonalShift, continuumLandscapeScaleSheet,
-      ContinuousMap.comp_apply, ContinuousMap.smul_apply, ContinuousMap.coe_mk, b, add_mul]
+      ContinuousMap.comp_apply, smul_apply, ContinuousMap.coe_mk, b, add_mul]
   have hs := measurable_scaleSheet d hd
   rw [Measure.map_map (measurable_airySheet_diagonalShift a) hs, hcomm,
     ← Measure.map_map hs (measurable_airySheet_diagonalShift b), hdiag]
@@ -320,7 +320,7 @@ theorem landscapeSheet_reflection_scaled_law (σ : ProbabilityMeasure C(ℝ × �
     apply ContinuousMap.ext
     rintro ⟨x, y⟩
     simp only [Function.comp_apply, airySheetReflection, continuumLandscapeScaleSheet,
-      ContinuousMap.comp_apply, ContinuousMap.smul_apply, ContinuousMap.coe_mk, neg_mul]
+      ContinuousMap.comp_apply, smul_apply, ContinuousMap.coe_mk, neg_mul]
   have hs := measurable_scaleSheet d hd
   have hr := continuous_airySheetReflection.measurable
   rw [Measure.map_map hr hs, hcomm, ← Measure.map_map hs hr, hreflect]

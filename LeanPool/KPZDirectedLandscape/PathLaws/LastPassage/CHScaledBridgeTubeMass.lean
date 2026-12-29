@@ -108,10 +108,10 @@ theorem ch_equal_endpoint_bridge_scaled_tube_mass (r : ℝ) (hr : 0 < r) :
         constructor
         · intro hp x
           obtain ⟨u, rfl⟩ := hsurj x
-          simpa only [ContinuousMap.sub_apply, ContinuousMap.const_apply] using (hpoint u).mp (hp u)
+          simpa only [sub_apply, ContinuousMap.const_apply] using (hpoint u).mp (hp u)
         · intro hp u
           apply (hpoint u).mpr
-          simpa only [ContinuousMap.sub_apply, ContinuousMap.const_apply] using hp
+          simpa only [sub_apply, ContinuousMap.const_apply] using hp
             (affineIntervalTime T e u)
       rw [hevent] at hmeasure
       exact hmeasure.symm

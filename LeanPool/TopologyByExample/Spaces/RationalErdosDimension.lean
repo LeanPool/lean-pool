@@ -35,7 +35,7 @@ theorem continuous_sphereCoordinates (c : ErdosSpace) (r : ℝ) :
   intro i
   apply Rat.isEmbedding_coe_real.isInducing.continuous_iff.mpr
   simpa only [Function.comp_def, sphereCoordinates, coordinate_cast] using
-    (continuous_coordinate i).comp continuous_subtype_val
+    (continuous_coordinate i).comp continuous_subtypeVal
 
 /-- On a metric sphere, rational coordinates determine the norm topology. -/
 theorem isInducing_sphereCoordinates (c : ErdosSpace) (r : ℝ) :

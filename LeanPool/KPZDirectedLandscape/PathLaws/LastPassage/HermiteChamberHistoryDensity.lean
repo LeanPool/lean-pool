@@ -43,13 +43,13 @@ theorem brownianChamberEntranceHistoryLaw_one_normalized (n : ℕ) (t : ℕ → 
   have hf : Measurable f := by
     apply Measurable.subtype_mk
     exact Measurable.of_eval (fun i => measurable_const.mul
-      ((measurable_pi_apply i).comp measurable_subtype_coe))
+      ((measurable_pi_apply i).comp measurable_subtypeVal))
   have hg : Measurable g := by
     dsimp only [g]
     apply Measurable.of_eval
     intro i
     have he : Measurable (fun Y : Fin 1 → BrownianChamber n => (Y 0).1 i) :=
-      (measurable_pi_apply i).comp (measurable_subtype_coe.comp (measurable_pi_apply 0))
+      (measurable_pi_apply i).comp (measurable_subtypeVal.comp (measurable_pi_apply 0))
     exact he.div measurable_const
   have hh : Measurable h := Measurable.of_eval (fun _ => measurable_id)
   -- Represent the entrance law at time t as the scaled unit-time law.
@@ -234,7 +234,7 @@ theorem brownianChamberEntranceHistoryLaw_block_scaled_density (n k : ℕ)
     exact (hk.mul (hV.measurable.comp (measurable_pi_apply l.succ))).div
       (hV.measurable.comp (measurable_pi_apply l.castSucc))
   have hc : Measurable (fun Y : Fin (k + 1) → BrownianChamber n => fun j => (Y j).1) :=
-    Measurable.of_eval fun j => measurable_subtype_coe.comp (measurable_pi_apply j)
+    Measurable.of_eval fun j => measurable_subtypeVal.comp (measurable_pi_apply j)
   have hf : Measurable (fun x : Fin (k + 1) → Fin n → ℝ => fun j i => a j * x j i) := by
     fun_prop
   -- Push the actual ambient history density through the block map.

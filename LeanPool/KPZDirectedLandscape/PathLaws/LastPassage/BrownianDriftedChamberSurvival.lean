@@ -102,7 +102,7 @@ endpoint integral, by `brownianChamberPathsKernel_map_drift` and
 theorem drifted_chamber_survival_integral {n : ℕ} (T : ℝ≥0)
     (hT : (0 : ℝ) < T) (x ξ : Fin n → ℝ) (hx : StrictMono x) :
     ((brownianChamberPathsKernel n T x).map
-      (fun p i => p i + ⟨fun s => ξ i * s.1, continuous_const.mul continuous_subtype_val⟩)
+      (fun p i => p i + ⟨fun s => ξ i * s.1, continuous_const.mul continuous_subtypeVal⟩)
       (brownianChamberSurvival T)).toReal =
     ∫ y in {y : Fin n → ℝ | StrictMono y},
       Real.exp (∑ i, (ξ i * (y i - x i) - ξ i ^ 2 * (T : ℝ) / 2)) *
@@ -146,7 +146,7 @@ theorem drifted_chamber_survival_integral {n : ℕ} (T : ℝ≥0)
     (integrable_drifted_chamber_determinant T hT x ξ).integrableOn
   -- Transfer the terminal weight through the killed endpoint map.
   have hmass : ((brownianChamberPathsKernel n T x).map
-      (fun p i => p i + ⟨fun s => ξ i * s.1, continuous_const.mul continuous_subtype_val⟩)) A =
+      (fun p i => p i + ⟨fun s => ξ i * s.1, continuous_const.mul continuous_subtypeVal⟩)) A =
       ENNReal.ofReal (∫ y in C, w y * d y) := by
     rw [brownianChamberPathsKernel_map_drift T hT x ξ, withDensity_apply _ hA]
     change (∫⁻ p, ENNReal.ofReal (w (e p)) ∂(brownianChamberPathsKernel n T x).restrict A) = _
@@ -186,7 +186,7 @@ probabilities, by `drifted_chamber_survival_integral` and
 theorem drifted_chamber_survival_gaussian_sum {n : ℕ} (T : ℝ≥0)
     (hT : (0 : ℝ) < T) (x ξ : Fin n → ℝ) (hx : StrictMono x) :
     ((brownianChamberPathsKernel n T x).map
-      (fun p i => p i + ⟨fun s => ξ i * s.1, continuous_const.mul continuous_subtype_val⟩)
+      (fun p i => p i + ⟨fun s => ξ i * s.1, continuous_const.mul continuous_subtypeVal⟩)
       (brownianChamberSurvival T)).toReal =
     ∑ σ : Equiv.Perm (Fin n), (Equiv.Perm.sign σ : ℝ) *
       Real.exp (∑ i, ξ i * (x (σ i) - x i)) *
@@ -213,7 +213,7 @@ theorem drifted_chamber_survival_limit {n : ℕ} (x ξ : Fin n → ℝ)
     (hx : StrictMono x) (hξ : StrictMono ξ) :
     Tendsto (fun T : ℝ≥0 =>
       ((brownianChamberPathsKernel n T x).map
-        (fun p i => p i + ⟨fun s => ξ i * s.1, continuous_const.mul continuous_subtype_val⟩)
+        (fun p i => p i + ⟨fun s => ξ i * s.1, continuous_const.mul continuous_subtypeVal⟩)
         (brownianChamberSurvival T)).toReal) atTop
       (𝓝 (Real.exp (-(∑ i, ξ i * x i)) *
         Matrix.det (Matrix.of fun i j => Real.exp (x i * ξ j)))) := by
@@ -254,7 +254,7 @@ theorem drifted_brownian_chamber_survival {n : ℕ} (x ξ : Fin n → ℝ)
     {w | ∀ t : ℝ≥0, t ≤ k → StrictMono (fun i => x i + w i t + ξ i * (t : ℝ))}
   let F := fun (T : ℝ≥0) (w : Fin n → C(ℝ≥0, ℝ)) i =>
     brownianChamberPath T (x i) (w i) +
-      ⟨fun s => ξ i * s.1, continuous_const.mul continuous_subtype_val⟩
+      ⟨fun s => ξ i * s.1, continuous_const.mul continuous_subtypeVal⟩
   have hF (T : ℝ≥0) : Measurable (F T) := by
     apply measurable_pi_iff.mpr
     intro i
@@ -288,10 +288,10 @@ theorem drifted_brownian_chamber_survival {n : ℕ} (x ξ : Fin n → ℝ)
   -- Each finite event is the compact drifted path survival event.
   have hmass (k : ℕ) : P (E k) =
       ((brownianChamberPathsKernel n k x).map
-        (fun p i => p i + ⟨fun s => ξ i * s.1, continuous_const.mul continuous_subtype_val⟩))
+        (fun p i => p i + ⟨fun s => ξ i * s.1, continuous_const.mul continuous_subtypeVal⟩))
           (brownianChamberSurvival k) := by
     have hshift : Measurable (fun p : Fin n → C(Set.Icc (0 : ℝ) (k : ℝ≥0), ℝ) =>
-        fun i => p i + ⟨fun s => ξ i * s.1, continuous_const.mul continuous_subtype_val⟩) := by
+        fun i => p i + ⟨fun s => ξ i * s.1, continuous_const.mul continuous_subtypeVal⟩) := by
       fun_prop
     have hbase : (P.map (fun w i => brownianChamberPath (k : ℝ≥0) (x i) (w i))) =
         brownianChamberPathsKernel n k x := by

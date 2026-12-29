@@ -209,7 +209,7 @@ end Labels
 private theorem nonempty_and_ne_of_rank_eq' (hfull : FullDim X) (hd : 1 ≤ finrank ℝ E)
     {G : Face X} (hG : G.rank = finrank ℝ E) : (G : Set E).Nonempty ∧ (G : Set E) ≠ X := by
   have hne : (G : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff, hG]
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff, hG]
     omega
   refine ⟨hne, fun h ↦ ?_⟩
   have := Face.rank_eq_finrank_vectorSpan_add_one G hne
@@ -219,7 +219,7 @@ private theorem nonempty_and_ne_of_rank_eq' (hfull : FullDim X) (hd : 1 ≤ finr
 /-- A ridge (rank `finrank E - 1 ≥ 1`) is nonempty. -/
 private theorem nonempty_of_ridge {R : Face X} (hd : 2 ≤ finrank ℝ E)
     (hR : R.rank + 1 = finrank ℝ E) : (R : Set E).Nonempty := by
-  rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff]
+  rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff]
   omega
 
 /-- Pigeonhole for the facets through a ridge: of any three, two are equal. -/

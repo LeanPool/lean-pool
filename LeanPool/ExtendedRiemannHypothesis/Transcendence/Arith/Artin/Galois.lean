@@ -23,7 +23,7 @@ variable {k : Type} [Field k] {K L : IntermediateField ℚ ℂ}
 
 theorem isOpenMap_inclusion_GK [NumberField L] (h : K ≤ L) :
     IsOpenMap (Subgroup.inclusion (GK_antitone h)) :=
-  (isOpen_GK L).isOpenMap_subtype_val.subtype_mk _
+  (isOpen_GK L).isOpenMap_subtypeVal.subtype_mk _
 
 namespace Artin
 

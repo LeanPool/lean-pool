@@ -480,8 +480,7 @@ private theorem encounter_moment_on_fine_grid
   rw [← he]
   exact hMIntegral b hb
 
-theorem encounter_moment_at_scale
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+theorem encounter_moment_at_scale (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (k : ℕ) (hk₂ : 2 ≤ k) (t : ℝ) (ht : |t| ≤ 5 / 4)
     (j : ℕ) (hj : 1 ≤ j) (ε β a c lam₁ υ A₀ l₁ l₂ c₁ uStar ε' Cε₀ lam Z Cp Bp K CE CF CM C₀ Bmax :
@@ -502,8 +501,7 @@ theorem encounter_moment_at_scale
     (hEbad : P (encounterLayerEnds μ k t Cp Bp)ᶜ ≤ ENNReal.ofReal (CE * ((k ^ 20 : ℕ) : ℝ) ^ (-(6 *
       (j : ℝ)))))
     (hFbad : P {ω | ∃ i₀ y₀ : ℤ, |i₀ * ((k : ℤ) ^ 19)| ≤ (k ^ 20 : ℤ) ^ 3 ∧ |y₀| ≤ (k ^ 20 : ℤ) ^ 3
-      ∧
-              (1 / 4 : ℝ) * (radiiExps (k ^ 20) ((k ^ 19)) l₁ l₂).card <
+      ∧ (1 / 4 : ℝ) * (radiiExps (k ^ 20) ((k ^ 19)) l₁ l₂).card <
                 (((radiiExps (k ^ 20) ((k ^ 19)) l₁ l₂).filter fun j =>
                   ENNReal.ofReal Z < shellZ μ t (y₀ - t * (i₀ * (k ^ 19))) ((k ^ 19)) ((4 * ((k :
                     ℝ) ^ 20) ^ (101 / 100 : ℝ)))
@@ -525,12 +523,10 @@ theorem encounter_moment_at_scale
     (G : ℕ → ℝ → ℕ → ℤ → ℤ → Set (Config 1))
     (hG : ∀ k t ρ κ y, MeasurableSet (G k t ρ κ y) ∧
       IsDeterminedOutside (approachBoxEdges μ t (k ^ 19) ρ κ y)ᶜ (G k t ρ κ y))
-    (hMoment : ∀ ρ : ℕ, ρM ≤ ρ →
-      ((ρ * k ^ 19 : ℕ) : ℝ) ≤ 4 * ((k ^ 20 : ℕ) : ℝ) ^ (1.01 : ℝ) →
+    (hMoment : ∀ ρ : ℕ, ρM ≤ ρ → ((ρ * k ^ 19 : ℕ) : ℝ) ≤ 4 * ((k ^ 20 : ℕ) : ℝ) ^ (1.01 : ℝ) →
       (∀ κ y : ℤ, ENNReal.ofReal (1 - Real.exp (-2 * (Real.log 2 + (6 * (j : ℝ) + 6) / a))) ≤
         P (G k t ρ κ y)) ∧
-      ∀ (i₀ i₁ : ℤ) (Z : Finset (ℤ × ℤ)),
-        (∀ z ∈ Z, i₀ + 20 * ρ ≤ z.1 ∧ z.1 + 20 * ρ ≤ i₁) →
+      ∀ (i₀ i₁ : ℤ) (Z : Finset (ℤ × ℤ)), (∀ z ∈ Z, i₀ + 20 * ρ ≤ z.1 ∧ z.1 + 20 * ρ ≤ i₁) →
         (∀ a c : ℝ, (Z.filter fun z => a ≤ ((z.1 * (k ^ 19 : ℕ) : ℤ) : ℝ) ∧
             ((z.1 * (k ^ 19 : ℕ) : ℤ) : ℝ) < a + ((ρ * k ^ 19 : ℕ) : ℝ) ∧
             c ≤ lineOffset t 0 (cutSite (k ^ 19) z.1 z.2) ∧
@@ -543,8 +539,7 @@ theorem encounter_moment_at_scale
           layeredValue μ t (k ^ 19) i₀ i₁ (f J) (g J)
               (refill (⋃ z ∈ Z, approachBoxEdges μ t (k ^ 19) ρ z.1 z.2) x ξ) ≠ ⊥) →
         ∫⁻ ξ, (∑ z ∈ Z, (approachEvent μ t (k ^ 19) i₀ i₁ f g ρ C₀ z.1 z.2 ∩ G k t ρ z.1
-          z.2).indicator
-            (fun _ => (1 : ℝ≥0∞))
+          z.2).indicator (fun _ => (1 : ℝ≥0∞))
             (refill (⋃ z ∈ Z, approachBoxEdges μ t (k ^ 19) ρ z.1 z.2) x ξ)) ^ j
           ∂Measure.infinitePi (fun _ : Edge 1 => F) ≤ ENNReal.ofReal CM)
     (hField :
@@ -571,12 +566,10 @@ theorem encounter_moment_at_scale
         l * L ≤ v.1 → v.1 ≤ (l + 1) * L →
         let lo := round ((v.2 0 : ℝ) + t * ((l * L : ℝ) - v.1))
         let hi := round ((v.2 0 : ℝ) + t * ((((l + 1 : ℤ) : ℝ) * L) - v.1))
-        (∃ p : (latticeGraph 1).Walk (cutSite L l lo) v,
-          IsLayeredWalk L l (l + 1) p ∧
+        (∃ p : (latticeGraph 1).Walk (cutSite L l lo) v, IsLayeredWalk L l (l + 1) p ∧
           reducedCost μ t (deriv (slopeCost μ) t) ω p ≤ scaleR μ r t ∧
           ∀ x ∈ p.support, |lineOffset t 0 (x - v)| ≤ scaleW μ r t) ∧
-        (∃ q : (latticeGraph 1).Walk v (cutSite L (l + 1) hi),
-          IsLayeredWalk L l (l + 1) q ∧
+        (∃ q : (latticeGraph 1).Walk v (cutSite L (l + 1) hi), IsLayeredWalk L l (l + 1) q ∧
           reducedCost μ t (deriv (slopeCost μ) t) ω q ≤ scaleR μ r t ∧
           ∀ x ∈ q.support, |lineOffset t 0 (x - v)| ≤ scaleW μ r t)) →
       IsEncounter μ t L a b f g Pstar Rstar i h ω →
@@ -588,8 +581,7 @@ theorem encounter_moment_at_scale
         layeredValue μ t (k ^ 19) i₀ i₁ (f J) (g J) ω ≠ ⊥) :
     let n : ℕ := k ^ 20
     let L : ℕ := k ^ 19
-    let Csum := 12 * (CE + CF + 12) ^ (1 / (j : ℝ)) +
-      (12 / Real.log 2) * CM ^ (1 / (j : ℝ))
+    let Csum := 12 * (CE + CF + 12) ^ (1 / (j : ℝ)) + (12 / Real.log 2) * CM ^ (1 / (j : ℝ))
     (∫⁻ ω, ((encounterSet μ t n L i₀ i₁ f g (Real.log (n : ℝ) ^ A₀)
       (2 * (n : ℝ) ^ (1 - lam₁ + υ)) ω).card : ℝ≥0∞) ^ j ∂P) ≤
       ENNReal.ofReal (Csum ^ j * (n : ℝ) ^ ε) := by
@@ -638,8 +630,7 @@ theorem encounter_moment_at_scale
       exact Real.rpow_le_rpow_of_exponent_le hn (by norm_num)
     exact_mod_cast hh.trans (hN'.trans (mul_le_mul_of_nonneg_left hp (by norm_num)))
   have hAcard : A.card ≤ 12 * n ^ 5 := encounterCandidates_card_le (by exact_mod_cast hn) hm _
-  have hroom (b : ℕ) (hb : b ∈ R) :
-      24 * r b ≤ Rstar ∧ 2 * (r b * (n : ℝ) ^ υ) ≤ Rstar ∧
+  have hroom (b : ℕ) (hb : b ∈ R) : 24 * r b ≤ Rstar ∧ 2 * (r b * (n : ℝ) ^ υ) ≤ Rstar ∧
         r b ≤ 4 * (n : ℝ) ^ (101 / 100 : ℝ) / (2 * Bmax) ∧ r b ≤ n := by
     as_aux_lemma =>
       have hb' := (Finset.mem_filter.mp hb).2.2
@@ -664,8 +655,7 @@ theorem encounter_moment_at_scale
         linarith only [mul_le_mul_of_nonneg_left hh hn₀.le,
           show 0 ≤ (n : ℝ) * (n : ℝ) ^ (1 / 100 : ℝ) by positivity]
       exact ⟨hs'.trans hs, hs, hRmax, h₁⟩
-  have hAgeom (o : ℤ × ℤ) (ho : o ∈ A) :
-      (0 ≤ o.1 ∧ o.1 ≤ m) ∧ Rstar ≤ ((o.1 * L : ℤ) : ℝ) ∧
+  have hAgeom (o : ℤ × ℤ) (ho : o ∈ A) : (0 ≤ o.1 ∧ o.1 ≤ m) ∧ Rstar ≤ ((o.1 * L : ℤ) : ℝ) ∧
       Rstar ≤ (((m - o.1) * L : ℤ) : ℝ) ∧ |o.2 * (d : ℤ)| ≤ (n : ℤ) ^ 3 := by
     simp only [A, encounterCandidates, Finset.mem_filter, Finset.mem_product, Finset.mem_Icc] at ho
     simp only [sub_zero] at ho

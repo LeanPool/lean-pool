@@ -182,7 +182,7 @@ theorem def_DMOP.sobolev_consequence
     exact (hnorm (z i - z j)).trans_lt h
   obtain ⟨w, hw⟩ := cauchySeq_tendsto_of_complete hzC
   have hwS : Tendsto (fun j => (z j : SobolevSpace Ω s)) atTop (𝓝 (w : SobolevSpace Ω s)) :=
-    (continuous_subtype_val.tendsto w).comp hw
+    (continuous_subtypeVal.tendsto w).comp hw
   have hwgrad := (continuous_sobolev_grad.tendsto (w : SobolevSpace Ω s)).comp hwS
   have hweq : (w : SobolevSpace Ω s).grad = hg.toLp g := tendsto_nhds_unique hwgrad hgrad
   have hwg : (w : SobolevSpace Ω s).grad =ᵐ[μ[Ω]] g := hweq ▸ hg.coeFn_toLp

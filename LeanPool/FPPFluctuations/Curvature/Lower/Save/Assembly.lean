@@ -56,7 +56,7 @@ theorem planarSave_probability_pos (F : Measure ℝ≥0) [IsProbabilityMeasure F
   have hb := reg_measure_Iic_pos_of_minWeight_lt F
     (show minWeight F < b from lt_add_of_pos_right _ (Real.toNNReal_pos.mpr he))
   have hfin : F (Iic b) ^ N ≠ ⊤ := ne_top_of_le_ne_top ENNReal.one_ne_top
-    (by simpa only [one_pow] using pow_le_pow_left' (prob_le_one : F (Iic b) ≤ 1) N)
+    (by simpa only [one_pow] using pow_le_pow_left (prob_le_one : F (Iic b) ≤ 1) N)
   have hne : F (Iic b) ≠ 0 := by
     intro hz
     exact hb.ne' (by simp only [Measure.real, hz, ENNReal.toReal_zero])
@@ -65,36 +65,31 @@ theorem planarSave_probability_pos (F : Measure ℝ≥0) [IsProbabilityMeasure F
 /-- At fixed scales, splice the minimizing first-family prefix onto the switch route and
 replace its terminal segment by the three short paths. -/
 theorem planarSave_at_fixed_scale (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) {κ : ℝ} (hκ : 0 < κ)
-    {n m K : ℕ} (hn₂ : 2 ≤ n) {A a l H S D D₀ cstar β ε e : ℝ} {N : ℕ}
-    (hm : 1 ≤ (m : ℝ)) (hβ : 0 ≤ β) (hml : l ≤ (m : ℝ) / 100)
-    (hleft : D₀ * S + 1 ≤ β * (m : ℝ)) (hmR : 2 * (D * S + 1) ≤ (m : ℝ))
-    (hcol : D * S + 1 < β * ((m : ℝ) / 4))
-    (hls : l ≤ Real.sqrt S)
-    (hlenN : 3 * (2 * ⌈D * S⌉₊ + 1) ^ 2 ≤ N)
-    (he : 0 ≤ e) (heN : e * N ≤ 1) (hsaveS : 6 ≤ cstar * S)
-    {I J : Finset ℤ} {g₁ g₂ f : ℤ → ℝ} (hord : PowOrderedOffers μ κ I J g₁ g₂ f)
-    {G : Set (Config 1)} (hG : MeasurableSet G) (hGmass : P Gᶜ ≤ ENNReal.ofReal (ε / 2))
-    (hε : 0 < ε)
-    (hlocal : MeasurableSet (powSaveExceptional μ n K A a l H (powCompetition n I J g₁ g₂ f) univ) ∧
-      (volume.prod P) (powSaveExceptional μ n K A a l H (powCompetition n I J g₁ g₂ f) univ) ≤
-        ENNReal.ofReal (ε / 2))
-    (hdir : ∀ ω ∈ G, ∀ k ∈ I ∪ J, ∀ (y : ℤ) (q : (latticeGraph 1).Walk (vtx 0 k) (vtx n y)),
-      PowNearTerminal n ω f k y q 3 → ∀ j ≤ q.length,
-      PowRegularFrom μ n (q.getVert j) K A a ((m : ℝ) / 100) ω → ForwardAt q j m β)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F) (μ : PtNorm 1)
+    (hμ : IsTimeConstant P μ) {κ : ℝ} (hκ : 0 < κ) {n m K : ℕ} (hn₂ : 2 ≤ n)
+    {A a l H S D D₀ cstar β ε e : ℝ} {N : ℕ} (hm : 1 ≤ (m : ℝ)) (hβ : 0 ≤ β)
+    (hml : l ≤ (m : ℝ) / 100) (hleft : D₀ * S + 1 ≤ β * (m : ℝ)) (hmR : 2 * (D * S + 1) ≤ (m : ℝ))
+    (hcol : D * S + 1 < β * ((m : ℝ) / 4)) (hls : l ≤ Real.sqrt S)
+    (hlenN : 3 * (2 * ⌈D * S⌉₊ + 1) ^ 2 ≤ N) (he : 0 ≤ e) (heN : e * N ≤ 1)
+    (hsaveS : 6 ≤ cstar * S) {I J : Finset ℤ} {g₁ g₂ f : ℤ → ℝ}
+    (hord : PowOrderedOffers μ κ I J g₁ g₂ f) {G : Set (Config 1)} (hG : MeasurableSet G)
+    (hGmass : P Gᶜ ≤ ENNReal.ofReal (ε / 2)) (hε : 0 < ε) (hlocal : MeasurableSet
+    (powSaveExceptional μ n K A a l H (powCompetition n I J g₁ g₂ f) univ) ∧ (volume.prod P)
+    (powSaveExceptional μ n K A a l H (powCompetition n I J g₁ g₂ f) univ) ≤ ENNReal.ofReal
+    (ε / 2)) (hdir : ∀ ω ∈ G, ∀ k ∈ I ∪ J, ∀ (y : ℤ)
+    (q : (latticeGraph 1).Walk (vtx 0 k) (vtx n y)), PowNearTerminal n ω f k y q 3 → ∀ j ≤
+    q.length, PowRegularFrom μ n (q.getVert j) K A a ((m : ℝ) / 100) ω → ForwardAt q j m β)
     (hdetour : ∀ (lag : ℝ) (ω : Config 1) (i j y : ℤ)
-      (Q : (latticeGraph 1).Walk (vtx 0 j) (vtx n y)) (r : ℕ)
-      (γ : (latticeGraph 1).Walk (vtx 0 i) (Q.getVert (r + 1)))
-      (γ' : (latticeGraph 1).Walk (Q.getVert (r + 1)) (vtx n y)),
-      IsSwitchConfig n I J g₁ g₂ f lag ω i j y Q r γ γ' →
+    (Q : (latticeGraph 1).Walk (vtx 0 j) (vtx n y)) (r : ℕ)
+    (γ : (latticeGraph 1).Walk (vtx 0 i) (Q.getVert (r + 1)))
+    (γ' : (latticeGraph 1).Walk (Q.getVert (r + 1)) (vtx n y)), IsSwitchConfig n I J g₁ g₂ f lag ω
+    i j y Q r γ γ' →
       let z := Q.getVert r
       let z' := Q.getVert (r + 1)
       D₀ * S ≤ (z.1 : ℝ) →
       (∀ x ∈ stripCompareBox z 1, PowRegularFrom μ n x K A a (Real.sqrt S) ω) →
       ∃ (k₁ : ℕ) (u w : Vertex 1) (σ₁ : (latticeGraph 1).Walk (γ.getVert k₁) u)
-        (σ₂ : (latticeGraph 1).Walk u w) (σ₃ : (latticeGraph 1).Walk w z'),
-        k₁ ≤ γ.length ∧
+        (σ₂ : (latticeGraph 1).Walk u w) (σ₃ : (latticeGraph 1).Walk w z'), k₁ ≤ γ.length ∧
         σ₁.IsPath ∧ σ₂.IsPath ∧ σ₃.IsPath ∧
         IsStripWalk 0 n σ₁ ∧ IsStripWalk 0 n σ₂ ∧ IsStripWalk 0 n σ₃ ∧
         (∀ x ∈ σ₁.support ++ σ₂.support ++ σ₃.support, ‖point x - point z‖ ≤ D * S) ∧
@@ -103,12 +98,10 @@ theorem planarSave_at_fixed_scale (F : Measure ℝ≥0) [IsProbabilityMeasure F]
             (walkCost ω σ₃ : ℝ) + cstar * S) ≤
           stripTime 0 n ω (γ.getVert k₁) z')
     (L : ℝ × Config 1 → ℝ≥0∞)
-    (hcopyL : ∀ᵐ lag : ℝ ∂volume,
-      ∃ copy : Config 1 → Edge 1 → Option (Edge 1),
+    (hcopyL : ∀ᵐ lag : ℝ ∂volume, ∃ copy : Config 1 → Edge 1 → Option (Edge 1),
         (∀ᵐ ω ∂P, PowCopyTrace n m I J g₁ g₂ lag ω (copy ω)) ∧
         Measurable (fun z : Config 1 × Config 1 => powFill (copy z.1) z.1 z.2) ∧
-        (P.prod P).map (fun z => powFill (copy z.1) z.1 z.2) = P ∧
-        (∀ᵐ ω ∂P, ∀ ξ : Config 1,
+        (P.prod P).map (fun z => powFill (copy z.1) z.1 z.2) = P ∧ (∀ᵐ ω ∂P, ∀ ξ : Config 1,
           ∀ (move : Bool) (i y : ℤ) (γ : (latticeGraph 1).Walk (vtx 0 i) (vtx n y)),
             i ∈ (if move then I else J) → IsStripWalk 0 n γ →
             (∀ x : Vertex 1, γ.support.count x ≤ 2) →
@@ -118,15 +111,12 @@ theorem planarSave_at_fixed_scale (F : Measure ℝ≥0) [IsProbabilityMeasure F]
               (powCompetition n I J g₁ g₂ f).U ω lag + 3 →
             (∑ j ∈ Finset.range γ.length, powEdgeExcess move m ω (powFill (copy ω) ω ξ)
               (γ.getVert j) (γ.getVert (j + 1))) ≤ L (lag, ω))) :
-    ∃ B : Set (ℝ × Config 1), MeasurableSet B ∧
-      (volume.prod P) B ≤ ENNReal.ofReal ε ∧
-      (∀ᵐ lag : ℝ ∂volume,
-        ∃ copy : Config 1 → Edge 1 → Option (Edge 1),
+    ∃ B : Set (ℝ × Config 1), MeasurableSet B ∧ (volume.prod P) B ≤ ENNReal.ofReal ε ∧
+      (∀ᵐ lag : ℝ ∂volume, ∃ copy : Config 1 → Edge 1 → Option (Edge 1),
           (∀ᵐ ω ∂P, PowCopyTrace n m I J g₁ g₂ lag ω (copy ω)) ∧
           Measurable (fun z : Config 1 × Config 1 => powFill (copy z.1) z.1 z.2) ∧
           (P.prod P).map (fun z => powFill (copy z.1) z.1 z.2) = P ∧
-          (∀ᵐ ω ∂P, (∀ ξ : Config 1,
-            powShiftedTwoMin n m (powFill (copy ω) ω ξ) I J g₁ g₂ f lag ≤
+          (∀ᵐ ω ∂P, (∀ ξ : Config 1, powShiftedTwoMin n m (powFill (copy ω) ω ξ) I J g₁ g₂ f lag ≤
               (powCompetition n I J g₁ g₂ f).U ω lag + (L (lag, ω) : EReal)) ∧
             ((lag, ω) ∉ B → PowSwitch n (4 * m : ℝ) ω I J g₁ g₂ f lag →
               F (Iic (minWeight F + Real.toNNReal e)) ^ N ≤ P {ξ |

@@ -75,7 +75,7 @@ private theorem measurable_polymerSubseqLimitMeasure (D : Set ℝ)
         (fun m => (m (polymerPairIndexOfProof h)).1) := by
       rw [RandomMeasure.borel_positiveRadonMeasure_eq_comap]
       rw [measurable_comap_iff]
-      exact measurable_subtype_coe.comp (measurable_fst.comp hEval)
+      exact measurable_subtypeVal.comp (measurable_fst.comp hEval)
     exact RandomMeasure.measurable_coe_positiveRadonMeasure.comp hfst
   · simp only [polymerSubseqLimitMeasure, dite_eq_right h]
     exact measurable_const

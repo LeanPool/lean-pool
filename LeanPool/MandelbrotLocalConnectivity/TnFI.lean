@@ -241,7 +241,7 @@ theorem close {y₀ y' α e β : ℂ} {U' W : Set ℂ} (Z : Zero c n t t' y₀ y
   have e1 : deriv (f c)^[n] x * exp (-(L - w)) = exp w :=
     by rw [← hL, ← Complex.exp_add]; congr 1; ring
   have hroot : exp w ^ q = 1 := by
-    rw [← exp_nat_mul, hw, show (q : ℂ) * (2 * π * I * (ν / q)) = ν * (2 * π * I) by field_simp,
+    rw [← exp_natCast_mul, hw, show (q : ℂ) * (2 * π * I * (ν / q)) = ν * (2 * π * I) by field_simp,
         exp_int_mul_two_pi_mul_I]
   have hne : exp w ≠ 1 := fun h1 => by
     obtain ⟨k, hk⟩ := Complex.exp_eq_one_iff.1 h1

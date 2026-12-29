@@ -15,16 +15,16 @@ public import LeanPool.SumOfSquares.SumsOfSquares
 public import Mathlib.Algebra.MvPolynomial.CommRing
 public import Mathlib.Algebra.MvPolynomial.Equiv
 public import Mathlib.Algebra.MvPolynomial.Funext
+public import Mathlib.Algebra.MvPolynomial.Monad
 public import Mathlib.Algebra.MvPolynomial.PDeriv
 public import Mathlib.Data.Fintype.Option
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 public import Mathlib.RingTheory.MvPolynomial.Symmetric.Defs
 public import TauCeti.Algebra.MvPolynomial.Degrees
-public import TauCeti.Algebra.MvPolynomial.Monad
 public import TauCeti.Algebra.MvPolynomial.PDeriv
 public import TauCeti.Data.Finsupp.Multiset
-public import TauCeti.RingTheory.MvPolynomial.Homogeneous
+public import TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic
 
 /-!
 # Multivariate polynomials
@@ -208,14 +208,6 @@ theorem totalDegree_list_sum_le {R : Type*} [CommSemiring R] {l : List (MvPolyno
     rw [List.sum_cons]
     exact (totalDegree_add _ _).trans (max_le (h p List.mem_cons_self)
       (ih fun q hq ↦ h q (List.mem_cons_of_mem _ hq)))
-
-/-- Substitution by polynomials of degree at most `D` increases total degree by a factor
-of at most `D`. -/
-theorem totalDegree_aeval_le {τ R : Type*} [CommSemiring R] {f : σ → MvPolynomial τ R}
-    {D : ℕ} (p : MvPolynomial σ R) (hf : ∀ i, (f i).totalDegree ≤ D) :
-    (aeval f p).totalDegree ≤ p.totalDegree * D := by
-  rw [aeval_eq_bind₁]
-  exact totalDegree_bind₁_le hf p
 
 /-- A finite set is determined by the exponent vector of its square-free monomial. -/
 theorem _root_.Finsupp.sum_single_one_injective {ι : Type*} :
@@ -486,7 +478,7 @@ theorem weightedHomogeneousComponent_mul_self {R : Type*} [CommSemiring R] {w : 
 of squares vanishes at every point. -/
 instance {R : Type*} [CommRing R] [IsDomain R] [IsFormallyReal R] :
     IsFormallyReal (MvPolynomial σ R) :=
-  IsFormallyReal.of_eq_zero_of_eq_zero_of_mul_self_add fun {s a} hs h ↦ by
+  IsFormallyReal.of_eq_zero_of_mul_self_add fun {s a} hs h ↦ by
     have : CharZero R := IsFormallyReal.charZero R
     have : Infinite R := Infinite.of_injective _ Nat.cast_injective
     refine MvPolynomial.funext fun x ↦ ?_
@@ -567,7 +559,7 @@ private theorem coeff_pderiv_of_le_one (hp : ∀ m ∈ p.support, m e ≤ 1) (γ
   · rw [h, Nat.cast_zero, zero_add, mul_one]
   · rw [notMem_support_iff.1 fun hm ↦ h ?_, zero_mul]
     have := hp _ hm
-    rw [Finsupp.add_apply, Finsupp.single_eq_same] at this
+    rw [add_apply, Finsupp.single_eq_same] at this
     omega
 
 /-- For `p` of degree at most `1` in `xₑ`, `p - xₑ ∂ₑ p` is `p` at `xₑ = 0`: its coefficients are
@@ -621,7 +613,7 @@ theorem le_one_of_mem_support_sub_X_mul_pderiv (hp : ∀ m ∈ p.support, ∀ i,
 /-- `∂ₑ p` is multilinear for multilinear `p`. -/
 theorem le_one_of_mem_support_pderiv (hp : ∀ m ∈ p.support, ∀ i, m i ≤ 1) (e : σ) :
     ∀ γ ∈ (pderiv e p).support, ∀ i, γ i ≤ 1 := fun _ hγ i ↦
-  (le_self_add.trans_eq (Finsupp.add_apply _ _ i).symm).trans
+  (le_self_add.trans_eq (add_apply _ _ i).symm).trans
     (hp _ (mem_support_pderiv (fun m hm ↦ hp m hm e) hγ).2 i)
 
 /-- `p - xₑ ∂ₑ p` has degree at most that of `p`, for `p` of degree at most `1` in `xₑ`. -/

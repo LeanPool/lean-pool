@@ -381,7 +381,7 @@ theorem ch_central_acceptance_and_gap_uniform_threshold_physical
       | zero => exact Fin.elim0 i
       | succ m =>
         let q : Fin (m + 2) → C(J, ℝ) :=
-          fun j => (p j).comp ⟨inc, continuous_subtype_val.subtype_mk _⟩
+          fun j => (p j).comp ⟨inc, continuous_subtypeVal.subtype_mk _⟩
         obtain ⟨j, v, hleast, htest⟩ := ch_adjacent_gap_compact_minimum hmid.le m q δ
         exact ⟨j, v, hleast, htest.mpr ⟨i, u, hu⟩⟩
     · rintro ⟨i, u, _, hu⟩

@@ -124,7 +124,7 @@ theorem windingPair_ker {n : ℕ∞} (hg : Bundle.Gauge 1 1 n g) :
   have H (γ : ℝ → DiskBundle) (hγ : Smooth 1 γ) (e : γ 1 = γ 0) :
       coverProjection (UniversalGaugeCover.wind (fun s => SpinGaugeGroup.vert (g (γ s)))) = 1 :=
     UniversalGaugeCover.proj_wind_loop ((vert_continuous hg).comp (hγ.continuous.comp
-      continuous_subtype_val))
+      continuous_subtypeVal))
       (by simp [e])
   exact Prod.ext (H A smA A1) (H B smB B1)
 
@@ -144,8 +144,8 @@ theorem windingPair_mul (hg : Bundle.Gauge 1 1 0 g) (hh : Bundle.Gauge 1 1 0 h) 
       simp
     rw [eq]
     exact UniversalGaugeCover.wind_mul
-      ((vert_continuous hg).comp (hγ.continuous.comp continuous_subtype_val))
-      ((vert_continuous hh).comp (hγ.continuous.comp continuous_subtype_val))
+      ((vert_continuous hg).comp (hγ.continuous.comp continuous_subtypeVal))
+      ((vert_continuous hh).comp (hγ.continuous.comp continuous_subtypeVal))
       (by simp [run, e])
   exact Prod.ext (H A smA A1) (H B smB B1)
 

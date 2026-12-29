@@ -134,7 +134,7 @@ theorem map_equilibriumMap_oddWeights (hB : IsAntipodal B) :
       exact LinearMap.mem_range_self _ _
     · have hα : hB.weightNeg ω = -ω := by
         ext e
-        rw [weightNeg_apply, hB.mem_oddWeights_iff.1 hω e, Finsupp.neg_apply]
+        rw [weightNeg_apply, hB.mem_oddWeights_iff.1 hω e, neg_apply]
       rw [← loadNeg_eq_neg_iff, ← hB.equilibriumMap_weightNeg, hα, map_neg]
   obtain ⟨hrow, hev⟩ := Submodule.mem_inf.1 hf
   rw [← range_equilibriumMap] at hrow
@@ -173,7 +173,7 @@ theorem loadNeg_single (y w : E) : loadNeg (Finsupp.single y w) = Finsupp.single
 
 /-- The symmetrization `g - J g` is `x ↦ g(x) + g(-x)`. -/
 theorem sub_loadNeg_apply (g : E →₀ E) (x : E) : (g - loadNeg g) x = g x + g (-x) := by
-  rw [Finsupp.sub_apply, loadNeg_apply, sub_neg_eq_add]
+  rw [sub_apply, loadNeg_apply, sub_neg_eq_add]
 
 /-- The symmetrization `g - J g` is even. -/
 theorem sub_loadNeg_mem_evenLoads (g : E →₀ E) : g - loadNeg g ∈ evenLoads := by
@@ -213,7 +213,7 @@ theorem finrank_eqLoads_inf_evenLoads {X : Set E} (hX : X.Finite) (hneg : ∀ x 
     2 * finrank ℝ ↥(eqLoads X ⊓ evenLoads) + 2 * finrank ℝ E = finrank ℝ E * X.ncard := by
   classical
   have : FiniteDimensional ℝ E := by
-    have h := finiteDimensional_vectorSpan_of_finite ℝ hX
+    have h := finite_vectorSpan_of_finite ℝ hX
     rw [hspan] at h
     exact Module.Finite.equiv Submodule.topEquiv
   obtain ⟨H, hHX, hH, hcov⟩ := exists_transversal_of_involutive (σ := (Neg.neg : E → E))

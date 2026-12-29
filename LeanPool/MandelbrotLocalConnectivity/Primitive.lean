@@ -51,7 +51,7 @@ lemma isDisk_unif {ψ : ℂ → ℂ} {V : Set ℂ} {a : ℂ} (h : Unif ψ V a) (
     intro r hr u v hu hv
     have hrb : closedBall (0 : ℂ) r ⊆ ball 0 1 := closedBall_subset_ball hr.2
     let φ : closedBall (0 : ℂ) r → ℂ := fun x => ψ x
-    have hφ : Continuous φ := h.diff.continuousOn.comp_continuous continuous_subtype_val fun x =>
+    have hφ : Continuous φ := h.diff.continuousOn.comp_continuous continuous_subtypeVal fun x =>
         hrb x.2
     have hran : range φ = ψ '' closedBall 0 r := by rw [image_eq_range]
     have : CompactSpace (closedBall (0 : ℂ) r) := isCompact_iff_compactSpace.1

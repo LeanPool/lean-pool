@@ -121,7 +121,7 @@ theorem onto_of (h2 : ChiCont) (hU : Uniq) : Onto := by
         => tendsto_of_subseq_tendsto fun ns hns => ?_)
     obtain ⟨y, φ, hφ, hy⟩ := CompactSpace.tendsto_subseq fun k => χ (c (ns k))
     refine ⟨φ, ?_⟩
-    have hl := (continuous_subtype_val.tendsto c₀).comp (hc.comp (hns.comp hφ.tendsto_atTop))
+    have hl := (continuous_subtypeVal.tendsto c₀).comp (hc.comp (hns.comp hφ.tendsto_atTop))
     have e := key (fun k => c (ns (φ k))) c₀ y (fun k => (c _).2) c₀.2 hl hy
     change Tendsto (fun k => χ (c (ns (φ k)))) atTop (𝓝 (χ c₀))
     rw [← e]; exact hy
@@ -133,7 +133,7 @@ theorem onto_of (h2 : ChiCont) (hU : Uniq) : Onto := by
     · exact hU n t t' r P c hc c' hc' e e' (χ c) (x1 c hc e) (h ▸ x1 c' hc' e')
   -- the image
   let h : ℂ → ℂ := fun c => (χ c : ℂ)
-  have hhc : ContinuousOn h (Co n t t' r) := continuous_subtype_val.comp_continuousOn hcont
+  have hhc : ContinuousOn h (Co n t t' r) := continuous_subtypeVal.comp_continuousOn hcont
   have hX : h '' Co n t t' r ⊆ M := by rintro _ ⟨c, -, rfl⟩; exact (χ c).2
   have hP : Par ⊆ h '' Co n t t' r := fun y hy => by
     by_cases h4 : y = 1 / 4

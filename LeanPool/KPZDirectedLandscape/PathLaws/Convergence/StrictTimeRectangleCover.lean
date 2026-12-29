@@ -97,8 +97,8 @@ def strictTimeRectangleHomeomorph (i : StrictTimeRectangleIndex) :
   invFun x := ⟨⟨x.1, strictTimeRectangle_subset_domain i x.2⟩, x.2⟩
   left_inv x := by cases x; rfl
   right_inv x := by cases x; rfl
-  continuous_toFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
-  continuous_invFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
+  continuous_toFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
+  continuous_invFun := (continuous_subtypeVal.subtype_mk _).subtype_mk _
 
 /-- Lifted rectangles are compact by `DL.isCompact_brownianPhysicalRectangle`. -/
 theorem isCompact_strictTimeLiftedRectangle (i : StrictTimeRectangleIndex) :
@@ -136,7 +136,7 @@ theorem strictTimeLiftedRectangle_interior_cover :
         (isOpen_lt (continuous_apply 3) continuous_const)))))))
   apply mem_iUnion.mpr
   refine ⟨i, mem_interior_iff_mem_nhds.mpr ?_⟩
-  apply Filter.mem_of_superset ((ho.preimage continuous_subtype_val).mem_nhds
+  apply Filter.mem_of_superset ((ho.preimage continuous_subtypeVal).mem_nhds
     (show z.1 ∈ U from ⟨h0, h0', h1, h1', h2, h2', h3, h3'⟩))
   intro w hw
   change (∀ k, ![-f.R j, -f.R j, f.a j, f.c j] k ≤ w.1 k) ∧

@@ -389,7 +389,7 @@ theorem coeff_embedPerm_ysym
     have hY := congrArg (fun z => z.coeff (embedPerm (Nat.le_succ n) ρ))
       (YoungTab.invariant_ysym cellP _ (embedPerm_mem_colStab cellQ cellP H ha) _
         (embedPerm_mem_rowStab cellQ cellP H hb))
-    simp only [coeff_mul_single_apply, coeff_single_mul_apply, coeff_smul, Finsupp.smul_apply,
+    simp only [coeff_mul_single_apply, coeff_single_mul_apply, coeff_smul, smul_apply,
       smul_eq_mul, one_mul, mul_one, sign_embedPerm] at hY ⊢
     rw [hy, hy, ← hY, embedPerm_mul, embedPerm_mul, embedPerm_inv, embedPerm_inv]
   have h1 := YoungTab.eq_smul_ysym_of_invariant cellQ hinv
@@ -417,7 +417,7 @@ theorem sum_coeff_mapDomain_mul (x : MonoidAlgebra ℂ (Perm (Fin l)))
   | zero => simp
   | add x y hx hy =>
     rw [mapDomain_add]
-    simp only [coeff_add, Finsupp.add_apply, add_mul, Finset.sum_add_distrib, hx, hy]
+    simp only [coeff_add, add_apply, add_mul, Finset.sum_add_distrib, hx, hy]
   | single σ r =>
     rw [mapDomain_single, sum_coeff_single_mul, sum_coeff_single_mul, embedHom_apply]
 
@@ -428,8 +428,8 @@ theorem coeff_mapDomain_mul_embed (x : MonoidAlgebra ℂ (Perm (Fin l)))
   induction x using MonoidAlgebra.induction_linear with
   | zero => simp
   | add x x' hx hx' =>
-    rw [mapDomain_add, add_mul, add_mul, coeff_add, coeff_add, Finsupp.add_apply,
-      Finsupp.add_apply, hx, hx']
+    rw [mapDomain_add, add_mul, add_mul, coeff_add, coeff_add, add_apply,
+      add_apply, hx, hx']
   | single σ r =>
     rw [mapDomain_single, coeff_single_mul_apply, coeff_single_mul_apply, embedHom_apply,
       ← embedPerm_inv, ← embedPerm_mul, hY]
@@ -1141,7 +1141,7 @@ theorem sum_neg_log_le (k : ℕ) {t : ℝ} (ht : 0 < t) :
   set z := Real.exp (-t) ^ (j + 1) with hz
   have hz0 : 0 < z := pow_pos hx0 _
   have hzexp : z = Real.exp (-(t * (j + 1))) := by
-    rw [hz, ← Real.exp_nat_mul]; congr 1; push_cast; ring
+    rw [hz, ← Real.exp_natCast_mul]; congr 1; push_cast; ring
   have hz1 : z < 1 := by rw [hzexp]; exact Real.exp_lt_one_iff.2 (by nlinarith)
   have hgeo : ∑ i : Fin k, z ^ (i.val + 1) ≤ z / (1 - z) := by
     rw [Fin.sum_univ_eq_sum_range (fun i => z ^ (i + 1)) k]
@@ -1188,7 +1188,7 @@ theorem card_partition_le_exp (k : ℕ) :
   rw [hprod] at hgen
   have hlog := sum_neg_log_le k ht0
   have hpow : Real.exp (-t) ^ k = Real.exp (-(t * k)) := by
-    rw [← Real.exp_nat_mul]; congr 1; ring
+    rw [← Real.exp_natCast_mul]; congr 1; ring
   rw [hpow] at hgen
   have h1 : (Fintype.card (Nat.Partition k) : ℝ) ≤
       Real.exp (Real.pi ^ 2 / (6 * t)) * Real.exp (t * k) := by
@@ -1228,10 +1228,10 @@ theorem prod_one_add_of_diag_eq_zero (E : Matrix (Fin n) (Fin n) ℂ) (hE : ∀ 
     (σ : Perm (Fin n)) :
     ∏ i, (1 + E) i (σ i) = ∏ i ∈ σ.support, E i (σ i) := by
   rw [← Finset.prod_subset (Finset.subset_univ σ.support) fun i _ hi => by
-    rw [Perm.notMem_support] at hi
+    rw [Perm.notMem_supportFinset_iff] at hi
     rw [hi, Matrix.add_apply, Matrix.one_apply_eq, hE, add_zero]]
   refine Finset.prod_congr rfl fun i hi => ?_
-  rw [Perm.mem_support] at hi
+  rw [Perm.mem_supportFinset_iff] at hi
   rw [Matrix.add_apply, Matrix.one_apply_ne (Ne.symm hi), zero_add]
 
 /-- The expansion `I_p(1 + E) = 1 + ∑_{k=2}^n T_k` for a matrix `E` with zero diagonal. -/
@@ -1247,14 +1247,15 @@ theorem normImmanant_one_add_eq_sum_derangSum (p : Nat.Partition n)
       (t := range (n + 1)) (fun σ _ => mem_range.2 (Nat.lt_succ_of_le
         ((Finset.card_le_univ _).trans_eq (Fintype.card_fin n)))) _).symm
   have hF1 : F 1 = 0 := Finset.sum_eq_zero fun σ hσ =>
-    absurd (mem_filter.1 hσ).2 (Perm.card_support_ne_one σ)
+    absurd (mem_filter.1 hσ).2 (Perm.card_supportFinset_ne_one σ)
   have hF0 : F 0 = spechtChar p 1 := by
     rw [hF]
     simp only
     rw [Finset.sum_eq_single (1 : Perm (Fin n))]
     · simp
     · intro σ hσ hne
-      exact absurd (Perm.support_eq_empty_iff.1 (Finset.card_eq_zero.1 (mem_filter.1 hσ).2)) hne
+      exact absurd (Perm.supportFinset_eq_empty_iff.1 (Finset.card_eq_zero.1 (mem_filter.1 hσ).2))
+          hne
     · intro h
       exact absurd (mem_filter.2 ⟨mem_univ _, by simp⟩) h
   have hsplit : ∑ k ∈ range (n + 1), F k = F 0 + ∑ k ∈ Finset.Icc 2 n, F k := by

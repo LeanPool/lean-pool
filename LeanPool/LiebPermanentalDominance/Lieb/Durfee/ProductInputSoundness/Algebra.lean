@@ -4133,8 +4133,8 @@ open scoped ComplexOrder
 private theorem coeff_starAlg {N : ℕ} (x : MonoidAlgebra ℂ (Perm (Fin N))) (σ : Perm (Fin N)) :
     (starAlg x).coeff σ = star (x.coeff σ⁻¹) := by
   unfold starAlg
-  rw [MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
-  simp only [MonoidAlgebra.coeff_smul, Finsupp.smul_apply, MonoidAlgebra.coeff_single,
+  rw [MonoidAlgebra.coeff_sum, _root_.sum_apply]
+  simp only [MonoidAlgebra.coeff_smul, _root_.smul_apply, MonoidAlgebra.coeff_single,
     Finsupp.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero]
   rw [Finset.sum_eq_single σ⁻¹]
   · simp
@@ -4245,14 +4245,14 @@ theorem algInner_eq_coeff_one {N : ℕ} (x y : MonoidAlgebra ℂ (Perm (Fin N)))
   induction x using MonoidAlgebra.induction_linear with
   | zero => simp [algInner, starAlg_zero]
   | add x₁ x₂ h₁ h₂ =>
-    simp only [algInner, MonoidAlgebra.coeff_add, Finsupp.add_apply, star_add, add_mul,
+    simp only [algInner, MonoidAlgebra.coeff_add, _root_.add_apply, star_add, add_mul,
       Finset.sum_add_distrib, starAlg_add] at h₁ h₂ ⊢
     rw [h₁, h₂]
   | single σ a =>
     induction y using MonoidAlgebra.induction_linear with
     | zero => simp [algInner]
     | add y₁ y₂ h₁ h₂ =>
-      simp only [algInner, MonoidAlgebra.coeff_add, Finsupp.add_apply, mul_add,
+      simp only [algInner, MonoidAlgebra.coeff_add, _root_.add_apply, mul_add,
         Finset.sum_add_distrib] at h₁ h₂ ⊢
       rw [h₁, h₂]
     | single τ b =>
@@ -4288,13 +4288,13 @@ private theorem algInner_add_right {N : ℕ} (x y₁ y₂ : MonoidAlgebra ℂ (P
 
 private theorem algInner_smul_left {N : ℕ} (c : ℂ) (x y : MonoidAlgebra ℂ (Perm (Fin N))) :
     algInner (c • x) y = star c * algInner x y := by
-  simp only [algInner, MonoidAlgebra.coeff_smul, Finsupp.smul_apply, smul_eq_mul, star_mul',
+  simp only [algInner, MonoidAlgebra.coeff_smul, _root_.smul_apply, smul_eq_mul, star_mul',
     Finset.mul_sum]
   exact Finset.sum_congr rfl fun _ _ => by ring
 
 private theorem algInner_smul_right {N : ℕ} (c : ℂ) (x y : MonoidAlgebra ℂ (Perm (Fin N))) :
     algInner x (c • y) = c * algInner x y := by
-  simp only [algInner, MonoidAlgebra.coeff_smul, Finsupp.smul_apply, smul_eq_mul, Finset.mul_sum]
+  simp only [algInner, MonoidAlgebra.coeff_smul, _root_.smul_apply, smul_eq_mul, Finset.mul_sum]
   exact Finset.sum_congr rfl fun _ _ => by ring
 
 theorem algInner_self_eq_zero_iff {N : ℕ} (x : MonoidAlgebra ℂ (Perm (Fin N))) :
@@ -4343,7 +4343,7 @@ theorem coeff_one_eq_sum_trace_spechtAct {N : ℕ} (x : MonoidAlgebra ℂ (Perm 
     rw [← Finset.mul_sum, sum_centralIdempotent, mul_one]
   have hsum_coeff : x.coeff 1 = ∑ ν : Nat.Partition N, (x * centralIdempotent ν).coeff 1 := by
     conv_lhs => rw [hx]
-    rw [MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
+    rw [MonoidAlgebra.coeff_sum, _root_.sum_apply]
   rw [hsum_coeff, Finset.mul_sum]
   refine Finset.sum_congr rfl fun ν _ => ?_
   rw [coeff_mul_one, trace_spechtAct]

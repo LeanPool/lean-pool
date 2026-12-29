@@ -66,7 +66,7 @@ theorem CentralAt.two_le_charge_of_isFullFacet {X : Set E} (hX : PolytopeSet X)
   have hFp : PolytopeSet (F : Set E) := F.isFaceOf.polytopeSet hX
   have h5F : F.rank = 5 := by rw [hF.1, h5]
   have hFne : (F : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff, h5F]; omega
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff, h5F]; omega
   have h4 : finrank ℝ (vectorSpan ℝ (F : Set E)) = 4 := by
     have := Face.rank_eq_finrank_vectorSpan_add_one F hFne
     omega
@@ -96,7 +96,7 @@ theorem CentralAt.three_le_squareCost_of_isFullFacet {X : Set E} (hX : PolytopeS
   have hFp : PolytopeSet (F : Set E) := F.isFaceOf.polytopeSet hX
   have h5F : F.rank = 5 := by rw [hF.1, h5]
   have hFne : (F : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff, h5F]; omega
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff, h5F]; omega
   have h4 : finrank ℝ (vectorSpan ℝ (F : Set E)) = 4 := by
     have := Face.rank_eq_finrank_vectorSpan_add_one F hFne
     omega

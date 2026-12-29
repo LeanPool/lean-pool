@@ -286,7 +286,7 @@ theorem sum_inner_mul_indicator_flatDeriv (a y : V) :
     · simp only [indicator_of_notMem hz, mul_zero, Finset.sum_const_zero]
   have h1 := hind LinearMap.id y
   have h2 := hind (halfSpaceReflection Ω.e).toLinearEquiv.toLinearMap (halfSpaceReflection Ω.e y)
-  simp only [LinearMap.id_apply, LinearEquiv.coe_coe, LinearIsometryEquiv.coe_toLinearEquiv]
+  simp only [LinearMap.id_apply, LinearEquiv.coe_toLinearMap, LinearIsometryEquiv.coe_toLinearEquiv]
     at h1 h2
   simp only [mul_add, Finset.sum_add_distrib]
   rw [h1, h2]

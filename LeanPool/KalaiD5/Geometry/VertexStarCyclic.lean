@@ -173,7 +173,7 @@ private theorem finrank_vectorSpan_inter_hyperplane (hX : PolytopeSet X)
   rw [Face.rank_eq_finrank_vectorSpan_add_one T ⟨x, hx.1⟩] at hrank
   change T'.rank + 1 = Module.finrank ℝ (vectorSpan ℝ X) + 1 at hrank
   have hne : (X ∩ {z | g z = δ}).Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     intro h
     rw [(Face.rank_eq_zero_iff T').2 h] at hrank
     omega

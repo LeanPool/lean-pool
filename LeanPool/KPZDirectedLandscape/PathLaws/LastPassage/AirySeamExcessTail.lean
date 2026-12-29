@@ -77,7 +77,7 @@ theorem airy_seam_cubic_tail_sum (d : ℝ) (hd : 0 < d) (N : ℕ) (hN : 1 ≤ N)
       apply tsum_le_tsum
       intro k
       apply ENNReal.ofReal_le_ofReal
-      rw [← Real.exp_nat_mul, ← Real.exp_add]
+      rw [← Real.exp_natCast_mul, ← Real.exp_add]
       apply Real.exp_le_exp.mpr
       have h := mul_le_mul_of_nonpos_left (hpow k) (by linarith : -d ≤ 0)
       nlinarith only [h]

@@ -82,7 +82,7 @@ theorem co_conn (P : Po n t t' r) : IsPreconnected (Co n t t' r \ {r}) := by
   have h2 : IsPreconnected (Subtype.val ⁻¹' (M \ {1 / 4}) : Set M) := by
     refine Topology.IsInducing.subtypeVal.isPreconnected_image.1 ?_
     rwa [Subtype.image_preimage_coe, inter_eq_right.2 sdiff_subset]
-  have h3 := h2.image (fun x => ((τ x : M) : ℂ)) (continuous_subtype_val.comp T.cont).continuousOn
+  have h3 := h2.image (fun x => ((τ x : M) : ℂ)) (continuous_subtypeVal.comp T.cont).continuousOn
   convert h3 using 1
   ext z
   constructor

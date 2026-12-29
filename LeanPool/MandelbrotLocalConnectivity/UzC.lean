@@ -9,7 +9,7 @@ module
 public import LeanPool.MandelbrotLocalConnectivity.UzB
 public import TauCeti.Topology.Covering.Factorization
 public import TauCeti.Topology.Covering.Homeomorph
-public import TauCeti.Topology.IsLocalHomeomorph
+public import TauCeti.Topology.IsLocalHomeomorph.Basic
 public import Mathlib.Analysis.Complex.CoveringMap
 public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 public import Mathlib.Tactic.TypeStar

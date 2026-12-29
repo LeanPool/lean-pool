@@ -247,11 +247,11 @@ abbrev baseSet (U : Opens (DiscreteCopy X)) : Set X := piece (.id X) U
 
 /-- The incl continuous map of type `C(piece p V,piece p U)`. -/
 def incl (e : V ≤ U) : C(piece p V,piece p U) :=
-  ⟨fun x => ⟨x,e x.property⟩,continuous_subtype_val.subtype_mk _⟩
+  ⟨fun x => ⟨x,e x.property⟩,continuous_subtypeVal.subtype_mk _⟩
 
 /-- The restrict continuous map of type `C(piece p U,baseSet U)`. -/
 def restrict (U : Opens (DiscreteCopy X)) : C(piece p U,baseSet U) :=
-  ⟨fun x => ⟨p x,x.property⟩,(p.continuous.comp continuous_subtype_val).subtype_mk _⟩
+  ⟨fun x => ⟨p x,x.property⟩,(p.continuous.comp continuous_subtypeVal).subtype_mk _⟩
 
 theorem restrict_surjective (hp : Surjective p) (U) : Surjective (restrict p U) := by
   rintro ⟨x,hx⟩
@@ -264,7 +264,7 @@ def topHomeo : (piece p ⊤) ≃ₜ E where
   invFun y := ⟨y,trivial⟩
   left_inv _ := rfl
   right_inv _ := rfl
-  continuous_toFun := continuous_subtype_val
+  continuous_toFun := continuous_subtypeVal
   continuous_invFun := continuous_id.subtype_mk _
 
 /-- The relative cochain blocks over the discrete copy of the base. -/

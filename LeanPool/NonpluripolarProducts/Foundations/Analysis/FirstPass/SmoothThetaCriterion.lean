@@ -69,7 +69,7 @@ theorem thetaPlurisubharmonic_smooth_iff
     dsimp only [f] at hdiag
     rw [smoothDDC_add hρ.1 huchart hρ.2.2.1 hzW,
       hρ.2.2.2 hzW] at hdiag
-    simpa only [ContinuousAlternatingMap.add_apply, add_comm] using hdiag
+    simpa only [add_apply, add_comm] using hdiag
   · intro hdiag e z hz
     obtain ⟨W, ρ, hzW, hρ⟩ := hθ e z hz
     refine ⟨W, ρ, hzW, hρ, ?_⟩
@@ -86,7 +86,7 @@ theorem thetaPlurisubharmonic_smooth_iff
         have hbase := hdiag e y (hρ.2.1 hy) v
         dsimp only [f]
         rw [smoothDDC_add hρ.1 huchart hρ.2.2.1 hy, hρ.2.2.2 hy]
-        simpa only [ContinuousAlternatingMap.add_apply, add_comm] using hbase
+        simpa only [add_apply, add_comm] using hbase
       rw [smoothDDC_complexDiagonal_eq_leviForm hf2 v] at hddc
       have hmul := mul_nonneg hddc Real.pi_pos.le
       rwa [div_mul_cancel₀ _ Real.pi_ne_zero] at hmul

@@ -235,7 +235,7 @@ theorem ConcHyp.measure_le_passageTime_sub_le (h : ConcHyp P F α a c) (u v : Ve
     refine ENNReal.ofReal_le_ofReal (hfin _ ?_)
     rw [hl]
     have hMn : (expMom F α) ^ n = exp (n * log (expMom F α)) := by
-      rw [← exp_log (show 0 < expMom F α by linarith), ← exp_nat_mul, log_exp]
+      rw [← exp_log (show 0 < expMom F α by linarith), ← exp_natCast_mul, log_exp]
     have hz' : (n : ℝ) * log (expMom F α) ≤ α * z / 2 := by
       have := hzb
       rw [div_mul_eq_mul_div, div_le_iff₀ hα] at this

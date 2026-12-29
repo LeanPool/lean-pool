@@ -46,7 +46,7 @@ lemma exists_lift {G : E → X} {T : Set X} (h : IsCoveringMapOn G T) {C : Set E
       ⟨a, ha⟩ (e := ⟨e, by rw [mem_preimage, he]; exact hfT ha⟩) (Subtype.ext he)
   refine ⟨fun x => if hx : x ∈ C then (F ⟨x, hx⟩).1 else e, ?_, ?_, ?_⟩
   · rw [continuousOn_iff_continuous_domRestrict]
-    refine (continuous_subtype_val.comp F.continuous).congr fun x => ?_
+    refine (continuous_subtypeVal.comp F.continuous).congr fun x => ?_
     simp [Set.domRestrict]
   · simp [ha, h1]
   · intro x hx; simp only [hx, dite_true]; exact congrArg Subtype.val (h2 ⟨x, hx⟩)
@@ -448,20 +448,20 @@ lemma P_open [NeZero p] (i : ZMod p) {O : Set ℂ} (hO : IsOpen O) (hOS : O ⊆ 
     IsOpen (P i '' O) := by
   obtain ⟨hm, hc⟩ := (T.cov i).cover
   have h1 : IsOpen (hm.restrict '' (Subtype.val ⁻¹' O)) :=
-    hc.isOpenMap _ (hO.preimage continuous_subtype_val)
+    hc.isOpenMap _ (hO.preimage continuous_subtypeVal)
   have h2 : P i '' O = Subtype.val '' (hm.restrict '' (Subtype.val ⁻¹' O)) :=
     by
     ext y; constructor
     · rintro ⟨z, hz, rfl⟩; exact ⟨_, ⟨⟨z, hOS hz⟩, hz, rfl⟩, rfl⟩
     · rintro ⟨_, ⟨z, hz, rfl⟩, rfl⟩; exact ⟨z, hz, rfl⟩
-  rw [h2]; exact T.isOpen_base.isOpenMap_subtype_val _ h1
+  rw [h2]; exact T.isOpen_base.isOpenMap_subtypeVal _ h1
 
 lemma P_deriv (i : ZMod p) {z : ℂ} (hz : z ∈ S (h i)) : deriv (P i) z ≠ 0 :=
   by
   obtain ⟨hm, hc⟩ := (T.cov i).cover
   obtain ⟨e, he, h1⟩ := hc.isLocalHomeomorph ⟨z, hz⟩
   have h2 : IsOpen (Subtype.val '' e.source) :=
-    (isOpen_S _).isOpenMap_subtype_val _ e.open_source
+    (isOpen_S _).isOpenMap_subtypeVal _ e.open_source
   refine
     Koebe.deriv_ne_zero_of_injOn h2
       ((T.cov i).holo.mono (by rintro _ ⟨w, -, rfl⟩; exact w.2)) ?_ ⟨_, he, rfl⟩

@@ -410,7 +410,7 @@ private theorem continuous_gerverNicheBoundary : Continuous gerverNicheBoundary 
       if s.val ≤ 3 then paperGerverContacts (gerverStageTimes 2 * (3 - s.val)) 3
       else (4 - s.val) • paperGerverContacts 0 3 +
         (s.val - 3) • paperGerverContacts (Real.pi / 2) 1 := by
-    refine continuous_if_le continuous_subtype_val continuous_const hc3.continuousOn
+    refine continuous_if_le continuous_subtypeVal continuous_const hc3.continuousOn
       hc4.continuousOn ?_
     intro s hsv
     rw [hsv, show gerverStageTimes 2 * ((3 : ℝ) - 3) = 0 by ring]
@@ -422,7 +422,7 @@ private theorem continuous_gerverNicheBoundary : Continuous gerverNicheBoundary 
       else if s.val ≤ 3 then paperGerverContacts (gerverStageTimes 2 * (3 - s.val)) 3
       else (4 - s.val) • paperGerverContacts 0 3 +
         (s.val - 3) • paperGerverContacts (Real.pi / 2) 1 := by
-    refine continuous_if_le continuous_subtype_val continuous_const hc2.continuousOn
+    refine continuous_if_le continuous_subtypeVal continuous_const hc2.continuousOn
       hinner2.continuousOn ?_
     intro s hsv
     rw [hsv, ite_eq_left (show (2 : ℝ) ≤ 3 by norm_num),
@@ -431,7 +431,7 @@ private theorem continuous_gerverNicheBoundary : Continuous gerverNicheBoundary 
       show gerverStageTimes 2 * ((3 : ℝ) - 2) = gerverStageTimes 2 by ring]
     exact gerver_niche_piece_endpoints.2.1.symm
   unfold gerverNicheBoundary
-  refine continuous_if_le continuous_subtype_val continuous_const hc1.continuousOn
+  refine continuous_if_le continuous_subtypeVal continuous_const hc1.continuousOn
     hinner1.continuousOn ?_
   intro s hsv
   rw [hsv, ite_eq_left (show (1 : ℝ) ≤ 2 by norm_num),
@@ -785,10 +785,10 @@ private theorem gerverNicheBoundary_orientedJordan {f : ℝ → ℝ} (hfc : Cont
     norm_num
   have hψcont : Continuous ψ := by
     refine Continuous.subtype_mk ?_ _
-    refine continuous_if_le continuous_subtype_val continuous_const
+    refine continuous_if_le continuous_subtypeVal continuous_const
       ((continuous_const.sub ((PiLp.continuous_apply 2 (fun _ : Fin 2 ↦ ℝ) 0).comp
         continuous_gerverNicheBoundary)).div_const _).continuousOn
-      (continuous_subtype_val.sub continuous_const).continuousOn ?_
+      (continuous_subtypeVal.sub continuous_const).continuousOn ?_
     intro s hsv
     rw [hbthree s hsv, hsv, div_self hba.ne']
     norm_num
@@ -796,7 +796,7 @@ private theorem gerverNicheBoundary_orientedJordan {f : ℝ → ℝ} (hfc : Cont
   have hψsurj : Function.Surjective ψ := by
     intro u
     have hcont : Continuous fun s : Set.Icc (0 : ℝ) 4 ↦ (ψ s : ℝ) :=
-      continuous_subtype_val.comp hψcont
+      continuous_subtypeVal.comp hψcont
     have hmemu : (u : ℝ) ∈ Set.Icc
         ((fun s : Set.Icc (0 : ℝ) 4 ↦ (ψ s : ℝ)) ⟨0, hz0⟩)
         ((fun s : Set.Icc (0 : ℝ) 4 ↦ (ψ s : ℝ)) ⟨4, hz4⟩) := by

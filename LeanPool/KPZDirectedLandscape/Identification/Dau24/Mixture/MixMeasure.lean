@@ -78,8 +78,8 @@ private theorem measurableSet_joint_avoid {K : Set (Icc (-S) S)} (hK : IsClosed 
 
 theorem measurableSet_jointJ : MeasurableSet (jointJ S T) :=
   measurableSet_joint_avoid (K := {u : Icc (-S) S | u.1 ≤ 0 ∨ (T : ℝ) ≤ u.1})
-    ((isClosed_le continuous_subtype_val continuous_const).union
-      (isClosed_le continuous_const continuous_subtype_val))
+    ((isClosed_le continuous_subtypeVal continuous_const).union
+      (isClosed_le continuous_const continuous_subtypeVal))
 
 /-- The full avoidance probability `ZL = G_L(NI)` is measurable in the ensemble. -/
 theorem measurable_topAvoid_prob (hS : -S < S) :

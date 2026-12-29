@@ -84,19 +84,14 @@ theorem cor_lintegral_erase_le (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) :
-    ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ (ε C₀ : ℝ), 0 < ε → ε ≤ ε₀ → 0 < C₀ →
-      ∀ K₀ K : ℕ, 2 ≤ K₀ → 1 ≤ K →
-      ∃ (C : ℝ) (r₀ : ℕ), 1 ≤ C ∧ 1 ≤ r₀ ∧
-        ∀ (k N : ℤ), |k| ≤ 1 → 2 ≤ N →
-        ∀ (S T : Finset ℤ) (G H f : ℤ → ℝ),
-          corOrderedOffers S T G H (corVertical μ k - κ) →
+    ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ (ε C₀ : ℝ), 0 < ε → ε ≤ ε₀ → 0 < C₀ → ∀ K₀ K : ℕ, 2 ≤ K₀ → 1 ≤ K →
+      ∃ (C : ℝ) (r₀ : ℕ), 1 ≤ C ∧ 1 ≤ r₀ ∧ ∀ (k N : ℤ), |k| ≤ 1 → 2 ≤ N →
+        ∀ (S T : Finset ℤ) (G H f : ℤ → ℝ), corOrderedOffers S T G H (corVertical μ k - κ) →
           (∀ x y : ℤ, |f x - f y| ≤ (corVertical μ k - κ) * |(x : ℝ) - y|) →
           ∀ (j : ℕ) (h : ℝ), let r := 2 ^ j
           r₀ ≤ r → 1 ≤ h → h ≤ r →
-          ∀ (A : Vertex 1 → Set (Config 1)) (δ : ℝ≥0∞),
-            (∀ p, MeasurableSet (A p)) →
-            (∀ p, ∀ ω ω' : Config 1,
-              (∀ e ∈ corInternalEdges (corBox k p (K * r)), ω e = ω' e) →
+          ∀ (A : Vertex 1 → Set (Config 1)) (δ : ℝ≥0∞), (∀ p, MeasurableSet (A p)) →
+            (∀ p, ∀ ω ω' : Config 1, (∀ e ∈ corInternalEdges (corBox k p (K * r)), ω e = ω' e) →
               (ω ∈ A p ↔ ω' ∈ A p)) →
             (∀ p, P (A p) ≤ δ) →
             (∫⁻ c : ℝ, ∑' p : Vertex 1,

@@ -77,7 +77,7 @@ private theorem finrank_vectorSpan_eq_five_of_fullDim (hfull : FullDim P)
 private theorem toricG2_facet_nonneg (hP : PolytopeSet P) (F : {F : Face P // F.rank = 5}) :
     0 ≤ toricG2 ((F : Face P) : Set E) := by
   have hne : ((F : Face P) : Set E).Nonempty :=
-    nonempty_iff_ne_empty.2 fun h0 ↦ by
+    ne_empty_iff_nonempty.1 fun h0 ↦ by
       have := (Face.rank_eq_zero_iff F.1).2 h0
       have := F.2
       omega

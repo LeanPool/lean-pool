@@ -355,7 +355,7 @@ private def ThirdHurewicz.CubeTriangulation.cubeOrderedRegion (e : Equiv.Perm (F
 
 private theorem ThirdHurewicz.CubeTriangulation.continuous_cubeCoordinate (i : Fin 3) :
     Continuous (fun u : ThirdHurewicz.Geometry.Cube3 => (u i : ℝ)) :=
-  continuous_subtype_val.comp (continuous_apply i)
+  continuous_subtypeVal.comp (continuous_apply i)
 
 private def ThirdHurewicz.CubeTriangulation.cubeBarycentric (e : Equiv.Perm (Fin 3))
     (u : ThirdHurewicz.Geometry.Cube3) : Fin 4 → ℝ :=
@@ -383,7 +383,7 @@ private def ThirdHurewicz.CubeTriangulation.cubeTetrahedronInverse (e : Equiv.Pe
       ⟨cubeBarycentric_nonneg e u.val u.property, cubeBarycentric_sum e u.val⟩⟩
   continuous_toFun := by
     have hc (i : Fin 3) : Continuous (fun u : ↥(cubeOrderedRegion e) => (u.val i : ℝ)) :=
-      (continuous_cubeCoordinate i).comp continuous_subtype_val
+      (continuous_cubeCoordinate i).comp continuous_subtypeVal
     apply Continuous.subtype_mk
     apply continuous_pi
     intro i
@@ -1701,8 +1701,8 @@ private def HigherHurewicz.SimplexGeometry.simplexQuotient (n : ℕ) :
     apply continuous_pi
     intro i
     exact
-      (continuous_subtype_val.comp (continuous_extendedMinimum n i.val)).sub
-        (continuous_subtype_val.comp (continuous_extendedMinimum n (i.val + 1)))
+      (continuous_subtypeVal.comp (continuous_extendedMinimum n i.val)).sub
+        (continuous_subtypeVal.comp (continuous_extendedMinimum n (i.val + 1)))
 
 private theorem
     HigherHurewicz.SimplexGeometry.simplexQuotient_apply {n : ℕ} (u : Fin n → (unitInterval))
@@ -2291,7 +2291,7 @@ private def
     apply Continuous.subtype_mk
     exact
       continuous_finsetSum _ fun j _ =>
-        ((continuous_apply j).comp continuous_subtype_val).mul continuous_const
+        ((continuous_apply j).comp continuous_subtypeVal).mul continuous_const
 
 @[simp]
 private theorem HigherHurewicz.CubeTriangulation.cubeAffineSimplex_coordinate {m n : ℕ}
@@ -2609,7 +2609,7 @@ private def HigherHurewicz.CubeTriangulation.cubeOrderedRegion {n : ℕ} (e : Eq
 
 private theorem HigherHurewicz.CubeTriangulation.continuous_cubeCoordinate {n : ℕ} (i : Fin n) :
     Continuous (fun u : CubeN n => (u i : ℝ)) :=
-  continuous_subtype_val.comp (continuous_apply i)
+  continuous_subtypeVal.comp (continuous_apply i)
 
 private theorem HigherHurewicz.CubeTriangulation.continuous_cubeExtendedCoordinates {n : ℕ}
     (e : Equiv.Perm (Fin n)) (i : Fin (n + 2)) :
@@ -2642,7 +2642,7 @@ private def HigherHurewicz.CubeTriangulation.cubeSimplexInverse {n : ℕ} (e : E
     apply Continuous.subtype_mk
     apply continuous_pi
     intro i
-    exact (continuous_cubeBarycentric e i).comp continuous_subtype_val
+    exact (continuous_cubeBarycentric e i).comp continuous_subtypeVal
 
 private theorem HigherHurewicz.CubeTriangulation.cubeSimplex_sorted {n : ℕ} (e : Equiv.Perm (Fin n))
     (s : FirstHurewicz.Simplex n) : SortedCoordinates (cubeSimplex e s) e :=
@@ -5359,8 +5359,8 @@ private def HigherHurewicz.CubicalBoundary.whiskerMap (n : ℕ) :
         exact (continuous_apply i.castSucc).comp continuous_fst
       · apply Continuous.subtype_mk
         exact
-          (continuous_subtype_val.comp (whiskerTrack.continuous.comp continuous_snd).snd).mul
-            (continuous_subtype_val.comp ((continuous_apply (Fin.last n)).comp continuous_fst))
+          (continuous_subtypeVal.comp (whiskerTrack.continuous.comp continuous_snd).snd).mul
+            (continuous_subtypeVal.comp ((continuous_apply (Fin.last n)).comp continuous_fst))
 
 @[simp]
 private theorem

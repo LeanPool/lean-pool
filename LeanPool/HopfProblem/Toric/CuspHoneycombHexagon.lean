@@ -45,11 +45,11 @@ private def CuspHoneycombPositive.positiveCell (v : Fin 2 → ℤ) :
 
 private theorem
     CuspHoneycombPositive.positiveCell_isClosed (v : Fin 2 → ℤ) : IsClosed (positiveCell v) :=
-  (ToricSpace.rayDivisor_isClosed v).preimage (continuous_subtype_val.comp continuous_subtype_val)
+  (ToricSpace.rayDivisor_isClosed v).preimage (continuous_subtypeVal.comp continuous_subtypeVal)
 
 private theorem CuspHoneycombPositive.positiveCells_locallyFinite : LocallyFinite positiveCell :=
   ToricSpace.rayDivisors_locallyFinite.preimage_continuous
-    (continuous_subtype_val.comp continuous_subtype_val)
+    (continuous_subtypeVal.comp continuous_subtypeVal)
 
 private theorem CuspHoneycombPositive.iUnion_positiveCell :
     (⋃ v : Fin 2 → ℤ, positiveCell v) = Set.univ := by
@@ -70,12 +70,12 @@ private def CuspHoneycombPositive.positiveCellComponentHomeomorph (v : Fin 2 →
   continuous_toFun := by
     apply Continuous.subtype_mk
     apply Continuous.subtype_mk
-    exact continuous_subtype_val.comp (continuous_subtype_val.comp continuous_subtype_val)
+    exact continuous_subtypeVal.comp (continuous_subtypeVal.comp continuous_subtypeVal)
   continuous_invFun := by
     apply Continuous.subtype_mk
     apply Continuous.subtype_mk
     apply Continuous.subtype_mk
-    exact continuous_subtype_val.comp continuous_subtype_val
+    exact continuous_subtypeVal.comp continuous_subtypeVal
 
 private abbrev CuspHoneycombPositive.positiveCellZeroHomeomorph :
     positiveCell 0 ≃ₜ CuspHoneycombHexagon.PositiveE0 :=
@@ -662,7 +662,7 @@ private theorem
     CuspHoneycombHexagon.squarePoint_continuous (i : Fin 6) : Continuous (squarePoint i) := by
   have h : Continuous (fun p : Square => fun k => (p.1 k : ℂ)) :=
     continuous_pi fun k =>
-      Complex.continuous_ofReal.comp ((continuous_apply k).comp continuous_subtype_val)
+      Complex.continuous_ofReal.comp ((continuous_apply k).comp continuous_subtypeVal)
   exact ((chartPoint_continuous i).comp h).subtype_mk _
 
 private theorem CuspHoneycombHexagon.squarePoint_eq_iff (i j : Fin 6) (p q : Square) :
@@ -794,12 +794,12 @@ private def CuspHoneycombHexagon.positiveBoundaryHexagonHomeomorph (k : Fin 6) :
       (positiveE0HexagonHomeomorph (positiveE0HexagonHomeomorph.symm ⟨y.1, y.2.1⟩) : Plane) = y.1
     rw [Homeomorph.apply_symm_apply]
   continuous_toFun :=
-    (continuous_subtype_val.comp
-          (positiveE0HexagonHomeomorph.continuous.comp continuous_subtype_val)).subtype_mk
+    (continuous_subtypeVal.comp
+          (positiveE0HexagonHomeomorph.continuous.comp continuous_subtypeVal)).subtype_mk
       _
   continuous_invFun :=
     (positiveE0HexagonHomeomorph.symm.continuous.comp
-          (continuous_subtype_val.subtype_mk _)).subtype_mk
+          (continuous_subtypeVal.subtype_mk _)).subtype_mk
       _
 
 private theorem CuspHoneycombHexagon.sideFunctional_continuous (k : Fin 6) :
@@ -959,9 +959,9 @@ private theorem CuspHoneycombRadial.direction_continuous {E : Type*} [NormedAddC
     [NormedSpace ℝ E] : Continuous (direction (E := E)) := by
   apply Continuous.subtype_mk
   exact
-    (continuous_subtype_val.norm.inv₀
+    (continuous_subtypeVal.norm.inv₀
           (fun x : { x : E // x ≠ 0 } => norm_ne_zero_iff.mpr x.2)).smul
-      continuous_subtype_val
+      continuous_subtypeVal
 
 private theorem CuspHoneycombRadial.norm_smul_direction {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (x : { x : E // x ≠ 0 }) : ‖x.1‖ • (direction x : E) = x.1 :=
@@ -979,8 +979,8 @@ private def CuspHoneycombRadial.radialOffZero_mo1973_11510 {E : Type*} [NormedAd
 private theorem CuspHoneycombRadial.radialOffZero_continuous_mo1973_11511 {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] (e : UnitSphere E ≃ₜ UnitSphere E) :
     Continuous (radialOffZero_mo1973_11510 e) :=
-  continuous_subtype_val.norm.smul
-    (continuous_subtype_val.comp (e.continuous.comp direction_continuous))
+  continuous_subtypeVal.norm.smul
+    (continuous_subtypeVal.comp (e.continuous.comp direction_continuous))
 
 private def CuspHoneycombRadial.radialMap {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (e : UnitSphere E ≃ₜ UnitSphere E) (x : E) : E := by
@@ -1206,11 +1206,11 @@ private def CuspHoneycombHexagon.positiveE0BoundaryHexagonHomeomorph :
   continuous_toFun := by
     apply Continuous.subtype_mk
     exact
-      continuous_subtype_val.comp
-        (positiveE0HexagonHomeomorph.continuous.comp continuous_subtype_val)
+      continuous_subtypeVal.comp
+        (positiveE0HexagonHomeomorph.continuous.comp continuous_subtypeVal)
   continuous_invFun := by
     apply Continuous.subtype_mk
-    exact positiveE0HexagonHomeomorph.symm.continuous.comp (continuous_subtype_val.subtype_mk _)
+    exact positiveE0HexagonHomeomorph.symm.continuous.comp (continuous_subtypeVal.subtype_mk _)
 
 @[simp]
 private theorem
@@ -1343,7 +1343,7 @@ private def CuspHoneycombHexagon.boundaryArcInclusion (k : Fin 6) (x : positiveB
 
 private theorem CuspHoneycombHexagon.boundaryArcInclusion_continuous (k : Fin 6) :
     Continuous (boundaryArcInclusion k) :=
-  continuous_subtype_val.subtype_mk _
+  continuous_subtypeVal.subtype_mk _
 
 private def CuspHoneycombHexagon.boundaryArcProjection
     (P : ∀ k : Fin 6, unitInterval ≃ₜ positiveBoundary k) (p : Fin 6 × unitInterval) :
@@ -1550,7 +1550,7 @@ private noncomputable def CuspHoneycombHexagon.oppositePositiveBoundaryHomeomorp
     exact
       (ToricSpace.centralTranslationHomeomorph (CuspPositive.positiveTwist C₀)
             (ToricSpace.cuspVector (ToricComponent.hexagonRay k))).continuous.comp
-        (continuous_subtype_val.comp (continuous_subtype_val.comp continuous_subtype_val))
+        (continuous_subtypeVal.comp (continuous_subtypeVal.comp continuous_subtypeVal))
   continuous_invFun := by
     apply Continuous.subtype_mk
     apply Continuous.subtype_mk
@@ -1558,7 +1558,7 @@ private noncomputable def CuspHoneycombHexagon.oppositePositiveBoundaryHomeomorp
     exact
       (ToricSpace.centralTranslationHomeomorph (CuspPositive.positiveTwist C₀)
             (-ToricSpace.cuspVector (ToricComponent.hexagonRay k))).continuous.comp
-        (continuous_subtype_val.comp (continuous_subtype_val.comp continuous_subtype_val))
+        (continuous_subtypeVal.comp (continuous_subtypeVal.comp continuous_subtypeVal))
 
 private theorem CuspHoneycombHexagon.oppositePositiveBoundaryHomeomorph_coe
     (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (k : Fin 6) (x : positiveBoundary k) :
@@ -2047,7 +2047,7 @@ private def CuspHoneycombClosedCover.projection {ι X : Type*} (A : ι → Set X
 
 private theorem CuspHoneycombClosedCover.projection_continuous {ι X : Type*} [TopologicalSpace X]
     (A : ι → Set X) : Continuous (projection A) :=
-  continuous_sigma_iff.mpr fun _ => continuous_subtype_val
+  continuous_sigma_iff.mpr fun _ => continuous_subtypeVal
 
 private theorem CuspHoneycombClosedCover.projection_surjective {ι X : Type*} {A : ι → Set X}
     (hcover : ⋃ i, A i = Set.univ) : Function.Surjective (projection A) := by
@@ -2062,7 +2062,7 @@ private theorem CuspHoneycombClosedCover.projection_isClosedMap {ι X : Type*} [
   intro S hS
   let F : ι → Set X := fun i => (Subtype.val : A i → X) '' ((fun x : A i => Sigma.mk i x) ⁻¹' S)
   have hFclosed (i : ι) : IsClosed (F i) :=
-    (hclosed i).isClosedMap_subtype_val _ (hS.preimage continuous_sigmaMk)
+    (hclosed i).isClosedMap_subtypeVal _ (hS.preimage continuous_sigmaMk)
   have hFsub (i : ι) : F i ⊆ A i := by
     rintro x ⟨a, _, rfl⟩
     exact a.2
@@ -2552,7 +2552,7 @@ private def CuspQuotient.affineTubeChart (ε : ℝ) (s : ToricFan.Triangle) :
 
 private theorem CuspQuotient.affineTubeChart_isOpen (ε : ℝ) (s : ToricFan.Triangle) :
     IsOpen (affineTubeChart ε s) :=
-  (inclusion_affineTube_isOpen s ε).preimage continuous_subtype_val
+  (inclusion_affineTube_isOpen s ε).preimage continuous_subtypeVal
 
 private theorem CuspQuotient.affineTubeChart_isSimplyConnected {ε : ℝ} (hε : 0 < ε)
     (s : ToricFan.Triangle) : IsSimplyConnected (affineTubeChart ε s) := by

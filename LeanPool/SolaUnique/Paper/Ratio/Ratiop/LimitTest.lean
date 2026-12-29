@@ -40,14 +40,14 @@ private theorem continuous_weights (hp : 2 < p) (t₀ : unitInterval) :
     simp only [show ratioG p hp t₀ = fun t : unitInterval =>
       ((1 - (t₀ : ℝ)) ^ p - (1 - (t : ℝ)) ^ p) / p from
       funext fun _ => A2_integral_one_sub_rpow _ hp _ _]
-    exact (continuous_const.sub (hc.comp (continuous_const.sub continuous_subtype_val))).div_const _
+    exact (continuous_const.sub (hc.comp (continuous_const.sub continuous_subtypeVal))).div_const _
   have hh : Continuous (ratioH p hp t₀) := by
     rw [show ratioH p hp t₀ = fun t : unitInterval =>
       -(((t : ℝ) ^ p - (t₀ : ℝ) ^ p) / p) from
       funext fun _ => congrArg Neg.neg (A2_integral_rpow _ hp _ _)]
-    exact (((hc.comp continuous_subtype_val).sub continuous_const).div_const _).neg
-  exact ⟨hg, hh, ((hc'.comp continuous_subtype_val).mul hg).add
-    ((hc'.comp (continuous_const.sub continuous_subtype_val)).mul hh)⟩
+    exact (((hc.comp continuous_subtypeVal).sub continuous_const).div_const _).neg
+  exact ⟨hg, hh, ((hc'.comp continuous_subtypeVal).mul hg).add
+    ((hc'.comp (continuous_const.sub continuous_subtypeVal)).mul hh)⟩
 
 private theorem limit_band
     (hset : IsRatioSetting Q p hp hpn b I hI mSeq vSeq v₁ v₂ H₁ H₂ Q' u₁ u₂ cStar)

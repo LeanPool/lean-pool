@@ -188,7 +188,7 @@ theorem WU2_map_ne_top {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {m
     [IsLocallyFiniteMeasure m] (x : Fin n → ℝ) (r : ℝ)
     (hD : {y | len (y - x) ≤ r} ⊆ (D : Set (Fin n → ℝ))) :
     (m.map Subtype.val) {y | len (y - x) ≤ r} ≠ ⊤ := by
-  rw [Measure.map_apply measurable_subtype_coe
+  rw [Measure.map_apply measurable_subtypeVal
     (isClosed_le (PLaplace.continuous_len_sub x) continuous_const).measurableSet]
   exact (PLaplace.isCompact_preimage D x r hD).measure_lt_top.ne
 

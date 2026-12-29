@@ -102,8 +102,7 @@ private theorem good_window_pointwise (μ : PtNorm 1) (k : ℕ) (pr : LayerProbl
     (hq : pr.q = respTilt μ k t x) (hCZ : 0 < CZ)
     (hh₀ : 0 < h₀) (hL : 1 ≤ k ^ 19) (hn : 1 ≤ (k : ℝ) ^ 20)
     (hi : o.1 < pr.m) (hy : |(o.2 * (respShift μ k t : ℝ) : ℝ)| ≤ ((k : ℝ) ^ 20) ^ 3 / 2)
-    (hd : (respShift μ k t : ℝ) ≤ ((k : ℝ) ^ 20) ^ 3 / 2)
-    (hlog : 2 ≤ Real.log ((k : ℝ) ^ 20))
+    (hd : (respShift μ k t : ℝ) ≤ ((k : ℝ) ^ 20) ^ 3 / 2) (hlog : 2 ≤ Real.log ((k : ℝ) ^ 20))
     (hsmall₂ : 4 * lagWindow μ t B₀ (k ^ 20) (k ^ 19) ≤ 2 * scaleR μ ((2 : ℝ) ^ j * (k ^ 19)) t)
     (hrep₂ : Real.log ((k : ℝ) ^ 20) ^ Brep * scaleR μ ((k : ℝ) ^ 19) t ≤
       2 * scaleR μ ((2 : ℝ) ^ j * (k ^ 19)) t)
@@ -111,11 +110,9 @@ private theorem good_window_pointwise (μ : PtNorm 1) (k : ℕ) (pr : LayerProbl
     (hp : primaryField ω ∉ goodWindowFailure μ k pr.m t x c₁ uStar ε Cε lam Z CZ j o.1
       (o.2 * (respShift μ k t : ℤ)))
     (hshell : shellZ μ t ((((o.2 * ((respShift μ k t) : ℤ)) : ℤ) : ℝ) - t * ((o.1 : ℤ) * (k ^ 19)))
-      (k ^ 19)
-        (4 * ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ)) c₁ uStar ε Cε lam (o.1 : ℤ)
+      (k ^ 19) (4 * ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ)) c₁ uStar ε Cε lam (o.1 : ℤ)
         ((2 : ℝ) ^ j * (k ^ 19)) (primaryField ω) ≤ ENNReal.ofReal Z)
-    (hclose :
-        (∀ (J : Cls) (κ : OptionKind), κ.IsAdmissible (siteCell (respShift μ k t) o.2) →
+    (hclose : (∀ (J : Cls) (κ : OptionKind), κ.IsAdmissible (siteCell (respShift μ k t) o.2) →
           ∀ W : OptionWalk (k ^ 19) (respShift μ k t) pr.m o.1 κ,
             IsShortOption μ t (k ^ 19) (respShift μ k t) pr (lagWindow μ t B₀ (k ^ 20) (k ^ 19)) J
               (primaryField ω) (auxField ω) W →
@@ -123,10 +120,8 @@ private theorem good_window_pointwise (μ : PtNorm 1) (k : ℕ) (pr : LayerProbl
               |((W.y₁ - o.2 * (respShift μ k t : ℤ) : ℤ) : ℝ)| ≤
                   ((k : ℝ) ^ 20) ^ (-(h₀ / 2)) * scaleW μ ((2 : ℝ) ^ j * (k ^ 19 : ℕ)) t ∧
               |((W.y₁ - boolShift (respShift μ k t) κ.dispCut - o.2 * (respShift μ k t : ℤ) : ℤ) :
-                ℝ)| ≤
-                  ((k : ℝ) ^ 20) ^ (-(h₀ / 2)) * scaleW μ ((2 : ℝ) ^ j * (k ^ 19 : ℕ)) t))
-    (hgr :
-        ∀ (J : Cls) (κ : OptionKind), κ.IsExtAdmissible (k ^ 20) →
+                ℝ)| ≤ ((k : ℝ) ^ 20) ^ (-(h₀ / 2)) * scaleW μ ((2 : ℝ) ^ j * (k ^ 19 : ℕ)) t))
+    (hgr : ∀ (J : Cls) (κ : OptionKind), κ.IsExtAdmissible (k ^ 20) →
         ∀ W : OptionWalk (k ^ 19) (respShift μ k t) pr.m o.1 κ, ∀ v M : ℝ,
           optionValue μ t (k ^ 19) (respShift μ k t) pr J (primaryField ω) (auxField ω) W =
             (v : EReal) →
@@ -239,8 +234,7 @@ private theorem good_window_pointwise (μ : PtNorm 1) (k : ℕ) (pr : LayerProbl
     have hmod := hpoint' V.y₀ V.y₁ V.walk hy₀ V.layered
       (by simpa only [hq, respTilt, Q, r] using hpriced)
       m₀ o.1 hm₀ hcol' hvU hvisit σ hσ
-    apply hmod.2.2 m₀ m ⟨hm₀, by simp, by simp⟩ ⟨hm, hord, hside⟩ (2 * h)
-      (by linarith only [hh'])
+    apply hmod.2.2 m₀ m ⟨hm₀, by simp, by simp⟩ ⟨hm, hord, hside⟩ (2 * h) (by linarith only [hh'])
     change |scaledU (siteVertex L d o) r (V.walk.getVert m) -
       scaledU (siteVertex L d o) r (V.walk.getVert m₀)| ≤ 2 * h
     rw [hs0, sub_zero]

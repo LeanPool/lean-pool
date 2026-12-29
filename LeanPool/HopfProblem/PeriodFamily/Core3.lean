@@ -995,7 +995,7 @@ private def
 private theorem PeriodFamily.Meridians.halfFordBoundaryValue_continuous :
     Continuous halfFordBoundaryValue :=
   Complex.continuous_re.comp
-    (continuous_subtype_val.comp RiemannMapping.halfFordNormalizationHomeomorph.continuous)
+    (continuous_subtypeVal.comp RiemannMapping.halfFordNormalizationHomeomorph.continuous)
 
 @[simp]
 private theorem PeriodFamily.Meridians.halfFordBoundaryValue_realPreimage (x : ℝ) :
@@ -1101,9 +1101,9 @@ private theorem PeriodFamily.Meridians.halfPlaneLift_mem_halfFordRegion (w : Reg
   (RiemannMapping.halfFordNormalizationHomeomorph.symm w.val).property
 
 private theorem PeriodFamily.Meridians.halfPlaneLift_continuous : Continuous halfPlaneLift :=
-  (continuous_subtype_val.comp
+  (continuous_subtypeVal.comp
         (RiemannMapping.halfFordNormalizationHomeomorph.symm.continuous.comp
-          continuous_subtype_val)).subtype_mk
+          continuous_subtypeVal)).subtype_mk
     _
 
 @[simp]
@@ -1190,7 +1190,7 @@ private def PeriodFamily.Meridians.reflectedHalfPlaneLift (w : RegularHalfPlane)
 private theorem PeriodFamily.Meridians.reflectedHalfPlaneLift_continuous :
     Continuous reflectedHalfPlaneLift :=
   (SpecialPeriods.Triangle.circleReflection.continuous.comp
-        (continuous_subtype_val.comp halfPlaneLift_continuous)).subtype_mk
+        (continuous_subtypeVal.comp halfPlaneLift_continuous)).subtype_mk
     _
 
 @[simp]
@@ -1571,7 +1571,7 @@ private theorem PeriodFamily.Meridians.halfFordBoundaryParam_im_mo1973_23917 (t 
 private theorem PeriodFamily.Meridians.continuous_halfFordBoundaryParam :
     Continuous halfFordBoundaryParam := by
   have hbase : Continuous (fun t : ℝ => (halfFordCirclePath.extend t : ℍ)) :=
-    continuous_subtype_val.comp halfFordCirclePath.continuous_extend
+    continuous_subtypeVal.comp halfFordCirclePath.continuous_extend
   have hr : Continuous (fun t : ℝ => boundaryRise_mo1973_23910 t) := by
     unfold boundaryRise_mo1973_23910
     fun_prop
@@ -2074,7 +2074,7 @@ private def PeriodFamily.Meridians.halfPlaneZeroPath :
     where
   toFun t := ⟨⟨(zeroHalfPath t : ℂ), zeroHalfPath_mem_halfPlane t⟩, (zeroHalfPath t).property⟩
   continuous_toFun :=
-    ((continuous_subtype_val.comp zeroHalfPath.continuous).subtype_mk _).subtype_mk _
+    ((continuous_subtypeVal.comp zeroHalfPath.continuous).subtype_mk _).subtype_mk _
   source' := by
     apply Subtype.ext
     apply Subtype.ext
@@ -2095,7 +2095,7 @@ private def PeriodFamily.Meridians.halfPlaneOnePath :
     where
   toFun t := ⟨⟨(oneHalfPath t : ℂ), oneHalfPath_mem_halfPlane t⟩, (oneHalfPath t).property⟩
   continuous_toFun :=
-    ((continuous_subtype_val.comp oneHalfPath.continuous).subtype_mk _).subtype_mk _
+    ((continuous_subtypeVal.comp oneHalfPath.continuous).subtype_mk _).subtype_mk _
   source' := by
     apply Subtype.ext
     apply Subtype.ext

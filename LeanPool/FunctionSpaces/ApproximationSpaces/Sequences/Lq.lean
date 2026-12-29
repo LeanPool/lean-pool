@@ -33,13 +33,12 @@ on `ℕ`, so Minkowski's inequality (`MeasureTheory.eLpNorm_add_le`) and monoton
 free from Mathlib.  The alternative, Mathlib's normed space `lp`, would require summability
 proofs for every sequence that enters.
 
-**Sums of powers.** The file opens with the comparison of a sum of powers with the power of the
+**Sums of powers.** Mathlib compares a sum of powers with the power of the
 sum in `[0, ∞]`: `∑_{i ∈ s} f_i^p ≤ (∑_{i ∈ s} f_i)^p` for `p ≥ 1`, the decrease of
 `(∑_{i ∈ s} f_i^p)^(1/p)` in `p`, and `(∑_{i ∈ s} f_i)^p ≤ ∑_{i ∈ s} f_i^p` for `0 < p ≤ 1`
 (`ENNReal.sum_rpow_le_rpow_sum`, `ENNReal.rpow_sum_rpow_le`, `ENNReal.rpow_sum_le_sum_rpow`).
-These three are a copy of Mathlib PR #44783; delete them when the project's Mathlib has it. The
-series form `(∑_i f_i)^p ≤ ∑_i f_i^p` for `0 < p ≤ 1` (`ENNReal.rpow_tsum_le_tsum_rpow`) bounds
-the `q`-th power of an inner series by the series of the `q`-th powers for `q ≤ 1`, so that
+The series form `(∑_i f_i)^p ≤ ∑_i f_i^p` for `0 < p ≤ 1` (`ENNReal.rpow_tsum_le_tsum_rpow`)
+bounds the `q`-th power of an inner series by the series of the `q`-th powers for `q ≤ 1`, so that
 estimates for `ℓ_1` transfer to `ℓ_q` (`ENNReal.lqNorm_le_rpow_mul_of_tsum_rpow_le`); it also
 gives the decrease of `(∑_i f_i^p)^(1/p)` in `p` for series over any index set
 (`ENNReal.rpow_tsum_rpow_le`).

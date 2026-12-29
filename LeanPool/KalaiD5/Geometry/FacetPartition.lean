@@ -65,7 +65,7 @@ private theorem two_le_of_natCard_facets (hX : PolytopeSet X)
     have := Finite.card_le_one_iff_subsingleton.2 this
     omega
   · have hne : X.Nonempty := by
-      rw [nonempty_iff_ne_empty]
+      rw [← ne_empty_iff_nonempty]
       rintro rfl
       rw [vectorSpan_empty, finrank_bot] at hd
       omega
@@ -126,7 +126,7 @@ theorem exists_partition_facets {X : Set E} {d : ℕ} (hX : PolytopeSet X)
   have := hX.finite_face
   have h2 := two_le_of_natCard_facets hX hd hq
   have hne : X.Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     rintro rfl
     rw [vectorSpan_empty, finrank_bot] at hd
     omega
@@ -262,7 +262,7 @@ theorem exists_partition_facets {X : Set E} {d : ℕ} (hX : PolytopeSet X)
   have hcover : ∀ a, ∃ b c, H.Adj b c ∧ a ≠ b ∧ a ≠ c := by
     intro a
     have hane : (a.1 : Set E).Nonempty := by
-      rw [nonempty_iff_ne_empty]
+      rw [← ne_empty_iff_nonempty]
       intro h
       have := (Face.rank_eq_zero_iff a.1).2 h
       omega

@@ -83,9 +83,9 @@ def parameterMap : C((ℕ → Bool) × I, ℝ × ℝ) where
   continuous_toFun := by
     apply continuous_lower.if_le
       (continuous_middle.if_le continuous_upper
-        (continuous_subtype_val.comp continuous_snd) continuous_const
+        (continuous_subtypeVal.comp continuous_snd) continuous_const
         (fun _ hp ↦ middle_eq_upper hp))
-      (continuous_subtype_val.comp continuous_snd) continuous_const
+      (continuous_subtypeVal.comp continuous_snd) continuous_const
     intro p hp
     change (p.2 : ℝ) = 1 / 4 at hp
     change lower p = if (p.2 : ℝ) ≤ 3 / 4 then middle p else upper p

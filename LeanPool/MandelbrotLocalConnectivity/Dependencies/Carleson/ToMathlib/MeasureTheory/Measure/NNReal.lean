@@ -23,7 +23,7 @@ instance NNReal.MeasureSpace : MeasureSpace ℝ≥0 := ⟨Measure.comap Subtype.
 -- and refactored more (e.g., helper lemmas split out).
 
 lemma NNReal.volume_val {s : Set ℝ≥0} : volume s = volume (Subtype.val '' s) := by
-  apply comap_subtype_coe_apply measurableSet_Ici
+  apply comap_subtypeVal_apply measurableSet_Ici
 
 -- sanity check: this measure is what you expect
 
@@ -102,7 +102,7 @@ lemma Measure.Subtype.noAtoms {δ : Type*} [MeasureSpace δ] [NullSingletonClass
     intro x
     calc _
       _ = volume (Subtype.val '' {x}) := by
-        apply comap_subtype_coe_apply hp volume
+        apply comap_subtypeVal_apply hp volume
       _ = 0 := by
         simp
 
@@ -123,7 +123,7 @@ lemma Measure.Subtype.sigmaFinite {δ : Type*} [MeasureSpace δ] [sf : SigmaFini
     · intro n
       calc _
         _ = volume (Subtype.val '' set' n) := by
-          apply comap_subtype_coe_apply hp volume (set' n)
+          apply comap_subtypeVal_apply hp volume (set' n)
         _ ≤ volume (set n) := by
           apply measure_mono
           unfold set'
@@ -161,7 +161,7 @@ theorem NNReal.smul_map_volume_mul_left {a : ℝ≥0} (h : a ≠ 0) :
   congr 1
   rw [Measure.map_apply (by fun_prop) hs, Measure.map_apply (by fun_prop), NNReal.volume_val]
   rotate_left
-  · exact (MeasurableEmbedding.subtype_coe measurableSet_Ici).measurableSet_image.mpr hs
+  · exact (MeasurableEmbedding.subtypeVal measurableSet_Ici).measurableSet_image.mpr hs
   congr 1
   ext x
   change (∃ y : ℝ≥0, a * y ∈ s ∧ (y : ℝ) = x) ↔

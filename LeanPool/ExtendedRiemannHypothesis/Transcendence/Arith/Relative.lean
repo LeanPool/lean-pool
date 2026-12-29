@@ -69,7 +69,7 @@ lemma GKrel_self : GKrel K K = ⊤ := by ext; simp
 lemma exists_GKrel_eq [NumberField K] (U : Subgroup (GK K)) (hU : IsOpen (U : Set (GK K))) :
     ∃ L : IntermediateField ℚ ℂ, NumberField L ∧ K ≤ L ∧ GKrel K L = U := by
   obtain ⟨L, hL, h⟩ := exists_GK_eq (U.map (GK K).subtype)
-    ((isOpen_GK K).isOpenMap_subtype_val _ hU)
+    ((isOpen_GK K).isOpenMap_subtypeVal _ hU)
   refine ⟨L, hL, (GK_le_iff _ _).mp ?_, ?_⟩
   · rw [h]; rintro _ ⟨g, -, rfl⟩; exact g.prop
   · rw [GKrel, h]

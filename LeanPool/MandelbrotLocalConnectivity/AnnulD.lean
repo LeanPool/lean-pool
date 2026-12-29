@@ -55,10 +55,10 @@ lemma exists_log_square {H : ℂ → ℂ} (hH : ContinuousOn H (Icc 0 1 ×ℂ Ic
     by
     have a1 : Continuous fun z : ℂ => ((projIcc (0 : ℝ) 1 zero_le_one z.re : ℝ) : ℂ) :=
       continuous_ofReal.comp
-        (continuous_subtype_val.comp (continuous_projIcc.comp continuous_re))
+        (continuous_subtypeVal.comp (continuous_projIcc.comp continuous_re))
     have a2 : Continuous fun z : ℂ => ((projIcc (0 : ℝ) 1 zero_le_one z.im : ℝ) : ℂ) :=
       continuous_ofReal.comp
-        (continuous_subtype_val.comp (continuous_projIcc.comp continuous_im))
+        (continuous_subtypeVal.comp (continuous_projIcc.comp continuous_im))
     exact a1.add (a2.mul continuous_const)
   have hm : ∀ z, cl z ∈ Icc 0 1 ×ℂ Icc 0 1 := fun z => ⟨by simp [hcl], by simp [hcl]⟩
   have hid : ∀ z ∈ Icc 0 1 ×ℂ Icc 0 1, cl z = z := fun z hz => by

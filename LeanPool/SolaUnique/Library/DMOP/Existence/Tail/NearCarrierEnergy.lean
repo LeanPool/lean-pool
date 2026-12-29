@@ -518,9 +518,9 @@ theorem DE1_near_lim {n : ℕ} (hn : 2 ≤ n) {Ω : TopologicalSpace.Opens (Fin 
   have hψμ : ∫ x, ψs m (x : Fin n → ℝ) ∂(μm : Measure ↥(Problem.dirichlet.carrier Ω)) ≤
       ∫ x, χ (x : Fin n → ℝ) ∂(μm : Measure ↥(Problem.dirichlet.carrier Ω)) :=
     integral_mono (Integrable.of_bound ((hψ.continuous.comp
-        continuous_subtype_val).aestronglyMeasurable)
+        continuous_subtypeVal).aestronglyMeasurable)
       1 (Eventually.of_forall fun x => by rw [Real.norm_eq_abs]; exact hψb _))
-      (Integrable.of_bound ((hχ.continuous.comp continuous_subtype_val).aestronglyMeasurable)
+      (Integrable.of_bound ((hχ.continuous.comp continuous_subtypeVal).aestronglyMeasurable)
       1 (Eventually.of_forall fun x => by rw [Real.norm_eq_abs]; exact hχb _))
       fun x => hψχ _
   -- the limits of the terms

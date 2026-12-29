@@ -176,7 +176,7 @@ private def ThreefoldGluing.Data.patchBiholomorph {B : Type u} [TopologicalSpace
     have h :=
       ((D.parametrization_symm_holomorphic hhol i).contMDiffAt
             ((D.parametrization i).open_target.mem_nhds hx)).comp
-        x contMDiff_subtype_val.contMDiffAt
+        x contMDiff_subtypeVal.contMDiffAt
     convert h using 1
     funext y
     exact D.patchHomeomorph_symm_eq_parametrization i y

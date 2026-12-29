@@ -114,14 +114,14 @@ def poissonCubeMark (z : Fin PoissonPlaneDim → ℤ) (x : cube (0 : Fin Poisson
 
 private theorem measurable_poissonCubeMark (z : Fin PoissonPlaneDim → ℤ) :
     Measurable (poissonCubeMark z) :=
-  ((poissonCubeShift z).continuous.measurable.comp measurable_subtype_coe).subtype_mk
+  ((poissonCubeShift z).continuous.measurable.comp measurable_subtypeVal).subtype_mk
 
 private theorem map_poissonCubeMark (z : Fin PoissonPlaneDim → ℤ) :
     (cubeUniform 0).map (poissonCubeMark z) = cubeUniform z := by
-  apply (MeasurableEmbedding.subtype_coe (measurableSet_cube z)).map_injective
-  rw [Measure.map_map measurable_subtype_coe (measurable_poissonCubeMark z), map_cubeUniform]
+  apply (MeasurableEmbedding.subtypeVal (measurableSet_cube z)).map_injective
+  rw [Measure.map_map measurable_subtypeVal (measurable_poissonCubeMark z), map_cubeUniform]
   change (cubeUniform 0).map (poissonCubeShift z ∘ Subtype.val) = _
-  rw [← Measure.map_map (poissonCubeShift z).continuous.measurable measurable_subtype_coe,
+  rw [← Measure.map_map (poissonCubeShift z).continuous.measurable measurable_subtypeVal,
     map_cubeUniform]
   have hpre : poissonCubeShift z ⁻¹' cube z = cube 0 :=
     Set.ext (poissonCubeShift_mem_cube_iff z)
@@ -230,7 +230,7 @@ private theorem measurable_poissonSquareCloudMark (i : ℤ × ℤ) :
     Measurable (fun x : cube (0 : Fin PoissonPlaneDim → ℤ) =>
       latticeShift i (poissonSquareAxes x)) :=
   (latticeShift i).continuous.measurable.comp
-    (poissonSquareAxes.continuous.measurable.comp measurable_subtype_coe)
+    (poissonSquareAxes.continuous.measurable.comp measurable_subtypeVal)
 
 private theorem poissonSquareAxes_shift (z : Fin PoissonPlaneDim → ℤ) (x : E PoissonPlaneDim) :
     poissonSquareAxes (poissonCubeShift z x) =
@@ -255,10 +255,10 @@ private theorem cubeCloud_map_poissonSquareAxes (z : Fin PoissonPlaneDim → ℤ
     (w : PoissonSquareSample) :
     (cubeCloud z (poissonCubeSample z w)).map poissonSquareAxes =
       poissonSquareCloud (poissonSquareIndex z) w := by
-  rw [cubeCloud, Measure.map_map poissonSquareAxes.continuous.measurable measurable_subtype_coe]
+  rw [cubeCloud, Measure.map_map poissonSquareAxes.continuous.measurable measurable_subtypeVal]
   unfold poissonSquareCloud
   have hm := poissonSquareAxes.continuous.measurable.comp
-    (measurable_subtype_coe : Measurable (Subtype.val : cube z → E PoissonPlaneDim))
+    (measurable_subtypeVal : Measurable (Subtype.val : cube z → E PoissonPlaneDim))
   simp only [cloud, Measure.map_finset_sum' hm.aemeasurable,
     Measure.map_finset_sum' (measurable_poissonSquareCloudMark _).aemeasurable,
     Measure.map_dirac' hm, Measure.map_dirac' (measurable_poissonSquareCloudMark _)]

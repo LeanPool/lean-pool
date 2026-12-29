@@ -258,21 +258,17 @@ theorem cutoffProduct_pairing_lintegral_tendsto
 domination with the fourth moments of flat marginals. -/
 theorem eventually_polymerSubseq_cutoffProduct_sq_bound
     (ϑ : ℝ) (hFlatSixthMomentInput : FlatSixthMomentBound ϑ) (D : Set ℝ) (ψ : ℕ → ℕ)
-    (hψ : StrictMono ψ) {Ω : Type*} [MeasurableSpace Ω]
-    (P : Measure Ω) [IsProbabilityMeasure P]
+    (hψ : StrictMono ψ) {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     (Z : ℝ → ℝ → Ω → Measure (Plane × Plane))
     (hZ : IsPolymerSubseqLimit ϑ D ψ P Z)
     {s₀ s₁ s₂ : ℝ} (hs₀D : s₀ ∈ D) (hs₁D : s₁ ∈ D) (hs₂D : s₂ ∈ D)
     (hs₀ : 0 ≤ s₀) (hs₀₁ : s₀ < s₁) (hs₁₂ : s₁ < s₂)
     (Φ : C_c(Plane × Plane, ℝ)) (hΦ : ∀ p, 0 ≤ Φ p)
     (k : Plane → ℝ) (hk : Continuous k) (hk0 : ∀ x, 0 ≤ k x) (R : ℝ) :
-    ∃ C : ℝ, ∀ᶠ n : ℕ in atTop,
-      Integrable (fun ω => (∫ q, Φ (q.1.1, q.2.2) * k (q.1.2 - q.2.1) *
-        ballCutoff R q.1.2 * ballCutoff R q.2.1 ∂
-          ((polymerMeasure ϑ (ψ n) s₀ s₁ ω).prod
+    ∃ C : ℝ, ∀ᶠ n : ℕ in atTop, Integrable (fun ω => (∫ q, Φ (q.1.1, q.2.2) * k (q.1.2 - q.2.1) *
+        ballCutoff R q.1.2 * ballCutoff R q.2.1 ∂ ((polymerMeasure ϑ (ψ n) s₀ s₁ ω).prod
             (polymerMeasure ϑ (ψ n) s₁ s₂ ω))) ^ 2) disorderLaw ∧
-      ∫ ω, (∫ q, Φ (q.1.1, q.2.2) * k (q.1.2 - q.2.1) *
-        ballCutoff R q.1.2 * ballCutoff R q.2.1 ∂
+      ∫ ω, (∫ q, Φ (q.1.1, q.2.2) * k (q.1.2 - q.2.1) * ballCutoff R q.1.2 * ballCutoff R q.2.1 ∂
           ((polymerMeasure ϑ (ψ n) s₀ s₁ ω).prod
             (polymerMeasure ϑ (ψ n) s₁ s₂ ω))) ^ 2 ∂disorderLaw ≤ C := by
   classical
@@ -294,21 +290,17 @@ theorem eventually_polymerSubseq_cutoffProduct_sq_bound
   obtain ⟨K, hK, _, _, _, _, _, _, _, htest_support⟩ :=
     exists_cutoffProduct_compactTensor_approximation Φ k hk R
   let F : ((Plane × Plane) × (Plane × Plane)) → ℝ := fun q =>
-    Φ (q.1.1, q.2.2) * k (q.1.2 - q.2.1) *
-      ballCutoff R q.1.2 * ballCutoff R q.2.1
+    Φ (q.1.1, q.2.2) * k (q.1.2 - q.2.1) * ballCutoff R q.1.2 * ballCutoff R q.2.1
   have hFcont : Continuous F := by
     change Continuous (fun q : (Plane × Plane) × (Plane × Plane) =>
-      Φ (q.1.1, q.2.2) * k (q.1.2 - q.2.1) *
-        ballCutoff R q.1.2 * ballCutoff R q.2.1)
+      Φ (q.1.1, q.2.2) * k (q.1.2 - q.2.1) * ballCutoff R q.1.2 * ballCutoff R q.2.1)
     have hEndpoint : Continuous
         (fun q : (Plane × Plane) × (Plane × Plane) => (q.1.1, q.2.2)) := by fun_prop
     have hMiddle : Continuous
         (fun q : (Plane × Plane) × (Plane × Plane) => q.1.2 - q.2.1) := by fun_prop
-    have hCut₁ : Continuous
-        (fun q : (Plane × Plane) × (Plane × Plane) => ballCutoff R q.1.2) :=
+    have hCut₁ : Continuous (fun q : (Plane × Plane) × (Plane × Plane) => ballCutoff R q.1.2) :=
       (continuous_ballCutoff R).comp (by fun_prop)
-    have hCut₂ : Continuous
-        (fun q : (Plane × Plane) × (Plane × Plane) => ballCutoff R q.2.1) :=
+    have hCut₂ : Continuous (fun q : (Plane × Plane) × (Plane × Plane) => ballCutoff R q.2.1) :=
       (continuous_ballCutoff R).comp (by fun_prop)
     exact (((Φ.continuous.comp hEndpoint).mul (hk.comp hMiddle)).mul hCut₁).mul hCut₂
   have hFsupport : tsupport F ⊆ K := by
@@ -352,8 +344,7 @@ theorem eventually_polymerSubseq_cutoffProduct_sq_bound
     fin_cases i <;> simp [s, t, hs₀D, hs₁D, hs₂D, hs₀₁, hs₁₂]
   let Hflat : (Fin 2 → ℝ × ℝ) → (Fin 2 → ℝ) := fun v i => (v i).2
   have hHflat : Continuous Hflat := by fun_prop
-  have hflatDist : TendstoInDistribution
-      (fun n (ω : Disorder) (i : Fin 2) =>
+  have hflatDist : TendstoInDistribution (fun n (ω : Disorder) (i : Fin 2) =>
         ∫ x, χ i x ∂((polymerMeasure ϑ (ψ n) (s i) (t i) ω).map Prod.fst))
       atTop
       (fun ω i => ∫ x, χ i x ∂((Z (s i) (t i) ω).map Prod.fst))
@@ -372,8 +363,7 @@ theorem eventually_polymerSubseq_cutoffProduct_sq_bound
   let V : ℕ → Disorder → ℝ := fun n ω =>
     ∫ x, χ₁ x ∂((polymerMeasure ϑ (ψ n) s₁ s₂ ω).map Prod.fst)
   let T : ℕ → Disorder → ℝ := fun n ω =>
-    ∫ q, F q ∂((polymerMeasure ϑ (ψ n) s₀ s₁ ω).prod
-      (polymerMeasure ϑ (ψ n) s₁ s₂ ω))
+    ∫ q, F q ∂((polymerMeasure ϑ (ψ n) s₀ s₁ ω).prod (polymerMeasure ϑ (ψ n) s₁ s₂ ω))
   have hUmeas (n : ℕ) : AEMeasurable (U n) disorderLaw := by
     have h := (measurable_pi_apply (0 : Fin 2)).comp_aemeasurable
       (hflatDist.forall_aemeasurable n)
@@ -388,12 +378,10 @@ theorem eventually_polymerSubseq_cutoffProduct_sq_bound
   have hV4int : ∀ᶠ n : ℕ in atTop, Integrable (fun ω => V n ω ^ 4) disorderLaw := by
     filter_upwards [hC₁] with n hn
     simpa [V] using hn.1
-  have hU4bound : ∀ᶠ n : ℕ in atTop,
-      ∫ ω, U n ω ^ 4 ∂disorderLaw ≤ C₀ := by
+  have hU4bound : ∀ᶠ n : ℕ in atTop, ∫ ω, U n ω ^ 4 ∂disorderLaw ≤ C₀ := by
     filter_upwards [hC₀] with n hn
     simpa [U] using hn.2
-  have hV4bound : ∀ᶠ n : ℕ in atTop,
-      ∫ ω, V n ω ^ 4 ∂disorderLaw ≤ C₁ := by
+  have hV4bound : ∀ᶠ n : ℕ in atTop, ∫ ω, V n ω ^ 4 ∂disorderLaw ≤ C₁ := by
     filter_upwards [hC₁] with n hn
     simpa [V] using hn.2
   have hTdist := polymerSubseqLimit_cutoffProduct_joint_tendstoInDistribution
@@ -404,10 +392,8 @@ theorem eventually_polymerSubseq_cutoffProduct_sq_bound
   have hpoint (n : ℕ) (ω : Disorder) : T n ω ≤ c * (U n ω * V n ω) := by
     let μ := polymerMeasure ϑ (ψ n) s₀ s₁ ω
     let ν := polymerMeasure ϑ (ψ n) s₁ s₂ ω
-    have hμ : IsLocallyFiniteMeasure μ :=
-      isLocallyFiniteMeasure_polymerMeasure ϑ (ψ n) s₀ s₁ ω
-    have hν : IsLocallyFiniteMeasure ν :=
-      isLocallyFiniteMeasure_polymerMeasure ϑ (ψ n) s₁ s₂ ω
+    have hμ : IsLocallyFiniteMeasure μ := isLocallyFiniteMeasure_polymerMeasure ϑ (ψ n) s₀ s₁ ω
+    have hν : IsLocallyFiniteMeasure ν := isLocallyFiniteMeasure_polymerMeasure ϑ (ψ n) s₁ s₂ ω
     have hFintbound := @integral_compactProductTest_le_windowMass μ ν hμ hν
       K hK F hFcont hFsupport c hFbound
     have hmass' : (μ.prod ν).real K ≤ U n ω * V n ω := by
@@ -443,12 +429,10 @@ theorem eventually_polymerSubseq_cutoffProduct_sq_bound
     calc
       (T n ω) ^ 2 ≤ (c * (U n ω * V n ω)) ^ 2 := hsquare
       _ = c ^ 2 * (U n ω ^ 2 * V n ω ^ 2) := by ring
-      _ ≤ c ^ 2 * (U n ω ^ 4 + V n ω ^ 4) :=
-        mul_le_mul_of_nonneg_left hYoung (sq_nonneg c)
+      _ ≤ c ^ 2 * (U n ω ^ 4 + V n ω ^ 4) := mul_le_mul_of_nonneg_left hYoung (sq_nonneg c)
   refine ⟨hT2int, ?_⟩
   calc
-    ∫ ω, T n ω ^ 2 ∂disorderLaw ≤
-        ∫ ω, c ^ 2 * (U n ω ^ 4 + V n ω ^ 4) ∂disorderLaw := by
+    ∫ ω, T n ω ^ 2 ∂disorderLaw ≤ ∫ ω, c ^ 2 * (U n ω ^ 4 + V n ω ^ 4) ∂disorderLaw := by
       apply integral_mono hT2int hmajorInt
       intro ω
       have hU0 : 0 ≤ U n ω := integral_nonneg fun x => hχ₀ x
@@ -463,14 +447,11 @@ theorem eventually_polymerSubseq_cutoffProduct_sq_bound
       calc
         (T n ω) ^ 2 ≤ (c * (U n ω * V n ω)) ^ 2 := hsquare
         _ = c ^ 2 * (U n ω ^ 2 * V n ω ^ 2) := by ring
-        _ ≤ c ^ 2 * (U n ω ^ 4 + V n ω ^ 4) :=
-          mul_le_mul_of_nonneg_left hYoung (sq_nonneg c)
-    _ = c ^ 2 * (∫ ω, U n ω ^ 4 ∂disorderLaw +
-        ∫ ω, V n ω ^ 4 ∂disorderLaw) := by
+        _ ≤ c ^ 2 * (U n ω ^ 4 + V n ω ^ 4) := mul_le_mul_of_nonneg_left hYoung (sq_nonneg c)
+    _ = c ^ 2 * (∫ ω, U n ω ^ 4 ∂disorderLaw + ∫ ω, V n ω ^ 4 ∂disorderLaw) := by
       rw [integral_const_mul, integral_add hU4 hV4]
     _ ≤ c ^ 2 * (C₀ + C₁) := by
-      exact mul_le_mul_of_nonneg_left
-        (add_le_add hnBound.1 hnBound.2) (sq_nonneg c)
+      exact mul_le_mul_of_nonneg_left (add_le_add hnBound.1 hnBound.2) (sq_nonneg c)
 
 end Critical2DKPZ.SHF.Flow
 

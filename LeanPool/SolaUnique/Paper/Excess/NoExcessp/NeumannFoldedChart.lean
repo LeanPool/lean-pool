@@ -152,7 +152,7 @@ private theorem folded_open (hΨ : IsBoundaryChart Ω Ψ)
       lowerMap Ω Ψ B A ≤ atTop.liminf (fun j => lowerMap Ω Ψ (b j) A) := by
     simp only [lower_apply hΨ _ ha.measurableSet]
     exact open_mass isClosed_closure hb
-      ((Ψ.isOpen_inter_preimage_symm ha).preimage continuous_subtype_val)
+      ((Ψ.isOpen_inter_preimage_symm ha).preimage continuous_subtypeVal)
   simp only [folded, add_apply,
     Measure.map_apply X4_continuous_reflectLast.measurable hE.measurableSet]
   refine (add_le_add (h E hE) (h _ (hE.preimage X4_continuous_reflectLast))).trans ?_
@@ -183,7 +183,7 @@ private theorem signed_fold (hΨ : IsBoundaryChart Ω Ψ)
     foldMeasure Ω Ψ (patch Ω Ψ) (full_patch hΨ) μ.toSignedMeasure =
       (folded Ω Ψ μ).toSignedMeasure := by
   have hm : MeasurableSet (Subtype.val ⁻¹' patch Ω Ψ : Set ↥(closure (Ω : Set (Fin (k + 1) →
-      ℝ)))) := (foldPatch_measurableSet (full_patch hΨ)).preimage measurable_subtype_coe
+      ℝ)))) := (foldPatch_measurableSet (full_patch hΨ)).preimage measurable_subtypeVal
   unfold folded
   rw [Measure.toSignedMeasure_add]
   unfold foldMeasure lowerMap
@@ -229,7 +229,7 @@ private theorem folded_pull (hp : 2 < p) (hpn : p < ((k + 1 : ℕ) : ℝ))
     have hu : lowerMap Ω Ψ ρ E = 0 :=
       nonpos_iff_eq_zero.mp ((show lowerMap Ω Ψ ρ E ≤ folded Ω Ψ ρ E from le_self_add).trans_eq hz)
     rwa [lowerMap, Measure.map_apply hf hE, Measure.restrict_apply (hf hE), Set.inter_comm] at hu
-  refine pull_local h (Ψ.open_target.measurableSet.preimage measurable_subtype_coe)
+  refine pull_local h (Ψ.open_target.measurableSet.preimage measurable_subtypeVal)
     (foldInverse Ω Ψ (patch Ω Ψ)) hf ?_ ?_ (hl μ) (hl ν)
   · intro x hx
     rw [he x hx, ← (show Ψ.source = (cube k : Set (Fin (k + 1) → ℝ)) from hΨ.1)]
@@ -265,13 +265,13 @@ private theorem folded_null (hΨ : IsBoundaryChart Ω Ψ)
   let E := (cube k : Set (Fin (k + 1) → ℝ)) ∩ {y | Ψ (foldUpper y) ∈ A}
   have hm : MeasurableSet E := by
     have hc : Continuous (fun x : ↥(cube k : Set (Fin (k + 1) → ℝ)) => Ψ (foldUpper x)) := by
-      apply Ψ.continuousOn.comp_continuous (continuous_foldUpper.comp continuous_subtype_val)
+      apply Ψ.continuousOn.comp_continuous (continuous_foldUpper.comp continuous_subtypeVal)
       intro x
       obtain ⟨z, hz', he⟩ := (mem_foldedPatch_iff (full_patch hΨ) x).mp
         (fold_cube hΨ ▸ x.property)
       rw [Function.comp_apply, ← he]
       exact Ψ.map_target hz'.1
-    have he := (MeasurableEmbedding.subtype_coe (cube k).isOpen.measurableSet).measurableSet_image'
+    have he := (MeasurableEmbedding.subtypeVal (cube k).isOpen.measurableSet).measurableSet_image'
       (hc.measurable ha)
     convert he using 1
     ext x
@@ -397,7 +397,7 @@ private theorem smooth_pairing {n : ℕ} {U : TopologicalSpace.Opens (Fin n → 
     obtain ⟨M, hM⟩ := hψ.continuous.bounded_above_of_compact_support hcψ
     obtain ⟨hi, hI⟩ := signed_difference μ ν
       (f := fun x : ↥(Problem.neumann.carrier U) => ψ (x : Fin n → ℝ))
-          (hψ.continuous.measurable.comp (measurable_subtype_coe (p := fun x => x ∈
+          (hψ.continuous.measurable.comp (measurable_subtypeVal (p := fun x => x ∈
           Problem.neumann.carrier U)))
       ⟨M, fun x => hM x⟩
     refine ⟨hi, ?_⟩

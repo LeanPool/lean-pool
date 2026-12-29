@@ -965,69 +965,52 @@ private theorem close_partC_z2 (cfg : RestFormulaCfg) (sym : SymGroupKind) (p : 
       at this)
   exact hres
 
-private theorem close_partC_id (cfg : RestFormulaCfg)
-    (ax1 ax2 ax3 : Fin 6) (h12 : ax1 ≠ ax2) (h13 : ax1 ≠ ax3) (h23 : ax2 ≠ ax3)
-    (bk : Fin 6 → BandKind) (hbk0 : bk 0 = .hm2_2h0 ∨ bk 0 = .h02_hp2)
+private theorem close_partC_id (cfg : RestFormulaCfg) (ax1 ax2 ax3 : Fin 6) (h12 : ax1 ≠ ax2)
+    (h13 : ax1 ≠ ax3) (h23 : ax2 ≠ ax3) (bk : Fin 6 → BandKind)
+    (hbk0 : bk 0 = .hm2_2h0 ∨ bk 0 = .h02_hp2)
     (hbk_ax : bk ax1 = .two_2hm ∧ bk ax2 = .two_2hm ∧ bk ax3 = .two_2hm)
-    (hcfg : cfg.lmMask = fun i => bandLm (bk i))
-    (base : Fin 6 → ℝ) (hbase : ∀ i : Fin 6, bandLo (bk i) ≤ base i ∧ base i ≤ bandHi (bk i))
-    (b000 : CBox6) (t000 : RestTree)
-    (ok000 : checkRestTreeAnalytic56 [.gamma4 cfg] [.rad2Gt2] [] .id b000 t000 = true)
-    (hc000 : checkFaceBox cfg.lmMask bk (fun i => i == ax1 || i == ax2 || i == ax3) (fun _ => false)
-      none b000 = true)
-    (s100 : List RestDagSpec) (b100 : CBox6) (t100 : RestTree)
-    (ok100 : checkRestTreeAnalytic56 (s100.map RestDagSpec.toAnalytic) [.rad2Gt2] [] .id b100 t100 =
-      true)
+    (hcfg : cfg.lmMask = fun i => bandLm (bk i)) (base : Fin 6 → ℝ)
+    (hbase : ∀ i : Fin 6, bandLo (bk i) ≤ base i ∧ base i ≤ bandHi (bk i)) (b000 : CBox6)
+    (t000 : RestTree)
+    (ok000 : checkRestTreeAnalytic56 [.gamma4 cfg] [.rad2Gt2] [] .id b000 t000 = true) (hc000 :
+    checkFaceBox cfg.lmMask bk (fun i => i == ax1 || i == ax2 || i == ax3) (fun _ => false) none
+    b000 = true) (s100 : List RestDagSpec) (b100 : CBox6) (t100 : RestTree) (ok100 :
+    checkRestTreeAnalytic56 (s100.map RestDagSpec.toAnalytic) [.rad2Gt2] [] .id b100 t100 = true)
     (hs100 : ∀ s ∈ s100, (∃ k ∈ ({ax1} : Finset (Fin 6)), s = .deriv k cfg) ∨ s = .gamma4 cfg)
     (hc100 : checkFaceBox cfg.lmMask bk (fun i => i == ax2 || i == ax3) (fun i => i == ax1) none
-      b100 = true)
-    (s010 : List RestDagSpec) (b010 : CBox6) (t010 : RestTree)
-    (ok010 : checkRestTreeAnalytic56 (s010.map RestDagSpec.toAnalytic) [.rad2Gt2] [] .id b010 t010 =
-      true)
+    b100 = true) (s010 : List RestDagSpec) (b010 : CBox6) (t010 : RestTree) (ok010 :
+    checkRestTreeAnalytic56 (s010.map RestDagSpec.toAnalytic) [.rad2Gt2] [] .id b010 t010 = true)
     (hs010 : ∀ s ∈ s010, (∃ k ∈ ({ax2} : Finset (Fin 6)), s = .deriv k cfg) ∨ s = .gamma4 cfg)
     (hc010 : checkFaceBox cfg.lmMask bk (fun i => i == ax1 || i == ax3) (fun i => i == ax2) none
-      b010 = true)
-    (s001 : List RestDagSpec) (b001 : CBox6) (t001 : RestTree)
-    (ok001 : checkRestTreeAnalytic56 (s001.map RestDagSpec.toAnalytic) [.rad2Gt2] [] .id b001 t001 =
-      true)
+    b010 = true) (s001 : List RestDagSpec) (b001 : CBox6) (t001 : RestTree) (ok001 :
+    checkRestTreeAnalytic56 (s001.map RestDagSpec.toAnalytic) [.rad2Gt2] [] .id b001 t001 = true)
     (hs001 : ∀ s ∈ s001, (∃ k ∈ ({ax3} : Finset (Fin 6)), s = .deriv k cfg) ∨ s = .gamma4 cfg)
     (hc001 : checkFaceBox cfg.lmMask bk (fun i => i == ax1 || i == ax2) (fun i => i == ax3) none
-      b001 = true)
-    (s110 : List RestDagSpec) (b110 : CBox6) (t110 : RestTree)
-    (ok110 : checkRestTreeAnalytic56 (s110.map RestDagSpec.toAnalytic) [.rad2Gt2] [] .id b110 t110 =
-      true)
-    (hs110 : ∀ s ∈ s110, (∃ k ∈ ({ax1, ax2} : Finset (Fin 6)), s = .deriv k cfg) ∨ s = .gamma4 cfg)
-    (hc110 : checkFaceBox cfg.lmMask bk (fun i => i == ax3) (fun i => i == ax1 || i == ax2) none
-      b110 = true)
-    (s101 : List RestDagSpec) (b101 : CBox6) (t101 : RestTree)
-    (ok101 : checkRestTreeAnalytic56 (s101.map RestDagSpec.toAnalytic) [.rad2Gt2] [] .id b101 t101 =
-      true)
-    (hs101 : ∀ s ∈ s101, (∃ k ∈ ({ax1, ax3} : Finset (Fin 6)), s = .deriv k cfg) ∨ s = .gamma4 cfg)
-    (hc101 : checkFaceBox cfg.lmMask bk (fun i => i == ax2) (fun i => i == ax1 || i == ax3) none
-      b101 = true)
-    (s011 : List RestDagSpec) (b011 : CBox6) (t011 : RestTree)
-    (ok011 : checkRestTreeAnalytic56 (s011.map RestDagSpec.toAnalytic) [.rad2Gt2] [] .id b011 t011 =
-      true)
-    (hs011 : ∀ s ∈ s011, (∃ k ∈ ({ax2, ax3} : Finset (Fin 6)), s = .deriv k cfg) ∨ s = .gamma4 cfg)
-    (hc011 : checkFaceBox cfg.lmMask bk (fun i => i == ax1) (fun i => i == ax2 || i == ax3) none
-      b011 = true)
-    (s111 : List RestDagSpec) (b111 : CBox6) (t111 : RestTree)
-    (ok111 : checkRestTreeAnalytic56 (s111.map RestDagSpec.toAnalytic) [.rad2Gt2] [] .id b111 t111 =
-      true)
-    (hs111 : ∀ s ∈ s111, (∃ k ∈ ({ax1, ax2, ax3} : Finset (Fin 6)), s = .deriv k cfg) ∨ s = .gamma4
-      cfg)
-    (hc111 : checkFaceBox cfg.lmMask bk (fun _ => false) (fun i => i == ax1 || i == ax2 || i == ax3)
-      none b111 = true) :
-    0 < restGamma4F cfg base ∨ yOfX rad2X (base 0) (base 1) (base 2) (base 3) (base 4) (base 5) > 2
-      := by
+    b001 = true) (s110 : List RestDagSpec) (b110 : CBox6) (t110 : RestTree) (ok110 :
+    checkRestTreeAnalytic56 (s110.map RestDagSpec.toAnalytic) [.rad2Gt2] [] .id b110 t110 = true)
+    (hs110 : ∀ s ∈ s110, (∃ k ∈ ({ax1, ax2} : Finset (Fin 6)), s = .deriv k cfg) ∨ s = .gamma4
+    cfg) (hc110 : checkFaceBox cfg.lmMask bk (fun i => i == ax3) (fun i => i == ax1 || i == ax2)
+    none b110 = true) (s101 : List RestDagSpec) (b101 : CBox6) (t101 : RestTree) (ok101 :
+    checkRestTreeAnalytic56 (s101.map RestDagSpec.toAnalytic) [.rad2Gt2] [] .id b101 t101 = true)
+    (hs101 : ∀ s ∈ s101, (∃ k ∈ ({ax1, ax3} : Finset (Fin 6)), s = .deriv k cfg) ∨ s = .gamma4
+    cfg) (hc101 : checkFaceBox cfg.lmMask bk (fun i => i == ax2) (fun i => i == ax1 || i == ax3)
+    none b101 = true) (s011 : List RestDagSpec) (b011 : CBox6) (t011 : RestTree) (ok011 :
+    checkRestTreeAnalytic56 (s011.map RestDagSpec.toAnalytic) [.rad2Gt2] [] .id b011 t011 = true)
+    (hs011 : ∀ s ∈ s011, (∃ k ∈ ({ax2, ax3} : Finset (Fin 6)), s = .deriv k cfg) ∨ s = .gamma4
+    cfg) (hc011 : checkFaceBox cfg.lmMask bk (fun i => i == ax1) (fun i => i == ax2 || i == ax3)
+    none b011 = true) (s111 : List RestDagSpec) (b111 : CBox6) (t111 : RestTree) (ok111 :
+    checkRestTreeAnalytic56 (s111.map RestDagSpec.toAnalytic) [.rad2Gt2] [] .id b111 t111 = true)
+    (hs111 : ∀ s ∈ s111, (∃ k ∈ ({ax1, ax2, ax3} : Finset (Fin 6)), s = .deriv k cfg) ∨ s =
+    .gamma4 cfg) (hc111 : checkFaceBox cfg.lmMask bk (fun _ => false)
+    (fun i => i == ax1 || i == ax2 || i == ax3) none b111 = true) : 0 < restGamma4F cfg base ∨
+    yOfX rad2X (base 0) (base 1) (base 2) (base 3) (base 4) (base 5) > 2 := by
   have hmem : ∀ {x : Fin 6 → ℝ} {pin free : Fin 6 → Bool} {b : CBox6},
       checkFaceBox cfg.lmMask bk pin free none b = true →
       (∀ i, if pin i then x i = 2 else if free i then 2 ≤ x i ∧ x i ≤ 2 * hminus
         else bandLo (bk i) ≤ x i ∧ x i ≤ bandHi (bk i)) → (tBox b).mem x :=
     fun hc hx => checkFaceBox_mem hc hx
   have hcube_bnd : ∀ x : Fin 6 → ℝ, (∀ i : Fin 6, (if i = ax1 ∨ i = ax2 ∨ i = ax3 then 2 else base
-    i) ≤ x i ∧
-      x i ≤ (if i = ax1 ∨ i = ax2 ∨ i = ax3 then 2 * hminus else base i)) →
+    i) ≤ x i ∧ x i ≤ (if i = ax1 ∨ i = ax2 ∨ i = ax3 then 2 * hminus else base i)) →
       ∀ i : Fin 6, bandLo (bk i) ≤ x i ∧ x i ≤ bandHi (bk i) := fun x hx i => by
     have hi := hx i
     by_cases hc : i = ax1 ∨ i = ax2 ∨ i = ax3
@@ -1037,8 +1020,7 @@ private theorem close_partC_id (cfg : RestFormulaCfg)
     · simp only [hc, ↓reduceIte] at hi; rw [le_antisymm hi.2 hi.1]; exact hbase i
   have hres := close_cube3_id_band_analytic cfg ax1 ax2 ax3 h12 h13 h23
     (by rw [hcfg]; dsimp only; rw [hbk_ax.1, hbk_ax.2.1, hbk_ax.2.2]; exact ⟨rfl, rfl, rfl⟩) base
-    (fun x hx => restCornerDom_of_bounds
-      (by
+    (fun x hx => restCornerDom_of_bounds (by
         have hb0 := hcube_bnd x hx 0
         rcases hbk0 with h | h <;> rw [h] at hb0 <;> simp only [bandLo] at hb0
         · linarith [nb17_two_hminus_bounds.1]
@@ -1055,32 +1037,26 @@ private theorem close_partC_id (cfg : RestFormulaCfg)
     (fun x hfix h1 h2 h3 => hmem hc000 fun i => by
       by_cases h1e : i = ax1
       · subst h1e
-        simp only [beq_self_eq_true, Bool.true_or, ↓reduceIte,
-          h1]
+        simp only [beq_self_eq_true, Bool.true_or, ↓reduceIte, h1]
       by_cases h2e : i = ax2
       · subst h2e
-        simp only [beq_self_eq_true, Bool.true_or, Bool.or_true,
-          ↓reduceIte, h2]
+        simp only [beq_self_eq_true, Bool.true_or, Bool.or_true, ↓reduceIte, h2]
       by_cases h3e : i = ax3
       · subst h3e
-        simp only [beq_self_eq_true, Bool.or_true, ↓reduceIte,
-          h3]
+        simp only [beq_self_eq_true, Bool.or_true, ↓reduceIte, h3]
       simp only [Bool.or_eq_true, beq_iff_eq, h1e, h2e, h3e, or_self, ↓reduceIte]; rw [hfix i h1e
         h2e h3e]; exact hbase i)
     s100 b100 t100 ok100 hs100 (checkFaceBox_ok hc100) (checkFaceBox_lm hc100)
     (fun x hfix h1l h1h h2 h3 => hmem hc100 fun i => by
       by_cases h2e : i = ax2
       · subst h2e
-        simp only [beq_self_eq_true, Bool.true_or, ↓reduceIte,
-          h2]
+        simp only [beq_self_eq_true, Bool.true_or, ↓reduceIte, h2]
       by_cases h3e : i = ax3
       · subst h3e
-        simp only [beq_self_eq_true, Bool.or_true, ↓reduceIte,
-          h3]
+        simp only [beq_self_eq_true, Bool.or_true, ↓reduceIte, h3]
       by_cases h1e : i = ax1
       · subst h1e
-        simp only [Bool.or_eq_true, beq_iff_eq, h2e, h3e,
-          or_self, ↓reduceIte, beq_self_eq_true]
+        simp only [Bool.or_eq_true, beq_iff_eq, h2e, h3e, or_self, ↓reduceIte, beq_self_eq_true]
         exact ⟨h1l, h1h⟩
       simp only [Bool.or_eq_true, beq_iff_eq, h2e, h3e, h1e, or_self, ↓reduceIte]; rw [hfix i h1e
         h2e h3e]; exact hbase i)
@@ -1088,16 +1064,13 @@ private theorem close_partC_id (cfg : RestFormulaCfg)
     (fun x hfix h1 h2l h2h h3 => hmem hc010 fun i => by
       by_cases h1e : i = ax1
       · subst h1e
-        simp only [beq_self_eq_true, Bool.true_or, ↓reduceIte,
-          h1]
+        simp only [beq_self_eq_true, Bool.true_or, ↓reduceIte, h1]
       by_cases h3e : i = ax3
       · subst h3e
-        simp only [beq_self_eq_true, Bool.or_true, ↓reduceIte,
-          h3]
+        simp only [beq_self_eq_true, Bool.or_true, ↓reduceIte, h3]
       by_cases h2e : i = ax2
       · subst h2e
-        simp only [Bool.or_eq_true, beq_iff_eq, h1e, h3e,
-          or_self, ↓reduceIte, beq_self_eq_true]
+        simp only [Bool.or_eq_true, beq_iff_eq, h1e, h3e, or_self, ↓reduceIte, beq_self_eq_true]
         exact ⟨h2l, h2h⟩
       simp only [Bool.or_eq_true, beq_iff_eq, h1e, h3e, h2e, or_self, ↓reduceIte]; rw [hfix i h1e
         h2e h3e]; exact hbase i)
@@ -1105,16 +1078,13 @@ private theorem close_partC_id (cfg : RestFormulaCfg)
     (fun x hfix h1 h2 h3l h3h => hmem hc001 fun i => by
       by_cases h1e : i = ax1
       · subst h1e
-        simp only [beq_self_eq_true, Bool.true_or, ↓reduceIte,
-          h1]
+        simp only [beq_self_eq_true, Bool.true_or, ↓reduceIte, h1]
       by_cases h2e : i = ax2
       · subst h2e
-        simp only [beq_self_eq_true, Bool.or_true, ↓reduceIte,
-          h2]
+        simp only [beq_self_eq_true, Bool.or_true, ↓reduceIte, h2]
       by_cases h3e : i = ax3
       · subst h3e
-        simp only [Bool.or_eq_true, beq_iff_eq, h1e, h2e,
-          or_self, ↓reduceIte, beq_self_eq_true]
+        simp only [Bool.or_eq_true, beq_iff_eq, h1e, h2e, or_self, ↓reduceIte, beq_self_eq_true]
         exact ⟨h3l, h3h⟩
       simp only [Bool.or_eq_true, beq_iff_eq, h1e, h2e, h3e, or_self, ↓reduceIte]; rw [hfix i h1e
         h2e h3e]; exact hbase i)
@@ -1125,13 +1095,11 @@ private theorem close_partC_id (cfg : RestFormulaCfg)
         simp only [beq_self_eq_true, ↓reduceIte, h3]
       by_cases h1e : i = ax1
       · subst h1e
-        simp only [beq_iff_eq, h3e, ↓reduceIte, beq_self_eq_true,
-          Bool.true_or]
+        simp only [beq_iff_eq, h3e, ↓reduceIte, beq_self_eq_true, Bool.true_or]
         exact ⟨h1l, h1h⟩
       by_cases h2e : i = ax2
       · subst h2e
-        simp only [beq_iff_eq, h3e, ↓reduceIte, beq_self_eq_true,
-          Bool.or_true]
+        simp only [beq_iff_eq, h3e, ↓reduceIte, beq_self_eq_true, Bool.or_true]
         exact ⟨h2l, h2h⟩
       simp only [Bool.or_eq_true, beq_iff_eq, h3e, h1e, h2e, or_self, ↓reduceIte]; rw [hfix i h1e
         h2e h3e]; exact hbase i)
@@ -1142,13 +1110,11 @@ private theorem close_partC_id (cfg : RestFormulaCfg)
         simp only [beq_self_eq_true, ↓reduceIte, h2]
       by_cases h1e : i = ax1
       · subst h1e
-        simp only [beq_iff_eq, h2e, ↓reduceIte, beq_self_eq_true,
-          Bool.true_or]
+        simp only [beq_iff_eq, h2e, ↓reduceIte, beq_self_eq_true, Bool.true_or]
         exact ⟨h1l, h1h⟩
       by_cases h3e : i = ax3
       · subst h3e
-        simp only [beq_iff_eq, h2e, ↓reduceIte, beq_self_eq_true,
-          Bool.or_true]
+        simp only [beq_iff_eq, h2e, ↓reduceIte, beq_self_eq_true, Bool.or_true]
         exact ⟨h3l, h3h⟩
       simp only [Bool.or_eq_true, beq_iff_eq, h2e, h1e, h3e, or_self, ↓reduceIte]; rw [hfix i h1e
         h2e h3e]; exact hbase i)
@@ -1159,13 +1125,11 @@ private theorem close_partC_id (cfg : RestFormulaCfg)
         simp only [beq_self_eq_true, ↓reduceIte, h1]
       by_cases h2e : i = ax2
       · subst h2e
-        simp only [beq_iff_eq, h1e, ↓reduceIte, beq_self_eq_true,
-          Bool.true_or]
+        simp only [beq_iff_eq, h1e, ↓reduceIte, beq_self_eq_true, Bool.true_or]
         exact ⟨h2l, h2h⟩
       by_cases h3e : i = ax3
       · subst h3e
-        simp only [beq_iff_eq, h1e, ↓reduceIte, beq_self_eq_true,
-          Bool.or_true]
+        simp only [beq_iff_eq, h1e, ↓reduceIte, beq_self_eq_true, Bool.or_true]
         exact ⟨h3l, h3h⟩
       simp only [Bool.or_eq_true, beq_iff_eq, h1e, h2e, h3e, or_self, ↓reduceIte]; rw [hfix i h1e
         h2e h3e]; exact hbase i)
@@ -1173,18 +1137,15 @@ private theorem close_partC_id (cfg : RestFormulaCfg)
     (fun x hfix h1l h1h h2l h2h h3l h3h => hmem hc111 fun i => by
       by_cases h1e : i = ax1
       · subst h1e
-        simp only [Bool.false_eq_true, ↓reduceIte,
-          beq_self_eq_true, Bool.true_or]
+        simp only [Bool.false_eq_true, ↓reduceIte, beq_self_eq_true, Bool.true_or]
         exact ⟨h1l, h1h⟩
       by_cases h2e : i = ax2
       · subst h2e
-        simp only [Bool.false_eq_true, ↓reduceIte,
-          beq_self_eq_true, Bool.true_or, Bool.or_true]
+        simp only [Bool.false_eq_true, ↓reduceIte, beq_self_eq_true, Bool.true_or, Bool.or_true]
         exact ⟨h2l, h2h⟩
       by_cases h3e : i = ax3
       · subst h3e
-        simp only [Bool.false_eq_true, ↓reduceIte,
-          beq_self_eq_true, Bool.or_true]
+        simp only [Bool.false_eq_true, ↓reduceIte, beq_self_eq_true, Bool.or_true]
         exact ⟨h3l, h3h⟩
       simp only [Bool.false_eq_true, ↓reduceIte, Bool.or_eq_true, beq_iff_eq, h1e, h2e, h3e]; rw
         [hfix i h1e h2e h3e]; exact hbase i)

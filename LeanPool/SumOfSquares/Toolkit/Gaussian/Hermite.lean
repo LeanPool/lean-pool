@@ -406,7 +406,7 @@ theorem X_mul_sub_pderiv_hermiteMv_tsub {α : ι →₀ ℕ} {c : ι} (hc : α c
     X c * hermiteMv (α - Finsupp.single c 1) - pderiv c (hermiteMv (α - Finsupp.single c 1)) =
       C √(α c : ℝ) * hermiteMv α := by
   obtain ⟨β, rfl⟩ := exists_eq_add_single_one hc
-  rw [add_tsub_cancel_right, X_mul_sub_pderiv_hermiteMv, Finsupp.add_apply,
+  rw [add_tsub_cancel_right, X_mul_sub_pderiv_hermiteMv, add_apply,
     Finsupp.single_eq_same, Nat.cast_succ]
 
 /-- The product `∏_i He_{ν_i}(X_{π i})` of unnormalized Hermite polynomials. -/
@@ -676,7 +676,7 @@ private theorem expect_heProd_mul [DecidableEq ι] (n : ℕ) :
     obtain ⟨c, hc⟩ := Finsupp.ne_iff.mp hβ
     obtain ⟨μ, rfl⟩ := exists_eq_add_single_one hc
     rw [← mul_one (heProd id _), ← heProd_zero id, expect_heProd_add_single_one_mul,
-      ite_eq_right (Ne.symm hβ), Finsupp.coe_zero, Pi.zero_apply, Nat.cast_zero, zero_mul]
+      ite_eq_right (Ne.symm hβ), FunLike.coe_zero, Pi.zero_apply, Nat.cast_zero, zero_mul]
   | succ n ih =>
     intro α β hα
     have hα0 : α ≠ 0 := by
@@ -693,7 +693,7 @@ private theorem expect_heProd_mul [DecidableEq ι] (n : ℕ) :
       rintro rfl
       simp at hβc
     obtain ⟨β, rfl⟩ := exists_eq_add_single_one hβc
-    simp only [add_tsub_cancel_right, add_left_inj, Finsupp.add_apply, Finsupp.single_eq_same]
+    simp only [add_tsub_cancel_right, add_left_inj, add_apply, Finsupp.single_eq_same]
     split_ifs with h
     · rw [h, fact_add_single_one, Nat.cast_succ]
     · rw [mul_zero]

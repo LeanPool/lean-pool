@@ -30,7 +30,7 @@ theorem trSpecht_single (p : Nat.Partition n) (σ : Perm (Fin n)) (z : ℂ) :
 
 theorem trSpecht_add (p : Nat.Partition n) (a b : MonoidAlgebra ℂ (Perm (Fin n))) :
     trSpecht p (a + b) = trSpecht p a + trSpecht p b := by
-  simp only [trSpecht, trace_spechtAct, MonoidAlgebra.coeff_add, Finsupp.add_apply, add_mul,
+  simp only [trSpecht, trace_spechtAct, MonoidAlgebra.coeff_add, add_apply, add_mul,
     sum_add_distrib]
 
 theorem trSpecht_sum {ι : Type*} (p : Nat.Partition n) (s : Finset ι)

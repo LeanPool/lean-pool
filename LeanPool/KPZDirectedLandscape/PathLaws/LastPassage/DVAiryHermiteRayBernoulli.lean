@@ -112,7 +112,7 @@ theorem brownianMelonLaw_normalized_ray_count_pgf (n : ℕ)
   have hE : Measurable E := Measurable.of_eval fun _ => Measurable.of_eval fun i =>
     (ContinuousMap.measurable_eval _).comp (measurable_pi_apply (Fin.rev i))
   have hV : Measurable V := Measurable.of_eval fun l =>
-    measurable_subtype_coe.comp (measurable_pi_apply l)
+    measurable_subtypeVal.comp (measurable_pi_apply l)
   have hQ : Measurable Q := by
     have hi (i : Fin n) : MeasurableSet {v : Fin 1 → Fin n → ℝ |
         b < v 0 i / Real.sqrt (t 0 : ℝ)} :=

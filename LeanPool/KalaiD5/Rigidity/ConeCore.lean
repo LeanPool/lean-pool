@@ -184,7 +184,7 @@ private theorem sum_barRow_cone_mem_eqLoads {y₀ : E} (hy₀ : y₀ ∈ Y) (σ 
   · obtain ⟨v, -, hv⟩ := Finset.mem_biUnion.1 (Finsupp.support_finsetSum hz)
     rw [Finset.mem_singleton.1 (Finsupp.support_single_subset hv)]
     exact v.2
-  · rw [Finsupp.finsetSum_apply]
+  · rw [sum_apply]
     refine sum_mem fun v _ => ?_
     rw [Finsupp.single_apply]
     split_ifs
@@ -337,7 +337,7 @@ private theorem finrank_ker_affDepMap_ge [Fintype Y] {y₀ : E} (hy₀ : y₀ �
     (Fintype.card Y : ℤ) - finrank ℝ (vectorSpan ℝ Y) - 1 ≤
       finrank ℝ (LinearMap.ker (affDepMap Y hy₀)) := by
   have : FiniteDimensional ℝ (vectorSpan ℝ Y) :=
-    finiteDimensional_vectorSpan_of_finite ℝ (Set.toFinite Y)
+    finite_vectorSpan_of_finite ℝ (Set.toFinite Y)
   have h1 := LinearMap.finrank_range_add_finrank_ker (affDepMap Y hy₀)
   have h2 := Submodule.finrank_le (LinearMap.range (affDepMap Y hy₀))
   rw [Module.finrank_fintype_fun_eq_card] at h1

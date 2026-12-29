@@ -70,7 +70,7 @@ private theorem lift_grid_sample (k ℓ : ℕ) (x : ℝ) (hx : 0 < x) (hℓ : 0 
     rw [map_legalObservationLaw k ℓ x P hlegal]
     infer_instance
   let : IsProbabilityMeasure ν := Measure.isProbabilityMeasure_of_map
-    measurable_subtype_coe.aemeasurable
+    measurable_subtypeVal.aemeasurable
   -- Lift the particular sample supplied by the decomposition theorem.
   obtain ⟨J, hp, hB, hW, hsupport⟩ := exists_gridMixture_brownian_decomposition x hx hℓ δ ν
   let : IsProbabilityMeasure J := hp
@@ -263,7 +263,7 @@ private theorem wiener_estimates (x : ℝ) (hx : 0 < x) :
         have he (t : Icc (meshTime x ℓ r.castSucc) (meshTime x ℓ r.succ)) :
             Real.sqrt 2 * U i b (t.val / x) =
               (wienerSlab x (W n b) i (cellPoint hx hl r t)) / Real.sqrt x := by
-          simp only [U, brownianAffinePath, reanchorPath, ContinuousMap.smul_apply, smul_eq_mul,
+          simp only [U, brownianAffinePath, reanchorPath, smul_apply, smul_eq_mul,
             ContinuousMap.comp_apply, ContinuousMap.coe_mk, mul_div_cancel₀ _ hx.ne', add_zero]
           let v : ℝ≥0 := ⟨t.val, (cellPoint hx hl r t).2.1⟩
           change _ = Real.sqrt 2 * (forwardIncrementHalfPath 0 (b i.val)) v / Real.sqrt x
@@ -321,7 +321,7 @@ private theorem measurable_incidenceBad (x : ℝ) (n : ℕ) : MeasurableSet (inc
   measurableSet_lt measurable_const ((measurable_of_countable (fun a : Vertex (2 * rows n) (mesh x
     n) → Bool =>
     ((Finset.univ.sup (boxCount a) : ℕ) : ℝ))).comp ((measurable_incident _).comp
-      measurable_subtype_coe))
+      measurable_subtypeVal))
 private theorem isolated_card {k ℓ : ℕ} (δ : ℝ) (z : Fin k → Fin (ℓ + 1) → ℝ)
     (i : Fin k) (r : Fin ℓ) (h : incident δ z (i, r) = false) : (componentRows (adjacency δ z) (i,
       r)).card = 1 := by
@@ -362,7 +362,7 @@ private theorem deterministic_mesh {x : ℝ} (hx : 0 < x) (n : ℕ)
     (x * j.val / ℓ) := by
     have h := hs.1 (reversedTop i) j
     simp only [R, H, B, linProfiles, wienerProfiles, he, bridgeTop, reversedTop,
-      ContinuousMap.sub_apply] at h ⊢
+      sub_apply] at h ⊢
     linarith
   have htime (r : Fin ℓ) (t : ℝ) :
       t ∈ Icc (x * (r.castSucc.val : ℝ) / ℓ) (x * (r.succ.val : ℝ) / ℓ) ↔
@@ -408,7 +408,7 @@ private theorem deterministic_mesh {x : ℝ} (hx : 0 < x) (n : ℕ)
         (meshInterpolation_apply x hx hl z r ((cellHomeomorph x hx ℓ hl r).symm ⟨t, (htime _ _).1
           ht⟩))
     rw [hval u hu, hval v hv, hnode, hnode]
-    simp only [B, H, he, z, bridgeTop, reversedTop, wienerProfiles, ContinuousMap.sub_apply]
+    simp only [B, H, he, z, bridgeTop, reversedTop, wienerProfiles, sub_apply]
     rw [show x * (r.succ.val : ℝ) / ℓ - x * (r.castSucc.val : ℝ) / ℓ = x / ℓ from
       by simpa only [meshTime, mul_comm x] using meshTime_succ_sub_castSucc x ℓ r]
     ring
@@ -589,8 +589,8 @@ theorem airy_actual_passage_error_summable_of_deps
     apply passage_congr_slab hx; intro i u
     have h := congrArg (fun f : Fin (rows n) → C(Slab x, ℝ) => f i.rev u) hsame
     simp only [topSlab, bridgeTop, ContinuousMap.restrict_apply] at h; rw [h]
-    simp only [wienerProfiles, linProfiles, resProfiles, w, Pi.add_apply, ContinuousMap.add_apply,
-      extendSlab_apply, ContinuousMap.sub_apply, reversedTop]; ring
+    simp only [wienerProfiles, linProfiles, resProfiles, w, Pi.add_apply, add_apply,
+      extendSlab_apply, sub_apply, reversedTop]; ring
   -- The tagged sample space accommodates the varying number of rows.
   let get (n : ℕ) (p : Sigma S) : S n := if h : p.1 = n then h ▸ p.2
     else Classical.choice (nonempty_of_isProbabilityMeasure (Γ n))

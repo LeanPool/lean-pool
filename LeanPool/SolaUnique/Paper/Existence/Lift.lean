@@ -161,11 +161,9 @@ open prop_lift
 renormalized solution with trace `g`, with `ũ = ũ₀ + ṽ` quasi everywhere in `Ω`; in particular an
 absolute renormalized solution exists for all Dirichlet data. -/
 theorem prop_lift {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
-    (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
-    (_hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
+    (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) (_hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
     (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ)))
-    (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < n)
-    (ν Λ : ℝ) (hν : 0 < ν) (hνΛ : ν < Λ)
+    (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < n) (ν Λ : ℝ) (hν : 0 < ν) (hνΛ : ν < Λ)
     (a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (_ha : IsCaratheodory Ω a)
     (_hgrowth : SatisfiesGrowth Ω p hp hpn ν Λ hν hνΛ a)
     (g : TraceSpace Ω hΩb hΩL p) (ℒ : ↥(Problem.dirichlet.testSubmodule Ω p) →L[ℝ] ℝ)
@@ -173,28 +171,22 @@ theorem prop_lift {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     -- In particular: existence for the data `(μ, g, ℒ)`
     (∃ u : (Fin n → ℝ) → ℝ, IsAbsoluteRenormalizedDirichletSolution Ω hΩb hΩL p hp hpn a μ ℒ g u) ∧
     -- Every lifted solution is an absolute renormalized solution, with `ũ = ũ₀ + ṽ` q.e.
-    ∀ (u₀ : SobolevSpace Ω p), Submodule.Quotient.mk u₀ = g →
-      (∀ φ : ↥(Problem.dirichlet.testSubmodule Ω p),
-        Integrable (fun x => dot (a x (WithLp.ofLp (u₀.grad x)))
-            (WithLp.ofLp ((φ : SobolevSpace Ω p).grad x)))
-          (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
-        ∫ x in (Ω : Set (Fin n → ℝ)),
-            dot (a x (WithLp.ofLp (u₀.grad x))) (WithLp.ofLp ((φ : SobolevSpace Ω p).grad x)) =
-          ℒ φ) →
+    ∀ (u₀ : SobolevSpace Ω p), Submodule.Quotient.mk u₀ = g → (∀ φ :
+      ↥(Problem.dirichlet.testSubmodule Ω p), Integrable (fun x => dot
+      (a x (WithLp.ofLp (u₀.grad x))) (WithLp.ofLp ((φ : SobolevSpace Ω p).grad x)))
+      (volume.restrict (Ω : Set (Fin n → ℝ))) ∧ ∫ x in (Ω : Set (Fin n → ℝ)), dot
+      (a x (WithLp.ofLp (u₀.grad x))) (WithLp.ofLp ((φ : SobolevSpace Ω p).grad x)) = ℒ φ) →
     ∀ (a₀ : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)), IsEnergyLiftShift a u₀ a₀ →
     ∀ (v : (Fin n → ℝ) → ℝ), IsDMOPRenormalizedSolution Ω hΩb hΩL p hp hpn a₀ μ v →
       IsAbsoluteRenormalizedDirichletSolution Ω hΩb hΩL p hp hpn a μ ℒ g
-          (fun x => u₀.value x + v x) ∧
-        ∀ (ut u₀t vt : (Fin n → ℝ) → ℝ),
-          (∀ (k : ℝ) (hk : 0 < k) (w : SobolevSpace Ω p),
-            w.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
-              (fun x => trunc k hk (u₀.value x + v x)) →
-            IsQuasiRepOn p Problem.dirichlet Ω hΩb hΩL w (fun x => trunc k hk (ut x))) →
-          IsQuasiRepOn p Problem.dirichlet Ω hΩb hΩL u₀ u₀t →
-          (∀ (k : ℝ) (hk : 0 < k) (w : SobolevSpace Ω p),
-            w.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk (v x)) →
-            IsQuasiRepOn p Problem.dirichlet Ω hΩb hΩL w (fun x => trunc k hk (vt x))) →
-          QuasiEverywhereOn p (Ω : Set (Fin n → ℝ)) (fun x => ut x = u₀t x + vt x) := by
+      (fun x => u₀.value x + v x) ∧ ∀ (ut u₀t vt : (Fin n → ℝ) → ℝ), (∀ (k : ℝ) (hk : 0 < k)
+      (w : SobolevSpace Ω p), w.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
+      (fun x => trunc k hk (u₀.value x + v x)) → IsQuasiRepOn p Problem.dirichlet Ω hΩb hΩL w
+      (fun x => trunc k hk (ut x))) → IsQuasiRepOn p Problem.dirichlet Ω hΩb hΩL u₀ u₀t → (∀
+      (k : ℝ) (hk : 0 < k) (w : SobolevSpace Ω p), w.value
+      =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk (v x)) → IsQuasiRepOn p
+      Problem.dirichlet Ω hΩb hΩL w (fun x => trunc k hk (vt x))) → QuasiEverywhereOn p
+      (Ω : Set (Fin n → ℝ)) (fun x => ut x = u₀t x + vt x) := by
   classical
   have hn : 2 ≤ n := by exact_mod_cast (show (2 : ℝ) ≤ n by linarith)
   have hp1 : 1 < p := one_lt_two.trans hp
@@ -263,14 +255,12 @@ theorem prop_lift {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
   obtain ⟨hUeq, hueq⟩ := step2 hp1 hΩb hΩL u₀ v htu hvt ut u₀t (fun x => (V x).toReal)
     hut h₀t (toReal_rep hT hfin)
   specialize hUeq U Ut hu (fun j _ => hUt j)
-  obtain ⟨-, -, hgood, hlp, hlm⟩ :=
-    step3 hp hpn hstruct hzero hd hT hLL h₀t hm₀ Ut hUeq hueq
+  obtain ⟨-, -, hgood, hlp, hlm⟩ := step3 hp hpn hstruct hzero hd hT hLL h₀t hm₀ Ut hUeq hueq
   let good := fun (σ : ℝ) (j : ℕ) => {x : ↥(Problem.dirichlet.carrier Ω) |
     V x = ((σ * j : ℝ) : EReal) ∧ |u₀t x| < (j : ℝ) / 2}
   have hgoodM (σ : ℝ) (j : ℕ) : MeasurableSet (good σ j) :=
-    (hLL.1 (measurableSet_singleton _)).inter
-      (measurableSet_lt (continuous_abs.measurable.comp (hm₀.comp measurable_subtype_coe))
-          measurable_const)
+    (hLL.1 (measurableSet_singleton _)).inter (measurableSet_lt
+    (continuous_abs.measurable.comp (hm₀.comp measurable_subtypeVal)) measurable_const)
   have hgp (j : ℕ) (hj : 0 < j) : ∀ᵐ x ∂(βp j : Measure ↥(Problem.dirichlet.carrier Ω)),
       x ∈ good 1 j → (j : ℝ) / 2 < ut x ∧ (j : ℝ) / 2 < Ut j x := by
     filter_upwards [DMOP.DR1_ae_of_qe hp1
@@ -351,23 +341,20 @@ theorem prop_lift {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     obtain ⟨hB, -, ⟨R, hR, -, -, -, ht⟩, hcc, hLip, hW⟩ := hσ5 σ hσ
     obtain ⟨R₀, hr, ht₀⟩ := hW u₀
     choose W hW' using fun j => hW (U j)
-    obtain ⟨d, hd', hs'⟩ := step6 hΩb _hΩc hΩL hp hpn ν Λ hν hνΛ a _ha _hgrowth ℒ
-      Gℒ hGℒ hGℒeq g α hM' htight U hU u₀ σ hσ R₀
-      (fun t h => (hr t h).1) (fun t h => (hr t h).2.1) ht₀
+    obtain ⟨d, hd', hs'⟩ := step6 hΩb _hΩc hΩL hp hpn ν Λ hν hνΛ a _ha _hgrowth ℒ Gℒ hGℒ hGℒeq g α
+      hM' htight U hU u₀ σ hσ R₀ (fun t h => (hr t h).1) (fun t h => (hr t h).2.1) ht₀
     have h7 := step7 hΩb _hΩc hΩL hp hpn ν Λ hν hνΛ a _ha _hgrowth ℒ Gℒ hGℒ hGℒeq
       g μd μp μm βp βm hLL.2.2.1 hLL.2.2.2.1 α S hS (fun _ => rfl) Ut ut
-      (fun j _ => ⟨((hmU j).comp measurable_subtype_coe).aemeasurable,
-        ((hmU j).comp measurable_subtype_coe).aemeasurable,
-        ((hmU j).comp measurable_subtype_coe).aemeasurable⟩)
-      (strip_cover hd hp1 hfin hUeq hueq)
-      (good 1) (good (-1)) (hgoodM _) (hgoodM _) hlp hlm
+      (fun j _ => ⟨((hmU j).comp measurable_subtypeVal).aemeasurable,
+        ((hmU j).comp measurable_subtypeVal).aemeasurable,
+        ((hmU j).comp measurable_subtypeVal).aemeasurable⟩)
+      (strip_cover hd hp1 hfin hUeq hueq) (good 1) (good (-1)) (hgoodM _) (hgoodM _) hlp hlm
       (fun j hj => (hgp j hj).mono fun _ hx h => (hx h).2)
       (fun j hj => (hgm j hj).mono fun _ hx h => (hx h).2)
       u₀ v U happ hU htr₀ (fun j _ => hUt j) σ hσ hLip R hR ht W (fun j => (hW' j).1)
       R₀ (fun t h => (hr t h).1) (fun t h => (hr t h).2.1) d hd' hs' hB
     have h8 := step8 Ω hΩb p (ν / 2) C₀ (by positivity) (zero_le_one.trans hC₀) a
-      (hlow hpn Ω a _ha _hgrowth) (fun x => σ * u x) D (if σ = 1 then μp else μm)
-      hB hcc h7.2.2.2
+      (hlow hpn Ω a _ha _hgrowth) (fun x => σ * u x) D (if σ = 1 then μp else μm) hB hcc h7.2.2.2
     exact (h8.2.2.2 φ).2
   constructor
   · intro φ

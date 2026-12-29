@@ -671,8 +671,8 @@ theorem DF3_tendsto {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin n
           Eventually.of_forall fun x => ?_⟩ ?_
       · exact (((DF3_continuous_ramp σ t).measurable.comp
           ((measurable_const.max (measurable_const.min
-            (hUm.comp measurable_subtype_coe))).ereal_toReal)).mul
-          (hφ.continuous.measurable.comp measurable_subtype_coe)).aestronglyMeasurable
+            (hUm.comp measurable_subtypeVal))).ereal_toReal)).mul
+          (hφ.continuous.measurable.comp measurable_subtypeVal)).aestronglyMeasurable
       · rw [Real.norm_eq_abs]
         exact hrb _ (DF3_abs_ramp_le _ _ _) _
       · filter_upwards [hfinae] with x hx

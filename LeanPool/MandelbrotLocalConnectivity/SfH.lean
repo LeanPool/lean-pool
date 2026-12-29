@@ -91,7 +91,7 @@ noncomputable def lg : Ioo (0 : ℝ) 1 ≃ₜ ℝ
     by
     refine
       Continuous.log
-        (continuous_subtype_val.div (continuous_const.sub continuous_subtype_val) fun t =>
+        (continuous_subtypeVal.div (continuous_const.sub continuous_subtypeVal) fun t =>
           ?_)
         fun t => ?_
     · have := t.2.2; exact (sub_pos.2 this).ne'
@@ -124,7 +124,7 @@ theorem line_std {ℓ : ℝ → ℂ} (hℓ : IsClosedEmbedding ℓ) : ∃ k : �
       intro ε hε
       obtain ⟨K, hK, hKε⟩ := mem_cocompact.1 (hlim.eventually (ball_mem_nhds 0 hε))
       have h1 : IsCompact (Subtype.val '' (lg ⁻¹' K)) := ((lg.isCompact_preimage).2 hK).image
-          continuous_subtype_val
+          continuous_subtypeVal
       have h2 : t ∈ (Subtype.val '' (lg ⁻¹' K))ᶜ := by rintro ⟨s, -, rfl⟩; exact ht s.2
       filter_upwards [h1.isClosed.isOpen_compl.mem_nhds h2] with s hs
       by_cases hs' : s ∈ Ioo (0 : ℝ) 1

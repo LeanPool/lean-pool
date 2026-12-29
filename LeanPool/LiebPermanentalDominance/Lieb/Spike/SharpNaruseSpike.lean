@@ -580,7 +580,7 @@ theorem regime1_bound {s : ℝ} (hs : 10 ^ 5 ≤ s) {n : ℕ} (hn : (n : ℝ) = 
       _ = Real.exp (c * p / (1 - c)) := by
           rw [← Real.exp_sum, hpdef, mul_sum, sum_div]
       _ = Real.exp 1 ^ r := by
-          rw [← Real.exp_nat_mul, mul_one]
+          rw [← Real.exp_natCast_mul, mul_one]
           congr 1
           have hp0' : p ≠ 0 := hp0.ne'
           have e : (r : ℝ) + p - r = p := by ring

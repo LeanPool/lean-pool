@@ -181,7 +181,7 @@ theorem natCard_edges_mem_eq_three_iff_mem_square (hY : PolytopeSet Y)
   have hin : Nat.card {K : Face Y // K.rank = 2 ∧ (K : Set E) ⊆ B} = 4 := by
     have hB2 : finrank ℝ (vectorSpan ℝ (B : Set E)) = 2 := by
       have := Face.rank_eq_finrank_vectorSpan_add_one B
-        (nonempty_iff_ne_empty.2 fun h0 ↦ by simp [(Face.rank_eq_zero_iff B).2 h0] at hB)
+        (ne_empty_iff_nonempty.1 fun h0 ↦ by simp [(Face.rank_eq_zero_iff B).2 h0] at hB)
       omega
     rw [← hB4, ← hBpoly.natCard_polygon_edges hB2, Face.natCard_rank_eq B 2]
     exact Nat.card_congr (Equiv.subtypeEquivRight fun K ↦ and_comm)
@@ -327,7 +327,7 @@ private theorem exists_vertexFigure (hX : PolytopeSet X) (h4 : finrank ℝ (vect
   have h2 : (topFace hX).rank = finrank ℝ (vectorSpan ℝ X) + 1 :=
     Face.rank_eq_finrank_vectorSpan_add_one (topFace hX) ⟨w, hw.1⟩
   change topY.rank + 1 = (topFace hX).rank at h1
-  have hYne : (topY : Set E).Nonempty := nonempty_iff_ne_empty.2 fun h0 ↦ by
+  have hYne : (topY : Set E).Nonempty := ne_empty_iff_nonempty.1 fun h0 ↦ by
     have := (Face.rank_eq_zero_iff topY).2 h0
     omega
   have h3 : topY.rank = finrank ℝ (vectorSpan ℝ Y) + 1 :=

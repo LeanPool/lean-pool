@@ -33,8 +33,8 @@ def stripMeshSet (a b : ℝ) (m : ℕ) : Set (Fin (m + 2)) :=
 
 private theorem strip_compact (a b : ℝ) : IsCompact (stripGapSet a b) := by
   -- The strips are a closed subset of the compact unit interval.
-  exact ((isClosed_le continuous_subtype_val continuous_const).union
-    (isClosed_le continuous_const continuous_subtype_val)).isCompact
+  exact ((isClosed_le continuous_subtypeVal continuous_const).union
+    (isClosed_le continuous_const continuous_subtypeVal)).isCompact
 
 private theorem strip_nonempty (a b : ℝ) (ha : 0 ≤ a) : (stripGapSet a b).Nonempty :=
   ⟨⟨0, by norm_num⟩, Or.inl ha⟩
@@ -368,19 +368,19 @@ theorem stripMeshRowMinimum_pos_iff (n : ℕ) (a b : ℝ) (ha : 0 ≤ a) (m : �
     constructor
     · intro i
       have hg := (mesh_gap_minimum_pos a b ha m _).mp (h (.inl i)) j hj
-      simpa [F, stripRowGapCurve, ContinuousMap.sub_apply, sub_pos] using hg
+      simpa [F, stripRowGapCurve, sub_apply, sub_pos] using hg
     · apply Fin.strictMono_iff_lt_succ.mpr
       intro i
       have hg := (mesh_gap_minimum_pos a b ha m _).mp (h (.inr i)) j hj
-      simpa [F, stripRowGapCurve, ContinuousMap.sub_apply, sub_pos] using hg
+      simpa [F, stripRowGapCurve, sub_apply, sub_pos] using hg
   · intro h i
     apply (mesh_gap_minimum_pos a b ha m _).mpr
     intro j hj
     cases i with
-    | inl i => simpa [stripRowGapCurve, ContinuousMap.sub_apply, sub_pos] using (h j hj).1 i
+    | inl i => simpa [stripRowGapCurve, sub_apply, sub_pos] using (h j hj).1 i
     | inr i =>
       have ho := (Fin.strictMono_iff_lt_succ.mp (h j hj).2) i
-      simpa [stripRowGapCurve, ContinuousMap.sub_apply, sub_pos] using ho
+      simpa [stripRowGapCurve, sub_apply, sub_pos] using ho
 
 private theorem strip_gap_minimum_pos (a b : ℝ) (ha : 0 ≤ a) (g : StripCurve) :
     0 < stripGapMinimum a b ha g ↔ ∀ u ∈ stripGapSet a b, 0 < g u := by
@@ -430,19 +430,19 @@ theorem stripRowMinimum_pos_iff (n : ℕ) (a b : ℝ) (ha : 0 ≤ a)
     constructor
     · intro i
       have hg := (strip_gap_minimum_pos a b ha _).mp (h (.inl i)) u hu
-      simpa [F, stripRowGapCurve, ContinuousMap.sub_apply, sub_pos] using hg
+      simpa [F, stripRowGapCurve, sub_apply, sub_pos] using hg
     · apply Fin.strictMono_iff_lt_succ.mpr
       intro i
       have hg := (strip_gap_minimum_pos a b ha _).mp (h (.inr i)) u hu
-      simpa [F, stripRowGapCurve, ContinuousMap.sub_apply, sub_pos] using hg
+      simpa [F, stripRowGapCurve, sub_apply, sub_pos] using hg
   · intro h i
     apply (strip_gap_minimum_pos a b ha _).mpr
     intro u hu
     cases i with
-    | inl i => simpa [stripRowGapCurve, ContinuousMap.sub_apply, sub_pos] using (h u hu).1 i
+    | inl i => simpa [stripRowGapCurve, sub_apply, sub_pos] using (h u hu).1 i
     | inr i =>
       have ho := (Fin.strictMono_iff_lt_succ.mp (h u hu).2) i
-      simpa [stripRowGapCurve, ContinuousMap.sub_apply, sub_pos] using ho
+      simpa [stripRowGapCurve, sub_apply, sub_pos] using ho
 
 /-- The limiting finite minimum is almost surely nonzero under the coupled
 bridge law, by `ae_normalizedBridge_strip_gaps_dichotomy` (the omitted §6 invariance-principle step

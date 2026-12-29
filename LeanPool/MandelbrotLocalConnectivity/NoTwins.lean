@@ -209,7 +209,7 @@ lemma exists_sqrt {q : ℂ → ℂ} {a : ℂ} {R : ℝ} (hR : 0 < R) (hq : Diffe
   · exact fun z hz => ((((hl z hz).div_const 2).cexp.const_mul
       _).differentiableAt).differentiableWithinAt
   · have e1 : ((q a * Complex.exp (-l a)) ^ (1 / 2 : ℂ)) ^ 2 = q a * Complex.exp (-l a) := by simp
-    rw [mul_pow, e1, ← hcon z hz, ← Complex.exp_nat_mul, mul_assoc, ← Complex.exp_add]
+    rw [mul_pow, e1, ← hcon z hz, ← Complex.exp_natCast_mul, mul_assoc, ← Complex.exp_add]
     have : -l z + ((2 : ℕ) : ℂ) * (l z / 2) = 0 := by push_cast; ring
     rw [this, Complex.exp_zero, mul_one]
 
@@ -4049,7 +4049,7 @@ lemma continuousAt {c : ℂ} (h : c ∈ par p Δ) : ContinuousAt (mfun p Δ) c :
 theorem covering : IsCoveringMap fun c : par p Δ => (⟨mfun p Δ c, mfun_mem c.2⟩ : Δ) := by
   set F : par p Δ → Δ := fun c => ⟨mfun p Δ c, mfun_mem c.2⟩
   have hFc : Continuous F := Continuous.subtype_mk
-    (continuous_iff_continuousAt.2 fun c => (R.continuousAt c.2).comp continuousAt_subtype_val) _
+    (continuous_iff_continuousAt.2 fun c => (R.continuousAt c.2).comp continuousAt_subtypeVal) _
   have hloc : IsLocalHomeomorph F := by
     refine IsLocalHomeomorph.of_comp (g := ((↑) : Δ → ℂ)) ?_
         R.isOpen.isOpenEmbedding_subtypeVal.isLocalHomeomorph hFc
@@ -4070,7 +4070,7 @@ theorem covering : IsCoveringMap fun c : par p Δ => (⟨mfun p Δ c, mfun_mem c
     obtain ⟨φ, hφ, c₀, B₀, h1, h2⟩ := cycle_compact R.pos B (fun n => R.lt _ (hB n))
         fun n => R.away _ (hB n)
     have h3 : Tendsto (fun n => (B (φ n)).mult) atTop (𝓝 (y : ℂ)) := by
-      have := ((continuous_subtype_val.tendsto y).comp hy).comp hφ.tendsto_atTop
+      have := ((continuous_subtypeVal.tendsto y).comp hy).comp hφ.tendsto_atTop
       refine this.congr fun n => ?_
       exact R.mfun_eq (B (φ n)) (hB _)
     have h4 : B₀.mult = y := tendsto_nhds_unique h2 h3
@@ -4143,7 +4143,7 @@ theorem sheet {ξ : ℂ} {ρ : ℝ} (hΔ : Δ = ball ξ ρ) {c₀ : ℂ} (h₀ :
     exact ⟨(g ⟨y, h⟩).2, congrArg Subtype.val (congrFun hg ⟨y, h⟩)⟩
   have hc : ContinuousOn Ψ Δ := by
     rw [continuousOn_iff_continuous_domRestrict]
-    refine (continuous_subtype_val.comp g.continuous).congr fun y => ?_
+    refine (continuous_subtypeVal.comp g.continuous).congr fun y => ?_
     rw [domRestrict_apply, hΨ _ y.2]; rfl
   refine ⟨Ψ, fun y hy => ?_, hr, by rw [hΨ _ hy₀, hg0]⟩
   obtain ⟨-, d, hd0, hd⟩ := R.strict (hr y hy).1

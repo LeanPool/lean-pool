@@ -823,7 +823,7 @@ private theorem apBlock_lower_lists
         linarith only [hω]
       · congr 1
         dsimp only [threshold, J, η]
-        rw [mul_pow (D₂ * 3), ← Real.exp_nat_mul]
+        rw [mul_pow (D₂ * 3), ← Real.exp_natCast_mul]
         have he : -(d * (c.Q * ((R : ℝ) * m / 2 + R * k)) / (A * c.Q)) =
             -(d * (R : ℝ) * k / A) + (m : ℝ) * -(d * ((R : ℝ) / 2) / A) := by
           field_simp [hA.ne', c.Q_pos.ne']

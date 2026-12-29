@@ -96,7 +96,7 @@ private theorem width_lower_of_endpoints (μ : PtNorm 1) {q l H : ℝ} (hH : 0 <
     rw [← Real.rpow_natCast, ← Real.rpow_mul hw]
     norm_num
   have hpow := pow_le_pow_left₀ (by positivity) hroot 4
-  rwa [mul_pow, hfour, ← Real.exp_nat_mul,
+  rwa [mul_pow, hfour, ← Real.exp_natCast_mul,
     show (4 : ℕ) * (-l) = -4 * l by push_cast; ring] at hpow
 
 private theorem width_envelope_bounds (μ : PtNorm 1) {q l₀ C : ℝ}

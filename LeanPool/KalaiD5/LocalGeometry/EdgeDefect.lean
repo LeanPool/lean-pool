@@ -74,7 +74,7 @@ theorem exists_edgeFigure_card (hX : PolytopeSet X) {v w : E} (hvw : IsEdge X v 
     change Ytop.rank + e.rank = top.rank at hrk
     omega
   have hYne : (Ytop : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff]
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff]
     omega
   have hYtopY : (Ytop : Set E) = Y := by
     refine subset_antisymm Ytop.isFaceOf.isExtreme.subset ?_
@@ -108,7 +108,7 @@ theorem three_le_natCard_facets_supset_edge (hX : PolytopeSet X)
   obtain ⟨Y, hY, hdY, hcard⟩ := hX.exists_edgeFigure_card hvw (d := 2) h4
   rw [hcard 2, hY.natCard_polygon_edges hdY]
   have hYne : Y.Nonempty := by
-    refine nonempty_iff_ne_empty.2 fun h0 ↦ ?_
+    refine ne_empty_iff_nonempty.1 fun h0 ↦ ?_
     rw [h0, vectorSpan_empty, finrank_bot] at hdY
     omega
   have := hY.finrank_vectorSpan_add_one_le_ncard hYne

@@ -160,7 +160,7 @@ private abbrev PeriodFamily.GammaZero.Fibre :=
   { x : RealTorus₄ // fibreGamma x = 0 }
 
 private def PeriodFamily.GammaZero.fibreInclusion : C(Fibre, RealTorus₄) :=
-  ⟨Subtype.val, continuous_subtype_val⟩
+  ⟨Subtype.val, continuous_subtypeVal⟩
 
 private def
     PeriodFamily.GammaZero.fibreHomeomorph : Fibre ≃ₜ PeriodTorusHigherHomology.ProductTorus 3
@@ -196,7 +196,7 @@ private def
     continuous_pi fun i =>
       (continuous_apply i.succ).comp
         (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.continuous.comp
-          continuous_subtype_val)
+          continuous_subtypeVal)
   continuous_invFun := by
     apply Continuous.subtype_mk
     exact
@@ -328,14 +328,14 @@ attribute [local instance] SpecialPeriods.triangleTorusAction
     SpecialPeriods.triangleTorusAction_continuous in
 private def PeriodFamily.GammaZero.inclusion
     (D : PeriodFamily.Data ℂ SpecialPeriods.TriangleRegularPoint) : C(Space D, D.Space) :=
-  ⟨Subtype.val, continuous_subtype_val⟩
+  ⟨Subtype.val, continuous_subtypeVal⟩
 
 attribute [local instance] SpecialPeriods.triangleTorusAction
     SpecialPeriods.triangleTorusAction_continuous in
 private def PeriodFamily.GammaZero.projection
     (D : PeriodFamily.Data ℂ SpecialPeriods.TriangleRegularPoint) :
     C(Space D, SpecialPeriods.TriangleRegularQuotient) :=
-  ⟨fun x => D.projection x.val, D.projection_continuous.comp continuous_subtype_val⟩
+  ⟨fun x => D.projection x.val, D.projection_continuous.comp continuous_subtypeVal⟩
 
 attribute [local instance] SpecialPeriods.triangleTorusAction
     SpecialPeriods.triangleTorusAction_continuous in
@@ -349,7 +349,7 @@ private def PeriodFamily.GammaZero.quotient
       (familyGamma_quotient D x.1 x.2.val).trans x.2.property⟩
   continuous_toFun :=
     ((PeriodFamily.Data.quotient_continuous D).comp
-          (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))).subtype_mk
+          (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))).subtype_mk
       _
 
 attribute [local instance] SpecialPeriods.triangleTorusAction
@@ -498,7 +498,7 @@ private def PeriodFamily.GammaZero.inclusionOnOpen
     (U : TopologicalSpace.Opens SpecialPeriods.TriangleRegularQuotient) :
     C(familyOpen D U, PeriodFamily.Homology.familyOpen D U) :=
   ⟨fun x => ⟨x.val.val, x.property⟩,
-    (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _⟩
+    (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _⟩
 
 private theorem PeriodFamily.GammaZero.oldSectionChart_gamma
     (D : PeriodFamily.Data ℂ SpecialPeriods.TriangleRegularPoint)
@@ -692,7 +692,7 @@ private def PeriodFamily.GammaZero.intersectionInclusion
 private def PeriodFamily.GammaZero.intersectionToUpper
     (D : PeriodFamily.Data ℂ SpecialPeriods.TriangleRegularPoint) :
     C(originalIntersection D, PeriodFamily.Homology.upperFamily D) :=
-  ⟨fun x => ⟨x.val, x.property.1⟩, continuous_subtype_val.subtype_mk _⟩
+  ⟨fun x => ⟨x.val, x.property.1⟩, continuous_subtypeVal.subtype_mk _⟩
 
 private def PeriodFamily.GammaZero.upperRetraction
     (D : PeriodFamily.Data ℂ SpecialPeriods.TriangleRegularPoint) :
@@ -729,7 +729,7 @@ private def PeriodFamily.GammaZero.intersectionRetraction
       (upperRetraction D (intersectionToUpper D x)).property,
       upperRetraction_intersection_mem_lower D x⟩
   continuous_toFun :=
-    (continuous_subtype_val.comp
+    (continuous_subtypeVal.comp
           ((upperRetraction D).continuous.comp (intersectionToUpper D).continuous)).subtype_mk
       _
 

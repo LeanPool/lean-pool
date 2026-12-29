@@ -173,7 +173,7 @@ theorem cj_base {c : CJ Γ} (hJ : JHyp c.J) {S : Set (Perm Γ)}
   have hτc : (swap a (σ a) * σ) • c = c := by rw [mul_smul, hσ, hS _ hsw.1]
   have hτA : ∀ A ∈ c.J.Λ, (swap a (σ a) * σ) • A = A := fun A hA => by
     rw [mul_smul, hc A hA, hsw.2 A hA]
-  have hτ := ih _ (hn ▸ Equiv.Perm.card_support_swap_mul ha) _ rfl hτc hτA
+  have hτ := ih _ (hn ▸ Equiv.Perm.card_supportFinset_swap_mul ha) _ rfl hτc hτA
   have : σ = swap a (σ a) * (swap a (σ a) * σ) := by
     rw [← mul_assoc, swap_mul_self, one_mul]
   rw [this]

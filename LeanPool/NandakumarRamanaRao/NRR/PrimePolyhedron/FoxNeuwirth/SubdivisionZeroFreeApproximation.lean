@@ -275,7 +275,7 @@ theorem exists_regularApproximation
         t • value hp N (R - F) q w := by
       funext i
       simp only [G, segment, value, vertexValue, Pi.sub_apply, Pi.smul_apply,
-        ContinuousMap.sub_apply, smul_eq_mul]
+        sub_apply, smul_eq_mul]
       rw [← Finset.sum_sub_distrib, Finset.mul_sum]
       apply Finset.sum_congr rfl
       intro j hj

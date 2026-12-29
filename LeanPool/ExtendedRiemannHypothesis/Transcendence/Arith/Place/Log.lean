@@ -130,8 +130,8 @@ lemma exists_compact_mod_rationalPrime :
   have hne (x : s) : x.val ≠ 0 := norm_pos_iff.mp (zero_lt_one.trans_le x.property.1)
   let u (x : s) := Units.mk0 x.val (hne x)
   have hc : Continuous u := Units.continuous_iff.mpr
-    ⟨continuous_subtype_val,
-      by simp only [Units.val_inv_eq_inv_val]; exact continuous_subtype_val.inv₀ hne⟩
+    ⟨continuous_subtypeVal,
+      by simp only [Units.val_inv_eq_inv_val]; exact continuous_subtypeVal.inv₀ hne⟩
   refine ⟨_, isCompact_range hc, fun x => ?_⟩
   have hp := (Fact.out : p.Prime)
   have hp1 : 1 < (p : ℝ) := by exact_mod_cast hp.one_lt

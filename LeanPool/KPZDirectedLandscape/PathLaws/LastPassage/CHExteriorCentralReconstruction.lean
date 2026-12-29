@@ -58,7 +58,7 @@ theorem measurableSet_chExteriorCentralCompatible {n : ℕ} {s t T : ℝ} (hst :
 theorem measurableEmbedding_chExteriorCentralCompatible {n : ℕ} {s t T : ℝ} (hst : s < t) :
     MeasurableEmbedding ((↑) : {q : CHExteriorCentralCoordinates n s t T //
       CHExteriorCentralCompatible hst q} → CHExteriorCentralCoordinates n s t T) :=
-  MeasurableEmbedding.subtype_coe (measurableSet_chExteriorCentralCompatible hst)
+  MeasurableEmbedding.subtypeVal (measurableSet_chExteriorCentralCompatible hst)
 
 
 /-- The left endpoint of each of the three exterior and central cells. -/
@@ -72,8 +72,8 @@ def cells (s t T : ℝ) (i : Fin 3) : Set (Icc (0 : ℝ) T) :=
 
 /-- Each of the three interval cells used to reconstruct the full path is closed. -/
 theorem cells_closed (s t T : ℝ) (i : Fin 3) : IsClosed (cells s t T i) :=
-  (isClosed_le continuous_const continuous_subtype_val).inter
-    (isClosed_le continuous_subtype_val continuous_const)
+  (isClosed_le continuous_const continuous_subtypeVal).inter
+    (isClosed_le continuous_subtypeVal continuous_const)
 
 /-- The left, middle, and right cells cover the full time interval. -/
 theorem cells_cover {s t T : ℝ} :
@@ -91,7 +91,7 @@ theorem cells_cover {s t T : ℝ} :
 def cellMap (s t T : ℝ) (i : Fin 3) :
     C(cells s t T i, Icc (cellLeft s t i) (cellRight s t T i)) :=
   ⟨fun x => ⟨x.1.1, x.2⟩,
-    (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _⟩
+    (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _⟩
 
 /-- The three continuous pieces of row `j` recovered from the exterior and central coordinates. -/
 noncomputable def rowCells {n : ℕ} {s t T : ℝ} (hst : s < t)
@@ -216,7 +216,7 @@ theorem measurable_chExteriorCentralReconstruct {n : ℕ} {s t T : ℝ}
   apply (PathLaws.LastPassage.AiryBridgeCellGluing.measurable_closedGlue
     (cells s t T) (cells_closed s t T) cells_cover).comp
   apply Measurable.subtype_mk
-  exact (measurable_rowCells hs hst htT j).comp measurable_subtype_coe
+  exact (measurable_rowCells hs hst htT j).comp measurable_subtypeVal
 
 
 /-- Lean's reconstruction agrees with the observed left path on that closed cell. -/

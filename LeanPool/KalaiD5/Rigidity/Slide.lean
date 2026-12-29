@@ -112,7 +112,7 @@ private theorem slideLoad_barRow_pair {x y : E} (hx : x ∈ S) (hy : y ∈ S)
   ext z
   by_cases hzx : z = wx
   · rw [hzx]
-    simp only [Finsupp.single_sub, Finsupp.coe_add, Finsupp.coe_smul, Finsupp.coe_sub,
+    simp only [Finsupp.single_sub, FunLike.coe_add, FunLike.coe_smul, FunLike.coe_sub,
       Pi.add_apply, Pi.smul_apply, Pi.sub_apply, Finsupp.single_eq_same, ne_eq, hxv,
       not_false_eq_true, Finsupp.single_eq_of_ne, sub_self, sub_zero, hxy, smul_zero, add_zero,
       smul_add, zero_add]
@@ -120,7 +120,7 @@ private theorem slideLoad_barRow_pair {x y : E} (hx : x ∈ S) (hy : y ∈ S)
     match_scalars <;> field_simp <;> ring
   by_cases hzy : z = wy
   · rw [hzy]
-    simp only [Finsupp.single_sub, Finsupp.coe_add, Finsupp.coe_smul, Finsupp.coe_sub,
+    simp only [Finsupp.single_sub, FunLike.coe_add, FunLike.coe_smul, FunLike.coe_sub,
       Pi.add_apply, Pi.smul_apply, Pi.sub_apply, ne_eq, hxy.symm, not_false_eq_true,
       Finsupp.single_eq_of_ne, sub_self, hyv, smul_zero, Finsupp.single_eq_same, sub_zero,
       zero_add, smul_add, add_zero]
@@ -128,7 +128,7 @@ private theorem slideLoad_barRow_pair {x y : E} (hx : x ∈ S) (hy : y ∈ S)
     match_scalars <;> field_simp <;> ring
   by_cases hzv : z = v
   · rw [hzv]
-    simp only [Finsupp.single_sub, Finsupp.coe_add, Finsupp.coe_smul, Finsupp.coe_sub,
+    simp only [Finsupp.single_sub, FunLike.coe_add, FunLike.coe_smul, FunLike.coe_sub,
       Pi.add_apply, Pi.smul_apply, Pi.sub_apply, ne_eq, hxv.symm, not_false_eq_true,
       Finsupp.single_eq_of_ne, sub_self, Finsupp.single_eq_same, zero_sub, neg_sub, hyv.symm,
       smul_add, smul_zero, add_zero, zero_add]
@@ -140,7 +140,7 @@ private theorem slideLoad_barRow_pair {x y : E} (hx : x ∈ S) (hy : y ∈ S)
 private theorem slideLoad_apply_lineMap (hinj : Set.InjOn (fun y => lineMap v y (t y)) S)
     (hne : ∀ y ∈ S, lineMap v y (t y) ≠ v) {y₀ : E} (hy₀ : y₀ ∈ S) (F : E →₀ E) :
     slideLoad v t S F (lineMap v y₀ (t y₀)) = (t y₀)⁻¹ • F y₀ := by
-  rw [slideLoad_apply, Finsupp.finsetSum_apply, Finset.sum_eq_single y₀]
+  rw [slideLoad_apply, sum_apply, Finset.sum_eq_single y₀]
   · simp [(hne y₀ hy₀).symm]
   · intro y hy hyy₀
     have h1 : lineMap v y₀ (t y₀) ≠ lineMap v y (t y) := fun h => hyy₀ (hinj hy hy₀ h.symm)
@@ -156,7 +156,7 @@ private theorem eq_zero_of_slideLoad_eq_zero (hinj : Set.InjOn (fun y => lineMap
   classical
   have hy : ∀ y ∈ S, F y = 0 := fun y hy => by
     have h1 := slideLoad_apply_lineMap hinj hne hy F
-    rw [h, Finsupp.zero_apply] at h1
+    rw [h, zero_apply] at h1
     rwa [eq_comm, smul_eq_zero, or_iff_right (inv_ne_zero (ht y hy))] at h1
   have hFeq : F = Finsupp.single v (F v) := by
     ext z

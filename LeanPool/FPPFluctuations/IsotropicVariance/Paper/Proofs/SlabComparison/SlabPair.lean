@@ -156,8 +156,8 @@ theorem aemeasurable_iSup_slabPair (X : Setting m) {b : ℝ} (hb : X.IsUpperBoun
       rw [heq]
       exact (Profiles.continuous_passageTime
         (measurable_extDensity sl b (Profiles.measurable_ρ_apply X ω))
-        (extDensity_le sl (hb ω))).comp continuous_subtype_val
-    exact h₁.sub ((Profiles.continuous_passTime hB ω).comp continuous_subtype_val)
+        (extDensity_le sl (hb ω))).comp continuous_subtypeVal
+    exact h₁.sub ((Profiles.continuous_passTime hB ω).comp continuous_subtypeVal)
   · rintro _ ⟨p, rfl⟩
     have h := Infra.Slab.slabTime_le_mul_dist X hb sl ω (hmem p).1 (hmem p).2
     have hd : dist p.1.1 p.1.2 ≤ Real.sqrt 5 * sl.width :=

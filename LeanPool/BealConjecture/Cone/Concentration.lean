@@ -116,7 +116,7 @@ private theorem small_bad (X : Type) [Fintype X] [Nonempty X] (hε : 0 < ε) :
     rwa [mul_add,mul_div_cancel₀ _ hN.ne',mul_one, add_comm] at h
   have hc' (w : s) : ∑ i, c (w.val i) ≤ -t * (n * ((1+ε)/N)) := by
     simp only [c, ← Finset.mul_sum]
-    exact mul_le_mul_of_nonpos_left (le_of_lt (color_bad (hx w w.2))) (neg_nonpos.mpr ht.le)
+    exact mul_le_mul_of_nonpos_left (le_of_lt (color_bad (hx w w.property))) (neg_nonpos.mpr ht.le)
   change (n:ℝ) * _ ≤ n * Real.log N - _
   linear_combination kraft Subtype.val_injective c hc hc'
 

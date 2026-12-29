@@ -85,7 +85,7 @@ lemma nu_apply {B E : Set ℂ} (hB : IsCompact B) (hc : ContinuousOn ψ B) (hi :
   have hg : MeasurableEmbedding fun z : B => ψ z :=
     ((continuousOn_iff_continuous_domRestrict.1 hc).isClosedEmbedding
         (injOn_iff_injective.1 hi)).measurableEmbedding
-  rw [nu, Measure.map_apply measurable_subtype_coe hE, hg.comap_apply]
+  rw [nu, Measure.map_apply measurable_subtypeVal hE, hg.comap_apply]
   congr 1
   ext w; constructor
   · rintro ⟨z, hz, rfl⟩; exact ⟨z, ⟨hz, z.2⟩, rfl⟩

@@ -448,7 +448,7 @@ private def tailHeight : Blow X hX → ℝ :=
   (WedgeAt.paste (fun _ : X ↦ (1 : ℝ)) (fun t : unitInterval ↦ (t : ℝ))) ∘ PointBlowUp.retract
 
 private theorem continuous_tailHeight : Continuous (tailHeight (hX := hX)) :=
-  (WedgeAt.continuous_paste continuous_const continuous_subtype_val rfl).comp
+  (WedgeAt.continuous_paste continuous_const continuous_subtypeVal rfl).comp
     PointBlowUp.continuous_retract
 
 private theorem tailHeight_dup : tailHeight (hX := hX) .dup = 0 := by
@@ -576,7 +576,7 @@ theorem not_locallyArcConnectedSpace : ¬LocallyArcConnectedSpace (IndiscreteTai
   obtain ⟨p, hp⟩ := hVarc.exists_injective_path ⟨.dup, hdupV⟩ ⟨.of (WedgeAt.inr 0), hofV⟩
     (fun e ↦ by cases congrArg Subtype.val e)
   exact not_exists_injective_path_dup_of
-    ⟨p.map continuous_subtype_val, Subtype.val_injective.comp hp⟩
+    ⟨p.map continuous_subtypeVal, Subtype.val_injective.comp hp⟩
 
 /-- `IndiscreteTailBlowUp X` is never strongly connected. -/
 theorem not_stronglyConnectedSpace : ¬StronglyConnectedSpace (IndiscreteTailBlowUp X) := by
@@ -907,7 +907,7 @@ theorem not_locallyArcConnectedSpace : ¬LocallyArcConnectedSpace (IndiscreteLoo
   obtain ⟨p, hp⟩ := hVarc.exists_injective_path ⟨.dup, hdupV⟩ ⟨.of (WedgeAt.inr (-1)), hofV⟩
     (fun e ↦ by cases congrArg Subtype.val e)
   let γ : Path (PointBlowUp.dup : Blow X hX) (.of (WedgeAt.inr (-1))) :=
-    p.map continuous_subtype_val
+    p.map continuous_subtypeVal
   have hγ : Function.Injective γ := Subtype.val_injective.comp hp
   have hγW : ∀ t, γ t ∈ W := fun t ↦ hVW (p t).property
   have hcircle : ∀ t, ∃ c ∈ S, PointBlowUp.retract (γ t) = WedgeAt.inr c := fun t ↦ by
@@ -1065,7 +1065,7 @@ private def dupToGluePath : Path (PointBlowUp.dup : Blow X hX) (.of .glue) where
     have hcont : Continuous fun t : unitInterval ↦
         WedgeAt.inr (X := X) (x₀ := ClosedPointWedge.canonicalBasepoint hX) (y₀ := (1 : Circle))
           (circleLoop ((t : ℝ) / 2)) :=
-      WedgeAt.continuous_inr.comp (continuous_circleLoop.comp (continuous_subtype_val.div_const 2))
+      WedgeAt.continuous_inr.comp (continuous_circleLoop.comp (continuous_subtypeVal.div_const 2))
     convert hcont using 1
     ext t
     by_cases h0 : t = 0
@@ -1271,7 +1271,7 @@ private theorem arcConnectedSpace_blow_of [hArcX : ArcConnectedSpace X] :
               have hcont : Continuous fun t : unitInterval ↦
                   WedgeAt.inr (X := X) (x₀ := ClosedPointWedge.canonicalBasepoint hX)
                     (y₀ := (1 : Circle)) (circleLoop (t : ℝ)) :=
-                WedgeAt.continuous_inr.comp (continuous_circleLoop.comp continuous_subtype_val)
+                WedgeAt.continuous_inr.comp (continuous_circleLoop.comp continuous_subtypeVal)
               convert hcont using 1
               ext t
               by_cases h0 : t = 0
@@ -1315,7 +1315,7 @@ private theorem arcConnectedSpace_blow_of [hArcX : ArcConnectedSpace X] :
                   WedgeAt.inr (X := X) (x₀ := ClosedPointWedge.canonicalBasepoint hX)
                     (y₀ := (1 : Circle)) (circleLoop ((t : ℝ) * r)) :=
                 WedgeAt.continuous_inr.comp
-                  (continuous_circleLoop.comp (continuous_subtype_val.mul continuous_const))
+                  (continuous_circleLoop.comp (continuous_subtypeVal.mul continuous_const))
               convert hcont using 1
               ext t
               by_cases h0 : t = 0

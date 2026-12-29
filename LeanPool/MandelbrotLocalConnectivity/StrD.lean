@@ -153,7 +153,7 @@ theorem wind_of_diff {f : ℂ → ℂ} (hf : ContinuousOn f (ball 0 1)) (hi : In
   have c2 : Continuous fun x : ball (0 : ℂ) r × Circle => f ((r : ℂ) * (x.2 : ℂ)) :=
     hf.comp_continuous c1 fun x => ofReal_circle_mem hr x.2
   have c2' : Continuous fun x : ball (0 : ℂ) r × Circle => f (x.1 : ℂ) :=
-    hf.comp_continuous (continuous_subtype_val.comp continuous_fst) fun x => hrb x.1.2
+    hf.comp_continuous (continuous_subtypeVal.comp continuous_fst) fun x => hrb x.1.2
   have c4 : ∀ x : ball (0 : ℂ) r × Circle, f ((r : ℂ) * (x.2 : ℂ)) - f (x.1 : ℂ) ≠ 0 :=
     fun x h =>
     by
@@ -287,7 +287,7 @@ lemma X_surj (hc : c ∈ M) {z : ℂ} (hz : 0 < Gr c z) : ∃ s : ℂ, s.re = Gr
 
 lemma X_dyn (hc : c ∈ M) {s : ℂ} (hs : 0 < s.re) : f c (X c s) = X c (2 * s) := by
   have := (boett hc).step _ (one_lt_exp hs)
-  rw [X, this, X, ← Complex.exp_nat_mul]; norm_num
+  rw [X, this, X, ← Complex.exp_natCast_mul]; norm_num
 
 lemma X_hol (hc : c ∈ M) : DifferentiableOn ℂ (X c) {s | 0 < s.re} :=
   (boett hc).diff.comp differentiable_exp.differentiableOn fun _ hs => one_lt_exp hs
@@ -466,7 +466,7 @@ theorem Trans.exists_log (A : Trans y y' Ω T H) (hy : y ∈ M) (hy' : y' ∈ M)
   have dyn : ∀ s ∈ St (ε / 2), exp (ℓ (2 * s)) = exp (2 * ℓ s) := fun s hs => by
     have hs' := h2' hs
     rw [hle _ (h2 s hs), ← X_dyn hy hs.1, A.dyn _ (hXΩ s hs'), Bo_dyn hy' (hXp s hs'),
-        ← hle s hs', ← Complex.exp_nat_mul]; norm_num
+        ← hle s hs', ← Complex.exp_natCast_mul]; norm_num
   have hs₀ : ((ε / 4 : ℝ) : ℂ) ∈ St (ε / 2) := by constructor <;> rw [ofReal_re] <;> linarith
   obtain ⟨m, hm⟩ := exp_eq_exp_iff_exists_int.1 (dyn _ hs₀)
   have hm' : ∀ s ∈ St (ε / 2), ℓ (2 * s) = 2 * ℓ s + m * (2 * π * I) := fun s hs => by

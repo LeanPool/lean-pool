@@ -154,7 +154,7 @@ lemma QuotientData.exists_partialHomeomorph [Nonempty X]
  change IsOpen ((s ∘ (Subtype.val : U → X)) '' S)
  erw [Set.image_comp]
  let W := (Subtype.val : U → X) '' S
- have m : IsOpen W := o.isOpenMap_subtype_val _ d
+ have m : IsOpen W := o.isOpenMap_subtypeVal _ d
  have l : W ⊆ U := by rintro _ ⟨u, _, rfl⟩; exact u.prop
  refine (mapp _).mpr ⟨?_,?_⟩
  · rintro x i ⟨y, u, e⟩

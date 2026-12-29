@@ -50,7 +50,7 @@ theorem clockedDisplacement_continuous :
   apply Continuous.smul _ continuous_const
   exact
     continuous_eval.comp
-      ((continuous_subtype_val.comp
+      ((continuous_subtypeVal.comp
             ((continuous_apply (i, j)).comp (continuous_snd.comp continuous_snd))).prodMk
         ((hC i).comp (continuous_fst.prodMk (continuous_fst.comp continuous_snd))))
 

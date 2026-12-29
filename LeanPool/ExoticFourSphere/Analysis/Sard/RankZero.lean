@@ -36,7 +36,7 @@ lemma measure_image_eq_zero_of_local {A : Type*} [TopologicalSpace A]
     (h : ∀ x ∈ S, ∃ U ∈ 𝓝 x, μ (f '' (U ∩ S)) = 0) : μ (f '' S) = 0 := by
   choose U p m using fun x : S => h x x.2
   obtain ⟨K, c, r⟩ := countable_cover_nhds (fun x : S => show Subtype.val ⁻¹' (U x) ∈ 𝓝 x from
-      continuous_subtype_val.continuousAt (p x))
+      continuous_subtypeVal.continuousAt (p x))
   have := c.to_subtype
   refine measure_mono_null (t := ⋃ x : K, f '' (U x.1 ∩ S)) ?_ (measure_iUnion_null fun x => m x.1)
   rintro _ ⟨x, g, rfl⟩

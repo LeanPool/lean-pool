@@ -1233,8 +1233,8 @@ theorem sphere_not_hfpp :
           invFun := fun x ↦ ⟨-x.val, by simp⟩
           left_inv := fun x ↦ Subtype.ext (neg_neg x.val)
           right_inv := fun x ↦ Subtype.ext (neg_neg x.val) }
-      continuous_toFun := (continuous_subtype_val.neg).subtype_mk fun x ↦ by simp
-      continuous_invFun := (continuous_subtype_val.neg).subtype_mk fun x ↦ by simp }
+      continuous_toFun := (continuous_subtypeVal.neg).subtype_mk fun x ↦ by simp
+      continuous_invFun := (continuous_subtypeVal.neg).subtype_mk fun x ↦ by simp }
   obtain ⟨x, hx⟩ := HomeomorphismFixedPointProperty.out antip
   have hx0 : x.val = 0 := by
     have h1 : -x.val = x.val := congrArg Subtype.val hx
@@ -1258,11 +1258,11 @@ def projHomeoOfCLE {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
         | h v hv => simp [Projectivization.map_mk] }
   continuous_toFun :=
     continuous_quot_lift _ (continuous_quot_mk.comp
-      ((L.continuous.comp continuous_subtype_val).subtype_mk fun v ↦
+      ((L.continuous.comp continuous_subtypeVal).subtype_mk fun v ↦
         (map_ne_zero_iff L.toLinearMap L.injective).2 v.property))
   continuous_invFun :=
     continuous_quot_lift _ (continuous_quot_mk.comp
-      ((L.symm.continuous.comp continuous_subtype_val).subtype_mk fun v ↦
+      ((L.symm.continuous.comp continuous_subtypeVal).subtype_mk fun v ↦
         (map_ne_zero_iff L.symm.toLinearMap L.symm.injective).2 v.property))
 
 /-- `RealProjectivePlane` does not have a torsion homeomorphism group (`diag(2, 1, 1)`). -/
@@ -1404,9 +1404,9 @@ def halfOpenIntervalPow (c : ℝ) (hc : 0 < c) : Set.Ico (0 : ℝ) 1 ≃ₜ Set.
       left_inv := fun t ↦ Subtype.ext (Real.rpow_rpow_inv t.property.1 hc.ne')
       right_inv := fun t ↦ Subtype.ext (Real.rpow_inv_rpow t.property.1 hc.ne') }
   continuous_toFun :=
-    (continuous_subtype_val.rpow_const fun _ ↦ Or.inr hc.le).subtype_mk _
+    (continuous_subtypeVal.rpow_const fun _ ↦ Or.inr hc.le).subtype_mk _
   continuous_invFun :=
-    (continuous_subtype_val.rpow_const fun _ ↦ Or.inr (inv_pos.2 hc).le).subtype_mk _
+    (continuous_subtypeVal.rpow_const fun _ ↦ Or.inr (inv_pos.2 hc).le).subtype_mk _
 
 theorem halfOpenInterval_not_countableHomeo :
     ¬CountableHomeomorphismGroup (Set.Ico (0 : ℝ) 1) := by
@@ -1495,8 +1495,8 @@ theorem halfOpenInterval_not_abelian : ¬AbelianHomeomorphismGroup (Set.Ico (0 :
               simp only [gfun, hfun, ht, h1, ↓reduceIte]; ring
             · have h1 : ¬(1 / 2 + 2 * (t.val - 3 / 4) ≤ 1 / 2) := by linarith
               simp only [gfun, hfun, ht, h1, ↓reduceIte]; ring) }
-      continuous_toFun := (hcg.comp continuous_subtype_val).subtype_mk _
-      continuous_invFun := (hch.comp continuous_subtype_val).subtype_mk _ }
+      continuous_toFun := (hcg.comp continuous_subtypeVal).subtype_mk _
+      continuous_invFun := (hch.comp continuous_subtypeVal).subtype_mk _ }
   have hcomm := congrArg (fun k : Set.Ico (0 : ℝ) 1 ≃ₜ Set.Ico (0 : ℝ) 1 ↦
     (k ⟨1 / 2, by norm_num, by norm_num⟩).val) (AbelianHomeomorphismGroup.out f g)
   have h1 : ((f.trans g) ⟨1 / 2, by norm_num, by norm_num⟩).val = 3 / 8 := by
@@ -1527,7 +1527,7 @@ private lemma halfOpenInterval_strictMono (f : Set.Ico (0 : ℝ) 1 ≃ₜ Set.Ic
     let g : ℝ → ℝ := fun t ↦ (f ⟨max 0 (min t a.val), le_max_left _ _,
       lt_of_le_of_lt (max_le a.property.1 (min_le_right _ _)) a.property.2⟩).val
     have hg_cont : Continuous g :=
-      continuous_subtype_val.comp (f.continuous.comp
+      continuous_subtypeVal.comp (f.continuous.comp
         ((continuous_const.max (continuous_id.min continuous_const)).subtype_mk _))
     have hg0 : g 0 = 0 := by
       have harg : (⟨max 0 (min 0 a.val), le_max_left _ _,
@@ -1635,8 +1635,8 @@ theorem halfOpenInterval_compactOpenHomeoGroup : CompactOpenHomeoGroup (Set.Ico 
     obtain ⟨s, hs⟩ := hKc.elim_finite_subcover
       (fun y : K ↦
         {z : Set.Ico (0 : ℝ) 1 | af y.val y.property < z.val ∧ z.val < bf y.val y.property})
-      (fun _ ↦ (isOpen_lt continuous_const continuous_subtype_val).inter
-        (isOpen_lt continuous_subtype_val continuous_const)) hcov
+      (fun _ ↦ (isOpen_lt continuous_const continuous_subtypeVal).inter
+        (isOpen_lt continuous_subtypeVal continuous_const)) hcov
     let W : Set (Set.Ico (0 : ℝ) 1 ≃ₜ Set.Ico (0 : ℝ) 1) := ⋂ i ∈ s,
       if (pf i.val i.property).val = 0 ∧ af i.val i.property < 0 ∧
           bf i.val i.property < (f₀ (qf i.val i.property)).val then
@@ -1678,12 +1678,12 @@ theorem halfOpenInterval_compactOpenHomeoGroup : CompactOpenHomeoGroup (Set.Ico 
     · refine s.finite_toSet.isOpen_biInter fun i _ ↦ ?_
       split_ifs
       · exact (ContinuousMap.isOpen_setOfPred_mapsTo isCompact_singleton
-            (isOpen_lt continuous_const continuous_subtype_val)).preimage continuous_induced_dom
+            (isOpen_lt continuous_const continuous_subtypeVal)).preimage continuous_induced_dom
       · exact ((ContinuousMap.isOpen_setOfPred_mapsTo isCompact_singleton
-            (isOpen_lt continuous_subtype_val continuous_const)).preimage
+            (isOpen_lt continuous_subtypeVal continuous_const)).preimage
               continuous_induced_dom).inter
           ((ContinuousMap.isOpen_setOfPred_mapsTo isCompact_singleton
-            (isOpen_lt continuous_const continuous_subtype_val)).preimage continuous_induced_dom)
+            (isOpen_lt continuous_const continuous_subtypeVal)).preimage continuous_induced_dom)
     · refine mem_iInter₂.2 fun i _ ↦ ?_
       rcases hside i.val i.property with h1 | h2
       · simp only [h1, and_self, ↓reduceIte]

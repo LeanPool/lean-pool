@@ -106,7 +106,7 @@ omit e he in
 private theorem facet_aux' {Y : Set E} (hY : PolytopeSet Y) (G : Face Y) (hG : G.rank = 5) :
     PolytopeSet (G : Set E) ∧ finrank ℝ (vectorSpan ℝ (G : Set E)) = 4 := by
   refine ⟨G.isFaceOf.polytopeSet hY, ?_⟩
-  have hne : (G : Set E).Nonempty := nonempty_iff_ne_empty.2 fun h0 ↦ by
+  have hne : (G : Set E).Nonempty := ne_empty_iff_nonempty.1 fun h0 ↦ by
     have := (Face.rank_eq_zero_iff G).2 h0
     omega
   have := Face.rank_eq_finrank_vectorSpan_add_one G hne
@@ -293,7 +293,7 @@ private theorem antipodeFacet_involutive (hc : CentralAt 0 X) :
 private theorem facet_ne_self (h5 : finrank ℝ (vectorSpan ℝ X) = 5)
     (G : {G : Face X // G.rank = 5}) : (G.1 : Set E) ≠ X := by
   intro h
-  have hne : (G.1 : Set E).Nonempty := nonempty_iff_ne_empty.2 fun h0 ↦ by
+  have hne : (G.1 : Set E).Nonempty := ne_empty_iff_nonempty.1 fun h0 ↦ by
     have := (Face.rank_eq_zero_iff G.1).2 h0
     have := G.2
     omega
@@ -305,7 +305,7 @@ private theorem facet_ne_self (h5 : finrank ℝ (vectorSpan ℝ X) = 5)
 private theorem antipodeFacet_ne_self (hc : CentralAt 0 X) (h5 : finrank ℝ (vectorSpan ℝ X) = 5)
     (G : {G : Face X // G.rank = 5}) : antipodeFacet hc G ≠ G := by
   intro h
-  have hne : (G.1 : Set E).Nonempty := nonempty_iff_ne_empty.2 fun h0 ↦ by
+  have hne : (G.1 : Set E).Nonempty := ne_empty_iff_nonempty.1 fun h0 ↦ by
     have := (Face.rank_eq_zero_iff G.1).2 h0
     have := G.2
     omega

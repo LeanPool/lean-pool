@@ -52,7 +52,7 @@ theorem exists_chainInfo_measurable_J (X : Setting m) {b : ℝ} (hb : X.IsUpperB
       (hVc i ω).comp ((continuous_apply i.castSucc).prodMk (continuous_apply i.succ))
   let G : X.Ω → flatSet M s (0 : Pt m) → ℝ := fun ω y => SV ω (unflatten y.1)
   have hGc (ω : X.Ω) : Continuous (G ω) :=
-    (hSVc ω).comp (continuous_unflatten.comp continuous_subtype_val)
+    (hSVc ω).comp (continuous_unflatten.comp continuous_subtypeVal)
   have hGm (y : flatSet M s (0 : Pt m)) : Measurable[chainInfo X s M] fun ω => G ω y := by
     let _ : MeasurableSpace X.Ω := chainInfo X s M
     refine Finset.measurable_sum _ fun i _ => ?_
@@ -64,7 +64,7 @@ theorem exists_chainInfo_measurable_J (X : Setting m) {b : ℝ} (hb : X.IsUpperB
   let g : X.Ω → Fin (M + 1) → Pt m := fun ω => unflatten (sel ω).1
   have hg : Measurable[chainInfo X s M] g := by
     let _ : MeasurableSpace X.Ω := chainInfo X s M
-    exact continuous_unflatten.measurable.comp (measurable_subtype_coe.comp hselm)
+    exact continuous_unflatten.measurable.comp (measurable_subtypeVal.comp hselm)
   refine ⟨fun ω i k => if 0 < W then ⌊Pt.tr (g ω i - 0) k / W⌋ else 0, ?_, ?_⟩
   · let _ : MeasurableSpace X.Ω := chainInfo X s M
     refine Measurable.of_eval fun i => Measurable.of_eval fun k => ?_

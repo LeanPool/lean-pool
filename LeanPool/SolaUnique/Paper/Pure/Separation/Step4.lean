@@ -381,8 +381,8 @@ theorem step4 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
     (Metric.isCompact_of_isClosed_isBounded isClosed_closure hΩb.closure)
   have hem : MeasurableEmbedding (Subtype.val : X → Fin n → ℝ) := by
     cases P
-    · exact MeasurableEmbedding.subtype_coe Ω.isOpen.measurableSet
-    · exact MeasurableEmbedding.subtype_coe isClosed_closure.measurableSet
+    · exact MeasurableEmbedding.subtypeVal Ω.isOpen.measurableSet
+    · exact MeasurableEmbedding.subtypeVal isClosed_closure.measurableSet
   have hmap : m.map (Subtype.val : X → Fin n → ℝ) = μΩ := map_carrier_volume P Ω hΩb hΩL
   have hIntMap (g : (Fin n → ℝ) → ℝ) : (∫ x, g x ∂μΩ) = ∫ x : X, g x ∂m := by
     rw [← hmap]
@@ -471,7 +471,7 @@ theorem step4 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
       Tendsto (fun j => ∫ᵛ x, closureTest P Ω φ x ∂<•(dens (fHat j))) atTop
         (𝓝 (∫ᵛ x, closureTest P Ω φ x ∂<•lamD)) := by
     let incl : C(X, Y) := ⟨fun x => ⟨x, carrier_subset_closure P Ω x.2⟩,
-      continuous_subtype_val.subtype_mk _⟩
+      continuous_subtypeVal.subtype_mk _⟩
     let ψ := (BoundedContinuousFunction.mkOfCompact φ).compContinuous incl
     have hψ (x : X) : ψ x = closureTest P Ω φ x := rfl
     have hFun (j : ℕ) : (∫ᵛ x, ψ x ∂<•(dens (fHat j))) =
@@ -518,7 +518,7 @@ theorem step4 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
       refine ⟨fun φ => ?_, hStrictMass⟩
       let F : C(Fin n → ℝ, ℝ) := ⟨Subtype.val.extend φ (fun _ => 0),
         HasCompactSupport.continuous_extend_zero Ω.isOpen φ.continuous φ.hasCompactSupport⟩
-      let Φ : C(Y, ℝ) := F.comp ⟨Subtype.val, continuous_subtype_val⟩
+      let Φ : C(Y, ℝ) := F.comp ⟨Subtype.val, continuous_subtypeVal⟩
       have heq : (fun x : Ω => closureTest .dirichlet Ω Φ x) = fun x => φ x := by
         funext x
         exact Subtype.val_injective.extend_apply φ (fun _ => 0) x

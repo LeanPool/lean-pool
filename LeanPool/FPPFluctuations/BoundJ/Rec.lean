@@ -42,27 +42,21 @@ conclusion of `goodint_of_usable`). Fix `c_I` from `Usable.exists_isSelected_of_
 `card_gateCands_le`; a polynomial bound for the reciprocal threshold) and interior on `𝒳_p`
 (`measure_inter_le_of_erase` with `isContact_of_agree_off_ball`, `C₈ h^5000 ≤ h^6000`). -/
 theorem contactMass_rec_of_goodint_of_growth (m M : ℝ) (X : Setting.{u} 1)
-    (hnorm : X.IsNormalized) (hm : 0 < m) (hX : ∀ ω x, m ≤ X.ρ ω x ∧ X.ρ ω x ≤ M)
-    (hS : CondS X M)
-    (hgood : ∃ p₁ : ℝ, 0 < p₁ ∧ p₁ ≤ 1 ∧ ∃ ϑ : ℝ, 0 < ϑ ∧ ∃ K P : ℝ, 0 ≤ K ∧ 0 ≤ P ∧
-      ∀ c_I : ℝ, 0 < c_I → ∃ c₀ : ℝ, 0 < c₀ ∧ ∃ A₀ : ℝ, ∀ A : ℝ, A₀ ≤ A →
-      ∃ h₀ : ℝ, ∀ h : ℝ, h₀ ≤ h →
-      ∀ I : Finset ℝ, IsSelected X h I → c_I * Real.log h ≤ I.card →
-      ∀ (n a b : ℝ) (hn : 1 ≤ n) (hab : a < b) (p : ℤ × ℤ), IsInterior n h p →
-        ∃ 𝒳 : Set X.Ω, MeasurableSet[X.info (closedBall (label p) (h ^ (5000 : ℝ)))] 𝒳 ∧
-          X.P 𝒳 ≤ ENNReal.ofReal (Real.exp (-(c₀ * Real.log h ^ 2))) ∧
-          ∀ᵐ ω ∂X.P, ω ∉ 𝒳 → ∀ c : ℝ, (frameOf X hm hX n a b hn hab ω).IsContact h c p →
-            ∃ s ∈ I, ∃ θσ ∈ gateCands (unitsK A h * s),
-              ENNReal.ofReal (p₁ ^ unitsK A h / 2) ≤
-                Infra.Resampling.sigmaKernel (X.info (gateRect (label p) θσ.1 θσ.2 K P
-                  (unitsK A h * s) (unitsK A h * envelope X s))ᶜ) X.P ω
-                  {ω' | IsEndWindow (frameOf X hm hX n a b hn hab ω')
-                    (ϑ * (unitsK A h * envelope X s)) c ((P + 2) * (unitsK A h * s)) p})
-    (hgrowth : ∃ C : ℝ, 0 < C ∧ EnvelopeGrowth X C) :
-    ∃ C₇ c₇ h₂ : ℝ, 0 < c₇ ∧ ∀ (n a b : ℝ) (hn : 1 ≤ n) (hab : a < b) (h : ℝ), h₂ ≤ h →
-      contactMass X hm hX n a b hn hab h ≤
-        ENNReal.ofReal (h ^ C₇) + ENNReal.ofReal (Real.exp (-(c₇ * Real.log h ^ 2))) *
-          contactMass X hm hX n a b hn hab (h ^ (6000 : ℝ)) := by
+    (hnorm : X.IsNormalized) (hm : 0 < m) (hX : ∀ ω x, m ≤ X.ρ ω x ∧ X.ρ ω x ≤ M) (hS : CondS X M)
+    (hgood : ∃ p₁ : ℝ, 0 < p₁ ∧ p₁ ≤ 1 ∧ ∃ ϑ : ℝ, 0 < ϑ ∧ ∃ K P : ℝ, 0 ≤ K ∧ 0 ≤ P ∧ ∀ c_I : ℝ, 0
+    < c_I → ∃ c₀ : ℝ, 0 < c₀ ∧ ∃ A₀ : ℝ, ∀ A : ℝ, A₀ ≤ A → ∃ h₀ : ℝ, ∀ h : ℝ, h₀ ≤ h → ∀ I :
+    Finset ℝ, IsSelected X h I → c_I * Real.log h ≤ I.card → ∀ (n a b : ℝ) (hn : 1 ≤ n)
+    (hab : a < b) (p : ℤ × ℤ), IsInterior n h p → ∃ 𝒳 : Set X.Ω,
+    MeasurableSet[X.info (closedBall (label p) (h ^ (5000 : ℝ)))] 𝒳 ∧ X.P 𝒳 ≤ ENNReal.ofReal
+    (Real.exp (-(c₀ * Real.log h ^ 2))) ∧ ∀ᵐ ω ∂X.P, ω ∉ 𝒳 → ∀ c : ℝ,
+    (frameOf X hm hX n a b hn hab ω).IsContact h c p → ∃ s ∈ I, ∃ θσ ∈ gateCands (unitsK A h * s),
+    ENNReal.ofReal (p₁ ^ unitsK A h / 2) ≤ Infra.Resampling.sigmaKernel
+    (X.info (gateRect (label p) θσ.1 θσ.2 K P (unitsK A h * s) (unitsK A h * envelope X s))ᶜ) X.P
+    ω {ω' | IsEndWindow (frameOf X hm hX n a b hn hab ω') (ϑ * (unitsK A h * envelope X s)) c
+    ((P + 2) * (unitsK A h * s)) p}) (hgrowth : ∃ C : ℝ, 0 < C ∧ EnvelopeGrowth X C) : ∃ C₇ c₇ h₂
+    : ℝ, 0 < c₇ ∧ ∀ (n a b : ℝ) (hn : 1 ≤ n) (hab : a < b) (h : ℝ), h₂ ≤ h → contactMass X hm hX n
+    a b hn hab h ≤ ENNReal.ofReal (h ^ C₇) + ENNReal.ofReal (Real.exp (-(c₇ * Real.log h ^ 2))) *
+    contactMass X hm hX n a b hn hab (h ^ (6000 : ℝ)) := by
   classical
   obtain ⟨cI, hSelect, hcI, hselect⟩ :=
     Usable.exists_isSelected_of_growth m M X hnorm hm hX hS hgrowth
@@ -123,8 +117,7 @@ theorem contactMass_rec_of_goodint_of_growth (m M : ℝ) (X : Setting.{u} 1)
       _ = _ := by
         rw [← Real.rpow_natCast, ← Real.rpow_add (zero_lt_one.trans_le hh1)]
         norm_num
-  have hprodT {x y : ℝ} (hx : x ≤ h) (hy0 : 0 ≤ y) (hy : y ≤ h ^ (4002 : ℝ)) :
-      x * y ≤ T := by
+  have hprodT {x y : ℝ} (hx : x ≤ h) (hy0 : 0 ≤ y) (hy : y ≤ h ^ (4002 : ℝ)) : x * y ≤ T := by
     calc
       _ ≤ h * h ^ (4002 : ℝ) := mul_le_mul hx hy hy0 hh0
       _ = h ^ ((1 : ℝ) + 4002) := by rw [Real.rpow_add (zero_lt_one.trans_le hh1), Real.rpow_one]
@@ -169,8 +162,7 @@ theorem contactMass_rec_of_goodint_of_growth (m M : ℝ) (X : Setting.{u} 1)
       · exact Or.inr (Or.inr ⟨hp, hw⟩)
       · exact Or.inr (Or.inl ⟨hp, hw⟩)
     · exact Or.inl hp
-  have hBm p : NullMeasurableSet (B p) X.P :=
-    (MeasurableSet.const _).nullMeasurableSet
+  have hBm p : NullMeasurableSet (B p) X.P := (MeasurableSet.const _).nullMeasurableSet
   have hsplit₁ := contactMassOn_le_add m M X hm hX n a b hn hab h (fun _ => univ)
     B (fun p => S p ∪ U p) hBm (fun p => (hSm p).union (hUm p)) hcover
   have hsplit₂ := contactMassOn_le_add m M X hm hX n a b hn hab h (fun p => S p ∪ U p)
@@ -178,8 +170,7 @@ theorem contactMass_rec_of_goodint_of_growth (m M : ℝ) (X : Setting.{u} 1)
   have hgoodMass : contactMassOn X hm hX n a b hn hab h S ≤ ENNReal.ofReal (h ^ d) := by
     have hmass := rec_lintegral_good_le m M X hm hX n a b hn hab I ℓ H
       (fun s => θ * H s) (fun s => (P + 2) * ℓ s) K P h T C hT hC hIsmall
-      (hhπ.trans hhT) (hhC.trans hhT) (hhM.trans hhT)
-      (fun s hs => ⟨(hℓ s hs).1, (hℓ s hs).2.trans
+      (hhπ.trans hhT) (hhC.trans hhT) (hhM.trans hhT) (fun s hs => ⟨(hℓ s hs).1, (hℓ s hs).2.trans
         (Real.rpow_le_rpow_of_exponent_le hh1 (by norm_num))⟩) hrad hlen hwindow S hSm hq
       (by
         intro c p

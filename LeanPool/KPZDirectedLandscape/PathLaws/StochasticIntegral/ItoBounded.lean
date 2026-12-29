@@ -346,7 +346,7 @@ theorem C12Function.ito_endpoint_bounded
         ∫ v in Set.Iic u, F.generator a v (X v ω) ∂occupationTimeMeasure T := by
   have : IsProbabilityMeasure P := hB.probability
   let inc := fun v : Set.Iic u.1 => (⟨v.1, v.2.trans u.2⟩ : Set.Iic T)
-  have hi : Continuous inc := continuous_subtype_val.subtype_mk _
+  have hi : Continuous inc := continuous_subtypeVal.subtype_mk _
   let A' := fun v : Set.Iic u.1 => A (inc v)
   have hA' : IsContinuousFiniteVariationProcess A' P := by
     refine ⟨fun v => hA.1 (inc v), ?_, ?_⟩

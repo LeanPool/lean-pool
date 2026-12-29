@@ -176,7 +176,7 @@ theorem CLOSEST_POINT_SUBSET_lemma (a x : V3) (S P : Set V3)
 
 theorem AFF_DEPENDENT_AFF_DIM_4 (a b c d : V3) (h : affineDependent {a, b, c, d}) :
     affDim {a, b, c, d} ≤ 2 := by
-  have hne : ({a, b, c, d} : Set V3) ≠ ∅ := Set.nonempty_iff_ne_empty.1 ⟨a, by simp⟩
+  have hne : ({a, b, c, d} : Set V3) ≠ ∅ := Set.ne_empty_iff_nonempty.2 ⟨a, by simp⟩
   rw [affDim, ite_eq_right hne]
   have : Finite ({a, b, c, d} : Set V3) := (Set.toFinite _).to_subtype
   let : Fintype ({a, b, c, d} : Set V3) := Fintype.ofFinite _
@@ -263,7 +263,7 @@ private theorem omega_eq_closestPoint_rem (V : Set V3) (ul : List V3) (hb : barV
     · exact hcell 3 (by by_contra hc; exact hyn ⟨3, Set.mem_Iio.2 (by omega), rfl⟩) (by omega)
   exact CLOSEST_POINT_SUBSET_lemma _ _ _ _ rfl hmemP hPsub (convex_convexHull ℝ _)
     (hWfin.sdiff.isClosed_convexHull ℝ) (CLOSED_VORONOI_LIST V _)
-    (Set.nonempty_iff_ne_empty.1 ⟨_, hmemP⟩)
+    (Set.ne_empty_iff_nonempty.2 ⟨_, hmemP⟩)
 
 theorem NJIUTIU (V : Set V3) (ul vl : List V3) (hs : saturated V) (hP : Packing V)
     (hul : barV V 3 ul) (hvl : barV V 3 vl) (hrogers : rogers V ul = rogers V vl)

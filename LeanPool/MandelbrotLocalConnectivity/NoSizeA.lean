@@ -340,8 +340,8 @@ theorem mult_of (hq : ∀ i x, ((T.τ i x : M) : ℂ) ≠ 1 / 4) (hDH : Quad.Cha
         (cardioid_cycle μ) (mem_ball_zero_iff.1 h)
   let g : ball (0 : ℂ) 1 → ℂ := fun μ => (T.comp w ⟨_, hM μ μ.2⟩ : M)
   have hcc : Continuous Chart.cardioid := by unfold Chart.cardioid; fun_prop
-  have hg : Continuous g := continuous_subtype_val.comp ((PrimCopy.continuous_comp w).comp
-      (Continuous.subtype_mk (hcc.comp continuous_subtype_val) _))
+  have hg : Continuous g := continuous_subtypeVal.comp ((PrimCopy.continuous_comp w).comp
+      (Continuous.subtype_mk (hcc.comp continuous_subtypeVal) _))
   have h0 : (0 : ℂ) ∈ ball (0 : ℂ) 1 := by simp
   have hg0 : g ⟨0, h0⟩ = T.center w := by
     simp only [g, TuningData.center]; congr 3; simp [Chart.cardioid]

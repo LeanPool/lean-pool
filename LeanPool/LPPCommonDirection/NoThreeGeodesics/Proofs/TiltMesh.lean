@@ -67,7 +67,7 @@ private theorem bracketDirection_continuous (x₁ x₂ : ℝ) (hx₁ : 0 < x₁)
       ⟨x.1, ⟨lt_of_lt_of_le hx₁ x.2.1, lt_of_le_of_lt x.2.2 hx₂⟩⟩)
   exact LPP.Busemann.directionCoordinateHomeomorph.symm.continuous.comp (by
     apply continuous_induced_rng.2
-    exact continuous_subtype_val)
+    exact continuous_subtypeVal)
 
 private theorem bracketDirection_first (x₁ x₂ : ℝ) (hx₁ : 0 < x₁)
     (hx₂ : x₂ < 1) (x : Set.Icc x₁ x₂) :

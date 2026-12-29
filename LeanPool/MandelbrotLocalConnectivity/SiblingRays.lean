@@ -227,7 +227,7 @@ lemma e_ne (t : ℝ) : e t ≠ 0 := exp_ne_zero _
 @[fun_prop] lemma continuous_e : Continuous e := by unfold e; fun_prop
 
 lemma e_pow (t : ℝ) (m : ℕ) : e t ^ m = e (m * t) := by
-  rw [e, e, ← exp_nat_mul]; congr 1; push_cast; ring
+  rw [e, e, ← exp_natCast_mul]; congr 1; push_cast; ring
 
 lemma e_eq {s t : ℝ} : e s = e t ↔ ∃ m : ℤ, s = t + m := by
   rw [e, e, exp_eq_exp_iff_exists_int]

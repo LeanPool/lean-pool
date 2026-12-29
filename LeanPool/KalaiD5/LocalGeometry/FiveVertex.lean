@@ -79,7 +79,7 @@ private theorem exists_vertex_mem_prism (H : Face (simplexModel 2 ×ˢ simplexMo
   have hHp : PolytopeSet (H : Set ((Fin 3 → ℝ) × (Fin 2 → ℝ))) :=
     H.isFaceOf.polytopeSet polytopeSet_prism
   obtain ⟨x, hx⟩ : (extremePoints ℝ (H : Set ((Fin 3 → ℝ) × (Fin 2 → ℝ)))).Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     intro h
     rw [← hHp.convexHull_extremePoints, h, convexHull_empty] at hH
     exact not_nonempty_empty hH
@@ -228,7 +228,7 @@ private theorem exists_orderIso_prism_dual {Y : Set E} (hY : PolytopeSet Y)
     (h6 : Nat.card {G : Face Y // G.rank = 3} = 6) :
     ∃ Θ : Face Y ≃o (Face (simplexModel 2 ×ˢ simplexModel 1))ᵒᵈ,
       ∀ G, G.rank + (OrderDual.ofDual (Θ G)).rank = 4 := by
-  have hne : Y.Nonempty := nonempty_iff_ne_empty.2 fun h ↦ by
+  have hne : Y.Nonempty := ne_empty_iff_nonempty.1 fun h ↦ by
     rw [h, vectorSpan_empty, finrank_bot] at h3
     omega
   obtain ⟨T, hT, himage, hY', hfull⟩ := hY.exists_injective_fullDim_preimage hne
@@ -310,7 +310,7 @@ private theorem exists_square {Y : Set E} (hY : PolytopeSet Y)
     simp only [W, OrderIso.apply_symm_apply] at this
     exact this
   have hne : (K' : Set ((Fin 3 → ℝ) × (Fin 2 → ℝ))).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff]
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff]
     have : K.rank + K'.rank = 4 := hΘ K
     omega
   obtain ⟨i, l, hil⟩ := exists_vertex_mem_prism _ hne
@@ -362,7 +362,7 @@ private theorem equator {Y : Set E} (hY : PolytopeSet Y) (h3 : finrank ℝ (vect
     exact Θ.monotone ((Face.ofExtremePoint_le_iff hv G).2 hvG)
   have hempty : (G' : Set ((Fin 3 → ℝ) × (Fin 2 → ℝ))) = ∅ := by
     by_contra hne
-    obtain ⟨i, l, hil⟩ := exists_vertex_mem_prism _ (nonempty_iff_ne_empty.2 hne)
+    obtain ⟨i, l, hil⟩ := exists_vertex_mem_prism _ (ne_empty_iff_nonempty.1 hne)
     have hmiss : ∀ i' : Fin 3, i' = i →
         (G' : Set ((Fin 3 → ℝ) × (Fin 2 → ℝ))) ⊆ (ef (Sum.inl i')).1 → False :=
       fun i' hi' hs ↦ (hef i l (Sum.inl i')).2 (Or.inl (by rw [hi'])) (hs hil)

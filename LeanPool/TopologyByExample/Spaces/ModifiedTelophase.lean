@@ -378,7 +378,7 @@ theorem not_totallyPathDisconnectedSpace :
   intro ⟨h⟩
   have hj : Joined (emb 0) (emb 1) :=
     ⟨⟨⟨fun t ↦ emb (Real.toNNReal t), continuous_emb.comp
-      (continuous_real_toNNReal.comp continuous_subtype_val)⟩, by simp, by simp⟩⟩
+      (continuous_real_toNNReal.comp continuous_subtypeVal)⟩, by simp, by simp⟩⟩
   exact zero_ne_one (emb_injective (h _ _ hj))
 
 /-- The modified telophase space is not locally connected: a connected neighbourhood of `∞_E`

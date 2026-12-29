@@ -12,7 +12,7 @@ public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Library.Sobolev.Weak.Graph
 public import Mathlib.Analysis.Normed.Module.DoubleDual
 public import Mathlib.Order.LiminfLimsup
-public import Mathlib.Analysis.Convex.Uniform
+public import Mathlib.Analysis.Convex.Uniform.Space
 public import Mathlib.Analysis.InnerProductSpace.Convex
 public import Mathlib.Analysis.LocallyConvex.Separation
 public import Mathlib.Analysis.Convex.SpecificFunctions.Basic

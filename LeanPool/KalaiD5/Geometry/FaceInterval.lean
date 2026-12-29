@@ -108,7 +108,7 @@ theorem PolytopeSet.exists_orderIso_Icc {X : Set E} (hX : PolytopeSet X) {F G : 
       ((Face.rank_eq_zero_iff F).1 hn)
     exact ⟨G, G.isFaceOf.polytopeSet hX, Ψ, fun H ↦ Face.rank_eq_of_coe_eq (hΨ H)⟩
   | succ n ih =>
-    have hFne : (F : Set E).Nonempty := nonempty_iff_ne_empty.2 fun h ↦ by
+    have hFne : (F : Set E).Nonempty := ne_empty_iff_nonempty.1 fun h ↦ by
       simp [(Face.rank_eq_zero_iff F).2 h] at hn
     have hG := G.isFaceOf.polytopeSet hX
     have hFG' : IsFaceOf (F : Set E) G := F.isFaceOf.of_subset G.isFaceOf hFG

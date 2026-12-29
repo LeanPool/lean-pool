@@ -147,7 +147,7 @@ lemma estimate_10_1_3 (ha : 4 ≤ a) {g : X → ℂ} (hg : BoundedFiniteSupport 
       case a =>
         simp only [coe_ofNat, one_div]
         apply ENNReal.inv_mul_cancel <;> simp
-      simp only [one_mul, edist_le_coe, nndist_dist]
+      simp only [one_mul, edist_le_coe, nnDist_dist]
       exact Real.toNNReal_le_toNNReal hx
     have est_vol : ∀y ∈ dom_i i, vol x y ≥ volume (ball x (2 ^ (i + 1) * r)) := by
       unfold dom_i Annulus.co

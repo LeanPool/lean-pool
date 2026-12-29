@@ -100,8 +100,8 @@ private theorem band_on_subtype {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n �
       ∫ x in A, g x ∂(volume.restrict (Ω : Set (Fin n → ℝ))) := by
   have hm : MeasurePreserving (Subtype.val : Ω → Fin n → ℝ) (lemSlicing.domainVolume Ω)
       (volume.restrict (Ω : Set (Fin n → ℝ))) :=
-    ⟨measurable_subtype_coe, map_comap_subtype_coe Ω.isOpen.measurableSet volume⟩
-  exact hm.setIntegral_preimage_emb (MeasurableEmbedding.subtype_coe Ω.isOpen.measurableSet) g A
+    ⟨measurable_subtypeVal, map_comap_subtypeVal Ω.isOpen.measurableSet volume⟩
+  exact hm.setIntegral_preimage_emb (MeasurableEmbedding.subtypeVal Ω.isOpen.measurableSet) g A
 
 private theorem variation_at_height_le {n : ℕ} {P : Problem}
     {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
@@ -127,12 +127,12 @@ private theorem variation_at_height_le {n : ℕ} {P : Problem}
   have hC : NullMeasurableSet C m :=
     (continuous_abs.measurable.comp_aemeasurable hu).nullMeasurable measurableSet_Ici
   have hpres : MeasurePreserving (Subtype.val : Ω → Fin n → ℝ) d m :=
-    ⟨measurable_subtype_coe, map_comap_subtype_coe Ω.isOpen.measurableSet volume⟩
-  have hemb := MeasurableEmbedding.subtype_coe Ω.isOpen.measurableSet
+    ⟨measurable_subtypeVal, map_comap_subtypeVal Ω.isOpen.measurableSet volume⟩
+  have hemb := MeasurableEmbedding.subtypeVal Ω.isOpen.measurableSet
   have hF : Integrable fC d :=
     (hpres.integrable_comp_emb hemb).2 ((integrable_indicator_iff₀ hC).2 hf.integrableOn)
   have inclM : Measurable (carrierInclusion P Ω) :=
-    (continuous_subtype_val.subtype_mk _).measurable
+    (continuous_subtypeVal.subtype_mk _).measurable
   have hmap (z : SignedMeasure Ω) : (z.map (carrierInclusion P Ω)).variation univ ≤ z.variation
       univ := by
     refine ((Measure.le_iff'.1 (VectorMeasure.variation_map_le (μ := z))) _).trans ?_

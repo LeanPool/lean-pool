@@ -30,30 +30,22 @@ open scoped NNReal ENNReal Topology BigOperators
 namespace FPPCurvature
 
 /-- A stretched-exponential tail at the origin for the reduced tilted minimum. -/
-theorem profile_flat_of_useful_of_inputs
-    (h_many_reducedCost_lower_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU :
-      UsefulLaw F)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ s : ℕ, 1 ≤ s → ∀ a : ℤ, ∀ h : ℝ,
-      (∀ k : ℝ, 1 ≤ k → k ≤ s →
-        P {ω | ∃ (x y : Vertex 1) (π : (latticeGraph 1).Walk x y),
-            x.1 = a ∧ h ≤ x.2 0 ∧ (x.2 0 : ℝ) ≤ h + scaleW μ s t ∧ y.1 = a + s ∧
-            reducedCost μ t (deriv (slopeCost μ) t) ω π <
-              c * |lineOffset t 0 (y - x)| / scaleR μ (s / k) t - C * k * scaleR μ (s / k) t} ≤
-          ENNReal.ofReal (C * Real.exp (-(c * k)))) ∧
-      (∀ v : ℝ, 1 ≤ v →
-        P {ω | ∃ (x y : Vertex 1) (π : (latticeGraph 1).Walk x y),
-            x.1 = a ∧ h ≤ x.2 0 ∧ (x.2 0 : ℝ) ≤ h + scaleW μ s t ∧ y.1 = a + s ∧
-            reducedCost μ t (deriv (slopeCost μ) t) ω π <
-              c * |lineOffset t 0 (y - x)| / scaleR μ s t - C * v * scaleR μ s t} ≤
-          ENNReal.ofReal (C * Real.exp (-(c * v)))))
-    (h_profile_compact_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (B : ℝ),
-    ∃ c C θ : ℝ, 0 < c ∧ 0 < C ∧ 0 < θ ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ s : ℕ, 2 ≤ s →
-      ∀ a : ℤ, ∀ h v : ℝ, 1 ≤ v →
-      P {ω | ∃ x y : Vertex 1, x.1 = a ∧ y.1 = a + s ∧
+theorem profile_flat_of_useful_of_inputs (h_many_reducedCost_lower_of_useful : ∀ (F : Measure ℝ≥0)
+    [IsProbabilityMeasure F] (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ), ∃ c C : ℝ, 0 < c ∧ 0 < C ∧
+    ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ s : ℕ, 1 ≤ s → ∀ a : ℤ, ∀ h : ℝ, (∀ k : ℝ, 1 ≤ k → k ≤ s → P {ω | ∃
+    (x y : Vertex 1) (π : (latticeGraph 1).Walk x y), x.1 = a ∧ h ≤ x.2 0 ∧ (x.2 0 : ℝ) ≤ h +
+    scaleW μ s t ∧ y.1 = a + s ∧ reducedCost μ t (deriv (slopeCost μ) t) ω π < c * |lineOffset t 0
+    (y - x)| / scaleR μ (s / k) t - C * k * scaleR μ (s / k) t} ≤ ENNReal.ofReal
+    (C * Real.exp (-(c * k)))) ∧ (∀ v : ℝ, 1 ≤ v → P {ω | ∃ (x y : Vertex 1)
+    (π : (latticeGraph 1).Walk x y), x.1 = a ∧ h ≤ x.2 0 ∧ (x.2 0 : ℝ) ≤ h + scaleW μ s t ∧ y.1 =
+    a + s ∧ reducedCost μ t (deriv (slopeCost μ) t) ω π < c * |lineOffset t 0 (y - x)| / scaleR μ
+    s t - C * v * scaleR μ s t} ≤ ENNReal.ofReal (C * Real.exp (-(c * v)))))
+    (h_profile_compact_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (B : ℝ), ∃ c C θ : ℝ, 0 < c ∧ 0 < C ∧ 0 < θ ∧ ∀ t :
+    ℝ, |t| ≤ 5 / 4 → ∀ s : ℕ, 2 ≤ s → ∀ a : ℤ, ∀ h v : ℝ, 1 ≤ v → P
+    {ω | ∃ x y : Vertex 1, x.1 = a ∧ y.1 = a + s ∧
           |lineOffset t h x| ≤ B * scaleW μ s t ∧ |lineOffset t h y| ≤ B * scaleW μ s t ∧
           v * scaleR μ s t <
             |(stripTime x.1 y.1 ω x y).toReal - tangentLine μ t (deriv (slopeCost μ) t) (y - x)| +
@@ -64,17 +56,14 @@ theorem profile_flat_of_useful_of_inputs
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
     ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ K → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
       c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
-      scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
-      c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
+      scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧ c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
     (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
-    ∃ c C θ : ℝ, 0 < c ∧ 0 < C ∧ 0 < θ ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ N : ℕ, 1 ≤ N →
-      ∀ B : ℝ, 1 ≤ B →
+    ∃ c C θ : ℝ, 0 < c ∧ 0 < C ∧ 0 < θ ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ N : ℕ, 1 ≤ N → ∀ B : ℝ, 1 ≤ B →
       P {ω | B * scaleR μ N t < |(regFlat μ t (deriv (slopeCost μ) t) 0 N 0 ω).toReal|} ≤
         ENNReal.ofReal (C * Real.exp (-(c * B ^ θ))) := by
-  obtain ⟨cM, CM, hcM, hCM, hmany⟩ :=
-    h_many_reducedCost_lower_of_useful F hU P hP μ hμ
+  obtain ⟨cM, CM, hcM, hCM, hmany⟩ := h_many_reducedCost_lower_of_useful F hU P hP μ hμ
   obtain ⟨q, hq, hgrowth⟩ := h_scaleR_growth F hU P hP μ hμ (5 / 4) (by norm_num)
   have hQ (t : ℝ) (ht : |t| ≤ 5 / 4) (N : ℕ) (hN : 1 ≤ N) : q ≤ scaleR μ N t := by
     have hn : (1 : ℝ) ≤ N := by exact_mod_cast hN
@@ -109,15 +98,13 @@ theorem profile_flat_of_useful_of_inputs
     let p := deriv (slopeCost μ) t
     let E := {ω : Config 1 | ∃ (x y : Vertex 1) (π : (latticeGraph 1).Walk x y),
       x.1 = 0 ∧ (0 : ℝ) ≤ x.2 0 ∧ (x.2 0 : ℝ) ≤ 0 + scaleW μ N t ∧ y.1 = 0 + N ∧
-        reducedCost μ t p ω π <
-          cM * |lineOffset t 0 (y - x)| / Q - CM * v * Q}
+        reducedCost μ t p ω π < cM * |lineOffset t 0 (y - x)| / Q - CM * v * Q}
     have hqQ : q ≤ Q := hQ t ht N hN
     have hQpos : 0 < Q := hq.trans_le hqQ
     have hW : 0 ≤ scaleW μ N t := sq_nonneg Q
     have hE : P E ≤ ENNReal.ofReal (CM * Real.exp (-(d * v ^ θ))) :=
-      ((hmany t ht N hN 0 0).2 v hv).trans (ENNReal.ofReal_le_ofReal
-        (mul_le_mul_of_nonneg_left (hcompare v cM v hv
-          ((min_le_left _ _).trans (min_le_left _ _)) (hvPow v hv)) hCM.le))
+      ((hmany t ht N hN 0 0).2 v hv).trans (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left
+      (hcompare v cM v hv ((min_le_left _ _).trans (min_le_left _ _)) (hvPow v hv)) hCM.le))
     have hlo (ω : Config 1) (hω : ω ∉ E) :
         ((-(D * v * Q) : ℝ) : EReal) ≤ regFlat μ t p 0 N 0 ω := by
       apply profileRoot_le_regFlat
@@ -179,9 +166,8 @@ theorem profile_flat_of_useful_of_inputs
           · have hx : lineOffset t 0 x = 0 := by simp [x, lineOffset, vtx]
             simpa only [hx, abs_zero] using zero_le_one.trans hrad
           · exact (profileRoot_round_offset t N).trans ((by norm_num : (1 : ℝ) / 2 ≤ 1).trans hrad)
-        have hfin : stripTime 0 N ω x y < ⊤ :=
-          stripTime_lt_top (by omega) ω ⟨le_rfl, Int.natCast_nonneg N⟩
-            ⟨Int.natCast_nonneg N, le_rfl⟩
+        have hfin : stripTime 0 N ω x y < ⊤ := stripTime_lt_top (by omega) ω
+          ⟨le_rfl, Int.natCast_nonneg N⟩ ⟨Int.natCast_nonneg N, le_rfl⟩
         refine (iInf_le (fun j => regStripCost μ t p 0 N 0 j ω) j).trans ?_
         rw [profileRoot_regStripCost_eq, ← EReal.coe_ennreal_toReal hfin.ne,
           ← EReal.coe_sub, EReal.coe_le_coe_iff]

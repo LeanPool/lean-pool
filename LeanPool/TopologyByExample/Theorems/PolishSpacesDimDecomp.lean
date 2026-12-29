@@ -618,7 +618,7 @@ private theorem isOpen_avoidCenter (A C : ℕ → Set X) (I : Finset ℕ) :
     (I : Set ℕ).pi fun m ↦ Metric.ball (g.val m) (δ / 2)
   have hUo : IsOpen U := isOpen_set_pi I.finite_toSet fun _ _ ↦ Metric.isOpen_ball
   have hgU : g ∈ Subtype.val ⁻¹' U := fun m _ ↦ Metric.mem_ball_self (half_pos hδpos)
-  refine Filter.mem_of_superset ((hUo.preimage continuous_subtype_val).mem_nhds hgU) ?_
+  refine Filter.mem_of_superset ((hUo.preimage continuous_subtypeVal).mem_nhds hgU) ?_
   intro h hh
   refine ⟨δ / 2, half_pos hδpos, fun x ↦ ?_⟩
   obtain ⟨m, hmI, hgm⟩ := hg x
@@ -909,7 +909,7 @@ theorem finiteDimensional_secondCountable_regular_countableDimensional
         hm_notF ((y.property m).1 hy)
       let V : Set (S F) := {y : S F | g.val m y.val < 1 / 2}
       have hcont : Continuous (fun y : S F ↦ g.val m y.val) :=
-        (g.val m).continuous.comp continuous_subtype_val
+        (g.val m).continuous.comp continuous_subtypeVal
       have hVo : IsOpen V := isOpen_Iio.preimage hcont
       have hVc : IsClosed V := by
         have heq : V = {y : S F | g.val m y.val ≤ 1 / 2} := by

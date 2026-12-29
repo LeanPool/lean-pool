@@ -215,7 +215,7 @@ theorem lem_comp.trunc_test (n : ℕ) (p : ℝ) (hp : 2 < p) (hpn : p < n) :
     x₀ R hR hBQ φ Dφ hφ ⟨T, hTzero, hTφ⟩ hφbounded fφ hfφqc hfφ)
   rw [hpos i j, integral_zero_measure, sub_zero] at heqv
   let A : Set Q := Subtype.val ⁻¹' (B : Set (Fin n → ℝ))
-  have hAm : MeasurableSet A := B.isOpen.measurableSet.preimage measurable_subtype_coe
+  have hAm : MeasurableSet A := B.isOpen.measurableSet.preimage measurable_subtypeVal
   have hAmass : (mSeq i j).pos A < ⊤ := by
     let := (mSeq i j).pos_lf
     have hK : IsCompact ((Subtype.val : Q → Fin n → ℝ) ⁻¹' closure (B : Set (Fin n → ℝ))) := by

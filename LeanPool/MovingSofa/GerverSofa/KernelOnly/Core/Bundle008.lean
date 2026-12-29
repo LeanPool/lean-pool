@@ -341,7 +341,7 @@ def sofa : Set Plane := toPlane '' PartC.G
 def motion (s : I) : Rigid := ofSE2 (Existing.motion (s : ℝ))
 
 theorem motion_continuous : Continuous motion :=
-  (continuous_ofSE2_path Existing.motion Existing.motion_continuous).comp continuous_subtype_val
+  (continuous_ofSE2_path Existing.motion Existing.motion_continuous).comp continuous_subtypeVal
 
 /-- All seven motion requirements hold for the coordinate image of the
 already certified Gerver set. No additional geometric assumptions occur. -/

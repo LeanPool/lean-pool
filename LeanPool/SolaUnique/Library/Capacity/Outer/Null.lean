@@ -338,7 +338,7 @@ theorem condenser_eq_zero_iff {n : ℕ} (hn : 0 < n) {p : ℝ} [Fact (1 ≤ p)] 
         map_zero' := rfl
         map_add' := fun _ _ => rfl }
     have hVc : Continuous V :=
-      ((WithLp.continuous_fst ..).comp continuous_subtype_val).comp continuous_subtype_val
+      ((WithLp.continuous_fst ..).comp continuous_subtypeVal).comp continuous_subtypeVal
     have hVs : HasSum (fun i => V (zz i)) (V (∑' i, zz i)) := hsum.hasSum.map V hVc
     have hnonneg : ∀ i, 0 ≤ V (zz i) := fun i => by
       rw [← Lp.coeFn_nonneg]

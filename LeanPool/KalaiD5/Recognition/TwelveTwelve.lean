@@ -78,7 +78,7 @@ private theorem facet_facts {X : Set E} (hX : PolytopeSet X) (hc : CentralAt 0 X
       Disjoint (extremePoints ℝ (F : Set E)) (-extremePoints ℝ (F : Set E)) ∧
       2 * (extremePoints ℝ (F : Set E)).ncard ≤ (extremePoints ℝ X).ncard := by
   have hne : (F : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff, hF]; omega
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff, hF]; omega
   have hpoly : PolytopeSet (F : Set E) := F.isFaceOf.polytopeSet hX
   have hdim : finrank ℝ (vectorSpan ℝ (F : Set E)) = 3 := by
     have := Face.rank_eq_finrank_vectorSpan_add_one F hne; omega

@@ -382,7 +382,7 @@ private theorem ToricSpace.compactTorusUnits_continuous : Continuous compactToru
   intro i
   apply Units.continuous_iff.mpr
   have h : Continuous (fun u : CompactTorus => (u i : ℂ)) :=
-    continuous_subtype_val.comp (continuous_apply i)
+    continuous_subtypeVal.comp (continuous_apply i)
   exact ⟨h, h.inv₀ (fun u => (u i).coe_ne_zero)⟩
 
 private def ToricSpace.compactTorusAction (u : CompactTorus) (x : Space) : Space :=
@@ -506,7 +506,7 @@ private def ToricSpace.polarMultiplication (p : CompactTorus × PositivePart) : 
 
 private theorem ToricSpace.polarMultiplication_continuous : Continuous polarMultiplication := by
   have h : Continuous (fun p : CompactTorus × PositivePart => (p.1, (p.2 : Space))) :=
-    continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)
+    continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd)
   change
     Continuous
       ((fun p : CompactTorus × Space => compactTorusAction p.1 p.2) ∘
@@ -1375,7 +1375,7 @@ private def ToricComponent.planeHomeomorph {v : Fin 2 → ℤ} (c : ChartIndex v
       (ToricSpace.mem_rayDivisor_vertex c.triangle c.coordinate w).mp
         (by simpa only [c.vertex_eq] using hw)
   · exact (insertZero_holomorphic c.coordinate).continuous.subtype_mk _
-  · exact (removeCoordinate_holomorphic c.coordinate).continuous.comp continuous_subtype_val
+  · exact (removeCoordinate_holomorphic c.coordinate).continuous.comp continuous_subtypeVal
 
 private def ToricComponent.affineInclusion {v : Fin 2 → ℤ} (c : ChartIndex v)
     (z : ToricCharts.CoordinateSpace 2) : ToricSpace.rayDivisor v :=
@@ -1588,9 +1588,9 @@ private def CuspHoneycombHexagon.tile (i : Fin 6) (p : Square) : Plane :=
 
 private theorem CuspHoneycombHexagon.tile_continuous (i : Fin 6) : Continuous (tile i) := by
   have h0 : Continuous (fun p : Square => p.1 0) :=
-    (continuous_apply 0).comp continuous_subtype_val
+    (continuous_apply 0).comp continuous_subtypeVal
   have h1 : Continuous (fun p : Square => p.1 1) :=
-    (continuous_apply 1).comp continuous_subtype_val
+    (continuous_apply 1).comp continuous_subtypeVal
   exact
     (((continuous_const.sub (h0.max h1)).smul continuous_const).add
           (((h1.sub h0).max continuous_const).smul continuous_const)).add
@@ -2491,9 +2491,9 @@ private def
   left_inv y := Subtype.ext (dualStandardPlaneHomeomorph.apply_symm_apply y)
   right_inv x := Subtype.ext (dualStandardPlaneHomeomorph.symm_apply_apply x)
   continuous_toFun :=
-    (dualStandardPlaneHomeomorph.symm.continuous.comp continuous_subtype_val).subtype_mk _
+    (dualStandardPlaneHomeomorph.symm.continuous.comp continuous_subtypeVal).subtype_mk _
   continuous_invFun :=
-    (dualStandardPlaneHomeomorph.continuous.comp continuous_subtype_val).subtype_mk _
+    (dualStandardPlaneHomeomorph.continuous.comp continuous_subtypeVal).subtype_mk _
 
 @[simp]
 private theorem
@@ -2801,8 +2801,8 @@ private def CuspHoneycombTiling.cellTranslationHomeomorph (v : CuspHoneycombTili
   invFun y := ⟨(y : Plane) - latticePoint v, y.2⟩
   left_inv x := Subtype.ext (add_sub_cancel_right (x : Plane) (latticePoint v))
   right_inv y := Subtype.ext (sub_add_cancel (y : Plane) (latticePoint v))
-  continuous_toFun := (continuous_subtype_val.add continuous_const).subtype_mk _
-  continuous_invFun := (continuous_subtype_val.sub continuous_const).subtype_mk _
+  continuous_toFun := (continuous_subtypeVal.add continuous_const).subtype_mk _
+  continuous_invFun := (continuous_subtypeVal.sub continuous_const).subtype_mk _
 
 private def CuspHoneycombTiling.cellShiftHomeomorph (v w : CuspHoneycombTiling.Lattice) :
     cell v ≃ₜ cell (v + w)
@@ -2814,8 +2814,8 @@ private def CuspHoneycombTiling.cellShiftHomeomorph (v w : CuspHoneycombTiling.L
       (sub_latticePoint_mem_cell_iff w v y).mpr (by simpa only [add_comm w v] using y.2)⟩
   left_inv x := Subtype.ext (add_sub_cancel_right (x : Plane) (latticePoint w))
   right_inv y := Subtype.ext (sub_add_cancel (y : Plane) (latticePoint w))
-  continuous_toFun := (continuous_subtype_val.add continuous_const).subtype_mk _
-  continuous_invFun := (continuous_subtype_val.sub continuous_const).subtype_mk _
+  continuous_toFun := (continuous_subtypeVal.add continuous_const).subtype_mk _
+  continuous_invFun := (continuous_subtypeVal.sub continuous_const).subtype_mk _
 
 @[simp]
 private theorem CuspHoneycombTiling.cellShiftHomeomorph_coe (v w : CuspHoneycombTiling.Lattice)

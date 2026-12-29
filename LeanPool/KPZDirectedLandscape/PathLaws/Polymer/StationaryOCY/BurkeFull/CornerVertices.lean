@@ -426,7 +426,7 @@ theorem polynomial_law {β : PositiveReal} {n : ℕ}
     exact ⟨ν, hn, hm⟩
   let : IsProbabilityMeasure ν := hn
   have hl : HasLaw (Subtype.val : PolyModel β n → Model β n) P ν :=
-    ⟨measurable_subtype_coe.aemeasurable, hm⟩
+    ⟨measurable_subtypeVal.aemeasurable, hm⟩
   have hB' (i : Fin (n + 1)) : IsTwoSidedBrownianReal (fun M => M.val.val i) ν := by
     constructor
     · refine ⟨⟨fun I => (hB i).1.toIsPreBrownianReal.hasLaw I |>.comp hl⟩,
@@ -440,31 +440,31 @@ theorem polynomial_law {β : PositiveReal} {n : ℕ}
       let neg : Model β n → ℝ≥0 → ℝ := fun M t => M.val i (-(t : ℝ))
       have hpos : Measurable pos := Measurable.of_eval fun t =>
         (ContinuousMap.measurable_eval (t : ℝ)).comp ((measurable_pi_apply i).comp
-          measurable_subtype_coe)
+          measurable_subtypeVal)
       have hneg : Measurable neg := Measurable.of_eval fun t =>
         (ContinuousMap.measurable_eval (-(t : ℝ))).comp ((measurable_pi_apply i).comp
-          measurable_subtype_coe)
+          measurable_subtypeVal)
       apply indepFun_iff_measure_inter_preimage_eq_mul.mpr
       intro s t hsm htm
       have he := (hB i).2.2.measure_inter_preimage_eq_mul s t hsm htm
-      rw [← hm, Measure.map_apply measurable_subtype_coe ((hpos hsm).inter (hneg htm)),
-        Measure.map_apply measurable_subtype_coe (hpos hsm),
-        Measure.map_apply measurable_subtype_coe (hneg htm)] at he
+      rw [← hm, Measure.map_apply measurable_subtypeVal ((hpos hsm).inter (hneg htm)),
+        Measure.map_apply measurable_subtypeVal (hpos hsm),
+        Measure.map_apply measurable_subtypeVal (hneg htm)] at he
       exact he
   refine ⟨ν, hn, hm, hB', ?_⟩
   have hmap {α : Type} [MeasurableSpace α] (g : Model β n → α) (hg : Measurable g) :
       ν.map (fun M => g M.val) = P.map g := by
-    exact (Measure.map_map hg measurable_subtype_coe).symm.trans (congrArg (Measure.map g) hm)
+    exact (Measure.map_map hg measurable_subtypeVal).symm.trans (congrArg (Measure.map g) hm)
   apply (iIndepFun_iff_map_fun_eq_pi_map
-    (fun i => ((measurable_pi_apply i).comp (measurable_subtype_coe.comp
-      measurable_subtype_coe)).aemeasurable)).mpr
+    (fun i => ((measurable_pi_apply i).comp (measurable_subtypeVal.comp
+      measurable_subtypeVal)).aemeasurable)).mpr
   change ν.map (fun M => M.val.val) = Measure.pi (fun i => ν.map (fun M => M.val.val i))
   calc
-    _ = P.map (fun M => M.val) := hmap _ measurable_subtype_coe
+    _ = P.map (fun M => M.val) := hmap _ measurable_subtypeVal
     _ = Measure.pi (fun i => P.map (fun M => M.val i)) :=
       iIndepFun.map_fun_eq_pi_map
-        (fun i => ((measurable_pi_apply i).comp measurable_subtype_coe).aemeasurable) hind
+        (fun i => ((measurable_pi_apply i).comp measurable_subtypeVal).aemeasurable) hind
     _ = _ := congrArg Measure.pi (funext fun i =>
-      (hmap (fun M => M.val i) ((measurable_pi_apply i).comp measurable_subtype_coe)).symm)
+      (hmap (fun M => M.val i) ((measurable_pi_apply i).comp measurable_subtypeVal)).symm)
 
 end PathLaws.StationaryOCY.BF.CornerGaussian

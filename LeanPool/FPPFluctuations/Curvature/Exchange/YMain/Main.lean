@@ -1248,103 +1248,70 @@ private theorem ymain_assemble_row_tests :
 
 /-- The matching change of y:main, conditional on the channel construction and the deterministic
 splice. The gains are fixed before the problem data and both sites. -/
-theorem matchChange_exists_of_useful_of_inputs
-    (h_channel_main : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
-    (h₀ : ℝ) (_hh₀ : 0 < h₀) (_hh₀' : h₀ < 1 / 10000)
-    (m : ℕ) (D δ₀ H ε η₀ : ℝ) (_hD : 2 ≤ D) (_hδ₀ : 0 < δ₀) (_hδ₀' : δ₀ < 1) (_hH : D + 1 ≤ H)
-    (_hε : 0 < ε) (_hε' : ε < δ₀ / 20) (_hη₀ : 0 < η₀),
-    ∃ C : ℝ, 0 < C ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 →
-      ∀ r ∈ markRadii h₀ k, ∀ α : ℝ, (α = 1 ∨ α = 1 / 2) →
-      ∀ ℓ : ℕ, ((ℓ : ℝ) * (k ^ 19 : ℕ) = α * r) →
-      ∃ S : ℝ, 10 * H ≤ S ∧ S ≤ C ∧
-      ∀ (i₀ y₀ : ℤ), ∃ (N : ℕ) (V : Fin N → Set (Vertex 1))
-        (T : ∀ j : Fin N, LocalChange (fun _ : Edge 1 => F) (edgesWithin (k ^ 19) (V j))
-          (ENNReal.ofReal C)),
-        (N : ℝ) ≤ C ∧
-        (∀ j, edgesWithin (k ^ 19) (V j) ⊆ channelRegion μ t r (k ^ 19) i₀ ℓ y₀ D) ∧
-        (∀ j, (T j).IsDecreasing) ∧
-        (∀ j, (T j).ReadsOutside (edgesWithin (k ^ 19) (V j))ᶜ) ∧
-      ∃ (Pass : Set (Fin m → Config 1)) (E : Set ((Fin m → Config 1) × Fresh)),
-        MeasurableSet Pass ∧ MeasurableSet E ∧
-        (∀ Pm : Measure (Fin m → Config 1), IsProbabilityMeasure Pm →
-          (∀ κ, Pm.map (fun ω => ω κ) = P) → Pm Passᶜ ≤ ENNReal.ofReal η₀) ∧
-        (∀ ω ω' : Fin m → Config 1,
-          (∀ κ, ∀ e ∈ layerBand (k ^ 19) i₀ (i₀ + ℓ), ω κ e = ω' κ e) →
-          (ω ∈ Pass ↔ ω' ∈ Pass)) ∧
-        (∀ ω ω' : Fin m → Config 1, ∀ u : Fresh,
-          (∀ κ, ∀ e ∈ layerBand (k ^ 19) i₀ (i₀ + ℓ), ω κ e = ω' κ e) →
-          ((ω, u) ∈ E ↔ (ω', u) ∈ E)) ∧
-        ∀ ω ∈ Pass, (∀ κ κ', ∀ e ∈ channelRegion μ t r (k ^ 19) i₀ ℓ y₀ D, ω κ e = ω κ' e) →
-          1 / 2 ≤ freshLaw {u | (ω, u) ∈ E} ∧
-          ∀ u, (ω, u) ∈ E → ∀ (c : ℕ) (f : Fin c → ℝ → ℝ) (b : Fin c → ℝ),
-            IsChannelData D δ₀ α f b → ∃ j : Fin N, ∀ κ,
-              ChannelPrescribes μ t r α S H ε (k ^ 19) i₀ ℓ y₀ f b (V j)
-                ((T j).toFun (ω κ, u)))
-    (h_matchConclusionAt_of_frame : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
-    (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-    ∀ c₁ uStar : ℝ, 0 < c₁ → 0 < uStar → uStar ≤ 1 / 4 → ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ ε : ℝ, 0 < ε → ε < ε₀ → ∀ Cε : ℝ, 0 < Cε → ∃ lam₀ : ℝ, 0 < lam₀ ∧
-    ∀ lam : ℝ, 0 < lam → lam ≤ lam₀ →
-    ∀ h₀ : ℝ, 0 < h₀ → h₀ < 1 / 10000 → ∀ B₀ : ℝ, 0 < B₀ → ∀ Cpl Bpl : ℝ, 0 < Cpl → 0 < Bpl →
-    ∀ Z : ℝ, 1 ≤ Z → ∀ D₁ : ℝ, 1 ≤ D₁ →
- ∃ D₀bar : ℝ, ∀ D₀ : ℝ, D₀bar ≤ D₀ → D₁ ≤ D₀ → ∃ Dbar : ℝ,
-    ∀ D : ℝ, Dbar ≤ D → D₀ + 2 ≤ D → ∃ Hbar : ℝ, ∀ Hs : ℝ, Hbar ≤ Hs →
-    ∀ ξ : ℝ, 0 < ξ → ξ ≤ 1 → ∃ bbar : ℝ, 0 < bbar ∧ ∀ b : ℝ, 0 < b → b ≤ bbar → b < 1 / 4 →
-    ∀ ξ' : ℝ, 0 < ξ' → ξ' ≤ 1 → ∃ hbar : ℝ, 0 < hbar ∧ ∀ h εv : ℝ, 0 < h → h ≤ hbar →
-    h < 1 / 16 → (∃ j : ℕ, h = (2 : ℝ)⁻¹ ^ j) → 0 < εv → εv ≤ hbar → ∀ Smax : ℝ, ∃ k₀ : ℕ, ∀ k : ℕ,
-    k₀ ≤ k →
-    ∀ t : ℝ, |t| ≤ 1 → ∀ r ∈ markRadii h₀ k, ∀ x : ℝ, |x| ≤ 1 → ∀ pr : LayerProblem,
-      pr.q = respTilt μ k t x →
-      respLayers (h₀ / 100) k ≤ pr.m → pr.m < 2 * respLayers (h₀ / 100) k →
-      (∀ J, (pr.grp J).Nonempty) →
-      (∀ J, ∀ y ∈ pr.grp J, |(y : ℝ)| ≤ ((k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((k : ℝ) ^ 20) t) →
-      (∀ y ∈ pr.grp .A, ∀ y' ∈ pr.grp .B,
-        ((k : ℝ) ^ 20) ^ (-(h₀ / 20000)) * scaleW μ ((k : ℝ) ^ 20) t ≤ (y' : ℝ) - y) →
-      (∀ J, ∀ y ∈ pr.grp J, 0 ≤ pr.price J y) → (∀ J, ∃ y ∈ pr.grp J, pr.price J y = 0) →
-    ∀ o ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) pr.m,
-    ∀ ō ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) (respLayers (h₀ / 100) k),
-    ∀ (S : Fin 4 → ℝ) (box : Fin 4 → Set (Vertex 1))
-      (πw : (g : Bool) → Cls → FullWalk (k ^ 19) (pairProblem pr (refProblem μ t (h₀ / 100) k) g).m)
-      (z z' ζ : PairSample) (e f : Bool),
-      (∀ i, 10 * Hs ≤ S i ∧ S i ≤ Smax) →
-      MatchFrame μ t k h₀ pr c₁ uStar ε Cε lam Z Cpl Bpl D₁ D₀ D ξ ξ' b h S Hs εv box r o ō πw z z'
-      ζ
-        e f →
-      MatchConclusionAt μ t k h₀ B₀ pr D h b (∑ i, S i) r o ō z
-        (completion (scaledBox t r (scaleW μ r t) h D (siteVertex (k ^ 19) (respShift μ k t) o))
-          (siteShift (k ^ 19) (respShift μ k t) o ō) z' ζ) e f)
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
-    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
-    ∀ c₁ uStar : ℝ, 0 < c₁ → 0 < uStar → uStar ≤ 1 / 4 → ∃ ε₀ : ℝ, 0 < ε₀ ∧
-    ∀ ε : ℝ, 0 < ε → ε < ε₀ → ∀ Cε : ℝ, 0 < Cε → ∃ lam₀ : ℝ, 0 < lam₀ ∧
-    ∀ lam : ℝ, 0 < lam → lam ≤ lam₀ →
-    ∀ h₀ : ℝ, 0 < h₀ → h₀ < 1 / 10000 → ∀ B₀ : ℝ, 0 < B₀ → ∀ Cpl Bpl : ℝ, 0 < Cpl → 0 < Bpl →
-    ∀ Z : ℝ, 1 ≤ Z → ∀ D₁ : ℝ, 1 ≤ D₁ → ∃ D₀ D : ℝ, D₁ ≤ D₀ ∧ D₀ + 2 ≤ D ∧ 2 * D₁ + 2 < D ∧
-    ∀ ξ : ℝ, 0 < ξ → ξ ≤ 1 → ∃ b : ℝ, 0 < b ∧ b < 1 / 4 ∧
-    ∀ ξ' : ℝ, 0 < ξ' → ξ' ≤ 1 → ∃ j₀ : ℕ, 4 ≤ j₀ ∧ ∀ j : ℕ, j₀ ≤ j →
-    ∀ η : ℝ, 0 < η → ∃ (pstar : ℝ) (CT : ℝ≥0∞) (k₀ : ℕ), 0 < pstar ∧ CT ≠ ⊤ ∧
-    ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ r ∈ markRadii h₀ k, ∃ Sstar : ℝ,
-    ∀ x : ℝ, |x| ≤ 1 → ∀ pr : LayerProblem,
-      pr.q = respTilt μ k t x →
-      respLayers (h₀ / 100) k ≤ pr.m → pr.m < 2 * respLayers (h₀ / 100) k →
-      (∀ J, (pr.grp J).Nonempty) →
-      (∀ J, ∀ y ∈ pr.grp J, |(y : ℝ)| ≤ ((k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((k : ℝ) ^ 20) t) →
-      (∀ y ∈ pr.grp .A, ∀ y' ∈ pr.grp .B,
-        ((k : ℝ) ^ 20) ^ (-(h₀ / 20000)) * scaleW μ ((k : ℝ) ^ 20) t ≤ (y' : ℝ) - y) →
-      (∀ J, ∀ y ∈ pr.grp J, 0 ≤ pr.price J y) → (∀ J, ∃ y ∈ pr.grp J, pr.price J y = 0) →
-    ∀ o ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) pr.m,
-    ∀ ō ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) (respLayers (h₀ / 100) k),
-      ∃ (Test : Set PairSample)
-        (T : LocalChange (fun c : Bool × RCoord => coordLaw F c.2.1)
-          (pairRegion (changeRegion t r (scaleW μ r t) D (siteVertex (k ^ 19) (respShift μ k t) o))
-            (siteShift (k ^ 19) (respShift μ k t) o ō)) CT)
-        (E : Set (PairSample × Fresh)),
-        IsMatchChange F μ t k h₀ B₀ pr c₁ uStar ε Cε lam Z Cpl Bpl D₁ D₀ D ξ ξ' b
-          ((2 : ℝ)⁻¹ ^ j) η pstar CT Sstar r o ō Test T E := by
+theorem matchChange_exists_of_useful_of_inputs (h_channel_main : ∀ (F : Measure ℝ≥0)
+ [IsProbabilityMeasure F] (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+ (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (h₀ : ℝ) (_hh₀ : 0 < h₀)
+ (_hh₀' : h₀ < 1 / 10000) (m : ℕ) (D δ₀ H ε η₀ : ℝ) (_hD : 2 ≤ D) (_hδ₀ : 0 < δ₀) (_hδ₀' : δ₀ < 1)
+ (_hH : D + 1 ≤ H) (_hε : 0 < ε) (_hε' : ε < δ₀ / 20) (_hη₀ : 0 < η₀), ∃ C : ℝ, 0 < C ∧ ∃ k₀ : ℕ,
+ ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ r ∈ markRadii h₀ k, ∀ α : ℝ, (α = 1 ∨ α = 1 / 2) → ∀ ℓ :
+ ℕ, ((ℓ : ℝ) * (k ^ 19 : ℕ) = α * r) → ∃ S : ℝ, 10 * H ≤ S ∧ S ≤ C ∧ ∀ (i₀ y₀ : ℤ), ∃ (N : ℕ)
+ (V : Fin N → Set (Vertex 1)) (T : ∀ j : Fin N, LocalChange (fun _ : Edge 1 => F)
+ (edgesWithin (k ^ 19) (V j)) (ENNReal.ofReal C)), (N : ℝ) ≤ C ∧
+ (∀ j, edgesWithin (k ^ 19) (V j) ⊆ channelRegion μ t r (k ^ 19) i₀ ℓ y₀ D) ∧
+ (∀ j, (T j).IsDecreasing) ∧ (∀ j, (T j).ReadsOutside (edgesWithin (k ^ 19) (V j))ᶜ) ∧ ∃
+ (Pass : Set (Fin m → Config 1)) (E : Set ((Fin m → Config 1) × Fresh)), MeasurableSet Pass ∧
+ MeasurableSet E ∧ (∀ Pm : Measure (Fin m → Config 1), IsProbabilityMeasure Pm →
+ (∀ κ, Pm.map (fun ω => ω κ) = P) → Pm Passᶜ ≤ ENNReal.ofReal η₀) ∧ (∀ ω ω' : Fin m → Config 1,
+ (∀ κ, ∀ e ∈ layerBand (k ^ 19) i₀ (i₀ + ℓ), ω κ e = ω' κ e) → (ω ∈ Pass ↔ ω' ∈ Pass)) ∧ (∀ ω ω' :
+ Fin m → Config 1, ∀ u : Fresh, (∀ κ, ∀ e ∈ layerBand (k ^ 19) i₀ (i₀ + ℓ), ω κ e = ω' κ e) →
+ ((ω, u) ∈ E ↔ (ω', u) ∈ E)) ∧ ∀ ω ∈ Pass,
+ (∀ κ κ', ∀ e ∈ channelRegion μ t r (k ^ 19) i₀ ℓ y₀ D, ω κ e = ω κ' e) → 1 / 2 ≤ freshLaw
+ {u | (ω, u) ∈ E} ∧ ∀ u, (ω, u) ∈ E → ∀ (c : ℕ) (f : Fin c → ℝ → ℝ) (b : Fin c → ℝ), IsChannelData
+ D δ₀ α f b → ∃ j : Fin N, ∀ κ, ChannelPrescribes μ t r α S H ε (k ^ 19) i₀ ℓ y₀ f b (V j)
+ ((T j).toFun (ω κ, u))) (h_matchConclusionAt_of_frame : ∀ (F : Measure ℝ≥0)
+ [IsProbabilityMeasure F] (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+ (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ), ∀ c₁ uStar : ℝ, 0 < c₁ → 0 <
+ uStar → uStar ≤ 1 / 4 → ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ ε : ℝ, 0 < ε → ε < ε₀ → ∀ Cε : ℝ, 0 < Cε → ∃ lam₀ :
+ ℝ, 0 < lam₀ ∧ ∀ lam : ℝ, 0 < lam → lam ≤ lam₀ → ∀ h₀ : ℝ, 0 < h₀ → h₀ < 1 / 10000 → ∀ B₀ : ℝ, 0 <
+ B₀ → ∀ Cpl Bpl : ℝ, 0 < Cpl → 0 < Bpl → ∀ Z : ℝ, 1 ≤ Z → ∀ D₁ : ℝ, 1 ≤ D₁ → ∃ D₀bar : ℝ, ∀ D₀ :
+ ℝ, D₀bar ≤ D₀ → D₁ ≤ D₀ → ∃ Dbar : ℝ, ∀ D : ℝ, Dbar ≤ D → D₀ + 2 ≤ D → ∃ Hbar : ℝ, ∀ Hs : ℝ, Hbar
+ ≤ Hs → ∀ ξ : ℝ, 0 < ξ → ξ ≤ 1 → ∃ bbar : ℝ, 0 < bbar ∧ ∀ b : ℝ, 0 < b → b ≤ bbar → b < 1 / 4 → ∀
+ ξ' : ℝ, 0 < ξ' → ξ' ≤ 1 → ∃ hbar : ℝ, 0 < hbar ∧ ∀ h εv : ℝ, 0 < h → h ≤ hbar → h < 1 / 16 →
+ (∃ j : ℕ, h = (2 : ℝ)⁻¹ ^ j) → 0 < εv → εv ≤ hbar → ∀ Smax : ℝ, ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t :
+ ℝ, |t| ≤ 1 → ∀ r ∈ markRadii h₀ k, ∀ x : ℝ, |x| ≤ 1 → ∀ pr : LayerProblem, pr.q = respTilt μ k t
+ x → respLayers (h₀ / 100) k ≤ pr.m → pr.m < 2 * respLayers (h₀ / 100) k →
+ (∀ J, (pr.grp J).Nonempty) →
+ (∀ J, ∀ y ∈ pr.grp J, |(y : ℝ)| ≤ ((k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((k : ℝ) ^ 20) t) → (∀
+ y ∈ pr.grp .A, ∀ y' ∈ pr.grp .B, ((k : ℝ) ^ 20) ^ (-(h₀ / 20000)) * scaleW μ ((k : ℝ) ^ 20) t ≤
+ (y' : ℝ) - y) → (∀ J, ∀ y ∈ pr.grp J, 0 ≤ pr.price J y) → (∀ J, ∃ y ∈ pr.grp J, pr.price J y = 0)
+ → ∀ o ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) pr.m, ∀ ō ∈ siteSet h₀ (k ^ 20) (k ^ 19)
+ (respShift μ k t) (respLayers (h₀ / 100) k), ∀ (S : Fin 4 → ℝ) (box : Fin 4 → Set (Vertex 1))
+ (πw : (g : Bool) → Cls → FullWalk (k ^ 19) (pairProblem pr (refProblem μ t (h₀ / 100) k) g).m)
+ (z z' ζ : PairSample) (e f : Bool), (∀ i, 10 * Hs ≤ S i ∧ S i ≤ Smax) → MatchFrame μ t k h₀ pr c₁
+ uStar ε Cε lam Z Cpl Bpl D₁ D₀ D ξ ξ' b h S Hs εv box r o ō πw z z' ζ e f → MatchConclusionAt μ t
+ k h₀ B₀ pr D h b (∑ i, S i) r o ō z (completion
+ (scaledBox t r (scaleW μ r t) h D (siteVertex (k ^ 19) (respShift μ k t) o))
+ (siteShift (k ^ 19) (respShift μ k t) o ō) z' ζ) e f) (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+ (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+ (μ : PtNorm 1) (hμ : IsTimeConstant P μ) : ∀ c₁ uStar : ℝ, 0 < c₁ → 0 < uStar → uStar ≤ 1 / 4 → ∃
+ ε₀ : ℝ, 0 < ε₀ ∧ ∀ ε : ℝ, 0 < ε → ε < ε₀ → ∀ Cε : ℝ, 0 < Cε → ∃ lam₀ : ℝ, 0 < lam₀ ∧ ∀ lam : ℝ, 0
+ < lam → lam ≤ lam₀ → ∀ h₀ : ℝ, 0 < h₀ → h₀ < 1 / 10000 → ∀ B₀ : ℝ, 0 < B₀ → ∀ Cpl Bpl : ℝ, 0 <
+ Cpl → 0 < Bpl → ∀ Z : ℝ, 1 ≤ Z → ∀ D₁ : ℝ, 1 ≤ D₁ → ∃ D₀ D : ℝ, D₁ ≤ D₀ ∧ D₀ + 2 ≤ D ∧ 2 * D₁ + 2
+ < D ∧ ∀ ξ : ℝ, 0 < ξ → ξ ≤ 1 → ∃ b : ℝ, 0 < b ∧ b < 1 / 4 ∧ ∀ ξ' : ℝ, 0 < ξ' → ξ' ≤ 1 → ∃ j₀ : ℕ,
+ 4 ≤ j₀ ∧ ∀ j : ℕ, j₀ ≤ j → ∀ η : ℝ, 0 < η → ∃ (pstar : ℝ) (CT : ℝ≥0∞) (k₀ : ℕ), 0 < pstar ∧ CT ≠
+ ⊤ ∧ ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ r ∈ markRadii h₀ k, ∃ Sstar : ℝ, ∀ x : ℝ, |x| ≤ 1 → ∀
+ pr : LayerProblem, pr.q = respTilt μ k t x → respLayers (h₀ / 100) k ≤ pr.m → pr.m < 2 *
+ respLayers (h₀ / 100) k → (∀ J, (pr.grp J).Nonempty) →
+ (∀ J, ∀ y ∈ pr.grp J, |(y : ℝ)| ≤ ((k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((k : ℝ) ^ 20) t) → (∀
+ y ∈ pr.grp .A, ∀ y' ∈ pr.grp .B, ((k : ℝ) ^ 20) ^ (-(h₀ / 20000)) * scaleW μ ((k : ℝ) ^ 20) t ≤
+ (y' : ℝ) - y) → (∀ J, ∀ y ∈ pr.grp J, 0 ≤ pr.price J y) → (∀ J, ∃ y ∈ pr.grp J, pr.price J y = 0)
+ → ∀ o ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) pr.m, ∀ ō ∈ siteSet h₀ (k ^ 20) (k ^ 19)
+ (respShift μ k t) (respLayers (h₀ / 100) k), ∃ (Test : Set PairSample) (T : LocalChange
+ (fun c : Bool × RCoord => coordLaw F c.2.1) (pairRegion
+ (changeRegion t r (scaleW μ r t) D (siteVertex (k ^ 19) (respShift μ k t) o))
+ (siteShift (k ^ 19) (respShift μ k t) o ō)) CT) (E : Set (PairSample × Fresh)), IsMatchChange F μ
+ t k h₀ B₀ pr c₁ uStar ε Cε lam Z Cpl Bpl D₁ D₀ D ξ ξ' b ((2 : ℝ)⁻¹ ^ j) η pstar CT Sstar r o ō
+ Test T E := by
   classical
   intro c₁ uStar hc₁ huStar huStar'
   obtain ⟨εb, hεb, hbnd⟩ := witness_bounds_of_useful F hU P hP μ hμ c₁ uStar hc₁ huStar huStar'
@@ -1374,13 +1341,10 @@ theorem matchChange_exists_of_useful_of_inputs
   let B := max 1 C₁
   let Dc := 4 * B + 1
   let D := max Dbar (max (Dc + 7) (max (2 * D₁ + 3) (D₀ + 2)))
-  have hD₁' : 2 * D₁ + 2 < D :=
-    (by linarith : 2 * D₁ + 2 < 2 * D₁ + 3).trans_le
+  have hD₁' : 2 * D₁ + 2 < D := (by linarith : 2 * D₁ + 2 < 2 * D₁ + 3).trans_le
       ((le_max_left _ _).trans ((le_max_right _ _).trans (le_max_right _ _)))
-  have hD₀' : D₀ + 2 ≤ D :=
-    (le_max_right _ _).trans ((le_max_right _ _).trans (le_max_right _ _))
-  have hDcD : Dc + 3 ≤ D :=
-    (by linarith : Dc + 3 ≤ Dc + 7).trans
+  have hD₀' : D₀ + 2 ≤ D := (le_max_right _ _).trans ((le_max_right _ _).trans (le_max_right _ _))
+  have hDcD : Dc + 3 ≤ D := (by linarith : Dc + 3 ≤ Dc + 7).trans
       ((le_max_left _ _).trans (le_max_right _ _))
   have hDc : 2 ≤ Dc := by dsimp [Dc]; linarith only [le_max_left 1 C₁]
   obtain ⟨Hbar, hframe⟩ := hframe D (le_max_left _ _) hD₀'
@@ -1415,8 +1379,7 @@ theorem matchChange_exists_of_useful_of_inputs
   obtain ⟨C, hC, kc, hchannel⟩ :=
     h_channel_main F hU P hP μ hμ h₀ hh₀ hh₀' 2 Dc δ Hs εv ηc hDc hδ hδ'
       (le_max_right _ _) hεv hεvsmall hηc
-  obtain ⟨kf, hframe⟩ :=
-    hframe h εv hh hh' hhsmall ⟨j, rfl⟩ hεv (min_le_left _ _) C
+  obtain ⟨kf, hframe⟩ := hframe h εv hh hh' hhsmall ⟨j, rfl⟩ hεv (min_le_left _ _) C
   let k₀ := max kw (max ka (max kb (max ks (max kc kf))))
   let Cn := max 1 C
   let pstar := ((1 / 2 : ℝ) / Cn) ^ 8

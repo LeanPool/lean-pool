@@ -50,8 +50,7 @@ open scoped NNReal ENNReal Topology
 bound, the cheap subsequence, and the two probability estimates for the variance test. -/
 theorem int_envelope_le_scaleR_of_inputs
     {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
-    (h_measure_abs_passageTime_round_sub_gt_le_envelopeB_of_atom_lt_half :
-      ∀ (F : Measure ℝ≥0)
+    (h_measure_abs_passageTime_round_sub_gt_le_envelopeB_of_atom_lt_half : ∀ (F : Measure ℝ≥0)
         [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
         (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
@@ -61,27 +60,23 @@ theorem int_envelope_le_scaleR_of_inputs
           P {ω | C * x ^ 2 * envelopeB μ ρ 1 n t <
               |(passageTime ω 0 (vtx n (round ((n : ℝ) * t))) : ℝ) - n * slopeCost μ t|} ≤
             ENNReal.ofReal (Real.exp (-x)))
-    (h_secondDiff_le_rpow_of_atom_lt_half :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (h_secondDiff_le_rpow_of_atom_lt_half : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
         (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
         (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (ε : ℝ) (_hε : 0 < ε)
         (_hε' : ε < 1 / 2),
         ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, |t| ≤ 2 → ∀ u : ℝ, 0 < u → u ≤ 1 →
           secondDiff μ t u ≤ C * u ^ ((3 : ℝ) / 2 - ε))
-    (h_int_cheap_subseq_of_envelope_le :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (h_int_cheap_subseq_of_envelope_le : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
         (_hatom : Adm F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K)
         (n : ℕ → ℕ) (t : ℕ → ℝ) (_hn : Tendsto n atTop atTop) (_ht : ∀ j, |t j| ≤ 1)
-        (_hcmp : ∀ᶠ j in atTop,
-          envelopeB μ (1 / 10) 1 (n j) (t j) ≤ K * scaleR μ (n j) (t j)),
+        (_hcmp : ∀ᶠ j in atTop, envelopeB μ (1 / 10) 1 (n j) (t j) ≤ K * scaleR μ (n j) (t j)),
         ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ h : ℚ, 0 < h ∧ ∃ η : ℝ, 0 < η ∧
           ∀ᶠ j in atTop, ENNReal.ofReal η ≤ P (intCheapEvent μ (n (φ j)) (t (φ j)) h η))
-    (h_int_measure_good_cuts :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (h_int_measure_good_cuts : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ β : ℝ, 0 < β ∧ Integrable (fun x : ℝ≥0 => Real.exp (β * x)) F)
         (_hatom : Adm F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
@@ -91,16 +86,14 @@ theorem int_envelope_le_scaleR_of_inputs
           envelopeB μ (1 / 10) 1 (k * n j) (t j) = k ^ (1 / 10 : ℝ) * envelopeB μ (1 / 10) 1 (n j)
           (t j))
         (_hnear : ∀ᶠ j in atTop, envelopeB μ (1 / 10) 1 (n j) (t j) ≤ 2 * scaleR μ (n j) (t j)),
-        ∃ M : ℝ, 0 < M ∧ ∀ L : ℕ, 1 ≤ L →
-          ∃ A : ℝ, 0 < A ∧ ∃ k₀ : ℕ, 1 ≤ k₀ ∧ ∀ k : ℕ, k₀ ≤ k →
+        ∃ M : ℝ, 0 < M ∧ ∀ L : ℕ, 1 ≤ L → ∃ A : ℝ, 0 < A ∧ ∃ k₀ : ℕ, 1 ≤ k₀ ∧ ∀ k : ℕ, k₀ ≤ k →
             ∀ᶠ j in atTop,
               let N := L * n j
               let Q := envelopeB μ (1 / 10) 1 N (t j)
               let w := scWidth μ N (t j) Q
               ∃ hw : 0 < w, ENNReal.ofReal (1 / 2 : ℝ) ≤
                 P (intGoodCuts μ (t j) (symmSecant μ (t j) (w / N)) Q w M A hw N k))
-    (h_int_local_variance_tests :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (h_int_local_variance_tests : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
         (_hatom : Adm F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
@@ -113,13 +106,10 @@ theorem int_envelope_le_scaleR_of_inputs
         (h : ℚ) (_hh : 0 < h) (η : ℝ) (_hη : 0 < η)
         (_hcheap : ∀ᶠ j in atTop, ENNReal.ofReal η ≤ P (intCheapEvent μ (n j) (t j) h η))
         (M : ℝ) (_hM : 0 < M),
-        ∃ L₀ : ℕ, 1 ≤ L₀ ∧ ∀ L : ℕ, L₀ ≤ L →
-          ∃ R p : ℝ, 0 < R ∧ 0 < p ∧
-            ∀ᶠ j in atTop, ∀ a i : ℤ,
+        ∃ L₀ : ℕ, 1 ≤ L₀ ∧ ∀ L : ℕ, L₀ ≤ L → ∃ R p : ℝ, 0 < R ∧ 0 < p ∧ ∀ᶠ j in atTop, ∀ a i : ℤ,
               let N := L * n j
               let Q := envelopeB μ (1 / 10) 1 N (t j)
-              ∃ w : ℝ, ∃ hw : 0 < w,
-                (N : ℝ) * secondDiff μ (t j) (w / N) = Q ∧
+              ∃ w : ℝ, ∃ hw : 0 < w, (N : ℝ) * secondDiff μ (t j) (w / N) = Q ∧
                 ENNReal.ofReal p ≤ P (intLocalTest μ (t j)
                   (symmSecant μ (t j) (w / N)) Q w M R hw a (a + N) i))
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
@@ -143,18 +133,14 @@ theorem int_envelope_le_scaleR_of_inputs
     have hR := (scaleR_spec μ (zero_lt_one.trans_le (hs j)) (t j)).1
     have hratio := (lt_div_iff₀ hR).2 (hlarge j)
     exact (hJ.le.trans (hj'.trans (le_add_of_nonneg_right zero_le_one))).trans hratio.le
-  obtain ⟨b, hb, hsecond⟩ :=
-    h_secondDiff_le_rpow_of_atom_lt_half F hexp hatom P hP μ hμ
+  obtain ⟨b, hb, hsecond⟩ := h_secondDiff_le_rpow_of_atom_lt_half F hexp hatom P hP μ hμ
       (1 / 4) (by norm_num) (by norm_num)
-  obtain ⟨c, hc, hgrowth⟩ :=
-    int_scaleR_growth_ge_of_secondDiff_le μ (p := (3 : ℝ) / 2 - 1 / 4)
+  obtain ⟨c, hc, hgrowth⟩ := int_scaleR_growth_ge_of_secondDiff_le μ (p := (3 : ℝ) / 2 - 1 / 4)
       (by norm_num) hb zero_lt_one (fun t ht => hsecond t (ht.trans (by norm_num)))
-  have hgrowth' : ∀ t : ℝ, |t| ≤ 1 → ∀ s : ℝ, 1 ≤ s →
-      c * s ^ (1 / 6 : ℝ) ≤ scaleR μ s t := by
+  have hgrowth' : ∀ t : ℝ, |t| ≤ 1 → ∀ s : ℝ, 1 ≤ s → c * s ^ (1 / 6 : ℝ) ≤ scaleR μ s t := by
     intro t ht s hs
     have h := hgrowth t ht s hs
-    rwa [show (((3 : ℝ) / 2 - 1 / 4) - 1) / (2 * (3 / 2 - 1 / 4) - 1) =
-      1 / 6 by norm_num] at h
+    rwa [show (((3 : ℝ) / 2 - 1 / 4) - 1) / (2 * (3 / 2 - 1 / 4) - 1) = 1 / 6 by norm_num] at h
   obtain ⟨n, hn₁, hn, hnear, hplateau⟩ :=
     int_rounded_envelope_records μ hc hgrowth' s t hs ht hdiv
   obtain ⟨φ, hφ, h, hh, η, hη, hcheap⟩ :=
@@ -166,11 +152,9 @@ theorem int_envelope_le_scaleR_of_inputs
   have hm : Tendsto m atTop atTop := hn.comp hφtop
   have hu (j : ℕ) : |u j| ≤ 1 := ht (φ j)
   have hm₁ (j : ℕ) : 1 ≤ m j := hn₁ (φ j)
-  have hnear' : ∀ᶠ j in atTop,
-      envelopeB μ (1 / 10) 1 (m j) (u j) ≤ 2 * scaleR μ (m j) (u j) :=
+  have hnear' : ∀ᶠ j in atTop, envelopeB μ (1 / 10) 1 (m j) (u j) ≤ 2 * scaleR μ (m j) (u j) :=
     Eventually.of_forall fun j => hnear (φ j)
-  have hplateau' (d : ℝ) (hd : 1 ≤ d) : ∀ᶠ j in atTop,
-      envelopeB μ (1 / 10) 1 (d * m j) (u j) =
+  have hplateau' (d : ℝ) (hd : 1 ≤ d) : ∀ᶠ j in atTop, envelopeB μ (1 / 10) 1 (d * m j) (u j) =
         d ^ (1 / 10 : ℝ) * envelopeB μ (1 / 10) 1 (m j) (u j) :=
     hφtop.eventually (hplateau d hd)
   obtain ⟨M, hM, hcuts⟩ :=
@@ -181,8 +165,7 @@ theorem int_envelope_le_scaleR_of_inputs
   obtain ⟨R, p, hR, hp, htests⟩ := hlocal L le_rfl
   obtain ⟨A, hA, k₀, hk₀, hgood⟩ := hcuts L hL
   obtain ⟨V, hV, hvariance⟩ := int_variance_lower_of_window_tests F P hP A R p hA hR hp
-  obtain ⟨U, hU, htail⟩ :=
-    h_measure_abs_passageTime_round_sub_gt_le_envelopeB_of_atom_lt_half
+  obtain ⟨U, hU, htail⟩ := h_measure_abs_passageTime_round_sub_gt_le_envelopeB_of_atom_lt_half
       F hexp hatom P hP μ hμ (1 / 10) (by norm_num) (by norm_num)
   obtain ⟨D, hD, hmoment⟩ := int_memLp_evariance_of_tail_uniform
   -- Choose one dilation after all constants in the variance comparison are fixed.
@@ -195,8 +178,7 @@ theorem int_envelope_le_scaleR_of_inputs
   have hLℝ : (1 : ℝ) ≤ L := by exact_mod_cast hL
   have hkL : (1 : ℝ) ≤ (k : ℝ) * L := one_le_mul_of_one_le_of_one_le hkℝ hLℝ
   obtain ⟨j, ⟨hcut, htest⟩, hflatL, hflatkL⟩ :=
-    (((hgood k hk).and htests).and ((hplateau' L hLℝ).and
-      (hplateau' ((k : ℝ) * L) hkL))).exists
+    (((hgood k hk).and htests).and ((hplateau' L hLℝ).and (hplateau' ((k : ℝ) * L) hkL))).exists
   let N := L * m j
   let τ := u j
   let Q := envelopeB μ (1 / 10) 1 N τ

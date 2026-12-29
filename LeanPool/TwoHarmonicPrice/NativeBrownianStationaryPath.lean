@@ -29,7 +29,7 @@ abbrev ScalarBrownianPath :=
 def scalarBrownianPathEvaluations (w : ScalarBrownianPath) : ℝ≥0 → ℝ := fun t => w.1 t
 
 theorem measurable_scalarBrownianPathEvaluations : Measurable scalarBrownianPathEvaluations :=
-  .of_eval fun t => (ContinuousMap.measurable_eval t).comp measurable_subtype_coe
+  .of_eval fun t => (ContinuousMap.measurable_eval t).comp measurable_subtypeVal
 
 private theorem measurableSpace_eq_evalComap :
     MeasurableSpace.comap scalarBrownianPathEvaluations inferInstance =
@@ -112,7 +112,7 @@ theorem exists_basedBrownianLaw {Ω : Type*} [MeasurableSpace Ω] {P : Measure �
   refine ⟨P.map F, F, hF, rfl, hFB, ⟨fun I => ?_⟩⟩
   let ev (w : ScalarBrownianPath) : I → ℝ := fun t => w.1 t
   have hev : Measurable ev :=
-    .of_eval fun t => (ContinuousMap.measurable_eval (t : ℝ≥0)).comp measurable_subtype_coe
+    .of_eval fun t => (ContinuousMap.measurable_eval (t : ℝ≥0)).comp measurable_subtypeVal
   refine ⟨hev.aemeasurable, ?_⟩
   change (P.map F).map ev = BrownianReal.projectiveFamily I
   rw [Measure.map_map hev hF]

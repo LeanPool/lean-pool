@@ -54,7 +54,7 @@ theorem halfLineIncrementShift_eval (s t : ℝ≥0) (g : HalfLinePath E) :
 private theorem continuous_path_eval {S X : Type*} [TopologicalSpace S] [Zero S]
     [LocallyCompactSpace S] [TopologicalSpace X] {u : X → BasedContinuousPath S E} {v : X → S}
     (hu : Continuous u) (hv : Continuous v) : Continuous fun x => (u x).1 (v x) :=
-  continuous_eval.comp ((continuous_subtype_val.comp hu).prodMk hv)
+  continuous_eval.comp ((continuous_subtypeVal.comp hu).prodMk hv)
 
 @[fun_prop]
 theorem continuous_halfLineIncrementShift :

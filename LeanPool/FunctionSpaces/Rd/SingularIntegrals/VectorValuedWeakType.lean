@@ -198,37 +198,37 @@ integrable `f` and the maximal big cubes of any `G` at any height `t`,
 `hasSum_integral_of_summable_integral_norm`). -/
 theorem hasSum_conv_czBadPart {K : V → ℂ} (hK : Continuous K)
     (hKb : BddAbove (Set.range fun z => ‖K z‖)) {f : V → ℂ} (hf : Integrable f) (x : V) :
-    HasSum (fun km : czMaximal G t => conv K (czBadPart f km.1) volume x)
+    HasSum (fun km : czMaximal G t => conv K (czBadPart f km.val) volume x)
       (conv K (czBadC G t f) volume x) := by
   obtain ⟨C, hC⟩ := hKb
-  have hint : ∀ km : czMaximal G t, Integrable (fun y => K (x - y) * czBadPart f km.1 y) :=
+  have hint : ∀ km : czMaximal G t, Integrable (fun y => K (x - y) * czBadPart f km.val y) :=
     fun km => (integrable_czBadPart hf.integrableOn).bdd_mul
       (hK.comp (continuous_const.sub continuous_id)).aestronglyMeasurable
       (ae_of_all _ fun y => hC ⟨x - y, rfl⟩)
-  have hle : ∀ km : czMaximal G t, ∫⁻ y, ‖K (x - y) * czBadPart f km.1 y‖ₑ ≤
-      ENNReal.ofReal C * ∫⁻ y, ‖czBadPart f km.1 y‖ₑ := fun km => by
+  have hle : ∀ km : czMaximal G t, ∫⁻ y, ‖K (x - y) * czBadPart f km.val y‖ₑ ≤
+      ENNReal.ofReal C * ∫⁻ y, ‖czBadPart f km.val y‖ₑ := fun km => by
     rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
     refine lintegral_mono fun y => ?_
     rw [eNorm_mul, ← ofReal_norm (K (x - y))]
     gcongr
     exact hC ⟨x - y, rfl⟩
-  have hsum : ∑' km : czMaximal G t, ∫⁻ y, ‖K (x - y) * czBadPart f km.1 y‖ₑ ≠ ∞ := by
+  have hsum : ∑' km : czMaximal G t, ∫⁻ y, ‖K (x - y) * czBadPart f km.val y‖ₑ ≠ ∞ := by
     refine ne_top_of_le_ne_top (ENNReal.mul_ne_top (ENNReal.ofReal_ne_top (r := C))
       (ENNReal.mul_ne_top (by norm_num : (2 : ℝ≥0∞) ≠ ∞) hf.2.ne))
       ((tsum_le_tsum hle).trans ?_)
     rw [ENNReal.tsum_mul_left]
     gcongr
     exact tsum_lintegral_enorm_czBadPart_le f
-  have hnorm : (fun km : czMaximal G t => ∫ y, ‖K (x - y) * czBadPart f km.1 y‖) =
-      fun km => (∫⁻ y, ‖K (x - y) * czBadPart f km.1 y‖ₑ).toReal :=
+  have hnorm : (fun km : czMaximal G t => ∫ y, ‖K (x - y) * czBadPart f km.val y‖) =
+      fun km => (∫⁻ y, ‖K (x - y) * czBadPart f km.val y‖ₑ).toReal :=
     funext fun km => integral_norm_eq_lintegral_eNorm (hint km).1
   have h1 := hasSum_integral_of_summable_integral_norm hint
     (hnorm ▸ ENNReal.summable_toReal hsum)
-  have h2 : (fun km : czMaximal G t => conv K (czBadPart f km.1) volume x) =
-      fun km => ∫ y, K (x - y) * czBadPart f km.1 y :=
+  have h2 : (fun km : czMaximal G t => conv K (czBadPart f km.val) volume x) =
+      fun km => ∫ y, K (x - y) * czBadPart f km.val y :=
     funext fun km => conv_apply_eq_integral_sub _ _ _
   have h3 : (fun y => K (x - y) * czBadC G t f y) =
-      fun y => ∑' km : czMaximal G t, K (x - y) * czBadPart f km.1 y :=
+      fun y => ∑' km : czMaximal G t, K (x - y) * czBadPart f km.val y :=
     funext fun y => by rw [czBadC_eq_tsum, tsum_mul_left]
   rw [h2, conv_apply_eq_integral_sub, h3]
   exact h1
@@ -242,22 +242,22 @@ centres `c_Q`, and almost everywhere measurable masses `m_Q : V → [0, ∞]`,
 `Rd.IsCZFamily.setLIntegral_compl_closedBall_setLIntegral_le` bounds every term. -/
 theorem IsCZFamily.setLIntegral_compl_czEnlarged_tsum_le (h : IsCZFamily θ B H)
     {m : czMaximal G t → V → ℝ≥0∞} (hm : ∀ km, AEMeasurable (m km) volume) :
-    ∫⁻ x in (czEnlarged G t)ᶜ, ∑' km : czMaximal G t, ∫⁻ y in zcell km.1.1 km.1.2,
-        lqNorm 2 (fun j => ‖θ j (x - y) - θ j (x - zcellCenter km.1.1 km.1.2)‖ₑ) * m km y ≤
-      H * ∑' km : czMaximal G t, ∫⁻ y in zcell km.1.1 km.1.2, m km y := by
-  have hmeas : ∀ km : czMaximal G t, AEMeasurable (fun x => ∫⁻ y in zcell km.1.1 km.1.2,
-      lqNorm 2 (fun j => ‖θ j (x - y) - θ j (x - zcellCenter km.1.1 km.1.2)‖ₑ) * m km y)
+    ∫⁻ x in (czEnlarged G t)ᶜ, ∑' km : czMaximal G t, ∫⁻ y in zcell km.val.1 km.val.2,
+        lqNorm 2 (fun j => ‖θ j (x - y) - θ j (x - zcellCenter km.val.1 km.val.2)‖ₑ) * m km y ≤
+      H * ∑' km : czMaximal G t, ∫⁻ y in zcell km.val.1 km.val.2, m km y := by
+  have hmeas : ∀ km : czMaximal G t, AEMeasurable (fun x => ∫⁻ y in zcell km.val.1 km.val.2,
+      lqNorm 2 (fun j => ‖θ j (x - y) - θ j (x - zcellCenter km.val.1 km.val.2)‖ₑ) * m km y)
       (volume.restrict (czEnlarged G t)ᶜ) := fun km => by
     have h2 : AEMeasurable (fun p : V × V => m km p.2)
-        ((volume.restrict (czEnlarged G t)ᶜ).prod (volume.restrict (zcell km.1.1 km.1.2))) :=
+        ((volume.restrict (czEnlarged G t)ᶜ).prod (volume.restrict (zcell km.val.1 km.val.2))) :=
       (hm km).restrict.comp_snd
     exact ((h.measurable_lqNorm_sub _).aemeasurable.mul h2).lintegral_prod_right'
   rw [lintegral_tsum hmeas, ← ENNReal.tsum_mul_left]
   refine tsum_le_tsum fun km => ?_
   have hsub : (czEnlarged G t)ᶜ ⊆
-      (closedBall (zcellCenter km.1.1 km.1.2) (2 * (finrank ℝ V / 2 ^ km.1.1)))ᶜ :=
+      (closedBall (zcellCenter km.val.1 km.val.2) (2 * (finrank ℝ V / 2 ^ km.val.1)))ᶜ :=
     compl_subset_compl.2 (subset_biUnion_of_mem (u := fun km : ℤ × (Fin (finrank ℝ V) → ℤ) =>
-      closedBall (zcellCenter km.1 km.2) (2 * (finrank ℝ V / 2 ^ km.1))) km.2)
+      closedBall (zcellCenter km.1 km.2) (2 * (finrank ℝ V / 2 ^ km.1))) km.property)
   exact (lintegral_mono_set hsub).trans (h.setLIntegral_compl_closedBall_setLIntegral_le
     (measurableSet_zcell _ _) (zcell_subset_closedBall _ _) (hm km))
 
@@ -272,23 +272,23 @@ theorem IsCZFamily.setLIntegral_lqNorm_conv_czBadC_le (h : IsCZFamily θ B H) {f
     ∫⁻ x in (czEnlarged G t)ᶜ, lqNorm 2 (fun j => ‖conv (θ j) (czBadC G t f) volume x‖ₑ) ≤
       2 * H * ∫⁻ x, ‖f x‖ₑ := by
   have hpt : ∀ x, lqNorm 2 (fun j => ‖conv (θ j) (czBadC G t f) volume x‖ₑ) ≤
-      ∑' km : czMaximal G t, ∫⁻ y in zcell km.1.1 km.1.2,
-        lqNorm 2 (fun j => ‖θ j (x - y) - θ j (x - zcellCenter km.1.1 km.1.2)‖ₑ) *
-          ‖czBadPart f km.1 y‖ₑ := fun x =>
+      ∑' km : czMaximal G t, ∫⁻ y in zcell km.val.1 km.val.2,
+        lqNorm 2 (fun j => ‖θ j (x - y) - θ j (x - zcellCenter km.val.1 km.val.2)‖ₑ) *
+          ‖czBadPart f km.val y‖ₑ := fun x =>
     calc lqNorm 2 (fun j => ‖conv (θ j) (czBadC G t f) volume x‖ₑ)
-        ≤ lqNorm 2 (fun j => ∑' km : czMaximal G t, ‖conv (θ j) (czBadPart f km.1) volume x‖ₑ) :=
+        ≤ lqNorm 2 (fun j => ∑' km : czMaximal G t, ‖conv (θ j) (czBadPart f km.val) volume x‖ₑ) :=
           ENNReal.lqNorm_mono fun j => (hasSum_conv_czBadPart (h.continuous j) (h.bddAbove j)
             hf x).eNorm_le_of_bounded CompleteLattice.summable.hasSum fun _ => le_rfl
-      _ ≤ ∑' km : czMaximal G t, lqNorm 2 (fun j => ‖conv (θ j) (czBadPart f km.1) volume x‖ₑ) :=
+      _ ≤ ∑' km : czMaximal G t, lqNorm 2 (fun j => ‖conv (θ j) (czBadPart f km.val) volume x‖ₑ) :=
           eLpNorm_tsum_le one_le_two
       _ ≤ _ := tsum_le_tsum fun km => h.lqNorm_conv_le_setLIntegral
           (integrable_czBadPart hf.integrableOn) (fun y hy => czBadPart_of_notMem f hy)
-          (integral_czBadPart f km.1) _ x
+          (integral_czBadPart f km.val) _ x
   calc ∫⁻ x in (czEnlarged G t)ᶜ, lqNorm 2 (fun j => ‖conv (θ j) (czBadC G t f) volume x‖ₑ)
-      ≤ ∫⁻ x in (czEnlarged G t)ᶜ, ∑' km : czMaximal G t, ∫⁻ y in zcell km.1.1 km.1.2,
-          lqNorm 2 (fun j => ‖θ j (x - y) - θ j (x - zcellCenter km.1.1 km.1.2)‖ₑ) *
-            ‖czBadPart f km.1 y‖ₑ := lintegral_mono fun x => hpt x
-    _ ≤ H * ∑' km : czMaximal G t, ∫⁻ y in zcell km.1.1 km.1.2, ‖czBadPart f km.1 y‖ₑ :=
+      ≤ ∫⁻ x in (czEnlarged G t)ᶜ, ∑' km : czMaximal G t, ∫⁻ y in zcell km.val.1 km.val.2,
+          lqNorm 2 (fun j => ‖θ j (x - y) - θ j (x - zcellCenter km.val.1 km.val.2)‖ₑ) *
+            ‖czBadPart f km.val y‖ₑ := lintegral_mono fun x => hpt x
+    _ ≤ H * ∑' km : czMaximal G t, ∫⁻ y in zcell km.val.1 km.val.2, ‖czBadPart f km.val y‖ₑ :=
         h.setLIntegral_compl_czEnlarged_tsum_le fun km =>
           (integrable_czBadPart hf.integrableOn).1.eNorm
     _ ≤ H * (2 * ∫⁻ x, ‖f x‖ₑ) := by
@@ -308,22 +308,23 @@ theorem IsCZFamily.setLIntegral_enorm_sum_conv_czBadC_le (h : IsCZFamily θ B H)
     ∫⁻ x in (czEnlarged G t)ᶜ, ‖∑ j ∈ s, conv (θ j) (czBadC G t (g j)) volume x‖ₑ ≤
       2 * H * ∫⁻ x, lqNorm 2 (fun j => ‖g j x‖ₑ) := by
   have hpt : ∀ x, ‖∑ j ∈ s, conv (θ j) (czBadC G t (g j)) volume x‖ₑ ≤
-      ∑' km : czMaximal G t, ∫⁻ y in zcell km.1.1 km.1.2,
-        lqNorm 2 (fun j => ‖θ j (x - y) - θ j (x - zcellCenter km.1.1 km.1.2)‖ₑ) *
-          lqNorm 2 (fun j => ‖czBadPart (g j) km.1 y‖ₑ) := fun x =>
+      ∑' km : czMaximal G t, ∫⁻ y in zcell km.val.1 km.val.2,
+        lqNorm 2 (fun j => ‖θ j (x - y) - θ j (x - zcellCenter km.val.1 km.val.2)‖ₑ) *
+          lqNorm 2 (fun j => ‖czBadPart (g j) km.val y‖ₑ) := fun x =>
     calc ‖∑ j ∈ s, conv (θ j) (czBadC G t (g j)) volume x‖ₑ
-        ≤ ∑' km : czMaximal G t, ‖∑ j ∈ s, conv (θ j) (czBadPart (g j) km.1) volume x‖ₑ :=
+        ≤ ∑' km : czMaximal G t, ‖∑ j ∈ s, conv (θ j) (czBadPart (g j) km.val) volume x‖ₑ :=
           (hasSum_sum fun j _ => hasSum_conv_czBadPart (h.continuous j) (h.bddAbove j) (hg j)
             x).eNorm_le_of_bounded CompleteLattice.summable.hasSum fun _ => le_rfl
       _ ≤ _ := tsum_le_tsum fun km => h.enorm_sum_conv_le_setLIntegral s
           (fun j => integrable_czBadPart (hg j).integrableOn)
-          (fun j y hy => czBadPart_of_notMem (g j) hy) (fun j => integral_czBadPart (g j) km.1) _ x
+          (fun j y hy => czBadPart_of_notMem (g j) hy)
+          (fun j => integral_czBadPart (g j) km.val) _ x
   calc ∫⁻ x in (czEnlarged G t)ᶜ, ‖∑ j ∈ s, conv (θ j) (czBadC G t (g j)) volume x‖ₑ
-      ≤ ∫⁻ x in (czEnlarged G t)ᶜ, ∑' km : czMaximal G t, ∫⁻ y in zcell km.1.1 km.1.2,
-          lqNorm 2 (fun j => ‖θ j (x - y) - θ j (x - zcellCenter km.1.1 km.1.2)‖ₑ) *
-            lqNorm 2 (fun j => ‖czBadPart (g j) km.1 y‖ₑ) := lintegral_mono fun x => hpt x
-    _ ≤ H * ∑' km : czMaximal G t, ∫⁻ y in zcell km.1.1 km.1.2,
-          lqNorm 2 (fun j => ‖czBadPart (g j) km.1 y‖ₑ) :=
+      ≤ ∫⁻ x in (czEnlarged G t)ᶜ, ∑' km : czMaximal G t, ∫⁻ y in zcell km.val.1 km.val.2,
+          lqNorm 2 (fun j => ‖θ j (x - y) - θ j (x - zcellCenter km.val.1 km.val.2)‖ₑ) *
+            lqNorm 2 (fun j => ‖czBadPart (g j) km.val y‖ₑ) := lintegral_mono fun x => hpt x
+    _ ≤ H * ∑' km : czMaximal G t, ∫⁻ y in zcell km.val.1 km.val.2,
+          lqNorm 2 (fun j => ‖czBadPart (g j) km.val y‖ₑ) :=
         h.setLIntegral_compl_czEnlarged_tsum_le fun km => aemeasurable_lqNorm_comp
           (fun j => (integrable_czBadPart (hg j).integrableOn).1.eNorm) 2
     _ ≤ H * (2 * ∫⁻ x, lqNorm 2 (fun j => ‖g j x‖ₑ)) := by

@@ -52,9 +52,10 @@ lemma shorten_le {C L K : ℝ} (hC : 1 ≤ C) (hL : 1 ≤ L) (hK : (2 * C) ^ 4 *
   have h1 : (1 : ℝ) ≤ (2 * C) ^ 4 := one_le_pow₀ (by linarith)
   have hK0 : 0 < K := by nlinarith
   have hq0 : 0 < q := Real.exp_pos _
-  have h4 : q ^ 4 = K := by rw [hq, ← Real.exp_nat_mul]; push_cast; ring_nf; rw [Real.exp_log hK0]
+  have h4 : q ^ 4 = K := by rw [hq,
+      ← Real.exp_natCast_mul]; push_cast; ring_nf; rw [Real.exp_log hK0]
   have h3 : Real.exp (3 / 4 * Real.log K) = q ^ 3 := by
-    rw [hq, ← Real.exp_nat_mul]
+    rw [hq, ← Real.exp_natCast_mul]
     push_cast
     ring_nf
   have h2 : Real.sqrt K = q ^ 2 := by rw [← h4, show q ^ 4 = (q ^ 2) ^ 2 by ring,
@@ -505,7 +506,7 @@ lemma len_affine (ρ : ℂ → ℝ) (γ : ℝ → ℂ) (b c d : ℝ) :
     len ρ (fun t => γ (2 * t + b)) c d = len ρ γ (2 * c + b) (2 * d + b) := by
   unfold len
   have himg : (fun t : ℝ => 2 * t + b) '' Icc c d = Icc (2 * c + b) (2 * d + b) := by
-    have h1 := image_affine_Icc' (show (0 : ℝ) < 2 by norm_num) b c d
+    have h1 := image_affine_Icc (show (0 : ℝ) < 2 by norm_num) b c d
     exact h1
   rw [← himg, lintegral_image_eq_lintegral_abs_deriv_mul measurableSet_Icc (f' := fun _ => 2)
     (fun t _ => by simpa using (((hasDerivAt_id t).const_mul 2).add_const b).hasDerivWithinAt)
@@ -1130,7 +1131,7 @@ lemma root_dist {k : ℕ} {ξ : ℂ} (hξ : IsPrimitiveRoot ξ k) {j : ℕ} (hj 
   obtain ⟨a, ha, h3⟩ := (Complex.isPrimitiveRoot_exp k hk.ne').eq_pow_of_pow_eq_one h1
   have ha0 : a ≠ 0 := by rintro rfl; exact h2 (by rw [← h3, pow_zero])
   have h4 : ξ ^ j = exp (Complex.I * ((2 * (π * a / k) : ℝ) : ℂ)) := by
-    rw [← h3, ← Complex.exp_nat_mul]; congr 1; push_cast; ring
+    rw [← h3, ← Complex.exp_natCast_mul]; congr 1; push_cast; ring
   have hpi := Real.pi_pos
   have ha1 : (1 : ℝ) ≤ a := by exact_mod_cast Nat.one_le_iff_ne_zero.2 ha0
   have ha2 : (a : ℝ) + 1 ≤ k := by exact_mod_cast ha
@@ -2146,9 +2147,9 @@ def res (γ : Path x y) (h : ∀ t, γ t ∈ U) : Path (⟨x, γ.source ▸ h 0�
   ⟨⟨fun t => ⟨γ t, h t⟩, by fun_prop⟩, by simp, by simp⟩
 
 lemma homIn_of_sub {x y : U} {α β : Path x y} (h : α.Homotopic β) :
-    HomIn U (α.map continuous_subtype_val) (β.map continuous_subtype_val) := by
+    HomIn U (α.map continuous_subtypeVal) (β.map continuous_subtypeVal) := by
   obtain ⟨F⟩ := h
-  exact ⟨F.map ⟨_, continuous_subtype_val⟩, fun p => (F p).2⟩
+  exact ⟨F.map ⟨_, continuous_subtypeVal⟩, fun p => (F p).2⟩
 
 /-- `(α κ) (κ⁻¹ β) ~ α β` in `U` -/
 lemma homIn_insert {α : Path x y} {β : Path y z} {κ : Path y x'} (h₁ : ∀ t, α t ∈ U) (h₂ : ∀ t,
@@ -3821,7 +3822,7 @@ lemma leg_far {L₀ : ℂ} (h1 : ‖exp L₀ - 1 / 3‖ ≤ 1 / 50) (h2 : |L₀.
   have hpi := Real.pi_pos
   rcases le_total (2 * t) (2 / 3) with h | h
   · have h6 : ‖exp (ell L₀ θ t)‖ ^ 3 ≤ (72 / 100) ^ 3 := by
-      rw [norm_exp, ← Real.exp_nat_mul, hre]
+      rw [norm_exp, ← Real.exp_natCast_mul, hre]
       have : Real.exp (((3 : ℕ) : ℝ) * (L₀.re * (1 - 2 * t))) ≤ Real.exp L₀.re :=
           Real.exp_le_exp.2 (by push_cast; nlinarith)
       rw [← norm_exp] at this
@@ -4797,9 +4798,9 @@ lemma glue_cont {j g : ℝ → ℝ → ℂ} {A : ℝ} (hj : ContinuousOn (fun p 
     ContinuousOn (fun p : ℝ × I => if (p.2 : ℝ) ≤ 1 / 2 then j p.1 (2 * p.2) else g p.1 (2 * p.2 -
         1)) (Icc 0 A ×ˢ univ) := by
   have e1 : Continuous fun p : ℝ × I => (p.1, 2 * (p.2 : ℝ)) :=
-    continuous_fst.prodMk (continuous_const.mul (continuous_subtype_val.comp continuous_snd))
+    continuous_fst.prodMk (continuous_const.mul (continuous_subtypeVal.comp continuous_snd))
   have e2 : Continuous fun p : ℝ × I => (p.1, 2 * (p.2 : ℝ) - 1) :=
-    continuous_fst.prodMk ((continuous_const.mul (continuous_subtype_val.comp continuous_snd)).sub
+    continuous_fst.prodMk ((continuous_const.mul (continuous_subtypeVal.comp continuous_snd)).sub
         continuous_const)
   have h1 : ContinuousOn (fun p : ℝ × I => j p.1 (2 * (p.2 : ℝ))) (Icc 0 A ×ˢ {t : I | (t : ℝ)
       ≤ 1 / 2}) :=
@@ -4826,10 +4827,10 @@ lemma glue_cont {j g : ℝ → ℝ → ℂ} {A : ℝ} (hj : ContinuousOn (fun p 
     · have h4 : (p.2 : ℝ) = 1 / 2 := le_antisymm h h3
       rw [h4, show 2 * (1 / 2 : ℝ) = 1 by norm_num, sub_self]; exact hjg _ hp.1
     · rfl
-  have hc1 : IsClosed {t : I | (t : ℝ) ≤ 1 / 2} := isClosed_le continuous_subtype_val
+  have hc1 : IsClosed {t : I | (t : ℝ) ≤ 1 / 2} := isClosed_le continuous_subtypeVal
       continuous_const
   have hc2 : IsClosed {t : I | 1 / 2 ≤ (t : ℝ)} := isClosed_le continuous_const
-      continuous_subtype_val
+      continuous_subtypeVal
   have := h1'.union_of_isClosed h2' (isClosed_Icc.prod hc1) (isClosed_Icc.prod hc2)
   refine this.mono fun p hp => ?_
   rcases le_total (p.2 : ℝ) (1 / 2) with h | h
@@ -4961,7 +4962,7 @@ lemma leg_far' {L₀ : ℂ} (h3 : L₀.re ≤ 0) (h5 : ‖exp L₀‖ ≤ 36 / 1
   have hpi := Real.pi_pos
   rcases le_total (2 * t) (2 / 3) with h | h
   · have h6 : ‖exp (ell L₀ θ t)‖ ^ 3 ≤ (72 / 100) ^ 3 := by
-      rw [norm_exp, ← Real.exp_nat_mul, hre]
+      rw [norm_exp, ← Real.exp_natCast_mul, hre]
       have : Real.exp (((3 : ℕ) : ℝ) * (L₀.re * (1 - 2 * t))) ≤ Real.exp L₀.re :=
           Real.exp_le_exp.2 (by push_cast; nlinarith)
       rw [← norm_exp] at this

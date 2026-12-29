@@ -86,7 +86,7 @@ private theorem finrank_stressSpace_add_mul_le_of_three_le_rank [FiniteDimension
       Module.finrank ℝ (negStressSpace (twoSkeleton P a)) := by
   classical
   have hdP : finrank ℝ (vectorSpan ℝ P) = finrank ℝ E := by rw [hspan, finrank_top]
-  have hAne : (A : Set E).Nonempty := nonempty_iff_ne_empty.2 fun h ↦ by
+  have hAne : (A : Set E).Nonempty := ne_empty_iff_nonempty.1 fun h ↦ by
     rw [(Face.rank_eq_zero_iff A).2 h] at hA
     omega
   have hPne : P.Nonempty := hAne.mono A.isFaceOf.isExtreme.subset

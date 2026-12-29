@@ -233,7 +233,7 @@ theorem def_lsa.densities {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)
       exists_zeroTrace_of_smooth_compactSupport Ω p φ hφ.1 hφ.2.1 hφ.2.2
     obtain ⟨C, hC⟩ := hφ.1.continuous.bounded_above_of_compact_support hφ.2.1
     have hm : Measurable (fun x : ↥(Problem.dirichlet.carrier Ω) => φ x) :=
-      (hφ.1.continuous.comp continuous_subtype_val).measurable
+      (hφ.1.continuous.comp continuous_subtypeVal).measurable
     refine ⟨w, hwφ, Radon.R2_integrable_of_bound _ hm C
       (fun x => (Real.norm_eq_abs _).symm.trans_le (hC x)), ?_⟩
     rw [show (∫ᵛ x, φ x ∂<•(density f)) = ∫ x in (Ω : Set (Fin n → ℝ)), f x * φ x by
@@ -276,7 +276,7 @@ theorem def_lsa.densities {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)
     intro g hg
     obtain ⟨C, hC⟩ := hg.1.continuous.bounded_above_of_compact_support hg.2.1
     have hm : Measurable (fun x : ↥(Problem.dirichlet.carrier Ω) => g x) :=
-      (hg.1.continuous.comp continuous_subtype_val).measurable
+      (hg.1.continuous.comp continuous_subtypeVal).measurable
     refine (hconv g hg.1 hg.2.1 hg.2.2).congr fun j => ?_
     rw [integral_signed_density (hfi j) hm (fun x => hC x),
       hIntegral (fun x => f j x * g x)]

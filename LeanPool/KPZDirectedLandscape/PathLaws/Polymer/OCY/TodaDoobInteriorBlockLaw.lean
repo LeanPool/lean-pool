@@ -134,7 +134,7 @@ private def rightTime {t a b : ℝ≥0} (s : Icc (b : ℝ) (t : ℝ)) :
 private instance finite_time (p q : ℝ) :
     IsFiniteMeasure (volume.comap (Subtype.val : Icc p q → ℝ)) := by
   constructor
-  rw [comap_subtype_coe_apply measurableSet_Icc, Subtype.coe_image_univ]
+  rw [comap_subtypeVal_apply measurableSet_Icc, Subtype.coe_image_univ]
   exact measure_Icc_lt_top
 
 private theorem continuous_exteriorBond {N : ℕ} (I : Finset (Fin (N + 1)))
@@ -249,7 +249,7 @@ private theorem integral_window {p q : ℝ≥0} (hpq : p ≤ q) (f : ℝ → ℝ
   -- Compact continuity supplies both integrability certificates for the conversion.
   refine ⟨?_, hf.intervalIntegrable _ _, ?_⟩
   · simpa only [integrableOn_univ, Function.comp_def] using
-      (hf.comp continuous_subtype_val).continuousOn.integrableOn_compact
+      (hf.comp continuous_subtypeVal).continuousOn.integrableOn_compact
         (μ := volume.comap (Subtype.val : Icc (p : ℝ) (q : ℝ) → ℝ)) isCompact_univ
   -- Convert the subtype integral to the oriented interval integral.
   rw [integral_subtype_comap measurableSet_Icc, integral_Icc_eq_integral_Ioc]

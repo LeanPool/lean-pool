@@ -130,7 +130,7 @@ theorem crude_measure_bad_annulus (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     _ ≤ (3 * ((1 + 1 / s) * Real.exp (s * n))) ^ 2 * (B * Real.exp (-a * n)) := by gcongr
     _ = _ := by
       rw [show 3 * ((1 + 1 / s) * Real.exp (s * n)) =
-          (3 * (1 + 1 / s)) * Real.exp (s * n) by ring, mul_pow, ← Real.exp_nat_mul]
+          (3 * (1 + 1 / s)) * Real.exp (s * n) by ring, mul_pow, ← Real.exp_natCast_mul]
       push_cast
       rw [show (3 * (1 + 1 / s)) ^ 2 * Real.exp (2 * (s * n)) * (B * Real.exp (-a * n)) =
           ((3 * (1 + 1 / s)) ^ 2 * B) * (Real.exp (2 * (s * n)) * Real.exp (-a * n)) by ring,

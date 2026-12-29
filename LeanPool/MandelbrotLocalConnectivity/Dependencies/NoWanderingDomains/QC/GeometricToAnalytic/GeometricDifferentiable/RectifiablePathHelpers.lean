@@ -271,7 +271,7 @@ theorem eVariationOn_lineMap (a b : ℂ) :
       -- `eVariationOn_id_Icc` : variation of `id` on `Icc 0 1` is `ofReal (1 - 0) = 1`.
       simp
     rw [hidvar, mul_one]
-    rw [edist_nndist]
+    rw [eDist_nnDist]
   · -- ≥ : edist of the two endpoints lineMap 0 = a, lineMap 1 = b is ≤ variation.
     have h := eVariationOn.edist_le (AffineMap.lineMap a b : ℝ → ℂ)
       (s := Icc (0 : ℝ) 1) (x := 0) (y := 1) (by simp) (by simp)

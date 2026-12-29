@@ -422,7 +422,7 @@ lemma enorm_K_le_ball_complement' [ProperSpace X] [IsFiniteMeasureOnCompacts (vo
     ‖K x y‖ₑ ≤ (kernelBound a / volume (ball x r)).toNNReal := by
   rw [ENNReal.coe_toNNReal ?ne_top]
   case ne_top =>
-    rw [Ne, ENNReal.div_eq_top]
+    rw [Ne, ENNReal.div_eq_top_iff]
     push Not
     simp [ne_of_gt (measure_ball_pos volume x hr)]
   exact enorm_K_le_ball_complement hy

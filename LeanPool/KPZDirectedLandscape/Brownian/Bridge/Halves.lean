@@ -448,8 +448,8 @@ theorem is_two_sided_brownian_iff_standardized_halves
   dsimp only
   constructor
   · intro hW
-    refine ⟨half_isBrownian hd hW _ continuous_subtype_val (.inl NNReal.coe_mono) ?_,
-      half_isBrownian hd hW _ continuous_subtype_val.neg (.inr fun _ _ h => neg_le_neg h) ?_,
+    refine ⟨half_isBrownian hd hW _ continuous_subtypeVal (.inl NNReal.coe_mono) ?_,
+      half_isBrownian hd hW _ continuous_subtypeVal.neg (.inr fun _ _ h => neg_le_neg h) ?_,
       halves_independent hW⟩
     · exact fun u => abs_of_nonneg u.coe_nonneg
     · exact fun u => (abs_neg _).trans (abs_of_nonneg u.coe_nonneg)

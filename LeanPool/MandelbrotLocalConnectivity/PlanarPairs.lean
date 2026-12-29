@@ -191,7 +191,7 @@ theorem lift {F : ℂ → ℂ} {x₀ : ℂ} (B : Double F x₀) (S : Stretch U E
     ⟨fun q => ⟨G q.1 (F q.2), hne _ _ q.2.2⟩,
       Continuous.subtype_mk
         (S.cont.comp
-          (continuous_fst.prodMk (hc.comp (continuous_subtype_val.comp continuous_snd))))
+          (continuous_fst.prodMk (hc.comp (continuous_subtypeVal.comp continuous_snd))))
         _⟩
   have H0 : ∀ a, H (0, a) = Y.restrictPreimage F (ContinuousMap.id _ a) := fun a =>
     Subtype.ext (S.zero _)
@@ -340,7 +340,7 @@ lemma homeoOn (S : Stretch U E G) {𝒦 : Set ℂ} (h : 𝒦 ⊆ E) : HomeoOn (G
           by
           have h1 :=
             S.proper (Subtype.val '' C) (by rintro _ ⟨x, -, rfl⟩; exact x.2)
-              (hC.image continuous_subtype_val)
+              (hC.image continuous_subtypeVal)
           convert h1 using 1
           ext z; simp [p, S.mem z]⟩
     let e : ℂ ≃ U := ⟨p, fun w => g w, hg', fun w => Subtype.ext (hg w w.2)⟩
@@ -414,7 +414,7 @@ lemma continuous_toBall : Continuous fun q : I × ℂ => toBall r R q.1 q.2 :=
   by
   have h1 : Continuous fun q : I × ℂ => 1 + (q.1 : ℝ) * max (‖q.2‖ - r) 0 / R :=
     continuous_const.add
-      (((continuous_subtype_val.comp continuous_fst).mul
+      (((continuous_subtypeVal.comp continuous_fst).mul
             (((continuous_norm.comp continuous_snd).sub continuous_const).max
               continuous_const)).div_const
         R)
@@ -1601,7 +1601,7 @@ lemma lift_htp {F : ℂ → ℂ} {x₀ : ℂ} (B : Double F x₀) {X : Set ℂ} 
     exact h0 _ ⟨z0, x.2⟩
   let l : C(X, F ⁻¹' Y) :=
     ⟨fun x => ⟨L₀ x.1, hlY x⟩,
-      Continuous.subtype_mk (hL.comp_continuous continuous_subtype_val fun x => x.2) hlY⟩
+      Continuous.subtype_mk (hL.comp_continuous continuous_subtypeVal fun x => x.2) hlY⟩
   have H0 : ∀ a, H (0, a) = Y.restrictPreimage F (l a) := fun a =>
     Subtype.ext (hL0 _ a.2).symm
   set M := cov.liftHomotopy H l H0
@@ -1636,8 +1636,8 @@ lemma lift_unique {F : ℂ → ℂ} {x₀ : ℂ} (B : Double F x₀) {γ γ' : �
     ⟨γ' t, by rw [mem_preimage, ← he t t.2]; exact h0 t t.2⟩
   have h1 :=
     cov.eq_of_comp_eq (g₁ := g) (g₂ := g')
-      ((h.comp_continuous continuous_subtype_val fun t => t.2).subtype_mk _)
-      ((h'.comp_continuous continuous_subtype_val fun t => t.2).subtype_mk _)
+      ((h.comp_continuous continuous_subtypeVal fun t => t.2).subtype_mk _)
+      ((h'.comp_continuous continuous_subtypeVal fun t => t.2).subtype_mk _)
       (funext fun t => Subtype.ext (he t t.2)) ⟨s, hs⟩ (Subtype.ext e)
   exact congrArg Subtype.val (congrFun h1 ⟨t, ht⟩)
 

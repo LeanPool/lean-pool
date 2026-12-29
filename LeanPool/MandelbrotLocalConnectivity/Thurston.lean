@@ -2534,7 +2534,7 @@ lemma isOpen_Uset (p : ℕ) : IsOpen (Uset p) :=
         exact
           this.add
             ((Complex.continuous_ofReal.comp
-                  (continuous_subtype_val.comp continuous_snd)).mul
+                  (continuous_subtypeVal.comp continuous_snd)).mul
               ((continuous_z p).comp (continuous_fst.comp continuous_fst)))
       · exact (continuous_z i).comp (continuous_fst.comp continuous_fst)
     have := (isClosedMap_fst_of_compactSpace _ hcl).isOpen_compl
@@ -2592,7 +2592,7 @@ noncomputable def pathHomeo (p : ℕ) : Uset p ≃ₜ PathSpace p
     refine
       Continuous.subtype_mk
         (Continuous.prodMk (by fun_prop) (Continuous.add (by fun_prop) ?_)) _
-    exact h.comp (hz.comp (continuous_fst.comp continuous_subtype_val))
+    exact h.comp (hz.comp (continuous_fst.comp continuous_subtypeVal))
   continuous_invFun := by
     have h := continuous_seg
     have hz := continuous_z p
@@ -2601,7 +2601,7 @@ noncomputable def pathHomeo (p : ℕ) : Uset p ≃ₜ PathSpace p
         (Continuous.prodMk (by fun_prop)
           (Continuous.subtype_mk (Continuous.sub (by fun_prop) ?_) _))
         _
-    exact h.comp (hz.comp (continuous_fst.comp continuous_subtype_val))
+    exact h.comp (hz.comp (continuous_fst.comp continuous_subtypeVal))
 
 instance locPathConnected (p : ℕ) : LocallyPathConnectedSpace (PathSpace p) := by
   have : LocallyPathConnectedSpace (Uset p) := (isOpen_Uset p).locallyPathConnectedSpace

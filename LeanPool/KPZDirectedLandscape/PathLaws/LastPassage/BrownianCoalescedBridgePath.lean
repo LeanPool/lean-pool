@@ -82,9 +82,9 @@ noncomputable def bridgeInverseTime {T : ℝ} :
     C({s : Set.Icc (0 : ℝ) T // (s : ℝ) < T}, ℝ≥0) :=
   ⟨fun s => ⟨(s.1 : ℝ) / (T - s.1),
       div_nonneg s.1.property.1 (sub_pos.mpr s.2).le⟩,
-    (((continuous_subtype_val.comp continuous_subtype_val : Continuous (fun s : {s : Set.Icc (0 : ℝ)
+    (((continuous_subtypeVal.comp continuous_subtypeVal : Continuous (fun s : {s : Set.Icc (0 : ℝ)
       T // (s : ℝ) < T} => (s.1 : ℝ))).div
-      (continuous_const.sub (continuous_subtype_val.comp continuous_subtype_val))
+      (continuous_const.sub (continuous_subtypeVal.comp continuous_subtypeVal))
       (fun s => ne_of_gt (sub_pos.mpr s.2))).subtype_mk _)⟩
 
 /-- Before the terminal time, the inverse clock followed by the forward clock
@@ -105,7 +105,7 @@ theorem continuous_bridgeInversePath {T : ℝ} (X : C(ℝ≥0, ℝ)) :
     Continuous (fun s : {s : Set.Icc (0 : ℝ) T // (s : ℝ) < T} =>
       (T - s.1) / Real.sqrt T * X (bridgeInverseTime s)) := by
   -- Compose the motion path with the continuous inverse clock and scale.
-  exact ((continuous_const.sub (continuous_subtype_val.comp continuous_subtype_val)).div_const
+  exact ((continuous_const.sub (continuous_subtypeVal.comp continuous_subtypeVal)).div_const
     _).mul
     (X.continuous.comp bridgeInverseTime.continuous)
 
@@ -247,7 +247,7 @@ theorem exists_bridgeInversePath {n : ℕ} {T : ℝ} (hT : 0 < T)
     apply continuous_iff_continuousAt.mpr
     intro s
     by_cases hs : (s : ℝ) < T
-    · exact hinterior.continuousAt ((isOpen_Iio.preimage continuous_subtype_val).mem_nhds hs)
+    · exact hinterior.continuousAt ((isOpen_Iio.preimage continuous_subtypeVal).mem_nhds hs)
     · -- At T, the sublinear tail gives a common epsilon neighborhood.
       have hsT : (s : ℝ) = T := le_antisymm s.property.2 (le_of_not_gt hs)
       have hfT : f i s = 0 := dite_eq_right hs
@@ -307,7 +307,7 @@ theorem exists_measurable_bridgeInversePath {n : ℕ} {T : ℝ} (hT : 0 < T)
       exact hEeval X i s hs
     rw [heq]
     exact measurable_const.mul ((ContinuousMap.measurable_eval _).comp
-      ((measurable_pi_apply i).comp measurable_subtype_coe))
+      ((measurable_pi_apply i).comp measurable_subtypeVal))
   · have hsT : s = ⟨T, hT.le, le_rfl⟩ := by
       apply Subtype.ext
       exact le_antisymm s.property.2 (le_of_not_gt hs)
@@ -395,7 +395,7 @@ theorem exists_brownianCoalescedBridgePathLaw (n : ℕ) {T : ℝ} (hT : 0 < T) :
     exact (hS X.1 X.2).2.1 ⟨r, hr⟩ hij
   let μS := (P : Measure (Fin n → C(ℝ≥0, ℝ))).comap (Subtype.val : S → _)
   have hSprob : IsProbabilityMeasure μS :=
-    (MeasurableEmbedding.subtype_coe hSm).isProbabilityMeasure_comap
+    (MeasurableEmbedding.subtypeVal hSm).isProbabilityMeasure_comap
       (by simpa only [Subtype.range_coe] using hSae)
   let B : ProbabilityMeasure (Fin n → C(Set.Icc (0 : ℝ) T, ℝ)) :=
     ⟨μS.map E, (Measure.isProbabilityMeasure_map_iff hEm.aemeasurable).2 hSprob⟩
@@ -412,7 +412,7 @@ theorem exists_brownianCoalescedBridgePathLaw (n : ℕ) {T : ℝ} (hT : 0 < T) :
     funext X i
     exact bridgeToMotion_of_inversePath hT (X.1 i) (E X i) (hEe X i)
   rw [heq]
-  exact (map_comap_subtype_coe hSm _).trans (Measure.restrict_eq_self_of_ae_mem hSae)
+  exact (map_comap_subtypeVal hSm _).trans (Measure.restrict_eq_self_of_ae_mem hSae)
 
 /-- Interior finite evaluations of the constructed bridge law are the literal
 inverse-clock evaluations of the entrance paths, by

@@ -163,7 +163,7 @@ private def nonemptyOrderIsoFinset {n : ℕ} (e : Face (simplexModel n) ≃o Fin
   toEquiv := e.toEquiv.subtypeEquiv fun G ↦ by
     change _ ↔ (e G).Nonempty
     rw [← Finset.card_pos, ← he, Nat.pos_iff_ne_zero, Ne, Face.rank_eq_zero_iff,
-      nonempty_iff_ne_empty]
+      ← ne_empty_iff_nonempty]
   map_rel_iff' := e.le_iff_le
 
 /-- Part (a) on the model `Δ_p × Δ_q`: an order isomorphism from the faces

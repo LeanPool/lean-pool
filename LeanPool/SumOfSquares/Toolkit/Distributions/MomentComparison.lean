@@ -234,7 +234,7 @@ theorem indepExpect_X_pow_mul {m : ι → ℕ → ℝ} {e : ι} (h0 : m e 0 = 1)
       ∏ i, m i ((Finsupp.single e j + β) i) = m e j * ∏ i, m i (β i) := fun β hβ ↦ by
     rw [← mul_prod_erase univ (fun i ↦ m i ((Finsupp.single e j + β) i)) (mem_univ e),
       ← mul_prod_erase univ (fun i ↦ m i (β i)) (mem_univ e)]
-    simp only [Finsupp.add_apply, Finsupp.single_eq_same, hV β hβ, add_zero, h0, one_mul]
+    simp only [add_apply, Finsupp.single_eq_same, hV β hβ, add_zero, h0, one_mul]
     congr 1
     refine prod_congr rfl fun i hi ↦ ?_
     rw [Finsupp.single_eq_of_ne (ne_of_mem_erase hi), zero_add]
@@ -349,7 +349,7 @@ theorem isSumSq_indepExpect_sq {μ : ι → ℕ → ℝ} {t : ℕ} (hpos : ∀ i
   rw [← eq_sum_C_coeff_mul_map_monomial (R := ℝ) subset_rfl, algebraMap_eq] at e
   rw [indepExpect_eq_momentExpect, sq, e]
   simp only [monomial_mul_monomial, mul_one, momentExpect_monomial, smul_eq_mul,
-    Finsupp.coe_add, Pi.add_apply]
+    FunLike.coe_add, Pi.add_apply]
   exact isSumSq_kernel (fun a b ↦ prod_congr rfl fun i _ ↦ by rw [add_comm])
     (MomentComparison.sum_prod_moment_nonneg hpos (a := fun β : W.support ↦ ⇑(β : ι →₀ ℕ))
       fun β i ↦ hW β β.property i) _
@@ -366,7 +366,7 @@ theorem momentExpect_prod_sq_nonneg {μ : ι → ℕ → ℝ} {t : ℕ} (hpos : 
   rw [← eq_sum_C_coeff_mul_map_monomial (R := ℝ) subset_rfl] at e
   rw [sq, e]
   simp only [monomial_mul_monomial, mul_one, momentExpect_monomial, smul_eq_mul,
-    Finsupp.coe_add, Pi.add_apply, Algebra.algebraMap_self, RingHom.id_apply]
+    FunLike.coe_add, Pi.add_apply, Algebra.algebraMap_self, RingHom.id_apply]
   exact MomentComparison.sum_prod_moment_nonneg hpos (a := fun β : p.support ↦ ⇑(β : ι →₀ ℕ))
     (fun β i ↦ ((Finsupp.le_degree i _).trans (le_totalDegree β.property)).trans hp) _
 

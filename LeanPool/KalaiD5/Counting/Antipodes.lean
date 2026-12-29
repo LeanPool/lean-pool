@@ -112,7 +112,7 @@ theorem CentralAt.even_natCard_rank (hc : CentralAt 0 P) {k : ℕ} (hk1 : 1 ≤ 
   · refine Subtype.ext (SetLike.coe_injective ?_)
     exact neg_neg (G.1 : Set E)
   · have hG : (G.1 : Set E).Nonempty :=
-      nonempty_iff_ne_empty.2 fun h0 ↦ by
+      ne_empty_iff_nonempty.1 fun h0 ↦ by
         have := (Face.rank_eq_zero_iff G.1).2 h0
         omega
     refine hc.neg_ne_self G.1.isFaceOf hG (fun hGP ↦ ?_) (congrArg (fun K ↦ (K.1 : Set E)) h)
@@ -134,7 +134,7 @@ private theorem faceCount_eq_sum_natCard_rank_five (hX : PolytopeSet P)
       (Finset.univ.filter fun K : Face P ↦ K.rank = k).card := fun k ↦ by
     rw [Nat.card_eq_fintype_card, Fintype.card_subtype]
   have hne : ∀ K : Face P, (K : Set E).Nonempty ↔ K.rank ≠ 0 := fun K ↦ by
-    rw [Ne, Face.rank_eq_zero_iff, ← Ne, nonempty_iff_ne_empty]
+    rw [Ne, Face.rank_eq_zero_iff, ← Ne, ← ne_empty_iff_nonempty]
   have h1 : faceCount P = (Finset.univ.filter fun K : Face P ↦ K.rank ≠ 0).card := by
     rw [faceCount, Nat.card_eq_fintype_card, Fintype.card_subtype]
     simp only [hne]
@@ -161,7 +161,7 @@ theorem PolytopeSet.faceCount_eq_of_finrank_eq_five (hX : PolytopeSet P)
     (faceCount P : ℤ) = 2 * (Nat.card {K : Face P // K.rank = 1} +
       Nat.card {K : Face P // K.rank = 3} + Nat.card {K : Face P // K.rank = 5}) - 1 := by
   have hne : P.Nonempty :=
-    nonempty_iff_ne_empty.2 fun h0 ↦ by
+    ne_empty_iff_nonempty.1 fun h0 ↦ by
       rw [h0, vectorSpan_empty, finrank_bot] at h; exact absurd h (by norm_num)
   have h6 : Nat.card {K : Face P // K.rank = 6} = 1 := natCard_rank_eq_finrank_add_one hX hne h
   have hE := hX.euler_five h

@@ -111,8 +111,8 @@ lemma int_ν (hL : MeasurableSet L) {F : Fin m × Fin e → ℝ → ℝ≥0∞}
     rw [ν, lintegral_prod _ m2.aemeasurable]
     refine lintegral_congr fun ℓ => ?_
     rw [lintegral_count, tsum_fintype]
-  have h1 := (MeasurableEmbedding.subtype_coe hL).lintegral_map (μ := (lm X).comap (↑)) G
-  rw [(MeasurableEmbedding.subtype_coe hL).map_comap, Subtype.range_coe] at h1
+  have h1 := (MeasurableEmbedding.subtypeVal hL).lintegral_map (μ := (lm X).comap (↑)) G
+  rw [(MeasurableEmbedding.subtypeVal hL).map_comap, Subtype.range_coe] at h1
   have h2 : L.indicator G = G :=
     by
     refine indicator_eq_self.2 fun ℓ hℓ => ?_

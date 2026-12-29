@@ -147,7 +147,7 @@ theorem brownian_exponential_blocks
   obtain ⟨F, _, hmp, hgood⟩ := brownian_on_full_event hB S hS hfull
   have hc : ∀ ω : S, Continuous (fun u => B u ω) := fun ω => hsub ω.2
   have hb := brownian_exponential_blocks_continuous hgood hc V hV hmass d α
-  exact (hmp.lintegral_comp_emb (MeasurableEmbedding.subtype_coe hS)
+  exact (hmp.lintegral_comp_emb (MeasurableEmbedding.subtypeVal hS)
     (fun ω => potentialOccupationExponential α V (fun u => d + B u ω 0))).symm.trans_le hb
 
 end PathLaws.OccupationExponential

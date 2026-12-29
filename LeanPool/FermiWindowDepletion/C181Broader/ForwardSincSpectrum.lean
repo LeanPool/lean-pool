@@ -364,7 +364,7 @@ private theorem forwardCharacter_eq_mFourier {d : ℕ} (h : ℝ) (k : Fin d → 
     forwardCharacter (forwardCycleMode h k) x =
       UnitAddTorus.mFourier k (fun i => ((h * x.ofLp i : ℝ) : UnitAddCircle)) := by
   unfold forwardCharacter
-  simp only [UnitAddTorus.mFourier, ContinuousMap.coe_mk, fourier_coe_apply,
+  simp only [UnitAddTorus.mFourier, ContinuousMap.coe_mk, AddCircle.fourier_coe_apply,
     PiLp.inner_apply, Real.inner_apply, forwardCycleMode, ← Complex.exp_sum]
   congr 1
   push_cast
@@ -1209,7 +1209,7 @@ theorem forwardPrintedWindow_geometry {d : ℕ} {L : ℝ} (hL : 0 < L) (δ : ℝ
     have hTop : δ * L / 64 < (m : ℝ) + 1 := Nat.lt_floor_add_one _
     have hEx : ((4 : ℝ) ^ (2 * m))⁻¹ ≤ Real.exp (-Real.log 4 * (δ * L / 64)) := by
       have hpow : Real.exp (((2 * m : ℕ) : ℝ) * Real.log 4) = (4 : ℝ) ^ (2 * m) := by
-        rw [Real.exp_nat_mul, Real.exp_log (by norm_num : 0 < (4 : ℝ))]
+        rw [Real.exp_natCast_mul, Real.exp_log (by norm_num : 0 < (4 : ℝ))]
       rw [← hpow, ← Real.exp_neg]
       apply Real.exp_le_exp.mpr
       have hlog : 0 ≤ Real.log 4 := (Real.log_pos (by norm_num)).le

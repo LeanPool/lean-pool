@@ -140,7 +140,7 @@ private theorem carrier_map_eq {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n →
     cases P
     · exact Ω.isOpen.measurableSet
     · exact isClosed_closure.measurableSet
-  refine ⟨MeasurableEmbedding.subtype_coe hm, (map_comap_subtype_coe hm _).trans ?_⟩
+  refine ⟨MeasurableEmbedding.subtypeVal hm, (map_comap_subtypeVal hm _).trans ?_⟩
   cases P with
   | dirichlet => rfl
   | neumann =>
@@ -414,14 +414,11 @@ private theorem component_convergence {n : ℕ} {Ω : TopologicalSpace.Opens (Fi
 approximations. The subcritical Sobolev distance of their limits satisfies the stated bound
 for every positive separation error, so the limits agree almost everywhere. -/
 theorem pureprop.step2 {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
-    (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
-    (hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
+    (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) (hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
     (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ)))
     (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < n) (ν : ℝ) (hν : 0 < ν) :
-    ∃ c : (s : ℝ) → 1 ≤ s → s < sStar n p hp hpn → ℝ,
-      (∀ s hs hss, 0 < c s hs hss) ∧
-      ∀ (P : Problem) (lam : SignedMeasure ↥(P.carrier Ω)),
-        (P = .neumann → lam Set.univ = 0) →
+    ∃ c : (s : ℝ) → 1 ≤ s → s < sStar n p hp hpn → ℝ, (∀ s hs hss, 0 < c s hs hss) ∧
+      ∀ (P : Problem) (lam : SignedMeasure ↥(P.carrier Ω)), (P = .neumann → lam Set.univ = 0) →
         let IsApprox (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
             (g : PrescribedTrace P Ω hΩb hΩL p)
             (μs : ℕ → SignedMeasure ↥(P.carrier Ω)) (U : ℕ → SobolevSpace Ω p) : Prop :=
@@ -433,11 +430,9 @@ theorem pureprop.step2 {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
             IsStrictEnergyApproximationNeumann Ω hΩb hΩL p b lam 0 μs 0 U
         let Converges (U : ℕ → SobolevSpace Ω p) (u : (Fin n → ℝ) → ℝ)
             (G : (Fin n → ℝ) → (Fin n → ℝ)) : Prop :=
-          ∀ (s : ℝ) (hs : 1 ≤ s), s < sStar n p hp hpn →
-            MemSobolev Ω s hs u G ∧
+          ∀ (s : ℝ) (hs : 1 ≤ s), s < sStar n p hp hpn → MemSobolev Ω s hs u G ∧
             Tendsto (fun j => distW[m[Ω], ENNReal.ofReal s](jet[U j], (u, E[G]))) atTop (𝓝 0)
-        let Compare (ε : ℝ) : Prop :=
-          ∃ (K : Fin 4 → Set ↥(P.carrier Ω)) (d : ↥(P.carrier Ω) → ℝ)
+        let Compare (ε : ℝ) : Prop := ∃ (K : Fin 4 → Set ↥(P.carrier Ω)) (d : ↥(P.carrier Ω) → ℝ)
             (lamHat : Fin 4 → FiniteMeasure ↥(P.carrier Ω))
             (hsep : IsSeparatedMeasure p hp P Ω hΩb K lamHat),
             let lamD := lam.toJordanDecomposition.posPart.withDensityᵥ d -
@@ -446,28 +441,23 @@ theorem pureprop.step2 {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
             SignedMeasure.totalVariation (lam - lamD) Set.univ ≤ ENNReal.ofReal (2 * ε) ∧
             (P = .neumann → lamD Set.univ = 0) ∧
             separatedCombination P Ω lamHat = lamD ∧
-            ∀ (Λ : ℝ), ν < Λ →
-              ∀ (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)),
+            ∀ (Λ : ℝ), ν < Λ → ∀ (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)),
                 SatisfiesCenteredStructure Ω p hp hpn ν Λ b →
                 ∀ hb : IsCenteredFieldWithRecessionRate Ω p hp hpn b,
                   ∀ (g : PrescribedTrace P Ω hΩb hΩL p)
                     (μs : Fin 2 → ℕ → SignedMeasure ↥(P.carrier Ω))
-                    (U : Fin 2 → ℕ → SobolevSpace Ω p),
-                    (∀ i, IsApprox b g (μs i) (U i)) →
+                    (U : Fin 2 → ℕ → SobolevSpace Ω p), (∀ i, IsApprox b g (μs i) (U i)) →
                     ∃ fHat : Fin 2 → ℕ → (Fin n → ℝ) → ℝ,
                       (∀ i, IsAdaptedSequence p hp hpn P Ω hΩb b hb K lamHat hsep (fHat i)) ∧
-                      ∀ (u : Fin 2 → (Fin n → ℝ) → ℝ)
-                        (G : Fin 2 → (Fin n → ℝ) → (Fin n → ℝ)),
+                      ∀ (u : Fin 2 → (Fin n → ℝ) → ℝ) (G : Fin 2 → (Fin n → ℝ) → (Fin n → ℝ)),
                         (∀ i, Converges (U i) (u i) (G i)) →
                         ∀ s hs hss, distW[m[Ω], ENNReal.ofReal s]((u 0, E[G 0]), (u 1, E[G 1])) ≤
                           ENNReal.ofReal (2 * c s hs hss * (2 * ε) ^ (1 / (p - 1)))
         (∀ ε : ℝ, 0 < ε → Compare ε) ∧
-        ∀ (Λ : ℝ), ν < Λ →
-          ∀ (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)),
+        ∀ (Λ : ℝ), ν < Λ → ∀ (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)),
             SatisfiesCenteredStructure Ω p hp hpn ν Λ b →
             IsCenteredFieldWithRecessionRate Ω p hp hpn b →
-            ∀ (g : PrescribedTrace P Ω hΩb hΩL p)
-              (μs : Fin 2 → ℕ → SignedMeasure ↥(P.carrier Ω))
+            ∀ (g : PrescribedTrace P Ω hΩb hΩL p) (μs : Fin 2 → ℕ → SignedMeasure ↥(P.carrier Ω))
               (U : Fin 2 → ℕ → SobolevSpace Ω p), (∀ i, IsApprox b g (μs i) (U i)) →
               ∀ (u : Fin 2 → (Fin n → ℝ) → ℝ) (G : Fin 2 → (Fin n → ℝ) → (Fin n → ℝ)),
                 (∀ i, Converges (U i) (u i) (G i)) → u 0 =ᵐ[m[Ω]] u 1 := by
@@ -504,11 +494,9 @@ theorem pureprop.step2 {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     have hf (i : Fin 2) (j : ℕ) : MemLp (f i j) ⊤ m[Ω] := by
       obtain ⟨C, hC⟩ := (hfs i j).1.continuous.bounded_above_of_compact_support (hfs i j).2.1
       exact MemLp.of_bound (hfs i j).1.continuous.aestronglyMeasurable C (ae_of_all _ hC)
-    have hfsupp (i : Fin 2) (j : ℕ) :
-        ∃ C : Set (Fin n → ℝ), IsCompact C ∧ C ⊆ Ω ∧
-          ∀ᵐ x ∂m[Ω], x ∉ C → f i j x = 0 :=
-      ⟨tsupport (f i j), (hfs i j).2.1, (hfs i j).2.2,
-        ae_of_all _ fun _ hx => image_eq_zero_of_notMem_tsupport hx⟩
+    have hfsupp (i : Fin 2) (j : ℕ) : ∃ C : Set (Fin n → ℝ), IsCompact C ∧ C ⊆ Ω ∧ ∀ᵐ x ∂m[Ω], x ∉
+      C → f i j x = 0 := ⟨tsupport (f i j), (hfs i j).2.1, (hfs i j).2.2, ae_of_all _ fun _ hx =>
+      image_eq_zero_of_notMem_tsupport hx⟩
     choose fHat hfHat hfHatsupp hretain_a hretain_b hretain_c using fun i =>
       hretain (f i) (hf i) (hfsupp i) (hfmean i) (hfstrict i)
     have hAdapt (i : Fin 2) : IsAdaptedSequence p hp hpn P Ω hΩb b hb K lamHat hsep (fHat i) :=
@@ -560,8 +548,7 @@ theorem pureprop.step2 {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
         Tendsto (fun j => distW[m[Ω], t](jet[Ubar i j], (u i, E[G i]))) atTop (𝓝 0) :=
       wdist_tendsto_transfer ht _ _ _ (tendsto_wdist_of_tendsto_norm hΩb hs hsp (hbar_norm i))
         (hconv i s hs hss).2
-    have hbd (i : Fin 2) (j : ℕ) :
-        distW[m[Ω], t](jet[Ubar i j], jet[UHat i j]) ≤
+    have hbd (i : Fin 2) (j : ℕ) : distW[m[Ω], t](jet[Ubar i j], jet[UHat i j]) ≤
           ENNReal.ofReal (c s hs hss * (eLpNorm (f i j - fHat i j) 1 m[Ω]).toReal ^ (1 / (p -
               1))) := by
       have hmatch : match P with

@@ -755,10 +755,10 @@ private def CuspRetraction.closedTubePreimageHomeomorph_mo1973_10381
   continuous_toFun := by
     apply Continuous.subtype_mk
     apply Continuous.subtype_mk
-    exact continuous_subtype_val
+    exact continuous_subtypeVal
   continuous_invFun := by
     apply Continuous.subtype_mk
-    exact continuous_subtype_val.comp continuous_subtype_val
+    exact continuous_subtypeVal.comp continuous_subtypeVal
 
 private theorem
     CuspRetraction.closedQuotientMap_isOpenQuotientMap (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ)
@@ -849,10 +849,10 @@ private def CuspCentralHomology.openTubePreimageHomeomorph_mo1973_10400
   continuous_toFun := by
     apply Continuous.subtype_mk
     apply Continuous.subtype_mk
-    exact continuous_subtype_val
+    exact continuous_subtypeVal
   continuous_invFun := by
     apply Continuous.subtype_mk
-    exact continuous_subtype_val.comp continuous_subtype_val
+    exact continuous_subtypeVal.comp continuous_subtypeVal
 
 private theorem
     CuspCentralHomology.openQuotientMap_isOpenQuotientMap (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ)
@@ -1011,9 +1011,9 @@ private theorem
     exact le_antisymm (by simpa only [hi] using minimum_le r i) (minimum_nonneg r)
 
 private theorem CuspPositiveRetraction.minimum_continuous : Continuous minimum :=
-  ((continuous_apply 0).comp continuous_subtype_val).min
-    (((continuous_apply 1).comp continuous_subtype_val).min
-      ((continuous_apply 2).comp continuous_subtype_val))
+  ((continuous_apply 0).comp continuous_subtypeVal).min
+    (((continuous_apply 1).comp continuous_subtypeVal).min
+      ((continuous_apply 2).comp continuous_subtypeVal))
 
 private def CuspPositiveRetraction.shrink (s : unitInterval) (r : Orthant) : Orthant :=
   ⟨fun i => r.1 i - (s : ℝ) * minimum r, fun i =>
@@ -1030,8 +1030,8 @@ private theorem CuspPositiveRetraction.shrink_continuous :
   apply continuous_pi
   intro i
   exact
-    ((continuous_apply i).comp (continuous_subtype_val.comp continuous_snd)).sub
-      ((continuous_subtype_val.comp continuous_fst).mul (minimum_continuous.comp continuous_snd))
+    ((continuous_apply i).comp (continuous_subtypeVal.comp continuous_snd)).sub
+      ((continuous_subtypeVal.comp continuous_fst).mul (minimum_continuous.comp continuous_snd))
 
 @[simp]
 private theorem CuspPositiveRetraction.shrink_zero (r : Orthant) : shrink 0 r = r := by
@@ -1149,7 +1149,7 @@ private theorem CuspPositiveRetraction.localShrink_continuous (r₀ : Orthant) (
   have hp : Continuous (fun p : unitInterval × Orthant => p.1 * cutoffParameter r₀ R p.2) := by
     apply Continuous.subtype_mk
     exact
-      (continuous_subtype_val.comp continuous_fst).mul
+      (continuous_subtypeVal.comp continuous_fst).mul
         ((cutoff_continuous r₀ R).comp continuous_snd)
   exact shrink_continuous.comp (hp.prodMk continuous_snd)
 
@@ -1257,11 +1257,11 @@ private theorem CuspPositiveRetraction.Supported.extend_continuousOn_target {S X
   let g : (Prod.snd ⁻¹' e.target : Set (S × Y)) → S × e.source := fun p =>
     (p.1.1, e.toHomeomorphSourceTarget.symm ⟨p.1.2, p.2⟩)
   have hg : Continuous g :=
-    (continuous_fst.comp continuous_subtype_val).prodMk
+    (continuous_fst.comp continuous_subtypeVal).prodMk
       (e.toHomeomorphSourceTarget.symm.continuous.comp
-        ((continuous_snd.comp continuous_subtype_val).subtype_mk _))
+        ((continuous_snd.comp continuous_subtypeVal).subtype_mk _))
   have hc :=
-    continuous_subtype_val.comp
+    continuous_subtypeVal.comp
       (e.toHomeomorphSourceTarget.continuous.comp (H.continuous.comp hg))
   apply hc.congr
   intro p
@@ -1299,7 +1299,7 @@ private noncomputable def CuspPositiveRetraction.Supported.embeddingLocalMap_mo1
   toFun p := ⟨H (p.1, p.2.1), Set.mem_univ _⟩
   continuous_toFun :=
     (H.continuous.comp
-          (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))).subtype_mk
+          (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))).subtype_mk
       _
 
 private noncomputable def CuspPositiveRetraction.Supported.embeddingExtend {S X Y : Type*}
@@ -1518,11 +1518,11 @@ private theorem CuspPositiveRetraction.exists_localCollapse_of_orthant_chart {X 
     exact
       e.isOpenEmbedding_restrict.comp
         (Topology.IsOpenEmbedding.inclusion hball
-          (Metric.isOpen_ball.preimage continuous_subtype_val))
+          (Metric.isOpen_ball.preimage continuous_subtypeVal))
   let H : C(unitInterval × U, U) :=
     ⟨fun p => ⟨localShrink r₀ R p.1 p.2.1, localShrink_map_ball hzero hR p.1 p.2.2⟩,
       ((localShrink_continuous r₀ R).comp
-            (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))).subtype_mk
+            (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))).subtype_mk
         _⟩
   let K : Set U := Subtype.val ⁻¹' Metric.closedBall r₀ (R / 3)
   have hK : IsCompact K := by
@@ -1551,7 +1551,7 @@ private theorem CuspPositiveRetraction.exists_localCollapse_of_orthant_chart {X 
     rw [hheight (H (s, r)).1 (hball (H (s, r)).2), hheight r.1 (hball r.2)]
     exact localShrink_height_le r₀ R s r.1
   let L : Set U := Subtype.val ⁻¹' Metric.ball r₀ (R / 4)
-  have hL : IsOpen L := Metric.isOpen_ball.preimage continuous_subtype_val
+  have hL : IsOpen L := Metric.isOpen_ball.preimage continuous_subtypeVal
   let A : CuspRetraction.Patching.LocalCollapse f :=
     { homotopy := Supported.embeddingMap ep hep H K hK hfix
       map_zero := Supported.embeddingExtend_id ep hep H 0 hH0
@@ -1672,7 +1672,7 @@ private def CuspPositiveRetraction.Covering.liftSublevel {E B : Type*} [Topologi
       (lift_height_le hq H hzero f hsize p.1 p.2.1).trans p.2.2⟩
   continuous_toFun :=
     ((CuspPositiveRetraction.Covering.lift hq H hzero).continuous.comp
-          (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))).subtype_mk
+          (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))).subtype_mk
       _
 
 private def CuspPositive.positiveTwist (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (_t : ℂ) :
@@ -1826,7 +1826,7 @@ private abbrev CuspPositive.PositiveTube (ε : ℝ) :=
   positiveTubeSet ε
 
 private theorem CuspPositive.positiveTubeSet_isClosed (ε : ℝ) : IsClosed (positiveTubeSet ε) :=
-  ToricSpace.positivePart_isClosed.preimage continuous_subtype_val
+  ToricSpace.positivePart_isClosed.preimage continuous_subtypeVal
 
 private instance CuspPositive.positiveTube_locallyCompactSpace (ε : ℝ) :
     LocallyCompactSpace (PositiveTube ε) :=
@@ -1856,9 +1856,9 @@ private def CuspPositive.positiveTubeHomeomorph (ε : ℝ) :
   left_inv _ := rfl
   right_inv _ := rfl
   continuous_toFun :=
-    ((continuous_subtype_val.comp continuous_subtype_val).subtype_mk _).subtype_mk _
+    ((continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _).subtype_mk _
   continuous_invFun :=
-    ((continuous_subtype_val.comp continuous_subtype_val).subtype_mk _).subtype_mk _
+    ((continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _).subtype_mk _
 
 private def
     CuspPositive.positiveTubeTranslate (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ) (v : Fin 2 → ℤ)
@@ -1900,7 +1900,7 @@ private theorem CuspPositive.positiveAction_continuous (C₀ : Matrix (Fin 2) (F
   exact
     ((ToricSpace.tubeTranslate_holomorphic (positiveTwist C₀) (CuspQuotient.disc ε) g.toAdd
               (fun i j => (positiveTwist_holomorphic C₀ i j).contDiffOn)).continuous.comp
-          continuous_subtype_val).subtype_mk
+          continuous_subtypeVal).subtype_mk
       _
 
 private theorem
@@ -1931,7 +1931,7 @@ private theorem
   intro K L hK hL
   have hf :=
     ProperlyDiscontinuousSMul.finite_disjoint_inter_image (Γ := LatticeGroup)
-      (hK.image continuous_subtype_val) (hL.image continuous_subtype_val)
+      (hK.image continuous_subtypeVal) (hL.image continuous_subtypeVal)
   apply hf.subset
   rintro g ⟨z, ⟨y, hy, rfl⟩, hz⟩
   refine ⟨(g • y).1, ⟨y.1, ⟨y, hy, rfl⟩, rfl⟩, ?_⟩
@@ -1992,7 +1992,7 @@ private def CuspPositive.quotientInclusion (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (
 private theorem CuspPositive.quotientInclusion_continuous (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ) :
     Continuous (quotientInclusion C₀ ε) :=
   ((CuspQuotient.quotientMap_continuous (positiveTwist C₀) ε).comp
-        continuous_subtype_val).quotient_lift
+        continuous_subtypeVal).quotient_lift
     _
 
 private def
@@ -2105,12 +2105,12 @@ private def CuspPositive.orthantComplexHomeomorph :
     apply Continuous.subtype_mk
     exact
       continuous_pi fun i =>
-        Complex.continuous_ofReal.comp ((continuous_apply i).comp continuous_subtype_val)
+        Complex.continuous_ofReal.comp ((continuous_apply i).comp continuous_subtypeVal)
   continuous_invFun := by
     apply Continuous.subtype_mk
     exact
       continuous_pi fun i =>
-        Complex.continuous_re.comp ((continuous_apply i).comp continuous_subtype_val)
+        Complex.continuous_re.comp ((continuous_apply i).comp continuous_subtypeVal)
 
 private theorem CuspPositive.inclusion_preimage_positivePart (s : ToricFan.Triangle) :
     ToricSpace.inclusion s ⁻¹' ToricSpace.positivePart =
@@ -2195,7 +2195,7 @@ private theorem CuspPositive.positiveInclusion_jointly_surjective (x : ToricSpac
 private def
     CuspPositive.positiveOpenTube (ε : ℝ) : TopologicalSpace.Opens ToricSpace.PositivePart :=
   ⟨{x | ‖ToricSpace.time (x : ToricSpace.Space)‖ < ε},
-    isOpen_lt (ToricSpace.time_holomorphic.continuous.comp continuous_subtype_val).norm
+    isOpen_lt (ToricSpace.time_holomorphic.continuous.comp continuous_subtypeVal).norm
       continuous_const⟩
 
 private def
@@ -2460,10 +2460,10 @@ private def CuspPositiveRetraction.closedPositiveSublevelHomeomorph (C₀ : Matr
       right_inv := fun _ => rfl
       continuous_toFun :=
         Continuous.subtype_mk
-          (((continuous_subtype_val.comp continuous_subtype_val).subtype_mk _).subtype_mk _) _
+          (((continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _).subtype_mk _) _
       continuous_invFun :=
-        (((continuous_subtype_val.comp continuous_subtype_val).comp
-                  continuous_subtype_val).subtype_mk
+        (((continuous_subtypeVal.comp continuous_subtypeVal).comp
+                  continuous_subtypeVal).subtype_mk
               _).subtype_mk
           _ }
 
@@ -2821,7 +2821,7 @@ private def
     CuspRetraction.centralIntoClosedTube (η : ℝ) (hη : 0 ≤ η) : C(CentralFibre, ClosedTube η)
     where
   toFun x := ⟨x, by rw [x.2, norm_zero]; exact hη⟩
-  continuous_toFun := continuous_subtype_val.subtype_mk _
+  continuous_toFun := continuous_subtypeVal.subtype_mk _
 
 private theorem CuspPositive.closedTranslate_closedPolarMap (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (η : ℝ)
     (v : Fin 2 → ℤ) (u : ToricSpace.CompactTorus) (q : ToricSpace.ClosedPositiveTube η) :
@@ -3292,7 +3292,7 @@ private def CuspRetraction.quotientCentralIntoClosed (C : ℂ → Matrix (Fin 2)
     (hη : 0 ≤ η) : C(QuotientCentralFibre C ε, ClosedQuotient C ε η)
     where
   toFun q := ⟨q, by rw [q.2, norm_zero]; exact hη⟩
-  continuous_toFun := continuous_subtype_val.subtype_mk _
+  continuous_toFun := continuous_subtypeVal.subtype_mk _
 
 private noncomputable def CuspRetraction.closedHomotopyDescentRetraction
     (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) {ε η : ℝ} (hηε : η < ε)
@@ -3307,7 +3307,7 @@ private noncomputable def CuspRetraction.closedHomotopyDescentRetraction
   toFun
     q := ⟨closedHomotopyDescent C hηε H 1 q, closedHomotopyDescent_one_central C hηε H hH hone q⟩
   continuous_toFun :=
-    (continuous_subtype_val.comp
+    (continuous_subtypeVal.comp
           ((closedHomotopyDescent_continuous C hηε H hH hC).comp
             (continuous_const.prodMk continuous_id))).subtype_mk
       _
@@ -3450,13 +3450,13 @@ private def CuspCentralHomology.centralIntoOpen (C : ℂ → Matrix (Fin 2) (Fin
       exact hδ⟩
   continuous_toFun := by
     apply Continuous.subtype_mk
-    exact continuous_subtype_val
+    exact continuous_subtypeVal
 
 private def CuspCentralHomology.openIntoClosed (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (r δ η : ℝ)
     (hδη : δ ≤ η) : C(OpenQuotient C r δ, CuspRetraction.ClosedQuotient C r η)
     where
   toFun q := ⟨q, q.2.le.trans hδη⟩
-  continuous_toFun := continuous_subtype_val.subtype_mk _
+  continuous_toFun := continuous_subtypeVal.subtype_mk _
 
 private def
     CuspCentralHomology.restrictClosedRetraction (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (r δ η : ℝ)
@@ -3497,7 +3497,7 @@ private def
   continuous_toFun := by
     apply Continuous.subtype_mk
     exact
-      continuous_subtype_val.comp
+      continuous_subtypeVal.comp
         (H.continuous.comp
           (continuous_fst.prodMk ((openIntoClosed C r δ η hδη).continuous.comp continuous_snd)))
   map_zero_left
@@ -3576,7 +3576,7 @@ private def CuspPositiveRetraction.positiveCentralInclusion (η : ℝ) (hη : 0 
     C(PositiveCentralFibre, ToricSpace.ClosedPositiveTube η)
     where
   toFun q := ⟨q.1, by rw [q.2, norm_zero]; exact hη⟩
-  continuous_toFun := continuous_subtype_val.subtype_mk _
+  continuous_toFun := continuous_subtypeVal.subtype_mk _
 
 private theorem CuspCollapse.exists_compactFibreAction_modulus {x : ToricSpace.Space}
     (hx : ToricSpace.time x = 0) :
@@ -3608,7 +3608,7 @@ private theorem CuspCollapse.exists_compactFibreAction_modulus {x : ToricSpace.S
 
 private theorem CuspCollapse.positiveCentral_isClosed :
     IsClosed {q : ToricSpace.PositivePart | ToricSpace.time (q : ToricSpace.Space) = 0} :=
-  isClosed_eq (ToricSpace.time_holomorphic.continuous.comp continuous_subtype_val)
+  isClosed_eq (ToricSpace.time_holomorphic.continuous.comp continuous_subtypeVal)
     continuous_const
 
 private theorem CuspCollapse.positiveCentralVal_isClosedEmbedding :
@@ -3633,7 +3633,7 @@ private theorem CuspCollapse.centralPolarMap_coe
 private theorem CuspCollapse.centralPolarMap_continuous : Continuous centralPolarMap :=
   (ToricSpace.compactFibreAction_continuous.comp
         (continuous_fst.prodMk
-          ((continuous_subtype_val.comp continuous_subtype_val).comp continuous_snd))).subtype_mk
+          ((continuous_subtypeVal.comp continuous_subtypeVal).comp continuous_snd))).subtype_mk
     _
 
 private theorem CuspCollapse.modulus_centralPolarMap
@@ -3671,7 +3671,7 @@ private theorem CuspCollapse.centralPolarMap_isProperMap : IsProperMap centralPo
       ((Subtype.val : CuspRetraction.CentralFibre → ToricSpace.Space) ∘ centralPolarMap) :=
     ToricSpace.compactFibreAction_isProperMap.comp hinc
   exact
-    isProperMap_of_comp_of_inj centralPolarMap_continuous continuous_subtype_val hcomp
+    isProperMap_of_comp_of_inj centralPolarMap_continuous continuous_subtypeVal hcomp
       Subtype.val_injective
 
 private theorem CuspCollapse.centralPolarMap_isClosedMap : IsClosedMap centralPolarMap :=
@@ -3766,7 +3766,7 @@ private theorem CuspCollapse.positiveCentralTranslate_add (C₀ : Matrix (Fin 2)
 private theorem CuspCollapse.positiveCentralTranslate_continuous (C₀ : Matrix (Fin 2) (Fin 2) ℂ)
     (v : Fin 2 → ℤ) : Continuous (positiveCentralTranslate C₀ v) :=
   (((ToricSpace.centralTranslationHomeomorph (CuspPositive.positiveTwist C₀) v).continuous.comp
-            (continuous_subtype_val.comp continuous_subtype_val)).subtype_mk
+            (continuous_subtypeVal.comp continuous_subtypeVal)).subtype_mk
         _).subtype_mk
     _
 
@@ -3847,7 +3847,7 @@ private theorem CuspCollapse.centralProject_eq_comp (C : ℂ → Matrix (Fin 2) 
 private theorem CuspCollapse.centralProject_continuous (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ)
     (hε : 0 < ε) : Continuous (centralProject C ε hε) := by
   apply Continuous.subtype_mk
-  exact (CuspQuotient.quotientMap_continuous C ε).comp (continuous_subtype_val.subtype_mk _)
+  exact (CuspQuotient.quotientMap_continuous C ε).comp (continuous_subtypeVal.subtype_mk _)
 
 private theorem CuspCollapse.centralProject_surjective (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ)
     (hε : 0 < ε) : Function.Surjective (centralProject C ε hε) := by

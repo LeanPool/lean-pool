@@ -93,7 +93,7 @@ theorem facetNormal_ne_zero (hF : PolytopeSet F) (h0 : ∀ x : W, ∃ t : ℝ, 0
     (hd : 1 ≤ finrank ℝ W) {G : Face F} (hG : G.rank = finrank ℝ W) : facetNormal F G ≠ 0 := by
   intro h
   have hne : (G : Set W).Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     intro hemp
     have := (Face.rank_eq_zero_iff G).2 hemp
     omega

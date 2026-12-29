@@ -4236,7 +4236,7 @@ theorem gramQuadraticList_weaklyRegular_iff_saturation
           (gramQuadraticList r n)[k] * p ∈
               gramPriorIdeal r n k.val →
             p ∈ gramPriorIdeal r n k.val := by
-  rw [RingTheory.Sequence.isWeaklyRegular_iff_Fin]
+  rw [RingTheory.Sequence.isWeaklyRegular_iff_fin]
   apply forall_congr'
   intro k
   rw [isSMulRegular_quotient_iff_mem_of_smul_mem]
@@ -4359,11 +4359,11 @@ theorem gramSummandExponent_eq_pivot_iff {r n : ℕ}
       (fun d : Fin ((r + 1) * n) →₀ ℕ =>
         d (variableIndex z.val.1 (gramPivot hn z))) h
     by_cases hz : z.val.2 = z.val.1
-    · simp only [gramSummandExponent, hz, Finsupp.coe_add, Pi.add_apply, ne_eq,
+    · simp only [gramSummandExponent, hz, FunLike.coe_add, Pi.add_apply, ne_eq,
         variableIndex_eq_iff_harmonicLift, Ne.symm hk, and_false, not_false_eq_true,
         Finsupp.single_eq_of_ne, add_zero, gramPivotExponent, Finsupp.single_eq_same, Nat.reduceAdd,
         OfNat.zero_ne_ofNat] at hcoeff
-    · simp only [gramSummandExponent, Finsupp.coe_add, Pi.add_apply, ne_eq,
+    · simp only [gramSummandExponent, FunLike.coe_add, Pi.add_apply, ne_eq,
         variableIndex_eq_iff_harmonicLift, Ne.symm hk, and_false, not_false_eq_true,
         Finsupp.single_eq_of_ne, add_zero, gramPivotExponent, Finsupp.single_eq_same, hz, and_true,
         Finsupp.single_eq_of_ne', zero_ne_one] at hcoeff
@@ -4706,14 +4706,14 @@ theorem finsupp_sup_eq_add_of_disjoint_support
     a ⊔ b = a + b := by
   ext i
   by_cases ha : a i = 0
-  · simp only [Finsupp.sup_apply, ha, zero_le, sup_of_le_right, Finsupp.coe_add, Pi.add_apply,
+  · simp only [Finsupp.sup_apply, ha, zero_le, sup_of_le_right, FunLike.coe_add, Pi.add_apply,
       zero_add]
   · have hb : b i = 0 := by
       by_contra hb
       exact (Finset.disjoint_left.mp h)
         (Finsupp.mem_support_iff.mpr ha)
         (Finsupp.mem_support_iff.mpr hb)
-    simp only [Finsupp.sup_apply, hb, zero_le, sup_of_le_left, Finsupp.coe_add, Pi.add_apply,
+    simp only [Finsupp.sup_apply, hb, zero_le, sup_of_le_left, FunLike.coe_add, Pi.add_apply,
       add_zero]
 
 theorem coprime_sPolynomial_eq
@@ -4954,7 +4954,7 @@ theorem representationDegree_add_le
   unfold representationDegree
   apply Finset.sup_le
   intro i _
-  rw [Finsupp.add_apply, mul_add]
+  rw [add_apply, mul_add]
   exact le_trans m.degree_add_le
     (sup_le_sup (degree_mul_le_representationDegree_all m b g i)
       (degree_mul_le_representationDegree_all m b h i))
@@ -4985,7 +4985,7 @@ theorem representationDegree_sum_lt
   classical
   induction s using Finset.induction_on with
   | empty => simpa only [representationDegree, Finset.sum_empty, Finsupp.support_zero,
-               Finsupp.coe_zero, Pi.zero_apply, mul_zero, MonomialOrder.degree_zero, map_zero,
+               FunLike.coe_zero, Pi.zero_apply, mul_zero, MonomialOrder.degree_zero, map_zero,
                Finset.sup_empty, MonomialOrder.bot_eq_zero] using hd
   | @insert a s ha ih =>
       rw [Finset.sum_insert ha]
@@ -5311,8 +5311,8 @@ theorem representationDegree_strip_top_leading_terms_lt
   have hslice :
       (∑ j ∈ B, Finsupp.single j (m.leadingTerm (g j))) i =
         if i ∈ B then m.leadingTerm (g i) else 0 := by
-    simp only [Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.single_apply, Finset.sum_ite_eq']
-  rw [Finsupp.sub_apply, hslice] at hcoefficient ⊢
+    simp only [FunLike.coe_sum, Finset.sum_apply, Finsupp.single_apply, Finset.sum_ite_eq']
+  rw [sub_apply, hslice] at hcoefficient ⊢
   by_cases hiB : i ∈ B
   · simp only [ite_eq_left hiB] at hcoefficient ⊢
     obtain ⟨hgi, htop⟩ := (hB i).mp hiB
@@ -5728,7 +5728,7 @@ theorem finsupp_le_add_of_disjoint_support
       exact (Finset.disjoint_left.mp hdisjoint)
         (Finsupp.mem_support_iff.mpr ha)
         (Finsupp.mem_support_iff.mpr hb)
-    simpa only [ge_iff_le, Finsupp.coe_add, Pi.add_apply, hb, zero_add] using hle k
+    simpa only [ge_iff_le, FunLike.coe_add, Pi.add_apply, hb, zero_add] using hle k
 
 /-- The leading-degree condition that every nonzero ideal element has degree above some
 generator. -/
@@ -5828,7 +5828,7 @@ theorem isWeaklyRegular_of_leadingGroebner_prefix
     (hgroebner : ∀ k : Fin fs.length,
       IsLeadingGroebnerFamily m (fs.take k.val)) :
     RingTheory.Sequence.IsWeaklyRegular (MvPolynomial σ K) fs := by
-  apply (RingTheory.Sequence.isWeaklyRegular_iff_Fin _ _).mpr
+  apply (RingTheory.Sequence.isWeaklyRegular_iff_fin _ _).mpr
   intro k
   rw [isSMulRegular_quotient_iff_mem_of_smul_mem]
   intro p hp

@@ -98,7 +98,7 @@ theorem canonical_H_raw_fields_fixed_tilt_class_and_mean (μ : Measure ℝ) [IsP
       ∀ᵐ ω ∂P, ∀ x y : Lattice,
         Tendsto (fun n => C (F n) x y ω) atTop (𝓝 (C h x y ω)) := by
     have hPair : Tendsto (fun n => (F n).val) atTop (𝓝 h.val) :=
-      continuous_subtype_val.tendsto h |>.comp hFlim
+      continuous_subtypeVal.tendsto h |>.comp hFlim
     obtain ⟨L, hL, hLf, hLc, hLt, hLlim, _, _, _⟩ :=
       exists_forward_coalescing_monotone_cocycle_limit
         μ hμ hmoment (fun n => C (F n)) (fun n => hGen (F n))

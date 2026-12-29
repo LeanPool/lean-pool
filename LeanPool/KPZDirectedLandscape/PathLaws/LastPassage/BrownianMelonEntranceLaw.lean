@@ -136,7 +136,7 @@ theorem reversed_spaced_survival_mass_ne_zero
       ContinuousMap.const ℝ (reversedSpacedStart ε i)) (t : ℝ))} =ᵐ[P] W ⁻¹' S := by
     filter_upwards [hz] with ω hω
     change (∀ t : ℝ≥0, StrictAnti _) ↔ ∀ t : ℝ≥0, StrictMono _
-    simp only [ContinuousMap.add_apply, ContinuousMap.const_apply, linearDriftPath,
+    simp only [add_apply, ContinuousMap.const_apply, linearDriftPath,
       ContinuousMap.coe_mk, reversedSpacedStart, W, forwardIncrementHalfPath_apply,
       zero_add, hω, sub_zero, x, ξ]
     constructor
@@ -216,7 +216,7 @@ private theorem driftedMelon_prefix_test_bound
       ∀ t : ℝ≥0, StrictMono (fun i => x i + w i t + ξ i * (t : ℝ))}
     let A := ((ProbabilityTheory.cond (brownianRowLaw (n + 1)) S).map
       (fun w i => brownianChamberPath T (x i) (w i) +
-        ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtype_val⟩))
+        ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtypeVal⟩))
     let M := (driftedMelonLaw (fun i : Fin (n + 1) => (i : ℝ)) r).map
       (reversedMelonPrefix T)
     Integrable f (M : Measure _) ∧ Integrable f A ∧
@@ -286,7 +286,7 @@ private theorem driftedMelon_prefix_test_bound
     filter_upwards [hz] with ω hω
     intro i t
     have hzero : ω i.val 0 = 0 := by simpa only [B, Fin.rev_rev] using hω (Fin.rev i)
-    simp only [Z, X, μ, B, Fin.rev_rev, ContinuousMap.add_apply, linearDriftPath,
+    simp only [Z, X, μ, B, Fin.rev_rev, add_apply, linearDriftPath,
       ContinuousMap.coe_mk, ContinuousMap.const_apply, reversedSpacedStart, W,
       forwardIncrementHalfPath_apply, zero_add, hzero, sub_zero, x, ξ]
     ring
@@ -311,7 +311,7 @@ private theorem driftedMelon_prefix_test_bound
     rw [Measure.map_apply hWm hs, cond_apply (hS.preimage hWm), cond_apply hS,
       Measure.map_apply hWm hS, Measure.map_apply hWm (hS.inter hs), Set.preimage_inter]
   let G := (fun w i => brownianChamberPath T (x i) (w i) +
-    ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtype_val⟩) ∘ W
+    ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtypeVal⟩) ∘ W
   have hGm : Measurable G := (measurable_drift_prefix T x ξ).comp hWm
   have hGL : Q.map G = A := by
     rw [show G = _ ∘ W from rfl, ← Measure.map_map (measurable_drift_prefix T x ξ) hWm, hQL]
@@ -354,7 +354,7 @@ private theorem driftedMelon_prefix_test_bound
       simpa only [D, hC] using hwω hsω
     have hnear := reversed_spaced_survival_inversion_bound n v μ hμ
       (fun i => by simp [v, forwardIncrementHalfPath_apply]) hsω hε.le
-      (fun t => by simpa only [hv, Z, ContinuousMap.add_apply, ContinuousMap.const_apply,
+      (fun t => by simpa only [hv, Z, add_apply, ContinuousMap.const_apply,
         add_comm] using hEω t) T
     rw [← hDω, canonicalFutureWordQ_eq_pitman_reverse _
       (fun i => by simp [D, forwardIncrementHalfPath_apply])] at hnear
@@ -456,7 +456,7 @@ private theorem reversedMelonPrefix_eq_entrance {n : ℕ} (T : ℝ≥0) (hT : 0 
       have hM := (ProbabilityMeasure.continuous_map
         (continuous_reversedMelonPrefix (n := n + 1) T)).continuousAt.tendsto.comp
           (tendsto_driftedMelonLaw_zero (fun i : Fin (n + 1) => (i : ℝ)))
-      have htest := (ProbabilityMeasure.continuous_integral_boundedContinuousFunction
+      have htest := (ProbabilityMeasure.continuous_integral
         f).continuousAt.tendsto.comp
         (hM.mono_left (nhdsWithin_le_nhds (s := Set.Ioi (0 : ℝ))))
       apply dist_limit_le_of_eventually_le htest hdoob.2.2
@@ -470,7 +470,7 @@ private theorem reversedMelonPrefix_eq_entrance {n : ℕ} (T : ℝ≥0) (hT : 0 
     -- Then send the real spacing to zero, retaining the closed distance bound.
     have hU : Tendsto U l (𝓝 J) := tendsto_spaced_doob_compact T hT P hP hwindow
     have hIJ : Tendsto (I ∘ U) l (𝓝 (I J)) :=
-      (ProbabilityMeasure.continuous_integral_boundedContinuousFunction f).continuousAt.tendsto.comp
+      (ProbabilityMeasure.continuous_integral f).continuousAt.tendsto.comp
         hU
     have hzero : Tendsto (fun ε : {ε : ℝ // 0 < ε} => C * ε.1) l (𝓝 (C * 0)) :=
       (hval.mono_right nhdsWithin_le_nhds).const_mul C

@@ -64,7 +64,7 @@ theorem faceCount_pyrModel_prism {h : ℕ} (hh : h ≤ 2) :
   have e : faceCount (pyrModel h (simplexModel (3 - h) ×ˢ simplexModel 1)) =
       Nat.card {K : Face (pyrModel h (simplexModel (3 - h) ×ˢ simplexModel 1)) // K.rank ≠ 0} :=
     Nat.card_congr (Equiv.subtypeEquivRight fun K ↦ by
-      rw [Ne, Face.rank_eq_zero_iff, ← Ne, nonempty_iff_ne_empty])
+      rw [Ne, Face.rank_eq_zero_iff, ← Ne, ← ne_empty_iff_nonempty])
   rw [e, natCard_face_pyrModel_prism_eq (3 - h) h (fun k ↦ k ≠ 0)]
   interval_cases h <;> decide
 

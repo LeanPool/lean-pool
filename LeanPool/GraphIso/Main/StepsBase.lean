@@ -175,7 +175,7 @@ theorem sb_half_of_fix {n N : ℕ} {gs : GensData} {w : WinData} {L : LabelData}
   have hW : Invariant ↥(GensData.denote N gs) (winFinset N w) := by
     intro g u hu
     rw [mem_winFinset] at hu ⊢
-    exact hinv g.1 g.2 u hu
+    exact hinv g.val g.property u hu
   have hT : Transitive ↥(GensData.denote N gs) (winFinset N w) := by
     intro u hu v hv
     rw [mem_winFinset] at hu hv
@@ -620,7 +620,7 @@ theorem RunsWithin.kerRedProg (hO : MeetsContractOn DV kerRedOps X.O)
   have hKblk : GensData.denote N ks ≤ blockKernel (GensData.denote N gs) os := by
     intro g hg
     refine ⟨hKs hg, fun o ho u hu => ?_⟩
-    exact ((hos.2 o ho).2 u.val hu (g u).val).2 ⟨u.2, (g u).2, g, hg, rfl⟩
+    exact ((hos.2 o ho).2 u.val hu (g u).val).2 ⟨u.isLt, (g u).isLt, g, hg, rfl⟩
   have hbs : IsBlockList w os := ⟨hos.1, fun o ho => (hos.2 o ho).1⟩
   obtain ⟨ans, hrun, hok, -, hgen⟩ := RunsWithin.blockProg (X := X) (body := body)
     (xy := xy) (w := w) (σd := σd) (n := N) (gs := gs) (ks := ks) (d := d) (e := e) (bs := os)

@@ -846,7 +846,7 @@ open MvPolynomial
 
 theorem tabWeight_apply {μ : YoungDiagram} {d : ℕ} (T : ssytBounded μ d) (j : Fin d) :
     tabWeight T j = T.labelCount j := by
-  rw [tabWeight, Finsupp.finsetSum_apply, ssytBounded.labelCount]
+  rw [tabWeight, _root_.sum_apply, ssytBounded.labelCount]
   simp only [Finsupp.single_apply]
   rw [sum_boole]
   simp
@@ -990,7 +990,7 @@ theorem rank_youngWeightMat_one (p : Nat.Partition n) :
       tensorAction (youngIdempotent p) f f = spechtChar p 1 / (n.factorial : ℂ) := by
     intro f hf
     rw [tensorAction_apply, sum_eq_single 1]
-    · rw [youngIdempotent, coeff_smul, Finsupp.smul_apply, smul_eq_mul,
+    · rw [youngIdempotent, coeff_smul, _root_.smul_apply, smul_eq_mul,
         youngSymmetrizer_coeff_one']
       simp
     · intro π _ hπ

@@ -148,7 +148,7 @@ private theorem PeriodFamily.Boundary.clockwisePeriodicLift_unit (b : Bool) (t :
   exact
     congr_fun
       (SpecialPeriods.triangleRegularProject_covering.isCoveringMap.eq_of_comp_eq
-        ((clockwisePeriodicLift b).continuous.comp continuous_subtype_val)
+        ((clockwisePeriodicLift b).continuous.comp continuous_subtypeVal)
         (clockwiseFinalLift b).continuous he 0
         ((clockwisePeriodicLift_zero b).trans (clockwiseFinalLift_zero b).symm))
       t
@@ -507,7 +507,7 @@ private def PeriodFamily.Boundary.nativeGaugeCylinder (j : Elliptic.Kind) (τ : 
   ⟨fun p =>
     (Elliptic.LogGauge.gaugeMap (SpecialPeriods.EllipticFilling.specialLocalData j).periods
           j.twist (nativeGaugeFamilyStar j τ p)).val.2,
-    (continuous_snd.comp continuous_subtype_val).comp
+    (continuous_snd.comp continuous_subtypeVal).comp
       ((Elliptic.LogGauge.gaugeMap_continuous
             (SpecialPeriods.EllipticFilling.specialLocalData j).periods j.twist).comp
         (nativeGaugeFamilyStar j τ).continuous)⟩
@@ -3104,8 +3104,8 @@ private theorem PeriodFamily.CapKernelShear.inducedH1_add_of_zero_mo1973_27447 {
   let pg : Path (0 : G) 0 := (p.map g.continuous).cast hg.symm hg.symm
   have h :
     p.map (f + g).continuous =
-      (pf.add pg).cast (by simp only [ContinuousMap.add_apply, hf, hg])
-        (by simp only [ContinuousMap.add_apply, hf, hg]) := by
+      (pf.add pg).cast (by simp only [add_apply, hf, hg])
+        (by simp only [add_apply, hf, hg]) := by
     ext t
     rfl
   simp only [LinearMap.add_apply, FirstHurewicz.inducedHomology_loopHomologyClass]
@@ -3119,7 +3119,7 @@ private theorem PeriodFamily.CapKernelShear.inducedH1_sub_of_zero_mo1973_27448 {
       FirstHurewicz.inducedHomology f - FirstHurewicz.inducedHomology g := by
   have h :=
     inducedH1_add_of_zero_mo1973_27447 (f - g) g b
-      (by simp only [ContinuousMap.sub_apply, hf, hg, sub_self]) hg
+      (by simp only [sub_apply, hf, hg, sub_self]) hg
   rw [sub_add_cancel] at h
   exact (eq_sub_iff_add_eq).mpr h.symm
 

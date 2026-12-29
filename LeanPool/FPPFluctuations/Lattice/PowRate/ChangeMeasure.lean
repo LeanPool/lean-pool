@@ -102,7 +102,7 @@ theorem powRate_undo_min_thinning (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       exact hcmp)
   rw [← Real.exp_sub] at hsqrt
   have hsq := pow_le_pow_left₀ (Real.exp_nonneg _) hsqrt 2
-  rw [Real.sq_sqrt measureReal_nonneg, ← Real.exp_nat_mul] at hsq
+  rw [Real.sq_sqrt measureReal_nonneg, ← Real.exp_natCast_mul] at hsq
   have he : (2 : ℝ) * (-B - V / 2) = -(2 * B + V) := by ring
   norm_num only [Nat.cast_ofNat] at hsq
   rw [he] at hsq

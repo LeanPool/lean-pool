@@ -46,12 +46,12 @@ theorem brownianChamberEntranceHistoryLaw_ambient_one (n : ℕ) (t : ℕ → ℝ
   have hc : Measurable (fun y : BrownianChamber n => fun _ : Fin 1 => y) :=
     Measurable.of_eval (fun _ => measurable_id)
   have ha : Measurable (fun Y : Fin 1 → BrownianChamber n => fun j => (Y j).1) :=
-    Measurable.of_eval (fun j => measurable_subtype_coe.comp (measurable_pi_apply j))
+    Measurable.of_eval (fun j => measurable_subtypeVal.comp (measurable_pi_apply j))
   have hb : Measurable (fun y : Fin n → ℝ => fun _ : Fin 1 => y) :=
     Measurable.of_eval (fun _ => measurable_id)
   rw [Measure.map_map ha hc]
   change Measure.map ((fun y : Fin n → ℝ => fun _ : Fin 1 => y) ∘ Subtype.val) _ = _
-  rw [← Measure.map_map hb measurable_subtype_coe, brownianChamberEntranceMeasure_map]
+  rw [← Measure.map_map hb measurable_subtypeVal, brownianChamberEntranceMeasure_map]
 
 private theorem lintegral_ascending_observation_volume_rev {n k : ℕ}
     (F : (Fin k → Fin n → ℝ) → ℝ≥0∞) :
@@ -126,7 +126,7 @@ theorem brownianChamberEntranceHistoryLaw_snoc_lintegral (n k : ℕ) (t : ℕ �
     brownianChamberEntranceHistoryKernel_isMarkov n t ht _
   let G : (Fin (k + 2) → BrownianChamber n) → ℝ≥0∞ := fun Y => F (fun j => (Y j).1)
   have hG : Measurable G := hF.comp (Measurable.of_eval (fun j =>
-    measurable_subtype_coe.comp (measurable_pi_apply j)))
+    measurable_subtypeVal.comp (measurable_pi_apply j)))
   -- Unpack the actual snoc history and its kernel product.
   change (∫⁻ Y, G Y ∂brownianChamberEntranceHistoryLaw n t (k + 2)) = _
   rw [brownianChamberEntranceHistoryLaw, lintegral_map hG (measurable_snoc_history n (k + 1))]
@@ -158,7 +158,7 @@ theorem brownianChamberEntranceHistoryLaw_snoc_lintegral (n k : ℕ) (t : ℕ �
   rw [hco]
   change (∫⁻ y, F (Fin.snoc (fun j => (X j).1) y.1) ∂brownianChamberDoobKernel (t (k + 1) - t k) (X
     (Fin.last k))) = _
-  rw [← lintegral_map htest measurable_subtype_coe, brownianChamberDoobKernel_map _ hgap]
+  rw [← lintegral_map htest measurable_subtypeVal, brownianChamberDoobKernel_map _ hgap]
   rw [setLIntegral_withDensity_eq_lintegral_mul₀' ?_ htest.aemeasurable
     (measurableSet_brownian_chamber n)]
   · rfl
@@ -338,7 +338,7 @@ theorem brownianChamberEntranceHistoryLaw_ambient_density (n k : ℕ) (t : ℕ �
     have htest : Measurable (fun a => ∫⁻ b in C, G a b ∂volume) :=
       hG.lintegral_prod_right
     have hcoe (m : ℕ) : Measurable (fun Y : Fin m → BrownianChamber n => fun j => (Y j).1) :=
-      Measurable.of_eval (fun j => measurable_subtype_coe.comp (measurable_pi_apply j))
+      Measurable.of_eval (fun j => measurable_subtypeVal.comp (measurable_pi_apply j))
     -- Expand the actual history kernel, then transfer its prefix by the induction hypothesis.
     rw [lintegral_map hF (hcoe _),
       brownianChamberEntranceHistoryLaw_snoc_lintegral n k t ht hgap F hF]

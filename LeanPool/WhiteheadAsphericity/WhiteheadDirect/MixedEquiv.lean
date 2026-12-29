@@ -79,11 +79,11 @@ theorem equiv (p : C(S.A.stage.carrier, m.src.carrier))
     · rw [← he, big, ← walk_old]
       exact Subtype.property _
   let proj : C(a.lower, EdgeMap.graph m.src.carrier) :=
-    ⟨fun x => ⟨p x.val, mem x⟩, (p.continuous.comp continuous_subtype_val).subtype_mk _⟩
+    ⟨fun x => ⟨p x.val, mem x⟩, (p.continuous.comp continuous_subtypeVal).subtype_mk _⟩
   let incl : C(EdgeMap.graph m.src.carrier, a.lower) :=
     ⟨fun y => ⟨(S.A.base (s y)).val, (attachmentPart.mem_lower_iff S.A.disks _).mpr
       (.inl (S.A.base (s y)).property)⟩,
-      (continuous_subtype_val.comp (S.A.base.continuous.comp s.continuous)).subtype_mk _⟩
+      (continuous_subtypeVal.comp (S.A.base.continuous.comp s.continuous)).subtype_mk _⟩
   have section_eq (y) : proj (incl y) = y :=
     Subtype.ext ((onGraph (s y)).trans (congrArg Subtype.val (sec y)))
   have onto : Function.Surjective p := by

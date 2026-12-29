@@ -65,7 +65,7 @@ variable {Ω : Opens V} {f h g : V → ℂ} {k : ℕ} {u : Fin k → V} {w : V}
 `LineDeriv.iteratedLineDerivOp_succ_right`). -/
 theorem HasWeakLineDeriv.snoc (h₁ : HasWeakLineDeriv Ω (fun _ : Fin 1 => w) f h)
     (h₂ : HasWeakLineDeriv Ω u h g) : HasWeakLineDeriv Ω (Fin.snoc u w) f g := by
-  refine ⟨h₁.1, h₂.2, ?_⟩
+  refine ⟨h₁.locallyIntegrableOn, h₂.locallyIntegrableOn_deriv, ?_⟩
   have e1 := h₁.eq
   rw [LineDeriv.iteratedLineDerivOp_one] at e1
   rw [LineDeriv.iteratedLineDerivOp_succ_right, Fin.init_snoc, Fin.snoc_last, e1, h₂.eq]
@@ -74,7 +74,7 @@ theorem HasWeakLineDeriv.snoc (h₁ : HasWeakLineDeriv Ω (fun _ : Fin 1 => w) f
 `Ω`, then `g = ∂^u h` weakly on `Ω`, the converse of `Rd.HasWeakLineDeriv.snoc`. -/
 theorem HasWeakLineDeriv.of_snoc (h₁ : HasWeakLineDeriv Ω (fun _ : Fin 1 => w) f h)
     (h₂ : HasWeakLineDeriv Ω (Fin.snoc u w) f g) : HasWeakLineDeriv Ω u h g := by
-  refine ⟨h₁.2, h₂.2, ?_⟩
+  refine ⟨h₁.locallyIntegrableOn_deriv, h₂.locallyIntegrableOn_deriv, ?_⟩
   have e1 := h₁.eq
   rw [LineDeriv.iteratedLineDerivOp_one] at e1
   rw [← e1, ← h₂.eq, LineDeriv.iteratedLineDerivOp_succ_right (Fin.snoc u w), Fin.init_snoc,
@@ -150,8 +150,8 @@ theorem hasWeakLineDeriv_of_gridBasis_words {k : ℕ} {g : (Fin k → Fin (finra
     simp [Finset.sum_apply, Complex.real_smul]
   refine ⟨hf, ?_, ?_⟩
   · rw [hfun]
-    exact locallyIntegrableOn_sum_smul _ _ fun w _ => (h w).2
-  · rw [hfun, ofFun_sum_smul _ _ fun w _ => (h w).2]
+    exact locallyIntegrableOn_sum_smul _ _ fun w _ => (h w).locallyIntegrableOn_deriv
+  · rw [hfun, ofFun_sum_smul _ _ fun w _ => (h w).locallyIntegrableOn_deriv]
     conv_lhs => rw [hv]
     rw [iteratedLineDerivOp_eq_sum_prod_smul]
     exact Finset.sum_congr rfl fun w _ => by rw [(h w).eq]
@@ -427,7 +427,7 @@ has a weak derivative `G ∈ L_p(V)` along every word of length `k ≤ m`
 (`Rd.exists_hasWeakLineDeriv_mul_of_tsupport_subset` with `O = B = V`; the bound is finite since the
 derivatives of `F` lie in `L_p(V)`). -/
 theorem MemSobolev.exists_hasWeakLineDeriv_mul {m : ℕ} {F : Lp ℂ p (volume : Measure V)}
-    (hF : MemSobolev m F) {χ : V → ℝ} (hχ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) χ)
+    (hF : MemSobolev m (SeminormLp.ofLp F)) {χ : V → ℝ} (hχ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) χ)
     (hcs : HasCompactSupport χ) {k : ℕ} (hk : k ≤ m) (w : Fin k → Fin (finrank ℝ V)) :
     ∃ G : V → ℂ, MemLp G p volume ∧
       HasWeakLineDeriv ⊤ (fun l => gridBasis V (w l)) (fun x => (χ x : ℂ) * F x) G := by
@@ -454,8 +454,9 @@ derivative along `v ∈ V^k` is `∑_w ∏_l ⟪v_l, e_{w_l}⟫ G_w`
 `Rd.memSobolev_one_of_forall_gridBasis`. -/
 theorem memSobolev_of_forall_gridBasis_words {m : ℕ} {F : Lp ℂ p (volume : Measure V)}
     (h : ∀ k ≤ m, ∀ w : Fin k → Fin (finrank ℝ V), ∃ G : V → ℂ, MemLp G p volume ∧
-      HasWeakLineDeriv ⊤ (fun l => gridBasis V (w l)) F G) : MemSobolev m F := by
-  refine ⟨by simpa only [volume_restrict_top] using (Lp.memLp F).eLpNorm_lt_top, fun k hk v => ?_⟩
+      HasWeakLineDeriv ⊤ (fun l => gridBasis V (w l)) F G) : MemSobolev m (SeminormLp.ofLp F) := by
+  refine ⟨by simpa only [volume_restrict_top] using (SeminormLp.ofLp F).eLpNorm_lt_top, ?_⟩
+  intro k hk v
   choose G hG hGd using h k hk
   have hD : MemLp (fun x => ∑ w, (∏ l, (inner ℝ (v l) (gridBasis V (w l)) : ℂ)) * G w x) p
       (volume.restrict ((⊤ : Opens V) : Set V)) := by
@@ -475,9 +476,9 @@ follow from smoothness and compact support. The derivatives along words come fro
 (`Rd.MemSobolev.exists_hasWeakLineDeriv_mul`), those along all directions from the words
 (`Rd.memSobolev_of_forall_gridBasis_words`). -/
 theorem MemSobolev.mulLp_of_hasCompactSupport {m : ℕ} {F : Lp ℂ p (volume : Measure V)}
-    (hF : MemSobolev m F) {χ : V → ℝ} (hχ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) χ)
+    (hF : MemSobolev m (SeminormLp.ofLp F)) {χ : V → ℝ} (hχ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) χ)
     (hcs : HasCompactSupport χ) {C : ℝ} (hc : Continuous fun x => (χ x : ℂ))
-    (hC : ∀ x, ‖(χ x : ℂ)‖ ≤ C) : MemSobolev m (mulLp hc hC F) := by
+    (hC : ∀ x, ‖(χ x : ℂ)‖ ≤ C) : MemSobolev m (SeminormLp.ofLp (mulLp hc hC F)) := by
   have hae : (fun x => (χ x : ℂ) * F x) =ᵐ[volume.restrict ((⊤ : Opens V) : Set V)]
       (mulLp hc hC F : V → ℂ) := by
     rw [volume_restrict_top]
@@ -507,10 +508,10 @@ theorem hasWeakLineDeriv_mulLp {w : V} {F G : Lp ℂ p (volume : Measure V)}
 /-- **Smooth compactly supported multipliers keep `W^1_p(V)`**: if `F ∈ W^1_p(V)` and `χ` is a
 smooth real function with compact support, then `χ F ∈ W^1_p(V)`, the case `m = 1` of
 `Rd.MemSobolev.mulLp_of_hasCompactSupport`. -/
-theorem MemSobolev.mulLp {F : Lp ℂ p (volume : Measure V)} (hF : MemSobolev 1 F)
+theorem MemSobolev.mulLp {F : Lp ℂ p (volume : Measure V)} (hF : MemSobolev 1 (SeminormLp.ofLp F))
     {χ : V → ℝ} (hχ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) χ) (hcs : HasCompactSupport χ) {C : ℝ}
     (hc : Continuous fun x => (χ x : ℂ)) (hC : ∀ x, ‖(χ x : ℂ)‖ ≤ C) :
-    MemSobolev 1 (mulLp hc hC F) :=
+    MemSobolev 1 (SeminormLp.ofLp (mulLp hc hC F)) :=
   hF.mulLp_of_hasCompactSupport hχ hcs hc hC
 
 end Multipliers

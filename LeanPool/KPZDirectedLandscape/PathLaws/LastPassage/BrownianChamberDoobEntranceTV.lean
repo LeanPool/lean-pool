@@ -64,7 +64,7 @@ theorem brownianChamberDoobKernel_spaced_uniform_bound {n : ℕ} {t : ℝ≥0}
   -- Extend the test to the ambient space, preserving its bound.
   let F : (Fin n → ℝ) → ℝ := Function.extend Subtype.val f (fun _ => 0)
   have hF : Measurable F :=
-    (MeasurableEmbedding.subtype_coe (measurableSet_brownian_chamber n)).measurable_extend
+    (MeasurableEmbedding.subtypeVal (measurableSet_brownian_chamber n)).measurable_extend
       hf measurable_const
   have hFeq (x : BrownianChamber n) : F x.1 = f x :=
     Subtype.val_injective.extend_apply f (fun _ => 0) x
@@ -98,7 +98,7 @@ theorem brownianChamberDoobKernel_spaced_uniform_bound {n : ℕ} {t : ℝ≥0}
     have heq : (∫ x, f x ∂ν) = ∫ x, F x.1 ∂ν := by
       apply integral_congr_ae
       exact Filter.Eventually.of_forall (fun x => (hFeq x).symm)
-    rw [heq, ← integral_map measurable_subtype_coe.aemeasurable hF.aestronglyMeasurable,
+    rw [heq, ← integral_map measurable_subtypeVal.aemeasurable hF.aestronglyMeasurable,
       hmap, setIntegral_withDensity_eq_setIntegral_toReal_smul₀
         hρ.aestronglyMeasurable.aemeasurable.ennreal_ofReal
         (Filter.Eventually.of_forall (fun _ => ENNReal.ofReal_lt_top)) F

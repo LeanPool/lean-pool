@@ -50,7 +50,7 @@ original physical Euclidean coordinates. -/
 theorem cor3_native_sphere_map_continuous {d : ℕ}
     (e : PhysicalSpace d ≃ₗᵢ[ℝ] PhysicalSpace d) :
     Continuous (cor3NativeSphereMap e) :=
-  (e.continuous.comp continuous_subtype_val).subtype_mk _
+  (e.continuous.comp continuous_subtypeVal).subtype_mk _
 
 /-- Radial cones over the spherical preimage are exactly the ambient
 linear preimages of radial cones. This is the unmodified true sphere. -/
