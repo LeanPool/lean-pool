@@ -913,7 +913,8 @@ theorem finiteDepth_input_lintegral_ne_top {κ : LocalKernelClass} {q : ℝ} {N 
     (D : FiniteDepthLocalData κ q N) (j : Fin 4) (s : Set ℝ) :
     ∫⁻ x in s, ‖D.input j x‖ₑ ^ q ≠ ∞ := by
   have h := lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top
-    (ne_of_gt (ENNReal.ofReal_pos.mpr hq)) ENNReal.ofReal_ne_top (D.memLp_input j)
+    (ne_of_gt (ENNReal.ofReal_pos.mpr hq)) ENNReal.ofReal_ne_top
+    (D.memLp_input j).eLpNorm_lt_top
   rw [ENNReal.toReal_ofReal hq.le] at h
   exact ne_top_of_le_ne_top h.ne (setLIntegral_le_lintegral _ _)
 
