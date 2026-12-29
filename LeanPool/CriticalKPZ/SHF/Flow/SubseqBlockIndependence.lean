@@ -112,7 +112,7 @@ private theorem polymerPairing_tendstoInDistribution_of_processLaw_tendsto
   have hproc (N : ℕ) : Measurable (polymerRadonProcess ϑ N D) := by
     apply measurable_pi_iff.mpr
     intro i
-    exact measurable_polymerRadonMeasure ϑ N (i.1.1 : ℝ) (i.1.2 : ℝ)
+    exact measurable_polymerRadonMeasure ϑ N (i.val.1 : ℝ) (i.val.2 : ℝ)
   have hsourceEq (n : ℕ) :
       (fun (ω : Disorder) i =>
         ∫ p, φ i p ∂polymerMeasure ϑ (η n) (s i) (t i) ω) =
@@ -227,7 +227,7 @@ theorem iIndepFun_polymerSubseqLimit_consecutive (ϑ : ℝ) (D : Set ℝ) (hD : 
   have hproc (N : ℕ) : Measurable (polymerRadonProcess ϑ N D) := by
     apply measurable_pi_iff.mpr
     intro i
-    exact measurable_polymerRadonMeasure ϑ N (i.1.1 : ℝ) (i.1.2 : ℝ)
+    exact measurable_polymerRadonMeasure ϑ N (i.val.1 : ℝ) (i.val.2 : ℝ)
   have hfiniteInd (n : ℕ) : iIndepFun (fun i : Fin k =>
       polymerRadonMeasure ϑ (η n) (t i.castSucc) (t i.succ)) disorderLaw :=
     iIndepFun_polymerRadonMeasure_consecutive ϑ (η n) k t ht
@@ -296,12 +296,12 @@ theorem iIndepFun_polymerSubseqLimit_consecutive (ϑ : ℝ) (D : Set ℝ) (hD : 
       (fun i => (measurable_pi_apply (idx i)).aemeasurable)).2
     exact congrArg Subtype.val hjointLimit
   let Z' : Fin k → (PolymerPairIndex D → RandomMeasure.PlanePairRadonMeasure) →
-      Measure (Plane × Plane) := fun i q => (q (idx i)).1
+      Measure (Plane × Plane) := fun i q => (q (idx i)).val
   have hZ'meas (i : Fin k) : Measurable (Z' i) := by
     exact measurable_subtypeVal.comp (measurable_pi_apply (idx i))
   have hZ'lf : ∀ᵐ q ∂(Q : Measure _), ∀ i, IsLocallyFiniteMeasure (Z' i q) := by
     filter_upwards [] with q i
-    exact (q (idx i)).2
+    exact (q (idx i)).property
   have hZmeas (i : Fin k) : Measurable (Z (t i.castSucc) (t i.succ)) :=
     (hZ.1 (t i.castSucc) (htD i.castSucc) (t i.succ) (htD i.succ) (ht i.castSucc_lt_succ)).1
   have hZlf : ∀ᵐ ω ∂P, ∀ i : Fin k, IsLocallyFiniteMeasure (Z (t i.castSucc) (t i.succ) ω) := by
@@ -343,7 +343,7 @@ theorem iIndepFun_polymerSubseqLimit_consecutive (ϑ : ℝ) (D : Set ℝ) (hD : 
       (fun ω => Z (t i.castSucc) (t i.succ) ω) P := (hZmeas i).aemeasurable
   have hZ'ae (i : Fin k) : AEMeasurable (Z' i) Q := (hZ'meas i).aemeasurable
   have hZ'rawInd : iIndepFun Z' Q := hQind.comp
-    (fun _ μ => (μ.1 : Measure (Plane × Plane))) (fun _ => measurable_subtypeVal)
+    (fun _ μ => (μ.val : Measure (Plane × Plane))) (fun _ => measurable_subtypeVal)
   have hZ'pi := (iIndepFun_iff_map_fun_eq_pi_map hZ'ae).mp hZ'rawInd
   have hmarg := map_component_eq_of_map_pi_eq (measurable_pi_iff.mpr hZmeas)
     (measurable_pi_iff.mpr hZ'meas) hlaw

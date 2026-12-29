@@ -27,10 +27,10 @@ namespace Critical2DKPZ.SHF.Existence
 abbrev SHFTimePair := {p : ℝ × ℝ // 0 ≤ p.1 ∧ p.1 < p.2}
 
 /-- The start time of a SHF existence coordinate. -/
-def projectiveSHFPairStart (i : SHFTimePair) : ℝ := i.1.1
+def projectiveSHFPairStart (i : SHFTimePair) : ℝ := i.val.1
 
 /-- The end time of a SHF existence coordinate. -/
-def projectiveSHFPairEnd (i : SHFTimePair) : ℝ := i.1.2
+def projectiveSHFPairEnd (i : SHFTimePair) : ℝ := i.val.2
 
 /-- One countable-time subsequential limit whose time set includes a given
 finite family of pair endpoints. -/
