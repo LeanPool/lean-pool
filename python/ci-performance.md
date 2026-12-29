@@ -178,6 +178,12 @@ average. Two copies of the larger cache take 5.6 GB more of the 100 GB limit.
 Eight smaller archives unpacked four at a time took 385 to 502 seconds, and a
 squashfs image was not finished after 100 minutes.
 
+The actions themselves turned the restored build into an image in 13 seconds. All
+2,069,627 files came back with the same name, size and time, and Lake compiled
+nothing again in the two projects it was asked for. A second job restored a
+one-project image that another job had saved
+([run](https://github.com/LeanPool/lean-pool/actions/runs/52442833550)).
+
 `restore-pool-build` falls back to an archive (`LeanPoolBuild-v1`) while main has
 saved no image. The first image that settles retires the archives; the fallback
 can then be removed there and in `proof-profile.yml`.
