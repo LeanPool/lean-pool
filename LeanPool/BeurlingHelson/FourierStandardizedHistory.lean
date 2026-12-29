@@ -116,7 +116,7 @@ theorem padL_variance_diagonal {X : Type*} [MeasurableSpace X] (ν : Measure X)
   intro f hf hb
   have he : varianceWeight (padL p) a k e=varianceWeight p (fun t=>a (Sum.inl t)) k e:=by
     funext x
-    unfold varianceWeight pointVar
+    unfold varianceWeight pointVar WeakMeasureCore.pointwiseVariance
     rw [variance_padL]
   rw [variance_padL,he]
   exact h f hf hb
@@ -128,7 +128,7 @@ theorem padR_variance_diagonal {X : Type*} [MeasurableSpace X] (ν : Measure X)
   intro f hf hb
   have he : varianceWeight (padR p) a k e=varianceWeight p (fun t=>a (Sum.inr t)) k e:=by
     funext x
-    unfold varianceWeight pointVar
+    unfold varianceWeight pointVar WeakMeasureCore.pointwiseVariance
     rw [variance_padR]
   rw [variance_padR,he]
   exact h f hf hb

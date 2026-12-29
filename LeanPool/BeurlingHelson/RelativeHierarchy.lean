@@ -59,7 +59,7 @@ theorem rescaled_test_identity (w u z : ℝ) (h : ℂ) (hw : 0 ≤ w) (hu : 0 �
   ring
 
 theorem rescaled_test_budget {ι : Type*} (S : Finset ι) (p u : ι → ℝ)
-    (w : ℝ) (h : ℂ) (hw : 0 ≤ w) (_hp : ∀ i ∈ S, 0 ≤ p i) (hu : ∀ i ∈ S, 0 ≤ u i)
+    (w : ℝ) (h : ℂ) (hw : 0 ≤ w) (hu : ∀ i ∈ S, 0 ≤ u i)
     (hm : ∑ i ∈ S, p i * u i = w) :
     ∑ i∈S,p i*‖rescaledTest w (u i) h‖^2 ≤ ‖h‖^2 := by
   classical

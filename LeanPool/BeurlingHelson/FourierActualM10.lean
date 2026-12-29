@@ -39,7 +39,7 @@ def flatShifts (s : τ → ι → ℝ) : τ×(ι×ι)→ℝ :=
 
 theorem primitive_mask_mean (p : τ → ℝ) (q : τ → ι → ℝ) (s : τ → ι → ℝ) (x : ℝ) :
     witnessMean (flatWeights p q) (flatShifts s) x=(primitiveMask p q s x:ℂ) := by
-  unfold witnessMean vecMean cmean flatWeights flatShifts joint primitiveMask rmean
+  unfold witnessMean vecMean cmean flatWeights flatShifts joint primitiveMask rmean weightedMaskMean
   rw [Fintype.sum_prod_type]
   push_cast
   apply Finset.sum_congr rfl
@@ -85,11 +85,11 @@ theorem primitive_mask_zero (p : τ → ℝ) (q : τ → ι → ℝ) (s : τ →
     unfold witnessMean vecMean cmean χ
     simp only [mul_zero,Complex.ofReal_zero,zero_mul,Complex.exp_zero,mul_one]
     exact_mod_cast hq1 t
-  simp [primitiveMask,rmean,h,hp1]
+  simp [primitiveMask,rmean,weightedMaskMean,h,hp1]
 
 theorem primitive_mask_continuous (p : τ → ℝ) (q : τ → ι → ℝ) (s : τ → ι → ℝ) :
     Continuous (primitiveMask p q s) := by
-  unfold primitiveMask rmean
+  unfold primitiveMask rmean weightedMaskMean
   apply continuous_finsetSum
   intro t _
   apply continuous_const.mul

@@ -58,7 +58,7 @@ theorem support_diag {X : Type*} [MeasurableSpace X] (ν : Measure X) (p : τ �
   have he : varianceWeight (fun t : {j // 0<p j}=>p t.1) (fun t=>a t.1) k e=
       varianceWeight p a k e:=by
     funext x
-    unfold varianceWeight pointVar
+    unfold varianceWeight pointVar WeakMeasureCore.pointwiseVariance
     rw [support_variance p hp (fun t=>a t x)]
   rw [support_variance p hp (fun t=>mlin ν f (a t)),he]
   exact h f hf hb
@@ -72,7 +72,7 @@ theorem real_pointVar_eq (p : τ → ℝ) (w : τ → ℝ → ℝ) (hp1 : ∑ t,
     pointVar p (fun t x=>(w t x:ℂ)) x=primitiveVariance p w x := by
   rw [pointVar_second p _ hp1]
   have hm : vecMean p (fun t x=>(w t x:ℂ)) x=(meanMask p w x:ℂ):=by
-    unfold vecMean cmean meanMask
+    unfold vecMean cmean meanMask weightedMaskMean
     push_cast
     rfl
   rw [hm]
@@ -120,7 +120,7 @@ theorem std_row_self_charge (ν : Measure ℝ) [IsFiniteMeasure ν] (M lam ε : 
     hP hP1 hd hclip hε hε1 hlam hM hν (fun t=>h.qnon t.1) (fun t=>h.qsum t.1) hprim hCov
   have hmean : meanMask P (fun t x=>‖witnessMean (Q t) (S t) x‖^2)=e.mask:=by
     funext x
-    unfold meanMask P Q S
+    unfold meanMask weightedMaskMean P Q S
     have heq := sum_positive_support p h.pnon (fun t=>p t*‖witnessMean (q t) (s t) x‖^2)
       (fun t hp=>by simp [hp])
     rw [heq]

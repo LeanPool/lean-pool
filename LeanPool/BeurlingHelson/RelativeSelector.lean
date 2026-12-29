@@ -28,24 +28,20 @@ def vdev (p : τ → ℝ) (a : τ → X → ℝ) (i : τ) (x : X) : ℝ :=
 
 omit [DecidableEq τ] in
 theorem rmean_measurable (p : τ → ℝ) (a : τ → X → ℝ)
-    (ham : ∀ i, Measurable (a i)) : Measurable (rmean p a) := by
-  unfold rmean
-  exact Finset.measurable_sum _ (fun i _ => measurable_const.mul (ham i))
+    (ham : ∀ i, Measurable (a i)) : Measurable (rmean p a) :=
+  weightedMaskMean_measurable p a ham
 
 omit [DecidableEq τ] [MeasurableSpace X] in
 theorem rmean_bounds (p : τ → ℝ) (a : τ → X → ℝ)
     (hp : ∀ i, 0 ≤ p i) (hp1 : ∑ i, p i = 1) (ha : ∀ i x, 0 ≤ a i x ∧ a i x ≤ 1) (x : X) :
-    0≤rmean p a x ∧ rmean p a x≤1 := by
-  unfold rmean
-  refine ⟨Finset.sum_nonneg (fun i _=>mul_nonneg (hp i) (ha i x).1),?_⟩
-  rw [←hp1]
-  exact Finset.sum_le_sum (fun i _=>by simpa using mul_le_mul_of_nonneg_left (ha i x).2 (hp i))
+    0≤rmean p a x ∧ rmean p a x≤1 :=
+  weightedMaskMean_bounds p a hp hp1 (fun i y => (ha i y).1) (fun i y => (ha i y).2) x
 
 omit [DecidableEq τ] [MeasurableSpace X] in
 theorem rmean_dom (p : τ → ℝ) (a : τ → X → ℝ)
     (hp : ∀ i, 0 ≤ p i) (ha : ∀ i x, 0 ≤ a i x ∧ a i x ≤ 1) (i : τ) (x : X) :
     p i*a i x≤rmean p a x := by
-  unfold rmean
+  unfold rmean weightedMaskMean
   exact Finset.single_le_sum (fun j _=>mul_nonneg (hp j) (ha j x).1) (Finset.mem_univ i)
 
 omit [DecidableEq τ] in
@@ -169,7 +165,7 @@ omit [DecidableEq τ] [MeasurableSpace X] in
 theorem relative_barycenter (q : β → ℝ) (P : β → τ → ℝ) (p : τ → ℝ) (a : τ → X → ℝ)
     (h : ∀ i, ∑ j, q j * P j i = p i) (x : X) :
     ∑ j,q j*rmean (P j) a x=rmean p a x := by
-  unfold rmean
+  unfold rmean weightedMaskMean
   simp_rw [Finset.mul_sum]
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
@@ -338,7 +334,7 @@ theorem relative_binary_split (a : τ → X → ℝ) (S : Finset τ) (hS : S.Non
     rw [true_child]
     exact (uniform_mass_inter S A).symm
   have hQf : Q bf=1-q := by
-    have he := image_bool_sum S A hfull Q bt bf rfl rfl
+    have he := image_bool_sum S A Q bt bf rfl rfl
     rw [hQ1,hQt] at he
     linarith
   have hP (j : ↥(S.image bin)) : ∀ i,0≤P j i := uniformOn_nonneg _
@@ -401,7 +397,7 @@ theorem relative_binary_split (a : τ → X → ℝ) (S : Finset τ) (hS : S.Non
       _ = _ := hDeq
   have hD0 : 0≤D := le_trans (by positivity) hD
   have hent : ∑ j,Q j*(-Real.log (Q j))=binaryEntropy q := by
-    rw [image_bool_sum S A hfull _ bt bf rfl rfl,hQt,hQf]
+    rw [image_bool_sum S A _ bt bf rfl rfl,hQt,hQf]
     unfold binaryEntropy; ring
   have hprice := relative_entropy_price q V t k hq0 hq1 (hε.trans hV) hdyad hthr
   have hV0 : 0<V := hε.trans hV

@@ -74,7 +74,7 @@ theorem posPush_integral (d r : X → ℝ) (F : ℝ → ℂ)
     simp [Complex.real_smul])
 
 theorem signedPush_integral (d r : X → ℝ) (F : ℝ → ℂ) (C D : ℝ)
-    (hC : 0 ≤ C) (_hD : 0 ≤ D)
+    (hC : 0 ≤ C)
     (hdm : Measurable d) (hrm : Measurable r) (hFm : Measurable F)
     (hr : ∀ x, |r x| ≤ C) (hF : ∀ y, ‖F y‖ ≤ D) :
     (∫ x, (r x:ℂ)*F (d x) ∂μ) =
@@ -106,7 +106,7 @@ theorem realWeighted_char (d r : X → ℝ) (C : ℝ) (hC : 0 ≤ C)
     (hdm : Measurable d) (hrm : Measurable r) (hr : ∀ x, |r x| ≤ C) (t : ℝ) :
     (∫ x, (r x:ℂ)*χ t (d x) ∂μ) =
       charFun (posPush μ d r) t - charFun (posPush μ d (fun x => -r x)) t := by
-  rw [signedPush_integral μ d r (χ t) C 1 hC (by norm_num) hdm hrm (χ_measurable t) hr
+  rw [signedPush_integral μ d r (χ t) C 1 hC hdm hrm (χ_measurable t) hr
     (fun y => (χ_norm t y).le)]
   simp only [charFun_apply_real, χ]
   norm_cast
@@ -124,7 +124,7 @@ theorem realWeighted_conj (d r : X → ℝ) (t : ℝ) :
 theorem realWeighted_unique (d r : X → ℝ) (b : Bool) (C : ℝ) (hC : 0 ≤ C)
     (hdm : Measurable d) (hrm : Measurable r) (hr : ∀ x, |r x| ≤ C)
     (hc : ∀ t : ℝ, (∫ x, (r x:ℂ)*χ t (d x) ∂μ) = if b then 1 else 0)
-    (F : ℝ → ℂ) (D : ℝ) (hD : 0 ≤ D) (hFm : Measurable F)
+    (F : ℝ → ℂ) (D : ℝ) (_hD : 0 ≤ D) (hFm : Measurable F)
     (hF : ∀ y, ‖F y‖ ≤ D) :
     (∫ x, (r x:ℂ)*F (d x) ∂μ) = if b then F 0 else 0 := by
   let P := posPush μ d r
@@ -152,7 +152,7 @@ theorem realWeighted_unique (d r : X → ℝ) (b : Bool) (C : ℝ) (hC : 0 ≤ C
     exact (sub_eq_iff_eq_add.mp he.symm).trans (add_comm _ _)
   have hFQ : (∫ y, F y ∂Q) = if b then F 0 else 0 := by
     cases b <;> simp [Q, integral_dirac]
-  rw [signedPush_integral μ d r F C D hC hD hdm hrm hFm hr hF]
+  rw [signedPush_integral μ d r F C D hC hdm hrm hFm hr hF]
   change (∫ y, F y ∂P) - (∫ y, F y ∂N) = _
   rw [hPN, integral_add_measure, hFQ]
   · ring

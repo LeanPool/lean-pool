@@ -29,13 +29,13 @@ local instance : Fact (0<T) := ⟨by positivity⟩
 /-- Literal integer power of a circle function with no zeros; not a
 separately chosen function or coefficient family. -/
 def intPower (f : C(AddCircle T, ℂ)) (hf : ∀ x, f x ≠ 0) (n : ℤ) : C(AddCircle T,ℂ) :=
-  ⟨fun x=>f x^n, f.continuous.zpow₀ n (fun x=>Or.inl (hf x))⟩
+  continuousIntPower f hf n
 
 theorem intPower_apply (f : C(AddCircle T, ℂ)) (hf : ∀ x, f x ≠ 0) (n : ℤ) (x : AddCircle T) :
     intPower f hf n x=f x^n := rfl
 
 theorem intPower_nat (f : C(AddCircle T, ℂ)) (hf : ∀ x, f x ≠ 0) (n : ℕ) :
-    intPower f hf n=f^n := by ext x;simp [intPower]
+    intPower f hf n=f^n := by ext x;simp [intPower, continuousIntPower]
 
 theorem phaseExp_zsmul (p : ℝ) (n : ℤ) :
     phaseExp ((n:ℝ)*p)=(phaseExp p)^n := by
@@ -94,10 +94,7 @@ theorem circle_global_integer_of_lift (f : C(AddCircle T, ℂ))
     simp
 
 theorem nonzero_of_unit (f : C(AddCircle T, ℂ)) (hunit : ∀ x, ‖f x‖ = 1) :
-    ∀ x,f x≠0 := by
-  intro x hx
-  have h := hunit x
-  simp [hx] at h
+    ∀ x,f x≠0 := nonzero_of_unimodular f hunit
 
 /-- The nonaffine condition is literally equivalent to excluding a scalar
 continuous circle character, whose slope is an integer. -/

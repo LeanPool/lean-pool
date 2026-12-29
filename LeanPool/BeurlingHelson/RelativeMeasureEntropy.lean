@@ -24,7 +24,7 @@ variable {X τ : Type*} [MeasurableSpace X] [Fintype τ] [DecidableEq τ]
 variable (μ : Measure X) [IsFiniteMeasure μ]
 
 /-- The `p`-weighted average of the functions `w i` at `x`. -/
-def rmean (p : τ → ℝ) (w : τ → X → ℝ) (x : X) : ℝ := ∑ i,p i*w i x
+def rmean (p : τ → ℝ) (w : τ → X → ℝ) (x : X) : ℝ := weightedMaskMean p w x
 
 /-- The relative deviation `(u - w) / √w`, set to zero when `w = 0`. -/
 def dev (u w : ℝ) : ℝ := if w=0 then 0 else (u-w)/Real.sqrt w

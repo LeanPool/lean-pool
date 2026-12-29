@@ -359,7 +359,7 @@ theorem actual_full_strong_refinement (a : τ → X → ℂ) (S : Finset τ) (hS
     have hW0 : 0<(W.card:ℝ) := by exact_mod_cast hW.card_pos
     let Q := childProb F bin
     change (∑ j,Q j*(-Real.log (Q j)))≤C*((∑ j,Q j*E (child F bin j.val))-E F) at hprice
-    rw [image_bool_sum F A hfull _ bt bf rfl rfl,image_bool_sum F A hfull _ bt bf rfl rfl] at hprice
+    rw [image_bool_sum F A _ bt bf rfl rfl,image_bool_sum F A _ bt bf rfl rfl] at hprice
     change ((V.card:ℝ)/(F.card:ℝ))*(-Real.log ((V.card:ℝ)/(F.card:ℝ)))+
        ((W.card:ℝ)/(F.card:ℝ))*(-Real.log ((W.card:ℝ)/(F.card:ℝ)))≤
        C*((((V.card:ℝ)/(F.card:ℝ))*E V+((W.card:ℝ)/(F.card:ℝ))*E W)-E F) at hprice

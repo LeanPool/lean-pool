@@ -26,7 +26,7 @@ variable (μ : Measure X) [IsFiniteMeasure μ]
 
 /-- The variance under `p` of the values `a t x` at the point `x`. -/
 def pointVariance (p : τ → ℝ) (a : τ → X → ℂ) (x : X) : ℝ :=
-  variance p (fun t=>a t x)
+  pointwiseVariance p a x
 
 /-- The centered value of `a t` at `x` divided by the square root of the pointwise variance plus
 `ε`. -/
@@ -44,28 +44,17 @@ def logPotential (p : τ → ℝ) (a : τ → X → ℂ) (ε : ℝ) : ℝ :=
 omit [MeasurableSpace X] [DecidableEq τ] in
 theorem pointVariance_nonneg (p : τ → ℝ) (a : τ → X → ℂ) (hp : ∀ t, 0 ≤ p t) (x : X) :
     0≤pointVariance p a x :=
-  Finset.sum_nonneg (fun t _=>mul_nonneg (hp t) (Complex.normSq_nonneg _))
+  pointwiseVariance_nonneg p a hp x
 
 omit [MeasurableSpace X] [DecidableEq τ] in
 theorem pointVariance_le_one (p : τ → ℝ) (a : τ → X → ℂ) (hp : ∀ t, 0 ≤ p t) (hp1 : ∑ t, p t = 1)
-    (ha : ∀ t x, ‖a t x‖ ≤ 1) (x : X) : pointVariance p a x≤1 := by
-  unfold pointVariance
-  rw [variance_second_moment _ _ hp1]
-  have H : ∑ t,p t*Complex.normSq (a t x)≤1:=by
-    calc
-      _ ≤ ∑ t,p t*1 := Finset.sum_le_sum (fun t _=>mul_le_mul_of_nonneg_left
-        (by rw [Complex.normSq_eq_norm_sq]; nlinarith [ha t x,norm_nonneg (a t x)]) (hp t))
-      _ = _ := by simp [hp1]
-  linarith [Complex.normSq_nonneg (cmean p (fun t=>a t x))]
+    (ha : ∀ t x, ‖a t x‖ ≤ 1) (x : X) : pointVariance p a x≤1 :=
+  pointwiseVariance_le_one p a hp hp1 ha x
 
 omit [DecidableEq τ] in
 theorem pointVariance_measurable (p : τ → ℝ) (a : τ → X → ℂ) (ham : ∀ t, Measurable (a t)) :
-    Measurable (pointVariance p a) := by
-  unfold pointVariance variance
-  apply Finset.measurable_sum
-  intro t _
-  exact measurable_const.mul
-      (Complex.continuous_normSq.measurable.comp ((ham t).sub (strong_meanM p a ham)))
+    Measurable (pointVariance p a) :=
+  pointwiseVariance_measurable p a ham
 
 omit [DecidableEq τ] in
 theorem normalizedFamily_measurable (p : τ → ℝ) (a : τ → X → ℂ) (ε : ℝ)
@@ -205,14 +194,14 @@ theorem pointVariance_partition (a : τ → X → ℂ) (S : Finset τ) (hS : S.N
       (∑ j : ↥(S.image bin),childProb S bin j*pointVariance (uniformOn (child S bin j.val)) a x) +
       ∑ j : ↥(S.image bin),childProb S bin j*
         ‖vecMean (uniformOn (child S bin j.val)) a x-vecMean (uniformOn S) a x‖^2 := by
-  rw [pointVariance,←child_joint_variance S hS bin (fun t=>a t x)]
+  rw [pointVariance,pointwiseVariance,←child_joint_variance S hS bin (fun t=>a t x)]
   rw [variance_mixture_identity _ _ (fun (_ : ↥(S.image bin)) t=>a t x) (childProb_sum S hS bin)
     (fun j=>uniformOn_sum _ (child_nonempty S bin j))]
   have he : cmean (childProb S bin) (fun j=>cmean (uniformOn (child S bin j.val)) (fun t=>a t x))=
       vecMean (uniformOn S) a x := by
     rw [←joint_mean]
     exact child_joint_mean S hS bin (fun t=>a t x)
-  unfold pointVariance
+  unfold pointVariance pointwiseVariance
   congr 1
   unfold variance
   rw [he]
@@ -521,7 +510,7 @@ theorem standardized_full_refinement (a : τ → X → ℂ) (S : Finset τ) (hS 
     have hW0 : 0<(W.card:ℝ) := by exact_mod_cast hW.card_pos
     let Q := childProb F bin
     change (∑ j,Q j*(-Real.log (Q j)))≤C*((∑ j,Q j*E (child F bin j.val))-E F) at hprice
-    rw [image_bool_sum F A hfull _ bt bf rfl rfl,image_bool_sum F A hfull _ bt bf rfl rfl] at hprice
+    rw [image_bool_sum F A _ bt bf rfl rfl,image_bool_sum F A _ bt bf rfl rfl] at hprice
     change ((V.card:ℝ)/(F.card:ℝ))*(-Real.log ((V.card:ℝ)/(F.card:ℝ)))+
        ((W.card:ℝ)/(F.card:ℝ))*(-Real.log ((W.card:ℝ)/(F.card:ℝ)))≤
        C*((((V.card:ℝ)/(F.card:ℝ))*E V+((W.card:ℝ)/(F.card:ℝ))*E W)-E F) at hprice

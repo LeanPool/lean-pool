@@ -53,7 +53,7 @@ theorem cover_total_variance (a : τ → X → ℂ) (S : Finset τ) (hS : S.None
       joint_second_moment q P (fun (_ : Fin L.length) t=>a t x),h2r]
   rw [he] at H
   change pointVariance p a x=_
-  unfold pointVariance
+  unfold pointVariance WeakMeasureCore.pointwiseVariance
   rw [H]
   congr 1
   unfold variance

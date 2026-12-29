@@ -286,7 +286,7 @@ theorem standardized_joint_hit_selector (ν : Measure ℝ) [IsFiniteMeasure ν]
             (uniformOn_sum _ hU) ham ha
       · have hu : U=∅:=Finset.not_nonempty_iff_eq_empty.mp hU
         have hv (x : ℝ) : pointVariance (uniformOn U) a x=0:=by
-            simp [hu,pointVariance,variance,uniformOn]
+            simp [hu,pointVariance,WeakMeasureCore.pointwiseVariance,variance,uniformOn]
         have hEeq : E U=ν.real Set.univ*Real.log ((1+ε)/ε):=by
           unfold E logPotential
           simp [hv,integral_const,smul_eq_mul]

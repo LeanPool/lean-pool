@@ -127,7 +127,7 @@ omit [MeasurableSpace X] in
 theorem flattened_mean (q : σ → ℝ) (p : σ → τ → ℝ) (a : σ → τ → X → ℝ) (x : X) :
     rmean (joint q p) (fun st : σ×τ => a st.1 st.2) x =
       rmean q (fun s=>rmean (p s) (a s)) x := by
-  unfold rmean joint
+  unfold rmean weightedMaskMean joint
   rw [Fintype.sum_prod_type]
   apply Finset.sum_congr rfl
   intro s _
@@ -228,7 +228,7 @@ theorem relativeRescale_measurable (q : σ → ℝ) (u : σ → X → ℝ) (h : 
 omit [MeasurableSpace X] in
 theorem relativeRescale_bound (q : σ → ℝ) (u : σ → X → ℝ) (h : X → ℂ) (C : ℝ)
     (hq : ∀ s, 0 ≤ q s) (hq1 : ∑ s, q s = 1) (hu : ∀ s x, 0 ≤ u s x ∧ u s x ≤ 1)
-    (_hC : 0 ≤ C) (hb : ∀ x, ‖h x‖ ≤ C) (s : σ) (x : X) :
+    (hb : ∀ x, ‖h x‖ ≤ C) (s : σ) (x : X) :
     ‖relativeRescale q u h s x‖≤Real.sqrt (1/q s)*C := by
   by_cases hz : q s=0
   · simp [relativeRescale,hz]
@@ -250,7 +250,7 @@ theorem relativeRescale_energy (q : σ → ℝ) (u : σ → X → ℝ) (h : X �
     ∑ s,q s*(∫ x,‖relativeRescale q u h s x‖^2 ∂μ)≤∫ x,‖h x‖^2 ∂μ := by
   have hI (s : σ) := norm_square_integrable μ (relativeRescale q u h s) (Real.sqrt (1/q s)*C)
     (mul_nonneg (Real.sqrt_nonneg _) hC) (relativeRescale_measurable q u h hum hm s)
-      (relativeRescale_bound q u h C hq hq1 hu hC hb s)
+      (relativeRescale_bound q u h C hq hq1 hu hb s)
   have hpoint (x : X) : (∑ s,q s*‖relativeRescale q u h s x‖^2)≤‖h x‖^2 := by
     have he : (∑ s,q s*‖relativeRescale q u h s x‖^2)=
         ∑ s,q s*‖rescaledTest (rmean q u x) (u s x) (h x)‖^2:=by
@@ -261,7 +261,7 @@ theorem relativeRescale_energy (q : σ → ℝ) (u : σ → X → ℝ) (h : X �
       · simp [relativeRescale,hz]
     rw [he]
     exact rescaled_test_budget Finset.univ q (fun s=>u s x) (rmean q u x) (h x)
-      (rmean_bounds q u hq hq1 hu x).1 (fun s _=>hq s) (fun s _=>(hu s x).1) rfl
+      (rmean_bounds q u hq hq1 hu x).1 (fun s _=>(hu s x).1) rfl
   have hSumI : Integrable (fun x=>∑ s,q s*‖relativeRescale q u h s x‖^2) μ:=
     integrable_finsetSum _ (fun s _=>(hI s).const_mul _)
   have h := integral_mono hSumI (norm_square_integrable μ h C hC hm hb) hpoint
@@ -289,7 +289,7 @@ theorem actual_relative_composition (q : σ → ℝ) (p : σ → τ → ℝ) (a 
   have hu (s : σ) (x : X):0≤u s x ∧ u s x≤1:=rmean_bounds (p s) (a s) (hp s) (hp1 s) (ha s) x
   have hum (s : σ):Measurable (u s):=rmean_measurable (p s) (a s) (ham s)
   have hgm (s : σ):Measurable (g s):=relativeRescale_measurable q u h hum hm s
-  have hgb (s : σ) (x : X):‖g s x‖≤Real.sqrt (1/q s)*C:=relativeRescale_bound q u h C hq hq1 hu hC
+  have hgb (s : σ) (x : X):‖g s x‖≤Real.sqrt (1/q s)*C:=relativeRescale_bound q u h C hq hq1 hu
       hb s x
   have hgC (s : σ):0≤Real.sqrt (1/q s)*C:=mul_nonneg (Real.sqrt_nonneg _) hC
   have hZ (s : σ) (t : τ) (hqs : 0<q s) (hpt : 0<p s t) : Z (s,t)=A s t+B s := by
@@ -446,7 +446,8 @@ theorem actual_hierarchy_self_bound {ι : Type*} [Fintype ι] (ν : Measure ℝ)
     unfold witnessMean vecMean cmean
     exact continuous_finsetSum _ (fun i _=>continuous_const.mul (by unfold χ;fun_prop))
   have hC : Continuous w := by
-      unfold w rmean; exact continuous_finsetSum _ (fun t _=>continuous_const.mul (haC t))
+      unfold w rmean weightedMaskMean
+      exact continuous_finsetSum _ (fun t _=>continuous_const.mul (haC t))
   have ha (t : τ) (x : ℝ):0≤a t x ∧ a t x≤1:= by
     refine ⟨sq_nonneg _,?_⟩
     have h:=vecMean_bound (q t) (fun i=>χ (s t i)) (hq t) (hq1 t) (fun _ _=>(χ_norm _ _).le) x

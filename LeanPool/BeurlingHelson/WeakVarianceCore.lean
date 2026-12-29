@@ -460,7 +460,7 @@ theorem avgRoot_le_sqrt (p X : τ → ℝ)
 /-- Low-sector square-root splitting, the exact inequality in compression. -/
 theorem low_root_split (p X : τ → ℝ) (d : ℝ)
     (hp : ∀ t, 0 ≤ p t) (hp1 : ∑ t, p t = 1)
-    (hX : ∀ t, 0 ≤ X t) (_hd : 0 ≤ d) :
+    (hX : ∀ t, 0 ≤ X t) :
     avgRoot p X ≤ lowMass p X d * Real.sqrt d +
       Real.sqrt ((1-lowMass p X d) * avgValue p X) := by
   let lo : τ → ℝ := fun t => if X t ≤ d then p t else 0
@@ -543,11 +543,11 @@ theorem one_sub_sqrt_ge_half (h : ℝ) (_h0 : 0 ≤ h) (h1 : h ≤ 1) :
 /-- Pointwise compression gain in the square-root potential. -/
 theorem root_potential_gain (p X : τ → ℝ) (d : ℝ)
     (hp : ∀ t, 0 ≤ p t) (hp1 : ∑ t, p t = 1)
-    (hX : ∀ t, 0 ≤ X t) (hd : 0 ≤ d) :
+    (hX : ∀ t, 0 ≤ X t) (_hd : 0 ≤ d) :
     lowMass p X d / 2 * Real.sqrt (avgValue p X) -
       lowMass p X d * Real.sqrt d ≤
       Real.sqrt (avgValue p X) - avgRoot p X := by
-  have hs := low_root_split p X d hp hp1 hX hd
+  have hs := low_root_split p X d hp hp1 hX
   have hv0 : 0 ≤ avgValue p X := Finset.sum_nonneg (fun t _ =>
     mul_nonneg (hp t) (hX t))
   rw [Real.sqrt_mul (sub_nonneg.mpr (lowMass_bounds p X d hp hp1).2)] at hs

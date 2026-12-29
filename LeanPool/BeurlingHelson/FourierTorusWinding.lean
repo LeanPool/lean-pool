@@ -29,10 +29,7 @@ local instance : IsProbabilityMeasure (volume : Measure UnitAddCircle) :=
   inferInstanceAs (IsProbabilityMeasure AddCircle.haarAddCircle)
 variable {d : Type*} [Fintype d]
 
-theorem phaseExp_line_add (a b : ℝ) : phaseExp (a+b)=phaseExp a*phaseExp b := by
-  unfold phaseExp
-  push_cast
-  rw [add_mul,Complex.exp_add]
+theorem phaseExp_line_add (a b : ℝ) : phaseExp (a+b)=phaseExp a*phaseExp b := phaseExp_add a b
 
 omit [Fintype d] in
 theorem affine_line_translation (f : C(UnitAddTorus d, ℂ)) (v : d → ℝ)
@@ -176,10 +173,7 @@ theorem finite_torus_all_winding (r : ℕ) (f : C(UnitAddTorus (Fin r), ℂ))
 
 /-- The pointwise integer power `f^n` of a unimodular continuous function on the torus. -/
 def torusIntPower (f : C(UnitAddTorus d, ℂ)) (hu : ∀ x, ‖f x‖ = 1) (n : ℤ) : C(UnitAddTorus d,ℂ) :=
-  ⟨fun x=>f x^n, f.continuous.zpow₀ n (fun x=>Or.inl (by
-    intro h
-    have hh := hu x
-    simp [h] at hh))⟩
+  continuousIntPower f (nonzero_of_unimodular f hu) n
 
 omit [Fintype d] in
 theorem torusIntPower_apply (f : C(UnitAddTorus d, ℂ)) (hu : ∀ x, ‖f x‖ = 1) (n : ℤ)

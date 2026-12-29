@@ -119,11 +119,6 @@ theorem measure_lin_sq_energy (h z : X → ℂ) (M C : ℝ)
     _ ≤ μ.real Set.univ*menergy μ z := by simpa [menergy, Complex.normSq_eq_norm_sq] using hCS
     _ ≤ M*menergy μ z := mul_le_mul_of_nonneg_right hM (menergy_nonneg μ z)
 
-private theorem meanM (p : τ → ℝ) (a : τ → X → ℂ)
-    (ham : ∀ t, Measurable (a t)) : Measurable (vecMean p a) := by
-  unfold vecMean cmean
-  exact Finset.measurable_sum _ (fun t _ => measurable_const.mul (ham t))
-
 theorem measure_energy_variance (q : σ → ℝ) (m : σ → X → ℂ)
     (hqm : ∀ s, 0 ≤ q s) (hq1 : ∑ s, q s = 1)
     (hmm : ∀ s, Measurable (m s)) (hm : ∀ s x, ‖m s x‖ ≤ 1) :
@@ -131,13 +126,13 @@ theorem measure_energy_variance (q : σ → ℝ) (m : σ → X → ℂ)
       (∑ s, q s*menergy μ (m s)) - menergy μ (vecMean q m) := by
   have hi (s : σ) : Integrable (fun x => q s * Complex.normSq (m s x - vecMean q m x)) μ := by
     apply Integrable.const_mul
-    apply menergy_integrable μ _ 2 ((hmm s).sub (meanM q m hmm))
+    apply menergy_integrable μ _ 2 ((hmm s).sub (vecMean_measurable q m hmm))
     intro x
     exact (norm_sub_le _ _).trans (by linarith [hm s x, vecMean_bound q m hqm hq1 hm x])
   have hj (s : σ) : Integrable (fun x => q s * Complex.normSq (m s x)) μ :=
     (menergy_integrable μ _ 1 (hmm s) (hm s)).const_mul _
   have hk : Integrable (fun x => Complex.normSq (vecMean q m x)) μ :=
-    menergy_integrable μ _ 1 (meanM q m hmm) (vecMean_bound q m hqm hq1 hm)
+    menergy_integrable μ _ 1 (vecMean_measurable q m hmm) (vecMean_bound q m hqm hq1 hm)
   unfold menergy
   simp_rw [← integral_const_mul]
   rw [← integral_finsetSum _ (fun s _ => hi s), ← integral_finsetSum _ (fun s _ => hj s)]
@@ -160,7 +155,7 @@ theorem measure_test_variance_gain (h : X → ℂ) (q : σ → ℝ) (m : σ → 
   have he (s : σ) :
       Complex.normSq (mlin μ h (fun x => m s x - vecMean q m x)) ≤
         M*menergy μ (fun x => m s x - vecMean q m x) := by
-    apply measure_lin_sq_energy μ _ _ M 2 hM ((hmm s).sub (meanM q m hmm)) _ hh
+    apply measure_lin_sq_energy μ _ _ M 2 hM ((hmm s).sub (vecMean_measurable q m hmm)) _ hh
     intro x
     exact (norm_sub_le _ _).trans (by linarith [hm s x, vecMean_bound q m hq hq1 hm x])
   calc
@@ -200,7 +195,7 @@ theorem measure_split_gain (h : X → ℂ) (q : σ → ℝ) (p : σ → τ → �
     rw [htot] at hparent
     nlinarith [sq_nonneg α]
   have hgain := measure_test_variance_gain μ h q m M hμM hhm hh hq hq1
-    (fun s => meanM (p s) (a s) (ham s))
+    (fun s => vecMean_measurable (p s) (a s) (ham s))
         (fun s x => vecMean_bound (p s) (a s) (hp s) (hp1 s) (ha s) x)
   rw [vecMean_joint]
   change α^2/(2*M) ≤ (∑ s, q s*menergy μ (m s))-menergy μ (vecMean q m)
@@ -247,7 +242,7 @@ theorem measure_select_heavy_bin (a : τ → X → ℂ) (S : Finset τ)
   change α^2/(2*M) ≤ (∑ b, q b * E b) - parent at hg
   have hparent0 : 0 ≤ parent := menergy_nonneg μ _
   have hE (b : ↥(S.image bin)) : E b ≤ M :=
-    menergy_bound μ _ M hμM (meanM (p b) a ham)
+    menergy_bound μ _ M hμM (vecMean_measurable (p b) a ham)
         (vecMean_bound (p b) a (uniformOn_nonneg _) (hp1 b) ha)
   have hg' : α^2/(2*M) ≤ ∑ b, q b*(E b-parent) := by
     simp only [mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul, hq1, one_mul]
@@ -293,8 +288,8 @@ theorem measure_selection_from_bins (a : τ → X → ℂ)
     unfold mass
     positivity
   have hE (S : State) : E S ≤ M :=
-    menergy_bound μ _ M hμM (meanM (uniformOn S.val) a ham) (vecMean_bound (uniformOn S.val) a
-      (uniformOn_nonneg _) (uniformOn_sum _ S.property.2) ha)
+    menergy_bound μ _ M hμM (vecMean_measurable (uniformOn S.val) a ham)
+      (vecMean_bound (uniformOn S.val) a (uniformOn_nonneg _) (uniformOn_sum _ S.property.2) ha)
   have hE0 (S : State) : 0 ≤ E S := menergy_nonneg μ _
   have hnext (S : State) : ¬terminal S → ∃ childS : State,
       E S + α^2/(4*M) ≤ E childS ∧ bmass*mass S ≤ mass childS := by

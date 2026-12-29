@@ -117,7 +117,7 @@ theorem diag_product_unit (p : τ → ℝ) (q : σ → ℝ) (a : τ → X → �
       ring
     rw [he]
     have hd:=hA (fun x=>h x*b s x) (hm.mul (hbm s))
-      ⟨C,hC,strong_test_mul_bound h (b s) C hC hh (fun x=>(hb s x).le)⟩
+      ⟨C,hC,strong_test_mul_bound h (b s) C hh (fun x=>(hb s x).le)⟩
     simpa only [norm_mul,hb,mul_one] using hd
   have hsum : (∑ s,q s*variance p (Z s))≤∫ x,‖h x‖^2*A x ∂μ := by
     calc
@@ -137,19 +137,19 @@ theorem diag_product_unit (p : τ → ℝ) (q : σ → ℝ) (a : τ → X → �
         funext x
         ring
       rw [heq,←strong_mlin_mean μ (fun x=>h x*b s x) p a (hm.mul (hbm s)) C hC
-        (strong_test_mul_bound h (b s) C hC hh (fun x=>(hb s x).le)) ham ha]
+        (strong_test_mul_bound h (b s) C hh (fun x=>(hb s x).le)) ham ha]
       unfold mlin m
       congr 1
       funext x
       ring
     rw [he]
-    exact hB _ (hm.mul hmm) ⟨C,hC,strong_test_mul_bound h m C hC hh hmb⟩
+    exact hB _ (hm.mul hmm) ⟨C,hC,strong_test_mul_bound h m C hh hmb⟩
   calc
     _ ≤ (∫ x,‖h x‖^2*A x ∂μ)+(∫ x,‖h x*m x‖^2*B x ∂μ):=add_le_add hsum houter
     _ = _ := by
       rw [←integral_add (diagonal_integrable μ h A C DA hC hh hAb hm hAm)
         (diagonal_integrable μ (fun x=>h x*m x) B C DB hC
-          (strong_test_mul_bound h m C hC hh hmb) hBb (hm.mul hmm) hBm)]
+          (strong_test_mul_bound h m C hh hmb) hBb (hm.mul hmm) hBm)]
       congr 1
       funext x
       simp only [norm_mul]

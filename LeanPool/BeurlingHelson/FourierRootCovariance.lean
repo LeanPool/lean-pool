@@ -58,7 +58,7 @@ theorem gramKernel_bound (p : τ → ℝ) (b : τ → X → ℂ) (B : ℝ)
     _ = B^2 := by rw [←Finset.sum_mul,hp1,one_mul]
 
 theorem gram_HS_exact (p : τ → ℝ) (b : τ → X → ℂ) (B : ℝ)
-    (hp : ∀ t, 0 ≤ p t) (_hp1 : ∑ t, p t = 1) (hB : 0 ≤ B)
+    (hp : ∀ t, 0 ≤ p t) (hB : 0 ≤ B)
     (hbm : ∀ t, Measurable (b t)) (hb : ∀ t x, ‖b t x‖ ≤ B) :
     (∫ xy : X×X, ‖gramKernel p b xy.1 xy.2‖^2 ∂μ.prod μ) =
         ∑ st : τ×τ,p st.1*p st.2*‖gramInner μ b st.1 st.2‖^2 := by
@@ -152,13 +152,11 @@ theorem weak_centered_HS (p : τ → ℝ) (a : τ → X → ℂ) (α : ℝ)
     (hweak : mweak μ p a (α ^ 2)) :
     (∫ xy : X×X, ‖covResidual p a xy.1 xy.2‖^2 ∂μ.prod μ)≤4*α^2 := by
   let b : τ→X→ℂ := fun t x => a t x-vecMean p a x
-  have hm : Measurable (vecMean p a) := by
-    unfold vecMean cmean
-    exact Finset.measurable_sum _ (fun t _ => measurable_const.mul (ham t))
+  have hm := vecMean_measurable p a ham
   have hbm (t : τ) : Measurable (b t) := (ham t).sub hm
   have hb (t : τ) (x : X) : ‖b t x‖≤2 :=
     (norm_sub_le _ _).trans (by linarith [ha t x,vecMean_bound p a hp hp1 ha x])
-  have h := gram_HS_exact μ p b 2 hp hp1 (by norm_num) hbm hb
+  have h := gram_HS_exact μ p b 2 hp (by norm_num) hbm hb
   have hK : (∫ xy : X×X, ‖gramKernel p b xy.1 xy.2‖^2 ∂μ.prod μ) =
       ∫ xy : X×X, ‖covResidual p a xy.1 xy.2‖^2 ∂μ.prod μ := by
     apply integral_congr_ae
@@ -205,13 +203,13 @@ theorem weak_centered_HS (p : τ → ℝ) (a : τ → X → ℂ) (α : ℝ)
     _ = 4*α^2 := by rw [←Finset.sum_mul,hp1,one_mul]
 
 theorem strong_weak_HS (p : τ → ℝ) (b : τ → X → ℂ) (B α M : ℝ)
-    (hM : 0 < M) (hp : ∀ t, 0 ≤ p t) (hp1 : ∑ t, p t = 1)
+    (hM : 0 < M) (hp : ∀ t, 0 ≤ p t) (_hp1 : ∑ t, p t = 1)
     (hB : 0 ≤ B) (hbm : ∀ t, Measurable (b t)) (hb : ∀ t x, ‖b t x‖ ≤ B)
     (htrace : ∑ t, p t * (∫ x, ‖b t x‖ ^ 2 ∂μ) ≤ M)
     (hStrong : ∀ (h : X → ℂ), Measurable h → (∃ C : ℝ, ∀ x, ‖h x‖ ≤ C) →
       ∑ s, p s * ‖mlin μ h (b s)‖ ^ 2 ≤ α ^ 2 / M * (∫ x, ‖h x‖ ^ 2 ∂μ)) :
     (∫ xy : X×X, ‖gramKernel p b xy.1 xy.2‖^2 ∂μ.prod μ)≤α^2 := by
-  have h := gram_HS_exact μ p b B hp hp1 hB hbm hb
+  have h := gram_HS_exact μ p b B hp hB hbm hb
   have hbound (t : τ) : ∑ s,p s*‖gramInner μ b s t‖^2 ≤ α^2/M*(∫ x,‖b t x‖^2 ∂μ) := by
     let h : X→ℂ := fun x => (starRingEnd ℂ) (b t x)
     have he (s : τ) : gramInner μ b s t = mlin μ h (b s) := by
@@ -244,7 +242,7 @@ theorem strong_weak_HS (p : τ → ℝ) (b : τ → X → ℂ) (B α M : ℝ)
 
 theorem gram_trace_bound (p : τ → ℝ) (b : τ → X → ℂ) (B M : ℝ)
     (hμ : μ.real Set.univ ≤ M)
-    (_hp : ∀ t, 0 ≤ p t) (hB : 0 ≤ B)
+    (hB : 0 ≤ B)
     (hbm : ∀ t, Measurable (b t)) (hb : ∀ t x, ‖b t x‖ ≤ B)
     (hdiag : ∀ x, ∑ t, p t * ‖b t x‖ ^ 2 ≤ 1) :
     ∑ t,p t*(∫ x,‖b t x‖^2 ∂μ)≤M := by

@@ -17,16 +17,14 @@ namespace FourierBank
 
 namespace FourierM8Exponent
 
-/-- Scalar price propagation, with `j,t,n,b,a,d` the positive logarithmic
-charges for J+1, test count, N0+2, grouped count, recursion factor and D0.
-The input estimates are the individual counting steps of the M8 proof. -/
-theorem price_propagation (x y c h q j t n b a d z : ℝ)
+/-- Logarithmic price propagation allowing the extra factor `y` in the bound for `n`. -/
+theorem diagonal_price_propagation (x y c h q j t n b a d z : ℝ)
     (hx : 1 ≤ x) (hy : 1 ≤ y) (hc : 1 ≤ c)
     (_hh0 : 0 ≤ h) (hh : h ≤ c * x)
     (_hq0 : 0 ≤ q) (hq : q ≤ c * x)
     (hj0 : 0 ≤ j) (hj : j ≤ c * x ^ 4 * y)
     (_ht0 : 0 ≤ t) (ht : t ≤ c + (q + 2) * j + c * x ^ 2 * y)
-    (_hn0 : 0 ≤ n) (hn : n ≤ c + c * x ^ 4 + c * x ^ 2 * y * t)
+    (_hn0 : 0 ≤ n) (hn : n ≤ c + c * x ^ 4 * y + c * x ^ 2 * y * t)
     (_hb0 : 0 ≤ b) (hb : b ≤ (h + 1) * j)
     (ha0 : 0 ≤ a) (ha : a ≤ c + 2 * n + 2 * b)
     (hd : d ≤ c * x ^ 2 * y)
@@ -55,8 +53,8 @@ theorem price_propagation (x y c h q j t n b a d z : ℝ)
     mul_le_mul_of_nonneg_left ht' (by positivity)
   have hn1 : c ≤ c^3*x^7*y^2 := by
     simpa using mono 1 0 0 3 7 2 (by omega) (by omega) (by omega)
-  have hn2 : c*x^4 ≤ c^3*x^7*y^2 := by
-    simpa using mono 1 4 0 3 7 2 (by omega) (by omega) (by omega)
+  have hn2 : c*x^4*y ≤ c^3*x^7*y^2 := by
+    simpa using mono 1 4 1 3 7 2 (by omega) (by omega) (by omega)
   have hn' : n ≤ 7*c^3*x^7*y^2 := by nlinarith only [hn,hnp,hn1,hn2]
   have hbp : (h+1)*j ≤ 2*c*x*(c*x^4*y) := by gcongr
   have hb1 : c^2*x^5*y ≤ c^3*x^7*y^2 := by
@@ -69,6 +67,24 @@ theorem price_propagation (x y c h q j t n b a d z : ℝ)
   have hz2 : c*x^2*y ≤ c^4*x^8*y^2 := by
     simpa using mono 1 2 1 4 8 2 (by omega) (by omega) (by omega)
   nlinarith only [hz,hzp,hz1,hz2,hd]
+
+/-- Scalar price propagation, with `j,t,n,b,a,d` the positive logarithmic
+charges for J+1, test count, N0+2, grouped count, recursion factor and D0.
+The input estimates are the individual counting steps of the M8 proof. -/
+theorem price_propagation (x y c h q j t n b a d z : ℝ)
+    (hx : 1 ≤ x) (hy : 1 ≤ y) (hc : 1 ≤ c)
+    (_hh0 : 0 ≤ h) (hh : h ≤ c * x)
+    (_hq0 : 0 ≤ q) (hq : q ≤ c * x)
+    (hj0 : 0 ≤ j) (hj : j ≤ c * x ^ 4 * y)
+    (_ht0 : 0 ≤ t) (ht : t ≤ c + (q + 2) * j + c * x ^ 2 * y)
+    (_hn0 : 0 ≤ n) (hn : n ≤ c + c * x ^ 4 + c * x ^ 2 * y * t)
+    (_hb0 : 0 ≤ b) (hb : b ≤ (h + 1) * j)
+    (ha0 : 0 ≤ a) (ha : a ≤ c + 2 * n + 2 * b)
+    (hd : d ≤ c * x ^ 2 * y)
+    (hz : z ≤ c + h * a + d) : z ≤ 21*c^4*x^8*y^2 := by
+  have hxy : c * x ^ 4 ≤ c * x ^ 4 * y := le_mul_of_one_le_right (by positivity) hy
+  exact diagonal_price_propagation x y c h q j t n b a d z hx hy hc _hh0 hh _hq0 hq
+    hj0 hj _ht0 ht _hn0 (hn.trans (by linarith only [hxy])) _hb0 hb ha0 ha hd hz
 
 /-- Actual recursion from the vacuous deepest base, including the additive
 D0 allowance: no multiplicative factor is assumed for the final step. -/

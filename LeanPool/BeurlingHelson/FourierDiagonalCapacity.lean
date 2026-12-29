@@ -322,45 +322,9 @@ theorem diagonal_price_propagation (x y c h q j t n b a d z : ℝ)
     (_hb0 : 0 ≤ b) (hb : b ≤ (h + 1) * j)
     (ha0 : 0 ≤ a) (ha : a ≤ c + 2 * n + 2 * b)
     (hd : d ≤ c * x ^ 2 * y)
-    (hz : z ≤ c + h * a + d) : z ≤ 21*c^4*x^8*y^2 := by
-  have hx0 : 0 ≤ x := by linarith
-  have hy0 : 0 ≤ y := by linarith
-  have hc0 : 0 ≤ c := by linarith
-  have hxp : ∀ (i k : ℕ), i≤k → x^i≤x^k := fun i k hk => pow_le_pow_right₀ hx hk
-  have hcp : ∀ (i k : ℕ), i≤k → c^i≤c^k := fun i k hk => pow_le_pow_right₀ hc hk
-  have hyp : ∀ (i k : ℕ), i≤k → y^i≤y^k := fun i k hk => pow_le_pow_right₀ hy hk
-  have hc1x : 1 ≤ c*x := by nlinarith [mul_nonneg (sub_nonneg.mpr hc) (sub_nonneg.mpr hx)]
-  have hq' : q+2 ≤ 3*c*x := by linarith
-  have hh' : h+1 ≤ 2*c*x := by linarith
-  have hprod : (q+2)*j ≤ 3*c*x*(c*x^4*y) := by
-    gcongr
-  have mono (i j k i' j' k' : ℕ) (hi : i ≤ i') (hj' : j ≤ j') (hk : k ≤ k') :
-      c^i*x^j*y^k ≤ c^i'*x^j'*y^k' :=
-    mul_le_mul (mul_le_mul (hcp i i' hi) (hxp j j' hj') (by positivity) (by positivity))
-      (hyp k k' hk) (by positivity) (by positivity)
-  have ha1 : c ≤ c^2*x^5*y := by
-    simpa using mono 1 0 0 2 5 1 (by omega) (by omega) (by omega)
-  have ha2 : c*x^2*y ≤ c^2*x^5*y := by
-    simpa using mono 1 2 1 2 5 1 (by omega) (by omega) (by omega)
-  have ht' : t ≤ 5*c^2*x^5*y := by nlinarith only [ht,hprod,ha1,ha2]
-  have hnp : c*x^2*y*t ≤ c*x^2*y*(5*c^2*x^5*y) :=
-    mul_le_mul_of_nonneg_left ht' (by positivity)
-  have hn1 : c ≤ c^3*x^7*y^2 := by
-    simpa using mono 1 0 0 3 7 2 (by omega) (by omega) (by omega)
-  have hn2 : c*x^4*y ≤ c^3*x^7*y^2 := by
-    simpa using mono 1 4 1 3 7 2 (by omega) (by omega) (by omega)
-  have hn' : n ≤ 7*c^3*x^7*y^2 := by nlinarith only [hn,hnp,hn1,hn2]
-  have hbp : (h+1)*j ≤ 2*c*x*(c*x^4*y) := by gcongr
-  have hb1 : c^2*x^5*y ≤ c^3*x^7*y^2 := by
-    simpa using mono 2 5 1 3 7 2 (by omega) (by omega) (by omega)
-  have hb' : b ≤ 2*c^3*x^7*y^2 := by nlinarith only [hb,hbp,hb1]
-  have ha' : a ≤ 19*c^3*x^7*y^2 := by linarith only [ha,hn1,hn',hb']
-  have hzp : h*a ≤ c*x*(19*c^3*x^7*y^2) := by gcongr
-  have hz1 : c ≤ c^4*x^8*y^2 := by
-    simpa using mono 1 0 0 4 8 2 (by omega) (by omega) (by omega)
-  have hz2 : c*x^2*y ≤ c^4*x^8*y^2 := by
-    simpa using mono 1 2 1 4 8 2 (by omega) (by omega) (by omega)
-  nlinarith only [hz,hzp,hz1,hz2,hd]
+    (hz : z ≤ c + h * a + d) : z ≤ 21*c^4*x^8*y^2 :=
+  FourierM8Exponent.diagonal_price_propagation x y c h q j t n b a d z hx hy hc
+    _hh0 hh _hq0 hq hj0 hj _ht0 ht _hn0 hn _hb0 hb ha0 ha hd hz
 
 /-- The explicit constant `10^9 * (1 + 1/c^2 + exp 12 + Cedge)`. -/
 def diagonalConstant (c Cedge : ℝ) : ℝ:=10^9*(1+1/c^2+Real.exp 12+Cedge)

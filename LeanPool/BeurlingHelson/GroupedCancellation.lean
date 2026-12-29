@@ -255,7 +255,7 @@ theorem actual_scan_fiber_coeff (L : List α) (hL : L.Nodup) (A : Finset α)
   rw [he]
   exact subcube_coeff_abs_le_one S T hST
 
-theorem intersection_cube_coeff (U S T V W : Finset α) (hT : T ⊆ U) (_hW : W ⊆ U) :
+theorem intersection_cube_coeff (U S T V W : Finset α) (hT : T ⊆ U) :
     |∑ B∈U.powerset.filter (fun B => (S⊆B ∧ B⊆T) ∧ (V⊆B ∧ B⊆W)),
       (-1:ℤ)^B.card|≤1 := by
   classical
@@ -332,8 +332,7 @@ theorem paired_scan_alternating_coeff (L : List α) (hL : L.Nodup)
           ((insert_cube_bounds V W B b hbW).mpr ⟨hV,hW.trans Finset.inter_subset_left⟩)⟩
     change |∑ B∈U.powerset.filter _, (-1:ℤ)^B.card|≤1
     rw [he]
-    exact intersection_cube_coeff U S (T∩U) (V\{b}) (W∩U)
-      Finset.inter_subset_right Finset.inter_subset_right
+    exact intersection_cube_coeff U S (T∩U) (V\{b}) (W∩U) Finset.inter_subset_right
   · have he : U.powerset.filter
         (fun B => scan test L A ∅=scan test L B ∅ ∧
           scan test L (insert b A) ∅=scan test L (insert b B) ∅) = ∅ := by

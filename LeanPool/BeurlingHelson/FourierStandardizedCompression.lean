@@ -35,7 +35,7 @@ variable {ι α β : Type} [Fintype ι] [Fintype α] [Fintype β]
 
 theorem primitiveValues_outer_mean (p : α → ℝ) (q : α → β → ℝ) (s : α → β → ℝ) (x : ℝ) :
     vecMean p (primitiveValues q s) x=(primitiveMask p q s x:ℂ) := by
-  unfold primitiveValues primitiveMask vecMean cmean rmean
+  unfold primitiveValues primitiveMask vecMean cmean rmean weightedMaskMean
   push_cast
   rfl
 

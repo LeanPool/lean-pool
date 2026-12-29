@@ -19,7 +19,8 @@ namespace FourierBank
 noncomputable section
 namespace FourierCompactActualPowers
 open FourierCompactApproximation FourierCompactActualQualitative FourierCompactSeries
-open FourierCompactPowerScale FourierDiagonalInduction FourierHitCover FourierM8Exponent
+open FourierCircleCoefficients FourierCompactPowerScale FourierDiagonalInduction FourierHitCover
+    FourierM8Exponent
 open scoped BigOperators ENNReal
 variable {G Γ : Type*} [AddCommGroup G] [TopologicalSpace G] [IsTopologicalAddGroup G]
   [CompactSpace G] [PreconnectedSpace G] [AddCommGroup Γ] [Module.IsTorsionFree ℤ Γ]
@@ -27,10 +28,7 @@ variable {G Γ : Type*} [AddCommGroup G] [TopologicalSpace G] [IsTopologicalAddG
 omit [IsTopologicalAddGroup G] [CompactSpace G] [PreconnectedSpace G] [Module.IsTorsionFree ℤ Γ] in
 /-- The pointwise integer power `f^n` of a unimodular continuous function, as a continuous map. -/
 def compactIntPower (f : C(G, ℂ)) (hu : ∀ x, ‖f x‖ = 1) (n : ℤ) : C(G,ℂ):=
-  ⟨fun x=>f x^n, f.continuous.zpow₀ n (fun x=>Or.inl (by
-    intro h
-    have H:=hu x
-    simp [h] at H))⟩
+  continuousIntPower f (nonzero_of_unimodular f hu) n
 
 omit [AddCommGroup G] [IsTopologicalAddGroup G] [CompactSpace G] [PreconnectedSpace G]
     [Module.IsTorsionFree ℤ Γ] in

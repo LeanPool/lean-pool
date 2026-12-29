@@ -22,6 +22,18 @@ open scoped Real
 local notation "T" => (2 * Real.pi)
 local instance : Fact (0<T) := ⟨by positivity⟩
 
+/-- A pointwise integer power of a nowhere-zero continuous complex function. -/
+def continuousIntPower {X : Type*} [TopologicalSpace X]
+    (f : C(X, ℂ)) (hf : ∀ x, f x ≠ 0) (n : ℤ) : C(X, ℂ) :=
+  ⟨fun x => f x ^ n, f.continuous.zpow₀ n (fun x => Or.inl (hf x))⟩
+
+/-- A continuous function with constant norm one has no zeros. -/
+theorem nonzero_of_unimodular {X : Type*} [TopologicalSpace X]
+    (f : C(X, ℂ)) (hu : ∀ x, ‖f x‖ = 1) (x : X) : f x ≠ 0 := by
+  apply norm_ne_zero_iff.mp
+  rw [hu]
+  exact one_ne_zero
+
 /-- Fourier characters in the literal 2π-circle convention. -/
 theorem fourier_circle_char (k : ℤ) (x : ℝ) :
     fourier k (x : AddCircle T)=χ x (k:ℝ) := by

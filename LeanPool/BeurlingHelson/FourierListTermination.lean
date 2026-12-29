@@ -101,7 +101,7 @@ theorem zero_row_witness (ν : Measure ℝ) (p : τ → ℝ) (s : τ → ℝ) (M
   · have h:=singleton_primitive_relative_zero ν (fun x=>‖witnessMean p s x‖^2) M
     simpa using h
   · funext x
-    simp [primitiveMask,rmean]
+    simp [primitiveMask,rmean,weightedMaskMean]
 
 omit [DecidableEq τ] in
 theorem append_witness_and_count (ν : Measure ℝ) (base : ℝ → ℝ) (M c γ : ℝ) (R : ℕ)

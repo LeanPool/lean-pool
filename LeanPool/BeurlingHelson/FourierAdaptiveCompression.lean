@@ -88,7 +88,7 @@ def massDrop (U w : X → ℝ) : ℝ:=∫ x,U x*(1-w x) ∂μ
 
 omit [DecidableEq τ] in
 theorem massDrop_mean (p : τ → ℝ) (U : X → ℝ) (w : τ → X → ℝ)
-    (_hp : ∀ t, 0 ≤ p t) (hp1 : ∑ t, p t = 1)
+    (hp1 : ∑ t, p t = 1)
     (hUm : Measurable U) (hUb : ∀ x, 0 ≤ U x ∧ U x ≤ 1)
     (hwm : ∀ t, Measurable (w t)) (hwb : ∀ t x, 0 ≤ w t x ∧ w t x ≤ 1) :
     massDrop μ U (rmean p w)=∑ t,p t*massDrop μ U (w t) := by
@@ -101,7 +101,7 @@ theorem massDrop_mean (p : τ → ℝ) (U : X → ℝ) (w : τ → X → ℝ)
       simpa using mul_le_mul (hUb x).2 (by linarith [(hwb t x).1]:1-w t x≤1)
         (by linarith [(hwb t x).2]) (by norm_num : (0:ℝ)≤1))
   have he (x : X):U x*(1-rmean p w x)=∑ t,p t*(U x*(1-w t x)):=by
-    unfold rmean
+    unfold rmean weightedMaskMean
     symm
     calc
       _=U x*(∑ t,p t*(1-w t x)):=by
@@ -119,7 +119,7 @@ theorem retained_massDrop (T : Finset τ) (hT : T.Nonempty) (U : X → ℝ) (w :
     (hwm : ∀ t, Measurable (w t)) (hwb : ∀ t x, 0 ≤ w t x ∧ w t x ≤ 1)
     (hγ : ∀ t ∈ T, γ ≤ massDrop μ U (w t)) :
     γ≤massDrop μ U (rmean (uniformOn T) w) := by
-  rw [massDrop_mean μ (uniformOn T) U w (uniformOn_nonneg _) (uniformOn_sum _ hT) hUm hUb hwm hwb]
+  rw [massDrop_mean μ (uniformOn T) U w (uniformOn_sum _ hT) hUm hUb hwm hwb]
   calc
     _=∑ t,uniformOn T t*γ:=by rw [←Finset.sum_mul,uniformOn_sum _ hT,one_mul]
     _≤_:=Finset.sum_le_sum (fun t _=>by

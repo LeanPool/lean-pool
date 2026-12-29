@@ -49,11 +49,11 @@ variable {X : Type*}
 
 theorem padL_rmean (p : α → ℝ) (w : α ⊕ β → X → ℝ) (x : X) :
     rmean (padL p) w x=rmean p (fun a=>w (Sum.inl a)) x := by
-  simp [rmean,padL,Fintype.sum_sum_type]
+  simp [rmean,weightedMaskMean,padL,Fintype.sum_sum_type]
 
 theorem padR_rmean (p : β → ℝ) (w : α ⊕ β → X → ℝ) (x : X) :
     rmean (padR p) w x=rmean p (fun b=>w (Sum.inr b)) x := by
-  simp [rmean,padR,Fintype.sum_sum_type]
+  simp [rmean,weightedMaskMean,padR,Fintype.sum_sum_type]
 
 theorem padL_vecMean (p : α → ℝ) (w : α ⊕ β → X → ℂ) (x : X) :
     vecMean (padL p) w x=vecMean p (fun a=>w (Sum.inl a)) x := by

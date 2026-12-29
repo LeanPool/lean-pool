@@ -413,24 +413,19 @@ theorem integrated_relative_gap (R : Y × Y → ℝ) (a b : Y → ℝ) (M : ℝ)
   field_simp; norm_num
 
 /-- The `p`-weighted average of the masks `w t` at `x`. -/
-def avgMask (p : τ → ℝ) (w : τ → Y → ℝ) (x : Y) : ℝ := ∑ t, p t*w t x
+def avgMask (p : τ → ℝ) (w : τ → Y → ℝ) (x : Y) : ℝ := weightedMaskMean p w x
 
 omit [MeasurableSpace Y] [TopologicalSpace Y] [BorelSpace Y] [SecondCountableTopology Y] in
 theorem avgMask_bounds (p : τ → ℝ) (w : τ → Y → ℝ)
     (hp : ∀ t, 0 ≤ p t) (hp1 : ∑ t, p t = 1)
     (hw : ∀ t x, 0 ≤ w t x) (hw1 : ∀ t x, w t x ≤ 1) (x : Y) :
-    0 ≤ avgMask p w x ∧ avgMask p w x ≤ 1 := by
-  unfold avgMask
-  refine ⟨Finset.sum_nonneg (fun t _ => mul_nonneg (hp t) (hw t x)),?_⟩
-  rw [← hp1]
-  exact Finset.sum_le_sum (fun t _ => by
-    simpa using mul_le_mul_of_nonneg_left (hw1 t x) (hp t))
+    0 ≤ avgMask p w x ∧ avgMask p w x ≤ 1 :=
+  weightedMaskMean_bounds p w hp hp1 hw hw1 x
 
 omit [TopologicalSpace Y] [BorelSpace Y] [SecondCountableTopology Y] in
 theorem avgMask_measurable (p : τ → ℝ) (w : τ → Y → ℝ)
-    (hwm : ∀ t, Measurable (w t)) : Measurable (avgMask p w) := by
-  unfold avgMask
-  exact Finset.measurable_sum _ (fun t _ => measurable_const.mul (hwm t))
+    (hwm : ∀ t, Measurable (w t)) : Measurable (avgMask p w) :=
+  weightedMaskMean_measurable p w hwm
 
 omit [TopologicalSpace Y] [BorelSpace Y] [SecondCountableTopology Y] in
 theorem novelty_concave (R : Y × Y → ℝ) (p : τ → ℝ) (w : τ → Y → ℝ)

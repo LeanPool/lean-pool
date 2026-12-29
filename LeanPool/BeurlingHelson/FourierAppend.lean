@@ -35,7 +35,7 @@ theorem singleton_primitive_relative_zero (w : ℝ → ℝ) (M : ℝ) :
     relWeakComplex ν (fun _ : Unit=>1) (fun _ : Unit=>w) M 0 := by
   intro h hm hb he
   have hz (x : ℝ) : vdev (fun _ : Unit=>1) (fun _ : Unit=>w) () x=0 := by
-    unfold vdev rmean dev
+    unfold vdev rmean weightedMaskMean dev
     simp
   simp only [Finset.univ_unique,Finset.sum_singleton,one_mul]
   have heq : (fun x=>h x*(vdev (fun _ : Unit=>1) (fun _ : Unit=>w) () x:ℂ))=fun _=>0 := by
@@ -69,7 +69,7 @@ theorem append_mask_properties (p : τ → ℝ) (s : τ → ℝ) (M c : ℝ)
     (by norm_num) (by linarith) hP hP1 hq hq1 (fun _=>hStrong) hRel
   have he : primitiveMask P q t=w := by
     funext x
-    simp [primitiveMask,RelativeMeasureEntropy.rmean,P,q,t,w]
+    simp [primitiveMask,RelativeMeasureEntropy.rmean,weightedMaskMean,P,q,t,w]
   dsimp only at H
   rw [he] at H
   exact ⟨H.1,H.2.1,H.2.2.1,H.2.2.2.2.2.2.2.2⟩

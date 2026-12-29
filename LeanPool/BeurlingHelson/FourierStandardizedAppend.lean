@@ -126,9 +126,9 @@ theorem actual_standardized_level_zero_append (θ : ℝ → ℂ) (base : ℝ →
     · exact fun _=>uniformOn_sum _ hT
     · exact fun _=>hDiag
     · intro h hm hb
-      simp [varianceWeight,pointVar,variance,cmean,e]
+      simp [varianceWeight,pointVar,WeakMeasureCore.pointwiseVariance,variance,cmean,e]
     · funext y
-      simp [primitiveMask,RelativeMeasureEntropy.rmean,e]
+      simp [primitiveMask,RelativeMeasureEntropy.rmean,weightedMaskMean,e]
   exact ⟨T,hT,hsub,hT20,hStd,hNew,hDiag,hRow⟩
 
 theorem actual_standardized_concrete_append

@@ -94,7 +94,6 @@ theorem bool_image_full (S A : Finset τ) (hS : S.Nonempty)
     exact Finset.mem_image.mpr ⟨t,(Finset.mem_inter.mp ht).1,by simp [(Finset.mem_inter.mp ht).2]⟩
 
 omit [Fintype τ] in theorem image_bool_sum (S A : Finset τ)
-    (_hfull : S.image (fun t => decide (t ∈ A)) = Finset.univ)
     (F : ↥(S.image (fun t => decide (t ∈ A))) → ℝ)
     (bt bf : ↥(S.image (fun t => decide (t ∈ A))))
     (hbt : bt.val = true) (hbf : bf.val = false) :
@@ -115,24 +114,25 @@ omit [Fintype τ] in theorem image_bool_sum (S A : Finset τ)
 section Actual
 variable {X : Type*} [MeasurableSpace X] (μ : Measure X) [IsFiniteMeasure μ]
 
-omit [DecidableEq τ] in
-private theorem meanM (p : τ → ℝ) (a : τ → X → ℂ)
-    (ham : ∀ t, Measurable (a t)) : Measurable (vecMean p a) := by
-  unfold vecMean cmean
-  exact Finset.measurable_sum _ (fun t _ => measurable_const.mul (ham t))
-
-theorem actual_entropy_split (a : τ → X → ℂ) (S : Finset τ) (hS : S.Nonempty)
+/-- A dyadic cut bounds the mean binary price for a test with excess variance. -/
+theorem entropy_split_from_variance (a : τ → X → ℂ) (S : Finset τ) (hS : S.Nonempty)
     (M α : ℝ) (hM : 0 < M) (hα : 0 < α)
-    (hμM : μ.real Set.univ ≤ M) (ham : ∀ t, Measurable (a t))
-    (ha : ∀ t x, ‖a t x‖ ≤ 1)
-    (hbad : ¬mweak μ (uniformOn S) a (α^2)) :
-    ∃ T : Finset τ,T.Nonempty ∧ T ⊂ S ∧
-      Real.log ((S.card:ℝ)/(T.card:ℝ))≤(16*M/α^2)*
-        (menergy μ (vecMean (uniformOn T) a)-menergy μ (vecMean (uniformOn S) a)) := by
+    (ham : ∀ t, Measurable (a t)) (ha : ∀ t x, ‖a t x‖ ≤ 1)
+    (h : X → ℂ) (hhm : Measurable h) (Ctest : ℝ) (hh : ∀ x, ‖h x‖ ≤ Ctest)
+    (hvar : α ^ 2 < variance (uniformOn S) (fun i => mlin μ h (a i)))
+    (gain : ∀ {ι : Type} [Fintype ι] (q : ι → ℝ) (m : ι → X → ℂ),
+      (∀ i, 0 ≤ q i) → (∑ i, q i = 1) → (∀ i, Measurable (m i)) →
+        (∀ i x, ‖m i x‖ ≤ 1) →
+      variance q (fun i => mlin μ h (m i)) ≤
+        M * ((∑ i, q i * menergy μ (m i)) - menergy μ (vecMean q m))) :
+    ∃ A : Finset τ,
+      let bin : τ → Bool := fun i=>decide (i∈A)
+      let Q := childProb S bin
+      let E := fun j : ↥(S.image bin)=>menergy μ (vecMean (uniformOn (child S bin j.val)) a)
+      S.image bin=Finset.univ ∧
+      (∑ j,Q j*(-Real.log (Q j))) ≤
+        (16*M/α^2)*((∑ j,Q j*E j)-menergy μ (vecMean (uniformOn S) a)) := by
   classical
-  rw [mweak_iff_variance μ _ _ _ ham ha (uniformOn_nonneg _) (uniformOn_sum _ hS)] at hbad
-  push Not at hbad
-  obtain ⟨h,hhm,hh,hvar⟩ := hbad
   let p := uniformOn S
   let Z := fun t => mlin μ h (a t)
   let Z0 := cmean p Z
@@ -172,7 +172,7 @@ theorem actual_entropy_split (a : τ → X → ℂ) (S : Finset τ) (hS : S.None
     rw [true_child]
     exact (uniform_mass_inter S A).symm
   have hQf : Q bf=1-q := by
-    have h := image_bool_sum S A hfull Q bt bf rfl rfl
+    have h := image_bool_sum S A Q bt bf rfl rfl
     rw [hQ1,hQt] at h
     linarith
   have hPs (j : ↥(S.image bin)) : ∑ i,P j i=1 :=
@@ -183,11 +183,12 @@ theorem actual_entropy_split (a : τ → X → ℂ) (S : Finset τ) (hS : S.None
     rw [←vecMean_joint Q P (fun _ => a)]
     funext x
     exact child_joint_mean S hS bin (fun i => a i x)
-  have hm (j : ↥(S.image bin)) : Measurable (m j) := meanM (P j) a ham
+  have hm (j : ↥(S.image bin)) : Measurable (m j) := vecMean_measurable (P j) a ham
   have hmb (j : ↥(S.image bin)) (x : X) : ‖m j x‖≤1 :=
     vecMean_bound (P j) a (hP j) (hPs j) ha x
   have hzmean : cmean Q (fun j => mlin μ h (m j))=Z0 := by
-    rw [←mlin_mean μ h Q m hhm hh hm hmb,hmean,mlin_mean μ h p a hhm hh ham ha]
+    rw [←bounded_mlin_mean μ h Q m hhm Ctest hh hm hmb,hmean,bounded_mlin_mean μ h p a hhm
+        Ctest hh ham ha]
   have hvtrue : t≤∑ i,P bt i*(sgn*u i) := by
     calc
       t = ∑ i,P bt i*t := by rw [←Finset.sum_mul,hPs bt,one_mul]
@@ -207,7 +208,7 @@ theorem actual_entropy_split (a : τ → X → ℂ) (S : Finset τ) (hS : S.None
       _ = _ := by
         simp_rw [coord_sub,mul_sub]
         rw [Finset.sum_sub_distrib,←coord_cmean,←Finset.sum_mul,hPs bt,one_mul,
-          ←mlin_mean μ h (P bt) a hhm hh ham ha]
+          ←bounded_mlin_mean μ h (P bt) a hhm Ctest hh ham ha]
         simp only [m]
         ring
   have htest : t^2≤Complex.normSq (mlin μ h (m bt)-Z0) := by
@@ -232,7 +233,7 @@ theorem actual_entropy_split (a : τ → X → ℂ) (S : Finset τ) (hS : S.None
   have hvarLower : q*t^2≤variance Q (fun j => mlin μ h (m j)) := by
     rw [hvareq]
     exact hfbt.trans hsum
-  have hgain := measure_test_variance_gain μ h Q m M hμM hhm hh hQ hQ1 hm hmb
+  have hgain := gain Q m hQ hQ1 hm hmb
   rw [hmean] at hgain
   have hΔ : q*t^2≤M*((∑ j,Q j*E j)-parent) := hvarLower.trans hgain
   have hD : 0≤(∑ j,Q j*E j)-parent := by
@@ -256,66 +257,99 @@ theorem actual_entropy_split (a : τ → X → ℂ) (S : Finset τ) (hS : S.None
           _ ≤ (16/α^2)*M := mul_le_mul_of_nonneg_right he hM.le
           _ = _ := by ring
   have hent : ∑ j,Q j*(-Real.log (Q j))=binaryEntropy q := by
-    rw [image_bool_sum S A hfull _ bt bf rfl rfl,hQt,hQf]
+    rw [image_bool_sum S A _ bt bf rfl rfl,hQt,hQf]
     unfold binaryEntropy
     ring
-  have hprice' : (∑ j,Q j*(-Real.log (Q j))) ≤
-      ∑ j,Q j*((16*M/α^2)*(E j-parent)) := by
-    rw [hent]
-    have he : (∑ j,Q j*((16*M/α^2)*(E j-parent))) =
-        (16*M/α^2)*((∑ j,Q j*E j)-parent) := by
-      calc
-        _ = ∑ j,(16*M/α^2)*(Q j*(E j-parent)) := by
-          apply Finset.sum_congr rfl; intro j _; ring
-        _ = _ := by
-            rw [←Finset.mul_sum]
-            congr 1
-            simp only [mul_sub,Finset.sum_sub_distrib,←Finset.sum_mul,hQ1,one_mul]
-    rw [he]
-    exact hprice
-  obtain ⟨j,hj,hjprice⟩ := exists_priced_child Q E parent (16*M/α^2) hQ hQ1 hprice'
+  refine ⟨A,hfull,?_⟩
+  change (∑ j,Q j*(-Real.log (Q j)))≤(16*M/α^2)*((∑ j,Q j*E j)-parent)
+  rwa [hent]
+
+omit [Fintype τ] in
+/-- A two-way split with a bound on its mean price supplies a strictly smaller child. -/
+theorem entropy_priced_child [Finite τ] (S A : Finset τ) (hS : S.Nonempty)
+    (E : Finset τ → ℝ) (C : ℝ)
+    (hfull : S.image (fun i => decide (i ∈ A)) = Finset.univ)
+    (hprice :
+      let bin : τ → Bool := fun i => decide (i ∈ A)
+      let Q := childProb S bin
+      (∑ j, Q j * (-Real.log (Q j))) ≤
+        C * ((∑ j, Q j * E (child S bin j.val)) - E S)) :
+    ∃ T : Finset τ, T.Nonempty ∧ T ⊂ S ∧
+      Real.log ((S.card : ℝ) / (T.card : ℝ)) ≤ C * (E T - E S) := by
+  classical
+  let bin : τ → Bool := fun i => decide (i ∈ A)
+  let Q := childProb S bin
+  let energy := fun j : ↥(S.image bin) => E (child S bin j.val)
+  have hQ1 : ∑ j, Q j = 1 := childProb_sum S hS bin
+  have hprice' : (∑ j, Q j * (-Real.log (Q j))) ≤ ∑ j, Q j * (C * (energy j - E S)) := by
+    change _ ≤ C * ((∑ j, Q j * energy j) - E S) at hprice
+    convert hprice using 1
+    calc
+      _ = ∑ j, C * (Q j * (energy j - E S)) :=
+        Finset.sum_congr rfl (fun j _ => by ring)
+      _ = _ := by
+        rw [← Finset.mul_sum]
+        congr 1
+        simp only [mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul, hQ1, one_mul]
+  obtain ⟨j, _, hjprice⟩ := exists_priced_child Q energy (E S) C
+    (childProb_nonneg S bin) hQ1 hprice'
   let T := child S bin j.val
   have hT : T.Nonempty := child_nonempty S bin j
-  have hsub : T⊆S := Finset.filter_subset _ _
-  have hqj : Q j<1 := by
-    cases hjv : j.val
-    · have he : j=bf := Subtype.ext hjv
-      rw [he,hQf]
-      linarith
-    · have he : j=bt := Subtype.ext hjv
-      rw [he,hQt]
-      exact hq1
-  have hss : T⊂S := by
-    refine Finset.ssubset_iff_subset_ne.mpr ⟨hsub,?_⟩
+  have hss : T ⊂ S := by
+    refine Finset.ssubset_iff_subset_ne.mpr ⟨Finset.filter_subset _ _, ?_⟩
     intro he
-    change ((T.card:ℝ)/(S.card:ℝ))<1 at hqj
-    rw [he,div_self (by exact_mod_cast hS.card_ne_zero)] at hqj
-    linarith
-  have hlog : Real.log ((S.card:ℝ)/(T.card:ℝ))=-Real.log (Q j) := by
-    change Real.log ((S.card:ℝ)/(T.card:ℝ))=-Real.log ((T.card:ℝ)/(S.card:ℝ))
-    rw [show (S.card:ℝ)/(T.card:ℝ)=((T.card:ℝ)/(S.card:ℝ))⁻¹ by field_simp,Real.log_inv]
-  exact ⟨T,hT,hss,by rw [hlog]; exact hjprice⟩
+    have allBits (bit : Bool) : bit ∈ S.image bin := by
+      change bit ∈ S.image (fun i => decide (i ∈ A))
+      rw [hfull]
+      exact Finset.mem_univ _
+    obtain ⟨i, hi, hbin⟩ := Finset.mem_image.mp (allBits (!j.val))
+    have hiT : i ∈ T := by rwa [he]
+    have h := (Finset.mem_filter.mp hiT).2
+    rw [hbin] at h
+    cases hj : j.val <;> simp [hj] at h
+  have hlog : Real.log ((S.card : ℝ) / (T.card : ℝ)) = -Real.log (Q j) := by
+    change Real.log ((S.card : ℝ) / (T.card : ℝ)) = -Real.log ((T.card : ℝ) / (S.card : ℝ))
+    rw [show (S.card : ℝ) / (T.card : ℝ) = ((T.card : ℝ) / (S.card : ℝ))⁻¹ by field_simp,
+      Real.log_inv]
+  exact ⟨T, hT, hss, by rw [hlog]; exact hjprice⟩
 
-/-- Actual finite positive measure weak selection without the logarithmic loss.
-This is the same model as the previous explicit binned selection, now
-with a single binary entropy price and a logarithmic greedy path. -/
-theorem actual_entropy_selection (a : τ → X → ℂ) (S : Finset τ) (hS : S.Nonempty)
+theorem actual_entropy_split (a : τ → X → ℂ) (S : Finset τ) (hS : S.Nonempty)
+    (M α : ℝ) (hM : 0 < M) (hα : 0 < α)
+    (hμM : μ.real Set.univ ≤ M) (ham : ∀ t, Measurable (a t))
+    (ha : ∀ t x, ‖a t x‖ ≤ 1)
+    (hbad : ¬mweak μ (uniformOn S) a (α^2)) :
+    ∃ T : Finset τ,T.Nonempty ∧ T ⊂ S ∧
+      Real.log ((S.card:ℝ)/(T.card:ℝ))≤(16*M/α^2)*
+        (menergy μ (vecMean (uniformOn T) a)-menergy μ (vecMean (uniformOn S) a)) := by
+  classical
+  rw [mweak_iff_variance μ _ _ _ ham ha (uniformOn_nonneg _) (uniformOn_sum _ hS)] at hbad
+  push Not at hbad
+  obtain ⟨h,hhm,hh,hvar⟩ := hbad
+  obtain ⟨A, hfull, hprice⟩ := entropy_split_from_variance μ a S hS M α hM hα ham ha
+    h hhm 1 hh hvar (fun q m => measure_test_variance_gain μ h q m M hμM hhm hh)
+  exact entropy_priced_child S A hS (fun T => menergy μ (vecMean (uniformOn T) a))
+    (16 * M / α^2) hfull hprice
+
+/-- Iterate a split that pays the logarithmic price from the gain in mean energy. -/
+theorem actual_entropy_selection_of_split (a : τ → X → ℂ) (S : Finset τ) (hS : S.Nonempty)
     (M α : ℝ) (hM : 1 ≤ M) (hα : 0 < α)
     (hμM : μ.real Set.univ ≤ M) (ham : ∀ t, Measurable (a t))
-    (ha : ∀ t x, ‖a t x‖ ≤ 1) :
-    ∃ T : Finset τ,T.Nonempty ∧ T⊆S ∧ mweak μ (uniformOn T) a (α^2) ∧
-      Real.exp (-16*M^2/α^2) ≤ (T.card:ℝ)/(S.card:ℝ) := by
+    (ha : ∀ t x, ‖a t x‖ ≤ 1) (good : Finset τ → Prop)
+    (step : ∀ T : Finset τ, T.Nonempty → ¬good T →
+      ∃ U : Finset τ, U.Nonempty ∧ U ⊂ T ∧ Real.log ((T.card : ℝ) / (U.card : ℝ)) ≤
+        (16 * M / α^2) * (menergy μ (vecMean (uniformOn U) a) -
+          menergy μ (vecMean (uniformOn T) a))) :
+    ∃ T : Finset τ, T.Nonempty ∧ T ⊆ S ∧ good T ∧
+      Real.exp (-16 * M^2 / α^2) ≤ (T.card : ℝ) / (S.card : ℝ) := by
   classical
   let E : Finset τ → ℝ := fun T => menergy μ (vecMean (uniformOn T) a)
-  let good : Finset τ → Prop := fun T => mweak μ (uniformOn T) a (α^2)
   let C : ℝ := 16*M/α^2
   have hC : 0≤C := by dsimp [C]; positivity
-  have hM' : 0<M := by linarith
   have hE : ∀ T : Finset τ,0≤E T ∧ E T≤M := by
     intro T
     refine ⟨menergy_nonneg μ _,?_⟩
     by_cases hn : T.Nonempty
-    · exact menergy_bound μ _ M hμM (meanM (uniformOn T) a ham)
+    · exact menergy_bound μ _ M hμM (vecMean_measurable (uniformOn T) a ham)
         (vecMean_bound (uniformOn T) a (uniformOn_nonneg _) (uniformOn_sum T hn) ha)
     · have he : T=∅ := Finset.not_nonempty_iff_eq_empty.mp hn
       have hu : vecMean (uniformOn T) a=fun _=>0 := by
@@ -325,13 +359,23 @@ theorem actual_entropy_selection (a : τ → X → ℂ) (S : Finset τ) (hS : S.
       rw [hu]
       simp [menergy]
       linarith
-  have step (T : Finset τ) (hT : T.Nonempty) (hbad : ¬good T) :
-      ∃ U : Finset τ,U.Nonempty ∧ U⊂T ∧ Real.log ((T.card:ℝ)/(U.card:ℝ))≤C*(E U-E T) :=
-    actual_entropy_split μ a T hT M α hM' hα hμM ham ha hbad
   obtain ⟨T,hT,hsub,hg,hprice⟩ := entropy_descent_fraction good E C M hC hE step S hS
   have he : -C*M = -16*M^2/α^2 := by dsimp [C]; ring
   rw [he] at hprice
   exact ⟨T,hT,hsub,hg,hprice⟩
+
+/-- Actual finite positive measure weak selection without the logarithmic loss.
+This is the same model as the previous explicit binned selection, now
+with a single binary entropy price and a logarithmic greedy path. -/
+theorem actual_entropy_selection (a : τ → X → ℂ) (S : Finset τ) (hS : S.Nonempty)
+    (M α : ℝ) (hM : 1 ≤ M) (hα : 0 < α)
+    (hμM : μ.real Set.univ ≤ M) (ham : ∀ t, Measurable (a t))
+    (ha : ∀ t x, ‖a t x‖ ≤ 1) :
+    ∃ T : Finset τ,T.Nonempty ∧ T⊆S ∧ mweak μ (uniformOn T) a (α^2) ∧
+      Real.exp (-16*M^2/α^2) ≤ (T.card:ℝ)/(S.card:ℝ) :=
+  actual_entropy_selection_of_split μ a S hS M α hM hα hμM ham ha
+    (fun T => mweak μ (uniformOn T) a (α^2))
+    (fun T hT => actual_entropy_split μ a T hT M α (by linarith) hα hμM ham ha)
 
 end Actual
 end EntropyMeasureSelection

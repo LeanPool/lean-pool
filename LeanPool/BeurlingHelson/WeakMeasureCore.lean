@@ -18,6 +18,29 @@ public import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
 namespace FourierBank
 
 noncomputable section
+open scoped BigOperators
+
+/-- The finite weighted pointwise mean of a family of real-valued masks. -/
+def weightedMaskMean {X τ : Type*} [Fintype τ] (p : τ → ℝ) (w : τ → X → ℝ) (x : X) : ℝ :=
+  ∑ t, p t * w t x
+
+/-- The weighted pointwise mean of measurable masks is measurable. -/
+theorem weightedMaskMean_measurable {X τ : Type*} [Fintype τ] [MeasurableSpace X]
+    (p : τ → ℝ) (w : τ → X → ℝ) (hw : ∀ t, Measurable (w t)) :
+    Measurable (weightedMaskMean p w) :=
+  Finset.measurable_sum _ (fun t _ => measurable_const.mul (hw t))
+
+/-- Nonnegative weights of sum one preserve the unit interval. -/
+theorem weightedMaskMean_bounds {X τ : Type*} [Fintype τ] (p : τ → ℝ) (w : τ → X → ℝ)
+    (hp : ∀ t, 0 ≤ p t) (hp1 : ∑ t, p t = 1)
+    (hw : ∀ t x, 0 ≤ w t x) (hw1 : ∀ t x, w t x ≤ 1) (x : X) :
+    0 ≤ weightedMaskMean p w x ∧ weightedMaskMean p w x ≤ 1 := by
+  unfold weightedMaskMean
+  refine ⟨Finset.sum_nonneg (fun t _ => mul_nonneg (hp t) (hw t x)), ?_⟩
+  rw [← hp1]
+  exact Finset.sum_le_sum (fun t _ => by
+    simpa using mul_le_mul_of_nonneg_left (hw1 t x) (hp t))
+
 namespace WeakMeasureCore
 open scoped BigOperators
 open MeasureTheory WeakVarianceCore
@@ -37,17 +60,50 @@ private theorem bounded_integrable {f : X → ℂ} (hf : Measurable f)
     (C : ℝ) (hb : ∀ x, ‖f x‖ ≤ C) : Integrable f μ := by
   exact (integrable_const C).mono' hf.aestronglyMeasurable (Filter.Eventually.of_forall hb)
 
-private theorem mean_measurable (p : τ → ℝ) (a : τ → X → ℂ)
+/-- A finite weighted mean of measurable complex functions is measurable. -/
+theorem vecMean_measurable (p : τ → ℝ) (a : τ → X → ℂ)
     (ha : ∀ t, Measurable (a t)) : Measurable (vecMean p a) := by
   unfold vecMean cmean
   exact Finset.measurable_sum _ (fun t _ => measurable_const.mul (ha t))
+
+omit [MeasurableSpace X] in
+/-- Variance across the family at a fixed point. -/
+def pointwiseVariance (p : τ → ℝ) (a : τ → X → ℂ) (x : X) : ℝ :=
+  variance p (fun t => a t x)
+
+omit [MeasurableSpace X] in
+theorem pointwiseVariance_nonneg (p : τ → ℝ) (a : τ → X → ℂ) (hp : ∀ t, 0 ≤ p t) (x : X) :
+    0≤pointwiseVariance p a x :=
+  Finset.sum_nonneg (fun t _=>mul_nonneg (hp t) (Complex.normSq_nonneg _))
+
+omit [MeasurableSpace X] in
+theorem pointwiseVariance_le_one (p : τ → ℝ) (a : τ → X → ℂ)
+    (hp : ∀ t, 0 ≤ p t) (hp1 : ∑ t, p t = 1) (ha : ∀ t x, ‖a t x‖ ≤ 1) (x : X) :
+    pointwiseVariance p a x≤1 := by
+  unfold pointwiseVariance
+  rw [variance_second_moment _ _ hp1]
+  have H : ∑ t,p t*Complex.normSq (a t x)≤1:=by
+    calc
+      _ ≤ ∑ t,p t*1 := Finset.sum_le_sum (fun t _=>mul_le_mul_of_nonneg_left
+        (by rw [Complex.normSq_eq_norm_sq]; nlinarith [ha t x,norm_nonneg (a t x)]) (hp t))
+      _ = _ := by simp [hp1]
+  linarith [Complex.normSq_nonneg (cmean p (fun t=>a t x))]
+
+/-- The pointwise variance of a measurable family is measurable for any weights. -/
+theorem pointwiseVariance_measurable (p : τ → ℝ) (a : τ → X → ℂ) (ha : ∀ t, Measurable (a t)) :
+    Measurable (pointwiseVariance p a) := by
+  unfold pointwiseVariance variance
+  apply Finset.measurable_sum
+  intro t _
+  exact measurable_const.mul
+    (Complex.continuous_normSq.measurable.comp ((ha t).sub (vecMean_measurable p a ha)))
 
 private theorem residual_measurable (p : τ → ℝ) (a : τ → X → ℂ)
     (ha : ∀ t, Measurable (a t)) (y : X) :
     Measurable (fun x => covResidual p a x y) := by
   unfold covResidual cmean
   exact Finset.measurable_sum _ (fun t _ =>
-    measurable_const.mul (((ha t).sub (mean_measurable p a ha)).mul_const _))
+    measurable_const.mul (((ha t).sub (vecMean_measurable p a ha)).mul_const _))
 
 /-- The conjugate phase `conj z / ‖z‖`, set to zero at `z = 0`. -/
 def phasePolar (z : ℂ) : ℂ := if z = 0 then 0 else (starRingEnd ℂ) z / (‖z‖ : ℂ)
@@ -84,7 +140,7 @@ theorem mlin_residual_swap (h : X → ℂ) (p : τ → ℝ) (a : τ → X → �
       ∑ t, (p t : ℂ) * mlin μ h (fun x => a t x - vecMean p a x) *
         (starRingEnd ℂ) (a t y) := by
   have hInt (t : τ) : Integrable (fun x => h x * (a t x - vecMean p a x)) μ := by
-    apply bounded_integrable μ (hhm.mul ((ham t).sub (mean_measurable p a ham))) 2
+    apply bounded_integrable μ (hhm.mul ((ham t).sub (vecMean_measurable p a ham))) 2
     intro x
     change ‖h x * (a t x - vecMean p a x)‖ ≤ 2
     rw [norm_mul]
@@ -173,7 +229,7 @@ theorem measurable_covResidual_pair (p : τ → ℝ) (a : τ → X → ℂ)
     Measurable (fun xy : X × X => covResidual p a xy.1 xy.2) := by
   unfold covResidual cmean
   exact Finset.measurable_sum _ (fun t _ => measurable_const.mul
-    ((((ham t).sub (mean_measurable p a ham)).comp measurable_fst).mul
+    ((((ham t).sub (vecMean_measurable p a ham)).comp measurable_fst).mul
      (Complex.continuous_conj.measurable.comp ((ham t).comp measurable_snd))))
 
 theorem measure_polar_pair (p : τ → ℝ) (a : τ → X → ℂ) (κ M : ℝ)
@@ -202,12 +258,15 @@ theorem measure_polar_pair (p : τ → ℝ) (a : τ → X → ℂ) (κ M : ℝ)
 
 section Linear
 variable {σ : Type*} [Fintype σ]
-theorem mlin_mean (h : X → ℂ) (p : τ → ℝ) (a : τ → X → ℂ)
-    (hhm : Measurable h) (hh : ∀ x, ‖h x‖ ≤ 1)
+/-- Linearity of the pairing in a finite weighted mean, for a bounded measurable test. -/
+theorem bounded_mlin_mean (h : X → ℂ) (p : τ → ℝ) (a : τ → X → ℂ)
+    (hhm : Measurable h) (C : ℝ) (hh : ∀ x, ‖h x‖ ≤ C)
     (ham : ∀ t, Measurable (a t)) (ha : ∀ t x, ‖a t x‖ ≤ 1) :
     mlin μ h (vecMean p a) = cmean p (fun t => mlin μ h (a t)) := by
   have hInt (t : τ) : Integrable (fun x => h x*a t x) μ :=
-    bounded_integrable μ (hhm.mul (ham t)) 1 (fun x => bounded_test_mul h (a t) hh (ha t) x)
+    bounded_integrable μ (hhm.mul (ham t)) C (fun x => by
+      rw [norm_mul]
+      exact (mul_le_mul_of_nonneg_left (ha t x) (norm_nonneg _)).trans (by simpa using hh x))
   unfold mlin cmean
   have he : (fun x => h x * vecMean p a x) =
       fun x => ∑ t, (p t:ℂ) * (h x * a t x) := by
@@ -219,6 +278,12 @@ theorem mlin_mean (h : X → ℂ) (p : τ → ℝ) (a : τ → X → ℂ)
   rw [he, integral_finsetSum _ (fun t _ => (hInt t).const_mul _)]
   simp only [integral_const_mul]
 
+theorem mlin_mean (h : X → ℂ) (p : τ → ℝ) (a : τ → X → ℂ)
+    (hhm : Measurable h) (hh : ∀ x, ‖h x‖ ≤ 1)
+    (ham : ∀ t, Measurable (a t)) (ha : ∀ t x, ‖a t x‖ ≤ 1) :
+    mlin μ h (vecMean p a) = cmean p (fun t => mlin μ h (a t)) :=
+  bounded_mlin_mean μ h p a hhm 1 hh ham ha
+
 theorem mlin_centered (h : X → ℂ) (p : τ → ℝ) (a : τ → X → ℂ)
     (hhm : Measurable h) (hh : ∀ x, ‖h x‖ ≤ 1)
     (ham : ∀ t, Measurable (a t)) (ha : ∀ t x, ‖a t x‖ ≤ 1)
@@ -229,7 +294,7 @@ theorem mlin_centered (h : X → ℂ) (p : τ → ℝ) (a : τ → X → ℂ)
   have hI : Integrable (fun x => h x*a t x) μ :=
     bounded_integrable μ (hhm.mul (ham t)) 1 (fun x => bounded_test_mul h (a t) hh (ha t) x)
   have hJ : Integrable (fun x => h x*vecMean p a x) μ :=
-    bounded_integrable μ (hhm.mul (mean_measurable p a ham)) 1
+    bounded_integrable μ (hhm.mul (vecMean_measurable p a ham)) 1
       (fun x => bounded_test_mul h (vecMean p a) hh (vecMean_bound p a hp hp1 ha) x)
   unfold mlin
   simp only [mul_sub]
@@ -297,7 +362,7 @@ theorem mweak_product (p : τ → ℝ) (q : σ → ℝ) (a : τ → X → ℂ)
       ring
     rw [heq]
     exact (mweak_iff_variance μ q b W hbm hb hq hq1).1 hW _
-      (hhm.mul (mean_measurable p a ham)) (bounded_test_mul h (vecMean p a) hh
+      (hhm.mul (vecMean_measurable p a ham)) (bounded_test_mul h (vecMean p a) hh
         (vecMean_bound p a hp hp1 ha))
   have hsum : (∑ s, q s * variance p (Z s)) ≤ V := by
     calc
@@ -335,7 +400,7 @@ theorem mweak_mixture (q : σ → ℝ) (p : σ → τ → ℝ)
       funext s
       exact (mlin_mean μ h (p s) (a s) hhm hh (ham s) (ha s)).symm
     rw [he]
-    exact (mweak_iff_variance μ q _ W (fun s => mean_measurable (p s) (a s) (ham s))
+    exact (mweak_iff_variance μ q _ W (fun s => vecMean_measurable (p s) (a s) (ham s))
       (fun s x => vecMean_bound (p s) (a s) (hp s) (hp1 s) (ha s) x) hq hq1).1 hW h hhm hh
   exact add_le_add hi ho
 

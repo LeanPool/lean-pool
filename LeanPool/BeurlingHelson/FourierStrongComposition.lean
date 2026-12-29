@@ -35,7 +35,7 @@ theorem strongWeak_to_mweak (p : τ → ℝ) (a : τ → X → ℂ) (M V : ℝ)
   exact hStrong h hm ⟨1,by norm_num,hb⟩ he
 
 omit [MeasurableSpace X] in
-theorem strong_test_mul_bound (h b : X → ℂ) (C : ℝ) (_hC : 0 ≤ C)
+theorem strong_test_mul_bound (h b : X → ℂ) (C : ℝ)
     (hh : ∀ x, ‖h x‖ ≤ C) (hb : ∀ x, ‖b x‖ ≤ 1) (x : X) :
     ‖h x*b x‖≤C := by
   rw [norm_mul]
@@ -45,7 +45,7 @@ theorem strong_test_mul_energy (h b : X → ℂ) (C : ℝ) (hC : 0 ≤ C)
     (hm : Measurable h) (bm : Measurable b) (hh : ∀ x, ‖h x‖ ≤ C) (hb : ∀ x, ‖b x‖ ≤ 1) :
     (∫ x,‖h x*b x‖^2 ∂μ)≤∫ x,‖h x‖^2 ∂μ := by
   have hpI := norm_square_integrable μ (fun x=>h x*b x) C hC (hm.mul bm)
-      (strong_test_mul_bound h b C hC hh hb)
+      (strong_test_mul_bound h b C hh hb)
   have hhI := norm_square_integrable μ h C hC hm hh
   exact integral_mono hpI hhI (fun x=>by
     apply (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mpr
@@ -60,7 +60,7 @@ theorem mstrong_product (p : τ → ℝ) (q : σ → ℝ) (a : τ → X → ℂ)
     strongWeak μ (joint q (fun _=>p)) (fun st x=>a st.2 x*b st.1 x) M (V+W) := by
   have hprodM : ∀ st : σ×τ,Measurable (fun x=>a st.2 x*b st.1 x) :=fun st=>(ham st.2).mul (hbm st.1)
   have hprodB : ∀ (st : σ×τ) x,‖a st.2 x*b st.1 x‖≤1 :=fun st=>strong_test_mul_bound (a st.2)
-      (b st.1) 1 (by norm_num) (ha st.2) (hb st.1)
+      (b st.1) 1 (ha st.2) (hb st.1)
   have hj0 : ∀ st,0≤joint q (fun _=>p) st:=fun st=>mul_nonneg (hq st.1) (hp st.2)
   have hj1 : ∑ st,joint q (fun _=>p) st=1:=by
       simp [joint,Fintype.sum_prod_type,←Finset.mul_sum,hp1,hq1]
@@ -79,7 +79,7 @@ theorem mstrong_product (p : τ → ℝ) (q : σ → ℝ) (a : τ → X → ℂ)
       ring
     rw [he]
     exact (strong_weak_iff_variance μ p a M V ham ha hp hp1).1 hV _ (hhm.mul (hbm s))
-      ⟨C,hC,strong_test_mul_bound h (b s) C hC hh (hb s)⟩
+      ⟨C,hC,strong_test_mul_bound h (b s) C hh (hb s)⟩
       ((strong_test_mul_energy μ h (b s) C hC hhm (hbm s) hh (hb s)).trans hh2)
   have hmeanM:=strong_meanM p a ham
   have hmeanB := vecMean_bound p a hp hp1 ha
@@ -93,14 +93,14 @@ theorem mstrong_product (p : τ → ℝ) (q : σ → ℝ) (a : τ → X → ℂ)
         funext x
         ring
       rw [heq,←strong_mlin_mean μ (fun x=>h x*b s x) p a (hhm.mul (hbm s)) C hC
-        (strong_test_mul_bound h (b s) C hC hh (hb s)) ham ha]
+        (strong_test_mul_bound h (b s) C hh (hb s)) ham ha]
       unfold mlin
       congr 1
       funext x
       ring
     rw [he]
     exact (strong_weak_iff_variance μ q b M W hbm hb hq hq1).1 hW _ (hhm.mul hmeanM)
-      ⟨C,hC,strong_test_mul_bound h (vecMean p a) C hC hh hmeanB⟩
+      ⟨C,hC,strong_test_mul_bound h (vecMean p a) C hh hmeanB⟩
       ((strong_test_mul_energy μ h (vecMean p a) C hC hhm hmeanM hh hmeanB).trans hh2)
   have hsum : (∑ s,q s*variance p (Z s))≤V:=by
     calc
@@ -224,10 +224,10 @@ theorem relative_to_ordinary (p : τ → ℝ) (a : τ → X → ℝ) (M V : ℝ)
     unfold b
     rw [Complex.norm_real,Real.norm_of_nonneg (Real.sqrt_nonneg _)]
     simpa using Real.sqrt_le_sqrt (rmean_bounds p a hp hp1 ha x).2
-  have hg := hRel g (hm.mul hbm) ⟨C,hC,strong_test_mul_bound h b C hC hcb hbb⟩
+  have hg := hRel g (hm.mul hbm) ⟨C,hC,strong_test_mul_bound h b C hcb hbb⟩
     ((strong_test_mul_energy μ h b C hC hm hbm hcb hbb).trans hE)
   have hemean (x : X):vecMean p (fun t x=>(a t x:ℂ)) x=(rmean p a x:ℂ):=by
-    unfold vecMean cmean rmean
+    unfold vecMean cmean rmean weightedMaskMean
     push_cast
     rfl
   have he (t : τ) (hpt : 0<p t) :

@@ -23,7 +23,7 @@ variable {X τ : Type*} [MeasurableSpace X] [Fintype τ]
 variable (μ : Measure X) [IsFiniteMeasure μ]
 
 /-- The `p`-weighted average of the masks `w t` at `x`. -/
-def meanMask (p : τ → ℝ) (w : τ → X → ℝ) (x : X) : ℝ := ∑ t,p t*w t x
+def meanMask (p : τ → ℝ) (w : τ → X → ℝ) (x : X) : ℝ := weightedMaskMean p w x
 
 /-- The `p`-average of the products `w t x * w t y`. -/
 def pairMean (p : τ → ℝ) (w : τ → X → ℝ) (x y : X) : ℝ := ∑ t,p t*w t x*w t y
@@ -35,14 +35,8 @@ def normalized (p : τ → ℝ) (w : τ → X → ℝ) (t : τ) (x : X) : ℝ :=
 omit [MeasurableSpace X] in
 theorem mean_bounds (p : τ → ℝ) (w : τ → X → ℝ) (hp : ∀ t, 0 ≤ p t) (hp1 : ∑ t, p t = 1)
     (hw : ∀ t x, 0 ≤ w t x) (hw1 : ∀ t x, w t x ≤ 1) (x : X) :
-    0≤meanMask p w x ∧ meanMask p w x≤1 := by
-  constructor
-  · exact Finset.sum_nonneg (fun t _=>mul_nonneg (hp t) (hw t x))
-  · unfold meanMask
-    calc
-      _≤∑ t,p t:=Finset.sum_le_sum
-          (fun t _=>by simpa using mul_le_mul_of_nonneg_left (hw1 t x) (hp t))
-      _=1:=hp1
+    0≤meanMask p w x ∧ meanMask p w x≤1 :=
+  weightedMaskMean_bounds p w hp hp1 hw hw1 x
 
 omit [MeasurableSpace X] in
 theorem pair_bounds (p : τ → ℝ) (w : τ → X → ℝ) (hp : ∀ t, 0 ≤ p t) (hp1 : ∑ t, p t = 1)
@@ -127,8 +121,8 @@ theorem normalized_pair (p : τ → ℝ) (w : τ → X → ℝ) (hp : ∀ t, 0 �
   rw [mul_assoc,div_mul_div_comm,←mul_div_assoc,←mul_assoc]
 
 omit [MeasurableSpace X] in
-theorem pair_zero (p : τ → ℝ) (w : τ → X → ℝ) (hp : ∀ t, 0 < p t) (_hp1 : ∑ t, p t = 1)
-    (hw : ∀ t x, 0 ≤ w t x) (_hw1 : ∀ t x, w t x ≤ 1) (x y : X)
+theorem pair_zero (p : τ → ℝ) (w : τ → X → ℝ) (hp : ∀ t, 0 < p t)
+    (hw : ∀ t x, 0 ≤ w t x) (x y : X)
     (hz : meanMask p w x * meanMask p w y = 0) :
     pairMean p w x y=0 := by
   have hzero (x : X) (t : τ) (hm : meanMask p w x=0) : w t x=0 := by
@@ -151,7 +145,7 @@ theorem normalized_diag (p : τ → ℝ) (w : τ → X → ℝ) (hp : ∀ t, 0 �
   have ha := mean_bounds p w hp hp1 hw hw1 x
   have ha' : 0≤a ∧ a≤1 := ha
   have hpair : pairMean p w x x≤a := by
-    unfold pairMean a meanMask
+    unfold pairMean a meanMask weightedMaskMean
     apply Finset.sum_le_sum
     intro t _
     simpa only [mul_one] using mul_le_mul_of_nonneg_left (hw1 t x) (mul_nonneg (hp t) (hw t x))
@@ -163,7 +157,7 @@ theorem normalized_diag (p : τ → ℝ) (w : τ → X → ℝ) (hp : ∀ t, 0 �
     nlinarith [sq_nonneg a]
 
 theorem meanMask_measurable (p : τ → ℝ) (w : τ → X → ℝ) (hwm : ∀ t, Measurable (w t)) :
-    Measurable (meanMask p w) := Finset.measurable_sum _ (fun t _=>measurable_const.mul (hwm t))
+    Measurable (meanMask p w) := weightedMaskMean_measurable p w hwm
 
 theorem pairMean_measurable (p : τ → ℝ) (w : τ → X → ℝ) (hwm : ∀ t, Measurable (w t)) :
     Measurable (fun xy : X×X=>pairMean p w xy.1 xy.2) :=
@@ -201,7 +195,7 @@ theorem normalized_root_HS (p : τ → ℝ) (w : τ → X → ℝ) (β M : ℝ)
   have hdiag (x : X) : ∑ t,p t*‖v t x‖^2≤1 := by
     simp only [v,Complex.norm_real,Real.norm_eq_abs,sq_abs]
     exact normalized_diag p w (fun t=>(hp t).le) hp1 hw hw1 x
-  have htrace := gram_trace_bound μ p v B M hμ (fun t=>(hp t).le) hB hvm hv hdiag
+  have htrace := gram_trace_bound μ p v B M hμ hB hvm hv hdiag
   have hHS := strong_weak_HS μ p v B β M hM (fun t=>(hp t).le) hp1 hB hvm hv htrace hStrong
   let F : X×X→ℝ:=fun xy=>Real.sqrt (pairMean p w xy.1 xy.2)-
       Real.sqrt (meanMask p w xy.1*meanMask p w xy.2)
@@ -248,7 +242,7 @@ theorem normalized_root_HS (p : τ → ℝ) (w : τ → X → ℝ) (β M : ℝ)
         (pair_bounds p w (fun t=>(hp t).le) hp1 hw hw1 _ _).1
       (mul_nonneg (mean_bounds p w (fun t=>(hp t).le) hp1 hw hw1 _).1
         (mean_bounds p w (fun t=>(hp t).le) hp1 hw hw1 _).1)
-      (pair_zero p w hp hp1 hw hw1 _ _)
+      (pair_zero p w hp hw _ _)
   exact (integral_mono hFI hKI hpoint).trans hHS
 
 theorem bounded_square_triangle {Y : Type*} [MeasurableSpace Y] (ρ : Measure Y) [IsFiniteMeasure ρ]

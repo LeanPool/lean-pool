@@ -33,7 +33,7 @@ theorem primitiveVariance_le (p : τ → ℝ) (w : τ → X → ℝ)
     (hp : ∀ t, 0 ≤ p t) (hw : ∀ t x, 0 ≤ w t x) (hw1 : ∀ t x, w t x ≤ 1) (x : X) :
     primitiveVariance p w x ≤ meanMask p w x * (1-meanMask p w x) := by
   have hpair : pairMean p w x x≤meanMask p w x := by
-    unfold pairMean meanMask
+    unfold pairMean meanMask weightedMaskMean
     apply Finset.sum_le_sum
     intro t _
     simpa only [mul_one] using mul_le_mul_of_nonneg_left (hw1 t x) (mul_nonneg (hp t) (hw t x))
@@ -188,7 +188,7 @@ theorem diag_centered_form (p : τ → ℝ) (w : τ → X → ℝ) (e lam M : �
   obtain ⟨C,hC⟩:=hb
   have hh := hCov g hm ⟨max C 0,le_max_right _ _,fun x=>(hC x).trans (le_max_left _ _)⟩
   have hcm (x:X) : vecMean p (fun t x=>(w t x:ℂ)) x = (meanMask p w x:ℂ) := by
-    simp [vecMean,cmean,meanMask]
+    simp [vecMean,cmean,meanMask,weightedMaskMean]
   unfold variance at hh
   simp only [Complex.normSq_eq_norm_sq] at hh
   have heq (t:τ) := StrongEntropySelector.strong_mlin_centered μ g p (fun t x=>(w t x:ℂ))
@@ -295,7 +295,7 @@ theorem diag_primitive_root_HS (ν : Measure ℝ) [IsFiniteMeasure ν] (p : τ �
     have hn (t:τ) : ‖a t x‖=1:=χ_norm _ _
     simp only [hn,one_pow,mul_one,hp1] at hv
     linarith only [hv,sq_nonneg (‖cmean p (fun t=>a t x)‖)]
-  have htrace := gram_trace_bound ν p b 2 M hν hp (by norm_num) hbm hb hdiag
+  have htrace := gram_trace_bound ν p b 2 M hν (by norm_num) hbm hb hdiag
   have hCov' : FourierDiagonalCovariance.diagBound ν p a (fun _=>2*lam/M) := by
     apply FourierDiagonalCovariance.diag_mono ν p a
       (FourierDiagonalCovariance.diagWeight p a (lam/M) e) (fun _=>2*lam/M)

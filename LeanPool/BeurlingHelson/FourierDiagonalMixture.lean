@@ -23,40 +23,25 @@ variable {X τ σ : Type*} [MeasurableSpace X] [Fintype τ] [Fintype σ]
 variable (μ : Measure X) [IsFiniteMeasure μ]
 
 /-- The variance under `p` of the values `a t x` at the point `x`. -/
-def pointVar (p : τ → ℝ) (a : τ → X → ℂ) (x : X) : ℝ:=variance p (fun t=>a t x)
+def pointVar (p : τ → ℝ) (a : τ → X → ℂ) (x : X) : ℝ := pointwiseVariance p a x
 
 omit [MeasurableSpace X] in
 theorem pointVar_second (p : τ → ℝ) (a : τ → X → ℂ) (hp1 : ∑ t, p t = 1) (x : X) :
     pointVar p a x=(∑ t,p t*‖a t x‖^2)-‖vecMean p a x‖^2 := by
-  unfold pointVar vecMean
+  unfold pointVar pointwiseVariance vecMean
   rw [variance_second_moment _ _ hp1]
   simp only [Complex.normSq_eq_norm_sq]
 
 theorem pointVar_measurable (p : τ → ℝ) (a : τ → X → ℂ)
-    (hp1 : ∑ t, p t = 1) (ham : ∀ t, Measurable (a t)) :
-    Measurable (pointVar p a) := by
-  have hsum : Measurable (fun x=>∑ t,p t*‖a t x‖^2) :=
-    Finset.measurable_sum _ (fun t _=>measurable_const.mul ((ham t).norm.pow_const 2))
-  have hmean := (strong_meanM p a ham).norm.pow_const 2
-  have he : pointVar p a = fun x=>(∑ t,p t*‖a t x‖^2)-‖vecMean p a x‖^2:=funext
-      (pointVar_second p a hp1)
-  rw [he]
-  exact hsum.sub hmean
+    (ham : ∀ t, Measurable (a t)) :
+    Measurable (pointVar p a) :=
+  pointwiseVariance_measurable p a ham
 
 omit [MeasurableSpace X] in
 theorem pointVar_bounds (p : τ → ℝ) (a : τ → X → ℂ)
     (hp : ∀ t, 0 ≤ p t) (hp1 : ∑ t, p t = 1) (ha : ∀ t x, ‖a t x‖ ≤ 1) (x : X) :
-    0≤pointVar p a x ∧ pointVar p a x≤1 := by
-  constructor
-  · unfold pointVar variance
-    exact Finset.sum_nonneg (fun t _=>mul_nonneg (hp t) (Complex.normSq_nonneg _))
-  · rw [pointVar_second p a hp1]
-    have hsum : (∑ t,p t*‖a t x‖^2)≤1:=by
-      calc
-        _≤∑ t,p t*1:=Finset.sum_le_sum (fun t _=>mul_le_mul_of_nonneg_left
-          (by nlinarith [norm_nonneg (a t x),ha t x]) (hp t))
-        _=1:=by simp [hp1]
-    linarith [sq_nonneg ‖vecMean p a x‖]
+    0≤pointVar p a x ∧ pointVar p a x≤1 :=
+  ⟨pointwiseVariance_nonneg p a hp x, pointwiseVariance_le_one p a hp hp1 ha x⟩
 
 omit [MeasurableSpace X] in
 theorem pointVar_mixture (q : σ → ℝ) (p : σ → τ → ℝ) (a : σ → τ → X → ℂ)
@@ -112,10 +97,10 @@ def varianceWeight (p : τ → ℝ) (a : τ → X → ℂ) (k e : ℝ) (x : X) :
   k*(pointVar p a x+e)
 
 theorem varianceWeight_measurable (p : τ → ℝ) (a : τ → X → ℂ) (k e : ℝ)
-    (hp1 : ∑ t, p t = 1) (ham : ∀ t, Measurable (a t)) :
+    (ham : ∀ t, Measurable (a t)) :
     Measurable (varianceWeight p a k e) := by
   let V:=pointVar p a
-  have hm : Measurable V:=pointVar_measurable p a hp1 ham
+  have hm : Measurable V:=pointVar_measurable p a ham
   change Measurable (fun x=>k*(V x+e))
   fun_prop
 
@@ -182,8 +167,8 @@ theorem standardized_variance_mixture (q : σ → ℝ) (p : σ → τ → ℝ) (
   have h := diag_mixture μ q p a (fun s=>varianceWeight (p s) (a s) k e)
     (varianceWeight q (fun s=>vecMean (p s) (a s)) k f) (fun _=>k*(1+e)) (k*(1+f))
     hq hq1 hp1 ham ha
-    (fun s=>varianceWeight_measurable _ _ _ _ (hp1 s) (ham s))
-    (varianceWeight_measurable _ _ _ _ hq1 (fun s=>strong_meanM _ _ (ham s)))
+    (fun s=>varianceWeight_measurable _ _ _ _ (ham s))
+    (varianceWeight_measurable _ _ _ _ (fun s=>strong_meanM _ _ (ham s)))
     (fun s=>varianceWeight_bound _ _ _ _ (hp s) (hp1 s) (ha s) hk he)
     (varianceWeight_bound _ _ _ _ hq hq1 (fun s=>vecMean_bound _ _ (hp s) (hp1 s) (ha s)) hk hf)
     hA hB
@@ -204,7 +189,7 @@ theorem standardized_raw_mixture (q : σ → ℝ) (p : σ → τ → ℝ) (a : �
     (varianceWeight q (fun s=>vecMean (p s) (a s)) k f) (fun _=>k*(1+e)) (k*(1+f))
     hq hq1 hp1 ham ha
     (fun s=>diagWeight_measurable _ _ _ _ (ham s))
-    (varianceWeight_measurable _ _ _ _ hq1 (fun s=>strong_meanM _ _ (ham s)))
+    (varianceWeight_measurable _ _ _ _ (fun s=>strong_meanM _ _ (ham s)))
     (fun s=>diagWeight_bound _ _ _ _ (hp s) (hp1 s) (ha s) hk he)
     (varianceWeight_bound _ _ _ _ hq hq1 (fun s=>vecMean_bound _ _ (hp s) (hp1 s) (ha s)) hk hf)
     hA hB
@@ -298,7 +283,7 @@ theorem primitive_zero_level (ν : Measure ℝ) [IsFiniteMeasure ν]
   · intro x
     exact witness_square_exact p s x
   · intro h hm hb
-    simp [variance,varianceWeight,pointVar,cmean]
+    simp [variance,varianceWeight,pointVar,pointwiseVariance,cmean]
 
 end ActualHistory
 
