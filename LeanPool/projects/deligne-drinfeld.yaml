@@ -17,9 +17,11 @@ source:
   commit: 25d68c071b4859f800ddbe07a3d51f37830104d2
   project_path: lean/OAI/Algebra/Drinfeld
   notes: >-
-    The 21 files of lean/OAI/Algebra/Drinfeld, ported from Lean 4.34.1 to Lean 4.36.0 with
-    explicit Mathlib imports, the module system and the pool's style linters. The OAI namespace
-    prefix is dropped; the proofs are otherwise those of the source.
+    The port adapts the 21 upstream files from Lean 4.34.1 to Lean 4.36.0 with explicit Mathlib
+    imports and the module system. It drops the OAI namespace prefix and shares scalar-independent
+    proofs between the rational and real developments, including braid and category proofs in
+    BraidCore and SolutionCategories. It removes the unused braid models and the unused real
+    completion.
 license: Apache-2.0
 status: verified
 provenance: AI
