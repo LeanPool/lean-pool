@@ -134,10 +134,11 @@ nothing. Up to 2400 CPU seconds of unchanged sources, ten minutes on a runner,
 the job compiles them instead of restoring the pool. That covers 88% of the
 projects, and every new one.
 
-Each check still runs. Text checks, registry checks and `lint-style` read the
-whole pool. Lint, the audits and the challenge check run for the affected
-projects (`--units`), and receipts of the others are carried over unread. The
-merge queue still builds and checks the whole pool before anything reaches main.
+Each check still runs. The text and registry checks read the whole pool.
+`lint-style` runs as in the other modes. Lint, the audits and the challenge check
+run for the affected projects (`--units`), and receipts of the others are carried
+over unread. The merge queue still builds and checks the whole pool before
+anything reaches main.
 
 On December 29, 2026 the job took 5 minutes 54 seconds for RowlandPrimes, 6
 minutes 42 seconds for RegularTilings, and 6 minutes 25 seconds for

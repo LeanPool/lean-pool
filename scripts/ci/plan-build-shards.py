@@ -102,9 +102,11 @@ NON_INPUTS = re.compile(
 PROJECT_CONTENT = re.compile(r"LeanPool/(?!projects/)([A-Za-z]\w*)(?:\.lean|/.+)")
 PROJECT_CARD = re.compile(r"LeanPool/projects/[^/]+\.yaml")
 CARD_PROJECT = re.compile(r"^entry_module: LeanPool\.(\w+)", re.MULTILINE)
+# The keywords are optional because a long module name may follow them on a line
+# of its own. A line of prose that starts with a module only adds that project.
 POOL_IMPORT = (
-    r"^[[:space:]]*(public[[:space:]]+)?(meta[[:space:]]+)?import[[:space:]]+"
-    r"(all[[:space:]]+)?LeanPool\.[^.[:space:]]+"
+    r"^[[:space:]]*((public[[:space:]]+)?(meta[[:space:]]+)?import[[:space:]]+"
+    r"(all[[:space:]]+)?)?LeanPool\.[^.[:space:]]+"
 )
 # A dependency scan can require a build for these known review entry points.
 # Every other Python path needs a build because imports may be dynamic.

@@ -275,15 +275,17 @@ def test_dirty_projects_are_sharded_by_cost_only_when_large(
 def small_pool(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     """Projects without measured costs, whose predicted seconds are their bytes.
 
-    `Consumer` imports `Library`, which imports `Base`; `Heavy` costs more than
-    a pull request's job may compile again, and `UsesHeavy` imports it.
+    `Consumer` imports `Library`, with the module on a line of its own, and
+    `Library` imports `Base`; `Heavy` costs more than a pull request's job may
+    compile again, and `UsesHeavy` imports it.
     """
     imports = {"Consumer": "Library", "Library": "Base", "UsesHeavy": "Heavy"}
     for name in ("Base", "Consumer", "Heavy", "Library", "Other", "UsesHeavy"):
         project = tmp_path / "pool/LeanPool" / name
         project.mkdir(parents=True)
         imported = imports.get(name)
-        header = f"public import LeanPool.{imported}.Main\n" if imported else ""
+        gap = "\n    " if name == "Consumer" else " "
+        header = f"public import{gap}LeanPool.{imported}.Main\n" if imported else ""
         (project / "Main.lean").write_text(f"module\n{header}-- proof\n")
         (project / "Imports.lean").write_text(f"import LeanPool.{name}.Main\n")
     padding = "-" * PLANNER["RECOMPILE_SECONDS"]
