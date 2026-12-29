@@ -10,7 +10,7 @@ Modified for Lean Pool: module paths; only the declarations used by `SteffenPoly
 are kept. -/
 module
 
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.LinearAlgebra.Matrix.Notation
 
