@@ -209,8 +209,7 @@ theorem leaf_bound (cat : Fin 4 → List (CatCol bf.Vtx)) (hT : ∀ l, ∀ e ∈
     by_cases h : ∃ G ∈ Gs, ∀ p' : ℕ, fp.bmask I G 1 (p' + 1) (X v)
     · have e : grp v = some (Classical.choose h) := dite_eq_left_of_eq_true (eq_true h)
       rw [e, Option.some_inj] at hg
-      subst hg
-      exact Classical.choose_spec h
+      subst hg; exact Classical.choose_spec h
     · have e : grp v = none := dite_eq_right_of_eq_false (eq_false h)
       rw [e] at hg; exact absurd hg (by simp)
   -- a present vertex for every current group
@@ -270,8 +269,7 @@ theorem leaf_bound (cat : Fin 4 → List (CatCol bf.Vtx)) (hT : ∀ l, ∀ e ∈
         · exfalso
           obtain ⟨-, w, hw, hc, -⟩ := hold 0
           have := (fp.K.color_mem bf.admT bf.admT_X_card_le hw).1
-          have : Lf.k = 1 := hℓ
-          omega
+          have : Lf.k = 1 := hℓ; omega
         · have hgu : g ≠ u := fun he => hlowup (hg'.trans (congrArg some he))
           have hgt : g ≠ t := fun he => hlt (hg'.trans (congrArg some he))
           obtain ⟨b', hbu, hbt, hgb⟩ := fin4_fourth u t g hut hgu hgt
@@ -290,8 +288,7 @@ theorem leaf_bound (cat : Fin 4 → List (CatCol bf.Vtx)) (hT : ∀ l, ∀ e ∈
             rfl
           refine ⟨g, b', hgu, hgt, hbu, hbt, hgb, fun y => ∀ p : Fin fp.P,
             fp.cmask I (Lf.k - 1) (p + 1) y, fun p => hold p, ?_⟩
-          rw [hxg]
-          exact hR.mono (fun _ h => h) (level_le hτo' (hcN0 g) (hcN g) hτo)
+          rw [hxg]; exact hR.mono (fun _ h => h) (level_le hτo' (hcN0 g) (hcN g) hτo)
       · exact absurd hcur hnot)
     (fun v _ G₀ hg => by
       obtain ⟨hG₀, hxG₀⟩ := hgrp v G₀ hg
@@ -305,8 +302,7 @@ theorem leaf_bound (cat : Fin 4 → List (CatCol bf.Vtx)) (hT : ∀ l, ∀ e ∈
     (fun G hG => by
       have hrt : Lf.role t = 1 := Lf.role_t
       refine ⟨?_, ?_⟩
-      · rw [hrt]
-        exact hc G
+      · rw [hrt]; exact hc G
       · refine (hcb G).trans ?_
         rw [div_le_iff₀ hsr]
         have hN := Real.sqrt_le_sqrt (hNt G hG)

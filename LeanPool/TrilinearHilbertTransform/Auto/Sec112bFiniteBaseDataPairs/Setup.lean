@@ -539,15 +539,13 @@ theorem predictorDelay_group (κ : LocalKernelClass) {d e : ℕ} {A : QuadraticC
       _ ≤ ‖T₁ I‖ + ‖T₂ I‖ + ∑ ℓ ∈ L, ‖coef ℓ (dyadicGridLength G I.1)‖ * ‖sd ℓ I‖ := by
           rw [one_mul]
           refine (norm_add_le _ _).trans (add_le_add (norm_sub_le _ _) ?_)
-          refine (norm_sum_le _ _).trans (le_of_eq ?_)
-          simp only [norm_mul]
+          exact (norm_sum_le _ _).trans (le_of_eq (by simp only [norm_mul]))
   -- the separated sums
   have hsep : ∑ I ∈ S', dyadicGridLength G I.1 * ∑ ℓ ∈ L, ‖coef ℓ (dyadicGridLength G I.1)‖ * ‖sd
       ℓ I‖ ≤ Dl ^ 2 * (delayConst κ * ((2 : ℝ)⁻¹ ^ K₀ + (1 + K₀) * Real.sqrt ε) * (1 + Dl) ^ 4 *
       Ea * Kb * Eb) := by
     have hX : 0 ≤ delayConst κ * ((2 : ℝ)⁻¹ ^ K₀ + (1 + K₀) * Real.sqrt ε) * (1 + Dl) ^ 4 *
-        Ea * Kb * Eb := by
-      have := delayConst_nonneg κ; positivity
+        Ea * Kb * Eb := by have := delayConst_nonneg κ; positivity
     calc ∑ I ∈ S', dyadicGridLength G I.1 * ∑ ℓ ∈ L, ‖coef ℓ (dyadicGridLength G I.1)‖ * ‖sd ℓ I‖
         = ∑ ℓ ∈ L, ∑ I ∈ S', dyadicGridLength G I.1 *
             (‖coef ℓ (dyadicGridLength G I.1)‖ * ‖sd ℓ I‖) := by
@@ -561,9 +559,10 @@ theorem predictorDelay_group (κ : LocalKernelClass) {d e : ℕ} {A : QuadraticC
               dyadicGridLength G I.1 * (‖coef ℓ (dyadicGridLength G I.1)‖ * ‖sd ℓ I‖) = 0 :=
             Finset.sum_eq_zero fun I hI => by rw [not_not.mp (Finset.mem_filter.mp hI).2]; simp
           rw [h0, add_zero]
-          calc ∑ I ∈ S'.filter (fun I => coef ℓ (dyadicGridLength G I.1) ≠ 0), dyadicGridLength G
-              I.1 * (‖coef ℓ (dyadicGridLength G I.1)‖ * ‖sd ℓ I‖) ≤ ∑ I ∈ S'.filter (fun I =>
-              coef ℓ (dyadicGridLength G I.1) ≠ 0), Dl * (dyadicGridLength G I.1 * ‖sd ℓ I‖) := by
+          calc ∑ I ∈ S'.filter (fun I => coef ℓ (dyadicGridLength G I.1) ≠ 0),
+                dyadicGridLength G I.1 * (‖coef ℓ (dyadicGridLength G I.1)‖ * ‖sd ℓ I‖)
+              ≤ ∑ I ∈ S'.filter (fun I => coef ℓ (dyadicGridLength G I.1) ≠ 0),
+                Dl * (dyadicGridLength G I.1 * ‖sd ℓ I‖) := by
                 refine Finset.sum_le_sum fun I _ => ?_
                 have hle : ‖coef ℓ (dyadicGridLength G I.1)‖ ≤ Dl :=
                   (Finset.single_le_sum (f := fun ℓ => ‖coef ℓ (dyadicGridLength G I.1)‖)
