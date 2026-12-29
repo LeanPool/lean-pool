@@ -259,7 +259,7 @@ theorem toCusp_mk (a : SL(2, ℤ)) :
 omit [Γ.FiniteIndex] in
 theorem toCusp_surjective : Function.Surjective (toCusp Γ) := by
   intro d
-  induction d using Quotient.inductionOn' with
+  induction d using Quotient.inductionOn with
   | h a => exact ⟨Quotient.mk'' a, rfl⟩
 
 noncomputable abbrev cw (σ : SL(2, ℤ)) : ℕ := width (pm Γ) σ ModularGroup.T
@@ -280,7 +280,7 @@ theorem fibre_eq_range (a : SL(2, ℤ)) :
   ext q
   constructor
   · intro hq
-    induction q using Quotient.inductionOn' with
+    induction q using Quotient.inductionOn with
     | h b =>
       rw [Set.mem_ofPred_eq, toCusp_mk, toCusp_mk, eq_comm, DoubleCoset.eq] at hq
       obtain ⟨γ, hγ, k, hk, rfl⟩ := hq

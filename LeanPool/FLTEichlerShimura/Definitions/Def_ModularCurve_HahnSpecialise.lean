@@ -302,7 +302,7 @@ attribute [local instance] algebraQbar
 /-- The residue-field identification bundled as an algebra equivalence over the Hahn valuation
 ring. -/
 def residueAlgEquiv : ResidueField valuationSubringH ≃ₐ[valuationSubringH] Qbar :=
-  AlgEquiv.ofRingEquiv (f := residueFieldEquiv) (fun _ => rfl)
+  AlgEquiv.ofCommutes (e := residueFieldEquiv) (fun _ => rfl)
 
 variable (E : WeierstrassCurve H) (hE : IntegralCoeffs E)
 

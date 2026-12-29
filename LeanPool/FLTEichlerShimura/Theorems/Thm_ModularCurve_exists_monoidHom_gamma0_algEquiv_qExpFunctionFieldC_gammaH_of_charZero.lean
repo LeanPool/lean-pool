@@ -631,8 +631,8 @@ theorem sum_smul_tRed_eq_zero (s : Finset (IDatum M H w)) (c : IDatum M H w → 
       rw [bot_smul_eq_mul, hr, mul_comm]
     have h2 : ∑ D ∈ s, r D * b.repr (c D) i = 0 := by
       have := congrArg (fun x => b.repr x i) h1
-      simpa only [map_sum, map_smul, Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.coe_smul,
-        Pi.smul_apply, smul_eq_mul, map_zero, Finsupp.coe_zero, Pi.zero_apply] using this
+      simpa only [map_sum, map_smul, FunLike.coe_sum, Finset.sum_apply, FunLike.coe_smul,
+        Pi.smul_apply, smul_eq_mul, map_zero, FunLike.coe_zero, Pi.zero_apply] using this
     have h3 := congrArg (F.subtype) h2
     rw [map_sum, map_zero] at h3
     rw [← h3]

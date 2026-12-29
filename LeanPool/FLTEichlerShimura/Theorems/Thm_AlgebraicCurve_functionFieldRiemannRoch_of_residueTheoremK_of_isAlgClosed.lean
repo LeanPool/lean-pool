@@ -444,7 +444,7 @@ def lSpaceShiftEquiv (D : Divisor K F) {g : F} (hg : g ≠ 0)
     rcases eq_or_ne (h : F) 0 with hh0 | hh0
     · left; rw [hh0, zero_mul]
     · right; intro v
-      rw [Finsupp.add_apply, hDg, v.ord_mul hh0 (inv_ne_zero hg), v.ord_inv]
+      rw [add_apply, hDg, v.ord_mul hh0 (inv_ne_zero hg), v.ord_inv]
       have := (mem_lSpace_iff_ord.mp h.2).resolve_left hh0 v
       linarith⟩
   invFun k := ⟨(k : F) * g, by
@@ -453,7 +453,7 @@ def lSpaceShiftEquiv (D : Divisor K F) {g : F} (hg : g ≠ 0)
     · left; rw [hk0, zero_mul]
     · right; intro v
       have := (mem_lSpace_iff_ord.mp k.2).resolve_left hk0 v
-      rw [Finsupp.add_apply, hDg] at this
+      rw [add_apply, hDg] at this
       rw [v.ord_mul hk0 hg]
       linarith⟩
   map_add' h₁ h₂ := by apply Subtype.ext; push_cast; ring
@@ -636,8 +636,7 @@ theorem le_ord_iff_mem_pow_fiberCenter (hw : w.restrict F = v)
 
 theorem ramificationIndex_eq_ramificationIdx_fiberCenter (hw : w.restrict F = v) :
     w.ramificationIndex F =
-      (IsLocalRing.maximalIdeal v.toValuationSubring).ramificationIdx'
-        (fiberCenter F' v hw).asIdeal := by
+      (fiberCenter F' v hw).asIdeal.ramificationIdx v.toValuationSubring := by
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
   have hπ0 : π ≠ 0 := hπ.ne_zero
   have hπC : algebraMap v.toValuationSubring (integralClosureAt F' v) π ≠ 0 :=
@@ -651,7 +650,13 @@ theorem ramificationIndex_eq_ramificationIdx_fiberCenter (hw : w.restrict F = v)
         = w.ramificationIndex F := by
     rw [ord_algebraMap_integralClosureAt hw, ValuationSubring.algebraMap_apply,
       v.ord_coe_irreducible hπ, mul_one]
-  refine (Ideal.ramificationIdx'_spec ?_ ?_).symm
+  have := (fiberCenter F' v hw).isPrime
+  have := fiberCenter_liesOver hw
+  rw [Ideal.IsDedekindDomain.ramificationIdx_eq_multiplicity
+    (IsLocalRing.maximalIdeal v.toValuationSubring) _
+    (by rwa [hmap, Ne, Ideal.span_singleton_eq_bot])]
+  refine (multiplicity_eq_of_dvd_of_not_dvd (Ideal.dvd_iff_le.mpr ?_)
+    (mt Ideal.dvd_iff_le.mp ?_)).symm
   · rw [hmap, Ideal.span_singleton_le_iff_mem,
       ← le_ord_iff_mem_pow_fiberCenter hw hπC, hord]
   · rw [hmap, Ideal.span_singleton_le_iff_mem,
@@ -993,9 +998,9 @@ def adeleBddQuotSingleEquivResidueField (D : Divisor K F) (P : Place K F) :
       ≃ₗ[K] P.ResidueField := by
   classical
   set E : Divisor K F := D - Finsupp.single P 1 with hE
-  have hEP : E P = D P - 1 := by rw [hE, Finsupp.sub_apply, Finsupp.single_eq_same]
+  have hEP : E P = D P - 1 := by rw [hE, sub_apply, Finsupp.single_eq_same]
   have hEv : ∀ v, v ≠ P → E v = D v := by
-    intro v hv; rw [hE, Finsupp.sub_apply, Finsupp.single_eq_of_ne hv, sub_zero]
+    intro v hv; rw [hE, sub_apply, Finsupp.single_eq_of_ne hv, sub_zero]
   let π : P.toValuationSubring :=
     (IsDiscreteValuationRing.exists_irreducible P.toValuationSubring).choose
   have hπ : Irreducible π :=
@@ -1125,7 +1130,7 @@ theorem finrank_adeleBdd_quotient [IsCurveOver K F] {D₁ D₂ : Divisor K F} (h
   | _ m IH =>
     intro D₁ D₂ hD hm
     have hEeff : ∀ v, 0 ≤ (D₂ - D₁) v := fun v => by
-      rw [Finsupp.sub_apply]; have := hD v; omega
+      rw [sub_apply]; have := hD v; omega
     by_cases hD0 : D₂ - D₁ = 0
     · have hD12 : D₁ = D₂ := (sub_eq_zero.mp hD0).symm
       subst hD12
@@ -1139,13 +1144,13 @@ theorem finrank_adeleBdd_quotient [IsCurveOver K F] {D₁ D₂ : Divisor K F} (h
         have := hEeff P; omega
       set D₂' : Divisor K F := D₂ - Finsupp.single P 1 with hD₂'
       have h12' : D₁ ≤ D₂' := by
-        intro v; rw [hD₂', Finsupp.sub_apply]
+        intro v; rw [hD₂', sub_apply]
         by_cases hv : v = P
         · subst v; rw [Finsupp.single_eq_same]
-          have := hPpos; rw [Finsupp.sub_apply] at this; omega
+          have := hPpos; rw [sub_apply] at this; omega
         · rw [Finsupp.single_eq_of_ne hv, sub_zero]; exact hD v
       have h2'2 : D₂' ≤ D₂ := by
-        intro v; rw [hD₂', Finsupp.sub_apply]
+        intro v; rw [hD₂', sub_apply]
         by_cases hv : v = P
         · subst v; rw [Finsupp.single_eq_same]; omega
         · rw [Finsupp.single_eq_of_ne hv, sub_zero]
@@ -1154,7 +1159,7 @@ theorem finrank_adeleBdd_quotient [IsCurveOver K F] {D₁ D₂ : Divisor K F} (h
       have hPdeg1 : 1 ≤ (P.deg : ℤ) := by exact_mod_cast one_le_deg P
       have hEnn : 0 ≤ Divisor.degree (D₂ - D₁) := Divisor.degree_nonneg_of_nonneg hEeff
       have hE'nn : 0 ≤ Divisor.degree (D₂' - D₁) := Divisor.degree_nonneg_of_nonneg
-        (fun v => by rw [Finsupp.sub_apply]; have := h12' v; omega)
+        (fun v => by rw [sub_apply]; have := h12' v; omega)
       have hdegdiff : Divisor.degree (D₂' - D₁) = Divisor.degree (D₂ - D₁) - P.deg := by
         simp only [hD₂', map_sub, Divisor.degree_single, one_mul]; ring
       have hmlt : (Divisor.degree (D₂' - D₁)).toNat < m := by rw [← hm]; omega
@@ -1584,7 +1589,7 @@ theorem residuePairing_surjective_of_rankOne_max [HasPrincipalDivisors K F]
     exact ⟨0, (_root_.map_zero _).trans hμ0.symm⟩
   · obtain ⟨P, hPord, _⟩ := HasPrincipalDivisors.exists_divisor (K := K) f hf0
     have hPinv : ∀ v, (-P) v = v.ord f⁻¹ := fun v => by
-      rw [Finsupp.neg_apply, hPord v, v.ord_inv]
+      rw [neg_apply, hPord v, v.ord_inv]
     have hinv : weilSmul K F f⁻¹ μ = φ := by
       rw [hf, ← LinearMap.comp_apply, ← weilSmul_mul, mul_inv_cancel₀ hf0, weilSmul_one,
         LinearMap.id_apply]
@@ -1594,8 +1599,8 @@ theorem residuePairing_surjective_of_rankOne_max [HasPrincipalDivisors K F]
     have hfL : f ∈ LSpace (W - D) := by
       rw [mem_lSpace_iff_ord]; refine Or.inr fun v => ?_
       have hv := hDP v
-      rw [Finsupp.add_apply, Finsupp.neg_apply, hPord v] at hv
-      rw [Finsupp.sub_apply]; linarith
+      rw [add_apply, neg_apply, hPord v] at hv
+      rw [sub_apply]; linarith
     exact ⟨⟨f, hfL⟩, Subtype.ext hf.symm⟩
 
 section Identification
@@ -1645,7 +1650,7 @@ theorem mem_lSpace_of_weilSmul_mem_omegaSpace [HasPrincipalDivisors K F]
   · exact (LSpace (W - D)).zero_mem
   · obtain ⟨P, hPord, _⟩ := HasPrincipalDivisors.exists_divisor (K := K) f hf
     have hPinv : ∀ v : Place K F, (-P) v = v.ord f⁻¹ := fun v => by
-      rw [Finsupp.neg_apply, hPord, v.ord_inv]
+      rw [neg_apply, hPord, v.ord_inv]
     have hφshift : φ ∈ omegaSpace (D - P) := by
       have hinv : weilSmul K F f⁻¹ (weilSmul K F f φ) = φ := by
         rw [← LinearMap.comp_apply, ← weilSmul_mul, mul_inv_cancel₀ hf, weilSmul_one,
@@ -1655,8 +1660,8 @@ theorem mem_lSpace_of_weilSmul_mem_omegaSpace [HasPrincipalDivisors K F]
     have hle := hWmax (D - P) hφshift
     refine mem_lSpace_iff_ord.mpr (Or.inr fun v => ?_)
     have hlev := hle v
-    rw [Finsupp.sub_apply, hPord v] at hlev
-    rw [Finsupp.sub_apply]
+    rw [sub_apply, hPord v] at hlev
+    rw [sub_apply]
     linarith
 
 end AlgebraicCurve
@@ -1872,7 +1877,7 @@ theorem mul_mem_lSpace_add {D E : Divisor K F} {f g : F}
   · rw [mul_zero]; exact (LSpace _).zero_mem
   rw [mem_lSpace_iff_ord]
   refine Or.inr fun v => ?_
-  rw [Finsupp.add_apply, neg_add, v.ord_mul hf0 hg0]
+  rw [add_apply, neg_add, v.ord_mul hf0 hg0]
   exact add_le_add ((mem_lSpace_iff_ord.mp hf).resolve_left hf0 v)
     ((mem_lSpace_iff_ord.mp hg).resolve_left hg0 v)
 
@@ -1915,7 +1920,7 @@ theorem pow_mul_u_mem_lSpace_of_le {j m : ℕ} (hjm : j + P.c ≤ m) (i : Fin P.
   intro v
   have hBv : (0 : ℤ) ≤ P.B v := P.hB_eff v
   change ((j + P.c) • P.B) v ≤ (m • P.B) v
-  simp only [Finsupp.smul_apply, nsmul_eq_mul]
+  simp only [_root_.smul_apply, nsmul_eq_mul]
   exact mul_le_mul_of_nonneg_right (by exact_mod_cast hjm) hBv
 
 theorem ell_nsmul_poleDivisor_ge [IsCurveOver K F]
@@ -1964,7 +1969,7 @@ theorem PoleDivisorPackage.ell_nsmul_sub_pos [IsCurveOver K F]
   have hle : m • P.B - A ≤ m • P.B := by
     intro v
     have hAv : (0 : ℤ) ≤ A v := hA v
-    rw [Finsupp.sub_apply]
+    rw [sub_apply]
     linarith
   have h48 := ell_sub_ell_le_degree_sub_degree (K := K) hle
   rw [map_sub, sub_sub_cancel] at h48
@@ -2002,7 +2007,7 @@ theorem PoleDivisorPackage.degree_sub_ell_le [IsCurveOver K F]
   have hD'le : D' ≤ m • P.B + Dz := by
     intro v
     have := hzmem v
-    simp only [Finsupp.add_apply, Finsupp.sub_apply, neg_sub] at this ⊢
+    simp only [add_apply, sub_apply, neg_sub] at this ⊢
     rw [hDzord]; linarith
   have hellshift : ell (m • P.B + Dz) = ell (m • P.B) :=
     (LinearEquiv.finrank_eq (lSpaceShiftEquiv (m • P.B) hz0 hDzord)).symm
@@ -2078,7 +2083,7 @@ omit [FiniteDimensional E F] in
 theorem poleDivisor_nonneg : 0 ≤ T.poleDivisor := by
   classical
   intro w
-  rw [Finsupp.coe_zero, Pi.zero_apply, T.poleDivisor_apply, Finsupp.single_apply]
+  rw [FunLike.coe_zero, Pi.zero_apply, T.poleDivisor_apply, Finsupp.single_apply]
   refine mul_nonneg (Int.natCast_nonneg _) ?_
   split_ifs <;> simp
 
@@ -2090,7 +2095,7 @@ theorem xF_mem_lSpace_poleDivisor : T.xF ∈ LSpace T.poleDivisor := by
   rw [T.poleDivisor_apply, Place.ord_restrict, Finsupp.single_apply]
   rcases eq_or_ne (w.restrict E) T.v with hw | hw
   · simp only [hw, T.hxv, ite_true, mul_one, mul_neg_one, le_refl]
-  · simp only [ite_eq_right (Ne.symm hw), mul_zero, _root_.neg_zero]
+  · simp only [ite_eq_right hw, mul_zero, _root_.neg_zero]
     exact mul_nonneg (Int.natCast_nonneg _) (T.hxreg _ hw)
 
 theorem degree_poleDivisor_eq_finrank :
@@ -2108,14 +2113,14 @@ theorem mem_lSpace_nsmul_poleDivisor_of_regular_outside {f : F}
   · exact (LSpace _).zero_mem
   rw [mem_lSpace_iff_ord]
   refine Or.inr fun w => ?_
-  rw [Finsupp.smul_apply, T.poleDivisor_apply, Finsupp.single_apply, nsmul_eq_mul]
+  rw [_root_.smul_apply, T.poleDivisor_apply, Finsupp.single_apply, nsmul_eq_mul]
   rcases eq_or_ne (w.restrict E) T.v with hw | hw
   · simp only [hw, ite_true, mul_one]
     have he : (1 : ℤ) ≤ w.ramificationIndex E := by
       exact_mod_cast w.ramificationIndex_pos (F := E)
     have hbdd := hc w (Place.mem_fiber.mpr hw)
     nlinarith [Int.natCast_nonneg c]
-  · simp only [ite_eq_right (Ne.symm hw), mul_zero, _root_.neg_zero]
+  · simp only [ite_eq_right hw, mul_zero, _root_.neg_zero]
     exact hreg w hw
 
 omit [FiniteDimensional E F] in

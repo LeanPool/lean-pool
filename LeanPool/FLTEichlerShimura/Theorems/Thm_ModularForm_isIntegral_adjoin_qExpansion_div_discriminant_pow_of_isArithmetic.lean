@@ -235,7 +235,7 @@ lemma Aform_apply [Fintype (𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ)] {w : ℤ} [�
   have hcoe : ⇑(Aform g₁ h₁ r) = ∑ i : Fin (Nat.card (𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ) + 1),
       ((Lagrange.basis Finset.univ (nodes (Nat.card (𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ) + 1)) i).coeff r) •
         ⇑(ModularForm.norm 𝒮ℒ (g₁ - nodes (Nat.card (𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ) + 1) i • h₁)) :=
-    map_sum (FunLike.coeAddMonoidHom (ModularForm _ _) UpperHalfPlane ℂ) _ _
+    map_sum (FunLike.coeAddMonoidHom (ModularForm _ _) UpperHalfPlane (fun _ => ℂ)) _ _
   rw [show Aform g₁ h₁ r τ = ⇑(Aform g₁ h₁ r) τ from rfl, hcoe, Finset.sum_apply,
     coeff_eq_sum_lagrange (Pp g₁ h₁ τ) hdeg r _ (nodes_injOn _)]
   refine Finset.sum_congr rfl fun i _ => ?_
@@ -286,7 +286,8 @@ lemma Sform_eq_zero {K : ℕ} [𝒢.IsArithmetic] [𝒢.HasDetOne]
     rw [Finset.card_univ, Nat.card_eq_fintype_card]
   ext τ
   have hcoe : ⇑(Sform g₁ h₁) = ∑ r : Fin (Nat.card (𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ) + 1),
-      ⇑(Tform g₁ h₁ r) := map_sum (FunLike.coeAddMonoidHom (ModularForm _ _) UpperHalfPlane ℂ) _ _
+      ⇑(Tform g₁ h₁ r) :=
+    map_sum (FunLike.coeAddMonoidHom (ModularForm _ _) UpperHalfPlane (fun _ => ℂ)) _ _
   rw [show Sform g₁ h₁ τ = ⇑(Sform g₁ h₁) τ from rfl, hcoe, Finset.sum_apply]
   have hkv := key_vanish (Finset.univ : Finset (𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ))
     (fun q => quotientFunc g₁ q τ) (fun q => quotientFunc h₁ q τ) ⟦1⟧ (Finset.mem_univ _)

@@ -819,8 +819,9 @@ theorem HH_apply_ne_zero (z : ℍ) : (HH : ModularForm (Γ : Subgroup (GL (Fin 2
 
 theorem HH_ne_zero : (HH : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) 12) ≠ 0 := by
   intro h
-  have := congrArg (fun f : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) 12 => (f : ℍ → ℂ) I) h
-  exact HH_apply_ne_zero (Γ := Γ) I (by simpa using this)
+  have := congrArg
+    (fun f : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) 12 => (f : ℍ → ℂ) UpperHalfPlane.I) h
+  exact HH_apply_ne_zero (Γ := Γ) UpperHalfPlane.I (by simpa using this)
 
 theorem GG_div_HH (z : ℍ) :
     (GG : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) 12) z / (HH : ModularForm (Γ : Subgroup (GL (Fin

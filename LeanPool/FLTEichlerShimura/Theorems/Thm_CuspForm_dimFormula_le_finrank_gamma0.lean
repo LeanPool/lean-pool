@@ -102,14 +102,14 @@ theorem linearIndependent_ringHom_comp_of_linearIndependent' {K L : Type*} [Fiel
       refine Finset.sum_congr rfl fun j _ => ?_
       rw [Algebra.smul_def, RingHom.algebraMap_toAlgebra, mul_comm]
     have h2 : B.repr (∑ j, (v j x) • c j) k = 0 := by
-      rw [hx', map_zero, Finsupp.zero_apply]
-    rw [map_sum, Finsupp.finsetSum_apply] at h2
+      rw [hx', map_zero, zero_apply]
+    rw [map_sum, sum_apply] at h2
     rw [← h2]
     refine Finset.sum_congr rfl fun j _ => ?_
-    rw [map_smul, Finsupp.smul_apply, smul_eq_mul, mul_comm]
+    rw [map_smul, smul_apply, smul_eq_mul, mul_comm]
   have hzero : B.repr (c i) = 0 := by
     ext k
-    rw [Finsupp.zero_apply]
+    rw [zero_apply]
     exact hv _ (hrel k) i
   exact (LinearEquiv.map_eq_zero_iff B.repr).mp hzero
 

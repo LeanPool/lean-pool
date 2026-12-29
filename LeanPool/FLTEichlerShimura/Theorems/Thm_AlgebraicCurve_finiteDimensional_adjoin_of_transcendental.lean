@@ -125,7 +125,7 @@ theorem finiteDimensional_adjoin_of_transcendental' (x : F)
         exact IntermediateField.subset_adjoin E S (Set.mem_insert _ _)
       exact hle c.property
     rw [← b.sum_repr y]
-    refine Subfield.sum_mem _ fun i _ => ?_
+    refine sum_mem fun i _ => ?_
     rw [IntermediateField.smul_def]
     exact mul_mem (hKx _) (IntermediateField.subset_adjoin E S (Set.mem_insert_of_mem _ ⟨i, rfl⟩))
   rw [htop] at hM

@@ -1144,8 +1144,10 @@ theorem count_unitIdealOfDivisor (D : AlgebraicCurve.Divisor F W.FunctionField)
   | single_add v n E _ _ ih =>
       rw [unitIdealOfDivisor_add, Units.val_mul,
         FractionalIdeal.count_mul _ _ (Units.ne_zero _) (Units.ne_zero _), ih,
-        Finsupp.add_apply, unitIdealOfDivisor_single, Units.val_zpow_eq_zpow_val,
+        add_apply, unitIdealOfDivisor_single, Units.val_zpow_eq_zpow_val,
         FractionalIdeal.count_zpow, Finsupp.single_apply]
+      simp only [eq_comm
+        (a := AlgebraicCurve.Place.ofHeightOneSpectrum (K := F) (F := W.FunctionField) w)]
       congr 1
       obtain ⟨P, rfl⟩ := geomPointEquivPlace.surjective v
       rw [Equiv.symm_apply_apply]
@@ -1209,12 +1211,12 @@ theorem isPrincipal_of_geomDivisorSum_eq_zero' [HasPrincipalDivisors F W.Functio
     | zero =>
         rw [geomPlaceOfPoint_zero, Finsupp.single_eq_same]
     | some x y h =>
-        rw [Finsupp.sub_apply, geomPlaceOfPoint_some, placeOfEquation, hfin, hDf, sub_self,
+        rw [sub_apply, geomPlaceOfPoint_some, placeOfEquation, hfin, hDf, sub_self,
           Finsupp.single_apply, ite_eq_right]
-        exact infinitePlace_ne_ofHeightOneSpectrum _
+        exact (infinitePlace_ne_ofHeightOneSpectrum _).symm
   have hdeg : Divisor.degree (D - Df) = 0 := by rw [map_sub, h0, hDf0, sub_zero]
   rw [hsub, Divisor.degree_single, InfinitePlace.deg_eq_one, Nat.cast_one, mul_one,
-    Finsupp.sub_apply, sub_eq_zero] at hdeg
+    sub_apply, sub_eq_zero] at hdeg
   refine ⟨f, hf0, fun v => ?_⟩
   obtain ⟨P, rfl⟩ := geomPlaceOfPoint_surjective isElliptic_Δ_ne_zero v
   cases P with

@@ -364,7 +364,7 @@ theorem qExpansion_slash_ne_zero
 private theorem qParam_one_eq_pow (N : ℕ) [NeZero N] (z : ℂ) :
     Periodic.qParam 1 z = Periodic.qParam N z ^ (N : ℕ) := by
   unfold Periodic.qParam
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   congr 1
   have hN : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne N)
   push_cast
@@ -404,7 +404,7 @@ private theorem qExpansion_natCast_coeff {F : ℍ → ℂ} (N : ℕ) [NeZero N]
   have hA : AnalyticAt ℂ (cuspFunction (N : ℝ) F) 0 :=
     analyticAt_cuspFunction_zero hN pN dF bF
   let : FunLike (ℍ → ℂ) ℍ ℂ := ⟨id, fun _ _ hfg => hfg⟩
-  exact (qExpansion_coeff_unique F hN hA key n).symm
+  exact (qExpansion_coeff_unique hN hA key n).symm
 
 end S3CuspLimit
 
@@ -1245,7 +1245,7 @@ private theorem tendsto_realizeOf_zero :
 private theorem qParam_zpow_neg_eq_exp (N : ℕ) (a b : ℤ) (τ : ℍ) :
     Periodic.qParam (N : ℝ) (τ : ℂ) ^ (-(a * b)) =
       Complex.exp (-(2 * Real.pi * Complex.I * ((a : ℂ) * (b : ℂ)) * (τ : ℂ) / (N : ℂ))) := by
-  rw [Periodic.qParam, ← Complex.exp_int_mul]
+  rw [Periodic.qParam, ← Complex.exp_intCast_mul]
   congr 1
   push_cast
   ring

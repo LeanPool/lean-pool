@@ -85,7 +85,7 @@ theorem solution {K : Type*} [Field K] {f : RatFunc K} (D : Divisor K (RatFunc K
     have hsplit : ∀ v : Place K (RatFunc K),
         (D + Dden) v = v.ord (algebraMap K[X] (RatFunc K) f.num) := by
       intro v
-      rw [Finsupp.add_apply, hD v, hDden v]
+      rw [add_apply, hD v, hDden v]
       have hmul : f * algebraMap K[X] (RatFunc K) f.denom
           = algebraMap K[X] (RatFunc K) f.num :=
         ((div_eq_iff hdenF).mp f.num_div_denom).symm

@@ -323,7 +323,7 @@ theorem qParam_pow_mul (τ : ℍ) (n : ℕ) :
   have hN : (N : ℂ) ≠ 0 := by exact_mod_cast NeZero.ne N
   rw [pow_mul]
   congr 1
-  rw [Periodic.qParam, Periodic.qParam, ← Complex.exp_nat_mul]
+  rw [Periodic.qParam, Periodic.qParam, ← Complex.exp_natCast_mul]
   congr 1
   push_cast
   field_simp

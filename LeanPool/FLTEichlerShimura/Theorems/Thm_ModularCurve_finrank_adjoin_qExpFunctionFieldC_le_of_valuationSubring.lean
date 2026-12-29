@@ -210,7 +210,7 @@ theorem exists_reduced_relation (A : ValuationSubring L) (π : A →+* k)
     intro h0
     apply hj₀
     have h := hmax j₀ hj₀s
-    rw [h0, map_zero, le_zero_iff, Valuation.zero_iff] at h
+    rw [h0, map_zero, nonpos_iff_eq_zero, Valuation.zero_iff] at h
     exact h
   have hv₁ : 0 < A.valuation (α j₁) := (Valuation.pos_iff _).mpr hα₁
   have hmemA : ∀ j ∈ s, α j / α j₁ ∈ A := fun j hj => by

@@ -179,7 +179,7 @@ private theorem hasSum_theta_deltaSeries (τ : ℍ) :
 private theorem qParam_heckeDiagMatrix_smul {N : ℕ} (hN : N ≠ 0) (τ : ℍ) :
     𝕢 1 ((ModularForm.heckeDiagMatrix N • τ : ℍ) : ℂ) = 𝕢 1 (τ : ℂ) ^ N := by
   rw [ModularForm.coe_heckeDiagMatrix_smul hN, Periodic.qParam, Periodic.qParam,
-    ← Complex.exp_nat_mul]
+    ← Complex.exp_natCast_mul]
   congr 1
   push_cast
   ring

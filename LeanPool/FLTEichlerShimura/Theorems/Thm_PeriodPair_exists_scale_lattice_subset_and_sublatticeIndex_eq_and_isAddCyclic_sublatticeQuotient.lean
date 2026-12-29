@@ -553,21 +553,22 @@ namespace ModularCurve
 
 section LatticeQuotient
 
-variable {V : Type*} [AddCommGroup V] [DivisibleBy V ℤ] [NoZeroSMulDivisors ℤ V]
+variable {V : Type*} [AddCommGroup V] [IsDivisibleBy V ℤ] [NoZeroSMulDivisors ℤ V]
 
-def divNHom (n : ℤ) (hn : n ≠ 0) : V →+ V where
-  toFun v := DivisibleBy.div v n
+noncomputable def divNHom (n : ℤ) (hn : n ≠ 0) : V →+ V where
+  toFun v := (IsDivisibleBy.exists_div v hn).choose
   map_zero' := smul_right_injective V hn (by
-    change n • DivisibleBy.div (0 : V) n = n • 0
-    rw [DivisibleBy.div_cancel _ hn, smul_zero])
+    change n • (IsDivisibleBy.exists_div (0 : V) hn).choose = n • 0
+    rw [(IsDivisibleBy.exists_div (0 : V) hn).choose_spec, smul_zero])
   map_add' a b := smul_right_injective V hn (by
-    change n • DivisibleBy.div (a + b) n = n • (DivisibleBy.div a n + DivisibleBy.div b n)
-    rw [smul_add, DivisibleBy.div_cancel _ hn, DivisibleBy.div_cancel _ hn,
-      DivisibleBy.div_cancel _ hn])
+    change n • (IsDivisibleBy.exists_div (a + b) hn).choose =
+      n • ((IsDivisibleBy.exists_div a hn).choose + (IsDivisibleBy.exists_div b hn).choose)
+    rw [smul_add, (IsDivisibleBy.exists_div (a + b) hn).choose_spec,
+      (IsDivisibleBy.exists_div a hn).choose_spec, (IsDivisibleBy.exists_div b hn).choose_spec])
 
 @[scoped simp] theorem smul_divNHom (n : ℤ) (hn : n ≠ 0) (v : V) :
     n • divNHom n hn v = v :=
-  DivisibleBy.div_cancel v hn
+  (IsDivisibleBy.exists_div v hn).choose_spec
 
 theorem divNHom_smul (n : ℤ) (hn : n ≠ 0) (v : V) :
     divNHom n hn (n • v) = v :=
@@ -721,11 +722,10 @@ namespace ModularCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-scoped instance (priority := low) kwRealModuleDivisibleByInt : DivisibleBy E ℤ where
-  div v n := ((n : ℝ)⁻¹) • v
-  div_zero v := by simp
-  div_cancel {n} v hn := by
+scoped instance (priority := low) kwRealModuleDivisibleByInt : IsDivisibleBy E ℤ where
+  exists_div v n hn := by
     have hn' : (n : ℝ) ≠ 0 := Int.cast_ne_zero.mpr hn
+    refine ⟨((n : ℝ)⁻¹) • v, ?_⟩
     calc n • ((n : ℝ)⁻¹ • v) = (n : ℝ) • ((n : ℝ)⁻¹ • v) := (Int.cast_smul_eq_zsmul ℝ n _).symm
       _ = v := by rw [smul_smul, mul_inv_cancel₀ hn', one_smul]
 

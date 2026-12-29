@@ -238,7 +238,7 @@ theorem algebraMap_rat_comm (q : ℚ) :
     (algebraMap ℚ (HahnSeries ℚ K))) q
 
 noncomputable def toRatAlgEquiv : HahnSeries ℚ K ≃ₐ[ℚ] HahnSeries ℚ K :=
-  AlgEquiv.ofCommutes (f := σr) (algebraMap_rat_comm σr)
+  AlgEquiv.ofCommutes (e := σr) (algebraMap_rat_comm σr)
 
 @[scoped simp] theorem toRatAlgEquiv_apply (z : HahnSeries ℚ K) : toRatAlgEquiv σr z = σr z := rfl
 

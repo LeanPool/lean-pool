@@ -920,7 +920,7 @@ theorem kw_tensorFracIotaFinrankSeam_dischargeGeneralNoAC :
     Module.finBasisOfFinrankEq FF FF (n := D.degree) rfl
   have hrepr_mul : ∀ (c x : FF) (j : Fin D.degree),
       b.repr (D.ι c * x) j = c * b.repr x j := fun c x j => by
-    rw [← hsmul_Dι, map_smul, Finsupp.smul_apply, smul_eq_mul]
+    rw [← hsmul_Dι, map_smul, smul_apply, smul_eq_mul]
   let e : Fin D.degree → T := fun i => (b i) ⊗ₜ[F] (1 : F')
   let bFr : Fin D.degree → FrT := fun i => algebraMap T FrT (e i)
   have hspanT : ∀ t : T, ∃ c : Fin D.degree → T, t = ∑ i, ιT (c i) * e i := by
@@ -947,7 +947,7 @@ theorem kw_tensorFracIotaFinrankSeam_dischargeGeneralNoAC :
     intro c hc j
     let pj : FF →ₗ[F] FF :=
       { toFun := fun x => b.repr x j
-        map_add' := fun x y => by simp only [map_add, Finsupp.add_apply]
+        map_add' := fun x y => by simp only [map_add, add_apply]
         map_smul' := fun f x => by
           simp only [RingHom.id_apply, Algebra.smul_def]
           have h := hrepr_mul (algebraMap F FF f) x j
@@ -970,7 +970,9 @@ theorem kw_tensorFracIotaFinrankSeam_dischargeGeneralNoAC :
           · exact TensorProduct.zero_tmul _ c'
         · change b.repr (D.ι x * b i) j = if i = j then x else 0
           rw [hrepr_mul, b.repr_self, Finsupp.single_apply]
-          split_ifs with h <;> simp
+          by_cases h : i = j
+          · simp [h]
+          · simp [h, Ne.symm h]
     have hc' : Ej (∑ i, ιT (c i) * e i) = 0 := by rw [hc, _root_.map_zero]
     simpa only [map_sum, hEj_key, Finset.sum_ite_eq', Finset.mem_univ, ite_true] using hc'
   obtain ⟨hspanFr, hliFr⟩ :=

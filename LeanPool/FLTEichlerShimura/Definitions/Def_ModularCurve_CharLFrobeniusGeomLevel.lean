@@ -936,8 +936,8 @@ theorem frobeniusPullbackGeomLevel_apply
   induction D using Finsupp.induction with
   | zero => simp
   | single_add v n D _ _ ih =>
-    rw [map_add, Finsupp.add_apply, ih, frobeniusPullbackGeomLevel_single,
-      Finsupp.add_apply, add_mul]
+    rw [map_add, add_apply, ih, frobeniusPullbackGeomLevel_single,
+      add_apply, add_mul]
     congr 1
     by_cases hvw : v = frobOnPlacesGeomLevel K N data hKr w
     · subst hvw
@@ -994,7 +994,7 @@ theorem isPrincipal_heckeFibreGeomLevel'
   have key : heckeFibreGeomLevel K N data hKr D
       = frobeniusPushforwardGeomLevel K N data hKr D
         + frobeniusPullbackGeomLevel K N data hKr D := rfl
-  rw [key, Finsupp.add_apply, hDg v, hDh v, v.ord_mul hg hh]
+  rw [key, add_apply, hDg v, hDh v, v.ord_mul hg hh]
 
 end Principal
 

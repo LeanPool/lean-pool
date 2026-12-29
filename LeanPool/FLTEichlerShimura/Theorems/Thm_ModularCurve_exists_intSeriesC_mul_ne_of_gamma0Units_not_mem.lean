@@ -190,7 +190,7 @@ private theorem weight_four_coe_sum
     (s : Finset (ZMod M)ˣ)
     (Φ : (ZMod M)ˣ → ModularForm (CongruenceSubgroup.Gamma1 M : Subgroup (GL (Fin 2) ℝ)) 4) :
     (⇑(∑ c ∈ s, Φ c) : ℍ → ℂ) = ∑ c ∈ s, ⇑(Φ c) :=
-  map_sum (FunLike.coeAddMonoidHom (ModularForm _ 4) ℍ ℂ) Φ s
+  map_sum (FunLike.coeAddMonoidHom (ModularForm _ 4) ℍ (fun _ => ℂ)) Φ s
 
 private theorem weight_four_qExpansion_sum
     (s : Finset (ZMod M)ˣ)

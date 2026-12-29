@@ -20,6 +20,7 @@ public import Mathlib.RingTheory.RamificationInertia.Inertia
 
 import Mathlib.RingTheory.Valuation.Discrete.RankOne
 import Mathlib.Algebra.Group.Int.TypeTags
+import Mathlib.RingTheory.PrincipalIdealDomainOfPrime
 
 /-!
 # Adic completions of Dedekind domains: integers, uniformizers, residue fields

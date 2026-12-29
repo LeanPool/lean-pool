@@ -17,6 +17,7 @@ Licensed under Apache License 2.0
 
 module
 
+public import Mathlib.Algebra.Algebra.Rat
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
 public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs

@@ -119,7 +119,7 @@ def pushCoeff (P : MvPolynomial (Fin 2) R) : MvPolynomial (Fin 2) R' :=
   classical
   rw [pushCoeff, coeff_sum]
   simp only [coeff_monomial]
-  rw [Finset.sum_ite_eq']
+  rw [Finset.sum_ite_eq]
   split_ifs with h
   · rfl
   · rw [notMem_support_iff.mp h, map_zero]
@@ -159,7 +159,7 @@ theorem pushCoeff_binarySubst (M : Matrix (Fin 2) (Fin 2) ℤ) (P : MvPolynomial
     rw [notMem_support_iff.mp hd', mul_zero]
 
 def pushForm (n : ℕ) (P : ↥(BinaryForm R n)) :
-    ↥(BinaryForm R' n) := ⟨pushCoeff f P, pushCoeff_mem f n P.2⟩
+    ↥(BinaryForm R' n) := ⟨pushCoeff f P, pushCoeff_mem f n P.property⟩
 
 @[scoped simp] theorem coe_pushForm (n : ℕ) (P : ↥(BinaryForm R n)) :
     ((pushForm f n P : ↥(BinaryForm R' n)) : MvPolynomial (Fin 2) R') = pushCoeff f P := rfl
@@ -211,19 +211,20 @@ theorem pushForm_comp_mem_coeffParabolicCocycles {z : Γ → ↥(BinaryForm R n)
 
 def pushPar : ↥(coeffParabolicCocycles ((binaryFormRepSL R n).comp Γ.subtype))
     →+ ↥(coeffParabolicCocycles ((binaryFormRepSL R' n).comp Γ.subtype)) where
-  toFun z := ⟨fun g => pushForm f n (z.1 g), pushForm_comp_mem_coeffParabolicCocycles f n z.2⟩
+  toFun z := ⟨fun g => pushForm f n (z.val g),
+      pushForm_comp_mem_coeffParabolicCocycles f n z.property⟩
   map_zero' := by
     apply Subtype.ext; funext g
     change pushForm f n ((0 : Γ → ↥(BinaryForm R n)) g) = 0
     rw [Pi.zero_apply, pushForm_zero]
   map_add' z w := by
     apply Subtype.ext; funext g
-    change pushForm f n (z.1 g + w.1 g) = pushForm f n (z.1 g) + pushForm f n (w.1 g)
+    change pushForm f n (z.val g + w.val g) = pushForm f n (z.val g) + pushForm f n (w.val g)
     rw [pushForm_add]
 
 theorem pushPar_apply_val (z : ↥(coeffParabolicCocycles ((binaryFormRepSL R n).comp Γ.subtype)))
     (g : Γ) :
-    (pushPar f n z).1 g = pushForm f n (z.1 g) := rfl
+    (pushPar f n z).val g = pushForm f n (z.val g) := rfl
 
 end Cocycles
 
@@ -273,7 +274,8 @@ theorem pushForm_π_smul_ι (α : Module.Basis.ofVectorSpaceIndex ℚ ℂ) (c : 
     pushForm (πQC α) n (c • pushForm ιQC n Q) = (BQC.coord α c) • Q := by
   apply Subtype.ext
   ext d
-  simp only [coe_pushForm, coeff_pushCoeff, Submodule.coe_smul, coeff_smul, smul_eq_mul]
+  simp only [coe_pushForm, coeff_pushCoeff, Submodule.coe_smul,
+    AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul]
   change (BQC.coord α) (c * (algebraMap ℚ ℂ)
     (AddMonoidAlgebra.coeff (Q : MvPolynomial (Fin 2) ℚ) d)) = _
   rw [mul_comm, ← Algebra.smul_def, LinearMap.map_smul, smul_eq_mul, mul_comm]

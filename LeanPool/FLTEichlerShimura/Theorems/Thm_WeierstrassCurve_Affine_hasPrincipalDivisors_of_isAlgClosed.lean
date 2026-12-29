@@ -359,13 +359,13 @@ theorem divOf_ofHeightOneSpectrum (f : W.FunctionField) (w : HeightOneSpectrum W
   have h2 : (Finsupp.single (vInf W) ((vInf W).ord f) : Divisor F W.FunctionField)
       (Place.ofHeightOneSpectrum (K := F) (F := W.FunctionField) w) = 0 := by
     classical
-    rw [Finsupp.single_apply, ite_eq_right (vInf_ne_ofHeightOneSpectrum w)]
+    rw [Finsupp.single_apply, ite_eq_right (vInf_ne_ofHeightOneSpectrum w).symm]
   change ((countFinsupp f).embDomain ofHOSEmb + Finsupp.single (vInf W) ((vInf W).ord f))
     (Place.ofHeightOneSpectrum (K := F) (F := W.FunctionField) w) = _
-  rw [Finsupp.add_apply, h1, h2, add_zero, countFinsupp_apply]
+  rw [add_apply, h1, h2, add_zero, countFinsupp_apply]
 
 theorem divOf_vInf (f : W.FunctionField) : divOf f (vInf W) = (vInf W).ord f := by
-  rw [divOf, Finsupp.add_apply, Finsupp.embDomain_of_notMem_range, zero_add, Finsupp.single_eq_same]
+  rw [divOf, add_apply, Finsupp.embDomain_of_notMem_range, zero_add, Finsupp.single_eq_same]
   rintro ⟨w, hw⟩
   exact vInf_ne_ofHeightOneSpectrum w hw.symm
 

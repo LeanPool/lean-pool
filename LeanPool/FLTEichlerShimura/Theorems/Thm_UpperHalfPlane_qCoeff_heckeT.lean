@@ -192,11 +192,11 @@ end Regularity
 
 section Uniqueness
 
-theorem qExpansion_coeff_unique' {g : ℍ → ℂ} (hcont : Continuous g) {c : ℕ → ℂ}
+theorem qExpansion_coeff_unique' {g : ℍ → ℂ} (_hcont : Continuous g) {c : ℕ → ℂ}
     (hg : AnalyticAt ℂ (cuspFunction 1 g) 0)
     (hs : ∀ τ : ℍ, HasSum (fun m ↦ c m • Periodic.qParam 1 τ ^ m) (g τ)) (m : ℕ) :
     c m = (qExpansion 1 g).coeff m :=
-  UpperHalfPlane.qExpansion_coeff_unique (ContinuousMap.mk g hcont) one_pos hg hs m
+  UpperHalfPlane.qExpansion_coeff_unique one_pos hg hs m
 
 end Uniqueness
 

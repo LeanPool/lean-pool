@@ -97,11 +97,11 @@ private theorem _root_.ModularForm.analyticAt_cuspFunction_quotientFunc_W2D {�
     AnalyticAt ℂ (cuspFunction M (quotientFunc f q)) 0 := by
   induction q using Quotient.inductionOn with
   | h r =>
-    obtain ⟨γ, hγ⟩ := r.2
-    have hp : (M : ℝ) ∈ (toConjAct (r.1⁻¹)⁻¹ • 𝒢).strictPeriods := by
+    obtain ⟨γ, hγ⟩ := r.property
+    have hp : (M : ℝ) ∈ (toConjAct (r.val⁻¹)⁻¹ • 𝒢).strictPeriods := by
       rw [inv_inv, ← hγ]
       exact hconj γ
-    exact ModularFormClass.analyticAt_cuspFunction_zero (ModularForm.translate f r.1⁻¹)
+    exact ModularFormClass.analyticAt_cuspFunction_zero (ModularForm.translate f r.val⁻¹)
       (Nat.cast_pos.mpr hM) hp
 
 end ModularForm

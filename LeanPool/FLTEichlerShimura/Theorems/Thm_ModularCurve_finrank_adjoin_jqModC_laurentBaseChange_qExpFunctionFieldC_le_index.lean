@@ -414,7 +414,7 @@ noncomputable def coeffForm (i : ℕ) : ModularForm 𝒮ℒ (k * Nat.card (Cos �
 omit [Γ.FiniteIndex] in
 theorem coe_finset_sum {ι : Type*} {k' : ℤ} (s : Finset ι) (F : ι → ModularForm 𝒮ℒ k') :
     ((∑ i ∈ s, F i : ModularForm 𝒮ℒ k') : ℍ → ℂ) = ∑ i ∈ s, (F i : ℍ → ℂ) :=
-  map_sum (FunLike.coeAddMonoidHom (ModularForm 𝒮ℒ k') UpperHalfPlane ℂ) F s
+  map_sum (FunLike.coeAddMonoidHom (ModularForm 𝒮ℒ k') UpperHalfPlane (fun _ => ℂ)) F s
 
 theorem coeffForm_apply (i : ℕ) (τ : ℍ) : coeffForm f g i τ = (charPolyAt f g τ).coeff i := by
   rw [coeffForm, coe_finset_sum, Finset.sum_apply, charPolyAt_eq_sum, finsetSum_coeff]
@@ -1000,7 +1000,7 @@ theorem finrank_adjoin_wq_le :
     · simp
     · intro j _ hji
       rw [ite_eq_right]
-      exact fun h => hji (Fin.ext h)
+      exact fun h => hji (Fin.ext h.symm)
   refine ⟨p, ?_, ?_, ?_⟩
   · intro hp
     have h1 : coef ib₀.1 = 0 := by rw [← hcoeff, hp, Polynomial.coeff_zero]
@@ -1013,7 +1013,7 @@ theorem finrank_adjoin_wq_le :
         Polynomial.coeff_zero] at this
       rw [Finset.sum_eq_single_of_mem ib₀.2 (Finset.mem_univ _)] at this
       · simp only [↓reduceIte] at this; exact hib₀ this
-      · intro j _ hji; rw [ite_eq_right]; exact fun h => hji (Fin.ext h)
+      · intro j _ hji; rw [ite_eq_right]; exact fun h => hji (Fin.ext h.symm)
     refine ⟨r, hr0, ?_⟩
     have h2 : (((coef ib₀.1 : K₀) : F) : LaurentSeries ℚ) = 0 := by rw [h1]; rfl
     rw [hcoef] at h2

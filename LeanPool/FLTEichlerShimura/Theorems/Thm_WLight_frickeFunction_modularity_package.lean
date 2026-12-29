@@ -104,9 +104,9 @@ lemma mem_smulPeriodPair_lattice {a : ℂ} (ha : a ≠ 0) (L : PeriodPair) {x : 
 
 def smulLatticeEquiv (a : ℂ) (ha : a ≠ 0) (L : PeriodPair) :
     L.lattice ≃ (smulPeriodPair a ha L).lattice where
-  toFun l := ⟨a * l, (mem_smulPeriodPair_lattice ha L).mpr ⟨l, l.2, rfl⟩⟩
+  toFun l := ⟨a * l, (mem_smulPeriodPair_lattice ha L).mpr ⟨l, l.property, rfl⟩⟩
   invFun l := ⟨a⁻¹ * l, by
-    obtain ⟨y, hy, hxy⟩ := (mem_smulPeriodPair_lattice ha L).mp l.2
+    obtain ⟨y, hy, hxy⟩ := (mem_smulPeriodPair_lattice ha L).mp l.property
     rw [hxy, inv_mul_cancel_left₀ ha]; exact hy⟩
   left_inv l := Subtype.ext (inv_mul_cancel_left₀ ha _)
   right_inv l := Subtype.ext (mul_inv_cancel_left₀ ha _)
@@ -265,8 +265,8 @@ section B3_fricke
 
 def latticeEquivOfEq {L L' : PeriodPair} (h : L.lattice = L'.lattice) :
     L.lattice ≃ L'.lattice where
-  toFun l := ⟨l.1, h.le l.2⟩
-  invFun l := ⟨l.1, h.ge l.2⟩
+  toFun l := ⟨l.val, h.le l.property⟩
+  invFun l := ⟨l.val, h.ge l.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
@@ -314,7 +314,7 @@ lemma denomZ_ne_zero (γ : SL(2, ℤ)) (τ : ℍ) : denomZ γ (τ : ℂ) ≠ 0 :
     rw [denomZ, hc0] at this
     simpa using this
   have hdet : γ 0 0 * γ 1 1 - γ 0 1 * γ 1 0 = 1 := by
-    have := γ.2; rwa [Matrix.det_fin_two] at this
+    have := γ.property; rwa [Matrix.det_fin_two] at this
   rw [hc0, hd0] at hdet
   simp at hdet
 
@@ -330,7 +330,7 @@ theorem mem_lattice_smul_SL2 (γ : SL(2, ℤ)) (τ : ℍ) (x : ℂ) :
       ↔ denomZ γ τ * x ∈ (periodPairOfTau τ).lattice := by
   have hd : denomZ γ (τ : ℂ) ≠ 0 := denomZ_ne_zero γ τ
   have hdet : γ 0 0 * γ 1 1 - γ 0 1 * γ 1 0 = 1 := by
-    have := γ.2; rwa [Matrix.det_fin_two] at this
+    have := γ.property; rwa [Matrix.det_fin_two] at this
   have hspan := span_SL2_basis_change hdet (τ : ℂ) (1 : ℂ)
   simp only [mul_one] at hspan
   have hlatτ : (periodPairOfTau τ).lattice = Submodule.span ℤ {(τ : ℂ), 1} := rfl
@@ -495,11 +495,11 @@ theorem frickeF_invariant_Gamma {N : ℕ} [NeZero N] (a : Fin 2 → ZMod N) {γ 
 abbrev FrickeIdx (N : ℕ) : Type := {a : Fin 2 → ZMod N // a ≠ 0}
 
 lemma frickeIdx_hyps {N : ℕ} [NeZero N] (i : FrickeIdx N) :
-    (i.1 0).val < N ∧ (i.1 1).val < N ∧ ((i.1 0).val ≠ 0 ∨ (i.1 1).val ≠ 0) := by
+    (i.val 0).val < N ∧ (i.val 1).val < N ∧ ((i.val 0).val ≠ 0 ∨ (i.val 1).val ≠ 0) := by
   refine ⟨ZMod.val_lt _, ZMod.val_lt _, ?_⟩
   by_contra h
   push Not at h
-  apply i.2
+  apply i.property
   funext j
   fin_cases j
   · exact (ZMod.val_eq_zero _).mp h.1
@@ -513,17 +513,17 @@ theorem frickeF_mul_discriminant {N : ℕ} (a : Fin 2 → ZMod N) (τ : ℍ) :
   field_simp
 
 theorem mdifferentiable_frickeF {N : ℕ} [NeZero N] (i : FrickeIdx N) :
-    MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (frickeF N i.1) := by
+    MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (frickeF N i.val) := by
   obtain ⟨h1, h2, h0⟩ := frickeIdx_hyps i
-  have hW : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (wpNormZ N i.1) := mdifferentiable_wpNorm h1 h2 h0
+  have hW : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (wpNormZ N i.val) := mdifferentiable_wpNorm h1 h2 h0
   have hE : MDifferentiable 𝓘(ℂ) 𝓘(ℂ)
       (fun τ ↦ ModularForm.E₄ τ * ModularForm.E₆ τ / ModularForm.discriminant τ) :=
     (ModularForm.E₄.holo'.mul ModularForm.E₆.holo').div CuspForm.discriminant.holo'
       ModularForm.discriminant_ne_zero
   have hc : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (fun _ : ℍ ↦ (-1 / 2592 : ℂ)) := mdifferentiable_const
-  have heq : frickeF N i.1 = (fun _ : ℍ ↦ (-1 / 2592 : ℂ)) *
+  have heq : frickeF N i.val = (fun _ : ℍ ↦ (-1 / 2592 : ℂ)) *
       (fun τ ↦ ModularForm.E₄ τ * ModularForm.E₆ τ / ModularForm.discriminant τ) *
-        wpNormZ N i.1 := by
+        wpNormZ N i.val := by
     funext τ
     simp only [frickeF, Pi.mul_apply]
     ring
@@ -531,11 +531,11 @@ theorem mdifferentiable_frickeF {N : ℕ} [NeZero N] (i : FrickeIdx N) :
   exact (hc.mul hE).mul hW
 
 theorem isBoundedAtImInfty_frickeF_mul_discriminant {N : ℕ} [NeZero N] (i : FrickeIdx N) :
-    IsBoundedAtImInfty (frickeF N i.1 * ⇑CuspForm.discriminant) := by
+    IsBoundedAtImInfty (frickeF N i.val * ⇑CuspForm.discriminant) := by
   obtain ⟨h1, h2, h0⟩ := frickeIdx_hyps i
   have hH := isBoundedAtImInfty_frickeH h1 h2 h0
-  have : (frickeF N i.1 * ⇑CuspForm.discriminant : ℍ → ℂ) =
-      fun τ ↦ (-1 / 2592 : ℂ) * frickeH N (i.1 0).val (i.1 1).val τ := by
+  have : (frickeF N i.val * ⇑CuspForm.discriminant : ℍ → ℂ) =
+      fun τ ↦ (-1 / 2592 : ℂ) * frickeH N (i.val 0).val (i.val 1).val τ := by
     funext τ
     rw [Pi.mul_apply, frickeF_mul_discriminant]
     ring
@@ -714,20 +714,20 @@ lemma qExpansion_frickeH_conj {N : ℕ} [NeZero N] {s : ℕ} (hs : s.Coprime N)
   rw [hHa', PowerSeries.coeff_map, ← hz2]
 
 theorem frickeF_eq_imp {N : ℕ} [NeZero N] (a b : FrickeIdx N)
-    (h : frickeF N a.1 = frickeF N b.1) : b.1 = a.1 ∨ b.1 = -a.1 := by
+    (h : frickeF N a.val = frickeF N b.val) : b.val = a.val ∨ b.val = -a.val := by
   obtain ⟨ha₁, ha₂, ha0⟩ := frickeIdx_hyps a
   obtain ⟨hb₁, hb₂, hb0⟩ := frickeIdx_hyps b
-  have hH : frickeH N (a.1 0).val (a.1 1).val = frickeH N (b.1 0).val (b.1 1).val := by
+  have hH : frickeH N (a.val 0).val (a.val 1).val = frickeH N (b.val 0).val (b.val 1).val := by
     funext τ
     have e := congrFun h τ
-    have ea := frickeF_mul_discriminant a.1 τ
-    have eb := frickeF_mul_discriminant b.1 τ
+    have ea := frickeF_mul_discriminant a.val τ
+    have eb := frickeF_mul_discriminant b.val τ
     rw [e] at ea
     rw [ea] at eb
     linear_combination (-2592) * eb
   have hq := qExpansion_wpNorm_eq_of_frickeH_eq ha₁ ha₂ ha0 hb₁ hb₂ hb0 hH
   have hNpos : (0 : ℝ) < N := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
-  have hfun : wpNorm N (a.1 0).val (a.1 1).val = wpNorm N (b.1 0).val (b.1 1).val := by
+  have hfun : wpNorm N (a.val 0).val (a.val 1).val = wpNorm N (b.val 0).val (b.val 1).val := by
     funext τ
     have hsa := hasSum_qExpansion hNpos (periodic_wpNorm ha₁ ha₂ ha0)
       (mdifferentiable_wpNorm ha₁ ha₂ ha0) (isBoundedAtImInfty_wpNorm ha₁ ha₂ ha0) τ
@@ -737,13 +737,13 @@ theorem frickeF_eq_imp {N : ℕ} [NeZero N] (a b : FrickeIdx N)
     exact hsa.unique hsb
   rcases wpNorm_eq_imp ha₁ ha₂ ha0 hb₁ hb₂ hb0 hfun with ⟨e0, e1⟩ | ⟨e0, e1⟩
   · left
-    have f0 : b.1 0 = a.1 0 := ZMod.val_injective N e0
-    have f1 : b.1 1 = a.1 1 := ZMod.val_injective N e1
+    have f0 : b.val 0 = a.val 0 := ZMod.val_injective N e0
+    have f1 : b.val 1 = a.val 1 := ZMod.val_injective N e1
     funext j
     fin_cases j <;> simp [f0, f1]
   · right
-    have f0 : b.1 0 = -a.1 0 := ZMod.val_injective N (by rw [e0, ZMod.neg_val'])
-    have f1 : b.1 1 = -a.1 1 := ZMod.val_injective N (by rw [e1, ZMod.neg_val'])
+    have f0 : b.val 0 = -a.val 0 := ZMod.val_injective N (by rw [e0, ZMod.neg_val'])
+    have f1 : b.val 1 = -a.val 1 := ZMod.val_injective N (by rw [e1, ZMod.neg_val'])
     funext j
     fin_cases j <;> simp [f0, f1]
 

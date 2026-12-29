@@ -218,8 +218,8 @@ theorem mem_coeffCoboundaries_of_Sh {z : ↥(Γ0 N) → Vn n}
   set x0 : X0 N := ((1 : SL(2, ℤ)) : X0 N) with hx0
   have hσ0 : x0.out ∈ Γ0 N := by
     have := QuotientGroup.out_eq' x0
-    rw [hx0, QuotientGroup.eq] at this
-    simpa using this
+    rw [hx0, QuotientGroup.eq, mul_one, inv_mem_iff] at this
+    exact this
   set σ0 : ↥(Γ0 N) := ⟨x0.out, hσ0⟩ with hσ0'
   have hfix : ∀ γ : ↥(Γ0 N), ((γ : SL(2, ℤ)))⁻¹ • x0 = x0 := by
     intro γ
@@ -501,14 +501,14 @@ theorem finite_coeffParabolicCocycles : Module.Finite ℂ ↥(coeffParabolicCocy
   apply Subtype.ext
   have h1 := congrArg Prod.fst h
   have h2 := congrArg Prod.snd h
-  refine eq_zero_of_apply_S_T W (Z - Z').2.1 ?_ ?_
+  refine eq_zero_of_apply_S_T W (Z - Z').property.1 ?_ ?_
   · change (Z : ↥Gt → X0 N → Vn n) _ - (Z' : ↥Gt → X0 N → Vn n) _ = 0
     exact sub_eq_zero.mpr h1
   · change (Z : ↥Gt → X0 N → Vn n) _ - (Z' : ↥Gt → X0 N → Vn n) _ = 0
     exact sub_eq_zero.mpr h2
 
 def ShPC : ↥(coeffParabolicCocycles (ρΓ N n)) →ₗ[ℂ] ↥(coeffParabolicCocycles W) where
-  toFun z := ⟨Sh (z : ↥(Γ0 N) → Vn n), Sh_mem_coeffParabolicCocycles W hW z.2⟩
+  toFun z := ⟨Sh (z : ↥(Γ0 N) → Vn n), Sh_mem_coeffParabolicCocycles W hW z.property⟩
   map_add' z w := by
     apply Subtype.ext
     change Sh ((z : ↥(Γ0 N) → Vn n) + (w : ↥(Γ0 N) → Vn n)) = Sh (z : ↥(Γ0 N) → Vn n) + Sh (w : ↥(Γ0

@@ -108,7 +108,7 @@ theorem W26.qExpansion_coeff_nat_mul {h : ℝ} (hh : 0 < h) {F : ℍ → ℂ}
     convert hs using 1
     ext m
     simp [hc, Nat.mul_div_cancel_left _ hM]
-  have key := qExpansion_coeff_unique (F := W26FnLike) (show W26FnLike from F) hMh han hsum n
+  have key := qExpansion_coeff_unique hMh han hsum n
   exact key.symm
 
 theorem solution (M : ℕ) (hM : 0 < M) {k : ℤ} (F : ModularForm 𝒮ℒ k)

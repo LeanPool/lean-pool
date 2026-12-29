@@ -518,8 +518,7 @@ theorem le_ord_iff_mem_pow_fiberCenter (hw : w.restrict F = v)
 
 theorem ramificationIndex_eq_ramificationIdx_fiberCenter (hw : w.restrict F = v) :
     w.ramificationIndex F =
-      (IsLocalRing.maximalIdeal v.toValuationSubring).ramificationIdx'
-        (fiberCenter F' v hw).asIdeal := by
+      (fiberCenter F' v hw).asIdeal.ramificationIdx v.toValuationSubring := by
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
   have hπ0 : π ≠ 0 := hπ.ne_zero
   have hπC : algebraMap v.toValuationSubring (integralClosureAt F' v) π ≠ 0 :=
@@ -533,7 +532,13 @@ theorem ramificationIndex_eq_ramificationIdx_fiberCenter (hw : w.restrict F = v)
         = w.ramificationIndex F := by
     rw [ord_algebraMap_integralClosureAt hw, ValuationSubring.algebraMap_apply,
       v.ord_coe_irreducible hπ, mul_one]
-  refine (Ideal.ramificationIdx'_spec ?_ ?_).symm
+  have := (fiberCenter F' v hw).isPrime
+  have := fiberCenter_liesOver hw
+  rw [Ideal.IsDedekindDomain.ramificationIdx_eq_multiplicity
+    (IsLocalRing.maximalIdeal v.toValuationSubring) _
+    (by rwa [hmap, Ne, Ideal.span_singleton_eq_bot])]
+  refine (multiplicity_eq_of_dvd_of_not_dvd (Ideal.dvd_iff_le.mpr ?_)
+    (mt Ideal.dvd_iff_le.mp ?_)).symm
   · rw [hmap, Ideal.span_singleton_le_iff_mem,
       ← le_ord_iff_mem_pow_fiberCenter hw hπC, hord]
   · rw [hmap, Ideal.span_singleton_le_iff_mem,
@@ -757,7 +762,7 @@ theorem sum_ramificationIndex_mul_inertiaDeg_infra [HasPrincipalDivisors K F'] :
   have hkey :
       ∑ P ∈ IsDedekindDomain.primesOverFinset
           (IsLocalRing.maximalIdeal v.toValuationSubring) (integralClosureAt F' v),
-        Ideal.ramificationIdx' (IsLocalRing.maximalIdeal v.toValuationSubring) P *
+        Ideal.ramificationIdx P v.toValuationSubring *
           Ideal.inertiaDeg P v.toValuationSubring =
             Module.finrank F F' := by
     let p := IsLocalRing.maximalIdeal v.toValuationSubring
@@ -765,26 +770,17 @@ theorem sum_ramificationIndex_mul_inertiaDeg_infra [HasPrincipalDivisors K F'] :
     let e : {P // P ∈ IsDedekindDomain.primesOverFinset p S} ≃ p.primesOver S :=
       Set.equivOfEq (IsDedekindDomain.coe_primesOverFinset (maximalIdeal_ne_bot v) S)
     change (∑ P ∈ IsDedekindDomain.primesOverFinset p S,
-      p.ramificationIdx' P * P.inertiaDeg v.toValuationSubring) = Module.finrank F F'
+      P.ramificationIdx v.toValuationSubring * P.inertiaDeg v.toValuationSubring) =
+        Module.finrank F F'
     calc
       _ = ∑ P : {P // P ∈ IsDedekindDomain.primesOverFinset p S},
-          p.ramificationIdx' P.1 * P.1.inertiaDeg v.toValuationSubring := by
+          P.1.ramificationIdx v.toValuationSubring *
+            P.1.inertiaDeg v.toValuationSubring := by
             rw [← Finset.sum_attach, Finset.univ_eq_attach]
       _ = ∑ P : p.primesOver S,
           P.1.ramificationIdx v.toValuationSubring *
             P.1.inertiaDeg v.toValuationSubring := by
-            apply Fintype.sum_equiv e
-            intro P
-            have hmem : P.1 ∈ p.primesOver S := (e P).2
-            let : P.1.IsPrime := hmem.1
-            let : P.1.LiesOver p := hmem.2
-            let : P.1.IsMaximal :=
-              (inferInstance : P.1.IsPrime).isMaximal
-                (Ideal.ne_bot_of_mem_primesOver (maximalIdeal_ne_bot v) hmem)
-            change p.ramificationIdx' P.1 * P.1.inertiaDeg v.toValuationSubring =
-              P.1.ramificationIdx v.toValuationSubring *
-                P.1.inertiaDeg v.toValuationSubring
-            rw [Ideal.ramificationIdx'_eq_ramificationIdx p P.1 (maximalIdeal_ne_bot v)]
+            exact Fintype.sum_equiv e _ _ fun _ => rfl
       _ = Module.finrank v.toValuationSubring S :=
         Ideal.sum_ramification_inertia_eq_finrank p S
       _ = Module.finrank F F' :=

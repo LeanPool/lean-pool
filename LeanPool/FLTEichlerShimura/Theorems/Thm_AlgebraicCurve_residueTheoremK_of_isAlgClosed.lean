@@ -1025,8 +1025,8 @@ theorem gf24a9r_exists_ord_pos_ord_neg {w₁ w₂ : Place K F} (h : w₁ ≠ w�
     h (Cotpk43T3.cotpk43_t3_place_eq_of_toValuationSubring_le w₁ w₂ hle)
   have h21 : ¬(w₂.toValuationSubring ≤ w₁.toValuationSubring) := fun hle =>
     h.symm (Cotpk43T3.cotpk43_t3_place_eq_of_toValuationSubring_le w₂ w₁ hle)
-  obtain ⟨x, hx1, hx2⟩ := IsConcreteLE.not_le_iff_exists.mp h12
-  obtain ⟨y, hy2, hy1⟩ := IsConcreteLE.not_le_iff_exists.mp h21
+  obtain ⟨x, hx1, hx2⟩ := not_le_iff_exists_mem_notMem.mp h12
+  obtain ⟨y, hy2, hy1⟩ := not_le_iff_exists_mem_notMem.mp h21
   have hx0 : x ≠ 0 := by rintro rfl; exact hx2 (zero_mem _)
   have hy0 : y ≠ 0 := by rintro rfl; exact hy1 (zero_mem _)
   have hx1o : 0 ≤ w₁.ord x := w₁.ord_nonneg_of_mem hx1
@@ -2280,8 +2280,8 @@ variable [Algebra.IsIntegral E F]
 
 theorem kwF4R1V386a_ramificationIdx_completion_eq
     (w' : Place K F) :
-    (maximalIdeal (w'.restrict E).adicCompletionIntegers).ramificationIdx'
-      (maximalIdeal w'.adicCompletionIntegers) = w'.ramificationIndex E := by
+    (maximalIdeal w'.adicCompletionIntegers).ramificationIdx
+      (w'.restrict E).adicCompletionIntegers = w'.ramificationIndex E := by
   set e := w'.ramificationIndex E with he
   have hepos : 0 < e := w'.ramificationIndex_pos (F := E)
   obtain ⟨π, hπval⟩ := IsDedekindDomain.HeightOneSpectrum.adicCompletion.exists_uniformizer E
@@ -2306,7 +2306,22 @@ theorem kwF4R1V386a_ramificationIdx_completion_eq
       (kw_ffgc_adicCompletionComapIntegers_coe E w' π).symm,
       kw_ffgc_valued_adicCompletionComap, hπval', ← WithZero.coe_pow, WithZero.coe_inj,
       ← ofAdd_nsmul, nsmul_eq_mul, mul_neg_one, he]
-  refine Ideal.ramificationIdx'_spec ?_ ?_
+  have : IsLocalHom (algebraMap (w'.restrict E).adicCompletionIntegers
+      w'.adicCompletionIntegers) :=
+    kw_ffgc_isLocalHom_adicCompletionComapIntegers E w'
+  have : (maximalIdeal w'.adicCompletionIntegers).LiesOver
+      (maximalIdeal (w'.restrict E).adicCompletionIntegers) :=
+    ⟨(((IsLocalRing.local_hom_tfae (algebraMap (w'.restrict E).adicCompletionIntegers
+      w'.adicCompletionIntegers)).out 1 5).mp ‹IsLocalHom _›).symm⟩
+  have hne : (maximalIdeal (w'.restrict E).adicCompletionIntegers).map
+      (algebraMap (w'.restrict E).adicCompletionIntegers w'.adicCompletionIntegers) ≠ ⊥ := by
+    rw [hmap, Ne, Ideal.span_singleton_eq_bot]
+    intro h0
+    rw [h0, ZeroMemClass.coe_zero, map_zero] at hval
+    exact WithZero.coe_ne_zero hval.symm
+  rw [Ideal.IsDedekindDomain.ramificationIdx_eq_multiplicity
+    (maximalIdeal (w'.restrict E).adicCompletionIntegers) _ hne]
+  refine multiplicity_eq_of_dvd_of_not_dvd (Ideal.dvd_iff_le.mpr ?_) (mt Ideal.dvd_iff_le.mp ?_)
   · rw [hmap, Ideal.span_singleton_le_iff_mem,
       show maximalIdeal (w'.adicCompletionIntegers : Type _)
         = w'.heightOneSpectrum.completionIdeal F from rfl,
@@ -2399,14 +2414,11 @@ theorem kwF4R1V386a_finrankCompletionEF [Algebra.IsSeparable E F] :
     exact IsDiscreteValuationRing.not_isField _
       ((IsLocalRing.isField_iff_maximalIdeal_eq).mpr h)
   have hef :
-      (maximalIdeal (w'.restrict E).adicCompletionIntegers).ramificationIdx'
-          (maximalIdeal w'.adicCompletionIntegers) *
+      (maximalIdeal w'.adicCompletionIntegers).ramificationIdx
+          (w'.restrict E).adicCompletionIntegers *
         (maximalIdeal w'.adicCompletionIntegers).inertiaDeg
           (w'.restrict E).adicCompletionIntegers =
             Module.finrank (w'.restrict E).adicCompletion w'.adicCompletion := by
-    rw [Ideal.ramificationIdx'_eq_ramificationIdx
-      (maximalIdeal (w'.restrict E).adicCompletionIntegers)
-      (maximalIdeal w'.adicCompletionIntegers) hpne]
     calc
       _ = ∑ q : (maximalIdeal
             (w'.restrict E).adicCompletionIntegers).primesOver

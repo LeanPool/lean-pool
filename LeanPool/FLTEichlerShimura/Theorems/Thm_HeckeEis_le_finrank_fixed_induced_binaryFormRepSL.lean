@@ -398,7 +398,7 @@ theorem finrank_binaryForm (K : Type*) [Field K] (n : ℕ) :
         omega⟩
       invFun := fun i => ⟨Finsupp.single 0 i.1 + Finsupp.single 1 (n - i.1), by
         have hi := i.2
-        simp only [S, Set.mem_ofPred_eq, Finsupp.degree_eq_sum, Fin.sum_univ_two, Finsupp.add_apply,
+        simp only [S, Set.mem_ofPred_eq, Finsupp.degree_eq_sum, Fin.sum_univ_two, add_apply,
           Finsupp.single_apply]
         simp
         omega⟩
@@ -543,7 +543,7 @@ theorem T_conjunct [NeZero N]
     intro c d h
     have h' : L0 c = L0 d := congrArg Subtype.val h
     funext q
-    induction q using Quotient.inductionOn' with
+    induction q using Quotient.inductionOn with
     | h x =>
       have hx := congrFun h' x
       rw [hL0, hL0] at hx

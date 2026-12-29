@@ -120,7 +120,7 @@ private theorem ModularCurve.exists_monic_evalAtJ_jqN_eq_zero (N : ℕ) [NeZero 
     have hmem : jqN a ∈ A := Algebra.self_mem_adjoin_singleton _ _
     have : Algebra.IsIntegral (Polynomial ℤ) ↥A :=
       ⟨fun x => isIntegral_algebraMap_iff.mp
-        (IsIntegral.of_mem_of_fg A hia.fg_adjoin_singleton _ x.2)⟩
+        (IsIntegral.of_mem_of_fg A hia.fg_adjoin_singleton _ x.property)⟩
     have hroot : Polynomial.eval₂ (algebraMap ↥A (LaurentSeries ℚ)) (jqN (a * p))
         (phiAtSeed data (⟨jqN a, hmem⟩ : ↥A)) = 0 := by
       rw [Polynomial.eval₂_eq_eval_map, phiAtSeed_map]

@@ -96,10 +96,10 @@ theorem coeff_conjP (Q : MvPolynomial (Fin 2) ℂ) (d : Fin 2 →₀ ℕ) :
 
 theorem conjP_binarySubst (M : Matrix (Fin 2) (Fin 2) ℤ) (Q : MvPolynomial (Fin 2) ℂ) :
     conjP (binarySubst ℂ M Q) = binarySubst ℂ M (conjP Q) := by
-  rw [binarySubst, aeval_eq_bind₁]
-  change (MvPolynomial.map (starRingEnd ℂ)) ((bind₁ _) Q) = (bind₁ _) ((MvPolynomial.map
+  rw [binarySubst]
+  change (MvPolynomial.map (starRingEnd ℂ)) ((aeval _) Q) = (aeval _) ((MvPolynomial.map
     (starRingEnd ℂ)) Q)
-  rw [map_bind₁]
+  rw [map_aeval_eq_aeval_map_map]
   have h : (fun j : Fin 2 => (MvPolynomial.map (starRingEnd ℂ)) (∑ i : Fin 2, C (((M i j : ℤ)) : ℂ)
     * X i))
       = fun j : Fin 2 => ∑ i : Fin 2, C (((M i j : ℤ)) : ℂ) * X i := by
@@ -124,8 +124,8 @@ theorem ev_sub (z : ℂ) (P Q : MvPolynomial (Fin 2) ℂ) :
 
 theorem eval_bind₁' (x : Fin 2 → ℂ) (h : Fin 2 → MvPolynomial (Fin 2) ℂ)
     (Q : MvPolynomial (Fin 2) ℂ) :
-    eval x (bind₁ h Q) = eval (fun i => eval x (h i)) Q := by
-  rw [MvPolynomial.eval, eval₂Hom_bind₁]
+    eval x (aeval h Q) = eval (fun i => eval x (h i)) Q := by
+  rw [MvPolynomial.eval, map_aeval, MvPolynomial.algebraMap_eq, eval₂Hom_comp_C]
   rfl
 
 theorem jFactor_pow_mul_ev_smul {n : ℕ} (γ : SL(2, ℤ)) (τ : ℍ) {Q : MvPolynomial (Fin 2) ℂ}
@@ -134,8 +134,8 @@ theorem jFactor_pow_mul_ev_smul {n : ℕ} (γ : SL(2, ℤ)) (τ : ℍ) {Q : MvPo
       := by
   have hj := jFactor_ne_zero γ τ
   rw [mem_homogeneousSubmodule] at hQ
-  rw [ev, ev, binarySubst, aeval_eq_bind₁]
-  change jFactor γ τ ^ n * eval ![(1 : ℂ), -((γ • τ : ℍ) : ℂ)] ((bind₁ _) Q) = _
+  rw [ev, ev, binarySubst]
+  change jFactor γ τ ^ n * eval ![(1 : ℂ), -((γ • τ : ℍ) : ℂ)] ((aeval _) Q) = _
   rw [eval_bind₁']
   have hsm := coe_smul_mul_jFactor γ τ
   have hdet : ((γ : Matrix (Fin 2) (Fin 2) ℤ) 0 0 : ℂ) * ((γ : Matrix (Fin 2) (Fin 2) ℤ) 1 1 : ℂ)
@@ -1451,7 +1451,7 @@ theorem f_eq_zero : f = 0 := by
         ≤ (C₁ * Real.exp (-c₁ * z.im)) ^ 2 * (2 + z.im) ^ (2 * n) :=
           mul_le_mul (pow_le_pow_left₀ (norm_nonneg _) h1 2) him (by positivity) (by positivity)
       _ = C₁ ^ 2 * ((2 + z.im) ^ (2 * n) * Real.exp (-(2 * c₁) * z.im)) := by
-          rw [mul_pow, ← Real.exp_nat_mul]; push_cast; ring_nf
+          rw [mul_pow, ← Real.exp_natCast_mul]; push_cast; ring_nf
       _ ≤ C₁ ^ 2 * (K * Real.exp (-(2 * c₁ / 2) * z.im)) :=
           mul_le_mul_of_nonneg_left (hK z.im hz0.le) (by positivity)
       _ = _ := by ring

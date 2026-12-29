@@ -661,7 +661,7 @@ theorem qExpansion_wpNorm_coeff {N a₁ a₂ : ℕ} (ha₁ : a₁ < N) (ha₂ : 
     rw [← wpNorm_eq ha₁ ha₂ h0] at h
     refine h.congr_fun fun m ↦ ?_
     simp only [smul_eq_mul, Function.Periodic.qParam, qN, Complex.ofReal_natCast]
-  exact (qExpansion_coeff_unique f' hN hfan hf n).symm
+  exact (qExpansion_coeff_unique hN hfan hf n).symm
 
 theorem qExpansion_wpNorm_coeff_mem_kN {N a₁ a₂ : ℕ} (ha₁ : a₁ < N) (ha₂ : a₂ < N)
     (h0 : a₁ ≠ 0 ∨ a₂ ≠ 0) (n : ℕ) :
@@ -701,7 +701,7 @@ private theorem _root_.WLightR2.qExpansion_coeff_width (f : ℍ → ℂ) {N : �
     · refine h1.congr_fun fun m ↦ ?_
       simp only [Function.comp_apply, hc, Nat.dvd_mul_right, ite_true,
         Nat.mul_div_cancel_left _ (Nat.pos_of_ne_zero hN), qParam_one_eq_pow hN, ← pow_mul]
-  exact (qExpansion_coeff_unique f' hN' hfan hf n).symm
+  exact (qExpansion_coeff_unique hN' hfan hf n).symm
 
 p2m_export "WLightR2" "qExpansion_coeff_width"
 

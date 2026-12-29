@@ -213,7 +213,7 @@ theorem solution
     rw [Ideal.Quotient.eq, hres, hσ₁L, ← map_sub, hmemQ]
     exact hτ' x
   let φ : (𝔅 ⧸ 𝔔) ≃ₐ[𝓞 L ⧸ Q] (𝔅 ⧸ 𝔔) :=
-    AlgEquiv.ofCommutes (f := (φ₀ : (𝔅 ⧸ 𝔔) ≃+* (𝔅 ⧸ 𝔔))) (by
+    AlgEquiv.ofCommutes (e := (φ₀ : (𝔅 ⧸ 𝔔) ≃+* (𝔅 ⧸ 𝔔))) (by
       intro a
       obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective a
       rw [Ideal.Quotient.algebraMap_mk_of_liesOver]
@@ -241,7 +241,7 @@ theorem solution
         ((rsh g * σ₀) • b - (t : ℚ̄ ≃ₐ[L] ℚ̄) • b) ∈ 𝔔 := by
       have hmem := (Ideal.smul_mem_pointwise_smul_iff
         (a := ((t⁻¹ : MulAction.stabilizer (ℚ̄ ≃ₐ[L] ℚ̄) 𝔔) : ℚ̄ ≃ₐ[L] ℚ̄))).mpr h1
-      rwa [MulAction.mem_stabilizer_iff.mp (t⁻¹).2] at hmem
+      rwa [MulAction.mem_stabilizer_iff.mp (t⁻¹).property] at hmem
     have h3 : ((t⁻¹ : MulAction.stabilizer (ℚ̄ ≃ₐ[L] ℚ̄) 𝔔) : ℚ̄ ≃ₐ[L] ℚ̄) •
         ((rsh g * σ₀) • b - (t : ℚ̄ ≃ₐ[L] ℚ̄) • b) =
         ((rsh (t : ℚ̄ ≃ₐ[L] ℚ̄))⁻¹ * (rsh g * σ₀)) • b - b := by

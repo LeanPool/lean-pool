@@ -192,7 +192,7 @@ theorem SolMain.A4 (n N : ℕ) [NeZero N] (m : ℤ) (hm : m ≠ 0)
       fun Q => rfl
     have hcfe : cf e = 1 := by rw [hcf_apply]; simp [e, MvPolynomial.coeff_X_pow]
     have h2 : cf (v - m • w₂) = 0 := by
-      rw [hcf_apply, hc₂, MvPolynomial.coeff_smul, MvPolynomial.coeff_X_pow, ite_eq_right,
+      rw [hcf_apply, hc₂, AddMonoidAlgebra.coeff_smul_apply, MvPolynomial.coeff_X_pow, ite_eq_right,
         smul_zero]
       intro h; have := congrArg (fun d : Fin 2 →₀ ℕ => d 0) h; simp at this; omega
     have hvm := aux_div cf.toAddMonoidHom m c₁ v w₁ w₂ e hcfe hc₁' h2

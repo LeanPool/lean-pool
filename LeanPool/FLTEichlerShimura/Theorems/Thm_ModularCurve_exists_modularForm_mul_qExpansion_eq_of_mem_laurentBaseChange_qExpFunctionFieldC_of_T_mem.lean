@@ -229,8 +229,8 @@ theorem isRatio_coeffEmb_of_mem_intFormRatiosC {y : LaurentSeries ℚ} (hy : y �
 
 theorem isRatio_coeffEmb {y : LaurentSeries ℚ} (hy : y ∈ qExpFunctionFieldC ℚ Γ) :
     IsRatio Γ (coeffEmb ℂ y) := by
-  change y ∈ Subfield.closure (Set.range (algebraMap ℚ (LaurentSeries ℚ))
-    ∪ intFormRatiosC ℚ Γ) at hy
+  rw [qExpFunctionFieldC, ← IntermediateField.mem_toSubfield,
+    IntermediateField.adjoin_toSubfield] at hy
   induction hy using Subfield.closure_induction with
   | mem z hz =>
       rcases hz with ⟨r, rfl⟩ | hz

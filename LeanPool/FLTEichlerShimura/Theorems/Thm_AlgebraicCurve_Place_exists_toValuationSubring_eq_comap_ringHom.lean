@@ -137,7 +137,7 @@ private theorem integralClosure_Kx_le_A :
     IsScalarTower.of_algebraMap_eq fun _ => rfl
   have hyA : IsIntegral A y := hyI.tower_top
   obtain ⟨z, hz⟩ := (isIntegrallyClosed_iff F).mp inferInstance hyA
-  exact hz ▸ z.2
+  exact hz ▸ z.property
 
 omit [CharZero K] [FiniteDimensional (IntermediateField.adjoin K ({x} : Set F)) F] in
 include hxA hAK in
@@ -145,13 +145,13 @@ private theorem inv_mem_of_notMem_maximalIdeal {b : integralClosure (Kx) F}
     (hb : Subring.inclusion (integralClosure_Kx_le_A x A hAK hxA) b
         ∉ IsLocalRing.maximalIdeal A) :
     ((b : F))⁻¹ ∈ A := by
-  have hbA : (b : F) ∈ A := integralClosure_Kx_le_A x A hAK hxA b.2
+  have hbA : (b : F) ∈ A := integralClosure_Kx_le_A x A hAK hxA b.property
   have hbU : IsUnit (⟨(b : F), hbA⟩ : A) := IsLocalRing.notMem_maximalIdeal.mp hb
   obtain ⟨u, hu⟩ := hbU
   have hcoe : (((u⁻¹ : Aˣ) : A) : F) * (b : F) = 1 := by
     have h1 : ((u⁻¹ : Aˣ) : A) * ⟨(b : F), hbA⟩ = 1 := by rw [← hu]; exact u.inv_mul
     have := congrArg (Subtype.val : A → F) h1; simpa using this
-  exact (eq_inv_of_mul_eq_one_left hcoe) ▸ ((u⁻¹ : Aˣ) : A).2
+  exact (eq_inv_of_mul_eq_one_left hcoe) ▸ ((u⁻¹ : Aˣ) : A).property
 
 omit [CharZero K] in
 include hxA hAK hA in
@@ -165,7 +165,7 @@ private theorem idealOfA_ne_bot :
   intro y _
   obtain ⟨a, b, hb, hab⟩ := IsFractionRing.div_surjective (A := integralClosure (Kx) F) y
   have hb0 : b ≠ 0 := nonZeroDivisors.ne_zero hb
-  have haA : (a : F) ∈ A := integralClosure_Kx_le_A x A hAK hxA a.2
+  have haA : (a : F) ∈ A := integralClosure_Kx_le_A x A hAK hxA a.property
   have hbm : Subring.inclusion (integralClosure_Kx_le_A x A hAK hxA) b
       ∉ IsLocalRing.maximalIdeal A := by
     intro hbm
@@ -186,7 +186,7 @@ private theorem place_of_idealOfA_le (P : HeightOneSpectrum (integralClosure (Kx
   rw [Place.ofHeightOneSpectrum_toValuationSubring,
     ← HeightOneSpectrum.valuationSubringAtPrime_eq_valuationSubring]
   rintro y ⟨a, s, hs, rfl⟩
-  have haA : (a : F) ∈ A := integralClosure_Kx_le_A x A hAK hxA a.2
+  have haA : (a : F) ∈ A := integralClosure_Kx_le_A x A hAK hxA a.property
   have hsm : Subring.inclusion (integralClosure_Kx_le_A x A hAK hxA) s
       ∉ IsLocalRing.maximalIdeal A := by
     intro h
@@ -258,7 +258,7 @@ private theorem AlgebraicCurve.Place.exists_of_valuationSubring {K F : Type*} [F
     have : IsScalarTower K A F := IsScalarTower.of_algebraMap_eq fun _ => rfl
     have hyA : IsIntegral A y := hyI.tower_top
     obtain ⟨z, hz⟩ := (isIntegrallyClosed_iff F).mp inferInstance hyA
-    exact hz ▸ z.2
+    exact hz ▸ z.property
 
 p2m_open_scoped "AlgebraicCurve AlgebraicCurve.Place" in
 private theorem AlgebraicCurve.Place.exists_toValuationSubring_eq_comap_ringHom {K F F' : Type*}

@@ -165,7 +165,7 @@ theorem exists_eq_valuationSubring_of_X_mem_aux [IsDedekindDomain W.CoordinateRi
     have hbu : IsUnit (φ b) := (hmem b).mp (by rw [h, Ideal.mem_bot]; exact hb0)
     rw [div_eq_mul_inv]
     exact mul_mem (hR a) (hinv b hbu)
-  let v : HeightOneSpectrum W.CoordinateRing := ⟨𝔭, Ideal.comap_isPrime φ _, h𝔭⟩
+  let v : HeightOneSpectrum W.CoordinateRing := ⟨𝔭, Ideal.comap_isPrime _ φ, h𝔭⟩
   refine ⟨v, ?_⟩
   have hle : HeightOneSpectrum.valuationSubringAtPrime W.FunctionField v ≤ O := by
     rintro z ⟨a, s, hs, rfl⟩

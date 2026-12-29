@@ -90,7 +90,7 @@ theorem linearIndependent_lift (w : Place K F') {ι : Type*} [Finite ι]
     · apply O.mem_of_valuation_le_one
       rw [map_div₀]
       have hk0 : (0 : O.ValueGroup) < O.valuation (g k) := by
-        rw [zero_lt_iff]; exact (map_ne_zero _).mpr hgk
+        rw [pos_iff_ne_zero]; exact (map_ne_zero _).mpr hgk
       exact (div_le_one₀ hk0).mpr (hkmax i (by simpa using hi))
   let b : ι → O := fun i => ⟨g i / g k, hb i⟩
   have hrel : ∑ i, Place.restrictInclusion F w (b i) * x i = 0 := by

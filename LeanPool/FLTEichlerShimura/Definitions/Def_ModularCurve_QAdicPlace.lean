@@ -250,8 +250,8 @@ theorem isUnit_qIntegersBar_iff {x : qIntegersBar L F} (hx : (x : F) ≠ 0) :
       exact zero_ne_one hb'
     have hsum : (qSeriesBar L F (x : F)).order + (qSeriesBar L F (b : F)).order = 0 := by
       rw [← order_qSeriesBar_mul hx hbne, hb', qSeriesBar_one, HahnSeries.order_one]
-    have h1 : (0 : ℤ) ≤ (qSeriesBar L F (x : F)).order := x.2
-    have h2 : (0 : ℤ) ≤ (qSeriesBar L F (b : F)).order := b.2
+    have h1 : (0 : ℤ) ≤ (qSeriesBar L F (x : F)).order := x.property
+    have h2 : (0 : ℤ) ≤ (qSeriesBar L F (b : F)).order := b.property
     omega
   · intro h0
     have hinv : (x : F)⁻¹ ∈ qIntegersBar L F := by
@@ -318,8 +318,8 @@ theorem irreducible_uniformizerBar : Irreducible (uniformizerBar hj) := by
       exact hj0 (by rw [hab', h, mul_zero])
     have hsum : (qSeriesBar L F (a : F)).order + (qSeriesBar L F (b : F)).order = 1 := by
       rw [← order_qSeriesBar_mul ha0 hb0, ← hab', order_inv_of_order_eq_neg_one hj]
-    have ha' : (0 : ℤ) ≤ (qSeriesBar L F (a : F)).order := a.2
-    have hb' : (0 : ℤ) ≤ (qSeriesBar L F (b : F)).order := b.2
+    have ha' : (0 : ℤ) ≤ (qSeriesBar L F (a : F)).order := a.property
+    have hb' : (0 : ℤ) ≤ (qSeriesBar L F (b : F)).order := b.property
     rcases eq_or_lt_of_le ha' with ha0' | hapos
     · exact Or.inl ((isUnit_qIntegersBar_iff ha0).mpr ha0'.symm)
     rcases eq_or_lt_of_le hb' with hb0' | hbpos
@@ -331,7 +331,7 @@ theorem qIntegersBar_isPrincipalIdealRing : IsPrincipalIdealRing (qIntegersBar L
     ⟨uniformizerBar hj, irreducible_uniformizerBar hj, ?_⟩).toIsPrincipalIdealRing
   rintro x hx
   have hf : (x : F) ≠ 0 := fun h => hx (Subtype.ext h)
-  have hmnonneg : (0 : ℤ) ≤ (qSeriesBar L F (x : F)).order := x.2
+  have hmnonneg : (0 : ℤ) ≤ (qSeriesBar L F (x : F)).order := x.property
   set n : ℕ := (qSeriesBar L F (x : F)).order.toNat with hn
   have hmn : (n : ℤ) = (qSeriesBar L F (x : F)).order := Int.toNat_of_nonneg hmnonneg
   refine ⟨n, ?_⟩

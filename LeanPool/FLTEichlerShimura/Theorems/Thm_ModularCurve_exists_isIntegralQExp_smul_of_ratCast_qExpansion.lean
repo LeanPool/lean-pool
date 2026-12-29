@@ -194,7 +194,7 @@ theorem natCast_pos : (0 : ℝ) < (N : ℝ) := Nat.cast_pos.mpr (NeZero.pos N)
 
 theorem qParam_one_eq_pow (τ : ℍ) : Periodic.qParam 1 τ = Periodic.qParam N τ ^ N := by
   simp only [Periodic.qParam]
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   congr 1
   have : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne N)
   push_cast
@@ -467,7 +467,7 @@ theorem exists_E1 : ∃ E : ModularForm Γ₁(3) 1,
       (z : ℂ))
         = ((c n : ℤ) : ℂ) • Periodic.qParam 1 z ^ n := by
       intro n
-      rw [smul_eq_mul, Periodic.qParam, ← Complex.exp_nat_mul]
+      rw [smul_eq_mul, Periodic.qParam, ← Complex.exp_natCast_mul]
       congr 2
       push_cast
       ring
