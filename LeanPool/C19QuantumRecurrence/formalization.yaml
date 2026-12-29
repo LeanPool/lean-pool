@@ -7,8 +7,9 @@ project:
     cubic-lattice update, finite periodic packets return arbitrarily late. An explicit bound
     groups distinct occupied relative phases. One two-mode packet is orthogonal at tick four
     and revives at tick eight. In infinite volume, continuous spectra dephase at stable
-    steps. At any fixed tick, periodic samples of the same spectrum converge to the infinite
-    spatial overlap.
+    steps. At any fixed tick, the conjugated, grid-normalized overlap of periodic samples
+    of the same spectrum converges to the infinite spatial overlap under the stated
+    stability hypotheses.
   authors:
   - G. D. Partin
   license: MIT
