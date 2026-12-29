@@ -521,7 +521,7 @@ private theorem Degree.Sphere.homotopic_const_of_homeomorph {Z W X : Type} [Topo
     [TopologicalSpace W] [TopologicalSpace X] (e : Z ≃ₜ W) (u : C(Z, X)) (x : X)
     (h : (u.comp (e.symm.toContinuousMap : C(W, Z))).Homotopic (ContinuousMap.const W x)) :
     u.Homotopic (ContinuousMap.const Z x) := by
-  have hh := h.comp (ContinuousMap.Homotopic.refl (e : C(Z, W)))
+  have hh := h.comp (ContinuousMap.Homotopic.refl (e.toContinuousMap : C(Z, W)))
   convert hh using 1
   · apply ContinuousMap.ext
     intro z
@@ -4448,7 +4448,8 @@ private theorem MorseCancel.same_image_sphere_maps_unit {Y : Type} [TopologicalS
           k • SingularMayerVietoris.singularHomologyMap α 2 := by
   let e : (Smale.Hemisphere.Sphere 2) ≃ₜ (Smale.Hemisphere.Sphere 2) :=
     hβ.toHomeomorph.trans ((Homeomorph.setCongr hrange).trans hα.toHomeomorph.symm)
-  have heq : α.comp (e : C((Smale.Hemisphere.Sphere 2), (Smale.Hemisphere.Sphere 2))) = β := by
+  have heq : α.comp (e.toContinuousMap : C((Smale.Hemisphere.Sphere 2),
+      (Smale.Hemisphere.Sphere 2))) = β := by
     apply ContinuousMap.ext
     intro x
     have hh :=
@@ -5724,7 +5725,7 @@ private theorem MorseCancel.choose_prescribed_normal_passage {E M Y N : Type} [N
             (Smale.LinearSphereAction.sphereMap L.toContinuousLinearMap L.injective) 2 =
           k •
             SingularMayerVietoris.singularHomologyMap
-              (e : C((Smale.Hemisphere.Sphere 2), Metric.sphere (0 : N) 1)) 2 := by
+              (e.toContinuousMap : C((Smale.Hemisphere.Sphere 2), Metric.sphere (0 : N) 1)) 2 := by
   have hbij :
     Function.Bijective
       (SingularMayerVietoris.singularHomologyMap

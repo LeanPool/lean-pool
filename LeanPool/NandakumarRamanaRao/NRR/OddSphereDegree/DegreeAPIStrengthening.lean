@@ -129,11 +129,12 @@ degree is a unit of `ℤ`, i.e. `±1` (hence in particular odd). -/
 /-- For a self-homeomorphism `h`, `degree h * degree h⁻¹ = 1`. -/
 theorem degreeOfIso_homeomorph_mul_symm {n : ℕ} (e : SphereTopHomologyIso n)
     (h : Sphere n ≃ₜ Sphere n) :
-    degreeOfIso e (h : C(Sphere n, Sphere n)) *
+    degreeOfIso e (h.toContinuousMap : C(Sphere n, Sphere n)) *
         degreeOfIso e (h.symm.toContinuousMap : C(Sphere n, Sphere n))
       = 1 := by
   rw [← degreeOfIso_comp]
-  rw [show ((h : C(Sphere n, Sphere n)).comp (h.symm.toContinuousMap : C(Sphere n, Sphere n)))
+  rw [show ((h.toContinuousMap : C(Sphere n, Sphere n)).comp
+      (h.symm.toContinuousMap : C(Sphere n, Sphere n)))
         = ContinuousMap.id (Sphere n) from
       ContinuousMap.ext (fun x => h.apply_symm_apply x)]
   exact degreeOfIso_id e
@@ -141,20 +142,20 @@ theorem degreeOfIso_homeomorph_mul_symm {n : ℕ} (e : SphereTopHomologyIso n)
 /-- The degree of a self-homeomorphism is a unit of `ℤ`. -/
 theorem isUnit_degreeOfIso_homeomorph {n : ℕ} (e : SphereTopHomologyIso n)
     (h : Sphere n ≃ₜ Sphere n) :
-    IsUnit (degreeOfIso e (h : C(Sphere n, Sphere n))) :=
+    IsUnit (degreeOfIso e (h.toContinuousMap : C(Sphere n, Sphere n))) :=
   IsUnit.of_mul_eq_one _ (degreeOfIso_homeomorph_mul_symm e h)
 
 /-- **The degree of a self-homeomorphism is `±1`.** -/
 theorem degreeOfIso_homeomorph_eq_one_or_neg_one {n : ℕ} (e : SphereTopHomologyIso n)
     (h : Sphere n ≃ₜ Sphere n) :
-    degreeOfIso e (h : C(Sphere n, Sphere n)) = 1
-      ∨ degreeOfIso e (h : C(Sphere n, Sphere n)) = -1 :=
+    degreeOfIso e (h.toContinuousMap : C(Sphere n, Sphere n)) = 1
+      ∨ degreeOfIso e (h.toContinuousMap : C(Sphere n, Sphere n)) = -1 :=
   Int.isUnit_iff.mp (isUnit_degreeOfIso_homeomorph e h)
 
 /-- **Parity wrapper.** The degree of a self-homeomorphism is odd. -/
 theorem odd_degreeOfIso_homeomorph {n : ℕ} (e : SphereTopHomologyIso n)
     (h : Sphere n ≃ₜ Sphere n) :
-    Odd (degreeOfIso e (h : C(Sphere n, Sphere n))) := by
+    Odd (degreeOfIso e (h.toContinuousMap : C(Sphere n, Sphere n))) := by
   rcases degreeOfIso_homeomorph_eq_one_or_neg_one e h with hh | hh <;> rw [hh] <;> decide
 
 /-! ## Degree of the antipodal map -/
@@ -187,13 +188,13 @@ theorem degree_const {n : ℕ} (hn : n ≠ 0) (c : Sphere n) :
 
 /-- The degree of a self-homeomorphism is `±1`. -/
 theorem degree_homeomorph_eq_one_or_neg_one {n : ℕ} (h : Sphere n ≃ₜ Sphere n) :
-    o.degree (h : C(Sphere n, Sphere n)) = 1
-      ∨ o.degree (h : C(Sphere n, Sphere n)) = -1 :=
+    o.degree (h.toContinuousMap : C(Sphere n, Sphere n)) = 1
+      ∨ o.degree (h.toContinuousMap : C(Sphere n, Sphere n)) = -1 :=
   degreeOfIso_homeomorph_eq_one_or_neg_one (o.iso n) h
 
 /-- The degree of a self-homeomorphism is odd. -/
 theorem odd_degree_homeomorph {n : ℕ} (h : Sphere n ≃ₜ Sphere n) :
-    Odd (o.degree (h : C(Sphere n, Sphere n))) :=
+    Odd (o.degree (h.toContinuousMap : C(Sphere n, Sphere n))) :=
   odd_degreeOfIso_homeomorph (o.iso n) h
 
 /-- The degree of the antipodal map is `±1`. -/

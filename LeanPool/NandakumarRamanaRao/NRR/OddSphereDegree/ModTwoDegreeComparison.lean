@@ -159,7 +159,7 @@ theorem degreeOfIso_comp_intCast_zmodTwo {n : ℕ}
 `±1`, hence odd). -/
 theorem degreeOfIso_homeomorph_intCast_zmodTwo_eq_one {n : ℕ}
     (e : SphereTopHomologyIso n) (h : Sphere n ≃ₜ Sphere n) :
-    ((degreeOfIso e (h : C(Sphere n, Sphere n)) : ZMod 2)) = 1 :=
+    ((degreeOfIso e (h.toContinuousMap : C(Sphere n, Sphere n)) : ZMod 2)) = 1 :=
   intCast_zmodTwo_eq_one_of_eq_one_or_neg_one
     (degreeOfIso_homeomorph_eq_one_or_neg_one e h)
 
@@ -202,7 +202,7 @@ theorem degree_comp_intCast_zmodTwo {n : ℕ} (f g : C(Sphere n, Sphere n)) :
 /-- The mod-2 degree of a self-homeomorphism is `1`. -/
 theorem degree_homeomorph_intCast_zmodTwo_eq_one {n : ℕ}
     (h : Sphere n ≃ₜ Sphere n) :
-    ((o.degree (h : C(Sphere n, Sphere n)) : ZMod 2)) = 1 :=
+    ((o.degree (h.toContinuousMap : C(Sphere n, Sphere n)) : ZMod 2)) = 1 :=
   degreeOfIso_homeomorph_intCast_zmodTwo_eq_one (o.iso n) h
 
 /-- The mod-2 degree of the antipodal map is `1`. -/

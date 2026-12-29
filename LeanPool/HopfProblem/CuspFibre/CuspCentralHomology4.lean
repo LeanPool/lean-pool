@@ -4379,7 +4379,7 @@ private theorem
     (f : C(X, CuspRetraction.QuotientCentralFibre C r))
     (h :
       (markedCollapse C r hr).Homotopic
-        (f.comp (E : C(PeriodTorusHigherHomology.ProductTorus 4, X))))
+        (f.comp (E.toContinuousMap : C(PeriodTorusHigherHomology.ProductTorus 4, X))))
     (n : ℕ) (a : SingularMayerVietoris.SingularHomology X n) :
     SingularMayerVietoris.singularHomologyMap f n a =
       SingularMayerVietoris.singularHomologyMap (markedCollapse C r hr) n
@@ -4404,7 +4404,7 @@ private theorem CuspSpecialization.markedSpecialization_homology_surjective
     (f : C(X, CuspRetraction.QuotientCentralFibre C r))
     (h :
       (markedCollapse C r hr).Homotopic
-        (f.comp (E : C(PeriodTorusHigherHomology.ProductTorus 4, X))))
+        (f.comp (E.toContinuousMap : C(PeriodTorusHigherHomology.ProductTorus 4, X))))
     (n : ℕ) : Function.Surjective (SingularMayerVietoris.singularHomologyMap f n) := by
   intro b
   obtain ⟨a, ha⟩ := markedCollapse_homology_surjective C r hr hC n b
@@ -4419,7 +4419,7 @@ private theorem CuspSpecialization.markedSpecialization_homology_eq_zero_iff
     (f : C(X, CuspRetraction.QuotientCentralFibre C r))
     (h :
       (markedCollapse C r hr).Homotopic
-        (f.comp (E : C(PeriodTorusHigherHomology.ProductTorus 4, X))))
+        (f.comp (E.toContinuousMap : C(PeriodTorusHigherHomology.ProductTorus 4, X))))
     (n : ℕ) (a : SingularMayerVietoris.SingularHomology X n) :
     SingularMayerVietoris.singularHomologyMap f n a = 0 ↔
       ∃ b : SingularMayerVietoris.SingularHomology (PeriodTorusHigherHomology.ProductTorus 4) n,
@@ -4437,7 +4437,7 @@ private theorem CuspSpecialization.markedSpecialization_homologyTwo_eq_zero_iff
     (f : C(X, CuspRetraction.QuotientCentralFibre C r))
     (h :
       (markedCollapse C r hr).Homotopic
-        (f.comp (E : C(PeriodTorusHigherHomology.ProductTorus 4, X))))
+        (f.comp (E.toContinuousMap : C(PeriodTorusHigherHomology.ProductTorus 4, X))))
     (a : SingularMayerVietoris.SingularHomology X 2) :
     SingularMayerVietoris.singularHomologyMap f 2 a = 0 ↔
       ∃ v : PeriodTorusHigherHomologyExterior.latticeExterior 2,
@@ -4454,7 +4454,7 @@ private theorem CuspSpecialization.markedSpecialization_homologyThree_eq_zero_if
     (f : C(X, CuspRetraction.QuotientCentralFibre C r))
     (h :
       (markedCollapse C r hr).Homotopic
-        (f.comp (E : C(PeriodTorusHigherHomology.ProductTorus 4, X))))
+        (f.comp (E.toContinuousMap : C(PeriodTorusHigherHomology.ProductTorus 4, X))))
     (a : SingularMayerVietoris.SingularHomology X 3) :
     SingularMayerVietoris.singularHomologyMap f 3 a = 0 ↔
       ∃ v : PeriodTorusHigherHomologyExterior.latticeExterior 3,

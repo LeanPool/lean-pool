@@ -2219,7 +2219,7 @@ private abbrev
     MappingTorusHomology.monodromyHomologyMap {X : Type} [TopologicalSpace X] (f : X ≃ₜ X)
     (n : ℕ) :
     SingularMayerVietoris.SingularHomology X n →ₗ[ℤ] SingularMayerVietoris.SingularHomology X n :=
-  SingularMayerVietoris.singularHomologyMap (f : C(X, X)) n
+  SingularMayerVietoris.singularHomologyMap (f.toContinuousMap : C(X, X)) n
 
 private abbrev MappingTorusHomology.fibreHomologyMap {X : Type} [TopologicalSpace X] (f : X ≃ₜ X)
     (n : ℕ) :
@@ -2340,7 +2340,8 @@ private theorem
     PeriodTorusHigherHomology.singularHomologyMap_comp]
   simp only [LinearMap.comp_apply, intersectionHomologyEquiv_apply]
   have h :=
-    PeriodTorusHigherHomology.sumHomologyEquiv_sumElim (ContinuousMap.id X) (f : C(X, X)) n
+    PeriodTorusHigherHomology.sumHomologyEquiv_sumElim (ContinuousMap.id X)
+        (f.toContinuousMap : C(X, X)) n
       (SingularMayerVietoris.singularHomologyMap
         (MappingTorus.HomologyCover.intersectionHomotopyEquiv f).toFun n a)
   simpa only [PeriodTorusHigherHomology.singularHomologyMap_id, LinearMap.id_apply] using h
@@ -2493,7 +2494,8 @@ private def
 private theorem
     MappingTorusHomology.wangDifference_apply {X : Type} [TopologicalSpace X] (f : X ≃ₜ X)
     (n : ℕ) (a : SingularMayerVietoris.SingularHomology X n) :
-    wangDifference f n a = a - SingularMayerVietoris.singularHomologyMap (f : C(X, X)) n a :=
+    wangDifference f n a = a - SingularMayerVietoris.singularHomologyMap
+        (f.toContinuousMap : C(X, X)) n a :=
   rfl
 
 private theorem

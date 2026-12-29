@@ -135,14 +135,15 @@ private def PeriodTorusHigherHomology.homeomorphHomologyEquiv {X Y : Type} [Topo
 private theorem PeriodTorusHigherHomology.homeomorphHomologyEquiv_toLinearMap {X Y : Type}
     [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) (n : ℕ) :
     (homeomorphHomologyEquiv e n).toLinearMap =
-      SingularMayerVietoris.singularHomologyMap (e : C(X, Y)) n :=
+      SingularMayerVietoris.singularHomologyMap (e.toContinuousMap : C(X, Y)) n :=
   rfl
 
 @[simp]
 private theorem
     PeriodTorusHigherHomology.homeomorphHomologyEquiv_apply {X Y : Type} [TopologicalSpace X]
     [TopologicalSpace Y] (e : X ≃ₜ Y) (n : ℕ) (a : SingularMayerVietoris.SingularHomology X n) :
-    homeomorphHomologyEquiv e n a = SingularMayerVietoris.singularHomologyMap (e : C(X, Y)) n a :=
+    homeomorphHomologyEquiv e n a = SingularMayerVietoris.singularHomologyMap
+        (e.toContinuousMap : C(X, Y)) n a :=
   rfl
 
 @[simp]
@@ -181,12 +182,9 @@ private theorem PeriodTorusHigherHomology.homeomorphHomologyEquiv_trans {X Y Z :
       (homeomorphHomologyEquiv e n).trans (homeomorphHomologyEquiv f n) := by
   apply LinearEquiv.ext
   intro a
-  change
-    SingularMayerVietoris.singularHomologyMap ((f : C(Y, Z)).comp (e : C(X, Y))) n a =
-      SingularMayerVietoris.singularHomologyMap (f : C(Y, Z)) n
-        (SingularMayerVietoris.singularHomologyMap (e : C(X, Y)) n a)
-  rw [singularHomologyMap_comp]
-  rfl
+  rw [LinearEquiv.trans_apply, homeomorphHomologyEquiv_apply, homeomorphHomologyEquiv_apply,
+    homeomorphHomologyEquiv_apply, Homeomorph.toContinuousMap_trans, singularHomologyMap_comp,
+    LinearMap.comp_apply]
 
 private def PeriodTorusHigherHomology.connectedHomologyZeroEquiv (X : Type) [TopologicalSpace X]
     [PathConnectedSpace X] : SingularMayerVietoris.SingularHomology X 0 ≃ₗ[ℤ] ℤ :=
