@@ -47,38 +47,44 @@ private theorem one_wire (n : ℕ) :
   rw [Matrix.one_apply, wire]
   split_ifs <;> rfl
 
-omit [Fintype X] in
-public theorem UpperPrice.matrix [Finite X] (R : UpperPrice F) (a b : Plane) (T : Matrix X Y F) :
+omit [Fintype X] [Fintype Y] in
+public theorem UpperPrice.matrix [Finite X] [Finite Y] (R : UpperPrice F) (a b : Plane)
+    (T : Matrix X Y F) :
     R.Cheap ((Layout.atom a X).prod (Layout.atom b Y))
       (fun p => T p.1 p.2) (dist a b * Real.log T.rank) := by
   let := Fintype.ofFinite X
+  let := Fintype.ofFinite Y
   obtain ⟨L,M,he⟩ := MatrixApprox.factor_rank T
   have h := R.wire a b (Fin T.rank)
   rw [← one_wire, Nat.card_eq_fintype_card, Fintype.card_fin] at h
   exact h.res (res_matrix a b 1 T L M (by rw [Matrix.mul_one, he]))
 
-omit [Fintype X] in
-public theorem eq_zero_of_rank_eq_zero {T : Matrix X Y F} (h : T.rank = 0) : T = 0 := by
+omit [Fintype X] [Fintype Y] in
+public theorem eq_zero_of_rank_eq_zero [Finite Y] {T : Matrix X Y F} (h : T.rank = 0) :
+    T = 0 := by
+  let := Fintype.ofFinite Y
   exact MatrixApprox.LowRank.eq_zero (by simp [MatrixApprox.LowRank, h])
 
-omit [Fintype X] in
-public theorem UpperPrice.matrix_of_rank_le [Finite X] (R : UpperPrice F) (a b : Plane)
+omit [Fintype X] [Fintype Y] in
+public theorem UpperPrice.matrix_of_rank_le [Finite X] [Finite Y] (R : UpperPrice F) (a b : Plane)
     {T : Matrix X Y F} {r : ℝ} (h : T.rank ≤ Real.exp r) :
     R.Cheap ((Layout.atom a X).prod (Layout.atom b Y))
       (fun p => T p.1 p.2) (dist a b * r) := by
   let := Fintype.ofFinite X
+  let := Fintype.ofFinite Y
   by_cases hz : T.rank = 0
   · rw [eq_zero_of_rank_eq_zero hz]
     exact R.zero ..
   refine (R.matrix a b T).mono (mul_le_mul_of_nonneg_left ?_ dist_nonneg)
   exact (Real.log_le_iff_le_exp (by positivity)).mpr h
 
-omit [Fintype X] in
-public theorem cold_val_matrix [Finite X] (H : ColdPrice F) (a b : Plane)
+omit [Fintype X] [Fintype Y] in
+public theorem cold_val_matrix [Finite X] [Finite Y] (H : ColdPrice F) (a b : Plane)
     (T : Matrix X Y F) (h : T.rank ≠ 0) :
     H.val ((Layout.atom a X).prod (Layout.atom b Y)) (fun p => T p.1 p.2)
       = ↑(dist a b * Real.log T.rank) := by
   let := Fintype.ofFinite X
+  let := Fintype.ofFinite Y
   apply le_antisymm ((UpperPrice.ofCold_cheap H).mp ((UpperPrice.ofCold H).matrix a b T))
   obtain ⟨L,M,he⟩ := MatrixApprox.op_to_rank T
   have : NeZero T.rank := ⟨h⟩
@@ -89,11 +95,13 @@ public theorem cold_val_matrix [Finite X] (H : ColdPrice F) (a b : Plane)
   rw [← hw]
   exact hle
 
-omit [Fintype X] in
-public theorem cold_real_matrix [Finite X] (H : ColdPrice F) (a b : Plane) (T : Matrix X Y F) :
+omit [Fintype X] [Fintype Y] in
+public theorem cold_real_matrix [Finite X] [Finite Y] (H : ColdPrice F) (a b : Plane)
+    (T : Matrix X Y F) :
     H.real ((Layout.atom a X).prod (Layout.atom b Y)) (fun p => T p.1 p.2)
       = dist a b * Real.log T.rank := by
   let := Fintype.ofFinite X
+  let := Fintype.ofFinite Y
   by_cases h : T.rank = 0
   · rw [h, Nat.cast_zero, Real.log_zero, mul_zero, eq_zero_of_rank_eq_zero h]
     exact H.real_zero ..
