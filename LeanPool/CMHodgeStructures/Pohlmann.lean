@@ -49,16 +49,12 @@ theorem exists_rational_expansion {K V ι : Type*} [Field K] [Algebra ℚ K]
         t ∈ T := by
   classical
   let B := CMDecomposition.baseChangedExteriorBasis b n
-  let a := Module.finBasis ℚ K
-  refine ⟨_, a, fun i => scalarTrace ℚ K (⋀[ℚ]^n V) (a.traceDual i • B s),
-    (scalarTrace_reconstruction ℚ K (⋀[ℚ]^n V) a (B s)).symm, fun i t ht => ?_⟩
-  have hmem : (1 : K) ⊗ₜ[ℚ] scalarTrace ℚ K (⋀[ℚ]^n V) (a.traceDual i • B s) ∈
-      Submodule.span K (B '' T) := by
-    apply scalarTrace_mem_of_conjugates
-    intro g
-    rw [CMDecomposition.scalarConjugate_baseChangedExteriorBasis b n g (e g) (hb g) s]
-    exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨_, hT g s hs, rfl⟩)
-  exact B.mem_span_image.mp hmem (Finset.mem_coe.mpr (Finsupp.mem_support_iff.mpr ht))
+  obtain ⟨m, c, u, hx, hu⟩ := exists_baseField_expansion_of_conjugates ℚ K (⋀[ℚ]^n V)
+    (Submodule.span K (B '' T)) (x := B s) (fun g => by
+      rw [CMDecomposition.scalarConjugate_baseChangedExteriorBasis b n g (e g) (hb g) s]
+      exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨_, hT g s hs, rfl⟩))
+  exact ⟨m, c, u, hx, fun i t ht =>
+    B.mem_span_image.mp (hu i) (Finset.mem_coe.mpr (Finsupp.mem_support_iff.mpr ht))⟩
 
 /-- The case of a subfield of `ℂ`, with the instances carried by an intermediate field. -/
 theorem exists_rational_expansion_intermediateField (K : IntermediateField ℚ ℂ) {V ι : Type*}
@@ -110,33 +106,41 @@ theorem rational_mem_exteriorPureSubspace_iff (p : ℕ) (u : ⋀[ℚ]^(p + p) U)
 
 attribute [local instance] embeddingIndexOrder
 
+private theorem coefficientInclusion_mem_of_mem_span (K : IntermediateField ℚ ℂ)
+    {W : Type*} [AddCommGroup W] [Module ℚ W] {T : Set (K ⊗[ℚ] W)}
+    {P : Submodule ℂ (Complexification W)} {x : K ⊗[ℚ] W} (hx : x ∈ Submodule.span K T)
+    (hT : ∀ y ∈ T, coefficientInclusion K W y ∈ P) : coefficientInclusion K W x ∈ P := by
+  induction hx using Submodule.span_induction with
+  | mem y hy => exact hT y hy
+  | zero => simp
+  | add x y _ _ hx hy => simpa only [map_add] using P.add_mem hx hy
+  | smul a y _ hy =>
+    rw [coefficientInclusion_smul]
+    exact P.smul_mem (a : ℂ) hy
+
 open Classical in
 /-- Each orbitwise balanced monomial is a complex combination of balanced rational vectors. -/
 theorem complexExteriorEmbeddingBasis_mem_span_rational (s : D.ExteriorIndex n)
     (hs : ∀ g, D.exteriorSignSum n s g = 0) :
     D.complexExteriorEmbeddingBasis n s ∈ Submodule.span ℂ
       {x | ∃ u : ⋀[ℚ]^n U, x = (1 : ℂ) ⊗ₜ[ℚ] u ∧ x ∈ D.balancedExteriorSubspace n} := by
-  let T : Set (D.ExteriorIndex n) := {t | ∀ g, D.exteriorSignSum n t g = 0}
-  obtain ⟨m, c, u, hsum, hu⟩ := exists_rational_expansion_intermediateField
-    D.commonCoefficientField D.coefficientEmbeddingBasis n D.galoisIndexEquiv
-    D.coefficientBasis_action_normalized T
-    (fun g t ht h => (D.exteriorSignSum_galoisExteriorIndex n t g h).trans (ht (h * g))) hs
+  let K := D.commonCoefficientField
+  let P := Submodule.span K ((D.exteriorEmbeddingBasis n) ''
+    {t | D.exteriorSignSum n t 1 = 0})
+  have hdescent := mem_span_baseField_of_conjugates ℚ K (⋀[ℚ]^n U) P
+    (x := D.exteriorEmbeddingBasis n s) (fun g => by
+      rw [D.scalarConjugate_exteriorEmbeddingBasis]
+      exact P.smul_mem _
+        (Submodule.subset_span ⟨_, (D.exteriorSignSum_galoisIndex n s g).trans (hs g), rfl⟩))
   rw [← D.coefficientInclusion_exteriorEmbeddingBasis]
-  have he : D.exteriorEmbeddingBasis n s = ∑ i, c i ⊗ₜ[ℚ] u i := hsum
-  rw [he, map_sum]
-  refine Submodule.sum_mem _ fun i _ => ?_
-  rw [coefficientInclusion_tmul, ← mul_one (c i : ℂ), ← smul_eq_mul, ← TensorProduct.smul_tmul']
-  refine Submodule.smul_mem _ _ (Submodule.subset_span ⟨u i, rfl, ?_⟩)
-  refine (D.complexExteriorEmbeddingBasis n).mem_span_image.mpr fun t ht => ?_
-  have hc := Finsupp.mem_support_iff.mp (Finset.mem_coe.mp ht)
-  have hr := D.complexExteriorEmbeddingBasis_repr_coefficientInclusion n
-    ((1 : D.commonCoefficientField) ⊗ₜ[ℚ] u i) t
-  simp only [coefficientInclusion_tmul, IntermediateField.coe_one] at hr
-  rw [hr] at hc
-  exact hu i t (fun h0 => hc (by
-    have h1 : (D.exteriorEmbeddingBasis n).repr ((1 : D.commonCoefficientField) ⊗ₜ[ℚ] u i) t = 0 :=
-      h0
-    rw [h1]; rfl)) 1
+  exact coefficientInclusion_mem_of_mem_span K hdescent (by
+    rintro _ ⟨u, rfl, hu⟩
+    refine Submodule.subset_span ⟨u, rfl, ?_⟩
+    have h := coefficientInclusion_mem_of_mem_span K hu (P := D.balancedExteriorSubspace n) (by
+      rintro _ ⟨t, ht, rfl⟩
+      rw [D.coefficientInclusion_exteriorEmbeddingBasis]
+      exact Submodule.subset_span ⟨t, ht, rfl⟩)
+    simpa only [coefficientInclusion_tmul, IntermediateField.coe_one] using h)
 
 /-- **Pohlmann's criterion**: the complex span of the rational vectors of type `(p, p)` is the
 span of the embedding monomials balanced at every Galois conjugate. -/

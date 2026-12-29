@@ -14,11 +14,14 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 /-!
 # The finite sign-switch reduction for CM tensors
 
-This is the combinatorial step in Section 2 of
-`/docs/hodge_cm_claimed_result.tex`. A coordinate indexes a conjugate
+This is the combinatorial step in the proof of Proposition 2.6 of
+[*The rational Hodge conjecture for CM abelian varieties*][manuscript].
+A coordinate indexes a conjugate
 pair of embeddings; `true` and `false` denote the two possible Hodge signs
 on the chosen representative. The sign on its conjugate is forced to be
 the opposite one.
+
+[manuscript]: https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-rational-Hodge-conjecture-for-CM-abelian-varieties-October-6-2026/paper.pdf
 
 The results in this file concern sign patterns only. In particular, they
 do not assume or assert that a switch is realized by an algebraic cycle.

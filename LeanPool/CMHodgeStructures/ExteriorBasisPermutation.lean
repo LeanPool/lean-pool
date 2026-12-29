@@ -6,7 +6,7 @@ Authors: OpenAI
 
 module
 
-public import Mathlib.LinearAlgebra.ExteriorPower.Basis
+public import LeanPool.CMHodgeStructures.ExteriorTypedBasis
 
 /-!
 # Permuting exterior-basis lines
@@ -60,39 +60,32 @@ theorem permutedExteriorVector_ne_zero (s : Set.powersetCard ι n) :
   exact (map_ne_zero_iff _ (exteriorPower.map_injective_field (b.equiv b π).injective)).mpr
     ((b.exteriorPower n).ne_zero s)
 
+private theorem exteriorIndexPermutation_eq_ofFinEmb (s : Set.powersetCard ι n) :
+    exteriorIndexPermutation n π s = Set.powersetCard.ofFinEmb n ι
+      ((Set.powersetCard.ofFinEmbEquiv.symm s).toEmbedding.trans π.toEmbedding) := by
+  apply Subtype.ext
+  change s.val.map π.toEmbedding = _
+  rw [Set.powersetCard.val_ofFinEmb, ← Finset.map_map]
+  congr 1
+  simpa only [Set.powersetCard.ofFinEmbEquiv_apply, Set.powersetCard.val_ofFinEmb] using
+    congrArg Subtype.val (Set.powersetCard.ofFinEmbEquiv.apply_symm_apply s).symm
+
 /-- A permuted wedge has zero coordinates away from the permuted subset. -/
 theorem permutedExteriorVector_coordinate_zero (s t : Set.powersetCard ι n)
     (hne : t ≠ exteriorIndexPermutation n π s) :
     (b.exteriorPower n).repr (permutedExteriorVector n b π s) t = 0 := by
-  rw [exteriorPower.basis_repr_apply, permutedExteriorVector,
-    exteriorPower.ιMultiDual_apply_ιMulti]
-  obtain ⟨a, hat, han⟩ := (Set.powersetCard.exists_mem_notMem_iff_ne t
-    (exteriorIndexPermutation n π s)).mp hne
-  obtain ⟨j, rfl⟩ := (Set.powersetCard.mem_range_ofFinEmbEquiv_symm_iff_mem t a).mpr hat
-  apply Matrix.det_eq_zero_of_column_eq_zero j
-  intro i
-  have hi : π (Set.powersetCard.ofFinEmbEquiv.symm s i) ∈
-      exteriorIndexPermutation n π s := by
-    change π (Set.powersetCard.ofFinEmbEquiv.symm s i) ∈ Set.powersetCard.map n π.toEmbedding s
-    rw [Set.powersetCard.mem_map_iff_mem_range]
-    exact ⟨_, (Set.powersetCard.mem_range_ofFinEmbEquiv_symm_iff_mem s _).mp ⟨i, rfl⟩, rfl⟩
-  have hneq : Set.powersetCard.ofFinEmbEquiv.symm t j ≠
-      π (Set.powersetCard.ofFinEmbEquiv.symm s i) := fun he => han (he ▸ hi)
-  simp only [Matrix.of_apply, Module.Basis.coord_apply, Module.Basis.repr_self,
-    Finsupp.single_eq_of_ne hneq]
+  rw [exteriorIndexPermutation_eq_ofFinEmb] at hne
+  exact exteriorTuple_coordinate_zero n b
+    ((Set.powersetCard.ofFinEmbEquiv.symm s).toEmbedding.trans π.toEmbedding) t hne
 
 /-- The only remaining exterior coordinate is the multiplier of the image basis vector. -/
 theorem permutedExteriorVector_eq_smul (s : Set.powersetCard ι n) :
     permutedExteriorVector n b π s =
       (b.exteriorPower n).repr (permutedExteriorVector n b π s)
         (exteriorIndexPermutation n π s) • b.exteriorPower n (exteriorIndexPermutation n π s) := by
-  apply (b.exteriorPower n).ext_elem
-  intro t
-  by_cases ht : t = exteriorIndexPermutation n π s
-  · subst t
-    simp
-  · rw [permutedExteriorVector_coordinate_zero n b π s t ht]
-    simp [Ne.symm ht]
+  rw [exteriorIndexPermutation_eq_ofFinEmb]
+  exact exteriorTuple_eq_smul n b
+    ((Set.powersetCard.ofFinEmbEquiv.symm s).toEmbedding.trans π.toEmbedding)
 
 /-- Reordering only contributes a nonzero scalar on each exterior-basis line. -/
 theorem permutedExteriorVector_coordinate_ne_zero (s : Set.powersetCard ι n) :

@@ -33,6 +33,20 @@ noncomputable section
 
 open scoped TensorProduct
 
+section
+
+variable (E : Type*) [Field E] [NumberField E] [Algebra ℚ E] [NumberField.IsCMField E]
+
+/-- Intrinsic CM conjugation as a rational algebra automorphism. -/
+def cmFieldConjugation : E ≃ₐ[ℚ] E :=
+  (NumberField.IsCMField.complexConj E).restrictScalars ℚ
+
+@[simp]
+theorem cmFieldConjugation_involutive (x : E) : cmFieldConjugation E (cmFieldConjugation E x) = x :=
+  NumberField.IsCMField.complexConj_apply_apply E x
+
+end
+
 variable (U : Type*) [AddCommGroup U] [Module ℚ U]
 
 /-- Complexification of a rational vector space. -/

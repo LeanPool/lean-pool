@@ -6,6 +6,7 @@ Authors: Lean Pool contributors
 
 module
 
+public import LeanPool.CMHodgeStructures.ExteriorSignReduction
 public import LeanPool.CMHodgeStructures.GaloisCMType
 public import LeanPool.CMHodgeStructures.Pohlmann
 
@@ -58,9 +59,11 @@ of a CM abelian variety are algebraic; that theorem is not part of this project.
 # Sources
 
 OpenAI, *The rational Hodge conjecture for CM abelian varieties* (6 October 2026), Section 2, in
-openai/math at `0364b3e06d1c3b91010358658966a9ae79491f15`. The criterion is due
-to H. Pohlmann, *Algebraic cycles on abelian varieties of complex multiplication type*,
-Ann. of Math. 88 (1968).
+openai/math at `0364b3e06d1c3b91010358658966a9ae79491f15`. Pohlmann proves the criterion
+for simple CM abelian varieties in [Theorem 1 of *Algebraic cycles on abelian varieties of
+complex multiplication type*](https://doi.org/10.2307/1970570). Gao and Ullmo state the
+general CM abelian variety version in [Theorem 3.1](https://doi.org/10.1017/S1474748025101291).
+The results here formulate the criterion for abstract rational weight-one Hodge structures.
 
 Twenty-four files are OpenAI's (Apache-2.0), at the same commit in
 `lean/OAI/AlgebraicGeometry/ComplexMultiplication/`, ported from Lean 4.34.1 to Lean 4.36.0. The

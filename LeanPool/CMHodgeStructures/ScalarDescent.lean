@@ -108,22 +108,31 @@ theorem scalarTrace_mem_of_conjugates (P : Submodule L (L ⊗[K] U))
   rw [scalarConjugate_smul]
   exact P.smul_mem (σ a) (hx σ)
 
+/-- A tensor whose scalar conjugates lie in a subspace is an explicit linear combination of
+base-field vectors from that subspace. -/
+theorem exists_baseField_expansion_of_conjugates (P : Submodule L (L ⊗[K] U))
+    {x : L ⊗[K] U} (hx : ∀ σ, scalarConjugate K L U σ x ∈ P) :
+    ∃ (m : ℕ) (c : Fin m → L) (u : Fin m → U), x = ∑ i, c i ⊗ₜ[K] u i ∧
+      ∀ i, (1 : L) ⊗ₜ[K] u i ∈ P := by
+  classical
+  let b := Module.finBasis K L
+  exact ⟨_, b, fun i => scalarTrace K L U (b.traceDual i • x),
+    (scalarTrace_reconstruction K L U b x).symm,
+    fun i => scalarTrace_mem_of_conjugates K L U P hx (b.traceDual i)⟩
+
 /-- If every scalar conjugate of a tensor lies in a subspace, that tensor is
 in the scalar span of the vectors in the subspace defined over the base field.
 This is the scalar-descent assertion used for Hodge tensors and Hodge maps. -/
 theorem mem_span_baseField_of_conjugates (P : Submodule L (L ⊗[K] U))
     {x : L ⊗[K] U} (hx : ∀ σ, scalarConjugate K L U σ x ∈ P) :
     x ∈ Submodule.span L {y | ∃ u : U, y = (1 : L) ⊗ₜ[K] u ∧ y ∈ P} := by
-  classical
-  let b := Module.finBasis K L
-  rw [← scalarTrace_reconstruction K L U b x]
+  obtain ⟨m, c, u, rfl, hu⟩ := exists_baseField_expansion_of_conjugates K L U P hx
   apply Submodule.sum_mem
   intro i _
-  have hmem : (1 : L) ⊗ₜ[K] scalarTrace K L U (b.traceDual i • x) ∈
-      Submodule.span L {y | ∃ u : U, y = (1 : L) ⊗ₜ[K] u ∧ y ∈ P} :=
-    Submodule.subset_span ⟨_, rfl, scalarTrace_mem_of_conjugates K L U P hx _⟩
-  simpa [TensorProduct.smul_tmul', smul_eq_mul] using
-    Submodule.smul_mem _ (b i) hmem
+  have hmem : (1 : L) ⊗ₜ[K] u i ∈
+      Submodule.span L {y | ∃ v : U, y = (1 : L) ⊗ₜ[K] v ∧ y ∈ P} :=
+    Submodule.subset_span ⟨_, rfl, hu i⟩
+  simpa [TensorProduct.smul_tmul', smul_eq_mul] using Submodule.smul_mem _ (c i) hmem
 
 /-- A subspace stable under scalar Galois conjugation descends to the base field. -/
 theorem galoisStable_submodule_eq_span_baseField (P : Submodule L (L ⊗[K] U))

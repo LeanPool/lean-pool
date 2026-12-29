@@ -8,6 +8,7 @@ module
 
 public import LeanPool.CMHodgeStructures.CommonCMField
 public import LeanPool.CMHodgeStructures.DecompositionEmbeddingBasis
+public import LeanPool.CMHodgeStructures.EmbeddingCoefficientField
 
 /-!
 # Odd Hodge sign functions on a common finite Galois group
@@ -34,7 +35,7 @@ variable (K : IntermediateField ℚ ℂ) [NumberField K] [NumberField.IsCMField 
 
 /-- Intrinsic CM conjugation, regarded as a rational automorphism. -/
 def conjugation : Gal(K/ℚ) :=
-  (NumberField.IsCMField.complexConj K).restrictScalars ℚ
+  cmFieldConjugation K
 
 @[simp]
 theorem conjugation_coe (x : K) : (conjugation K x : ℂ) = star (x : ℂ) :=
@@ -47,7 +48,7 @@ theorem embedding_conjugation (φ : K →+* ℂ) (x : K) :
 
 @[simp]
 theorem conjugation_apply_apply (x : K) : conjugation K (conjugation K x) = x :=
-  NumberField.IsCMField.complexConj_apply_apply K x
+  cmFieldConjugation_involutive K x
 
 /-- Complex conjugation is central among rational automorphisms of a CM field. -/
 theorem conjugation_commute (g : Gal(K/ℚ)) : Commute (conjugation K) g := by
@@ -93,41 +94,43 @@ theorem CMDecomposition.fieldRange_le_commonCoefficientField (i : Fin D.numberOf
 def CMDecomposition.embeddingToCommonField (i : Fin D.numberOfComponents)
     (σ : (D.component i).field →ₐ[ℚ] ℂ) :
     (D.component i).field →ₐ[ℚ] D.commonCoefficientField :=
-  σ.codRestrict _ (fun x => D.fieldRange_le_commonCoefficientField i σ ⟨x, rfl⟩)
+  coefficientEmbedding D.commonCoefficientField (D.component i).field
+    (D.fieldRange_le_commonCoefficientField i) σ
 
 @[simp]
 theorem CMDecomposition.embeddingToCommonField_coe (i : Fin D.numberOfComponents)
     (σ : (D.component i).field →ₐ[ℚ] ℂ) (x : (D.component i).field) :
-    (D.embeddingToCommonField i σ x : ℂ) = σ x := rfl
+    (D.embeddingToCommonField i σ x : ℂ) = σ x :=
+  coefficientEmbedding_coe D.commonCoefficientField (D.component i).field
+    (D.fieldRange_le_commonCoefficientField i) σ x
 
 /-- The common Galois group acts on each component's complex embeddings. -/
 def CMDecomposition.galoisEmbedding (g : Gal(D.commonCoefficientField/ℚ))
     (i : Fin D.numberOfComponents)
     (σ : (D.component i).field →ₐ[ℚ] ℂ) : (D.component i).field →ₐ[ℚ] ℂ :=
-  D.commonCoefficientField.val.comp (g.toAlgHom.comp (D.embeddingToCommonField i σ))
+  galoisCoefficientEmbedding D.commonCoefficientField (D.component i).field
+    (D.fieldRange_le_commonCoefficientField i) g σ
 
 @[simp]
 theorem CMDecomposition.embeddingToCommonField_galoisEmbedding (g : Gal(D.commonCoefficientField/ℚ))
     (i : Fin D.numberOfComponents) (σ : (D.component i).field →ₐ[ℚ] ℂ)
     (x : (D.component i).field) :
     D.embeddingToCommonField i (D.galoisEmbedding g i σ) x =
-      g (D.embeddingToCommonField i σ x) := by
-  apply Subtype.ext
-  rfl
+      g (D.embeddingToCommonField i σ x) :=
+  coefficientEmbedding_galois D.commonCoefficientField (D.component i).field
+    (D.fieldRange_le_commonCoefficientField i) g σ x
 
 @[simp]
 theorem CMDecomposition.galoisEmbedding_one (i : Fin D.numberOfComponents)
-    (σ : (D.component i).field →ₐ[ℚ] ℂ) : D.galoisEmbedding 1 i σ = σ := by
-  ext x
-  rfl
+    (σ : (D.component i).field →ₐ[ℚ] ℂ) : D.galoisEmbedding 1 i σ = σ :=
+  galoisCoefficientEmbedding_one D.commonCoefficientField (D.component i).field
+    (D.fieldRange_le_commonCoefficientField i) σ
 
 theorem CMDecomposition.galoisEmbedding_mul (g h : Gal(D.commonCoefficientField/ℚ))
     (i : Fin D.numberOfComponents) (σ : (D.component i).field →ₐ[ℚ] ℂ) :
-    D.galoisEmbedding (g * h) i σ = D.galoisEmbedding g i (D.galoisEmbedding h i σ) := by
-  ext x
-  change (g (h (D.embeddingToCommonField i σ x)) : ℂ) =
-    (g (D.embeddingToCommonField i (D.galoisEmbedding h i σ) x) : ℂ)
-  rw [CMDecomposition.embeddingToCommonField_galoisEmbedding]
+    D.galoisEmbedding (g * h) i σ = D.galoisEmbedding g i (D.galoisEmbedding h i σ) :=
+  galoisCoefficientEmbedding_mul D.commonCoefficientField (D.component i).field
+    (D.fieldRange_le_commonCoefficientField i) g h σ
 
 /-- The Galois action retains the original direct-sum component. -/
 def CMDecomposition.galoisIndex (g : Gal(D.commonCoefficientField/ℚ)) (j : D.EmbeddingIndex) :

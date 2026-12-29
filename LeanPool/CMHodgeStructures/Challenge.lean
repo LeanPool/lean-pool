@@ -5,6 +5,7 @@ Authors: Lean Pool contributors
 -/
 module
 
+public import LeanPool.CMHodgeStructures.ExteriorSignReduction
 public import LeanPool.CMHodgeStructures.GaloisCMType
 public import LeanPool.CMHodgeStructures.Pohlmann
 meta import LeanPoolLinters.Challenge

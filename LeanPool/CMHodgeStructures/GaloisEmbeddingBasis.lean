@@ -80,21 +80,9 @@ theorem coefficientEmbeddingBasis_apply (i : Fin D.numberOfComponents)
     D.coefficientEmbeddingBasis ⟨i, σ⟩ =
       (D.component i).subspace.subtype.baseChange D.commonCoefficientField
         (D.componentCoefficientEmbeddingBasis i σ) := by
-  have hb : (DFinsupp.basis D.componentCoefficientEmbeddingBasis) ⟨i, σ⟩ =
-      DirectSum.lof D.commonCoefficientField _
-        (fun i => D.commonCoefficientField ⊗[ℚ] (D.component i).subspace) i
-          (D.componentCoefficientEmbeddingBasis i σ) := by
-    simp only [DFinsupp.basis, DFinsupp.mapRange.linearEquiv, Module.Basis.coe_ofRepr,
-      LinearEquiv.trans_symm, LinearEquiv.symm_symm, LinearEquiv.trans_apply,
-      sigmaFinsuppLequivDFinsupp_apply, AddEquiv.toEquiv_eq_coe, Equiv.toFun_as_coe,
-      EquivLike.coe_coe, sigmaFinsuppAddEquivDFinsupp_apply, sigmaFinsuppEquivDFinsupp_single]
-    change DFinsupp.mapRange (fun k => (D.componentCoefficientEmbeddingBasis k).repr.symm)
-      (fun k => map_zero _) (DFinsupp.single i (Finsupp.single σ 1)) = _
-    rw [DFinsupp.mapRange_single, Module.Basis.repr_symm_single, one_smul]
-    rfl
   change D.coefficientDirectSumEquiv
     ((DFinsupp.basis D.componentCoefficientEmbeddingBasis) ⟨i, σ⟩) = _
-  rw [hb]
+  rw [directSumBasis_apply]
   exact D.coefficientDirectSumEquiv_lof i _
 
 /-- Including the coefficients gives exactly the complex basis with its actual Hodge signs. -/

@@ -29,6 +29,24 @@ Modified for Lean Pool: see `LeanPool.CMHodgeStructures`.
 
 noncomputable section
 
+namespace LeanPool.CMHodgeStructures
+
+/-- The dependent direct-sum basis inserts each component basis vector into its own summand. -/
+theorem directSumBasis_apply {R I : Type*} [Semiring R] [DecidableEq I]
+    {M J : I → Type*} [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)]
+    (basis : ∀ i, Module.Basis (J i) R (M i)) (i : I) (j : J i) :
+    (DFinsupp.basis basis) ⟨i, j⟩ = DirectSum.lof R I M i (basis i j) := by
+  simp only [DFinsupp.basis, DFinsupp.mapRange.linearEquiv, Module.Basis.coe_ofRepr,
+    LinearEquiv.trans_symm, LinearEquiv.symm_symm, LinearEquiv.trans_apply,
+    sigmaFinsuppLequivDFinsupp_apply, AddEquiv.toEquiv_eq_coe, Equiv.toFun_as_coe,
+    EquivLike.coe_coe, sigmaFinsuppAddEquivDFinsupp_apply, sigmaFinsuppEquivDFinsupp_single]
+  change DFinsupp.mapRange (fun k => (basis k).repr.symm)
+    (fun k => map_zero _) (DFinsupp.single i (Finsupp.single j 1)) = _
+  rw [DFinsupp.mapRange_single, Module.Basis.repr_symm_single, one_smul]
+  rfl
+
+end LeanPool.CMHodgeStructures
+
 namespace LeanPool.CMHodgeStructures.CMDecomposition
 
 open scoped DirectSum TensorProduct
@@ -84,19 +102,8 @@ def embeddingBasis : Module.Basis D.EmbeddingIndex ℂ (Complexification U) :=
 theorem embeddingBasis_apply (i : Fin D.numberOfComponents) (σ : (D.component i).field →ₐ[ℚ] ℂ) :
     D.embeddingBasis ⟨i, σ⟩ =
       (D.component i).subspace.subtype.baseChange ℂ (D.componentEmbeddingBasis i σ) := by
-  have hb : (DFinsupp.basis D.componentEmbeddingBasis) ⟨i, σ⟩ =
-      DirectSum.lof ℂ _ (fun i => Complexification (D.component i).subspace) i
-        (D.componentEmbeddingBasis i σ) := by
-    simp only [DFinsupp.basis, DFinsupp.mapRange.linearEquiv, Module.Basis.coe_ofRepr,
-      LinearEquiv.trans_symm, LinearEquiv.symm_symm, LinearEquiv.trans_apply,
-      sigmaFinsuppLequivDFinsupp_apply, AddEquiv.toEquiv_eq_coe, Equiv.toFun_as_coe,
-      EquivLike.coe_coe, sigmaFinsuppAddEquivDFinsupp_apply, sigmaFinsuppEquivDFinsupp_single]
-    change DFinsupp.mapRange (fun k => (D.componentEmbeddingBasis k).repr.symm)
-      (fun k => map_zero _) (DFinsupp.single i (Finsupp.single σ 1)) = _
-    rw [DFinsupp.mapRange_single, Module.Basis.repr_symm_single, one_smul]
-    rfl
   change D.complexDirectSumEquiv ((DFinsupp.basis D.componentEmbeddingBasis) ⟨i, σ⟩) = _
-  rw [hb]
+  rw [directSumBasis_apply]
   exact D.complexDirectSumEquiv_lof i _
 
 /-- Each sign is attached to its own field's actual embedding line. -/

@@ -2,8 +2,9 @@ slug: cm-hodge-structures
 title: Hodge structures of CM type and Pohlmann's criterion
 summary: >-
   For a weight-one rational Hodge structure given as a finite direct sum of rank-one Hodge
-  structures over CM fields, Pohlmann's criterion describes rational classes of type (p, p) in
-  its exterior powers by balance under the Galois action on embedding monomials. The project
+  structures over possibly different CM fields, an abstract Hodge-structure formulation of
+  Pohlmann's criterion describes rational classes of type (p, p) in its exterior powers by
+  balance under the Galois action on embedding monomials. The project
   relates the CM types of these monomials by finite chains of four-term relations between
   odd sign functions. It also constructs a polarized weight-one Hodge structure for each
   odd sign function on the Galois group of a Galois CM field contained in the complex numbers.
@@ -20,8 +21,8 @@ source:
   commit: 0364b3e06d1c3b91010358658966a9ae79491f15
   project_path: lean/OAI/AlgebraicGeometry/ComplexMultiplication
   notes: >-
-    The 24 files on which GaloisCMType.lean depends, ported from Lean 4.34.1 to Lean 4.36.0,
-    with the namespaces merged into one. They contain the linear algebra of Section 2 of the
+    The 24 imported source files were ported from Lean 4.34.1 to Lean 4.36.0, with the
+    namespaces merged into one. They contain the linear algebra of Section 2 of the
     paper. The theorem on algebraic cycles, about 33,000 files, is not included. Pohlmann.lean
     is new.
 license: Apache-2.0
@@ -43,8 +44,10 @@ main_results:
       rational vectors of type (p, p) in the 2p-th exterior power is the span of the embedding
       monomials balanced at every element of the Galois group of a common Galois CM field.
     source_ref: >-
-      Pohlmann, Ann. of Math. 88 (1968); recalled in Section 1 of the paper; the proof of this
-      form is new here
+      Abstract Hodge-structure formulation. Pohlmann, Ann. of Math. 88 (1968), Theorem 1,
+      treats the simple CM abelian variety case (https://doi.org/10.2307/1970570). Gao and
+      Ullmo, Theorem 3.1, state the criterion for general CM abelian varieties
+      (https://doi.org/10.1017/S1474748025101291).
   - declaration: LeanPool.CMHodgeStructures.CMDecomposition.rational_mem_exteriorPureSubspace_iff
     informal: >-
       Under the same hypotheses, a rational vector of the 2p-th exterior power is of type (p,

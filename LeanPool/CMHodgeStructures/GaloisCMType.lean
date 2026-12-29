@@ -6,8 +6,8 @@ Authors: OpenAI
 
 module
 
+public import LeanPool.CMHodgeStructures.GaloisSigns
 public import LeanPool.CMHodgeStructures.Polarization
-public import LeanPool.CMHodgeStructures.ExteriorSignReduction
 
 /-!
 # Realizing odd Galois sign functions as rank-one CM Hodge structures

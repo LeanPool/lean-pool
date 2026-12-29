@@ -34,14 +34,6 @@ open scoped TensorProduct
 
 variable (E : Type*) [Field E] [NumberField E] [Algebra ℚ E] [NumberField.IsCMField E]
 
-/-- Intrinsic CM conjugation as a rational algebra automorphism. -/
-def cmFieldConjugation : E ≃ₐ[ℚ] E :=
-  (NumberField.IsCMField.complexConj E).restrictScalars ℚ
-
-@[simp]
-theorem cmFieldConjugation_involutive (x : E) : cmFieldConjugation E (cmFieldConjugation E x) = x :=
-  NumberField.IsCMField.complexConj_apply_apply E x
-
 theorem cmFieldConjugation_embedding (σ : E →ₐ[ℚ] ℂ) (x : E) :
     σ (cmFieldConjugation E x) = star (σ x) :=
   NumberField.IsCMField.complexEmbedding_complexConj E σ.toRingHom x
