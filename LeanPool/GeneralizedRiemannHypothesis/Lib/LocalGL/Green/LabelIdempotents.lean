@@ -55,8 +55,19 @@ lemma frobenius_conj_pow_injOn {ξ : K} {e l} a (h3 : 9 ∣ .card k - 1) (h :
       IsFixedPt, pow_iterate, pow_right_comm ξ (l ^ a), mul_pow, pow_eq_zero_iff',
       not_and, Decidable.not_not, mul_eq_right₀]
   exact ((dvd_prime_pow hl).1 ∘ (h.pow (b := s * (81 * s + 27) + 3) (by simpa)
-    (by rw [pow_mul, hy]; lia)).dvd_of_pow_eq_one _).mt (by rintro ⟨_ | _ | _, _, D⟩ <;>
-    grind [_root_.one_lt_pow, dvd_prime, prime_three.dvd_of_dvd_pow (.trans (by lia) D.dvd)])
+    (by rw [pow_mul, hy]; lia)).dvd_of_pow_eq_one _).mt (by
+      rintro ⟨n, _, D⟩
+      have positive : s ≠ 0 := by
+        rintro rfl
+        exact (_root_.one_lt_pow o (pow_ne_zero e three_ne_zero)).ne' (by simpa using hy)
+      have divides : 3 ∣ l ^ n := D ▸ ⟨s * (27 * s + 9) + 1, by ring⟩
+      obtain rfl : 3 = l := ((dvd_prime hl).1 (prime_three.dvd_of_dvd_pow divides)).resolve_left
+        (by decide)
+      have factor : s * (81 * s + 27) = 9 * (s * (9 * s + 3)) := by ring
+      rcases n with _ | _ | n
+      · rw [pow_zero] at D; lia
+      · exact positive (by simpa using D)
+      · rw [pow_succ, pow_succ] at D; lia)
 
 private lemma thetaChar_scale [Algebra k K] {T} {P : k[X]} {y z : K}
     (a : kˣ) (hp : Irreducible P) (hp₀ : P.coeff 0 ≠ 0) (hy : P.aeval y = 0)

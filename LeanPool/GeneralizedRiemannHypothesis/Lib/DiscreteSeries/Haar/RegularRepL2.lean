@@ -39,7 +39,8 @@ lemma IsProperMap.monoidHom_id : IsProperMap (MonoidHom.id (U J)) := by simp
 noncomputable instance : MetricSpace (U J) := isClosedEmbedding_U.toIsEmbedding.comapMetricSpace _
 
 instance :
-    ProperSpace (U J) := ⟨(isClosedEmbedding_U.isCompact_preimage <| isCompact_closedBall ·.1.1 ·)⟩
+    ProperSpace (U J) := ⟨(isClosedEmbedding_U.isCompact_preimage <|
+        isCompact_closedBall ·.val.val ·)⟩
 
 lemma isCompact_U_norm_le T : IsCompact {y : U J | ‖y.val.val‖ ≤ T} := by simpa only [←
     mem_closedBall_zero_iff] using! isClosedEmbedding_U.isCompact_preimage (isCompact_closedBall ..)
@@ -63,7 +64,7 @@ lemma measure_ball_le_covering y {D R K} (h : 1 ≤ D) (hR : 1 ≤ R) (hK : 3 * 
     simpa [IsChain, norm_sub_rev] using c :) fun i _ ↦ i.property
   have := (by simpa using e.trans_lt coe_lt_top :).fintype
   grw [← e.trans (ofReal_le_ofReal _), ← tsum_set_const, ← tsum_congr (measure_preimage_mul_right _
-    ·.1⁻¹ _), ← measure_iUnion_le, measure_mono]
+    ·.val⁻¹ _), ← measure_iUnion_le, measure_mono]
   focus
     simp_intro g b
     by_contra! H
@@ -120,6 +121,6 @@ noncomputable def rightRegularL2 {n} [Fintype n] {ε : n → _} :
 lemma isUnitaryRep_rightRegularL2 {n} [Fintype n] {ε : n → _} : IsUnitaryRep 0 (rightRegularL2 (ε :=
   ε)) (innerSL ℂ) := by use fun _ ↦ continuous_const.compMeasurePreservingLp (Mul.mul
   ContinuousMap.snd .fst).curry.continuous_toFun _ ?_, (inner_map_map
-  ⟨rightRegularL2 · |>.1, ?_⟩), ?_, ?_, 1 <;> simp [rightRegularL2, sq, opNorm_le_iff]
+  ⟨rightRegularL2 · |>.toLinearMap, ?_⟩), ?_, ?_, 1 <;> simp [rightRegularL2, sq, opNorm_le_iff]
 
 end GRH
