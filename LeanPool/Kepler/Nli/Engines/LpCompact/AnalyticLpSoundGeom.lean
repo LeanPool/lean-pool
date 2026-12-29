@@ -1586,6 +1586,58 @@ private theorem sqrt_ups3_derivatives_vanish {b : CBox6} (i0 i1 i2 : Fin 6)
       ups3F_partial1 i0 i1 i2 h01 h02 h12 k, ups3F_partial2 i0 i1 i2 h01 h02 h12 j k]
     simp only [h0, h1, h2, false_and, or_self, ↓reduceIte, mul_zero, add_zero]
 
+private theorem threeIndexHessian_symm (i0 i1 i2 : Fin 6) (d0 d1 d2 e01 e02 e12 : SI)
+    (x y : Fin 6) :
+    let uH : Fin 6 → Fin 6 → SI := fun j k =>
+      if j = i0 ∧ k = i0 then d0
+      else if j = i1 ∧ k = i1 then d1
+      else if j = i2 ∧ k = i2 then d2
+      else if (j = i0 ∧ k = i1) ∨ (j = i1 ∧ k = i0) then e01
+      else if (j = i0 ∧ k = i2) ∨ (j = i2 ∧ k = i0) then e02
+      else if (j = i1 ∧ k = i2) ∨ (j = i2 ∧ k = i1) then e12
+      else .zero
+    uH x y = uH y x := by
+  intro uH
+  by_cases h00 : x = i0 ∧ y = i0; · rw [h00.1, h00.2]
+  by_cases h11 : x = i1 ∧ y = i1; · rw [h11.1, h11.2]
+  by_cases h22 : x = i2 ∧ y = i2; · rw [h22.1, h22.2]
+  dsimp only [uH]
+  rw [ite_eq_right h00, ite_eq_right h11, ite_eq_right h22,
+      ite_eq_right (fun h : y = i0 ∧ x = i0 => h00 ⟨h.2, h.1⟩),
+      ite_eq_right (fun h : y = i1 ∧ x = i1 => h11 ⟨h.2, h.1⟩),
+      ite_eq_right (fun h : y = i2 ∧ x = i2 => h22 ⟨h.2, h.1⟩)]
+  have hswap : ∀ p q : Fin 6,
+      ((x = p ∧ y = q) ∨ (x = q ∧ y = p)) ↔ ((y = p ∧ x = q) ∨ (y = q ∧ x = p)) :=
+    fun _ _ => ⟨fun h => h.elim (fun ⟨a, b⟩ => Or.inr ⟨b, a⟩) (fun ⟨a, b⟩ => Or.inl ⟨b, a⟩),
+                fun h => h.elim (fun ⟨a, b⟩ => Or.inr ⟨b, a⟩) (fun ⟨a, b⟩ => Or.inl ⟨b, a⟩)⟩
+  simp only [hswap i0 i1, hswap i0 i2, hswap i1 i2]
+
+private theorem threeIndexHessian_eq_zero (i0 i1 i2 : Fin 6) (d0 d1 d2 e01 e02 e12 : SI)
+    (j k : Fin 6)
+    (h : (j ≠ i0 ∧ j ≠ i1 ∧ j ≠ i2) ∨ (k ≠ i0 ∧ k ≠ i1 ∧ k ≠ i2)) :
+    (if j = i0 ∧ k = i0 then d0
+      else if j = i1 ∧ k = i1 then d1
+      else if j = i2 ∧ k = i2 then d2
+      else if (j = i0 ∧ k = i1) ∨ (j = i1 ∧ k = i0) then e01
+      else if (j = i0 ∧ k = i2) ∨ (j = i2 ∧ k = i0) then e02
+      else if (j = i1 ∧ k = i2) ∨ (j = i2 ∧ k = i1) then e12
+      else .zero) = .zero := by
+  rcases h with ⟨h0, h1, h2⟩ | ⟨h0, h1, h2⟩ <;>
+    (rw [ite_eq_right (by tauto), ite_eq_right (by tauto), ite_eq_right (by tauto),
+         ite_eq_right (by tauto), ite_eq_right (by tauto), ite_eq_right (by tauto)])
+
+private theorem afhGet_of_symm (uH : Fin 6 → Fin 6 → SI) (hsym_uH : ∀ x y : Fin 6, uH x y = uH y x)
+    (a b' : Fin 6) :
+    afhGet ⟨uH 0 0, uH 1 0, uH 1 1, uH 2 0, uH 2 1, uH 2 2, uH 3 0, uH 3 1, uH 3 2, uH 3 3, uH 4 0,
+      uH 4 1, uH 4 2, uH 4 3, uH 4 4, uH 5 0, uH 5 1, uH 5 2, uH 5 3, uH 5 4, uH 5 5⟩ a b' =
+        uH b' a := by
+  match a, b' with
+  | 0, 0 | 1, 1 | 2, 2 | 3, 3 | 4, 4 | 5, 5
+  | 0, 1 | 0, 2 | 1, 2 | 0, 3 | 1, 3 | 2, 3
+  | 0, 4 | 1, 4 | 2, 4 | 3, 4 | 0, 5 | 1, 5 | 2, 5 | 3, 5 | 4, 5 => rfl
+  | 1, 0 | 2, 0 | 2, 1 | 3, 0 | 3, 1 | 3, 2
+  | 4, 0 | 4, 1 | 4, 2 | 4, 3 | 5, 0 | 5, 1 | 5, 2 | 5, 3 | 5, 4 => exact hsym_uH _ _
+
 theorem sqrtUps3_encl {b : CBox6} (i0 i1 i2 : Fin 6) (h01lt : i0 < i1) (h02lt : i0 < i2) (h12lt : i1
   < i2)
     (p0 p1 p2 p3 : QR) {S : J3} {SV p0B p1B p2B : SI}
@@ -1650,27 +1702,9 @@ theorem sqrtUps3_encl {b : CBox6} (i0 i1 i2 : Fin 6) (h01lt : i0 < i1) (h02lt : 
   let uAJ : AJ := ⟨siSubK (siDblK (siDblK (siMul56K x0 x1))) (let s := siSubK (siAddK x0 x1) x2;
     siMul56K s s), uG', uH'⟩
   have hU_encl : AEncl b uf uAJ := ups3_input_encl hv i0 i1 i2 h01 h02 h12
-  have hsym_uH : ∀ x y : Fin 6, uH x y = uH y x := fun x y => by
-    by_cases h00 : x = i0 ∧ y = i0; · rw [h00.1, h00.2]
-    by_cases h11 : x = i1 ∧ y = i1; · rw [h11.1, h11.2]
-    by_cases h22 : x = i2 ∧ y = i2; · rw [h22.1, h22.2]
-    dsimp only [uH]
-    rw [ite_eq_right h00, ite_eq_right h11, ite_eq_right h22,
-        ite_eq_right (fun h : y = i0 ∧ x = i0 => h00 ⟨h.2, h.1⟩),
-        ite_eq_right (fun h : y = i1 ∧ x = i1 => h11 ⟨h.2, h.1⟩),
-        ite_eq_right (fun h : y = i2 ∧ x = i2 => h22 ⟨h.2, h.1⟩)]
-    have hswap : ∀ p q : Fin 6, ((x = p ∧ y = q) ∨ (x = q ∧ y = p)) ↔ ((y = p ∧ x = q) ∨ (y = q ∧ x
-      = p)) :=
-      fun _ _ => ⟨fun h => h.elim (fun ⟨a, b⟩ => Or.inr ⟨b, a⟩) (fun ⟨a, b⟩ => Or.inl ⟨b, a⟩),
-                  fun h => h.elim (fun ⟨a, b⟩ => Or.inr ⟨b, a⟩) (fun ⟨a, b⟩ => Or.inl ⟨b, a⟩)⟩
-    simp only [hswap i0 i1, hswap i0 i2, hswap i1 i2]
-  have heq_uH : ∀ a b' : Fin 6, afhGet uH' a b' = uH b' a := fun a b' => by
-    match a, b' with
-    | 0, 0 | 1, 1 | 2, 2 | 3, 3 | 4, 4 | 5, 5
-    | 0, 1 | 0, 2 | 1, 2 | 0, 3 | 1, 3 | 2, 3
-    | 0, 4 | 1, 4 | 2, 4 | 3, 4 | 0, 5 | 1, 5 | 2, 5 | 3, 5 | 4, 5 => rfl
-    | 1, 0 | 2, 0 | 2, 1 | 3, 0 | 3, 1 | 3, 2
-    | 4, 0 | 4, 1 | 4, 2 | 4, 3 | 5, 0 | 5, 1 | 5, 2 | 5, 3 | 5, 4 => exact hsym_uH _ _
+  have hsym_uH : ∀ x y : Fin 6, uH x y = uH y x :=
+    fun x y => threeIndexHessian_symm i0 i1 i2 _ _ _ _ _ _ x y
+  have heq_uH : ∀ a b' : Fin 6, afhGet uH' a b' = uH b' a := afhGet_of_symm uH hsym_uH
   have hvp_eq := inflate_ups3_input box i0 i1 i2 h01 h02 h12 hsym_uH heq_uH
   unfold sqrtUps3 at hok; dsimp only at hok
   obtain ⟨uV, huV, hok⟩ := optSomeLp hok
@@ -1789,11 +1823,7 @@ theorem sqrtUps3_encl {b : CBox6} (i0 i1 i2 : Fin 6) (h01lt : i0 < i1) (h02lt : 
       h1 h2 => by
       rw [hg_at r]; simp only [uG, h0, h1, h2, ↓reduceIte]; rfl
     have hzero_uH : ∀ x y : Fin 6, (x ≠ i0 ∧ x ≠ i1 ∧ x ≠ i2) ∨ (y ≠ i0 ∧ y ≠ i1 ∧ y ≠ i2) → uH x y
-      = .zero := fun x y hh => by
-      dsimp only [uH]
-      rcases hh with ⟨h0, h1, h2⟩ | ⟨h0, h1, h2⟩ <;>
-        (rw [ite_eq_right (by tauto), ite_eq_right (by tauto), ite_eq_right (by tauto),
-             ite_eq_right (by tauto), ite_eq_right (by tauto), ite_eq_right (by tauto)])
+      = .zero := fun x y hh => threeIndexHessian_eq_zero i0 i1 i2 _ _ _ _ _ _ x y hh
     have heq_ord : ∀ a b' : Fin 6, a ≤ b' → ((a ≠ i0 ∧ a ≠ i1 ∧ a ≠ i2) ∨ (b' ≠ i0 ∧ b' ≠ i1 ∧ b' ≠
       i2)) → afhGet sAJ.h a b' = .zero := fun a b' hab h => by
       rw [hU_entry a b' hab, heq_uH, hzero_uH b' a h.symm]
@@ -1808,6 +1838,145 @@ theorem sqrtUps3_encl {b : CBox6} (i0 i1 i2 : Fin 6) (h01lt : i0 < i1) (h02lt : 
   have hfin_r := sqrt_three_enclosure i0 i1 i2 h01 h02 h12 hupos hs_p1_zero hs_p2_zero
     S sAJ hS_v hS_ga hS_gb hS_gc hS_h hsA hs_vp_eq
   exact pack_sqrt_three_bounds i0 i1 i2 w0 w1 w2 sf _ S hprod hfin_r
+
+private theorem mulSu126_135_hessian {b : CBox6} {f1 f2 : (Fin 6 → ℝ) → ℝ}
+    {S1 S2 : J3} {V1 p10 p11 p15 V2 p20 p22 p24 : SI}
+    (hd1 : ∀ x, boxMemV2 b x → ContDiffAt ℝ 2 f1 x) (hd2 : ∀ x, boxMemV2 b x → ContDiffAt ℝ 2 f2 x)
+    (h1h : ∀ ξ, boxMemV2 b ξ → siMem S1.haa (partial2 0 0 f1 ξ) ∧ siMem S1.hba (partial2 0 1 f1 ξ) ∧
+      siMem S1.hbb (partial2 1 1 f1 ξ) ∧
+      siMem S1.hca (partial2 0 5 f1 ξ) ∧ siMem S1.hcb (partial2 1 5 f1 ξ) ∧ siMem S1.hcc (partial2 5
+        5 f1 ξ))
+    (h2h : ∀ ξ, boxMemV2 b ξ → siMem S2.haa (partial2 0 0 f2 ξ) ∧ siMem S2.hba (partial2 0 2 f2 ξ) ∧
+      siMem S2.hbb (partial2 2 2 f2 ξ) ∧
+      siMem S2.hca (partial2 0 4 f2 ξ) ∧ siMem S2.hcb (partial2 2 4 f2 ξ) ∧ siMem S2.hcc (partial2 4
+        4 f2 ξ))
+    (hV1 : ∀ x, boxMemV2 b x → siMem V1 (f1 x))
+    (hP1 : ∀ x, boxMemV2 b x → siMem p10 (partial1 0 f1 x) ∧ siMem p11 (partial1 1 f1 x) ∧ siMem p15
+      (partial1 5 f1 x))
+    (hV2 : ∀ x, boxMemV2 b x → siMem V2 (f2 x))
+    (hP2 : ∀ x, boxMemV2 b x → siMem p20 (partial1 0 f2 x) ∧ siMem p22 (partial1 2 f2 x) ∧ siMem p24
+      (partial1 4 f2 x))
+    (hz1g : ∀ k, k ≠ 0 → k ≠ 1 → k ≠ 5 → ∀ x, boxMemV2 b x → partial1 k f1 x = 0)
+    (hz1h : ∀ j k, k ≠ 0 → k ≠ 1 → k ≠ 5 → ∀ x, boxMemV2 b x → partial2 j k f1 x = 0)
+    (hz2g : ∀ k, k ≠ 0 → k ≠ 2 → k ≠ 4 → ∀ x, boxMemV2 b x → partial1 k f2 x = 0)
+    (hz2h : ∀ j k, k ≠ 0 → k ≠ 2 → k ≠ 4 → ∀ x, boxMemV2 b x → partial2 j k f2 x = 0) :
+    let res := mulSu126At135 (mkSBox56 b) S1 V1 p10 p11 p15 S2 V2 p20 p22 p24
+    ∀ (i j : Fin 6) (ξ : Fin 6 → ℝ), boxMemV2 b ξ →
+      siMem (afhGet res.1.h i j) (partial2 j i (fun x => f1 x * f2 x) ξ) := by
+  intro res i j ξ hξ
+  have h1_g0 := hz1g; have h2_g0 := hz2g
+  have hmul := partial2_mul (hd1 ξ hξ) (hd2 ξ hξ) j i
+  have c1 := h1h ξ hξ; have c2 := h2h ξ hξ
+  have p1 := hP1 ξ hξ; have p2 := hP2 ξ hξ
+  have v1 := hV1 ξ hξ; have v2 := hV2 ξ hξ
+  have g1z : ∀ k, k ≠ 0 → k ≠ 1 → k ≠ 5 → partial1 k f1 ξ = 0 := fun k a b c => h1_g0 k a b c ξ
+    hξ
+  have g2z : ∀ k, k ≠ 0 → k ≠ 2 → k ≠ 4 → partial1 k f2 ξ = 0 := fun k a b c => h2_g0 k a b c ξ
+    hξ
+  have h1z : ∀ a k, k ≠ 0 → k ≠ 1 → k ≠ 5 → partial2 a k f1 ξ = 0 := fun a k x y z => hz1h a k x
+    y z ξ hξ
+  have h2z : ∀ a k, k ≠ 0 → k ≠ 2 → k ≠ 4 → partial2 a k f2 ξ = 0 := fun a k x y z => hz2h a k x
+    y z ξ hξ
+  have h1zs : ∀ a k, k ≠ 0 → k ≠ 1 → k ≠ 5 → partial2 k a f1 ξ = 0 := fun a k x y z => by
+    rw [partial2_comm (hd1 ξ hξ) k a]; exact h1z a k x y z
+  have h2zs : ∀ a k, k ≠ 0 → k ≠ 2 → k ≠ 4 → partial2 k a f2 ξ = 0 := fun a k x y z => by
+    rw [partial2_comm (hd2 ξ hξ) k a]; exact h2z a k x y z
+  rw [hmul]
+  match i, j with
+  | 0, 0 =>
+    convert siMemAddK (siMemAddK (siMemMul56K c1.1 v2) (siMemMul56K c2.1 v1))
+      (siMemDblK (siMemMul56K p1.1 p2.1)) using 1 <;> (first | rfl | ring)
+  | 1, 0 => rw [g2z 1 (by decide) (by decide) (by decide), h2z 0 1 (by decide) (by decide) (by
+    decide)]; convert siMemAddK (siMemMul56K c1.2.1 v2) (siMemMul56K p1.2.1 p2.1) using 1 <;>
+    (first | rfl | (rw [partial2_comm (hd1 ξ hξ) 0 1]; ring))
+  | 0, 1 => rw [g2z 1 (by decide) (by decide) (by decide), h2zs 0 1 (by decide) (by decide) (by
+    decide)]; convert siMemAddK (siMemMul56K c1.2.1 v2) (siMemMul56K p1.2.1 p2.1) using 1 <;>
+    (first | rfl | (rw [partial2_comm (hd1 ξ hξ) 1 0]; ring))
+  | 1, 1 => rw [g2z 1 (by decide) (by decide) (by decide), h2z 1 1 (by decide) (by decide) (by
+    decide)]; convert siMemMul56K c1.2.2.1 v2 using 1 <;> (first | rfl | ring)
+  | 2, 0 => rw [g1z 2 (by decide) (by decide) (by decide), h1z 0 2 (by decide) (by decide) (by
+    decide)]; convert siMemAddK (siMemMul56K c2.2.1 v1) (siMemMul56K p1.1 p2.2.1) using 1 <;>
+    (first | rfl | (rw [partial2_comm (hd2 ξ hξ) 0 2]; ring))
+  | 0, 2 => rw [g1z 2 (by decide) (by decide) (by decide), h1zs 0 2 (by decide) (by decide) (by
+    decide)]; convert siMemAddK (siMemMul56K c2.2.1 v1) (siMemMul56K p1.1 p2.2.1) using 1 <;>
+    (first | rfl | (rw [partial2_comm (hd2 ξ hξ) 2 0]; ring))
+  | 2, 1 => rw [g1z 2 (by decide) (by decide) (by decide), g2z 1 (by decide) (by decide) (by
+    decide), h1z 1 2 (by decide) (by decide) (by decide), h2zs 2 1 (by decide) (by decide) (by
+    decide)]; convert siMemMul56K p1.2.1 p2.2.1 using 1 <;> (first | rfl | ring)
+  | 1, 2 => rw [g1z 2 (by decide) (by decide) (by decide), g2z 1 (by decide) (by decide) (by
+    decide), h1zs 1 2 (by decide) (by decide) (by decide), h2z 2 1 (by decide) (by decide) (by
+    decide)]; convert siMemMul56K p1.2.1 p2.2.1 using 1 <;> (first | rfl | ring)
+  | 2, 2 => rw [g1z 2 (by decide) (by decide) (by decide), h1z 2 2 (by decide) (by decide) (by
+    decide)]; convert siMemMul56K c2.2.2.1 v1 using 1 <;> (first | rfl | ring)
+  | 3, 0 | 0, 3 => simp only [g1z 3 (by decide) (by decide) (by decide), g2z 3 (by decide) (by
+    decide) (by decide), h1z _ 3 (by decide) (by decide) (by decide), h2z _ 3 (by decide) (by
+    decide) (by decide), h1zs _ 3 (by decide) (by decide) (by decide), h2zs _ 3 (by decide) (by
+    decide) (by decide), mul_zero, zero_mul, add_zero]; exact siMem_zero
+  | 3, 1 | 1, 3 => simp only [g1z 3 (by decide) (by decide) (by decide), g2z 3 (by decide) (by
+    decide) (by decide), h1z _ 3 (by decide) (by decide) (by decide), h2z _ 3 (by decide) (by
+    decide) (by decide), h1zs _ 3 (by decide) (by decide) (by decide), h2zs _ 3 (by decide) (by
+    decide) (by decide), mul_zero, zero_mul, add_zero]; exact siMem_zero
+  | 3, 2 | 2, 3 => simp only [g1z 3 (by decide) (by decide) (by decide), g2z 3 (by decide) (by
+    decide) (by decide), h1z _ 3 (by decide) (by decide) (by decide), h2z _ 3 (by decide) (by
+    decide) (by decide), h1zs _ 3 (by decide) (by decide) (by decide), h2zs _ 3 (by decide) (by
+    decide) (by decide), mul_zero, zero_mul, add_zero]; exact siMem_zero
+  | 3, 3 => simp only [g1z 3 (by decide) (by decide) (by decide), g2z 3 (by decide) (by decide)
+    (by decide), h1z 3 3 (by decide) (by decide) (by decide), h2z 3 3 (by decide) (by decide)
+    (by decide), mul_zero, add_zero]; exact siMem_zero
+  | 4, 0 => rw [g1z 4 (by decide) (by decide) (by decide), h1z 0 4 (by decide) (by decide) (by
+    decide)]; convert siMemAddK (siMemMul56K c2.2.2.2.1 v1) (siMemMul56K p1.1 p2.2.2) using 1
+    <;> (first | rfl | (rw [partial2_comm (hd2 ξ hξ) 0 4]; ring))
+  | 0, 4 => rw [g1z 4 (by decide) (by decide) (by decide), h1zs 0 4 (by decide) (by decide) (by
+    decide)]; convert siMemAddK (siMemMul56K c2.2.2.2.1 v1) (siMemMul56K p1.1 p2.2.2) using 1
+    <;> (first | rfl | (rw [partial2_comm (hd2 ξ hξ) 4 0]; ring))
+  | 4, 1 => rw [g1z 4 (by decide) (by decide) (by decide), g2z 1 (by decide) (by decide) (by
+    decide), h1z 1 4 (by decide) (by decide) (by decide), h2zs 4 1 (by decide) (by decide) (by
+    decide)]; convert siMemMul56K p1.2.1 p2.2.2 using 1 <;> (first | rfl | ring)
+  | 1, 4 => rw [g1z 4 (by decide) (by decide) (by decide), g2z 1 (by decide) (by decide) (by
+    decide), h1zs 1 4 (by decide) (by decide) (by decide), h2z 4 1 (by decide) (by decide) (by
+    decide)]; convert siMemMul56K p1.2.1 p2.2.2 using 1 <;> (first | rfl | ring)
+  | 4, 2 => rw [g1z 4 (by decide) (by decide) (by decide), g1z 2 (by decide) (by decide) (by
+    decide), h1z 2 4 (by decide) (by decide) (by decide)]; convert siMemMul56K c2.2.2.2.2.1 v1
+    using 1 <;> (first | rfl | (rw [partial2_comm (hd2 ξ hξ) 2 4]; ring))
+  | 2, 4 => rw [g1z 4 (by decide) (by decide) (by decide), g1z 2 (by decide) (by decide) (by
+    decide), h1zs 2 4 (by decide) (by decide) (by decide)]; convert siMemMul56K c2.2.2.2.2.1 v1
+    using 1 <;> (first | rfl | (rw [partial2_comm (hd2 ξ hξ) 4 2]; ring))
+  | 4, 3 | 3, 4 => simp only [g1z 3 (by decide) (by decide) (by decide), g2z 3 (by decide) (by
+    decide) (by decide), h1z _ 3 (by decide) (by decide) (by decide), h2z _ 3 (by decide) (by
+    decide) (by decide), h1zs _ 3 (by decide) (by decide) (by decide), h2zs _ 3 (by decide) (by
+    decide) (by decide), mul_zero, zero_mul, add_zero]; exact siMem_zero
+  | 4, 4 => rw [g1z 4 (by decide) (by decide) (by decide), h1z 4 4 (by decide) (by decide) (by
+    decide)]; convert siMemMul56K c2.2.2.2.2.2 v1 using 1 <;> (first | rfl | ring)
+  | 5, 0 => rw [g2z 5 (by decide) (by decide) (by decide), h2z 0 5 (by decide) (by decide) (by
+    decide)]; convert siMemAddK (siMemMul56K c1.2.2.2.1 v2) (siMemMul56K p1.2.2 p2.1) using 1
+    <;> (first | rfl | (rw [partial2_comm (hd1 ξ hξ) 0 5]; ring))
+  | 0, 5 => rw [g2z 5 (by decide) (by decide) (by decide), h2zs 0 5 (by decide) (by decide) (by
+    decide)]; convert siMemAddK (siMemMul56K c1.2.2.2.1 v2) (siMemMul56K p1.2.2 p2.1) using 1
+    <;> (first | rfl | (rw [partial2_comm (hd1 ξ hξ) 5 0]; ring))
+  | 5, 1 => rw [g2z 5 (by decide) (by decide) (by decide), g2z 1 (by decide) (by decide) (by
+    decide), h2z 1 5 (by decide) (by decide) (by decide)]; convert siMemMul56K c1.2.2.2.2.1 v2
+    using 1 <;> (first | rfl | (rw [partial2_comm (hd1 ξ hξ) 1 5]; ring))
+  | 1, 5 => rw [g2z 5 (by decide) (by decide) (by decide), g2z 1 (by decide) (by decide) (by
+    decide), h2zs 1 5 (by decide) (by decide) (by decide)]; convert siMemMul56K c1.2.2.2.2.1 v2
+    using 1 <;> (first | rfl | (rw [partial2_comm (hd1 ξ hξ) 5 1]; ring))
+  | 5, 2 => rw [g2z 5 (by decide) (by decide) (by decide), g1z 2 (by decide) (by decide) (by
+    decide), h1zs 5 2 (by decide) (by decide) (by decide), h2z 2 5 (by decide) (by decide) (by
+    decide)]; convert siMemMul56K p1.2.2 p2.2.1 using 1 <;> (first | rfl | ring)
+  | 2, 5 => rw [g2z 5 (by decide) (by decide) (by decide), g1z 2 (by decide) (by decide) (by
+    decide), h1z 5 2 (by decide) (by decide) (by decide), h2zs 2 5 (by decide) (by decide) (by
+    decide)]; convert siMemMul56K p1.2.2 p2.2.1 using 1 <;> (first | rfl | ring)
+  | 5, 3 | 3, 5 => simp only [g1z 3 (by decide) (by decide) (by decide), g2z 3 (by decide) (by
+    decide) (by decide), h1z _ 3 (by decide) (by decide) (by decide), h2z _ 3 (by decide) (by
+    decide) (by decide), h1zs _ 3 (by decide) (by decide) (by decide), h2zs _ 3 (by decide) (by
+    decide) (by decide), mul_zero, zero_mul, add_zero]; exact siMem_zero
+  | 5, 4 => rw [g2z 5 (by decide) (by decide) (by decide), g1z 4 (by decide) (by decide) (by
+    decide), h1zs 5 4 (by decide) (by decide) (by decide), h2z 4 5 (by decide) (by decide) (by
+    decide)]; convert siMemMul56K p1.2.2 p2.2.2 using 1 <;> (first | rfl | ring)
+  | 4, 5 => rw [g2z 5 (by decide) (by decide) (by decide), g1z 4 (by decide) (by decide) (by
+    decide), h1z 5 4 (by decide) (by decide) (by decide), h2zs 4 5 (by decide) (by decide) (by
+    decide)]; convert siMemMul56K p1.2.2 p2.2.2 using 1 <;> (first | rfl | ring)
+  | 5, 5 => rw [g2z 5 (by decide) (by decide) (by decide), h2z 5 5 (by decide) (by decide) (by
+    decide)]; convert siMemMul56K c1.2.2.2.2.2 v2 using 1 <;> (first | rfl | ring)
 
 theorem mulSu126_135_encl {b : CBox6} {f1 f2 : (Fin 6 → ℝ) → ℝ}
     {S1 S2 : J3} {V1 p10 p11 p15 V2 p20 p22 p24 : SI}
@@ -1895,119 +2064,7 @@ theorem mulSu126_135_encl {b : CBox6} {f1 f2 : (Fin 6 → ℝ) → ℝ}
             rw [show (⟨5, by decide⟩ : Fin 6) = 5 from rfl, hz]
             ring]
         exact h
-    · intro i j ξ hξ
-      have hmul := partial2_mul (hd1 ξ hξ) (hd2 ξ hξ) j i
-      have c1 := h1h ξ hξ; have c2 := h2h ξ hξ
-      have p1 := hP1 ξ hξ; have p2 := hP2 ξ hξ
-      have v1 := hV1 ξ hξ; have v2 := hV2 ξ hξ
-      have g1z : ∀ k, k ≠ 0 → k ≠ 1 → k ≠ 5 → partial1 k f1 ξ = 0 := fun k a b c => h1_g0 k a b c ξ
-        hξ
-      have g2z : ∀ k, k ≠ 0 → k ≠ 2 → k ≠ 4 → partial1 k f2 ξ = 0 := fun k a b c => h2_g0 k a b c ξ
-        hξ
-      have h1z : ∀ a k, k ≠ 0 → k ≠ 1 → k ≠ 5 → partial2 a k f1 ξ = 0 := fun a k x y z => hz1h a k x
-        y z ξ hξ
-      have h2z : ∀ a k, k ≠ 0 → k ≠ 2 → k ≠ 4 → partial2 a k f2 ξ = 0 := fun a k x y z => hz2h a k x
-        y z ξ hξ
-      have h1zs : ∀ a k, k ≠ 0 → k ≠ 1 → k ≠ 5 → partial2 k a f1 ξ = 0 := fun a k x y z => by
-        rw [partial2_comm (hd1 ξ hξ) k a]; exact h1z a k x y z
-      have h2zs : ∀ a k, k ≠ 0 → k ≠ 2 → k ≠ 4 → partial2 k a f2 ξ = 0 := fun a k x y z => by
-        rw [partial2_comm (hd2 ξ hξ) k a]; exact h2z a k x y z
-      rw [hmul]
-      match i, j with
-      | 0, 0 =>
-        convert siMemAddK (siMemAddK (siMemMul56K c1.1 v2) (siMemMul56K c2.1 v1))
-          (siMemDblK (siMemMul56K p1.1 p2.1)) using 1 <;> (first | rfl | ring)
-      | 1, 0 => rw [g2z 1 (by decide) (by decide) (by decide), h2z 0 1 (by decide) (by decide) (by
-        decide)]; convert siMemAddK (siMemMul56K c1.2.1 v2) (siMemMul56K p1.2.1 p2.1) using 1 <;>
-        (first | rfl | (rw [partial2_comm (hd1 ξ hξ) 0 1]; ring))
-      | 0, 1 => rw [g2z 1 (by decide) (by decide) (by decide), h2zs 0 1 (by decide) (by decide) (by
-        decide)]; convert siMemAddK (siMemMul56K c1.2.1 v2) (siMemMul56K p1.2.1 p2.1) using 1 <;>
-        (first | rfl | (rw [partial2_comm (hd1 ξ hξ) 1 0]; ring))
-      | 1, 1 => rw [g2z 1 (by decide) (by decide) (by decide), h2z 1 1 (by decide) (by decide) (by
-        decide)]; convert siMemMul56K c1.2.2.1 v2 using 1 <;> (first | rfl | ring)
-      | 2, 0 => rw [g1z 2 (by decide) (by decide) (by decide), h1z 0 2 (by decide) (by decide) (by
-        decide)]; convert siMemAddK (siMemMul56K c2.2.1 v1) (siMemMul56K p1.1 p2.2.1) using 1 <;>
-        (first | rfl | (rw [partial2_comm (hd2 ξ hξ) 0 2]; ring))
-      | 0, 2 => rw [g1z 2 (by decide) (by decide) (by decide), h1zs 0 2 (by decide) (by decide) (by
-        decide)]; convert siMemAddK (siMemMul56K c2.2.1 v1) (siMemMul56K p1.1 p2.2.1) using 1 <;>
-        (first | rfl | (rw [partial2_comm (hd2 ξ hξ) 2 0]; ring))
-      | 2, 1 => rw [g1z 2 (by decide) (by decide) (by decide), g2z 1 (by decide) (by decide) (by
-        decide), h1z 1 2 (by decide) (by decide) (by decide), h2zs 2 1 (by decide) (by decide) (by
-        decide)]; convert siMemMul56K p1.2.1 p2.2.1 using 1 <;> (first | rfl | ring)
-      | 1, 2 => rw [g1z 2 (by decide) (by decide) (by decide), g2z 1 (by decide) (by decide) (by
-        decide), h1zs 1 2 (by decide) (by decide) (by decide), h2z 2 1 (by decide) (by decide) (by
-        decide)]; convert siMemMul56K p1.2.1 p2.2.1 using 1 <;> (first | rfl | ring)
-      | 2, 2 => rw [g1z 2 (by decide) (by decide) (by decide), h1z 2 2 (by decide) (by decide) (by
-        decide)]; convert siMemMul56K c2.2.2.1 v1 using 1 <;> (first | rfl | ring)
-      | 3, 0 | 0, 3 => simp only [g1z 3 (by decide) (by decide) (by decide), g2z 3 (by decide) (by
-        decide) (by decide), h1z _ 3 (by decide) (by decide) (by decide), h2z _ 3 (by decide) (by
-        decide) (by decide), h1zs _ 3 (by decide) (by decide) (by decide), h2zs _ 3 (by decide) (by
-        decide) (by decide), mul_zero, zero_mul, add_zero]; exact siMem_zero
-      | 3, 1 | 1, 3 => simp only [g1z 3 (by decide) (by decide) (by decide), g2z 3 (by decide) (by
-        decide) (by decide), h1z _ 3 (by decide) (by decide) (by decide), h2z _ 3 (by decide) (by
-        decide) (by decide), h1zs _ 3 (by decide) (by decide) (by decide), h2zs _ 3 (by decide) (by
-        decide) (by decide), mul_zero, zero_mul, add_zero]; exact siMem_zero
-      | 3, 2 | 2, 3 => simp only [g1z 3 (by decide) (by decide) (by decide), g2z 3 (by decide) (by
-        decide) (by decide), h1z _ 3 (by decide) (by decide) (by decide), h2z _ 3 (by decide) (by
-        decide) (by decide), h1zs _ 3 (by decide) (by decide) (by decide), h2zs _ 3 (by decide) (by
-        decide) (by decide), mul_zero, zero_mul, add_zero]; exact siMem_zero
-      | 3, 3 => simp only [g1z 3 (by decide) (by decide) (by decide), g2z 3 (by decide) (by decide)
-        (by decide), h1z 3 3 (by decide) (by decide) (by decide), h2z 3 3 (by decide) (by decide)
-        (by decide), mul_zero, add_zero]; exact siMem_zero
-      | 4, 0 => rw [g1z 4 (by decide) (by decide) (by decide), h1z 0 4 (by decide) (by decide) (by
-        decide)]; convert siMemAddK (siMemMul56K c2.2.2.2.1 v1) (siMemMul56K p1.1 p2.2.2) using 1
-        <;> (first | rfl | (rw [partial2_comm (hd2 ξ hξ) 0 4]; ring))
-      | 0, 4 => rw [g1z 4 (by decide) (by decide) (by decide), h1zs 0 4 (by decide) (by decide) (by
-        decide)]; convert siMemAddK (siMemMul56K c2.2.2.2.1 v1) (siMemMul56K p1.1 p2.2.2) using 1
-        <;> (first | rfl | (rw [partial2_comm (hd2 ξ hξ) 4 0]; ring))
-      | 4, 1 => rw [g1z 4 (by decide) (by decide) (by decide), g2z 1 (by decide) (by decide) (by
-        decide), h1z 1 4 (by decide) (by decide) (by decide), h2zs 4 1 (by decide) (by decide) (by
-        decide)]; convert siMemMul56K p1.2.1 p2.2.2 using 1 <;> (first | rfl | ring)
-      | 1, 4 => rw [g1z 4 (by decide) (by decide) (by decide), g2z 1 (by decide) (by decide) (by
-        decide), h1zs 1 4 (by decide) (by decide) (by decide), h2z 4 1 (by decide) (by decide) (by
-        decide)]; convert siMemMul56K p1.2.1 p2.2.2 using 1 <;> (first | rfl | ring)
-      | 4, 2 => rw [g1z 4 (by decide) (by decide) (by decide), g1z 2 (by decide) (by decide) (by
-        decide), h1z 2 4 (by decide) (by decide) (by decide)]; convert siMemMul56K c2.2.2.2.2.1 v1
-        using 1 <;> (first | rfl | (rw [partial2_comm (hd2 ξ hξ) 2 4]; ring))
-      | 2, 4 => rw [g1z 4 (by decide) (by decide) (by decide), g1z 2 (by decide) (by decide) (by
-        decide), h1zs 2 4 (by decide) (by decide) (by decide)]; convert siMemMul56K c2.2.2.2.2.1 v1
-        using 1 <;> (first | rfl | (rw [partial2_comm (hd2 ξ hξ) 4 2]; ring))
-      | 4, 3 | 3, 4 => simp only [g1z 3 (by decide) (by decide) (by decide), g2z 3 (by decide) (by
-        decide) (by decide), h1z _ 3 (by decide) (by decide) (by decide), h2z _ 3 (by decide) (by
-        decide) (by decide), h1zs _ 3 (by decide) (by decide) (by decide), h2zs _ 3 (by decide) (by
-        decide) (by decide), mul_zero, zero_mul, add_zero]; exact siMem_zero
-      | 4, 4 => rw [g1z 4 (by decide) (by decide) (by decide), h1z 4 4 (by decide) (by decide) (by
-        decide)]; convert siMemMul56K c2.2.2.2.2.2 v1 using 1 <;> (first | rfl | ring)
-      | 5, 0 => rw [g2z 5 (by decide) (by decide) (by decide), h2z 0 5 (by decide) (by decide) (by
-        decide)]; convert siMemAddK (siMemMul56K c1.2.2.2.1 v2) (siMemMul56K p1.2.2 p2.1) using 1
-        <;> (first | rfl | (rw [partial2_comm (hd1 ξ hξ) 0 5]; ring))
-      | 0, 5 => rw [g2z 5 (by decide) (by decide) (by decide), h2zs 0 5 (by decide) (by decide) (by
-        decide)]; convert siMemAddK (siMemMul56K c1.2.2.2.1 v2) (siMemMul56K p1.2.2 p2.1) using 1
-        <;> (first | rfl | (rw [partial2_comm (hd1 ξ hξ) 5 0]; ring))
-      | 5, 1 => rw [g2z 5 (by decide) (by decide) (by decide), g2z 1 (by decide) (by decide) (by
-        decide), h2z 1 5 (by decide) (by decide) (by decide)]; convert siMemMul56K c1.2.2.2.2.1 v2
-        using 1 <;> (first | rfl | (rw [partial2_comm (hd1 ξ hξ) 1 5]; ring))
-      | 1, 5 => rw [g2z 5 (by decide) (by decide) (by decide), g2z 1 (by decide) (by decide) (by
-        decide), h2zs 1 5 (by decide) (by decide) (by decide)]; convert siMemMul56K c1.2.2.2.2.1 v2
-        using 1 <;> (first | rfl | (rw [partial2_comm (hd1 ξ hξ) 5 1]; ring))
-      | 5, 2 => rw [g2z 5 (by decide) (by decide) (by decide), g1z 2 (by decide) (by decide) (by
-        decide), h1zs 5 2 (by decide) (by decide) (by decide), h2z 2 5 (by decide) (by decide) (by
-        decide)]; convert siMemMul56K p1.2.2 p2.2.1 using 1 <;> (first | rfl | ring)
-      | 2, 5 => rw [g2z 5 (by decide) (by decide) (by decide), g1z 2 (by decide) (by decide) (by
-        decide), h1z 5 2 (by decide) (by decide) (by decide), h2zs 2 5 (by decide) (by decide) (by
-        decide)]; convert siMemMul56K p1.2.2 p2.2.1 using 1 <;> (first | rfl | ring)
-      | 5, 3 | 3, 5 => simp only [g1z 3 (by decide) (by decide) (by decide), g2z 3 (by decide) (by
-        decide) (by decide), h1z _ 3 (by decide) (by decide) (by decide), h2z _ 3 (by decide) (by
-        decide) (by decide), h1zs _ 3 (by decide) (by decide) (by decide), h2zs _ 3 (by decide) (by
-        decide) (by decide), mul_zero, zero_mul, add_zero]; exact siMem_zero
-      | 5, 4 => rw [g2z 5 (by decide) (by decide) (by decide), g1z 4 (by decide) (by decide) (by
-        decide), h1zs 5 4 (by decide) (by decide) (by decide), h2z 4 5 (by decide) (by decide) (by
-        decide)]; convert siMemMul56K p1.2.2 p2.2.2 using 1 <;> (first | rfl | ring)
-      | 4, 5 => rw [g2z 5 (by decide) (by decide) (by decide), g1z 4 (by decide) (by decide) (by
-        decide), h1z 5 4 (by decide) (by decide) (by decide), h2zs 4 5 (by decide) (by decide) (by
-        decide)]; convert siMemMul56K p1.2.2 p2.2.2 using 1 <;> (first | rfl | ring)
-      | 5, 5 => rw [g2z 5 (by decide) (by decide) (by decide), h2z 5 5 (by decide) (by decide) (by
-        decide)]; convert siMemMul56K c1.2.2.2.2.2 v2 using 1 <;> (first | rfl | ring)
+    · exact mulSu126_135_hessian hd1 hd2 h1h h2h hV1 hP1 hV2 hP2 hz1g hz1h hz2g hz2h
   refine ⟨hA, fun x hx => (aCalcVBPBL_mem hA hx).1, fun i x hx => (aCalcVBPBL_mem hA hx).2 i, ?_,
     ?_⟩
   · intro x hx

@@ -800,6 +800,167 @@ private theorem sig_lax_components {sig : Nat} (hsig : sigLaxOk sig = true) :
     simp only [Bool.and_eq_true, bne_iff_ne, decide_eq_true_eq] at hsig
     exact ⟨hsig.1.1, hsig.1.2, hsig.2⟩
 
+private theorem fold_mkEulerTaumNodes_lax_hfTail (aDih c0 : OxI.QR) (sig : ℕ)
+    (acc0 : List ((Fin 6 → ℝ) → ℝ)) (n63 : (Fin 6 → ℝ) → ℝ)
+    (mSol : List ((Fin 6 → ℝ) → ℝ)) :
+    let accS : List ((Fin 6 → ℝ) → ℝ) := mSol ++ acc0
+    ∀ (_hget63 : idxGetG accS 63 = some n63),
+    ∀ (_hinvS : LpDeltaInv accS),
+    let t0 : ℕ := sig % 4
+    let t1 : ℕ := sig / 4 % 4
+    let t2 : ℕ := sig / 16 % 4
+    let b0 : ℕ := 64
+    ∀ (_hlenS : accS.length = b0),
+    let b1 : ℕ := b0 + (lpDihBlock 0 t0 b0).length
+    let b2 : ℕ := b1 + (lpDihBlock 1 t1 b1).length
+    let b : ℕ := b2 + (lpDihBlock 2 t2 b2).length
+    ∀ (fd0 : (Fin 6 → ℝ) → ℝ),
+    ∀ (md0 : List ((Fin 6 → ℝ) → ℝ)),
+    ∀ (_hld0 : (fd0 :: md0).length = (lpDihBlock 0 t0 b0).length),
+    let accD0 : List ((Fin 6 → ℝ) → ℝ) := fd0 :: md0 ++ accS
+    ∀ (_hinvD0 : LpDeltaInv accD0),
+    ∀ (_hlenD0 : accD0.length = b1),
+    ∀ (fd1 : (Fin 6 → ℝ) → ℝ),
+    ∀ (md1 : List ((Fin 6 → ℝ) → ℝ)),
+    ∀ (_hld1 : (fd1 :: md1).length = (lpDihBlock 1 t1 b1).length),
+    let accD1 : List ((Fin 6 → ℝ) → ℝ) := fd1 :: md1 ++ accD0
+    ∀ (_hinvD1 : LpDeltaInv accD1),
+    ∀ (_hlenD1 : accD1.length = b2),
+    ∀ (fd2 : (Fin 6 → ℝ) → ℝ),
+    ∀ (md2 : List ((Fin 6 → ℝ) → ℝ)),
+    ∀ (_hld2 : (fd2 :: md2).length = (lpDihBlock 2 t2 b2).length),
+    let accD2 : List ((Fin 6 → ℝ) → ℝ) := fd2 :: md2 ++ accD1
+    ∀ (_hinvD2 : LpDeltaInv accD2),
+    ∀ (_hlenD2 : accD2.length = b),
+    ∀ (_hget_63 : idxGetG accD2 63 = some n63),
+    ∀ (_hget_d0 : idxGetG accD2 (b0 + (lpDihBlock 0 t0 b0).length - 1) = some fd0),
+    ∀ (_hget_d1 : idxGetG accD2 (b1 + (lpDihBlock 1 t1 b1).length - 1) = some fd1),
+    ∀ (_hget_d2 : idxGetG accD2 (b2 + (lpDihBlock 2 t2 b2).length - 1) = some fd2),
+    let u0 : (Fin 6 → ℝ) → ℝ := fun x ↦ x 0 - 2
+    let u1 : (Fin 6 → ℝ) → ℝ := fun x ↦ u0 x * (25 / 13 * const1)
+    let u2 : (Fin 6 → ℝ) → ℝ := fun _x ↦ ↑(qrToQ aDih)
+    let u3 : (Fin 6 → ℝ) → ℝ := fun x ↦ u1 x + u2 x
+    let u4 : (Fin 6 → ℝ) → ℝ := fun x ↦ x 1 - 2
+    let u5 : (Fin 6 → ℝ) → ℝ := fun x ↦ u4 x * (25 / 13 * const1)
+    let u6 : (Fin 6 → ℝ) → ℝ := fun x ↦ x 2 - 2
+    let u7 : (Fin 6 → ℝ) → ℝ := fun x ↦ u6 x * (25 / 13 * const1)
+    let u8 : (Fin 6 → ℝ) → ℝ := fun x ↦ fd0 x * u3 x
+    let u9 : (Fin 6 → ℝ) → ℝ := fun x ↦ fd1 x * u5 x
+    let u10 : (Fin 6 → ℝ) → ℝ := fun x ↦ u8 x + u9 x
+    let u11 : (Fin 6 → ℝ) → ℝ := fun x ↦ fd2 x * u7 x
+    let u12 : (Fin 6 → ℝ) → ℝ := fun x ↦ u10 x + u11 x
+    let u13 : (Fin 6 → ℝ) → ℝ := fun x ↦ n63 x + u12 x
+    let u14 : (Fin 6 → ℝ) → ℝ := fun x ↦ u13 x - sol0
+    let u15 : (Fin 6 → ℝ) → ℝ := fun _x ↦ ↑(qrToQ c0)
+    let u16 : (Fin 6 → ℝ) → ℝ := fun x ↦ u14 x + u15 x
+    let mTail : List ((Fin 6 → ℝ) → ℝ) := [u16, u15, u14, u13, u12, u11, u10, u9, u8, u7, u6, u5,
+      u4, u3, u2, u1, u0]
+    FoldI evalLpFunI
+        [mk2 3 0 14, mk2 4 b 22, mkc aDih, mk2 2 (b + 1) (b + 2), mk2 3 1 14, mk2 4 (b + 4) 22,
+          mk2 3 2 14, mk2 4 (b + 6) 22, mk2 4 (b0 + (lpDihBlock 0 t0 b0).length - 1) (b + 3),
+          mk2 4 (b1 + (lpDihBlock 1 t1 b1).length - 1) (b + 5), mk2 2 (b + 8) (b + 9),
+          mk2 4 (b2 + (lpDihBlock 2 t2 b2).length - 1) (b + 7), mk2 2 (b + 10) (b + 11),
+          mk2 2 63 (b + 12), mk2 3 (b + 13) 20, mkc c0, mk2 2 (b + 14) (b + 15)]
+        accD2 =
+      some (mTail ++ accD2) := by
+  intro accS hget63 hinvS t0 t1 t2 b0 hlenS b1 b2 b fd0 md0 hld0 accD0 hinvD0 hlenD0 fd1 md1 hld1
+    accD1 hinvD1 hlenD1 fd2 md2 hld2 accD2 hinvD2 hlenD2 hget_63 hget_d0 hget_d1 hget_d2 u0 u1 u2
+      u3 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13 u14 u15 u16 mTail
+  have goD : ∀ (m : List ((Fin 6 → ℝ) → ℝ)) (idx : Nat), idx < b →
+      idxGetG (m ++ accD2) idx = idxGetG accD2 idx := fun m idx hi => idxGetG_append m accD2 idx
+        (by rw [hlenD2]; exact hi)
+  have hdD : ∀ (f : (Fin 6 → ℝ) → ℝ) (q : List ((Fin 6 → ℝ) → ℝ)) {m : List ((Fin 6 → ℝ) → ℝ)},
+      (hm : m = f :: q := by rfl) →
+      idxGetG (m ++ accD2) (b + q.length) = some f := fun f q _ hm => by
+    rw [← hlenD2]
+    exact get_head_lp f q accD2 hm
+  have stD : ∀ (f : (Fin 6 → ℝ) → ℝ) (p q : List ((Fin 6 → ℝ) → ℝ)) {m : List ((Fin 6 → ℝ) → ℝ)},
+      (hm : m = p ++ f :: q := by rfl) →
+      idxGetG (m ++ accD2) (b + q.length) = some f := fun f p q _ hm => by
+    rw [← hlenD2]
+    exact get_in_m_lp p q accD2 f hm
+  have hyD0 : idxGetG accD2 0 = some (fun x => x 0) := hinvD2.hy 0
+  have hyD1 : idxGetG accD2 1 = some (fun x => x 1) := hinvD2.hy 1
+  have hyD2 : idxGetG accD2 2 = some (fun x => x 2) := hinvD2.hy 2
+  have h64b : 64 ≤ b := by simp [b, b2, b1, b0]; omega
+  have r0 : evalLpFunI accD2 (mk2 3 0 14) = some u0 := by
+    simp only [evalLpFunI, evalLpFun, mk2]
+    rw [hyD0, hinvD2.hc2]
+  have r1 : evalLpFunI ([u0] ++ accD2) (mk2 4 b 22) = some u1 := by
+    simp only [evalLpFunI, evalLpFun, mk2]
+    rw [show b = b + [].length from rfl, hdD u0 [], goD _ 22 (by omega),
+    hinvD2.hRhoSlope]
+  have r2 : evalLpFunI ([u1, u0] ++ accD2) (mkc aDih) = some u2 := rfl
+  have r3 : evalLpFunI ([u2, u1, u0] ++ accD2) (mk2 2 (b+1) (b+2)) = some u3 := by
+    simp only [evalLpFunI, evalLpFun, mk2]
+    rw [show b+1 = b + [u0].length from rfl, stD u1 [u2] _, show b+2
+    = b + [u1, u0].length from rfl, hdD u2 _]
+  have r4 : evalLpFunI ([u3, u2, u1, u0] ++ accD2) (mk2 3 1 14) = some u4 := by
+    simp only [evalLpFunI, evalLpFun, mk2]
+    rw [goD _ 1 (by omega), hyD1, goD _ 14 (by omega), hinvD2.hc2]
+  have r5 : evalLpFunI ([u4, u3, u2, u1, u0] ++ accD2) (mk2 4 (b+4) 22) = some u5 := by
+    simp only [evalLpFunI, evalLpFun, mk2]
+    rw [show b+4 = b + [u3, u2, u1, u0].length from rfl, hdD u4 _,
+    goD _ 22 (by omega), hinvD2.hRhoSlope]
+  have r6 : evalLpFunI ([u5, u4, u3, u2, u1, u0] ++ accD2) (mk2 3 2 14) = some u6 := by
+    simp only [evalLpFunI, evalLpFun, mk2]
+    rw [goD _ 2 (by omega), hyD2, goD _ 14 (by omega), hinvD2.hc2]
+  have r7 : evalLpFunI ([u6, u5, u4, u3, u2, u1, u0] ++ accD2) (mk2 4 (b+6) 22) = some u7 := by
+    simp only [evalLpFunI, evalLpFun, mk2]; rw [show b+6 = b + [u5, u4, u3, u2, u1, u0].length
+    from rfl, hdD u6 _, goD _ 22 (by omega), hinvD2.hRhoSlope]
+  have hd0_lt : b0 + (lpDihBlock 0 t0 b0).length - 1 < b := by
+    simp only [List.length_cons] at hld0
+    simp [b, b2, b1, b0]
+    omega
+  have hd1_lt : b1 + (lpDihBlock 1 t1 b1).length - 1 < b := by
+    simp only [List.length_cons] at hld1
+    simp [b, b2, b1, b0]
+    omega
+  have hd2_lt : b2 + (lpDihBlock 2 t2 b2).length - 1 < b := by
+    simp only [List.length_cons] at hld2
+    omega
+  have r8 : evalLpFunI ([u7, u6, u5, u4, u3, u2, u1, u0] ++ accD2) (mk2 4 (b0 + (lpDihBlock 0 t0
+    b0).length - 1) (b+3)) = some u8 := by
+    simp only [evalLpFunI, evalLpFun, mk2]; rw [goD _ _ hd0_lt, hget_d0, show b+3 = b + [u2, u1,
+      u0].length from rfl, stD u3 [u7, u6, u5, u4] _]
+  have r9 : evalLpFunI ([u8, u7, u6, u5, u4, u3, u2, u1, u0] ++ accD2) (mk2 4 (b1 + (lpDihBlock 1
+    t1 b1).length - 1) (b+5)) = some u9 := by
+    simp only [evalLpFunI, evalLpFun, mk2]; rw [goD _ _ hd1_lt, hget_d1, show b+5 = b + [u4, u3,
+      u2, u1, u0].length from rfl, stD u5 [u8, u7, u6] _]
+  have r10 : evalLpFunI ([u9, u8, u7, u6, u5, u4, u3, u2, u1, u0] ++ accD2) (mk2 2 (b+8) (b+9)) =
+    some u10 := by
+    simp only [evalLpFunI, evalLpFun, mk2]; rw [show b+8 = b + [u7, u6, u5, u4, u3, u2, u1,
+      u0].length from rfl, stD u8 [u9] _, show b+9 = b + [u8, u7, u6, u5, u4, u3, u2, u1,
+      u0].length from rfl, hdD u9 _]
+  have r11 : evalLpFunI ([u10, u9, u8, u7, u6, u5, u4, u3, u2, u1, u0] ++ accD2) (mk2 4 (b2 +
+    (lpDihBlock 2 t2 b2).length - 1) (b+7)) = some u11 := by
+    simp only [evalLpFunI, evalLpFun, mk2]; rw [goD _ _ hd2_lt, hget_d2, show b+7 = b + [u6, u5,
+      u4, u3, u2, u1, u0].length from rfl, stD u7 [u10, u9, u8] _]
+  have r12 : evalLpFunI ([u11, u10, u9, u8, u7, u6, u5, u4, u3, u2, u1, u0] ++ accD2) (mk2 2
+    (b+10) (b+11)) = some u12 := by
+    simp only [evalLpFunI, evalLpFun, mk2]; rw [show b+10 = b + [u9, u8, u7, u6, u5, u4, u3, u2,
+      u1, u0].length from rfl, stD u10 [u11] _, show b+11 = b + [u10, u9, u8, u7, u6, u5, u4, u3,
+      u2, u1, u0].length from rfl, hdD u11 _]
+  have r13 : evalLpFunI ([u12, u11, u10, u9, u8, u7, u6, u5, u4, u3, u2, u1, u0] ++ accD2) (mk2 2
+    63 (b+12)) = some u13 := by
+    simp only [evalLpFunI, evalLpFun, mk2]; rw [goD _ 63 (by omega), hget_63, show b+12 = b +
+      [u11, u10, u9, u8, u7, u6, u5, u4, u3, u2, u1, u0].length from rfl, hdD u12 _]
+  have r14 : evalLpFunI ([u13, u12, u11, u10, u9, u8, u7, u6, u5, u4, u3, u2, u1, u0] ++ accD2)
+    (mk2 3 (b+13) 20) = some u14 := by
+    simp only [evalLpFunI, evalLpFun, mk2]; rw [show b+13 = b + [u12, u11, u10, u9, u8, u7, u6,
+      u5, u4, u3, u2, u1, u0].length from rfl, hdD u13 _, goD _ 20 (by omega), hinvD2.hSol0]
+  have r15 : evalLpFunI ([u14, u13, u12, u11, u10, u9, u8, u7, u6, u5, u4, u3, u2, u1, u0] ++
+    accD2) (mkc c0) = some u15 := rfl
+  have r16 : evalLpFunI ([u15, u14, u13, u12, u11, u10, u9, u8, u7, u6, u5, u4, u3, u2, u1, u0] ++
+    accD2) (mk2 2 (b+14) (b+15)) = some u16 := by
+    simp only [evalLpFunI, evalLpFun, mk2]; rw [show b+14 = b + [u13, u12, u11, u10, u9, u8, u7,
+      u6, u5, u4, u3, u2, u1, u0].length from rfl, stD u14 [u15] _, show b+15 = b + [u14, u13,
+      u12, u11, u10, u9, u8, u7, u6, u5, u4, u3, u2, u1, u0].length from rfl, hdD u15 _]
+  exact fold_cons_eq r0 (fold_cons_eq r1 (fold_cons_eq r2 (fold_cons_eq r3 (fold_cons_eq r4
+    (fold_cons_eq r5 (fold_cons_eq r6 (fold_cons_eq r7 (fold_cons_eq r8 (fold_cons_eq r9
+    (fold_cons_eq r10 (fold_cons_eq r11 (fold_cons_eq r12 (fold_cons_eq r13 (fold_cons_eq r14
+    (fold_cons_eq r15 (fold_cons_eq r16 rfl))))))))))))))))
+
 theorem fold_mkEulerTaumNodes_lax {root : CBox6} {P : (Fin 6 → ℝ) → Prop}
     (hcond : LpDeltaCondLax root P)
     (hu1 : ∀ x, (tBox root).mem x → P x → 0 < upsX (x 0 * x 0) (x 1 * x 1) (x 5 * x 5))
@@ -892,100 +1053,9 @@ theorem fold_mkEulerTaumNodes_lax {root : CBox6} {P : (Fin 6 → ℝ) → Prop}
        mk2 4 (b2 + (lpDihBlock 2 t2 b2).length - 1) (b+7), mk2 2 (b+10) (b+11),
        mk2 2 63 (b+12), mk2 3 (b+13) 20, mkc c0, mk2 2 (b+14) (b+15)] accD2 =
       some (mTail ++ accD2) := by
-    have goD : ∀ (m : List ((Fin 6 → ℝ) → ℝ)) (idx : Nat), idx < b →
-        idxGetG (m ++ accD2) idx = idxGetG accD2 idx := fun m idx hi => idxGetG_append m accD2 idx
-          (by rw [hlenD2]; exact hi)
-    have hdD : ∀ (f : (Fin 6 → ℝ) → ℝ) (q : List ((Fin 6 → ℝ) → ℝ)) {m : List ((Fin 6 → ℝ) → ℝ)},
-        (hm : m = f :: q := by rfl) →
-        idxGetG (m ++ accD2) (b + q.length) = some f := fun f q _ hm => by
-      rw [← hlenD2]
-      exact get_head_lp f q accD2 hm
-    have stD : ∀ (f : (Fin 6 → ℝ) → ℝ) (p q : List ((Fin 6 → ℝ) → ℝ)) {m : List ((Fin 6 → ℝ) → ℝ)},
-        (hm : m = p ++ f :: q := by rfl) →
-        idxGetG (m ++ accD2) (b + q.length) = some f := fun f p q _ hm => by
-      rw [← hlenD2]
-      exact get_in_m_lp p q accD2 f hm
-    have hyD0 : idxGetG accD2 0 = some (fun x => x 0) := hinvD2.hy 0
-    have hyD1 : idxGetG accD2 1 = some (fun x => x 1) := hinvD2.hy 1
-    have hyD2 : idxGetG accD2 2 = some (fun x => x 2) := hinvD2.hy 2
-    have h64b : 64 ≤ b := by simp [b, b2, b1, b0]; omega
-    have r0 : evalLpFunI accD2 (mk2 3 0 14) = some u0 := by
-      simp only [evalLpFunI, evalLpFun, mk2]
-      rw [hyD0, hinvD2.hc2]
-    have r1 : evalLpFunI ([u0] ++ accD2) (mk2 4 b 22) = some u1 := by
-      simp only [evalLpFunI, evalLpFun, mk2]
-      rw [show b = b + [].length from rfl, hdD u0 [], goD _ 22 (by omega),
-      hinvD2.hRhoSlope]
-    have r2 : evalLpFunI ([u1, u0] ++ accD2) (mkc aDih) = some u2 := rfl
-    have r3 : evalLpFunI ([u2, u1, u0] ++ accD2) (mk2 2 (b+1) (b+2)) = some u3 := by
-      simp only [evalLpFunI, evalLpFun, mk2]
-      rw [show b+1 = b + [u0].length from rfl, stD u1 [u2] _, show b+2
-      = b + [u1, u0].length from rfl, hdD u2 _]
-    have r4 : evalLpFunI ([u3, u2, u1, u0] ++ accD2) (mk2 3 1 14) = some u4 := by
-      simp only [evalLpFunI, evalLpFun, mk2]
-      rw [goD _ 1 (by omega), hyD1, goD _ 14 (by omega), hinvD2.hc2]
-    have r5 : evalLpFunI ([u4, u3, u2, u1, u0] ++ accD2) (mk2 4 (b+4) 22) = some u5 := by
-      simp only [evalLpFunI, evalLpFun, mk2]
-      rw [show b+4 = b + [u3, u2, u1, u0].length from rfl, hdD u4 _,
-      goD _ 22 (by omega), hinvD2.hRhoSlope]
-    have r6 : evalLpFunI ([u5, u4, u3, u2, u1, u0] ++ accD2) (mk2 3 2 14) = some u6 := by
-      simp only [evalLpFunI, evalLpFun, mk2]
-      rw [goD _ 2 (by omega), hyD2, goD _ 14 (by omega), hinvD2.hc2]
-    have r7 : evalLpFunI ([u6, u5, u4, u3, u2, u1, u0] ++ accD2) (mk2 4 (b+6) 22) = some u7 := by
-      simp only [evalLpFunI, evalLpFun, mk2]; rw [show b+6 = b + [u5, u4, u3, u2, u1, u0].length
-      from rfl, hdD u6 _, goD _ 22 (by omega), hinvD2.hRhoSlope]
-    have hd0_lt : b0 + (lpDihBlock 0 t0 b0).length - 1 < b := by
-      simp only [List.length_cons] at hld0
-      simp [b, b2, b1, b0]
-      omega
-    have hd1_lt : b1 + (lpDihBlock 1 t1 b1).length - 1 < b := by
-      simp only [List.length_cons] at hld1
-      simp [b, b2, b1, b0]
-      omega
-    have hd2_lt : b2 + (lpDihBlock 2 t2 b2).length - 1 < b := by
-      simp only [List.length_cons] at hld2
-      omega
-    have r8 : evalLpFunI ([u7, u6, u5, u4, u3, u2, u1, u0] ++ accD2) (mk2 4 (b0 + (lpDihBlock 0 t0
-      b0).length - 1) (b+3)) = some u8 := by
-      simp only [evalLpFunI, evalLpFun, mk2]; rw [goD _ _ hd0_lt, hget_d0, show b+3 = b + [u2, u1,
-        u0].length from rfl, stD u3 [u7, u6, u5, u4] _]
-    have r9 : evalLpFunI ([u8, u7, u6, u5, u4, u3, u2, u1, u0] ++ accD2) (mk2 4 (b1 + (lpDihBlock 1
-      t1 b1).length - 1) (b+5)) = some u9 := by
-      simp only [evalLpFunI, evalLpFun, mk2]; rw [goD _ _ hd1_lt, hget_d1, show b+5 = b + [u4, u3,
-        u2, u1, u0].length from rfl, stD u5 [u8, u7, u6] _]
-    have r10 : evalLpFunI ([u9, u8, u7, u6, u5, u4, u3, u2, u1, u0] ++ accD2) (mk2 2 (b+8) (b+9)) =
-      some u10 := by
-      simp only [evalLpFunI, evalLpFun, mk2]; rw [show b+8 = b + [u7, u6, u5, u4, u3, u2, u1,
-        u0].length from rfl, stD u8 [u9] _, show b+9 = b + [u8, u7, u6, u5, u4, u3, u2, u1,
-        u0].length from rfl, hdD u9 _]
-    have r11 : evalLpFunI ([u10, u9, u8, u7, u6, u5, u4, u3, u2, u1, u0] ++ accD2) (mk2 4 (b2 +
-      (lpDihBlock 2 t2 b2).length - 1) (b+7)) = some u11 := by
-      simp only [evalLpFunI, evalLpFun, mk2]; rw [goD _ _ hd2_lt, hget_d2, show b+7 = b + [u6, u5,
-        u4, u3, u2, u1, u0].length from rfl, stD u7 [u10, u9, u8] _]
-    have r12 : evalLpFunI ([u11, u10, u9, u8, u7, u6, u5, u4, u3, u2, u1, u0] ++ accD2) (mk2 2
-      (b+10) (b+11)) = some u12 := by
-      simp only [evalLpFunI, evalLpFun, mk2]; rw [show b+10 = b + [u9, u8, u7, u6, u5, u4, u3, u2,
-        u1, u0].length from rfl, stD u10 [u11] _, show b+11 = b + [u10, u9, u8, u7, u6, u5, u4, u3,
-        u2, u1, u0].length from rfl, hdD u11 _]
-    have r13 : evalLpFunI ([u12, u11, u10, u9, u8, u7, u6, u5, u4, u3, u2, u1, u0] ++ accD2) (mk2 2
-      63 (b+12)) = some u13 := by
-      simp only [evalLpFunI, evalLpFun, mk2]; rw [goD _ 63 (by omega), hget_63, show b+12 = b +
-        [u11, u10, u9, u8, u7, u6, u5, u4, u3, u2, u1, u0].length from rfl, hdD u12 _]
-    have r14 : evalLpFunI ([u13, u12, u11, u10, u9, u8, u7, u6, u5, u4, u3, u2, u1, u0] ++ accD2)
-      (mk2 3 (b+13) 20) = some u14 := by
-      simp only [evalLpFunI, evalLpFun, mk2]; rw [show b+13 = b + [u12, u11, u10, u9, u8, u7, u6,
-        u5, u4, u3, u2, u1, u0].length from rfl, hdD u13 _, goD _ 20 (by omega), hinvD2.hSol0]
-    have r15 : evalLpFunI ([u14, u13, u12, u11, u10, u9, u8, u7, u6, u5, u4, u3, u2, u1, u0] ++
-      accD2) (mkc c0) = some u15 := rfl
-    have r16 : evalLpFunI ([u15, u14, u13, u12, u11, u10, u9, u8, u7, u6, u5, u4, u3, u2, u1, u0] ++
-      accD2) (mk2 2 (b+14) (b+15)) = some u16 := by
-      simp only [evalLpFunI, evalLpFun, mk2]; rw [show b+14 = b + [u13, u12, u11, u10, u9, u8, u7,
-        u6, u5, u4, u3, u2, u1, u0].length from rfl, stD u14 [u15] _, show b+15 = b + [u14, u13,
-        u12, u11, u10, u9, u8, u7, u6, u5, u4, u3, u2, u1, u0].length from rfl, hdD u15 _]
-    exact fold_cons_eq r0 (fold_cons_eq r1 (fold_cons_eq r2 (fold_cons_eq r3 (fold_cons_eq r4
-      (fold_cons_eq r5 (fold_cons_eq r6 (fold_cons_eq r7 (fold_cons_eq r8 (fold_cons_eq r9
-      (fold_cons_eq r10 (fold_cons_eq r11 (fold_cons_eq r12 (fold_cons_eq r13 (fold_cons_eq r14
-      (fold_cons_eq r15 (fold_cons_eq r16 rfl))))))))))))))))
+    exact fold_mkEulerTaumNodes_lax_hfTail aDih c0 sig acc0 n63 mSol hget63 hinvS hlenS fd0
+      md0 hld0 hinvD0 hlenD0 fd1 md1 hld1 hinvD1 hlenD1 fd2 md2 hld2 hinvD2 hlenD2 hget_63 hget_d0
+      hget_d1 hget_d2
   set accT := mTail ++ accD2
   have hinvT : LpPreludeInv accT := (hinvD2.append mTail).toLpPreludeInv
   have hlenT : accT.length = b + 17 := by simp [accT, mTail, hlenD2]

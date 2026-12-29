@@ -72,6 +72,81 @@ private theorem v4_pin_wings {S : Finset (Fin 6)} {root : CBox6}
 
 /-! ## 4. Universal 3-Axis `{a, b, c}` Downward-Fermat Cube (`cgs = [.rad2Gt2]`) -/
 
+private theorem fermat_cube3_rad2_step (cfg : RestFormulaCfg) (ax1 ax2 ax3 : Fin 6)
+    (hlm123 : cfg.lmMask ax1 = true ∧ cfg.lmMask ax2 = true ∧ cfg.lmMask ax3 = true)
+    (base : Fin 6 → ℝ)
+    (hdom_all : ∀ x : Fin 6 → ℝ, (∀ i : Fin 6, (if i = ax1 ∨ i = ax2 ∨ i = ax3 then 2 else base i) ≤
+      x i ∧
+        x i ≤ (if i = ax1 ∨ i = ax2 ∨ i = ax3 then 2 * hminus else base i)) → RestCornerDom x)
+    (hlm_all : ∀ x : Fin 6 → ℝ, (∀ i : Fin 6, (if i = ax1 ∨ i = ax2 ∨ i = ax3 then 2 else base i) ≤
+      x i ∧
+        x i ≤ (if i = ax1 ∨ i = ax2 ∨ i = ax3 then 2 * hminus else base i)) →
+      ∀ i : Fin 6, if cfg.lmMask i then x i ≤ 2 * h0 else 2 * h0 ≤ x i) :
+    let P : (Fin 6 → ℝ) → Prop := fun x =>
+      0 < restGamma4F cfg x ∨ yOfX rad2X (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) > 2
+    ∀ (S : Finset (Fin 6)), (∀ k ∈ S, k = ax1 ∨ k = ax2 ∨ k = ax3) →
+      (∀ k ∈ S, ∀ x, (∀ i, i ≠ ax1 → i ≠ ax2 → i ≠ ax3 → x i = base i) →
+        (∀ j, (j = ax1 ∨ j = ax2 ∨ j = ax3) → 2 ≤ x j ∧ x j ≤ (if j ∈ S then 2 * hminus else 2)) → x
+          k = 2 → P x) →
+      (∀ x, (∀ i, i ≠ ax1 → i ≠ ax2 → i ≠ ax3 → x i = base i) →
+        (∀ j, (j = ax1 ∨ j = ax2 ∨ j = ax3) → 2 ≤ x j ∧ x j ≤ (if j ∈ S then 2 * hminus else 2)) →
+        (∀ k ∈ S, 2 < x k) →
+        0 < restGamma4F cfg x ∨ (∃ k ∈ S, 0 < restDerivTarget k cfg x) ∨
+          yOfX rad2X (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) > 2) →
+      ∀ x, (∀ i, i ≠ ax1 → i ≠ ax2 → i ≠ ax3 → x i = base i) →
+        (∀ j, (j = ax1 ∨ j = ax2 ∨ j = ax3) → 2 ≤ x j ∧ x j ≤ (if j ∈ S then 2 * hminus else 2)) → P
+          x := by
+  intro P S hS_sub hfaces hbulk x hfix hbox
+  have h2m : (2 : ℝ) ≤ 2 * hminus := by linarith [nb17_two_hminus_bounds.1]
+  let lo : Fin 6 → ℝ := fun i => if i = ax1 ∨ i = ax2 ∨ i = ax3 then 2 else base i
+  let hi : Fin 6 → ℝ := fun i => if i = ax1 ∨ i = ax2 ∨ i = ax3 then (if i ∈ S then 2 * hminus
+    else 2) else base i
+  have hsub_all : ∀ z : Fin 6 → ℝ, (∀ i, lo i ≤ z i ∧ z i ≤ hi i) →
+      ∀ i, (if i = ax1 ∨ i = ax2 ∨ i = ax3 then 2 else base i) ≤ z i ∧
+           z i ≤ (if i = ax1 ∨ i = ax2 ∨ i = ax3 then 2 * hminus else base i) := fun z hz i => by
+    have hzi := hz i; by_cases h : i = ax1 ∨ i = ax2 ∨ i = ax3
+    · simp only [lo, hi, h, ↓reduceIte] at hzi ⊢; exact ⟨hzi.1, le_trans hzi.2 (by split_ifs <;>
+      linarith)⟩
+    · simpa only [lo, hi, h, ↓reduceIte] using hzi
+  have hfix_z : ∀ z : Fin 6 → ℝ, (∀ i, lo i ≤ z i ∧ z i ≤ hi i) → ∀ i, i ≠ ax1 → i ≠ ax2 → i ≠ ax3
+    → z i = base i := fun z hz i h1 h2 h3 => by
+    have hn : ¬(i = ax1 ∨ i = ax2 ∨ i = ax3) := by tauto
+    have hzi := hz i; simp only [lo, hi, hn, ↓reduceIte] at hzi; exact le_antisymm hzi.2 hzi.1
+  have hbox_z : ∀ z : Fin 6 → ℝ, (∀ i, lo i ≤ z i ∧ z i ≤ hi i) →
+      ∀ j, (j = ax1 ∨ j = ax2 ∨ j = ax3) → 2 ≤ z j ∧ z j ≤ (if j ∈ S then 2 * hminus else 2) :=
+    fun z hz j hj => by simpa only [lo, hi, hj, ↓reduceIte] using hz j
+  refine pos_of_downward_fermat_left (S := S) (a := lo) (b := hi)
+    (G := fun z => yOfX rad2X (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) > 2)
+    (restGamma4F_continuousOn cfg (S := Set.pi Set.univ fun i => Set.Icc (lo i) (hi i))
+      (fun z hz i => by linarith [((hdom_all z (hsub_all z fun j => hz j (Set.mem_univ j))).2.2.1
+        i).1])
+      (fun z hz => (hdom_all z (hsub_all z fun j => hz j (Set.mem_univ j))).2.2.2))
+    (fun y z hzy hyb _ hGz => rad2Gt2_downward
+      (hdom_all y (hsub_all y fun i => ⟨le_trans (hzy i).1 (hzy i).2, hyb i⟩))
+      (hdom_all z (hsub_all z fun i => ⟨(hzy i).1, le_trans (hzy i).2 (hyb i)⟩)) (fun i => (hzy
+        i).2) hGz)
+    (fun k hkS z hz hzk => hfaces k hkS z (hfix_z z hz) (hbox_z z hz) (by rwa [show lo k = 2 by
+      simp [lo, hS_sub k hkS]] at hzk))
+    (fun z hz hgt => by
+      have hgt2 : ∀ k ∈ S, 2 < z k := fun k hkS => by have := hgt k hkS; rwa [show lo k = 2 by
+        simp [lo, hS_sub k hkS]] at this
+      rcases hbulk z (hfix_z z hz) (hbox_z z hz) hgt2 with hF | ⟨k, hkS, hD⟩ | hR
+      · exact Or.inl hF
+      · have hlmk : cfg.lmMask k = true := by rcases hS_sub k hkS with rfl | rfl | rfl; exacts
+        [hlm123.1, hlm123.2.1, hlm123.2.2]
+        have hdz := hdom_all z (hsub_all z hz)
+        exact Or.inr (Or.inr ⟨k, hkS, restDerivTarget k cfg z / Real.sqrt (deltaXY z),
+          restGamma4F_hasDerivWithinAt_axis k cfg z (fun i => by linarith [(hdz.2.2.1 i).1])
+            hdz.2.2.2
+            (hlm_all z (hsub_all z hz)) (fun h => by rw [hlmk] at h; cases h),
+          div_pos hD (Real.sqrt_pos.mpr hdz.2.2.2)⟩)
+      · exact Or.inr (Or.inl hR))
+    x (fun i => by
+      by_cases h : i = ax1 ∨ i = ax2 ∨ i = ax3
+      · simpa only [lo, hi, h, ↓reduceIte] using hbox i h
+      · simp only [lo, hi, h, ↓reduceIte]; have heq := hfix i (by tauto) (by tauto) (by tauto);
+        exact ⟨le_of_eq heq.symm, le_of_eq heq⟩)
+
 theorem fermat_cube3_rad2 (cfg : RestFormulaCfg) (ax1 ax2 ax3 : Fin 6)
     (h12 : ax1 ≠ ax2) (h13 : ax1 ≠ ax3) (h23 : ax2 ≠ ax3)
     (hlm123 : cfg.lmMask ax1 = true ∧ cfg.lmMask ax2 = true ∧ cfg.lmMask ax3 = true)
@@ -122,68 +197,7 @@ theorem fermat_cube3_rad2 (cfg : RestFormulaCfg) (ax1 ax2 ax3 : Fin 6)
       0 < restGamma4F cfg x ∨ yOfX rad2X (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) > 2 := by
   let P : (Fin 6 → ℝ) → Prop := fun x =>
     0 < restGamma4F cfg x ∨ yOfX rad2X (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) > 2
-  have h2m : (2 : ℝ) ≤ 2 * hminus := by linarith [nb17_two_hminus_bounds.1]
-  have hstep : ∀ (S : Finset (Fin 6)), (∀ k ∈ S, k = ax1 ∨ k = ax2 ∨ k = ax3) →
-      (∀ k ∈ S, ∀ x, (∀ i, i ≠ ax1 → i ≠ ax2 → i ≠ ax3 → x i = base i) →
-        (∀ j, (j = ax1 ∨ j = ax2 ∨ j = ax3) → 2 ≤ x j ∧ x j ≤ (if j ∈ S then 2 * hminus else 2)) → x
-          k = 2 → P x) →
-      (∀ x, (∀ i, i ≠ ax1 → i ≠ ax2 → i ≠ ax3 → x i = base i) →
-        (∀ j, (j = ax1 ∨ j = ax2 ∨ j = ax3) → 2 ≤ x j ∧ x j ≤ (if j ∈ S then 2 * hminus else 2)) →
-        (∀ k ∈ S, 2 < x k) →
-        0 < restGamma4F cfg x ∨ (∃ k ∈ S, 0 < restDerivTarget k cfg x) ∨
-          yOfX rad2X (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) > 2) →
-      ∀ x, (∀ i, i ≠ ax1 → i ≠ ax2 → i ≠ ax3 → x i = base i) →
-        (∀ j, (j = ax1 ∨ j = ax2 ∨ j = ax3) → 2 ≤ x j ∧ x j ≤ (if j ∈ S then 2 * hminus else 2)) → P
-          x := by
-    intro S hS_sub hfaces hbulk x hfix hbox
-    let lo : Fin 6 → ℝ := fun i => if i = ax1 ∨ i = ax2 ∨ i = ax3 then 2 else base i
-    let hi : Fin 6 → ℝ := fun i => if i = ax1 ∨ i = ax2 ∨ i = ax3 then (if i ∈ S then 2 * hminus
-      else 2) else base i
-    have hsub_all : ∀ z : Fin 6 → ℝ, (∀ i, lo i ≤ z i ∧ z i ≤ hi i) →
-        ∀ i, (if i = ax1 ∨ i = ax2 ∨ i = ax3 then 2 else base i) ≤ z i ∧
-             z i ≤ (if i = ax1 ∨ i = ax2 ∨ i = ax3 then 2 * hminus else base i) := fun z hz i => by
-      have hzi := hz i; by_cases h : i = ax1 ∨ i = ax2 ∨ i = ax3
-      · simp only [lo, hi, h, ↓reduceIte] at hzi ⊢; exact ⟨hzi.1, le_trans hzi.2 (by split_ifs <;>
-        linarith)⟩
-      · simpa only [lo, hi, h, ↓reduceIte] using hzi
-    have hfix_z : ∀ z : Fin 6 → ℝ, (∀ i, lo i ≤ z i ∧ z i ≤ hi i) → ∀ i, i ≠ ax1 → i ≠ ax2 → i ≠ ax3
-      → z i = base i := fun z hz i h1 h2 h3 => by
-      have hn : ¬(i = ax1 ∨ i = ax2 ∨ i = ax3) := by tauto
-      have hzi := hz i; simp only [lo, hi, hn, ↓reduceIte] at hzi; exact le_antisymm hzi.2 hzi.1
-    have hbox_z : ∀ z : Fin 6 → ℝ, (∀ i, lo i ≤ z i ∧ z i ≤ hi i) →
-        ∀ j, (j = ax1 ∨ j = ax2 ∨ j = ax3) → 2 ≤ z j ∧ z j ≤ (if j ∈ S then 2 * hminus else 2) :=
-      fun z hz j hj => by simpa only [lo, hi, hj, ↓reduceIte] using hz j
-    refine pos_of_downward_fermat_left (S := S) (a := lo) (b := hi)
-      (G := fun z => yOfX rad2X (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) > 2)
-      (restGamma4F_continuousOn cfg (S := Set.pi Set.univ fun i => Set.Icc (lo i) (hi i))
-        (fun z hz i => by linarith [((hdom_all z (hsub_all z fun j => hz j (Set.mem_univ j))).2.2.1
-          i).1])
-        (fun z hz => (hdom_all z (hsub_all z fun j => hz j (Set.mem_univ j))).2.2.2))
-      (fun y z hzy hyb _ hGz => rad2Gt2_downward
-        (hdom_all y (hsub_all y fun i => ⟨le_trans (hzy i).1 (hzy i).2, hyb i⟩))
-        (hdom_all z (hsub_all z fun i => ⟨(hzy i).1, le_trans (hzy i).2 (hyb i)⟩)) (fun i => (hzy
-          i).2) hGz)
-      (fun k hkS z hz hzk => hfaces k hkS z (hfix_z z hz) (hbox_z z hz) (by rwa [show lo k = 2 by
-        simp [lo, hS_sub k hkS]] at hzk))
-      (fun z hz hgt => by
-        have hgt2 : ∀ k ∈ S, 2 < z k := fun k hkS => by have := hgt k hkS; rwa [show lo k = 2 by
-          simp [lo, hS_sub k hkS]] at this
-        rcases hbulk z (hfix_z z hz) (hbox_z z hz) hgt2 with hF | ⟨k, hkS, hD⟩ | hR
-        · exact Or.inl hF
-        · have hlmk : cfg.lmMask k = true := by rcases hS_sub k hkS with rfl | rfl | rfl; exacts
-          [hlm123.1, hlm123.2.1, hlm123.2.2]
-          have hdz := hdom_all z (hsub_all z hz)
-          exact Or.inr (Or.inr ⟨k, hkS, restDerivTarget k cfg z / Real.sqrt (deltaXY z),
-            restGamma4F_hasDerivWithinAt_axis k cfg z (fun i => by linarith [(hdz.2.2.1 i).1])
-              hdz.2.2.2
-              (hlm_all z (hsub_all z hz)) (fun h => by rw [hlmk] at h; cases h),
-            div_pos hD (Real.sqrt_pos.mpr hdz.2.2.2)⟩)
-        · exact Or.inr (Or.inl hR))
-      x (fun i => by
-        by_cases h : i = ax1 ∨ i = ax2 ∨ i = ax3
-        · simpa only [lo, hi, h, ↓reduceIte] using hbox i h
-        · simp only [lo, hi, h, ↓reduceIte]; have heq := hfix i (by tauto) (by tauto) (by tauto);
-          exact ⟨le_of_eq heq.symm, le_of_eq heq⟩)
+  have hstep := fermat_cube3_rad2_step cfg ax1 ax2 ax3 hlm123 base hdom_all hlm_all
   -- Induct on `S ⊆ {ax1, ax2, ax3}` by cardinality (covers all 8 subsets in one shot!)
   have hcube : ∀ (n : ℕ) (S : Finset (Fin 6)), S.card = n → (∀ k ∈ S, k = ax1 ∨ k = ax2 ∨ k = ax3) →
       ∀ x, (∀ i, i ≠ ax1 → i ≠ ax2 → i ≠ ax3 → x i = base i) →
@@ -398,6 +412,64 @@ private theorem singletonWingBounds :
     exact ⟨le_antisymm h1.2 h1.1, le_antisymm h2.2 h2.1, le_antisymm h4.2 h4.1, le_antisymm h5.2
       h5.1, h3.1, h3.2⟩
 
+private theorem v4_fermat_cascade_two (cfg : RestFormulaCfg) (y1 : ℝ)
+    (h1l : (2.4635 : ℝ) ≤ y1) (h1h : y1 ≤ 2.6508)
+    (hlm0 : if cfg.lmMask 0 then y1 ≤ 2 * h0 else 2 * h0 ≤ y1)
+    (hlm_w : cfg.lmMask 1 = true ∧ cfg.lmMask 2 = true ∧ cfg.lmMask 3 = true ∧
+      cfg.lmMask 4 = true ∧ cfg.lmMask 5 = true)
+    (hy4eq2 : ∀ y2 y3 y5 y6 : ℝ,
+      2 ≤ y2 → y2 ≤ 2 * hminus → 2 ≤ y3 → y3 ≤ 2 * hminus →
+      2 ≤ y5 → y5 ≤ 2 * hminus → 2 ≤ y6 → y6 ≤ 2 * hminus →
+      0 < restGamma4F cfg (vec6 y1 y2 y3 2 y5 y6))
+    (hp2356 : ∀ y4, 2 < y4 → y4 ≤ 2 * hminus →
+      0 < restGamma4F cfg (vec6 y1 2 2 y4 2 2) ∨ 0 < restDerivTarget 3 cfg (vec6 y1 2 2 y4 2 2))
+    (hp235 : ∀ y4 y6, 2 < y4 → y4 ≤ 2 * hminus → 2 < y6 → y6 ≤ 2 * hminus →
+      0 < restGamma4F cfg (vec6 y1 2 2 y4 2 y6) ∨
+      (∃ k ∈ ({3, 5} : Finset (Fin 6)), 0 < restDerivTarget k cfg (vec6 y1 2 2 y4 2 y6))) :
+    ∀ y4 y6, 2 ≤ y4 → y4 ≤ 2 * hminus → 2 ≤ y6 → y6 ≤ 2 * hminus →
+      0 < restGamma4F cfg (vec6 y1 2 2 y4 2 y6) := by
+  have h2m : (2 : ℝ) ≤ 2 * hminus := by linarith [nb17_two_hminus_bounds.1]
+  have hrun := v4_fermat_box cfg y1 h1l h1h hlm0 hlm_w
+  -- Layer 1: S = {3}
+  have c3 : ∀ y4, 2 ≤ y4 → y4 ≤ 2 * hminus → 0 < restGamma4F cfg (vec6 y1 2 2 y4 2 2) := fun y4 h4l
+    h4h =>
+    hrun {3} (by decide)
+      (fun k hk z hz0 hbz hzk => by
+        simp only [Finset.mem_singleton] at hk
+        subst hk
+        obtain ⟨e1, e2, e4, e5, _, _⟩ := singletonWingBounds z hbz
+        rw [vec6_eta z, hz0, e1, e2, hzk, e4, e5]
+        exact hy4eq2 2 2 2 2 le_rfl h2m le_rfl h2m le_rfl h2m le_rfl h2m)
+      (fun z hz0 hbz hgt => by
+        obtain ⟨e1, e2, e4, e5, _, h3h⟩ := singletonWingBounds z hbz
+        rw [vec6_eta z, hz0, e1, e2, e4, e5]
+        exact (hp2356 (z 3) (hgt 3 (by simp)) h3h).imp id fun hD => ⟨3, by simp, hD⟩)
+      (vec6 y1 2 2 y4 2 2) rfl (fun i hi => by fin_cases i <;> simp [vec6, h4l, h4h] at hi ⊢)
+  -- Layer 2: S = {3, 5} and V4 orbit
+  intro y4 y6 h4l h4h h6l h6h
+  exact hrun {3, 5} (by decide)
+    (fun k hk z hz0 hbz hzk => by
+      have h1 : 2 ≤ z 1 ∧ z 1 ≤ 2 := by simpa using hbz 1 (by decide)
+      have h2 : 2 ≤ z 2 ∧ z 2 ≤ 2 := by simpa using hbz 2 (by decide)
+      have h3 : 2 ≤ z 3 ∧ z 3 ≤ 2 * hminus := by simpa using hbz 3 (by decide)
+      have h4 : 2 ≤ z 4 ∧ z 4 ≤ 2 := by simpa using hbz 4 (by decide)
+      have h5 : 2 ≤ z 5 ∧ z 5 ≤ 2 * hminus := by simpa using hbz 5 (by decide)
+      rw [vec6_eta z, hz0, le_antisymm h1.2 h1.1, le_antisymm h2.2 h2.1, le_antisymm h4.2 h4.1]
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+      rcases hk with rfl | rfl
+      · rw [hzk]; exact hy4eq2 2 2 2 (z 5) le_rfl h2m le_rfl h2m le_rfl h2m h5.1 h5.2
+      · rw [hzk]; exact c3 (z 3) h3.1 h3.2)
+    (fun z hz0 hbz hgt => by
+      have h1 : 2 ≤ z 1 ∧ z 1 ≤ 2 := by simpa using hbz 1 (by decide)
+      have h2 : 2 ≤ z 2 ∧ z 2 ≤ 2 := by simpa using hbz 2 (by decide)
+      have h3 : 2 ≤ z 3 ∧ z 3 ≤ 2 * hminus := by simpa using hbz 3 (by decide)
+      have h4 : 2 ≤ z 4 ∧ z 4 ≤ 2 := by simpa using hbz 4 (by decide)
+      have h5 : 2 ≤ z 5 ∧ z 5 ≤ 2 * hminus := by simpa using hbz 5 (by decide)
+      rw [vec6_eta z, hz0, le_antisymm h1.2 h1.1, le_antisymm h2.2 h2.1, le_antisymm h4.2 h4.1]
+      exact hp235 (z 3) (z 5) (hgt 3 (by simp)) h3.2 (hgt 5 (by simp)) h5.2)
+    (vec6 y1 2 2 y4 2 y6) rfl (fun i hi => by
+      fin_cases i <;> simp [vec6, h4l, h4h, h6l, h6h] at hi ⊢)
+
 theorem v4_fermat_cascade_5 (cfg : RestFormulaCfg) (y1 : ℝ)
     (h1l : (2.4635 : ℝ) ≤ y1) (h1h : y1 ≤ 2.6508)
     (hlm0 : if cfg.lmMask 0 then y1 ≤ 2 * h0 else 2 * h0 ≤ y1)
@@ -443,46 +515,10 @@ theorem v4_fermat_cascade_5 (cfg : RestFormulaCfg) (y1 : ℝ)
       ∀ x, 0 < restGamma4F cfg (permAct p x) → 0 < restGamma4F cfg x := fun p hp x h => by
     rwa [restGamma4F_perm_V4 cfg p hp x] at h
   have hrun := v4_fermat_box cfg y1 h1l h1h hlm0 hlm_w
-  -- Layer 1: S = {3}
-  have c3 : ∀ y4, 2 ≤ y4 → y4 ≤ 2 * hminus → 0 < restGamma4F cfg (vec6 y1 2 2 y4 2 2) := fun y4 h4l
-    h4h =>
-    hrun {3} (by decide)
-      (fun k hk z hz0 hbz hzk => by
-        simp only [Finset.mem_singleton] at hk
-        subst hk
-        obtain ⟨e1, e2, e4, e5, _, _⟩ := singletonWingBounds z hbz
-        rw [vec6_eta z, hz0, e1, e2, hzk, e4, e5]
-        exact hy4eq2 2 2 2 2 le_rfl h2m le_rfl h2m le_rfl h2m le_rfl h2m)
-      (fun z hz0 hbz hgt => by
-        obtain ⟨e1, e2, e4, e5, _, h3h⟩ := singletonWingBounds z hbz
-        rw [vec6_eta z, hz0, e1, e2, e4, e5]
-        exact (hp2356 (z 3) (hgt 3 (by simp)) h3h).imp id fun hD => ⟨3, by simp, hD⟩)
-      (vec6 y1 2 2 y4 2 2) rfl (fun i hi => by fin_cases i <;> simp [vec6, h4l, h4h] at hi ⊢)
-  -- Layer 2: S = {3, 5} and V4 orbit
+  -- Layers 1 and 2: S = {3}, S = {3, 5} and V4 orbit
   have c35 : ∀ y4 y6, 2 ≤ y4 → y4 ≤ 2 * hminus → 2 ≤ y6 → y6 ≤ 2 * hminus →
-      0 < restGamma4F cfg (vec6 y1 2 2 y4 2 y6) := fun y4 y6 h4l h4h h6l h6h =>
-    hrun {3, 5} (by decide)
-      (fun k hk z hz0 hbz hzk => by
-        have h1 : 2 ≤ z 1 ∧ z 1 ≤ 2 := by simpa using hbz 1 (by decide)
-        have h2 : 2 ≤ z 2 ∧ z 2 ≤ 2 := by simpa using hbz 2 (by decide)
-        have h3 : 2 ≤ z 3 ∧ z 3 ≤ 2 * hminus := by simpa using hbz 3 (by decide)
-        have h4 : 2 ≤ z 4 ∧ z 4 ≤ 2 := by simpa using hbz 4 (by decide)
-        have h5 : 2 ≤ z 5 ∧ z 5 ≤ 2 * hminus := by simpa using hbz 5 (by decide)
-        rw [vec6_eta z, hz0, le_antisymm h1.2 h1.1, le_antisymm h2.2 h2.1, le_antisymm h4.2 h4.1]
-        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
-        rcases hk with rfl | rfl
-        · rw [hzk]; exact hy4eq2 2 2 2 (z 5) le_rfl h2m le_rfl h2m le_rfl h2m h5.1 h5.2
-        · rw [hzk]; exact c3 (z 3) h3.1 h3.2)
-      (fun z hz0 hbz hgt => by
-        have h1 : 2 ≤ z 1 ∧ z 1 ≤ 2 := by simpa using hbz 1 (by decide)
-        have h2 : 2 ≤ z 2 ∧ z 2 ≤ 2 := by simpa using hbz 2 (by decide)
-        have h3 : 2 ≤ z 3 ∧ z 3 ≤ 2 * hminus := by simpa using hbz 3 (by decide)
-        have h4 : 2 ≤ z 4 ∧ z 4 ≤ 2 := by simpa using hbz 4 (by decide)
-        have h5 : 2 ≤ z 5 ∧ z 5 ≤ 2 * hminus := by simpa using hbz 5 (by decide)
-        rw [vec6_eta z, hz0, le_antisymm h1.2 h1.1, le_antisymm h2.2 h2.1, le_antisymm h4.2 h4.1]
-        exact hp235 (z 3) (z 5) (hgt 3 (by simp)) h3.2 (hgt 5 (by simp)) h5.2)
-      (vec6 y1 2 2 y4 2 y6) rfl (fun i hi => by
-        fin_cases i <;> simp [vec6, h4l, h4h, h6l, h6h] at hi ⊢)
+      0 < restGamma4F cfg (vec6 y1 2 2 y4 2 y6) :=
+    v4_fermat_cascade_two cfg y1 h1l h1h hlm0 hlm_w hy4eq2 hp2356 hp235
   have c34 : ∀ y4 y5, 2 ≤ y4 → y4 ≤ 2 * hminus → 2 ≤ y5 → y5 ≤ 2 * hminus →
       0 < restGamma4F cfg (vec6 y1 2 2 y4 y5 2) := fun y4 y5 h4l h4h h5l h5h =>
     hP_v4 cOxIdx1 (Or.inl rfl) _ (by rw [show permAct cOxIdx1 (vec6 y1 2 2 y4 y5 2) = vec6 y1 2 2 y4
@@ -493,8 +529,7 @@ theorem v4_fermat_cascade_5 (cfg : RestFormulaCfg) (y1 : ℝ)
       y1 2 2 y4 2 y3 by funext i; fin_cases i <;> rfl]; exact c35 y4 y3 h4l h4h h3l h3h)
   -- Layer 3: S = {3,4,5}, {2,3,5}, {2,3,4}
   have c345 : ∀ y4 y5 y6, 2 ≤ y4 → y4 ≤ 2 * hminus → 2 ≤ y5 → y5 ≤ 2 * hminus → 2 ≤ y6 → y6 ≤ 2 *
-    hminus →
-      0 < restGamma4F cfg (vec6 y1 2 2 y4 y5 y6) := fun y4 y5 y6 h4l h4h h5l h5h h6l h6h =>
+    hminus → 0 < restGamma4F cfg (vec6 y1 2 2 y4 y5 y6) := fun y4 y5 y6 h4l h4h h5l h5h h6l h6h =>
     hrun {3, 4, 5} (by decide)
       (fun k hk z hz0 hbz hzk => by
         have h1 : 2 ≤ z 1 ∧ z 1 ≤ 2 := by simpa using hbz 1 (by decide)
@@ -520,8 +555,7 @@ theorem v4_fermat_cascade_5 (cfg : RestFormulaCfg) (y1 : ℝ)
       (vec6 y1 2 2 y4 y5 y6) rfl (fun i hi => by fin_cases i <;> simp [vec6, h4l, h4h, h5l, h5h,
         h6l, h6h] at hi ⊢)
   have c235 : ∀ y3 y4 y6, 2 ≤ y3 → y3 ≤ 2 * hminus → 2 ≤ y4 → y4 ≤ 2 * hminus → 2 ≤ y6 → y6 ≤ 2 *
-    hminus →
-      0 < restGamma4F cfg (vec6 y1 2 y3 y4 2 y6) := fun y3 y4 y6 h3l h3h h4l h4h h6l h6h =>
+    hminus → 0 < restGamma4F cfg (vec6 y1 2 y3 y4 2 y6) := fun y3 y4 y6 h3l h3h h4l h4h h6l h6h =>
     hrun {2, 3, 5} (by decide)
       (fun k hk z hz0 hbz hzk => by
         have h1 : 2 ≤ z 1 ∧ z 1 ≤ 2 := by simpa using hbz 1 (by decide)
@@ -547,8 +581,7 @@ theorem v4_fermat_cascade_5 (cfg : RestFormulaCfg) (y1 : ℝ)
       (vec6 y1 2 y3 y4 2 y6) rfl (fun i hi => by fin_cases i <;> simp [vec6, h3l, h3h, h4l, h4h,
         h6l, h6h] at hi ⊢)
   have c234 : ∀ y3 y4 y5, 2 ≤ y3 → y3 ≤ 2 * hminus → 2 ≤ y4 → y4 ≤ 2 * hminus → 2 ≤ y5 → y5 ≤ 2 *
-    hminus →
-      0 < restGamma4F cfg (vec6 y1 2 y3 y4 y5 2) := fun y3 y4 y5 h3l h3h h4l h4h h5l h5h =>
+    hminus → 0 < restGamma4F cfg (vec6 y1 2 y3 y4 y5 2) := fun y3 y4 y5 h3l h3h h4l h4h h5l h5h =>
     hrun {2, 3, 4} (by decide)
       (fun k hk z hz0 hbz hzk => by
         have h1 : 2 ≤ z 1 ∧ z 1 ≤ 2 := by simpa using hbz 1 (by decide)
