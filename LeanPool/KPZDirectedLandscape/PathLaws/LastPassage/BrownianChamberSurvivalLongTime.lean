@@ -37,7 +37,7 @@ theorem brownian_chamber_killed_total_mass_long_time {n : ℕ}
       let A := {X : Fin n → C(Set.Icc (0 : ℝ) T, ℝ) |
         ∀ u : Set.Icc (0 : ℝ) T, StrictMono (fun i => X i u)}
       let N := ((Measure.pi Q).restrict A).map
-        (fun X => fun i => X i ⟨T, T.2, le_rfl⟩)
+        (fun X => fun i => X i ⟨T, T.val_nonneg, le_rfl⟩)
       (N Set.univ).toReal /
         (Matrix.vandermonde (fun i => (Real.sqrt T)⁻¹ * x i)).det)
       atTop (𝓝 (∫ y in {y : Fin n → ℝ | StrictMono y},
@@ -84,7 +84,7 @@ theorem brownian_chamber_killed_total_mass_long_time_explicit {n : ℕ}
       let A := {X : Fin n → C(Set.Icc (0 : ℝ) T, ℝ) |
         ∀ u : Set.Icc (0 : ℝ) T, StrictMono (fun i => X i u)}
       let N := ((Measure.pi Q).restrict A).map
-        (fun X => fun i => X i ⟨T, T.2, le_rfl⟩)
+        (fun X => fun i => X i ⟨T, T.val_nonneg, le_rfl⟩)
       (N Set.univ).toReal /
         (((Real.sqrt T)⁻¹) ^ (∑ k : Fin n, k.val) * (Matrix.vandermonde x).det))
       atTop (𝓝 (∫ y in {y : Fin n → ℝ | StrictMono y},

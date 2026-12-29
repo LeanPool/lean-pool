@@ -38,7 +38,7 @@ theorem measurable_brownianChamberEntrancePositiveRestrict (n : ℕ) :
   intro i
   apply ContinuousMap.measurable_iff_eval.mpr
   intro t
-  exact (ContinuousMap.measurable_eval t.1).comp (measurable_pi_apply i)
+  exact (ContinuousMap.measurable_eval t.val).comp (measurable_pi_apply i)
 
 /-- A lift of the positive-time entrance law inherits its simultaneous strict
 ordering, by `brownianChamberEntranceContinuousLaw_ordered` (DOV SS:brownian). -/
@@ -52,7 +52,7 @@ theorem brownianChamberEntranceZeroPath_ordered {n : ℕ}
     (hP : (P : Measure (Fin n → C(ℝ≥0, ℝ))).map
       brownianChamberEntrancePositiveRestrict = (Q : Measure _)) :
     ∀ᵐ X ∂(P : Measure (Fin n → C(ℝ≥0, ℝ))),
-      ∀ t : {t : ℝ≥0 // 0 < t}, StrictMono (fun i => X i t.1) := by
+      ∀ t : {t : ℝ≥0 // 0 < t}, StrictMono (fun i => X i t.val) := by
   -- Pull the positive-time almost-sure statement back through restriction.
   have h := brownianChamberEntranceContinuousLaw_ordered Q hQ
   rw [← hP] at h
@@ -110,8 +110,9 @@ theorem brownianChamberCompactScale_norm {n : ℕ} (a : ℝ≥0) (ha : 0 < a)
     apply (ContinuousMap.norm_le _ (div_nonneg (norm_nonneg Y) haR.le)).2
     intro u
     let v : Set.Icc (0 : ℝ) (((a ^ 2 * T : ℝ≥0) : ℝ)) :=
-      ⟨(a : ℝ) ^ 2 * u.1, mul_nonneg hp.le u.2.1, by
-        simpa only [NNReal.coe_mul, NNReal.coe_pow] using mul_le_mul_of_nonneg_left u.2.2 hp.le⟩
+      ⟨(a : ℝ) ^ 2 * u.val, mul_nonneg hp.le u.property.1, by
+        simpa only [NNReal.coe_mul,
+            NNReal.coe_pow] using mul_le_mul_of_nonneg_left u.property.2 hp.le⟩
     have hv : Y i v = (a : ℝ) * X i u := by
       change brownianChamberCompactScale a ha T X i v = _
       rw [brownianChamberCompactScale_apply]
@@ -119,7 +120,7 @@ theorem brownianChamberCompactScale_norm {n : ℕ} (a : ℝ≥0) (ha : 0 < a)
       apply congrArg (X i)
       apply Subtype.ext
       dsimp [v]
-      exact mul_div_cancel_left₀ u.1 (ne_of_gt hp)
+      exact mul_div_cancel_left₀ u.val (ne_of_gt hp)
     have hb := (ContinuousMap.norm_coe_le_norm (Y i) v).trans (norm_le_pi_norm Y i)
     rw [hv, norm_mul, Real.norm_eq_abs, abs_of_pos haR] at hb
     exact (le_div_iff₀ haR).2 (by simpa only [mul_comm] using hb)
@@ -151,7 +152,7 @@ theorem brownianChamberEntranceWindow_scaled_moment (n : ℕ) (a : ℝ≥0) (ha 
   rw [← lintegral_const_mul _ measurable_norm.ennreal_ofReal]
   apply lintegral_congr
   intro X
-  exact ENNReal.ofReal_mul a.2
+  exact ENNReal.ofReal_mul a.val_nonneg
 
 /-- Markov’s inequality `meas_ge_le_lintegral_div` bounds the literal
 scaled-window supremum tail by the reference first moment. -/
@@ -183,7 +184,7 @@ theorem brownianChamberEntranceWindow_geometric_tail_summable (n : ℕ)
     dsimp [C]
     exact ENNReal.div_lt_top hM.ne (ne_of_gt (ENNReal.ofReal_pos.mpr hε))
   -- A geometric sequence of real scales has a finite nonnegative sum.
-  have hrR : (0 : ℝ) ≤ r := r.2
+  have hrR : (0 : ℝ) ≤ r := r.val_nonneg
   have hr1R : (r : ℝ) < 1 := by exact_mod_cast hr1
   have hs : Summable (fun k : ℕ => (r : ℝ) ^ k) :=
     summable_geometric_of_norm_lt_one (by simpa only [Real.norm_eq_abs, abs_of_nonneg hrR] using
@@ -273,7 +274,7 @@ theorem brownianChamberEntranceContinuousLaw_zero_limit {n : ℕ}
         (brownianChamberEntranceGlobalRestrict a q ha) = brownianChamberEntranceWindow n a q) :
     ∀ᵐ X ∂(P : Measure (Fin n → C({t : ℝ≥0 // 0 < t}, ℝ))),
       ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ≥0, 0 < δ ∧
-        ∀ t : {t : ℝ≥0 // 0 < t}, t.1 < δ → ∀ i, ‖X i t‖ < ε := by
+        ∀ t : {t : ℝ≥0 // 0 < t}, t.val < δ → ∀ i, ‖X i t‖ < ε := by
   let r : ℝ≥0 := 1 / NNReal.sqrt 2
   have hr_eq : r = NNReal.sqrt (1 / 2) := by
     rw [NNReal.sqrt_div, NNReal.sqrt_one]
@@ -294,8 +295,8 @@ theorem brownianChamberEntranceContinuousLaw_zero_limit {n : ℕ}
   obtain ⟨N, hN⟩ := (hX m).bddAbove
   refine ⟨(1 / 2) ^ (N + 1), by positivity, ?_⟩
   intro t ht i
-  have ht1 : t.1 ≤ 1 := ht.le.trans (pow_le_one₀ (by norm_num) (by norm_num))
-  obtain ⟨k, _, hklo, hkhi⟩ := brownianChamberEntrance_dyadic_cover t.1 t.2 ht1
+  have ht1 : t.val ≤ 1 := ht.le.trans (pow_le_one₀ (by norm_num) (by norm_num))
+  obtain ⟨k, _, hklo, hkhi⟩ := brownianChamberEntrance_dyadic_cover t.val t.property ht1
   -- A time below the chosen cutoff lies beyond all exceptional windows.
   have hNk : N < k := by
     by_contra h
@@ -312,19 +313,19 @@ theorem brownianChamberEntranceContinuousLaw_zero_limit {n : ℕ}
     exact (not_le_of_gt hNk) (hN hmem)
   -- Evaluate the literal window at the translated time and use its sup norm.
   let a := (r ^ k) ^ 2
-  have hta : a ≤ t.1 := by simpa only [a, hrpow] using hklo
-  have htb : t.1 ≤ a + a := by simpa only [a, hrpow] using hkhi
+  have hta : a ≤ t.val := by simpa only [a, hrpow] using hklo
+  have htb : t.val ≤ a + a := by simpa only [a, hrpow] using hkhi
   let u : Set.Icc (0 : ℝ) (((a * 1 : ℝ≥0) : ℝ)) :=
-    ⟨(t.1 : ℝ) - a, sub_nonneg.mpr (by exact_mod_cast hta), by
+    ⟨(t.val : ℝ) - a, sub_nonneg.mpr (by exact_mod_cast hta), by
       simp only [mul_one]
-      have htbR : (t.1 : ℝ) ≤ (a : ℝ) + a := by exact_mod_cast htb
+      have htbR : (t.val : ℝ) ≤ (a : ℝ) + a := by exact_mod_cast htb
       linarith only [htbR]⟩
   have heval : brownianChamberEntranceGlobalRestrict a (a * 1)
       (pow_pos (pow_pos hr k) 2) X i u = X i t := by
     change X i _ = X i t
     congr 1
     apply Subtype.ext
-    apply Subtype.ext
+    apply NNReal.eq
     exact add_sub_cancel _ _
   have hbound := (ContinuousMap.norm_coe_le_norm
     (brownianChamberEntranceGlobalRestrict a (a * 1)
@@ -336,7 +337,7 @@ theorem brownianChamberEntranceContinuousLaw_zero_limit {n : ℕ}
 
 private theorem brownianChamberEntrance_extend_zero {n : ℕ} (X : Fin n → C({t : ℝ≥0 // 0 < t}, ℝ))
     (hX : ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ≥0, 0 < δ ∧
-      ∀ t : {t : ℝ≥0 // 0 < t}, t.1 < δ → ∀ i, ‖X i t‖ < ε) :
+      ∀ t : {t : ℝ≥0 // 0 < t}, t.val < δ → ∀ i, ‖X i t‖ < ε) :
     ∃ Y : Fin n → C(ℝ≥0, ℝ), (∀ i, Y i 0 = 0) ∧
       brownianChamberEntrancePositiveRestrict Y = X := by
   classical
@@ -346,10 +347,10 @@ private theorem brownianChamberEntrance_extend_zero {n : ℕ} (X : Fin n → C({
     -- Away from zero the extension is the original continuous row.
     have hpos : ContinuousOn (f i) (Set.Ioi 0) := by
       apply continuousOn_iff_continuous_domRestrict.mpr
-      change Continuous (fun t : {t : ℝ≥0 // 0 < t} => f i t.1)
-      have heq : (fun t : {t : ℝ≥0 // 0 < t} => f i t.1) = X i := by
+      change Continuous (fun t : {t : ℝ≥0 // 0 < t} => f i t.val)
+      have heq : (fun t : {t : ℝ≥0 // 0 < t} => f i t.val) = X i := by
         funext t
-        exact dite_eq_left t.2
+        exact dite_eq_left t.property
       rw [heq]
       exact (X i).continuous
     apply continuous_iff_continuousAt.mpr
@@ -367,7 +368,7 @@ private theorem brownianChamberEntrance_extend_zero {n : ℕ} (X : Fin n → C({
       have hf0 : f i 0 = 0 := dite_eq_right (lt_irrefl 0)
       have huδ : u < δ := by
         exact_mod_cast (show (u : ℝ) < δ from by
-          simpa [NNReal.dist_eq, abs_of_nonneg u.2] using hu)
+          simpa [NNReal.dist_eq, abs_of_nonneg u.val_nonneg] using hu)
       by_cases hu0 : 0 < u
       · simpa only [hf0, f, dite_eq_left hu0, dist_zero_right, Real.norm_eq_abs]
           using hbound ⟨u, hu0⟩ huδ i
@@ -379,7 +380,7 @@ private theorem brownianChamberEntrance_extend_zero {n : ℕ} (X : Fin n → C({
   · funext i
     apply ContinuousMap.ext
     intro t
-    exact dite_eq_left t.2
+    exact dite_eq_left t.property
 
 /-- Extend the actual positive-time entrance law with value zero, using
 `brownianChamberEntranceContinuousLaw_zero_limit` (DOV SS:brownian). -/
@@ -403,10 +404,10 @@ theorem exists_brownianChamberEntranceZeroPathLift {n : ℕ}
     apply ae_iff.mpr
     simpa only [S, μ, Set.mem_compl_iff, not_not, Set.ofPred_mem_eq] using hBnull
   have hSX (X : S) : ∃ Y : Fin n → C(ℝ≥0, ℝ),
-      (∀ i, Y i 0 = 0) ∧ brownianChamberEntrancePositiveRestrict Y = X.1 := by
+      (∀ i, Y i 0 = 0) ∧ brownianChamberEntrancePositiveRestrict Y = X.val := by
     apply brownianChamberEntrance_extend_zero
     by_contra h
-    exact X.2 (hBsub h)
+    exact X.property (hBsub h)
   choose E hE0 hER using hSX
   -- Coordinate evaluations make the extension on this Borel subset measurable.
   have hEm : Measurable E := by
@@ -415,7 +416,7 @@ theorem exists_brownianChamberEntranceZeroPathLift {n : ℕ}
     apply ContinuousMap.measurable_iff_eval.mpr
     intro t
     by_cases ht : 0 < t
-    · have heval : (fun X => E X i t) = (fun X : S => X.1 i ⟨t, ht⟩) := by
+    · have heval : (fun X => E X i t) = (fun X : S => X.val i ⟨t, ht⟩) := by
         funext X
         exact congrArg (fun Y => Y i ⟨t, ht⟩) (hER X)
       rw [heval]
@@ -488,14 +489,14 @@ theorem brownianChamberEntranceZeroPathLaw_unique {n : ℕ} (P Q : ProbabilityMe
     apply eq_of_finset_eval_map_eq_on_dense _ _ (Set.Ioi (0 : ℝ≥0)) hd
     intro F
     let e := fun X : Fin n → C({t : ℝ≥0 // 0 < t}, ℝ) =>
-      fun u : F => fun i => X i u.1
+      fun u : F => fun i => X i u.val
     have he : Measurable e := Measurable.of_eval fun u => Measurable.of_eval fun i =>
       (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)
     have hl := congrArg (Measure.map e) h
     rw [Measure.map_map he (measurable_brownianChamberEntrancePositiveRestrict n),
       Measure.map_map he (measurable_brownianChamberEntrancePositiveRestrict n)] at hl
-    have heval : Measurable (fun f : C(ℝ≥0, Fin n → ℝ) => fun u : F => f u.1.1) :=
-      Measurable.of_eval fun u => ContinuousMap.measurable_eval u.1.1
+    have heval : Measurable (fun f : C(ℝ≥0, Fin n → ℝ) => fun u : F => f u.val.val) :=
+      Measurable.of_eval fun u => ContinuousMap.measurable_eval u.val.val
     rw [Measure.map_map heval hp, Measure.map_map heval hp]
     exact hl
   -- Transposition has a measurable left inverse, recovering the original measures.

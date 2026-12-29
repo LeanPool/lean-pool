@@ -27,8 +27,8 @@ namespace PathLaws
 /-- Clamp a compact path at the smaller of the cut and terminal times. -/
 def brownianChamberPathFreezeAt {n : ℕ} (s r : ℝ≥0)
     (X : Fin n → C(Set.Icc (0 : ℝ) s, ℝ)) : Fin n → C(Set.Icc (0 : ℝ) s, ℝ) :=
-  fun i => (X i).comp ⟨fun t => ⟨max t.1 (↑(min r s) : ℝ),
-    t.2.1.trans (le_max_left _ _), max_le t.2.2 (by exact_mod_cast min_le_right r s)⟩,
+  fun i => (X i).comp ⟨fun t => ⟨max t.val (↑(min r s) : ℝ),
+    t.property.1.trans (le_max_left _ _), max_le t.property.2 (by exact_mod_cast min_le_right r s)⟩,
     (continuous_subtypeVal.max continuous_const).subtype_mk _⟩
 
 private theorem measurable_freezeAt {n : ℕ} (s r : ℝ≥0) :
@@ -39,8 +39,8 @@ private theorem measurable_freezeAt {n : ℕ} (s r : ℝ≥0) :
   apply ContinuousMap.measurable_iff_eval.mpr
   intro t
   change Measurable (fun X : Fin n → C(Set.Icc (0 : ℝ) s, ℝ) => X i
-    ⟨max t.1 (↑(min r s) : ℝ), t.2.1.trans (le_max_left _ _),
-      max_le t.2.2 (by exact_mod_cast min_le_right r s)⟩)
+    ⟨max t.val (↑(min r s) : ℝ), t.property.1.trans (le_max_left _ _),
+      max_le t.property.2 (by exact_mod_cast min_le_right r s)⟩)
   exact (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)
 
 /-- Freeze the beginning of a compact path at the cut time, as in the
@@ -59,10 +59,11 @@ theorem measurable_brownianChamberPathFreeze {n : ℕ} (a q : ℝ≥0) :
 def brownianChamberPathExtendSuffix {n : ℕ} (a q : ℝ≥0)
     (X : Fin n → C(Set.Icc (0 : ℝ) q, ℝ)) :
     Fin n → C(Set.Icc (0 : ℝ) (↑(a + q) : ℝ), ℝ) :=
-  fun i => (X i).comp ⟨fun t => ⟨max t.1 (a : ℝ) - a,
+  fun i => (X i).comp ⟨fun t => ⟨max t.val (a : ℝ) - a,
     sub_nonneg.mpr (le_max_right _ _), by
-      have h : max t.1 (a : ℝ) ≤ (a : ℝ) + q :=
-        max_le (by simpa only [NNReal.coe_add] using t.2.2) (by exact le_add_of_nonneg_right q.2)
+      have h : max t.val (a : ℝ) ≤ (a : ℝ) + q :=
+        max_le (by simpa only [NNReal.coe_add] using t.property.2)
+            (by exact le_add_of_nonneg_right q.val_nonneg)
       linarith⟩,
     ((continuous_subtypeVal.max continuous_const).sub continuous_const).subtype_mk _⟩
 /-- The frozen compact path is determined by its relative-clock suffix, by
@@ -78,7 +79,7 @@ theorem brownianChamberPathExtendSuffix_suffix {n : ℕ} (a q : ℝ≥0)
       (le_self_add : a ≤ a + q)]
   congr 1
   apply Subtype.ext
-  change (a : ℝ) + (max t.1 (a : ℝ) - a) = max t.1 (a : ℝ)
+  change (a : ℝ) + (max t.val (a : ℝ) - a) = max t.val (a : ℝ)
   ring
 /-- Suffix extension is measurable by `ContinuousMap.measurable_iff_eval`. -/
 theorem measurable_brownianChamberPathExtendSuffix {n : ℕ} (a q : ℝ≥0) :
@@ -89,9 +90,10 @@ theorem measurable_brownianChamberPathExtendSuffix {n : ℕ} (a q : ℝ≥0) :
   apply ContinuousMap.measurable_iff_eval.mpr
   intro t
   change Measurable (fun X : Fin n → C(Set.Icc (0 : ℝ) q, ℝ) =>
-    X i ⟨max t.1 (a : ℝ) - a, sub_nonneg.mpr (le_max_right _ _), by
-      have h : max t.1 (a : ℝ) ≤ (a : ℝ) + q :=
-        max_le (by simpa only [NNReal.coe_add] using t.2.2) (by exact le_add_of_nonneg_right q.2)
+    X i ⟨max t.val (a : ℝ) - a, sub_nonneg.mpr (le_max_right _ _), by
+      have h : max t.val (a : ℝ) ≤ (a : ℝ) + q :=
+        max_le (by simpa only [NNReal.coe_add] using t.property.2)
+            (by exact le_add_of_nonneg_right q.val_nonneg)
       linarith⟩)
   exact (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)
 /-- Freezing a compact path changes it by at most twice the supremum norm
@@ -107,8 +109,8 @@ theorem brownianChamberPathFreeze_dist_le {n : ℕ} (a q : ℝ≥0)
   apply (ContinuousMap.norm_le _ (by positivity)).2
   intro t
   by_cases ht : (t : ℝ) ≤ a
-  · let u : Set.Icc (0 : ℝ) a := ⟨t, t.2.1, ht⟩
-    let v : Set.Icc (0 : ℝ) a := ⟨a, a.2, le_rfl⟩
+  · let u : Set.Icc (0 : ℝ) a := ⟨t, t.property.1, ht⟩
+    let v : Set.Icc (0 : ℝ) a := ⟨a, a.val_nonneg, le_rfl⟩
     let Y := brownianChamberPathRestrict a q X
     have hu : ‖X i t‖ ≤ ‖Y‖ :=
       (ContinuousMap.norm_coe_le_norm (Y i) u).trans (norm_le_pi_norm Y i)
@@ -147,12 +149,12 @@ theorem tendsto_brownianChamberDoobPathLaw_spaced_freeze {n : ℕ}
     (hf : Measurable f) (hbound : ∀ X, ‖f X‖ ≤ 1) :
     (∀ ε : {ε : ℝ // 0 < ε}, Integrable (fun X => f (brownianChamberPathFreeze a q X))
       (brownianChamberDoobPathLaw (a + q)
-        ⟨fun i : Fin n => ε.1 * (i : ℝ), strictMono_spaced_start ε.2⟩)) ∧
+        ⟨fun i : Fin n => ε.val * (i : ℝ), strictMono_spaced_start ε.property⟩)) ∧
     Integrable (fun Y => f (brownianChamberPathExtendSuffix a q Y))
       (brownianChamberEntranceWindow n a q) ∧
     Filter.Tendsto (fun ε : {ε : ℝ // 0 < ε} =>
       (∫ X, f (brownianChamberPathFreeze a q X) ∂(brownianChamberDoobPathLaw (a + q)
-        ⟨fun i : Fin n => ε.1 * (i : ℝ), strictMono_spaced_start ε.2⟩)) -
+        ⟨fun i : Fin n => ε.val * (i : ℝ), strictMono_spaced_start ε.property⟩)) -
       (∫ Y, f (brownianChamberPathExtendSuffix a q Y) ∂brownianChamberEntranceWindow n a q))
       (Filter.comap Subtype.val (nhdsWithin 0 (Set.Ioi 0))) (nhds 0) := by
   -- Apply the fixed positive-window result to the test pulled back by extension.
@@ -160,7 +162,7 @@ theorem tendsto_brownianChamberDoobPathLaw_spaced_freeze {n : ℕ}
   have hg : Measurable g := hf.comp (measurable_brownianChamberPathExtendSuffix a q)
   refine ⟨?_, ?_, ?_⟩
   · intro ε
-    let x : BrownianChamber n := ⟨fun i => ε.1 * (i : ℝ), strictMono_spaced_start ε.2⟩
+    let x : BrownianChamber n := ⟨fun i => ε.val * (i : ℝ), strictMono_spaced_start ε.property⟩
     let : IsProbabilityMeasure (brownianChamberDoobPathLaw (a + q) x) :=
       ⟨brownianChamberDoobPathLaw_mass (a + q) x⟩
     exact Integrable.of_bound (hf.comp (measurable_brownianChamberPathFreeze a
@@ -316,8 +318,8 @@ private theorem tendsto_freezeAt_global {n : ℕ} (s : ℝ≥0) (X : Fin n → C
     have h := hball (show dist u 0 < b from by
       change dist (u : ℝ) 0 < b
       change dist (r : ℝ) 0 < b at hr
-      rw [Real.dist_eq, sub_zero, abs_of_nonneg (show (0 : ℝ) ≤ r from r.2)] at hr
-      rw [Real.dist_eq, sub_zero, abs_of_nonneg (show (0 : ℝ) ≤ u from u.2)]
+      rw [Real.dist_eq, sub_zero, abs_of_nonneg (show (0 : ℝ) ≤ r from r.val_nonneg)] at hr
+      rw [Real.dist_eq, sub_zero, abs_of_nonneg (show (0 : ℝ) ≤ u from u.val_nonneg)]
       exact (show (u : ℝ) ≤ r from hu).trans_lt hr)
     rwa [hX i, dist_zero_right] at h
   filter_upwards [eventually_all.2 hrow] with r hr
@@ -328,7 +330,7 @@ private theorem tendsto_freezeAt_global {n : ℕ} (s : ℝ≥0) (X : Fin n → C
   intro i
   apply (ContinuousMap.norm_le _ (by positivity)).2
   intro t
-  let u : ℝ≥0 := ⟨t.1, t.2.1⟩
+  let u : ℝ≥0 := ⟨t.val, t.property.1⟩
   let v := min r s
   change ‖X i (max u v) - X i u‖ ≤ _
   by_cases ht : u ≤ v
@@ -376,7 +378,7 @@ theorem tendsto_spaced_doob_test {n : ℕ} (s : ℝ≥0) (hs : 0 < s)
     (f : (Fin n → C(Set.Icc (0 : ℝ) s, ℝ)) → ℝ)
     (L : ℝ≥0) (hf : LipschitzWith L f) (hb : ∀ X, ‖f X‖ ≤ 1) :
     let μ := fun ε : {ε : ℝ // 0 < ε} => brownianChamberDoobPathLaw s
-      ⟨fun i : Fin n => ε.1 * (i : ℝ), strictMono_spaced_start ε.2⟩
+      ⟨fun i : Fin n => ε.val * (i : ℝ), strictMono_spaced_start ε.property⟩
     let g := fun X => f (brownianChamberGlobalRestrict s X)
     (∀ ε, Integrable f (μ ε)) ∧ Integrable g P.toMeasure ∧
     Tendsto (fun ε => ∫ X, f X ∂μ ε) (comap Subtype.val (𝓝[>] (0 : ℝ)))
@@ -431,7 +433,7 @@ theorem tendsto_spaced_doob_test {n : ℕ} (s : ℝ≥0) (hs : 0 < s)
   rw [he] at hw
   have hwin := Metric.tendsto_nhds.1 hw (η / 3) (by positivity)
   have hspacing : ∀ᶠ ε : {ε : ℝ // 0 < ε} in comap Subtype.val (𝓝[>] (0 : ℝ)),
-      (⟨ε.1, ε.2.le⟩ : ℝ≥0) ≤ NNReal.sqrt a := by
+      (⟨ε.val, ε.property.le⟩ : ℝ≥0) ≤ NNReal.sqrt a := by
     have hv : Tendsto (Subtype.val : {ε : ℝ // 0 < ε} → ℝ)
         (comap Subtype.val (𝓝[>] (0 : ℝ))) (𝓝 0) :=
       tendsto_comap.mono_right nhdsWithin_le_nhds
@@ -439,7 +441,7 @@ theorem tendsto_spaced_doob_test {n : ℕ} (s : ℝ≥0) (hs : 0 < s)
     exact hv.eventually (Iic_mem_nhds hp)
   filter_upwards [hwin, hspacing] with ε hwin hε
   let μ := brownianChamberDoobPathLaw (a + q)
-    (⟨fun i : Fin n => ε.1 * (i : ℝ), strictMono_spaced_start ε.2⟩ : BrownianChamber n)
+    (⟨fun i : Fin n => ε.val * (i : ℝ), strictMono_spaced_start ε.property⟩ : BrownianChamber n)
   let : IsProbabilityMeasure μ := ⟨brownianChamberDoobPathLaw_mass _ _⟩
   let F := fun X => f (brownianChamberPathFreeze a q X)
   have hi : Integrable f μ :=
@@ -447,7 +449,7 @@ theorem tendsto_spaced_doob_test {n : ℕ} (s : ℝ≥0) (hs : 0 < s)
   have hF : Integrable F μ := Integrable.of_bound
     (hf.continuous.measurable.comp (measurable_brownianChamberPathFreeze a q)).aestronglyMeasurable
     1 (Eventually.of_forall fun X => hb _)
-  obtain ⟨hd, hdmean⟩ := hC a q ⟨ε.1, ε.2.le⟩ ha ε.2 hε
+  obtain ⟨hd, hdmean⟩ := hC a q ⟨ε.val, ε.property.le⟩ ha ε.property hε
   -- The compact metric Lipschitz bound and prefix consistency control the spaced error.
   have herr : dist (∫ X, f X ∂μ) (∫ X, F X ∂μ) < η / 3 := by
     rw [dist_eq_norm, ← integral_sub hi hF]
@@ -459,7 +461,7 @@ theorem tendsto_spaced_doob_test {n : ℕ} (s : ℝ≥0) (hs : 0 < s)
             simpa only [dist_eq_norm, F] using hf.dist_le_mul X (brownianChamberPathFreeze a q X))
       _ ≤ (L : ℝ) * (2 * C) * Real.sqrt (a : ℝ) := by
         rw [integral_const_mul, mul_assoc]
-        exact mul_le_mul_of_nonneg_left hdmean L.2
+        exact mul_le_mul_of_nonneg_left hdmean L.val_nonneg
       _ < η / 3 := hbound
   rw [dist_zero_right] at hwin
   have hmid : dist (∫ X, F X ∂μ) (∫ X, f (brownianChamberPathFreezeAt (a + q) a
@@ -498,21 +500,21 @@ through inverse spacing converges to the coalesced entrance restriction
 (DOV SS:brownian), on the eventual positive-survival domain. -/
 theorem tendsto_spaced_conditioned_prefix {n : ℕ} (s : ℝ≥0) :
     let E := {ε : {ε : ℝ // 0 < ε} //
-      s < (⟨ε.1, ε.2.le⟩ : ℝ≥0)⁻¹ ∧
-      0 < brownianChamberKernel n (⟨ε.1, ε.2.le⟩ : ℝ≥0)⁻¹
-        (fun i : Fin n => ε.1 * (i : ℝ)) Set.univ}
-    let x := fun ε : E => (⟨fun i : Fin n => ε.1.1 * (i : ℝ),
-      strictMono_spaced_start ε.1.2⟩ : BrownianChamber n)
-    let T : E → ℝ≥0 := fun ε => (⟨ε.1.1, ε.1.2.le⟩ : ℝ≥0)⁻¹
+      s < (⟨ε.val, ε.property.le⟩ : ℝ≥0)⁻¹ ∧
+      0 < brownianChamberKernel n (⟨ε.val, ε.property.le⟩ : ℝ≥0)⁻¹
+        (fun i : Fin n => ε.val * (i : ℝ)) Set.univ}
+    let x := fun ε : E => (⟨fun i : Fin n => ε.val.val * (i : ℝ),
+      strictMono_spaced_start ε.val.property⟩ : BrownianChamber n)
+    let T : E → ℝ≥0 := fun ε => (⟨ε.val.val, ε.val.property.le⟩ : ℝ≥0)⁻¹
     let P : E → ProbabilityMeasure (Fin n → C(Set.Icc (0 : ℝ) s, ℝ)) := fun ε =>
-      ⟨(brownianChamberKernel n (s + (T ε - s)) (x ε).1 Set.univ)⁻¹ •
-        (((brownianChamberPathsKernel n (s + (T ε - s)) (x ε).1).restrict
+      ⟨(brownianChamberKernel n (s + (T ε - s)) (x ε).val Set.univ)⁻¹ •
+        (((brownianChamberPathsKernel n (s + (T ε - s)) (x ε).val).restrict
           (brownianChamberSurvival (s + (T ε - s)))).map
             (brownianChamberPathRestrict s (T ε - s))),
-        ⟨(brownianChamber_conditioned_prefix_density s (T ε - s) (x ε).1 (by
+        ⟨(brownianChamber_conditioned_prefix_density s (T ε - s) (x ε).val (by
           have ht : s + (T ε - s) = T ε := by
-            rw [add_comm]; exact tsub_add_cancel_of_le ε.2.1.le
-          rw [ht]; exact ε.2.2)).1⟩⟩
+            rw [add_comm]; exact tsub_add_cancel_of_le ε.property.1.le
+          rw [ht]; exact ε.property.2)).1⟩⟩
     (∀ᶠ ε : {ε : ℝ // 0 < ε} in comap Subtype.val (𝓝[>] (0 : ℝ)),
       ε ∈ Set.range (Subtype.val : E → {ε : ℝ // 0 < ε})) ∧
     ∃ R : ProbabilityMeasure (Fin n → C(ℝ≥0, ℝ)),
@@ -536,13 +538,13 @@ theorem tendsto_spaced_conditioned_prefix {n : ℕ} (s : ℝ≥0) :
     subst s
     let k := fun (r : ℝ) (i : Fin n) => ContinuousMap.const (Set.Icc (0 : ℝ) (0 : ℝ≥0)) (r * (i :
       ℝ))
-    have hp (ε : E) : P ε = diracProba (k ε.1.1) := by
-      have hm : 0 < brownianChamberKernel n (0 + (T ε - 0)) (x ε).1 Set.univ := by
-        simpa only [zero_add, tsub_zero] using ε.2.2
+    have hp (ε : E) : P ε = diracProba (k ε.val.val) := by
+      have hm : 0 < brownianChamberKernel n (0 + (T ε - 0)) (x ε).val Set.univ := by
+        simpa only [zero_add, tsub_zero] using ε.property.2
       have hd := brownianChamber_conditioned_prefix_doob_density 0 (T ε - 0) (x ε) hm
       rw [brownianChamberDoobPathLaw_zero, dirac_withDensity] at hd
       apply ProbabilityMeasure.toMeasure_injective
-      change (P ε : Measure _) = Measure.dirac (k ε.1.1)
+      change (P ε : Measure _) = Measure.dirac (k ε.val.val)
       change (P ε).toMeasure = _ at hd
       have hc := congrArg (fun μ : Measure (Fin n → C(Set.Icc (0 : ℝ) (0 : ℝ≥0), ℝ)) => μ Set.univ)
         hd
@@ -556,11 +558,11 @@ theorem tendsto_spaced_conditioned_prefix {n : ℕ} (s : ℝ≥0) :
         Measure.map_const, measure_univ, one_smul]
       filter_upwards [hR] with X hX
       ext i t
-      have ht : (t : ℝ) = 0 := le_antisymm t.2.2 t.2.1
-      change X i ⟨t.1, t.2.1⟩ = 0 * (i : ℝ)
-      rw [show (⟨t.1, t.2.1⟩ : ℝ≥0) = 0 from NNReal.eq ht, zero_mul]
+      have ht : (t : ℝ) = 0 := le_antisymm t.property.2 t.property.1
+      change X i ⟨t.val, t.property.1⟩ = 0 * (i : ℝ)
+      rw [show (⟨t.val, t.property.1⟩ : ℝ≥0) = 0 from NNReal.eq ht, zero_mul]
       exact hX i
-    rw [hr, show P = fun ε => diracProba (k ε.1.1) from funext hp]
+    rw [hr, show P = fun ε => diracProba (k ε.val.val) from funext hp]
     have hk : Continuous k := continuous_pi fun i => ContinuousMap.continuous_const'.comp (by
       fun_prop)
     exact (continuous_diracProba.comp hk).continuousAt.tendsto.comp

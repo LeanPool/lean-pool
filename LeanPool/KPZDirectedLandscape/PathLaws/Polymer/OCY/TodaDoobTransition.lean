@@ -41,12 +41,12 @@ private theorem measurable_killing_integral (N : ℕ) (t : ℝ≥0) :
           (p.1 i.castSucc + p.2 i.castSucc s.toNNReal))) := by
   -- Joint continuity on the finite time carrier gives measurable occupation integrals.
   have hc : Continuous (fun z : (TodaState N × InputPaths N) × Iic t =>
-      ∑ i : Fin N, Real.exp ((z.1.1 i.succ + z.1.2 i.succ z.2.1) -
-        (z.1.1 i.castSucc + z.1.2 i.castSucc z.2.1))) := by
+      ∑ i : Fin N, Real.exp ((z.1.1 i.succ + z.1.2 i.succ z.2.val) -
+        (z.1.1 i.castSucc + z.1.2 i.castSucc z.2.val))) := by
     apply continuous_finsetSum
     intro i _
     have he (j : Fin (N + 1)) : Continuous (fun z :
-        (TodaState N × InputPaths N) × Iic t => z.1.1 j + z.1.2 j z.2.1) :=
+        (TodaState N × InputPaths N) × Iic t => z.1.1 j + z.1.2 j z.2.val) :=
       ((continuous_apply j).comp continuous_fst.fst).add
         (continuous_eval.comp (((continuous_apply j).comp continuous_fst.snd).prodMk
           continuous_snd.subtypeVal))
@@ -77,8 +77,8 @@ theorem exists_smooth_whittaker_doob_transition (N : ℕ) :
         (∀ (x : TodaState N) (t : ℝ≥0),
           (∀ w : InputPaths N,
             Integrable (fun u : Iic t => ∑ i : Fin N,
-              Real.exp ((x i.succ + w i.succ u.1) -
-                (x i.castSucc + w i.castSucc u.1))) (occupationTimeMeasure t) ∧
+              Real.exp ((x i.succ + w i.succ u.val) -
+                (x i.castSucc + w i.castSucc u.val))) (occupationTimeMeasure t) ∧
             IntervalIntegrable (fun s : ℝ => ∑ i : Fin N,
               Real.exp ((x i.succ + w i.succ s.toNNReal) -
                 (x i.castSucc + w i.castSucc s.toNNReal))) volume 0 (t : ℝ)) ∧

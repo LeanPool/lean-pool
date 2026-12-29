@@ -115,12 +115,12 @@ theorem brownian_limit_one_point_eventually
       atTop (fun g : C(X, ℝ) => fun j => g (z j)) (fun _ => μ.completion) P.toMeasure)
     (z : ℕ → X) :
     ∀ᵐ g ∂P.toMeasure, ∀ᶠ n : ℕ in atTop,
-      |g (z n) + ((z n).1 1 - (z n).1 0) ^ 2 / ((z n).1 3 - (z n).1 2)| ≤
-        3 * ((n : ℝ) + 1) * ((z n).1 3 - (z n).1 2) ^ ((1 : ℝ) / 3) := by
+      |g (z n) + ((z n).val 1 - (z n).val 0) ^ 2 / ((z n).val 3 - (z n).val 2)| ≤
+        3 * ((n : ℝ) + 1) * ((z n).val 3 - (z n).val 2) ^ ((1 : ℝ) / 3) := by
   obtain ⟨K, c, hK, hc, htail⟩ := brownian_continuum_limit_one_point_abs_tail
   let E (n : ℕ) : Set C(X, ℝ) := {g |
-    3 * ((n : ℝ) + 1) * ((z n).1 3 - (z n).1 2) ^ ((1 : ℝ) / 3) <
-      |g (z n) + ((z n).1 1 - (z n).1 0) ^ 2 / ((z n).1 3 - (z n).1 2)|}
+    3 * ((n : ℝ) + 1) * ((z n).val 3 - (z n).val 2) ^ ((1 : ℝ) / 3) <
+      |g (z n) + ((z n).val 1 - (z n).val 0) ^ 2 / ((z n).val 3 - (z n).val 2)|}
   -- Replace the exponent (n+1)^(3/2) by n+1 to obtain a geometric bound.
   have ht (n : ℕ) : P.toMeasure (E n) ≤ ENNReal.ofReal (K * Real.exp (-c * (n : ℝ))) := by
     rw [← ofReal_measureReal (measure_ne_top P.toMeasure (E n))]

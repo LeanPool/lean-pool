@@ -56,7 +56,7 @@ theorem isClosed_nearMaxOn (a b e : ℝ) : IsClosed (nearMaxOn a b e) := by
     · rintro ⟨x, hx, h⟩
       exact ⟨(p, ⟨x, hx⟩), h, rfl⟩
     · rintro ⟨⟨_, x⟩, h, rfl⟩
-      exact ⟨x, x.2, h⟩
+      exact ⟨x, x.property, h⟩
   rw [e1]
   exact isClosedMap_fst_of_compactSpace S hS
 
@@ -180,7 +180,7 @@ theorem branchCell_subset_window {B₁ B₂ h₁ h₂ f₁ f₂ : C(ℝ, ℝ)} {
   have les {q x : ℝ} (hq : q ≤ x) : g q ≤ s x := le_ciSup (hb x) ⟨q, hq⟩
   have sle {x B : ℝ} (h : ∀ q ≤ x, g q ≤ B) : s x ≤ B :=
     haveI : Nonempty (Iic x) := ⟨⟨x, le_rfl⟩⟩
-    ciSup_le fun q => h q q.2
+    ciSup_le fun q => h q q.property
   have gnear {q : ℝ} (hq : q ∈ Icc (z - ℓ) z) : g q ≤ g z + 2 * e := by
     have a1 := (abs_le.1 (osc o₂ hq)).2
     have a2 := (abs_le.1 (osc o₁ hq)).1

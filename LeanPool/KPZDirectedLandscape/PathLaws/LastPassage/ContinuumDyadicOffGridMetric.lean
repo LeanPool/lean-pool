@@ -198,7 +198,7 @@ theorem compact_maximizing_seam_bound
       g ⟨![x, y, t, s], htr.trans hrs⟩ =
         g ⟨![x, z, t, r], htr⟩ + g ⟨![z, y, r, s], hrs⟩ → |z| ≤ B := by
   -- Compactness bounds each parent coordinate and bounds its value below.
-  have hc (i : Fin 4) : Continuous (fun p : X => |p.1 i|) :=
+  have hc (i : Fin 4) : Continuous (fun p : X => |p.val i|) :=
     ((continuous_apply i).comp continuous_subtypeVal).abs
   choose C hC using fun i : Fin 4 => hK.bddAbove_image (hc i).continuousOn
   obtain ⟨L, hL⟩ := hK.bddBelow_image g.continuous.continuousOn

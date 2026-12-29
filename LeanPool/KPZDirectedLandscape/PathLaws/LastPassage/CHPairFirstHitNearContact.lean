@@ -121,7 +121,7 @@ private theorem scalar_near_contact_first_hit (T : ℝ≥0) (hT : (0 : ℝ) < T)
       · intro u
         exact hp _
       · let u : Set.Icc (0 : ℝ) (T : ℝ) := ⟨T - t, by
-          constructor <;> linarith [t.2.1, t.2.2]⟩
+          constructor <;> linarith [t.property.1, t.property.2]⟩
         refine ⟨u, ?_, ?_⟩
         · dsimp [u]; rw [hA]; push Not at htA; rw [hA] at htA; linarith
         · simpa [R, reverseIntervalPath, u] using ht
@@ -162,7 +162,7 @@ theorem ch_central_pair_near_contact_first_hit (T : ℝ≥0) (hT : (0 : ℝ) < T
     simp only [E, Set.mem_ofPred_eq]
     constructor
     · rintro ⟨hp, t, ht⟩
-      exact ⟨hp, t, t.2.2, ht⟩
+      exact ⟨hp, t, t.property.2, ht⟩
     · rintro ⟨hp, t, _, ht⟩
       exact ⟨hp, t, ht⟩
   -- Positive scaling preserves strict order and the contact threshold.

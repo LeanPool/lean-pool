@@ -64,14 +64,14 @@ example {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 example {ι : Type*} [Fintype ι] (D : SmoothFeynmanKacData ι)
     (q : ℝ≥0) (x : EuclideanSpace ℝ ι) (w : ι → C(ℝ≥0, ℝ)) :
     feynmanKacWeight D q x w =
-      Real.exp ((∫ u : Iic q, D.potential (x + brownianVectorEval u.1 w)
+      Real.exp ((∫ u : Iic q, D.potential (x + brownianVectorEval u.val w)
         ∂occupationTimeMeasure q) + D.terminalLog (x + brownianVectorEval q w)) := rfl
 
 example {ι : Type*} [Fintype ι] (μ : Measure (ι → C(ℝ≥0, ℝ)))
     (D : SmoothFeynmanKacData ι) (q : ℝ≥0) (x : EuclideanSpace ℝ ι) :
     feynmanKac μ D q x =
       ∫⁻ w, ENNReal.ofReal
-        (Real.exp ((∫ u : Iic q, D.potential (x + brownianVectorEval u.1 w)
+        (Real.exp ((∫ u : Iic q, D.potential (x + brownianVectorEval u.val w)
           ∂occupationTimeMeasure q) + D.terminalLog (x + brownianVectorEval q w))) ∂μ := rfl
 
 /-- The time integral in the literal weight exists on every continuous path,
@@ -79,13 +79,13 @@ including at a zero horizon. This is the pathwise integrability in [BI-4.5]. -/
 theorem feynmanKac_time_integrable_provider {ι : Type*} [Fintype ι]
     (D : SmoothFeynmanKacData ι) (q : ℝ≥0) (x : EuclideanSpace ℝ ι)
     (w : ι → C(ℝ≥0, ℝ)) :
-    Integrable (fun u : Iic q => D.potential (x + brownianVectorEval u.1 w))
+    Integrable (fun u : Iic q => D.potential (x + brownianVectorEval u.val w))
       (occupationTimeMeasure q) := by
   -- Continuous translated paths on the compact time carrier are integrable.
-  have hpath : Continuous (fun u : Iic q => brownianVectorEval u.1 w) :=
+  have hpath : Continuous (fun u : Iic q => brownianVectorEval u.val w) :=
     continuous_brownianVectorEval.comp (continuous_subtypeVal.prodMk continuous_const)
   have hm : AEStronglyMeasurable
-      (fun u : Iic q => D.potential (x + brownianVectorEval u.1 w))
+      (fun u : Iic q => D.potential (x + brownianVectorEval u.val w))
       (occupationTimeMeasure q) :=
     (D.potential.continuous.comp (continuous_const.add hpath)).aestronglyMeasurable
   exact (integrable_const (D.derivativeBound : ℝ)).mono' hm
@@ -127,11 +127,11 @@ private theorem measurable_feynmanKacWeight {ι : Type*} [Fintype ι]
     Measurable (feynmanKacWeight D q x) := by
   -- Joint continuity of path evaluations makes the running integral measurable.
   have he : Continuous (fun p : (ι → C(ℝ≥0, ℝ)) × Iic q =>
-      brownianVectorEval p.2.1 p.1) :=
+      brownianVectorEval p.2.val p.1) :=
     continuous_vector_eval.comp ((continuous_subtypeVal.comp continuous_snd).prodMk
       continuous_fst)
   have hi : StronglyMeasurable (fun w : ι → C(ℝ≥0, ℝ) =>
-      ∫ u : Iic q, D.potential (x + brownianVectorEval u.1 w) ∂occupationTimeMeasure q) :=
+      ∫ u : Iic q, D.potential (x + brownianVectorEval u.val w) ∂occupationTimeMeasure q) :=
     (D.potential.continuous.comp (continuous_const.add he)).stronglyMeasurable.integral_prod_right'
   have ht : Continuous (fun w : ι → C(ℝ≥0, ℝ) => brownianVectorEval q w) :=
     continuous_vector_eval.comp (continuous_const.prodMk continuous_id)
@@ -145,19 +145,19 @@ theorem brownian_coordinate_hasLaw {ι : Type*} [Fintype ι] [DecidableEq ι]
     {μ : Measure (ι → C(ℝ≥0, ℝ))}
     {ℱ : Filtration ℝ≥0 (inferInstance : MeasurableSpace (ι → C(ℝ≥0, ℝ)))}
     {T : ℝ≥0}
-    (hB : IsBrownianVectorOn ℱ 1 T (fun u w => brownianVectorEval u.1 w) μ)
+    (hB : IsBrownianVectorOn ℱ 1 T (fun u w => brownianVectorEval u.val w) μ)
     (q : ℝ≥0) (hq : q ≤ T) (i : ι) :
     HasLaw (fun w => w i q) (gaussianReal 0 q) μ := by
   -- The pinned initial vector turns the increment law into the endpoint law.
   have hv : HasLaw (brownianVectorEval q)
       (multivariateGaussian 0 ((q : ℝ) • (1 : Matrix ι ι ℝ))) μ := by
-    have h := hB.hasLaw_sub ⟨0, T.2⟩ ⟨q, hq⟩ (show (0 : ℝ≥0) ≤ q from zero_le)
+    have h := hB.hasLaw_sub ⟨0, T.val_nonneg⟩ ⟨q, hq⟩ (show (0 : ℝ≥0) ≤ q from zero_le)
     simp only [NNReal.coe_zero, sub_zero] at h
     apply h.congr
     filter_upwards [hB.zero] with w hw
     simp only [hw, sub_zero]
   have h := (measurePreserving_eval_multivariateGaussian
-    (Matrix.PosSemidef.one.smul q.2) (i := i)).hasLaw.comp hv
+    (Matrix.PosSemidef.one.smul q.val_nonneg) (i := i)).hasLaw.comp hv
   simp only [Function.comp_def, PiLp.zero_apply, Matrix.smul_apply,
     Matrix.one_apply_eq, smul_eq_mul, mul_one] at h
   convert! h using 1
@@ -171,7 +171,7 @@ namespace FeynmanKacRegularityInternal
 theorem feynmanKacWeight_log_bound {ι : Type*} [Fintype ι]
     (D : SmoothFeynmanKacData ι) (q : ℝ≥0) (x : EuclideanSpace ℝ ι)
     (w : ι → C(ℝ≥0, ℝ)) :
-    (∫ u : Iic q, D.potential (x + brownianVectorEval u.1 w)
+    (∫ u : Iic q, D.potential (x + brownianVectorEval u.val w)
       ∂occupationTimeMeasure q) + D.terminalLog (x + brownianVectorEval q w) ≤
       (∫ _u : Iic q, (D.derivativeBound : ℝ) ∂occupationTimeMeasure q) +
         D.growthIntercept + D.growthRate * ∑ i, |x i| +
@@ -185,7 +185,7 @@ theorem feynmanKacWeight_log_bound {ι : Type*} [Fintype ι]
       (∑ i, |x i|) + ∑ i, |w i q| := by
     rw [← Finset.sum_add_distrib]
     exact Finset.sum_le_sum fun i _ => abs_add_le (x i) (w i q)
-  have hmul := mul_le_mul_of_nonneg_left hs D.growthRate.2
+  have hmul := mul_le_mul_of_nonneg_left hs D.growthRate.val_nonneg
   rw [mul_add] at hmul
   calc
     _ ≤ (∫ _u : Iic q, (D.derivativeBound : ℝ) ∂occupationTimeMeasure q) +
@@ -202,7 +202,7 @@ private theorem integrable_feynmanKacWeight_rpow {ι : Type*} [Fintype ι] [Deci
     {μ : Measure (ι → C(ℝ≥0, ℝ))}
     {ℱ : Filtration ℝ≥0 (inferInstance : MeasurableSpace (ι → C(ℝ≥0, ℝ)))}
     {T : ℝ≥0} (D : SmoothFeynmanKacData ι)
-    (hB : IsBrownianVectorOn ℱ 1 T (fun u w => brownianVectorEval u.1 w) μ)
+    (hB : IsBrownianVectorOn ℱ 1 T (fun u w => brownianVectorEval u.val w) μ)
     (q : ℝ≥0) (hq : q ≤ T) (x : EuclideanSpace ℝ ι) (p : ℝ) (hp : 0 ≤ p) :
     Integrable (fun w => (feynmanKacWeight D q x w) ^ p) μ := by
   let := hB.probability
@@ -227,7 +227,7 @@ theorem feynmanKac_integrable_pos_provider {ι : Type*} [Fintype ι] [DecidableE
     (μ : Measure (ι → C(ℝ≥0, ℝ)))
     (ℱ : Filtration ℝ≥0 (inferInstance : MeasurableSpace (ι → C(ℝ≥0, ℝ))))
     (T : ℝ≥0) (D : SmoothFeynmanKacData ι)
-    (hB : IsBrownianVectorOn ℱ 1 T (fun u w => brownianVectorEval u.1 w) μ)
+    (hB : IsBrownianVectorOn ℱ 1 T (fun u w => brownianVectorEval u.val w) μ)
     (q : ℝ≥0) (hq : q ≤ T) (x : EuclideanSpace ℝ ι) :
     Integrable (feynmanKacWeight D q x) μ ∧
     (∀ p : ℝ, 0 < p → MemLp (feynmanKacWeight D q x) (ENNReal.ofReal p) μ) ∧
@@ -265,10 +265,10 @@ theorem feynmanKac_initial_value {ι : Type*} [Fintype ι] [DecidableEq ι]
     {μ : Measure (ι → C(ℝ≥0, ℝ))}
     {ℱ : Filtration ℝ≥0 (inferInstance : MeasurableSpace (ι → C(ℝ≥0, ℝ)))}
     {T : ℝ≥0} (D : SmoothFeynmanKacData ι)
-    (hB : IsBrownianVectorOn ℱ 1 T (fun u w => brownianVectorEval u.1 w) μ)
+    (hB : IsBrownianVectorOn ℱ 1 T (fun u w => brownianVectorEval u.val w) μ)
     (x : EuclideanSpace ℝ ι) : (feynmanKac μ D 0 x).toReal = Real.exp (D.terminalLog x) := by
   let := hB.probability
-  rw [(feynmanKac_integrable_pos_provider μ ℱ T D hB 0 T.2 x).2.2.2.2]
+  rw [(feynmanKac_integrable_pos_provider μ ℱ T D hB 0 T.val_nonneg x).2.2.2.2]
   calc
     _ = ∫ _w, Real.exp (D.terminalLog x) ∂μ := integral_congr_ae (by
       filter_upwards [hB.zero] with w hw
@@ -284,7 +284,7 @@ theorem one_le_feynmanKac_provider {ι : Type*} [Fintype ι] [DecidableEq ι]
     (μ : Measure (ι → C(ℝ≥0, ℝ)))
     (ℱ : Filtration ℝ≥0 (inferInstance : MeasurableSpace (ι → C(ℝ≥0, ℝ))))
     (T : ℝ≥0) (D : SmoothFeynmanKacData ι)
-    (hB : IsBrownianVectorOn ℱ 1 T (fun u w => brownianVectorEval u.1 w) μ)
+    (hB : IsBrownianVectorOn ℱ 1 T (fun u w => brownianVectorEval u.val w) μ)
     (hV : ∀ x, 0 ≤ D.potential x) (hG : ∀ x, 0 ≤ D.terminalLog x)
     (q : ℝ≥0) (hq : q ≤ T) (x : EuclideanSpace ℝ ι) :
     feynmanKac μ D q x ≠ ∞ ∧ 1 ≤ (feynmanKac μ D q x).toReal := by

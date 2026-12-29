@@ -38,7 +38,7 @@ private theorem continuous_segments (N : ℕ) (t : ℝ≥0) (x : TodaState N) :
   intro i
   apply ContinuousMap.continuous_of_continuous_uncurry
   change Continuous (fun p : InputPaths N × Icc (0 : ℝ) (t : ℝ) =>
-    x i + p.1 i ⟨p.2.1, p.2.2.1⟩)
+    x i + p.1 i ⟨p.2.val, p.2.property.1⟩)
   fun_prop
 
 private theorem continuous_bridge_sample (N : ℕ) (t : ℝ≥0)
@@ -99,7 +99,7 @@ private theorem free_joint_law (N : ℕ) (W : ProbabilityMeasure C(ℝ≥0, ℝ)
   simp only [BridgeOccupationAux.scaledPathLaw_one, one_mul] at hs
   have hseg (i : Fin (N + 1)) : Measurable (brownianSegment t (x i)) :=
     ContinuousMap.measurable_iff_eval.mpr fun u =>
-      measurable_const.add (ContinuousMap.measurable_eval (⟨u.1, u.2.1⟩ : ℝ≥0))
+      measurable_const.add (ContinuousMap.measurable_eval (⟨u.val, u.property.1⟩ : ℝ≥0))
   have hp : (brownianInputLaw N W).map
       (fun w i => brownianSegment t (x i) (w i)) =
       (Measure.pi fun i => (gaussianReal (x i) t).prod W.toMeasure).map a := by
@@ -266,7 +266,7 @@ private theorem killing_integral_segments (N : ℕ) (t : ℝ≥0)
   apply integral_congr_ae
   apply ae_of_all
   intro u
-  simp only [brownianSegment, ContinuousMap.coe_mk, Real.toNNReal_of_nonneg u.2.1]
+  simp only [brownianSegment, ContinuousMap.coe_mk, Real.toNNReal_of_nonneg u.property.1]
   rfl
 
 private theorem reweight_joint {Ω A X : Type*}
@@ -329,8 +329,8 @@ theorem exists_smooth_whittaker_doob_bridge (N : ℕ) :
         (∀ (x : TodaState N) (t : ℝ≥0),
           (∀ w : InputPaths N,
             Integrable (fun u : Iic t => ∑ i : Fin N,
-              Real.exp ((x i.succ + w i.succ u.1) -
-                (x i.castSucc + w i.castSucc u.1))) (occupationTimeMeasure t) ∧
+              Real.exp ((x i.succ + w i.succ u.val) -
+                (x i.castSucc + w i.castSucc u.val))) (occupationTimeMeasure t) ∧
             IntervalIntegrable (fun s : ℝ => ∑ i : Fin N,
               Real.exp ((x i.succ + w i.succ s.toNNReal) -
                 (x i.castSucc + w i.castSucc s.toNNReal))) volume 0 (t : ℝ)) ∧

@@ -24,9 +24,9 @@ weighted by the terminal Vandermonde ratio, as in
 `brownianChamberDoobKernel_map_eq_path_tilt`. -/
 noncomputable def brownianChamberDoobPathLaw {n : ℕ} (T : ℝ≥0)
     (x : BrownianChamber n) : Measure (Fin n → C(Set.Icc (0 : ℝ) T, ℝ)) :=
-  ((brownianChamberPathsKernel n T x.1).restrict (brownianChamberSurvival T)).withDensity
+  ((brownianChamberPathsKernel n T x.val).restrict (brownianChamberSurvival T)).withDensity
     (fun X => ENNReal.ofReal ((Matrix.vandermonde (brownianChamberEndpoint T X)).det /
-      (Matrix.vandermonde x.1).det))
+      (Matrix.vandermonde x.val).det))
 
 /-- At positive time the terminal law of the compact path tilt is the Doob
 transition, by `brownianChamberDoobKernel_map_eq_path_tilt`. -/
@@ -58,18 +58,18 @@ theorem brownianChamberDoobPathLaw_mass_pos {n : ℕ} (T : ℝ≥0) (hT : 0 < T)
 `brownianChamberPathsKernel_zero`. -/
 theorem brownianChamberDoobPathLaw_zero {n : ℕ} (x : BrownianChamber n) :
     brownianChamberDoobPathLaw 0 x =
-      Measure.dirac (fun i => ContinuousMap.const (Set.Icc (0 : ℝ) (0 : ℝ≥0)) (x.1 i)) := by
+      Measure.dirac (fun i => ContinuousMap.const (Set.Icc (0 : ℝ) (0 : ℝ≥0)) (x.val i)) := by
   classical
   -- The compact Wiener law is the initial path, which survives and has weight one.
   have hA : MeasurableSet (brownianChamberSurvival (n := n) 0) :=
     measurableSet_ordered_paths
-  have hmem : (fun i => ContinuousMap.const (Set.Icc (0 : ℝ) (0 : ℝ≥0)) (x.1 i)) ∈
-      brownianChamberSurvival 0 := fun _ => x.2
+  have hmem : (fun i => ContinuousMap.const (Set.Icc (0 : ℝ) (0 : ℝ≥0)) (x.val i)) ∈
+      brownianChamberSurvival 0 := fun _ => x.property
   rw [brownianChamberDoobPathLaw, brownianChamberPathsKernel_zero, restrict_dirac' hA,
     ite_eq_left hmem, dirac_withDensity]
-  have hdet : (Matrix.vandermonde x.1).det ≠ 0 :=
-    ne_of_gt (vandermonde_det_pos_of_strictMono x.1 x.2)
-  change ENNReal.ofReal ((Matrix.vandermonde x.1).det / (Matrix.vandermonde x.1).det) • _ = _
+  have hdet : (Matrix.vandermonde x.val).det ≠ 0 :=
+    ne_of_gt (vandermonde_det_pos_of_strictMono x.val x.property)
+  change ENNReal.ofReal ((Matrix.vandermonde x.val).det / (Matrix.vandermonde x.val).det) • _ = _
   simp only [div_self hdet,
     ENNReal.ofReal_one, one_smul]
 
@@ -99,14 +99,14 @@ private theorem measurable_doob_chamber_prefix {n : ℕ} (s : ℝ≥0) (x : Fin 
   intro i
   apply ContinuousMap.measurable_iff_eval.mpr
   intro u
-  exact (measurable_doob_chamber_eval s ⟨u.1, u.2.1⟩ u.2.2 i).const_add (x i)
+  exact (measurable_doob_chamber_eval s ⟨u.val, u.property.1⟩ u.property.2 i).const_add (x i)
 
 private theorem measurable_doob_chamber_increment {n : ℕ} (q s : ℝ≥0) :
     Measurable (brownianVectorIncrementPathOn (ι := Fin n) q s) := by
   -- The increment is the difference of two measurable path evaluations.
   let : LocallyCompactSpace (Set.Iic q) := isClosed_Iic.locallyCompactSpace
   exact Measurable.of_eval fun i => ContinuousMap.measurable_iff_eval.mpr fun u =>
-    ((ContinuousMap.measurable_eval (s + u.1)).comp (measurable_pi_apply i)).sub
+    ((ContinuousMap.measurable_eval (s + u.val)).comp (measurable_pi_apply i)).sub
       ((ContinuousMap.measurable_eval s).comp (measurable_pi_apply i))
 
 /-- A compact prefix event intersected with survival and an intermediate-position
@@ -177,12 +177,13 @@ law, including at zero, by `brownianChamberDoobKernel_lintegral`. -/
 theorem brownianChamberKernel_lintegral_vandermonde_ratio {n : ℕ} (q : ℝ≥0)
     (x : BrownianChamber n) :
     ∫⁻ y, ENNReal.ofReal ((Matrix.vandermonde y).det /
-      (Matrix.vandermonde x.1).det) ∂brownianChamberKernel n q x.1 = 1 := by
+      (Matrix.vandermonde x.val).det) ∂brownianChamberKernel n q x.val = 1 := by
   by_cases hq : q = 0
   · -- At zero, the killed endpoint law is the Dirac measure at the start.
     subst q
-    rw [brownianChamberKernel_zero n x.1 x.2, lintegral_dirac']
-    · rw [div_self (ne_of_gt (vandermonde_det_pos_of_strictMono x.1 x.2)), ENNReal.ofReal_one]
+    rw [brownianChamberKernel_zero n x.val x.property, lintegral_dirac']
+    · rw [div_self (ne_of_gt (vandermonde_det_pos_of_strictMono x.val x.property)),
+          ENNReal.ofReal_one]
     · apply Measurable.ennreal_ofReal
       apply Measurable.div_const
       apply Continuous.measurable
@@ -228,13 +229,13 @@ theorem brownianChamberKernel_eq_wiener_restrict_map (n : ℕ) (T : ℝ≥0)
  to one over strict survival, by `brownianChamberKernel_lintegral_vandermonde_ratio`. -/
 theorem brownianChamber_wiener_survival_lintegral_ratio {n : ℕ} (q : ℝ≥0)
     (x : BrownianChamber n) :
-    ∫⁻ w, ENNReal.ofReal ((Matrix.vandermonde (fun i => x.1 i + w i q)).det /
-      (Matrix.vandermonde x.1).det) ∂((DL.brownianRowLaw n :
+    ∫⁻ w, ENNReal.ofReal ((Matrix.vandermonde (fun i => x.val i + w i q)).det /
+      (Matrix.vandermonde x.val).det) ∂((DL.brownianRowLaw n :
         Measure (Fin n → C(ℝ≥0, ℝ))).restrict
-          {w | ∀ t : ℝ≥0, t ≤ q → StrictMono (fun i => x.1 i + w i t)}) = 1 := by
+          {w | ∀ t : ℝ≥0, t ≤ q → StrictMono (fun i => x.val i + w i t)}) = 1 := by
   -- Transfer the integral through the endpoint map to the killed kernel.
   have hv : Measurable (fun y : Fin n → ℝ => ENNReal.ofReal
-      ((Matrix.vandermonde y).det / (Matrix.vandermonde x.1).det)) := by
+      ((Matrix.vandermonde y).det / (Matrix.vandermonde x.val).det)) := by
     apply Measurable.ennreal_ofReal
     apply Measurable.div_const
     apply Continuous.measurable
@@ -243,9 +244,9 @@ theorem brownianChamber_wiener_survival_lintegral_ratio {n : ℕ} (q : ℝ≥0)
     apply continuous_pi; intro j
     change Continuous (fun y : Fin n → ℝ => y i ^ (j : ℕ))
     fun_prop
-  have he : Measurable (fun w : Fin n → C(ℝ≥0, ℝ) => fun i => x.1 i + w i q) :=
+  have he : Measurable (fun w : Fin n → C(ℝ≥0, ℝ) => fun i => x.val i + w i q) :=
     Measurable.of_eval fun i =>
-      ((ContinuousMap.measurable_eval q).comp (measurable_pi_apply i)).const_add (x.1 i)
+      ((ContinuousMap.measurable_eval q).comp (measurable_pi_apply i)).const_add (x.val i)
   have h := brownianChamberKernel_lintegral_vandermonde_ratio q x
   rw [brownianChamberKernel_eq_wiener_restrict_map, lintegral_map hv he] at h
   exact h
@@ -255,39 +256,39 @@ survival, by `brownianChamber_wiener_survival_lintegral_ratio`. -/
 theorem brownianChamber_compact_suffix_lintegral_ratio {n : ℕ} (q : ℝ≥0)
     (x : BrownianChamber n) :
     ∫⁻ z in {z : Fin n → C(Set.Iic q, ℝ) |
-      ∀ t : ℝ≥0, ∀ ht : t ≤ q, StrictMono (fun i => x.1 i + z i ⟨t, ht⟩)},
-      ENNReal.ofReal ((Matrix.vandermonde (fun i => x.1 i + z i ⟨q, le_rfl⟩)).det /
-        (Matrix.vandermonde x.1).det) ∂((DL.brownianRowLaw n :
+      ∀ t : ℝ≥0, ∀ ht : t ≤ q, StrictMono (fun i => x.val i + z i ⟨t, ht⟩)},
+      ENNReal.ofReal ((Matrix.vandermonde (fun i => x.val i + z i ⟨q, le_rfl⟩)).det /
+        (Matrix.vandermonde x.val).det) ∂((DL.brownianRowLaw n :
           Measure (Fin n → C(ℝ≥0, ℝ))).map (brownianVectorPathOn q)) = 1 := by
   let P : Measure (Fin n → C(ℝ≥0, ℝ)) := DL.brownianRowLaw n
   let S : Set (Fin n → C(Set.Iic q, ℝ)) := {z |
-    ∀ t : ℝ≥0, ∀ ht : t ≤ q, StrictMono (fun i => x.1 i + z i ⟨t, ht⟩)}
+    ∀ t : ℝ≥0, ∀ ht : t ≤ q, StrictMono (fun i => x.val i + z i ⟨t, ht⟩)}
   let F := brownianVectorPathOn (ι := Fin n) q
   let V := fun z : Fin n → C(Set.Iic q, ℝ) => ENNReal.ofReal
-    ((Matrix.vandermonde (fun i => x.1 i + z i ⟨q, le_rfl⟩)).det /
-      (Matrix.vandermonde x.1).det)
+    ((Matrix.vandermonde (fun i => x.val i + z i ⟨q, le_rfl⟩)).det /
+      (Matrix.vandermonde x.val).det)
   -- Reparameterize compact nonnegative-time paths onto the real interval.
   let g : (Fin n → C(Set.Iic q, ℝ)) → Fin n → C(Set.Icc (0 : ℝ) q, ℝ) :=
-    fun z i => ⟨fun t => x.1 i + z i ⟨⟨t.1, t.2.1⟩, t.2.2⟩, by fun_prop⟩
+    fun z i => ⟨fun t => x.val i + z i ⟨⟨t.val, t.property.1⟩, t.property.2⟩, by fun_prop⟩
   have hg : Measurable g := by
     apply Measurable.of_eval
     intro i
     apply ContinuousMap.measurable_iff_eval.mpr
     intro t
-    exact ((ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)).const_add (x.1 i)
+    exact ((ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)).const_add (x.val i)
   have hS : MeasurableSet S := by
     have h := measurableSet_ordered_paths.preimage hg
     convert h using 1
     ext z
     constructor
     · intro hz t
-      exact hz ⟨t.1, t.2.1⟩ t.2.2
+      exact hz ⟨t.val, t.property.1⟩ t.property.2
     · intro hz t ht
-      exact hz ⟨t, t.2, ht⟩
+      exact hz ⟨t, t.val_nonneg, ht⟩
   have hF : Measurable F := by
     let : LocallyCompactSpace (Set.Iic q) := isClosed_Iic.locallyCompactSpace
     exact Measurable.of_eval fun i => ContinuousMap.measurable_iff_eval.mpr fun u =>
-      (ContinuousMap.measurable_eval u.1).comp (measurable_pi_apply i)
+      (ContinuousMap.measurable_eval u.val).comp (measurable_pi_apply i)
   have hV : Measurable V := by
     have hdet : Continuous (fun y : Fin n → ℝ => (Matrix.vandermonde y).det) := by
       apply Continuous.matrix_det
@@ -299,7 +300,7 @@ theorem brownianChamber_compact_suffix_lintegral_ratio {n : ℕ} (q : ℝ≥0)
     apply Measurable.div_const
     apply hdet.measurable.comp
     exact Measurable.of_eval fun i =>
-      ((ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)).const_add (x.1 i)
+      ((ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)).const_add (x.val i)
   -- Pull restriction and the integral back to the full Wiener rows.
   change ∫⁻ z, V z ∂((P.map F).restrict S) = 1
   rw [Measure.restrict_map hF hS, lintegral_map hV hF]
@@ -311,7 +312,7 @@ private theorem measurable_doob_suffix_survival {n : ℕ} (q : ℝ≥0) :
   -- Reparameterize each suffix as a path on the compact real interval.
   let f : ((Fin n → ℝ) × (Fin n → C(Set.Iic q, ℝ))) →
       Fin n → C(Set.Icc (0 : ℝ) q, ℝ) := fun p i =>
-    ⟨fun t => p.1 i + p.2 i ⟨⟨t.1, t.2.1⟩, t.2.2⟩, by fun_prop⟩
+    ⟨fun t => p.1 i + p.2 i ⟨⟨t.val, t.property.1⟩, t.property.2⟩, by fun_prop⟩
   have hf : Measurable f := by
     apply Measurable.of_eval
     intro i
@@ -324,9 +325,9 @@ private theorem measurable_doob_suffix_survival {n : ℕ} (q : ℝ≥0) :
   ext p
   constructor
   · intro h t
-    exact h ⟨t.1, t.2.1⟩ t.2.2
+    exact h ⟨t.val, t.property.1⟩ t.property.2
   · intro h t ht
-    exact h ⟨t, t.2, ht⟩
+    exact h ⟨t, t.val_nonneg, ht⟩
 
 /-- Integrating the full terminal ratio over a fresh compact Wiener suffix
 leaves the prefix Vandermonde ratio, by
@@ -341,9 +342,9 @@ theorem brownianChamber_suffix_ratio_integral {n : ℕ} (q : ℝ≥0)
       ∀ t : ℝ≥0, ∀ ht : t ≤ q, StrictMono (fun i => p.1 i + p.2 i ⟨t, ht⟩)}
     (∫⁻ p, S.indicator (fun p => ENNReal.ofReal
       ((Matrix.vandermonde (fun i => p.1 i + p.2 i ⟨q, le_rfl⟩)).det /
-        (Matrix.vandermonde x.1).det)) p ∂μ.prod Q) =
+        (Matrix.vandermonde x.val).det)) p ∂μ.prod Q) =
       ∫⁻ y, ENNReal.ofReal ((Matrix.vandermonde y).det /
-        (Matrix.vandermonde x.1).det) ∂μ := by
+        (Matrix.vandermonde x.val).det) ∂μ := by
   intro Q S
   let R : (Fin n → ℝ) → (Fin n → ℝ) → ℝ≥0∞ := fun a b =>
     ENNReal.ofReal ((Matrix.vandermonde b).det / (Matrix.vandermonde a).det)
@@ -362,17 +363,17 @@ theorem brownianChamber_suffix_ratio_integral {n : ℕ} (q : ℝ≥0)
     ((measurable_pi_apply i).comp measurable_fst).add
       ((ContinuousMap.measurable_eval _).comp ((measurable_pi_apply i).comp measurable_snd))
   have hS : MeasurableSet S := measurable_doob_suffix_survival q
-  have hpair : Measurable (fun p : (Fin n → ℝ) × (Fin n → C(Set.Iic q, ℝ)) => (x.1, Z p)) :=
+  have hpair : Measurable (fun p : (Fin n → ℝ) × (Fin n → C(Set.Iic q, ℝ)) => (x.val, Z p)) :=
     measurable_const.prodMk hZ
-  have hV : Measurable (fun p : (Fin n → ℝ) × (Fin n → C(Set.Iic q, ℝ)) => R x.1 (Z p)) := by
-    change Measurable ((Function.uncurry R) ∘ (fun p => (x.1, Z p)))
+  have hV : Measurable (fun p : (Fin n → ℝ) × (Fin n → C(Set.Iic q, ℝ)) => R x.val (Z p)) := by
+    change Measurable ((Function.uncurry R) ∘ (fun p => (x.val, Z p)))
     exact hR.comp hpair
   have hQ : SFinite Q := by
     dsimp [Q]
     infer_instance
   let := hQ
   -- Tonelli reduces the product integral to one suffix integral per position.
-  change (∫⁻ p, S.indicator (fun p => R x.1 (Z p)) p ∂μ.prod Q) = _
+  change (∫⁻ p, S.indicator (fun p => R x.val (Z p)) p ∂μ.prod Q) = _
   rw [lintegral_prod _ (hV.indicator hS).aemeasurable]
   apply lintegral_congr_ae
   filter_upwards [hμ] with y hy
@@ -384,8 +385,8 @@ theorem brownianChamber_suffix_ratio_integral {n : ℕ} (q : ℝ≥0)
     exact hR.comp (measurable_const.prodMk (hZ.comp measurable_prodMk_left))
   -- Survival makes the terminal vector ordered, so the two ratios cancel.
   have hfactor (z : Fin n → C(Set.Iic q, ℝ)) :
-      S.indicator (fun p => R x.1 (Z p)) (y, z) =
-        R x.1 y * Sy.indicator v z := by
+      S.indicator (fun p => R x.val (Z p)) (y, z) =
+        R x.val y * Sy.indicator v z := by
     by_cases hz : z ∈ Sy
     · have hz' : StrictMono (Z (y, z)) := hz q le_rfl
       simp only [Set.indicator_of_mem hz, Set.indicator_of_mem (show (y, z) ∈ S from hz)]
@@ -403,7 +404,8 @@ theorem brownianChamber_suffix_ratio_integral {n : ℕ} (q : ℝ≥0)
 def brownianChamberPathRestrict {n : ℕ} (s q : ℝ≥0)
     (X : Fin n → C(Set.Icc (0 : ℝ) (↑(s + q) : ℝ), ℝ)) :
     Fin n → C(Set.Icc (0 : ℝ) s, ℝ) :=
-  fun i => (X i).comp ⟨fun t => ⟨t.1, t.2.1, t.2.2.trans (by exact_mod_cast (le_self_add : s ≤ s +
+  fun i => (X i).comp ⟨fun t => ⟨t.val, t.property.1,
+      t.property.2.trans (by exact_mod_cast (le_self_add : s ≤ s +
     q))⟩,
     continuous_subtypeVal.subtype_mk _⟩
 
@@ -415,8 +417,9 @@ theorem measurable_brownianChamberPathRestrict {n : ℕ} (s q : ℝ≥0) :
   intro i
   apply ContinuousMap.measurable_iff_eval.mpr
   intro t
-  change Measurable (fun X : Fin n → C(Set.Icc (0 : ℝ) (↑(s + q) : ℝ), ℝ) => X i ⟨t.1, t.2.1,
-    t.2.2.trans (by exact_mod_cast (le_self_add : s ≤ s + q))⟩)
+  change Measurable (fun X : Fin n → C(Set.Icc (0 : ℝ) (↑(s + q) : ℝ), ℝ) => X i ⟨t.val,
+      t.property.1,
+    t.property.2.trans (by exact_mod_cast (le_self_add : s ≤ s + q))⟩)
   exact (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)
 
 /-- The intermediate position of a surviving prefix lies in the strict chamber,
@@ -457,33 +460,33 @@ theorem brownianChamber_prefix_suffix_ratio {n : ℕ} (s q : ℝ≥0)
     (hE : MeasurableSet E) :
     let P : Measure (Fin n → C(ℝ≥0, ℝ)) := DL.brownianRowLaw n
     let A := {w : Fin n → C(ℝ≥0, ℝ) |
-      (fun i => brownianChamberPath s (x.1 i) (w i)) ∈ E ∧
-      ∀ t : ℝ≥0, t ≤ s → StrictMono (fun i => x.1 i + w i t)}
-    let U := fun w : Fin n → C(ℝ≥0, ℝ) => fun i => x.1 i + w i s
+      (fun i => brownianChamberPath s (x.val i) (w i)) ∈ E ∧
+      ∀ t : ℝ≥0, t ≤ s → StrictMono (fun i => x.val i + w i t)}
+    let U := fun w : Fin n → C(ℝ≥0, ℝ) => fun i => x.val i + w i s
     let J := fun w => (U w, brownianVectorIncrementPathOn q s w)
     let S : Set ((Fin n → ℝ) × (Fin n → C(Set.Iic q, ℝ))) := {p |
       ∀ t : ℝ≥0, ∀ ht : t ≤ q, StrictMono (fun i => p.1 i + p.2 i ⟨t, ht⟩)}
     (∫⁻ p, S.indicator (fun p => ENNReal.ofReal
       ((Matrix.vandermonde (fun i => p.1 i + p.2 i ⟨q, le_rfl⟩)).det /
-        (Matrix.vandermonde x.1).det)) p ∂((P.restrict A).map J)) =
+        (Matrix.vandermonde x.val).det)) p ∂((P.restrict A).map J)) =
       ∫⁻ y, ENNReal.ofReal ((Matrix.vandermonde y).det /
-        (Matrix.vandermonde x.1).det) ∂((P.restrict A).map U) := by
+        (Matrix.vandermonde x.val).det) ∂((P.restrict A).map U) := by
   intro P A U J S
   -- A prefix event intersected with survival belongs to the natural filtration.
   have hA : MeasurableSet[brownianVectorNaturalFiltration (ι := Fin n) s] A := by
-    have hp := measurable_doob_chamber_prefix s x.1
+    have hp := measurable_doob_chamber_prefix s x.val
     have hs : MeasurableSet[brownianVectorNaturalFiltration (ι := Fin n) s]
         {w : Fin n → C(ℝ≥0, ℝ) |
-          ∀ t : ℝ≥0, t ≤ s → StrictMono (fun i => x.1 i + w i t)} := by
+          ∀ t : ℝ≥0, t ≤ s → StrictMono (fun i => x.val i + w i t)} := by
       have h := measurableSet_ordered_paths.preimage hp
       convert h using 1
       ext w
-      exact (brownianChamber_survival_iff s x.1 w).symm
+      exact (brownianChamber_survival_iff s x.val w).symm
     exact (hp hE).inter hs
   -- The joint law factors, and survival puts the intermediate position in the chamber.
-  rw [brownianChamber_position_increment_restrict s q x.1 A hA]
+  rw [brownianChamber_position_increment_restrict s q x.val A hA]
   exact brownianChamber_suffix_ratio_integral q x ((P.restrict A).map U)
-    (brownianChamber_prefix_position_ae s x.1 E hE)
+    (brownianChamber_prefix_position_ae s x.val E hE)
 
 /-- Evaluation of the literal path tilt on an event, using
 `brownianChamberPathsKernel_apply` and `brownianChamber_survival_iff`. -/
@@ -492,19 +495,19 @@ theorem brownianChamberDoobPathLaw_apply {n : ℕ} (T : ℝ≥0)
     (hE : MeasurableSet E) :
     brownianChamberDoobPathLaw T x E =
       ∫⁻ w in {w : Fin n → C(ℝ≥0, ℝ) |
-        (fun i => brownianChamberPath T (x.1 i) (w i)) ∈ E ∧
-        ∀ t : ℝ≥0, t ≤ T → StrictMono (fun i => x.1 i + w i t)},
-        ENNReal.ofReal ((Matrix.vandermonde (fun i => x.1 i + w i T)).det /
-          (Matrix.vandermonde x.1).det) ∂(DL.brownianRowLaw n) := by
-  let F := fun (w : Fin n → C(ℝ≥0, ℝ)) i => brownianChamberPath T (x.1 i) (w i)
+        (fun i => brownianChamberPath T (x.val i) (w i)) ∈ E ∧
+        ∀ t : ℝ≥0, t ≤ T → StrictMono (fun i => x.val i + w i t)},
+        ENNReal.ofReal ((Matrix.vandermonde (fun i => x.val i + w i T)).det /
+          (Matrix.vandermonde x.val).det) ∂(DL.brownianRowLaw n) := by
+  let F := fun (w : Fin n → C(ℝ≥0, ℝ)) i => brownianChamberPath T (x.val i) (w i)
   have hF : Measurable F := (continuous_brownianChamberPaths_joint T).measurable.comp
     (measurable_const.prodMk measurable_id)
-  have hc (i : Fin n) : Measurable (brownianChamberPath T (x.1 i)) :=
+  have hc (i : Fin n) : Measurable (brownianChamberPath T (x.val i)) :=
     (continuous_brownianChamberPath_joint T).measurable.comp
       (measurable_const.prodMk measurable_id)
   have hv : Measurable (fun X : Fin n → C(Set.Icc (0 : ℝ) T, ℝ) =>
       ENNReal.ofReal ((Matrix.vandermonde (brownianChamberEndpoint T X)).det /
-        (Matrix.vandermonde x.1).det)) := by
+        (Matrix.vandermonde x.val).det)) := by
     apply Measurable.ennreal_ofReal
     apply Measurable.div_const
     apply Continuous.measurable
@@ -512,7 +515,7 @@ theorem brownianChamberDoobPathLaw_apply {n : ℕ} (T : ℝ≥0)
     apply continuous_pi; intro i
     apply continuous_pi; intro j
     change Continuous (fun X : Fin n → C(Set.Icc (0 : ℝ) T, ℝ) =>
-      X i ⟨T, T.2, le_rfl⟩ ^ (j : ℕ))
+      X i ⟨T, T.val_nonneg, le_rfl⟩ ^ (j : ℕ))
     fun_prop
   -- Pull both the event and survival back through the compact Wiener map.
   have hES : MeasurableSet (E ∩ brownianChamberSurvival T) :=
@@ -523,9 +526,9 @@ theorem brownianChamberDoobPathLaw_apply {n : ℕ} (T : ℝ≥0)
     Measure.restrict_map hF hES, lintegral_map hv hF]
   have hset : F ⁻¹' (E ∩ brownianChamberSurvival T) =
       {w : Fin n → C(ℝ≥0, ℝ) |
-        F w ∈ E ∧ ∀ t : ℝ≥0, t ≤ T → StrictMono (fun i => x.1 i + w i t)} := by
+        F w ∈ E ∧ ∀ t : ℝ≥0, t ≤ T → StrictMono (fun i => x.val i + w i t)} := by
     ext w
-    exact and_congr_right fun _ => (brownianChamber_survival_iff T x.1 w)
+    exact and_congr_right fun _ => (brownianChamber_survival_iff T x.val w)
   rw [hset]
   rfl
 
@@ -541,14 +544,14 @@ theorem brownianChamberDoobPathLaw_restrict {n : ℕ} (s q : ℝ≥0)
   intro E hE
   let P : Measure (Fin n → C(ℝ≥0, ℝ)) := DL.brownianRowLaw n
   let A := {w : Fin n → C(ℝ≥0, ℝ) |
-    (fun i => brownianChamberPath s (x.1 i) (w i)) ∈ E ∧
-      ∀ t : ℝ≥0, t ≤ s → StrictMono (fun i => x.1 i + w i t)}
-  let U := fun w : Fin n → C(ℝ≥0, ℝ) => fun i => x.1 i + w i s
+    (fun i => brownianChamberPath s (x.val i) (w i)) ∈ E ∧
+      ∀ t : ℝ≥0, t ≤ s → StrictMono (fun i => x.val i + w i t)}
+  let U := fun w : Fin n → C(ℝ≥0, ℝ) => fun i => x.val i + w i s
   let J := fun w => (U w, brownianVectorIncrementPathOn q s w)
   let S : Set ((Fin n → ℝ) × (Fin n → C(Set.Iic q, ℝ))) := {p |
     ∀ t : ℝ≥0, ∀ ht : t ≤ q, StrictMono (fun i => p.1 i + p.2 i ⟨t, ht⟩)}
   let R := fun y : Fin n → ℝ => ENNReal.ofReal
-    ((Matrix.vandermonde y).det / (Matrix.vandermonde x.1).det)
+    ((Matrix.vandermonde y).det / (Matrix.vandermonde x.val).det)
   let Z := fun p : (Fin n → ℝ) × (Fin n → C(Set.Iic q, ℝ)) =>
     fun i => p.1 i + p.2 i ⟨q, le_rfl⟩
   have hR : Measurable R := by
@@ -561,7 +564,7 @@ theorem brownianChamberDoobPathLaw_restrict {n : ℕ} (s q : ℝ≥0)
     change Continuous (fun y : Fin n → ℝ => y i ^ (j : ℕ))
     fun_prop
   have hU : Measurable U := Measurable.of_eval fun i =>
-    ((ContinuousMap.measurable_eval s).comp (measurable_pi_apply i)).const_add (x.1 i)
+    ((ContinuousMap.measurable_eval s).comp (measurable_pi_apply i)).const_add (x.val i)
   have hJ : Measurable J := hU.prodMk (measurable_doob_chamber_increment q s)
   have hZ : Measurable Z := Measurable.of_eval fun i =>
     ((measurable_pi_apply i).comp measurable_fst).add
@@ -575,13 +578,13 @@ theorem brownianChamberDoobPathLaw_restrict {n : ℕ} (s q : ℝ≥0)
   rw [lintegral_map hV hJ, lintegral_map hR hU] at h
   -- Pull suffix survival back to the rows and combine it with prefix survival.
   have hind : (fun w => S.indicator (fun p => R (Z p)) (J w)) =
-      (J ⁻¹' S).indicator (fun w => R (fun i => x.1 i + w i (s + q))) := by
+      (J ⁻¹' S).indicator (fun w => R (fun i => x.val i + w i (s + q))) := by
     funext w
     by_cases hw : J w ∈ S
     · rw [Set.indicator_of_mem hw, Set.indicator_of_mem (show w ∈ J ⁻¹' S from hw)]
       congr 2
       funext i
-      change (x.1 i + w i s) + (w i (s + q) - w i s) = _
+      change (x.val i + w i s) + (w i (s + q) - w i s) = _
       ring
     · exact (Set.indicator_of_notMem hw _).trans
         (Set.indicator_of_notMem (show w ∉ J ⁻¹' S from hw) _).symm
@@ -596,11 +599,11 @@ theorem brownianChamberDoobPathLaw_restrict {n : ℕ} (s q : ℝ≥0)
   congr 2
   ext w
   have hp : brownianChamberPathRestrict s q
-      (fun i => brownianChamberPath (s + q) (x.1 i) (w i)) =
-      (fun i => brownianChamberPath s (x.1 i) (w i)) := rfl
+      (fun i => brownianChamberPath (s + q) (x.val i) (w i)) =
+      (fun i => brownianChamberPath s (x.val i) (w i)) := rfl
   simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_preimage, hp]
   change (_ ∧ _) ↔ ((∀ t : ℝ≥0, ∀ ht : t ≤ q,
-    StrictMono (fun i => (x.1 i + w i s) + (w i (s + t) - w i s))) ∧ _ ∧ _)
+    StrictMono (fun i => (x.val i + w i s) + (w i (s + t) - w i s))) ∧ _ ∧ _)
   rw [brownianChamber_survival_split]
   tauto
 

@@ -112,7 +112,7 @@ theorem windowTwo_le : ∃ C₀ : ℝ, 0 < C₀ ∧ ∀ {β : Type} [MeasurableS
         (measurable_fst.comp measurable_snd)) (measurableSet_belowOn _ _ _)
   have hUiff (m b₁ b₂ : C(ℝ, ℝ)) : (res m, (b₁, b₂)) ∈ U ↔
       b₁ + m ∈ belowOn (-1) 1 ε ∧ b₂ - b₁ ∈ belowOn (-1) 0 ε :=
-    and_congr_left' ⟨fun h x hx => h (mem_univ ⟨x, hx⟩), fun h x _ => h x.1 x.2⟩
+    and_congr_left' ⟨fun h x hx => h (mem_univ ⟨x, hx⟩), fun h x _ => h x.val x.property⟩
   have hR : MeasurePreserving (fun p : (C(ℝ, ℝ) × β) × C(ℝ, ℝ) => (p.1.2, (p.1.1, p.2)))
       (windowLaw a₁ a₂ μ) (μ.prod (μ₁.prod μ₂)) :=
     (measurePreserving_prodAssoc μ μ₁ μ₂).comp

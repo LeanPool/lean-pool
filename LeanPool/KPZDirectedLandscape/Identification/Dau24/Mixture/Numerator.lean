@@ -48,7 +48,7 @@ variable {S : ℝ} {T ℓ : ℝ≥0}
 
 /-- Avoidance of the wall `g` on `J = [-S, 0] ∪ [T, S]` (Dau24 `NI(g, J)`). -/
 @[expose] def jAvoid (S T : ℝ) (g : C(ℝ, ℝ)) : Set C(Icc (-S) S, ℝ) :=
-  {X | ∀ u : Icc (-S) S, (u.1 ≤ 0 ∨ T ≤ u.1) → g u < X u}
+  {X | ∀ u : Icc (-S) S, (u.val ≤ 0 ∨ T ≤ u.val) → g u < X u}
 
 /-- The increments `u ↦ X(u) - X(0)` on `[0, ℓ]` of a path on `[-S, S]`. -/
 @[expose] noncomputable def midIncr (hS0 : -S ≤ 0) (hTS : (T : ℝ) ≤ S) (hℓT : ℓ ≤ T)
@@ -70,8 +70,8 @@ variable {S : ℝ} {T ℓ : ℝ≥0}
 
 theorem midIncr_apply (hS0 : -S ≤ 0) (hTS : (T : ℝ) ≤ S) (hℓT : ℓ ≤ T)
     (X : C(Icc (-S) S, ℝ)) (u : Icc (0 : ℝ) (ℓ : ℝ)) :
-    midIncr hS0 hTS hℓT X u = X ⟨u.1, hS0.trans u.2.1,
-      u.2.2.trans ((show (ℓ : ℝ) ≤ T from hℓT).trans hTS)⟩ - X (ptZero hS0 hTS) := rfl
+    midIncr hS0 hTS hℓT X u = X ⟨u.val, hS0.trans u.property.1,
+      u.property.2.trans ((show (ℓ : ℝ) ≤ T from hℓT).trans hTS)⟩ - X (ptZero hS0 hTS) := rfl
 
 theorem measurable_midIncr (hS0 : -S ≤ 0) (hTS : (T : ℝ) ≤ S) (hℓT : ℓ ≤ T) :
     Measurable (midIncr hS0 hTS hℓT) :=
@@ -85,21 +85,21 @@ theorem measurable_midDrift (hS0 : -S ≤ 0) (hTS : (T : ℝ) ≤ S) :
 /-- `jAvoid` is a Borel set. -/
 theorem measurableSet_jAvoid (g : C(ℝ, ℝ)) : MeasurableSet (jAvoid S T g) := by
   have h : jAvoid S T g = ⋂ u : Icc (-S) S, {X : C(Icc (-S) S, ℝ) |
-      (u.1 ≤ 0 ∨ (T : ℝ) ≤ u.1) → g u < X u} := by
+      (u.val ≤ 0 ∨ (T : ℝ) ≤ u.val) → g u < X u} := by
     ext X; simp [jAvoid]
   -- Countable reduction is not needed: the set is open on the compact set `J`.
   have : CompactSpace (Icc (-S) S) := isCompact_iff_compactSpace.mp isCompact_Icc
-  have hK : IsCompact {u : Icc (-S) S | u.1 ≤ 0 ∨ (T : ℝ) ≤ u.1} :=
+  have hK : IsCompact {u : Icc (-S) S | u.val ≤ 0 ∨ (T : ℝ) ≤ u.val} :=
     (isClosed_le continuous_subtypeVal continuous_const).union
       (isClosed_le continuous_const continuous_subtypeVal) |>.isCompact
   have hU : IsOpen {f : C(Icc (-S) S, ℝ) |
-      MapsTo f {u : Icc (-S) S | u.1 ≤ 0 ∨ (T : ℝ) ≤ u.1} (Ioi 0)} :=
+      MapsTo f {u : Icc (-S) S | u.val ≤ 0 ∨ (T : ℝ) ≤ u.val} (Ioi 0)} :=
     ContinuousMap.isOpen_setOfPred_mapsTo hK isOpen_Ioi
   have hc : Continuous fun X : C(Icc (-S) S, ℝ) => X - g.restrict (Icc (-S) S) :=
     continuous_id.sub continuous_const
   rw [h, ← (show {X : C(Icc (-S) S, ℝ) | MapsTo (X - g.restrict (Icc (-S) S))
-      {u : Icc (-S) S | u.1 ≤ 0 ∨ (T : ℝ) ≤ u.1} (Ioi 0)} = ⋂ u : Icc (-S) S,
-      {X : C(Icc (-S) S, ℝ) | (u.1 ≤ 0 ∨ (T : ℝ) ≤ u.1) → g u < X u} by
+      {u : Icc (-S) S | u.val ≤ 0 ∨ (T : ℝ) ≤ u.val} (Ioi 0)} = ⋂ u : Icc (-S) S,
+      {X : C(Icc (-S) S, ℝ) | (u.val ≤ 0 ∨ (T : ℝ) ≤ u.val) → g u < X u} by
     ext X
     simp only [MapsTo, mem_ofPred_eq, mem_Ioi, sub_apply,
       ContinuousMap.restrict_apply, sub_pos, mem_iInter])]
@@ -110,7 +110,7 @@ of the outer path. -/
 theorem splitOuter_mem_jAvoid_iff (hS0 : -S ≤ 0) (hT : (0 : ℝ) < T) (hTS : (T : ℝ) ≤ S)
     (g : C(ℝ, ℝ)) (X : C(Icc (-S) S, ℝ)) :
     dau24SplitOuter hS0 hT hTS X ∈ jAvoid S T g ↔ X ∈ jAvoid S T g := by
-  have heq : ∀ u : Icc (-S) S, (u.1 ≤ 0 ∨ (T : ℝ) ≤ u.1) →
+  have heq : ∀ u : Icc (-S) S, (u.val ≤ 0 ∨ (T : ℝ) ≤ u.val) →
       dau24SplitOuter hS0 hT hTS X u = X u := by
     rintro u (hu | hu)
     · exact dau24SplitOuter_apply_of_le hS0 hT hTS X u hu

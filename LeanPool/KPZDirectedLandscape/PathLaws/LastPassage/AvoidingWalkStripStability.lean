@@ -114,7 +114,7 @@ theorem strip_mesh_sign_eventually (a b : ℝ) (ha : 0 ≤ a)
       have hl : g v ≤ g (stripMeshPoint m j) := hmin hj
       linarith
   · -- A selected vertex converges to the negative witness.
-    obtain ⟨j, hj, hjlim⟩ := strip_mesh_point_approximation a b u u.2.1 u.2.2 hu
+    obtain ⟨j, hj, hjlim⟩ := strip_mesh_point_approximation a b u u.property.1 u.property.2 hu
     let q (m : ℕ) : Fin (m + 2) := ⟨j m, by have := (hj m).1; omega⟩
     have hq : Tendsto (fun m => stripMeshPoint m (q m)) atTop (nhds u) := by
       apply tendsto_subtype_rng.mpr
@@ -172,7 +172,7 @@ theorem strip_mesh_minima_tendsto (a b : ℝ) (ha : 0 ≤ a)
   choose j hj using hex
   refine ⟨j, hj, ?_⟩
   -- Approximate the continuum minimizer from inside its strip.
-  obtain ⟨k, hk, hklim⟩ := strip_mesh_point_approximation a b v v.2.1 v.2.2 hv
+  obtain ⟨k, hk, hklim⟩ := strip_mesh_point_approximation a b v v.property.1 v.property.2 hv
   let q (m : ℕ) : Fin (m + 2) := ⟨k m, by have := (hk m).1; omega⟩
   have hq : Tendsto (fun m => stripMeshPoint m (q m)) atTop (nhds v) := by
     apply tendsto_subtype_rng.mpr

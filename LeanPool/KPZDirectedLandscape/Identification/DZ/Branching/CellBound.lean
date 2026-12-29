@@ -79,7 +79,7 @@ private theorem column_osc_le {β : Type} [MeasurableSpace β] {μ : Measure β}
     [IsProbabilityMeasure ρ] (hK : 0 ≤ K) (hdom : WindowDominated μ m K ρ) (he : 0 < e)
     (hℓ : 0 < ℓ) (hℓ1 : ℓ ≤ 1) (hDℓ : D * ℓ ≤ e / 3) (hτ : ρ.real {σ | D < |σ|} ≤ τ) :
     μ.real {k | m k ∉ smallOsc ℓ e} ≤ K * (4 * Real.exp (-(e ^ 2 / (9 * ℓ))) + τ) := by
-  let S : Set C(Icc (-1 : ℝ) 1, ℝ) := {w | ∀ x : Icc (-1 : ℝ) 1, x.1 ∈ Icc (-ℓ) 0 → |w x| ≤ e}
+  let S : Set C(Icc (-1 : ℝ) 1, ℝ) := {w | ∀ x : Icc (-1 : ℝ) 1, x.val ∈ Icc (-ℓ) 0 → |w x| ≤ e}
   have hS : MeasurableSet S := by
     have h : IsClosed S := by
       simp only [S, ofPred_forall]

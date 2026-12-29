@@ -49,7 +49,7 @@ theorem exists_smooth_whittaker_doob_semigroup (N : ℕ) :
             s.toNNReal) - (x i.castSucc + w i.castSucc s.toNNReal)))) * ψ (fun i => x i + w i t) /
             ψ x
         (∀ (x : TodaState N) (t : ℝ≥0), (∀ w : InputPaths N, Integrable (fun u : Iic t => ∑ i :
-          Fin N, Real.exp ((x i.succ + w i.succ u.1) - (x i.castSucc + w i.castSucc u.1)))
+          Fin N, Real.exp ((x i.succ + w i.succ u.val) - (x i.castSucc + w i.castSucc u.val)))
           (occupationTimeMeasure t) ∧ IntervalIntegrable (fun s : ℝ => ∑ i : Fin N, Real.exp ((x
           i.succ + w i.succ s.toNNReal) - (x i.castSucc + w i.castSucc s.toNNReal))) volume 0 (t :
           ℝ)) ∧ (∀ w, 0 < R t x w) ∧ Integrable (R t x) (brownianInputLaw N W) ∧ (∫ w, R t x w
@@ -141,7 +141,7 @@ theorem exists_smooth_whittaker_doob_semigroup (N : ℕ) :
   let f : TodaState N × C(Iic q, E) → ℝ≥0∞ := fun p =>
     ENNReal.ofReal (D q p.1 p.2) * A.indicator (fun _ => 1) (Y q p.1 p.2)
   let ℱ := brownianVectorNaturalFiltration (ι := Fin (N + 1))
-  have hB : IsBrownianVectorOn ℱ 1 (s + q) (fun u w => brownianVectorEval u.1 w) P :=
+  have hB : IsBrownianVectorOn ℱ 1 (s + q) (fun u w => brownianVectorEval u.val w) P :=
     isBrownianVectorOn_pi_provider (fun _ : Fin (N + 1) => W) (fun _ => hW) (s + q)
   have hZ : Measurable Z := FeynmanKacRegularityAux.measurable_vectorIncrementPathOn s q
   obtain ⟨hlaw, hindep⟩ := FeynmanKacRegularityAux.vectorIncrementPathOn_law_indep hB s q le_rfl
@@ -149,7 +149,8 @@ theorem exists_smooth_whittaker_doob_semigroup (N : ℕ) :
   have hpast : Measurable[ℱ s] (FeynmanKacRegularityAux.vectorPathOn (ι := Fin (N + 1)) s) := by
     let : MeasurableSpace (InputPaths N) := ℱ s
     exact ContinuousMap.measurable_iff_eval.2 fun u =>
-      (hB.adapted ⟨u.1, u.2.trans (show s ≤ s + q from le_self_add)⟩).mono (ℱ.mono u.2) le_rfl
+      (hB.adapted ⟨u.val, u.property.trans (show s ≤ s + q from le_self_add)⟩).mono
+          (ℱ.mono u.property) le_rfl
   have hU : Measurable[ℱ s] U := by
     let : MeasurableSpace (InputPaths N) := ℱ s
     change Measurable (fun w : InputPaths N => fun i => x i + w i s)
@@ -179,19 +180,19 @@ theorem exists_smooth_whittaker_doob_semigroup (N : ℕ) :
         J s x (FeynmanKacRegularityAux.vectorPathOn s w) + J q (U w) (Z w) := by
     have hh := FeynmanKacRegularityAux.integral_prefix_add_interval
       (fun u : Iic (s + q) => ∑ i : Fin N,
-        Real.exp ((x i.succ + w i.succ u.1) - (x i.castSucc + w i.castSucc u.1)))
+        Real.exp ((x i.succ + w i.succ u.val) - (x i.castSucc + w i.castSucc u.val)))
       ((hcert x (s + q)).1 w).1 ⟨s, (show s ≤ s + q from le_self_add)⟩ ⟨s + q, le_rfl⟩
       (show s ≤ s + q from le_self_add)
     have htime : J (s + q) x (FeynmanKacRegularityAux.vectorPathOn (s + q) w) =
           J s x (FeynmanKacRegularityAux.vectorPathOn s w) +
-          ∫ u : Iic q, ∑ i : Fin N, Real.exp ((x i.succ + w i.succ (s + u.1)) -
-              (x i.castSucc + w i.castSucc (s + u.1))) ∂occupationTimeMeasure q := by
+          ∫ u : Iic q, ∑ i : Fin N, Real.exp ((x i.succ + w i.succ (s + u.val)) -
+              (x i.castSucc + w i.castSucc (s + u.val))) ∂occupationTimeMeasure q := by
       convert! hh using 1
       simp only [OccupationExponential.prefixTime, OccupationExponential.intervalTime]
       exact congrArg (fun r : ℝ≥0 =>
         J s x (FeynmanKacRegularityAux.vectorPathOn s w) +
-        ∫ u : Iic r, ∑ i : Fin N, Real.exp ((x i.succ + w i.succ (s + u.1)) -
-            (x i.castSucc + w i.castSucc (s + u.1))) ∂occupationTimeMeasure r)
+        ∫ u : Iic r, ∑ i : Fin N, Real.exp ((x i.succ + w i.succ (s + u.val)) -
+            (x i.castSucc + w i.castSucc (s + u.val))) ∂occupationTimeMeasure r)
         (add_tsub_cancel_left s q).symm
     rw [htime]
     congr 1
@@ -201,9 +202,9 @@ theorem exists_smooth_whittaker_doob_semigroup (N : ℕ) :
     apply Finset.sum_congr rfl
     intro i _
     congr 1
-    change (x i.succ + w i.succ (s + u.1)) - (x i.castSucc + w i.castSucc (s + u.1)) =
-      (x i.succ + w i.succ s + (w i.succ (s + u.1) - w i.succ s)) -
-        (x i.castSucc + w i.castSucc s + (w i.castSucc (s + u.1) - w i.castSucc s))
+    change (x i.succ + w i.succ (s + u.val)) - (x i.castSucc + w i.castSucc (s + u.val)) =
+      (x i.succ + w i.succ s + (w i.succ (s + u.val) - w i.succ s)) -
+        (x i.castSucc + w i.castSucc s + (w i.castSucc (s + u.val) - w i.castSucc s))
     ring
   have hterminal (w : InputPaths N) : Y q (U w) (Z w) = X (s + q) x w := by
     funext i

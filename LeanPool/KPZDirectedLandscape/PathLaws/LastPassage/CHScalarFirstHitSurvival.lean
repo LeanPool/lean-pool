@@ -169,7 +169,7 @@ theorem ch_unit_bridge_strict_survival (T : ℝ≥0) (hT : (0 : ℝ) < T)
         (show IsOpen (Set.Ioi (0 : ℝ)) from isOpen_Ioi))
   have hsurj : Function.Surjective (BrownianBridgeGibbs.bridgeUnitTime hT) := by
     intro t
-    refine ⟨⟨t.1 / T, div_nonneg t.2.1 hT.le, (div_le_one hT).2 t.2.2⟩, ?_⟩
+    refine ⟨⟨t.val / T, div_nonneg t.property.1 hT.le, (div_le_one hT).2 t.property.2⟩, ?_⟩
     apply Subtype.ext
     simp only [BrownianBridgeGibbs.bridgeUnitTime, ContinuousMap.coe_mk, zero_add, sub_zero]
     field_simp
@@ -222,9 +222,9 @@ theorem ch_scalar_early_contact_hit {T A : ℝ≥0} (hT : (0 : ℝ) < T)
     (hnear : ∃ t : Set.Icc (0 : ℝ) (T : ℝ), (t : ℝ) ≤ A ∧ p t ≤ δ) :
     p ∈ BrownianBridgeGibbs.bridgeHitEvent A (ContinuousMap.const ℝ≥0 0) δ := by
   obtain ⟨t, ht, hval⟩ := hnear
-  let s : ℝ≥0 := ⟨t.1, t.2.1⟩
+  let s : ℝ≥0 := ⟨t.val, t.property.1⟩
   let f := BrownianBridgeGibbs.bridgePathExtension p
-  have hsT : s ≤ T := t.2.2
+  have hsT : s ≤ T := t.property.2
   have hsA : s ≤ A := ht
   have hf0 : f 0 = p ⟨0, le_rfl, hT.le⟩ := by
     simp [f, BrownianBridgeGibbs.bridgePathExtension]
@@ -232,7 +232,7 @@ theorem ch_scalar_early_contact_hit {T A : ℝ≥0} (hT : (0 : ℝ) < T)
     change p ⟨(min s T : ℝ≥0), (min s T).coe_nonneg, min_le_right _ _⟩ = p t
     apply congrArg p
     apply Subtype.ext
-    change ((min s T : ℝ≥0) : ℝ) = t.1
+    change ((min s T : ℝ≥0) : ℝ) = t.val
     rw [min_eq_left hsT]
     rfl
   -- Apply intermediate values to the negated path, which rises across `-δ`.

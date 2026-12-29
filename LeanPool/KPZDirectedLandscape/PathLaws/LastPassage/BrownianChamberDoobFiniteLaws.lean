@@ -272,7 +272,8 @@ theorem brownianChamberEntranceHistoryLaw_one (n : ℕ) (t : ℕ → ℝ≥0)
       Kernel.const _ (brownianChamberEntranceMeasure n (t 0)) =
       (brownianChamberEntranceMeasure n (t 0)).map (Prod.mk Fin.elim0) := by
     ext A hA
-    rw [Measure.dirac_compProd_apply hA, Measure.map_apply measurable_prodMk_left hA]
+    rw [Measure.dirac_compProd_apply₀ hA.nullMeasurableSet,
+      Measure.map_apply measurable_prodMk_left hA]
     rfl
   rw [brownianChamberEntranceHistoryLaw, brownianChamberEntranceHistoryLaw,
     brownianChamberEntranceHistoryKernel, hd]
@@ -371,7 +372,7 @@ noncomputable def brownianChamberEntranceFinsetLaw (n : ℕ)
     (F : Finset {t : ℝ≥0 // 0 < t}) : Measure (F → BrownianChamber n) := by
   classical
   let times : ℕ → ℝ≥0 := fun k =>
-    if h : k < F.card then ((F.orderIsoOfFin rfl ⟨k, h⟩).1).1 else 1
+    if h : k < F.card then ((F.orderIsoOfFin rfl ⟨k, h⟩).val).val else 1
   exact (brownianChamberEntranceHistoryLaw n times F.card).map
     (fun x i => x ((F.orderIsoOfFin rfl).symm i))
 
@@ -383,12 +384,12 @@ theorem brownianChamberEntranceFinsetLaw_isProbabilityMeasure (n : ℕ)
   classical
   -- The first auxiliary time is positive, whether or not the set is empty.
   let times : ℕ → ℝ≥0 := fun k =>
-    if h : k < F.card then ((F.orderIsoOfFin rfl ⟨k, h⟩).1).1 else 1
+    if h : k < F.card then ((F.orderIsoOfFin rfl ⟨k, h⟩).val).val else 1
   have ht : 0 < times 0 := by
     dsimp [times]
     split
     · rename_i h
-      exact ((F.orderIsoOfFin rfl ⟨0, h⟩).1).2
+      exact ((F.orderIsoOfFin rfl ⟨0, h⟩).val).property
     · exact zero_lt_one
   -- Reindexing the finite history preserves total mass.
   let : IsProbabilityMeasure (brownianChamberEntranceHistoryLaw n times F.card) :=
@@ -403,7 +404,7 @@ theorem brownianChamberEntranceFinsetLaw_apply (n : ℕ)
     (hA : MeasurableSet A) :
     brownianChamberEntranceFinsetLaw n F A =
       let times : ℕ → ℝ≥0 := fun k =>
-        if h : k < F.card then ((F.orderIsoOfFin rfl ⟨k, h⟩).1).1 else 1
+        if h : k < F.card then ((F.orderIsoOfFin rfl ⟨k, h⟩).val).val else 1
       brownianChamberEntranceHistoryLaw n times F.card
         {x | (fun i => x ((F.orderIsoOfFin rfl).symm i)) ∈ A} := by
   classical

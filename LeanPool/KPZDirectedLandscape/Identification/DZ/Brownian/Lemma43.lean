@@ -193,7 +193,7 @@ theorem pi_brownianLaw_lemma43_le {v : ℝ≥0} (hv : 0 < v) (a : Fin 3 → ℝ)
       intro t ht
       have htI : (-(t : ℝ)) ∈ Icc (-1 : ℝ) 1 :=
         ⟨by have : (t : ℝ) ≤ 1 := by exact_mod_cast ht
-            linarith, by have := t.2; linarith⟩
+            linarith, by have := t.val_nonneg; linarith⟩
       have hlt := mul_lt_mul_of_pos_left (h1 _ htI) hu
       apply lemma43_strictMono_fin2
       rw [r0, r1]
@@ -206,8 +206,8 @@ theorem pi_brownianLaw_lemma43_le {v : ℝ≥0} (hv : 0 < v) (a : Fin 3 → ℝ)
           ![a 2 / s, a 1 / s, -(a 0) / s] i * (t : ℝ))
       intro t ht
       have htI : (t : ℝ) ∈ Icc (-1 : ℝ) 1 :=
-        ⟨by have := t.2; linarith, by exact_mod_cast ht⟩
-      have htI' : (t : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨t.2, by exact_mod_cast ht⟩
+        ⟨by have := t.val_nonneg; linarith, by exact_mod_cast ht⟩
+      have htI' : (t : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨t.val_nonneg, by exact_mod_cast ht⟩
       have hlt1 := mul_lt_mul_of_pos_left (h1 _ htI) hu
       have hlt2 := mul_lt_mul_of_pos_left (h2 _ htI') hu
       apply lemma43_strictMono_fin3
