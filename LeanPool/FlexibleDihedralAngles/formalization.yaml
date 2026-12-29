@@ -4,7 +4,8 @@ project:
   name: A flexible polyhedron without self-intersections, all of whose dihedral angles change
   description: A triangulated sphere in three-space with 26 vertices, 72 edges and 48 triangles,
     embedded and homeomorphic to the sphere, flexes through embedded polyhedra while every one of
-    its dihedral angles changes; this answers a question of Sabitov.
+    its dihedral angles changes. Alexandrov and Volokitin proved this answer to Sabitov's
+    question for a polyhedron previously constructed by O. A. Zaslavsky.
   authors:
   - Google DeepMind
   license: Apache-2.0
@@ -20,7 +21,8 @@ sources:
     dihedral angles change during a flex (V. Alexandrov, E. Volokitin)
   relationship: formalizes
   id: https://arxiv.org/abs/2406.14147
-  note: Version v2; Sib. Math. J. 65 (2024); CC BY 4.0.
+  note: Version v2; Sib. Math. J. 65 (2024); CC BY 4.0. The introduction credits O. A.
+    Zaslavsky's 2019 graduate work (reference [14]) with the earlier construction.
 related_formalizations:
 - name: google-deepmind/formal-papers-2024
   id: https://github.com/google-deepmind/formal-papers-2024

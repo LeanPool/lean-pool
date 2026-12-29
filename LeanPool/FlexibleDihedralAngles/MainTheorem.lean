@@ -49,7 +49,8 @@ along which none of its $72$ dihedral angles remains constant, under standard Le
 
 - `alex_volok_eng.tex` (`arXiv:2406.14147v2`):
   Section 1, Problem 1, Theorem 1, and
-  Section 8.
+  Section 8. The introduction credits O. A. Zaslavsky's 2019 graduate work, reference [14],
+  with the earlier construction of the same polyhedron.
 
 ## Formalization Notes
 

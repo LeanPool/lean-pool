@@ -26,8 +26,9 @@ MSC: 52B10, 52C25, 51M20
 
 A flexible polyhedron moves continuously while every face stays rigid. Sabitov asked whether there
 is a closed flexible polyhedron in `ℝ³` without self-intersections all of whose dihedral angles
-change during the flex. Alexandrov and Volokitin answer yes, with a polyhedron of 26 vertices, 72
-edges and 48 triangles, homeomorphic to the sphere.
+change during the flex. Alexandrov and Volokitin answer yes for a sphere-homeomorphic polyhedron
+of 26 vertices, 72 edges and 48 triangles. Their introduction credits O. A. Zaslavsky's 2019
+graduate work for the earlier construction of the same polyhedron.
 
 # The proof
 

@@ -1,12 +1,12 @@
 slug: flexible-dihedral-angles
 title: "A flexible polyhedron without self-intersections, all of whose dihedral angles change"
 summary: >-
-  A flexible polyhedron moves continuously while every face stays rigid. Answering a question of
-  Sabitov, Alexandrov and Volokitin construct a polyhedron in three-space with 26 vertices, 72
-  edges and 48 triangles, homeomorphic to the sphere, which flexes without self-intersections and
-  along whose flex none of the 72 dihedral angles stays constant. The project builds it from a
-  modified Steffen polyhedron, whose own flex is proved continuous, length-preserving and free of
-  self-intersections for small parameters.
+  A flexible polyhedron moves continuously while every face stays rigid. O. A. Zaslavsky first
+  constructed the 26-vertex, 72-edge, 48-triangle polyhedron in his 2019 graduate work, as credited
+  by Alexandrov and Volokitin. Their proof answers Sabitov's question: the polyhedron is
+  homeomorphic to the sphere and has a flex through embedded polyhedra along which all 72
+  dihedral angles vary. The project constructs it from copies of a modified Steffen polyhedron
+  and separately verifies a local embedded flex of the original Steffen polyhedron.
 branch: geometry
 entry_module: LeanPool.FlexibleDihedralAngles
 authors:
@@ -21,7 +21,7 @@ source:
   notes: >-
     The ten files of arxiv/2406.14147 are Google DeepMind's, copied with new module paths and the
     namespace FlexibleDihedralAngles. They use Mathlib and Tau Ceti only. The paper is CC BY 4.0,
-    Sib. Math. J. 65 (2024).
+    Sib. Math. J. 65 (2024). Its introduction cites Zaslavsky's 2019 work as reference [14].
 license: Apache-2.0
 status: verified
 provenance: AI
