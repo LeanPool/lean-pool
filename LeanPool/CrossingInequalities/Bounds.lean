@@ -141,9 +141,10 @@ decreasing_by all_goals omega
 (2019), article 101574). Every finite $4$-planar simple graph `G` with `4 ≤ Nat.card V`
 has at most `6 * Nat.card V - 12` edges.
 
-Theorem 4 of the preprint treats simple topological drawings. The following paragraph
-states an extension without proof. Here independent edges may touch tangentially and meet
-several times. Each distinct interior intersection counts towards the crossing bound. -/
+Theorem 4 of the preprint treats simple topological drawings. The
+[remark at the end of Section 2](https://arxiv.org/pdf/1509.01932v2#page=38) excludes balanced
+lenses in its announced extension. This variant for simple graphs allows balanced lenses
+between independent edges and counts tangencies and repeated interior meetings. -/
 theorem IsKPlanar.ackerman_fourPlanar_ncard_edgeSet_le
     {V : Type u} [Finite V] {G : SimpleGraph V} (h4 : G.IsKPlanar 4) (hV : 4 ≤ Nat.card V) :
     G.edgeSet.ncard + 12 ≤ 6 * Nat.card V := by

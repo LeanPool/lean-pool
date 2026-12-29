@@ -29,12 +29,14 @@ sources:
   - Eyal Ackerman
   type: paper
   id: https://doi.org/10.1016/j.comgeo.2019.101574
-  location: arXiv:1509.01932v2, Theorems 4–6 and the calculation on p. 39
+  location: arXiv:1509.01932v2, Theorems 4–6, the remark on p. 38, and the calculation on p. 39
   relationship: adapts
-  note: Theorem 4 treats simple topological drawings. The paragraph following it announces an extension.
-    We allow repeated meetings and tangencies of independent edges, keep the abstract graph simple and
-    start at n = 4. We obtain the linear estimate and the dense case of the crossing lemma, including
-    its unrounded coefficient.
+  note: >-
+    Theorem 4 treats simple topological drawings. The extension announced and qualified in the
+    remark at the end of Section 2 excludes balanced lenses. The Lean variant for simple graphs
+    starts at n = 4, allows balanced lenses between independent edges, and counts tangencies and
+    repeated meetings. It gives the linear estimate and the dense case of the crossing lemma,
+    including its unrounded coefficient.
 - title: Improving the Crossing Lemma by Finding More Crossings in Sparse Graphs
   authors:
   - János Pach
@@ -139,8 +141,8 @@ review:
     contribution requirements and reuse. The standalone adaptation was also checked for statement alignment,
     dependencies and attribution. This is not human peer review or a Palomar editorial assessment.
 fidelity:
-  divergences: The graph is finite and simple. Independent edges may touch and meet repeatedly. The two
-    orientations of an edge have the same image. All paths are injective, interiors avoid vertices, adjacent
+  divergences: The graph is finite and simple. Independent edges may touch and meet repeatedly,
+    including in balanced lenses. The two orientations of an edge have the same image. All paths are injective, interiors avoid vertices, adjacent
     interiors are disjoint, pairwise interior intersections are finite and no three distinct edges share
     an interior point. The four-planar and stronger linear bounds start at n = 4. The slope-four bound
     starts at n = 3. The unrestricted linear form uses n in place of n − 2. Both cubic bounds require
@@ -155,7 +157,7 @@ limitations:
 alignment:
   namespace: PaperLib.SimpleGraph
   statements:
-  - source: Ackerman, Theorem 4 and its following paragraph
+  - source: Variant of Ackerman, Theorem 4 and the balanced-lens remark at the end of Section 2
     lean: IsKPlanar.ackerman_fourPlanar_ncard_edgeSet_le
     module: Solution
     status: proved

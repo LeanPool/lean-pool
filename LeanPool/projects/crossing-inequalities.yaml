@@ -39,8 +39,11 @@ main_results:
   informal: >-
     If a finite simple graph on at least four vertices has a drawing satisfying all the conditions
     above with at most four pairwise interior meetings along each edge, its edge count is at most six
-    times the vertex count minus twelve.
-  source_ref: Ackerman, arXiv:1509.01932v2, Theorem 4 and the following paragraph.
+    times the vertex count minus twelve. This variant allows balanced lenses between independent
+    edges and counts tangential meetings.
+  source_ref: >-
+    Variant of Ackerman, arXiv:1509.01932v2, Theorem 4 and the remark at the end of Section 2 (p. 38).
+    The extension described in that remark excludes balanced lenses.
 - declaration: PaperLib.SimpleGraph.pach_radoicic_tardos_toth_linear_crossing_le
   informal: For at least three vertices, the crossing number is at least four times the edge count minus 103/6
     times the vertex count less two.
