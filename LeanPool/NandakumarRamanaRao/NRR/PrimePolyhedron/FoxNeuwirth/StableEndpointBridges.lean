@@ -60,13 +60,13 @@ variable {p : Nat}
 def SegmentSafe
     (F G : ContinuousCoordinateMap p) (x : Realization p) : Prop :=
   ∀ t : Set.Icc (0 : Real) 1,
-    (1 - t.1) • F x + t.1 • G x ≠ 0
+    (1 - t.val) • F x + t.val • G x ≠ 0
 
 /-- The jointly continuous straight-segment evaluation map. -/
 noncomputable def segmentFamily
     (F G : ContinuousCoordinateMap p) :
     C(Realization p × Set.Icc (0 : Real) 1, Fin p → Real) where
-  toFun z := (1 - z.2.1) • F z.1 + z.2.1 • G z.1
+  toFun z := (1 - z.2.val) • F z.1 + z.2.val • G z.1
   continuous_toFun := by fun_prop
 
 /-- A safe segment at one point has a positive norm margin, uniformly in the segment parameter. -/
@@ -74,15 +74,15 @@ theorem exists_positive_segment_margin_at
     (F G : ContinuousCoordinateMap p) (x : Realization p)
     (hsafe : SegmentSafe F G x) :
     ∃ m : Real, 0 < m ∧ ∀ t : Set.Icc (0 : Real) 1,
-      m ≤ ‖(1 - t.1) • F x + t.1 • G x‖ := by
+      m ≤ ‖(1 - t.val) • F x + t.val • G x‖ := by
   have hcont : Continuous (fun t : Set.Icc (0 : Real) 1 =>
-      ‖(1 - t.1) • F x + t.1 • G x‖) := by
+      ‖(1 - t.val) • F x + t.val • G x‖) := by
     fun_prop
   obtain ⟨t0, ht0⟩ :=
     IsCompact.exists_isMinOn
       (isCompact_univ : IsCompact (Set.univ : Set (Set.Icc (0 : Real) 1)))
       ⟨⟨0, by norm_num⟩, Set.mem_univ _⟩ hcont.continuousOn
-  refine ⟨‖(1 - t0.1) • F x + t0.1 • G x‖,
+  refine ⟨‖(1 - t0.val) • F x + t0.val • G x‖,
     norm_pos_iff.mpr (hsafe t0), ?_⟩
   intro t
   exact ht0.2 (Set.mem_univ t)
@@ -105,7 +105,7 @@ theorem exists_segmentSafe_ball
   have hclose := hr hprod
   intro hzero
   have hnorm :
-      ‖(1 - t.1) • F x + t.1 • G x‖ < m := by
+      ‖(1 - t.val) • F x + t.val • G x‖ < m := by
     have hd := hclose
     rw [dist_comm, dist_eq_norm] at hd
     have hseg : segmentFamily F G (y, t) = 0 := hzero
@@ -556,7 +556,7 @@ theorem bridgedMap_zeroFreeStraightLine
     (hp : Nat.Prime p) (F : ZeroFreeMap hp)
     (A : StableRegularApproximation hp F.map) :
     ∀ x (t : Set.Icc (0 : Real) 1),
-      (1 - t.1) • F.map x + t.1 • (bridgedMap hp F A).map x ≠ 0 := by
+      (1 - t.val) • F.map x + t.val • (bridgedMap hp F A).map x ≠ 0 := by
   intro x t
   by_cases hb : bridgeWeight hp F A x = 0
   · have hmap : (bridgedMap hp F A).map x = F.map x := by
@@ -565,26 +565,26 @@ theorem bridgedMap_zeroFreeStraightLine
       rw [hb]
       module
     rw [hmap]
-    have hcol : (1 - t.1) • F.map x + t.1 • F.map x = F.map x := by module
+    have hcol : (1 - t.val) • F.map x + t.val • F.map x = F.map x := by module
     rw [hcol]
     exact F.zeroFree x
   · have hbpos : 0 < bridgeWeight hp F A x :=
       lt_of_le_of_ne (bridgeWeight_nonneg hp F A x) (Ne.symm hb)
     have hsafe := segmentSafe_of_bridgeWeight_pos hp F A x hbpos
     let u : Set.Icc (0 : Real) 1 :=
-      ⟨t.1 * bridgeWeight hp F A x, by
+      ⟨t.val * bridgeWeight hp F A x, by
         constructor
-        · exact mul_nonneg t.2.1 (bridgeWeight_nonneg hp F A x)
-        · exact (mul_le_of_le_one_left (bridgeWeight_nonneg hp F A x) t.2.2).trans
+        · exact mul_nonneg t.property.1 (bridgeWeight_nonneg hp F A x)
+        · exact (mul_le_of_le_one_left (bridgeWeight_nonneg hp F A x) t.property.2).trans
             (bridgeWeight_le_one hp F A x)⟩
     have heq :
-        (1 - t.1) • F.map x + t.1 • (bridgedMap hp F A).map x =
-          (1 - u.1) • F.map x + u.1 • A.toRegularApproximation.map x := by
-      change (1 - t.1) • F.map x +
-          t.1 • ((1 - bridgeWeight hp F A x) • F.map x +
+        (1 - t.val) • F.map x + t.val • (bridgedMap hp F A).map x =
+          (1 - u.val) • F.map x + u.val • A.toRegularApproximation.map x := by
+      change (1 - t.val) • F.map x +
+          t.val • ((1 - bridgeWeight hp F A x) • F.map x +
             bridgeWeight hp F A x • A.toRegularApproximation.map x) =
-        (1 - t.1 * bridgeWeight hp F A x) • F.map x +
-          (t.1 * bridgeWeight hp F A x) • A.toRegularApproximation.map x
+        (1 - t.val * bridgeWeight hp F A x) • F.map x +
+          (t.val * bridgeWeight hp F A x) • A.toRegularApproximation.map x
       module
     rw [heq]
     exact hsafe u

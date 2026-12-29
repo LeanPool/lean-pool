@@ -190,7 +190,7 @@ theorem fFun_mem {x : Sphere (n + 1)} (hx : x ∈ sphereBand n) :
       exact div_self <| ne_of_gt <| eqNormSq_pos n hx
 
 theorem continuous_fFun_band :
-    Continuous (fun x : ↥(sphereBand n) => (⟨fFun n x.val, fFun_mem n x.2⟩ : Sphere n)) := by
+    Continuous (fun x : ↥(sphereBand n) => (⟨fFun n x.val, fFun_mem n x.property⟩ : Sphere n)) := by
       refine Continuous.subtype_mk ?_ ?_;
       refine continuous_iff_continuousAt.mpr ?_;
       intro x
@@ -205,13 +205,13 @@ theorem continuous_fFun_band :
               exact continuous_apply _ |> Continuous.comp <| by
                 continuity );
           · fun_prop;
-          · exact ne_of_gt <| Real.sqrt_pos.mpr <| eqNormSq_pos n x.2;
+          · exact ne_of_gt <| Real.sqrt_pos.mpr <| eqNormSq_pos n x.property;
       exact h_cont.tendsto.comp ( continuous_subtypeVal.continuousAt.comp (
         continuous_subtypeVal.continuousAt ) )
 
 /-- The continuous map `band → Sⁿ`. -/
 def bandToSphere : C(↥(sphereBand n), Sphere n) :=
-  ⟨fun x => ⟨fFun n x.val, fFun_mem n x.2⟩, continuous_fFun_band n⟩
+  ⟨fun x => ⟨fFun n x.val, fFun_mem n x.property⟩, continuous_fFun_band n⟩
 
 /-- The inclusion map underlying `Sⁿ → band`: prepend a `0` coordinate. -/
 def gFun (y : Sphere n) : EuclideanSpace ℝ (Fin (n + 2)) :=
@@ -221,7 +221,7 @@ theorem gFun_mem_sphere (y : Sphere n) :
     gFun n y ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 2))) 1 := by
       simp +decide only [gFun, WithLp.equiv_symm_apply, mem_sphere_iff_norm, sub_zero,
         EuclideanSpace.norm_eq, Real.norm_eq_abs, sq_abs, Real.sqrt_eq_one];
-      convert y.2 using 1;
+      convert y.property using 1;
       rw [ mem_sphere_zero_iff_norm, EuclideanSpace.norm_eq ]; norm_num [ Fin.sum_univ_succ ]
 
 theorem gFun_mem_band (y : Sphere n) :
@@ -270,7 +270,7 @@ theorem bandHomotopyFun_ne_zero (p : unitInterval × ↥(sphereBand n)) :
       unfold bandHomotopyFun;
       obtain ⟨i, hi⟩ : ∃ i : Fin (n + 1), p.2.val.val i.succ ≠ 0 := by
         have h_pos : 0 < ∑ i : Fin (n + 1), (p.2.val.val i.succ) ^ 2 := by
-          exact eqNormSq_pos n p.2.2;
+          exact eqNormSq_pos n p.2.property;
         exact not_forall.mp fun h => h_pos.ne' <| Finset.sum_eq_zero fun i _ => by
           simp +decide [ h i ];
       intro h; have := congr_arg ( fun x => x i.succ ) h; norm_num [ hi, sphereToBand,
@@ -278,12 +278,13 @@ theorem bandHomotopyFun_ne_zero (p : unitInterval × ↥(sphereBand n)) :
       by_cases h : p.1.val = 0 <;> simp_all +decide only [ne_eq, div_eq_mul_inv, mul_comm,
         Set.Icc.coe_eq_zero, sub_zero, one_smul, zero_smul, add_zero, one_mul, zero_mul,
         mul_eq_zero, inv_eq_zero, or_false];
-      · exact absurd this ( ne_of_gt ( Real.sqrt_pos.mpr ( eqNormSq_pos n p.2.2 ) ) );
+      · exact absurd this ( ne_of_gt ( Real.sqrt_pos.mpr ( eqNormSq_pos n p.2.property ) ) );
       · exact hi ( by
           nlinarith [ show 0 < ( 1 - p.1.val ) * ( Real.sqrt ( eqNormSq n p.2.val ) ) ⁻¹ +
             p.1.val from by
-            exact add_pos_of_nonneg_of_pos ( mul_nonneg ( sub_nonneg.2 <| p.1.2.2 ) <|
-              inv_nonneg.2 <| Real.sqrt_nonneg _ ) <| lt_of_le_of_ne ( p.1.2.1 ) <| Ne.symm <| by
+            exact add_pos_of_nonneg_of_pos ( mul_nonneg ( sub_nonneg.2 <| p.1.property.2 ) <|
+              inv_nonneg.2 <| Real.sqrt_nonneg _ ) <| lt_of_le_of_ne ( p.1.property.1 ) <| Ne.symm
+                  <| by
               aesop ] )
 
 theorem bandHomotopy_mem_sphere (p : unitInterval × ↥(sphereBand n)) :
@@ -295,7 +296,7 @@ theorem bandHomotopy_mem_band (p : unitInterval × ↥(sphereBand n)) :
     (⟨‖bandHomotopyFun n p‖⁻¹ • bandHomotopyFun n p, bandHomotopy_mem_sphere n p⟩ : Sphere (n + 1))
       ∈ sphereBand n := by
   obtain ⟨i, hi⟩ : ∃ i : Fin (n + 1), p.2.val.val i.succ ≠ 0 := by
-    exact not_forall.mp fun h => absurd (eqNormSq_pos n p.2.2) (by simp [h, eqNormSq])
+    exact not_forall.mp fun h => absurd (eqNormSq_pos n p.2.property) (by simp [h, eqNormSq])
   have h_coord : (‖bandHomotopyFun n p‖⁻¹ • bandHomotopyFun n p) (Fin.succ i) ≠ 0 := by
     have h_ne : bandHomotopyFun n p ≠ 0 := bandHomotopyFun_ne_zero n p
     have h_norm_pos : 0 < ‖bandHomotopyFun n p‖ := norm_pos_iff.mpr h_ne
@@ -317,10 +318,10 @@ theorem bandHomotopy_mem_band (p : unitInterval × ↥(sphereBand n)) :
     have h_coeff_pos : 0 < (1 - (p.1 : ℝ)) * (Real.sqrt (eqNormSq n p.2.val))⁻¹ + (p.1 : ℝ) := by
       by_cases ht : (p.1 : ℝ) = 0
       · rw [ht, sub_zero, one_mul, add_zero]
-        exact inv_pos.mpr (Real.sqrt_pos.mpr (eqNormSq_pos n p.2.2))
-      · have hp1 : 0 < (p.1 : ℝ) := lt_of_le_of_ne p.1.2.1 (Ne.symm ht)
+        exact inv_pos.mpr (Real.sqrt_pos.mpr (eqNormSq_pos n p.2.property))
+      · have hp1 : 0 < (p.1 : ℝ) := lt_of_le_of_ne p.1.property.1 (Ne.symm ht)
         have hp2 : 0 ≤ (1 - (p.1 : ℝ)) * (Real.sqrt (eqNormSq n p.2.val))⁻¹ :=
-          mul_nonneg (sub_nonneg.mpr p.1.2.2) (inv_nonneg.mpr (Real.sqrt_nonneg _))
+          mul_nonneg (sub_nonneg.mpr p.1.property.2) (inv_nonneg.mpr (Real.sqrt_nonneg _))
         linarith
     have := mul_eq_zero.mp this |>.resolve_left h_coeff_pos.ne'
     exact hi this

@@ -47,7 +47,7 @@ def center : SignedInterval :=
   ⟨0, by constructor <;> norm_num⟩
 
 /-- The coordinate projection sending a signed-interval point to its underlying real number. -/
-def coord : SignedInterval → ℝ := fun y => y.1
+def coord : SignedInterval → ℝ := fun y => y.val
 
 instance : Nonempty SignedInterval := ⟨center⟩
 

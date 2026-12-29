@@ -60,10 +60,10 @@ theorem dimShift (hp : Nat.Prime p) : p + 1 = p - 1 + 2 := by
 theorem cylinderVertex_time (hp : Nat.Prime p) {N : Nat}
     (q : (RelativeSubdivisionOneStepCells.cellSystem hp N).Cell) (i : Fin (p + 1)) :
     (RelativeSubdivisionCylinderCombinatorics.vertex (p - 1) q.2
-        (Fin.cast (dimShift hp) i)).2.1 =
-      ((RelativeSubdivisionOneStepCells.cellSystem hp N).vertex q i).time.1 := by
+        (Fin.cast (dimShift hp) i)).2.val =
+      ((RelativeSubdivisionOneStepCells.cellSystem hp N).vertex q i).time.val := by
   obtain ⟨m, rfl⟩ : ∃ m, p = m + 1 := ⟨p - 1, (Nat.succ_pred_eq_of_pos hp.pos).symm⟩
-  change (RelativeSubdivisionCylinderCombinatorics.vertex m q.2 i).2.1 = _
+  change (RelativeSubdivisionCylinderCombinatorics.vertex m q.2 i).2.val = _
   simp [RelativeSubdivisionOneStepCells.cellSystem,
     RelativeSubdivisionOneStepCells.vertex, RelativeSubdivisionOneStepCells.chart,
     RelativeSubdivisionOneStepCells.liftPoint,
@@ -125,7 +125,7 @@ noncomputable def lowerFrozenColumns
     (q : (RelativeSubdivisionOneStepCells.cellSystem hp N).Cell) (k : Fin (p + 1)) : Finset (Fin
       p) :=
   Finset.univ.filter (fun c =>
-    ((RelativeSubdivisionOneStepCells.cellSystem hp N).vertex q (k.succAbove c)).time.1 = 0)
+    ((RelativeSubdivisionOneStepCells.cellSystem hp N).vertex q (k.succAbove c)).time.val = 0)
 
 /-- Coarse lower-simplex index represented by a frozen facet column. -/
 noncomputable def lowerColumnIndex
@@ -135,9 +135,9 @@ noncomputable def lowerColumnIndex
   (augmentedRowEquiv hp).symm
     (Classical.choose
       (RelativeSubdivisionCylinderCombinatorics.vertex_eq_lowerBoundaryVertex_of_time_eq_zero
-        (p - 1) q.2 (Fin.cast (dimShift hp) (k.succAbove c.1))
-        ((cylinderVertex_time hp q (k.succAbove c.1)).trans
-          (Finset.mem_filter.mp c.2).2)))
+        (p - 1) q.2 (Fin.cast (dimShift hp) (k.succAbove c.val))
+        ((cylinderVertex_time hp q (k.succAbove c.val)).trans
+          (Finset.mem_filter.mp c.property).2)))
 
 /-- The frozen-column map is injective. -/
 theorem lowerColumnIndex_injective
@@ -150,31 +150,31 @@ theorem lowerColumnIndex_injective
   have hchoose :
       Classical.choose
         (RelativeSubdivisionCylinderCombinatorics.vertex_eq_lowerBoundaryVertex_of_time_eq_zero
-          (p - 1) q.2 (Fin.cast (dimShift hp) (k.succAbove a.1))
-          ((cylinderVertex_time hp q (k.succAbove a.1)).trans
-            (Finset.mem_filter.mp a.2).2)) =
+          (p - 1) q.2 (Fin.cast (dimShift hp) (k.succAbove a.val))
+          ((cylinderVertex_time hp q (k.succAbove a.val)).trans
+            (Finset.mem_filter.mp a.property).2)) =
       Classical.choose
         (RelativeSubdivisionCylinderCombinatorics.vertex_eq_lowerBoundaryVertex_of_time_eq_zero
-          (p - 1) q.2 (Fin.cast (dimShift hp) (k.succAbove b.1))
-          ((cylinderVertex_time hp q (k.succAbove b.1)).trans
-            (Finset.mem_filter.mp b.2).2)) := by
+          (p - 1) q.2 (Fin.cast (dimShift hp) (k.succAbove b.val))
+          ((cylinderVertex_time hp q (k.succAbove b.val)).trans
+            (Finset.mem_filter.mp b.property).2)) := by
     have := hab
     simpa [lowerColumnIndex] using this
   have hvertex :
-      Fin.cast (dimShift hp) (k.succAbove a.1) =
-        Fin.cast (dimShift hp) (k.succAbove b.1) := by
+      Fin.cast (dimShift hp) (k.succAbove a.val) =
+        Fin.cast (dimShift hp) (k.succAbove b.val) := by
     apply RelativeSubdivisionCylinderCombinatorics.vertex_injective_all (p - 1) q.2
     rw [Classical.choose_spec
         (RelativeSubdivisionCylinderCombinatorics.vertex_eq_lowerBoundaryVertex_of_time_eq_zero
-          (p - 1) q.2 (Fin.cast (dimShift hp) (k.succAbove a.1))
-          ((cylinderVertex_time hp q (k.succAbove a.1)).trans
-            (Finset.mem_filter.mp a.2).2)),
+          (p - 1) q.2 (Fin.cast (dimShift hp) (k.succAbove a.val))
+          ((cylinderVertex_time hp q (k.succAbove a.val)).trans
+            (Finset.mem_filter.mp a.property).2)),
       Classical.choose_spec
         (RelativeSubdivisionCylinderCombinatorics.vertex_eq_lowerBoundaryVertex_of_time_eq_zero
-          (p - 1) q.2 (Fin.cast (dimShift hp) (k.succAbove b.1))
-          ((cylinderVertex_time hp q (k.succAbove b.1)).trans
-            (Finset.mem_filter.mp b.2).2)), hchoose]
-  have hval : (k.succAbove a.1).val = (k.succAbove b.1).val := by
+          (p - 1) q.2 (Fin.cast (dimShift hp) (k.succAbove b.val))
+          ((cylinderVertex_time hp q (k.succAbove b.val)).trans
+            (Finset.mem_filter.mp b.property).2)), hchoose]
+  have hval : (k.succAbove a.val).val = (k.succAbove b.val).val := by
     simpa using congrArg Fin.val hvertex
   exact Fin.eq_of_val_eq hval
 
@@ -296,7 +296,7 @@ theorem oneStepLowerFacetTarget_respects_lower
     (k : Fin (p + 1)) :
     ∀ (i : Fin (p + 1)) (j : Fin p),
       ((RelativeSubdivisionOneStepCells.cellSystem hp A.toRegularApproximation.level).vertex q
-        i).time.1 = 0 →
+        i).time.val = 0 →
       oneStepLowerFacetTarget hp A q k i j =
         (localVertexMap hp (RelativeSubdivisionOneStepCells.cellSystem hp
           A.toRegularApproximation.level)
@@ -315,7 +315,7 @@ theorem oneStepLowerFacetTarget_respects_lower
       lowerFacetPermutation_frozen hp q k c hcFrozen]
     have hi' :
         ((RelativeSubdivisionOneStepCells.cellSystem hp
-          A.toRegularApproximation.level).vertex q (k.succAbove c)).time.1 = 0 := by
+          A.toRegularApproximation.level).vertex q (k.succAbove c)).time.val = 0 := by
       rw [hsucc]
       exact hi
     have hspec := Classical.choose_spec
@@ -341,7 +341,7 @@ def LowerFacetTargets
     (a : Assignment hp C) : Prop :=
   ∀ (q : C.Cell) (k : Fin (p + 1)),
     ∃ target : Fin (p + 1) → Fin p → Real,
-      (∀ i j, (C.vertex q i).time.1 = 0 →
+      (∀ i j, (C.vertex q i).time.val = 0 →
         target i j = (localVertexMap hp C a q).value i j) ∧
       facetDeterminant hp (⟨target⟩ : VertexMap p) k ≠ 0
 

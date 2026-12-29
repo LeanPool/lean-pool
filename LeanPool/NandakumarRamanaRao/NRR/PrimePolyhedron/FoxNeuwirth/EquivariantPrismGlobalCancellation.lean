@@ -75,7 +75,7 @@ def facetFaceIndex
 
 @[simp] theorem facetFaceIndex_val
     (hp : Nat.Prime p) (k : Fin (p + 1)) :
-    (facetFaceIndex hp k).1 = k.1 := rfl
+    (facetFaceIndex hp k).val = k.val := rfl
 
 /-- The local signed facet index is the alternating face sign times the unsigned face index. -/
 theorem facetIndex_eq_faceSign_mul_unsignedFacetIndex
@@ -727,7 +727,7 @@ theorem Result.signature_weighted_boundary_sum_eq_zero
 noncomputable def signatureTime
     (hp : Nat.Prime p) (N L : Nat)
     (s : FacetSignature hp N L) (i : Fin p) : Real :=
-  (globalPoint hp N L (s i)).time.1
+  (globalPoint hp N L (s i)).time.val
 
 /-- A facet signature lies in the lower horizontal layer. -/
 def IsLowerHorizontal

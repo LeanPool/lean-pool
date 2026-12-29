@@ -94,9 +94,16 @@ theorem partition_piece_area_eq
     (i : Fin n) :
     ((partition sites hA hn z).piece i).area =
       z.1.body.area / (n : ℝ) := by
-  have h := EMP.powerPartitionPiece_area_eq (solidBody hA z.1) (sites z.2) hn
-    (BodySpace.area_pos hA z.1) i
-  simpa [partition, EMP.powerPartition, solidBody_area] using h
+  calc
+    ((partition sites hA hn z).piece i).area =
+        PowerDiagram.bodyCellArea (solidBody hA z.1) (sites z.2).pts
+          (EMP.normalizedWeight (solidBody hA z.1) (sites z.2).pts hn
+            (sites z.2).injective_pts) i := by
+      exact EMP.powerPartitionPiece_area (solidBody hA z.1) (sites z.2) hn
+        (BodySpace.area_pos hA z.1) i
+    _ = z.1.body.area / (n : ℝ) :=
+      EMP.normalizedWeight_isEqualArea (solidBody hA z.1) (sites z.2).pts hn
+        (sites z.2).injective_pts i
 
 /-- The **partition witness** at a parameter `z`: the canonical variable-body power partition
 together with its continuously varying children and all the partition facts a refinement step

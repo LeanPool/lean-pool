@@ -39,7 +39,7 @@ namespace BarredPermutation
 -/
 def inversionSet (c : BarredPermutation p) : Finset (Fin p × Fin p) :=
   Finset.univ.filter fun ij =>
-    ij.1.1 < ij.2.1 ∧ (c.rank ij.2).1 < (c.rank ij.1).1
+    ij.1.val < ij.2.val ∧ (c.rank ij.2).val < (c.rank ij.1).val
 
 /-- Number of inversions of the displayed permutation. -/
 def inversionCount (c : BarredPermutation p) : Nat :=

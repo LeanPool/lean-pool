@@ -70,7 +70,7 @@ noncomputable def vectorParameterEquiv
 
 @[simp] theorem vectorParameterEquiv_apply_val
     (κ : MixedFaceCase hp C) (j : Fin p) :
-    ((κ.vectorParameterEquiv hp C j : κ.SelectedVectorParameter hp C).1) =
+    ((κ.vectorParameterEquiv hp C j : κ.SelectedVectorParameter hp C).val) =
       κ.vectorParameter hp C j := rfl
 
 /-- Canonical measurable coordinate split into the selected block and its
@@ -96,32 +96,32 @@ theorem parameterSplit_measurePreserving
 @[simp] theorem parameterSplit_apply_selected
     (κ : MixedFaceCase hp C) (x : MovableParameterSpace hp C)
     (q : κ.SelectedVectorParameter hp C) :
-    (κ.parameterSplit hp C x).1 q = x q.1 := rfl
+    (κ.parameterSplit hp C x).1 q = x q.val := rfl
 
 @[simp] theorem parameterSplit_apply_remaining
     (κ : MixedFaceCase hp C) (x : MovableParameterSpace hp C)
     (q : κ.RemainingMovableParameter hp C) :
-    (κ.parameterSplit hp C x).2 q = x q.1 := rfl
+    (κ.parameterSplit hp C x).2 q = x q.val := rfl
 
 @[simp] theorem parameterSplit_symm_apply_selected
     (κ : MixedFaceCase hp C)
     (y : (κ.SelectedVectorParameter hp C → Real) ×
       (κ.RemainingMovableParameter hp C → Real))
     (q : κ.SelectedVectorParameter hp C) :
-    (κ.parameterSplit hp C).symm y q.1 = y.1 q := by
-  change (if h : κ.IsSelectedVectorParameter hp C q.1 then y.1 ⟨q.1, h⟩
-    else y.2 ⟨q.1, h⟩) = y.1 q
-  simp [q.2]
+    (κ.parameterSplit hp C).symm y q.val = y.1 q := by
+  change (if h : κ.IsSelectedVectorParameter hp C q.val then y.1 ⟨q.val, h⟩
+    else y.2 ⟨q.val, h⟩) = y.1 q
+  simp [q.property]
 
 @[simp] theorem parameterSplit_symm_apply_remaining
     (κ : MixedFaceCase hp C)
     (y : (κ.SelectedVectorParameter hp C → Real) ×
       (κ.RemainingMovableParameter hp C → Real))
     (q : κ.RemainingMovableParameter hp C) :
-    (κ.parameterSplit hp C).symm y q.1 = y.2 q := by
-  change (if h : κ.IsSelectedVectorParameter hp C q.1 then y.1 ⟨q.1, h⟩
-    else y.2 ⟨q.1, h⟩) = y.2 q
-  simp [q.2]
+    (κ.parameterSplit hp C).symm y q.val = y.2 q := by
+  change (if h : κ.IsSelectedVectorParameter hp C q.val then y.1 ⟨q.val, h⟩
+    else y.2 ⟨q.val, h⟩) = y.2 q
+  simp [q.property]
 
 /-- The local parameter at the selected vertex and coordinate `j` belongs to
 the selected block. -/

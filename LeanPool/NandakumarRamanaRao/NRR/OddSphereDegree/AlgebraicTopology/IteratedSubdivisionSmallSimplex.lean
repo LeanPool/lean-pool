@@ -106,15 +106,18 @@ theorem prefixBarycenter_val_eq_stepVertices (n : ℕ) (π : Equiv.Perm (Fin (n 
       exact Finset.mem_image.mpr
         ⟨⟨y.val, Nat.lt_succ_of_le hyk⟩, Finset.mem_univ _, Fin.ext rfl⟩
   ext j
-  simp only [prefixBarycenter, FiniteSimplex.map, FiniteSimplex.barycenter,
-    FunOnFinite.linearMap_apply_apply, Fintype.card_fin, Nat.cast_add, Nat.cast_one,
-    stepVertices, stdVerts, Pi.smul_apply, Finset.sum_apply, smul_eq_mul]
+  change (FunOnFinite.linearMap ℝ ℝ (prefixVertex n π k)
+      (FiniteSimplex.barycenter (X := Fin (k.val + 1)) (𝕜 := ℝ))) j = _
+  simp only [FunOnFinite.linearMap_apply_apply, stepVertices, stdVerts, Pi.smul_apply,
+    Finset.sum_apply, smul_eq_mul]
   rw [← hI, Finset.sum_image (fun a _ b _ hab => hι hab)]
   simp only [Finset.sum_filter, Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i _
   by_cases hij : j = π (ι i)
-  · simp [prefixVertex, ι, hij]
+  · simp only [prefixVertex, ι, hij, Pi.single_eq_same, mul_one]
+    change (Fintype.card (Fin (k.val + 1)) : ℝ)⁻¹ = _
+    norm_num [Fintype.card_fin]
   · simp [prefixVertex, ι, hij, eq_comm]
 
 theorem affineSubdivLinear_stdVerts (n : ℕ) (π : Equiv.Perm (Fin (n + 1)))
