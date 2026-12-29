@@ -20,7 +20,6 @@ import hashlib
 import json
 import logging
 import os
-import re
 import subprocess
 import time
 from collections.abc import Callable, Sequence
@@ -52,8 +51,6 @@ QUALITY_INPUTS = (
     "python/lean_pool/indexes.py",
 )
 GLOBAL_INPUTS = SHARED_INPUTS + LINT_INPUTS + QUALITY_INPUTS
-# The whole content of a hash file that Lake writes beside a compiled file.
-LAKE_HASH = re.compile(r"[0-9a-f]{16}")
 WORKERS_VARIABLE = "LEAN_POOL_VALIDATION_WORKERS"
 # Quality audits are single-threaded Lean processes with about 1 GB of private
 # memory; imported .olean files are memory-mapped and shared between processes.
@@ -218,22 +215,6 @@ def _file_digest(path: Path) -> str:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def _compiled_digest(path: Path) -> str:
-    """Identify a compiled file by the content hash Lake stored beside it.
-
-    Lake writes ``<file>.hash`` whenever it writes the file, and trusts it to
-    decide what to rebuild, so the pool's tens of gigabytes of compiled files
-    need not be read again. A file without a usable hash is hashed here.
-    """
-    try:
-        recorded = path.with_name(path.name + ".hash").read_text().strip()
-    except (OSError, UnicodeDecodeError):
-        return _file_digest(path)
-    if LAKE_HASH.fullmatch(recorded) and path.is_file():
-        return f"lake:{recorded}"
-    return _file_digest(path)
-
-
 def read_receipts(path: Path) -> dict[str, dict[str, Any]]:
     """Read a receipts file; a missing or corrupt one holds no receipts."""
     try:
@@ -314,14 +295,13 @@ class ValidationCache:
             inventories=self.inventories,
             imported_sources=self.imported_sources,
         )
-        outputs = _challenge_compiled_inputs(self.root, paths) if compiled else set()
-        paths.update(outputs)
+        if compiled:
+            paths.update(_challenge_compiled_inputs(self.root, paths))
         paths.update(self.root / name for name in global_inputs)
         inputs = {}
         for path in sorted(paths):
             if path not in self.digests:
-                digest = _compiled_digest if path in outputs else _file_digest
-                self.digests[path] = digest(path)
+                self.digests[path] = _file_digest(path)
             inputs[path.relative_to(self.root).as_posix()] = self.digests[path]
         return inputs
 

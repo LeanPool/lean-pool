@@ -100,7 +100,7 @@ the pull request it checks.
 
 An ordinary run then spent 43 minutes with one file to compile
 ([job](https://github.com/LeanPool/lean-pool/actions/runs/52401642884/job/162092195381)).
-Three steps read far more than they needed:
+Two steps read more than they needed:
 
 - `setup-uv` looked for `pyproject.toml` and `uv.lock` in the whole restored
   build, for 3 minutes 14 seconds. `cache-dependency-glob` now names both files.
@@ -109,9 +109,10 @@ Three steps read far more than they needed:
   regular expression on every line. One pass per file now serves all of them, on
   every core, and a pattern runs only on lines that contain its plain-text
   literals.
-- The challenge pairs took 6 minutes 46 seconds although 712 of 713 were cached.
-  Their fingerprints read and hashed every compiled file the pairs can load.
-  They now use the content hash that Lake stores beside each file and trusts.
+
+Challenge validation took 6 minutes 46 seconds with 712 of 713 pairs cached.
+Challenge receipts still hash the compiled bytes that Lean can load, so restoring
+different bytes invalidates a cached pass even when a Lake sidecar is unchanged.
 
 Documentation retains its separate, integrity-checked SQLite checkpoints. They
 still depend on available cache capacity; this change reduces duplicate data
