@@ -572,7 +572,7 @@ theorem lineDeriv_parameterizedSmoothedVelocity_zero_apply_one :
       0 (1 : Fin 3) = (angularSpeed : ℂ) := by
   have hvalue : (parameterizedRadialProfile h).value (0 : WholePlane) = 1 := by
     apply parameterizedRadialProfile_value_one
-    have := h.2.2
+    have := h.property.2
     simp only [norm_zero]
     linarith
   change (∂_{wholePlaneBasis (0 : Fin 2)}

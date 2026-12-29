@@ -255,7 +255,7 @@ theorem exists_hasSum_axialLiftH2_of_summable_norm_sq (b : ℤ → TransverseC3H
     refine isClosed_productH2Submodule.mem_of_tendsto hpair ?_
     filter_upwards with s
     rw [← AddSubmonoidClass.coe_finsetSum]
-    exact (∑ K ∈ s, axialLiftH2 K (b K)).2
+    exact (∑ K ∈ s, axialLiftH2 K (b K)).property
   refine ⟨⟨(V, a), hmemB⟩, ?_, ?_⟩
   · refine tendsto_subtype_rng.mpr (hpair.congr fun s => ?_)
     rw [AddSubmonoidClass.coe_finsetSum]
