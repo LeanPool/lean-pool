@@ -404,8 +404,7 @@ private theorem openOpen_disjoint_equiv_pairing_first
     exact congrArg Subtype.val h ▸ rhs_j_rewire
   rw [lhs_val, rhs_val]
 
-private theorem openOpen_disjoint_equiv_pairing_comm
-    (W : Fragment α) {i j k l : α}
+private theorem openOpen_disjoint_equiv_pairing_comm (W : Fragment α) {i j k l : α}
     (hij : i ≠ j) (hkl : k ≠ l)
     (hik : i ≠ k) (hil : i ≠ l) (hjk : j ≠ k) (hjl : j ≠ l)
     (hopen_ij : W.pairing (W.boundaryFlag i) ≠ W.boundaryFlag j)
@@ -417,8 +416,7 @@ private theorem openOpen_disjoint_equiv_pairing_comm
     (f : (((W.gluePairOpen i j hij hopen_ij).gluePairOpen
       ⟨k, hik.symm, hjk.symm⟩ ⟨l, hil.symm, hjl.symm⟩
       (fun h => hkl (congrArg Subtype.val h))
-      (openOpen_second_open_ij W hij hik hil hjk hjl
-        hopen_ij hopen_kl hfar_ik hfar_jk))).Flag) :
+      (openOpen_second_open_ij W hij hik hil hjk hjl hopen_ij hopen_kl hfar_ik hfar_jk))).Flag) :
     doubleSurvivingSwap W hik hil hjk hjl ((((W.gluePairOpen i j hij hopen_ij).gluePairOpen
       ⟨k, hik.symm, hjk.symm⟩ ⟨l, hil.symm, hjl.symm⟩
       (fun h => hkl (congrArg Subtype.val h))
@@ -427,8 +425,7 @@ private theorem openOpen_disjoint_equiv_pairing_comm
       ((((W.gluePairOpen k l hkl hopen_kl).gluePairOpen
       ⟨i, hik, hil⟩ ⟨j, hjk, hjl⟩
       (fun h => hij (congrArg Subtype.val h))
-      (openOpen_second_open_kl W hkl hik hil hjk hjl
-        hopen_ij hopen_kl hfar_ik hfar_il)).relabel
+      (openOpen_second_open_kl W hkl hik hil hjk hjl hopen_ij hopen_kl hfar_ik hfar_il)).relabel
         (swapLabelEquiv hik hil hjk hjl).symm)).pairing (doubleSurvivingSwap W hik hil hjk
             hjl f) := by
   classical
@@ -470,23 +467,18 @@ private theorem openOpen_disjoint_equiv_pairing_comm
   · exact openOpen_disjoint_equiv_pairing_first W hij hkl hik hil hjk hjl hopen_ij hopen_kl
       hfar_ik hfar_il hfar_jk hfar_jl f hpi
   · -- ═══════ PARTNER IS bF j ═══════
-    have lhs_inner : (rewire hopen_ij f.val).val =
-        W.pairing (W.boundaryFlag i) :=
+    have lhs_inner : (rewire hopen_ij f.val).val = W.pairing (W.boundaryFlag i) :=
       rewire_val_right' hpi hpj
     have lhs_inner_ne_k : (rewire hopen_ij f.val).val ≠ W.boundaryFlag k := by
       rw [lhs_inner]; exact hfar_ik
     have lhs_inner_ne_l : (rewire hopen_ij f.val).val ≠ W.boundaryFlag l := by
       rw [lhs_inner]; exact hfar_il
-    have lhs_outer_ne_k : Wij.pairing f.val ≠
-        Wij.boundaryFlag ⟨k, hik.symm, hjk.symm⟩ := fun h =>
+    have lhs_outer_ne_k : Wij.pairing f.val ≠ Wij.boundaryFlag ⟨k, hik.symm, hjk.symm⟩ := fun h =>
       lhs_inner_ne_k (congrArg Subtype.val h)
-    have lhs_outer_ne_l : Wij.pairing f.val ≠
-        Wij.boundaryFlag ⟨l, hil.symm, hjl.symm⟩ := fun h =>
+    have lhs_outer_ne_l : Wij.pairing f.val ≠ Wij.boundaryFlag ⟨l, hil.symm, hjl.symm⟩ := fun h =>
       lhs_inner_ne_l (congrArg Subtype.val h)
-    have lhs_val : (rewire hopen_ij_kl f).val.val =
-        W.pairing (W.boundaryFlag i) := by
-      have h := rewire_val_ne' (hopen := hopen_ij_kl) lhs_outer_ne_k
-        lhs_outer_ne_l
+    have lhs_val : (rewire hopen_ij_kl f).val.val = W.pairing (W.boundaryFlag i) := by
+      have h := rewire_val_ne' (hopen := hopen_ij_kl) lhs_outer_ne_k lhs_outer_ne_l
       exact congrArg Subtype.val h ▸ lhs_inner
     -- RHS: rewire(kl) takes its else branch, leaving bFj; rewire(ij)
     --   then takes its second branch, giving rewire(kl) at bFi,
@@ -498,85 +490,67 @@ private theorem openOpen_disjoint_equiv_pairing_comm
       change W.pairing f.val.val ≠ W.boundaryFlag l
       rw [hpj]; exact fun h => hjl (W.boundaryFlag_injective h)
     have rhs_inner : (rewire hopen_kl g.val).val = W.boundaryFlag j := by
-      have h := @rewire_val_ne' _ W k l hopen_kl g.val rhs_inner_ne_k
-        rhs_inner_ne_l
+      have h := @rewire_val_ne' _ W k l hopen_kl g.val rhs_inner_ne_k rhs_inner_ne_l
       rw [h]; exact hpj
     have rhs_inner_ne_i : (rewire hopen_kl g.val).val ≠ W.boundaryFlag i := by
       rw [rhs_inner]; exact fun h => hij.symm (W.boundaryFlag_injective h)
-    have rhs_outer_ne_i : Wkl.pairing g.val ≠
-        Wkl.boundaryFlag ⟨i, hik, hil⟩ := fun h =>
+    have rhs_outer_ne_i : Wkl.pairing g.val ≠ Wkl.boundaryFlag ⟨i, hik, hil⟩ := fun h =>
       rhs_inner_ne_i (congrArg Subtype.val h)
-    have rhs_outer_eq_j : Wkl.pairing g.val =
-        Wkl.boundaryFlag ⟨j, hjk, hjl⟩ :=
+    have rhs_outer_eq_j : Wkl.pairing g.val = Wkl.boundaryFlag ⟨j, hjk, hjl⟩ :=
       Subtype.ext rhs_inner
     have rhs_i_rewire : (rewire hopen_kl (glueBoundaryFlag W k l
         ⟨i, hik, hil⟩)).val = W.pairing (W.boundaryFlag i) :=
       rewire_val_ne' hfar_ik hfar_il
-    have rhs_val : (rewire hopen_kl_ij g).val.val =
-        W.pairing (W.boundaryFlag i) := by
-      have h := rewire_val_right' (hopen := hopen_kl_ij) rhs_outer_ne_i
-        rhs_outer_eq_j
+    have rhs_val : (rewire hopen_kl_ij g).val.val = W.pairing (W.boundaryFlag i) := by
+      have h := rewire_val_right' (hopen := hopen_kl_ij) rhs_outer_ne_i rhs_outer_eq_j
       exact congrArg Subtype.val h ▸ rhs_i_rewire
     rw [lhs_val, rhs_val]
   · -- ═══════ PARTNER IS bF k ═══════
-    have lhs_inner : (rewire hopen_ij f.val).val = W.pairing f.val.val :=
-      rewire_val_ne' hpi hpj
+    have lhs_inner : (rewire hopen_ij f.val).val = W.pairing f.val.val := rewire_val_ne' hpi hpj
     have lhs_inner_eq_k : (rewire hopen_ij f.val).val = W.boundaryFlag k := by
       rw [lhs_inner, hpk]
-    have lhs_outer_eq_k : Wij.pairing f.val =
-        Wij.boundaryFlag ⟨k, hik.symm, hjk.symm⟩ :=
+    have lhs_outer_eq_k : Wij.pairing f.val = Wij.boundaryFlag ⟨k, hik.symm, hjk.symm⟩ :=
       Subtype.ext lhs_inner_eq_k
     have lhs_l_rewire : (rewire hopen_ij (glueBoundaryFlag W i j
         ⟨l, hil.symm, hjl.symm⟩)).val = W.pairing (W.boundaryFlag l) :=
       rewire_val_ne' hfar_li hfar_lj
-    have lhs_val : (rewire hopen_ij_kl f).val.val =
-        W.pairing (W.boundaryFlag l) := by
+    have lhs_val : (rewire hopen_ij_kl f).val.val = W.pairing (W.boundaryFlag l) := by
       have h := rewire_val_left' (hopen := hopen_ij_kl) lhs_outer_eq_k
       exact congrArg Subtype.val h ▸ lhs_l_rewire
     -- RHS: rewire(kl) takes its first branch, giving W.pairing bFl;
     --   rewire(ij) then takes its else branch, leaving it there.
     have rhs_inner_eq_k : W.pairing g.val.val = W.boundaryFlag k := by
       change W.pairing f.val.val = W.boundaryFlag k; exact hpk
-    have rhs_inner : (rewire hopen_kl g.val).val =
-        W.pairing (W.boundaryFlag l) :=
+    have rhs_inner : (rewire hopen_kl g.val).val = W.pairing (W.boundaryFlag l) :=
       @rewire_val_left' _ W k l hopen_kl g.val rhs_inner_eq_k
     have rhs_inner_ne_i : (rewire hopen_kl g.val).val ≠ W.boundaryFlag i := by
       rw [rhs_inner]; exact hfar_li
     have rhs_inner_ne_j : (rewire hopen_kl g.val).val ≠ W.boundaryFlag j := by
       rw [rhs_inner]; exact hfar_lj
-    have rhs_outer_ne_i : Wkl.pairing g.val ≠
-        Wkl.boundaryFlag ⟨i, hik, hil⟩ := fun h =>
+    have rhs_outer_ne_i : Wkl.pairing g.val ≠ Wkl.boundaryFlag ⟨i, hik, hil⟩ := fun h =>
       rhs_inner_ne_i (congrArg Subtype.val h)
-    have rhs_outer_ne_j : Wkl.pairing g.val ≠
-        Wkl.boundaryFlag ⟨j, hjk, hjl⟩ := fun h =>
+    have rhs_outer_ne_j : Wkl.pairing g.val ≠ Wkl.boundaryFlag ⟨j, hjk, hjl⟩ := fun h =>
       rhs_inner_ne_j (congrArg Subtype.val h)
-    have rhs_val : (rewire hopen_kl_ij g).val.val =
-        W.pairing (W.boundaryFlag l) := by
-      have h := rewire_val_ne' (hopen := hopen_kl_ij) rhs_outer_ne_i
-        rhs_outer_ne_j
+    have rhs_val : (rewire hopen_kl_ij g).val.val = W.pairing (W.boundaryFlag l) := by
+      have h := rewire_val_ne' (hopen := hopen_kl_ij) rhs_outer_ne_i rhs_outer_ne_j
       exact congrArg Subtype.val h ▸ rhs_inner
     rw [lhs_val, rhs_val]
   · -- ═══════ PARTNER IS bF l ═══════
-    have lhs_inner : (rewire hopen_ij f.val).val = W.pairing f.val.val :=
-      rewire_val_ne' hpi hpj
+    have lhs_inner : (rewire hopen_ij f.val).val = W.pairing f.val.val := rewire_val_ne' hpi hpj
     have lhs_inner_eq_l : (rewire hopen_ij f.val).val = W.boundaryFlag l := by
       rw [lhs_inner, hpl]
     have lhs_inner_ne_k : (rewire hopen_ij f.val).val ≠ W.boundaryFlag k := by
       rw [lhs_inner_eq_l]
       exact fun h => hkl.symm (W.boundaryFlag_injective h)
-    have lhs_outer_ne_k : Wij.pairing f.val ≠
-        Wij.boundaryFlag ⟨k, hik.symm, hjk.symm⟩ :=
+    have lhs_outer_ne_k : Wij.pairing f.val ≠ Wij.boundaryFlag ⟨k, hik.symm, hjk.symm⟩ :=
       fun h => lhs_inner_ne_k (congrArg Subtype.val h)
-    have lhs_outer_eq_l : Wij.pairing f.val =
-        Wij.boundaryFlag ⟨l, hil.symm, hjl.symm⟩ :=
+    have lhs_outer_eq_l : Wij.pairing f.val = Wij.boundaryFlag ⟨l, hil.symm, hjl.symm⟩ :=
       Subtype.ext lhs_inner_eq_l
     have lhs_k_rewire : (rewire hopen_ij (glueBoundaryFlag W i j
         ⟨k, hik.symm, hjk.symm⟩)).val = W.pairing (W.boundaryFlag k) :=
       rewire_val_ne' hfar_ki hfar_kj
-    have lhs_val : (rewire hopen_ij_kl f).val.val =
-        W.pairing (W.boundaryFlag k) := by
-      have h := rewire_val_right' (hopen := hopen_ij_kl) lhs_outer_ne_k
-        lhs_outer_eq_l
+    have lhs_val : (rewire hopen_ij_kl f).val.val = W.pairing (W.boundaryFlag k) := by
+      have h := rewire_val_right' (hopen := hopen_ij_kl) lhs_outer_ne_k lhs_outer_eq_l
       exact congrArg Subtype.val h ▸ lhs_k_rewire
     -- RHS: rewire(kl) takes its second branch, giving W.pairing bFk;
     --   rewire(ij) then takes its else branch, leaving it there.
@@ -1002,8 +976,7 @@ private theorem oneCross_ik_second_open_ij
     fun h => hfar_jl (W.pairing_boundaryFlag_comm h)
   exact hfar_lj (lhs_val.symm ▸ congrArg Subtype.val heq)
 
-private theorem oneCross_ik_equiv_pairing_comm
-    (W : Fragment α) {i j k l : α}
+private theorem oneCross_ik_equiv_pairing_comm (W : Fragment α) {i j k l : α}
     (hij : i ≠ j) (hkl : k ≠ l)
     (hik : i ≠ k) (hil : i ≠ l) (hjk : j ≠ k) (hjl : j ≠ l)
     (hopen_ij : W.pairing (W.boundaryFlag i) ≠ W.boundaryFlag j)
@@ -1013,8 +986,7 @@ private theorem oneCross_ik_equiv_pairing_comm
     (f : (((W.gluePairOpen i j hij hopen_ij).gluePairOpen
       ⟨k, hik.symm, hjk.symm⟩ ⟨l, hil.symm, hjl.symm⟩
       (fun h => hkl (congrArg Subtype.val h))
-      (oneCross_ik_second_open_kl W hij hkl hik hil hjk hjl hopen_ij hcross
-        hfar_jl))).Flag) :
+      (oneCross_ik_second_open_kl W hij hkl hik hil hjk hjl hopen_ij hcross hfar_jl))).Flag) :
     doubleSurvivingSwap W hik hil hjk hjl ((((W.gluePairOpen i j hij hopen_ij).gluePairOpen
       ⟨k, hik.symm, hjk.symm⟩ ⟨l, hil.symm, hjl.symm⟩
       (fun h => hkl (congrArg Subtype.val h))
@@ -1023,8 +995,7 @@ private theorem oneCross_ik_equiv_pairing_comm
       ((((W.gluePairOpen k l hkl hopen_kl).gluePairOpen
       ⟨i, hik, hil⟩ ⟨j, hjk, hjl⟩
       (fun h => hij (congrArg Subtype.val h))
-      (oneCross_ik_second_open_ij W hij hkl hik hil hjk hjl hopen_kl hcross
-        hfar_jl)).relabel
+      (oneCross_ik_second_open_ij W hij hkl hik hil hjk hjl hopen_kl hcross hfar_jl)).relabel
         (swapLabelEquiv hik hil hjk hjl).symm)).pairing (doubleSurvivingSwap W hik hil hjk
             hjl f) := by
   classical
@@ -1034,27 +1005,20 @@ private theorem oneCross_ik_equiv_pairing_comm
   let Wij := W.gluePairOpen i j hij hopen_ij
   let Wkl := W.gluePairOpen k l hkl hopen_kl
   let g := doubleSurvivingSwap W hik hil hjk hjl f
-  change (rewire (oneCross_ik_second_open_kl W hij hkl hik hil hjk hjl hopen_ij
-    hcross hfar_jl)
+  change (rewire (oneCross_ik_second_open_kl W hij hkl hik hil hjk hjl hopen_ij hcross hfar_jl)
          f).val.val =
-       (rewire (oneCross_ik_second_open_ij W hij hkl hik hil hjk hjl hopen_kl
-         hcross hfar_jl)
+       (rewire (oneCross_ik_second_open_ij W hij hkl hik hil hjk hjl hopen_kl hcross hfar_jl)
          g).val.val
   have hgval : g.val.val = f.val.val := rfl
-  have hki : W.pairing (W.boundaryFlag k) = W.boundaryFlag i :=
-    W.pairing_boundaryFlag_comm hcross
+  have hki : W.pairing (W.boundaryFlag k) = W.boundaryFlag i := W.pairing_boundaryFlag_comm hcross
   have hfar_jk : W.pairing (W.boundaryFlag j) ≠ W.boundaryFlag k := fun h =>
-    hij (W.boundaryFlag_injective (hki.symm.trans (W.pairing_boundaryFlag_comm
-      h)))
+    hij (W.boundaryFlag_injective (hki.symm.trans (W.pairing_boundaryFlag_comm h)))
   have hfar_lj : W.pairing (W.boundaryFlag l) ≠ W.boundaryFlag j :=
     fun h => hfar_jl (W.pairing_boundaryFlag_comm h)
   have hfar_li : W.pairing (W.boundaryFlag l) ≠ W.boundaryFlag i := fun h =>
-    hkl (W.boundaryFlag_injective (hcross.symm.trans
-      (W.pairing_boundaryFlag_comm h)))
-  let hopen_ij_kl := oneCross_ik_second_open_kl W hij hkl hik hil hjk hjl
-    hopen_ij hcross hfar_jl
-  let hopen_kl_ij := oneCross_ik_second_open_ij W hij hkl hik hil hjk hjl
-    hopen_kl hcross hfar_jl
+    hkl (W.boundaryFlag_injective (hcross.symm.trans (W.pairing_boundaryFlag_comm h)))
+  let hopen_ij_kl := oneCross_ik_second_open_kl W hij hkl hik hil hjk hjl hopen_ij hcross hfar_jl
+  let hopen_kl_ij := oneCross_ik_second_open_ij W hij hkl hik hil hjk hjl hopen_kl hcross hfar_jl
   -- Case split: partner = bFj, bFl, or none (bFi and bFk are impossible)
   by_cases hpj : W.pairing f.val.val = W.boundaryFlag j
   · -- ═══════ PARTNER IS bF j: BOTH ORDERS GIVE W.pairing (bF l) ═══════
@@ -1066,13 +1030,11 @@ private theorem oneCross_ik_equiv_pairing_comm
         exact this
       exact absurd (Subtype.ext hfk) f.prop.1
     -- LHS: inner ij right branch → val = W.pairing(bFi) = bFk
-    have lhs_inner : (rewire hopen_ij f.val).val =
-        W.pairing (W.boundaryFlag i) :=
+    have lhs_inner : (rewire hopen_ij f.val).val = W.pairing (W.boundaryFlag i) :=
       rewire_val_right' hpi hpj
     have lhs_inner_eq_k : (rewire hopen_ij f.val).val = W.boundaryFlag k := by
       rw [lhs_inner, hcross]
-    have lhs_outer_eq_k : Wij.pairing f.val =
-        Wij.boundaryFlag ⟨k, hik.symm, hjk.symm⟩ :=
+    have lhs_outer_eq_k : Wij.pairing f.val = Wij.boundaryFlag ⟨k, hik.symm, hjk.symm⟩ :=
       Subtype.ext lhs_inner_eq_k
     -- Outer: first branch, giving the ij-glue's pairing at l'; and
     --   rewire(ij) at bFl takes its else branch, so that is
@@ -1080,8 +1042,7 @@ private theorem oneCross_ik_equiv_pairing_comm
     have lhs_l_rewire : (rewire hopen_ij (glueBoundaryFlag W i j
         ⟨l, hil.symm, hjl.symm⟩)).val = W.pairing (W.boundaryFlag l) :=
       rewire_val_ne' hfar_li hfar_lj
-    have lhs_val : (rewire hopen_ij_kl f).val.val =
-        W.pairing (W.boundaryFlag l) := by
+    have lhs_val : (rewire hopen_ij_kl f).val.val = W.pairing (W.boundaryFlag l) := by
       have h := rewire_val_left' (hopen := hopen_ij_kl) lhs_outer_eq_k
       exact congrArg Subtype.val h ▸ lhs_l_rewire
     -- RHS: inner kl else (bFj ≠ bFk, ≠ bFl) → val = bFj
@@ -1097,21 +1058,17 @@ private theorem oneCross_ik_equiv_pairing_comm
     -- outer ij: = bFj → second branch → (gluePairOpen kl).pairing(bFi')
     have rhs_ne_i : (rewire hopen_kl g.val).val ≠ W.boundaryFlag i := by
       rw [rhs_inner]; exact fun h => hij.symm (W.boundaryFlag_injective h)
-    have rhs_outer_ne_i : Wkl.pairing g.val ≠
-        Wkl.boundaryFlag ⟨i, hik, hil⟩ := fun h =>
+    have rhs_outer_ne_i : Wkl.pairing g.val ≠ Wkl.boundaryFlag ⟨i, hik, hil⟩ := fun h =>
       rhs_ne_i (congrArg Subtype.val h)
-    have rhs_outer_eq_j : Wkl.pairing g.val =
-        Wkl.boundaryFlag ⟨j, hjk, hjl⟩ :=
+    have rhs_outer_eq_j : Wkl.pairing g.val = Wkl.boundaryFlag ⟨j, hjk, hjl⟩ :=
       Subtype.ext rhs_inner
     -- rewire(kl) at bFi takes its first branch, W.pairing bFi being
     --   bFk, giving W.pairing bFl.
     have rhs_i_rewire : (rewire hopen_kl (glueBoundaryFlag W k l
         ⟨i, hik, hil⟩)).val = W.pairing (W.boundaryFlag l) :=
       rewire_val_left' hcross
-    have rhs_val : (rewire hopen_kl_ij g).val.val =
-        W.pairing (W.boundaryFlag l) := by
-      have h := rewire_val_right' (hopen := hopen_kl_ij) rhs_outer_ne_i
-        rhs_outer_eq_j
+    have rhs_val : (rewire hopen_kl_ij g).val.val = W.pairing (W.boundaryFlag l) := by
+      have h := rewire_val_right' (hopen := hopen_kl_ij) rhs_outer_ne_i rhs_outer_eq_j
       exact congrArg Subtype.val h ▸ rhs_i_rewire
     rw [lhs_val, rhs_val]
   · by_cases hpl : W.pairing f.val.val = W.boundaryFlag l
