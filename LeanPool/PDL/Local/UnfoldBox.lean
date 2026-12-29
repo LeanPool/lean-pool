@@ -735,9 +735,10 @@ theorem boxHelperTP α (ℓ : TP α) :
       · rw [F_mem_iff_neg α ℓ φ] at φ_in_F
         rcases φ_in_F with ⟨τ, τ_in, φ_def, not_ℓ_τ⟩
         subst φ_def
-        simp_all [signature, conEval]
-        specialize w_sign (~τ) τ
-        aesop (rule_sets := [-default])
+        have ℓ_iff := signature_iff.mp w_sign ⟨τ, τ_in⟩ (List.mem_attach _ _)
+        rw [not_ℓ_τ] at ℓ_iff
+        simp only [evaluate]
+        exact fun τ_true => Bool.false_ne_true (ℓ_iff.mpr τ_true)
       · aesop (rule_sets := [-default])
 
 theorem guardToStar (x : Nat) β χ0 χ1 ρ ψ
