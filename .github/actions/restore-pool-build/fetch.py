@@ -254,7 +254,7 @@ def main() -> None:
     fetching = commands.add_parser("fetch")
     fetching.add_argument("artifact", type=int)
     fetching.add_argument("destination", type=Path)
-    fetching.add_argument("--workers", type=int, default=16)
+    fetching.add_argument("--workers", type=int, default=8)
     arguments = parser.parse_args()
     finds = arguments.command == "find"
     identifier = int(arguments.name.read_text()) if finds else arguments.artifact

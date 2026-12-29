@@ -220,29 +220,36 @@ these four jobs, so the time of the deletions themselves is the better estimate.
 
 A restore spent two to three minutes on the download and seven to eight on
 creating two million files. A job already keeps `.lake` on a btrfs filesystem in
-one file (see below), so main now saves that file (`image-pool-build`) and
+one file (see below), so main now saves that file (`save-pool-build`) and
 `restore-pool-build` mounts it in place of the empty one.
 
-Four jobs unpacked both formats on one runner each
-([first](https://github.com/LeanPool/lean-pool/actions/runs/52417897697),
-[others](https://github.com/LeanPool/lean-pool/actions/runs/52434445509)):
+The Actions cache is a poor place for it. `actions/cache` writes what it
+downloads to the disk and then unpacks it to the disk again. All its requests use
+one link that expires after ten minutes, which a slow runner needs longer than.
+So the file is an uncompressed workflow artifact, and `fetch.py` reads ranges of
+it in parallel, straight into place, with a new link when the old one ages. The
+cache keeps the number of the artifact under the key of the build: lookups by
+prefix, the trust in main's entries only and pruning work as before.
 
-| | Archive of files | Image |
-|---|---|---|
-| Cache size | 31.6 GB | 34.4 GB |
-| Unpack | 424, 454, 467, 469 s | 248, 322, 264, 234 s |
-| `lake build` with nothing to do | 135, 241, 147, 149 s | 144, 254, 160, 155 s |
+Six runners fetched the whole build in one run
+([run](https://github.com/LeanPool/lean-pool/actions/runs/52597565824)), after a
+seventh had restored the archive of files that main saves today:
 
-With 14 to 18 seconds more to download, a job saves 104 to 215 seconds, 161 on
-average. Two copies of the larger cache take 5.6 GB more of the 100 GB limit.
-Eight smaller archives unpacked four at a time took 385 to 502 seconds, and a
-squashfs image was not finished after 100 minutes.
+| | Restore |
+|---|---|
+| Archive of files (31.6 GB) | 1002 s |
+| Image in an artifact (40.9 GB), eastus | 102, 102 s |
+| Image in an artifact, other regions | 192, 202, 203, 203 s |
+| Image in the cache, on four earlier runners | 161 s less than the archive, on average |
 
-The actions themselves turned the restored build into an image in 13 seconds. All
-2,069,627 files came back with the same name, size and time, and Lake compiled
-nothing again in the two projects it was asked for. A second job restored a
-one-project image that another job had saved
-([run](https://github.com/LeanPool/lean-pool/actions/runs/52442833550)).
+The network sets the pace: 8, 16 and 32 requests at once were equally fast. A scrub
+found every block of the six copies intact. Writing the image took 12 seconds and
+the upload 343, on main only. The build no longer counts against the cache limit.
+Cache maintenance deletes an image together with the cache entry that names it,
+and GitHub deletes it after 30 days otherwise.
+
+A few things did not help. Eight smaller archives unpacked four at a time took 385
+to 502 seconds, and a squashfs image was not finished after 100 minutes.
 
 `restore-pool-build` falls back to an archive (`LeanPoolBuild-v1`) while main has
 saved no image. The first image that settles retires the archives; the fallback
