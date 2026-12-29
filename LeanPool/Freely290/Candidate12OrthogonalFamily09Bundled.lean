@@ -436,8 +436,9 @@ private def candidate12OrthogonalFamily09BundledMultiplePackedCoeff :
     CompactQuaternaryCoefficients :=
   ⟨1, 2, 3, 10, 1, -1, -4, -1, -3, -2⟩
 
-private def candidate12OrthogonalFamily09BundledMultiplePackedV : BitPlane.Vector :=
-  ⟨⟨[freelyPackedNat%[
+/-- Chunk 0 of the table `candidate12OrthogonalFamily09BundledMultiplePackedV`. -/
+private def candidate12OrthogonalFamily09BundledMultiplePackedVChunk0 : Signed :=
+  ⟨[freelyPackedNat%[
       0x877021d854959074afeb7ceac8f59e,
       0x635b13404d96b218d2b6f6694017260eae59eb402445f97159aebdb3fb6dd2dc,
       0x1c2a9a8da252a95eed0fb2264f5bd22d2f54678b9596a582bed90e6d1e57c452,
@@ -540,8 +541,11 @@ private def candidate12OrthogonalFamily09BundledMultiplePackedV : BitPlane.Vecto
             0x0000000000000080000000000000000000000000000000000000000000000000,
             0x0000000000000000000008000000000000000000000000000000000000000200
           ],
-        0x1000000000000000000]⟩,
-    ⟨[freelyPackedNat%[
+        0x1000000000000000000]⟩
+
+/-- Chunk 1 of the table `candidate12OrthogonalFamily09BundledMultiplePackedV`. -/
+private def candidate12OrthogonalFamily09BundledMultiplePackedVChunk1 : Signed :=
+  ⟨[freelyPackedNat%[
         0x6110239022f10000118001c0485138,
         0x241840811c90041020100200082000c3040c0020082d904261142c2051045830,
         0x001c82e00022105a120f1298088291200054c100010420003c2a000100810005,
@@ -656,8 +660,11 @@ private def candidate12OrthogonalFamily09BundledMultiplePackedV : BitPlane.Vecto
         freelyPackedNat%[
             0x500028800000,
             2 × 0x0000000000000000000000000000000000000000000000000000000000000000
-          ]]⟩,
-    ⟨[freelyPackedNat%[
+          ]]⟩
+
+/-- Chunk 2 of the table `candidate12OrthogonalFamily09BundledMultiplePackedV`. -/
+private def candidate12OrthogonalFamily09BundledMultiplePackedVChunk2 : Signed :=
+  ⟨[freelyPackedNat%[
         0x200208080000000402800800000002,
         0x0000040400800000000004040010000000000000000000000000018058200000,
         0x00000000000800100000a0000200000000000000000480000000080040804000,
@@ -713,7 +720,12 @@ private def candidate12OrthogonalFamily09BundledMultiplePackedV : BitPlane.Vecto
         freelyPackedNat%[
             0x800000000000000000000000000000000000000000000000000000,
             0x0000000000000000000000000000000000000000000000000000000000000000
-          ]]⟩,
+          ]]⟩
+
+private def candidate12OrthogonalFamily09BundledMultiplePackedV : BitPlane.Vector :=
+  ⟨candidate12OrthogonalFamily09BundledMultiplePackedVChunk0,
+   candidate12OrthogonalFamily09BundledMultiplePackedVChunk1,
+   candidate12OrthogonalFamily09BundledMultiplePackedVChunk2,
     ⟨[],
       [freelyPackedNat%[
           0x1fffffffffdfffdffffe3ffff7fffff,
@@ -857,10 +869,9 @@ private def candidate12OrthogonalFamily09BundledMultiplePackedS : List Bool :=
   [false, false, true, false, true, true, true, false, false, true, true, false, true,
     true, true]
 
-private def candidate12OrthogonalFamily09BundledMultiplePackedOffset (r : Fin 1596) : ℕ :=
-  (if r.val < 798 then
-    (if r.val < 399 then
-      (if r.val < 199 then
+/-- Chunk 0 of the table `candidate12OrthogonalFamily09BundledMultiplePackedOffset`. -/
+private def candidate12OrthogonalFamily09BundledMultiplePackedOffsetChunk0 (r : Fin 1596) : ℕ :=
+  if r.val < 199 then
         (if r.val < 99 then
           (if r.val < 49 then
             (if r.val < 24 then
@@ -953,9 +964,11 @@ private def candidate12OrthogonalFamily09BundledMultiplePackedOffset (r : Fin 15
               (#[264, 264, 265, 265, 265, 265, 265, 265, 265, 270, 272, 272, 272, 272,
                       272, 272, 272, 274, 274, 274, 274, 275, 276, 276, 276] :
                     Array (ℕ)).getD
-                (r.val - 374) 0))))
-    else
-      (if r.val < 598 then
+                (r.val - 374) 0)))
+
+/-- Chunk 1 of the table `candidate12OrthogonalFamily09BundledMultiplePackedOffset`. -/
+private def candidate12OrthogonalFamily09BundledMultiplePackedOffsetChunk1 (r : Fin 1596) : ℕ :=
+  if r.val < 598 then
         (if r.val < 498 then
           (if r.val < 448 then
             (if r.val < 423 then
@@ -1048,10 +1061,11 @@ private def candidate12OrthogonalFamily09BundledMultiplePackedOffset (r : Fin 15
               (#[479, 479, 480, 481, 481, 481, 481, 481, 481, 486, 488, 488, 488, 488,
                       488, 488, 488, 490, 490, 491, 491, 492, 493, 493, 493] :
                     Array (ℕ)).getD
-                (r.val - 773) 0)))))
-  else
-    (if r.val < 1197 then
-      (if r.val < 997 then
+                (r.val - 773) 0)))
+
+/-- Chunk 2 of the table `candidate12OrthogonalFamily09BundledMultiplePackedOffset`. -/
+private def candidate12OrthogonalFamily09BundledMultiplePackedOffsetChunk2 (r : Fin 1596) : ℕ :=
+  if r.val < 997 then
         (if r.val < 897 then
           (if r.val < 847 then
             (if r.val < 822 then
@@ -1144,9 +1158,11 @@ private def candidate12OrthogonalFamily09BundledMultiplePackedOffset (r : Fin 15
               (#[724, 724, 725, 726, 726, 726, 726, 726, 726, 726, 726, 726, 726, 726,
                       726, 726, 726, 726, 726, 733, 733, 733, 734, 734, 734] :
                     Array (ℕ)).getD
-                (r.val - 1172) 0))))
-    else
-      (if r.val < 1396 then
+                (r.val - 1172) 0)))
+
+/-- Chunk 3 of the table `candidate12OrthogonalFamily09BundledMultiplePackedOffset`. -/
+private def candidate12OrthogonalFamily09BundledMultiplePackedOffsetChunk3 (r : Fin 1596) : ℕ :=
+  if r.val < 1396 then
         (if r.val < 1296 then
           (if r.val < 1246 then
             (if r.val < 1221 then
@@ -1239,7 +1255,14 @@ private def candidate12OrthogonalFamily09BundledMultiplePackedOffset (r : Fin 15
               (#[876, 876, 876, 876, 876, 876, 876, 876, 876, 881, 881, 881, 881, 881,
                       881, 881, 881, 882, 882, 889, 889, 889, 889, 889, 889] :
                     Array (ℕ)).getD
-                (r.val - 1571) 0))))))
+                (r.val - 1571) 0)))
+
+private def candidate12OrthogonalFamily09BundledMultiplePackedOffset (r : Fin 1596) : ℕ :=
+  (if r.val < 798 then
+    (if r.val < 399 then candidate12OrthogonalFamily09BundledMultiplePackedOffsetChunk0 r else
+      candidate12OrthogonalFamily09BundledMultiplePackedOffsetChunk1 r) else
+    (if r.val < 1197 then candidate12OrthogonalFamily09BundledMultiplePackedOffsetChunk2 r else
+      candidate12OrthogonalFamily09BundledMultiplePackedOffsetChunk3 r))
 
 private def candidate12OrthogonalFamily09BundledMultiplePackedRow (r : Fin 1596) : Prop :=
   nineteenNaturalMultipleGuard r = true →

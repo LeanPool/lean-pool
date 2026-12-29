@@ -19,12 +19,9 @@ Finite checks and representation data for escalation candidate 23.
 @[expose] public section
 namespace Freely290
 
-/-- The candidate 23 full upgrade quad target cross data used in the quadratic-form certificates.
--/
-def candidate23FullUpgradeQuadTargetCross (i : Fin 963) : Fin 3 → ℤ :=
-  (if i.val < 481 then
-    (if i.val < 240 then
-      (if i.val < 120 then
+/-- Chunk 0 of the table `candidate23FullUpgradeQuadTargetCross`. -/
+def candidate23FullUpgradeQuadTargetCrossChunk0 (i : Fin 963) : Fin 3 → ℤ :=
+  if i.val < 120 then
         (if i.val < 60 then
           (if i.val < 30 then
             (#[![-6, -11, 19], ![-11, -2, 10], ![-11, -1, 14], ![-11, 0, 8],
@@ -116,9 +113,11 @@ def candidate23FullUpgradeQuadTargetCross (i : Fin 963) : Fin 3 → ℤ :=
                     ![-9, -5, 12], ![-7, -9, 5], ![-8, -5, 1], ![-9, -3, 4], ![-9, -5, 9],
                     ![-6, -10, 3], ![-9, -5, 11], ![-9, -5, 10]] :
                   Array (Fin 3 → ℤ)).getD
-              (i.val - 210) 0)))
-    else
-      (if i.val < 360 then
+              (i.val - 210) 0))
+
+/-- Chunk 1 of the table `candidate23FullUpgradeQuadTargetCross`. -/
+def candidate23FullUpgradeQuadTargetCrossChunk1 (i : Fin 963) : Fin 3 → ℤ :=
+  if i.val < 360 then
         (if i.val < 300 then
           (if i.val < 270 then
             (#[![-4, -1, -13], ![-9, -1, 16], ![-8, -7, 14], ![-9, -4, 6], ![-8, -3, -1],
@@ -205,9 +204,11 @@ def candidate23FullUpgradeQuadTargetCross (i : Fin 963) : Fin 3 → ℤ :=
                     ![-7, -5, 5], ![-6, -7, 4], ![-8, 0, 8], ![-6, -1, -4], ![-7, -3, 14],
                     ![-7, -5, 11], ![-3, -7, -6], ![-6, -7, 11]] :
                   Array (Fin 3 → ℤ)).getD
-              (i.val - 450) 0))))
-  else
-    (if i.val < 722 then
+              (i.val - 450) 0))
+
+/-- Chunk 2 of the table `candidate23FullUpgradeQuadTargetCross`. -/
+def candidate23FullUpgradeQuadTargetCrossChunk2 (i : Fin 963) : Fin 3 → ℤ :=
+  if i.val < 722 then
       (if i.val < 601 then
         (if i.val < 541 then
           (if i.val < 511 then
@@ -380,7 +381,15 @@ def candidate23FullUpgradeQuadTargetCross (i : Fin 963) : Fin 3 → ℤ :=
                     ![-1, 0, 1], ![0, -1, -1], ![0, -1, 1], ![0, -1, 0], ![0, 0, -1],
                     ![0, 0, 0]] :
                   Array (Fin 3 → ℤ)).getD
-              (i.val - 932) 0)))))
+              (i.val - 932) 0)))
+
+/-- The candidate 23 full upgrade quad target cross data used in the quadratic-form certificates.
+-/
+def candidate23FullUpgradeQuadTargetCross (i : Fin 963) : Fin 3 → ℤ :=
+  (if i.val < 481 then
+    (if i.val < 240 then candidate23FullUpgradeQuadTargetCrossChunk0 i else
+      candidate23FullUpgradeQuadTargetCrossChunk1 i) else
+    candidate23FullUpgradeQuadTargetCrossChunk2 i)
 
 /-- The candidate 23 full upgrade quad target data used in the quadratic-form certificates. -/
 def candidate23FullUpgradeQuadTarget (i : Fin 963) : Matrix (Fin 4) (Fin 4) ℤ :=

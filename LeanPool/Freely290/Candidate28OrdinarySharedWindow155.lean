@@ -25,7 +25,8 @@ Finite checks and representation data for escalation candidate 28.
 @[expose] public section
 namespace Freely290
 
-private def candidate28OrdinarySharedWindow155Rows : List ShiftMaskRow :=
+/-- Chunk 0 of the table `candidate28OrdinarySharedWindow155Rows`. -/
+private def candidate28OrdinarySharedWindow155RowsChunk0 : List ShiftMaskRow :=
   [⟨0,
       (packedWordAppend 8840
         (packedWordAppend 4420
@@ -121,8 +122,11 @@ private def candidate28OrdinarySharedWindow155Rows : List ShiftMaskRow :=
                 0xe86a4ac6a2ac6a4eeaa4a8ea4acee0ac6a4ae2e4a8ee4ac6a2ac6a4ac2a6a8ea,
                 0xcac6a8ac6a4ac2acea6a4ac6a0ecea6ac2a4aa6a4aeea0ae6a4ac2a4a86e4ace,
                 0xa8ec6a4ac2a4a86acacea0ec6a4ac2e4aa6a4ae6e0ae6a6ec2a6a86a4ac6a2ae
-              ])))⟩,
-    ⟨1,
+              ])))⟩]
+
+/-- Chunk 1 of the table `candidate28OrdinarySharedWindow155Rows`. -/
+private def candidate28OrdinarySharedWindow155RowsChunk1 : List ShiftMaskRow :=
+  [⟨1,
       (packedWordAppend 8836
         (packedWordAppend 4416
           (packedWordAppend 2208
@@ -217,8 +221,11 @@ private def candidate28OrdinarySharedWindow155Rows : List ShiftMaskRow :=
                 0x040400080c000000040004008400040000000400060000200402002404000400,
                 0x0000060280800400040080000c0000040c000480040004000400240204000000,
                 0x04000420240004000000040080002c00048000000c0004000400048420000400
-              ])))⟩,
-    ⟨2,
+              ])))⟩]
+
+/-- Chunk 2 of the table `candidate28OrdinarySharedWindow155Rows`. -/
+private def candidate28OrdinarySharedWindow155RowsChunk2 : List ShiftMaskRow :=
+  [⟨2,
       (packedWordAppend 8828
         (packedWordAppend 4412
           (packedWordAppend 2208
@@ -313,8 +320,11 @@ private def candidate28OrdinarySharedWindow155Rows : List ShiftMaskRow :=
                 0x0000a40040020400004002000000020000200800000000000000808028000000,
                 0x0000400004000040008004000200000000420000000008000020000040800000,
                 0x0000800000000200000000020080000000002008004000800008000080000000
-              ])))⟩,
-    ⟨3,
+              ])))⟩]
+
+/-- Chunk 3 of the table `candidate28OrdinarySharedWindow155Rows`. -/
+private def candidate28OrdinarySharedWindow155RowsChunk3 : List ShiftMaskRow :=
+  [⟨3,
       (packedWordAppend 8836
         (packedWordAppend 4420
           (packedWordAppend 2208
@@ -409,8 +419,11 @@ private def candidate28OrdinarySharedWindow155Rows : List ShiftMaskRow :=
                 0x0080002000000000000000000000000000000000000000080000040000000204,
                 0x0008000000200000000020080000008000000000800000000004080000000020,
                 0x0002000000000000000000000004000000000000000080000000000000200000
-              ])))⟩,
-    ⟨4,
+              ])))⟩]
+
+/-- Chunk 4 of the table `candidate28OrdinarySharedWindow155Rows`. -/
+private def candidate28OrdinarySharedWindow155RowsChunk4 : List ShiftMaskRow :=
+  [⟨4,
       (packedWordAppend 8816
         (packedWordAppend 4408
           (packedWordAppend 2204
@@ -505,8 +518,11 @@ private def candidate28OrdinarySharedWindow155Rows : List ShiftMaskRow :=
                 0x00000000004000a0000200040020084000000002000000000040000000080000,
                 0x0000000000000000000000000000000000080000200040000000000000002000,
                 0x0000000008020000000000000000000800008000020000000000400000004800
-              ])))⟩,
-    ⟨5,
+              ])))⟩]
+
+/-- Chunk 5 of the table `candidate28OrdinarySharedWindow155Rows`. -/
+private def candidate28OrdinarySharedWindow155RowsChunk5 : List ShiftMaskRow :=
+  [⟨5,
       (packedWordAppend 8828
         (packedWordAppend 4416
           (packedWordAppend 2208
@@ -601,8 +617,11 @@ private def candidate28OrdinarySharedWindow155Rows : List ShiftMaskRow :=
                 0x0000000000000000000800000000000000040008000020000000000000000000,
                 0x2000000000040800000000200000000020000000000002000000000800008000,
                 0x0200000000000000040002000000000000000000000000000000020000000000
-              ])))⟩,
-    ⟨6,
+              ])))⟩]
+
+/-- Chunk 6 of the table `candidate28OrdinarySharedWindow155Rows`. -/
+private def candidate28OrdinarySharedWindow155RowsChunk6 : List ShiftMaskRow :=
+  [⟨6,
       (packedWordAppend 8800
         (packedWordAppend 4400
           (packedWordAppend 2200
@@ -697,8 +716,11 @@ private def candidate28OrdinarySharedWindow155Rows : List ShiftMaskRow :=
                 0x0000000000000000000000002000000280000000000000000800000000004000,
                 0x0000000000000002000000000000000000004000000000000000000000000000,
                 0x4000000000400080000000000000000200000400000000000000000004000040
-              ])))⟩,
-    ⟨7,
+              ])))⟩]
+
+/-- Chunk 7 of the table `candidate28OrdinarySharedWindow155Rows`. -/
+private def candidate28OrdinarySharedWindow155RowsChunk7 : List ShiftMaskRow :=
+  [⟨7,
       (packedWordAppend 8776
         (packedWordAppend 4388
           (packedWordAppend 2196
@@ -792,8 +814,11 @@ private def candidate28OrdinarySharedWindow155Rows : List ShiftMaskRow :=
                 0x0200000000008000000000000000000000000000000080000000000000000000,
                 0x0420000000000000000000000000000000000000000000008080000000000400,
                 0x0000000000000004002008000020000000000000000000000800000000000000
-              ])))⟩,
-    ⟨8,
+              ])))⟩]
+
+/-- Chunk 8 of the table `candidate28OrdinarySharedWindow155Rows`. -/
+private def candidate28OrdinarySharedWindow155RowsChunk8 : List ShiftMaskRow :=
+  [⟨8,
       (packedWordAppend 8824
         (packedWordAppend 4412
           (packedWordAppend 2208
@@ -888,8 +913,11 @@ private def candidate28OrdinarySharedWindow155Rows : List ShiftMaskRow :=
                 0x0000000000000000000000000000000000000000000000000000000000000000,
                 0x0000004000000000000400000002000000000000000000000000000000000000,
                 0x0000008400004000000000000000000000000000000000000040000000000000
-              ])))⟩,
-    ⟨9,
+              ])))⟩]
+
+/-- Chunk 9 of the table `candidate28OrdinarySharedWindow155Rows`. -/
+private def candidate28OrdinarySharedWindow155RowsChunk9 : List ShiftMaskRow :=
+  [⟨9,
       (packedWordAppend 8716
         (packedWordAppend 4360
           (packedWordAppend 2180
@@ -976,8 +1004,11 @@ private def candidate28OrdinarySharedWindow155Rows : List ShiftMaskRow :=
                 0x0000000000000000000000000000000000800000000000000000000000000000,
                 0x0000000000002000000000000000000000000000000000000000000000000000,
                 0x0000000000000000200000000000000000000000000000002000000000080000
-              ])))⟩,
-    ⟨10,
+              ])))⟩]
+
+/-- Chunk 10 of the table `candidate28OrdinarySharedWindow155Rows`. -/
+private def candidate28OrdinarySharedWindow155RowsChunk10 : List ShiftMaskRow :=
+  [⟨10,
       (packedWordAppend 8784
         (packedWordAppend 4392
           (packedWordAppend 2196
@@ -1070,8 +1101,11 @@ private def candidate28OrdinarySharedWindow155Rows : List ShiftMaskRow :=
                 0x0000000000000000000000000000000000000000400004000000000000400000,
                 0x0000000000000000000000000000000000000000000000000000004000000000,
                 0x0000000000080000000000000000000000000000000000000000000000000000
-              ])))⟩,
-    ⟨11,
+              ])))⟩]
+
+/-- Chunk 11 of the table `candidate28OrdinarySharedWindow155Rows`. -/
+private def candidate28OrdinarySharedWindow155RowsChunk11 : List ShiftMaskRow :=
+  [⟨11,
       (packedWordAppend 8760
         (packedWordAppend 4380
           (packedWordAppend 2188
@@ -1160,8 +1194,11 @@ private def candidate28OrdinarySharedWindow155Rows : List ShiftMaskRow :=
                 0x0000000000000000000000000000000000000000000000000000000000000000,
                 0x0000000000000000000000000000000000000000000000000000000002000000,
                 0x0000000000000000000000000000000000040000000000000000000000000000
-              ])))⟩,
-    ⟨12,
+              ])))⟩]
+
+/-- Chunk 12 of the table `candidate28OrdinarySharedWindow155Rows`. -/
+private def candidate28OrdinarySharedWindow155RowsChunk12 : List ShiftMaskRow :=
+  [⟨12,
       (packedWordAppend 8788
         (packedWordAppend 4392
           (packedWordAppend 2196
@@ -1285,8 +1322,11 @@ private def candidate28OrdinarySharedWindow155Rows : List ShiftMaskRow :=
           0x0000000000000000000000000000000000000000000000000000000004000000,
           0x0000000000000000000000000000000004000000000000000000000000000000,
           2 × 0x0000000000000000000000000000000000000000000000000000000000000000
-        ]⟩,
-    ⟨14,
+        ]⟩]
+
+/-- Chunk 13 of the table `candidate28OrdinarySharedWindow155Rows`. -/
+private def candidate28OrdinarySharedWindow155RowsChunk13 : List ShiftMaskRow :=
+  [⟨14,
       (packedWordAppend 8584
         (packedWordAppend 4292
           (packedWordAppend 2148
@@ -1453,8 +1493,11 @@ private def candidate28OrdinarySharedWindow155Rows : List ShiftMaskRow :=
                 2 × 0x0000000000000000000000000000000000000000000000000000000000000000,
                 0x0000000000000000000000000000000000000000000000400000000000000000,
                 0x0000000000000000000000000000000000000000000000000000000000000000
-              ])))⟩,
-    ⟨17,
+              ])))⟩]
+
+/-- Chunk 14 of the table `candidate28OrdinarySharedWindow155Rows`. -/
+private def candidate28OrdinarySharedWindow155RowsChunk14 : List ShiftMaskRow :=
+  [⟨17,
       freelyPackedNat%[
           0x4000000000000000000000000000000000000000000000000,
           26 × 0x0000000000000000000000000000000000000000000000000000000000000000,
@@ -1599,8 +1642,11 @@ private def candidate28OrdinarySharedWindow155Rows : List ShiftMaskRow :=
           2 × 0x0000000000000000000000000000000000000000000000000000000000000000,
           0x0000000000000000000000000000000000040000000000000000000000000000,
           12 × 0x0000000000000000000000000000000000000000000000000000000000000000
-        ]⟩,
-    ⟨24,
+        ]⟩]
+
+/-- Chunk 15 of the table `candidate28OrdinarySharedWindow155Rows`. -/
+private def candidate28OrdinarySharedWindow155RowsChunk15 : List ShiftMaskRow :=
+  [⟨24,
       (packedWordAppend 8444
         (packedWordAppend 4220
           (packedWordAppend 2112
@@ -1673,6 +1719,17 @@ private def candidate28OrdinarySharedWindow155Rows : List ShiftMaskRow :=
                 6 × 0x0000000000000000000000000000000000000000000000000000000000000000
               ])
           (packedWordAppend 2052 0x0 0x40000000000000000000000000000000000000000000)))⟩]
+
+private def candidate28OrdinarySharedWindow155Rows : List ShiftMaskRow :=
+  candidate28OrdinarySharedWindow155RowsChunk0 ++ candidate28OrdinarySharedWindow155RowsChunk1 ++
+    candidate28OrdinarySharedWindow155RowsChunk2 ++ candidate28OrdinarySharedWindow155RowsChunk3 ++
+    candidate28OrdinarySharedWindow155RowsChunk4 ++ candidate28OrdinarySharedWindow155RowsChunk5 ++
+    candidate28OrdinarySharedWindow155RowsChunk6 ++ candidate28OrdinarySharedWindow155RowsChunk7 ++
+    candidate28OrdinarySharedWindow155RowsChunk8 ++ candidate28OrdinarySharedWindow155RowsChunk9 ++
+    candidate28OrdinarySharedWindow155RowsChunk10 ++ candidate28OrdinarySharedWindow155RowsChunk11
+    ++ candidate28OrdinarySharedWindow155RowsChunk12 ++
+    candidate28OrdinarySharedWindow155RowsChunk13 ++ candidate28OrdinarySharedWindow155RowsChunk14
+    ++ candidate28OrdinarySharedWindow155RowsChunk15
 private def candidate28OrdinarySharedWindow155Cost (z : ℕ) :=
   33630 * z ^ 2
 private theorem candidate28OrdinarySharedWindow155Cover :

@@ -93,8 +93,8 @@ theorem degenerateQuaternary_embedding_injective (i : Fin 4) :
   by
   intro x y hxy
   have hx := congrArg (fun z ↦ (degenerateQuaternaryProjection i).toLin' z) hxy
-  simpa only [← Matrix.toLin'_mul_apply, degenerateQuaternary_projection_embedding,
-    Matrix.toLin'_one, LinearMap.id_apply] using hx
+  simpa only [Matrix.toLin'_apply', Matrix.mulVecLin_apply, Matrix.mulVec_mulVec,
+    degenerateQuaternary_projection_embedding, Matrix.one_mulVec] using hx
 
 theorem degenerateQuaternary_represents_iff (i : Fin 4) (n : ℕ) :
     Represents (degenerateQuaternaryForm i) n ↔

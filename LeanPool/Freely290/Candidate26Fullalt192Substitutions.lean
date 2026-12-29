@@ -364,12 +364,10 @@ def candidate26Fullalt192Pieces :
         (candidate26Fullalt192Sources i) :=
   (Fin.cases candidate26Fullalt192Piece00 Fin.rec0)
 
-/-- The finite residue data for candidate 26 fullalt 192. -/
-def candidate26Fullalt192Rows (r : Fin 704) :
+/-- Chunk 0 of the table `candidate26Fullalt192Rows`. -/
+def candidate26Fullalt192RowsChunk0 (r : Fin 704) :
     Σ i : Fin 1, Fin (candidate26Fullalt192Pieces i).shifts :=
-  (if r.val < 352 then
-    (if r.val < 176 then
-      (if r.val < 88 then
+  if r.val < 88 then
         (if r.val < 44 then
           (if r.val < 22 then
             (#[⟨0, ⟨0, by decide⟩⟩, ⟨0, ⟨1, by decide⟩⟩, ⟨0, ⟨0, by decide⟩⟩,
@@ -462,9 +460,12 @@ def candidate26Fullalt192Rows (r : Fin 704) :
                     ⟨0, ⟨0, by decide⟩⟩, ⟨0, ⟨0, by decide⟩⟩, ⟨0, ⟨1, by decide⟩⟩,
                     ⟨0, ⟨0, by decide⟩⟩] :
                   Array (Σ i : Fin 1, Fin (candidate26Fullalt192Pieces i).shifts)).getD
-              (r.val - 154) ⟨0, ⟨0, by decide⟩⟩)))
-    else
-      (if r.val < 264 then
+              (r.val - 154) ⟨0, ⟨0, by decide⟩⟩))
+
+/-- Chunk 1 of the table `candidate26Fullalt192Rows`. -/
+def candidate26Fullalt192RowsChunk1 (r : Fin 704) :
+    Σ i : Fin 1, Fin (candidate26Fullalt192Pieces i).shifts :=
+  if r.val < 264 then
         (if r.val < 220 then
           (if r.val < 198 then
             (#[⟨0, ⟨0, by decide⟩⟩, ⟨0, ⟨1, by decide⟩⟩, ⟨0, ⟨0, by decide⟩⟩,
@@ -557,10 +558,12 @@ def candidate26Fullalt192Rows (r : Fin 704) :
                     ⟨0, ⟨0, by decide⟩⟩, ⟨0, ⟨0, by decide⟩⟩, ⟨0, ⟨3, by decide⟩⟩,
                     ⟨0, ⟨0, by decide⟩⟩] :
                   Array (Σ i : Fin 1, Fin (candidate26Fullalt192Pieces i).shifts)).getD
-              (r.val - 330) ⟨0, ⟨0, by decide⟩⟩))))
-  else
-    (if r.val < 528 then
-      (if r.val < 440 then
+              (r.val - 330) ⟨0, ⟨0, by decide⟩⟩))
+
+/-- Chunk 2 of the table `candidate26Fullalt192Rows`. -/
+def candidate26Fullalt192RowsChunk2 (r : Fin 704) :
+    Σ i : Fin 1, Fin (candidate26Fullalt192Pieces i).shifts :=
+  if r.val < 440 then
         (if r.val < 396 then
           (if r.val < 374 then
             (#[⟨0, ⟨0, by decide⟩⟩, ⟨0, ⟨1, by decide⟩⟩, ⟨0, ⟨0, by decide⟩⟩,
@@ -653,9 +656,12 @@ def candidate26Fullalt192Rows (r : Fin 704) :
                     ⟨0, ⟨0, by decide⟩⟩, ⟨0, ⟨0, by decide⟩⟩, ⟨0, ⟨1, by decide⟩⟩,
                     ⟨0, ⟨0, by decide⟩⟩] :
                   Array (Σ i : Fin 1, Fin (candidate26Fullalt192Pieces i).shifts)).getD
-              (r.val - 506) ⟨0, ⟨0, by decide⟩⟩)))
-    else
-      (if r.val < 616 then
+              (r.val - 506) ⟨0, ⟨0, by decide⟩⟩))
+
+/-- Chunk 3 of the table `candidate26Fullalt192Rows`. -/
+def candidate26Fullalt192RowsChunk3 (r : Fin 704) :
+    Σ i : Fin 1, Fin (candidate26Fullalt192Pieces i).shifts :=
+  if r.val < 616 then
         (if r.val < 572 then
           (if r.val < 550 then
             (#[⟨0, ⟨0, by decide⟩⟩, ⟨0, ⟨1, by decide⟩⟩, ⟨0, ⟨0, by decide⟩⟩,
@@ -748,6 +754,14 @@ def candidate26Fullalt192Rows (r : Fin 704) :
                     ⟨0, ⟨0, by decide⟩⟩, ⟨0, ⟨0, by decide⟩⟩, ⟨0, ⟨1, by decide⟩⟩,
                     ⟨0, ⟨0, by decide⟩⟩] :
                   Array (Σ i : Fin 1, Fin (candidate26Fullalt192Pieces i).shifts)).getD
-              (r.val - 682) ⟨0, ⟨0, by decide⟩⟩)))))
+              (r.val - 682) ⟨0, ⟨0, by decide⟩⟩))
+
+/-- The finite residue data for candidate 26 fullalt 192. -/
+def candidate26Fullalt192Rows (r : Fin 704) :
+    Σ i : Fin 1, Fin (candidate26Fullalt192Pieces i).shifts :=
+  (if r.val < 352 then
+    (if r.val < 176 then candidate26Fullalt192RowsChunk0 r else candidate26Fullalt192RowsChunk1 r)
+  else
+    (if r.val < 528 then candidate26Fullalt192RowsChunk2 r else candidate26Fullalt192RowsChunk3 r))
 
 end Freely290

@@ -20,12 +20,9 @@ Integer data and soundness lemmas for the quadratic-form representation checks.
 @[expose] public section
 namespace Freely290
 
-/-- The packed integer data used for shared binary window basis r 512 row 00 part 04. -/
-def sharedBinaryWindowBasisR512Row00Part04 : ℕ :=
-  (((packedWordAppend 126916
-        (packedWordAppend 63460
-          (packedWordAppend 31728
-            (packedWordAppend 15864
+/-- Chunk 0 of the table `sharedBinaryWindowBasisR512Row00Part04`. -/
+def sharedBinaryWindowBasisR512Row00Part04Chunk0 : ℕ :=
+  packedWordAppend 15864
               (packedWordAppend 7932
                 (packedWordAppend 3968
                   freelyPackedNat%[
@@ -175,8 +172,11 @@ def sharedBinaryWindowBasisR512Row00Part04 : ℕ :=
                       0x0004000000000000002001000020000000080000008000000000008000004000,
                       0x0000000080000002200000000400010000000000000010000000001400004008,
                       0x0000000000000000040000000000101880000000000000000000020000000000
-                    ])))
-            (packedWordAppend 15864
+                    ]))
+
+/-- Chunk 1 of the table `sharedBinaryWindowBasisR512Row00Part04`. -/
+def sharedBinaryWindowBasisR512Row00Part04Chunk1 : ℕ :=
+  packedWordAppend 15864
               (packedWordAppend 7932
                 (packedWordAppend 3964
                   freelyPackedNat%[
@@ -326,9 +326,11 @@ def sharedBinaryWindowBasisR512Row00Part04 : ℕ :=
                       0x0000440000040100000000000000001040000000140200000000020000000000,
                       0x2000002000008080000000000000080000800000000020080020000000000000,
                       0x0004400000000000014000100000000000004000000400000000400100100000
-                    ]))))
-          (packedWordAppend 31728
-            (packedWordAppend 15864
+                    ]))
+
+/-- Chunk 2 of the table `sharedBinaryWindowBasisR512Row00Part04`. -/
+def sharedBinaryWindowBasisR512Row00Part04Chunk2 : ℕ :=
+  packedWordAppend 15864
               (packedWordAppend 7932
                 (packedWordAppend 3968
                   freelyPackedNat%[
@@ -478,8 +480,11 @@ def sharedBinaryWindowBasisR512Row00Part04 : ℕ :=
                       0x0002000800010000000050000000008000000000020000480000202000000000,
                       0x002000000000000400800400800000000000001000000000000010000400a000,
                       0x00000000001000000000000400c0000000204000000000200000000002080008
-                    ])))
-            (packedWordAppend 15864
+                    ]))
+
+/-- Chunk 3 of the table `sharedBinaryWindowBasisR512Row00Part04`. -/
+def sharedBinaryWindowBasisR512Row00Part04Chunk3 : ℕ :=
+  packedWordAppend 15864
               (packedWordAppend 7932
                 (packedWordAppend 3964
                   freelyPackedNat%[
@@ -629,10 +634,11 @@ def sharedBinaryWindowBasisR512Row00Part04 : ℕ :=
                       0x0400210002080000000000000840000000000012000041800000000000200002,
                       0x0000000008008000110100000000000000000100004000000804020000080000,
                       0x0000000000050000000003000800000000800000000080000201000200404000
-                    ])))))
-        (packedWordAppend 63456
-          (packedWordAppend 31728
-            (packedWordAppend 15864
+                    ]))
+
+/-- Chunk 4 of the table `sharedBinaryWindowBasisR512Row00Part04`. -/
+def sharedBinaryWindowBasisR512Row00Part04Chunk4 : ℕ :=
+  packedWordAppend 15864
               (packedWordAppend 7932
                 (packedWordAppend 3968
                   freelyPackedNat%[
@@ -782,8 +788,11 @@ def sharedBinaryWindowBasisR512Row00Part04 : ℕ :=
                       0x0120001000000000000080800000000010000088100000000000100008000000,
                       0x0000101000208810000004000001000000000000200080201001220000000040,
                       0x00000000000084000000048000c0000020000000000000440000000002000404
-                    ])))
-            (packedWordAppend 15864
+                    ]))
+
+/-- Chunk 5 of the table `sharedBinaryWindowBasisR512Row00Part04`. -/
+def sharedBinaryWindowBasisR512Row00Part04Chunk5 : ℕ :=
+  packedWordAppend 15864
               (packedWordAppend 7932
                 (packedWordAppend 3964
                   freelyPackedNat%[
@@ -933,9 +942,11 @@ def sharedBinaryWindowBasisR512Row00Part04 : ℕ :=
                       0x0000004802001000800004004004000000004000200002000400820100000840,
                       0x000000000120000004410000000800020a000000000040080008100001000000,
                       0x0102010800000100000280008000000200000100410000480201000010080000
-                    ]))))
-          (packedWordAppend 31728
-            (packedWordAppend 15864
+                    ]))
+
+/-- Chunk 6 of the table `sharedBinaryWindowBasisR512Row00Part04`. -/
+def sharedBinaryWindowBasisR512Row00Part04Chunk6 : ℕ :=
+  packedWordAppend 15864
               (packedWordAppend 7932
                 (packedWordAppend 3964
                   freelyPackedNat%[
@@ -1085,8 +1096,11 @@ def sharedBinaryWindowBasisR512Row00Part04 : ℕ :=
                       0x0000020030040000820000110820100800060008000010c01000000100042001,
                       0x800000404004000024010000000001420008004004000c000210801008000001,
                       0x000201000080200002009004008000a008000004482000000020012000600000
-                    ])))
-            (packedWordAppend 15864
+                    ]))
+
+/-- Chunk 7 of the table `sharedBinaryWindowBasisR512Row00Part04`. -/
+def sharedBinaryWindowBasisR512Row00Part04Chunk7 : ℕ :=
+  packedWordAppend 15864
               (packedWordAppend 7932
                 (packedWordAppend 3964
                   freelyPackedNat%[
@@ -1236,7 +1250,21 @@ def sharedBinaryWindowBasisR512Row00Part04 : ℕ :=
                       0x000c88810200c40310080190850d8048000250a0080004810c00c018044a4c08,
                       0x80000410008000e002801404804984c2100002840010003800100482100a1099,
                       0x0400002200040012000402200403042602000010000200010002001002010213
-                    ])))))) :
+                    ]))
+
+/-- The packed integer data used for shared binary window basis r 512 row 00 part 04. -/
+def sharedBinaryWindowBasisR512Row00Part04 : ℕ :=
+  (((packedWordAppend 126916
+      (packedWordAppend 63460
+        (packedWordAppend 31728 sharedBinaryWindowBasisR512Row00Part04Chunk0
+          sharedBinaryWindowBasisR512Row00Part04Chunk1)
+        (packedWordAppend 31728 sharedBinaryWindowBasisR512Row00Part04Chunk2
+          sharedBinaryWindowBasisR512Row00Part04Chunk3))
+      (packedWordAppend 63456
+        (packedWordAppend 31728 sharedBinaryWindowBasisR512Row00Part04Chunk4
+          sharedBinaryWindowBasisR512Row00Part04Chunk5)
+        (packedWordAppend 31728 sharedBinaryWindowBasisR512Row00Part04Chunk6
+          sharedBinaryWindowBasisR512Row00Part04Chunk7))) :
       ℕ) <<<
     8256)
 theorem sharedBinaryWindowBasisR512Row00Part04Sound :
@@ -1248,12 +1276,9 @@ theorem sharedBinaryWindowBasisR512Row00Part04Sound :
     sharedBinaryWindowBasisR512Left0 sharedBinaryWindowBasisR512Row00Part04
     (by decide +kernel) sharedBinaryWindowBasisR512Left0Sound (by decide +kernel)
 
-/-- The packed integer data used for shared binary window basis r 512 row 00 part 05. -/
-def sharedBinaryWindowBasisR512Row00Part05 : ℕ :=
-  (((packedWordAppend 124624
-        (packedWordAppend 62312
-          (packedWordAppend 31156
-            (packedWordAppend 15576
+/-- Chunk 0 of the table `sharedBinaryWindowBasisR512Row00Part05`. -/
+def sharedBinaryWindowBasisR512Row00Part05Chunk0 : ℕ :=
+  packedWordAppend 15576
               (packedWordAppend 7788
                 (packedWordAppend 3896
                   freelyPackedNat%[
@@ -1403,8 +1428,11 @@ def sharedBinaryWindowBasisR512Row00Part05 : ℕ :=
                       0x0000000000008000000000000000208000000240040000000000002000000000,
                       0x0000000840000000000408020000000010000000000000010001000000000000,
                       0x8000420000100000000000004000000800000000000020000004200000000000
-                    ])))
-            (packedWordAppend 15576
+                    ]))
+
+/-- Chunk 1 of the table `sharedBinaryWindowBasisR512Row00Part05`. -/
+def sharedBinaryWindowBasisR512Row00Part05Chunk1 : ℕ :=
+  packedWordAppend 15576
               (packedWordAppend 7788
                 (packedWordAppend 3896
                   freelyPackedNat%[
@@ -1553,9 +1581,11 @@ def sharedBinaryWindowBasisR512Row00Part05 : ℕ :=
                       0x0080000000000400010000002014080000000000000000002000020000000008,
                       0x0080001100100000000000000000001000000000000480000060000000800000,
                       0x0000000000001000000040001000208000000000080000000000000000200800
-                    ]))))
-          (packedWordAppend 31156
-            (packedWordAppend 15576
+                    ]))
+
+/-- Chunk 2 of the table `sharedBinaryWindowBasisR512Row00Part05`. -/
+def sharedBinaryWindowBasisR512Row00Part05Chunk2 : ℕ :=
+  packedWordAppend 15576
               (packedWordAppend 7788
                 (packedWordAppend 3896
                   freelyPackedNat%[
@@ -1704,8 +1734,11 @@ def sharedBinaryWindowBasisR512Row00Part05 : ℕ :=
                       0x0020000008000000001000000800002000000100100000100100000000000000,
                       0x8000800000001000002008000050000000000000000008100000000000108000,
                       0x0020802010000000000000000500000000000400200000000090000020000000
-                    ])))
-            (packedWordAppend 15576
+                    ]))
+
+/-- Chunk 3 of the table `sharedBinaryWindowBasisR512Row00Part05`. -/
+def sharedBinaryWindowBasisR512Row00Part05Chunk3 : ℕ :=
+  packedWordAppend 15576
               (packedWordAppend 7788
                 (packedWordAppend 3896
                   freelyPackedNat%[
@@ -1855,10 +1888,11 @@ def sharedBinaryWindowBasisR512Row00Part05 : ℕ :=
                       0x2000300000000000001000008000000008001000001008009000001000000000,
                       0x0000000800800000001010000088100000000020000000000010010000000020,
                       0x2000011020000000000000800004000000004000800000804004800000000000
-                    ])))))
-        (packedWordAppend 62312
-          (packedWordAppend 31156
-            (packedWordAppend 15576
+                    ]))
+
+/-- Chunk 4 of the table `sharedBinaryWindowBasisR512Row00Part05`. -/
+def sharedBinaryWindowBasisR512Row00Part05Chunk4 : ℕ :=
+  packedWordAppend 15576
               (packedWordAppend 7788
                 (packedWordAppend 3896
                   freelyPackedNat%[
@@ -2008,8 +2042,11 @@ def sharedBinaryWindowBasisR512Row00Part05 : ℕ :=
                       0x00000000001000020000400100004000008000020a0000000000000084000001,
                       0x0000090000000000100300000800000000100800000802000002000000000105,
                       0x0000000040008020010001800000000008000001000202000000080400000040
-                    ])))
-            (packedWordAppend 15576
+                    ]))
+
+/-- Chunk 5 of the table `sharedBinaryWindowBasisR512Row00Part05`. -/
+def sharedBinaryWindowBasisR512Row00Part05Chunk5 : ℕ :=
+  packedWordAppend 15576
               (packedWordAppend 7788
                 (packedWordAppend 3896
                   freelyPackedNat%[
@@ -2159,9 +2196,11 @@ def sharedBinaryWindowBasisR512Row00Part05 : ℕ :=
                       0x180001000010000000a200244000800004000000000004020000022000000800,
                       0xd100000000080040000000000200010000800801201801000000000001080200,
                       0x00000200000104001040e0000008000000000002400004000400000042003080
-                    ]))))
-          (packedWordAppend 31156
-            (packedWordAppend 15576
+                    ]))
+
+/-- Chunk 6 of the table `sharedBinaryWindowBasisR512Row00Part05`. -/
+def sharedBinaryWindowBasisR512Row00Part05Chunk6 : ℕ :=
+  packedWordAppend 15576
               (packedWordAppend 7788
                 (packedWordAppend 3896
                   freelyPackedNat%[
@@ -2311,8 +2350,11 @@ def sharedBinaryWindowBasisR512Row00Part05 : ℕ :=
                       0x8000000000200000000200400008000008040200208000100000000110010000,
                       0x04010100404001040150540000000400000000120000401000040c0010401105,
                       0x4800000020020000000020080000800000808020020800020000000042000000
-                    ])))
-            (packedWordAppend 15576
+                    ]))
+
+/-- Chunk 7 of the table `sharedBinaryWindowBasisR512Row00Part05`. -/
+def sharedBinaryWindowBasisR512Row00Part05Chunk7 : ℕ :=
+  packedWordAppend 15576
               (packedWordAppend 7788
                 (packedWordAppend 3896
                   freelyPackedNat%[
@@ -2462,7 +2504,21 @@ def sharedBinaryWindowBasisR512Row00Part05 : ℕ :=
                       0x100040420a080480080454180408cca000420010840004090082005000820480,
                       0x804094f000080004120000820011000c001002a0100814980002000204000021,
                       0x0004000200040030040206260001000002000010000200010002001002010213
-                    ])))))) :
+                    ]))
+
+/-- The packed integer data used for shared binary window basis r 512 row 00 part 05. -/
+def sharedBinaryWindowBasisR512Row00Part05 : ℕ :=
+  (((packedWordAppend 124624
+      (packedWordAppend 62312
+        (packedWordAppend 31156 sharedBinaryWindowBasisR512Row00Part05Chunk0
+          sharedBinaryWindowBasisR512Row00Part05Chunk1)
+        (packedWordAppend 31156 sharedBinaryWindowBasisR512Row00Part05Chunk2
+          sharedBinaryWindowBasisR512Row00Part05Chunk3))
+      (packedWordAppend 62312
+        (packedWordAppend 31156 sharedBinaryWindowBasisR512Row00Part05Chunk4
+          sharedBinaryWindowBasisR512Row00Part05Chunk5)
+        (packedWordAppend 31156 sharedBinaryWindowBasisR512Row00Part05Chunk6
+          sharedBinaryWindowBasisR512Row00Part05Chunk7))) :
       ℕ) <<<
     12880)
 theorem sharedBinaryWindowBasisR512Row00Part05Sound :
@@ -2474,12 +2530,9 @@ theorem sharedBinaryWindowBasisR512Row00Part05Sound :
     sharedBinaryWindowBasisR512Left0 sharedBinaryWindowBasisR512Row00Part05
     (by decide +kernel) sharedBinaryWindowBasisR512Left0Sound (by decide +kernel)
 
-/-- The packed integer data used for shared binary window basis r 512 row 00 part 06. -/
-def sharedBinaryWindowBasisR512Row00Part06 : ℕ :=
-  (((packedWordAppend 121800
-        (packedWordAppend 60900
-          (packedWordAppend 30448
-            (packedWordAppend 15224
+/-- Chunk 0 of the table `sharedBinaryWindowBasisR512Row00Part06`. -/
+def sharedBinaryWindowBasisR512Row00Part06Chunk0 : ℕ :=
+  packedWordAppend 15224
               (packedWordAppend 7612
                 (packedWordAppend 3808
                   freelyPackedNat%[
@@ -2621,8 +2674,11 @@ def sharedBinaryWindowBasisR512Row00Part06 : ℕ :=
                       0x0000022000000000000008000400000000400002000000000400000400200000,
                       0x0000020000000040000008000000020000000000500000600000010000000000,
                       0x0008000200000000000400000080000801000040000000000000000201000000
-                    ])))
-            (packedWordAppend 15224
+                    ]))
+
+/-- Chunk 1 of the table `sharedBinaryWindowBasisR512Row00Part06`. -/
+def sharedBinaryWindowBasisR512Row00Part06Chunk1 : ℕ :=
+  packedWordAppend 15224
               (packedWordAppend 7612
                 (packedWordAppend 3804
                   freelyPackedNat%[
@@ -2764,9 +2820,11 @@ def sharedBinaryWindowBasisR512Row00Part06 : ℕ :=
                       0x4000800000804004800000200000000000000000100000000000002100000001,
                       0x2000301000000000000000000080000000000000100000080008001010800000,
                       0x0000000000080000000000000010000000000080000010080000000000010000
-                    ]))))
-          (packedWordAppend 30448
-            (packedWordAppend 15224
+                    ]))
+
+/-- Chunk 2 of the table `sharedBinaryWindowBasisR512Row00Part06`. -/
+def sharedBinaryWindowBasisR512Row00Part06Chunk2 : ℕ :=
+  packedWordAppend 15224
               (packedWordAppend 7612
                 (packedWordAppend 3808
                   freelyPackedNat%[
@@ -2908,8 +2966,11 @@ def sharedBinaryWindowBasisR512Row00Part06 : ℕ :=
                       0x0000000002000000000000402400002002400000000004000000008000000200,
                       0x0000000004000040300400000000000000800000000020000400000000008000,
                       0x0041800080000000000000200000000010101000000000200001200008000008
-                    ])))
-            (packedWordAppend 15224
+                    ]))
+
+/-- Chunk 3 of the table `sharedBinaryWindowBasisR512Row00Part06`. -/
+def sharedBinaryWindowBasisR512Row00Part06Chunk3 : ℕ :=
+  packedWordAppend 15224
               (packedWordAppend 7612
                 (packedWordAppend 3804
                   freelyPackedNat%[
@@ -3051,10 +3112,11 @@ def sharedBinaryWindowBasisR512Row00Part06 : ℕ :=
                       0x0020000000400024100000100000000400000000000005800000000020000000,
                       0x0880001020000000000200000000001040400000000000400000040200800080,
                       0x0100000200000004002000080000000000010000400401000000080002040002
-                    ])))))
-        (packedWordAppend 60900
-          (packedWordAppend 30448
-            (packedWordAppend 15224
+                    ]))
+
+/-- Chunk 4 of the table `sharedBinaryWindowBasisR512Row00Part06`. -/
+def sharedBinaryWindowBasisR512Row00Part06Chunk4 : ℕ :=
+  packedWordAppend 15224
               (packedWordAppend 7612
                 (packedWordAppend 3808
                   freelyPackedNat%[
@@ -3196,8 +3258,11 @@ def sharedBinaryWindowBasisR512Row00Part06 : ℕ :=
                       0x00000200004000000800000001004401040a0000000002000000000000080000,
                       0x0100010000002100004886000000000000021000000000004000000008400000,
                       0x0208009100200000000000000400200000000400000000208002080091000000
-                    ])))
-            (packedWordAppend 15224
+                    ]))
+
+/-- Chunk 5 of the table `sharedBinaryWindowBasisR512Row00Part06`. -/
+def sharedBinaryWindowBasisR512Row00Part06Chunk5 : ℕ :=
+  packedWordAppend 15224
               (packedWordAppend 7612
                 (packedWordAppend 3804
                   freelyPackedNat%[
@@ -3339,9 +3404,11 @@ def sharedBinaryWindowBasisR512Row00Part06 : ℕ :=
                       0x0000400100000000060800000100100000000018104080040000004004080000,
                       0x0003001000000200001000000200042000000040000001800001440000008000,
                       0x0800000020010040002200000000080010202810000200000800400000000188
-                    ]))))
-          (packedWordAppend 30448
-            (packedWordAppend 15224
+                    ]))
+
+/-- Chunk 6 of the table `sharedBinaryWindowBasisR512Row00Part06`. -/
+def sharedBinaryWindowBasisR512Row00Part06Chunk6 : ℕ :=
+  packedWordAppend 15224
               (packedWordAppend 7612
                 (packedWordAppend 3808
                   freelyPackedNat%[
@@ -3483,8 +3550,11 @@ def sharedBinaryWindowBasisR512Row00Part06 : ℕ :=
                       0x0080002080020491100000000000420000400080404000000250000000012080,
                       0x100481000000010002000c000410080120042800000100001020040840220008,
                       0x0000040200801004000308204000000000029000010048009800000013200000
-                    ])))
-            (packedWordAppend 15224
+                    ]))
+
+/-- Chunk 7 of the table `sharedBinaryWindowBasisR512Row00Part06`. -/
+def sharedBinaryWindowBasisR512Row00Part06Chunk7 : ℕ :=
+  packedWordAppend 15224
               (packedWordAppend 7612
                 (packedWordAppend 3804
                   freelyPackedNat%[
@@ -3626,7 +3696,21 @@ def sharedBinaryWindowBasisR512Row00Part06 : ℕ :=
                       0x0000900002440080800004300080004804820410804284c100001400000a0020,
                       0x100000940010000a02100084100910b800000600000200100400002200040003,
                       0x0004002204020436000002000001000002000010000200010002001002010213
-                    ])))))) :
+                    ]))
+
+/-- The packed integer data used for shared binary window basis r 512 row 00 part 06. -/
+def sharedBinaryWindowBasisR512Row00Part06 : ℕ :=
+  (((packedWordAppend 121800
+      (packedWordAppend 60900
+        (packedWordAppend 30448 sharedBinaryWindowBasisR512Row00Part06Chunk0
+          sharedBinaryWindowBasisR512Row00Part06Chunk1)
+        (packedWordAppend 30448 sharedBinaryWindowBasisR512Row00Part06Chunk2
+          sharedBinaryWindowBasisR512Row00Part06Chunk3))
+      (packedWordAppend 60900
+        (packedWordAppend 30448 sharedBinaryWindowBasisR512Row00Part06Chunk4
+          sharedBinaryWindowBasisR512Row00Part06Chunk5)
+        (packedWordAppend 30448 sharedBinaryWindowBasisR512Row00Part06Chunk6
+          sharedBinaryWindowBasisR512Row00Part06Chunk7))) :
       ℕ) <<<
     18528)
 theorem sharedBinaryWindowBasisR512Row00Part06Sound :
@@ -3639,12 +3723,9 @@ theorem sharedBinaryWindowBasisR512Row00Part06Sound :
     sharedBinaryWindowBasisR512Left0 sharedBinaryWindowBasisR512Row00Part06
     (by decide +kernel) sharedBinaryWindowBasisR512Left0Sound (by decide +kernel)
 
-/-- The packed integer data used for shared binary window basis r 512 row 00 part 07. -/
-def sharedBinaryWindowBasisR512Row00Part07 : ℕ :=
-  (((packedWordAppend 118440
-        (packedWordAppend 59220
-          (packedWordAppend 29612
-            (packedWordAppend 14804
+/-- Chunk 0 of the table `sharedBinaryWindowBasisR512Row00Part07`. -/
+def sharedBinaryWindowBasisR512Row00Part07Chunk0 : ℕ :=
+  packedWordAppend 14804
               (packedWordAppend 7404
                 (packedWordAppend 3700
                   freelyPackedNat%[
@@ -3786,8 +3867,11 @@ def sharedBinaryWindowBasisR512Row00Part07 : ℕ :=
                       0x0009000000000000800000010109000000000200000000008000000000000001,
                       0x0100000000080000010080000200000000000800000010000000000000020000,
                       0x4000010000021000000000080000000000004000040000000000000800000020
-                    ])))
-            (packedWordAppend 14804
+                    ]))
+
+/-- Chunk 1 of the table `sharedBinaryWindowBasisR512Row00Part07`. -/
+def sharedBinaryWindowBasisR512Row00Part07Chunk1 : ℕ :=
+  packedWordAppend 14804
               (packedWordAppend 7404
                 (packedWordAppend 3700
                   freelyPackedNat%[
@@ -3929,9 +4013,11 @@ def sharedBinaryWindowBasisR512Row00Part07 : ℕ :=
                       0x0000001000001000000000080800020000000000000000020100000100000000,
                       0x0000048000000000000181004000000000000000200108000002000000000008,
                       0x0002000000000010400000040000000000000200404000080000000100000000
-                    ]))))
-          (packedWordAppend 29608
-            (packedWordAppend 14804
+                    ]))
+
+/-- Chunk 2 of the table `sharedBinaryWindowBasisR512Row00Part07`. -/
+def sharedBinaryWindowBasisR512Row00Part07Chunk2 : ℕ :=
+  packedWordAppend 14804
               (packedWordAppend 7404
                 (packedWordAppend 3700
                   freelyPackedNat%[
@@ -4073,8 +4159,11 @@ def sharedBinaryWindowBasisR512Row00Part07 : ℕ :=
                       0x0280000000000000400000000000000400100000000200000000080080010003,
                       0x0800000000200000000000000044000000000004000000000600000008000109,
                       0x0000200000000000000208000000000000100000004001000000008000020040
-                    ])))
-            (packedWordAppend 14804
+                    ]))
+
+/-- Chunk 3 of the table `sharedBinaryWindowBasisR512Row00Part07`. -/
+def sharedBinaryWindowBasisR512Row00Part07Chunk3 : ℕ :=
+  packedWordAppend 14804
               (packedWordAppend 7400
                 (packedWordAppend 3700
                   freelyPackedNat%[
@@ -4216,10 +4305,11 @@ def sharedBinaryWindowBasisR512Row00Part07 : ℕ :=
                       0x0000000800001000000010000000000100800000800002004000300000000000,
                       0x0000400000008000040000000002000020080001090000000040200000000000,
                       0x0400000000080200000000080000011003080000000000010000800000000080
-                    ])))))
-        (packedWordAppend 59220
-          (packedWordAppend 29608
-            (packedWordAppend 14804
+                    ]))
+
+/-- Chunk 4 of the table `sharedBinaryWindowBasisR512Row00Part07`. -/
+def sharedBinaryWindowBasisR512Row00Part07Chunk4 : ℕ :=
+  packedWordAppend 14804
               (packedWordAppend 7404
                 (packedWordAppend 3700
                   freelyPackedNat%[
@@ -4361,8 +4451,11 @@ def sharedBinaryWindowBasisR512Row00Part07 : ℕ :=
                       0x0000042000c000001000000000004000800005080000000020000000c0000010,
                       0x0020100001000020000008000100200100420000000000000000080880000044,
                       0x0000000008008200000000001200040002000000000000000900020003000000
-                    ])))
-            (packedWordAppend 14804
+                    ]))
+
+/-- Chunk 5 of the table `sharedBinaryWindowBasisR512Row00Part07`. -/
+def sharedBinaryWindowBasisR512Row00Part07Chunk5 : ℕ :=
+  packedWordAppend 14804
               (packedWordAppend 7400
                 (packedWordAppend 3700
                   freelyPackedNat%[
@@ -4504,9 +4597,11 @@ def sharedBinaryWindowBasisR512Row00Part07 : ℕ :=
                       0x8000020080002020008200882a20000000000008000000000080000020020000,
                       0x08020000808002080220a8000040000000000040000000001000000001000000,
                       0x0400000400011010400000000100000000000400000000040040000100400010
-                    ]))))
-          (packedWordAppend 29608
-            (packedWordAppend 14804
+                    ]))
+
+/-- Chunk 6 of the table `sharedBinaryWindowBasisR512Row00Part07`. -/
+def sharedBinaryWindowBasisR512Row00Part07Chunk6 : ℕ :=
+  packedWordAppend 14804
               (packedWordAppend 7404
                 (packedWordAppend 3700
                   freelyPackedNat%[
@@ -4648,8 +4743,11 @@ def sharedBinaryWindowBasisR512Row00Part07 : ℕ :=
                       0x008000001000240000000620100260000200100100210001000000240a420010,
                       0x00000000c0200000124008000010000084000810004010024080000808040000,
                       0x0008000840100648000040001008000010902000211020000040400200000200
-                    ])))
-            (packedWordAppend 14804
+                    ]))
+
+/-- Chunk 7 of the table `sharedBinaryWindowBasisR512Row00Part07`. -/
+def sharedBinaryWindowBasisR512Row00Part07Chunk7 : ℕ :=
+  packedWordAppend 14804
               (packedWordAppend 7400
                 (packedWordAppend 3700
                   freelyPackedNat%[
@@ -4791,7 +4889,21 @@ def sharedBinaryWindowBasisR512Row00Part07 : ℕ :=
                       0x0084005002800428804084d0040000800002100000080401100000a00012000c,
                       0x001000921008109c020000200001040000020200040000300004000200040021,
                       0x0402042600000010000002000001000002000010000200010002001002010213
-                    ])))))) :
+                    ]))
+
+/-- The packed integer data used for shared binary window basis r 512 row 00 part 07. -/
+def sharedBinaryWindowBasisR512Row00Part07 : ℕ :=
+  (((packedWordAppend 118440
+      (packedWordAppend 59220
+        (packedWordAppend 29612 sharedBinaryWindowBasisR512Row00Part07Chunk0
+          sharedBinaryWindowBasisR512Row00Part07Chunk1)
+        (packedWordAppend 29608 sharedBinaryWindowBasisR512Row00Part07Chunk2
+          sharedBinaryWindowBasisR512Row00Part07Chunk3))
+      (packedWordAppend 59220
+        (packedWordAppend 29608 sharedBinaryWindowBasisR512Row00Part07Chunk4
+          sharedBinaryWindowBasisR512Row00Part07Chunk5)
+        (packedWordAppend 29608 sharedBinaryWindowBasisR512Row00Part07Chunk6
+          sharedBinaryWindowBasisR512Row00Part07Chunk7))) :
       ℕ) <<<
     25200)
 theorem sharedBinaryWindowBasisR512Row00Part07Sound :

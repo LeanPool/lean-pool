@@ -109,8 +109,8 @@ def candidate21FastShiftMask415Unit :
 def candidate21FastShiftMask415MultipleGuard (r : Fin 5244) : Bool :=
   decide (r.val % 4 ≠ 0 ∧ r.val % 23 ≠ 0)
 
-/-- The packed integer data used for candidate 21 fast shift mask 415 multiple masks. -/
-def candidate21FastShiftMask415MultipleMasks : List ShiftMaskRow :=
+/-- Chunk 0 of the table `candidate21FastShiftMask415MultipleMasks`. -/
+def candidate21FastShiftMask415MultipleMasksChunk0 : List ShiftMaskRow :=
   [⟨0,
       freelyPackedNat%[0xa62ac04cc68288ae04220e0a64ac00,
         0xcc680888e04224e0a668c04cc48288ae04224e0a46ac04c868288ae00224e0a6,
@@ -242,8 +242,11 @@ def candidate21FastShiftMask415MultipleMasks : List ShiftMaskRow :=
         0x0000000000000400000002000000000000000000000400000000000000000000,
         0x4000000000000000000000004020000000020000000800000000000000000000,
         0x0200040000000000000000000000000200000000200000000000000000000000,
-        0x0400002000400000000000000000000000002000000002000000000000400000]⟩,
-    ⟨6,
+        0x0400002000400000000000000000000000002000000002000000000000400000]⟩]
+
+/-- Chunk 1 of the table `candidate21FastShiftMask415MultipleMasks`. -/
+def candidate21FastShiftMask415MultipleMasksChunk1 : List ShiftMaskRow :=
+  [⟨6,
       freelyPackedNat%[
         0x200000000000000000000000000000000040000000000000000,
         0x0000000000000000000000000000000000000000000000000000000000000000,
@@ -356,6 +359,10 @@ def candidate21FastShiftMask415MultipleMasks : List ShiftMaskRow :=
         0x0000000000000004000000000000000000000000000000000000000000000000,
         8 × 0x0000000000000000000000000000000000000000000000000000000000000000
   ]⟩]
+
+/-- The packed integer data used for candidate 21 fast shift mask 415 multiple masks. -/
+def candidate21FastShiftMask415MultipleMasks : List ShiftMaskRow :=
+  candidate21FastShiftMask415MultipleMasksChunk0 ++ candidate21FastShiftMask415MultipleMasksChunk1
 private def candidate21FastShiftMask415MultipleShiftCost (w : ℕ) :=
   1617 * w ^ 2
 /-- The finite residue data for candidate 21 fast shift mask 415 multiple. -/
@@ -408,8 +415,9 @@ def candidate21FastShiftMask415Multiple :
 private def candidate21FastShiftMask415Coeffs : CompactQuaternaryCoefficients :=
   ⟨1, 2, 5, 23, 0, -2, -3, -3, -5, 6⟩
 
-private def candidate21FastShiftMask415UnitPoints : BitPlane.Vector :=
-  ⟨⟨[freelyPackedNat%[0x9a8188899904098196c89a554900041d1b31b5585040c885984982880e35,
+/-- Chunk 0 of the table `candidate21FastShiftMask415UnitPoints`. -/
+private def candidate21FastShiftMask415UnitPointsChunk0 : BitPlane.Words :=
+  [freelyPackedNat%[0x9a8188899904098196c89a554900041d1b31b5585040c885984982880e35,
           0x0bc10abc1b08c11a0495d98bc31c208088ca9e83494a1011c010c91490f1b948,
           0x058e880033b1d31191d1d102b221591090a4193eefb6ea86b62ec2bbff9e4eef,
           0xfafbfbcf6efa3ce1c663542370829320615130508819215b5096330022058881,
@@ -558,8 +566,11 @@ private def candidate21FastShiftMask415UnitPoints : BitPlane.Vector :=
           0x2e87c9186e40bb892ce630d18da14af0d2f7e95bd2c502ffa8306b7bf4a14c65,
           0xcaf9e0b22aac6a4228087856ca0876cadc36248235fee1a0ced271f6944599c4,
           0x4206c3d4bea92044655819ca1c490b66b0384634623490a2971dd5dc220f71b5,
-          0x7d2e11534535b0c500304347525cca06e42c296b8e30233078049e9ee20d0850],
-        freelyPackedNat%[0x75b8abfbad1f436cf9756a3fbd5ca2e492c0e6a70156c49048786e913be54,
+          0x7d2e11534535b0c500304347525cca06e42c296b8e30233078049e9ee20d0850]]
+
+/-- Chunk 1 of the table `candidate21FastShiftMask415UnitPoints`. -/
+private def candidate21FastShiftMask415UnitPointsChunk1 : BitPlane.Words :=
+  [freelyPackedNat%[0x75b8abfbad1f436cf9756a3fbd5ca2e492c0e6a70156c49048786e913be54,
           0x08b78b472959cc8c942ac19194b047f1a6ea2eeae48c9d53a00156a90afb42c5,
           0x84873dca0850863cd113b191be6000135bb1d06dc86c9447ed05338247e1655f,
           0x40dfe20681ddfe0b6f605ba425714d1680cb653bec7e405b30313340e5c87e38,
@@ -688,9 +699,11 @@ private def candidate21FastShiftMask415UnitPoints : BitPlane.Vector :=
           0xbe2c1b7a000fa470040e3185a401d2995117296051268848140e7c400ab86080,
           0x0844c42121482088000040000000000000000000000000000000000000000000,
           7 × 0x0000000000000000000000000000000000000000000000000000000000000000
-  ]],
-      []⟩,
-    ⟨[freelyPackedNat%[0x317918910d849818198093c829c05a1820d9d584015ac0c211854411100,
+  ]]
+
+/-- Chunk 2 of the table `candidate21FastShiftMask415UnitPoints`. -/
+private def candidate21FastShiftMask415UnitPointsChunk2 : BitPlane.Words :=
+  [freelyPackedNat%[0x317918910d849818198093c829c05a1820d9d584015ac0c211854411100,
           0x00080440a08232008002000810021801431001000084c9082001024002000002,
           0x0000001080000480480008900118020908180004001060008004000810040a0a,
           0x9080000520000440000029008721000180200009036012008320400511002022,
@@ -809,8 +822,11 @@ private def candidate21FastShiftMask415UnitPoints : BitPlane.Vector :=
           0x420000080002080020000040100001006080000206442002090000880800c108,
           0x800302a61c900882010060828000000000480000108000008200001080800000,
           0x8800002202020001802040380400180106027200000030000004040098960114,
-          0x08040400108000040c000000061810000100000100002818c00100261084a152],
-        freelyPackedNat%[0x1100000048090181000028838001000105191040102480210000011104,
+          0x08040400108000040c000000061810000100000100002818c00100261084a152]]
+
+/-- Chunk 3 of the table `candidate21FastShiftMask415UnitPoints`. -/
+private def candidate21FastShiftMask415UnitPointsChunk3 : BitPlane.Words :=
+  [freelyPackedNat%[0x1100000048090181000028838001000105191040102480210000011104,
           0x00c800c482802200800250085010280000181a00000680096001801402001002,
           0x0000000000904180185008002000011180800000001451018800000010000802,
           0x90000401000401000200240260008200000120580310024102801001020000a2,
@@ -956,8 +972,11 @@ private def candidate21FastShiftMask415UnitPoints : BitPlane.Vector :=
           0x40000000020000000000,
           0x0000000000000004000010000000000000000000000000000000000000000000,
           12 × 0x0000000000000000000000000000000000000000000000000000000000000000
-  ]],
-      [freelyPackedNat%[0x7f4486e56a627b67c7e47f4037463f85e7cf262a7bf6a5372dee72936e0ca,
+  ]]
+
+/-- Chunk 4 of the table `candidate21FastShiftMask415UnitPoints`. -/
+private def candidate21FastShiftMask415UnitPointsChunk4 : BitPlane.Words :=
+  [freelyPackedNat%[0x7f4486e56a627b67c7e47f4037463f85e7cf262a7bf6a5372dee72936e0ca,
           0xf436f10344750ce57b6826742ce1c77e3425607cf63126661fee34ab6d0e46b1,
           0xfa717fef4c4e286e262e266d4cc6a4e66743e6baefa28a86362ac2b3ef9a44e5,
           0x6a3bfbca4efa38ae39dc82dc085c6cde1e8ecfa67086cca42c498cfaccfa575c,
@@ -1076,8 +1095,11 @@ private def candidate21FastShiftMask415UnitPoints : BitPlane.Vector :=
           0x10391b462dc0d023193b8302405c0a970e309b9c3128d0b900000a46247106a2,
           0x03c00010624424602814023512e2001b66222256857404243530746c105b1451,
           0x73960018214870981d5f94021a3a63402814086a21c1440d675279ab2329f809,
-          0x2430435a49584130202e042911202c292ec004982d1a840009343801840a4a8c],
-        freelyPackedNat%[0xc8c80e240503b61a4846b2024403701438e24027b14a43629c02892484ab,
+          0x2430435a49584130202e042911202c292ec004982d1a840009343801840a4a8c]]
+
+/-- Chunk 5 of the table `candidate21FastShiftMask415UnitPoints`. -/
+private def candidate21FastShiftMask415UnitPointsChunk5 : BitPlane.Words :=
+  [freelyPackedNat%[0xc8c80e240503b61a4846b2024403701438e24027b14a43629c02892484ab,
           0xf73460010d7988e011290e26ad88c4ac0c2424a0ae2120448ca6508219c82c10,
           0x176bbf046407086c8122202800a408c403222412f2618c482620881043e0a4a0,
           0x0959e39a48809802888d92d40000005a02ce01a4100a4094041005a028fe4a50,
@@ -1223,8 +1245,11 @@ private def candidate21FastShiftMask415UnitPoints : BitPlane.Vector :=
           0x2000008010001008,
           0x2001020020280800001002810000000008000000000000000000000000000000,
           12 × 0x0000000000000000000000000000000000000000000000000000000000000000
-  ]]⟩,
-    ⟨[freelyPackedNat%[0x1fc99fbd,
+  ]]
+
+/-- Chunk 6 of the table `candidate21FastShiftMask415UnitPoints`. -/
+private def candidate21FastShiftMask415UnitPointsChunk6 : BitPlane.Words :=
+  [freelyPackedNat%[0x1fc99fbd,
           0x8bd9aefdbb99fb1b9dbfd9a7db9eb999cbfb9fbbbdded93bf9d1cbdd9ff9bbdb,
           0x1d9fb095b3bddf99d9dfd98fbbb95b9b9cacb9c5d8597d7fc9d77d4d5377df7e,
           0x9d855cb5fd5dc793f7337fe3f7a39b33e379b35bbb7b33fbf3bf73273b37b9a7,
@@ -1361,8 +1386,11 @@ private def candidate21FastShiftMask415UnitPoints : BitPlane.Vector :=
         freelyPackedNat%[
           0x10000000000000000000000000000000000000000,
           13 × 0x0000000000000000000000000000000000000000000000000000000000000000
-  ]],
-      [freelyPackedNat%[0x10ca0002049101042082012c0090002840100000001804481108080000000,
+  ]]
+
+/-- Chunk 7 of the table `candidate21FastShiftMask415UnitPoints`. -/
+private def candidate21FastShiftMask415UnitPointsChunk7 : BitPlane.Words :=
+  [freelyPackedNat%[0x10ca0002049101042082012c0090002840100000001804481108080000000,
           0x0000000000000000000000000000000000000000000000800000000000000004,
           0x0000080000000000200000000000800001000000000000000000000000000000,
           0x0000000000000000000000000000000000000000040000000000000000000000,
@@ -1426,7 +1454,13 @@ private def candidate21FastShiftMask415UnitPoints : BitPlane.Vector :=
           0x0000000000000000000000000000000000000000000000000000002000000000,
           2 × 0x0000000000000000000000000000000000000000000000000000000000000000,
           0x0000000000000000080000000000001000000000000000000000000000000000
-  ]]⟩,
+  ]]
+
+private def candidate21FastShiftMask415UnitPoints : BitPlane.Vector :=
+  ⟨⟨candidate21FastShiftMask415UnitPointsChunk0 ++ candidate21FastShiftMask415UnitPointsChunk1, []⟩,
+   ⟨candidate21FastShiftMask415UnitPointsChunk2 ++ candidate21FastShiftMask415UnitPointsChunk3,
+    candidate21FastShiftMask415UnitPointsChunk4 ++ candidate21FastShiftMask415UnitPointsChunk5⟩,
+   ⟨candidate21FastShiftMask415UnitPointsChunk6, candidate21FastShiftMask415UnitPointsChunk7⟩,
     ⟨[freelyPackedNat%[
           0x937f99b9f0ccc9db97f99bbfd29db73d9abdbd78d9d7f81cbbf940000000,
           4 × 0x0000000000000000000000000000000000000000000000000000000000000000,
@@ -1519,7 +1553,8 @@ private def candidate21FastShiftMask415UnitPoints : BitPlane.Vector :=
           0x0004000000000100000200000000000800000000002000200000000000800000,
           0x0000000000040000080000100800001000000000000000000000000000000000
   ]]⟩⟩
-private def candidate21FastShiftMask415UnitValues : BitPlane.Words :=
+/-- Chunk 0 of the table `candidate21FastShiftMask415UnitValues`. -/
+private def candidate21FastShiftMask415UnitValuesChunk0 : BitPlane.Words :=
   [freelyPackedNat%[
       0x7fffffffffffffffffffffffff,
       0xfffffffffffffff0000000000000000000000000000000000000000000000000,
@@ -1649,8 +1684,11 @@ private def candidate21FastShiftMask415UnitValues : BitPlane.Words :=
       0x83c1e0f87c3e1f0783c1e0f87c3e3e1f0783c1e0f87c3e1f0783c1e0f87c3e1f,
       0x0783c1e0f0783e1f0f87c1e0f0783e1f0f87c1e0f0783e1e0f07c3e1f0f83c1e,
       0x0f07c3e1f0f83c1e0f07c3e1f0f87c1e0f0783e1f0f87c1e0f0783e1f0f87c1e
-  ],
-    freelyPackedNat%[
+  ]]
+
+/-- Chunk 1 of the table `candidate21FastShiftMask415UnitValues`. -/
+private def candidate21FastShiftMask415UnitValuesChunk1 : BitPlane.Words :=
+  [freelyPackedNat%[
       0x2d56ab55aad56aa552a954aa552a955aad56ab55aad56aa552a954aa552a9,
       0x55aad56ab55aad56aa552a954aa552a955aad56ab55aad56aa552a954aa552a9,
       0x55aad56ab55aad56aa552a954aa552a955aad5556ab55aad56ab55aa954aa552,
@@ -1777,8 +1815,11 @@ private def candidate21FastShiftMask415UnitValues : BitPlane.Words :=
       0xff00003ffff00003ffff00003ffff00003ffff00003ffff0000200007fffe000,
       0x07fffe00007fffe00007fffe000040000ffffc0000ffffc0000ffffc0000ffff,
       0xc0000c0000ffffc0000ffffc0000ffffc0000ffffc0000c0000ffffc0000ffff,
-      0xc0000ffffc0000ffffc0000c0000ffffc0000ffffc0000ffffc0000ffffc0000],
-    freelyPackedNat%[0x1ffffffffe000000001ffffffffe000000003ffffffffc000000003fffff,
+      0xc0000ffffc0000ffffc0000c0000ffffc0000ffffc0000ffffc0000ffffc0000]]
+
+/-- Chunk 2 of the table `candidate21FastShiftMask415UnitValues`. -/
+private def candidate21FastShiftMask415UnitValuesChunk2 : BitPlane.Words :=
+  [freelyPackedNat%[0x1ffffffffe000000001ffffffffe000000003ffffffffc000000003fffff,
       0xfffc000000003ffffffffc000000003ffffffffc000000003ffffffffc000000,
       0x003ffffffffc000000003ffffffffc00000000000007ffffffff8000000007ff,
       0xffffff80000000000000fffffffff000000000ffffffffe00000000000001fff,
@@ -1927,6 +1968,10 @@ private def candidate21FastShiftMask415UnitValues : BitPlane.Words :=
       0xffffffffffffffffffffffffffffffffffffffffffffffffffffc00000000000,
       12 × 0x0000000000000000000000000000000000000000000000000000000000000000
   ]]
+
+private def candidate21FastShiftMask415UnitValues : BitPlane.Words :=
+  candidate21FastShiftMask415UnitValuesChunk0 ++ candidate21FastShiftMask415UnitValuesChunk1 ++
+    candidate21FastShiftMask415UnitValuesChunk2
 private def candidate21FastShiftMask415UnitEdges : ℕ :=
   freelyPackedNat%[
     0x3ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff,
@@ -2009,8 +2054,9 @@ private theorem candidate21FastShiftMask415UnitRanges (r : Fin 228)
       candidate21FastShiftMask415Unit.cost v < v.val at hv
   simp only [candidate21FastShiftMask415UnitR, BitPlane.rangeCheck, ite_eq_left hv]
 
-private def candidate21FastShiftMask415MultiplePoints : BitPlane.Vector :=
-  ⟨⟨[freelyPackedNat%[0xdc8d5f7efda44d5434d1ff57fbf1b38633e7c3,
+/-- Chunk 0 of the table `candidate21FastShiftMask415MultiplePoints`. -/
+private def candidate21FastShiftMask415MultiplePointsChunk0 : BitPlane.Words :=
+  [freelyPackedNat%[0xdc8d5f7efda44d5434d1ff57fbf1b38633e7c3,
           0xbe916279c26e232f8e60a5bce85ea6ee18bc92465ff5953bad7721bcabff9ff3,
           0x97b3f8de7523f76b7927aa4c764395b1aa337c96d759e1dfbd6520917f585aeb,
           0x406a364e24b2c15e468e29d39a8b742be073ca8cd7393a41722dd20fa02f32d8,
@@ -2135,8 +2181,11 @@ private def candidate21FastShiftMask415MultiplePoints : BitPlane.Vector :=
           0x46b979431dcb47cbe969a64568fa0031e94487121804688736f41a4a1dc55773,
           0x365715c121133ddfc7be15ac35e7ab559ffb2596d0a246f655275b54b11bfe05,
           0xaca0907feca6dc1fc278371d1a234b8772c591dd9477e5a5f1ee78defb88725f,
-          0x19ecacd07b3acc40bd8c621f1d19cb59f05aeb12235863d160b2acbb1c91c826],
-        freelyPackedNat%[0x13f54cb642a40de77306e17b43292b61823285d,
+          0x19ecacd07b3acc40bd8c621f1d19cb59f05aeb12235863d160b2acbb1c91c826]]
+
+/-- Chunk 1 of the table `candidate21FastShiftMask415MultiplePoints`. -/
+private def candidate21FastShiftMask415MultiplePointsChunk1 : BitPlane.Words :=
+  [freelyPackedNat%[0x13f54cb642a40de77306e17b43292b61823285d,
           0x639828e72a1abfad907a6fcf668b5824094582d6b46d88c24a25139993708a79,
           0x9f7e00fad9010cc99e2259608b4dc7fa9bc583660b0c4f441101daa34ffc18fe,
           0x43ee85b0352c93cbe1b69896fdc3da8c186195a329ff39efca53a4275a9fba05,
@@ -2261,8 +2310,11 @@ private def candidate21FastShiftMask415MultiplePoints : BitPlane.Vector :=
           0x94dd27fb23ffffd8ee18afbdd76d3fedfefe9eadd4e5a21e984e81e3b6effb11,
           0x4fc63e95dcfaaeb2f5f7a227fdfdfb7f7f16b96ca77a7eeb8727f701b8bd30aa,
           0x4520b628aa46b79880361c2071681341d49a59214cce6e24a22b344c298c51ff,
-          0x7e4bf5bb58dbdd32893bc7cb0c1fd7ce9b6895405405a10008c15307a0041106],
-        freelyPackedNat%[0x1eeb9d334aeebb53fc9377ee559d8942cffade5,
+          0x7e4bf5bb58dbdd32893bc7cb0c1fd7ce9b6895405405a10008c15307a0041106]]
+
+/-- Chunk 2 of the table `candidate21FastShiftMask415MultiplePoints`. -/
+private def candidate21FastShiftMask415MultiplePointsChunk2 : BitPlane.Words :=
+  [freelyPackedNat%[0x1eeb9d334aeebb53fc9377ee559d8942cffade5,
           0x8988ff855d56ab5dfefda1a53449233b85e25437f662f777447cbd76102d6ee2,
           0x18f6cc2c87e9f43e3f5ee2f3a206710fb754e42246f93f7e56a3871a65b0e337,
           0xa86501436e8d034a2815d6ab155ccf0ffc1365dd2f0d07733fdf00e39e1946f2,
@@ -2429,8 +2481,11 @@ private def candidate21FastShiftMask415MultiplePoints : BitPlane.Vector :=
           0x010e001c0004000121000018c006000630003e302e03cc2de001b01bd880010d,
           0x00031868039c0000000100031800062e080f400f8c010011007201c701e00062,
           0x0600181700001800102880002081c990d701000062f0100183400630007c2008,
-          0x018c001ee0006050de00002181e00000004318e0000606000d8004f8000801f8],
-        freelyPackedNat%[0xe,
+          0x018c001ee0006050de00002181e00000004318e0000606000d8004f8000801f8]]
+
+/-- Chunk 3 of the table `candidate21FastShiftMask415MultiplePoints`. -/
+private def candidate21FastShiftMask415MultiplePointsChunk3 : BitPlane.Words :=
+  [freelyPackedNat%[0xe,
           0xfcb22d500000e166c64e7bb900000000000000000000000000000000fdb98000,
           0x000006000000000000001bde40000000000ee7f00003c000003e824504009415,
           0x825e19241398998a59dbee5f3f58439aef97922c003242800aa2228564ddf4e1,
@@ -2556,9 +2611,11 @@ private def candidate21FastShiftMask415MultiplePoints : BitPlane.Vector :=
           0x17ebf2d8edfb7b9b04aef2f4d66a339dca0aedf8ec4e71beb5328b1436046e61,
           0x07a7ede409317e023b5e31a13d35008066327020010000000000000000000000,
           15 × 0x0000000000000000000000000000000000000000000000000000000000000000
-  ]],
-      [664613997892457936451903530140172288]⟩,
-    ⟨[freelyPackedNat%[0xc08000140c806c4180030e000023000001484,
+  ]]
+
+/-- Chunk 4 of the table `candidate21FastShiftMask415MultiplePoints`. -/
+private def candidate21FastShiftMask415MultiplePointsChunk4 : BitPlane.Words :=
+  [freelyPackedNat%[0xc08000140c806c4180030e000023000001484,
           0xd2b68d40c817180061c04b800200081904101040040018260000080000000000,
           0x0c0000001f060221b0000853421541001ba82a3c2004014013388231170b5492,
           0x0204084b61c5a2c70808804c018f185c0c22a3c83201419e0800c42892e652a3,
@@ -2683,8 +2740,11 @@ private def candidate21FastShiftMask415MultiplePoints : BitPlane.Vector :=
           0x00080880000a0046314ca004c4a002a14000066800100000618400000047d008,
           0x14025983812108084510a4818804c710220140c080048080a0020c1610019099,
           0xc4002040060201018a40002180000000270000000401950000122000426c2914,
-          0x10486b3002012420031205480a300820030056410005e1200004004180000020],
-        freelyPackedNat%[0x1860884800142600c0804206804002010800080,
+          0x10486b3002012420031205480a300820030056410005e1200004004180000020]]
+
+/-- Chunk 5 of the table `candidate21FastShiftMask415MultiplePoints`. -/
+private def candidate21FastShiftMask415MultiplePointsChunk5 : BitPlane.Words :=
+  [freelyPackedNat%[0x1860884800142600c0804206804002010800080,
           0x12b24940c8070800a1c0418000100011040010083440100140200002540c8000,
           0x08282d800a04022120010801400540100b902808000400024328820012001410,
           0x42042201618482c1480000400087185104200380200040060000c02192605201,
@@ -2809,8 +2869,11 @@ private def candidate21FastShiftMask415MultiplePoints : BitPlane.Vector :=
           0x420000a0000a044031082104c091200128001418000608002094800400402008,
           0x08001180012910011410044308200011820102102004208080030002201830ca,
           0xc000002802028101a20010255801100008000020004084000040814042062904,
-          0x00004a10000520200110081408000021006044600000a0000480000b80000020],
-        freelyPackedNat%[0x1d008d080000806800022208804023018820000,
+          0x00004a10000520200110081408000021006044600000a0000480000b80000020]]
+
+/-- Chunk 6 of the table `candidate21FastShiftMask415MultiplePoints`. -/
+private def candidate21FastShiftMask415MultiplePointsChunk6 : BitPlane.Words :=
+  [freelyPackedNat%[0x1d008d080000806800022208804023018820000,
           0x8220450048071800c00000000200481804000000a00208260000000800140004,
           0x042229811c200a2100814050401802d003100818002401028200002000084032,
           0x0204084821c502034800004c008b18190822a300120001960000400800e64220,
@@ -2935,8 +2998,11 @@ private def candidate21FastShiftMask415MultiplePoints : BitPlane.Vector :=
           0x000000000008000070400004000000000800000000160a000000000000400100,
           0x0000000000200000000000008000041002000000000180000042000430100011,
           0x000000000000800008000000010010000e000000004400000000010200200004,
-          0x000000300000000100000010003000000070800000000000000080c200000120],
-        freelyPackedNat%[0x1000000000000000000000000200000004,
+          0x000000300000000100000010003000000070800000000000000080c200000120]]
+
+/-- Chunk 7 of the table `candidate21FastShiftMask415MultiplePoints`. -/
+private def candidate21FastShiftMask415MultiplePointsChunk7 : BitPlane.Words :=
+  [freelyPackedNat%[0x1000000000000000000000000200000004,
           0x4226c80048121800400000000000000000000000000000000000000014042000,
           0x00000880000000000000004100010000000808040004000000200211050314a2,
           0x420000430041808100000004008a1815080081c8120000920000000100e042a3,
@@ -3092,8 +3158,11 @@ private def candidate21FastShiftMask415MultiplePoints : BitPlane.Vector :=
           0x0004004000000000001400000000808000002080044000000020190400020010,
           0x0000400008000000000000000000000000000000000000000000000000000000,
           17 × 0x0000000000000000000000000000000000000000000000000000000000000000
-  ]],
-      [freelyPackedNat%[0x160012ea8140133e400810452514802006b18,
+  ]]
+
+/-- Chunk 8 of the table `candidate21FastShiftMask415MultiplePoints`. -/
+private def candidate21FastShiftMask415MultiplePointsChunk8 : BitPlane.Words :=
+  [freelyPackedNat%[0x160012ea8140133e400810452514802006b18,
           0x0d4932b737e8e69f1e3fb47f5de404e08ae00132430166980401d03428031613,
           0xe001801260008000040024a82de0b400a44294c1990bfe81244739cee8f4a909,
           0xbdfbd5b09e2a5d20b7757721e470e722e3dd4c16cdb6be20f3ce39524d118c5c,
@@ -3218,8 +3287,11 @@ private def candidate21FastShiftMask415MultiplePoints : BitPlane.Vector :=
           0x9053424909400110062114c00a08044014ed41020c40949d0c0871c8d6b804c5,
           0x222920100894831400cb5210414238c21c409d054450563c0500424040c60000,
           0x10a4d40468a50c6e540f6402048e0393d031f35f312222b882081c1989800001,
-          0x05979441110a195484e0a0a145820144540521886b9210944168660074046604],
-        freelyPackedNat%[0xd72148ac15010180080806c245c483214a53,
+          0x05979441110a195484e0a0a145820144540521886b9210944168660074046604]]
+
+/-- Chunk 9 of the table `candidate21FastShiftMask415MultiplePoints`. -/
+private def candidate21FastShiftMask415MultiplePointsChunk9 : BitPlane.Words :=
+  [freelyPackedNat%[0xd72148ac15010180080806c245c483214a53,
           0x240110a935288602162a003d614da164e920ee9643014488851781c4ab020402,
           0x909100342040d4140c62062499608400e404c5801b08ea812845048a60442045,
           0xbddb049406120810b2a003836c60668203d5480488003e61038139124119084c,
@@ -3344,8 +3416,11 @@ private def candidate21FastShiftMask415MultiplePoints : BitPlane.Vector :=
           0x909144188960f0288221008212040004040680806c413467046029e040000427,
           0xa14120702e8200d40ac00228649820061c3a88025400030c0034c3080b620004,
           0x0266569778d90c8c40032c00244c6fa050353041030a428448ac041c89910023,
-          0x04240000e5224046d4e412a07044018c00810002819012040b206f0020525c18],
-        freelyPackedNat%[0x87001a3200091142c100126010842205421a,
+          0x04240000e5224046d4e412a07044018c00810002819012040b206f0020525c18]]
+
+/-- Chunk 10 of the table `candidate21FastShiftMask415MultiplePoints`. -/
+private def candidate21FastShiftMask415MultiplePointsChunk10 : BitPlane.Words :=
+  [freelyPackedNat%[0x87001a3200091142c100126010842205421a,
           0x240030271388c6d91829901d102b3522e00ac321081044d08601503122601c51,
           0xd311c06e60505084080085040502ac090445c5014852c62c24442c800010034c,
           0x0860d4b40e285500b2804ab1fa70a182c0405c0200a60641e39831800109ac50,
@@ -3470,8 +3545,11 @@ private def candidate21FastShiftMask415MultiplePoints : BitPlane.Vector :=
           0x01c000000000400000800040000000000000080024006011060011c0040000c0,
           0x80008030029003800062002000000008107e3000400000200134002040800000,
           0x00000010001c0000041040080000212990008000100a20014280000c00005200,
-          0x0100000a00000254802000000000014c000000180000000009020c0400102800],
-        freelyPackedNat%[0x2000000000028000000110000400000001,
+          0x0100000a00000254802000000000014c000000180000000009020c0400102800]]
+
+/-- Chunk 11 of the table `candidate21FastShiftMask415MultiplePoints`. -/
+private def candidate21FastShiftMask415MultiplePointsChunk11 : BitPlane.Words :=
+  [freelyPackedNat%[0x2000000000028000000110000400000001,
           0x2841302127208498040a04468400000080000000000020000000000002420000,
           0x00001040000004000002100098000000000100030000280000061d866020a10c,
           0x859a10208a001400845513a02a20c722b2d0103440c4182000cf001020088104,
@@ -3630,8 +3708,11 @@ private def candidate21FastShiftMask415MultiplePoints : BitPlane.Vector :=
           0x8000000002001400010004000204200008900100008024000004200000080800,
           0x4002000000002000000000000200000000000000000000000000000000000000,
           17 × 0x0000000000000000000000000000000000000000000000000000000000000000
-  ]]⟩,
-    ⟨[freelyPackedNat%[0x1,
+  ]]
+
+/-- Chunk 12 of the table `candidate21FastShiftMask415MultiplePoints`. -/
+private def candidate21FastShiftMask415MultiplePointsChunk12 : BitPlane.Words :=
+  [freelyPackedNat%[0x1,
           0x0000000000000000800200000000010000000080200000000000000020000004,
           0x00000410000000000000000000000800a0000000000808000000400000000000,
           0x0000000000100000000020000000000000000002000000000050000000000000,
@@ -3738,8 +3819,11 @@ private def candidate21FastShiftMask415MultiplePoints : BitPlane.Vector :=
           0x1000000000000400000000080004000000000000000000000000000000000000,
           0x0000200000002020000008020000000000000000000040000000000000000000,
           0x0010004000000000000000400000000000000000004000001000000000000000
-  ],
-        freelyPackedNat%[
+  ]]
+
+/-- Chunk 13 of the table `candidate21FastShiftMask415MultiplePoints`. -/
+private def candidate21FastShiftMask415MultiplePointsChunk13 : BitPlane.Words :=
+  [freelyPackedNat%[
           0x800000000002000000000000000000000001000000000000000100000,
           0x0000000000000004000000210000000000000000040000000000000000000000,
           0x0000000000000000000000000000000000000000000000000000000000000000,
@@ -3818,7 +3902,13 @@ private def candidate21FastShiftMask415MultiplePoints : BitPlane.Vector :=
         freelyPackedNat%[
           0x100000000000000000,
           31 × 0x0000000000000000000000000000000000000000000000000000000000000000
-  ]],
+  ]]
+
+/-- Chunk 14 of the table `candidate21FastShiftMask415MultiplePoints`. -/
+private def candidate21FastShiftMask415MultiplePointsChunk14 : BitPlane.Signed :=
+  ⟨
+   candidate21FastShiftMask415MultiplePointsChunk12 ++
+     candidate21FastShiftMask415MultiplePointsChunk13,
       [freelyPackedNat%[0x10880162008023040200440040134040040092,
           0x240150390c0121e20114000ae000100071905802420105000404201000001010,
           0x9041010000080210420013049002c10204054102510020300800842028112265,
@@ -3942,8 +4032,11 @@ private def candidate21FastShiftMask415MultiplePoints : BitPlane.Vector :=
           0x0000001000000000000000000000000000000000000000000000010000000000,
           0x0000000000000008000000000000000000000000000000000000000000000000,
           3 × 0x0000000000000000000000000000000000000000000000000000000000000000
-  ]]⟩,
-    ⟨[freelyPackedNat%[0x1eed2fcbfc77bdcd9797fb9ffad2d7f3dfbbe7c,
+  ]]⟩
+
+/-- Chunk 15 of the table `candidate21FastShiftMask415MultiplePoints`. -/
+private def candidate21FastShiftMask415MultiplePointsChunk15 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[0x1eed2fcbfc77bdcd9797fb9ffad2d7f3dfbbe7c,
           0xdebfbf77f67efbdf7eefffbfdafbee7f6fcfa5ff947edefffaeef6cf567ce16b,
           0x4fbe6aedbfff3dffbfffdbfbffdd97fc5fff3fffbcf7fff6f7bf6e9ffffede9f,
           0x3fef1dfbfdffe3ffbffded6fbfbbfebeff7bfffffff17ffd7e1effde9fbfdfff,
@@ -4097,8 +4190,29 @@ private def candidate21FastShiftMask415MultiplePoints : BitPlane.Vector :=
           0x07742101c000e82db2842d44014dc84060000370109a174216002c000002ee84,
           0x385d016035a1016a210003b1421e0002003416d6840002d61406e8407b8084d0,
           0xba10b58005dc84000003dd0016035a10b48021007628407ba01400005ba10001
-  ]]⟩⟩
-private def candidate21FastShiftMask415MultipleValues : BitPlane.Words :=
+  ]]⟩
+
+private def candidate21FastShiftMask415MultiplePoints : BitPlane.Vector :=
+  ⟨
+   ⟨
+    candidate21FastShiftMask415MultiplePointsChunk0 ++
+      candidate21FastShiftMask415MultiplePointsChunk1 ++
+      candidate21FastShiftMask415MultiplePointsChunk2 ++
+      candidate21FastShiftMask415MultiplePointsChunk3,
+    [664613997892457936451903530140172288]⟩,
+   ⟨
+    candidate21FastShiftMask415MultiplePointsChunk4 ++
+      candidate21FastShiftMask415MultiplePointsChunk5 ++
+      candidate21FastShiftMask415MultiplePointsChunk6 ++
+      candidate21FastShiftMask415MultiplePointsChunk7,
+    candidate21FastShiftMask415MultiplePointsChunk8 ++
+      candidate21FastShiftMask415MultiplePointsChunk9 ++
+      candidate21FastShiftMask415MultiplePointsChunk10 ++
+      candidate21FastShiftMask415MultiplePointsChunk11⟩,
+   candidate21FastShiftMask415MultiplePointsChunk14,
+   candidate21FastShiftMask415MultiplePointsChunk15⟩
+/-- Chunk 0 of the table `candidate21FastShiftMask415MultipleValues`. -/
+private def candidate21FastShiftMask415MultipleValuesChunk0 : BitPlane.Words :=
   [freelyPackedNat%[
       0x1e21fff903fa7f90c07ff0a1bfffc87ffffc1e0,
       0x000000000000000000000000001ff386003ffe0dfbff8041fffb07fbfffffffc,
@@ -4268,8 +4382,11 @@ private def candidate21FastShiftMask415MultipleValues : BitPlane.Words :=
       0x843fd0879e1e05f9f3f20618e3c15f38678787078f77eff01187830f0f0fd9e0,
       0x68c89cd0eef023000fc33f60a077c3c2786589ab043c0e85ea1f8043cfe1c268,
       0x0037e7b0f0e80c3c3c3c3f461279007f7d84781e13e1c726fc31e1e1c90f8787
-  ],
-    freelyPackedNat%[
+  ]]
+
+/-- Chunk 1 of the table `candidate21FastShiftMask415MultipleValues`. -/
+private def candidate21FastShiftMask415MultipleValuesChunk1 : BitPlane.Words :=
+  [freelyPackedNat%[
       0x149574ab9accd54a9a956aa5b52aa5d50bad58a,
       0x956a956a956a956a956a956a957aa94aad4b52a6aaa5f51aab695691d52ad526,
       0x15564ad52ac35b4d535354ab54a2aca4a574ab54aab55aa52baa55aa55aa55aa,
@@ -4438,8 +4555,11 @@ private def candidate21FastShiftMask415MultipleValues : BitPlane.Words :=
       0x6ff73c9c0ce6147fb2e780b0c7dfee230633988e69bb1730c119d3319cc7ee71,
       0x81a373e6351c8c14e3739bb218e119cd8cff16d032731d2f34e6c3318fb9e4dc,
       0x00c34fd8cdc238e6338c7fe3953000e35fce71394113b1bfb981cc6700468ce6
-  ],
-    freelyPackedNat%[0x1fe783803a73fff3f080081c783df9c3c041cb0,
+  ]]
+
+/-- Chunk 2 of the table `candidate21FastShiftMask415MultipleValues`. -/
+private def candidate21FastShiftMask415MultipleValuesChunk2 : BitPlane.Words :=
+  [freelyPackedNat%[0x1fe783803a73fff3f080081c783df9c3c041cb0,
       0xf83c1f0f83c1f0f87c1e0f87c1ff7f8c7c01e0ef7e73c1c23182fc7f1f07839f,
       0x84639e0f1fff38fa00639f0f83c6ff9c783c3e0f00e707ce2fc3e0f07c3e0f07,
       0xc3e1f0783e1f0783e1f0783e1f0783e1f0783c1f0f83c1f0f83c1f0f83c1f0f8,
@@ -4606,8 +4726,11 @@ private def candidate21FastShiftMask415MultipleValues : BitPlane.Words :=
       0x856b6514000a51016940000420011de94bb7494ac972da5b495b696d2d6b56d2,
       0xd775ad2df4b6edadbab52d4d294dea5a7496d374949a975297697da4b697ffad,
       0x7aff7beb7ffb7bff5a5ad444b5a1a5b45b49a92148b4a5292b4914a484494929,
-      0x456b4a125a23596d25ac22ad696ca54a005294b4010525000a43496900042da4],
-    freelyPackedNat%[0x12f3e64b75eeeefdf6f75dfbe9b77eedfaefb44,
+      0x456b4a125a23596d25ac22ad696ca54a005294b4010525000a43496900042da4]]
+
+/-- Chunk 3 of the table `candidate21FastShiftMask415MultipleValues`. -/
+private def candidate21FastShiftMask415MultipleValuesChunk3 : BitPlane.Words :=
+  [freelyPackedNat%[0x12f3e64b75eeeefdf6f75dfbe9b77eedfaefb44,
       0xdb64936db249b6c924db64936d8cc060db19904020423208084021209b6c9210,
       0x1010924906443184645adb649365605ac6cd924db0b49b6b16126db64936d924,
       0xdb6c926db24936d924db64926db249b6c924db64936db249b6c926db64936d92,
@@ -4774,8 +4897,11 @@ private def candidate21FastShiftMask415MultipleValues : BitPlane.Words :=
       0x856b651688ab5990ad692156b4a5a235ac4895ad1594aaa555a4aa9556b4a965,
       0x688ad6560aab12d24d5ad2b2d6b21595952aac856b6568ad68aa81552aa80052,
       0x8500940a801494009454a00829412aa8aa8140005155280141500515002a520a,
-      0x014a0015500252ad5528002940a8014a00529454010525000542ad550014b554],
-    freelyPackedNat%[0x181832603060660c26330c181333064c1861809,
+      0x014a0015500252ad5528002940a8014a00529454010525000542ad550014b554]]
+
+/-- Chunk 4 of the table `candidate21FastShiftMask415MultipleValues`. -/
+private def candidate21FastShiftMask415MultipleValuesChunk4 : BitPlane.Words :=
+  [freelyPackedNat%[0x181832603060660c26330c181333064c1861809,
       0x99ccc6663331998cce667333998cc061331930c060c6261818c06260ccce6630,
       0x303187330c006300c0319199ccc0c0318988cce66061ccc60c0cc667333999cc,
       0xce663331998ccc667333999ccce663331998ccc666333999ccce667331998ccc,
@@ -4941,8 +5067,11 @@ private def candidate21FastShiftMask415MultipleValues : BitPlane.Words :=
       0x0000000000000000000000000000000000000000001fff000001fc0000000000,
       0x000000000000000000000000000000001800000000000000000003f800000000,
       0x0000000000000000000000000000000000000000000000000000000000000000,
-      0x0000000000000300000000000000000000000000000000000003000000000000],
-    freelyPackedNat%[
+      0x0000000000000300000000000000000000000000000000000003000000000000]]
+
+/-- Chunk 5 of the table `candidate21FastShiftMask415MultipleValues`. -/
+private def candidate21FastShiftMask415MultipleValuesChunk5 : BitPlane.Words :=
+  [freelyPackedNat%[
       0xf,
       0xe000000003ffffffff8000000000000000000000000000000000000000000000,
       0x0000000000000000000000000000000000000000000000000000000003ffffff,
@@ -5100,6 +5229,13 @@ private def candidate21FastShiftMask415MultipleValues : BitPlane.Words :=
       0xfffffffffffffffffffffffffffffffc00000000000000000000000000000000,
       17 × 0x0000000000000000000000000000000000000000000000000000000000000000
   ]]
+
+private def candidate21FastShiftMask415MultipleValues : BitPlane.Words :=
+  candidate21FastShiftMask415MultipleValuesChunk0 ++ candidate21FastShiftMask415MultipleValuesChunk1
+    ++ candidate21FastShiftMask415MultipleValuesChunk2 ++
+    candidate21FastShiftMask415MultipleValuesChunk3 ++
+    candidate21FastShiftMask415MultipleValuesChunk4 ++
+    candidate21FastShiftMask415MultipleValuesChunk5
 private def candidate21FastShiftMask415MultipleEdges : ℕ :=
   freelyPackedNat%[
     0xe8e1dfa5d38bb871f9dd70e0ffdc3bf0eb8e47,
@@ -5139,8 +5275,9 @@ private def candidate21FastShiftMask415MultipleStep : List Bool :=
   [false, false, true, false, false, true, false, false, true, true, true, false, true,
     false, true, true, true]
 
-private def candidate21FastShiftMask415MultipleStartPacked : Array ℕ :=
-  #[freelyPackedNat%[0x3d0000000000000000f0000000003400c8000007800,
+/-- Chunk 0 of the table `candidate21FastShiftMask415MultipleStartPacked`. -/
+private def candidate21FastShiftMask415MultipleStartPackedChunk0 : List ℕ :=
+  [freelyPackedNat%[0x3d0000000000000000f0000000003400c8000007800,
       0x00070000006c0190000000006001700000000054000004000000000000000000],
     freelyPackedNat%[0x1680000164000000005601540000000000014c000013800,
       0x0012c000000000001180000114044000000000000430104000000004000fc000],
@@ -5303,8 +5440,11 @@ private def candidate21FastShiftMask415MultipleStartPacked : Array ℕ :=
     freelyPackedNat%[0x155300000005548000000000055440005530000000000,
       0x00000000551d5460000000000154500000005510000000000000000000000000],
     freelyPackedNat%[0x55e800000000000000000000157255c4000000000,
-      0x000000000001570000000000000000000000000156b55a800000000005588000],
-    freelyPackedNat%[0x15a0000000000000000000000567c00,
+      0x000000000001570000000000000000000000000156b55a800000000005588000]]
+
+/-- Chunk 1 of the table `candidate21FastShiftMask415MultipleStartPacked`. -/
+private def candidate21FastShiftMask415MultipleStartPackedChunk1 : List ℕ :=
+  [freelyPackedNat%[0x15a0000000000000000000000567c00,
       0x00000000567800000000000000000000000000000005674000566157f0000000],
     freelyPackedNat%[0x15b556d000000015b300000000000000000000056c800,
       0x056b40000000000000000056a15a7000000000015a6000000056940000000000],
@@ -5468,6 +5608,11 @@ private def candidate21FastShiftMask415MultipleStartPacked : Array ℕ :=
       0x000000000000000a5fc000000297d00000000000000a5f000000000000000000],
     freelyPackedNat%[0xa656993000000000029920000000a64400,
       0x0000000000000000000000000298d000000000000000000000a6300000000000]]
+
+private def candidate21FastShiftMask415MultipleStartPacked : Array ℕ :=
+  
+    (candidate21FastShiftMask415MultipleStartPackedChunk0 ++
+      candidate21FastShiftMask415MultipleStartPackedChunk1).toArray
 private def candidate21FastShiftMask415MultipleStart (r : Fin 5244) : ℕ :=
   ((candidate21FastShiftMask415MultipleStartPacked.getD (r.val / 32) 0) >>>
       (14 * (r.val % 32))) %

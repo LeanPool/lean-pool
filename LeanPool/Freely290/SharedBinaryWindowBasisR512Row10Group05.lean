@@ -20,10 +20,9 @@ Integer data and soundness lemmas for the quadratic-form representation checks.
 @[expose] public section
 namespace Freely290
 
-/-- The packed integer data used for shared binary window basis r 512 row 10 part 20. -/
-def sharedBinaryWindowBasisR512Row10Part20 : ℕ :=
-  (((packedWordAppend 28504
-        (packedWordAppend 14252
+/-- Chunk 0 of the table `sharedBinaryWindowBasisR512Row10Part20`. -/
+def sharedBinaryWindowBasisR512Row10Part20Chunk0 : ℕ :=
+  packedWordAppend 14252
           (packedWordAppend 7128
             (packedWordAppend 3564
               freelyPackedNat%[
@@ -157,8 +156,11 @@ def sharedBinaryWindowBasisR512Row10Part20 : ℕ :=
                   0x040000c001001040820000100800400000000900020080804040200000420400,
                   0x11290004a3800000000001080000409000000040a00001000000240012000409,
                   0x2000010402601002010022080490004014002040082004010000084080600048
-                ])))
-        (packedWordAppend 14252
+                ]))
+
+/-- Chunk 1 of the table `sharedBinaryWindowBasisR512Row10Part20`. -/
+def sharedBinaryWindowBasisR512Row10Part20Chunk1 : ℕ :=
+  packedWordAppend 14252
           (packedWordAppend 7124
             (packedWordAppend 3564
               freelyPackedNat%[
@@ -292,7 +294,14 @@ def sharedBinaryWindowBasisR512Row10Part20 : ℕ :=
                   0x0010800008000200420008008020248a00000000010000000000010000000000,
                   0x0400000000004000000000100000000010000000004000000004000000010000,
                   0x0001000000040000004000001000001000004000040001000100040040101045
-                ])))) :
+                ]))
+
+/-- The packed integer data used for shared binary window basis r 512 row 10 part 20. -/
+def sharedBinaryWindowBasisR512Row10Part20 : ℕ :=
+  (
+    (
+      (packedWordAppend 28504 sharedBinaryWindowBasisR512Row10Part20Chunk0
+        sharedBinaryWindowBasisR512Row10Part20Chunk1) :
       ℕ) <<<
     205120)
 theorem sharedBinaryWindowBasisR512Row10Part20Sound :

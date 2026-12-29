@@ -63,9 +63,9 @@ def candidate27Range626Active : List ℕ :=
       candidate27Range626ActivePart29 ++
     candidate27Range626ActivePart30
 
-theorem candidate27Range626ActiveWord :
-    (packedWordAppend 17764
-        (packedWordAppend 8880
+/-- Chunk 0 of the table `candidate27Range626ActiveWord`. -/
+def candidate27Range626ActiveWordChunk0 : ℕ :=
+  packedWordAppend 8880
           (packedWordAppend 4440
             (packedWordAppend 2220
               freelyPackedNat%[
@@ -159,8 +159,11 @@ theorem candidate27Range626ActiveWord :
                   0x0000000000000000400040000000040000000000000000000004000000004400,
                   0x0400000040000000000000000004040000004040000400000040000004400000,
                   0x4000000000000044000000000400400000000000004000000400000040000000
-                ])))
-        (packedWordAppend 8880
+                ]))
+
+/-- Chunk 1 of the table `candidate27Range626ActiveWord`. -/
+def candidate27Range626ActiveWordChunk1 : ℕ :=
+  packedWordAppend 8880
           (packedWordAppend 4440
             (packedWordAppend 2220
               freelyPackedNat%[
@@ -254,7 +257,11 @@ theorem candidate27Range626ActiveWord :
                   0x0444444400000444440444004404444044404444044404444004404404044444,
                   0x04400404440444404404404404444440444404404044444448cc8c4c84cccc8c,
                   0x4cccccc8c8ccc8cc8cccc4c4cc8cc44cccccc4cc8cc4eeeeeeeeeeeeeeeeeeee
-                ])))) =
+                ]))
+
+theorem candidate27Range626ActiveWord :
+    (packedWordAppend 17764 candidate27Range626ActiveWordChunk0
+      candidate27Range626ActiveWordChunk1) =
       normResidueBits candidate27Range626Active :=
   by
   simp only [candidate27Range626Active, normResidueBits_append,

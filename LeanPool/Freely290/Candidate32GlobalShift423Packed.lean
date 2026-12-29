@@ -30,8 +30,9 @@ private def candidate32GlobalShift423PackedCoeff : CompactQuaternaryCoefficients
 private def candidate32GlobalShift423PackedStep : List Bool :=
   [true, false, false, true, false, true, false, true]
 
-private def candidate32GlobalShift423PackedB000 : BitPlane.InitialBatch :=
-  ⟨⟨⟨[freelyPackedNat%[
+/-- Chunk 0 of the table `candidate32GlobalShift423PackedB000`. -/
+private def candidate32GlobalShift423PackedB000Chunk0 : BitPlane.Vector :=
+  ⟨⟨[freelyPackedNat%[
       0x1357515b52dd1545d543512554c15555f1c7351d45c545551f645574,
       0x5f554f251d37df535153f545a61fd3150ddd5799925072fccf5b186c07d77012,
       0x799552874551793c41f11075505151594d3735535c3715dd1757a34df15d5954,
@@ -181,8 +182,11 @@ private def candidate32GlobalShift423PackedB000 : BitPlane.InitialBatch :=
         [freelyPackedNat%[
             0x1fffffffffff0000000,
             2 × 0x0000000000000000000000000000000000000000000000000000000000000000
-          ]]⟩⟩,
-    [freelyPackedNat%[
+          ]]⟩⟩
+
+/-- Chunk 1 of the table `candidate32GlobalShift423PackedB000`. -/
+private def candidate32GlobalShift423PackedB000Chunk1 : BitPlane.Words :=
+  [freelyPackedNat%[
         0x15555555555555555555555555555555555555555555555555555555,
         3 × 0x5555555555555555555555555555555555555555555555555555555555555555
       ],
@@ -255,7 +259,10 @@ private def candidate32GlobalShift423PackedB000 : BitPlane.InitialBatch :=
           0x1ffffe000000fffff0000007ffff8000003ffffc000001ffffe000000fffff00,
           0x00007ffff8000003ffffc000001ffffe000000fffff0000007ffff8000003fff,
           0xfc000001ffffe000000fffff0000007ffff8000003ffffc000001ffffe000000
-        ]],
+        ]]
+
+private def candidate32GlobalShift423PackedB000 : BitPlane.InitialBatch :=
+  ⟨candidate32GlobalShift423PackedB000Chunk0, candidate32GlobalShift423PackedB000Chunk1,
     freelyPackedNat%[
         0x1ffffffffffefffffffffff7ffffffffffbffffffffffdffffffffff,
         0xefffffffffff7ffffffffffbffffffffffdffffffffffefffffffffff7ffffff,
@@ -270,8 +277,9 @@ private theorem candidate32GlobalShift423PackedB000_checked :
       true :=
   by decide +kernel
 
-private def candidate32GlobalShift423PackedB001 : BitPlane.InitialBatch :=
-  ⟨⟨⟨[freelyPackedNat%[
+/-- Chunk 0 of the table `candidate32GlobalShift423PackedB001`. -/
+private def candidate32GlobalShift423PackedB001Chunk0 : BitPlane.Vector :=
+  ⟨⟨[freelyPackedNat%[
       0x55331557554f5155457b855496775615537156c191c1d5d4905c145,
       0x777279f28927d55ded6555e45d1d45d77591c5dfc54841651d5c3e3c91347941,
       0x0fd2569c17d89da54d70455ee5d6c5d4d00d85cc55c515c54cff5557447d5946,
@@ -424,8 +432,11 @@ private def candidate32GlobalShift423PackedB001 : BitPlane.InitialBatch :=
             0x1fffffffffff0000000000000000000000000000000000000000000000000000,
             0x0000000000000000000000000000000000000000000000000000000000000000,
             0x0000000000000000000100000000000000000000000000000000000000000000
-          ]]⟩⟩,
-    [freelyPackedNat%[
+          ]]⟩⟩
+
+/-- Chunk 1 of the table `candidate32GlobalShift423PackedB001`. -/
+private def candidate32GlobalShift423PackedB001Chunk1 : BitPlane.Words :=
+  [freelyPackedNat%[
         0x15555555555555555555555555555555555555555555555555555555,
         3 × 0x5555555555555555555555555555555555555555555555555555555555555555
       ],
@@ -498,7 +509,10 @@ private def candidate32GlobalShift423PackedB001 : BitPlane.InitialBatch :=
           0x1ffffe000000fffff0000007ffff8000003ffffc000001ffffe000000fffff00,
           0x00007ffff8000003ffffc000001ffffe000000fffff0000007ffff8000003fff,
           0xfc000001ffffe000000fffff0000007ffff8000003ffffc000001ffffe000000
-        ]],
+        ]]
+
+private def candidate32GlobalShift423PackedB001 : BitPlane.InitialBatch :=
+  ⟨candidate32GlobalShift423PackedB001Chunk0, candidate32GlobalShift423PackedB001Chunk1,
     freelyPackedNat%[
         0x1ffffffffffefffffffffff7ffffffffffbffffffffffdffffffffff,
         0xefffffffffff7ffffffffffbffffffffffdffffffffffefffffffffff7ffffff,
@@ -513,8 +527,9 @@ private theorem candidate32GlobalShift423PackedB001_checked :
       true :=
   by decide +kernel
 
-private def candidate32GlobalShift423PackedB002 : BitPlane.InitialBatch :=
-  ⟨⟨⟨[freelyPackedNat%[
+/-- Chunk 0 of the table `candidate32GlobalShift423PackedB002`. -/
+private def candidate32GlobalShift423PackedB002Chunk0 : BitPlane.Vector :=
+  ⟨⟨[freelyPackedNat%[
       0x28a688aa68b888bbb0b38aaee2e8a2adaba2abaada5a07ad03baee3a,
       0x2f88ba9bfbb399e33c3aee8a908883aa8bba9a789ea4afa024be86eaaa6b29a9,
       0xbce8bec53644f7e3b6a7f121ea47bfab239cccbb472aa9e1cdd37151534dd555,
@@ -683,8 +698,11 @@ private def candidate32GlobalShift423PackedB002 : BitPlane.InitialBatch :=
         [freelyPackedNat%[
             0x7ffffffffffffffffffffffffffffffffffffffffffff800000000000000,
             0x0000000000000000000000000000000000000000000000000000000000000000
-          ]]⟩⟩,
-    [freelyPackedNat%[
+          ]]⟩⟩
+
+/-- Chunk 1 of the table `candidate32GlobalShift423PackedB002`. -/
+private def candidate32GlobalShift423PackedB002Chunk1 : BitPlane.Words :=
+  [freelyPackedNat%[
         0x2aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,
         0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,
         0xaaaad55555555555555555555555555555555555555555555555555555555555,
@@ -769,7 +787,10 @@ private def candidate32GlobalShift423PackedB002 : BitPlane.InitialBatch :=
       freelyPackedNat%[
           0x7ffffffffffffffffffff000000000000000000000000000000000000000,
           0x0000000000000000000000000000000000000000000000000000000000000000
-        ]],
+        ]]
+
+private def candidate32GlobalShift423PackedB002 : BitPlane.InitialBatch :=
+  ⟨candidate32GlobalShift423PackedB002Chunk0, candidate32GlobalShift423PackedB002Chunk1,
     freelyPackedNat%[
         0x1ffffffffffefffffffffff7ffffffffffbffffffffffdffffffffff,
         0xefffffffffff7ffffffffffbffffffffffdffffffffffefffffffffff7ffffff,
@@ -784,8 +805,9 @@ private theorem candidate32GlobalShift423PackedB002_checked :
       true :=
   by decide +kernel
 
-private def candidate32GlobalShift423PackedB003 : BitPlane.InitialBatch :=
-  ⟨⟨⟨[freelyPackedNat%[
+/-- Chunk 0 of the table `candidate32GlobalShift423PackedB003`. -/
+private def candidate32GlobalShift423PackedB003Chunk0 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
       0x2b86bacee9aaf868288b282ba981b62ee0aaaac1aaa13aabb087a28,
       0x8e9a9290a2206a66a7eb79b6cae83109a2228aac54baebd2dc12c334e228f686,
       0x29abb2f571e8a6720e864eebb2d50aa281282eacf9bfe4a82a0696bc399ec1ba,
@@ -837,8 +859,11 @@ private def candidate32GlobalShift423PackedB003 : BitPlane.InitialBatch :=
               0x9871b7c28a041089600000000000000000000000000000000000000000000000,
               0x0000000000000000000000000000000000000000000000000000000000000000
             ]],
-        []⟩,
-      ⟨[freelyPackedNat%[
+        []⟩
+
+/-- Chunk 1 of the table `candidate32GlobalShift423PackedB003`. -/
+private def candidate32GlobalShift423PackedB003Chunk1 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
           0x30400100140009104100013000002020000200001000032c0100041,
           0x0381410140042902c0042c0086840400b00458880140200480428001010c0010,
           0x0026048000001004480002b040800d05404c0220a4409000590240006088800b,
@@ -929,8 +954,11 @@ private def candidate32GlobalShift423PackedB003 : BitPlane.InitialBatch :=
               0x4e801c92011429213200053019c0900100841302271a4937000490026180c9,
               0x6400400d30990010114114080800d200210120050a0400082400802100010100,
               0x0000000000000000000000000000000000000000000000000000000000000000
-            ]]⟩,
-      ⟨[],
+            ]]⟩
+
+/-- Chunk 2 of the table `candidate32GlobalShift423PackedB003`. -/
+private def candidate32GlobalShift423PackedB003Chunk2 : BitPlane.Signed :=
+  ⟨[],
         [freelyPackedNat%[
             0xbd6c196477305bd2c33383f92b2b3cb47a8e11ebd08b97ad1b2d3d7,
             0x2fbd7b7bcaffe9cfdd4fff9eeecfdfbfbcaf798eff7de97ef6faeddf799e5dbc,
@@ -968,8 +996,12 @@ private def candidate32GlobalShift423PackedB003 : BitPlane.InitialBatch :=
           freelyPackedNat%[
               0x4000000000000,
               2 × 0x0000000000000000000000000000000000000000000000000000000000000000
-            ]]⟩,
-      ⟨[], []⟩⟩,
+            ]]⟩
+
+private def candidate32GlobalShift423PackedB003 : BitPlane.InitialBatch :=
+  ⟨
+   ⟨candidate32GlobalShift423PackedB003Chunk0, candidate32GlobalShift423PackedB003Chunk1,
+    candidate32GlobalShift423PackedB003Chunk2, ⟨[], []⟩⟩,
     [freelyPackedNat%[
         0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,
         3 × 0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -1079,8 +1111,9 @@ private theorem candidate32GlobalShift423PackedB003_checked :
       true :=
   by decide +kernel
 
-private def candidate32GlobalShift423PackedB004 : BitPlane.InitialBatch :=
-  ⟨⟨⟨[freelyPackedNat%[
+/-- Chunk 0 of the table `candidate32GlobalShift423PackedB004`. -/
+private def candidate32GlobalShift423PackedB004Chunk0 : BitPlane.Vector :=
+  ⟨⟨[freelyPackedNat%[
       0x57de455877c7c24d645bf5455155945e8,
       0x58f5045105d55d416607d9c092445ef41c475d131152c414dd7c5f06f5d16757,
       0x51d5145d51f70517554d55e75175b4551c11f47156f0d370545a570535dc114c,
@@ -1224,8 +1257,11 @@ private def candidate32GlobalShift423PackedB004 : BitPlane.InitialBatch :=
               0x8410084200000000000000000,
               0x0000000000000000000000000000000000000000000000000000000000000000
             ]]⟩,
-      ⟨[], []⟩⟩,
-    [freelyPackedNat%[
+      ⟨[], []⟩⟩
+
+/-- Chunk 1 of the table `candidate32GlobalShift423PackedB004`. -/
+private def candidate32GlobalShift423PackedB004Chunk1 : BitPlane.Words :=
+  [freelyPackedNat%[
         0x555555555555555555555555555555555,
         3 × 0x5555555555555555555555555555555555555555555555555555555555555555
       ],
@@ -1298,7 +1334,10 @@ private def candidate32GlobalShift423PackedB004 : BitPlane.InitialBatch :=
           0x1fffff000000fffff8000007ffffc000003ffffe000001fffff000000fffff80,
           0x00007ffffc000003ffffe000001fffff000000fffff8000007ffffc000003fff,
           0xfe000001fffff000000fffff8000007ffffc000003ffffe000001fffff000000
-        ]],
+        ]]
+
+private def candidate32GlobalShift423PackedB004 : BitPlane.InitialBatch :=
+  ⟨candidate32GlobalShift423PackedB004Chunk0, candidate32GlobalShift423PackedB004Chunk1,
     freelyPackedNat%[
         0x7ffffffffffbffffffffffdffffffffff,
         0xefffffffffff7ffffffffffbffffffffffdffffffffffefffffffffff7ffffff,
@@ -1313,8 +1352,9 @@ private theorem candidate32GlobalShift423PackedB004_checked :
       true :=
   by decide +kernel
 
-private def candidate32GlobalShift423PackedB005 : BitPlane.InitialBatch :=
-  ⟨⟨⟨[freelyPackedNat%[
+/-- Chunk 0 of the table `candidate32GlobalShift423PackedB005`. -/
+private def candidate32GlobalShift423PackedB005Chunk0 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
       0x56c9c5ded84561d54d444c140,
       0xcc45ddce4cd65d4c45f9d5f45d6154c155bdcfd7cdd55c5d98d555445645d8dc,
       0x4c44c45d6fe145e5114d4006c4485dd7595d45c1141e57408dc54dccdd6d514d,
@@ -1377,8 +1417,11 @@ private def candidate32GlobalShift423PackedB005 : BitPlane.InitialBatch :=
               0x31dadbacd00da1d96e40821128b2000000000000000000000000000000000000,
               0x0000000000000000000000000000000000000000000000000000000000000000
             ]],
-        []⟩,
-      ⟨[freelyPackedNat%[
+        []⟩
+
+/-- Chunk 1 of the table `candidate32GlobalShift423PackedB005`. -/
+private def candidate32GlobalShift423PackedB005Chunk1 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
           0xc01001000480118020800180,
           0x20081200002083800b100010000038018001004905290080001b200010812002,
           0x8042048180014900822008084800000903800400301081800000410001001800,
@@ -1499,8 +1542,11 @@ private def candidate32GlobalShift423PackedB005 : BitPlane.InitialBatch :=
               0x8020a00004020241001004208,
               0x0040410000002000000040408041000000002000000400208040000000000000,
               3 × 0x0000000000000000000000000000000000000000000000000000000000000000
-            ]]⟩,
-      ⟨[],
+            ]]⟩
+
+/-- Chunk 2 of the table `candidate32GlobalShift423PackedB005`. -/
+private def candidate32GlobalShift423PackedB005Chunk2 : BitPlane.Signed :=
+  ⟨[],
         [freelyPackedNat%[
             0x1f9d99dbadd9b59a5b9919ddd,
             0xbd989bdb99af9f999bbdd9b90b34b99d99e9dbcb9db919b9cddfa9959b99adeb,
@@ -1542,8 +1588,12 @@ private def candidate32GlobalShift423PackedB005 : BitPlane.InitialBatch :=
               0x00100100011000a0000100800004090082000100000000080110020020000005,
               0x0008000000010400000008040000000004200000080000000000000000000000,
               0x000800900840000201040100000100a000000004000000000001000000000000
-            ]]⟩,
-      ⟨[], [0x1]⟩⟩,
+            ]]⟩
+
+private def candidate32GlobalShift423PackedB005 : BitPlane.InitialBatch :=
+  ⟨
+   ⟨candidate32GlobalShift423PackedB005Chunk0, candidate32GlobalShift423PackedB005Chunk1,
+    candidate32GlobalShift423PackedB005Chunk2, ⟨[], [0x1]⟩⟩,
     [freelyPackedNat%[
         0x5555555555555555555555555,
         4 × 0x5555555555555555555555555555555555555555555555555555555555555555
@@ -1655,8 +1705,9 @@ private theorem candidate32GlobalShift423PackedB005_checked :
       true :=
   by decide +kernel
 
-private def candidate32GlobalShift423PackedB006 : BitPlane.InitialBatch :=
-  ⟨⟨⟨[freelyPackedNat%[
+/-- Chunk 0 of the table `candidate32GlobalShift423PackedB006`. -/
+private def candidate32GlobalShift423PackedB006Chunk0 : BitPlane.Vector :=
+  ⟨⟨[freelyPackedNat%[
       0x3151d553755167057785545c75f153d3522b5d357d67c403d8d27c55,
       0xd655a5554054cb6ba0306eef6a28a2a4a66ebc2226eba4a67ea24e22268babc8,
       0xca0eaaa38ea2fad26b1fea0e8ae4eabeba2aa04a8e82de2a2faaa8c6ac818a9a,
@@ -1819,8 +1870,11 @@ private def candidate32GlobalShift423PackedB006 : BitPlane.InitialBatch :=
         [freelyPackedNat%[
             0x40000000,
             2 × 0x0000000000000000000000000000000000000000000000000000000000000000
-          ]]⟩⟩,
-    [freelyPackedNat%[
+          ]]⟩⟩
+
+/-- Chunk 1 of the table `candidate32GlobalShift423PackedB006`. -/
+private def candidate32GlobalShift423PackedB006Chunk1 : BitPlane.Words :=
+  [freelyPackedNat%[
         0x15555555555555555555555555555555555555555555555555555555,
         0x555555555555aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,
         2 × 0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -1903,7 +1957,10 @@ private def candidate32GlobalShift423PackedB006 : BitPlane.InitialBatch :=
       freelyPackedNat%[
           0xffffffffffffffffffffe0000000000000000000000000000000,
           2 × 0x0000000000000000000000000000000000000000000000000000000000000000
-        ]],
+        ]]
+
+private def candidate32GlobalShift423PackedB006 : BitPlane.InitialBatch :=
+  ⟨candidate32GlobalShift423PackedB006Chunk0, candidate32GlobalShift423PackedB006Chunk1,
     freelyPackedNat%[
         0x1ffffffffffefffffffffff7ffffffffffbffffffffffdffffffffff,
         0xefffffffffff7ffffffffffffffffffffffffffffffffffffffffffff7ffffff,
@@ -1918,8 +1975,9 @@ private theorem candidate32GlobalShift423PackedB006_checked :
       true :=
   by decide +kernel
 
-private def candidate32GlobalShift423PackedB007 : BitPlane.InitialBatch :=
-  ⟨⟨⟨[freelyPackedNat%[
+/-- Chunk 0 of the table `candidate32GlobalShift423PackedB007`. -/
+private def candidate32GlobalShift423PackedB007Chunk0 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
       0x1b0b63082e67cde99af643b8d2ce404408bdc839a067b51485a12d4e,
       0x7840d52f273a9536a55e9df3d70b3695fe1aadc4a71ec54edc0184cc1e233e5d,
       0x7b5cfd164e352216873f69352e4e13f743fb09695af2295ae3af32fbca2457d3,
@@ -1972,8 +2030,11 @@ private def candidate32GlobalShift423PackedB007 : BitPlane.InitialBatch :=
               0xc6d00488a9437737680641054060000000000000000000000000000000000000,
               2 × 0x0000000000000000000000000000000000000000000000000000000000000000
             ]],
-        []⟩,
-      ⟨[freelyPackedNat%[
+        []⟩
+
+/-- Chunk 1 of the table `candidate32GlobalShift423PackedB007`. -/
+private def candidate32GlobalShift423PackedB007Chunk1 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
           0x280002028200200800a08020008000a0000088020020800200,
           0x8080880a00a020802020280000020800020000a008a80a00008000008a028008,
           0x0008000800080000000000020008000002a800020800000002000a0820200431,
@@ -2067,8 +2128,11 @@ private def candidate32GlobalShift423PackedB007 : BitPlane.InitialBatch :=
               0x38210220120c80000600102a0880a404b010224100020000c002082000080480,
               0x0000040000400000000000000000000000000000000000000000000000000000,
               0x0000000000000000000000000000000000000000000000000000000000000000
-            ]]⟩,
-      ⟨[freelyPackedNat%[
+            ]]⟩
+
+/-- Chunk 2 of the table `candidate32GlobalShift423PackedB007`. -/
+private def candidate32GlobalShift423PackedB007Chunk2 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
           0x200000000200000200020000000000000,
           0x0020000000000000000000000000000000000000000000000000000000000200,
           0x0000000000000000000000200800000000000000000200000000000002000000,
@@ -2112,7 +2176,11 @@ private def candidate32GlobalShift423PackedB007 : BitPlane.InitialBatch :=
               0x4000,
               0x0000000000101000000000000000000000100000000000001000000000000000,
               2 × 0x0000000000000000000000000000000000000000000000000000000000000000
-            ]]⟩,
+            ]]⟩
+
+private def candidate32GlobalShift423PackedB007 : BitPlane.InitialBatch :=
+  ⟨⟨candidate32GlobalShift423PackedB007Chunk0, candidate32GlobalShift423PackedB007Chunk1,
+    candidate32GlobalShift423PackedB007Chunk2,
       ⟨[],
         [freelyPackedNat%[
             0x1fffffffffffffffffffffffffffffffffffffffffffffffffffffff,
@@ -2231,8 +2299,9 @@ private theorem candidate32GlobalShift423PackedB007_checked :
       true :=
   by decide +kernel
 
-private def candidate32GlobalShift423PackedB008 : BitPlane.InitialBatch :=
-  ⟨⟨⟨[freelyPackedNat%[
+/-- Chunk 0 of the table `candidate32GlobalShift423PackedB008`. -/
+private def candidate32GlobalShift423PackedB008Chunk0 : BitPlane.Vector :=
+  ⟨⟨[freelyPackedNat%[
       0x228aa903108788b8abf888bba2b08ff8aea83c3a3a08f2aa91ea84aa,
       0x99ac80180ae8eb8f2bba80c328a8a88b9aa2818a9f9afb7adbacae945abd8299,
       0xa2beda2abac8ac8aba0a9fc8aa6ab92aa8b82fcb499a2a9686a38a8bb82a9b23,
@@ -2380,8 +2449,11 @@ private def candidate32GlobalShift423PackedB008 : BitPlane.InitialBatch :=
         [freelyPackedNat%[
             0x1fffffffffff0000000,
             2 × 0x0000000000000000000000000000000000000000000000000000000000000000
-          ]]⟩⟩,
-    [freelyPackedNat%[
+          ]]⟩⟩
+
+/-- Chunk 1 of the table `candidate32GlobalShift423PackedB008`. -/
+private def candidate32GlobalShift423PackedB008Chunk1 : BitPlane.Words :=
+  [freelyPackedNat%[
         0x2aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,
         3 × 0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
       ],
@@ -2454,7 +2526,10 @@ private def candidate32GlobalShift423PackedB008 : BitPlane.InitialBatch :=
           0x1fffff000000fffff8000007ffffc000003ffffe000001fffff000000fffff80,
           0x00007ffffc000003ffffe000001fffff000000fffff8000007ffffc000003fff,
           0xfe000001fffff000000fffff8000007ffffc000003ffffe000001fffff000000
-        ]],
+        ]]
+
+private def candidate32GlobalShift423PackedB008 : BitPlane.InitialBatch :=
+  ⟨candidate32GlobalShift423PackedB008Chunk0, candidate32GlobalShift423PackedB008Chunk1,
     freelyPackedNat%[
         0x1ffffffffffefffffffffff7ffffffffffbffffffffffdffffffffff,
         0xefffffffffff7ffffffffffbffffffffffdffffffffffefffffffffff7ffffff,
@@ -2469,8 +2544,9 @@ private theorem candidate32GlobalShift423PackedB008_checked :
       true :=
   by decide +kernel
 
-private def candidate32GlobalShift423PackedB009 : BitPlane.InitialBatch :=
-  ⟨⟨⟨[freelyPackedNat%[
+/-- Chunk 0 of the table `candidate32GlobalShift423PackedB009`. -/
+private def candidate32GlobalShift423PackedB009Chunk0 : BitPlane.Vector :=
+  ⟨⟨[freelyPackedNat%[
       0x693ffa3aba8a92b1928e2,
       0xbeaabbc09b0ba92aa828aaaaa8860ac2938dfae8bee89aae23aa8c33a5196a9a,
       0x61ecaa8b222fcabaafa21aa9ae2aeb8aca8c91fc3aaa2abae8eb2b301a6fad6f,
@@ -2630,8 +2706,11 @@ private def candidate32GlobalShift423PackedB009 : BitPlane.InitialBatch :=
               0x8000000000,
               0x0000000000000000000000000000000000000000000000000000000000000000
             ]]⟩,
-      ⟨[], [0x800000000000000000000000000000000000]⟩⟩,
-    [freelyPackedNat%[
+      ⟨[], [0x800000000000000000000000000000000000]⟩⟩
+
+/-- Chunk 1 of the table `candidate32GlobalShift423PackedB009`. -/
+private def candidate32GlobalShift423PackedB009Chunk1 : BitPlane.Words :=
+  [freelyPackedNat%[
         0x2aaaaaaaaaaaaaaaaaaaaa,
         3 × 0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
       ],
@@ -2714,7 +2793,10 @@ private def candidate32GlobalShift423PackedB009 : BitPlane.InitialBatch :=
       freelyPackedNat%[
           0x3ffffffffffffff,
           0xffffff0000000000000000000000000000000000000000000000000000000000
-        ]],
+        ]]
+
+private def candidate32GlobalShift423PackedB009 : BitPlane.InitialBatch :=
+  ⟨candidate32GlobalShift423PackedB009Chunk0, candidate32GlobalShift423PackedB009Chunk1,
     freelyPackedNat%[
         0x1ffffffffffeffffffffff,
         0xf7ffffffffffbffffffffffdffffffffffefffffffffff7ffffffffffbffffff,

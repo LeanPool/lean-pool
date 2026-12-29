@@ -109,8 +109,8 @@ def candidate21FastShiftMask259Unit :
 def candidate21FastShiftMask259MultipleGuard (r : Fin 5244) : Bool :=
   decide (r.val % 4 ≠ 0 ∧ r.val % 23 ≠ 0)
 
-/-- The packed integer data used for candidate 21 fast shift mask 259 multiple masks. -/
-def candidate21FastShiftMask259MultipleMasks : List ShiftMaskRow :=
+/-- Chunk 0 of the table `candidate21FastShiftMask259MultipleMasks`. -/
+def candidate21FastShiftMask259MultipleMasksChunk0 : List ShiftMaskRow :=
   [⟨0,
       freelyPackedNat%[0xa62ac04cc68288ae04220e0a64ac00,
         0xcc680888e04224e0a668c04cc48288ae04224e0a46ac04c868288ae00224e0a6,
@@ -242,8 +242,11 @@ def candidate21FastShiftMask259MultipleMasks : List ShiftMaskRow :=
         0x0400000000000000000000000000000000000002000000400000000000000000,
         0x0000000000000000000000000000000000000000000000000004000000000000,
         0x0000000000000000000000000000000040000000000000000000000000200000,
-        0x0000000000000000000000000000000002000000000000000000000000000400]⟩,
-    ⟨6,
+        0x0000000000000000000000000000000002000000000000000000000000000400]⟩]
+
+/-- Chunk 1 of the table `candidate21FastShiftMask259MultipleMasks`. -/
+def candidate21FastShiftMask259MultipleMasksChunk1 : List ShiftMaskRow :=
+  [⟨6,
       freelyPackedNat%[0x200040000000000000000000000040000000,
         0x0000000000000000000000400000000002000000000000000000000000000000,
         0x0000000000000000000000000000000000000000000000000000000000000000,
@@ -363,6 +366,10 @@ def candidate21FastShiftMask259MultipleMasks : List ShiftMaskRow :=
         0x0004000000000000000000000000000000000000000000000000000000000000,
         11 × 0x0000000000000000000000000000000000000000000000000000000000000000
   ]⟩]
+
+/-- The packed integer data used for candidate 21 fast shift mask 259 multiple masks. -/
+def candidate21FastShiftMask259MultipleMasks : List ShiftMaskRow :=
+  candidate21FastShiftMask259MultipleMasksChunk0 ++ candidate21FastShiftMask259MultipleMasksChunk1
 private def candidate21FastShiftMask259MultipleShiftCost (w : ℕ) :=
   252 * w ^ 2
 /-- The finite residue data for candidate 21 fast shift mask 259 multiple. -/
@@ -1049,8 +1056,9 @@ private def candidate21FastShiftMask259MultipleStep : List Bool :=
   [false, false, true, false, false, true, false, false, true, true, true, false, true,
     false, true, true, true]
 
-private def candidate21FastShiftMask259MultipleStartPacked : Array ℕ :=
-  #[freelyPackedNat%[0xd00000000000,
+/-- Chunk 0 of the table `candidate21FastShiftMask259MultipleStartPacked`. -/
+private def candidate21FastShiftMask259MultipleStartPackedChunk0 : List ℕ :=
+  [freelyPackedNat%[0xd00000000000,
       0x30000000b02800024000200001c0600000014030000000800004000000000000],
     freelyPackedNat%[0x7c00078000001d0,
       0x70000000006c0006800060000000005c00058150000000014040000000f03800],
@@ -1170,8 +1178,11 @@ private def candidate21FastShiftMask259MultipleStartPacked : Array ℕ :=
     862718294150720220124992951058826309535116627159827191948225019904000,
     651572408517309912369305448088576, 736459809436275298626075560235939490373497785344,
     freelyPackedNat%[0x82800000008,
-      0x2400000000000000000000008200000000000000000000207000000000081400],
-    freelyPackedNat%[0x84400000000,
+      0x2400000000000000000000008200000000000000000000207000000000081400]]
+
+/-- Chunk 1 of the table `candidate21FastShiftMask259MultipleStartPacked`. -/
+private def candidate21FastShiftMask259MultipleStartPackedChunk1 : List ℕ :=
+  [freelyPackedNat%[0x84400000000,
       0x000000000000000000083800000000000000000000000020d82c000000000000],
     freelyPackedNat%[0x21700000000000,
       0x000000000000000021400000000000000084c000000000000000000000000000],
@@ -1297,6 +1308,11 @@ private def candidate21FastShiftMask259MultipleStartPacked : Array ℕ :=
     0,
     freelyPackedNat%[0x3770,
       0x0000000000000000000000000037400000000000000000000000000000000000]]
+
+private def candidate21FastShiftMask259MultipleStartPacked : Array ℕ :=
+  
+    (candidate21FastShiftMask259MultipleStartPackedChunk0 ++
+      candidate21FastShiftMask259MultipleStartPackedChunk1).toArray
 private def candidate21FastShiftMask259MultipleStart (r : Fin 5244) : ℕ :=
   ((candidate21FastShiftMask259MultipleStartPacked.getD (r.val / 32) 0) >>>
       (10 * (r.val % 32))) %

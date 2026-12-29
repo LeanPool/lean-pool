@@ -32,11 +32,10 @@ def candidate25IndexedGrouped030MicroBasis : Fin 8 → BinaryWindowBasis :=
     sharedBinaryWindowBasisR64, sharedBinaryWindowBasisR8, sharedBinaryWindowBasisR8,
     sharedBinaryWindowBasisR8, sharedBinaryWindowBasisR8]
 
-/-- The candidate 25 indexed grouped 030 micro entry data used in the quadratic-form certificates.
--/
-def candidate25IndexedGrouped030MicroEntry (r : Fin 242) :
-    IndexedPeriodicCosetWindow Candidate25FullUpgradeCode 848 :=
-  (#[⟨0, (2, 5, 33), 8, 0, ⟨-1, -8, -3, -10, 5, 9, 29⟩, 0, 64, 4,
+/-- Chunk 0 of the table `candidate25IndexedGrouped030MicroEntry`. -/
+def candidate25IndexedGrouped030MicroEntryChunk0 :
+    List (IndexedPeriodicCosetWindow Candidate25FullUpgradeCode 848) :=
+  [⟨0, (2, 5, 33), 8, 0, ⟨-1, -8, -3, -10, 5, 9, 29⟩, 0, 64, 4,
             [(0, 0), (0, 1), (1, 3), (1, 1), (2, 3)], []⟩,
           ⟨2, (0, 10, 36), 17, 1, ⟨-1, -10, -3, -5, 5, 12, 29⟩, 1, 133, 6,
             [(0, 0), (0, 1), (-1, 2), (-1, 3), (-1, 1), (-2, 3), (-2, 5)], []⟩,
@@ -180,8 +179,12 @@ def candidate25IndexedGrouped030MicroEntry (r : Fin 242) :
           ⟨315, (3, 13, 20), 1237, 3, ⟨-1, -7, -3, -2, 5, -4, 29⟩, 3, 1068, 9,
             [(0, 0), (1, 0), (1, 1), (2, 1), (2, 0), (0, 1), (3, 1), (-1, 1), (3, 0),
               (1, 2)],
-            []⟩,
-          ⟨324, (2, 14, 34), 1273, 2, ⟨-1, -8, -3, -1, 5, 10, 29⟩, 3, 1099, 9,
+            []⟩]
+
+/-- Chunk 1 of the table `candidate25IndexedGrouped030MicroEntry`. -/
+def candidate25IndexedGrouped030MicroEntryChunk1 :
+    List (IndexedPeriodicCosetWindow Candidate25FullUpgradeCode 848) :=
+  [⟨324, (2, 14, 34), 1273, 2, ⟨-1, -8, -3, -1, 5, 10, 29⟩, 3, 1099, 9,
             [(0, 0), (1, 0), (-1, 1), (0, 1), (2, 0), (-2, 1), (1, 1), (3, 0), (2, 1),
               (-2, 2), (-1, 2)],
             []⟩,
@@ -326,8 +329,12 @@ def candidate25IndexedGrouped030MicroEntry (r : Fin 242) :
           ⟨527, (5, 11, 23), 2069, 6, ⟨-1, -5, -3, -4, 5, -1, 29⟩, 3, 1785, 9,
             [(0, 0), (1, 0), (2, 0), (1, 1), (0, 1), (2, 1), (-1, 1), (3, 0), (3, 1),
               (-3, 1), (1, 2)],
-            []⟩,
-          ⟨530, (4, 12, 33), 2077, 3, ⟨-1, -6, -3, -3, 5, 9, 29⟩, 3, 1792, 9,
+            []⟩]
+
+/-- Chunk 2 of the table `candidate25IndexedGrouped030MicroEntry`. -/
+def candidate25IndexedGrouped030MicroEntryChunk2 :
+    List (IndexedPeriodicCosetWindow Candidate25FullUpgradeCode 848) :=
+  [⟨530, (4, 12, 33), 2077, 3, ⟨-1, -6, -3, -3, 5, 9, 29⟩, 3, 1792, 9,
             [(0, 0), (1, 0), (2, 0), (0, 1), (-1, 1), (-2, 1), (1, 1), (3, 0), (2, 1),
               (4, 0), (-4, 1)],
             []⟩,
@@ -474,8 +481,12 @@ def candidate25IndexedGrouped030MicroEntry (r : Fin 242) :
           ⟨616, (5, 12, 32), 2424, 8, ⟨-1, -5, -3, -3, 5, 8, 29⟩, 3, 2091, 10,
             [(0, 0), (1, 0), (2, 0), (-1, 1), (0, 1), (1, 1), (-2, 1), (3, 0), (2, 1),
               (-3, 1), (-1, 2), (0, 2)],
-            []⟩,
-          ⟨618, (7, 10, 23), 2428, 2, ⟨-1, -3, -3, -5, 5, -1, 29⟩, 3, 2095, 10,
+            []⟩]
+
+/-- Chunk 3 of the table `candidate25IndexedGrouped030MicroEntry`. -/
+def candidate25IndexedGrouped030MicroEntryChunk3 :
+    List (IndexedPeriodicCosetWindow Candidate25FullUpgradeCode 848) :=
+  [⟨618, (7, 10, 23), 2428, 2, ⟨-1, -3, -3, -5, 5, -1, 29⟩, 3, 2095, 10,
             [(0, 0), (1, 0), (2, 0), (1, 1), (0, 1), (2, 1), (3, 0), (-1, 1), (3, 1),
               (-2, 1), (4, 1), (-3, 1)],
             []⟩,
@@ -618,8 +629,12 @@ def candidate25IndexedGrouped030MicroEntry (r : Fin 242) :
           ⟨693, (6, 12, 26), 2729, 6, ⟨-1, -4, -3, -3, 5, 2, 29⟩, 3, 2354, 10,
             [(0, 0), (1, 0), (2, 0), (0, 1), (1, 1), (-1, 1), (3, 0), (2, 1), (-2, 1),
               (3, 1), (4, 0), (4, 1), (-4, 1)],
-            []⟩,
-          ⟨694, (7, 10, 30), 2736, 9, ⟨-1, -3, -3, -5, 5, 6, 29⟩, 3, 2360, 10,
+            []⟩]
+
+/-- Chunk 4 of the table `candidate25IndexedGrouped030MicroEntry`. -/
+def candidate25IndexedGrouped030MicroEntryChunk4 :
+    List (IndexedPeriodicCosetWindow Candidate25FullUpgradeCode 848) :=
+  [⟨694, (7, 10, 30), 2736, 9, ⟨-1, -3, -3, -5, 5, 6, 29⟩, 3, 2360, 10,
             [(0, 0), (1, 0), (2, 0), (0, 1), (-1, 1), (1, 1), (3, 0), (-2, 1), (2, 1),
               (-3, 1), (-4, 1), (4, 1)],
             []⟩,
@@ -763,8 +778,12 @@ def candidate25IndexedGrouped030MicroEntry (r : Fin 242) :
           ⟨768, (9, 12, 22), 3024, 8, ⟨-1, -1, -3, -3, 5, -2, 29⟩, 3, 2608, 10,
             [(0, 0), (1, 0), (2, 0), (1, 1), (0, 1), (2, 1), (-1, 1), (3, 1), (-2, 1),
               (4, 0), (4, 1), (5, 0), (1, 2), (2, 2), (3, 2)],
-            []⟩,
-          ⟨769, (7, 14, 29), 3028, 2, ⟨-1, -3, -3, -1, 5, 5, 29⟩, 3, 2612, 10,
+            []⟩]
+
+/-- Chunk 5 of the table `candidate25IndexedGrouped030MicroEntry`. -/
+def candidate25IndexedGrouped030MicroEntryChunk5 :
+    List (IndexedPeriodicCosetWindow Candidate25FullUpgradeCode 848) :=
+  [⟨769, (7, 14, 29), 3028, 2, ⟨-1, -3, -3, -1, 5, 5, 29⟩, 3, 2612, 10,
             [(0, 0), (1, 0), (2, 0), (0, 1), (-1, 1), (1, 1), (3, 0), (-2, 1), (2, 1),
               (4, 0), (-4, 1), (1, 2)],
             []⟩,
@@ -910,7 +929,21 @@ def candidate25IndexedGrouped030MicroEntry (r : Fin 242) :
           ⟨846, (10, 15, 23), 3356, 7, ⟨-1, 0, -3, 0, 5, -1, 29⟩, 3, 2895, 10,
             [(0, 0), (1, 0), (2, 0), (0, 1), (1, 1), (3, 0), (-1, 1), (2, 1), (-2, 1),
               (4, 0), (3, 1), (-3, 1), (-4, 1)],
-            []⟩] :
+            []⟩]
+
+/-- The candidate 25 indexed grouped 030 micro entry data used in the quadratic-form certificates.
+-/
+def candidate25IndexedGrouped030MicroEntry (r : Fin 242) :
+    IndexedPeriodicCosetWindow Candidate25FullUpgradeCode 848 :=
+  
+    (
+      
+        (candidate25IndexedGrouped030MicroEntryChunk0 ++
+          candidate25IndexedGrouped030MicroEntryChunk1 ++
+          candidate25IndexedGrouped030MicroEntryChunk2 ++
+          candidate25IndexedGrouped030MicroEntryChunk3 ++
+          candidate25IndexedGrouped030MicroEntryChunk4 ++
+          candidate25IndexedGrouped030MicroEntryChunk5).toArray :
         Array (IndexedPeriodicCosetWindow Candidate25FullUpgradeCode 848)).getD
     r.val
     ⟨0, (2, 5, 33), 8, 0, ⟨-1, -8, -3, -10, 5, 9, 29⟩, 0, 64, 4,
