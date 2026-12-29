@@ -261,7 +261,7 @@ private theorem helper_advance_428.{u_1, u_2} :
       R.corresponding.replacementETT.series.data (Fin.last R.corresponding.replacementETT.rounds)
       := by
     apply tailException R (m + 1) (by omega) (by have := hAT.1; omega) b
-      (by rw [hfullX, hXvertex]; exact hb) t hlo (by exact hhi) hcol
+      (by rwa [hfullX, hXvertex]) t hlo hhi hcol
   have excM := @helper_excM_401 V E inferInstance inferInstance inferInstance inferInstance G k e0
       input T phi ett base C ctx hsituation hAT hlen tailException consecutive m hmLower hm hmT
       hfullY hYvertex
@@ -278,13 +278,13 @@ private theorem helper_advance_428.{u_1, u_2} :
       exact ht
     · have htEq : t = tnext := Fin.ext (by
         change t.val < A.length + (m + 1) at hhi
-        dsimp [tnext]
-        omega)
+        dsimp [tnext]; omega)
       simpa only [htEq] using hgap
   obtain ⟨gamma, hgamma, hgap⟩ := gammaChoice P alpha hAlphaStored (T.edge tnext)
   obtain ⟨P1, hmissing1, hfixed1, _, hterminal1⟩ := stageSwitch P X hAX hAXlt hXB gamma alpha
-    alpha hAlphaStored hgamma (by rw [firstAt P alpha jm haM]; dsimp [jm, X, TreeSequencePrefix];
-    omega) jm (by dsimp [jm]; omega) (by dsimp [jm, X, TreeSequencePrefix]; omega) haM (Or.inr
+    alpha hAlphaStored hgamma (by
+      rw [firstAt P alpha jm haM]; dsimp [jm, X, TreeSequencePrefix]; omega)
+    jm (by dsimp [jm]; omega) (by dsimp [jm, X, TreeSequencePrefix]; omega) haM (Or.inr
     haLast) (avoidM P alpha gamma hAlphaStored hgamma haM hgap) (excM P alpha haM)
   have hgLast : gamma ∈ MissingColors G P1.coloring (T.vertex (Fin.last T.length)) := hterminal1
       haLast
@@ -294,14 +294,14 @@ private theorem helper_advance_428.{u_1, u_2} :
     rw [hmissing1 _ (vertexMem B jnext)]; exact htheta
   obtain ⟨hAlphaStored1, heqGamma⟩ := gammaTransport P P1 alpha hAlphaStored
   have hgamma1 : gamma ∈ P1.counterexample.good.gamma
-      (Fin.last P1.counterexample.hierarchy.dividerCount) alpha := by
-    rw [← heqGamma]; exact hgamma
+      (Fin.last P1.counterexample.hierarchy.dividerCount) alpha := heqGamma ▸ hgamma
   have hgap1 : P1.coloring (T.edge tnext) ≠ some gamma := by
     rw [hfixed1 tnext (by dsimp [tnext]; omega) (by dsimp [tnext, X, TreeSequencePrefix]; omega)]
     exact hgap
   obtain ⟨P2, hmissing2, _, hterminal2, _⟩ := stageSwitch P1 X hAX hAXlt hXB gamma theta alpha
-    hAlphaStored1 hgamma1 (by rw [firstAt P1 alpha jm haM1]; dsimp [jm, X, TreeSequencePrefix];
-    omega) jnext (by dsimp [jnext]; omega) (by rfl) htheta1 (Or.inl hgLast) (avoidM P1 alpha gamma
+    hAlphaStored1 hgamma1 (by
+      rw [firstAt P1 alpha jm haM1]; dsimp [jm, X, TreeSequencePrefix]; omega)
+    jnext (by dsimp [jnext]; omega) (by rfl) htheta1 (Or.inl hgLast) (avoidM P1 alpha gamma
     hAlphaStored1 hgamma1 haM1 hgap1) (excNext P1 theta htheta1)
   exact nextMember P2 theta (by rw [hmissing2 _ (vertexMem B jnext)]; exact htheta1)
     (hterminal2 hgLast)

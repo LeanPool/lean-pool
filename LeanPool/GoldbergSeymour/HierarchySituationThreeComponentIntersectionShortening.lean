@@ -539,15 +539,17 @@ private abbrev helperContinuation2763Conditions.{u_1, u_2} : Prop :=
   StableColoring (R.series.data.tree i.succ.castSucc)
    (TashkinovStoredColors R.series.data i.succ) (R.series.data.coloring i.succ)
    (newSeries.data.coloring i.succ))
-   (roundsPositive : (1 : ℕ) ≤ R.1)
+   (roundsPositive : (1 : ℕ) ≤ R.rounds)
    (above :
-    TreeSequenceInitialSegment (newSeries.data.tree (⟨R.1, by omega⟩ : Fin (R.1 + (2 : ℕ)))) U)
-   (strict : (newSeries.data.tree (⟨R.1, by omega⟩ : Fin (R.1 + (2 : ℕ)))).length < U.length)
-   (below : TreeSequenceInitialSegment U (newSeries.data.tree (Fin.last (R.1 + (1 : ℕ)))))
-   (generating : mu = newSeries.data.coloring (Fin.last R.1))
+    TreeSequenceInitialSegment (newSeries.data.tree (⟨R.rounds,
+        by omega⟩ : Fin (R.rounds + (2 : ℕ)))) U)
+   (strict : (newSeries.data.tree (⟨R.rounds, by omega⟩ : Fin (R.rounds + (2 : ℕ)))).length <
+       U.length)
+   (below : TreeSequenceInitialSegment U (newSeries.data.tree (Fin.last (R.rounds + (1 : ℕ)))))
+   (generating : mu = newSeries.data.coloring (Fin.last R.rounds))
    (hseries :
     {
-     rounds := R.1, roundsPositive := roundsPositive, series := newSeries,
+     rounds := R.rounds, roundsPositive := roundsPositive, series := newSeries,
        abovePenultimate := above, strictAbovePenultimate := strict, belowFinal := below,
        generatingColoring := generating : ExtendedTashkinovTree G k e0 newInput U mu }.series ≍
      newSeries),
@@ -865,15 +867,17 @@ private abbrev helperContinuation2608Conditions.{u_1, u_2} : Prop :=
   StableColoring (R.series.data.tree i.succ.castSucc)
    (TashkinovStoredColors R.series.data i.succ) (R.series.data.coloring i.succ)
    (newSeries.data.coloring i.succ))
-   (roundsPositive : (1 : ℕ) ≤ R.1)
+   (roundsPositive : (1 : ℕ) ≤ R.rounds)
    (above :
-    TreeSequenceInitialSegment (newSeries.data.tree (⟨R.1, by omega⟩ : Fin (R.1 + (2 : ℕ)))) U)
-   (strict : (newSeries.data.tree (⟨R.1, by omega⟩ : Fin (R.1 + (2 : ℕ)))).length < U.length)
-   (below : TreeSequenceInitialSegment U (newSeries.data.tree (Fin.last (R.1 + (1 : ℕ)))))
-   (generating : mu = newSeries.data.coloring (Fin.last R.1))
+    TreeSequenceInitialSegment (newSeries.data.tree (⟨R.rounds,
+        by omega⟩ : Fin (R.rounds + (2 : ℕ)))) U)
+   (strict : (newSeries.data.tree (⟨R.rounds, by omega⟩ : Fin (R.rounds + (2 : ℕ)))).length <
+       U.length)
+   (below : TreeSequenceInitialSegment U (newSeries.data.tree (Fin.last (R.rounds + (1 : ℕ)))))
+   (generating : mu = newSeries.data.coloring (Fin.last R.rounds))
    (hseries :
     {
-     rounds := R.1, roundsPositive := roundsPositive, series := newSeries,
+     rounds := R.rounds, roundsPositive := roundsPositive, series := newSeries,
        abovePenultimate := above, strictAbovePenultimate := strict, belowFinal := below,
        generatingColoring := generating : ExtendedTashkinovTree G k e0 newInput U mu }.series ≍
      newSeries),
