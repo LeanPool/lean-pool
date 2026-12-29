@@ -408,7 +408,7 @@ theorem volume_closed_segment (L : Segment) : (MeasureTheory.volume (closedHull 
 -- We also in the end need that the unit square has volume 1. The unit square is equal to the square
 -- spanned by the basis vectors, which Lean knows has volume 1. This is proved here, although the
 -- prove is not finished
-theorem box_equal_to_pare : parallelepiped ourBasisOrtho = closedHull unitSquare := by
+theorem box_equal_to_pare : parallelepiped ℝ ourBasisOrtho = closedHull unitSquare := by
   ext x
   constructor
   · rw[mem_parallelepiped_iff ,  closedHull]
