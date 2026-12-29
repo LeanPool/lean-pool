@@ -6,6 +6,7 @@ Authors: Ranbaixin
 module
 
 public import LeanPool.LayerRelations.CostRules
+public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 
 /-!
 # A totient bound for the weight

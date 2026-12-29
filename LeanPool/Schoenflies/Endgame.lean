@@ -117,27 +117,27 @@ theorem exists_isHomeoOn_of_homeomorph {S T : Set Plane} (e : ↥S ≃ₜ ↥T) 
   refine ⟨fun z => if hz : z ∈ S then (e ⟨z, hz⟩ : Plane) else z,
     fun w => if hw : w ∈ T then (e.symm ⟨w, hw⟩ : Plane) else w,
     ⟨?_, ?_, ?_, ?_, ?_, ?_⟩, fun z hz => dite_eq_left hz⟩
-  · exact fun z hz => by simp only [dite_eq_left hz]; exact (e ⟨z, hz⟩).2
-  · exact fun w hw => by simp only [dite_eq_left hw]; exact (e.symm ⟨w, hw⟩).2
+  · exact fun z hz => by simp only [dite_eq_left hz]; exact (e ⟨z, hz⟩).property
+  · exact fun w hw => by simp only [dite_eq_left hw]; exact (e.symm ⟨w, hw⟩).property
   · rw [continuousOn_iff_continuous_domRestrict]
     have heq : (S.domRestrict fun z => if hz : z ∈ S then (e ⟨z, hz⟩ : Plane) else z) =
         fun z : ↥S => (e z : Plane) := by
       funext z
-      simp only [Set.domRestrict_apply, dite_eq_left z.2]
+      simp only [Set.domRestrict_apply, dite_eq_left z.property]
     rw [heq]
     exact continuous_subtypeVal.comp e.continuous
   · rw [continuousOn_iff_continuous_domRestrict]
     have heq : (T.domRestrict fun w => if hw : w ∈ T then (e.symm ⟨w, hw⟩ : Plane) else w) =
         fun w : ↥T => (e.symm w : Plane) := by
       funext w
-      simp only [Set.domRestrict_apply, dite_eq_left w.2]
+      simp only [Set.domRestrict_apply, dite_eq_left w.property]
     rw [heq]
     exact continuous_subtypeVal.comp e.symm.continuous
   · intro z hz
-    simp only [dite_eq_left hz, dite_eq_left (e ⟨z, hz⟩).2]
+    simp only [dite_eq_left hz, dite_eq_left (e ⟨z, hz⟩).property]
     exact congrArg Subtype.val (e.symm_apply_apply ⟨z, hz⟩)
   · intro w hw
-    simp only [dite_eq_left hw, dite_eq_left (e.symm ⟨w, hw⟩).2]
+    simp only [dite_eq_left hw, dite_eq_left (e.symm ⟨w, hw⟩).property]
     exact congrArg Subtype.val (e.apply_symm_apply ⟨w, hw⟩)
 
 namespace IsHomeoOn
@@ -515,6 +515,6 @@ theorem jordan_schoenflies_of_homeomorph_of_squareExtension (hsq : SquareExtensi
     ∃ F : Plane ≃ₜ Plane, ∀ z : ↥C, F z = e z := by
   obtain ⟨f, g, hfg, hfe⟩ := exists_isHomeoOn_of_homeomorph e
   obtain ⟨F, hF⟩ := jordan_schoenflies_homeomorph_of_squareExtension hsq hC hC' hfg
-  exact ⟨F, fun z => (hF z.2).trans (hfe z z.2)⟩
+  exact ⟨F, fun z => (hF z.property).trans (hfe z z.property)⟩
 
 end Schoenflies

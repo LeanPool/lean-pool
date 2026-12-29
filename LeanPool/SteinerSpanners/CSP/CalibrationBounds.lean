@@ -15,6 +15,7 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Base
 import Mathlib.Analysis.Complex.ExponentialBounds
 
 public import LeanPool.SteinerSpanners.CSP.Definitions
+public import Mathlib.Data.Nat.Choose.Bounds
 
 /-! # Calibration Bounds for spanner CSP codes
 

@@ -251,12 +251,13 @@ lemma slAct_mul (M N : SL2 F) (P : PG1 F) : slAct (M * N) P = slAct M (slAct N P
         rw [mul_div_assoc', div_add' _ _ _ hgx]
       simp only [hden, div_eq_zero_iff, hgx, or_false]
       by_cases hcd : M.val 1 0 * (N.val 0 0 * x + N.val 0 1) + M.val 1 1 * (N.val 1 0 * x +
-          N.1 1 1) = 0
+          N.val 1 1) = 0
       · simp [hcd]
       · simp only [hcd, ↓reduceIte, Option.some.injEq]
-        have hnum : M.1 0 0 * ((N.1 0 0 * x + N.1 0 1) / (N.1 1 0 * x + N.1 1 1)) + M.1 0 1 =
-            (M.1 0 0 * (N.1 0 0 * x + N.1 0 1) + M.1 0 1 * (N.1 1 0 * x + N.1 1 1)) /
-              (N.1 1 0 * x + N.1 1 1) := by
+        have hnum : M.val 0 0 * ((N.val 0 0 * x + N.val 0 1) / (N.val 1 0 * x + N.val 1 1)) +
+            M.val 0 1 =
+            (M.val 0 0 * (N.val 0 0 * x + N.val 0 1) + M.val 0 1 * (N.val 1 0 * x + N.val 1 1)) /
+              (N.val 1 0 * x + N.val 1 1) := by
           rw [mul_div_assoc', div_add' _ _ _ hgx]
         rw [hnum, div_div_div_cancel_right₀ hgx]
 
@@ -304,7 +305,7 @@ lemma hPowSL_one : hPowSL (1 : F) = hSL F := by
 lemma hPowSL_add (r s : F) : hPowSL (r + s) = hPowSL r * hPowSL s := by
   apply Subtype.ext
   ext i j
-  change (hPowSL (r + s)).1 i j = ((hPowSL r).1 * (hPowSL s).1) i j
+  change (hPowSL (r + s)).val i j = ((hPowSL r).val * (hPowSL s).val) i j
   fin_cases i <;> fin_cases j <;>
     simp [hPowSL, Matrix.mul_apply, Fin.sum_univ_two]; ring
 
@@ -386,17 +387,17 @@ lemma mem_BInf_iff [DecidableEq F] (g : PSL2 F) :
   · intro hg
     rcases QuotientGroup.mk_surjective g with ⟨M, rfl⟩
     simp only [pslPerm_mk, slAct] at hg
-    have hc : M.1 1 0 = 0 := by
+    have hc : M.val 1 0 = 0 := by
       by_contra hne
       simp [hne] at hg
     have hd := det_sl2 M
     rw [hc, mul_zero, sub_zero] at hd
-    have ha0 : M.1 0 0 ≠ 0 := fun h0 => by rw [h0, zero_mul] at hd; exact zero_ne_one hd
-    let a : Fˣ := Units.mk0 (M.1 0 0) ha0
-    have hd_eq : M.1 1 1 = (a⁻¹ : Fˣ) := by
+    have ha0 : M.val 0 0 ≠ 0 := fun h0 => by rw [h0, zero_mul] at hd; exact zero_ne_one hd
+    let a : Fˣ := Units.mk0 (M.val 0 0) ha0
+    have hd_eq : M.val 1 1 = (a⁻¹ : Fˣ) := by
       rw [Units.val_inv_eq_inv_val]
       exact eq_inv_of_mul_eq_one_right hd
-    refine ⟨a, M.1 0 1, ?_⟩
+    refine ⟨a, M.val 0 1, ?_⟩
     apply congrArg QuotientGroup.mk
     ext i j
     fin_cases i <;> fin_cases j <;> simp [bMat, a, hc, hd_eq]
@@ -409,12 +410,12 @@ lemma bElem_eq_iff (a₁ a₂ : Fˣ) (b₁ b₂ : F) :
   constructor
   · rintro (h | h)
     · left
-      have h00 : (a₁ : F) = a₂ := congrArg (fun X : SL2 F => X.1 0 0) h
-      have h01 : b₁ = b₂ := congrArg (fun X : SL2 F => X.1 0 1) h
+      have h00 : (a₁ : F) = a₂ := congrArg (fun X : SL2 F => X.val 0 0) h
+      have h01 : b₁ = b₂ := congrArg (fun X : SL2 F => X.val 0 1) h
       exact ⟨Units.ext h00, h01⟩
     · right
-      have h00 : (a₁ : F) = -(a₂ : F) := congrArg (fun X : SL2 F => X.1 0 0) h
-      have h01 : b₁ = -b₂ := congrArg (fun X : SL2 F => X.1 0 1) h
+      have h00 : (a₁ : F) = -(a₂ : F) := congrArg (fun X : SL2 F => X.val 0 0) h
+      have h01 : b₁ = -b₂ := congrArg (fun X : SL2 F => X.val 0 1) h
       exact ⟨Units.ext h00, h01⟩
   · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩)
     · left; rfl
@@ -767,7 +768,7 @@ lemma psl2_exists_three_some_iff {P₁ P₂ P₃ Q₁ Q₂ Q₃ : F}
       h])))
     refine ⟨hQ12, hQ13, hQ23, ?_⟩
     rcases QuotientGroup.mk_surjective g with ⟨M, rfl⟩
-    set a := M.1 0 0; set b := M.1 0 1; set c := M.1 1 0; set d := M.1 1 1
+    set a := M.val 0 0; set b := M.val 0 1; set c := M.val 1 0; set d := M.val 1 1
     have hdet : a * d - b * c = 1 := det_sl2 M
     simp only [pslPerm_mk, slAct_some_eq_some_iff] at h1 h2 h3
     obtain ⟨hd1, hq1⟩ := h1

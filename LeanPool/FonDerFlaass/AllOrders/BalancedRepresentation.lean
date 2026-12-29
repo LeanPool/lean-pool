@@ -1334,10 +1334,11 @@ private theorem ferrersConj_involutive {n : ℕ} {f : Fin n → ℕ}
 open scoped Classical in
 private theorem exists_antitone_equiv {α : Type} :
     ∀ {n : ℕ} (S : Finset α) (_ : S.card = n) (f : α → ℕ),
-      ∃ φ : Fin n ≃ { x // x ∈ S }, Antitone (fun i => f (φ i).1)
+      ∃ φ : Fin n ≃ { x // x ∈ S }, Antitone (fun i => f (φ i).val)
   | 0, S, hcard, _ => by
     have hS : S = ∅ := card_eq_zero.mp hcard
-    have hempty : IsEmpty { x // x ∈ S } := ⟨fun x => by rw [hS] at x; exact notMem_empty x.1 x.2⟩
+    have hempty : IsEmpty { x // x ∈ S } :=
+        ⟨fun x => by rw [hS] at x; exact notMem_empty x.val x.property⟩
     exact ⟨Equiv.equivOfIsEmpty (Fin 0) { x // x ∈ S }, fun i => i.elim0⟩
   | n + 1, S, hcard, f => by
     have hne : S.Nonempty := card_pos.mp (by omega)
@@ -1345,15 +1346,15 @@ private theorem exists_antitone_equiv {α : Type} :
     have hcard' : (S.erase m).card = n := by rw [card_erase_of_mem hmS]; omega
     obtain ⟨φ', hanti'⟩ := exists_antitone_equiv (S.erase m) hcard' f
     let toFun : Fin (n + 1) → { x // x ∈ S } :=
-      Fin.cases ⟨m, hmS⟩ (fun i => ⟨(φ' i).1, mem_of_mem_erase (φ' i).2⟩)
+      Fin.cases ⟨m, hmS⟩ (fun i => ⟨(φ' i).val, mem_of_mem_erase (φ' i).property⟩)
     let invFun : { x // x ∈ S } → Fin (n + 1) := fun x =>
-      if hx : x.1 = m then 0 else (φ'.symm ⟨x.1, mem_erase.mpr ⟨hx, x.2⟩⟩).succ
+      if hx : x.val = m then 0 else (φ'.symm ⟨x.val, mem_erase.mpr ⟨hx, x.property⟩⟩).succ
     have hleft : Function.LeftInverse invFun toFun := by
       intro i
       refine Fin.cases ?_ ?_ i
       · simp [toFun, invFun]
       · intro j
-        have hne' : (φ' j).1 ≠ m := (mem_erase.mp (φ' j).2).1
+        have hne' : (φ' j).val ≠ m := (mem_erase.mp (φ' j).property).1
         simp [toFun, invFun, hne']
     have hright : Function.RightInverse invFun toFun := by
       intro x
@@ -1366,7 +1367,7 @@ private theorem exists_antitone_equiv {α : Type} :
     rcases Fin.eq_zero_or_eq_succ i with rfl | ⟨i', rfl⟩ <;>
       rcases Fin.eq_zero_or_eq_succ j with rfl | ⟨j', rfl⟩
     · exact le_rfl
-    · exact hmax (φ' j').1 (mem_of_mem_erase (φ' j').2)
+    · exact hmax (φ' j').val (mem_of_mem_erase (φ' j').property)
     · exfalso; exact Fin.not_le.mpr (Fin.succ_pos i') hij
     · exact hanti' (Fin.succ_le_succ_iff.mp hij)
 
@@ -1412,41 +1413,41 @@ private theorem sorted_board {n : ℕ} {G : Fin (3 * n) → Fin (3 * n) → Prop
       (_ : X = univ.filter fun v => p v = ix)
       (_ : Y = univ.filter fun v => p v = iy)
       (φX : Fin n ≃ { x // x ∈ X })
-      (_ : Antitone fun i => (Y.filter fun y => G (φX i).1 y).card)
+      (_ : Antitone fun i => (Y.filter fun y => G (φX i).val y).card)
       (i : Fin n) (y : Fin (3 * n)) (_ : y ∈ Y),
-      G (φX i).1 y ↔ i.val < (X.filter fun x => G x y).card := by
+      G (φX i).val y ↔ i.val < (X.filter fun x => G x y).card := by
   intro ix iy _ X Y hX hY φX hantiX i y _
   have hdown : ∀ a b : Fin n, a ≤ b →
-      b ∈ (univ.filter fun k : Fin n => G (φX k).1 y) →
-      a ∈ (univ.filter fun k : Fin n => G (φX k).1 y) := by
+      b ∈ (univ.filter fun k : Fin n => G (φX k).val y) →
+      a ∈ (univ.filter fun k : Fin n => G (φX k).val y) := by
     intro a b hab hb
-    have hgb : G (φX b).1 y := (mem_filter.mp hb).2
+    have hgb : G (φX b).val y := (mem_filter.mp hb).2
     refine mem_filter.mpr ⟨mem_univ a, ?_⟩
-    have hpa : p (φX a).1 = ix := by
-      have hmem : (φX a).1 ∈ univ.filter fun v => p v = ix := by rw [← hX]; exact (φX a).2
+    have hpa : p (φX a).val = ix := by
+      have hmem : (φX a).val ∈ univ.filter fun v => p v = ix := by rw [← hX]; exact (φX a).property
       exact (mem_filter.mp hmem).2
-    have hpb : p (φX b).1 = ix := by
-      have hmem : (φX b).1 ∈ univ.filter fun v => p v = ix := by rw [← hX]; exact (φX b).2
+    have hpb : p (φX b).val = ix := by
+      have hmem : (φX b).val ∈ univ.filter fun v => p v = ix := by rw [← hX]; exact (φX b).property
       exact (mem_filter.mp hmem).2
     have hpy : p y = iy := by
       have hmem := ‹y ∈ Y›; rw [hY] at hmem; exact (mem_filter.mp hmem).2
-    rcases hnest (φX a).1 (φX b).1 (hpa.trans hpb.symm) iy with hsub | hsub
-    · have hfilt : (Y.filter fun z => G (φX a).1 z) ⊆ (Y.filter fun z => G (φX b).1 z) := by
+    rcases hnest (φX a).val (φX b).val (hpa.trans hpb.symm) iy with hsub | hsub
+    · have hfilt : (Y.filter fun z => G (φX a).val z) ⊆ (Y.filter fun z => G (φX b).val z) := by
         intro z hz
         obtain ⟨hzY, hza⟩ := mem_filter.mp hz
         have hpz : p z = iy := by
           have hmem := hzY; rw [hY] at hmem; exact (mem_filter.mp hmem).2
         exact mem_filter.mpr ⟨hzY, hsub z hpz hza⟩
       have heq := eq_of_subset_of_card_le hfilt (hantiX hab)
-      have : y ∈ Y.filter fun z => G (φX a).1 z := by
+      have : y ∈ Y.filter fun z => G (φX a).val z := by
         rw [heq]; exact mem_filter.mpr ⟨‹y ∈ Y›, hgb⟩
       exact (mem_filter.mp this).2
     · exact hsub y hpy hgb
-  have hcard_eq : (univ.filter fun k : Fin n => G (φX k).1 y).card =
+  have hcard_eq : (univ.filter fun k : Fin n => G (φX k).val y).card =
       (X.filter fun x => G x y).card := by
-    refine Finset.card_bij (fun k _ => (φX k).1) ?_ ?_ ?_
+    refine Finset.card_bij (fun k _ => (φX k).val) ?_ ?_ ?_
     · intro k hk
-      exact mem_filter.mpr ⟨(φX k).2, (mem_filter.mp hk).2⟩
+      exact mem_filter.mpr ⟨(φX k).property, (mem_filter.mp hk).2⟩
     · intro k₁ _ k₂ _ h
       exact φX.injective (Subtype.ext h)
     · intro x hx
@@ -1499,9 +1500,9 @@ theorem balanced_mul3_self_conjugate_ferrers {n : ℕ} (G : Fin (3 * n) → Fin 
   obtain ⟨φA, hantiA⟩ := exists_antitone_equiv A hAc rA
   obtain ⟨φB, hantiB⟩ := exists_antitone_equiv B hBc rB
   obtain ⟨φC, hantiC⟩ := exists_antitone_equiv C hCc rC
-  let r : Fin n → ℕ := fun i => rA (φA i).1
-  let s : Fin n → ℕ := fun j => rB (φB j).1
-  let u : Fin n → ℕ := fun l => rC (φC l).1
+  let r : Fin n → ℕ := fun i => rA (φA i).val
+  let s : Fin n → ℕ := fun j => rB (φB j).val
+  let u : Fin n → ℕ := fun l => rC (φC l).val
   -- Out-degree = `n` equates in-degree from previous part with out-degree into next part
   have hdeg_card : ∀ (S : Finset (Fin (3 * n))) (v : Fin (3 * n)),
       deg G S v = ((S.filter fun w => G v w).card : ℤ) := by
@@ -1533,18 +1534,18 @@ theorem balanced_mul3_self_conjugate_ferrers {n : ℕ} (G : Fin (3 * n) → Fin 
     rw [hAc] at hps
     dsimp [rC]; omega
   -- Exact Ferrers form on all three cross boards
-  have hBA : ∀ (i j : Fin n), G (φB j).1 (φA i).1 ↔ j.val < r i := by
+  have hBA : ∀ (i j : Fin n), G (φB j).val (φA i).val ↔ j.val < r i := by
     intro i j
-    rw [sorted_board hnest 1 0 (by decide) B A rfl rfl φB hantiB j (φA i).1 (φA i).2]
-    rw [hBA_deg (φA i).1 (φA i).2]
-  have hCB : ∀ (j l : Fin n), G (φC l).1 (φB j).1 ↔ l.val < s j := by
+    rw [sorted_board hnest 1 0 (by decide) B A rfl rfl φB hantiB j (φA i).val (φA i).property]
+    rw [hBA_deg (φA i).val (φA i).property]
+  have hCB : ∀ (j l : Fin n), G (φC l).val (φB j).val ↔ l.val < s j := by
     intro j l
-    rw [sorted_board hnest 2 1 (by decide) C B rfl rfl φC hantiC l (φB j).1 (φB j).2]
-    rw [hCB_deg (φB j).1 (φB j).2]
-  have hAC : ∀ (l i : Fin n), G (φA i).1 (φC l).1 ↔ i.val < u l := by
+    rw [sorted_board hnest 2 1 (by decide) C B rfl rfl φC hantiC l (φB j).val (φB j).property]
+    rw [hCB_deg (φB j).val (φB j).property]
+  have hAC : ∀ (l i : Fin n), G (φA i).val (φC l).val ↔ i.val < u l := by
     intro l i
-    rw [sorted_board hnest 0 2 (by decide) A C rfl rfl φA hantiA i (φC l).1 (φC l).2]
-    rw [hAC_deg (φC l).1 (φC l).2]
+    rw [sorted_board hnest 0 2 (by decide) A C rfl rfl φA hantiA i (φC l).val (φC l).property]
+    rw [hAC_deg (φC l).val (φC l).property]
   -- Three-cycle of conjugates forces `r = s = u = ferrersConj r`
   have hs_eq : ∀ j : Fin n, s j = ferrersConj r j := by
     intro j
@@ -1556,10 +1557,10 @@ theorem balanced_mul3_self_conjugate_ferrers {n : ℕ} (G : Fin (3 * n) → Fin 
       rw [← hBA]
       simpa using hba
     · intro a₁ ha₁ a₂ ha₂ h
-      have := congrArg (fun k => (φA k).1) h
+      have := congrArg (fun k => (φA k).val) h
       simpa using this
     · intro i hi
-      refine ⟨(φA i).1, mem_filter.mpr ⟨(φA i).2, (hBA i j).mpr (mem_filter.mp hi).2⟩, ?_⟩
+      refine ⟨(φA i).val, mem_filter.mpr ⟨(φA i).property, (hBA i j).mpr (mem_filter.mp hi).2⟩, ?_⟩
       simp
   have hu_eq : ∀ l : Fin n, u l = ferrersConj s l := by
     intro l
@@ -1571,10 +1572,10 @@ theorem balanced_mul3_self_conjugate_ferrers {n : ℕ} (G : Fin (3 * n) → Fin 
       rw [← hCB]
       simpa using hcb
     · intro b₁ hb₁ b₂ hb₂ h
-      have := congrArg (fun k => (φB k).1) h
+      have := congrArg (fun k => (φB k).val) h
       simpa using this
     · intro j hj
-      refine ⟨(φB j).1, mem_filter.mpr ⟨(φB j).2, (hCB j l).mpr (mem_filter.mp hj).2⟩, ?_⟩
+      refine ⟨(φB j).val, mem_filter.mpr ⟨(φB j).property, (hCB j l).mpr (mem_filter.mp hj).2⟩, ?_⟩
       simp
   have hr_eq : ∀ i : Fin n, r i = ferrersConj u i := by
     intro i
@@ -1586,10 +1587,10 @@ theorem balanced_mul3_self_conjugate_ferrers {n : ℕ} (G : Fin (3 * n) → Fin 
       rw [← hAC]
       simpa using hac
     · intro c₁ hc₁ c₂ hc₂ h
-      have := congrArg (fun k => (φC k).1) h
+      have := congrArg (fun k => (φC k).val) h
       simpa using this
     · intro l hl
-      refine ⟨(φC l).1, mem_filter.mpr ⟨(φC l).2, (hAC l i).mpr (mem_filter.mp hl).2⟩, ?_⟩
+      refine ⟨(φC l).val, mem_filter.mpr ⟨(φC l).property, (hAC l i).mpr (mem_filter.mp hl).2⟩, ?_⟩
       simp
   have hr_le : ∀ i : Fin n, r i ≤ n := fun i =>
     (card_filter_le C _).trans (le_of_eq hCc)
@@ -1616,22 +1617,22 @@ theorem balanced_mul3_self_conjugate_ferrers {n : ℕ} (G : Fin (3 * n) → Fin 
         · exact False.elim (h1 h)
       · exact hC⟩))
   let ofSum : Fin n ⊕ (Fin n ⊕ Fin n) → Fin (3 * n)
-    | .inl i => (φA i).1
-    | .inr (.inl j) => (φB j).1
-    | .inr (.inr l) => (φC l).1
+    | .inl i => (φA i).val
+    | .inr (.inl j) => (φB j).val
+    | .inr (.inr l) => (φC l).val
   have hleft : Function.LeftInverse ofSum toSum := by
     intro v
     dsimp [toSum]
     split_ifs <;> simp [ofSum]
   have hright : Function.RightInverse ofSum toSum := by
     rintro (i | j | l)
-    · simp [ofSum, toSum, (φA i).2]
-    · have hnotA : (φB j).1 ∉ A := disjoint_right.mp htcl.2.1 (φB j).2
-      simp [ofSum, toSum, hnotA, (φB j).2]
-    · have hnotA : (φC l).1 ∉ A := fun h =>
-        disjoint_left.mp htcl.2.2.1 (mem_union_left B h) (φC l).2
-      have hnotB : (φC l).1 ∉ B := fun h =>
-        disjoint_left.mp htcl.2.2.1 (mem_union_right A h) (φC l).2
+    · simp [ofSum, toSum, (φA i).property]
+    · have hnotA : (φB j).val ∉ A := disjoint_right.mp htcl.2.1 (φB j).property
+      simp [ofSum, toSum, hnotA, (φB j).property]
+    · have hnotA : (φC l).val ∉ A := fun h =>
+        disjoint_left.mp htcl.2.2.1 (mem_union_left B h) (φC l).property
+      have hnotB : (φC l).val ∉ B := fun h =>
+        disjoint_left.mp htcl.2.2.1 (mem_union_right A h) (φC l).property
       simp [ofSum, toSum, hnotA, hnotB]
   let e : Fin (3 * n) ≃ Fin n ⊕ (Fin n ⊕ Fin n) := ⟨toSum, ofSum, hleft, hright⟩
   refine ⟨r, e, ⟨hantiA, hr_le, hr_self⟩, ?_⟩
@@ -1640,46 +1641,46 @@ theorem balanced_mul3_self_conjugate_ferrers {n : ℕ} (G : Fin (3 * n) → Fin 
   have hy : y = ofSum (e y) := (hleft y).symm
   conv_lhs => rw [hx, hy]
   -- Now case-split on `e x` and `e y`
-  have hAB_fwd : ∀ i j : Fin n, G (φA i).1 (φB j).1 ↔ r i ≤ j.val := by
+  have hAB_fwd : ∀ i j : Fin n, G (φA i).val (φB j).val ↔ r i ≤ j.val := by
     intro i j
     constructor
     · intro h
       by_contra hlt
-      exact ho.2 (φA i).1 (φB j).1 h ((hBA i j).mpr (by omega))
+      exact ho.2 (φA i).val (φB j).val h ((hBA i j).mpr (by omega))
     · intro hle
-      exact (htcl.adjAB (φA i).2 (φB j).2).resolve_right (fun h => by
+      exact (htcl.adjAB (φA i).property (φB j).property).resolve_right (fun h => by
         have := (hBA i j).mp h; omega)
-  have hBC_fwd : ∀ j l : Fin n, G (φB j).1 (φC l).1 ↔ r j ≤ l.val := by
+  have hBC_fwd : ∀ j l : Fin n, G (φB j).val (φC l).val ↔ r j ≤ l.val := by
     intro j l
-    have hcb' : G (φC l).1 (φB j).1 ↔ l.val < r j := by rw [← hs_eq_r]; exact hCB j l
+    have hcb' : G (φC l).val (φB j).val ↔ l.val < r j := by rw [← hs_eq_r]; exact hCB j l
     constructor
     · intro h
       by_contra hlt
-      exact ho.2 (φB j).1 (φC l).1 h (hcb'.mpr (by omega))
+      exact ho.2 (φB j).val (φC l).val h (hcb'.mpr (by omega))
     · intro hle
-      exact (htcl.adjBC (φB j).2 (φC l).2).resolve_right (fun h => by
+      exact (htcl.adjBC (φB j).property (φC l).property).resolve_right (fun h => by
         have := hcb'.mp h; omega)
-  have hCA_fwd : ∀ l i : Fin n, G (φC l).1 (φA i).1 ↔ r l ≤ i.val := by
+  have hCA_fwd : ∀ l i : Fin n, G (φC l).val (φA i).val ↔ r l ≤ i.val := by
     intro l i
-    have hac' : G (φA i).1 (φC l).1 ↔ i.val < r l := by rw [← hu_eq_r]; exact hAC l i
+    have hac' : G (φA i).val (φC l).val ↔ i.val < r l := by rw [← hu_eq_r]; exact hAC l i
     constructor
     · intro h
       by_contra hlt
-      exact ho.2 (φC l).1 (φA i).1 h (hac'.mpr (by omega))
+      exact ho.2 (φC l).val (φA i).val h (hac'.mpr (by omega))
     · intro hle
-      exact (Or.symm (htcl.adjAC (φA i).2 (φC l).2)).resolve_right (fun h => by
+      exact (Or.symm (htcl.adjAC (φA i).property (φC l).property)).resolve_right (fun h => by
         have := hac'.mp h; omega)
   rcases e x with i | j | l <;> rcases e y with i' | j' | l' <;>
     simp only [ofSum, ferrersTri]
-  · exact iff_of_false (fun h => htcl.indepA (φA i).2 (φA i').2 (.inl h)) id
+  · exact iff_of_false (fun h => htcl.indepA (φA i).property (φA i').property (.inl h)) id
   · exact hAB_fwd i j'
   · rw [← hu_eq_r]; exact hAC l' i
   · exact hBA i' j
-  · exact iff_of_false (fun h => htcl.indepB (φB j).2 (φB j').2 (.inl h)) id
+  · exact iff_of_false (fun h => htcl.indepB (φB j).property (φB j').property (.inl h)) id
   · exact hBC_fwd j l'
   · exact hCA_fwd l i'
   · rw [← hs_eq_r]; exact hCB j' l
-  · exact iff_of_false (fun h => htcl.indepC (φC l).2 (φC l').2 (.inl h)) id
+  · exact iff_of_false (fun h => htcl.indepC (φC l).property (φC l').property (.inl h)) id
 
 open scoped Classical in
 /-- Conversely, every self-conjugate Ferrers diagram `lam` inside an `n × n` square

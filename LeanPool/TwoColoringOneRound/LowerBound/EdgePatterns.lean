@@ -22,6 +22,7 @@ import Mathlib.Tactic.NormNum.DivMod
 import Mathlib.Tactic.NormNum.OfScientific
 import Mathlib.Tactic.NormNum.Pow
 import Mathlib.Tactic.Positivity.Finset
+public import Mathlib.Logic.Embedding.Set
 
 /-!
 Reusable lemmas for counting edges with coordinate-wise constraints relative to a threshold `two`.

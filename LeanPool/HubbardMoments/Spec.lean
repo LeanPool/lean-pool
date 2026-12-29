@@ -380,7 +380,7 @@ def ClosedWalkFewMoved : Prop :=
   ∀ (P V : Type) [Fintype P] [DecidableEq P] (G : SimpleGraph V)
     (walk : ℕ → P → V) (h : ℕ) (σ : Equiv.Perm P), Function.Injective (walk 0) →
       (∀ i < h, IsParticleHop G (walk i) (walk (i + 1))) → (∀ p, walk h p = walk 0 (σ p)) →
-        σ ≠ 1 → σ.support.card < h
+        σ ≠ 1 → σ.supportFinset.card < h
 
 /-- **Four-hop closed walks** (§6, App. C): on any graph they induce the identity, a
 transposition or a 3-cycle, never a 4-cycle or a double transposition. -/

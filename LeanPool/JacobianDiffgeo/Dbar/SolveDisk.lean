@@ -203,7 +203,7 @@ private def solveStepData (hR : 0 < R) (hg : ContDiffOn ℝ ∞ g (ball c R)) (n
     (Dn : SolveState g c R hR n) :
     {F : ℂ → ℂ // ContDiff ℝ ∞ F ∧
         Set.EqOn (wirtingerDbar F) g (closedBall c (solveRho R (n + 2))) ∧
-        ∀ w ∈ closedBall c (solveRho R n), ‖F w - Dn.1 w‖ ≤ (1 / 2 : ℝ) ^ (n + 1)} := by
+        ∀ w ∈ closedBall c (solveRho R n), ‖F w - Dn.val w‖ ≤ (1 / 2 : ℝ) ^ (n + 1)} := by
   classical
   obtain ⟨Fn, hFn_cd, hFn_dbar⟩ := Dn
   have hfn1_cd : ContDiff ℝ ∞ (solveF g c R hR hg (n + 1)) := solveF_cd g c R hR hg (n + 1)
@@ -281,30 +281,30 @@ private def solveState (g : ℂ → ℂ) (c : ℂ) (R : ℝ) (hR : 0 < R)
     (hg : ContDiffOn ℝ ∞ g (ball c R)) : ∀ n, SolveState g c R hR n
   | 0 => solveState0 g c R hR hg
   | (k + 1) =>
-    ⟨(solveStepData g c R hR hg k (solveState g c R hR hg k)).1,
-      (solveStepData g c R hR hg k (solveState g c R hR hg k)).2.1,
-      (solveStepData g c R hR hg k (solveState g c R hR hg k)).2.2.1⟩
+    ⟨(solveStepData g c R hR hg k (solveState g c R hR hg k)).val,
+      (solveStepData g c R hR hg k (solveState g c R hR hg k)).property.1,
+      (solveStepData g c R hR hg k (solveState g c R hR hg k)).property.2.1⟩
 
 private theorem solveState_succ (hR : 0 < R) (hg : ContDiffOn ℝ ∞ g (ball c R)) (n : ℕ) :
-    (solveState g c R hR hg (n + 1)).1 =
-      (solveStepData g c R hR hg n (solveState g c R hR hg n)).1 := rfl
+    (solveState g c R hR hg (n + 1)).val =
+      (solveStepData g c R hR hg n (solveState g c R hR hg n)).val := rfl
 
 private theorem solveState_bound (hR : 0 < R) (hg : ContDiffOn ℝ ∞ g (ball c R)) (n : ℕ)
     (w : ℂ) (hw : w ∈ closedBall c (solveRho R n)) :
-    ‖(solveState g c R hR hg (n + 1)).1 w - (solveState g c R hR hg n).1 w‖ ≤ (1 / 2 : ℝ) ^
+    ‖(solveState g c R hR hg (n + 1)).val w - (solveState g c R hR hg n).val w‖ ≤ (1 / 2 : ℝ) ^
         (n + 1) := by
   rw [solveState_succ]
-  exact (solveStepData g c R hR hg n (solveState g c R hR hg n)).2.2.2 w hw
+  exact (solveStepData g c R hR hg n (solveState g c R hR hg n)).property.2.2 w hw
 
 /-- Forster 13.2: Dolbeault's lemma on a finite open disk. -/
 theorem exists_dbar_solution_ball (hR : 0 < R) (hg : ContDiffOn ℝ ∞ g (ball c R)) :
     ∃ u : ℂ → ℂ, ContDiffOn ℝ ∞ u (ball c R) ∧
       ∀ z ∈ ball c R, wirtingerDbar u z = g z := by
   classical
-  set Fseq : ℕ → ℂ → ℂ := fun n => (solveState g c R hR hg n).1 with hFseq_def
-  have hFseq_cd : ∀ n, ContDiff ℝ ∞ (Fseq n) := fun n => (solveState g c R hR hg n).2.1
+  set Fseq : ℕ → ℂ → ℂ := fun n => (solveState g c R hR hg n).val with hFseq_def
+  have hFseq_cd : ∀ n, ContDiff ℝ ∞ (Fseq n) := fun n => (solveState g c R hR hg n).property.1
   have hFseq_dbar : ∀ n, Set.EqOn (wirtingerDbar (Fseq n)) g (closedBall c (solveRho R (n + 1))) :=
-    fun n => (solveState g c R hR hg n).2.2
+    fun n => (solveState g c R hR hg n).property.2
   have hFseq_bound : ∀ n w, w ∈ closedBall c (solveRho R n) →
       ‖Fseq (n + 1) w - Fseq n w‖ ≤ (1 / 2 : ℝ) ^ (n + 1) := fun n =>
     solveState_bound g c R hR hg n

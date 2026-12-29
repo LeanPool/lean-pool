@@ -27,6 +27,7 @@ import TauCeti.Probability.Distributions.Chi.Moments
 import TauCeti.Probability.Distributions.Gaussian.IntegrationByParts.Basic
 import TauCeti.Probability.Distributions.Gaussian.Moments
 import TauCeti.Probability.Distributions.Uniform.Sphere.Moments
+public import TauCeti.Analysis.Convolution.Basic
 
 /-!
 # Nelson's Gaussian hypercontractivity

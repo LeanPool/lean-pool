@@ -16,6 +16,7 @@ public import Mathlib.MeasureTheory.SpecificCodomains.Pi
 public import Mathlib.Tactic.NormNum.RealSqrt -- shake: keep
 
 import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.LinearAlgebra.Matrix.Vec
 
 /-! # Quantum parallel repetition, part 01 -/
 

@@ -12,6 +12,7 @@ public import LeanPool.ExponentialGraph.Tangent
 import Mathlib.Tactic.ReduceModChar
 import Mathlib.Tactic.ENatToNat
 import Mathlib.Tactic.Basify
+public import Mathlib.Algebra.MvPolynomial.CommRing
 
 /-! # A monomial in a tangent-invariant subspace -/
 

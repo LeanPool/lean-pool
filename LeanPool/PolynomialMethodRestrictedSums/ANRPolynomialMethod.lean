@@ -536,7 +536,8 @@ private lemma elimination_polynomial_coeff_top_eq_one
     | empty => simp +decide
     | @insert a s ha ih =>
       simp_all +decide only [gt_iff_lt, Finset.card_pos, Finset.prod_insert ha, not_false_eq_true,
-          Finset.card_insert_of_notMem, single_add, coeff_mul, AddMonoidAlgebra.coeff_sub, coe_sub,
+          Finset.card_insert_of_notMem, single_add, coeff_mul, AddMonoidAlgebra.coeff_sub,
+              FunLike.coe_sub,
           Pi.sub_apply, coeff_C]
       -- The only non-zero term in the sum is when $x = (fun | i => 1)$ and $y = (fun | i =>
       -- #s)$.
@@ -1160,7 +1161,7 @@ theorem ANR_polynomial_method (h : MvPolynomial (Fin (k + 1)) (ZMod p))
             exact h_coeff_zero _ (h_diff_deg h_diff_zero h_diff_zero)
           simp +zetaDelta only [ne_eq, Order.lt_add_one_iff, Finset.image_val, Finset.filter_val,
               Multiset.dedup_subset', add_sub_cancel_left, forall_self_imp,
-              AddMonoidAlgebra.coeff_sub, coe_sub, Pi.sub_apply] at *
+              AddMonoidAlgebra.coeff_sub, FunLike.coe_sub, Pi.sub_apply] at *
           exact eq_of_sub_eq_zero h_coeff_eq
       · intro d hd_ne_zero
         by_contra h_contra

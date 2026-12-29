@@ -290,7 +290,7 @@ variable {u Y}
 
 /-- The sheet of a conjugate `F` over `V`. -/
 def sheet (V : Set X) (F : X → ℂ) : Set (ConjEtale u Y) :=
-  {q | q.1.1 ∈ V ∧ q.1.2 = (F : Germ (𝓝 q.1.1) ℂ)}
+  {q | q.val.1 ∈ V ∧ q.val.2 = (F : Germ (𝓝 q.val.1) ℂ)}
 
 variable (u Y) in
 /-- Basic open sets: sheets of conjugates over preconnected opens inside `Y`. -/
@@ -301,10 +301,10 @@ instance : TopologicalSpace (ConjEtale u Y) :=
   TopologicalSpace.generateFrom (basicSets u Y)
 
 /-- The projection to the surface. -/
-def proj (q : ConjEtale u Y) : X := q.1.1
+def proj (q : ConjEtale u Y) : X := q.val.1
 
 /-- The evaluation map. -/
-noncomputable def eval (q : ConjEtale u Y) : ℂ := germValue q.1.2
+noncomputable def eval (q : ConjEtale u Y) : ℂ := germValue q.val.2
 
 section Etale
 
@@ -313,7 +313,7 @@ variable (hu : SurfaceHarmonicOn u Y) (hY : IsOpen Y)
 omit [IsManifold (modelWithCornersSelf ℂ ℂ) 1 X] in
 /-- Membership in a sheet, unfolded. -/
 theorem mem_sheet_iff {V : Set X} {F : X → ℂ} {q : ConjEtale u Y} :
-    q ∈ sheet V F ↔ q.1.1 ∈ V ∧ q.1.2 = (F : Germ (𝓝 q.1.1) ℂ) := Iff.rfl
+    q ∈ sheet V F ↔ q.val.1 ∈ V ∧ q.val.2 = (F : Germ (𝓝 q.val.1) ℂ) := Iff.rfl
 
 omit [IsManifold (modelWithCornersSelf ℂ ℂ) 1 X] in
 /-- Basic sets are open. -/
@@ -330,12 +330,12 @@ theorem isTopologicalBasis_basicSets :
   · -- intersections refine
     rintro S₁ ⟨V₁, F₁, hV₁o, _, hV₁Y, hF₁, rfl⟩ S₂ ⟨V₂, F₂, hV₂o, _, hV₂Y, hF₂, rfl⟩
       q ⟨⟨hy₁, hg₁⟩, ⟨hy₂, hg₂⟩⟩
-    have hev : F₁ =ᶠ[𝓝 q.1.1] F₂ := Filter.Germ.coe_eq.mp (hg₁.symm.trans hg₂)
+    have hev : F₁ =ᶠ[𝓝 q.val.1] F₂ := Filter.Germ.coe_eq.mp (hg₁.symm.trans hg₂)
     have hOopen : IsOpen {x : X | F₁ =ᶠ[𝓝 x] F₂} := isOpen_eventuallyEq_nhds
-    set W := connectedComponentIn (V₁ ∩ V₂ ∩ {x : X | F₁ =ᶠ[𝓝 x] F₂}) q.1.1 with hW
+    set W := connectedComponentIn (V₁ ∩ V₂ ∩ {x : X | F₁ =ᶠ[𝓝 x] F₂}) q.val.1 with hW
     have hWsub : W ⊆ V₁ ∩ V₂ ∩ {x : X | F₁ =ᶠ[𝓝 x] F₂} := connectedComponentIn_subset _ _
     have hWo : IsOpen W := ((hV₁o.inter hV₂o).inter hOopen).connectedComponentIn
-    have hqW : q.1.1 ∈ W := mem_connectedComponentIn ⟨⟨hy₁, hy₂⟩, hev⟩
+    have hqW : q.val.1 ∈ W := mem_connectedComponentIn ⟨⟨hy₁, hy₂⟩, hev⟩
     refine ⟨sheet W F₁, ⟨W, F₁, hWo, isPreconnected_connectedComponentIn,
       fun z hz ↦ hV₁Y (hWsub hz).1.1, hF₁.mono fun z hz ↦ (hWsub hz).1.1, rfl⟩,
       ⟨hqW, hg₁⟩, ?_⟩
@@ -347,8 +347,8 @@ theorem isTopologicalBasis_basicSets :
   · -- coverage
     rw [sUnion_eq_univ_iff]
     intro q
-    obtain ⟨hqY, V, F, hVo, hqV, hVY, hF, hgerm⟩ := q.2
-    set W := connectedComponentIn V q.1.1 with hW
+    obtain ⟨hqY, V, F, hVo, hqV, hVY, hF, hgerm⟩ := q.property
+    set W := connectedComponentIn V q.val.1 with hW
     have hWsub : W ⊆ V := connectedComponentIn_subset _ _
     exact ⟨sheet W F, ⟨W, F, hVo.connectedComponentIn, isPreconnected_connectedComponentIn,
       hWsub.trans hVY, hF.mono hWsub, rfl⟩, mem_connectedComponentIn hqV, hgerm⟩
@@ -360,9 +360,9 @@ theorem continuous_proj : Continuous (proj (u := u) (Y := Y)) := by
   intro O hO
   rw [(isTopologicalBasis_basicSets (u := u) (Y := Y)).isOpen_iff]
   intro q hq
-  obtain ⟨hqY, V, F, hVo, hqV, hVY, hF, hgerm⟩ := q.2
-  have hsub : connectedComponentIn (V ∩ O) q.1.1 ⊆ V ∩ O := connectedComponentIn_subset _ _
-  refine ⟨sheet (connectedComponentIn (V ∩ O) q.1.1) F,
+  obtain ⟨hqY, V, F, hVo, hqV, hVY, hF, hgerm⟩ := q.property
+  have hsub : connectedComponentIn (V ∩ O) q.val.1 ⊆ V ∩ O := connectedComponentIn_subset _ _
+  refine ⟨sheet (connectedComponentIn (V ∩ O) q.val.1) F,
     ⟨_, F, (hVo.inter hO).connectedComponentIn, isPreconnected_connectedComponentIn,
       fun z hz ↦ hVY (hsub hz).1, hF.mono fun z hz ↦ (hsub hz).1, rfl⟩,
     ⟨mem_connectedComponentIn ⟨hqV, hq⟩, hgerm⟩, ?_⟩
@@ -404,15 +404,15 @@ theorem t2Space [T2Space X] : T2Space (ConjEtale u Y) := by
   by_cases hbase : proj q₁ = proj q₂
   · -- same base point: separate the germs by sheets over a common
     -- preconnected neighbourhood, disjoint by the identity theorem
-    obtain ⟨hY₁, V₁, F₁, hV₁o, hq₁V, hV₁Y, hF₁, hg₁⟩ := q₁.2
-    obtain ⟨hY₂, V₂, F₂, hV₂o, hq₂V, hV₂Y, hF₂, hg₂⟩ := q₂.2
+    obtain ⟨hY₁, V₁, F₁, hV₁o, hq₁V, hV₁Y, hF₁, hg₁⟩ := q₁.property
+    obtain ⟨hY₂, V₂, F₂, hV₂o, hq₂V, hV₂Y, hF₂, hg₂⟩ := q₂.property
     set W := connectedComponentIn (V₁ ∩ V₂) (proj q₁) with hWdef
     have hWo : IsOpen W := (hV₁o.inter hV₂o).connectedComponentIn
     have hWc : IsPreconnected W := isPreconnected_connectedComponentIn
     have hWsub : W ⊆ V₁ ∩ V₂ := connectedComponentIn_subset _ _
     have hq₂V₂ : proj q₁ ∈ V₂ := by rw [hbase]; exact hq₂V
     have hyW : proj q₁ ∈ W := mem_connectedComponentIn ⟨hq₁V, hq₂V₂⟩
-    have hyW₂ : q₂.1.1 ∈ W := by
+    have hyW₂ : q₂.val.1 ∈ W := by
       change proj q₂ ∈ W
       rw [← hbase]
       exact hyW
@@ -426,7 +426,7 @@ theorem t2Space [T2Space X] : T2Space (ConjEtale u Y) := by
     rw [Set.disjoint_left]
     rintro p ⟨hpW, hp₁⟩ ⟨-, hp₂⟩
     -- the two conjugates agree near `p`, hence on `W`, hence at the base point
-    have hev : F₁ =ᶠ[𝓝 p.1.1] F₂ := Filter.Germ.coe_eq.mp (hp₁.symm.trans hp₂)
+    have hev : F₁ =ᶠ[𝓝 p.val.1] F₂ := Filter.Germ.coe_eq.mp (hp₁.symm.trans hp₂)
     have heqOn : EqOn F₁ F₂ W :=
       HolomorphicOn.eqOn_of_eventuallyEq (hF₁.1.mono fun z hz ↦ (hWsub hz).1)
         (hF₂.1.mono fun z hz ↦ (hWsub hz).2) hWo hWc hpW hev
@@ -436,7 +436,7 @@ theorem t2Space [T2Space X] : T2Space (ConjEtale u Y) := by
     have hyev₂ : F₁ =ᶠ[𝓝 (proj q₂)] F₂ := by
       rw [← hbase]
       exact hyev
-    have hg₂' : q₂.1.2 = (F₁ : Germ (𝓝 q₂.1.1) ℂ) :=
+    have hg₂' : q₂.val.2 = (F₁ : Germ (𝓝 q₂.val.1) ℂ) :=
       hg₂.trans (Filter.Germ.coe_eq.mpr hyev₂).symm
     exact absurd (injOn_proj_sheet ⟨hyW, hg₁⟩ ⟨hyW₂, hg₂'⟩ hbase) hne
   · obtain ⟨O₁, O₂, hO₁, hO₂, h₁, h₂, hdisj⟩ := t2_separation hbase
@@ -454,15 +454,15 @@ omit [IsManifold (modelWithCornersSelf ℂ ℂ) 1 X] in
 private theorem exists_basic_sheet_mem (q : ConjEtale u Y) :
     ∃ V F, IsOpen V ∧ IsPreconnected V ∧ V ⊆ Y ∧ IsConjugate u F V ∧ q ∈ sheet V F := by
   have : LocallyConnectedSpace X := Rado.locallyConnectedSpace
-  obtain ⟨hqY, V, F, hVo, hqV, hVY, hF, hgerm⟩ := q.2
-  exact ⟨connectedComponentIn V q.1.1, F, hVo.connectedComponentIn,
+  obtain ⟨hqY, V, F, hVo, hqV, hVY, hF, hgerm⟩ := q.property
+  exact ⟨connectedComponentIn V q.val.1, F, hVo.connectedComponentIn,
     isPreconnected_connectedComponentIn, (connectedComponentIn_subset _ _).trans hVY,
     hF.mono (connectedComponentIn_subset _ _), mem_connectedComponentIn hqV, hgerm⟩
 
 /-- The tautological section of a basic sheet. -/
 private def sheetSec {V : Set X} {F : X → ℂ} (hVo : IsOpen V) (hVY : V ⊆ Y)
     (hF : IsConjugate u F V) : V → ConjEtale u Y := fun z ↦
-  ⟨⟨z.1, (F : Germ (𝓝 z.1) ℂ)⟩, hVY z.2, V, F, hVo, z.2, hVY, hF, rfl⟩
+  ⟨⟨z.val, (F : Germ (𝓝 z.val) ℂ)⟩, hVY z.property, V, F, hVo, z.property, hVY, hF, rfl⟩
 
 omit [IsManifold (modelWithCornersSelf ℂ ℂ) 1 X] in
 private theorem sheetSec_image {V : Set X} {F : X → ℂ} (hVo : IsOpen V) (hVY : V ⊆ Y)
@@ -471,9 +471,9 @@ private theorem sheetSec_image {V : Set X} {F : X → ℂ} (hVo : IsOpen V) (hVY
   ext q
   constructor
   · rintro ⟨z, hz, rfl⟩
-    exact ⟨hz, z.2, rfl⟩
+    exact ⟨hz, z.property, rfl⟩
   · rintro ⟨hqO, hqV, hqF⟩
-    refine ⟨⟨q.1.1, hqV⟩, hqO, ?_⟩
+    refine ⟨⟨q.val.1, hqV⟩, hqO, ?_⟩
     apply Subtype.ext
     exact Sigma.ext rfl (heq_of_eq hqF.symm)
 
@@ -493,7 +493,7 @@ private theorem continuous_sheetSec {V : Set X} {F : X → ℂ} (hVo : IsOpen V)
 omit [IsManifold (modelWithCornersSelf ℂ ℂ) 1 X] in
 private theorem sheetSec_image_mem_nhds {W : Set X} {G : X → ℂ} (hWo : IsOpen W)
     (hWc : IsPreconnected W) (hWY : W ⊆ Y) (hG : IsConjugate u G W) {q : ConjEtale u Y}
-    (hq : q ∈ sheet W G) {K : Set X} (hK : K ∈ 𝓝 q.1.1) :
+    (hq : q ∈ sheet W G) {K : Set X} (hK : K ∈ 𝓝 q.val.1) :
     sheetSec hWo hWY hG '' (Subtype.val ⁻¹' K) ∈ 𝓝 q := by
   rw [sheetSec_image]
   refine Filter.mem_of_superset ?_ (inter_subset_inter_left _ (preimage_mono interior_subset))
@@ -534,7 +534,7 @@ theorem locallyConnectedSpace :
     (isTopologicalBasis_basicSets (u := u) (Y := Y)).mem_nhds_iff.mp hU
   obtain ⟨W, G, hWo, hWc, hWY, hG, rfl⟩ := hSb
   obtain ⟨V', hV'n, hV'c, hV'W⟩ :=
-    locallyConnectedSpace_iff_connected_subsets.mp hX q.1.1 W (hWo.mem_nhds hqS.1)
+    locallyConnectedSpace_iff_connected_subsets.mp hX q.val.1 W (hWo.mem_nhds hqS.1)
   refine ⟨sheetSec hWo hWY hG '' (Subtype.val ⁻¹' V'),
     sheetSec_image_mem_nhds hWo hWc hWY hG hqS hV'n, ?_, ?_⟩
   · have := Subtype.preconnectedSpace hV'c
@@ -559,12 +559,12 @@ private theorem secondCountable_sheet {W : Set X} {F : X → ℂ} (hWo : IsOpen 
   have := hWsc
   have hSb : sheet W F ∈ basicSets u Y := ⟨W, F, hWo, hWc, hWY, hF, rfl⟩
   let ρ : {p : ConjEtale u Y // p ∈ sheet W F} → {z : X // z ∈ W} :=
-    fun p ↦ ⟨proj p.1, p.2.1⟩
+    fun p ↦ ⟨proj p.val, p.property.1⟩
   have hρcont : Continuous ρ :=
     Continuous.subtype_mk (continuous_proj.comp continuous_subtypeVal) _
   have hρinj : Function.Injective ρ := by
     intro p₁ p₂ h
-    exact Subtype.ext (injOn_proj_sheet p₁.2 p₂.2 (congrArg Subtype.val h))
+    exact Subtype.ext (injOn_proj_sheet p₁.property p₂.property (congrArg Subtype.val h))
   have hρopen : IsOpenMap ρ := by
     intro T hT
     obtain ⟨T', hT', rfl⟩ := isOpen_induced_iff.mp hT
@@ -573,7 +573,7 @@ private theorem secondCountable_sheet {W : Set X} {F : X → ℂ} (hWo : IsOpen 
       ext z
       constructor
       · rintro ⟨p, hp, rfl⟩
-        exact ⟨p.1, ⟨hp, p.2⟩, rfl⟩
+        exact ⟨p.val, ⟨hp, p.property⟩, rfl⟩
       · rintro ⟨p, ⟨hpT, hpS⟩, hpz⟩
         exact ⟨⟨p, hpS⟩, hpT, Subtype.ext hpz⟩
     rw [himg]
@@ -589,13 +589,13 @@ theorem locally_secondCountable
   have : LocallyConnectedSpace X := Rado.locallyConnectedSpace
   -- a basic sheet through `q` refined into a second-countable chart piece
   obtain ⟨V, F, hVo, hVc, hVY, hF, hqV⟩ := exists_basic_sheet_mem q
-  obtain ⟨U₀, hqU₀, hU₀o, hU₀sc⟩ := Rado.locally_secondCountable (X := X) q.1.1
-  set W := connectedComponentIn (V ∩ U₀) q.1.1 with hWdef
+  obtain ⟨U₀, hqU₀, hU₀o, hU₀sc⟩ := Rado.locally_secondCountable (X := X) q.val.1
+  set W := connectedComponentIn (V ∩ U₀) q.val.1 with hWdef
   have hWsub : W ⊆ V ∩ U₀ := connectedComponentIn_subset _ _
   have hWo : IsOpen W := (hVo.inter hU₀o).connectedComponentIn
   have hWc : IsPreconnected W := isPreconnected_connectedComponentIn
   have hWY : W ⊆ Y := fun z hz ↦ hVY (hWsub hz).1
-  have hqW : q.1.1 ∈ W := mem_connectedComponentIn ⟨hqV.1, hqU₀⟩
+  have hqW : q.val.1 ∈ W := mem_connectedComponentIn ⟨hqV.1, hqU₀⟩
   have hGW : IsConjugate u F W := hF.mono fun z hz ↦ (hWsub hz).1
   have hSb : sheet W F ∈ basicSets u Y := ⟨W, F, hWo, hWc, hWY, hGW, rfl⟩
   -- second countability of `↥W` (hereditary from `↥U₀`)
@@ -631,7 +631,7 @@ theorem eval_discrete_fibers (hu : SurfaceHarmonicOn u Y) (hY : IsOpen Y)
     (hne : u x₀ ≠ u x₁) (q : ConjEtale u Y) :
     ∃ U ∈ 𝓝 q, ∀ w ∈ U, eval w = eval q → w = q := by
   obtain ⟨V, F, hVo, hVc, hVY, hF, hqV⟩ := exists_basic_sheet_mem q
-  set y := q.1.1 with hy_def
+  set y := q.val.1 with hy_def
   have hyV : y ∈ V := hqV.1
   have hevalq : eval q = F y := by
     rw [hy_def]
@@ -699,7 +699,7 @@ theorem surjOn_proj_connectedComponent (hu : SurfaceHarmonicOn u Y)
     obtain ⟨q', hq'C, hq'proj⟩ := hy'S
     have hq'V : proj q' ∈ V := by rw [hq'proj]; exact hy'V
     -- local triviality: `q'` lies on a sheet over `V`
-    obtain ⟨hq'Y, W, G, hWo, hq'W, hWY, hG, hgerm⟩ := q'.2
+    obtain ⟨hq'Y, W, G, hWo, hq'W, hWY, hG, hgerm⟩ := q'.property
     obtain ⟨s, hs⟩ := IsConjugate.eventuallyEq_add_const hWo hVo hG hF hq'W hq'V
     have hFs : IsConjugate u (fun z ↦ F z + s * I) V := hF.add_const_mul_I s
     have hq'sheet : q' ∈ sheet V (fun z ↦ F z + s * I) := by
@@ -734,7 +734,7 @@ theorem surjOn_proj_connectedComponent (hu : SurfaceHarmonicOn u Y)
   rcases hYc.subset_or_subset hSopen hBopen hdisj hcover with h | h
   · exact fun y hy ↦ h hy
   · exfalso
-    have h1 : proj q₀ ∈ Y := q₀.2.1
+    have h1 : proj q₀ ∈ Y := q₀.property.1
     have h2 : proj q₀ ∈ S := ⟨q₀, mem_connectedComponent, rfl⟩
     exact (h h1).2 (subset_closure h2)
 
