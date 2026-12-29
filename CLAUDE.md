@@ -24,7 +24,7 @@ Explore compile costs in the [LeanPool source profile](https://vilin97.github.io
 from projects and files down to declarations and source lines.
 
 <!-- BEGIN STATS -->
-**715** formalization projects · **56,707,984** lines of Lean
+**722** formalization projects · **56,946,764** lines of Lean
 <!-- END STATS -->
 
 <sub>(stats above are refreshed daily by the [Daily documentation workflow](.github/workflows/docs-publish.yml) — edit [`python/lean_pool/stats.py`](python/lean_pool/stats.py), not the numbers)</sub>
@@ -142,6 +142,8 @@ Please open a PR yourself, whether you are a person or an AI agent. If you are u
 - **Propose a project.** If you are unable to open a PR, comment on [Candidate Projects (#1209)](https://github.com/LeanPool/lean-pool/issues/1209) with the GitHub URL and a brief description. Name the part you want imported if your proposal covers only part of the repository. Do not open a new issue for a proposal. The first message there lists every proposed project and its status.
 
 Either way the result must pass CI (build, linters, and quality checks — see [Linting and testing](#linting-and-testing)) and an [LLM review](.github/REVIEW_RULES.md) of fit and significance. The verified library of each accepted project must be `sorry`-free, introduce no axioms beyond `Classical.choice`/`propext`/`Quot.sound`, and avoid `unsafe`/`partial`. Each project card must also declare its **provenance** — who wrote the Lean proofs — as `human` (written by people), `AI` (mostly produced by an AI system), or `mix` (both contributed substantially). (Every PR gets an automatic proof-profile comment, refreshed after pushes and available on demand via `/profile`. It is informational, not a gate: added files get an absolute profile, while modified files get a base→head compile-cost comparison — useful for checking that a refactor doesn't regress compile time.)
+
+A `block` on significance in the configured review stops the merge. The merge queue retains the block across pushes and review edits. A later configured significance pass clears it when it identifies the earlier block and explains how a revised head addresses the finding. A PR that cannot clear the block is closed.
 
 ### Challenge and submission
 

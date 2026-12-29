@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import os
+import shutil
 import subprocess
 import sys
 import time
@@ -451,3 +453,236 @@ def test_missing_public_artifact_keeps_extraction_configuration_fallback(
     _run(repository)
     (repository / BUILD_CONFIGURATION).write_text("changed options\n")
     assert [item.cached for item in _run(repository)] == [True, False]
+
+
+def _command_tables(
+    tmp_path: Path, sources: dict[str, str]
+) -> dict[str, list[dict[str, object]]]:
+    """Compile modules in order, then extract the tables visible from the last."""
+    root = Path(__file__).resolve().parents[2]
+    prefix = Path(
+        subprocess.check_output(["lean", "--print-prefix"], cwd=root, text=True).strip()
+    )
+    lean = prefix / "bin/lean"
+    environment = {
+        **os.environ,
+        "LEAN_PATH": str(tmp_path),
+        "LEAN_SYSROOT": str(prefix),
+    }
+    (tmp_path / "LeanPool").mkdir()
+    for name, source_text in sources.items():
+        source = tmp_path / f"LeanPool/{name}.lean"
+        source.write_text(source_text)
+        subprocess.run(
+            [lean, "-o", source.with_suffix(".olean"), source.relative_to(tmp_path)],
+            cwd=tmp_path,
+            env=environment,
+            check=True,
+        )
+    subprocess.run(
+        [
+            lean,
+            "--run",
+            root / "scripts/exposition/Extract.lean",
+            "declarations.jsonl",
+            "commands.jsonl",
+            f"LeanPool.{list(sources)[-1]}",
+        ],
+        cwd=tmp_path,
+        env=environment,
+        check=True,
+    )
+    records = map(json.loads, (tmp_path / "commands.jsonl").read_text().splitlines())
+    return {record["m"]: record["c"] for record in records}
+
+
+def _command_references(tmp_path: Path, source_text: str) -> dict[str, set[str]]:
+    tables = _command_tables(tmp_path, {"Certificate": source_text})
+    return {
+        name: set(command.get("sd", []))
+        for command in tables["LeanPool.Certificate"]
+        if command["t"] == "d"
+        for name in command["n"]
+    }
+
+
+@pytest.mark.skipif(shutil.which("lean") is None, reason="Lean is required")
+def test_command_references_prioritize_the_current_namespace(tmp_path: Path) -> None:
+    """Repeated certificate names should contribute only the local target."""
+    references = _command_references(
+        tmp_path,
+        "namespace Certificate.One\n"
+        "def rows : Nat := 1\n"
+        "theorem checked : rows = 1 := rfl\n"
+        "end Certificate.One\n"
+        "namespace Certificate.Two\n"
+        "def rows : Nat := 2\n"
+        "theorem checked : rows = 2 := rfl\n"
+        "end Certificate.Two\n"
+        "open Certificate.One in\n"
+        "theorem wrapped : rows = 1 := rfl\n",
+    )
+    assert references["Certificate.One.checked"] == {"Certificate.One.rows"}
+    assert references["Certificate.Two.checked"] == {"Certificate.Two.rows"}
+    assert not references["Certificate.One.rows"]
+    assert "Certificate.One.rows" in references["wrapped"]
+
+
+@pytest.fixture(scope="module")
+def scoped_command_references(
+    tmp_path_factory: pytest.TempPathFactory,
+) -> dict[str, set[str]]:
+    """Extract commands with competing global names and local binders."""
+    if shutil.which("lean") is None:
+        pytest.skip("Lean is required")
+    return _command_references(
+        tmp_path_factory.mktemp("scoped-command-references"),
+        "import Lean.Elab.Tactic.Guard\n"
+        "namespace Binders\n"
+        "abbrev RowCount := Nat\n"
+        "def rows : Nat := 1\n"
+        "theorem checked (rows : RowCount) : rows = rows := rfl\n"
+        "end Binders\n"
+        "namespace Outer\n"
+        "def rows : Nat := 1\n"
+        "namespace Inner\n"
+        "def rows : Nat := 2\n"
+        "end Inner\n"
+        "def Inner.guarded : Nat := by\n"
+        "  guard_expr rows =~ 2\n"
+        "  exact 0\n"
+        "end Outer\n"
+        "namespace Available\n"
+        "def rows : Nat := 3\n"
+        "end Available\n"
+        "namespace Later\n"
+        "open Available\n"
+        "theorem beforeShadow : rows = 3 := rfl\n"
+        "def rows : Nat := 4\n"
+        "end Later\n"
+        "namespace Secret\n"
+        "private def rows : Nat := 5\n"
+        "theorem checked : rows = 5 := rfl\n"
+        "end Secret\n",
+    )
+
+
+def test_command_references_ignore_bound_parameter_names(
+    scoped_command_references: dict[str, set[str]],
+) -> None:
+    """A global binder type is a dependency, but the shadowing parameter is local."""
+    assert scoped_command_references["Binders.checked"] == {"Binders.RowCount"}
+
+
+def test_command_references_retain_qualified_namespace_target(
+    scoped_command_references: dict[str, set[str]],
+) -> None:
+    """A qualified declaration's tactic resolves names inside its own namespace."""
+    assert "Outer.Inner.rows" in scoped_command_references["Outer.Inner.guarded"]
+
+
+def test_command_references_exclude_later_declarations(
+    scoped_command_references: dict[str, set[str]],
+) -> None:
+    """A name declared later cannot shadow the open declaration at this command."""
+    dependencies = scoped_command_references["Later.beforeShadow"]
+    assert "Available.rows" in dependencies
+    assert "Later.rows" not in dependencies
+
+
+def test_command_references_use_private_declaration_name(
+    scoped_command_references: dict[str, set[str]],
+) -> None:
+    """A preceding private constant is resolved to its unique internal name."""
+    private = next(
+        name
+        for name in scoped_command_references
+        if name.startswith("_private.") and name.endswith(".Secret.rows")
+    )
+    assert scoped_command_references["Secret.checked"] == {private}
+
+
+@pytest.fixture(scope="module")
+def imported_command_tables(
+    tmp_path_factory: pytest.TempPathFactory,
+) -> dict[str, list[dict[str, object]]]:
+    """Extract an importer that shares names with imported and sibling modules."""
+    if shutil.which("lean") is None:
+        pytest.skip("Lean is required")
+    certificate = (
+        "namespace Certificate.{0}.Slice\n"
+        "def rows : Nat := {1}\n"
+        "end Certificate.{0}.Slice\n"
+    )
+    return _command_tables(
+        tmp_path_factory.mktemp("imported-command-tables"),
+        {
+            "Base": certificate.format("Base", 1),
+            "Middle": "import LeanPool.Base\n" + certificate.format("Middle", 2),
+            "Sibling": certificate.format("Sibling", 3),
+            "Reader": "import LeanPool.Middle\n"
+            "namespace Certificate\n"
+            "def qualified : Nat := Certificate.Base.Slice.rows\n"
+            "def partially : Nat := Middle.Slice.rows\n"
+            "open Certificate.Base.Slice in\n"
+            "def opened : Nat := rows\n"
+            "end Certificate\n"
+            "section\n"
+            "variable (seed : Nat)\n"
+            'local notation "doubled" => seed + seed\n'
+            "include seed\n"
+            "example : seed = seed := rfl\n"
+            "omit seed in\n"
+            "theorem unrelated : True := trivial\n"
+            "theorem parsed : doubled = seed + seed := rfl\n"
+            "end\n",
+            "All": "import LeanPool.Sibling\nimport LeanPool.Reader\n",
+        },
+    )
+
+
+def _reader_commands(
+    tables: dict[str, list[dict[str, object]]],
+) -> dict[str, dict[str, object]]:
+    return {
+        name: command
+        for command in tables["LeanPool.Reader"]
+        if command["t"] == "d"
+        for name in command["n"]
+    }
+
+
+def test_command_references_match_the_written_suffix(
+    imported_command_tables: dict[str, list[dict[str, object]]],
+) -> None:
+    """Qualified references ignore other declarations with the same last component."""
+    commands = _reader_commands(imported_command_tables)
+    assert commands["Certificate.qualified"]["sd"] == ["Certificate.Base.Slice.rows"]
+    assert commands["Certificate.partially"]["sd"] == ["Certificate.Middle.Slice.rows"]
+
+
+def test_command_references_follow_transitive_imports_only(
+    imported_command_tables: dict[str, list[dict[str, object]]],
+) -> None:
+    """A loaded sibling that the module does not import stays invisible to it."""
+    opened = _reader_commands(imported_command_tables)["Certificate.opened"]
+    assert set(opened["sd"]) >= {
+        "Certificate.Base.Slice.rows",
+        "Certificate.Middle.Slice.rows",
+    }
+    assert "Certificate.Sibling.Slice.rows" not in opened["sd"]
+
+
+def test_section_variables_do_not_affect_later_parsing(
+    imported_command_tables: dict[str, list[dict[str, object]]],
+) -> None:
+    """Notation over a section variable parses although variables are not elaborated."""
+    commands = _reader_commands(imported_command_tables)
+    assert commands["parsed"]["un"]
+    assert "un" not in commands["unrelated"]
+    context = [
+        command["k"]
+        for command in imported_command_tables["LeanPool.Reader"]
+        if command["t"] == "c"
+    ]
+    assert {"var", "nota"} <= set(context)

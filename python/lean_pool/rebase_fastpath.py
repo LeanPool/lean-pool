@@ -340,6 +340,7 @@ def _challenge_candidates(value: object) -> dict[str, dict[str, Any]]:
             "fingerprint": fingerprint,
             "modules": [module, f"LeanPool.{project}.Imports"],
             "passed": True,
+            "checker": receipt.get("checker"),
         }:
             candidates[key] = receipt
     return candidates
