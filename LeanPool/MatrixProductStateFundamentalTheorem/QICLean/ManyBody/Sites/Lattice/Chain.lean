@@ -468,7 +468,7 @@ theorem leftPosition_injOn :
   induction e using Sym2.ind with
   | mk x y =>
   induction e' using Sym2.ind with
-  | h x' y' =>
+  | mk x' y' =>
   rw [SimpleGraph.mem_edgeSet, SimpleGraph.pathGraph_adj] at he he'
   simp only [leftPosition_mk] at h
   rcases he with he | he <;> rcases he' with he' | he' <;>

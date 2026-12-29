@@ -76,17 +76,18 @@ theorem hermitian_idempotent_eq_of_range_eq
     (hrange : LinearMap.range (toLin' S) =
       LinearMap.range (toLin' T)) :
     S = T := by
-  have hS : IsIdempotentElem (toLin' S) := by
+  rw [toLin'_apply', toLin'_apply'] at hrange
+  have hS : IsIdempotentElem S.mulVecLin := by
     rw [IsIdempotentElem, Module.End.mul_eq_comp, ← mulVecLin_mul, hSidem]
-  have hT : IsIdempotentElem (toLin' T) := by
+  have hT : IsIdempotentElem T.mulVecLin := by
     rw [IsIdempotentElem, Module.End.mul_eq_comp, ← mulVecLin_mul, hTidem]
   have hST : S * T = T := by
     apply toLin'.injective
-    rw [mulVecLin_mul]
+    rw [toLin'_apply', toLin'_apply', mulVecLin_mul]
     exact (LinearMap.IsIdempotentElem.comp_eq_right_iff hS _).2 hrange.symm.le
   have hTS : T * S = S := by
     apply toLin'.injective
-    rw [mulVecLin_mul]
+    rw [toLin'_apply', toLin'_apply', mulVecLin_mul]
     exact (LinearMap.IsIdempotentElem.comp_eq_right_iff hT _).2 hrange.le
   have hTS' : T * S = T := by
     have h := congrArg Matrix.conjTranspose hST

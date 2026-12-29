@@ -174,10 +174,11 @@ theorem basisInclusion_mul_basisInclusion {κ ι μ : Type*} [Fintype ι]
   rfl
 
 /-- Relabelling along an equivalence `σ` is conjugation by `J_σ`. -/
-theorem reindexAlgEquiv_eq_basisInclusion_mul {κ ι : Type*} [Fintype κ] [DecidableEq κ]
+theorem reindexAlgEquiv_eq_basisInclusion_mul {κ ι : Type*} [Fintype κ]
     [Fintype ι] [DecidableEq ι] (σ : κ ≃ ι) (ρ : Matrix κ κ ℂ) :
     reindexAlgEquiv ℂ ℂ σ ρ =
       basisInclusion σ.toEmbedding * ρ * (basisInclusion σ.toEmbedding)ᴴ := by
+  classical
   rw [basisInclusion_equiv_mul_mul_conjTranspose, coe_reindexAlgEquiv, reindex_apply]
 
 /-- If $YZ=1$, then the dressed Gram equation
@@ -633,7 +634,7 @@ theorem exists_unitary_trace_mul_eq_zero {A : Matrix n n ℂ} (hA : A.IsHermitia
   let σ : Equiv.Perm n := (e.trans (finRotate (Fintype.card n))).trans e.symm
   have hσ (i : n) : σ i ≠ i := by
     have h := Equiv.Perm.mem_supportFinset_iff.mp (show e i ∈ (finRotate
-        (Fintype.card n)).support by
+        (Fintype.card n)).supportFinset by
       rw [supportFinset_finRotate_of_le hn]
       exact Finset.mem_univ _)
     simpa only [σ, Equiv.trans_apply, ne_eq, Equiv.symm_apply_eq] using h

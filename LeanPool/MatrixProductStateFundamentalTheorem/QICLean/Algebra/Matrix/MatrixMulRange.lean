@@ -117,12 +117,12 @@ noncomputable def colRangeSubmoduleEquiv (P : Matrix (Fin D) (Fin D) ℂ) :
     funext j
     apply Subtype.ext
     ext i
-    simp [Matrix.col_apply]
+    rfl
   map_smul' a M := by
     funext j
     apply Subtype.ext
     ext i
-    simp [Matrix.col_apply]
+    rfl
 
 /-- The range of left multiplication is the submodule determined by the column range. -/
 theorem range_mulLeft_eq_pi (P : Matrix (Fin D) (Fin D) ℂ) :
@@ -148,9 +148,10 @@ theorem finrank_range_mulLeft
     _ = Module.finrank ℂ (Fin D → LinearMap.range (Matrix.toLin' P)) := by
           simpa using (LinearEquiv.finrank_eq (colRangeSubmoduleEquiv (D := D) P))
     _ = D * Module.finrank ℂ (LinearMap.range (Matrix.toLin' P)) := by
-          simp [Module.finrank_pi_fintype, Fintype.card_fin]
+          rw [Module.finrank_pi_fintype, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+            smul_eq_mul]
     _ = D * Matrix.rank P := by
-          rw [Matrix.rank, Matrix.toLin'_apply']
+          rw [Matrix.toLin'_apply', Matrix.finrank_range_mulVecLin]
 
 /-- A rank-one matrix belongs to the range of two-sided multiplication when its defining
 vectors belong to the corresponding one-sided ranges. -/
