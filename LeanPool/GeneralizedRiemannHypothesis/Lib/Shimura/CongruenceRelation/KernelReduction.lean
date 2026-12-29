@@ -48,10 +48,13 @@ lemma cartier K [Field.{0} K] [IsAlgClosed K] [CharZero K] [Algebra V K] [Faithf
   obtain ⟨⟨n, y, e⟩, H, G⟩ := (IsArtinianRing.of_finite K _).exists_pow_succ_smul_dvd g 1,
     map (fstHom ..) ≫= hz.trans (sub_add ..), specOver.map (μ.restrictScalars V) ≫= hz
   simp [t, μ, sub_eq_zero_of_eq, cancel_mono, map_bijective.1.eq_iff, AlgHom.ext_iff, *] at H G e
-  simpa +zetaDelta [(by aesop : v = μ.comp ρ)] using (n.rec (by simp)
+  have tangent (x : S) : (v (1 ⊗ₜ x)).snd = c (ρ (1 ⊗ₜ x)).snd := by
+    simpa using congrArg TrivSqZeroExt.snd (G x).symm
+  have factor : v = μ.comp ρ := by ext x <;> simp [μ, l, H, tangent]
+  have retraction : (fstHom K (K ⊗[V] S) (K ⊗[V] S)).comp ρ = 1 := by ext x; simp [H]
+  simpa +zetaDelta [factor] using (n.rec (by simp)
     fun n h s e ↦ by simpa [-nsmul_eq_mul] using h (n.succ •
-    s * s * (ρ g).snd) (by grind [by simpa [by simpa using AlgHom.congr_fun (by aesop
-    : (fstHom ..).comp ρ = 1)] using congr((ρ $e).snd)]) : ∀ s, s * g ^ n = 0 → c (s * (ρ g).snd) =
+    s * s * (ρ g).snd) (by grind [by simpa [by simpa using AlgHom.congr_fun retraction] using congr((ρ $e).snd)]) : ∀ s, s * g ^ n = 0 → c (s * (ρ g).snd) =
     0) (1 - g * y) (by grind)).choose_spec.elim (absurd <| j <| · ⟨_, z, rfl⟩)
 
 /-- Let V be a valuation ring with fraction field ℂ, ψ: A → B a finite flat homomorphism over V,

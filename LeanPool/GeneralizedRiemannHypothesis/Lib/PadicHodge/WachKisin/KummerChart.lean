@@ -45,7 +45,7 @@ lemma Lift.Chart.IsChartOf.dvd_extendToBPlus (hc : c.IsChartOf 𝒥.toGp) {ι} [
     obtain ⟨⟨t, k, _⟩, _, g, E⟩ := c.mem_of_fixed_thetaPhiInvS (K := T.map thetaBPlus) fun g h ↦
       (h 0 _ ⟨·, rfl⟩ ⟨_, ainfToBPlus_mem_bicommutant _, thetaBPlus_ainf _⟩) |> fun H ↦ ha l ⟨g,
       hc g ⟨by simpa [FixesLambda, smul_witt_eq_iff, thetaPhiInv, ← coe_wittToQpBar]
-      using (H ⟨_, c.S.2 ·⟩), Subtype.ext (H c.z)⟩⟩, isSeparable ℚ_[p] (a l)
+      using (H ⟨_, c.S.algebraMap_mem' ·⟩), Subtype.ext (H c.z)⟩⟩, isSeparable ℚ_[p] (a l)
     let F := X - g * minpoly _ (a l)
     apply_fun aeval (a l : BdRPlus) at E
     grw [m.lt_two_pow_self]
@@ -102,7 +102,7 @@ lemma Bcris.exists_witt_ratio {a b : Bcris} (h₀ : b ≠ 0) (h : ∀ᶠ g : Gp 
   g • b * a) : ∃ f n, ∃ w : WittFq f, p ^ n * a = (w : Ainf) * b :=
   have ⟨U, h⟩ := NonarchimedeanGroup.is_nonarchimedean _ h
   ⟨_, exists_witt_coeff_of_isChartOf (exists_kummer_chart _ (𝒥 :=
-    ⟨_, ⟨U.toSubgroup.range_subtype ▸ U.isOpen'⟩⟩)).choose.chart_isChartOf h₀ (h ·.2)⟩
+    ⟨_, ⟨U.toSubgroup.range_subtype ▸ U.isOpen'⟩⟩)).choose.chart_isChartOf h₀ (h ·.property)⟩
 
 end
 

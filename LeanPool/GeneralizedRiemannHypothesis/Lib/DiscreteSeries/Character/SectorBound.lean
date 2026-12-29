@@ -81,7 +81,15 @@ lemma abs_det_lowerLiePart (h : IsBorelMatrix o b) (p : ∀ i, 0 < b i i) ε' :
       LinearEquiv.trans_apply, coe_ofLinearEquiv_symm, Matrix.symm_of, coe_rowEquiv, row_of,
       Module.Basis.repr_reindex, Finsupp.equivMapDomain_apply, Pi.basis_repr, Pi.basisFun_repr]
     split_ifs <;>
-    (try lia) <;> (repeat rw [z]) <;> simp [skewOfReal, ← e, ite_apply] <;> first
+    (try lia) <;> (repeat rw [z]) <;> simp only [
+      ← e, coe_algebraMap, skewOfReal, coe_mk, AddHom.coe_mk, of_apply, Pi.single_apply,
+      ite_apply, Pi.zero_apply, diagonal_mul, div_ofReal_re, mul_re, ofReal_re, intCast_re,
+      sub_re, add_re, one_re, I_re, add_zero, mul_ite, mul_one, mul_zero, add_im, one_im,
+      I_im, zero_add, ofReal_im, sub_zero, sub_im, zero_sub, intCast_im, div_ofReal_im,
+      mul_im, zero_mul, zero_re, sub_self, zero_im, mul_eq_zero, Int.cast_eq_zero,
+      Units.ne_zero, div_eq_zero_iff, sub_eq_zero, ofReal_eq_zero, false_or, Nat.ofNat_nonneg,
+      Real.sqrt_eq_zero, OfNat.ofNat_ne_zero, or_false, mul_neg, inv_re, re_ofNat,
+      normSq_ofNat, div_self_mul_self', inv_im, im_ofNat, neg_zero, zero_div, div_one] <;> first
       | exact absurd (ho (by omega)) ‹¬p.1 = p.2›
       | (intro k l far
          have direct : ¬(k = q.1 ∧ l = q.2) := by
@@ -97,7 +105,27 @@ lemma abs_det_lowerLiePart (h : IsBorelMatrix o b) (p : ∀ i, 0 < b i i) ε' :
            | exact absurd ⟨‹k = q.1›, ‹l = q.2›⟩ direct
            | exact absurd ⟨‹l = q.1›, ‹k = q.2›⟩ reverse
            | simp)
-      | grind [ofReal_zero, H.imp_right List.head_le_of_lt, abs_unit_intCast (α := ℝ) (ε p.1)]
+      | (have root : (√(2 : ℝ))⁻¹ ^ 2 = 2⁻¹ := by rw [inv_pow, Real.sq_sqrt zero_le_two]
+         have unit : ((ε p.1 : ℤ) : ℝ) ^ 2 = 1 := by
+           rcases Int.units_eq_one_or (ε p.1) with s | s <;> simp [s]
+         have pair : p = q ↔ p.1 = q.1 ∧ p.2 = q.2 := Prod.ext_iff
+         split_ifs <;> first
+           | exact absurd (pair.2 ⟨‹p.1 = q.1›, ‹p.2 = q.2›⟩) ‹¬p = q›
+           | exact absurd (pair.2 ⟨‹p.1 = p.2›.trans ‹p.2 = q.1›,
+               ‹p.2 = p.1›.trans ‹p.1 = q.2›⟩) ‹¬p = q›
+           | exact absurd (pair.1 ‹p = q›).1 ‹¬p.1 = q.1›
+           | exact absurd (pair.1 ‹p = q›).2 ‹¬p.2 = q.2›
+           | exact absurd (‹p.1 = q.1›.trans ‹p.2 = q.1›.symm) ‹¬p.1 = p.2›
+           | exact absurd (‹p.2 = p.1›.trans ‹p.1 = q.1›) ‹¬p.2 = q.1›
+           | exact absurd (‹p.1 = p.2›.trans ‹p.2 = q.2›) ‹¬p.1 = q.2›
+           | ring1
+           | (simp only [x]
+              linear_combination 2 * (ε p.1 : ℝ) * d p.1 * ε' p.1 / d p.2 * root)
+           | (simp only [x]
+              linear_combination 2 * (ε p.1 : ℝ) ^ 2 * d p.2 * ε' p.2 * ε p.2 / d p.1 * root +
+                d p.2 * ε' p.2 * ε p.2 / d p.1 * unit)
+           | (simp only [x, ← ‹p.1 = p.2›]
+              linear_combination d p.1 * ε' p.1 * ε p.1 / d p.1 / 2 * unit))
   rw [det_of_isUpperTriangular fun _ ↦ by grind]
   simp only [Std.le_refl, E, ↓reduceIte, Fintype.prod_prod_type, norm_prod, apply_ite norm,
     norm_div, norm_mul, Real.norm_eq_abs, abs_unit_intCast, mul_one, one_mul, diagChar, ← e,
