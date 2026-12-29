@@ -419,10 +419,13 @@ private lemma l2EquivVolumeOnRhoSupportImage'_coeFn_ae_eq (i : dR.d.ι) (F : Typ
     RiemannianFiniteChartData.volume_chartMeasure_constant_ne_top (dR := dR) (I := I) (E := E) i
   have hp : (2 : ℝ≥0∞) ≠ ∞ := by simp
   -- Unfold and apply the general `changeMeasureEquiv` coherence lemma.
-  simpa [l2EquivVolumeOnRhoSupportImage', μM, μchart, K, cVolChart, cChartVol] using
-    (MeasureTheory.Lp.changeMeasureEquiv_coeFn_ae_eq
-      (μ := μchart.restrict K) (ν := (volume : Measure E).restrict K) (E := F) (p := (2 : ℝ≥0∞))
-      (c₁ := cVolChart) (c₂ := cChartVol) hcVolChart hcChartVol hvol_le hμ_le hp f)
+  change ((MeasureTheory.Lp.changeMeasureEquiv
+      (μ := μchart.restrict K) (ν := (volume : Measure E).restrict K)
+      (E := F) (p := (2 : ℝ≥0∞)) hcVolChart hcChartVol hvol_le hμ_le hp) f :
+      E → F) =ᵐ[(volume : Measure E).restrict K] f
+  exact MeasureTheory.Lp.changeMeasureEquiv_coeFn_ae_eq
+    (μ := μchart.restrict K) (ν := (volume : Measure E).restrict K) (E := F) (p := (2 : ℝ≥0∞))
+    (c₁ := cVolChart) (c₂ := cChartVol) hcVolChart hcChartVol hvol_le hμ_le hp f
 
 omit [T2Space M] [I.Boundaryless] in
 private lemma l2ChartToVolumeOnRhoSupportImage_eq_of_support_subset (i : dR.d.ι)
@@ -473,15 +476,15 @@ private lemma l2ChartToVolumeOnRhoSupportImage_toL2_of_tsupport_subset (i : dR.d
       RellichKondrachov.Geometry.Manifold.Riemannian.riemannianVolumeMeasure (I := I) (M := M)
     let μchart := FiniteChartData.chartMeasure (d := dR.d) (I := I) μM i
     let K : Set E := FiniteChartData.rhoSupportImage (d := dR.d) (I := I) i
-    tsupport g.1 ⊆ K →
+    tsupport g.val ⊆ K →
       l2ChartToVolumeOnRhoSupportImage (dR := dR) (I := I) (i := i) (F := ℝ)
           (toL2 (μ := μchart) (E := E) g) =
         toL2 (μ := (volume : Measure E)) (E := E) g := by
   intro μM μchart K htsupp
-  exact l2ChartToVolumeOnRhoSupportImage_eq_of_support_subset (dR := dR) (I := I) i g.1
-    _ _ (memLp_of_mem_C1c (μ := μchart) g.2).coeFn_toLp
-    (memLp_of_mem_C1c (μ := (volume : Measure E)) g.2).coeFn_toLp
-    (support_subset_of_tsupport_subset g.1 htsupp)
+  exact l2ChartToVolumeOnRhoSupportImage_eq_of_support_subset (dR := dR) (I := I) i g.val
+    _ _ (memLp_of_mem_C1c (μ := μchart) g.property).coeFn_toLp
+    (memLp_of_mem_C1c (μ := (volume : Measure E)) g.property).coeFn_toLp
+    (support_subset_of_tsupport_subset g.val htsupp)
 
 omit [T2Space M] [I.Boundaryless] in
 private lemma l2ChartToVolumeOnRhoSupportImage_toL2Grad_of_tsupport_subset (i : dR.d.ι)
@@ -490,15 +493,15 @@ private lemma l2ChartToVolumeOnRhoSupportImage_toL2Grad_of_tsupport_subset (i : 
       RellichKondrachov.Geometry.Manifold.Riemannian.riemannianVolumeMeasure (I := I) (M := M)
     let μchart := FiniteChartData.chartMeasure (d := dR.d) (I := I) μM i
     let K : Set E := FiniteChartData.rhoSupportImage (d := dR.d) (I := I) i
-    tsupport g.1 ⊆ K →
+    tsupport g.val ⊆ K →
       l2ChartToVolumeOnRhoSupportImage (dR := dR) (I := I) (i := i) (F := E)
           (toL2Grad (μ := μchart) (E := E) g) =
         toL2Grad (μ := (volume : Measure E)) (E := E) g := by
   intro μM μchart K htsupp
   exact l2ChartToVolumeOnRhoSupportImage_eq_of_support_subset (dR := dR) (I := I) i
-    (grad (E := E) g.1) _ _ (memLp_grad_of_mem_C1c (μ := μchart) g.2).coeFn_toLp
-    (memLp_grad_of_mem_C1c (μ := (volume : Measure E)) g.2).coeFn_toLp
-    (support_subset_of_tsupport_subset _ ((tsupport_grad_subset (f := g.1)).trans htsupp))
+    (grad (E := E) g.val) _ _ (memLp_grad_of_mem_C1c (μ := μchart) g.property).coeFn_toLp
+    (memLp_grad_of_mem_C1c (μ := (volume : Measure E)) g.property).coeFn_toLp
+    (support_subset_of_tsupport_subset _ ((tsupport_grad_subset (f := g.val)).trans htsupp))
 
 omit [T2Space M] in
 private lemma chartTargetToVolumeTarget_h1GraphChart (i : dR.d.ι)
@@ -508,19 +511,19 @@ private lemma chartTargetToVolumeTarget_h1GraphChart (i : dR.d.ι)
     chartTargetToVolumeTarget (dR := dR) (I := I) (i := i)
         (FiniteChartData.h1GraphChart (d := dR.d) (I := I) (μ := μM) i f) =
       (graph (μ := (volume : Measure E)) (E := E))
-        ⟨FiniteChartData.localize (d := dR.d) (I := I) f.1 i,
-          FiniteChartData.localize_mem_C1c (d := dR.d) (I := I) (f := f.1) f.2 i⟩ := by
+        ⟨FiniteChartData.localize (d := dR.d) (I := I) f.val i,
+          FiniteChartData.localize_mem_C1c (d := dR.d) (I := I) (f := f.val) f.property i⟩ := by
   classical
   intro μM
   let μchart := FiniteChartData.chartMeasure (d := dR.d) (I := I) μM i
   let K : Set E := FiniteChartData.rhoSupportImage (d := dR.d) (I := I) i
   let g :
       ↥(C1c (E := E)) :=
-    ⟨FiniteChartData.localize (d := dR.d) (I := I) f.1 i,
-      FiniteChartData.localize_mem_C1c (d := dR.d) (I := I) (f := f.1) f.2 i⟩
-  have htsupp : tsupport g.1 ⊆ K := by
+    ⟨FiniteChartData.localize (d := dR.d) (I := I) f.val i,
+      FiniteChartData.localize_mem_C1c (d := dR.d) (I := I) (f := f.val) f.property i⟩
+  have htsupp : tsupport g.val ⊆ K := by
     simpa [g, K] using
-      (FiniteChartData.tsupport_localize_subset_rhoSupportImage (d := dR.d) (I := I) (f := f.1) i)
+      (FiniteChartData.tsupport_localize_subset_rhoSupportImage (d := dR.d) (I := I) (f := f.val) i)
   -- Compare componentwise, keeping goals in `L²` (avoid `ext` on `Lp`, which produces AE goals).
   refine Prod.ext ?_ ?_
   · -- Scalar component.
@@ -530,26 +533,26 @@ private lemma chartTargetToVolumeTarget_h1GraphChart (i : dR.d.ι)
       simpa [μchart, μM, K, g] using
         (FiniteChartData.h1GraphChart_fst (d := dR.d) (I := I) (μ := μM) i f)
     -- Reduce to the `L²` transport lemma.
-    simpa [chartTargetToVolumeTarget, g,
-      graph,
-      toL2Linear,
-      toL2GradLinear,
-      hfst] using
-      (l2ChartToVolumeOnRhoSupportImage_toL2_of_tsupport_subset (dR := dR) (I := I) (i := i) g
-        htsupp)
+    change
+      l2ChartToVolumeOnRhoSupportImage (dR := dR) (I := I) (i := i) (F := ℝ)
+          ((FiniteChartData.h1GraphChart (d := dR.d) (I := I) (μ := μM) i f).1) =
+        toL2 (μ := (volume : Measure E)) (E := E) g
+    rw [hfst]
+    exact l2ChartToVolumeOnRhoSupportImage_toL2_of_tsupport_subset
+      (dR := dR) (I := I) (i := i) g htsupp
   · -- Gradient component.
     have hsnd :
         ((FiniteChartData.h1GraphChart (d := dR.d) (I := I) (μ := μM) i f).2) =
           toL2Grad (μ := μchart) (E := E) g := by
       simpa [μchart, μM, K, g] using
         (FiniteChartData.h1GraphChart_snd (d := dR.d) (I := I) (μ := μM) i f)
-    simpa [chartTargetToVolumeTarget, g,
-      graph,
-      toL2Linear,
-      toL2GradLinear,
-      hsnd] using
-      (l2ChartToVolumeOnRhoSupportImage_toL2Grad_of_tsupport_subset (dR := dR) (I := I) (i := i) g
-        htsupp)
+    change
+      l2ChartToVolumeOnRhoSupportImage (dR := dR) (I := I) (i := i) (F := E)
+          ((FiniteChartData.h1GraphChart (d := dR.d) (I := I) (μ := μM) i f).2) =
+        toL2Grad (μ := (volume : Measure E)) (E := E) g
+    rw [hsnd]
+    exact l2ChartToVolumeOnRhoSupportImage_toL2Grad_of_tsupport_subset
+      (dR := dR) (I := I) (i := i) g htsupp
 
 /-!
 ### Closure argument: chartwise volume image lies in Euclidean `H¹(volume)` and `h1On`
@@ -569,8 +572,8 @@ private lemma projToVolumeTarget_h1Graph (i : dR.d.ι)
     projToVolumeTarget (dR := dR) (I := I) (i := i)
         (FiniteChartData.h1Graph (d := dR.d) (I := I) (μ := μM) f) =
       (graph (μ := (volume : Measure E)) (E := E))
-        ⟨FiniteChartData.localize (d := dR.d) (I := I) f.1 i,
-          FiniteChartData.localize_mem_C1c (d := dR.d) (I := I) (f := f.1) f.2 i⟩ := by
+        ⟨FiniteChartData.localize (d := dR.d) (I := I) f.val i,
+          FiniteChartData.localize_mem_C1c (d := dR.d) (I := I) (f := f.val) f.property i⟩ := by
   classical
   intro μM
   let μchart := FiniteChartData.chartMeasure (d := dR.d) (I := I) μM i
@@ -603,13 +606,13 @@ private lemma projToVolumeTarget_mem_euclidean_h1 (i : dR.d.ι)
       RellichKondrachov.Geometry.Manifold.Riemannian.riemannianVolumeMeasure (I := I) (M := M)
     let _μchart := FiniteChartData.chartMeasure (d := dR.d) (I := I) μM i
     let _K : Set E := FiniteChartData.rhoSupportImage (d := dR.d) (I := I) i
-    projToVolumeTarget (dR := dR) (I := I) (i := i) (x.1 : FiniteChartData.h1Target (d := dR.d) (I
+    projToVolumeTarget (dR := dR) (I := I) (i := i) (x.val : FiniteChartData.h1Target (d := dR.d) (I
       := I) μM) ∈
       (h1 (μ := (volume : Measure E)) (E := E) : Set _) := by
   intro μM μchart K
   let T := projToVolumeTarget (dR := dR) (I := I) i
   have hClosed := (isClosed_h1 (μ := (volume : Measure E)) (E := E)).preimage T.continuous
-  refine closure_minimal ?_ hClosed x.2
+  refine closure_minimal ?_ hClosed x.property
   rintro _ ⟨f, rfl⟩
   apply Submodule.le_topologicalClosure
   exact ⟨_, (projToVolumeTarget_h1Graph (dR := dR) (I := I) i f).symm⟩
@@ -709,7 +712,7 @@ private noncomputable def h1ToChartVolH1On (i : dR.d.ι) :
   have :
       ((h1ToL2
               (μ := (volume : Measure E)) (E := E)).toLinearMap (T x)) =
-        (projToVolumeTarget (dR := dR) (I := I) (i := i) (x.1 : FiniteChartData.h1Target (d :=
+        (projToVolumeTarget (dR := dR) (I := I) (i := i) (x.val : FiniteChartData.h1Target (d :=
           dR.d) (I := I) μM)).1 := by
     -- `T` is the codomain-restricted version of `projToVolumeTarget ∘ subtypeL`, and `h1ToL2` is
     -- `fst`.
@@ -717,7 +720,7 @@ private noncomputable def h1ToChartVolH1On (i : dR.d.ι) :
   -- Rewrite and apply the range lemma.
   simpa [this, K] using
     (projToVolumeTarget_fst_mem_extendByZero_range (dR := dR) (I := I) (i := i)
-      (y := (x.1 : FiniteChartData.h1Target (d := dR.d) (I := I) μM)))
+      (y := (x.val : FiniteChartData.h1Target (d := dR.d) (I := I) μM)))
 
 omit [T2Space M] in
  private lemma eL2RangeChartVol_h1ToChartL2Range_coe (i : dR.d.ι)
@@ -730,7 +733,8 @@ omit [T2Space M] in
       RellichKondrachov.Geometry.Manifold.Riemannian.riemannianVolumeMeasure (I := I) (M := M)
     ↑((eL2RangeChartVol (dR := dR) (I := I) (i := i) (F := ℝ))
         ((h1ToChartL2Range (dR := dR) (I := I) (i := i)) x)) =
-      ((projToVolumeTarget (dR := dR) (I := I) (i := i) (x.1 : FiniteChartData.h1Target (d := dR.d)
+      ((projToVolumeTarget (dR := dR) (I := I) (i := i) (x.val : FiniteChartData.h1Target (d :=
+          dR.d)
         (I := I) μM))).1 := by
   classical
   intro μM
