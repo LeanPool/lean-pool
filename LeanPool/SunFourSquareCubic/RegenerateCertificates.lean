@@ -39,7 +39,7 @@ masks with the same encoding. It also checks that every ordered cut alias names 
 
 The six four-prime families use the JavaScript inputs generated above. Each of their 34
 pruning layers is restored from its upstream family declaration. The converter rebuilds the
-layer import facades from the layer counts.
+layer import facades from the layer counts and preserves the split row checks for families 6 and 8.
 
 For the other families, the converter uses the checked-in upstream Lean sources. Panel
 subtrees follow their addresses in the original four-child subdivision. The converter emits
@@ -390,6 +390,11 @@ private def regenerateModule (source : System.FilePath) (templates output : Syst
   let bindings ← upstreamBindings (← IO.FS.readFile source)
   let parts ← if name.startsWith "A273568QuadLayers" then
       layerModules name templates bindings
+    else if name == "A273568QuadDone6" || name == "A273568QuadDone8" then
+      let groups := Array.range 4
+      let initial := groups.map fun group => templates / s!"{name}Initial{group}.lean"
+      let final := groups.map fun group => templates / s!"{name}Final{group}.lean"
+      pure (initial ++ final ++ #[templates / s!"{name}Kept.lean", templates / file])
     else pure #[templates / file]
   let (converted, masks) ← convert name parts bindings
   let mut count := 0
@@ -1011,8 +1016,8 @@ public def regenerate (upstream output : System.FilePath) : IO Unit := do
     let (written, bindings) ← regenerateModule entry.path templates output
     outputCount := outputCount + written
     bindingCount := bindingCount + bindings
-  require (outputCount == 1632 && bindingCount == 67354) "Incomplete certificate regeneration"
-  IO.println s!"Regenerated {outputCount} data modules and six layer indexes"
+  require (outputCount == 1650 && bindingCount == 67354) "Incomplete certificate regeneration"
+  IO.println s!"Regenerated {outputCount} four-prime modules and six layer indexes"
   IO.println s!"Replayed {bindingCount} upstream data declarations with no source drift"
   let remaining ← remainingFiles upstream templates output
   require (remaining == 2127)
