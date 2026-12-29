@@ -343,49 +343,117 @@ def test_measure_unit_reads_the_newest_pull_request_first(
     assert asked == [20, 12]
 
 
-def test_pull_request_logs_reads_runs_in_the_open_window_newest_first(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    """Runs come from the head branch while the pull request was open."""
+PULL = {
+    "number": 5,
+    "created_at": "2026-12-01T00:00:00Z",
+    "merged_at": "2026-12-02T00:00:00Z",
+    "updated_at": "2026-12-09T00:00:00Z",
+    "head": {"ref": "author/sample", "repo": {"full_name": "author/lean-pool"}},
+}
+
+
+def listed_run(identifier: int, number: int, **changes: object) -> dict:
+    """Return one run as `pull_request_logs` asks GitHub for it."""
+    run = {
+        "id": identifier,
+        "run_number": number,
+        "repository": "author/lean-pool",
+        "pulls": [],
+    }
+    return {**run, **changes}
+
+
+def test_a_rerun_of_an_old_revision_does_not_pass_for_the_newest_run() -> None:
+    """Runs go by run number: a retry restarts an old run with old sources."""
+    runs = [listed_run(30, 7), listed_run(10, 5), listed_run(20, 6)]
+    assert MEASURER["own_runs"](PULL, runs) == [30, 20, 10]
+
+
+def test_runs_of_another_fork_or_pull_request_are_not_read() -> None:
+    """A branch of the same name elsewhere can build the same project."""
+    runs = [
+        listed_run(1, 1),
+        listed_run(2, 2, repository="other/lean-pool"),
+        listed_run(3, 3, repository=None),
+        listed_run(4, 4, pulls=[5]),
+        listed_run(5, 5, pulls=[6]),
+        listed_run(6, 6, pulls=[6, 5]),
+    ]
+    assert MEASURER["own_runs"](PULL, runs) == [6, 4, 1]
+    # A deleted fork leaves nothing to match its runs by.
+    gone = {**PULL, "head": {"ref": "author/sample", "repo": None}}
+    assert MEASURER["own_runs"](gone, runs) == []
+
+
+def fake_github(runs: list[dict], failing_job: str | None = None):
+    """Return a stand-in for `gh` and the list of its calls."""
     calls: list[list[str]] = []
 
     def fake(arguments: list[str]) -> str:
         calls.append(arguments)
         target = arguments[1] if arguments[1].startswith("repos/") else arguments[2]
         if target.endswith("/pulls/5"):
-            return json.dumps(
-                {
-                    "created_at": "2026-12-01T00:00:00Z",
-                    "merged_at": "2026-12-02T00:00:00Z",
-                    "updated_at": "2026-12-09T00:00:00Z",
-                    "head": {"ref": "author/sample"},
-                }
-            )
+            return json.dumps(PULL)
         if target.endswith("/runs"):
-            return "13\n12\n11\n"
+            return json.dumps(runs)
         if "/runs/" in target:
-            return "101\n102\n"
+            run = target.split("/runs/")[1].split("/")[0]
+            return f"{run}1\n{run}2\n"
+        if failing_job is not None and f"/jobs/{failing_job}/" in target:
+            raise subprocess.CalledProcessError(
+                1, ["gh", *arguments], stderr="HTTP 502"
+            )
         return f"log of {target}"
 
+    return fake, calls
+
+
+def test_pull_request_logs_reads_its_own_runs_in_the_open_window(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Runs come from the head branch while the pull request was open."""
+    runs = [listed_run(11, 1), listed_run(13, 3), listed_run(12, 2)]
+    fake, calls = fake_github(runs)
     logs = MEASURER["pull_request_logs"]
     monkeypatch.setitem(logs.__globals__, "gh", fake)
     texts = list(logs(5, "Owner/name", maximum_runs=2))
-    assert (
-        texts
-        == [
-            [
-                "log of repos/Owner/name/actions/jobs/101/logs",
-                "log of repos/Owner/name/actions/jobs/102/logs",
-            ]
+    assert texts == [
+        [
+            f"log of repos/Owner/name/actions/jobs/{run}1/logs",
+            f"log of repos/Owner/name/actions/jobs/{run}2/logs",
         ]
-        * 2
+        for run in (13, 12)
+    ]
+    listing = next(
+        call for call in calls if call[-1].startswith("--jq=[.workflow_runs")
     )
-    listing = next(call for call in calls if call[-1].startswith("--jq=.workflow_runs"))
     assert "--raw-field=branch=author/sample" in listing
     assert "--raw-field=created=2026-12-01T00:00:00Z..2026-12-02T00:00:00Z" in listing
     assert "--raw-field=event=pull_request" in listing
-    assert "sort_by(.run_started_at) | reverse" in listing[-1]
+    for field in (
+        "run_number",
+        ".head_repository.full_name",
+        ".pull_requests[].number",
+    ):
+        assert field in listing[-1]
     assert not any("/runs/11/" in " ".join(call) for call in calls)
+    jobs = next(call for call in calls if "/runs/13/jobs" in " ".join(call))
+    assert 'startswith("Build")' in jobs[-1] and '!= "skipped"' in jobs[-1]
+
+
+def test_a_log_that_cannot_be_read_fails_the_lookup_instead_of_dating_it_back(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Without the newest log, an older run's timing would be saved as current."""
+    fake, _ = fake_github([listed_run(13, 3), listed_run(12, 2)], failing_job="131")
+    measure = MEASURER["measure_unit"]
+    logs = MEASURER["pull_request_logs"]
+    monkeypatch.setitem(logs.__globals__, "gh", fake)
+    monkeypatch.setitem(measure.__globals__, "unit_history", lambda *_: ([5], set()))
+    result = measure(tmp_path, "Sample", PROJECT, "Owner/name")
+    assert isinstance(result, str) and result.startswith("lookup failed")
+    assert MEASURER["filled"]({"Old": 1}, {"Sample": result}) == {"Old": 1}
+    assert "left out Sample: lookup failed" in capsys.readouterr().err
 
 
 def test_gh_reports_a_missing_resource_without_waiting(

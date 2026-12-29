@@ -240,18 +240,47 @@ def unit_history(root: Path, unit: str) -> tuple[list[int], set[str]]:
     return numbers, outside
 
 
+def own_runs(pull: dict, runs: list[dict]) -> list[int]:
+    """Choose the runs that built a pull request, newest revision first.
+
+    The listing is by branch name and dates, and another fork's branch of
+    the same name can build the same project: a run counts only if it came
+    from the pull request's own head repository and, where GitHub still
+    names the pull requests of a run, names this one. Runs are ordered by
+    run number, not by start: re-running an old run restarts it, and its
+    timings are still those of the old revision.
+
+    Args:
+        pull: The pull request, as the API returns it.
+        runs: Each run's ``id``, ``run_number``, ``repository`` (full name
+            of its head repository) and ``pulls`` (pull request numbers).
+    """
+    head = (pull["head"].get("repo") or {}).get("full_name")
+    chosen = [
+        run
+        for run in runs
+        if head is not None
+        and run["repository"] == head
+        and (not run["pulls"] or pull["number"] in run["pulls"])
+    ]
+    chosen.sort(key=lambda run: run["run_number"], reverse=True)
+    return [run["id"] for run in chosen]
+
+
 def pull_request_logs(
     number: int, repository: str, maximum_runs: int = MAXIMUM_RUNS
 ) -> Iterator[list[str]]:
-    """Yield the build-job logs of a pull request's Lean CI runs, newest first.
+    """Yield the build logs of a pull request's Lean CI runs, newest first.
 
-    Runs are taken by head branch between the pull request's opening and its
-    merge. Another pull request's run on a branch of the same name adds
-    nothing: only the unit's own `Built` lines are counted.
+    Runs are listed by head branch between the pull request's opening and
+    its merge, and `own_runs` keeps the pull request's own. Of each run's
+    latest attempt, the jobs whose build step ran are read. A log that
+    cannot be downloaded raises: without it the timings of an older run
+    would pass for the most recent ones.
     """
     pull = json.loads(gh(["api", f"repos/{repository}/pulls/{number}"]))
     window = f"{pull['created_at']}..{pull['merged_at'] or pull['updated_at']}"
-    runs = gh(
+    listed = gh(
         [
             "api",
             "--method=GET",
@@ -260,28 +289,27 @@ def pull_request_logs(
             f"--raw-field=branch={pull['head']['ref']}",
             f"--raw-field=created={window}",
             "--raw-field=per_page=100",
-            "--jq=.workflow_runs | sort_by(.run_started_at) | reverse | .[].id",
+            "--jq=[.workflow_runs[] | {id, run_number,"
+            " repository: .head_repository.full_name,"
+            " pulls: [.pull_requests[].number]}]",
         ]
-    ).split()
-    for run in runs[:maximum_runs]:
+    )
+    for run in own_runs(pull, json.loads(listed))[:maximum_runs]:
         jobs = gh(
             [
                 "api",
                 f"repos/{repository}/actions/runs/{run}/jobs?per_page=100",
                 "--jq",
-                '.jobs[] | select(.conclusion != "skipped")'
-                ' | select(.name | test("^(Build|Assemble)")) | .id',
+                # A job stopped before its build step compiled nothing and
+                # may have no log at all.
+                '.jobs[] | select([.steps[]? | select(.name | startswith("Build"))'
+                ' | select(.conclusion != null and .conclusion != "skipped")]'
+                " | length > 0) | .id",
             ]
         ).split()
-        yield [job_log(job, repository) for job in jobs]
-
-
-def job_log(job: str, repository: str) -> str:
-    """Download one job's log; an expired or unavailable log is empty."""
-    try:
-        return gh(["api", f"repos/{repository}/actions/jobs/{job}/logs"])
-    except subprocess.CalledProcessError:
-        return ""
+        yield [
+            gh(["api", f"repos/{repository}/actions/jobs/{job}/logs"]) for job in jobs
+        ]
 
 
 def covered_seconds(
