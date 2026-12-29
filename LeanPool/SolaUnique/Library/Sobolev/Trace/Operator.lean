@@ -764,7 +764,7 @@ noncomputable def dt1D {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (
 /-- A chosen representative continuous on `closure Ω`. -/
 noncomputable def dt1Rep {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ}
     (u : dt1D Ω s) : (Fin n → ℝ) → ℝ :=
-  Classical.choose u.2
+  Classical.choose u.property
 
 theorem DT1_rep_spec {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ}
     (u : dt1D Ω s) :
