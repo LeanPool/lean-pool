@@ -147,10 +147,14 @@ def test_contribution_requires_added_or_modified_lean(
             files, author="another_user", legacy=False, base_has_marker=True
         )
     else:
-        with pytest.raises(SystemExit, match="must add or modify a Lean file"):
+        with pytest.raises(
+            SystemExit, match="must add or modify a Lean file"
+        ) as rejection:
             queue_guard.check_changes(
                 files, author="another_user", legacy=False, base_has_marker=True
             )
+        # Proposals belong in the checklist, not in a new issue.
+        assert str(rejection.value).endswith("/issues/1209")
 
 
 @pytest.mark.parametrize(

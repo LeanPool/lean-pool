@@ -305,6 +305,9 @@ entry invalidate its declaration check without invalidating sibling projects.
 Adding, deleting or editing modules changes the validation coverage. Failed
 checks never publish receipts. A registry-only rebase can therefore reuse
 proof validation while still checking the registry and generated cards.
+When a rebase uses a prior project build artifact, the combined checkout still
+runs text style, declaration lint and compiled quality validation. Cached passes
+are reused only where the current modules and their imports match the receipts.
 
 Actions saves the small receipt cache after all gates pass. PR cache scope is
 `refs/pull/<n>/merge`, so a PR can reuse its previous validation across rebases,
