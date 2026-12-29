@@ -48,9 +48,12 @@ functional of v_α ⊗ f, v_α the Fock vector of the monomial z^α. -/
   (↑·!)) • (V.θ ∘L V.integrated (polyVector _ (monomial α 1))).toLinearMap
 
 @[simp] lemma Space.jet_jetSeries_eq_theta f P a : jet ℂ P (V.jetSeries a f) =
-  V.θ (V.integrated (polyVector _ (aeval (a • X ·) P)) f) :=
-  P.induction_on' (by simp [jetSeries_apply, jet_monomial, aeval_monomial, smul_pow, field,
-  C_mul', prod_smul, prod_pow_eq_pow_sum, degree_apply, MvPowerSeries.coeff_apply]) (by aesop)
+  V.θ (V.integrated (polyVector _ (aeval (a • X ·) P)) f) := by
+  refine P.induction_on' (fun u b ↦ ?_) (by aesop)
+  have nonzero : ∏ x ∈ u.support, ((u x)! : ℂ) ≠ 0 := by
+    simp [Finset.prod_ne_zero_iff, factorial_ne_zero]
+  simp [jetSeries_apply, jet_monomial, aeval_monomial, Finsupp.prod, smul_pow, field, C_mul',
+    prod_smul, prod_pow_eq_pow_sum, degree_apply, MvPowerSeries.coeff_apply]
 
 /-- The number ∑_τ ∑_{h<N} h·κ_τ(h) of boxes in columns of height below N, where κ_τ(h) counts
 the columns of height h at τ. -/
@@ -78,9 +81,13 @@ def G.blockEmb {E : Type*} [Field E] [NumberField E] [NumberField.IsCMField E] {
   (stdSpace E _).Γ := by simp [Space.mem_Γ_iff_range, blockEmb, reindex_equiv e]
 
 @[fun_prop] lemma G.isClosedEmbedding_blockEmb :
-    Topology.IsClosedEmbedding (blockEmb (E := E) hs) :=
-        ((reindex _ hs).toEquiv.right_inv.isClosedEmbedding
-    (continuous_reindex ..) (continuous_reindex e (hs ▸ by grind))).comp (by fun_prop)
+    Topology.IsClosedEmbedding (blockEmb (E := E) hs) := by
+  have signs : (s₁ ⊕ᵥ s₂) ∘ e.symm = s := hs ▸ by grind
+  have relabel : Topology.IsClosedEmbedding (reindex (E := E) e signs) :=
+    Function.LeftInverse.isClosedEmbedding (f := reindex e.symm hs) (fun g ↦
+      isClosedEmbedding_mat.injective (by simp))
+      (continuous_reindex ..) (continuous_reindex ..)
+  exact relabel.comp (by fun_prop)
 
 omit [Fintype n] [Fintype n₂] [Fintype n₁] [CMType E] in
 lemma realSigns_comp_split (hs : s ∘ e = s₁ ⊕ᵥ s₂) :

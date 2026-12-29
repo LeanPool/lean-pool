@@ -46,7 +46,7 @@ lemma QZ.expUnit_eq_one_iff {a} : expUnit a = 1 ↔ a = 1 := by
 variable [IsDivisibleBy W ℤ] {a : A} [NeZero n]
 
 lemma QZ.exists_extend f (u : A →+ W) (h : ker f ≤ u.ker) : ∃ v :
-    B →+ W, ∀ a, v (f a) = u a := 
+    B →+ W, ∀ a, v (f a) = u a :=
     have := AddGroup.isDivisibleBy_int_iff_isDivisibleBy_nat.1 ‹IsDivisibleBy W ℤ›
     ((Module.Baer.of_isDivisibleBy W).extension_property_addMonoidHom _ (kerLift_injective f)
     (QuotientAddGroup.lift _ u h)).imp fun _ e _ ↦ DFunLike.congr_fun e ⟦_⟧

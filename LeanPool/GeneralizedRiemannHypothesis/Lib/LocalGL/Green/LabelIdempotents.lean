@@ -55,8 +55,19 @@ lemma frobenius_conj_pow_injOn {ξ : K} {e l} a (h3 : 9 ∣ .card k - 1) (h :
       IsFixedPt, pow_iterate, pow_right_comm ξ (l ^ a), mul_pow, pow_eq_zero_iff',
       not_and, Decidable.not_not, mul_eq_right₀]
   exact ((dvd_prime_pow hl).1 ∘ (h.pow (b := s * (81 * s + 27) + 3) (by simpa)
-    (by rw [pow_mul, hy]; lia)).dvd_of_pow_eq_one _).mt (by rintro ⟨_ | _ | _, _, D⟩ <;>
-    grind [one_lt_pow, dvd_prime, prime_three.dvd_of_dvd_pow (.trans (by lia) D.dvd)])
+    (by rw [pow_mul, hy]; lia)).dvd_of_pow_eq_one _).mt (by
+      rintro ⟨n, _, D⟩
+      have positive : s ≠ 0 := by
+        rintro rfl
+        exact (_root_.one_lt_pow o (pow_ne_zero e three_ne_zero)).ne' (by simpa using hy)
+      have divides : 3 ∣ l ^ n := D ▸ ⟨s * (27 * s + 9) + 1, by ring⟩
+      obtain rfl : 3 = l := ((dvd_prime hl).1 (prime_three.dvd_of_dvd_pow divides)).resolve_left
+        (by decide)
+      have factor : s * (81 * s + 27) = 9 * (s * (9 * s + 3)) := by ring
+      rcases n with _ | _ | n
+      · rw [pow_zero] at D; lia
+      · exact positive (by simpa using D)
+      · rw [pow_succ, pow_succ] at D; lia)
 
 private lemma thetaChar_scale [Algebra k K] {T} {P : k[X]} {y z : K}
     (a : kˣ) (hp : Irreducible P) (hp₀ : P.coeff 0 ≠ 0) (hy : P.aeval y = 0)
@@ -204,7 +215,7 @@ private lemma reflectionOrthogonality {c : Polynomial k} {χ : MulChar k ℂ}
     e ≪≫ₗ .symm (prodEquiv k ≪≫ₗ ringLmapEquivSelf k k (k × ((n → k) ⧸ L)))
   have h_det (u : n → k) : (1 + vecMulVec u l).det = (1 + (E u).1).det := by
     simp [E, e, vecMulVec_eq Unit, det_one_add_mul_comm]
-  have h_cls (u : n → k) : simClassOf (.id + (vecMulVec u l).toLin') =
+  have h_cls (u : n → k) : simClassOf (.id + (vecMulVec u l).mulVecLin) =
       simClassOf (blockTriangularEnd 1 (1 + (E u).1) (E u).2) :=
     simClassOf_eq_of_equiv e (by simp [E, e, vecMulVec_mulVec, add_comm])
   -- `N` is parametrized by an invertible scalar block `g` and an arbitrary off-diagonal block `x`.
@@ -292,7 +303,7 @@ noncomputable def tupleIdem := piTensorElem (labelIdem n <| c ·)
 /-- For every tuple (c_w) of polynomials, the element ⊗_w e_{c_w} is a central idempotent of the
 group algebra of ∏_w GL_n(k_w). -/
 lemma isCentralProj_tupleIdem : IsCentralProj (tupleIdem n c) :=
-  .piTensorElem (⟨labelIdem_orthogonal.1 <| c ·, by aesop⟩)
+  .piTensorElem (⟨labelIdem_orthogonal.idem <| c ·, by aesop⟩)
 
 /-- The elements ⊗_w e_{c_w} of the group algebra of ∏_w GL_n(k_w), indexed by all tuples (c_w)
 of polynomials, are idempotents, and those of distinct tuples have product zero. -/

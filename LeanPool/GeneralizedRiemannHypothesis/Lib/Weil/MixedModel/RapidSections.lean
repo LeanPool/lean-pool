@@ -31,7 +31,7 @@ lemma MixedModel.exists_section {ι ι'} [Fintype ι] [Fintype ι'] {ε : ι →
     {p : Type} [Fintype p] (h : MixedModel ε' ε p) {τ : _ → ℂ} (hτ : ContDiff ℝ ∞ τ)
     (hc : HasCompactSupport τ) {u : _ → _} (hu : ContDiff ℝ ∞ fun x ↦ (u x).val.val) {ξ}
     (hξ : IsRapidDatum ξ) : ∃ Φ, IsRapidDatum Φ ∧ ∀ x, h.slice x Φ = τ x • realWeil (u x) ξ := by
-  set S := (u · |>.1.1)
+  set S := (u · |>.val.val)
   let k := ((-π * Complex.I) • h.K.toLpLin 2 ⊤).toContinuousLinearMap
   let d (x : EuclideanSpace ..) :=
     τ x * (star (principalMinor (S x) (ε · = -1)) * (star x ⬝ᵥ x).exp)
@@ -64,7 +64,7 @@ lemma MixedModel.exists_section {ι ι'} [Fintype ι] [Fintype ι'] {ε : ι →
         h.slice_vac, smul_smul, ← mulVec_mulVec, mul_assoc, Complex.exp_neg, mul_left_comm]
       rfl
     · simp only [map_smul, id_eq, _root_.smul_apply, LinearMap.coe_toContinuousLinearMap',
-        WithLp.ofLp_smul, ofLp_toLpLin, toLin'_apply', mulVecLin_apply, ← mulVec_smul,
+        WithLp.ofLp_smul, ofLp_toLpLin, ← mulVec_smul,
         Function.uncurry_apply_pair,
         (by simpa using h.slice_realHeisOp · 0 0 ·), realHeis, dotProduct, Pi.star_apply,
         RCLike.star_def, signMatrix_one, one_mulVec, ← sum_sub_distrib, Pi.smul_apply, smul_eq_mul,

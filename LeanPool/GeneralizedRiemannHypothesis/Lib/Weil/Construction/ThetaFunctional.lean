@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Analysis.LocallyConvex.Barrelled
 public import Mathlib.Topology.Algebra.ProperConstSMul
+public import Mathlib.Topology.Baire.CompleteMetrizable
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.Weil.Construction.FiniteMultiplier
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.Adelic.Unitary.SpaceBasic
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.Weil.MixedModel.AdelicSum

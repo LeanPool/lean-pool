@@ -130,10 +130,14 @@ lemma exists_smul_eq_or_star (hw : ↑p ∈ w.asIdeal) (h : ↑p ∈ w'.asIdeal)
   star (v • w) = w' := (IsInvariant.exists_smul_of_under_eq ℤ _ Gal(P.E s/ℚ) w'.asIdeal w
   (by ext (_ | _) <;> simp [*, -Nat.cast_add, @FinPlace.natCast_mem_iff_dvd _ _ _ p])).rec fun g _ ↦
   ⟨_, by
-  refine (Φ_eq_or ((Φ 1).comp g.toRingHom)).imp ?_ ?_ <;> intro e <;> ext <;>
+  have key v (y : 𝓞 (P.E s)) : Φ 1 (galOfPlaceInt v y).val = Φ v y.val := by
+    rw [coe_galOfPlaceInt, ← phi_mul, one_mul]
+  refine (Φ_eq_or ((Φ 1).comp g.toRingHom)).imp ?_ ?_ <;> intro e <;> ext x <;>
     simp only [mem_star_place, mem_smul] <;>
-  convert smul_mem_pointwise_smul_iff <;> ext <;> apply (Φ 1).injective <;>
-  simpa [← phi_mul] using! congr($e _)⟩
+  rw [‹w.asIdeal = _›, ← Ideal.smul_mem_pointwise_smul_iff (a := g) (S := w'.asIdeal) (x := x)] <;>
+  refine iff_of_eq (congrArg (· ∈ _) (RingOfIntegers.ext ((Φ 1).injective ?_)))
+  · exact (key _ x).trans congr($e x.val)
+  · exact ((key _ (star x)).trans (map_star_complex _ x.val)).trans congr($e x.val)⟩
 
 @[local simp] lemma not_dvd_N₁_mul_d_of_inert (hL : chiK P.d p = -1) : ¬p ∣ P.N₁ s * P.d := by
   grind [chiK_eq_one_of_dvd, Fact, chiK_cases, hp.out.dvd_mul, p.prime_dvd_prime_iff_eq]

@@ -225,7 +225,7 @@ lemma exchange_of_partners {E} [Field E] [CMType E] [WeilData E] {n m r p b} [Fi
       not_false_eq_true, mul_div_cancel_left₀, pairChar_apply, Subgroup.coe_mul,
       InvMemClass.coe_inv, SubmonoidClass.coe_pow, _root_.mul_apply,
       circleChar_inv_apply, _root_.pow_apply, Circle.coe_mul, Circle.coe_inv,
-      Circle.coe_pow, OneMemClass.coe_one, ContinuousMonoidHom.one_toFun, Circle.coe_one,
+      Circle.coe_pow, OneMemClass.coe_one, _root_.one_apply, Circle.coe_one,
       inv_one, mul_one, MonoidHom.coe_mk, OneHom.coe_mk, Int.cast_ofNat_Int, Pi.zero_apply,
       Int.reduceAdd, smul_apply, map_smul, Space.θ_apply, smul_eq_mul, _root_.mul_inv_rev,
       inv_inv, ← integral_const_mul, k]
@@ -287,7 +287,7 @@ private lemma equalRankThetaRatio_constant_of_nonzero {m p : Type} [Fintype m] [
     _ _⁻¹, mul_one, one_mul, MulEquiv.toMonoidHom_eq_coe, MonoidHom.coe_comp,
     MonoidHom.coe_ofClass, MulEquiv.coe_prodComm, Function.comp_apply, Prod.swap_prod_mk,
     integral_mul_const, fieldEq, Subtype.forall, thetaIntegral, pairTheta, localDatum,
-    OneMemClass.coe_one, ContinuousMonoidHom.one_toFun, Circle.coe_one, inv_one, @eq_one (G ..),
+    OneMemClass.coe_one, _root_.one_apply, Circle.coe_one, inv_one, @eq_one (G ..),
     name_vacElem_of_isEmpty, stdColDatum, IsIntMatrix, map_apply, IsEmpty.forall_iff,
     implies_true, ↓reduceIte, invOnUnits, ↓isIntegralUnit_iff_v_eq_one, Matrix.zero_mul,
     coe_det_isEmpty, Function.const_apply, Pi.one_apply, map_one, one_smul,
@@ -297,7 +297,7 @@ private lemma equalRankThetaRatio_constant_of_nonzero {m p : Type} [Fintype m] [
     Complex.norm_real, Real.norm_eq_abs, integral_const_mul] at T K this
   simp only [ne_eq, fieldEq, Nat.reduceAdd, Fintype.card_eq_zero, CharP.cast_eq_zero, zero_sub,
     thetaIntegral, pairTheta, localDatum, name_vacElem_of_isEmpty, map_smul, pairWeil_apply,
-    pairChar_apply, OneMemClass.coe_one, ContinuousMonoidHom.one_toFun, Circle.coe_one, inv_one,
+    pairChar_apply, OneMemClass.coe_one, _root_.one_apply, Circle.coe_one, inv_one,
     mul_one, θ_apply, smul_eq_mul, integral_const_mul, Prod.forall, SetLike.coe_mem, Prod.mk.eta,
     Circle.coe_ne_zero, not_false_eq_true, mul_inv_cancel_right₀, integral_const,
     Complex.real_smul, Complex.norm_mul, Complex.norm_real, Real.norm_eq_abs, T, K] at *

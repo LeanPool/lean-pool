@@ -171,7 +171,7 @@ lemma CMLattice.chowla_selberg {d} [PrimeSevenModEight d] (C : CMLattice d) : �
         area_eq_of_eq_scaledIdeal R, fst_mul, Units.val_mul, Units.coe_map, MonoidHom.coe_ofClass,
         Complex.norm_mul, snd_mul, Units.val_div_eq_div_val, map_mul, map_div₀, Rat.cast_mul,
         Rat.cast_div, pi_ne_zero, sum_sub_distrib, sum_const, Finset.card_univ, nsmul_eq_mul,
-        sum_add_distrib, classGroup_sq_bijective.sum_comp (Real.log <| 𝔞 · |>.1.absNorm),
+        sum_add_distrib, classGroup_sq_bijective.sum_comp (Real.log <| 𝔞 · |>.val.absNorm),
         sub_self, zero_add, ← sum_div, div_ofReal_re, sub_re, ofReal_re, mul_re, ofReal_im,
         mul_zero, sub_zero, Real.exp_ne_zero, Real.log_exp, *]
     on_goal 2 =>
@@ -183,7 +183,7 @@ lemma CMLattice.chowla_selberg {d} [PrimeSevenModEight d] (C : CMLattice d) : �
         (absNorm_nonneg _).lt_iff_ne', _root_.map_eq_zero, Real.sqrt_pos, cast_pos, ofNat_pos,
         pi_ne_zero, log_div, Real.log_mul, Real.log_pow, cast_ofNat, ← mul_sum, sum_sub_distrib,
         sum_const, Finset.card_univ, nsmul_eq_mul, sum_add_distrib,
-        classGroup_sq_bijective.sum_comp (Real.log <| 𝔞 · |>.1.absNorm), sub_self, zero_add, ←
+        classGroup_sq_bijective.sum_comp (Real.log <| 𝔞 · |>.val.absNorm), sub_self, zero_add, ←
         sum_div, div_ofReal_re, sub_re, ofReal_re, mul_re, ofReal_im, mul_zero, sub_zero,
         Set.mem_Ioi, *]
     on_goal 1 =>

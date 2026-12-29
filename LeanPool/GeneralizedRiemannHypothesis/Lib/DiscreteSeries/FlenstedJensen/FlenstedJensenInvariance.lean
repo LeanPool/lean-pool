@@ -132,7 +132,7 @@ lemma flenstedJensen_eq_of_accretive {g a b} (ha : a ∈ blockDiagAlg ε) (h1 :
     fderiv_eq_on_blockDiagAlg (G p) 0 (fun _ h ↦ funext (integral_mul_right_eq_self
     (μ := haarK ε) (P p ·) ⟨_, h ·⟩) ▸ deriv_const ..) (by simp; grind)]
   ext k
-  simp only [coe_sum, Finset.sum_apply]
+  simp only [FunLike.coe_sum, Finset.sum_apply]
   have y := mem_blockDiagAlg.1 (mul_mem (mul_mem (blockDiagAlg.inv_mem
     (mul_mem a.property (mem_maxCompactU.1 k.property))) m) (mem_maxCompactU.1 k.property));
     set Y := _ * X * _
@@ -148,7 +148,7 @@ lemma flenstedJensen_eq_of_accretive {g a b} (ha : a ∈ blockDiagAlg ε) (h1 :
       (ε := ε) I _ _ (by simp; grind) ⟨by simp; grind, det_ne_zero_of_left_inverse q⟩]
     simp [mul_add, sub_mul]; simp [← mul_assoc, ← mul_smul_comm]; ring))
   rw [sum_congr rfl (h4 ·.1 _), (by simp +zetaDelta [mul_assoc, *, ← matrix_eq_sum_single] : X =
-    c (∑ ⟨i, j⟩ : n × n, Y i j • single i j 1)), map_sum, map_sum, ContinuousMap.sum_apply,
+    c (∑ ⟨i, j⟩ : n × n, Y i j • single i j 1)), map_sum, map_sum, sum_apply,
     ← s.sum_compl_add_sum]
   simp +contextual only [compl_filter, ↓not_and_or, not_lt, map_smul, FunLike.coe_smul,
     Pi.smul_apply, smul_eq_mul, sum_filter, ite_or, ne_eq, not_false_eq_true, y, zero_mul,

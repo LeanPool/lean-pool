@@ -153,8 +153,12 @@ lemma IsRootChoice.classInner_eq_fibre_mean : (∀ s, π s = σ → ∃ x γ, π
 
 omit [Finite E] [Finite Γ] [Finite G] in
 lemma IsRootChoice.restrict_subgroup H {H₀} (c : comap j H = H₀) (m : ∀ γ ∈ H₀, r γ ∈ H) :
-  IsRootChoice (G := H₀) (π.comp H.subtype) σ (j.restrict c.ge) (⟨_, m _ ·.2⟩) := by constructor <;>
-  simp [Injective, ← c, ← SetLike.coe_eq_coe, MonoidHom.restrict] <;> grind [j.mem_range]
+  IsRootChoice (G := H₀) (π.comp H.subtype) σ (j.restrict c.ge) (⟨_, m _ ·.property⟩) where
+  injective _ _ h := Subtype.ext (R.injective congr($(h).val))
+  pow_eq γ := ⟨(R.pow_eq γ).left, Subtype.ext (R.pow_eq γ).right⟩
+  map_conj v γ := Subtype.ext (R.map_conj v γ)
+  mem_range_of_conj x γ δ h e := (R.mem_range_of_conj x γ δ h congr($(e).val)).elim fun y k ↦
+    ⟨⟨y, c.le (show j y ∈ H from k ▸ x.property)⟩, Subtype.ext k⟩
 
 lemma IsRootChoice.descendsOnCoset_comp (c : ∀ s x, π x = 1 → g (x * s * x⁻¹) = g s) :
   DescendsOnCoset π σ j g (g ∘ r) := fun s γ q e ↦
@@ -187,7 +191,10 @@ variable {k m n ι} [Field k] [Fintype m] [Fintype n] [LinearOrder ι] (b : n �
   (F : ι → Hall k)
 
 lemma simClassOf_submatrix (e : m ≃ n) (M : Matrix n n k) : simClassOf (M.submatrix e e).toLin' =
-  simClassOf M.toLin' := simClassOf_eq_of_equiv (.piCongrLeft' _ _ e)
+  simClassOf M.toLin' := simClassOf_eq_of_equiv (.piCongrLeft' _ _ e) (fun x ↦ by
+    ext i
+    simp [submatrix_mulVec_equiv, Function.comp_def]
+    rfl)
 
 lemma exists_eq_evalGL {Y : GL n k → ℂ} (c : IsClassFunction Y) : ∃ X, Y = Hall.evalGL X :=
   (factorsThrough_iff Y).1 fun _ _ h ↦ by
@@ -199,7 +206,7 @@ class function on GL_n(k), the inner product of ∏F_a with Y is the mean over b
 triangular g of conj(∏F_a(g_a))·Y(g), g_a the diagonal blocks. -/
 lemma classInner_evalGL_prod [Finite k] {s} (hs : ∀ i, b i ∈ s) Y : IsClassFunction Y →
   classInner (∏ a ∈ s, (F a).rankPart (Fintype.card {i // b i = a})).evalGL Y =
-  classInner (∏ a ∈ s, (F a).evalGL ∘ blockHom b a) (Y ·.1) := (by
+  classInner (∏ a ∈ s, (F a).evalGL ∘ blockHom b a) (Y ·.val) := (by
   rintro ⟨X, rfl⟩
   induction s using induction_on_max generalizing n X with
   | empty => simp_all [← isEmpty_iff, classInner, Hall.evalGL, simClassOf_eq_of_dim_zero]
@@ -308,7 +315,7 @@ lemma exists_descendsTo_of_gal_trivial
 /-- If one Z-combination Φ of characters of GL_m(k')⋊Gal(k'/k) descends (`DescendsTo`) to F over k
 and to F' over k', then the dimension m parts of F and F' form a lift over Z in all ranks. -/
 lemma Lift.rankPart_of_descendsTo {m} (l : HasCommonLift Z F F' (Fin m)) : Lift Z (rankPart m F)
-  (rankPart m F') := (eq_or_ne · m |>.rec (·.symm ▸ by simpa) (⟨0, by simp [·]⟩))
+  (rankPart m F') := (eq_or_ne · m |>.rec (·.symm ▸ by simpa using l) (⟨0, by simp [·]⟩))
 
 lemma Lift.lift_constOne : Lift Z (@constOne k _) (@constOne k' _) := fun _ ↦ by aesop
 
@@ -329,13 +336,14 @@ lemma Lift.mul [Finite k]
     (h : Lift Z F F') (h' : Lift Z G G') : Lift Z (F * G) (F' * G') := fun m ↦ by
   choose Φ v e f using fun i n (_ : Fintype n) ↦
     (i.rec h' h : Lift Z (cond i F G) (cond i F' G')).exists_descendsTo n
-  refine ⟨∑ a ≤ m, induceClassFn rightHom (Subgroup.subtype ⟨⟨⟨left ⁻¹' (parabolic (decide <| ·.1 <
+  refine ⟨∑ a ≤ m,
+      induceClassFn rightHom (Subgroup.subtype ⟨⟨⟨left ⁻¹' (parabolic (decide <| ·.val <
   a)).carrier, @fun x ↦ (·.mul <| ·.map x.right)⟩, by
   simp⟩, @fun x ↦ .map x.right⁻¹ ∘ (parabolic _).inv_mem'⟩)
   (∏ i, _ ∘ MonoidHom.mk' (fun ⟨s, h⟩ ↦ ⟨blockHom _ i ⟨_, h⟩, s.right⟩) fun x y ↦
   congrArg₂ _ ((blockHom
   ..).map_mul' ⟨_, _⟩ ⟨_, y.property.map x.val.right⟩) rfl), sum_mem fun a _ ↦
-    induceClassFn_mem_virtualChars (⟨⟨inr ·, (parabolic _).1.2⟩,
+    induceClassFn_mem_virtualChars (⟨⟨inr ·, (parabolic _).toSubmonoid.one_mem'⟩,
   rfl⟩) (prod_mem fun i _ ↦ comp_mem_virtualChars (v i _ _) _), ?_, ?_⟩ <;> intro σ s t γ p w <;>
   rw [Finset.sum_apply, funext fun a ↦ have ⟨_, R, B⟩ := exists_isRootChoice_GL s
     DescendsOnCoset.induce R (isClassFunction_of_mem_virtualChars (prod_mem fun i _ ↦
@@ -363,14 +371,14 @@ lemma Lift.rankPart_mulMu_mul_constOne [Finite k]
 seal Finset.univ Finset.sum Finset.prod in
 lemma exists_norm_char_semidirect {S} [Monoid S] α (ν : S →* ℂ) : ∃ ϑ, IsChar ϑ ∧
   (∀ s : Sˣ ⋊[α] Gal(k'/k), ϑ s
-  = ∏ τ, ν (α τ s.left)) ∧ ∀ σ, HasFixedField k σ → DescendsOnCoset rightHom σ inl ϑ (ν ·.1) :=
+  = ∏ τ, ν (α τ s.left)) ∧ ∀ σ, HasFixedField k σ → DescendsOnCoset rightHom σ inl ϑ (ν ·.val) :=
   ⟨_, isChar_monoidHom ⟨⟨_, by simp⟩, fun a b ↦ by
       simp [← Equiv.prod_comp (.mulRight a.right) (ν <| α ·
-  b.1)]⟩, fun _ ↦ rfl, fun σ s t _ e p ↦ .trans (by
+  b.left)]⟩, fun _ ↦ rfl, fun σ s t _ e p ↦ .trans (by
   simp [pow_injOn_Iio_orderOf, ← IsCyclic.image_range_orderOf fun τ ↦
     (IntermediateField.fixingSubgroup_fixedField _).le fun x ↦
     (s.ge (x.property ⟨σ, 1, rfl⟩)).rec (by bound)]; induction orderOf σ <;> cases e <;>
-  simp_all [pow_add, prod_range_succ, ↓← map_pow]) (congrArg (ν ·.1) p)⟩
+  simp_all [pow_add, prod_range_succ, ↓← map_pow]) (congrArg (ν ·.left) p)⟩
 
 open Module Algebra TensorProduct LinearMap FiniteField
 variable (k k' : Type*) {K L} {m : _} [Field k] [Field k'] [Algebra k k'] [Finite k] [Finite k']
@@ -382,8 +390,14 @@ lemma simClassOf_leftMulMatrix {m : ℕ} {A} [Ring A] [Algebra k A] [Finite A]
   (b : Basis (Fin m) k A) t : simClassOf (leftMulMatrix b t).toLin' = simClassOf (mulLeft k t) :=
   (simClassOf_eq_of_equiv b.equivFun (by simp [leftMulMatrix_mulVec_repr])).symm
 
-attribute [local simp] classInner simClassOf_leftMulMatrix Hall.evalGL leftMulMatrix_eq_repr_mul
-  DescendsOnCoset add_eq_zero_iff_neg_eq DescendsTo
+omit [Finite k] in
+private lemma simClassOf_mulVecLin_leftMulMatrix {m : ℕ} {A} [Ring A] [Algebra k A] [Finite A]
+    (b : Basis (Fin m) k A) t :
+    simClassOf (leftMulMatrix b t).mulVecLin = simClassOf (mulLeft k t) :=
+  simClassOf_leftMulMatrix k b t
+
+attribute [local simp] classInner simClassOf_mulVecLin_leftMulMatrix Hall.evalGL
+  leftMulMatrix_eq_repr_mul DescendsOnCoset add_eq_zero_iff_neg_eq DescendsTo
 
 seal Finset.univ Finset.sum Finset.prod in
 /-- Let [L:k] = m and φ : k'⊗L → K be a k'-algebra map. Some character Φ of GL_m(k')⋊Gal(k'/k)

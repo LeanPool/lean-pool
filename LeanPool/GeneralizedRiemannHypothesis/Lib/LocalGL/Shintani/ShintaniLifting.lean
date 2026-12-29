@@ -84,7 +84,7 @@ private lemma rankInner_labelChar_factorization (hP : Irreducible P)
         b * finrank k' N = P.natDegree) ∧ ∀ B,
       (-1) ^ P.natDegree * rankInner P.natDegree (labelChar T (P.map (algebraMap k k'))) (mulMu B) =
         finMean fun u : _ → Nˣ ↦ (∏ j, conj (thetaChar T (.card N) (x ^ .card k ^ a j) (u j))) *
-          B (simClassOf (LinearMap.mulLeft k' (u · |>.1))) := by
+          B (simClassOf (LinearMap.mulLeft k' (u · |>.val))) := by
   have Q := @natCard_eq_pow_finrank k k'
   have D {S} {z : K} i s h a := (root_pow_card_pow_eq_self_iff (P := S) i s).symm.trans
     (Q ▸ Nat.pow_mul _ _ a ▸ root_pow_card_pow_eq_self_iff hP (x := z) h)
@@ -97,7 +97,7 @@ private lemma rankInner_labelChar_factorization (hP : Irreducible P)
         x ^ .card k ^ a j) ∧ b * finrank k' N = n) ∧ ∀ B,
     (-1) ^ n * rankInner n (labelChar T c) (mulMu B) =
       finMean fun u : _ → Nˣ ↦ (∏ j, conj (thetaChar T (.card N) (x ^ .card k ^ a j) (u j))) * B
-        (simClassOf (LinearMap.mulLeft k' (u · |>.1))))
+        (simClassOf (LinearMap.mulLeft k' (u · |>.val))))
     (by simp [simClassOf_eq_of_dim_zero, finMean, univ_eq_empty])
     (fun S _ _ z m i o s ih h ↦ ?_) dvd_rfl
   have R := by simpa [s] using map_dvd (aeval z) h
@@ -207,7 +207,8 @@ lemma labelChar_gal_map {c : k'[X]} (hc : IsLabel r c) (g : GL n k') : (labelCha
     simpa only [map_mul, mapEquiv_apply, labelChar_eq_greenTau, m.map, greenTau_eq p z e, *,
       natDegree_map, greenTau_eq i (by simpa) (mem_aroots.1 (A _ ▸ Multiset.mem_map.2 ⟨x, by aesop,
       rfl⟩)).2, rankPart_greenCuspidal_pow p z e] using .mul (.rankPart_mulMu_mul_constOne fun _ ↦
-      exists_descendsTo_of_gal_trivial (AlgEquiv.ext <| (reindex_equiv σ).1.2 ·.4)
+      exists_descendsTo_of_gal_trivial
+        (fun u ↦ DFunLike.ext u 1 ((reindex_equiv σ).1.2 u.commutes))
       ((irreducible_criteria_of_isClassFunction _ evalGL_conj).2.1 (by simp)) (by simp [Hall.evalGL,
       Matrix.charpoly_map, A])) h :
     Lift ℂ (labelChar T (c.mapEquiv τ)) (labelChar T c)).exists_descendsTo n)

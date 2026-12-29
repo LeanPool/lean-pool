@@ -81,7 +81,7 @@ lemma exists_labelIdem_eq_off_irreducible {k n a} [Field k] [Finite k] [Fintype 
   IsPrimitiveLabel (Fintype.card n) P ∧ P ∉ S ∪ T) ∧ ∀ g, ¬Irreducible g.val.charpoly →
   (labelIdem n c).coeff g = (labelIdem n P).coeff g := by_cases (fun ⟨hc, hi, ξ, hξ,
   h⟩ ↦ have ⟨χ, m, hx⟩ := (reindex_equiv (charName (faithfulChar k))).2.1.1 (by_contra fun _ ↦
-    (@Nat.card_le_card_of_injective (rootsOfUnity 3 k) _ _ (c.scaleRoots ·.1 ∈ S) fun x y _ ↦ by
+    (@Nat.card_le_card_of_injective (rootsOfUnity 3 k) _ _ (c.scaleRoots ·.val ∈ S) fun x y _ ↦ by
     choose l hl e using exists_pow_card_pow_eq_of_root (hi.map (scaleRootsEquiv _))
       (scaleRoots_aeval_eq_zero hξ) ((by grind
       [Set.Subsingleton] : c.scaleRoots x.val = c.scaleRoots y.val) ▸ scaleRoots_aeval_eq_zero hξ)

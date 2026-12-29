@@ -299,7 +299,8 @@ adelic frame the Kronecker product x_T ⊗ x_S^{-T}. -/
 /-- The restriction of υ to the norm-one ideles, as a character of U(1)(𝔸) trivial on rational
 points. -/
 def WeilData.upsilonU1 :
-    AutChar E := ⟨υ.val.comp ⟨Unitary.toUnits, .of_coeHom_comp (by fun_prop)⟩, fun _ ↦ (υ.2 _ ·)⟩
+    AutChar E := ⟨υ.val.comp ⟨Unitary.toUnits, .of_coeHom_comp (by fun_prop)⟩,
+        fun _ ↦ (υ.property _ ·)⟩
 
 /-- For a character a of [U(1)] and a natural number k, the Hecke character x ↦ a(x/xBar)
 υ(x)^(−k) of E. -/
