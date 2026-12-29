@@ -108,12 +108,16 @@ def restore_prior_build(
     head: str,
     base: str,
     current_run: int = 0,
+    *,
+    merged_projects: bool = True,
 ) -> bool:
     """Restore the newest earlier build of this PR; Lake and every check still run.
 
     The PR's sources may have changed since that build. Only modules whose own
     source is unchanged are restored; Lake recompiles the rest and any restored
     module whose imports changed, and the build-time gate times what it compiles.
+    With ``merged_projects``, builds of PRs merged since then are restored first;
+    a job that builds only this PR's projects has no use for them.
     """
     if not all(rebase_fastpath.SHA.fullmatch(value) for value in (head, base)):
         raise ValueError("invalid PR revisions")
@@ -123,7 +127,7 @@ def restore_prior_build(
         if is_ancestor(root, run["head_sha"], head)
     )
     history = next(candidates, None)
-    if history is not None:
+    if history is not None and merged_projects:
         try:
             rebase_fastpath.restore_new_main_projects(
                 root, repository, history["head_sha"], base, missing_only=True
@@ -156,6 +160,11 @@ def main() -> None:
     parser.add_argument("--head", required=True)
     parser.add_argument("--base", required=True)
     parser.add_argument("--current-run", type=int, default=0)
+    parser.add_argument(
+        "--only-this-pr",
+        action="store_true",
+        help="Do not restore the builds of PRs merged in the meantime.",
+    )
     arguments = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="pr-build: %(message)s")
     try:
@@ -167,6 +176,7 @@ def main() -> None:
             arguments.head,
             arguments.base,
             arguments.current_run,
+            merged_projects=not arguments.only_this_pr,
         )
     except RECOVERY_ERRORS:
         LOGGER.exception("PR build reuse unavailable; normal compilation remains")

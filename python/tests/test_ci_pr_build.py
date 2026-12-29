@@ -235,10 +235,20 @@ def test_lake_challenge_pair_receipts(built_challenge_pair, monkeypatch):
     rebase_fastpath.pack(root, base, head, archive)
     cache = root / challenges.PAIR_CACHE
     (cache / "passes.json").unlink()
-    write_receipts(cache, {"other-project": {"passed": True}})
+    other_key = f"challenge:LeanPool.Other.Submission:{'a' * 64}"
+    write_receipts(
+        cache,
+        {
+            other_key: {
+                "fingerprint": "a" * 64,
+                "modules": ["LeanPool.Other.Submission"],
+                "passed": True,
+            }
+        },
+    )
     _download(monkeypatch, archive, head)
     rebase_fastpath.restore(root, "LeanPool/lean-pool", 7, head)
-    assert "other-project" in read_receipts(cache / "passes.json")
+    assert other_key in read_receipts(cache / "passes.json")
     assert challenges.check_pairs(root, projects) == ([], 1)
 
     original.write_text(original.read_text() + "\n-- changed import\n")
@@ -703,6 +713,25 @@ def test_main_recovery_failure_still_reuses_pr_build(repository, monkeypatch):
     monkeypatch.setattr(rebase_fastpath, "restore_new_main_projects", unavailable)
     assert ci_pr_build.restore_prior_build(root, "owner/repo", 42, "pr", previous, base)
     assert compiled.read_text() == "prior compiled B"
+
+
+def test_own_build_can_be_restored_without_merged_projects(repository, monkeypatch):
+    """A job that builds only this PR's projects downloads no other PR's build."""
+    root, base, previous = repository
+    archive, compiled = _archive(root, base, previous)
+    _download(monkeypatch, archive, previous)
+    requested = []
+    monkeypatch.setattr(
+        rebase_fastpath,
+        "restore_new_main_projects",
+        lambda *args, **kwargs: requested.append(args),
+    )
+    arguments = (root, "owner/repo", 42, "pr", previous, base)
+    assert ci_pr_build.restore_prior_build(*arguments, merged_projects=False)
+    assert compiled.read_text() == "prior compiled B"
+    assert not requested
+    assert ci_pr_build.restore_prior_build(*arguments)
+    assert len(requested) == 1
 
 
 def test_older_successful_run_found_on_later_page(monkeypatch):

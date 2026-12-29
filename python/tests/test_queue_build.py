@@ -19,7 +19,7 @@ def test_only_owned_project_receipts_are_promoted(tmp_path):
             }
         )
     )
-    queue_build.merge_owned_receipts(
+    queue_build.merge_queued_receipts(
         tmp_path,
         {
             "lint:LeanPool.B": "stale-B",
