@@ -67,7 +67,7 @@ private lemma index_dvd_ordRat_of_cyclicClass_eq_zero {χ : QZChar Γ}
     (unramified : inertiaGroup Γ A ≤ QZChar.ker χ) (w : (unitsModule Γ).H0) (n : ℤ)
     (order : ordRat k A w.val = n) (zero : cyclicClass _ χ w = 0) : ↑(ker χ).index ∣ n := by
   obtain ⟨y, norm⟩ := ((cyclicClass_spec χ).2 w).1 zero
-  obtain ⟨j, hj⟩ := exists_ordRat_eq_intCast (y.2 ⟨·, unramified ·⟩)
+  obtain ⟨j, hj⟩ := exists_ordRat_eq_intCast (y.property ⟨·, unramified ·⟩)
   refine ⟨j, ?_⟩
   qify
   erw [← order, ← norm, corestrictH0, LinearMap.sum_apply, map_sum,
@@ -223,7 +223,7 @@ lemma finite_Z1_local ⦃R⦄ [CommRing R] (M : DiscreteModule R Γ) [Finite M] 
     by ext; simp [← map_nsmul]⟩)) ?_
   rintro ⟨_, _, a⟩ ⟨_, _, b⟩ h; ext g; have ⟨u, v⟩ := QuotientGroup.mk_out_eq_mul U g
   simpa [a, b, v, Equiv.injective _ ((forall_apply_eq_apply_iff (Multiplicative M)).1
-    (congr($(e.injective congr($h.2 ·.toAdditiveRight)).1.1 u)))] using congr($h.1 g)
+    (congr($(e.injective congr($h.2 ·.toAdditiveRight)).val.val u)))] using congr($h.1 g)
 
 end IsLocalGalois
 
@@ -326,8 +326,8 @@ lemma card_mul_card_le_of_orthogonal {d} Q (hd : .card (_ ⧸ span {(l : valRing
         exact (((((x.val g).eqLocus _).toZModSubmodule l).eq_top_iff_forall_basis_mem e).2
           fun j ↦ congr(($h j).val.val g)).ge ⟨⟩
     · exact (eq_zero_of_forall_hom_eq_zero <| (bijective_ofZMod_comp c).2.forall.2 fun j ↦
-        char_eq_zero_of_cyclicClass_eq_zero (χ := ofZModCocycle l ⟨j ∘ y.1,
-        y.2.imp (by fun_prop) (by simp_all)⟩)
+        char_eq_zero_of_cyclicClass_eq_zero (χ := ofZModCocycle l ⟨j ∘ y.val,
+        y.property.imp (by fun_prop) (by simp_all)⟩)
         (fun x ↦ (exists_nsmul _ out).rec fun a u ↦ neg_eq_zero.1
           ((kummer_cup_eq_neg_cyclicClass u _ _ (by simp [t])).symm.trans
             (ext_iff.1 hy.1 ⟨fun g ↦ .mk' (fun m ↦ (j m).val • (unitsRep g a - a))
@@ -403,18 +403,21 @@ lemma exists_isComplexConj [NumberField K] {w : InfinitePlace K} (h : w.IsReal) 
 
 include K in
 lemma IsComplexConj.mul_self (h : IsComplexConj c) :
-    c * c = 1 := h.rec (G.faithful.1 <| by simp [mul_smul, ← ·.injective.eq_iff, ·])
+    c * c = 1 := h.rec (G.faithful.eq_of_smul_eq_smul <| by
+        simp [mul_smul, ← ·.injective.eq_iff, ·])
 
 /-- For x ∈ K^× totally positive and a character χ, the symbol (χ, x) ∈ H²(Γ, Ω^×) restricts to
 zero on some open subgroup containing all complex conjugations. -/
 lemma IsTotallyPositive.exists_resH2_cyclicClass_eq_zero {χ} {x : Kˣ} (p : IsTotallyPositive
     x.val) :
   ∃ U : OpenSubgroup Γ, (∀ c, IsComplexConj c → c ∈ U) ∧ (unitsModule Γ).resH2 U
-  (cyclicClass _ χ (ofBase Γ Ω (.ofMul x))) = 0 := (exists_nsmul _ out).elim (⟨⟨_, G.6 ·.toMul.1⟩ ⊓
+  (cyclicClass _ χ (ofBase Γ Ω (.ofMul x))) = 0 :=
+      (exists_nsmul _ out).elim (⟨⟨_, G.isOpen_stabilizer ·.toMul.val⟩ ⊓
   ⟨_, isOpen_ker (χ + χ)⟩, fun c h@⟨j, hj⟩ ↦ ⟨j.injective (by simpa [*, conj_eq_iff_im, ←
   sq_nonneg_iff, ← zero_le_real, ← map_pow, ← val_pow_eq_pow_val, ← toMul_nsmul] using
   (p (isReal_comp_algebraMap hj).embedding).le), map_mul_eq_one (toHom χ) h.mul_self⟩,
-  DiscreteModule.resH2_cyclicClass_eq_zero · (·.2.imp DiscreteUnits.ext (two_nsmul _).trans)⟩)
+  DiscreteModule.resH2_cyclicClass_eq_zero · (·.property.imp DiscreteUnits.ext
+  (two_nsmul _).trans)⟩)
 
 lemma IsComplexConj.false_of_isTotallyComplex (h : IsComplexConj c) [t : IsTotallyComplex K] :
     False := t.complexEmbedding_not_isReal _ (isReal_comp_algebraMap h.choose_spec)

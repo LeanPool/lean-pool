@@ -143,7 +143,7 @@ instance comp_add [Finite n] y :
   simpa using comp (A := diagonal 1) 1 (by simp) y
 
 instance comp_mulVec (g : GL n _) :
-  IsSchwartzBruhat S (Ψ <| g.1 *ᵥ ·) := by simpa using comp g.inv (by simp) 0
+  IsSchwartzBruhat S (Ψ <| g.val *ᵥ ·) := by simpa using comp g.inv (by simp) 0
 
 omit [Fintype n] in
 /-- Let Ψ be Schwartz–Bruhat above S and t a finite idele, with Ψ(x+y) = Ψ(x) when Ψ(x) ≠ 0 and

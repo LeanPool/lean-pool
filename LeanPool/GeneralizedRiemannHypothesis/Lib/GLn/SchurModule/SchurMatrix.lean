@@ -71,7 +71,8 @@ lemma linearIndependent_nablaBasis : LinearIndependent R (nablaBasis R n κ) := 
 
 lemma isRegular_detPow {e} : IsRegular (detPow R n e) := isRegular_iff_mem_nonZeroDivisors.2
   (mem_nonZeroDivisors_of_injective (f := (coeToMvPowerSeries.algHom _).comp (aeval
-  (permArray (rowPos n) - X))) ((coe_injective _ R).comp (Involutive.injective (by aesop_cat)))
+  (permArray (rowPos n) - X))) ((coe_injective _ R).comp (Involutive.injective (by
+  aesop_cat (add simp aeval_X_left_apply))))
   (MvPowerSeries.mem_nonZeroDivisors_of_constantCoeff (by simp [map_pow, map_sub])))
 
 omit [Fintype Φ] [∀ τ, Fintype (n' τ)] in
@@ -152,7 +153,7 @@ lemma weyl_character {a : Φ → ℕ} (e : ∀ τ, Fin (a τ) ≃ n τ) (x : ∀
     -univ_eq_attach] using! congr(∏ τ, $(isStdTableauSet_epsilon (M := rankAt n τ).2 _ (e τ) _))
 
 @[simp] lemma schur_one (h : ∀ τ, g τ = 1) : schur κ g = 1 :=
-  schur_eq_of_expansion (by simp [h, rowSubst])
+  schur_eq_of_expansion (by simp [h, rowSubst, aeval_X_left_apply])
 
 /-- The Schur matrix of a tuple of diagonal matrices diag(x_τ) is diagonal, with i-th entry ∏_τ
 ∏_a x_τ(a)^{w}, where w is the number of entries equal to a in the filling i_τ. -/

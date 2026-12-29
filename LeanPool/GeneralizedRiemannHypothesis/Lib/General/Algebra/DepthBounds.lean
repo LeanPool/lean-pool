@@ -64,7 +64,7 @@ lemma exists_monomial_max_norm_coeff [Finite X] [Finite I] {f} {h : @HasSubst I 
     coe_substAlgHom, Function.comp_apply, Finsupp.prod_pow, forall_exists_index,
     forall_apply_eq_imp_iff]
   intro g
-  rw [← k, truncTotal_subst_eq_truncTotal_truncTotal_subst (h.1 · |>.eq_zero), k]
+  rw [← k, truncTotal_subst_eq_truncTotal_truncTotal_subst (h.const_coeff · |>.eq_zero), k]
   simpa [score, subst_coe, truncTotal, truncFinset, Finset.sum_mul, MvPolynomial.aeval_monomial,
     ← Algebra.smul_def] using! norm_sum_le_of_forall_le_of_nonneg (norm_nonneg _) fun j hj ↦ by
     have upper := maximum j (by

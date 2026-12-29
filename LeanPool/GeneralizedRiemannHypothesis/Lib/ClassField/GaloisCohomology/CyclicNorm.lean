@@ -194,7 +194,8 @@ lemma QZChar.cyclicClass_spec χ : let U := OpenSubgroup.mk _ (isOpen_ker χ); (
           fun η t ↦ (shapiro_H0 U ⟨(w - c · γ • w.val) - D η, (eq_of_eq congr(D $(t ·)) ?_)⟩).imp
           (by
           simp_all [corestrictH0, D, U])), (cyclicClass_corestrictH0 U χ _ ·.choose_spec 0 (bot_le
-        (a := ((cyclicClass _).flip _).ker) (Subtype.ext (_root_.funext (·.2)))).symm ▸ ?_)⟩⟩ <;>
+        (a := ((cyclicClass _).flip _).ker) (Subtype.ext (_root_.funext (·.property)))).symm ▸ ?_)⟩⟩
+        <;>
   (try fun_prop) <;> simp +zetaDelta only [map_mul, toAdd_mul, sub_smul, Function.comp_apply,
     LinearMap.sub_apply, one_apply_eq_self, j, mk'_apply, MonoidHom.coe_mk,
     OneHom.coe_mk, DiscreteModule.const, ContinuousMonoidHom.coe_id, Prod.map_id, id_eq,
