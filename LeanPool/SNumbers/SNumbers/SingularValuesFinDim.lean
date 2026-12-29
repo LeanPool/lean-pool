@@ -125,7 +125,7 @@ private lemma svd_sigma_eq_zero_of_finrank_le {σ : ℕ → ℝ} {u : ℕ → H�
   classical
   by_contra hσk
   have hpos : ∀ i : Fin (k + 1), 0 < σ ↑i := fun i =>
-    lt_of_lt_of_le (lt_of_le_of_ne (hσ0 k) (Ne.symm hσk)) (hσanti (Nat.lt_succ_iff.mp i.2))
+    lt_of_lt_of_le (lt_of_le_of_ne (hσ0 k) (Ne.symm hσk)) (hσanti (Nat.lt_succ_iff.mp i.isLt))
   have hni : ∀ i : Fin (k + 1), ‖u ↑i‖ = 1 := fun i => by
     rcases hu.1 ↑i with h1 | h0
     · exact h1
@@ -210,7 +210,7 @@ private lemma card_le_finrank_eigenspace_pos {S : H₁ →L[𝕜] H₂} {σ : �
   -- `b`: the matching family, orthonormal.
   set b : {i // i ∈ K} → H₁ := fun i => u ↑(i : Fin m) with hbdef
   have hborth : Orthonormal 𝕜 b :=
-    hu.orthonormal_comp (fun i j e => Subtype.ext (Fin.ext e)) fun i => hnorm i i.2
+    hu.orthonormal_comp (fun i j e => Subtype.ext (Fin.ext e)) fun i => hnorm i i.property
   -- Each `b i` is an eigenvector for the eigenvalue `ν`.
   have hmem : Submodule.span 𝕜 (Set.range b) ≤ Module.End.eigenspace T (ν : 𝕜) := by
     rw [Submodule.span_le, Set.range_subset_iff]
