@@ -40,12 +40,12 @@ local notation:100 f " ∣[" k "] " a:100 => SlashAction.map k a f
 private theorem PeriodTorusHigherHomology.connectingMap_cycleClass
     {S : CategoryTheory.ShortComplex (ChainComplex (ModuleCat.{0} ℤ) ℕ)} (hS : S.ShortExact)
     (n : ℕ) (c : SingularMayerVietoris.ModuleHomology.Cycle S.X₃ (n + 1)) (z₂ : S.X₂.X (n + 1))
-    (hz₂ : (S.g.f (n + 1)).hom z₂ = c.1) (z₁ : SingularMayerVietoris.ModuleHomology.Cycle S.X₁ n)
-    (hz₁ : (S.f.f n).hom z₁.1 = (S.X₂.d (n + 1) n).hom z₂) :
+    (hz₂ : (S.g.f (n + 1)).hom z₂ = c.val) (z₁ : SingularMayerVietoris.ModuleHomology.Cycle S.X₁ n)
+    (hz₁ : (S.f.f n).hom z₁.val = (S.X₂.d (n + 1) n).hom z₂) :
     SingularMayerVietoris.connectingMap hS n
         (SingularMayerVietoris.ModuleHomology.cycleClass S.X₃ (n + 1) c) =
       SingularMayerVietoris.ModuleHomology.cycleClass S.X₁ n z₁ := by
-  have hc : (S.X₃.d (n + 1) n).hom c.1 = 0 := by
+  have hc : (S.X₃.d (n + 1) n).hom c.val = 0 := by
     have h := SingularMayerVietoris.ModuleHomology.cycle_condition S.X₃ (n + 1) c
     rw [Nat.add_sub_cancel] at h
     exact h
@@ -53,11 +53,11 @@ private theorem PeriodTorusHigherHomology.connectingMap_cycleClass
   have h₃ :=
     SingularMayerVietoris.ModuleHomology.cycleClass_eq_homologyClassOfCycle_of_next S.X₃ (n + 1) c
       n hnext hc
-  have hδ := SingularMayerVietoris.connectingMap_homologyClassOfCycle hS n c.1 hc z₂ hz₂ z₁.1 hz₁
+  have hδ := SingularMayerVietoris.connectingMap_homologyClassOfCycle hS n c.val hc z₂ hz₂ z₁.val hz₁
   have h₁ :=
     SingularMayerVietoris.ModuleHomology.cycleClass_eq_homologyClassOfCycle_of_next S.X₁ n z₁
       ((ComplexShape.down ℕ).next n) rfl
-      (SingularMayerVietoris.connectingMap_lift_is_cycle hS n z₂ z₁.1 hz₁ _)
+      (SingularMayerVietoris.connectingMap_lift_is_cycle hS n z₂ z₁.val hz₁ _)
   exact (congrArg (SingularMayerVietoris.connectingMap hS n) h₃).trans (hδ.trans h₁.symm)
 
 private theorem
@@ -66,12 +66,12 @@ private theorem
     (c :
       SingularMayerVietoris.ModuleHomology.Cycle (SingularMayerVietoris.smallComplex U V) (n + 1))
     (z₂ : (SingularMayerVietoris.middleComplex U V).X (n + 1))
-    (hz₂ : ((SingularMayerVietoris.rightMap U V).f (n + 1)).hom z₂ = c.1)
+    (hz₂ : ((SingularMayerVietoris.rightMap U V).f (n + 1)).hom z₂ = c.val)
     (z₁ :
       SingularMayerVietoris.ModuleHomology.Cycle (FirstHurewicz.singularComplex (U ∩ V : Set X))
         n)
     (hz₁ :
-      ((SingularMayerVietoris.leftMap U V).f n).hom z₁.1 =
+      ((SingularMayerVietoris.leftMap U V).f n).hom z₁.val =
         ((SingularMayerVietoris.middleComplex U V).d (n + 1) n).hom z₂) :
     SingularMayerVietoris.smallConnectingMap U V n
         (SingularMayerVietoris.ModuleHomology.cycleClass (SingularMayerVietoris.smallComplex U V)
@@ -86,12 +86,12 @@ private theorem PeriodTorusHigherHomology.connectingHomomorphism_cycleClass {X :
     (c :
       SingularMayerVietoris.ModuleHomology.Cycle (SingularMayerVietoris.smallComplex U V) (n + 1))
     (z₂ : (SingularMayerVietoris.middleComplex U V).X (n + 1))
-    (hz₂ : ((SingularMayerVietoris.rightMap U V).f (n + 1)).hom z₂ = c.1)
+    (hz₂ : ((SingularMayerVietoris.rightMap U V).f (n + 1)).hom z₂ = c.val)
     (z₁ :
       SingularMayerVietoris.ModuleHomology.Cycle (FirstHurewicz.singularComplex (U ∩ V : Set X))
         n)
     (hz₁ :
-      ((SingularMayerVietoris.leftMap U V).f n).hom z₁.1 =
+      ((SingularMayerVietoris.leftMap U V).f n).hom z₁.val =
         ((SingularMayerVietoris.middleComplex U V).d (n + 1) n).hom z₂) :
     SingularMayerVietoris.connectingHomomorphism U V hU hV hcover n
         (SingularMayerVietoris.ModuleHomology.cycleClass (FirstHurewicz.singularComplex X) (n + 1)
@@ -124,7 +124,7 @@ private def PeriodTorusHigherHomology.pointCycle {X : Type} [TopologicalSpace X]
 
 @[simp]
 private theorem PeriodTorusHigherHomology.pointCycle_val {X : Type} [TopologicalSpace X] (x : X) :
-    (pointCycle x).1 =
+    (pointCycle x).val =
       FirstHurewicz.simplexChain X 0 (ContinuousMap.const (FirstHurewicz.Simplex 0) x) :=
   rfl
 
@@ -181,7 +181,7 @@ private theorem PeriodTorusHigherHomology.pointClass_eq_pointCycleLift_mo1973_46
   apply
     (ModuleCat.mono_iff_injective ((FirstHurewicz.singularComplex X).iCycles 0)).mp inferInstance
   have h₁ :=
-    (FirstHurewicz.singularComplex X).i_cyclesMk (pointCycle x).1 (0 - 1)
+    (FirstHurewicz.singularComplex X).i_cyclesMk (pointCycle x).val (0 - 1)
       (SingularMayerVietoris.ModuleHomology.next_nat 0)
       (SingularMayerVietoris.ModuleHomology.cycle_condition (FirstHurewicz.singularComplex X) 0
         (pointCycle x))

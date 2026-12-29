@@ -1457,11 +1457,11 @@ private def PeriodTorusHigherHomology.crossProductCycles (X Y : Type) [Topologic
     { toFun
         b :=
         SingularMayerVietoris.ModuleHomology.mkCycle (FirstHurewicz.singularComplex (X × Y))
-          (n + 1) (crossProductEdge X Y n a.1 b.1)
+          (n + 1) (crossProductEdge X Y n a.val b.val)
           (by
             rw [Nat.add_sub_cancel]
             exact
-              crossProductEdge_cycle n a.1 b.1
+              crossProductEdge_cycle n a.val b.val
                 (SingularMayerVietoris.ModuleHomology.cycle_condition
                   (FirstHurewicz.singularComplex X) 1 a)
                 (SingularMayerVietoris.ModuleHomology.cycle_condition
@@ -1469,11 +1469,11 @@ private def PeriodTorusHigherHomology.crossProductCycles (X Y : Type) [Topologic
       map_add' b
         c := by
         apply Subtype.ext
-        exact (crossProductEdge X Y n a.1).map_add b.1 c.1
+        exact (crossProductEdge X Y n a.val).map_add b.val c.val
       map_smul' r
         b := by
         apply Subtype.ext
-        exact (crossProductEdge X Y n a.1).map_smul r b.1 }
+        exact (crossProductEdge X Y n a.val).map_smul r b.val }
   map_add' a
     b := by
     apply LinearMap.ext
@@ -1481,8 +1481,8 @@ private def PeriodTorusHigherHomology.crossProductCycles (X Y : Type) [Topologic
     apply Subtype.ext
     exact
       congrArg
-        (fun f : FirstHurewicz.Chains Y n →ₗ[ℤ] FirstHurewicz.Chains (X × Y) (n + 1) => f c.1)
-        ((crossProductEdge X Y n).map_add a.1 b.1)
+        (fun f : FirstHurewicz.Chains Y n →ₗ[ℤ] FirstHurewicz.Chains (X × Y) (n + 1) => f c.val)
+        ((crossProductEdge X Y n).map_add a.val b.val)
   map_smul' r
     a := by
     apply LinearMap.ext
@@ -1490,8 +1490,8 @@ private def PeriodTorusHigherHomology.crossProductCycles (X Y : Type) [Topologic
     apply Subtype.ext
     exact
       congrArg
-        (fun f : FirstHurewicz.Chains Y n →ₗ[ℤ] FirstHurewicz.Chains (X × Y) (n + 1) => f c.1)
-        ((crossProductEdge X Y n).map_smul r a.1)
+        (fun f : FirstHurewicz.Chains Y n →ₗ[ℤ] FirstHurewicz.Chains (X × Y) (n + 1) => f c.val)
+        ((crossProductEdge X Y n).map_smul r a.val)
 
 attribute [local instance] PeriodTorusHigherHomology.integerLinearMapModule
     PeriodTorusHigherHomology.integerTensorModule in
@@ -1500,7 +1500,7 @@ private theorem PeriodTorusHigherHomology.crossProductCycles_val (X Y : Type) [T
     [TopologicalSpace Y] (n : ℕ)
     (a : SingularMayerVietoris.ModuleHomology.Cycle (FirstHurewicz.singularComplex X) 1)
     (b : SingularMayerVietoris.ModuleHomology.Cycle (FirstHurewicz.singularComplex Y) n) :
-    (crossProductCycles X Y n a b).1 = crossProductEdge X Y n a.1 b.1 :=
+    (crossProductCycles X Y n a b).val = crossProductEdge X Y n a.val b.val :=
   rfl
 
 attribute [local instance] PeriodTorusHigherHomology.integerLinearMapModule
@@ -1527,13 +1527,13 @@ private theorem PeriodTorusHigherHomology.crossProductCycleClasses_boundary_righ
   apply
     (SingularMayerVietoris.ModuleHomology.cycleClass_eq_zero_iff
         (FirstHurewicz.singularComplex (X × Y)) (n + 1) _).mpr
-  refine ⟨-crossProductEdge X Y (n + 1) a.1 b, ?_⟩
+  refine ⟨-crossProductEdge X Y (n + 1) a.val b, ?_⟩
   change
     ((FirstHurewicz.singularComplex (X × Y)).d (n + 2) (n + 1)).hom
-        (-crossProductEdge X Y (n + 1) a.1 b) =
-      crossProductEdge X Y n a.1 (((FirstHurewicz.singularComplex Y).d (n + 1) n).hom b)
+        (-crossProductEdge X Y (n + 1) a.val b) =
+      crossProductEdge X Y n a.val (((FirstHurewicz.singularComplex Y).d (n + 1) n).hom b)
   rw [map_neg,
-    crossProductEdge_boundary_of_left_cycle n a.1
+    crossProductEdge_boundary_of_left_cycle n a.val
       (SingularMayerVietoris.ModuleHomology.cycle_condition (FirstHurewicz.singularComplex X) 1
         a),
     neg_neg]
@@ -1617,9 +1617,9 @@ private theorem PeriodTorusHigherHomology.crossProductCycleClasses_boundary_left
   apply
     (SingularMayerVietoris.ModuleHomology.cycleClass_eq_zero_iff
         (FirstHurewicz.singularComplex (X × Y)) (n + 1) _).mpr
-  refine ⟨crossProductTriangle X Y n a b.1, ?_⟩
+  refine ⟨crossProductTriangle X Y n a b.val, ?_⟩
   exact
-    crossProductTriangle_boundary_of_right_cycle n a b.1
+    crossProductTriangle_boundary_of_right_cycle n a b.val
       (SingularMayerVietoris.ModuleHomology.cycle_condition (FirstHurewicz.singularComplex Y) n b)
 
 attribute [local instance] PeriodTorusHigherHomology.integerLinearMapModule
@@ -1699,7 +1699,7 @@ attribute [local instance] PeriodTorusHigherHomology.integerLinearMapModule
     PeriodTorusHigherHomology.integerTensorModule in
 private theorem PeriodTorusHigherHomology.crossProductEdge_pointCycle_right (X Y : Type)
     [TopologicalSpace X] [TopologicalSpace Y] (a : FirstHurewicz.Chains X 1) (y : Y) :
-    crossProductEdge X Y 0 a (pointCycle y).1 =
+    crossProductEdge X Y 0 a (pointCycle y).val =
       FirstHurewicz.inducedChain (crossInsertRight y) 1 a := by
   rw [pointCycle_val, crossProductEdge_zero_simplex_right]
   rfl
@@ -1715,7 +1715,7 @@ private theorem PeriodTorusHigherHomology.crossProductCycles_pointCycle_right (X
         (FirstHurewicz.singularChainMap (crossInsertRight y)) 1 a := by
   apply Subtype.ext
   rw [crossProductCycles_val, SingularMayerVietoris.ModuleHomology.mapCycles_val]
-  exact crossProductEdge_pointCycle_right X Y a.1 y
+  exact crossProductEdge_pointCycle_right X Y a.val y
 
 attribute [local instance] PeriodTorusHigherHomology.integerLinearMapModule
     PeriodTorusHigherHomology.integerTensorModule in

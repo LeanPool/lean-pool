@@ -37,7 +37,7 @@ private def ProductRestriction.productPreimageHomeomorph {K X Y : Type*} [Topolo
     K × B ≃ₜ (f ⁻¹' C)
     where
   toFun p := ⟨(p.1, (p.2 : X)), (hpre _).mpr p.2.property⟩
-  invFun p := (p.1.1, ⟨p.1.2, (hpre _).mp p.property⟩)
+  invFun p := (p.val.1, ⟨p.val.2, (hpre _).mp p.property⟩)
   left_inv _ := rfl
   right_inv _ := rfl
   continuous_toFun :=
@@ -73,7 +73,7 @@ private theorem
 
 private def
     InvariantSubsetQuotient.imageProject {M Q : Type*} (q : M → Q) (S : Set M) (x : S) : q '' S :=
-  ⟨q x, x, x.2, rfl⟩
+  ⟨q x, x, x.property, rfl⟩
 
 private theorem
     InvariantSubsetQuotient.imageProject_surjective {M Q : Type*} {q : M → Q} {S : Set M} :
@@ -96,7 +96,7 @@ private theorem InvariantSubsetQuotient.preimage_image_eq {M Q : Type*} {q : M �
   · rintro ⟨y, hy, hxy⟩
     obtain ⟨g, hg⟩ := hq.apply_eq_iff_mem_orbit.mp hxy.symm
     have he : ((g • (⟨y, hy⟩ : S) : S) : M) = x := (hcompat g ⟨y, hy⟩).trans hg
-    exact he ▸ (g • (⟨y, hy⟩ : S)).2
+    exact he ▸ (g • (⟨y, hy⟩ : S)).property
   · intro hx
     exact ⟨x, hx, rfl⟩
 
