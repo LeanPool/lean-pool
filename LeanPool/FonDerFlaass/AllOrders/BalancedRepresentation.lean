@@ -1786,12 +1786,12 @@ private abbrev SelfConjFerrersDiagram (n : ℕ) :=
 open scoped Classical in
 private def extendFullFerrers {n : ℕ} (y : SelfConjFerrersDiagram n) :
     Fin (n + 1) → Fin (n + 2) :=
-  Fin.cases ⟨n + 1, by omega⟩ (fun i => ⟨(y.1 i).val + 1, by have := (y.1 i).isLt; omega⟩)
+  Fin.cases ⟨n + 1, by omega⟩ (fun i => ⟨(y.val i).val + 1, by have := (y.val i).isLt; omega⟩)
 
 open scoped Classical in
 private def extendShortFerrers {n : ℕ} (y : SelfConjFerrersDiagram n) :
     Fin (n + 1) → Fin (n + 2) :=
-  Fin.lastCases ⟨0, by omega⟩ (fun i => ⟨(y.1 i).val, by have := (y.1 i).isLt; omega⟩)
+  Fin.lastCases ⟨0, by omega⟩ (fun i => ⟨(y.val i).val, by have := (y.val i).isLt; omega⟩)
 
 private theorem last_or_castSucc {n : ℕ} (i : Fin (n + 1)) :
     i = Fin.last n ∨ ∃ j : Fin n, i = j.castSucc :=
@@ -1807,17 +1807,17 @@ private def extendFerrers {n : ℕ} : Bool × SelfConjFerrersDiagram n →
       refine ⟨?_, fun i => by
         rcases Fin.eq_zero_or_eq_succ i with rfl | ⟨j, rfl⟩
         · simp [extendFullFerrers]
-        · simp only [extendFullFerrers, Fin.cases_succ]; have := (y.1 j).isLt; omega, ?_⟩
+        · simp only [extendFullFerrers, Fin.cases_succ]; have := (y.val j).isLt; omega, ?_⟩
       · intro i j hij
         rcases Fin.eq_zero_or_eq_succ i with rfl | ⟨i', rfl⟩ <;>
           rcases Fin.eq_zero_or_eq_succ j with rfl | ⟨j', rfl⟩
         · exact le_rfl
         · simp only [extendFullFerrers, Fin.cases_zero, Fin.cases_succ]
-          have := (y.1 j').isLt
+          have := (y.val j').isLt
           omega
         · exfalso; exact Fin.not_le.mpr (Fin.succ_pos i') hij
         · simp only [extendFullFerrers, Fin.cases_succ]
-          have hle : (y.1 j').val ≤ (y.1 i').val := y.2.1 (Fin.succ_le_succ_iff.mp hij)
+          have hle : (y.val j').val ≤ (y.val i').val := y.property.1 (Fin.succ_le_succ_iff.mp hij)
           omega
       · intro i
         rcases Fin.eq_zero_or_eq_succ i with rfl | ⟨i', rfl⟩
@@ -1837,7 +1837,8 @@ private def extendFerrers {n : ℕ} : Bool × SelfConjFerrersDiagram n →
             refine mem_filter.mpr ⟨mem_univ 0, ?_⟩
             simp only [extendFullFerrers, Fin.cases_zero]; exact i'.succ.isLt
           rw [← card_erase_add_one h0m]
-          have hyconj : ferrersConj (fun k => (y.1 k).val) i' = (y.1 i').val := y.2.2.2 i'
+          have hyconj : ferrersConj (fun k => (y.val k).val) i' = (y.val i').val :=
+              y.property.2.2 i'
           conv_rhs => simp only [extendFullFerrers, Fin.cases_succ]
           rw [← hyconj]
           unfold ferrersConj
@@ -1862,7 +1863,7 @@ private def extendFerrers {n : ℕ} : Bool × SelfConjFerrersDiagram n →
       refine ⟨?_, fun i => by
         rcases last_or_castSucc i with rfl | ⟨j, rfl⟩
         · simp [extendShortFerrers]
-        · simp only [extendShortFerrers, Fin.lastCases_castSucc]; have := (y.1 j).isLt; omega, ?_⟩
+        · simp only [extendShortFerrers, Fin.lastCases_castSucc]; have := (y.val j).isLt; omega, ?_⟩
       · intro i j hij
         rcases last_or_castSucc i with rfl | ⟨i', rfl⟩ <;>
           rcases last_or_castSucc j with rfl | ⟨j', rfl⟩
@@ -1870,7 +1871,7 @@ private def extendFerrers {n : ℕ} : Bool × SelfConjFerrersDiagram n →
         · exfalso; exact Fin.not_le.mpr (Fin.castSucc_lt_last j') hij
         · simp only [extendShortFerrers, Fin.lastCases_last, Fin.lastCases_castSucc]; omega
         · simp only [extendShortFerrers, Fin.lastCases_castSucc]
-          exact y.2.1 (Fin.castSucc_le_castSucc_iff.mp hij)
+          exact y.property.1 (Fin.castSucc_le_castSucc_iff.mp hij)
       · intro i
         rcases last_or_castSucc i with rfl | ⟨i', rfl⟩
         · dsimp only [ferrersConj]
@@ -1880,9 +1881,10 @@ private def extendFerrers {n : ℕ} : Bool × SelfConjFerrersDiagram n →
           rcases last_or_castSucc j with rfl | ⟨j', rfl⟩
           · simp [extendShortFerrers]
           · simp only [extendShortFerrers, Fin.lastCases_castSucc, Fin.val_last]
-            have := (y.1 j').isLt; omega
+            have := (y.val j').isLt; omega
         · dsimp only [ferrersConj]
-          have hyconj : ferrersConj (fun k => (y.1 k).val) i' = (y.1 i').val := y.2.2.2 i'
+          have hyconj : ferrersConj (fun k => (y.val k).val) i' = (y.val i').val :=
+              y.property.2.2 i'
           conv_rhs => simp only [extendShortFerrers, Fin.lastCases_castSucc]
           rw [← hyconj]
           unfold ferrersConj
@@ -1917,30 +1919,30 @@ theorem card_selfConjFerrers :
     exact Fintype.card_unique
   | n + 1 => by
     have hlast_zero : ∀ x : SelfConjFerrersDiagram (n + 1),
-        (x.1 0).val ≤ n → (x.1 (Fin.last n)).val = 0 := by
+        (x.val 0).val ≤ n → (x.val (Fin.last n)).val = 0 := by
       intro x h0
-      have hconj : ferrersConj (fun i => (x.1 i).val) (Fin.last n) = (x.1 (Fin.last n)).val :=
-        x.2.2.2 (Fin.last n)
+      have hconj : ferrersConj (fun i => (x.val i).val) (Fin.last n) = (x.val (Fin.last n)).val :=
+        x.property.2.2 (Fin.last n)
       rw [← hconj]
       unfold ferrersConj
       rw [card_eq_zero, filter_eq_empty_iff]
       intro i _
-      have hi : (x.1 i).val ≤ (x.1 0).val := x.2.1 (Fin.zero_le i)
+      have hi : (x.val i).val ≤ (x.val 0).val := x.property.1 (Fin.zero_le i)
       simp only [Fin.val_last]; omega
     have hpos_of_full : ∀ x : SelfConjFerrersDiagram (n + 1),
-        (x.1 0).val = n + 1 → ∀ i : Fin (n + 1), 1 ≤ (x.1 i).val := by
+        (x.val 0).val = n + 1 → ∀ i : Fin (n + 1), 1 ≤ (x.val i).val := by
       intro x h0 i
-      have hconj : ferrersConj (fun j => (x.1 j).val) i = (x.1 i).val := x.2.2.2 i
+      have hconj : ferrersConj (fun j => (x.val j).val) i = (x.val i).val := x.property.2.2 i
       rw [← hconj]
       unfold ferrersConj
       have h0mem : (0 : Fin (n + 1)) ∈ univ.filter (fun j : Fin (n + 1) => i.val <
-        (x.1 j).val) := by
+        (x.val j).val) := by
         refine mem_filter.mpr ⟨mem_univ 0, ?_⟩
         rw [h0]; exact i.isLt
       exact card_pos.mpr ⟨0, h0mem⟩
     let toPair : SelfConjFerrersDiagram (n + 1) → Bool × SelfConjFerrersDiagram n := fun x =>
-      if hfull : (x.1 0).val = n + 1 then
-        (true, ⟨fun i => ⟨(x.1 i.succ).val - 1, by have := (x.1 i.succ).isLt; omega⟩, by
+      if hfull : (x.val 0).val = n + 1 then
+        (true, ⟨fun i => ⟨(x.val i.succ).val - 1, by have := (x.1 i.succ).isLt; omega⟩, by
           refine ⟨?_, fun i => by dsimp only; have := (x.1 i.succ).isLt; omega, ?_⟩
           · intro i j hij
             have hle : (x.1 j.succ).val ≤ (x.1 i.succ).val := x.2.1 (Fin.succ_le_succ_iff.mpr hij)
