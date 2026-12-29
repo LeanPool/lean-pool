@@ -27,7 +27,7 @@ open scoped ENNReal NNReal
 /-- One normalized increment moment. The pair supremum uses it only off the diagonal. -/
 @[expose] noncomputable def fieldPairMoment {S Ω : Type*} [MetricSpace S]
     (U : S → Ω → ℝ) (p b : ℝ) (x y : S) (ω : Ω) : ℝ≥0∞ :=
-  (↑(nndist (U x ω) (U y ω) ^ p / nndist x y ^ b : ℝ≥0) : ℝ≥0∞)
+  (↑(nnDist (U x ω) (U y ω) ^ p / nnDist x y ^ b : ℝ≥0) : ℝ≥0∞)
 
 theorem fieldPairMoment_eq_ofReal {S Ω : Type*} [MetricSpace S]
     (U : S → Ω → ℝ) (p b : ℝ) (x y : S) (ω : Ω) :
@@ -39,9 +39,9 @@ theorem fieldPairMoment_eq_ofReal {S Ω : Type*} [MetricSpace S]
 theorem measurable_fieldPairMoment {S Ω : Type*} [MetricSpace S] [MeasurableSpace Ω]
     {U : S → Ω → ℝ} (hU : ∀ x, Measurable (U x)) {p : ℝ} (hp : 0 ≤ p) (b : ℝ) (x y : S) :
     Measurable (fieldPairMoment U p b x y) := by
-  change Measurable (fun ω => (↑(nndist (U x ω) (U y ω) ^ p / nndist x y ^ b : ℝ≥0) : ℝ≥0∞))
+  change Measurable (fun ω => (↑(nnDist (U x ω) (U y ω) ^ p / nnDist x y ^ b : ℝ≥0) : ℝ≥0∞))
   simp only [div_eq_mul_inv, ENNReal.coe_mul]
-  exact (measurable_fieldMomentPower ((hU x).nndist (hU y)) hp).mul measurable_const
+  exact (measurable_fieldMomentPower ((hU x).nnDist (hU y)) hp).mul measurable_const
 
 /-- The supremum over distinct pairs, with value zero when there are no such pairs. -/
 @[expose] noncomputable def fieldPairSup {S Ω : Type*} [MetricSpace S]

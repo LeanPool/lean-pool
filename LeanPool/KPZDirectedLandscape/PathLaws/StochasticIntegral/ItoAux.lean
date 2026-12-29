@@ -286,11 +286,11 @@ theorem exists_energy_localizing_stops
   let C := fun t ω => finitePrefixMass (μ ω) t
   have hC (ω : Ω) : Continuous (fun t => C t ω) := continuous_finitePrefixMass (μ ω)
   have hCad : Adapted ℱ C := measurable_finitePrefixMass_predictable_energy ν hH
-  let σ := fun n => hittingBtwn C (Set.Ici ((n + 1 : ℕ) : ℝ≥0∞)) 0 T
+  let σ := fun (n : ℕ) (ω : Ω) =>
+    Function.hittingBtwn (C · ω) (Set.Ici ((n + 1 : ℕ) : ℝ≥0∞)) 0 T
   let ρ : ℕ → Ω → Set.Iic T := fun n ω => ⟨σ n ω, by
     change σ n ω ≤ T
-    exact hittingBtwn_le (u := C) (s := Set.Ici ((n + 1 : ℕ) : ℝ≥0∞))
-      (n := 0) (m := T) ω⟩
+    exact Function.hittingBtwn_le _ _ _ _⟩
   have hC0 (ω : Ω) : C 0 ω = 0 := by
     have hz : μ ω (Set.Iic (0 : ℝ≥0)) = 0 := by
       change μ ω (Set.Iic (⊥ : ℝ≥0)) = 0
@@ -307,13 +307,13 @@ theorem exists_energy_localizing_stops
       intro he
       rw [he] at hCv
       exact hlarge.ne hCv.symm)
-    have havoid := notMem_of_lt_hittingBtwn hvlt (show (0 : ℝ≥0) ≤ v from zero_le)
+    have havoid := Function.notMem_of_lt_hittingBtwn (show (0 : ℝ≥0) ≤ v from zero_le) hvlt
     exact havoid (show C v ω ∈ Set.Ici ((n + 1 : ℕ) : ℝ≥0∞) from hCv.symm.le)
   refine ⟨ρ, ?_, ?_, ?_, ?_⟩
   · intro n
     exact isStoppingTime_hittingBtwn_of_continuous_provider ℱ C _ T isClosed_Ici hC hCad
   · intro ω n m hnm
-    exact hittingBtwn_apply_anti C 0 T ω
+    exact Function.hittingBtwn_set_antitone (C · ω) 0 T
       (Set.Ici_subset_Ici.mpr (Nat.cast_le.mpr (Nat.add_le_add_right hnm 1)))
   · filter_upwards [hfinite] with ω hω
     obtain ⟨N, hN⟩ := exists_nat_gt (μ ω (Set.Iic T)).toReal

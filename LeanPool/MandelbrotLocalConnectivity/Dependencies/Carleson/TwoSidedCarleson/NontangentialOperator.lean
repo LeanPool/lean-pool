@@ -31,7 +31,13 @@ def simpleNontangentialOperator (r : ℝ) (g : X → ℂ) (x : X) : ℝ≥0∞ :
   ⨆ (R > r) (x' ∈ ball x R), ‖czOperator K R g x'‖ₑ
 
 /-- The constant used in `estimate_x_shift`. -/
-irreducible_def C10_1_2 (a : ℕ) : ℝ≥0 := 2 ^ (a ^ 3 + 2 * a + 2)
+@[no_expose] def C10_1_2 (a : ℕ) : ℝ≥0 := 2 ^ (a ^ 3 + 2 * a + 2)
+
+theorem C10_1_2_def (a : ℕ) : C10_1_2 a = 2 ^ (a ^ 3 + 2 * a + 2) := by
+  unfold C10_1_2
+  rfl
+
+attribute [irreducible] C10_1_2
 -- exact estimate from proof: kernelBound * (defaultA + 2 * defaultA²) ≤ C10_1_2
 
 lemma _laverage_mul_measure_ball {g : X → ℂ} {x₀ : X} {n : ℝ} :
@@ -344,7 +350,7 @@ theorem estimate_x_shift (ha : 4 ≤ a)
   rw [← distrib_three_right]
   gcongr
   -- Now it is unavoidable to unfold C10_1_2
-  with_unfolding_all simp only [C10_1_2]
+  with_unfolding_all simp only [C10_1_2_def]
   norm_cast
   trans 2 ^ (a ^ 3 + 2 * a + 1) + 2 ^ (a ^ 3 + 2 * a) + 2 ^ (a ^ 3 + 2 * a)
   · apply Nat.add_le_add_iff_right.mpr
@@ -355,7 +361,13 @@ theorem estimate_x_shift (ha : 4 ≤ a)
   ring
 
 /-- The constant used in `cotlar_control`. -/
-irreducible_def cotlarControlBound (a : ℕ) : ℝ≥0 := 2 ^ (a ^ 3 + 4 * a + 1)
+@[no_expose] def cotlarControlBound (a : ℕ) : ℝ≥0 := 2 ^ (a ^ 3 + 4 * a + 1)
+
+theorem cotlarControlBound_def (a : ℕ) : cotlarControlBound a = 2 ^ (a ^ 3 + 4 * a + 1) := by
+  unfold cotlarControlBound
+  rfl
+
+attribute [irreducible] cotlarControlBound
 
 lemma radius_change {g : X → ℂ} (hg : BoundedFiniteSupport g volume) (hr : r ∈ Ioc 0 R)
     (hx : dist x x' ≤ R / 4) :
@@ -555,7 +567,7 @@ theorem cotlar_control (ha : 4 ≤ a) {g : X → ℂ} (hg : BoundedFiniteSupport
     _ ≤ ‖czOperator K R g x - czOperator K R g x'‖ₑ + ‖czOperator K R g x'‖ₑ := by
       apply eNorm_add_le
     _ =
-        nndist (czOperator K R g x) (czOperator K R g x') +
+        nnDist (czOperator K R g x) (czOperator K R g x') +
           ‖czOperator K R ((ball x (R / 2))ᶜ.indicator g) x'‖ₑ :=
       by rw [eNorm_eq_nnNorm, ← nnDist_eq_nnNorm, cut_out_ball hr hx]
     _ ≤
@@ -603,7 +615,14 @@ theorem cotlar_control (ha : 4 ≤ a) {g : X → ℂ} (hg : BoundedFiniteSupport
         _ = 2 ^ (a ^ 3 + 4 * a + 1) := (pow_succ' 2 (a ^ 3 + 4 * a)).symm
 
 /-- The constant used in `cotlar_set_F₂`. -/
-irreducible_def cotlarExceptionalSetBound (a : ℕ) : ℝ≥0 := 2 ^ (a ^ 3 + 20 * a + 2)
+@[no_expose] def cotlarExceptionalSetBound (a : ℕ) : ℝ≥0 := 2 ^ (a ^ 3 + 20 * a + 2)
+
+theorem cotlarExceptionalSetBound_def (a : ℕ) :
+    cotlarExceptionalSetBound a = 2 ^ (a ^ 3 + 20 * a + 2) := by
+  unfold cotlarExceptionalSetBound
+  rfl
+
+attribute [irreducible] cotlarExceptionalSetBound
 
 lemma globalMaximalFunction_zero_enorm_ae_zero (hR : 0 < R) {f : X → ℂ}
     (hf : AEStronglyMeasurable f) (hMzero : globalMaximalFunction volume 1 f x = 0) :
@@ -747,7 +766,13 @@ theorem cotlar_set_F₂ (ha : 4 ≤ a) (hr : 0 < r) (hR : r ≤ R)
   rw [mul_comm, ← mul_assoc, ENNReal.mul_inv_cancel (by simp) (by simp), one_mul]
 
 /-- The constant used in `cotlar_estimate`. -/
-irreducible_def cotlarEstimateBound (a : ℕ) : ℝ≥0 := 2 ^ (a ^ 3 + 20 * a + 3)
+@[no_expose] def cotlarEstimateBound (a : ℕ) : ℝ≥0 := 2 ^ (a ^ 3 + 20 * a + 3)
+
+theorem cotlarEstimateBound_def (a : ℕ) : cotlarEstimateBound a = 2 ^ (a ^ 3 + 20 * a + 3) := by
+  unfold cotlarEstimateBound
+  rfl
+
+attribute [irreducible] cotlarEstimateBound
 
 /-- Lemma 10.1.5 -/
 theorem cotlar_estimate (ha : 4 ≤ a)
@@ -845,7 +870,14 @@ lemma aestronglyMeasurable_simpleNontangentialOperator {g : X → ℂ} :
 
 /-- The constant used in `simple_nontangential_operator`.
 It is not tight and can be improved by some `a` + `constant`. -/
-irreducible_def simpleNontangentialBound (a : ℕ) : ℝ≥0 := 2 ^ (a ^ 3 + 24 * a + 6)
+@[no_expose] def simpleNontangentialBound (a : ℕ) : ℝ≥0 := 2 ^ (a ^ 3 + 24 * a + 6)
+
+theorem simpleNontangentialBound_def (a : ℕ) :
+    simpleNontangentialBound a = 2 ^ (a ^ 3 + 24 * a + 6) := by
+  unfold simpleNontangentialBound
+  rfl
+
+attribute [irreducible] simpleNontangentialBound
 
 /-- Lemma 10.1.6. The formal statement includes the measurability of the operator.
 See also `simple_nontangential_operator_le` -/
@@ -933,8 +965,8 @@ theorem simple_nontangential_operator (ha : 4 ≤ a)
     norm_cast
     linarith [ha]
   apply le_trans <| mul_le_mul_right this _
-  rw [simpleNontangentialBound_def, nontangentialOperatorBound, cotlarEstimateBound,
-    C10_1_2]
+  rw [simpleNontangentialBound_def, nontangentialOperatorBound, cotlarEstimateBound_def,
+    C10_1_2_def]
   norm_cast
   rw [show a ^ 3 + 24 * a + 6 = (a ^ 3 + 20 * a + 5) + (4 * a + 1) by ring];
   nth_rw 4 [pow_add]
@@ -1213,7 +1245,13 @@ lemma aestronglyMeasurable_nontangentialOperator {g : X → ℂ} :
   lowerSemicontinuous_nontangentialOperator |>.measurable.aestronglyMeasurable
 
 /-- The constant used in `nontangential_from_simple`. -/
-irreducible_def C10_0_2 (a : ℕ) : ℝ≥0 := 2 ^ (3 * a ^ 3)
+@[no_expose] def C10_0_2 (a : ℕ) : ℝ≥0 := 2 ^ (3 * a ^ 3)
+
+theorem C10_0_2_def (a : ℕ) : C10_0_2 a = 2 ^ (3 * a ^ 3) := by
+  unfold C10_0_2
+  rfl
+
+attribute [irreducible] C10_0_2
 
 /-- Lemma 10.0.2. The formal statement includes the measurability of the operator. -/
 theorem nontangential_from_simple (ha : 4 ≤ a)
@@ -1271,7 +1309,7 @@ theorem nontangential_from_simple (ha : 4 ≤ a)
     rw [iSup₂_le_iff]; intro x' hx'
     norm_cast; rw [two_mul]
     exact add_le_add (this hR₁.1 hx') (this (hR₁.1.trans hR₁.2) (hx'.trans hR₁.2))
-  · rw [simpleNontangentialBound, C10_0_2, ← pow_succ']; gcongr; · exact one_le_two
+  · rw [simpleNontangentialBound_def, C10_0_2_def, ← pow_succ']; gcongr; · exact one_le_two
     calc
       _ ≤ a ^ 3 + 2 * 4 * 4 * a := by lia
       _ ≤ a ^ 3 + 2 * a * a * a := by gcongr

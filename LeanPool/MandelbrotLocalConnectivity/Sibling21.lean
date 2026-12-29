@@ -899,6 +899,13 @@ private lemma coordinate_error_bound {u v w : ℂ} {a b : ℝ}
     _ ≤ ‖u - v‖ + ‖v - w‖ := norm_add_le _ _
     _ ≤ a + b := add_le_add huv hvw
 
+private lemma norm_le_one_of_mem_ball_neg_half {w : ℂ} (h : w ∈ ball (-1 / 2 : ℂ) (1 / 200)) :
+    ‖w‖ ≤ 1 := by
+  have h3 := mem_ball_iff_norm.1 h
+  have h4 := norm_le_norm_add_norm_sub' w (-1 / 2)
+  have h5 : ‖(-1 / 2 : ℂ)‖ = 1 / 2 := by norm_num
+  linarith
+
 /-- **Lemma 20.2, one block**, on an interval of parameters, for the family of records with the
 root coordinates `Loc` of
 Section 18. The errors are `≤ 1`, so `C₁₂ = 1` for large `q` (the paper only claims an absolute
@@ -1018,11 +1025,8 @@ theorem lem202_one (H : Fam S r) (hL : Lg S L) (Sl : Moving.Slodkowski) (hS : Ne
     rw [div_le_iff₀ (by positivity)]
     have : cOm / 4000 * (J : ℝ) ≤ 1 / 1000 * J := mul_le_mul_of_nonneg_right (by linarith) hJ0.le
     nlinarith
-  have hQ1 : ∀ d, ‖pos (S i).comp J (V d) (Q d)‖ ≤ 1 := fun d => by
-    have h3 := mem_ball_iff_norm.1 (hQpos d)
-    have h4 := norm_le_norm_add_norm_sub' (pos (S i).comp J (V d) (Q d)) (-1 / 2)
-    have h5 : ‖(-1 / 2 : ℂ)‖ = 1 / 2 := by norm_num
-    linarith
+  have hQ1 : ∀ d, ‖pos (S i).comp J (V d) (Q d)‖ ≤ 1 := fun d =>
+    norm_le_one_of_mem_ball_neg_half (hQpos d)
   obtain ⟨Q0, P0, hQ0c, he0, hcar⟩ := carry Sl (S i) hJ1 (show (0 : ℝ) < 1 / J by positivity) hSc
     hcJ (hh i) b3 hVc hVρ hQc hPQ hPz hQ1 (fun d => (hPpos d).trans (by norm_num))
   have hdE : ∀ d, 8 * Sm / (1 / (J : ℝ)) * ‖V d‖ = 8 * Sm * (J * ‖V d‖) := fun d => by field_simp

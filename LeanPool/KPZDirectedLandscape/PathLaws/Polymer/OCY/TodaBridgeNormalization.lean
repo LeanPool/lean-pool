@@ -96,7 +96,7 @@ theorem normalized_product {A X : Type*} [MeasurableSpace A] [MeasurableSpace X]
   -- Normalize the positive top weight with the accepted tilted-kernel construction.
   let κ := Kernel.const A ν
   let w : A → X → ℝ≥0 := fun a x => ⟨f a x, (hfp a x).le⟩
-  have hw : Measurable (Function.uncurry w) := hf.subtype_mk
+  have hw : Measurable (Function.uncurry w) := hf.nnreal_mk
   have hwp : ∀ a x, 0 < w a x := fun a x => hfp a x
   have hwb : ∀ a x, w a x ≤ 1 := fun a x => hfb a x
   have hwreal (a x) : (w a x : ℝ≥0∞) = ENNReal.ofReal (f a x) :=

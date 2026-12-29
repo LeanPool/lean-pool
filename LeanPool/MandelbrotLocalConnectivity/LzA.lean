@@ -13,6 +13,7 @@ meta import Mathlib.Tactic.GCongr
 meta import Mathlib.Tactic.Linarith
 meta import Mathlib.Tactic.Positivity
 meta import Mathlib.Tactic.Ring
+public import Mathlib.Analysis.Analytic.Uniqueness
 
 /-! # Bounded pointwise limits of analytic functions on a ball of a Banach space
 

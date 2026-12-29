@@ -242,7 +242,7 @@ theorem rescaledMelonWindowEquiv_row (n : ℕ+) {L R : ℝ} (hLR : L < R)
     (u + v * y.1) = _
   have heval : (⟨(s : ℝ) + c * (y.1 - L), add_nonneg hL.le (mul_nonneg (by dsimp [c]; positivity)
     (sub_nonneg.mpr y.2.1))⟩ : ℝ≥0) =
-      ⟨rescaledMelonTime n y, hy⟩ := Subtype.ext ht
+      ⟨rescaledMelonTime n y, hy⟩ := NNReal.eq ht
   rw [heval]
   dsimp [u, v]
   ring

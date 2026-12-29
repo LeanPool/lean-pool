@@ -168,7 +168,7 @@ private theorem bridge_variance_gaussian_product {n : ℕ} {T u : ℝ} (hT : 0 <
   have hs : 0 < u * (T-u) / T := div_pos (mul_pos hu (sub_pos.mpr huT)) hT
   have hco : NNReal.mk (a ^ 2) (sq_nonneg a) * r.toNNReal =
       (u * (T-u) / T).toNNReal := by
-    apply Subtype.ext
+    apply NNReal.eq
     change a ^ 2 * max r 0 = max (u * (T-u) / T) 0
     rw [max_eq_left hr.le, max_eq_left hs.le]
     exact coalesced_bridge_clock_variance hT huT

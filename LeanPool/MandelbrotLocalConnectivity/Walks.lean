@@ -834,7 +834,13 @@ end Comb
 /-! ## Constants -/
 
 /-- `d = 2 ^ 8`. -/
-irreducible_def dg : ℕ := 2 ^ 8
+@[no_expose] def dg : ℕ := 2 ^ 8
+
+theorem dg_def : dg = 2 ^ 8 := by
+  unfold dg
+  rfl
+
+attribute [irreducible] dg
 
 /-- Number of oriented arcs of weight at least `a w` that start at one end: at most `⌊2/a⌋`. -/
 def nb (a : ℝ) : ℕ := ⌊2 / a⌋₊

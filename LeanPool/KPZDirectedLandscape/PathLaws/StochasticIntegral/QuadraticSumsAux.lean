@@ -41,18 +41,18 @@ theorem condExp_increment_eq_integral
     {B : Set.Iic T → Ω → EuclideanSpace ℝ ι} {P : Measure Ω}
     (hB : IsBrownianVectorOn ℱ a T B P) (s t : Set.Iic T) (hst : s ≤ t)
     (f : EuclideanSpace ℝ ι → ℝ) (hf : Measurable f)
-    (hfi : Integrable f (multivariateGaussian 0 (((t.1 : ℝ) - (s.1 : ℝ)) • a))) :
-    P[(fun ω => f (B t ω - B s ω)) | ℱ s.1] =ᵐ[P]
-      (fun _ => ∫ x, f x ∂multivariateGaussian 0 (((t.1 : ℝ) - (s.1 : ℝ)) • a)) := by
+    (hfi : Integrable f (multivariateGaussian 0 (((t.val : ℝ) - (s.val : ℝ)) • a))) :
+    P[(fun ω => f (B t ω - B s ω)) | ℱ s.val] =ᵐ[P]
+      (fun _ => ∫ x, f x ∂multivariateGaussian 0 (((t.val : ℝ) - (s.val : ℝ)) • a)) := by
   have : IsProbabilityMeasure P := hB.probability
   have hm : Measurable (fun ω => B t ω - B s ω) :=
-    ((hB.adapted t).mono (ℱ.le t.1) le_rfl).sub
-      ((hB.adapted s).mono (ℱ.le s.1) le_rfl)
+    ((hB.adapted t).mono (ℱ.le t.val) le_rfl).sub
+      ((hB.adapted s).mono (ℱ.le s.val) le_rfl)
   -- Independence from the specified past makes the conditional moment constant.
   have hs : StronglyMeasurable[MeasurableSpace.comap (fun ω => B t ω - B s ω)
       inferInstance] (fun ω => f (B t ω - B s ω)) :=
     (hf.comp (measurable_iff_comap_le.mpr le_rfl)).stronglyMeasurable
-  have hc := condExp_indep_eq hm.comap_le (ℱ.le s.1) hs (hB.indep_past s t hst)
+  have hc := condExp_indep_eq hm.comap_le (ℱ.le s.val) hs (hB.indep_past s t hst)
   have hi := (hB.hasLaw_sub s t hst).integral_comp hfi.aestronglyMeasurable
   simp only [Function.comp_def] at hi
   simpa only [hi] using hc
@@ -489,7 +489,7 @@ theorem tendsto_sum_abs_remainder_of_small_cells
     ContinuousLinearMap.toSeminormedAddCommGroup
   let H := fun z : α × E => fderiv ℝ (fderiv ℝ (F z.1)) z.2
   let G := fun z : α × α × Set.Icc (0 : ℝ) 1 =>
-    H (z.1, x z.1 + z.2.2.1 • (x z.2.1 - x z.1)) - H (z.1, x z.1)
+    H (z.1, x z.1 + z.2.2.val • (x z.2.1 - x z.1)) - H (z.1, x z.1)
   have hHC : Continuous H := hH
   have hGC : Continuous G := by dsimp only [G]; fun_prop
   have hG0 (t : α) (r : Set.Icc (0 : ℝ) 1) : G (t, t, r) = 0 := by

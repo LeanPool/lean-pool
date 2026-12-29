@@ -42,11 +42,11 @@ theorem brownianDifferencePath_isBrownianReal
   have hg : IsGaussianProcess (fun t ω => brownianDifferencePath (B ω) (D ω) t) P := by
     constructor
     intro I
-    let e : C(ℝ≥0, ℝ) → I → ℝ := fun w i => w i.1
+    let e : C(ℝ≥0, ℝ) → I → ℝ := fun w i => w i.val
     have hm : Measurable e := Measurable.of_eval fun _ => ContinuousMap.measurable_eval _
     have hj := (hi.comp hm hm).hasGaussianLaw
-      (has_gaussian_law_finite_family hB.isGaussianProcess (fun i : I => i.1))
-      (has_gaussian_law_finite_family hD.isGaussianProcess (fun i : I => i.1))
+      (has_gaussian_law_finite_family hB.isGaussianProcess (fun i : I => i.val))
+      (has_gaussian_law_finite_family hD.isGaussianProcess (fun i : I => i.val))
     let L : ((I → ℝ) × (I → ℝ)) →L[ℝ] (I → ℝ) :=
       { toFun f i := (Real.sqrt 2)⁻¹ * (f.1 i - f.2 i)
         map_add' f g := by ext i; simp only [Prod.fst_add, Prod.snd_add, Pi.add_apply]; ring
@@ -55,7 +55,7 @@ theorem brownianDifferencePath_isBrownianReal
         cont := continuous_pi fun i => by fun_prop }
     convert hj.map L using 1
     funext ω i
-    change (Real.sqrt 2)⁻¹ * (B ω i.1 - D ω i.1) = _
+    change (Real.sqrt 2)⁻¹ * (B ω i.val - D ω i.val) = _
     rfl
   have hLpB (t : ℝ≥0) := (hB.isGaussianProcess.hasGaussianLaw_eval t).memLp_two
   have hLpD (t : ℝ≥0) := (hD.isGaussianProcess.hasGaussianLaw_eval t).memLp_two

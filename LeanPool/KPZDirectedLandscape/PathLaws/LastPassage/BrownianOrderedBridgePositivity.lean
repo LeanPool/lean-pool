@@ -84,7 +84,7 @@ theorem centered_bridge_normalized_difference_law (T : ℝ≥0) (hT : (0 : ℝ) 
   -- Continuous paths are determined by their finite evaluation laws.
   apply eq_of_finset_eval_map_eq_on_dense _ _ (Set.univ : Set (Icc (0 : ℝ) (T : ℝ))) dense_univ
   intro F
-  let τ (i : F) : Icc (0 : ℝ) (T : ℝ) := i.1.1
+  let τ (i : F) : Icc (0 : ℝ) (T : ℝ) := i.val.val
   have mE : Measurable (fun X : C(Icc (0 : ℝ) (T : ℝ), ℝ) => fun i : F => X (τ i)) :=
     .of_eval fun i => ContinuousMap.measurable_eval (τ i)
   rw [Measure.map_map mE (mD.comp (mB.prodMap mB)), Measure.map_map mE mB]

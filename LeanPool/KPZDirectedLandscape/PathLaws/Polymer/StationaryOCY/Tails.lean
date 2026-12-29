@@ -397,7 +397,7 @@ theorem mollification_polynomial_bound {n : ℕ} (φ : ℝ → ℝ)
   intro r hr
   have hrR : |r| ≤ R := by
     simpa only [Metric.mem_closedBall, Real.dist_eq, sub_zero] using hs (subset_tsupport φ hr)
-  rw [abs_mul, abs_of_nonneg ε.property]
+  rw [abs_mul, abs_of_nonneg ε.val_nonneg]
   exact (mul_le_mul_of_nonneg_right (show ε.val ≤ 1 from hε) (abs_nonneg r)).trans
     (by simpa only [one_mul] using hrR)
 

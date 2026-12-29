@@ -62,7 +62,7 @@ private theorem wiener_gaussian_fourth_moment (v : ℝ≥0) :
   · simp [hv, gaussianReal_zero_var, lintegral_dirac, wienerFourthPower]
   let c := Real.sqrt (v : ℝ)
   have hc : 0 ≤ c := Real.sqrt_nonneg _
-  have hc2 : c ^ 2 = (v : ℝ) := Real.sq_sqrt v.property
+  have hc2 : c ^ 2 = (v : ℝ) := Real.sq_sqrt v.val_nonneg
   have hvar : (NNReal.mk (c ^ 2) (sq_nonneg c)) = v := NNReal.eq hc2
   have hlaw : HasLaw (fun x : ℝ => c * x) (gaussianReal 0 v) (gaussianReal 0 1) :=
     ⟨(measurable_const.mul measurable_id).aemeasurable, by

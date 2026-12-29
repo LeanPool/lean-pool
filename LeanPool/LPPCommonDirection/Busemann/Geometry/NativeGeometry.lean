@@ -44,13 +44,13 @@ theorem exists_native_extreme_tilts_and_face_endpoints
     ∃ (hL hR : InteriorDirection → SupportTilt g)
       (leftEndpoint rightEndpoint : InteriorDirection → InteriorDirection),
       (∀ ξ : InteriorDirection,
-        SupportsAt g ξ (hL ξ).1 ∧ SupportsAt g ξ (hR ξ).1 ∧
-        ∀ h : SupportTilt g, SupportsAt g ξ h.1 →
-          (hL ξ).1.1 ≤ h.1.1 ∧ h.1.1 ≤ (hR ξ).1.1) ∧
+        SupportsAt g ξ (hL ξ).val ∧ SupportsAt g ξ (hR ξ).val ∧
+        ∀ h : SupportTilt g, SupportsAt g ξ h.val →
+          (hL ξ).val.1 ≤ h.val.1 ∧ h.val.1 ≤ (hR ξ).val.1) ∧
       (∀ ξ η : InteriorDirection,
         η ∈ supportFacesUnion g (hL ξ) (hR ξ) ↔
-          (leftEndpoint ξ).1.1 ≤ η.1.1 ∧
-            η.1.1 ≤ (rightEndpoint ξ).1.1) := by
+          (leftEndpoint ξ).val.1 ≤ η.val.1 ∧
+            η.val.1 ≤ (rightEndpoint ξ).val.1) := by
   obtain ⟨_, hhom', hconc'⟩ :=
     expected_rate_shape_geometry_of_absolute_moment μ g hmoment hg
   have hhom : ∀ (c : ℝ≥0) (z : Quadrant),
@@ -70,39 +70,39 @@ theorem exists_native_extreme_tilts_and_face_endpoints
     Classical.choose
       (exists_unique_right_face_endpoint μ hmoment hnonconstant g hg ξ).exists
   have hLspec (ξ : InteriorDirection) :
-      SupportsAt g ξ (hL ξ).1 ∧
-        ∀ k : SupportTilt g, SupportsAt g ξ k.1 → (hL ξ).1.1 ≤ k.1.1 :=
+      SupportsAt g ξ (hL ξ).val ∧
+        ∀ k : SupportTilt g, SupportsAt g ξ k.val → (hL ξ).val.1 ≤ k.val.1 :=
     Classical.choose_spec
       (exists_unique_left_extreme_tilt g hconc hhom ξ).exists
   have hRspec (ξ : InteriorDirection) :
-      SupportsAt g ξ (hR ξ).1 ∧
-        ∀ k : SupportTilt g, SupportsAt g ξ k.1 → k.1.1 ≤ (hR ξ).1.1 :=
+      SupportsAt g ξ (hR ξ).val ∧
+        ∀ k : SupportTilt g, SupportsAt g ξ k.val → k.val.1 ≤ (hR ξ).val.1 :=
     Classical.choose_spec
       (exists_unique_right_extreme_tilt g hconc hhom ξ).exists
   have hLeftSpec (ξ : InteriorDirection) :
       ∃ hMinus hPlus : SupportTilt g,
         SupportsAt g ξ hMinus.1 ∧ SupportsAt g ξ hPlus.1 ∧
-        (∀ k : SupportTilt g, SupportsAt g ξ k.1 →
-          hMinus.1.1 ≤ k.1.1 ∧ k.1.1 ≤ hPlus.1.1) ∧
+        (∀ k : SupportTilt g, SupportsAt g ξ k.val →
+          hMinus.1.1 ≤ k.val.1 ∧ k.val.1 ≤ hPlus.1.1) ∧
         leftEndpoint ξ ∈ supportFacesUnion g hMinus hPlus ∧
         ∀ ζ ∈ supportFacesUnion g hMinus hPlus,
-          (leftEndpoint ξ).1.1 ≤ (ζ.1.1 : ℝ) :=
+          (leftEndpoint ξ).val.1 ≤ (ζ.val.1 : ℝ) :=
     Classical.choose_spec
       (exists_unique_left_face_endpoint μ hmoment hnonconstant g hg ξ).exists
   have hRightSpec (ξ : InteriorDirection) :
       ∃ hMinus hPlus : SupportTilt g,
         SupportsAt g ξ hMinus.1 ∧ SupportsAt g ξ hPlus.1 ∧
-        (∀ k : SupportTilt g, SupportsAt g ξ k.1 →
-          hMinus.1.1 ≤ k.1.1 ∧ k.1.1 ≤ hPlus.1.1) ∧
+        (∀ k : SupportTilt g, SupportsAt g ξ k.val →
+          hMinus.1.1 ≤ k.val.1 ∧ k.val.1 ≤ hPlus.1.1) ∧
         rightEndpoint ξ ∈ supportFacesUnion g hMinus hPlus ∧
         ∀ ζ ∈ supportFacesUnion g hMinus hPlus,
-          (ζ.1.1 : ℝ) ≤ (rightEndpoint ξ).1.1 :=
+          (ζ.val.1 : ℝ) ≤ (rightEndpoint ξ).val.1 :=
     Classical.choose_spec
       (exists_unique_right_face_endpoint μ hmoment hnonconstant g hg ξ).exists
   have hLeft (ξ : InteriorDirection) :
       leftEndpoint ξ ∈ supportFacesUnion g (hL ξ) (hR ξ) ∧
       ∀ ζ ∈ supportFacesUnion g (hL ξ) (hR ξ),
-        (leftEndpoint ξ).1.1 ≤ (ζ.1.1 : ℝ) := by
+        (leftEndpoint ξ).val.1 ≤ (ζ.val.1 : ℝ) := by
     obtain ⟨hMinus, hPlus, hMinusSupport, hPlusSupport, horder,
       hmem, hmin⟩ := hLeftSpec ξ
     have hMinusEq : hMinus = hL ξ :=
@@ -116,7 +116,7 @@ theorem exists_native_extreme_tilts_and_face_endpoints
   have hRight (ξ : InteriorDirection) :
       rightEndpoint ξ ∈ supportFacesUnion g (hL ξ) (hR ξ) ∧
       ∀ ζ ∈ supportFacesUnion g (hL ξ) (hR ξ),
-        (ζ.1.1 : ℝ) ≤ (rightEndpoint ξ).1.1 := by
+        (ζ.val.1 : ℝ) ≤ (rightEndpoint ξ).val.1 := by
     obtain ⟨hMinus, hPlus, hMinusSupport, hPlusSupport, horder,
       hmem, hmax⟩ := hRightSpec ξ
     have hMinusEq : hMinus = hL ξ :=

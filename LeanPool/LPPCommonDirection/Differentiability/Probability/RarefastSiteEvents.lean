@@ -186,6 +186,44 @@ private theorem rarefast_translation_mem_region
     have hF'' := abs_le.mp hF'
     exact abs_le.mpr ⟨by linarith [hzr'.1, hF''.1], by linarith [hzr'.2, hF''.2]⟩
 
+private theorem measureReal_compl_good_le {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
+    [IsProbabilityMeasure P] {N : ℕ} (A : Fin N → Set Ω) {C₁ C₂ : Set Ω}
+    (h₁ : MeasurableSet C₁) (h₂ : MeasurableSet C₂) {r : ℝ}
+    (hr₁ : r ≤ P.real C₁) (hr₂ : r ≤ P.real C₂) :
+    P.real ((⋃ j, A j) ∩ C₁ ∩ C₂)ᶜ ≤ P.real (⋂ j, (A j)ᶜ) + 2 * (1 - r) := by
+  have hc1 := probReal_compl_eq_one_sub (μ := P) h₁
+  have hc2 := probReal_compl_eq_one_sub (μ := P) h₂
+  have hu1 := measureReal_union_le (μ := P) ((⋂ j, (A j)ᶜ) ∪ C₁ᶜ) C₂ᶜ
+  have hu2 := measureReal_union_le (μ := P) (⋂ j, (A j)ᶜ) C₁ᶜ
+  rw [Set.compl_inter, Set.compl_inter, Set.compl_iUnion]
+  linarith
+
+/-- A crossing path for the environment translated by `c` translates to one starting at the
+level of `c`. -/
+private theorem exists_translated_crossing {a b β : ℝ} (rho f : Lattice → ℝ)
+    (hrho : ∀ z : Lattice, rho z = (1 - a) * (z.1 : ℝ) - a * (z.2 : ℝ)) (ω : Environment)
+    (c : Lattice) (n : ℕ) {l : ℤ} (hc : c.1 + c.2 = l)
+    (h : ∃ u : Lattice, u.1 + u.2 = 0 ∧ ∃ e : ℕ × ℕ, e.1 + e.2 = n ∧ ∃ q : Path u e,
+      (∀ i, |rho (q.vertex i)| ≤ b) ∧ f (q.vertex (Fin.last (e.1 + e.2)) - u) -
+        pathWeight (environmentTranslationEquiv c ω) q < β) :
+    ∃ u : Lattice, u.1 + u.2 = l ∧ ∃ e : ℕ × ℕ, e.1 + e.2 = n ∧ ∃ q : Path u e,
+      (∀ i, |rho (q.vertex i) - rho c| ≤ b) ∧
+        f (q.vertex (Fin.last (e.1 + e.2)) - u) - pathWeight ω q < β := by
+  obtain ⟨u₀, hu₀, e, he, q, hq, hdef⟩ := h
+  refine ⟨c + u₀, ?_, e, he, q.translate c, ?_, ?_⟩
+  · simp only [Prod.fst_add, Prod.snd_add]
+    omega
+  · intro i
+    have hqi := abs_le.mp (hq i)
+    rw [hrho] at hqi
+    simp only [hrho, Path.translate_vertex, Prod.fst_add, Prod.snd_add, Int.cast_add]
+    exact abs_le.mpr ⟨by linarith [hqi.1], by linarith [hqi.2]⟩
+  · have hsub : (q.translate c).vertex (Fin.last (e.1 + e.2)) - (c + u₀) =
+        q.vertex (Fin.last (e.1 + e.2)) - u₀ := by
+      rw [Path.translate_vertex]; abel
+    rw [hsub, pathWeight_translate]
+    exact hdef
+
 /-- Steps 1–5 of the proof of Proposition 3.4 of the differentiability preprint: from a positive
 lower bound on the rare-fast crossing probability, good coarse sites with the required
 witnesses. -/
@@ -361,35 +399,17 @@ theorem exists_rarefast_coarse_site_events (μ : Measure ℝ) [IsProbabilityMeas
   refine ⟨G, hGm, ?_, ?_, hGloc, ?_⟩
   · -- The bad-site bound `(1-p₀)^T + 2(1 - p s) ≤ ζ`.
     intro v
-    have hsub : (G v)ᶜ ⊆ ((⋂ j, ((environmentTranslationEquiv (cz v j)) ⁻¹' E s n)ᶜ) ∪
-        (Conn v (v + (1, 0)))ᶜ) ∪ (Conn v (v + (0, 1)))ᶜ := by
-      intro ω hω
-      rw [Set.mem_compl_iff] at hω
-      by_contra hcon
-      apply hω
-      simp only [Set.mem_union, Set.mem_compl_iff, Set.mem_iInter, not_or, not_forall,
-        not_not] at hcon
-      obtain ⟨⟨⟨j, hj'⟩, h1⟩, h2⟩ := hcon
-      simp only [G, Set.mem_inter_iff]
-      exact ⟨⟨Set.mem_iUnion.mpr ⟨j, hj'⟩, h1⟩, h2⟩
-    have hprod := environmentLaw_iInter_translate_compl μ (E s n) K hEm hEloc (N + 1) (cz v)
-      (hdisjv v)
-    have hc1 := probReal_compl_eq_one_sub (μ := environmentLaw μ) (hConn v _ (Or.inl rfl)).1
-    have hc2 := probReal_compl_eq_one_sub (μ := environmentLaw μ) (hConn v _ (Or.inr rfl)).1
-    have hp1 := (hConn v _ (Or.inl rfl)).2
-    have hp2 := (hConn v _ (Or.inr rfl)).2
+    have hbad := measureReal_compl_good_le (environmentLaw μ)
+      (fun j => (environmentTranslationEquiv (cz v j)) ⁻¹' E s n) (hConn v _ (Or.inl rfl)).1
+      (hConn v _ (Or.inr rfl)).1 (hConn v _ (Or.inl rfl)).2 (hConn v _ (Or.inr rfl)).2
+    rw [environmentLaw_iInter_translate_compl μ (E s n) K hEm hEloc (N + 1) (cz v)
+      (hdisjv v)] at hbad
     have hpow : (1 - (environmentLaw μ).real (E s n)) ^ (N + 1) ≤ max 0 (1 - p₀) ^ (N + 1) :=
       pow_le_pow_left₀ (by linarith [measureReal_le_one (μ := environmentLaw μ) (s := E s n)])
         (le_max_of_le_right (by linarith)) _
     have hps := hs₃ s hs3
-    calc (environmentLaw μ).real (G v)ᶜ
-        ≤ (environmentLaw μ).real (((⋂ j, ((environmentTranslationEquiv (cz v j)) ⁻¹' E s n)ᶜ) ∪
-            (Conn v (v + (1, 0)))ᶜ) ∪ (Conn v (v + (0, 1)))ᶜ) := measureReal_mono hsub
-      _ ≤ (environmentLaw μ).real (⋂ j, ((environmentTranslationEquiv (cz v j)) ⁻¹' E s n)ᶜ) +
-            (environmentLaw μ).real (Conn v (v + (1, 0)))ᶜ +
-            (environmentLaw μ).real (Conn v (v + (0, 1)))ᶜ :=
-          (measureReal_union_le _ _).trans (add_le_add (measureReal_union_le _ _) le_rfl)
-      _ ≤ ζ := by rw [hprod, hc1, hc2]; linarith
+    refine hbad.trans ?_
+    linarith
   · -- Independence of separated good-site events.
     intro F hF
     refine iIndepSet_environment_of_disjoint_supports μ (fun v : {u // u ∈ F} => G v.1)
@@ -406,21 +426,8 @@ theorem exists_rarefast_coarse_site_events (μ : Measure ℝ) [IsProbabilityMeas
     obtain ⟨⟨⟨j, hj'⟩, h1⟩, h2⟩ := hω
     refine ⟨?_, ?_⟩
     · simp only [E, Set.mem_ofPred_eq] at hj'
-      obtain ⟨u₀, hu₀, e, he, q, hq, hdef⟩ := hj'
-      refine ⟨rho (cz v j), hF4 v j, cz v j + u₀, ?_, e, he, q.translate (cz v j), ?_, ?_⟩
-      · have := hczl v j
-        simp only [Prod.fst_add, Prod.snd_add]
-        omega
-      · intro i
-        have hqi := abs_le.mp (hq i)
-        rw [hrho] at hqi
-        simp only [hrho, Path.translate_vertex, Prod.fst_add, Prod.snd_add, Int.cast_add]
-        exact abs_le.mpr ⟨by linarith [hqi.1], by linarith [hqi.2]⟩
-      · have hsub : (q.translate (cz v j)).vertex (Fin.last (e.1 + e.2)) - (cz v j + u₀) =
-            q.vertex (Fin.last (e.1 + e.2)) - u₀ := by
-          rw [Path.translate_vertex]; abel
-        rw [hsub, pathWeight_translate]
-        exact hdef
+      exact ⟨rho (cz v j), hF4 v j,
+        exists_translated_crossing rho f hrho ω (cz v j) n (hczl v j) hj'⟩
     · intro v' hv' u u' hu hur hu' hur'
       rcases hv' with rfl | rfl
       · simp only [Conn, Set.mem_ofPred_eq] at h1

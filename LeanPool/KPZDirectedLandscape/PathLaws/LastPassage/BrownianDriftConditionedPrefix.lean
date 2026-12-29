@@ -551,7 +551,7 @@ theorem equispaced_drift_conditioned_prefix_zero {n : ℕ}
     funext i
     ext u
     have hu : u.1 = 0 := le_antisymm u.2.2 u.2.1
-    have ht : (⟨u.1, u.2.1⟩ : ℝ≥0) = 0 := Subtype.ext hu
+    have ht : (⟨u.1, u.2.1⟩ : ℝ≥0) = 0 := NNReal.eq hu
     change x.1 i + w i ⟨u.1, u.2.1⟩ + ξ i * u.1 = x.1 i
     have hv := (congrArg (fun t : ℝ≥0 => w i t) ht).trans (hw i)
     rw [hv, hu, mul_zero, add_zero, add_zero]

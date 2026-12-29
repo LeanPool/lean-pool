@@ -54,7 +54,7 @@ theorem exists_common_signed_directedness_event
       Integrable (B ξ right x y) P)
     (hMean : ∀ (ξ : InteriorDirection) (right : Bool) (x : Lattice) (i : Fin 2),
       (∫ s, B ξ right x (x + finiteEdgeStep i) s ∂P) =
-        -finiteTiltCoordinate (oneSidedSupportTilt μ g hShape ξ right).1 i)
+        -finiteTiltCoordinate (oneSidedSupportTilt μ g hShape ξ right).val i)
     (hEqualGradients : ∀ (ξ ζ : InteriorDirection) (right : Bool),
       oneSidedSupportTilt μ g hShape ξ right =
         oneSidedSupportTilt μ g hShape ζ right →
@@ -70,15 +70,15 @@ theorem exists_common_signed_directedness_event
     (hSignOrder : ∀ s ∈ C, ∀ (ξ : InteriorDirection) (x : Lattice),
       B ξ true x (x + (1, 0)) s ≤ B ξ false x (x + (1, 0)) s ∧
       B ξ false x (x + (0, 1)) s ≤ B ξ true x (x + (0, 1)) s)
-    (hDirectionOrder : ∀ s ∈ C, ∀ (ξ ζ : InteriorDirection), ξ.1.1 < ζ.1.1 →
+    (hDirectionOrder : ∀ s ∈ C, ∀ (ξ ζ : InteriorDirection), ξ.val.1 < ζ.val.1 →
       ∀ x : Lattice, B ζ false x (x + (1, 0)) s ≤ B ξ true x (x + (1, 0)) s ∧
         B ξ true x (x + (0, 1)) s ≤ B ζ false x (x + (0, 1)) s)
     (hLeftLimits : ∀ s ∈ C, ∀ (ξ : InteriorDirection) (right : Bool) (x y : Lattice),
       Tendsto (fun ζ => B ζ right x y s)
-        (nhdsWithin ξ {ζ : InteriorDirection | ζ.1.1 < ξ.1.1}) (𝓝 (B ξ false x y s)))
+        (nhdsWithin ξ {ζ : InteriorDirection | ζ.val.1 < ξ.val.1}) (𝓝 (B ξ false x y s)))
     (hRightLimits : ∀ s ∈ C, ∀ (ξ : InteriorDirection) (right : Bool) (x y : Lattice),
       Tendsto (fun ζ => B ζ right x y s)
-        (nhdsWithin ξ {ζ : InteriorDirection | ξ.1.1 < ζ.1.1}) (𝓝 (B ξ true x y s))) :
+        (nhdsWithin ξ {ζ : InteriorDirection | ξ.val.1 < ζ.val.1}) (𝓝 (B ξ true x y s))) :
     ∃ E : Set ProcessSample,
       MeasurableSet E ∧ P E = 1 ∧
       (∀ (z : Lattice) (s : ProcessSample), s ∈ E → processShift z s ∈ E) ∧
@@ -139,7 +139,7 @@ theorem exists_common_signed_directedness_event
   have hInterval : ∀ ξ η : InteriorDirection,
       η ∈ supportFacesUnion g (oneSidedSupportTilt μ g hShape ξ false)
           (oneSidedSupportTilt μ g hShape ξ true) ↔
-        (left ξ).1.1 ≤ η.1.1 ∧ η.1.1 ≤ (right ξ).1.1 := by
+        (left ξ).1.1 ≤ η.val.1 ∧ η.val.1 ≤ (right ξ).1.1 := by
     intro ξ η
     exact (hEndpoints ξ).2.2.2.2 η
   -- Transfer the shape theorem to the given process and retain a measurable full subset.

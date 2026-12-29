@@ -148,9 +148,9 @@ theorem liftIco_convolution_liftIco (hf : f.Periodic T) (hg : g.Periodic T) :
   refine funext (fun q ↦ QuotientAddGroup.induction_on q (fun x ↦ ?_))
   have : Periodic (fun x ↦ ∫ y in a..a+T, L (f y) (g (x-y))) T := by
     intro; refine integral_congr (fun _ _ ↦ ?_); rw [add_sub_right_comm, hg]
-  rw [convolution, ← AddCircle.intervalIntegral_preimage T a, liftIco_coe_apply_of_periodic a this]
+  rw [convolution, ← AddCircle.intervalIntegral_preimage T a, liftIco_coe_apply_of_periodic this a]
   refine integral_congr (fun y _ ↦ ?_)
-  rw [AddCircle.liftIco_coe_apply_of_periodic a hf, ← AddCircle.liftIco_coe_apply_of_periodic a hg]
+  rw [AddCircle.liftIco_coe_apply_of_periodic hf a, ← AddCircle.liftIco_coe_apply_of_periodic hg a]
   rfl
 
 theorem liftIoc_convolution_liftIoc (hf : f.Periodic T) (hg : g.Periodic T) :

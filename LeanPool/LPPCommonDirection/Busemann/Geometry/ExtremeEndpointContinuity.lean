@@ -22,24 +22,24 @@ open scoped NNReal Topology
 
 namespace LPP.Busemann
 
-private theorem direction_eq (ξ η : InteriorDirection) (h : ξ.1.1 = η.1.1) : ξ = η := by
+private theorem direction_eq (ξ η : InteriorDirection) (h : ξ.val.1 = η.val.1) : ξ = η := by
   apply Subtype.ext
   apply Prod.ext
   · exact h
   · apply NNReal.coe_injective
     have hc := congrArg (fun x : ℝ≥0 => (x : ℝ)) h
-    linarith only [ξ.2.2.2, η.2.2.2, hc]
+    linarith only [ξ.property.2.2, η.property.2.2, hc]
 
 private theorem union_right_face
     (g : Quadrant → ℝ)
     (hhom : ∀ (c : ℝ≥0) (z : Quadrant), g (c • z) = (c : ℝ) * g z)
     (hL hR : InteriorDirection → SupportTilt g)
     (hExtreme : ∀ ξ : InteriorDirection,
-      SupportsAt g ξ (hL ξ).1 ∧ SupportsAt g ξ (hR ξ).1 ∧
-      ∀ h : SupportTilt g, SupportsAt g ξ h.1 →
-        (hL ξ).1.1 ≤ h.1.1 ∧ h.1.1 ≤ (hR ξ).1.1)
+      SupportsAt g ξ (hL ξ).val ∧ SupportsAt g ξ (hR ξ).val ∧
+      ∀ h : SupportTilt g, SupportsAt g ξ h.val →
+        (hL ξ).val.1 ≤ h.val.1 ∧ h.val.1 ≤ (hR ξ).val.1)
     (ξ η : InteriorDirection) (hmem : η ∈ supportFacesUnion g (hL ξ) (hR ξ))
-    (hside : ξ.1.1 ≤ η.1.1) : SupportsAt g η (hR ξ).1 := by
+    (hside : ξ.val.1 ≤ η.val.1) : SupportsAt g η (hR ξ).val := by
   rcases eq_or_lt_of_le hside with heq | hlt
   · have hdir := direction_eq ξ η heq
     rw [← hdir]
@@ -59,11 +59,11 @@ private theorem union_left_face
     (hhom : ∀ (c : ℝ≥0) (z : Quadrant), g (c • z) = (c : ℝ) * g z)
     (hL hR : InteriorDirection → SupportTilt g)
     (hExtreme : ∀ ξ : InteriorDirection,
-      SupportsAt g ξ (hL ξ).1 ∧ SupportsAt g ξ (hR ξ).1 ∧
-      ∀ h : SupportTilt g, SupportsAt g ξ h.1 →
-        (hL ξ).1.1 ≤ h.1.1 ∧ h.1.1 ≤ (hR ξ).1.1)
+      SupportsAt g ξ (hL ξ).val ∧ SupportsAt g ξ (hR ξ).val ∧
+      ∀ h : SupportTilt g, SupportsAt g ξ h.val →
+        (hL ξ).val.1 ≤ h.val.1 ∧ h.val.1 ≤ (hR ξ).val.1)
     (ξ η : InteriorDirection) (hmem : η ∈ supportFacesUnion g (hL ξ) (hR ξ))
-    (hside : η.1.1 ≤ ξ.1.1) : SupportsAt g η (hL ξ).1 := by
+    (hside : η.val.1 ≤ ξ.val.1) : SupportsAt g η (hL ξ).val := by
   rcases eq_or_lt_of_le hside with heq | hlt
   · have hdir := direction_eq η ξ heq
     rw [hdir]
@@ -84,16 +84,16 @@ private theorem endpoint_faces
     (hL hR : InteriorDirection → SupportTilt g)
     (leftEndpoint rightEndpoint : InteriorDirection → InteriorDirection)
     (hExtreme : ∀ ξ : InteriorDirection,
-      SupportsAt g ξ (hL ξ).1 ∧ SupportsAt g ξ (hR ξ).1 ∧
-      ∀ h : SupportTilt g, SupportsAt g ξ h.1 →
-        (hL ξ).1.1 ≤ h.1.1 ∧ h.1.1 ≤ (hR ξ).1.1)
+      SupportsAt g ξ (hL ξ).val ∧ SupportsAt g ξ (hR ξ).val ∧
+      ∀ h : SupportTilt g, SupportsAt g ξ h.val →
+        (hL ξ).val.1 ≤ h.val.1 ∧ h.val.1 ≤ (hR ξ).val.1)
     (hInterval : ∀ ξ η : InteriorDirection,
       η ∈ supportFacesUnion g (hL ξ) (hR ξ) ↔
-        (leftEndpoint ξ).1.1 ≤ η.1.1 ∧ η.1.1 ≤ (rightEndpoint ξ).1.1)
+        (leftEndpoint ξ).val.1 ≤ η.val.1 ∧ η.val.1 ≤ (rightEndpoint ξ).val.1)
     (ξ : InteriorDirection) :
-    SupportsAt g (leftEndpoint ξ) (hL ξ).1 ∧
-      SupportsAt g (rightEndpoint ξ) (hR ξ).1 ∧
-      (leftEndpoint ξ).1.1 ≤ ξ.1.1 ∧ ξ.1.1 ≤ (rightEndpoint ξ).1.1 := by
+    SupportsAt g (leftEndpoint ξ) (hL ξ).val ∧
+      SupportsAt g (rightEndpoint ξ) (hR ξ).val ∧
+      (leftEndpoint ξ).val.1 ≤ ξ.val.1 ∧ ξ.val.1 ≤ (rightEndpoint ξ).val.1 := by
   have hb := (hInterval ξ ξ).mp (Or.inl (hExtreme ξ).1)
   have hLR := hb.1.trans hb.2
   have hleft := (hInterval ξ (leftEndpoint ξ)).mpr ⟨le_rfl, hLR⟩
@@ -110,43 +110,43 @@ theorem extreme_endpoints_mono
     (hL hR : InteriorDirection → SupportTilt g)
     (leftEndpoint rightEndpoint : InteriorDirection → InteriorDirection)
     (hExtreme : ∀ ξ : InteriorDirection,
-      SupportsAt g ξ (hL ξ).1 ∧ SupportsAt g ξ (hR ξ).1 ∧
-      ∀ h : SupportTilt g, SupportsAt g ξ h.1 →
-        (hL ξ).1.1 ≤ h.1.1 ∧ h.1.1 ≤ (hR ξ).1.1)
+      SupportsAt g ξ (hL ξ).val ∧ SupportsAt g ξ (hR ξ).val ∧
+      ∀ h : SupportTilt g, SupportsAt g ξ h.val →
+        (hL ξ).val.1 ≤ h.val.1 ∧ h.val.1 ≤ (hR ξ).val.1)
     (hInterval : ∀ ξ η : InteriorDirection,
       η ∈ supportFacesUnion g (hL ξ) (hR ξ) ↔
-        (leftEndpoint ξ).1.1 ≤ η.1.1 ∧ η.1.1 ≤ (rightEndpoint ξ).1.1)
-    (ξ η : InteriorDirection) (hside : ξ.1.1 ≤ η.1.1) :
-    (leftEndpoint ξ).1.1 ≤ (leftEndpoint η).1.1 ∧
-      (rightEndpoint ξ).1.1 ≤ (rightEndpoint η).1.1 := by
+        (leftEndpoint ξ).val.1 ≤ η.val.1 ∧ η.val.1 ≤ (rightEndpoint ξ).val.1)
+    (ξ η : InteriorDirection) (hside : ξ.val.1 ≤ η.val.1) :
+    (leftEndpoint ξ).val.1 ≤ (leftEndpoint η).val.1 ∧
+      (rightEndpoint ξ).val.1 ≤ (rightEndpoint η).val.1 := by
   rcases eq_or_lt_of_le hside with heq | hlt
   · have hdir := direction_eq ξ η heq
     subst η
     exact ⟨le_rfl, le_rfl⟩
-  have hltR : (ξ.1.1 : ℝ) < (η.1.1 : ℝ) := by exact_mod_cast hlt
+  have hltR : (ξ.val.1 : ℝ) < (η.val.1 : ℝ) := by exact_mod_cast hlt
   have hξ := endpoint_faces g hhom hL hR leftEndpoint rightEndpoint hExtreme hInterval ξ
   have hη := endpoint_faces g hhom hL hR leftEndpoint rightEndpoint hExtreme hInterval η
   constructor
-  · by_cases hinside : (leftEndpoint η).1.1 < ξ.1.1
+  · by_cases hinside : (leftEndpoint η).val.1 < ξ.val.1
     · have hab := support_first_coord_le_of_direction_lt g hhom (leftEndpoint η) ξ
         (hL η) (hL ξ) (by exact_mod_cast hinside) hη.1 (hExtreme ξ).1
       have hba := support_first_coord_le_of_direction_lt g hhom ξ η
         (hL ξ) (hL η) hltR (hExtreme ξ).1 (hExtreme η).1
       have htilt := (supportTilt_coordinate_order g hhom (hL η) (hL ξ)).2
         (le_antisymm hab hba)
-      have hcontact : SupportsAt g (leftEndpoint η) (hL ξ).1 := by
+      have hcontact : SupportsAt g (leftEndpoint η) (hL ξ).val := by
         rw [← htilt]
         exact hη.1
       exact ((hInterval ξ (leftEndpoint η)).mp (Or.inl hcontact)).1
     · exact hξ.2.2.1.trans (le_of_not_gt hinside)
-  · by_cases hinside : η.1.1 < (rightEndpoint ξ).1.1
+  · by_cases hinside : η.val.1 < (rightEndpoint ξ).val.1
     · have hab := support_first_coord_le_of_direction_lt g hhom ξ η
         (hR ξ) (hR η) hltR (hExtreme ξ).2.1 (hExtreme η).2.1
       have hba := support_first_coord_le_of_direction_lt g hhom η (rightEndpoint ξ)
         (hR η) (hR ξ) (by exact_mod_cast hinside) (hExtreme η).2.1 hξ.2.1
       have htilt := (supportTilt_coordinate_order g hhom (hR ξ) (hR η)).2
         (le_antisymm hab hba)
-      have hcontact : SupportsAt g (rightEndpoint ξ) (hR η).1 := by
+      have hcontact : SupportsAt g (rightEndpoint ξ) (hR η).val := by
         rw [← htilt]
         exact hξ.2.1
       exact ((hInterval η (rightEndpoint ξ)).mp (Or.inr hcontact)).2
@@ -156,27 +156,27 @@ private theorem support_of_frequent_tilt_limit
     (g : Quadrant → ℝ) (η : InteriorDirection)
     (hs : ℕ → SupportTilt g) (h : SupportTilt g)
     (hlim : Tendsto hs atTop (𝓝 h))
-    (hcontact : ∃ᶠ n in atTop, SupportsAt g η (hs n).1) : SupportsAt g η h.1 := by
+    (hcontact : ∃ᶠ n in atTop, SupportsAt g η (hs n).val) : SupportsAt g η h.val := by
   intro z
   let F : SupportTilt g → ℝ := fun k =>
-    (-k.1.1) * ((η.1.1 : ℝ) - (z.1 : ℝ)) +
-      (-k.1.2) * ((η.1.2 : ℝ) - (z.2 : ℝ))
+    (-k.1.1) * ((η.val.1 : ℝ) - (z.1 : ℝ)) +
+      (-k.1.2) * ((η.val.2 : ℝ) - (z.2 : ℝ))
   have hF : Continuous F := by dsimp [F]; fun_prop
   exact le_of_tendsto_of_frequently ((hF.tendsto h).comp hlim)
     (hcontact.mono (fun n hn => hn z))
 
 private theorem direction_tendsto_of_first
     (ξs : ℕ → InteriorDirection) (ξ : InteriorDirection)
-    (hfirst : Tendsto (fun n => ((ξs n).1.1 : ℝ)) atTop (𝓝 (ξ.1.1 : ℝ))) :
+    (hfirst : Tendsto (fun n => ((ξs n).val.1 : ℝ)) atTop (𝓝 (ξ.val.1 : ℝ))) :
     Tendsto ξs atTop (𝓝 ξ) := by
-  have hsecondEq (n : ℕ) : ((ξs n).1.2 : ℝ) = 1 - ((ξs n).1.1 : ℝ) := by
-    linarith only [(ξs n).2.2.2]
-  have htarget : 1 - (ξ.1.1 : ℝ) = (ξ.1.2 : ℝ) := by linarith only [ξ.2.2.2]
-  have hsecond : Tendsto (fun n => ((ξs n).1.2 : ℝ)) atTop (𝓝 (ξ.1.2 : ℝ)) := by
+  have hsecondEq (n : ℕ) : ((ξs n).val.2 : ℝ) = 1 - ((ξs n).val.1 : ℝ) := by
+    linarith only [(ξs n).property.2.2]
+  have htarget : 1 - (ξ.val.1 : ℝ) = (ξ.val.2 : ℝ) := by linarith only [ξ.property.2.2]
+  have hsecond : Tendsto (fun n => ((ξs n).val.2 : ℝ)) atTop (𝓝 (ξ.val.2 : ℝ)) := by
     simpa only [← hsecondEq, htarget] using (tendsto_const_nhds (x := (1 : ℝ))).sub hfirst
-  have hfirstN : Tendsto (fun n => (ξs n).1.1) atTop (𝓝 ξ.1.1) :=
+  have hfirstN : Tendsto (fun n => (ξs n).val.1) atTop (𝓝 ξ.val.1) :=
     NNReal.tendsto_coe.mp hfirst
-  have hsecondN : Tendsto (fun n => (ξs n).1.2) atTop (𝓝 ξ.1.2) :=
+  have hsecondN : Tendsto (fun n => (ξs n).val.2) atTop (𝓝 ξ.val.2) :=
     NNReal.tendsto_coe.mp hsecond
   apply tendsto_subtype_rng.mpr
   exact hfirstN.prodMk_nhds hsecondN
@@ -192,15 +192,15 @@ theorem tendsto_rightEndpoint_of_tendsto_from_right
     (hL hR : InteriorDirection → SupportTilt g)
     (leftEndpoint rightEndpoint : InteriorDirection → InteriorDirection)
     (hExtreme : ∀ ξ : InteriorDirection,
-      SupportsAt g ξ (hL ξ).1 ∧ SupportsAt g ξ (hR ξ).1 ∧
-      ∀ h : SupportTilt g, SupportsAt g ξ h.1 →
-        (hL ξ).1.1 ≤ h.1.1 ∧ h.1.1 ≤ (hR ξ).1.1)
+      SupportsAt g ξ (hL ξ).val ∧ SupportsAt g ξ (hR ξ).val ∧
+      ∀ h : SupportTilt g, SupportsAt g ξ h.val →
+        (hL ξ).val.1 ≤ h.val.1 ∧ h.val.1 ≤ (hR ξ).val.1)
     (hInterval : ∀ ξ η : InteriorDirection,
       η ∈ supportFacesUnion g (hL ξ) (hR ξ) ↔
-        (leftEndpoint ξ).1.1 ≤ η.1.1 ∧ η.1.1 ≤ (rightEndpoint ξ).1.1)
+        (leftEndpoint ξ).val.1 ≤ η.val.1 ∧ η.val.1 ≤ (rightEndpoint ξ).val.1)
     (ξ : InteriorDirection) (ξs : ℕ → InteriorDirection)
     (hlim : Tendsto ξs atTop (𝓝 ξ))
-    (hside : ∀ n : ℕ, ξ.1.1 ≤ (ξs n).1.1) :
+    (hside : ∀ n : ℕ, ξ.val.1 ≤ (ξs n).val.1) :
     Tendsto (fun n => rightEndpoint (ξs n)) atTop (𝓝 (rightEndpoint ξ)) := by
   have hξ := endpoint_faces g hhom hL hR leftEndpoint rightEndpoint hExtreme hInterval ξ
   have horder := extreme_endpoints_mono g hhom hL hR leftEndpoint rightEndpoint hExtreme hInterval
@@ -218,35 +218,35 @@ theorem tendsto_rightEndpoint_of_tendsto_from_right
     by_cases hbOne : 1 ≤ b
     · apply Eventually.of_forall
       intro n
-      have hs := (rightEndpoint (ξs n)).2.2.2
-      have hpos : (0 : ℝ) < ((rightEndpoint (ξs n)).1.2 : ℝ) :=
-        NNReal.coe_pos.mpr (rightEndpoint (ξs n)).2.2.1
+      have hs := (rightEndpoint (ξs n)).property.2.2
+      have hpos : (0 : ℝ) < ((rightEndpoint (ξs n)).val.2 : ℝ) :=
+        NNReal.coe_pos.mpr (rightEndpoint (ξs n)).property.2.1
       linarith only [hs, hpos, hbOne]
     have hbLt : b < 1 := lt_of_not_ge hbOne
-    let t : ℝ := ((rightEndpoint ξ).1.1 + b) / 2
-    have htLow : ((rightEndpoint ξ).1.1 : ℝ) < t := by dsimp [t]; linarith only [hb]
+    let t : ℝ := ((rightEndpoint ξ).val.1 + b) / 2
+    have htLow : ((rightEndpoint ξ).val.1 : ℝ) < t := by dsimp [t]; linarith only [hb]
     have htHigh : t < b := by dsimp [t]; linarith only [hb]
-    have ht0 : 0 < t := lt_trans (NNReal.coe_pos.mpr (rightEndpoint ξ).2.1) htLow
+    have ht0 : 0 < t := lt_trans (NNReal.coe_pos.mpr (rightEndpoint ξ).property.1) htLow
     have ht1 : t < 1 := htHigh.trans hbLt
     let η : InteriorDirection := ⟨(Real.toNNReal t, Real.toNNReal (1 - t)),
       ⟨Real.toNNReal_pos.mpr ht0, Real.toNNReal_pos.mpr (sub_pos.mpr ht1), by
         rw [Real.coe_toNNReal _ ht0.le, Real.coe_toNNReal _ (sub_nonneg.mpr ht1.le)]
         ring⟩⟩
-    have hη : (η.1.1 : ℝ) = t := Real.coe_toNNReal _ ht0.le
-    have hbase : (ξ.1.1 : ℝ) < t := by
+    have hη : (η.val.1 : ℝ) = t := Real.coe_toNNReal _ ht0.le
+    have hbase : (ξ.val.1 : ℝ) < t := by
       have hb := hξ.2.2.2
-      have hbR : (ξ.1.1 : ℝ) ≤ ((rightEndpoint ξ).1.1 : ℝ) := by exact_mod_cast hb
+      have hbR : (ξ.val.1 : ℝ) ≤ ((rightEndpoint ξ).val.1 : ℝ) := by exact_mod_cast hb
       linarith only [hbR, htLow]
-    have hnear : ∀ᶠ n in atTop, ((ξs n).1.1 : ℝ) < t :=
+    have hnear : ∀ᶠ n in atTop, ((ξs n).val.1 : ℝ) < t :=
       hfirst.eventually (Iio_mem_nhds hbase)
     by_contra hnot
-    have hbad : ∃ᶠ n in atTop, b ≤ ((rightEndpoint (ξs n)).1.1 : ℝ) := by
+    have hbad : ∃ᶠ n in atTop, b ≤ ((rightEndpoint (ξs n)).val.1 : ℝ) := by
       simpa only [not_lt] using Filter.not_eventually.mp hnot
-    have hcontacts : ∃ᶠ n in atTop, SupportsAt g η (hR (ξs n)).1 := by
+    have hcontacts : ∃ᶠ n in atTop, SupportsAt g η (hR (ξs n)).val := by
       apply (hbad.and_eventually hnear).mono
       intro n hn
       have hs := endpoint_faces g hhom hL hR leftEndpoint rightEndpoint hExtreme hInterval (ξs n)
-      have hsideη : (ξs n).1.1 ≤ η.1.1 := by
+      have hsideη : (ξs n).val.1 ≤ η.val.1 := by
         apply NNReal.coe_le_coe.mp
         rw [hη]
         exact hn.2.le
@@ -259,7 +259,7 @@ theorem tendsto_rightEndpoint_of_tendsto_from_right
       exact union_right_face g hhom hL hR hExtreme (ξs n) η hmem hsideη
     have hcontact := support_of_frequent_tilt_limit g η (fun n => hR (ξs n)) (hR ξ) htilt hcontacts
     have hbound := ((hInterval ξ η).mp (Or.inr hcontact)).2
-    have hboundR : (η.1.1 : ℝ) ≤ ((rightEndpoint ξ).1.1 : ℝ) := by exact_mod_cast hbound
+    have hboundR : (η.val.1 : ℝ) ≤ ((rightEndpoint ξ).val.1 : ℝ) := by exact_mod_cast hbound
     rw [hη] at hboundR
     linarith only [hboundR, htLow]
 
@@ -275,15 +275,15 @@ theorem tendsto_leftEndpoint_of_tendsto_from_left
     (hL hR : InteriorDirection → SupportTilt g)
     (leftEndpoint rightEndpoint : InteriorDirection → InteriorDirection)
     (hExtreme : ∀ ξ : InteriorDirection,
-      SupportsAt g ξ (hL ξ).1 ∧ SupportsAt g ξ (hR ξ).1 ∧
-      ∀ h : SupportTilt g, SupportsAt g ξ h.1 →
-        (hL ξ).1.1 ≤ h.1.1 ∧ h.1.1 ≤ (hR ξ).1.1)
+      SupportsAt g ξ (hL ξ).val ∧ SupportsAt g ξ (hR ξ).val ∧
+      ∀ h : SupportTilt g, SupportsAt g ξ h.val →
+        (hL ξ).val.1 ≤ h.val.1 ∧ h.val.1 ≤ (hR ξ).val.1)
     (hInterval : ∀ ξ η : InteriorDirection,
       η ∈ supportFacesUnion g (hL ξ) (hR ξ) ↔
-        (leftEndpoint ξ).1.1 ≤ η.1.1 ∧ η.1.1 ≤ (rightEndpoint ξ).1.1)
+        (leftEndpoint ξ).val.1 ≤ η.val.1 ∧ η.val.1 ≤ (rightEndpoint ξ).val.1)
     (ξ : InteriorDirection) (ξs : ℕ → InteriorDirection)
     (hlim : Tendsto ξs atTop (𝓝 ξ))
-    (hside : ∀ n : ℕ, (ξs n).1.1 ≤ ξ.1.1) :
+    (hside : ∀ n : ℕ, (ξs n).val.1 ≤ ξ.val.1) :
     Tendsto (fun n => leftEndpoint (ξs n)) atTop (𝓝 (leftEndpoint ξ)) := by
   have hξ := endpoint_faces g hhom hL hR leftEndpoint rightEndpoint hExtreme hInterval ξ
   have horder := extreme_endpoints_mono g hhom hL hR leftEndpoint rightEndpoint hExtreme hInterval
@@ -298,36 +298,36 @@ theorem tendsto_leftEndpoint_of_tendsto_from_left
     by_cases haZero : a ≤ 0
     · apply Eventually.of_forall
       intro n
-      exact lt_of_le_of_lt haZero (NNReal.coe_pos.mpr (leftEndpoint (ξs n)).2.1)
+      exact lt_of_le_of_lt haZero (NNReal.coe_pos.mpr (leftEndpoint (ξs n)).property.1)
     have haPos : 0 < a := lt_of_not_ge haZero
-    let t : ℝ := (a + (leftEndpoint ξ).1.1) / 2
+    let t : ℝ := (a + (leftEndpoint ξ).val.1) / 2
     have htLow : a < t := by dsimp [t]; linarith only [ha]
-    have htHigh : t < ((leftEndpoint ξ).1.1 : ℝ) := by dsimp [t]; linarith only [ha]
+    have htHigh : t < ((leftEndpoint ξ).val.1 : ℝ) := by dsimp [t]; linarith only [ha]
     have ht0 : 0 < t := haPos.trans htLow
     have ht1 : t < 1 := by
-      have hs := (leftEndpoint ξ).2.2.2
-      have hpos : (0 : ℝ) < ((leftEndpoint ξ).1.2 : ℝ) :=
-        NNReal.coe_pos.mpr (leftEndpoint ξ).2.2.1
+      have hs := (leftEndpoint ξ).property.2.2
+      have hpos : (0 : ℝ) < ((leftEndpoint ξ).val.2 : ℝ) :=
+        NNReal.coe_pos.mpr (leftEndpoint ξ).property.2.1
       linarith only [htHigh, hs, hpos]
     let η : InteriorDirection := ⟨(Real.toNNReal t, Real.toNNReal (1 - t)),
       ⟨Real.toNNReal_pos.mpr ht0, Real.toNNReal_pos.mpr (sub_pos.mpr ht1), by
         rw [Real.coe_toNNReal _ ht0.le, Real.coe_toNNReal _ (sub_nonneg.mpr ht1.le)]
         ring⟩⟩
-    have hη : (η.1.1 : ℝ) = t := Real.coe_toNNReal _ ht0.le
-    have hbase : t < (ξ.1.1 : ℝ) := by
+    have hη : (η.val.1 : ℝ) = t := Real.coe_toNNReal _ ht0.le
+    have hbase : t < (ξ.val.1 : ℝ) := by
       have hb := hξ.2.2.1
-      have hbR : ((leftEndpoint ξ).1.1 : ℝ) ≤ (ξ.1.1 : ℝ) := by exact_mod_cast hb
+      have hbR : ((leftEndpoint ξ).val.1 : ℝ) ≤ (ξ.val.1 : ℝ) := by exact_mod_cast hb
       linarith only [hbR, htHigh]
-    have hnear : ∀ᶠ n in atTop, t < ((ξs n).1.1 : ℝ) :=
+    have hnear : ∀ᶠ n in atTop, t < ((ξs n).val.1 : ℝ) :=
       hfirst.eventually (Ioi_mem_nhds hbase)
     by_contra hnot
-    have hbad : ∃ᶠ n in atTop, ((leftEndpoint (ξs n)).1.1 : ℝ) ≤ a := by
+    have hbad : ∃ᶠ n in atTop, ((leftEndpoint (ξs n)).val.1 : ℝ) ≤ a := by
       simpa only [not_lt] using Filter.not_eventually.mp hnot
-    have hcontacts : ∃ᶠ n in atTop, SupportsAt g η (hL (ξs n)).1 := by
+    have hcontacts : ∃ᶠ n in atTop, SupportsAt g η (hL (ξs n)).val := by
       apply (hbad.and_eventually hnear).mono
       intro n hn
       have hs := endpoint_faces g hhom hL hR leftEndpoint rightEndpoint hExtreme hInterval (ξs n)
-      have hsideη : η.1.1 ≤ (ξs n).1.1 := by
+      have hsideη : η.val.1 ≤ (ξs n).val.1 := by
         apply NNReal.coe_le_coe.mp
         rw [hη]
         exact hn.2.le
@@ -340,12 +340,12 @@ theorem tendsto_leftEndpoint_of_tendsto_from_left
       exact union_left_face g hhom hL hR hExtreme (ξs n) η hmem hsideη
     have hcontact := support_of_frequent_tilt_limit g η (fun n => hL (ξs n)) (hL ξ) htilt hcontacts
     have hbound := ((hInterval ξ η).mp (Or.inl hcontact)).1
-    have hboundR : ((leftEndpoint ξ).1.1 : ℝ) ≤ (η.1.1 : ℝ) := by exact_mod_cast hbound
+    have hboundR : ((leftEndpoint ξ).val.1 : ℝ) ≤ (η.val.1 : ℝ) := by exact_mod_cast hbound
     rw [hη] at hboundR
     linarith only [hboundR, htHigh]
   · intro b hb
-    exact Eventually.of_forall (fun n => (show ((leftEndpoint (ξs n)).1.1 : ℝ) ≤
-      ((leftEndpoint ξ).1.1 : ℝ) by
+    exact Eventually.of_forall (fun n => (show ((leftEndpoint (ξs n)).val.1 : ℝ) ≤
+      ((leftEndpoint ξ).val.1 : ℝ) by
       exact_mod_cast (horder (ξs n) ξ (hside n)).1).trans_lt hb)
 
 

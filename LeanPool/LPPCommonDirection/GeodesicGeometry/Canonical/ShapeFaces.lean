@@ -81,7 +81,7 @@ theorem exists_directionFaceInterval_endpoint_maps
     ∃ left right : InteriorDirection → InteriorDirection,
       ∀ ξ η : InteriorDirection,
         η ∈ directionFaceInterval μ g hShape ξ ↔
-          (left ξ).1.1 ≤ η.1.1 ∧ η.1.1 ≤ (right ξ).1.1 := by
+          (left ξ).val.1 ≤ η.val.1 ∧ η.val.1 ≤ (right ξ).val.1 := by
   classical
   -- Identify the given shape as the expected-rate shape without replacing `g`.
   have hRate := expected_rate_shape_of_shape_function μ hmoment g hShape
@@ -95,17 +95,17 @@ theorem exists_directionFaceInterval_endpoint_maps
     fun ξ => oneSidedSupportTilt μ g hShape ξ true
   -- Both selector pairs are the coordinate extremes among supports at each direction.
   have hSelectedExtrema : ∀ ξ : InteriorDirection,
-      SupportsAt g ξ (selectedLeft ξ).1 ∧ SupportsAt g ξ (selectedRight ξ).1 ∧
+      SupportsAt g ξ (selectedLeft ξ).val ∧ SupportsAt g ξ (selectedRight ξ).val ∧
         ∀ h : SupportTilt g, SupportsAt g ξ h.1 →
-          (selectedLeft ξ).1.1 ≤ h.1.1 ∧ h.1.1 ≤ (selectedRight ξ).1.1 := by
+          (selectedLeft ξ).val.1 ≤ h.1.1 ∧ h.1.1 ≤ (selectedRight ξ).val.1 := by
     intro ξ
     have h := oneSidedSupportTilt_supports_and_extreme μ g hShape
     change ∀ ξ : InteriorDirection,
-      SupportsAt g ξ (oneSidedSupportTilt μ g hShape ξ false).1 ∧
-      SupportsAt g ξ (oneSidedSupportTilt μ g hShape ξ true).1 ∧
+      SupportsAt g ξ (oneSidedSupportTilt μ g hShape ξ false).val ∧
+      SupportsAt g ξ (oneSidedSupportTilt μ g hShape ξ true).val ∧
       ∀ h : SupportTilt g, SupportsAt g ξ h.1 →
-        (oneSidedSupportTilt μ g hShape ξ false).1.1 ≤ h.1.1 ∧
-          h.1.1 ≤ (oneSidedSupportTilt μ g hShape ξ true).1.1 at h
+        (oneSidedSupportTilt μ g hShape ξ false).val.1 ≤ h.1.1 ∧
+          h.1.1 ≤ (oneSidedSupportTilt μ g hShape ξ true).val.1 at h
     simpa [selectedLeft, selectedRight] using h ξ
   have hGeometry :=
     LPPDifferentiability.expected_rate_shape_geometry_of_absolute_moment
@@ -124,7 +124,7 @@ theorem exists_directionFaceInterval_endpoint_maps
   change η ∈ supportFacesUnion g
       (oneSidedSupportTilt μ g hShape ξ false)
       (oneSidedSupportTilt μ g hShape ξ true) ↔
-    (left ξ).1.1 ≤ η.1.1 ∧ η.1.1 ≤ (right ξ).1.1
+    (left ξ).val.1 ≤ η.val.1 ∧ η.val.1 ≤ (right ξ).val.1
   rw [← hLeftEq ξ, ← hRightEq ξ]
   exact hInterval ξ η
 

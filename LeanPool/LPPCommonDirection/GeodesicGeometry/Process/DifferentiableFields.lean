@@ -45,13 +45,13 @@ theorem ae_eq_of_differentiable_signed_fields
       Integrable (B ξ sign x y) P)
     (hMean : ∀ (sign : Bool) (x : Lattice) (i : Fin 2),
       (∫ s, B ξ sign x (x + finiteEdgeStep i) s ∂P) =
-        -finiteTiltCoordinate (oneSidedSupportTilt μ g hShape ξ sign).1 i)
+        -finiteTiltCoordinate (oneSidedSupportTilt μ g hShape ξ sign).val i)
     (hCocycle : ∀ s ∈ C, ∀ (sign : Bool) (x y z : Lattice),
       B ξ sign x y s + B ξ sign y z s = B ξ sign x z s)
     (hSignOrder : ∀ s ∈ C, ∀ x : Lattice,
       B ξ true x (x + (1, 0)) s ≤ B ξ false x (x + (1, 0)) s ∧
       B ξ false x (x + (0, 1)) s ≤ B ξ true x (x + (0, 1)) s)
-    (hDiff : DifferentiableAt ℝ (quadrantExtension g) (quadrantInclusion ξ.1)) :
+    (hDiff : DifferentiableAt ℝ (quadrantExtension g) (quadrantInclusion ξ.val)) :
     ∀ᵐ s ∂P, ∀ x y : Lattice,
       B ξ true x y s = B ξ false x y s := by
   have hCae : ∀ᵐ s ∂P, s ∈ C :=
@@ -97,11 +97,11 @@ theorem same_sign_fields_eq_at_differentiable_face_endpoints
         oneSidedSupportTilt μ g hShape ζ sign →
       ∀ (x y : Lattice) (s : ProcessSample), B ξ sign x y s = B ζ sign x y s)
     (ξ left right : InteriorDirection)
-    (hDiffξ : DifferentiableAt ℝ (quadrantExtension g) (quadrantInclusion ξ.1))
+    (hDiffξ : DifferentiableAt ℝ (quadrantExtension g) (quadrantInclusion ξ.val))
     (hDiffLeft : DifferentiableAt ℝ (quadrantExtension g)
-      (quadrantInclusion left.1))
+      (quadrantInclusion left.val))
     (hDiffRight : DifferentiableAt ℝ (quadrantExtension g)
-      (quadrantInclusion right.1))
+      (quadrantInclusion right.val))
     (hLeft : left ∈ supportFacesUnion g
       (oneSidedSupportTilt μ g hShape ξ false)
       (oneSidedSupportTilt μ g hShape ξ true))
