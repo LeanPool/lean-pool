@@ -454,7 +454,7 @@ theorem findFaceDartsCore_eq (L : List (List Nat)) (d : Nat × Nat) :
   unfold findFaceDartsCore findFaceDarts
   rw [listPairsCore_eq_asm]
   congr 2
-  refine List.find?_congr (fun l _ => ?_)
+  refine List.find?_congr rfl (fun l _ => ?_)
   rw [listPairsCore_eq_asm, Bool.eq_iff_iff, inDarts_iff, decide_eq_true_iff]
 
 private theorem idxOfDartAux_eq (d : Nat × Nat) (s : List (Nat × Nat)) :
