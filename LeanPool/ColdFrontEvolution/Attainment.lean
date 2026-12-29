@@ -125,25 +125,21 @@ theorem front_finite_propagation :
   exact LeanPool.CoupledWaveReflection.finite_propagation_arrival
     s hN t
 
-private theorem shiftedEnergy (z : Rat) (incoming outgoing : Nat → Rat)
-    (boundary : Rat) (n : Nat) :
-    segSum (fun i => ((incoming (i + 1)) ^ 2 +
-      (match i with | 0 => boundary | j + 1 => outgoing j) ^ 2) / z) (n + 1) -
-      segSum (fun i => ((incoming i) ^ 2 + (outgoing i) ^ 2) / z) (n + 1) =
-    (incoming (n + 1)) ^ 2 / z - (outgoing n) ^ 2 / z +
-      boundary ^ 2 / z - (incoming 0) ^ 2 / z := by
-  simp only [add_div, segSum_add]
-  rw [segSum_shift (fun i => (incoming i) ^ 2 / z)]
-  have outgoingSum :
-      segSum (fun i => (match i with | 0 => boundary | j + 1 => outgoing j) ^ 2 / z)
-        (n + 1) = boundary ^ 2 / z + segSum (fun j => (outgoing j) ^ 2 / z) n := by
-    rw [← segSum_cons (boundary ^ 2 / z) (fun j => (outgoing j) ^ 2 / z) n]
-    congr 1
+private theorem shiftedEnergy (incoming outgoing shifted : Nat → Rat)
+    (n : Nat) (shift : ∀ i, shifted (i + 1) = outgoing i) :
+    segSum (fun i => incoming (i + 1) + shifted i) (n + 1) -
+      segSum (fun i => incoming i + outgoing i) (n + 1) =
+      incoming (n + 1) - outgoing n + (shifted 0 - incoming 0) := by
+  have outgoingSum : segSum shifted (n + 1) = shifted 0 + segSum outgoing n := by
+    rw [← segSum_cons]
+    apply congrArg (fun f => segSum f (n + 1))
     funext i
-    cases i <;> rfl
-  rw [outgoingSum, segSum_succ (fun i => (incoming i) ^ 2 / z) (n + 1),
-    segSum_succ (fun i => (outgoing i) ^ 2 / z) n]
-  grind
+    cases i with
+    | zero => rfl
+    | succ i => exact shift i
+  rw [segSum_add, segSum_add, segSum_shift, outgoingSum,
+    segSum_succ incoming (n + 1), segSum_succ outgoing n]
+  linear_combination
 
 /-- The algebraic segment balance holds whenever
 the dense-side impedance and the scattering denominator are nonzero. -/
@@ -152,44 +148,29 @@ theorem frontSegmentEnergy_step {c q : Rat}
     segEnergy 1 (c * q) (frontStep c q s) (n + 1) - segEnergy 1 (c * q) s (n + 1) =
       (s.lr (n + 1)) ^ 2 - (s.ll n) ^ 2 +
         ((s.rl (n + 1)) ^ 2 - (s.rr n) ^ 2) / (c * q) := by
-  have left := shiftedEnergy 1 s.lr s.ll (outL 1 (c * q) (s.lr 0) (s.rl 0)) n
-  have right := shiftedEnergy (c * q) s.rl s.rr (outR 1 (c * q) (s.lr 0) (s.rl 0)) n
-  have scatter :
+  have left := shiftedEnergy (fun i => s.lr i ^ 2) (fun i => s.ll i ^ 2)
+    (fun i => (step 1 (c * q) s).ll i ^ 2) n (fun i => by rw [step_ll_succ])
+  have right := shiftedEnergy (fun i => s.rl i ^ 2 / (c * q)) (fun i => s.rr i ^ 2 / (c * q))
+    (fun i => (step 1 (c * q) s).rr i ^ 2 / (c * q)) n (fun i => by rw [step_rr_succ])
+  have scattering :
       outL 1 (c * q) (s.lr 0) (s.rl 0) ^ 2 +
         outR 1 (c * q) (s.lr 0) (s.rl 0) ^ 2 / (c * q) =
       (s.lr 0) ^ 2 + (s.rl 0) ^ 2 / (c * q) := by
     unfold outL outR
     grind
-  have steppedLl : ∀ i, (step 1 (c * q) s).ll i =
-      match i with
-      | 0 => outL 1 (c * q) (s.lr 0) (s.rl 0)
-      | j + 1 => s.ll j := fun i => by cases i <;> rfl
-  have steppedRr : ∀ j, (step 1 (c * q) s).rr j =
-      match j with
-      | 0 => outR 1 (c * q) (s.lr 0) (s.rl 0)
-      | j + 1 => s.rr j := fun j => by cases j <;> rfl
-  unfold frontStep segEnergy densityL densityR
-  have rightDensity : ∀ (u : WaveState) i, (u.rr i * u.rr i + u.rl i * u.rl i) =
-      (u.rl i * u.rl i + u.rr i * u.rr i) := fun _ _ => add_comm _ _
-  have swapRight : ∀ i,
-      ((match i with
-        | 0 => outR 1 (c * q) (s.lr 0) (s.rl 0)
-        | j + 1 => s.rr j) *
-        (match i with
-        | 0 => outR 1 (c * q) (s.lr 0) (s.rl 0)
-        | j + 1 => s.rr j) +
-        s.rl (i + 1) * s.rl (i + 1)) / (c * q) =
-      (s.rl (i + 1) * s.rl (i + 1) +
-        (match i with
-        | 0 => outR 1 (c * q) (s.lr 0) (s.rl 0)
-        | j + 1 => s.rr j) *
-        (match i with
-        | 0 => outR 1 (c * q) (s.lr 0) (s.rl 0)
-        | j + 1 => s.rr j)) / (c * q) :=
-    fun _ => congrArg (· / (c * q)) (add_comm _ _)
-  simp only [rightDensity, step_lr, step_rl, steppedLl, steppedRr, swapRight]
-  simp only [pow_two] at left right scatter ⊢
-  linear_combination left + right + scatter
+  have leftDensity (state : WaveState) :
+      densityL 1 state = fun i => state.lr i ^ 2 + state.ll i ^ 2 := by
+    funext i
+    simp only [densityL, div_one, pow_two]
+  have rightDensity (state : WaveState) :
+      densityR (c * q) state = fun i => state.rl i ^ 2 / (c * q) + state.rr i ^ 2 / (c * q) := by
+    funext i
+    simp only [densityR, add_div, pow_two, add_comm]
+  simp only [step_ll_zero, pow_two] at left
+  simp only [step_rr_zero, pow_two] at right
+  simp only [pow_two] at scattering
+  simp only [frontStep, segEnergy, leftDensity, rightDensity, step_lr, step_rl, pow_two, sub_div]
+  linear_combination left + right + scattering
 
 /-- **Main: segment energy balance**, specialized; the
 interface contributes nothing. -/

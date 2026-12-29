@@ -15,7 +15,7 @@ public import LeanPool.ColdFrontEvolution.Measured
 # Cold-front evolution: target attainment and observational witnesses
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/42681c437098c5e6e80459059515fe42d8863606/LeanPool/ColdFrontEvolution
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.ColdFrontEvolution.specialization_impedance`,
   `LeanPool.ColdFrontEvolution.front_evolution_linear_reversible`,
