@@ -11,6 +11,8 @@ public import LeanPool.BeurlingHelson.FourierDiagonalDepth
 public import LeanPool.BeurlingHelson.FourierStandardizedTerminal
 public import LeanPool.BeurlingHelson.FourierTerminalGrouped
 public import LeanPool.BeurlingHelson.FourierExactSeriesTransfer
+public import LeanPool.BeurlingHelson.FourierRobustDepth
+public import LeanPool.BeurlingHelson.FourierRobustGrouped
 
 /-! # Induction on depth and the real-line eighth-power bound -/
 
@@ -24,7 +26,7 @@ open FourierMeasureTransfer FourierMeasureGates FourierHitCover FourierConcreteG
 open FourierStandardizedTerminal FourierTerminalGrouped FourierStandardizedHistory
 open FourierTerminalCover FourierMassDrop FourierListCompression FourierSmoothSelfCharge
     FourierSmoothGate FourierActualScan FourierListTermination
-open FourierExactSeriesTransfer
+open FourierExactSeriesTransfer FourierRobustDepth FourierRobustGrouped
 
 /-- The sequence with `0` at depth zero and next value `diagonalA M c * (previous + diagonalD M
 (8π))`. -/
@@ -47,10 +49,12 @@ theorem depthValue_nonneg (M c : ℝ) (hM : 1 ≤ M) (k : ℕ) : 0≤depthValue 
 
 variable (ν : Measure ℝ) [IsFiniteMeasure ν]
 
-theorem actual_depth_bound (M c : ℝ) (hM : 1 ≤ M) (hc : 0 < c) (hc1 : c ≤ 1 / 10 ^ 6)
+theorem actual_depth_bound_of_nearunit (M c : ℝ) (hM : 1 ≤ M) (hc : 0 < c) (hc1 : c ≤ 1 / 10 ^ 6)
     (hν : ν.real Set.univ ≤ M)
     (θ : ℝ → ℂ) (hθm : Measurable θ) (hθ : ∀ x, ‖θ x‖ ≤ 1)
-    (hunit : ∀ x, ‖maskedFourier ν θ (fun _ => 1) x‖ = 1)
+    (ω : ℝ) (hω : 0 ≤ ω) (hω1 : ω ≤ 1 / 1000)
+    (hne : ∀ x, |‖maskedFourier ν θ (fun _ => 1) x‖ - 1| ≤ ω)
+    (hcmp : RobustComparison ν θ M)
     (n d : ℕ) (hd : d + n = diagonalDepth M)
     (base : ℝ → ℝ) (B : DepthBase ν M c d base)
     (q : ℝ → ℝ) (hq : UniformContinuous q)
@@ -65,7 +69,8 @@ theorem actual_depth_bound (M c : ℝ) (hM : 1 ≤ M) (hc : 0 < c) (hc1 : c ≤ 
   | succ n ih =>
     have hdc : d≤diagonalDepth M:=by omega
     have hdnext : d+1≤diagonalDepth M:=by omega
-    have hgood x := depth_base_signal_good ν M c d hM hc hc1 hdc hν θ hθm hθ hunit base B x
+    have hgood x := robust_depth_base_signal_good ν M c d hM hc hc1 hdc hν θ hθm hθ ω hω hω1 hne
+        base B x
     have he := diagonalClip_pos M hM
     have he1 : diagonalClip M≤1 := diagonalClip_le_one M hM
     have hclip : (⌊M/m8eta M⌋₊:ℝ)*diagonalClip M≤m8delta M :=
@@ -76,7 +81,7 @@ theorem actual_depth_bound (M c : ℝ) (hM : 1 ≤ M) (hc : 0 < c) (hc1 : c ≤ 
       actual_std_terminal_cover ν θ base q M c (diagonalLambda M c) (diagonalClip M)
       (1/20) (diagonalR M c) (diagonalQ0 M) hM hc hc1
       (diagonalLambda_pos M c hM hc) he he1 (diagonal_lambda_ordinary_cap M c hM) hclip
-      (by norm_num) hν hθm hθ B.measurable B.bounds (fun x=>(hgood x).2.trans (by norm_num))
+      (by norm_num) hν hθm hθ B.measurable B.bounds (fun x=>(hgood x).2)
       hq harg (fun x=>(hgood x).1) le_rfl
     have child (V : Finset (Fin L.length)) (hv : V.card≤diagonalQ0 M) (hne : V.Nonempty) :
         DepthBase ν M c (d+1) (rawMask base L V) :=
@@ -91,7 +96,8 @@ theorem actual_depth_bound (M c : ℝ) (hM : 1 ≤ M) (hc : 0 < c) (hc1 : c ≤ 
       by_cases hV : V=∅
       · subst V
         exact ⟨q,hq,by simpa only [rawMask_empty] using harg⟩
-      · obtain ⟨p,hp,ha,_,_⟩:=depth_base_phase_exists ν M c (d+1) hM hc hc1 hdnext hν θ hθm hθ hunit
+      · obtain ⟨p,hp,ha,_,_⟩:=robust_depth_base_phase_exists ν M c (d+1) hM hc hc1 hdnext hν θ hθm
+            hθ ω hω hω1 hne
           (rawMask base L V) (child V hv (Finset.nonempty_iff_ne_empty.mpr hV))
         exact ⟨p,hp,ha⟩
     let p (V : Finset (Fin L.length)) : ℝ→ℝ :=
@@ -119,7 +125,7 @@ theorem actual_depth_bound (M c : ℝ) (hM : 1 ≤ M) (hc : 0 < c) (hc1 : c ≤ 
       by_cases hV : V=∅
       · subst V
         simpa only [rawMask_empty] using (hgood x).1
-      · exact (depth_base_signal_good ν M c (d+1) hM hc hc1 hdnext hν θ hθm hθ hunit _
+      · exact (robust_depth_base_signal_good ν M c (d+1) hM hc hc1 hdnext hν θ hθm hθ ω hω hω1 hne _
           (child V hv (Finset.nonempty_iff_ne_empty.mpr hV)) x).1
     have hnormalized (V : Finset (Fin L.length)) (hv : V.card≤diagonalQ0 M) (x : ℝ) :
         phaseExp (p V x)=maskedFourier ν θ (fun y=>(rawMask base L V y:ℂ)) x /
@@ -155,10 +161,11 @@ theorem actual_depth_bound (M c : ℝ) (hM : 1 ≤ M) (hc : 0 < c) (hc1 : c ≤ 
     have hN : ¬SeparatedIn (concreteHit ν θ base L (4*diagonalDepth M+2) M)
         (phaseDefect (p ∅)) (2*Real.pi) (diagonalN M c) := by
       simpa only [hp0,diagonalQ0,diagonalN,diagonalT,diagonalJ] using hNo
-    have out := terminal_grouped_step ν θ base M (diagonalLambda M c) (diagonalClip M) (1/20)
+    have out := robust_terminal_grouped_step ν θ base M (diagonalLambda M c) (diagonalClip M) (1/20)
       (depthClip M d) (diagonalR M c) (diagonalDepth M) L hM (by norm_num) (by norm_num)
       hr hν (diagonalLambda_pos M c hM hc).le (diagonal_lam_small M c hM hc.le hc1) he.le
-      (depthClip_nonneg M d hM) hbud hθm hθ B.measurable B.bounds hL hunit B.atzero B.witness
+      (depthClip_nonneg M d hM) hbud hθm hθ B.measurable B.bounds hL ω hω hω1 hne hcmp B.atzero
+          B.witness
       p hp hnormalized (depthValue M c n) (2*Real.pi) (diagonalB M c)
       (depthValue_nonneg M c hM n) (by positivity [Real.pi_pos]) hB hdef (diagonalN M c) hN
     intro t
@@ -172,6 +179,21 @@ theorem actual_depth_bound (M c : ℝ) (hM : 1 ≤ M) (hc : 0 < c) (hc1 : c ≤ 
       positivity
     · have H:=group_D_le_diagonalD M hM
       nlinarith only [H]
+
+theorem actual_depth_bound (M c : ℝ) (hM : 1 ≤ M) (hc : 0 < c) (hc1 : c ≤ 1 / 10 ^ 6)
+    (hν : ν.real Set.univ ≤ M)
+    (θ : ℝ → ℂ) (hθm : Measurable θ) (hθ : ∀ x, ‖θ x‖ ≤ 1)
+    (hunit : ∀ x, ‖maskedFourier ν θ (fun _ => 1) x‖ = 1)
+    (n d : ℕ) (hd : d + n = diagonalDepth M)
+    (base : ℝ → ℝ) (B : DepthBase ν M c d base)
+    (q : ℝ → ℝ) (hq : UniformContinuous q)
+    (harg : ∀ x, rawSignal ν θ base x = (‖rawSignal ν θ base x‖ : ℂ) * phaseExp (q x)) :
+    ∀ t,phaseDefect q t≤depthValue M c n := by
+  refine actual_depth_bound_of_nearunit ν M c hM hc hc1 hν θ hθm hθ 0 le_rfl
+    (by norm_num) ?_ (robust_comparison_of_unimodular ν θ M hM hθm hθ hunit)
+    n d hd base B q hq harg
+  intro x
+  simp only [hunit x, sub_self, abs_zero, le_refl]
 
 /-- Universal explicit constant from the fully instantiated diagonal recursion. -/
 def realLineConstant : ℝ := 84*(diagonalConstant (1/10^6) (8*Real.pi))^4

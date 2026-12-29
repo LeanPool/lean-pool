@@ -76,7 +76,7 @@ theorem reverseGate_smooth (U w z : ℝ → ℝ) (δ r s : ℝ) (b : Bool)
   have he := mul_le_mul_of_nonneg_right (smoothEps_le_one δ hd) (smoothEps_pos δ hd).le
   rw [one_mul] at he
   funext xy
-  unfold reverseGateKernel smoothGate
+  unfold reverseGateKernel gateKernelWith smoothGate
   rw [floorPow_smooth w δ _ r hw hd le_rfl,floorPow_smooth w δ _ r hw hd he,
     floorPow_smooth z δ _ s hz hd le_rfl,floorPow_smooth z δ _ s hz hd he]
 
@@ -258,18 +258,19 @@ theorem smoothFullSquare_continuous (θ : ℝ → ℂ) (U w z : ℝ → ℝ) (δ
         ((continuous_const.mul ((smoothPath_continuous_time w δ hw hd x).comp continuous_fst)).mul
           ((smoothPath_continuous_time z δ hz hd x).comp continuous_snd)))).continuousOn)
 
-theorem smoothFullSquare_from_mesh (θ : ℝ → ℂ) (t : ℝ) (U w z : ℝ → ℝ)
+theorem smoothFullSquare_from_mesh_of_comparison (θ : ℝ → ℂ) (t : ℝ) (U w z : ℝ → ℝ)
     (p : τ → ℝ) (shift : τ → ℝ) (δ M r s : ℝ)
     (hM : 1 ≤ M) (hν : ν.real Set.univ ≤ M)
     (hθm : Measurable θ) (hθ : ∀ x, ‖θ x‖ ≤ 1)
-    (hunit : ∀ x, ‖maskedFourier ν θ (fun _ => 1) x‖ = 1)
     (hUm : Measurable U) (hwm : Measurable w) (hzm : Measurable z)
     (hU : unitBound U) (hw : unitBound w) (hz : unitBound z)
     (hUmean : ∀ y, witnessMean p shift y = (U y : ℂ))
     (hp : ∀ t, 0 ≤ p t) (hp1 : ∑ t, p t = 1) (hweak : mweak ν p (fun t => χ (shift t)) (1 / 1000))
-    (hU0 : U 0 = 1) (hw0 : w 0 = 1) (hz0 : z 0 = 1)
     (hd : 0 < δ) (hr0 : 0 ≤ r) (hr2 : r ≤ 2) (hs0 : 0 ≤ s) (hs2 : s ≤ 2)
     (hseam : 2 * M * δ ≤ 1 / 50)
+    (hcmp : ‖pairTest ν θ t (fun xy => U (difference xy) *
+      smoothPow w δ (min r 1) (difference xy) *
+        smoothPow z δ (min s 1) (difference xy)) - 1‖ ≤ 1 / 1000)
     (hTest1 : ∀ (i j : Fin (meshN M (smoothEps δ) + 1)),
       ‖pairTest ν θ t (smoothGate U w z δ (meshPoint _ i) (meshPoint _ j) false)‖ ≤ 1 / 100)
     (hTest2 : ∀ (i j : Fin (meshN M (smoothEps δ) + 1)),
@@ -306,12 +307,16 @@ theorem smoothFullSquare_from_mesh (θ : ℝ → ℂ) (t : ℝ) (U w z : ℝ →
       simp only [ite_true]
       ring
     rwa [hh] at h2
-  have hgood := reverse_floor_goodness ν θ t U (smoothBase w δ) (smoothBase z δ) p shift e
-    (min r 1) (min s 1) (2/100) (2/100) (1/1000) hθm hθ hunit hUm
+  have hcmp' : ‖pairTest ν θ t
+      (fun xy=>U (difference xy)*floorPow (smoothBase w δ) (e*e) (min r 1) (difference xy)*
+      floorPow (smoothBase z δ) (e*e) (min s 1) (difference xy))-1‖≤1/1000 := by
+    rw [floorPow_smooth w δ _ _ hw hd he2,floorPow_smooth z δ _ _ hz hd he2]
+    exact hcmp
+  have hgood := reverse_floor_goodness_of_comparison ν θ t U (smoothBase w δ) (smoothBase z δ)
+    p shift e (min r 1) (min s 1) (2/100) (2/100) (1/1000) (1/1000) hθm hθ hUm
       (smoothBase_measurable w δ hwm) (smoothBase_measurable z δ hzm) hU
-      (smoothBase_bound w δ hw hd) (smoothBase_bound z δ hz hd) hUmean hU0
-      (smoothBase_zero w δ hd hw0) (smoothBase_zero z δ hd hz0) hp hp1 hweak
-      (smoothEps_pos δ hd).le (smoothEps_le_one δ hd) hr' hs' h1' h2'
+      (smoothBase_bound w δ hw hd) (smoothBase_bound z δ hz hd) hUmean hp hp1 hweak
+      (smoothEps_pos δ hd).le (smoothEps_le_one δ hd) hr' hs' h1' h2' hcmp'
   rw [floorPow_smooth w δ e _ hw hd le_rfl,floorPow_smooth z δ e _ hz hd le_rfl] at hgood
   let v : ℝ→ℝ := fun x=>U x*smoothPow w δ (min r 1) x*smoothPow z δ (min s 1) x
   let V : ℝ→ℝ := fun x=>U x*smoothPath w δ r x*smoothPath z δ s x
@@ -349,6 +354,42 @@ theorem smoothFullSquare_from_mesh (θ : ℝ → ℂ) (t : ℝ) (U w z : ℝ →
   rw [norm_sub_rev] at htri
   change 9/10 < ‖maskedFourier ν θ (fun x => (V x:ℂ)) t‖
   linarith
+
+theorem smoothFullSquare_from_mesh (θ : ℝ → ℂ) (t : ℝ) (U w z : ℝ → ℝ)
+    (p : τ → ℝ) (shift : τ → ℝ) (δ M r s : ℝ)
+    (hM : 1 ≤ M) (hν : ν.real Set.univ ≤ M)
+    (hθm : Measurable θ) (hθ : ∀ x, ‖θ x‖ ≤ 1)
+    (hunit : ∀ x, ‖maskedFourier ν θ (fun _ => 1) x‖ = 1)
+    (hUm : Measurable U) (hwm : Measurable w) (hzm : Measurable z)
+    (hU : unitBound U) (hw : unitBound w) (hz : unitBound z)
+    (hUmean : ∀ y, witnessMean p shift y = (U y : ℂ))
+    (hp : ∀ t, 0 ≤ p t) (hp1 : ∑ t, p t = 1) (hweak : mweak ν p (fun t => χ (shift t)) (1 / 1000))
+    (hU0 : U 0 = 1) (hw0 : w 0 = 1) (hz0 : z 0 = 1)
+    (hd : 0 < δ) (hr0 : 0 ≤ r) (hr2 : r ≤ 2) (hs0 : 0 ≤ s) (hs2 : s ≤ 2)
+    (hseam : 2 * M * δ ≤ 1 / 50)
+    (hTest1 : ∀ (i j : Fin (meshN M (smoothEps δ) + 1)),
+      ‖pairTest ν θ t (smoothGate U w z δ (meshPoint _ i) (meshPoint _ j) false)‖ ≤ 1 / 100)
+    (hTest2 : ∀ (i j : Fin (meshN M (smoothEps δ) + 1)),
+      ‖pairTest ν θ t (smoothGate U z w δ (meshPoint _ i) (meshPoint _ j) true)‖ ≤ 1 / 100) :
+    9/10 < ‖maskedFourier ν θ (fun x=>(U x*smoothPath w δ r x*smoothPath z δ s x:ℝ)) t‖ := by
+  refine smoothFullSquare_from_mesh_of_comparison ν θ t U w z p shift δ M r s
+    hM hν hθm hθ hUm hwm hzm hU hw hz hUmean hp hp1 hweak hd hr0 hr2 hs0 hs2 hseam
+    ?_ hTest1 hTest2
+  have hr' : 0 ≤ min r 1 := le_min hr0 zero_le_one
+  have hs' : 0 ≤ min s 1 := le_min hs0 zero_le_one
+  let comparison : ℝ → ℝ := fun y => U y * smoothPow w δ (min r 1) y * smoothPow z δ (min s 1) y
+  have comparison_measurable : Measurable comparison :=
+    (hUm.mul (smoothPow_measurable w δ _ hwm hw hd hr')).mul
+      (smoothPow_measurable z δ _ hzm hz hd hs')
+  have comparison_bound : unitBound comparison :=
+    unitBound_mul _ _ (unitBound_mul _ _ hU (smoothPow_bounds w δ _ hw hd hr'))
+      (smoothPow_bounds z δ _ hz hd hs')
+  have comparison_zero : comparison 0 = 1 := by
+    simp [comparison, smoothPow, hU0, smoothBase_zero w δ hd hw0, smoothBase_zero z δ hd hz0]
+  change ‖pairTest ν θ t (fun xy => comparison (difference xy)) - 1‖ ≤ _
+  rw [pairTest_comparison ν θ t comparison hθm hθ hunit comparison_measurable
+    (unitBound_abs _ comparison_bound) comparison_zero, sub_self, norm_zero]
+  norm_num
 
 end FourierSmoothGate
 

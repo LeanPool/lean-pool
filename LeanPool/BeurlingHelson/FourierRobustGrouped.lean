@@ -43,6 +43,29 @@ def RobustComparison (θ : ℝ → ℂ) (M : ℝ) : Prop :=
    ‖pairTest ν θ x (fun xy=>U (difference xy)*smoothPow w (m8delta M) r (difference xy)*smoothPow z
        (m8delta M) s (difference xy))-1‖≤1/1000
 
+/-- For a unimodular transform, the smoothed comparison gives exactly one. -/
+theorem robust_comparison_of_unimodular (θ : ℝ → ℂ) (M : ℝ) (hM : 1 ≤ M)
+    (hθm : Measurable θ) (hθ : ∀ x, ‖θ x‖ ≤ 1)
+    (hunit : ∀ x, ‖maskedFourier ν θ (fun _ => 1) x‖ = 1) :
+    RobustComparison ν θ M := by
+  intro U w z r s x hUm hwm hzm hU hw hz hU0 hw0 hz0 _ _ _ hr _ hs _
+  have hδ : 0 < m8delta M := by
+    unfold m8delta
+    have : 0 < M := by linarith
+    positivity
+  let mask : ℝ → ℝ := fun y => U y * smoothPow w (m8delta M) r y * smoothPow z (m8delta M) s y
+  have hmaskm : Measurable mask :=
+    (hUm.mul (smoothPow_measurable w _ r hwm hw hδ hr)).mul
+      (smoothPow_measurable z _ s hzm hz hδ hs)
+  have hmask : unitBound mask :=
+    unitBound_mul _ _ (unitBound_mul _ _ hU (smoothPow_bounds w _ r hw hδ hr))
+      (smoothPow_bounds z _ s hz hδ hs)
+  have hmask0 : mask 0 = 1 := by
+    simp [mask, smoothPow, hU0, smoothBase_zero w _ hδ hw0, smoothBase_zero z _ hδ hz0]
+  change ‖pairTest ν θ x (fun xy => mask (difference xy)) - 1‖ ≤ _
+  rw [pairTest_comparison ν θ x mask hθm hθ hunit hmaskm (unitBound_abs _ hmask) hmask0]
+  norm_num
+
 theorem robust_gateOpen_square (θ : ℝ → ℂ) (t : ℝ) (base : ℝ → ℝ) (L : List MaskRow) (h : ℕ)
     (M γ η : ℝ)
     (A : SmallSubsets L.length h) (i j : Fin L.length) (r s : ℝ)
@@ -243,81 +266,14 @@ theorem robust_concrete_grouped_step (Cctx : ChainContext L) (h0 : ℕ) (M lam e
     (N : ℕ) (hNo : ¬SeparatedIn (concreteHit ν Cctx.θ Cctx.base L (4*h0+2) M)
       (phaseDefect (p ∅)) b₀ N) :
     ∀ t,phaseDefect (p ∅) t≤(64*((N:ℝ)+2)^2*B^2+B)*(C+(b₀+correctionCost Cctx M h0+1)) := by
-  let h := 4*h0+2
-  let G := fun b=>gateOpen ν Cctx.θ Cctx.base L h M b
-  let T := List.finRange L.length
-  let test := actualTest ν Cctx.base L Cctx.γ
-  let v := pairValue ν Cctx
-  let D := correctionCost Cctx M h0
-  have hM : 0≤M := by linarith [H.M_ge_one]
-  have hE : 0≤edgeCost Cctx M := edgeCost_nonnegative Cctx M hM
-  have hD : 0≤D := by unfold D correctionCost;positivity
-  have hcount : T.toFinset.card=L.length := by
-    have ht : T.toFinset=(Finset.univ : Finset (Fin L.length)) := by ext i;simp [T]
-    rw [ht,Finset.card_univ,Fintype.card_fin]
-  have hlocal (A : Finset (Fin L.length)) (b : Fin L.length) : (localUnion ν Cctx A b).card≤h :=
-    (localUnion_card ν Cctx A b h0 hrank).trans (by dsimp [h];omega)
-  have ho : ∀ b∈T.toFinset,IsOpen (G b) := fun b _=>
-    gateOpen_isOpen ν Cctx.θ Cctx.base L h M Cctx.γ (1/(100000*M))
-      H.M_ge_one Cctx.basebound Cctx.basem Cctx.θm Cctx.θbound H.listGood b
-  have hc : ∀ b∈T.toFinset,∀ A,ContinuousOn (v b (kept ν Cctx A,kept ν Cctx (insert b A))) (G b) :=
-      by
-    intro b _ A
-    by_cases hb:b∈A
-    · rw [Finset.insert_eq_of_mem hb]
-      have he : v b (kept ν Cctx A,kept ν Cctx A)=fun _ :ℝ=>0 :=
-          funext (fun x=>by simp [v,pairValue])
-      rw [he]
-      exact continuousOn_const
-    · have he : v b (kept ν Cctx A,kept ν Cctx (insert b A))=fun x=>actualCorrection ν Cctx x A b :=
-        funext (fun x=>pairValue_actual ν Cctx x A b hb)
-      rw [he]
-      exact robust_ctx_continuous ν Cctx h M lam e0 e ω H A b hb (hlocal A b)
-  have hsq : ∀ b∈T.toFinset,∀ c∈T.toFinset,b≠c → ∀ x∈G b∩G c,∀ A⊆(T.toFinset.erase b).erase c,
-      v b (kept ν Cctx A,kept ν Cctx (insert b A)) x+
-      v c (kept ν Cctx (insert b A),kept ν Cctx (insert c (insert b A))) x =
-      v c (kept ν Cctx A,kept ν Cctx (insert c A)) x+
-      v b (kept ν Cctx (insert c A),kept ν Cctx (insert b (insert c A))) x := by
-    intro b _ c _ hbc x hx A hA
-    have hb : b∉A := fun hh=>(Finset.mem_erase.mp (Finset.mem_erase.mp (hA hh)).2).1 rfl
-    have hcA : c∉A := fun hh=>(Finset.mem_erase.mp (hA hh)).1 rfl
-    have hcb : c∉insert b A := by simp [Ne.symm hbc,hcA]
-    have hbc' : b∉insert c A := by simp [hbc,hb]
-    unfold v
-    rw [pairValue_actual ν Cctx x A b hb,pairValue_actual ν Cctx x (insert b A) c hcb,
-      pairValue_actual ν Cctx x A c hcA,pairValue_actual ν Cctx x (insert c A) b hbc']
-    exact robust_ctx_correction_coherence ν Cctx h M lam e0 e ω x H A b c hbc hb hcA
-      (commonUnion_card ν Cctx A b c h0 hrank) hx.1 hx.2
-  have hm : ∀ b∈T.toFinset,∀ x∈G b,∀ A∈(T.toFinset.erase b).powerset,
-      ∃ n:ℤ,p (kept ν Cctx A) x-p (kept ν Cctx (insert b A)) x-
-        v b (kept ν Cctx A,kept ν Cctx (insert b A)) x=2*Real.pi*(n:ℝ) := by
-    intro b _ x hx A hA
-    have hb : b∉A := fun hh=>(Finset.mem_erase.mp (Finset.mem_powerset.mp hA hh)).1 rfl
-    have hh := robust_ctx_congruent ν Cctx h M lam e0 e ω x H A b hb (hlocal A b) hx (fun K=>p K x)
-      (fun V hV=>harg V hV x)
-    unfold PhaseCong at hh
-    obtain ⟨n,hn⟩:=hh
-    refine ⟨-n,?_⟩
-    unfold v
-    rw [pairValue_actual ν Cctx x A b hb,Int.cast_neg]
-    linarith only [hn]
-  have hv : ∀ b∈T.toFinset,∀ x∈G b,∀ A⊆T.toFinset.erase b,
-      |v b (kept ν Cctx A,kept ν Cctx (insert b A)) x|≤D := by
-    intro b _ x hx A hA
-    have hb : b∉A := fun hh=>(Finset.mem_erase.mp (hA hh)).1 rfl
-    unfold v
-    rw [pairValue_actual ν Cctx x A b hb]
-    have HH := robust_ctx_bound ν Cctx h M lam e0 e ω x H A b hb (hlocal A b) hx
-    have hh : ((localUnion ν Cctx A b).card:ℝ)≤2*(h0:ℝ)+1 := by
-      exact_mod_cast localUnion_card ν Cctx A b h0 hrank
-    exact HH.trans (mul_le_mul_of_nonneg_right (by linarith only [hh]) hE)
-  have hH : concreteHit ν Cctx.θ Cctx.base L h M=(⋃ b : {b // b∈T.toFinset},G b.val)ᶜ := by
-    ext x
-    simp [concreteHit,G,T]
-  have hB' : (((h0+1)*(T.toFinset.card+1)^h0:ℕ):ℝ)≤B := by rwa [hcount]
-  apply grouped_cover_step test T (List.nodup_finRange _) (fun i=>by simp [test,actualTest]) h0
-    (fun A _=>hrank A) p hp G ho v hc hsq hm C D b₀ B hC hD hb₀ hB' hv
-    (fun A _=>hdef A) _ hH N hNo
+  let h := 4 * h0 + 2
+  exact concrete_grouped_step_of_corrections ν Cctx h0 M H.M_ge_one H.listGood hrank p hp
+    (robust_ctx_continuous ν Cctx h M lam e0 e ω H)
+    (fun x => robust_ctx_correction_coherence ν Cctx h M lam e0 e ω x H)
+    (fun x A b hb hU hg => robust_ctx_congruent ν Cctx h M lam e0 e ω x H A b hb hU hg
+      (fun V => p V x) (fun V hV => harg V hV x))
+    (fun x => robust_ctx_bound ν Cctx h M lam e0 e ω x H)
+    C b₀ B hC hb₀ hB hdef N hNo
 
 theorem robust_terminalContext_good (θ : ℝ → ℂ) (base : ℝ → ℝ) (M lam ε γ F : ℝ) (R h : ℕ)
     (L : List MaskRow) (hM : 1 ≤ M) (hγ : γ ≤ 1 / 20)
@@ -370,11 +326,7 @@ theorem robust_terminal_grouped_step (θ : ℝ → ℂ) (base : ℝ → ℝ) (M 
       hF hclip
     hθm hθ hbm hb hL ω hω hω1 hne hcmp hBase0 hBase
   have hRank := terminalContext_rank ν θ base M lam ε γ R h0 L hM hγ hγ0 hr hν hθm hθ hbm hb hL
-  have hLen := std_state_length_bound ν base M lam ε γ R L hL
-  have hB' : (((h0+1)*(L.length+1)^h0:ℕ):ℝ)≤B := by
-    apply le_trans _ hB
-    exact_mod_cast
-        (Nat.mul_le_mul_left (h0+1) (Nat.pow_le_pow_left (by omega : L.length+1≤levelCap M*R+1) h0))
+  have hB' := terminalContext_count_bound ν base M lam ε γ R h0 L hL B hB
   exact robust_concrete_grouped_step ν ctx h0 M lam F (((levelCap M:ℝ)+1)*ε) ω hc hRank p hp harg C
       b₀ B hC hb₀ hB' hdef N hNo
 

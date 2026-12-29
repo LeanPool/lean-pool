@@ -93,6 +93,17 @@ theorem terminalContext_rank (θ : ℝ → ℂ) (base : ℝ → ℝ) (M lam ε �
   change (accepted ν base L γ A).card≤h0
   exact_mod_cast hh.trans hr
 
+omit [IsFiniteMeasure ν] in
+/-- Replacing the terminal list length by its standardized bound in the grouped count. -/
+theorem terminalContext_count_bound (base : ℝ → ℝ) (M lam ε γ : ℝ) (R h0 : ℕ)
+    (L : List MaskRow) (hL : StdStateGood ν base M lam ε γ R L) (B : ℝ)
+    (hB : (((h0 + 1) * (levelCap M * R + 1) ^ h0 : ℕ) : ℝ) ≤ B) :
+    (((h0 + 1) * (L.length + 1) ^ h0 : ℕ) : ℝ) ≤ B := by
+  have hLen := std_state_length_bound ν base M lam ε γ R L hL
+  apply le_trans _ hB
+  exact_mod_cast Nat.mul_le_mul_left (h0 + 1)
+    (Nat.pow_le_pow_left (by omega : L.length + 1 ≤ levelCap M * R + 1) h0)
+
 /-- A terminal list obtained by the actual standardized construction feeds
 the exact grouped step; rank and all raw/gate budgets are reconstructed,
 not supplied independently. -/
@@ -120,11 +131,7 @@ theorem terminal_grouped_step (θ : ℝ → ℂ) (base : ℝ → ℝ) (M lam ε 
   have hc := terminalContext_good ν θ base M lam ε γ F R (4*h0+2) L hM hγ hν hlam hlam1 hε hF hclip
     hθm hθ hbm hb hL hunit hBase0 hBase
   have hRank := terminalContext_rank ν θ base M lam ε γ R h0 L hM hγ hγ0 hr hν hθm hθ hbm hb hL
-  have hLen := std_state_length_bound ν base M lam ε γ R L hL
-  have hB' : (((h0+1)*(L.length+1)^h0:ℕ):ℝ)≤B := by
-    apply le_trans _ hB
-    exact_mod_cast
-        (Nat.mul_le_mul_left (h0+1) (Nat.pow_le_pow_left (by omega : L.length+1≤levelCap M*R+1) h0))
+  have hB' := terminalContext_count_bound ν base M lam ε γ R h0 L hL B hB
   exact concrete_grouped_step ν ctx h0 M lam F (((levelCap M:ℝ)+1)*ε) hc hRank p hp harg C b₀ B hC
       hb₀ hB' hdef N hNo
 

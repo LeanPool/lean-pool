@@ -527,46 +527,49 @@ theorem proxy_floor_lipschitz (w : ℝ → ℝ) (δ r s : ℝ) (hw : unitBound w
   unfold diffProxy
   linarith only [h]
 
-/-- The gate kernel: `U` pair product, times a product-minus-difference defect of `w`, times a
-partner factor from `z`. -/
-def gateKernel (U w z : ℝ → ℝ) (δ r s : ℝ) (partnerProxy : Bool) (xy : ℝ × ℝ) : ℝ :=
-  pairProd U xy * (pairProd (floorPow w δ r) xy-diffProxy (floorPow w (δ*δ) r) xy) *
-    (if partnerProxy then diffProxy (floorPow z (δ*δ) s) xy else pairProd (floorPow z δ s) xy)
+/-- The defect of `w` and the partner from `z`, multiplied by the leading pair factor. -/
+def gateKernelWith (leading : ℝ × ℝ → ℝ) (w z : ℝ → ℝ) (δ r s : ℝ)
+    (partnerProxy : Bool) (xy : ℝ × ℝ) : ℝ :=
+  leading xy * (pairProd (floorPow w δ r) xy - diffProxy (floorPow w (δ * δ) r) xy) *
+    (if partnerProxy then diffProxy (floorPow z (δ * δ) s) xy else pairProd (floorPow z δ s) xy)
 
-theorem gateKernel_measurable (U w z : ℝ → ℝ) (δ r s : ℝ) (b : Bool)
-    (hUm : Measurable U) (hwm : Measurable w) (hzm : Measurable z) (hr : 0 ≤ r) (hs : 0 ≤ s) :
-    Measurable (gateKernel U w z δ r s b) := by
+theorem gateKernelWith_measurable (leading : ℝ × ℝ → ℝ) (w z : ℝ → ℝ) (δ r s : ℝ) (b : Bool)
+    (hLeading : Measurable leading) (hwm : Measurable w) (hzm : Measurable z)
+    (hr : 0 ≤ r) (hs : 0 ≤ s) :
+    Measurable (gateKernelWith leading w z δ r s b) := by
   cases b
-  · exact ((pairProd_measurable U hUm).mul
+  · exact (hLeading.mul
       ((pairProd_measurable _ (floorPow_measurable w δ r hwm hr)).sub
       (diffProxy_measurable _ (floorPow_measurable w (δ*δ) r hwm hr)))).mul
       (pairProd_measurable _ (floorPow_measurable z δ s hzm hs))
-  · exact ((pairProd_measurable U hUm).mul
+  · exact (hLeading.mul
       ((pairProd_measurable _ (floorPow_measurable w δ r hwm hr)).sub
       (diffProxy_measurable _ (floorPow_measurable w (δ*δ) r hwm hr)))).mul
       (diffProxy_measurable _ (floorPow_measurable z (δ*δ) s hzm hs))
 
-theorem gateKernel_abs_bound (U w z : ℝ → ℝ) (δ r s : ℝ) (b : Bool)
-    (hU : unitBound U) (hw : unitBound w) (hz : unitBound z) (hδ : 0 ≤ δ) (hδ1 : δ ≤ 1)
-    (hr : 0 ≤ r) (hs : 0 ≤ s) (xy : ℝ × ℝ) : |gateKernel U w z δ r s b xy|≤1 := by
+theorem gateKernelWith_abs_bound (leading : ℝ × ℝ → ℝ) (w z : ℝ → ℝ) (δ r s : ℝ) (b : Bool)
+    (hLeadBound : ∀ xy, |leading xy| ≤ 1) (hw : unitBound w) (hz : unitBound z)
+    (hδ : 0 ≤ δ) (hδ1 : δ ≤ 1)
+    (hr : 0 ≤ r) (hs : 0 ≤ s) (xy : ℝ × ℝ) : |gateKernelWith leading w z δ r s b xy|≤1 := by
   have hδ20 : 0≤δ*δ := mul_nonneg hδ hδ
   have hδ21 : δ*δ≤1 := by nlinarith [mul_le_mul_of_nonneg_right hδ1 hδ]
   have ha := pairProd_bounds _ (floorPow_bounds w δ r hw hδ hδ1 hr)
   have hb := diffProxy_bounds _ (floorPow_bounds w (δ*δ) r hw hδ20 hδ21 hr)
   have hc := pairProd_bounds _ (floorPow_bounds z δ s hz hδ hδ1 hs)
   have hd := diffProxy_bounds _ (floorPow_bounds z (δ*δ) s hz hδ20 hδ21 hs)
-  unfold gateKernel
+  unfold gateKernelWith
   apply abs_mul_bound
-  · exact abs_mul_bound _ _ (unitBound_abs _ (pairProd_bounds U hU) xy)
+  · exact abs_mul_bound _ _ (hLeadBound xy)
         (unitBound_abs_sub _ _ ha hb xy)
   · cases b
     · exact unitBound_abs _ hc xy
     · exact unitBound_abs _ hd xy
 
-theorem gateKernel_lipschitz (U w z : ℝ → ℝ) (δ r s r' s' : ℝ) (b : Bool)
-    (hU : unitBound U) (hw : unitBound w) (hz : unitBound z) (hδ : 0 < δ) (hδ1 : δ ≤ 1)
+theorem gateKernelWith_lipschitz (leading : ℝ × ℝ → ℝ) (w z : ℝ → ℝ) (δ r s r' s' : ℝ) (b : Bool)
+    (hLeadBound : ∀ xy, |leading xy| ≤ 1) (hw : unitBound w) (hz : unitBound z)
+    (hδ : 0 < δ) (hδ1 : δ ≤ 1)
     (hr : 0 ≤ r) (hs : 0 ≤ s) (hr' : 0 ≤ r') (hs' : 0 ≤ s') (xy : ℝ × ℝ) :
-    |gateKernel U w z δ r s b xy-gateKernel U w z δ r' s' b xy|≤
+    |gateKernelWith leading w z δ r s b xy-gateKernelWith leading w z δ r' s' b xy|≤
       4*(-Real.log δ)*(|r-r'|+|s-s'|) := by
   let A : ℝ → ℝ := fun t => pairProd (floorPow w δ t) xy-diffProxy (floorPow w (δ*δ) t) xy
   let B : ℝ → ℝ := fun t => if b then diffProxy (floorPow z (δ*δ) t) xy else pairProd
@@ -597,24 +600,49 @@ theorem gateKernel_lipschitz (U w z : ℝ → ℝ) (δ r s r' s' : ℝ) (b : Boo
     cases b
     · exact pair_floor_lipschitz z δ s s' hz hδ hδ1 hs hs' xy
     · exact proxy_floor_lipschitz z δ s s' hz hδ hδ1 hs hs' xy
-  have hUb : |pairProd U xy|≤1 := unitBound_abs _ (pairProd_bounds U hU) xy
-  change |pairProd U xy*A r*B s-pairProd U xy*A r'*B s'|≤_
-  rw [show pairProd U xy*A r*B s-pairProd U xy*A r'*B s' =
-    pairProd U xy*(A r-A r')*B s+pairProd U xy*A r'*(B s-B s') by ring]
+  have hUb : |leading xy|≤1 := hLeadBound xy
+  change |leading xy*A r*B s-leading xy*A r'*B s'|≤_
+  rw [show leading xy*A r*B s-leading xy*A r'*B s' =
+    leading xy*(A r-A r')*B s+leading xy*A r'*(B s-B s') by ring]
   apply (abs_add_le _ _).trans
   simp only [abs_mul]
-  have h1 : |pairProd U xy| * |A r-A r'| * |B s|≤|A r-A r'| := by
+  have h1 : |leading xy| * |A r-A r'| * |B s|≤|A r-A r'| := by
     calc
-      _ ≤ |pairProd U xy| * |A r-A r'| * 1 :=
+      _ ≤ |leading xy| * |A r-A r'| * 1 :=
         mul_le_mul_of_nonneg_left (hB s hs) (mul_nonneg (abs_nonneg _) (abs_nonneg _))
-      _ = |pairProd U xy| * |A r-A r'| := by ring
+      _ = |leading xy| * |A r-A r'| := by ring
       _ ≤ _ := by simpa using mul_le_mul_of_nonneg_right hUb (abs_nonneg (A r-A r'))
-  have h2 : |pairProd U xy| * |A r'| * |B s-B s'|≤|B s-B s'| := by
-    have hh : |pairProd U xy| * |A r'|≤1 := by
+  have h2 : |leading xy| * |A r'| * |B s-B s'|≤|B s-B s'| := by
+    have hh : |leading xy| * |A r'|≤1 := by
       simpa using mul_le_mul hUb (hA r' hr') (abs_nonneg _) (by norm_num : (0:ℝ)≤1)
     simpa using mul_le_mul_of_nonneg_right hh (abs_nonneg (B s-B s'))
   have hlog : 0≤-Real.log δ := neg_nonneg.mpr (Real.log_nonpos hδ.le hδ1)
   nlinarith only [h1,h2,hAl,hBl,mul_nonneg hlog (abs_nonneg (s-s'))]
+
+/-- The gate kernel: `U` pair product, times a product-minus-difference defect of `w`, times a
+partner factor from `z`. -/
+def gateKernel (U w z : ℝ → ℝ) (δ r s : ℝ) (partnerProxy : Bool) (xy : ℝ × ℝ) : ℝ :=
+  gateKernelWith (pairProd U) w z δ r s partnerProxy xy
+
+theorem gateKernel_measurable (U w z : ℝ → ℝ) (δ r s : ℝ) (b : Bool)
+    (hUm : Measurable U) (hwm : Measurable w) (hzm : Measurable z) (hr : 0 ≤ r) (hs : 0 ≤ s) :
+    Measurable (gateKernel U w z δ r s b) :=
+  gateKernelWith_measurable (pairProd U) w z δ r s b (pairProd_measurable U hUm)
+    hwm hzm hr hs
+
+theorem gateKernel_abs_bound (U w z : ℝ → ℝ) (δ r s : ℝ) (b : Bool)
+    (hU : unitBound U) (hw : unitBound w) (hz : unitBound z) (hδ : 0 ≤ δ) (hδ1 : δ ≤ 1)
+    (hr : 0 ≤ r) (hs : 0 ≤ s) (xy : ℝ × ℝ) : |gateKernel U w z δ r s b xy|≤1 :=
+  gateKernelWith_abs_bound (pairProd U) w z δ r s b
+    (unitBound_abs _ (pairProd_bounds U hU)) hw hz hδ hδ1 hr hs xy
+
+theorem gateKernel_lipschitz (U w z : ℝ → ℝ) (δ r s r' s' : ℝ) (b : Bool)
+    (hU : unitBound U) (hw : unitBound w) (hz : unitBound z) (hδ : 0 < δ) (hδ1 : δ ≤ 1)
+    (hr : 0 ≤ r) (hs : 0 ≤ s) (hr' : 0 ≤ r') (hs' : 0 ≤ s') (xy : ℝ × ℝ) :
+    |gateKernel U w z δ r s b xy-gateKernel U w z δ r' s' b xy|≤
+      4*(-Real.log δ)*(|r-r'|+|s-s'|) :=
+  gateKernelWith_lipschitz (pairProd U) w z δ r s r' s' b
+    (unitBound_abs _ (pairProd_bounds U hU)) hw hz hδ hδ1 hr hs hr' hs' xy
 
 theorem pairTest_diff_bound (θ : ℝ → ℂ) (t : ℝ) (H J : ℝ × ℝ → ℝ) (M ε : ℝ)
     (hM : ν.real Set.univ ≤ M) (hε : 0 ≤ ε)
@@ -636,27 +664,28 @@ theorem pairTest_diff_bound (θ : ℝ → ℂ) (t : ℝ) (H J : ℝ × ℝ → �
     _ ≤ M^2*ε := mul_le_mul_of_nonneg_right
       (FourierMeasureSelfCharge.pairMass_bound ν M hM) hε
 
-theorem gate_mesh_transfer (θ : ℝ → ℂ) (t : ℝ) (U w z : ℝ → ℝ) (δ r s r' s' M : ℝ) (b : Bool)
+theorem gateKernelWith_mesh_transfer (θ : ℝ → ℂ) (t : ℝ) (leading : ℝ × ℝ → ℝ)
+    (w z : ℝ → ℝ) (δ r s r' s' M : ℝ) (b : Bool)
     (hM : 1 ≤ M) (hν : ν.real Set.univ ≤ M)
     (hθm : Measurable θ) (hθ : ∀ x, ‖θ x‖ ≤ 1)
-    (hUm : Measurable U) (hwm : Measurable w) (hzm : Measurable z)
-    (hU : unitBound U) (hw : unitBound w) (hz : unitBound z)
+    (hLeading : Measurable leading) (hwm : Measurable w) (hzm : Measurable z)
+    (hLeadBound : ∀ xy, |leading xy| ≤ 1) (hw : unitBound w) (hz : unitBound z)
     (hδ : 0 < δ) (hδ1 : δ ≤ 1) (hr : 0 ≤ r) (hs : 0 ≤ s) (hr' : 0 ≤ r') (hs' : 0 ≤ s')
     (hNearR : |r - r'| ≤ 1 / (1600 * M ^ 2 * (1 - Real.log δ)))
     (hNearS : |s - s'| ≤ 1 / (1600 * M ^ 2 * (1 - Real.log δ)))
-    (hTest : ‖pairTest ν θ t (gateKernel U w z δ r' s' b)‖ ≤ 1 / 100) :
-    ‖pairTest ν θ t (gateKernel U w z δ r s b)‖≤2/100 := by
+    (hTest : ‖pairTest ν θ t (gateKernelWith leading w z δ r' s' b)‖ ≤ 1 / 100) :
+    ‖pairTest ν θ t (gateKernelWith leading w z δ r s b)‖≤2/100 := by
   let L := -Real.log δ
   have hL : 0≤L := neg_nonneg.mpr (Real.log_nonpos hδ.le hδ1)
   let ε := 4*L*(|r-r'|+|s-s'|)
   have hε : 0≤ε := by dsimp [ε]; positivity
-  have hdiff := pairTest_diff_bound ν θ t (gateKernel U w z δ r s b)
-    (gateKernel U w z δ r' s' b) M ε hν hε hθm hθ
-    (gateKernel_measurable U w z δ r s b hUm hwm hzm hr hs)
-    (gateKernel_measurable U w z δ r' s' b hUm hwm hzm hr' hs')
-    (gateKernel_abs_bound U w z δ r s b hU hw hz hδ.le hδ1 hr hs)
-    (gateKernel_abs_bound U w z δ r' s' b hU hw hz hδ.le hδ1 hr' hs')
-    (gateKernel_lipschitz U w z δ r s r' s' b hU hw hz hδ hδ1 hr hs hr' hs')
+  have hdiff := pairTest_diff_bound ν θ t (gateKernelWith leading w z δ r s b)
+    (gateKernelWith leading w z δ r' s' b) M ε hν hε hθm hθ
+    (gateKernelWith_measurable leading w z δ r s b hLeading hwm hzm hr hs)
+    (gateKernelWith_measurable leading w z δ r' s' b hLeading hwm hzm hr' hs')
+    (gateKernelWith_abs_bound leading w z δ r s b hLeadBound hw hz hδ.le hδ1 hr hs)
+    (gateKernelWith_abs_bound leading w z δ r' s' b hLeadBound hw hz hδ.le hδ1 hr' hs')
+    (gateKernelWith_lipschitz leading w z δ r s r' s' b hLeadBound hw hz hδ hδ1 hr hs hr' hs')
   have hMp : 0<M := by linarith
   have hNear : |r-r'|+|s-s'|≤2/(1600*M^2*(1+L)) := by
     change |r-r'|≤1/(1600*M^2*(1-Real.log δ)) at hNearR
@@ -676,9 +705,23 @@ theorem gate_mesh_transfer (θ : ℝ → ℂ) (t : ℝ) (U w z : ℝ → ℝ) (�
       apply (div_le_iff₀ (by positivity)).mpr
       linarith
     nlinarith only [hm,hsmall]
-  have htri := norm_sub_norm_le (pairTest ν θ t (gateKernel U w z δ r s b))
-    (pairTest ν θ t (gateKernel U w z δ r' s' b))
+  have htri := norm_sub_norm_le (pairTest ν θ t (gateKernelWith leading w z δ r s b))
+    (pairTest ν θ t (gateKernelWith leading w z δ r' s' b))
   linarith
+
+theorem gate_mesh_transfer (θ : ℝ → ℂ) (t : ℝ) (U w z : ℝ → ℝ) (δ r s r' s' M : ℝ) (b : Bool)
+    (hM : 1 ≤ M) (hν : ν.real Set.univ ≤ M)
+    (hθm : Measurable θ) (hθ : ∀ x, ‖θ x‖ ≤ 1)
+    (hUm : Measurable U) (hwm : Measurable w) (hzm : Measurable z)
+    (hU : unitBound U) (hw : unitBound w) (hz : unitBound z)
+    (hδ : 0 < δ) (hδ1 : δ ≤ 1) (hr : 0 ≤ r) (hs : 0 ≤ s) (hr' : 0 ≤ r') (hs' : 0 ≤ s')
+    (hNearR : |r - r'| ≤ 1 / (1600 * M ^ 2 * (1 - Real.log δ)))
+    (hNearS : |s - s'| ≤ 1 / (1600 * M ^ 2 * (1 - Real.log δ)))
+    (hTest : ‖pairTest ν θ t (gateKernel U w z δ r' s' b)‖ ≤ 1 / 100) :
+    ‖pairTest ν θ t (gateKernel U w z δ r s b)‖≤2/100 :=
+  gateKernelWith_mesh_transfer ν θ t (pairProd U) w z δ r s r' s' M b hM hν hθm hθ
+    (pairProd_measurable U hUm) hwm hzm (unitBound_abs _ (pairProd_bounds U hU))
+    hw hz hδ hδ1 hr hs hr' hs' hNearR hNearS hTest
 
 theorem χ_time_continuous (x : ℝ) : Continuous (fun t => χ t x) := by
   unfold χ
@@ -867,6 +910,21 @@ theorem mesh_cover (M δ r : ℝ) (hM : 1 ≤ M) (hδ : 0 < δ) (hδ1 : δ ≤ 1
   rw [abs_of_nonneg (sub_nonneg.mpr hpr)]
   exact hdist.trans (one_div_le_one_div_of_le hpos hN)
 
+theorem gateKernelWith_all_mesh_transfer (θ : ℝ → ℂ) (t : ℝ) (leading : ℝ × ℝ → ℝ)
+    (w z : ℝ → ℝ) (δ M r s : ℝ) (b : Bool)
+    (hM : 1 ≤ M) (hν : ν.real Set.univ ≤ M)
+    (hθm : Measurable θ) (hθ : ∀ x, ‖θ x‖ ≤ 1)
+    (hLeading : Measurable leading) (hwm : Measurable w) (hzm : Measurable z)
+    (hLeadBound : ∀ xy, |leading xy| ≤ 1) (hw : unitBound w) (hz : unitBound z)
+    (hδ : 0 < δ) (hδ1 : δ ≤ 1) (hr0 : 0 ≤ r) (hr1 : r ≤ 1) (hs0 : 0 ≤ s) (hs1 : s ≤ 1)
+    (hTest : ∀ (i j : Fin (meshN M δ + 1)),
+      ‖pairTest ν θ t (gateKernelWith leading w z δ (meshPoint _ i) (meshPoint _ j) b)‖ ≤ 1 / 100) :
+    ‖pairTest ν θ t (gateKernelWith leading w z δ r s b)‖≤2/100 := by
+  obtain ⟨i,hi0,hi1,hi⟩ := mesh_cover M δ r hM hδ hδ1 hr0 hr1
+  obtain ⟨j,hj0,hj1,hj⟩ := mesh_cover M δ s hM hδ hδ1 hs0 hs1
+  exact gateKernelWith_mesh_transfer ν θ t leading w z δ r s _ _ M b hM hν hθm hθ
+    hLeading hwm hzm hLeadBound hw hz hδ hδ1 hr0 hs0 hi0 hj0 hi hj (hTest i j)
+
 theorem all_mesh_gate_transfer (θ : ℝ → ℂ) (t : ℝ) (U w z : ℝ → ℝ) (δ M r s : ℝ) (b : Bool)
     (hM : 1 ≤ M) (hν : ν.real Set.univ ≤ M)
     (hθm : Measurable θ) (hθ : ∀ x, ‖θ x‖ ≤ 1)
@@ -875,11 +933,10 @@ theorem all_mesh_gate_transfer (θ : ℝ → ℂ) (t : ℝ) (U w z : ℝ → ℝ
     (hδ : 0 < δ) (hδ1 : δ ≤ 1) (hr0 : 0 ≤ r) (hr1 : r ≤ 1) (hs0 : 0 ≤ s) (hs1 : s ≤ 1)
     (hTest : ∀ (i j : Fin (meshN M δ + 1)),
       ‖pairTest ν θ t (gateKernel U w z δ (meshPoint _ i) (meshPoint _ j) b)‖ ≤ 1 / 100) :
-    ‖pairTest ν θ t (gateKernel U w z δ r s b)‖≤2/100 := by
-  obtain ⟨i,hi0,hi1,hi⟩ := mesh_cover M δ r hM hδ hδ1 hr0 hr1
-  obtain ⟨j,hj0,hj1,hj⟩ := mesh_cover M δ s hM hδ hδ1 hs0 hs1
-  exact gate_mesh_transfer ν θ t U w z δ r s _ _ M b hM hν hθm hθ hUm hwm hzm hU hw hz
-    hδ hδ1 hr0 hs0 hi0 hj0 hi hj (hTest i j)
+    ‖pairTest ν θ t (gateKernel U w z δ r s b)‖≤2/100 :=
+  gateKernelWith_all_mesh_transfer ν θ t (pairProd U) w z δ M r s b hM hν hθm hθ
+    (pairProd_measurable U hUm) hwm hzm (unitBound_abs _ (pairProd_bounds U hU))
+    hw hz hδ hδ1 hr0 hr1 hs0 hs1 hTest
 
 theorem full_square_from_mesh (θ : ℝ → ℂ) (t : ℝ) (U w z : ℝ → ℝ) (δ M r s : ℝ)
     (hM : 1 ≤ M) (hν : ν.real Set.univ ≤ M)
@@ -906,7 +963,7 @@ theorem full_square_from_mesh (θ : ℝ → ℂ) (t : ℝ) (U w z : ℝ → ℝ)
       fun xy => pairProd U xy * diffProxy (floorPow w (δ*δ) (min r 1)) xy *
         (pairProd (floorPow z δ (min s 1)) xy-diffProxy (floorPow z (δ*δ) (min s 1)) xy) := by
     funext xy
-    unfold gateKernel
+    unfold gateKernel gateKernelWith
     simp only [ite_true]
     ring
   rw [he2] at h2
@@ -952,7 +1009,7 @@ theorem single_edge_from_mesh (θ : ℝ → ℂ) (t : ℝ) (U w : ℝ → ℝ) (
         fun xy => pairProd U xy * (pairProd (floorPow w δ (meshPoint _ i)) xy-
           diffProxy (floorPow w (δ*δ) (meshPoint _ i)) xy) := by
       funext xy
-      unfold gateKernel
+      unfold gateKernel gateKernelWith
       simp [floorPow_one_mask δ _ hδ1,pairProd]
     rw [he]
     exact hTest i
@@ -961,7 +1018,7 @@ theorem single_edge_from_mesh (θ : ℝ → ℂ) (t : ℝ) (U w : ℝ → ℝ) (
           (gateKernel U (fun _ => 1) w δ (meshPoint _ i) (meshPoint _ j) true)‖≤1/100 := by
     have he : gateKernel U (fun _ => 1) w δ (meshPoint _ i) (meshPoint _ j) true = fun _ => 0 := by
       funext xy
-      unfold gateKernel
+      unfold gateKernel gateKernelWith
       simp [floorPow_one_mask δ _ hδ1,floorPow_one_mask (δ*δ) _ hδ21,pairProd,diffProxy]
     rw [he]
     simp [pairTest]

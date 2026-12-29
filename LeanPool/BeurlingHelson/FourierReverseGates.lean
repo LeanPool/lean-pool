@@ -205,14 +205,12 @@ theorem reverse_pair_telescope (θ : ℝ → ℂ) (t : ℝ) (U W a b c d : ℝ �
     _ = (pairTest ν θ t Y-pairTest ν θ t R)+(pairTest ν θ t L-pairTest ν θ t Y) := by ring
     _ = _ := by rw [h1,h2]
 
-theorem reverse_floor_goodness (θ : ℝ → ℂ) (x : ℝ) (U w z : ℝ → ℝ)
-    (p : τ → ℝ) (s : τ → ℝ) (δ r q e₁ e₂ V : ℝ)
+theorem reverse_floor_goodness_of_comparison (θ : ℝ → ℂ) (x : ℝ) (U w z : ℝ → ℝ)
+    (p : τ → ℝ) (s : τ → ℝ) (δ r q e₁ e₂ V e₃ : ℝ)
     (hθm : Measurable θ) (hθ : ∀ y, ‖θ y‖ ≤ 1)
-    (hunit : ∀ x, ‖maskedFourier ν θ (fun _ => 1) x‖ = 1)
     (hUm : Measurable U) (hwm : Measurable w) (hzm : Measurable z)
     (hU : unitBound U) (hw : unitBound w) (hz : unitBound z)
     (hUmean : ∀ y, witnessMean p s y = (U y : ℂ))
-    (hU0 : U 0 = 1) (hw0 : w 0 = 1) (hz0 : z 0 = 1)
     (hp : ∀ t, 0 ≤ p t) (hp1 : ∑ t, p t = 1)
     (hweak : mweak ν p (fun t => χ (s t)) V)
     (hδ : 0 ≤ δ) (hδ1 : δ ≤ 1) (hr : 0 ≤ r) (hq : 0 ≤ q)
@@ -220,8 +218,11 @@ theorem reverse_floor_goodness (θ : ℝ → ℂ) (x : ℝ) (U w z : ℝ → ℝ
       (pairProd (floorPow w δ r) xy - diffProxy (floorPow w (δ * δ) r) xy) *
       pairProd (floorPow z δ q) xy)‖ ≤ e₁)
     (hg₂ : ‖pairTest ν θ x (fun xy => diffProxy U xy * diffProxy (floorPow w (δ * δ) r) xy *
-      (pairProd (floorPow z δ q) xy - diffProxy (floorPow z (δ * δ) q) xy))‖ ≤ e₂) :
-    |‖maskedFourier ν θ (fun y => (U y*floorPow w δ r y*floorPow z δ q y:ℝ)) x‖^2-1|≤e₁+e₂+V := by
+      (pairProd (floorPow z δ q) xy - diffProxy (floorPow z (δ * δ) q) xy))‖ ≤ e₂)
+    (hcmp : ‖pairTest ν θ x (fun xy => U (difference xy) *
+      floorPow w (δ * δ) r (difference xy) * floorPow z (δ * δ) q (difference xy)) - 1‖ ≤ e₃) :
+    |‖maskedFourier ν θ (fun y => (U y*floorPow w δ r y*floorPow z δ q y:ℝ)) x‖^2-1|≤e₁+e₂+V+e₃ :=
+      by
   have hδ20 : 0≤δ*δ := mul_nonneg hδ hδ
   have hδ21 : δ*δ≤1 := by nlinarith [mul_le_mul_of_nonneg_right hδ1 hδ]
   let A := pairProd U
@@ -263,18 +264,54 @@ theorem reverse_floor_goodness (θ : ℝ → ℂ) (x : ℝ) (U w z : ℝ → ℝ
     unfold A a c m pairProd
     ring
   have heR : (fun xy => B xy*b xy*d xy) = fun xy => M (difference xy) := rfl
-  have hM : unitBound M := unitBound_mul _ _
-    (unitBound_mul _ _ hU (floorPow_bounds w (δ*δ) r hw hδ20 hδ21 hr))
-      (floorPow_bounds z (δ*δ) q hz hδ20 hδ21 hq)
-  have hMm : Measurable M := (hUm.mul (floorPow_measurable w (δ*δ) r hwm hr)).mul
-    (floorPow_measurable z (δ*δ) q hzm hq)
-  have hM0 : M 0=1 := by
-      unfold M floorPow; rw [hU0,hw0,hz0,max_eq_left hδ21,Real.one_rpow,Real.one_rpow]; norm_num
-  rw [heL,heR,pairTest_square ν θ x m,
-    pairTest_comparison ν θ x M hθm hθ hunit hMm (unitBound_abs _ hM) hM0] at h
-  change ‖((‖maskedFourier ν θ (fun y => (m y:ℂ)) x‖^2:ℝ):ℂ)-1‖≤_ at h
-  rw [←Complex.ofReal_one,←Complex.ofReal_sub,Complex.norm_real,Real.norm_eq_abs] at h
-  exact h
+  rw [heL,heR,pairTest_square ν θ x m] at h
+  have hcmp' : ‖pairTest ν θ x (fun xy=>M (difference xy))-1‖≤e₃ := hcmp
+  have htotal : ‖((‖maskedFourier ν θ (fun y=>(m y:ℂ)) x‖^2:ℝ):ℂ)-1‖≤e₁+e₂+V+e₃ := by
+    calc
+      _=‖(((‖maskedFourier ν θ (fun y=>(m y:ℂ)) x‖^2:ℝ):ℂ)-pairTest ν θ x
+          (fun xy=>M (difference xy)))+
+        (pairTest ν θ x (fun xy=>M (difference xy))-1)‖:=by congr 1;ring
+      _≤_ := (norm_add_le _ _).trans (add_le_add h hcmp')
+  change ‖((‖maskedFourier ν θ (fun y => (m y:ℂ)) x‖^2:ℝ):ℂ)-1‖≤_ at htotal
+  rw [←Complex.ofReal_one,←Complex.ofReal_sub,Complex.norm_real,Real.norm_eq_abs] at htotal
+  exact htotal
+
+theorem reverse_floor_goodness (θ : ℝ → ℂ) (x : ℝ) (U w z : ℝ → ℝ)
+    (p : τ → ℝ) (s : τ → ℝ) (δ r q e₁ e₂ V : ℝ)
+    (hθm : Measurable θ) (hθ : ∀ y, ‖θ y‖ ≤ 1)
+    (hunit : ∀ x, ‖maskedFourier ν θ (fun _ => 1) x‖ = 1)
+    (hUm : Measurable U) (hwm : Measurable w) (hzm : Measurable z)
+    (hU : unitBound U) (hw : unitBound w) (hz : unitBound z)
+    (hUmean : ∀ y, witnessMean p s y = (U y : ℂ))
+    (hU0 : U 0 = 1) (hw0 : w 0 = 1) (hz0 : z 0 = 1)
+    (hp : ∀ t, 0 ≤ p t) (hp1 : ∑ t, p t = 1)
+    (hweak : mweak ν p (fun t => χ (s t)) V)
+    (hδ : 0 ≤ δ) (hδ1 : δ ≤ 1) (hr : 0 ≤ r) (hq : 0 ≤ q)
+    (hg₁ : ‖pairTest ν θ x (fun xy => diffProxy U xy *
+      (pairProd (floorPow w δ r) xy - diffProxy (floorPow w (δ * δ) r) xy) *
+      pairProd (floorPow z δ q) xy)‖ ≤ e₁)
+    (hg₂ : ‖pairTest ν θ x (fun xy => diffProxy U xy * diffProxy (floorPow w (δ * δ) r) xy *
+      (pairProd (floorPow z δ q) xy - diffProxy (floorPow z (δ * δ) q) xy))‖ ≤ e₂) :
+    |‖maskedFourier ν θ (fun y => (U y*floorPow w δ r y*floorPow z δ q y:ℝ)) x‖^2-1|≤e₁+e₂+V := by
+  let comparison : ℝ → ℝ := fun y => U y * floorPow w (δ * δ) r y * floorPow z (δ * δ) q y
+  have hδ20 : 0 ≤ δ * δ := mul_nonneg hδ hδ
+  have hδ21 : δ * δ ≤ 1 := by nlinarith [mul_le_mul_of_nonneg_right hδ1 hδ]
+  have comparison_measurable : Measurable comparison :=
+    (hUm.mul (floorPow_measurable w (δ * δ) r hwm hr)).mul
+      (floorPow_measurable z (δ * δ) q hzm hq)
+  have comparison_bound : unitBound comparison :=
+    unitBound_mul _ _ (unitBound_mul _ _ hU (floorPow_bounds w _ r hw hδ20 hδ21 hr))
+      (floorPow_bounds z _ q hz hδ20 hδ21 hq)
+  have comparison_zero : comparison 0 = 1 := by
+    unfold comparison floorPow
+    rw [hU0, hw0, hz0, max_eq_left hδ21, Real.one_rpow, Real.one_rpow]
+    norm_num
+  have hcmp : ‖pairTest ν θ x (fun xy => comparison (difference xy)) - 1‖ ≤ 0 := by
+    rw [pairTest_comparison ν θ x comparison hθm hθ hunit comparison_measurable
+      (unitBound_abs _ comparison_bound) comparison_zero, sub_self, norm_zero]
+  simpa only [add_zero] using
+    reverse_floor_goodness_of_comparison ν θ x U w z p s δ r q e₁ e₂ V 0
+      hθm hθ hUm hwm hzm hU hw hz hUmean hp hp1 hweak hδ hδ1 hr hq hg₁ hg₂ hcmp
 
 theorem reverse_full_path_square (θ : ℝ → ℂ) (t : ℝ) (U w z : ℝ → ℝ)
     (p : τ → ℝ) (shift : τ → ℝ) (δ r s M e₁ e₂ e₃ : ℝ)
@@ -340,53 +377,27 @@ theorem reverse_full_path_square (θ : ℝ → ℂ) (t : ℝ) (U w z : ℝ → �
 /-- The gate kernel of `gateKernel` with the factor from `U` evaluated at the difference instead of
 as a product. -/
 def reverseGateKernel (U w z : ℝ → ℝ) (δ r s : ℝ) (partnerProxy : Bool) (xy : ℝ × ℝ) : ℝ :=
-  diffProxy U xy * (pairProd (floorPow w δ r) xy-diffProxy (floorPow w (δ*δ) r) xy) *
-    (if partnerProxy then diffProxy (floorPow z (δ*δ) s) xy else pairProd (floorPow z δ s) xy)
+  gateKernelWith (diffProxy U) w z δ r s partnerProxy xy
 
 theorem reverseGateKernel_measurable (U w z : ℝ → ℝ) (δ r s : ℝ) (b : Bool)
     (hUm : Measurable U) (hwm : Measurable w) (hzm : Measurable z) (hr : 0 ≤ r) (hs : 0 ≤ s) :
-    Measurable (reverseGateKernel U w z δ r s b) := by
-  cases b
-  · exact ((diffProxy_measurable U hUm).mul
-      ((pairProd_measurable _ (floorPow_measurable w δ r hwm hr)).sub
-      (diffProxy_measurable _ (floorPow_measurable w (δ*δ) r hwm hr)))).mul
-      (pairProd_measurable _ (floorPow_measurable z δ s hzm hs))
-  · exact ((diffProxy_measurable U hUm).mul
-      ((pairProd_measurable _ (floorPow_measurable w δ r hwm hr)).sub
-      (diffProxy_measurable _ (floorPow_measurable w (δ*δ) r hwm hr)))).mul
-      (diffProxy_measurable _ (floorPow_measurable z (δ*δ) s hzm hs))
+    Measurable (reverseGateKernel U w z δ r s b) :=
+  gateKernelWith_measurable (diffProxy U) w z δ r s b (diffProxy_measurable U hUm)
+    hwm hzm hr hs
 
 theorem reverseGateKernel_abs_bound (U w z : ℝ → ℝ) (δ r s : ℝ) (b : Bool)
     (hU : unitBound U) (hw : unitBound w) (hz : unitBound z) (hδ : 0 ≤ δ) (hδ1 : δ ≤ 1)
-    (hr : 0 ≤ r) (hs : 0 ≤ s) (xy : ℝ × ℝ) : |reverseGateKernel U w z δ r s b xy|≤1 := by
-  have hδ20 : 0≤δ*δ := mul_nonneg hδ hδ
-  have hδ21 : δ*δ≤1 := by nlinarith [mul_le_mul_of_nonneg_right hδ1 hδ]
-  have ha := pairProd_bounds _ (floorPow_bounds w δ r hw hδ hδ1 hr)
-  have hb := diffProxy_bounds _ (floorPow_bounds w (δ*δ) r hw hδ20 hδ21 hr)
-  have hc := pairProd_bounds _ (floorPow_bounds z δ s hz hδ hδ1 hs)
-  have hd := diffProxy_bounds _ (floorPow_bounds z (δ*δ) s hz hδ20 hδ21 hs)
-  unfold reverseGateKernel
-  apply abs_mul_bound
-  · exact abs_mul_bound _ _ (unitBound_abs _ (diffProxy_bounds U hU) xy)
-        (unitBound_abs_sub _ _ ha hb xy)
-  · cases b
-    · exact unitBound_abs _ hc xy
-    · exact unitBound_abs _ hd xy
+    (hr : 0 ≤ r) (hs : 0 ≤ s) (xy : ℝ × ℝ) : |reverseGateKernel U w z δ r s b xy|≤1 :=
+  gateKernelWith_abs_bound (diffProxy U) w z δ r s b
+    (unitBound_abs _ (diffProxy_bounds U hU)) hw hz hδ hδ1 hr hs xy
 
 theorem reverseGateKernel_lipschitz (U w z : ℝ → ℝ) (δ r s r' s' : ℝ) (b : Bool)
     (hU : unitBound U) (hw : unitBound w) (hz : unitBound z) (hδ : 0 < δ) (hδ1 : δ ≤ 1)
     (hr : 0 ≤ r) (hs : 0 ≤ s) (hr' : 0 ≤ r') (hs' : 0 ≤ s') (xy : ℝ × ℝ) :
     |reverseGateKernel U w z δ r s b xy-reverseGateKernel U w z δ r' s' b xy|≤
-      4*(-Real.log δ)*(|r-r'|+|s-s'|) := by
-  let U0 : ℝ→ℝ := fun _ => Real.sqrt (U (difference xy))
-  have hU0 : unitBound U0 := fun _ => ⟨Real.sqrt_nonneg _,by
-    change Real.sqrt (U (difference xy))≤1
-    simpa using Real.sqrt_le_sqrt (hU (difference xy)).2⟩
-  have he (r s : ℝ) : reverseGateKernel U w z δ r s b xy=gateKernel U0 w z δ r s b xy := by
-    unfold reverseGateKernel gateKernel pairProd U0 diffProxy
-    rw [Real.mul_self_sqrt (hU (difference xy)).1]
-  rw [he r s,he r' s']
-  exact gateKernel_lipschitz U0 w z δ r s r' s' b hU0 hw hz hδ hδ1 hr hs hr' hs' xy
+      4*(-Real.log δ)*(|r-r'|+|s-s'|) :=
+  gateKernelWith_lipschitz (diffProxy U) w z δ r s r' s' b
+    (unitBound_abs _ (diffProxy_bounds U hU)) hw hz hδ hδ1 hr hs hr' hs' xy
 
 theorem reverse_gate_mesh_transfer (θ : ℝ → ℂ) (t : ℝ) (U w z : ℝ → ℝ) (δ r s r' s' M : ℝ)
     (b : Bool)
@@ -398,40 +409,10 @@ theorem reverse_gate_mesh_transfer (θ : ℝ → ℂ) (t : ℝ) (U w z : ℝ →
     (hNearR : |r - r'| ≤ 1 / (1600 * M ^ 2 * (1 - Real.log δ)))
     (hNearS : |s - s'| ≤ 1 / (1600 * M ^ 2 * (1 - Real.log δ)))
     (hTest : ‖pairTest ν θ t (reverseGateKernel U w z δ r' s' b)‖ ≤ 1 / 100) :
-    ‖pairTest ν θ t (reverseGateKernel U w z δ r s b)‖≤2/100 := by
-  let L := -Real.log δ
-  have hL : 0≤L := neg_nonneg.mpr (Real.log_nonpos hδ.le hδ1)
-  let ε := 4*L*(|r-r'|+|s-s'|)
-  have hε : 0≤ε := by dsimp [ε]; positivity
-  have hdiff := pairTest_diff_bound ν θ t (reverseGateKernel U w z δ r s b)
-    (reverseGateKernel U w z δ r' s' b) M ε hν hε hθm hθ
-    (reverseGateKernel_measurable U w z δ r s b hUm hwm hzm hr hs)
-    (reverseGateKernel_measurable U w z δ r' s' b hUm hwm hzm hr' hs')
-    (reverseGateKernel_abs_bound U w z δ r s b hU hw hz hδ.le hδ1 hr hs)
-    (reverseGateKernel_abs_bound U w z δ r' s' b hU hw hz hδ.le hδ1 hr' hs')
-    (reverseGateKernel_lipschitz U w z δ r s r' s' b hU hw hz hδ hδ1 hr hs hr' hs')
-  have hMp : 0<M := by linarith
-  have hNear : |r-r'|+|s-s'|≤2/(1600*M^2*(1+L)) := by
-    change |r-r'|≤1/(1600*M^2*(1-Real.log δ)) at hNearR
-    change |s-s'|≤1/(1600*M^2*(1-Real.log δ)) at hNearS
-    dsimp [L]
-    rw [show 1+-Real.log δ=1-Real.log δ by ring]
-    rw [show (2:ℝ)/(1600*M^2*(1-Real.log δ)) =
-        1/(1600*M^2*(1-Real.log δ))+1/(1600*M^2*(1-Real.log δ)) by ring]
-    exact add_le_add hNearR hNearS
-  have hεbound : M^2*ε≤1/100 := by
-    dsimp [ε]
-    have hm := mul_le_mul_of_nonneg_left hNear (show 0≤M^2*(4*L) by positivity)
-    have hcalc : M^2*(4*L)*(2/(1600*M^2*(1+L))) = L/(200*(1+L)) := by
-      field_simp; ring
-    rw [hcalc] at hm
-    have hsmall : L/(200*(1+L))≤(1/100:ℝ) := by
-      apply (div_le_iff₀ (by positivity)).mpr
-      linarith
-    nlinarith only [hm,hsmall]
-  have htri := norm_sub_norm_le (pairTest ν θ t (reverseGateKernel U w z δ r s b))
-    (pairTest ν θ t (reverseGateKernel U w z δ r' s' b))
-  linarith
+    ‖pairTest ν θ t (reverseGateKernel U w z δ r s b)‖≤2/100 :=
+  gateKernelWith_mesh_transfer ν θ t (diffProxy U) w z δ r s r' s' M b hM hν hθm hθ
+    (diffProxy_measurable U hUm) hwm hzm (unitBound_abs _ (diffProxy_bounds U hU))
+    hw hz hδ hδ1 hr hs hr' hs' hNearR hNearS hTest
 
 theorem all_reverse_mesh_gate_transfer (θ : ℝ → ℂ) (t : ℝ) (U w z : ℝ → ℝ) (δ M r s : ℝ) (b : Bool)
     (hM : 1 ≤ M) (hν : ν.real Set.univ ≤ M)
@@ -441,11 +422,10 @@ theorem all_reverse_mesh_gate_transfer (θ : ℝ → ℂ) (t : ℝ) (U w z : ℝ
     (hδ : 0 < δ) (hδ1 : δ ≤ 1) (hr0 : 0 ≤ r) (hr1 : r ≤ 1) (hs0 : 0 ≤ s) (hs1 : s ≤ 1)
     (hTest : ∀ (i j : Fin (meshN M δ + 1)),
       ‖pairTest ν θ t (reverseGateKernel U w z δ (meshPoint _ i) (meshPoint _ j) b)‖ ≤ 1 / 100) :
-    ‖pairTest ν θ t (reverseGateKernel U w z δ r s b)‖≤2/100 := by
-  obtain ⟨i,hi0,hi1,hi⟩ := mesh_cover M δ r hM hδ hδ1 hr0 hr1
-  obtain ⟨j,hj0,hj1,hj⟩ := mesh_cover M δ s hM hδ hδ1 hs0 hs1
-  exact reverse_gate_mesh_transfer ν θ t U w z δ r s _ _ M b hM hν hθm hθ hUm hwm hzm hU hw hz
-    hδ hδ1 hr0 hs0 hi0 hj0 hi hj (hTest i j)
+    ‖pairTest ν θ t (reverseGateKernel U w z δ r s b)‖≤2/100 :=
+  gateKernelWith_all_mesh_transfer ν θ t (diffProxy U) w z δ M r s b hM hν hθm hθ
+    (diffProxy_measurable U hUm) hwm hzm (unitBound_abs _ (diffProxy_bounds U hU))
+    hw hz hδ hδ1 hr0 hr1 hs0 hs1 hTest
 
 theorem reverse_full_square_from_mesh (θ : ℝ → ℂ) (t : ℝ) (U w z : ℝ → ℝ) (p : τ → ℝ)
     (shift : τ → ℝ) (δ M r s : ℝ)
@@ -474,7 +454,7 @@ theorem reverse_full_square_from_mesh (θ : ℝ → ℂ) (t : ℝ) (U w z : ℝ 
       fun xy => diffProxy U xy * diffProxy (floorPow w (δ*δ) (min r 1)) xy *
         (pairProd (floorPow z δ (min s 1)) xy-diffProxy (floorPow z (δ*δ) (min s 1)) xy) := by
     funext xy
-    unfold reverseGateKernel
+    unfold reverseGateKernel gateKernelWith
     simp only [ite_true]
     ring
   rw [he2] at h2
@@ -508,7 +488,7 @@ theorem reverse_single_edge_from_mesh (θ : ℝ → ℂ) (t : ℝ) (U w : ℝ �
         fun xy => diffProxy U xy * (pairProd (floorPow w δ (meshPoint _ i)) xy-
           diffProxy (floorPow w (δ*δ) (meshPoint _ i)) xy) := by
       funext xy
-      unfold reverseGateKernel
+      unfold reverseGateKernel gateKernelWith
       simp [floorPow_one_mask δ _ hδ1,pairProd]
     rw [he]
     exact hTest i
@@ -518,7 +498,7 @@ theorem reverse_single_edge_from_mesh (θ : ℝ → ℂ) (t : ℝ) (U w : ℝ �
     have he : reverseGateKernel U (fun _ => 1) w δ (meshPoint _ i) (meshPoint _ j) true = fun _ =>
         0 := by
       funext xy
-      unfold reverseGateKernel
+      unfold reverseGateKernel gateKernelWith
       simp [floorPow_one_mask δ _ hδ1,floorPow_one_mask (δ*δ) _ hδ21,pairProd,diffProxy]
     rw [he]
     simp [pairTest]

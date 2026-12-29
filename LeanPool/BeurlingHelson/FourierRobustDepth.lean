@@ -7,7 +7,8 @@ Authors: John Tripodo
 
 module
 
-public import LeanPool.BeurlingHelson.FourierDiagonalInduction
+public import LeanPool.BeurlingHelson.FourierDiagonalDepth
+public import LeanPool.BeurlingHelson.FourierExactSeriesTransfer
 public import LeanPool.BeurlingHelson.FourierStandardizedStateProducts
 
 /-! # Robust base signal and phase estimates by depth -/

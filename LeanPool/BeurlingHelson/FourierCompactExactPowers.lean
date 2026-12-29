@@ -13,6 +13,7 @@ public import LeanPool.BeurlingHelson.FourierCompactActualPowers
 public import LeanPool.BeurlingHelson.FourierCompactPowerRoot
 public import LeanPool.BeurlingHelson.FourierCompactHaar
 public import LeanPool.BeurlingHelson.FourierNativeCompact
+public import LeanPool.BeurlingHelson.FourierCompactFullTolerance
 
 /-! # Exact phase representations and powers on compact groups -/
 
@@ -114,13 +115,8 @@ theorem native_nearunit_exact_phase (f : C(G, ℂ))
     ∃ (P:C(G,ℝ)) (k:FourierNativeCompact.Characters G),
       (∀ x,f x/(‖f x‖:ℂ)=phaseExp (P x)*(AddCircle.toCircle (k x):ℂ)) ∧
       ∀ x y,Real.log (2+|P x-P y|)≤realLineConstant*M^8*(Real.log (2*M))^2 := by
-  obtain ⟨P,k,hP,_⟩:=FourierNativeCompact.native_compact_nearunit_series_phase_transfer f c hs he M
-      hM hMass hne
-  refine ⟨P,k,hP,?_⟩
-  exact compact_phase_oscillation_all_characters FourierNativeCompact.forget
-      FourierNativeCompact.forget_inj
-    FourierNativeCompact.forget_continuous c hs f he M hM hMass
-    (fun x=>(hne x).trans (by linarith [tolerance_pos M])) P k hP
+  exact FourierCompactFullTolerance.native_compact_full_tolerance_phase f c hs he M hM hMass
+    (fun x => (hne x).trans (by linarith [tolerance_pos M]))
 
 
 variable [MeasurableSpace G] [BorelSpace G]
