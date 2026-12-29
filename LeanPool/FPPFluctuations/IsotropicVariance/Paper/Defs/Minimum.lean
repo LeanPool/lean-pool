@@ -188,7 +188,7 @@ lemma isCompact_admissible (M : ℕ) {s : ℝ} (hs : 0 ≤ s) (τ : Pt m) :
   intro i
   rw [dist_eq_norm]
   refine (norm_sub_le_of_admissible hs hx i).trans ?_
-  have : (i : ℝ) ≤ M := by exact_mod_cast Nat.lt_succ_iff.1 i.2
+  have : (i : ℝ) ≤ M := by exact_mod_cast Nat.lt_succ_iff.1 i.isLt
   nlinarith
 
 lemma isAdmissible_straight (M : ℕ) (s : ℝ) (hs : 0 ≤ s) (τ : Pt m) :
@@ -264,7 +264,7 @@ theorem exists_isLexLeastMinimizer (b : ℝ) {σ : Pt m → ℝ} {s : ℝ} (h : 
   have hval : slabMinimum b σ M s τ = slabSum b σ M s τ x₀ := by
     refine le_antisymm (ciInf_le hbdd ⟨x₀, hx₀⟩) ?_
     have : Nonempty {x : Fin (M + 1) → Pt m // IsAdmissible M s τ x} := ⟨⟨x₀, hx₀⟩⟩
-    exact le_ciInf fun x => hmin x.2
+    exact le_ciInf fun x => hmin x.property
   have hMn : IsCompact ({x : Fin (M + 1) → Pt m | IsAdmissible M s τ x} ∩
       slabSum b σ M s τ ⁻¹' {slabSum b σ M s τ x₀}) :=
     hA.of_isClosed_subset (hcont.preimage_isClosed_of_isClosed (isClosed_admissible M s τ)
@@ -272,7 +272,7 @@ theorem exists_isLexLeastMinimizer (b : ℝ) {σ : Pt m → ℝ} {s : ℝ} (h : 
   obtain ⟨sel, -, hsel⟩ := Infra.Selection.exists_measurable_lexMinimizer (Ω := Unit)
     _ (hMn.image continuous_flatCoords) ⟨_, x₀, ⟨hx₀, rfl⟩, rfl⟩ (fun _ _ => 0)
     (fun _ => continuous_const) (fun _ => measurable_const)
-  obtain ⟨x, ⟨hxA, hxv⟩, hxs⟩ := (sel ()).2
+  obtain ⟨x, ⟨hxA, hxv⟩, hxs⟩ := (sel ()).property
   refine ⟨x, hxA, ?_, fun x' hx'A hx'v => ?_⟩
   · rw [hval]
     exact hxv
