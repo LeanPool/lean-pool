@@ -23,6 +23,7 @@ from pathlib import Path
 
 from lean_pool.exposition.cones import compute_cone_metrics
 from lean_pool.exposition.layout import compute_layout
+from lean_pool.exposition.source_reader import read_source
 from lean_pool.exposition.source_text import (
     ModuleSkeleton,
     SourceFile,
@@ -77,7 +78,7 @@ class SourceCache:
             path = self.repo_root.joinpath(*module.split(".")).with_suffix(".lean")
             if path.is_file():
                 text = path.read_text(encoding="utf-8")
-                self._files[module] = SourceFile.from_text(text)
+                self._files[module] = read_source(text)
             else:
                 logger.warning("source file missing for module %s: %s", module, path)
                 self._files[module] = None
