@@ -77,8 +77,11 @@ def _outputs(root: Path) -> tuple[bytes, ...]:
 
 def test_warm_cache_and_refresh_match_cold_outputs(repository: Path) -> None:
     """Warm builds skip Lean completely; forced extraction produces identical data."""
-    assert not any(item.cached for item in _run(repository))
+    results = _run(repository)
+    assert not any(item.cached for item in results)
     expected = _outputs(repository)
+    extraction.combine(results, tuple(repository / name for name in OUTPUTS))
+    assert _outputs(repository) == expected
     assert [json.loads(line)["m"] for line in expected[0].splitlines()] == [
         "LeanPool.A",
         "LeanPool.B",

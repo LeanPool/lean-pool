@@ -17,7 +17,7 @@ import shutil
 import subprocess
 import tempfile
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from concurrent.futures import Future, ThreadPoolExecutor, as_completed
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -333,7 +333,9 @@ def extract_project(
 
 
 def combine(
-    results: list[Extraction], destinations: tuple[Path, Path], omitted: set[str]
+    results: list[Extraction],
+    destinations: tuple[Path, Path],
+    omitted: Iterable[str] = (),
 ) -> None:
     """Concatenate in project order and exclude records owned by omitted projects."""
     omitted_modules = {f"LeanPool.{project}" for project in omitted}
