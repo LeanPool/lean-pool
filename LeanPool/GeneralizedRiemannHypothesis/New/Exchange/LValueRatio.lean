@@ -26,7 +26,7 @@ variable {P : Parameters} {D : Data P}
 /-- Pairs are finitely many. -/
 instance Data.finite_pair : Finite (@Pair P D) := .of_injective (β := Set.Iic (fun _ ↦ ⌊_⌋₊) ×
   Set.Icc 1 _ × AutChar.tameChars D.finite_isChosen.toFinset) (fun p ↦
-  ⟨⟨_, id (Nat.le_floor <| p.9 ·)⟩, ⟨_, p.z_mem⟩, (_, _),
+  ⟨⟨_, id (Nat.le_floor <| p.c_le ·)⟩, ⟨_, p.z_mem⟩, (_, _),
   id ⟨by simpa [Set.apply_rangeSplitting Pair.c] using p.hasWeight.mul (Set.rangeSplitting
   Pair.c ⟨_, p, rfl⟩).hasWeight.inv, by simp_all [Pair.ψ_eq_one]⟩⟩) (by rintro ⟨⟩ ⟨⟩; aesop)
 
