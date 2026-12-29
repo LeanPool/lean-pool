@@ -38,7 +38,7 @@ theorem spatialSchwartz_realSchwartzSpatialTest (f : SpatialSchwartz)
 
 theorem tsupport_realSchwartzSpatialTest_subset (f : SpatialSchwartz)
     (hc : HasCompactSupport f) :
-    tsupport (realSchwartzSpatialTest f hc).1 ⊆ tsupport f :=
+    tsupport (realSchwartzSpatialTest f hc).val ⊆ tsupport f :=
   tsupport_comp_subset (g := Complex.re) (by simp) f
 
 theorem hasCompactSupport_massiveSchwartzCauchy {m : ℝ} (hm : 0 < m)
@@ -58,7 +58,7 @@ noncomputable def spatialCauchyTest {m : ℝ} (hm : 0 < m) (t : ℝ)
     (f g : SpatialTestFunction) : SpatialTestFunction :=
   realSchwartzSpatialTest (massiveSchwartzCauchy m t (spatialSchwartz f) (spatialSchwartz g))
     (hasCompactSupport_massiveSchwartzCauchy hm t _ _
-      (f.2.2.comp_left Complex.ofReal_zero) (g.2.2.comp_left Complex.ofReal_zero))
+      (f.property.2.comp_left Complex.ofReal_zero) (g.property.2.comp_left Complex.ofReal_zero))
 
 theorem spatialSchwartz_spatialCauchyTest {m : ℝ} (hm : 0 < m) (t : ℝ)
     (f g : SpatialTestFunction) :
@@ -70,9 +70,9 @@ theorem spatialSchwartz_spatialCauchyTest {m : ℝ} (hm : 0 < m) (t : ℝ)
 
 theorem tsupport_spatialCauchyTest_subset {m r : ℝ} (hm : 0 < m) (hr : 0 ≤ r)
     (t : ℝ) (x₀ : EuclideanSpace ℝ (Fin 3)) (f g : SpatialTestFunction)
-    (hf : tsupport f.1 ⊆ Metric.closedBall x₀ r)
-    (hg : tsupport g.1 ⊆ Metric.closedBall x₀ r) :
-    tsupport (spatialCauchyTest hm t f g).1 ⊆ Metric.closedBall x₀ (r + |t|) :=
+    (hf : tsupport f.val ⊆ Metric.closedBall x₀ r)
+    (hg : tsupport g.val ⊆ Metric.closedBall x₀ r) :
+    tsupport (spatialCauchyTest hm t f g).val ⊆ Metric.closedBall x₀ (r + |t|) :=
   (tsupport_realSchwartzSpatialTest_subset _ _).trans
     (tsupport_massiveSchwartzCauchy_subset hm hr t _ _
       ((tsupport_spatialSchwartz_subset f).trans hf)

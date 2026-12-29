@@ -35,8 +35,8 @@ namespace VacuumBellSeparation
 
 theorem oneParticle_zero (m : ℝ) (p : EuclideanSpace ℝ (Fin 3)) :
     oneParticle m 0 p = 0 := by
-  have h : ∀ x : Spacetime, (((0 : RealTestFunction).1 x : ℝ) : ℂ) = 0 := fun x => by
-    have h0 : (0 : RealTestFunction).1 x = 0 := rfl
+  have h : ∀ x : Spacetime, (((0 : RealTestFunction).val x : ℝ) : ℂ) = 0 := fun x => by
+    have h0 : (0 : RealTestFunction).val x = 0 := rfl
     rw [h0, Complex.ofReal_zero]
   unfold oneParticle
   simp only [h, mul_zero, MeasureTheory.integral_zero]

@@ -99,7 +99,7 @@ theorem hasDerivAt_planarWeightedSchwartz_toL2
       Complex.ofReal_neg, neg_mul] using
       (hasDerivAt_planarEnergyWeight a x₀ x R t).ofReal_comp.mul_const (f x)
   · exact ((memLp_two_iff_integrable_sq_norm f.continuous.aestronglyMeasurable).mp
-      (f.memLp 2)).const_mul (4 * C ^ 2)
+      (f.memLp 2 two_ne_zero)).const_mul (4 * C ^ 2)
   · filter_upwards [self_mem_nhdsWithin] with s hs
     refine Eventually.of_forall fun x => ?_
     have hslope := norm_slope_planarWeightedSchwartz_le a x₀ x R s t hs f hC

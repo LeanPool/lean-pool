@@ -55,7 +55,7 @@ theorem exists_ambient_weakStar_Bell_sequence_of_all_normal_maximal
     [SeparableSpace H] [Nontrivial H]
     (A B : VonNeumannAlgebra H) (hcomm : Commuting A B)
     (hmax : ∀ φ : NormalStateSpace (jointAlgebra A B),
-      jointSignedBellCorrelation A B φ.1 = Real.sqrt 2) :
+      jointSignedBellCorrelation A B φ.val = Real.sqrt 2) :
     ∃ T : ℕ → (jointAlgebra A B).toStarSubalgebra,
       (∀ n, T n ∈ jointNormalizedBellOperators A B) ∧
       Tendsto (fun n => coefficientWeakDualHomeomorph (fullOperatorAlgebra H)

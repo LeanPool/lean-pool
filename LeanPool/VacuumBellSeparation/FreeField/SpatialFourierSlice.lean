@@ -28,7 +28,7 @@ namespace VacuumBellSeparation
 noncomputable def spatialFourierSlice (f : SpatialTestFunction)
     (p a : EuclideanSpace ℝ (Fin 3)) : ℂ → ℂ :=
   compactExpTransform (fun x => -(Complex.I * (⟪a, x⟫_ℝ : ℂ)))
-    (fun x => Complex.exp (-(Complex.I * (⟪p, x⟫_ℝ : ℂ))) * (f.1 x : ℂ))
+    (fun x => Complex.exp (-(Complex.I * (⟪p, x⟫_ℝ : ℂ))) * (f.val x : ℂ))
 
 theorem analyticOnNhd_spatialFourierSlice (f : SpatialTestFunction)
     (p a : EuclideanSpace ℝ (Fin 3)) :
@@ -39,8 +39,8 @@ theorem analyticOnNhd_spatialFourierSlice (f : SpatialTestFunction)
   · exact (Complex.continuous_exp.comp
       (continuous_const.mul (Complex.continuous_ofReal.comp
         (continuous_const.inner continuous_id))).neg).mul
-      (Complex.continuous_ofReal.comp f.2.1.continuous)
-  · exact (f.2.2.comp_left Complex.ofReal_zero).mul_left
+      (Complex.continuous_ofReal.comp f.property.1.continuous)
+  · exact (f.property.2.comp_left Complex.ofReal_zero).mul_left
 
 theorem spatialFourierSlice_ofReal (f : SpatialTestFunction)
     (p a : EuclideanSpace ℝ (Fin 3)) (t : ℝ) :

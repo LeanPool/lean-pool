@@ -38,7 +38,7 @@ theorem wedgeWave_spatialTranslate_edge_norm_sq (m ℓ θ : ℝ)
   ring
 
 theorem spacetime_shiftedWedge_contour_norm {m : ℝ} (hm : 0 < m) (ℓ : ℝ)
-    (F : RealTestFunction) (hF : tsupport F.1 ⊆ leftWedge ℓ)
+    (F : RealTestFunction) (hF : tsupport F.val ⊆ leftWedge ℓ)
     {c : ℝ} (hc : 0 ≤ c) (hc2 : c ≤ 1 / 2) :
     ∃ χ : Lp ℂ 2 (oneParticleMeasure m),
       (oneParticleL2 hm F, χ) ∈ (shiftedWedgeExponential hm ℓ c).graph ∧
@@ -62,8 +62,8 @@ theorem spacetime_shiftedWedge_contour_norm {m : ℝ} (hm : 0 < m) (ℓ : ℝ)
       (wedgeWave_spatialTranslate_edge_norm_sq m ℓ (2 * Real.pi * c) F p)
 
 theorem tsupport_compLorentz_subset_wedge (Λ : Spacetime ≃L[ℝ] Spacetime)
-    (ℓ : ℝ) (F : RealTestFunction) (hF : tsupport F.1 ⊆ Λ '' leftWedge ℓ) :
-    tsupport (F.compCLE Λ).1 ⊆ leftWedge ℓ := by
+    (ℓ : ℝ) (F : RealTestFunction) (hF : tsupport F.val ⊆ Λ '' leftWedge ℓ) :
+    tsupport (F.compCLE Λ).val ⊆ leftWedge ℓ := by
   rw [RealTestFunction.tsupport_compCLE]
   intro x hx
   obtain ⟨y, hy, he⟩ := hF hx
@@ -73,7 +73,7 @@ theorem timeZero_lorentzWedge_contour_norm {m : ℝ} (hm : 0 < m) (ℓ : ℝ)
     (Λ : Spacetime ≃L[ℝ] Spacetime) (hΛ : IsLorentzMap Λ)
     (hfuture : IsOrthochronousMap Λ)
     (F : RealTestFunction) (u : TimeZeroSource) (heq : oneParticleL2 hm F = timeZeroL2 hm u)
-    (hF : tsupport F.1 ⊆ Λ '' leftWedge ℓ)
+    (hF : tsupport F.val ⊆ Λ '' leftWedge ℓ)
     {c : ℝ} (hc : 0 ≤ c) (hc2 : c ≤ 1 / 2) :
     ∃ χ : Lp ℂ 2 (oneParticleMeasure m),
       (timeZeroL2 hm u, χ) ∈

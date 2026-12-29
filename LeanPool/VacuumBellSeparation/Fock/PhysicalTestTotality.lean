@@ -54,8 +54,8 @@ variable {m : ℝ} (hm : 0 < m)
 
 /-- Literal real rescaling of an original compact spacetime test. -/
 def scaleTest (t : ℝ) (F : RealTestFunction) : RealTestFunction :=
-  ⟨fun x => t • F.1 x, F.2.1.const_smul t,
-    F.2.2.smul_left (f := fun _ : Spacetime => t)⟩
+  ⟨fun x => t • F.val x, F.property.1.const_smul t,
+    F.property.2.smul_left (f := fun _ : Spacetime => t)⟩
 
 theorem oneParticle_scaleTest (t : ℝ) (F : RealTestFunction)
     (p : EuclideanSpace ℝ (Fin 3)) :

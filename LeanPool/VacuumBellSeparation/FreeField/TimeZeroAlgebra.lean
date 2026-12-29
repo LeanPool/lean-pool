@@ -46,7 +46,7 @@ theorem timeZeroLocalAlgebra_mono (V : FreeFieldVacuum m H) (hm : 0 < m)
 theorem FreeFieldVacuum.timeZeroWeyl_mem_timeZeroLocalAlgebra
     (V : FreeFieldVacuum m H) (hm : 0 < m)
     {U : Set (EuclideanSpace ℝ (Fin 3))} (u : TimeZeroSource)
-    (hf : tsupport u.1.1 ⊆ U) (hg : tsupport u.2.1 ⊆ U) :
+    (hf : tsupport u.1.val ⊆ U) (hg : tsupport u.2.val ⊆ U) :
     V.timeZeroWeyl hm u ∈ timeZeroLocalAlgebra V hm U :=
   subset_generatedVNA _ ⟨u, hf, hg, rfl⟩
 

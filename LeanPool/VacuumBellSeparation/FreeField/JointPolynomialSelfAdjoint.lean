@@ -45,18 +45,18 @@ theorem jointPhysicalPolynomial_kernel_symmetric (F : (Fin 6 → ℂ) → ℂ)
 
 theorem jointPhysicalPolynomial_test_integral_swap (F : (Fin 6 → ℂ) → ℂ)
     (s : ℝ) (n : ℕ) (f g : SpatialTestFunction) :
-    (∫ x : JointKernelSpace, (f.1 x.fst : ℂ) * (g.1 x.snd : ℂ) *
+    (∫ x : JointKernelSpace, (f.val x.fst : ℂ) * (g.val x.snd : ℂ) *
       eval (jointPhysicalMidpoint s (jointComplexCoordinates x)) (jointMidpointPolynomial F n)) =
-    (∫ x : JointKernelSpace, (g.1 x.fst : ℂ) * (f.1 x.snd : ℂ) *
+    (∫ x : JointKernelSpace, (g.val x.fst : ℂ) * (f.val x.snd : ℂ) *
       eval (jointPhysicalMidpoint s (jointComplexCoordinates x))
         (jointMidpointPolynomial F n)) := by
-  rw [← integral_jointKernel_swap (fun x => (f.1 x.fst : ℂ) * (g.1 x.snd : ℂ) *
+  rw [← integral_jointKernel_swap (fun x => (f.val x.fst : ℂ) * (g.val x.snd : ℂ) *
     eval (jointPhysicalMidpoint s (jointComplexCoordinates x)) (jointMidpointPolynomial F n))]
   apply integral_congr_ae
   exact Filter.Eventually.of_forall fun x => by
     beta_reduce
     rw [jointPhysicalPolynomial_kernel_symmetric]
-    change (f.1 x.snd : ℂ) * (g.1 x.fst : ℂ) * _ = _
+    change (f.val x.snd : ℂ) * (g.val x.fst : ℂ) * _ = _
     ring
 
 theorem jointFieldMomentPolynomial_isSelfAdjoint {μ : ℝ} (hμ : 0 < μ)
@@ -67,7 +67,7 @@ theorem jointFieldMomentPolynomial_isSelfAdjoint {μ : ℝ} (hμ : 0 < μ)
   apply completionOperator_isSelfAdjoint_of_test_pairings
   intro x y
   rw [real_inner_comm, jointPhysicalPolynomial_field_pairing, jointPhysicalPolynomial_field_pairing]
-  exact congrArg Complex.re (jointPhysicalPolynomial_test_integral_swap F s n y.1.1 x.1.1)
+  exact congrArg Complex.re (jointPhysicalPolynomial_test_integral_swap F s n y.val.1 x.val.1)
 
 theorem jointMomentumMomentPolynomial_isSelfAdjoint {μ : ℝ} (hμ : 0 < μ)
     (U : Set (EuclideanSpace ℝ (Fin 3))) (v : JointSourceMomentFamily hμ U)
@@ -78,7 +78,7 @@ theorem jointMomentumMomentPolynomial_isSelfAdjoint {μ : ℝ} (hμ : 0 < μ)
   intro x y
   rw [real_inner_comm, jointPhysicalPolynomial_momentum_pairing,
     jointPhysicalPolynomial_momentum_pairing]
-  exact congrArg Complex.re (jointPhysicalPolynomial_test_integral_swap F s n y.1.2 x.1.2)
+  exact congrArg Complex.re (jointPhysicalPolynomial_test_integral_swap F s n y.val.2 x.val.2)
 
 theorem jointPolynomialKernelOperator_isSelfAdjoint {μ s : ℝ}
     (hμ : 0 < μ) (hs : 600 ≤ s) (v : JointSourceMomentFamily hμ (jointSourceRegion s)) (n : ℕ) :

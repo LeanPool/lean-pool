@@ -31,7 +31,7 @@ variable {m : ℝ} (hm : 0 < m) (S : Submodule ℝ TimeZeroSource)
 /-- Finite source test inclusion represented by `u.1`. -/
 noncomputable def finiteSourceTestInclusion :
     FiniteSourceSpace hm S →ₗᵢ[ℝ] SourceTestSpace hm U where
-  toFun u := ⟨u.1, hSU u.2⟩
+  toFun u := ⟨u.val, hSU u.property⟩
   map_add' _ _ := Subtype.ext rfl
   map_smul' _ _ := Subtype.ext rfl
   norm_map' _ := rfl

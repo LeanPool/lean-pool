@@ -132,8 +132,9 @@ theorem boostCLM_boostCLM_neg (η : ℝ) (x : Spacetime) : boostCLM η (boostCLM
 
 /-- The boost of rapidity `η` along `𝐞₁` as a continuous linear automorphism of spacetime. -/
 noncomputable def boost (η : ℝ) : Spacetime ≃L[ℝ] Spacetime :=
-  ContinuousLinearEquiv.equivOfInverse (boostCLM η) (boostCLM (-η))
-    (boostCLM_neg_boostCLM η) (boostCLM_boostCLM_neg η)
+  ContinuousLinearEquiv.ofContinuousLinearMap (boostCLM η) (boostCLM (-η))
+    (ContinuousLinearMap.ext (boostCLM_boostCLM_neg η))
+    (ContinuousLinearMap.ext (boostCLM_neg_boostCLM η))
 
 /-- `Λ(η) x = boostCLM η x`. -/
 theorem boost_apply (η : ℝ) (x : Spacetime) : boost η x = boostCLM η x :=
@@ -461,11 +462,11 @@ theorem integral_shellBoost_mul_weight {m : ℝ} (hm : m ≠ 0) (η : ℝ)
 of spacetime, again a real test function. -/
 noncomputable def RealTestFunction.compCLE (Λ : Spacetime ≃L[ℝ] Spacetime)
     (F : RealTestFunction) : RealTestFunction :=
-  ⟨F.1 ∘ Λ, F.2.1.comp Λ.contDiff, F.2.2.comp_homeomorph Λ.toHomeomorph⟩
+  ⟨F.val ∘ Λ, F.property.1.comp Λ.contDiff, F.property.2.comp_homeomorph Λ.toHomeomorph⟩
 
 /-- `(F ∘ Λ)(x) = F(Λ x)`. -/
 theorem RealTestFunction.compCLE_apply (Λ : Spacetime ≃L[ℝ] Spacetime) (F : RealTestFunction)
-    (x : Spacetime) : (F.compCLE Λ).1 x = F.1 (Λ x) :=
+    (x : Spacetime) : (F.compCLE Λ).val x = F.val (Λ x) :=
   rfl
 
 /-- `(F + G) ∘ Λ = F ∘ Λ + G ∘ Λ`. -/
@@ -476,17 +477,17 @@ theorem RealTestFunction.compCLE_add (Λ : Spacetime ≃L[ℝ] Spacetime) (F G :
 /-- `(F ∘ Λ⁻¹) ∘ Λ = F`. -/
 theorem RealTestFunction.compCLE_symm_compCLE (Λ : Spacetime ≃L[ℝ] Spacetime)
     (F : RealTestFunction) : (F.compCLE Λ.symm).compCLE Λ = F :=
-  Subtype.ext (funext fun x => congrArg F.1 (Λ.symm_apply_apply x))
+  Subtype.ext (funext fun x => congrArg F.val (Λ.symm_apply_apply x))
 
 /-- `(F ∘ Λ) ∘ Λ⁻¹ = F`. -/
 theorem RealTestFunction.compCLE_compCLE_symm (Λ : Spacetime ≃L[ℝ] Spacetime)
     (F : RealTestFunction) : (F.compCLE Λ).compCLE Λ.symm = F :=
-  Subtype.ext (funext fun x => congrArg F.1 (Λ.apply_symm_apply x))
+  Subtype.ext (funext fun x => congrArg F.val (Λ.apply_symm_apply x))
 
 /-- `tsupport (F ∘ Λ) = Λ⁻¹ (tsupport F)`. -/
 theorem RealTestFunction.tsupport_compCLE (Λ : Spacetime ≃L[ℝ] Spacetime)
-    (F : RealTestFunction) : tsupport (F.compCLE Λ).1 = Λ ⁻¹' tsupport F.1 :=
-  tsupport_comp_eq_preimage F.1 Λ.toHomeomorph
+    (F : RealTestFunction) : tsupport (F.compCLE Λ).val = Λ ⁻¹' tsupport F.val :=
+  tsupport_comp_eq_preimage F.val Λ.toHomeomorph
 
 /-- Covariance of `κ_m` under a volume-preserving automorphism `Λ` of spacetime: if the plane
 waves satisfy `ω_m(𝐩) x⁰ - ⟪𝐩, 𝐱⟫ = ω_m(𝐪) y⁰ - ⟪𝐪, 𝐲⟫` with `y = Λ x`, for all `x`, then
@@ -502,9 +503,9 @@ theorem oneParticle_compCLE {m : ℝ} (Λ : Spacetime ≃L[ℝ] Spacetime)
       oneParticleIntegrand m F q (Λ x) := by
     intro x
     change Complex.exp (Complex.I * ((dispersion m p * x.1 - ⟪p, x.2⟫_ℝ : ℝ) : ℂ)) *
-        ((F.1 (Λ x) : ℝ) : ℂ) =
+        ((F.val (Λ x) : ℝ) : ℂ) =
       Complex.exp (Complex.I * ((dispersion m q * (Λ x).1 - ⟪q, (Λ x).2⟫_ℝ : ℝ) : ℂ)) *
-        ((F.1 (Λ x) : ℝ) : ℂ)
+        ((F.val (Λ x) : ℝ) : ℂ)
     rw [hphase x]
   calc oneParticle m (F.compCLE Λ) p
       = ∫ x : Spacetime, oneParticleIntegrand m F q (Λ x) := by
@@ -609,8 +610,6 @@ noncomputable def FreeFieldVacuum.lorentz {m : ℝ} (V : FreeFieldVacuum m H)
     exact V.weyl_mul (F.compCLE Λ) (G.compCLE Λ)
   vacuum_norm := V.vacuum_norm
   vacuum_weyl F := by
-    change ⟪V.vacuum, V.weyl (F.compCLE Λ) V.vacuum⟫_ℂ =
-      ((Real.exp (-((oneParticleInner m F F).re / 2)) : ℝ) : ℂ)
     rw [← hΛ F F]
     exact V.vacuum_weyl (F.compCLE Λ)
   cyclic := by
@@ -663,7 +662,7 @@ theorem FreeFieldVacuum.localAlgebra_lorentz {m : ℝ} (V : FreeFieldVacuum m H)
     refine ⟨G.compCLE Λ.symm, ?_, ?_⟩
     · intro x hx
       rw [RealTestFunction.tsupport_compCLE] at hx
-      have hx' : Λ.symm x ∈ tsupport G.1 := hx
+      have hx' : Λ.symm x ∈ tsupport G.val := hx
       have h := hG hx'
       rwa [Set.mem_preimage, ContinuousLinearEquiv.apply_symm_apply] at h
     · change V.weyl G = V.weyl ((G.compCLE Λ.symm).compCLE Λ)

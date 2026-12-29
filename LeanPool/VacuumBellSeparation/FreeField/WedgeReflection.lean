@@ -101,7 +101,7 @@ theorem norm_physicalWedgeReflection {m : ℝ} (hm : 0 < m)
   exact hn.trans (R.norm_map ψ)
 
 theorem wedgeWaveL2_upper_eq_reflection {m : ℝ} (hm : 0 < m) (F : RealTestFunction)
-    (hF : tsupport F.1 ⊆ leftWedge 0) :
+    (hF : tsupport F.val ⊆ leftWedge 0) :
     wedgeWaveL2 hm F hF ((Real.pi : ℂ) * Complex.I) (by simp [Real.pi_pos.le]) =
       physicalWedgeReflection hm (oneParticleL2 hm F) := by
   apply Lp.ext

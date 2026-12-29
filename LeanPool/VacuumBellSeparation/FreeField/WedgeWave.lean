@@ -29,12 +29,12 @@ open scoped InnerProductSpace ComplexConjugate
 : ℂ)`. -/
 noncomputable def wedgeWave (m : ℝ) (F : RealTestFunction) (ζ : ℂ)
     (p : EuclideanSpace ℝ (Fin 3)) : ℂ :=
-  ∫ x : Spacetime, Complex.exp (Complex.I * boostPhase m (-ζ) p x) * (F.1 x : ℂ)
+  ∫ x : Spacetime, Complex.exp (Complex.I * boostPhase m (-ζ) p x) * (F.val x : ℂ)
 
 theorem integrable_wedgeWave_integrand (m : ℝ) (F : RealTestFunction) (ζ : ℂ)
     (p : EuclideanSpace ℝ (Fin 3)) :
     Integrable (fun x : Spacetime =>
-      Complex.exp (Complex.I * boostPhase m (-ζ) p x) * (F.1 x : ℂ)) := by
+      Complex.exp (Complex.I * boostPhase m (-ζ) p x) * (F.val x : ℂ)) := by
   simpa only [sub_zero, boostPhaseCLM_apply] using
     integrable_expPhase_mul (boostPhaseCLM m (-ζ) p) 0 F
 
@@ -47,7 +47,7 @@ theorem wedgeWave_ofReal (m η : ℝ) (F : RealTestFunction)
     have hp : boostPhase m (-(η : ℂ)) p x =
         ((dispersion m (shellBoost m η p) * x.1 - ⟪shellBoost m η p, x.2⟫_ℝ : ℝ) : ℂ) := by
       rw [← Complex.ofReal_neg, boostPhase_ofReal_eq_zero_shellBoost, neg_neg, boostPhase_zero]
-    exact congrArg (fun a : ℂ => Complex.exp (Complex.I * a) * (F.1 x : ℂ)) hp
+    exact congrArg (fun a : ℂ => Complex.exp (Complex.I * a) * (F.val x : ℂ)) hp
 
 theorem wedgeWave_zero (m : ℝ) (F : RealTestFunction) (p : EuclideanSpace ℝ (Fin 3)) :
     wedgeWave m F 0 p = oneParticle m F p := by
@@ -75,7 +75,7 @@ theorem wedgeWave_pi_mul_I (m : ℝ) (F : RealTestFunction)
           ((dispersion m (axisReflection p) * x.1 - ⟪axisReflection p, x.2⟫_ℝ : ℝ) : ℂ))) := by
       rw [boostPhase_neg_pi_mul_I_eq, exp_I_mul_boostPhase_pi_mul_I, boostPhase_zero]
     simpa only [oneParticleIntegrand, map_mul, Complex.conj_ofReal] using
-      congrArg (fun a : ℂ => a * (F.1 x : ℂ)) he
+      congrArg (fun a : ℂ => a * (F.val x : ℂ)) he
 
 theorem wedgeWave_add_ofReal (m η : ℝ) (F : RealTestFunction) (ζ : ℂ)
     (p : EuclideanSpace ℝ (Fin 3)) :
@@ -86,7 +86,7 @@ theorem wedgeWave_add_ofReal (m η : ℝ) (F : RealTestFunction) (ζ : ℂ)
     have hp : boostPhase m (-((η : ℂ) + ζ)) p x =
         boostPhase m (-ζ) (shellBoost m η p) x := by
       rw [neg_add, ← Complex.ofReal_neg, boostPhase_add_ofReal, neg_neg]
-    exact congrArg (fun a : ℂ => Complex.exp (Complex.I * a) * (F.1 x : ℂ)) hp
+    exact congrArg (fun a : ℂ => Complex.exp (Complex.I * a) * (F.val x : ℂ)) hp
 
 theorem im_boostPhase_neg_mul_I_nonneg_of_leftWedge (m θ : ℝ)
     (hθ₀ : 0 ≤ θ) (hθπ : θ ≤ Real.pi) (p : EuclideanSpace ℝ (Fin 3))
@@ -110,7 +110,7 @@ theorem im_boostPhase_neg_mul_I_nonneg_of_leftWedge (m θ : ℝ)
 /-- Uniform polynomial decay on the entire closed imaginary strip, obtained
 from the already proved integration-by-parts identity for the actual source. -/
 theorem norm_wedgeWave_mul_I_le {m : ℝ} (hm : 0 < m) (F : RealTestFunction)
-    (hF : tsupport F.1 ⊆ leftWedge 0) (N : ℕ) {θ : ℝ}
+    (hF : tsupport F.val ⊆ leftWedge 0) (N : ℕ) {θ : ℝ}
     (hθ₀ : 0 ≤ θ) (hθπ : θ ≤ Real.pi) (p : EuclideanSpace ℝ (Fin 3)) :
     ‖wedgeWave m F ((θ : ℂ) * Complex.I) p‖ ≤
       (2 / dispersion m p) ^ N * maxCoordDerivNorm F N := by
@@ -120,7 +120,7 @@ theorem norm_wedgeWave_mul_I_le {m : ℝ} (hm : 0 < m) (F : RealTestFunction)
     simp only [c, he, sum_norm_sq_boostPhaseCLM_coordDir]
     exact le_add_of_nonneg_right (sq_nonneg _)
   obtain ⟨j, hj⟩ := exists_le_norm_coordDir hsum
-  have hc : ∀ x ∈ tsupport F.1, 0 ≤ (c (x - 0)).im := by
+  have hc : ∀ x ∈ tsupport F.val, 0 ≤ (c (x - 0)).im := by
     intro x hx
     simpa only [c, sub_zero, boostPhaseCLM_apply] using
       im_boostPhase_neg_mul_I_nonneg_of_leftWedge m θ hθ₀ hθπ p (hF hx)

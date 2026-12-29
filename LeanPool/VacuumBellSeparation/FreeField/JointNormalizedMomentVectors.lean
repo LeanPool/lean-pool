@@ -42,10 +42,10 @@ theorem exists_normalized_centered_weighted_source_moments {b : ℝ}
               (sourceMomentBase b * T / s) ^ (∑ j, α j) ∧
             (∀ x : SourceTestSpace hμ U,
               inner ℂ (ofReal (x : SourceHilbert hμ U)) ((sourceReserve hμ U ^ b) u) =
-                (normalizedCenteredSourceMoment a s x.1.1 α : ℂ)) ∧
+                (normalizedCenteredSourceMoment a s x.val.1 α : ℂ)) ∧
             (∀ x : SourceTestSpace hμ U,
               inner ℂ (ofReal (x : SourceHilbert hμ U)) ((sourceReserve hμ U ^ b) v) =
-                (normalizedCenteredSourceMoment a s x.1.2 α : ℂ)) := by
+                (normalizedCenteredSourceMoment a s x.val.2 α : ℂ)) := by
   obtain ⟨C, hC, h⟩ := exists_centered_weightedSource_moment_vectors hb hb1
   refine ⟨C, hC, ?_⟩
   intro μ hμ T s hT hs a U hU α

@@ -22,16 +22,16 @@ open scoped Topology ComplexOrder
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
 theorem isClosed_jointBellCorrelation_level_normal (A B : VonNeumannAlgebra H) (C : ℝ) :
-    IsClosed {φ : NormalStateSpace (jointAlgebra A B) | jointBellCorrelation A B φ.1 = C} := by
+    IsClosed {φ : NormalStateSpace (jointAlgebra A B) | jointBellCorrelation A B φ.val = C} := by
   apply isClosed_eq
-  · exact (lipschitzWith_jointBellCorrelation A B).continuous.comp continuous_subtype_val
+  · exact (lipschitzWith_jointBellCorrelation A B).continuous.comp continuous_subtypeVal
   · exact continuous_const
 
 /-- For commuting A,B this is exactly the sharp maximal Bell level set.
 Closedness itself uses continuity and needs no commutation assumption. -/
 def maximalBellNormalStates (A B : VonNeumannAlgebra H) :
     Set (NormalStateSpace (jointAlgebra A B)) :=
-  {φ | jointBellCorrelation A B φ.1 = Real.sqrt 2}
+  {φ | jointBellCorrelation A B φ.val = Real.sqrt 2}
 
 theorem isClosed_maximalBellNormalStates (A B : VonNeumannAlgebra H) :
     IsClosed (maximalBellNormalStates A B) :=
@@ -43,18 +43,18 @@ theorem closure_maximalBellNormalStates (A B : VonNeumannAlgebra H) :
 
 theorem jointBellCorrelation_eq_of_mem_closure_normal (A B : VonNeumannAlgebra H)
     {S : Set (NormalStateSpace (jointAlgebra A B))} {C : ℝ}
-    (hS : ∀ φ ∈ S, jointBellCorrelation A B φ.1 = C)
+    (hS : ∀ φ ∈ S, jointBellCorrelation A B φ.val = C)
     {φ : NormalStateSpace (jointAlgebra A B)} (hφ : φ ∈ closure S) :
-    jointBellCorrelation A B φ.1 = C :=
+    jointBellCorrelation A B φ.val = C :=
   (closure_minimal
-    (show S ⊆ {φ | jointBellCorrelation A B φ.1 = C} from fun _ hx => hS _ hx)
+    (show S ⊆ {φ | jointBellCorrelation A B φ.val = C} from fun _ hx => hS _ hx)
     (isClosed_jointBellCorrelation_level_normal A B C)) hφ
 
 /-- A supplied dense maximal family suffices for all normal states. -/
 theorem all_normal_states_maximal_of_dense (A B : VonNeumannAlgebra H)
     (S : Set (NormalStateSpace (jointAlgebra A B))) (hS : Dense S)
-    (hmax : ∀ φ ∈ S, jointBellCorrelation A B φ.1 = Real.sqrt 2) :
-    ∀ φ : NormalStateSpace (jointAlgebra A B), jointBellCorrelation A B φ.1 = Real.sqrt 2 := by
+    (hmax : ∀ φ ∈ S, jointBellCorrelation A B φ.val = Real.sqrt 2) :
+    ∀ φ : NormalStateSpace (jointAlgebra A B), jointBellCorrelation A B φ.val = Real.sqrt 2 := by
   intro φ
   exact jointBellCorrelation_eq_of_mem_closure_normal A B hmax (hS φ)
 
