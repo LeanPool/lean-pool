@@ -243,15 +243,24 @@ theorem exists_linearEquiv_pg1Subfield_three {F : Type*} [Field F] (K : Subfield
   let B := linearEquivOfBasis2 e₁ e₂ hdet_e
   obtain ⟨hB_pg1, hB_baer⟩ := basis2_K_preserves_pg1Subfield_and_baerSet K he₁K he₂K hdet_e
   refine ⟨B, ?_, ?_, ?_, hB_pg1, hB_baer⟩
-  · rw [pInfty, pg1Map_mk, Projectivization.mk_eq_mk_iff]
+  · change pg1Map B (Projectivization.mk F (0, 1) (by simp)) = _
+    rw [pg1Map_mk, Projectivization.mk_eq_mk_iff]
     refine ⟨Units.mk0 a ha, ?_⟩
-    rw [Units.smul_def]; ext <;> simp [B, linearEquivOfBasis2, e₂]
-  · rw [pZero, pg1Map_mk, Projectivization.mk_eq_mk_iff]
+    rw [Units.smul_def]
+    change (a * v₁.1, a * v₁.2) = (0 * e₁.1 + 1 * e₂.1, 0 * e₁.2 + 1 * e₂.2)
+    simp [e₂]
+  · change pg1Map B (Projectivization.mk F (1, 0) (by simp)) = _
+    rw [pg1Map_mk, Projectivization.mk_eq_mk_iff]
     refine ⟨Units.mk0 b hb, ?_⟩
-    rw [Units.smul_def]; ext <;> simp [B, linearEquivOfBasis2, e₁]
-  · rw [pOne, pg1Map_mk, Projectivization.mk_eq_mk_iff]
+    rw [Units.smul_def]
+    change (b * v₂.1, b * v₂.2) = (1 * e₁.1 + 0 * e₂.1, 1 * e₁.2 + 0 * e₂.2)
+    simp [e₁]
+  · change pg1Map B (Projectivization.mk F (1, 1) (by simp)) = _
+    rw [pg1Map_mk, Projectivization.mk_eq_mk_iff]
     refine ⟨1, ?_⟩
-    have hB11 : B (1, 1) = e₁ + e₂ := by ext <;> simp [B, linearEquivOfBasis2]
+    have hB11 : B (1, 1) = e₁ + e₂ := by
+      change (1 * e₁.1 + 1 * e₂.1, 1 * e₁.2 + 1 * e₂.2) = e₁ + e₂
+      ext <;> simp
     rw [hB11, hsum, one_smul]
 
 /-- Any two Baer sublines `pg1Map L₁ '' pg1Subfield K` and `pg1Map L₂ '' pg1Subfield K`
@@ -319,7 +328,9 @@ theorem baer_subline_eq_of_three_inter {F : Type*} [Field F] (K : Subfield F)
           hx (congrArg Prod.fst (A.injective (hz.trans A.map_zero.symm)))
         have hmk : Projectivization.mk F (A (x, 0)) hne = pZero F := by
           have : Projectivization.mk F (x, 0) (by simp [hx]) = pZero F := by
-            rw [pZero, Projectivization.mk_eq_mk_iff]
+            change Projectivization.mk F (x, 0) (by simp [hx]) =
+              Projectivization.mk F (1, 0) (by simp)
+            rw [Projectivization.mk_eq_mk_iff]
             exact ⟨Units.mk0 x hx, by rw [Units.smul_def]; ext <;> simp⟩
           rw [← hA_fix.2.1, ← this, pg1Map_mk]
         exact (mem_pZero_submodule _).mp ((mem_submodule_iff_mk_eq hne).mpr hmk))
@@ -330,7 +341,9 @@ theorem baer_subline_eq_of_three_inter {F : Type*} [Field F] (K : Subfield F)
           hy (congrArg Prod.snd (A.injective (hz.trans A.map_zero.symm)))
         have hmk : Projectivization.mk F (A (0, y)) hne = pInfty F := by
           have : Projectivization.mk F (0, y) (by simp [hy]) = pInfty F := by
-            rw [pInfty, Projectivization.mk_eq_mk_iff]
+            change Projectivization.mk F (0, y) (by simp [hy]) =
+              Projectivization.mk F (0, 1) (by simp)
+            rw [Projectivization.mk_eq_mk_iff]
             exact ⟨Units.mk0 y hy, by rw [Units.smul_def]; ext <;> simp⟩
           rw [← hA_fix.1, ← this, pg1Map_mk]
         exact (mem_pInfty_submodule _).mp ((mem_submodule_iff_mk_eq hne).mpr hmk))
@@ -341,7 +354,9 @@ theorem baer_subline_eq_of_three_inter {F : Type*} [Field F] (K : Subfield F)
           hw (congrArg Prod.fst (A.injective (hz.trans A.map_zero.symm)))
         have hmk : Projectivization.mk F (A (w, w)) hne = pOne F := by
           have : Projectivization.mk F (w, w) (by simp [hw]) = pOne F := by
-            rw [pOne, Projectivization.mk_eq_mk_iff]
+            change Projectivization.mk F (w, w) (by simp [hw]) =
+              Projectivization.mk F (1, 1) (by simp)
+            rw [Projectivization.mk_eq_mk_iff]
             exact ⟨Units.mk0 w hw, by rw [Units.smul_def]; ext <;> simp⟩
           rw [← hA_fix.2.2, ← this, pg1Map_mk]
         exact (mem_pOne_submodule _).mp ((mem_submodule_iff_mk_eq hne).mpr hmk))
@@ -556,8 +571,8 @@ theorem ncard_range_baerSet_le {F : Type*} [Field F] [Fintype F] (K : Subfield F
       dsimp [K_units]
       omega
     let emb : {x : F // x ∈ K_units} → Fˣ := fun x =>
-      Units.mk0 ((z₀ : F) * x.1)
-        (mul_ne_zero (Units.ne_zero z₀) (Finset.ne_of_mem_erase x.2))
+      Units.mk0 ((z₀ : F) * x.val)
+        (mul_ne_zero (Units.ne_zero z₀) (Finset.ne_of_mem_erase x.property))
     have hinj : Function.Injective emb := by
       intro x₁ x₂ heq
       apply Subtype.ext
@@ -568,10 +583,10 @@ theorem ncard_range_baerSet_le {F : Type*} [Field F] [Fintype F] (K : Subfield F
       obtain ⟨x, _, rfl⟩ := hu
       rw [Finset.mem_filter]
       refine ⟨Finset.mem_univ _, (baerSet_eq_iff K _ z₀).mpr ?_⟩
-      change ((z₀ : F) * x.1) * (z₀ : F)⁻¹ ∈ K
-      have : ((z₀ : F) * x.1) * (z₀ : F)⁻¹ = x.1 * ((z₀ : F) * (z₀ : F)⁻¹) := by ring
+      change ((z₀ : F) * x.val) * (z₀ : F)⁻¹ ∈ K
+      have : ((z₀ : F) * x.val) * (z₀ : F)⁻¹ = x.val * ((z₀ : F) * (z₀ : F)⁻¹) := by ring
       rw [this, mul_inv_cancel₀ (Units.ne_zero z₀), mul_one]
-      exact (Finset.mem_filter.mp (Finset.mem_of_mem_erase x.2)).2
+      exact (Finset.mem_filter.mp (Finset.mem_of_mem_erase x.property)).2
     calc s - 1 = K_units.card := hK_card.symm
       _ = Fintype.card {x : F // x ∈ K_units} := (Fintype.card_coe K_units).symm
       _ = (Finset.univ.image emb).card := (Finset.card_image_of_injective _ hinj).symm
@@ -633,7 +648,7 @@ noncomputable def baerCoordEquiv {F : Type*} [Field F] [Fintype F] (K : Subfield
           _ = -((e₁ : F) * (a : F)) * (b : F)⁻¹ * (e₁ : F)⁻¹ := by rw [h1]
           _ = -((a : F) * (b : F)⁻¹ * ((e₁ : F) * (e₁ : F)⁻¹)) := by ring
           _ = -((a : F) * (b : F)⁻¹) := by rw [mul_inv_cancel₀ (Units.ne_zero e₁), mul_one]
-      exact hnotK (hrat ▸ K.neg_mem (K.mul_mem a.2 (K.inv_mem b.2)))
+      exact hnotK (hrat ▸ K.neg_mem (K.mul_mem a.property (K.inv_mem b.property)))
   have hinj : Function.Injective φ := by
     rintro ⟨⟨x₁, y₁⟩, ⟨x₂, y₂⟩⟩ ⟨⟨x₁', y₁'⟩, ⟨x₂', y₂'⟩⟩ heq
     have h1 : (e₁ : F) * ((x₁ - x₁' : K) : F) + (e₂ : F) * ((x₂ - x₂' : K) : F) = 0 := by
@@ -698,7 +713,7 @@ theorem baerCoord_stabilizing_three {F : Type*} [Field F] [Fintype F] (K : Subfi
     · intro h0
       dsimp only at h0
       rw [h0]
-      refine ⟨(w₁.1, w₁.2), ⟨w₁.1.2, w₁.2.2⟩, ?_⟩
+      refine ⟨(w₁.1, w₁.2), ⟨w₁.1.property, w₁.2.property⟩, ?_⟩
       ext <;> simp [Ψ]
   have hΨ_2 : ∀ q : (K × K) × (K × K), Ψ q ∈ baerSet K e₂ ↔ q.1 = 0 := by
     intro ⟨w₁, w₂⟩
@@ -710,7 +725,7 @@ theorem baerCoord_stabilizing_three {F : Type*} [Field F] [Fintype F] (K : Subfi
     · intro h0
       dsimp only at h0
       rw [h0]
-      refine ⟨(w₂.1, w₂.2), ⟨w₂.1.2, w₂.2.2⟩, ?_⟩
+      refine ⟨(w₂.1, w₂.2), ⟨w₂.1.property, w₂.2.property⟩, ?_⟩
       ext <;> simp [Ψ]
   have hΨ_12 : ∀ q : (K × K) × (K × K), Ψ q ∈ baerSet K e₁₂ ↔ q.1 = q.2 := by
     intro ⟨w₁, w₂⟩
@@ -724,7 +739,7 @@ theorem baerCoord_stabilizing_three {F : Type*} [Field F] [Fintype F] (K : Subfi
     · intro hdiag
       dsimp only at hdiag
       rw [hdiag]
-      refine ⟨(w₂.1, w₂.2), ⟨w₂.1.2, w₂.2.2⟩, ?_⟩
+      refine ⟨(w₂.1, w₂.2), ⟨w₂.1.property, w₂.2.property⟩, ?_⟩
       ext <;> dsimp [Ψ] <;> rw [he₁₂] <;> ring
   obtain ⟨u, hu⟩ := addEquiv_stabilizing_three_lines f
     (fun w => (hΨ_1 (f (w, 0))).mp (by
@@ -752,7 +767,8 @@ theorem baerCoord_stabilizing_three {F : Type*} [Field F] [Fintype F] (K : Subfi
     ext
     · dsimp [aK, bK]; ring
     · dsimp [cK, dK]; ring
-  refine ⟨(aK : F), aK.2, (bK : F), bK.2, (cK : F), cK.2, (dK : F), dK.2, fun p => ?_⟩
+  refine ⟨(aK : F), aK.property, (bK : F), bK.property, (cK : F), cK.property, (dK : F),
+      dK.property, fun p => ?_⟩
   obtain ⟨⟨w₁, w₂⟩, rfl⟩ := Ψ.surjective p
   have hTΨ : T (Ψ (w₁, w₂)) = Ψ (u w₁, u w₂) := by
     have := congrArg Ψ (hu w₁ w₂)
@@ -1290,8 +1306,8 @@ private theorem ncard_nonzero_direction_intersection {F : Type*} [Field F] [Fint
     exact hpow
   have hcard_Iset : (I_sub : Set (F × F)).ncard = s := by
     have heqv : I_in_1 ≃ I_sub :=
-      { toFun := fun u => ⟨u.1.1, u.2⟩
-        invFun := fun w => ⟨⟨w.1, w.2.1⟩, w.2⟩
+      { toFun := fun u => ⟨u.val.val, u.property⟩
+        invFun := fun w => ⟨⟨w.val, w.property.1⟩, w.property⟩
         left_inv := fun _ => rfl
         right_inv := fun _ => rfl }
     have := Nat.card_congr heqv
@@ -1514,7 +1530,7 @@ private theorem quadratic_conj_isFLinear_or_lines {F : Type*} [Field F] [Fintype
         exact ((mem_submodule_iff_mk_eq hv_conn.1).mp hvm) ▸ hv_conn.2
     have hcomp_eq : (D \ F_idx).ncard = (D' \ E).ncard := by
       have hex_y : ∀ m : {m // m ∈ D \ F_idx},
-          ∃ y : PG1 F, N_K '' (m.1.submodule : Set (F × F)) = (y.submodule : Set (F × F)) := by
+          ∃ y : PG1 F, N_K '' (m.val.submodule : Set (F × F)) = (y.submodule : Set (F × F)) := by
         rintro ⟨m, hmD, hmnot⟩
         by_contra hno
         exact hmnot ⟨hmD, hno⟩
