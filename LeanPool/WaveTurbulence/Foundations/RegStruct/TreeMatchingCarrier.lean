@@ -50,8 +50,8 @@ theorem tree_matching_pair_transfer (C D : RegCpl) (G : Garden 1)
   let ℓ : GLeaf G.tree := ⟨(0,p.1.2),hleaf⟩
   have hc := hC.2.2 ℓ
   have hd := hD.2.2 ℓ
-  change ((s,p.1.2),if G.IsLone ℓ then (1-s,[]) else (s,(G.pair ℓ).1.2)) ∈ symmPairs C.raw.2 at hc
-  change ((s,p.1.2),if G.IsLone ℓ then (1-s,[]) else (s,(G.pair ℓ).1.2)) ∈ symmPairs D.raw.2 at hd
+  change ((s,p.1.2),if G.IsLone ℓ then (1-s,[]) else (s,(G.pair ℓ).val.2)) ∈ symmPairs C.raw.2 at hc
+  change ((s,p.1.2),if G.IsLone ℓ then (1-s,[]) else (s,(G.pair ℓ).val.2)) ∈ symmPairs D.raw.2 at hd
   have hex : p.1 = (s,p.1.2) := Prod.ext hside rfl
   rw [← hex] at hc hd
   have he := decodedPair_functional C hp hc

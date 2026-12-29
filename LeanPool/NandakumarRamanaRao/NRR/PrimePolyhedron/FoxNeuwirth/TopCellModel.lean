@@ -59,11 +59,11 @@ noncomputable instance : MetricSpace (FoxNeuwirthTopCell p) :=
 /-- Relabelling preserves the one-block condition. -/
 def relabel (σ : Equiv.Perm (Fin p))
     (c : FoxNeuwirthTopCell p) : FoxNeuwirthTopCell p :=
-  ⟨c.1.relabel σ, by simpa using c.2⟩
+  ⟨c.val.relabel σ, by simpa using c.property⟩
 
 @[simp] theorem relabel_val
     (σ : Equiv.Perm (Fin p)) (c : FoxNeuwirthTopCell p) :
-    (relabel σ c).1 = c.1.relabel σ :=
+    (relabel σ c).val = c.val.relabel σ :=
   rfl
 
 @[simp] theorem relabel_one (c : FoxNeuwirthTopCell p) :
@@ -75,13 +75,13 @@ theorem relabel_mul
     (σ τ : Equiv.Perm (Fin p)) (c : FoxNeuwirthTopCell p) :
     relabel (σ * τ) c = relabel σ (relabel τ c) := by
   apply Subtype.ext
-  exact BarredPermutation.relabel_mul σ τ c.1
+  exact BarredPermutation.relabel_mul σ τ c.val
 
 @[simp] theorem prime_smul_val
     (p : Nat) (g : PrimeSymmetry p)
     (c : FoxNeuwirthTopCell p) :
-    (g • c : FoxNeuwirthTopCell p).1 =
-      c.1.relabel (PrimeSymmetry.toPerm p g) :=
+    (g • c : FoxNeuwirthTopCell p).val =
+      c.val.relabel (PrimeSymmetry.toPerm p g) :=
   rfl
 
 end FoxNeuwirthTopCell
@@ -96,15 +96,15 @@ noncomputable instance : MetricSpace (FoxNeuwirthWeights p) :=
   MetricSpace.induced Subtype.val Subtype.val_injective inferInstance
 
 instance : CoeFun (FoxNeuwirthWeights p) (fun _ => Fin p → ℝ) :=
-  ⟨fun w => w.1⟩
+  ⟨fun w => w.val⟩
 
 @[simp] theorem nonneg (w : FoxNeuwirthWeights p) (i : Fin p) :
     0 ≤ w i :=
-  w.2.1 i
+  w.property.1 i
 
 @[simp] theorem sum_eq_one (w : FoxNeuwirthWeights p) :
     ∑ i, w i = 1 :=
-  w.2.2
+  w.property.2
 
 /-- Relabel barycentric coordinates by the established `σ.symm` convention. -/
 def relabel (σ : Equiv.Perm (Fin p))
@@ -198,7 +198,7 @@ instance (p : Nat) :
 /-- The labelled point associated with a top-cell symbol and barycentric coordinates. -/
 noncomputable def site
     (z : FoxNeuwirthTopCellModelPoint p) (i : Fin p) : E2 :=
-  !₂[z.2 i, ((z.1.1.rank i).1 : ℝ)]
+  !₂[z.2 i, ((z.1.val.rank i).val : ℝ)]
 
 @[simp] theorem site_x
     (z : FoxNeuwirthTopCellModelPoint p) (i : Fin p) :
@@ -207,16 +207,16 @@ noncomputable def site
 
 @[simp] theorem site_y
     (z : FoxNeuwirthTopCellModelPoint p) (i : Fin p) :
-    z.site i 1 = ((z.1.1.rank i).1 : ℝ) := by
+    z.site i 1 = ((z.1.val.rank i).val : ℝ) := by
   simp [site]
 
 /-- The second coordinate records the permutation rank, hence the site map is injective. -/
 theorem site_injective (z : FoxNeuwirthTopCellModelPoint p) :
     Function.Injective z.site := by
   intro i j hij
-  apply z.1.1.rank.injective
+  apply z.1.val.rank.injective
   apply Fin.ext
-  have hy : ((z.1.1.rank i).1 : ℝ) = ((z.1.1.rank j).1 : ℝ) := by
+  have hy : ((z.1.val.rank i).val : ℝ) = ((z.1.val.rank j).val : ℝ) := by
     simpa [site] using congrArg (fun q : E2 => q 1) hij
   exact_mod_cast hy
 
@@ -241,7 +241,7 @@ theorem toConfig_smul
   fin_cases j
   · change z.2 ((PrimeSymmetry.toPerm p g).symm i) = _
     rfl
-  · change (((z.1.1.rank ((PrimeSymmetry.toPerm p g).symm i)).1 : ℕ) : ℝ) = _
+  · change (((z.1.val.rank ((PrimeSymmetry.toPerm p g).symm i)).val : ℕ) : ℝ) = _
     rfl
 
 /-- The configuration map is continuous. -/
@@ -251,7 +251,7 @@ theorem continuous_toConfig :
   exact continuous_pi fun i => by
     change Continuous fun z : FoxNeuwirthTopCellModelPoint p =>
       (WithLp.equiv 2 (Fin 2 → ℝ)).symm
-        !₂[z.2 i, ((z.1.1.rank i).1 : ℝ)]
+        !₂[z.2 i, ((z.1.val.rank i).val : ℝ)]
     apply (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 2 => ℝ)).symm.continuous.comp
     rw [continuous_pi_iff]
     intro j
@@ -261,13 +261,13 @@ theorem continuous_toConfig :
           FoxNeuwirthWeights p → (Fin p → ℝ))).comp continuous_snd)
     · exact ((continuous_of_discreteTopology :
         Continuous fun c : FoxNeuwirthTopCell p =>
-          ((c.1.rank i).1 : ℝ)).comp continuous_fst)
+          ((c.val.rank i).val : ℝ)).comp continuous_fst)
 
 /-- Equivariant reference map: first-coordinate vector with its diagonal part removed. -/
 noncomputable def reference
     (hp : Nat.Prime p)
     (z : FoxNeuwirthTopCellModelPoint p) : ZeroSum p :=
-  coordinateDeviation hp.pos z.2.1
+  coordinateDeviation hp.pos z.2.val
 
 /-- The reference map is continuous. -/
 theorem continuous_reference (hp : Nat.Prime p) :
@@ -280,8 +280,8 @@ theorem reference_smul
     (hp : Nat.Prime p) (g : PrimeSymmetry p)
     (z : FoxNeuwirthTopCellModelPoint p) :
     reference hp (g • z) = g • reference hp z := by
-  change coordinateDeviation hp.pos (g • z.2.1) = _
-  exact coordinateDeviation_prime_smul hp z.2.1 g
+  change coordinateDeviation hp.pos (g • z.2.val) = _
+  exact coordinateDeviation_prime_smul hp z.2.val g
 
 /-- Group actions on the finite-cell model are continuous. -/
 theorem continuous_smul

@@ -297,7 +297,7 @@ noncomputable def xCoord (x : Realization p) (i : Fin p) : Real :=
 
 /-- Second coordinate of the barycentric configuration point. -/
 noncomputable def yCoord (x : Realization p) (i : Fin p) : Real :=
-  ∑ c, x c * ((c.rank i).1 : Real)
+  ∑ c, x c * ((c.rank i).val : Real)
 
 /-- Barycentric average of the canonical vertex configurations. -/
 noncomputable def site (x : Realization p) (i : Fin p) : E2 :=
@@ -360,7 +360,7 @@ theorem yCoord_lt_of_minimal_rank_lt
     (hc : c ∈ x.support)
     (hface : ∀ d, d ∈ x.support → c.IsFace d)
     {i j : Fin p} (hblock : c.SameBlock i j)
-    (hij : (c.rank i).1 < (c.rank j).1) :
+    (hij : (c.rank i).val < (c.rank j).val) :
     x.yCoord i < x.yCoord j := by
   classical
   unfold yCoord
@@ -471,7 +471,7 @@ theorem yCoord_relabel
   unfold yCoord
   simpa [relabel_apply] using
     (relabelEquiv sigma.symm).sum_comp
-      (fun c => x c * ((c.rank (sigma.symm i)).1 : Real))
+      (fun c => x c * ((c.rank (sigma.symm i)).val : Real))
 
 /-- The barycentric site family is equivariant under all label permutations. -/
 theorem site_relabel

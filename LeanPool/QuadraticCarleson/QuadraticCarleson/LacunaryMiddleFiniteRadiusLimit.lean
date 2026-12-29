@@ -41,7 +41,7 @@ def finiteRadiusFrozenBlockHilbertMaxEnorm
     (A : ℕ → ℝ) (f : ℝ → ℂ) (k B c : ℕ) (τ : ℤ)
     (s : Finset densePositiveRadii) (x : ℝ) : ENNReal :=
   (Q B τ).sup fun m ↦ s.sup fun ε ↦
-    ‖quadraticHilbertTrunc (dyadicModulation m) ε.1.1
+    ‖quadraticHilbertTrunc (dyadicModulation m) ε.val.val
       (frozenBlockInput A f k B c τ) x‖ₑ
 
 /-- Finite radius sets form a pointwise directed family: two approximants
@@ -61,7 +61,7 @@ theorem directed_finiteRadiusFrozenBlockHilbertMaxEnorm
     exact (Finset.sup_mono Finset.subset_union_left).trans
       (Finset.le_sup (s := Q B τ)
         (f := fun n ↦ (s ∪ t).sup fun ε ↦
-          ‖quadraticHilbertTrunc (dyadicModulation n) ε.1.1
+          ‖quadraticHilbertTrunc (dyadicModulation n) ε.val.val
             (frozenBlockInput A f k B c τ) x‖ₑ) hm)
   · intro x
     unfold finiteRadiusFrozenBlockHilbertMaxEnorm
@@ -70,7 +70,7 @@ theorem directed_finiteRadiusFrozenBlockHilbertMaxEnorm
     exact (Finset.sup_mono Finset.subset_union_right).trans
       (Finset.le_sup (s := Q B τ)
         (f := fun n ↦ (s ∪ t).sup fun ε ↦
-          ‖quadraticHilbertTrunc (dyadicModulation n) ε.1.1
+          ‖quadraticHilbertTrunc (dyadicModulation n) ε.val.val
             (frozenBlockInput A f k B c τ) x‖ₑ) hm)
 
 /-- The directed supremum of the finite-radius frozen blocks is exactly the
@@ -93,14 +93,14 @@ theorem iSup_finiteRadiusFrozenBlockHilbertMaxEnorm_eq
     apply Finset.sup_le
     intro ε hε
     have hradius :
-        ‖quadraticHilbertTrunc (dyadicModulation m) ε.1.1
+        ‖quadraticHilbertTrunc (dyadicModulation m) ε.val.val
             (frozenBlockInput A f k B c τ) x‖ₑ ≤
           quadraticHilbertMaximalTruncation (dyadicModulation m)
             (frozenBlockInput A f k B c τ) x := by
       unfold quadraticHilbertMaximalTruncation
       exact le_iSup (fun δ : {δ : ℝ // 0 < δ} ↦
-        ‖quadraticHilbertTrunc (dyadicModulation m) δ.1
-          (frozenBlockInput A f k B c τ) x‖ₑ) ε.1
+        ‖quadraticHilbertTrunc (dyadicModulation m) δ.val
+          (frozenBlockInput A f k B c τ) x‖ₑ) ε.val
     exact hradius.trans (Finset.le_sup (s := Q B τ)
       (f := fun n ↦ quadraticHilbertMaximalTruncation (dyadicModulation n)
         (frozenBlockInput A f k B c τ) x) hm)
@@ -114,28 +114,28 @@ theorem iSup_finiteRadiusFrozenBlockHilbertMaxEnorm_eq
     intro ε
     apply le_iSup_of_le ({ε} : Finset densePositiveRadii)
     change
-      ‖quadraticHilbertTrunc (dyadicModulation m) ε.1.1
+      ‖quadraticHilbertTrunc (dyadicModulation m) ε.val.val
           (frozenBlockInput A f k B c τ) x‖ₑ ≤
         (Q B τ).sup fun n ↦
           ({ε} : Finset densePositiveRadii).sup fun δ ↦
-            ‖quadraticHilbertTrunc (dyadicModulation n) δ.1.1
+            ‖quadraticHilbertTrunc (dyadicModulation n) δ.val.val
               (frozenBlockInput A f k B c τ) x‖ₑ
     calc
-      ‖quadraticHilbertTrunc (dyadicModulation m) ε.1.1
+      ‖quadraticHilbertTrunc (dyadicModulation m) ε.val.val
           (frozenBlockInput A f k B c τ) x‖ₑ ≤
           ({ε} : Finset densePositiveRadii).sup fun δ ↦
-            ‖quadraticHilbertTrunc (dyadicModulation m) δ.1.1
+            ‖quadraticHilbertTrunc (dyadicModulation m) δ.val.val
               (frozenBlockInput A f k B c τ) x‖ₑ :=
         Finset.le_sup (s := ({ε} : Finset densePositiveRadii))
-          (f := fun δ ↦ ‖quadraticHilbertTrunc (dyadicModulation m) δ.1.1
+          (f := fun δ ↦ ‖quadraticHilbertTrunc (dyadicModulation m) δ.val.val
             (frozenBlockInput A f k B c τ) x‖ₑ) (Finset.mem_singleton_self ε)
       _ ≤ (Q B τ).sup fun n ↦
           ({ε} : Finset densePositiveRadii).sup fun δ ↦
-            ‖quadraticHilbertTrunc (dyadicModulation n) δ.1.1
+            ‖quadraticHilbertTrunc (dyadicModulation n) δ.val.val
               (frozenBlockInput A f k B c τ) x‖ₑ :=
         Finset.le_sup (s := Q B τ) (f := fun n ↦
           ({ε} : Finset densePositiveRadii).sup fun δ ↦
-            ‖quadraticHilbertTrunc (dyadicModulation n) δ.1.1
+            ‖quadraticHilbertTrunc (dyadicModulation n) δ.val.val
               (frozenBlockInput A f k B c τ) x‖ₑ) hm
 
 /-- A weak estimate uniform over all finite truncation-radius subsets passes

@@ -210,17 +210,17 @@ theorem _root_.Matrix.PosDef.rpow_ne_zero [Nonempty n] {Q : Matrix n n ℂ}
 
 lemma _root_.Matrix.IsHermitian.rpow_cast {Q : Matrix n n 𝕜} (hQ : Q.IsHermitian) (r : ℝ)
     {S : Matrix n n 𝕜} (hQS : Q = S) :
-    hQ.rpow r = (by rw [← hQS]; exact hQ : IsHermitian S).rpow r := by aesop
+    hQ.rpow r = (hQS ▸ hQ : IsHermitian S).rpow r := by aesop
 
 lemma _root_.Matrix.PosDef.rpow_cast {Q : Matrix n n 𝕜} (hQ : Q.PosDef) (r : ℝ)
     {S : Matrix n n 𝕜} (hQS : Q = S) :
-    hQ.rpow r = (by rw [← hQS]; exact hQ : PosDef S).rpow r :=
+    hQ.rpow r = (hQS ▸ hQ : PosDef S).rpow r :=
   Matrix.IsHermitian.rpow_cast _ _ hQS
 
 lemma _root_.Matrix.PosSemidef.rpow_cast {Q : Matrix n n 𝕜}
     (hQ : Q.PosSemidef) (r : ℝ)
     {S : Matrix n n 𝕜} (hQS : Q = S) :
-    hQ.rpow r = (by rw [← hQS]; exact hQ : PosSemidef S).rpow r :=
+    hQ.rpow r = (hQS ▸ hQ : PosSemidef S).rpow r :=
   Matrix.IsHermitian.rpow_cast _ _ hQS
 
 theorem _root_.Matrix.posDefOne_rpow (n : Type _) [Fintype n] [DecidableEq n] (r : ℝ) :

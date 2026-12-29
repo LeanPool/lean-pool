@@ -514,9 +514,8 @@ theorem basis_is_orthonormal (hφ : φ.IsFaithfulPosMap) :
 
 /-- The normalized matrix basis as an orthonormal basis. -/
 protected noncomputable def orthonormalBasis (hφ : φ.IsFaithfulPosMap) :
-    withMatrixInner[φ] (OrthonormalBasis (n × n) ℂ (Matrix n n ℂ)) := by
-  mat_inner_instances φ
-  exact hφ.basis.toOrthonormalBasis hφ.basis_is_orthonormal
+    withMatrixInner[φ] (OrthonormalBasis (n × n) ℂ (Matrix n n ℂ)) :=
+  withMatrixInner[φ] (hφ.basis.toOrthonormalBasis hφ.basis_is_orthonormal)
 
 protected theorem orthonormalBasis_apply
   (hφ : φ.IsFaithfulPosMap) (ij : n × n) :
@@ -823,10 +822,9 @@ protected theorem basis_is_orthonormal [hψ : ∀ i, (ψ i).IsFaithfulPosMap] :
 
 /-- The dependent pi basis as an orthonormal basis. -/
 protected noncomputable def orthonormalBasis (hψ : ∀ i, (ψ i).IsFaithfulPosMap) :
-    withPiInner[ψ] (OrthonormalBasis (Σ i, s i × s i) ℂ (PiMat ℂ k s)) := by
-  pi_inner_instances ψ
-  exact Basis.toOrthonormalBasis (Module.Dual.pi.IsFaithfulPosMap.basis hψ)
-    (Module.Dual.pi.IsFaithfulPosMap.basis_is_orthonormal (hψ := hψ))
+    withPiInner[ψ] (OrthonormalBasis (Σ i, s i × s i) ℂ (PiMat ℂ k s)) :=
+  withPiInner[ψ] (Basis.toOrthonormalBasis (Module.Dual.pi.IsFaithfulPosMap.basis hψ)
+    (Module.Dual.pi.IsFaithfulPosMap.basis_is_orthonormal (hψ := hψ)))
 
 protected theorem orthonormalBasis_apply (hψ : ∀ i, (ψ i).IsFaithfulPosMap)
     {ijk : Σ i, s i × s i} :
@@ -1097,7 +1095,7 @@ open scoped Classical in
 omit [DecidableEq n] in
 theorem Module.Dual.IsFaithfulPosMap.map_star (hφ : φ.IsFaithfulPosMap) (x : ℍ) :
     φ (star x) = star (φ x) :=
-  hφ.1.isReal x
+  hφ.toIsPosMap.isReal x
 
 theorem Nontracial.unit_adjoint_eq [hφ : φ.IsFaithfulPosMap] :
     withMatrixInner[φ]

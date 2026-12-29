@@ -36,7 +36,7 @@ noncomputable def equivariantReferenceCoordinateMap
   vertexValue c i :=
     if c.IsTop then
       -ReferenceAffineOrbitCount.epsilon hp *
-        (ReferenceAffineOrbitCount.triangular (c.rank i).1 : Real)
+        (ReferenceAffineOrbitCount.triangular (c.rank i).val : Real)
     else
       (c.blockIndex i : Real)
 

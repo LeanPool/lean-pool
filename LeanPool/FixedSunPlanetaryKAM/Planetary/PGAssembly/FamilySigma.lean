@@ -37,7 +37,7 @@ theorem fam_isSigmaCompact_inter {m : ℕ} {O C : Set (Fin m → ℝ)} (hO : IsO
     simp only [mem_iUnion, mem_inter_iff]
     constructor
     · rintro ⟨n, ⟨y, hy, rfl⟩, hc⟩
-      exact ⟨y.2, hc⟩
+      exact ⟨y.property, hc⟩
     · rintro ⟨hx, hc⟩
       have : (⟨x, hx⟩ : O) ∈ ⋃ n, K n := by rw [hcov]; trivial
       obtain ⟨n, hn⟩ := mem_iUnion.1 this

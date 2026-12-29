@@ -56,7 +56,7 @@ variable {p : Nat}
 /-- A selected top orbit used only to witness that the finite middle-prism cell type is nonempty. -/
 noncomputable def selectedTopOrbit (hp : Nat.Prime p) : PrimeOrbitCycle.TopOrbit hp :=
   ((selectedOrbitEquivTopSupport hp)
-    (Quotient.mk'' BarredPermutation.TopCell.evenRepresentative)).1
+    (Quotient.mk'' BarredPermutation.TopCell.evenRepresentative)).val
 
 /-- A canonical refined spatial cell at any level. -/
 noncomputable def defaultTopCell (hp : Nat.Prime p) (N : Nat) : TopCell hp N :=

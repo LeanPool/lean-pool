@@ -130,37 +130,37 @@ def test (e : Env p.Label) : Prop :=
 abbrev Tile := {e // p.test e}
 
 /-- Original row profile recorded at the center of the tile. -/
-abbrev data (r : p.Tile) : Profile b D K Z := r.1.self.1
+abbrev data (r : p.Tile) : Profile b D K Z := r.val.self.1
 
 /-- Terminal mark recorded in the tile's profile. -/
 def terminal (r : p.Tile) := (p.data r).1
 
 /-- Vertex name assigned by the panel certificate. -/
-def name (r : p.Tile) := p.cert.name r.1.self.2.1
+def name (r : p.Tile) := p.cert.name r.val.self.2.1
 
 /-- Part identifier supplied by the separator certificate. -/
-def part (r : p.Tile) := p.sep.key r.1.self.2.2
+def part (r : p.Tile) := p.sep.key r.val.self.2.2
 
 /-- Socket read from the tile's local environment. -/
-abbrev sock (r : p.Tile) := r.1.sock
+abbrev sock (r : p.Tile) := r.val.sock
 
 /-- Local rule with states the original rows having this certified profile. -/
 def rule (r : p.Tile) : LocalRule where
   state := {s : U.R // p.profile s = p.data r}
-  msg s := p.send s.1
-  wt s := U.wt s.1
+  msg s := p.send s.val
+  wt s := U.wt s.val
 
 variable {V : Type}
 
 theorem realize {G : Map V} {f : V → p.Tile}
     (hm : G.Match (onPorts p.sock f)) (v : V) :
-    (f v).1 = G.env (fun u => (f u).1.self) v :=
-  (Map.match_env (e := fun u => (f u).1)).mp hm v
+    (f v).val = G.env (fun u => (f u).val.self) v :=
+  (Map.match_env (e := fun u => (f u).val)).mp hm v
 
 theorem pass {G : Map V} {f : V → p.Tile}
     (hm : G.Match (onPorts p.sock f)) (v : V) :
-    p.test (G.env (fun u => (f u).1.self) v) :=
-  p.realize hm v ▸ (f v).2
+    p.test (G.env (fun u => (f u).val.self) v) :=
+  p.realize hm v ▸ (f v).property
 
 theorem sound [Finite V] (hne : Nonempty V)
     {G : Map V} {f : V → p.Tile}
@@ -170,15 +170,15 @@ theorem sound [Finite V] (hne : Nonempty V)
     Injective (p.name ∘ f) ∧ Cut G (p.name ∘ f) (p.part ∘ f) rate K ∧
     Nat.card V ≤ n := by
   let t := p.terminal ∘ f
-  let c (v : V) := (f v).1.self.2.1
+  let c (v : V) := (f v).val.self.2.1
   have hc (v : V) : p.cert.test (G.env (fun u => (t u,c u)) v) :=
     (p.pass hm v).1
   obtain ⟨v,hv⟩ := p.cert.rooted G t c hc (Classical.choice hne)
   rw [Multiset.map_tab, Multiset.count_tab, Finite.card_le_one_iff_subsingleton] at hr
   obtain ⟨hp,hi,hs⟩ := p.cert.sound G t
-    ⟨v,hv,fun u hu => congrArg Subtype.val (hr.1 ⟨u,hu⟩ ⟨v,hv⟩)⟩ c hc
+    ⟨v,hv,fun u hu => congrArg Subtype.val (hr.allEq ⟨u,hu⟩ ⟨v,hv⟩)⟩ c hc
   refine ⟨⟨?_,hp⟩,hi,
-    p.sep.cut G (p.name ∘ f) hi (fun u => (f u).1.self.2.2) (fun u => (p.pass hm u).2),
+    p.sep.cut G (p.name ∘ f) hi (fun u => (f u).val.self.2.2) (fun u => (p.pass hm u).2),
     hs⟩
   intro d e h
   have he := congrArg Prod.fst h
@@ -197,14 +197,14 @@ theorem unique_lift [Finite V] {G : Map V} (a : V → Profile b D K Z)
   refine ⟨fun v => ⟨G.env l v,hc v,hcert v⟩,
     ⟨(fun _ => rfl), G.match_env_of l⟩, ?_⟩
   rintro f ⟨ha,hm⟩
-  have he : (fun v => (f v).1.self.2.1) = c := uc _ (fun v => by
+  have he : (fun v => (f v).val.self.2.1) = c := uc _ (fun v => by
     unfold t
     rw [funext ha]
     exact (p.pass hm v).1)
-  have he' : (fun v => (f v).1.self.2.2) = s := us _ (fun v => by
+  have he' : (fun v => (f v).val.self.2.2) = s := us _ (fun v => by
     rw [← he]
     exact (p.pass hm v).2)
-  have : (fun v => (f v).1.self) = l :=
+  have : (fun v => (f v).val.self) = l :=
     funext fun v => Prod.ext (ha v).symm (Prod.ext (congrFun he v) (congrFun he' v))
   exact funext fun v => Subtype.ext ((p.realize hm v).trans (by rw [this]))
 
@@ -222,7 +222,7 @@ def deck : CutDeck b D rate K where
   charge r d := (p.data r).2.2.2 d
   heat r := (p.data r).2.2.1
   rule := p.rule
-  cheap _ s := U.cheap s.1
+  cheap _ s := U.cheap s.val
   Id := Fin n
   name := p.name
   part := p.part
@@ -235,11 +235,11 @@ def deck : CutDeck b D rate K where
 
 /-- Projection from the deck's refined rows to the original kit. -/
 def proj : p.deck.full.toKnit.Proj U.toKnit where
-  forget r := r.2.1
-  terminal r := congrArg Prod.fst r.2.2
-  bit r := congrArg (fun a => a.2.1) r.2.2
-  charge r := congrArg (fun a d => (a.2.2.2 d).1) r.2.2
-  heat r := congrArg (fun a => a.2.2.1.val) r.2.2
+  forget r := r.2.val
+  terminal r := congrArg Prod.fst r.2.property
+  bit r := congrArg (fun a => a.2.1) r.2.property
+  charge r := congrArg (fun a d => (a.2.2.2 d).val) r.2.property
+  heat r := congrArg (fun a => a.2.2.1.val) r.2.property
   compatible h := p.same.mpr (Socket.pair_swap.mp h).2
 
 theorem full_ext {r s : p.deck.full.R} (hrt : r.1 = s.1)
@@ -265,7 +265,7 @@ def refines : p.deck.full.Refines U where
       p.deck.toDeck.match_full.mpr ⟨ht, (SameMatches.match_iff p.same).mp hm⟩⟩, ?_⟩
     rintro g ⟨hf,hg⟩
     have : (fun v => (g v).1) = t := hu _ ⟨
-      (fun v => by rw [comp_apply, ← hf]; exact (g v).2.2),
+      (fun v => by rw [comp_apply, ← hf]; exact (g v).2.property),
       (p.deck.toDeck.match_full.mp hg).1⟩
     exact funext fun v => p.full_ext (congrFun this v) (hf v)
 
@@ -275,7 +275,7 @@ theorem deck_heat (r : p.deck.R) : p.deck.heat r ≤ K :=
 theorem states (r : p.deck.R) :
     Nat.card (p.deck.rule r).state ≤ 2^((p.deck.heat r + 1)*w) := by
   refine le_trans ?_ (p.well.records _)
-  exact Nat.card_le_card_of_injective (fun s => ⟨s.1, (p.proj.heat ⟨r,s⟩).le⟩)
+  exact Nat.card_le_card_of_injective (fun s => ⟨s.val, (p.proj.heat ⟨r,s⟩).le⟩)
     (fun _ _ h => by
       have e := congrArg Subtype.val h
       exact Subtype.ext e)
@@ -312,22 +312,22 @@ theorem ready {e : ℕ} (hb : b ≤ n) (hsep : Nat.card p.sep.alphabet ≤ (n + 
     rw [Multiset.card_tab]
     exact (p.sound (hv.nonempty rfl) hm hv.roots.le).2.2.2
   heat := p.deck_heat
-  charge r d := abs_le.mpr (Finset.mem_Icc.mp ((p.data r).2.2.2 d).2)
+  charge r d := abs_le.mpr (Finset.mem_Icc.mp ((p.data r).2.2.2 d).property)
   vocabulary := (p.footprint hb hsep).trans hc
   states := p.states
   small r := {
     card := (p.states r).trans (by
       have := p.deck_heat r
       exact Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul (by omega) (by omega)))
-    fst s i := (le_max_left ..).trans_lt (p.max_send s.1 i)
-    snd s i := (le_max_right ..).trans_lt (p.max_send s.1 i)
+    fst s i := (le_max_left ..).trans_lt (p.max_send s.val i)
+    snd s i := (le_max_right ..).trans_lt (p.max_send s.val i)
     wt := p.deck.cheap r
   }
   clean r h := {
     card := (p.states r).trans (by
       rw [h]; exact Nat.pow_le_pow_right (by decide) (by omega))
-    fst s i := (le_max_left ..).trans_lt (p.max_clean s.1 ((p.proj.heat ⟨r,s⟩).trans h) i)
-    snd s i := (le_max_right ..).trans_lt (p.max_clean s.1 ((p.proj.heat ⟨r,s⟩).trans h) i)
+    fst s i := (le_max_left ..).trans_lt (p.max_clean s.val ((p.proj.heat ⟨r,s⟩).trans h) i)
+    snd s i := (le_max_right ..).trans_lt (p.max_clean s.val ((p.proj.heat ⟨r,s⟩).trans h) i)
     wt := p.deck.cheap r
   }
 
@@ -520,7 +520,7 @@ theorem value (x : Fin b → Bool) :
   let := Fintype.ofFinite {a : Assignment S // Good S x a}
   rw [← Finset.sum_filter, Finset.sum_subtype (p := Good S x) _ (by simp)] <;> try infer_instance
   let f (a : {a // Good S x a}) : (kit S hb hs).Cfg x :=
-    ⟨_, (good_iff S hb hs ..).mp a.2⟩
+    ⟨_, (good_iff S hb hs ..).mp a.property⟩
   have hf : Bijective f := by
     constructor
     · intro a c h
@@ -665,9 +665,9 @@ theorem Ready.count {L : ∀ i, CutDeck (b i) D rate K}
   have hc (i) : Nat.card (L i).R ≤ 2^w - 2 := by
     exact Nat.le_sub_of_add_le ((Nat.le_self_pow hK.ne' _).trans (h i).vocabulary)
   have count := card_soups hc
-    (f := fun c : A => fun i => (c.1 i).rows)
+    (f := fun c : A => fun i => (c.val i).rows)
     (fun _ _ e => Subtype.ext (funext fun i => Knit.Cfg.ext (congrFun e i)))
-    (fun c => (size_le_volume hq c.1).trans (hA _ c.2))
+    (fun c => (size_le_volume hq c.val).trans (hA _ c.property))
   have hI := (card_le_terms fun i => (L i).pos).trans hN
   rw [Nat.card_eq_fintype_card, Fintype.card_coe,
     Nat.sub_add_cancel (Nat.le_self_pow hw.ne' _), ← pow_mul] at count

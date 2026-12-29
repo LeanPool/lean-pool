@@ -48,7 +48,7 @@ theorem transferMap_smul_eq_of_norm_eq_one
 
 /-- The transfer spectral radius scales by the squared modulus of the tensor scalar. -/
 theorem spectralRadius_transferMap_smul
-    (c : ℂ) (hc : c ≠ 0) (A : MPTensor α (Fin D)) :
+    (c : ℂ) (_hc : c ≠ 0) (A : MPTensor α (Fin D)) :
     spectralRadius ℂ
         ((Module.End.toContinuousLinearMap (Matrix (Fin D) (Fin D) ℂ))
           (Kraus.transferMap (fun i => c • A i))) =

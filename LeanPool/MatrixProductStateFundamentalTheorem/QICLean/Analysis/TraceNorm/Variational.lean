@@ -152,7 +152,7 @@ theorem norm_trace_conjTranspose_mul_unitary_le (A : Matrix (Fin D) (Fin D) ℂ)
   have hH : (Aᴴ * A).PosSemidef := posSemidef_conjTranspose_mul_self A
   set V : Matrix (Fin D) (Fin D) ℂ :=
     (hH.isHermitian.eigenvectorUnitary : Matrix (Fin D) (Fin D) ℂ) with hVdef
-  have hVmem : V ∈ unitaryGroup (Fin D) ℂ := hH.isHermitian.eigenvectorUnitary.2
+  have hVmem : V ∈ unitaryGroup (Fin D) ℂ := hH.isHermitian.eigenvectorUnitary.property
   have hVV : V * Vᴴ = 1 := by
     have := mem_unitaryGroup_iff.mp hVmem
     rwa [star_eq_conjTranspose] at this
@@ -207,10 +207,10 @@ polar decomposition. -/
 theorem exists_mem_unitaryGroup_trace_conjTranspose_mul_eq_trace_sqrt (A : Matrix n n ℂ) :
     ∃ U ∈ unitaryGroup n ℂ, (Aᴴ * U).trace = (CFC.sqrt (Aᴴ * A)).trace := by
   obtain ⟨U, hA, -⟩ := exists_unitary_polar_correction A
-  refine ⟨U, U.2, ?_⟩
+  refine ⟨U, U.property, ?_⟩
   have hS : (CFC.sqrt (Aᴴ * A))ᴴ = CFC.sqrt (Aᴴ * A) :=
     (CFC.sqrt_nonneg (Aᴴ * A)).isSelfAdjoint.star_eq
-  have hUU : (U : Matrix n n ℂ)ᴴ * U = 1 := Unitary.star_mul_self_of_mem U.2
+  have hUU : (U : Matrix n n ℂ)ᴴ * U = 1 := Unitary.star_mul_self_of_mem U.property
   conv_lhs => rw [hA]
   rw [conjTranspose_mul, hS, Matrix.mul_assoc, hUU, Matrix.mul_one]
 
@@ -226,13 +226,13 @@ theorem re_trace_sqrt_conjTranspose_mul_self_le_of_forall_norm_trace_mul_le {A :
     {ε : ℝ} (h : ∀ O : Matrix n n ℂ, ‖O‖ ≤ 1 → ‖(O * A).trace‖ ≤ ε) :
     (CFC.sqrt (Aᴴ * A)).trace.re ≤ ε := by
   obtain ⟨U, hA, -⟩ := exists_unitary_polar_correction A
-  have hUU : star (U : Matrix n n ℂ) * U = 1 := Unitary.star_mul_self_of_mem U.2
+  have hUU : star (U : Matrix n n ℂ) * U = 1 := Unitary.star_mul_self_of_mem U.property
   have hO : star (U : Matrix n n ℂ) * A = CFC.sqrt (Aᴴ * A) := by
     conv_lhs => rw [hA]
     rw [← Matrix.mul_assoc, hUU, Matrix.one_mul]
   calc (CFC.sqrt (Aᴴ * A)).trace.re ≤ ‖(CFC.sqrt (Aᴴ * A)).trace‖ := Complex.re_le_norm _
     _ = ‖(star (U : Matrix n n ℂ) * A).trace‖ := by rw [hO]
-    _ ≤ ε := h _ (l2_opNorm_unitary_le_one (Unitary.star_mem U.2))
+    _ ≤ ε := h _ (l2_opNorm_unitary_le_one (Unitary.star_mem U.property))
 
 end AnyIndex
 

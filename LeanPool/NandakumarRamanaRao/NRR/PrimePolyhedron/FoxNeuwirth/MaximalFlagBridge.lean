@@ -52,7 +52,7 @@ namespace MaximalFlagCode
 
 /-- Bars already removed before stage `j`. -/
 def removedBefore (z : Code p) (j : Fin p) : Finset (Fin (p - 1)) :=
-  Finset.univ.filter fun r => (z.removal.symm r).1 < j.1
+  Finset.univ.filter fun r => (z.removal.symm r).val < j.val
 
 /-- Bars still present at stage `j`. -/
 def retainedBars (z : Code p) (j : Fin p) : Finset (Fin (p - 1)) :=
@@ -60,16 +60,16 @@ def retainedBars (z : Code p) (j : Fin p) : Finset (Fin (p - 1)) :=
 
 @[simp] theorem mem_retainedBars_iff
     (z : Code p) (j : Fin p) (r : Fin (p - 1)) :
-    r ∈ retainedBars z j ↔ j.1 ≤ (z.removal.symm r).1 := by
+    r ∈ retainedBars z j ↔ j.val ≤ (z.removal.symm r).val := by
   simp [retainedBars, removedBefore]
 
 /-- Zero-based block number at one stage, computed in the bottom singleton order. -/
 def stageBlock (z : Code p) (j : Fin p) (x : Fin p) : Nat :=
-  ((retainedBars z j).filter fun r => r.1 < (z.bottom x).1).card
+  ((retainedBars z j).filter fun r => r.val < (z.bottom x).val).card
 
 /-- Lexicographic key used to order labels at a stage. -/
 def stageKey (z : Code p) (j : Fin p) (x : Fin p) : Nat ×ₗ Nat :=
-  toLex (stageBlock z j x, (z.top x).1)
+  toLex (stageBlock z j x, (z.top x).val)
 
 /-- The stage key is injective because its second coordinate is a permutation rank. -/
 theorem stageKey_injective (z : Code p) (j : Fin p) :
@@ -141,13 +141,13 @@ noncomputable def stageRank (z : Code p) (j : Fin p) : Equiv.Perm (Fin p) :=
     exact ⟨ordinalRankFin_injective (stageKey_injective z j), by simp⟩)
 
 @[simp] theorem stageRank_apply (z : Code p) (j : Fin p) (x : Fin p) :
-    (stageRank z j x).1 = ordinalRankNat (stageKey z j) x :=
+    (stageRank z j x).val = ordinalRankNat (stageKey z j) x :=
   rfl
 
 /-- Ordinal rank reflects the lexicographic key order. -/
 theorem stageRank_lt_iff
     (z : Code p) (j : Fin p) (x y : Fin p) :
-    (stageRank z j x).1 < (stageRank z j y).1 ↔
+    (stageRank z j x).val < (stageRank z j y).val ↔
       stageKey z j x < stageKey z j y := by
   constructor
   · intro hrank
@@ -156,7 +156,7 @@ theorem stageRank_lt_iff
     · have hlabel : x = y := stageKey_injective z j hEq
       subst y
       exact (Nat.lt_irrefl _ hrank).elim
-    · have hrev : (stageRank z j y).1 < (stageRank z j x).1 :=
+    · have hrev : (stageRank z j y).val < (stageRank z j x).val :=
         ordinalRankFin_lt_of_lt hyx
       omega
   · intro h
@@ -164,14 +164,14 @@ theorem stageRank_lt_iff
 
 /-- Prefix of bottom positions ending at a cut. -/
 def bottomPrefix (z : Code p) (r : Fin (p - 1)) : Finset (Fin p) :=
-  Finset.univ.filter fun x => (z.bottom x).1 ≤ r.1
+  Finset.univ.filter fun x => (z.bottom x).val ≤ r.val
 
 /-- A bottom prefix has the expected cardinality. -/
 theorem card_bottomPrefix (z : Code p) (r : Fin (p - 1)) :
-    (bottomPrefix z r).card = r.1 + 1 := by
+    (bottomPrefix z r).card = r.val + 1 := by
   classical
   have hbij : (bottomPrefix z r).card
-      = (Finset.univ.filter (fun y : Fin p => y.1 ≤ r.1)).card := by
+      = (Finset.univ.filter (fun y : Fin p => y.val ≤ r.val)).card := by
     apply Finset.card_nbij' (i := z.bottom) (j := z.bottom.symm)
     · intro x hx
       simp only [bottomPrefix, Finset.coe_filter, Set.mem_ofPred_eq,
@@ -184,8 +184,8 @@ theorem card_bottomPrefix (z : Code p) (r : Fin (p - 1)) :
     · intro x hx; simp
     · intro y hy; simp
   rw [hbij]
-  have hset : (Finset.univ.filter (fun y : Fin p => y.1 ≤ r.1))
-       = Finset.Iic (⟨r.1, by omega⟩ : Fin p) := by
+  have hset : (Finset.univ.filter (fun y : Fin p => y.val ≤ r.val))
+       = Finset.Iic (⟨r.val, by omega⟩ : Fin p) := by
     ext y; simp [Finset.mem_Iic, Fin.le_def]
   rw [hset, Fin.card_Iic]
 
@@ -193,7 +193,7 @@ theorem card_bottomPrefix (z : Code p) (r : Fin (p - 1)) :
 theorem stageBlock_lt_of_bottom_le_cut_lt
     (z : Code p) (j : Fin p) (r : Fin (p - 1))
     (hr : r ∈ retainedBars z j) (x y : Fin p)
-    (hx : (z.bottom x).1 ≤ r.1) (hy : r.1 < (z.bottom y).1) :
+    (hx : (z.bottom x).val ≤ r.val) (hy : r.val < (z.bottom y).val) :
     stageBlock z j x < stageBlock z j y := by
   unfold stageBlock
   apply Finset.card_lt_card
@@ -203,10 +203,10 @@ theorem stageBlock_lt_of_bottom_le_cut_lt
     exact ⟨hq.1, lt_trans hq.2 (lt_of_le_of_lt hx hy)⟩
   · intro hEq
     have hrRight : r ∈ (retainedBars z j).filter
-        (fun q => q.1 < (z.bottom y).1) := by
+        (fun q => q.val < (z.bottom y).val) := by
       simp [hr, hy]
     have hrLeft : r ∉ (retainedBars z j).filter
-        (fun q => q.1 < (z.bottom x).1) := by
+        (fun q => q.val < (z.bottom x).val) := by
       simp [hr, not_lt_of_ge hx]
     rw [← hEq] at hrRight
     exact hrLeft hrRight
@@ -215,11 +215,11 @@ theorem stageBlock_lt_of_bottom_le_cut_lt
 theorem retainedCut_lt_stageRank_iff
     (z : Code p) (j : Fin p) (r : Fin (p - 1))
     (hr : r ∈ retainedBars z j) (x : Fin p) :
-    r.1 < (stageRank z j x).1 ↔ r.1 < (z.bottom x).1 := by
+    r.val < (stageRank z j x).val ↔ r.val < (z.bottom x).val := by
   constructor
   · intro hrank
     by_contra hbottom
-    have hx : (z.bottom x).1 ≤ r.1 := Nat.le_of_not_gt hbottom
+    have hx : (z.bottom x).val ≤ r.val := Nat.le_of_not_gt hbottom
     let lower := Finset.univ.filter fun y : Fin p => stageKey z j y < stageKey z j x
     have hsub : lower ⊂ bottomPrefix z r := by
       refine Finset.ssubset_iff_subset_ne.mpr ⟨?_, ?_⟩
@@ -242,8 +242,8 @@ theorem retainedCut_lt_stageRank_iff
     have hcard := Finset.card_lt_card hsub
     rw [card_bottomPrefix z r] at hcard
     simp only [stageRank_apply, ordinalRankNat] at hrank
-    change lower.card < r.1 + 1 at hcard
-    change r.1 < lower.card at hrank
+    change lower.card < r.val + 1 at hcard
+    change r.val < lower.card at hrank
     omega
   · intro hbottom
     let lower := Finset.univ.filter fun y : Fin p => stageKey z j y < stageKey z j x
@@ -258,8 +258,8 @@ theorem retainedCut_lt_stageRank_iff
     have hcard := Finset.card_le_card hsub
     rw [card_bottomPrefix z r] at hcard
     simp only [stageRank_apply, ordinalRankNat]
-    change r.1 + 1 ≤ lower.card at hcard
-    change r.1 < lower.card
+    change r.val + 1 ≤ lower.card at hcard
+    change r.val < lower.card
     omega
 
 /-- The stage cell represented by a maximal-flag code. -/
@@ -293,7 +293,7 @@ theorem retainedBars_mono
 /-- Stage blocks are monotone in the bottom position. -/
 theorem stageBlock_mono
     (z : Code p) (j : Fin p) {x y : Fin p}
-    (hxy : (z.bottom x).1 ≤ (z.bottom y).1) :
+    (hxy : (z.bottom x).val ≤ (z.bottom y).val) :
     stageBlock z j x ≤ stageBlock z j y := by
   unfold stageBlock
   apply Finset.card_le_card
@@ -307,11 +307,11 @@ theorem stageBlock_eq_of_le_of_eq
     (hxy : stageBlock z i x = stageBlock z i y) :
     stageBlock z j x = stageBlock z j y := by
   classical
-  wlog hpos : (z.bottom x).1 ≤ (z.bottom y).1 generalizing x y
+  wlog hpos : (z.bottom x).val ≤ (z.bottom y).val generalizing x y
   · exact (this hxy.symm (Nat.le_of_not_ge hpos)).symm
   have hset :
-      (retainedBars z i).filter (fun r => r.1 < (z.bottom x).1) =
-      (retainedBars z i).filter (fun r => r.1 < (z.bottom y).1) := by
+      (retainedBars z i).filter (fun r => r.val < (z.bottom x).val) =
+      (retainedBars z i).filter (fun r => r.val < (z.bottom y).val) := by
     apply Finset.eq_of_subset_of_card_le
     · intro r hr
       simp only [Finset.mem_filter] at hr ⊢
@@ -326,7 +326,7 @@ theorem stageBlock_eq_of_le_of_eq
     refine ⟨hr.1, ?_⟩
     have hri : r ∈ retainedBars z i := retainedBars_mono z hij hr.1
     have hmem : r ∈ (retainedBars z i).filter
-        (fun q => q.1 < (z.bottom x).1) := Finset.mem_filter.mpr ⟨hri, hr.2⟩
+        (fun q => q.val < (z.bottom x).val) := Finset.mem_filter.mpr ⟨hri, hr.2⟩
     rw [hset] at hmem
     exact (Finset.mem_filter.mp hmem).2
   · intro hr
@@ -334,7 +334,7 @@ theorem stageBlock_eq_of_le_of_eq
     refine ⟨hr.1, ?_⟩
     have hri : r ∈ retainedBars z i := retainedBars_mono z hij hr.1
     have hmem : r ∈ (retainedBars z i).filter
-        (fun q => q.1 < (z.bottom y).1) := Finset.mem_filter.mpr ⟨hri, hr.2⟩
+        (fun q => q.val < (z.bottom y).val) := Finset.mem_filter.mpr ⟨hri, hr.2⟩
     rw [← hset] at hmem
     exact (Finset.mem_filter.mp hmem).2
 
@@ -343,7 +343,7 @@ theorem stageBlock_order_preserved
     (z : Code p) {i j : Fin p} (hij : i ≤ j) {x y : Fin p}
     (hxy : stageBlock z i x ≤ stageBlock z i y) :
     stageBlock z j x ≤ stageBlock z j y := by
-  by_cases hpos : (z.bottom x).1 ≤ (z.bottom y).1
+  by_cases hpos : (z.bottom x).val ≤ (z.bottom y).val
   · exact stageBlock_mono z j hpos
   · have hrev := stageBlock_mono z i (Nat.le_of_not_ge hpos)
     have heq : stageBlock z i x = stageBlock z i y := Nat.le_antisymm hxy hrev
@@ -355,8 +355,8 @@ theorem retainedBars_ssubset
     retainedBars z j ⊂ retainedBars z i := by
   refine Finset.ssubset_iff_subset_ne.mpr ⟨retainedBars_mono z (Nat.le_of_lt hij), ?_⟩
   intro hEq
-  have hiBound : i.1 < p - 1 := by omega
-  let step : Fin (p - 1) := ⟨i.1, hiBound⟩
+  have hiBound : i.val < p - 1 := by omega
+  let step : Fin (p - 1) := ⟨i.val, hiBound⟩
   let r : Fin (p - 1) := z.removal step
   have hri : r ∈ retainedBars z i := by
     rw [mem_retainedBars_iff]
@@ -407,7 +407,7 @@ noncomputable def toSimplex (hp : Nat.Prime p) (z : Code p) : Simplex p (p - 1) 
   ⟨fun i => stageCell z (stageIndex hp i), by
     intro i j hij
     apply stageCell_properFace hp z
-    change i.1 < j.1
+    change i.val < j.val
     exact hij⟩
 
 @[simp] theorem toSimplex_apply
@@ -433,7 +433,7 @@ theorem stageCell_ext
 
 /-- The first removed bar is absent from every positive stage. -/
 theorem firstCut_not_mem_retained
-    (hp : Nat.Prime p) (z : Code p) {j : Fin p} (hj : 0 < j.1) :
+    (hp : Nat.Prime p) (z : Code p) {j : Fin p} (hj : 0 < j.val) :
     z.removal (firstRemovalStep hp) ∉ retainedBars z j := by
   rw [mem_retainedBars_iff]
   simp [firstRemovalStep]
@@ -441,7 +441,7 @@ theorem firstCut_not_mem_retained
 
 /-- Swapping the two labels around the first removed cut preserves all positive-stage blocks. -/
 theorem stageBlock_bottomPartner
-    (hp : Nat.Prime p) (z : Code p) {j : Fin p} (hj : 0 < j.1) (x : Fin p) :
+    (hp : Nat.Prime p) (z : Code p) {j : Fin p} (hj : 0 < j.val) (x : Fin p) :
     stageBlock (bottomPartner hp z) j x = stageBlock z j x := by
   classical
   unfold stageBlock
@@ -451,14 +451,14 @@ theorem stageBlock_bottomPartner
   have hbars : retainedBars (bottomPartner hp z) j = retainedBars z j := by
     rfl
   rw [hbars]
-  have hcast : ((ePp hp) (z.removal (firstRemovalStep hp)).castSucc).1
-      = (z.removal (firstRemovalStep hp)).1 := rfl
-  have hsucc : ((ePp hp) (z.removal (firstRemovalStep hp)).succ).1
-      = (z.removal (firstRemovalStep hp)).1 + 1 := rfl
+  have hcast : ((ePp hp) (z.removal (firstRemovalStep hp)).castSucc).val
+      = (z.removal (firstRemovalStep hp)).val := rfl
+  have hsucc : ((ePp hp) (z.removal (firstRemovalStep hp)).succ).val
+      = (z.removal (firstRemovalStep hp)).val + 1 := rfl
   constructor <;> rintro ⟨hr, hlt⟩ <;> refine ⟨hr, ?_⟩
   · by_cases hxL : x = firstCutLeftLabel hp z
     · subst x
-      have hrne : r.1 ≠ (z.removal (firstRemovalStep hp)).1 := fun h =>
+      have hrne : r.val ≠ (z.removal (firstRemovalStep hp)).val := fun h =>
         firstCut_not_mem_retained hp z hj (Fin.ext h ▸ hr)
       simp [bottomPartner, firstCutLeftLabel, firstCutRightLabel] at hlt ⊢
       omega
@@ -473,7 +473,7 @@ theorem stageBlock_bottomPartner
       omega
     · by_cases hxR : x = firstCutRightLabel hp z
       · subst x
-        have hrne : r.1 ≠ (z.removal (firstRemovalStep hp)).1 := fun h =>
+        have hrne : r.val ≠ (z.removal (firstRemovalStep hp)).val := fun h =>
           firstCut_not_mem_retained hp z hj (Fin.ext h ▸ hr)
         simp [bottomPartner, firstCutLeftLabel, firstCutRightLabel] at hlt ⊢
         omega
@@ -481,7 +481,7 @@ theorem stageBlock_bottomPartner
 
 /-- The bottom partner gives the same cell at every positive stage. -/
 theorem stageCell_bottomPartner
-    (hp : Nat.Prime p) (z : Code p) {j : Fin p} (hj : 0 < j.1) :
+    (hp : Nat.Prime p) (z : Code p) {j : Fin p} (hj : 0 < j.val) :
     stageCell (bottomPartner hp z) j = stageCell z j := by
   apply stageCell_ext
   · rfl
@@ -491,16 +491,16 @@ theorem stageCell_bottomPartner
 /-- Swapping adjacent removal times preserves every prefix except the intermediate one. -/
 theorem retainedBars_removalPartner
     (hp : Nat.Prime p) (i : Fin (p - 2)) (z : Code p) (j : Fin p)
-    (hj : j.1 ≠ i.1 + 1) :
+    (hj : j.val ≠ i.val + 1) :
     retainedBars (removalPartner hp i z) j = retainedBars z j := by
   classical
   ext r
   simp only [mem_retainedBars_iff]
-  change j.1 ≤ (((Equiv.swap (eQ hp i.castSucc) (eQ hp i.succ)).trans z.removal).symm r).1 ↔
-    j.1 ≤ (z.removal.symm r).1
+  change j.val ≤ (((Equiv.swap (eQ hp i.castSucc) (eQ hp i.succ)).trans z.removal).symm r).val ↔
+    j.val ≤ (z.removal.symm r).val
   simp only [Equiv.symm_trans_apply, Equiv.symm_swap]
-  have hL : (eQ hp i.castSucc).1 = i.1 := by simp [eQ]
-  have hR : (eQ hp i.succ).1 = i.1 + 1 := by simp [eQ]
+  have hL : (eQ hp i.castSucc).val = i.val := by simp [eQ]
+  have hR : (eQ hp i.succ).val = i.val + 1 := by simp [eQ]
   set q := z.removal.symm r with hqdef
   by_cases hq0 : q = eQ hp i.castSucc
   · rw [hq0, Equiv.swap_apply_left]; omega
@@ -511,7 +511,7 @@ theorem retainedBars_removalPartner
 /-- The removal partner gives the same cell away from its one changed intermediate stage. -/
 theorem stageCell_removalPartner
     (hp : Nat.Prime p) (i : Fin (p - 2)) (z : Code p) (j : Fin p)
-    (hj : j.1 ≠ i.1 + 1) :
+    (hj : j.val ≠ i.val + 1) :
     stageCell (removalPartner hp i z) j = stageCell z j := by
   have hbars := retainedBars_removalPartner hp i z j hj
   apply stageCell_ext hbars
@@ -533,7 +533,7 @@ theorem bottomFaceCompatibility (hp : Nat.Prime p) :
   apply stageCell_bottomPartner hp z
   set k : Fin (p - 1 + 1) :=
     Fin.cast (by have := hp.two_le; omega) (bottomDeletionIndex hp) with hkdef
-  have h0 : k.1 = 0 := rfl
+  have h0 : k.val = 0 := rfl
   have hne :
       k.succAbove (Fin.cast (show p - 2 + 1 = p - 1 by have := hp.two_le; omega) i) ≠ k :=
     Fin.succAbove_ne _ _
@@ -552,7 +552,7 @@ theorem removalFaceCompatibility (hp : Nat.Prime p) :
   apply stageCell_removalPartner hp i z
   set k : Fin (p - 1 + 1) :=
     Fin.cast (by have := hp.two_le; omega) i.succ.castSucc with hkdef
-  have hk1 : k.1 = i.1 + 1 := rfl
+  have hk1 : k.val = i.val + 1 := rfl
   have hne :
       k.succAbove (Fin.cast (show p - 2 + 1 = p - 1 by have := hp.two_le; omega) q) ≠ k :=
     Fin.succAbove_ne _ _

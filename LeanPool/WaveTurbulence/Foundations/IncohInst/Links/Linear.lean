@@ -179,15 +179,15 @@ every additive group, the decoration with root value `r` and parameters `(x_j, y
 theorem node_linear (hQ : Q.Decodes G) (a : GNode G.tree) :
     ∃ A B : Fin Q.links.length → ℤ, ∀ (V : Type) [AddCommGroup V] (r : V)
       (θ : Fin Q.links.length → V × V),
-      (decOfParams hQ r θ).1 a = r + ∑ j, (A j • (θ j).1 + B j • (θ j).2) := by
-  refine ⟨fun j => cplVal (paramFun Q (Pi.single j ((1 : ℤ), (0 : ℤ)))) Q (0, []) (1, []) 0 a.1,
-    fun j => cplVal (paramFun Q (Pi.single j ((0 : ℤ), (1 : ℤ)))) Q (0, []) (1, []) 0 a.1,
+      (decOfParams hQ r θ).val a = r + ∑ j, (A j • (θ j).1 + B j • (θ j).2) := by
+  refine ⟨fun j => cplVal (paramFun Q (Pi.single j ((1 : ℤ), (0 : ℤ)))) Q (0, []) (1, []) 0 a.val,
+    fun j => cplVal (paramFun Q (Pi.single j ((0 : ℤ), (1 : ℤ)))) Q (0, []) (1, []) 0 a.val,
     fun V _ r θ => ?_⟩
-  have ha : a.1 ∈ pairEndpoints (Q.linksAt (0, []) (1, [])) ∪ pairEndpoints (Q.pairsAt (0, []) (1,
+  have ha : a.val ∈ pairEndpoints (Q.linksAt (0, []) (1, [])) ∪ pairEndpoints (Q.pairsAt (0, []) (1,
     [])) :=
-    (mem_nodes_iff_endpoints hQ a.1).1 a.2
-  change cplVal (paramFun Q θ) Q (0, []) (1, []) r a.1 = _
-  have e1 := cplVal_add (paramFun Q θ) 0 Q (0, []) (1, []) 0 r a.1
+    (mem_nodes_iff_endpoints hQ a.val).1 a.property
+  change cplVal (paramFun Q θ) Q (0, []) (1, []) r a.val = _
+  have e1 := cplVal_add (paramFun Q θ) 0 Q (0, []) (1, []) 0 r a.val
   rw [add_zero, zero_add] at e1
   rw [e1, cplVal_const Q _ _ r indep_roots _ ha, add_comm]
   congr 1
@@ -197,8 +197,8 @@ theorem node_linear (hQ : Q.Decodes G) (a : GNode G.tree) :
     rw [← Finset.univ_sum_single θ]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [← Pi.single_add]; simp
-  have key : cplVal (paramFun Q θ) Q (0, []) (1, []) 0 a.1 =
-      cplValHom Q (0, []) (1, []) a.1 (paramFunHom Q θ) := rfl
+  have key : cplVal (paramFun Q θ) Q (0, []) (1, []) 0 a.val =
+      cplValHom Q (0, []) (1, []) a.val (paramFunHom Q θ) := rfl
   rw [key]
   conv_lhs => rw [hθ]
   rw [map_sum, map_sum]
@@ -206,9 +206,9 @@ theorem node_linear (hQ : Q.Decodes G) (a : GNode G.tree) :
   rw [map_add, map_add]
   -- naturality: `x • (coefficient over ℤ)`
   have c1 := cplVal_map (zmultiplesHom V (θ j).1) (paramFun Q (Pi.single j ((1 : ℤ), (0 : ℤ))))
-    Q (0, []) (1, []) 0 a.1
+    Q (0, []) (1, []) 0 a.val
   have c2 := cplVal_map (zmultiplesHom V (θ j).2) (paramFun Q (Pi.single j ((0 : ℤ), (1 : ℤ))))
-    Q (0, []) (1, []) 0 a.1
+    Q (0, []) (1, []) 0 a.val
   have p1 : (fun x => ((zmultiplesHom V (θ j).1) (paramFun Q (Pi.single j ((1 : ℤ), (0 : ℤ))) x).1,
       (zmultiplesHom V (θ j).1) (paramFun Q (Pi.single j ((1 : ℤ), (0 : ℤ))) x).2)) =
       paramFunHom Q (Pi.single j ((θ j).1, 0)) := by
@@ -233,8 +233,8 @@ theorem node_linear (hQ : Q.Decodes G) (a : GNode G.tree) :
     · simp [hj, zmultiplesHom_apply]
   rw [p1, map_zero] at c1
   rw [p2, map_zero] at c2
-  change cplVal (paramFunHom Q (Pi.single j ((θ j).1, 0))) Q (0, []) (1, []) 0 a.1 +
-    cplVal (paramFunHom Q (Pi.single j (0, (θ j).2))) Q (0, []) (1, []) 0 a.1 = _
+  change cplVal (paramFunHom Q (Pi.single j ((θ j).1, 0))) Q (0, []) (1, []) 0 a.val +
+    cplVal (paramFunHom Q (Pi.single j (0, (θ j).2))) Q (0, []) (1, []) 0 a.val = _
   rw [← c1, ← c2]
   simp [zmultiplesHom_apply]
 

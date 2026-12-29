@@ -106,7 +106,7 @@ public theorem exists_digit_prime_uniform (K : Type) [Field K] [NumberField K] :
       exact ⟨x ^ j, by rw [hx, Ideal.span_singleton_pow]⟩
     · rw [map_pow, Nat.cast_pow, mul_left_comm, digitCost,
         mul_div_cancel₀ _ (Nat.cast_ne_zero.mpr Module.finrank_pos.ne'),
-        Real.exp_nat_mul, Real.exp_log (Nat.cast_pos.mpr hp.pos)]
+        Real.exp_natCast_mul, Real.exp_log (Nat.cast_pos.mpr hp.pos)]
   choose β h0 hspan hbal using generators
   have hb (j) : β j ≠ 0 := by
     rw [Ne, ← Ideal.span_singleton_eq_bot, hspan]

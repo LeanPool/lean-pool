@@ -33,7 +33,7 @@ noncomputable def stoppingLevelBadPart (f : ℝ → ℂ) (k : ℕ) : ℝ → ℂ
     (stoppingCenter (f := f)) (stoppingLength (f := f))
 
 theorem stoppingLevelBadPart_eq_atom_of_mem {f : ℝ → ℂ}
-    (c : stoppingCell f) {x : ℝ} (hx : x ∈ c.1.interval (rootLength f)) (k : ℕ) :
+    (c : stoppingCell f) {x : ℝ} (hx : x ∈ c.val.interval (rootLength f)) (k : ℕ) :
     stoppingLevelBadPart f k x =
       levelAtom fullAmplitude f k (stoppingCenter c) (stoppingLength c) x := by
   classical

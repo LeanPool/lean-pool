@@ -68,7 +68,7 @@ variable {R : Type*} [CommRing R]
 
 /-- The alternating sign of the face obtained by deleting vertex `k`. -/
 def faceSign (k : Fin (d + 2)) : R :=
-  (-1 : R) ^ k.1
+  (-1 : R) ^ k.val
 
 /-- Coefficient contributed by one simplex and one deleted vertex. -/
 def faceContribution
@@ -292,12 +292,12 @@ theorem topBoundary_apply_eq_sum_extensionCoefficient
 /-- Internal deletion positions are all positions below the terminal top-cell vertex. -/
 def InternalExtensionCancellation (hp : Nat.Prime p) : Prop :=
   ∀ (target : Simplex p (p - 2)) (k : Fin ((p - 2) + 2)),
-    k.1 < p - 1 → extensionCoefficient hp target k = 0
+    k.val < p - 1 → extensionCoefficient hp target k = 0
 
 /-- Terminal deletion is the unique position that removes the top-dimensional cell. -/
 def TerminalExtensionCancellation (hp : Nat.Prime p) : Prop :=
   ∀ (target : Simplex p (p - 2)) (k : Fin ((p - 2) + 2)),
-    k.1 = p - 1 → extensionCoefficient hp target k = 0
+    k.val = p - 1 → extensionCoefficient hp target k = 0
 
 /-- The two local cancellation statements cover every deletion position. -/
 theorem extensionCancellation_of_internal_terminal
@@ -308,7 +308,7 @@ theorem extensionCancellation_of_internal_terminal
       extensionCoefficient hp target k = 0 := by
   intro target k
   have hp2 : 2 ≤ p := hp.two_le
-  by_cases hk : k.1 < p - 1
+  by_cases hk : k.val < p - 1
   · exact hint target k hk
   · apply hterminal target k
     omega

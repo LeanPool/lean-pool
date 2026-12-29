@@ -30,26 +30,26 @@ private theorem exists_gaussian_radial_factor (d : ℕ) :
     ∃ k : ℝ, ∀ (f : Spin (d+1) → ℝ) (_ : Measurable f)
       (_ : ∀ (r : ℝ), 0 < r → ∀ x, f (r • x) = r * f x),
       (∫ x, f x ∂stdGaussian (Spin (d+1))) =
-        k * ∫ n : sphere (0 : Spin (d+1)) 1, f n.1 ∂(volume : Measure (Spin (d+1))).toSphere := by
+        k * ∫ n : sphere (0 : Spin (d+1)) 1, f n.val ∂(volume : Measure (Spin (d+1))).toSphere := by
   let R := Set.Ioi (0 : ℝ)
   let S := sphere (0 : Spin (d+1)) 1
   let μ := gaussianRadiusLaw d
   let ν := (volume : Measure (Spin (d+1))).toSphere
   let ρ : Measure (R × S) := μ.prod (unitSphereLaw (d+1))
-  let scale : R × S → Spin (d+1) := fun p ↦ p.1.1 • p.2.1
+  let scale : R × S → Spin (d+1) := fun p ↦ p.1.val • p.2.val
   have hm : Measurable scale := measurable_fst.subtypeVal.smul measurable_snd.subtypeVal
   have he : ρ.map scale = stdGaussian (Spin (d+1)) := by
     apply Measure.ext_of_lintegral
     intro g hg
     rw [lintegral_map hg hm, stdGaussian_polar_lintegral d g hg]
     exact lintegral_prod _ (hg.comp hm).aemeasurable
-  refine ⟨(∫ r : R, r.1 ∂μ) * (ν Set.univ)⁻¹.toReal, ?_⟩
+  refine ⟨(∫ r : R, r.val ∂μ) * (ν Set.univ)⁻¹.toReal, ?_⟩
   intro f hf hscale
   rw [← he, integral_map hm.aemeasurable hf.aestronglyMeasurable]
-  change (∫ p : R × S, f (p.1.1 • p.2.1) ∂μ.prod _) = _
-  have hsplit (p : R × S) : f (p.1.1 • p.2.1) = p.1.1 * f p.2.1 := hscale _ p.1.2 _
+  change (∫ p : R × S, f (p.1.val • p.2.val) ∂μ.prod _) = _
+  have hsplit (p : R × S) : f (p.1.val • p.2.val) = p.1.val * f p.2.val := hscale _ p.1.property _
   simp only [hsplit]
-  rw [integral_prod_mul (fun r : R ↦ r.1) (fun n : S ↦ f n.1), unitSphereLaw,
+  rw [integral_prod_mul (fun r : R ↦ r.val) (fun n : S ↦ f n.val), unitSphereLaw,
     integral_smul_measure, smul_eq_mul, mul_assoc]
 
 end Coordinates
@@ -63,7 +63,7 @@ local notation "σ₀" => Measure.toSphere (volume : Measure E)
 private theorem exists_gaussian_factor (e : S) :
     ∃ k : ℝ, ∀ (f : E → ℝ) (_ : Measurable f)
       (_ : ∀ (r : ℝ), 0 < r → ∀ x, f (r • x) = r * f x),
-      (∫ x, f x ∂stdGaussian E) = k * ∫ n : S, f n.1 ∂σ₀ := by
+      (∫ x, f x ∂stdGaussian E) = k * ∫ n : S, f n.val ∂σ₀ := by
   have hne : (e : E) ≠ 0 := by
     intro h
     have he : ‖(e : E)‖ = 1 := by simp
@@ -80,7 +80,7 @@ private theorem exists_gaussian_factor (e : S) :
     ⟨g.continuous.measurable, stdGaussian_map g⟩
   have h₁ := hgm.integral_comp g.toHomeomorph.measurableEmbedding f
   have h₂ := (linearIsometrySphere_measurePreserving g).integral_comp
-    (linearIsometrySphereHomeomorph g).measurableEmbedding (fun n : S ↦ f n.1)
+    (linearIsometrySphereHomeomorph g).measurableEmbedding (fun n : S ↦ f n.val)
   rw [← h₁, ← h₂]
   exact hk (f ∘ g) (hf.comp g.continuous.measurable) (fun r hr x ↦ by
     simp only [Function.comp_apply, map_smul, hscale r hr])
@@ -90,7 +90,7 @@ any measurable, positively homogeneous integrand of degree one. -/
 theorem gaussian_integral_eq_widthSphereMeasure (e : S) (f : E → ℝ) (hf : Measurable f)
     (hscale : ∀ (r : ℝ), 0 < r → ∀ x, f (r • x) = r * f x) :
     Real.sqrt (2 * Real.pi) * (∫ x, f x ∂stdGaussian E) =
-      ∫ n : S, f n.1 ∂widthSphereMeasure e := by
+      ∫ n : S, f n.val ∂widthSphereMeasure e := by
   classical
   obtain ⟨k, hk⟩ := exists_gaussian_factor e
   let seg (x : E) := max 0 ⟪x, (e : E)⟫
@@ -110,7 +110,7 @@ theorem gaussian_integral_eq_widthSphereMeasure (e : S) (f : E → ℝ) (hf : Me
 
 /-- The two definitions of mean width in the flat diagonal law. -/
 theorem meanWidth_eq_sphereIntegral (e : S) (T : Finset E) (hT : T.Nonempty) :
-    meanWidth T hT = ∫ n : S, support T hT n.1 ∂widthSphereMeasure e := by
+    meanWidth T hT = ∫ n : S, support T hT n.val ∂widthSphereMeasure e := by
   apply gaussian_integral_eq_widthSphereMeasure
   · have heq : support T hT = T.sup' hT (fun x u ↦ ⟪u, x⟫) := by
       funext u

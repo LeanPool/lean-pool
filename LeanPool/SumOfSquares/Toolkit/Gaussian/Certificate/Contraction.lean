@@ -126,8 +126,8 @@ theorem coeff_expXY_rename_mul {K : Type*} [CommSemiring K] (k l : Fin s → ι 
     | monomial b r' =>
       rw [rename_monomial, rename_monomial, monomial_mul_monomial, coeff_monomial, coeff_monomial,
         coeff_monomial, expXY_eq]
-      by_cases ha : a = expX k
-      · by_cases hb : b = expX l
+      by_cases ha : expX k = a
+      · by_cases hb : expX l = b
         · simp [ha, hb]
         · rw [ite_eq_right fun h ↦ hb (mapDomain_add_inj h).2, ite_eq_right hb, mul_zero]
       · rw [ite_eq_right fun h ↦ ha (mapDomain_add_inj h).1, ite_eq_right ha, zero_mul]

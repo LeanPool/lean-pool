@@ -1334,7 +1334,7 @@ theorem locallyConnected_embeddableInRealLine_cdh_noIsolatedPoint_homogeneous
     have hcl : IsClopen (connectedComponent x) :=
       ⟨isClosed_connectedComponent, isOpen_connectedComponent⟩
     refine ⟨extendClopenHomeomorph hcl eC, ?_⟩
-    simp [extendClopenHomeomorph, eC, tx]
+    simp [extendClopenHomeomorph, mem_connectedComponent, eC, tx]
   · obtain ⟨ex⟩ := hcomp_real x
     obtain ⟨ey⟩ := hcomp_real y
     let tx : ℝ ≃ₜ ℝ := Homeomorph.addRight (ey ⟨y, mem_connectedComponent⟩ -
@@ -1348,7 +1348,7 @@ theorem locallyConnected_embeddableInRealLine_cdh_noIsolatedPoint_homogeneous
       refine Set.disjoint_left.2 fun z hzx hzy ↦ hsame ?_
       exact (connectedComponent_eq hzx).trans (connectedComponent_eq hzy).symm
     refine ⟨swapClopenHomeomorph hclx hcly hdisj eXY, ?_⟩
-    simp [swapClopenHomeomorph, eXY, tx]
+    simp [swapClopenHomeomorph, mem_connectedComponent, eXY, tx]
 
 /-- Helper: every nonempty open interval in `ℝ` contains a non-rational number. -/
 private theorem exists_mem_Ioo_not_rat {a b : ℝ} (hab : a < b) :

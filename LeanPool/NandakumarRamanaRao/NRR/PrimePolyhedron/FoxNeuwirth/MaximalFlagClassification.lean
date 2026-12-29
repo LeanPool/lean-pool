@@ -37,10 +37,10 @@ namespace BarredPermutation
 
 /-- Rank-prefix labels through position `r`. -/
 def rankPrefix (c : BarredPermutation p) (r : Fin (p - 1)) : Finset (Fin p) :=
-  Finset.univ.filter fun x => (c.rank x).1 ≤ r.1
+  Finset.univ.filter fun x => (c.rank x).val ≤ r.val
 
 theorem mem_rankPrefix {c : BarredPermutation p} {r : Fin (p - 1)} {x : Fin p} :
-    x ∈ rankPrefix c r ↔ (c.rank x).1 ≤ r.1 := by
+    x ∈ rankPrefix c r ↔ (c.rank x).val ≤ r.val := by
   simp only [rankPrefix, Finset.mem_filter, Finset.mem_univ, true_and]
 
 /-- The displayed position immediately to the left of a bar.
@@ -48,25 +48,25 @@ theorem mem_rankPrefix {c : BarredPermutation p} {r : Fin (p - 1)} {x : Fin p} :
 Using an explicit constructor avoids relying on the non-definitional arithmetic identity
 `p - 1 + 1 = p`. -/
 def barLeft (r : Fin (p - 1)) : Fin p :=
-  ⟨r.1, by have := r.2; omega⟩
+  ⟨r.val, by have := r.isLt; omega⟩
 
 /-- The displayed position immediately to the right of a bar. -/
 def barRight (r : Fin (p - 1)) : Fin p :=
-  ⟨r.1 + 1, by have := r.2; omega⟩
+  ⟨r.val + 1, by have := r.isLt; omega⟩
 
-@[simp] theorem barLeft_val (r : Fin (p - 1)) : (barLeft r).1 = r.1 := rfl
-@[simp] theorem barRight_val (r : Fin (p - 1)) : (barRight r).1 = r.1 + 1 := rfl
+@[simp] theorem barLeft_val (r : Fin (p - 1)) : (barLeft r).val = r.val := rfl
+@[simp] theorem barRight_val (r : Fin (p - 1)) : (barRight r).val = r.val + 1 := rfl
 
 /-- Every rank prefix has its evident size. -/
 theorem card_rankPrefix (c : BarredPermutation p) (r : Fin (p - 1)) :
-    (rankPrefix c r).card = r.1 + 1 := by
+    (rankPrefix c r).card = r.val + 1 := by
   classical
-  let e : {x : Fin p // x ∈ rankPrefix c r} ≃ Fin (r.1 + 1) :=
-    { toFun := fun x => ⟨(c.rank x.1).1, by
-        have hx : (c.rank x.1).1 ≤ r.1 := mem_rankPrefix.mp x.2
+  let e : {x : Fin p // x ∈ rankPrefix c r} ≃ Fin (r.val + 1) :=
+    { toFun := fun x => ⟨(c.rank x.val).val, by
+        have hx : (c.rank x.val).val ≤ r.val := mem_rankPrefix.mp x.property
         omega⟩
       invFun := fun q =>
-        ⟨c.rank.symm ⟨q.1, by have := r.2; have := q.2; omega⟩, by
+        ⟨c.rank.symm ⟨q.val, by have := r.isLt; have := q.isLt; omega⟩, by
           simp only [mem_rankPrefix, Equiv.apply_symm_apply]
           omega⟩
       left_inv := fun x => by
@@ -80,7 +80,7 @@ theorem card_rankPrefix (c : BarredPermutation p) (r : Fin (p - 1)) :
 /-- Block indices are monotone in the displayed rank. -/
 theorem blockIndex_mono_rank
     (c : BarredPermutation p) {x y : Fin p}
-    (hxy : (c.rank x).1 ≤ (c.rank y).1) :
+    (hxy : (c.rank x).val ≤ (c.rank y).val) :
     c.blockIndex x ≤ c.blockIndex y := by
   unfold blockIndex
   apply Finset.card_le_card
@@ -91,8 +91,8 @@ theorem blockIndex_mono_rank
 /-- A bar separates every label on its left from every label on its right. -/
 theorem blockIndex_lt_of_rank_le_bar_lt
     (c : BarredPermutation p) (r : Fin (p - 1)) (hr : r ∈ c.bars)
-    {x y : Fin p} (hx : (c.rank x).1 ≤ r.1)
-    (hy : r.1 < (c.rank y).1) :
+    {x y : Fin p} (hx : (c.rank x).val ≤ r.val)
+    (hy : r.val < (c.rank y).val) :
     c.blockIndex x < c.blockIndex y := by
   unfold blockIndex
   apply Finset.card_lt_card
@@ -101,9 +101,9 @@ theorem blockIndex_lt_of_rank_le_bar_lt
     simp only [Finset.mem_filter] at hq ⊢
     exact ⟨hq.1, by omega⟩
   · intro hEq
-    have hrRight : r ∈ c.bars.filter (fun q => q.1 < (c.rank y).1) := by
+    have hrRight : r ∈ c.bars.filter (fun q => q.val < (c.rank y).val) := by
       simp [hr, hy]
-    have hrLeft : r ∉ c.bars.filter (fun q => q.1 < (c.rank x).1) := by
+    have hrLeft : r ∉ c.bars.filter (fun q => q.val < (c.rank x).val) := by
       simp [hr, not_lt_of_ge hx]
     rw [hEq] at hrLeft
     exact hrLeft hrRight
@@ -123,8 +123,8 @@ theorem mem_bars_iff_adjacent_blockIndex_lt
     by_contra hr
     unfold blockIndex at hlt
     have heq :
-        c.bars.filter (fun q => q.1 < (c.rank (c.rank.symm (barLeft r))).1) =
-        c.bars.filter (fun q => q.1 < (c.rank (c.rank.symm (barRight r))).1) := by
+        c.bars.filter (fun q => q.val < (c.rank (c.rank.symm (barLeft r))).val) =
+        c.bars.filter (fun q => q.val < (c.rank (c.rank.symm (barRight r))).val) := by
       ext q
       by_cases hqr : q = r
       · subst q
@@ -142,14 +142,14 @@ theorem rank_lt_of_mem_prefix_of_not_mem_prefix
     (r : Fin (p - 1)) (hr : r ∈ b.bars)
     {x y : Fin p} (hx : x ∈ rankPrefix b r)
     (hy : y ∉ rankPrefix b r) :
-    (a.rank x).1 < (a.rank y).1 := by
-  have hxb : (b.rank x).1 ≤ r.1 := by simpa [rankPrefix] using hx
-  have hyb : r.1 < (b.rank y).1 := by
+    (a.rank x).val < (a.rank y).val := by
+  have hxb : (b.rank x).val ≤ r.val := by simpa [rankPrefix] using hx
+  have hyb : r.val < (b.rank y).val := by
     simpa [rankPrefix] using hy
   have hblock : b.blockIndex x < b.blockIndex y :=
     blockIndex_lt_of_rank_le_bar_lt b r hr hxb hyb
   by_contra hxy
-  have hyx : (a.rank y).1 < (a.rank x).1 := by
+  have hyx : (a.rank y).val < (a.rank x).val := by
     have hne : x ≠ y := by
       intro h
       subst y
@@ -181,8 +181,8 @@ theorem rankPrefix_eq_of_isFace
       exact hxB (by simpa [A, B, hEq] using hxA)
     obtain ⟨y, hyB, hyA⟩ := Finset.not_subset.mp hnotBA
     have hyx := rank_lt_of_mem_prefix_of_not_mem_prefix hface r hr hyB hxB
-    have hxrank : (a.rank x).1 ≤ r.1 := mem_rankPrefix.mp hxA
-    have hyrank : r.1 < (a.rank y).1 := by
+    have hxrank : (a.rank x).val ≤ r.val := mem_rankPrefix.mp hxA
+    have hyrank : r.val < (a.rank y).val := by
       by_contra hcon
       exact hyA (mem_rankPrefix.mpr (by omega))
     omega
@@ -202,8 +202,8 @@ theorem bars_subset_of_isFace
   have hyB : y ∉ rankPrefix b r := by
     rw [← hprefix]
     simp [rankPrefix, y]
-  have hxb : (b.rank x).1 ≤ r.1 := by simpa [rankPrefix] using hxB
-  have hyb : r.1 < (b.rank y).1 := by simpa [rankPrefix] using hyB
+  have hxb : (b.rank x).val ≤ r.val := by simpa [rankPrefix] using hxB
+  have hyb : r.val < (b.rank y).val := by simpa [rankPrefix] using hyB
   have hbxy : b.blockIndex x < b.blockIndex y :=
     blockIndex_lt_of_rank_le_bar_lt b r hr hxb hyb
   have haxy_le : a.blockIndex x ≤ a.blockIndex y := by
@@ -224,7 +224,7 @@ theorem blockIndex_eq_barCount_before_vertexRank
     {a b : BarredPermutation p} (hface : a.IsFace b)
     (x : Fin p) :
     b.blockIndex x =
-      (b.bars.filter fun r => r.1 < (a.rank x).1).card := by
+      (b.bars.filter fun r => r.val < (a.rank x).val).card := by
   unfold blockIndex
   congr 1
   ext r
@@ -282,7 +282,7 @@ noncomputable def maximalDimensionOrderIso
 /-- The dual dimension of vertex `i` in a maximal strict flag is exactly `i`. -/
 theorem maximal_dualDimension
     (hp : Nat.Prime p) (s : Simplex p (p - 1)) (i : Fin p) :
-    (s (Fin.cast (FoxNeuwirthChain.maximalIndex_eq hp).symm i)).dualDimension = i.1 := by
+    (s (Fin.cast (FoxNeuwirthChain.maximalIndex_eq hp).symm i)).dualDimension = i.val := by
   have h := Fin.coe_orderIso_apply (maximalDimensionOrderIso hp s) i
   exact h
 
@@ -290,7 +290,7 @@ theorem maximal_dualDimension
 theorem maximal_bars_card
     (hp : Nat.Prime p) (s : Simplex p (p - 1)) (i : Fin p) :
     (s (Fin.cast (FoxNeuwirthChain.maximalIndex_eq hp).symm i)).bars.card =
-      p - 1 - i.1 := by
+      p - 1 - i.val := by
   have hdim := maximal_dualDimension hp s i
   rw [BarredPermutation.dualDimension_eq _ hp.pos] at hdim
   have hle := BarredPermutation.bars_card_le
@@ -302,7 +302,7 @@ theorem maximal_zero_isVertex
     (hp : Nat.Prime p) (s : Simplex p (p - 1)) :
     (s (MaximalFlagCode.simplexIndex hp (MaximalFlagCode.firstStage hp))).IsVertex := by
   have h := maximal_bars_card hp s (MaximalFlagCode.firstStage hp)
-  have hfs : (MaximalFlagCode.firstStage hp).1 = 0 := rfl
+  have hfs : (MaximalFlagCode.firstStage hp).val = 0 := rfl
   unfold BarredPermutation.IsVertex
   apply Finset.eq_of_subset_of_card_le (Finset.subset_univ _)
   have hcard : (Finset.univ : Finset (Fin (p - 1))).card = p - 1 := by simp
@@ -331,7 +331,7 @@ theorem consecutive_sdiff_card
       simplexIndex hp (stageIndex hp q.castSucc) <
         simplexIndex hp (stageIndex hp q.succ) := by
     apply Fin.lt_def.mpr
-    change q.1 < q.1 + 1
+    change q.val < q.val + 1
     omega
   have hsub : (s (simplexIndex hp (stageIndex hp q.succ))).bars ⊆
       (s (simplexIndex hp (stageIndex hp q.castSucc))).bars :=
@@ -339,9 +339,9 @@ theorem consecutive_sdiff_card
   rw [Finset.card_sdiff_of_subset hsub]
   have ha := Simplex.maximal_bars_card hp s (stageIndex hp q.castSucc)
   have hb := Simplex.maximal_bars_card hp s (stageIndex hp q.succ)
-  have hqc : (stageIndex hp q.castSucc).1 = q.1 := rfl
-  have hqs : (stageIndex hp q.succ).1 = q.1 + 1 := rfl
-  have hq2 : q.1 < p - 1 := q.2
+  have hqc : (stageIndex hp q.castSucc).val = q.val := rfl
+  have hqs : (stageIndex hp q.succ).val = q.val + 1 := rfl
+  have hq2 : q.val < p - 1 := q.isLt
   simp only [simplexIndex] at ha hb ⊢
   rw [ha, hb, hqc, hqs]
   omega
@@ -373,7 +373,7 @@ theorem maximal_bars_mono
     exact BarredPermutation.bars_subset_of_isFace
       (s.properFace (by
         apply Fin.lt_def.mpr
-        change i.1 < j.1
+        change i.val < j.val
         exact Fin.lt_def.mp hij')).1
 
 /-- Distinct removal steps remove distinct bars. -/
@@ -409,7 +409,7 @@ theorem removedBarAt_injective
   rw [← hij] at hjMem
   have hsub := maximal_bars_mono hp s
     (show stageIndex hp i.succ ≤ stageIndex hp j.castSucc by
-      change i.1 + 1 ≤ j.1
+      change i.val + 1 ≤ j.val
       omega)
   exact hiNot (hsub hjMem)
 
@@ -436,17 +436,17 @@ noncomputable def simplexToCode
 /-- Cardinality of the removed-before set for any removal permutation. -/
 theorem card_removedBefore
     (z : Code p) (j : Fin p) :
-    (removedBefore z j).card = j.1 := by
+    (removedBefore z j).card = j.val := by
   classical
-  let e : {r : Fin (p - 1) // r ∈ removedBefore z j} ≃ Fin j.1 :=
-    { toFun := fun r => ⟨(z.removal.symm r.1).1, by
-        have h := r.2
+  let e : {r : Fin (p - 1) // r ∈ removedBefore z j} ≃ Fin j.val :=
+    { toFun := fun r => ⟨(z.removal.symm r.val).val, by
+        have h := r.property
         simp only [removedBefore, Finset.mem_filter, Finset.mem_univ, true_and] at h
         exact h⟩
-      invFun := fun q => ⟨z.removal ⟨q.1, lt_of_lt_of_le q.2 (by omega)⟩, by
+      invFun := fun q => ⟨z.removal ⟨q.val, lt_of_lt_of_le q.isLt (by omega)⟩, by
         simp only [removedBefore, Finset.mem_filter, Finset.mem_univ, true_and,
           Equiv.symm_apply_apply]
-        exact q.2⟩
+        exact q.isLt⟩
       left_inv := fun r => by ext; simp
       right_inv := fun q => by ext; simp }
   simpa using Fintype.card_congr e
@@ -454,7 +454,7 @@ theorem card_removedBefore
 /-- Cardinality of the retained-bar set at one coded stage. -/
 theorem card_retainedBars
     (z : Code p) (j : Fin p) :
-    (retainedBars z j).card = p - 1 - j.1 := by
+    (retainedBars z j).card = p - 1 - j.val := by
   rw [retainedBars, Finset.card_sdiff_of_subset (Finset.subset_univ _), card_removedBefore]
   simp
 
@@ -480,7 +480,7 @@ theorem retainedBars_simplexToCode
         (s (simplexIndex hp (stageIndex hp q.castSucc))).bars ⊆
           (s (simplexIndex hp j)).bars :=
       maximal_bars_mono hp s (by
-        change j.1 ≤ q.1
+        change j.val ≤ q.val
         simpa [q, simplexToCode] using hr)
     exact hsub hqmem
   · rw [card_retainedBars]
@@ -502,12 +502,12 @@ theorem stageBlock_simplexToCode
       exact BarredPermutation.isFace_refl _
     · exact (s.properFace (by
         apply Fin.lt_def.mpr
-        have hjval : j.1 ≠ 0 := by
+        have hjval : j.val ≠ 0 := by
           intro hzero
           apply hj0
           apply Fin.ext
           simpa [firstStage] using hzero
-        change 0 < j.1
+        change 0 < j.val
         omega)).1
   unfold stageBlock
   rw [hbars]
@@ -519,12 +519,12 @@ theorem stageBlock_simplexToCode
 theorem rank_lt_iff_blockIndex_topRank
     (hp : Nat.Prime p) (s : Simplex p (p - 1))
     (j : Fin p) (x y : Fin p) :
-    ((s (simplexIndex hp j)).rank x).1 <
-        ((s (simplexIndex hp j)).rank y).1 ↔
+    ((s (simplexIndex hp j)).rank x).val <
+        ((s (simplexIndex hp j)).rank y).val ↔
       (toLex ((s (simplexIndex hp j)).blockIndex x,
-          ((s (simplexIndex hp (lastStage hp))).rank x).1) : Nat ×ₗ Nat) <
+          ((s (simplexIndex hp (lastStage hp))).rank x).val) : Nat ×ₗ Nat) <
         toLex ((s (simplexIndex hp j)).blockIndex y,
-          ((s (simplexIndex hp (lastStage hp))).rank y).1) := by
+          ((s (simplexIndex hp (lastStage hp))).rank y).val) := by
   let c := s (simplexIndex hp j)
   let t := s (simplexIndex hp (lastStage hp))
   have hct : c.IsFace t := by
@@ -533,13 +533,13 @@ theorem rank_lt_iff_blockIndex_topRank
       exact BarredPermutation.isFace_refl _
     · exact (s.properFace (by
         apply Fin.lt_def.mpr
-        have hjval : j.1 ≠ p - 1 := by
+        have hjval : j.val ≠ p - 1 := by
           intro hlast
           apply hj
           apply Fin.ext
           simpa [lastStage] using hlast
-        change j.1 < p - 1
-        have := j.2
+        change j.val < p - 1
+        have := j.isLt
         omega)).1
   rw [Prod.Lex.toLex_lt_toLex]
   constructor

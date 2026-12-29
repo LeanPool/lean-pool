@@ -191,8 +191,9 @@ theorem Matrix.stdBasis_repr_eq_reshape {R I J : Type _} [Fintype I] [Finite J]
           Matrix.reshape (Matrix.single i.1 i.2 (1 : R)) j := by
             rw [Matrix.stdBasis_eq_single]
         _ = Matrix.single i.1 i.2 (1 : R) j.1 j.2 := rfl
-        _ = if i = j then 1 else 0 := by
-          simp_rw [Matrix.single, Matrix.of_apply, ← Prod.eq_iff_fst_eq_snd_eq])
+        _ = if j = i then 1 else 0 := by
+          simp only [Matrix.single, Matrix.of_apply, ← Prod.eq_iff_fst_eq_snd_eq]
+          split_ifs <;> simp_all [eq_comm])
     x ij
 
 namespace LinearMap

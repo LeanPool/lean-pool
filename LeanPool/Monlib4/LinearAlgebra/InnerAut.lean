@@ -548,9 +548,10 @@ theorem _root_.Matrix.diagonal.spectrum {𝕜 n : Type _} [Field 𝕜] [Fintype 
     [DecidableEq n] (A : n → 𝕜) :
     spectrum 𝕜 (toLin' (diagonal A : Matrix n n 𝕜)) = {x : 𝕜 | ∃ i : n, A i = x} := by
   simp_rw [Set.ext_iff, ← Module.End.hasEigenvalue_iff_mem_spectrum, ←
-    Module.End.has_eigenvector_iff_hasEigenvalue, toLin'_apply, funext_iff, mulVec,
-    diagonal_dotProduct, Pi.smul_apply, smul_eq_mul, mul_eq_mul_right_iff, ne_eq,
-    Set.mem_ofPred_eq, funext_iff, Pi.zero_apply, Classical.not_forall]
+    Module.End.has_eigenvector_iff_hasEigenvalue, toLin'_apply', mulVecLin_apply,
+    funext_iff, mulVec, diagonal_dotProduct, Pi.smul_apply, smul_eq_mul,
+    mul_eq_mul_right_iff, ne_eq, Set.mem_ofPred_eq, funext_iff, Pi.zero_apply,
+    Classical.not_forall]
   intro x
   constructor
   · rintro ⟨v, ⟨h, ⟨j, hj⟩⟩⟩
@@ -670,7 +671,7 @@ theorem _root_.Matrix.unitaryGroup.conj_mem [Fintype n] [DecidableEq n]
         rw [Matrix.conj_mul]
         rfl
     _ = 1 := by
-        rw [U.2.2]
+        rw [U.property.2]
         simp [Matrix.conj_one]
 
 /-- Entrywise conjugate of a unitary matrix as a unitary. -/

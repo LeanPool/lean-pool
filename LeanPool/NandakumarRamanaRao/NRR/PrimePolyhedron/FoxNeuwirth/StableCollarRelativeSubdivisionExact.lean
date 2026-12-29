@@ -55,7 +55,7 @@ structure ZeroFreeEndpointInterpolant
   segment. -/
   map : ZeroFreeMap hp
   zeroFreeStraightLine : ∀ x (t : Set.Icc (0 : Real) 1),
-    (1 - t.1) • F.map x + t.1 • map.map x ≠ 0
+    (1 - t.val) • F.map x + t.val • map.map x ≠ 0
 
 /-- Concatenate the safe segment from the lower interpolant to `F₀`, the supplied homotopy, and
 the safe segment from `F₁` to the upper interpolant.  Unlike `endpointAdjustedAssignment`, this is

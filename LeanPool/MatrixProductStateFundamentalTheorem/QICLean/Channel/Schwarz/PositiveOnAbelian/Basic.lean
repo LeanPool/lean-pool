@@ -448,7 +448,7 @@ private lemma exists_diagonal_family_of_normal
       (hHlin.direct_sum_isInternal.collectedBasis_coe (fun i => (bFamily i).toBasis)) a
   have hHb (a : s) : Hlin (b a) = (a.1 : ℂ) • b a := by
     rw [hb_eq a]
-    exact (Module.End.mem_eigenspace_iff).mp ((bFamily a.1 a.2).2)
+    exact (Module.End.mem_eigenspace_iff).mp ((bFamily a.1 a.2).property)
   have hKb (a : s) : Klin (b a) = ν a • b a := by
     have hv_eq : Krestr a.1 ((bFamily a.1) a.2) =
         (↑((hKrestr a.1).eigenvalues rfl a.2) : ℂ) • (bFamily a.1) a.2 :=

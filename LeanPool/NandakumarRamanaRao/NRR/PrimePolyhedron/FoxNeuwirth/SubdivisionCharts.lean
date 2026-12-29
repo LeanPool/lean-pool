@@ -44,11 +44,11 @@ namespace StandardSimplex
 /-- The project standard simplex and Mathlib's topological standard simplex have the same
 coordinate predicate. -/
 def toDelta (w : StandardSimplex d) : Delta d :=
-  ⟨w.1, w.2⟩
+  ⟨w.val, w.property⟩
 
 /-- Conversion back from the topological standard simplex. -/
 def ofDelta (w : Delta d) : StandardSimplex d :=
-  ⟨w.1, w.2⟩
+  ⟨w.val, w.property⟩
 
 @[simp] theorem ofDelta_toDelta (w : StandardSimplex d) : ofDelta (toDelta w) = w := rfl
 @[simp] theorem toDelta_ofDelta (w : Delta d) : toDelta (ofDelta w) = w := rfl

@@ -38,8 +38,8 @@ namespace SignedInterval
 def neg (t : SignedInterval) : SignedInterval :=
   ⟨-(t : ℝ), by
     constructor
-    · linarith [t.2.2]
-    · linarith [t.2.1]⟩
+    · linarith [t.property.2]
+    · linarith [t.property.1]⟩
 
 @[simp] theorem coe_neg
     (t : SignedInterval) :

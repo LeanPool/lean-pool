@@ -127,7 +127,8 @@ theorem ae_summable_norm_stoppingGoodPart_oscillatoryIntegrals
     {f : ℝ → ℂ} (hf : Integrable f) :
     ∀ᵐ x, ∀ lam : {lam : ℝ // lam ≠ 0}, Summable (fun r : ℕ ↦
       ‖∫ t, stoppingGoodPart f (x - t) *
-        (dyadicPsi (oscillatoryScaleIndex lam.1 r lam.2) t : ℂ) * phase (lam.1 * t ^ 2)‖) :=
+        (dyadicPsi (oscillatoryScaleIndex lam.val r lam.property) t : ℂ) * phase (lam.val *
+            t ^ 2)‖) :=
   ae_summable_norm_oscillatoryIntegrals (memLp_stoppingGoodPart hf)
 
 end PositiveGoodOscillatory

@@ -415,7 +415,7 @@ theorem lower_boundary_value
     (hp : Nat.Prime p) {N : Nat} {K0 K1 : ChartMap hp N}
     (J : ChartHomotopy hp N K0 K1) (L : Nat)
     (s : (RelativeCollarMiddlePrism.cellSystem hp N L).VertexSlot)
-    (hs : ((RelativeCollarMiddlePrism.cellSystem hp N L).slotPoint s).time.1 = 0) :
+    (hs : ((RelativeCollarMiddlePrism.cellSystem hp N L).slotPoint s).time.val = 0) :
     vectorValue hp (RelativeCollarMiddlePrism.cellSystem hp N L) (assignment hp J L)
         (sampleVertex hp (RelativeCollarMiddlePrism.cellSystem hp N L) s) =
       K0.value s.1.1.1
@@ -450,7 +450,7 @@ theorem upper_boundary_value
     (hp : Nat.Prime p) {N : Nat} {K0 K1 : ChartMap hp N}
     (J : ChartHomotopy hp N K0 K1) (L : Nat)
     (s : (RelativeCollarMiddlePrism.cellSystem hp N L).VertexSlot)
-    (hs : ((RelativeCollarMiddlePrism.cellSystem hp N L).slotPoint s).time.1 = 1) :
+    (hs : ((RelativeCollarMiddlePrism.cellSystem hp N L).slotPoint s).time.val = 1) :
     vectorValue hp (RelativeCollarMiddlePrism.cellSystem hp N L) (assignment hp J L)
         (sampleVertex hp (RelativeCollarMiddlePrism.cellSystem hp N L) s) =
       K1.value s.1.1.1

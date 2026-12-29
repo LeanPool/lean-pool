@@ -237,7 +237,7 @@ theorem aut_mat_inner' [DecidableEq n] (f : (M n) ≃ₐ[𝕜] M n) :
       LinearMap.toMatrix'_id]
 
 /-- Automorphisms of finite matrix algebras preserve trace. -/
-theorem aut_mat_inner_trace_preserving [DecidableEq n]
+theorem aut_mat_inner_trace_preserving
     (f : (M n) ≃ₐ[𝕜] M n) (x : M n) :
     (f x).trace = x.trace := by
   exact Matrix.trace_map f x
@@ -273,7 +273,7 @@ theorem aut_mat_inner' [DecidableEq n] (f : (M n) ≃ₐ[𝕜] M n) :
       f = @Matrix.Algebra.autInner 𝕜 (M n) _ _ _ (T : M n) (Units.invertible T) :=
   Matrix.aut_mat_inner' f
 
-theorem aut_mat_inner_trace_preserving [DecidableEq n]
+theorem aut_mat_inner_trace_preserving
     (f : (M n) ≃ₐ[𝕜] M n) (x : M n) :
     (f x).trace = x.trace :=
   Matrix.aut_mat_inner_trace_preserving f x

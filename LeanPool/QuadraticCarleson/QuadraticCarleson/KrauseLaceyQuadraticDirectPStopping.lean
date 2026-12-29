@@ -115,7 +115,7 @@ theorem localizedTailMaximal_congr_ae
   congr 1
   apply Finset.sum_congr rfl
   intro I hI
-  by_cases hlen : (2 : ℝ) ^ ell.1 ≤ I.length
+  by_cases hlen : (2 : ℝ) ^ ell.val ≤ I.length
   · simp only [ hlen, ite_eq_left]
     exact krauseLaceyLocalizedPiece_congr_ae hfg (scale I) I x
   · simp only [hlen, ↓reduceIte]

@@ -158,7 +158,7 @@ private theorem support_motzkin : motzkin.support ⊆ {Finsupp.single 0 4 + Fins
   obtain ⟨h₁, h₂, h₃, h₄⟩ := hα
   rw [notMem_support_iff]
   simp [motzkin, X_pow_eq_monomial, monomial_mul_monomial, C_mul_monomial, coeff_monomial,
-    Ne.symm h₁, Ne.symm h₂, Ne.symm h₃, Ne.symm h₄]
+    h₁, h₂, h₃, h₄]
 
 /-- The Motzkin form is nonnegative.
 
@@ -223,7 +223,7 @@ private theorem support_choiLam : choiLam.support ⊆ {Finsupp.single 0 4,
   obtain ⟨h₁, h₂, h₃, h₄, h₅⟩ := hα
   rw [notMem_support_iff]
   simp [choiLam, X, monomial_pow, monomial_mul_monomial, C_mul_monomial, coeff_monomial,
-    Ne.symm h₁, Ne.symm h₂, Ne.symm h₃, Ne.symm h₄, Ne.symm h₅]
+    h₁, h₂, h₃, h₄, h₅]
 
 /-- The Choi–Lam quartic is nonnegative.
 

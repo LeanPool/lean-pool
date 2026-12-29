@@ -151,7 +151,7 @@ theorem smallChainsInclusion_injective_on_homology
     exact hb
   have h_sub_mem : ((smallChainsInclusion R X 𝒰).f n).hom (((smallChainComplex R X 𝒰).iCycles
     n).hom w) ∈ smallChainSubmodule R X 𝒰 n := by
-    exact (((smallChainComplex R X 𝒰).iCycles n).hom w).2
+    exact (((smallChainComplex R X 𝒰).iCycles n).hom w).property
   obtain ⟨bChain, hbChain_mem, hbChain_eq⟩ : ∃ bChain : singularChainGroup R X (n + 1),
       bChain ∈ smallChainSubmodule R X 𝒰 (n + 1) ∧
       (singularBoundary R X n).hom bChain = (singularBoundary R X n).hom b := by
