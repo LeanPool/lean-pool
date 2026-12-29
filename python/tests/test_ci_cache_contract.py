@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import re
+import runpy
 import shlex
 import subprocess
 from pathlib import Path
@@ -379,23 +380,36 @@ def test_gate_passes_only_when_the_planned_jobs_do(mode: str, jobs: list[str]) -
             assert not passes(**{name: result}), (name, result)
 
 
-def test_main_rebuilds_passes_whenever_a_checker_input_changes() -> None:
-    """A merge that changes only a checker input must still run CI on main.
+def test_main_runs_whenever_something_its_lean_jobs_read_changes() -> None:
+    """A merge that changes a checker, an action or a module must run CI on main.
 
-    Otherwise main's saved passes go stale and the next small PR validates the
-    whole pool in one job.
+    Otherwise main's saved passes go stale, and a fault in a step that only main
+    takes, such as saving the pool build, stays hidden.
     """
     workflow = yaml.safe_load((WORKFLOWS / "lean_action_ci.yml").read_text())
     patterns = workflow.get("on", workflow.get(True))["push"]["paths"]
 
     def covered(name: str) -> bool:
+        folder = name.rpartition("/")[0]
         return any(
             name == pattern
             or (pattern.endswith("/**") and name.startswith(pattern[:-2]))
+            or (pattern == f"{folder}/*.py" and name.endswith(".py"))
             for pattern in patterns
         )
 
-    assert [name for name in GLOBAL_INPUTS if not covered(name)] == []
+    root = WORKFLOWS.parents[1]
+    planner = runpy.run_path(str(root / "scripts/ci/plan-build-shards.py"))
+    modules = [
+        name
+        for name in planner["lean_job_python"]()
+        if name.startswith("python/lean_pool/") and (root / name).is_file()
+    ]
+    actions = [str(path.relative_to(root)) for path in ACTIONS.rglob("*.*")]
+    assert "python/lean_pool/slim_setup.py" in modules
+    assert ".github/actions/restore-pool-build/fetch.py" in actions
+    inputs = [*GLOBAL_INPUTS, *modules, *actions]
+    assert [name for name in inputs if not covered(name)] == []
 
 
 def test_shards_validate_their_projects_and_assembly_decides() -> None:
