@@ -41,6 +41,8 @@ from lean_pool.build_time_limits import (
     free_memory,
     process_memory,
 )
+from lean_pool.documentation_pages import compact_pages
+from lean_pool.documentation_search import PARTS, publish_search_data
 from lean_pool.exposition.source_text import code_view
 from lean_pool.indexes import structure_errors
 
@@ -815,6 +817,8 @@ def render(root: Path, lake: str) -> None:
         subprocess.run(
             [lake, "exe", "doc-gen4", *command], cwd=root / "docbuild", check=True
         )
+    compact_pages(build / "doc")
+    publish_search_data(build / "doc")
     validate_site(root)
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True)
     (build / "doc" / "SOURCE_SHA").write_text(commit)
@@ -848,7 +852,7 @@ def validate_site(root: Path) -> None:
     site = root / "docbuild" / ".lake" / "build" / "doc"
     left_out = undocumented_projects(root)
     pages = {name: name.replace(".", "/") + ".html" for name in module_sources(root)}
-    required = ["index.html", "declarations/declaration-data.bmp"]
+    required = ["index.html", *PARTS]
     required += [
         page for name, page in pages.items() if project_of(name) not in left_out
     ]
