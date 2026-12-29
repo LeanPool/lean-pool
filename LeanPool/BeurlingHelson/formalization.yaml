@@ -2,9 +2,9 @@
 version: v0.4
 project:
   name: A quantitative Beurling-Helson theorem at every power
-  description: Proves a lower bound for the Wiener norm of every integer power of
-    a continuous unimodular function on the circle whose phase is not affine. The
-    bound is an eighth root of a logarithm of the power, up to an iterated logarithm.
+  description: Proves a lower bound for the Wiener norm of each sufficiently large integer
+    power of a continuous unimodular circle function whose phase is not affine. The bound
+    is an eighth root of a logarithm of the power, up to an iterated logarithm.
     It follows from an explicit bound on how far the argument of a unimodular Fourier-Stieltjes
     transform on the real line is from affine. The project also treats transforms
     of modulus close to one and functions on compact connected abelian groups.
@@ -21,8 +21,8 @@ sources:
   id: https://github.com/jjtripodo-lgtm/beurling-helson-every-power-lean/tree/5e4580500fd421590f17ee432c80c4df34099a7c
   authors:
   - John Tripodo
-  relationship: formalizes
-  type: paper
+  relationship: other
+  note: Pinned Lean source repository and theorem map.
 - title: Absolutely convergent Fourier series. An improvement of the Beurling-Helson
     theorem
   id: arXiv:1112.4892

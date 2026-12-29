@@ -22,8 +22,9 @@ open FourierHitCover
 open Set
 open scoped ENNReal
 
-/-- The honest extended global defect (unbounded cases are infinity,
-not the default value of the real conditional supremum). -/
+/-- The extended supremum of the real per-shift defects. When each shift's range of
+increment differences is bounded above, as for a uniformly continuous phase, the
+supremum across shifts can still be infinite. -/
 def extendedDefect (p : ℝ → ℝ) : ℝ≥0∞ := ⨆ t, ENNReal.ofReal (phaseDefect p t)
 
 /-- The supremum over all shifts `t` of the phase defect of `p`. -/

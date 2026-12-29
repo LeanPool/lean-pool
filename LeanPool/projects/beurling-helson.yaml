@@ -1,9 +1,9 @@
 slug: beurling-helson
 title: A quantitative Beurling-Helson theorem at every power
 summary: >-
-  Proves a lower bound for the Wiener norm of every integer power of a continuous
-  unimodular function on the circle whose phase is not affine. The bound is an
-  eighth root of a logarithm of the power, up to an iterated logarithm. It follows
+  Proves a lower bound for the Wiener norm of each sufficiently large integer power
+  of a continuous unimodular circle function whose phase is not affine. The bound
+  is an eighth root of a logarithm of the power, up to an iterated logarithm. It follows
   from an explicit bound on how far the argument of a unimodular Fourier-Stieltjes
   transform on the real line is from affine. The project also treats transforms of
   modulus close to one and functions on compact connected abelian groups.
