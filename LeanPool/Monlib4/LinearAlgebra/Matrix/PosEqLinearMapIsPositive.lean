@@ -121,7 +121,7 @@ noncomputable def Matrix.invertibleOfBijToLin' [Fintype n] [DecidableEq n]
     rw [LinearMap.isUnit_iff_ker_eq_bot]
     exact LinearMap.ker_eq_bot_of_injective h.1
   refine IsUnit.invertible ?_
-  rw [Matrix.isUnit_iff_isUnit_det, ← LinearMap.det_toLin']
+  rw [Matrix.isUnit_iff_isUnit_det, ← Matrix.det_mulVecLin, ← Matrix.toLin'_apply']
   apply LinearMap.isUnit_det
   rw [← nonempty_invertible_iff_isUnit]
   exact Nonempty.intro h
@@ -131,9 +131,9 @@ lemma Matrix.bij_toLin'_of_invertible [Fintype n] [DecidableEq n]
     Function.Bijective (toLin' Q) := by
   simp_rw [Function.bijective_iff_has_inverse]
   use (toLin' ⅟ Q)
-  simp only [Function.LeftInverse, Function.RightInverse, ← toLin'_mul_apply,
-    Invertible.invOf_mul_self, mul_invOf_self, toLin'_one, and_self,
-    LinearMap.id_apply, forall_true_iff]
+  simp only [Function.LeftInverse, Function.RightInverse, toLin'_apply',
+    mulVecLin_apply, mulVec_mulVec, Invertible.invOf_mul_self, mul_invOf_self, one_mulVec,
+    and_self, forall_true_iff]
 
 theorem Matrix.PosSemidef.invertibleIff_posDef {n : Type*} [Fintype n]
     [DecidableEq n] {x : Matrix n n 𝕜} (hx : x.PosSemidef) :

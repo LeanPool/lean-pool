@@ -16,18 +16,6 @@ public import Mathlib.LinearAlgebra.TensorProduct.Map
 
 @[expose] public section
 
-
-@[simp]
-theorem star_ite {α : Type _} [InvolutiveStar α] (P : Prop) [Decidable P] (a b : α) :
-    star (ite P a b) = ite P (star a) (star b) := by
-  by_cases h : a = b
-  · simp_rw [h, ite_self]
-  · have : ¬star a = star b := by
-      simp_all
-    by_cases h' : P
-    · simp_rw [(Ne.ite_eq_left_iff h).mpr h', (Ne.ite_eq_left_iff this).mpr h']
-    · simp_rw [(Ne.ite_eq_right_iff h).mpr h', (Ne.ite_eq_right_iff this).mpr h']
-
 theorem coe_ite {α β : Type _} [CoeTC α β] (P : Prop) [Decidable P] (a b : α) :
     (↑(ite P a b) : β) = ite P (a : β) (b : β) :=
 by split_ifs <;> rfl
