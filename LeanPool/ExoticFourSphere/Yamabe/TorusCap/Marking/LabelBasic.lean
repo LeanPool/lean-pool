@@ -101,9 +101,10 @@ theorem homotopicToOne_core {f : DiskBundle → GaugeGroup} (hf : Continuous f) 
   constructor
   · intro h
     let shrink : I × DiskBundle → DiskBundle := fun q =>
-      (⟨(1 - (q.1 : ℝ)) • q.2.1.1, by
-        rw [norm_smul, Real.norm_of_nonneg (sub_nonneg.mpr q.1.2.2)]
-        exact (mul_le_of_le_one_left (norm_nonneg _) (sub_le_self _ q.1.2.1)).trans q.2.1.2⟩, q.2.2)
+      (⟨(1 - (q.1 : ℝ)) • q.2.1.val, by
+        rw [norm_smul, Real.norm_of_nonneg (sub_nonneg.mpr q.1.property.2)]
+        exact (mul_le_of_le_one_left (norm_nonneg _) (sub_le_self _ q.1.property.1)).trans
+            q.2.1.property⟩, q.2.2)
     apply (h.comp continuous_snd).of_homotopy (f ∘ shrink)
     · apply hf.comp; unfold shrink; fun_prop
     · simp [shrink]

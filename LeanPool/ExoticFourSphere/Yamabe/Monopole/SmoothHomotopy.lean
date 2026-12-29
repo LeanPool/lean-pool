@@ -97,7 +97,7 @@ public theorem smooth_homotopy (hi : IsClosedEmbedding i) (si : Smooth n i)
       (((smooth_const.sub sr).smul (sa.comp smooth_snd)).add (sr.smul (sb.comp smooth_snd)))
   have nz (z) : k z ≠ 0 := by
     let t : I := ⟨r z, Real.smoothTransition.nonneg _, Real.smoothTransition.le_one _⟩
-    exact nz_add t.2 (norm_coe _) (w t z.2)
+    exact nz_add t.property (norm_coe _) (w t z.2)
       (by simpa [a, h₀] using w 0 z.2) (by simpa [b, h₁] using w 1 z.2)
   obtain ⟨h, sh, eh⟩ := smooth_normalize sk nz
   refine ⟨h, sh, fun t ht x => eh _ _ ?_, fun t ht x => eh _ _ ?_⟩

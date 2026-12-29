@@ -84,11 +84,9 @@ public theorem exists_iso [Fact (B.Regular ⊤)] [Fact (B'.Regular ⊤)]
       targetEquiv := ContinuousLinearEquiv.ofContinuousLinearMap (f.pullbackOutput _)
         (r.pullbackOutput _)
         (ContinuousLinearMap.ext fun _ => by
-          rw [← hr.pullbackOutput_comp hf, hr', Restriction.pullbackOutput_id]
-          rfl)
+          rw [← hr.pullbackOutput_comp hf, hr', Restriction.pullbackOutput_id])
         (ContinuousLinearMap.ext fun _ => by
-          rw [← hf.pullbackOutput_comp hr, hl, Restriction.pullbackOutput_id]
-          rfl)
+          rw [← hf.pullbackOutput_comp hr, hl, Restriction.pullbackOutput_id])
       map_action := hf.pullbackConfig_act _
       map_representation := hf.pullbackOutput_lin _
       map_f := fun x => (hf.Q_pullbackConfig hfits hq _ x).symm }

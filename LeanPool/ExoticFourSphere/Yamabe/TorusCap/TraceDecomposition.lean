@@ -42,7 +42,7 @@ def component : TangentialTrace →L[ℝ] part t s :=
 theorem coe_component (u : TangentialTrace) :
     (component t s u : TangentialTrace) = projection t s u := by rfl
 
-theorem projection_coe_self (v : part t s) : projection t s v = v := (mem_part ..).1 v.2
+theorem projection_coe_self (v : part t s) : projection t s v = v := (mem_part ..).1 v.property
 
 theorem projection_coe (s' : SpectralComponent) (v : part t s) :
     projection t s' v = if s' = s then (v : TangentialTrace) else 0 := by
@@ -368,7 +368,8 @@ private theorem right : Function.RightInverse (splitB t) (splitF t) := by
 
 /-- Split defined by the mutually inverse maps `splitF t` and `splitB t`. -/
 def split : TangentialTrace ≃L[ℝ] Tuple t :=
-  .ofContinuousLinearMap _ _ (ContinuousLinearMap.ext (right t)) (ContinuousLinearMap.ext (left t))
+  .ofContinuousLinearMap (splitF t) (splitB t) (ContinuousLinearMap.ext (right t))
+    (ContinuousLinearMap.ext (left t))
 
 theorem split_apply (u : TangentialTrace) : split t u =
     (positiveProjection t u, negativeProjection t u, longitudinalProjection t u,
