@@ -209,21 +209,21 @@ theorem exists_RRspace_avoiding [Infinite k] (D₀ : DivisorA k K)
       (z : K) ∉ RRspace k K (D₀ - Finsupp.single v 1) := by
   let p : {v // v ∈ s} → Submodule k (RRspace k K D₀) := fun v =>
     Submodule.comap (RRspace k K D₀).subtype
-      (RRspace k K (D₀ - Finsupp.single v.1 1))
+      (RRspace k K (D₀ - Finsupp.single v.val 1))
   have hp : ∀ v, p v ≠ ⊤ := by
     intro v hv
-    have hrev : RRspace k K D₀ ≤ RRspace k K (D₀ - Finsupp.single v.1 1) :=
+    have hrev : RRspace k K D₀ ≤ RRspace k K (D₀ - Finsupp.single v.val 1) :=
       Submodule.comap_subtype_eq_top.mp hv
-    have hle : D₀ - Finsupp.single v.1 1 ≤ D₀ := by
+    have hle : D₀ - Finsupp.single v.val 1 ≤ D₀ := by
       intro w
       simp only [sub_apply]
       exact sub_le_self _ (Finsupp.single_nonneg.mpr (by omega) w)
-    have heq : RRspace k K (D₀ - Finsupp.single v.1 1) = RRspace k K D₀ :=
+    have heq : RRspace k K (D₀ - Finsupp.single v.val 1) = RRspace k K D₀ :=
       le_antisymm (RRspace_mono k K hle) hrev
-    have hell : ell k K (D₀ - Finsupp.single v.1 1) = ell k K D₀ := by
+    have hell : ell k K (D₀ - Finsupp.single v.val 1) = ell k K D₀ := by
       dsimp only [ell]
       rw [heq]
-    exact (ne_of_lt (hdrop v.1 v.2)) hell
+    exact (ne_of_lt (hdrop v.val v.property)) hell
   obtain ⟨z, hz⟩ := Submodule.exists_forall_notMem_of_forall_ne_top p hp
   refine ⟨z, fun v hv hmem => ?_⟩
   exact hz ⟨v, hv⟩ (by
