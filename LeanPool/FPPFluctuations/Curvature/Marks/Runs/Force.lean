@@ -132,31 +132,32 @@ private theorem channelChoice_forces_of_inputs_core_hshort (μ : PtNorm (1 : ℕ
     (D δ₀ H ε c₁ A D₁ Cg : ℝ) (hCg : (0 : ℝ) < Cg)
     (hgrow : ∀ (t : ℝ), |t| ≤ (1 : ℝ) → ∀ (r s : ℝ), (1 : ℝ) ≤ r → r ≤ s → Cg * (s / r) ^ (1 / 10
         : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧ scaleR μ s t ≤ √(s / r) * scaleR μ r t ∧ Cg * s ^ (1
-        / 4 : ℝ) ≤ scaleR μ s t) (Kt ku : ℕ) :
+        / 4 : ℝ) ≤ scaleR μ s t) (_Kt ku : ℕ) :
     let M : ℝ := H + (2 : ℝ) * D + (10 : ℝ)
     let ξ : ℝ := ε / (4 : ℝ)
     let η : ℝ := min (1 / 2 : ℝ) (min (ε / (10 : ℝ)) (min (δ₀ / (60 : ℝ)) (min (c₁ * ξ / (H + (2 :
         ℝ) * D + (7 : ℝ))) (c₁ * (δ₀ / (20 : ℝ)) / (M + (3 : ℝ))))))
-    ∀ (Kg : ℕ) (Kn : ℕ) (K : ℕ) (hdyadic : ∃ (b : ℕ), K = (2 : ℕ) ^ b) (H₁ : ℝ) (B₁ : ℝ) (B₂ : ℝ),
+    ∀ (_Kg : ℕ) (_Kn : ℕ) (K : ℕ) (_hdyadic : ∃ (b : ℕ), K = (2 : ℕ) ^ b) (H₁ : ℝ) (B₁ : ℝ)
+        (B₂ : ℝ),
     let PK : ℝ := Real.log (↑K : ℝ) ^ A
-    ∀ (hKpos : (0 : ℕ) < K) (_hPK : (1 : ℝ) ≤ Real.log (↑K : ℝ) ^ A)
+    ∀ (_hKpos : (0 : ℕ) < K) (_hPK : (1 : ℝ) ≤ Real.log (↑K : ℝ) ^ A)
       (_hsmallError : Real.log (↑K : ℝ) ^ A * (Cg⁻¹ * (↑K : ℝ) ^ (-(1 / 40 : ℝ))) ≤ η)
-      (hKpos' : (0 : ℝ) < (↑K : ℝ)) (hKone : (1 : ℝ) ≤ (↑K : ℝ)) (k₁ : ℕ) (k₂ : ℕ) (k : ℕ)
-      (hk : max (max (8 : ℕ) ku) (max k₁ k₂) ≤ k) (t : ℝ) (ht : |t| ≤ (1 : ℝ)) (r : ℕ) (α : ℝ)
-      (hα : α = (1 : ℝ) ∨ α = (1 / 2 : ℝ)) (i₀ : ℤ) (ℓ : ℕ)
-      (hℓ : (↑ℓ : ℝ) * (↑(k ^ (19 : ℕ)) : ℝ) = α * (↑r : ℝ)) (y₀ : ℤ) (ω : Config (1 : ℕ))
-      (ω' : ℕ × ℤ × Fin (2 : ℕ) → Config (1 : ℕ)) (c : ℕ) (f : Fin c → ℝ → ℝ) (b : Fin c → ℝ),
+      (_hKpos' : (0 : ℝ) < (↑K : ℝ)) (_hKone : (1 : ℝ) ≤ (↑K : ℝ)) (k₁ : ℕ) (k₂ : ℕ) (k : ℕ)
+      (_hk : max (max (8 : ℕ) ku) (max k₁ k₂) ≤ k) (t : ℝ) (_ht : |t| ≤ (1 : ℝ)) (r : ℕ) (α : ℝ)
+      (_hα : α = (1 : ℝ) ∨ α = (1 / 2 : ℝ)) (i₀ : ℤ) (ℓ : ℕ)
+      (_hℓ : (↑ℓ : ℝ) * (↑(k ^ (19 : ℕ)) : ℝ) = α * (↑r : ℝ)) (y₀ : ℤ) (ω : Config (1 : ℕ))
+      (ω' : ℕ × ℤ × Fin (2 : ℕ) → Config (1 : ℕ)) (c : ℕ) (f : Fin c → ℝ → ℝ) (_b : Fin c → ℝ),
     let L : ℕ := k ^ (19 : ℕ)
     let s : ℕ := shortLen L ℓ K
     let Q : ℝ := scaleR μ (↑r : ℝ) t
     let Qs : ℝ := scaleR μ (↑s : ℝ) t
     let w : ℝ := scaleW μ (↑s : ℝ) t
-    ∀ (hsK : (↑(shortLen (k ^ (19 : ℕ)) ℓ K) : ℝ) * (↑K : ℝ) = α * (↑r : ℝ))
-      (hrat' : √(α * (↑K : ℝ)) ≤ (↑K : ℝ) * scaleR μ (↑(shortLen (k ^ (19 : ℕ)) ℓ K) : ℝ) t /
-          scaleR μ (↑r : ℝ) t) (hk8 : (8 : ℕ) ≤ k) (hkL : k ≤ L) (j : ℕ)
-      (her : r = (2 : ℕ) ^ j * k ^ (19 : ℕ)) (hrp : (0 : ℝ) < (↑r : ℝ)) (hαp : (0 : ℝ) < α)
-      (hαone : α ≤ (1 : ℝ)) (hsp : (0 : ℕ) < s) (hs1 : (1 : ℝ) ≤ (↑s : ℝ))
-      (hsr : (↑s : ℝ) ≤ (↑r : ℝ)) (_hQp : (0 : ℝ) < Q) (hc₀ : (1 : ℕ) ≤ c),
+    ∀ (_hsK : (↑(shortLen (k ^ (19 : ℕ)) ℓ K) : ℝ) * (↑K : ℝ) = α * (↑r : ℝ))
+      (_hrat' : √(α * (↑K : ℝ)) ≤ (↑K : ℝ) * scaleR μ (↑(shortLen (k ^ (19 : ℕ)) ℓ K) : ℝ) t /
+          scaleR μ (↑r : ℝ) t) (_hk8 : (8 : ℕ) ≤ k) (_hkL : k ≤ L) (j : ℕ)
+      (_her : r = (2 : ℕ) ^ j * k ^ (19 : ℕ)) (_hrp : (0 : ℝ) < (↑r : ℝ)) (_hαp : (0 : ℝ) < α)
+      (_hαone : α ≤ (1 : ℝ)) (_hsp : (0 : ℕ) < s) (_hs1 : (1 : ℝ) ≤ (↑s : ℝ))
+      (_hsr : (↑s : ℝ) ≤ (↑r : ℝ)) (_hQp : (0 : ℝ) < Q) (hc₀ : (1 : ℕ) ≤ c),
     let B : TubeSetup := TubeSetup.mk μ t (↑r : ℝ) α δ₀ L i₀ ℓ y₀ K D c₁ PK w (D₁ * w) Qs H₁ B₁ B₂
         (fun (m : ℕ) ↦ scaleR μ ((↑m : ℝ) * (↑s : ℝ)) t) (f (Fin.mk (0 : ℕ) hc₀)) ω ω'
     ∀ (m : ℕ) (_hm : (1 : ℕ) ≤ m) (_hmK : m ≤ K) (_hmshort : B.shortSpan m),

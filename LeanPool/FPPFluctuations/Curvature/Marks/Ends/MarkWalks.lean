@@ -166,14 +166,14 @@ theorem ends_pair_of_lex (μ : PtNorm 1) (t : ℝ) (pr : LayerProblem) (ω : RSa
   have hdisj : Disjoint (walkEdgeSet (p 0)) (walkEdgeSet (p 1)) := by
     rw [Set.disjoint_left]
     intro e ha hb
-    change e.1 ∈ (p 0).edges at ha
-    change e.1 ∈ (p 1).edges at hb
-    have ha' : e.1 ∈ A.walk.edges := by
-      change e.1 ∈ (V 0).walk.edges
+    change e.val ∈ (p 0).edges at ha
+    change e.val ∈ (p 1).edges at hb
+    have ha' : e.val ∈ A.walk.edges := by
+      change e.val ∈ (V 0).walk.edges
       rw [he 0, Walk.edges_append]
       exact List.mem_append_left _ ha
-    have hb' : e.1 ∈ B.walk.edges := by
-      change e.1 ∈ (V 1).walk.edges
+    have hb' : e.val ∈ B.walk.edges := by
+      change e.val ∈ (V 1).walk.edges
       rw [he 1, Walk.edges_append]
       exact List.mem_append_left _ hb
     rw [Walk.edges_eq_map_darts] at ha
@@ -205,7 +205,7 @@ theorem ends_pair_of_lex (μ : PtNorm 1) (t : ℝ) (pr : LayerProblem) (ω : RSa
       disjoint := hdisj }
   have hw (J : Fin 2) : W.walk hi J = V J := by
     let wrap (r : {r : (latticeGraph 1).Walk (cutSite L 0 (V J).y₀) (cutSite L pr.m (V J).y₁) //
-        IsLayeredWalk L 0 pr.m r}) : FullWalk L pr.m := ⟨(V J).y₀, (V J).y₁, r.1, r.2⟩
+        IsLayeredWalk L 0 pr.m r}) : FullWalk L pr.m := ⟨(V J).y₀, (V J).y₁, r.val, r.property⟩
     let r : {r : (latticeGraph 1).Walk (cutSite L 0 (V J).y₀) (cutSite L pr.m (V J).y₁) //
         IsLayeredWalk L 0 pr.m r} := ⟨(p J).append (q J), IsLayeredWalk.append
           (Int.natCast_nonneg _) (by exact_mod_cast hi) (hp J) (hq J)⟩

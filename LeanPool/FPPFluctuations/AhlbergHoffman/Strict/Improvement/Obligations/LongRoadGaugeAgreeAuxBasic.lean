@@ -205,13 +205,14 @@ theorem copyWalk_merge_eq {g : RoadGeometry f} {n : ℕ+} (π : RoadPair P g n) 
 theorem edge_mem_strip_of_tracking (g : RoadGeometry f) (n : ℕ+) {Λ : Type} (c : RoadCopy Λ)
     (w : ParametrizedWalk)
     (htrack : ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) • walkPoint w u - (1 / (n : ℝ)) • toPlane c.shift -
-      w.1.2 u • copyDirection g c)‖ ≤ (g.s : ℝ) / 1000) (k : ℤ) :
-    (⟨s(w.1.1 k, w.1.1 (k + 1)), w.2.1 k⟩ : Edge) ∈ stripEdges g n (copyDirection g c) c.shift := by
-  refine ⟨w.1.2 ((k : ℝ) + 1 / 2), ?_⟩
+      w.val.2 u • copyDirection g c)‖ ≤ (g.s : ℝ) / 1000) (k : ℤ) :
+    (⟨s(w.val.1 k, w.val.1 (k + 1)),
+        w.property.1 k⟩ : Edge) ∈ stripEdges g n (copyDirection g c) c.shift := by
+  refine ⟨w.val.2 ((k : ℝ) + 1 / 2), ?_⟩
   have h := htrack ((k : ℝ) + 1 / 2)
   rw [walkPoint_intCast_add_half] at h
-  have hmid : edgeMidpoint (⟨s(w.1.1 k, w.1.1 (k + 1)), w.2.1 k⟩ : Edge) =
-      midpoint ℝ (toPlane (w.1.1 k)) (toPlane (w.1.1 (k + 1))) := edgeMidpoint_eq rfl
+  have hmid : edgeMidpoint (⟨s(w.val.1 k, w.val.1 (k + 1)), w.property.1 k⟩ : Edge) =
+      midpoint ℝ (toPlane (w.val.1 k)) (toPlane (w.val.1 (k + 1))) := edgeMidpoint_eq rfl
   rw [hmid, sub_add_eq_sub_sub]
   exact h.trans (le_add_of_nonneg_right (div_nonneg (latticeConstant_nonneg g) (Nat.cast_nonneg _)))
 
@@ -221,8 +222,10 @@ edge of that walk. -/
 theorem copyForward_eq_of_walk_eq {g : RoadGeometry f} {n : ℕ+} (π : RoadPair P g n) {Λ : Type}
     (c : RoadCopy Λ) (z z' : World π.U Λ) (hw : copyWalk π c z = copyWalk π c z')
     (hedge : ∀ k : ℤ,
-      z.1 ⟨s((copyWalk π c z).1.1 k, (copyWalk π c z).1.1 (k + 1)), (copyWalk π c z).2.1 k⟩ =
-        z'.1 ⟨s((copyWalk π c z).1.1 k, (copyWalk π c z).1.1 (k + 1)), (copyWalk π c z).2.1 k⟩)
+      z.1 ⟨s((copyWalk π c z).val.1 k, (copyWalk π c z).val.1 (k + 1)),
+          (copyWalk π c z).property.1 k⟩ =
+        z'.1 ⟨s((copyWalk π c z).val.1 k, (copyWalk π c z).val.1 (k + 1)),
+            (copyWalk π c z).property.1 k⟩)
     (i : ℤ) (j : ℕ) :
     copyForward π c z i j = copyForward π c z' i j := by
   have hs : ∀ a b : ℝ, fractionalOccurrenceCost z.1 (copyWalk π c z) a b =
@@ -248,7 +251,8 @@ L)
         (mergeWorld (gaugeWindow g n (longRoad g n) i) (completionWorld π L .primary x) y)) u -
         (1 / (n : ℝ)) • toPlane (longRoad g n).shift -
         (copyWalk π (longRoad g n)
-          (mergeWorld (gaugeWindow g n (longRoad g n) i) (completionWorld π L .primary x) y)).1.2 u
+          (mergeWorld (gaugeWindow g n (longRoad g n) i) (completionWorld π L .primary x) y)).val.2
+              u
           •
           copyDirection g (longRoad g n))‖ ≤ (g.s : ℝ) / 1000) (j : ℕ) :
     copyForward π (longRoad g n)

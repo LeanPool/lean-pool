@@ -211,7 +211,7 @@ private abbrev UsableOfFreshOfGrowthOfRegularOfAnnTestsOfGrowthHfresh (m M : ℝ
 /-- The statement assumed as `hRegular` in
 `usable_of_fresh_of_growth_of_regular_of_annTests_of_growth`. -/
 private abbrev UsableOfFreshOfGrowthOfRegularOfAnnTestsOfGrowthHRegular (m M : ℝ)
-    (X : Setting.{u} 1) (hm : 0 < m) (hX : ∀ ω x, m ≤ X.ρ ω x ∧ X.ρ ω x ≤ M) : Prop :=
+    (X : Setting.{u} 1) (_hm : 0 < m) (_hX : ∀ ω x, m ≤ X.ρ ω x ∧ X.ρ ω x ≤ M) : Prop :=
     ∀ (m M : ℝ) (X : Setting.{u} 1) (_hnorm : X.IsNormalized)
       (hm : 0 < m) (hX : ∀ ω x, m ≤ X.ρ ω x ∧ X.ρ ω x ≤ M) (_hS : CondS X M)
       (_hgrowth : ∃ C : ℝ, 0 < C ∧ EnvelopeGrowth X C),
@@ -321,16 +321,16 @@ private theorem usable_of_fresh_of_growth_of_regular_of_annTests_of_growth_core 
     have hratio := (one_le_div hr).mpr hj.2
     exact le_mul_of_one_le_right hν.le (Real.one_le_rpow hratio hα.le)
   choose Y hYm hYtail hYae using fun s : ↑I =>
-    fresh h ((le_max_left _ _).trans hthreshold) s (hI.1 s s.2).1
-      (hI.1 s s.2).2.1 (hI.1 s s.2).2.2 n a b hn hab p hp
+    fresh h ((le_max_left _ _).trans hthreshold) s (hI.1 s s.property).1
+      (hI.1 s s.property).2.1 (hI.1 s s.property).2.2 n a b hn hab p hp
   choose Z hZm hZtail hZae using fun (j : ↑J) (s : {s : ↑I // active j s}) =>
     hann h ((le_max_left _ _).trans ((le_max_right _ _).trans hthreshold))
-      (label p) (r j) s.2.1 (by
-        have hj := (Finset.mem_filter.mp j.2).2
+      (label p) (r j) s.property.1 (by
+        have hj := (Finset.mem_filter.mp j.property).2
         have hr : 0 ≤ r j := by dsimp [r]; positivity
         change 4 * r j ≤ _ at hj
         linarith only [hr, hj])
-      (U j s) (hU s j s.2)
+      (U j s) (hU s j s.property)
   let T := fun j => (I.filter fun s => f s = j).disjSum (I.filter fun s => active j s)
   let E := fun (j : ℕ) (i : ℝ ⊕ ℝ) => match i with
     | .inl s => if hs : s ∈ I then Y ⟨s, hs⟩ else ∅

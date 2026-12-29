@@ -298,41 +298,41 @@ private theorem powRare_contact_uniform_of_inputs_core_hbadprob (P : Measure (Co
         ℕ) ≤ n → ∀ (x : Vertex (1 : ℕ)), MeasurableSet {ω : Config (1 : ℕ) | ¬PowLocalTest μ n x r
         K A δ ω} ∧ (P : Set (Config (1 : ℕ)) → ℝ≥0∞) {ω : Config (1 : ℕ) | ¬PowLocalTest μ n x r K
         A δ ω} ≤ ENNReal.ofReal (Df * Real.exp (-(df * δ ^ (4 : ℕ) * (↑r : ℝ))))) (a : ℝ)
-    (ha : (0 : ℝ) < a) (ε Dc dc Bc : ℝ) (Kc Rc : ℕ) (hDc : (0 : ℝ) < Dc) (hdc : (0 : ℝ) < dc)
+    (_ha : (0 : ℝ) < a) (ε Dc dc Bc : ℝ) (Kc Rc : ℕ) (hDc : (0 : ℝ) < Dc) (_hdc : (0 : ℝ) < dc)
     (hc : ∀ (k N : ℤ), |k| ≤ (1 : ℤ) → (2 : ℤ) ≤ N → ∀ (p : Vertex (1 : ℕ)), corInStrip k (0 : ℤ)
         N p → ∀ (r : ℕ), Rc ≤ r → MeasurableSet {ω : Config (1 : ℕ) | corCoarse μ k N ε Bc Kc ω p
         r} ∧ (P : Set (Config (1 : ℕ)) → ℝ≥0∞) {ω : Config (1 : ℕ) | ¬corCoarse μ k N ε Bc Kc ω p
-        r} ≤ ENNReal.ofReal (Dc * Real.exp (-(dc * (↑r : ℝ))))) (L Dw dw : ℝ) (hL : (1 : ℝ) ≤ L)
-    (hDw : (0 : ℝ) < Dw) (hdw : (0 : ℝ) < dw)
+        r} ≤ ENNReal.ofReal (Dc * Real.exp (-(dc * (↑r : ℝ))))) (L Dw dw : ℝ) (_hL : (1 : ℝ) ≤ L)
+    (hDw : (0 : ℝ) < Dw) (_hdw : (0 : ℝ) < dw)
     (hw : ∀ (n m : ℕ) (x : Vertex (1 : ℕ)) (r : ℝ), L * ((↑m : ℝ) + (1 : ℝ)) ≤ r → (P : Set
         (Config (1 : ℕ)) → ℝ≥0∞) {ω : Config (1 : ℕ) | r / (2 : ℝ) < powMoveCharge n m x ω} ≤
         ENNReal.ofReal (Dw * Real.exp (-(dw * r)))) (Re : ℕ) :
     let b : ℝ := (4 : ℝ) * a / (10 : ℝ)
-    ∀ (hb : (0 : ℝ) < b) (C₀ : ℝ) (hC₀ : (0 : ℝ) < C₀),
+    ∀ (_hb : (0 : ℝ) < b) (C₀ : ℝ) (_hC₀ : (0 : ℝ) < C₀),
     let L₀ : ℝ := (2 : ℝ) * L * (C₀ + (1 : ℝ)) + C₀ + (4 : ℝ)
     let M : ℝ := (2 : ℝ) * L₀
-    ∀ (hL₀ : (1 : ℝ) ≤ L₀) (_hMpos : (0 : ℝ) < M),
+    ∀ (_hL₀ : (1 : ℝ) ≤ L₀) (_hMpos : (0 : ℝ) < M),
     let d : ℝ := min (df / ((2 : ℝ) * M)) (min dc (dw / (2 : ℝ)))
-    ∀ (hd : (0 : ℝ) < d),
+    ∀ (_hd : (0 : ℝ) < d),
     let D : ℝ := (18 : ℝ) * Df + Dc + Dw
     ∀ (Rδ : ℝ)
       (_hRδ : ∀ (b : ℝ), Rδ ≤ b → b ^ (-1 / 10 : ℝ) ≤ Real.log b ^ (-a / (10 : ℝ)) ∧ Real.log b ^
           (-a / (10 : ℝ)) ≤ δ₀) (Rp : ℝ)
       (_hRp : ∀ (b_1 : ℝ), Rp ≤ b_1 → b_1 ^ (1 : ℝ) ≤ Real.exp (df / ((2 : ℝ) * M) * powRareRate b
-          b_1)) (Rl : ℝ) (hRl : ∀ (b : ℝ), Rl ≤ b → (1 : ℝ) ≤ Real.log b) (Rb : ℕ) (Rs : ℝ),
+          b_1)) (Rl : ℝ) (_hRl : ∀ (b : ℝ), Rl ≤ b → (1 : ℝ) ≤ Real.log b) (Rb : ℕ) (Rs : ℝ),
     let Rn : ℕ := max (max Rf Rc) (max Re Rb)
     let l₀ : ℝ := max (2 : ℝ) (max (↑Rn : ℝ) (max Rδ (max Rp (max Rl Rs))))
-    ∀ (n : ℕ) (hn : (2 : ℕ) ≤ n) (l : ℝ) (hl : l₀ ≤ l) (_hN : (2 : ℤ) ≤ (↑n : ℤ))
-      (hl₂ : (2 : ℝ) ≤ l) (hlpos : (0 : ℝ) < l)
-      (hl' : max (↑Rn : ℝ) (max Rδ (max Rp (max Rl Rs))) ≤ l) (hRn : (↑Rn : ℝ) ≤ l)
-      (_hRδl : Rδ ≤ l) (_hRpl : Rp ≤ l) (hRlRs : max Rl Rs ≤ l) (J : ℕ)
-      (hbase : L₀ * l ≤ (↑((2 : ℕ) ^ J) : ℝ)),
+    ∀ (n : ℕ) (_hn : (2 : ℕ) ≤ n) (l : ℝ) (_hl : l₀ ≤ l) (_hN : (2 : ℤ) ≤ (↑n : ℤ))
+      (_hl₂ : (2 : ℝ) ≤ l) (_hlpos : (0 : ℝ) < l)
+      (_hl' : max (↑Rn : ℝ) (max Rδ (max Rp (max Rl Rs))) ≤ l) (_hRn : (↑Rn : ℝ) ≤ l)
+      (_hRδl : Rδ ≤ l) (_hRpl : Rp ≤ l) (_hRlRs : max Rl Rs ≤ l) (J : ℕ)
+      (_hbase : L₀ * l ≤ (↑((2 : ℕ) ^ J) : ℝ)),
     let r : ℕ → ℕ := fun (i : ℕ) ↦ (2 : ℕ) ^ (J + i)
-    ∀ (hrbase : ∀ (i : ℕ), (↑((2 : ℕ) ^ J) : ℝ) ≤ (↑(r i) : ℝ))
-      (hrL : ∀ (i : ℕ), L₀ * l ≤ (↑(r i) : ℝ)) (hrl : ∀ (i : ℕ), l ≤ (↑(r i) : ℝ))
+    ∀ (_hrbase : ∀ (i : ℕ), (↑((2 : ℕ) ^ J) : ℝ) ≤ (↑(r i) : ℝ))
+      (_hrL : ∀ (i : ℕ), L₀ * l ≤ (↑(r i) : ℝ)) (_hrl : ∀ (i : ℕ), l ≤ (↑(r i) : ℝ))
       (_hnr : ∀ (i : ℕ), Rn ≤ r i)
       (_hsupport : ∀ (m i : ℕ), (↑m : ℝ) ≤ C₀ * l → L * ((↑m : ℝ) + (1 : ℝ)) ≤ (↑(r i) : ℝ) / (2 :
-          ℝ) ∧ m + (4 : ℕ) ≤ r i) (hrate : ∀ (i : ℕ), powRareRate b (↑(r i) : ℝ) ≤ (↑(r i) : ℝ)),
+          ℝ) ∧ m + (4 : ℕ) ≤ r i) (_hrate : ∀ (i : ℕ), powRareRate b (↑(r i) : ℝ) ≤ (↑(r i) : ℝ)),
     let Fine : ℕ → Vertex (1 : ℕ) → Set (Config (1 : ℕ)) := fun (i : ℕ) ↦ powRareFineEvent μ n K
         (r i) A a l M
     let Bad : ℕ → ℕ → Vertex (1 : ℕ) → Set (Config (1 : ℕ)) := fun (m i : ℕ) (x : Vertex (1 : ℕ))

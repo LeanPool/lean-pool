@@ -77,11 +77,11 @@ theorem gaugeTail
           ENNReal.ofReal (C * (π.value + (n : ℝ) ^ (9 / 10 : ℝ))) ∧
         ∀ᵐ x ∂(worldLaw P π.U Λ),
           (∀ c ∈ S, ∀ u : ℝ,
-            lo c ≤ (copyWalk π c x).1.2 u → (copyWalk π c x).1.2 u ≤ hi c →
+            lo c ≤ (copyWalk π c x).val.2 u → (copyWalk π c x).val.2 u ≤ hi c →
             ENNReal.ofReal |gaugeAt π c x u| ≤ V x) ∧
           (∀ c ∈ S, ∀ u u' : ℝ,
-            lo c ≤ (copyWalk π c x).1.2 u → (copyWalk π c x).1.2 u ≤ hi c →
-            lo c ≤ (copyWalk π c x).1.2 u' → (copyWalk π c x).1.2 u' ≤ hi c →
+            lo c ≤ (copyWalk π c x).val.2 u → (copyWalk π c x).val.2 u ≤ hi c →
+            lo c ≤ (copyWalk π c x).val.2 u' → (copyWalk π c x).val.2 u' ≤ hi c →
             ENNReal.ofReal |signedExcess f.h n x.1 (copyWalk π c x) u u'| ≤ V x) := by
   exact GaugeTailAux.gaugeTail_main P F hPF p hp hMoment hAtom μ hμ f
 

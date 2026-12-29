@@ -1658,7 +1658,7 @@ theorem sumX_bound_of_useful_of_inputs
   obtain ⟨cU, U, hcU, hUpos, ku, hunits⟩ := h_resp_units_of_useful F hU P hP μ hμ
   obtain ⟨ka, hArr⟩ := h_ae_levelMin_eq F hU P hP μ hμ
   obtain ⟨klex, hlex⟩ := h_ae_existsUnique_isLexOptimal F hU P hP μ hμ
-  let V := μ.1 (pt2 0 1)
+  let V := μ.val (pt2 0 1)
   have hV : 0 ≤ V := apply_nonneg _ _
   let H := K + |slopeCost μ 0| + (9 / 4) * V
   have hH : 0 < H := by dsimp [H]; positivity

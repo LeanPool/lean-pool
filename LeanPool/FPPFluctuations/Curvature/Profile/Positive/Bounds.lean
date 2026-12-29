@@ -153,7 +153,7 @@ private abbrev MeasureStripTimeGtPassageTimeAddLeOfUsefulInput : Prop :=
         [IsProbabilityMeasure P] (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
         (κ : ℝ) (_hκ : 0 < κ),
         ∃ C : ℝ, 0 < C ∧ ∀ q : ℝ, ∃ Cq : ℝ, 0 < Cq ∧ ∀ n : ℕ, 2 ≤ n → ∀ a i z : ℤ,
-          |deriv (slopeCost μ) (((z : ℝ) - i) / n)| ≤ μ.1 (pt2 0 1) - κ →
+          |deriv (slopeCost μ) (((z : ℝ) - i) / n)| ≤ μ.val (pt2 0 1) - κ →
             P {ω | (passageTime ω (vtx a i) (vtx (a + n) z) : ℝ≥0∞) +
                   ENNReal.ofReal (C * Real.log n ^ C) <
                 stripTime a (a + n) ω (vtx a i) (vtx (a + n) z)} ≤
@@ -166,7 +166,7 @@ private abbrev ExistsAbsDerivSlopeCostLeOfUsefulInput : Prop :=
         (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
         (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (T : ℝ),
         ∃ κ : ℝ, 0 < κ ∧ ∀ t : ℝ, |t| ≤ T →
-          |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - κ
+          |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - κ
 
 /-- The statement assumed as `h_envelopeB_le_mul_scaleR` in
 `flat_mean_variance_moments_of_useful_of_inputs`. -/
@@ -443,7 +443,7 @@ theorem flat_mean_variance_moments_of_useful_of_inputs
         [IsProbabilityMeasure P] (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
         (κ : ℝ) (_hκ : 0 < κ),
         ∃ C : ℝ, 0 < C ∧ ∀ q : ℝ, ∃ Cq : ℝ, 0 < Cq ∧ ∀ n : ℕ, 2 ≤ n → ∀ a i z : ℤ,
-          |deriv (slopeCost μ) (((z : ℝ) - i) / n)| ≤ μ.1 (pt2 0 1) - κ →
+          |deriv (slopeCost μ) (((z : ℝ) - i) / n)| ≤ μ.val (pt2 0 1) - κ →
             P {ω | (passageTime ω (vtx a i) (vtx (a + n) z) : ℝ≥0∞) +
                   ENNReal.ofReal (C * Real.log n ^ C) <
                 stripTime a (a + n) ω (vtx a i) (vtx (a + n) z)} ≤
@@ -452,7 +452,7 @@ theorem flat_mean_variance_moments_of_useful_of_inputs
         (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
         (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (T : ℝ),
         ∃ κ : ℝ, 0 < κ ∧ ∀ t : ℝ, |t| ≤ T →
-          |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - κ)
+          |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - κ)
     (h_envelopeB_le_mul_scaleR : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hF : UsefulLaw F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),

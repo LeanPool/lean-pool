@@ -55,11 +55,12 @@ BlockLabel) :
   long : LongOK π (completionWorld π L (.offer m c) x)
   wall : ∀ j : ℤ, WallOK π φ j (completionWorld π L (.offer m c) x)
   agree : ∀ e ∈ ({(pairEnds L m c).1, (pairEnds L m c).2} : Set ℤ), ∀ u : ℝ,
-    (e : ℝ) - 2 ≤ (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.2 u →
-    (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.2 u ≤ (e : ℝ) + 2 →
-    (copyWalk π (longRoad g n) (completionWorld π L (.offer m c) x)).1.2 (u + longShift π L (.offer
+    (e : ℝ) - 2 ≤ (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.2 u →
+    (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.2 u ≤ (e : ℝ) + 2 →
+    (copyWalk π (longRoad g n) (completionWorld π L (.offer m c) x)).val.2 (u +
+        longShift π L (.offer
     m c) e x) =
-      (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.2 u ∧
+      (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.2 u ∧
     walkPoint (copyWalk π (longRoad g n) (completionWorld π L (.offer m c) x))
         (u + longShift π L (.offer m c) e x) =
       walkPoint (copyWalk π (longRoad g n) (completionWorld π L .primary x)) u
@@ -67,12 +68,12 @@ BlockLabel) :
 /-- The two cut indices of a pair are at least `12 L` apart. -/
 theorem pairEnds_gap {L : ℕ} (hL : 0 < L) (m : ℤ) (p : Fin 4) :
     (pairEnds L m p).1 + 12 * (L : ℤ) ≤ (pairEnds L m p).2 := by
-  have h₁ : (p.1 / 2 : ℕ) ≤ 1 := by have := p.2; omega
-  have h₂ : (0 : ℤ) ≤ ((p.1 % 2 : ℕ) : ℤ) := by positivity
-  have h₃ : ((p.1 / 2 : ℕ) : ℤ) ≤ 1 := by exact_mod_cast h₁
+  have h₁ : (p.val / 2 : ℕ) ≤ 1 := by have := p.isLt; omega
+  have h₂ : (0 : ℤ) ≤ ((p.val % 2 : ℕ) : ℤ) := by positivity
+  have h₃ : ((p.val / 2 : ℕ) : ℤ) ≤ 1 := by exact_mod_cast h₁
   have h₄ : (0 : ℤ) < L := by exact_mod_cast hL
-  have h₅ : (L : ℤ) * ((p.1 / 2 : ℕ) : ℤ) ≤ L * 1 := mul_le_mul_of_nonneg_left h₃ h₄.le
-  have h₆ : 0 ≤ (L : ℤ) * ((p.1 % 2 : ℕ) : ℤ) := mul_nonneg h₄.le h₂
+  have h₅ : (L : ℤ) * ((p.val / 2 : ℕ) : ℤ) ≤ L * 1 := mul_le_mul_of_nonneg_left h₃ h₄.le
+  have h₆ : 0 ≤ (L : ℤ) * ((p.val % 2 : ℕ) : ℤ) := mul_nonneg h₄.le h₂
   unfold pairEnds blockLength blockShift
   simp only
   nlinarith
@@ -143,9 +144,10 @@ the wall near `0`.
 -/
 theorem offerNode_bounds (ctx : OfferCtx π L φ m c x) {j gj wj : ℤ}
     (h : offerNode π L φ m c j x = some (gj, wj)) :
-    (copyWalk π (wall g n φ j) (completionWorld π L (.offer m c) x)).1.1 wj =
-      (copyWalk π (longRoad g n) (completionWorld π L (.offer m c) x)).1.1 gj ∧
-    |(copyWalk π (longRoad g n) (completionWorld π L (.offer m c) x)).1.2 (gj : ℝ) - j| ≤ 2 * tol g
+    (copyWalk π (wall g n φ j) (completionWorld π L (.offer m c) x)).val.1 wj =
+      (copyWalk π (longRoad g n) (completionWorld π L (.offer m c) x)).val.1 gj ∧
+    |(copyWalk π (longRoad g n) (completionWorld π L (.offer m c) x)).val.2 (gj : ℝ) - j| ≤ 2 *
+        tol g
     ∧
     |hgt π φ j (completionWorld π L (.offer m c) x) (wj : ℝ)| ≤ 2 * tol g :=
   node_bounds π φ j _ ctx.long (ctx.wall j) h
@@ -156,12 +158,12 @@ completion with the same vertex and the same nominal clock. -/
 theorem offer_end_shift (ctx : OfferCtx π L φ m c x) {e : ℤ}
     (he : e = (pairEnds L m c).1 ∨ e = (pairEnds L m c).2) {ge we : ℤ}
     (hn : primaryNode π L φ e x = some (ge, we)) :
-    (copyWalk π (longRoad g n) (completionWorld π L (.offer m c) x)).1.1
+    (copyWalk π (longRoad g n) (completionWorld π L (.offer m c) x)).val.1
         (ge + ⌊longShift π L (.offer m c) e x⌋) =
-      (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.1 ge ∧
-    (copyWalk π (longRoad g n) (completionWorld π L (.offer m c) x)).1.2
+      (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.1 ge ∧
+    (copyWalk π (longRoad g n) (completionWorld π L (.offer m c) x)).val.2
         ((ge + ⌊longShift π L (.offer m c) e x⌋ : ℤ) : ℝ) =
-      (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.2 (ge : ℝ) := by
+      (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.2 (ge : ℝ) := by
   obtain ⟨-, hb, -⟩ := primaryNode_bounds ctx.prim hn
   have h4 := tol_small ctx.small
   rw [abs_le] at hb
@@ -380,9 +382,9 @@ theorem g2_facts (ctx : OfferCtx π L φ m c x) {gu wu gk wk : ℤ}
 -/
 theorem offerBlockWalk_spec (ctx : OfferCtx π L φ m c x) :
     ∃ w, offerBlockWalk π L φ m c x = some w ∧
-      w.start = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.1
+      w.start = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.1
         (nodeG π L φ x (pairEnds L m c).1) ∧
-      w.finish = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.1
+      w.finish = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.1
         (nodeG π L φ x (pairEnds L m c).2) ∧
       DartsIn (retainedEdges g n L (.offer m c)) w ∧ 1 ≤ w.length := by
   obtain ⟨gt, wt, hnt⟩ := ctx.prim.node (pairEnds L m c).1
@@ -442,12 +444,12 @@ theorem offerBlockWalk_spec (ctx : OfferCtx π L φ m c x) :
     have hpre := prefix_spec G1 (fun a => W (a : ℤ))
       (fun a => (⟨_, _, (T ((pairEnds L m c).1 + 1 + (a : ℤ))).2.2⟩ : AnyWalk))
       (fun a => (copyWalk π (wall g n φ ((pairEnds L m c).1 + 1 + (a : ℤ)))
-        (completionWorld π L (.offer m c) x)).1.1 (entI T wl (a : ℤ)))
+        (completionWorld π L (.offer m c) x)).val.1 (entI T wl (a : ℤ)))
       (fun d => (⟨d.edge, d.edge_mem⟩ : Edge) ∈ retainedEdges g n L (.offer m c)) N
       (by
         have e0 : entI T wl ((0 : ℕ) : ℤ) = wl := by simp [entI]
         change G1.finish = (copyWalk π (wall g n φ ((pairEnds L m c).1 + 1 + ((0 : ℕ) : ℤ)))
-          (completionWorld π L (.offer m c) x)).1.1 (entI T wl ((0 : ℕ) : ℤ))
+          (completionWorld π L (.offer m c) x)).val.1 (entI T wl ((0 : ℕ) : ℤ))
         rw [e0]
         simp only [Nat.cast_zero, add_zero]
         rw [hG1ss.2]
@@ -465,16 +467,16 @@ theorem offerBlockWalk_spec (ctx : OfferCtx π L φ m c x) :
         1 := by
           push_cast; ring
         change (copyWalk π (gridRoad g n φ (true, (pairEnds L m c).1 + 1 + (a : ℤ) + 1))
-          (completionWorld π L (.offer m c) x)).1.1 (T ((pairEnds L m c).1 + 1 + (a : ℤ))).2.1 =
+          (completionWorld π L (.offer m c) x)).val.1 (T ((pairEnds L m c).1 + 1 + (a : ℤ))).2.1 =
           (copyWalk π (wall g n φ ((pairEnds L m c).1 + 1 + (((a + 1 : ℕ)) : ℤ)))
-            (completionWorld π L (.offer m c) x)).1.1 (entI T wl (((a + 1 : ℕ)) : ℤ))
+            (completionWorld π L (.offer m c) x)).val.1 (entI T wl (((a + 1 : ℕ)) : ℤ))
         rw [e1, e2]
         rfl)
       (fun a _ => entI_darts T ctx hnl hT (a : ℤ) (hW (a : ℤ)))
       (fun a _ => offer_crossing_darts T ctx hT _) N le_rfl
     obtain ⟨w₁, hw₁, hs₁, hf₁, hd₁⟩ := hpre
     have hf₁' : w₁.finish = (copyWalk π (wall g n φ ((pairEnds L m c).1 + 1 + (N : ℤ)))
-        (completionWorld π L (.offer m c) x)).1.1 (entI T wl (N : ℤ)) := hf₁
+        (completionWorld π L (.offer m c) x)).val.1 (entI T wl (N : ℤ)) := hf₁
     have e3 : (pairEnds L m c).1 + 1 + (N : ℤ) = (pairEnds L m c).2 - 1 := by omega
     have e4 : entI T wl (N : ℤ) = (T ((pairEnds L m c).2 - 1 - 1)).2.1 := by
       have hne : (N : ℤ) ≠ 0 := by omega
@@ -490,10 +492,10 @@ theorem offerBlockWalk_spec (ctx : OfferCtx π L φ m c x) :
     have hjoin3 : w₁.finish = b₂.start := by
       rw [hf₁', (AnyWalk.append?_start_finish hb₂).1, (occSegment_start_finish _ hWl).1]
     obtain ⟨cc, hcc, hccs, hccf, hccd⟩ := concatList_append_some _ _ w₁ b₂ hw₁ hcb₂ hjoin3
-    have hstart : cc.start = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.1
+    have hstart : cc.start = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.1
         (nodeG π L φ x (pairEnds L m c).1) := by
       rw [hccs, hs₁, hG1ss.1, (offer_end_shift ctx (Or.inl rfl) hnt).1, nodeG_eq hnt]
-    have hfinish : cc.finish = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.1
+    have hfinish : cc.finish = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.1
         (nodeG π L φ x (pairEnds L m c).2) := by
       rw [hccf, (AnyWalk.append?_start_finish hb₂).2, hG2ss.2, (offer_end_shift ctx (Or.inr rfl)
       hnu).1,

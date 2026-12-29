@@ -68,7 +68,7 @@ private abbrev StrictConvexInput
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
       (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-      StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}
+      StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}
 
 /-- The statement assumed as `h_pow_common_endpoint_of_atom_lt_half` in
 `int_pin_switch_lag_mass_of_inputs`. -/
@@ -84,7 +84,7 @@ private abbrev PowCommonEndpointOfAtomLtHalfInput
           ∀ (t w p lam : ℕ → ℝ) (i j a : ℕ → ℤ),
           Tendsto (fun n => w n / n) atTop (𝓝 0) →
           (∀ᶠ n in atTop, |t n| ≤ 3 / 2 ∧ (n : ℝ) ^ c₀ ≤ w n ∧
-            |p n| ≤ μ.1 (pt2 0 1) - 4 * κ ∧
+            |p n| ≤ μ.val (pt2 0 1) - 4 * κ ∧
             (Real.log n) ^ (-4 : ℝ) ≤ lam n ∧ lam n ≤ lam₀ ∧
             |(i n : ℝ)| ≤ w n / 8 ∧ |(j n : ℝ)| ≤ w n / 8 ∧
             i n < j n ∧ |(a n : ℝ) - n * t n| ≤ w n / 8 ∧
@@ -137,7 +137,7 @@ private abbrev SlopeCostDerivHolderOfAtomLtHalfInput
             |deriv (slopeCost μ) s - deriv (slopeCost μ) t| ≤ C * |s - t| ^ ((1 : ℝ) / 2 - ε)
 
 /-- The conclusion of `int_pin_switch_lag_mass_of_inputs`. -/
-private abbrev IntPinSwitchLagMassOfInputsConclusion (F : Measure ℝ≥0)
+private abbrev IntPinSwitchLagMassOfInputsConclusion (_F : Measure ℝ≥0)
     (P : Measure (Config 1)) (μ : PtNorm 1) : Prop :=
     ∃ Λ : ℝ, 0 < Λ ∧ ∀ lam : ℝ, 0 < lam → lam ≤ Λ →
     ∀ (m : ℕ) (n : ℕ → ℕ) (t : ℕ → ℝ), Tendsto n atTop atTop → (∀ j, |t j| ≤ 1) →
@@ -158,20 +158,20 @@ private abbrev IntPinSwitchLagMassOfInputsConclusion (F : Measure ℝ≥0)
           ¬ PowSwitch N (4 * m : ℝ) s.2 C.I₁ C.I₂ C.G₁ C.G₂ C.F s.1} ≤ ENNReal.ofReal ε
 
 private theorem int_pin_switch_lag_mass_of_inputs_core_hfill (μ : PtNorm (1 : ℕ))
-    (hdiff : ∀ (t : ℝ), |t| ≤ (2 : ℝ) → DifferentiableAt ℝ (slopeCost μ) t) (A : ℝ)
+    (_hdiff : ∀ (t : ℝ), |t| ≤ (2 : ℝ) → DifferentiableAt ℝ (slopeCost μ) t) (A : ℝ)
     (hA : (0 : ℝ) < A)
-    (hholder₀ : ∀ s ∈ Icc (-2 : ℝ) (2 : ℝ), ∀ t ∈ Icc (-2 : ℝ) (2 : ℝ), |deriv (slopeCost μ) s -
+    (_hholder₀ : ∀ s ∈ Icc (-2 : ℝ) (2 : ℝ), ∀ t ∈ Icc (-2 : ℝ) (2 : ℝ), |deriv (slopeCost μ) s -
         deriv (slopeCost μ) t| ≤ A * |s - t| ^ ((1 / 2 : ℝ) - (1 / 4 : ℝ)))
     (hholder : ∀ s ∈ Icc (-2 : ℝ) (2 : ℝ), ∀ t ∈ Icc (-2 : ℝ) (2 : ℝ), |deriv (slopeCost μ) s -
-        deriv (slopeCost μ) t| ≤ A * |s - t| ^ (1 / 4 : ℝ)) (gap : ℝ) (hgap : (0 : ℝ) < gap)
-    (hsub : ∀ (t : ℝ), |t| ≤ (1 : ℝ) → ∀ (b : ℝ), (∀ (s : ℝ), slopeCost μ t + b * (s - t) ≤
+        deriv (slopeCost μ) t| ≤ A * |s - t| ^ (1 / 4 : ℝ)) (gap : ℝ) (_hgap : (0 : ℝ) < gap)
+    (_hsub : ∀ (t : ℝ), |t| ≤ (1 : ℝ) → ∀ (b : ℝ), (∀ (s : ℝ), slopeCost μ t + b * (s - t) ≤
         slopeCost μ s) → |b| ≤ ((↑μ : Seminorm ℝ (Pt (1 : ℕ))) : Pt (1 : ℕ) → ℝ) (pt2 (0 : ℝ) (1 :
         ℝ)) - gap) :
     let κ : ℝ := gap / (5 : ℝ)
     ∀ (_hκ : (0 : ℝ) < κ)
       (_hderivGap : ∀ (s : ℝ), |s| ≤ (1 : ℝ) → |deriv (slopeCost μ) s| ≤ ((↑μ : Seminorm ℝ (Pt (1
           : ℕ))) : Pt (1 : ℕ) → ℝ) (pt2 (0 : ℝ) (1 : ℝ)) - (5 : ℝ) * κ) (Λ : ℝ) (lam : ℝ)
-      (hlam : (0 : ℝ) < lam) (_hlamΛ : lam ≤ Λ),
+      (_hlam : (0 : ℝ) < lam) (_hlamΛ : lam ≤ Λ),
     let fill : ℕ → PinData := fun (k : ℕ) ↦ PinData.mk (0 : ℝ) ((↑k : ℝ) ^ (1 / 20 : ℝ)) (deriv
         (slopeCost μ) (0 : ℝ)) (-1 : ℤ) (0 : ℤ)
     let good : ℕ → PinData → Prop := fun (k : ℕ) (d : PinData) ↦ |d.slope| ≤ (3 / 2 : ℝ) ∧ (↑k :
@@ -238,7 +238,7 @@ private theorem int_pin_switch_lag_mass_of_inputs_core
   let κ := gap / 5
   have hκ : 0 < κ := by positivity
   have hderivGap (s : ℝ) (hs : |s| ≤ 1) :
-      |deriv (slopeCost μ) s| ≤ μ.1 (pt2 0 1) - 5 * κ := by
+      |deriv (slopeCost μ) s| ≤ μ.val (pt2 0 1) - 5 * κ := by
     have hh := hsub s hs _ (int_pin_deriv_support μ (hdiff s (hs.trans (by norm_num))))
     simpa only [show 5 * κ = gap by dsimp [κ]; ring] using hh
   obtain ⟨Λ, hΛ, _, hendpoint⟩ := h_pow_common_endpoint_of_atom_lt_half F hexp hatom P hP μ hμ κ hκ
@@ -281,7 +281,7 @@ private theorem int_pin_switch_lag_mass_of_inputs_core
   let fill (k : ℕ) : PinData := ⟨0, (k : ℝ) ^ (1 / 20 : ℝ), deriv (slopeCost μ) 0, -1, 0⟩
   let good (k : ℕ) (d : PinData) :=
     |d.slope| ≤ 3 / 2 ∧ (k : ℝ) ^ (1 / 20 : ℝ) ≤ d.width ∧
-    |d.tilt| ≤ μ.1 (pt2 0 1) - 4 * κ ∧ (Real.log k) ^ (-4 : ℝ) ≤ lam ∧ lam ≤ Λ ∧
+    |d.tilt| ≤ μ.val (pt2 0 1) - 4 * κ ∧ (Real.log k) ^ (-4 : ℝ) ≤ lam ∧ lam ≤ Λ ∧
     |(d.entrance : ℝ)| ≤ d.width / 8 ∧ |((0 : ℤ) : ℝ)| ≤ d.width / 8 ∧
     d.entrance < 0 ∧ |(d.pin : ℝ) - k * d.slope| ≤ d.width / 8 ∧
     ∀ u : ℝ, |u| ≤ d.width / (2 * k) →
@@ -381,7 +381,7 @@ private theorem int_pin_switch_lag_mass_of_inputs_core
   obtain ⟨hi₀, hD', hm', hlag⟩ := pin_switch_thresholds hκ hr hWj hsep hDj hmj hTwo hHj
   let B₁ := {ω | ¬IntPinCommonEndpoint μ (N j) (data j (i, a)).slope (p j) lam i 0 a ω}
   let B₂ := {ω | (stripTime 0 (N j) ω (vtx 0 i) (vtx 0 0)).toReal <
-    (μ.1 (pt2 0 1) - 2 * κ) * -(i : ℝ)}
+    (μ.val (pt2 0 1) - 2 * κ) * -(i : ℝ)}
   have hgeo' : ∀ᵐ ω ∂P, ∀ y : ℤ, ∃ q : (latticeGraph 1).Walk (vtx 0 0) (vtx (N j) y),
       IsStripWalk 0 (N j) q ∧ q.IsPath ∧ (walkCost ω q : ℝ≥0∞) = stripTime 0 (N j) ω
         (vtx 0 0) (vtx (N j) y) := by
@@ -404,7 +404,7 @@ theorem int_pin_switch_lag_mass_of_inputs
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
       (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-      StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+      StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (h_assumptionW : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
       (_hatom : Adm F), AssumptionW 1 F)
@@ -419,7 +419,7 @@ theorem int_pin_switch_lag_mass_of_inputs
           ∀ (t w p lam : ℕ → ℝ) (i j a : ℕ → ℤ),
           Tendsto (fun n => w n / n) atTop (𝓝 0) →
           (∀ᶠ n in atTop, |t n| ≤ 3 / 2 ∧ (n : ℝ) ^ c₀ ≤ w n ∧
-            |p n| ≤ μ.1 (pt2 0 1) - 4 * κ ∧
+            |p n| ≤ μ.val (pt2 0 1) - 4 * κ ∧
             (Real.log n) ^ (-4 : ℝ) ≤ lam n ∧ lam n ≤ lam₀ ∧
             |(i n : ℝ)| ≤ w n / 8 ∧ |(j n : ℝ)| ≤ w n / 8 ∧
             i n < j n ∧ |(a n : ℝ) - n * t n| ≤ w n / 8 ∧

@@ -44,14 +44,14 @@ theorem iSup_iSup_eq_iSup_seq {A B : Set (Pt m)} (hA : IsCompact A) (hB : IsComp
   have hseq : BddAbove (range fun n => f (q n)) :=
     ⟨M, by rintro _ ⟨n, rfl⟩; exact hfM _ (hq n)⟩
   have hin : ∀ u : A, BddAbove (range fun v : B => f (u, v)) := fun u =>
-    ⟨M, by rintro _ ⟨v, rfl⟩; exact hfM _ ⟨u.2, v.2⟩⟩
+    ⟨M, by rintro _ ⟨v, rfl⟩; exact hfM _ ⟨u.property, v.property⟩⟩
   have : Nonempty A := hAn.to_subtype
   have : Nonempty B := hBn.to_subtype
   have hout : BddAbove (range fun u : A => ⨆ v : B, f (u, v)) :=
-    ⟨M, by rintro _ ⟨u, rfl⟩; exact ciSup_le fun v => hfM _ ⟨u.2, v.2⟩⟩
+    ⟨M, by rintro _ ⟨u, rfl⟩; exact ciSup_le fun v => hfM _ ⟨u.property, v.property⟩⟩
   apply le_antisymm
   · exact ciSup_le fun u => ciSup_le fun v =>
-      SmallMean.le_iSup_of_denseSeq hf hseq (hd ⟨u.2, v.2⟩)
+      SmallMean.le_iSup_of_denseSeq hf hseq (hd ⟨u.property, v.property⟩)
   · refine ciSup_le fun n => ?_
     obtain ⟨hu, hv⟩ := hq n
     exact (le_ciSup (hin ⟨_, hu⟩) ⟨_, hv⟩).trans (le_ciSup hout ⟨_, hu⟩)
@@ -89,6 +89,6 @@ theorem exists_measurable_blockGain_ae (X : Setting m) {b : ℝ} (hb : X.IsUpper
       ((hVc _).sub (hVc _)).max continuous_const
     rw [← iSup_iSup_eq_iSup_seq hA hB hAn hBn hf hq hd]
     refine iSup_congr fun u => iSup_congr fun v => ?_
-    rw [ho u (hAS u.2) v (hBS v.2), hn u (hAS u.2) v (hBS v.2)]
+    rw [ho u (hAS u.property) v (hBS v.property), hn u (hAS u.property) v (hBS v.property)]
 
 end IsotropicVariance.Paper.Proofs.BlockReplacement

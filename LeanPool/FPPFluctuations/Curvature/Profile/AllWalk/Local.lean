@@ -33,14 +33,14 @@ private noncomputable def allWalkPairTest (μ : PtNorm 1) (t q C v : ℝ) (m : �
   {ω | let r := ((y.1 : ℝ) - (x.1 : ℝ)) / m
     0 < r ∧ r ≤ 6 ∧ |(y.2 0 : ℝ) - (x.2 0 : ℝ)| ≤ (5 / 2) * (m * r) ∧
     C * v ^ 2 * (3 + Real.sqrt (|regTransverse t x y| / q ^ 2)) * q <
-      |(passageTime ω x y : ℝ) - μ.1 (point y - point x)|}
+      |(passageTime ω x y : ℝ) - μ.val (point y - point x)|}
 
 private theorem allWalk_pair_test_bound (P : Measure (Config 1)) (μ : PtNorm 1)
     {t q C v : ℝ} {m : ℕ} {u z : Vertex 1} (hmr : 0 < (m : ℝ))
     (hpoint : 0 < (z.1 : ℝ) - u.1 → (z.1 : ℝ) - u.1 ≤ 6 * m →
       |(z.2 0 : ℝ) - u.2 0| ≤ (5 / 2) * ((z.1 : ℝ) - u.1) →
         P {ω | C * v ^ 2 * (3 + Real.sqrt (|regTransverse t u z| / q ^ 2)) * q <
-          |(passageTime ω u z : ℝ) - μ.1 (point z - point u)|} ≤
+          |(passageTime ω u z : ℝ) - μ.val (point z - point u)|} ≤
           ENNReal.ofReal (Real.exp (-v))) :
     P (allWalkPairTest μ t q C v m u z) ≤ ENNReal.ofReal (Real.exp (-v)) := by
   let r := ((z.1 : ℝ) - (u.1 : ℝ)) / m
@@ -418,23 +418,23 @@ private abbrev AllWalkMeasureCheapWitnessOfInputsConclusion (P : Measure (Config
             ENNReal.ofReal (A * Real.exp (-(c * D ^ α)))
 
 private theorem allWalk_measure_cheap_witness_of_inputs_core_part1 (μ : PtNorm (1 : ℕ)) (c : ℝ)
-    (hscale : ∀ (t : ℝ), |t| ≤ (5 / 4 : ℝ) → ∀ (r s : ℝ), (1 : ℝ) ≤ r → r ≤ s → c * (s / r) ^ (1 /
+    (_hscale : ∀ (t : ℝ), |t| ≤ (5 / 4 : ℝ) → ∀ (r s : ℝ), (1 : ℝ) ≤ r → r ≤ s → c * (s / r) ^ (1 /
         10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧ scaleR μ s t ≤ √(s / r) * scaleR μ r t ∧ c * s ^
-        (1 / 4 : ℝ) ≤ scaleR μ s t) (Cp : ℝ) (hCp : (0 : ℝ) < Cp) (Kc w₀ : ℝ) (hKc : (0 : ℝ) < Kc)
-    (hw₀ : (0 : ℝ) < w₀) (hw₀' : w₀ ≤ (1 / 32 : ℝ)) (Nc : ℕ) :
+        (1 / 4 : ℝ) ≤ scaleR μ s t) (Cp : ℝ) (hCp : (0 : ℝ) < Cp) (Kc w₀ : ℝ) (_hKc : (0 : ℝ) < Kc)
+    (hw₀ : (0 : ℝ) < w₀) (_hw₀' : w₀ ≤ (1 / 32 : ℝ)) (Nc : ℕ) :
     let w : ℝ := (2 : ℝ) * w₀
     let K : ℝ := (2 : ℝ) * (Kc + (1 : ℝ))
-    ∀ (hw : (0 : ℝ) < w) (_hw' : w ≤ (1 / 4 : ℝ)) (_hK : (0 : ℝ) < K) (p : ℝ) (aux1 : ℝ) (k : ℝ)
+    ∀ (_hw : (0 : ℝ) < w) (_hw' : w ≤ (1 / 4 : ℝ)) (_hK : (0 : ℝ) < K) (p : ℝ) (aux1 : ℝ) (k : ℝ)
       (C : ℝ) (U : ℝ) (_hp : (1 : ℝ) < p) (_hk : (0 : ℝ) < k) (_hU₀ : (0 : ℝ) < U) (G : ℝ)
       (_hslope : ∀ (t : ℝ), G ≤ slopeCost μ t),
     let J : ℝ := ((↑μ : Seminorm ℝ (Pt (1 : ℕ))) : Pt (1 : ℕ) → ℝ) (pt2 (0 : ℝ) (1 : ℝ))
     ∀ (_hJ : (0 : ℝ) ≤ J),
     let θ : ℝ := w / (4 : ℝ)
-    ∀ (_hθ : (0 : ℝ) < θ) (D₀ : ℝ) (hD₀ : (24 : ℝ) ≤ D₀)
+    ∀ (_hθ : (0 : ℝ) < θ) (D₀ : ℝ) (_hD₀ : (24 : ℝ) ≤ D₀)
       (_hlarge : ∀ (D : ℝ), D₀ ≤ D → ((6 : ℝ) * Cp + (2 : ℝ) * K) * D ^ (7 / 10 : ℝ) ≤ D ^ (4 / 5
           : ℝ) / (2 : ℝ) ∧ (21 : ℝ) * D ^ (4 / 5 : ℝ) ≤ k ^ (2 : ℕ) / (24 : ℝ) * D ∧ D ≤ Real.exp
-          (D ^ (1 / 10 : ℝ) / (2 : ℝ))) (D : ℝ) (hD : D₀ ≤ D) (_hD₂₄ : (24 : ℝ) ≤ D)
-      (_hD₁ : (1 : ℝ) ≤ D) (hDpos : (0 : ℝ) < D),
+          (D ^ (1 / 10 : ℝ) / (2 : ℝ))) (D : ℝ) (_hD : D₀ ≤ D) (_hD₂₄ : (24 : ℝ) ≤ D)
+      (_hD₁ : (1 : ℝ) ≤ D) (_hDpos : (0 : ℝ) < D),
     let a : ℝ := D ^ (4 / 5 : ℝ)
     let v : ℝ := D ^ (1 / 10 : ℝ)
     ∀ (_ha : (0 : ℝ) < a),
@@ -445,23 +445,23 @@ private theorem allWalk_measure_cheap_witness_of_inputs_core_part1 (μ : PtNorm 
       (_hε₁ : (2 : ℝ) * (D + (2 : ℝ)) * min (U / ((2 : ℝ) * (D + (2 : ℝ)))) (min ((1 : ℝ) / ((2 :
           ℝ) * (D + (2 : ℝ)))) (G / H)) ≤ (1 : ℝ))
       (_hεG : H * min (U / ((2 : ℝ) * (D + (2 : ℝ)))) (min ((1 : ℝ) / ((2 : ℝ) * (D + (2 : ℝ))))
-          (G / H)) ≤ G) (Ns : ℕ) (hNs : (2 : ℕ) ≤ Ns),
+          (G / H)) ≤ G) (Ns : ℕ) (_hNs : (2 : ℕ) ≤ Ns),
     let N : ℕ := max Ns (max Nc ⌈(2 : ℝ) / w⌉₊)
-    ∀ (m : ℕ) (hm : N ≤ m) (t : ℝ) (ht : |t| ≤ (5 / 4 : ℝ)) (c₀ : ℤ × ℤ),
+    ∀ (m : ℕ) (_hm : N ≤ m) (t : ℝ) (_ht : |t| ≤ (5 / 4 : ℝ)) (c₀ : ℤ × ℤ),
     let b : ℝ := deriv (slopeCost μ) t
     let q : ℝ := scaleR μ (↑m : ℝ) t
-    ∀ (hmS : Ns ≤ m) (hmC' : Nc ≤ m) (hmW : (2 : ℝ) / w ≤ (↑m : ℝ)) (hm₂ : (2 : ℕ) ≤ m)
-      (hmr : (0 : ℝ) < (↑m : ℝ)) (hqW : (4 : ℝ) / w ≤ scaleR μ (↑m : ℝ) t ^ (2 : ℕ))
+    ∀ (_hmS : Ns ≤ m) (_hmC' : Nc ≤ m) (_hmW : (2 : ℝ) / w ≤ (↑m : ℝ)) (_hm₂ : (2 : ℕ) ≤ m)
+      (_hmr : (0 : ℝ) < (↑m : ℝ)) (_hqW : (4 : ℝ) / w ≤ scaleR μ (↑m : ℝ) t ^ (2 : ℕ))
       (_hqM : scaleR μ (↑m : ℝ) t ^ (2 : ℕ) ≤ min (U / ((2 : ℝ) * (D + (2 : ℝ)))) (min ((1 : ℝ) /
           ((2 : ℝ) * (D + (2 : ℝ)))) (G / H)) * (↑m : ℝ))
       (_hqM' : scaleR μ (↑m : ℝ) t ≤ min (U / ((2 : ℝ) * (D + (2 : ℝ)))) (min ((1 : ℝ) / ((2 : ℝ)
-          * (D + (2 : ℝ)))) (G / H)) * (↑m : ℝ)) (hq : (0 : ℝ) < q)
+          * (D + (2 : ℝ)))) (G / H)) * (↑m : ℝ)) (_hq : (0 : ℝ) < q)
       (_hwq : q ^ (2 : ℕ) * θ + (1 : ℝ) ≤ w / (2 : ℝ) * q ^ (2 : ℕ))
       (_hwm : (↑m : ℝ) * θ + (1 : ℝ) ≤ w * (↑m : ℝ)),
     let n : ℕ := (2 : ℕ) * m
-    ∀ (hn : (↑n : ℝ) = (2 : ℝ) * (↑m : ℝ)) (hmn : (↑m : ℝ) ≤ (↑n : ℝ)),
+    ∀ (_hn : (↑n : ℝ) = (2 : ℝ) * (↑m : ℝ)) (_hmn : (↑m : ℝ) ≤ (↑n : ℝ)),
     let Q : ℝ := scaleR μ (↑n : ℝ) t
-    ∀ (_hqQ : q ≤ Q) (hQq : Q ≤ (2 : ℝ) * q)
+    ∀ (_hqQ : q ≤ Q) (_hQq : Q ≤ (2 : ℝ) * q)
       (_htan : ∀ (u : ℝ), (0 : ℝ) < u → u ≤ U → (0 : ℝ) < secondDiff μ t u ∧ k * secondDiff μ t u
           ≤ regTangent μ t (deriv (slopeCost μ) t) u ∧ regTangent μ t (deriv (slopeCost μ) t) u ≤
           C * secondDiff μ t u ∧ k * secondDiff μ t u ≤ regTangent μ t (deriv (slopeCost μ) t)
@@ -544,7 +544,7 @@ private theorem allWalk_measure_cheap_witness_of_inputs_core_part1 (μ : PtNorm 
     hz hqM hε₁ hεU he
   have hsl' : |((V d).2 0 : ℝ) - (u.2 0 : ℝ)| ≤ (5 / 2) * (m * r) := by
     rwa [show (m : ℝ) * r = n by dsimp [r]; field_simp]
-  have htest : |(passageTime ω u (V d) : ℝ) - μ.1 (point (V d) - point u)| ≤
+  have htest : |(passageTime ω u (V d) : ℝ) - μ.val (point (V d) - point u)| ≤
       Cp * v ^ 2 * (3 + Real.sqrt (|z| / q ^ 2)) * q :=
     le_of_not_gt fun h => hbG ⟨hr₀, hr₆, hsl', h⟩
   have hz' : |z| / q ^ 2 ≤ D + 2 := (div_le_iff₀ (by positivity : 0 < q ^ 2)).2 hz
@@ -559,7 +559,7 @@ private theorem allWalk_measure_cheap_witness_of_inputs_core_part1 (μ : PtNorm 
   have htri := allWalk_triangle μ t b ω u x y (V d)
   have hdev := (abs_le.mp htest).1
   -- Subtract the same linear charge along each leg of the triangle inequality.
-  have hlower : μ.1 (point (V d) - point u) - regLinear μ t b u (V d) - a / 2 * q ≤
+  have hlower : μ.val (point (V d) - point u) - regLinear μ t b u (V d) - a / 2 * q ≤
       (passageTime ω x y : ℝ) - regLinear μ t b x y := by
     have hlx' := hlx.trans hKL
     have hly' := hly.trans hKL
@@ -621,7 +621,7 @@ private theorem allWalk_measure_cheap_witness_of_inputs_core
       _ ≤ C * (m : ℝ) ^ β * (2 * R) := mul_le_mul_of_nonneg_left (hR₁ t ht) (by positivity)
       _ = _ := by ring
   obtain ⟨G, hG, hslope⟩ := regLocal_slope_lower F P hP μ hμ
-  let J := μ.1 (pt2 0 1)
+  let J := μ.val (pt2 0 1)
   have hJ : 0 ≤ J := apply_nonneg _ _
   let θ := w / 4
   have hθ : 0 < θ := by dsimp [θ]; positivity

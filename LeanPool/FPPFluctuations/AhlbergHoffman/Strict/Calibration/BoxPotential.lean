@@ -67,7 +67,7 @@ theorem vertexBox_sub_bound {N : ℕ} {x y : ℤ × ℤ}
       show (y.2 : ℝ) ≤ N by exact_mod_cast hy.2.2]
 
 theorem boxPotential_sub_le {μ : PlaneNorm} (h : Plane →L[ℝ] ℝ)
-    (hdom : ∀ u, h u ≤ μ.1 u) (N : ℕ) (ω : Config)
+    (hdom : ∀ u, h u ≤ μ.val u) (N : ℕ) (ω : Config)
     {x : ℤ × ℤ} (hx : x ∈ vertexBox N) :
     boxPotential h N ω x - h (toPlane x) ≤
       boundaryDeviation μ (Shape.shift x ω) (2 * N) := by
@@ -78,10 +78,10 @@ theorem boxPotential_sub_le {μ : PlaneNorm} (h : Plane →L[ℝ] ℝ)
   have hdev := le_ciSup (BoundaryMean.bddAbove_boundaryDeviation μ (Shape.shift x ω) (2 * N))
     (⟨y - x, vertexBox_sub_bound hx hy⟩ :
       {z : ℤ × ℤ // ∀ i : Fin 2, |toPlane z i| ≤ (2 * N : ℝ≥0)})
-  change |(passageTime (Shape.shift x ω) 0 (y - x) : ℝ) - μ.1 (toPlane (y - x))| ≤
+  change |(passageTime (Shape.shift x ω) 0 (y - x) : ℝ) - μ.val (toPlane (y - x))| ≤
     boundaryDeviation μ (Shape.shift x ω) (2 * N) at hdev
   rw [Shape.passageTime_shift, zero_add, sub_add_cancel] at hdev
-  have hh : h (toPlane y) - h (toPlane x) ≤ μ.1 (toPlane (y - x)) := by
+  have hh : h (toPlane y) - h (toPlane x) ≤ μ.val (toPlane (y - x)) := by
     rw [← map_sub, ← R413.toPlane_sub]
     exact hdom _
   have hd := (abs_le.mp hdev).1

@@ -71,17 +71,18 @@ private theorem corRate_deviation_lt {C d a L r : ℝ} (hC : 0 < C) (hd : 0 < d)
 
 private theorem corRate_real_term_ge_of_exp_bound (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (μ : PtNorm 1) (k : ℤ) (z : {z : Vertex 1 // z ≠ 0}) (a b : ℝ) (n : ℕ)
-    (hn : 0 < n) (hf : corFreeCost P z.1 (μ.1 (point z.1) - a * corRadius k z.1) n < ⊤)
-    (hprob : P (corFreeEvent 0 (n • z.1) ((n : ℝ) * (μ.1 (point z.1) - a * corRadius k z.1))) ≤
-      ENNReal.ofReal (Real.exp (-(b * ((n : ℝ) * corRadius k z.1))))) :
-    b ≤ corRealRateTerm P μ k z.1 a n := by
+    (hn : 0 < n) (hf : corFreeCost P z.val (μ.val (point z.val) - a * corRadius k z.val) n < ⊤)
+    (hprob : P (corFreeEvent 0 (n • z.val) ((n : ℝ) * (μ.val (point z.val) - a *
+        corRadius k z.val))) ≤
+      ENNReal.ofReal (Real.exp (-(b * ((n : ℝ) * corRadius k z.val))))) :
+    b ≤ corRealRateTerm P μ k z.val a n := by
   have hlog := ENNReal.log_monotone hprob
   rw [ENNReal.log_ofReal_of_pos (Real.exp_pos _), Real.log_exp] at hlog
-  have hcost : ((b * ((n : ℝ) * corRadius k z.1) : ℝ) : EReal) ≤
-      corFreeCost P z.1 (μ.1 (point z.1) - a * corRadius k z.1) n := by
+  have hcost : ((b * ((n : ℝ) * corRadius k z.val) : ℝ) : EReal) ≤
+      corFreeCost P z.val (μ.val (point z.val) - a * corRadius k z.val) n := by
     simpa only [corFreeCost, EReal.coe_neg, neg_neg] using EReal.neg_le_neg_iff.mpr hlog
   apply (le_div_iff₀ (mul_pos (by exact_mod_cast hn)
-    (by exact_mod_cast corRadius_pos k z.2))).mpr
+    (by exact_mod_cast corRadius_pos k z.property))).mpr
   apply EReal.coe_le_coe_iff.mp
   rw [corFreeCost_coe_toReal P _ _ _ hf]
   exact hcost
@@ -91,7 +92,7 @@ theorem corRate_exists_quadratic_lower (F : Measure ℝ≥0) [IsProbabilityMeasu
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) {A : ℝ} (hA : 0 < A) :
     ∃ c : ℝ, 0 < c ∧
       ∀ (k : ℤ), |k| ≤ 1 → ∀ (z : {z : Vertex 1 // z ≠ 0}) (a : ℝ), 0 ≤ a → a ≤ A →
-        0 < P (corFreeEvent 0 z.1 (μ.1 (point z.1) - a * corRadius k z.1)) →
+        0 < P (corFreeEvent 0 z.val (μ.val (point z.val) - a * corRadius k z.val)) →
         c * a ^ 2 ≤ (corRate P μ k z a).toReal := by
   obtain ⟨C, hC, hconc⟩ := measure_abs_passageTime_sub_integral_gt_le F hW
   obtain ⟨M, _, hmean⟩ := integral_passageTime_sub_timeConstant_bounds F hW
@@ -111,39 +112,39 @@ theorem corRate_exists_quadratic_lower (F : Measure ℝ≥0) [IsProbabilityMeasu
     calc d * a ≤ (1 / (A + 1)) * a := mul_le_mul_of_nonneg_right (min_le_right _ _) ha
       _ ≤ (1 / (A + 1)) * (A + 1) := by gcongr; linarith
       _ = 1 := div_mul_cancel₀ _ (by positivity)
-  let r : ℝ := corRadius k z.1
-  have hr : 0 < r := Nat.cast_pos.mpr (corRadius_pos k z.2)
+  let r : ℝ := corRadius k z.val
+  have hr : 0 < r := Nat.cast_pos.mpr (corRadius_pos k z.property)
   let b := d ^ 2 / 3 * a ^ 2
   have hb : 0 < b := by positivity
   have hv : Tendsto (fun n : ℕ => b * ((n : ℝ) * r)) atTop atTop :=
     (tendsto_natCast_atTop_atTop.atTop_mul_const hr).const_mul_atTop hb
   refine ge_of_tendsto (corRate_finite_limit P hP μ k z a hp).2.2 ?_
   filter_upwards [eventually_gt_atTop (0 : ℕ), hv.eventually_ge_atTop 1] with n hn hvn
-  let x := n • z.1
+  let x := n • z.val
   let L : ℝ := (n : ℝ) * r
   let E := ∫ ω, (passageTime ω 0 x : ℝ) ∂P
   have hL : 0 < L := mul_pos (by exact_mod_cast hn) hr
-  have hx : 0 ≠ x := (corRate_nsmul_ne_zero z.2 hn).symm
+  have hx : 0 ≠ x := (corRate_nsmul_ne_zero z.property hn).symm
   have hray : ‖point x - point (0 : Vertex 1)‖ ≤ 3 * L := by
     rw [point_zero, sub_zero, point_nsmul, norm_smul, Real.norm_natCast]
-    calc (n : ℝ) * ‖point z.1‖ ≤ n * (3 * r) :=
-          mul_le_mul_of_nonneg_left (corRate_norm_point_le_radius hk z.1) (Nat.cast_nonneg _)
+    calc (n : ℝ) * ‖point z.val‖ ≤ n * (3 * r) :=
+          mul_le_mul_of_nonneg_left (corRate_norm_point_le_radius hk z.val) (Nat.cast_nonneg _)
       _ = 3 * L := by dsimp only [L]; ring
-  have hm : (n : ℝ) * μ.1 (point z.1) ≤ E := by
+  have hm : (n : ℝ) * μ.val (point z.val) ≤ E := by
     have hh := (hmean P hP μ hμ 0 x hx).1
     rwa [point_zero, sub_zero, point_nsmul, map_smul_eq_mul, Real.norm_natCast] at hh
   have hdev := corRate_deviation_lt hC hd ha' hL hray hCd hda
-  have hsub : corFreeEvent 0 x ((n : ℝ) * (μ.1 (point z.1) - a * r)) ⊆
+  have hsub : corFreeEvent 0 x ((n : ℝ) * (μ.val (point z.val) - a * r)) ⊆
       {ω | C * (Real.sqrt (‖point x - point (0 : Vertex 1)‖ * (b * L)) + b * L) <
         |(passageTime ω 0 x : ℝ) - E|} := by
     intro ω hω
-    change (passageTime ω 0 x : ℝ) ≤ (n : ℝ) * (μ.1 (point z.1) - a * r) at hω
+    change (passageTime ω 0 x : ℝ) ≤ (n : ℝ) * (μ.val (point z.val) - a * r) at hω
     refine hdev.trans_le ?_
     have hle : a * L ≤ -((passageTime ω 0 x : ℝ) - E) := by
       dsimp only [L]
       nlinarith only [hm, hω]
     exact hle.trans (neg_le_abs _)
-  have hf := corFreeCost_lt_top_of_one P hP z.1 _ hp n
+  have hf := corFreeCost_lt_top_of_one P hP z.val _ hp n
   exact corRate_real_term_ge_of_exp_bound P μ k z a b n hn hf
     ((measure_mono hsub).trans (hconc P hP 0 x hx (b * L) hvn))
 

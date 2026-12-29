@@ -146,13 +146,13 @@ lemma nonempty_flatSet (hs : 0 ≤ s) : (flatSet M s τ).Nonempty := by
       {x | IsAdmissible M s τ x} := isAdmissible_straight M s hs τ
   exact ⟨_, mem_image_of_mem _ h⟩
 
-lemma unflatten_mem (z : flatSet M s τ) : IsAdmissible M s τ (unflatten z.1) := by
-  obtain ⟨x, hx, hz⟩ := z.2
+lemma unflatten_mem (z : flatSet M s τ) : IsAdmissible M s τ (unflatten z.val) := by
+  obtain ⟨x, hx, hz⟩ := z.property
   rw [← hz, unflatten_flatCoords]
   exact hx
 
-lemma flatCoords_unflatten (z : flatSet M s τ) : flatCoords (unflatten z.1) = z.1 := by
-  obtain ⟨x, _, hz⟩ := z.2
+lemma flatCoords_unflatten (z : flatSet M s τ) : flatCoords (unflatten z.val) = z.val := by
+  obtain ⟨x, _, hz⟩ := z.property
   rw [← hz, unflatten_flatCoords]
 
 /-! ## The lexicographically least minimizer -/
@@ -163,30 +163,31 @@ the first-differing-coordinate order among the minimizers is the lexicographical
 minimizer of equation `eq:F`. -/
 theorem isLexLeastMinimizer_of_select {σ : Pt m → ℝ} (f : (Fin (M + 1) → Pt m) → ℝ)
     (hf : ∀ x, IsAdmissible M s τ x → f x = slabSum b σ M s τ x) (z : flatSet M s τ)
-    (hmin : ∀ y : flatSet M s τ, f (unflatten z.1) ≤ f (unflatten y.1))
-    (hlex : ∀ y : flatSet M s τ, f (unflatten y.1) = f (unflatten z.1) →
-      ∀ p, (∀ j < p, y.1 j = z.1 j) → z.1 p ≤ y.1 p) :
-    IsLexLeastMinimizer b σ M s τ (unflatten z.1) := by
-  set x₀ := unflatten z.1 with hx₀def
+    (hmin : ∀ y : flatSet M s τ, f (unflatten z.val) ≤ f (unflatten y.val))
+    (hlex : ∀ y : flatSet M s τ, f (unflatten y.val) = f (unflatten z.val) →
+      ∀ p, (∀ j < p, y.val j = z.val j) → z.val p ≤ y.val p) :
+    IsLexLeastMinimizer b σ M s τ (unflatten z.val) := by
+  set x₀ := unflatten z.val with hx₀def
   have hx₀ : IsAdmissible M s τ x₀ := unflatten_mem z
   let toFlat (y : Fin (M + 1) → Pt m) (hy : IsAdmissible M s τ y) : flatSet M s τ :=
     ⟨flatCoords y, mem_image_of_mem _ hy⟩
   have hun (y : Fin (M + 1) → Pt m) (hy : IsAdmissible M s τ y) :
-      unflatten (toFlat y hy).1 = y := unflatten_flatCoords y
+      unflatten (toFlat y hy).val = y := unflatten_flatCoords y
   have hmin' (y : Fin (M + 1) → Pt m) (hy : IsAdmissible M s τ y) :
       slabSum b σ M s τ x₀ ≤ slabSum b σ M s τ y := by
     have := hmin (toFlat y hy)
     rwa [hun, hf _ hx₀, hf _ hy] at this
   have hF : slabSum b σ M s τ x₀ = slabMinimum b σ M s τ := by
     have : Nonempty {x : Fin (M + 1) → Pt m // IsAdmissible M s τ x} := ⟨⟨x₀, hx₀⟩⟩
-    refine le_antisymm (le_ciInf fun y => hmin' y.1 y.2) (ciInf_le ⟨slabSum b σ M s τ x₀, ?_⟩
+    refine le_antisymm (le_ciInf fun y => hmin' y.val y.property) (ciInf_le ⟨slabSum b σ M s τ x₀,
+        ?_⟩
       (⟨x₀, hx₀⟩ : {x : Fin (M + 1) → Pt m // IsAdmissible M s τ x}))
     rintro _ ⟨y, rfl⟩
-    exact hmin' y.1 y.2
+    exact hmin' y.val y.property
   refine ⟨hx₀, hF, fun x' hx' hx'F => ?_⟩
-  have hcost : f (unflatten (toFlat x' hx').1) = f (unflatten z.1) := by
+  have hcost : f (unflatten (toFlat x' hx').val) = f (unflatten z.val) := by
     rw [hun x' hx', hf _ hx', hf _ hx₀, hx'F, hF]
-  have hz : z.1 = flatCoords x₀ := (flatCoords_unflatten z).symm
+  have hz : z.val = flatCoords x₀ := (flatCoords_unflatten z).symm
   have H := hlex (toFlat x' hx') hcost
   rw [hz] at H
   exact toLex_le_of_forall H
@@ -211,15 +212,15 @@ theorem exists_measurable_lexMinimizer_ae (hb : X.IsUpperBound b) (hs : 0 < s) (
       Measurable fun ω => SV ω (h ω) :=
     Finset.measurable_sum _ fun i _ => (hVm i).comp (measurable_id.prodMk
       (((measurable_pi_apply i.castSucc).comp hh).prodMk ((measurable_pi_apply i.succ).comp hh)))
-  let G : X.Ω → flatSet M s τ → ℝ := fun ω y => SV ω (unflatten y.1)
+  let G : X.Ω → flatSet M s τ → ℝ := fun ω y => SV ω (unflatten y.val)
   have hGc (ω : X.Ω) : Continuous (G ω) :=
     (hSVc ω).comp (continuous_unflatten.comp continuous_subtypeVal)
   have hGm (y : flatSet M s τ) : Measurable fun ω => G ω y := hSVm measurable_const
   obtain ⟨sel, hselm, hsel⟩ := Infra.Selection.exists_measurable_lexMinimizer (flatSet M s τ)
     (isCompact_flatSet hs.le) (nonempty_flatSet hs.le) G hGc hGm
-  have hg : Measurable fun ω => unflatten (sel ω).1 :=
+  have hg : Measurable fun ω => unflatten (sel ω).val :=
     continuous_unflatten.measurable.comp (measurable_subtypeVal.comp hselm)
-  refine ⟨fun ω => unflatten (sel ω).1, hg, fun ω => SV ω (unflatten (sel ω).1), hSVm hg, ?_⟩
+  refine ⟨fun ω => unflatten (sel ω).val, hg, fun ω => SV ω (unflatten (sel ω).val), hSVm hg, ?_⟩
   filter_upwards [ae_all_iff.mpr hVae] with ω hω
   have hf : ∀ x, IsAdmissible M s τ x → SV ω x = slabSum b (X.ρ ω) M s τ x := by
     intro x hx

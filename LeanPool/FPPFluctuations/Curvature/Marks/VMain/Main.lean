@@ -376,7 +376,7 @@ private theorem vmain_make_channel_change_core :
       fun h κ a ha => (equiv κ a ha).mpr (h κ a ha)⟩
   obtain ⟨N, enum, hN⟩ := vmain_choice_enumeration
     (t := t) (w := w) (R := R) (W := W) (D := D) (L := L) (ℓ := ℓ) (K := K) (i₀ := i₀) (y₀ := y₀)
-  let V (j : Fin N) : Set (Vertex 1) := ⋃ a ∈ (enum j).1, box a
+  let V (j : Fin N) : Set (Vertex 1) := ⋃ a ∈ (enum j).val, box a
   let bnd := ENNReal.ofReal (Real.exp (C₂ * H₂ ^ 2))
   have hbnd : 1 ≤ bnd := by
     rw [← ENNReal.ofReal_one]
@@ -402,17 +402,17 @@ private theorem vmain_make_channel_change_core :
   have hmember (j : Fin N) : ∃ T : LocalChange (fun _ : Edge 1 => F) (edgesWithin L (V j))
         (ENNReal.ofReal C),
       T.IsDecreasing ∧ T.ReadsOutside (edgesWithin L (V j))ᶜ ∧
-      ∀ ω u, T.toFun (ω, u) = gluedField t L i₀ y₀ ℓ K w R ω (fun a => Z a (ω, u)) (enum j).1 :=
-    vmain_glue_member F (enum j).2 density U
-      (fun a ha => (hUprop a ((enum j).2.1 ha)).2.1)
-      (fun a ha => (hUprop a ((enum j).2.1 ha)).1)
-      hbnd (fun a ha => hdensity a ((enum j).2.1 ha)) hbndC
+      ∀ ω u, T.toFun (ω, u) = gluedField t L i₀ y₀ ℓ K w R ω (fun a => Z a (ω, u)) (enum j).val :=
+    vmain_glue_member F (enum j).property density U
+      (fun a ha => (hUprop a ((enum j).property.1 ha)).2.1)
+      (fun a ha => (hUprop a ((enum j).property.1 ha)).1)
+      hbnd (fun a ha => hdensity a ((enum j).property.1 ha)) hbndC
   choose T hT using hmember
   have hcard : (N : ℝ) ≤ C := by
     have hn' := hN.trans (pow_le_pow_right (by decide : 1 ≤ (2 : ℕ)) hCand)
     exact (by exact_mod_cast hn' : (N : ℝ) ≤ (2 ^ M : ℕ)).trans
       ((le_max_left _ (4 * B₁ * K)).trans (le_max_left _ _))
-  refine ⟨N, V, T, hcard, fun j => hboxRegion (enum j).2.1, fun j => (hT j).1,
+  refine ⟨N, V, T, hcard, fun j => hboxRegion (enum j).property.1, fun j => (hT j).1,
     fun j => (hT j).2.1, Pass, E, mPass, mE, pPass, ?_, agreeE, ?_⟩
   · intro ω ω' hag
     have ho : (∀ κ, ω κ ∈ Old) ↔ ∀ κ, ω' κ ∈ Old :=
@@ -439,11 +439,11 @@ private theorem vmain_make_channel_change_core :
     obtain ⟨A, hA, hpres⟩ := (hdK k hkd' t ht r hr α hα i₀ ℓ hℓ hdiv8 y₀).2.2
       ω ω' hs hag hnew c f b hdata
     let j := enum.symm ⟨A, hA⟩
-    have hj : (enum j).1 = A := congrArg Subtype.val (enum.apply_symm_apply ⟨A, hA⟩)
+    have hj : (enum j).val = A := congrArg Subtype.val (enum.apply_symm_apply ⟨A, hA⟩)
     refine ⟨j, fun κ => ?_⟩
     rw [(hT j).2.2 (ω κ) u]
     change ChannelPrescribes μ t r α S H ε L i₀ ℓ y₀ f b
-      (⋃ a ∈ (enum j).1, box a) (gluedField t L i₀ y₀ ℓ K w R (ω κ) (ω' κ) (enum j).1)
+      (⋃ a ∈ (enum j).val, box a) (gluedField t L i₀ y₀ ℓ K w R (ω κ) (ω' κ) (enum j).val)
     rw [hj]
     exact hpres κ
 

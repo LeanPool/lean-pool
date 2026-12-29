@@ -259,13 +259,13 @@ private abbrev CrossingPositiveExponentialOfUsefulOfInputsConclusion
         ENNReal.ofReal (Real.exp (-b))
 
 private theorem crossing_positive_exponential_of_useful_of_inputs_core_part1 (μ : PtNorm (1 : ℕ))
-    (N₀ : ℕ) (hN₀ : (2 : ℕ) ≤ N₀) (c C : ℝ) (hC : (0 : ℝ) < C) (δ : ℝ) (hδone : δ ≤ (1 : ℝ))
-    (N₁ : ℕ) (t : ℝ) (l : ℕ) (hl : max N₀ N₁ ≤ l) (s : ℕ) (hs : s = l ∨ s = l + (1 : ℕ)) (a : ℤ)
-    (h δ' : ℝ) (hδ'd : δ' ≤ δ) (hlN : N₀ ≤ l) (hl₂ : (2 : ℕ) ≤ l) (hls : l ≤ s)
-    (hs₂ : (2 : ℕ) ≤ s) (hsr : (↑s : ℝ) ≤ (2 : ℝ) * (↑l : ℝ)) (hl₁ : (1 : ℝ) ≤ (↑l : ℝ)) :
+    (N₀ : ℕ) (_hN₀ : (2 : ℕ) ≤ N₀) (c C : ℝ) (hC : (0 : ℝ) < C) (δ : ℝ) (_hδone : δ ≤ (1 : ℝ))
+    (N₁ : ℕ) (t : ℝ) (l : ℕ) (_hl : max N₀ N₁ ≤ l) (s : ℕ) (_hs : s = l ∨ s = l + (1 : ℕ)) (a : ℤ)
+    (h δ' : ℝ) (_hδ'd : δ' ≤ δ) (_hlN : N₀ ≤ l) (_hl₂ : (2 : ℕ) ≤ l) (_hls : l ≤ s)
+    (_hs₂ : (2 : ℕ) ≤ s) (hsr : (↑s : ℝ) ≤ (2 : ℝ) * (↑l : ℝ)) (hl₁ : (1 : ℝ) ≤ (↑l : ℝ)) :
     let Q : ℝ := scaleR μ (↑l : ℝ) t
     let W : ℝ := scaleW μ (↑l : ℝ) t
-    ∀ (hQ : (0 : ℝ) < Q) (hW : (0 : ℝ) < W) (hδ'₁ : δ' ≤ (1 : ℝ)),
+    ∀ (_hQ : (0 : ℝ) < Q) (_hW : (0 : ℝ) < W) (_hδ'₁ : δ' ≤ (1 : ℝ)),
     let w : ℝ := δ' * W
     ∀ (_hwW : w ≤ W),
     let I : Type := PosLemCrossing a s h w

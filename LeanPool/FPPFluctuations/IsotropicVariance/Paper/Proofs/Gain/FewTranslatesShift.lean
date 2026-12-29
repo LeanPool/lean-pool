@@ -136,7 +136,7 @@ theorem lintegral_sq_act_botResampling {g : Pt m ≃ᵃⁱ[ℝ] Pt m} (hg : IsPr
     X.measurePreserving_old _ _
   have hnew : ∀ c : BlockIdx m, MeasurePreserving (fun p : X.Ω × (BlockIdx m → X.Ω) => p.2 c)
       (X.botResampling n W L) X.P := fun c =>
-    X.measurePreserving_new (σ := (X.botInfo n W L).1) bot_le
+    X.measurePreserving_new (σ := (X.botInfo n W L).val) bot_le
   have hmk := hZ.ae_eq_mk
   have hZ' := hZ.measurable_mk
   set H : X.Ω × X.Ω → ℝ≥0∞ := fun q => ENNReal.ofReal ((hZ.mk Z q.2 - hZ.mk Z q.1) ^ 2) with hH

@@ -72,8 +72,8 @@ theorem profile_flat_of_useful_of_inputs (h_many_reducedCost_lower_of_useful : �
   obtain ⟨cK, CK, θK, hcK, hCK, hθK, hcompact⟩ :=
     h_profile_compact_of_useful F hU P hP μ hμ (1 / q ^ 2)
   obtain ⟨A, cA, hA, hcA, hpres⟩ := measure_walkCost_gt_le F hU.exp_moment
-  let L := |slopeCost μ 0| + (5 / 2) * μ.1 (pt2 0 1)
-  have hL : 0 ≤ L := add_nonneg (abs_nonneg _) (mul_nonneg (by norm_num) (apply_nonneg μ.1 _))
+  let L := |slopeCost μ 0| + (5 / 2) * μ.val (pt2 0 1)
+  have hL : 0 ≤ L := add_nonneg (abs_nonneg _) (mul_nonneg (by norm_num) (apply_nonneg μ.val _))
   let D := max (max 1 CM) ((A + 1 + L) / q)
   have hD : 1 ≤ D := (le_max_left 1 CM).trans (le_max_left _ _)
   have hDpos : 0 < D := zero_lt_one.trans_le hD

@@ -310,7 +310,7 @@ private theorem typA_mass_of_events_core_part1 (F : Measure ℝ≥0) [IsProbabil
         / (4 : ℝ)), (∀ (J : Cls), levelMin μ t (k ^ (19 : ℕ)) (pairProblem pr (refProblem μ t (h₀
         / (100 : ℝ)) k) e) J (primaryField ω) ≠ ⊤) → ShellTestOn μ t (k ^ (19 : ℕ)) (respShift μ k
         t) ((4 : ℝ) * ((↑k : ℝ) ^ (20 : ℕ)) ^ (101 / 100 : ℝ)) c₁ uStar ε Cε lam Z ((2 : ℝ) ^ j *
-        (↑(k ^ (19 : ℕ)) : ℝ)) (fun (x : ℤ × ℤ) ↦ True) o ω → CenterBound μ t (k ^ (19 : ℕ))
+        (↑(k ^ (19 : ℕ)) : ℝ)) (fun (_x : ℤ × ℤ) ↦ True) o ω → CenterBound μ t (k ^ (19 : ℕ))
         (respShift μ k t) (pairProblem pr (refProblem μ t (h₀ / (100 : ℝ)) k) e) o ((2 : ℝ) ^ j *
         (↑(k ^ (19 : ℕ)) : ℝ)) Cct ω) :
     let L : ℕ := k ^ (19 : ℕ)
@@ -355,7 +355,7 @@ private theorem typA_mass_of_events_core_part1 (F : Measure ℝ≥0) [IsProbabil
           levelMin μ t (k ^ (19 : ℕ)) (pairProblem pr (refProblem μ t (h₀ / (100 : ℝ)) k) e) J
           (primaryField ω) ≠ ⊤) → ShellTestOn μ t (k ^ (19 : ℕ)) (respShift μ k t) ((4 : ℝ) * ((↑k
           : ℝ) ^ (20 : ℕ)) ^ (101 / 100 : ℝ)) c₁ uStar ε Cε lam Z ((2 : ℝ) ^ j * (↑(k ^ (19 : ℕ))
-          : ℝ)) (fun (x : ℤ × ℤ) ↦ True) o ω → CenterBound μ t (k ^ (19 : ℕ)) (respShift μ k t)
+          : ℝ)) (fun (_x : ℤ × ℤ) ↦ True) o ω → CenterBound μ t (k ^ (19 : ℕ)) (respShift μ k t)
           (pairProblem pr (refProblem μ t (h₀ / (100 : ℝ)) k) e) o ((2 : ℝ) ^ j * (↑(k ^ (19 : ℕ))
           : ℝ)) Cct ω),
     let GW : Bool → Set RSample := fun (e : Bool) ↦ Exists.choose (hwindow e)

@@ -144,8 +144,9 @@ theorem exists_openConnIn_exit {ω : BondConfig V} {S T : Set V} {x y : V} (hx :
     by_cases hc : (c : V) ∈ T
     · obtain ⟨u, w, hu, hw, hwS, huw, hne', hr⟩ := ih hc hb
       exact ⟨u, w, hu, hw, hwS, huw, hne',
-        PlanarDuality.openConnIn_trans (openConnIn_of_adj ⟨a.2, ha⟩ ⟨c.2, hc⟩ hmem hne) hr⟩
-    · exact ⟨a, c, ha, hc, c.2, hmem, hne, openConnIn_refl ⟨a.2, ha⟩⟩
+        PlanarDuality.openConnIn_trans (openConnIn_of_adj ⟨a.property, ha⟩ ⟨c.property,
+            hc⟩ hmem hne) hr⟩
+    · exact ⟨a, c, ha, hc, c.property, hmem, hne, openConnIn_refl ⟨a.property, ha⟩⟩
 
 /-- Reachability in the open graph is an open connection inside `Set.univ`. [folklore] -/
 theorem openConnIn_univ_of_reachable {ω : BondConfig V} {x y : V}

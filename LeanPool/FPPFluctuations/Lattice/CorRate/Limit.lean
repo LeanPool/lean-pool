@@ -50,13 +50,13 @@ theorem corFreeCost_coe_toReal (P : Measure (Config 1)) [IsProbabilityMeasure P]
 /-- Real-valued fast-passage cost per unit sheared length at scale `n`. -/
 noncomputable def corRealRateTerm (P : Measure (Config 1)) (μ : PtNorm 1) (k : ℤ)
     (z : Vertex 1) (a : ℝ) (n : ℕ) : ℝ :=
-  (corFreeCost P z (μ.1 (point z) - a * corRadius k z) n).toReal /
+  (corFreeCost P z (μ.val (point z) - a * corRadius k z) n).toReal /
     ((n : ℝ) * corRadius k z)
 
 theorem corRateTerm_coe_real (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (μ : PtNorm 1) (k : ℤ) (z : {z : Vertex 1 // z ≠ 0}) (a : ℝ) (n : ℕ)
-    (h : corFreeCost P z.1 (μ.1 (point z.1) - a * corRadius k z.1) (n + 1) < ⊤) :
-    (corRealRateTerm P μ k z.1 a (n + 1) : EReal) = corRateTerm P μ k z a n := by
+    (h : corFreeCost P z.val (μ.val (point z.val) - a * corRadius k z.val) (n + 1) < ⊤) :
+    (corRealRateTerm P μ k z.val a (n + 1) : EReal) = corRateTerm P μ k z a n := by
   rw [corRealRateTerm, corRateTerm_eq_freeCost, EReal.coe_div, corFreeCost_coe_toReal P _ _ _ h,
     Nat.cast_add, Nat.cast_one]
 
@@ -84,16 +84,16 @@ theorem corRate_mono (P : Measure (Config 1)) (μ : PtNorm 1) (k : ℤ)
 theorem corRate_finite_limit {F : Measure ℝ≥0} [IsProbabilityMeasure F]
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (k : ℤ) (z : {z : Vertex 1 // z ≠ 0}) (a : ℝ)
-    (hpos : 0 < P (corFreeEvent 0 z.1 (μ.1 (point z.1) - a * corRadius k z.1))) :
+    (hpos : 0 < P (corFreeEvent 0 z.val (μ.val (point z.val) - a * corRadius k z.val))) :
     corRate P μ k z a < ⊤ ∧
       Tendsto (corRateTerm P μ k z a) atTop (𝓝 (corRate P μ k z a)) ∧
-      Tendsto (corRealRateTerm P μ k z.1 a) atTop (𝓝 (corRate P μ k z a).toReal) := by
-  let t := μ.1 (point z.1) - a * corRadius k z.1
-  let r : ℝ := corRadius k z.1
-  let u (n : ℕ) := (corFreeCost P z.1 t n).toReal
-  have hfinite := corFreeCost_lt_top_of_one P hP z.1 t hpos
-  have hcoe (n : ℕ) : (u n : EReal) = corFreeCost P z.1 t n :=
-    corFreeCost_coe_toReal P z.1 t n (hfinite n)
+      Tendsto (corRealRateTerm P μ k z.val a) atTop (𝓝 (corRate P μ k z a).toReal) := by
+  let t := μ.val (point z.val) - a * corRadius k z.val
+  let r : ℝ := corRadius k z.val
+  let u (n : ℕ) := (corFreeCost P z.val t n).toReal
+  have hfinite := corFreeCost_lt_top_of_one P hP z.val t hpos
+  have hcoe (n : ℕ) : (u n : EReal) = corFreeCost P z.val t n :=
+    corFreeCost_coe_toReal P z.val t n (hfinite n)
   have hnonneg (n : ℕ) : 0 ≤ u n := EReal.toReal_nonneg (corFreeCost_nonneg P _ _ _)
   have hsub : Subadditive u := by
     intro n m
@@ -103,11 +103,11 @@ theorem corRate_finite_limit {F : Measure ℝ≥0} [IsProbabilityMeasure F]
     rw [Nat.cast_add, add_mul]
   have hbdd : BddBelow (range fun n : ℕ => u n / n) :=
     ⟨0, by rintro _ ⟨n, rfl⟩; exact div_nonneg (hnonneg n) (Nat.cast_nonneg _)⟩
-  have hlim : Tendsto (corRealRateTerm P μ k z.1 a) atTop (𝓝 (hsub.lim / r)) := by
+  have hlim : Tendsto (corRealRateTerm P μ k z.val a) atTop (𝓝 (hsub.lim / r)) := by
     change Tendsto (fun n : ℕ => u n / ((n : ℝ) * r)) atTop (𝓝 (hsub.lim / r))
     simpa only [div_div] using (hsub.tendsto_lim hbdd).div_const r
   have hterm (n : ℕ) :
-      (corRealRateTerm P μ k z.1 a (n + 1) : EReal) = corRateTerm P μ k z a n :=
+      (corRealRateTerm P μ k z.val a (n + 1) : EReal) = corRateTerm P μ k z a n :=
     corRateTerm_coe_real P μ k z a n (hfinite (n + 1))
   have hlimE : Tendsto (corRateTerm P μ k z a) atTop (𝓝 ((hsub.lim / r : ℝ) : EReal)) :=
     (EReal.tendsto_coe.mpr (hlim.comp (tendsto_add_atTop_nat 1))).congr hterm

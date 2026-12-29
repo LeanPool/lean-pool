@@ -112,7 +112,7 @@ private abbrev PowCommonEndpointOfAtomLtHalfInput : Prop :=
         ∀ (t w p lam : ℕ → ℝ) (i j a : ℕ → ℤ),
         Tendsto (fun n => w n / n) atTop (𝓝 0) →
         (∀ᶠ n in atTop, |t n| ≤ 3 / 2 ∧ (n : ℝ) ^ c₀ ≤ w n ∧
-          |p n| ≤ μ.1 (pt2 0 1) - 4 * κ ∧
+          |p n| ≤ μ.val (pt2 0 1) - 4 * κ ∧
           (Real.log n) ^ (-4 : ℝ) ≤ lam n ∧ lam n ≤ lam₀ ∧
           |(i n : ℝ)| ≤ w n / 8 ∧ |(j n : ℝ)| ≤ w n / 8 ∧
           i n < j n ∧ |(a n : ℝ) - n * t n| ≤ w n / 8 ∧
@@ -209,7 +209,7 @@ private abbrev PowPinGainOfContactBoundOfPredictableCopyOfInputsConclusion
       Tendsto (fun n => w n / n) atTop (𝓝 0) →
       Tendsto (fun n => H n / w n) atTop (𝓝 0) →
       (∀ᶠ n in atTop, |t n| ≤ 3 / 2 ∧ (n : ℝ) ^ c₀ ≤ w n ∧
-        |deriv (slopeCost μ) (t n)| ≤ μ.1 (pt2 0 1) - 4 * κ ∧
+        |deriv (slopeCost μ) (t n)| ≤ μ.val (pt2 0 1) - 4 * κ ∧
         |(i n : ℝ)| ≤ w n / 8 ∧ |(j n : ℝ)| ≤ w n / 8 ∧
         w n / 100 ≤ (j n : ℝ) - i n ∧ |(y₀ n : ℝ) - n * t n| ≤ w n / 8 ∧
         (Real.log n) ^ (-4 : ℝ) ≤ lam n ∧ lam n ≤ eta ∧
@@ -288,7 +288,7 @@ private theorem pow_pin_gain_of_contactBound_of_predictableCopy_of_inputs_core
     have hd := (by positivity : 0 < w n / 100).trans_le hn.2.2.2.2.2.1
     exact ⟨hwp, by exact_mod_cast (sub_pos.mp hd)⟩
   have hedata : ∀ᶠ n in atTop, |t n| ≤ 3 / 2 ∧ (n : ℝ) ^ c₀ ≤ w n ∧
-      |p n| ≤ μ.1 (pt2 0 1) - 4 * κ ∧ (Real.log n) ^ (-4 : ℝ) ≤ lam n ∧
+      |p n| ≤ μ.val (pt2 0 1) - 4 * κ ∧ (Real.log n) ^ (-4 : ℝ) ≤ lam n ∧
       lam n ≤ endpointLam ∧ |(i n : ℝ)| ≤ w n / 8 ∧ |(j n : ℝ)| ≤ w n / 8 ∧
       i n < j n ∧ |(y₀ n : ℝ) - n * t n| ≤ w n / 8 ∧
       (∀ u : ℝ, |u| ≤ w n / (2 * n) →
@@ -325,7 +325,7 @@ private theorem pow_pin_gain_of_contactBound_of_predictableCopy_of_inputs_core
     lam n * |(y : ℝ) - y₀ n|
   let cost := fun k b ω => (powPinCost μ n (t n) (p n) (lam n) k b ω).toReal
   let D := fun ω => cost (i n) (y₀ n) ω - cost (j n) (y₀ n) ω
-  let M := μ.1 (pt2 0 1)
+  let M := μ.val (pt2 0 1)
   have h₂ : 2 ≤ n := hn₀.trans hn₀'
   have hnpos : 0 < (n : ℝ) := by exact_mod_cast (show 0 < n by omega)
   have hn₂r : (2 : ℝ) ≤ n := by exact_mod_cast h₂
@@ -457,7 +457,7 @@ theorem pow_pin_gain_of_contactBound_of_predictableCopy_of_inputs
         ∀ (t w p lam : ℕ → ℝ) (i j a : ℕ → ℤ),
         Tendsto (fun n => w n / n) atTop (𝓝 0) →
         (∀ᶠ n in atTop, |t n| ≤ 3 / 2 ∧ (n : ℝ) ^ c₀ ≤ w n ∧
-          |p n| ≤ μ.1 (pt2 0 1) - 4 * κ ∧
+          |p n| ≤ μ.val (pt2 0 1) - 4 * κ ∧
           (Real.log n) ^ (-4 : ℝ) ≤ lam n ∧ lam n ≤ lam₀ ∧
           |(i n : ℝ)| ≤ w n / 8 ∧ |(j n : ℝ)| ≤ w n / 8 ∧
           i n < j n ∧ |(a n : ℝ) - n * t n| ≤ w n / 8 ∧
@@ -543,7 +543,7 @@ theorem pow_pin_gain_of_contactBound_of_predictableCopy_of_inputs
       Tendsto (fun n => w n / n) atTop (𝓝 0) →
       Tendsto (fun n => H n / w n) atTop (𝓝 0) →
       (∀ᶠ n in atTop, |t n| ≤ 3 / 2 ∧ (n : ℝ) ^ c₀ ≤ w n ∧
-        |deriv (slopeCost μ) (t n)| ≤ μ.1 (pt2 0 1) - 4 * κ ∧
+        |deriv (slopeCost μ) (t n)| ≤ μ.val (pt2 0 1) - 4 * κ ∧
         |(i n : ℝ)| ≤ w n / 8 ∧ |(j n : ℝ)| ≤ w n / 8 ∧
         w n / 100 ≤ (j n : ℝ) - i n ∧ |(y₀ n : ℝ) - n * t n| ≤ w n / 8 ∧
         (Real.log n) ^ (-4 : ℝ) ≤ lam n ∧ lam n ≤ eta ∧

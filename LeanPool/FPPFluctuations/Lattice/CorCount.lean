@@ -119,7 +119,7 @@ private abbrev AeCorExistsActivationWithBadChainTailInput : Prop :=
       (_hgap : ∃ c : ℝ, 0 < c ∧ ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P
         F →
         ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ a b : ℝ,
-          ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.1 (pt2 a b)) (P : Measure (Config 1))
+          ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.val (pt2 a b)) (P : Measure (Config 1))
             [IsProbabilityMeasure P]
     (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
     (κ : ℝ) (_hκ : 0 < κ),
@@ -134,7 +134,7 @@ private abbrev AeCorExistsActivationWithBadChainTailInput : Prop :=
           ∀ (b L h : ℝ) (R : ℕ), 0 < b → b ≤ 1 → 2 ≤ L → C * (L / b) ^ D ≤ h →
             let ℓ := ⌈L * h⌉₊
             C * ℓ ≤ (R : ℝ) →
-            (∀ z : {z : Vertex 1 // z ≠ 0}, corRadius k z.1 = ℓ →
+            (∀ z : {z : Vertex 1 // z ≠ 0}, corRadius k z.val = ℓ →
               ∃ a ∈ Ioo 0 aMax,
                 corRate P μ k z a = ((b * h / ℓ : ℝ) : EReal) ∧
                 ∀ s t : ℝ, 0 ≤ s → s ≤ t → t ≤ a →
@@ -171,7 +171,7 @@ private abbrev CorContactMassLeRecurrenceOfRateWitnessOfInputsConclusion
           let R : ℕ := 2 ^ j
           let ℓ := ⌈L * h⌉₊
           C * ℓ ≤ (R : ℝ) →
-          (∀ z : {z : Vertex 1 // z ≠ 0}, corRadius k z.1 = ℓ →
+          (∀ z : {z : Vertex 1 // z ≠ 0}, corRadius k z.val = ℓ →
             ∃ a ∈ Ioo 0 aMax,
               corRate P μ k z a = ((b * h / ℓ : ℝ) : EReal) ∧
               ∀ s t : ℝ, 0 ≤ s → s ≤ t → t ≤ a →
@@ -190,15 +190,15 @@ private theorem corContactMass_le_recurrence_of_rate_witness_of_inputs_core_part
     let a : ℝ := l / (2 : ℝ)
     ∀ (εa : ℝ) (εe : ℝ),
     let ε : ℝ := min (min εa εe) (min (a / (4 : ℝ)) (κ / (4 : ℝ)))
-    ∀ (Bc : ℝ) (cc : ℝ) (C₀ : ℝ) (K₀ : ℕ) (r₀ : ℕ) (hBc : (0 : ℝ) < Bc) (_hcc : (0 : ℝ) < cc)
-      (aux2 : (1 : ℕ) ≤ r₀)
-      (hcoarse : ∀ (k N : ℤ), |k| ≤ (1 : ℤ) → (2 : ℤ) ≤ N → ∀ (p : Vertex (1 : ℕ)), corInStrip k
+    ∀ (Bc : ℝ) (cc : ℝ) (C₀ : ℝ) (K₀ : ℕ) (r₀ : ℕ) (_hBc : (0 : ℝ) < Bc) (_hcc : (0 : ℝ) < cc)
+      (_aux2 : (1 : ℕ) ≤ r₀)
+      (_hcoarse : ∀ (k N : ℤ), |k| ≤ (1 : ℤ) → (2 : ℤ) ≤ N → ∀ (p : Vertex (1 : ℕ)), corInStrip k
           (0 : ℤ) N p → ∀ (r : ℕ), r₀ ≤ r → MeasurableSet {ω : Config (1 : ℕ) | corCoarse μ k N ε
           C₀ K₀ ω p r} ∧ (P : Set (Config (1 : ℕ)) → ℝ≥0∞) {ω : Config (1 : ℕ) | ¬corCoarse μ k N
           ε C₀ K₀ ω p r} ≤ ENNReal.ofReal (Bc * Real.exp (-(cc * (↑r : ℝ))))) (K : ℕ) (K' : ℕ)
-      (U : ℝ) (aMax : ℝ) (Ca : ℝ) (Da : ℝ) (M : ℝ) (Cb : ℝ) (cb : ℝ) (Db : ℝ) (hCa : (2 : ℝ) ≤ Ca)
-      (hDa : (1 : ℝ) ≤ Da) (hCb : (2 : ℝ) ≤ Cb) (_hcb : (0 : ℝ) < cb) (hDb : (1 : ℝ) ≤ Db)
-      (hactivation : ∀ (k N : ℤ), |k| ≤ (1 : ℤ) → (2 : ℤ) ≤ N → ∀ (S T : Finset ℤ) (G H f : ℤ →
+      (U : ℝ) (aMax : ℝ) (Ca : ℝ) (Da : ℝ) (M : ℝ) (Cb : ℝ) (cb : ℝ) (Db : ℝ) (_hCa : (2 : ℝ) ≤ Ca)
+      (_hDa : (1 : ℝ) ≤ Da) (_hCb : (2 : ℝ) ≤ Cb) (_hcb : (0 : ℝ) < cb) (_hDb : (1 : ℝ) ≤ Db)
+      (_hactivation : ∀ (k N : ℤ), |k| ≤ (1 : ℤ) → (2 : ℤ) ≤ N → ∀ (S T : Finset ℤ) (G H f : ℤ →
           ℝ), corOrderedOffers S T G H (corVertical μ k - κ) → (∀ (x y : ℤ), |f x - f y| ≤
           (corVertical μ k - κ) * |(↑x : ℝ) - (↑y : ℝ)|) → ∀ (b L h : ℝ) (R : ℕ), (0 : ℝ) < b → b
           ≤ (1 : ℝ) → (2 : ℝ) ≤ L → Ca * (L / b) ^ Da ≤ h →
@@ -214,7 +214,7 @@ private theorem corContactMass_le_recurrence_of_rate_witness_of_inputs_core_part
           (P : Set (Config (1 : ℕ)) → ℝ≥0∞) {ξ : Config (1 : ℕ) | corActivated k N S T G H f h c
           saving (Ca * (↑ℓ : ℝ)) (Ca * h) (Ca * (↑R : ℝ)) p ω (corRefill (corFillEdges k N x (K *
           ℓ)) ω ξ)})
-      (hchain : ∀ (k N : ℤ), |k| ≤ (1 : ℤ) → ∀ (L h : ℝ), (2 : ℝ) ≤ L → Cb * L ^ Db ≤ h →
+      (_hchain : ∀ (k N : ℤ), |k| ≤ (1 : ℤ) → ∀ (L h : ℝ), (2 : ℝ) ≤ L → Cb * L ^ Db ≤ h →
           have ℓ := ⌈L * h⌉₊;
           (10 : ℤ) * (↑ℓ : ℤ) ≤ N → ∀ (p : Vertex (1 : ℕ)) (R : ℕ), (100 : ℕ) * ℓ ≤ R →
           have A := {ω : Config (1 : ℕ) | corBadChain P μ k N p R (K * ℓ) (K' * ℓ) h (U * h) ω};
@@ -222,7 +222,7 @@ private theorem corContactMass_le_recurrence_of_rate_witness_of_inputs_core_part
           (2 : ℕ)) * R)), ω e = ξ e) → (ω ∈ A ↔ ξ ∈ A)) ∧ (P : Set (Config (1 : ℕ)) → ℝ≥0∞) A ≤
           ENNReal.ofReal (Cb * Real.exp (-(cb * (↑R : ℝ) / L ^ Db)))),
     let Ke : ℕ := max K₀ (K' + (2 : ℕ))
-    ∀ (Ce : ℝ) (re : ℕ) (hCe : (1 : ℝ) ≤ Ce) (aux3 : (1 : ℕ) ≤ re)
+    ∀ (Ce : ℝ) (re : ℕ) (_hCe : (1 : ℝ) ≤ Ce) (_aux3 : (1 : ℕ) ≤ re)
       (_herase : ∀ (k N : ℤ), |k| ≤ (1 : ℤ) → (2 : ℤ) ≤ N → ∀ (S T : Finset ℤ) (G H f : ℤ → ℝ),
           corOrderedOffers S T G H (corVertical μ k - κ) → (∀ (x y : ℤ), |f x - f y| ≤
           (corVertical μ k - κ) * |(↑x : ℝ) - (↑y : ℝ)|) → ∀ (j : ℕ) (h : ℝ),
@@ -234,7 +234,7 @@ private theorem corContactMass_le_recurrence_of_rate_witness_of_inputs_core_part
           (c : ℝ), ∑' (p : Vertex (1 : ℕ)), (P : Set (Config (1 : ℕ)) → ℝ≥0∞) {ω : Config (1 : ℕ)
           | corContact k N S T G H f h c ω p ∧ corRegularAbove μ k N ε C₀ K₀ ω p ((2 : ℕ) * r) ∧ ω
           ∈ A p} ≤ ENNReal.ofReal Ce * δ * ((↑r : ℝ≥0∞) ^ (3 : ℕ) + corContactMass P k N S T G H f
-          (Ce * (↑r : ℝ)))) (Cg : ℝ) (hCg : (0 : ℝ) < Cg)
+          (Ce * (↑r : ℝ)))) (Cg : ℝ) (_hCg : (0 : ℝ) < Cg)
       (_hgood : ∀ (k N : ℤ), |k| ≤ (1 : ℤ) → (2 : ℤ) ≤ N → ∀ (S T : Finset ℤ) (G H f : ℤ → ℝ),
           corOrderedOffers S T G H (corVertical μ k - κ) → (∀ (x y : ℤ), |f x - f y| ≤
           (corVertical μ k - κ) * |(↑x : ℝ) - (↑y : ℝ)|) → ∀ (h s : ℝ) (ℓ R : ℕ), (1 : ℝ) ≤ h → h
@@ -246,7 +246,7 @@ private theorem corContactMass_le_recurrence_of_rate_witness_of_inputs_core_part
           N S T G H f h c saving (Ca * (↑ℓ : ℝ)) (Ca * h) (Ca * (↑R : ℝ)) p ω (corRefill
           (corFillEdges k N x (K * ℓ)) ω ξ)}) → ∫⁻ (c : ℝ), ∑' (p : Vertex (1 : ℕ)), (P : Set
           (Config (1 : ℕ)) → ℝ≥0∞) {ω : Config (1 : ℕ) | (c, ω) ∈ V p} ≤ ENNReal.ofReal (Cg * (↑R
-          : ℝ) ^ (6 : ℕ) * Real.exp s)) (Ct : ℝ) (hCt : (0 : ℝ) < Ct)
+          : ℝ) ^ (6 : ℕ) * Real.exp s)) (Ct : ℝ) (_hCt : (0 : ℝ) < Ct)
       (_hterm : ∀ (k N : ℤ), |k| ≤ (1 : ℤ) → (2 : ℤ) ≤ N → ∀ (S T : Finset ℤ) (G H f : ℤ → ℝ),
           corOrderedOffers S T G H (corVertical μ k - κ) → (∀ (x y : ℤ), |f x - f y| ≤
           (corVertical μ k - κ) * |(↑x : ℝ) - (↑y : ℝ)|) → ∀ (h : ℝ) (R : ℕ), (1 : ℝ) ≤ h → h ≤
@@ -258,10 +258,10 @@ private theorem corContactMass_le_recurrence_of_rate_witness_of_inputs_core_part
     let D : ℝ := max Da Db
     let c₀ : ℝ := min cc cb
     ∀
-      (hC : (100 : ℝ) ≤ (100 : ℝ) + Ca + Cb + Ce + Cg + Ct + Ce * Bc + Ce * Cb + (↑r₀ : ℝ) + (↑re
+      (_hC : (100 : ℝ) ≤ (100 : ℝ) + Ca + Cb + Ce + Cg + Ct + Ce * Bc + Ce * Cb + (↑r₀ : ℝ) + (↑re
           : ℝ))
-      (hCaC : Ca ≤ (100 : ℝ) + Ca + Cb + Ce + Cg + Ct + Ce * Bc + Ce * Cb + (↑r₀ : ℝ) + (↑re : ℝ))
-      (hCbC : Cb ≤ (100 : ℝ) + Ca + Cb + Ce + Cg + Ct + Ce * Bc + Ce * Cb + (↑r₀ : ℝ) + (↑re : ℝ))
+      (_hCaC : Ca ≤ (100 : ℝ) + Ca + Cb + Ce + Cg + Ct + Ce * Bc + Ce * Cb + (↑r₀ : ℝ) + (↑re : ℝ))
+      (_hCbC : Cb ≤ (100 : ℝ) + Ca + Cb + Ce + Cg + Ct + Ce * Bc + Ce * Cb + (↑r₀ : ℝ) + (↑re : ℝ))
       (_hCeC : Ce ≤ (100 : ℝ) + Ca + Cb + Ce + Cg + Ct + Ce * Bc + Ce * Cb + (↑r₀ : ℝ) + (↑re :
           ℝ))
       (_hCc : Ce * Bc ≤ (100 : ℝ) + Ca + Cb + Ce + Cg + Ct + Ce * Bc + Ce * Cb + (↑r₀ : ℝ) + (↑re
@@ -270,27 +270,27 @@ private theorem corContactMass_le_recurrence_of_rate_witness_of_inputs_core_part
           : ℝ))
       (_hCgt : Cg + Ct ≤ (100 : ℝ) + Ca + Cb + Ce + Cg + Ct + Ce * Bc + Ce * Cb + (↑r₀ : ℝ) + (↑re
           : ℝ))
-      (hr₀ : (↑r₀ : ℝ) ≤ (100 : ℝ) + Ca + Cb + Ce + Cg + Ct + Ce * Bc + Ce * Cb + (↑r₀ : ℝ) + (↑re
+      (_hr₀ : (↑r₀ : ℝ) ≤ (100 : ℝ) + Ca + Cb + Ce + Cg + Ct + Ce * Bc + Ce * Cb + (↑r₀ : ℝ) + (↑re
           : ℝ))
-      (hre : (↑re : ℝ) ≤ (100 : ℝ) + Ca + Cb + Ce + Cg + Ct + Ce * Bc + Ce * Cb + (↑r₀ : ℝ) + (↑re
-          : ℝ)) (k : ℤ) (N : ℤ) (hk : |k| ≤ (1 : ℤ)) (hN : (2 : ℤ) ≤ N) (S : Finset ℤ)
+      (_hre : (↑re : ℝ) ≤ (100 : ℝ) + Ca + Cb + Ce + Cg + Ct + Ce * Bc + Ce * Cb + (↑r₀ : ℝ) + (↑re
+          : ℝ)) (k : ℤ) (N : ℤ) (_hk : |k| ≤ (1 : ℤ)) (_hN : (2 : ℤ) ≤ N) (S : Finset ℤ)
       (T : Finset ℤ) (G : ℤ → ℝ) (H : ℤ → ℝ) (f : ℤ → ℝ)
-      (hST : corOrderedOffers S T G H (corVertical μ k - κ))
-      (hf : ∀ (x y : ℤ), |f x - f y| ≤ (corVertical μ k - κ) * |(↑x : ℝ) - (↑y : ℝ)|) (b : ℝ)
-      (L : ℝ) (h : ℝ) (j : ℕ) (hb : (0 : ℝ) < b) (hb₁ : b ≤ (1 : ℝ)) (hL : (2 : ℝ) ≤ L)
-      (hh : C * (L / b) ^ D ≤ h) (hR : C * (↑⌈L * h⌉₊ : ℝ) ≤ (↑((2 : ℕ) ^ j) : ℝ))
-      (hw : ∀ (z : { z : Vertex (1 : ℕ) // z ≠ (0 : Vertex (1 : ℕ)) }), corRadius k (↑z : Vertex
+      (_hST : corOrderedOffers S T G H (corVertical μ k - κ))
+      (_hf : ∀ (x y : ℤ), |f x - f y| ≤ (corVertical μ k - κ) * |(↑x : ℝ) - (↑y : ℝ)|) (b : ℝ)
+      (L : ℝ) (h : ℝ) (j : ℕ) (_hb : (0 : ℝ) < b) (_hb₁ : b ≤ (1 : ℝ)) (_hL : (2 : ℝ) ≤ L)
+      (_hh : C * (L / b) ^ D ≤ h) (_hR : C * (↑⌈L * h⌉₊ : ℝ) ≤ (↑((2 : ℕ) ^ j) : ℝ))
+      (_hw : ∀ (z : { z : Vertex (1 : ℕ) // z ≠ (0 : Vertex (1 : ℕ)) }), corRadius k (↑z : Vertex
           (1 : ℕ)) = ⌈L * h⌉₊ → ∃ a ∈ Ioo (0 : ℝ) aMax, corRate P μ k z a = (↑(b * h / (↑⌈L * h⌉₊
           : ℝ)) : EReal) ∧ ∀ (s t : ℝ), (0 : ℝ) ≤ s → s ≤ t → t ≤ a → corRate P μ k z t ≤ corRate
           P μ k z s + (↑(b / ((100 : ℝ) * M) * (t - s)) : EReal)),
     let R : ℕ := (2 : ℕ) ^ j
     let ℓ : ℕ := ⌈L * h⌉₊
-    let s : ℝ := (6 / 5 : ℝ) * b * h
-    ∀ (hL₁ : (1 : ℝ) ≤ L) (hLb : L ≤ L / b) (hbase : (1 : ℝ) ≤ L / b)
-      (hpow : (1 : ℝ) ≤ (L / b) ^ D) (hh₁ : (1 : ℝ) ≤ h) (hhℓ : h ≤ (↑ℓ : ℝ))
-      (hℓ₁ : (1 : ℝ) ≤ (↑ℓ : ℝ)) (hℓR : ℓ ≤ R) (hhR : h ≤ (↑R : ℝ)) (_hR₁ : (1 : ℝ) ≤ (↑R : ℝ))
-      (hR₀ : r₀ ≤ R) (_heR : re ≤ R) (h100 : (100 : ℕ) * ℓ ≤ R) (hha : Ca * (L / b) ^ Da ≤ h)
-      (hhb : Cb * L ^ Db ≤ h)
+    let _s : ℝ := (6 / 5 : ℝ) * b * h
+    ∀ (_hL₁ : (1 : ℝ) ≤ L) (_hLb : L ≤ L / b) (_hbase : (1 : ℝ) ≤ L / b)
+      (_hpow : (1 : ℝ) ≤ (L / b) ^ D) (_hh₁ : (1 : ℝ) ≤ h) (_hhℓ : h ≤ (↑ℓ : ℝ))
+      (_hℓ₁ : (1 : ℝ) ≤ (↑ℓ : ℝ)) (_hℓR : ℓ ≤ R) (_hhR : h ≤ (↑R : ℝ)) (_hR₁ : (1 : ℝ) ≤ (↑R : ℝ))
+      (_hR₀ : r₀ ≤ R) (_heR : re ≤ R) (_h100 : (100 : ℕ) * ℓ ≤ R) (_hha : Ca * (L / b) ^ Da ≤ h)
+      (_hhb : Cb * L ^ Db ≤ h)
       (_hA : ∀ᵐ (ω : Config (1 : ℕ)) ∂P, ∀ (c : ℝ) (p : Vertex (1 : ℕ)), corContact k N S T G H f
           h c ω p → corRegularAbove μ k N ε C₀ K₀ ω p R → (4 : ℤ) * (↑R : ℤ) ≤ N - corColumn k p →
           ¬corBadChain P μ k N p R (K * ⌈L * h⌉₊) (K' * ⌈L * h⌉₊) h (U * h) ω → ∃ x ∈ corBox k p
@@ -305,11 +305,11 @@ private theorem corContactMass_le_recurrence_of_rate_witness_of_inputs_core_part
         : Config (1 : ℕ) | corInStrip k (0 : ℤ) N p ∧ ¬corCoarse μ k N ε C₀ K₀ ω p ((2 : ℕ) ^ (j +
         i))}
     ∀
-      (hBad : ∀ (p : Vertex (1 : ℕ)), MeasurableSet (Bad p) ∧ (∀ (ω ξ : Config (1 : ℕ)), (∀ e ∈
+      (_hBad : ∀ (p : Vertex (1 : ℕ)), MeasurableSet (Bad p) ∧ (∀ (ω ξ : Config (1 : ℕ)), (∀ e ∈
           corInternalEdges (corBox k p (Ke * R)), ω e = ξ e) → (ω ∈ Bad p ↔ ξ ∈ Bad p)) ∧ (P : Set
           (Config (1 : ℕ)) → ℝ≥0∞) (Bad p) ≤ ENNReal.ofReal (Cb * Real.exp (-(cb * (↑R : ℝ) / L ^
           Db))))
-      (hFail : ∀ (i : ℕ) (p : Vertex (1 : ℕ)), MeasurableSet (Fail i p) ∧ (∀ (ω ξ : Config (1 :
+      (_hFail : ∀ (i : ℕ) (p : Vertex (1 : ℕ)), MeasurableSet (Fail i p) ∧ (∀ (ω ξ : Config (1 :
           ℕ)), (∀ e ∈ corInternalEdges (corBox k p (Ke * (2 : ℕ) ^ (j + i))), ω e = ξ e) → (ω ∈
           Fail i p ↔ ξ ∈ Fail i p)) ∧ (P : Set (Config (1 : ℕ)) → ℝ≥0∞) (Fail i p) ≤
           ENNReal.ofReal (Bc * Real.exp (-(cc * (↑((2 : ℕ) ^ (j + i)) : ℝ))))),
@@ -394,7 +394,7 @@ private theorem corContactMass_le_recurrence_of_rate_witness_of_inputs_core
     (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
     (hgap : ∃ c : ℝ, 0 < c ∧ ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
       ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ a b : ℝ,
-        ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.1 (pt2 a b)) (P : Measure (Config 1))
+        ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.val (pt2 a b)) (P : Measure (Config 1))
     [IsProbabilityMeasure P] (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) :
     CorContactMassLeRecurrenceOfRateWitnessOfInputsConclusion P μ κ := by
@@ -403,7 +403,7 @@ private theorem corContactMass_le_recurrence_of_rate_witness_of_inputs_core
   obtain ⟨l, _, hl, _, hnorm⟩ := CurvatureVariance.Infra.FPP.PtNorm.exists_bounds μ
   let a := l / 2
   have ha : 0 < a := by dsimp [a]; positivity
-  have hμa (k : ℤ) (hk : |k| ≤ 1) (z : Vertex 1) : a * corRadius k z ≤ μ.1 (point z) := by
+  have hμa (k : ℤ) (hk : |k| ≤ 1) (z : Vertex 1) : a * corRadius k z ≤ μ.val (point z) := by
     have H := mul_le_mul_of_nonneg_left (corErase_radius_le_norm hk z) ha.le
     refine H.trans ?_
     dsimp only [a]
@@ -566,7 +566,7 @@ theorem corContactMass_le_recurrence_of_rate_witness_of_inputs
       (_hgap : ∃ c : ℝ, 0 < c ∧ ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P
         F →
         ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ a b : ℝ,
-          ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.1 (pt2 a b)) (P : Measure (Config 1))
+          ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.val (pt2 a b)) (P : Measure (Config 1))
             [IsProbabilityMeasure P]
     (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
     (κ : ℝ) (_hκ : 0 < κ),
@@ -581,7 +581,7 @@ theorem corContactMass_le_recurrence_of_rate_witness_of_inputs
           ∀ (b L h : ℝ) (R : ℕ), 0 < b → b ≤ 1 → 2 ≤ L → C * (L / b) ^ D ≤ h →
             let ℓ := ⌈L * h⌉₊
             C * ℓ ≤ (R : ℝ) →
-            (∀ z : {z : Vertex 1 // z ≠ 0}, corRadius k z.1 = ℓ →
+            (∀ z : {z : Vertex 1 // z ≠ 0}, corRadius k z.val = ℓ →
               ∃ a ∈ Ioo 0 aMax,
                 corRate P μ k z a = ((b * h / ℓ : ℝ) : EReal) ∧
                 ∀ s t : ℝ, 0 ≤ s → s ≤ t → t ≤ a →
@@ -610,7 +610,7 @@ theorem corContactMass_le_recurrence_of_rate_witness_of_inputs
     (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
     (hgap : ∃ c : ℝ, 0 < c ∧ ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
       ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ a b : ℝ,
-        ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.1 (pt2 a b)) (P : Measure (Config 1))
+        ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.val (pt2 a b)) (P : Measure (Config 1))
           [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) :
@@ -623,7 +623,7 @@ theorem corContactMass_le_recurrence_of_rate_witness_of_inputs
           let R : ℕ := 2 ^ j
           let ℓ := ⌈L * h⌉₊
           C * ℓ ≤ (R : ℝ) →
-          (∀ z : {z : Vertex 1 // z ≠ 0}, corRadius k z.1 = ℓ →
+          (∀ z : {z : Vertex 1 // z ≠ 0}, corRadius k z.val = ℓ →
             ∃ a ∈ Ioo 0 aMax,
               corRate P μ k z a = ((b * h / ℓ : ℝ) : EReal) ∧
               ∀ s t : ℝ, 0 ≤ s → s ≤ t → t ≤ a →

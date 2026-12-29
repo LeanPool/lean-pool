@@ -591,7 +591,7 @@ private theorem visitNet_disjoint_strips {a b c d : ℤ} (h : b < c) :
     Disjoint (stripEdgeSet a b) (stripEdgeSet c d) := by
   refine Set.disjoint_left.mpr fun {e} hab hcd => ?_
   obtain ⟨x, hx⟩ : ∃ x, x ∈ (e : Sym2 (Vertex 1)) :=
-    Sym2.inductionOn (motive := fun z => ∃ x, x ∈ z) e.1 fun x y => ⟨x, Sym2.mem_mk_left x y⟩
+    Sym2.inductionOn (motive := fun z => ∃ x, x ∈ z) e.val fun x y => ⟨x, Sym2.mem_mk_left x y⟩
   exact (not_le_of_gt h) ((hcd.1 x hx).1.trans (hab.1 x hx).2)
 
 private theorem visitNet_exp_tail {c C θ ζ : ℝ} (hc : 0 < c) (hθ : 0 < θ) (hζ : 0 < ζ) :

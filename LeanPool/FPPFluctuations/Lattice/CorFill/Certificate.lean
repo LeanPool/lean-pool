@@ -37,7 +37,7 @@ def corFineUpper (μ : PtNorm 1) (k N : ℤ) (x : Vertex 1) (r : ℕ) (u : ℝ)
     (ω : Config 1) : Prop :=
   ∀ y ∈ corBox k x r, ∀ z ∈ corBox k x r,
     corInStrip k 0 N y → corInStrip k 0 N z →
-      ω ∈ corCheapPath (corFillEdges k N x r) y z (μ.1 (point (z - y)) + u)
+      ω ∈ corCheapPath (corFillEdges k N x r) y z (μ.val (point (z - y)) + u)
 
 /-- Lower passage-time test in the enlarged box with the deleted edges omitted. -/
 def corFineLower (μ : PtNorm 1) (k N : ℤ) (x : Vertex 1) (r s : ℕ) (h : ℝ)

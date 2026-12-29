@@ -165,13 +165,13 @@ private abbrev PowTransferOfRegularContactOfPredictableCopyOfInputsConclusion
 open scoped Classical in
 private theorem pow_transfer_of_regularContact_of_predictableCopy_of_inputs_core_part1
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hexp : ∃ (b : ℝ), (0 : ℝ) < b ∧ Integrable (fun (x : ℝ≥0) ↦ Real.exp (b * (↑x : ℝ))) F)
-    (hatom : (F : Set ℝ≥0 → ℝ≥0∞) {minWeight F} < (1 / 2 : ℝ≥0∞)) (P : Measure (Config (1 : ℕ)))
-    [IsProbabilityMeasure P] (hP : IsIIDWeights P F) (μ : PtNorm (1 : ℕ)) (κ a : ℝ)
+    (_hexp : ∃ (b : ℝ), (0 : ℝ) < b ∧ Integrable (fun (x : ℝ≥0) ↦ Real.exp (b * (↑x : ℝ))) F)
+    (_hatom : (F : Set ℝ≥0 → ℝ≥0∞) {minWeight F} < (1 / 2 : ℝ≥0∞)) (P : Measure (Config (1 : ℕ)))
+    [IsProbabilityMeasure P] (_hP : IsIIDWeights P F) (μ : PtNorm (1 : ℕ)) (κ a : ℝ)
     (hcopy : PowTransferOfRegularContactOfPredictableCopyOfInputsHcopy P) (K : ℕ) (A : ℝ)
     (hgeo : ∀ᵐ (ω : Config (1 : ℕ)) ∂P, ∀ (a b : ℤ), a + (2 : ℤ) ≤ b → ∀ (u v : Vertex (1 : ℕ)),
         InStrip a b u → InStrip a b v → ∃ (p : (latticeGraph (1 : ℕ)).Walk u v), IsStripWalk a b p
-        ∧ p.IsPath ∧ (↑(walkCost ω p) : ℝ≥0∞) = stripTime a b ω u v) (mmin n m : ℕ)
+        ∧ p.IsPath ∧ (↑(walkCost ω p) : ℝ≥0∞) = stripTime a b ω u v) (_mmin n m : ℕ)
     (hn : (2 : ℕ) ≤ n) (hm : (8 : ℕ) ≤ m) (I J : Finset ℤ) (g₁ g₂ f : ℤ → ℝ)
     (hord : PowOrderedOffers μ κ I J g₁ g₂ f) (G : Set (Config (1 : ℕ)))
     (hfwd : ∀ ω ∈ G, ∀ k ∈ I ∪ J, ∀ (y : ℤ) (q : (latticeGraph (1 : ℕ)).Walk (vtx (0 : ℤ) k) (vtx

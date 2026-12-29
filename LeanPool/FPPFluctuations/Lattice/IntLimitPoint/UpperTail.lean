@@ -54,14 +54,14 @@ private theorem intPoint_scale_tendsto (μ : PtNorm 1) {n : ℕ → ℕ} {t : �
       hK₀))
 
 private theorem intPoint_slope_bound (μ : PtNorm 1) {t : ℝ} (ht : |t| ≤ 1) :
-    |slopeCost μ t| ≤ μ.1 (pt2 1 0) + μ.1 (pt2 0 1) := by
-  have ht₀ : 0 ≤ slopeCost μ t := apply_nonneg μ.1 (pt2 1 t)
+    |slopeCost μ t| ≤ μ.val (pt2 1 0) + μ.val (pt2 0 1) := by
+  have ht₀ : 0 ≤ slopeCost μ t := apply_nonneg μ.val (pt2 1 t)
   rw [abs_of_nonneg ht₀]
   have hs := (le_abs_self (slopeCost μ t - slopeCost μ 0)).trans (abs_slopeCost_sub_le μ t 0)
   rw [sub_zero] at hs
-  have hm := mul_le_mul_of_nonneg_left ht (apply_nonneg μ.1 (pt2 0 1))
+  have hm := mul_le_mul_of_nonneg_left ht (apply_nonneg μ.val (pt2 0 1))
   rw [mul_one] at hm
-  change slopeCost μ t - μ.1 (pt2 1 0) ≤ _ at hs
+  change slopeCost μ t - μ.val (pt2 1 0) ≤ _ at hs
   linarith only [hs, hm]
 
 private theorem intPoint_strip_le_of_free_le {p : ℝ≥0} {S : ℝ≥0∞} {q e z : ℝ}
@@ -104,7 +104,7 @@ private abbrev StrictConvexInput
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
       (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-      StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}
+      StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}
 
 /-- The statement assumed as `h_int_pair_tail` in `int_limit_point_upper_tail_of_inputs`. -/
 private abbrev IntPairTailInput
@@ -150,16 +150,16 @@ private abbrev IntStripCompareOnWindowInput
 /-- The conclusion of `int_limit_point_upper_tail_of_inputs`. -/
 private abbrev IntLimitPointUpperTailOfInputsConclusion
     (L : {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace) : Prop :=
-    ∃ C : ℝ, 0 < C ∧ ∀ h : {h : ℚ // 0 < h}, ∀ d : ℝ, |d| ≤ (h.1 : ℝ) →
+    ∃ C : ℝ, 0 < C ∧ ∀ h : {h : ℚ // 0 < h}, ∀ d : ℝ, |d| ≤ (h.val : ℝ) →
       ∀ u : ℝ, 1 ≤ u →
         1 - ENNReal.ofReal (Real.exp (-u)) ≤
           (L h : Measure intEpiSpace)
-            {E | intEpiReach E 0 d ((h.1 : ℝ) +
-              C * u ^ 2 * (intTimeFactor (h.1 : ℝ) + Real.sqrt |d|))}
+            {E | intEpiReach E 0 d ((h.val : ℝ) +
+              C * u ^ 2 * (intTimeFactor (h.val : ℝ) + Real.sqrt |d|))}
 
 private theorem int_limit_point_upper_tail_of_inputs_core_part1 (μ : PtNorm (1 : ℕ)) (n : ℕ → ℕ)
     (t : ℕ → ℝ) (ht : ∀ (j : ℕ), |t j| ≤ (1 : ℝ))
-    (hq : ∀ (j : ℕ), (0 : ℝ) < scaleR μ (↑(n j) : ℝ) (t j)) (h : { h : ℚ // (0 : ℚ) < h }) (d : ℝ)
+    (_hq : ∀ (j : ℕ), (0 : ℝ) < scaleR μ (↑(n j) : ℝ) (t j)) (h : { h : ℚ // (0 : ℚ) < h }) (d : ℝ)
       :
     let H : ℝ := (↑(↑h : ℚ) : ℝ)
     ∀ (_hH : (0 : ℝ) < H),
@@ -215,19 +215,19 @@ private theorem int_limit_point_upper_tail_of_inputs_core
     (L : {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
     (Ldisc : ℕ → {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
     (hmap : ∀ j h, (Ldisc j h : Measure intEpiSpace) =
-      P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.1 (n j))))
+      P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.val (n j))))
     (hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop (𝓝 (L h))) :
     IntLimitPointUpperTailOfInputsConclusion L := by
   unfold IntLimitPointUpperTailOfInputsConclusion
   obtain ⟨A, hA, hpair⟩ := h_int_pair_tail F hexp hatom P hP μ hμ K hK
   refine ⟨2 * A + 2, by positivity, ?_⟩
   intro h d hd u hu
-  let H : ℝ := h.1
+  let H : ℝ := h.val
   have hH : 0 < H := by
-    change 0 < (h.1 : ℝ)
-    exact_mod_cast h.2
+    change 0 < (h.val : ℝ)
+    exact_mod_cast h.property
   -- The lattice chord starts at height zero. Its rounded terminal coordinate is Y.
-  let m k := intDuration h.1 (n k)
+  let m k := intDuration h.val (n k)
   let q k := scaleR μ (n k) (t k)
   let w k := q k ^ 2
   have hw (k : ℕ) : 0 < w k := sq_pos_of_pos (hq k)
@@ -309,7 +309,7 @@ private theorem int_limit_point_upper_tail_of_inputs_core
     have hl : Tendsto (fun k => Real.sqrt |Y k|) atTop (𝓝 (Real.sqrt |d|)) :=
       Real.continuous_sqrt.continuousAt.tendsto.comp hY.abs
     exact (hl.eventually_lt_const (lt_add_of_pos_right _ hT)).mono fun _ hk => hk.le
-  let D := 2 * μ.1 (pt2 1 0) + 3 * μ.1 (pt2 0 1)
+  let D := 2 * μ.val (pt2 1 0) + 3 * μ.val (pt2 0 1)
   have hDq : ∀ᶠ k in atTop, D ≤ T * q k := by
     filter_upwards [(hqInf.const_mul_atTop hT).eventually_ge_atTop D] with k hk
     exact hk
@@ -334,7 +334,7 @@ private theorem int_limit_point_upper_tail_of_inputs_core
     have hshape := intPoint_rounded_norm μ hn₀ (hq k) (hw k) hH hd (ht k)
       (scaleR_spec μ hn₀ (t k)).2 (m k) hm₀ hmerr
     change (m k : ℝ) * slopeCost μ ((i k : ℝ) / m k) ≤ ℓ + q k * H +
-      (μ.1 (pt2 1 0) + 2 * μ.1 (pt2 0 1) + |slopeCost μ (t k)|) at hshape
+      (μ.val (pt2 1 0) + 2 * μ.val (pt2 0 1) + |slopeCost μ (t k)|) at hshape
     have hshape' : (m k : ℝ) * slopeCost μ ((i k : ℝ) / m k) ≤ ℓ + q k * H + D := by
       dsimp only [D]
       linarith only [hshape, intPoint_slope_bound μ (ht k)]
@@ -395,7 +395,7 @@ theorem int_limit_point_upper_tail_of_inputs
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
       (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-      StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+      StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (h_int_pair_tail : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
       (_hatom : Adm F)
@@ -441,14 +441,14 @@ theorem int_limit_point_upper_tail_of_inputs
     (L : {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
     (Ldisc : ℕ → {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
     (hmap : ∀ j h, (Ldisc j h : Measure intEpiSpace) =
-      P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.1 (n j))))
+      P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.val (n j))))
     (hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop (𝓝 (L h))) :
-    ∃ C : ℝ, 0 < C ∧ ∀ h : {h : ℚ // 0 < h}, ∀ d : ℝ, |d| ≤ (h.1 : ℝ) →
+    ∃ C : ℝ, 0 < C ∧ ∀ h : {h : ℚ // 0 < h}, ∀ d : ℝ, |d| ≤ (h.val : ℝ) →
       ∀ u : ℝ, 1 ≤ u →
         1 - ENNReal.ofReal (Real.exp (-u)) ≤
           (L h : Measure intEpiSpace)
-            {E | intEpiReach E 0 d ((h.1 : ℝ) +
-              C * u ^ 2 * (intTimeFactor (h.1 : ℝ) + Real.sqrt |d|))} :=
+            {E | intEpiReach E 0 d ((h.val : ℝ) +
+              C * u ^ 2 * (intTimeFactor (h.val : ℝ) + Real.sqrt |d|))} :=
   int_limit_point_upper_tail_of_inputs_core h_strictConvex h_int_pair_tail
     h_int_strip_compare_on_window F hexp hatom P hP μ hμ n t hn ht hq K hK hcmp L Ldisc hmap hlim
 

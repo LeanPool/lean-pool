@@ -48,7 +48,7 @@ theorem exists_dense_seq_in {α : Type*} [PseudoMetricSpace α] [SeparableSpace 
   have : Nonempty S := hS.to_subtype
   have : SeparableSpace S := inferInstance
   obtain ⟨q, hq⟩ := exists_dense_seq S
-  refine ⟨fun n => q n, fun n => (q n).2, fun x hx => ?_⟩
+  refine ⟨fun n => q n, fun n => (q n).property, fun x hx => ?_⟩
   have hx' : (⟨x, hx⟩ : S) ∈ closure (range q) := hq ⟨x, hx⟩
   have hcont : Continuous (Subtype.val : S → α) := continuous_subtypeVal
   exact map_mem_closure hcont hx' (t := range fun n => (q n : α)) (by
@@ -160,7 +160,7 @@ theorem le_modulusSup {m : ℕ} {D : Pt m → Pt m → ℝ} {I I' : Set (Pt m)} 
     intro a a₁ c c₁
     by_cases hcond : dist (a : Pt m) a₁ ≤ r ∧ dist (c : Pt m) c₁ ≤ r
     · rw [ciSup_pos hcond]
-      exact hB a a.2 a₁ a₁.2 c c.2 c₁ c₁.2
+      exact hB a a.property a₁ a₁.property c c.property c₁ c₁.property
     · simp [hcond, hB0]
   have h3 : ∀ (a : I) (a₁ : I) (c : I'), (⨆ (c₁ : I') (_ : dist (a : Pt m) a₁ ≤ r ∧
       dist (c : Pt m) c₁ ≤ r), |D a c - D a₁ c₁ - dist (a : Pt m) c + dist (a₁ : Pt m) c₁|) ≤
@@ -209,7 +209,7 @@ theorem modulusSup_le {m : ℕ} {D : Pt m → Pt m → ℝ} {I I' : Set (Pt m)} 
   refine ciSup_le fun c => ciSup_le fun c₁ => ?_
   by_cases hcond : dist (a : Pt m) a₁ ≤ r ∧ dist (c : Pt m) c₁ ≤ r
   · rw [ciSup_pos hcond]
-    exact hB a a.2 a₁ a₁.2 c c.2 c₁ c₁.2
+    exact hB a a.property a₁ a₁.property c c.property c₁ c₁.property
   · simp [hcond, hB0]
 
 /-- A term of the supremum in equation `eq:profiles` is at most the supremum, when the family is
@@ -218,9 +218,10 @@ theorem le_iSup_pair {m : ℕ} {f : Pt m → Pt m → ℝ} {I I' : Set (Pt m)} {
     (hB : ∀ u ∈ I, ∀ v ∈ I', f u v ≤ B) {u v : Pt m} (hu : u ∈ I) (hv : v ∈ I') :
     f u v ≤ ⨆ (a : I) (c : I'), f a c := by
   have hne : Nonempty I' := ⟨⟨v, hv⟩⟩
-  have h1 : ∀ a : I, (⨆ c : I', f a c) ≤ B := fun a => ciSup_le fun c => hB a a.2 c c.2
+  have h1 : ∀ a : I, (⨆ c : I', f a c) ≤ B :=
+      fun a => ciSup_le fun c => hB a a.property c c.property
   refine le_trans ?_ (le_ciSup ⟨B, ?_⟩ (⟨u, hu⟩ : I))
-  · exact le_ciSup ⟨B, by rintro _ ⟨c, rfl⟩; exact hB u hu c c.2⟩ (⟨v, hv⟩ : I')
+  · exact le_ciSup ⟨B, by rintro _ ⟨c, rfl⟩; exact hB u hu c c.property⟩ (⟨v, hv⟩ : I')
   · rintro _ ⟨a, rfl⟩
     exact h1 a
 

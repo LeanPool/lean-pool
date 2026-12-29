@@ -141,7 +141,7 @@ private theorem profile_root_no_dyadic_exit_part1 (μ : PtNorm (1 : ℕ)) (t : �
     (hπ : IsProfileRootMinimizer μ t N ω π)
     (hbot : ⊥ < regFlat μ t (deriv (slopeCost μ) t) (0 : ℤ) (↑N : ℤ) (0 : ℤ) ω)
     {s B M lam q ρ s₀ cJ uJ u C₄ p u₄ u₀ ε CW R₀ c₀ p₀ δ : ℝ} (ht : |t| ≤ (5 / 4 : ℝ))
-    (hs : (1 : ℝ) ≤ s) (hb : (1 : ℝ) ≤ B) (hM : (1 : ℝ) ≤ M) (hlam : (1 : ℝ) < lam)
+    (_hs : (1 : ℝ) ≤ s) (hb : (1 : ℝ) ≤ B) (hM : (1 : ℝ) ≤ M) (hlam : (1 : ℝ) < lam)
     (hq : (0 : ℝ) < q) (hu : (0 : ℝ) < u) (hε : (0 : ℝ) < ε) (hCW : (0 : ℝ) < CW)
     (hC₄ : (0 : ℝ) < C₄) (hc₀ : (0 : ℝ) < c₀) (hcJ : (0 : ℝ) < cJ) (hδ : (0 : ℝ) < δ)
     (hlo : ∀ (l : ℝ), (1 : ℝ) ≤ l → q ≤ scaleR μ l t)
@@ -164,7 +164,7 @@ private theorem profile_root_no_dyadic_exit_part1 (μ : PtNorm (1 : ℕ)) (t : �
     let k : ℝ := q ^ (2 : ℕ) / (4 : ℝ)
     let r : ℕ → ℝ := fun (n : ℕ) ↦ (2 : ℝ) ^ n * s
     let b : ℕ → ℝ := fun (n : ℕ) ↦ M * B * lam ^ n
-    ∀ (hα : (0 : ℝ) < α) (hα' : α < (1 : ℝ)) (_humin : (0 : ℝ) < umin) (_he : (0 : ℝ) < e)
+    ∀ (_hα : (0 : ℝ) < α) (_hα' : α < (1 : ℝ)) (_humin : (0 : ℝ) < umin) (_he : (0 : ℝ) < e)
       (_hBR : R₀ ≤ B) (_hBmin : max s₀ (4 : ℝ) * umin / q ^ (2 : ℕ) ≤ B)
       (_hcoef : ε * ((3 : ℝ) * J) + (3 : ℝ) * (cJ / (10 : ℝ)) < cJ)
       (_hjensen : ∀ (l L v a₁ a₂ : ℝ), (1 : ℝ) ≤ l → (2 : ℝ) * l ≤ L → L ≤ (4 : ℝ) * l → (1 : ℝ) ≤
@@ -175,24 +175,24 @@ private theorem profile_root_no_dyadic_exit_part1 (μ : PtNorm (1 : ℕ)) (t : �
       (_hwindow : ∀ (n : ℕ), ProfileRootWindowGood μ t (max (2 : ℝ) (r n)) u ε CW (Z₁ n) ω ∧ Z₁ n
           ω ≤ b n ^ δ ∧ ProfileRootWindowGood μ t ((2 : ℝ) * max (2 : ℝ) (r n)) u ε CW (Z₂ n) ω ∧
           Z₂ n ω ≤ b n ^ δ) (_hangle : ∀ (n : ℕ), ω ∉ ProfileRootAngleFailure μ t N e (k * b n))
-      (hb' : ∀ (n : ℕ), B ≤ b n) (_hbj : ∀ (n : ℕ), (1 : ℝ) ≤ b n) (i : ℕ)
-      (hz₀ : s ≤ (↑(π.getVert i).1 : ℝ))
-      (hzN : (↑(π.getVert i).1 : ℝ) ≤ min ((2 : ℝ) * s) (↑N : ℝ))
-      (hz₀' : (0 : ℤ) < (π.getVert i).1) (J₀ : ℕ) (f : ℕ → ℕ) (hfN : f (J₀ + (1 : ℕ)) = π.length)
-      (hfcol : ∀ j_1 ≤ J₀, (π.getVert (f j_1)).1 = (2 : ℤ) ^ j_1 * (π.getVert i).1)
-      (hfst : ∀ j_1 ≤ J₀, f j_1 ≤ f (j_1 + (1 : ℕ)) ∧ f (j_1 + (1 : ℕ)) ≤ π.length ∧ (2 : ℤ) *
+      (_hb' : ∀ (n : ℕ), B ≤ b n) (_hbj : ∀ (n : ℕ), (1 : ℝ) ≤ b n) (i : ℕ)
+      (_hz₀ : s ≤ (↑(π.getVert i).1 : ℝ))
+      (_hzN : (↑(π.getVert i).1 : ℝ) ≤ min ((2 : ℝ) * s) (↑N : ℝ))
+      (_hz₀' : (0 : ℤ) < (π.getVert i).1) (J₀ : ℕ) (f : ℕ → ℕ) (_hfN : f (J₀ + (1 : ℕ)) = π.length)
+      (_hfcol : ∀ j_1 ≤ J₀, (π.getVert (f j_1)).1 = (2 : ℤ) ^ j_1 * (π.getVert i).1)
+      (_hfst : ∀ j_1 ≤ J₀, f j_1 ≤ f (j_1 + (1 : ℕ)) ∧ f (j_1 + (1 : ℕ)) ≤ π.length ∧ (2 : ℤ) *
           (π.getVert (f j_1)).1 ≤ (π.getVert (f (j_1 + (1 : ℕ)))).1 ∧ (π.getVert (f (j_1 + (1 :
           ℕ)))).1 ≤ (4 : ℤ) * (π.getVert (f j_1)).1),
     let bad : ℕ → Prop := fun (n : ℕ) ↦ b n * scaleW μ (↑(π.getVert (f n)).1 : ℝ) t < |lineOffset
         t (0 : ℝ) (π.getVert (f n))|
-    ∀ (n : ℕ) (hn : n ≤ J₀) (_hnBad : bad n) (_hnGood : ¬bad (n + (1 : ℕ))),
+    ∀ (n : ℕ) (_hn : n ≤ J₀) (_hnBad : bad n) (_hnGood : ¬bad (n + (1 : ℕ))),
     let x : Vertex (1 : ℕ) := π.getVert (f n)
     let y : Vertex (1 : ℕ) := π.getVert (f (n + (1 : ℕ)))
     let l : ℝ := (↑x.1 : ℝ)
     let L : ℝ := (↑y.1 : ℝ)
-    let w : ℝ := lineOffset t (0 : ℝ) x
-    let W : ℝ := lineOffset t (0 : ℝ) y
-    ∀ (hrl : r n ≤ l) (_hrl' : l ≤ (2 : ℝ) * r n) (hr : (1 : ℝ) ≤ r n) (_hl : (1 : ℝ) ≤ l)
+    let _w : ℝ := lineOffset t (0 : ℝ) x
+    let _W : ℝ := lineOffset t (0 : ℝ) y
+    ∀ (_hrl : r n ≤ l) (_hrl' : l ≤ (2 : ℝ) * r n) (_hr : (1 : ℝ) ≤ r n) (_hl : (1 : ℝ) ≤ l)
       (_hLL : (2 : ℝ) * l ≤ L) (_hLL' : L ≤ (4 : ℝ) * l) (_hxN : y.1 ≤ (↑N : ℤ)),
     False := by
   intro α J umin e k r b hα hα' humin he hBR hBmin hcoef hjensen hwindow hangle hb' hbj i hz₀ hzN
@@ -494,7 +494,7 @@ private abbrev StrictConvexTimeConstantOfUsefulInput : Prop :=
     ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-    StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}
+    StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}
 
 /-- The statement assumed as `h_scaleU_shrink_of_useful` in `profile_hits_of_useful_of_inputs`. -/
 private abbrev ScaleUShrinkOfUsefulInput : Prop :=
@@ -605,15 +605,15 @@ private theorem profile_hits_of_useful_of_inputs_core_H (P : Measure (Config (1 
     (μ : PtNorm (1 : ℕ)) (a A C₁ : ℝ) (ha : (0 : ℝ) < a) (hC₁ : (0 : ℝ) < C₁)
     (hcells : ∀ (t : ℝ), |t| ≤ (5 / 4 : ℝ) → ∀ (N : ℝ), (1 : ℝ) ≤ N → ∀ (b : ℝ), (1 : ℝ) ≤ b → (P
         : Set (Config (1 : ℕ)) → ℝ≥0∞) {ω : Config (1 : ℕ) | ¬ProfileRootCellsGood μ t N a A b ω}
-        ≤ ENNReal.ofReal (C₁ * Real.exp (-(a * b)))) (D c₂ C₂ θ₂ : ℝ) (hc₂ : (0 : ℝ) < c₂)
-    (hC₂ : (0 : ℝ) < C₂) (hθ₂ : (0 : ℝ) < θ₂)
+        ≤ ENNReal.ofReal (C₁ * Real.exp (-(a * b)))) (D c₂ C₂ θ₂ : ℝ) (_hc₂ : (0 : ℝ) < c₂)
+    (hC₂ : (0 : ℝ) < C₂) (_hθ₂ : (0 : ℝ) < θ₂)
     (hcost : ∀ (t : ℝ), |t| ≤ (5 / 4 : ℝ) → ∀ (N : ℕ), (1 : ℕ) ≤ N → ∀ (b : ℝ), (1 : ℝ) ≤ b → (P :
         Set (Config (1 : ℕ)) → ℝ≥0∞) {ω : Config (1 : ℕ) | ⊥ < regFlat μ t (deriv (slopeCost μ) t)
         (0 : ℤ) (↑N : ℤ) (0 : ℤ) ω ∧ ∃ (j : ℤ) (π : (latticeGraph (1 : ℕ)).Walk (vtx (0 : ℤ) (0 :
         ℤ)) (vtx (↑N : ℤ) j)), IsProfileRootMinimizer μ t N ω π ∧ D * b * scaleR μ (↑N : ℝ) t <
         reducedCost μ t (deriv (slopeCost μ) t) ω π} ≤ ENNReal.ofReal (C₂ * Real.exp (-(c₂ * b ^
         θ₂)))) (q : ℝ) (hq : (0 : ℝ) < q)
-    (hgrowth : ∀ (t : ℝ), |t| ≤ (2 : ℝ) → ∀ (r s : ℝ), (1 : ℝ) ≤ r → r ≤ s → q * (s / r) ^ (1 / 10
+    (_hgrowth : ∀ (t : ℝ), |t| ≤ (2 : ℝ) → ∀ (r s : ℝ), (1 : ℝ) ≤ r → r ≤ s → q * (s / r) ^ (1 / 10
         : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧ scaleR μ s t ≤ √(s / r) * scaleR μ r t ∧ q * s ^ (1 /
         4 : ℝ) ≤ scaleR μ s t)
     (hlo : ∀ (t : ℝ), |t| ≤ (5 / 4 : ℝ) → ∀ (s : ℝ), (1 : ℝ) ≤ s → q ≤ scaleR μ s t)
@@ -624,16 +624,16 @@ private theorem profile_hits_of_useful_of_inputs_core_H (P : Measure (Config (1 
     (hshrink : ∀ (t : ℝ), |t| ≤ (5 / 4 : ℝ) → ∀ (s s' : ℝ), s₀ ≤ s → (2 : ℝ) * s ≤ s' → scaleU μ
         s' t ≤ ρ * scaleU μ s t) :
     let lam : ℝ := ((1 : ℝ) + (1 : ℝ) / ρ) / (2 : ℝ)
-    ∀ (hlam : (1 : ℝ) < lam),
+    ∀ (_hlam : (1 : ℝ) < lam),
     let α : ℝ := lam * ρ
-    ∀ (_hα : (0 : ℝ) < α) (_hα' : α < (1 : ℝ)) (cJ : ℝ) (uJ : ℝ) (hcJ : (0 : ℝ) < cJ)
-      (huJ : (0 : ℝ) < uJ)
+    ∀ (_hα : (0 : ℝ) < α) (_hα' : α < (1 : ℝ)) (cJ : ℝ) (uJ : ℝ) (_hcJ : (0 : ℝ) < cJ)
+      (_huJ : (0 : ℝ) < uJ)
       (_hjensen : ∀ (t : ℝ), |t| ≤ (5 / 4 : ℝ) → ∀ (l l' b a₁ a₂ : ℝ), (1 : ℝ) ≤ l → (2 : ℝ) * l ≤
           l' → l' ≤ (4 : ℝ) * l → (1 : ℝ) ≤ b → b * scaleU μ l t ≤ uJ → ((1 : ℝ) - α) * b * scaleU
           μ l t ≤ |a₁ - a₂| → |a₁ - t| ≤ (6 : ℝ) * b * scaleU μ l t → |a₂ - t| ≤ (6 : ℝ) * b *
           scaleU μ l t → cJ * profileE μ t l b ≤ l * slopeCost μ a₁ + (l' - l) * slopeCost μ a₂ -
           l' * slopeCost μ ((l * a₁ + (l' - l) * a₂) / l')) (aux1 : ℝ) (p : ℝ) (β₀ : ℝ) (β₁ : ℝ)
-      (aux2 : ℝ) (C₄ : ℝ) (u₄ : ℝ) (hC₄ : (0 : ℝ) < C₄) (hu₄ : (0 : ℝ) < u₄)
+      (aux2 : ℝ) (C₄ : ℝ) (u₄ : ℝ) (_hC₄ : (0 : ℝ) < C₄) (_hu₄ : (0 : ℝ) < u₄)
       (_hpowers : ∀ (t : ℝ), |t| ≤ (5 / 4 : ℝ) → (∀ (u : ℝ), (0 : ℝ) < u → u ≤ u₄ → (0 : ℝ) <
           secondDiff μ t u ∧ aux2 * secondDiff μ t u ≤ regTangent μ t (deriv (slopeCost μ) t) u ∧
           regTangent μ t (deriv (slopeCost μ) t) u ≤ C₄ * secondDiff μ t u ∧ aux2 * secondDiff μ t
@@ -645,23 +645,23 @@ private theorem profile_hits_of_useful_of_inputs_core_H (P : Measure (Config (1 
           t v ≤ C₄ * (v / u) ^ p * secondDiff μ t u) ∧ ∀ (r s : ℝ), (1 : ℝ) ≤ r → r ≤ s → aux2 *
           (s / r) ^ β₀ * scaleR μ r t ≤ scaleR μ s t ∧ scaleR μ s t ≤ C₄ * (s / r) ^ β₁ * scaleR μ
           r t) (p₀ : ℝ) (aux3 : ℝ) (c₀ : ℝ) (aux4 : ℝ) (u₀ : ℝ) (_hc₀ : (0 : ℝ) < c₀)
-      (hu₀ : (0 : ℝ) < u₀)
+      (_hu₀ : (0 : ℝ) < u₀)
       (_hprofile : ∀ (t : ℝ), |t| ≤ (5 / 4 : ℝ) → ∀ (s : ℝ), (1 : ℝ) ≤ s → (∀ (B : ℝ), (1 : ℝ) ≤ B
           → B * scaleU μ s t ≤ u₀ → c₀ * B ^ p₀ * scaleR μ s t ≤ profileE μ t s B ∧ profileE μ t s
           B ≤ aux4 * B ^ aux3 * scaleR μ s t) ∧ ∀ (y : ℝ), (0 : ℝ) ≤ profileK μ t s y ∧ profileK μ
           t s y ≤ aux4 * ((1 : ℝ) + |y| / scaleW μ s t) ^ aux3 * scaleR μ s t) (u : ℝ)
-      (hu : (0 : ℝ) < u),
+      (_hu : (0 : ℝ) < u),
     let J : ℝ := (4 : ℝ) * C₄ ^ (2 : ℕ) * (6 : ℝ) ^ p
-    ∀ (hJ : (0 : ℝ) < J),
+    ∀ (_hJ : (0 : ℝ) < J),
     let ε : ℝ := cJ / ((12 : ℝ) * J)
     ∀ (_hε : (0 : ℝ) < ε) (_hcoef : ε * ((3 : ℝ) * J) + (3 : ℝ) * (cJ / (10 : ℝ)) < cJ) (cW : ℝ)
-      (CW : ℝ) (θW : ℝ) (hcW : (0 : ℝ) < cW) (_hCW : (0 : ℝ) < CW) (hθW : (0 : ℝ) < θW)
+      (CW : ℝ) (θW : ℝ) (_hcW : (0 : ℝ) < cW) (_hCW : (0 : ℝ) < CW) (_hθW : (0 : ℝ) < θW)
       (_hwin : ∀ (t : ℝ), |t| ≤ (5 / 4 : ℝ) → ∀ (r : ℝ), (2 : ℝ) ≤ r → ∀ (v : ℝ), (1 : ℝ) ≤ v → ∃
           (Z₁ : Config (1 : ℕ) → ℝ) (Z₂ : Config (1 : ℕ) → ℝ), (∀ (ω : Config (1 : ℕ)), (1 : ℝ) ≤
           Z₁ ω) ∧ (∀ (ω : Config (1 : ℕ)), (1 : ℝ) ≤ Z₂ ω) ∧ (P : Set (Config (1 : ℕ)) → ℝ≥0∞) {ω
           : Config (1 : ℕ) | ¬(ProfileRootWindowGood μ t r u ε CW Z₁ ω ∧ Z₁ ω ≤ v ∧
           ProfileRootWindowGood μ t ((2 : ℝ) * r) u ε CW Z₂ ω ∧ Z₂ ω ≤ v)} ≤ ENNReal.ofReal ((2 :
-          ℝ) * CW * Real.exp (-(cW * v ^ θW)))) (δ : ℝ) (R₀ : ℝ) (hδ : (0 : ℝ) < δ)
+          ℝ) * CW * Real.exp (-(cW * v ^ θW)))) (δ : ℝ) (R₀ : ℝ) (_hδ : (0 : ℝ) < δ)
       (_herr : ∀ (b : ℝ), R₀ ≤ b → (2 : ℝ) * CW * (b ^ δ + Real.log ((2 : ℝ) + (20 : ℝ) * b)) ^ CW
           ≤ cJ / (10 : ℝ) * c₀ * b ^ p₀),
     let umin : ℝ := min u (min uJ (min (u₄ / (6 : ℝ)) u₀))
@@ -669,8 +669,8 @@ private theorem profile_hits_of_useful_of_inputs_core_H (P : Measure (Config (1 
     let e : ℝ := min (1 / 4 : ℝ) (umin / (8 : ℝ))
     ∀ (_he : (0 : ℝ) < e),
     let k : ℝ := q ^ (2 : ℕ) / (4 : ℝ)
-    ∀ (Bα : ℝ) (cα : ℝ) (Cα : ℝ) (θα : ℝ) (hcα : (0 : ℝ) < cα) (_hCα : (0 : ℝ) < Cα)
-      (hθα : (0 : ℝ) < θα)
+    ∀ (Bα : ℝ) (cα : ℝ) (Cα : ℝ) (θα : ℝ) (_hcα : (0 : ℝ) < cα) (_hCα : (0 : ℝ) < Cα)
+      (_hθα : (0 : ℝ) < θα)
       (_hang : ∀ (t : ℝ), |t| ≤ (5 / 4 : ℝ) → ∀ (N : ℕ), (2 : ℕ) ≤ N → ∀ (b : ℝ), Bα ≤ b → (P :
           Set (Config (1 : ℕ)) → ℝ≥0∞) (ProfileRootAngleFailure μ t N e (k * b)) ≤ ENNReal.ofReal
           (Cα * Real.exp (-(cα * b ^ θα)))),
@@ -961,7 +961,7 @@ theorem profile_hits_of_useful_of_inputs
     (h_strictConvex_timeConstant_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-    StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+    StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (h_scaleU_shrink_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),

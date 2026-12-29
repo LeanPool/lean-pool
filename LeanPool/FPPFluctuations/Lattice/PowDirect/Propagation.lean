@@ -28,13 +28,13 @@ theorem pow_direct_compare_at_indices {u v : Vertex 1} (γ : (latticeGraph 1).Wa
     (htri : ∀ a b c : ℕ, a ≤ b → b ≤ c →
       (a = j ∨ a = i ∨ a = k) → (b = j ∨ b = i ∨ b = k) →
       (c = j ∨ c = i ∨ c = k) →
-      μ.1 (point (γ.getVert b) - point (γ.getVert a)) +
-        μ.1 (point (γ.getVert c) - point (γ.getVert b)) -
-        μ.1 (point (γ.getVert c) - point (γ.getVert a)) ≤ E) :
+      μ.val (point (γ.getVert b) - point (γ.getVert a)) +
+        μ.val (point (γ.getVert c) - point (γ.getVert b)) -
+        μ.val (point (γ.getVert c) - point (γ.getVert a)) ≤ E) :
     let d (l : ℕ) := point (γ.getVert (max l j)) - point (γ.getVert (min l j))
-    μ.1 (d i) + μ.1 (d k - d i) - μ.1 (d k) ≤ E ∨
-      μ.1 (d k) + μ.1 (d i - d k) - μ.1 (d i) ≤ E ∨
-      μ.1 (d i) + μ.1 (d k) - μ.1 (d i + d k) ≤ E := by
+    μ.val (d i) + μ.val (d k - d i) - μ.val (d k) ≤ E ∨
+      μ.val (d k) + μ.val (d i - d k) - μ.val (d i) ≤ E ∨
+      μ.val (d i) + μ.val (d k) - μ.val (d i + d k) ≤ E := by
   dsimp only
   rcases le_total i j with hij | hji <;> rcases le_total k j with hkj | hjk
   · rw [max_eq_right hij, min_eq_left hij, max_eq_right hkj, min_eq_left hkj]

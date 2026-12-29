@@ -147,10 +147,10 @@ theorem main
         forwardExcess f.h n x.1 (copyWalk π (gridRoad g n 0 (true, i')) x) b₂ b₃) := by
     simp only [gridJourneyExcess, e1, e2, e3]
   have hcorner : gridCrossingVertex π i j x =
-      some ((copyWalk π (gridRoad g n 0 (false, j)) x).1.1 a₁) := by
+      some ((copyWalk π (gridRoad g n 0 (false, j)) x).val.1 a₁) := by
     simp [gridCrossingVertex, e1]
   have hcorner' : gridCrossingVertex π i' j' x =
-      some ((copyWalk π (gridRoad g n 0 (true, i')) x).1.1 b₃) := by
+      some ((copyWalk π (gridRoad g n 0 (true, i')) x).val.1 b₃) := by
     simp [gridCrossingVertex, e3, v3]
   refine ⟨_, _, _, a₁, a₂, b₂, b₃, hgj, hD1, hD2, rfl, rfl, hc1, ha12, hc2, hc3, hb23, hc4, ?_⟩
   rw [hcorner, hcorner']

@@ -50,11 +50,11 @@ private abbrev ExistsMeasureStripTimeGtPassageTimeAddLeOfBoundsInput : Prop :=
             ENNReal.ofReal (Cq * (n : ℝ) ^ (-q))
 
 private theorem apertureRecord_stripKernel_close_of_inputs_core_hcard (N : ℕ → ℤ) (B : ℝ)
-    (hB : (0 : ℝ) < B) :
+    (_hB : (0 : ℝ) < B) :
     let M : ℝ := B + (2 : ℝ)
-    ∀ (j : ℕ) (hNj : (2 : ℝ) ≤ (↑(N j) : ℝ)),
+    ∀ (j : ℕ) (_hNj : (2 : ℝ) ≤ (↑(N j) : ℝ)),
     let m : ℕ := (N j).toNat
-    ∀ (hN2 : (2 : ℤ) ≤ N j) (hm : (↑m : ℤ) = N j) (hm2 : (2 : ℕ) ≤ m),
+    ∀ (_hN2 : (2 : ℤ) ≤ N j) (_hm : (↑m : ℤ) = N j) (_hm2 : (2 : ℕ) ≤ m),
     let R : ℤ := ⌈M * (↑m : ℝ)⌉
     let I : Finset ℤ := Finset.Icc (-R) R
     ∀ (_hR : (0 : ℤ) ≤ R),
@@ -70,9 +70,9 @@ private theorem apertureRecord_stripKernel_close_of_inputs_core_hcard (N : ℕ �
 
 private theorem apertureRecord_stripKernel_close_of_inputs_core_part2 (N : ℕ → ℤ) (B K : ℝ) :
     let M : ℝ := B + (2 : ℝ)
-    ∀ (j : ℕ) (hNj : (2 : ℝ) ≤ (↑(N j) : ℝ)),
+    ∀ (j : ℕ) (_hNj : (2 : ℝ) ≤ (↑(N j) : ℝ)),
     let m : ℕ := (N j).toNat
-    ∀ (hN2 : (2 : ℤ) ≤ N j) (hm : (↑m : ℤ) = N j) (hmR : (↑m : ℝ) = (↑(N j) : ℝ))
+    ∀ (_hN2 : (2 : ℤ) ≤ N j) (_hm : (↑m : ℤ) = N j) (_hmR : (↑m : ℝ) = (↑(N j) : ℝ))
       (_hmp : (0 : ℝ) < (↑m : ℝ)),
     ENNReal.ofReal ((((2 : ℝ) * M + (3 : ℝ)) * (↑m : ℝ)) ^ (2 : ℕ) * (K * (↑m : ℝ) ^ (-3 : ℝ))) =
         ENNReal.ofReal (((2 : ℝ) * M + (3 : ℝ)) ^ (2 : ℕ) * K * (↑(N j) : ℝ) ^ (-1 : ℝ)) := by

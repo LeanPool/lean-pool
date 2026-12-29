@@ -40,7 +40,7 @@ namespace IsotropicVariance.Paper.Contracts
 curves for `(σ, S)` from `u` to `v` (equation `eq:localization`). -/
 noncomputable def maxSegmentDeviation {m : ℕ} (σ : Pt m → ℝ) (S I I' : Set (Pt m)) : ℝ :=
   ⨆ (u : I) (v : I') (γ : {γ : RectifiableCurve (Pt m) // IsOneOptimal σ S u v γ})
-    (t : Icc (0 : ℝ) 1), infDist (γ.1.toFun t) (segment ℝ (u : Pt m) (v : Pt m))
+    (t : Icc (0 : ℝ) 1), infDist (γ.val.toFun t) (segment ℝ (u : Pt m) (v : Pt m))
 
 /-- **Lemma `lem:localization`, equation `eq:localization`**: if `N`
 is large, depending only on `K` and the lower multiple `c₁`, then for every `c₁N ≤ n ≤ N` and all

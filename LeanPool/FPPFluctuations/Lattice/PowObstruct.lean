@@ -71,7 +71,7 @@ private abbrev PowPinGainOfContactBoundOfPredictableCopyInput : Prop :=
         Tendsto (fun n => w n / n) atTop (𝓝 0) →
         Tendsto (fun n => H n / w n) atTop (𝓝 0) →
         (∀ᶠ n in atTop, |t n| ≤ 3 / 2 ∧ (n : ℝ) ^ c₀ ≤ w n ∧
-          |deriv (slopeCost μ) (t n)| ≤ μ.1 (pt2 0 1) - 4 * κ ∧
+          |deriv (slopeCost μ) (t n)| ≤ μ.val (pt2 0 1) - 4 * κ ∧
           |(i n : ℝ)| ≤ w n / 8 ∧ |(j n : ℝ)| ≤ w n / 8 ∧
           w n / 100 ≤ (j n : ℝ) - i n ∧ |(y₀ n : ℝ) - n * t n| ≤ w n / 8 ∧
           (Real.log n) ^ (-4 : ℝ) ≤ lam n ∧ lam n ≤ eta ∧
@@ -101,7 +101,7 @@ private abbrev PowPinSupOfAtomLtHalfInput : Prop :=
       ∃ C : ℝ, 0 < C ∧ ∀ c₀ : ℝ, 0 < c₀ → ∃ n₀ : ℕ, 2 ≤ n₀ ∧
         ∀ n : ℕ, n₀ ≤ n → ∀ t w lam : ℝ, |t| ≤ 3 / 2 →
         (n : ℝ) ^ c₀ ≤ w → w ≤ n / 4 →
-        |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - 4 * κ →
+        |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - 4 * κ →
         (Real.log n) ^ (-4 : ℝ) ≤ lam → lam ≤ κ →
         powErrorScale μ n t w ≤ Real.sqrt w →
         ∀ k : ℤ, |(k : ℝ)| ≤ w / 8 →
@@ -149,19 +149,19 @@ private abbrev PowObstructionOfContactBoundOfPredictableCopyOfInputsConclusion
       ∀ c₀ : ℝ, 0 < c₀ → ∀ (t w : ℕ → ℝ),
       Tendsto (fun n => w n / n) atTop (𝓝 0) →
       (∀ᶠ n in atTop, |t n| ≤ 3 / 2 ∧ (n : ℝ) ^ c₀ ≤ w n ∧
-        |deriv (slopeCost μ) (t n)| ≤ μ.1 (pt2 0 1) - 4 * κ ∧ PowSlowWindow n (t n) (w n) μ) →
+        |deriv (slopeCost μ) (t n)| ≤ μ.val (pt2 0 1) - 4 * κ ∧ PowSlowWindow n (t n) (w n) μ) →
       ∀ᶠ n in atTop,
         c * w n / (powMovement a movementParameter n : ℝ) ≤ powErrorScale μ n (t n) (w n) ^ 2
 
 private theorem pow_obstruction_of_contactBound_of_predictableCopy_of_inputs_core_part1
-    (h_isC1HolderOnCircle_of_atom_lt_half : IsC1HolderOnCircleOfAtomLtHalfInput) (F : Measure ℝ≥0)
+    (_h_isC1HolderOnCircle_of_atom_lt_half : IsC1HolderOnCircleOfAtomLtHalfInput) (F : Measure ℝ≥0)
     [IsProbabilityMeasure F]
-    (hexp : ∃ (b : ℝ), (0 : ℝ) < b ∧ Integrable (fun (x : ℝ≥0) ↦ Real.exp (b * (↑x : ℝ))) F)
-    (hatom : (F : Set ℝ≥0 → ℝ≥0∞) {minWeight F} < (1 / 2 : ℝ≥0∞)) (P : Measure (Config (1 : ℕ)))
-    [IsProbabilityMeasure P] (hP : IsIIDWeights P F) (μ : PtNorm (1 : ℕ))
-    (hμ : IsTimeConstant P μ) (κ a : ℝ) (hκ : (0 : ℝ) < κ) (eta g : ℝ) (heta : (0 : ℝ) < eta)
-    (hetaκ : eta ≤ κ) (hg : (0 : ℝ) < g) (m₀ : ℕ) (hm₀ : (1 : ℕ) ≤ m₀)
-    (hgain : ∀ (movementParameter : Option ℕ), (match movementParameter with
+    (_hexp : ∃ (b : ℝ), (0 : ℝ) < b ∧ Integrable (fun (x : ℝ≥0) ↦ Real.exp (b * (↑x : ℝ))) F)
+    (_hatom : (F : Set ℝ≥0 → ℝ≥0∞) {minWeight F} < (1 / 2 : ℝ≥0∞)) (P : Measure (Config (1 : ℕ)))
+    [IsProbabilityMeasure P] (_hP : IsIIDWeights P F) (μ : PtNorm (1 : ℕ))
+    (_hμ : IsTimeConstant P μ) (κ a : ℝ) (_hκ : (0 : ℝ) < κ) (eta g : ℝ) (_heta : (0 : ℝ) < eta)
+    (_hetaκ : eta ≤ κ) (_hg : (0 : ℝ) < g) (m₀ : ℕ) (_hm₀ : (1 : ℕ) ≤ m₀)
+    (_hgain : ∀ (movementParameter : Option ℕ), (match movementParameter with
         | none => (0 : ℝ) < a ∧ a < (1 : ℝ)
         | some m => a = (200 : ℝ) ∧ m₀ ≤ m) → ∀ (c₀ : ℝ), (0 : ℝ) < c₀ → ∀ (t w lam H : ℕ → ℝ) (i
             j y₀ : ℕ → ℤ), Tendsto (fun (n : ℕ) ↦ w n / (↑n : ℝ)) atTop (𝓝 (0 : ℝ)) → Tendsto (fun
@@ -182,26 +182,26 @@ private theorem pow_obstruction_of_contactBound_of_predictableCopy_of_inputs_cor
             μ) (t n)) (lam n) k y ω).toReal;
         ∫ (ω : Config (1 : ℕ)), powHuber (H n) (cost (i n - m) (y₀ n - m) ω - cost (j n) (y₀ n) ω)
         ∂P ≥ ∫ (ω : Config (1 : ℕ)), powHuber (H n) (cost (i n) (y₀ n) ω - cost (j n) (y₀ n) ω) ∂P
-        + g) (C : ℝ) (hC : (0 : ℝ) < C) (hC1 : IsC1HolderOnCircle μ (1 / 4 : ℝ))
-    (hdiff : Differentiable ℝ (slopeCost μ)) :
+        + g) (C : ℝ) (_hC : (0 : ℝ) < C) (_hC1 : IsC1HolderOnCircle μ (1 / 4 : ℝ))
+    (_hdiff : Differentiable ℝ (slopeCost μ)) :
     let d : ℝ := min eta √g
-    ∀ (hd : (0 : ℝ) < d),
+    ∀ (_hd : (0 : ℝ) < d),
     let K : ℝ := (16 : ℝ) * C + (1 : ℝ)
-    ∀ (hK : (0 : ℝ) < K) (movementParameter : Option ℕ)
-      (hconstant : match movementParameter with
+    ∀ (_hK : (0 : ℝ) < K) (movementParameter : Option ℕ)
+      (_hconstant : match movementParameter with
           | none => (0 : ℝ) < a ∧ a < (1 : ℝ)
-          | some m => a = (200 : ℝ) ∧ m₀ ≤ m) (c₀ : ℝ) (hc₀ : (0 : ℝ) < c₀) (t : ℕ → ℝ)
-      (w : ℕ → ℝ) (hw : Tendsto (fun (n : ℕ) ↦ w n / (↑n : ℝ)) atTop (𝓝 (0 : ℝ)))
-      (hdata : ∀ᶠ (n : ℕ) in atTop, |t n| ≤ (3 / 2 : ℝ) ∧ (↑n : ℝ) ^ c₀ ≤ w n ∧ |deriv (slopeCost
+          | some m => a = (200 : ℝ) ∧ m₀ ≤ m) (c₀ : ℝ) (_hc₀ : (0 : ℝ) < c₀) (t : ℕ → ℝ)
+      (w : ℕ → ℝ) (_hw : Tendsto (fun (n : ℕ) ↦ w n / (↑n : ℝ)) atTop (𝓝 (0 : ℝ)))
+      (_hdata : ∀ᶠ (n : ℕ) in atTop, |t n| ≤ (3 / 2 : ℝ) ∧ (↑n : ℝ) ^ c₀ ≤ w n ∧ |deriv (slopeCost
           μ) (t n)| ≤ ((↑μ : Seminorm ℝ (Pt (1 : ℕ))) : Pt (1 : ℕ) → ℝ) (pt2 (0 : ℝ) (1 : ℝ)) - (4
           : ℝ) * κ ∧ PowSlowWindow n (t n) (w n) μ),
     let b₀ : ℝ := min c₀ (9 / 10 : ℝ)
-    ∀ (hb₀ : (0 : ℝ) < b₀) (hwidth : ∀ᶠ (n : ℕ) in atTop, (↑n : ℝ) ^ b₀ ≤ w n)
+    ∀ (_hb₀ : (0 : ℝ) < b₀) (_hwidth : ∀ᶠ (n : ℕ) in atTop, (↑n : ℝ) ^ b₀ ≤ w n)
       (_hgap : (4 : ℝ) * κ ≤ ((↑μ : Seminorm ℝ (Pt (1 : ℕ))) : Pt (1 : ℕ) → ℝ) (pt2 (0 : ℝ) (1 :
           ℝ))) (w₁ : ℕ → ℝ) (lam₁ : ℕ → ℝ) (H₁ : ℕ → ℝ) (i₁ : ℕ → ℤ)
       (_hp₁ : deriv (slopeCost μ) (0 : ℝ) = (0 : ℝ))
-      (hw₁ : Tendsto (fun (n : ℕ) ↦ w₁ n / (↑n : ℝ)) atTop (𝓝 (0 : ℝ)))
-      (hH₁ : Tendsto (fun (n : ℕ) ↦ H₁ n / w₁ n) atTop (𝓝 (0 : ℝ)))
+      (_hw₁ : Tendsto (fun (n : ℕ) ↦ w₁ n / (↑n : ℝ)) atTop (𝓝 (0 : ℝ)))
+      (_hH₁ : Tendsto (fun (n : ℕ) ↦ H₁ n / w₁ n) atTop (𝓝 (0 : ℝ)))
       (_hdata₁ : ∀ᶠ (n : ℕ) in atTop, (↑n : ℝ) ^ min c₀ (9 / 10 : ℝ) ≤ w₁ n ∧ |(↑(i₁ n) : ℝ)| ≤ w₁
           n / (8 : ℝ) ∧ w₁ n / (100 : ℝ) ≤ -(↑(i₁ n) : ℝ) ∧ (0 : ℝ) ≤ w₁ n ∧ Real.log (↑n : ℝ) ^
           (-4 : ℝ) ≤ lam₁ n ∧ lam₁ n ≤ eta ∧ (10 : ℝ) ≤ H₁ n ∧ PowSlowWindow n (0 : ℝ) (w₁ n) μ)
@@ -221,22 +221,22 @@ private theorem pow_obstruction_of_contactBound_of_predictableCopy_of_inputs_cor
     let N : ℕ → ℕ := fun (n : ℕ) ↦ powObstructSteps (w n) (m n)
     let R : ℕ → ℕ := fun (n : ℕ) ↦ powObstructPins (w n)
     ∀
-      (hmove : ∀ᶠ (n : ℕ) in atTop, (1 : ℕ) ≤ powMovement a movementParameter n ∧ (400 : ℝ) *
+      (_hmove : ∀ᶠ (n : ℕ) in atTop, (1 : ℕ) ≤ powMovement a movementParameter n ∧ (400 : ℝ) *
           (↑(powMovement a movementParameter n) : ℝ) ≤ (↑n : ℝ) ^ c₀)
-      (hlam : ∀ᶠ (n : ℕ) in atTop, Real.log (↑n : ℝ) ^ (-4 : ℝ) ≤ d / (↑(powMovement a
+      (_hlam : ∀ᶠ (n : ℕ) in atTop, Real.log (↑n : ℝ) ^ (-4 : ℝ) ≤ d / (↑(powMovement a
           movementParameter n) : ℝ) ∧ (0 : ℝ) ≤ d / (↑(powMovement a movementParameter n) : ℝ) ∧ d
           / (↑(powMovement a movementParameter n) : ℝ) ≤ eta)
-      (hsize : ∀ᶠ (n : ℕ) in atTop, ((1 : ℕ) ≤ m n ∧ (400 : ℝ) * (↑(m n) : ℝ) ≤ w n) ∧ (0 : ℝ) < w
-          n ∧ w n ≤ (↑n : ℝ) / (4 : ℝ)) (B : ℝ) (hB : (0 : ℝ) < B)
-      (hE : ∀ (n : ℕ), (1 : ℕ) ≤ n → ∀ (t w : ℝ), |t| ≤ (3 / 2 : ℝ) → (0 : ℝ) ≤ w → w ≤ (↑n : ℝ) /
+      (_hsize : ∀ᶠ (n : ℕ) in atTop, ((1 : ℕ) ≤ m n ∧ (400 : ℝ) * (↑(m n) : ℝ) ≤ w n) ∧ (0 : ℝ) < w
+          n ∧ w n ≤ (↑n : ℝ) / (4 : ℝ)) (B : ℝ) (_hB : (0 : ℝ) < B)
+      (_hE : ∀ (n : ℕ), (1 : ℕ) ≤ n → ∀ (t w : ℝ), |t| ≤ (3 / 2 : ℝ) → (0 : ℝ) ≤ w → w ≤ (↑n : ℝ) /
           (4 : ℝ) → DifferentiableAt ℝ (slopeCost μ) t → B * (↑n : ℝ) ^ (1 / 10 : ℝ) ≤
-          powErrorScale μ n t w) (hEt : Tendsto E atTop atTop) (hwtop : Tendsto w atTop atTop)
-      (hH : Tendsto (fun (n : ℕ) ↦ K * min (E n) √(w n) / w n) atTop (𝓝 (0 : ℝ)))
-      (hheight : ∀ᶠ (n : ℕ) in atTop, (10 : ℝ) ≤ H n)
-      (hint : ∀ᶠ (n : ℕ) in atTop, (∀ (k y : ℤ), Integrable (cost n k y) P) ∧ ∀ᵐ (ω : Config (1 :
+          powErrorScale μ n t w) (_hEt : Tendsto E atTop atTop) (_hwtop : Tendsto w atTop atTop)
+      (_hH : Tendsto (fun (n : ℕ) ↦ K * min (E n) √(w n) / w n) atTop (𝓝 (0 : ℝ)))
+      (_hheight : ∀ᶠ (n : ℕ) in atTop, (10 : ℝ) ≤ H n)
+      (_hint : ∀ᶠ (n : ℕ) in atTop, (∀ (k y : ℤ), Integrable (cost n k y) P) ∧ ∀ᵐ (ω : Config (1 :
           ℕ)) ∂P, ∀ (k y : ℤ), ∃ (z : ℝ), powPinCost μ n (t n) (deriv (slopeCost μ) (t n)) (lam n)
           k y ω = (↑z : EReal)) (n₀ : ℕ)
-      (hsup : ∀ (n : ℕ), n₀ ≤ n → ∀ (t w lam : ℝ), |t| ≤ (3 / 2 : ℝ) → (↑n : ℝ) ^ c₀ ≤ w → w ≤ (↑n
+      (_hsup : ∀ (n : ℕ), n₀ ≤ n → ∀ (t w lam : ℝ), |t| ≤ (3 / 2 : ℝ) → (↑n : ℝ) ^ c₀ ≤ w → w ≤ (↑n
           : ℝ) / (4 : ℝ) → |deriv (slopeCost μ) t| ≤ ((↑μ : Seminorm ℝ (Pt (1 : ℕ))) : Pt (1 : ℕ)
           → ℝ) (pt2 (0 : ℝ) (1 : ℝ)) - (4 : ℝ) * κ → Real.log (↑n : ℝ) ^ (-4 : ℝ) ≤ lam → lam ≤ κ
           → powErrorScale μ n t w ≤ √w → ∀ (k : ℤ), |(↑k : ℝ)| ≤ w / (8 : ℝ) → ∃ (V : Config (1 :
@@ -244,11 +244,11 @@ private theorem pow_obstruction_of_contactBound_of_predictableCopy_of_inputs_cor
           : ℕ)), V ω ∂P ≤ C * powErrorScale μ n t w ∧ ∀ᵐ (ω : Config (1 : ℕ)) ∂P, ∀ (a : ℤ), |(↑a
           : ℝ) - (↑n : ℝ) * t| ≤ w / (8 : ℝ) → |(powPinCost μ n t (deriv (slopeCost μ) t) lam k a
           ω).toReal| ≤ V ω)
-      (henvelope : ∀ᶠ (n : ℕ) in atTop, S n → ∀ (k : ℤ), |(↑k : ℝ)| ≤ w n / (8 : ℝ) → ∃ (V :
+      (_henvelope : ∀ᶠ (n : ℕ) in atTop, S n → ∀ (k : ℤ), |(↑k : ℝ)| ≤ w n / (8 : ℝ) → ∃ (V :
           Config (1 : ℕ) → ℝ), Integrable V P ∧ (∀ᵐ (ω : Config (1 : ℕ)) ∂P, (0 : ℝ) ≤ V ω) ∧ ∫ (ω
           : Config (1 : ℕ)), V ω ∂P ≤ C * E n ∧ ∀ᵐ (ω : Config (1 : ℕ)) ∂P, ∀ (y : ℤ), |(↑y : ℝ) -
           (↑n : ℝ) * t n| ≤ w n / (8 : ℝ) → |cost n k y ω| ≤ V ω)
-      (hpin : ∀ (n : ℕ) {q : ℕ}, (400 : ℝ) * (↑(m n) : ℝ) ≤ w n → q < R n → |(↑(pin n q) : ℝ) -
+      (_hpin : ∀ (n : ℕ) {q : ℕ}, (400 : ℝ) * (↑(m n) : ℝ) ≤ w n → q < R n → |(↑(pin n q) : ℝ) -
           (↑n : ℝ) * t n| ≤ w n / (8 : ℝ))
       (_hmass : ∀ᶠ (n : ℕ) in atTop, S n → ∀ r < N n, ∀ q < R n, (3 / 4 : ℝ≥0∞) ≤ (P : Set (Config
           (1 : ℕ)) → ℝ≥0∞) {ω : Config (1 : ℕ) | |cost n (start n r) (pin n q) ω - cost n (0 : ℤ)
@@ -267,8 +267,8 @@ private theorem pow_obstruction_of_contactBound_of_predictableCopy_of_inputs_cor
     let J : ℕ → ℝ := fun (n : ℕ) ↦ if S n then H n else H₁ n
     let I : ℕ → ℤ := fun (n : ℕ) ↦ if S n then start n (rq n).1 else i₁ n
     let Y : ℕ → ℤ := fun (n : ℕ) ↦ if S n then pin n (rq n).2 else (0 : ℤ)
-    ∀ (hW : Tendsto (fun (n : ℕ) ↦ W n / (↑n : ℝ)) atTop (𝓝 (0 : ℝ)))
-      (hJ : Tendsto (fun (n : ℕ) ↦ J n / W n) atTop (𝓝 (0 : ℝ)))
+    ∀ (_hW : Tendsto (fun (n : ℕ) ↦ W n / (↑n : ℝ)) atTop (𝓝 (0 : ℝ)))
+      (_hJ : Tendsto (fun (n : ℕ) ↦ J n / W n) atTop (𝓝 (0 : ℝ)))
       (_hest : (∀ᶠ (n : ℕ) in atTop, |T n| ≤ (3 / 2 : ℝ) ∧ (↑n : ℝ) ^ b₀ ≤ W n ∧ |deriv (slopeCost
           μ) (T n)| ≤ ((↑μ : Seminorm ℝ (Pt (1 : ℕ))) : Pt (1 : ℕ) → ℝ) (pt2 (0 : ℝ) (1 : ℝ)) - (4
           : ℝ) * κ ∧ |(↑(I n) : ℝ)| ≤ W n / (8 : ℝ) ∧ |(↑(0 : ℤ) : ℝ)| ≤ W n / (8 : ℝ) ∧ W n /
@@ -298,7 +298,7 @@ private theorem pow_obstruction_of_contactBound_of_predictableCopy_of_inputs_cor
       obtain ⟨hik, hsep⟩ := pow_obstruct_start_bounds hm hmw hr.le
       simpa only [T, W, L, J, I, Y, ite_eq_left hs, Int.cast_zero, abs_zero, zero_sub] using
         (show |t n| ≤ 3 / 2 ∧ (n : ℝ) ^ b₀ ≤ w n ∧
-          |deriv (slopeCost μ) (t n)| ≤ μ.1 (pt2 0 1) - 4 * κ ∧
+          |deriv (slopeCost μ) (t n)| ≤ μ.val (pt2 0 1) - 4 * κ ∧
           |(start n (rq n).1 : ℝ)| ≤ w n / 8 ∧ 0 ≤ w n / 8 ∧
           w n / 100 ≤ -(start n (rq n).1 : ℝ) ∧ |(pin n (rq n).2 : ℝ) - n * t n| ≤ w n / 8 ∧
           (Real.log n) ^ (-4 : ℝ) ≤ lam n ∧ lam n ≤ eta ∧ 10 ≤ H n ∧ PowSlowWindow n (t n) (w
@@ -360,7 +360,7 @@ private theorem pow_obstruction_of_contactBound_of_predictableCopy_of_inputs_cor
   have hwidth : ∀ᶠ n : ℕ in atTop, (n : ℝ) ^ b₀ ≤ w n := by
     filter_upwards [hdata, eventually_ge_atTop (1 : ℕ)] with n hn hn₁
     exact (Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast hn₁) (min_le_left ..)).trans hn.2.1
-  have hgap : 4 * κ ≤ μ.1 (pt2 0 1) := by
+  have hgap : 4 * κ ≤ μ.val (pt2 0 1) := by
     obtain ⟨n, hn⟩ := hdata.exists
     linarith only [hn.2.2.1, abs_nonneg (deriv (slopeCost μ) (t n))]
   obtain ⟨w₁, lam₁, H₁, i₁, hp₁, hw₁, hH₁, hdata₁, hmass₁⟩ :=
@@ -538,7 +538,7 @@ theorem pow_obstruction_of_contactBound_of_predictableCopy_of_inputs
         Tendsto (fun n => w n / n) atTop (𝓝 0) →
         Tendsto (fun n => H n / w n) atTop (𝓝 0) →
         (∀ᶠ n in atTop, |t n| ≤ 3 / 2 ∧ (n : ℝ) ^ c₀ ≤ w n ∧
-          |deriv (slopeCost μ) (t n)| ≤ μ.1 (pt2 0 1) - 4 * κ ∧
+          |deriv (slopeCost μ) (t n)| ≤ μ.val (pt2 0 1) - 4 * κ ∧
           |(i n : ℝ)| ≤ w n / 8 ∧ |(j n : ℝ)| ≤ w n / 8 ∧
           w n / 100 ≤ (j n : ℝ) - i n ∧ |(y₀ n : ℝ) - n * t n| ≤ w n / 8 ∧
           (Real.log n) ^ (-4 : ℝ) ≤ lam n ∧ lam n ≤ eta ∧
@@ -564,7 +564,7 @@ theorem pow_obstruction_of_contactBound_of_predictableCopy_of_inputs
       ∃ C : ℝ, 0 < C ∧ ∀ c₀ : ℝ, 0 < c₀ → ∃ n₀ : ℕ, 2 ≤ n₀ ∧
         ∀ n : ℕ, n₀ ≤ n → ∀ t w lam : ℝ, |t| ≤ 3 / 2 →
         (n : ℝ) ^ c₀ ≤ w → w ≤ n / 4 →
-        |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - 4 * κ →
+        |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - 4 * κ →
         (Real.log n) ^ (-4 : ℝ) ≤ lam → lam ≤ κ →
         powErrorScale μ n t w ≤ Real.sqrt w →
         ∀ k : ℤ, |(k : ℝ)| ≤ w / 8 →
@@ -603,7 +603,7 @@ theorem pow_obstruction_of_contactBound_of_predictableCopy_of_inputs
       ∀ c₀ : ℝ, 0 < c₀ → ∀ (t w : ℕ → ℝ),
       Tendsto (fun n => w n / n) atTop (𝓝 0) →
       (∀ᶠ n in atTop, |t n| ≤ 3 / 2 ∧ (n : ℝ) ^ c₀ ≤ w n ∧
-        |deriv (slopeCost μ) (t n)| ≤ μ.1 (pt2 0 1) - 4 * κ ∧ PowSlowWindow n (t n) (w n) μ) →
+        |deriv (slopeCost μ) (t n)| ≤ μ.val (pt2 0 1) - 4 * κ ∧ PowSlowWindow n (t n) (w n) μ) →
       ∀ᶠ n in atTop,
         c * w n / (powMovement a movementParameter n : ℝ) ≤ powErrorScale μ n (t n) (w n) ^ 2 :=
   pow_obstruction_of_contactBound_of_predictableCopy_of_inputs_core

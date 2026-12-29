@@ -100,21 +100,22 @@ theorem aemeasurable_iSup_oneOptimal {Θ : Type*} [MeasurableSpace Θ] [Standard
       ∀ t ∈ Icc (0 : ℝ) 1, V (u, v, γ.toFun t) ≤ R) :
     AEMeasurable (fun θ => ⨆ (u : I) (v : I')
       (γ : {γ : RectifiableCurve (Pt m) // IsOneOptimal (σ θ) S u v γ}) (t : Icc (0 : ℝ) 1),
-        V ((u : Pt m), (v : Pt m), γ.1.toFun t)) μ := by
+        V ((u : Pt m), (v : Pt m), γ.val.toFun t)) μ := by
   set Ψ : Θ → ℝ := fun θ => ⨆ (u : I) (v : I')
       (γ : {γ : RectifiableCurve (Pt m) // IsOneOptimal (σ θ) S u v γ}) (t : Icc (0 : ℝ) 1),
-        V ((u : Pt m), (v : Pt m), γ.1.toFun t) with hΨ
+        V ((u : Pt m), (v : Pt m), γ.val.toFun t) with hΨ
   have hM0 : 0 ≤ max R 0 := le_max_right _ _
   have hbd : ∀ θ (u : I) (v : I')
       (γ : {γ : RectifiableCurve (Pt m) // IsOneOptimal (σ θ) S u v γ}) (t : Icc (0 : ℝ) 1),
-      V ((u : Pt m), (v : Pt m), γ.1.toFun t) ≤ max R 0 :=
-    fun θ u v γ t => (hR θ u u.2 v v.2 γ.1 γ.2 t t.2).trans (le_max_left _ _)
+      V ((u : Pt m), (v : Pt m), γ.val.toFun t) ≤ max R 0 :=
+    fun θ u v γ t => (hR θ u u.property v v.property γ.val γ.property t t.property).trans
+        (le_max_left _ _)
   have hΨ0 : ∀ θ, 0 ≤ Ψ θ := fun θ => Real.iSup_nonneg fun _ => Real.iSup_nonneg fun _ =>
     Real.iSup_nonneg fun _ => Real.iSup_nonneg fun _ => hV0 _
   -- the superlevel sets, as existence statements
   have hlt : ∀ θ, ∀ c, 0 ≤ c → (c < Ψ θ ↔ ∃ (u : I) (v : I')
       (γ : {γ : RectifiableCurve (Pt m) // IsOneOptimal (σ θ) S u v γ}) (t : Icc (0 : ℝ) 1),
-        c < V ((u : Pt m), (v : Pt m), γ.1.toFun t)) := by
+        c < V ((u : Pt m), (v : Pt m), γ.val.toFun t)) := by
     intro θ c hc
     rw [hΨ, lt_iSup_iff_of_le hc (B := max R 0)
       (fun u => Real.iSup_le (fun v => Real.iSup_le (fun γ => Real.iSup_le
@@ -137,12 +138,12 @@ theorem aemeasurable_iSup_oneOptimal {Θ : Type*} [MeasurableSpace Θ] [Standard
     let K := Pt m × Pt m × Infra.Measurability.BVCurves (Pt m)
     let B : Set (K × Θ) := {q | q.1.1 ∈ I ∧ q.1.2.1 ∈ I' ∧ q.1.1 ∈ S ∧ q.1.2.1 ∈ S ∧
       q.1.2.2.curve.toFun 0 = q.1.1 ∧ q.1.2.2.curve.toFun 1 = q.1.2.1 ∧
-      (∀ t : unitInterval, q.1.2.2.1 t ∈ S) ∧
+      (∀ t : unitInterval, q.1.2.2.val t ∈ S) ∧
       q.1.2.2.curve.cost (fun x => ENNReal.ofReal (σ q.2 x)) ≤
         ENNReal.ofReal (D q.2 (q.1.1, q.1.2.1) + 1) ∧
-      ∃ t : unitInterval, c < V (q.1.1, q.1.2.1, q.1.2.2.1 t)}
+      ∃ t : unitInterval, c < V (q.1.1, q.1.2.1, q.1.2.2.val t)}
     have hev : ∀ t : unitInterval,
-        Continuous fun γ : Infra.Measurability.BVCurves (Pt m) => γ.1 t :=
+        Continuous fun γ : Infra.Measurability.BVCurves (Pt m) => γ.val t :=
       fun t => (continuous_eval_const t).comp continuous_subtypeVal
     have hγ : Measurable fun q : K × Θ => q.1.2.2 := measurable_fst.snd.snd
     have hu : Measurable fun q : K × Θ => q.1.1 := measurable_fst.fst
@@ -151,10 +152,10 @@ theorem aemeasurable_iSup_oneOptimal {Θ : Type*} [MeasurableSpace Θ] [Standard
     have hend : ∀ s : ℝ, Measurable fun q : K × Θ => q.1.2.2.curve.toFun s :=
       fun s => (hev _).measurable.comp hγ
     have hSγ : MeasurableSet {γ : Infra.Measurability.BVCurves (Pt m) | ∀ t : unitInterval,
-        γ.1 t ∈ S} := by
+        γ.val t ∈ S} := by
       rw [ofPred_forall]
       exact (isClosed_iInter fun t => hS.preimage (hev t)).measurableSet
-    have hopen : IsOpen {p : K | ∃ t : unitInterval, c < V (p.1, p.2.1, p.2.2.1 t)} := by
+    have hopen : IsOpen {p : K | ∃ t : unitInterval, c < V (p.1, p.2.1, p.2.2.val t)} := by
       rw [ofPred_exists]
       exact isOpen_iUnion fun t => isOpen_lt continuous_const
         (hV.comp (continuous_fst.prodMk (continuous_snd.fst.prodMk
@@ -180,7 +181,7 @@ theorem aemeasurable_iSup_oneOptimal {Θ : Type*} [MeasurableSpace Θ] [Standard
     rw [hlt θ c hc]
     constructor
     · rintro ⟨⟨⟨u, v, γ⟩, θ'⟩, ⟨huI, hvI', huS, hvS, h0, h1, hγS, hcost, t, ht⟩, rfl⟩
-      refine ⟨⟨u, huI⟩, ⟨v, hvI'⟩, ⟨γ.curve, h0, h1, fun s _ => hγS _, ?_⟩, ⟨t, t.2⟩, ?_⟩
+      refine ⟨⟨u, huI⟩, ⟨v, hvI'⟩, ⟨γ.curve, h0, h1, fun s _ => hγS _, ?_⟩, ⟨t, t.property⟩, ?_⟩
       · rw [← hθ u huS v hvS]
         exact hcost
       · simpa [Infra.Measurability.BVCurves.curve, projIcc_val] using ht
@@ -196,11 +197,11 @@ theorem aemeasurable_iSup_oneOptimal {Θ : Type*} [MeasurableSpace Θ] [Standard
       set δ := Infra.Measurability.BVCurves.ofRectifiable γ
       have hδ : EqOn δ.curve.toFun γ.toFun (Icc 0 1) :=
         fun s hs => Infra.Measurability.BVCurves.ofRectifiable_eq γ hs
-      have hδ' : ∀ s : unitInterval, δ.1 s = γ.toFun s := fun s => by
-        rw [← hδ s.2]
+      have hδ' : ∀ s : unitInterval, δ.val s = γ.toFun s := fun s => by
+        rw [← hδ s.property]
         simp [Infra.Measurability.BVCurves.curve, projIcc_val]
       refine ⟨((u, v, δ), θ), ⟨huI, hvI', huS, hvS, (hδ (left_mem_Icc.2 zero_le_one)).trans h0,
-        (hδ (right_mem_Icc.2 zero_le_one)).trans h1, fun s => (hδ' s) ▸ hγS s s.2, ?_,
+        (hδ (right_mem_Icc.2 zero_le_one)).trans h1, fun s => (hδ' s) ▸ hγS s s.property, ?_,
         ⟨t, ht⟩, ?_⟩, rfl⟩
       · rw [hθ u huS v hvS, RectifiableCurve.cost_congr_curve hδ]
         exact hcost
@@ -351,20 +352,23 @@ lemma aemeasurable_modulusSup {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     (q.1 ∈ I ∧ q.2.1 ∈ I ∧ q.2.2.1 ∈ I' ∧ q.2.2.2 ∈ I') ∧
       dist q.1 q.2.1 ≤ r ∧ dist q.2.2.1 q.2.2.2 ≤ r}
   let F : Ω → C → ℝ := fun ω q =>
-    |D ω q.1.1 q.1.2.2.1 - D ω q.1.2.1 q.1.2.2.2 - dist q.1.1 q.1.2.2.1 + dist q.1.2.1 q.1.2.2.2|
+    |D ω q.val.1 q.val.2.2.1 - D ω q.val.2.1 q.val.2.2.2 - dist q.val.1 q.val.2.2.1 +
+        dist q.val.2.1 q.val.2.2.2|
   have hF : ∀ ω q, F ω q ≤ M := fun ω q =>
-    hbound ω _ q.2.1.1 _ q.2.1.2.1 _ q.2.1.2.2.1 _ q.2.1.2.2.2 q.2.2
+    hbound ω _ q.property.1.1 _ q.property.1.2.1 _ q.property.1.2.2.1 _ q.property.1.2.2.2
+        q.property.2
   have hbdd : ∀ ω, BddAbove (range (F ω)) := fun ω => ⟨M, by rintro _ ⟨q, rfl⟩; exact hF ω q⟩
   have heq : ∀ ω, modulusSup (D ω) I I' r = ⨆ q : C, F ω q := by
     intro ω
     have hR0 : 0 ≤ ⨆ q : C, F ω q := Real.iSup_nonneg fun _ => abs_nonneg _
     have hle : ∀ (u u₁ : I) (v v₁ : I'), dist (u : Pt m) u₁ ≤ r ∧ dist (v : Pt m) v₁ ≤ r →
         |D ω u v - D ω u₁ v₁ - dist (u : Pt m) v + dist (u₁ : Pt m) v₁| ≤ M :=
-      fun u u₁ v v₁ h => hbound ω u u.2 u₁ u₁.2 v v.2 v₁ v₁.2 h
+      fun u u₁ v v₁ h => hbound ω u u.property u₁ u₁.property v v.property v₁ v₁.property h
     apply le_antisymm
     · exact Real.iSup_le (fun u => Real.iSup_le (fun u₁ => Real.iSup_le (fun v => Real.iSup_le
         (fun v₁ => Real.iSup_le (fun h => le_ciSup (hbdd ω)
-          ⟨((u : Pt m), (u₁ : Pt m), (v : Pt m), (v₁ : Pt m)), ⟨u.2, u₁.2, v.2, v₁.2⟩, h⟩) hR0)
+          ⟨((u : Pt m), (u₁ : Pt m), (v : Pt m), (v₁ : Pt m)), ⟨u.property, u₁.property, v.property,
+              v₁.property⟩, h⟩) hR0)
           hR0) hR0) hR0) hR0
     · have hL0 : 0 ≤ modulusSup (D ω) I I' r := Real.iSup_nonneg fun _ => Real.iSup_nonneg
         fun _ => Real.iSup_nonneg fun _ => Real.iSup_nonneg fun _ => Real.iSup_nonneg
@@ -387,8 +391,8 @@ lemma aemeasurable_modulusSup {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
         exact Real.iSup_le (fun e => hle _ _ _ d e) hM0
       · rintro _ ⟨e, rfl⟩
         exact hle _ _ _ _ e
-  have hd : ∀ q q' : C, dist q.1.1 q'.1.1 ≤ dist q q' ∧ dist q.1.2.1 q'.1.2.1 ≤ dist q q' ∧
-      dist q.1.2.2.1 q'.1.2.2.1 ≤ dist q q' ∧ dist q.1.2.2.2 q'.1.2.2.2 ≤ dist q q' := by
+  have hd : ∀ q q' : C, dist q.val.1 q'.val.1 ≤ dist q q' ∧ dist q.val.2.1 q'.val.2.1 ≤ dist q q' ∧
+      dist q.val.2.2.1 q'.val.2.2.1 ≤ dist q q' ∧ dist q.val.2.2.2 q'.val.2.2.2 ≤ dist q q' := by
     intro q q'
     rw [Subtype.dist_eq]
     simp only [Prod.dist_eq]
@@ -402,22 +406,25 @@ lemma aemeasurable_modulusSup {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
       intro a c d ha hc had hcd
       have := mul_le_mul_of_nonneg_right (le_abs_self B) (add_nonneg ha hc)
       nlinarith [abs_nonneg B]
-    have h1 : Continuous fun q : C => D ω q.1.1 q.1.2.2.1 :=
+    have h1 : Continuous fun q : C => D ω q.val.1 q.val.2.2.1 :=
       continuous_of_abs_sub_le (K := 2 * |B|) fun q q' => by
         obtain ⟨h1, -, h3, -⟩ := hd q q'
-        exact (hlip ω _ q.2.1.1 _ q'.2.1.1 _ q.2.1.2.2.1 _ q'.2.1.2.2.1).trans
+        exact (hlip ω _ q.property.1.1 _ q'.property.1.1 _ q.property.1.2.2.1 _
+            q'.property.1.2.2.1).trans
           (hB dist_nonneg dist_nonneg h1 h3)
-    have h2 : Continuous fun q : C => D ω q.1.2.1 q.1.2.2.2 :=
+    have h2 : Continuous fun q : C => D ω q.val.2.1 q.val.2.2.2 :=
       continuous_of_abs_sub_le (K := 2 * |B|) fun q q' => by
         obtain ⟨-, h2, -, h4⟩ := hd q q'
-        exact (hlip ω _ q.2.1.2.1 _ q'.2.1.2.1 _ q.2.1.2.2.2 _ q'.2.1.2.2.2).trans
+        exact (hlip ω _ q.property.1.2.1 _ q'.property.1.2.1 _ q.property.1.2.2.2 _
+            q'.property.1.2.2.2).trans
           (hB dist_nonneg dist_nonneg h2 h4)
-    have h3 : Continuous fun q : C => dist q.1.1 q.1.2.2.1 := by fun_prop
-    have h4 : Continuous fun q : C => dist q.1.2.1 q.1.2.2.2 := by fun_prop
+    have h3 : Continuous fun q : C => dist q.val.1 q.val.2.2.1 := by fun_prop
+    have h4 : Continuous fun q : C => dist q.val.2.1 q.val.2.2.2 := by fun_prop
     exact continuous_abs.comp (((h1.sub h2).sub h3).add h4)
   have hmF : ∀ q : C, AEMeasurable (fun ω => F ω q) P := fun q =>
     continuous_abs.measurable.comp_aemeasurable
-      ((((hm _ q.2.1.1 _ q.2.1.2.2.1).sub (hm _ q.2.1.2.1 _ q.2.1.2.2.2)).sub
+      ((((hm _ q.property.1.1 _ q.property.1.2.2.1).sub
+          (hm _ q.property.1.2.1 _ q.property.1.2.2.2)).sub
         aemeasurable_const).add aemeasurable_const)
   have hfun : (fun ω => modulusSup (D ω) I I' r) = fun ω => ⨆ q : C, F ω q := funext heq
   rw [hfun]

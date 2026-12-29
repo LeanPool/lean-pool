@@ -53,11 +53,11 @@ private theorem locGood_of_path_tests {μ : PtNorm 1} {v : ℝ≥0}
       2 * (4 * B + 1) * (24 * L + 1) / Real.log 2 ≤ C)
     (hcutoff : R ^ aS ≤ (⌈Cs / 2 * R⌉₊ : ℝ) ∧ (⌈Cs / 2 * R⌉₊ : ℝ) + 2 * R ≤ Cs * R ∧
       B * (4 * R) + R ^ aS < c₁ * (⌈Cs / 2 * R⌉₊ : ℝ))
-    (hnorm : ∀ w : Pt 1, μ.1 w ≤ B * ‖w‖)
+    (hnorm : ∀ w : Pt 1, μ.val w ≤ B * ‖w‖)
     (hgeo : ∀ x y : Vertex 1, ∃ γ : (latticeGraph 1).Walk x y,
       γ.IsPath ∧ walkCost ω γ = passageTime ω x y)
     (hgF : ∀ x y : Vertex 1, ‖point x - point p‖ ≤ 2 * R → ‖point y - point p‖ ≤ 2 * R →
-      |(passageTime ω x y : ℝ) - μ.1 (point y - point x)| ≤ R ^ aS)
+      |(passageTime ω x y : ℝ) - μ.val (point y - point x)| ≤ R ^ aS)
     (hgK : ∀ x y : Vertex 1, ‖point x - point p‖ ≤ 2 * R →
       ∀ γ : (latticeGraph 1).Walk x y, γ.IsPath → R ^ aS ≤ γ.length →
         c₁ * γ.length < (walkCost ω γ : ℝ))
@@ -75,9 +75,9 @@ private theorem locGood_of_path_tests {μ : PtNorm 1} {v : ℝ≥0}
       (hy : ‖point y - point p‖ ≤ 2 * R) :
       ∃ γ : (latticeGraph 1).Walk x y, (γ.length : ℝ) ≤ L * (‖point y - point x‖ + s) ∧
         walkCost ω γ = passageTime ω x y ∧
-        (passageTime ω x y : ℝ) ≤ μ.1 (point y - point x) + s := by
+        (passageTime ω x y : ℝ) ≤ μ.val (point y - point x) + s := by
     obtain ⟨γ, hp, heq⟩ := hgeo x y
-    have hfree' : (passageTime ω x y : ℝ) ≤ μ.1 (point y - point x) + s := by
+    have hfree' : (passageTime ω x y : ℝ) ≤ μ.val (point y - point x) + s := by
       linarith only [(abs_le.mp (hgF x y hx hy)).2]
     refine ⟨γ, ?_, heq, hfree'⟩
     by_cases hl : s ≤ (γ.length : ℝ)
@@ -95,7 +95,7 @@ private theorem locGood_of_path_tests {μ : PtNorm 1} {v : ℝ≥0}
   · intro x y hx hy
     obtain ⟨hm₁, hm₂, hm₃⟩ := hcutoff
     have hc' : (passageTime ω x y : ℝ) < c₁ * (⌈Cs / 2 * R⌉₊ : ℝ) := by
-      have hh : μ.1 (point y - point x) ≤ B * (4 * R) :=
+      have hh : μ.val (point y - point x) ≤ B * (4 * R) :=
         (hnorm (point y - point x)).trans (mul_le_mul_of_nonneg_left (by
           linarith only [locTest_norm_displacement_le hx hy]) hB)
       change B * (4 * R) + s < _ at hm₃
@@ -157,45 +157,45 @@ private abbrev LocGoodConsequencesConclusion (F : Measure ℝ≥0) (aS : ℝ) : 
           ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ (N : ℤ), 2 ≤ N → ∀ (p : Vertex 1) (R : ℝ), R₀ ≤ R →
             ∀ ω, LocGood μ v θ aS C c₁ Cs N p R ω →
               (∀ x y : Vertex 1, ‖point x - point p‖ ≤ 2 * R → ‖point y - point p‖ ≤ 2 * R →
-                |(passageTime ω x y : ℝ) - μ.1 (point y - point x)| ≤ R ^ aS ∧
+                |(passageTime ω x y : ℝ) - μ.val (point y - point x)| ≤ R ^ aS ∧
                 ∀ γ : (latticeGraph 1).Walk x y, γ.IsPath → walkCost ω γ = passageTime ω x y →
                   (γ.length : ℝ) ≤ C' * (‖point y - point x‖ + R ^ aS)) ∧
               (∀ x y : Vertex 1, ‖point x - point p‖ ≤ 2 * R → ‖point y - point p‖ ≤ 2 * R →
                 InStrip 0 N x → InStrip 0 N y →
                   (stripTime 0 N ω x y).toReal ≤ C * (‖point y - point x‖ + R ^ aS) ∧
                   (‖point x - point p‖ ≤ R → ‖point y - point p‖ ≤ R → R ^ (0.9 : ℝ) ≤ N →
-                    |(stripTime 0 N ω x y).toReal - μ.1 (point y - point x)| ≤
+                    |(stripTime 0 N ω x y).toReal - μ.val (point y - point x)| ≤
                       C * R ^ (0.85 : ℝ)) ∧
                   (‖point x - point p‖ ≤ R → ‖point y - point p‖ ≤ R →
                     R ≤ C * ‖point y - point x‖ →
                     |((y.2 0 - x.2 0 : ℤ) : ℝ)| ≤ 2 * |((y.1 - x.1 : ℤ) : ℝ)| →
                     (stripTime 0 N ω x y).toReal ≤
-                      μ.1 (point y - point x) + C * R ^ aS * Real.log R)) ∧
+                      μ.val (point y - point x) + C * R ^ aS * Real.log R)) ∧
               (∀ x y : Vertex 1, ‖point x - point p‖ ≤ 2 * R → ∀ γ : (latticeGraph 1).Walk x y,
                 γ.IsPath → R ^ aS ≤ γ.length → (γ.length : ℝ) ≤ Cs * R / 2 →
                   θ * γ.length ≤ heavyCount v ω γ)
 
 private theorem locGood_consequences_core_part1 (F : Measure ℝ≥0) (aS : ℝ)
-    (haS : (1 / 2 : ℝ) < aS) (haS₁ : aS < (0.6 : ℝ)) (cH : ℝ) (hcH : (0 : ℝ) < cH) (c₁ cK : ℝ)
-    (hc₁ : (0 : ℝ) < c₁) (hcK : (0 : ℝ) < cK) (A KS cS : ℝ) (hKS : (0 : ℝ) < KS)
-    (hcS : (0 : ℝ) < cS)
+    (_haS : (1 / 2 : ℝ) < aS) (_haS₁ : aS < (0.6 : ℝ)) (cH : ℝ) (_hcH : (0 : ℝ) < cH) (c₁ cK : ℝ)
+    (_hc₁ : (0 : ℝ) < c₁) (_hcK : (0 : ℝ) < cK) (A KS cS : ℝ) (hKS : (0 : ℝ) < KS)
+    (_hcS : (0 : ℝ) < cS)
     (hcrude : ∀ (P : Measure (Config (1 : ℕ))) [IsProbabilityMeasure P], IsIIDWeights P F → ∀ {Cs
         R s : ℝ} {N : ℤ} {p x y : Vertex (1 : ℕ)}, (12 : ℝ) ≤ Cs → (1 : ℝ) ≤ R → (1 : ℝ) ≤ s → (2
         : ℤ) ≤ N → ‖point x - point p‖ ≤ (2 : ℝ) * R → ‖point y - point p‖ ≤ (2 : ℝ) * R → InStrip
         (0 : ℤ) N x → InStrip (0 : ℤ) N y → (P : Set (Config (1 : ℕ)) → ℝ≥0∞) {ω : Config (1 : ℕ)
         | A * (‖point y - point x‖ + s) < (squareTime Cs p R N true ω x y).toReal} ≤
-        ENNReal.ofReal (KS * Real.exp (-(cS * s)))) (B₀ : ℝ) (hB₀ : (0 : ℝ) < B₀) :
+        ENNReal.ofReal (KS * Real.exp (-(cS * s)))) (B₀ : ℝ) (_hB₀ : (0 : ℝ) < B₀) :
     let B : ℝ := (2 : ℝ) * B₀
     let Cs : ℝ := (12 : ℝ) + (2 : ℝ) * (((4 : ℝ) * B + (2 : ℝ)) / c₁)
     let q : ℝ := aS - (1 / 2 : ℝ)
     let c : ℝ := min (1 : ℝ) (min cK (min cS cH)) / (2 : ℝ)
-    ∀ (_hCs : (12 : ℝ) ≤ Cs) (hc : (0 : ℝ) < c)
+    ∀ (_hCs : (12 : ℝ) ≤ Cs) (_hc : (0 : ℝ) < c)
       (_hrate : (2 : ℝ) * c ≤ (1 : ℝ) ∧ (2 : ℝ) * c ≤ cK ∧ (2 : ℝ) * c ≤ cS ∧ (2 : ℝ) * c ≤ cH)
       (Rf : ℝ) (Rg : ℝ) (Rt : ℝ),
     let R₀ : ℝ := max Rf (max Rg (max Rt (max (4 : ℝ) (Real.exp (1 : ℝ)))))
-    ∀ (hR₀ : (4 : ℝ) ≤ R₀) (P : Measure (Config (1 : ℕ))) [aux1 : IsProbabilityMeasure P]
+    ∀ (_hR₀ : (4 : ℝ) ≤ R₀) (P : Measure (Config (1 : ℕ))) [_aux1 : IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (N : ℤ) (_hN : (2 : ℤ) ≤ N) (p : Vertex (1 : ℕ)) (R : ℝ)
-      (hR : R₀ ≤ R) (_hs : (1 : ℝ) ≤ R ^ aS) (hR₁ : (1 : ℝ) ≤ R) (hRpos : (0 : ℝ) < R),
+      (_hR : R₀ ≤ R) (_hs : (1 : ℝ) ≤ R ^ aS) (_hR₁ : (1 : ℝ) ≤ R) (_hRpos : (0 : ℝ) < R),
     let s : ℝ := R ^ aS
     ∀ (_hRq : R ^ q ≤ s),
     let e : ℝ := Real.exp (-(c * R ^ q))
@@ -310,7 +310,7 @@ private theorem locGood_consequences_core (F : Measure ℝ≥0) [IsProbabilityMe
       ((le_max_of_le_right (le_max_of_le_right (le_max_of_le_right (le_max_right _ _)))).trans hR)
     let e := Real.exp (-(c * R ^ q))
     let BadF (x y : Vertex 1) : Set (Config 1) :=
-      {ω | s < |(passageTime ω x y : ℝ) - μ.1 (point y - point x)|}
+      {ω | s < |(passageTime ω x y : ℝ) - μ.val (point y - point x)|}
     let BadK (x : Vertex 1) : Set (Config 1) :=
       {ω | ∃ (y : Vertex 1) (γ : (latticeGraph 1).Walk x y), γ.IsPath ∧ m ≤ γ.length ∧
         (walkCost ω γ : ℝ) ≤ c₁ * γ.length}
@@ -373,7 +373,7 @@ private theorem locGood_consequences_core (F : Measure ℝ≥0) [IsProbabilityMe
       apply hbad
       have hgF (x y : Vertex 1) (hx : ‖point x - point p‖ ≤ 2 * R)
           (hy : ‖point y - point p‖ ≤ 2 * R) :
-          |(passageTime ω x y : ℝ) - μ.1 (point y - point x)| ≤ s :=
+          |(passageTime ω x y : ℝ) - μ.val (point y - point x)| ≤ s :=
         le_of_not_gt fun h => hn (Or.inl (Or.inl (Or.inl ⟨x, y, hx, hy, h⟩)))
       have hgK (x y : Vertex 1) (hx : ‖point x - point p‖ ≤ 2 * R)
           (γ : (latticeGraph 1).Walk x y) (hp : γ.IsPath) (hl : s ≤ γ.length) :
@@ -432,20 +432,20 @@ theorem locGood_consequences (F : Measure ℝ≥0) [IsProbabilityMeasure F]
           ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ (N : ℤ), 2 ≤ N → ∀ (p : Vertex 1) (R : ℝ), R₀ ≤ R →
             ∀ ω, LocGood μ v θ aS C c₁ Cs N p R ω →
               (∀ x y : Vertex 1, ‖point x - point p‖ ≤ 2 * R → ‖point y - point p‖ ≤ 2 * R →
-                |(passageTime ω x y : ℝ) - μ.1 (point y - point x)| ≤ R ^ aS ∧
+                |(passageTime ω x y : ℝ) - μ.val (point y - point x)| ≤ R ^ aS ∧
                 ∀ γ : (latticeGraph 1).Walk x y, γ.IsPath → walkCost ω γ = passageTime ω x y →
                   (γ.length : ℝ) ≤ C' * (‖point y - point x‖ + R ^ aS)) ∧
               (∀ x y : Vertex 1, ‖point x - point p‖ ≤ 2 * R → ‖point y - point p‖ ≤ 2 * R →
                 InStrip 0 N x → InStrip 0 N y →
                   (stripTime 0 N ω x y).toReal ≤ C * (‖point y - point x‖ + R ^ aS) ∧
                   (‖point x - point p‖ ≤ R → ‖point y - point p‖ ≤ R → R ^ (0.9 : ℝ) ≤ N →
-                    |(stripTime 0 N ω x y).toReal - μ.1 (point y - point x)| ≤
+                    |(stripTime 0 N ω x y).toReal - μ.val (point y - point x)| ≤
                       C * R ^ (0.85 : ℝ)) ∧
                   (‖point x - point p‖ ≤ R → ‖point y - point p‖ ≤ R →
                     R ≤ C * ‖point y - point x‖ →
                     |((y.2 0 - x.2 0 : ℤ) : ℝ)| ≤ 2 * |((y.1 - x.1 : ℤ) : ℝ)| →
                     (stripTime 0 N ω x y).toReal ≤
-                      μ.1 (point y - point x) + C * R ^ aS * Real.log R)) ∧
+                      μ.val (point y - point x) + C * R ^ aS * Real.log R)) ∧
               (∀ x y : Vertex 1, ‖point x - point p‖ ≤ 2 * R → ∀ γ : (latticeGraph 1).Walk x y,
                 γ.IsPath → R ^ aS ≤ γ.length → (γ.length : ℝ) ≤ Cs * R / 2 →
                   θ * γ.length ≤ heavyCount v ω γ) :=

@@ -36,7 +36,7 @@ private theorem cor_contact_zero_inStrip (N : ℤ) (x : Vertex 1) :
     corInStrip 0 0 N x ↔ InStrip 0 N x := by
   simp only [corInStrip, corColumn, zero_mul, add_zero, InStrip]
 
-theorem cor_contact_zero_vertical (μ : PtNorm 1) : corVertical μ 0 = μ.1 (pt2 0 1) := by
+theorem cor_contact_zero_vertical (μ : PtNorm 1) : corVertical μ 0 = μ.val (pt2 0 1) := by
   rw [corVertical, cor_contact_zero_vtx]
   congr 1
   apply WithLp.ofLp_injective

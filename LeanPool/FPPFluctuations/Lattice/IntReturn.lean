@@ -85,7 +85,7 @@ private abbrev IntLimitSupportingSlopeInput
       envelopeB μ (1 / 10) 1 (n j) (t j) ≤ K * scaleR μ (n j) (t j)) (_hneg : intNoNegative P μ n
       t) (L : {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace) (Ldisc : ℕ → {h : ℚ // 0 < h} →
       ProbabilityMeasure intEpiSpace) (_hmap : ∀ j h, (Ldisc j h : Measure intEpiSpace) = P.map
-      (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.1 (n j)))) (_hlim : ∀ h, Tendsto (fun j
+      (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.val (n j)))) (_hlim : ∀ h, Tendsto (fun j
       => Ldisc j h) atTop (𝓝 (L h))), ∃ γ : ℝ, |γ| ≤ 1 ∧ ∀ h, ∀ᵐ E ∂(L h : Measure intEpiSpace), ∀
       x y z : ℝ, intEpiReach E x y z → γ * (y - x) ≤ z
 
@@ -166,7 +166,7 @@ private abbrev IntLimitPointIntegrableInput
       envelopeB μ (1 / 10) 1 (n j) (t j) ≤ K * scaleR μ (n j) (t j)) (L : {h : ℚ // 0 < h} →
       ProbabilityMeasure intEpiSpace) (Ldisc : ℕ → {h : ℚ // 0 < h} → ProbabilityMeasure
       intEpiSpace) (_hmap : ∀ j h, (Ldisc j h : Measure intEpiSpace) = P.map (intNaturalEpi μ (n
-      j) (t j) (hq j) (intDuration h.1 (n j)))) (_hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop
+      j) (t j) (hq j) (intDuration h.val (n j)))) (_hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop
       (𝓝 (L h))) (γ : ℝ) (_hsupport : ∀ h, ∀ᵐ E ∂(L h : Measure intEpiSpace), ∀ x y z : ℝ,
       intEpiReach E x y z → γ * (y - x) ≤ z), ∀ y : ℝ, |y| ≤ 1 →
           let h : {h : ℚ // 0 < h} := ⟨1, zero_lt_one⟩
@@ -204,7 +204,7 @@ private abbrev IntReturnPinProfileInput
       (n j) (t j) ≤ K * scaleR μ (n j) (t j)) (L : {h : ℚ // 0 < h} → ProbabilityMeasure
       intEpiSpace) (Ldisc : ℕ → {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace) (_hmap : ∀ j h,
       (Ldisc j h : Measure intEpiSpace) = P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration
-      h.1 (n j)))) (_hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop (𝓝 (L h))) (γ v σ C r₀ : ℝ)
+      h.val (n j)))) (_hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop (𝓝 (L h))) (γ v σ C r₀ : ℝ)
       (_hγ : |γ| ≤ 1) (_hσ : |σ| = 1) (_hC : 0 < C) (_hr₀ : 0 < r₀) (_hsupport : ∀ h, ∀ᵐ E ∂(L h :
       Measure intEpiSpace), ∀ x y z : ℝ, intEpiReach E x y z → γ * (y - x) ≤ z) (_hmean : ∀ x r :
       ℝ, 0 < r → r ≤ r₀ →
@@ -367,7 +367,7 @@ theorem int_cheap_subseq_of_envelope_le_of_inputs
       envelopeB μ (1 / 10) 1 (n j) (t j) ≤ K * scaleR μ (n j) (t j)) (_hneg : intNoNegative P μ n
       t) (L : {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace) (Ldisc : ℕ → {h : ℚ // 0 < h} →
       ProbabilityMeasure intEpiSpace) (_hmap : ∀ j h, (Ldisc j h : Measure intEpiSpace) = P.map
-      (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.1 (n j)))) (_hlim : ∀ h, Tendsto (fun j
+      (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.val (n j)))) (_hlim : ∀ h, Tendsto (fun j
       => Ldisc j h) atTop (𝓝 (L h))), ∃ γ : ℝ, |γ| ≤ 1 ∧ ∀ h, ∀ᵐ E ∂(L h : Measure intEpiSpace), ∀
       x y z : ℝ, intEpiReach E x y z → γ * (y - x) ≤ z)
     (h_int_limit_epi_symmetries : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (P : Measure
@@ -425,7 +425,7 @@ theorem int_cheap_subseq_of_envelope_le_of_inputs
       envelopeB μ (1 / 10) 1 (n j) (t j) ≤ K * scaleR μ (n j) (t j)) (L : {h : ℚ // 0 < h} →
       ProbabilityMeasure intEpiSpace) (Ldisc : ℕ → {h : ℚ // 0 < h} → ProbabilityMeasure
       intEpiSpace) (_hmap : ∀ j h, (Ldisc j h : Measure intEpiSpace) = P.map (intNaturalEpi μ (n
-      j) (t j) (hq j) (intDuration h.1 (n j)))) (_hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop
+      j) (t j) (hq j) (intDuration h.val (n j)))) (_hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop
       (𝓝 (L h))) (γ : ℝ) (_hsupport : ∀ h, ∀ᵐ E ∂(L h : Measure intEpiSpace), ∀ x y z : ℝ,
       intEpiReach E x y z → γ * (y - x) ≤ z), ∀ y : ℝ, |y| ≤ 1 →
           let h : {h : ℚ // 0 < h} := ⟨1, zero_lt_one⟩
@@ -453,7 +453,7 @@ theorem int_cheap_subseq_of_envelope_le_of_inputs
       (n j) (t j) ≤ K * scaleR μ (n j) (t j)) (L : {h : ℚ // 0 < h} → ProbabilityMeasure
       intEpiSpace) (Ldisc : ℕ → {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace) (_hmap : ∀ j h,
       (Ldisc j h : Measure intEpiSpace) = P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration
-      h.1 (n j)))) (_hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop (𝓝 (L h))) (γ v σ C r₀ : ℝ)
+      h.val (n j)))) (_hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop (𝓝 (L h))) (γ v σ C r₀ : ℝ)
       (_hγ : |γ| ≤ 1) (_hσ : |σ| = 1) (_hC : 0 < C) (_hr₀ : 0 < r₀) (_hsupport : ∀ h, ∀ᵐ E ∂(L h :
       Measure intEpiSpace), ∀ x y z : ℝ, intEpiReach E x y z → γ * (y - x) ≤ z) (_hmean : ∀ x r :
       ℝ, 0 < r → r ≤ r₀ →

@@ -50,7 +50,7 @@ private theorem rough_window_measure_le (F : Measure ℝ≥0) [IsProbabilityMeas
   F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (t κ : ℝ) (hκ : 0 < κ)
-    (hb : |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - κ)
+    (hb : |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - κ)
     (N s : ℕ) (hs : 2 ≤ s) (hsN : s ≤ N) (i j : ℤ) (hsW : |(i : ℝ) - j| ≤ scaleW μ s t)
     (Z : Config 1 → ℝ) (v u Cz Ck p₁ p : ℝ) (hCz : 0 < Cz) (hCk : 0 < Ck) (hp₁₀ : 0 ≤ p₁)
     (hpz : Cz ≤ p) (hpk : p₁ ≤ p) (hv : 1 ≤ v) (hZ₁ : ∀ ω, 1 ≤ Z ω)
@@ -253,7 +253,7 @@ private abbrev ExistsAbsDerivSlopeCostLeOfUsefulInput : Prop :=
       (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (T : ℝ),
       ∃ κ : ℝ, 0 < κ ∧ ∀ t : ℝ, |t| ≤ T →
-        |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - κ
+        |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - κ
 
 /-- The proof of `rough_integer_increment_of_inputs`, stated with names for its long hypotheses.
 -/
@@ -508,7 +508,7 @@ private theorem rough_integer_increment_of_inputs
       (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (T : ℝ),
       ∃ κ : ℝ, 0 < κ ∧ ∀ t : ℝ, |t| ≤ T →
-        |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - κ)
+        |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - κ)
     (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
@@ -596,7 +596,7 @@ theorem profile_root_increment_of_useful_of_inputs
       (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (T : ℝ),
       ∃ κ : ℝ, 0 < κ ∧ ∀ t : ℝ, |t| ≤ T →
-        |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - κ)
+        |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - κ)
     (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
@@ -693,7 +693,7 @@ theorem profile_holder_of_useful_of_inputs
       (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (T : ℝ),
       ∃ κ : ℝ, 0 < κ ∧ ∀ t : ℝ, |t| ≤ T →
-        |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - κ)
+        |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - κ)
     (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (α : ℝ) (hα : 0 < α) (hα' : α < 1 / 2) :

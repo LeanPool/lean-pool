@@ -785,10 +785,10 @@ private abbrev VisitSetIndependentFarOfUsefulInput : Prop :=
 
 private theorem twinEvent_le_of_useful_of_inputs_core_part1 (F : Measure ℝ≥0)
     [IsProbabilityMeasure F] (P : Measure (Config (1 : ℕ))) [IsProbabilityMeasure P]
-    (hP : IsIIDWeights P F) (μ : PtNorm (1 : ℕ)) (η : ℝ) (hη : (0 : ℝ) < η)
-    (hη' : η < (1 / 2 : ℝ)) :
+    (hP : IsIIDWeights P F) (μ : PtNorm (1 : ℕ)) (η : ℝ) (_hη : (0 : ℝ) < η)
+    (_hη' : η < (1 / 2 : ℝ)) :
     let γ : ℝ := η / (10 : ℝ)
-    ∀ (_hγ : (0 : ℝ) < γ) (_hγ' : γ ≤ (1 / 4 : ℝ)) (B₀ : ℝ) (cv : ℝ) (Cv : ℝ) (hB₀ : (0 : ℝ) < B₀)
+    ∀ (_hγ : (0 : ℝ) < γ) (_hγ' : γ ≤ (1 / 4 : ℝ)) (B₀ : ℝ) (cv : ℝ) (Cv : ℝ) (_hB₀ : (0 : ℝ) < B₀)
       (_hcv : (0 : ℝ) < cv) (_hCv : (0 : ℝ) < Cv) (mv : ℕ)
       (_hvariation : ∀ (t : ℝ), |t| ≤ (5 / 4 : ℝ) → ∀ (s m : ℕ), mv ≤ m → (2 : ℕ) ≤ s / m → ∀ (a :
           ℤ) (cut : ℕ → ℤ), cut (0 : ℕ) = a → cut m = a + (↑s : ℤ) → (∀ j < m, (↑s : ℝ) / ((2 : ℝ)
@@ -819,7 +819,7 @@ private theorem twinEvent_le_of_useful_of_inputs_core_part1 (F : Measure ℝ≥0
     let B : ℕ := ⌈B₀⌉₊
     let D : ℝ := (10 : ℝ) * (↑B : ℝ) + (3 : ℝ)
     let L : ℝ := (20 : ℝ) * (Cf + (1 : ℝ))
-    ∀ (hB : B₀ ≤ (↑B : ℝ)) (_hBp : (0 : ℕ) < B) (r₀ : ℝ) (n₀ : ℕ) (lam₀ : ℝ)
+    ∀ (_hB : B₀ ≤ (↑B : ℝ)) (_hBp : (0 : ℕ) < B) (r₀ : ℝ) (n₀ : ℕ) (lam₀ : ℝ)
       (_hnear : ∀ (t : ℝ), |t| ≤ (5 / 4 : ℝ) → ∀ (r : ℝ), (0 : ℝ) < r → r ≤ r₀ → ∀ (n : ℕ), n₀ ≤ n
           → ∀ (lam : ℝ), (0 : ℝ) ≤ lam → lam ≤ lam₀ → ∀ (a : ℤ) (h : ℝ), (P.prod P : Set (Config
           (1 : ℕ) × Config (1 : ℕ)) → ℝ≥0∞) {z : Config (1 : ℕ) × Config (1 : ℕ) | ∃ y₁ ∈ visitSet
@@ -830,12 +830,12 @@ private theorem twinEvent_le_of_useful_of_inputs_core_part1 (F : Measure ℝ≥0
           ∧ (↑b : ℝ) ^ γ * Real.exp (-(cf / (2 : ℝ)) * (↑b : ℝ) ^ γ) < (1 : ℝ)),
     let C : ℝ := max ((↑n₀ : ℝ) + (2 : ℝ)) (Cv + (10 : ℝ) * Cf + (1 : ℝ))
     let c : ℝ := min (1 : ℝ) (min cv (cf / (2 : ℝ)))
-    ∀ (hCc : (↑n₀ : ℝ) + (2 : ℝ) ≤ C) (hCp : (0 : ℝ) < C) (t : ℝ) (_ht : |t| ≤ (5 / 4 : ℝ))
-      (m : ℕ) (hm : max mv (max M (1 : ℕ)) ≤ m) (n : ℕ) (hn : C * (↑m : ℝ) ^ (2 : ℕ) ≤ (↑n : ℝ))
-      (a : ℤ) (h : ℝ) (hm₁ : (1 : ℕ) ≤ m) (hmp : (0 : ℕ) < m) (hmr : (0 : ℝ) < (↑m : ℝ))
-      (hmR : (1 : ℝ) ≤ (↑m : ℝ)) (_hmM : M ≤ m),
+    ∀ (_hCc : (↑n₀ : ℝ) + (2 : ℝ) ≤ C) (_hCp : (0 : ℝ) < C) (t : ℝ) (_ht : |t| ≤ (5 / 4 : ℝ))
+      (m : ℕ) (_hm : max mv (max M (1 : ℕ)) ≤ m) (n : ℕ) (_hn : C * (↑m : ℝ) ^ (2 : ℕ) ≤ (↑n : ℝ))
+      (a : ℤ) (h : ℝ) (_hm₁ : (1 : ℕ) ≤ m) (_hmp : (0 : ℕ) < m) (_hmr : (0 : ℝ) < (↑m : ℝ))
+      (_hmR : (1 : ℝ) ≤ (↑m : ℝ)) (_hmM : M ≤ m),
     let l : ℕ := n / m
-    ∀ (hlN : n₀ + (2 : ℕ) ≤ l) (_hl : (2 : ℕ) ≤ l) (hln : l ≤ n) (_hnr : (1 : ℕ) ≤ n),
+    ∀ (_hlN : n₀ + (2 : ℕ) ≤ l) (_hl : (2 : ℕ) ≤ l) (_hln : l ≤ n) (_hnr : (1 : ℕ) ≤ n),
     (P : Set (Config (1 : ℕ)) → ℝ≥0∞) (twinEvent μ t h a n (↑m : ℝ) γ) ≤ ENNReal.ofReal (C *
         Real.exp (-(c * (↑m : ℝ) ^ γ))) := by
   intro γ hγ hγ' B₀ cv Cv hB₀ hcv hCv mv hvariation cf Cf hCf hfull g hg hgrowth B D L hB hBp r₀

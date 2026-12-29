@@ -38,8 +38,8 @@ noncomputable def deficit (μ : PlaneNorm) (n : ℕ+) (a : Plane) (B : ℝ) (ω 
   ⨆ xy : {xy : MetricGraphPoint × MetricGraphPoint //
     (∀ i : Fin 2, |xy.1.val i - a i| ≤ B * (n : ℝ)) ∧
     (∀ i : Fin 2, |xy.2.val i - a i| ≤ B * (n : ℝ))},
-    ENNReal.ofReal (μ.1 (xy.1.2.val - xy.1.1.val) -
-      (metricGraphPassageTime ω xy.1.1 xy.1.2 : ℝ))
+    ENNReal.ofReal (μ.val (xy.val.2.val - xy.val.1.val) -
+      (metricGraphPassageTime ω xy.val.1 xy.val.2 : ℝ))
 
 theorem measurable_deficit (a : Plane) (B : ℝ) : Measurable (deficit μ n a B) :=
 by
@@ -94,7 +94,7 @@ theorem raw_bound (π : RoadPair P g n) (c : RoadCopy Λ) (i : ℤ) (j : ℕ) (h
     (a : Plane) (B M : ℝ) (hM : 0 ≤ M)
     (hK : ∫⁻ x : World π.U Λ, deficit μ n a B x.1 ∂(worldLaw P π.U Λ) ≤ ENNReal.ofReal M)
     (hbox : ∀ᵐ x ∂(worldLaw P π.U Λ), ∀ t : ℝ,
-      (i : ℝ) ≤ (copyWalk π c x).1.2 t → (copyWalk π c x).1.2 t ≤ (i : ℝ) + 100 →
+      (i : ℝ) ≤ (copyWalk π c x).val.2 t → (copyWalk π c x).val.2 t ≤ (i : ℝ) + 100 →
       ∀ k : Fin 2, |walkPoint (copyWalk π c x) t k - a k| ≤ B * (n : ℝ)) :
     ∫⁻ x, ENNReal.ofReal |copyForward π c x i j| ∂(worldLaw P π.U Λ) ≤
       ENNReal.ofReal (100 * π.value + 2 * M) := by
@@ -107,7 +107,7 @@ theorem raw_bound (π : RoadPair P g n) (c : RoadCopy Λ) (i : ℤ) (j : ℕ) (h
   change (∫ x, K x ∂ν) ≤ M at hKM
   have hlo : ∀ᵐ x ∂ν, -K x ≤ Q x := by
     filter_upwards [hbox, hKf] with x hx hf
-    have hc (t : ℝ) : (copyWalk π c x).1.2 (copyCut π c x t) = t :=
+    have hc (t : ℝ) : (copyWalk π c x).val.2 (copyCut π c x t) = t :=
       Roads.clock_cutParameter (copyWalk π c x) t
     have hmono := Roads.monotone_cutParameter (copyWalk π c x)
     have hij : (i : ℝ) ≤ (i : ℝ) + j := by linarith only [Nat.cast_nonneg (α := ℝ) j]

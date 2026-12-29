@@ -64,7 +64,7 @@ private abbrev PowTreeExistsEdgeEnvelopeConclusion (P : Measure (Config 1))
                 V ω + s * max
                   (slopeCost μ l - slopeCost μ t - deriv (slopeCost μ) t * (l - t))
                   (slopeCost μ u - slopeCost μ t - deriv (slopeCost μ) t * (u - t)) +
-                14 * μ.1 (pt2 0 1)
+                14 * μ.val (pt2 0 1)
 
 /-- The proof of `powTree_exists_edge_envelope`, stated with names for its long hypotheses and its
 conclusion. -/
@@ -297,7 +297,7 @@ theorem powTree_exists_edge_envelope
                 V ω + s * max
                   (slopeCost μ l - slopeCost μ t - deriv (slopeCost μ) t * (l - t))
                   (slopeCost μ u - slopeCost μ t - deriv (slopeCost μ) t * (u - t)) +
-                14 * μ.1 (pt2 0 1) :=
+                14 * μ.val (pt2 0 1) :=
   powTree_exists_edge_envelope_core F hexp hatom P hP μ hμ hC1 hC htail
 
 end FPPLattice

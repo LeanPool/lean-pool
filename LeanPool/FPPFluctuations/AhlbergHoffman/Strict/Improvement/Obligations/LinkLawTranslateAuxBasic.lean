@@ -42,7 +42,7 @@ variable {P : Measure Config} [IsProbabilityMeasure P] {μ : PlaneNorm} {f : Fla
 /-- `p` corresponds to `q` by the occurrence shift `k`, the clock shift `i` and the translation `z`.
 -/
 def Corr (p q : ParametrizedWalk) (k i : ℤ) (z : ℤ × ℤ) : Prop :=
-  (∀ m : ℤ, p.1.1 (m + k) = q.1.1 m + z) ∧ ∀ t : ℝ, p.1.2 (t + (k : ℝ)) = q.1.2 t + (i : ℝ)
+  (∀ m : ℤ, p.val.1 (m + k) = q.val.1 m + z) ∧ ∀ t : ℝ, p.val.2 (t + (k : ℝ)) = q.val.2 t + (i : ℝ)
 
 theorem Corr.comp {p q r : ParametrizedWalk} {k i : ℤ} {z : ℤ × ℤ} {k' i' : ℤ} {z' : ℤ × ℤ}
     (h1 : Corr p q k i z) (h2 : Corr q r k' i' z') : Corr p r (k + k') (i + i') (z + z') := by
@@ -80,7 +80,7 @@ theorem Corr.cut_int {p q : ParametrizedWalk} {k i : ℤ} {z : ℤ × ℤ} (hc :
   exact this
 
 theorem Corr.floor {p q : ParametrizedWalk} {k i : ℤ} {z : ℤ × ℤ} (hc : Corr p q k i z) (u : ℝ) :
-    ⌊p.1.2 (u + (k : ℝ))⌋ = ⌊q.1.2 u⌋ + i := by
+    ⌊p.val.2 (u + (k : ℝ))⌋ = ⌊q.val.2 u⌋ + i := by
   rw [hc.2 u, Int.floor_add_intCast]
 
 /-! ### The forward excess, gauge and corrected cost of a copy -/
@@ -146,8 +146,8 @@ theorem gaugeAt_corr {cx : RoadCopy Λ} {cy : RoadCopy Λ'} {x : World π.U Λ} 
   unfold gaugeAt
   simp only []
   rw [hfl, h.gauge, periodSlope_corr h]
-  have e1 : (copyWalk π cx x).1.2 (u + (k : ℝ)) - ((⌊(copyWalk π cy y).1.2 u⌋ + i : ℤ) : ℝ) =
-      (copyWalk π cy y).1.2 u - ((⌊(copyWalk π cy y).1.2 u⌋ : ℤ) : ℝ) := by
+  have e1 : (copyWalk π cx x).val.2 (u + (k : ℝ)) - ((⌊(copyWalk π cy y).val.2 u⌋ + i : ℤ) : ℝ) =
+      (copyWalk π cy y).val.2 u - ((⌊(copyWalk π cy y).val.2 u⌋ : ℤ) : ℝ) := by
     rw [hclock]
     push_cast
     ring

@@ -36,7 +36,7 @@ theorem corCoarse_measure_lower_pair_le (F : Measure ℝ≥0) [IsProbabilityMeas
       ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
       ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ (r : ℝ), R ≤ r →
       ∀ (x y : Vertex 1), ‖point y - point x‖ ≤ 6 * r → ∀ A : Set (Edge 1),
-        P {ω | (corTimeIn A ω x y : EReal) < ((μ.1 (point (y - x)) - ε * r : ℝ) : EReal)} ≤
+        P {ω | (corTimeIn A ω x y : EReal) < ((μ.val (point (y - x)) - ε * r : ℝ) : EReal)} ≤
           ENNReal.ofReal (Real.exp (-(d * r))) := by
   obtain ⟨D, hD, htail⟩ := measure_abs_passageTime_sub_integral_gt_le F hW
   obtain ⟨_, _, hmean⟩ := integral_passageTime_sub_timeConstant_bounds F hW
@@ -55,8 +55,8 @@ theorem corCoarse_measure_lower_pair_le (F : Measure ℝ≥0) [IsProbabilityMeas
   have hdr : 1 ≤ d * r := by
     rw [← mul_inv_cancel₀ hd.ne']
     exact mul_le_mul_of_nonneg_left ((le_max_right _ _).trans hr) hd.le
-  have hsub : {ω | (corTimeIn A ω x y : EReal) < ((μ.1 (point (y - x)) - ε * r : ℝ) : EReal)}
-      ⊆ {ω | (passageTime ω x y : ℝ) < μ.1 (point (y - x)) - ε * r} := by
+  have hsub : {ω | (corTimeIn A ω x y : EReal) < ((μ.val (point (y - x)) - ε * r : ℝ) : EReal)}
+      ⊆ {ω | (passageTime ω x y : ℝ) < μ.val (point (y - x)) - ε * r} := by
     intro ω hω
     have hle : (passageTime ω x y : ℝ≥0∞) ≤ corTimeIn A ω x y :=
       le_iInf₂ fun γ _ => ENNReal.coe_le_coe.mpr (passageTime_le_walkCost ω γ)
@@ -65,7 +65,7 @@ theorem corCoarse_measure_lower_pair_le (F : Measure ℝ≥0) [IsProbabilityMeas
   refine (measure_mono (μ := P) hsub).trans ?_
   by_cases heq : x = y
   · subst y
-    have hbad : {ω : Config 1 | (passageTime ω x x : ℝ) < μ.1 (point (x - x)) - ε * r} = ∅ := by
+    have hbad : {ω : Config 1 | (passageTime ω x x : ℝ) < μ.val (point (x - x)) - ε * r} = ∅ := by
       ext ω
       simp only [mem_ofPred_eq, passageTime_self, NNReal.coe_zero, sub_self, point_zero, map_zero,
         zero_sub,
@@ -89,7 +89,7 @@ theorem corCoarse_measure_lower_pair_le (F : Measure ℝ≥0) [IsProbabilityMeas
   have hlo := (hmean P hP μ hμ x y heq).1
   refine (measure_mono ?_).trans (htail P hP x y heq (d * r) hdr)
   intro ω hω
-  change (passageTime ω x y : ℝ) < μ.1 (point (y - x)) - ε * r at hω
+  change (passageTime ω x y : ℝ) < μ.val (point (y - x)) - ε * r at hω
   rw [point_sub] at hω
   change _ < |(passageTime ω x y : ℝ) - ∫ ω', (passageTime ω' x y : ℝ) ∂P|
   have hneg := neg_le_abs ((passageTime ω x y : ℝ) - ∫ ω', (passageTime ω' x y : ℝ) ∂P)

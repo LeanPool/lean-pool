@@ -71,14 +71,14 @@ theorem measurable_rule_of_data (Dr : ℝ) (conn : ∀ a b : ℤ × ℤ, grid.Wa
     (¬ ∃ w : AnyWalk, bc m x = some w ∧ good m w) → W m = blk m ∧ ∀ y : ℝ, θ m y = (T m : ℝ) +
     ((T (m + 1) : ℝ) - (T m : ℝ)) * (y / ((blk m).length : ℝ))) ∧ (∀ m : ℤ, idx (m + 1) = idx m +
     ((conn (W (m - 1)).finish (W m).start).length : ℤ) + ((W m).length : ℤ)) ∧ (∀ (m : ℤ) (i : ℕ),
-    i ≤ (conn (W (m - 1)).finish (W m).start).length → (Rw x).1.1 (idx m + (i : ℤ) + k) =
+    i ≤ (conn (W (m - 1)).finish (W m).start).length → (Rw x).val.1 (idx m + (i : ℤ) + k) =
     (conn (W (m - 1)).finish (W m).start).getVert i) ∧ (∀ (m : ℤ) (i : ℕ), i ≤ (W m).length →
-    (Rw x).1.1 (idx m + ((conn (W (m - 1)).finish (W m).start).length : ℤ) + (i : ℤ) + k) =
+    (Rw x).val.1 (idx m + ((conn (W (m - 1)).finish (W m).start).length : ℤ) + (i : ℤ) + k) =
     (W m).2.2.getVert i) ∧ (∀ (m : ℤ) (y : ℝ), 0 ≤ y → y ≤
-    ((conn (W (m - 1)).finish (W m).start).length : ℝ) → (Rw x).1.2 (((idx m + k : ℤ) : ℝ) + y) =
-    (T m : ℝ) / Dr) ∧ (∀ (m : ℤ) (y : ℝ), 0 ≤ y → y ≤ ((W m).length : ℝ) → (Rw x).1.2
+    ((conn (W (m - 1)).finish (W m).start).length : ℝ) → (Rw x).val.2 (((idx m + k : ℤ) : ℝ) + y) =
+    (T m : ℝ) / Dr) ∧ (∀ (m : ℤ) (y : ℝ), 0 ≤ y → y ≤ ((W m).length : ℝ) → (Rw x).val.2
     (((idx m + ((conn (W (m - 1)).finish (W m).start).length : ℤ) + k : ℤ) : ℝ) + y) = θ m y /
-    Dr)) : Measurable (fun x => (Rw x).1) := by
+    Dr)) : Measurable (fun x => (Rw x).val) := by
   classical
   choose k idx W T θ good h0 hT hgood hWg hWn hidx hv1 hv2 hc1 hc2 using hRw
   have hkey : ∀ m, Measurable (fun x => (Tc m x, Tc (m + 1) x, bc m x)) := fun m =>
@@ -173,7 +173,7 @@ theorem measurable_rule_of_data (Dr : ℝ) (conn : ∀ a b : ℤ × ℤ, grid.Wa
   have hkey' : ∀ m, Measurable (fun x => (idx x m, W x (m - 1), W x m)) := fun m =>
     (hidxm m).prodMk ((hWm (m - 1)).prodMk (hWm m))
   -- the unshifted vertex at a label
-  have hV : ∀ s : ℤ, Measurable (fun x => (Rw x).1.1 (s + k x)) := by
+  have hV : ∀ s : ℤ, Measurable (fun x => (Rw x).val.1 (s + k x)) := by
     intro s
     refine measurable_of_cover (S := fun m => {x | idx x m ≤ s ∧ s < idx x (m + 1)}) (hSmeas s)
       (fun x => hcell x s) (G := fun m x => vertexAt conn s (idx x m, W x (m - 1), W x m))
@@ -184,13 +184,13 @@ theorem measurable_rule_of_data (Dr : ℝ) (conn : ∀ a b : ℤ × ℤ, grid.Wa
     dsimp only [vertexAt]
     split_ifs with hle
     · rw [← hv1 x m _ hle]
-      exact congrArg (Rw x).1.1 (by omega)
+      exact congrArg (Rw x).val.1 (by omega)
     · have hle' : (s - idx x m).toNat - (conn (W x (m - 1)).finish (W x m).start).length ≤
           (W x m).length := by omega
       rw [← hv2 x m _ hle']
-      exact congrArg (Rw x).1.1 (by omega)
+      exact congrArg (Rw x).val.1 (by omega)
   -- the unshifted clock at a parameter
-  have hF : ∀ u : ℝ, Measurable (fun x => (Rw x).1.2 (u + (k x : ℝ))) := by
+  have hF : ∀ u : ℝ, Measurable (fun x => (Rw x).val.2 (u + (k x : ℝ))) := by
     intro u
     refine measurable_of_cover (S := fun m => {x | idx x m ≤ ⌊u⌋ ∧ ⌊u⌋ < idx x (m + 1)}) (hSmeas
       ⌊u⌋) (fun x => hcell x ⌊u⌋) (G := fun m x => if u - ((idx x m : ℤ) : ℝ) ≤
@@ -230,13 +230,13 @@ theorem measurable_rule_of_data (Dr : ℝ) (conn : ∀ a b : ℤ × ℤ, grid.Wa
   -- the normalization is measurable
   have hkm : Measurable k := by
     refine measurable_to_countable' fun κ => ?_
-    have hset : k ⁻¹' {κ} = {x | (Rw x).1.2 ((-(κ : ℝ) - 1) + (k x : ℝ)) < 0} ∩
-        {x | 0 ≤ (Rw x).1.2 (-(κ : ℝ) + (k x : ℝ))} := by
+    have hset : k ⁻¹' {κ} = {x | (Rw x).val.2 ((-(κ : ℝ) - 1) + (k x : ℝ)) < 0} ∩
+        {x | 0 ≤ (Rw x).val.2 (-(κ : ℝ) + (k x : ℝ))} := by
       ext x
       simp only [mem_preimage, mem_singleton_iff, mem_inter_iff, mem_ofPred_eq]
-      have hmon := (Rw x).2.2.1
-      have hneg : (Rw x).1.2 (-1) < 0 := (Rw x).2.2.2.2.2.2.1
-      have hnn : 0 ≤ (Rw x).1.2 0 := (Rw x).2.2.2.2.2.2.2
+      have hmon := (Rw x).property.2.1
+      have hneg : (Rw x).val.2 (-1) < 0 := (Rw x).property.2.2.2.2.2.1
+      have hnn : 0 ≤ (Rw x).val.2 0 := (Rw x).property.2.2.2.2.2.2
       constructor
       · intro h
         rw [h, show -(κ : ℝ) - 1 + κ = -1 by ring, show -(κ : ℝ) + κ = 0 by ring]
@@ -256,14 +256,14 @@ theorem measurable_rule_of_data (Dr : ℝ) (conn : ∀ a b : ℤ × ℤ, grid.Wa
     exact (measurableSet_lt (hF _) measurable_const).inter (measurableSet_le measurable_const (hF
       _))
   -- vertices and clock
-  have hvert : ∀ j : ℤ, Measurable (fun x => (Rw x).1.1 j) := by
+  have hvert : ∀ j : ℤ, Measurable (fun x => (Rw x).val.1 j) := by
     intro j
-    have h := copyMeasurable_select hkm (F := fun κ x => (Rw x).1.1 ((j - κ) + k x))
+    have h := copyMeasurable_select hkm (F := fun κ x => (Rw x).val.1 ((j - κ) + k x))
       (fun κ => hV (j - κ))
     simpa only [sub_add_cancel] using h
-  have hclock : ∀ t : ℝ, Measurable (fun x => (Rw x).1.2 t) := by
+  have hclock : ∀ t : ℝ, Measurable (fun x => (Rw x).val.2 t) := by
     intro t
-    have h := copyMeasurable_select hkm (F := fun κ x => (Rw x).1.2 ((t - (κ : ℝ)) + (k x : ℝ)))
+    have h := copyMeasurable_select hkm (F := fun κ x => (Rw x).val.2 ((t - (κ : ℝ)) + (k x : ℝ)))
       (fun κ => hF _)
     simpa only [sub_add_cancel] using h
   exact Measurable.prodMk (measurable_pi_iff.2 hvert) (ContinuousMap.measurable_iff_eval.2 hclock)

@@ -117,7 +117,7 @@ private theorem cut_centered_budget (μ : PtNorm 1) {m : ℕ} {s U Q' : ℝ}
       m * slopeCost μ s ≤ (U * 8 ^ 2) * Q') :
     let y := vtx m (round ((m : ℝ) * s))
     let b' := symmSecant μ s (W / m)
-    let D := U * (8 : ℝ) ^ 2 + μ.1 (pt2 0 1) / 2
+    let D := U * (8 : ℝ) ^ 2 + μ.val (pt2 0 1) / 2
     ((walkCost ω γ : ℝ) - scLinear μ s b' y) / Q' ≤ D := by
   intro y b' D
   have hD' : ((walkCost ω γ : ℝ) - scLinear μ s b' y) / Q' ≤ D := by
@@ -125,7 +125,7 @@ private theorem cut_centered_budget (μ : PtNorm 1) {m : ℕ} {s U Q' : ℝ}
     have hh := intCut_centered_le μ m s b' (passageTime ω 0 y)
       (U * 8 ^ 2 * Q') (intCut_abs_secant_le μ s (div_pos hW' hm₀)) htgood
     apply (div_le_iff₀ hQ').2
-    have hc := mul_le_mul_of_nonneg_left hQ1 (show 0 ≤ μ.1 (pt2 0 1) / 2 by
+    have hc := mul_le_mul_of_nonneg_left hQ1 (show 0 ≤ μ.val (pt2 0 1) / 2 by
       exact div_nonneg (apply_nonneg _ _) (by norm_num))
     dsimp only [D]
     linarith only [hh, hc]
@@ -139,7 +139,7 @@ private theorem cut_centered_total (μ : PtNorm 1) {N m k : ℕ} {s U Q Q' w : �
       m * slopeCost μ s ≤ U * 8 ^ 2 * Q') :
     let y := vtx m (round ((m : ℝ) * s))
     let b := symmSecant μ s (w / N)
-    let D := U * (8 : ℝ) ^ 2 + μ.1 (pt2 0 1) / 2
+    let D := U * (8 : ℝ) ^ 2 + μ.val (pt2 0 1) / 2
     ((passageTime ω 0 y : ℝ) - scLinear μ s b y) / Q ≤ D * k := by
   intro y b D
   let r := (k : ℝ) ^ (1 / 10 : ℝ)
@@ -152,7 +152,7 @@ private theorem cut_centered_total (μ : PtNorm 1) {N m k : ℕ} {s U Q Q' w : �
     rw [hplat', mul_comm Q]
     exact mul_le_mul_of_nonneg_right hrk hQ.le
   have h₁ := mul_le_mul_of_nonneg_left hQk (show 0 ≤ U * 8 ^ 2 by positivity)
-  have h₂ : μ.1 (pt2 0 1) / 2 ≤ (μ.1 (pt2 0 1) / 2) * (Q * k) :=
+  have h₂ : μ.val (pt2 0 1) / 2 ≤ (μ.val (pt2 0 1) / 2) * (Q * k) :=
     le_mul_of_one_le_right (div_nonneg (apply_nonneg _ _) (by norm_num))
       (one_le_mul_of_one_le_of_one_le hQ1 hkR)
   apply (div_le_iff₀ hQ).2
@@ -166,7 +166,7 @@ private abbrev StrictConvexInput
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
       (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-      StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}
+      StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}
 
 /-- The statement assumed as `h_int_cell_deficit` in `int_measure_good_cuts_of_inputs`. -/
 private abbrev IntCellDeficitInput
@@ -229,10 +229,10 @@ private abbrev IntMeasureGoodCutsOfInputsConclusion (P : Measure (Config 1))
             P (intGoodCuts μ (t j) (symmSecant μ (t j) (w / N)) Q w M A hw N k)
 
 private theorem int_measure_good_cuts_of_inputs_core_part1 (μ : PtNorm (1 : ℕ)) (n : ℕ → ℕ)
-    (t : ℕ → ℝ) (ht : ∀ (j : ℕ), |t j| ≤ (1 : ℝ)) :
+    (t : ℕ → ℝ) (_ht : ∀ (j : ℕ), |t j| ≤ (1 : ℝ)) :
     let ρ : ℝ := (1 / 10 : ℝ)
-    ∀ (hρ : (0 : ℝ) < ρ) (U : ℝ) (hU : (0 : ℝ) < U) (c : ℝ) (hc : (0 : ℝ) < c) (n₀ : ℕ) (e : ℝ)
-      (hlow : ∀ {n t q w : ℝ}, (1 : ℝ) ≤ n → |t| ≤ (1 : ℝ) → (0 : ℝ) < w → envelopeB μ (1 / 10 :
+    ∀ (_hρ : (0 : ℝ) < ρ) (U : ℝ) (_hU : (0 : ℝ) < U) (c : ℝ) (_hc : (0 : ℝ) < c) (n₀ : ℕ) (e : ℝ)
+      (_hlow : ∀ {n t q w : ℝ}, (1 : ℝ) ≤ n → |t| ≤ (1 : ℝ) → (0 : ℝ) < w → envelopeB μ (1 / 10 :
           ℝ) (1 : ℝ) n t ≤ (1 : ℝ) * q → n * secondDiff μ t (w / n) = q → e * n ^ (1 / 10 : ℝ) ≤ q
           ∧ e * q ≤ w) (C : ℝ) (_hC : (0 : ℝ) < C) (k₁ : ℕ),
     let D : ℝ := U * (8 : ℝ) ^ (2 : ℕ) + ((↑μ : Seminorm ℝ (Pt (1 : ℕ))) : Pt (1 : ℕ) → ℝ) (pt2 (0
@@ -240,24 +240,24 @@ private theorem int_measure_good_cuts_of_inputs_core_part1 (μ : PtNorm (1 : ℕ
     ∀ (_hD : (0 : ℝ) < D),
     let B : ℝ := (D + C + c / (2 : ℝ) + (1 : ℝ)) / (c / (2 : ℝ))
     let M : ℝ := (2 : ℝ) * (B + C + c / (2 : ℝ) * (B + (1 : ℝ)) + (1 : ℝ))
-    ∀ (v₀ : ℝ) (hv₀ : (1 : ℝ) ≤ v₀),
+    ∀ (v₀ : ℝ) (_hv₀ : (1 : ℝ) ≤ v₀),
     let R : ℝ := (D + (2 : ℝ) * v₀) / ((2 : ℝ) * c) + (2 : ℝ)
-    ∀ (hR : (0 : ℝ) < R) (L : ℕ) (hL : (1 : ℕ) ≤ L),
+    ∀ (_hR : (0 : ℝ) < R) (L : ℕ) (_hL : (1 : ℕ) ≤ L),
     let l : ℝ := (↑L : ℝ) ^ ρ
     let A : ℝ := (4 : ℝ) * l ^ (2 : ℕ) * R
-    ∀ (hl : (0 : ℝ) < l) (k : ℕ) (hk : max (1 : ℕ) k₁ ≤ k) (hk₁ : (1 : ℕ) ≤ k)
-      (hkR : (1 : ℝ) ≤ (↑k : ℝ)),
+    ∀ (_hl : (0 : ℝ) < l) (k : ℕ) (_hk : max (1 : ℕ) k₁ ≤ k) (_hk₁ : (1 : ℕ) ≤ k)
+      (_hkR : (1 : ℝ) ≤ (↑k : ℝ)),
     let r : ℝ := (↑k : ℝ) ^ ρ
-    ∀ (hr : (1 : ℝ) ≤ r),
+    ∀ (_hr : (1 : ℝ) ≤ r),
     let win : ℝ := A * (↑k : ℝ) ^ (1 / 5 : ℝ)
-    ∀ (j : ℕ) (hj : (1 : ℕ) ≤ n j) (hNj' : max (2 : ℕ) n₀ ≤ L * n j)
-      (hpow : max (1 : ℝ) ((1 : ℝ) / e) ≤ e * (↑(L * n j) : ℝ) ^ ρ)
-      (hplatL : envelopeB μ (1 / 10 : ℝ) (1 : ℝ) ((↑L : ℝ) * (↑(n j) : ℝ)) (t j) = (↑L : ℝ) ^ (1 /
+    ∀ (j : ℕ) (_hj : (1 : ℕ) ≤ n j) (_hNj' : max (2 : ℕ) n₀ ≤ L * n j)
+      (_hpow : max (1 : ℝ) ((1 : ℝ) / e) ≤ e * (↑(L * n j) : ℝ) ^ ρ)
+      (_hplatL : envelopeB μ (1 / 10 : ℝ) (1 : ℝ) ((↑L : ℝ) * (↑(n j) : ℝ)) (t j) = (↑L : ℝ) ^ (1 /
           10 : ℝ) * envelopeB μ (1 / 10 : ℝ) (1 : ℝ) (↑(n j) : ℝ) (t j))
-      (hplatKL : envelopeB μ (1 / 10 : ℝ) (1 : ℝ) ((↑k : ℝ) * (↑L : ℝ) * (↑(n j) : ℝ)) (t j) =
+      (_hplatKL : envelopeB μ (1 / 10 : ℝ) (1 : ℝ) ((↑k : ℝ) * (↑L : ℝ) * (↑(n j) : ℝ)) (t j) =
           ((↑k : ℝ) * (↑L : ℝ)) ^ (1 / 10 : ℝ) * envelopeB μ (1 / 10 : ℝ) (1 : ℝ) (↑(n j) : ℝ) (t
           j))
-      (hnearj : envelopeB μ (1 / 10 : ℝ) (1 : ℝ) (↑(n j) : ℝ) (t j) ≤ (2 : ℝ) * scaleR μ (↑(n j) :
+      (_hnearj : envelopeB μ (1 / 10 : ℝ) (1 : ℝ) (↑(n j) : ℝ) (t j) ≤ (2 : ℝ) * scaleR μ (↑(n j) :
           ℝ) (t j)),
     let N : ℕ := L * n j
     let m : ℕ := k * N
@@ -266,14 +266,14 @@ private theorem int_measure_good_cuts_of_inputs_core_part1 (μ : PtNorm (1 : ℕ
     let Q' : ℝ := envelopeB μ ρ (1 : ℝ) (↑m : ℝ) s
     let w : ℝ := scWidth μ (↑N : ℝ) s Q
     let W : ℝ := scWidth μ (↑m : ℝ) s Q'
-    ∀ (hN₂ : (2 : ℕ) ≤ N) (hNm : N ≤ m) (hN₁ : (1 : ℝ) ≤ (↑N : ℝ)) (hm₁ : (1 : ℝ) ≤ (↑m : ℝ))
-      (_hN₀ : (0 : ℝ) < (↑N : ℝ)) (_hm₀ : (0 : ℝ) < (↑m : ℝ)) (hs : |t j| ≤ (1 : ℝ))
+    ∀ (_hN₂ : (2 : ℕ) ≤ N) (_hNm : N ≤ m) (_hN₁ : (1 : ℝ) ≤ (↑N : ℝ)) (_hm₁ : (1 : ℝ) ≤ (↑m : ℝ))
+      (_hN₀ : (0 : ℝ) < (↑N : ℝ)) (_hm₀ : (0 : ℝ) < (↑m : ℝ)) (_hs : |t j| ≤ (1 : ℝ))
       (hQ : (0 : ℝ) < envelopeB μ (1 / 10 : ℝ) (1 : ℝ) (↑N : ℝ) s)
-      (hwEq : (↑N : ℝ) * secondDiff μ s (scWidth μ (↑N : ℝ) s (envelopeB μ (1 / 10 : ℝ) (1 : ℝ)
+      (_hwEq : (↑N : ℝ) * secondDiff μ s (scWidth μ (↑N : ℝ) s (envelopeB μ (1 / 10 : ℝ) (1 : ℝ)
           (↑N : ℝ) s) / (↑N : ℝ)) = envelopeB μ (1 / 10 : ℝ) (1 : ℝ) (↑N : ℝ) s)
       (_hQ' : (0 : ℝ) < envelopeB μ (1 / 10 : ℝ) (1 : ℝ) (↑m : ℝ) s) (hw : (0 : ℝ) < w)
-      (_hW' : (0 : ℝ) < W) (hplat : Q = l * envelopeB μ ρ (1 : ℝ) (↑(n j) : ℝ) s)
-      (hplat' : Q' = r * Q) (hLow : e * (↑N : ℝ) ^ (1 / 10 : ℝ) ≤ Q ∧ e * Q ≤ w)
+      (_hW' : (0 : ℝ) < W) (_hplat : Q = l * envelopeB μ ρ (1 : ℝ) (↑(n j) : ℝ) s)
+      (_hplat' : Q' = r * Q) (_hLow : e * (↑N : ℝ) ^ (1 / 10 : ℝ) ≤ Q ∧ e * Q ≤ w)
       (_hQ1 : (1 : ℝ) ≤ Q) (_hQQ' : Q ≤ Q')
       (_hwratio : R * (scWidth μ (↑m : ℝ) s (envelopeB μ (1 / 10 : ℝ) (1 : ℝ) (↑m : ℝ) s) /
           scWidth μ (↑N : ℝ) s (envelopeB μ (1 / 10 : ℝ) (1 : ℝ) (↑N : ℝ) s)) ≤ (4 : ℝ) * l ^ (2 :
@@ -405,7 +405,7 @@ private theorem int_measure_good_cuts_of_inputs_core
   obtain ⟨e, he, hlow⟩ := intCell_scale_lower μ 1 le_rfl
   obtain ⟨C, hC, hsparse⟩ := int_sparse_layers P hC₀ hβ hθ (show 0 < c / 2 by positivity)
   obtain ⟨k₁, hsparse⟩ := hsparse (1 / 8) (by norm_num)
-  let D := U * (8 : ℝ) ^ 2 + μ.1 (pt2 0 1) / 2
+  let D := U * (8 : ℝ) ^ 2 + μ.val (pt2 0 1) / 2
   have hD : 0 < D := by
     dsimp only [D]
     exact add_pos_of_pos_of_nonneg (by positivity) (div_nonneg (apply_nonneg _ _) (by norm_num))
@@ -546,7 +546,7 @@ theorem int_measure_good_cuts_of_inputs
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
       (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-      StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+      StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (h_assumptionW : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
       (_hatom : Adm F), AssumptionW 1 F)

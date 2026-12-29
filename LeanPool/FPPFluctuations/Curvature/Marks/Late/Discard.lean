@@ -523,33 +523,33 @@ private abbrev SiteLambdaOutsideLeOfInputsConclusion (F : Measure ℝ≥0) (μ :
 private theorem siteLambda_outside_le_of_inputs_core_part1 (F : Measure ℝ≥0)
     [IsProbabilityMeasure F] (P : Measure (Config (1 : ℕ))) (hP : IsIIDWeights P F)
     (μ : PtNorm (1 : ℕ)) :
-    let hp : MeasurePreserving primaryField (sampleLaw F) P := measurePreserving_primaryField F hP
+    let _hp : MeasurePreserving primaryField (sampleLaw F) P := measurePreserving_primaryField F hP
     ∀ (ku : ℕ)
-      (hu : ∀ (k : ℕ), ku ≤ k → ∀ (t : ℝ), |t| ≤ (1 : ℝ) → ∀ (x : ℝ), |x| ≤ (1 : ℝ) → ∀ (pr :
+      (_hu : ∀ (k : ℕ), ku ≤ k → ∀ (t : ℝ), |t| ≤ (1 : ℝ) → ∀ (x : ℝ), |x| ≤ (1 : ℝ) → ∀ (pr :
           LayerProblem), pr.q = respTilt μ k t x → (1 : ℕ) ≤ pr.m → (∀ (J : Cls), (pr.grp
           J).Nonempty) → ∀ᵐ (ω : RSample) ∂sampleLaw F, ∀ (J : Cls), (∃! W : FullWalk (k ^ (19 :
           ℕ)) pr.m, IsLexOptimal μ t (k ^ (19 : ℕ)) pr J ω W) ∧ levelMin μ t (k ^ (19 : ℕ)) pr J
-          (primaryField ω) ≠ ⊥ ∧ levelMin μ t (k ^ (19 : ℕ)) pr J (primaryField ω) ≠ ⊤) (ka : ℕ)
-      (kq : ℕ) (cg : ℝ) (hcg : (0 : ℝ) < cg)
-      (hgrowth : ∀ (t : ℝ), |t| ≤ (5 / 4 : ℝ) → ∀ (r s : ℝ), (1 : ℝ) ≤ r → r ≤ s → cg * (s / r) ^
+          (primaryField ω) ≠ ⊥ ∧ levelMin μ t (k ^ (19 : ℕ)) pr J (primaryField ω) ≠ ⊤) (_ka : ℕ)
+      (_kq : ℕ) (cg : ℝ) (_hcg : (0 : ℝ) < cg)
+      (_hgrowth : ∀ (t : ℝ), |t| ≤ (5 / 4 : ℝ) → ∀ (r s : ℝ), (1 : ℝ) ≤ r → r ≤ s → cg * (s / r) ^
           (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧ scaleR μ s t ≤ √(s / r) * scaleR μ r t ∧ cg
           * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t) (kpol : ℕ)
-      (hpol : ∀ (k : ℕ), kpol ≤ k → ∀ (t : ℝ), |t| ≤ (5 / 4 : ℝ) → ∀ (B₀ : ℝ), (0 : ℝ) ≤ B₀ → (1 :
+      (_hpol : ∀ (k : ℕ), kpol ≤ k → ∀ (t : ℝ), |t| ≤ (5 / 4 : ℝ) → ∀ (B₀ : ℝ), (0 : ℝ) ≤ B₀ → (1 :
           ℝ) + (4 : ℝ) * lagWindow μ t B₀ (k ^ (20 : ℕ)) (k ^ (19 : ℕ)) ^ (2 : ℕ) / (↑(respShift μ
           k t) : ℝ) ≤ (9 : ℝ) * Real.log ((↑k : ℝ) ^ (20 : ℕ)) ^ ((2 : ℝ) * B₀)) (h₀ : ℝ)
-      (hh₀ : (0 : ℝ) < h₀) (hh₀' : h₀ < (1 / 10000 : ℝ)),
+      (_hh₀ : (0 : ℝ) < h₀) (_hh₀' : h₀ < (1 / 10000 : ℝ)),
     let ζ : ℝ := h₀ / (100 : ℝ)
     let e : ℝ := ζ / (40 : ℝ)
-    ∀ (hζ : (0 : ℝ) < ζ) (_hζ' : ζ < (1 / 100 : ℝ)) (cu : ℝ) (Cu : ℝ) (ks : ℕ) (c : ℝ)
-      (hc : (0 : ℝ) < c) (Cb : ℝ) (_hCb : (0 : ℝ) < Cb) (kb : ℕ),
+    ∀ (_hζ : (0 : ℝ) < ζ) (_hζ' : ζ < (1 / 100 : ℝ)) (cu : ℝ) (Cu : ℝ) (_ks : ℕ) (c : ℝ)
+      (_hc : (0 : ℝ) < c) (Cb : ℝ) (_hCb : (0 : ℝ) < Cb) (_kb : ℕ),
     let ε : ℝ := min (c / (16 : ℝ)) (1 / 200 : ℝ)
     ∀ (_hε : (0 : ℝ) < ε) (_hεc : ε ≤ c / (16 : ℝ)) (_hε' : ε ≤ (1 / 200 : ℝ)),
     let lam : ℝ := (1 / 20 : ℝ) - ε / (4 : ℝ)
     let υ : ℝ := ε / (8 : ℝ)
     let D : ℝ := c + (4 : ℝ)
-    ∀ (aux2 : ℝ) (Cg : ℝ) (_hCg : (0 : ℝ) < Cg) (kg : ℕ) (km : ℕ) (kD : ℕ) (kR : ℕ) (kR' : ℕ)
-      (B₀ : ℝ) (hB₀ : (1 : ℝ) ≤ B₀) (hB : (0 : ℝ) < B₀) (Ce : ℝ) (_hCe : (0 : ℝ) < Ce) (ke : ℕ)
-      (A₀ : ℝ) (Cf : ℝ) (_hCf : (0 : ℝ) < Cf) (kf : ℕ) (Cr : ℝ) (_hCr : (0 : ℝ) < Cr) (kr : ℕ)
+    ∀ (aux2 : ℝ) (Cg : ℝ) (_hCg : (0 : ℝ) < Cg) (_kg : ℕ) (_km : ℕ) (_kD : ℕ) (_kR : ℕ) (_kR' : ℕ)
+      (B₀ : ℝ) (_hB₀ : (1 : ℝ) ≤ B₀) (_hB : (0 : ℝ) < B₀) (Ce : ℝ) (_hCe : (0 : ℝ) < Ce) (_ke : ℕ)
+      (A₀ : ℝ) (Cf : ℝ) (_hCf : (0 : ℝ) < Cf) (_kf : ℕ) (Cr : ℝ) (_hCr : (0 : ℝ) < Cr) (kr : ℕ)
       (_hrare : ∀ (k : ℕ), kr ≤ k → ∀ (t : ℝ), |t| ≤ (5 / 4 : ℝ) → ∀ (i₀ i₁ : ℤ), i₀ < i₁ → (↑((i₁
           - i₀) * (↑(k ^ (19 : ℕ)) : ℤ)) : ℝ) ≤ (3 : ℝ) * (↑(k ^ (20 : ℕ)) : ℝ) ^ (1.01 : ℝ) → ∀
           (f g : Fin (2 : ℕ) → ℤ → EReal), (∀ (J : Fin (2 : ℕ)), ∀ᵐ (ω : Config (1 : ℕ)) ∂P,
@@ -563,26 +563,26 @@ private theorem siteLambda_outside_le_of_inputs_core_part1 (F : Measure ℝ≥0)
           (h₀ / (40000 : ℝ)) + Real.log ((↑k : ℝ) ^ (20 : ℕ)) ^ B₀ * ((2 : ℝ) * Cu * ((↑k : ℝ) ^
           (20 : ℕ)) ^ (-(1 / 200 : ℝ))) ≤ ((↑k : ℝ) ^ (20 : ℕ)) ^ (-(h₀ / (100 : ℝ) / (40 : ℝ))) *
           (cu * ((↑k : ℝ) ^ (20 : ℕ)) ^ (h₀ / (100 : ℝ) / (10 : ℝ)))) (kp : ℕ)
-      (hkp : ∀ (k : ℕ), kp ≤ k → Real.log ((↑k : ℝ) ^ (20 : ℕ)) ^ ((2 : ℝ) * B₀) ≤ (1 : ℝ) * ((↑k
-          : ℝ) ^ (20 : ℕ)) ^ ε) (k : ℕ) (t : ℝ) (ht : |t| ≤ (1 : ℝ)) (x : ℝ) (hx : |x| ≤ (1 : ℝ))
-      (pr : LayerProblem) (hq : pr.q = respTilt μ k t x)
-      (hm : respLayers (h₀ / (100 : ℝ)) k ≤ pr.m) (hgrp : ∀ (J : Cls), (pr.grp J).Nonempty)
-      (hsep : ∀ y ∈ pr.grp Cls.A, ∀ y' ∈ pr.grp Cls.B, ((↑k : ℝ) ^ (20 : ℕ)) ^ (-(h₀ / (20000 :
-          ℝ))) * scaleW μ ((↑k : ℝ) ^ (20 : ℕ)) t ≤ (↑y' : ℝ) - (↑y : ℝ)) (hk6 : (6 : ℕ) ≤ k)
-      (hku : ku ≤ k) (hkpol : kpol ≤ k) (_hkr : kr ≤ k) (_hkt' : kt ≤ k) (hkp' : kp ≤ k)
-      (hk₁ : (1 : ℕ) ≤ k),
+      (_hkp : ∀ (k : ℕ), kp ≤ k → Real.log ((↑k : ℝ) ^ (20 : ℕ)) ^ ((2 : ℝ) * B₀) ≤ (1 : ℝ) * ((↑k
+          : ℝ) ^ (20 : ℕ)) ^ ε) (k : ℕ) (t : ℝ) (_ht : |t| ≤ (1 : ℝ)) (x : ℝ) (_hx : |x| ≤ (1 : ℝ))
+      (pr : LayerProblem) (_hq : pr.q = respTilt μ k t x)
+      (_hm : respLayers (h₀ / (100 : ℝ)) k ≤ pr.m) (_hgrp : ∀ (J : Cls), (pr.grp J).Nonempty)
+      (_hsep : ∀ y ∈ pr.grp Cls.A, ∀ y' ∈ pr.grp Cls.B, ((↑k : ℝ) ^ (20 : ℕ)) ^ (-(h₀ / (20000 :
+          ℝ))) * scaleW μ ((↑k : ℝ) ^ (20 : ℕ)) t ≤ (↑y' : ℝ) - (↑y : ℝ)) (_hk6 : (6 : ℕ) ≤ k)
+      (_hku : ku ≤ k) (_hkpol : kpol ≤ k) (_hkr : kr ≤ k) (_hkt' : kt ≤ k) (_hkp' : kp ≤ k)
+      (_hk₁ : (1 : ℕ) ≤ k),
     let L : ℕ := k ^ (19 : ℕ)
     let n : ℝ := (↑k : ℝ) ^ (20 : ℕ)
     let N : ℝ := (↑pr.m : ℝ) * (↑L : ℝ)
     let d : ℕ := respShift μ k t
     let bL : ℝ := lagWindow μ t B₀ (k ^ (20 : ℕ)) L
-    ∀ (hL : (0 : ℕ) < L) (hn : (1 : ℝ) ≤ n) (hn' : (0 : ℝ) < n) (hL₁ : (1 : ℝ) ≤ (↑L : ℝ))
-      (hm₆ : (6 : ℕ) ≤ pr.m) (hm₁ : (1 : ℕ) ≤ pr.m) (ht' : |t| ≤ (5 / 4 : ℝ))
+    ∀ (_hL : (0 : ℕ) < L) (_hn : (1 : ℝ) ≤ n) (_hn' : (0 : ℝ) < n) (_hL₁ : (1 : ℝ) ≤ (↑L : ℝ))
+      (_hm₆ : (6 : ℕ) ≤ pr.m) (_hm₁ : (1 : ℕ) ≤ pr.m) (_ht' : |t| ≤ (5 / 4 : ℝ))
       (_hNlow : (↑k : ℝ) ^ (20 : ℕ) ≤ (↑pr.m : ℝ) * (↑(k ^ (19 : ℕ)) : ℝ))
       (_hNup : (↑pr.m : ℝ) * (↑(k ^ (19 : ℕ)) : ℝ) ≤ (3 : ℝ) * ((↑k : ℝ) ^ (20 : ℕ)) ^ ((1 : ℝ) +
-          ζ)) (hQ : ∀ (a : ℝ), (1 : ℝ) ≤ a → (0 : ℝ) < scaleR μ a t)
-      (hQn : (0 : ℝ) < scaleR μ n t) (hQL : (0 : ℝ) < scaleR μ (↑L : ℝ) t) (_hbL : (0 : ℝ) < bL)
-      (tq : ℝ) (htq : deriv (slopeCost μ) tq = respTilt μ k t x)
+          ζ)) (_hQ : ∀ (a : ℝ), (1 : ℝ) ≤ a → (0 : ℝ) < scaleR μ a t)
+      (_hQn : (0 : ℝ) < scaleR μ n t) (_hQL : (0 : ℝ) < scaleR μ (↑L : ℝ) t) (_hbL : (0 : ℝ) < bL)
+      (tq : ℝ) (_htq : deriv (slopeCost μ) tq = respTilt μ k t x)
       (_htqq : deriv (slopeCost μ) tq = pr.q)
       (_hshort : scaleR μ ((↑k : ℝ) ^ (19 : ℕ)) t / scaleR μ ((↑k : ℝ) ^ (20 : ℕ)) t ≤ Cu * ((↑k :
           ℝ) ^ (20 : ℕ)) ^ (-(1 / 200 : ℝ)))
@@ -591,7 +591,7 @@ private theorem siteLambda_outside_le_of_inputs_core_part1 (F : Measure ℝ≥0)
       (_hdisj : Disjoint (pr.grp Cls.A) (pr.grp Cls.B)),
     let s : ℝ := n ^ (-e) * scaleR μ N tq
     let B : Set (Config (1 : ℕ)) := toMeasurable P (lateBad μ tq L pr s)
-    let B' : Set RSample := primaryField ⁻¹' B
+    let _B' : Set RSample := primaryField ⁻¹' B
     ∀ (_hBmeas : MeasurableSet (toMeasurable P (lateBad μ tq L pr s)))
       (_hBm : MeasurableSet (primaryField ⁻¹' toMeasurable P (lateBad μ tq L pr s)))
       (_hBprob : (P : Set (Config (1 : ℕ)) → ℝ≥0∞) (toMeasurable P (lateBad μ tq L pr s)) ≤
@@ -632,13 +632,13 @@ private theorem siteLambda_outside_le_of_inputs_core_part1 (F : Measure ℝ≥0)
           dualSlopeCost μ (deriv (slopeCost μ) t)) : EReal)) ∧ ∀ (u : Vertex (1 : ℕ)) (M : ℝ≥0),
           {q : (v : Vertex (1 : ℕ)) × (latticeGraph (1 : ℕ)).Walk u v | q.snd.IsPath ∧ walkCost
           (primaryField ω) q.snd ≤ M}.Finite),
-    let G : Set RSample := gg ∩ ge ∩ gf ∩ gl
+    let _G : Set RSample := gg ∩ ge ∩ gf ∩ gl
     ∀ (_hG : MeasurableSet (gg ∩ ge ∩ gf ∩ gl))
       (_hGprob : (sampleLaw F : Set RSample → ℝ≥0∞) (gg ∩ ge ∩ gf ∩ gl)ᶜ ≤ ENNReal.ofReal ((Cg +
           Ce + Cf) * ((↑k : ℝ) ^ (20 : ℕ)) ^ (-D))),
     let R : ℝ := (2 : ℝ) * n ^ ((1 : ℝ) - lam + υ)
-    let near : Finset ℕ := {i ∈ Finset.range pr.m | (↑(pr.m - i) : ℝ) < n ^ ε}
-    let E : Config (1 : ℕ) → Finset (ℤ × ℤ) := fun (ω : Config (1 : ℕ)) ↦ encounterSet μ t (k ^
+    let _near : Finset ℕ := {i ∈ Finset.range pr.m | (↑(pr.m - i) : ℝ) < n ^ ε}
+    let _E : Config (1 : ℕ) → Finset (ℤ × ℤ) := fun (ω : Config (1 : ℕ)) ↦ encounterSet μ t (k ^
         (20 : ℕ)) L (0 : ℤ) (↑pr.m : ℤ) (problemInitPrice μ t pr) (problemFinalPrice μ t pr)
         (Real.log n ^ A₀) R ω
     let S : Finset Site := {o ∈ Finset.range pr.m ×ˢ Finset.Icc (-(↑(k ^ (20 : ℕ)) : ℤ) ^ (3 : ℕ))

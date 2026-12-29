@@ -314,14 +314,14 @@ private abbrev IntReturnPinLowerTailInput
         (L : {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
         (Ldisc : ℕ → {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
         (_hmap : ∀ j h, (Ldisc j h : Measure intEpiSpace) =
-          P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.1 (n j))))
+          P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.val (n j))))
         (_hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop (𝓝 (L h)))
         (h : {h : ℚ // 0 < h}) (γ v₀ lam r : ℝ)
         (_hγ : |γ| ≤ 1) (_hlam : 0 < lam) (_hr : 0 < r)
         (_hs : ∀ᵐ E ∂(L h : Measure intEpiSpace),
           ∀ x y z : ℝ, intEpiReach E x y z → γ * (y - x) ≤ z),
         Tendsto (fun j =>
-          let N := intDuration h.1 (n j)
+          let N := intDuration h.val (n j)
           let q := scaleR μ (n j) (t j)
           let p := symmSecant μ (t j) (q ^ 2 / n j) + γ / q
           P {ω | ∃ i a : ℤ, (i, a) ∈ intPinBox (n j) N μ (t j) r v₀ ∧
@@ -346,12 +346,12 @@ private abbrev IntReturnPinProfileOfInputsConclusion (P : Measure (Config 1))
 
 private theorem int_return_pin_profile_of_inputs_core_part1 (P : Measure (Config (1 : ℕ)))
     (μ : PtNorm (1 : ℕ)) (n : ℕ → ℕ) (t : ℕ → ℝ)
-    (hq : ∀ (j : ℕ), (0 : ℝ) < scaleR μ (↑(n j) : ℝ) (t j)) (γ v σ C : ℝ) (hC : (0 : ℝ) < C) :
+    (hq : ∀ (j : ℕ), (0 : ℝ) < scaleR μ (↑(n j) : ℝ) (t j)) (γ v σ C : ℝ) (_hC : (0 : ℝ) < C) :
     let C₂ : ℝ := (1200 : ℝ) * C + (3 : ℝ)
     ∀ (_hC₂ : (1 : ℝ) ≤ C₂) (lam : ℝ) (r : ℝ) (_hr : (0 : ℝ) < r),
     let q : ℕ → ℝ := fun (j : ℕ) ↦ scaleR μ (↑(n j) : ℝ) (t j)
     let w : ℕ → ℝ := fun (j : ℕ) ↦ q j ^ (2 : ℕ)
-    ∀ (τ : ℚ) (hτ : (0 : ℝ) < (↑τ : ℝ)) (hτ₀ : (0 : ℚ) < τ),
+    ∀ (τ : ℚ) (_hτ : (0 : ℝ) < (↑τ : ℝ)) (hτ₀ : (0 : ℚ) < τ),
     let h : { h : ℚ // (0 : ℚ) < h } := Subtype.mk ((1 : ℚ) + (2 : ℚ) * τ) (add_pos'
         (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℚ (Eq.refl (1 :
         ℚ))) (Eq.refl (Nat.ble (1 : ℕ) (nat_lit 1)))) (mul_pos
@@ -415,7 +415,7 @@ private theorem int_return_pin_profile_of_inputs_core
     (L : {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
     (Ldisc : ℕ → {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
     (hmap : ∀ j h, (Ldisc j h : Measure intEpiSpace) =
-      P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.1 (n j))))
+      P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.val (n j))))
     (hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop (𝓝 (L h))) (γ v σ C r₀ : ℝ) (hγ : |γ| ≤ 1)
     (hσ : |σ| = 1) (hC : 0 < C) (_hr₀ : 0 < r₀)
     (hsupport : ∀ h, ∀ᵐ E ∂(L h : Measure intEpiSpace),
@@ -494,7 +494,7 @@ private theorem int_return_pin_profile_of_inputs_core
   let h : {h : ℚ // 0 < h} := ⟨1 + 2 * τ, by positivity⟩
   let h₁ : {h : ℚ // 0 < h} := ⟨1, zero_lt_one⟩
   let v₀ := v + 4 * σ * r
-  let N (j : ℕ) := intDuration h.1 (n j)
+  let N (j : ℕ) := intDuration h.val (n j)
   let a (j : ℕ) := intDuration τ (n j)
   let c (j : ℕ) : ℤ := (a j : ℤ) + (n j : ℤ)
   let m (j : ℕ) := N j - (a j + n j)
@@ -668,14 +668,14 @@ theorem int_return_pin_profile_of_inputs
         (L : {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
         (Ldisc : ℕ → {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
         (_hmap : ∀ j h, (Ldisc j h : Measure intEpiSpace) =
-          P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.1 (n j))))
+          P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.val (n j))))
         (_hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop (𝓝 (L h)))
         (h : {h : ℚ // 0 < h}) (γ v₀ lam r : ℝ)
         (_hγ : |γ| ≤ 1) (_hlam : 0 < lam) (_hr : 0 < r)
         (_hs : ∀ᵐ E ∂(L h : Measure intEpiSpace),
           ∀ x y z : ℝ, intEpiReach E x y z → γ * (y - x) ≤ z),
         Tendsto (fun j =>
-          let N := intDuration h.1 (n j)
+          let N := intDuration h.val (n j)
           let q := scaleR μ (n j) (t j)
           let p := symmSecant μ (t j) (q ^ 2 / n j) + γ / q
           P {ω | ∃ i a : ℤ, (i, a) ∈ intPinBox (n j) N μ (t j) r v₀ ∧
@@ -694,7 +694,7 @@ theorem int_return_pin_profile_of_inputs
     (L : {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
     (Ldisc : ℕ → {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
     (hmap : ∀ j h, (Ldisc j h : Measure intEpiSpace) =
-      P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.1 (n j))))
+      P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.val (n j))))
     (hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop (𝓝 (L h)))
     (γ v σ C r₀ : ℝ) (hγ : |γ| ≤ 1) (hσ : |σ| = 1) (hC : 0 < C) (_hr₀ : 0 < r₀)
     (hsupport : ∀ h, ∀ᵐ E ∂(L h : Measure intEpiSpace),

@@ -35,7 +35,7 @@ private theorem pin_boundary_cost_le (μ : PtNorm 1) {D n t w lam κ : ℝ} {a k
     (hlam : 0 ≤ lam) (hlamκ : lam ≤ κ) (hκ : 0 < κ)
     (hk : |(k : ℝ)| ≤ w / 8) (ha : |(a : ℝ) - n * t| ≤ w / 8) :
     let p := deriv (slopeCost μ) t
-    let M := μ.1 (pt2 0 1)
+    let M := μ.val (pt2 0 1)
     let f := -(n * slopeCost μ t) - p * ((k : ℝ) - k - n * t) + lam * |(k : ℝ) - a|
     |f| ≤ (D + slopeCost μ 0 + 4 * M + 2 * κ - D) * n := by
   intro p M f
@@ -74,7 +74,7 @@ private abbrev PowTreePinFinishConclusion (P : Measure (Config 1)) (μ : PtNorm 
     (κ : ℝ) : Prop :=
     ∃ C : ℝ, 0 < C ∧ ∃ N : ℕ, 2 ≤ N ∧ ∀ (n : ℕ), N ≤ n → ∀ t w lam : ℝ,
       |t| ≤ 3 / 2 → 0 ≤ w → w ≤ n / 4 →
-      |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - 4 * κ → 0 ≤ lam → lam ≤ κ →
+      |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - 4 * κ → 0 ≤ lam → lam ≤ κ →
       ∀ k : ℤ, |(k : ℝ)| ≤ w / 8 →
       ∀ (U : Config 1 → ℝ), Integrable U P → (∀ᵐ ω ∂P, 0 ≤ U ω) →
       (∀ᵐ ω ∂P, ∀ y : ℤ, |(y : ℝ) - k - n * t| ≤ w / 3 →
@@ -99,7 +99,7 @@ private theorem powTree_pin_finish_core (F : Measure ℝ≥0) [IsProbabilityMeas
     PowTreePinFinishConclusion P μ κ := by
   unfold PowTreePinFinishConclusion
   let κ₀ : ℝ≥0 := ⟨κ, hκ.le⟩
-  let M := μ.1 (pt2 0 1)
+  let M := μ.val (pt2 0 1)
   have hM : 0 ≤ M := apply_nonneg _ _
   obtain ⟨D, c, hD, hc, hcore⟩ :=
     pow_ae_terminalMin_attained_of_atom_lt_half F hexp hzero P hP μ hμ κ₀ hκ
@@ -297,7 +297,7 @@ theorem powTree_pin_finish
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (κ : ℝ) (hκ : 0 < κ) :
     ∃ C : ℝ, 0 < C ∧ ∃ N : ℕ, 2 ≤ N ∧ ∀ (n : ℕ), N ≤ n → ∀ t w lam : ℝ,
       |t| ≤ 3 / 2 → 0 ≤ w → w ≤ n / 4 →
-      |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - 4 * κ → 0 ≤ lam → lam ≤ κ →
+      |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - 4 * κ → 0 ≤ lam → lam ≤ κ →
       ∀ k : ℤ, |(k : ℝ)| ≤ w / 8 →
       ∀ (U : Config 1 → ℝ), Integrable U P → (∀ᵐ ω ∂P, 0 ≤ U ω) →
       (∀ᵐ ω ∂P, ∀ y : ℤ, |(y : ℝ) - k - n * t| ≤ w / 3 →

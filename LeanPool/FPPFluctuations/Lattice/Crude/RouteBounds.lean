@@ -40,11 +40,11 @@ private theorem crude_point_sub (x y : Vertex 1) :
 
 theorem crude_terminal_lower (μ : PtNorm 1) {κ ε B Y : ℝ} (hε : 0 ≤ ε)
     {N : ℤ} {ω : Config 1} {p : Vertex 1} (hp : InStrip 0 N p)
-    (hω : ∀ x : Vertex 1, μ.1 (point x - point p) - ε * ‖point x - point p‖ - B * Y ≤
+    (hω : ∀ x : Vertex 1, μ.val (point x - point p) - ε * ‖point x - point p‖ - B * Y ≤
       (passageTime ω p x : ℝ))
     {f : ℤ → ℝ} (hf : ∀ j k : ℤ, |f j - f k| ≤
-      (μ.1 (pt2 0 1) - κ) * |(j : ℝ) - k|) (j : ℤ) :
-    (κ - ε) * |(j : ℝ) - vtxY p| - (μ.1 (pt2 1 0) + ε) * N - B * Y + f (vtxY p) ≤
+      (μ.val (pt2 0 1) - κ) * |(j : ℝ) - k|) (j : ℤ) :
+    (κ - ε) * |(j : ℝ) - vtxY p| - (μ.val (pt2 1 0) + ε) * N - B * Y + f (vtxY p) ≤
       (passageTime ω p (vtx N j) : ℝ) + f j := by
   let n := (N : ℝ) - (p.1 : ℝ)
   have he : point (vtx N j) - point p = pt2 n ((j : ℝ) - vtxY p) := crude_point_sub _ _
@@ -61,8 +61,8 @@ theorem crude_terminal_lower (μ : PtNorm 1) {κ ε B Y : ℝ} (hε : 0 ≤ ε)
       intro k
       change d = 0 + d
       rw [zero_add]
-  have hm : μ.1 (pt2 0 1) * |d| - μ.1 (pt2 1 0) * n ≤ μ.1 (pt2 n d) := by
-    have hh := map_add_le_add μ.1 (pt2 n d) (-(n • pt2 1 0))
+  have hm : μ.val (pt2 0 1) * |d| - μ.val (pt2 1 0) * n ≤ μ.val (pt2 n d) := by
+    have hh := map_add_le_add μ.val (pt2 n d) (-(n • pt2 1 0))
     rw [show pt2 n d + -(n • pt2 1 0) = d • pt2 0 1 by rw [hd]; abel,
       map_neg_eq_map, map_smul_eq_mul, map_smul_eq_mul, Real.norm_eq_abs, Real.norm_eq_abs,
       abs_of_nonneg hn] at hh
@@ -81,19 +81,19 @@ theorem crude_terminal_lower (μ : PtNorm 1) {κ ε B Y : ℝ} (hε : 0 ≤ ε)
   have hfd := hf j (vtxY p)
   have hεr := mul_le_mul_of_nonneg_left hr hε
   have hμn := mul_le_mul_of_nonneg_left hnN
-    (add_nonneg (apply_nonneg μ.1 (pt2 1 0)) hε)
+    (add_nonneg (apply_nonneg μ.val (pt2 1 0)) hε)
   linarith only [hm, hc, hfl, hfd, hεr, hμn]
 
 theorem crude_exists_route_bound (μ : PtNorm 1) {κ ε B l H : ℝ} (hε : 0 ≤ ε)
     (hκ : ε < κ) (hl : ε < l) (hB : 0 < B) (hH : 0 < H)
-    (hlo : ∀ z, l * ‖z‖ ≤ μ.1 z) :
+    (hlo : ∀ z, l * ‖z‖ ≤ μ.val z) :
     ∃ C : ℝ, 0 < C ∧ ∀ {N : ℤ}, 2 ≤ N → ∀ {p : Vertex 1}, InStrip 0 N p →
       ∀ {ω : Config 1} {Y : ℝ}, 1 ≤ Y →
-      (∀ x : Vertex 1, μ.1 (point x - point p) - ε * ‖point x - point p‖ - B * Y ≤
+      (∀ x : Vertex 1, μ.val (point x - point p) - ε * ‖point x - point p‖ - B * Y ≤
         (passageTime ω p x : ℝ)) →
       (∀ j : ℤ, ∃ γ : (latticeGraph 1).Walk p (vtx N j),
         IsStripWalk 0 N γ ∧ γ.IsPath ∧ (walkCost ω γ : ℝ≥0∞) = stripTime 0 N ω p (vtx N j)) →
-      (∀ f : ℤ → ℝ, (∀ j k : ℤ, |f j - f k| ≤ (μ.1 (pt2 0 1) - κ) * |(j : ℝ) - k|) →
+      (∀ f : ℤ → ℝ, (∀ j k : ℤ, |f j - f k| ≤ (μ.val (pt2 0 1) - κ) * |(j : ℝ) - k|) →
         termCost N ω f p ≤ ((H * N + Y + f (vtxY p) : ℝ) : EReal) →
         (∃ j : ℤ, ∃ γ : (latticeGraph 1).Walk p (vtx N j), IsStripWalk 0 N γ ∧ γ.IsPath ∧
           termCost N ω f p = (((walkCost ω γ : ℝ) + f j : ℝ) : EReal)) ∧
@@ -104,9 +104,9 @@ theorem crude_exists_route_bound (μ : PtNorm 1) {κ ε B l H : ℝ} (hε : 0 �
             (walkCost ω γ : ℝ) ≤ C * (N + h + Y) ∧
               ∀ z ∈ γ.support, ‖point z - point p‖ ≤ C * (N + h + Y)) := by
   let q := κ - ε
-  let M := μ.1 (pt2 1 0) + ε
+  let M := μ.val (pt2 1 0) + ε
   let A := (H + M + B + 2) / q
-  let D := H + 2 + |μ.1 (pt2 0 1) - κ| * A
+  let D := H + 2 + |μ.val (pt2 0 1) - κ| * A
   let C := (H + M + B + 1) + D + (D + B) / (l - ε)
   have hq : 0 < q := sub_pos.mpr hκ
   have hM : 0 ≤ M := add_nonneg (apply_nonneg _ _) hε
@@ -163,7 +163,7 @@ theorem crude_exists_route_bound (μ : PtNorm 1) {κ ε B l H : ℝ} (hε : 0 �
       nlinarith only [hlow j, hfree, hγ, hupper,
         mul_le_mul_of_nonneg_left hNS (add_nonneg hH.le hM),
         mul_le_mul_of_nonneg_left hYS (by positivity : 0 ≤ B + 1), hhS]
-    have hf' : f (vtxY p) - f j ≤ |μ.1 (pt2 0 1) - κ| * (A * S) := by
+    have hf' : f (vtxY p) - f j ≤ |μ.val (pt2 0 1) - κ| * (A * S) := by
       calc
         _ ≤ |f j - f (vtxY p)| := by rw [abs_sub_comm]; exact le_abs_self _
         _ ≤ _ := (hf j (vtxY p)).trans

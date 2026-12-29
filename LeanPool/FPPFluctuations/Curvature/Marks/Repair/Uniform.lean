@@ -47,37 +47,38 @@ private abbrev WholeHoldsWOPInput : Prop :=
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (A₀ : ℝ) (_hA₀ : 0 < A₀) (ζ : ℝ) (_hζ : 0 < ζ)
     (_hζ' : ζ < 1 / 100),
     ∃ Cp Bp : ℝ, 0 < Cp ∧ 0 < Bp ∧
-      HoldsWOP P (fun q : {q : ℕ × ℝ // 2 ≤ q.1 ∧ |q.2| ≤ 5 / 4} => q.1.1 ^ 20) fun q =>
+      HoldsWOP P (fun q : {q : ℕ × ℝ // 2 ≤ q.1 ∧ |q.2| ≤ 5 / 4} => q.val.1 ^ 20) fun q =>
         {ω | ∀ (a b : ℤ), 0 ≤ a → a < b →
-          (b * (q.1.1 ^ 19) : ℝ) ≤ 2 * respLayers ζ q.1.1 * (q.1.1 ^ 19) →
-          ∀ y : ℤ, |(y : ℝ)| ≤ ((q.1.1 : ℝ) ^ 20) ^ 3 →
-          ∀ s₀ : ℝ, ((q.1.1 : ℝ) ^ 19) ≤ s₀ → s₀ ≤ (b - a) * (q.1.1 ^ 19) →
-          ∀ (w : ℤ) (π : (latticeGraph 1).Walk (cutSite ((q.1.1 ^ 19)) a y)
-              (cutSite ((q.1.1 ^ 19)) b w)), IsLayeredWalk ((q.1.1 ^ 19)) a b π →
-            (∀ (w' : ℤ) (π' : (latticeGraph 1).Walk (cutSite ((q.1.1 ^ 19)) a y)
-                (cutSite ((q.1.1 ^ 19)) b w')), IsLayeredWalk ((q.1.1 ^ 19)) a b π' →
-              reducedCost μ q.1.2 (deriv (slopeCost μ) q.1.2) ω π ≤
-                reducedCost μ q.1.2 (deriv (slopeCost μ) q.1.2) ω π' +
-                  Real.log ((q.1.1 : ℝ) ^ 20) ^ A₀ * scaleR μ s₀ q.1.2) →
+          (b * (q.val.1 ^ 19) : ℝ) ≤ 2 * respLayers ζ q.val.1 * (q.val.1 ^ 19) →
+          ∀ y : ℤ, |(y : ℝ)| ≤ ((q.val.1 : ℝ) ^ 20) ^ 3 →
+          ∀ s₀ : ℝ, ((q.val.1 : ℝ) ^ 19) ≤ s₀ → s₀ ≤ (b - a) * (q.val.1 ^ 19) →
+          ∀ (w : ℤ) (π : (latticeGraph 1).Walk (cutSite ((q.val.1 ^ 19)) a y)
+              (cutSite ((q.val.1 ^ 19)) b w)), IsLayeredWalk ((q.val.1 ^ 19)) a b π →
+            (∀ (w' : ℤ) (π' : (latticeGraph 1).Walk (cutSite ((q.val.1 ^ 19)) a y)
+                (cutSite ((q.val.1 ^ 19)) b w')), IsLayeredWalk ((q.val.1 ^ 19)) a b π' →
+              reducedCost μ q.val.2 (deriv (slopeCost μ) q.val.2) ω π ≤
+                reducedCost μ q.val.2 (deriv (slopeCost μ) q.val.2) ω π' +
+                  Real.log ((q.val.1 : ℝ) ^ 20) ^ A₀ * scaleR μ s₀ q.val.2) →
             (∀ i j : ℕ, i ≤ j → j ≤ π.length →
-              (π.getVert i).1 ∈ Set.range (fun c : ℤ => c * ((q.1.1 : ℤ) ^ 19)) →
-              (π.getVert j).1 ∈ Set.range (fun c : ℤ => c * ((q.1.1 : ℤ) ^ 19)) →
+              (π.getVert i).1 ∈ Set.range (fun c : ℤ => c * ((q.val.1 : ℤ) ^ 19)) →
+              (π.getVert j).1 ∈ Set.range (fun c : ℤ => c * ((q.val.1 : ℤ) ^ 19)) →
               s₀ ≤ ((π.getVert j).1 - (π.getVert i).1 : ℤ) →
-                |lineOffset q.1.2 0 (π.getVert j - π.getVert i)| ≤
-                    Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp *
-                      scaleW μ (((π.getVert j).1 - (π.getVert i).1 : ℤ) : ℝ) q.1.2 ∧
-                |segmentReduced μ q.1.2 ω π i j| ≤
-                    Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp *
-                      scaleR μ (((π.getVert j).1 - (π.getVert i).1 : ℤ) : ℝ) q.1.2) ∧
-            (s₀ = (q.1.1 ^ 19) → ∀ c : ℤ, a ≤ c → c < b → ∀ x ∈ π.support,
-              c * ((q.1.1 : ℤ) ^ 19) ≤ x.1 → x.1 ≤ (c + 1) * ((q.1.1 : ℤ) ^ 19) →
-              |lineOffset q.1.2 0 (x - cutSite ((q.1.1 ^ 19)) c (walkCutHeight ((q.1.1 ^ 19)) c
+                |lineOffset q.val.2 0 (π.getVert j - π.getVert i)| ≤
+                    Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp *
+                      scaleW μ (((π.getVert j).1 - (π.getVert i).1 : ℤ) : ℝ) q.val.2 ∧
+                |segmentReduced μ q.val.2 ω π i j| ≤
+                    Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp *
+                      scaleR μ (((π.getVert j).1 - (π.getVert i).1 : ℤ) : ℝ) q.val.2) ∧
+            (s₀ = (q.val.1 ^ 19) → ∀ c : ℤ, a ≤ c → c < b → ∀ x ∈ π.support,
+              c * ((q.val.1 : ℤ) ^ 19) ≤ x.1 → x.1 ≤ (c + 1) * ((q.val.1 : ℤ) ^ 19) →
+              |lineOffset q.val.2 0 (x - cutSite ((q.val.1 ^ 19)) c (walkCutHeight
+                  ((q.val.1 ^ 19)) c
                 π))| ≤
-                Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp * scaleW μ ((q.1.1 ^ 19)) q.1.2) ∧
+                Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp * scaleW μ ((q.val.1 ^ 19)) q.val.2) ∧
             (∀ x ∈ π.support,
-              |lineOffset q.1.2 ((y : ℝ) - q.1.2 * (a * (q.1.1 ^ 19))) x| ≤
-                Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp *
-                  scaleW μ ((b - a) * (q.1.1 ^ 19)) q.1.2)}
+              |lineOffset q.val.2 ((y : ℝ) - q.val.2 * (a * (q.val.1 ^ 19))) x| ≤
+                Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp *
+                  scaleW μ ((b - a) * (q.val.1 ^ 19)) q.val.2)}
 
 /-- The statement assumed as `h_continuation_eq_iInf_layeredWalk` in
 `lagValues_near_lagMin_of_inputs`. -/
@@ -274,14 +275,14 @@ private abbrev LagValuesNearLagMinOfInputsConclusion (F : Measure ℝ≥0) (μ :
             Real.log ((k : ℝ) ^ 20) ^ B' * scaleR μ ((k : ℝ) ^ 19) t
 
 private theorem lagValues_near_lagMin_of_inputs_core_part1
-    (h_continuation_eq_iInf_layeredWalk : ContinuationEqIInfLayeredWalkInput)
+    (_h_continuation_eq_iInf_layeredWalk : ContinuationEqIInfLayeredWalkInput)
     (h_arrival_eq_iInf_layeredWalk : ArrivalEqIInfLayeredWalkInput) (μ : PtNorm (1 : ℕ))
-    (h₀ Bmin Bcont B K : ℝ) (ka kl : ℕ) :
+    (_h₀ Bmin Bcont B K : ℝ) (ka kl : ℕ) :
     let A : ℝ := max K (max Bmin Bcont)
     let B' : ℝ := A + (1 : ℝ)
     ∀ (ke : ℕ) (km : ℕ) (kc : ℕ) (kr : ℕ) (k : ℕ)
-      (hk : max (1 : ℕ) (max ka (max kl (max ke (max km (max kc kr))))) ≤ k) (t : ℝ)
-      (pr : LayerProblem) (hk₁ : (1 : ℕ) ≤ k),
+      (_hk : max (1 : ℕ) (max ka (max kl (max ke (max km (max kc kr))))) ≤ k) (t : ℝ)
+      (pr : LayerProblem) (_hk₁ : (1 : ℕ) ≤ k),
     let L : ℕ := k ^ (19 : ℕ)
     let n : ℕ := k ^ (20 : ℕ)
     let d : ℕ := respShift μ k t
@@ -290,15 +291,15 @@ private theorem lagValues_near_lagMin_of_inputs_core_part1
     let E : ℝ := ℓ ^ K * Q
     let Econt : ℝ := ℓ ^ Bcont * Q
     let Emin : ℝ := ℓ ^ Bmin * Q
-    let R : ℝ := ℓ ^ B * scaleW μ ((↑k : ℝ) ^ (19 : ℕ)) t
+    let _R : ℝ := ℓ ^ B * scaleW μ ((↑k : ℝ) ^ (19 : ℕ)) t
     let H : ℝ := ((↑k : ℝ) ^ (20 : ℕ)) ^ (2 : ℕ)
-    ∀ (_hH₀ : (0 : ℝ) ≤ H) (hQ : (0 : ℝ) ≤ Q) (hℓ : (1 : ℝ) ≤ Real.log ((↑k : ℝ) ^ (20 : ℕ)))
-      (h2 : (2 : ℝ) * Real.log ((↑k : ℝ) ^ (20 : ℕ)) ^ A ≤ Real.log ((↑k : ℝ) ^ (20 : ℕ)) ^ B')
-      (hEA : (2 : ℝ) * ℓ ^ A * Q ≤ ℓ ^ B' * Q) (hAbsorb : ∀ a ≤ A, ℓ ^ a * Q ≤ ℓ ^ B' * Q)
+    ∀ (_hH₀ : (0 : ℝ) ≤ H) (_hQ : (0 : ℝ) ≤ Q) (_hℓ : (1 : ℝ) ≤ Real.log ((↑k : ℝ) ^ (20 : ℕ)))
+      (_h2 : (2 : ℝ) * Real.log ((↑k : ℝ) ^ (20 : ℕ)) ^ A ≤ Real.log ((↑k : ℝ) ^ (20 : ℕ)) ^ B')
+      (_hEA : (2 : ℝ) * ℓ ^ A * Q ≤ ℓ ^ B' * Q) (_hAbsorb : ∀ a ≤ A, ℓ ^ a * Q ≤ ℓ ^ B' * Q)
       (_hEcont : Econt ≤ ℓ ^ B' * Q) (_hEmin : Emin ≤ ℓ ^ B' * Q) (_hE : (2 : ℝ) * E ≤ ℓ ^ B' * Q)
       (Gm : Set RSample) (Gc : Set RSample) (Gr : Set RSample)
       (_hd : (↑(respShift μ k t) : ℝ) ≤ ((↑k : ℝ) ^ (20 : ℕ)) ^ (2 : ℕ)) (T : Set RSample)
-      (hTgood : ∀ ω ∈ T, ((∀ (J : Cls) (i : ℕ), (1 : ℕ) ≤ i → i ≤ pr.m → ∀ (y : ℤ), arrival μ t (k
+      (_hTgood : ∀ ω ∈ T, ((∀ (J : Cls) (i : ℕ), (1 : ℕ) ≤ i → i ≤ pr.m → ∀ (y : ℤ), arrival μ t (k
           ^ (19 : ℕ)) pr J (primaryField ω) i y ≠ ⊥ ∧ arrival μ t (k ^ (19 : ℕ)) pr J
           (primaryField ω) i y ≠ ⊤) ∧ (∀ i ≤ pr.m, ∀ (y : ℤ), continuation μ t (k ^ (19 : ℕ)) pr
           (primaryField ω) i y ≠ ⊥ ∧ continuation μ t (k ^ (19 : ℕ)) pr (primaryField ω) i y ≠ ⊤)
@@ -310,11 +311,11 @@ private theorem lagValues_near_lagMin_of_inputs_core_part1
           (slopeCost μ) t)) : EReal)) ∧ ∀ (J : Cls), (∃! W : FullWalk (k ^ (19 : ℕ)) pr.m,
           IsLexOptimal μ t (k ^ (19 : ℕ)) pr J ω W) ∧ levelMin μ t (k ^ (19 : ℕ)) pr J
           (primaryField ω) ≠ ⊥ ∧ levelMin μ t (k ^ (19 : ℕ)) pr J (primaryField ω) ≠ ⊤)
-      (ω : RSample) (hω : ω ∈ Gm ∩ Gc ∩ Gr ∩ T) (i : ℕ) (hi : i < pr.m) (b : ℝ),
+      (ω : RSample) (_hω : ω ∈ Gm ∩ Gc ∩ Gr ∩ T) (i : ℕ) (_hi : i < pr.m) (b : ℝ),
     let Ω : Config (1 : ℕ) := primaryField ω
     let M : Cls → ℝ := fun (J : Cls) ↦ (levelMin μ t L pr J Ω).toReal
     let v : ℝ := min (M Cls.A) (M Cls.B + b)
-    ∀ (hM : ∀ (J : Cls), levelMin μ t L pr J Ω = (↑(M J) : EReal))
+    ∀ (_hM : ∀ (J : Cls), levelMin μ t L pr J Ω = (↑(M J) : EReal))
       (_hv : lagMin μ t L pr Ω b = (↑v : EReal))
       (_hpl : (↑(min (M Cls.A) (M Cls.B + b) - Emin) : EReal) ≤ vPlus μ t (k ^ (19 : ℕ)) d pr ω i
           b)
@@ -575,37 +576,38 @@ theorem lagValues_near_lagMin_of_inputs
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (A₀ : ℝ) (_hA₀ : 0 < A₀) (ζ : ℝ) (_hζ : 0 < ζ)
     (_hζ' : ζ < 1 / 100),
     ∃ Cp Bp : ℝ, 0 < Cp ∧ 0 < Bp ∧
-      HoldsWOP P (fun q : {q : ℕ × ℝ // 2 ≤ q.1 ∧ |q.2| ≤ 5 / 4} => q.1.1 ^ 20) fun q =>
+      HoldsWOP P (fun q : {q : ℕ × ℝ // 2 ≤ q.1 ∧ |q.2| ≤ 5 / 4} => q.val.1 ^ 20) fun q =>
         {ω | ∀ (a b : ℤ), 0 ≤ a → a < b →
-          (b * (q.1.1 ^ 19) : ℝ) ≤ 2 * respLayers ζ q.1.1 * (q.1.1 ^ 19) →
-          ∀ y : ℤ, |(y : ℝ)| ≤ ((q.1.1 : ℝ) ^ 20) ^ 3 →
-          ∀ s₀ : ℝ, ((q.1.1 : ℝ) ^ 19) ≤ s₀ → s₀ ≤ (b - a) * (q.1.1 ^ 19) →
-          ∀ (w : ℤ) (π : (latticeGraph 1).Walk (cutSite ((q.1.1 ^ 19)) a y)
-              (cutSite ((q.1.1 ^ 19)) b w)), IsLayeredWalk ((q.1.1 ^ 19)) a b π →
-            (∀ (w' : ℤ) (π' : (latticeGraph 1).Walk (cutSite ((q.1.1 ^ 19)) a y)
-                (cutSite ((q.1.1 ^ 19)) b w')), IsLayeredWalk ((q.1.1 ^ 19)) a b π' →
-              reducedCost μ q.1.2 (deriv (slopeCost μ) q.1.2) ω π ≤
-                reducedCost μ q.1.2 (deriv (slopeCost μ) q.1.2) ω π' +
-                  Real.log ((q.1.1 : ℝ) ^ 20) ^ A₀ * scaleR μ s₀ q.1.2) →
+          (b * (q.val.1 ^ 19) : ℝ) ≤ 2 * respLayers ζ q.val.1 * (q.val.1 ^ 19) →
+          ∀ y : ℤ, |(y : ℝ)| ≤ ((q.val.1 : ℝ) ^ 20) ^ 3 →
+          ∀ s₀ : ℝ, ((q.val.1 : ℝ) ^ 19) ≤ s₀ → s₀ ≤ (b - a) * (q.val.1 ^ 19) →
+          ∀ (w : ℤ) (π : (latticeGraph 1).Walk (cutSite ((q.val.1 ^ 19)) a y)
+              (cutSite ((q.val.1 ^ 19)) b w)), IsLayeredWalk ((q.val.1 ^ 19)) a b π →
+            (∀ (w' : ℤ) (π' : (latticeGraph 1).Walk (cutSite ((q.val.1 ^ 19)) a y)
+                (cutSite ((q.val.1 ^ 19)) b w')), IsLayeredWalk ((q.val.1 ^ 19)) a b π' →
+              reducedCost μ q.val.2 (deriv (slopeCost μ) q.val.2) ω π ≤
+                reducedCost μ q.val.2 (deriv (slopeCost μ) q.val.2) ω π' +
+                  Real.log ((q.val.1 : ℝ) ^ 20) ^ A₀ * scaleR μ s₀ q.val.2) →
             (∀ i j : ℕ, i ≤ j → j ≤ π.length →
-              (π.getVert i).1 ∈ Set.range (fun c : ℤ => c * ((q.1.1 : ℤ) ^ 19)) →
-              (π.getVert j).1 ∈ Set.range (fun c : ℤ => c * ((q.1.1 : ℤ) ^ 19)) →
+              (π.getVert i).1 ∈ Set.range (fun c : ℤ => c * ((q.val.1 : ℤ) ^ 19)) →
+              (π.getVert j).1 ∈ Set.range (fun c : ℤ => c * ((q.val.1 : ℤ) ^ 19)) →
               s₀ ≤ ((π.getVert j).1 - (π.getVert i).1 : ℤ) →
-                |lineOffset q.1.2 0 (π.getVert j - π.getVert i)| ≤
-                    Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp *
-                      scaleW μ (((π.getVert j).1 - (π.getVert i).1 : ℤ) : ℝ) q.1.2 ∧
-                |segmentReduced μ q.1.2 ω π i j| ≤
-                    Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp *
-                      scaleR μ (((π.getVert j).1 - (π.getVert i).1 : ℤ) : ℝ) q.1.2) ∧
-            (s₀ = (q.1.1 ^ 19) → ∀ c : ℤ, a ≤ c → c < b → ∀ x ∈ π.support,
-              c * ((q.1.1 : ℤ) ^ 19) ≤ x.1 → x.1 ≤ (c + 1) * ((q.1.1 : ℤ) ^ 19) →
-              |lineOffset q.1.2 0 (x - cutSite ((q.1.1 ^ 19)) c (walkCutHeight ((q.1.1 ^ 19)) c
+                |lineOffset q.val.2 0 (π.getVert j - π.getVert i)| ≤
+                    Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp *
+                      scaleW μ (((π.getVert j).1 - (π.getVert i).1 : ℤ) : ℝ) q.val.2 ∧
+                |segmentReduced μ q.val.2 ω π i j| ≤
+                    Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp *
+                      scaleR μ (((π.getVert j).1 - (π.getVert i).1 : ℤ) : ℝ) q.val.2) ∧
+            (s₀ = (q.val.1 ^ 19) → ∀ c : ℤ, a ≤ c → c < b → ∀ x ∈ π.support,
+              c * ((q.val.1 : ℤ) ^ 19) ≤ x.1 → x.1 ≤ (c + 1) * ((q.val.1 : ℤ) ^ 19) →
+              |lineOffset q.val.2 0 (x - cutSite ((q.val.1 ^ 19)) c (walkCutHeight
+                  ((q.val.1 ^ 19)) c
                 π))| ≤
-                Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp * scaleW μ ((q.1.1 ^ 19)) q.1.2) ∧
+                Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp * scaleW μ ((q.val.1 ^ 19)) q.val.2) ∧
             (∀ x ∈ π.support,
-              |lineOffset q.1.2 ((y : ℝ) - q.1.2 * (a * (q.1.1 ^ 19))) x| ≤
-                Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp *
-                  scaleW μ ((b - a) * (q.1.1 ^ 19)) q.1.2)})
+              |lineOffset q.val.2 ((y : ℝ) - q.val.2 * (a * (q.val.1 ^ 19))) x| ≤
+                Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp *
+                  scaleW μ ((b - a) * (q.val.1 ^ 19)) q.val.2)})
     (h_continuation_eq_iInf_layeredWalk : ∀ (μ : PtNorm 1) (t : ℝ) (L : ℕ) (pr : LayerProblem)
     (ω : Config 1) (c : ℕ) (_hc : c ≤ pr.m) (w : ℤ),
     continuation μ t L pr ω c w =

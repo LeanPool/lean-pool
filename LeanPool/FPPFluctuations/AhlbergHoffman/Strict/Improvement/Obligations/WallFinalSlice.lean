@@ -59,8 +59,8 @@ theorem wallFinalSlice
       ∀ᵐ x ∂(worldLaw P π.U (Bool × ℤ)),
         ∀ {s₁ : ℤ × ℤ} (γ : grid.Walk 0 s₁) (i₀ c' : ℕ) (w a₀ a' kk : ℤ), i₀ < c' →
           c' < γ.support.length →
-          (copyWalk π (gridRoad g n 0 (true, w)) x).1.1 a₀ = γ.support.getD i₀ 0 →
-          (copyWalk π (gridRoad g n 0 (true, w + 1)) x).1.1 a' = γ.support.getD c' 0 →
+          (copyWalk π (gridRoad g n 0 (true, w)) x).val.1 a₀ = γ.support.getD i₀ 0 →
+          (copyWalk π (gridRoad g n 0 (true, w + 1)) x).val.1 a' = γ.support.getD c' 0 →
           (∀ k, i₀ ≤ k → k ≤ c' →
           |uyCoord g ((1 / (n : ℝ)) • toPlane (γ.support.getD k 0)) 1 - rowHeight g kk| ≤
             bandWidth g / 2) →

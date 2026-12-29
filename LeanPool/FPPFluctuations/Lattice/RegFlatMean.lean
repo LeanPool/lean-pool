@@ -109,7 +109,7 @@ private theorem regFlatMean_ae_box (F : Measure ℝ≥0) [IsProbabilityMeasure F
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
     ∃ K : ℝ, 0 < K ∧ ∀ᵐ ω ∂P, ∀ M : ℕ, ∀ᶠ j in atTop,
       ∀ z : Vertex 1, ‖point z - point 0‖ ≤ (M : ℝ) * regFlatMean_count j →
-        |(passageTime ω 0 z : ℝ) - μ.1 (point z - point 0)| ≤
+        |(passageTime ω 0 z : ℝ) - μ.val (point z - point 0)| ≤
           K * ((M + 1 : ℝ) * regFlatMean_count j) ^ (3 / 4 : ℝ) := by
   obtain ⟨K, hK, htest⟩ :=
     measure_exists_abs_passageTime_sub_timeConstant_gt_of_mem_finset_le F hW
@@ -117,7 +117,7 @@ private theorem regFlatMean_ae_box (F : Measure ℝ≥0) [IsProbabilityMeasure F
   let S (j : ℕ) := stripCompareBox 0 (M * regFlatMean_count j)
   let E (j : ℕ) := {ω | ∃ x ∈ S j, ∃ y ∈ S j,
     K * (max (regFlatMean_count j : ℝ) ‖point y - point x‖) ^ (3 / 4 : ℝ) <
-      |(passageTime ω x y : ℝ) - μ.1 (point y - point x)|}
+      |(passageTime ω x y : ℝ) - μ.val (point y - point x)|}
   let g (j : ℕ) := (2 * (M : ℝ) + 1) ^ 4 * ((j : ℝ) + 1) ^ 8 * Real.exp (-(j : ℝ) - 1)
   have hg (j : ℕ) : 0 ≤ g j := by dsimp [g]; positivity
   have hs : Summable g := by
@@ -156,7 +156,7 @@ private theorem regFlatMean_ae_box (F : Measure ℝ≥0) [IsProbabilityMeasure F
   have h0 : (0 : Vertex 1) ∈ S j :=
     stripCompare_mem_box (by rw [sub_self, norm_zero]; positivity)
   have hz' : z ∈ S j := stripCompare_mem_box (by simpa only [Nat.cast_mul] using hz)
-  have htest' : |(passageTime ω 0 z : ℝ) - μ.1 (point z - point 0)| ≤
+  have htest' : |(passageTime ω 0 z : ℝ) - μ.val (point z - point 0)| ≤
       K * (max (regFlatMean_count j : ℝ) ‖point z - point 0‖) ^ (3 / 4 : ℝ) :=
     le_of_not_gt fun h => hj ⟨0, h0, z, hz', h⟩
   have hk₀ : (0 : ℝ) ≤ regFlatMean_count j := by positivity
@@ -233,14 +233,14 @@ private theorem regFlatMean_origin_nonneg (F : Measure ℝ≥0) [IsProbabilityMe
       simp only [Int.cast_mul, Int.cast_natCast, Int.cast_zero, sub_zero, abs_of_nonneg
         (mul_nonneg (Nat.cast_nonneg (α := ℝ) n) hk₀.le)] at hh
       exact hh.trans (by linarith only [hYbound])
-    have hfree := (neg_abs_le ((passageTime ω 0 z : ℝ) - μ.1 (point z - point 0))).trans'
+    have hfree := (neg_abs_le ((passageTime ω 0 z : ℝ) - μ.val (point z - point 0))).trans'
       (neg_le_neg (hboxj z hd))
     change -(K * ((M + 1 : ℝ) * k) ^ (3 / 4 : ℝ)) ≤
-      (passageTime ω 0 z : ℝ) - μ.1 (point z - point 0) at hfree
+      (passageTime ω 0 z : ℝ) - μ.val (point z - point 0) at hfree
     have hlin := regLinear_le_timeConstant μ t b hb 0 ((n : ℤ) * k) 0 (Y k ω)
     have hs : -(K * ((M + 1 : ℝ) * k) ^ (3 / 4 : ℝ)) ≤ ∑ j ∈ Finset.range k, X j ω :=
       (show _ ≤ (passageTime ω 0 z : ℝ) - regLinear μ t b 0 z by
-        change regLinear μ t b 0 z ≤ μ.1 (point z - point 0) at hlin
+        change regLinear μ t b 0 z ≤ μ.val (point z - point 0) at hlin
         linarith only [hfree, hlin]).trans (hcmp k hk).2
     change -(K * (M + 1 : ℝ) ^ (3 / 4 : ℝ)) * (k : ℝ) ^ (-(1 / 4 : ℝ)) ≤
       (k : ℝ)⁻¹ * ∑ j ∈ Finset.range k, X j ω
@@ -441,7 +441,7 @@ private theorem reg_integral_flat_posPart_le_of_atom_lt_half_of_inputs_core
   obtain ⟨H, hH, hcmp⟩ := hcmp 2
   obtain ⟨A, D, hA, hD, hpath⟩ := powTree_strip_path_tail F hexp P hP
   obtain ⟨B, hB, hmoment⟩ := regFlatMean_exists_restricted_moment
-  let R := μ.1 (pt2 0 1) / 2
+  let R := μ.val (pt2 0 1) / 2
   have hR : 0 ≤ R := div_nonneg (apply_nonneg _ _) (by norm_num)
   have hlogNat : ∀ᶠ n : ℕ in atTop, ‖Real.log n ^ L‖ ≤ 1 * ‖(n : ℝ) ^ (1 / 4 : ℝ)‖ :=
     tendsto_natCast_atTop_atTop.eventually
@@ -473,7 +473,7 @@ private theorem reg_integral_flat_posPart_le_of_atom_lt_half_of_inputs_core
     simp only [Int.cast_natCast, Int.cast_zero, sub_zero]
     rw [show (slopeCost μ t - b * t) * n + b * (y : ℝ) - n * slopeCost μ t =
       b * ((y : ℝ) - n * t) by ring, abs_mul]
-    change |b| * |(y : ℝ) - n * t| ≤ (μ.1 (pt2 0 1)) / 2
+    change |b| * |(y : ℝ) - n * t| ≤ (μ.val (pt2 0 1)) / 2
     rw [div_eq_mul_inv]
     exact mul_le_mul (powTree_abs_deriv_le μ t)
       (by simpa only [one_div] using hround) (abs_nonneg _) (apply_nonneg _ _)

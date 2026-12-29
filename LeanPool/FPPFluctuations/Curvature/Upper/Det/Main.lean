@@ -101,9 +101,9 @@ private theorem upper_det_representative (P : Measure (Config 1)) (b : UpperZero
   exact EReal.coe_eq_coe_iff.mpr (hk.symm.trans (congrArg (fun f : Field => f z) eqVU))
 
 private theorem upper_penalized_limit_convex_part1 (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hF : UsefulLaw F) (P : Measure (Config (1 : ℕ))) [IsProbabilityMeasure P]
-    (hP : IsIIDWeights P F) (μ : PtNorm (1 : ℕ)) (ρ : ℝ) (n : ℕ → ℕ) (A x : ℕ → ℝ) (y : ℕ → ℤ)
-    (σ : ℤ) (hn : ∀ (j : ℕ), (1 : ℕ) ≤ n j) (N : ℕ → ℕ) (h : ℝ) (hh : (0 : ℝ) < h)
+    (_hF : UsefulLaw F) (P : Measure (Config (1 : ℕ))) [IsProbabilityMeasure P]
+    (_hP : IsIIDWeights P F) (μ : PtNorm (1 : ℕ)) (ρ : ℝ) (n : ℕ → ℕ) (A x : ℕ → ℝ) (y : ℕ → ℤ)
+    (σ : ℤ) (hn : ∀ (j : ℕ), (1 : ℕ) ≤ n j) (N : ℕ → ℕ) (h : ℝ) (_hh : (0 : ℝ) < h)
     (mode : ScPenaltyChoice) (lam : ℝ)
     (U : ℕ → Config (1 : ℕ) → C(EuclideanSpace ℝ (Fin (2 : ℕ)), ℝ)) :
     let t : ℕ → ℝ := fun (j : ℕ) ↦ (↑(y j) : ℝ) / (↑(n j) : ℝ)
@@ -125,11 +125,11 @@ private theorem upper_penalized_limit_convex_part1 (F : Measure ℝ≥0) [IsProb
           (↑(passageTime ω u v) : ℝ) ≤ s}.Finite) ∧ ∀ (A : Set (Edge (1 : ℕ))) (u v : Vertex (1 :
           ℕ)), corTimeIn A ω u v < ∞ → ∃ (γ : (latticeGraph (1 : ℕ)).Walk u v), γ.IsPath ∧
           corWalkIn A γ ∧ (↑(walkCost ω γ) : ℝ≥0∞) = corTimeIn A ω u v)
-      (z : EuclideanSpace ℝ (Fin (2 : ℕ))) (ε : ℝ) (hε : (0 : ℝ) < ε),
+      (z : EuclideanSpace ℝ (Fin (2 : ℕ))) (ε : ℝ) (_hε : (0 : ℝ) < ε),
     let e : ℝ := ε / (3 : ℝ)
-    ∀ (he : (0 : ℝ) < e),
-    let R : (fun (x : Fin (2 : ℕ)) ↦ ℝ) (0 : Fin (2 : ℕ)) := max |z.ofLp (0 : Fin (2 : ℕ))|
-        |z.ofLp (1 : Fin (2 : ℕ))| + (1 : (fun (x : Fin (2 : ℕ)) ↦ ℝ) (0 : Fin (2 : ℕ)))
+    ∀ (_he : (0 : ℝ) < e),
+    let R : (fun (_x : Fin (2 : ℕ)) ↦ ℝ) (0 : Fin (2 : ℕ)) := max |z.ofLp (0 : Fin (2 : ℕ))|
+        |z.ofLp (1 : Fin (2 : ℕ))| + (1 : (fun (_x : Fin (2 : ℕ)) ↦ ℝ) (0 : Fin (2 : ℕ)))
     ∀ (S : Set C(EuclideanSpace ℝ (Fin (2 : ℕ)), ℝ)) (L₀ : ℝ),
     let A₀ : ℝ := max (0 : ℝ) L₀
     ∀ (D : ℝ)
@@ -137,7 +137,7 @@ private theorem upper_penalized_limit_convex_part1 (F : Measure ℝ≥0) [IsProb
           EuclideanSpace ℝ (Fin (2 : ℕ)) → ℝ) z) '' S)),
     let B₀ : ℝ := max (0 : ℝ) B' + (1 : ℝ)
     let J₀ : ℝ := B₀ / e
-    ∀ (hB₀ : (0 : ℝ) < B₀) (_hJ₀ : (0 : ℝ) < J₀),
+    ∀ (_hB₀ : (0 : ℝ) < B₀) (_hJ₀ : (0 : ℝ) < J₀),
     let L : ℝ := max (1 : ℝ) ((D + (2 : ℝ) * (c' + c' / (2 : ℝ)) * A₀ + (2 : ℝ) * J₀) / ((2 : ℝ) *
         (c' - c' / (2 : ℝ))))
     ∀ (j : ℕ) (_hp : ∀ (i : Fin (2 : ℕ)) (s : ℝ), |s| / (2 : ℝ) ≤ φ j i s)
@@ -267,8 +267,8 @@ theorem upper_penalized_limit_convex (F : Measure ℝ≥0) [IsProbabilityMeasure
     (hd : Tendsto (fun j => envelopeB μ ρ (A j * x j) (n j) ((y j : ℝ) / n j) /
       upperWidth μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)) atTop (𝓝 d))
     (hσ : (σ = 0 ∧ (0 < d ∨ ∀ j, |upperSecant μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)| ≤
-        7 / 8 * μ.1 (pt2 0 1))) ∨
-      (d = 0 ∧ ∀ j, 7 / 8 * μ.1 (pt2 0 1) <
+        7 / 8 * μ.val (pt2 0 1))) ∨
+      (d = 0 ∧ ∀ j, 7 / 8 * μ.val (pt2 0 1) <
         |upperSecant μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)| ∧
         (σ : ℝ) = SignType.sign ((y j : ℝ) / n j)))
     (N : ℕ → ℕ) (h : ℝ) (hh : 0 < h)
@@ -323,7 +323,7 @@ theorem upper_penalized_limit_convex (F : Measure ℝ≥0) [IsProbabilityMeasure
     | symm _ => trivial
     | asymm δ =>
         have hd₀ : 0 < d := (mul_pos (by norm_num : (0 : ℝ) < 4) hmode.2.1).trans hmode.2.2
-        refine ⟨max (μ.1 (pt2 0 1)) (2 / d), ?_⟩
+        refine ⟨max (μ.val (pt2 0 1)) (2 / d), ?_⟩
         filter_upwards [hsc, hd.eventually_const_lt (half_lt_self hd₀)] with j hj hdj
         obtain ⟨_, _, hΛ, _, hQ, hW, _, _, _, _, _, hj, _⟩ := hj
         have hw : 0 < w j := (div_pos_iff_of_pos_right (zero_lt_one.trans_le hΛ)).mp hW

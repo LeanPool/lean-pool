@@ -390,40 +390,40 @@ private theorem int_local_variance_tests_of_inputs_core_part1 (μ : PtNorm (1 : 
     let A : ℝ := max ((12 : ℝ) + H) ((16 : ℝ) * (M + (1 : ℝ)))
     let B : ℝ := (2 : ℝ) * C * A + (12 : ℝ) * M + (2 : ℝ) * (M + (2 : ℝ))
     ∀ (_hAr : (16 : ℝ) * (M + (1 : ℝ)) ≤ max ((12 : ℝ) + H) ((16 : ℝ) * (M + (1 : ℝ)))) (L₀ : ℕ)
-      (hL₀ : (1 : ℕ) ≤ L₀)
+      (_hL₀ : (1 : ℕ) ≤ L₀)
       (_hlarge : ∀ (L : ℕ), L₀ ≤ L → (8 : ℝ) * (A * (↑L : ℝ) ^ (1 / 5 : ℝ)) ≤ (↑L : ℝ) ∧ B * (↑L :
-          ℝ) ^ (1 / 5 : ℝ) ≤ η / ((16 : ℝ) * H) * (↑L : ℝ)) (L : ℕ) (hL : L₀ ≤ L)
-      (hL₁ : (1 : ℕ) ≤ L) (hLR : (1 : ℝ) ≤ (↑L : ℝ)),
+          ℝ) ^ (1 / 5 : ℝ) ≤ η / ((16 : ℝ) * H) * (↑L : ℝ)) (L : ℕ) (_hL : L₀ ≤ L)
+      (_hL₁ : (1 : ℕ) ≤ L) (_hLR : (1 : ℝ) ≤ (↑L : ℝ)),
     let f : ℝ := (↑L : ℝ) ^ (1 / 10 : ℝ)
     let g : ℝ := (↑L : ℝ) ^ (1 / 5 : ℝ)
     let D : ℝ := A * g
-    ∀ (hf₁ : (1 : ℝ) ≤ f) (hfL : f ≤ (↑L : ℝ)) (_hg₁ : (1 : ℝ) ≤ g) (hf₂ : f ^ (2 : ℕ) = g)
-      (_hfg : f ≤ g) (Rc : ℝ) (n₀ : ℕ) (hn₀ : (1 : ℕ) ≤ n₀),
+    ∀ (_hf₁ : (1 : ℝ) ≤ f) (_hfL : f ≤ (↑L : ℝ)) (_hg₁ : (1 : ℝ) ≤ g) (_hf₂ : f ^ (2 : ℕ) = g)
+      (_hfg : f ≤ g) (Rc : ℝ) (n₀ : ℕ) (_hn₀ : (1 : ℕ) ≤ n₀),
     let R : ℝ := max Rc (Rm + (1 : ℝ))
     ∀ (j : ℕ)
-      (hnear' : envelopeB μ (1 / 10 : ℝ) (1 : ℝ) (↑(n j) : ℝ) (t j) ≤ (2 : ℝ) * scaleR μ (↑(n j) :
+      (_hnear' : envelopeB μ (1 / 10 : ℝ) (1 : ℝ) (↑(n j) : ℝ) (t j) ≤ (2 : ℝ) * scaleR μ (↑(n j) :
           ℝ) (t j))
-      (hrecord : envelopeB μ (1 / 10 : ℝ) (1 : ℝ) ((↑L : ℝ) * (↑(n j) : ℝ)) (t j) = (↑L : ℝ) ^ (1
-          / 10 : ℝ) * envelopeB μ (1 / 10 : ℝ) (1 : ℝ) (↑(n j) : ℝ) (t j)) (hn' : n₀ ≤ n j)
-      (hq' : max (1 : ℝ) ((1 : ℝ) / M) ≤ scaleR μ (↑(n j) : ℝ) (t j)),
+      (_hrecord : envelopeB μ (1 / 10 : ℝ) (1 : ℝ) ((↑L : ℝ) * (↑(n j) : ℝ)) (t j) = (↑L : ℝ) ^ (1
+          / 10 : ℝ) * envelopeB μ (1 / 10 : ℝ) (1 : ℝ) (↑(n j) : ℝ) (t j)) (_hn' : n₀ ≤ n j)
+      (_hq' : max (1 : ℝ) ((1 : ℝ) / M) ≤ scaleR μ (↑(n j) : ℝ) (t j)),
     let n' : ℕ := n j
     let t' : ℝ := t j
     let N : ℕ := L * n'
     let q : ℝ := scaleR μ (↑n' : ℝ) t'
     let W : ℝ := q ^ (2 : ℕ)
     let Q : ℝ := envelopeB μ (1 / 10 : ℝ) (1 : ℝ) (↑N : ℝ) t'
-    ∀ (hn₁ : (1 : ℕ) ≤ n') (hn₁R : (1 : ℝ) ≤ (↑n' : ℝ)) (hnpos : (0 : ℝ) < (↑n' : ℝ))
-      (hcast : (↑N : ℝ) = (↑L : ℝ) * (↑n' : ℝ)) (hN₁ : (1 : ℝ) ≤ (↑N : ℝ))
-      (hNpos : (0 : ℝ) < (↑N : ℝ)) (hq₁ : (1 : ℝ) ≤ q) (hq : (0 : ℝ) < q)
+    ∀ (_hn₁ : (1 : ℕ) ≤ n') (_hn₁R : (1 : ℝ) ≤ (↑n' : ℝ)) (_hnpos : (0 : ℝ) < (↑n' : ℝ))
+      (_hcast : (↑N : ℝ) = (↑L : ℝ) * (↑n' : ℝ)) (_hN₁ : (1 : ℝ) ≤ (↑N : ℝ))
+      (_hNpos : (0 : ℝ) < (↑N : ℝ)) (_hq₁ : (1 : ℝ) ≤ q) (_hq : (0 : ℝ) < q)
       (hW : (0 : ℝ) < scaleR μ (↑(n j) : ℝ) (t j) ^ (2 : ℕ))
-      (hrecord' : Q = f * envelopeB μ (1 / 10 : ℝ) (1 : ℝ) (↑n' : ℝ) t') (hQlo : f * q ≤ Q)
-      (hQhi : Q ≤ (2 : ℝ) * f * q) (hQ : (0 : ℝ) < Q),
+      (_hrecord' : Q = f * envelopeB μ (1 / 10 : ℝ) (1 : ℝ) (↑n' : ℝ) t') (_hQlo : f * q ≤ Q)
+      (_hQhi : Q ≤ (2 : ℝ) * f * q) (_hQ : (0 : ℝ) < Q),
     let w : ℝ := scWidth μ (↑N : ℝ) t' Q
     ∀ (hw : (0 : ℝ) < scWidth μ (↑N : ℝ) t' Q)
-      (hweq : (↑N : ℝ) * secondDiff μ t' (scWidth μ (↑N : ℝ) t' Q / (↑N : ℝ)) = Q)
-      (hbase : (↑n' : ℝ) * secondDiff μ t' (scaleR μ (↑n' : ℝ) t' ^ (2 : ℕ) / (↑n' : ℝ)) = scaleR
-          μ (↑n' : ℝ) t') (hwlo : f * W ≤ w) (_hWw : W ≤ w)
-      (hwidth : scaleR μ (↑N : ℝ) t' ^ (2 : ℕ) ≤ scWidth μ (↑N : ℝ) t' Q ∧ scWidth μ (↑N : ℝ) t' Q
+      (_hweq : (↑N : ℝ) * secondDiff μ t' (scWidth μ (↑N : ℝ) t' Q / (↑N : ℝ)) = Q)
+      (_hbase : (↑n' : ℝ) * secondDiff μ t' (scaleR μ (↑n' : ℝ) t' ^ (2 : ℕ) / (↑n' : ℝ)) = scaleR
+          μ (↑n' : ℝ) t') (_hwlo : f * W ≤ w) (_hWw : W ≤ w)
+      (_hwidth : scaleR μ (↑N : ℝ) t' ^ (2 : ℕ) ≤ scWidth μ (↑N : ℝ) t' Q ∧ scWidth μ (↑N : ℝ) t' Q
           ≤ envelopeB μ (1 / 10 : ℝ) (1 : ℝ) (↑N : ℝ) t' * scaleR μ (↑N : ℝ) t' ∧ envelopeB μ (1 /
           10 : ℝ) (1 : ℝ) (↑N : ℝ) t' * scaleR μ (↑N : ℝ) t' ≤ envelopeB μ (1 / 10 : ℝ) (1 : ℝ)
           (↑N : ℝ) t' ^ (2 : ℕ)) (_hwhi : w ≤ (4 : ℝ) * g * W)
@@ -431,7 +431,7 @@ private theorem int_local_variance_tests_of_inputs_core_part1 (μ : PtNorm (1 : 
           t' Q / (↑N : ℝ))| ≤ (3 : ℝ) / q) (k : ℕ) (_hk₁ : (↑L : ℝ) / ((4 : ℝ) * H) ≤ (↑k : ℝ))
       (a : ℤ) (i : ℤ),
     let b : ℝ := symmSecant μ t' (W / (↑n' : ℝ))
-    let b' : ℝ := symmSecant μ t' (w / (↑N : ℝ))
+    let _b' : ℝ := symmSecant μ t' (w / (↑N : ℝ))
     let z : ℝ := (↑i : ℝ) + (1 / 2 : ℝ)
     let s : ℝ := w / W * z
     let a₃ : ℤ := a + (↑N : ℤ)

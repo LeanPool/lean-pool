@@ -160,7 +160,7 @@ private theorem int_discrete_low_cost_chains_of_inputs_core_hx (μ : PtNorm (1 :
     ∀ (p : Config (1 : ℕ) → (latticeGraph (1 : ℕ)).Walk (0 : Vertex (1 : ℕ)) y)
       (ω : Config (1 : ℕ))
       (_hpmin : (p ω).IsPath ∧ walkCost ω (p ω) = passageTime ω (0 : Vertex (1 : ℕ)) y)
-      (hbad₁ : ω ∉ E₁) (_hbad₂ : ω ∉ E₂)
+      (_hbad₁ : ω ∉ E₁) (_hbad₂ : ω ∉ E₂)
       (_htotal : ((↑(passageTime ω (0 : Vertex (1 : ℕ)) y) : ℝ) - scLinear μ s b y) / q ≤ H * √(↑k
           : ℝ)) (W : IntCutWalks N k)
       (_hsupport : ∀ (j : Fin (k + (1 : ℕ))), vtx ((↑(↑j : ℕ) : ℤ) * (↑N : ℤ)) (W.height j) ∈ (p
@@ -184,8 +184,8 @@ private theorem int_discrete_low_cost_chains_of_inputs_core_hx (μ : PtNorm (1 :
 
 private theorem int_discrete_low_cost_chains_of_inputs_core_part2 (P : Measure (Config (1 : ℕ)))
     (μ : PtNorm (1 : ℕ)) (n : ℕ → ℕ) (t : ℕ → ℝ) (ht : ∀ (j : ℕ), |t j| ≤ (1 : ℝ))
-    (hq : ∀ (j : ℕ), (0 : ℝ) < scaleR μ (↑(n j) : ℝ) (t j)) (K : ℝ) (hK : (1 : ℝ) ≤ K)
-    (n₁ k₁ k : ℕ) (d A₂ β₂ θ₂ : ℝ) (n₂ : ℕ)
+    (hq : ∀ (j : ℕ), (0 : ℝ) < scaleR μ (↑(n j) : ℝ) (t j)) (K : ℝ) (_hK : (1 : ℝ) ≤ K)
+    (n₁ _k₁ k : ℕ) (d A₂ β₂ θ₂ : ℝ) (n₂ : ℕ)
     (hcellLong : ∀ (t : ℝ), |t| ≤ (1 : ℝ) → ∀ (n : ℕ), n₂ ≤ n → ∀ (q w : ℝ) (hq : (0 : ℝ) < q) (hw
         : (0 : ℝ) < w), scaleR μ (↑n : ℝ) t ≤ q → q ≤ K * envelopeB μ (1 / 10 : ℝ) (1 : ℝ) (↑n :
         ℝ) t → envelopeB μ (1 / 10 : ℝ) (1 : ℝ) (↑n : ℝ) t ≤ K * q → (↑n : ℝ) * secondDiff μ t (w
@@ -197,7 +197,7 @@ private theorem int_discrete_low_cost_chains_of_inputs_core_part2 (P : Measure (
         intFreeCost μ t p q hq ω x y < d * |intSpace t w hw y.1 (y.2 (0 : Fin (1 : ℕ))) - intSpace
         t w hw a (x.2 (0 : Fin (1 : ℕ)))| - v} ≤ ENNReal.ofReal (A₂ * Real.exp (-(β₂ * v ^ θ₂))))
     (V : ℝ) (hV : (1 : ℝ) ≤ V) (hVtail : A₂ * Real.exp (-(β₂ * V ^ θ₂)) ≤ (1 / 64 : ℝ)) (l : ℕ)
-    (hn' : max (2 : ℕ) (max n₁ n₂) ≤ n l)
+    (_hn' : max (2 : ℕ) (max n₁ n₂) ≤ n l)
     (hcmp' : envelopeB μ (1 / 10 : ℝ) (1 : ℝ) (↑(n l) : ℝ) (t l) ≤ K * scaleR μ (↑(n l) : ℝ) (t
         l)) :
     let N : ℕ := n l
@@ -205,10 +205,10 @@ private theorem int_discrete_low_cost_chains_of_inputs_core_part2 (P : Measure (
     let q : ℝ := scaleR μ (↑N : ℝ) s
     let w : ℝ := q ^ (2 : ℕ)
     let hq₀ : (0 : ℝ) < q := hq l
-    let hw : (0 : ℝ) < w := sq_pos_of_pos hq₀
+    let _hw : (0 : ℝ) < w := sq_pos_of_pos hq₀
     let b : ℝ := symmSecant μ s (w / (↑N : ℝ))
-    ∀ (hN₂ : (2 : ℕ) ≤ N) (hN₁ : (1 : ℕ) ≤ N) (hN₀ : (0 : ℝ) < (↑N : ℝ))
-      (hN₁R : (1 : ℝ) ≤ (↑N : ℝ)) (_hNn₂ : n₂ ≤ N)
+    ∀ (_hN₂ : (2 : ℕ) ≤ N) (_hN₁ : (1 : ℕ) ≤ N) (_hN₀ : (0 : ℝ) < (↑N : ℝ))
+      (_hN₁R : (1 : ℝ) ≤ (↑N : ℝ)) (_hNn₂ : n₂ ≤ N)
       (_hspec : (↑N : ℝ) * secondDiff μ s (w / (↑N : ℝ)) = q)
       (_hqenv : q ≤ K * envelopeB μ (1 / 10 : ℝ) (1 : ℝ) (↑N : ℝ) s),
     let m : ℕ := k * N
@@ -248,22 +248,22 @@ private theorem int_discrete_low_cost_chains_of_inputs_core_h (F : Measure ℝ�
       (_hVtail : A₂ * Real.exp (-(β₂ * V ^ θ₂)) ≤ (1 / 64 : ℝ)),
     let R : ℝ := (H * √(↑k : ℝ) + (2 : ℝ) * V) / ((2 : ℝ) * d) + (2 : ℝ)
     ∀ (g : ℝ)
-      (hgrowth : ∀ {n t q w : ℝ}, (1 : ℝ) ≤ n → |t| ≤ (1 : ℝ) → (0 : ℝ) < w → envelopeB μ (1 / 10
+      (_hgrowth : ∀ {n t q w : ℝ}, (1 : ℝ) ≤ n → |t| ≤ (1 : ℝ) → (0 : ℝ) < w → envelopeB μ (1 / 10
           : ℝ) (1 : ℝ) n t ≤ K * q → n * secondDiff μ t (w / n) = q → g * n ^ (1 / 10 : ℝ) ≤ q ∧ g
-          * q ≤ w) (l : ℕ) (hn' : max (2 : ℕ) (max n₁ n₂) ≤ n l)
-      (hcmp' : envelopeB μ (1 / 10 : ℝ) (1 : ℝ) (↑(n l) : ℝ) (t l) ≤ K * scaleR μ (↑(n l) : ℝ) (t
-          l)) (hgrow' : (1 : ℝ) ≤ g * (↑(n l) : ℝ) ^ (1 / 10 : ℝ)),
+          * q ≤ w) (l : ℕ) (_hn' : max (2 : ℕ) (max n₁ n₂) ≤ n l)
+      (_hcmp' : envelopeB μ (1 / 10 : ℝ) (1 : ℝ) (↑(n l) : ℝ) (t l) ≤ K * scaleR μ (↑(n l) : ℝ) (t
+          l)) (_hgrow' : (1 : ℝ) ≤ g * (↑(n l) : ℝ) ^ (1 / 10 : ℝ)),
     let N : ℕ := n l
     let s : ℝ := t l
     let q : ℝ := scaleR μ (↑N : ℝ) s
     let w : ℝ := q ^ (2 : ℕ)
     let hq₀ : (0 : ℝ) < q := hq l
-    let hw : (0 : ℝ) < w := sq_pos_of_pos hq₀
+    let _hw : (0 : ℝ) < w := sq_pos_of_pos hq₀
     let b : ℝ := symmSecant μ s (w / (↑N : ℝ))
-    ∀ (hN₂ : (2 : ℕ) ≤ N) (hN₁ : (1 : ℕ) ≤ N) (hN₀ : (0 : ℝ) < (↑N : ℝ))
-      (hN₁R : (1 : ℝ) ≤ (↑N : ℝ)) (_hNn₂ : n₂ ≤ N)
-      (hspec : (↑N : ℝ) * secondDiff μ s (w / (↑N : ℝ)) = q)
-      (_hqenv : q ≤ K * envelopeB μ (1 / 10 : ℝ) (1 : ℝ) (↑N : ℝ) s) (hq₁ : (1 : ℝ) ≤ q)
+    ∀ (_hN₂ : (2 : ℕ) ≤ N) (_hN₁ : (1 : ℕ) ≤ N) (_hN₀ : (0 : ℝ) < (↑N : ℝ))
+      (_hN₁R : (1 : ℝ) ≤ (↑N : ℝ)) (_hNn₂ : n₂ ≤ N)
+      (_hspec : (↑N : ℝ) * secondDiff μ s (w / (↑N : ℝ)) = q)
+      (_hqenv : q ≤ K * envelopeB μ (1 / 10 : ℝ) (1 : ℝ) (↑N : ℝ) s) (_hq₁ : (1 : ℝ) ≤ q)
       (_hw₁ : (1 : ℝ) ≤ w),
     let m : ℕ := k * N
     let y : Vertex (1 : ℕ) := vtx (↑m : ℤ) (round ((↑m : ℝ) * s))
@@ -284,7 +284,7 @@ private theorem int_discrete_low_cost_chains_of_inputs_core_h (F : Measure ℝ�
 
 private theorem int_discrete_low_cost_chains_of_inputs_core_part4
     {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
-    (h_assumptionW : ∀ (F : Measure ℝ≥0) [inst : IsProbabilityMeasure F], (∃ (b : ℝ), (0 : ℝ) < b
+    (h_assumptionW : ∀ (F : Measure ℝ≥0) [_inst : IsProbabilityMeasure F], (∃ (b : ℝ), (0 : ℝ) < b
         ∧ Integrable (fun (x : ℝ≥0) ↦ Real.exp (b * (↑x : ℝ))) F) → Adm F → AssumptionW (1 : ℕ) F)
     (h_int_pair_tail : IntPairTailInput Adm) (h_int_cell_deficit : IntCellDeficitInput Adm)
     (h_int_strip_compare_on_window : IntStripCompareOnWindowInput Adm) (F : Measure ℝ≥0)
@@ -304,7 +304,7 @@ private theorem int_discrete_low_cost_chains_of_inputs_core_part4
     h_int_cell_deficit F hexp hatom P hP μ hμ K 1 hK one_pos
   obtain ⟨C, hC, hsparse⟩ := int_sparse_layers P hA₁ hβ₁ hθ₁ (show 0 < c / 3 by positivity)
   obtain ⟨k₁, hsparse⟩ := hsparse (1 / 32) (by norm_num)
-  let H := 2 * Cpair * (32 : ℝ) ^ 2 + μ.1 (pt2 0 1)
+  let H := 2 * Cpair * (32 : ℝ) ^ 2 + μ.val (pt2 0 1)
   have hH : 0 < H := add_pos_of_pos_of_nonneg (by positivity) (apply_nonneg _ _)
   let D := (H + 1 + C + c) / (c / 2)
   refine ⟨H + 2, D, by positivity, by dsimp [D]; positivity, max 2 k₁, le_max_left _ _, ?_⟩

@@ -164,7 +164,7 @@ lemma le_pairSup {D : Pt m → Pt m → ℝ} {I I' : Set (Pt m)} {c : ℝ}
     (hc : ∀ u ∈ I, ∀ v ∈ I', |D u v - dist u v| ≤ c) {u v : Pt m} (hu : u ∈ I) (hv : v ∈ I') :
     |D u v - dist u v| ≤ pairSup D I I' := by
   have hb : BddAbove (range fun q : I × I' => |D q.1 q.2 - dist (q.1 : Pt m) q.2|) :=
-    ⟨c, by rintro _ ⟨q, rfl⟩; exact hc q.1 q.1.2 q.2 q.2.2⟩
+    ⟨c, by rintro _ ⟨q, rfl⟩; exact hc q.1 q.1.property q.2 q.2.property⟩
   unfold pairSup
   rw [Profiles.iSup_iSup_eq_iSup_prod hb]
   exact le_ciSup (f := fun q : I × I' => |D q.1 q.2 - dist (q.1 : Pt m) q.2|) hb

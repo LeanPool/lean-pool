@@ -42,10 +42,10 @@ private theorem strict_log_absorb {l A c : ℝ} {m : ℕ} (hl : 2 ≤ l)
   simpa only [mul_comm] using mul_le_mul_of_nonneg_left hh (Real.rpow_nonneg hl'.le A)
 
 private theorem strict_labels_on_events_part1 (μ : PtNorm (1 : ℕ)) (k : ℕ) (t : ℝ)
-    (pr : LayerProblem) (ω : RSample) (Bm Bv Bs Br Bc Bk h₀ : ℝ) (hBv : (0 : ℝ) < Bv)
-    (hBr : (0 : ℝ) < Br) (hk₂ : (2 : ℕ) ≤ k) (hℓ : (2 : ℝ) ≤ Real.log ((↑k : ℝ) ^ (20 : ℕ)))
-    (hQ₁ : (1 : ℝ) ≤ scaleR μ ((↑k : ℝ) ^ (19 : ℕ)) t)
-    (hgeom : Real.log ((↑k : ℝ) ^ (20 : ℕ)) ^ Br * scaleW μ ((↑k : ℝ) ^ (19 : ℕ)) t ≤ (↑k : ℝ) ^
+    (pr : LayerProblem) (ω : RSample) (Bm Bv Bs Br Bc Bk h₀ : ℝ) (_hBv : (0 : ℝ) < Bv)
+    (_hBr : (0 : ℝ) < Br) (hk₂ : (2 : ℕ) ≤ k) (hℓ : (2 : ℝ) ≤ Real.log ((↑k : ℝ) ^ (20 : ℕ)))
+    (_hQ₁ : (1 : ℝ) ≤ scaleR μ ((↑k : ℝ) ^ (19 : ℕ)) t)
+    (_hgeom : Real.log ((↑k : ℝ) ^ (20 : ℕ)) ^ Br * scaleW μ ((↑k : ℝ) ^ (19 : ℕ)) t ≤ (↑k : ℝ) ^
         (19 : ℕ))
     (hspacing : ∀ y ∈ pr.grp Cls.A, ∀ y' ∈ pr.grp Cls.B, ((↑k : ℝ) ^ (20 : ℕ)) ^ (-(h₀ / (20000 :
         ℝ))) * scaleW μ ((↑k : ℝ) ^ (20 : ℕ)) t ≤ (↑y' : ℝ) - (↑y : ℝ))
@@ -111,17 +111,17 @@ private theorem strict_labels_on_events_part1 (μ : PtNorm (1 : ℕ)) (k : ℕ) 
     let B₀ : ℝ := max Bv Bs
     let B : ℝ := B₀ + (2 : ℝ)
     let A₀ : ℝ := max Br Bc
-    let A : ℝ := A₀ + (3 : ℝ)
+    let _A : ℝ := A₀ + (3 : ℝ)
     let Bf : ℝ := max Bv (max Bm (max Br Bk))
-    ∀ (_hBf : (0 : ℝ) < Bf) (_hA₀ : (0 : ℝ) < A₀) (hB₀ : (0 : ℝ) < B₀) (hk₁ : (1 : ℝ) ≤ (↑k : ℝ)),
+    ∀ (_hBf : (0 : ℝ) < Bf) (_hA₀ : (0 : ℝ) < A₀) (_hB₀ : (0 : ℝ) < B₀) (_hk₁ : (1 : ℝ) ≤ (↑k : ℝ)),
     let L : ℕ := k ^ (19 : ℕ)
     let n : ℕ := k ^ (20 : ℕ)
     let Q : ℝ := scaleR μ ((↑k : ℝ) ^ (19 : ℕ)) t
     let W : ℝ := scaleW μ ((↑k : ℝ) ^ (19 : ℕ)) t
     let ℓ : ℝ := Real.log ((↑k : ℝ) ^ (20 : ℕ))
-    ∀ (hℓ₀ : (0 : ℝ) ≤ ℓ) (hℓ₁ : (1 : ℝ) ≤ ℓ) (_hL : (2 : ℕ) ≤ L)
-      (hLR : (1 : ℝ) ≤ (↑k : ℝ) ^ (19 : ℕ)) (hQ : (0 : ℝ) < Q) (hW : (1 : ℝ) ≤ W)
-      (_hn : (1 : ℕ) ≤ n) (hnR : (2 : ℝ) ≤ (↑n : ℝ)) (_hR : (0 : ℝ) ≤ ℓ ^ Br * W)
+    ∀ (_hℓ₀ : (0 : ℝ) ≤ ℓ) (_hℓ₁ : (1 : ℝ) ≤ ℓ) (_hL : (2 : ℕ) ≤ L)
+      (_hLR : (1 : ℝ) ≤ (↑k : ℝ) ^ (19 : ℕ)) (_hQ : (0 : ℝ) < Q) (_hW : (1 : ℝ) ≤ W)
+      (_hn : (1 : ℕ) ≤ n) (_hnR : (2 : ℝ) ≤ (↑n : ℝ)) (_hR : (0 : ℝ) ≤ ℓ ^ Br * W)
       (_hE : (0 : ℝ) ≤ ℓ ^ Bs * Q)
       (_hscale : (2 : ℝ) * (ℓ ^ Br * W) + (1 : ℝ) ≤ (↑n : ℝ) ^ (2 : ℕ)) (i : ℕ) (_hi : i < pr.m)
       (b : ℝ)
@@ -129,13 +129,13 @@ private theorem strict_labels_on_events_part1 (μ : PtNorm (1 : ℕ)) (k : ℕ) 
           t (k ^ (19 : ℕ)) pr Cls.B (primaryField ω) i y + (↑b : EReal))
       (_hstrict' : ∀ (y : ℤ), arrival μ t (k ^ (19 : ℕ)) pr Cls.A (primaryField ω) (i + (1 : ℕ)) y
           ≠ arrival μ t (k ^ (19 : ℕ)) pr Cls.B (primaryField ω) (i + (1 : ℕ)) y + (↑b : EReal))
-      (hstar : dStar μ t (k ^ (19 : ℕ)) (respShift μ k t) (k ^ (20 : ℕ)) pr ω i b ≠ (0 : ℝ))
+      (_hstar : dStar μ t (k ^ (19 : ℕ)) (respShift μ k t) (k ^ (20 : ℕ)) pr ω i b ≠ (0 : ℝ))
       (vp : ℝ) (vm : ℝ) (V : ℝ)
-      (hvp : vPlus μ t (k ^ (19 : ℕ)) (respShift μ k t) pr ω i b = (↑vp : EReal))
-      (hvm : vMinus μ t (k ^ (19 : ℕ)) (respShift μ k t) (k ^ (20 : ℕ)) pr ω i b = (↑vm : EReal))
+      (_hvp : vPlus μ t (k ^ (19 : ℕ)) (respShift μ k t) pr ω i b = (↑vp : EReal))
+      (_hvm : vMinus μ t (k ^ (19 : ℕ)) (respShift μ k t) (k ^ (20 : ℕ)) pr ω i b = (↑vm : EReal))
       (_hV : lagMin μ t (k ^ (19 : ℕ)) pr (primaryField ω) b = (↑V : EReal))
-      (hvpb : |vp - V| ≤ Real.log ((↑k : ℝ) ^ (20 : ℕ)) ^ Bv * scaleR μ ((↑k : ℝ) ^ (19 : ℕ)) t)
-      (hvmb : |vm - V| ≤ Real.log ((↑k : ℝ) ^ (20 : ℕ)) ^ Bv * scaleR μ ((↑k : ℝ) ^ (19 : ℕ)) t)
+      (_hvpb : |vp - V| ≤ Real.log ((↑k : ℝ) ^ (20 : ℕ)) ^ Bv * scaleR μ ((↑k : ℝ) ^ (19 : ℕ)) t)
+      (_hvmb : |vm - V| ≤ Real.log ((↑k : ℝ) ^ (20 : ℕ)) ^ Bv * scaleR μ ((↑k : ℝ) ^ (19 : ℕ)) t)
       (_hdiff : vp ≠ vm),
     let u : ℝ := V + ℓ ^ Bv * Q + Q
     ∀ (_hpu : vp < u) (_hmu : vm < u) (_hlB : u + ℓ ^ Bs * Q ≤ V + ℓ ^ B * Q),

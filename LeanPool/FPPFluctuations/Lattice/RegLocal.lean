@@ -39,7 +39,7 @@ private noncomputable def regLocalPairTest (μ : PtNorm 1) (t q C v : ℝ) (m : 
   {ω | let r := ((y.1 : ℝ) - (x.1 : ℝ)) / m
     0 < r ∧ r ≤ 10 ∧ |(y.2 0 : ℝ) - (x.2 0 : ℝ)| ≤ 2 * m * r ∧
     C * v ^ 2 * (r ^ (1 / 10 : ℝ) + Real.sqrt (|regTransverse t x y| / q ^ 2)) * q <
-      |(passageTime ω x y : ℝ) - μ.1 (point y - point x)|}
+      |(passageTime ω x y : ℝ) - μ.val (point y - point x)|}
 
 private theorem regLocal_exception_bound (P : Measure (Config 1)) (S : Finset (ℤ × ℤ))
     (E : Set (Config 1)) (F G : ℤ × ℤ → Set (Config 1))
@@ -315,7 +315,7 @@ private theorem reg_measure_local_test_le_of_atom_lt_half_of_inputs_core
   obtain ⟨p, _, _, _, k, _, U, hp, _, _, _, _, hk, _, hU, htangent⟩ :=
     h_reg_tangent_and_scale_powers_of_atom_lt_half F hexp hatom P hP μ hμ
   obtain ⟨G, hG, hslope⟩ := regLocal_slope_lower F P hP μ hμ
-  let J := μ.1 (pt2 0 1)
+  let J := μ.val (pt2 0 1)
   have hJ : 0 ≤ J := apply_nonneg _ _
   let θ := w / 2
   have hθ : 0 < θ := by dsimp [θ]; positivity
@@ -436,7 +436,7 @@ private theorem reg_measure_local_test_le_of_atom_lt_half_of_inputs_core
       have hsmall' := mul_le_mul_of_nonneg_right hεU hmr.le
       have hUn := mul_le_mul_of_nonneg_left hn₀ hU.le
       linarith only [hz, hmq, hsmall', hUn]
-    have htest : |(passageTime ω u (V d) : ℝ) - μ.1 (point (V d) - point u)| ≤
+    have htest : |(passageTime ω u (V d) : ℝ) - μ.val (point (V d) - point u)| ≤
         Cp * v ^ 2 * (r ^ (1 / 10 : ℝ) + Real.sqrt (|z| / q ^ 2)) * q :=
       le_of_not_gt fun h => hbG ⟨hr₀, hr₄.trans (by norm_num), hsl, h⟩
     have hz' : |z| / q ^ 2 ≤ D + 2 := (div_le_iff₀ (by positivity : 0 < q ^ 2)).2 hz
@@ -451,7 +451,7 @@ private theorem reg_measure_local_test_le_of_atom_lt_half_of_inputs_core
     have htri := regLocal_triangle μ t b ω u x y (V d)
     have hdev := (abs_le.mp htest).1
     -- Subtract the same linear charge along each leg of the triangle inequality.
-    have hlower : μ.1 (point (V d) - point u) - regLinear μ t b u (V d) - a / 2 * q ≤
+    have hlower : μ.val (point (V d) - point u) - regLinear μ t b u (V d) - a / 2 * q ≤
         (passageTime ω x y : ℝ) - regLinear μ t b x y := by
       dsimp [L] at hlx hly
       rw [add_mul] at htotal
