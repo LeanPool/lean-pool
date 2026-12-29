@@ -1430,7 +1430,8 @@ private noncomputable abbrev split_adjacent_border_cells_portrayal
       · exact (hp7_aux m₃ m₄ m₁ m₂ hm₃ hm₄ hm₁ hm₂ h34 h41 h12 h23
           (inOrderOn_cyclic2 hord) (Or.inr (Or.inl hm₄_n₁)) hright hleft).symm
       exact hp7_aux m₁ m₂ m₃ m₄ hm₁ hm₂ hm₃ hm₄ h12 h23 h34 h41 hord
-        (Or.inr (Or.inr ⟨hm₁_n₁, hm₂_n₁, hm₃_n₁, hm₄_n₁⟩)) hleft hright }
+        (Or.inr (Or.inr ⟨hm₁_n₁, hm₂_n₁, hm₃_n₁, hm₄_n₁⟩)) hleft hright
+  }
 
 private theorem merged_border_cell_graphs_are_small
     {α β : Type*} {G : Hypergraph α β} (π : Portrayal G)
