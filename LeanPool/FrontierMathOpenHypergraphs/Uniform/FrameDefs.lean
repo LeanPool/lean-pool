@@ -77,6 +77,11 @@ def FrameSpec.supports (spec : FrameSpec) : Multiset (SupportPattern spec.t) :=
 def FrameSpec.bonus (spec : FrameSpec) : ℕ :=
   spec.rawSupports.length
 
+theorem FrameSpec.supportList_length (spec : FrameSpec) :
+    spec.supportList.length = spec.bonus := by
+  change (spec.rawSupports.pmap _ _).length = spec.rawSupports.length
+  exact List.length_pmap
+
 /-- Decide whether a support pattern contributes to the frame inequality for `T` and `I`. -/
 def frameWitnesses {t : ℕ} (T I : Finset (Fin t)) (S : SupportPattern t) : Bool :=
   decide (S.val ⊆ T ∧ ((S.val ∩ I).card = 1))
@@ -904,6 +909,14 @@ private lemma card_filter_univ_get_eq_countP_cast {α : Type*} (l : List α)
   subst h
   simpa using card_filter_univ_get_eq_countP l p
 
+private lemma omegaCount_eq_filter_supportPatternAt {t : ℕ}
+    (F : Multiset (SupportPattern t)) (T I : Finset (Fin t)) :
+    omegaCount F T I =
+      ((Finset.univ : Finset (Fin F.card)).filter fun s =>
+        (supportPatternAt F s).val ⊆ T ∧
+          (((supportPatternAt F s).val ∩ I).card = 1)).card := by
+  rfl
+
 lemma omegaCount_coe_eq_countP {t : ℕ} (l : List (SupportPattern t))
     (T I : Finset (Fin t)) :
     omegaCount (l : Multiset (SupportPattern t)) T I =
@@ -916,8 +929,7 @@ lemma omegaCount_coe_eq_countP {t : ℕ} (l : List (SupportPattern t))
     omegaCount (l : Multiset (SupportPattern t)) T I =
         m.toList.countP
           (fun S : SupportPattern t => decide (S.val ⊆ T ∧ ((S.val ∩ I).card = 1))) := by
-      unfold omegaCount supportSetAt
-      unfold supportPatternAt
+      rw [omegaCount_eq_filter_supportPatternAt]
       change ((Finset.univ : Finset (Fin m.card)).filter fun i =>
         (m.toList.get ⟨i.val, by rw [Multiset.length_toList]; exact i.isLt⟩).val ⊆ T ∧
           (((m.toList.get
