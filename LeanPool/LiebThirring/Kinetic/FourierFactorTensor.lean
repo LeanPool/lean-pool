@@ -39,10 +39,12 @@ theorem inner_insertParticle {N : ℕ} (i : Fin N) (x ξ : Position)
   congr 1
   · apply Finset.sum_congr rfl
     intro a _
-    simp [insertionIndexEquiv, insertParticle]
+    have h : (insertionIndexEquiv i).symm (Sum.inl a) = (i, a) := rfl
+    simp [h, insertParticle]
   · apply Finset.sum_congr rfl
     rintro ⟨j, a⟩ _
-    simp [insertionIndexEquiv, insertParticle, j.property]
+    have h : (insertionIndexEquiv i).symm (Sum.inr (j, a)) = (j.val, a) := rfl
+    simp [h, insertParticle, j.property]
 
 /-- The literal full-state representative of a separated particle tensor. -/
 @[expose] noncomputable def particleTensorFunction {N q : ℕ} (i : Fin N)
