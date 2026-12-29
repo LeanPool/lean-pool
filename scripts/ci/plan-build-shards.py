@@ -8,7 +8,10 @@ Emits a JSON plan on stdout for the `Lean Action CI` workflow:
      "shard_seconds": [<predicted CPU seconds per shard>, ...],
      "reason": "<human-readable explanation>"}
 
-`skip` handles an exact README-only change. `single` keeps the
+`skip` handles a change that the Lean jobs never read: an exact README-only
+change, or a pull request or queue group that touches only documentation,
+other workflows and explicitly listed review tooling. Unknown paths count
+as inputs. `single` keeps the
 classic one-job pipeline — the fast path for a typical PR that adds or edits
 one project. `sharded` splits the build across
 parallel jobs for the cases that take hours serially: a cold cache, a
@@ -38,21 +41,36 @@ Environment:
                     (workflow_dispatch, force-push); default "true".
     COLD            "true" when no warm Actions build cache matched.
     FORCE_FULL      "true" to shard-build the whole pool regardless.
+    EVENT_NAME      The triggering event. Beyond README-only changes, only
+                    `pull_request` and `merge_group` may skip. A push to main
+                    replaces a pending run, whose build is then never saved, so
+                    it must build whatever the cache still lacks.
+    MINIMAL_BUILD   "true" when Exposition Verify waits for this run's build.
 """
 
 import ast
 import json
 import math
 import os
+import re
 import sys
 from pathlib import Path
 
 # Shards also validate their projects, so a whole-pool run is bounded by its
-# slowest shard. Beyond this the costliest project fills a shard alone and
-# more shards stop helping (MovingSofa, about 350 CPU-minutes cold, when this
-# was set; FiniteIntegralRelationAlgebras, about 730, since 2026-11-27).
+# slowest shard. File count alone asks for at most this many shards.
 MAX_SHARDS = 14
 FILES_PER_SHARD = 250
+# Seconds one shard should carry, counted as `build-costs.json` counts them:
+# the elapsed build times of the modules, summed. A job ends after six hours,
+# and a four-core runner gets through about 3.7 such seconds a second
+# (ErdosNesetril alone: 66,286 s in 4 h 59 min, run 50909774185), so this is
+# about 3 h 15 min. The rest is for setup, upload and validation, and for
+# costs that are off. Balancing fourteen shards to the costliest project had
+# put every one of them near the limit: 19.7 such hours each on 2026-12-29.
+SHARD_SECONDS = 12 * 3600
+# Predicted cost may ask for more shards than files do, up to this many: a
+# whole-pool run must leave runners for the other pull requests.
+SHARD_LIMIT = 40
 # Below either threshold a serial build is already fast; sharding would
 # only add scheduling and artifact overhead to the common import PR.
 SHARD_MIN_PROJECTS = 4
@@ -68,6 +86,128 @@ BUILD_COSTS_PATH = Path(__file__).with_name("build-costs.json")
 VALIDATION_CACHE_PATH = (
     Path(__file__).resolve().parents[2] / "python/lean_pool/validation_cache.py"
 )
+REPOSITORY = Path(__file__).resolve().parents[2]
+LEAN_WORKFLOW = ".github/workflows/lean_action_ci.yml"
+SKIPPABLE_EVENTS = {"pull_request", "merge_group"}
+# Files that no step of the Lean jobs reads. Python CI and Workflow Lint still
+# check them.
+NON_INPUTS = re.compile(
+    r"[^/]+\.md|NOTICE|NOTICE\.extra\.yml|\.github/.+\.md"
+    r"|\.github/workflows/[^/]+\.yml"
+)
+# A dependency scan can require a build for these known review entry points.
+# Every other Python path needs a build because imports may be dynamic.
+REVIEW_ONLY_PYTHON = {
+    path
+    for module in ("queue_guard", "review")
+    for path in (f"python/lean_pool/{module}.py", f"python/tests/test_{module}.py")
+}
+MODULE_MENTION = re.compile(r"\blean_pool((?:[./]\w+)+)")
+TEST_MENTION = re.compile(r"\bpython/tests/test_\w+\.py\b")
+
+
+def _module_files(name: str) -> set[str]:
+    """Every file that importing the dotted `lean_pool` name could execute."""
+    parts = name.split(".")
+    files = {"python/lean_pool/__init__.py"}
+    for length in range(2, len(parts) + 1):
+        stem = "python/" + "/".join(parts[:length])
+        files |= {f"{stem}.py", f"{stem}/__init__.py"}
+    return files
+
+
+def _mentioned_files(text: str) -> set[str]:
+    """Modules and tests that a workflow, action or build script names."""
+    files = set(TEST_MENTION.findall(text))
+    for mention in MODULE_MENTION.findall(text):
+        name = "lean_pool" + mention.replace("/", ".")
+        files |= _module_files(name.removesuffix(".py"))
+    return files
+
+
+def _imported_files(path: Path, root: Path) -> set[str]:
+    """Files that a module imports anywhere in its code or runs by module name."""
+    package = path.relative_to(root / "python").parent.parts
+    files: set[str] = set()
+    for node in ast.walk(ast.parse(path.read_text())):
+        names: list[str] = []
+        if isinstance(node, ast.Import):
+            names = [alias.name for alias in node.names]
+        elif isinstance(node, ast.ImportFrom):
+            parents = package[: len(package) - node.level + 1] if node.level else ()
+            base = ".".join((*parents, *filter(None, [node.module])))
+            names = [f"{base}.{alias.name}" for alias in node.names]
+        elif isinstance(node, ast.Constant) and isinstance(node.value, str):
+            # `python -m lean_pool.<module>` in a subprocess call.
+            names = [node.value] if MODULE_MENTION.fullmatch(node.value) else []
+        if (
+            any(name.split(".")[0] == "importlib" for name in names)
+            or isinstance(node, ast.Name)
+            and node.id == "__import__"
+        ):
+            files.update(REVIEW_ONLY_PYTHON)
+        for name in names:
+            if name.split(".")[0] == "lean_pool":
+                files |= _module_files(name)
+    return files
+
+
+def lean_job_python(root: Path = REPOSITORY) -> set[str]:
+    """Follow statically visible dependencies of Lean jobs and their tests.
+
+    A name without a file stays in the result, so a deleted static dependency
+    still counts as an input.
+    """
+    entries = [
+        root / LEAN_WORKFLOW,
+        *sorted((root / ".github/actions").rglob("*.yml")),
+        *sorted((root / "scripts").glob("*")),
+        *sorted((root / "scripts/ci").rglob("*")),
+    ]
+    pending = {"python/tests/conftest.py"}.union(
+        *(_mentioned_files(path.read_text()) for path in entries if path.is_file())
+    )
+    reached: set[str] = set()
+    while pending:
+        name = pending.pop()
+        reached.add(name)
+        if (root / name).is_file():
+            pending |= _imported_files(root / name, root) - reached
+    return reached
+
+
+def is_lean_input(path: str, python: set[str]) -> bool:
+    """Whether the Lean jobs may read a changed path; unknown paths count."""
+    if path == LEAN_WORKFLOW:
+        return True
+    if path in REVIEW_ONLY_PYTHON:
+        return path in python
+    return NON_INPUTS.fullmatch(path) is None
+
+
+def skip_reason(changed_files: list[str]) -> str | None:
+    """Why this change needs no Lean job, or None when it needs one."""
+    event = os.environ.get("EVENT_NAME")
+    # A cold queue group follows a queued toolchain bump. Main reuses the build
+    # of the last group in the queue, so that group has to produce one.
+    cold_queue = event == "merge_group" and os.environ.get("COLD") == "true"
+    if cold_queue or os.environ.get("MINIMAL_BUILD") == "true":
+        return None
+    if changed_files == ["README.md"]:
+        return "README-only change"
+    if not changed_files or event not in SKIPPABLE_EVENTS:
+        return None
+    try:
+        python = (
+            lean_job_python()
+            if REVIEW_ONLY_PYTHON.intersection(changed_files)
+            else set()
+        )
+    except (OSError, SyntaxError, UnicodeError):
+        return None
+    if any(is_lean_input(path, python) for path in changed_files):
+        return None
+    return f"the Lean jobs read none of the {len(changed_files)} changed files"
 
 
 def validation_inputs(path: Path = VALIDATION_CACHE_PATH) -> set[str]:
@@ -205,6 +345,48 @@ def assign_shards(
     return [(load, names) for load, names in zip(loads, members) if names]
 
 
+def planned_shards(
+    sources: dict[str, list[Path]],
+    targets: set[str],
+    measured: dict[str, float] | None = None,
+) -> int:
+    """Choose how many shards build `targets`.
+
+    File count decides for ordinary changes. Predicted cost raises the
+    number when the files are expensive, so that each shard's build fits a
+    job with time to spare. A project that costs more than a shard's share
+    fills one shard whatever it costs, so it counts as one; the others are
+    divided by the share.
+
+    Costs count only when they are seconds. `project_costs` falls back to
+    source bytes when it cannot calibrate, and with no measured unit in
+    the pool its estimates are bytes too; then only the file count is used.
+
+    Args:
+        sources: Every unit's source files.
+        targets: The units to build.
+        measured: Measured seconds per unit; the checked-in table if None.
+    """
+    files = sum(len(sources[name]) for name in targets)
+    by_files = min(MAX_SHARDS, math.ceil(files / FILES_PER_SHARD))
+    measured = load_measured_costs() if measured is None else measured
+    source_bytes = {
+        name: sum(path.stat().st_size for path in paths)
+        for name, paths in sources.items()
+    }
+    costs = project_costs(source_bytes, measured)
+    known = [name for name in sources if name in measured]
+    calibrated = sum(source_bytes[name] for name in known) > 0 and all(
+        costs[name] == measured[name] for name in known
+    )
+    by_cost = 0
+    if calibrated:
+        alone = [name for name in targets if costs[name] > SHARD_SECONDS]
+        shared = math.fsum(costs[name] for name in targets if name not in alone)
+        by_cost = len(alone) + math.ceil(shared / SHARD_SECONDS)
+    return min(SHARD_LIMIT, max(2, by_files, by_cost))
+
+
 def sharded_plan(
     sources: dict[str, list[Path]], targets: set[str], shard_count: int, reason: str
 ) -> dict:
@@ -229,19 +411,20 @@ def main() -> None:
     """Read the change set from the environment and print the build plan."""
     changed_files_path = os.environ.get("CHANGED_FILES_PATH", "")
     changed_files = (
-        Path(changed_files_path).read_text().split() if changed_files_path else []
+        Path(changed_files_path).read_text().splitlines() if changed_files_path else []
     )
     diff_available = os.environ.get("DIFF_AVAILABLE", "true") != "false"
     cold = os.environ.get("COLD", "") == "true"
     force_full = os.environ.get("FORCE_FULL", "") == "true"
 
-    if diff_available and changed_files == ["README.md"] and not force_full:
+    skipped = skip_reason(changed_files) if diff_available and not force_full else None
+    if skipped:
         plan = {
             "mode": "skip",
             "shard_count": 0,
             # Keep the matrix expression valid even though its jobs are skipped.
             "matrix": {"include": [{"shard": "00", "projects": ""}]},
-            "reason": "README-only change",
+            "reason": skipped,
         }
         print(json.dumps(plan))
         return
@@ -282,8 +465,7 @@ def main() -> None:
             "reason": f"single: {reason}",
         }
     else:
-        shard_count = min(MAX_SHARDS, max(2, math.ceil(total / FILES_PER_SHARD)))
-        plan = sharded_plan(sources, targets, shard_count, reason)
+        plan = sharded_plan(sources, targets, planned_shards(sources, targets), reason)
     print(json.dumps(plan))
 
 

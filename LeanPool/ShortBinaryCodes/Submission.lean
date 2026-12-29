@@ -34,6 +34,7 @@ public import LeanPool.ShortBinaryCodes.MissedSolution
 public import LeanPool.ShortBinaryCodes.GeometrySolution
 public import LeanPool.ShortBinaryCodes.RecoverySolution
 public import LeanPool.ShortBinaryCodes.RanksSolution
+public import LeanPool.ShortBinaryCodes.Edge32
 public import LeanPool.ShortBinaryCodes.ExactRange
 public import LeanPool.ShortBinaryCodes.Vacuity
 meta import LeanPoolLinters.Challenge
@@ -1029,6 +1030,13 @@ public theorem problem_ranks_extremal31 :
         Nat.card {x : C // Ranks.wt x.val = 20} = 17 ∧
         Module.finrank Ranks.F (Ranks.twelves C) = 5 ∧ Ranks.twelves C < C :=
   LeanPool.ShortBinaryCodes.Ranks.extremal31
+
+public theorem problem_edge32_collision :
+    ∃ C E : Space 32, Edge32.Example C ∧ Edge32.Example E ∧
+      (∀ t : ℕ, Sharp32.countAt C t = Sharp32.countAt E t) ∧
+      Hit32.transversals C = 10085 ∧ Hit32.transversals E = 10085 ∧
+      ¬ Sharp32.Equivalent C E :=
+  LeanPool.ShortBinaryCodes.General.Edge32.collision
 
 public theorem problem_dimension_obstruction :
     ∀ {n : ℕ} (C : Space n) (b : ℤ)

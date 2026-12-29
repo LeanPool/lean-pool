@@ -347,6 +347,46 @@ def test_inventory_fallback_preserves_discovered_external_dependencies(
     ]
 
 
+@pytest.mark.parametrize(
+    "artifact",
+    [
+        "LeanPool/A.olean",
+        "LeanPool/A.olean.private",
+        "LeanPool/A.olean.server",
+        "LeanPool/A.ir",
+        "LeanPool/A.ir.sig",
+        "LeanPool/B.olean",
+        "LeanPoolLinters/Challenge.olean",
+    ],
+)
+def test_challenge_receipt_expires_when_compiled_bytes_change(
+    repository: Path, artifact: str
+) -> None:
+    """An unchanged Lake sidecar does not preserve a receipt after a byte change."""
+    _inventory(repository, "LeanPool.A", ("LeanPool.B",))
+    output = repository / ".lake/build/lib/lean" / artifact
+    output.parent.mkdir(parents=True)
+    output.write_bytes(b"compiled")
+    output.with_name(output.name + ".hash").write_text("0123456789abcdef")
+
+    directory = repository / ".lake/validation-cache/v1"
+    modules = ["LeanPool.A"]
+    initial = ValidationCache(repository, directory)
+    assert initial.check("challenge", modules, lambda: []) == []
+    initial.save()
+
+    warm = ValidationCache(repository, directory)
+    assert warm.check("challenge", modules, lambda: ["unexpected recheck"]) == []
+    assert warm.hits == 1
+
+    output.write_bytes(b"replaced")
+    changed = ValidationCache(repository, directory)
+    assert changed.check("challenge", modules, lambda: ["fresh validation"]) == [
+        "fresh validation"
+    ]
+    assert changed.misses == 1
+
+
 def test_validation_workers_default_and_override(monkeypatch) -> None:
     """Workers default to at most four and can be configured, never to zero."""
     monkeypatch.delenv(WORKERS_VARIABLE, raising=False)

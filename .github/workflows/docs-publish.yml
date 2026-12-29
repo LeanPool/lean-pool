@@ -206,6 +206,10 @@ jobs:
       uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff
       with:
         enable-cache: true
+        # The default patterns search the whole restored pool build.
+        cache-dependency-glob: |
+          python/pyproject.toml
+          python/uv.lock
     - name: Generate site
       run: |
         cd python

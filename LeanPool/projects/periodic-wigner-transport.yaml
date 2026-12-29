@@ -1,0 +1,70 @@
+slug: periodic-wigner-transport
+title: Wigner transport and interference on a cubic lattice
+summary: >-
+  Positive-frequency packets of the linearized free transverse update on odd periodic cubic
+  grids obey a closed Wigner step at a stable timestep. The Wigner readout has exact position
+  and momentum marginals. At a fixed stable timestep, finite bands converge uniformly on
+  bounded slow-time intervals to the streaming packet, the Wigner overlap is conserved, the
+  phase step is reversible, and an explicit two-mode family has a negative Wigner value at
+  every tick.
+branch: mathematical physics
+entry_module: LeanPool.C19Wigner
+authors:
+- G. D. Partin
+source:
+  title: LeanWignerDerivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanWignerDerivation/tree/85913c3715a2ef8f3e4dcc72bae81f32d5b13ca2
+  github_repo: gpartin/LeanWignerDerivation
+  commit: 85913c3715a2ef8f3e4dcc72bae81f32d5b13ca2
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: G. D. Partin directed the research. AI assistance produced the Lean
+  proofs, verification, and downstream port.
+main_declarations:
+- C19Wigner.wigner_closed_native_tick
+- C19Wigner.native_wigner_packet_converges
+- C19Wigner.native_wigner_sampled_shear
+- C19Wigner.phaseSpaceInner_wigner_spatial
+- C19Wigner.phaseSpace_reversal
+- C19Wigner.native_wigner_overlap_conserved
+- C19Wigner.native_two_mode_negativity
+main_results:
+- declaration: C19Wigner.wigner_closed_native_tick
+  informal: >-
+    At a stable timestep, the exact one-tick Wigner update uses only the current phase-space
+    readout for a positive-frequency packet whose paired transverse layers arise from the
+    same mode amplitudes.
+- declaration: C19Wigner.native_wigner_packet_converges
+  informal: >-
+    At a fixed stable native timestep, a fixed finite band converges uniformly on bounded
+    slow-time intervals at actual lattice ticks.
+- declaration: C19Wigner.native_wigner_sampled_shear
+  informal: >-
+    At a stable native timestep, an alias-free channel is compared with the translated
+    packet sampled in real coordinates.
+- declaration: C19Wigner.phaseSpaceInner_wigner_spatial
+  informal: >-
+    The normalized Wigner overlap equals the squared spatial overlap of the two matter-wave
+    components.
+- declaration: C19Wigner.phaseSpace_reversal
+  informal: >-
+    At a stable native timestep, conjugating the beat phase gives a two-sided inverse on
+    synthesized readouts.
+- declaration: C19Wigner.native_wigner_overlap_conserved
+  informal: >-
+    At a stable native timestep, the squared overlap is conserved during native tick
+    evolution.
+- declaration: C19Wigner.native_two_mode_negativity
+  informal: >-
+    At a stable native timestep, two distinct occupied modes force a strictly negative
+    Wigner value at every tick while both marginals are nonnegative.
+tags:
+- mathematical-physics
+- quantum-dynamics
+- fourier-analysis
+msc:
+- 81Q05
+- 39A14

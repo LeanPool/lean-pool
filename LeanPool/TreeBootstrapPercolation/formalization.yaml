@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Quadratic running times for tree bootstrap percolation
+  description: A colored ladder and two lifts yield exact quadratic running times for tree bootstrap percolation and refute the conjectured eventual linear bound.
+  authors:
+  - Linh V. H. Le
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: ['05C35', '05C05']
+sources:
+- title: Quadratic running times for tree bootstrap percolation
+  authors: [Linh V. H. Le]
+  id: https://github.com/linh-math-proofs/fabian-morris-szabo-2311-18786-c83/blob/696b09ec74f66ea652a37bfeadc40857f8683b20/NOTE.tex
+  type: original-proof
+  relationship: formalizes
+  note: Theorem 1.1(2) for three added leaves per vertex and the conjecture refutation in Corollary 1.2.
+- title: 'Slow graph bootstrap percolation II: Accelerating properties'
+  authors: [David Fabian, Patrick Morris, Tibor Szabó]
+  id: https://arxiv.org/abs/2311.18786v2
+  type: paper
+  relationship: background
+  note: Definition 1.1 and Conjecture 8.3.
+related_formalizations:
+- name: Upstream proof by Linh V. H. Le
+  id: https://github.com/linh-math-proofs/fabian-morris-szabo-2311-18786-c83/tree/696b09ec74f66ea652a37bfeadc40857f8683b20
+  relationship: adapts
+status:
+  scope: Exact round counts for the uniform three-leaf corona and a counterexample to Conjecture 8.3. The note also treats nonuniform coronas and asymptotics for all sufficiently large tree orders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: FMS2311C83.quadratic_tree_bootstrap
+  - declaration: FMS2311C83.not_treeBootstrapConjecture
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini]
+    framework: AI-assisted theorem proving and Lean formalization
+  notes: Attribution follows the upstream formalization metadata.
+review:
+  status: 'Lean Pool: verified'
+  notes: See the Lean Pool project card and import review.
