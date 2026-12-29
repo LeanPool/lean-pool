@@ -46,6 +46,7 @@ class GitHub:
         self.links = 0
         self.valid_links: set[str] | None = None
         self.cut_after: int | None = None
+        self.cuts = 1_000_000
         self.unanswered = 0
         self.leaked = False
         self.url = ""
@@ -92,7 +93,9 @@ def _handler(github: GitHub) -> type[BaseHTTPRequestHandler]:
             first, last = self.headers["Range"].removeprefix("bytes=").split("-")
             start, end = int(first), int(last) + 1
             body = github.archive[start:end]
-            if github.cut_after is not None and len(body) > github.cut_after:
+            cuts = github.cut_after is not None and len(body) > github.cut_after
+            if cuts and github.cuts > 0:
+                github.cuts -= 1
                 # A connection that drops in the middle of a range.
                 self.send_response(206)
                 self.send_header("Content-Length", str(len(body)))
@@ -115,7 +118,7 @@ def github(monkeypatch: pytest.MonkeyPatch) -> Iterator[GitHub]:
     monkeypatch.setenv("GITHUB_API_URL", state.url)
     monkeypatch.setattr(fetch_pool_build, "CHUNK_BYTES", 64 * 1024)
     monkeypatch.setattr(fetch_pool_build.time, "sleep", lambda _: None)
-    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread = threading.Thread(target=server.serve_forever, args=(0.01,), daemon=True)
     thread.start()
     yield state
     server.shutdown()
@@ -165,6 +168,16 @@ def test_a_dropped_connection_continues_where_it_stopped(
     """Four of the six attempts deliver a part of the range each."""
     github.cut_after = 20_000
     fetch_pool_build.fetch(artifact(), tmp_path / "image", 4)
+    assert (tmp_path / "image").read_bytes() == CONTENT
+
+
+def test_the_archive_directory_is_read_again_after_a_short_answer(
+    github: GitHub, tmp_path: Path
+) -> None:
+    """Its few bytes come from the same servers as the image."""
+    github.cut_after, github.cuts = 10, 3
+    fetch_pool_build.fetch(artifact(), tmp_path / "image", 4)
+    assert github.cuts == 0
     assert (tmp_path / "image").read_bytes() == CONTENT
 
 

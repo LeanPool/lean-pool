@@ -21,6 +21,7 @@ import urllib.request
 import zipfile
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
+from http.client import HTTPException
 from io import RawIOBase
 from pathlib import Path
 
@@ -30,6 +31,8 @@ ATTEMPTS = 6
 # GitHub's links last ten minutes.
 LINK_SECONDS = 480
 TIMEOUT_SECONDS = 60
+# An answer that ends early raises an exception that is no ``OSError``.
+UNANSWERED = (OSError, HTTPException)
 
 
 class _KeepRedirect(urllib.request.HTTPRedirectHandler):
@@ -183,7 +186,7 @@ def persistent[T](request: Callable[[], T]) -> T:
     for attempt in range(ATTEMPTS - 1):
         try:
             return request()
-        except OSError as error:
+        except UNANSWERED as error:
             print(f"{error}; retrying", file=sys.stderr, flush=True)
             time.sleep(2**attempt)
     return request()
@@ -200,7 +203,7 @@ def _copy_range(
             while read := response.readinto(buffer):
                 os.pwrite(descriptor, buffer[:read], target + done)
                 done += read
-    except OSError as error:
+    except UNANSWERED as error:
         print(f"range at {source}: {error}; retrying", file=sys.stderr, flush=True)
     return done
 
