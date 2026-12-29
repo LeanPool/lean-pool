@@ -508,7 +508,7 @@ jobs:
       url: ${{ steps.deployment.outcome == 'success' && steps.deployment.outputs.page_url || '' }}
     steps:
     # Before the downloads: a checkout empties the workspace.
-    - name: Checkout publication tools
+    - name: Checkout the size check
       uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       with:
         persist-credentials: false
@@ -523,8 +523,6 @@ jobs:
       with:
         name: exposition-site
         path: site/exposition
-    - name: Shorten exposition data
-      run: PYTHONPATH=python python3 -m lean_pool.pages_site shorten-exposition --site site
     - name: Validate assembled Pages tree
       run: |
         set -euo pipefail
@@ -545,7 +543,7 @@ jobs:
         printf '%s\n' "$GITHUB_SHA" > "site/deployments/${GITHUB_SHA}.txt"
         test "$(cat site/SOURCE_SHA)" = "$GITHUB_SHA"
     - name: Check site size
-      run: PYTHONPATH=python python3 -m lean_pool.pages_site check-size --site site
+      run: PYTHONPATH=python python3 -m lean_pool.pages_site --site site
     - name: Configure Pages
       uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b
     - name: Upload Pages artifact
