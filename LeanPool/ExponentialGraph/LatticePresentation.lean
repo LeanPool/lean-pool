@@ -70,7 +70,7 @@ theorem exists_integral_presentation {J V : Type*} [Fintype J] [AddCommGroup V] 
     have h' := congrArg (fun x : G ↦ B.repr x i) hc
     simp only [map_sum, map_smul, sum_apply, smul_apply,
       B.repr_self, Finsupp.single_apply, smul_eq_mul, mul_ite, mul_zero,
-      y, mul_one] at h'
+      y, mul_one, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte] at h'
     simpa only [Matrix.mulVec, dotProduct, A, mul_comm] using h'
   · intro j
     have h := congrArg (fun y : G ↦ G.subtype y) (B.sum_repr (v j))
