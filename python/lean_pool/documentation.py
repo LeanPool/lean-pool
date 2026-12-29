@@ -41,6 +41,7 @@ from lean_pool.build_time_limits import (
     free_memory,
     process_memory,
 )
+from lean_pool.documentation_pages import compact_pages
 from lean_pool.exposition.source_text import code_view
 from lean_pool.indexes import structure_errors
 
@@ -815,6 +816,7 @@ def render(root: Path, lake: str) -> None:
         subprocess.run(
             [lake, "exe", "doc-gen4", *command], cwd=root / "docbuild", check=True
         )
+    compact_pages(build / "doc")
     validate_site(root)
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True)
     (build / "doc" / "SOURCE_SHA").write_text(commit)

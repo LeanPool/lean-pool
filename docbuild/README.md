@@ -100,3 +100,14 @@ Repeat `batch` until complete before running `render`. Preserve the whole
 `docbuild/.lake/build` tree together: the progress file describes the SQLite
 database beside it. Workflow artifacts retain analysis progress for diagnosis;
 GitHub Actions reports publishing failures separately from PR validation.
+
+## Rendering
+
+doc-gen renders every page afresh from the complete analysis. The same step then
+shortens the module pages
+([`documentation_pages.py`](../python/lean_pool/documentation_pages.py)): links take
+the shortest path to the same address, and quotes and end tags go where HTML does not
+need them. The browser builds the same document from a shortened page. On the site of
+December 29, 2026 this took 1.16 GB off 8.67 GB of pages. A page with markup the module
+does not know stops the publication and is named in the error; extend the module's
+grammar for it, with a test.
