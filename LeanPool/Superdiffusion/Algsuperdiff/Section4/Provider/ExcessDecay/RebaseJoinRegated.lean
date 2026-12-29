@@ -352,7 +352,7 @@ theorem exists_harmonicApproximation_provider_of_generalClauseReal_with_gradient
       (n + 2) ⟨s / 8, by linarith only [hs]⟩ (Cutoff.translateCutoffSample z omega) :=
     Algsuperdiff.Section4.Support.fluxCorrectedErrorRepresentative_nonneg _ _ _ _ _
   have hsg : (0 : ℝ) ≤ ((Annealed.sigmaBar M n : ℝ))⁻¹ :=
-    inv_nonneg.mpr (Annealed.sigmaBar M n).2.le
+    inv_nonneg.mpr (Annealed.sigmaBar M n).property.le
   have hne : eLpNorm (fun y => u.toFun y - v.toFun y) 2
       (Algsuperdiff.Section4.Support.normalizedVolumeMeasureOn
         ((fun y => x + y) '' openCubeSet (originCube d n))) ≠ ⊤ :=
@@ -598,7 +598,8 @@ theorem exists_harmonicApproximation_provider_of_generalClauseReal_regated (d : 
     := by
   simpa only [mul_one] using
     exists_harmonicApproximation_provider_of_generalClauseReal_with_gradientWeight d
-      (fun _ _ _ _ _ _ => 1) (by intros; norm_num) (by simpa only [mul_one] using hgen)
+      (fun _ _ _ _ _ _ => 1) (by intros; norm_num)
+      (by simpa only [GeneralClauseRealWithGradientWeight, mul_one] using hgen)
 
 end
 

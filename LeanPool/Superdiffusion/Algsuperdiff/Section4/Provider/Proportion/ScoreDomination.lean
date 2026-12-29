@@ -148,23 +148,23 @@ theorem iSup_shell_le_sum_annMax (M : ABKModel d) (Ccg : ℝ) {m k : ℤ} (hk : 
     (⨆ v : ↥(Support.latticeAnnulusSet d (k - 2) m k),
         ENNReal.ofReal
           ((Annealed.sigmaBar M (k - 3) : ℝ) *
-            Support.lambdaAnnulusAtom M k (Support.triadicLatticePoint (k - 2) v.1) omega
+            Support.lambdaAnnulusAtom M k (Support.triadicLatticePoint (k - 2) v.val) omega
               - Ccg))
       ≤ ∑ n ∈ Finset.Icc (k + 1) m, ENNReal.ofReal (annMax M Ccg n k omega) := by
   refine iSup_le fun v => ?_
-  obtain ⟨n, hn, hvn⟩ := exists_mem_latticeAnnulusSet d (j := k - 2) (by omega) v.2
+  obtain ⟨n, hn, hvn⟩ := exists_mem_latticeAnnulusSet d (j := k - 2) (by omega) v.property
   have hnk : k + 1 ≤ n := (Finset.mem_Icc.1 hn).1
-  have hmemF : v.1 ∈ latticeAnnulusFinset d (k - 2) n (n - 1) :=
+  have hmemF : v.val ∈ latticeAnnulusFinset d (k - 2) n (n - 1) :=
     (mem_latticeAnnulusFinset_iff (by omega)).2 hvn
   have hbracket : ENNReal.ofReal
       ((Annealed.sigmaBar M (k - 3) : ℝ) *
-        Support.lambdaAnnulusAtom M k (Support.triadicLatticePoint (k - 2) v.1) omega - Ccg)
+        Support.lambdaAnnulusAtom M k (Support.triadicLatticePoint (k - 2) v.val) omega - Ccg)
       = ENNReal.ofReal
           (Localize.cgExcess M Ccg (k - 2)
-            (Support.triadicLatticePoint (k - 2) v.1) omega) := by
+            (Support.triadicLatticePoint (k - 2) v.val) omega) := by
     rw [Localize.cgExcess_sub_two, ofReal_max_zero]
   have hle : Localize.cgExcess M Ccg (k - 2)
-      (Support.triadicLatticePoint (k - 2) v.1) omega ≤ annMax M Ccg n k omega :=
+      (Support.triadicLatticePoint (k - 2) v.val) omega ≤ annMax M Ccg n k omega :=
     le_fmax (S := latticeAnnulusFinset d (k - 2) n (n - 1))
       (f := fun w : Fin d → ℤ =>
         Localize.cgExcess M Ccg (k - 2) (Support.triadicLatticePoint (k - 2) w) omega)
@@ -188,7 +188,7 @@ theorem eventG0_score_le_YcalRowE (M : ABKModel d) (Ccg : ℝ) (m : ℤ)
             ENNReal.ofReal
               ((Annealed.sigmaBar M (k.val - 3) : ℝ) *
                   Support.lambdaAnnulusAtom M k.val
-                    (Support.triadicLatticePoint (k.val - 2) v.1) omega -
+                    (Support.triadicLatticePoint (k.val - 2) v.val) omega -
                 Ccg))
       ≤ YcalRowE M Ccg (M.gamma / 4) m omega := by
   classical
@@ -248,7 +248,7 @@ theorem one_lt_YcalRowE_of_notMem_eventG0 (M : ABKModel d) (Ccg : ℝ) (m : ℤ)
           ENNReal.ofReal
             ((Annealed.sigmaBar M (k.val - 3) : ℝ) *
                 Support.lambdaAnnulusAtom M k.val
-                  (Support.triadicLatticePoint (k.val - 2) v.1) omega -
+                  (Support.triadicLatticePoint (k.val - 2) v.val) omega -
               Ccg)) ≤ 1) := homega
   exact lt_of_lt_of_le (not_le.1 hgt) (eventG0_score_le_YcalRowE M Ccg m omega)
 

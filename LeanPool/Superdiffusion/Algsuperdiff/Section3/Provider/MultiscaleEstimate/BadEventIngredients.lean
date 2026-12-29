@@ -544,7 +544,7 @@ theorem exists_crude_bound (d : ℕ) :
   have hs4 : (0 : ℝ) < s / 4 := quarter_pos_of_eight_gamma_le hgamma hs8
   have hsWindow : s / 4 ∈ Set.Icc
       (M.gamma / 2 + Real.exp (-(Ccg⁻¹ * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹))) 1 :=
-    quarter_mem_crude_window hCcgPos E.2 (le_trans (le_max_left _ _) hE) hEgamma
+    quarter_mem_crude_window hCcgPos E.property (le_trans (le_max_left _ _) hE) hEgamma
       hgamma hs8 hs1
   obtain ⟨hlower, hupper⟩ :=
     hcg M m E hS (1 / 7) (by norm_num) hE hEgamma exponentTwo (s / 4) hsWindow

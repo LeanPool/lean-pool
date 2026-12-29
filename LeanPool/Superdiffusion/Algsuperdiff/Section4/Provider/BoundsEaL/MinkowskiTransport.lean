@@ -344,7 +344,7 @@ private theorem observableSup_rpow_le_minkowski_core [NeZero d] (M : ABKModel d)
         (∑' l : ℕ, ENNReal.ofReal (Ch02.geometricDiscount (s : ℝ) 2 *
           (Real.rpow 3 (-(s : ℝ) * (l : ℝ)) * G l))) ^ (p / 2) := by
   classical
-  have hs0 : (0 : ℝ) < (s : ℝ) := s.2
+  have hs0 : (0 : ℝ) < (s : ℝ) := s.property
   have hq0 : (0 : ℝ) < p / 2 := lt_of_lt_of_le zero_lt_one hq
   have hp0 : (0 : ℝ) < p := by linarith only [hq0]
   have hqinv : (0 : ℝ) < 1 / (p / 2) := one_div_pos.mpr hq0
@@ -500,7 +500,7 @@ theorem lintegral_observableSup_rpow_le_minkowskiScaleSum (d : ℕ) (dimension :
     exists_normalizedBlockResponseMax_le_lFreeStep3Majorant_of_tail d dimension
   refine ⟨C, hC, ?_⟩
   intro M m n hnm s hs1 hgam p hp G hG hcube
-  have hs0 : (0 : ℝ) < (s : ℝ) := s.2
+  have hs0 : (0 : ℝ) < (s : ℝ) := s.property
   have hd2 : (2 : ℝ) ≤ (d : ℝ) := by exact_mod_cast dimension
   have hsinv : (4 : ℝ) ≤ (s : ℝ)⁻¹ := by
     rw [le_inv_comm₀ (by norm_num) hs0]

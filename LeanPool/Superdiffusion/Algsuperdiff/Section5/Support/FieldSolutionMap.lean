@@ -133,9 +133,9 @@ theorem exists_isDirichletSolutionAt_extendCoeff (M : ABKModel d) (y : Vec d) (n
     (hg : HolderSeminormBoundOn (cubeSetAt y n) (1 / 2) Kg g)
     (A : ellipticCube M.nu y n) :
     ∃ u : H1Function (cubeSetAt y n),
-      IsDirichletSolutionAt (extendCoeff y n A.1) y n u g := by
+      IsDirichletSolutionAt (extendCoeff y n A.val) y n u g := by
   have : NeZero d := Provider.Orlicz.neZero_of_model M
-  obtain ⟨Lam, hEll⟩ := exists_isEllipticFieldOn_extendCoeff M.nu_pos y n A.2
+  obtain ⟨Lam, hEll⟩ := exists_isEllipticFieldOn_extendCoeff M.nu_pos y n A.property
   exact exists_isDirichletSolutionAt_of_isEllipticFieldOn hEll hKg hg
 
 /-- The solution attached to a parameter. -/
@@ -148,7 +148,7 @@ theorem isDirichletSolutionAt_solutionOfField (M : ABKModel d) (y : Vec d) (n : 
     {g : Vec d → Vec d} {Kg : ℝ} (hKg : 0 ≤ Kg)
     (hg : HolderSeminormBoundOn (cubeSetAt y n) (1 / 2) Kg g)
     (A : ellipticCube M.nu y n) :
-    IsDirichletSolutionAt (extendCoeff y n A.1) y n (solutionOfField M y n hKg hg A) g :=
+    IsDirichletSolutionAt (extendCoeff y n A.val) y n (solutionOfField M y n hKg hg A) g :=
   (exists_isDirichletSolutionAt_extendCoeff M y n hKg hg A).choose_spec
 
 /-- **At the sample's own parameter the two solutions agree.**  The extended

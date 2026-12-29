@@ -186,7 +186,7 @@ theorem HCPoly.uniform_homogenization (d : ℕ) (hd : 2 ≤ d) :
       ∀ lam Lam : ℝ, 0 < lam → lam ≤ 1 → 1 ≤ Lam →
         ∀ P : Measure (CoeffSpace d), IsProbabilityMeasure P →
           IsStationaryLaw P → IsUnitRangeLaw P →
-          (∀ᵐ a ∂P, ∀ᵐ x ∂volume, IsEllipticMatrix lam Lam (a.1 x)) →
+          (∀ᵐ a ∂P, ∀ᵐ x ∂volume, IsEllipticMatrix lam Lam (a.val x)) →
           ∃ (abar : Mat d) (X : CoeffSpace d → ℝ)
             (Phi : Vec d → CoeffSpace d → Vec d → ℝ)
             (gradPhi : Vec d → CoeffSpace d → Vec d → Vec d),

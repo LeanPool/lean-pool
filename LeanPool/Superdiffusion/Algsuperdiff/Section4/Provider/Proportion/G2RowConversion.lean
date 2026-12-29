@@ -184,7 +184,7 @@ theorem lintegral_XcalE_le (M : ABKModel d) (s : {s : ℝ // 0 < s}) {A1 A2 : �
     ∫⁻ omega, XcalE M s j omega ∂(Cutoff.cutoffSampleLaw M).toMeasure
       ≤ ENNReal.ofReal (xcalMoment d (s : ℝ) A1 A2) := by
   classical
-  have hs : (0 : ℝ) < (s : ℝ) := s.2
+  have hs : (0 : ℝ) < (s : ℝ) := s.property
   have hgmc1 : (0 : ℝ) < gammaMomentConst 1 := gammaMomentConst_pos (by norm_num)
   have hgmc4 : (0 : ℝ) < gammaMomentConst (1 / 4) := gammaMomentConst_pos (by norm_num)
   have hpen1 : ∀ i : ℕ, (0 : ℝ) ≤ annulusPenalty d 1 (i + 1) * (2 * A1 ^ 2) := by
@@ -312,7 +312,7 @@ theorem lintegral_XrowTwoE_le (M : ABKModel d) (s : {s : ℝ // 0 < s}) {A1 A2 :
     ∫⁻ omega, XrowTwoE M s m omega ∂(Cutoff.cutoffSampleLaw M).toMeasure
       ≤ ENNReal.ofReal (12 / (s : ℝ) * xcalMoment d (s : ℝ) A1 A2) := by
   classical
-  have hs : (0 : ℝ) < (s : ℝ) := s.2
+  have hs : (0 : ℝ) < (s : ℝ) := s.property
   have hmom0 : (0 : ℝ) ≤ xcalMoment d (s : ℝ) A1 A2 := xcalMoment_nonneg d (s : ℝ) A1 A2
   have hstep : ∫⁻ omega, XrowTwoE M s m omega ∂(Cutoff.cutoffSampleLaw M).toMeasure
       = ∑' j : ℤ, ∫⁻ omega, ENNReal.ofReal (wt ((s : ℝ) / 4) m j *
@@ -444,7 +444,7 @@ theorem lt_Yk_of_notMem_eventG2 (M : ABKModel d) (s : {s : ℝ // 0 < s}) {ep D 
     (hgood : omega ∈ goodRowSetG2 M s)
     (hnot : omega ∉ Support.eventG2 M m s ep) :
     D⁻¹ * (ep ^ 2 / (s : ℝ)) < Yk (xcalArray M s D) ((s : ℝ) / 4) m omega := by
-  have hs : (0 : ℝ) < (s : ℝ) := s.2
+  have hs : (0 : ℝ) < (s : ℝ) := s.property
   have hfin : XrowTwoE M s m omega ≠ ⊤ := hgood.2 m
   have hbase : ENNReal.ofReal (ep ^ 2)
       < ENNReal.ofReal (s : ℝ) * XrowE M s m omega :=

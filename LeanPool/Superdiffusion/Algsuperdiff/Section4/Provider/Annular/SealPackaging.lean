@@ -231,7 +231,7 @@ theorem annular_decomposition_of_hpref
                           (Algsuperdiff.Section4.Support.annularErrorObservable M n.val
                               ⟨s, hs⟩
                               (Cutoff.translateCutoffSample
-                                (Algsuperdiff.Section4.Support.triadicLatticePoint n.val v.1)
+                                (Algsuperdiff.Section4.Support.triadicLatticePoint n.val v.val)
                                 omega) ^ 2)) +
                 ENNReal.ofReal
                   (C * (s⁻¹ ^ (3 : ℕ)) * ((Disorder.cstar M)⁻¹ ^ (4 : ℕ)) *
@@ -252,7 +252,7 @@ theorem annular_decomposition_of_hpref
                             ⨆ v : ↥(Algsuperdiff.Section4.Support.latticeCubeSet d k m),
                               ENNReal.ofReal
                                 (Algsuperdiff.Section4.Support.shellW2InfNormAt
-                                  (Algsuperdiff.Section4.Support.triadicLatticePoint k v.1)
+                                  (Algsuperdiff.Section4.Support.triadicLatticePoint k v.val)
                                   k (omega.val k))) ^ (2 : ℕ))) ∧
               ∀ ep : ℝ, ep ∈ Set.Ioc (0 : ℝ) (1 / 2) →
                 M.gamma * |Real.log M.gamma| ^ (2 : ℕ) ≤

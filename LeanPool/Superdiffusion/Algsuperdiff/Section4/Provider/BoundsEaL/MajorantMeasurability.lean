@@ -237,7 +237,7 @@ theorem aemeasurable_step3DisplayAt [NeZero d] (M : ABKModel d) (C : ℝ) (m : �
         step3DisplayAt C M m R omega (s : ℝ) (GB R omega) (VB R omega))
       (Cutoff.cutoffSampleLaw M).toMeasure := by
   have hgam0 : 0 < M.gamma := M.shellPrefix.gamma_pos
-  obtain ⟨he1, he2⟩ := step3_exponents_nonneg' hgam0 hgam s.2
+  obtain ⟨he1, he2⟩ := step3_exponents_nonneg' hgam0 hgam s.property
   have hlam := (measurable_unitCubeLambda_inv_unitRescaledCutoffCoeff M R
     (t := 2 * M.gamma) (by linarith only [hgam0])).aemeasurable
     (μ := (Cutoff.cutoffSampleLaw M).toMeasure)

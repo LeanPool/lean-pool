@@ -252,7 +252,7 @@ private theorem twoLaneEnvelope_of_half_series [NeZero d]
           Real.exp (-(2 * ((E : ℝ)⁻¹) ^ 3 * M.gamma⁻¹))))) := by
   have hd : d ≠ 0 := NeZero.ne d
   have hgam : (0 : ℝ) < M.gamma := M.shellPrefix.gamma_pos
-  have hEpos : (0 : ℝ) < (E : ℝ) := lt_of_lt_of_le zero_lt_one E.2
+  have hEpos : (0 : ℝ) < (E : ℝ) := lt_of_lt_of_le zero_lt_one E.property
   have hsinv : (0 : ℝ) < s⁻¹ := inv_pos.2 hs
   have hsinv1 : (1 : ℝ) ≤ s⁻¹ := (one_le_inv₀ hs).2 hs1
   have hOrd : (0 : ℝ) < homLaneOrdinaryConst d := homLaneOrdinaryConst_pos hd
@@ -748,14 +748,14 @@ theorem exists_absorbed_envelope (d : ℕ) [NeZero d] :
   have hs : (0 : ℝ) < s := (mul_pos (by norm_num : (0 : ℝ) < 8) hgam).trans_le hs8
   have hsne : s ≠ 0 := ne_of_gt hs
   have hsinv : (0 : ℝ) < s⁻¹ := inv_pos.2 hs
-  have hEpos : (0 : ℝ) < (E : ℝ) := lt_of_lt_of_le zero_lt_one E.2
+  have hEpos : (0 : ℝ) < (E : ℝ) := lt_of_lt_of_le zero_lt_one E.property
   have hcstar : (0 : ℝ) < Disorder.cstar M := Provider.Orlicz.cstar_pos M
   have hcinv : (0 : ℝ) ≤ (Disorder.cstar M)⁻¹ := (inv_pos.2 hcstar).le
   have hfloor : (2 / 3 : ℝ) * epsilon ^ (-Cms) ≤ (E : ℝ) :=
     two_thirds_mul_le_of_window' M heps0 hwin
   have hE10 : (10 : ℝ) ≤ (E : ℝ) := ten_le_of_window heps0 heps hCms4 hfloor
   have hgam1 : M.gamma ≤ 1 := by
-    have hinv1 : (E : ℝ)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ E.2
+    have hinv1 : (E : ℝ)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ E.property
     have hp := pow_le_one₀ (inv_nonneg.2 hEpos.le) hinv1 (n := 10)
     linarith [hgammaE, hp]
   have h15 : 15 * (Disorder.cstar M)⁻¹ ≤ (E : ℝ) :=
@@ -790,7 +790,7 @@ theorem exists_absorbed_envelope (d : ℕ) [NeZero d] :
     coarseGrainingGate_le_of_window M heps0 heps hCms0.le hCcg2 hwin
   have hshomE : Cshom0 * (Disorder.cstar M)⁻¹ ≤ (E : ℝ) :=
     shomGate_le_of_window M heps0 heps hCms0.le hshomCshom0 hwin
-  have hE5 : (E : ℝ) ≤ M.gamma ^ (-(1 / 5 : ℝ)) := le_rpow_neg_fifth E.2 hgam hgammaE
+  have hE5 : (E : ℝ) ≤ M.gamma ^ (-(1 / 5 : ℝ)) := le_rpow_neg_fifth E.property hgam hgammaE
   have hwinBig : (Disorder.cstar M)⁻¹ * epsilon ^ (-Cbig) ≤ (E : ℝ) :=
     window_of_le heps0 heps1 hcinv hwinCbig hwin
   have hEQ3 : Q3 ≤ (E : ℝ) := absolute_gate_le_of_window heps0 heps hCms0.le hshomQ3 hfloor
@@ -876,7 +876,7 @@ theorem exists_absorbed_envelope (d : ℕ) [NeZero d] :
       (K5 * ((s⁻¹) ^ 2 * (epsilon ^ 2 * (E : ℝ) ^ 2 * M.gamma)))
       (0 * ((s⁻¹) ^ 4 * (epsilon ^ 2 * Real.exp (-(2 * ((E : ℝ)⁻¹) ^ 3 * M.gamma⁻¹))))) :=
     TwoLaneEnvelope.of_le_const hT5rem (MultiscaleAbsorptionArith.remainderTerm_le
-        (Cms := Cms) hQ50 hgam hgam1 hs hs1 heps0 heps1 E.2 hgammaE
+        (Cms := Cms) hQ50 hgam hgam1 hs hs1 heps0 heps1 E.property hgammaE
         (Nat.cast_nonneg h) hhgap2E (by linarith) (by linarith) hfloor hK5le)
       (by simp) (Filter.Eventually.of_forall fun _ => le_rfl)
   refine TwoLaneEnvelope.of_ae_le ?_ hdisp
@@ -952,7 +952,7 @@ theorem multiscale_estimate_of_mStarStar (d : ℕ) :
     have hgam : (0 : ℝ) < M.gamma := M.shellPrefix.gamma_pos
     have hs : (0 : ℝ) < s :=
       (mul_pos (by norm_num : (0 : ℝ) < 8) hgam).trans_le hsWindow.1
-    have hEpos : (0 : ℝ) < (E : ℝ) := lt_of_lt_of_le zero_lt_one E.2
+    have hEpos : (0 : ℝ) < (E : ℝ) := lt_of_lt_of_le zero_lt_one E.property
     obtain ⟨U, V, hUm, hVm, _, _, hUt, hVt, hdom⟩ :=
       henv M m E hmStar hS epsilon hepsilon hwin hgammaE s hsWindow
     have hA1 : (0 : ℝ) <

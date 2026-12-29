@@ -105,7 +105,7 @@ theorem exists_inv_sigmaBar_sub_one_le_four_mul_inv_sigmaBar_sub_two (d : ℕ) :
   have hratio := sigmaBar_ratio_le_four M (E := E) (hall (j - 1)) (m := j - 1)
     (n := j) (by omega) le_rfl
   have hpos : (0 : ℝ) < (Annealed.sigmaBar M (j - 2) : ℝ) :=
-    (Annealed.sigmaBar M (j - 2)).2
+    (Annealed.sigmaBar M (j - 2)).property
   have hinv0 : (0 : ℝ) ≤ ((Annealed.sigmaBar M (j - 2) : ℝ))⁻¹ := (inv_pos.mpr hpos).le
   have hstep := mul_le_mul_of_nonneg_right hratio hinv0
   have hcancel : ((Annealed.sigmaBar M (j - 1) : ℝ))⁻¹ *

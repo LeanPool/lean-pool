@@ -273,7 +273,7 @@ theorem exists_scalarLeg_le_displayLegs_of_epsPin_errorWeighted (d : ℕ) [NeZer
   have hGs0 : 0 ≤ Gs := ENNReal.toReal_nonneg
   have hHs0 : 0 ≤ Hs := ENNReal.toReal_nonneg
   have hHn0 : 0 ≤ Hn := ENNReal.toReal_nonneg
-  have hsig : (0 : ℝ) < sig := (Annealed.sigmaBar M (n + 3)).2
+  have hsig : (0 : ℝ) < sig := (Annealed.sigmaBar M (n + 3)).property
   have hsiginv0 : (0 : ℝ) ≤ sig⁻¹ := inv_nonneg.mpr hsig.le
   have hS40 : 0 ≤ S4 := Real.rpow_nonneg hs.le _
   have hS60 : 0 ≤ S6 := Real.rpow_nonneg hs.le _

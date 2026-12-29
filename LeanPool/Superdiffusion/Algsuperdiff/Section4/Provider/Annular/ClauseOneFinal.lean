@@ -221,7 +221,7 @@ theorem clauseOne_bound_final [NeZero d] (M : ABKModel d) (L m : ℤ)
       rw [hval]
       linarith only [hbig]
     exact mul_le_mul_of_nonneg_left h51 hCleg2
-  exact clauseOne_bound M L m s.2 hs1 hsg omega
+  exact clauseOne_bound M L m s.property hs1 hsg omega
     (Jlegf := jLegField M L m omega) (Jlegt := jLegTranspose M L m omega)
     (Jannf := annularResponseMax M L m omega) (Jannt := Jannt)
     (E2 := fun j n => annularErrorLatticeMax M s omega j n)
@@ -241,16 +241,16 @@ theorem clauseOne_bound_final [NeZero d] (M : ABKModel d) (L m : ℤ)
       have h := annularGradBlock_nonneg M m omega j n
       linarith only [h])
     (hbfJ_latticeMax M L m omega le_rfl)
-    (summable_jLegField M L m omega s.2) (summable_jLegTranspose M L m omega s.2)
+    (summable_jLegField M L m omega s.property) (summable_jLegTranspose M L m omega s.property)
     hpref hpret huglyf huglyt hsumE
     (summable_annFam_sig (a := Cshom * M.gamma)
       (B := Cshom * (2 * M.gamma
         + (Disorder.cstar M ^ 2)⁻¹ * (M.gamma * |Real.log M.gamma| ^ 2)))
-      s.2 hs1 hgam0.le hsg ha0 hB0 (fun _n => sq_nonneg _) hshom)
-    (summable_annFam_annularL2Block_of_eventG1 M m s.2 hs1 hsg hT0 hG1)
-    (summable_annFam_two_annularGradBlock_of_eventG1 M m s.2 hs1 hT0 hG1)
+      s.property hs1 hgam0.le hsg ha0 hB0 (fun _n => sq_nonneg _) hshom)
+    (summable_annFam_annularL2Block_of_eventG1 M m s.property hs1 hsg hT0 hG1)
+    (summable_annFam_two_annularGradBlock_of_eventG1 M m s.property hs1 hT0 hG1)
     hcstar4 hlog hshom
-    (summable_shellBlockLatticeReal_of_eventG1 M m s.2.le hG1)
+    (summable_shellBlockLatticeReal_of_eventG1 M m s.property.le hG1)
     (fun j n hj hn => annularL2Block_le M m omega j n hj hn)
     (fun j n hj hn => by
       have hb := annularGradBlock_le M m omega j n hj hn

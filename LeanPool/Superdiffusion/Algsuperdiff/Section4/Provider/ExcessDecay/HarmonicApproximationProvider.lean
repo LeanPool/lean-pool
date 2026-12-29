@@ -165,7 +165,7 @@ private theorem harmonicApproximationProvider_comparisonBounds1 :
   have hQ1s : (0 : ℝ) ≤ Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ)) :=
     Real.rpow_nonneg (by norm_num) _
   have hsig : (0 : ℝ) ≤ ((Annealed.sigmaBar M n : ℝ))⁻¹ :=
-    inv_nonneg.mpr (Annealed.sigmaBar M n).2.le
+    inv_nonneg.mpr (Annealed.sigmaBar M n).property.le
   have hflux3 : (0 : ℝ) ≤ Support.fluxCorrectedErrorRepresentative M L (n + 3)
       ⟨s / 8, by linarith only [hs]⟩ (Cutoff.translateCutoffSample z omega) :=
     Support.fluxCorrectedErrorRepresentative_nonneg _ _ _ _ _

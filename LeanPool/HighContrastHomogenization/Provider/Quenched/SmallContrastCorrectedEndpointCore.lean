@@ -1996,7 +1996,7 @@ private theorem endpoint_corrected_entry_power_cap (d : ℕ) (hd : 2 ≤ d)
 /-- The recentered contrast is controlled by the reverse adapter: hypothesis `hCBrevP` of the
 endpoint theorems below. -/
 private abbrev ReverseAdapterTransferBound
-    (d : ℕ) [NeZero d] (CBrev : ℝ) (gB : ℝ) : Prop :=
+    (d : ℕ) (CBrev : ℝ) (gB : ℝ) : Prop :=
   ∀ (P : Measure (CoeffSpace d)) (E : BlockMat d) (Ψ : ℝ → ℝ) (K : ℝ)
     (S : CoeffSpace d → ℝ),
     IsProbabilityMeasure P → HCPoly.Frozen.IsStationaryLaw P →
@@ -2454,7 +2454,7 @@ private theorem endpoint_source_rate_and_offset_bounds {gB beta2 : ℝ}
 /-- The corrected one-step family with all of its slots: hypothesis `hfamP` of the endpoint
 theorems below. -/
 private abbrev CorrectedOneStepFamily
-    (d : ℕ) [NeZero d] [Nonempty (Fin d)] (Cpre : ℝ) (eta : ℝ) (H : ℕ) : Prop :=
+    (d : ℕ) (Cpre : ℝ) (eta : ℝ) (H : ℕ) : Prop :=
   ∀ {g : ℝ}, g ∈ Set.Ico (0 : ℝ) 1 →
     ∀ {P : Measure (CoeffSpace d)} [IsProbabilityMeasure P]
       {E : BlockMat d} {Ψ : ℝ → ℝ} {K : ℝ} {S : CoeffSpace d → ℝ},
@@ -2593,8 +2593,8 @@ private abbrev CorrectedOneStepFamily
 /-- The subdivision account below the working scale: hypothesis `hsubdiv` of
 `endpoint_decay_from_corrected_cadence`. -/
 private abbrev SubdivisionAccount
-    (d : ℕ) [NeZero d] [Nonempty (Fin d)] (CsubF : ℝ) (Pbase : Measure (CoeffSpace d))
-    [IsProbabilityMeasure Pbase] (Ebase : BlockMat d) (sKfd : ℤ) (gap : ℤ)
+    (d : ℕ) (CsubF : ℝ) (Pbase : Measure (CoeffSpace d))
+    (Ebase : BlockMat d) (sKfd : ℤ) (gap : ℤ)
     (hskew : IsSkewMat (canonicalShear Ebase)) : Prop :=
   (∀ j' p' : ℤ, sKfd + 1 + gap ≤ j' → j' ≤ p' →
          ∃ Z : Finset (Fin d → ℤ),
@@ -2835,8 +2835,8 @@ private structure EndpointGenerationData
 
 /-- Hypothesis `hQenvP` of `endpoint_decay_from_corrected_cadence`. -/
 private abbrev BurnedSourceEnvelope
-    (d : ℕ) [NeZero d] [Nonempty (Fin d)] (Gacc : ℕ) (gB : ℝ) (Cdv : ℝ)
-    (Pbase : Measure (CoeffSpace d)) [IsProbabilityMeasure Pbase] (Ebase : BlockMat d) (Kbase : ℝ)
+    (d : ℕ) (Gacc : ℕ) (gB : ℝ) (Cdv : ℝ)
+    (Pbase : Measure (CoeffSpace d)) (Ebase : BlockMat d) (Kbase : ℝ)
     (Sbase : CoeffSpace d → ℝ) (hskew : IsSkewMat (canonicalShear Ebase)) : Prop :=
   ∀ᵐ a ∂(recenteredLaw Pbase hskew), ∀ m : ℤ, burnSplitSource gB
     (Response.skewBlockCongr (canonicalShear Ebase) Ebase)
@@ -2850,8 +2850,8 @@ private abbrev BurnedSourceEnvelope
 
 /-- Hypothesis `henvMaxP` of `endpoint_decay_from_corrected_cadence`. -/
 private abbrev BurnedMaximumEnvelope
-    (d : ℕ) [NeZero d] [Nonempty (Fin d)] (lAl : ℤ) (Gacc : ℕ) (cIso : ℝ) (R : ℝ) (gB : ℝ) (Cdv : ℝ)
-    (Pbase : Measure (CoeffSpace d)) [IsProbabilityMeasure Pbase] (Ebase : BlockMat d) (Kbase : ℝ)
+    (d : ℕ) (lAl : ℤ) (Gacc : ℕ) (cIso : ℝ) (R : ℝ) (gB : ℝ) (Cdv : ℝ)
+    (Pbase : Measure (CoeffSpace d)) (Ebase : BlockMat d) (Kbase : ℝ)
     (Sbase : CoeffSpace d → ℝ) (ns : ℕ) (N₀ : ℕ) (hskew : IsSkewMat (canonicalShear Ebase))
     : Prop :=
   ∀ n : ℕ, ns ≤ n → ∀ᵐ a ∂(recenteredLaw Pbase hskew),
@@ -3205,7 +3205,7 @@ private theorem endpoint_bootstrap_smallness_bound (d : ℕ)
 
 /-- Hypothesis `hdataP` of `corrected_endpoint_decay_of_uniform_parameters`. -/
 private abbrev BurnedReferenceData
-    (d : ℕ) [NeZero d] [Nonempty (Fin d)] (CsubF : ℝ) (CBF : ℝ) (gB : ℝ) : Prop :=
+    (d : ℕ) (CsubF : ℝ) (CBF : ℝ) (gB : ℝ) : Prop :=
   ∀ (P : Measure (CoeffSpace d)) (E : BlockMat d) (Ψ : ℝ → ℝ) (K : ℝ)
     (S : CoeffSpace d → ℝ),
     IsProbabilityMeasure P → HCPoly.Frozen.IsStationaryLaw P →

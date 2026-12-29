@@ -91,7 +91,7 @@ def eventG1b (M : ABKModel d) (m : ℤ) (s T : ℝ) : Set (Cutoff.CutoffSample d
           (ENNReal.ofReal (Real.rpow (3 : ℝ) ((2 - M.gamma) * (k : ℝ))) *
               ⨆ v : ↥(latticeCubeSet d k m),
                 ENNReal.ofReal
-                  (shellW2InfNormAt (triadicLatticePoint k v.1) k (omega.val k))) ^ 2) ≤
+                  (shellW2InfNormAt (triadicLatticePoint k v.val) k (omega.val k))) ^ 2) ≤
       ENNReal.ofReal (T ^ 2)}
 
 /-- The frozen `𝒢₁` is the intersection of the two named conditions. -/

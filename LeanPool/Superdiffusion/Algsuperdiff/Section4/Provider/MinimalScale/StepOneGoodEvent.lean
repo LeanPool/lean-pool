@@ -207,7 +207,7 @@ theorem kickAnnMax_le_of_mem_eventG2 (M : ABKModel d) (s : {s : ℝ // 0 < s}) {
     (hmem : omega ∈ eventG2 M k s 1) :
     kickAnnMax M s j i omega
       ≤ (Real.sqrt (s : ℝ))⁻¹ * (weightThird ((s : ℝ) / 8) (k - i).toNat)⁻¹ := by
-  have hs0 : (0 : ℝ) < (s : ℝ) := s.2
+  have hs0 : (0 : ℝ) < (s : ℝ) := s.property
   have hsq0 : (0 : ℝ) < Real.sqrt (s : ℝ) := Real.sqrt_pos.2 hs0
   have hik : (0 : ℤ) ≤ k - i := by omega
   have hij' : i ≤ j := by omega
@@ -232,7 +232,7 @@ theorem kickAnnMax_le_of_mem_eventG2 (M : ABKModel d) (s : {s : ℝ // 0 < s}) {
       inner_eq_annularWeight_mul_XcalE M s k j omega
     have h3 : annularWeight (s : ℝ) (k - j) * XcalE M s j omega ≤ XrowE M s k omega :=
       le_tsum (fun j' : {j : ℤ // j ≤ k} =>
-          annularWeight (s : ℝ) (k - j'.1) * XcalE M s j'.1 omega)
+          annularWeight (s : ℝ) (k - j'.val) * XcalE M s j'.val omega)
         (⟨j, hjk⟩ : {j : ℤ // j ≤ k})
     rw [h2] at h1
     exact h1.trans h3
@@ -283,7 +283,7 @@ theorem annularKickE_le_of_mem_eventG2 (M : ABKModel d) (s : {s : ℝ // 0 < s})
     annularKickE M s j omega
       ≤ ENNReal.ofReal
           (6 * ((Real.sqrt (s : ℝ)) ^ 3)⁻¹ * (weightThird ((s : ℝ) / 8) (k - j).toNat)⁻¹) := by
-  have hs0 : (0 : ℝ) < (s : ℝ) := s.2
+  have hs0 : (0 : ℝ) < (s : ℝ) := s.property
   have hsq0 : (0 : ℝ) < Real.sqrt (s : ℝ) := Real.sqrt_pos.2 hs0
   have hjk0 : (0 : ℤ) ≤ k - j := by omega
   set y : ℕ := (k - j).toNat with hydef
@@ -365,7 +365,7 @@ theorem annularKick_le_of_mem_eventG2 (M : ABKModel d) (s : {s : ℝ // 0 < s}) 
   have h := annularKickE_le_of_mem_eventG2 M s hjk hs1 hmem
   exact ENNReal.toReal_le_of_le_ofReal
     (by
-      have hs0 : (0 : ℝ) < (s : ℝ) := s.2
+      have hs0 : (0 : ℝ) < (s : ℝ) := s.property
       have hsq0 : (0 : ℝ) < Real.sqrt (s : ℝ) := Real.sqrt_pos.2 hs0
       have hwy : (0 : ℝ) < weightThird ((s : ℝ) / 8) (k - j).toNat := weightThird_pos _
       have h1 : (0 : ℝ) < 6 * ((Real.sqrt (s : ℝ)) ^ 3)⁻¹ :=
@@ -440,7 +440,7 @@ theorem weighted_annularKick_le_kickCollapsed (M : ABKModel d) (s : {s : ℝ // 
     {omega : Cutoff.CutoffSample d} (hmem : omega ∈ eventG2 M k s 1) :
     weightThird ((s : ℝ) / 2) (k - j).toNat * annularKick M s j omega
       ≤ weightThird ((s : ℝ) / 4) (k - j).toNat * kickCollapsed M s lam K j omega := by
-  have hs0 : (0 : ℝ) < (s : ℝ) := s.2
+  have hs0 : (0 : ℝ) < (s : ℝ) := s.property
   have hsq0 : (0 : ℝ) < Real.sqrt (s : ℝ) := Real.sqrt_pos.2 hs0
   set y : ℕ := (k - j).toNat with hydef
   set W : ℝ := weightThird ((s : ℝ) / 8) y with hWdef

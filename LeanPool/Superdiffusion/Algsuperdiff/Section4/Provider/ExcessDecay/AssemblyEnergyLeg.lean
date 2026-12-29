@@ -728,7 +728,7 @@ theorem ae_windowEnergy_boundary_le_anchorLegs_atHinges (d : ℕ) [NeZero d] : �
   intro M s hsrange hregime hsmall hs L m n hmL hnm x z hx hcov hP
   have hs1 : s ≤ 1 := hsrange.2
   have hnm2 : n + 2 ≤ m := by omega
-  have hsig : (0 : ℝ) < (Annealed.sigmaBar M (n + 3) : ℝ) := (Annealed.sigmaBar M (n + 3)).2
+  have hsig : (0 : ℝ) < (Annealed.sigmaBar M (n + 3) : ℝ) := (Annealed.sigmaBar M (n + 3)).property
   have hregimeP : M.gamma ≤ CP⁻¹ * Disorder.cstar M ^ (10 : ℕ) := hregime.trans
     (mul_le_mul_of_nonneg_right (inv_anti₀ hCP (le_max_left CP CR)) (by positivity))
   have hregimeR : M.gamma ≤ CR⁻¹ * Disorder.cstar M ^ (10 : ℕ) := hregime.trans

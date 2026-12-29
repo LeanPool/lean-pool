@@ -53,7 +53,7 @@ variable {d : ℕ} {gamma : ℝ}
 
 private theorem continuous_shell_entry (j : ShellField d) (i k : Fin d) :
     Continuous fun z : Vec d => j z i k :=
-  (continuous_apply k).comp ((continuous_apply i).comp j.1.1.continuous)
+  (continuous_apply k).comp ((continuous_apply i).comp j.val.1.continuous)
 
 /-- The ascending tail converges uniformly on the origin cube of scale `ell`. -/
 private theorem tendstoUniformlyOn_upperTail (omega : FullSample d gamma) (ell : ℕ)

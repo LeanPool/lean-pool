@@ -85,7 +85,7 @@ private theorem neZeroFromModel (M : ABKModel d) : NeZero d :=
 /-- The `𝒢₀` exponent slot at `q = 2`, unbundled.  Local re-derivation
 (distinct name) of `Annular.LambdaBudget.coarseTwo_val`. -/
 private theorem coarseTwoValue :
-    Support.coarseEllipticityExponentTwo.1 = (Ch02.MultiscaleExponent.finite 2) := rfl
+    Support.coarseEllipticityExponentTwo.val = (Ch02.MultiscaleExponent.finite 2) := rfl
 
 /-- The centred `λ`-literal at independent domain and cutoff scales is
 `λ_{s,q}^{-1}(□_domain; 𝐚_cutoff)` of the Chapter 2 carrier.  This is a
@@ -186,7 +186,7 @@ theorem lambdaPrintedAtom_le_descendantMax (M : ABKModel d) {Ccg : ℝ} (hCcg : 
   classical
   have : NeZero d := neZeroFromModel M
   have hg0 : (0 : ℝ) < M.gamma := M.shellPrefix.gamma_pos
-  have hs3 : (0 : ℝ) < (Annealed.sigmaBar M (j - 3) : ℝ) := (Annealed.sigmaBar M (j - 3)).2
+  have hs3 : (0 : ℝ) < (Annealed.sigmaBar M (j - 3) : ℝ) := (Annealed.sigmaBar M (j - 3)).property
   set omega' : Cutoff.CutoffSample d := Cutoff.translateCutoffSample z omega with homega'
   set a := Cutoff.coefficientCutoffTriadicCoeffFamily M (j - 2) omega' with ha
   set B : ℝ := ((Annealed.sigmaBar M (j - 3) : ℝ))⁻¹ * Ccg +
@@ -258,8 +258,8 @@ theorem inv_sigmaBar_sub_three_le_sixtyfour (M : ABKModel d) {m0 : ℤ}
     {E : {E : ℝ // 1 ≤ E}} (hS : Algsuperdiff.Frozen.Section3.inductionState M m0 E)
     {j : ℤ} (hj : j - 1 ≤ m0) :
     ((Annealed.sigmaBar M (j - 3) : ℝ))⁻¹ ≤ 64 * ((Annealed.sigmaBar M (j - 1) : ℝ))⁻¹ := by
-  have hs1 : (0 : ℝ) < (Annealed.sigmaBar M (j - 1) : ℝ) := (Annealed.sigmaBar M (j - 1)).2
-  have hs3 : (0 : ℝ) < (Annealed.sigmaBar M (j - 3) : ℝ) := (Annealed.sigmaBar M (j - 3)).2
+  have hs1 : (0 : ℝ) < (Annealed.sigmaBar M (j - 1) : ℝ) := (Annealed.sigmaBar M (j - 1)).property
+  have hs3 : (0 : ℝ) < (Annealed.sigmaBar M (j - 3) : ℝ) := (Annealed.sigmaBar M (j - 3)).property
   have h1 := sigmaBar_sub_two_le_eight_mul_sigmaBar_sub_three M hS
     (n := j + 1) (by omega)
   have h2 := sigmaBar_sub_two_le_eight_mul_sigmaBar_sub_three M hS (n := j) (by omega)
@@ -361,8 +361,8 @@ theorem lintegral_rpow_lambdaPrintedAtom_le (M : ABKModel d) {m0 : ℤ}
                 (((Annealed.sigmaBar M (j - 1) : ℝ))⁻¹ *
                   Proportion.cgTailScale M (F : ℝ)))) ^ p := by
   classical
-  have hs1 : (0 : ℝ) < (Annealed.sigmaBar M (j - 1) : ℝ) := (Annealed.sigmaBar M (j - 1)).2
-  have hs3 : (0 : ℝ) < (Annealed.sigmaBar M (j - 3) : ℝ) := (Annealed.sigmaBar M (j - 3)).2
+  have hs1 : (0 : ℝ) < (Annealed.sigmaBar M (j - 1) : ℝ) := (Annealed.sigmaBar M (j - 1)).property
+  have hs3 : (0 : ℝ) < (Annealed.sigmaBar M (j - 3) : ℝ) := (Annealed.sigmaBar M (j - 3)).property
   have hCcg : (0 : ℝ) < Support.cgEllipLowerConstant d := Support.cgEllipLowerConstant_pos d
   have hA : (0 : ℝ) < Proportion.cgTailScale M (F : ℝ) := Proportion.cgTailScale_pos M (F : ℝ)
   have hgauge := inv_sigmaBar_sub_three_le_sixtyfour M hS hj
@@ -474,7 +474,7 @@ theorem exists_lintegral_rpow_lambdaPrintedAtom_le (d : ℕ) :
     have hstep : (6 : ℝ) * (2 / 3) ≤ C * (Disorder.cstar M)⁻¹ :=
       mul_le_mul hC6 hge (by norm_num) (by linarith only [hC6])
     linarith only [hstep]
-  have hE2pos : (0 : ℝ) < (E2 : ℝ) := lt_of_lt_of_le zero_lt_one E2.2
+  have hE2pos : (0 : ℝ) < (E2 : ℝ) := lt_of_lt_of_le zero_lt_one E2.property
   have hE2le : (E2 : ℝ) ≤ C * (Disorder.cstar M)⁻¹ := by
     rw [hE2val]
     exact mul_le_mul_of_nonneg_right hC2le (inv_pos.mpr hcs0).le

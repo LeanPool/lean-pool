@@ -242,7 +242,7 @@ theorem stepFourDecay_boundary_pinned (d : ℕ) [NeZero d] (hd : d ≠ 0) :
     (Cs := max (schauderWindowConst d) Cb) (k := k) (L := L) (m := m) (n := p)
     (t := ⟨stepOneS / 8, by linarith only [hs]⟩) (z := z) (gflux := g)
     (gradh := hdat.grad) (omega := omega) hCV hC.le hs heps0 hEfl hGav hSig
-    (inv_nonneg.mpr (Annealed.sigmaBar M p).2.le)
+    (inv_nonneg.mpr (Annealed.sigmaBar M p).property.le)
     (mul_nonneg hKg0 (stepFourGagliardoConst_nonneg d stepOneS)) hGsem
     (mul_nonneg hKh0 (by linarith only [hGag0])) hHsem
   rw [mul_one] at hbud
@@ -321,7 +321,7 @@ theorem sum_Icc_top_stepFourBoundaryDeltaC1_le {M : ABKModel d} {m0 : ℤ}
     rw [edFinalKgTop]
     exact mul_nonneg (mul_nonneg (by linarith only [hCbd])
       (mul_nonneg (Real.rpow_nonneg (by norm_num) _)
-        (inv_nonneg.mpr (Annealed.sigmaBar M m).2.le))) hKg
+        (inv_nonneg.mpr (Annealed.sigmaBar M m).property.le))) hKg
   have hAtop0 : (0 : ℝ) ≤ Cah * ((3 : ℝ) ^ ((m : ℝ) / 2) * Kh) :=
     mul_nonneg hCah (mul_nonneg (Real.rpow_nonneg (by norm_num) _) hKh)
   -- the `g`-leg, one scale down

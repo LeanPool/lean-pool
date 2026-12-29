@@ -396,7 +396,7 @@ theorem integrable_meshCellBackgroundPotentialEnergy_sq_of_meshEnergyCell [NeZer
   set sinv : ℝ := ((Annealed.sigmaBar M n : ℝ))⁻¹ with hsinv
   set wD : ShellSeq d → H10Function (openCubeSet Q) := closureDirichletAlong M n h K e
     with hwDdef
-  have hsig : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).2
+  have hsig : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).property
   have hsinv0 : (0 : ℝ) < sinv := inv_pos.2 hsig
   have hsol := isZeroTraceDirichletRhsWeakSolution_closureDirichletAlong M n h K e
   have : IsFiniteMeasure (volumeMeasureOn (openCubeSet Q)) :=
@@ -641,7 +641,7 @@ theorem integrable_meshCellBackgroundFluxEnergy_of_legs [NeZero d]
   set sinv : ℝ := ((sig : ℝ))⁻¹ with hsinv
   set wN : ShellSeq d → H1MeanZeroFunction (openCubeSet Q) :=
     closureNeumannAlong M n h K e' with hwNdef
-  have hsig0 : (0 : ℝ) < (sig : ℝ) := sig.2
+  have hsig0 : (0 : ℝ) < (sig : ℝ) := sig.property
   have hsinv0 : (0 : ℝ) < sinv := inv_pos.2 hsig0
   have hsolN := isMeanZeroNeumannRhsWeakSolution_closureNeumannAlong M n h K e'
   have : IsFiniteMeasure (volumeMeasureOn (openCubeSet Q)) :=

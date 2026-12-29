@@ -303,21 +303,21 @@ variable {n : ℤ} {nu alpha : ℝ}
 /-- An upper ellipticity constant selected for the extension of a compact-cube
 coefficient, restricted to an interior domain. -/
 def shiftedFieldUpper (hnu : 0 < nu) (A : ellipticCube nu (0 : Vec d) n) : ℝ :=
-  (exists_isEllipticFieldOn_extendCoeff hnu (0 : Vec d) n A.2).choose
+  (exists_isEllipticFieldOn_extendCoeff hnu (0 : Vec d) n A.property).choose
 
 /-- The selected ellipticity certificate on an arbitrary measurable subset of
 the open cube. -/
 theorem shiftedFieldEllipticity (hnu : 0 < nu) (hU : MeasurableSet U)
     (hUsub : U ⊆ cubeSetAt (0 : Vec d) n) (A : ellipticCube nu (0 : Vec d) n) :
-    IsEllipticFieldOn nu (shiftedFieldUpper hnu A) U (extendCoeff (0 : Vec d) n A.1) :=
-  (exists_isEllipticFieldOn_extendCoeff hnu (0 : Vec d) n A.2).choose_spec.mono hU hUsub
+    IsEllipticFieldOn nu (shiftedFieldUpper hnu A) U (extendCoeff (0 : Vec d) n A.val) :=
+  (exists_isEllipticFieldOn_extendCoeff hnu (0 : Vec d) n A.property).choose_spec.mono hU hUsub
 
 /-- Canonical shifted weak solution for a compact-cube coefficient, on an
 interior measurable domain. -/
 def shiftedFieldSolution (hnu : 0 < nu) (halpha : 0 < alpha)
     (hU : MeasurableSet U) (hUsub : U ⊆ cubeSetAt (0 : Vec d) n)
     (f : ScalarL2 U) (A : ellipticCube nu (0 : Vec d) n) : ZeroTraceSobolev U :=
-  alphaShiftedSolution (extendCoeff (0 : Vec d) n A.1) halpha hnu
+  alphaShiftedSolution (extendCoeff (0 : Vec d) n A.val) halpha hnu
     (shiftedFieldEllipticity hnu hU hUsub A) f
 
 /-- The associated `L²` resolvent. -/
@@ -341,39 +341,40 @@ theorem continuous_shiftedFieldResolvent (hnu : 0 < nu) (halpha : 0 < alpha)
     positivity
   refine ⟨eps / (C + 1), by positivity, fun A hA => ?_⟩
   have hentry : ∀ x ∈ U, ∀ i j,
-      |extendCoeff (0 : Vec d) n A.1 x i j - extendCoeff (0 : Vec d) n A0.1 x i j| ≤ dist A.1 A0.1
+      |extendCoeff (0 : Vec d) n A.val x i j - extendCoeff (0 : Vec d) n A0.val x i j| ≤
+          dist A.val A0.val
         := by
     intro x hx i j
     have hxK : x ∈ closedCubeAt (0 : Vec d) n :=
       cubeSetAt_subset_closedCubeAt (0 : Vec d) n (hUsub hx)
-    rw [extendCoeff_apply_of_mem A.1 hxK, extendCoeff_apply_of_mem A0.1 hxK]
+    rw [extendCoeff_apply_of_mem A.val hxK, extendCoeff_apply_of_mem A0.val hxK]
     let _ : Norm C(closedCubeAt (0 : Vec d) n, Mat d) := ContinuousMap.instNorm
     let _ : SeminormedAddCommGroup C(closedCubeAt (0 : Vec d) n, Mat d) :=
       ContinuousMap.instSeminormedAddCommGroup
     calc
-      |A.1 ⟨x, hxK⟩ i j - A0.1 ⟨x, hxK⟩ i j| =
-          |(A.1 ⟨x, hxK⟩ - A0.1 ⟨x, hxK⟩) i j| := by rw [Matrix.sub_apply]
-      _ ≤ ‖A.1 ⟨x, hxK⟩ - A0.1 ⟨x, hxK⟩‖ := by
+      |A.val ⟨x, hxK⟩ i j - A0.val ⟨x, hxK⟩ i j| =
+          |(A.val ⟨x, hxK⟩ - A0.val ⟨x, hxK⟩) i j| := by rw [Matrix.sub_apply]
+      _ ≤ ‖A.val ⟨x, hxK⟩ - A0.val ⟨x, hxK⟩‖ := by
         simpa [Real.norm_eq_abs] using
           Matrix.norm_apply_le_norm
-            (A := A.1 ⟨x, hxK⟩ - A0.1 ⟨x, hxK⟩) (i := i) (j := j)
-      _ = ‖(A.1 - A0.1) ⟨x, hxK⟩‖ := by rfl
-      _ ≤ ‖A.1 - A0.1‖ := (A.1 - A0.1).norm_coe_le_norm _
-      _ = dist A.1 A0.1 := (dist_eq_norm A.1 A0.1).symm
+            (A := A.val ⟨x, hxK⟩ - A0.val ⟨x, hxK⟩) (i := i) (j := j)
+      _ = ‖(A.val - A0.val) ⟨x, hxK⟩‖ := by rfl
+      _ ≤ ‖A.val - A0.val‖ := (A.val - A0.val).norm_coe_le_norm _
+      _ = dist A.val A0.val := (dist_eq_norm A.val A0.val).symm
   have hstab := norm_alphaShiftedResolvent_sub_le_of_entry_bound
     halpha hnu
     (shiftedFieldEllipticity hnu hU hUsub A)
     (shiftedFieldEllipticity hnu hU hUsub A0)
-    (dist_nonneg : 0 ≤ dist A.1 A0.1) hentry f
+    (dist_nonneg : 0 ≤ dist A.val A0.val) hentry f
   change dist (shiftedFieldResolvent hnu halpha hU hUsub f A)
       (shiftedFieldResolvent hnu halpha hU hUsub f A0) < eps
   rw [dist_eq_norm]
   have hbound : ‖shiftedFieldResolvent hnu halpha hU hUsub f A -
-      shiftedFieldResolvent hnu halpha hU hUsub f A0‖ ≤ C * dist A.1 A0.1 := by
+      shiftedFieldResolvent hnu halpha hU hUsub f A0‖ ≤ C * dist A.val A0.val := by
     simpa only [shiftedFieldResolvent, shiftedFieldSolution,
       alphaShiftedResolvent_apply] using
       hstab.trans_eq (by simp only [C, shiftedFieldSolution]; ring)
-  have hdist : dist A.1 A0.1 < eps / (C + 1) := by
+  have hdist : dist A.val A0.val < eps / (C + 1) := by
     simpa [Subtype.dist_eq] using hA
   have hfrac : C * (eps / (C + 1)) < eps := by
     rw [mul_div_assoc', div_lt_iff₀ (by positivity)]
@@ -389,12 +390,12 @@ theorem alphaShiftedResolvent_eq_shiftedFieldResolvent_of_eqOn
     (hU : MeasurableSet U) (hUsub : U ⊆ cubeSetAt (0 : Vec d) n)
     (A : ellipticCube nu (0 : Vec d) n)
     (hEll : IsEllipticFieldOn nu Lam U a)
-    (ha : ∀ x ∈ U, a x = extendCoeff (0 : Vec d) n A.1 x)
+    (ha : ∀ x ∈ U, a x = extendCoeff (0 : Vec d) n A.val x)
     (f : ScalarL2 U) :
     alphaShiftedResolvent a halpha hnu hEll f =
       shiftedFieldResolvent hnu halpha hU hUsub f A := by
   have hab : ∀ x ∈ U, ∀ i j,
-      |a x i j - extendCoeff (0 : Vec d) n A.1 x i j| ≤ (0 : ℝ) := by
+      |a x i j - extendCoeff (0 : Vec d) n A.val x i j| ≤ (0 : ℝ) := by
     intro x hx i j
     rw [ha x hx]
     simp
@@ -402,7 +403,7 @@ theorem alphaShiftedResolvent_eq_shiftedFieldResolvent_of_eqOn
     halpha hnu hEll (shiftedFieldEllipticity hnu hU hUsub A)
       (show (0 : ℝ) ≤ 0 by rfl) hab f
   have heq : alphaShiftedResolvent a halpha hnu hEll f =
-      alphaShiftedResolvent (extendCoeff (0 : Vec d) n A.1) halpha hnu
+      alphaShiftedResolvent (extendCoeff (0 : Vec d) n A.val) halpha hnu
         (shiftedFieldEllipticity hnu hU hUsub A) f := by
     apply sub_eq_zero.mp
     exact norm_eq_zero.mp (le_antisymm (hzero.trans (by simp)) (norm_nonneg _))

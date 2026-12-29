@@ -95,9 +95,9 @@ def RecutCoreSupplyFluxAtSupGrad (M : ABKModel d)
             Ccg (homS M) (homS M / 4)
             (recutOrderTop : FractionalOrder).val (recutExponent d hd1).exponent.toReal
             ((Annealed.sigmaBar M m : ℝ))
-            (recutPinnedE1Flux M L omega m (homK M) (Annealed.sigmaBar M m).2
+            (recutPinnedE1Flux M L omega m (homK M) (Annealed.sigmaBar M m).property
               (recutOrderBase M hlog))
-            (recutPinnedE2Flux M L omega m (homK M) (Annealed.sigmaBar M m).2
+            (recutPinnedE2Flux M L omega m (homK M) (Annealed.sigmaBar M m).property
               (recutOrderBase M hlog))
             (recutPinnedDg m recutOrderTop (recutExponent d hd1) g)
             (printedLocalEnergy (fluxCorrectedCoeffOn M L m (originCube d m) omega) u)
@@ -289,7 +289,7 @@ theorem spineDatumRecutCoreFluxAtHalfSupGrad_of_supply [NeZero d] (hd1 : 1 ≤ d
         (recutCwHalfFluxAt d hd1 M Ccg Cgap Cen0) (stepFourSchauderConstU d) ≤ Kabs)
     (hsupply : RecutCoreSupplyFluxAtSupGrad M Y m Cen0 Ccg hd1 hlog omega) :
     SpineDatumRecutCoreFluxAtHalfSupGrad M Cgap Y m (homSeamBase M hs)
-      ((Annealed.sigmaBar M m : ℝ)) (Annealed.sigmaBar M m).2 Kabs Ccg
+      ((Annealed.sigmaBar M m : ℝ)) (Annealed.sigmaBar M m).property Kabs Ccg
       (recutExponent d hd1) recutOrderTop omega := by
   intro L hL u v h g Kg Kh KhInf hsol hcomp hKg hKh hKhInf hgrad
   obtain ⟨S, Fflux, hS0, hS, hSbound, hCGm, hid⟩ :=
@@ -334,10 +334,10 @@ theorem spineDatumRecutCoreFluxAtHalfSupGrad_of_supply [NeZero d] (hd1 : 1 ≤ d
     ENNReal.ofReal_toReal_le, hCGm, hS0, hS, ?_, ?_⟩
   · simp only [recutOrderBase_val]
     linarith only [hss2, hs]
-  · exact hlevelFluxAt_of_seam M L omega m (homK M) (Annealed.sigmaBar M m).2 Y
+  · exact hlevelFluxAt_of_seam M L omega m (homK M) (Annealed.sigmaBar M m).property Y
       (recutExponent d hd1) recutOrderTop hCcg0 hs hlog hgamma1 hCgap hss2 hs2lt hs2gt
       hgapexp hKtest0 hKg hKhInf0 hKh0 hCen0 hjn hSbound hdom1 hdom2 hfin
-  · exact hlevelDualHalfFluxAt_of_seam M L omega m (homK M) (Annealed.sigmaBar M m).2 Y
+  · exact hlevelDualHalfFluxAt_of_seam M L omega m (homK M) (Annealed.sigmaBar M m).property Y
       (recutExponent d hd1) recutOrderTop hCcg0 hs hlog hgamma1 hCgap hss2 hs2lt
       hs2gt hgapexp rfl hKg hKhInf0 hKh0 hCen0 hjn hSbound hdom1 hdom2 hfin
 

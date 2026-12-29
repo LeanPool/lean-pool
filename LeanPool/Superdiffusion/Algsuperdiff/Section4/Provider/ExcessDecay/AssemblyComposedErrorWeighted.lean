@@ -415,7 +415,7 @@ private theorem assemblyComposedErrorWeighted_comparisonBounds2 :
     := rfl
   have hbrkCap : coarseGrainingForceBracket (originCube d n)
       (parentRebasedFamily M L (n + 3) x z omega)
-      (scalarComparator (Annealed.sigmaBar M (n + 3)).2) (s / 3) ≤ b0 := by
+      (scalarComparator (Annealed.sigmaBar M (n + 3)).property) (s / 3) ≤ b0 := by
     refine (hbrk x m hgeom).trans ?_
     rw [hb0def]
     have h1 : Real.sqrt (2 * (d : ℝ) * (Eb ^ 2 + 1)) * Eb ≤ Real.sqrt k0 * e0 :=
@@ -430,7 +430,7 @@ private theorem assemblyComposedErrorWeighted_comparisonBounds2 :
     h1EnergyNormOnCube_nonneg _ _ _
   have hET : coarseGrainingEnergyTerm (originCube d n)
       (parentRebasedFamily M L (n + 3) x z omega)
-      (scalarComparator (Annealed.sigmaBar M (n + 3)).2) (s / 3)
+      (scalarComparator (Annealed.sigmaBar M (n + 3)).property) (s / 3)
       (H1Function.untranslate x
         (u.restrict (isOpen_translateSet_openCubeSet x n) hsubx)) ≤
       kappa * KE * Erep *
@@ -438,13 +438,13 @@ private theorem assemblyComposedErrorWeighted_comparisonBounds2 :
           Sm2 * (sig * (Q3s * Hs)) + Sm2 * (sig * Hn)) := by
     have hEcap : Ch03.coarseGrainingHomogenizationErrorAtDepth (originCube d n)
         (parentRebasedFamily M L (n + 3) x z omega)
-        (scalarComparator (Annealed.sigmaBar M (n + 3)).2) (s / 3) 0 ≤ kappa * Erep :=
+        (scalarComparator (Annealed.sigmaBar M (n + 3)).property) (s / 3) 0 ≤ kappa * Erep :=
       (herrD x m hgeom).trans hEbkappa
     rw [coarseGrainingEnergyTerm, constantCoeffMatrixNormHalf_scalarComparator_sqrt]
     have hstep : Real.sqrt sig *
         Ch03.coarseGrainingHomogenizationErrorAtDepth (originCube d n)
           (parentRebasedFamily M L (n + 3) x z omega)
-          (scalarComparator (Annealed.sigmaBar M (n + 3)).2) (s / 3) 0 *
+          (scalarComparator (Annealed.sigmaBar M (n + 3)).property) (s / 3) 0 *
         Ch03.h1EnergyNormOnCube (originCube d n)
           (parentRebasedFamily M L (n + 3) x z omega)
           (H1Function.untranslate x
@@ -649,7 +649,7 @@ private theorem assemblyComposedErrorWeighted_comparisonBounds5 :
     b0 = √k0 * e0 + (2 : ℝ) * k0
     := rfl
   have hsig : (0 : ℝ) < (Annealed.sigmaBar M (n + 3) : ℝ) :=
-    (Annealed.sigmaBar M (n + 3)).2
+    (Annealed.sigmaBar M (n + 3)).property
   have hsubx : translateSet x (openCubeSet (originCube d n)) ⊆
       openCubeSet (originCube d m) :=
     translateSet_openCubeSet_subset_of_anchorGeometry hgeom
@@ -663,7 +663,7 @@ private theorem assemblyComposedErrorWeighted_comparisonBounds5 :
     intro hzero
     have hmono := measure_mono (μ := (volume : Measure (Vec d)))
       (anchorWindowInner_subset_anchorWindow (d := d) n m z)
-    rw [hzero, le_zero_iff] at hmono
+    rw [hzero, nonpos_iff_eq_zero] at hmono
     exact hW20 hmono
   have hgL2W2 := memLp_normalizedVolumeMeasureOn_subset
     (Set.inter_subset_right
@@ -685,7 +685,7 @@ private theorem assemblyComposedErrorWeighted_comparisonBounds5 :
   -- the deterministic `x`-frame composition
   have hxf := eLpNorm_sub_weaklyHarmonic_le_coarseGraining_rebased_addThree (z := z) M L omega
     hs hs1 hsubx u hdat g hsol hgL2 hgW v w hharm hval hgrad
-    (Annealed.sigmaBar M (n + 3)).2
+    (Annealed.sigmaBar M (n + 3)).property
   -- the energy leg
   have hEn := hEnLeg hmem u hdat g S hsol hgL2 hgW hhW hmean hsubx
   set Erep : ℝ := Support.fluxCorrectedErrorRepresentative M L (n + 3)
@@ -740,10 +740,11 @@ private theorem assemblyComposedErrorWeighted_comparisonBounds5 :
   obtain ⟨hbrkCap, hET, hGbes, hGbes0, hYchild3⟩ :=
     (show (coarseGrainingForceBracket (originCube d n)
       (parentRebasedFamily M L (n + 3) x z omega)
-      (scalarComparator (Annealed.sigmaBar M (n + 3)).2) (s / 3) ≤ b0) ∧ (coarseGrainingEnergyTerm
+      (scalarComparator (Annealed.sigmaBar M (n + 3)).property) (s / 3) ≤
+          b0) ∧ (coarseGrainingEnergyTerm
         (originCube d n)
       (parentRebasedFamily M L (n + 3) x z omega)
-      (scalarComparator (Annealed.sigmaBar M (n + 3)).2) (s / 3)
+      (scalarComparator (Annealed.sigmaBar M (n + 3)).property) (s / 3)
       (H1Function.untranslate x
         (u.restrict (isOpen_translateSet_openCubeSet x n) hsubx)) ≤
       kappa * KE * Erep *
@@ -760,7 +761,7 @@ private theorem assemblyComposedErrorWeighted_comparisonBounds5 :
             (hEbkappa) (hEbe0) (hKble))
   have hFT : coarseGrainingForceTerm (originCube d n)
       (parentRebasedFamily M L (n + 3) x z omega)
-      (scalarComparator (Annealed.sigmaBar M (n + 3)).2) (s / 3) s
+      (scalarComparator (Annealed.sigmaBar M (n + 3)).property) (s / 3) s
       (fun y => -g (y + x)) ≤
       b0 * (besovGagliardoConstant d * Q3sn *
         (gagliardoWindowConst d * windowMoveConst d * Gs)) :=
@@ -1077,12 +1078,12 @@ theorem exists_boundaryClauseComposed_honest_errorWeighted (d : ℕ) [NeZero d] 
   -- (e) the frame division
   set ET : ℝ := coarseGrainingEnergyTerm (originCube d n)
       (parentRebasedFamily M L (n + 3) x z omega)
-      (scalarComparator (Annealed.sigmaBar M (n + 3)).2) (s / 3)
+      (scalarComparator (Annealed.sigmaBar M (n + 3)).property) (s / 3)
       (H1Function.untranslate x (u.restrict (isOpen_translateSet_openCubeSet x n) hsubx))
     with hETdef
   set FT : ℝ := coarseGrainingForceTerm (originCube d n)
       (parentRebasedFamily M L (n + 3) x z omega)
-      (scalarComparator (Annealed.sigmaBar M (n + 3)).2) (s / 3) s (fun y => -g (y + x))
+      (scalarComparator (Annealed.sigmaBar M (n + 3)).property) (s / 3) s (fun y => -g (y + x))
     with hFTdef
   have hW1 : cubeBesovScaleWeight (1 : ℝ) (originCube d n) =
       Real.rpow (3 : ℝ) (-(n : ℝ)) :=

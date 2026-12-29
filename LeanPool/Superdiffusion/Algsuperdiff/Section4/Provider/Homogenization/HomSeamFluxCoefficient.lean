@@ -231,7 +231,7 @@ def FluxCorrectedParentIdentification (M : ABKModel d) (m : ℤ) (jn : ℕ)
     Ch02.parentTruncatedHomogenizationErrorInfinityTwoScalar (originCube d m)
         ((originCube d m).scale - (jn : ℤ)) (recutParentScale m jn)
         (fluxCorrectedCoeffOn M L m (originCube d m) omega)
-        ((Annealed.sigmaBar M m : ℝ)) (Annealed.sigmaBar M m).2 t ≤
+        ((Annealed.sigmaBar M m : ℝ)) (Annealed.sigmaBar M m).property t ≤
       fluxCorrectedTwoScaleErrorObservableSup M m (homN M m) ⟨t.val, t.property.1⟩ omega
 
 /-! ## 6. The two domination slots, at the re-pinned base and the print's field -/
@@ -247,27 +247,27 @@ theorem seamDom1Flux_of_identification (M : ABKModel d) (m : ℤ) (jn : ℕ)
     (omega : Cutoff.CutoffSample d)
     (hs : 0 < homS M) (hlog : 4 ≤ |Real.log M.gamma|)
     (hid : FluxCorrectedParentIdentification M m jn omega) (L : ℤ) (hL : m ≤ L) :
-    ENNReal.ofReal (recutPinnedE1Flux M L omega m jn (Annealed.sigmaBar M m).2
+    ENNReal.ofReal (recutPinnedE1Flux M L omega m jn (Annealed.sigmaBar M m).property
         (recutOrderBase M hlog)) ≤
       fluxCorrectedTwoScaleErrorObservableSup M m (homN M m)
         (homHalf (homSeamBase M hs)) omega := by
   set u : FractionalOrder :=
     fractionalOrderHalf (recutOrderLow (recutOrderBase M hlog)) with hu
   have hcut :
-      ENNReal.ofReal (recutPinnedE1Flux M L omega m jn (Annealed.sigmaBar M m).2
+      ENNReal.ofReal (recutPinnedE1Flux M L omega m jn (Annealed.sigmaBar M m).property
         (recutOrderBase M hlog)) ≤
       Ch02.parentTruncatedHomogenizationErrorInfinityOneScalar (originCube d m)
         ((originCube d m).scale - (jn : ℤ)) (recutParentScale m jn)
         (fluxCorrectedCoeffOn M L m (originCube d m) omega)
-        ((Annealed.sigmaBar M m : ℝ)) (Annealed.sigmaBar M m).2
+        ((Annealed.sigmaBar M m : ℝ)) (Annealed.sigmaBar M m).property
         (recutOrderLow (recutOrderBase M hlog)) := ENNReal.ofReal_toReal_le
   have hq := parentTruncatedOne_le_parentTruncatedTwo_half (originCube d m)
     ((originCube d m).scale - (jn : ℤ)) (recutParentScale m jn)
     (fluxCorrectedCoeffOn M L m (originCube d m) omega)
-    ((Annealed.sigmaBar M m : ℝ)) (Annealed.sigmaBar M m).2
+    ((Annealed.sigmaBar M m : ℝ)) (Annealed.sigmaBar M m).property
     (recutOrderLow (recutOrderBase M hlog)) u rfl
   have hbr := hid L hL u
-  have horder : ((⟨u.1, u.2.1⟩ : {s : ℝ // 0 < s}) : ℝ) =
+  have horder : ((⟨u.val, u.property.1⟩ : {s : ℝ // 0 < s}) : ℝ) =
       ((homHalf (homSeamBase M hs) : {s : ℝ // 0 < s}) : ℝ) := by
     simp only [hu, fractionalOrderHalf_value, recutOrderLow_val, recutOrderBase_val,
       homHalf_val, homSeamBase_val]
@@ -284,7 +284,7 @@ theorem seamDom2Flux_of_identification (M : ABKModel d) (m : ℤ) (jn : ℕ)
     (omega : Cutoff.CutoffSample d)
     (hs : 0 < homS M) (hlog : 4 ≤ |Real.log M.gamma|)
     (hid : FluxCorrectedParentIdentification M m jn omega) (L : ℤ) (hL : m ≤ L) :
-    ENNReal.ofReal (recutPinnedE2Flux M L omega m jn (Annealed.sigmaBar M m).2
+    ENNReal.ofReal (recutPinnedE2Flux M L omega m jn (Annealed.sigmaBar M m).property
         (recutOrderBase M hlog)) ≤
       ENNReal.ofReal (Real.sqrt 2) *
         fluxCorrectedTwoScaleErrorObservableSup M m (homN M m)
@@ -293,19 +293,19 @@ theorem seamDom2Flux_of_identification (M : ABKModel d) (m : ℤ) (jn : ℕ)
     fractionalOrderHalf (recutOrderLow (recutOrderBase M hlog)) with hu
   set v : FractionalOrder := fractionalOrderHalf u with hv
   have hcut :
-      ENNReal.ofReal (recutPinnedE2Flux M L omega m jn (Annealed.sigmaBar M m).2
+      ENNReal.ofReal (recutPinnedE2Flux M L omega m jn (Annealed.sigmaBar M m).property
         (recutOrderBase M hlog)) ≤
       Ch02.parentTruncatedHomogenizationErrorInfinityTwoScalar (originCube d m)
         ((originCube d m).scale - (jn : ℤ)) (recutParentScale m jn)
         (fluxCorrectedCoeffOn M L m (originCube d m) omega)
-        ((Annealed.sigmaBar M m : ℝ)) (Annealed.sigmaBar M m).2 u :=
+        ((Annealed.sigmaBar M m : ℝ)) (Annealed.sigmaBar M m).property u :=
     ENNReal.ofReal_toReal_le
   have hord := parentTruncatedTwo_le_sqrtTwo_half (originCube d m)
     ((originCube d m).scale - (jn : ℤ)) (recutParentScale m jn)
     (fluxCorrectedCoeffOn M L m (originCube d m) omega)
-    ((Annealed.sigmaBar M m : ℝ)) (Annealed.sigmaBar M m).2 u v rfl
+    ((Annealed.sigmaBar M m : ℝ)) (Annealed.sigmaBar M m).property u v rfl
   have hbr := hid L hL v
-  have horder : ((⟨v.1, v.2.1⟩ : {s : ℝ // 0 < s}) : ℝ) =
+  have horder : ((⟨v.val, v.property.1⟩ : {s : ℝ // 0 < s}) : ℝ) =
       ((homQuarterOf (homSeamBase M hs) : {s : ℝ // 0 < s}) : ℝ) := by
     simp only [hv, hu, fractionalOrderHalf_value, recutOrderLow_val, recutOrderBase_val,
       homQuarterOf_val, homSeamBase_val]

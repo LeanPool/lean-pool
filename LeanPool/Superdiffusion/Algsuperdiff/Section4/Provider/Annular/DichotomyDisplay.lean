@@ -123,7 +123,7 @@ theorem clauseOneDisplayRhs_eq_top_of_termOne_top (M : ABKModel d) (m : ℤ)
     clauseOneDisplayRhs M m s C omega = ⊤ := by
   have hne : ENNReal.ofReal (C * (s : ℝ)) ≠ 0 := by
     simp only [ne_eq, ENNReal.ofReal_eq_zero, not_le]
-    exact mul_pos hC s.2
+    exact mul_pos hC s.property
   rw [clauseOneDisplayRhs_eq, htop, ENNReal.mul_top hne, top_add, top_add, top_add]
 
 /-! ## Part C -- the display with `hbound` gated on finiteness -/

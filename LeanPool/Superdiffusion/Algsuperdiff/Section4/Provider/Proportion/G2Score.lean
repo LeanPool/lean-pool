@@ -174,7 +174,7 @@ theorem measurable_errorAnnMax (M : ABKModel d) (s : {s : ℝ // 0 < s}) (j n : 
 def errorAnnSup (M : ABKModel d) (s : {s : ℝ // 0 < s}) (j n : ℤ)
     (omega : Cutoff.CutoffSample d) : ℝ≥0∞ :=
   ⨆ v : ↥(Support.latticeAnnulusSet d n j (j - 1)),
-    ENNReal.ofReal (errorAtomSq M n s (Support.triadicLatticePoint n v.1) omega)
+    ENNReal.ofReal (errorAtomSq M n s (Support.triadicLatticePoint n v.val) omega)
 
 /-! ### The `Finset` maximum and the set supremum agree -/
 
@@ -203,7 +203,7 @@ theorem errorAnnSup_eq_ofReal_errorAnnMax (M : ABKModel d) (s : {s : ℝ // 0 < 
   · refine ENNReal.ofReal_le_ofReal ?_
     exact le_fmax (S := latticeAnnulusFinset d n j (j - 1))
       (f := fun w : Fin d → ℤ => errorAtomSq M n s (Support.triadicLatticePoint n w) omega)
-      ((mem_latticeAnnulusFinset_iff (d := d) hn).2 v.2)
+      ((mem_latticeAnnulusFinset_iff (d := d) hn).2 v.property)
   · rcases Finset.eq_empty_or_nonempty (latticeAnnulusFinset d n j (j - 1)) with hE | hE
     · rw [errorAnnMax, hE, fmax_empty, ENNReal.ofReal_zero]
       exact zero_le
@@ -298,7 +298,7 @@ theorem eventG2_eq_row (M : ABKModel d) (m : ℤ) (s : {s : ℝ // 0 < s}) (ep :
             ⨆ v : ↥(Support.latticeAnnulusSet d n.val j.val (j.val - 1)),
               ENNReal.ofReal
                 (Support.annularErrorObservable M n.val s
-                  (Cutoff.translateCutoffSample (Support.triadicLatticePoint n.val v.1)
+                  (Cutoff.translateCutoffSample (Support.triadicLatticePoint n.val v.val)
                     omega) ^ 2))
         = XrowE M s m omega := by
     rw [XrowE]

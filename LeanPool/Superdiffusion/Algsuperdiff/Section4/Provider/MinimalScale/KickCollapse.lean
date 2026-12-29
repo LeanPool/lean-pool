@@ -360,7 +360,7 @@ theorem exists_kickCollapse (d : ℕ) : ∃ C : ℝ, 0 < C ∧
   -- the standing quantities
   have hgam : (0 : ℝ) < M.gamma := M.shellPrefix.gamma_pos
   have hcs : (0 : ℝ) < Disorder.cstar M := (Disorder.cstar_characterization M).1
-  have hs0 : (0 : ℝ) < (s : ℝ) := s.2
+  have hs0 : (0 : ℝ) < (s : ℝ) := s.property
   have hsq0 : (0 : ℝ) < Real.sqrt (s : ℝ) := Real.sqrt_pos.2 hs0
   have hsq1 : Real.sqrt (s : ℝ) ≤ 1 := by
     have h := Real.sqrt_le_sqrt (show (s : ℝ) ≤ 1 from by linarith only [hs2])

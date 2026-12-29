@@ -143,7 +143,7 @@ theorem gridFourthMomentRoot_meshOscillationCell_neumannFluxField_cutoffSample_l
   set I : Finset (TriadicCube d) := interiorMesoCubeGrid d K nn outer with hIdef
   set mu : Measure (CutoffSample d) := (cutoffSampleLaw M).toMeasure with hmu
   set sinv : ℝ := ((sigma : ℝ))⁻¹ with hsinv
-  have hsinv0 : (0 : ℝ) ≤ sinv := (inv_pos.2 sigma.2).le
+  have hsinv0 : (0 : ℝ) ≤ sinv := (inv_pos.2 sigma.property).le
   have hd1R : (1 : ℝ) ≤ (d : ℝ) := by exact_mod_cast hd1
   have hd0R : (0 : ℝ) ≤ (d : ℝ) := by linarith
   have he'0 : (0 : ℝ) ≤ vecNorm e' := vecNorm_nonneg e'

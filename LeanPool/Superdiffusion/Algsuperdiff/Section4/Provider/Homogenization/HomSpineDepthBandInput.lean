@@ -246,7 +246,8 @@ theorem gridDepthGagliardoBandInput_holds (d : ℕ) (p : FiniteLpExponent) :
       · exact lt_top_iff_ne_top.mpr (gridDepthGagliardoConst_ne_top d p)
       · exact lt_top_iff_ne_top.mpr hEtop
     exact (ENNReal.rpow_lt_top_iff_of_pos hr).mp htop
-  refine ⟨⟨⟨⟨g, memLp_ofVec_gridDualDepthTest Q j v q.exponent⟩, hfinite⟩,
+  refine ⟨⟨⟨⟨g, memLp_ofVec_gridDualDepthTest Q j v q.exponent⟩,
+      (memLp_iff_eLpNorm_of_ne_zero (zero_lt_one.trans q.one_lt).ne').mpr hfinite⟩,
     memLp_ofVec_gridDualDepthTest Q j v 2⟩, rfl, ?_⟩
   exact hchain
 

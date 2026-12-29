@@ -532,6 +532,9 @@ theorem muCandidate_eq_sInf_quadraticEnergy_denseRange
     quadraticEnergy H.energyBilin (H.constantField P + (Y : HilbertBlockL2 U))
   let s : Set ℝ := Set.range fun Y : β => f (g Y)
   let t : Set ℝ := Set.range f
+  have hs_nonempty : s.Nonempty := by
+    refine ⟨f (g (Classical.arbitrary β)), ?_⟩
+    exact ⟨Classical.arbitrary β, rfl⟩
   have hs_subset : s ⊆ t := by
     rintro x ⟨Y, rfl⟩
     exact ⟨g Y, rfl⟩
@@ -575,8 +578,8 @@ theorem muCandidate_eq_sInf_quadraticEnergy_denseRange
     exact isGLB_csInf ht_nonempty ht_bddBelow
   have hs_isGLB : IsGLB s (H.muCandidate P) :=
     (isGLB_iff_of_subset_of_subset_closure hs_subset ht_subset_closure).2 ht_isGLB
-  symm
-  exact hs_isGLB.sInf_eq
+  exact le_antisymm (le_csInf hs_nonempty hs_isGLB.1)
+    (hs_isGLB.2 fun _ hx => csInf_le ⟨_, hs_isGLB.1⟩ hx)
 
 end MuHilbertRealization
 

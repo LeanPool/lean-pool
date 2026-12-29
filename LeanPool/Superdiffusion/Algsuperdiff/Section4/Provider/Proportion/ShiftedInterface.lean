@@ -303,7 +303,7 @@ theorem exists_ratioTail_goodEventBase_shift (d : ℕ) :
       (fun k => Support.eventG1 M k (s : ℝ)
         ((s : ℝ) * ep * Real.sqrt (Disorder.cstar M) * (Real.sqrt M.gamma)⁻¹))
       (theta / 4) c1 := by
-    refine laneTailFrom_eventG1_shellThreshold M s.2 hs1 hep0 hr1 hth4 hthetar4 hc10 ?_
+    refine laneTailFrom_eventG1_shellThreshold M s.property hs1 hep0 hr1 hth4 hthetar4 hc10 ?_
     have hprod : (0 : ℝ) ≤ (1 + c1) * M.gamma := by positivity
     have h4 := mul_le_mul_of_nonneg_right hg1le hprod
     linarith only [h4, hcond]
