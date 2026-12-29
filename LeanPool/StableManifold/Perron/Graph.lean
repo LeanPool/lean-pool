@@ -125,7 +125,6 @@ fixed points are the bounded `F`-orbits with stable component `P ξ` at time `0`
 noncomputable def perronMap (ξ : E) (x : ℕ →ᵇ E) : ℕ →ᵇ E :=
   S.stableOrbit ξ + S.perronOp (superpose F.φ x)
 
-omit [CompleteSpace E] in
 theorem perronMap_apply (ξ : E) (x : ℕ →ᵇ E) :
     F.perronMap ξ x = S.stableOrbit ξ + S.perronOp (superpose F.φ x) :=
   rfl
