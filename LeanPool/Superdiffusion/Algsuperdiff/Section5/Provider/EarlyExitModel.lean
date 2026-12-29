@@ -156,7 +156,7 @@ theorem ae_isConfinementScale_confinementScale_fullSample (M : ABKModel d)
   have hcut := ae_isConfinementScale_confinementScale
     (Cutoff.cutoffSampleLaw M).toMeasure hmeas hC hp hL hmom
   rw [← map_fullSampleLaw_val M] at hcut
-  exact ae_of_ae_map measurable_subtype_coe.aemeasurable hcut
+  exact ae_of_ae_map measurable_subtypeVal.aemeasurable hcut
 
 /-! ## 3. The diffusivity profile at the confinement scale -/
 

@@ -243,7 +243,7 @@ theorem measurable_meshOscillationCell_neumannFluxField_cutoffSample
       meshOscillationCell n
         (neumannFluxField sigma omega.val lowScale highScale e' (wN omega.val)) R :=
   (measurable_meshOscillationCell_neumannFluxField Q sigma sigmaInv lowScale highScale
-    eN e' R hsc hsub wN hsol hcoord hcoordsq).comp measurable_subtype_coe
+    eN e' R hsc hsub wN hsol hcoord hcoordsq).comp measurable_subtypeVal
 
 /-! ## The flux leg's fourth-power integrability -/
 

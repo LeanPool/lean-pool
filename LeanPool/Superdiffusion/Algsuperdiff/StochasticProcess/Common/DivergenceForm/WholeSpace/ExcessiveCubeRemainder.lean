@@ -64,7 +64,7 @@ theorem abs_utilde_le (x : Vec d) : |P.utilde x| ≤ P.D / (P.lam : ℝ) := by
         (partDatumL2 P.hV P.hf P.hfD) |P.D|
         (abs_nonneg _)
         (abs_boundedMeasurableToScalarL2_le P.hV
-          (P.hf.comp measurable_subtype_coe) (fun y => P.hfD y))
+          (P.hf.comp measurable_subtypeVal) (fun y => P.hfD y))
       filter_upwards [hbound, P.hutildeRep] with y hy hrep
       rw [hrep, ← alphaShiftedResolvent_apply A.a P.lam.property A.hnu
         (partEllipticity A P.hV) (partDatumL2 P.hV P.hf P.hfD)]
@@ -157,7 +157,7 @@ def cubeRemainder (m : ℕ) (hVU : P.V ⊆ wholeSpaceCube d m) :
   alphaShiftedSolution A.a P.lam.property A.hnu (A.cubeEllipticity m)
       (boundedMeasurableToScalarL2
         (isOpenBoundedConvexDomain_wholeSpaceCube d m)
-        (P.hf.comp measurable_subtype_coe) (fun y => P.hfD y)) -
+        (P.hf.comp measurable_subtypeVal) (fun y => P.hfD y)) -
     P.cubeZeroExtension m hVU
 
 theorem cubeRemainder_nonneg_ae (m : ℕ) (hVU : P.V ⊆ wholeSpaceCube d m) :
@@ -168,7 +168,7 @@ theorem cubeRemainder_nonneg_ae (m : ℕ) (hVU : P.V ⊆ wholeSpaceCube d m) :
     (A.cubeEllipticity m)
     (boundedMeasurableToScalarL2
       (isOpenBoundedConvexDomain_wholeSpaceCube d m)
-      (P.hf.comp measurable_subtype_coe) (fun y => P.hfD y))
+      (P.hf.comp measurable_subtypeVal) (fun y => P.hfD y))
     (ae_nonneg_boundedMeasurableToScalarL2
       (isOpenBoundedConvexDomain_wholeSpaceCube d m) P.hf P.hf0 P.hfD)
   rw [P.partSolution_eq_of_cube m hVU] at h
@@ -185,7 +185,7 @@ theorem cubeBarrier_ae (m : ℕ) (hVU : P.V ⊆ wholeSpaceCube d m) :
       (alphaShiftedSolution A.a P.lam.property A.hnu (A.cubeEllipticity m)
         (boundedMeasurableToScalarL2
           (isOpenBoundedConvexDomain_wholeSpaceCube d m)
-          (P.hf.comp measurable_subtype_coe) (fun y => P.hfD y))))
+          (P.hf.comp measurable_subtypeVal) (fun y => P.hfD y))))
     (ZeroTraceSobolev.toL2 (P.cubeZeroExtension m hVU))
   filter_upwards [hres, hut, hsub] with x h1 h2 h3
   have hgoal : ZeroTraceSobolev.toL2 (P.cubeRemainder m hVU) x =
@@ -193,13 +193,13 @@ theorem cubeBarrier_ae (m : ℕ) (hVU : P.V ⊆ wholeSpaceCube d m) :
           (alphaShiftedSolution A.a P.lam.property A.hnu (A.cubeEllipticity m)
             (boundedMeasurableToScalarL2
               (isOpenBoundedConvexDomain_wholeSpaceCube d m)
-              (P.hf.comp measurable_subtype_coe) (fun y => P.hfD y))) x -
+              (P.hf.comp measurable_subtypeVal) (fun y => P.hfD y))) x -
         ZeroTraceSobolev.toL2 (P.cubeZeroExtension m hVU) x := by
     rw [cubeRemainder, map_sub, h3, Pi.sub_apply]
   rw [hgoal, ← h2,
     ← alphaShiftedResolvent_apply A.a P.lam.property A.hnu (A.cubeEllipticity m)
       (boundedMeasurableToScalarL2 (isOpenBoundedConvexDomain_wholeSpaceCube d m)
-        (P.hf.comp measurable_subtype_coe) (fun y => P.hfD y)),
+        (P.hf.comp measurable_subtypeVal) (fun y => P.hfD y)),
     ← h1]
   rfl
 

@@ -83,7 +83,7 @@ theorem le_mul_exp_of_two_term_bound {d : ℕ} {A B kappa alpha s R F : ℝ}
   have hY : Real.exp ((d : ℝ) * (-t) / 2) ≠ 0 := (Real.exp_pos _).ne'
   have hsqrtsplit : Real.sqrt ((R * Real.exp (-t)) ^ d) =
       Real.sqrt (R ^ d) * Real.exp ((d : ℝ) * (-t) / 2) := by
-    rw [mul_pow, ← Real.exp_nat_mul, Real.sqrt_mul (pow_nonneg hR.le d),
+    rw [mul_pow, ← Real.exp_natCast_mul, Real.sqrt_mul (pow_nonneg hR.le d),
       sqrt_exp_eq]
   have hexpsplit : Real.exp (-(kappa * s)) =
       Real.exp (-(alpha * t)) * Real.exp ((d : ℝ) * (-t) / 2) := by

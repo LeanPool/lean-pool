@@ -37,13 +37,13 @@ theorem measurable_streamField_apply (x : Vec d) :
   intro n
   have hcont (z : Vec d) : Continuous fun j : ShellField d => j z :=
     (continuous_eval_const z).comp
-      (continuous_fst.comp continuous_subtype_val)
+      (continuous_fst.comp continuous_subtypeVal)
   have hvalue (z : Vec d) : Measurable fun j : ShellField d => j z :=
     (hcont z).measurable
   have hshell (z : Vec d) : Measurable fun omega : Field.FullSample d gamma =>
       omega.1.1 n z :=
     (hvalue z).comp
-      ((measurable_pi_apply n).comp (measurable_subtype_coe.comp measurable_subtype_coe))
+      ((measurable_pi_apply n).comp (measurable_subtypeVal.comp measurable_subtypeVal))
   exact ((measurable_pi_apply j).comp ((measurable_pi_apply i).comp (hshell x))).sub
     ((measurable_pi_apply j).comp ((measurable_pi_apply i).comp (hshell 0)))
 
@@ -66,7 +66,7 @@ theorem measurable_streamCoefficient_joint :
 def streamCoefficientRestrict (nu : ℝ) (K : Set (Vec d))
     (omega : Field.FullSample d gamma) : C(K, Mat d) :=
   ⟨fun x => Field.streamCoefficient nu omega x,
-    (Field.continuous_streamCoefficient nu omega).comp continuous_subtype_val⟩
+    (Field.continuous_streamCoefficient nu omega).comp continuous_subtypeVal⟩
 
 @[simp] theorem streamCoefficientRestrict_apply (nu : ℝ) (K : Set (Vec d))
     (omega : Field.FullSample d gamma) (x : K) :

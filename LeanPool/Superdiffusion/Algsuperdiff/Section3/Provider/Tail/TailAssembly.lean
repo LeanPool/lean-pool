@@ -361,7 +361,7 @@ theorem tailAmplitudeGate_heavy {Ccg Ctail X : ℝ} (hCcg : 0 < Ccg)
         rw [Real.exp_add, ← h324]
     _ ≤ Real.exp (-(2 * (Ctail⁻¹ * X))) := Real.exp_le_exp.2 hexp
     _ = (Real.exp (-(Ctail⁻¹ * X))) ^ 2 := by
-        rw [← Real.exp_nat_mul]
+        rw [← Real.exp_natCast_mul]
         congr 1
         push_cast
         ring
@@ -382,7 +382,7 @@ theorem tailWindowGate {Ccg Ctail E gamma s : ℝ} (hCcg : 0 < Ccg)
       have h := Real.add_one_le_exp (y / 2)
       linarith only [h]
     have hsq : Real.exp y = Real.exp (y / 2) ^ 2 := by
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       congr 1
       push_cast
       ring

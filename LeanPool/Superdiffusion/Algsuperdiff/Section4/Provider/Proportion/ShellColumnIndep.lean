@@ -117,7 +117,7 @@ theorem measurable_shellSigma_coord (k : ℤ) :
 
 theorem shellSigma_le (k : ℤ) :
     shellSigma d k ≤ (inferInstance : MeasurableSpace (Cutoff.CutoffSample d)) :=
-  ((measurable_pi_apply k).comp measurable_subtype_coe).comap_le
+  ((measurable_pi_apply k).comp measurable_subtypeVal).comap_le
 
 /-- Any measurable functional of the single shell `k` is `shellSigma d k`
 measurable. -/

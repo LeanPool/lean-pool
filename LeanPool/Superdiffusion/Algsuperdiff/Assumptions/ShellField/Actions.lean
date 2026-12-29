@@ -241,7 +241,7 @@ theorem scale_secondDeriv (c : ℝ) (j : ShellField d) (x : Vec d) :
 theorem continuous_scale (c : ℝ) :
     Continuous (scale (d := d) c) :=
   Continuous.subtype_mk
-    ((continuous_scaleAmbient c).comp continuous_subtype_val)
+    ((continuous_scaleAmbient c).comp continuous_subtypeVal)
     (fun j ↦ (scale c j).2)
 
 /-! ## Real spatial translations -/
@@ -305,7 +305,7 @@ theorem translate_zero (j : ShellField d) :
 theorem continuous_translate (z : Vec d) :
     Continuous (translate (d := d) z) :=
   Continuous.subtype_mk
-    ((continuous_translateAmbient z).comp continuous_subtype_val)
+    ((continuous_translateAmbient z).comp continuous_subtypeVal)
     (fun j ↦ (translate z j).2)
 
 theorem measurable_translate (z : Vec d) :
@@ -413,7 +413,7 @@ theorem spatialScale_secondDeriv (r : ℝ) (j : ShellField d) (x : Vec d) :
 theorem continuous_spatialScale (r : ℝ) :
     Continuous (spatialScale (d := d) r) :=
   Continuous.subtype_mk
-    ((continuous_spatialScaleAmbient r).comp continuous_subtype_val)
+    ((continuous_spatialScaleAmbient r).comp continuous_subtypeVal)
     (fun j ↦ (spatialScale r j).2)
 
 theorem measurable_spatialScale (r : ℝ) :
@@ -631,7 +631,7 @@ theorem rotate_apply (R : Mat d) (hR : IsSignedPermutationMatrix R)
 theorem continuous_rotate (R : Mat d) (hR : IsSignedPermutationMatrix R) :
     Continuous (rotate (d := d) R hR) :=
   Continuous.subtype_mk
-    ((continuous_rotateAmbient R).comp continuous_subtype_val)
+    ((continuous_rotateAmbient R).comp continuous_subtypeVal)
     (fun j ↦ (rotate R hR j).2)
 
 theorem measurable_rotate (R : Mat d) (hR : IsSignedPermutationMatrix R) :

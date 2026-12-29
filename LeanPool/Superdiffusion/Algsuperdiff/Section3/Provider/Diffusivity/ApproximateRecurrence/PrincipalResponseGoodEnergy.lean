@@ -83,7 +83,7 @@ private theorem transport_shellSeq_integral (M : ABKModel d) (f : ShellSeq d →
     (∫ omega : ShellSeq d, f omega ∂M.P.toMeasure) =
       ∫ w : CutoffSample d, f w.val ∂(cutoffSampleLaw M).toMeasure := by
   rw [← map_cutoffSampleLaw_val M]
-  exact (MeasurableEmbedding.subtype_coe (measurableSet_lowerTailGoodSet d)).integral_map f
+  exact (MeasurableEmbedding.subtypeVal (measurableSet_lowerTailGoodSet d)).integral_map f
 
 private theorem gaugeRatio_self' (sigma : PositiveScalar) : gaugeRatio sigma sigma = 1 := by
   rw [gaugeRatio, div_self (ne_of_gt sigma.2), max_self]
@@ -781,7 +781,7 @@ theorem exists_smallCoupling_principalEnergy_bound_of_gate
         ((Annealed.sigmaBar M (m - (hgap : ℤ)) : ℝ))⁻¹ omega (m - (hgap : ℤ)) m e')⟩
   refine ⟨wD, wN, hwD, hwN, ?_⟩
   have hemb : MeasurableEmbedding (Subtype.val : CutoffSample d → ShellSeq d) :=
-    MeasurableEmbedding.subtype_coe (measurableSet_lowerTailGoodSet d)
+    MeasurableEmbedding.subtypeVal (measurableSet_lowerTailGoodSet d)
   -- sample measurability of the load, cube by cube
   have hPzmeas : ∀ R ∈ descendantsAtDepth (originCube d K) j,
       Measurable (fun z : Cutoff.CutoffSample d =>
@@ -793,7 +793,7 @@ theorem exists_smallCoupling_principalEnergy_bound_of_gate
       ((Annealed.sigmaBar M (m - (hgap : ℤ)) : ℝ))⁻¹
       ((Annealed.sigmaBar M (m - (hgap : ℤ)) : ℝ))⁻¹
       (m - (hgap : ℤ)) m e e' e e' wD wN hwD hwN).mono
-      (Cutoff.shellIndexSigma_le_borel _) le_rfl).comp measurable_subtype_coe
+      (Cutoff.shellIndexSigma_le_borel _) le_rfl).comp measurable_subtypeVal
   have hmeasR : ∀ R ∈ descendantsAtDepth (originCube d K) j,
       Measurable (fun z : Cutoff.CutoffSample d =>
         switchEllipLoad ((Annealed.sigmaBar M (m - (hgap : ℤ)) : ℝ))

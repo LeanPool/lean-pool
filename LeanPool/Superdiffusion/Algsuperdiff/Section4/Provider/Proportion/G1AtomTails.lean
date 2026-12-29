@@ -91,7 +91,7 @@ variable {d : ℕ}
 /-- The `k`-th shell of a cutoff sample, as a measurable map. -/
 theorem measurable_shellCoord (k : ℤ) :
     Measurable fun omega : Cutoff.CutoffSample d => omega.1 k :=
-  (measurable_pi_apply k).comp measurable_subtype_coe
+  (measurable_pi_apply k).comp measurable_subtypeVal
 
 /-! ## 2. The two exponent identities
 

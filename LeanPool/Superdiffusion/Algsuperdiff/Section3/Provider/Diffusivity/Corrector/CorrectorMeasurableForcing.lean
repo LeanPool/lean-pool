@@ -338,7 +338,7 @@ theorem freshShellForcingL2_eq_finsetSum (Q : TriadicCube d) (sigmaInv : ℝ) (n
 matrix field, depends continuously on the shell. -/
 theorem continuous_shellFieldToContMap :
     Continuous fun j : ShellField d => (j.1.1 : C(Vec d, Mat d)) :=
-  continuous_fst.comp continuous_subtype_val
+  continuous_fst.comp continuous_subtypeVal
 
 /-- Unconditional: a single shell contributes a measurable `L^2` class. -/
 theorem measurable_shellFieldContMatrixFieldL2 (Q : TriadicCube d) (e : Vec d) :

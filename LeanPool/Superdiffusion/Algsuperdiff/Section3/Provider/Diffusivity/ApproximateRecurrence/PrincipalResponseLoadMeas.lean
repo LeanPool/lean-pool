@@ -705,7 +705,7 @@ theorem integrable_blockMatEntry_of_representative [NeZero d]
     exact congrArg (fun A => blockMatEntry A alpha beta)
       (coarseBlockMatrix_cubeSet_coefficientCutoff_eq M lowScale w R)
   have hemb : MeasurableEmbedding (Subtype.val : CutoffSample d → ShellSeq d) :=
-    MeasurableEmbedding.subtype_coe (measurableSet_lowerTailGoodSet d)
+    MeasurableEmbedding.subtypeVal (measurableSet_lowerTailGoodSet d)
   rw [← map_cutoffSampleLaw_val M, hemb.integrable_map_iff]
   refine hcs.congr ?_
   filter_upwards [hBrep] with w hw

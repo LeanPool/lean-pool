@@ -74,286 +74,306 @@ variable {d : ℕ} [NeZero d]
 
 /-! ## 1. The displacement scale at a confinement scale, with a margin -/
 
+/-- Continuation of the statement `earlyExitConfinementModel_rates_statement`. -/
+private abbrev earlyExitConfinementModel_rates_tail3
+    (d : ℕ) [NeZero d] (kappa : ℝ) (delta : ℝ) (jbase : ℕ) (cbar : ℝ) (Kbar : ℝ) (M : ABKModel d)
+    (Kmin : ℝ) : Prop :=
+  cbar ≤ earlyExitDecayConstant d M.gamma delta
+    kappa ∧
+  (1 : ℝ) ≤
+    max
+     (max
+      (max (1 : ℝ)
+       √((100 : ℝ) /
+        earlyExitDecayConstant d M.gamma
+         delta kappa))
+      √((3 : ℝ) ^ jbase))
+     Kmin ∧
+  Kmin ≤
+    max
+     (max
+      (max (1 : ℝ)
+       √((100 : ℝ) /
+         earlyExitDecayConstant d
+          M.gamma delta kappa))
+      √((3 : ℝ) ^ jbase))
+     Kmin ∧
+  (100 : ℝ) ≤
+    earlyExitDecayConstant d M.gamma
+     delta kappa *
+     max
+       (max
+        (max (1 : ℝ)
+         √((100 : ℝ) /
+           earlyExitDecayConstant
+            d M.gamma delta
+             kappa))
+        √((3 : ℝ) ^ jbase))
+       Kmin ^
+      (2 : ℕ) ∧
+  (3 : ℝ) ^ jbase ≤
+    max
+      (max
+       (max (1 : ℝ)
+        √((100 : ℝ) /
+          earlyExitDecayConstant
+           d M.gamma delta
+            kappa))
+       √((3 : ℝ) ^ jbase))
+      Kmin ^
+     (2 : ℕ) ∧
+  max
+    (max
+     (max (1 : ℝ)
+      √((100 : ℝ) /
+        earlyExitDecayConstant d
+         M.gamma delta kappa))
+     √((3 : ℝ) ^ jbase))
+    Kmin ≤
+    max Kbar Kmin
+
+/-- Continuation of the statement `earlyExitConfinementModel_rates_statement`. -/
+private abbrev earlyExitConfinementModel_rates_tail2
+    (d : ℕ) [NeZero d] (cstar : ℝ) (Cev : ℝ) (Cfloor : ℝ) (Cchain : ℝ) (ctail : ℝ) (csmall : ℝ)
+    (Creg : ℝ) (ep : ℝ) (kappa : ℝ) (delta : ℝ) (jbase : ℕ) (cbar : ℝ) (Kbar : ℝ) (M : ABKModel d)
+    (Kmin : ℝ) : Prop :=
+  (∀ ep ∈ Set.Icc (Cfloor * √M.gamma * |Real.log M.gamma|.rpow
+    (7 / 2 : ℝ)) (1 / 4 : ℝ),
+    ep ≤ csmall →
+     ∀ (m : ℤ),
+      ∃ (Y : Cutoff.CutoffSample d → ℕ),
+       Measurable Y ∧
+        (∀ (N : ℕ),
+          (1 : ℕ) ≤ N →
+           ((↑(fullSampleLaw M) : Measure (FullSample d
+            M.gamma)) :
+              (a : Set (FullSample d M.gamma)) → ℝ≥0∞)
+             {omegaFull : FullSample d M.gamma |
+              N ≤ Y (↑omegaFull :
+               Cutoff.CutoffSample d)} ≤
+            ENNReal.ofReal
+             (Real.exp
+              (-(ctail * ep ^ (2 : ℕ) * M.gamma⁻¹ *
+                 |Real.log M.gamma| ^ (-6 : ℤ) *
+                (3 : ℝ) ^ N)))) ∧
+         ∀ᵐ (omegaFull :
+          FullSample d
+           M.gamma) ∂(↑(fullSampleLaw M) : Measure
+            (FullSample d M.gamma)),
+          ∀ n ≤ m - (↑(Y (↑omegaFull :
+           Cutoff.CutoffSample d)) : ℤ),
+           ∀ (_i : Fin d) (Good : Percolation.Site d →
+            Prop)
+            [DecidablePred Good],
+            (∀ (z : Percolation.Site d),
+              Good z ↔
+               (↑omegaFull : Cutoff.CutoffSample d) ∈
+                qEvent M Creg Cev n
+                 (rescaledLatticePoint n z) ep) →
+             ∀ (delta : ℝ),
+              (0 : ℝ) < delta →
+               delta ≤ (1 : ℝ) →
+                ∀ (t : ℝ≥0),
+                 (0 : ℝ) < (↑t : ℝ) →
+                  (3 : ℝ) ^ n ≤
+                    auxiliaryScaleBound M.nu
+                     (Disorder.cstar M) M.gamma
+                     delta (↑t : ℝ) m →
+                   auxiliaryScaleBound M.nu
+                    (Disorder.cstar M) M.gamma
+                      delta (↑t : ℝ) m <
+                     (3 : ℝ) ^ (n + (1 : ℤ)) →
+                    lengthTimeScale M.nu
+                     (Disorder.cstar M) M.gamma
+                       ((3 : ℝ) ^ n) ≤
+                      (2 : ℝ) *
+                       exitTimeScale M n →
+                     (128 : ℝ) * (3 : ℝ) ^ d
+                      * delta *
+                        earlyExitProfileCost (Disorder.cstar M)
+                         M.gamma ≤
+                       Cchain * kappa →
+                      jbase ≤ (3 : ℕ) ^ (m -
+                       n).toNat →
+                       ∀
+                        x ∈
+                         Metric.closedBall (0 : Vec d)
+                          ((1 / 2 : ℝ) *
+                           (3 : ℝ) ^ (m
+                            - (1 : ℤ))),
+                        ((streamProcess M
+                         omegaFull :
+                             (a :
+                              OnePoint (Vec d)) →
+                              Measure
+                               (ContinuousPath
+                                (OnePoint (Vec d))))
+                            (↑x :
+                             OnePoint
+                              (Vec
+                               d)) :
+                           (a :
+                             Set
+                              (ContinuousPath
+                               (OnePoint (Vec d)))) →
+                            ℝ≥0∞)
+                          {eta :
+                           ContinuousPath (OnePoint (Vec d)) |
+                           ContinuousPath.exitTime
+                             (OnePoint.some ''
+                              openCubeSet (originCube d m))
+                             eta ≤
+                            (↑t :
+                             ℝ≥0∞)} ≤
+                         ENNReal.ofReal
+                          (Real.exp
+                           (-earlyExitDecayConstant d M.gamma
+                              delta
+                               kappa *
+                            displacementMinScale M.nu
+                             (Disorder.cstar M) M.gamma
+                             (↑t : ℝ)
+                              m))) ∧
+  ep ∈ Set.Icc (Cfloor * √M.gamma * |Real.log M.gamma|.rpow (7
+    / 2 : ℝ)) (1 / 4 : ℝ) ∧
+  ep ≤ csmall ∧
+  (128 : ℝ) * (3 : ℝ) ^ d * delta * earlyExitProfileCost
+    cstar M.gamma ≤
+    Cchain * kappa ∧
+  earlyExitDecayConstant d M.gamma delta kappa =
+    earlyExitDecayConstant d M.gamma delta kappa ∧
+  ((1 : ℝ) - M.gamma)⁻¹ ≤ (2 : ℝ) ∧
+  (0 : ℝ) < earlyExitDecayConstant d M.gamma delta
+    kappa ∧
+  earlyExitDecayConstant d M.gamma delta kappa ≤
+    (1 : ℝ) ∧
+  earlyExitConfinementModel_rates_tail3 d kappa delta jbase cbar Kbar M Kmin
+
+/-- Continuation of the statement `earlyExitConfinementModel_rates_statement`. -/
+private abbrev earlyExitConfinementModel_rates_tail1
+    (d : ℕ) [NeZero d] (cstar : ℝ) (gammaT : ℝ) (Cev : ℝ) (Cfloor : ℝ) (Cchain : ℝ) (ctail : ℝ)
+    (csmall : ℝ) (Creg : ℝ) (gammaL : ℝ) (gammaR : ℝ) (ep : ℝ) (kappa : ℝ) (delta : ℝ) (jbase : ℕ)
+    (cbar : ℝ) (Kbar : ℝ) : Prop :=
+  ∀ (M :
+    ABKModel d)
+    (_ : Disorder.cstar M = cstar) (_ : M.gamma ≤ min (min gammaT gammaL) (min
+    gammaR cstar))
+    (Kmin : ℝ),
+  M.gamma ≤ gammaL ∧
+  M.gamma ≤ gammaR ∧
+  M.gamma ≤ cstar ∧
+  (0 : ℝ) < M.gamma ∧
+  M.gamma ≤ (1 / 4 : ℝ) ∧
+  M.gamma < (1 : ℝ) ∧
+  (0 : ℕ) < d ∧
+  Cfloor * √M.gamma * |Real.log M.gamma|.rpow (7 / 2 : ℝ) ≤ ep ∧
+  earlyExitConfinementModel_rates_tail2 d cstar Cev Cfloor Cchain ctail csmall Creg ep kappa delta
+  jbase cbar Kbar M Kmin
+
 private abbrev earlyExitConfinementModel_rates_statement : Prop :=
   ∀ (d : ℕ) [NeZero d] (_ : (2 : ℕ) ≤ d) (cstar : ℝ) (_ : (0 : ℝ) < cstar)
-   (gammaT Cev Cfloor Cchain ctail csmall Creg : ℝ) (_ : (0 : ℝ) < Cchain) (gammaL gammaR : ℝ),
-   let ep : ℝ := min (1 / 4 : ℝ) csmall;
-    let kappa : ℝ := earlyExitKappa Cchain.toNNReal Cchain⁻¹.toNNReal;
-    ∀ (_ : (0 : ℝ) < kappa) (_ : kappa ≤ (1 : ℝ)),
-     let costBar : ℝ := (3 : ℝ) + (3 : ℝ) * (max (1 : ℝ) √cstar * Real.exp (1 / 2 : ℝ));
-      let delta : ℝ := min (1 : ℝ) (Cchain * kappa / ((128 : ℝ) * (3 : ℝ) ^ d * costBar));
-      ∀ (_ : delta ≤ (1 : ℝ)) (_ : (0 : ℝ) < delta)
-       (_ : (128 : ℝ) * (3 : ℝ) ^ d * delta * costBar ≤ Cchain * kappa),
-       let jbase : ℕ := earlyExitBaseScale d;
-       ∀
-        (_ :
-         ∀ (M : ABKModel d),
-          Disorder.cstar M = cstar →
-           M.gamma ≤ gammaT →
-            Cfloor * √M.gamma * |Real.log M.gamma|.rpow (7 / 2 : ℝ) ≤ ep ∧
-             ∀ ep ∈ Set.Icc (Cfloor * √M.gamma * |Real.log M.gamma|.rpow (7 / 2 : ℝ))
-              (1 / 4 : ℝ),
-              ep ≤ csmall →
-               ∀ (m : ℤ),
-                ∃ (Y : Cutoff.CutoffSample d → ℕ),
-                 Measurable Y ∧
-                  (∀ (N : ℕ),
-                    (1 : ℕ) ≤ N →
-                     ((↑(fullSampleLaw M) : Measure (FullSample d M.gamma)) :
-                        (a : Set (FullSample d M.gamma)) → ℝ≥0∞)
-                       {omegaFull : FullSample d M.gamma |
-                        N ≤ Y (↑omegaFull : Cutoff.CutoffSample d)} ≤
-                      ENNReal.ofReal
-                       (Real.exp
-                        (-(ctail * ep ^ (2 : ℕ) * M.gamma⁻¹ * |Real.log
-                         M.gamma| ^ (-6 : ℤ) *
-                          (3 : ℝ) ^ N)))) ∧
-                   ∀ᵐ (omegaFull :
-                    FullSample d M.gamma) ∂(↑(fullSampleLaw M) : Measure
-                     (FullSample d M.gamma)),
-                    ∀ n ≤ m - (↑(Y (↑omegaFull : Cutoff.CutoffSample d)) : ℤ),
-                     ∀ (_i : Fin d) (Good : Percolation.Site d → Prop)
-                      [DecidablePred Good],
-                      (∀ (z : Percolation.Site d),
-                        Good z ↔
-                         (↑omegaFull : Cutoff.CutoffSample d) ∈
-                          qEvent M Creg Cev n (rescaledLatticePoint n z)
-                           ep) →
-                       ∀ (delta : ℝ),
-                        (0 : ℝ) < delta →
-                         delta ≤ (1 : ℝ) →
-                          ∀ (t : ℝ≥0),
-                           (0 : ℝ) < (↑t : ℝ) →
-                            (3 : ℝ) ^ n ≤
-                              auxiliaryScaleBound M.nu
-                               (Disorder.cstar M) M.gamma delta
-                               (↑t : ℝ) m →
-                             auxiliaryScaleBound M.nu (Disorder.cstar
-                              M) M.gamma delta (↑t : ℝ)
-                                m <
-                               (3 : ℝ) ^ (n + (1 : ℤ)) →
-                              lengthTimeScale M.nu (Disorder.cstar
-                               M) M.gamma ((3 : ℝ) ^ n) ≤
-                                (2 : ℝ) * exitTimeScale M n →
-                               (128 : ℝ) * (3 : ℝ) ^ d * delta *
-                                  earlyExitProfileCost
-                                   (Disorder.cstar M) M.gamma ≤
-                                 Cchain * kappa →
-                                jbase ≤ (3 : ℕ) ^ (m - n).toNat →
-                                 ∀
-                                  x ∈
-                                   Metric.closedBall (0 : Vec d)
-                                    ((1 / 2 : ℝ) * (3 : ℝ) ^
-                                     (m - (1 : ℤ))),
-                                  ((streamProcess M omegaFull :
-                                       (a : OnePoint (Vec
-                                        d)) →
-                                        Measure
-                                         (ContinuousPath
-                                          (OnePoint (Vec
-                                           d))))
-                                      (↑x : OnePoint (Vec
-                                       d)) :
-                                     (a : Set (ContinuousPath
-                                      (OnePoint (Vec d)))) →
-                                      ℝ≥0∞)
-                                    {eta : ContinuousPath
-                                     (OnePoint (Vec d)) |
-                                     ContinuousPath.exitTime
-                                       (OnePoint.some ''
-                                        openCubeSet
-                                         (originCube d m))
-                                       eta ≤
-                                      (↑t : ℝ≥0∞)} ≤
-                                   ENNReal.ofReal
-                                    (Real.exp
-                                     (-earlyExitDecayConstant
-                                      d M.gamma delta kappa *
-                                      displacementMinScale
-                                       M.nu (Disorder.cstar
-                                        M)
-                                       M.gamma (↑t : ℝ) m))),
-        let cbar : ℝ := kappa * delta ^ (2 : ℕ) / ((192 : ℝ) * (3 : ℝ) ^ d);
-        ∀ (_ : (0 : ℝ) <
-         cbar),
-         let Kbar : ℝ := max (max (1 : ℝ) √((100 : ℝ) / cbar)) √((3 : ℝ) ^ jbase);
-         ∀ (M :
-          ABKModel d)
-          (_ : Disorder.cstar M = cstar) (_ : M.gamma ≤ min (min gammaT gammaL) (min
-           gammaR cstar))
-          (Kmin : ℝ),
-          M.gamma ≤ gammaL ∧
-           M.gamma ≤ gammaR ∧
-            M.gamma ≤ cstar ∧
-             (0 : ℝ) < M.gamma ∧
-              M.gamma ≤ (1 / 4 : ℝ) ∧
-               M.gamma < (1 : ℝ) ∧
-                (0 : ℕ) < d ∧
-                 Cfloor * √M.gamma * |Real.log M.gamma|.rpow (7 / 2 : ℝ) ≤ ep ∧
-                  (∀ ep ∈ Set.Icc (Cfloor * √M.gamma * |Real.log M.gamma|.rpow
-                   (7 / 2 : ℝ)) (1 / 4 : ℝ),
-                    ep ≤ csmall →
-                     ∀ (m : ℤ),
-                      ∃ (Y : Cutoff.CutoffSample d → ℕ),
-                       Measurable Y ∧
-                        (∀ (N : ℕ),
-                          (1 : ℕ) ≤ N →
-                           ((↑(fullSampleLaw M) : Measure (FullSample d
-                            M.gamma)) :
-                              (a : Set (FullSample d M.gamma)) → ℝ≥0∞)
-                             {omegaFull : FullSample d M.gamma |
-                              N ≤ Y (↑omegaFull :
-                               Cutoff.CutoffSample d)} ≤
-                            ENNReal.ofReal
-                             (Real.exp
-                              (-(ctail * ep ^ (2 : ℕ) * M.gamma⁻¹ *
-                                 |Real.log M.gamma| ^ (-6 : ℤ) *
-                                (3 : ℝ) ^ N)))) ∧
-                         ∀ᵐ (omegaFull :
-                          FullSample d
-                           M.gamma) ∂(↑(fullSampleLaw M) : Measure
-                            (FullSample d M.gamma)),
-                          ∀ n ≤ m - (↑(Y (↑omegaFull :
-                           Cutoff.CutoffSample d)) : ℤ),
-                           ∀ (_i : Fin d) (Good : Percolation.Site d →
-                            Prop)
-                            [DecidablePred Good],
-                            (∀ (z : Percolation.Site d),
-                              Good z ↔
-                               (↑omegaFull : Cutoff.CutoffSample d) ∈
-                                qEvent M Creg Cev n
-                                 (rescaledLatticePoint n z) ep) →
-                             ∀ (delta : ℝ),
-                              (0 : ℝ) < delta →
-                               delta ≤ (1 : ℝ) →
-                                ∀ (t : ℝ≥0),
-                                 (0 : ℝ) < (↑t : ℝ) →
-                                  (3 : ℝ) ^ n ≤
-                                    auxiliaryScaleBound M.nu
-                                     (Disorder.cstar M) M.gamma
-                                     delta (↑t : ℝ) m →
-                                   auxiliaryScaleBound M.nu
-                                    (Disorder.cstar M) M.gamma
-                                      delta (↑t : ℝ) m <
-                                     (3 : ℝ) ^ (n + (1 : ℤ)) →
-                                    lengthTimeScale M.nu
-                                     (Disorder.cstar M) M.gamma
-                                       ((3 : ℝ) ^ n) ≤
-                                      (2 : ℝ) *
-                                       exitTimeScale M n →
-                                     (128 : ℝ) * (3 : ℝ) ^ d
-                                      * delta *
-                                        earlyExitProfileCost (Disorder.cstar M)
-                                         M.gamma ≤
-                                       Cchain * kappa →
-                                      jbase ≤ (3 : ℕ) ^ (m -
-                                       n).toNat →
-                                       ∀
-                                        x ∈
-                                         Metric.closedBall (0 : Vec d)
-                                          ((1 / 2 : ℝ) *
-                                           (3 : ℝ) ^ (m
-                                            - (1 : ℤ))),
-                                        ((streamProcess M
-                                         omegaFull :
-                                             (a :
-                                              OnePoint (Vec d)) →
-                                              Measure
-                                               (ContinuousPath
-                                                (OnePoint (Vec d))))
-                                            (↑x :
-                                             OnePoint
-                                              (Vec
-                                               d)) :
-                                           (a :
-                                             Set
-                                              (ContinuousPath
-                                               (OnePoint (Vec d)))) →
-                                            ℝ≥0∞)
-                                          {eta :
-                                           ContinuousPath (OnePoint (Vec d)) |
-                                           ContinuousPath.exitTime
-                                             (OnePoint.some ''
-                                              openCubeSet (originCube d m))
-                                             eta ≤
-                                            (↑t :
-                                             ℝ≥0∞)} ≤
-                                         ENNReal.ofReal
-                                          (Real.exp
-                                           (-earlyExitDecayConstant d M.gamma
-                                              delta
-                                               kappa *
-                                            displacementMinScale M.nu
-                                             (Disorder.cstar M) M.gamma
-                                             (↑t : ℝ)
-                                              m))) ∧
-                   ep ∈ Set.Icc (Cfloor * √M.gamma * |Real.log M.gamma|.rpow (7
-                    / 2 : ℝ)) (1 / 4 : ℝ) ∧
-                    ep ≤ csmall ∧
-                     (128 : ℝ) * (3 : ℝ) ^ d * delta * earlyExitProfileCost
-                      cstar M.gamma ≤
-                       Cchain * kappa ∧
-                      earlyExitDecayConstant d M.gamma delta kappa =
-                        earlyExitDecayConstant d M.gamma delta kappa ∧
-                       ((1 : ℝ) - M.gamma)⁻¹ ≤ (2 : ℝ) ∧
-                        (0 : ℝ) < earlyExitDecayConstant d M.gamma delta
-                         kappa ∧
-                         earlyExitDecayConstant d M.gamma delta kappa ≤
-                          (1 : ℝ) ∧
-                          cbar ≤ earlyExitDecayConstant d M.gamma delta
-                           kappa ∧
-                           (1 : ℝ) ≤
-                             max
-                              (max
-                               (max (1 : ℝ)
-                                √((100 : ℝ) /
-                                 earlyExitDecayConstant d M.gamma
-                                  delta kappa))
-                               √((3 : ℝ) ^ jbase))
-                              Kmin ∧
-                            Kmin ≤
-                              max
-                               (max
-                                (max (1 : ℝ)
-                                 √((100 : ℝ) /
-                                   earlyExitDecayConstant d
-                                    M.gamma delta kappa))
-                                √((3 : ℝ) ^ jbase))
-                               Kmin ∧
-                             (100 : ℝ) ≤
-                               earlyExitDecayConstant d M.gamma
-                                delta kappa *
-                                max
-                                  (max
-                                   (max (1 : ℝ)
-                                    √((100 : ℝ) /
-                                      earlyExitDecayConstant
-                                       d M.gamma delta
-                                        kappa))
-                                   √((3 : ℝ) ^ jbase))
-                                  Kmin ^
-                                 (2 : ℕ) ∧
-                              (3 : ℝ) ^ jbase ≤
-                                max
-                                  (max
-                                   (max (1 : ℝ)
-                                    √((100 : ℝ) /
-                                      earlyExitDecayConstant
-                                       d M.gamma delta
-                                        kappa))
-                                   √((3 : ℝ) ^ jbase))
-                                  Kmin ^
-                                 (2 : ℕ) ∧
-                               max
-                                 (max
-                                  (max (1 : ℝ)
-                                   √((100 : ℝ) /
-                                     earlyExitDecayConstant d
-                                      M.gamma delta kappa))
-                                  √((3 : ℝ) ^ jbase))
-                                 Kmin ≤
-                                max Kbar Kmin
-
+    (gammaT Cev Cfloor Cchain ctail csmall Creg : ℝ) (_ : (0 : ℝ) < Cchain) (gammaL gammaR : ℝ),
+  let ep : ℝ := min (1 / 4 : ℝ) csmall;
+  let kappa : ℝ := earlyExitKappa Cchain.toNNReal Cchain⁻¹.toNNReal;
+  ∀ (_ : (0 : ℝ) < kappa) (_ : kappa ≤ (1 : ℝ)),
+  let costBar : ℝ := (3 : ℝ) + (3 : ℝ) * (max (1 : ℝ) √cstar * Real.exp (1 / 2 : ℝ));
+  let delta : ℝ := min (1 : ℝ) (Cchain * kappa / ((128 : ℝ) * (3 : ℝ) ^ d * costBar));
+  ∀ (_ : delta ≤ (1 : ℝ)) (_ : (0 : ℝ) < delta)
+    (_ : (128 : ℝ) * (3 : ℝ) ^ d * delta * costBar ≤ Cchain * kappa),
+  let jbase : ℕ := earlyExitBaseScale d;
+  ∀ (_ :
+    ∀ (M : ABKModel d),
+    Disorder.cstar M = cstar →
+     M.gamma ≤ gammaT →
+      Cfloor * √M.gamma * |Real.log M.gamma|.rpow (7 / 2 : ℝ) ≤ ep ∧
+       ∀ ep ∈ Set.Icc (Cfloor * √M.gamma * |Real.log M.gamma|.rpow (7 / 2 : ℝ))
+        (1 / 4 : ℝ),
+        ep ≤ csmall →
+         ∀ (m : ℤ),
+          ∃ (Y : Cutoff.CutoffSample d → ℕ),
+           Measurable Y ∧
+            (∀ (N : ℕ),
+              (1 : ℕ) ≤ N →
+               ((↑(fullSampleLaw M) : Measure (FullSample d M.gamma)) :
+                  (a : Set (FullSample d M.gamma)) → ℝ≥0∞)
+                 {omegaFull : FullSample d M.gamma |
+                  N ≤ Y (↑omegaFull : Cutoff.CutoffSample d)} ≤
+                ENNReal.ofReal
+                 (Real.exp
+                  (-(ctail * ep ^ (2 : ℕ) * M.gamma⁻¹ * |Real.log
+                   M.gamma| ^ (-6 : ℤ) *
+                    (3 : ℝ) ^ N)))) ∧
+             ∀ᵐ (omegaFull :
+              FullSample d M.gamma) ∂(↑(fullSampleLaw M) : Measure
+               (FullSample d M.gamma)),
+              ∀ n ≤ m - (↑(Y (↑omegaFull : Cutoff.CutoffSample d)) : ℤ),
+               ∀ (_i : Fin d) (Good : Percolation.Site d → Prop)
+                [DecidablePred Good],
+                (∀ (z : Percolation.Site d),
+                  Good z ↔
+                   (↑omegaFull : Cutoff.CutoffSample d) ∈
+                    qEvent M Creg Cev n (rescaledLatticePoint n z)
+                     ep) →
+                 ∀ (delta : ℝ),
+                  (0 : ℝ) < delta →
+                   delta ≤ (1 : ℝ) →
+                    ∀ (t : ℝ≥0),
+                     (0 : ℝ) < (↑t : ℝ) →
+                      (3 : ℝ) ^ n ≤
+                        auxiliaryScaleBound M.nu
+                         (Disorder.cstar M) M.gamma delta
+                         (↑t : ℝ) m →
+                       auxiliaryScaleBound M.nu (Disorder.cstar
+                        M) M.gamma delta (↑t : ℝ)
+                          m <
+                         (3 : ℝ) ^ (n + (1 : ℤ)) →
+                        lengthTimeScale M.nu (Disorder.cstar
+                         M) M.gamma ((3 : ℝ) ^ n) ≤
+                          (2 : ℝ) * exitTimeScale M n →
+                         (128 : ℝ) * (3 : ℝ) ^ d * delta *
+                            earlyExitProfileCost
+                             (Disorder.cstar M) M.gamma ≤
+                           Cchain * kappa →
+                          jbase ≤ (3 : ℕ) ^ (m - n).toNat →
+                           ∀
+                            x ∈
+                             Metric.closedBall (0 : Vec d)
+                              ((1 / 2 : ℝ) * (3 : ℝ) ^
+                               (m - (1 : ℤ))),
+                            ((streamProcess M omegaFull :
+                                 (a : OnePoint (Vec
+                                  d)) →
+                                  Measure
+                                   (ContinuousPath
+                                    (OnePoint (Vec
+                                     d))))
+                                (↑x : OnePoint (Vec
+                                 d)) :
+                               (a : Set (ContinuousPath
+                                (OnePoint (Vec d)))) →
+                                ℝ≥0∞)
+                              {eta : ContinuousPath
+                               (OnePoint (Vec d)) |
+                               ContinuousPath.exitTime
+                                 (OnePoint.some ''
+                                  openCubeSet
+                                   (originCube d m))
+                                 eta ≤
+                                (↑t : ℝ≥0∞)} ≤
+                             ENNReal.ofReal
+                              (Real.exp
+                               (-earlyExitDecayConstant
+                                d M.gamma delta kappa *
+                                displacementMinScale
+                                 M.nu (Disorder.cstar
+                                  M)
+                                 M.gamma (↑t : ℝ) m))),
+  let cbar : ℝ := kappa * delta ^ (2 : ℕ) / ((192 : ℝ) * (3 : ℝ) ^ d);
+  ∀ (_ : (0 : ℝ) <
+    cbar),
+  let Kbar : ℝ := max (max (1 : ℝ) √((100 : ℝ) / cbar)) √((3 : ℝ) ^ jbase);
+  earlyExitConfinementModel_rates_tail1 d cstar gammaT Cev Cfloor Cchain ctail csmall Creg gammaL
+  gammaR ep kappa delta jbase cbar Kbar
 private abbrev earlyExitConfinementModel_comparisonBounds1_statement : Prop :=
     ∀ (d : ℕ) (cstar Cfloor Cchain ctail csmall : ℝ) (_ : (0 : ℝ) < Cfloor) (_ : (0 : ℝ) < Cchain)
       (_ : (0 : ℝ) < ctail) (_ : (0 : ℝ) < csmall) (gammaR : ℝ)
@@ -858,7 +878,7 @@ private theorem earlyExitConfinementModel_momentBounds1 :
       measurableSet_le measurable_const (hYmeas i)
     have hEq : (Cutoff.cutoffSampleLaw M).toMeasure {omega | N ≤ Yfam i omega} =
         (fullSampleLaw M).toMeasure {omegaFull | N ≤ Yfam i omegaFull.1} := by
-      rw [← map_fullSampleLaw_val M, Measure.map_apply measurable_subtype_coe hSet]
+      rw [← map_fullSampleLaw_val M, Measure.map_apply measurable_subtypeVal hSet]
       rfl
     rw [hEq]
     exact hYtail i N hN

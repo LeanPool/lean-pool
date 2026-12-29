@@ -74,7 +74,7 @@ private theorem sharpGradientRatio_nonneg (gamma : ℝ) (n ell : ℤ)
 private theorem measurable_sharpValueRatio (gamma : ℝ) (n ell : ℤ) :
     Measurable (sharpValueRatio (d := d) gamma n ell) :=
   ((measurable_localCubeControl ell).comp
-    ((measurable_pi_apply n).comp measurable_subtype_coe)).div_const _
+    ((measurable_pi_apply n).comp measurable_subtypeVal)).div_const _
 
 private theorem measurable_sharpGradientRatio (gamma : ℝ) (n ell : ℤ) :
     Measurable (sharpGradientRatio (d := d) gamma n ell) :=

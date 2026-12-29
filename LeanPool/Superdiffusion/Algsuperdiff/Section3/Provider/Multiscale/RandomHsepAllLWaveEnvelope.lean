@@ -70,7 +70,7 @@ private theorem gammaSigma_two_allLWaveAmplitude_inv_le
     nlinarith [sq_nonneg (r : ℝ)]
   simp only [IndependentSums.gammaSigma, allLWaveAmplitude]
   rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast,
-    Real.rpow_natCast, ← Real.exp_neg, ← Real.exp_neg, ← Real.exp_nat_mul]
+    Real.rpow_natCast, ← Real.exp_neg, ← Real.exp_neg, ← Real.exp_natCast_mul]
   rw [← Real.exp_add]
   apply Real.exp_le_exp.2
   have hneg := neg_le_neg hsq
@@ -292,7 +292,7 @@ theorem measurableSet_randomHsepAllLWaveEnvelope
       fun (Q : TriadicCube d) _ => ?_
     exact measurableSet_le
       ((measurable_cubeSupBound Q Q.scale (L₀ + (r : ℤ))).comp
-        measurable_subtype_coe)
+        measurable_subtypeVal)
       measurable_const
   have hset :
       {omega : CutoffSample d |

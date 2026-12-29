@@ -72,7 +72,7 @@ variable {d : ℕ}
 carrier is a measurable embedding. -/
 theorem measurableEmbedding_cutoffSample_val :
     MeasurableEmbedding (Subtype.val : CutoffSample d → ShellSeq d) :=
-  MeasurableEmbedding.subtype_coe (measurableSet_lowerTailGoodSet d)
+  MeasurableEmbedding.subtypeVal (measurableSet_lowerTailGoodSet d)
 
 /-- Every subset of the shell-sequence carrier -- measurable or not -- pulls
 back along the sample inclusion with exactly its original mass.  This is the

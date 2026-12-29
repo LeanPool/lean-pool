@@ -318,7 +318,7 @@ private theorem ae_comp_val {M : ABKModel d} {P : Cutoff.CutoffSample d → Prop
     (hP : ∀ᵐ omega ∂(Cutoff.cutoffSampleLaw M).toMeasure, P omega) :
     ∀ᵐ omega ∂(fullSampleLaw M).toMeasure, P omega.1 := by
   rw [← map_fullSampleLaw_val M] at hP
-  exact ae_of_ae_map measurable_subtype_coe.aemeasurable hP
+  exact ae_of_ae_map measurable_subtypeVal.aemeasurable hP
 
 /-- Moments of a functional of the truncation carrier are unchanged when it is read on the
 full-sample carrier. -/
@@ -326,7 +326,7 @@ private theorem lintegral_comp_val (M : ABKModel d) {f : Cutoff.CutoffSample d �
     (hf : Measurable f) :
     ∫⁻ omega, f omega.1 ∂(fullSampleLaw M).toMeasure =
       ∫⁻ omega, f omega ∂(Cutoff.cutoffSampleLaw M).toMeasure := by
-  rw [← map_fullSampleLaw_val M, lintegral_map hf measurable_subtype_coe]
+  rw [← map_fullSampleLaw_val M, lintegral_map hf measurable_subtypeVal]
 
 /-! ## 5. The renormalization estimate for the coefficient field -/
 
@@ -402,7 +402,7 @@ theorem generator_renormalization_provider
   have : NeZero d := Algsuperdiff.Section3.Provider.Orlicz.neZero_of_model M
   have hd0 : 0 < d := Nat.pos_of_ne_zero (NeZero.ne d)
   refine ⟨sigmaBarM, hsigpos, hclose, fun omega => EB omega.1, fun omega => hEBnn _,
-    hEBmeas.comp measurable_subtype_coe, ?_, ?_⟩
+    hEBmeas.comp measurable_subtypeVal, ?_, ?_⟩
   · intro p hp1 hp2
     have hmeas : Measurable fun w : Cutoff.CutoffSample d => ENNReal.ofReal (EB w) ^ p :=
       (ENNReal.measurable_ofReal.comp hEBmeas).pow_const p

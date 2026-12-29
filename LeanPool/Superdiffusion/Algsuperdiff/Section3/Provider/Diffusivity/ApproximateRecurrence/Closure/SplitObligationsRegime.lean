@@ -161,7 +161,7 @@ theorem exists_const_eventually_integrable_switchCubeEnergy_closureFamilies
   have hgamma : M.gamma ≤ g := gamma_le_of_closureRegime hgpos le_rfl hreg
   obtain ⟨hstate, hh, -, -, hhcap, -⟩ := hreg
   have hemb : MeasurableEmbedding (Subtype.val : CutoffSample d → ShellSeq d) :=
-    MeasurableEmbedding.subtype_coe (measurableSet_lowerTailGoodSet d)
+    MeasurableEmbedding.subtypeVal (measurableSet_lowerTailGoodSet d)
   have hnh : n + (h : ℤ) - (h : ℤ) = n := by ring
   filter_upwards [eventually_recurrenceParams_largeCube M n h] with K hK
   intro R hR

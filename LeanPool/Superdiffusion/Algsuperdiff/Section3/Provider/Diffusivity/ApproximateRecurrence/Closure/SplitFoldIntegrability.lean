@@ -163,7 +163,7 @@ theorem exists_gamma0_closureCellMoments (d : ℕ) [NeZero d] (hd : 2 ≤ d) :
       (cutoffSampleLaw M).toMeasure := by
     refine integrable_of_sq_integrable (fun omega => by positivity) ?_ ?_
     · exact (((measurable_streamIncrementLpNorm_eight (d := d) (K : ℤ) n
-        (n + (h : ℤ))).comp measurable_subtype_coe).pow_const 2).aestronglyMeasurable
+        (n + (h : ℤ))).comp measurable_subtypeVal).pow_const 2).aestronglyMeasurable
     · have hrw : (fun omega : CutoffSample d =>
           (Provider.Stream.streamIncrementLpNorm 8 (K : ℤ) n (n + (h : ℤ))
             omega.val ^ (2 : ℕ)) ^ (2 : ℕ)) =

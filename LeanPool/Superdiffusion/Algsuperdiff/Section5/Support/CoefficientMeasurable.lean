@@ -185,9 +185,9 @@ def shellRestrict (K : Set (Vec d)) (j : ShellField d) : C(K, Mat d) :=
 theorem continuous_shellRestrict (K : Set (Vec d)) :
     Continuous (shellRestrict (d := d) K) := by
   have hproj : Continuous fun j : ShellField d => j.1.1 :=
-    (continuous_fst.comp continuous_subtype_val)
+    (continuous_fst.comp continuous_subtypeVal)
   have hincl : Continuous fun _ : ShellField d =>
-      (⟨(Subtype.val : K → Vec d), continuous_subtype_val⟩ : C(K, Vec d)) :=
+      (⟨(Subtype.val : K → Vec d), continuous_subtypeVal⟩ : C(K, Vec d)) :=
     continuous_const
   exact hproj.compCM hincl
 
@@ -226,7 +226,7 @@ theorem measurable_shellPartialRestrict (K : Set (Vec d)) [CompactSpace K] (m : 
   have : SecondCountableTopology C(K, Mat d) := inferInstance
   refine Finset.measurable_sum _ fun r _ => ?_
   exact (measurable_shellRestrict K).comp
-    ((measurable_pi_apply (m - (r : ℤ))).comp measurable_subtype_coe)
+    ((measurable_pi_apply (m - (r : ℤ))).comp measurable_subtypeVal)
 
 theorem shellPartialRestrict_apply (K : Set (Vec d)) (m : ℤ) (q : ℕ)
     (omega : Cutoff.CutoffSample d) (x : K) (i j : Fin d) :

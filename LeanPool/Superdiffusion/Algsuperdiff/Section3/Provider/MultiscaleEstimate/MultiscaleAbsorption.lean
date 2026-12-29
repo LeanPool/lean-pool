@@ -446,7 +446,7 @@ theorem twoLaneEnvelope_waveTerm (M : ABKModel d) (m : ℤ) (h : ℕ) {s : ℝ} 
   have henv : TwoLaneEnvelope (cutoffSampleLaw M).toMeasure
       (fun omega : CutoffSample d => waveSizesTotalW2 M m h s omega.1) Awave 0 :=
     TwoLaneEnvelope.of_isBigOWith_gammaOne
-      ((measurable_waveSizesTotalW2 M m h hs).comp measurable_subtype_coe)
+      ((measurable_waveSizesTotalW2 M m h hs).comp measurable_subtypeVal)
       (fun omega => waveSizesTotalW2_nonneg M m h hs.le _)
       (Provider.Stream.isBigOWith_cutoffSampleLaw_of_forall_eq_comp_val
         (fun _ => rfl) hbound) le_rfl

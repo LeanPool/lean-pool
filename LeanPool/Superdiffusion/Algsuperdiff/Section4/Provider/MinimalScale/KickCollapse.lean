@@ -418,7 +418,7 @@ theorem exists_kickCollapse (d : ℕ) :
             ((Disorder.cstar M)⁻¹ * Real.sqrt M.gamma)) ^ 4 :=
       pow_le_pow_left₀ (Real.exp_pos _).le habs 4
     have hL : Real.exp (-(bb / 8)) ^ 4 = Real.exp (-(bb / 2)) := by
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       congr 1
       push_cast
       ring

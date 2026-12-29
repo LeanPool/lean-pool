@@ -237,7 +237,7 @@ theorem exists_integral_streamIncrementLpNorm_eight_pow_four_le (d : ℕ) :
   set mu : Measure (CutoffSample d) := (cutoffSampleLaw M).toMeasure with hmu
   have hGpc_tail := Provider.Stream.isBigOWith_cutoffSampleLaw_comp_val (M := M) hGptail
   have hGpc_meas : Measurable fun omega : CutoffSample d => Gp omega.val :=
-    hGpmeas.comp measurable_subtype_coe
+    hGpmeas.comp measurable_subtypeVal
   have hGpcsq : (∫ omega : CutoffSample d, Gp omega.val ^ (2 : ℕ) ∂mu) ≤
       16 * Real.exp 1 ^ (2 : ℕ) * (C * A0 * decay) ^ (2 : ℕ) :=
     integral_sq_le_of_isBigOWith_gammaSigma_one' (μ := mu)
@@ -268,7 +268,7 @@ theorem exists_integral_streamIncrementLpNorm_eight_pow_four_le (d : ℕ) :
     nlinarith [sq_nonneg (C * A0 - Gp omega.val)]
   have hLmeas : Measurable fun omega : CutoffSample d => L omega.val ^ (4 : ℕ) :=
     (((measurable_streamIncrementLpNorm_eight (d := d) K n m)).comp
-      measurable_subtype_coe).pow_const 4
+      measurable_subtypeVal).pow_const 4
   have hLint : Integrable (fun omega : CutoffSample d => L omega.val ^ (4 : ℕ)) mu := by
     refine hmajint.mono' hLmeas.aestronglyMeasurable ?_
     filter_upwards with omega
@@ -447,7 +447,7 @@ theorem exists_step5GradMomentConst (d : ℕ) [NeZero d] (hd : 2 ≤ d) :
     intro R hR
     exact (continuous_vecNorm (d := d)).measurable.comp
       ((measurable_cubeAverageVec_freshShellDirichletGrad hR sinv n m e wD hsol).comp
-        measurable_subtype_coe)
+        measurable_subtypeVal)
   have hFint : ∀ R ∈ descendantsAtDepth Q j,
       Integrable (fun omega : CutoffSample d =>
         vecNorm (cubeAverageVec R (u omega)) ^ (4 : ℝ)) mu := by

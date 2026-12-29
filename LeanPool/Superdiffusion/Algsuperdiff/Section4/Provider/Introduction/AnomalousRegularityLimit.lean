@@ -406,7 +406,7 @@ theorem measure_preimage_val (M : ABKModel d) (s : Set (Cutoff.CutoffSample d))
     (hs : MeasurableSet s) :
     (fullSampleLaw M).toMeasure (Subtype.val ⁻¹' s) =
       (Cutoff.cutoffSampleLaw M).toMeasure s := by
-  rw [← map_fullSampleLaw_val M, Measure.map_apply measurable_subtype_coe hs]
+  rw [← map_fullSampleLaw_val M, Measure.map_apply measurable_subtypeVal hs]
 
 /-- The tail events of an `ℕ∞`-valued random variable transport to the
 full-sample carrier. -/
@@ -422,7 +422,7 @@ theorem ae_comp_val (M : ABKModel d) {P : Cutoff.CutoffSample d → Prop}
     (h : ∀ᵐ omega ∂(Cutoff.cutoffSampleLaw M).toMeasure, P omega) :
     ∀ᵐ omega ∂(fullSampleLaw M).toMeasure, P omega.1 := by
   rw [← map_fullSampleLaw_val M] at h
-  exact ae_of_ae_map measurable_subtype_coe.aemeasurable h
+  exact ae_of_ae_map measurable_subtypeVal.aemeasurable h
 
 end
 
@@ -536,7 +536,7 @@ theorem anomalous_regularity_provider
   obtain ⟨X, hXmeas, hXtail, hXae⟩ := hmain M hcstarM hgammaM alpha halpha halphaC m
   have : NeZero d := Algsuperdiff.Section3.Provider.Orlicz.neZero_of_model M
   have hd : 0 < d := Nat.pos_of_ne_zero (NeZero.ne d)
-  refine ⟨fun omega => X omega.1, hXmeas.comp measurable_subtype_coe, ?_, ?_⟩
+  refine ⟨fun omega => X omega.1, hXmeas.comp measurable_subtypeVal, ?_, ?_⟩
   · intro N
     rw [measure_tail_comp_val M hXmeas N]
     exact hXtail N

@@ -171,7 +171,7 @@ theorem measurable_probeSharpAfterBandTerm (M : ABKModel d) (m ell : ℤ)
   have hnorm : Measurable (streamIncrementLpNorm (d := d) 4 m (ell + (k₀ : ℤ)) L) :=
     (Multiscale.measurable_streamIncrementLpMass (d := d) (p := 4) (by norm_num)
       m (ell + (k₀ : ℤ)) L).pow_const _
-  exact measurable_const.mul (measurable_const.mul (hnorm.comp measurable_subtype_coe))
+  exact measurable_const.mul (measurable_const.mul (hnorm.comp measurable_subtypeVal))
 
 
 theorem isBigOWith_gammaSigma_one_probeDeepBandGaugedTail_origin_sq

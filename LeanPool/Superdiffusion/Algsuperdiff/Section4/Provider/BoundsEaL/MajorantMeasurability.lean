@@ -94,7 +94,7 @@ theorem measurable_tailLayerTerm (m k : ℤ) (v : Fin d → ℤ) (i : ℤ) :
     rw [hfun]
     exact ((Support.measurable_shellW1InfGradNorm k).comp
       (ShellField.measurable_translate (Support.triadicLatticePoint k v))).comp
-      ((measurable_pi_apply i).comp measurable_subtype_coe)
+      ((measurable_pi_apply i).comp measurable_subtypeVal)
   · have hfun : (fun omega : Cutoff.CutoffSample d => tailLayerTerm m k v omega i) =
         fun _ : Cutoff.CutoffSample d => (0 : ℝ) := by
       funext omega
@@ -114,7 +114,7 @@ theorem measurable_headLayerSum (m k : ℤ) (v : Fin d → ℤ) :
   refine Finset.measurable_sum _ fun i _ => ?_
   exact ((Support.measurable_shellW1InfGradNorm k).comp
     (ShellField.measurable_translate (Support.triadicLatticePoint k v))).comp
-    ((measurable_pi_apply i).comp measurable_subtype_coe)
+    ((measurable_pi_apply i).comp measurable_subtypeVal)
 
 /-- The `L`-free gradient slot is measurable whenever the tail gauge is. -/
 theorem measurable_lFreeGradSlot (m : ℤ) (T : ℤ → (Fin d → ℤ) → Cutoff.CutoffSample d → ℝ)

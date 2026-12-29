@@ -144,7 +144,7 @@ theorem isBigOWith_gammaSigma_shellW1InfGradNorm_translate (M : ABKModel d) {k i
   have hmeas : Measurable fun omega : Cutoff.CutoffSample d =>
       Support.shellW1InfGradNorm k (omega.1 i) :=
     (Support.measurable_shellW1InfGradNorm k).comp
-      ((measurable_pi_apply i).comp measurable_subtype_coe)
+      ((measurable_pi_apply i).comp measurable_subtypeVal)
   exact isBigOWith_comp_translateCutoffSample M z hmeas hbase
 
 /-! ## 3. The geometric amplitude family -/
@@ -205,7 +205,7 @@ theorem ae_summable_tailLayerTerm (M : ABKModel d) (m k : ℤ) (v : Fin d → �
     (by norm_num) (fun _ _ => Support.shellW1InfGradNorm_nonneg _ _)
     (fun n => (((Support.measurable_shellW1InfGradNorm k).comp
       (ShellField.measurable_translate (Support.triadicLatticePoint k v))).comp
-      ((measurable_pi_apply (i0 + (n : ℤ))).comp measurable_subtype_coe)).aemeasurable)
+      ((measurable_pi_apply (i0 + (n : ℤ))).comp measurable_subtypeVal)).aemeasurable)
     (fun n => mul_pos hApos (pow_pos hrpos n))
     ((summable_geometric_of_lt_one hr0 (rpow_gamma_sub_one_lt_one M)).mul_left _)
     (fun n => by

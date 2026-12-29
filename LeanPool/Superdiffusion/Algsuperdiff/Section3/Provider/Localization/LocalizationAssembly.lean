@@ -560,7 +560,7 @@ private theorem ae_summable_wave_scale_series (M : ABKModel d) (m : ℤ) (hgap :
   · exact fun j omega => mul_nonneg (hw0 j)
       (legScaleAverage_nonneg _ _ _ (fun _ _ => by positivity))
   · exact fun j => (((MultiscaleEstimate.measurable_waveScaleAverageW2 M m hgap j
-      hs).comp measurable_subtype_coe).const_mul _).aemeasurable
+      hs).comp measurable_subtypeVal).const_mul _).aemeasurable
   · intro j
     have h1 : (0 : ℝ) < Real.rpow (3 : ℝ) (-s * (j : ℝ)) :=
       Real.rpow_pos_of_pos (by norm_num) _

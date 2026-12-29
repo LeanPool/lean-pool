@@ -178,7 +178,7 @@ theorem isBigOWith_cutoffSampleLaw_of_isBigOWith (M : ABKModel d) {Psi : ℝ →
       (fun z : Cutoff.CutoffSample d => T z.val) A := by
   intro t ht
   have hmeas : Measurable (Subtype.val : Cutoff.CutoffSample d → Cutoff.ShellSeq d) :=
-    measurable_subtype_coe
+    measurable_subtypeVal
   have hpre : IndependentSums.upperTailEvent
         (fun z : Cutoff.CutoffSample d => T z.val) (A * t) =
       (Subtype.val : Cutoff.CutoffSample d → Cutoff.ShellSeq d) ⁻¹'

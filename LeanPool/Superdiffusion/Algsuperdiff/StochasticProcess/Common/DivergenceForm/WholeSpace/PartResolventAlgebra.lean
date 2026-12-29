@@ -64,11 +64,11 @@ theorem measurable_partC0Resolvent {V : Set (Vec d)} (hV : IsOpenBoundedConvexDo
     Measurable (A.partC0Resolvent hV mu f hf hfD) := by
   set h : Vec d → ℝ := continuousCoeffBoundedResolvent A.a hV A.hnu A.hnu
     (partEllipticity A hV) A.hsymm (A.hskewContinuous.mono (Set.subset_univ V)) A.hd mu
-    (hf.comp measurable_subtype_coe) (fun z ↦ hfD z) with hhdef
+    (hf.comp measurable_subtypeVal) (fun z ↦ hfD z) with hhdef
   have hcont : ContinuousOn h V :=
     continuousOn_continuousCoeffBoundedResolvent A.a hV A.hnu A.hnu (partEllipticity A hV)
       A.hsymm (A.hskewContinuous.mono (Set.subset_univ V)) A.hd mu
-      (hf.comp measurable_subtype_coe) (fun z ↦ hfD z)
+      (hf.comp measurable_subtypeVal) (fun z ↦ hfD z)
   have hmeas : Measurable fun y : V ↦ h y := hcont.domRestrict.measurable
   have heq : A.partC0Resolvent hV mu f hf hfD = domainExtension fun y : V ↦ h y := by
     funext x
@@ -94,27 +94,27 @@ theorem partC0Resolvent_eq_of_eqOn {V : Set (Vec d)} (hV : IsOpenBoundedConvexDo
   by_cases hx : x ∈ V
   · rw [A.partC0Resolvent_of_mem hV mu f hf hfD hx,
       A.partC0Resolvent_of_mem hV mu g hg hgE hx]
-    have hdatum : boundedMeasurableToScalarL2 hV (hf.comp measurable_subtype_coe)
+    have hdatum : boundedMeasurableToScalarL2 hV (hf.comp measurable_subtypeVal)
           (fun y ↦ hfD y) =
-        boundedMeasurableToScalarL2 hV (hg.comp measurable_subtype_coe) (fun y ↦ hgE y) := by
+        boundedMeasurableToScalarL2 hV (hg.comp measurable_subtypeVal) (fun y ↦ hgE y) := by
       refine (Lp.ext_iff).2 ?_
       filter_upwards [boundedMeasurableToScalarL2_coeFn hV
-          (hf.comp measurable_subtype_coe) (fun y ↦ hfD y),
+          (hf.comp measurable_subtypeVal) (fun y ↦ hfD y),
         boundedMeasurableToScalarL2_coeFn hV
-          (hg.comp measurable_subtype_coe) (fun y ↦ hgE y),
+          (hg.comp measurable_subtypeVal) (fun y ↦ hgE y),
         ae_restrict_mem hV.isOpen.measurableSet] with y hyF hyG hyV
       rw [hyF, hyG, domainExtension_of_mem hyV, domainExtension_of_mem hyV]
       exact hfg hyV
     refine continuousCoeffBoundedResolvent_eq_of_continuousOn_of_ae_eq A.a hV A.hnu A.hnu
       (partEllipticity A hV) A.hsymm (A.hskewContinuous.mono (Set.subset_univ V)) A.hd mu
-      (hg.comp measurable_subtype_coe) (fun y ↦ hgE y)
+      (hg.comp measurable_subtypeVal) (fun y ↦ hgE y)
       (continuousOn_continuousCoeffBoundedResolvent A.a hV A.hnu A.hnu
         (partEllipticity A hV) A.hsymm (A.hskewContinuous.mono (Set.subset_univ V)) A.hd mu
-        (hf.comp measurable_subtype_coe) (fun y ↦ hfD y)) ?_ hx
+        (hf.comp measurable_subtypeVal) (fun y ↦ hfD y)) ?_ hx
     rw [← hdatum]
     exact continuousCoeffBoundedResolvent_ae A.a hV A.hnu A.hnu (partEllipticity A hV)
       A.hsymm (A.hskewContinuous.mono (Set.subset_univ V)) A.hd mu
-      (hf.comp measurable_subtype_coe) (fun y ↦ hfD y)
+      (hf.comp measurable_subtypeVal) (fun y ↦ hfD y)
   · rw [A.partC0Resolvent_of_notMem hV mu f hf hfD hx,
       A.partC0Resolvent_of_notMem hV mu g hg hgE hx]
 
@@ -131,7 +131,7 @@ theorem abs_partC0Resolvent_le {V : Set (Vec d)} (hV : IsOpenBoundedConvexDomain
     simpa only [abs_of_nonneg hD] using
       abs_continuousCoeffBoundedResolvent_le A.a hV A.hnu A.hnu (partEllipticity A hV)
         A.hsymm (A.hskewContinuous.mono (Set.subset_univ V)) A.hd mu
-        (hf.comp measurable_subtype_coe) (fun y ↦ hfD y) x hx
+        (hf.comp measurable_subtypeVal) (fun y ↦ hfD y) x hx
   · rw [A.partC0Resolvent_of_notMem hV mu f hf hfD hx, abs_zero]
     exact div_nonneg hD mu.property.le
 
@@ -150,7 +150,7 @@ theorem partC0Resolvent_add {V : Set (Vec d)} (hV : IsOpenBoundedConvexDomain V)
       A.partC0Resolvent_of_mem hV mu g hg hgE hx]
     exact (continuousCoeffBoundedResolvent_add A.a hV A.hnu A.hnu (partEllipticity A hV)
       A.hsymm (A.hskewContinuous.mono (Set.subset_univ V)) A.hd mu
-      (hf.comp measurable_subtype_coe) (hg.comp measurable_subtype_coe)
+      (hf.comp measurable_subtypeVal) (hg.comp measurable_subtypeVal)
       (fun y ↦ hfD y) (fun y ↦ hgE y) (fun y ↦ hfg y) hx).symm
   · rw [A.partC0Resolvent_of_notMem hV mu (fun y ↦ f y + g y) (hf.add hg) hfg hx,
       A.partC0Resolvent_of_notMem hV mu f hf hfD hx,
@@ -167,7 +167,7 @@ theorem partC0Resolvent_smul {V : Set (Vec d)} (hV : IsOpenBoundedConvexDomain V
       A.partC0Resolvent_of_mem hV mu f hf hfD hx]
     exact (continuousCoeffBoundedResolvent_smul A.a hV A.hnu A.hnu (partEllipticity A hV)
       A.hsymm (A.hskewContinuous.mono (Set.subset_univ V)) A.hd mu c
-      (hf.comp measurable_subtype_coe) (fun y ↦ hfD y) (fun y ↦ hcf y) hx).symm
+      (hf.comp measurable_subtypeVal) (fun y ↦ hfD y) (fun y ↦ hcf y) hx).symm
   · rw [A.partC0Resolvent_of_notMem hV mu (fun y ↦ c * f y) (hf.const_smul c) hcf hx,
       A.partC0Resolvent_of_notMem hV mu f hf hfD hx, mul_zero]
 
@@ -203,12 +203,12 @@ theorem partC0Resolvent_mono {V : Set (Vec d)} (hV : IsOpenBoundedConvexDomain V
     A.partC0Resolvent hV mu f hf hfD x ≤ A.partC0Resolvent hV mu g hg hgE x := by
   by_cases hx : x ∈ V
   · have hFG : ∀ᵐ y ∂volumeMeasureOn V,
-        boundedMeasurableToScalarL2 hV (hf.comp measurable_subtype_coe) (fun z ↦ hfD z) y ≤
-          boundedMeasurableToScalarL2 hV (hg.comp measurable_subtype_coe) (fun z ↦ hgE z) y := by
+        boundedMeasurableToScalarL2 hV (hf.comp measurable_subtypeVal) (fun z ↦ hfD z) y ≤
+          boundedMeasurableToScalarL2 hV (hg.comp measurable_subtypeVal) (fun z ↦ hgE z) y := by
       filter_upwards [boundedMeasurableToScalarL2_coeFn hV
-          (hf.comp measurable_subtype_coe) (fun y ↦ hfD y),
+          (hf.comp measurable_subtypeVal) (fun y ↦ hfD y),
         boundedMeasurableToScalarL2_coeFn hV
-          (hg.comp measurable_subtype_coe) (fun y ↦ hgE y),
+          (hg.comp measurable_subtypeVal) (fun y ↦ hgE y),
         ae_restrict_mem hV.isOpen.measurableSet] with y hF hG hy
       rw [hF, hG, domainExtension_of_mem hy, domainExtension_of_mem hy]
       exact hfg y
@@ -217,8 +217,8 @@ theorem partC0Resolvent_mono {V : Set (Vec d)} (hV : IsOpenBoundedConvexDomain V
       (A.continuousOn_partC0Resolvent hV mu g hg hgE) ?_ x hx
     filter_upwards [A.partC0Resolvent_ae hV mu f hf hfD, A.partC0Resolvent_ae hV mu g hg hgE,
       alphaShiftedResolvent_mono_ae A.a hV mu.property A.hnu (partEllipticity A hV)
-        (boundedMeasurableToScalarL2 hV (hf.comp measurable_subtype_coe) (fun z ↦ hfD z))
-        (boundedMeasurableToScalarL2 hV (hg.comp measurable_subtype_coe) (fun z ↦ hgE z))
+        (boundedMeasurableToScalarL2 hV (hf.comp measurable_subtypeVal) (fun z ↦ hfD z))
+        (boundedMeasurableToScalarL2 hV (hg.comp measurable_subtypeVal) (fun z ↦ hgE z))
         hFG] with y h1 h2 h3
     rw [h1, h2]
     exact h3
@@ -267,7 +267,7 @@ theorem partC0Resolvent_resolvent_identity {V : Set (Vec d)}
   have hg : Measurable g := A.measurable_partC0Resolvent hV mu f hf hfD
   have hgD : ∀ y, |g y| ≤ D / (mu : ℝ) := A.abs_partC0Resolvent_le hV mu hf hD hfD
   set F : ScalarL2 V :=
-    boundedMeasurableToScalarL2 hV (hf.comp measurable_subtype_coe) (fun y ↦ hfD y) with hFdef
+    boundedMeasurableToScalarL2 hV (hf.comp measurable_subtypeVal) (fun y ↦ hfD y) with hFdef
   by_cases hx : x ∈ V
   · have hfae : A.partC0Resolvent hV mu f hf hfD =ᵐ[volumeMeasureOn V]
         ⇑(alphaShiftedResolvent A.a mu.property A.hnu (partEllipticity A hV) F) :=
@@ -275,25 +275,25 @@ theorem partC0Resolvent_resolvent_identity {V : Set (Vec d)}
     have hnufae : A.partC0Resolvent hV nu f hf hfD =ᵐ[volumeMeasureOn V]
         ⇑(alphaShiftedResolvent A.a nu.property A.hnu (partEllipticity A hV) F) :=
       A.partC0Resolvent_ae hV nu f hf hfD
-    have hclass : boundedMeasurableToScalarL2 hV (hg.comp measurable_subtype_coe)
+    have hclass : boundedMeasurableToScalarL2 hV (hg.comp measurable_subtypeVal)
           (fun y ↦ hgD y) =
         alphaShiftedResolvent A.a mu.property A.hnu (partEllipticity A hV) F := by
       refine (Lp.ext_iff).2 ?_
       filter_upwards [boundedMeasurableToScalarL2_coeFn hV
-          (hg.comp measurable_subtype_coe) (fun y ↦ hgD y), hfae,
+          (hg.comp measurable_subtypeVal) (fun y ↦ hgD y), hfae,
         ae_restrict_mem hV.isOpen.measurableSet] with y hdatum hrep hy
       rw [hdatum, domainExtension_of_mem hy]
       exact hrep
     have hgae : A.partC0Resolvent hV nu g hg hgD =ᵐ[volumeMeasureOn V]
         ⇑(alphaShiftedResolvent A.a nu.property A.hnu (partEllipticity A hV)
-          (boundedMeasurableToScalarL2 hV (hg.comp measurable_subtype_coe)
+          (boundedMeasurableToScalarL2 hV (hg.comp measurable_subtypeVal)
             (fun y ↦ hgD y))) :=
       A.partC0Resolvent_ae hV nu g hg hgD
     rw [hclass] at hgae
     have hL2 := A.partAlphaShiftedResolvent_identity mu nu (partEllipticity A hV) F
     have heq := continuousCoeffBoundedResolvent_eq_of_continuousOn_of_ae_eq A.a hV A.hnu
       A.hnu (partEllipticity A hV) A.hsymm (A.hskewContinuous.mono (Set.subset_univ V)) A.hd
-      mu (hf.comp measurable_subtype_coe) (fun y ↦ hfD y)
+      mu (hf.comp measurable_subtypeVal) (fun y ↦ hfD y)
       (v := fun y ↦ A.partC0Resolvent hV nu f hf hfD y +
         ((nu : ℝ) - (mu : ℝ)) * A.partC0Resolvent hV nu g hg hgD y)
       ((A.continuousOn_partC0Resolvent hV nu f hf hfD).add

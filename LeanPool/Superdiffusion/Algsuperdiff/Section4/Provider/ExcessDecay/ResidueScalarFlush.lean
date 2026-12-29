@@ -354,243 +354,251 @@ private abbrev residueScalarFlush_comparisonBounds3_statement : Prop :=
                               c1 * XX + c2 * ((3 : ℝ) ^ n * HH) + c3 * NU ≤ (c1 + c2 + c3) * (XX +
                                 (3 : ℝ) ^ n * HH + NU)
 
-private abbrev residueScalarFlush_comparisonBounds6_statement : Prop :=
-    ∀ (d : ℕ) (CA : ℝ)
-      (_ :
-        ∀ {n m : ℤ} {z : Vec d} {i : Fin d} {σ : ℝ},
-          n + (2 : ℤ) ≤ m →
-            σ = (1 : ℝ) ∨ σ = (-1 : ℝ) →
-              wellPlacedHalfGap m (n + (2 : ℤ)) < σ * z i →
-                ∀ (v : H1Function (truncatedWindow (flushSubCentre z m n i σ) m n)),
-                  IsWeaklyHarmonicOn (truncatedWindow (flushSubCentre z m n i σ) m n) v →
-                    ∀ (w0 : H10Function (openCubeSet (originCube d m)))
-                      (rho_u rho_h : H10Function (truncatedWindow (flushSubCentre z m n i σ) m n)),
-                      (∀ (y : Vec d), v.toFun y = w0.toFun y + rho_u.toFun y - rho_h.toFun y) →
-                        |volumeAverage ((fun (y : Vec d) =>
-                          flushSubCentre z m n i σ + y) '' openCubeSet (originCube d n))
-                              v.toFun| ≤
-                          CA *
-                            normalizedL2On
-                              ((fun (y : Vec d) => flushSubCentre z m n i σ + y) '' openCubeSet
-                                (originCube d n))
-                              fun (y : Vec d) =>
-                              v.toFun y -
-                                volumeAverage
-                                  ((fun (y : Vec d) => flushSubCentre z m n i σ + y) ''
-                                    openCubeSet (originCube d n))
-                                  v.toFun)
-      (_ : (0 : ℝ) ≤ comparatorPoincareConst d) (_ : (0 : ℝ) ≤ unitMeanZeroPoincareConst d) {n m :
-        ℤ} {z : Vec d}
-      {i : Fin d} {σ : ℝ} (_ : n + (2 : ℤ) ≤ m) (_ : z ∈ openCubeSet (originCube d m)) (_ : σ = (1
-        : ℝ) ∨ σ = (-1 : ℝ))
-      (_ : wellPlacedHalfGap m (n + (2 : ℤ)) < σ * z i) (u h : H1Function (openCubeSet (originCube
+/-- Continuation of the statement `residueScalarFlush_comparisonBounds6_statement`. -/
+private abbrev residueScalarFlush_comparisonBounds6_tail
+    (d : ℕ) (CA : ℝ) (n : ℤ) (m : ℤ) (z : Vec d) (i : Fin d) (σ : ℝ)
+    (u : H1Function (openCubeSet (originCube
         d m)))
-      (_ : HasZeroTraceDifferenceOn (openCubeSet (originCube d m)) u h),
-      let c' : Vec d := flushSubCentre z m n i σ;
-        let cz : Vec d := wellPlacedCentre z m (n + (2 : ℤ));
-        ∀
-          (_ :
-            (fun (y : Vec d) => c' + y) '' openCubeSet (originCube d n) ⊆
-              (fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 : ℤ))) ∩
-                openCubeSet (originCube d m))
-          (_ :
-            (fun (y : Vec d) => cz + y) '' openCubeSet (originCube d (n + (2 : ℤ))) ⊆
-              (fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 : ℤ))) ∩
-                openCubeSet (originCube d m))
-          (_ :
-            (fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 : ℤ))) ∩ openCubeSet
-              (originCube d m) ⊆
-              openCubeSet (originCube d m))
-          (_ :
-            (0 : ℝ) <
-              ((volume : (a : Set (Vec d)) → ℝ≥0∞)
-                  ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 : ℤ))) ∩
-                    openCubeSet (originCube d m))).toReal)
-          (_ :
-            (volume : (a : Set (Vec d)) → ℝ≥0∞)
-                ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 : ℤ))) ∩
-                  openCubeSet (originCube d m)) ≠
-              ∞)
-          (_ : MeasurableSet ((fun (y : Vec d) => c' + y) '' openCubeSet (originCube d n)))
-          (_ :
-            (0 : ℝ) <
-              ((volume : (a : Set (Vec d)) → ℝ≥0∞) ((fun (y : Vec d) => c' + y) '' openCubeSet
-                (originCube d n))).toReal)
-          (_ : (volume : (a : Set (Vec d)) → ℝ≥0∞) ((fun (y : Vec d) => c' + y) '' openCubeSet
-            (originCube d n)) ≠ ∞)
-          (_ :
-            IsFiniteMeasure
-              (volume.restrict
-                ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 : ℤ))) ∩
-                  openCubeSet (originCube d m))))
-          (_ : MeasurableSet ((fun (y : Vec d) => cz + y) '' openCubeSet (originCube d (n + (2 :
-            ℤ)))))
-          (_ :
-            (0 : ℝ) <
-              ((volume : (a : Set (Vec d)) → ℝ≥0∞)
-                  ((fun (y : Vec d) => cz + y) '' openCubeSet (originCube d (n + (2 : ℤ))))).toReal)
-          (_ :
-            (volume : (a : Set (Vec d)) → ℝ≥0∞) ((fun (y : Vec d) => cz + y) '' openCubeSet
-              (originCube d (n + (2 : ℤ)))) ≠
-              ∞)
-          (_ : (fun (y : Vec d) => c' + y) '' openCubeSet (originCube d n) ⊆ openCubeSet
-            (originCube d m))
-          (wu : H1Function (translateSet c' (openCubeSet (originCube d n))))
-          (rhou : H10Function (translateSet c' (openCubeSet (originCube d n))))
-          (_ : IsWeaklyHarmonicOn (translateSet c' (openCubeSet (originCube d n))) wu)
-          (_ : ∀ (y : Vec d), wu.toFun y = u.toFun y + rhou.toFun y)
-          (wh : H1Function (translateSet c' (openCubeSet (originCube d n))))
-          (rhoh : H10Function (translateSet c' (openCubeSet (originCube d n))))
-          (_ : IsWeaklyHarmonicOn (translateSet c' (openCubeSet (originCube d n))) wh)
-          (_ : ∀ (y : Vec d), wh.toFun y = h.toFun y + rhoh.toFun y)
-          (_ :
-            (normalizedL2On (translateSet c' (openCubeSet (originCube d n))) fun (y : Vec d) =>
-              h.toFun y - wh.toFun y) ≤
-              comparatorPoincareConst d * (3 : ℝ) ^ n *
-                ∑ i : Fin d, normalizedL2On (translateSet c' (openCubeSet (originCube d n))) fun
-                  (y : Vec d) => h.grad y i)
-          (_ :
-            (fun (y : Vec d) => c' + y) '' openCubeSet (originCube d n) = translateSet c'
-              (openCubeSet (originCube d n)))
-          (_ :
-            ∀ (f : Vec d → ℝ),
-              normalizedL2On ((fun (y : Vec d) => c' + y) '' openCubeSet (originCube d n)) f =
-                normalizedL2On (translateSet c' (openCubeSet (originCube d n))) f)
-          (_ : IsFiniteMeasure (volume.restrict ((fun (y : Vec d) => c' + y) '' openCubeSet
-            (originCube d n))))
-          (_ :
-            MemLp u.toFun (2 : ℝ≥0∞)
-              (volume.restrict ((fun (y : Vec d) => flushSubCentre z m n i σ + y) '' openCubeSet
-                (originCube d n))))
-          (_ :
-            MemLp h.toFun (2 : ℝ≥0∞)
-              (volume.restrict ((fun (y : Vec d) => flushSubCentre z m n i σ + y) '' openCubeSet
-                (originCube d n))))
-          (_ :
-            MemLp u.toFun (2 : ℝ≥0∞)
-              (volume.restrict
-                ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 : ℤ))) ∩
-                  openCubeSet (originCube d m))))
-          (_ :
-            MemLp (fun (y : Vec d) => wu.toFun y) (2 : ℝ≥0∞)
-              (volume.restrict ((fun (y : Vec d) => c' + y) '' openCubeSet (originCube d n))))
-          (_ :
-            MemLp (fun (y : Vec d) => wh.toFun y) (2 : ℝ≥0∞)
-              (volume.restrict ((fun (y : Vec d) => c' + y) '' openCubeSet (originCube d n))))
-          (_ :
-            MemLp (fun (y : Vec d) => u.toFun y - wu.toFun y) (2 : ℝ≥0∞)
-              (volume.restrict ((fun (y : Vec d) => c' + y) '' openCubeSet (originCube d n))))
-          (_ :
-            MemLp (fun (y : Vec d) => h.toFun y - wh.toFun y) (2 : ℝ≥0∞)
-              (volume.restrict ((fun (y : Vec d) => c' + y) '' openCubeSet (originCube d n)))),
-          let XX : ℝ :=
-            normalizedL2On
-              ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 : ℤ))) ∩
-                openCubeSet (originCube d m))
-              fun (y : Vec d) =>
-              u.toFun y -
-                volumeAverage
-                  ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 : ℤ))) ∩
-                    openCubeSet (originCube d m))
-                  u.toFun;
-            let HH : ℝ :=
-              ∑ i' : Fin d,
-                (eLpNorm (fun (y : Vec d) => h.grad y i') (2 : ℝ≥0∞)
-                    (normalizedVolumeMeasureOn
-                      ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 : ℤ))) ∩
-                        openCubeSet (originCube d m)))).toReal;
-            ∀
-              (_ : (0 : ℝ) ≤ (3 : ℝ) ^ n),
-              |volumeAverage ((fun (y : Vec d) =>
-                cz + y) '' openCubeSet (originCube d (n + (2 : ℤ)))) u.toFun -
-                      volumeAverage ((fun (y : Vec d) => c' + y) '' openCubeSet (originCube d n))
-                        u.toFun| ≤
-                  (√((3 : ℝ) ^ d) + √((27 : ℝ) ^ d)) * XX ∧
-                |volumeAverage ((fun (y : Vec d) =>
-                  cz + y) '' openCubeSet (originCube d (n + (2 : ℤ)))) h.toFun -
-                        volumeAverage ((fun (y : Vec d) => c' + y) '' openCubeSet (originCube d
-                          n)) h.toFun| ≤
-                    datumStepConst d * (3 : ℝ) ^ n * HH ∧
-                  (normalizedL2On ((fun (y : Vec d) => c' + y) '' openCubeSet (originCube d n))
-                    fun (y : Vec d) =>
-                        h.toFun y - wh.toFun y) ≤
-                      comparatorPoincareConst d * √((27 : ℝ) ^ d) * (3 : ℝ) ^ n * HH ∧
-                    (|volumeAverage ((fun (y : Vec d) => c' + y) '' openCubeSet (originCube d n))
-                      fun (y : Vec d) =>
-                            wu.toFun y - wh.toFun y| ≤
-                        CA *
-                          normalizedL2On ((fun (y : Vec d) => c' + y) '' openCubeSet (originCube d
-                            n)) fun (y : Vec d) =>
-                            wu.toFun y - wh.toFun y -
-                              volumeAverage ((fun (y : Vec d) => c' + y) '' openCubeSet
-                                (originCube d n))
-                                fun (y' : Vec d) => wu.toFun y' - wh.toFun y') ∧
-                      (normalizedL2On ((fun (y : Vec d) => c' + y) '' openCubeSet (originCube d
-                        n)) fun (y : Vec d) =>
-                            u.toFun y -
-                              volumeAverage ((fun (y : Vec d) => c' + y) '' openCubeSet
-                                (originCube d n)) u.toFun) ≤
-                          (2 : ℝ) * √((27 : ℝ) ^ d) * XX ∧
-                        (normalizedL2On ((fun (y : Vec d) => c' + y) '' openCubeSet (originCube d
-                          n)) fun (y : Vec d) =>
-                              h.toFun y -
-                                volumeAverage ((fun (y : Vec d) => c' + y) '' openCubeSet
-                                  (originCube d n)) h.toFun) ≤
-                            unitMeanZeroPoincareConst d * √((27 : ℝ) ^ d) * (3 : ℝ) ^ n * HH ∧
-                          ((normalizedL2On
-                                ((fun (y : Vec d) => flushSubCentre z m n i σ + y) '' openCubeSet
-                                  (originCube d n))
-                                fun (x : Vec d) =>
-                                wu.toFun x - wh.toFun x -
-                                  volumeAverage
-                                    ((fun (y : Vec d) => flushSubCentre z m n i σ + y) ''
-                                      openCubeSet (originCube d n))
-                                    fun (y : Vec d) => wu.toFun y - wh.toFun y) ≤
-                              ((((2 : ℝ) *
-                                      normalizedL2On
-                                        ((fun (y : Vec d) => flushSubCentre z m n i σ + y) ''
-                                          openCubeSet (originCube d n))
-                                        fun (x : Vec d) => u.toFun x - wu.toFun x) +
-                                    (2 : ℝ) *
-                                      normalizedL2On
-                                        ((fun (y : Vec d) => flushSubCentre z m n i σ + y) ''
-                                          openCubeSet (originCube d n))
-                                        fun (x : Vec d) => h.toFun x - wh.toFun x) +
-                                  normalizedL2On
-                                    ((fun (y : Vec d) => flushSubCentre z m n i σ + y) ''
-                                      openCubeSet (originCube d n))
-                                    fun (x : Vec d) =>
-                                    u.toFun x -
-                                      volumeAverage
-                                        ((fun (y : Vec d) => flushSubCentre z m n i σ + y) ''
-                                          openCubeSet (originCube d n))
-                                        u.toFun) +
-                                normalizedL2On
-                                  ((fun (y : Vec d) => flushSubCentre z m n i σ + y) ''
-                                    openCubeSet (originCube d n))
-                                  fun (x : Vec d) =>
-                                  h.toFun x -
-                                    volumeAverage
-                                      ((fun (y : Vec d) => flushSubCentre z m n i σ + y) ''
-                                        openCubeSet (originCube d n))
-                                      h.toFun) ∧
-                            |volumeAverage
-                                  ((fun (y : Vec d) => flushSubCentre z m n i σ + y) ''
-                                    openCubeSet (originCube d n))
-                                  fun (x : Vec d) => u.toFun x - h.toFun x| ≤
-                              ((normalizedL2On
-                                    ((fun (y : Vec d) => flushSubCentre z m n i σ + y) ''
-                                      openCubeSet (originCube d n))
-                                    fun (x : Vec d) => u.toFun x - wu.toFun x) +
-                                  normalizedL2On
-                                    ((fun (y : Vec d) => flushSubCentre z m n i σ + y) ''
-                                      openCubeSet (originCube d n))
-                                    fun (x : Vec d) => wh.toFun x - h.toFun x) +
-                                |volumeAverage
-                                    ((fun (y : Vec d) => flushSubCentre z m n i σ + y) ''
-                                      openCubeSet (originCube d n))
-                                    fun (x : Vec d) => wu.toFun x - wh.toFun x|
+    (h : H1Function (openCubeSet (originCube
+        d m)))
+    (c' : Vec d) (cz : Vec d) (wu : H1Function (translateSet c' (openCubeSet (originCube d n))))
+    (wh : H1Function (translateSet c' (openCubeSet (originCube d n)))) (XX : ℝ) : Prop :=
+  let HH : ℝ :=
+    ∑ i' : Fin d,
+      (eLpNorm (fun (y : Vec d) => h.grad y i') (2 : ℝ≥0∞)
+          (normalizedVolumeMeasureOn
+            ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 : ℤ))) ∩
+              openCubeSet (originCube d m)))).toReal;
+  ∀ (_ : (0 : ℝ) ≤ (3 : ℝ) ^ n),
+  |volumeAverage ((fun (y : Vec d) =>
+    cz + y) '' openCubeSet (originCube d (n + (2 : ℤ)))) u.toFun -
+          volumeAverage ((fun (y : Vec d) => c' + y) '' openCubeSet (originCube d n))
+            u.toFun| ≤
+      (√((3 : ℝ) ^ d) + √((27 : ℝ) ^ d)) * XX ∧
+  |volumeAverage ((fun (y : Vec d) =>
+    cz + y) '' openCubeSet (originCube d (n + (2 : ℤ)))) h.toFun -
+          volumeAverage ((fun (y : Vec d) => c' + y) '' openCubeSet (originCube d
+            n)) h.toFun| ≤
+      datumStepConst d * (3 : ℝ) ^ n * HH ∧
+  (normalizedL2On ((fun (y : Vec d) => c' + y) '' openCubeSet (originCube d n))
+    fun (y : Vec d) =>
+        h.toFun y - wh.toFun y) ≤
+      comparatorPoincareConst d * √((27 : ℝ) ^ d) * (3 : ℝ) ^ n * HH ∧
+  (|volumeAverage ((fun (y : Vec d) => c' + y) '' openCubeSet (originCube d n))
+    fun (y : Vec d) =>
+          wu.toFun y - wh.toFun y| ≤
+      CA *
+        normalizedL2On ((fun (y : Vec d) => c' + y) '' openCubeSet (originCube d
+          n)) fun (y : Vec d) =>
+          wu.toFun y - wh.toFun y -
+            volumeAverage ((fun (y : Vec d) => c' + y) '' openCubeSet
+              (originCube d n))
+              fun (y' : Vec d) => wu.toFun y' - wh.toFun y') ∧
+  (normalizedL2On ((fun (y : Vec d) => c' + y) '' openCubeSet (originCube d
+    n)) fun (y : Vec d) =>
+        u.toFun y -
+          volumeAverage ((fun (y : Vec d) => c' + y) '' openCubeSet
+            (originCube d n)) u.toFun) ≤
+      (2 : ℝ) * √((27 : ℝ) ^ d) * XX ∧
+  (normalizedL2On ((fun (y : Vec d) => c' + y) '' openCubeSet (originCube d
+    n)) fun (y : Vec d) =>
+        h.toFun y -
+          volumeAverage ((fun (y : Vec d) => c' + y) '' openCubeSet
+            (originCube d n)) h.toFun) ≤
+      unitMeanZeroPoincareConst d * √((27 : ℝ) ^ d) * (3 : ℝ) ^ n * HH ∧
+  ((normalizedL2On
+        ((fun (y : Vec d) => flushSubCentre z m n i σ + y) '' openCubeSet
+          (originCube d n))
+        fun (x : Vec d) =>
+        wu.toFun x - wh.toFun x -
+          volumeAverage
+            ((fun (y : Vec d) => flushSubCentre z m n i σ + y) ''
+              openCubeSet (originCube d n))
+            fun (y : Vec d) => wu.toFun y - wh.toFun y) ≤
+      ((((2 : ℝ) *
+              normalizedL2On
+                ((fun (y : Vec d) => flushSubCentre z m n i σ + y) ''
+                  openCubeSet (originCube d n))
+                fun (x : Vec d) => u.toFun x - wu.toFun x) +
+            (2 : ℝ) *
+              normalizedL2On
+                ((fun (y : Vec d) => flushSubCentre z m n i σ + y) ''
+                  openCubeSet (originCube d n))
+                fun (x : Vec d) => h.toFun x - wh.toFun x) +
+          normalizedL2On
+            ((fun (y : Vec d) => flushSubCentre z m n i σ + y) ''
+              openCubeSet (originCube d n))
+            fun (x : Vec d) =>
+            u.toFun x -
+              volumeAverage
+                ((fun (y : Vec d) => flushSubCentre z m n i σ + y) ''
+                  openCubeSet (originCube d n))
+                u.toFun) +
+        normalizedL2On
+          ((fun (y : Vec d) => flushSubCentre z m n i σ + y) ''
+            openCubeSet (originCube d n))
+          fun (x : Vec d) =>
+          h.toFun x -
+            volumeAverage
+              ((fun (y : Vec d) => flushSubCentre z m n i σ + y) ''
+                openCubeSet (originCube d n))
+              h.toFun) ∧
+  |volumeAverage
+        ((fun (y : Vec d) => flushSubCentre z m n i σ + y) ''
+          openCubeSet (originCube d n))
+        fun (x : Vec d) => u.toFun x - h.toFun x| ≤
+    ((normalizedL2On
+          ((fun (y : Vec d) => flushSubCentre z m n i σ + y) ''
+            openCubeSet (originCube d n))
+          fun (x : Vec d) => u.toFun x - wu.toFun x) +
+        normalizedL2On
+          ((fun (y : Vec d) => flushSubCentre z m n i σ + y) ''
+            openCubeSet (originCube d n))
+          fun (x : Vec d) => wh.toFun x - h.toFun x) +
+      |volumeAverage
+          ((fun (y : Vec d) => flushSubCentre z m n i σ + y) ''
+            openCubeSet (originCube d n))
+          fun (x : Vec d) => wu.toFun x - wh.toFun x|
 
+private abbrev residueScalarFlush_comparisonBounds6_statement : Prop :=
+  ∀ (d : ℕ) (CA : ℝ)
+    (_ :
+      ∀ {n m : ℤ} {z : Vec d} {i : Fin d} {σ : ℝ},
+        n + (2 : ℤ) ≤ m →
+          σ = (1 : ℝ) ∨ σ = (-1 : ℝ) →
+            wellPlacedHalfGap m (n + (2 : ℤ)) < σ * z i →
+              ∀ (v : H1Function (truncatedWindow (flushSubCentre z m n i σ) m n)),
+                IsWeaklyHarmonicOn (truncatedWindow (flushSubCentre z m n i σ) m n) v →
+                  ∀ (w0 : H10Function (openCubeSet (originCube d m)))
+                    (rho_u rho_h : H10Function (truncatedWindow (flushSubCentre z m n i σ) m n)),
+                    (∀ (y : Vec d), v.toFun y = w0.toFun y + rho_u.toFun y - rho_h.toFun y) →
+                      |volumeAverage ((fun (y : Vec d) =>
+                        flushSubCentre z m n i σ + y) '' openCubeSet (originCube d n))
+                            v.toFun| ≤
+                        CA *
+                          normalizedL2On
+                            ((fun (y : Vec d) => flushSubCentre z m n i σ + y) '' openCubeSet
+                              (originCube d n))
+                            fun (y : Vec d) =>
+                            v.toFun y -
+                              volumeAverage
+                                ((fun (y : Vec d) => flushSubCentre z m n i σ + y) ''
+                                  openCubeSet (originCube d n))
+                                v.toFun)
+    (_ : (0 : ℝ) ≤ comparatorPoincareConst d) (_ : (0 : ℝ) ≤ unitMeanZeroPoincareConst d) {n m :
+      ℤ} {z : Vec d}
+    {i : Fin d} {σ : ℝ} (_ : n + (2 : ℤ) ≤ m) (_ : z ∈ openCubeSet (originCube d m)) (_ : σ = (1
+      : ℝ) ∨ σ = (-1 : ℝ))
+    (_ : wellPlacedHalfGap m (n + (2 : ℤ)) < σ * z i) (u h : H1Function (openCubeSet (originCube
+      d m)))
+    (_ : HasZeroTraceDifferenceOn (openCubeSet (originCube d m)) u h),
+  let c' : Vec d := flushSubCentre z m n i σ;
+  let cz : Vec d := wellPlacedCentre z m (n + (2 : ℤ));
+  ∀ (_ :
+    (fun (y : Vec d) => c' + y) '' openCubeSet (originCube d n) ⊆
+      (fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 : ℤ))) ∩
+        openCubeSet (originCube d m))
+    (_ :
+    (fun (y : Vec d) => cz + y) '' openCubeSet (originCube d (n + (2 : ℤ))) ⊆
+      (fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 : ℤ))) ∩
+        openCubeSet (originCube d m))
+    (_ :
+    (fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 : ℤ))) ∩ openCubeSet
+      (originCube d m) ⊆
+      openCubeSet (originCube d m))
+    (_ :
+    (0 : ℝ) <
+      ((volume : (a : Set (Vec d)) → ℝ≥0∞)
+          ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 : ℤ))) ∩
+            openCubeSet (originCube d m))).toReal)
+    (_ :
+    (volume : (a : Set (Vec d)) → ℝ≥0∞)
+        ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 : ℤ))) ∩
+          openCubeSet (originCube d m)) ≠
+      ∞)
+    (_ : MeasurableSet ((fun (y : Vec d) => c' + y) '' openCubeSet (originCube d n)))
+    (_ :
+    (0 : ℝ) <
+      ((volume : (a : Set (Vec d)) → ℝ≥0∞) ((fun (y : Vec d) => c' + y) '' openCubeSet
+        (originCube d n))).toReal)
+    (_ : (volume : (a : Set (Vec d)) → ℝ≥0∞) ((fun (y : Vec d) => c' + y) '' openCubeSet
+    (originCube d n)) ≠ ∞)
+    (_ :
+    IsFiniteMeasure
+      (volume.restrict
+        ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 : ℤ))) ∩
+          openCubeSet (originCube d m))))
+    (_ : MeasurableSet ((fun (y : Vec d) => cz + y) '' openCubeSet (originCube d (n + (2 :
+    ℤ)))))
+    (_ :
+    (0 : ℝ) <
+      ((volume : (a : Set (Vec d)) → ℝ≥0∞)
+          ((fun (y : Vec d) => cz + y) '' openCubeSet (originCube d (n + (2 : ℤ))))).toReal)
+    (_ :
+    (volume : (a : Set (Vec d)) → ℝ≥0∞) ((fun (y : Vec d) => cz + y) '' openCubeSet
+      (originCube d (n + (2 : ℤ)))) ≠
+      ∞)
+    (_ : (fun (y : Vec d) => c' + y) '' openCubeSet (originCube d n) ⊆ openCubeSet
+    (originCube d m))
+    (wu : H1Function (translateSet c' (openCubeSet (originCube d n))))
+    (rhou : H10Function (translateSet c' (openCubeSet (originCube d n))))
+    (_ : IsWeaklyHarmonicOn (translateSet c' (openCubeSet (originCube d n))) wu)
+    (_ : ∀ (y : Vec d), wu.toFun y = u.toFun y + rhou.toFun y)
+    (wh : H1Function (translateSet c' (openCubeSet (originCube d n))))
+    (rhoh : H10Function (translateSet c' (openCubeSet (originCube d n))))
+    (_ : IsWeaklyHarmonicOn (translateSet c' (openCubeSet (originCube d n))) wh)
+    (_ : ∀ (y : Vec d), wh.toFun y = h.toFun y + rhoh.toFun y)
+    (_ :
+    (normalizedL2On (translateSet c' (openCubeSet (originCube d n))) fun (y : Vec d) =>
+      h.toFun y - wh.toFun y) ≤
+      comparatorPoincareConst d * (3 : ℝ) ^ n *
+        ∑ i : Fin d, normalizedL2On (translateSet c' (openCubeSet (originCube d n))) fun
+          (y : Vec d) => h.grad y i)
+    (_ :
+    (fun (y : Vec d) => c' + y) '' openCubeSet (originCube d n) = translateSet c'
+      (openCubeSet (originCube d n)))
+    (_ :
+    ∀ (f : Vec d → ℝ),
+      normalizedL2On ((fun (y : Vec d) => c' + y) '' openCubeSet (originCube d n)) f =
+        normalizedL2On (translateSet c' (openCubeSet (originCube d n))) f)
+    (_ : IsFiniteMeasure (volume.restrict ((fun (y : Vec d) => c' + y) '' openCubeSet
+    (originCube d n))))
+    (_ :
+    MemLp u.toFun (2 : ℝ≥0∞)
+      (volume.restrict ((fun (y : Vec d) => flushSubCentre z m n i σ + y) '' openCubeSet
+        (originCube d n))))
+    (_ :
+    MemLp h.toFun (2 : ℝ≥0∞)
+      (volume.restrict ((fun (y : Vec d) => flushSubCentre z m n i σ + y) '' openCubeSet
+        (originCube d n))))
+    (_ :
+    MemLp u.toFun (2 : ℝ≥0∞)
+      (volume.restrict
+        ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 : ℤ))) ∩
+          openCubeSet (originCube d m))))
+    (_ :
+    MemLp (fun (y : Vec d) => wu.toFun y) (2 : ℝ≥0∞)
+      (volume.restrict ((fun (y : Vec d) => c' + y) '' openCubeSet (originCube d n))))
+    (_ :
+    MemLp (fun (y : Vec d) => wh.toFun y) (2 : ℝ≥0∞)
+      (volume.restrict ((fun (y : Vec d) => c' + y) '' openCubeSet (originCube d n))))
+    (_ :
+    MemLp (fun (y : Vec d) => u.toFun y - wu.toFun y) (2 : ℝ≥0∞)
+      (volume.restrict ((fun (y : Vec d) => c' + y) '' openCubeSet (originCube d n))))
+    (_ :
+    MemLp (fun (y : Vec d) => h.toFun y - wh.toFun y) (2 : ℝ≥0∞)
+      (volume.restrict ((fun (y : Vec d) => c' + y) '' openCubeSet (originCube d n)))),
+  let XX : ℝ :=
+    normalizedL2On
+      ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 : ℤ))) ∩
+        openCubeSet (originCube d m))
+      fun (y : Vec d) =>
+      u.toFun y -
+        volumeAverage
+          ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 : ℤ))) ∩
+            openCubeSet (originCube d m))
+          u.toFun;
+  residueScalarFlush_comparisonBounds6_tail d CA n m z i σ u h c' cz wu wh XX
 private theorem residueScalarFlush_comparisonBounds2 :
   residueScalarFlush_comparisonBounds2_statement := by
   intro d hCP0 n m z i _σ hnm hz hσ u h c' cz hKW' hW'm hW'pos hK'pos hK'top this hK'm wh hboundh

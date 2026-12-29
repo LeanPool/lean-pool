@@ -127,7 +127,7 @@ theorem measurable_cutoff_apply_entry (m : ℤ) (x : Vec d) (i j : Fin d) :
   apply measurable_of_tendsto_metrizable
   · intro q
     exact (measurable_apply_entry x i j).comp
-      ((measurable_finiteLowerCutoff m q).comp measurable_subtype_coe)
+      ((measurable_finiteLowerCutoff m q).comp measurable_subtypeVal)
   · rw [tendsto_pi_nhds]
     intro omega
     obtain ⟨ell, hx⟩ := exists_mem_openOriginCube x
@@ -137,7 +137,7 @@ theorem measurable_cutoff_apply_entry (m : ℤ) (x : Vec d) (i j : Fin d) :
 private theorem measurable_shell_entry_uncurried (n : ℤ) (i j : Fin d) :
     Measurable (fun p : CutoffSample d × Vec d => p.1.1 n p.2 i j) := by
   have hshell : Measurable (fun p : CutoffSample d × Vec d => p.1.1 n) :=
-    (measurable_pi_apply _).comp (measurable_subtype_coe.comp measurable_fst)
+    (measurable_pi_apply _).comp (measurable_subtypeVal.comp measurable_fst)
   have heval : Measurable (fun q : Algsuperdiff.Frozen.Assumptions.ShellField d × Vec d =>
       q.1 q.2 i j) := by
     have hcont : Continuous (fun q : Algsuperdiff.Frozen.Assumptions.ShellField d × Vec d =>
@@ -145,7 +145,7 @@ private theorem measurable_shell_entry_uncurried (n : ℤ) (i j : Fin d) :
       have hvalue : Continuous
           (fun q : Algsuperdiff.Frozen.Assumptions.ShellField d × Vec d => q.1 q.2) :=
         ContinuousEval.continuous_eval.comp
-          (((continuous_subtype_val.comp continuous_fst).fst).prodMk continuous_snd)
+          (((continuous_subtypeVal.comp continuous_fst).fst).prodMk continuous_snd)
       exact (continuous_apply j).comp ((continuous_apply i).comp hvalue)
     exact hcont.measurable
   exact heval.comp (hshell.prodMk measurable_snd)

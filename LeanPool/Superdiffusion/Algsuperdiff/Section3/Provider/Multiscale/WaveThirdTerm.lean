@@ -491,7 +491,7 @@ theorem measurable_waveL4Tail (M : ABKModel d) (lout ell : ℤ) (h : ℕ) :
         rw [streamIncrementLpTail, ite_eq_right hsl]
       rw [hfun]
       exact hmass
-  exact ((hm.comp measurable_subtype_coe).pow_const ((4 : ℝ)⁻¹))
+  exact ((hm.comp measurable_subtypeVal).pow_const ((4 : ℝ)⁻¹))
 
 theorem isBigOWith_gammaSigma_waveL4Tail (M : ABKModel d) (lout ell : ℤ) (i : ℕ) :
     IndependentSums.IsBigOWith (cutoffSampleLaw M).toMeasure

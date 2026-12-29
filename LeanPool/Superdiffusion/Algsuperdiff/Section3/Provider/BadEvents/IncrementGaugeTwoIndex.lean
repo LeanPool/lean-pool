@@ -155,21 +155,21 @@ private theorem continuous_eval_pair :
     Continuous fun q : ShellField d × Vec d => q.1 q.2 := by
   have _ : ContinuousEval C(Vec d, Mat d) (Vec d) (Mat d) := inferInstance
   exact ContinuousEval.continuous_eval.comp
-    (((continuous_subtype_val.comp continuous_fst).fst).prodMk continuous_snd)
+    (((continuous_subtypeVal.comp continuous_fst).fst).prodMk continuous_snd)
 
 private theorem continuous_eval_pair_deriv :
     Continuous fun q : ShellField d × Vec d => ShellField.deriv q.1 q.2 := by
   have _ : ContinuousEval C(Vec d, Vec d →L[ℝ] Mat d) (Vec d)
       (Vec d →L[ℝ] Mat d) := inferInstance
   exact ContinuousEval.continuous_eval.comp
-    (((continuous_subtype_val.comp continuous_fst).snd.fst).prodMk continuous_snd)
+    (((continuous_subtypeVal.comp continuous_fst).snd.fst).prodMk continuous_snd)
 
 private theorem continuous_eval_pair_secondDeriv :
     Continuous fun q : ShellField d × Vec d => ShellField.secondDeriv q.1 q.2 := by
   have _ : ContinuousEval C(Vec d, Vec d →L[ℝ] (Vec d →L[ℝ] Mat d)) (Vec d)
       (Vec d →L[ℝ] (Vec d →L[ℝ] Mat d)) := inferInstance
   exact ContinuousEval.continuous_eval.comp
-    (((continuous_subtype_val.comp continuous_fst).snd.snd).prodMk continuous_snd)
+    (((continuous_subtypeVal.comp continuous_fst).snd.snd).prodMk continuous_snd)
 
 private theorem continuous_coord_pair (i : ℤ) :
     Continuous fun p : ShellSeq d × Vec d => ((p.1 i, p.2) : ShellField d × Vec d) :=
@@ -242,7 +242,7 @@ theorem measurable_shellIncrement (n L : ℤ) :
 /-- The literal stream increment is measurable on the cutoff sample carrier. -/
 theorem measurable_shellIncrement_cutoffSample (n L : ℤ) :
     Measurable fun omega : CutoffSample d => shellIncrement omega.1 n L :=
-  (measurable_shellIncrement n L).comp measurable_subtype_coe
+  (measurable_shellIncrement n L).comp measurable_subtypeVal
 
 /-! ## The single-shell-field cube gauge -/
 

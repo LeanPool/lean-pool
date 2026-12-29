@@ -356,64 +356,612 @@ private abbrev superposedFluxUpperPerDescendant_momentBounds2_statement : Prop :
                   (IndependentSums.gammaTriangleConst (((1 : ℝ) - sigma) / (3 : ℝ)) * ∑ _i : Fin
                     (12 : ℕ), rarePerLaneScale)
 
+/-- One wavelet layer of the twelve-lane majorant in
+`superposedFluxUpperPerDescendant_comparisonBounds4_statement`. -/
+private noncomputable abbrev superposedFluxTwelveLaneLayer
+    {d : ℕ} (M : ABKModel d) (m : ℤ) (E : ℝ) (R : TriadicCube d)
+    (omega : Cutoff.CutoffSample d) (i : Fin d) (a : ℕ) : ENNReal :=
+  ENNReal.ofReal
+    (Multiscale.probeSharpFramedGoodBaseTerm d a
+     (basisVec i)) +
+    ENNReal.ofReal
+      (Multiscale.probeSharpFramedGoodWavePart M R.scale
+       E bfaProfileB
+       (collarBandMeanDepth M
+        E) a (m - (1
+         : ℤ))
+       (basisVec i)
+       (fun (eta :
+        Cutoff.CutoffSample
+         d) =>
+        Multiscale.waveHeadTerm M R.scale E
+          bfaProfileB
+          (probeSharpLayerAnchor R.scale bfaProfileB
+           (collarBandMeanDepth M E) a)
+          eta ^
+         (2 : ℕ))
+       (Cutoff.translateCutoffSample
+        (triadicCubeShift R)
+         omega)) +
+    ENNReal.ofReal
+      (Multiscale.probeSharpFramedGoodWavePart M R.scale
+       E bfaProfileB
+       (collarBandMeanDepth M
+        E) a (m - (1 :
+         ℤ))
+       (basisVec i)
+       (fun (_eta :
+        Cutoff.CutoffSample d)
+         =>
+        waveBandMean
+         (probeDeepBandMeanAmplitude d)
+          M.gamma
+           (collarBandMeanDepth M E) ^
+         (2 : ℕ))
+       (Cutoff.translateCutoffSample (triadicCubeShift R)
+        omega)) +
+    ENNReal.ofReal
+      (Multiscale.probeSharpFramedGoodWavePart M R.scale
+       E bfaProfileB
+       (collarBandMeanDepth M E) a (m - (1 : ℤ))
+       (basisVec i)
+       (fun (eta :
+        Cutoff.CutoffSample d) =>
+        probeDeepBandGaugedTail
+         M (originCube d R.scale)
+          (probeSharpLayerAnchor R.scale bfaProfileB
+           (collarBandMeanDepth M E) a)
+          (collarBandMeanDepth
+           M E)
+          (collarBandMeanDepth
+           M E) eta ^
+         (2 : ℕ))
+       (Cutoff.translateCutoffSample (triadicCubeShift R)
+        omega)) +
+    ENNReal.ofReal
+      (Multiscale.probeSharpFramedGoodWavePart M R.scale
+       E bfaProfileB
+        (collarBandMeanDepth M E)
+       a (m - (1 : ℤ)) (basisVec i)
+       (fun (eta :
+        Cutoff.CutoffSample d) =>
+        probeSharpAfterBandTerm M
+         R.scale
+          (probeSharpLayerAnchor
+           R.scale bfaProfileB
+           (collarBandMeanDepth
+            M E) a)
+          (collarBandMeanDepth M
+           E) m eta ^
+         (2 : ℕ))
+       (Cutoff.translateCutoffSample (triadicCubeShift R)
+        omega)) +
+    ENNReal.ofReal
+      (Multiscale.probeSharpFramedGoodWavePart M R.scale
+       E bfaProfileB
+        (collarBandMeanDepth M E) a
+       (m - (1 : ℤ)) (basisVec i)
+       (fun (eta :
+        Cutoff.CutoffSample d) =>
+        Multiscale.waveTailTerm M
+         R.scale E bfaProfileB
+          R.scale
+          (probeSharpLayerAnchor
+           R.scale bfaProfileB
+           (collarBandMeanDepth M
+            E) a)
+          eta ^
+         (2 : ℕ))
+       (Cutoff.translateCutoffSample
+        (triadicCubeShift R)
+        omega)) +
+    ENNReal.ofReal
+      (Multiscale.probeSharpFramedCollarBaseTerm M R.scale
+       E bfaProfileB
+        (collarBandMeanDepth M E) a
+       (basisVec i)
+        (Affine.superposedGradConst d)
+       (Cutoff.translateCutoffSample
+        (triadicCubeShift R)
+        omega)) +
+    ENNReal.ofReal
+      (Multiscale.probeSharpFramedCollarWavePart M R.scale E
+       bfaProfileB (collarBandMeanDepth M
+        E) a (m - (1 : ℤ))
+       (basisVec i)
+        (Affine.superposedGradConst d)
+       (fun (eta : Cutoff.CutoffSample d)
+        =>
+        Multiscale.waveHeadTerm M
+         R.scale E bfaProfileB
+          (probeSharpLayerAnchor
+           R.scale bfaProfileB
+           (collarBandMeanDepth M E) a)
+          eta ^
+         (2 : ℕ))
+       (Cutoff.translateCutoffSample
+        (triadicCubeShift R) omega)) +
+    ENNReal.ofReal
+      (Multiscale.probeSharpFramedCollarWavePart M R.scale E
+       bfaProfileB (collarBandMeanDepth M
+        E) a (m - (1 : ℤ))
+       (basisVec i)
+        (Affine.superposedGradConst d)
+       (fun (_eta : Cutoff.CutoffSample d) =>
+        waveBandMean
+         (probeDeepBandMeanAmplitude d)
+          M.gamma
+          (collarBandMeanDepth M E) ^
+         (2 : ℕ))
+       (Cutoff.translateCutoffSample
+        (triadicCubeShift R) omega)) +
+    ENNReal.ofReal
+      (Multiscale.probeSharpFramedCollarWavePart M R.scale E
+       bfaProfileB (collarBandMeanDepth M E) a (m - (1 : ℤ))
+       (basisVec i)
+        (Affine.superposedGradConst d)
+       (fun (eta : Cutoff.CutoffSample d) =>
+        probeDeepBandGaugedTail M
+         (originCube d R.scale)
+          (probeSharpLayerAnchor R.scale
+           bfaProfileB
+           (collarBandMeanDepth M E) a)
+          (collarBandMeanDepth M E)
+          (collarBandMeanDepth M E)
+           eta ^
+         (2 : ℕ))
+       (Cutoff.translateCutoffSample
+        (triadicCubeShift R) omega)) +
+    ENNReal.ofReal
+      (Multiscale.probeSharpFramedCollarWavePart
+       M R.scale E
+       bfaProfileB (collarBandMeanDepth M E) a (m - (1 : ℤ))
+       (basisVec i) (Affine.superposedGradConst
+        d)
+       (fun (eta : Cutoff.CutoffSample d) =>
+        probeSharpAfterBandTerm M R.scale
+          (probeSharpLayerAnchor R.scale
+           bfaProfileB
+           (collarBandMeanDepth M E)
+            a)
+          (collarBandMeanDepth M E) m
+           eta ^
+         (2 : ℕ))
+       (Cutoff.translateCutoffSample
+        (triadicCubeShift R) omega)) +
+    ENNReal.ofReal
+      (Multiscale.probeSharpFramedCollarWavePart M
+       R.scale E
+       bfaProfileB (collarBandMeanDepth M E) a (m - (1 : ℤ))
+       (basisVec i) (Affine.superposedGradConst d)
+       (fun (eta : Cutoff.CutoffSample d) =>
+        Multiscale.waveTailTerm M R.scale E bfaProfileB R.scale
+          (probeSharpLayerAnchor R.scale
+           bfaProfileB
+           (collarBandMeanDepth M E) a)
+          eta ^
+         (2 : ℕ))
+       (Cutoff.translateCutoffSample
+        (triadicCubeShift R) omega))
+
+/-- Continuation of the statement `superposedFluxUpperPerDescendant_comparisonBounds4_statement`. -/
+private abbrev superposedFluxUpperPerDescendant_comparisonBounds4_tail4
+    (d : ℕ) (M : ABKModel d) (m : ℤ) (E : { E : ℝ // (1 : ℝ) ≤ E }) (R : TriadicCube d) : Prop :=
+  (∀ (omega : Cutoff.CutoffSample d),
+    ∑ i : Fin d,
+      ∑' (a : ℕ),
+       ENNReal.ofReal
+        (Multiscale.probeSharpFramedMeanLayerEnvelope
+         M R.scale (↑E : ℝ)
+         bfaProfileB (collarBandMeanDepth M (↑E : ℝ))
+          a (m - (1 : ℤ)) m
+         (Cutoff.translateCutoffSample
+          (triadicCubeShift R) omega) (basisVec i)
+         (Affine.superposedGradConst d)) ≤
+     ∑ i : Fin d,
+      ∑' (a : ℕ),
+       superposedFluxTwelveLaneLayer M m (↑E : ℝ) R omega i a)
+
+/-- Continuation of the statement `superposedFluxUpperPerDescendant_comparisonBounds4_statement`. -/
+private abbrev superposedFluxUpperPerDescendant_comparisonBounds4_tail3
+    (d : ℕ) (M : ABKModel d) (m : ℤ) (E : { E : ℝ // (1 : ℝ) ≤ E }) (R : TriadicCube d) : Prop :=
+  (∀ (omega : Cutoff.CutoffSample d),
+    ∑ j : Fin d,
+      ∑' (n : ℕ),
+       ENNReal.ofReal
+        (Multiscale.probeSharpFramedCollarBaseTerm M R.scale
+         (↑E : ℝ) bfaProfileB
+         (collarBandMeanDepth M (↑E : ℝ)) n (basisVec j)
+         (Affine.superposedGradConst d)
+         (Cutoff.translateCutoffSample (triadicCubeShift R)
+          omega)) =
+     ENNReal.ofReal
+      (probeSharpFramedCollarBaseTraceLane M R (↑E : ℝ)
+       (collarBandMeanDepth M (↑E : ℝ))
+       omega)) ∧
+  (∀ (omega : Cutoff.CutoffSample d),
+    probeSharpFramedCollarBandMeanTunedTraceENNRealLane M m R
+     (↑E : ℝ) omega =
+     ENNReal.ofReal
+      (probeSharpFramedCollarBandMeanTunedTraceLane M m R
+       (↑E : ℝ) omega)) ∧
+  (∀ᵐ (omega :
+    Cutoff.CutoffSample
+     d) ∂(↑(Cutoff.cutoffSampleLaw M) : Measure
+      (Cutoff.CutoffSample d)),
+    ENNReal.ofReal (probeSharpFramedCollarDeepTailTraceLane
+     M m R (↑E : ℝ) omega) =
+     ∑ j : Fin d,
+      ∑' (n : ℕ),
+       ENNReal.ofReal
+        (probeSharpFramedCollarDeepTailLayer M m R (↑E :
+         ℝ) j n omega)) ∧
+  superposedFluxUpperPerDescendant_comparisonBounds4_tail4 d M m E R
+
+/-- Continuation of the statement `superposedFluxUpperPerDescendant_comparisonBounds4_statement`. -/
+private abbrev superposedFluxUpperPerDescendant_comparisonBounds4_tail2
+    (d : ℕ) (M : ABKModel d) (m : ℤ) (E : { E : ℝ // (1 : ℝ) ≤ E }) (sigma : ℝ) (Clane : ℝ) (k : ℕ)
+    (R : TriadicCube d) (headRare : Cutoff.CutoffSample d → ℝ)
+    (bandRare : Cutoff.CutoffSample d → ℝ) (deepRare : Cutoff.CutoffSample d → ℝ)
+    (afterRare : Cutoff.CutoffSample d → ℝ) (waveBounded : Cutoff.CutoffSample d → ℝ)
+    (waveRare : Cutoff.CutoffSample d → ℝ) : Prop :=
+  (∀ (omega : Cutoff.CutoffSample d),
+    (0 : ℝ) ≤
+     (fun (omega : Cutoff.CutoffSample d) =>
+       ∑ i : Fin (12 : ℕ),
+        ![headRare, bandRare, deepRare, afterRare, waveBounded,
+         waveRare,
+          probeSharpFramedCollarBaseTraceLane M R (↑E : ℝ)
+           (collarBandMeanDepth M (↑E : ℝ)),
+          fun (omega : Cutoff.CutoffSample d) =>
+          ∑ j : Fin d,
+           ∑' (n : ℕ),
+            Multiscale.probeSharpFramedCollarWavePart M R.scale
+             (↑E : ℝ) bfaProfileB
+             (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ))
+              (basisVec j)
+             (Affine.superposedGradConst d)
+             (fun (eta : Cutoff.CutoffSample d) =>
+              Multiscale.waveHeadTerm M R.scale (↑E : ℝ)
+               bfaProfileB
+                (probeSharpLayerAnchor R.scale bfaProfileB
+                 (collarBandMeanDepth M (↑E : ℝ)) n)
+                eta ^
+               (2 : ℕ))
+             (Cutoff.translateCutoffSample (triadicCubeShift R)
+              omega),
+          probeSharpFramedCollarBandMeanTunedTraceLane M m R (↑E :
+           ℝ),
+          probeSharpFramedCollarDeepTailTraceLane M m R (↑E : ℝ),
+          probeSharpFramedCollarAfterBandTraceLane M m R (↑E : ℝ),
+          fun (omega : Cutoff.CutoffSample d) =>
+          ∑ j : Fin d,
+           ∑' (n : ℕ),
+            Multiscale.probeSharpFramedCollarWavePart M R.scale
+             (↑E : ℝ) bfaProfileB
+             (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ))
+              (basisVec j)
+             (Affine.superposedGradConst d)
+             (fun (eta : Cutoff.CutoffSample d) =>
+              Multiscale.waveTailTerm M R.scale (↑E : ℝ)
+               bfaProfileB R.scale
+                (probeSharpLayerAnchor R.scale bfaProfileB
+                 (collarBandMeanDepth M (↑E : ℝ)) n)
+                eta ^
+               (2 : ℕ))
+             (Cutoff.translateCutoffSample (triadicCubeShift R)
+              omega)]
+         i omega)
+      omega) ∧
+  (Measurable fun (omega : Cutoff.CutoffSample d) =>
+    ∑ i : Fin (12 : ℕ),
+     ![headRare, bandRare, deepRare, afterRare, waveBounded, waveRare,
+       probeSharpFramedCollarBaseTraceLane M R (↑E : ℝ)
+        (collarBandMeanDepth M (↑E : ℝ)),
+       fun (omega : Cutoff.CutoffSample d) =>
+       ∑ j : Fin d,
+        ∑' (n : ℕ),
+         Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E
+          : ℝ) bfaProfileB
+          (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ))
+           (basisVec j)
+          (Affine.superposedGradConst d)
+          (fun (eta : Cutoff.CutoffSample d) =>
+           Multiscale.waveHeadTerm M R.scale (↑E : ℝ) bfaProfileB
+             (probeSharpLayerAnchor R.scale bfaProfileB
+              (collarBandMeanDepth M (↑E : ℝ)) n)
+             eta ^
+            (2 : ℕ))
+          (Cutoff.translateCutoffSample (triadicCubeShift R)
+           omega),
+       probeSharpFramedCollarBandMeanTunedTraceLane M m R (↑E : ℝ),
+       probeSharpFramedCollarDeepTailTraceLane M m R (↑E : ℝ),
+       probeSharpFramedCollarAfterBandTraceLane M m R (↑E : ℝ),
+       fun (omega : Cutoff.CutoffSample d) =>
+       ∑ j : Fin d,
+        ∑' (n : ℕ),
+         Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E
+          : ℝ) bfaProfileB
+          (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ))
+           (basisVec j)
+          (Affine.superposedGradConst d)
+          (fun (eta : Cutoff.CutoffSample d) =>
+           Multiscale.waveTailTerm M R.scale (↑E : ℝ)
+            bfaProfileB R.scale
+             (probeSharpLayerAnchor R.scale bfaProfileB
+              (collarBandMeanDepth M (↑E : ℝ)) n)
+             eta ^
+            (2 : ℕ))
+          (Cutoff.translateCutoffSample (triadicCubeShift R)
+           omega)]
+      i omega) ∧
+  IndependentSums.IsBigOWith (↑(Cutoff.cutoffSampleLaw M) : Measure
+    (Cutoff.CutoffSample d))
+    (IndependentSums.gammaSigma (((1 : ℝ) - sigma) / (3 : ℝ)))
+    (fun (omega : Cutoff.CutoffSample d) =>
+     ∑ i : Fin (12 : ℕ),
+      ![headRare, bandRare, deepRare, afterRare, waveBounded,
+       waveRare,
+        probeSharpFramedCollarBaseTraceLane M R (↑E : ℝ)
+         (collarBandMeanDepth M (↑E : ℝ)),
+        fun (omega : Cutoff.CutoffSample d) =>
+        ∑ j : Fin d,
+         ∑' (n : ℕ),
+          Multiscale.probeSharpFramedCollarWavePart M R.scale
+           (↑E : ℝ) bfaProfileB
+           (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ))
+            (basisVec j)
+           (Affine.superposedGradConst d)
+           (fun (eta : Cutoff.CutoffSample d) =>
+            Multiscale.waveHeadTerm M R.scale (↑E : ℝ)
+             bfaProfileB
+              (probeSharpLayerAnchor R.scale bfaProfileB
+               (collarBandMeanDepth M (↑E : ℝ)) n)
+              eta ^
+             (2 : ℕ))
+           (Cutoff.translateCutoffSample (triadicCubeShift R)
+            omega),
+        probeSharpFramedCollarBandMeanTunedTraceLane M m R (↑E :
+         ℝ),
+        probeSharpFramedCollarDeepTailTraceLane M m R (↑E : ℝ),
+        probeSharpFramedCollarAfterBandTraceLane M m R (↑E : ℝ),
+        fun (omega : Cutoff.CutoffSample d) =>
+        ∑ j : Fin d,
+         ∑' (n : ℕ),
+          Multiscale.probeSharpFramedCollarWavePart M R.scale
+           (↑E : ℝ) bfaProfileB
+           (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ))
+            (basisVec j)
+           (Affine.superposedGradConst d)
+           (fun (eta : Cutoff.CutoffSample d) =>
+            Multiscale.waveTailTerm M R.scale (↑E : ℝ)
+             bfaProfileB R.scale
+              (probeSharpLayerAnchor R.scale bfaProfileB
+               (collarBandMeanDepth M (↑E : ℝ)) n)
+              eta ^
+             (2 : ℕ))
+           (Cutoff.translateCutoffSample (triadicCubeShift R)
+            omega)]
+       i omega)
+    ((12 : ℝ) * upperAfterBandRareTriangleConst *
+     ((3 : ℝ) ^ (M.gamma * ((↑k : ℝ) + (1 : ℝ))) *
+      Real.exp (-(Clane⁻¹ * ((↑E : ℝ)⁻¹ ^ (2 : ℕ) * M.gamma⁻¹))) ^
+       (8 : ℕ))) ∧
+  ∑ j : Fin d,
+     ∑' (n : ℕ),
+      ENNReal.ofReal (Multiscale.probeSharpFramedGoodBaseTerm d
+       n (basisVec j)) =
+    ENNReal.ofReal (Multiscale.probeSharpGoodBaseConst d) ∧
+  superposedFluxUpperPerDescendant_comparisonBounds4_tail3 d M m E R
+
+/-- Continuation of the statement `superposedFluxUpperPerDescendant_comparisonBounds4_statement`. -/
+private abbrev superposedFluxUpperPerDescendant_comparisonBounds4_tail1
+    (d : ℕ) (M : ABKModel d) (m : ℤ) (E : { E : ℝ // (1 : ℝ) ≤ E }) (sigma : ℝ) (Clane : ℝ) (k : ℕ)
+    (R : TriadicCube d) (headOrdinary : Cutoff.CutoffSample d → ℝ)
+    (headRare : Cutoff.CutoffSample d → ℝ) (bandRare : Cutoff.CutoffSample d → ℝ)
+    (deepOrdinary : Cutoff.CutoffSample d → ℝ) (deepRare : Cutoff.CutoffSample d → ℝ)
+    (afterOrdinary : Cutoff.CutoffSample d → ℝ) (afterRare : Cutoff.CutoffSample d → ℝ) : Prop :=
+  ∀ (_ :
+    IndependentSums.IsBigOWith (↑(Cutoff.cutoffSampleLaw M) : Measure (Cutoff.CutoffSample d))
+    (IndependentSums.gammaSigma (((1 : ℝ) - sigma) / (3 : ℝ)))
+    (probeSharpFramedCollarDeepTailTraceLane M m R (↑E : ℝ))
+    ((3 : ℝ) ^ (M.gamma * ((↑k : ℝ) + (1 : ℝ))) *
+     Real.exp (-(Clane⁻¹ * ((↑E : ℝ)⁻¹ ^ (2 : ℕ) * M.gamma⁻¹))) ^ (8 : ℕ)))
+    (_ :
+    ∀ (omega : Cutoff.CutoffSample d), (0 : ℝ) ≤ probeSharpFramedCollarAfterBandTraceLane M
+    m R (↑E : ℝ) omega)
+    (_ : Measurable (probeSharpFramedCollarAfterBandTraceLane M m R (↑E : ℝ)))
+    (_ :
+    IndependentSums.IsBigOWith (↑(Cutoff.cutoffSampleLaw M) : Measure (Cutoff.CutoffSample d))
+    (IndependentSums.gammaSigma (upperProfileTargetSigma sigma))
+    (probeSharpFramedCollarAfterBandTraceLane M m R (↑E : ℝ))
+    ((3 : ℝ) ^ (M.gamma * ((↑k : ℝ) + (1 : ℝ))) *
+     Real.exp (-(Clane⁻¹ * ((↑E : ℝ)⁻¹ ^ (2 : ℕ) * M.gamma⁻¹))) ^ (8 : ℕ))),
+  let collarWave : Cutoff.CutoffSample d → ℝ := fun (omega : Cutoff.CutoffSample d) =>
+    ∑ j : Fin d,
+    ∑' (n : ℕ),
+     Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ) bfaProfileB
+      (collarBandMeanDepth M (↑E : ℝ)) n
+      (m - (1 : ℤ)) (basisVec j) (Affine.superposedGradConst d)
+      (fun (eta : Cutoff.CutoffSample d) =>
+       Multiscale.waveTailTerm M R.scale (↑E : ℝ) bfaProfileB R.scale
+         (probeSharpLayerAnchor R.scale bfaProfileB (collarBandMeanDepth M (↑E : ℝ))
+          n) eta ^
+        (2 : ℕ))
+      (Cutoff.translateCutoffSample (triadicCubeShift R) omega);
+  ∀ (_ :
+    (∀ (omega : Cutoff.CutoffSample d), (0 : ℝ) ≤ collarWave omega) ∧
+    Measurable collarWave ∧
+     (∀ᵐ (omega : Cutoff.CutoffSample d) ∂(↑(Cutoff.cutoffSampleLaw M) : Measure
+      (Cutoff.CutoffSample d)),
+       ENNReal.ofReal (collarWave omega) =
+        ∑ j : Fin d,
+         ∑' (n : ℕ),
+          ENNReal.ofReal
+           (Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ)
+            bfaProfileB
+            (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ)) (basisVec j)
+             (Affine.superposedGradConst d)
+            (fun (eta : Cutoff.CutoffSample d) =>
+             Multiscale.waveTailTerm M R.scale (↑E : ℝ) bfaProfileB R.scale
+               (probeSharpLayerAnchor R.scale bfaProfileB
+                (collarBandMeanDepth M (↑E : ℝ)) n) eta ^
+              (2 : ℕ))
+            (Cutoff.translateCutoffSample (triadicCubeShift R) omega))) ∧
+      IndependentSums.IsBigOWith (↑(Cutoff.cutoffSampleLaw M) : Measure
+       (Cutoff.CutoffSample d))
+       (IndependentSums.gammaSigma (((1 : ℝ) - sigma) / (3 : ℝ))) collarWave
+       ((3 : ℝ) ^ (M.gamma * ((↑k : ℝ) + (1 : ℝ))) *
+        Real.exp (-(Clane⁻¹ * ((↑E : ℝ)⁻¹ ^ (2 : ℕ) * M.gamma⁻¹))) ^ (8 : ℕ))),
+  (∀ᵐ (omega : Cutoff.CutoffSample d) ∂(↑(Cutoff.cutoffSampleLaw M) : Measure
+    (Cutoff.CutoffSample d)),
+    ENNReal.ofReal (collarWave omega) =
+     ∑ j : Fin d,
+      ∑' (n : ℕ),
+       ENNReal.ofReal
+        (Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ) bfaProfileB
+         (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ)) (basisVec j)
+          (Affine.superposedGradConst d)
+         (fun (eta : Cutoff.CutoffSample d) =>
+          Multiscale.waveTailTerm M R.scale (↑E : ℝ) bfaProfileB R.scale
+            (probeSharpLayerAnchor R.scale bfaProfileB (collarBandMeanDepth M
+             (↑E : ℝ)) n) eta ^
+           (2 : ℕ))
+         (Cutoff.translateCutoffSample (triadicCubeShift R) omega))) ∧
+  ∃ (waveBounded : Cutoff.CutoffSample d → ℝ) (waveRare : Cutoff.CutoffSample d → ℝ),
+  (∀ᵐ (omega : Cutoff.CutoffSample d) ∂(↑(Cutoff.cutoffSampleLaw M) : Measure
+    (Cutoff.CutoffSample d)),
+    ∑ j : Fin d,
+      ∑' (n : ℕ),
+       ENNReal.ofReal
+        (Multiscale.probeSharpFramedGoodWavePart M R.scale (↑E : ℝ) bfaProfileB
+         (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ)) (basisVec j)
+         (fun (eta : Cutoff.CutoffSample d) =>
+          Multiscale.waveTailTerm M R.scale (↑E : ℝ) bfaProfileB R.scale
+            (probeSharpLayerAnchor R.scale bfaProfileB (collarBandMeanDepth
+             M (↑E : ℝ)) n) eta ^
+           (2 : ℕ))
+         (Cutoff.translateCutoffSample (triadicCubeShift R) omega)) ≤
+     ENNReal.ofReal (waveBounded omega) + ENNReal.ofReal (waveRare omega)) ∧
+  (∀ (i : Fin (3 : ℕ)) (omega : Cutoff.CutoffSample d),
+    (0 : ℝ) ≤ ![headOrdinary, deepOrdinary, afterOrdinary] i omega) ∧
+  (∀ (omega : Cutoff.CutoffSample d),
+    (0 : ℝ) ≤
+     (fun (omega : Cutoff.CutoffSample d) =>
+       ∑ i : Fin (3 : ℕ), ![headOrdinary, deepOrdinary, afterOrdinary] i omega)
+      omega) ∧
+  (Measurable fun (omega : Cutoff.CutoffSample d) =>
+    ∑ i : Fin (3 : ℕ), ![headOrdinary, deepOrdinary, afterOrdinary] i omega) ∧
+  IndependentSums.IsBigOWith (↑(Cutoff.cutoffSampleLaw M) : Measure
+    (Cutoff.CutoffSample d))
+    (IndependentSums.gammaSigma (1 : ℝ))
+    (fun (omega : Cutoff.CutoffSample d) =>
+     ∑ i : Fin (3 : ℕ), ![headOrdinary, deepOrdinary, afterOrdinary] i omega)
+    (upperSaturatedPerCubeAmplitude
+     (((12 : ℝ) + (12 : ℝ) * IndependentSums.gammaTriangleConst (1 : ℝ)) *
+      Clane) (Disorder.cstar M)
+     M.gamma k) ∧
+  (∀ (i : Fin (12 : ℕ)) (omega : Cutoff.CutoffSample d),
+    (0 : ℝ) ≤
+     ![headRare, bandRare, deepRare, afterRare, waveBounded, waveRare,
+       probeSharpFramedCollarBaseTraceLane M R (↑E : ℝ)
+        (collarBandMeanDepth M (↑E : ℝ)),
+       fun (omega : Cutoff.CutoffSample d) =>
+       ∑ j : Fin d,
+        ∑' (n : ℕ),
+         Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ)
+          bfaProfileB
+          (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ)) (basisVec
+           j)
+          (Affine.superposedGradConst d)
+          (fun (eta : Cutoff.CutoffSample d) =>
+           Multiscale.waveHeadTerm M R.scale (↑E : ℝ) bfaProfileB
+             (probeSharpLayerAnchor R.scale bfaProfileB
+              (collarBandMeanDepth M (↑E : ℝ)) n)
+             eta ^
+            (2 : ℕ))
+          (Cutoff.translateCutoffSample (triadicCubeShift R) omega),
+       probeSharpFramedCollarBandMeanTunedTraceLane M m R (↑E : ℝ),
+       probeSharpFramedCollarDeepTailTraceLane M m R (↑E : ℝ),
+       probeSharpFramedCollarAfterBandTraceLane M m R (↑E : ℝ),
+       fun (omega : Cutoff.CutoffSample d) =>
+       ∑ j : Fin d,
+        ∑' (n : ℕ),
+         Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ)
+          bfaProfileB
+          (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ)) (basisVec
+           j)
+          (Affine.superposedGradConst d)
+          (fun (eta : Cutoff.CutoffSample d) =>
+           Multiscale.waveTailTerm M R.scale (↑E : ℝ) bfaProfileB
+            R.scale
+             (probeSharpLayerAnchor R.scale bfaProfileB
+              (collarBandMeanDepth M (↑E : ℝ)) n)
+             eta ^
+            (2 : ℕ))
+          (Cutoff.translateCutoffSample (triadicCubeShift R) omega)]
+      i omega) ∧
+  superposedFluxUpperPerDescendant_comparisonBounds4_tail2 d M m E sigma Clane k R headRare bandRare
+  deepRare afterRare waveBounded waveRare
+
 private abbrev superposedFluxUpperPerDescendant_comparisonBounds4_statement : Prop :=
   ∀ {d : ℕ} (M : ABKModel d) (m : ℤ) (E : { E : ℝ // (1 : ℝ) ≤ E })
-   (_ : Frozen.Section3.inductionState M (m - (1 : ℤ)) E) (sigma Clane : ℝ) (_ : (0 : ℝ) < sigma)
-   (_ : sigma ≤ (1 / 2 : ℝ)) (_ : max (Real.exp (Clane / sigma)) (Disorder.cstar M)⁻¹ ≤ (↑E : ℝ))
-   (_ : (↑E : ℝ) ≤ M.gamma ^ (-(1 / 5 : ℝ))) (_ : (0 : ℝ) < Clane)
-   (_ : probeSharpWaveTailTunedOutputConst d ≤ Clane) (_ : profileAuxiliaryConst d ≤ Clane)
-   (_ : collarBandMeanDepthThreshold d ≤ Clane) (k : ℕ) (R : TriadicCube d)
-   (_ : R ∈ descendantsAtScale (originCube d m) (m - (1 : ℤ) - (↑k : ℤ))) (_ : (2 : ℕ) ≤ d)
-   (headOrdinary headRare : Cutoff.CutoffSample d → ℝ) (headOrdinaryScale headRareScale : ℝ)
-   (_ : ∀ (omega : Cutoff.CutoffSample d), (0 : ℝ) ≤ headOrdinary omega)
-   (_ : Measurable headOrdinary)
-   (_ : ∀ (omega : Cutoff.CutoffSample d), (0 : ℝ) ≤ headRare omega)
-   (_ : Measurable headRare)
-   (_ :
+    (_ : Frozen.Section3.inductionState M (m - (1 : ℤ)) E) (sigma Clane : ℝ) (_ : (0 : ℝ) < sigma)
+    (_ : sigma ≤ (1 / 2 : ℝ)) (_ : max (Real.exp (Clane / sigma)) (Disorder.cstar M)⁻¹ ≤ (↑E : ℝ))
+    (_ : (↑E : ℝ) ≤ M.gamma ^ (-(1 / 5 : ℝ))) (_ : (0 : ℝ) < Clane)
+    (_ : probeSharpWaveTailTunedOutputConst d ≤ Clane) (_ : profileAuxiliaryConst d ≤ Clane)
+    (_ : collarBandMeanDepthThreshold d ≤ Clane) (k : ℕ) (R : TriadicCube d)
+    (_ : R ∈ descendantsAtScale (originCube d m) (m - (1 : ℤ) - (↑k : ℤ))) (_ : (2 : ℕ) ≤ d)
+    (headOrdinary headRare : Cutoff.CutoffSample d → ℝ) (headOrdinaryScale headRareScale : ℝ)
+    (_ : ∀ (omega : Cutoff.CutoffSample d), (0 : ℝ) ≤ headOrdinary omega)
+    (_ : Measurable headOrdinary)
+    (_ : ∀ (omega : Cutoff.CutoffSample d), (0 : ℝ) ≤ headRare omega)
+    (_ : Measurable headRare)
+    (_ :
     IndependentSums.IsBigOWith (↑(Cutoff.cutoffSampleLaw M) : Measure (Cutoff.CutoffSample d))
      (IndependentSums.gammaSigma (1 : ℝ)) headOrdinary headOrdinaryScale)
-   (_ : headOrdinaryScale ≤ upperSaturatedPerCubeAmplitude Clane (Disorder.cstar M) M.gamma k)
-   (_ :
+    (_ : headOrdinaryScale ≤ upperSaturatedPerCubeAmplitude Clane (Disorder.cstar M) M.gamma k)
+    (_ :
     IndependentSums.IsBigOWith (↑(Cutoff.cutoffSampleLaw M) : Measure (Cutoff.CutoffSample d))
      (IndependentSums.gammaSigma (((1 : ℝ) - sigma) / (3 : ℝ))) headRare headRareScale)
-   (_ : headRareScale ≤ Real.exp (-(Clane⁻¹ * ((↑E : ℝ)⁻¹ ^ (2 : ℕ) * M.gamma⁻¹))) ^ (8 : ℕ))
-   (bandRare : Cutoff.CutoffSample d → ℝ) (bandRareScale : ℝ)
-   (_ : ∀ (omega : Cutoff.CutoffSample d), (0 : ℝ) ≤ bandRare omega)
-   (_ : Measurable bandRare)
-   (_ :
+    (_ : headRareScale ≤ Real.exp (-(Clane⁻¹ * ((↑E : ℝ)⁻¹ ^ (2 : ℕ) * M.gamma⁻¹))) ^ (8 : ℕ))
+    (bandRare : Cutoff.CutoffSample d → ℝ) (bandRareScale : ℝ)
+    (_ : ∀ (omega : Cutoff.CutoffSample d), (0 : ℝ) ≤ bandRare omega)
+    (_ : Measurable bandRare)
+    (_ :
     IndependentSums.IsBigOWith (↑(Cutoff.cutoffSampleLaw M) : Measure (Cutoff.CutoffSample d))
      (IndependentSums.gammaSigma (((1 : ℝ) - sigma) / (3 : ℝ))) bandRare bandRareScale)
-   (_ : bandRareScale ≤ Real.exp (-(Clane⁻¹ * ((↑E : ℝ)⁻¹ ^ (2 : ℕ) * M.gamma⁻¹))) ^ (8 : ℕ))
-   (deepOrdinary deepRare : Cutoff.CutoffSample d → ℝ) (deepOrdinaryScale deepRareScale : ℝ)
-   (_ : ∀ (omega : Cutoff.CutoffSample d), (0 : ℝ) ≤ deepOrdinary omega)
-   (_ : Measurable deepOrdinary)
-   (_ : ∀ (omega : Cutoff.CutoffSample d), (0 : ℝ) ≤ deepRare omega)
-   (_ : Measurable deepRare)
-   (_ :
+    (_ : bandRareScale ≤ Real.exp (-(Clane⁻¹ * ((↑E : ℝ)⁻¹ ^ (2 : ℕ) * M.gamma⁻¹))) ^ (8 : ℕ))
+    (deepOrdinary deepRare : Cutoff.CutoffSample d → ℝ) (deepOrdinaryScale deepRareScale : ℝ)
+    (_ : ∀ (omega : Cutoff.CutoffSample d), (0 : ℝ) ≤ deepOrdinary omega)
+    (_ : Measurable deepOrdinary)
+    (_ : ∀ (omega : Cutoff.CutoffSample d), (0 : ℝ) ≤ deepRare omega)
+    (_ : Measurable deepRare)
+    (_ :
     IndependentSums.IsBigOWith (↑(Cutoff.cutoffSampleLaw M) : Measure (Cutoff.CutoffSample d))
      (IndependentSums.gammaSigma (1 : ℝ)) deepOrdinary deepOrdinaryScale)
-   (_ : deepOrdinaryScale ≤ upperSaturatedPerCubeAmplitude Clane (Disorder.cstar M) M.gamma k)
-   (_ :
+    (_ : deepOrdinaryScale ≤ upperSaturatedPerCubeAmplitude Clane (Disorder.cstar M) M.gamma k)
+    (_ :
     IndependentSums.IsBigOWith (↑(Cutoff.cutoffSampleLaw M) : Measure (Cutoff.CutoffSample d))
      (IndependentSums.gammaSigma (((1 : ℝ) - sigma) / (3 : ℝ))) deepRare deepRareScale)
-   (_ : deepRareScale ≤ Real.exp (-(Clane⁻¹ * ((↑E : ℝ)⁻¹ ^ (2 : ℕ) * M.gamma⁻¹))) ^ (8 : ℕ))
-   (afterOrdinary afterRare : Cutoff.CutoffSample d → ℝ) (afterOrdinaryScale afterRareScale : ℝ)
-   (_ : ∀ (omega : Cutoff.CutoffSample d), (0 : ℝ) ≤ afterOrdinary omega)
-   (_ : Measurable afterOrdinary)
-   (_ : ∀ (omega : Cutoff.CutoffSample d), (0 : ℝ) ≤ afterRare omega)
-   (_ : Measurable afterRare)
-   (_ :
+    (_ : deepRareScale ≤ Real.exp (-(Clane⁻¹ * ((↑E : ℝ)⁻¹ ^ (2 : ℕ) * M.gamma⁻¹))) ^ (8 : ℕ))
+    (afterOrdinary afterRare : Cutoff.CutoffSample d → ℝ) (afterOrdinaryScale afterRareScale : ℝ)
+    (_ : ∀ (omega : Cutoff.CutoffSample d), (0 : ℝ) ≤ afterOrdinary omega)
+    (_ : Measurable afterOrdinary)
+    (_ : ∀ (omega : Cutoff.CutoffSample d), (0 : ℝ) ≤ afterRare omega)
+    (_ : Measurable afterRare)
+    (_ :
     IndependentSums.IsBigOWith (↑(Cutoff.cutoffSampleLaw M) : Measure (Cutoff.CutoffSample d))
      (IndependentSums.gammaSigma (1 : ℝ)) afterOrdinary afterOrdinaryScale)
-   (_ : afterOrdinaryScale ≤ upperSaturatedPerCubeAmplitude Clane (Disorder.cstar M) M.gamma k)
-   (_ :
+    (_ : afterOrdinaryScale ≤ upperSaturatedPerCubeAmplitude Clane (Disorder.cstar M) M.gamma k)
+    (_ :
     IndependentSums.IsBigOWith (↑(Cutoff.cutoffSampleLaw M) : Measure (Cutoff.CutoffSample d))
      (IndependentSums.gammaSigma (((1 : ℝ) - sigma) / (3 : ℝ))) afterRare afterRareScale)
-   (_ :
+    (_ :
     afterRareScale ≤
      (3 : ℝ) ^ (M.gamma * (↑(k + (1 : ℕ)) : ℝ)) * Real.exp (-(Clane⁻¹ * ((↑E : ℝ)⁻¹ ^ (2 : ℕ)
       * M.gamma⁻¹))) ^ (8 : ℕ))
-   (_ :
+    (_ :
     have laneX : ℝ := (↑E : ℝ)⁻¹ ^ (2 : ℕ) * M.gamma⁻¹;
     have _ : ℝ := Real.exp (-(Clane⁻¹ * laneX));
     IndependentSums.IsBigOWith (↑(Cutoff.cutoffSampleLaw M) : Measure (Cutoff.CutoffSample d))
@@ -421,7 +969,7 @@ private abbrev superposedFluxUpperPerDescendant_comparisonBounds4_statement : Pr
      (probeSharpFramedCollarBaseTraceLane M R (↑E : ℝ) (collarBandMeanDepth M (↑E : ℝ)))
      ((3 : ℝ) ^ (M.gamma * ((↑k : ℝ) + (1 : ℝ))) *
       Real.exp (-(Clane⁻¹ * ((↑E : ℝ)⁻¹ ^ (2 : ℕ) * M.gamma⁻¹))) ^ (8 : ℕ)))
-   (_ :
+    (_ :
     ∀ (omega : Cutoff.CutoffSample d),
      (0 : ℝ) ≤
       (fun (omega : Cutoff.CutoffSample d) =>
@@ -437,7 +985,7 @@ private abbrev superposedFluxUpperPerDescendant_comparisonBounds4_statement : Pr
              (2 : ℕ))
            (Cutoff.translateCutoffSample (triadicCubeShift R) omega))
        omega)
-   (_ :
+    (_ :
     Measurable fun (omega : Cutoff.CutoffSample d) =>
      ∑ j : Fin d,
       ∑' (n : ℕ),
@@ -450,7 +998,7 @@ private abbrev superposedFluxUpperPerDescendant_comparisonBounds4_statement : Pr
             n) eta ^
           (2 : ℕ))
         (Cutoff.translateCutoffSample (triadicCubeShift R) omega))
-   (_ :
+    (_ :
     IndependentSums.IsBigOWith (↑(Cutoff.cutoffSampleLaw M) : Measure (Cutoff.CutoffSample d))
      (IndependentSums.gammaSigma (((1 : ℝ) - sigma) / (3 : ℝ)))
      (fun (omega : Cutoff.CutoffSample d) =>
@@ -467,1574 +1015,1106 @@ private abbrev superposedFluxUpperPerDescendant_comparisonBounds4_statement : Pr
          (Cutoff.translateCutoffSample (triadicCubeShift R) omega))
      ((3 : ℝ) ^ (M.gamma * ((↑k : ℝ) + (1 : ℝ))) *
       Real.exp (-(Clane⁻¹ * ((↑E : ℝ)⁻¹ ^ (2 : ℕ) * M.gamma⁻¹))) ^ (8 : ℕ))),
-   let _ : Cutoff.CutoffSample d → ℝ :=
+  let _ : Cutoff.CutoffSample d → ℝ :=
     probeSharpFramedCollarBaseTraceLane M R (↑E : ℝ) (collarBandMeanDepth M (↑E : ℝ));
-   let _ : Cutoff.CutoffSample d → ℝ := fun (omega : Cutoff.CutoffSample d) =>
+  let _ : Cutoff.CutoffSample d → ℝ := fun (omega : Cutoff.CutoffSample d) =>
     ∑ j : Fin d,
-     ∑' (n : ℕ),
-      Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ) bfaProfileB
-       (collarBandMeanDepth M (↑E : ℝ)) n
-       (m - (1 : ℤ)) (basisVec j) (Affine.superposedGradConst d)
-       (fun (eta : Cutoff.CutoffSample d) =>
-        Multiscale.waveHeadTerm M R.scale (↑E : ℝ) bfaProfileB
-          (probeSharpLayerAnchor R.scale bfaProfileB (collarBandMeanDepth M (↑E : ℝ)) n)
-           eta ^
-         (2 : ℕ))
-       (Cutoff.translateCutoffSample (triadicCubeShift R) omega);
-   let _ : Cutoff.CutoffSample d → ℝ := probeSharpFramedCollarBandMeanTunedTraceLane M m R (↑E
+    ∑' (n : ℕ),
+     Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ) bfaProfileB
+      (collarBandMeanDepth M (↑E : ℝ)) n
+      (m - (1 : ℤ)) (basisVec j) (Affine.superposedGradConst d)
+      (fun (eta : Cutoff.CutoffSample d) =>
+       Multiscale.waveHeadTerm M R.scale (↑E : ℝ) bfaProfileB
+         (probeSharpLayerAnchor R.scale bfaProfileB (collarBandMeanDepth M (↑E : ℝ)) n)
+          eta ^
+        (2 : ℕ))
+      (Cutoff.translateCutoffSample (triadicCubeShift R) omega);
+  let _ : Cutoff.CutoffSample d → ℝ := probeSharpFramedCollarBandMeanTunedTraceLane M m R (↑E
     : ℝ);
-   let _ : Cutoff.CutoffSample d → ℝ := probeSharpFramedCollarDeepTailTraceLane M m R (↑E : ℝ);
-   let _ : Cutoff.CutoffSample d → ℝ := probeSharpFramedCollarAfterBandTraceLane M m R (↑E : ℝ);
-   ∀
+  let _ : Cutoff.CutoffSample d → ℝ := probeSharpFramedCollarDeepTailTraceLane M m R (↑E : ℝ);
+  let _ : Cutoff.CutoffSample d → ℝ := probeSharpFramedCollarAfterBandTraceLane M m R (↑E : ℝ);
+  ∀ (_ :
+    have eps : ℝ := Real.exp (-(Clane⁻¹ * ((↑E : ℝ)⁻¹ ^ (2 : ℕ) * M.gamma⁻¹)));
+    IndependentSums.IsBigOWith (↑(Cutoff.cutoffSampleLaw M) : Measure (Cutoff.CutoffSample d))
+    (IndependentSums.gammaSigma (upperProfileTargetSigma sigma))
+    (probeSharpFramedCollarBandMeanTunedTraceLane M m R (↑E : ℝ))
+    ((3 : ℝ) ^ (M.gamma * ((↑k : ℝ) + (1 : ℝ))) * eps ^ (8 : ℕ))),
+  superposedFluxUpperPerDescendant_comparisonBounds4_tail1 d M m E sigma Clane k R headOrdinary
+  headRare bandRare deepOrdinary deepRare afterOrdinary afterRare
+/-- Continuation of the statement `superposedFluxUpperPerDescendant_comparisonBounds5_statement`. -/
+private abbrev superposedFluxUpperPerDescendant_comparisonBounds5_tail4
+    (d : ℕ) (M : ABKModel d) (m : ℤ) (E : { E : ℝ // (1 : ℝ) ≤ E }) (Cblock : ℝ) (R : TriadicCube d)
+    (bandOrdinary : Cutoff.CutoffSample d → ℝ) (Uone : Cutoff.CutoffSample d → ℝ)
+    (Uexp : Cutoff.CutoffSample d → ℝ) : Prop :=
+  ∀ (_ :
+    ∀ (omega : Cutoff.CutoffSample d),
+      ENNReal.ofReal (Multiscale.probeSharpGoodBaseConst d) + ENNReal.ofReal
+        (bandOrdinary omega) ≤
+        ENNReal.ofReal Cblock)
+    (_ : (0 : ℝ) ≤ Cblock)
     (_ :
-     have eps : ℝ := Real.exp (-(Clane⁻¹ * ((↑E : ℝ)⁻¹ ^ (2 : ℕ) * M.gamma⁻¹)));
-     IndependentSums.IsBigOWith (↑(Cutoff.cutoffSampleLaw M) : Measure (Cutoff.CutoffSample d))
-      (IndependentSums.gammaSigma (upperProfileTargetSigma sigma))
-      (probeSharpFramedCollarBandMeanTunedTraceLane M m R (↑E : ℝ))
-      ((3 : ℝ) ^ (M.gamma * ((↑k : ℝ) + (1 : ℝ))) * eps ^ (8 : ℕ)))
-    (_ :
-     IndependentSums.IsBigOWith (↑(Cutoff.cutoffSampleLaw M) : Measure (Cutoff.CutoffSample d))
-      (IndependentSums.gammaSigma (((1 : ℝ) - sigma) / (3 : ℝ)))
-      (probeSharpFramedCollarDeepTailTraceLane M m R (↑E : ℝ))
-      ((3 : ℝ) ^ (M.gamma * ((↑k : ℝ) + (1 : ℝ))) *
-       Real.exp (-(Clane⁻¹ * ((↑E : ℝ)⁻¹ ^ (2 : ℕ) * M.gamma⁻¹))) ^ (8 : ℕ)))
-    (_ :
-     ∀ (omega : Cutoff.CutoffSample d), (0 : ℝ) ≤ probeSharpFramedCollarAfterBandTraceLane M
-      m R (↑E : ℝ) omega)
-    (_ : Measurable (probeSharpFramedCollarAfterBandTraceLane M m R (↑E : ℝ)))
-    (_ :
-     IndependentSums.IsBigOWith (↑(Cutoff.cutoffSampleLaw M) : Measure (Cutoff.CutoffSample d))
-      (IndependentSums.gammaSigma (upperProfileTargetSigma sigma))
-      (probeSharpFramedCollarAfterBandTraceLane M m R (↑E : ℝ))
-      ((3 : ℝ) ^ (M.gamma * ((↑k : ℝ) + (1 : ℝ))) *
-       Real.exp (-(Clane⁻¹ * ((↑E : ℝ)⁻¹ ^ (2 : ℕ) * M.gamma⁻¹))) ^ (8 : ℕ))),
-    let collarWave : Cutoff.CutoffSample d → ℝ := fun (omega : Cutoff.CutoffSample d) =>
-     ∑ j : Fin d,
-      ∑' (n : ℕ),
-       Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ) bfaProfileB
-        (collarBandMeanDepth M (↑E : ℝ)) n
-        (m - (1 : ℤ)) (basisVec j) (Affine.superposedGradConst d)
-        (fun (eta : Cutoff.CutoffSample d) =>
-         Multiscale.waveTailTerm M R.scale (↑E : ℝ) bfaProfileB R.scale
-           (probeSharpLayerAnchor R.scale bfaProfileB (collarBandMeanDepth M (↑E : ℝ))
-            n) eta ^
-          (2 : ℕ))
-        (Cutoff.translateCutoffSample (triadicCubeShift R) omega);
-    ∀
-     (_ :
-      (∀ (omega : Cutoff.CutoffSample d), (0 : ℝ) ≤ collarWave omega) ∧
-       Measurable collarWave ∧
-        (∀ᵐ (omega : Cutoff.CutoffSample d) ∂(↑(Cutoff.cutoffSampleLaw M) : Measure
-         (Cutoff.CutoffSample d)),
-          ENNReal.ofReal (collarWave omega) =
-           ∑ j : Fin d,
-            ∑' (n : ℕ),
-             ENNReal.ofReal
-              (Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ)
-               bfaProfileB
-               (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ)) (basisVec j)
-                (Affine.superposedGradConst d)
-               (fun (eta : Cutoff.CutoffSample d) =>
-                Multiscale.waveTailTerm M R.scale (↑E : ℝ) bfaProfileB R.scale
-                  (probeSharpLayerAnchor R.scale bfaProfileB
-                   (collarBandMeanDepth M (↑E : ℝ)) n) eta ^
-                 (2 : ℕ))
-               (Cutoff.translateCutoffSample (triadicCubeShift R) omega))) ∧
-         IndependentSums.IsBigOWith (↑(Cutoff.cutoffSampleLaw M) : Measure
-          (Cutoff.CutoffSample d))
-          (IndependentSums.gammaSigma (((1 : ℝ) - sigma) / (3 : ℝ))) collarWave
-          ((3 : ℝ) ^ (M.gamma * ((↑k : ℝ) + (1 : ℝ))) *
-           Real.exp (-(Clane⁻¹ * ((↑E : ℝ)⁻¹ ^ (2 : ℕ) * M.gamma⁻¹))) ^ (8 : ℕ))),
-     (∀ᵐ (omega : Cutoff.CutoffSample d) ∂(↑(Cutoff.cutoffSampleLaw M) : Measure
-      (Cutoff.CutoffSample d)),
-       ENNReal.ofReal (collarWave omega) =
-        ∑ j : Fin d,
-         ∑' (n : ℕ),
-          ENNReal.ofReal
-           (Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ) bfaProfileB
-            (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ)) (basisVec j)
-             (Affine.superposedGradConst d)
-            (fun (eta : Cutoff.CutoffSample d) =>
-             Multiscale.waveTailTerm M R.scale (↑E : ℝ) bfaProfileB R.scale
-               (probeSharpLayerAnchor R.scale bfaProfileB (collarBandMeanDepth M
-                (↑E : ℝ)) n) eta ^
-              (2 : ℕ))
-            (Cutoff.translateCutoffSample (triadicCubeShift R) omega))) ∧
-      ∃ (waveBounded : Cutoff.CutoffSample d → ℝ) (waveRare : Cutoff.CutoffSample d → ℝ),
-       (∀ᵐ (omega : Cutoff.CutoffSample d) ∂(↑(Cutoff.cutoffSampleLaw M) : Measure
-        (Cutoff.CutoffSample d)),
-         ∑ j : Fin d,
-           ∑' (n : ℕ),
+    ∀ (omega : Cutoff.CutoffSample d),
+      ∑ j : Fin d,
+          ∑' (n : ℕ),
             ENNReal.ofReal
-             (Multiscale.probeSharpFramedGoodWavePart M R.scale (↑E : ℝ) bfaProfileB
-              (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ)) (basisVec j)
-              (fun (eta : Cutoff.CutoffSample d) =>
-               Multiscale.waveTailTerm M R.scale (↑E : ℝ) bfaProfileB R.scale
-                 (probeSharpLayerAnchor R.scale bfaProfileB (collarBandMeanDepth
-                  M (↑E : ℝ)) n) eta ^
-                (2 : ℕ))
-              (Cutoff.translateCutoffSample (triadicCubeShift R) omega)) ≤
-          ENNReal.ofReal (waveBounded omega) + ENNReal.ofReal (waveRare omega)) ∧
-        (∀ (i : Fin (3 : ℕ)) (omega : Cutoff.CutoffSample d),
-          (0 : ℝ) ≤ ![headOrdinary, deepOrdinary, afterOrdinary] i omega) ∧
-         (∀ (omega : Cutoff.CutoffSample d),
-           (0 : ℝ) ≤
-            (fun (omega : Cutoff.CutoffSample d) =>
-              ∑ i : Fin (3 : ℕ), ![headOrdinary, deepOrdinary, afterOrdinary] i omega)
-             omega) ∧
-          (Measurable fun (omega : Cutoff.CutoffSample d) =>
-            ∑ i : Fin (3 : ℕ), ![headOrdinary, deepOrdinary, afterOrdinary] i omega) ∧
-           IndependentSums.IsBigOWith (↑(Cutoff.cutoffSampleLaw M) : Measure
-            (Cutoff.CutoffSample d))
-             (IndependentSums.gammaSigma (1 : ℝ))
-             (fun (omega : Cutoff.CutoffSample d) =>
-              ∑ i : Fin (3 : ℕ), ![headOrdinary, deepOrdinary, afterOrdinary] i omega)
-             (upperSaturatedPerCubeAmplitude
-              (((12 : ℝ) + (12 : ℝ) * IndependentSums.gammaTriangleConst (1 : ℝ)) *
-               Clane) (Disorder.cstar M)
-              M.gamma k) ∧
-            (∀ (i : Fin (12 : ℕ)) (omega : Cutoff.CutoffSample d),
-              (0 : ℝ) ≤
-               ![headRare, bandRare, deepRare, afterRare, waveBounded, waveRare,
-                 probeSharpFramedCollarBaseTraceLane M R (↑E : ℝ)
-                  (collarBandMeanDepth M (↑E : ℝ)),
-                 fun (omega : Cutoff.CutoffSample d) =>
-                 ∑ j : Fin d,
-                  ∑' (n : ℕ),
-                   Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ)
-                    bfaProfileB
-                    (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ)) (basisVec
-                     j)
-                    (Affine.superposedGradConst d)
-                    (fun (eta : Cutoff.CutoffSample d) =>
-                     Multiscale.waveHeadTerm M R.scale (↑E : ℝ) bfaProfileB
-                       (probeSharpLayerAnchor R.scale bfaProfileB
-                        (collarBandMeanDepth M (↑E : ℝ)) n)
-                       eta ^
-                      (2 : ℕ))
-                    (Cutoff.translateCutoffSample (triadicCubeShift R) omega),
-                 probeSharpFramedCollarBandMeanTunedTraceLane M m R (↑E : ℝ),
-                 probeSharpFramedCollarDeepTailTraceLane M m R (↑E : ℝ),
-                 probeSharpFramedCollarAfterBandTraceLane M m R (↑E : ℝ),
-                 fun (omega : Cutoff.CutoffSample d) =>
-                 ∑ j : Fin d,
-                  ∑' (n : ℕ),
-                   Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ)
-                    bfaProfileB
-                    (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ)) (basisVec
-                     j)
-                    (Affine.superposedGradConst d)
-                    (fun (eta : Cutoff.CutoffSample d) =>
-                     Multiscale.waveTailTerm M R.scale (↑E : ℝ) bfaProfileB
-                      R.scale
-                       (probeSharpLayerAnchor R.scale bfaProfileB
-                        (collarBandMeanDepth M (↑E : ℝ)) n)
-                       eta ^
-                      (2 : ℕ))
-                    (Cutoff.translateCutoffSample (triadicCubeShift R) omega)]
-                i omega) ∧
-             (∀ (omega : Cutoff.CutoffSample d),
-               (0 : ℝ) ≤
-                (fun (omega : Cutoff.CutoffSample d) =>
-                  ∑ i : Fin (12 : ℕ),
-                   ![headRare, bandRare, deepRare, afterRare, waveBounded,
-                    waveRare,
-                     probeSharpFramedCollarBaseTraceLane M R (↑E : ℝ)
-                      (collarBandMeanDepth M (↑E : ℝ)),
-                     fun (omega : Cutoff.CutoffSample d) =>
-                     ∑ j : Fin d,
-                      ∑' (n : ℕ),
-                       Multiscale.probeSharpFramedCollarWavePart M R.scale
-                        (↑E : ℝ) bfaProfileB
-                        (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ))
-                         (basisVec j)
-                        (Affine.superposedGradConst d)
-                        (fun (eta : Cutoff.CutoffSample d) =>
-                         Multiscale.waveHeadTerm M R.scale (↑E : ℝ)
-                          bfaProfileB
-                           (probeSharpLayerAnchor R.scale bfaProfileB
-                            (collarBandMeanDepth M (↑E : ℝ)) n)
-                           eta ^
-                          (2 : ℕ))
-                        (Cutoff.translateCutoffSample (triadicCubeShift R)
-                         omega),
-                     probeSharpFramedCollarBandMeanTunedTraceLane M m R (↑E :
-                      ℝ),
-                     probeSharpFramedCollarDeepTailTraceLane M m R (↑E : ℝ),
-                     probeSharpFramedCollarAfterBandTraceLane M m R (↑E : ℝ),
-                     fun (omega : Cutoff.CutoffSample d) =>
-                     ∑ j : Fin d,
-                      ∑' (n : ℕ),
-                       Multiscale.probeSharpFramedCollarWavePart M R.scale
-                        (↑E : ℝ) bfaProfileB
-                        (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ))
-                         (basisVec j)
-                        (Affine.superposedGradConst d)
-                        (fun (eta : Cutoff.CutoffSample d) =>
-                         Multiscale.waveTailTerm M R.scale (↑E : ℝ)
-                          bfaProfileB R.scale
-                           (probeSharpLayerAnchor R.scale bfaProfileB
-                            (collarBandMeanDepth M (↑E : ℝ)) n)
-                           eta ^
-                          (2 : ℕ))
-                        (Cutoff.translateCutoffSample (triadicCubeShift R)
-                         omega)]
-                    i omega)
-                 omega) ∧
-              (Measurable fun (omega : Cutoff.CutoffSample d) =>
-                ∑ i : Fin (12 : ℕ),
-                 ![headRare, bandRare, deepRare, afterRare, waveBounded, waveRare,
-                   probeSharpFramedCollarBaseTraceLane M R (↑E : ℝ)
-                    (collarBandMeanDepth M (↑E : ℝ)),
-                   fun (omega : Cutoff.CutoffSample d) =>
-                   ∑ j : Fin d,
-                    ∑' (n : ℕ),
-                     Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E
-                      : ℝ) bfaProfileB
-                      (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ))
-                       (basisVec j)
-                      (Affine.superposedGradConst d)
-                      (fun (eta : Cutoff.CutoffSample d) =>
-                       Multiscale.waveHeadTerm M R.scale (↑E : ℝ) bfaProfileB
-                         (probeSharpLayerAnchor R.scale bfaProfileB
-                          (collarBandMeanDepth M (↑E : ℝ)) n)
-                         eta ^
-                        (2 : ℕ))
-                      (Cutoff.translateCutoffSample (triadicCubeShift R)
-                       omega),
-                   probeSharpFramedCollarBandMeanTunedTraceLane M m R (↑E : ℝ),
-                   probeSharpFramedCollarDeepTailTraceLane M m R (↑E : ℝ),
-                   probeSharpFramedCollarAfterBandTraceLane M m R (↑E : ℝ),
-                   fun (omega : Cutoff.CutoffSample d) =>
-                   ∑ j : Fin d,
-                    ∑' (n : ℕ),
-                     Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E
-                      : ℝ) bfaProfileB
-                      (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ))
-                       (basisVec j)
-                      (Affine.superposedGradConst d)
-                      (fun (eta : Cutoff.CutoffSample d) =>
-                       Multiscale.waveTailTerm M R.scale (↑E : ℝ)
-                        bfaProfileB R.scale
-                         (probeSharpLayerAnchor R.scale bfaProfileB
-                          (collarBandMeanDepth M (↑E : ℝ)) n)
-                         eta ^
-                        (2 : ℕ))
-                      (Cutoff.translateCutoffSample (triadicCubeShift R)
-                       omega)]
-                  i omega) ∧
-               IndependentSums.IsBigOWith (↑(Cutoff.cutoffSampleLaw M) : Measure
-                (Cutoff.CutoffSample d))
-                 (IndependentSums.gammaSigma (((1 : ℝ) - sigma) / (3 : ℝ)))
-                 (fun (omega : Cutoff.CutoffSample d) =>
-                  ∑ i : Fin (12 : ℕ),
-                   ![headRare, bandRare, deepRare, afterRare, waveBounded,
-                    waveRare,
-                     probeSharpFramedCollarBaseTraceLane M R (↑E : ℝ)
-                      (collarBandMeanDepth M (↑E : ℝ)),
-                     fun (omega : Cutoff.CutoffSample d) =>
-                     ∑ j : Fin d,
-                      ∑' (n : ℕ),
-                       Multiscale.probeSharpFramedCollarWavePart M R.scale
-                        (↑E : ℝ) bfaProfileB
-                        (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ))
-                         (basisVec j)
-                        (Affine.superposedGradConst d)
-                        (fun (eta : Cutoff.CutoffSample d) =>
-                         Multiscale.waveHeadTerm M R.scale (↑E : ℝ)
-                          bfaProfileB
-                           (probeSharpLayerAnchor R.scale bfaProfileB
-                            (collarBandMeanDepth M (↑E : ℝ)) n)
-                           eta ^
-                          (2 : ℕ))
-                        (Cutoff.translateCutoffSample (triadicCubeShift R)
-                         omega),
-                     probeSharpFramedCollarBandMeanTunedTraceLane M m R (↑E :
-                      ℝ),
-                     probeSharpFramedCollarDeepTailTraceLane M m R (↑E : ℝ),
-                     probeSharpFramedCollarAfterBandTraceLane M m R (↑E : ℝ),
-                     fun (omega : Cutoff.CutoffSample d) =>
-                     ∑ j : Fin d,
-                      ∑' (n : ℕ),
-                       Multiscale.probeSharpFramedCollarWavePart M R.scale
-                        (↑E : ℝ) bfaProfileB
-                        (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ))
-                         (basisVec j)
-                        (Affine.superposedGradConst d)
-                        (fun (eta : Cutoff.CutoffSample d) =>
-                         Multiscale.waveTailTerm M R.scale (↑E : ℝ)
-                          bfaProfileB R.scale
-                           (probeSharpLayerAnchor R.scale bfaProfileB
-                            (collarBandMeanDepth M (↑E : ℝ)) n)
-                           eta ^
-                          (2 : ℕ))
-                        (Cutoff.translateCutoffSample (triadicCubeShift R)
-                         omega)]
-                    i omega)
-                 ((12 : ℝ) * upperAfterBandRareTriangleConst *
-                  ((3 : ℝ) ^ (M.gamma * ((↑k : ℝ) + (1 : ℝ))) *
-                   Real.exp (-(Clane⁻¹ * ((↑E : ℝ)⁻¹ ^ (2 : ℕ) * M.gamma⁻¹))) ^
-                    (8 : ℕ))) ∧
-                ∑ j : Fin d,
-                   ∑' (n : ℕ),
-                    ENNReal.ofReal (Multiscale.probeSharpFramedGoodBaseTerm d
-                     n (basisVec j)) =
-                  ENNReal.ofReal (Multiscale.probeSharpGoodBaseConst d) ∧
-                 (∀ (omega : Cutoff.CutoffSample d),
-                   ∑ j : Fin d,
-                     ∑' (n : ℕ),
-                      ENNReal.ofReal
-                       (Multiscale.probeSharpFramedCollarBaseTerm M R.scale
-                        (↑E : ℝ) bfaProfileB
-                        (collarBandMeanDepth M (↑E : ℝ)) n (basisVec j)
-                        (Affine.superposedGradConst d)
-                        (Cutoff.translateCutoffSample (triadicCubeShift R)
-                         omega)) =
-                    ENNReal.ofReal
-                     (probeSharpFramedCollarBaseTraceLane M R (↑E : ℝ)
-                      (collarBandMeanDepth M (↑E : ℝ))
-                      omega)) ∧
-                  (∀ (omega : Cutoff.CutoffSample d),
-                    probeSharpFramedCollarBandMeanTunedTraceENNRealLane M m R
-                     (↑E : ℝ) omega =
-                     ENNReal.ofReal
-                      (probeSharpFramedCollarBandMeanTunedTraceLane M m R
-                       (↑E : ℝ) omega)) ∧
-                   (∀ᵐ (omega :
-                     Cutoff.CutoffSample
-                      d) ∂(↑(Cutoff.cutoffSampleLaw M) : Measure
-                       (Cutoff.CutoffSample d)),
-                     ENNReal.ofReal (probeSharpFramedCollarDeepTailTraceLane
-                      M m R (↑E : ℝ) omega) =
-                      ∑ j : Fin d,
-                       ∑' (n : ℕ),
-                        ENNReal.ofReal
-                         (probeSharpFramedCollarDeepTailLayer M m R (↑E :
-                          ℝ) j n omega)) ∧
-                    (∀ (omega : Cutoff.CutoffSample d),
-                      ∑ i : Fin d,
-                        ∑' (a : ℕ),
-                         ENNReal.ofReal
-                          (Multiscale.probeSharpFramedMeanLayerEnvelope
-                           M R.scale (↑E : ℝ)
-                           bfaProfileB (collarBandMeanDepth M (↑E : ℝ))
-                            a (m - (1 : ℤ)) m
-                           (Cutoff.translateCutoffSample
-                            (triadicCubeShift R) omega) (basisVec i)
-                           (Affine.superposedGradConst d)) ≤
-                       ∑ i : Fin d,
-                        ∑' (a : ℕ),
-                         (ENNReal.ofReal
-                                     (Multiscale.probeSharpFramedGoodBaseTerm d a
-                                      (basisVec i)) +
-                                    ENNReal.ofReal
-                                     (Multiscale.probeSharpFramedGoodWavePart M R.scale
-                                      (↑E : ℝ) bfaProfileB
-                                      (collarBandMeanDepth M
-                                       (↑E : ℝ)) a (m - (1
-                                        : ℤ))
-                                      (basisVec i)
-                                      (fun (eta :
-                                       Cutoff.CutoffSample
-                                        d) =>
-                                       Multiscale.waveHeadTerm M R.scale (↑E : ℝ)
-                                         bfaProfileB
-                                         (probeSharpLayerAnchor R.scale bfaProfileB
-                                          (collarBandMeanDepth M (↑E : ℝ)) a)
-                                         eta ^
-                                        (2 : ℕ))
-                                      (Cutoff.translateCutoffSample
-                                       (triadicCubeShift R)
-                                        omega)) +
-                                   ENNReal.ofReal
-                                    (Multiscale.probeSharpFramedGoodWavePart M R.scale
-                                     (↑E : ℝ) bfaProfileB
-                                     (collarBandMeanDepth M
-                                      (↑E : ℝ)) a (m - (1 :
-                                       ℤ))
-                                     (basisVec i)
-                                     (fun (_eta :
-                                      Cutoff.CutoffSample d)
-                                       =>
-                                      waveBandMean
-                                       (probeDeepBandMeanAmplitude d)
-                                        M.gamma
-                                         (collarBandMeanDepth M (↑E : ℝ)) ^
-                                       (2 : ℕ))
-                                     (Cutoff.translateCutoffSample (triadicCubeShift R)
-                                      omega)) +
-                                  ENNReal.ofReal
-                                   (Multiscale.probeSharpFramedGoodWavePart M R.scale
-                                    (↑E : ℝ) bfaProfileB
-                                    (collarBandMeanDepth M (↑E
-                                     : ℝ)) a (m - (1 : ℤ))
-                                    (basisVec i)
-                                    (fun (eta :
-                                     Cutoff.CutoffSample d) =>
-                                     probeDeepBandGaugedTail
-                                      M (originCube d R.scale)
-                                       (probeSharpLayerAnchor R.scale bfaProfileB
-                                        (collarBandMeanDepth M (↑E : ℝ)) a)
-                                       (collarBandMeanDepth
-                                        M (↑E : ℝ))
-                                       (collarBandMeanDepth
-                                        M (↑E : ℝ)) eta ^
-                                      (2 : ℕ))
-                                    (Cutoff.translateCutoffSample (triadicCubeShift R)
-                                     omega)) +
-                                 ENNReal.ofReal
-                                  (Multiscale.probeSharpFramedGoodWavePart M R.scale
-                                   (↑E : ℝ) bfaProfileB
-                                    (collarBandMeanDepth M (↑E
-                                     : ℝ))
-                                   a (m - (1 : ℤ)) (basisVec i)
-                                   (fun (eta :
-                                    Cutoff.CutoffSample d) =>
-                                    probeSharpAfterBandTerm M
-                                     R.scale
-                                      (probeSharpLayerAnchor
-                                       R.scale bfaProfileB
-                                       (collarBandMeanDepth
-                                        M (↑E : ℝ)) a)
-                                      (collarBandMeanDepth M
-                                       (↑E : ℝ)) m eta ^
-                                     (2 : ℕ))
-                                   (Cutoff.translateCutoffSample (triadicCubeShift R)
-                                    omega)) +
-                                ENNReal.ofReal
-                                 (Multiscale.probeSharpFramedGoodWavePart M R.scale
-                                  (↑E : ℝ) bfaProfileB
-                                   (collarBandMeanDepth M (↑E :
-                                    ℝ)) a
-                                  (m - (1 : ℤ)) (basisVec i)
-                                  (fun (eta :
-                                   Cutoff.CutoffSample d) =>
-                                   Multiscale.waveTailTerm M
-                                    R.scale (↑E : ℝ) bfaProfileB
-                                     R.scale
-                                     (probeSharpLayerAnchor
-                                      R.scale bfaProfileB
-                                      (collarBandMeanDepth M
-                                       (↑E : ℝ)) a)
-                                     eta ^
-                                    (2 : ℕ))
-                                  (Cutoff.translateCutoffSample
-                                   (triadicCubeShift R)
-                                   omega)) +
-                               ENNReal.ofReal
-                                (Multiscale.probeSharpFramedCollarBaseTerm M R.scale
-                                 (↑E : ℝ) bfaProfileB
-                                  (collarBandMeanDepth M (↑E :
-                                   ℝ)) a
-                                 (basisVec i)
-                                  (Affine.superposedGradConst d)
-                                 (Cutoff.translateCutoffSample
-                                  (triadicCubeShift R)
-                                  omega)) +
-                              ENNReal.ofReal
-                               (Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ)
-                                bfaProfileB (collarBandMeanDepth M
-                                 (↑E : ℝ)) a (m - (1 : ℤ))
-                                (basisVec i)
-                                 (Affine.superposedGradConst d)
-                                (fun (eta : Cutoff.CutoffSample d)
-                                 =>
-                                 Multiscale.waveHeadTerm M
-                                  R.scale (↑E : ℝ) bfaProfileB
-                                   (probeSharpLayerAnchor
-                                    R.scale bfaProfileB
-                                    (collarBandMeanDepth M (↑E
-                                     : ℝ)) a)
-                                   eta ^
-                                  (2 : ℕ))
-                                (Cutoff.translateCutoffSample
-                                 (triadicCubeShift R) omega)) +
-                             ENNReal.ofReal
-                              (Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ)
-                               bfaProfileB (collarBandMeanDepth M
-                                (↑E : ℝ)) a (m - (1 : ℤ))
-                               (basisVec i)
-                                (Affine.superposedGradConst d)
-                               (fun (_eta : Cutoff.CutoffSample d) =>
-                                waveBandMean
-                                 (probeDeepBandMeanAmplitude d)
-                                  M.gamma
-                                  (collarBandMeanDepth M (↑E :
-                                   ℝ)) ^
-                                 (2 : ℕ))
-                               (Cutoff.translateCutoffSample
-                                (triadicCubeShift R) omega)) +
-                            ENNReal.ofReal
-                             (Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ)
-                              bfaProfileB (collarBandMeanDepth M (↑E
-                               : ℝ)) a (m - (1 : ℤ))
-                              (basisVec i)
-                               (Affine.superposedGradConst d)
-                              (fun (eta : Cutoff.CutoffSample d) =>
-                               probeDeepBandGaugedTail M
-                                (originCube d R.scale)
-                                 (probeSharpLayerAnchor R.scale
-                                  bfaProfileB
-                                  (collarBandMeanDepth M (↑E :
-                                   ℝ)) a)
-                                 (collarBandMeanDepth M (↑E : ℝ))
-                                 (collarBandMeanDepth M (↑E : ℝ))
-                                  eta ^
-                                (2 : ℕ))
-                              (Cutoff.translateCutoffSample
-                               (triadicCubeShift R) omega)) +
-                           ENNReal.ofReal
-                            (Multiscale.probeSharpFramedCollarWavePart
-                             M R.scale (↑E : ℝ)
-                             bfaProfileB (collarBandMeanDepth M (↑E :
-                              ℝ)) a (m - (1 : ℤ))
-                             (basisVec i) (Affine.superposedGradConst
-                              d)
-                             (fun (eta : Cutoff.CutoffSample d) =>
-                              probeSharpAfterBandTerm M R.scale
-                                (probeSharpLayerAnchor R.scale
-                                 bfaProfileB
-                                 (collarBandMeanDepth M (↑E : ℝ))
-                                  a)
-                                (collarBandMeanDepth M (↑E : ℝ)) m
-                                 eta ^
-                               (2 : ℕ))
-                             (Cutoff.translateCutoffSample
-                              (triadicCubeShift R) omega)) +
-                          ENNReal.ofReal
-                           (Multiscale.probeSharpFramedCollarWavePart M
-                            R.scale (↑E : ℝ)
-                            bfaProfileB (collarBandMeanDepth M (↑E :
-                             ℝ)) a (m - (1 : ℤ))
-                            (basisVec i) (Affine.superposedGradConst d)
-                            (fun (eta : Cutoff.CutoffSample d) =>
-                             Multiscale.waveTailTerm M R.scale (↑E :
-                              ℝ) bfaProfileB R.scale
-                               (probeSharpLayerAnchor R.scale
-                                bfaProfileB
-                                (collarBandMeanDepth M (↑E : ℝ)) a)
-                               eta ^
-                              (2 : ℕ))
-                            (Cutoff.translateCutoffSample
-                             (triadicCubeShift R) omega))))
-
-private abbrev superposedFluxUpperPerDescendant_comparisonBounds5_statement : Prop :=
-    ∀ {d : ℕ} (M : ABKModel d) (m : ℤ) (E : { E : ℝ // (1 : ℝ) ≤ E }) (Clane : ℝ),
-      let Cblock : ℝ := ((12 : ℝ) + (12 : ℝ) * IndependentSums.gammaTriangleConst (1 : ℝ)) * Clane;
-      ∀ (k : ℕ) (R : TriadicCube d) (_ : R ∈ descendantsAtScale (originCube d m) (m - (1 : ℤ) -
-        (↑k : ℤ)))
-        (_ : (2 : ℕ) ≤ d)
-        (_ :
-          ∀ (k : ℕ),
-            ∀ R ∈ descendantsAtScale (originCube d m) (m - (1 : ℤ) - (↑k : ℤ)),
-              ∀ᵐ (omega : Cutoff.CutoffSample d) ∂(↑(Cutoff.cutoffSampleLaw M) : Measure
-                (Cutoff.CutoffSample d)),
-                ENNReal.ofReal (cutoffBBlockFamily M m (↑(Annealed.sigmaBar M (m - (1 : ℤ))) :
-                  ℝ)⁻¹ R omega) ≤
-                  ∑ j : Fin d,
-                    ∑' (n : ℕ),
-                      ENNReal.ofReal
-                        (Multiscale.probeSharpFramedMeanLayerEnvelope M R.scale (↑E : ℝ) bfaProfileB
-                          (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ)) m
-                          (Cutoff.translateCutoffSample (triadicCubeShift R) omega) (basisVec j)
-                          (Affine.superposedGradConst d)))
-        (headOrdinary headRare : Cutoff.CutoffSample d → ℝ)
-        (_ :
-          ∀ (omega : Cutoff.CutoffSample d),
-            ∑ j : Fin d,
-                ∑' (n : ℕ),
-                  ENNReal.ofReal
-                    (Multiscale.probeSharpFramedGoodWavePart M R.scale (↑E : ℝ) bfaProfileB
-                      (collarBandMeanDepth M (↑E : ℝ))
-                      n (m - (1 : ℤ)) (basisVec j)
-                      (fun (eta : Cutoff.CutoffSample d) =>
-                        Multiscale.waveHeadTerm M R.scale (↑E : ℝ) bfaProfileB
-                            (probeSharpLayerAnchor R.scale bfaProfileB (collarBandMeanDepth M (↑E
-                              : ℝ)) n) eta ^
-                          (2 : ℕ))
-                      (Cutoff.translateCutoffSample (triadicCubeShift R) omega)) ≤
-              ENNReal.ofReal (headOrdinary omega) + ENNReal.ofReal (headRare omega))
-        (bandOrdinary bandRare : Cutoff.CutoffSample d → ℝ)
-        (_ :
-          ∀ (omega : Cutoff.CutoffSample d),
-            ∑ j : Fin d,
-                ∑' (n : ℕ),
-                  ENNReal.ofReal
-                    (Multiscale.probeSharpFramedGoodWavePart M R.scale (↑E : ℝ) bfaProfileB
-                      (collarBandMeanDepth M (↑E : ℝ))
-                      n (m - (1 : ℤ)) (basisVec j)
-                      (fun (_eta : Cutoff.CutoffSample d) =>
-                        waveBandMean (probeDeepBandMeanAmplitude d) M.gamma (collarBandMeanDepth M
-                          (↑E : ℝ)) ^ (2 : ℕ))
-                      (Cutoff.translateCutoffSample (triadicCubeShift R) omega)) ≤
-              ENNReal.ofReal (bandOrdinary omega) + ENNReal.ofReal (bandRare omega))
-        (deepOrdinary deepRare : Cutoff.CutoffSample d → ℝ)
-        (_ :
-          ∀ᵐ (omega : Cutoff.CutoffSample d) ∂(↑(Cutoff.cutoffSampleLaw M) : Measure
-            (Cutoff.CutoffSample d)),
-            ∑ j : Fin d,
-                ∑' (n : ℕ),
-                  ENNReal.ofReal
-                    (Multiscale.probeSharpFramedGoodWavePart M R.scale (↑E : ℝ) bfaProfileB
-                      (collarBandMeanDepth M (↑E : ℝ))
-                      n (m - (1 : ℤ)) (basisVec j)
-                      (fun (eta : Cutoff.CutoffSample d) =>
-                        probeDeepBandGaugedTail M (originCube d R.scale)
-                            (probeSharpLayerAnchor R.scale bfaProfileB (collarBandMeanDepth M (↑E
-                              : ℝ)) n)
-                            (collarBandMeanDepth M (↑E : ℝ)) (collarBandMeanDepth M (↑E : ℝ)) eta ^
-                          (2 : ℕ))
-                      (Cutoff.translateCutoffSample (triadicCubeShift R) omega)) ≤
-              ENNReal.ofReal (deepOrdinary omega) + ENNReal.ofReal (deepRare omega))
-        (afterOrdinary afterRare : Cutoff.CutoffSample d → ℝ)
-        (_ :
-          ∀ᵐ (omega : Cutoff.CutoffSample d) ∂(↑(Cutoff.cutoffSampleLaw M) : Measure
-            (Cutoff.CutoffSample d)),
-            ∑ j : Fin d,
-                ∑' (n : ℕ),
-                  ENNReal.ofReal
-                    (Multiscale.probeSharpFramedGoodWavePart M R.scale (↑E : ℝ) bfaProfileB
-                      (collarBandMeanDepth M (↑E : ℝ))
-                      n (m - (1 : ℤ)) (basisVec j)
-                      (fun (eta : Cutoff.CutoffSample d) =>
-                        probeSharpAfterBandTerm M R.scale
-                            (probeSharpLayerAnchor R.scale bfaProfileB (collarBandMeanDepth M (↑E
-                              : ℝ)) n)
-                            (collarBandMeanDepth M (↑E : ℝ)) m eta ^
-                          (2 : ℕ))
-                      (Cutoff.translateCutoffSample (triadicCubeShift R) omega)) ≤
-              ENNReal.ofReal (afterOrdinary omega) + ENNReal.ofReal (afterRare omega))
-        (_ :
-          ∀ᵐ (omega : Cutoff.CutoffSample d) ∂(↑(Cutoff.cutoffSampleLaw M) : Measure
-            (Cutoff.CutoffSample d)),
-            ENNReal.ofReal
-                ((fun (omega : Cutoff.CutoffSample d) =>
-                    ∑ j : Fin d,
-                      ∑' (n : ℕ),
-                        Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ) bfaProfileB
-                          (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ)) (basisVec j)
-                            (Affine.superposedGradConst d)
-                          (fun (eta : Cutoff.CutoffSample d) =>
-                            Multiscale.waveHeadTerm M R.scale (↑E : ℝ) bfaProfileB
-                                (probeSharpLayerAnchor R.scale bfaProfileB (collarBandMeanDepth M
-                                  (↑E : ℝ)) n) eta ^
-                              (2 : ℕ))
-                          (Cutoff.translateCutoffSample (triadicCubeShift R) omega))
-                  omega) =
-              ∑ j : Fin d,
-                ∑' (n : ℕ),
-                  ENNReal.ofReal
-                    (Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ) bfaProfileB
-                      (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ)) (basisVec j)
-                        (Affine.superposedGradConst d)
-                      (fun (eta : Cutoff.CutoffSample d) =>
-                        Multiscale.waveHeadTerm M R.scale (↑E : ℝ) bfaProfileB
-                            (probeSharpLayerAnchor R.scale bfaProfileB (collarBandMeanDepth M (↑E
-                              : ℝ)) n) eta ^
-                          (2 : ℕ))
-                      (Cutoff.translateCutoffSample (triadicCubeShift R) omega))),
-        let collarBase : Cutoff.CutoffSample d → ℝ :=
-          probeSharpFramedCollarBaseTraceLane M R (↑E : ℝ) (collarBandMeanDepth M (↑E : ℝ));
-        let collarHead : Cutoff.CutoffSample d → ℝ := fun (omega : Cutoff.CutoffSample d) =>
-          ∑ j : Fin d,
-            ∑' (n : ℕ),
-              Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ) bfaProfileB
-                (collarBandMeanDepth M (↑E : ℝ)) n
-                (m - (1 : ℤ)) (basisVec j) (Affine.superposedGradConst d)
-                (fun (eta : Cutoff.CutoffSample d) =>
-                  Multiscale.waveHeadTerm M R.scale (↑E : ℝ) bfaProfileB
-                      (probeSharpLayerAnchor R.scale bfaProfileB (collarBandMeanDepth M (↑E : ℝ))
-                        n) eta ^
+              (Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ) bfaProfileB
+                (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ)) (basisVec j)
+                  (Affine.superposedGradConst d)
+                (fun (_eta : Cutoff.CutoffSample d) =>
+                  waveBandMean (probeDeepBandMeanAmplitude d) M.gamma
+                    (collarBandMeanDepth M (↑E : ℝ)) ^
                     (2 : ℕ))
-                (Cutoff.translateCutoffSample (triadicCubeShift R) omega);
-        let collarBand : Cutoff.CutoffSample d → ℝ := probeSharpFramedCollarBandMeanTunedTraceLane
-          M m R (↑E : ℝ);
-        let collarDeep : Cutoff.CutoffSample d → ℝ := probeSharpFramedCollarDeepTailTraceLane M m
-          R (↑E : ℝ);
-        let collarAfter : Cutoff.CutoffSample d → ℝ := probeSharpFramedCollarAfterBandTraceLane M
-          m R (↑E : ℝ);
-        ∀
-          (_ :
-            ∀ᵐ (omega : Cutoff.CutoffSample d) ∂(↑(Cutoff.cutoffSampleLaw M) : Measure
-              (Cutoff.CutoffSample d)),
-              ENNReal.ofReal (probeSharpFramedCollarAfterBandTraceLane M m R (↑E : ℝ) omega) =
-                ∑ j : Fin d,
-                  ∑' (n : ℕ),
-                    ENNReal.ofReal
-                      (Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ) bfaProfileB
-                        (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ)) (basisVec j)
-                          (Affine.superposedGradConst d)
-                        (fun (eta : Cutoff.CutoffSample d) =>
-                          probeSharpAfterBandTerm M R.scale
-                              (probeSharpLayerAnchor R.scale bfaProfileB (collarBandMeanDepth M
-                                (↑E : ℝ)) n)
-                              (collarBandMeanDepth M (↑E : ℝ)) m eta ^
-                            (2 : ℕ))
-                        (Cutoff.translateCutoffSample (triadicCubeShift R) omega))),
-          let collarWave : Cutoff.CutoffSample d → ℝ := fun (omega : Cutoff.CutoffSample d) =>
-            ∑ j : Fin d,
-              ∑' (n : ℕ),
-                Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ) bfaProfileB
-                  (collarBandMeanDepth M (↑E : ℝ)) n
-                  (m - (1 : ℤ)) (basisVec j) (Affine.superposedGradConst d)
-                  (fun (eta : Cutoff.CutoffSample d) =>
-                    Multiscale.waveTailTerm M R.scale (↑E : ℝ) bfaProfileB R.scale
-                        (probeSharpLayerAnchor R.scale bfaProfileB (collarBandMeanDepth M (↑E :
-                          ℝ)) n) eta ^
-                      (2 : ℕ))
-                  (Cutoff.translateCutoffSample (triadicCubeShift R) omega);
-          ∀
-            (_ :
-              ∀ᵐ (omega : Cutoff.CutoffSample d) ∂(↑(Cutoff.cutoffSampleLaw M) : Measure
-                (Cutoff.CutoffSample d)),
-                ENNReal.ofReal
-                    ((fun (omega : Cutoff.CutoffSample d) =>
-                        ∑ j : Fin d,
-                          ∑' (n : ℕ),
-                            Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ) bfaProfileB
-                              (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ)) (basisVec j)
-                                (Affine.superposedGradConst d)
-                              (fun (eta : Cutoff.CutoffSample d) =>
-                                Multiscale.waveTailTerm M R.scale (↑E : ℝ) bfaProfileB R.scale
-                                    (probeSharpLayerAnchor R.scale bfaProfileB
-                                      (collarBandMeanDepth M (↑E : ℝ)) n) eta ^
-                                  (2 : ℕ))
-                              (Cutoff.translateCutoffSample (triadicCubeShift R) omega))
-                      omega) =
-                  ∑ j : Fin d,
-                    ∑' (n : ℕ),
-                      ENNReal.ofReal
-                        (Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ) bfaProfileB
-                          (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ)) (basisVec j)
-                            (Affine.superposedGradConst d)
-                          (fun (eta : Cutoff.CutoffSample d) =>
-                            Multiscale.waveTailTerm M R.scale (↑E : ℝ) bfaProfileB R.scale
-                                (probeSharpLayerAnchor R.scale bfaProfileB (collarBandMeanDepth M
-                                  (↑E : ℝ)) n) eta ^
-                              (2 : ℕ))
-                          (Cutoff.translateCutoffSample (triadicCubeShift R) omega)))
-            (waveBounded waveRare : Cutoff.CutoffSample d → ℝ)
-            (_ :
-              ∀ᵐ (omega : Cutoff.CutoffSample d) ∂(↑(Cutoff.cutoffSampleLaw M) : Measure
-                (Cutoff.CutoffSample d)),
-                ∑ j : Fin d,
-                    ∑' (n : ℕ),
-                      ENNReal.ofReal
-                        (Multiscale.probeSharpFramedGoodWavePart M R.scale (↑E : ℝ) bfaProfileB
-                          (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ)) (basisVec j)
-                          (fun (eta : Cutoff.CutoffSample d) =>
-                            Multiscale.waveTailTerm M R.scale (↑E : ℝ) bfaProfileB R.scale
-                                (probeSharpLayerAnchor R.scale bfaProfileB (collarBandMeanDepth M
-                                  (↑E : ℝ)) n) eta ^
-                              (2 : ℕ))
-                          (Cutoff.translateCutoffSample (triadicCubeShift R) omega)) ≤
-                  ENNReal.ofReal (waveBounded omega) + ENNReal.ofReal (waveRare omega))
-            (_ :
-              ∀ (i : Fin (3 : ℕ)) (omega : Cutoff.CutoffSample d),
-                (0 : ℝ) ≤ ![headOrdinary, deepOrdinary, afterOrdinary] i omega)
-            (_ :
-              ∀ (omega : Cutoff.CutoffSample d),
-                (0 : ℝ) ≤
-                  (fun (omega : Cutoff.CutoffSample d) =>
-                      ∑ i : Fin (3 : ℕ), ![headOrdinary, deepOrdinary, afterOrdinary] i omega)
-                    omega)
-            (_ :
-              ∀ (i : Fin (12 : ℕ)) (omega : Cutoff.CutoffSample d),
-                (0 : ℝ) ≤
-                  ![headRare, bandRare, deepRare, afterRare, waveBounded, waveRare,
-                      probeSharpFramedCollarBaseTraceLane M R (↑E : ℝ) (collarBandMeanDepth M (↑E
-                        : ℝ)),
-                      fun (omega : Cutoff.CutoffSample d) =>
-                      ∑ j : Fin d,
-                        ∑' (n : ℕ),
-                          Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ) bfaProfileB
-                            (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ)) (basisVec j)
-                              (Affine.superposedGradConst d)
-                            (fun (eta : Cutoff.CutoffSample d) =>
-                              Multiscale.waveHeadTerm M R.scale (↑E : ℝ) bfaProfileB
-                                  (probeSharpLayerAnchor R.scale bfaProfileB (collarBandMeanDepth
-                                    M (↑E : ℝ)) n) eta ^
-                                (2 : ℕ))
-                            (Cutoff.translateCutoffSample (triadicCubeShift R) omega),
-                      probeSharpFramedCollarBandMeanTunedTraceLane M m R (↑E : ℝ),
-                      probeSharpFramedCollarDeepTailTraceLane M m R (↑E : ℝ),
-                      probeSharpFramedCollarAfterBandTraceLane M m R (↑E : ℝ), fun (omega :
-                        Cutoff.CutoffSample d) =>
-                      ∑ j : Fin d,
-                        ∑' (n : ℕ),
-                          Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ) bfaProfileB
-                            (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ)) (basisVec j)
-                              (Affine.superposedGradConst d)
-                            (fun (eta : Cutoff.CutoffSample d) =>
-                              Multiscale.waveTailTerm M R.scale (↑E : ℝ) bfaProfileB R.scale
-                                  (probeSharpLayerAnchor R.scale bfaProfileB (collarBandMeanDepth
-                                    M (↑E : ℝ)) n) eta ^
-                                (2 : ℕ))
-                            (Cutoff.translateCutoffSample (triadicCubeShift R) omega)]
-                    i omega)
-            (_ :
-              ∀ (omega : Cutoff.CutoffSample d),
-                (0 : ℝ) ≤
-                  (fun (omega : Cutoff.CutoffSample d) =>
-                      ∑ i : Fin (12 : ℕ),
-                        ![headRare, bandRare, deepRare, afterRare, waveBounded, waveRare,
-                            probeSharpFramedCollarBaseTraceLane M R (↑E : ℝ) (collarBandMeanDepth
-                              M (↑E : ℝ)),
-                            fun (omega : Cutoff.CutoffSample d) =>
-                            ∑ j : Fin d,
-                              ∑' (n : ℕ),
-                                Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ)
-                                  bfaProfileB
-                                  (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ)) (basisVec j)
-                                  (Affine.superposedGradConst d)
-                                  (fun (eta : Cutoff.CutoffSample d) =>
-                                    Multiscale.waveHeadTerm M R.scale (↑E : ℝ) bfaProfileB
-                                        (probeSharpLayerAnchor R.scale bfaProfileB
-                                          (collarBandMeanDepth M (↑E : ℝ)) n) eta ^
-                                      (2 : ℕ))
-                                  (Cutoff.translateCutoffSample (triadicCubeShift R) omega),
-                            probeSharpFramedCollarBandMeanTunedTraceLane M m R (↑E : ℝ),
-                            probeSharpFramedCollarDeepTailTraceLane M m R (↑E : ℝ),
-                            probeSharpFramedCollarAfterBandTraceLane M m R (↑E : ℝ), fun (omega :
-                              Cutoff.CutoffSample d) =>
-                            ∑ j : Fin d,
-                              ∑' (n : ℕ),
-                                Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ)
-                                  bfaProfileB
-                                  (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ)) (basisVec j)
-                                  (Affine.superposedGradConst d)
-                                  (fun (eta : Cutoff.CutoffSample d) =>
-                                    Multiscale.waveTailTerm M R.scale (↑E : ℝ) bfaProfileB R.scale
-                                        (probeSharpLayerAnchor R.scale bfaProfileB
-                                          (collarBandMeanDepth M (↑E : ℝ)) n) eta ^
-                                      (2 : ℕ))
-                                  (Cutoff.translateCutoffSample (triadicCubeShift R) omega)]
-                          i omega)
-                    omega)
-            (_ :
-              ∑ j : Fin d, ∑' (n : ℕ), ENNReal.ofReal (Multiscale.probeSharpFramedGoodBaseTerm d n
-                (basisVec j)) =
-                ENNReal.ofReal (Multiscale.probeSharpGoodBaseConst d))
-            (_ :
-              ∀ (omega : Cutoff.CutoffSample d),
-                ∑ j : Fin d,
-                    ∑' (n : ℕ),
-                      ENNReal.ofReal
-                        (Multiscale.probeSharpFramedCollarBaseTerm M R.scale (↑E : ℝ) bfaProfileB
-                          (collarBandMeanDepth M (↑E : ℝ)) n (basisVec j)
-                            (Affine.superposedGradConst d)
-                          (Cutoff.translateCutoffSample (triadicCubeShift R) omega)) =
-                  ENNReal.ofReal (probeSharpFramedCollarBaseTraceLane M R (↑E : ℝ)
-                    (collarBandMeanDepth M (↑E : ℝ)) omega)),
-            let ordinaryLane : Fin (3 : ℕ) → Cutoff.CutoffSample d → ℝ := ![headOrdinary,
-              deepOrdinary, afterOrdinary];
-            let Uone : Cutoff.CutoffSample d → ℝ := fun (omega : Cutoff.CutoffSample d) =>
-              ∑ i : Fin (3 : ℕ), ordinaryLane i omega;
-            let rareLane : Fin (12 : ℕ) → Cutoff.CutoffSample d → ℝ :=
-              ![headRare, bandRare, deepRare, afterRare, waveBounded, waveRare, collarBase,
-                collarHead, collarBand,
-                collarDeep, collarAfter, collarWave];
-            let Uexp : Cutoff.CutoffSample d → ℝ := fun (omega : Cutoff.CutoffSample d) =>
-              ∑ i : Fin (12 : ℕ), rareLane i omega;
-            ∀
-              (_ :
-                ∀ (omega : Cutoff.CutoffSample d),
-                  ∑ i : Fin d,
-                      ∑' (a : ℕ),
-                        ENNReal.ofReal
-                          (Multiscale.probeSharpFramedMeanLayerEnvelope M R.scale (↑E : ℝ)
-                            bfaProfileB
-                            (collarBandMeanDepth M (↑E : ℝ)) a (m - (1 : ℤ)) m
-                            (Cutoff.translateCutoffSample (triadicCubeShift R) omega) (basisVec i)
-                            (Affine.superposedGradConst d)) ≤
-                    ∑ x : Fin d, ∑' (a : ℕ), ENNReal.ofReal
-                      (Multiscale.probeSharpFramedGoodBaseTerm d a (basisVec x)) +
-                                          ∑ x : Fin d,
-                                            ∑' (a : ℕ),
-                                              ENNReal.ofReal
-                                                (Multiscale.probeSharpFramedGoodWavePart M R.scale
-                                                  (↑E : ℝ) bfaProfileB
-                                                  (collarBandMeanDepth M (↑E : ℝ)) a (m - (1 : ℤ))
-                                                    (basisVec x)
-                                                  (fun (eta : Cutoff.CutoffSample d) =>
-                                                    Multiscale.waveHeadTerm M R.scale (↑E : ℝ)
-                                                      bfaProfileB
-                                                        (probeSharpLayerAnchor R.scale bfaProfileB
-                                                          (collarBandMeanDepth M (↑E : ℝ)) a)
-                                                        eta ^
-                                                      (2 : ℕ))
-                                                  (Cutoff.translateCutoffSample (triadicCubeShift
-                                                    R) omega)) +
-                                        ∑ x : Fin d,
-                                          ∑' (a : ℕ),
-                                            ENNReal.ofReal
-                                              (Multiscale.probeSharpFramedGoodWavePart M R.scale
-                                                (↑E : ℝ) bfaProfileB
-                                                (collarBandMeanDepth M (↑E : ℝ)) a (m - (1 : ℤ))
-                                                  (basisVec x)
-                                                (fun (_eta : Cutoff.CutoffSample d) =>
-                                                  waveBandMean (probeDeepBandMeanAmplitude d)
-                                                    M.gamma
-                                                      (collarBandMeanDepth M (↑E : ℝ)) ^
-                                                    (2 : ℕ))
-                                                (Cutoff.translateCutoffSample (triadicCubeShift R)
-                                                  omega)) +
-                                      ∑ x : Fin d,
-                                        ∑' (a : ℕ),
-                                          ENNReal.ofReal
-                                            (Multiscale.probeSharpFramedGoodWavePart M R.scale (↑E
-                                              : ℝ) bfaProfileB
-                                              (collarBandMeanDepth M (↑E : ℝ)) a (m - (1 : ℤ))
-                                                (basisVec x)
-                                              (fun (eta : Cutoff.CutoffSample d) =>
-                                                probeDeepBandGaugedTail M (originCube d R.scale)
-                                                    (probeSharpLayerAnchor R.scale bfaProfileB
-                                                      (collarBandMeanDepth M (↑E : ℝ)) a)
-                                                    (collarBandMeanDepth M (↑E : ℝ))
-                                                      (collarBandMeanDepth M (↑E : ℝ)) eta ^
-                                                  (2 : ℕ))
-                                              (Cutoff.translateCutoffSample (triadicCubeShift R)
-                                                omega)) +
-                                    ∑ x : Fin d,
-                                      ∑' (a : ℕ),
-                                        ENNReal.ofReal
-                                          (Multiscale.probeSharpFramedGoodWavePart M R.scale (↑E :
-                                            ℝ) bfaProfileB
-                                            (collarBandMeanDepth M (↑E : ℝ)) a (m - (1 : ℤ))
-                                              (basisVec x)
-                                            (fun (eta : Cutoff.CutoffSample d) =>
-                                              probeSharpAfterBandTerm M R.scale
-                                                  (probeSharpLayerAnchor R.scale bfaProfileB
-                                                    (collarBandMeanDepth M (↑E : ℝ)) a)
-                                                  (collarBandMeanDepth M (↑E : ℝ)) m eta ^
-                                                (2 : ℕ))
-                                            (Cutoff.translateCutoffSample (triadicCubeShift R)
-                                              omega)) +
-                                  ∑ x : Fin d,
-                                    ∑' (a : ℕ),
-                                      ENNReal.ofReal
-                                        (Multiscale.probeSharpFramedGoodWavePart M R.scale (↑E :
-                                          ℝ) bfaProfileB
-                                          (collarBandMeanDepth M (↑E : ℝ)) a (m - (1 : ℤ))
-                                            (basisVec x)
-                                          (fun (eta : Cutoff.CutoffSample d) =>
-                                            Multiscale.waveTailTerm M R.scale (↑E : ℝ) bfaProfileB
-                                              R.scale
-                                                (probeSharpLayerAnchor R.scale bfaProfileB
-                                                  (collarBandMeanDepth M (↑E : ℝ))
-                                                  a)
-                                                eta ^
-                                              (2 : ℕ))
-                                          (Cutoff.translateCutoffSample (triadicCubeShift R)
-                                            omega)) +
-                                ∑ x : Fin d,
-                                  ∑' (a : ℕ),
-                                    ENNReal.ofReal
-                                      (Multiscale.probeSharpFramedCollarBaseTerm M R.scale (↑E :
-                                        ℝ) bfaProfileB
-                                        (collarBandMeanDepth M (↑E : ℝ)) a (basisVec x)
-                                          (Affine.superposedGradConst d)
-                                        (Cutoff.translateCutoffSample (triadicCubeShift R) omega)) +
+                (Cutoff.translateCutoffSample (triadicCubeShift R) omega)) =
+        ENNReal.ofReal (probeSharpFramedCollarBandMeanTunedTraceLane M m R (↑E : ℝ)
+          omega))
+    (_ :
+    ∀ᵐ (omega : Cutoff.CutoffSample d) ∂(↑(Cutoff.cutoffSampleLaw M) : Measure
+      (Cutoff.CutoffSample d)),
+      ENNReal.ofReal (probeSharpFramedCollarDeepTailTraceLane M m R (↑E : ℝ) omega) =
+        ∑ j : Fin d,
+          ∑' (n : ℕ),
+            ENNReal.ofReal
+              (have k₀ : ℕ := collarBandMeanDepth M (↑E : ℝ);
+              Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ) bfaProfileB
+                k₀ n (m - (1 : ℤ))
+                (basisVec j) (Affine.superposedGradConst d)
+                (fun (eta : Cutoff.CutoffSample d) =>
+                  probeDeepBandGaugedTail M (originCube d R.scale)
+                      (probeSharpLayerAnchor R.scale bfaProfileB k₀ n) k₀ k₀ eta ^
+                    (2 : ℕ))
+                (Cutoff.translateCutoffSample (triadicCubeShift R) omega))),
+  (∀ᵐ (omega : Cutoff.CutoffSample d) ∂(↑(Cutoff.cutoffSampleLaw M) : Measure
+    (Cutoff.CutoffSample d)),
+      cutoffBBlockFamily M m (↑(Annealed.sigmaBar M (m - (1 : ℤ))) : ℝ)⁻¹ R omega ≤
+        Cblock + Uone omega + Uexp omega) ∧
+  Measurable fun (omega : Cutoff.CutoffSample d) =>
+    cutoffBBlockFamily M m (↑(Annealed.sigmaBar M (m - (1 : ℤ))) : ℝ)⁻¹ R omega
+
+/-- Continuation of the statement `superposedFluxUpperPerDescendant_comparisonBounds5_statement`. -/
+private abbrev superposedFluxUpperPerDescendant_comparisonBounds5_tail3
+    (d : ℕ) (M : ABKModel d) (m : ℤ) (E : { E : ℝ // (1 : ℝ) ≤ E }) (Cblock : ℝ) (R : TriadicCube d)
+    (bandOrdinary : Cutoff.CutoffSample d → ℝ) (Uone : Cutoff.CutoffSample d → ℝ)
+    (Uexp : Cutoff.CutoffSample d → ℝ) : Prop :=
+  ∀ (_ :
+    ∀ (omega : Cutoff.CutoffSample d),
+      ∑ i : Fin d,
+          ∑' (a : ℕ),
+            ENNReal.ofReal
+              (Multiscale.probeSharpFramedMeanLayerEnvelope M R.scale (↑E : ℝ)
+                bfaProfileB
+                (collarBandMeanDepth M (↑E : ℝ)) a (m - (1 : ℤ)) m
+                (Cutoff.translateCutoffSample (triadicCubeShift R) omega) (basisVec i)
+                (Affine.superposedGradConst d)) ≤
+        ∑ x : Fin d, ∑' (a : ℕ), ENNReal.ofReal
+          (Multiscale.probeSharpFramedGoodBaseTerm d a (basisVec x)) +
                               ∑ x : Fin d,
                                 ∑' (a : ℕ),
                                   ENNReal.ofReal
-                                    (Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ)
-                                      bfaProfileB
-                                      (collarBandMeanDepth M (↑E : ℝ)) a (m - (1 : ℤ)) (basisVec x)
-                                      (Affine.superposedGradConst d)
+                                    (Multiscale.probeSharpFramedGoodWavePart M R.scale
+                                      (↑E : ℝ) bfaProfileB
+                                      (collarBandMeanDepth M (↑E : ℝ)) a (m - (1 : ℤ))
+                                        (basisVec x)
                                       (fun (eta : Cutoff.CutoffSample d) =>
-                                        Multiscale.waveHeadTerm M R.scale (↑E : ℝ) bfaProfileB
+                                        Multiscale.waveHeadTerm M R.scale (↑E : ℝ)
+                                          bfaProfileB
                                             (probeSharpLayerAnchor R.scale bfaProfileB
                                               (collarBandMeanDepth M (↑E : ℝ)) a)
                                             eta ^
                                           (2 : ℕ))
-                                      (Cutoff.translateCutoffSample (triadicCubeShift R) omega)) +
+                                      (Cutoff.translateCutoffSample (triadicCubeShift
+                                        R) omega)) +
                             ∑ x : Fin d,
                               ∑' (a : ℕ),
                                 ENNReal.ofReal
-                                  (Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ)
-                                    bfaProfileB
-                                    (collarBandMeanDepth M (↑E : ℝ)) a (m - (1 : ℤ)) (basisVec x)
-                                    (Affine.superposedGradConst d)
+                                  (Multiscale.probeSharpFramedGoodWavePart M R.scale
+                                    (↑E : ℝ) bfaProfileB
+                                    (collarBandMeanDepth M (↑E : ℝ)) a (m - (1 : ℤ))
+                                      (basisVec x)
                                     (fun (_eta : Cutoff.CutoffSample d) =>
-                                      waveBandMean (probeDeepBandMeanAmplitude d) M.gamma
-                                        (collarBandMeanDepth M (↑E : ℝ)) ^
+                                      waveBandMean (probeDeepBandMeanAmplitude d)
+                                        M.gamma
+                                          (collarBandMeanDepth M (↑E : ℝ)) ^
                                         (2 : ℕ))
-                                    (Cutoff.translateCutoffSample (triadicCubeShift R) omega)) +
+                                    (Cutoff.translateCutoffSample (triadicCubeShift R)
+                                      omega)) +
                           ∑ x : Fin d,
                             ∑' (a : ℕ),
                               ENNReal.ofReal
-                                (Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ)
-                                  bfaProfileB
-                                  (collarBandMeanDepth M (↑E : ℝ)) a (m - (1 : ℤ)) (basisVec x)
-                                  (Affine.superposedGradConst d)
+                                (Multiscale.probeSharpFramedGoodWavePart M R.scale (↑E
+                                  : ℝ) bfaProfileB
+                                  (collarBandMeanDepth M (↑E : ℝ)) a (m - (1 : ℤ))
+                                    (basisVec x)
                                   (fun (eta : Cutoff.CutoffSample d) =>
                                     probeDeepBandGaugedTail M (originCube d R.scale)
                                         (probeSharpLayerAnchor R.scale bfaProfileB
                                           (collarBandMeanDepth M (↑E : ℝ)) a)
-                                        (collarBandMeanDepth M (↑E : ℝ)) (collarBandMeanDepth M
-                                          (↑E : ℝ)) eta ^
+                                        (collarBandMeanDepth M (↑E : ℝ))
+                                          (collarBandMeanDepth M (↑E : ℝ)) eta ^
                                       (2 : ℕ))
-                                  (Cutoff.translateCutoffSample (triadicCubeShift R) omega)) +
+                                  (Cutoff.translateCutoffSample (triadicCubeShift R)
+                                    omega)) +
                         ∑ x : Fin d,
                           ∑' (a : ℕ),
                             ENNReal.ofReal
-                              (Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ)
-                                bfaProfileB
-                                (collarBandMeanDepth M (↑E : ℝ)) a (m - (1 : ℤ)) (basisVec x)
-                                  (Affine.superposedGradConst d)
+                              (Multiscale.probeSharpFramedGoodWavePart M R.scale (↑E :
+                                ℝ) bfaProfileB
+                                (collarBandMeanDepth M (↑E : ℝ)) a (m - (1 : ℤ))
+                                  (basisVec x)
                                 (fun (eta : Cutoff.CutoffSample d) =>
                                   probeSharpAfterBandTerm M R.scale
                                       (probeSharpLayerAnchor R.scale bfaProfileB
                                         (collarBandMeanDepth M (↑E : ℝ)) a)
                                       (collarBandMeanDepth M (↑E : ℝ)) m eta ^
                                     (2 : ℕ))
-                                (Cutoff.translateCutoffSample (triadicCubeShift R) omega)) +
+                                (Cutoff.translateCutoffSample (triadicCubeShift R)
+                                  omega)) +
                       ∑ x : Fin d,
                         ∑' (a : ℕ),
                           ENNReal.ofReal
-                            (Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ)
-                              bfaProfileB
-                              (collarBandMeanDepth M (↑E : ℝ)) a (m - (1 : ℤ)) (basisVec x)
-                                (Affine.superposedGradConst d)
+                            (Multiscale.probeSharpFramedGoodWavePart M R.scale (↑E :
+                              ℝ) bfaProfileB
+                              (collarBandMeanDepth M (↑E : ℝ)) a (m - (1 : ℤ))
+                                (basisVec x)
                               (fun (eta : Cutoff.CutoffSample d) =>
-                                Multiscale.waveTailTerm M R.scale (↑E : ℝ) bfaProfileB R.scale
+                                Multiscale.waveTailTerm M R.scale (↑E : ℝ) bfaProfileB
+                                  R.scale
                                     (probeSharpLayerAnchor R.scale bfaProfileB
-                                      (collarBandMeanDepth M (↑E : ℝ)) a) eta ^
+                                      (collarBandMeanDepth M (↑E : ℝ))
+                                      a)
+                                    eta ^
                                   (2 : ℕ))
-                              (Cutoff.translateCutoffSample (triadicCubeShift R) omega)))
-              (_ :
-                ∀ (omega : Cutoff.CutoffSample d),
-                  ENNReal.ofReal (Multiscale.probeSharpGoodBaseConst d) + ENNReal.ofReal
-                    (bandOrdinary omega) ≤
-                    ENNReal.ofReal Cblock)
-              (_ : (0 : ℝ) ≤ Cblock)
-              (_ :
-                ∀ (omega : Cutoff.CutoffSample d),
-                  ∑ j : Fin d,
-                      ∑' (n : ℕ),
+                              (Cutoff.translateCutoffSample (triadicCubeShift R)
+                                omega)) +
+                    ∑ x : Fin d,
+                      ∑' (a : ℕ),
                         ENNReal.ofReal
-                          (Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ) bfaProfileB
-                            (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ)) (basisVec j)
+                          (Multiscale.probeSharpFramedCollarBaseTerm M R.scale (↑E :
+                            ℝ) bfaProfileB
+                            (collarBandMeanDepth M (↑E : ℝ)) a (basisVec x)
                               (Affine.superposedGradConst d)
-                            (fun (_eta : Cutoff.CutoffSample d) =>
-                              waveBandMean (probeDeepBandMeanAmplitude d) M.gamma
-                                (collarBandMeanDepth M (↑E : ℝ)) ^
-                                (2 : ℕ))
-                            (Cutoff.translateCutoffSample (triadicCubeShift R) omega)) =
-                    ENNReal.ofReal (probeSharpFramedCollarBandMeanTunedTraceLane M m R (↑E : ℝ)
-                      omega))
-              (_ :
-                ∀ᵐ (omega : Cutoff.CutoffSample d) ∂(↑(Cutoff.cutoffSampleLaw M) : Measure
-                  (Cutoff.CutoffSample d)),
-                  ENNReal.ofReal (probeSharpFramedCollarDeepTailTraceLane M m R (↑E : ℝ) omega) =
-                    ∑ j : Fin d,
-                      ∑' (n : ℕ),
-                        ENNReal.ofReal
-                          (have k₀ : ℕ := collarBandMeanDepth M (↑E : ℝ);
-                          Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ) bfaProfileB
-                            k₀ n (m - (1 : ℤ))
-                            (basisVec j) (Affine.superposedGradConst d)
-                            (fun (eta : Cutoff.CutoffSample d) =>
-                              probeDeepBandGaugedTail M (originCube d R.scale)
-                                  (probeSharpLayerAnchor R.scale bfaProfileB k₀ n) k₀ k₀ eta ^
-                                (2 : ℕ))
-                            (Cutoff.translateCutoffSample (triadicCubeShift R) omega))),
-              (∀ᵐ (omega : Cutoff.CutoffSample d) ∂(↑(Cutoff.cutoffSampleLaw M) : Measure
-                (Cutoff.CutoffSample d)),
-                  cutoffBBlockFamily M m (↑(Annealed.sigmaBar M (m - (1 : ℤ))) : ℝ)⁻¹ R omega ≤
-                    Cblock + Uone omega + Uexp omega) ∧
-                Measurable fun (omega : Cutoff.CutoffSample d) =>
-                  cutoffBBlockFamily M m (↑(Annealed.sigmaBar M (m - (1 : ℤ))) : ℝ)⁻¹ R omega
+                            (Cutoff.translateCutoffSample (triadicCubeShift R) omega)) +
+                  ∑ x : Fin d,
+                    ∑' (a : ℕ),
+                      ENNReal.ofReal
+                        (Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ)
+                          bfaProfileB
+                          (collarBandMeanDepth M (↑E : ℝ)) a (m - (1 : ℤ)) (basisVec x)
+                          (Affine.superposedGradConst d)
+                          (fun (eta : Cutoff.CutoffSample d) =>
+                            Multiscale.waveHeadTerm M R.scale (↑E : ℝ) bfaProfileB
+                                (probeSharpLayerAnchor R.scale bfaProfileB
+                                  (collarBandMeanDepth M (↑E : ℝ)) a)
+                                eta ^
+                              (2 : ℕ))
+                          (Cutoff.translateCutoffSample (triadicCubeShift R) omega)) +
+                ∑ x : Fin d,
+                  ∑' (a : ℕ),
+                    ENNReal.ofReal
+                      (Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ)
+                        bfaProfileB
+                        (collarBandMeanDepth M (↑E : ℝ)) a (m - (1 : ℤ)) (basisVec x)
+                        (Affine.superposedGradConst d)
+                        (fun (_eta : Cutoff.CutoffSample d) =>
+                          waveBandMean (probeDeepBandMeanAmplitude d) M.gamma
+                            (collarBandMeanDepth M (↑E : ℝ)) ^
+                            (2 : ℕ))
+                        (Cutoff.translateCutoffSample (triadicCubeShift R) omega)) +
+              ∑ x : Fin d,
+                ∑' (a : ℕ),
+                  ENNReal.ofReal
+                    (Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ)
+                      bfaProfileB
+                      (collarBandMeanDepth M (↑E : ℝ)) a (m - (1 : ℤ)) (basisVec x)
+                      (Affine.superposedGradConst d)
+                      (fun (eta : Cutoff.CutoffSample d) =>
+                        probeDeepBandGaugedTail M (originCube d R.scale)
+                            (probeSharpLayerAnchor R.scale bfaProfileB
+                              (collarBandMeanDepth M (↑E : ℝ)) a)
+                            (collarBandMeanDepth M (↑E : ℝ)) (collarBandMeanDepth M
+                              (↑E : ℝ)) eta ^
+                          (2 : ℕ))
+                      (Cutoff.translateCutoffSample (triadicCubeShift R) omega)) +
+            ∑ x : Fin d,
+              ∑' (a : ℕ),
+                ENNReal.ofReal
+                  (Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ)
+                    bfaProfileB
+                    (collarBandMeanDepth M (↑E : ℝ)) a (m - (1 : ℤ)) (basisVec x)
+                      (Affine.superposedGradConst d)
+                    (fun (eta : Cutoff.CutoffSample d) =>
+                      probeSharpAfterBandTerm M R.scale
+                          (probeSharpLayerAnchor R.scale bfaProfileB
+                            (collarBandMeanDepth M (↑E : ℝ)) a)
+                          (collarBandMeanDepth M (↑E : ℝ)) m eta ^
+                        (2 : ℕ))
+                    (Cutoff.translateCutoffSample (triadicCubeShift R) omega)) +
+          ∑ x : Fin d,
+            ∑' (a : ℕ),
+              ENNReal.ofReal
+                (Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ)
+                  bfaProfileB
+                  (collarBandMeanDepth M (↑E : ℝ)) a (m - (1 : ℤ)) (basisVec x)
+                    (Affine.superposedGradConst d)
+                  (fun (eta : Cutoff.CutoffSample d) =>
+                    Multiscale.waveTailTerm M R.scale (↑E : ℝ) bfaProfileB R.scale
+                        (probeSharpLayerAnchor R.scale bfaProfileB
+                          (collarBandMeanDepth M (↑E : ℝ)) a) eta ^
+                      (2 : ℕ))
+                  (Cutoff.translateCutoffSample (triadicCubeShift R) omega))),
+  superposedFluxUpperPerDescendant_comparisonBounds5_tail4 d M m E Cblock R bandOrdinary Uone Uexp
+
+/-- Continuation of the statement `superposedFluxUpperPerDescendant_comparisonBounds5_statement`. -/
+private abbrev superposedFluxUpperPerDescendant_comparisonBounds5_tail2
+    (d : ℕ) (M : ABKModel d) (m : ℤ) (E : { E : ℝ // (1 : ℝ) ≤ E }) (Cblock : ℝ) (R : TriadicCube d)
+    (headOrdinary : Cutoff.CutoffSample d → ℝ) (headRare : Cutoff.CutoffSample d → ℝ)
+    (bandOrdinary : Cutoff.CutoffSample d → ℝ) (bandRare : Cutoff.CutoffSample d → ℝ)
+    (deepOrdinary : Cutoff.CutoffSample d → ℝ) (deepRare : Cutoff.CutoffSample d → ℝ)
+    (afterOrdinary : Cutoff.CutoffSample d → ℝ) (afterRare : Cutoff.CutoffSample d → ℝ)
+    (collarBase : Cutoff.CutoffSample d → ℝ) (collarHead : Cutoff.CutoffSample d → ℝ)
+    (collarBand : Cutoff.CutoffSample d → ℝ) (collarDeep : Cutoff.CutoffSample d → ℝ)
+    (collarAfter : Cutoff.CutoffSample d → ℝ) (collarWave : Cutoff.CutoffSample d → ℝ)
+    (waveBounded : Cutoff.CutoffSample d → ℝ) (waveRare : Cutoff.CutoffSample d → ℝ) : Prop :=
+  ∀ (_ :
+    ∀ (omega : Cutoff.CutoffSample d),
+      (0 : ℝ) ≤
+        (fun (omega : Cutoff.CutoffSample d) =>
+            ∑ i : Fin (12 : ℕ),
+              ![headRare, bandRare, deepRare, afterRare, waveBounded, waveRare,
+                  probeSharpFramedCollarBaseTraceLane M R (↑E : ℝ) (collarBandMeanDepth
+                    M (↑E : ℝ)),
+                  fun (omega : Cutoff.CutoffSample d) =>
+                  ∑ j : Fin d,
+                    ∑' (n : ℕ),
+                      Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ)
+                        bfaProfileB
+                        (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ)) (basisVec j)
+                        (Affine.superposedGradConst d)
+                        (fun (eta : Cutoff.CutoffSample d) =>
+                          Multiscale.waveHeadTerm M R.scale (↑E : ℝ) bfaProfileB
+                              (probeSharpLayerAnchor R.scale bfaProfileB
+                                (collarBandMeanDepth M (↑E : ℝ)) n) eta ^
+                            (2 : ℕ))
+                        (Cutoff.translateCutoffSample (triadicCubeShift R) omega),
+                  probeSharpFramedCollarBandMeanTunedTraceLane M m R (↑E : ℝ),
+                  probeSharpFramedCollarDeepTailTraceLane M m R (↑E : ℝ),
+                  probeSharpFramedCollarAfterBandTraceLane M m R (↑E : ℝ), fun (omega :
+                    Cutoff.CutoffSample d) =>
+                  ∑ j : Fin d,
+                    ∑' (n : ℕ),
+                      Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ)
+                        bfaProfileB
+                        (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ)) (basisVec j)
+                        (Affine.superposedGradConst d)
+                        (fun (eta : Cutoff.CutoffSample d) =>
+                          Multiscale.waveTailTerm M R.scale (↑E : ℝ) bfaProfileB R.scale
+                              (probeSharpLayerAnchor R.scale bfaProfileB
+                                (collarBandMeanDepth M (↑E : ℝ)) n) eta ^
+                            (2 : ℕ))
+                        (Cutoff.translateCutoffSample (triadicCubeShift R) omega)]
+                i omega)
+          omega)
+    (_ :
+    ∑ j : Fin d, ∑' (n : ℕ), ENNReal.ofReal (Multiscale.probeSharpFramedGoodBaseTerm d n
+      (basisVec j)) =
+      ENNReal.ofReal (Multiscale.probeSharpGoodBaseConst d))
+    (_ :
+    ∀ (omega : Cutoff.CutoffSample d),
+      ∑ j : Fin d,
+          ∑' (n : ℕ),
+            ENNReal.ofReal
+              (Multiscale.probeSharpFramedCollarBaseTerm M R.scale (↑E : ℝ) bfaProfileB
+                (collarBandMeanDepth M (↑E : ℝ)) n (basisVec j)
+                  (Affine.superposedGradConst d)
+                (Cutoff.translateCutoffSample (triadicCubeShift R) omega)) =
+        ENNReal.ofReal (probeSharpFramedCollarBaseTraceLane M R (↑E : ℝ)
+          (collarBandMeanDepth M (↑E : ℝ)) omega)),
+  let ordinaryLane : Fin (3 : ℕ) → Cutoff.CutoffSample d → ℝ := ![headOrdinary,
+    deepOrdinary, afterOrdinary];
+  let Uone : Cutoff.CutoffSample d → ℝ := fun (omega : Cutoff.CutoffSample d) =>
+    ∑ i : Fin (3 : ℕ), ordinaryLane i omega;
+  let rareLane : Fin (12 : ℕ) → Cutoff.CutoffSample d → ℝ :=
+    ![headRare, bandRare, deepRare, afterRare, waveBounded, waveRare, collarBase,
+      collarHead, collarBand,
+      collarDeep, collarAfter, collarWave];
+  let Uexp : Cutoff.CutoffSample d → ℝ := fun (omega : Cutoff.CutoffSample d) =>
+    ∑ i : Fin (12 : ℕ), rareLane i omega;
+  superposedFluxUpperPerDescendant_comparisonBounds5_tail3 d M m E Cblock R bandOrdinary Uone Uexp
+
+/-- Continuation of the statement `superposedFluxUpperPerDescendant_comparisonBounds5_statement`. -/
+private abbrev superposedFluxUpperPerDescendant_comparisonBounds5_tail1
+    (d : ℕ) (M : ABKModel d) (m : ℤ) (E : { E : ℝ // (1 : ℝ) ≤ E }) (Cblock : ℝ) (R : TriadicCube d)
+    (headOrdinary : Cutoff.CutoffSample d → ℝ) (headRare : Cutoff.CutoffSample d → ℝ)
+    (bandOrdinary : Cutoff.CutoffSample d → ℝ) (bandRare : Cutoff.CutoffSample d → ℝ)
+    (deepOrdinary : Cutoff.CutoffSample d → ℝ) (deepRare : Cutoff.CutoffSample d → ℝ)
+    (afterOrdinary : Cutoff.CutoffSample d → ℝ) (afterRare : Cutoff.CutoffSample d → ℝ)
+    (collarBase : Cutoff.CutoffSample d → ℝ) (collarHead : Cutoff.CutoffSample d → ℝ)
+    (collarBand : Cutoff.CutoffSample d → ℝ) (collarDeep : Cutoff.CutoffSample d → ℝ)
+    (collarAfter : Cutoff.CutoffSample d → ℝ) : Prop :=
+  ∀ (_ :
+    ∀ᵐ (omega : Cutoff.CutoffSample d) ∂(↑(Cutoff.cutoffSampleLaw M) : Measure
+      (Cutoff.CutoffSample d)),
+      ENNReal.ofReal (probeSharpFramedCollarAfterBandTraceLane M m R (↑E : ℝ) omega) =
+        ∑ j : Fin d,
+          ∑' (n : ℕ),
+            ENNReal.ofReal
+              (Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ) bfaProfileB
+                (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ)) (basisVec j)
+                  (Affine.superposedGradConst d)
+                (fun (eta : Cutoff.CutoffSample d) =>
+                  probeSharpAfterBandTerm M R.scale
+                      (probeSharpLayerAnchor R.scale bfaProfileB (collarBandMeanDepth M
+                        (↑E : ℝ)) n)
+                      (collarBandMeanDepth M (↑E : ℝ)) m eta ^
+                    (2 : ℕ))
+                (Cutoff.translateCutoffSample (triadicCubeShift R) omega))),
+  let collarWave : Cutoff.CutoffSample d → ℝ := fun (omega : Cutoff.CutoffSample d) =>
+    ∑ j : Fin d,
+      ∑' (n : ℕ),
+        Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ) bfaProfileB
+          (collarBandMeanDepth M (↑E : ℝ)) n
+          (m - (1 : ℤ)) (basisVec j) (Affine.superposedGradConst d)
+          (fun (eta : Cutoff.CutoffSample d) =>
+            Multiscale.waveTailTerm M R.scale (↑E : ℝ) bfaProfileB R.scale
+                (probeSharpLayerAnchor R.scale bfaProfileB (collarBandMeanDepth M (↑E :
+                  ℝ)) n) eta ^
+              (2 : ℕ))
+          (Cutoff.translateCutoffSample (triadicCubeShift R) omega);
+  ∀ (_ :
+    ∀ᵐ (omega : Cutoff.CutoffSample d) ∂(↑(Cutoff.cutoffSampleLaw M) : Measure
+      (Cutoff.CutoffSample d)),
+      ENNReal.ofReal
+          ((fun (omega : Cutoff.CutoffSample d) =>
+              ∑ j : Fin d,
+                ∑' (n : ℕ),
+                  Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ) bfaProfileB
+                    (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ)) (basisVec j)
+                      (Affine.superposedGradConst d)
+                    (fun (eta : Cutoff.CutoffSample d) =>
+                      Multiscale.waveTailTerm M R.scale (↑E : ℝ) bfaProfileB R.scale
+                          (probeSharpLayerAnchor R.scale bfaProfileB
+                            (collarBandMeanDepth M (↑E : ℝ)) n) eta ^
+                        (2 : ℕ))
+                    (Cutoff.translateCutoffSample (triadicCubeShift R) omega))
+            omega) =
+        ∑ j : Fin d,
+          ∑' (n : ℕ),
+            ENNReal.ofReal
+              (Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ) bfaProfileB
+                (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ)) (basisVec j)
+                  (Affine.superposedGradConst d)
+                (fun (eta : Cutoff.CutoffSample d) =>
+                  Multiscale.waveTailTerm M R.scale (↑E : ℝ) bfaProfileB R.scale
+                      (probeSharpLayerAnchor R.scale bfaProfileB (collarBandMeanDepth M
+                        (↑E : ℝ)) n) eta ^
+                    (2 : ℕ))
+                (Cutoff.translateCutoffSample (triadicCubeShift R) omega)))
+    (waveBounded waveRare : Cutoff.CutoffSample d → ℝ)
+    (_ :
+    ∀ᵐ (omega : Cutoff.CutoffSample d) ∂(↑(Cutoff.cutoffSampleLaw M) : Measure
+      (Cutoff.CutoffSample d)),
+      ∑ j : Fin d,
+          ∑' (n : ℕ),
+            ENNReal.ofReal
+              (Multiscale.probeSharpFramedGoodWavePart M R.scale (↑E : ℝ) bfaProfileB
+                (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ)) (basisVec j)
+                (fun (eta : Cutoff.CutoffSample d) =>
+                  Multiscale.waveTailTerm M R.scale (↑E : ℝ) bfaProfileB R.scale
+                      (probeSharpLayerAnchor R.scale bfaProfileB (collarBandMeanDepth M
+                        (↑E : ℝ)) n) eta ^
+                    (2 : ℕ))
+                (Cutoff.translateCutoffSample (triadicCubeShift R) omega)) ≤
+        ENNReal.ofReal (waveBounded omega) + ENNReal.ofReal (waveRare omega))
+    (_ :
+    ∀ (i : Fin (3 : ℕ)) (omega : Cutoff.CutoffSample d),
+      (0 : ℝ) ≤ ![headOrdinary, deepOrdinary, afterOrdinary] i omega)
+    (_ :
+    ∀ (omega : Cutoff.CutoffSample d),
+      (0 : ℝ) ≤
+        (fun (omega : Cutoff.CutoffSample d) =>
+            ∑ i : Fin (3 : ℕ), ![headOrdinary, deepOrdinary, afterOrdinary] i omega)
+          omega)
+    (_ :
+    ∀ (i : Fin (12 : ℕ)) (omega : Cutoff.CutoffSample d),
+      (0 : ℝ) ≤
+        ![headRare, bandRare, deepRare, afterRare, waveBounded, waveRare,
+            probeSharpFramedCollarBaseTraceLane M R (↑E : ℝ) (collarBandMeanDepth M (↑E
+              : ℝ)),
+            fun (omega : Cutoff.CutoffSample d) =>
+            ∑ j : Fin d,
+              ∑' (n : ℕ),
+                Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ) bfaProfileB
+                  (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ)) (basisVec j)
+                    (Affine.superposedGradConst d)
+                  (fun (eta : Cutoff.CutoffSample d) =>
+                    Multiscale.waveHeadTerm M R.scale (↑E : ℝ) bfaProfileB
+                        (probeSharpLayerAnchor R.scale bfaProfileB (collarBandMeanDepth
+                          M (↑E : ℝ)) n) eta ^
+                      (2 : ℕ))
+                  (Cutoff.translateCutoffSample (triadicCubeShift R) omega),
+            probeSharpFramedCollarBandMeanTunedTraceLane M m R (↑E : ℝ),
+            probeSharpFramedCollarDeepTailTraceLane M m R (↑E : ℝ),
+            probeSharpFramedCollarAfterBandTraceLane M m R (↑E : ℝ), fun (omega :
+              Cutoff.CutoffSample d) =>
+            ∑ j : Fin d,
+              ∑' (n : ℕ),
+                Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ) bfaProfileB
+                  (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ)) (basisVec j)
+                    (Affine.superposedGradConst d)
+                  (fun (eta : Cutoff.CutoffSample d) =>
+                    Multiscale.waveTailTerm M R.scale (↑E : ℝ) bfaProfileB R.scale
+                        (probeSharpLayerAnchor R.scale bfaProfileB (collarBandMeanDepth
+                          M (↑E : ℝ)) n) eta ^
+                      (2 : ℕ))
+                  (Cutoff.translateCutoffSample (triadicCubeShift R) omega)]
+          i omega),
+  superposedFluxUpperPerDescendant_comparisonBounds5_tail2 d M m E Cblock R headOrdinary headRare
+  bandOrdinary bandRare deepOrdinary deepRare afterOrdinary afterRare collarBase collarHead
+  collarBand collarDeep collarAfter collarWave waveBounded waveRare
+
+private abbrev superposedFluxUpperPerDescendant_comparisonBounds5_statement : Prop :=
+  ∀ {d : ℕ} (M : ABKModel d) (m : ℤ) (E : { E : ℝ // (1 : ℝ) ≤ E }) (Clane : ℝ),
+  let Cblock : ℝ := ((12 : ℝ) + (12 : ℝ) * IndependentSums.gammaTriangleConst (1 : ℝ)) * Clane;
+  ∀ (k : ℕ) (R : TriadicCube d) (_ : R ∈ descendantsAtScale (originCube d m) (m - (1 : ℤ) -
+    (↑k : ℤ)))
+    (_ : (2 : ℕ) ≤ d)
+    (_ :
+      ∀ (k : ℕ),
+        ∀ R ∈ descendantsAtScale (originCube d m) (m - (1 : ℤ) - (↑k : ℤ)),
+          ∀ᵐ (omega : Cutoff.CutoffSample d) ∂(↑(Cutoff.cutoffSampleLaw M) : Measure
+            (Cutoff.CutoffSample d)),
+            ENNReal.ofReal (cutoffBBlockFamily M m (↑(Annealed.sigmaBar M (m - (1 : ℤ))) :
+              ℝ)⁻¹ R omega) ≤
+              ∑ j : Fin d,
+                ∑' (n : ℕ),
+                  ENNReal.ofReal
+                    (Multiscale.probeSharpFramedMeanLayerEnvelope M R.scale (↑E : ℝ) bfaProfileB
+                      (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ)) m
+                      (Cutoff.translateCutoffSample (triadicCubeShift R) omega) (basisVec j)
+                      (Affine.superposedGradConst d)))
+    (headOrdinary headRare : Cutoff.CutoffSample d → ℝ)
+    (_ :
+      ∀ (omega : Cutoff.CutoffSample d),
+        ∑ j : Fin d,
+            ∑' (n : ℕ),
+              ENNReal.ofReal
+                (Multiscale.probeSharpFramedGoodWavePart M R.scale (↑E : ℝ) bfaProfileB
+                  (collarBandMeanDepth M (↑E : ℝ))
+                  n (m - (1 : ℤ)) (basisVec j)
+                  (fun (eta : Cutoff.CutoffSample d) =>
+                    Multiscale.waveHeadTerm M R.scale (↑E : ℝ) bfaProfileB
+                        (probeSharpLayerAnchor R.scale bfaProfileB (collarBandMeanDepth M (↑E
+                          : ℝ)) n) eta ^
+                      (2 : ℕ))
+                  (Cutoff.translateCutoffSample (triadicCubeShift R) omega)) ≤
+          ENNReal.ofReal (headOrdinary omega) + ENNReal.ofReal (headRare omega))
+    (bandOrdinary bandRare : Cutoff.CutoffSample d → ℝ)
+    (_ :
+      ∀ (omega : Cutoff.CutoffSample d),
+        ∑ j : Fin d,
+            ∑' (n : ℕ),
+              ENNReal.ofReal
+                (Multiscale.probeSharpFramedGoodWavePart M R.scale (↑E : ℝ) bfaProfileB
+                  (collarBandMeanDepth M (↑E : ℝ))
+                  n (m - (1 : ℤ)) (basisVec j)
+                  (fun (_eta : Cutoff.CutoffSample d) =>
+                    waveBandMean (probeDeepBandMeanAmplitude d) M.gamma (collarBandMeanDepth M
+                      (↑E : ℝ)) ^ (2 : ℕ))
+                  (Cutoff.translateCutoffSample (triadicCubeShift R) omega)) ≤
+          ENNReal.ofReal (bandOrdinary omega) + ENNReal.ofReal (bandRare omega))
+    (deepOrdinary deepRare : Cutoff.CutoffSample d → ℝ)
+    (_ :
+      ∀ᵐ (omega : Cutoff.CutoffSample d) ∂(↑(Cutoff.cutoffSampleLaw M) : Measure
+        (Cutoff.CutoffSample d)),
+        ∑ j : Fin d,
+            ∑' (n : ℕ),
+              ENNReal.ofReal
+                (Multiscale.probeSharpFramedGoodWavePart M R.scale (↑E : ℝ) bfaProfileB
+                  (collarBandMeanDepth M (↑E : ℝ))
+                  n (m - (1 : ℤ)) (basisVec j)
+                  (fun (eta : Cutoff.CutoffSample d) =>
+                    probeDeepBandGaugedTail M (originCube d R.scale)
+                        (probeSharpLayerAnchor R.scale bfaProfileB (collarBandMeanDepth M (↑E
+                          : ℝ)) n)
+                        (collarBandMeanDepth M (↑E : ℝ)) (collarBandMeanDepth M (↑E : ℝ)) eta ^
+                      (2 : ℕ))
+                  (Cutoff.translateCutoffSample (triadicCubeShift R) omega)) ≤
+          ENNReal.ofReal (deepOrdinary omega) + ENNReal.ofReal (deepRare omega))
+    (afterOrdinary afterRare : Cutoff.CutoffSample d → ℝ)
+    (_ :
+      ∀ᵐ (omega : Cutoff.CutoffSample d) ∂(↑(Cutoff.cutoffSampleLaw M) : Measure
+        (Cutoff.CutoffSample d)),
+        ∑ j : Fin d,
+            ∑' (n : ℕ),
+              ENNReal.ofReal
+                (Multiscale.probeSharpFramedGoodWavePart M R.scale (↑E : ℝ) bfaProfileB
+                  (collarBandMeanDepth M (↑E : ℝ))
+                  n (m - (1 : ℤ)) (basisVec j)
+                  (fun (eta : Cutoff.CutoffSample d) =>
+                    probeSharpAfterBandTerm M R.scale
+                        (probeSharpLayerAnchor R.scale bfaProfileB (collarBandMeanDepth M (↑E
+                          : ℝ)) n)
+                        (collarBandMeanDepth M (↑E : ℝ)) m eta ^
+                      (2 : ℕ))
+                  (Cutoff.translateCutoffSample (triadicCubeShift R) omega)) ≤
+          ENNReal.ofReal (afterOrdinary omega) + ENNReal.ofReal (afterRare omega))
+    (_ :
+      ∀ᵐ (omega : Cutoff.CutoffSample d) ∂(↑(Cutoff.cutoffSampleLaw M) : Measure
+        (Cutoff.CutoffSample d)),
+        ENNReal.ofReal
+            ((fun (omega : Cutoff.CutoffSample d) =>
+                ∑ j : Fin d,
+                  ∑' (n : ℕ),
+                    Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ) bfaProfileB
+                      (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ)) (basisVec j)
+                        (Affine.superposedGradConst d)
+                      (fun (eta : Cutoff.CutoffSample d) =>
+                        Multiscale.waveHeadTerm M R.scale (↑E : ℝ) bfaProfileB
+                            (probeSharpLayerAnchor R.scale bfaProfileB (collarBandMeanDepth M
+                              (↑E : ℝ)) n) eta ^
+                          (2 : ℕ))
+                      (Cutoff.translateCutoffSample (triadicCubeShift R) omega))
+              omega) =
+          ∑ j : Fin d,
+            ∑' (n : ℕ),
+              ENNReal.ofReal
+                (Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ) bfaProfileB
+                  (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ)) (basisVec j)
+                    (Affine.superposedGradConst d)
+                  (fun (eta : Cutoff.CutoffSample d) =>
+                    Multiscale.waveHeadTerm M R.scale (↑E : ℝ) bfaProfileB
+                        (probeSharpLayerAnchor R.scale bfaProfileB (collarBandMeanDepth M (↑E
+                          : ℝ)) n) eta ^
+                      (2 : ℕ))
+                  (Cutoff.translateCutoffSample (triadicCubeShift R) omega))),
+  let collarBase : Cutoff.CutoffSample d → ℝ :=
+    probeSharpFramedCollarBaseTraceLane M R (↑E : ℝ) (collarBandMeanDepth M (↑E : ℝ));
+  let collarHead : Cutoff.CutoffSample d → ℝ := fun (omega : Cutoff.CutoffSample d) =>
+    ∑ j : Fin d,
+      ∑' (n : ℕ),
+        Multiscale.probeSharpFramedCollarWavePart M R.scale (↑E : ℝ) bfaProfileB
+          (collarBandMeanDepth M (↑E : ℝ)) n
+          (m - (1 : ℤ)) (basisVec j) (Affine.superposedGradConst d)
+          (fun (eta : Cutoff.CutoffSample d) =>
+            Multiscale.waveHeadTerm M R.scale (↑E : ℝ) bfaProfileB
+                (probeSharpLayerAnchor R.scale bfaProfileB (collarBandMeanDepth M (↑E : ℝ))
+                  n) eta ^
+              (2 : ℕ))
+          (Cutoff.translateCutoffSample (triadicCubeShift R) omega);
+  let collarBand : Cutoff.CutoffSample d → ℝ := probeSharpFramedCollarBandMeanTunedTraceLane
+    M m R (↑E : ℝ);
+  let collarDeep : Cutoff.CutoffSample d → ℝ := probeSharpFramedCollarDeepTailTraceLane M m
+    R (↑E : ℝ);
+  let collarAfter : Cutoff.CutoffSample d → ℝ := probeSharpFramedCollarAfterBandTraceLane M
+    m R (↑E : ℝ);
+  superposedFluxUpperPerDescendant_comparisonBounds5_tail1 d M m E Cblock R headOrdinary headRare
+  bandOrdinary bandRare deepOrdinary deepRare afterOrdinary afterRare collarBase collarHead
+  collarBand collarDeep collarAfter
+/-- Continuation of the statement `superposedFluxUpperPerDescendant_comparisonBounds3_statement`. -/
+private abbrev superposedFluxUpperPerDescendant_comparisonBounds3_tail3
+    (d : ℕ) (M : ABKModel d) (m : ℤ) (E : { E : ℝ // (1 : ℝ) ≤ E }) (sigma : ℝ) (Clane : ℝ) (k : ℕ)
+    (R : TriadicCube d) : Prop :=
+  (∀ᵐ
+    (omega :
+    Cutoff.CutoffSample
+     d)
+      ∂(↑(Cutoff.cutoffSampleLaw
+       M) :
+     Measure
+      (Cutoff.CutoffSample d)),
+    ENNReal.ofReal
+      ((fun
+         (omega :
+          Cutoff.CutoffSample
+           d) =>
+        ∑ j : Fin d,
+         ∑' (n : ℕ),
+          Multiscale.probeSharpFramedCollarWavePart
+           M R.scale
+           (↑E : ℝ)
+           bfaProfileB
+           (collarBandMeanDepth
+            M (↑E : ℝ))
+           n (m - (1 : ℤ))
+           (basisVec j)
+           (Affine.superposedGradConst
+            d)
+           (fun
+             (eta :
+              Cutoff.CutoffSample
+               d) =>
+            Multiscale.waveHeadTerm
+              M R.scale
+              (↑E : ℝ)
+              bfaProfileB
+              (probeSharpLayerAnchor
+               R.scale
+               bfaProfileB
+               (collarBandMeanDepth
+                M
+                (↑E :
+                 ℝ))
+               n)
+              eta ^
+             (2 : ℕ))
+           (Cutoff.translateCutoffSample
+            (triadicCubeShift
+             R)
+            omega))
+       omega) =
+     ∑
+      j : Fin d,
+      ∑' (n : ℕ),
+       ENNReal.ofReal
+        (Multiscale.probeSharpFramedCollarWavePart
+         M R.scale (↑E : ℝ)
+         bfaProfileB
+         (collarBandMeanDepth
+          M (↑E : ℝ))
+         n (m - (1 : ℤ))
+         (basisVec j)
+         (Affine.superposedGradConst
+          d)
+         (fun
+           (eta :
+            Cutoff.CutoffSample
+             d) =>
+          Multiscale.waveHeadTerm
+            M R.scale
+            (↑E : ℝ)
+            bfaProfileB
+            (probeSharpLayerAnchor
+             R.scale
+             bfaProfileB
+             (collarBandMeanDepth
+              M
+              (↑E : ℝ))
+             n)
+            eta ^
+           (2 : ℕ))
+         (Cutoff.translateCutoffSample
+          (triadicCubeShift
+           R)
+          omega))) ∧
+  IndependentSums.IsBigOWith
+    (↑(Cutoff.cutoffSampleLaw
+       M) :
+     Measure
+      (Cutoff.CutoffSample d))
+    (IndependentSums.gammaSigma
+     (((1 : ℝ) - sigma) /
+      (3 : ℝ)))
+    (fun
+      (omega :
+       Cutoff.CutoffSample
+        d) =>
+     ∑ j : Fin d,
+      ∑' (n : ℕ),
+       Multiscale.probeSharpFramedCollarWavePart
+        M R.scale (↑E : ℝ)
+        bfaProfileB
+        (collarBandMeanDepth
+         M (↑E : ℝ))
+        n (m - (1 : ℤ))
+        (basisVec j)
+        (Affine.superposedGradConst
+         d)
+        (fun
+          (eta :
+           Cutoff.CutoffSample
+            d) =>
+         Multiscale.waveHeadTerm
+           M R.scale
+           (↑E : ℝ)
+           bfaProfileB
+           (probeSharpLayerAnchor
+            R.scale
+            bfaProfileB
+            (collarBandMeanDepth
+             M
+             (↑E : ℝ))
+            n)
+           eta ^
+          (2 : ℕ))
+        (Cutoff.translateCutoffSample
+         (triadicCubeShift
+          R)
+         omega))
+    ((3 : ℝ) ^
+      (M.gamma *
+       ((↑k : ℝ) +
+        (1 : ℝ))) *
+     Real.exp
+       (-(Clane⁻¹ *
+         ((↑E : ℝ)⁻¹ ^
+           (2 : ℕ) *
+          M.gamma⁻¹))) ^
+       (8 : ℕ))
+
+/-- Continuation of the statement `superposedFluxUpperPerDescendant_comparisonBounds3_statement`. -/
+private abbrev superposedFluxUpperPerDescendant_comparisonBounds3_tail2
+    (d : ℕ) (M : ABKModel d) (m : ℤ) (E : { E : ℝ // (1 : ℝ) ≤ E }) (sigma : ℝ) (Clane : ℝ) (k : ℕ)
+    (R : TriadicCube d) : Prop :=
+  (∀ (omega :
+    Cutoff.CutoffSample d),
+    (0 : ℝ) ≤
+     (fun
+        (omega :
+         Cutoff.CutoffSample
+          d) =>
+       ∑
+        j : Fin d,
+        ∑' (n : ℕ),
+         Multiscale.probeSharpFramedCollarWavePart
+          M R.scale (↑E : ℝ)
+          bfaProfileB
+          (collarBandMeanDepth M
+           (↑E : ℝ))
+          n (m - (1 : ℤ))
+          (basisVec j)
+          (Affine.superposedGradConst
+           d)
+          (fun
+            (eta :
+             Cutoff.CutoffSample
+              d) =>
+           Multiscale.waveHeadTerm
+             M R.scale
+             (↑E : ℝ)
+             bfaProfileB
+             (probeSharpLayerAnchor
+              R.scale
+              bfaProfileB
+              (collarBandMeanDepth
+               M (↑E : ℝ))
+              n)
+             eta ^
+            (2 : ℕ))
+          (Cutoff.translateCutoffSample
+           (triadicCubeShift R)
+           omega))
+      omega) ∧
+  (Measurable
+    fun
+     (omega :
+      Cutoff.CutoffSample d) =>
+    ∑ j :
+     Fin d,
+     ∑'
+      (n
+       : ℕ),
+      Multiscale.probeSharpFramedCollarWavePart
+       M R.scale (↑E : ℝ)
+       bfaProfileB
+       (collarBandMeanDepth M
+        (↑E : ℝ))
+       n (m - (1 : ℤ))
+       (basisVec j)
+       (Affine.superposedGradConst
+        d)
+       (fun
+         (eta :
+          Cutoff.CutoffSample
+           d) =>
+        Multiscale.waveHeadTerm
+          M R.scale (↑E : ℝ)
+          bfaProfileB
+          (probeSharpLayerAnchor
+           R.scale
+           bfaProfileB
+           (collarBandMeanDepth
+            M (↑E : ℝ))
+           n)
+          eta ^
+         (2 : ℕ))
+       (Cutoff.translateCutoffSample
+        (triadicCubeShift R)
+        omega)) ∧
+  superposedFluxUpperPerDescendant_comparisonBounds3_tail3 d M m E sigma Clane k R
+
+/-- Continuation of the statement `superposedFluxUpperPerDescendant_comparisonBounds3_statement`. -/
+private abbrev superposedFluxUpperPerDescendant_comparisonBounds3_tail1
+    (d : ℕ) (M : ABKModel d) (m : ℤ) (E : { E : ℝ // (1 : ℝ) ≤ E }) (sigma : ℝ) (Clane : ℝ) (k : ℕ)
+    (R : TriadicCube d) (deepOrdinary : Cutoff.CutoffSample d → ℝ)
+    (deepRare : Cutoff.CutoffSample d → ℝ) (deepOrdinaryScale : ℝ) (deepRareScale : ℝ) : Prop :=
+  IndependentSums.IsBigOWith
+    (↑(Cutoff.cutoffSampleLaw M) : Measure
+     (Cutoff.CutoffSample d))
+    (IndependentSums.gammaSigma (1 : ℝ))
+     deepOrdinary
+    deepOrdinaryScale ∧
+  deepOrdinaryScale ≤
+    upperSaturatedPerCubeAmplitude Clane
+     (Disorder.cstar M)
+     M.gamma k ∧
+  IndependentSums.IsBigOWith
+    (↑(Cutoff.cutoffSampleLaw M) :
+     Measure (Cutoff.CutoffSample d))
+    (IndependentSums.gammaSigma (((1 :
+     ℝ) - sigma) / (3 : ℝ)))
+    deepRare deepRareScale ∧
+  deepRareScale ≤
+    Real.exp
+      (-(Clane⁻¹ * ((↑E : ℝ)⁻¹ ^
+       (2 : ℕ) * M.gamma⁻¹))) ^
+     (8 : ℕ) ∧
+  ∃ (afterOrdinary :
+    Cutoff.CutoffSample d → ℝ)
+    (afterRare :
+    Cutoff.CutoffSample d → ℝ)
+    (afterOrdinaryScale : ℝ)
+    (afterRareScale : ℝ),
+  (∀ (omega : Cutoff.CutoffSample
+    d),
+    (0 : ℝ) ≤ afterOrdinary
+     omega) ∧
+  Measurable afterOrdinary ∧
+  (∀ (omega :
+    Cutoff.CutoffSample d),
+    (0 : ℝ) ≤ afterRare
+     omega) ∧
+  Measurable afterRare ∧
+  (∀ᵐ (omega :
+    Cutoff.CutoffSample
+     d)
+      ∂(↑(Cutoff.cutoffSampleLaw M) :
+     Measure
+      (Cutoff.CutoffSample d)),
+    ∑ j : Fin d,
+      ∑' (n : ℕ),
+       ENNReal.ofReal
+        (Multiscale.probeSharpFramedGoodWavePart
+         M R.scale
+          (↑E : ℝ)
+           bfaProfileB
+         (collarBandMeanDepth M (↑E : ℝ)) n
+         (m - (1 :
+          ℤ))
+           (basisVec j)
+         (fun
+           (eta :
+            Cutoff.CutoffSample d) =>
+          probeSharpAfterBandTerm M R.scale
+            (probeSharpLayerAnchor R.scale
+             bfaProfileB
+             (collarBandMeanDepth M
+              (↑E : ℝ))
+             n)
+            (collarBandMeanDepth M
+             (↑E : ℝ))
+            m
+             eta ^
+           (2 : ℕ))
+         (Cutoff.translateCutoffSample
+          (triadicCubeShift R) omega)) ≤
+     ENNReal.ofReal
+      (afterOrdinary
+       omega) +
+      ENNReal.ofReal
+       (afterRare
+        omega)) ∧
+  IndependentSums.IsBigOWith
+    (↑(Cutoff.cutoffSampleLaw M) :
+     Measure
+      (Cutoff.CutoffSample d))
+    (IndependentSums.gammaSigma (1 : ℝ))
+    afterOrdinary
+     afterOrdinaryScale ∧
+  afterOrdinaryScale ≤
+    upperSaturatedPerCubeAmplitude Clane
+     (Disorder.cstar M) M.gamma k ∧
+  IndependentSums.IsBigOWith
+    (↑(Cutoff.cutoffSampleLaw M) :
+     Measure
+      (Cutoff.CutoffSample d))
+    (IndependentSums.gammaSigma
+     (((1 : ℝ) -
+      sigma) /
+       (3 : ℝ)))
+    afterRare
+     afterRareScale ∧
+  afterRareScale ≤
+    (3 : ℝ) ^
+      (M.gamma
+       * (↑(k
+        + (1
+         :
+          ℕ)) : ℝ)) *
+     Real.exp
+       (-(Clane⁻¹ *
+         ((↑E : ℝ)⁻¹ ^ (2 : ℕ) *
+          M.gamma⁻¹))) ^
+      (8 : ℕ) ∧
+  (have laneX :
+    ℝ :=
+    (↑E : ℝ)⁻¹
+     ^ (2 :
+      ℕ) *
+       M.gamma⁻¹;
+    have _
+    : ℝ :=
+    Real.exp
+     (-(Clane⁻¹ * laneX));
+    IndependentSums.IsBigOWith
+    (↑(Cutoff.cutoffSampleLaw M) :
+     Measure
+      (Cutoff.CutoffSample d))
+    (IndependentSums.gammaSigma
+     (((1 :
+      ℝ) -
+       sigma) / (3 : ℝ)))
+    (probeSharpFramedCollarBaseTraceLane
+     M R (↑E
+      : ℝ)
+     (collarBandMeanDepth M (↑E : ℝ)))
+    ((3 : ℝ) ^
+      (M.gamma *
+       ((↑k
+        :
+         ℝ) + (1 : ℝ))) *
+     Real.exp
+       (-(Clane⁻¹ *
+         ((↑E : ℝ)⁻¹ ^ (2 : ℕ) *
+          M.gamma⁻¹))) ^
+      (8 :
+       ℕ))) ∧
+  superposedFluxUpperPerDescendant_comparisonBounds3_tail2 d M m E sigma Clane k R
 
 private abbrev superposedFluxUpperPerDescendant_comparisonBounds3_statement : Prop :=
   ∀ {d : ℕ} (M : ABKModel d) (m : ℤ) (E : { E : ℝ // (1 : ℝ) ≤ E })
-   (_ : Frozen.Section3.inductionState M (m - (1 : ℤ)) E) (sigma Clane : ℝ) (_ : (0
+    (_ : Frozen.Section3.inductionState M (m - (1 : ℤ)) E) (sigma Clane : ℝ) (_ : (0
     : ℝ) < sigma)
-   (_ : sigma ≤ (1 / 2 : ℝ)) (_ : max (Real.exp (Clane / sigma))
+    (_ : sigma ≤ (1 / 2 : ℝ)) (_ : max (Real.exp (Clane / sigma))
     (Disorder.cstar M)⁻¹ ≤ (↑E : ℝ))
-   (_ : (↑E : ℝ) ≤ M.gamma ^ (-(1 / 5 : ℝ))) (_ : goodHeadTunedOutputConst d ≤
+    (_ : (↑E : ℝ) ≤ M.gamma ^ (-(1 / 5 : ℝ))) (_ : goodHeadTunedOutputConst d ≤
     Clane)
-   (_ : probeSharpBandMeanTunedOutputConst d ≤ Clane)
-   (_ : probeSharpDeepBandTailTunedOutputConst d ≤ Clane)
-   (_ : probeSharpAfterBandTunedOutputConst d ≤ Clane)
-   (_ : probeSharpCollarBaseTunedOutputConst d ≤ Clane)
-   (_ : collarHeadTunedPerDescendantOutputConst d ≤ Clane)
-   (_ : profileAuxiliaryConst d ≤ Clane) (_ : (3 : ℕ) ≤ collarBandMeanDepth M
+    (_ : probeSharpBandMeanTunedOutputConst d ≤ Clane)
+    (_ : probeSharpDeepBandTailTunedOutputConst d ≤ Clane)
+    (_ : probeSharpAfterBandTunedOutputConst d ≤ Clane)
+    (_ : probeSharpCollarBaseTunedOutputConst d ≤ Clane)
+    (_ : collarHeadTunedPerDescendantOutputConst d ≤ Clane)
+    (_ : profileAuxiliaryConst d ≤ Clane) (_ : (3 : ℕ) ≤ collarBandMeanDepth M
     (↑E : ℝ)) (k : ℕ)
-   (R : TriadicCube d) (_ : R ∈ descendantsAtScale (originCube d m) (m - (1 : ℤ) - (↑k : ℤ))),
-   (∀ (k : ℕ),
-     ∀ R ∈ descendantsAtScale (originCube d m) (m - (1 : ℤ) - (↑k : ℤ)),
-      ∀ᵐ (omega : Cutoff.CutoffSample d) ∂(↑(Cutoff.cutoffSampleLaw M) : Measure
-       (Cutoff.CutoffSample d)),
-       ENNReal.ofReal (cutoffBBlockFamily M m (↑(Annealed.sigmaBar M (m - (1 : ℤ))) : ℝ)⁻¹
-        R omega) ≤
-        ∑ j : Fin d,
-         ∑' (n : ℕ),
-          ENNReal.ofReal
-           (Multiscale.probeSharpFramedMeanLayerEnvelope M R.scale (↑E : ℝ) bfaProfileB
-            (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ)) m
-            (Cutoff.translateCutoffSample (triadicCubeShift R) omega) (basisVec j)
-            (Affine.superposedGradConst d))) ∧
-    ∃ (headOrdinary : Cutoff.CutoffSample d → ℝ) (headRare : Cutoff.CutoffSample d → ℝ)
-     (headOrdinaryScale : ℝ)
-     (headRareScale : ℝ),
-     (∀ (omega : Cutoff.CutoffSample d), (0 : ℝ) ≤ headOrdinary omega) ∧
-      Measurable headOrdinary ∧
-       (∀ (omega : Cutoff.CutoffSample d), (0 : ℝ) ≤ headRare omega) ∧
-        Measurable headRare ∧
-         (∀ (omega : Cutoff.CutoffSample d),
-           ∑ j : Fin d,
-             ∑' (n : ℕ),
-              ENNReal.ofReal
-               (Multiscale.probeSharpFramedGoodWavePart M R.scale (↑E : ℝ)
-                bfaProfileB
-                (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ)) (basisVec j)
-                (fun (eta : Cutoff.CutoffSample d) =>
-                 Multiscale.waveHeadTerm M R.scale (↑E : ℝ) bfaProfileB
-                   (probeSharpLayerAnchor R.scale bfaProfileB
-                    (collarBandMeanDepth M (↑E : ℝ)) n) eta ^
-                  (2 : ℕ))
-                (Cutoff.translateCutoffSample (triadicCubeShift R) omega)) ≤
-            ENNReal.ofReal (headOrdinary omega) + ENNReal.ofReal (headRare omega)) ∧
-          IndependentSums.IsBigOWith (↑(Cutoff.cutoffSampleLaw M) : Measure
-           (Cutoff.CutoffSample d))
-            (IndependentSums.gammaSigma (1 : ℝ)) headOrdinary headOrdinaryScale ∧
-           headOrdinaryScale ≤ upperSaturatedPerCubeAmplitude Clane (Disorder.cstar M)
-            M.gamma k ∧
-            IndependentSums.IsBigOWith (↑(Cutoff.cutoffSampleLaw M) : Measure
-             (Cutoff.CutoffSample d))
-              (IndependentSums.gammaSigma (((1 : ℝ) - sigma) / (3 : ℝ))) headRare
-               headRareScale ∧
-             headRareScale ≤ Real.exp (-(Clane⁻¹ * ((↑E : ℝ)⁻¹ ^ (2 : ℕ) *
-              M.gamma⁻¹))) ^ (8 : ℕ) ∧
-              ∃ (bandOrdinary : Cutoff.CutoffSample d → ℝ) (bandRare :
-               Cutoff.CutoffSample d → ℝ)
-               (bandRareScale : ℝ),
-               (∀ (omega : Cutoff.CutoffSample d), (0 : ℝ) ≤ bandOrdinary omega) ∧
-                (∀ (omega : Cutoff.CutoffSample d), (0 : ℝ) ≤ bandRare omega) ∧
-                 Measurable bandRare ∧
-                  (∀ (omega : Cutoff.CutoffSample d),
-                    ∑ j : Fin d,
-                      ∑' (n : ℕ),
-                       ENNReal.ofReal
-                        (Multiscale.probeSharpFramedGoodWavePart M R.scale
-                         (↑E : ℝ) bfaProfileB
-                         (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ))
-                          (basisVec j)
-                         (fun (_eta : Cutoff.CutoffSample d) =>
-                          waveBandMean (probeDeepBandMeanAmplitude d)
-                           M.gamma
-                            (collarBandMeanDepth M (↑E : ℝ)) ^
-                           (2 : ℕ))
-                         (Cutoff.translateCutoffSample (triadicCubeShift
-                          R) omega)) ≤
-                     ENNReal.ofReal (bandOrdinary omega) + ENNReal.ofReal
-                      (bandRare omega)) ∧
-                   (∀ (omega : Cutoff.CutoffSample d), bandOrdinary omega ≤
-                    Clane) ∧
-                    IndependentSums.IsBigOWith
-                      (↑(Cutoff.cutoffSampleLaw M) : Measure
-                       (Cutoff.CutoffSample d))
-                      (IndependentSums.gammaSigma (((1 : ℝ) - sigma) / (3 :
-                       ℝ))) bandRare
-                      bandRareScale ∧
-                     bandRareScale ≤
-                       Real.exp (-(Clane⁻¹ * ((↑E : ℝ)⁻¹ ^ (2 : ℕ) *
-                        M.gamma⁻¹))) ^ (8 : ℕ) ∧
-                      ∃ (deepOrdinary : Cutoff.CutoffSample d → ℝ) (deepRare :
-                       Cutoff.CutoffSample d → ℝ) (deepOrdinaryScale : ℝ)
-                        (deepRareScale : ℝ),
-                       (∀ (omega : Cutoff.CutoffSample d), (0 : ℝ) ≤
-                        deepOrdinary omega) ∧
-                        Measurable deepOrdinary ∧
-                         (∀ (omega : Cutoff.CutoffSample d), (0 : ℝ) ≤
-                          deepRare omega) ∧
-                          Measurable deepRare ∧
-                           (∀ᵐ (omega :
-                             Cutoff.CutoffSample
-                              d) ∂(↑(Cutoff.cutoffSampleLaw M) :
-                              Measure (Cutoff.CutoffSample d)),
-                             ∑ j : Fin d,
-                               ∑' (n : ℕ),
-                                ENNReal.ofReal
-                                 (Multiscale.probeSharpFramedGoodWavePart M R.scale
-                                  (↑E : ℝ) bfaProfileB
-                                   (collarBandMeanDepth M (↑E :
-                                    ℝ)) n
-                                  (m - (1 : ℤ)) (basisVec j)
-                                  (fun (eta :
-                                   Cutoff.CutoffSample d) =>
-                                   probeDeepBandGaugedTail M
-                                    (originCube d R.scale)
-                                     (probeSharpLayerAnchor
-                                      R.scale bfaProfileB
-                                      (collarBandMeanDepth M
-                                       (↑E : ℝ)) n)
-                                     (collarBandMeanDepth M
-                                      (↑E : ℝ))
-                                     (collarBandMeanDepth M
-                                      (↑E : ℝ)) eta ^
-                                    (2 : ℕ))
-                                  (Cutoff.translateCutoffSample
-                                   (triadicCubeShift R)
-                                   omega)) ≤
-                              ENNReal.ofReal (deepOrdinary omega) +
-                               ENNReal.ofReal (deepRare omega)) ∧
-                            IndependentSums.IsBigOWith
-                              (↑(Cutoff.cutoffSampleLaw M) : Measure
-                               (Cutoff.CutoffSample d))
-                              (IndependentSums.gammaSigma (1 : ℝ))
-                               deepOrdinary
-                              deepOrdinaryScale ∧
-                             deepOrdinaryScale ≤
-                               upperSaturatedPerCubeAmplitude Clane
-                                (Disorder.cstar M)
-                                M.gamma k ∧
-                              IndependentSums.IsBigOWith
-                                (↑(Cutoff.cutoffSampleLaw M) :
-                                 Measure (Cutoff.CutoffSample d))
-                                (IndependentSums.gammaSigma (((1 :
-                                 ℝ) - sigma) / (3 : ℝ)))
-                                deepRare deepRareScale ∧
-                               deepRareScale ≤
-                                 Real.exp
-                                   (-(Clane⁻¹ * ((↑E : ℝ)⁻¹ ^
-                                    (2 : ℕ) * M.gamma⁻¹))) ^
-                                  (8 : ℕ) ∧
-                                ∃ (afterOrdinary :
-                                 Cutoff.CutoffSample d → ℝ)
-                                  (afterRare :
-                                 Cutoff.CutoffSample d → ℝ)
-                                  (afterOrdinaryScale : ℝ)
-                                 (afterRareScale : ℝ),
-                                 (∀ (omega : Cutoff.CutoffSample
-                                  d),
-                                   (0 : ℝ) ≤ afterOrdinary
-                                    omega) ∧
-                                  Measurable afterOrdinary ∧
-                                   (∀ (omega :
-                                    Cutoff.CutoffSample d),
-                                     (0 : ℝ) ≤ afterRare
-                                      omega) ∧
-                                    Measurable afterRare ∧
-                                     (∀ᵐ (omega :
-                                       Cutoff.CutoffSample
-                                        d)
-                                         ∂(↑(Cutoff.cutoffSampleLaw M) :
-                                        Measure
-                                         (Cutoff.CutoffSample d)),
-                                       ∑ j : Fin d,
-                                         ∑' (n : ℕ),
-                                          ENNReal.ofReal
-                                           (Multiscale.probeSharpFramedGoodWavePart
-                                            M R.scale
-                                             (↑E : ℝ)
-                                              bfaProfileB
-                                            (collarBandMeanDepth M (↑E : ℝ)) n
-                                            (m - (1 :
-                                             ℤ))
-                                              (basisVec j)
-                                            (fun
-                                              (eta :
-                                               Cutoff.CutoffSample d) =>
-                                             probeSharpAfterBandTerm M R.scale
-                                               (probeSharpLayerAnchor R.scale
-                                                bfaProfileB
-                                                (collarBandMeanDepth M
-                                                 (↑E : ℝ))
-                                                n)
-                                               (collarBandMeanDepth M
-                                                (↑E : ℝ))
-                                               m
-                                                eta ^
-                                              (2 : ℕ))
-                                            (Cutoff.translateCutoffSample
-                                             (triadicCubeShift R) omega)) ≤
-                                        ENNReal.ofReal
-                                         (afterOrdinary
-                                          omega) +
-                                         ENNReal.ofReal
-                                          (afterRare
-                                           omega)) ∧
-                                      IndependentSums.IsBigOWith
-                                        (↑(Cutoff.cutoffSampleLaw M) :
-                                         Measure
-                                          (Cutoff.CutoffSample d))
-                                        (IndependentSums.gammaSigma (1 : ℝ))
-                                        afterOrdinary
-                                         afterOrdinaryScale ∧
-                                       afterOrdinaryScale ≤
-                                         upperSaturatedPerCubeAmplitude Clane
-                                          (Disorder.cstar M) M.gamma k ∧
-                                        IndependentSums.IsBigOWith
-                                          (↑(Cutoff.cutoffSampleLaw M) :
-                                           Measure
-                                            (Cutoff.CutoffSample d))
-                                          (IndependentSums.gammaSigma
-                                           (((1 : ℝ) -
-                                            sigma) /
-                                             (3 : ℝ)))
-                                          afterRare
-                                           afterRareScale ∧
-                                         afterRareScale ≤
-                                           (3 : ℝ) ^
-                                             (M.gamma
-                                              * (↑(k
-                                               + (1
-                                                :
-                                                 ℕ)) : ℝ)) *
-                                            Real.exp
-                                              (-(Clane⁻¹ *
-                                                ((↑E : ℝ)⁻¹ ^ (2 : ℕ) *
-                                                 M.gamma⁻¹))) ^
-                                             (8 : ℕ) ∧
-                                          (have laneX :
-                                           ℝ :=
-                                            (↑E : ℝ)⁻¹
-                                             ^ (2 :
-                                              ℕ) *
-                                               M.gamma⁻¹;
-                                           have _
-                                            : ℝ :=
-                                            Real.exp
-                                             (-(Clane⁻¹ * laneX));
-                                           IndependentSums.IsBigOWith
-                                            (↑(Cutoff.cutoffSampleLaw M) :
-                                             Measure
-                                              (Cutoff.CutoffSample d))
-                                            (IndependentSums.gammaSigma
-                                             (((1 :
-                                              ℝ) -
-                                               sigma) / (3 : ℝ)))
-                                            (probeSharpFramedCollarBaseTraceLane
-                                             M R (↑E
-                                              : ℝ)
-                                             (collarBandMeanDepth M (↑E : ℝ)))
-                                            ((3 : ℝ) ^
-                                              (M.gamma *
-                                               ((↑k
-                                                :
-                                                 ℝ) + (1 : ℝ))) *
-                                             Real.exp
-                                               (-(Clane⁻¹ *
-                                                 ((↑E : ℝ)⁻¹ ^ (2 : ℕ) *
-                                                  M.gamma⁻¹))) ^
-                                              (8 :
-                                               ℕ))) ∧
-                                           (∀ (omega :
-                                            Cutoff.CutoffSample d),
-                                             (0 : ℝ) ≤
-                                              (fun
-                                                 (omega :
-                                                  Cutoff.CutoffSample
-                                                   d) =>
-                                                ∑
-                                                 j : Fin d,
-                                                 ∑' (n : ℕ),
-                                                  Multiscale.probeSharpFramedCollarWavePart
-                                                   M R.scale (↑E : ℝ)
-                                                   bfaProfileB
-                                                   (collarBandMeanDepth M
-                                                    (↑E : ℝ))
-                                                   n (m - (1 : ℤ))
-                                                   (basisVec j)
-                                                   (Affine.superposedGradConst
-                                                    d)
-                                                   (fun
-                                                     (eta :
-                                                      Cutoff.CutoffSample
-                                                       d) =>
-                                                    Multiscale.waveHeadTerm
-                                                      M R.scale
-                                                      (↑E : ℝ)
-                                                      bfaProfileB
-                                                      (probeSharpLayerAnchor
-                                                       R.scale
-                                                       bfaProfileB
-                                                       (collarBandMeanDepth
-                                                        M (↑E : ℝ))
-                                                       n)
-                                                      eta ^
-                                                     (2 : ℕ))
-                                                   (Cutoff.translateCutoffSample
-                                                    (triadicCubeShift R)
-                                                    omega))
-                                               omega) ∧
-                                            (Measurable
-                                              fun
-                                               (omega :
-                                                Cutoff.CutoffSample d) =>
-                                              ∑ j :
-                                               Fin d,
-                                               ∑'
-                                                (n
-                                                 : ℕ),
-                                                Multiscale.probeSharpFramedCollarWavePart
-                                                 M R.scale (↑E : ℝ)
-                                                 bfaProfileB
-                                                 (collarBandMeanDepth M
-                                                  (↑E : ℝ))
-                                                 n (m - (1 : ℤ))
-                                                 (basisVec j)
-                                                 (Affine.superposedGradConst
-                                                  d)
-                                                 (fun
-                                                   (eta :
-                                                    Cutoff.CutoffSample
-                                                     d) =>
-                                                  Multiscale.waveHeadTerm
-                                                    M R.scale (↑E : ℝ)
-                                                    bfaProfileB
-                                                    (probeSharpLayerAnchor
-                                                     R.scale
-                                                     bfaProfileB
-                                                     (collarBandMeanDepth
-                                                      M (↑E : ℝ))
-                                                     n)
-                                                    eta ^
-                                                   (2 : ℕ))
-                                                 (Cutoff.translateCutoffSample
-                                                  (triadicCubeShift R)
-                                                  omega)) ∧
-                                             (∀ᵐ
-                                              (omega :
-                                               Cutoff.CutoffSample
-                                                d)
-                                                 ∂(↑(Cutoff.cutoffSampleLaw
-                                                  M) :
-                                                Measure
-                                                 (Cutoff.CutoffSample d)),
-                                               ENNReal.ofReal
-                                                 ((fun
-                                                    (omega :
-                                                     Cutoff.CutoffSample
-                                                      d) =>
-                                                   ∑ j : Fin d,
-                                                    ∑' (n : ℕ),
-                                                     Multiscale.probeSharpFramedCollarWavePart
-                                                      M R.scale
-                                                      (↑E : ℝ)
-                                                      bfaProfileB
-                                                      (collarBandMeanDepth
-                                                       M (↑E : ℝ))
-                                                      n (m - (1 : ℤ))
-                                                      (basisVec j)
-                                                      (Affine.superposedGradConst
-                                                       d)
-                                                      (fun
-                                                        (eta :
-                                                         Cutoff.CutoffSample
-                                                          d) =>
-                                                       Multiscale.waveHeadTerm
-                                                         M R.scale
-                                                         (↑E : ℝ)
-                                                         bfaProfileB
-                                                         (probeSharpLayerAnchor
-                                                          R.scale
-                                                          bfaProfileB
-                                                          (collarBandMeanDepth
-                                                           M
-                                                           (↑E :
-                                                            ℝ))
-                                                          n)
-                                                         eta ^
-                                                        (2 : ℕ))
-                                                      (Cutoff.translateCutoffSample
-                                                       (triadicCubeShift
-                                                        R)
-                                                       omega))
-                                                  omega) =
-                                                ∑
-                                                 j : Fin d,
-                                                 ∑' (n : ℕ),
-                                                  ENNReal.ofReal
-                                                   (Multiscale.probeSharpFramedCollarWavePart
-                                                    M R.scale (↑E : ℝ)
-                                                    bfaProfileB
-                                                    (collarBandMeanDepth
-                                                     M (↑E : ℝ))
-                                                    n (m - (1 : ℤ))
-                                                    (basisVec j)
-                                                    (Affine.superposedGradConst
-                                                     d)
-                                                    (fun
-                                                      (eta :
-                                                       Cutoff.CutoffSample
-                                                        d) =>
-                                                     Multiscale.waveHeadTerm
-                                                       M R.scale
-                                                       (↑E : ℝ)
-                                                       bfaProfileB
-                                                       (probeSharpLayerAnchor
-                                                        R.scale
-                                                        bfaProfileB
-                                                        (collarBandMeanDepth
-                                                         M
-                                                         (↑E : ℝ))
-                                                        n)
-                                                       eta ^
-                                                      (2 : ℕ))
-                                                    (Cutoff.translateCutoffSample
-                                                     (triadicCubeShift
-                                                      R)
-                                                     omega))) ∧
-                                              IndependentSums.IsBigOWith
-                                                (↑(Cutoff.cutoffSampleLaw
-                                                   M) :
-                                                 Measure
-                                                  (Cutoff.CutoffSample d))
-                                                (IndependentSums.gammaSigma
-                                                 (((1 : ℝ) - sigma) /
-                                                  (3 : ℝ)))
-                                                (fun
-                                                  (omega :
-                                                   Cutoff.CutoffSample
-                                                    d) =>
-                                                 ∑ j : Fin d,
-                                                  ∑' (n : ℕ),
-                                                   Multiscale.probeSharpFramedCollarWavePart
-                                                    M R.scale (↑E : ℝ)
-                                                    bfaProfileB
-                                                    (collarBandMeanDepth
-                                                     M (↑E : ℝ))
-                                                    n (m - (1 : ℤ))
-                                                    (basisVec j)
-                                                    (Affine.superposedGradConst
-                                                     d)
-                                                    (fun
-                                                      (eta :
-                                                       Cutoff.CutoffSample
-                                                        d) =>
-                                                     Multiscale.waveHeadTerm
-                                                       M R.scale
-                                                       (↑E : ℝ)
-                                                       bfaProfileB
-                                                       (probeSharpLayerAnchor
-                                                        R.scale
-                                                        bfaProfileB
-                                                        (collarBandMeanDepth
-                                                         M
-                                                         (↑E : ℝ))
-                                                        n)
-                                                       eta ^
-                                                      (2 : ℕ))
-                                                    (Cutoff.translateCutoffSample
-                                                     (triadicCubeShift
-                                                      R)
-                                                     omega))
-                                                ((3 : ℝ) ^
-                                                  (M.gamma *
-                                                   ((↑k : ℝ) +
-                                                    (1 : ℝ))) *
-                                                 Real.exp
-                                                   (-(Clane⁻¹ *
-                                                     ((↑E : ℝ)⁻¹ ^
-                                                       (2 : ℕ) *
-                                                      M.gamma⁻¹))) ^
-                                                   (8 : ℕ))
-
-
+    (R : TriadicCube d) (_ : R ∈ descendantsAtScale (originCube d m) (m - (1 : ℤ) - (↑k : ℤ))),
+  (∀ (k : ℕ),
+    ∀ R ∈ descendantsAtScale (originCube d m) (m - (1 : ℤ) - (↑k : ℤ)),
+     ∀ᵐ (omega : Cutoff.CutoffSample d) ∂(↑(Cutoff.cutoffSampleLaw M) : Measure
+      (Cutoff.CutoffSample d)),
+      ENNReal.ofReal (cutoffBBlockFamily M m (↑(Annealed.sigmaBar M (m - (1 : ℤ))) : ℝ)⁻¹
+       R omega) ≤
+       ∑ j : Fin d,
+        ∑' (n : ℕ),
+         ENNReal.ofReal
+          (Multiscale.probeSharpFramedMeanLayerEnvelope M R.scale (↑E : ℝ) bfaProfileB
+           (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ)) m
+           (Cutoff.translateCutoffSample (triadicCubeShift R) omega) (basisVec j)
+           (Affine.superposedGradConst d))) ∧
+  ∃ (headOrdinary : Cutoff.CutoffSample d → ℝ) (headRare : Cutoff.CutoffSample d → ℝ)
+    (headOrdinaryScale : ℝ)
+    (headRareScale : ℝ),
+  (∀ (omega : Cutoff.CutoffSample d), (0 : ℝ) ≤ headOrdinary omega) ∧
+  Measurable headOrdinary ∧
+  (∀ (omega : Cutoff.CutoffSample d), (0 : ℝ) ≤ headRare omega) ∧
+  Measurable headRare ∧
+  (∀ (omega : Cutoff.CutoffSample d),
+    ∑ j : Fin d,
+      ∑' (n : ℕ),
+       ENNReal.ofReal
+        (Multiscale.probeSharpFramedGoodWavePart M R.scale (↑E : ℝ)
+         bfaProfileB
+         (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ)) (basisVec j)
+         (fun (eta : Cutoff.CutoffSample d) =>
+          Multiscale.waveHeadTerm M R.scale (↑E : ℝ) bfaProfileB
+            (probeSharpLayerAnchor R.scale bfaProfileB
+             (collarBandMeanDepth M (↑E : ℝ)) n) eta ^
+           (2 : ℕ))
+         (Cutoff.translateCutoffSample (triadicCubeShift R) omega)) ≤
+     ENNReal.ofReal (headOrdinary omega) + ENNReal.ofReal (headRare omega)) ∧
+  IndependentSums.IsBigOWith (↑(Cutoff.cutoffSampleLaw M) : Measure
+    (Cutoff.CutoffSample d))
+    (IndependentSums.gammaSigma (1 : ℝ)) headOrdinary headOrdinaryScale ∧
+  headOrdinaryScale ≤ upperSaturatedPerCubeAmplitude Clane (Disorder.cstar M)
+    M.gamma k ∧
+  IndependentSums.IsBigOWith (↑(Cutoff.cutoffSampleLaw M) : Measure
+    (Cutoff.CutoffSample d))
+    (IndependentSums.gammaSigma (((1 : ℝ) - sigma) / (3 : ℝ))) headRare
+     headRareScale ∧
+  headRareScale ≤ Real.exp (-(Clane⁻¹ * ((↑E : ℝ)⁻¹ ^ (2 : ℕ) *
+    M.gamma⁻¹))) ^ (8 : ℕ) ∧
+  ∃ (bandOrdinary : Cutoff.CutoffSample d → ℝ) (bandRare :
+    Cutoff.CutoffSample d → ℝ)
+    (bandRareScale : ℝ),
+  (∀ (omega : Cutoff.CutoffSample d), (0 : ℝ) ≤ bandOrdinary omega) ∧
+  (∀ (omega : Cutoff.CutoffSample d), (0 : ℝ) ≤ bandRare omega) ∧
+  Measurable bandRare ∧
+  (∀ (omega : Cutoff.CutoffSample d),
+    ∑ j : Fin d,
+      ∑' (n : ℕ),
+       ENNReal.ofReal
+        (Multiscale.probeSharpFramedGoodWavePart M R.scale
+         (↑E : ℝ) bfaProfileB
+         (collarBandMeanDepth M (↑E : ℝ)) n (m - (1 : ℤ))
+          (basisVec j)
+         (fun (_eta : Cutoff.CutoffSample d) =>
+          waveBandMean (probeDeepBandMeanAmplitude d)
+           M.gamma
+            (collarBandMeanDepth M (↑E : ℝ)) ^
+           (2 : ℕ))
+         (Cutoff.translateCutoffSample (triadicCubeShift
+          R) omega)) ≤
+     ENNReal.ofReal (bandOrdinary omega) + ENNReal.ofReal
+      (bandRare omega)) ∧
+  (∀ (omega : Cutoff.CutoffSample d), bandOrdinary omega ≤
+    Clane) ∧
+  IndependentSums.IsBigOWith
+    (↑(Cutoff.cutoffSampleLaw M) : Measure
+     (Cutoff.CutoffSample d))
+    (IndependentSums.gammaSigma (((1 : ℝ) - sigma) / (3 :
+     ℝ))) bandRare
+    bandRareScale ∧
+  bandRareScale ≤
+    Real.exp (-(Clane⁻¹ * ((↑E : ℝ)⁻¹ ^ (2 : ℕ) *
+     M.gamma⁻¹))) ^ (8 : ℕ) ∧
+  ∃ (deepOrdinary : Cutoff.CutoffSample d → ℝ) (deepRare :
+    Cutoff.CutoffSample d → ℝ) (deepOrdinaryScale : ℝ)
+    (deepRareScale : ℝ),
+  (∀ (omega : Cutoff.CutoffSample d), (0 : ℝ) ≤
+    deepOrdinary omega) ∧
+  Measurable deepOrdinary ∧
+  (∀ (omega : Cutoff.CutoffSample d), (0 : ℝ) ≤
+    deepRare omega) ∧
+  Measurable deepRare ∧
+  (∀ᵐ (omega :
+    Cutoff.CutoffSample
+     d) ∂(↑(Cutoff.cutoffSampleLaw M) :
+     Measure (Cutoff.CutoffSample d)),
+    ∑ j : Fin d,
+      ∑' (n : ℕ),
+       ENNReal.ofReal
+        (Multiscale.probeSharpFramedGoodWavePart M R.scale
+         (↑E : ℝ) bfaProfileB
+          (collarBandMeanDepth M (↑E :
+           ℝ)) n
+         (m - (1 : ℤ)) (basisVec j)
+         (fun (eta :
+          Cutoff.CutoffSample d) =>
+          probeDeepBandGaugedTail M
+           (originCube d R.scale)
+            (probeSharpLayerAnchor
+             R.scale bfaProfileB
+             (collarBandMeanDepth M
+              (↑E : ℝ)) n)
+            (collarBandMeanDepth M
+             (↑E : ℝ))
+            (collarBandMeanDepth M
+             (↑E : ℝ)) eta ^
+           (2 : ℕ))
+         (Cutoff.translateCutoffSample
+          (triadicCubeShift R)
+          omega)) ≤
+     ENNReal.ofReal (deepOrdinary omega) +
+      ENNReal.ofReal (deepRare omega)) ∧
+  superposedFluxUpperPerDescendant_comparisonBounds3_tail1 d M m E sigma Clane k R deepOrdinary
+  deepRare deepOrdinaryScale deepRareScale
 private theorem named_layer_ennreal_bound
     {d : ℕ} (M : ABKModel d) (m : ℤ) (E : ℝ) (R : TriadicCube d)
     (j : Fin d) (n : ℕ) (omega : Cutoff.CutoffSample d) :

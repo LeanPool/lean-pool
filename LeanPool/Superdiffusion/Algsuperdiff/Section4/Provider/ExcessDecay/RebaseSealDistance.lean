@@ -53,228 +53,242 @@ open scoped ENNReal
 
 noncomputable section
 
+/-- The real-valued boundary clause with a general gradient weight:
+hypothesis `hbdry` of
+`exists_generalClauseReal_of_boundary_frontierEmpty_with_gradientWeight`. -/
+abbrev BoundaryClauseRealWithGradientWeight
+    (d : ℕ) (gradientWeight : GradientWeight d) : Prop :=
+  ∃ C : ℝ, 0 < C ∧
+    ∀ (M : ABKModel d) (s : ℝ), s ∈ Set.Icc (64 * M.gamma) 1 →
+      M.gamma ≤ C⁻¹ * Disorder.cstar M ^ (10 : ℕ) →
+      M.gamma * |Real.log M.gamma| ^ (2 : ℕ) ≤
+          Real.rpow (s / 8) (3 / 2 : ℝ) * Disorder.cstar M ^ (2 : ℕ) * (C⁻¹ * s ^ (4 : ℕ)) →
+      ∀ hs : 0 < s,
+      ∀ L m n : ℤ, m ≤ L → n + 3 ≤ m →
+        ∀ x z : HCPolySupport.Vec d,
+          x ∈ HCPolySupport.openCubeSet (HCPolySupport.originCube d m) →
+          z ∈ HCPolySupport.openCubeSet (HCPolySupport.originCube d m) →
+          (fun y => x + y) '' HCPolySupport.openCubeSet (HCPolySupport.originCube d n) ⊆
+            ((fun y => z + y) ''
+                HCPolySupport.openCubeSet (HCPolySupport.originCube d (n + 1))) ∩
+              HCPolySupport.openCubeSet (HCPolySupport.originCube d m) →
+          (((fun y' => z + y') ''
+                  HCPolySupport.openCubeSet (HCPolySupport.originCube d (n + 2))) ∩
+                frontier (HCPolySupport.openCubeSet (HCPolySupport.originCube d m)) ≠
+              ∅) →
+          ∀ᵐ omega ∂(Cutoff.cutoffSampleLaw M).toMeasure,
+            omega ∈ Algsuperdiff.Frozen.Section4.goodEventAt M
+                (Algsuperdiff.Section4.Support.cgEllipLowerConstant d) (n + 3) z
+                ⟨s / 8, by linarith only [hs]⟩ (C⁻¹ * s ^ (4 : ℕ)) →
+              ∀ (u h : HCPolySupport.H1Function
+                    (HCPolySupport.openCubeSet (HCPolySupport.originCube d m)))
+                (g : HCPolySupport.Vec d → HCPolySupport.Vec d),
+                Algsuperdiff.Section4.Support.IsDirichletSolutionOn
+                    (Cutoff.coefficientCutoff M.nu L omega).toCoeffField
+                    (HCPolySupport.originCube d m) u h g →
+                MeasureTheory.MemLp g 2
+                    (Algsuperdiff.Section4.Support.normalizedVolumeMeasureOn
+                      (HCPolySupport.openCubeSet (HCPolySupport.originCube d m))) →
+                MeasureTheory.MemLp (HCPolySupport.Gagliardo.gagliardoKernel s 2 g) 2
+                    (Algsuperdiff.Section4.Support.normalizedGagliardoMeasureOn
+                      (HCPolySupport.openCubeSet (HCPolySupport.originCube d m))) →
+                MeasureTheory.MemLp (HCPolySupport.Gagliardo.gagliardoKernel s 2 h.grad) 2
+                    (Algsuperdiff.Section4.Support.normalizedGagliardoMeasureOn
+                      (HCPolySupport.openCubeSet (HCPolySupport.originCube d m))) →
+                ∀ (v : HCPolySupport.H1Function
+                      ((fun y => x + y) ''
+                        HCPolySupport.openCubeSet (HCPolySupport.originCube d n)))
+                  (w : HCPolySupport.H10Function
+                      ((fun y => x + y) ''
+                        HCPolySupport.openCubeSet (HCPolySupport.originCube d n))),
+                  Algsuperdiff.Section4.Support.IsWeaklyHarmonicOn
+                      ((fun y => x + y) ''
+                        HCPolySupport.openCubeSet (HCPolySupport.originCube d n)) v →
+                  (∀ y, v.toFun y = u.toFun y - w.toH1Function.toFun y) →
+                  (∀ y, v.grad y = u.grad y - w.toH1Function.grad y) →
+                    (MeasureTheory.eLpNorm (fun y => u.toFun y - v.toFun y) 2
+                        (Algsuperdiff.Section4.Support.normalizedVolumeMeasureOn
+                          ((fun y => x + y) ''
+                            HCPolySupport.openCubeSet
+                              (HCPolySupport.originCube d n)))).toReal ≤
+                      C *
+                        (Real.rpow s (-(4 : ℝ)) *
+                              Algsuperdiff.Section4.Support.fluxCorrectedErrorRepresentative
+                                M L (n + 3) ⟨s / 8, by linarith only [hs]⟩
+                                (Cutoff.translateCutoffSample z omega) *
+                              ((MeasureTheory.eLpNorm
+                                  (fun y =>
+                                    u.toFun y -
+                                      HCPolySupport.volumeAverage
+                                        (((fun y' => z + y') ''
+                                            HCPolySupport.openCubeSet
+                                              (HCPolySupport.originCube d (n + 3))) ∩
+                                          HCPolySupport.openCubeSet
+                                            (HCPolySupport.originCube d m))
+                                        u.toFun)
+                                  2
+                                  (Algsuperdiff.Section4.Support.normalizedVolumeMeasureOn
+                                    (((fun y' => z + y') ''
+                                        HCPolySupport.openCubeSet
+                                          (HCPolySupport.originCube d (n + 3))) ∩
+                                      HCPolySupport.openCubeSet
+                                        (HCPolySupport.originCube d m)))).toReal +
+                                Real.rpow s (-(3 / 2 : ℝ)) * Real.rpow (3 : ℝ) (n : ℝ) *
+                                  ‖HCPolySupport.volumeAverageVec
+                                      (((fun y' => z + y') ''
+                                          HCPolySupport.openCubeSet
+                                            (HCPolySupport.originCube d (n + 2))) ∩
+                                        HCPolySupport.openCubeSet
+                                          (HCPolySupport.originCube d m))
+                                      h.grad‖) +
+                          Real.rpow s (-(7 : ℝ)) * (Annealed.sigmaBar M n : ℝ)⁻¹ *
+                              Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ)) *
+                              (Algsuperdiff.Section4.Support.normalizedGagliardoESeminormOn
+                                (((fun y' => z + y') ''
+                                    HCPolySupport.openCubeSet
+                                      (HCPolySupport.originCube d (n + 3))) ∩
+                                  HCPolySupport.openCubeSet
+                                    (HCPolySupport.originCube d m)) s g).toReal +
+                          Real.rpow s (-(6 : ℝ)) *
+                              Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ)) *
+                              (Algsuperdiff.Section4.Support.normalizedGagliardoESeminormOn
+                                (((fun y' => z + y') ''
+                                    HCPolySupport.openCubeSet
+                                      (HCPolySupport.originCube d (n + 3))) ∩
+                                  HCPolySupport.openCubeSet
+                                    (HCPolySupport.originCube d m)) s h.grad).toReal +
+                          Real.rpow s (-(6 : ℝ)) *
+                              gradientWeight M L (n + 3) ⟨s / 8, by linarith only [hs]⟩ z omega *
+                              Real.rpow (3 : ℝ) (n : ℝ) *
+                              (MeasureTheory.eLpNorm h.grad 2
+                                (Algsuperdiff.Section4.Support.normalizedVolumeMeasureOn
+                                  (((fun y' => z + y') ''
+                                      HCPolySupport.openCubeSet
+                                        (HCPolySupport.originCube d (n + 3))) ∩
+                                    HCPolySupport.openCubeSet
+                                      (HCPolySupport.originCube d m)))).toReal)
+
+/-- The real-valued interior clause with a general gradient weight:
+hypothesis `hinterior` of
+`exists_generalClauseReal_of_boundary_frontierEmpty_with_gradientWeight`. -/
+abbrev InteriorClauseRealWithGradientWeight
+    (d : ℕ) (gradientWeight : GradientWeight d) : Prop :=
+  ∃ C : ℝ, 0 < C ∧
+    ∀ (M : ABKModel d) (s : ℝ), s ∈ Set.Icc (64 * M.gamma) 1 →
+      M.gamma ≤ C⁻¹ * Disorder.cstar M ^ (10 : ℕ) →
+      M.gamma * |Real.log M.gamma| ^ (2 : ℕ) ≤
+          Real.rpow (s / 8) (3 / 2 : ℝ) * Disorder.cstar M ^ (2 : ℕ) * (1 / 2) →
+      ∀ hs : 0 < s,
+      ∀ L m n : ℤ, m ≤ L → n + 3 ≤ m →
+        ∀ x z : HCPolySupport.Vec d,
+          x ∈ HCPolySupport.openCubeSet (HCPolySupport.originCube d m) →
+          z ∈ HCPolySupport.openCubeSet (HCPolySupport.originCube d m) →
+          (fun y => x + y) '' HCPolySupport.openCubeSet (HCPolySupport.originCube d n) ⊆
+            ((fun y => z + y) ''
+                HCPolySupport.openCubeSet (HCPolySupport.originCube d (n + 1))) ∩
+              HCPolySupport.openCubeSet (HCPolySupport.originCube d m) →
+          (((fun y' => z + y') ''
+                  HCPolySupport.openCubeSet (HCPolySupport.originCube d (n + 2))) ∩
+                frontier (HCPolySupport.openCubeSet (HCPolySupport.originCube d m)) =
+              ∅) →
+          ∀ᵐ omega ∂(Cutoff.cutoffSampleLaw M).toMeasure,
+            omega ∈ Algsuperdiff.Frozen.Section4.goodEventAt M
+                (Algsuperdiff.Section4.Support.cgEllipLowerConstant d) (n + 3) z
+                ⟨s / 8, by linarith only [hs]⟩ (1 / 2) →
+              ∀ (u h : HCPolySupport.H1Function
+                    (HCPolySupport.openCubeSet (HCPolySupport.originCube d m)))
+                (g : HCPolySupport.Vec d → HCPolySupport.Vec d),
+                Algsuperdiff.Section4.Support.IsDirichletSolutionOn
+                    (Cutoff.coefficientCutoff M.nu L omega).toCoeffField
+                    (HCPolySupport.originCube d m) u h g →
+                MeasureTheory.MemLp g 2
+                    (Algsuperdiff.Section4.Support.normalizedVolumeMeasureOn
+                      (HCPolySupport.openCubeSet (HCPolySupport.originCube d m))) →
+                MeasureTheory.MemLp (HCPolySupport.Gagliardo.gagliardoKernel s 2 g) 2
+                    (Algsuperdiff.Section4.Support.normalizedGagliardoMeasureOn
+                      (HCPolySupport.openCubeSet (HCPolySupport.originCube d m))) →
+                MeasureTheory.MemLp (HCPolySupport.Gagliardo.gagliardoKernel s 2 h.grad) 2
+                    (Algsuperdiff.Section4.Support.normalizedGagliardoMeasureOn
+                      (HCPolySupport.openCubeSet (HCPolySupport.originCube d m))) →
+                ∀ (v : HCPolySupport.H1Function
+                      ((fun y => x + y) ''
+                        HCPolySupport.openCubeSet (HCPolySupport.originCube d n)))
+                  (w : HCPolySupport.H10Function
+                      ((fun y => x + y) ''
+                        HCPolySupport.openCubeSet (HCPolySupport.originCube d n))),
+                  Algsuperdiff.Section4.Support.IsWeaklyHarmonicOn
+                      ((fun y => x + y) ''
+                        HCPolySupport.openCubeSet (HCPolySupport.originCube d n)) v →
+                  (∀ y, v.toFun y = u.toFun y - w.toH1Function.toFun y) →
+                  (∀ y, v.grad y = u.grad y - w.toH1Function.grad y) →
+                    (MeasureTheory.eLpNorm (fun y => u.toFun y - v.toFun y) 2
+                        (Algsuperdiff.Section4.Support.normalizedVolumeMeasureOn
+                          ((fun y => x + y) ''
+                            HCPolySupport.openCubeSet
+                              (HCPolySupport.originCube d n)))).toReal ≤
+                      C *
+                        (Real.rpow s (-(4 : ℝ)) *
+                              Algsuperdiff.Section4.Support.fluxCorrectedErrorRepresentative
+                                M L (n + 3) ⟨s / 8, by linarith only [hs]⟩
+                                (Cutoff.translateCutoffSample z omega) *
+                              ((MeasureTheory.eLpNorm
+                                  (fun y =>
+                                    u.toFun y -
+                                      HCPolySupport.volumeAverage
+                                        (((fun y' => z + y') ''
+                                            HCPolySupport.openCubeSet
+                                              (HCPolySupport.originCube d (n + 3))) ∩
+                                          HCPolySupport.openCubeSet
+                                            (HCPolySupport.originCube d m))
+                                        u.toFun)
+                                  2
+                                  (Algsuperdiff.Section4.Support.normalizedVolumeMeasureOn
+                                    (((fun y' => z + y') ''
+                                        HCPolySupport.openCubeSet
+                                          (HCPolySupport.originCube d (n + 3))) ∩
+                                      HCPolySupport.openCubeSet
+                                        (HCPolySupport.originCube d m)))).toReal +
+                                Real.rpow s (-(3 / 2 : ℝ)) * Real.rpow (3 : ℝ) (n : ℝ) *
+                                  ‖HCPolySupport.volumeAverageVec
+                                      (((fun y' => z + y') ''
+                                          HCPolySupport.openCubeSet
+                                            (HCPolySupport.originCube d (n + 2))) ∩
+                                        HCPolySupport.openCubeSet
+                                          (HCPolySupport.originCube d m))
+                                      h.grad‖) +
+                          Real.rpow s (-(7 : ℝ)) * (Annealed.sigmaBar M n : ℝ)⁻¹ *
+                              Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ)) *
+                              (Algsuperdiff.Section4.Support.normalizedGagliardoESeminormOn
+                                (((fun y' => z + y') ''
+                                    HCPolySupport.openCubeSet
+                                      (HCPolySupport.originCube d (n + 3))) ∩
+                                  HCPolySupport.openCubeSet
+                                    (HCPolySupport.originCube d m)) s g).toReal +
+                          Real.rpow s (-(6 : ℝ)) *
+                              Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ)) *
+                              (Algsuperdiff.Section4.Support.normalizedGagliardoESeminormOn
+                                (((fun y' => z + y') ''
+                                    HCPolySupport.openCubeSet
+                                      (HCPolySupport.originCube d (n + 3))) ∩
+                                  HCPolySupport.openCubeSet
+                                    (HCPolySupport.originCube d m)) s h.grad).toReal +
+                          Real.rpow s (-(6 : ℝ)) *
+                              gradientWeight M L (n + 3) ⟨s / 8, by linarith only [hs]⟩ z omega *
+                              Real.rpow (3 : ℝ) (n : ℝ) *
+                              (MeasureTheory.eLpNorm h.grad 2
+                                (Algsuperdiff.Section4.Support.normalizedVolumeMeasureOn
+                                  (((fun y' => z + y') ''
+                                      HCPolySupport.openCubeSet
+                                        (HCPolySupport.originCube d (n + 3))) ∩
+                                    HCPolySupport.openCubeSet
+                                      (HCPolySupport.originCube d m)))).toReal)
+
 /-- Join boundary and frontier-empty half-event clauses with a common gradient profile. -/
 theorem exists_generalClauseReal_of_boundary_frontierEmpty_with_gradientWeight (d : ℕ)
     (gradientWeight : GradientWeight d)
     (hweight : ∀ M L j t z omega, 0 ≤ gradientWeight M L j t z omega)
-    (hbdry : ∃ C : ℝ, 0 < C ∧
-      ∀ (M : ABKModel d) (s : ℝ), s ∈ Set.Icc (64 * M.gamma) 1 →
-        M.gamma ≤ C⁻¹ * Disorder.cstar M ^ (10 : ℕ) →
-        M.gamma * |Real.log M.gamma| ^ (2 : ℕ) ≤
-            Real.rpow (s / 8) (3 / 2 : ℝ) * Disorder.cstar M ^ (2 : ℕ) * (C⁻¹ * s ^ (4 : ℕ)) →
-        ∀ hs : 0 < s,
-        ∀ L m n : ℤ, m ≤ L → n + 3 ≤ m →
-          ∀ x z : HCPolySupport.Vec d,
-            x ∈ HCPolySupport.openCubeSet (HCPolySupport.originCube d m) →
-            z ∈ HCPolySupport.openCubeSet (HCPolySupport.originCube d m) →
-            (fun y => x + y) '' HCPolySupport.openCubeSet (HCPolySupport.originCube d n) ⊆
-              ((fun y => z + y) ''
-                  HCPolySupport.openCubeSet (HCPolySupport.originCube d (n + 1))) ∩
-                HCPolySupport.openCubeSet (HCPolySupport.originCube d m) →
-            (((fun y' => z + y') ''
-                    HCPolySupport.openCubeSet (HCPolySupport.originCube d (n + 2))) ∩
-                  frontier (HCPolySupport.openCubeSet (HCPolySupport.originCube d m)) ≠
-                ∅) →
-            ∀ᵐ omega ∂(Cutoff.cutoffSampleLaw M).toMeasure,
-              omega ∈ Algsuperdiff.Frozen.Section4.goodEventAt M
-                  (Algsuperdiff.Section4.Support.cgEllipLowerConstant d) (n + 3) z
-                  ⟨s / 8, by linarith only [hs]⟩ (C⁻¹ * s ^ (4 : ℕ)) →
-                ∀ (u h : HCPolySupport.H1Function
-                      (HCPolySupport.openCubeSet (HCPolySupport.originCube d m)))
-                  (g : HCPolySupport.Vec d → HCPolySupport.Vec d),
-                  Algsuperdiff.Section4.Support.IsDirichletSolutionOn
-                      (Cutoff.coefficientCutoff M.nu L omega).toCoeffField
-                      (HCPolySupport.originCube d m) u h g →
-                  MeasureTheory.MemLp g 2
-                      (Algsuperdiff.Section4.Support.normalizedVolumeMeasureOn
-                        (HCPolySupport.openCubeSet (HCPolySupport.originCube d m))) →
-                  MeasureTheory.MemLp (HCPolySupport.Gagliardo.gagliardoKernel s 2 g) 2
-                      (Algsuperdiff.Section4.Support.normalizedGagliardoMeasureOn
-                        (HCPolySupport.openCubeSet (HCPolySupport.originCube d m))) →
-                  MeasureTheory.MemLp (HCPolySupport.Gagliardo.gagliardoKernel s 2 h.grad) 2
-                      (Algsuperdiff.Section4.Support.normalizedGagliardoMeasureOn
-                        (HCPolySupport.openCubeSet (HCPolySupport.originCube d m))) →
-                  ∀ (v : HCPolySupport.H1Function
-                        ((fun y => x + y) ''
-                          HCPolySupport.openCubeSet (HCPolySupport.originCube d n)))
-                    (w : HCPolySupport.H10Function
-                        ((fun y => x + y) ''
-                          HCPolySupport.openCubeSet (HCPolySupport.originCube d n))),
-                    Algsuperdiff.Section4.Support.IsWeaklyHarmonicOn
-                        ((fun y => x + y) ''
-                          HCPolySupport.openCubeSet (HCPolySupport.originCube d n)) v →
-                    (∀ y, v.toFun y = u.toFun y - w.toH1Function.toFun y) →
-                    (∀ y, v.grad y = u.grad y - w.toH1Function.grad y) →
-                      (MeasureTheory.eLpNorm (fun y => u.toFun y - v.toFun y) 2
-                          (Algsuperdiff.Section4.Support.normalizedVolumeMeasureOn
-                            ((fun y => x + y) ''
-                              HCPolySupport.openCubeSet
-                                (HCPolySupport.originCube d n)))).toReal ≤
-                        C *
-                          (Real.rpow s (-(4 : ℝ)) *
-                                Algsuperdiff.Section4.Support.fluxCorrectedErrorRepresentative
-                                  M L (n + 3) ⟨s / 8, by linarith only [hs]⟩
-                                  (Cutoff.translateCutoffSample z omega) *
-                                ((MeasureTheory.eLpNorm
-                                    (fun y =>
-                                      u.toFun y -
-                                        HCPolySupport.volumeAverage
-                                          (((fun y' => z + y') ''
-                                              HCPolySupport.openCubeSet
-                                                (HCPolySupport.originCube d (n + 3))) ∩
-                                            HCPolySupport.openCubeSet
-                                              (HCPolySupport.originCube d m))
-                                          u.toFun)
-                                    2
-                                    (Algsuperdiff.Section4.Support.normalizedVolumeMeasureOn
-                                      (((fun y' => z + y') ''
-                                          HCPolySupport.openCubeSet
-                                            (HCPolySupport.originCube d (n + 3))) ∩
-                                        HCPolySupport.openCubeSet
-                                          (HCPolySupport.originCube d m)))).toReal +
-                                  Real.rpow s (-(3 / 2 : ℝ)) * Real.rpow (3 : ℝ) (n : ℝ) *
-                                    ‖HCPolySupport.volumeAverageVec
-                                        (((fun y' => z + y') ''
-                                            HCPolySupport.openCubeSet
-                                              (HCPolySupport.originCube d (n + 2))) ∩
-                                          HCPolySupport.openCubeSet
-                                            (HCPolySupport.originCube d m))
-                                        h.grad‖) +
-                            Real.rpow s (-(7 : ℝ)) * (Annealed.sigmaBar M n : ℝ)⁻¹ *
-                                Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ)) *
-                                (Algsuperdiff.Section4.Support.normalizedGagliardoESeminormOn
-                                  (((fun y' => z + y') ''
-                                      HCPolySupport.openCubeSet
-                                        (HCPolySupport.originCube d (n + 3))) ∩
-                                    HCPolySupport.openCubeSet
-                                      (HCPolySupport.originCube d m)) s g).toReal +
-                            Real.rpow s (-(6 : ℝ)) *
-                                Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ)) *
-                                (Algsuperdiff.Section4.Support.normalizedGagliardoESeminormOn
-                                  (((fun y' => z + y') ''
-                                      HCPolySupport.openCubeSet
-                                        (HCPolySupport.originCube d (n + 3))) ∩
-                                    HCPolySupport.openCubeSet
-                                      (HCPolySupport.originCube d m)) s h.grad).toReal +
-                            Real.rpow s (-(6 : ℝ)) *
-                                gradientWeight M L (n + 3) ⟨s / 8, by linarith only [hs]⟩ z omega *
-                                Real.rpow (3 : ℝ) (n : ℝ) *
-                                (MeasureTheory.eLpNorm h.grad 2
-                                  (Algsuperdiff.Section4.Support.normalizedVolumeMeasureOn
-                                    (((fun y' => z + y') ''
-                                        HCPolySupport.openCubeSet
-                                          (HCPolySupport.originCube d (n + 3))) ∩
-                                      HCPolySupport.openCubeSet
-                                        (HCPolySupport.originCube d m)))).toReal))
-    (hinterior : ∃ C : ℝ, 0 < C ∧
-      ∀ (M : ABKModel d) (s : ℝ), s ∈ Set.Icc (64 * M.gamma) 1 →
-        M.gamma ≤ C⁻¹ * Disorder.cstar M ^ (10 : ℕ) →
-        M.gamma * |Real.log M.gamma| ^ (2 : ℕ) ≤
-            Real.rpow (s / 8) (3 / 2 : ℝ) * Disorder.cstar M ^ (2 : ℕ) * (1 / 2) →
-        ∀ hs : 0 < s,
-        ∀ L m n : ℤ, m ≤ L → n + 3 ≤ m →
-          ∀ x z : HCPolySupport.Vec d,
-            x ∈ HCPolySupport.openCubeSet (HCPolySupport.originCube d m) →
-            z ∈ HCPolySupport.openCubeSet (HCPolySupport.originCube d m) →
-            (fun y => x + y) '' HCPolySupport.openCubeSet (HCPolySupport.originCube d n) ⊆
-              ((fun y => z + y) ''
-                  HCPolySupport.openCubeSet (HCPolySupport.originCube d (n + 1))) ∩
-                HCPolySupport.openCubeSet (HCPolySupport.originCube d m) →
-            (((fun y' => z + y') ''
-                    HCPolySupport.openCubeSet (HCPolySupport.originCube d (n + 2))) ∩
-                  frontier (HCPolySupport.openCubeSet (HCPolySupport.originCube d m)) =
-                ∅) →
-            ∀ᵐ omega ∂(Cutoff.cutoffSampleLaw M).toMeasure,
-              omega ∈ Algsuperdiff.Frozen.Section4.goodEventAt M
-                  (Algsuperdiff.Section4.Support.cgEllipLowerConstant d) (n + 3) z
-                  ⟨s / 8, by linarith only [hs]⟩ (1 / 2) →
-                ∀ (u h : HCPolySupport.H1Function
-                      (HCPolySupport.openCubeSet (HCPolySupport.originCube d m)))
-                  (g : HCPolySupport.Vec d → HCPolySupport.Vec d),
-                  Algsuperdiff.Section4.Support.IsDirichletSolutionOn
-                      (Cutoff.coefficientCutoff M.nu L omega).toCoeffField
-                      (HCPolySupport.originCube d m) u h g →
-                  MeasureTheory.MemLp g 2
-                      (Algsuperdiff.Section4.Support.normalizedVolumeMeasureOn
-                        (HCPolySupport.openCubeSet (HCPolySupport.originCube d m))) →
-                  MeasureTheory.MemLp (HCPolySupport.Gagliardo.gagliardoKernel s 2 g) 2
-                      (Algsuperdiff.Section4.Support.normalizedGagliardoMeasureOn
-                        (HCPolySupport.openCubeSet (HCPolySupport.originCube d m))) →
-                  MeasureTheory.MemLp (HCPolySupport.Gagliardo.gagliardoKernel s 2 h.grad) 2
-                      (Algsuperdiff.Section4.Support.normalizedGagliardoMeasureOn
-                        (HCPolySupport.openCubeSet (HCPolySupport.originCube d m))) →
-                  ∀ (v : HCPolySupport.H1Function
-                        ((fun y => x + y) ''
-                          HCPolySupport.openCubeSet (HCPolySupport.originCube d n)))
-                    (w : HCPolySupport.H10Function
-                        ((fun y => x + y) ''
-                          HCPolySupport.openCubeSet (HCPolySupport.originCube d n))),
-                    Algsuperdiff.Section4.Support.IsWeaklyHarmonicOn
-                        ((fun y => x + y) ''
-                          HCPolySupport.openCubeSet (HCPolySupport.originCube d n)) v →
-                    (∀ y, v.toFun y = u.toFun y - w.toH1Function.toFun y) →
-                    (∀ y, v.grad y = u.grad y - w.toH1Function.grad y) →
-                      (MeasureTheory.eLpNorm (fun y => u.toFun y - v.toFun y) 2
-                          (Algsuperdiff.Section4.Support.normalizedVolumeMeasureOn
-                            ((fun y => x + y) ''
-                              HCPolySupport.openCubeSet
-                                (HCPolySupport.originCube d n)))).toReal ≤
-                        C *
-                          (Real.rpow s (-(4 : ℝ)) *
-                                Algsuperdiff.Section4.Support.fluxCorrectedErrorRepresentative
-                                  M L (n + 3) ⟨s / 8, by linarith only [hs]⟩
-                                  (Cutoff.translateCutoffSample z omega) *
-                                ((MeasureTheory.eLpNorm
-                                    (fun y =>
-                                      u.toFun y -
-                                        HCPolySupport.volumeAverage
-                                          (((fun y' => z + y') ''
-                                              HCPolySupport.openCubeSet
-                                                (HCPolySupport.originCube d (n + 3))) ∩
-                                            HCPolySupport.openCubeSet
-                                              (HCPolySupport.originCube d m))
-                                          u.toFun)
-                                    2
-                                    (Algsuperdiff.Section4.Support.normalizedVolumeMeasureOn
-                                      (((fun y' => z + y') ''
-                                          HCPolySupport.openCubeSet
-                                            (HCPolySupport.originCube d (n + 3))) ∩
-                                        HCPolySupport.openCubeSet
-                                          (HCPolySupport.originCube d m)))).toReal +
-                                  Real.rpow s (-(3 / 2 : ℝ)) * Real.rpow (3 : ℝ) (n : ℝ) *
-                                    ‖HCPolySupport.volumeAverageVec
-                                        (((fun y' => z + y') ''
-                                            HCPolySupport.openCubeSet
-                                              (HCPolySupport.originCube d (n + 2))) ∩
-                                          HCPolySupport.openCubeSet
-                                            (HCPolySupport.originCube d m))
-                                        h.grad‖) +
-                            Real.rpow s (-(7 : ℝ)) * (Annealed.sigmaBar M n : ℝ)⁻¹ *
-                                Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ)) *
-                                (Algsuperdiff.Section4.Support.normalizedGagliardoESeminormOn
-                                  (((fun y' => z + y') ''
-                                      HCPolySupport.openCubeSet
-                                        (HCPolySupport.originCube d (n + 3))) ∩
-                                    HCPolySupport.openCubeSet
-                                      (HCPolySupport.originCube d m)) s g).toReal +
-                            Real.rpow s (-(6 : ℝ)) *
-                                Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ)) *
-                                (Algsuperdiff.Section4.Support.normalizedGagliardoESeminormOn
-                                  (((fun y' => z + y') ''
-                                      HCPolySupport.openCubeSet
-                                        (HCPolySupport.originCube d (n + 3))) ∩
-                                    HCPolySupport.openCubeSet
-                                      (HCPolySupport.originCube d m)) s h.grad).toReal +
-                            Real.rpow s (-(6 : ℝ)) *
-                                gradientWeight M L (n + 3) ⟨s / 8, by linarith only [hs]⟩ z omega *
-                                Real.rpow (3 : ℝ) (n : ℝ) *
-                                (MeasureTheory.eLpNorm h.grad 2
-                                  (Algsuperdiff.Section4.Support.normalizedVolumeMeasureOn
-                                    (((fun y' => z + y') ''
-                                        HCPolySupport.openCubeSet
-                                          (HCPolySupport.originCube d (n + 3))) ∩
-                                      HCPolySupport.openCubeSet
-                                        (HCPolySupport.originCube d m)))).toReal)) :
+    (hbdry : BoundaryClauseRealWithGradientWeight d gradientWeight)
+    (hinterior : InteriorClauseRealWithGradientWeight d gradientWeight) :
     ∃ C : ℝ, 0 < C ∧
       ∀ (M : ABKModel d) (s : ℝ), s ∈ Set.Icc (64 * M.gamma) 1 →
         M.gamma ≤ C⁻¹ * Disorder.cstar M ^ (10 : ℕ) →
@@ -440,6 +454,119 @@ theorem exists_generalClauseReal_of_boundary_frontierEmpty_with_gradientWeight (
         (mul_nonneg (mul_nonneg hS32 h3n) (norm_nonneg _)) ENNReal.toReal_nonneg
         ENNReal.toReal_nonneg ENNReal.toReal_nonneg))
 
+/-- The real-valued boundary clause:
+hypothesis `hbdry` of
+`exists_harmonicApproximation_provider_of_boundaryClauseReal`. -/
+abbrev BoundaryClauseReal
+    (d : ℕ) : Prop :=
+  ∃ C : ℝ, 0 < C ∧
+    ∀ (M : ABKModel d) (s : ℝ), s ∈ Set.Icc (64 * M.gamma) 1 →
+      M.gamma ≤ C⁻¹ * Disorder.cstar M ^ (10 : ℕ) →
+      M.gamma * |Real.log M.gamma| ^ (2 : ℕ) ≤
+          Real.rpow (s / 8) (3 / 2 : ℝ) * Disorder.cstar M ^ (2 : ℕ) * (C⁻¹ * s ^ (4 : ℕ)) →
+      ∀ hs : 0 < s,
+      ∀ L m n : ℤ, m ≤ L → n + 3 ≤ m →
+        ∀ x z : HCPolySupport.Vec d,
+          x ∈ HCPolySupport.openCubeSet (HCPolySupport.originCube d m) →
+          z ∈ HCPolySupport.openCubeSet (HCPolySupport.originCube d m) →
+          (fun y => x + y) '' HCPolySupport.openCubeSet (HCPolySupport.originCube d n) ⊆
+            ((fun y => z + y) ''
+                HCPolySupport.openCubeSet (HCPolySupport.originCube d (n + 1))) ∩
+              HCPolySupport.openCubeSet (HCPolySupport.originCube d m) →
+          (((fun y' => z + y') ''
+                  HCPolySupport.openCubeSet (HCPolySupport.originCube d (n + 2))) ∩
+                frontier (HCPolySupport.openCubeSet (HCPolySupport.originCube d m)) ≠
+              ∅) →
+          ∀ᵐ omega ∂(Cutoff.cutoffSampleLaw M).toMeasure,
+            omega ∈ Algsuperdiff.Frozen.Section4.goodEventAt M
+                (Algsuperdiff.Section4.Support.cgEllipLowerConstant d) (n + 3) z
+                ⟨s / 8, by linarith only [hs]⟩ (C⁻¹ * s ^ (4 : ℕ)) →
+              ∀ (u h : HCPolySupport.H1Function
+                    (HCPolySupport.openCubeSet (HCPolySupport.originCube d m)))
+                (g : HCPolySupport.Vec d → HCPolySupport.Vec d),
+                Algsuperdiff.Section4.Support.IsDirichletSolutionOn
+                    (Cutoff.coefficientCutoff M.nu L omega).toCoeffField
+                    (HCPolySupport.originCube d m) u h g →
+                MeasureTheory.MemLp g 2
+                    (Algsuperdiff.Section4.Support.normalizedVolumeMeasureOn
+                      (HCPolySupport.openCubeSet (HCPolySupport.originCube d m))) →
+                MeasureTheory.MemLp (HCPolySupport.Gagliardo.gagliardoKernel s 2 g) 2
+                    (Algsuperdiff.Section4.Support.normalizedGagliardoMeasureOn
+                      (HCPolySupport.openCubeSet (HCPolySupport.originCube d m))) →
+                MeasureTheory.MemLp (HCPolySupport.Gagliardo.gagliardoKernel s 2 h.grad) 2
+                    (Algsuperdiff.Section4.Support.normalizedGagliardoMeasureOn
+                      (HCPolySupport.openCubeSet (HCPolySupport.originCube d m))) →
+                ∀ (v : HCPolySupport.H1Function
+                      ((fun y => x + y) ''
+                        HCPolySupport.openCubeSet (HCPolySupport.originCube d n)))
+                  (w : HCPolySupport.H10Function
+                      ((fun y => x + y) ''
+                        HCPolySupport.openCubeSet (HCPolySupport.originCube d n))),
+                  Algsuperdiff.Section4.Support.IsWeaklyHarmonicOn
+                      ((fun y => x + y) ''
+                        HCPolySupport.openCubeSet (HCPolySupport.originCube d n)) v →
+                  (∀ y, v.toFun y = u.toFun y - w.toH1Function.toFun y) →
+                  (∀ y, v.grad y = u.grad y - w.toH1Function.grad y) →
+                    (MeasureTheory.eLpNorm (fun y => u.toFun y - v.toFun y) 2
+                        (Algsuperdiff.Section4.Support.normalizedVolumeMeasureOn
+                          ((fun y => x + y) ''
+                            HCPolySupport.openCubeSet
+                              (HCPolySupport.originCube d n)))).toReal ≤
+                      C *
+                        (Real.rpow s (-(4 : ℝ)) *
+                              Algsuperdiff.Section4.Support.fluxCorrectedErrorRepresentative
+                                M L (n + 3) ⟨s / 8, by linarith only [hs]⟩
+                                (Cutoff.translateCutoffSample z omega) *
+                              ((MeasureTheory.eLpNorm
+                                  (fun y =>
+                                    u.toFun y -
+                                      HCPolySupport.volumeAverage
+                                        (((fun y' => z + y') ''
+                                            HCPolySupport.openCubeSet
+                                              (HCPolySupport.originCube d (n + 3))) ∩
+                                          HCPolySupport.openCubeSet
+                                            (HCPolySupport.originCube d m))
+                                        u.toFun)
+                                  2
+                                  (Algsuperdiff.Section4.Support.normalizedVolumeMeasureOn
+                                    (((fun y' => z + y') ''
+                                        HCPolySupport.openCubeSet
+                                          (HCPolySupport.originCube d (n + 3))) ∩
+                                      HCPolySupport.openCubeSet
+                                        (HCPolySupport.originCube d m)))).toReal +
+                                Real.rpow s (-(3 / 2 : ℝ)) * Real.rpow (3 : ℝ) (n : ℝ) *
+                                  ‖HCPolySupport.volumeAverageVec
+                                      (((fun y' => z + y') ''
+                                          HCPolySupport.openCubeSet
+                                            (HCPolySupport.originCube d (n + 2))) ∩
+                                        HCPolySupport.openCubeSet
+                                          (HCPolySupport.originCube d m))
+                                      h.grad‖) +
+                          Real.rpow s (-(7 : ℝ)) * (Annealed.sigmaBar M n : ℝ)⁻¹ *
+                              Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ)) *
+                              (Algsuperdiff.Section4.Support.normalizedGagliardoESeminormOn
+                                (((fun y' => z + y') ''
+                                    HCPolySupport.openCubeSet
+                                      (HCPolySupport.originCube d (n + 3))) ∩
+                                  HCPolySupport.openCubeSet
+                                    (HCPolySupport.originCube d m)) s g).toReal +
+                          Real.rpow s (-(6 : ℝ)) *
+                              Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ)) *
+                              (Algsuperdiff.Section4.Support.normalizedGagliardoESeminormOn
+                                (((fun y' => z + y') ''
+                                    HCPolySupport.openCubeSet
+                                      (HCPolySupport.originCube d (n + 3))) ∩
+                                  HCPolySupport.openCubeSet
+                                    (HCPolySupport.originCube d m)) s h.grad).toReal +
+                          Real.rpow s (-(6 : ℝ)) * Real.rpow (3 : ℝ) (n : ℝ) *
+                              (MeasureTheory.eLpNorm h.grad 2
+                                (Algsuperdiff.Section4.Support.normalizedVolumeMeasureOn
+                                  (((fun y' => z + y') ''
+                                      HCPolySupport.openCubeSet
+                                        (HCPolySupport.originCube d (n + 3))) ∩
+                                    HCPolySupport.openCubeSet
+                                      (HCPolySupport.originCube d m)))).toReal)
+
 /-- **The frozen block from the boundary instance alone.**
 
 The hypothesis `hbdry` is the re-gated general clause in real form, restricted to
@@ -448,113 +575,7 @@ supplied by `exists_generalClauseReal_frontierEmpty_regated`, and the `ℝ≥0�
 the join and the interior clause by
 `exists_harmonicApproximation_provider_of_generalClauseReal_regated`. -/
 theorem exists_harmonicApproximation_provider_of_boundaryClauseReal (d : ℕ)
-    (hbdry : ∃ C : ℝ, 0 < C ∧
-      ∀ (M : ABKModel d) (s : ℝ), s ∈ Set.Icc (64 * M.gamma) 1 →
-        M.gamma ≤ C⁻¹ * Disorder.cstar M ^ (10 : ℕ) →
-        M.gamma * |Real.log M.gamma| ^ (2 : ℕ) ≤
-            Real.rpow (s / 8) (3 / 2 : ℝ) * Disorder.cstar M ^ (2 : ℕ) * (C⁻¹ * s ^ (4 : ℕ)) →
-        ∀ hs : 0 < s,
-        ∀ L m n : ℤ, m ≤ L → n + 3 ≤ m →
-          ∀ x z : HCPolySupport.Vec d,
-            x ∈ HCPolySupport.openCubeSet (HCPolySupport.originCube d m) →
-            z ∈ HCPolySupport.openCubeSet (HCPolySupport.originCube d m) →
-            (fun y => x + y) '' HCPolySupport.openCubeSet (HCPolySupport.originCube d n) ⊆
-              ((fun y => z + y) ''
-                  HCPolySupport.openCubeSet (HCPolySupport.originCube d (n + 1))) ∩
-                HCPolySupport.openCubeSet (HCPolySupport.originCube d m) →
-            (((fun y' => z + y') ''
-                    HCPolySupport.openCubeSet (HCPolySupport.originCube d (n + 2))) ∩
-                  frontier (HCPolySupport.openCubeSet (HCPolySupport.originCube d m)) ≠
-                ∅) →
-            ∀ᵐ omega ∂(Cutoff.cutoffSampleLaw M).toMeasure,
-              omega ∈ Algsuperdiff.Frozen.Section4.goodEventAt M
-                  (Algsuperdiff.Section4.Support.cgEllipLowerConstant d) (n + 3) z
-                  ⟨s / 8, by linarith only [hs]⟩ (C⁻¹ * s ^ (4 : ℕ)) →
-                ∀ (u h : HCPolySupport.H1Function
-                      (HCPolySupport.openCubeSet (HCPolySupport.originCube d m)))
-                  (g : HCPolySupport.Vec d → HCPolySupport.Vec d),
-                  Algsuperdiff.Section4.Support.IsDirichletSolutionOn
-                      (Cutoff.coefficientCutoff M.nu L omega).toCoeffField
-                      (HCPolySupport.originCube d m) u h g →
-                  MeasureTheory.MemLp g 2
-                      (Algsuperdiff.Section4.Support.normalizedVolumeMeasureOn
-                        (HCPolySupport.openCubeSet (HCPolySupport.originCube d m))) →
-                  MeasureTheory.MemLp (HCPolySupport.Gagliardo.gagliardoKernel s 2 g) 2
-                      (Algsuperdiff.Section4.Support.normalizedGagliardoMeasureOn
-                        (HCPolySupport.openCubeSet (HCPolySupport.originCube d m))) →
-                  MeasureTheory.MemLp (HCPolySupport.Gagliardo.gagliardoKernel s 2 h.grad) 2
-                      (Algsuperdiff.Section4.Support.normalizedGagliardoMeasureOn
-                        (HCPolySupport.openCubeSet (HCPolySupport.originCube d m))) →
-                  ∀ (v : HCPolySupport.H1Function
-                        ((fun y => x + y) ''
-                          HCPolySupport.openCubeSet (HCPolySupport.originCube d n)))
-                    (w : HCPolySupport.H10Function
-                        ((fun y => x + y) ''
-                          HCPolySupport.openCubeSet (HCPolySupport.originCube d n))),
-                    Algsuperdiff.Section4.Support.IsWeaklyHarmonicOn
-                        ((fun y => x + y) ''
-                          HCPolySupport.openCubeSet (HCPolySupport.originCube d n)) v →
-                    (∀ y, v.toFun y = u.toFun y - w.toH1Function.toFun y) →
-                    (∀ y, v.grad y = u.grad y - w.toH1Function.grad y) →
-                      (MeasureTheory.eLpNorm (fun y => u.toFun y - v.toFun y) 2
-                          (Algsuperdiff.Section4.Support.normalizedVolumeMeasureOn
-                            ((fun y => x + y) ''
-                              HCPolySupport.openCubeSet
-                                (HCPolySupport.originCube d n)))).toReal ≤
-                        C *
-                          (Real.rpow s (-(4 : ℝ)) *
-                                Algsuperdiff.Section4.Support.fluxCorrectedErrorRepresentative
-                                  M L (n + 3) ⟨s / 8, by linarith only [hs]⟩
-                                  (Cutoff.translateCutoffSample z omega) *
-                                ((MeasureTheory.eLpNorm
-                                    (fun y =>
-                                      u.toFun y -
-                                        HCPolySupport.volumeAverage
-                                          (((fun y' => z + y') ''
-                                              HCPolySupport.openCubeSet
-                                                (HCPolySupport.originCube d (n + 3))) ∩
-                                            HCPolySupport.openCubeSet
-                                              (HCPolySupport.originCube d m))
-                                          u.toFun)
-                                    2
-                                    (Algsuperdiff.Section4.Support.normalizedVolumeMeasureOn
-                                      (((fun y' => z + y') ''
-                                          HCPolySupport.openCubeSet
-                                            (HCPolySupport.originCube d (n + 3))) ∩
-                                        HCPolySupport.openCubeSet
-                                          (HCPolySupport.originCube d m)))).toReal +
-                                  Real.rpow s (-(3 / 2 : ℝ)) * Real.rpow (3 : ℝ) (n : ℝ) *
-                                    ‖HCPolySupport.volumeAverageVec
-                                        (((fun y' => z + y') ''
-                                            HCPolySupport.openCubeSet
-                                              (HCPolySupport.originCube d (n + 2))) ∩
-                                          HCPolySupport.openCubeSet
-                                            (HCPolySupport.originCube d m))
-                                        h.grad‖) +
-                            Real.rpow s (-(7 : ℝ)) * (Annealed.sigmaBar M n : ℝ)⁻¹ *
-                                Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ)) *
-                                (Algsuperdiff.Section4.Support.normalizedGagliardoESeminormOn
-                                  (((fun y' => z + y') ''
-                                      HCPolySupport.openCubeSet
-                                        (HCPolySupport.originCube d (n + 3))) ∩
-                                    HCPolySupport.openCubeSet
-                                      (HCPolySupport.originCube d m)) s g).toReal +
-                            Real.rpow s (-(6 : ℝ)) *
-                                Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ)) *
-                                (Algsuperdiff.Section4.Support.normalizedGagliardoESeminormOn
-                                  (((fun y' => z + y') ''
-                                      HCPolySupport.openCubeSet
-                                        (HCPolySupport.originCube d (n + 3))) ∩
-                                    HCPolySupport.openCubeSet
-                                      (HCPolySupport.originCube d m)) s h.grad).toReal +
-                            Real.rpow s (-(6 : ℝ)) * Real.rpow (3 : ℝ) (n : ℝ) *
-                                (MeasureTheory.eLpNorm h.grad 2
-                                  (Algsuperdiff.Section4.Support.normalizedVolumeMeasureOn
-                                    (((fun y' => z + y') ''
-                                        HCPolySupport.openCubeSet
-                                          (HCPolySupport.originCube d (n + 3))) ∩
-                                      HCPolySupport.openCubeSet
-                                        (HCPolySupport.originCube d m)))).toReal)) :
+    (hbdry : BoundaryClauseReal d) :
     ∃ C : ℝ, 0 < C ∧
       ∀ (M : ABKModel d) (s : ℝ), s ∈ Set.Icc (64 * M.gamma) 1 →
         M.gamma ≤ C⁻¹ * Disorder.cstar M ^ (10 : ℕ) →

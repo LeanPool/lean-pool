@@ -153,21 +153,21 @@ private theorem tendsto_analyticCubeResolvent_penalizedLoad
     let Fk : ℕ → ScalarL2 (wholeSpaceCube d outer) := fun k ↦
       boundedMeasurableToScalarL2 hU
         ((A.measurable_analyticPenalizedCubeLoad hV n mu hf hfD k).comp
-          measurable_subtype_coe) (fun y ↦ hgkBound k y)
+          measurable_subtypeVal) (fun y ↦ hgkBound k y)
     let Fl : ScalarL2 (wholeSpaceCube d outer) :=
       boundedMeasurableToScalarL2 hU
         ((A.measurable_analyticPenalizedLoad hV n mu hf hfD).comp
-          measurable_subtype_coe) (fun y ↦ hgBound y)
+          measurable_subtypeVal) (fun y ↦ hgBound y)
     have hpt : ∀ᵐ y ∂volumeMeasureOn (wholeSpaceCube d outer),
         Tendsto (fun k ↦ Fk k y) atTop (nhds (Fl y)) := by
       have hFk : ∀ k, Fk k =ᵐ[volumeMeasureOn (wholeSpaceCube d outer)]
           domainExtension (gk k ∘ Subtype.val) := fun k ↦
         boundedMeasurableToScalarL2_coeFn hU
           ((A.measurable_analyticPenalizedCubeLoad hV n mu hf hfD k).comp
-            measurable_subtype_coe) (fun y ↦ hgkBound k y)
+            measurable_subtypeVal) (fun y ↦ hgkBound k y)
       have hFl := boundedMeasurableToScalarL2_coeFn hU
         ((A.measurable_analyticPenalizedLoad hV n mu hf hfD).comp
-          measurable_subtype_coe) (fun y ↦ hgBound y)
+          measurable_subtypeVal) (fun y ↦ hgBound y)
       filter_upwards [ae_all_iff.2 hFk, hFl,
         ae_restrict_mem hU.isOpen.measurableSet] with y hyk hyl hyU
       rw [hyl, domainExtension_of_mem hyU]
@@ -188,10 +188,10 @@ private theorem tendsto_analyticCubeResolvent_penalizedLoad
           domainExtension (gk k ∘ Subtype.val) := fun k ↦
         boundedMeasurableToScalarL2_coeFn hU
           ((A.measurable_analyticPenalizedCubeLoad hV n mu hf hfD k).comp
-            measurable_subtype_coe) (fun y ↦ hgkBound k y)
+            measurable_subtypeVal) (fun y ↦ hgkBound k y)
       have hFl := boundedMeasurableToScalarL2_coeFn hU
         ((A.measurable_analyticPenalizedLoad hV n mu hf hfD).comp
-          measurable_subtype_coe) (fun y ↦ hgBound y)
+          measurable_subtypeVal) (fun y ↦ hgBound y)
       filter_upwards [ae_all_iff.2 hFk, hFl,
         ae_restrict_mem hU.isOpen.measurableSet] with y hyk hyl hyU
       intro k
@@ -343,7 +343,7 @@ private theorem boundedMeasurableToScalarL2_penalizedLoad {V : Set (Vec d)}
     boundedMeasurableToScalarL2
         (isOpenBoundedConvexDomain_wholeSpaceCube d m)
         ((A.measurable_analyticPenalizedCubeLoad hV n mu hf hfD m).comp
-          measurable_subtype_coe)
+          measurable_subtypeVal)
         (fun y ↦ A.abs_analyticPenalizedCubeLoad_le hV n mu hf hD hfD m y) =
       potentialMul (wholeSpacePenalizationPotential V n)
         (wholeSpacePenalizationPotential_isBounded hV n m)
@@ -352,12 +352,12 @@ private theorem boundedMeasurableToScalarL2_penalizedLoad {V : Set (Vec d)}
           (wholeSpacePenalizationPotential_isBounded hV n m)
           (boundedMeasurableToScalarL2
             (isOpenBoundedConvexDomain_wholeSpaceCube d m)
-            (hf.comp measurable_subtype_coe) (fun y ↦ hfD y))) := by
+            (hf.comp measurable_subtypeVal) (fun y ↦ hfD y))) := by
   let hU := isOpenBoundedConvexDomain_wholeSpaceCube d m
   refine (Lp.ext_iff).2 ?_
   filter_upwards [boundedMeasurableToScalarL2_coeFn hU
       ((A.measurable_analyticPenalizedCubeLoad hV n mu hf hfD m).comp
-        measurable_subtype_coe)
+        measurable_subtypeVal)
       (fun y ↦ A.abs_analyticPenalizedCubeLoad_le hV n mu hf hD hfD m y),
     potentialMul_coeFn (U := wholeSpaceCube d m)
       (wholeSpacePenalizationPotential V n)
@@ -365,7 +365,7 @@ private theorem boundedMeasurableToScalarL2_penalizedLoad {V : Set (Vec d)}
       (potentialResolvent A.a mu.property A.hnu
         (A.cubeEllipticity m) (wholeSpacePenalizationPotential V n)
         (wholeSpacePenalizationPotential_isBounded hV n m)
-        (boundedMeasurableToScalarL2 hU (hf.comp measurable_subtype_coe)
+        (boundedMeasurableToScalarL2 hU (hf.comp measurable_subtypeVal)
           (fun y ↦ hfD y))),
     A.analyticPenalizedCubeResolvent_ae hV n mu hf hfD m,
     ae_restrict_mem hU.isOpen.measurableSet] with x hload hmul hrep hx
@@ -388,7 +388,7 @@ theorem analyticPenalizedCubeResolvent_perturbation {V : Set (Vec d)}
   by_cases hx : x ∈ wholeSpaceCube d m
   · let hU := isOpenBoundedConvexDomain_wholeSpaceCube d m
     let F : ScalarL2 (wholeSpaceCube d m) :=
-      boundedMeasurableToScalarL2 hU (hf.comp measurable_subtype_coe)
+      boundedMeasurableToScalarL2 hU (hf.comp measurable_subtypeVal)
         (fun y ↦ hfD y)
     have hid := potentialResolvent_perturbation_identity A.a mu.property
       A.hnu (A.cubeEllipticity m)
@@ -516,19 +516,19 @@ private theorem boundedMeasurableToScalarL2_penalizedCubeResolvent
     boundedMeasurableToScalarL2
         (isOpenBoundedConvexDomain_wholeSpaceCube d m)
         ((A.measurable_analyticPenalizedCubeResolvent hV n mu hf hfD m).comp
-          measurable_subtype_coe)
+          measurable_subtypeVal)
         (fun y ↦ A.abs_analyticPenalizedCubeResolvent_le hV n mu hf hD hfD m y) =
       potentialResolvent A.a mu.property A.hnu
         (A.cubeEllipticity m) (wholeSpacePenalizationPotential V n)
         (wholeSpacePenalizationPotential_isBounded hV n m)
         (boundedMeasurableToScalarL2
           (isOpenBoundedConvexDomain_wholeSpaceCube d m)
-          (hf.comp measurable_subtype_coe) (fun y ↦ hfD y)) := by
+          (hf.comp measurable_subtypeVal) (fun y ↦ hfD y)) := by
   let hU := isOpenBoundedConvexDomain_wholeSpaceCube d m
   refine (Lp.ext_iff).2 ?_
   filter_upwards [boundedMeasurableToScalarL2_coeFn hU
       ((A.measurable_analyticPenalizedCubeResolvent hV n mu hf hfD m).comp
-        measurable_subtype_coe)
+        measurable_subtypeVal)
       (fun y ↦ A.abs_analyticPenalizedCubeResolvent_le hV n mu hf hD hfD m y),
     A.analyticPenalizedCubeResolvent_ae hV n mu hf hfD m,
     ae_restrict_mem hU.isOpen.measurableSet] with x hbounded hrep hx
@@ -551,7 +551,7 @@ theorem analyticPenalizedCubeResolvent_resolventIdentity {V : Set (Vec d)}
   by_cases hx : x ∈ wholeSpaceCube d m
   · let hU := isOpenBoundedConvexDomain_wholeSpaceCube d m
     let F : ScalarL2 (wholeSpaceCube d m) :=
-      boundedMeasurableToScalarL2 hU (hf.comp measurable_subtype_coe)
+      boundedMeasurableToScalarL2 hU (hf.comp measurable_subtypeVal)
         (fun y ↦ hfD y)
     have hid := potentialResolvent_resolvent_identity_apply A.a
       A.hnu (A.cubeEllipticity m)

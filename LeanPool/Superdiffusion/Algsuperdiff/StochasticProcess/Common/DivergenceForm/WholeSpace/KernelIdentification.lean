@@ -80,19 +80,19 @@ private theorem tendsto_analyticCubeResolvent_of_bounded_tendsto
   by_cases hx : x ∈ wholeSpaceCube d m
   · let hU := isOpenBoundedConvexDomain_wholeSpaceCube d m
     let F : ℕ → ScalarL2 (wholeSpaceCube d m) := fun n ↦
-      boundedMeasurableToScalarL2 hU ((hf n).comp measurable_subtype_coe)
+      boundedMeasurableToScalarL2 hU ((hf n).comp measurable_subtypeVal)
         (fun y ↦ hfD n y)
     let G : ScalarL2 (wholeSpaceCube d m) :=
-      boundedMeasurableToScalarL2 hU (hg.comp measurable_subtype_coe)
+      boundedMeasurableToScalarL2 hU (hg.comp measurable_subtypeVal)
         (fun y ↦ hgD y)
     have hFG : ∀ᵐ y ∂volumeMeasureOn (wholeSpaceCube d m),
         ∀ n, |F n y - G y| ≤ 2 * D := by
       rw [ae_all_iff]
       intro n
       filter_upwards [boundedMeasurableToScalarL2_coeFn hU
-          ((hf n).comp measurable_subtype_coe) (fun y ↦ hfD n y),
+          ((hf n).comp measurable_subtypeVal) (fun y ↦ hfD n y),
         boundedMeasurableToScalarL2_coeFn hU
-          (hg.comp measurable_subtype_coe) (fun y ↦ hgD y),
+          (hg.comp measurable_subtypeVal) (fun y ↦ hgD y),
         ae_restrict_mem hU.isOpen.measurableSet] with y hyf hyg hyU
       rw [hyf, hyg, domainExtension_of_mem hyU, domainExtension_of_mem hyU]
       calc
@@ -102,9 +102,9 @@ private theorem tendsto_analyticCubeResolvent_of_bounded_tendsto
     have hFGpt : ∀ᵐ y ∂volumeMeasureOn (wholeSpaceCube d m),
         Tendsto (fun n ↦ F n y) atTop (nhds (G y)) := by
       filter_upwards [ae_all_iff.2 fun n ↦ boundedMeasurableToScalarL2_coeFn hU
-          ((hf n).comp measurable_subtype_coe) (fun y ↦ hfD n y),
+          ((hf n).comp measurable_subtypeVal) (fun y ↦ hfD n y),
         boundedMeasurableToScalarL2_coeFn hU
-          (hg.comp measurable_subtype_coe) (fun y ↦ hgD y),
+          (hg.comp measurable_subtypeVal) (fun y ↦ hgD y),
         ae_restrict_mem hU.isOpen.measurableSet] with y hyf hyg hyU
       have hyfn : ∀ n, F n y = f n y := by
         intro n
@@ -122,22 +122,22 @@ private theorem tendsto_analyticCubeResolvent_of_bounded_tendsto
       hFG_each hL2
       (wk := fun n ↦ continuousCoeffBoundedResolvent A.a hU A.hnu A.hnu
         (A.cubeEllipticity m) A.hsymm (A.skewContinuousOnCube m) A.hd mu
-        ((hf n).comp measurable_subtype_coe) (fun y ↦ hfD n y))
+        ((hf n).comp measurable_subtypeVal) (fun y ↦ hfD n y))
       (w := continuousCoeffBoundedResolvent A.a hU A.hnu A.hnu
         (A.cubeEllipticity m) A.hsymm (A.skewContinuousOnCube m) A.hd mu
-        (hg.comp measurable_subtype_coe) (fun y ↦ hgD y))
+        (hg.comp measurable_subtypeVal) (fun y ↦ hgD y))
       (fun n ↦ continuousOn_continuousCoeffBoundedResolvent A.a hU A.hnu
         A.hnu (A.cubeEllipticity m) A.hsymm (A.skewContinuousOnCube m) A.hd
-        mu ((hf n).comp measurable_subtype_coe) (fun y ↦ hfD n y))
+        mu ((hf n).comp measurable_subtypeVal) (fun y ↦ hfD n y))
       (fun n ↦ continuousCoeffBoundedResolvent_ae A.a hU A.hnu A.hnu
         (A.cubeEllipticity m) A.hsymm (A.skewContinuousOnCube m) A.hd mu
-        ((hf n).comp measurable_subtype_coe) (fun y ↦ hfD n y))
+        ((hf n).comp measurable_subtypeVal) (fun y ↦ hfD n y))
       (continuousOn_continuousCoeffBoundedResolvent A.a hU A.hnu A.hnu
         (A.cubeEllipticity m) A.hsymm (A.skewContinuousOnCube m) A.hd mu
-        (hg.comp measurable_subtype_coe) (fun y ↦ hgD y))
+        (hg.comp measurable_subtypeVal) (fun y ↦ hgD y))
       (continuousCoeffBoundedResolvent_ae A.a hU A.hnu A.hnu
         (A.cubeEllipticity m) A.hsymm (A.skewContinuousOnCube m) A.hd mu
-        (hg.comp measurable_subtype_coe) (fun y ↦ hgD y)) hx
+        (hg.comp measurable_subtypeVal) (fun y ↦ hgD y)) hx
     simpa only [analyticCubeResolvent, hx, ↓reduceDIte] using hrep
   · have hz : ∀ n, A.analyticCubeResolvent mu (f n) (hf n) (hfD n) m x = 0 :=
       fun n ↦ by rw [analyticCubeResolvent, dite_eq_right hx]
