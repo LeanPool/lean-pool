@@ -69,11 +69,11 @@ lemma lift_unique (h : IsCoveringMapOn G S) {s : Set A} (hs : IsPreconnected s)
   have : PreconnectedSpace s := isPreconnected_iff_preconnectedSpace.1 hs
   have h3 :=
     h.isCoveringMap_restrictPreimage.eq_of_comp_eq (A := s) (g₁ := fun x =>
-      ⟨g₁ x, hS x x.2⟩) (g₂ := fun x =>
-      ⟨g₂ x, by rw [mem_preimage, ← he x x.2]; exact hS x x.2⟩)
+      ⟨g₁ x, hS x x.property⟩) (g₂ := fun x =>
+      ⟨g₂ x, by rw [mem_preimage, ← he x x.property]; exact hS x x.property⟩)
       (by exact (continuousOn_iff_continuous_domRestrict.1 h₁).subtype_mk _)
       (by exact (continuousOn_iff_continuous_domRestrict.1 h₂).subtype_mk _)
-      (by funext x; exact Subtype.ext (he x x.2)) ⟨a, ha⟩ (Subtype.ext h0)
+      (by funext x; exact Subtype.ext (he x x.property)) ⟨a, ha⟩ (Subtype.ext h0)
   exact fun x hx => congrArg Subtype.val (congrFun h3 ⟨x, hx⟩)
 
 /-- The image of a section over an open set is open. -/
@@ -826,7 +826,7 @@ def Cp (F : ℂ → ℂ) (K : ZMod p → Set ℂ) (n : ℕ) : Type :=
 /-- the component of a point -/
 noncomputable def Cp.mk {n : ℕ} (z : ℂ) (hz : z ∈ Tn F K n) : Cp F K n := ⟨_, z, hz, rfl⟩
 
-lemma Cp.nonempty {n : ℕ} (Y : Cp F K n) : Y.1.Nonempty := by
+lemma Cp.nonempty {n : ℕ} (Y : Cp F K n) : Y.val.Nonempty := by
   obtain ⟨Y, w, hw, rfl⟩ := Y; exact ⟨w, mem_connectedComponentIn hw⟩
 
 lemma Cp.mk_eq_iff {n : ℕ} {z w : ℂ} (hz : z ∈ Tn F K n) (hw : w ∈ Tn F K n) :
@@ -841,14 +841,14 @@ lemma Cp.mk_eq_iff {n : ℕ} {z w : ℂ} (hz : z ∈ Tn F K n) (hw : w ∈ Tn F 
 
 /-- the map induced by `F` on components -/
 noncomputable def Cp.map {n : ℕ} (Y : Cp F K (n + 1)) : Cp F K n :=
-  Cp.mk (F Y.2.choose) (mem_Tn_succ.1 Y.2.choose_spec.1)
+  Cp.mk (F Y.property.choose) (mem_Tn_succ.1 Y.property.choose_spec.1)
 
 lemma Cp.map_mk (hF : Continuous F) {n : ℕ} {z : ℂ} (hz : z ∈ Tn F K (n + 1))
     (hz' : F z ∈ Tn F K n) : (Cp.mk z hz).map = Cp.mk (F z) hz' :=
   by
-  have h := (Cp.mk z hz).2.choose_spec
+  have h := (Cp.mk z hz).property.choose_spec
   refine (Cp.mk_eq_iff _ _).2 ?_
-  set w := (Cp.mk z hz).2.choose
+  set w := (Cp.mk z hz).property.choose
   have h1 : z ∈ connectedComponentIn (Tn F K (n + 1)) w :=
     by rw [h.2]; exact mem_connectedComponentIn hz
   refine
@@ -1089,15 +1089,15 @@ lemma nullhomotopic_id {M : ℝ} (hM0 : 0 ≤ M) (hM : ∀ v ∈ P, v.im < M) :
     ∃ y, (ContinuousMap.id (Om P)).Homotopic (ContinuousMap.const _ y) :=
   by
   have hi : ∀ z : ℂ, M ≤ z.im → z ∈ Om P := fun z hz v hv _ => (hM v hv).trans_le hz
-  let u : Om P → ℝ := fun z => |z.1.im| + M
+  let u : Om P → ℝ := fun z => |z.val.im| + M
   have hu : Continuous u := by fun_prop
   have h0 : ∀ z, 0 ≤ u z := fun z => by positivity
-  have him : ∀ z : Om P, M ≤ z.1.im + u z := fun z => by
-    have := neg_abs_le z.1.im
+  have him : ∀ z : Om P, M ≤ z.val.im + u z := fun z => by
+    have := neg_abs_le z.val.im
     simp only [u]; linarith
   clear_value u
   obtain ⟨g, hg⟩ : ∃ g : C(Om P, Om P), ∀ z, (g z : ℂ) = z + (u z : ℂ) * I :=
-    ⟨⟨fun z => ⟨_, up_mem z.2 (h0 z)⟩, by fun_prop⟩, fun _ => rfl⟩
+    ⟨⟨fun z => ⟨_, up_mem z.property (h0 z)⟩, by fun_prop⟩, fun _ => rfl⟩
   have hgi : ∀ z, M ≤ (g z : ℂ).im := fun z => by rw [hg]; simpa using him z
   have hc : ((M : ℂ) * I) ∈ Om P := hi _ (by simp)
   obtain ⟨F1, c1, e1⟩ :
@@ -1114,12 +1114,12 @@ lemma nullhomotopic_id {M : ℝ} (hM0 : 0 ≤ M) (hM : ∀ v ∈ P, v.im < M) :
     ⟨_, ((continuous_const.sub k1).mul k2).add (k1.mul continuous_const), fun _ => rfl⟩
   have m1 : ∀ q, F1 q ∈ Om P := fun q => by
     rw [e1]
-    exact up_mem q.2.2 (mul_nonneg q.1.2.1 (h0 _))
+    exact up_mem q.2.property (mul_nonneg q.1.property.1 (h0 _))
   have m2 : ∀ q, F2 q ∈ Om P := fun q =>
     hi _
       (by
         have h1 := q.1.property.1
-        have h2 := q.1.2.2
+        have h2 := q.1.property.2
         have h3 := hgi q.2
         rw [e2]
         simp
@@ -1170,7 +1170,7 @@ lemma exists_sec {W : Set ℂ} (hW : IsOpen W) [SimplyConnectedSpace W] (hWP : W
   obtain ⟨T, ⟨h1, h2⟩, -⟩ :=
     S.cov.existsUnique_continuousMap_lifts
       (⟨Subtype.val, continuous_subtypeVal⟩ : C(W, ℂ)) (a₀ := ⟨G e, he⟩) (e₀ := e)
-      rfl fun a => hWP a.2
+      rfl fun a => hWP a.property
   refine ⟨fun w => if h : w ∈ W then T ⟨w, h⟩ else e, ?_, fun w hw => ?_, ?_⟩
   · rw [continuousOn_iff_continuous_domRestrict]
     have : W.domRestrict (fun w => if h : w ∈ W then T ⟨w, h⟩ else e) = T := by
@@ -1193,7 +1193,7 @@ lemma conn_Om : IsPreconnected (Om P) :=
 lemma exists_s (x : G ⁻¹' { b }) :
     ∃ t : ℂ → E, ContinuousOn t (Om P) ∧ (∀ w ∈ Om P, G (t w) = w) ∧ t b = x :=
   by
-  have hx : G x = b := x.2
+  have hx : G x = b := x.property
   have := S.simply
   obtain ⟨t, h1, h2, h3⟩ :=
     S.exists_sec (isOpen_Om S.fin) Om_sub (e := x) (by rw [hx]; exact S.mem)
@@ -2129,7 +2129,7 @@ lemma disk_eq {i : ZMod p} {z w : ℂ} (hz : F^[n] z ∈ R.W i) (hw : F^[n] w �
   constructor
   · intro h
     have h1 : connectedComponentIn (F^[n] ⁻¹' R.W i) z = connectedComponentIn (F^[n] ⁻¹' R.W i) w :=
-      congrArg (fun q : R.Disk => q.1.2) h
+      congrArg (fun q : R.Disk => q.val.2) h
     rw [h1]; exact mem_connectedComponentIn hw
   · exact fun h => Subtype.ext (congrArg (Prod.mk i) (connectedComponentIn_eq h))
 
@@ -2194,7 +2194,7 @@ theorem dk_eq (i : ZMod p) (x y : R.Sheet) :
       exact h2.symm
 
 /-- Every disk contains a sheet. -/
-theorem dk_surj (Y : R.Disk) : ∃ x, R.dk Y.1.1 x = Y :=
+theorem dk_surj (Y : R.Disk) : ∃ x, R.dk Y.val.1 x = Y :=
   by
   obtain ⟨⟨i, D⟩, z, hz, h⟩ := Y
   simp only at hz h
@@ -2242,7 +2242,7 @@ theorem trans (x y : R.Sheet) : ∃ h ∈ Subgroup.closure (R.loop '' {k | k < n
     exact R.orbit_iff (R.loop '' {k | k < n}) _ (mem_image_of_mem _ hk) z
 
 /-- the component of `g⁻¹(𝒦)` in a disk -/
-lemma exists_comp (Y : R.Disk) : ∃ z, ∃ _ : z ∈ Tn F K n, z ∈ Y.1.2 := by
+lemma exists_comp (Y : R.Disk) : ∃ z, ∃ _ : z ∈ Tn F K n, z ∈ Y.val.2 := by
   obtain ⟨⟨i, D⟩, z, hz, h⟩ := Y
   simp only at hz h
   subst h
@@ -2256,7 +2256,7 @@ noncomputable def comp (Y : R.Disk) : Cp F K n :=
 /-- the tower of Lemma 2.1 -/
 noncomputable def tow : Walks.Tower p := tower R.dbl R.cyc R.nbds
 
-lemma comp_eq (Y : R.Disk) {z : ℂ} (hz : z ∈ Tn F K n) (hzY : z ∈ Y.1.2) :
+lemma comp_eq (Y : R.Disk) {z : ℂ} (hz : z ∈ Tn F K n) (hzY : z ∈ Y.val.2) :
     R.comp Y = Cp.mk z hz :=
   by
   have h1 := (R.exists_comp Y).choose_spec.choose
@@ -2271,7 +2271,7 @@ lemma comp_eq (Y : R.Disk) {z : ℂ} (hz : z ∈ Tn F K n) (hzY : z ∈ Y.1.2) :
       ⟨h2, h1⟩ inter_subset_right ⟨hzY, hz⟩
 
 /-- `comp Y` is all of `g⁻¹(𝒦)` in the disk `Y`. -/
-theorem comp_val (Y : R.Disk) : (R.comp Y).1 = Y.1.2 ∩ Tn F K n :=
+theorem comp_val (Y : R.Disk) : (R.comp Y).val = Y.val.2 ∩ Tn F K n :=
   by
   obtain ⟨z, hz, hzY⟩ := R.exists_comp Y
   rw [R.comp_eq Y hz hzY]
@@ -2312,9 +2312,11 @@ theorem comp_val (Y : R.Disk) : (R.comp Y).1 = Y.1.2 ∩ Tn F K n :=
 [Jas26a, 3.2]. Then two components of `g⁻¹(W' i)` in the same disk `Y` coincide, and every `Y`
 contains one: components of `g⁻¹(W')` correspond to `R.Disk`. -/
 theorem disk_indep {W' : ZMod p → Set ℂ} (N : Nbds K W') (hW : ∀ i, W' i ⊆ R.W i) (Y : R.Disk) :
-    (∃ z ∈ Y.1.2, F^[n] z ∈ W' Y.1.1) ∧ ∀ z ∈ Y.1.2, ∀ w ∈ Y.1.2, F^[n] z ∈ W' Y.1.1 → F^[n]
-        w ∈ W' Y.1.1 →
-      connectedComponentIn (F^[n] ⁻¹' W' Y.1.1) z = connectedComponentIn (F^[n] ⁻¹' W' Y.1.1) w :=
+    (∃ z ∈ Y.val.2, F^[n] z ∈ W' Y.val.1) ∧ ∀ z ∈ Y.val.2, ∀ w ∈ Y.val.2, F^[n] z ∈ W' Y.val.1 →
+        F^[n]
+        w ∈ W' Y.val.1 →
+      connectedComponentIn (F^[n] ⁻¹' W' Y.val.1) z =
+          connectedComponentIn (F^[n] ⁻¹' W' Y.val.1) w :=
           by
   obtain ⟨⟨i, D⟩, u, hu, h⟩ := Y
   simp only at hu h ⊢
@@ -2404,7 +2406,7 @@ theorem comp_prim (i : ZMod p) : R.comp (R.prim hn i) = R.tow.prim n i :=
       (mem_connectedComponentIn (F := F^[n] ⁻¹' R.W i) (R.prim_mem hn i h))]
   exact (tower_prim R.dbl R.cyc R.nbds h).symm
 
-lemma prim_sub (i : ZMod p) : K i ⊆ (R.prim hn i).1.2 :=
+lemma prim_sub (i : ZMod p) : K i ⊆ (R.prim hn i).val.2 :=
   (R.cyc.conn i).isPreconnected.subset_connectedComponentIn (R.cyc.conn i).nonempty.some_mem
     fun _ hz => R.prim_mem hn i hz
 
@@ -2624,18 +2626,18 @@ lemma gslit : Slit (Pw.gp o : R.Fam → ℂ) R.P R.b where
 
 /-- the family `x ↦ g x` over the base point -/
 def pf (g : Equiv.Perm R.Sheet) : (Pw.gp o : R.Fam → ℂ) ⁻¹' {R.b} :=
-  ⟨⟨fun x => (g x : ℂ), fun x y => (g x).2.trans (g y).2.symm⟩, (g o).2⟩
+  ⟨⟨fun x => (g x : ℂ), fun x y => (g x).property.trans (g y).property.symm⟩, (g o).property⟩
 
 lemma pf_inj : Injective (R.pf o) := fun _ _ e =>
-  Equiv.ext fun x => Subtype.ext (congrFun (congrArg (fun f => f.1.val) e) x)
+  Equiv.ext fun x => Subtype.ext (congrFun (congrArg (fun f => f.val.val) e) x)
 
 lemma mem_fib (f : (Pw.gp o : R.Fam → ℂ) ⁻¹' { R.b }) (x : R.Sheet) :
-    R.G (f.1.val x) = R.b :=
-  (Pw.gp_eq o f.1 x).trans f.2
+    R.G (f.val.val x) = R.b :=
+  (Pw.gp_eq o f.val x).trans f.property
 
 /-- sections of the fiber power are families of sections -/
 lemma s_val (f : (Pw.gp o : R.Fam → ℂ) ⁻¹' { R.b }) {w : ℂ} (hw : w ∈ Om R.P)
-    (x : R.Sheet) : ((R.gslit o).s f w).val x = R.slit.s ⟨f.1.val x, R.mem_fib o f x⟩ w :=
+    (x : R.Sheet) : ((R.gslit o).s f w).val x = R.slit.s ⟨f.val.val x, R.mem_fib o f x⟩ w :=
   by
   refine
     R.slit.uniq R.slit.conn_Om Om_sub (t := fun w => ((R.gslit o).s f w).val x)
@@ -2652,7 +2654,7 @@ lemma τ_pf {v : ℂ} (hv : v ∈ R.P) (g : Equiv.Perm R.Sheet) :
   set y := (R.gslit o).τ v (R.pf o g)
   refine Subtype.ext (Pw.val_inj (funext fun x => ?_))
   have hη : (R.gslit o).η = R.slit.η := rfl
-  have h1 : R.slit.Jump v (g x) ⟨y.1.val x, R.mem_fib o y x⟩ (fun w => (t w).val x) :=
+  have h1 : R.slit.Jump v (g x) ⟨y.val.val x, R.mem_fib o y x⟩ (fun w => (t w).val x) :=
     { cont := (Pw.cont_apply x).comp_continuousOn ht.cont
       right := fun w hw => (Pw.gp_eq o _ x).trans (ht.right w hw)
       l := fun w hw h => by
@@ -2733,7 +2735,7 @@ theorem core {Q : Set ℂ} (hQ : IsOpen Q) (hQc : Convex ℝ Q)
 the identity in the space of families
 `Sheet → ℂ` with values in one fiber of `g`. -/
 noncomputable def Fr : Set R.Fam :=
-  connectedComponentIn (Pw.gp o ⁻¹' (univ \ R.P)) (R.pf o 1).1
+  connectedComponentIn (Pw.gp o ⁻¹' (univ \ R.P)) (R.pf o 1).val
 
 lemma core_univ (g : Equiv.Perm R.Sheet) (y : (Pw.gp o : R.Fam → ℂ) ⁻¹' { R.b }) :
     (R.gslit o).s y R.b ∈
@@ -2787,7 +2789,7 @@ lemma gp_fp (g : R.Mon) {w : ℂ} (hw : w ∈ Om R.P) : Pw.gp o (R.fp o g w) = w
   (R.gslit o).s_right _ hw
 
 lemma fp_mem (g : R.Mon) {w : ℂ} (hw : w ∈ Om R.P) : R.fp o g w ∈ R.Fr o :=
-  (R.label_Fr o hw).2 ⟨g, g.2, rfl⟩
+  (R.label_Fr o hw).2 ⟨g, g.property, rfl⟩
 
 lemma exists_fp {f : R.Fam} (hf : f ∈ R.Fr o) (h : Pw.gp o f ∈ Om R.P) :
     ∃ g : R.Mon, R.fp o g (Pw.gp o f) = f :=
@@ -2926,7 +2928,7 @@ lemma island_eq {i : ZMod p} {f f' : R.Fam} (hf : f ∈ R.Fr o)
     have h1 :
       connectedComponentIn (Pw.gp o ⁻¹' (Sq (R.a i) R.δ \ R.P)) f =
         connectedComponentIn (Pw.gp o ⁻¹' (Sq (R.a i) R.δ \ R.P)) f' :=
-      congrArg (fun q : R.Isl o => q.1.2) h
+      congrArg (fun q : R.Isl o => q.val.2) h
     rw [h1]; exact mem_connectedComponentIn hi'
   · exact fun h => Subtype.ext (congrArg (Prod.mk i) (connectedComponentIn_eq h))
 
@@ -2996,9 +2998,9 @@ noncomputable instance instMulActionIsl : MulAction R.Mon (R.Isl o)
     where
   smul σ
     I :=
-    ⟨(I.1.1, (fun f : R.Fam => (σ : Equiv.Perm R.Sheet) • f) '' I.1.2),
+    ⟨(I.val.1, (fun f : R.Fam => (σ : Equiv.Perm R.Sheet) • f) '' I.val.2),
       by
-      obtain ⟨f, hf, hi, h⟩ := I.2
+      obtain ⟨f, hf, hi, h⟩ := I.property
       exact
         ⟨_, R.smul_mem o σ hf, by change Pw.gp o (Pw.act _ f) ∈ _; rw [Pw.gp_act]; exact hi,
           by rw [← h, R.deck_comp o _ _ hi]⟩⟩
@@ -3031,24 +3033,24 @@ theorem smul_isl (σ : R.Mon) (i : ZMod p) (g : R.Mon) :
 
 /-- the disk below an island: `ϖ(f) = f(o)` -/
 noncomputable def down (I : R.Isl o) : R.Disk :=
-  R.disk I.1.1 (I.2.choose.val o) I.2.choose_spec.2.1.1
+  R.disk I.val.1 (I.property.choose.val o) I.property.choose_spec.2.1.1
 
 lemma down_island {i : ZMod p} {f : R.Fam} (hf : f ∈ R.Fr o)
     (hi : Pw.gp o f ∈ Sq (R.a i) R.δ \ R.P) :
     R.down o (R.island o i f hf hi) = R.disk i (f.val o) hi.1 :=
   by
   set I := R.island o i f hf hi
-  obtain ⟨-, h2, h3⟩ := I.2.choose_spec
+  obtain ⟨-, h2, h3⟩ := I.property.choose_spec
   refine (R.disk_eq _ _).2 ?_
-  have h4 : f ∈ connectedComponentIn (Pw.gp o ⁻¹' (Sq (R.a i) R.δ \ R.P)) I.2.choose :=
+  have h4 : f ∈ connectedComponentIn (Pw.gp o ⁻¹' (Sq (R.a i) R.δ \ R.P)) I.property.choose :=
     by
-    have h5 : f ∈ I.1.2 :=
+    have h5 : f ∈ I.val.2 :=
       mem_connectedComponentIn (F := Pw.gp o ⁻¹' (Sq (R.a i) R.δ \ R.P)) hi
     rw [← h3] at h5; exact h5
   have h6 :
     IsPreconnected
       ((fun f : R.Fam => f.val o) ''
-        connectedComponentIn (Pw.gp o ⁻¹' (Sq (R.a i) R.δ \ R.P)) I.2.choose) :=
+        connectedComponentIn (Pw.gp o ⁻¹' (Sq (R.a i) R.δ \ R.P)) I.property.choose) :=
     isPreconnected_connectedComponentIn.image _ (Pw.cont_apply o).continuousOn
   refine
     h6.subset_connectedComponentIn (F := F^[n] ⁻¹' R.W i)
@@ -3308,19 +3310,19 @@ instance : BorelSpace R.Fam := ⟨rfl⟩
 instance : PolishSpace (R.Sg o) := (R.isOpen_Fr o).polishSpace
 
 /-- `ϖ : Σ → U_n` -/
-def vp (f : R.Sg o) : ℂ := f.1.val o
+def vp (f : R.Sg o) : ℂ := f.val.val o
 
 /-- the Galois cover `G = g ∘ ϖ : Σ → U` -/
 def GS (f : R.Sg o) : ℂ := F^[n] (R.vp o f)
 
-lemma gp_eq_GS (f : R.Sg o) : Pw.gp o f.1 = R.Ψ (R.GS o f) := rfl
+lemma gp_eq_GS (f : R.Sg o) : Pw.gp o f.val = R.Ψ (R.GS o f) := rfl
 
 lemma cont_vp : Continuous (R.vp o) := (Pw.cont_apply o).comp continuous_subtypeVal
 lemma cont_GS : Continuous (R.GS o) := (R.dbl.cont.iterate n).comp (R.cont_vp o)
 
 lemma GS_loc (f : R.Sg o) : ∃ V ∈ 𝓝 f, InjOn (R.GS o) V :=
   by
-  obtain ⟨ε, h1, h2⟩ := Pw.locHomeo_gp R.cont_G R.locHomeo_G o (f := f.1) (R.Fr_sub o f.2)
+  obtain ⟨ε, h1, h2⟩ := Pw.locHomeo_gp R.cont_G R.locHomeo_G o (f := f.val) (R.Fr_sub o f.property)
   refine
     ⟨Subtype.val ⁻¹' ε.source,
       continuous_subtypeVal.continuousAt.preimage_mem_nhds (ε.open_source.mem_nhds h1),
@@ -3329,18 +3331,18 @@ lemma GS_loc (f : R.Sg o) : ∃ V ∈ 𝓝 f, InjOn (R.GS o) V :=
   rw [← h2, R.gp_eq_GS, R.gp_eq_GS, h]
 
 noncomputable instance instMulActionSg : MulAction R.Mon (R.Sg o) where
-  smul σ f := ⟨(σ : Equiv.Perm R.Sheet) • f.1, R.smul_mem o σ f.2⟩
-  one_smul f := Subtype.ext (one_smul _ f.1)
-  mul_smul σ τ f := Subtype.ext (mul_smul (σ : Equiv.Perm R.Sheet) (τ : Equiv.Perm R.Sheet) f.1)
+  smul σ f := ⟨(σ : Equiv.Perm R.Sheet) • f.val, R.smul_mem o σ f.property⟩
+  one_smul f := Subtype.ext (one_smul _ f.val)
+  mul_smul σ τ f := Subtype.ext (mul_smul (σ : Equiv.Perm R.Sheet) (τ : Equiv.Perm R.Sheet) f.val)
 
 lemma cont_smul (σ : R.Mon) : Continuous fun f : R.Sg o => σ • f :=
   ((Pw.cont_act (σ : Equiv.Perm R.Sheet)).comp continuous_subtypeVal).subtype_mk _
 
 lemma GS_smul (σ : R.Mon) (f : R.Sg o) : R.GS o (σ • f) = R.GS o f :=
-  R.Ψ.injective (Pw.gp_act o (σ : Equiv.Perm R.Sheet) f.1)
+  R.Ψ.injective (Pw.gp_act o (σ : Equiv.Perm R.Sheet) f.val)
 
 lemma GS_trans (f f' : R.Sg o) (h : R.GS o f = R.GS o f') : ∃ σ : R.Mon, σ • f = f' := by
-  obtain ⟨σ, h⟩ := R.G_trans o f.2 f'.2 (congrArg R.Ψ h)
+  obtain ⟨σ, h⟩ := R.G_trans o f.property f'.property (congrArg R.Ψ h)
   exact ⟨σ, Subtype.ext h⟩
 
 /-- the area on `Σ` pulled back by `G` from the area on `U` -/
@@ -4261,8 +4263,8 @@ structure Trimmed (R : Frame F x₀ K (8 * p)) (D : Canon U K lw Cerr) where
   sTgt : Seg → Option R.Disk
   /-- image under `g`, if it is an oriented horizontal arc -/
   proj : Seg → Option (Fin D.m × Bool)
-  proj_src : ∀ s α, proj s = some α → (if α.2 then D.hs α.1 else D.ht α.1) = (sSrc s).1.1
-  proj_tgt : ∀ s α, proj s = some α → ∃ Y, sTgt s = some Y ∧ Y.1.1 = if α.2 then D.ht α.1 else
+  proj_src : ∀ s α, proj s = some α → (if α.2 then D.hs α.1 else D.ht α.1) = (sSrc s).val.1
+  proj_tgt : ∀ s α, proj s = some α → ∃ Y, sTgt s = some Y ∧ Y.val.1 = if α.2 then D.ht α.1 else
       D.hs α.1
   /-- Lemma 3.4(a), path lifting -/
   lift_card : ∀ Y α, {s | sSrc s = Y ∧ proj s = some α}.encard ≤ R.tow.deg (8 * p) (R.comp Y)
@@ -4287,9 +4289,9 @@ structure Trimmed (R : Frame F x₀ K (8 * p)) (D : Canon U K lw Cerr) where
   piece_disj : ∀ ℓ n n', n < slen ℓ → n' < slen ℓ → n ≠ n' → Disjoint (piece ℓ n) (piece ℓ n')
   /-- NEW (Lemma 3.2 and the smoothing) -/
   end_metric : ∀ (Y : R.Disk) (A : Finset (Fin D.m × Bool)), (∀ α ∈ A, (if α.2 then D.hs α.1 else
-      D.ht α.1) = Y.1.1) →
+      D.ht α.1) = Y.val.1) →
     ∃ ρ : ℂ → ℝ≥0∞, Measurable ρ ∧ ∫⁻ y, ρ y ^ 2 ∂(AN F^[8 * p] (F^[8 * p] ⁻¹' U)) ≤
-        ENNReal.ofReal (R.tow.deg (8 * p) (R.comp Y) * (lw Y.1.1 - ∑ α ∈ A, D.XH α.1 + 2 * A.card
+        ENNReal.ofReal (R.tow.deg (8 * p) (R.comp Y) * (lw Y.val.1 - ∑ α ∈ A, D.XH α.1 + 2 * A.card
             + 2)) ∧
       ∀ ℓ n, n < slen ℓ → sSrc (seg ℓ n) = Y → (∀ α ∈ A, proj (seg ℓ n) ≠ some α) →
         1 ≤ ∫⁻ y in piece ℓ n, ρ (lp D.qh (ℓ, y)) * spd F p D.qh (ℓ, y)
@@ -4331,7 +4333,7 @@ noncomputable def base (hF : ContDiff ℝ (⊤ : ℕ∞) F) (hd : Height.DilLE F
   loop := R.loop
   trans := R.trans
   Disk := R.Disk
-  ov Y := Y.1.1
+  ov Y := Y.val.1
   dk := R.dk
   over_dk _ _ := rfl
   dk_surj := R.dk_surj

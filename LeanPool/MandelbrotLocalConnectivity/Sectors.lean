@@ -653,9 +653,9 @@ theorem land_ne_vertex {i : ℤ} {φ : ℝ} (lo : -(1 / 2) < φ) (hi : φ < 1 / 
   · have h1 : ∀ j, Below (A j).val (A (j + 1)).val := fun j => by
       induction j with
       | zero => exact h
-      | succ j ih => exact hmap (A j).property.arc (A (j + 1)).property.arc (A (j + 1)).property.arc
-          (A (j +
-          1 + 1)).property.arc (hdj j) (hA j) (hA (j + 1)) ih
+      | succ j ih =>
+        exact hmap (A j).property.arc (A (j + 1)).property.arc (A (j + 1)).property.arc
+          (A (j + 1 + 1)).property.arc (hdj j) (hA j) (hA (j + 1)) ih
     have h2 : ∀ j, Below (A 0).val (A (j + 1)).val := fun j => by
       induction j with
       | zero => exact h

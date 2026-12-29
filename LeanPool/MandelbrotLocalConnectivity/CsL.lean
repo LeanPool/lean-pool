@@ -930,7 +930,7 @@ theorem meas_cls (i : ℕ) (A : Set (R.Disk × Option (Set ℂ))) :
     (Y : R.Disk) →
       {C : Set ℂ | ∃ z ∈ Pre h (K 0) P t Y.val.1, C = Cmp h (K 0) P t Y.val.1 z} →
         Set (Fin D.m × ℝ) :=
-    fun Y C => {ℓ | ℓ ∈ Z.L ∧ i < Z.N ℓ ∧ Z.cls ℓ i = (Y, some (orb (Z.k Y) C.1))}
+    fun Y C => {ℓ | ℓ ∈ Z.L ∧ i < Z.N ℓ ∧ Z.cls ℓ i = (Y, some (orb (Z.k Y) C.val))}
   have hG : ∀ Y C, MeasurableSet (G Y C) := by
     rintro Y ⟨_, z, hz, rfl⟩; exact Z.meas_cls_some T H i Y z
   have hval :
@@ -938,8 +938,8 @@ theorem meas_cls (i : ℕ) (A : Set (R.Disk × Option (Set ℂ))) :
       i < Z.N ℓ →
         (∃ C :
             {C : Set ℂ |
-              ∃ z ∈ Pre h (K 0) P t (Z.src ℓ i).1.1, C = Cmp h (K 0) P t (Z.src ℓ i).1.1 z},
-            Z.cls ℓ i = (Z.src ℓ i, some (orb (Z.k (Z.src ℓ i)) C.1))) ∨
+              ∃ z ∈ Pre h (K 0) P t (Z.src ℓ i).val.1, C = Cmp h (K 0) P t (Z.src ℓ i).val.1 z},
+            Z.cls ℓ i = (Z.src ℓ i, some (orb (Z.k (Z.src ℓ i)) C.val))) ∨
           Z.cls ℓ i = (Z.src ℓ i, none) :=
     by
     intro ℓ h1 h2
@@ -950,9 +950,9 @@ theorem meas_cls (i : ℕ) (A : Set (R.Disk × Option (Set ℂ))) :
     {ℓ | ℓ ∈ Z.L ∧ i < Z.N ℓ ∧ Z.cls ℓ i ∈ A} =
       ⋃ Y : R.Disk,
         ((⋃ C :
-            { C : {C : Set ℂ | ∃ z ∈ Pre h (K 0) P t Y.1.1, C = Cmp h (K 0) P t Y.1.1 z} //
-              (Y, some (orb (Z.k Y) C.1)) ∈ A },
-            G Y C.1) ∪
+            { C : {C : Set ℂ | ∃ z ∈ Pre h (K 0) P t Y.val.1, C = Cmp h (K 0) P t Y.val.1 z} //
+              (Y, some (orb (Z.k Y) C.val)) ∈ A },
+            G Y C.val) ∪
           if (Y, none) ∈ A then {ℓ | ℓ ∈ Z.L ∧ i < Z.N ℓ ∧ Z.src ℓ i = Y} \ ⋃ C, G Y C
           else ∅) :=
     by

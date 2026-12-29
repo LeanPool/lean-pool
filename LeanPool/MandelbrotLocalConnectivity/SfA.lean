@@ -227,9 +227,11 @@ theorem HGen.compl [ChartedSpace ℂ Y] {r : ℕ} (h : HGen r Y) {Q : Set Y} (hQ
       HGen.punct (Y := U) ⟨a, ha⟩ ih
     refine
       h1.homeo
-        { toFun := fun x => ⟨x.1.1, fun h => h.elim (fun h => x.2 (Subtype.ext h)) x.1.2⟩
+        { toFun := fun x => ⟨x.val.val,
+            fun h => h.elim (fun h => x.property (Subtype.ext h)) x.val.property⟩
           invFun := fun x =>
-            ⟨⟨x.1, fun h => x.2 (.inr h)⟩, fun h => x.2 (.inl (congrArg Subtype.val h))⟩
+            ⟨⟨x.val, fun h => x.property (.inr h)⟩,
+                fun h => x.property (.inl (congrArg Subtype.val h))⟩
           left_inv := fun _ => rfl
           right_inv := fun _ => rfl
           continuous_toFun := by fun_prop

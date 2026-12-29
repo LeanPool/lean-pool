@@ -958,9 +958,7 @@ theorem lem202_one (H : Fam S r) (hL : Lg S L) (Sl : Moving.Slodkowski) (hS : Ne
   have hJ1 : 1 ≤ J := by exact_mod_cast hJ0
   have hJ1' : (1 : ℝ) ≤ J := by exact_mod_cast hJ1
   have hJJ : (J : ℝ) ≤ J ^ 2 := JJ_le_sq q
-  have h2J : J ≤ q := by
-    have : (J : ℝ) ≤ q := by linarith
-    exact_mod_cast this
+  have h2J : J ≤ q := by exact_mod_cast (show (J : ℝ) ≤ q by linarith)
   -- extension of the parameter to the real line
   set pr : ℝ → ℝ := fun d => (projIcc s t hst d : ℝ) with hpr
   have hprc : Continuous pr := continuous_subtypeVal.comp continuous_projIcc

@@ -140,8 +140,8 @@ lemma gen_punct {C : Set ℂ} (hC : Convex ℝ C) (hO : IsOpen C) {a : ℂ} (ha 
       linear_combination h
     rcases mul_eq_zero.1 h1 with h2 | h2
     · have h3 : (1 - (t : ℝ)) * δ / ‖(x : ℂ) - a‖ + t = 0 := by exact_mod_cast h2
-      have h4 : 0 ≤ (1 - (t : ℝ)) * δ / ‖(x : ℂ) - a‖ := by have :=
-          sub_nonneg.2 t.property.2; positivity
+      have h4 : 0 ≤ (1 - (t : ℝ)) * δ / ‖(x : ℂ) - a‖ := by
+        have := sub_nonneg.2 t.property.2; positivity
       have h5 : (t : ℝ) = 0 := le_antisymm (by linarith) t.property.1
       rw [h5, sub_zero, one_mul, add_zero] at h3
       exact (div_pos hδ0 hn).ne' h3
