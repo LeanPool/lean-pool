@@ -1,0 +1,155 @@
+slug: prepared-binodal
+
+title: "Prepared binodal: supporting line exactly outside threshold, metastable bands"
+
+summary: >-
+  Exact rational resolution of the supporting-line hypothesis that the merged
+    PreparedStability package left explicitly unresolved. For the compensated
+    C19 site energy compF imported from PreparedStability, the tangent gap
+    factors exactly as a square times a bracket minimized at the reflected
+    density 722-y. The supporting tangent line at y exists for all rational
+    site densities if and only if 19^8 <= 3*(y-361)^4; at integer resolution
+    for y<=86 or y>=636, and at no slope at all for 87<=y<=635, since any
+    supporting slope must be the tangent slope. The binodal region is strictly
+    outside the spinodal region: bands 87..177 and 545..635 are locally convex
+    but globally unsupported, with 177 and 545 reflecting to each other at
+    exact negative gap. For a rational mean y <= 86 or y >= 636, a finite
+    profile with zero total deviation from y, and nonnegative coupling, the
+    constant profile at the same length is the unique energy minimizer. This
+    discharges the imported PreparedStability supporting-line hypothesis. C19 action
+    input is Greg D. Partin published model, credited distinctly, not a
+    coauthor, no C19Core theorem imported. Candidate only: preparation
+    existence, full C19 stability, and measured bounce remain open.
+
+branch: mathematical physics
+
+entry_module: LeanPool.PreparedBinodal
+
+authors:
+  - Joseph Bolle
+
+source:
+  title: PreparedBinodal original Lean formalization by Joe Bolle with Kai
+  authors:
+    - Joseph Bolle
+    - Kai
+  url: https://github.com/malahydeal/lean-pool/tree/665f99c6bdd97c1723ae8caac9dca30e88fa3fab/LeanPool/PreparedBinodal
+  github_repo: malahydeal/lean-pool
+  commit: 665f99c6bdd97c1723ae8caac9dca30e88fa3fab
+
+license: Apache-2.0
+
+status: verified
+
+provenance: AI
+
+provenance_evidence: >-
+  AI provenance: Joe Bolle directed the research, designed and selected the
+  model, and reviewed the result; Kai (AI) wrote most of the Lean proofs and
+  carried out the formalization and pool port. Joe Bolle is responsible for
+  the submission, on branch malahydeal/prepared-binodal of
+  malahydeal/lean-pool. Licenses distinct: this Lean source Apache-2.0;
+  background main paper Zenodo DOI 10.5281/zenodo.24525538 CC BY 4.0; C19
+  action Greg D. Partin published model, credited distinctly, not a
+  coauthor, no C19Core theorem imported; PreparedStability compensated
+  energy and chain minimizer are Joe Bolle with Kai, merged in LeanPool.
+  No added numbers: 361 and 19 from the C19 action through
+  PreparedStability, integer bounds derived and proved. Candidate only.
+
+main_declarations:
+  - LeanPool.PreparedBinodal.sextic_quotient_factorization
+  - LeanPool.PreparedBinodal.tangent_gap_profile_exact
+  - LeanPool.PreparedBinodal.reflected_gap_exact
+  - LeanPool.PreparedBinodal.supporting_iff_threshold
+  - LeanPool.PreparedBinodal.gap_strict_of_far
+  - LeanPool.PreparedBinodal.equality_characterization
+  - LeanPool.PreparedBinodal.tangent_eq_secant_iff
+  - LeanPool.PreparedBinodal.reflected_on_tangent_iff
+  - LeanPool.PreparedBinodal.integer_thresholds
+  - LeanPool.PreparedBinodal.spinodal_binodal_separation
+  - LeanPool.PreparedBinodal.metastable_examples
+  - LeanPool.PreparedBinodal.no_supporting_slope_middle
+  - LeanPool.PreparedBinodal.exists_supporting_slope_iff
+  - LeanPool.PreparedBinodal.chain_supporting_bound
+  - LeanPool.PreparedBinodal.constant_minimizer_binodal
+  - LeanPool.PreparedBinodal.strict_minimizer_binodal
+  - LeanPool.PreparedBinodal.uniqueness_binodal
+  - LeanPool.PreparedBinodal.reflected_pair_beats_uniform
+  - LeanPool.PreparedBinodal.falsification_profile_exact
+  - LeanPool.PreparedBinodal.capstone_prepared_binodal
+
+main_results:
+  - declaration: LeanPool.PreparedBinodal.sextic_quotient_factorization
+    informal: >-
+      sextic tangent quotient factorization and sum-of-squares excess over 3v^4, minimized at reflected density.
+  - declaration: LeanPool.PreparedBinodal.tangent_gap_profile_exact
+    informal: >-
+      tangent gap factorization, S0 cancellation, vanishing at tangent point, reflected slope relation.
+  - declaration: LeanPool.PreparedBinodal.reflected_gap_exact
+    informal: >-
+      exact tangent gap at reflected density 722-y.
+  - declaration: LeanPool.PreparedBinodal.supporting_iff_threshold
+    informal: >-
+      supporting tangent line exists iff 19^8 <= 3*(y-361)^4, exact binodal threshold.
+  - declaration: LeanPool.PreparedBinodal.gap_strict_of_far
+    informal: >-
+      strictly outside threshold gap is positive at every site different from y.
+  - declaration: LeanPool.PreparedBinodal.equality_characterization
+    informal: >-
+      gap equality exactly at tangent point or bracket zero, bracket zero as excess plus 3v^4 equals 19^8.
+  - declaration: LeanPool.PreparedBinodal.tangent_eq_secant_iff
+    informal: >-
+      tangent slope equals the constant -361/2, the reflected secant slope for distinct densities, iff y = 361 (where the reflected points coincide) or threshold equality 3*(y-361)^4 = 19^8.
+  - declaration: LeanPool.PreparedBinodal.reflected_on_tangent_iff
+    informal: >-
+      reflected point lies on tangent line iff threshold equality, away from reference density.
+  - declaration: LeanPool.PreparedBinodal.integer_thresholds
+    informal: >-
+      integer sandwich 3*274^4 < 19^8 < 3*275^4, supporting for y<=86 or y>=636, failure for 87<=y<=635.
+  - declaration: LeanPool.PreparedBinodal.spinodal_binodal_separation
+    informal: >-
+      metastable bands 87..177 and 545..635 locally convex but no supporting tangent line.
+  - declaration: LeanPool.PreparedBinodal.metastable_examples
+    informal: >-
+      177 and 545 reflect to each other, locally convex, exact negative reflected gap.
+  - declaration: LeanPool.PreparedBinodal.no_supporting_slope_middle
+    informal: >-
+      no supporting slope at all in integer middle region 87..635.
+  - declaration: LeanPool.PreparedBinodal.exists_supporting_slope_iff
+    informal: >-
+      some supporting slope exists iff threshold holds, slope forced to tangent slope.
+  - declaration: LeanPool.PreparedBinodal.chain_supporting_bound
+    informal: >-
+      summed supporting bound discharged in binodal-stable integer region.
+  - declaration: LeanPool.PreparedBinodal.constant_minimizer_binodal
+    informal: >-
+      constant profile minimizes chain energy at fixed mean in stable region, hypothesis discharged.
+  - declaration: LeanPool.PreparedBinodal.strict_minimizer_binodal
+    informal: >-
+      nonconstant same-mean profile strictly higher energy even at zero coupling.
+  - declaration: LeanPool.PreparedBinodal.uniqueness_binodal
+    informal: >-
+      at nonnegative coupling and y <= 86 or y >= 636, a same-length profile with zero total deviation
+      from y that ties the constant profile has every site equal to y.
+  - declaration: LeanPool.PreparedBinodal.reflected_pair_beats_uniform
+    informal: >-
+      for 0 < y < 722 with y != 361, the strict reflected-pair energy comparison beats the uniform 361 profile; the two energies tie at y = 361. This credits and reuses the existing PreparedStability comparison in the split parameter d = y - 361.
+  - declaration: LeanPool.PreparedBinodal.falsification_profile_exact
+    informal: >-
+      explicit competitor and no supporting slope in middle, metastable bands, exact metastable gap.
+  - declaration: LeanPool.PreparedBinodal.capstone_prepared_binodal
+    informal: >-
+      capstone: exact iff, integer regions, no slope middle, metastable separation, minimizer and uniqueness.
+
+tags:
+  - c19
+  - prepared-background
+  - binodal
+  - spinodal
+  - metastability
+  - supporting-line
+  - candidate-model
+
+msc:
+  - "82B20"
+  - "82B26"

@@ -23,7 +23,6 @@ entry_module: LeanPool.BlackbodyInterface
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: BlackbodyInterface original Lean formalization by Joe Bolle with Kai

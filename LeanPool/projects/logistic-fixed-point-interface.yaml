@@ -25,7 +25,6 @@ entry_module: LeanPool.LogisticFixedPointInterface
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: LogisticFixedPointInterface original Lean formalization by Joe Bolle with Kai

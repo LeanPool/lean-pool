@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Joe Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joe Bolle, Kai
+Authors: Joseph Bolle
 -/
 
 module
@@ -18,7 +18,7 @@ public import LeanPool.CherenkovThresholdInterface.Regimes
 # Cherenkov threshold interface: width-softened index excess
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/ca4675b6989bc7153ccaf55e56466a9c1d3ef2af/LeanPool/CherenkovThresholdInterface
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.CherenkovThresholdInterface.profile_exact`,
   `LeanPool.CherenkovThresholdInterface.threshold_regime_exact`,

@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Joe Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joe Bolle, Kai
+Authors: Joseph Bolle
 -/
 
 module
@@ -17,7 +17,7 @@ public import LeanPool.LocalClockInterface.Regimes
 # Local clock interface: calibrated redshift and admissible relaxation
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/8c672b8da6559d08bce4f93b119d99aff593b687/LeanPool/LocalClockInterface
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.LocalClockInterface.rate_softening`,
   `LeanPool.LocalClockInterface.depth_ordering`, `LeanPool.LocalClockInterface.redshift_ratio`,

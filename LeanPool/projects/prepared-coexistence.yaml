@@ -16,7 +16,6 @@ entry_module: LeanPool.PreparedCoexistence
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: PreparedCoexistence original Lean formalization by Joseph Bolle with Kai

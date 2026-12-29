@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Joe Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joe Bolle, Kai
+Authors: Joseph Bolle
 -/
 
 module
@@ -17,7 +17,7 @@ public import LeanPool.LostPlanetBreakup.Regimes
 # Threshold-gated shedding and rational solar distance inference
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/e8b420d448f5470b8053d97972ee117347fddd53/LeanPool/LostPlanetBreakup
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.LostPlanetBreakup.threshold_linked_shedding`,
   `LeanPool.LostPlanetBreakup.known_distance_relations`,

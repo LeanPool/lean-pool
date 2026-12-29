@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Joe Bolle and Kai. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joe Bolle, Kai
+Authors: Joseph Bolle
 -/
 
 module
@@ -17,7 +17,7 @@ public import LeanPool.PlanetYSpinPerihelion.Observation
 # Perihelion reconstruction in a rational Planet Y model
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/451043a44dd3c87cf74a9b2444c77403649480f4/LeanPool/PlanetYSpinPerihelion
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.PlanetYSpinPerihelion.orbit_distance_recovers_perihelion`,
   `LeanPool.PlanetYSpinPerihelion.orbit_distance_perihelion_stability`,

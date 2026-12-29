@@ -44,7 +44,6 @@ entry_module: LeanPool.HubbleInterfaceReadout
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: HubbleInterfaceReadout original Lean formalization by Joe Bolle with Kai

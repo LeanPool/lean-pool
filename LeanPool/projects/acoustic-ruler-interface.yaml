@@ -25,7 +25,6 @@ entry_module: LeanPool.AcousticRulerInterface
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: AcousticRulerInterface original Lean formalization by Joe Bolle with Kai

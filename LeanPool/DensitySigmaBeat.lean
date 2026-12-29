@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Joe Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joe Bolle, Kai
+Authors: Joseph Bolle
 -/
 
 module
@@ -18,7 +18,7 @@ public import LeanPool.DensitySigmaBeat.Orbit
 # Implicit midpoint dynamics and exact width laws for a two-sector beat
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/a44ac0b9d4e4ffffe81237258d4b53d3c9e02707/LeanPool/DensitySigmaBeat
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.DensitySigmaBeat.midpoint_step_iff`,
   `LeanPool.DensitySigmaBeat.relative_evolve_rotation`,

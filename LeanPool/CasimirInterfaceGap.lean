@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Joe Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joe Bolle, Kai
+Authors: Joseph Bolle
 -/
 
 module
@@ -18,7 +18,7 @@ public import LeanPool.CasimirInterfaceGap.Spring
 # Casimir interface gap: spring equilibrium and physical width readouts
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/eae239765c26ddcb4341bdae77f12eb4d7859e4a/LeanPool/CasimirInterfaceGap
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.CasimirInterfaceGap.spring_equilibrium_exists_iff`,
   `LeanPool.CasimirInterfaceGap.spring_maximum_equilibrium_unique`,

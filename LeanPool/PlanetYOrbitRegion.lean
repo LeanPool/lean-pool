@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Joe Bolle and Kai. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joe Bolle, Kai
+Authors: Joseph Bolle
 -/
 
 module
@@ -17,7 +17,7 @@ public import LeanPool.PlanetYOrbitRegion.PhaseObservations
 # Planet Y orbit region: phase inference from two projections
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/3ca0bc71197db3ea28c19cc2b8948c62198d0025/LeanPool/PlanetYOrbitRegion
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.PlanetYOrbitRegion.phase_samples_identify_initial`,
   `LeanPool.PlanetYOrbitRegion.phase_samples_feasible_iff`,

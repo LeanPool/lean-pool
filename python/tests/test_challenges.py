@@ -4,8 +4,14 @@ from pathlib import Path
 
 from lean_pool.challenges import path_errors
 from lean_pool.indexes import project_modules
-from lean_pool.quality import _check_forbidden_lean_text, _forbidden_text_errors
+from lean_pool.quality import FILE_HEADERS_DOC, _scan_source
 from lean_pool.validation_cache import pool_units
+
+
+def _forbidden(root: Path, path: Path) -> list[str]:
+    """Messages for one source, without the header error these stubs all have."""
+    errors = _scan_source(root, path).errors
+    return [error.message for error in errors if FILE_HEADERS_DOC not in error.message]
 
 
 def test_pair_coverage_reports_missing_and_nested_files(tmp_path: Path) -> None:
@@ -42,16 +48,9 @@ def test_only_top_level_challenge_allows_sorry(tmp_path: Path) -> None:
     for relative in ["Submission.lean", "Nested/Challenge.lean"]:
         path = project / relative
         path.write_text("theorem demo : True := sorry\n")
-        assert [error.message for error in _forbidden_text_errors(path)] == [
-            "sorry is forbidden"
-        ]
+        assert _forbidden(tmp_path, path) == ["sorry is forbidden"]
     path = project / "Challenge.lean"
     path.write_text("theorem demo : True := sorry\n")
-    for relative in ["Submission.lean", "Nested/Challenge.lean"]:
-        (project / relative).unlink()
-    (tmp_path / "LeanPool.lean").touch()
-    assert not _check_forbidden_lean_text(tmp_path)
+    assert not _forbidden(tmp_path, path)
     path.write_text("theorem demo : True := by admit\n")
-    assert [error.message for error in _check_forbidden_lean_text(tmp_path)] == [
-        "admit is forbidden"
-    ]
+    assert _forbidden(tmp_path, path) == ["admit is forbidden"]

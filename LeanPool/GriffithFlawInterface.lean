@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Joe Bolle and Kai. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joe Bolle, Kai
+Authors: Joseph Bolle
 -/
 
 module
@@ -17,7 +17,7 @@ public import LeanPool.GriffithFlawInterface.Regimes
 # Griffith flaw interface: energy slope, admissible histories and interval readouts
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/7799e7d0ac7b5f2953d76ff168738583de280e30/LeanPool/GriffithFlawInterface
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.GriffithFlawInterface.flaw_profile_exact`,
   `LeanPool.GriffithFlawInterface.derived_energy_law`,

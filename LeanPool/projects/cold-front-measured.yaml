@@ -34,7 +34,6 @@ entry_module: LeanPool.ColdFrontMeasured
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: 'Density-Gradient and Bounce Gate Tests, Planet Y and AGC 322753 Stress Tests: Support Record 2026-12-26'

@@ -25,7 +25,6 @@ entry_module: LeanPool.CherenkovThresholdInterface
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: CherenkovThresholdInterface original signed-diagnostic Lean formalization by Joseph Bolle and Kai

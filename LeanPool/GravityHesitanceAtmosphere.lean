@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Joe Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joe Bolle, Kai
+Authors: Joseph Bolle
 -/
 
 module
@@ -17,7 +17,7 @@ public import LeanPool.GravityHesitanceAtmosphere.Regimes
 # Atmospheric retention with transient gravity and optical recovery
 
 Source: url:https://github.com/malahydeal/lean-pool/tree/73b421042c0b18da9802630b919d05252685e86e/LeanPool/GravityHesitanceAtmosphere
-Authors: Joseph Bolle, Kai
+Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.GravityHesitanceAtmosphere.coupled_column_strict_order`,
   `LeanPool.GravityHesitanceAtmosphere.coupled_joint_inverse`,

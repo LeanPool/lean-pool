@@ -26,7 +26,6 @@ entry_module: LeanPool.CriticalAngleInterface
 
 authors:
   - Joseph Bolle
-  - Kai
 
 source:
   title: CriticalAngleInterface original Lean baseline by Joseph Bolle with Kai

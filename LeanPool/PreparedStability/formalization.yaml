@@ -117,9 +117,11 @@ automation:
         Joe Bolle directed the research and selected the model.
     - method: "agent"
       tool_setup: >-
-        Kai (AI) assisted with the Lean formalization, audit, and LeanPool port.
+        Kai (AI) wrote most of the Lean proofs and handled the audit and LeanPool port.
   notes: >-
-    Mixed provenance. Joe Bolle is responsible for the submission.
+    AI provenance for the Lean proofs, matching the project card. Joe Bolle
+    directed the research, selected the model, and is responsible for the
+    submission.
 
 fidelity:
   divergences: >-

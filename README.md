@@ -22,7 +22,7 @@ Explore compile costs in the [LeanPool source profile](https://vilin97.github.io
 from projects and files down to declarations and source lines.
 
 <!-- BEGIN STATS -->
-**697** formalization projects · **55,942,845** lines of Lean
+**722** formalization projects · **56,946,764** lines of Lean
 <!-- END STATS -->
 
 <sub>(stats above are refreshed daily by the [Daily documentation workflow](.github/workflows/docs-publish.yml) — edit [`python/lean_pool/stats.py`](python/lean_pool/stats.py), not the numbers)</sub>
@@ -61,7 +61,8 @@ Run `lake update`, then import the project you need, for example `import LeanPoo
 ### Contributing
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for pull requests and project proposals.
-Browse the migrated candidate lists in [Candidate Projects (#1209)](https://github.com/LeanPool/lean-pool/issues/1209).
+To add a project, please open a pull request yourself. If you are unable to, propose it in
+[Candidate Projects (#1209)](https://github.com/LeanPool/lean-pool/issues/1209), which also lists every proposed project and its status.
 
 Every PR, including drafts, gets an advisory compile-cost comment, refreshed
 after pushes. PRs without added or modified Lean files get a no-files report.
