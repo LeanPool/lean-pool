@@ -76,7 +76,7 @@ lemma exists_primitive_period_comparison (hS : IsPeriodRingPair p S K) : ∃ γ 
       h₀ isPerfectTorsionFree_tilt P
   have completeComparison : (ofModuleHom _ o).IsBijective (𝟙 N) := by
     refine hN.isBijective_of_isReductionMod ⟨.of_ne_zero NeZero.out,
-      maximalIdeal_eq_span_p.rec {}⟩ hS.isCompleteTorsionFree (locConstAlg.obj ·.1 |> v |>.2.1)
+      maximalIdeal_eq_span_p.rec {}⟩ hS.isCompleteTorsionFree (locConstAlg.obj ·.obj |> v |>.2.1)
       irreducible_p (Θ := Θ) o ?_ (isCompleteTorsionFree_completion <|
       isSMulRegular_tensor_witt hS.regular <| h₀ ·) ?_
     · intro n _

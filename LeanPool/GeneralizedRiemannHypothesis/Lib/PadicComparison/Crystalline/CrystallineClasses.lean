@@ -111,7 +111,7 @@ lemma hasCrysComparison_chart [h : CrysPeriodAlgebra] {R} [CommRing R] [Algebra 
     Multiplicative _) _).toEquiv
   exact .isBijectiveOn_of_rootSystems rootSystemsAreLines_crysTest
     rootSystemsAreLines_padicTest (hasCrysComparison_of_etale G
-    (.of _ (_ ⊗[MvPolynomial (Fin d) R] B))) (fun i ↦ {app _ := ↾(⟨·.1.1 (t i)⟩)})
+    (.of _ (_ ⊗[MvPolynomial (Fin d) R] B))) (fun i ↦ {app _ := ↾(⟨·.down.hom' (t i)⟩)})
     ⟨CommAlg.homOfRingHom includeRight.toRingHom (by
         simpa using! C · |> w |>.symm)⟩ (e _ includeLeft)
     (fun i _ _ ↦ (hu i).map _) (up_inj.2 <| by simpa [g] using! w <| X ·) fun A ⟨y⟩ ↦ (e
@@ -141,8 +141,9 @@ lemma FP.pdReduction_reprBy [CommRing S] G :
   FP (freeAb.obj (pdReduction (.id (S ⧸ _)) ⋙ reprBy G)) := let L : CrysTest S ⥤ _ :=
     (.mk (fun B ↦ {x : ULift (G ⟶ _) × (G → B) // ∀ g, (x.2 g : _ ⧸ pdIdeal B) = x.1.down g})
         fun f ↦
-    ↾fun x ↦ ⟨(⟨_ ≫ (pdReduction (.id _)).map f⟩, _), (congr((pdReduction _).2 f $(x.2 ·)))⟩)
-  isClosedClass.of_bijective (Subfunctor.range (.mk fun _ ↦ ↾(·.1.1) : L ⟶ _)).ι (fun B ↦
+    ↾fun x ↦ ⟨(⟨_ ≫ (pdReduction (.id _)).map f⟩, _),
+        (congr((pdReduction _).map f $(x.property ·)))⟩)
+  isClosedClass.of_bijective (Subfunctor.range (.mk fun _ ↦ ↾(·.val.1) : L ⟶ _)).ι (fun B ↦
     (Equiv.subtypeUnivEquiv
     fun y ↦ ⟨⟨(y, _), (Quot.out_eq <| y.down ·)⟩, rfl⟩).bijective) fun _ _ _ ↦ fun _ ↦ by
     refine Ten.devissage.bijective_range_of_cech _ fun m ↦ have hy :=
@@ -154,7 +155,7 @@ lemma FP.pdReduction_reprBy [CommRing S] G :
         (.X ⟨i, ·⟩ |> hy |>.symm.trans (congrArg _ (by simp)))⟩, by tauto⟩) (fun B ↦
         .of_existsUnique _ fun e ↦ (Equiv.ulift.existsUnique_congr fun g ↦ ?_).2 (existsUnique_lift
         _ _ (aeval fun (i, g) ↦ (e.val i).val.2 g) fun f h ↦ ?_)) (Ten.freeAb_reprBy _)
-    · have h : Function.Injective (·.1.2 : L B → _) := by
+    · have h : Function.Injective (·.val.2 : L B → _) := by
         rintro ⟨⟨⟨a⟩, x⟩, ha⟩ ⟨⟨⟨b⟩, _⟩, hb⟩ (rfl : x = _)
         obtain rfl : a = b := by
           ext g
@@ -219,8 +220,9 @@ variable {A : Type} [CommRing S] [CommRing A] [Algebra S A] [Module.Flat S A]
 /-- Flat extension of scalars on crystalline test algebras followed by p-adic completion. -/
 private noncomputable def completedBaseChange :
     CrysTest (p := p) S ⥤ CrysTest (p := p) A :=
-  ObjectProperty.lift (IsCompleteTorsionFree ·.1) (ι _ ⋙ algBaseChange A ⋙ algCompletion A p)
-    (isCompleteTorsionFree_completion fun _ _ e ↦ ·.2.isSMulRegular_natCast.lTensor _ (mod_cast e))
+  ObjectProperty.lift (IsCompleteTorsionFree ·.carrier) (ι _ ⋙ algBaseChange A ⋙ algCompletion A p)
+    (isCompleteTorsionFree_completion fun _ _ e ↦ ·.property.isSMulRegular_natCast.lTensor _
+        (mod_cast e))
 
 /-- The canonical map from ordinary to completed base change. -/
 private noncomputable def completedBaseChangeMap :
@@ -234,8 +236,9 @@ private noncomputable def completedBaseChangeAdjunction :
   let L := completedBaseChange (p := p) (S := S) (A := A)
   let o := completedBaseChangeMap (p := p) (S := S) (A := A)
   let E X Y : (L X ⟶ Y) ≃ (X ⟶ CrysTest.restrictScalars _ Y) := .trans (.mk _ .mk)
-    (.trans (.ofBijective _ (isBijOnCompletion_completion.comp_bijective (o.1 X) Y.2.2))
-    ((algBaseChangeAdj.homEquiv ..).trans (.mk (⟨·⟩) (·.1))))
+    (.trans (.ofBijective _ (isBijOnCompletion_completion.comp_bijective
+        (o.app X) Y.property.complete))
+    ((algBaseChangeAdj.homEquiv ..).trans (.mk (⟨·⟩) (·.hom))))
   exact .mkOfHomEquiv ⟨E, fun f ↦ (E ..).surjective.forall.2 fun g ↦ by
     rw [Equiv.symm_apply_eq, Equiv.symm_apply_apply]
     ext
@@ -273,7 +276,7 @@ lemma span_range_crysComparison_pull_eq_top (_ : IsIso i) [IsDomain S] [IsDiscre
   span Bcris (.range (crysComparison.pull (freeAbMap (toCrysPoints V i)) n)) = ⊤ := by
   obtain ⟨_, ⟨l⟩⟩ :=
     isTorsionFree_of_dvd_pow h.isSMulRegular_natCast (associated_pow_irreducible · hp |>.imp fun _ ↦
-    (·.dvd)), @Amax.nonempty_adicBasis _ _ S _ _ _ rfl hp.prime.isMaximal_span_singleton hS.2
+    (·.dvd)), @Amax.nonempty_adicBasis _ _ S _ _ _ rfl hp.prime.isMaximal_span_singleton hS.complete
   algebraize [r, (algebraMap _ Bcris).comp (algebraMap S Amax)]
   let N := freeAb (pdReduction r ⋙ V.toFunctor)
   let L := completedBaseChange (p := p) (S := S) (A := Amax)
@@ -291,7 +294,7 @@ lemma span_range_crysComparison_pull_eq_top (_ : IsIso i) [IsDomain S] [IsDiscre
     ((FP.isClosedClass.comap (restrictAlong (@pdReduction p _ S ..))).of_bijective _
     (pointMap_algBaseChange_unit_bijective b.R) (.pdReduction_reprBy _) :)
   have b : CoeffCompBij (Ψ := (L ⋙ ι _) ⋙ asModules (𝟭 _))
-    (by exact crysThickening.whiskerLeft (whiskerRight a.2 (asModules (ι
+    (by exact crysThickening.whiskerLeft (whiskerRight a.counit (asModules (ι
     _)))) (freeAbMap (toCrysPoints V i)) _ := (isBijective_of_adj (F := crysPeriodCoeff) a).trans
     (((Comparison.restrict ..).isBijective_congr (show 𝟙 _ ≫ toCrysPoints V i = whiskerRight
     testToThickening _ ≫ crysThickening.whiskerLeft (whiskerRight i _) by simp [toCrysPoints]; rfl)
@@ -305,11 +308,11 @@ lemma span_range_crysComparison_pull_eq_top (_ : IsIso i) [IsDomain S] [IsDiscre
       j (x : (u n).ker) :
       TensorProduct.lift
         (LinearMap.lsmul S (H N (moduleCoeff (asModules (ι _))) n) ∘ₗ l.coord j)
-        ((t n).symm x.1) = 0 := by
+        ((t n).symm x.val) = 0 := by
     let coordinate := TensorProduct.lift
       (LinearMap.lsmul S (H N (moduleCoeff (asModules (ι _))) n) ∘ₗ l.coord j)
     have complete : IsDerivedComplete (p : S) (H N (moduleCoeff (asModules (ι _))) n) :=
-      IsDerivedComplete.cohomology (fun D ↦ D.2.isDerivedComplete) N n
+      IsDerivedComplete.cohomology (fun D ↦ D.property.isDerivedComplete) N n
     -- A divisible kernel maps to zero in derived-complete cohomology.
     obtain ⟨_, equality⟩ := complete.exists_eq_of_approx hS.isDerivedComplete 0
       (fun z : (u n).ker ↦ coordinate ((t n).symm z.val))
@@ -320,12 +323,13 @@ lemma span_range_crysComparison_pull_eq_top (_ : IsIso i) [IsDomain S] [IsDiscre
       Module.rank S (H N (moduleCoeff (asModules (ι _))) n) < Cardinal.aleph0 :=
     (exists_set_linearIndependent ..).elim fun s ⟨e, c⟩ ↦
       have := (F n).equiv (θ n).symm
-      have independent : LinearIndependent Amax (fun d : s ↦ u n (t n (1 ⊗ₜ[S] d.1))) :=
+      have independent : LinearIndependent Amax (fun d : s ↦ u n (t n (1 ⊗ₜ[S] d.val))) :=
         linearIndependent_of_tensor_coordinates c (t n) (u n) l.coord l.eq_zero_of_coord
           (vanishes n divisible)
       e.ge.trans_lt (linearIndependent_one_tmul (S := Bcris) independent).lt_aleph0_of_finite
-  have bijective := hN.isBijective_of_isReductionMod hS h.isCompleteTorsionFree (·.2) hp
-    (whiskerRight o (asModules (𝟭 _))) finiteRank (L · |>.2) (fun _ _ _ _ ↦ .comp_algebraMap) n
+  have bijective := hN.isBijective_of_isReductionMod hS h.isCompleteTorsionFree (·.property) hp
+    (whiskerRight o (asModules (𝟭 _))) finiteRank (L · |>.property) (fun _ _ _ _ ↦ .comp_algebraMap)
+        n
   refine (orderIsoMapComap
     ((t n ≪≫ₗ ofBijective (u n) bijective).baseChange .. ≪≫ₗ θ n)).symm.injective
     ((ker_mkQ _).symm.trans (LinearMap.ker_eq_top.2 ?_))

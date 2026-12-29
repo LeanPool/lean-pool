@@ -46,12 +46,12 @@ instance : Module c.baseAlg (hodgeCoeff.obj c) := module' (M := ExteriorAlgebra 
 
 /-- The map (v, l_1, …, l_d) ↦ det(l_1, …, l_d)·ω(v) from the free abelian group on points v
 with d witnesses l_i ∈ A^d to ⋀_A M. -/
-@[simp] def detCochain := desc (Y := witnessed R d) (fun c t ↦ det (t.val.2 · |>.1) • ω.app c
+@[simp] def detCochain := desc (Y := witnessed R d) (fun c t ↦ det (t.val.2 · |>.down) • ω.app c
   (.of t.val.1)) fun _ _ _ _ ↦ congrArg ULift.up (.symm ((exteriorMap_smul ..).trans
   (congrArg₂ _ (map_det ..) congr($(ω.naturality_apply ..).down).symm)))
 
 private lemma detCochain_apply_generator (c : HodgeTest k) (t : (witnessed R d).obj c) :
-    (detCochain ω).app c (.of t) = det (t.val.2 · |>.1) • ω.app c (.of t.val.1) :=
+    (detCochain ω).app c (.of t) = det (t.val.2 · |>.down) • ω.app c (.of t.val.1) :=
   freeAb.desc_of ..
 
 lemma sum_minor_eq_mul_det (t : Matrix _ _ c.baseAlg) f i (h : ∀ j, t j ⬝ᵥ f = 1) :

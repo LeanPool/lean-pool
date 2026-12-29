@@ -557,13 +557,19 @@ lemma JumpLattice.coeff_mem_constantsModE {l A : ℕ} {i : Letter} {o : ℤ → 
     have K := by simpa [
     add_smul, mul_smul, ← smul_sum, add_sub_add_comm, ← smul_sub, Int.cast_smul_eq_zsmul] using
     (funext (eq_add_of_sub_eq <| e <| s ·) ▸ f.X_mul_divX_add ▸ H :)
-    refine ⟨?a, mem_withExponents_of_le (mem_withExponents_of_deep (lo := shiftedStd l (1 ⊓ o ·))
+    refine ⟨?a, mem_withExponents_of_le (H := ?bound)
+      (mem_withExponents_of_deep (lo := shiftedStd l (1 ⊓ o ·))
     ((add_mem_cancel_left (by simpa using! (frobEUnit_zpow_mem_withExponents 0 1
     (sub_mem (sum_smul_mem _ _ fun a _ ↦ (hv a).1.2) (smul_mem _ _ hc.1.2))))).1
     (mem_withExponents_of_le K fun a u _ ↦ by
       clear * -
       dsimp only [shiftedStd]
       split_ifs <;> lia)) ?a.2)⟩
+    case bound =>
+      intro a u _
+      clear * - hl
+      dsimp only [shiftedStd, stdExponent, improvedExponent]
+      split_ifs <;> grind
     exact sub_mem (sum_mem fun a _ ↦
     ⟨smul_mem (locLetterPart ..) _ (hv a).1, fun ⟨_, γ, rfl⟩ ↦ by simpa [fixes,
     S_smul, frobGroup_smul_smul, smul_sub] using (smul_mem _ _ ((hv a).2 ⟨_, γ, rfl⟩))⟩) (by bound)
@@ -572,7 +578,11 @@ lemma JumpLattice.coeff_mem_constantsModE {l A : ℕ} {i : Letter} {o : ℤ → 
       Int.cast_smul_eq_zsmul] using (funext (eq_add_of_sub_eq <| e <| s ·) ▸ f.X_mul_divX_add ▸ H :)
     simpa using ih _ .refl _ f.divX ((sub_one_lt _).le.trans <| ho ·) (Eq.subst (by
     simp [inv_smul_eq_iff]; rfl) (frobEUnit_zpow_mem_withExponents 0 (-1)
-    (sub_mem K (mem_withExponents_of_le (ih 0 bot_le _ _ ho H).2))))
+    (sub_mem K (mem_withExponents_of_le (ih 0 bot_le _ _ ho H).2 fun a u _ ↦ by
+      have bounded := ho u
+      clear * - bounded
+      dsimp only [shiftedStd]
+      split_ifs <;> lia))))
 
 /-- For l > 0, let x in φ^l M have form values in the field 𝒦₀ that are Γ'-invariant modulo t^A.
 Then its projection to i lies in φ^{l*}N, with depth A at E and the standard exponents of
@@ -606,14 +616,15 @@ lemma PairingSide.pointsOver_nonempty_of_long_gap {l : ℕ} (hl : 0 < l) (hk :
     mem_letterPart_iff_letterProj.1 H.1.2] at E
   choose w t et using
     (by simpa [Algebra.smul_def] using k.exists_dvd_sub_sum_z_pow 0 (by simp [hk.2] : _ = 1) ·)
+  have K : aeval k.E f • y ∈ withExponents i (shiftedStd l fun u ↦ min A (g - u)) :=
+    mem_withExponents_of_le H fun a u member ↦ by
+      have small := fun inside ↦ hg a inside u member
+      clear * - small hl
+      dsimp only [shiftedStd, stdExponent]
+      split_ifs <;> grind
   obtain ⟨⟨⟨b, d⟩, d₁⟩, a, d₂⟩ := coeff_mem_constantsModE hl et
     (letterProj_mem_constantsModE hl i <| v · |>.property) (ZeroMemClass.zero_mem _) N r 0
-    (min_le_left _ <| g - ·) (by simpa [E] using nsmul_mem (mem_withExponents_of_le H
-      fun a u member ↦ by
-        have small := fun inside ↦ hg a inside u member
-        clear * - small hl
-        dsimp only [shiftedStd, stdExponent]
-        split_ifs <;> lia) _),
+    (min_le_left _ <| g - ·) (by simpa [E] using nsmul_mem K _),
     coeff_mem_constantsModE hl et (letterProj_mem_constantsModE hl i <| v · |>.property.imp (.imp
     S.projTriv.wittMap_mem_frobKisinAinf fun H _ ↦ H _ ∘ S.projTriv.comp_wittMap_mem_forms) fun H
     _ ↦ H _ ∘ S.projTriv.comp_wittMap_mem_forms) ⟨constantAt_mem_locLetterPart c,

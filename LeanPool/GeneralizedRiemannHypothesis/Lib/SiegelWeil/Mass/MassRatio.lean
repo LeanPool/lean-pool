@@ -27,7 +27,8 @@ namespace GRH
 
 open NumberField Real MeasureTheory Set stdLattice Matrix
 
-private lemma norm_sub_one_le_of_split {v : NNReal} (hv : 0 < v) {x : ℂ} {m : ℕ} {r : ℝ} (hr : 0 ≤ r)
+private lemma norm_sub_one_le_of_split {v : NNReal} (hv : 0 < v) {x : ℂ} {m : ℕ} {r : ℝ} (hr : 0 ≤
+    r)
     (b : ‖((v : ℝ) : ℂ) ^ m‖ₑ + ‖(x - 1) * ((v : ℝ) : ℂ) ^ m‖ₑ ≤
       ENNReal.ofReal (1 + r) * (v : ENNReal) ^ m) : ‖x - 1‖ ≤ r := by
   have positive : (0 : ℝ) < (v : ℝ) ^ m := by positivity

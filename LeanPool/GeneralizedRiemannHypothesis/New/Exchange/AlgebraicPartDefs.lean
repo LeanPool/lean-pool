@@ -237,10 +237,10 @@ lemma LValueData.kernelForm_of_jetDeg_eq_zero g h (k : X.jetDeg = 0) i : X.kerne
     ← pairWeil_integrated_fin]
   congr
   · simp [AuxPair.a]
-  · trace_state
-    apply C_injective
-    simpa [nablaBasis_eq_one, schurDetExp, k, smul_eq_C_mul] using
-      sum_schur_smul_nablaBasis X.isLiftWeight.1 ..
+  · apply C_injective
+    simpa [nablaBasis_eq_one, schurDetExp, k, smul_eq_C_mul, aeval_X_left_apply] using
+      sum_schur_smul_nablaBasis (R := MvPolynomial (_ × _ × _) ℂ) X.isLiftWeight.1
+        (fun τ ↦ of fun b c ↦ MvPolynomial.X (τ, b, c)) i
 
 lemma LValueData.theta_eq_inner_kernelForm y g' : X.auxPair.θ y (x, g') =
   inner ℂ (X.kernelForm g') y := by simp [inner, LevelPlaces.LevelForm.innerAt_eq_stdClassSum,
