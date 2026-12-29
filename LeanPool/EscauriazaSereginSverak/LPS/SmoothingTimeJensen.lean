@@ -493,7 +493,7 @@ theorem lps_slice_pairing_ae_tendsto_slope {t₀ T : ℝ} (hT : t₀ < T)
   have hR : TopologicalSpace.IsSeparable (Set.range ιL) :=
     TopologicalSpace.IsSeparable.of_separableSpace _
   obtain ⟨C, hCR, hCcount, hCdense⟩ := hR.exists_countable_dense_subset
-  choose ψc hψc using fun c : C => hCR c.2
+  choose ψc hψc using fun c : C => hCR c.property
   have : Countable C := hCcount.to_subtype
   -- time integrability of the paired derivative and of its spatial norm
   have hgpI : ∀ ψ : Vec3 → ℝ, MemLp ψ 2 volume → ∀ i : Fin 3,

@@ -91,7 +91,7 @@ theorem lps_ae_forall_test_of_forall_ae {ν : Measure ℝ} {κ : Type*} [Fintype
   have hR : TopologicalSpace.IsSeparable (Set.range ιL) :=
     TopologicalSpace.IsSeparable.of_separableSpace _
   obtain ⟨C, hCR, hCcount, hCdense⟩ := hR.exists_countable_dense_subset
-  choose ψc hψc using fun c : C => hCR c.2
+  choose ψc hψc using fun c : C => hCR c.property
   have hae_count : ∀ᵐ t ∂ν, ∀ c : C, ∫ x, ∑ k, A t k x * ι (ψc c) k x = 0 := by
     have : Countable C := hCcount.to_subtype
     rw [ae_all_iff]

@@ -362,7 +362,7 @@ theorem blowup_limit_rescaled_trace_pairing_source_formula
           (∫ y in vec3Ball (0 : Vec3) (3 / 4 : ℝ),
             ∑ i : Fin 3, v τs y i * ψ y i)) := by ring
     _ = r⁻¹ ^ 2 *
-        (∫ τ in τs.1..τt.1, ∫ y in vec3Ball (0 : Vec3) 1,
+        (∫ τ in τs.val..τt.val, ∫ y in vec3Ball (0 : Vec3) 1,
           (∑ i : Fin 3, ∑ j : Fin 3,
             u (y,τ) i * u (y,τ) j * spatialDeriv (fun z => ψ z i) j y)
           - (∑ i : Fin 3, ∑ j : Fin 3,

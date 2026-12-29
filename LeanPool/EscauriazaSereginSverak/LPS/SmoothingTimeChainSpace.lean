@@ -166,8 +166,8 @@ theorem lps_sobolevSpace_ext {M : ℕ} {v w : lpsSobolevSpace M}
     (h : ∀ α : List (Fin 3), α.length ≤ M → lpsSlotCLM M α v = lpsSlotCLM M α w) : v = w := by
   apply Subtype.ext
   funext α
-  have := h α.1 (mem_sobolevWords.1 α.2)
-  rwa [lpsSlotCLM_of_mem α.2, lpsSlotCLM_of_mem α.2] at this
+  have := h α.val (mem_sobolevWords.1 α.property)
+  rwa [lpsSlotCLM_of_mem α.property, lpsSlotCLM_of_mem α.property] at this
 
 /-- An element of `H^M(ℝ³)` is determined by its order-zero slot, since weak derivatives are
 unique (`prop:lps-smoothing`). -/
