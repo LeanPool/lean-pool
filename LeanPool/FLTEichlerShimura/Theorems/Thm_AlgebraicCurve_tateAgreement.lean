@@ -181,7 +181,7 @@ scoped instance instIsAdicCompleteCompletionIdealAdicCompletionIntegers :
       have h0 : Valued.v (L₀ - (f 0).val) ≤ (1 : ℤᵐ⁰) := by
         have h := hbound 0
         simpa using h
-      have h1 : Valued.v ((f 0).val) ≤ (1 : ℤᵐ⁰) := (f 0).2
+      have h1 : Valued.v ((f 0).val) ≤ (1 : ℤᵐ⁰) := (f 0).property
       have hmax : Valued.v ((L₀ - (f 0).val) + (f 0).val) ≤ (1 : ℤᵐ⁰) :=
         Valuation.map_add_le _ h0 h1
       have hL : (L₀ - (f 0).val) + (f 0).val = L₀ := by ring
@@ -408,7 +408,7 @@ theorem mem_poleWindowKSubmod_iff (πh : u.adicCompletionIntegers) (M : ℕ)
 
 theorem adicIntegersKSubmod_le_poleWindowKSubmod (πh : u.adicCompletionIntegers) (M : ℕ) :
     adicIntegersKSubmod u ≤ poleWindowKSubmod u πh M :=
-  fun _ hx => mul_mem (pow_mem πh.2 M) hx
+  fun _ hx => mul_mem (pow_mem πh.property M) hx
 
 theorem kwF4gRRTate_clearPole (πh : u.adicCompletionIntegers) (hπh : Irreducible πh)
     (fh : u.adicCompletion) :
@@ -433,7 +433,7 @@ theorem kwF4gRRTate_clearPole (πh : u.adicCompletionIntegers) (hπh : Irreducib
     simp only [map_mul, map_pow] at this
     exact this
   rw [← hπheqK, mul_assoc, hbfh]
-  exact mul_mem (Subtype.coe_prop _) a.2
+  exact mul_mem (Subtype.coe_prop _) a.property
 
 variable (K L) in
 def KwF4gRRTatePoleWindowFinite : Prop :=
@@ -505,7 +505,7 @@ scoped instance kwF4R1V410a_subsingletonHeightOneSpectrumDVR
     Subsingleton (HeightOneSpectrum O) :=
   ⟨fun a b => IsDedekindDomain.HeightOneSpectrum.ext
     (((IsDiscreteValuationRing.iff_pid_with_one_nonzero_prime O).mp
-      inferInstance).2.unique ⟨a.3, a.2⟩ ⟨b.3, b.2⟩)⟩
+      inferInstance).2.unique ⟨a.ne_bot, a.isPrime⟩ ⟨b.ne_bot, b.isPrime⟩)⟩
 
 section Bridge
 
@@ -552,14 +552,14 @@ theorem kwF4R1V410a_exists_sub_mem_completionIdeal_pow (n : ℕ) (y : O_W) :
             Valuation.map_add _ _ _
         _ ≤ (1 : ℤᵐ⁰) := max_le
             (hz.trans (by rw [← WithZero.exp_zero]; exact WithZero.exp_le_exp.mpr (by omega)))
-            y.2
+            y.property
     rwa [valuedAdicCompletion_eq_valuation'] at hzhat
   have hz_mem : z ∈ (O_w : ValuationSubring F) := by
     obtain ⟨r, hr⟩ := mem_integers_of_valuation_le_one F z
       (fun v' => by
         obtain rfl : v' = w.heightOneSpectrum := Subsingleton.elim _ _
         exact hz_val_le)
-    exact hr ▸ r.2
+    exact hr ▸ r.property
   refine ⟨⟨z, hz_mem⟩, ?_⟩
   rw [adicCompletion.mem_completionIdeal_pow, ← WithZero.exp_eq_coe_ofAdd]
   have hsub : (y - algebraMap (O_w) (O_W) ⟨z, hz_mem⟩ : O_W).val
@@ -708,7 +708,7 @@ theorem coe_smul_K (c : K) (x : u.adicCompletionIntegers) :
 
 def poleWindowShift (πh : u.adicCompletionIntegers) (M : ℕ) :
     poleWindowKSubmod u πh M →ₗ[K] u.adicCompletionIntegers where
-  toFun x := ⟨(πh : u.adicCompletion) ^ M * (x : u.adicCompletion), x.2⟩
+  toFun x := ⟨(πh : u.adicCompletion) ^ M * (x : u.adicCompletion), x.property⟩
   map_add' x y := by apply Subtype.ext; push_cast; ring
   map_smul' c x := by
     apply Subtype.ext
@@ -739,7 +739,7 @@ theorem poleWindowShift_surjective (πh : u.adicCompletionIntegers) (hπh : Irre
     refine pow_ne_zero M ?_
     intro hz; exact hπh.ne_zero (Subtype.ext hz)
   refine ⟨⟨(y : u.adicCompletion) / (πh : u.adicCompletion) ^ M, ?_⟩, ?_⟩
-  · rw [mem_poleWindowKSubmod_iff, mul_div_cancel₀ _ hπhM0]; exact y.2
+  · rw [mem_poleWindowKSubmod_iff, mul_div_cancel₀ _ hπhM0]; exact y.property
   · apply Subtype.ext
     change (πh : u.adicCompletion) ^ M * ((y : u.adicCompletion) / (πh : u.adicCompletion) ^ M)
         = (y : u.adicCompletion)
@@ -770,7 +770,7 @@ theorem poleWindowShift_image_integers (πh : u.adicCompletionIntegers) (M : ℕ
     apply Subtype.ext; push_cast; rfl
   · rintro ⟨x, rfl⟩
     refine ⟨⟨(x : u.adicCompletion),
-      adicIntegersKSubmod_le_poleWindowKSubmod u πh M x.2⟩, x.2, ?_⟩
+      adicIntegersKSubmod_le_poleWindowKSubmod u πh M x.property⟩, x.property, ?_⟩
     apply Subtype.ext; push_cast; rfl
 
 variable (K L) in
@@ -824,7 +824,7 @@ theorem tateCommRestrict_single_term
       = tateProj u (gh * (fh * (a : u.adicCompletion)
           - tateProj u (fh * (a : u.adicCompletion)))) := by
   have haInt : (a : u.adicCompletion) ∈ u.adicCompletionIntegers :=
-    (range_tateProj u ▸ a.2 : (a : u.adicCompletion) ∈ adicIntegersKSubmod u)
+    (range_tateProj u ▸ a.property : (a : u.adicCompletion) ∈ adicIntegersKSubmod u)
   have hcomm : lmulK u fh ∘ₗ lmulK u gh = lmulK u gh ∘ₗ lmulK u fh := by
     refine LinearMap.ext fun x => ?_; change fh * (gh * x) = gh * (fh * x); ring
   rw [tateCommRestrict_apply, tateComm_eq_of_commute hcomm]
@@ -954,7 +954,7 @@ theorem tateCommRestrict_diff
       = (tateProj u - pA') (gh * fh * (a : u.adicCompletion))
         - gh * (tateProj u - pA') (fh * (a : u.adicCompletion)) := by
   have haO : (a : u.adicCompletion) ∈ u.adicCompletionIntegers :=
-    (range_tateProj u ▸ a.2 : (a : u.adicCompletion) ∈ adicIntegersKSubmod u)
+    (range_tateProj u ▸ a.property : (a : u.adicCompletion) ∈ adicIntegersKSubmod u)
   have hmemO_of_rangeP : ∀ {x : u.adicCompletion},
       x ∈ LinearMap.range (tateProj u) → x ∈ u.adicCompletionIntegers := fun {x} hx =>
     (range_tateProj u ▸ hx : x ∈ adicIntegersKSubmod u)
@@ -1487,7 +1487,7 @@ theorem finiteDimensional_principalPart_pA'_range
   · simp only [LinearMap.comp_apply, LinearMap.sub_apply, LinearMap.id_apply,
       Submodule.subtype_apply]
     refine sub_mem ?_ ?_
-    · exact lmul_adicIntegers_subset_poleWindow u fh πh M hfhM ⟨a, a.2, rfl⟩
+    · exact lmul_adicIntegers_subset_poleWindow u fh πh M hfhM ⟨a, a.property, rfl⟩
     · refine adicIntegersKSubmod_le_poleWindowKSubmod u πh M ?_
       have heq : LinearMap.range pA' = adicIntegersKSubmod u := by
         rw [← h.range_eq, range_tateProj u]
@@ -1520,7 +1520,7 @@ theorem kwF4gRRTate_commFiniteGen :
   obtain ⟨a, rfl⟩ := hyR
   have heq : LinearMap.range pA' = adicIntegersKSubmod u := by
     rw [← h.range_eq, range_tateProj u]
-  have haO : (a : u.adicCompletion) ∈ adicIntegersKSubmod u := heq.le a.2
+  have haO : (a : u.adicCompletion) ∈ adicIntegersKSubmod u := heq.le a.property
   set aO : adicIntegersKSubmod u := ⟨(a : u.adicCompletion), haO⟩
   have hcomm : lmulK u fh ∘ₗ lmulK u gh = lmulK u gh ∘ₗ lmulK u fh := by
     refine LinearMap.ext fun y' => ?_; change fh * (gh * y') = gh * (fh * y'); ring
@@ -1651,7 +1651,7 @@ theorem finiteDimensional_range_alphaMap (c : u.adicCompletion) :
     · rintro x ⟨y, hy, rfl⟩
       obtain ⟨a, rfl⟩ := hy
       refine ⟨c * (a : u.adicCompletion), ⟨(a : u.adicCompletion), ?_, rfl⟩, ?_⟩
-      · exact (range_tateProj u) ▸ a.2
+      · exact (range_tateProj u) ▸ a.property
       · rfl
     · rintro x ⟨y, ⟨av, hav, rfl⟩, rfl⟩
       refine ⟨alphaMap u c ⟨av, (range_tateProj u).symm ▸ hav⟩, ⟨_, rfl⟩, ?_⟩
@@ -2021,7 +2021,7 @@ theorem cohenSectionHat_apply (u : Place K L) (S : Lg37CompletionSection u)
 theorem cohenSectionHat_mem_integers (u : Place K L) (S : Lg37CompletionSection u)
     (a : u.ResidueField) :
     cohenSectionHat u S a ∈ u.adicCompletionIntegers :=
-  (kwF4R1V410a_ringEquiv u (S.lift a)).2
+  (kwF4R1V410a_ringEquiv u (S.lift a)).property
 
 theorem cohenSectionHat_mem_adicIntegersKSubmod (u : Place K L)
     (S : Lg37CompletionSection u) (a : u.ResidueField) :
@@ -2046,7 +2046,7 @@ def cohenProjC (B : Submodule K u.adicCompletion)
 theorem cohenProjC_mem_integers (B : Submodule K u.adicCompletion)
     (hcompl : IsCompl (adicIntegersKSubmod u) B) (x : u.adicCompletion) :
     cohenProjC u B hcompl x ∈ u.adicCompletionIntegers :=
-  (Submodule.projectionOnto (adicIntegersKSubmod u) B hcompl x).2
+  (Submodule.projectionOnto (adicIntegersKSubmod u) B hcompl x).property
 
 theorem cohenProjC_of_mem (B : Submodule K u.adicCompletion)
     (hcompl : IsCompl (adicIntegersKSubmod u) B) {x : u.adicCompletion}
@@ -2099,7 +2099,7 @@ theorem cohenTateCommRestrict_single_term (fh : u.adicCompletion)
           * (fh * (a : u.adicCompletion)
               - cohenProjC u B hcompl (fh * (a : u.adicCompletion)))) := by
   have haInt : (a : u.adicCompletion) ∈ u.adicCompletionIntegers :=
-    (range_cohenProjC u B hcompl ▸ a.2 :
+    (range_cohenProjC u B hcompl ▸ a.property :
       (a : u.adicCompletion) ∈ adicIntegersKSubmod u)
   have hπ : algebraMap L u.adicCompletion u.uniformizer ∈ u.adicCompletionIntegers :=
     (kwHgfV352_algebraMap_mem_adicCompletionIntegers_iff u _).mpr u.uniformizer_mem
@@ -2523,7 +2523,7 @@ theorem kwHgf_v278_resStar_approximant_mul (v : Place K F)
     · have hg0 : g ≠ 0 := right_ne_zero_of_mul hlg0
       have hl0 : (ℓ : F) ≠ 0 := left_ne_zero_of_mul hlg0
       have hge := (v.mem_poleSubmodule_iff_ord hg0).mp hg
-      have hlge : (0 : ℤ) ≤ v.ord (ℓ : F) := (v.mem_iff_ord_nonneg hl0).mp ℓ.2
+      have hlge : (0 : ℤ) ≤ v.ord (ℓ : F) := (v.mem_iff_ord_nonneg hl0).mp ℓ.property
       rw [v.ord_mul hl0 hg0]
       omega
   rw [← aCoeff_clearedHat_of_le v S ((ℓ : F) * g) hlgN,
@@ -2765,7 +2765,7 @@ theorem localResidueCompletion_mul_cohenSectionHat
   have hgap : algebraMap L u.adicCompletion ((ℓ : L) * f) - fh * cohenSectionHat u S c
       ∈ u.adicCompletionIntegers := by
     have hℓhat_mem : algebraMap L u.adicCompletion (ℓ : L) ∈ u.adicCompletionIntegers :=
-      (kwHgfV352_algebraMap_mem_adicCompletionIntegers_iff u _).mpr ℓ.2
+      (kwHgfV352_algebraMap_mem_adicCompletionIntegers_iff u _).mpr ℓ.property
     have hfirst : algebraMap L u.adicCompletion (ℓ : L)
         * (algebraMap L u.adicCompletion f - fh) ∈ u.adicCompletionIntegers :=
       mul_mem hℓhat_mem hf
@@ -3205,7 +3205,7 @@ def cohenLaurentCompl_of_section (u : Place K L) [u.FiniteResidue]
   hcompl := ⟨disjoint_adicIntegersKSubmod_cohenB u S,
     codisjoint_adicIntegersKSubmod_cohenB u S⟩
   shift_sub_mem z := by
-    obtain ⟨δ, hδ⟩ := z.2
+    obtain ⟨δ, hδ⟩ := z.property
     rw [← hδ, locResCompl_cohenΦ u S δ]
     exact uniformizerHat_mul_cohenΦ_sub_mem u S δ
 

@@ -36,6 +36,7 @@ import Mathlib.RingTheory.Valuation.Integral
 import Mathlib.Algebra.Order.Star.Int
 import Mathlib.Algebra.Order.Ring.Star
 import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.RingTheory.RegularLocalRing.Defs
 
 /-!
