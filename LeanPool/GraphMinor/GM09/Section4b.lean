@@ -590,10 +590,7 @@ theorem transaction_end_list_partitions_fence {F : Set (Graph α β)} {A B : Set
 theorem IsTransaction.exists_areInOrder_of_not_cross {F : Set (Graph α β)}
     (htrans : S.IsTransaction F)
     (hno_cross : ∀ P₁ ∈ F, ∀ P₂ ∈ F, ¬ S.OmegaPathsCross P₁ P₂) :
-    ∃ Q : List (Graph α β),
-      Q.length = F.ncard ∧
-      Q.Nodup ∧
-      {P | P ∈ Q} = F ∧
+    ∃ Q : List (Graph α β), Q.length = F.ncard ∧ Q.Nodup ∧ {P | P ∈ Q} = F ∧
       S.AreInOrder Q := by
   classical
   by_cases hF_ne : F.Nonempty
@@ -639,8 +636,7 @@ theorem IsTransaction.exists_areInOrder_of_not_cross {F : Set (Graph α β)}
           congr 1
           omega
     -- For each `i < k`, find `Q_i ∈ F` with end `a_list[i] ∈ A` and other end `b_list[φ i] ∈ B`.
-    have hex_Q : ∀ i : ℕ, (hi : i < k) →
-        ∃ P ∈ F, ∃ j : ℕ, ∃ hj : j < k,
+    have hex_Q : ∀ i : ℕ, (hi : i < k) → ∃ P ∈ F, ∃ j : ℕ, ∃ hj : j < k,
           S.IsOmegaPathWithEnds P (L[k - 1 - i]'(by omega)) (L[k + j]'(by omega)) := by
       intro i hi
       have h_in_W : L[k - 1 - i]'(by omega) ∈ W := by
@@ -666,8 +662,7 @@ theorem IsTransaction.exists_areInOrder_of_not_cross {F : Set (Graph α β)}
       if hi : i < k then (hex_Q i hi).choose else P₀
     let φ (i : ℕ) : ℕ :=
       if hi : i < k then (hex_Q i hi).choose_spec.2.choose else 0
-    have hQ_spec : ∀ (i : ℕ) (hi : i < k),
-        Q_fn i ∈ F ∧ φ i < k ∧
+    have hQ_spec : ∀ (i : ℕ) (hi : i < k), Q_fn i ∈ F ∧ φ i < k ∧
           S.IsOmegaPathWithEnds (Q_fn i) (L[k - 1 - i]'(by omega))
             (L[k + φ i]'(by
               have hlt : φ i < k := by

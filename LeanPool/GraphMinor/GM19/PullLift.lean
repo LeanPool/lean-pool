@@ -104,8 +104,8 @@ theorem isOpenMap_intEquiv (hbd : IsClosed (bd S₁)) (hR : IsOpen (R ψ)) :
     IsOpenMap (h.intEquiv) := by
   intro W hW
   have hW' := hbd.isOpen_compl.isOpenEmbedding_subtypeVal.isOpenMap W hW
-  have himg := h.isOpen_image hR (W := Subtype.val '' W) (by rintro _ ⟨x, -,
-      rfl⟩; exact x.property) hW'
+  have himg := h.isOpen_image hR (W := Subtype.val '' W)
+    (by rintro _ ⟨x, -, rfl⟩; exact x.property) hW'
   refine (hR.isOpenEmbedding_subtypeVal.isInducing.isOpen_iff).mpr ⟨_, himg, ?_⟩
   ext ⟨y, hy⟩
   constructor

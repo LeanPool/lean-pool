@@ -2245,8 +2245,7 @@ theorem not_crosses_outer_of_crosses_inner_swap {N : Neighborhood α β} (hrural
     (hT₄ : IsGraphPathWithEnds N.G T₄ a₄ z₄) (ha₄ : a₄ ∈ N.Ω.bar) (hz₄ : z₄ ∈ N.Ω₀.bar)
     (hd12 : Disjoint V(T₁) V(T₂)) (hd14 : Disjoint V(T₁) V(T₄))
     (hd32 : Disjoint V(T₃) V(T₂)) (hd34 : Disjoint V(T₃) V(T₄))
-    (hcr₀ : N.Ω₀.Crosses z₁ z₂ z₃ z₄) :
-    ¬ N.Ω.Crosses a₁ a₃ a₂ a₄ := by
+    (hcr₀ : N.Ω₀.Crosses z₁ z₂ z₃ z₄) : ¬ N.Ω.Crosses a₁ a₃ a₂ a₄ := by
   intro hcr
   obtain ⟨Γ, Δ, Δ₀, hΔ, hΔ₀_sub, hU_sub, hbd, hbd₀, ⟨φ, _, hφ⟩, hinner⟩ := hrural
   rcases hinner with ⟨_, hΩ₀_emp⟩ | ⟨hΔ₀_disc, φ₀, _, hφ₀⟩
@@ -2276,8 +2275,7 @@ theorem not_crosses_outer_of_crosses_inner_swap {N : Neighborhood α β} (hrural
         q₂ ∉ K₁ ∧ q₄ ∉ K₁ := by
       rcases N.Ω₀.crosses_iff_interval.mp hcr₀ with ⟨h132, h241⟩ | ⟨h142, h231⟩
       · have hc4 := N.Ω₀.isClockwise4_iff_interval.mpr ⟨h132, h241⟩
-        have h134 : N.Ω₀.IsClockwise3 z₁ z₃ z₄ :=
-          N.Ω₀.isClockwise3_rotate
+        have h134 : N.Ω₀.IsClockwise3 z₁ z₃ z₄ := N.Ω₀.isClockwise3_rotate
             (N.Ω₀.isClockwise4_iff_interval.mp
               (N.Ω₀.isClockwise4_rotate (N.Ω₀.isClockwise4_rotate (N.Ω₀.isClockwise4_rotate
                 hc4)))).1.2
@@ -2378,31 +2376,24 @@ theorem not_crosses_outer_of_crosses_inner_swap {N : Neighborhood α β} (hrural
     let V₂ := (graphDrawingSubgraphU Γ T₂ ∪ K₀) ∪ graphDrawingSubgraphU Γ T₄
     have hV₁_comp : IsCompact V₁ := (hUT₁_comp.union hK₁_comp).union hUT₃_comp
     have hV₂_comp : IsCompact V₂ := (hUT₂_comp.union hK₀_comp).union hUT₄_comp
-    have hV₁_conn : IsConnected V₁ :=
-      IsConnected.union ⟨q₃, Or.inr hq₃_K₁, hq₃_T₃⟩
+    have hV₁_conn : IsConnected V₁ := IsConnected.union ⟨q₃, Or.inr hq₃_K₁, hq₃_T₃⟩
         (IsConnected.union ⟨q₁, hq₁_T₁, hq₁_K₁⟩ hUT₁_conn hK₁_conn) hUT₃_conn
-    have hV₂_conn : IsConnected V₂ :=
-      IsConnected.union ⟨q₄, Or.inr hq₄_K₀, hq₄_T₄⟩
+    have hV₂_conn : IsConnected V₂ := IsConnected.union ⟨q₄, Or.inr hq₄_K₀, hq₄_T₄⟩
         (IsConnected.union ⟨q₂, hq₂_T₂, hq₂_K₀⟩ hUT₂_conn hK₀_conn) hUT₄_conn
-    have hV₁_Δ : V₁ ⊆ Δ :=
-      union_subset (union_subset hUT₁_Δ (hK₁_Δ₀.trans hΔ₀_sub)) hUT₃_Δ
-    have hV₂_Δ : V₂ ⊆ Δ :=
-      union_subset (union_subset hUT₂_Δ (hK₀_Δ₀.trans hΔ₀_sub)) hUT₄_Δ
+    have hV₁_Δ : V₁ ⊆ Δ := union_subset (union_subset hUT₁_Δ (hK₁_Δ₀.trans hΔ₀_sub)) hUT₃_Δ
+    have hV₂_Δ : V₂ ⊆ Δ := union_subset (union_subset hUT₂_Δ (hK₀_Δ₀.trans hΔ₀_sub)) hUT₄_Δ
     have hp₁_V₁ : p₁ ∈ V₁ :=
       Or.inl (Or.inl (Or.inl (mem_iUnion₂.mpr ⟨a₁, hT₁.left_mem, ha₁G, rfl⟩)))
-    have hp₃_V₁ : p₃ ∈ V₁ :=
-      Or.inr (Or.inl (mem_iUnion₂.mpr ⟨a₃, hT₃.left_mem, ha₃G, rfl⟩))
+    have hp₃_V₁ : p₃ ∈ V₁ := Or.inr (Or.inl (mem_iUnion₂.mpr ⟨a₃, hT₃.left_mem, ha₃G, rfl⟩))
     have hp₂_V₂ : p₂ ∈ V₂ :=
       Or.inl (Or.inl (Or.inl (mem_iUnion₂.mpr ⟨a₂, hT₂.left_mem, ha₂G, rfl⟩)))
-    have hp₄_V₂ : p₄ ∈ V₂ :=
-      Or.inr (Or.inl (mem_iUnion₂.mpr ⟨a₄, hT₄.left_mem, ha₄G, rfl⟩))
+    have hp₄_V₂ : p₄ ∈ V₂ := Or.inr (Or.inl (mem_iUnion₂.mpr ⟨a₄, hT₄.left_mem, ha₄G, rfl⟩))
     have hcross_bd : PairsCrossOn (discBd Δ) p₁ p₃ p₂ p₄ := by
       rw [discBd_eq_subBd hΔ]
       exact pairsCrossOn_of_crosses hφ hcr ⟨ha₁G, rfl⟩ ⟨ha₃G, rfl⟩ ⟨ha₂G, rfl⟩ ⟨ha₄G, rfl⟩
     obtain ⟨x, hx₁, hx₂⟩ := disc_crossing Δ V₁ V₂ p₁ p₃ p₂ p₄ hΔ hV₁_Δ hV₂_Δ
       hV₁_comp hV₂_comp hV₁_conn hV₂_conn hp₁_V₁ hp₃_V₁ hp₂_V₂ hp₄_V₂ hcross_bd
-    have h_not_T_K₀ : ∀ {T : Graph α β}, T ≤ N.G →
-        Disjoint V(T) V(T₂) → Disjoint V(T) V(T₄) →
+    have h_not_T_K₀ : ∀ {T : Graph α β}, T ≤ N.G → Disjoint V(T) V(T₂) → Disjoint V(T) V(T₄) →
         x ∈ graphDrawingSubgraphU Γ T → x ∈ K₀ → False := by
       intro T hTG hd2 hd4 hxT hxK₀
       rcases hK₀_int hxK₀ with (rfl | rfl) | hx_int₀
@@ -2413,8 +2404,7 @@ theorem not_crosses_outer_of_crosses_inner_swap {N : Neighborhood α β} (hrural
           nonempty_inter_vertexSet_of_nonempty_inter_subgraphU' Γ hTG hT₄.le ⟨q₄, hxT, hq₄_T₄⟩
         exact disjoint_left.mp hd4 huT huT₄
       · exact (hU_sub (graphDrawingSubgraphU_subset_U' Γ T hxT)).2 hx_int₀
-    have h_not_K₁_T : ∀ {T : Graph α β}, T ≤ N.G →
-        Disjoint V(T₁) V(T) → Disjoint V(T₃) V(T) →
+    have h_not_K₁_T : ∀ {T : Graph α β}, T ≤ N.G → Disjoint V(T₁) V(T) → Disjoint V(T₃) V(T) →
         x ∈ K₁ → x ∈ graphDrawingSubgraphU Γ T → False := by
       intro T hTG hd1 hd3 hxK₁ hxT
       rcases hK₁_int hxK₁ with (rfl | rfl) | hx_int₀
@@ -3654,19 +3644,14 @@ def IsValidStepBConfig (S S_mid : Society α β) (N_keep : Graph α β) (p : ℕ
     Disjoint (S.Ω.interval y x) (S_mid.transactionEnds P_set))
 
 theorem stepB_of_theorem_9_1 {S S_mid : Society α β} {N : Neighborhood α β}
-    {N_keep : Graph α β} {p : ℕ} {P_set₁ : Set (Graph α β)}
-    (hrural : N.IsRural)
-    (hΩ_mid : S_mid.Ω = S.Ω)
-    (hΩ₀ : N.Ω₀ = S.Ω)
-    (hE_mid : E(S_mid.G) ⊆ E(S.G) ∪ E(N_keep))
+    {N_keep : Graph α β} {p : ℕ} {P_set₁ : Set (Graph α β)} (hrural : N.IsRural)
+    (hΩ_mid : S_mid.Ω = S.Ω) (hΩ₀ : N.Ω₀ = S.Ω) (hE_mid : E(S_mid.G) ⊆ E(S.G) ∪ E(N_keep))
     (hSG_le : S.G ≤ S_mid.G) (hN_le : N_keep ≤ S_mid.G) (hN_keep_le : N_keep ≤ N.G)
-    (hdisj_SN : Disjoint E(S.G) E(N_keep))
-    (hV_inter : V(S.G) ∩ V(N_keep) ⊆ S.Ω.bar)
+    (hdisj_SN : Disjoint E(S.G) E(N_keep)) (hV_inter : V(S.G) ∩ V(N_keep) ⊆ S.Ω.bar)
     (hvalid₁ : IsValidStepBConfig S S_mid N_keep p P_set₁) :
     ∃ P_set : Set (Graph α β), S.IsCrookedTransaction P_set ∧ p ≤ P_set.ncard := by
   classical
-  have hex_B : ∃ m : ℕ, ∃ P_set : Set (Graph α β),
-      IsValidStepBConfig S S_mid N_keep p P_set ∧
+  have hex_B : ∃ m : ℕ, ∃ P_set : Set (Graph α β), IsValidStepBConfig S S_mid N_keep p P_set ∧
       E(S_mid.transactionUnion P_set).ncard = m :=
     ⟨E(S_mid.transactionUnion P_set₁).ncard, P_set₁, hvalid₁, rfl⟩
   let m_min := Nat.find hex_B
@@ -3678,14 +3663,12 @@ theorem stepB_of_theorem_9_1 {S S_mid : Society α β} {N : Neighborhood α β}
     let W := S_mid.transactionEnds P_set
     have hex_exc : ∃ d : ℕ, ∃ P₁ ∈ P_set, ∃ P_left Q P_right : Graph α β, ∃ s t x y : α,
         IsSplitExcursion S S_mid N_keep P₁ P_left Q P_right s t x y ∧
-        Disjoint (S.Ω.interval x y) W ∧
-        S.Ω.bar.ncard - (S.Ω.interval x y).ncard = d := by
+        Disjoint (S.Ω.interval x y) W ∧ S.Ω.bar.ncard - (S.Ω.interval x y).ncard = d := by
       obtain ⟨s₀, _, t₀, _, hP₀_ends⟩ := hfence.2.2 P₀ hP₀_in
       obtain ⟨P₀_left, Q₀, P₀_right, x₀, y₀, hexc₀⟩ :=
         exists_isSplitExcursion_of_not_le hE_mid hSG_le hN_le hV_inter hP₀_ends
           (fun c e hl => hvalid.2.2.1 P₀ hP₀_in s₀ t₀ c e hP₀_ends hl)
-          (fun c e hl => hvalid.2.2.1 P₀ hP₀_in t₀ s₀ c e (hP₀_ends.symm S_mid) hl)
-          hP₀_not_le
+          (fun c e hl => hvalid.2.2.1 P₀ hP₀_in t₀ s₀ c e (hP₀_ends.symm S_mid) hl) hP₀_not_le
       rcases hvalid.2.2.2 P₀ hP₀_in P₀_left Q₀ P₀_right s₀ t₀ x₀ y₀ hexc₀ with hdisj | hdisj
       · exact ⟨_, P₀, hP₀_in, P₀_left, Q₀, P₀_right, s₀, t₀, x₀, y₀, hexc₀, hdisj, rfl⟩
       · exact ⟨_, P₀, hP₀_in, P₀_right, Q₀, P₀_left, t₀, s₀, y₀, x₀, hexc₀.symm, hdisj, rfl⟩
@@ -3716,8 +3699,7 @@ theorem stepB_of_theorem_9_1 {S S_mid : Society α β} {N : Neighborhood α β}
       rw [hΩ_mid]; exact Or.inl hdisj_xy
     obtain ⟨P_set', hP_set'_or, hcr', hcard_le, hlt_E⟩ :=
       exists_crooked_drop_middle_of_empty_interval hvalid.1 hP₁_in hP₁_ends hx_int' hy_int' hxy
-        hP_left_le hQ_le hP_right_le hp_left hp_Q hp_right
-        hi_LQ hi_QR hd_LR hdisj_xy_mid
+        hP_left_le hQ_le hP_right_le hp_left hp_Q hp_right hi_LQ hi_QR hd_LR hdisj_xy_mid
     have hR_cases_of_mem : ∀ {R : Graph α β}, R ∈ P_set' →
         R ∈ P_set \ {P₁} ∨ R = P_left ∨ R = P_right := by
       intro R hR_in'
@@ -3814,14 +3796,12 @@ theorem stepB_of_theorem_9_1 {S S_mid : Society α β} {N : Neighborhood α β}
               rintro (hx_ab | hy_ab)
               · refine ⟨hx_ab, ?_⟩
                 rcases S.Ω.mem_interval_or_interval_swap ha'_bar hb'_bar hy_bar ha'b' hy_ne_a'
-                  hy_ne_b'
-                  with hy_ab | hy_ba
+                  hy_ne_b' with hy_ab | hy_ba
                 · exact hy_ab
                 · exact (hnot_cr (S.Ω.crosses_iff_interval.mpr (Or.inl ⟨hx_ab, hy_ba⟩))).elim
               · refine ⟨?_, hy_ab⟩
                 rcases S.Ω.mem_interval_or_interval_swap ha'_bar hb'_bar hx_bar ha'b' hx_ne_a'
-                  hx_ne_b'
-                  with hx_ab | hx_ba
+                  hx_ne_b' with hx_ab | hx_ba
                 · exact hx_ab
                 · exact (hnot_cr (S.Ω.crosses_iff_interval.mpr (Or.inr ⟨hy_ab, hx_ba⟩))).elim
             by_contra hnot
@@ -4006,8 +3986,7 @@ private theorem validationAfterRestriction
 /-- **Graph Minors IX, (9.1)** (pages 62–63):
 "If the composition of a society $(G, \Omega)$ with some rural neighborhood has a crooked
 transaction of cardinality $\ge p$, then so does $(G, \Omega)$." -/
-theorem theorem_9_1_proof
-    {S S_comp : Society α β} {N : Neighborhood α β} {p : ℕ}
+theorem theorem_9_1_proof {S S_comp : Society α β} {N : Neighborhood α β} {p : ℕ}
     (hcomp : S_comp.IsComposition S N) (hrural : N.IsRural)
     {P_set₀ : Set (Graph α β)}
     (hcrooked₀ : S_comp.IsCrookedTransaction P_set₀) (hcard₀ : p ≤ P_set₀.ncard) :
@@ -4022,8 +4001,7 @@ theorem theorem_9_1_proof
   obtain ⟨s_init, _, _, _, _⟩ := hfence₀.2.2 P_init hP_init
   have hnot_le₀ : ∀ P ∈ P_set₀, ¬ P ≤ N.G :=
     forall_not_le_right_of_isCrookedTransaction hcomp hrural hcrooked₀
-  have hex_split : ∀ P : Graph α β,
-      ∃ s t u w : α, ∃ L_P M_P R_P : Graph α β, P ∈ P_set₀ →
+  have hex_split : ∀ P : Graph α β, ∃ s t u w : α, ∃ L_P M_P R_P : Graph α β, P ∈ P_set₀ →
         S_comp.IsOmegaPathWithEnds P s t ∧
         u ∈ S.Ω.bar ∧ w ∈ S.Ω.bar ∧ u ≠ w ∧
         L_P ≤ P ∧ M_P ≤ P ∧ R_P ≤ P ∧
@@ -4055,8 +4033,7 @@ theorem theorem_9_1_proof
     exact S.bar_subset.trans hcomp.1.1.1.vertexSet_mono
   have hfinV_mid : V(G_mid).Finite := by
     rw [vertexSet_restrict]; exact S_comp.finite_V
-  have hfinE_mid : E(G_mid).Finite :=
-    S_comp.finite_E.subset hMid_le.edgeSet_mono
+  have hfinE_mid : E(G_mid).Finite := S_comp.finite_E.subset hMid_le.edgeSet_mono
   let S_mid : Society α β := ⟨G_mid, S.Ω, hfinV_mid, hfinE_mid, hbar_mid⟩
   have hSG_le_mid : S.G ≤ S_mid.G := by
     rw [(Compatible.of_le_le hcomp.1.1.1 hMid_le).le_iff]
@@ -4080,8 +4057,7 @@ theorem theorem_9_1_proof
     hcomp.1.1.2.2.2.2.mono_right hN_keep_le.edgeSet_mono
   have hV_inter : V(S.G) ∩ V(N_keep) ⊆ S.Ω.bar := by
     rw [vertexSet_restrict, hcomp.2.2.2]
-  have hM_ends_mid : ∀ P ∈ P_set₀,
-      S_mid.IsOmegaPathWithEnds (M_fn P) (u_fn P) (w_fn P) := by
+  have hM_ends_mid : ∀ P ∈ P_set₀, S_mid.IsOmegaPathWithEnds (M_fn P) (u_fn P) (w_fn P) := by
     intro P hP
     obtain ⟨hP_ends, hu, hw, huw, hL, hM, hR, _, hpM, _, hiL, hiR, _, hfu, hfw⟩ := hsplit P hP
     have hM_le_mid : M_fn P ≤ S_mid.G := by
@@ -4122,8 +4098,7 @@ theorem theorem_9_1_proof
           exact heS (hfw c e (hv_w ▸ hlink_M))
     exact ⟨hpM.of_le hM_le_mid, huw, hu, hw⟩
   let W₀ := S_comp.transactionEnds P_set₀
-  have hex_end : ∀ v : α,
-      ∃ P : Graph α β, ∃ z : α, ∃ T : Graph α β, v ∈ W₀ →
+  have hex_end : ∀ v : α, ∃ P : Graph α β, ∃ z : α, ∃ T : Graph α β, v ∈ W₀ →
         P ∈ P_set₀ ∧ z ∈ S.Ω.bar ∧
         ((v = s_fn P ∧ z = u_fn P ∧ T = L_fn P) ∨ (v = t_fn P ∧ z = w_fn P ∧ T = R_fn P)) ∧
         IsGraphPathWithEnds N.G T v z ∧

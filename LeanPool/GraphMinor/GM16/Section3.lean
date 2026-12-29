@@ -741,8 +741,7 @@ decomposition `X : Fin n → Graph α β` with respect to `t` of depth `≤ ρ`
 theorem exists_isLinearDecomposition_of_isRhoVortex {S : Society α β} {ρ n : ℕ} {t : Fin n → α}
     (hn : 1 ≤ n) (hvortex : IsRhoVortex S ρ) (ht_inj : Injective t)
     (ht_range : range t = S.Ω.bar) (ht_cw : S.Ω.IsClockwiseSeq (List.ofFn t)) :
-    ∃ X : Fin n → Graph α β,
-      S.IsLinearDecomposition t X ∧
+    ∃ X : Fin n → Graph α β, S.IsLinearDecomposition t X ∧
       ∀ i i' : Fin n, i < i' → (V(X i) ∩ V(X i')).ncard ≤ ρ := by
   classical
   let G_H := Hypergraph.ofGraph S.G S.finite_V S.finite_E
@@ -781,10 +780,8 @@ theorem exists_isLinearDecomposition_of_isRhoVortex {S : Society α β} {ρ n : 
     if j = 0 then G_H else if j < n then Z_min j else ⊥
   have hY0 : Y 0 = ⊥ := ite_eq_left rfl
   have hZ0 : Z 0 = G_H := ite_eq_left rfl
-  have hYn : Y n = G_H := by
-    dsimp [Y]; rw [ite_eq_right (by omega), ite_eq_right (lt_irrefl n)]
-  have hZn : Z n = ⊥ := by
-    dsimp [Z]; rw [ite_eq_right (by omega), ite_eq_right (lt_irrefl n)]
+  have hYn : Y n = G_H := by dsimp [Y]; rw [ite_eq_right (by omega), ite_eq_right (lt_irrefl n)]
+  have hZn : Z n = ⊥ := by dsimp [Z]; rw [ite_eq_right (by omega), ite_eq_right (lt_irrefl n)]
   have hYZ_mid : ∀ {j : ℕ}, 1 ≤ j → j < n → Y j = Y_min j ∧ Z j = Z_min j := by
     intro j hj1 hjn
     have hj0 : j ≠ 0 := by omega
@@ -846,8 +843,7 @@ theorem exists_isLinearDecomposition_of_isRhoVortex {S : Society α β} {ρ n : 
       · rintro ⟨_, ⟨i, rfl⟩, hv⟩
         exact (hX_le i).vertexSet_mono hv
       · intro hv
-        have hex_k : ∃ k : ℕ, k ≤ n ∧ v ∈ (Y k).vertexSet :=
-          ⟨n, le_rfl, by rw [hYn]; exact hv⟩
+        have hex_k : ∃ k : ℕ, k ≤ n ∧ v ∈ (Y k).vertexSet := ⟨n, le_rfl, by rw [hYn]; exact hv⟩
         let k := Nat.find hex_k
         have hk_spec : k ≤ n ∧ v ∈ (Y k).vertexSet := Nat.find_spec hex_k
         have hk_pos : 1 ≤ k := by
@@ -874,8 +870,7 @@ theorem exists_isLinearDecomposition_of_isRhoVortex {S : Society α β} {ρ n : 
       · rintro ⟨_, ⟨i, rfl⟩, he⟩
         exact (hX_le i).edgeSet_mono he
       · intro he
-        have hex_k : ∃ k : ℕ, k ≤ n ∧ e ∈ (Y k).edgeSet :=
-          ⟨n, le_rfl, by rw [hYn]; exact he⟩
+        have hex_k : ∃ k : ℕ, k ≤ n ∧ e ∈ (Y k).edgeSet := ⟨n, le_rfl, by rw [hYn]; exact he⟩
         let k := Nat.find hex_k
         have hk_spec : k ≤ n ∧ e ∈ (Y k).edgeSet := Nat.find_spec hex_k
         have hk_pos : 1 ≤ k := by
@@ -884,8 +879,7 @@ theorem exists_isLinearDecomposition_of_isRhoVortex {S : Society α β} {ρ n : 
           have he0 : e ∈ (Y 0).edgeSet := hk0 ▸ hk_spec.2
           rw [hY0] at he0
           exact he0
-        have hnot_prev : ¬ (k - 1 ≤ n ∧ e ∈ (Y (k - 1)).edgeSet) :=
-          Nat.find_min hex_k (by omega)
+        have hnot_prev : ¬ (k - 1 ≤ n ∧ e ∈ (Y (k - 1)).edgeSet) := Nat.find_min hex_k (by omega)
         have he_not_Y : e ∉ (Y (k - 1)).edgeSet := fun h => hnot_prev ⟨by omega, h⟩
         have he_union : e ∈ (Y (k - 1)).edgeSet ∪ (Z (k - 1)).edgeSet :=
           (hValid (k - 1) (by omega)).1.1.edgeSet_union.symm ▸ he
@@ -919,15 +913,13 @@ theorem exists_isLinearDecomposition_of_isRhoVortex {S : Society α β} {ρ n : 
   · intro i i' i'' hii' hi'i''
     have hY_le : Y (i.val + 1) ≤ Y (i'.val + 1) :=
       (hChain (Nat.add_le_add_right hii' 1) (by omega)).1
-    have hZ_le : Z i''.val ≤ Z i'.val :=
-      (hChain hi'i'' (le_of_lt i''.isLt)).2
+    have hZ_le : Z i''.val ≤ Z i'.val := (hChain hi'i'' (le_of_lt i''.isLt)).2
     have hV_sub : V(X i) ∩ V(X i'') ⊆ V(X i') := by
       rintro v ⟨⟨hvY, _⟩, ⟨_, hvZ⟩⟩
       exact ⟨hY_le.vertexSet_subset hvY, hZ_le.vertexSet_subset hvZ⟩
     have hE_sub : E(X i) ∩ E(X i'') ⊆ E(X i') := by
       rw [edgeSet_subgraphOfSubhypergraph (hXH_le i),
-        edgeSet_subgraphOfSubhypergraph (hXH_le i''),
-        edgeSet_subgraphOfSubhypergraph (hXH_le i')]
+        edgeSet_subgraphOfSubhypergraph (hXH_le i''), edgeSet_subgraphOfSubhypergraph (hXH_le i')]
       rintro e ⟨⟨heY, _⟩, ⟨_, heZ⟩⟩
       exact ⟨hY_le.edgeSet_subset heY, hZ_le.edgeSet_subset heZ⟩
     have hinter_le : subgraphInter S.G (X i) (X i'') ≤ S.G :=

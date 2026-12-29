@@ -651,30 +651,25 @@ drawing in $\Sigma$". Here `Y` is that drawing of `N.G`, and `ν` gives the poin
 We cut at `C₁` and get the separation `(A, B)` of the paper. Then we cut at `C₂` and apply (8.2) to
 the part between `C₁` and `C₂`, with `V(C₂)` in place of `ΩBar₂`. The paths of the hypothesis end in
 `V(C₂)`, so this is the neighbourhood they cross. -/
-theorem drawn_8_4 [T2Space S] [ConnectedSpace S] {α : Type u} {β : Type v}
-    (hS : IsClosedSurface S) {H C₁ C₂ : Drawing S} {D E₁ E₂ : Set S}
-    (hD : IsClosedDisc D) (hE₁ : IsClosedDisc E₁) (hE₂ : IsClosedDisc E₂)
-    (hC₁ : C₁.IsCircuit ∧ C₁.IsSubdrawing H) (hC₂ : C₂.IsCircuit ∧ C₂.IsSubdrawing H)
-    (hbd₁ : discBd E₁ = C₁.U) (hbd₂ : discBd E₂ = C₂.U) (hE₂E₁ : E₂ ⊆ E₁ \ C₁.U) (hE₁D : E₁ ⊆ D)
-    {pi : ℕ} (hpi1 : pi ≠ 1) (hpi3 : pi ≠ 3) (hdist : pi + 4 ≤ regionalDistance H C₂.U C₁.U)
-    {X : Set S} (hX : X ⊆ C₁.V) (P : Fin (2 * pi + 8) → Graph S (Set S))
-    (hP : ∀ i, ∃ x ∈ X, ∃ y ∈ C₂.V, IsGraphPathWithEnds H.toGraph (P i) x y ∧ V(P i) ∩ C₁.V = {x})
-    (hPd : Pairwise fun i j => Disjoint V(P i) V(P j))
-    {S_G S₂ S_G0 : Society α β} {N : Neighborhood α β} (η : SpanEmbedding H N.G)
-    (hcomp : S_G.IsComposition S₂ N) (Y : GraphDrawing N.G S) {ν : α → S}
-    (hν : ∀ v : V(N.G), (Y.iso.vertexEquiv v).val = ν v.val) (hYU : Y.drawing.U ⊆ D)
-    (hη : ∀ v ∈ H.V, ν (η.vMap v) = v)
-    (hηe : ∀ e ∈ H.E, graphDrawingEdgeSet Y (η.eMap e) = e)
-    (hbarD : ∀ v ∈ V(N.G), ν v ∈ discBd D ↔ v ∈ N.Ω.bar)
-    (hbarE₂ : ∀ v ∈ N.Ω₀.bar, ν v ∈ E₂) (hnat₁ : IsNaturalOrderFrom ν N.Ω (discBd D))
-    (hΩ₀ : S_G0.Ω.bar = η.vMap '' C₁.V) (hnat₀ : IsNaturalOrderFrom ν S_G0.Ω (discBd E₁))
-    (hG0 : S_G0.G = S_G.G)
-    (hcr : ∃ P_set : Set (Graph α β), S_G.IsCrookedTransaction P_set ∧ pi ≤ P_set.ncard) :
-    ∃ P_set : Set (Graph α β), S_G0.IsCrookedTransaction P_set ∧ pi ≤ P_set.ncard ∧
-      S_G0.transactionEnds P_set ⊆ η.vMap '' X ∧
-      ∀ p ∈ P_set, ∃ a b : α, S_G0.IsOmegaPathWithEnds p a b ∧
-        (∀ v ∈ H.V, η.vMap v ∈ V(p) → η.vMap v = a ∨ η.vMap v = b ∨ v ∈ E₁ \ C₁.U) ∧
-        (∀ e ∈ H.E, η.eMap e ∈ E(p) → e ⊆ E₁ \ C₁.U) := by
+theorem drawn_8_4 [T2Space S] [ConnectedSpace S] {α : Type u} {β : Type v} (hS : IsClosedSurface
+    S) {H C₁ C₂ : Drawing S} {D E₁ E₂ : Set S} (hD : IsClosedDisc D) (hE₁ : IsClosedDisc E₁) (hE₂
+    : IsClosedDisc E₂) (hC₁ : C₁.IsCircuit ∧ C₁.IsSubdrawing H) (hC₂ : C₂.IsCircuit ∧
+    C₂.IsSubdrawing H) (hbd₁ : discBd E₁ = C₁.U) (hbd₂ : discBd E₂ = C₂.U) (hE₂E₁ : E₂ ⊆ E₁ \
+    C₁.U) (hE₁D : E₁ ⊆ D) {pi : ℕ} (hpi1 : pi ≠ 1) (hpi3 : pi ≠ 3) (hdist : pi + 4 ≤
+    regionalDistance H C₂.U C₁.U) {X : Set S} (hX : X ⊆ C₁.V) (P : Fin (2 * pi + 8) → Graph S (Set
+    S)) (hP : ∀ i, ∃ x ∈ X, ∃ y ∈ C₂.V, IsGraphPathWithEnds H.toGraph (P i) x y ∧ V(P i) ∩ C₁.V =
+    {x}) (hPd : Pairwise fun i j => Disjoint V(P i) V(P j)) {S_G S₂ S_G0 : Society α β}
+    {N : Neighborhood α β} (η : SpanEmbedding H N.G) (hcomp : S_G.IsComposition S₂ N) (Y :
+    GraphDrawing N.G S) {ν : α → S} (hν : ∀ v : V(N.G), (Y.iso.vertexEquiv v).val = ν v.val) (hYU
+    : Y.drawing.U ⊆ D) (hη : ∀ v ∈ H.V, ν (η.vMap v) = v) (hηe : ∀ e ∈ H.E, graphDrawingEdgeSet Y
+    (η.eMap e) = e) (hbarD : ∀ v ∈ V(N.G), ν v ∈ discBd D ↔ v ∈ N.Ω.bar) (hbarE₂ : ∀ v ∈ N.Ω₀.bar,
+    ν v ∈ E₂) (hnat₁ : IsNaturalOrderFrom ν N.Ω (discBd D)) (hΩ₀ : S_G0.Ω.bar = η.vMap '' C₁.V)
+    (hnat₀ : IsNaturalOrderFrom ν S_G0.Ω (discBd E₁)) (hG0 : S_G0.G = S_G.G) (hcr : ∃ P_set : Set
+    (Graph α β), S_G.IsCrookedTransaction P_set ∧ pi ≤ P_set.ncard) : ∃ P_set : Set (Graph α β),
+    S_G0.IsCrookedTransaction P_set ∧ pi ≤ P_set.ncard ∧ S_G0.transactionEnds P_set ⊆ η.vMap '' X
+    ∧ ∀ p ∈ P_set, ∃ a b : α, S_G0.IsOmegaPathWithEnds p a b ∧ (∀ v ∈ H.V, η.vMap v ∈ V(p) →
+    η.vMap v = a ∨ η.vMap v = b ∨ v ∈ E₁ \ C₁.U) ∧ (∀ e ∈ H.E, η.eMap e ∈ E(p) → e ⊆ E₁ \ C₁.U) :=
+    by
   classical
   have : CompactSpace S := hS.1
   have hman : ∀ x : S, IsManifoldPoint x := (IsClosedSurface.isSurface hS).2.2
@@ -738,8 +733,7 @@ theorem drawn_8_4 [T2Space S] [ConnectedSpace S] {α : Type u} {β : Type v}
       exact (edge_subset_U he).trans hU
   have hrural : Nout.IsRural := by
     obtain ⟨Pr, -, -, -, -, -, -, -⟩ := hpres₁ Nout Yout hOutΩ hOutΩ₀
-      (fun x hx => ⟨hYU (hUo hx).1, (hUo hx).2⟩) hνo
-      (fun v hv => by
+      (fun x hx => ⟨hYU (hUo hx).1, (hUo hx).2⟩) hνo (fun v hv => by
         rw [hOutΩ]
         exact hbarD v (hOutle.vertexSet_mono hv))
       (fun v hv => by
@@ -771,8 +765,7 @@ theorem drawn_8_4 [T2Space S] [ConnectedSpace S] {α : Type u} {β : Type v}
   have hNout₂V : ∀ v ∈ V(Nout₂.G), v ∈ V(N.G) := fun v hv =>
     hInle.vertexSet_mono (hOutle₂.vertexSet_mono hv)
   obtain ⟨Pr₂, f, -, -, hΔ, hΔ₀, hdisc, hpts⟩ := hpres₂ Nout₂ Yout₂ (hOutΩ'.trans hInΩ) hOutΩ₀'
-    (fun x hx => ⟨(hUi (hUo₂ hx).1).2, (hUo₂ hx).2⟩) hνo₂
-    (fun v hv => by
+    (fun x hx => ⟨(hUi (hUo₂ hx).1).2, (hUo₂ hx).2⟩) hνo₂ (fun v hv => by
       rw [hOutΩ', hInΩ, hΩ₀'_bar]
       exact hbarE₁ v (hNout₂V v hv))
     (fun v hv => by

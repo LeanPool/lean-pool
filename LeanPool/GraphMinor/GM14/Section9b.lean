@@ -1138,21 +1138,17 @@ private theorem disjoint_skeleton_paths_restrict_to_annulus
 /-- Claim (2) in the proof of Graph Minors XIV, (9.5) (page 46):
 "There are $\beta$ mutually disjoint paths $P_1, \dots, P_\beta$ of $H \cap \bar{\Lambda}_1$
 from $bd(\Lambda_2)$ to $bd(\Lambda_1)$." -/
-private theorem lemma_9_5_claim_2 [T2Space S]
-    (hS : IsClosedSurface S) (hConn : ConnectedSpace S)
+private theorem lemma_9_5_claim_2 [T2Space S] (hS : IsClosedSurface S) (hConn : ConnectedSpace S)
     {H C_in C_out : Drawing S} {θ beta : ℕ}
     {T : Set (Hypergraph S (Set S) × Hypergraph S (Set S))}
-    {d : Set S → Set S → ℕ} {z Λ₁ Λ₂ : Set S}
-    (hMetric : HasTangleMetric H θ T d) (hz : z ∈ H.A)
+    {d : Set S → Set S → ℕ} {z Λ₁ Λ₂ : Set S} (hMetric : HasTangleMetric H θ T d) (hz : z ∈ H.A)
     (hbeta : 4 ≤ beta) (hθ : 16 * beta + 17 ≤ θ)
     (hCinH : C_in.IsSubdrawing H) (hCin : C_in.IsCircuit)
     (hbd_cl₂ : subBd (closure Λ₂) = C_in.U) (hdiff₂ : closure Λ₂ \ C_in.U = Λ₂)
-    (hZone₂ : IsLambdaZoneAround H d (beta + 2) z Λ₂)
-    (hsub₂ : ∀ x ∈ H.A, d z x < beta → x ⊆ Λ₂)
+    (hZone₂ : IsLambdaZoneAround H d (beta + 2) z Λ₂) (hsub₂ : ∀ x ∈ H.A, d z x < beta → x ⊆ Λ₂)
     (hCoutH : C_out.IsSubdrawing H)
     (hbd_cl₁ : subBd (closure Λ₁) = C_out.U) (hdiff₁ : closure Λ₁ \ C_out.U = Λ₁)
-    (hZone₁ : IsLambdaZoneAround H d (3 * beta + 3) z Λ₁)
-    (hcl₂_sub_Λ₁ : closure Λ₂ ⊆ Λ₁) :
+    (hZone₁ : IsLambdaZoneAround H d (3 * beta + 3) z Λ₁) (hcl₂_sub_Λ₁ : closure Λ₂ ⊆ Λ₁) :
     ∃ P₀ : Fin beta → Drawing S, IsDiscPaths H (closure Λ₁) C_in C_out P₀ := by
   have : LocallyConnectedSpace S := IsClosedSurface.locallyConnectedSpace hS
   let Z₁ : Set S := H.V ∩ closure Λ₂
@@ -1163,15 +1159,13 @@ private theorem lemma_9_5_claim_2 [T2Space S]
   · -- Case 1: Menger gives `beta` disjoint paths in `H.toHypergraph.skeleton` from `Z₁` to `Z₂`.
     obtain ⟨P_skel, hP_disj⟩ := hpaths
     have hex_sub : ∀ i : Fin beta, ∃ (a b : S) (W₂ : GraphWalk H.toGraph a b),
-        a ∈ C_in.V ∧ b ∈ C_out.V ∧ W₂.IsSimple ∧
-        (walkDrawing H W₂).U ⊆ closure Λ₁ ∧
+        a ∈ C_in.V ∧ b ∈ C_out.V ∧ W₂.IsSimple ∧ (walkDrawing H W₂).U ⊆ closure Λ₁ ∧
         ∀ x ∈ W₂.support, x ∈ (P_skel i).walk.support := by
       exact disjoint_skeleton_paths_restrict_to_annulus (S := S) hS (H := H) (C_in := C_in) (C_out
         := C_out) (beta := beta) (d := d) (z := z) (Λ₁ := Λ₁) (Λ₂ := Λ₂) hCinH hbd_cl₂ hdiff₂
         hZone₂ hCoutH hbd_cl₁ hdiff₁ hZone₁ hcl₂_sub_Λ₁ P_skel
     choose a b W₂ haC hbC hW₂s hW₂_U hW₂_supp using hex_sub
-    refine ⟨fun i => walkDrawing H (W₂ i),
-      fun i => ⟨walkDrawing_isSubdrawing H (W₂ i), hW₂_U i,
+    refine ⟨fun i => walkDrawing H (W₂ i), fun i => ⟨walkDrawing_isSubdrawing H (W₂ i), hW₂_U i,
         ⟨a i, haC i, b i, hbC i, walkDrawing_isPathBetween H (hW₂s i)⟩⟩,
       fun i₁ i₂ hne => ?_⟩
     change Disjoint (walkDrawing H (W₂ i₁)).V (walkDrawing H (W₂ i₂)).V
@@ -1201,8 +1195,7 @@ private theorem lemma_9_5_claim_2 [T2Space S]
       intro e he u hu_end huC₁
       have hu_Λ₁ : u ∈ Λ₁ := hC₁_Λ₁ u huC₁
       obtain ⟨q, hq_Λ₁, hqe⟩ := mem_closure_iff.mp hu_end.2.2 Λ₁ hZone₁.isOpenDisc.1 hu_Λ₁
-      have he_Λ₁ : e ⊆ Λ₁ :=
-        atom_subset_open_of_inter_nonempty hS hCoutH
+      have he_Λ₁ : e ⊆ Λ₁ := atom_subset_open_of_inter_nonempty hS hCoutH
           hZone₁.isClosedDisc_closure hbd_cl₁ hdiff₁ (Or.inl (Or.inr he)) ⟨q, hqe, hq_Λ₁⟩
       refine ⟨he, he_Λ₁.trans subset_closure, fun v hv_end => ?_⟩
       have hvV : v ∈ H.V := hv_end.2.1
@@ -1237,12 +1230,10 @@ private theorem lemma_9_5_claim_2 [T2Space S]
         vertexSet_finite := H.finite_V.subset (union_subset hC₂_sub hX_sub)
         edgeSet_finite := H.finite_edges.subset sdiff_subset }
     have hsep_AB : H.toHypergraph.IsSeparation A B := by
-      have hA : A ≤ H.toHypergraph :=
-        ⟨union_subset hC₁_sub hX_sub, fun _ h => h.1, fun e he => by
+      have hA : A ≤ H.toHypergraph := ⟨union_subset hC₁_sub hX_sub, fun _ h => h.1, fun e he => by
           ext v
           exact ⟨fun h => ⟨he, h⟩, fun h => h.2⟩⟩
-      have hB : B ≤ H.toHypergraph :=
-        ⟨union_subset hC₂_sub hX_sub, sdiff_subset, fun e he => by
+      have hB : B ≤ H.toHypergraph := ⟨union_subset hC₂_sub hX_sub, sdiff_subset, fun e he => by
           ext v
           exact ⟨fun h => ⟨he, h⟩, fun h => h.2⟩⟩
       exact path_separator_partitions_the_drawing Z₁ X hA hB rfl rfl rfl
@@ -1275,8 +1266,7 @@ private theorem lemma_9_5_claim_2 [T2Space S]
     obtain ⟨e₀, he₀C⟩ := hCinE_ne
     have he₀H : e₀ ∈ H.E := hCinH.2 he₀C
     have he₀_CU : e₀ ⊆ C_in.U := fun x hx => (he₀C.2.1 hx).1
-    have he₀_cl₂ : e₀ ⊆ closure Λ₂ :=
-      he₀_CU.trans (hbd_cl₂ ▸ subBd_eq_frontier (closure Λ₂) ▸
+    have he₀_cl₂ : e₀ ⊆ closure Λ₂ := he₀_CU.trans (hbd_cl₂ ▸ subBd_eq_frontier (closure Λ₂) ▸
         hZone₂.isClosedDisc_closure.isCompact.isClosed.frontier_subset)
     have he₀_E₁ : e₀ ∈ A.edgeSet := he_E₁_of_cl₂ e₀ he₀H he₀_cl₂
     have hAE_ne_z : A.edgeSet ≠ {z} := by
@@ -1292,8 +1282,7 @@ private theorem lemma_9_5_claim_2 [T2Space S]
       obtain ⟨e, heA, hdist_ge⟩ :=
         theorem_7_3_proof H θ T d B A z hS hConn hE hMetric hz hBA hAE_ne_z
       have hle_e : d z e ≤ 3 * beta + 3 := hZone₁.dist_le e (Or.inl (Or.inr heA.1)) heA.2.1
-      have hord_BA : separationOrder B A = X.ncard := by
-        rw [GM10.separationOrder_comm, hord_AB]
+      have hord_BA : separationOrder B A = X.ncard := by rw [GM10.separationOrder_comm, hord_AB]
       omega
     have hAB_T : (A, B) ∈ T := by
       rcases hMetric.1.2.1.isPretangle.axiom1 hsep_AB (by omega) with hAB | hBA
@@ -1305,8 +1294,7 @@ private theorem lemma_9_5_claim_2 [T2Space S]
     have hT_eq := (GM11.theorem_6_3_proof S hS hConn (PaintingOrDrawing.drawing H) K θ T ins
       hResp.1 hE hResp.2.1.isPretangle hResp.2.2 hK hd).2
     have hsm : IsSmall K ins (2 * θ) H.V θ (PaintingOrDrawing.regionsIncludingEdge K A) := by
-      have hmem : (A, B) ∈ inducedPretangle (PaintingOrDrawing.drawing H) K θ ins :=
-        hT_eq ▸ hAB_T
+      have hmem : (A, B) ∈ inducedPretangle (PaintingOrDrawing.drawing H) K θ ins := hT_eq ▸ hAB_T
       exact hmem.2.2
     let Z_A := PaintingOrDrawing.regionsIncludingEdge K A
     let N := boundaryDrawing K Z_A
@@ -1314,8 +1302,7 @@ private theorem lemma_9_5_claim_2 [T2Space S]
     -- Every region `r ∈ K.R` meeting `Λ₂` belongs to `Z_A`.
     have hr_in_ZA : ∀ r ∈ K.R, (r ∩ Λ₂).Nonempty → r ∈ Z_A := by
       exact inner_zone_regions_are_on_first_tangle_side (S := S) hS (H := H) (C_in := C_in) (beta
-        := beta) (d := d) (z := z) (Λ₂ := Λ₂) hCinH hbd_cl₂ hdiff₂ hZone₂ A he_E₁_of_cl₂ K hK
-        hrf
+        := beta) (d := d) (z := z) (Λ₂ := Λ₂) hCinH hbd_cl₂ hdiff₂ hZone₂ A he_E₁_of_cl₂ K hK hrf
     -- Hence `N.U` is disjoint from `Λ₂`.
     have hdis_NU_Λ₂ : Disjoint N.U Λ₂ := by
       exact first_tangle_side_boundary_avoids_inner_zone (S := S) hS (H := H) (beta := beta) (d :=

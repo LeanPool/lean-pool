@@ -395,8 +395,7 @@ private theorem add_odd_boundary_caps [T2Space S] (hman : ∀ x : S, IsManifoldP
 /-- **A closed disc around a closed disc.** See the module docstring. -/
 theorem exists_disc_around [T2Space S] (hman : ∀ x : S, IsManifoldPoint x) {Δ W : Set S}
     (hΔ : IsClosedDisc Δ) (hint : ∀ x ∈ discBd Δ, IsInteriorPoint x) (hW : IsOpen W)
-    (hsub : discBd Δ ⊆ W) :
-    ∃ Δ', IsClosedDisc Δ' ∧ Δ ⊆ Δ' \ discBd Δ' ∧ Δ' ⊆ Δ ∪ W := by
+    (hsub : discBd Δ ⊆ W) : ∃ Δ', IsClosedDisc Δ' ∧ Δ ⊆ Δ' \ discBd Δ' ∧ Δ' ⊆ Δ ∪ W := by
   classical
   obtain ⟨h, g, c⟩ := hΔ.exists_isChart
   let P : ℝ → S := fun θ => g (cis' θ)
@@ -440,8 +439,7 @@ theorem exists_disc_around [T2Space S] (hman : ∀ x : S, IsManifoldPoint x) {Δ
   have hAb : ∀ j, A j ⊆ discBd Δ := fun j => c.angleArc_subset _ _
   have hAU : ∀ j : ℕ, j < 2 * n → ∃ θ, A j ⊆ U θ := fun j hj => by
     have hj' : (j : ℝ) + 1 ≤ 2 * n := by exact_mod_cast hj
-    have hm : (j : ℝ) * τ ∈ Icc 0 (2 * Real.pi) :=
-      ⟨by positivity, by nlinarith⟩
+    have hm : (j : ℝ) * τ ∈ Icc 0 (2 * Real.pi) := ⟨by positivity, by nlinarith⟩
     obtain ⟨θ, hθ⟩ := hleb _ hm
     refine ⟨θ, ?_⟩
     rintro _ ⟨x, hx, rfl⟩
@@ -469,8 +467,7 @@ theorem exists_disc_around [T2Space S] (hman : ∀ x : S, IsManifoldPoint x) {Δ
   have hAo : ∀ j z, z ∈ Ao j → ∃ θ, (j : ℝ) * τ < θ ∧ θ < ((j : ℝ) + 1) * τ ∧ P θ = z := by
     rintro j _ ⟨⟨θ, hθ, rfl⟩, hne⟩
     refine ⟨θ, lt_of_le_of_ne hθ.1 fun he => hne (.inl ?_), lt_of_le_of_ne hθ.2 fun he => hne
-      (.inr ?_),
-      rfl⟩
+      (.inr ?_), rfl⟩
     · change P θ = P _
       rw [he]
     · change P θ = P _
@@ -520,8 +517,7 @@ theorem exists_disc_around [T2Space S] (hman : ∀ x : S, IsManifoldPoint x) {Δ
   have hodd : ∀ i < n, A (2 * i + 1) ⊆ discBd D₁ := fun i hi z hz => h5 z (hAb _ hz) fun i' hi' hz'
     =>
     Set.disjoint_left.mp (hsep (2 * i + 1) (2 * i') (by omega) (by omega) (by omega)) hz hz'
-  obtain ⟨D₂, f1, f2, f3, f4, -⟩ :=
-    add_odd_boundary_caps hman h1 hW hsub hc hAU hline hAb
+  obtain ⟨D₂, f1, f2, f3, f4, -⟩ := add_odd_boundary_caps hman h1 hW hsub hc hAU hline hAb
       (fun _ => (isCompact_Icc.image hPc).isClosed) hodd hsep2 n le_rfl
   refine ⟨D₂, f1, ?_, f3.trans (union_subset h3 subset_union_right)⟩
   have hD₁D₂ : D₁ \ discBd D₁ ⊆ D₂ \ discBd D₂ := discInt_mono hman h1 f2

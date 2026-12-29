@@ -446,15 +446,13 @@ $\{Q_1, \dots, Q_s\}$ in $(G, \Omega)$ such that $Q_i$ has ends $a_i, b_i$ and $
 every path from $\Omega(a_i, b_i)$ to $\Omega(b_i, a_i) \cup \bar{\Omega}_0$ $(1 \le i \le
 s)$."
 That `Q_i` meets every such path we state with a separation with `V(G₁ ∩ G₂) = V(Q_i)`. -/
-theorem theorem_10_2_proof {N : Neighborhood α β} (P_pres : Presentation N) {s : ℕ}
-    (h_nest : ∃ C₀ : Fin s → Graph α β, N.IsNest P_pres C₀) {a b : Fin s → α}
-    (hX : N.IsWeaklyLinked (range a ∪ range b))
-    (hcw : N.Ω.IsClockwiseSeq ((List.ofFn a).reverse ++ List.ofFn b)) :
-    ∃ Q : Fin s → Graph α β, (∀ i, IsGraphPathWithEnds N.G (Q i) (a i) (b i)) ∧
-      Pairwise (fun i j => Disjoint V(Q i) V(Q j)) ∧
-      ∀ i, ∃ G₁ G₂ : Graph α β, IsGraphSeparation N.G G₁ G₂ ∧ V(G₁) ∩ V(G₂) = V(Q i) ∧
-        Q i ≤ G₁ ∧ N.Ω.interval (a i) (b i) ⊆ V(G₁) ∧ N.Ω.interval (b i) (a i) ⊆ V(G₂) ∧
-        N.Ω₀.bar ⊆ V(G₂) := by
+theorem theorem_10_2_proof {N : Neighborhood α β} (P_pres : Presentation N) {s : ℕ} (h_nest : ∃ C₀
+    : Fin s → Graph α β, N.IsNest P_pres C₀) {a b : Fin s → α} (hX : N.IsWeaklyLinked (range a ∪
+    range b)) (hcw : N.Ω.IsClockwiseSeq ((List.ofFn a).reverse ++ List.ofFn b)) : ∃ Q : Fin s →
+    Graph α β, (∀ i, IsGraphPathWithEnds N.G (Q i) (a i) (b i)) ∧ Pairwise (fun i j => Disjoint
+    V(Q i) V(Q j)) ∧ ∀ i, ∃ G₁ G₂ : Graph α β, IsGraphSeparation N.G G₁ G₂ ∧ V(G₁) ∩ V(G₂) = V(Q
+    i) ∧ Q i ≤ G₁ ∧ N.Ω.interval (a i) (b i) ⊆ V(G₁) ∧ N.Ω.interval (b i) (a i) ⊆ V(G₂) ∧ N.Ω₀.bar
+    ⊆ V(G₂) := by
   classical
   by_cases hs0 : s = 0
   · subst hs0
@@ -474,8 +472,7 @@ theorem theorem_10_2_proof {N : Neighborhood α β} (P_pres : Presentation N) {s
       have e' : st i = st j := congrArg Subtype.val e
       exact Set.disjoint_left.mp (hPd hne) (hst_V i) (e' ▸ hst_V j)
     have : Finite X := hX_fin
-    have hcard : Nat.card X ≤ Nat.card (Fin X.ncard) := by
-      rw [Nat.card_coe_set_eq, Nat.card_fin]
+    have hcard : Nat.card X ≤ Nat.card (Fin X.ncard) := by rw [Nat.card_coe_set_eq, Nat.card_fin]
     intro x hx
     obtain ⟨i, hi⟩ := (Function.Injective.bijective_of_nat_card_le finj hcard).2 ⟨x, hx⟩
     exact ⟨i, congrArg Subtype.val hi⟩
@@ -497,15 +494,12 @@ theorem theorem_10_2_proof {N : Neighborhood α β} (P_pres : Presentation N) {s
   set Γ := P_pres.Γ
   have hpt : ∀ v, v ∈ V(N.G) → ∃ p, graphDrawingVertexSet Γ v = {p} := fun v hv =>
     ⟨_, graphDrawingVertexSet_eq_singleton Γ hv⟩
-  have key : ∀ i, ∃ Ra Rb A Q : Graph α β, IsGraphPathWithEnds N.G Q (a i) (b i) ∧
-      V(Q) = V(Ra) ∪ V(A) ∪ V(Rb) ∧ V(Ra) ⊆ V(P (idx (a i))) ∧ V(Rb) ⊆ V(P (idx (b i))) ∧
-      V(A) ⊆ V(C (Fin.rev i)) ∧
-      (∀ m, m < Fin.rev i → Disjoint (V(Ra) ∪ V(Rb)) V(C m)) ∧
-      (∀ t, t ≠ idx (a i) → t ≠ idx (b i) → st t ∈ N.Ω.interval (b i) (a i) →
-        Disjoint V(P t) V(A)) ∧
-      ∃ G₁ G₂ : Graph α β, IsGraphSeparation N.G G₁ G₂ ∧ V(G₁) ∩ V(G₂) = V(Q) ∧
-        Q ≤ G₁ ∧ N.Ω.interval (a i) (b i) ⊆ V(G₁) ∧ N.Ω.interval (b i) (a i) ⊆ V(G₂) ∧
-        N.Ω₀.bar ⊆ V(G₂) := by
+  have key : ∀ i, ∃ Ra Rb A Q : Graph α β, IsGraphPathWithEnds N.G Q (a i) (b i) ∧ V(Q) = V(Ra) ∪
+      V(A) ∪ V(Rb) ∧ V(Ra) ⊆ V(P (idx (a i))) ∧ V(Rb) ⊆ V(P (idx (b i))) ∧ V(A) ⊆ V(C (Fin.rev i))
+      ∧ (∀ m, m < Fin.rev i → Disjoint (V(Ra) ∪ V(Rb)) V(C m)) ∧ (∀ t, t ≠ idx (a i) → t ≠ idx (b
+      i) → st t ∈ N.Ω.interval (b i) (a i) → Disjoint V(P t) V(A)) ∧ ∃ G₁ G₂ : Graph α β,
+      IsGraphSeparation N.G G₁ G₂ ∧ V(G₁) ∩ V(G₂) = V(Q) ∧ Q ≤ G₁ ∧ N.Ω.interval (a i) (b i) ⊆
+      V(G₁) ∧ N.Ω.interval (b i) (a i) ⊆ V(G₂) ∧ N.Ω₀.bar ⊆ V(G₂) := by
     intro i
     set k := Fin.rev i
     have hPa := hPpath (a i) (ha_X i)
@@ -519,8 +513,7 @@ theorem theorem_10_2_proof {N : Neighborhood α β} (P_pres : Presentation N) {s
     obtain ⟨y, Ra, hRaP, hRa, hVa⟩ := initialSegmentMeeting (Z := C k) hPa hzP hzC
     obtain ⟨y', Rb, hRbP, hRb, hVb⟩ := initialSegmentMeeting (Z := C k) hPb hzP' hzC'
     have hne_idx : idx (a i) ≠ idx (b i) := hidx_inj (ha_X i) (hb_X i) (hab i i)
-    have hd : Disjoint V(Ra) V(Rb) :=
-      (hPd hne_idx).mono hRaP.vertexSet_mono hRbP.vertexSet_mono
+    have hd : Disjoint V(Ra) V(Rb) := (hPd hne_idx).mono hRaP.vertexSet_mono hRbP.vertexSet_mono
     obtain ⟨pa, hpa⟩ := hpt (a i) (N.bar_subset (ha_bar i))
     obtain ⟨pb, hpb⟩ := hpt (b i) (N.bar_subset (hb_bar i))
     have hbdp : ∀ {v : α}, v ∈ N.Ω.bar → ∀ {p : EuclideanPlane},
@@ -553,8 +546,7 @@ theorem theorem_10_2_proof {N : Neighborhood α β} (P_pres : Presentation N) {s
       have := hsnd t₁ t₂ t₃ h₁₂ h₂₃ h₃₁ e₁ e₃
       rwa [show (φ (Circle.exp t₂)).val = p from e₂] at this
     obtain ⟨A, A', Q, Q', Y₁, Y₂, Y₁', Y₂', hAC, hVAA', hun, hAle, hA'le, hApath, hA'path, hUAA',
-      hQ,
-      hVQ, hQ', hVQ', hUAQ, hUQ', hs, hs', hDA, hDA'⟩ :=
+      hQ, hVQ, hQ', hVQ', hUAQ, hUQ', hs, hs', hDA, hDA'⟩ :=
       exists_detour P_pres (hcir k) (hDd k).1 (hDs k).2 (hDd k).2 (ha_bar i) (hb_bar i) hRa hRb hVa
         hVb hd (hab i i) hpa hpb hI₁ hI₂ hId hIu
     have hyA : y ∈ V(A) := hApath.left_mem

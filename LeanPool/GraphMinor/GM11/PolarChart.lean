@@ -253,6 +253,34 @@ private theorem adjacent_spokes_inter {H : Type*} {next : H → H} {v : S}
   · rintro rfl
     exact ⟨⟨1, hsp1 k⟩, ⟨1, hsp1 _⟩⟩
 
+private theorem exists_polar_of_fan_aux {H : Type*} (s : H → ↑I → S) (B : H → Set S)
+    (par : H → ↑I → ↑I) (hparlt : ∀ (k : H) (r : ↑I), par k r < 1)
+    (hparpos : ∀ (k : H), ∀ r < 1, 0 < par k r) (G : H → ↑I × ↑I → S) (n : ℕ) (κ : ℕ → H)
+    (h : C(Circle × ↑I, S))
+    (hpar : ∀ (z : Circle), ∃ i < n, ∃ u < 1, z = Circle.exp (2 * Real.pi * ((↑i + Subtype.val u) /
+      ↑n)) ∧ ∀ (r : ↑I), h (z, r) = G (κ i) (u, r)) (Φ : C(↑ClosedUnitDisc, S))
+    (hΦ : ∀ (p : Circle × ↑I), Φ (coneMap p) = h p) :
+    let sp : H → ↑I → S := fun k r ↦ s k (par k r)
+    (∀ (k : H) (p : ↑I × ↑I), p.2 < 1 → p.1 < 1 → 0 < p.1 ∧ G k p ∈ B k ∨ p.1 = 0 ∧ G k p = sp k
+      p.2) →
+    ∀ (x : ↑ClosedUnitDisc), x ≠ polarCentre → ∀ (c : ↑I), 0 < c → (∃ k, Φ x ∈ B k ∧ Φ (discScale c
+      x) ∈ B k) ∨ ∃ k t t', 0 < t ∧ t < 1 ∧ 0 < t' ∧ t' < 1 ∧ Φ x = s k t ∧ Φ (discScale c x) = s k
+      t' := by
+  classical
+  intro sp hclass x hx c hc
+  obtain ⟨⟨z, r⟩, rfl⟩ := coneMap_surjective x
+  have hr : r < 1 := unitInterval.lt_one_iff_ne_one.mpr fun h' => hx (by rw [h', coneMap_top])
+  obtain ⟨r', hr', he'⟩ := discScale_coneMap c hc (z, r) hr
+  obtain ⟨i, -, u, hu, -, hz⟩ := hpar z
+  simp only at he'
+  rw [he', hΦ, hΦ, hz, hz]
+  rcases hclass (κ i) (u, r) hr hu with ⟨h₀, hb⟩ | ⟨h₀, hb⟩ <;>
+    rcases hclass (κ i) (u, r') hr' hu with ⟨h₀', hb'⟩ | ⟨h₀', hb'⟩
+  · exact Or.inl ⟨_, hb, hb'⟩
+  · exact absurd h₀' h₀.ne'
+  · exact absurd h₀ h₀'.ne'
+  · refine Or.inr ⟨κ i, _, _, hparpos _ _ hr, hparlt _ _, hparpos _ _ hr', hparlt _ _, hb, hb'⟩
+
 theorem exists_polar_of_fan {H : Type*} [Finite H] [Nonempty H] (hS : IsClosedSurface S)
     {next : H → H} {v : S} {s : H → I → S} {Q B : H → Set S} {W : Set S} {τ : H → I}
     (hf : IsFan next v s Q B W τ) :
@@ -451,18 +479,6 @@ theorem exists_polar_of_fan {H : Type*} [Finite H] [Nonempty H] (hS : IsClosedSu
     obtain ⟨i, -, u, -, -, hz⟩ := hpar z
     rw [hΦ, hz]
     exact hQ₁W _ (hGR _ ▸ mem_range_self _)
-  · intro x hx c hc
-    obtain ⟨⟨z, r⟩, rfl⟩ := coneMap_surjective x
-    have hr : r < 1 := unitInterval.lt_one_iff_ne_one.mpr fun h' => hx (by rw [h', coneMap_top])
-    obtain ⟨r', hr', he'⟩ := discScale_coneMap c hc (z, r) hr
-    obtain ⟨i, -, u, hu, -, hz⟩ := hpar z
-    simp only at he'
-    rw [he', hΦ, hΦ, hz, hz]
-    rcases hclass (κ i) (u, r) hr hu with ⟨h₀, hb⟩ | ⟨h₀, hb⟩ <;>
-      rcases hclass (κ i) (u, r') hr' hu with ⟨h₀', hb'⟩ | ⟨h₀', hb'⟩
-    · exact Or.inl ⟨_, hb, hb'⟩
-    · exact absurd h₀' h₀.ne'
-    · exact absurd h₀ h₀'.ne'
-    · refine Or.inr ⟨κ i, _, _, hparpos _ _ hr, hparlt _ _, hparpos _ _ hr', hparlt _ _, hb, hb'⟩
+  · exact exists_polar_of_fan_aux s B par hparlt hparpos G n κ h hpar Φ hΦ hclass
 
 end GraphMinor.GM11

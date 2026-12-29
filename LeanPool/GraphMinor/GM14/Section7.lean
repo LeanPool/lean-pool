@@ -895,10 +895,7 @@ private theorem disc_boundary_drawing_exists
     exact ⟨D, fun _ => ⟨hDU, hDV⟩⟩
   · exact ⟨H, fun h => absurd h hS₀⟩
 
-private theorem push_finite_boundary_edges
-    {S : Type u}
-    [TopologicalSpace S]
-    [T2Space S]
+private theorem push_finite_boundary_edges {S : Type u} [TopologicalSpace S] [T2Space S]
     (hS : IsClosedSurface S)
     {α : Type v}
     {β : Type w}
@@ -948,11 +945,9 @@ private theorem push_finite_boundary_edges
   | @insert e₀ s he₀_not ih =>
     intro hs_sub
     have he₀C : e₀ ∈ C.E := hs_sub (Finset.mem_insert_self e₀ s)
-    have hs_sub' : (s : Set (Set S)) ⊆ C.E :=
-      fun e he => hs_sub (Finset.mem_insert_of_mem he)
+    have hs_sub' : (s : Set (Set S)) ⊆ C.E := fun e he => hs_sub (Finset.mem_insert_of_mem he)
     obtain ⟨Ψ₀, hΨ₀_fix, hΨ₀_unpushed, hΨ₀_pushed⟩ := ih hs_sub'
-    have he₀_unpushed : ∀ x ∈ closure e₀, Ψ₀ x = x :=
-      hΨ₀_unpushed e₀ ⟨he₀C, he₀_not⟩
+    have he₀_unpushed : ∀ x ∈ closure e₀, Ψ₀ x = x := hΨ₀_unpushed e₀ ⟨he₀C, he₀_not⟩
     have he₀_img : Ψ₀ '' (closure e₀) = closure e₀ := by
       ext x
       exact ⟨fun ⟨y, hy, hyx⟩ => hyx ▸ (he₀_unpushed y hy).symm ▸ hy,
@@ -964,9 +959,7 @@ private theorem push_finite_boundary_edges
     have hD₀_disc : IsClosedDisc (α_disc S₀) := (hArr.isClosedDisc S₀ hS₀).1
     have hL_bd₀ : closure e₀ ⊆ subBd (α_disc S₀) :=
       (hDJ S₀ hS₀).1 ▸ (D_J S₀).closure_subset_U he₀_D₀
-    let Y : Set S :=
-      Δ₂ ∪ (univ \ (Δ₁ \ subBd Δ₁)) ∪ J.V ∪
-        (⋃ S₁ ∈ S_seg \ {S₀}, α_disc S₁) ∪
+    let Y : Set S := Δ₂ ∪ (univ \ (Δ₁ \ subBd Δ₁)) ∪ J.V ∪ (⋃ S₁ ∈ S_seg \ {S₀}, α_disc S₁) ∪
         (⋃ e ∈ C.E \ {e₀}, Ψ₀ '' (closure e))
     have hY_closed : IsClosed Y := by
       refine ((((hΔ₂.isClosed.union ?_).union J.finite_V.isClosed).union ?_).union ?_)
@@ -1009,11 +1002,9 @@ private theorem push_finite_boundary_edges
       · subst h_eq
         rw [← hV_ab]
         exact ⟨hxe₀, hxV₁⟩
-      · have hx_D₁ : x ∈ α_disc S₁ :=
-          (hArr.isClosedDisc S₁ hS₁).1.isClosed.closure_eq ▸
+      · have hx_D₁ : x ∈ α_disc S₁ := (hArr.isClosedDisc S₁ hS₁).1.isClosed.closure_eq ▸
             ((hDJ S₁ hS₁).1 ▸ (D_J S₁).V_subset_U hxV₁).1
-        have hx_D₀ : x ∈ α_disc S₀ :=
-          hD₀_disc.isClosed.closure_eq ▸ (hL_bd₀ hxe₀).1
+        have hx_D₀ : x ∈ α_disc S₀ := hD₀_disc.isClosed.closure_eq ▸ (hL_bd₀ hxe₀).1
         obtain ⟨v, ⟨_, hv₀⟩, rfl⟩ := hArr.inter_discs S₁ hS₁ S₀ hS₀ h_eq ⟨hx_D₁, hx_D₀⟩
         have hx_V₀ : α_pt v ∈ (D_J S₀).V := by
           rw [hDV_eq]
@@ -1055,8 +1046,7 @@ private theorem push_finite_boundary_edges
             have hxe₀' : x ∈ e₀ := J.closure_diff_V (hCJ.2 he₀C) ▸ ⟨hxe₀, hx_not_V⟩
             exact hne (J.edge_eq_of_mem (hCJ.2 heC) (hCJ.2 he₀C) hxe' hxe₀')
           exact hJV_inter ⟨hx_JV, hxe₀⟩
-    obtain ⟨h, hh_fix, hh_push⟩ :=
-      push_arc hS hD₀_disc hL hL_bd₀ hY_closed haY hbY hYL
+    obtain ⟨h, hh_fix, hh_push⟩ := push_arc hS hD₀_disc hL hL_bd₀ hY_closed haY hbY hYL
     refine ⟨Ψ₀.trans h, ?_, ?_, ?_⟩
     · intro x hx
       change h (Ψ₀ x) = x

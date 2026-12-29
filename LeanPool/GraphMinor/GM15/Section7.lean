@@ -1945,11 +1945,7 @@ def GM15Theorem77Statement : Prop :=
     Section7S3 S G T_star (3 * π + 9) k
 
 /-- The retained societies and the local eye segregations together segregate the original graph. -/
-theorem assemble_eye_segregation
-    {S : Type w}
-    [TopologicalSpace S]
-    [T2Space S]
-    {α : Type u}
+theorem assemble_eye_segregation {S : Type w} [TopologicalSpace S] [T2Space S] {α : Type u}
     {β : Type v}
     (G : Graph α β)
     (H : Drawing S)
@@ -1991,10 +1987,8 @@ theorem assemble_eye_segregation
     let S_final : Set (Society α β) := S' ∪ ⋃ i, S_seg' i
     (S_final.Finite) →
     (∀ B ∈ S_final, B.G ≤ G) →
-    (∀ (i : Fin k) {v : α}, v ∈ V((D i).localSociety.G) → ∃ B ∈ S_final, v ∈
-      V(B.G)) →
-    (∀ (i : Fin k) {e : β}, e ∈ E((D i).localSociety.G) → ∃ B ∈ S_final, e ∈
-      E(B.G)) →
+    (∀ (i : Fin k) {v : α}, v ∈ V((D i).localSociety.G) → ∃ B ∈ S_final, v ∈ V(B.G)) →
+    (∀ (i : Fin k) {e : β}, e ∈ E((D i).localSociety.G) → ∃ B ∈ S_final, e ∈ E(B.G)) →
     IsGraphSegregation G S_final := by
   intro G₀ hPair_le hJi_le hPi_le hstar_le S_seg hType_i hBar_i S' S_seg' S_final hFin_final
     hLe_final hCover_star_V hCover_star_E
@@ -2503,49 +2497,33 @@ private theorem large_boundaries_disjoint_of_eye_segregation
     (fun _ hv => ((hType_i j).isSegregation.le B (hLocal j hBj)).vertexSet_mono (B.bar_subset hv))
 
 /-- The construction of XV (7.7), including disjoint boundaries of large societies. -/
-theorem assemble_eye_arrangement :
-  ∀ {S : Type w} [TopologicalSpace S] [T2Space S] {α : Type u} {β : Type v}
-    (G : Graph α β) (H : Drawing S) (η : SpanEmbedding H G)
-    (θ_star θ θ' lam π beta μ k : ℕ)
-    (T_star : Set (Hypergraph α β × Hypergraph α β))
-    (T : Set (Hypergraph S (Set S) × Hypergraph S (Set S)))
-    (d : Set S → Set S → ℕ) (r : Fin k → Set S)
-    (η₀ : SpanEmbedding H (section7G0 G H η d θ' μ r))
-    (S₀ : Set (Society α β)) (α₀_disc : Society α β → Set S) (α₀_pt : α → S)
-    (D : ∀ i : Fin k, Section75EyeData G H η θ_star θ θ' π beta μ T_star T d r S₀ α₀_disc α₀_pt i),
-    IsFlatSpan G H η θ_star θ lam μ T_star T →
-    HasTangleMetric H θ T d →
-    1 ≤ μ → 2 ≤ π → π ≠ 3 → beta = 2 * π + 8 →
-    θ' + 13 * μ + 14 ≤ beta → 100 * beta ≤ θ →
-    Injective r →
-    (∀ i : Fin k, IsDrawingEye G H η θ T (r i)) →
-    (∀ i j : Fin k, i ≠ j → d (r i) (r j) = θ) →
-    (∀ v ∈ H.V, η₀.vMap v = η.vMap v) →
-    (∀ e ∈ H.E, η₀.eMap e = η.eMap e) →
-    IsThreeSegregation (section7G0 G H η d θ' μ r) S₀ →
-    IsTangleLocal (section7G0 G H η d θ' μ r) H η₀ T S₀ →
-    IsSurfaceArrangement S₀ α₀_disc α₀_pt →
-    IsCompatibleWith (section7G0 G H η d θ' μ r) H η₀ S₀ α₀_disc α₀_pt →
-    Pairwise (fun i j : Fin k => Disjoint (D i).Δ (D j).Δ) →
-    (∀ i : Fin k, ∀ P_set : Set (Graph α β),
-      (D i).localSociety.IsCrookedTransaction P_set → P_set.ncard ≠ π) →
-    ∃ (𝒮 : Set (Society α β)) (disc : Society α β → Set S) (pt : α → S),
-      IsCentralSegregation G T_star 𝒮 ∧ IsSegregationOfType G (3 * π + 9) k 𝒮 ∧
-      IsSurfaceArrangement 𝒮 disc pt ∧
-      (∀ A ∈ 𝒮, ∀ B ∈ 𝒮, A ≠ B → 3 < A.Ω.bar.ncard → 3 < B.Ω.bar.ncard →
-        Disjoint A.Ω.bar B.Ω.bar) := by
+theorem assemble_eye_arrangement : ∀ {S : Type w} [TopologicalSpace S] [T2Space S] {α : Type u} {β
+  : Type v} (G : Graph α β) (H : Drawing S) (η : SpanEmbedding H G) (θ_star θ θ' lam π beta μ k :
+  ℕ) (T_star : Set (Hypergraph α β × Hypergraph α β)) (T : Set (Hypergraph S (Set S) × Hypergraph
+  S (Set S))) (d : Set S → Set S → ℕ) (r : Fin k → Set S) (η₀ : SpanEmbedding H (section7G0 G H η
+  d θ' μ r)) (S₀ : Set (Society α β)) (α₀_disc : Society α β → Set S) (α₀_pt : α → S) (D : ∀ i :
+  Fin k, Section75EyeData G H η θ_star θ θ' π beta μ T_star T d r S₀ α₀_disc α₀_pt i), IsFlatSpan
+  G H η θ_star θ lam μ T_star T → HasTangleMetric H θ T d → 1 ≤ μ → 2 ≤ π → π ≠ 3 → beta = 2 * π +
+  8 → θ' + 13 * μ + 14 ≤ beta → 100 * beta ≤ θ → Injective r → (∀ i : Fin k, IsDrawingEye G H η θ
+  T (r i)) → (∀ i j : Fin k, i ≠ j → d (r i) (r j) = θ) → (∀ v ∈ H.V, η₀.vMap v = η.vMap v) → (∀ e
+  ∈ H.E, η₀.eMap e = η.eMap e) → IsThreeSegregation (section7G0 G H η d θ' μ r) S₀ → IsTangleLocal
+  (section7G0 G H η d θ' μ r) H η₀ T S₀ → IsSurfaceArrangement S₀ α₀_disc α₀_pt → IsCompatibleWith
+  (section7G0 G H η d θ' μ r) H η₀ S₀ α₀_disc α₀_pt → Pairwise (fun i j : Fin k => Disjoint (D
+  i).Δ (D j).Δ) → (∀ i : Fin k, ∀ P_set : Set (Graph α β), (D i).localSociety.IsCrookedTransaction
+  P_set → P_set.ncard ≠ π) → ∃ (𝒮 : Set (Society α β)) (disc : Society α β → Set S) (pt : α → S),
+  IsCentralSegregation G T_star 𝒮 ∧ IsSegregationOfType G (3 * π + 9) k 𝒮 ∧ IsSurfaceArrangement 𝒮
+  disc pt ∧ (∀ A ∈ 𝒮, ∀ B ∈ 𝒮, A ≠ B → 3 < A.Ω.bar.ncard → 3 < B.Ω.bar.ncard → Disjoint A.Ω.bar
+  B.Ω.bar) := by
   classical
   intro S _ _ α β G H η θ_star θ θ' lam π beta μ k T_star T d r η₀ S₀ α₀_disc α₀_pt D
     hFlat hMetric hμ1 hπ2 hπ3 hbeta_eq hbeta_ge hθ_ge hr_inj hr_eye hr_dist hη₀_v hη₀_e
     hThree hLocal hArr₀ hCompat₀ hDisj_Δ hno_crooked
-  have hS : IsClosedSurface S :=
-    ⟨hFlat.isSpan.isSurface.1, hFlat.isSpan.isSurface.2.1, fun x =>
+  have hS : IsClosedSurface S := ⟨hFlat.isSpan.isSurface.1, hFlat.isSpan.isSurface.2.1, fun x =>
       by_contra fun hx => Set.eq_empty_iff_forall_notMem.mp hFlat.isSpan.bd_empty x hx⟩
   have hConn : ConnectedSpace S := hFlat.isSpan.isConnected
   have hθ_bound : 2 * (θ' + 12 * μ + 14) + μ ≤ θ := by omega
   have hDisj_star : Pairwise (fun i j : Fin k => Disjoint V((D i).localSociety.G) V((D
-    j).localSociety.G))
-    :=
+    j).localSociety.G)) :=
     theorem_7_6_proof G H η θ_star θ θ' lam π beta μ k T_star T d r η₀ S₀ α₀_disc α₀_pt D
       hFlat hMetric hμ1 hθ_bound hr_inj hr_eye hr_dist hη₀_v hThree hArr₀ hCompat₀ hDisj_Δ
   let G₀ := section7G0 G H η d θ' μ r
@@ -2636,8 +2614,8 @@ theorem assemble_eye_arrangement :
     have he_u : e ∈ E(subgraphSUnion (D i).localSociety.G ((fun B : Society α β => B.G) '' S_seg i))
       := by
       rw [(hType_i i).isSegregation.union_eq]; exact he
-    rw [edgeSet_subgraphSUnion (by rintro _ ⟨B, hB,
-        rfl⟩; exact (hType_i i).isSegregation.le B hB)] at he_u
+    rw [edgeSet_subgraphSUnion
+      (by rintro _ ⟨B, hB, rfl⟩; exact (hType_i i).isSegregation.le B hB)] at he_u
     obtain ⟨_, ⟨B, hB, rfl⟩, heB⟩ := mem_iUnion₂.mp he_u
     obtain ⟨x, _, hxy⟩ := B.G.exists_isLink_of_mem_edgeSet heB
     by_cases hB_S' : B ∈ S'
@@ -2646,8 +2624,7 @@ theorem assemble_eye_arrangement :
   have hSegregation : IsGraphSegregation G S_final := by
     exact assemble_eye_segregation (S := S) (α := α) (β := β) G H η θ_star θ θ' π beta μ k T_star
       T d r η₀ S₀ α₀_disc α₀_pt D hη₀_v hThree hArr₀ hCompat₀ hS hDisj_star hPair_le hJi_le
-      hPi_le hstar_le S_seg hType_i hBar_i hFin_final hLe_final hCover_star_V
-      hCover_star_E
+      hPi_le hstar_le S_seg hType_i hBar_i hFin_final hLe_final hCover_star_V hCover_star_E
   -- Claim (3): `S_final` is of type `(3 * π + 9, k)`.
   have hClaim3 : IsSegregationOfType G (3 * π + 9) k S_final := by
     refine ⟨hSegregation, ?_, ?_⟩
@@ -2669,8 +2646,7 @@ theorem assemble_eye_arrangement :
   have hCentral : IsCentralSegregation G T_star S_final := by
     exact assembled_eye_segregation_is_central (S := S) (α := α) (β := β) G H η θ_star θ θ' lam π
       beta μ k T_star T d r η₀ S₀ α₀_disc α₀_pt D hFlat hMetric hμ1 hπ2 hbeta_eq hθ_ge hr_eye
-      hη₀_v hη₀_e hThree hLocal hCompat₀ hS hθ_bound hJi_le hPi_le S_seg hType_i
-       hClaim3
+      hη₀_v hη₀_e hThree hLocal hCompat₀ hS hθ_bound hJi_le hPi_le S_seg hType_i hClaim3
   -- Define `α_disc` and `α_pt` and prove Claims (5)–(9).
   let α_disc : Society α β → Set S := fun B =>
     if h : ∃ i : Fin k, B ∈ S_seg' i then α_disc_i (Classical.choose h) B else α₀_disc B
@@ -4130,24 +4106,14 @@ private theorem last_split_region_is_eye
     hu₁_V, hu₂_V, hu₃_V, hu₄_V, hNodup4_r₂, hOcc_r₂, hFree4_r₂,
     hDisj_P₁₂_r₂, hP₁_r₂_H', hP₂_r₂_H'⟩
 
-private theorem other_eye_survives_split
-    {S : Type w}
-    [TopologicalSpace S]
-    [T2Space S]
+private theorem other_eye_survives_split {S : Type w} [TopologicalSpace S] [T2Space S]
     {α : Type u}
     {β : Type v}
     (G : Graph α β)
     (H : Drawing S)
     (η : SpanEmbedding H G)
     (θ_star : ℕ)
-    (θ : ℕ)
-    (θ' : ℕ)
-    (lam' : ℕ)
-    (π : ℕ)
-    (beta : ℕ)
-    (μ : ℕ)
-    (τ₂ : ℕ)
-    (k : ℕ)
+    (θ : ℕ) (θ' : ℕ) (lam' : ℕ) (π : ℕ) (beta : ℕ) (μ : ℕ) (τ₂ : ℕ) (k : ℕ)
     (T_star : Set (Hypergraph α β × Hypergraph α β))
     (T : Set (Hypergraph S (Set S) × Hypergraph S (Set S)))
     (d : Set S → Set S → ℕ)
@@ -4270,8 +4236,7 @@ private theorem other_eye_survives_split
       (by rw [singleton_subset_iff]; exact (hv34_mem idx).2.1)
     rw [huv] at hd1
     omega
-  have hPath_to_H' : ∀ {P₀ : Graph α β} {u₀ w₀ : S},
-      u₀ ∈ C.V → w₀ ∈ C.V →
+  have hPath_to_H' : ∀ {P₀ : Graph α β} {u₀ w₀ : S}, u₀ ∈ C.V → w₀ ∈ C.V →
       IsHPathWithEnds G η.imageGraph P₀ (η.vMap u₀) (η.vMap w₀) →
       IsHPathWithEnds G η'.imageGraph P₀ (η'.vMap u₀) (η'.vMap w₀) := by
     intro P₀ u₀ w₀ hu₀C hw₀C hP₀
@@ -4304,8 +4269,7 @@ private theorem other_eye_survives_split
       Set.not_disjoint_iff_nonempty_inter.mp hnot_disj
     obtain ⟨i₁, i₂, _, _, hPm_path⟩ := hP_sub_paths m
     have hdisj_ends : Disjoint ({D_i.clearedEmbedding.vMap u₀, D_i.clearedEmbedding.vMap w₀} : Set
-      α)
-        {D_i.clearedEmbedding.vMap (v_34 i₁), D_i.clearedEmbedding.vMap (v_34 i₂)} := by
+      α) {D_i.clearedEmbedding.vMap (v_34 i₁), D_i.clearedEmbedding.vMap (v_34 i₂)} := by
       refine Set.disjoint_left.mpr ?_
       intro x hx₁ hx₂
       simp only [mem_insert_iff, mem_singleton_iff] at hx₁ hx₂
@@ -4320,16 +4284,14 @@ private theorem other_eye_survives_split
     have hv₂_A : ({v_34 i₂} : Set S) ∈ H.A :=
       Or.inl (Or.inl ⟨v_34 i₂, hSub_cleared.1 (hv34_mem i₂).1, rfl⟩)
     have hd_ri_u₀ : θ - 1 ≤ d (r i) {u₀} := hC_vert_dist u₀ hu₀C
-    have hd_ri_v₂ : d (r i) {v_34 i₂} ≤ 3 * beta + 3 :=
-      D_i.isZone.dist_le {v_34 i₂} hv₂_A
+    have hd_ri_v₂ : d (r i) {v_34 i₂} ≤ 3 * beta + 3 := D_i.isZone.dist_le {v_34 i₂} hv₂_A
         (by rw [singleton_subset_iff]; exact (hv34_mem i₂).2.1)
     have htri_u₀_v₂ := hd_tri (r i) hri_A {v_34 i₂} hv₂_A {u₀} hu₀_A
     have hsymm_u₀_v₂ := hd_symm {v_34 i₂} hv₂_A {u₀} hu₀_A
     have hcomp_val : d {u₀} {v_34 i₂} ≤ D_i.d₁ {u₀} {v_34 i₂} + (4 * (3 * beta + 3) + 2) := by
       have hcomp := D_i.isRearranged.isCompression.dist_le u₀ (v_34 i₂)
       rwa [pointDist_eq_of_mem_atom (d := d) hu₀_A hv₂_A (mem_singleton _) (mem_singleton _),
-        pointDist_eq_of_mem_atom (d := D_i.d₁)
-          (Or.inl (Or.inl ⟨u₀, (hCV_H₁ u₀ hu₀C).1, rfl⟩))
+        pointDist_eq_of_mem_atom (d := D_i.d₁) (Or.inl (Or.inl ⟨u₀, (hCV_H₁ u₀ hu₀C).1, rfl⟩))
           (Or.inl (Or.inl ⟨v_34 i₂, (hv34_mem i₂).1, rfl⟩))
           (mem_singleton _) (mem_singleton _)] at hcomp
     have hStep_Λ : IsMuSteppedSpan G (clearedSubdrawing H D_i.Λ) D_i.clearedEmbedding D_i.d₁ μ :=

@@ -239,13 +239,8 @@ private theorem ncard_attachments_areaGraph_le
     have h3 := ncard_image_le (f := π.nodeVertex) hNF_fin
     omega
 
-private theorem nontrivial_cell_partition_determines_disc_side
-    {α : Type u}
-    {β : Type v}
-    {G : Hypergraph α β}
-    {𝒯 : Set (Hypergraph α β × Hypergraph α β)}
-    {θ : ℕ}
-    {p : ℕ}
+private theorem nontrivial_cell_partition_determines_disc_side {α : Type u} {β : Type v}
+    {G : Hypergraph α β} {𝒯 : Set (Hypergraph α β × Hypergraph α β)} {θ : ℕ} {p : ℕ}
     (h𝒯 : IsTangle G θ 𝒯)
     (π : Portrayal G)
     (htrue : π.IsTrue 𝒯)
@@ -255,10 +250,7 @@ private theorem nontrivial_cell_partition_determines_disc_side
     {A : Hypergraph α β}
     {B : Hypergraph α β}
     (hord : A.separationOrder B + 4 * p + 3 < θ)
-    {c₀ : Set π.S}
-    (hc₀ : c₀ ∈ π.Γ.C)
-    {I : Set (Set π.S)}
-    {J : Set (Set π.S)}
+    {c₀ : Set π.S} (hc₀ : c₀ ∈ π.Γ.C) {I : Set (Set π.S)} {J : Set (Set π.S)}
     (hcov : I ∪ J = π.Γ.C)
     (hdisj : Disjoint I J)
     (hc₀I : c₀ ∈ I)
@@ -295,10 +287,8 @@ private theorem nontrivial_cell_partition_determines_disc_side
   let Y := {n | n ∈ π.Γ.N ∧ π.nodeVertex n ∈ B.vertexSet}
   -- Case `π.Γ.tildeOfCells J ≠ π.Γ.N`: apply (11.1).
   obtain ⟨htIJ_eq3, Δ, hΔ, hΔ_cells, hΔ_small, hΔ_cases⟩ :=
-    theorem_11_1_proof h𝒯 π htrue hred hwarp hθ
-      hcov hdisj htI_ne_N htJ_ne_N (by omega)
-  have hXY_eq3 : (X ∩ Y).ncard = 3 :=
-    Nat.le_antisymm (hXY_le.trans hc₀_le3) (htIJ_eq3 ▸ htIJ_le)
+    theorem_11_1_proof h𝒯 π htrue hred hwarp hθ hcov hdisj htI_ne_N htJ_ne_N (by omega)
+  have hXY_eq3 : (X ∩ Y).ncard = 3 := Nat.le_antisymm (hXY_le.trans hc₀_le3) (htIJ_eq3 ▸ htIJ_le)
   have hc₀_eq3 : (tilde c₀).ncard = 3 := by omega
   have hcard_eq : {n ∈ π.Γ.N | π.nodeVertex n ∈ (A ∩ B).vertexSet}.ncard = (tilde c₀).ncard := by
     rw [← hXY_eq, hXY_eq3, hc₀_eq3]
@@ -319,8 +309,7 @@ private theorem nontrivial_cell_partition_determines_disc_side
       exact hnXY.2
     · exact hnJ
   -- Show `{c ∈ π.Γ.C | c ⊆ Δ} = I` using (4.3) applied to `A ∪ π.areaGraph Δ`.
-  have hbd_card :
-      (IsOArc (discBd Δ) ∧ π.Γ.IsNormal (discBd Δ) ∧ (π.Γ.N ∩ discBd Δ).ncard = 3) ∨
+  have hbd_card : (IsOArc (discBd Δ) ∧ π.Γ.IsNormal (discBd Δ) ∧ (π.Γ.N ∩ discBd Δ).ncard = 3) ∨
       (∃ F : Set π.S, ∃ n₁ n₂ : π.S,
         IsLineWithEnds F n₁ n₂ ∧ π.Γ.IsNormal F ∧ F ∩ bd π.S = {n₁, n₂} ∧
         F ⊆ discBd Δ ∧ discBd Δ ⊆ F ∪ bd π.S ∧ (π.Γ.N ∩ F).ncard = 3) := by
@@ -338,13 +327,11 @@ private theorem nontrivial_cell_partition_determines_disc_side
       (ncard_le_ncard hsub (attachments_finite.union attachments_finite)).trans
         (ncard_union_le _ _)
     omega
-  have hAΔ_small : IsSmallWrt 𝒯 (A ∪ π.areaGraph Δ) :=
-    hA_small.union h𝒯 hΔ_small (by omega)
+  have hAΔ_small : IsSmallWrt 𝒯 (A ∪ π.areaGraph Δ) := hA_small.union h𝒯 hΔ_small (by omega)
   have hex_n₀ : ∃ n₀ ∈ π.domγ, π.nodeVertex n₀ ∉ (A ∪ π.areaGraph Δ).vertexSet := by
     by_contra hnot
     push Not at hnot
-    exact theorem_4_3_proof h𝒯 π htrue.1 hwarp
-      ⟨A ∪ π.areaGraph Δ, hAΔ_small, by omega, hnot⟩
+    exact theorem_4_3_proof h𝒯 π htrue.1 hwarp ⟨A ∪ π.areaGraph Δ, hAΔ_small, by omega, hnot⟩
   obtain ⟨n₀, hn₀γ, hn₀_not⟩ := hex_n₀
   have hn₀N : n₀ ∈ π.Γ.N := π.domγ_subset hn₀γ
   have hn₀_notX : n₀ ∉ X := fun h => hn₀_not (Or.inl h.2)
@@ -355,8 +342,7 @@ private theorem nontrivial_cell_partition_determines_disc_side
   have hc₁J : c₁ ∈ J := (hcov ▸ hc₁).resolve_left hc₁_notI
   have hc₁_notΔ : ¬ c₁ ⊆ Δ := by
     intro hc₁Δ
-    have hv_c₁ : π.nodeVertex n₀ ∈ (π.cellGraph c₁).vertexSet :=
-      π.p2 c₁ hc₁ n₀ ⟨hn₀_c₁, hn₀γ⟩
+    have hv_c₁ : π.nodeVertex n₀ ∈ (π.cellGraph c₁).vertexSet := π.p2 c₁ hc₁ n₀ ⟨hn₀_c₁, hn₀γ⟩
     have hv_Δ : π.nodeVertex n₀ ∈ (π.areaGraph Δ).vertexSet :=
       mem_biUnion ⟨⟨hc₁, hc₁Δ⟩, hc₁⟩ hv_c₁
     exact hn₀_not (Or.inr hv_Δ)
@@ -2477,29 +2463,20 @@ private theorem circumnavigation_image_intersection_on_both_borders
 /-- **Graph Minors XVII, (11.6)** (page 194):
 "$|V(A \cap B) - S| \le |\tilde{c}_0|$, and if equality holds then*
 $$|V(A \cap B) \cap S| = |V(\alpha(c_0) \cap \alpha(-c_0)) \cap S|.$$" -/
-theorem theorem_11_6_proof
-    {α : Type u} {β : Type v} {G : Hypergraph α β}
-    {𝒯 : Set (Hypergraph α β × Hypergraph α β)} {θ p : ℕ}
-    (h𝒯 : IsTangle G θ 𝒯) (π : Portrayal G)
-    (htrue : π.IsTrue 𝒯)
-    (hred : π.IsRedundant 𝒯 θ (2 * p + 3))
-    (hwarp : π.warp ≤ p)
-    (hθ : 4 * p + 5 < θ)
-    (sys : π.SystemOfStandardLinkages)
-    {c₀ : Set π.S} (hc₀ : c₀ ∈ π.Γ.C)
-    {A B : Hypergraph α β} (hAB : (A, B) ∈ 𝒯)
-    (hc₀A : π.cellGraph c₀ ≤ A)
+theorem theorem_11_6_proof {α : Type u} {β : Type v} {G : Hypergraph α β}
+    {𝒯 : Set (Hypergraph α β × Hypergraph α β)} {θ p : ℕ} (h𝒯 : IsTangle G θ 𝒯) (π : Portrayal G)
+    (htrue : π.IsTrue 𝒯) (hred : π.IsRedundant 𝒯 θ (2 * p + 3)) (hwarp : π.warp ≤ p)
+    (hθ : 4 * p + 5 < θ) (sys : π.SystemOfStandardLinkages) {c₀ : Set π.S} (hc₀ : c₀ ∈ π.Γ.C)
+    {A B : Hypergraph α β} (hAB : (A, B) ∈ 𝒯) (hc₀A : π.cellGraph c₀ ≤ A)
     (hle : separationOrder A B ≤ ((π.cellGraph c₀).vertexSet ∩ π.otherVertices c₀).ncard) :
     ((A ∩ B).vertexSet \ sys.S).ncard ≤ (tilde c₀).ncard ∧
-      (((A ∩ B).vertexSet \ sys.S).ncard = (tilde c₀).ncard →
-        ((A ∩ B).vertexSet ∩ sys.S).ncard =
+      (((A ∩ B).vertexSet \ sys.S).ncard = (tilde c₀).ncard → ((A ∩ B).vertexSet ∩ sys.S).ncard =
           (((π.cellGraph c₀).vertexSet ∩ π.otherVertices c₀) ∩ sys.S).ncard) := by
   classical
   have : CompactSpace π.S := π.isSurface.1
   have : T2Space π.S := π.isSurface.2.1
   have : ConnectedSpace π.S := π.connected
-  have hdom : π.domγ = π.Γ.N :=
-    theorem_8_4_proof h𝒯 π htrue hred hwarp hθ
+  have hdom : π.domγ = π.Γ.N := theorem_8_4_proof h𝒯 π htrue hred hwarp hθ
   have hsep : G.IsSeparation A B := h𝒯.isSeparation hAB
   set X := (A ∩ B).vertexSet
   set Y := (π.cellGraph c₀).vertexSet ∩ π.otherVertices c₀
@@ -2550,8 +2527,7 @@ theorem theorem_11_6_proof
       let n₁ := (sys.E Θ hΘ).node i₀
       let n₂ := (sys.E Θ hΘ).node (cyclicSucc hk_pos i₀)
       have hbd_props := sys.border_cell_properties h𝒯 π htrue hred hwarp hθ hΘ i₀
-      obtain ⟨hcard, hbs₁_sub, _⟩ :=
-        sys.borderSet_subset_cellSet h𝒯 π htrue hred hwarp hθ hΘ i₀
+      obtain ⟨hcard, hbs₁_sub, _⟩ := sys.borderSet_subset_cellSet h𝒯 π htrue hred hwarp hθ hΘ i₀
       have hY_inter : Y ∩ sys.S = π.borderSet n₁ ∪ π.borderSet n₂ := by
         dsimp only [Y]
         rw [← hi₀_eq]
@@ -2559,8 +2535,7 @@ theorem theorem_11_6_proof
       have hΘ_bd : Θ ⊆ bd π.S := connectedComponentIn_subset (bd π.S) x₀
       have hn₁_bd : n₁ ∈ π.Γ.N ∩ bd π.S :=
         ⟨((sys.E Θ hΘ).node_mem i₀).1, hΘ_bd ((sys.E Θ hΘ).node_mem i₀).2⟩
-      have hn₂_bd : n₂ ∈ π.Γ.N ∩ bd π.S :=
-        ⟨((sys.E Θ hΘ).node_mem (cyclicSucc hk_pos i₀)).1,
+      have hn₂_bd : n₂ ∈ π.Γ.N ∩ bd π.S := ⟨((sys.E Θ hΘ).node_mem (cyclicSucc hk_pos i₀)).1,
           hΘ_bd ((sys.E Θ hΘ).node_mem (cyclicSucc hk_pos i₀)).2⟩
       have hbs₁_fin : (π.borderSet n₁).Finite := π.borderSet_finite hn₁_bd
       have hbs₂_fin : (π.borderSet n₂).Finite := π.borderSet_finite hn₂_bd
@@ -2576,17 +2551,13 @@ theorem theorem_11_6_proof
         change X.ncard ≤ Y.ncard at hle
         change X.ncard ≤ 2 * p + 3
         omega
-      have hne_nil : ∀ w ∈ π.borderSet n₁,
-          ((sys.SL Θ hΘ).circWalk i₀ w (π.Γ.N ∩ Θ).ncard).support.tail ≠ [] :=
-        fun w hw => (sys.SL Θ hΘ).support_tail_circWalk_ne_nil
-          h𝒯 htrue.1 hwarp hred (by omega) (by omega) hcard i₀ hw
-      have hex_walk : ∀ u : π.borderSet n₁,
-          ∃ (L₁ L₂ : List α) (m a b : α),
-            ((sys.SL Θ hΘ).circWalk i₀ u.val (π.Γ.N ∩ Θ).ncard).support.tail = L₁ ++ m :: L₂ ∧
-            (∀ x ∈ L₁, x ∈ A.vertexSet) ∧
-            m ∉ A.vertexSet ∧
-            a ∈ X ∧ ((L₁ = [] ∧ a = u.val) ∨ a ∈ L₁) ∧
-            b ∈ X ∧ b ∈ L₂ ∧ (sys.SL Θ hΘ).traceVertex i₀ u.val (π.Γ.N ∩ Θ).ncard ∈ L₂ := by
+      have hne_nil : ∀ w ∈ π.borderSet n₁, ((sys.SL Θ hΘ).circWalk i₀ w (π.Γ.N ∩
+        Θ).ncard).support.tail ≠ [] := fun w hw => (sys.SL Θ hΘ).support_tail_circWalk_ne_nil h𝒯
+        htrue.1 hwarp hred (by omega) (by omega) hcard i₀ hw
+      have hex_walk : ∀ u : π.borderSet n₁, ∃ (L₁ L₂ : List α) (m a b : α), ((sys.SL Θ
+          hΘ).circWalk i₀ u.val (π.Γ.N ∩ Θ).ncard).support.tail = L₁ ++ m :: L₂ ∧ (∀ x ∈ L₁, x ∈
+          A.vertexSet) ∧ m ∉ A.vertexSet ∧ a ∈ X ∧ ((L₁ = [] ∧ a = u.val) ∨ a ∈ L₁) ∧ b ∈ X ∧ b ∈
+          L₂ ∧ (sys.SL Θ hΘ).traceVertex i₀ u.val (π.Γ.N ∩ Θ).ncard ∈ L₂ := by
         exact circumnavigation_walk_crosses_separation (α := α) (β := β) (G := G) (𝒯 := 𝒯) (θ :=
           θ) (p := p) h𝒯 π htrue hred hwarp hθ sys (A := A) (B := B) hAB hsep   Θ hΘ
           i₀  hcard hbs₁_sub_A hord_le
@@ -2628,8 +2599,7 @@ theorem theorem_11_6_proof
             := A) hc₀A X Θ hΘ i₀ hi₀_eq   hcard L₁_fn L₂_fn m_fn a_fn b_fn hwalk_spec
         have ha_nonnil_case : ∀ u : π.borderSet n₁, L₁_fn u ≠ [] →
             a_fn u ∈ ((sys.SL Θ hΘ).circWalk i₀ u.val (π.Γ.N ∩ Θ).ncard).support.tail ∧
-            a_fn u ≠ b_fn u ∧
-            a_fn u ∉ π.borderSet n₁ := by
+            a_fn u ≠ b_fn u ∧ a_fn u ∉ π.borderSet n₁ := by
           exact nonempty_prefix_has_distinct_interior_start (α := α) (β := β) (G := G) π sys (A :=
             A) X Θ hΘ i₀  hcard hne_nil L₁_fn L₂_fn m_fn a_fn b_fn hwalk_spec
         have ha_inj : InjOn a_map (π.borderSet n₁) := by
@@ -2642,8 +2612,7 @@ theorem theorem_11_6_proof
           by_contra hne
           exact (sys.SL Θ hΘ).disjoint_support_tail_circWalk hcard i₀ hu₁ hu₂ hne
             (hb_in_tail ⟨u₁, hu₁⟩) (hEq ▸ hb_in_tail ⟨u₂, hu₂⟩)
-        have hinter_ab_sub :
-            (a_map '' π.borderSet n₁) ∩ (b_map '' π.borderSet n₁) ⊆
+        have hinter_ab_sub : (a_map '' π.borderSet n₁) ∩ (b_map '' π.borderSet n₁) ⊆
               π.borderSet n₁ ∩ π.borderSet n₂ := by
           exact circumnavigation_image_intersection_on_both_borders (α := α) (β := β) (G := G) π
             sys Θ hΘ i₀  n₂ hcard L₁_fn a_fn b_fn   a_map (fun _ h => dite_eq_left h) b_map
@@ -2653,10 +2622,8 @@ theorem theorem_11_6_proof
         set B_set := b_map '' π.borderSet n₁
         have hA_fin : A_set.Finite := hbs₁_fin.image a_map
         have hB_fin : B_set.Finite := hbs₁_fin.image b_map
-        have hA_card : A_set.ncard = π.warpAt Θ := by
-          rw [ha_inj.ncard_image, hcard i₀]
-        have hB_card : B_set.ncard = π.warpAt Θ := by
-          rw [hb_inj.ncard_image, hcard i₀]
+        have hA_card : A_set.ncard = π.warpAt Θ := by rw [ha_inj.ncard_image, hcard i₀]
+        have hB_card : B_set.ncard = π.warpAt Θ := by rw [hb_inj.ncard_image, hcard i₀]
         have hbs₁_card : (π.borderSet n₁).ncard = π.warpAt Θ := hcard i₀
         have hbs₂_card : (π.borderSet n₂).ncard = π.warpAt Θ := hcard (cyclicSucc hk_pos i₀)
         have hinter_card_le : (A_set ∩ B_set).ncard ≤ (π.borderSet n₁ ∩ π.borderSet n₂).ncard :=
@@ -2687,8 +2654,7 @@ theorem theorem_11_6_proof
         rw [hY_inter, not_nonempty_iff_eq_empty.mp hbs₁_ne, hbs₂_empty, empty_union, ncard_empty]
         exact Nat.zero_le _
     · have hint_props := sys.internal_cell_properties h𝒯 π htrue hred hwarp hθ hc₀ hbd
-      have hY_inter_empty : Y ∩ sys.S = ∅ :=
-        (hint_props.2.mono_left inter_subset_left).inter_eq
+      have hY_inter_empty : Y ∩ sys.S = ∅ := (hint_props.2.mono_left inter_subset_left).inter_eq
       rw [hY_inter_empty, ncard_empty]
       exact Nat.zero_le _
   change X.ncard ≤ Y.ncard at hle
@@ -2849,13 +2815,9 @@ private theorem separation_vertices_partition_off_linkages
 
 /-- **Graph Minors XVII, (11.7)** (page 195):
 "$|V(A \cap B)| = |V(\alpha(c_0) \cap \alpha(-c_0))|.$" -/
-theorem theorem_11_7_proof
-    {α : Type u} {β : Type v} {G : Hypergraph α β}
-    {𝒯 : Set (Hypergraph α β × Hypergraph α β)} {θ p : ℕ}
-    (h𝒯 : IsTangle G θ 𝒯) (π : Portrayal G)
-    (htrue : π.IsTrue 𝒯)
-    (hred : π.IsRedundant 𝒯 θ (2 * p + 4))
-    (hwarp : π.warp ≤ p)
+theorem theorem_11_7_proof {α : Type u} {β : Type v} {G : Hypergraph α β}
+    {𝒯 : Set (Hypergraph α β × Hypergraph α β)} {θ p : ℕ} (h𝒯 : IsTangle G θ 𝒯) (π : Portrayal G)
+    (htrue : π.IsTrue 𝒯) (hred : π.IsRedundant 𝒯 θ (2 * p + 4)) (hwarp : π.warp ≤ p)
     (hθ : 6 * p + 8 < θ)
     {c₀ : Set π.S} (hc₀ : c₀ ∈ π.Γ.C)
     {A B : Hypergraph α β} (hAB : (A, B) ∈ 𝒯)
@@ -2868,18 +2830,14 @@ theorem theorem_11_7_proof
   have hp_pos : 1 ≤ p := π.one_le_warp.trans hwarp
   have hred23 : π.IsRedundant 𝒯 θ (2 * p + 3) := hred.mono (by omega)
   have hθ45 : 4 * p + 5 < θ := by omega
-  have hdom : π.domγ = π.Γ.N :=
-    theorem_8_4_proof
-      h𝒯 π htrue hred23 hwarp hθ45
+  have hdom : π.domγ = π.Γ.N := theorem_8_4_proof h𝒯 π htrue hred23 hwarp hθ45
   obtain ⟨sys⟩ := exists_systemOfStandardLinkages h𝒯 π htrue hred23 hwarp hθ45
   have hsep : G.IsSeparation A B := h𝒯.isSeparation hAB
   have h116 := theorem_11_6_proof h𝒯 π htrue hred23 hwarp hθ45 sys hc₀ hAB hc₀A hle
   have h115 := theorem_11_5_proof h𝒯 π htrue hred23 hwarp hθ45 sys hsep
   set D := π.crossingCells A B
   have hD_fin : D.Finite := π.Γ.finite_cells.subset fun _ hd => hd.1.1
-  have hex_nd : ∀ d : D, ∃ n : π.S,
-      n ∈ tilde d.val ∧
-      π.nodeVertex n ∉ (A ∩ B).vertexSet ∧
+  have hex_nd : ∀ d : D, ∃ n : π.S, n ∈ tilde d.val ∧ π.nodeVertex n ∉ (A ∩ B).vertexSet ∧
       (π.gammaImage (tilde d.val) ⊆ insert (π.nodeVertex n) A.vertexSet ∨
        π.gammaImage (tilde d.val) ⊆ insert (π.nodeVertex n) B.vertexSet) := by
     exact distinct_nodes_for_dual_vertices π hdom hsep
@@ -2976,22 +2934,19 @@ theorem theorem_11_7_proof
     rintro c ⟨hcC, hnotI⟩
     by_contra hnotB'
     exact hnotI ⟨hcC, Or.inr hnotB'⟩
-  have hN_A'B'_eq :
-      {n ∈ π.Γ.N | π.nodeVertex n ∈ (A' ∩ B').vertexSet} =
+  have hN_A'B'_eq : {n ∈ π.Γ.N | π.nodeVertex n ∈ (A' ∩ B').vertexSet} =
         {n ∈ π.Γ.N | π.nodeVertex n ∈ (A ∩ B).vertexSet} ∪ N_D := by
     ext n
     simp only [mem_ofPred_eq, hAB'_V, mem_union]
     constructor
     · rintro ⟨hnN, hnAB | ⟨m, hm_ND, hEq⟩⟩
       · exact Or.inl ⟨hnN, hnAB⟩
-      · have hm_eq : m = n :=
-          π.nodeVertex_injOn (hdom ▸ hND_sub_N hm_ND) (hdom ▸ hnN) hEq
+      · have hm_eq : m = n := π.nodeVertex_injOn (hdom ▸ hND_sub_N hm_ND) (hdom ▸ hnN) hEq
         exact Or.inr (hm_eq ▸ hm_ND)
     · rintro (⟨hnN, hnAB⟩ | hn_ND)
       · exact ⟨hnN, Or.inl hnAB⟩
       · exact ⟨hND_sub_N hn_ND, Or.inr ⟨n, hn_ND, rfl⟩⟩
-  have hN_AB_card_eq :
-      {n ∈ π.Γ.N | π.nodeVertex n ∈ (A ∩ B).vertexSet}.ncard =
+  have hN_AB_card_eq : {n ∈ π.Γ.N | π.nodeVertex n ∈ (A ∩ B).vertexSet}.ncard =
         ((A ∩ B).vertexSet ∩ π.gammaImage π.Γ.N).ncard := by
     have himg : π.nodeVertex '' {n ∈ π.Γ.N | π.nodeVertex n ∈ (A ∩ B).vertexSet} =
         (A ∩ B).vertexSet ∩ π.gammaImage π.Γ.N := by
@@ -2999,17 +2954,14 @@ theorem theorem_11_7_proof
       simp only [mem_image, mem_ofPred_eq, mem_inter_iff, Portrayal.gammaImage]
       exact ⟨fun ⟨n, ⟨hnN, hvAB⟩, hEq⟩ => ⟨hEq ▸ hvAB, n, ⟨hnN, hdom ▸ hnN⟩, hEq⟩,
         fun ⟨hvAB, n, ⟨hnN, _⟩, hEq⟩ => ⟨n, ⟨hnN, hEq.symm ▸ hvAB⟩, hEq⟩⟩
-    have hsub : {n ∈ π.Γ.N | π.nodeVertex n ∈ (A ∩ B).vertexSet} ⊆ π.domγ :=
-      fun _ h => hdom ▸ h.1
+    have hsub : {n ∈ π.Γ.N | π.nodeVertex n ∈ (A ∩ B).vertexSet} ⊆ π.domγ := fun _ h => hdom ▸ h.1
     rw [← himg, (π.nodeVertex_injOn.mono hsub).ncard_image]
-  have hsplit_AB_diff_S :
-      ((A ∩ B).vertexSet ∩ π.gammaImage π.Γ.N).ncard +
+  have hsplit_AB_diff_S : ((A ∩ B).vertexSet ∩ π.gammaImage π.Γ.N).ncard +
         ((A ∩ B).vertexSet \ (sys.S ∪ π.gammaImage π.Γ.N)).ncard =
       ((A ∩ B).vertexSet \ sys.S).ncard := by
     exact separation_vertices_partition_off_linkages (α := α) (β := β) (G := G) (𝒯 := 𝒯) (θ := θ)
       (p := p) h𝒯 π htrue hwarp (A := A) (B := B) hred23 hθ45 sys
-  have hN_A'B'_le_diff :
-      {n ∈ π.Γ.N | π.nodeVertex n ∈ (A' ∩ B').vertexSet}.ncard ≤
+  have hN_A'B'_le_diff : {n ∈ π.Γ.N | π.nodeVertex n ∈ (A' ∩ B').vertexSet}.ncard ≤
         ((A ∩ B).vertexSet \ sys.S).ncard := by
     rw [hN_A'B'_eq]
     have hle_u := ncard_union_le {n ∈ π.Γ.N | π.nodeVertex n ∈ (A ∩ B).vertexSet} N_D

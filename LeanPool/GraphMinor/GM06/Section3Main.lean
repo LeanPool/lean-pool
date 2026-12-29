@@ -528,8 +528,7 @@ theorem isFeasible_of_isCrossFree_of_chainRedundancy_nonneg {S : Type u} [Topolo
       have h_card_coe : Nat.card (graphComponents G.toGraph) = k :=
         Nat.card_coe_set_eq (graphComponents G.toGraph)
       have : Finite (graphComponents G.toGraph) := h_comps_fin.to_subtype
-      let enum : Fin k ≃ graphComponents G.toGraph :=
-        (Finite.equivFinOfCardEq h_card_coe).symm
+      let enum : Fin k ≃ graphComponents G.toGraph := (Finite.equivFinOfCardEq h_card_coe).symm
       let G_comp : Fin k → Graph S (Set S) := fun i => (enum i).val
       let Δ_part : Fin k → Set (Set S) := fun i => {δ ∈ Δ | δ ⊆ V(G_comp i)}
       have hinj_G : InjOn G_comp univ := by
@@ -569,14 +568,10 @@ theorem isFeasible_of_isCrossFree_of_chainRedundancy_nonneg {S : Type u} [Topolo
         rw [not_nonempty_iff_eq_empty] at hemp
         exact h_int ⟨G_comp i, hCi_mem, hemp⟩
       let G_i := induceDrawing G V(G_comp i)
-      have hGi_toGraph : G_i.toGraph = G_comp i :=
-        induceDrawing_toGraph_of_component G hCi_mem
-      have hProper_i : G_i.IsProper :=
-        induceDrawing_isProper G hProper hCi_mem.1.vertexSet_mono
-      have hSub_i : G_i.IsSubdrawing G :=
-        induceDrawing_isSubdrawing G hCi_mem.1.vertexSet_mono
-      have hGi_V : G_i.V = V(G_comp i) :=
-        induceDrawing_V G hCi_mem.1.vertexSet_mono
+      have hGi_toGraph : G_i.toGraph = G_comp i := induceDrawing_toGraph_of_component G hCi_mem
+      have hProper_i : G_i.IsProper := induceDrawing_isProper G hProper hCi_mem.1.vertexSet_mono
+      have hSub_i : G_i.IsSubdrawing G := induceDrawing_isSubdrawing G hCi_mem.1.vertexSet_mono
+      have hGi_V : G_i.V = V(G_comp i) := induceDrawing_V G hCi_mem.1.vertexSet_mono
       have hlt_i : G_i.V.ncard + G_i.R.ncard < n := by
         let j : Fin k := ⟨(i.val + 1) % k, Nat.mod_lt _ (by omega)⟩
         have hij : i ≠ j := by

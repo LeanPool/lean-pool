@@ -740,29 +740,20 @@ private theorem upper_vertex_times_biject_later_indices {m r : ℕ} (hrm : r ≤
 $|V(G) \cap I|$ minimum. Choose $z \in I - U(G)$ such that the two components of $I - \{z\}$ both
 contain at least $r$ vertices.. Let $I_1, I_2$ be the two components of $I - \{z\}$, numbered so
 that $I_j$ meets $F_{3-j} \ (j = 1, 2)$." -/
-theorem exists_minimal_line_and_split {S : Type u} [TopologicalSpace S] [T2Space S]
-    (G : Drawing S) {F₁ F₂ : Set S} (hO₁ : IsOArc F₁) (hO₂ : IsOArc F₂) (hDisj : Disjoint F₁ F₂)
-    {r : ℕ} (hr : 1 ≤ r)
-    (hex : ∃ F : Set S, G.IsNormal F ∧ IsLine F ∧ (F ∩ F₁).Nonempty ∧ (F ∩ F₂).Nonempty)
-    (hLine : ∀ F : Set S, G.IsNormal F → IsLine F → (F ∩ F₁).Nonempty → (F ∩ F₂).Nonempty →
-      2 * r ≤ (G.V ∩ F).ncard) :
-    ∃ (I barI₁ barI₂ : Set S) (u v z : S) (m : ℕ),
-      IsLineWithEnds I u v ∧ u ∈ F₂ ∧ v ∈ F₁ ∧
-      Disjoint (I \ {u, v}) (F₁ ∪ F₂) ∧
-      G.IsNormal I ∧ G.IsNormal barI₁ ∧ G.IsNormal barI₂ ∧
-      IsLineWithEnds barI₁ u z ∧ IsLineWithEnds barI₂ z v ∧
-      barI₁ ⊆ I ∧ barI₂ ⊆ I ∧ barI₁ ∪ barI₂ = I ∧
-      z ∈ I \ (G.U ∪ {u, v}) ∧
-      u ∈ barI₁ ∩ F₂ ∧ Disjoint barI₁ F₁ ∧
-      v ∈ barI₂ ∩ F₁ ∧ Disjoint barI₂ F₂ ∧
-      2 * r ≤ m ∧
-      (G.V ∩ I).ncard = m ∧ (G.V ∩ barI₁).ncard = r ∧ (G.V ∩ barI₂).ncard = m - r ∧
-      (∀ F : Set S, G.IsNormal F → IsLine F → (F ∩ F₁).Nonempty → (F ∩ F₂).Nonempty →
-        m ≤ (G.V ∩ F).ncard) := by
+theorem exists_minimal_line_and_split {S : Type u} [TopologicalSpace S] [T2Space S] (G : Drawing
+    S) {F₁ F₂ : Set S} (hO₁ : IsOArc F₁) (hO₂ : IsOArc F₂) (hDisj : Disjoint F₁ F₂) {r : ℕ} (hr :
+    1 ≤ r) (hex : ∃ F : Set S, G.IsNormal F ∧ IsLine F ∧ (F ∩ F₁).Nonempty ∧ (F ∩ F₂).Nonempty)
+    (hLine : ∀ F : Set S, G.IsNormal F → IsLine F → (F ∩ F₁).Nonempty → (F ∩ F₂).Nonempty → 2 * r
+    ≤ (G.V ∩ F).ncard) : ∃ (I barI₁ barI₂ : Set S) (u v z : S) (m : ℕ), IsLineWithEnds I u v ∧ u ∈
+    F₂ ∧ v ∈ F₁ ∧ Disjoint (I \ {u, v}) (F₁ ∪ F₂) ∧ G.IsNormal I ∧ G.IsNormal barI₁ ∧ G.IsNormal
+    barI₂ ∧ IsLineWithEnds barI₁ u z ∧ IsLineWithEnds barI₂ z v ∧ barI₁ ⊆ I ∧ barI₂ ⊆ I ∧ barI₁ ∪
+    barI₂ = I ∧ z ∈ I \ (G.U ∪ {u, v}) ∧ u ∈ barI₁ ∩ F₂ ∧ Disjoint barI₁ F₁ ∧ v ∈ barI₂ ∩ F₁ ∧
+    Disjoint barI₂ F₂ ∧ 2 * r ≤ m ∧ (G.V ∩ I).ncard = m ∧ (G.V ∩ barI₁).ncard = r ∧ (G.V ∩
+    barI₂).ncard = m - r ∧ (∀ F : Set S, G.IsNormal F → IsLine F → (F ∩ F₁).Nonempty → (F ∩
+    F₂).Nonempty → m ≤ (G.V ∩ F).ncard) := by
   classical
-  let S_lines : Set ℕ :=
-    {n : ℕ | ∃ F : Set S, G.IsNormal F ∧ IsLine F ∧ (F ∩ F₁).Nonempty ∧ (F ∩ F₂).Nonempty ∧
-      (G.V ∩ F).ncard = n}
+  let S_lines : Set ℕ := {n : ℕ | ∃ F : Set S, G.IsNormal F ∧ IsLine F ∧ (F ∩ F₁).Nonempty ∧ (F ∩
+    F₂).Nonempty ∧ (G.V ∩ F).ncard = n}
   have hS_ne : S_lines.Nonempty := by
     obtain ⟨F, hFn, hFl, hF1, hF2⟩ := hex
     exact ⟨(G.V ∩ F).ncard, F, hFn, hFl, hF1, hF2, rfl⟩
@@ -791,8 +782,7 @@ theorem exists_minimal_line_and_split {S : Type u} [TopologicalSpace S] [T2Space
   have h1F₁ : g₁ 1 ∈ F₁ := by
     change (f₁ 1).val ∈ F₁
     rwa [hf₁1]
-  obtain ⟨a, b, hab, haF₂, hbF₁, hgap⟩ :=
-    exists_parameter_gap hF₂_cl hF₁_cl hDisj.symm h0F₂ h1F₁
+  obtain ⟨a, b, hab, haF₂, hbF₁, hgap⟩ := exists_parameter_gap hF₂_cl hF₁_cl hDisj.symm h0F₂ h1F₁
   let I : Set S := g₁ '' Icc a b
   let u : S := g₁ a
   let v : S := g₁ b
@@ -838,8 +828,7 @@ theorem exists_minimal_line_and_split {S : Type u} [TopologicalSpace S] [T2Space
   have hTV_ncard : T_V.ncard = m := by
     rw [← ncard_image_of_injective T_V hg_inj, hTV_img, hI_ncard]
   let L : Finset unitInterval := hTV_fin.toFinset
-  have hL_card : L.card = m := by
-    rw [← hTV_ncard, Set.ncard_eq_toFinset_card T_V hTV_fin]
+  have hL_card : L.card = m := by rw [← hTV_ncard, Set.ncard_eq_toFinset_card T_V hTV_fin]
   let emb : Fin m ↪o unitInterval := L.orderEmbOfFin hL_card
   have hemb_mem : ∀ i : Fin m, emb i ∈ T_V := fun i =>
     (hTV_fin.mem_toFinset).mp (L.orderEmbOfFin_mem hL_card i)
@@ -886,8 +875,7 @@ theorem exists_minimal_line_and_split {S : Type u} [TopologicalSpace S] [T2Space
   have hbarI₂_sub : barI₂ ⊆ I := by
     rw [← hg_range]
     exact image_subset_range g _
-  have hbar_union : barI₁ ∪ barI₂ = I := by
-    exact line_halves_cover_line (S := S) I g hg_range t₀
+  have hbar_union : barI₁ ∪ barI₂ = I := by exact line_halves_cover_line (S := S) I g hg_range t₀
   have hz_mem : z ∈ I \ (G.U ∪ {u, v}) := by
     refine ⟨(f t₀).property, ?_⟩
     rintro (hzU | hzu | hzv)
@@ -946,13 +934,11 @@ theorem exists_minimal_line_and_split {S : Type u} [TopologicalSpace S] [T2Space
   have hbarI₂_ncard : (G.V ∩ barI₂).ncard = m - r := by
     rw [hbarI₂_V_eq, ncard_image_of_injective _ hg_inj, ← Nat.card_coe_set_eq,
       ← Nat.card_congr (Equiv.ofBijective φ₂ hφ₂_bij), Nat.card_fin]
-  refine ⟨I, barI₁, barI₂, u, v, z, m, hI_ends, haF₂, hbF₁, hI_disj,
-    hI_norm, fun x hx => hI_norm ⟨hbarI₁_sub hx.1, hx.2⟩, fun x hx => hI_norm ⟨hbarI₂_sub hx.1,
-      hx.2⟩,
-    hbarI₁_ends, hbarI₂_ends, hbarI₁_sub, hbarI₂_sub, hbar_union, hz_mem,
-    ⟨hbarI₁_ends.left_mem, haF₂⟩, hbarI₁_disj_F₁,
-    ⟨hbarI₂_ends.right_mem, hbF₁⟩, hbarI₂_disj_F₂,
-    h2r, hI_ncard, hbarI₁_ncard, hbarI₂_ncard, hmin⟩
+  refine ⟨I, barI₁, barI₂, u, v, z, m, hI_ends, haF₂, hbF₁, hI_disj, hI_norm, fun x hx => hI_norm
+    ⟨hbarI₁_sub hx.1, hx.2⟩, fun x hx => hI_norm ⟨hbarI₂_sub hx.1, hx.2⟩, hbarI₁_ends,
+    hbarI₂_ends, hbarI₁_sub, hbarI₂_sub, hbar_union, hz_mem, ⟨hbarI₁_ends.left_mem, haF₂⟩,
+    hbarI₁_disj_F₁, ⟨hbarI₂_ends.right_mem, hbF₁⟩, hbarI₂_disj_F₂, h2r, hI_ncard, hbarI₁_ncard,
+    hbarI₂_ncard, hmin⟩
 
 /-- **Graph Minors VII, (9.3), Observation** (page 244):
 "It follows from the choice of $I$ that $|V(G) \cap R| \ge r$ for every $G$-normal $[0, 1]$-arc $R$

@@ -187,16 +187,13 @@ private theorem old_vertices_in_star_neighborhood
 /-- The regions of `Γ`, and a small open set around each vertex of a small set `S₀ ⊆ V(Γ)`, form a
 flat set, if short
 circuits of `Γ'` are null-homotopic. This is the core of claim (2) of (6.4) (pages 90–91). -/
-theorem exists_flat_regions_of_sub (hS : IsClosedSurface S) (hE : Γ.E.Nonempty)
-    (hrad : (PaintingOrDrawing.drawing Γ).IsRadialDrawing Γ') (hθ : 1 ≤ θ) {G₀ : Drawing S}
-      (hG₀ : G₀.IsSubdrawing Γ')
-    {R₀ : Set (Set S)} (hR₀ : R₀ ⊆ Γ.R) (hspoke : ∀ h ∈ Γ'.E, ∀ r ∈ R₀, h ⊆ r → h ∈ G₀.E)
-    (hhubV : ∀ r ∈ R₀, ∀ c ∈ r, c ∈ Γ'.V → c ∈ G₀.V)
-    (hnull : ∀ C : Drawing S, C.IsCircuit → C.IsSubdrawing G₀ → C.length < 2 * θ
-      → IsNullHomotopicOArc C.U)
-    {S₀ : Set S} (hS₀V : S₀ ⊆ Γ.V) (hS₀G : S₀ ⊆ G₀.V) (hS₀f : S₀.Finite) (hord : S₀.ncard < θ) :
-    ∃ D : S → Set S, (∀ s ∈ S₀, IsOpen (D s)) ∧ (∀ s ∈ S₀, s ∈ D s) ∧
-      Flat ((⋃ r ∈ R₀, r) ∪ ⋃ s ∈ S₀, D s) := by
+theorem exists_flat_regions_of_sub (hS : IsClosedSurface S) (hE : Γ.E.Nonempty) (hrad :
+    (PaintingOrDrawing.drawing Γ).IsRadialDrawing Γ') (hθ : 1 ≤ θ) {G₀ : Drawing S} (hG₀ :
+    G₀.IsSubdrawing Γ') {R₀ : Set (Set S)} (hR₀ : R₀ ⊆ Γ.R) (hspoke : ∀ h ∈ Γ'.E, ∀ r ∈ R₀, h ⊆ r
+    → h ∈ G₀.E) (hhubV : ∀ r ∈ R₀, ∀ c ∈ r, c ∈ Γ'.V → c ∈ G₀.V) (hnull : ∀ C : Drawing S,
+    C.IsCircuit → C.IsSubdrawing G₀ → C.length < 2 * θ → IsNullHomotopicOArc C.U) {S₀ : Set S}
+    (hS₀V : S₀ ⊆ Γ.V) (hS₀G : S₀ ⊆ G₀.V) (hS₀f : S₀.Finite) (hord : S₀.ncard < θ) : ∃ D : S → Set
+    S, (∀ s ∈ S₀, IsOpen (D s)) ∧ (∀ s ∈ S₀, s ∈ D s) ∧ Flat ((⋃ r ∈ R₀, r) ∪ ⋃ s ∈ S₀, D s) := by
   classical
   have ht2 : T2Space S := hS.2.1
   have hlc : LocallyConnectedSpace S := IsClosedSurface.locallyConnectedSpace hS
@@ -205,11 +202,10 @@ theorem exists_flat_regions_of_sub (hS : IsClosedSurface S) (hE : Γ.E.Nonempty)
   have hV'V : Γ.V ⊆ Γ'.V := hrad.2.1.2.1
   obtain ⟨γ, hγ⟩ := exists_edgePar (radialUnion hpre)
   obtain ⟨Sep, hSep, hdisj⟩ := hS₀f.t2_separation
-  have hgood : ∀ s ∈ S₀, ∃ D : Set S, IsOpen D ∧ s ∈ D ∧ D ⊆ Sep s ∧ IsSimplyConnectedSet D ∧
-      ∀ r ∈ Γ.R, ∀ y, y ∈ r → y ∈ D → y ∉ (radialUnion hpre).U → ∃ k : halfEdges
-        (radialUnion hpre) γ s,
-        k.val.1 ∈ Γ'.E ∧ ∃ t : I, 0 < t ∧ (∀ u, u ≤ t → spoke γ k.val u ∈ D) ∧ spoke γ k.val t ∈ r ∧
-          JoinedIn (r ∩ D) y (spoke γ k.val t) := fun s hs => by
+  have hgood : ∀ s ∈ S₀, ∃ D : Set S, IsOpen D ∧ s ∈ D ∧ D ⊆ Sep s ∧ IsSimplyConnectedSet D ∧ ∀ r
+      ∈ Γ.R, ∀ y, y ∈ r → y ∈ D → y ∉ (radialUnion hpre).U → ∃ k : halfEdges (radialUnion hpre) γ
+      s, k.val.1 ∈ Γ'.E ∧ ∃ t : I, 0 < t ∧ (∀ u, u ≤ t → spoke γ k.val u ∈ D) ∧ spoke γ k.val t ∈
+      r ∧ JoinedIn (r ∩ D) y (spoke γ k.val t) := fun s hs => by
     have hsV := hS₀V hs
     have hsH : s ∈ (radialUnion hpre).V := by
       rw [radialUnion_V]
@@ -218,8 +214,7 @@ theorem exists_flat_regions_of_sub (hS : IsClosedSurface S) (hE : Γ.E.Nonempty)
     obtain ⟨next, ρ, P, W, Q, τ, hsec⟩ := exists_sectors hS (radialUnion hpre) hγ hsH h2
     obtain ⟨Φ, hΦ⟩ := exists_isPolar_of_sectors hS hγ hsH h2
     obtain ⟨D, hDo, hsD, hDsub, hDs, hstar⟩ := exists_star_nbhd hΦ ((IsSectors.isOpen hsec).inter
-      (hSep s).2)
-      ⟨IsSectors.mem hsec, (hSep s).1⟩
+      (hSep s).2) ⟨IsSectors.mem hsec, (hSep s).1⟩
     exact ⟨D, hDo, hsD, fun x hx => (hDsub hx).2, hDs, fun r hr y hy hyD hyU =>
       sector_join hpre hS hmax hE hγ hsV hsec hΦ hDo hsD (fun x hx =>
         (hDsub hx).1) hstar hr hy hyD hyU⟩
@@ -234,8 +229,7 @@ theorem exists_flat_regions_of_sub (hS : IsClosedSurface S) (hE : Γ.E.Nonempty)
   have hsZ : ∀ s ∈ S₀, s ∈ N.U := fun s hs => Or.inl (Or.inl ⟨Or.inl hs, hS₀G hs⟩)
   have hcZ : ∀ {r c}, r ∈ R₀ → c ∈ r → c ∈ Γ'.V → c ∈ N.U := fun hr hc hcV =>
     Or.inl (Or.inl ⟨Or.inr ⟨hhubV _ hr _ hc hcV, fun h => region_subset (hR₀ hr) hc
-      (Γ.V_subset_U h)⟩,
-      hhubV _ hr _ hc hcV⟩)
+      (Γ.V_subset_U h)⟩, hhubV _ hr _ hc hcV⟩)
   have hNV : Γ.V ∩ N.V ⊆ S₀ := by
     exact old_vertices_in_star_neighborhood (S := S) (Γ := Γ) (Γ' := Γ') hS (G₀ := G₀) hG₀ (S₀ :=
       S₀) hS₀V hpre hV'V
@@ -249,8 +243,7 @@ theorem exists_flat_regions_of_sub (hS : IsClosedSurface S) (hE : Γ.E.Nonempty)
     · obtain ⟨C, hC, hCs, rfl⟩ := exists_circuit_of_oArc hF hFZ
       refine hnull C hC (hCs.trans hNs) (not_le.mp fun hl => ?_)
       exact absurd (hweight.le_ncard C hC ((hCs.trans hNs).trans hG₀) hl)
-        (not_le.mpr ((ncard_le_ncard
-          (fun x (hx : x ∈ (PaintingOrDrawing.drawing Γ).V ∩ C.V) =>
+        (not_le.mpr ((ncard_le_ncard (fun x (hx : x ∈ (PaintingOrDrawing.drawing Γ).V ∩ C.V) =>
             hNV ⟨hx.1, hCs.1 hx.2⟩) hS₀f).trans_lt hord))
   -- The triangle at a point of `r ∩ D s`.
   have htri' : ∀ r ∈ R₀, ∀ c ∈ r, c ∈ Γ'.V → ∀ s ∈ S₀, ∀ y, y ∈ r → y ∈ D s →
@@ -264,8 +257,7 @@ theorem exists_flat_regions_of_sub (hS : IsClosedSurface S) (hE : Γ.E.Nonempty)
       ⟨y, mem_connectedComponentIn ⟨hy, hyD⟩⟩
     have hy₀B := connectedComponentIn_subset _ _ hy₀
     have hj₀ : JoinedIn (r ∩ D s) y y₀ := (hpc.joinedIn y (mem_connectedComponentIn ⟨hy, hyD⟩) y₀
-      hy₀).mono
-      (connectedComponentIn_subset _ _)
+      hy₀).mono (connectedComponentIn_subset _ _)
     obtain ⟨k, hkE, t, ht, hle, htr, hj₁⟩ := hDjoin s hs r (hR₀ hr) y₀ hy₀B.1 hy₀B.2 hy₀U
     have hj := hj₀.trans hj₁
     set p := spoke γ k.val t with hp
@@ -325,9 +317,8 @@ theorem exists_flat_regions_of_sub (hS : IsClosedSurface S) (hE : Γ.E.Nonempty)
       exact k.property.2⟩
     have hq : Arw (D s ∩ N.U) (Cl.mk q) := ⟨q, fun u => ⟨hle _ unitInterval.mul_le_right,
       hcloZ _ hkG s hs hsc (hspoke' _)⟩, rfl⟩
-    refine ⟨a.trans β.symm, β.trans (Cl.mk q), (ha.mono inter_subset_left).trans
-      (hβ.symm.mono inter_subset_left),
-      (hβ.mono inter_subset_right).trans (hq.mono inter_subset_left), ?_⟩
+    refine ⟨a.trans β.symm, β.trans (Cl.mk q), (ha.mono inter_subset_left).trans (hβ.symm.mono
+      inter_subset_left), (hβ.mono inter_subset_right).trans (hq.mono inter_subset_left), ?_⟩
     have : (a.trans β.symm).trans (β.trans (Cl.mk q)) = a.trans (Cl.mk q) := by
       rw [cl_assoc, cl_symm_trans_left]
     rw [this]

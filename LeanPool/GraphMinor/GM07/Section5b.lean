@@ -655,20 +655,9 @@ theorem IsEdgeChart.isSimplyConnectedSet_inter_closure_regions
       change Φ (scale (σ 1) (ψ z)) = Φ c₀
       rw [unitInterval.symm_one, hscale_zero]
 
-private theorem good_open_times_closed
-    {S : Type u}
-    [TopologicalSpace S]
-    (hS : IsClosedSurface S)
-    (Γ : Drawing S)
-    {ℛ : Set (Set S)}
-    (hℛ : ℛ ⊆ Γ.R)
-    {e : Set S}
-    (he : e ∈ Γ.E)
-    [this : T2Space S]
-    (hman : ∀ (x : S), IsManifoldPoint x)
-    (γ : ↑I → S)
-    (hγ : Continuous γ)
-    (hγ0 : γ 0 ∈ Γ.V)
+private theorem good_open_times_closed {S : Type u} [TopologicalSpace S] (hS : IsClosedSurface S)
+    (Γ : Drawing S) {ℛ : Set (Set S)} (hℛ : ℛ ⊆ Γ.R) {e : Set S} (he : e ∈ Γ.E) [this : T2Space S]
+    (hman : ∀ (x : S), IsManifoldPoint x) (γ : ↑I → S) (hγ : Continuous γ) (hγ0 : γ 0 ∈ Γ.V)
     (hγ1 : γ 1 ∈ Γ.V)
     (hinj : InjOn γ (Ioo 0 1))
     (hγe : γ '' Ioo 0 1 = e)
@@ -800,8 +789,7 @@ private theorem good_open_times_closed
       pathCod p₀_S (subset_closure hx_L_O₁.2) (subset_closure hx_U_O₁.2) fun u => hEZ (hp₀E u)
     have hp₀K : ∀ u, (p₀ u).val ∈ K := fun u => hEK (hp₀E u)
     have hp₀K₁ : ∀ u, (p₀ u).val ∈ K₁ := fun u => hEK₁ (hp₀E u)
-    have hp₀p₁ : p₀.Homotopic p₁ :=
-      homotopic_of_mem hK₁_sc hK₁Z p₀ p₁
+    have hp₀p₁ : p₀.Homotopic p₁ := homotopic_of_mem hK₁_sc hK₁Z p₀ p₁
         (hO₁K₁ ⟨hx_L_O₁.1, subset_closure hx_L_O₁.2⟩)
         (hO₁K₁ ⟨hx_U_O₁.1, subset_closure hx_U_O₁.2⟩) hp₀K₁ hp₁K₁
     have hp₀q₀ : p₀.Homotopic q₀ := hp₀p₁.trans hp₁q₀
@@ -839,8 +827,7 @@ private theorem good_open_times_closed
       pathCod p₀_S (subset_closure hx_L_O₁.2) (subset_closure hx_U_O₁.2) fun u => hEZ (hp₀E u)
     have hp₀K : ∀ u, (p₀ u).val ∈ K := fun u => hEK (hp₀E u)
     have hp₀K₁ : ∀ u, (p₀ u).val ∈ K₁ := fun u => hEK₁ (hp₀E u)
-    have hp₀p₁ : p₀.Homotopic p₁ :=
-      homotopic_of_mem hK₁_sc hK₁Z p₀ p₁
+    have hp₀p₁ : p₀.Homotopic p₁ := homotopic_of_mem hK₁_sc hK₁Z p₀ p₁
         (hO₁K₁ ⟨hx_L_O₁.1, subset_closure hx_L_O₁.2⟩)
         (hO₁K₁ ⟨hx_U_O₁.1, subset_closure hx_U_O₁.2⟩) hp₀K₁ hp₁K₁
     have hp₀q₀ : p₀.Homotopic q₀ := hp₀p₁.trans hp₁q₀
@@ -3559,8 +3546,7 @@ private theorem mem_nearSet_through_annulus [T2Space S]
 "Let $\Sigma \cong \Sigma(a, b, c)$, where $3a + 3b + c \ge 3$, and let $G$ be a proper graph in
 $\Sigma$. Let $C$ be a cuff, and let $r \ge 0$ be an integer with $r \le \frac{2}{9}\alpha(G) - 1$.
 Then $\mathscr{A}_r(C)$ is planar in $\Sigma + \hat{C}$." -/
-theorem theorem_5_7_proof
-    (hS : IsSurface S) [ConnectedSpace S]
+theorem theorem_5_7_proof (hS : IsSurface S) [ConnectedSpace S]
     {a b c : ℕ} (hmodel : Nonempty (S ≃ₜ SurfaceModel a b c))
     (habc : 3 ≤ 3 * a + 3 * b + c)
     {G : Drawing S} (hG : G.IsProper)
@@ -3632,8 +3618,7 @@ theorem theorem_5_7_proof
         theorem_5_6_proof hS hnot_small hG hC hF.1 hF.2.1 hF.2.2.1 hF.2.2.2 hr
       obtain ⟨Δ₀, hΔ₀_disc, hY_sub_Δ₀⟩ := hY_capped.2.2 S' j D hCap
       have hF_sub_Y : F ⊆ nearSet G r F := subset_nearSet_of_isNormal hF.2.1 hF.2.2.2
-      have hbdΔ_sub_Δ₀ : discBd Δ ⊆ Δ₀ :=
-        hΔ_bd ▸ (image_mono hF_sub_Y).trans hY_sub_Δ₀
+      have hbdΔ_sub_Δ₀ : discBd Δ ⊆ Δ₀ := hΔ_bd ▸ (image_mono hF_sub_Y).trans hY_sub_Δ₀
       have hjF_oarc : IsOArc (j '' F) :=
         isOArc_image hF.1 hj.continuous.continuousOn hj.injective.injOn
       obtain ⟨Δ'', ⟨hΔ''_sub_Δ₀, hΔ''_disc, hΔ''_bd, -⟩, -⟩ :=
@@ -3648,8 +3633,7 @@ theorem theorem_5_7_proof
       -- Suffices to show x ∈ nearSet G r F when j x ∉ Δ
       suffices hxY : x ∈ nearSet G r F from hY_sub_Δ₀ (mem_image_of_mem j hxY)
       obtain ⟨X, ⟨hX_sol, hX_conn, hX_norm, hX_surr, hX_card⟩, hxX⟩ := mem_sUnion.mp hxA
-      have hX_arc : IsArcConnected X :=
-        theorem_11_4_proof hS hX_conn hX_sol.1
+      have hX_arc : IsArcConnected X := theorem_11_4_proof hS hX_conn hX_sol.1
       by_cases hXF : (X ∩ F).Nonempty
       · obtain ⟨w₀, hw₀X, hw₀F⟩ := hXF
         rcases eq_or_ne x w₀ with rfl | hxw₀
@@ -3694,16 +3678,14 @@ theorem theorem_5_7_proof
           · exfalso
             obtain ⟨d₀, hd₀⟩ := hCap.isClosedDisc.nonempty_discInt
             exact disjoint_left.mp hdisj_int (hD_sub_Δ hd₀) (discInt_subset Δ' (hD_sub_Δ' hd₀))
-        have hΔ_sub_Δ' : Δ ⊆ Δ' :=
-          hΔ_disc.subset_closure_discInt.trans
+        have hΔ_sub_Δ' : Δ ⊆ Δ' := hΔ_disc.subset_closure_discInt.trans
             (closure_minimal (hintΔ_sub_intΔ'.trans (discInt_subset Δ'))
               hΔ'_disc.isCompact.isClosed)
         have hΔ_sub_intΔ' : Δ ⊆ discInt Δ' := by
           exact nested_capped_discs_strictly_inside (S := S) S' j hj F Δ hΔ_bd X hXF
             F' hF'_sub_X Δ' hΔ'_bd hdisj_intΔ_bdΔ' hΔ_sub_Δ'
         -- Use maximality of score F to deduce G.V ∩ F = ∅ and no vertices/edges in discInt Δ' \ Δ
-        have hpre_sub_V :
-            (G.V ∩ j ⁻¹' discInt Δ) ∪ (G.V ∩ F) ⊆ G.V ∩ j ⁻¹' discInt Δ' := by
+        have hpre_sub_V : (G.V ∩ j ⁻¹' discInt Δ) ∪ (G.V ∩ F) ⊆ G.V ∩ j ⁻¹' discInt Δ' := by
           rintro z (⟨hzV, hzj⟩ | ⟨hzV, hzF⟩)
           · exact ⟨hzV, hintΔ_sub_intΔ' hzj⟩
           · refine ⟨hzV, hΔ_sub_intΔ' ?_⟩
@@ -3712,16 +3694,13 @@ theorem theorem_5_7_proof
         have hdisj_VF : Disjoint (G.V ∩ j ⁻¹' discInt Δ) (G.V ∩ F) := by
           refine disjoint_left.mpr fun z ⟨_, hzj⟩ ⟨_, hzF⟩ => ?_
           exact hzj.2 (hΔ_bd ▸ mem_image_of_mem j hzF)
-        have hV_ineq :
-            (G.V ∩ j ⁻¹' discInt Δ).ncard + (G.V ∩ F).ncard ≤
+        have hV_ineq : (G.V ∩ j ⁻¹' discInt Δ).ncard + (G.V ∩ F).ncard ≤
               (G.V ∩ j ⁻¹' discInt Δ').ncard := by
           exact vertices_in_strictly_nested_discs (S := S) (G := G) S' j F Δ Δ' hpre_sub_V
             hdisj_VF
-        have hE_sub :
-            {e ∈ G.E | e ⊆ j ⁻¹' discInt Δ} ⊆ {e ∈ G.E | e ⊆ j ⁻¹' discInt Δ'} :=
+        have hE_sub : {e ∈ G.E | e ⊆ j ⁻¹' discInt Δ} ⊆ {e ∈ G.E | e ⊆ j ⁻¹' discInt Δ'} :=
           fun e ⟨heE, he_sub⟩ => ⟨heE, he_sub.trans (preimage_mono hintΔ_sub_intΔ')⟩
-        have hE_ineq :
-            {e ∈ G.E | e ⊆ j ⁻¹' discInt Δ}.ncard ≤
+        have hE_ineq : {e ∈ G.E | e ⊆ j ⁻¹' discInt Δ}.ncard ≤
               {e ∈ G.E | e ⊆ j ⁻¹' discInt Δ'}.ncard :=
           ncard_le_ncard hE_sub (G.finite_edges.subset (sep_subset _ _))
         have hmax_F' :

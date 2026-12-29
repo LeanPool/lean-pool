@@ -125,11 +125,9 @@ private theorem cut_model_interior_image_is_bridge_complement
     · exact hx₁ (Or.inl (Surface.discBd_subset _ h))
     · exact hx₁ (Or.inr (Surface.discBd_subset _ h))
 
-theorem isCell_bridge (hT : IsClosedSurface T) {D₁ D₂ L : Set T} (h₁ : IsClosedDisc D₁)
-  (h₂ : IsClosedDisc D₂) (hd : Disjoint D₁ D₂)
-    {a b : T} (ha : a ∈ discBd D₁) (hb : b ∈ discBd D₂) (hl : IsLineWithEnds L a b) (hL₁ : L ∩ D₁
-      = {a}) (hL₂ : L ∩ D₂ = {b}) :
-    IsCell T (D₁ ∪ L ∪ D₂) := by
+theorem isCell_bridge (hT : IsClosedSurface T) {D₁ D₂ L : Set T} (h₁ : IsClosedDisc D₁) (h₂ :
+  IsClosedDisc D₂) (hd : Disjoint D₁ D₂) {a b : T} (ha : a ∈ discBd D₁) (hb : b ∈ discBd D₂) (hl :
+  IsLineWithEnds L a b) (hL₁ : L ∩ D₁ = {a}) (hL₂ : L ∩ D₂ = {b}) : IsCell T (D₁ ∪ L ∪ D₂) := by
   classical
   have : CompactSpace T := hT.1
   have hman : ∀ x : T, IsManifoldPoint x := fun x ↦ (hT.2.2 x).isManifoldPoint
@@ -169,9 +167,8 @@ theorem isCell_bridge (hT : IsClosedSurface T) {D₁ D₂ L : Set T} (h₁ : IsC
     rintro x hx hb₁ hb₂ (h | h)
     · exact key h₁ subset_union_left hx hb₁ h
     · exact key h₂ subset_union_right hx hb₂ h
-  have hbdZ : ∀ z : discComplement Δ, z ∈ bd (discComplement Δ) ↔ z.val ∈ discBd D₁ ∨
-      z.val ∈ discBd D₂
-    := by
+  have hbdZ : ∀ z : discComplement Δ, z ∈ bd (discComplement Δ) ↔ z.val ∈ discBd D₁ ∨ z.val ∈
+    discBd D₂ := by
     intro z
     rw [discComplement_boundary_eq hT Δ hΔ]
     simp [Δ, or_comm]
@@ -317,13 +314,11 @@ theorem isCell_bridge (hT : IsClosedSurface T) {D₁ D₂ L : Set T} (h₁ : IsC
   have himg : (fun w ↦ (ψ' w).val) '' (bd (SurfaceModel a₁ b₁ 1))ᶜ = (D₁ ∪ L ∪ D₂)ᶜ := by
     exact cut_model_interior_image_is_bridge_complement (T := T) (D₁ := D₁) (D₂ := D₂) (L := L) Δ
       hZout hZin hbdZ hFc a₁ b₁ ψ' hψ' hsoff
-  obtain ⟨e₅, hs₅, ht₅, hf₅⟩ := exists_oph (f := fun w ↦ (ψ' w).val) (s := (bd
-    (SurfaceModel a₁ b₁ 1))ᶜ)
-    (t := (D₁ ∪ L ∪ D₂)ᶜ) hbW.isOpen_compl (continuous_subtypeVal.comp hψ'.1).continuousOn
+  obtain ⟨e₅, hs₅, ht₅, hf₅⟩ := exists_oph (f := fun w ↦ (ψ' w).val) (s := (bd (SurfaceModel a₁ b₁
+    1))ᶜ) (t := (D₁ ∪ L ∪ D₂)ᶜ) hbW.isOpen_compl (continuous_subtypeVal.comp hψ'.1).continuousOn
     (fun x hx y hy hxy ↦ hinjS hx hy (Subtype.ext hxy)) hopen himg
   refine ⟨SurfaceModel a₁ b₁ 0, inferInstance, e₅.symm.trans' e₄ (by simp [hs₅, hs₄]), Q,
-    cap.isClosedSurface,
-    ⟨f.trans e₀.symm⟩, hQ, hn.le, ?_, ?_⟩
+    cap.isClosedSurface, ⟨f.trans e₀.symm⟩, hQ, hn.le, ?_, ?_⟩
   · simp [ht₅]
   · simp [ht₄]
 

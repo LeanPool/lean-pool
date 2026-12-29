@@ -249,15 +249,14 @@ private theorem remaining_minor_drawing_lies_inside_disc
 
 /-- **The third statement of (6.6).** See the module docstring. The hypothesis `hrep` is what (6.5)
 gives for a surface that is not a sphere. -/
-theorem region_part (hT : IsClosedSurface S) [ConnectedSpace S] {G G' : Drawing S}
-  (hG : G.IsGM19Drawing) (hG' : G'.IsGM19Drawing) (hb₁ : G.IsBlock) (hb₂ : G'.IsBlock) {τ : S
-    → Drawing S} {σe : Set S → Set S}
-    (hτ : IsEnlargement G G' τ σe) (hcov : branchV G τ = G'.V) (hind : ∀ v ∈ G.V, ∀ e ∈ G'.E, tilde
-      e ⊆ (τ v).V → e ∈ (τ v).E)
-    (hrep : ¬ IsSphere S → ∀ v ∈ G.V, ∀ G'' : Drawing S, G''.IsGM19Drawing → ∀ (σv' : S
-      → Drawing S) (σe' : Set S → Set S), IsEnlargement (delete G {v}) G'' σv' σe' → 1 ≤ G''.rep)
-    {r : Set S} (hr : r ∈ G'.regions) {v : S} (hv : v ∈ G.V) : ConnIn ((τ v).interSet (closure r))
-      ((τ v).interSet (closure r)).V := by
+theorem region_part (hT : IsClosedSurface S) [ConnectedSpace S] {G G' : Drawing S} (hG :
+  G.IsGM19Drawing) (hG' : G'.IsGM19Drawing) (hb₁ : G.IsBlock) (hb₂ : G'.IsBlock)
+  {τ : S → Drawing S} {σe : Set S → Set S} (hτ : IsEnlargement G G' τ σe) (hcov : branchV G τ =
+  G'.V) (hind : ∀ v ∈ G.V, ∀ e ∈ G'.E, tilde e ⊆ (τ v).V → e ∈ (τ v).E) (hrep : ¬ IsSphere S → ∀ v
+  ∈ G.V, ∀ G'' : Drawing S, G''.IsGM19Drawing → ∀ (σv' : S → Drawing S) (σe' : Set S → Set S),
+  IsEnlargement (delete G {v}) G'' σv' σe' → 1 ≤ G''.rep) {r : Set S} (hr : r ∈ G'.regions)
+  {v : S} (hv : v ∈ G.V) : ConnIn ((τ v).interSet (closure r)) ((τ v).interSet (closure r)).V :=
+  by
   classical
   have hNe : Nonempty S := ‹ConnectedSpace S›.toNonempty
   have hl := loopFree_of_gm19 hG
@@ -286,9 +285,8 @@ theorem region_part (hT : IsClosedSurface S) [ConnectedSpace S] {G G' : Drawing 
   have hbV := hsubD.1 hbD
   obtain ⟨Vq, Eq, hVq, hEq, haq, hbq, htq, hQ⟩ := exists_line_of_connected D (fun e he => hl' e
     (hsubD.2 he)) (Subset.refl _) (hτ.vertex_connected v hv) haD hbD hab
-  obtain ⟨L, hLine, hLr⟩ := exists_line_in_region hT G' hr haV hbV hab
-    (exists_edge_at_vertex hb₂.connected haV hbV hab) (exists_edge_at_vertex hb₂.connected hbV haV
-      (Ne.symm hab)) har hbr
+  obtain ⟨L, hLine, hLr⟩ := exists_line_in_region hT G' hr haV hbV hab (exists_edge_at_vertex
+    hb₂.connected haV hbV hab) (exists_edge_at_vertex hb₂.connected hbV haV (Ne.symm hab)) har hbr
   have hlc : LocallyConnectedSpace S := IsClosedSurface.locallyConnectedSpace hT
   obtain ⟨hro, -, -, hrU, -, -⟩ := region_props G' hr
   have hrU' : ∀ {y}, y ∈ r → y ∉ G'.U := fun hy hyU => Set.disjoint_left.mp hrU hy hyU

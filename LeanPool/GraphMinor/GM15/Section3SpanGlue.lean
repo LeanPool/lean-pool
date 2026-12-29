@@ -697,37 +697,24 @@ vertex-disjoint `η₁(H₁)`-paths `P : Fin m → Graph α β` with ends `η₁
 along `m` pairwise disjoint lines `L : Fin m → Set S'` with `L i ∩ H₁.U = {u' i, v' i}`,
 there exist path drawings `P' : Fin m → Drawing S'`, a glued drawing `H' : Drawing S'`, and a
 glued `SpanEmbedding H' G` (`η'`). -/
-theorem exists_glued_span_of_lines {G : Graph α β}
-    (H₁ : Drawing S') (η₁ : SpanEmbedding H₁ G)
-    {m : ℕ} (u' v' : Fin m → S') (P : Fin m → Graph α β) (L : Fin m → Set S')
-    (hu' : ∀ i, u' i ∈ H₁.V) (hv' : ∀ i, v' i ∈ H₁.V)
-    (hP : ∀ i, IsHPathWithEnds G η₁.imageGraph (P i) (η₁.vMap (u' i)) (η₁.vMap (v' i)))
-    (hP_disj : Pairwise (fun i j => Disjoint V(P i) V(P j)))
-    (hL : ∀ i, IsLineWithEnds (L i) (u' i) (v' i))
-    (hL_disj : Pairwise (fun i j => Disjoint (L i) (L j)))
-    (hL_inter : ∀ i, L i ∩ H₁.U = {u' i, v' i}) :
-    ∃ (P' : Fin m → Drawing S') (H' : Drawing S') (η' : SpanEmbedding H' G),
-      H'.U = H₁.U ∪ ⋃ i : Fin m, L i ∧
-      H'.V = H₁.V ∪ ⋃ i : Fin m, (P' i).V ∧
-      H'.E = H₁.E ∪ ⋃ i : Fin m, (P' i).E ∧
-      H₁.IsSubdrawing H' ∧
-      (∀ i, (P' i).U = L i ∧ (P' i).IsPathBetween (u' i) (v' i) ∧ (P' i).IsSubdrawing H' ∧
-        u' i ∈ (P' i).V ∧ v' i ∈ (P' i).V) ∧
-      Pairwise (fun i j => Disjoint (P' i).U (P' j).U) ∧
-      η'.imageGraph = subgraphUnion G η₁.imageGraph (subgraphSUnion G (range P)) ∧
-      (∀ x ∈ H₁.V, η'.vMap x = η₁.vMap x) ∧
-      (∀ e ∈ H₁.E, η'.eMap e = η₁.eMap e) ∧
-      (∀ i, ∀ e ∈ (P' i).E, η'.eMap e ∈ E(P i)) ∧
-      (∀ i, ∀ b ∈ E(P i), ∃ e ∈ (P' i).E, η'.eMap e = b) := by
+theorem exists_glued_span_of_lines {G : Graph α β} (H₁ : Drawing S') (η₁ : SpanEmbedding H₁ G)
+    {m : ℕ} (u' v' : Fin m → S') (P : Fin m → Graph α β) (L : Fin m → Set S') (hu' : ∀ i, u' i ∈
+    H₁.V) (hv' : ∀ i, v' i ∈ H₁.V) (hP : ∀ i, IsHPathWithEnds G η₁.imageGraph (P i) (η₁.vMap (u'
+    i)) (η₁.vMap (v' i))) (hP_disj : Pairwise (fun i j => Disjoint V(P i) V(P j))) (hL : ∀ i,
+    IsLineWithEnds (L i) (u' i) (v' i)) (hL_disj : Pairwise (fun i j => Disjoint (L i) (L j)))
+    (hL_inter : ∀ i, L i ∩ H₁.U = {u' i, v' i}) : ∃ (P' : Fin m → Drawing S') (H' : Drawing S')
+    (η' : SpanEmbedding H' G), H'.U = H₁.U ∪ ⋃ i : Fin m, L i ∧ H'.V = H₁.V ∪ ⋃ i : Fin m, (P'
+    i).V ∧ H'.E = H₁.E ∪ ⋃ i : Fin m, (P' i).E ∧ H₁.IsSubdrawing H' ∧ (∀ i, (P' i).U = L i ∧ (P'
+    i).IsPathBetween (u' i) (v' i) ∧ (P' i).IsSubdrawing H' ∧ u' i ∈ (P' i).V ∧ v' i ∈ (P' i).V) ∧
+    Pairwise (fun i j => Disjoint (P' i).U (P' j).U) ∧ η'.imageGraph = subgraphUnion G
+    η₁.imageGraph (subgraphSUnion G (range P)) ∧ (∀ x ∈ H₁.V, η'.vMap x = η₁.vMap x) ∧ (∀ e ∈
+    H₁.E, η'.eMap e = η₁.eMap e) ∧ (∀ i, ∀ e ∈ (P' i).E, η'.eMap e ∈ E(P i)) ∧ (∀ i, ∀ b ∈ E(P i),
+    ∃ e ∈ (P' i).E, η'.eMap e = b) := by
   classical
   have huv_ne : ∀ i, u' i ≠ v' i := fun i h => (hP i).2.2.1 (congrArg η₁.vMap h)
-  have hex_P : ∀ i : Fin m, ∃ (D_i : Drawing S') (η_i : SpanEmbedding D_i G),
-      D_i.U = L i ∧
-      D_i.IsPathBetween (u' i) (v' i) ∧
-      u' i ∈ D_i.V ∧ v' i ∈ D_i.V ∧
-      η_i.imageGraph = P i ∧
-      η_i.vMap (u' i) = η₁.vMap (u' i) ∧
-      η_i.vMap (v' i) = η₁.vMap (v' i) := by
+  have hex_P : ∀ i : Fin m, ∃ (D_i : Drawing S') (η_i : SpanEmbedding D_i G), D_i.U = L i ∧
+      D_i.IsPathBetween (u' i) (v' i) ∧ u' i ∈ D_i.V ∧ v' i ∈ D_i.V ∧ η_i.imageGraph = P i ∧
+      η_i.vMap (u' i) = η₁.vMap (u' i) ∧ η_i.vMap (v' i) = η₁.vMap (v' i) := by
     exact paths_on_gluing_arcs_have_drawings (α := α) (β := β) (S' := S') (G := G) H₁ η₁ (m := m)
       u' v' P L hP hL huv_ne
   choose P' η_P hP'_U hP'_path hu'_P'V hv'_P'V hη_P_im hη_P_u hη_P_v using hex_P
@@ -837,8 +824,7 @@ theorem exists_glued_span_of_lines {G : Graph α β}
     intro i x hx
     by_cases hx₁ : x ∈ H₁.V
     · rw [hvm_H₁ x hx₁]
-      have hx_pair : x ∈ ({u' i, v' i} : Set S') :=
-        hP'V_inter_H₁U i ▸ ⟨hx, H₁.V_subset_U hx₁⟩
+      have hx_pair : x ∈ ({u' i, v' i} : Set S') := hP'V_inter_H₁U i ▸ ⟨hx, H₁.V_subset_U hx₁⟩
       rcases hx_pair with rfl | rfl
       · exact (hη_P_u i).symm
       · exact (hη_P_v i).symm
@@ -849,9 +835,8 @@ theorem exists_glued_span_of_lines {G : Graph α β}
       rw [h_eq]
       have h_choose : Classical.choose hex = i := by
         by_contra hne
-        exact Set.disjoint_left.mp (hP'_disj hne)
-          ((P' (Classical.choose hex)).V_subset_U (Classical.choose_spec hex))
-          ((P' i).V_subset_U hx)
+        exact Set.disjoint_left.mp (hP'_disj hne) ((P' (Classical.choose hex)).V_subset_U
+          (Classical.choose_spec hex)) ((P' i).V_subset_U hx)
       rw [h_choose]
   have hem_H₁ : ∀ e ∈ H₁.E, em e = η₁.eMap e := fun e he => ite_eq_left he
   have hem_P' : ∀ i, ∀ e ∈ (P' i).E, em e = (η_P i).eMap e := by
@@ -902,9 +887,8 @@ theorem exists_glued_span_of_lines {G : Graph α β}
       u' v' P L hu' hv' hP hP_disj hL hL_disj hL_inter P' η_P hP'_U hu'_P'V hv'_P'V hη_P_im hη_P_u
       hη_P_v H' hH'_V hH'_E hP'V_inter_H₁U vm em hvm_H₁ hvm_P' hem_H₁ hem_P' hP_le hSUnion_le
   let η' : SpanEmbedding H' G := ⟨ImG, vm, em, hImG_le, hBij_v, hBij_e, hInc_iff⟩
-  refine ⟨P', H', η', hH'_U, hH'_V, hH'_E, hSub_H₁,
-    fun i => ⟨hP'_U i, hP'_path i, hSub_P' i, hu'_P'V i, hv'_P'V i⟩,
-    hP'_disj, rfl, hvm_H₁, hem_H₁, ?_, ?_⟩
+  refine ⟨P', H', η', hH'_U, hH'_V, hH'_E, hSub_H₁, fun i => ⟨hP'_U i, hP'_path i, hSub_P' i,
+    hu'_P'V i, hv'_P'V i⟩, hP'_disj, rfl, hvm_H₁, hem_H₁, ?_, ?_⟩
   · intro i e he
     change em e ∈ E(P i)
     rw [hem_P' i e he, ← hη_P_im i]

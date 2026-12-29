@@ -514,8 +514,7 @@ theorem exists_hub_collar (hrad : PreRad (PaintingOrDrawing.drawing Γ) Γ') (hS
   have hAc : ∀ k, A k ≠ c := fun k h => region_subset hr hc (Γ.V_subset_U (h ▸ hA k))
   have hBc : ∀ k, B k ≠ c := fun k h => region_subset hr hc (Γ.V_subset_U (h ▸ hB k))
   have hL : ∀ k : halfEdges (radialUnion hrad) γ c, IsLineWithEnds (closure k.val.1) (A k) c :=
-      fun k
-    =>
+    fun k =>
     isLine_closure (hsp k) (hAc k) (hcapa k)
   have hLe : ∀ k, IsLineWithEnds (closure (E' k)) (A k) (B k) := fun k =>
     isLine_closure (hE' k) (hAB k) (hcap k)
@@ -606,17 +605,15 @@ theorem exists_hub_collar (hrad : PreRad (PaintingOrDrawing.drawing Γ) Γ') (hS
     have h₁ : κ 1 = κ 0 := by simpa [hn1] using hκn 0
     rw [hκs] at h₁
     exact IsSectors.next_ne hsec _ h₁
-  obtain ⟨H₀, hH₀⟩ := exists_cylinder hn (G := fun i => G (κ i)) (fun i => hGc _)
-    (fun i t => by
+  obtain ⟨H₀, hH₀⟩ := exists_cylinder hn (G := fun i => G (κ i)) (fun i => hGc _) (fun i t => by
       rw [hGr, hGl, hκs])
     (fun t => by
       have := hκn 0
       rw [zero_add] at this
       rw [this])
   -- Points of the cylinder at positive height.
-  obtain ⟨hpos, hinjH, havoid⟩ :=
-    cylinder_between_boundaries hrad hS hr hc hcV hγ hsp hR hρr hsubr hcoreq hspI hGi hGl
-      hGin hspIn hn hκinj hH₀
+  obtain ⟨hpos, hinjH, havoid⟩ := cylinder_between_boundaries hrad hS hr hc hcV hγ hsp hR hρr
+    hsubr hcoreq hspI hGi hGl hGin hspIn hn hκinj hH₀
   have hzpar : ∀ (z : Circle) (t : I), ∃ i, i < n ∧ ∃ u : I, H₀ (z, t) = G (κ i) (u, t) := by
     intro z t
     obtain ⟨i, hi, u, hu, rfl⟩ := exists_circle_param hn z
@@ -646,12 +643,11 @@ theorem exists_hub_collar (hrad : PreRad (PaintingOrDrawing.drawing Γ) Γ') (hS
     havoid
   refine ⟨n, fun i => A (κ i), fun i => E' (κ i), fun i => (κ i).val.1, fun i => ρ (κ i),
     fun i => ε₀ (κ i), hh, ?_⟩
-  refine ⟨htwo, fun i => by simp only [hκn], fun i => by simp only [hκn],
-    fun i => by simp only [hκn],
-    fun i => by simp only [hκn], fun i => by simp only [hκn], fun i => hE' _, fun i => hA _, ?_, ?_,
-    fun i => hsp _, fun i => ⟨c, hc, hcapa _⟩, fun i => hR _, fun i => hρr _, fun i
-      => hep _, ?_, ?_, ?_,
-    fun i => hεc _, fun i => hεi _, fun i => hε0 _, ?_, fun i => hεr _, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨htwo, fun i => by simp only [hκn], fun i => by simp only [hκn], fun i => by simp only
+    [hκn], fun i => by simp only [hκn], fun i => by simp only [hκn], fun i => hE' _, fun i => hA
+    _, ?_, ?_, fun i => hsp _, fun i => ⟨c, hc, hcapa _⟩, fun i => hR _, fun i => hρr _, fun i =>
+    hep _, ?_, ?_, ?_, fun i => hεc _, fun i => hεi _, fun i => hε0 _, ?_, fun i => hεr _, ?_, ?_,
+    ?_, ?_, ?_⟩
   · intro i
     rw [hcap, hBnext, hκs]
   · intro i

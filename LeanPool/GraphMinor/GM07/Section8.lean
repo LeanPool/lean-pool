@@ -1063,15 +1063,11 @@ private theorem range_of_rotated_circle_embedding
 `¬ IsPlanarInCappedCuff C₁ F₂`, and `(F₁ ∩ F₂).Nonempty`, then either `F₁ ∩ F₂ = {u}` is a
 singleton, or there is a `[0, 1]`-arc `P ⊆ F₂` with distinct ends `u, v ∈ F₁` and `P ∩ F₁ = {u, v}`
 such that `¬ IsPlanarInCappedCuff C₁ (F₁ ∪ P)`. -/
-theorem exists_chord_not_planarInCappedCuff_of_inter_nonempty
-    (hS : IsSurface S)
-    {F₁ F₂ C₁ : Set S} (hF₁ : IsOArc F₁) (hF₂ : IsOArc F₂)
-    (hF₁_surr : SurroundsCuff F₁ C₁) (hF₂_ncap : ¬ IsPlanarInCappedCuff C₁ F₂)
-    (hinter_ne : (F₁ ∩ F₂).Nonempty) :
-    (∃ u : S, F₁ ∩ F₂ = {u}) ∨
-      (∃ P : Set S, ∃ u v : S,
-        P ⊆ F₂ ∧ u ≠ v ∧ IsLineWithEnds P u v ∧ P ∩ F₁ = {u, v} ∧
-          ¬ IsPlanarInCappedCuff C₁ (F₁ ∪ P)) := by
+theorem exists_chord_not_planarInCappedCuff_of_inter_nonempty (hS : IsSurface S)
+    {F₁ F₂ C₁ : Set S} (hF₁ : IsOArc F₁) (hF₂ : IsOArc F₂) (hF₁_surr : SurroundsCuff F₁ C₁)
+    (hF₂_ncap : ¬ IsPlanarInCappedCuff C₁ F₂) (hinter_ne : (F₁ ∩ F₂).Nonempty) : (∃ u : S, F₁ ∩ F₂
+    = {u}) ∨ (∃ P : Set S, ∃ u v : S, P ⊆ F₂ ∧ u ≠ v ∧ IsLineWithEnds P u v ∧ P ∩ F₁ = {u, v} ∧ ¬
+    IsPlanarInCappedCuff C₁ (F₁ ∪ P)) := by
   classical
   have : CompactSpace S := hS.1
   have : T2Space S := hS.2.1
@@ -1083,8 +1079,7 @@ theorem exists_chord_not_planarInCappedCuff_of_inter_nonempty
   have hE_cont : Continuous E_param :=
     continuous_const.mul (Circle.exp.continuous.comp (continuous_const.mul continuous_id))
   let γ_R : ℝ → S := fun t => (φ₂ (E_param t)).val
-  have hγ_R_cont : Continuous γ_R :=
-    continuous_subtypeVal.comp (φ₂.continuous.comp hE_cont)
+  have hγ_R_cont : Continuous γ_R := continuous_subtypeVal.comp (φ₂.continuous.comp hE_cont)
   have hγ_R_0 : γ_R 0 = u₀ := by
     change (φ₂ (z₀ * Circle.exp (2 * Real.pi * 0))).val = u₀
     simp [hφ₂_z₀]
@@ -1137,9 +1132,8 @@ theorem exists_chord_not_planarInCappedCuff_of_inter_nonempty
       exact component_of_arc_complement_is_chord (S := S) (F₁ := F₁) (F₂ := F₂) γ_R hγ_R_cont
         hγ_R_mem hγ_R_inj_diff U rfl hU_open hU_sub hnot_U_mem_F₁ h_full
     by_contra! hall_planar
-    obtain ⟨S', topS', j, D, hCap, hF₂_npl_S'⟩ :
-        ∃ (S' : Type u) (_ : TopologicalSpace S') (j : S → S') (D : Set S'),
-          IsCappedCuff C₁ S' j D ∧ ¬ IsPlanar (j '' F₂) := by
+    obtain ⟨S', topS', j, D, hCap, hF₂_npl_S'⟩ : ∃ (S' : Type u) (_ : TopologicalSpace S') (j : S
+        → S') (D : Set S'), IsCappedCuff C₁ S' j D ∧ ¬ IsPlanar (j '' F₂) := by
       by_contra! h_all_S'
       have hC₁ : C₁ ∈ cuffs S := hF₁_surr.1
       obtain ⟨c₀, _⟩ := isOArc_nonempty (cuff_isOArc hS hC₁)
@@ -1168,9 +1162,8 @@ theorem exists_chord_not_planarInCappedCuff_of_inter_nonempty
       change j (γ_R 1) = j (γ_R 0)
       rw [hγ_R_1, hγ_R_0]
     let K : Set ℝ := Icc (0 : ℝ) 1 ∩ (j ∘ γ_R) ⁻¹' Wᶜ
-    have hK_compact : IsCompact K :=
-      IsCompact.inter_right isCompact_Icc (hW_open.isClosed_compl.preimage
-        (hj.continuous.comp hγ_R_cont))
+    have hK_compact : IsCompact K := IsCompact.inter_right isCompact_Icc
+      (hW_open.isClosed_compl.preimage (hj.continuous.comp hγ_R_cont))
     have hK_sub_U : K ⊆ U := by
       rintro t ⟨ht_Icc, ht_notW⟩
       by_contra ht_notU
@@ -1181,16 +1174,12 @@ theorem exists_chord_not_planarInCappedCuff_of_inter_nonempty
       obtain ⟨_, _, ha_lt, _⟩ := leftEnd8_props hU_open hU_sub htU
       obtain ⟨_, _, hb_gt, _⟩ := rightEnd8_props hU_open hU_sub htU
       exact mem_iUnion₂.mpr ⟨t, htU, ha_lt, hb_gt⟩
-    obtain ⟨F_K, hF_K_U, hF_K_fin, hK_sub_FK⟩ :=
-      hK_compact.elim_finite_subcover_image
-        (b := U) (c := fun t : ℝ => Ioo (leftEnd8 U t) (rightEnd8 U t))
-        (fun _ _ => isOpen_Ioo) hK_cov
+    obtain ⟨F_K, hF_K_U, hF_K_fin, hK_sub_FK⟩ := hK_compact.elim_finite_subcover_image (b := U) (c
+        := fun t : ℝ => Ioo (leftEnd8 U t) (rightEnd8 U t)) (fun _ _ => isOpen_Ioo) hK_cov
     -- Deduplicate by interval `(leftEnd8 U t, rightEnd8 U t)` and induct on `Finset`
-    have h_step : ∀ (G : Finset ℝ), (∀ t ∈ G, t ∈ U) →
-        ∃ q : C(I, S'),
-          PathsHomotopicRelIn univ q₀ q ∧
-          (∀ s : I, (∀ t ∈ G, (s : ℝ) ∉ Ioo (leftEnd8 U t) (rightEnd8 U t)) → q s = q₀ s) ∧
-          (∀ s : I, (∃ t ∈ G, (s : ℝ) ∈ Ioo (leftEnd8 U t) (rightEnd8 U t)) → q s ∈ W) := by
+    have h_step : ∀ (G : Finset ℝ), (∀ t ∈ G, t ∈ U) → ∃ q : C(I, S'), PathsHomotopicRelIn univ q₀
+        q ∧ (∀ s : I, (∀ t ∈ G, (s : ℝ) ∉ Ioo (leftEnd8 U t) (rightEnd8 U t)) → q s = q₀ s) ∧ (∀ s
+        : I, (∃ t ∈ G, (s : ℝ) ∈ Ioo (leftEnd8 U t) (rightEnd8 U t)) → q s ∈ W) := by
       exact replace_finitely_many_chords_by_boundary_paths (S := S) (F₁ := F₁) (F₂ := F₂) (C₁ :=
         C₁) γ_R U hU_open hU_sub hnot_U_mem_F₁ hchord_of_mem_U hall_planar S' j D hCap hjF₁_oarc W
         hjF₁_W q₀ (fun _ => rfl)
@@ -1210,15 +1199,13 @@ theorem exists_chord_not_planarInCappedCuff_of_inter_nonempty
           change j (γ_R s.val) ∈ W
           by_contra hs_notW
           exact hsK ⟨s.property, hs_notW⟩
-    have hq_final_01 : q_final 1 = q_final 0 := by
-      rw [← hH1 1, hHs1 1, hq₀_01, ← hHs0 1, hH1 0]
+    have hq_final_01 : q_final 1 = q_final 0 := by rw [← hH1 1, hHs1 1, hq₀_01, ← hHs0 1, hH1 0]
     let ψ₀ : C(Circle, S') := concatLoop one_pos (fun _ => q₀) (fun _ => hq₀_01)
     let ψ₁ : C(Circle, S') := concatLoop one_pos (fun _ => q_final) (fun _ => hq_final_01)
-    have hhom : ClosedCurvesHomotopicIn univ ψ₀ ψ₁ :=
-      concatLoop_homotopic one_pos (fun _ => q₀) (fun _ => q_final)
-        (fun _ => hq₀_01) (fun _ => hq_final_01) (fun _ => H)
-        (fun _ p => hH_univ p) (fun _ t => hH0 t) (fun _ t => hH1 t)
-        (fun _ s => (hHs1 s).trans hq₀_01 |>.trans (hHs0 s).symm)
+    have hhom : ClosedCurvesHomotopicIn univ ψ₀ ψ₁ := concatLoop_homotopic one_pos (fun _ => q₀)
+      (fun _ => q_final) (fun _ => hq₀_01) (fun _ => hq_final_01) (fun _ => H) (fun _ p => hH_univ
+      p) (fun _ t => hH0 t) (fun _ t => hH1 t) (fun _ s => (hHs1 s).trans hq₀_01 |>.trans (hHs0
+      s).symm)
     have hψ₁_W : range ψ₁ ⊆ W := by
       rw [range_concatLoop]
       rintro _ ⟨_, ⟨_, rfl⟩, hy⟩

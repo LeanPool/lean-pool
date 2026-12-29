@@ -1804,10 +1804,8 @@ theorem exists_path_no_type3_type4 [T1Space S] (hS : IsSurface S) (N : Net S) (J
       have hu0 := u.property.1
       have hu1 := u.property.2
       exact ⟨by nlinarith, by nlinarith⟩⟩, by fun_prop⟩
-  have hα0 : ∀ p : Fin m, α_fn p 0 = τ_I p.val p.isLt.le := by
-    intro p; ext; simp [α_fn, τ_I]
-  have hα1 : ∀ p : Fin m, α_fn p 1 = τ_I (p.val + 1) p.isLt := by
-    intro p; ext; simp [α_fn, τ_I]
+  have hα0 : ∀ p : Fin m, α_fn p 0 = τ_I p.val p.isLt.le := by intro p; ext; simp [α_fn, τ_I]
+  have hα1 : ∀ p : Fin m, α_fn p 1 = τ_I (p.val + 1) p.isLt := by intro p; ext; simp [α_fn, τ_I]
   have hα_inj : ∀ p : Fin m, Function.Injective (α_fn p) := by
     intro p u₁ u₂ h12
     have hval : (1 - u₁.val) * τ p.val + u₁.val * τ (p.val + 1) =
@@ -1815,8 +1813,7 @@ theorem exists_path_no_type3_type4 [T1Space S] (hS : IsSurface S) (N : Net S) (J
     have hlt : τ p.val < τ (p.val + 1) := hτ_lt p.val p.isLt
     ext
     nlinarith
-  have hα_Ioo : ∀ p : Fin m,
-      α_fn p '' Ioo (0 : unitInterval) 1 =
+  have hα_Ioo : ∀ p : Fin m, α_fn p '' Ioo (0 : unitInterval) 1 =
         {q : unitInterval | q.val ∈ Ioo (τ p.val) (τ (p.val + 1))} := by
     exact affine_subinterval_interior_image m τ hτ_lt α_fn (fun _ _ => rfl)
   let U_fn (p : Fin m) : Set N.D := (γ ∘ α_fn p) '' Ioo (0 : unitInterval) 1
@@ -1914,15 +1911,13 @@ theorem exists_path_no_type3_type4 [T1Space S] (hS : IsSurface S) (N : Net S) (J
   · -- `e_fn p₀` is not of type (iii)
     rintro ⟨he_bdS, he_sub_C₁⟩
     have hz₀_not_bdS : z₀ ∉ bd S := fun h => Set.eq_empty_iff_forall_notMem.mp he_bdS z₀ ⟨hz₀_e, h⟩
-    have hz₀_not_seamV : z₀ ∉ N.seamV :=
-      Disjoint.notMem_of_mem_left (hU_disj_seamV p₀) hx₀_U
+    have hz₀_not_seamV : z₀ ∉ N.seamV := Disjoint.notMem_of_mem_left (hU_disj_seamV p₀) hx₀_U
     obtain ⟨i, w, hw_Ioo, hφw, hfiber, hfg_ne⟩ :=
       N.exists_mem_Ioo_of_mem_bd_of_notMem_bd_of_notMem_seamV
         (hU_bd p₀ hx₀_U) hz₀_not_bdS hz₀_not_seamV
     have hfw_C₁ : N.f i w ∈ C₁ := he_sub_C₁ z₀ hz₀_e (hfiber ▸ Or.inl rfl)
     have hgw_C₁ : N.g i w ∈ C₁ := he_sub_C₁ z₀ hz₀_e (hfiber ▸ Or.inr rfl)
-    have hz₀_not_V : z₀ ∉ J'.V :=
-      Disjoint.notMem_of_mem_left (hU_disj_V p₀) hx₀_U
+    have hz₀_not_V : z₀ ∉ J'.V := Disjoint.notMem_of_mem_left (hU_disj_V p₀) hx₀_U
     have hex_unique_U : ∀ y ∈ C₁, N.φ y ∉ J'.V →
         ∃ p : Fin m, ∀ q : Fin m, y ∈ U_fn q ↔ q = p := by
       exact unique_arc_segment_away_from_vertices (S := S) N J' (C₁ := C₁) γ hγ_inj hγ_Ioo m τ

@@ -1035,19 +1035,15 @@ meets its boundary only in
 points of `bd(Σ)`. Each `y ∈ V(H) ∩ bd(Σ)` has a small piece of its cuff on the boundary of the
 disc, and the disc is a neighbourhood of the
 inside of this piece. There are no other points of `bd(Σ)` in the disc. -/
-theorem exists_forest_thick (hS : IsSurface S) {H : Drawing S} (hH : IsSurfaceForest H) {f : S → ℝ
-  → S} {ε : S → ℝ}
-    (hm : ∀ y ∈ H.V ∩ bd S, CuffMark (f y) (ε y) y) :
-    ∃ (c : S → Set S) (σ₁ σ₂ : S → ℝ), (∀ v ∈ H.V, IsClosedDisc (c v)) ∧
-      (∀ u ∈ H.V, ∀ v ∈ H.V, c u = c v → Nonempty (GraphWalk H.toGraph u v)) ∧
-      (∀ u ∈ H.V, ∀ v ∈ H.V, c u ≠ c v → Disjoint (c u) (c v)) ∧
-      (∀ e ∈ H.E, ∀ u ∈ H.V, u ∈ closure e → closure e ⊆ c u) ∧ (∀ v ∈ H.V, v ∈ c v) ∧
-      (∀ v ∈ H.V, ∀ z ∈ H.U, z ∈ discBd (c v) → z ∈ H.V ∩ bd S) ∧ (∀ v ∈ H.V, IsOpen (discInt
-        (c v))) ∧
-      (∀ y ∈ H.V ∩ bd S, 0 < σ₁ y ∧ σ₁ y < ε y ∧ 0 < σ₂ y ∧ σ₂ y < ε y ∧ f y '' Icc (-σ₂ y)
-        (σ₁ y) ⊆ discBd (c y) ∧
-        ∃ O, IsOpen O ∧ f y '' Ioo (-σ₂ y) (σ₁ y) ⊆ O ∧ O ⊆ c y ∧ O \ bd S ⊆ discInt (c y)) ∧
-      ∀ v ∈ H.V, c v ∩ bd S ⊆ ⋃ y ∈ H.V ∩ bd S, f y '' Icc (-σ₂ y) (σ₁ y) := by
+theorem exists_forest_thick (hS : IsSurface S) {H : Drawing S} (hH : IsSurfaceForest H)
+  {f : S → ℝ → S} {ε : S → ℝ} (hm : ∀ y ∈ H.V ∩ bd S, CuffMark (f y) (ε y) y) : ∃ (c : S → Set S)
+  (σ₁ σ₂ : S → ℝ), (∀ v ∈ H.V, IsClosedDisc (c v)) ∧ (∀ u ∈ H.V, ∀ v ∈ H.V, c u = c v → Nonempty
+  (GraphWalk H.toGraph u v)) ∧ (∀ u ∈ H.V, ∀ v ∈ H.V, c u ≠ c v → Disjoint (c u) (c v)) ∧ (∀ e ∈
+  H.E, ∀ u ∈ H.V, u ∈ closure e → closure e ⊆ c u) ∧ (∀ v ∈ H.V, v ∈ c v) ∧ (∀ v ∈ H.V, ∀ z ∈ H.U,
+  z ∈ discBd (c v) → z ∈ H.V ∩ bd S) ∧ (∀ v ∈ H.V, IsOpen (discInt (c v))) ∧ (∀ y ∈ H.V ∩ bd S, 0
+  < σ₁ y ∧ σ₁ y < ε y ∧ 0 < σ₂ y ∧ σ₂ y < ε y ∧ f y '' Icc (-σ₂ y) (σ₁ y) ⊆ discBd (c y) ∧ ∃ O,
+  IsOpen O ∧ f y '' Ioo (-σ₂ y) (σ₁ y) ⊆ O ∧ O ⊆ c y ∧ O \ bd S ⊆ discInt (c y)) ∧ ∀ v ∈ H.V, c v
+  ∩ bd S ⊆ ⋃ y ∈ H.V ∩ bd S, f y '' Icc (-σ₂ y) (σ₁ y) := by
   classical
   obtain ⟨hprop, hfor⟩ := hH
   have ht2S : T2Space S := hS.2.1
@@ -1101,12 +1097,10 @@ theorem exists_forest_thick (hS : IsSurface S) {H : Drawing S} (hH : IsSurfaceFo
   -- Small neighbourhoods of the vertices.
   obtain ⟨O, hO, hOd⟩ := (H.finite_V.image j).t2_separation
   let BB : S → Set T := fun v => j '' (H.V \ {v}) ∪ (⋃ e ∈ {e ∈ H.E | v ∉ closure e}, j '' closure
-    e) ∪
-    (if v ∈ bd S then j '' (bd S \ f v '' Ioo (-ε v) (ε v)) else K)
+    e) ∪ (if v ∈ bd S then j '' (bd S \ f v '' Ioo (-ε v) (ε v)) else K)
   have hBc : ∀ v ∈ H.V, IsClosed (BB v) := fun v hv => by
     refine (((H.finite_V.subset sdiff_subset).image j).isClosed.union ?_).union ?_
-    · have hfinite : {e ∈ H.E | v ∉ closure e}.Finite :=
-        H.finite_edges.subset fun _ he => he.1
+    · have hfinite : {e ∈ H.E | v ∉ closure e}.Finite := H.finite_edges.subset fun _ he => he.1
       exact hfinite.isClosed_biUnion fun e he => hclc e he.1
     · by_cases h : v ∈ bd S
       · simp only [h, ite_true]
@@ -1145,8 +1139,7 @@ theorem exists_forest_thick (hS : IsSurface S) {H : Drawing S} (hH : IsSurfaceFo
         j '' (f v.val '' Icc (-s₂) s₁) ⊆ discBd P ∧ j '' (f v.val '' Ioo (-s₂) s₁) ⊆ discInt R) ∧
           (v.val ∉ bd S → P ∩ K = ∅) := by
     exact exists_thick_vertex_discs (S := S) hS (H := H) (f := f) (ε := ε) hm T j K hT hj hK hu hi
-      Γ hHV hoffK hCnice W hWo hWm
-        (fun v hb => disjoint_left.mpr fun z hz hz' => hz.2 (.inr (by
+      Γ hHV hoffK hCnice W hWo hWm (fun v hb => disjoint_left.mpr fun z hz hz' => hz.2 (.inr (by
           simp only [hb, ite_true]
           exact hz')))
         (fun v hb => disjoint_left.mpr fun z hz hz' => hz.2 (.inr (by
@@ -1199,8 +1192,7 @@ theorem exists_forest_thick (hS : IsSurface S) {H : Drawing S} (hH : IsSurfaceFo
     (p := p) (q := q) (a := a) (b := b)
     (Z := K) hPd (fun u v huv => Disjoint.mono (hPR u) (hPR v) (hRdis u v huv)) hlM
     (fun i => hPbd _ _ (hpb i) (hMr i _ (hpM i)) (hMK i _ (hpM i)))
-    (fun i => hPbd _ _ (hqb i) (hMr i _ (hqM i)) (hMK i _ (hqM i)))
-    hEdgeDiscs
+    (fun i => hPbd _ _ (hqb i) (hMr i _ (hqM i)) (hMK i _ (hqM i))) hEdgeDiscs
     (fun i k hik => disjoint_left.mpr fun z h1 h2 => by
       obtain ⟨x, hx, rfl⟩ := hMe i h1
       obtain ⟨x', hx', e⟩ := hMe k h2
@@ -1227,8 +1219,7 @@ theorem exists_forest_thick (hS : IsSurface S) {H : Drawing S} (hH : IsSurfaceFo
   have hint : ∀ z ∈ H.U, z ∉ bd S → ∃ w, j z ∈ discInt (C w) := by
     exact thick_forest_contains_interior_points_in_open_discs (S := S) (H := H) T j K Γ hKb R P hR
       hPint a b p q M ρa ρb hLeq hρai hρbi hpM hqM C hC4 hC5
-  have hPulledBackDiscs :
-      ∃ (c : S → Set S) (σ₁ σ₂ : S → ℝ), (∀ v ∈ H.V, IsClosedDisc (c v)) ∧
+  have hPulledBackDiscs : ∃ (c : S → Set S) (σ₁ σ₂ : S → ℝ), (∀ v ∈ H.V, IsClosedDisc (c v)) ∧
         (∀ u ∈ H.V, ∀ v ∈ H.V, c u = c v → Nonempty (GraphWalk H.toGraph u v)) ∧
         (∀ u ∈ H.V, ∀ v ∈ H.V, c u ≠ c v → Disjoint (c u) (c v)) ∧
         (∀ e ∈ H.E, ∀ u ∈ H.V, u ∈ closure e → closure e ⊆ c u) ∧ (∀ v ∈ H.V, v ∈ c v) ∧

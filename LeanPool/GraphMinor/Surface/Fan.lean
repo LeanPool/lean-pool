@@ -1125,26 +1125,21 @@ private theorem cone_spoke_on_whole_disc {Δ Δ₀ F P U L : Set X} {a b c : X}
     · rintro rfl
       exact ⟨hl.left_mem, hcF⟩
 
-private theorem cone_of_split_discs {Δ F F₁ F₂ P : Set X} {a b c : X}
-    {a₁ a₂ : 𝕀 → X} (hF : IsLineWithEnds F a b) (hFΔ : F ⊆ Δ)
-    (hFbd : F ∩ discBd Δ = {a, b}) (hFu : F = F₁ ∪ F₂)
-    (h₁ : IsLineWithEnds F₁ c a) (h₂ : IsLineWithEnds F₂ c b) (hF₁F₂ : F₁ ∩ F₂ = {c})
-    (hbF₁ : b ∉ F₁) (haF₂ : a ∉ F₂) (hcbd : c ∉ discBd Δ)
-    (hP : P.Finite) (hPb : P ⊆ discBd Δ) (ha : a ∈ P) (hb : b ∈ P) (hab : a ≠ b)
-    (hl₁ : IsLineWithEnds (range a₁) a b) (hl₂ : IsLineWithEnds (range a₂) a b)
-    (hinter : range a₁ ∩ range a₂ = {a, b}) (hu : range a₁ ∪ range a₂ = discBd Δ) :
+private theorem cone_of_split_discs {Δ F F₁ F₂ P : Set X} {a b c : X} {a₁ a₂ : 𝕀 → X} (hF :
+    IsLineWithEnds F a b) (hFΔ : F ⊆ Δ) (hFbd : F ∩ discBd Δ = {a, b}) (hFu : F = F₁ ∪ F₂) (h₁ :
+    IsLineWithEnds F₁ c a) (h₂ : IsLineWithEnds F₂ c b) (hF₁F₂ : F₁ ∩ F₂ = {c}) (hbF₁ : b ∉ F₁)
+    (haF₂ : a ∉ F₂) (hcbd : c ∉ discBd Δ) (hP : P.Finite) (hPb : P ⊆ discBd Δ) (ha : a ∈ P) (hb :
+    b ∈ P) (hab : a ≠ b) (hl₁ : IsLineWithEnds (range a₁) a b) (hl₂ : IsLineWithEnds (range a₂) a
+    b) (hinter : range a₁ ∩ range a₂ = {a, b}) (hu : range a₁ ∪ range a₂ = discBd Δ) :
     let X₁ : Set X := range a₁ \ {a, b}
     let X₂ : Set X := range a₂ \ {a, b}
-    ∀ {Δ₁ Δ₂ : Set X}, IsClosedDisc Δ₁ → IsClosedDisc Δ₂ → Δ₁ ∪ Δ₂ = Δ →
-      Δ₁ ∩ Δ₂ = F → discBd Δ₁ = X₁ ∪ F → discBd Δ₂ = X₂ ∪ F →
-      ∃ (c : X) (𝓛 𝓒 : Set (Set X)), c ∈ discInt Δ ∧ IsChordFan Δ (insert c P) 𝓛 𝓒 ∧
-        𝓛.ncard = P.ncard ∧ 𝓒.ncard = P.ncard ∧
-        (∀ L ∈ 𝓛, ∃ p ∈ P, IsLineWithEnds L c p ∧ L ∩ discBd Δ = {p}) ∧
-        ∀ L ∈ 𝓛, ∀ L' ∈ 𝓛, L ≠ L' → L ∩ L' = {c} := by
+    ∀ {Δ₁ Δ₂ : Set X}, IsClosedDisc Δ₁ → IsClosedDisc Δ₂ → Δ₁ ∪ Δ₂ = Δ → Δ₁ ∩ Δ₂ = F → discBd Δ₁ =
+      X₁ ∪ F → discBd Δ₂ = X₂ ∪ F → ∃ (c : X) (𝓛 𝓒 : Set (Set X)), c ∈ discInt Δ ∧ IsChordFan Δ
+      (insert c P) 𝓛 𝓒 ∧ 𝓛.ncard = P.ncard ∧ 𝓒.ncard = P.ncard ∧ (∀ L ∈ 𝓛, ∃ p ∈ P, IsLineWithEnds
+      L c p ∧ L ∩ discBd Δ = {p}) ∧ ∀ L ∈ 𝓛, ∀ L' ∈ 𝓛, L ≠ L' → L ∩ L' = {c} := by
   classical
   intro X₁ X₂
-  have hY : discBd Δ \ {a, b} = X₁ ∪ X₂ := by
-    rw [← hu, union_sdiff_distrib]
+  have hY : discBd Δ \ {a, b} = X₁ ∪ X₂ := by rw [← hu, union_sdiff_distrib]
   intro Δ₁ Δ₂ hΔ₁ hΔ₂ hun hint hb₁ hb₂
   have haF : a ∈ F := hF.left_mem
   have hbF : b ∈ F := hF.right_mem
@@ -1194,13 +1189,11 @@ private theorem cone_of_split_discs {Δ F F₁ F₂ P : Set X} {a b c : X}
       exact ⟨hL.right_mem, h₂.right_mem⟩
   have hPf : ∀ L : Set X, (P ∩ L).Finite := fun L => hP.subset inter_subset_left
   obtain ⟨n₁, 𝓛₁, 𝓒₁, hf₁, hc₁, hnL₁, hnS₁, hsp₁, hpr₁⟩ := fan_side hΔ₁ hl₁ h₁ h₂ (hb₁.trans
-    (hsplit hl₁ rfl))
-    (hm1' hl₁ hsub₁) (hm2' hl₁ hsub₁) hF₁F₂ (hPf _) inter_subset_right ⟨ha, hl₁.left_mem⟩ ⟨hb,
-      hl₁.right_mem⟩ hab
+    (hsplit hl₁ rfl)) (hm1' hl₁ hsub₁) (hm2' hl₁ hsub₁) hF₁F₂ (hPf _) inter_subset_right ⟨ha,
+    hl₁.left_mem⟩ ⟨hb, hl₁.right_mem⟩ hab
   obtain ⟨n₂, 𝓛₂, 𝓒₂, hf₂, hc₂, hnL₂, hnS₂, hsp₂, hpr₂⟩ := fan_side hΔ₂ hl₂ h₁ h₂ (hb₂.trans
-    (hsplit hl₂ rfl))
-    (hm1' hl₂ hsub₂) (hm2' hl₂ hsub₂) hF₁F₂ (hPf _) inter_subset_right ⟨ha, hl₂.left_mem⟩ ⟨hb,
-      hl₂.right_mem⟩ hab
+    (hsplit hl₂ rfl)) (hm1' hl₂ hsub₂) (hm2' hl₂ hsub₂) hF₁F₂ (hPf _) inter_subset_right ⟨ha,
+    hl₂.left_mem⟩ ⟨hb, hl₂.right_mem⟩ hab
   have hFb₁ : F ⊆ discBd Δ₁ := hb₁ ▸ subset_union_right
   have hFb₂ : F ⊆ discBd Δ₂ := hb₂ ▸ subset_union_right
   have hb₁s := discBd_subset Δ₁
@@ -1328,8 +1321,7 @@ private theorem cone_of_split_discs {Δ F F₁ F₂ P : Set X} {a b c : X}
     rw [h3, h4, ncard_pair hab, hc₁, hc₂] at h5
     omega
   exact merge_cone_fans hf₁ hf₂ hPb ha hb (hFu ▸ Or.inl h₁.left_mem) hcbd hFΔ hFu h₁ h₂ haF₂ hbF₁
-    hLF
-    hun hint hb₁ hb₂ hX₁n hX₂n hsplit' hin₁ hin₂ hbd₁ hbd₂ hQ₁ hQ₂ hsp₁' hsp₂' hsp
+    hLF hun hint hb₁ hb₂ hX₁n hX₂n hsplit' hin₁ hin₂ hbd₁ hbd₂ hQ₁ hQ₂ hsp₁' hsp₂' hsp
     hF₁L hF₂L hF₁₂ hF₁F₂ hdL hd𝓒 hnL₁ hnL₂ hnS₁ hnS₂ hPcount hpr₁ hpr₂
 
 /-- **The cone on a closed disc.** A closed disc with at least two marked boundary points is cut

@@ -1806,34 +1806,21 @@ private theorem open_radial_collar_covers_closed_disc_complement
 parametrization `g : Circle ≃ₜ subBd Λ`, and a nonempty closed subset `W_pts ⊆ Circle`, there exist
 a continuous radial collar depth `δ : Circle → ℝ`, an open subdisc `D ⊆ Λ`, and a continuous map
 `cMap : ℝ × Circle → S` parametrizing the pinched collar `closure Λ \ D`. -/
-theorem exists_pinched_subdisc_of_region (hS : IsClosedSurface S)
-    {Λ : Set S} (hΛ_open : IsOpen Λ) (hCD : IsClosedDisc (closure Λ))
-    (hdiscBd : discBd (closure Λ) = subBd Λ)
-    (hout : ∀ x ∈ closure Λ \ Λ, x ∈ closure (closure Λ)ᶜ)
-    (g : Circle ≃ₜ subBd Λ)
-    {W_pts : Set Circle} (hW_cl : IsClosed W_pts) (hW_ne : W_pts.Nonempty) :
-    ∃ (δ : Circle → ℝ) (D : Set S) (cMap : ℝ × Circle → S),
-      Continuous δ ∧
-      (∀ z, 0 ≤ δ z ∧ δ z ≤ 1 / 4) ∧
-      (∀ z, δ z = 0 ↔ z ∈ W_pts) ∧
-      IsOpen D ∧ D ⊆ Λ ∧
-      IsClosedDisc (closure D) ∧
-      subBd D = closure D \ D ∧
-      IsOArc (subBd D) ∧
-      (∀ x ∈ closure D \ D, x ∈ closure (closure D)ᶜ) ∧
-      subBd D ∩ subBd Λ = (fun z => (g z).val) '' W_pts ∧
-      subBd D \ ((fun z => (g z).val) '' W_pts) ⊆ Λ ∧
-      subBd D \ ((fun z => (g z).val) '' W_pts) ⊆ closure (Λ \ closure D) ∧
-      Continuous cMap ∧
-      Set.InjOn cMap {p : ℝ × Circle | 0 ≤ p.1 ∧ p.1 ≤ δ p.2} ∧
-      (∀ z : Circle, cMap (0, z) = (g z).val) ∧
-      cMap '' {p : ℝ × Circle | 0 ≤ p.1 ∧ p.1 ≤ δ p.2} = closure Λ \ D ∧
-      cMap '' {p : ℝ × Circle | p.1 = δ p.2} = subBd D ∧
-      cMap '' {p : ℝ × Circle | 0 ≤ p.1 ∧ p.1 < δ p.2} = closure Λ \ closure D := by
+theorem exists_pinched_subdisc_of_region (hS : IsClosedSurface S) {Λ : Set S} (hΛ_open : IsOpen Λ)
+    (hCD : IsClosedDisc (closure Λ)) (hdiscBd : discBd (closure Λ) = subBd Λ) (hout : ∀ x ∈
+    closure Λ \ Λ, x ∈ closure (closure Λ)ᶜ) (g : Circle ≃ₜ subBd Λ) {W_pts : Set Circle} (hW_cl :
+    IsClosed W_pts) (hW_ne : W_pts.Nonempty) : ∃ (δ : Circle → ℝ) (D : Set S) (cMap : ℝ × Circle →
+    S), Continuous δ ∧ (∀ z, 0 ≤ δ z ∧ δ z ≤ 1 / 4) ∧ (∀ z, δ z = 0 ↔ z ∈ W_pts) ∧ IsOpen D ∧ D ⊆
+    Λ ∧ IsClosedDisc (closure D) ∧ subBd D = closure D \ D ∧ IsOArc (subBd D) ∧ (∀ x ∈ closure D \
+    D, x ∈ closure (closure D)ᶜ) ∧ subBd D ∩ subBd Λ = (fun z => (g z).val) '' W_pts ∧ subBd D \
+    ((fun z => (g z).val) '' W_pts) ⊆ Λ ∧ subBd D \ ((fun z => (g z).val) '' W_pts) ⊆ closure (Λ \
+    closure D) ∧ Continuous cMap ∧ Set.InjOn cMap {p : ℝ × Circle | 0 ≤ p.1 ∧ p.1 ≤ δ p.2} ∧ (∀ z
+    : Circle, cMap (0, z) = (g z).val) ∧ cMap '' {p : ℝ × Circle | 0 ≤ p.1 ∧ p.1 ≤ δ p.2} =
+    closure Λ \ D ∧ cMap '' {p : ℝ × Circle | p.1 = δ p.2} = subBd D ∧ cMap '' {p : ℝ × Circle | 0
+    ≤ p.1 ∧ p.1 < δ p.2} = closure Λ \ closure D := by
   have : T2Space S := hS.2.1
   have : CompactSpace S := hS.1
-  have hsubBd_eq : closure Λ \ Λ = subBd Λ := by
-    rw [subBd_eq_frontier, hΛ_open.frontier_eq]
+  have hsubBd_eq : closure Λ \ Λ = subBd Λ := by rw [subBd_eq_frontier, hΛ_open.frontier_eq]
   obtain ⟨φ₀⟩ := hCD
   let f₀ : ClosedUnitDisc → S := fun x => (φ₀ x).val
   have hf₀_cont : Continuous f₀ := continuous_subtypeVal.comp φ₀.continuous
@@ -1860,10 +1847,8 @@ theorem exists_pinched_subdisc_of_region (hS : IsClosedSurface S)
   let α₀ : Circle → ClosedUnitDisc := fun z =>
     φ₀.symm ⟨(g z).val, hgz_cl z⟩
   let α : Circle → EuclideanPlane := fun z => (α₀ z).val
-  have hf₀_α₀ : ∀ z : Circle, f₀ (α₀ z) = (g z).val := fun z => by
-    simp [f₀, α₀]
-  have hα_cont : Continuous α :=
-    continuous_subtypeVal.comp (φ₀.symm.continuous.comp
+  have hf₀_α₀ : ∀ z : Circle, f₀ (α₀ z) = (g z).val := fun z => by simp [f₀, α₀]
+  have hα_cont : Continuous α := continuous_subtypeVal.comp (φ₀.symm.continuous.comp
       (Continuous.subtype_mk (continuous_subtypeVal.comp g.continuous) _))
   have hα_inj : Function.Injective α := by
     intro z₁ z₂ h
@@ -1878,8 +1863,7 @@ theorem exists_pinched_subdisc_of_region (hS : IsClosedSurface S)
     rcases hmem with ⟨x, hx, h_eq⟩
     have hxx : α z = x.val := congrArg Subtype.val (hf₀_inj h_eq.symm)
     exact hxx.symm ▸ hx
-  have hα_norm : ∀ z : Circle, ‖α z‖ = 1 := fun z => by
-    simpa [UnitCircle] using hα_unit z
+  have hα_norm : ∀ z : Circle, ‖α z‖ = 1 := fun z => by simpa [UnitCircle] using hα_unit z
   have hα_range : range α = UnitCircle := by
     exact boundary_coordinates_are_surjective (S := S) (Λ := Λ) g f₀ hf₀_inj hf₀_bd α₀ α rfl hf₀_α₀
       hα_unit
@@ -1889,8 +1873,7 @@ theorem exists_pinched_subdisc_of_region (hS : IsClosedSurface S)
   have hS_sub : S_pts ⊆ UnitCircle := image_subset_iff.mpr fun z _ => hα_unit z
   have hS_mem : ∀ z : Circle, α z ∈ S_pts ↔ z ∈ W_pts := fun z => hα_inj.mem_set_image
   let δ : Circle → ℝ := fun z => 1 - pinchScale S_pts (α z)
-  have hδ_cont : Continuous δ :=
-    continuous_const.sub ((continuous_pinchScale S_pts).comp hα_cont)
+  have hδ_cont : Continuous δ := continuous_const.sub ((continuous_pinchScale S_pts).comp hα_cont)
   have hδ_bounds : ∀ z : Circle, 0 ≤ δ z ∧ δ z ≤ 1 / 4 := by
     intro z
     have hb := pinchScale_bounds S_pts (α z)
@@ -1932,8 +1915,7 @@ theorem exists_pinched_subdisc_of_region (hS : IsClosedSurface S)
     · exact (hf₀_emb.isClosedMap _ isClosed_closure).closure_subset_iff.mpr
         (image_mono subset_closure)
     · exact image_closure_subset_closure_image hf₀_cont
-  have hsubBd_D_eq : subBd D = closure D \ D := by
-    rw [subBd_eq_frontier, hD_open.frontier_eq]
+  have hsubBd_D_eq : subBd D = closure D \ D := by rw [subBd_eq_frontier, hD_open.frontier_eq]
   have hsubBd_D_f₀ : subBd D = f₀ '' C_sub := by
     rw [hsubBd_D_eq, hcl_D, ← image_sdiff hf₀_inj, hC_sub_eq]
   have hCD_D : IsClosedDisc (closure D) := by

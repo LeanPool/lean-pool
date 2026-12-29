@@ -203,6 +203,91 @@ private theorem Net.separated_boundary_overlap
       ⟨⟨N.g i r, hsubB _ (hgB ⟨r, rfl⟩)⟩, Or.inl h₂, ?_⟩⟩
     exact ((hcross x ⟨N.g i r, _⟩).mpr ⟨r, hxr, rfl⟩).symm
 
+private theorem separating_contact_balance_aux (N M : Net S) (i : Fin N.r) (A B F : Set N.D)
+    (s t : N.D) (hFbd : F ∩ bd N.D = {s, t}) (α : ↑A → M.D) (β : ↑B → M.D) (V : Set S)
+    (hEsum : ({s, t} ∩ N.φ ⁻¹' V).ncard = ({N.φ s} ∩ V).ncard + ({N.φ t} ∩ V).ncard) :
+    let X : Set N.D := bd N.D ∩ N.φ ⁻¹' V
+    let fO : Set N.D := ⇑(N.f i) '' Ioo 0 1
+    let gO : Set N.D := ⇑(N.g i) '' Ioo 0 1
+    let Y : Set N.D := F \ {s, t} ∩ N.φ ⁻¹' V
+    X.Finite →
+    Y.Finite →
+    (∀ x ∈ fO, x ∈ bd N.D) →
+    (∀ x ∈ gO, x ∈ bd N.D) →
+    let P₀ : Set N.D := (A ∩ X) \ fO
+    let Q₀ : Set N.D := (B ∩ X) \ gO
+    let P : Set N.D := P₀ ∪ Y
+    let Q : Set N.D := Q₀ ∪ Y
+    P₀.Finite →
+    Q₀.Finite →
+    let val₁ : ↑A → N.D := Subtype.val
+    let val₂ : ↑B → N.D := Subtype.val
+    (α '' val₁ ⁻¹' P).ncard = P.ncard →
+    (β '' val₂ ⁻¹' Q).ncard = Q.ncard →
+    bd M.D ∩ M.φ ⁻¹' V = α '' val₁ ⁻¹' P ∪ β '' val₂ ⁻¹' Q →
+    let O : Set N.D := {(N.f i) 0, (N.f i) 1} ∩ N.φ ⁻¹' V
+    α '' val₁ ⁻¹' P ∩ β '' val₂ ⁻¹' Q = α '' val₁ ⁻¹' O →
+    (α '' val₁ ⁻¹' O).ncard = O.ncard →
+    O.ncard = ({N.φ ((N.f i) 0)} ∩ V).ncard + ({N.φ ((N.f i) 1)} ∩ V).ncard →
+    P.ncard = P₀.ncard + Y.ncard →
+    Q.ncard = Q₀.ncard + Y.ncard →
+    ((X \ (fO ∪ gO)).ncard + ({s, t} ∩ N.φ ⁻¹' V).ncard = P₀.ncard + Q₀.ncard) →
+    (bd M.D ∩ M.φ ⁻¹' V).ncard + 2 * (N.φ '' fO ∩ V).ncard + ({N.φ ((N.f i) 0)} ∩ V).ncard +
+      ({N.φ ((N.f i) 1)} ∩ V).ncard = X.ncard + 2 * (N.φ '' (F \ {s, t}) ∩ V).ncard + ({N.φ s} ∩
+      V).ncard + ({N.φ t} ∩ V).ncard := by
+  classical
+  intro X fO gO Y hXfin hYfin hfObd hgObd P₀ Q₀ P Q hP₀fin hQ₀fin val₁ val₂ hPcard hQcard hX' O hcap
+    hOcard hOsum hPc hQc hcount₁
+  have hfgO : Disjoint fO gO := by
+    refine disjoint_left.mpr ?_
+    rintro _ ⟨r, hr, rfl⟩ ⟨q, -, h⟩
+    exact N.internally_disjoint_fg i i r hr ⟨q, h⟩
+  have himg : N.φ '' gO = N.φ '' fO := by
+    ext z
+    constructor
+    · rintro ⟨_, ⟨r, hr, rfl⟩, rfl⟩
+      exact ⟨_, ⟨r, hr, rfl⟩, N.pasting_eq i r⟩
+    · rintro ⟨_, ⟨r, hr, rfl⟩, rfl⟩
+      exact ⟨_, ⟨r, hr, rfl⟩, (N.pasting_eq i r).symm⟩
+  have hside : ∀ W : Set N.D, W ⊆ bd N.D → InjOn N.φ W →
+      (X ∩ W).ncard = (N.φ '' W ∩ V).ncard := by
+    intro W hW hinj
+    have : N.φ '' W ∩ V = N.φ '' (X ∩ W) := by
+      ext z
+      constructor
+      · rintro ⟨⟨x, hx, rfl⟩, hz⟩
+        exact ⟨x, ⟨⟨hW hx, hz⟩, hx⟩, rfl⟩
+      · rintro ⟨x, ⟨hx, hxW⟩, rfl⟩
+        exact ⟨⟨x, hxW, rfl⟩, hx.2⟩
+    rw [this, (hinj.mono inter_subset_right).ncard_image]
+  have hcf := hside fO hfObd (N.injOn_image_open_side i)
+  have hcg := hside gO hgObd (N.injOn_image_open_side_g i)
+  rw [himg] at hcg
+  have hsplit : (X ∩ fO).ncard + (X ∩ gO).ncard + (X \ (fO ∪ gO)).ncard = X.ncard := by
+    have h₁ : X ∩ (fO ∪ gO) = (X ∩ fO) ∪ (X ∩ gO) := inter_union_distrib_left _ _ _
+    have h₂ := ncard_inter_add_ncard_sdiff_eq_ncard X (fO ∪ gO) hXfin
+    rw [h₁, ncard_union_eq (hfgO.mono inter_subset_right inter_subset_right)
+      (hXfin.subset inter_subset_left) (hXfin.subset inter_subset_left)] at h₂
+    exact h₂
+  have hYc : Y.ncard = (N.φ '' (F \ {s, t}) ∩ V).ncard := by
+    have : N.φ '' (F \ {s, t}) ∩ V = N.φ '' Y := by
+      ext z
+      constructor
+      · rintro ⟨⟨x, hx, rfl⟩, hz⟩
+        exact ⟨x, ⟨hx, hz⟩, rfl⟩
+      · rintro ⟨x, ⟨hx, hz⟩, rfl⟩
+        exact ⟨⟨x, hx, rfl⟩, hz⟩
+    rw [this, ((N.injOn_line_interior hFbd).mono inter_subset_left).ncard_image]
+  have hPf : (α '' (val₁ ⁻¹' P)).Finite :=
+    ((hP₀fin.union hYfin).preimage Subtype.val_injective.injOn).image α
+  have hQf : (β '' (val₂ ⁻¹' Q)).Finite :=
+    ((hQ₀fin.union hYfin).preimage Subtype.val_injective.injOn).image β
+  have hX'c := ncard_union_add_ncard_inter (α '' (val₁ ⁻¹' P)) (β '' (val₂ ⁻¹' Q)) hPf hQf
+  rw [← hX', hcap, hOcard, hPcard, hQcard] at hX'c
+  change _ + 2 * (N.φ '' fO ∩ V).ncard + _ + _ = X.ncard + 2 * _ + _ + _
+  rw [← hYc]
+  omega
+
 /-- See the module docstring. The sets `A` and `B` are the cut pieces, and `α`, `β` the maps from
 them to the new disc. Terms such as `({N.φ s} ∩ V).ncard` are 1 when the point is in `V`. -/
 theorem Net.separating_contact_balance
@@ -373,54 +458,7 @@ theorem Net.separating_contact_balance
   have hcount₁ := ncard_union_add_ncard_inter P₀ Q₀ hP₀fin hQ₀fin
   rw [hunion, hinter] at hcount₁
   -- The contacts on the two open sides.
-  have hfgO : Disjoint fO gO := by
-    refine disjoint_left.mpr ?_
-    rintro _ ⟨r, hr, rfl⟩ ⟨q, -, h⟩
-    exact N.internally_disjoint_fg i i r hr ⟨q, h⟩
-  have himg : N.φ '' gO = N.φ '' fO := by
-    ext z
-    constructor
-    · rintro ⟨_, ⟨r, hr, rfl⟩, rfl⟩
-      exact ⟨_, ⟨r, hr, rfl⟩, N.pasting_eq i r⟩
-    · rintro ⟨_, ⟨r, hr, rfl⟩, rfl⟩
-      exact ⟨_, ⟨r, hr, rfl⟩, (N.pasting_eq i r).symm⟩
-  have hside : ∀ W : Set N.D, W ⊆ bd N.D → InjOn N.φ W →
-      (X ∩ W).ncard = (N.φ '' W ∩ V).ncard := by
-    intro W hW hinj
-    have : N.φ '' W ∩ V = N.φ '' (X ∩ W) := by
-      ext z
-      constructor
-      · rintro ⟨⟨x, hx, rfl⟩, hz⟩
-        exact ⟨x, ⟨⟨hW hx, hz⟩, hx⟩, rfl⟩
-      · rintro ⟨x, ⟨hx, hxW⟩, rfl⟩
-        exact ⟨⟨x, hxW, rfl⟩, hx.2⟩
-    rw [this, (hinj.mono inter_subset_right).ncard_image]
-  have hcf := hside fO hfObd (N.injOn_image_open_side i)
-  have hcg := hside gO hgObd (N.injOn_image_open_side_g i)
-  rw [himg] at hcg
-  have hsplit : (X ∩ fO).ncard + (X ∩ gO).ncard + (X \ (fO ∪ gO)).ncard = X.ncard := by
-    have h₁ : X ∩ (fO ∪ gO) = (X ∩ fO) ∪ (X ∩ gO) := inter_union_distrib_left _ _ _
-    have h₂ := ncard_inter_add_ncard_sdiff_eq_ncard X (fO ∪ gO) hXfin
-    rw [h₁, ncard_union_eq (hfgO.mono inter_subset_right inter_subset_right)
-      (hXfin.subset inter_subset_left) (hXfin.subset inter_subset_left)] at h₂
-    exact h₂
-  have hYc : Y.ncard = (N.φ '' (F \ {s, t}) ∩ V).ncard := by
-    have : N.φ '' (F \ {s, t}) ∩ V = N.φ '' Y := by
-      ext z
-      constructor
-      · rintro ⟨⟨x, hx, rfl⟩, hz⟩
-        exact ⟨x, ⟨hx, hz⟩, rfl⟩
-      · rintro ⟨x, ⟨hx, hz⟩, rfl⟩
-        exact ⟨⟨x, hx, rfl⟩, hz⟩
-    rw [this, ((N.injOn_line_interior hFbd).mono inter_subset_left).ncard_image]
-  have hPf : (α '' (val₁ ⁻¹' P)).Finite :=
-    ((hP₀fin.union hYfin).preimage Subtype.val_injective.injOn).image α
-  have hQf : (β '' (val₂ ⁻¹' Q)).Finite :=
-    ((hQ₀fin.union hYfin).preimage Subtype.val_injective.injOn).image β
-  have hX'c := ncard_union_add_ncard_inter (α '' (val₁ ⁻¹' P)) (β '' (val₂ ⁻¹' Q)) hPf hQf
-  rw [← hX', hcap, hOcard, hPcard, hQcard] at hX'c
-  change _ + 2 * (N.φ '' fO ∩ V).ncard + _ + _ = X.ncard + 2 * _ + _ + _
-  rw [← hYc]
-  omega
+  exact separating_contact_balance_aux N M i A B F s t hFbd α β V hEsum hXfin hYfin hfObd hgObd
+    hP₀fin hQ₀fin hPcard hQcard hX' hcap hOcard hOsum hPc hQc hcount₁
 
 end GraphMinor.GM07

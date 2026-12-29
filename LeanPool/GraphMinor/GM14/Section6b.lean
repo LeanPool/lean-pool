@@ -887,17 +887,14 @@ private theorem frontier_of_pushed_cycle [T2Space S] {H' C P P' : Drawing S}
 `r` and applying rigidity of `H'` in `univ \ Λ` produces a closed disc `Δ₂` bounded by `F₂ ∪ P.U`
 with `Δ₂ ∩ closure Λ = P.U` and `Δ₂ ∩ H'.U = P.U`. -/
 theorem exists_pushed_disc_of_arc [T2Space S] [ConnectedSpace S] (hS : IsClosedSurface S)
-    {H' C P P' : Drawing S} {Λ r F₂ : Set S} {v₁ v₂ : S}
-    (hRig' : IsRigidIn H' (univ \ Λ)) (hΛ_open : IsOpenDisc Λ) (hΛ_cl : IsClosedDisc (closure Λ))
-    (hC : C.IsCircuit) (hC_sub' : C.IsSubdrawing H') (hbd : subBd Λ = C.U)
-    (hE'_sub : ∀ e ∈ H'.E, e ⊆ univ \ Λ) (hΛ_R : Λ ∈ H'.R)
-    (hv₁C : v₁ ∈ C.V) (hv₂C : v₂ ∈ C.V) (hv12 : v₁ ≠ v₂)
-    (hP : P.IsPathBetween v₁ v₂) (hPs : P.IsSubdrawing C) (hP's : P'.IsSubdrawing C)
-    (hV_inter : P.V ∩ P'.V = {v₁, v₂}) (hE_disj : Disjoint P.E P'.E) (hsup : C.sup P P' = C)
-    (hr_R' : r ∈ H'.R) (hr_sub : r ⊆ univ \ Λ) (hPU_r : P.U ⊆ closure r)
-    (hF₂_line : IsLineWithEnds F₂ v₁ v₂) (hF₂_r : F₂ \ {v₁, v₂} ⊆ r) :
-    ∃ Δ₂ : Set S, IsClosedDisc Δ₂ ∧ subBd Δ₂ = F₂ ∪ P.U ∧
-      Δ₂ ∩ closure Λ = P.U ∧ Δ₂ ∩ H'.U = P.U := by
+    {H' C P P' : Drawing S} {Λ r F₂ : Set S} {v₁ v₂ : S} (hRig' : IsRigidIn H' (univ \ Λ))
+    (hΛ_open : IsOpenDisc Λ) (hΛ_cl : IsClosedDisc (closure Λ)) (hC : C.IsCircuit) (hC_sub' :
+    C.IsSubdrawing H') (hbd : subBd Λ = C.U) (hE'_sub : ∀ e ∈ H'.E, e ⊆ univ \ Λ) (hΛ_R : Λ ∈
+    H'.R) (hv₁C : v₁ ∈ C.V) (hv₂C : v₂ ∈ C.V) (hv12 : v₁ ≠ v₂) (hP : P.IsPathBetween v₁ v₂) (hPs :
+    P.IsSubdrawing C) (hP's : P'.IsSubdrawing C) (hV_inter : P.V ∩ P'.V = {v₁, v₂}) (hE_disj :
+    Disjoint P.E P'.E) (hsup : C.sup P P' = C) (hr_R' : r ∈ H'.R) (hr_sub : r ⊆ univ \ Λ) (hPU_r :
+    P.U ⊆ closure r) (hF₂_line : IsLineWithEnds F₂ v₁ v₂) (hF₂_r : F₂ \ {v₁, v₂} ⊆ r) : ∃ Δ₂ : Set
+    S, IsClosedDisc Δ₂ ∧ subBd Δ₂ = F₂ ∪ P.U ∧ Δ₂ ∩ closure Λ = P.U ∧ Δ₂ ∩ H'.U = P.U := by
   have : CompactSpace S := hS.1
   have : LocallyConnectedSpace S := IsClosedSurface.locallyConnectedSpace hS
   let L : Set S := P.U
@@ -916,10 +913,9 @@ theorem exists_pushed_disc_of_arc [T2Space S] [ConnectedSpace S] (hS : IsClosedS
   have hv₁Y : v₁ ∈ Y := Or.inr hv₁F₂
   have hv₂Y : v₂ ∈ Y := Or.inr hv₂F₂
   have hP_H' : P.IsSubdrawing H' := hPs.trans hC_sub'
-  obtain ⟨hdis_r_clΛ, h, hhY, hhL_r⟩ :=
-    push_path_into_adjacent_region hS hRig' hΛ_open hΛ_cl hC hC_sub' hbd hE'_sub hΛ_R
-      hv₁C hv₂C hv12 hPs hP's hV_inter hsup hr_R' hr_sub hPU_r hF₂_line hF₂_r
-      hL_line hsubBd_cl hL_cl
+  obtain ⟨hdis_r_clΛ, h, hhY, hhL_r⟩ := push_path_into_adjacent_region hS hRig' hΛ_open hΛ_cl hC
+    hC_sub' hbd hE'_sub hΛ_R hv₁C hv₂C hv12 hPs hP's hV_inter hsup hr_R' hr_sub hPU_r hF₂_line
+    hF₂_r hL_line hsubBd_cl hL_cl
   have hh_v₁ : h v₁ = v₁ := hhY v₁ hv₁Y
   have hh_v₂ : h v₂ = v₂ := hhY v₂ hv₂Y
   let F' : Set S := F₂ ∪ h '' L
@@ -972,16 +968,14 @@ theorem exists_pushed_disc_of_arc [T2Space S] [ConnectedSpace S] (hS : IsClosedS
   have hFU'_sub : F' ∩ H'.U ⊆ H'.V := by
     rw [hF'_U, ← hF'_V]
     exact inter_subset_right
-  have hFV'_card : (F' ∩ H'.V).ncard ≤ 2 := by
-    rw [hF'_V, ncard_pair hv12]
+  have hFV'_card : (F' ∩ H'.V).ncard ≤ 2 := by rw [hF'_V, ncard_pair hv12]
   obtain ⟨Δ', hΔ'_sub, hDial'⟩ := hRig' F' hF'_sub hF'_oArc hFU'_sub hFV'_card
   have hF'_sub_Δ' : F' ⊆ Δ' := by
     intro x hx
     have hx_bd : x ∈ subBd Δ' := hDial'.2.1.symm ▸ hx
     exact hDial'.1.isClosed.closure_eq ▸ hx_bd.1
-  have hΔ'U_sub : Δ' ∩ H'.U ⊆ F' :=
-    dial_inter_sub_of_pushed hS hRig' hΛ_open hC hC_sub' hbd hv₁C hv₂C hv12 hr_R' hr_sub
-      hF'_r hF'_V hDial'
+  have hΔ'U_sub : Δ' ∩ H'.U ⊆ F' := dial_inter_sub_of_pushed hS hRig' hΛ_open hC hC_sub' hbd hv₁C
+    hv₂C hv12 hr_R' hr_sub hF'_r hF'_V hDial'
   have hΔ'U_eq : Δ' ∩ H'.U = {v₁, v₂} := by
     apply subset_antisymm
     · intro x hx
@@ -1066,8 +1060,7 @@ theorem exists_pushed_disc_of_arc [T2Space S] [ConnectedSpace S] (hS : IsClosedS
     have h1 : closure Λ = h.symm '' D_pushed := by
       change closure Λ = h.symm '' (h '' (closure Λ))
       rw [← image_comp, h.symm_comp_self, image_id]
-    have h2 : L = h.symm '' (h '' L) := by
-      rw [← image_comp, h.symm_comp_self, image_id]
+    have h2 : L = h.symm '' (h '' L) := by rw [← image_comp, h.symm_comp_self, image_id]
     rw [h1, h2, ← image_inter h.symm.injective, hΔ'_inter_Dp]
   have hΔ₂_U' : Δ₂ ∩ H'.U = L := by
     apply subset_antisymm

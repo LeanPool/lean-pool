@@ -662,16 +662,14 @@ omit [CompactSpace S] in
 `h` of `S` onto the part off the first annulus and in the second fixes all points
 off the first annulus. It is homotopic to the identity, by a homotopy that also fixes those points,
 and the path traced by `c w₀` is homotopic to `Q`. -/
-theorem exists_collar_push {c e : ℂ → S} {c' e' : S → ℂ} (hc : IsCollarChart c c') (hO : IsOpen
-  (c '' collarOpen)) (he : IsCollarChart e e') (hout : e '' {z | ‖z‖ = 2} = c '' {z | ‖z‖ = 2})
-    (hsub : e '' collarOpen ⊆ c '' collarOpen) {w₀ w₁ : ℂ} (h₀ : ‖w₀‖ = 1) (h₁ : ‖w₁‖ = 1)
-      (Q : Path (c w₀) (e w₁)) (hQ : range Q ⊆ c '' collarAnnulus) :
-    ∃ (h : S → S) (Φ : unitInterval × S → S), Continuous h ∧ Continuous Φ ∧ Injective h ∧
-      (∀ x ∉ c '' collarOpen, h x = x ∧ ∀ t, Φ (t, x) = x) ∧
-      (∀ x, Φ (0, x) = x) ∧ (∀ x, Φ (1, x) = h x) ∧
-      range h = (c '' collarOpen)ᶜ ∪ e '' collarOpen ∧ h '' (c '' {z | ‖z‖ = 1}) = e '' {z | ‖z‖
-        = 1} ∧ h (c w₀) = e w₁ ∧
-      ∃ P : Path (c w₀) (e w₁), (∀ t, P t = Φ (t, c w₀)) ∧ P.Homotopic Q := by
+theorem exists_collar_push {c e : ℂ → S} {c' e' : S → ℂ} (hc : IsCollarChart c c') (hO : IsOpen (c
+  '' collarOpen)) (he : IsCollarChart e e') (hout : e '' {z | ‖z‖ = 2} = c '' {z | ‖z‖ = 2}) (hsub
+  : e '' collarOpen ⊆ c '' collarOpen) {w₀ w₁ : ℂ} (h₀ : ‖w₀‖ = 1) (h₁ : ‖w₁‖ = 1) (Q : Path (c
+  w₀) (e w₁)) (hQ : range Q ⊆ c '' collarAnnulus) : ∃ (h : S → S) (Φ : unitInterval × S → S),
+  Continuous h ∧ Continuous Φ ∧ Injective h ∧ (∀ x ∉ c '' collarOpen, h x = x ∧ ∀ t, Φ (t, x) = x)
+  ∧ (∀ x, Φ (0, x) = x) ∧ (∀ x, Φ (1, x) = h x) ∧ range h = (c '' collarOpen)ᶜ ∪ e '' collarOpen ∧
+  h '' (c '' {z | ‖z‖ = 1}) = e '' {z | ‖z‖ = 1} ∧ h (c w₀) = e w₁ ∧ ∃ P : Path (c w₀) (e w₁), (∀
+  t, P t = Φ (t, c w₀)) ∧ P.Homotopic Q := by
   classical
   -- the path `L`: `Q`, then the radial line of `e` at `w₁`
   have hw1A : ∀ {w : ℂ}, ‖w‖ = 1 → w ∈ collarAnnulus := fun {w} hw => ⟨hw.ge, by rw [hw]; norm_num⟩
@@ -729,8 +727,7 @@ theorem exists_collar_push {c e : ℂ → S} {c' e' : S → ℂ} (hc : IsCollarC
     simp only [comp_apply, Circle.coe_exp] at h2
     exact h2
   let κ : ℝ := θ 1 - θ 0
-  have hθ0 : Complex.exp ((θ 0 : ℂ) * Complex.I) = w₀ := by
-    rw [hθ, hℓ0, dirOf_of_norm_one h₀]
+  have hθ0 : Complex.exp ((θ 0 : ℂ) * Complex.I) = w₀ := by rw [hθ, hℓ0, dirOf_of_norm_one h₀]
   have hθ1 : Complex.exp ((θ 1 : ℂ) * Complex.I) = ℓ 1 / 2 := by
     have h0 : ℓ 1 ≠ 0 := ne_zero_of_mem_collar (hℓA 1)
     have h3 := eq_mul_dirOf h0
@@ -766,8 +763,7 @@ theorem exists_collar_push {c e : ℂ → S} {c' e' : S → ℂ} (hc : IsCollarC
     simp only [mem_ofPred_eq, h]
   have ht2 : t₁ '' {z | ‖z‖ = 2} = c '' {z | ‖z‖ = 2} := hbij _ fun z w h => by
     simp only [mem_ofPred_eq, h]
-  have htw₀ : t₁ w₀ = c w₀ := by
-    simp [t₁, collarTwist, h₀]
+  have htw₀ : t₁ w₀ = c w₀ := by simp [t₁, collarTwist, h₀]
   have htb : t₁ (2 * w₀) = e (2 * w₁) := by
     have h1 : collarTwist κ (2 * w₀) = ℓ 1 := by
       rw [collarTwist, h2w h₀, ← hθ0, mul_assoc, ← Complex.exp_add]
@@ -821,8 +817,7 @@ theorem exists_collar_push {c e : ℂ → S} {c' e' : S → ℂ} (hc : IsCollarC
     · rw [chartPush_of_not_mem hx]
       exact chartSwap_of_not_mem hx
   have hE2 : E w₀ = e w₁ := hEpoints w₀ w₁ h₀ h₁ htb
-  have hhw : h (c w₀) = e w₁ := by
-    rw [← htw₀, hht _ (hw1O h₀), hE2]
+  have hhw : h (c w₀) = e w₁ := by rw [← htw₀, hht _ (hw1O h₀), hE2]
   refine ⟨h, Φ, hc_h, hc_Φ, hinj, fun x hx => ?_, hΦ0, hΦ1, ?_, ?_, hhw, ?_⟩
   · rw [← htO] at hx
     exact ⟨chartSwap_of_not_mem hx, hΦoff x hx⟩

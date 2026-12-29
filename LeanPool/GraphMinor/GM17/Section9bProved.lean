@@ -163,10 +163,7 @@ private theorem indented_cell_union_is_small
   have hinc₁ : A₁.Inc e x := (inc_iff_of_le hsep.left_le he₁).2 hinc₀
   exact A₁.vertex_mem_of_inc hinc₁
 
-private theorem cell_linkage_from_warp
-    {α : Type u}
-    {β : Type v}
-    {G : Hypergraph α β}
+private theorem cell_linkage_from_warp {α : Type u} {β : Type v} {G : Hypergraph α β}
     {𝒯 : Set (Hypergraph α β × Hypergraph α β)}
     {θ : ℕ}
     {p : ℕ}
@@ -174,16 +171,8 @@ private theorem cell_linkage_from_warp
     (π : Portrayal G)
     (htrue : π.IsTrue 𝒯)
     (hred : π.IsRedundant 𝒯 θ (2 * p + 3))
-    (hwarp : π.warp ≤ p)
-    (hθ : 4 * p + 5 < θ)
-    {Θ : Set π.S}
-    {c₀ : Set π.S}
-    (hΘ : Θ ∈ cuffs π.S)
-    (hc₀ : c₀ ∈ π.Γ.C)
-    (hc₀_Θ : (c₀ ∩ Θ).Nonempty)
-    {n₁ : π.S}
-    {n₂ : π.S}
-    (hn₁_tc : n₁ ∈ tilde c₀)
+    (hwarp : π.warp ≤ p) (hθ : 4 * p + 5 < θ) {Θ : Set π.S} {c₀ : Set π.S} (hΘ : Θ ∈ cuffs π.S)
+    (hc₀ : c₀ ∈ π.Γ.C) (hc₀_Θ : (c₀ ∩ Θ).Nonempty) {n₁ : π.S} {n₂ : π.S} (hn₁_tc : n₁ ∈ tilde c₀)
     (hn₂_tc : n₂ ∈ tilde c₀)
     (hne : n₁ ≠ n₂)
     (hno_int : ¬∃ c ∈ π.Γ.C, ¬(c ∩ bd π.S).Nonempty ∧ tilde c₀ ⊆ tilde c)
@@ -209,10 +198,8 @@ private theorem cell_linkage_from_warp
   intro A₁ A₂ hsep hbp₁ hbp₂
   by_contra hlt
   push Not at hlt
-  have hsep_le : (A₁.vertexSet ∩ A₂.vertexSet).ncard ≤ π.warpAt Θ :=
-    Nat.lt_succ_iff.mp hlt
-  obtain ⟨n₀, hn₀, Γ', hind⟩ :=
-    (indentedBorderPainting_props h𝒯 π htrue hred hwarp hθ
+  have hsep_le : (A₁.vertexSet ∩ A₂.vertexSet).ncard ≤ π.warpAt Θ := Nat.lt_succ_iff.mp hlt
+  obtain ⟨n₀, hn₀, Γ', hind⟩ := (indentedBorderPainting_props h𝒯 π htrue hred hwarp hθ
       hΘ hc₀ hc₀_Θ hne htc₀).1 hno_int
   obtain ⟨c_star, hc_star, hn₀_tc_star⟩ := hnode_cell n₀ hn₀.1
   have hn₀_in_c_star : π.nodeVertex n₀ ∈ (π.cellGraph c_star).vertexSet :=
@@ -258,8 +245,7 @@ private theorem cell_linkage_from_warp
     Set.disjoint_iff_inter_eq_empty.mpr hsep.edgeSet_inter_eq
   have hbp₁' : π.borderPlus n₁ ⊆ A₁'.vertexSet := fun x hx => Or.inl (hbp₁ hx)
   have hbp₂' : π.borderPlus n₂ ⊆ A₂'.vertexSet := fun x hx => Or.inl (hbp₂ hx)
-  have hn₀_mem_inter : π.nodeVertex n₀ ∈ A₁'.vertexSet ∩ A₂'.vertexSet :=
-    ⟨Or.inr rfl, Or.inr rfl⟩
+  have hn₀_mem_inter : π.nodeVertex n₀ ∈ A₁'.vertexSet ∩ A₂'.vertexSet := ⟨Or.inr rfl, Or.inr rfl⟩
   have hinter_sdiff : (A₁'.vertexSet ∩ A₂'.vertexSet) \ {π.nodeVertex n₀} =
       A₁.vertexSet ∩ A₂.vertexSet := by
     ext x
@@ -321,10 +307,8 @@ private theorem cell_linkage_from_warp
           exact Or.inl (Or.inl (border_cell_vertex_mem_borderPlus_of_mem_other π
             hc₀ hbd₀ htc₀ hx_ov.1 hd hdc₀ hxd))
       · exact Or.inr rfl
-    have hbp₁_fin : (π.borderPlus n₁).Finite :=
-      (π.cellGraph c₀).vertexSet_finite.subset hbp₁_sub
-    have hbp₂_fin : (π.borderPlus n₂).Finite :=
-      (π.cellGraph c₀).vertexSet_finite.subset hbp₂_sub
+    have hbp₁_fin : (π.borderPlus n₁).Finite := (π.cellGraph c₀).vertexSet_finite.subset hbp₁_sub
+    have hbp₂_fin : (π.borderPlus n₂).Finite := (π.cellGraph c₀).vertexSet_finite.subset hbp₂_sub
     have hinter_fin : (A₁.vertexSet ∩ A₂.vertexSet).Finite :=
       A₁.vertexSet_finite.subset inter_subset_left
     have hfin_rhs : (((π.borderPlus n₁ ∪ π.borderPlus n₂) ∪
@@ -334,8 +318,7 @@ private theorem cell_linkage_from_warp
       have h1 := ncard_le_ncard hatt_sub hfin_rhs
       have h2 := ncard_union_le ((π.borderPlus n₁ ∪ π.borderPlus n₂) ∪
         (A₁.vertexSet ∩ A₂.vertexSet)) {π.nodeVertex n₀}
-      have h3 := ncard_union_le (π.borderPlus n₁ ∪ π.borderPlus n₂)
-        (A₁.vertexSet ∩ A₂.vertexSet)
+      have h3 := ncard_union_le (π.borderPlus n₁ ∪ π.borderPlus n₂) (A₁.vertexSet ∩ A₂.vertexSet)
       have h4 := ncard_union_le (π.borderPlus n₁) (π.borderPlus n₂)
       have h5 := ncard_singleton (π.nodeVertex n₀)
       have hbp₁_c := ncard_borderPlus_le_warpAt_succ π hΘ hn₁_Θ
@@ -360,8 +343,7 @@ private theorem cell_linkage_from_warp
       hn₀_mem_inter
     have hn₀_not_A₁ : π.nodeVertex n₀ ∉ A₁.vertexSet :=
       fun h => hn₀_not_c₀ (hsep.left_le.vertexSet_subset h)
-    have hn₀_sup : π.nodeVertex n₀ ∈ (P i₀).walk.support :=
-      hi₀_last ▸ (P i₀).walk.end_mem_support
+    have hn₀_sup : π.nodeVertex n₀ ∈ (P i₀).walk.support := hi₀_last ▸ (P i₀).walk.end_mem_support
     obtain ⟨hfirst, _⟩ :=
       first_eq_last_of_mem_walk_not_mem_vertexSet A₁ hn₀_not_A₁ (P i₀).walk hn₀_sup
     exfalso
@@ -697,8 +679,7 @@ $\alpha'(c_1)$ and $\alpha'(c_2)$ are swapped relative to $\tilde{c}_1 = \{n_1, 
 $\tilde{c}_2 = \{n_2, n_3\}$ and the verification on page 186; we assign the edgeless hypergraph
 on $\beta(n_1+) \cup \{\gamma(n_3)\}$ to $c_1$ and $\alpha(c_0) \cup \alpha(c_3)$ to $c_2$, matching
 the verification on page 186. -/
-theorem theorem_9_4_proof
-    {α : Type u} {β : Type v} {G : Hypergraph α β}
+theorem theorem_9_4_proof {α : Type u} {β : Type v} {G : Hypergraph α β}
     {𝒯 : Set (Hypergraph α β × Hypergraph α β)} {θ p : ℕ}
     (h𝒯 : IsTangle G θ 𝒯) (π : Portrayal G)
     (htrue : π.IsTrue 𝒯)
@@ -708,18 +689,13 @@ theorem theorem_9_4_proof
     {Θ : Set π.S} (hΘ : Θ ∈ cuffs π.S) {n₁ : π.S} (hn₁ : n₁ ∈ π.Γ.N ∩ Θ) :
     (π.borderSet n₁).ncard = π.warpAt Θ := by
   have : T2Space π.S := π.isSurface.2.1
-  have hdom : π.domγ = π.Γ.N :=
-    theorem_8_4_proof
-      h𝒯 π htrue hred hwarp hθ
-  obtain ⟨_, _, hnode_cell⟩ :=
-    theorem_8_2_proof
-      h𝒯 π htrue hred hwarp hθ
+  have hdom : π.domγ = π.Γ.N := theorem_8_4_proof h𝒯 π htrue hred hwarp hθ
+  obtain ⟨_, _, hnode_cell⟩ := theorem_8_2_proof h𝒯 π htrue hred hwarp hθ
   have hΘ_arc : IsOArc Θ := (cuff_statement.{0} π.S π.isSurface).2.2 Θ hΘ
   have hΘ_bd : Θ ⊆ bd π.S := by
     rcases hΘ with ⟨x₀, _, rfl⟩
     exact connectedComponentIn_subset (bd π.S) x₀
-  have hbs₁_le : (π.borderSet n₁).ncard ≤ π.warpAt Θ :=
-    π.ncard_borderSet_le_warpAt hΘ hΘ_arc hn₁
+  have hbs₁_le : (π.borderSet n₁).ncard ≤ π.warpAt Θ := π.ncard_borderSet_le_warpAt hΘ hΘ_arc hn₁
   refine le_antisymm hbs₁_le ?_
   by_contra hlt_bs₁
   push Not at hlt_bs₁
@@ -763,12 +739,10 @@ theorem theorem_9_4_proof
     omega
   rcases hex_c₃ with ⟨c₃, hc₃, hint₃, htc₀_sub₃⟩
   have hc₀_ne_c₃ : c₀ ≠ c₃ := fun h => hint₃ (h ▸ hbd₀)
-  have hcard₃ : (tilde c₃).ncard = 3 :=
-    (theorem_8_8_proof
+  have hcard₃ : (tilde c₃).ncard = 3 := (theorem_8_8_proof
       h𝒯 π htrue hred hwarp hθ hc₀ hc₃ hc₀_ne_c₃ htc₀_sub₃).2
   have htc₃_fin : (tilde c₃).Finite := π.Γ.finite_tilde_cell hc₃
-  obtain ⟨n₃, hn₃_tc₃, hn₃_not_pair⟩ :=
-    three_node_cell_has_node_outside_pair π n₂ hne₁₂ c₃ hcard₃
+  obtain ⟨n₃, hn₃_tc₃, hn₃_not_pair⟩ := three_node_cell_has_node_outside_pair π n₂ hne₁₂ c₃ hcard₃
   simp only [mem_insert_iff, mem_singleton_iff, not_or] at hn₃_not_pair
   have hn₁_ne_n₃ : n₁ ≠ n₃ := Ne.symm hn₃_not_pair.1
   have hn₂_ne_n₃ : n₂ ≠ n₃ := Ne.symm hn₃_not_pair.2
@@ -782,8 +756,7 @@ theorem theorem_9_4_proof
       c₀ n₂ htc₀ hne₁₂ hn₁_tc₀ hn₁_bd hn₂_bd c₃ hc₃ hint₃ hcard₃ htc₃_fin n₃ hn₃_tc₃
       hn₃_not_pair hn₁_ne_n₃ hn₂_ne_n₃ htc₃ hn₃_N
   have hn₃ : n₃ ∈ π.Γ.N \ bd π.S := ⟨hn₃_N, hn₃_not_bd⟩
-  obtain ⟨Γ', hind⟩ :=
-    (indentedBorderPainting_props h𝒯 π htrue hred hwarp hθ
+  obtain ⟨Γ', hind⟩ := (indentedBorderPainting_props h𝒯 π htrue hred hwarp hθ
       hΘ hc₀ hc₀_Θ hne₁₂ htc₀).2 c₃ hc₃ hint₃ n₃ hn₃ htc₃
   have hbp₁_sub_c₀ : π.borderPlus n₁ ⊆ (π.cellGraph c₀).vertexSet :=
     π.borderPlus_subset_cellGraph hc₀ hbd₀ hn₁_tc₀
@@ -812,8 +785,7 @@ theorem theorem_9_4_proof
   have hV_sub : A₁'.vertexSet ∪ A₂'.vertexSet ⊆
       (π.cellsUnion {c₀, c₃}).vertexSet ∪ {π.nodeVertex n₃} :=
     (union_subset hbp₁_n₃_sub_A₂' Subset.rfl).trans subset_union_left
-  have hE_union : A₁'.edgeSet ∪ A₂'.edgeSet = (π.cellsUnion {c₀, c₃}).edgeSet :=
-    empty_union _
+  have hE_union : A₁'.edgeSet ∪ A₂'.edgeSet = (π.cellsUnion {c₀, c₃}).edgeSet := empty_union _
   have hE_disj : Disjoint A₁'.edgeSet A₂'.edgeSet := disjoint_bot_left
   have hbp₁' : π.borderPlus n₁ ⊆ A₁'.vertexSet := subset_union_left
   have hbp₂' : π.borderPlus n₂ ⊆ A₂'.vertexSet := by
@@ -821,8 +793,7 @@ theorem theorem_9_4_proof
     exact fun x hx => Or.inl (hbp₂_sub_c₀ hx)
   have hinter_eq : A₁'.vertexSet ∩ A₂'.vertexSet = π.borderPlus n₁ ∪ {π.nodeVertex n₃} :=
     inter_eq_left.mpr hbp₁_n₃_sub_A₂'
-  have hn₃_mem_inter : π.nodeVertex n₃ ∈ A₁'.vertexSet ∩ A₂'.vertexSet :=
-    hinter_eq ▸ Or.inr rfl
+  have hn₃_mem_inter : π.nodeVertex n₃ ∈ A₁'.vertexSet ∩ A₂'.vertexSet := hinter_eq ▸ Or.inr rfl
   have hinter_sdiff : (A₁'.vertexSet ∩ A₂'.vertexSet) \ {π.nodeVertex n₃} = π.borderPlus n₁ := by
     rw [hinter_eq, union_sdiff_distrib, sdiff_self, union_empty]
     exact sdiff_eq_self_iff_disjoint.mpr (disjoint_singleton_left.mpr
@@ -836,10 +807,8 @@ theorem theorem_9_4_proof
   have hbs_star_le : ((A₁'.vertexSet ∩ A₂'.vertexSet) \ {π.nodeVertex n₃}).ncard ≤ π.warpAt Θ :=
     hinter_sdiff ▸ hbp₁_le_q
   have hw_le : π.warpAt Θ ≤ p := (π.warpAt_le_warp hΘ).trans hwarp
-  have hbp₁_fin : (π.borderPlus n₁).Finite :=
-    (π.cellGraph c₀).vertexSet_finite.subset hbp₁_sub_c₀
-  have hbp₂_fin : (π.borderPlus n₂).Finite :=
-    (π.cellGraph c₀).vertexSet_finite.subset hbp₂_sub_c₀
+  have hbp₁_fin : (π.borderPlus n₁).Finite := (π.cellGraph c₀).vertexSet_finite.subset hbp₁_sub_c₀
+  have hbp₂_fin : (π.borderPlus n₂).Finite := (π.cellGraph c₀).vertexSet_finite.subset hbp₂_sub_c₀
   have hsmall₁ : ∃ B, (A₁', B) ∈ 𝒯 := by
     have hA₁'_le_union : A₁' ≤ π.cellGraph c₀ ∪ π.cellGraph c₃ := by
       rw [← hA₂'_eq]
@@ -1713,13 +1682,9 @@ private theorem split_border_plus_eq_separator
     · exact Or.inr hEq
     · exact Or.inl ⟨hx, hEq⟩
 
-theorem claim_9_6
-    {α : Type u} {β : Type v} {G : Hypergraph α β}
-    {𝒯 : Set (Hypergraph α β × Hypergraph α β)} {θ p : ℕ}
-    (h𝒯 : IsTangle G θ 𝒯) (π : Portrayal G)
-    (htrue : π.IsTrue 𝒯)
-    (hred : π.IsRedundant 𝒯 θ (2 * p + 3))
-    (hwarp : π.warp ≤ p)
+theorem claim_9_6 {α : Type u} {β : Type v} {G : Hypergraph α β}
+    {𝒯 : Set (Hypergraph α β × Hypergraph α β)} {θ p : ℕ} (h𝒯 : IsTangle G θ 𝒯) (π : Portrayal G)
+    (htrue : π.IsTrue 𝒯) (hred : π.IsRedundant 𝒯 θ (2 * p + 3)) (hwarp : π.warp ≤ p)
     (hθ : 4 * p + 5 < θ)
     {Θ c₀ : Set π.S} (hΘ : Θ ∈ cuffs π.S) (hc₀ : c₀ ∈ π.Γ.C) (hc₀_Θ : (c₀ ∩ Θ).Nonempty)
     {n₁ n₂ : π.S} (hn₁_tc : n₁ ∈ tilde c₀) (hn₂_tc : n₂ ∈ tilde c₀) (hne : n₁ ≠ n₂) :
@@ -1727,12 +1692,8 @@ theorem claim_9_6
       {π.nodeVertex n₁} (π.warpAt Θ) := by
   classical
   have : T2Space π.S := π.isSurface.2.1
-  have hdom : π.domγ = π.Γ.N :=
-    theorem_8_4_proof
-      h𝒯 π htrue hred hwarp hθ
-  obtain ⟨_, _, hnode_cell⟩ :=
-    theorem_8_2_proof
-      h𝒯 π htrue hred hwarp hθ
+  have hdom : π.domγ = π.Γ.N := theorem_8_4_proof h𝒯 π htrue hred hwarp hθ
+  obtain ⟨_, _, hnode_cell⟩ := theorem_8_2_proof h𝒯 π htrue hred hwarp hθ
   have hsub_cuff₀ := π.Γ.border_cell_subset_cuff hc₀ hΘ hc₀_Θ
   have hbd₀ : (c₀ ∩ bd π.S).Nonempty := hsub_cuff₀.2.1 ▸ hc₀_Θ
   obtain ⟨u₀, v₀, huv_ne, htc₀_uv, hL₀, hL₀_int, _, _⟩ := π.Γ.border_cell_exists_ends hc₀ hbd₀
@@ -1746,8 +1707,7 @@ theorem claim_9_6
   have hn₁_Θ : n₁ ∈ π.Γ.N ∩ Θ := hsub_cuff₀.2.2.2.1 hn₁_tc
   have hn₂_Θ : n₂ ∈ π.Γ.N ∩ Θ := hsub_cuff₀.2.2.2.1 hn₂_tc
   have hn₁_bd : n₁ ∈ π.Γ.N ∩ bd π.S := ⟨hn₁_Θ.1, hΘ_bd hn₁_Θ.2⟩
-  have hbs₁_sub : π.borderSet n₁ ⊆ (π.cellGraph c₀).vertexSet :=
-    π.p3_subset c₀ hc₀ hbd₀ n₁ hn₁_tc
+  have hbs₁_sub : π.borderSet n₁ ⊆ (π.cellGraph c₀).vertexSet := π.p3_subset c₀ hc₀ hbd₀ n₁ hn₁_tc
   have hbp₂_sub : π.borderPlus n₂ ⊆ (π.cellGraph c₀).vertexSet :=
     π.borderPlus_subset_cellGraph hc₀ hbd₀ hn₂_tc
   have hn₁_in_c₀ : π.nodeVertex n₁ ∈ (π.cellGraph c₀).vertexSet :=
@@ -1761,8 +1721,7 @@ theorem claim_9_6
     rintro x (hx | ⟨_, rfl⟩)
     · exact hA₁_sub (Or.inl hx)
     · exact hA₁_sub (Or.inr rfl)
-  have hbp₂_A₂ : π.borderPlus n₂ ⊆ A₂.vertexSet :=
-    fun x hx => hA₂_sub (Or.inl hx)
+  have hbp₂_A₂ : π.borderPlus n₂ ⊆ A₂.vertexSet := fun x hx => hA₂_sub (Or.inl hx)
   have hn₁_mem_inter : π.nodeVertex n₁ ∈ A₁.vertexSet ∩ A₂.vertexSet :=
     ⟨hA₁_sub (Or.inr rfl), hA₂_sub (Or.inr rfl)⟩
   obtain ⟨c₁, hc₁, hc₁_Θ, hc₁_ne_c₀, n₃, hne₁₃, htc₁, hd_iff, hneighbors⟩ :=
@@ -1814,8 +1773,7 @@ theorem claim_9_6
       hbp'_n₁ hbp'_other hA₁_le_G hcellG'_le hw_c₀_other h_inOrder_eq
   have hbp₁_fin : (π.borderPlus n₁).Finite :=
     (π.cellGraph c₀).vertexSet_finite.subset (π.borderPlus_subset_cellGraph hc₀ hbd₀ hn₁_tc)
-  have hbp₂_fin : (π.borderPlus n₂).Finite :=
-    (π.cellGraph c₀).vertexSet_finite.subset hbp₂_sub
+  have hbp₂_fin : (π.borderPlus n₂).Finite := (π.cellGraph c₀).vertexSet_finite.subset hbp₂_sub
   have hbp₃_fin : (π.borderPlus n₃).Finite :=
     (π.cellGraph c₁).vertexSet_finite.subset (π.borderPlus_subset_cellGraph hc₁ hbd₁ hn₃_tc₁)
   have hinter_fin : (A₁.vertexSet ∩ A₂.vertexSet).Finite :=
@@ -1909,13 +1867,11 @@ theorem claim_9_6
     intro π''
     refine exists_congr fun ψ => forall₂_congr fun Θ' hΘ' => ?_
     rw [hwarpAt_eq (ψ '' Θ') (image_cuff_mem_cuffs ψ hΘ')]
-  have hπ'_true : π'.IsTrue 𝒯 :=
-    ⟨hπ'_central,
+  have hπ'_true : π'.IsTrue 𝒯 := ⟨hπ'_central,
       fun π'' hcent hsimp => htrue.2.1 π'' hcent ((hsimpler_iff π'').mp hsimp),
       fun π'' hcent htr hres =>
         htrue.2.2 π'' hcent ((htruer_iff π'').mp htr) ((hres_iff π'').mp hres)⟩
-  have hπ'_red : π'.IsRedundant 𝒯 θ (2 * p + 3) :=
-    ⟨hred.1, fun Z hZ hZ_le π'' hcent hsimp =>
+  have hπ'_red : π'.IsRedundant 𝒯 θ (2 * p + 3) := ⟨hred.1, fun Z hZ hZ_le π'' hcent hsimp =>
       hred.2 Z hZ hZ_le π'' hcent ((hsimpler_iff π'').mp hsimp)⟩
   have hπ'_warp : π'.warp ≤ p := hwarp'_eq ▸ hwarp
   have h94 := theorem_9_4_proof h𝒯 π' hπ'_true hπ'_red hπ'_warp hθ hΘ hn₁_Θ

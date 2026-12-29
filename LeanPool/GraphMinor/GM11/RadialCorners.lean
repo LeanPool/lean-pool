@@ -238,17 +238,16 @@ private theorem range_eq_image_halves (G : I → S) (u : I) :
 and meet only at their ends, bound a closed disc in `r ∪ {x}`. Here `r` is an open disc not
 containing
 `x`, which contains the two paths without `x`, and also `Q` near `x` without the boundary of `Q`. -/
-theorem exists_disc_of_corner [T2Space S] (hS : IsClosedSurface S) {Q W r ρ' : Set S}
-    (hQ : IsClosedDisc Q) {x c : S} (hxQ : x ∈ discBd Q) (hW : IsOpen W) (hxW : x ∈ W)
-    (hr : IsOpenDisc r) (hxr : x ∉ r) {G₁ G₂ : I → S} (hG₁ : Continuous G₁) (hG₂ : Continuous G₂)
-    (hi₁ : Function.Injective G₁) (hi₂ : Function.Injective G₂) (h₁0 : G₁ 0 = x) (h₂0 : G₂ 0 = x)
-    (h₁1 : G₁ 1 = c) (h₂1 : G₂ 1 = c) (hmeet : range G₁ ∩ range G₂ ⊆ {x, c})
-    (hr₁ : ∀ s, s ≠ 0 → G₁ s ∈ r) (hr₂ : ∀ s, s ≠ 0 → G₂ s ∈ r)
-    (hin : ∀ y ∈ W, y ∈ Q → y ∉ discBd Q → y ∈ ρ') (hρr : ρ' ⊆ r)
-    (hρ₁ : Disjoint ρ' (range G₁)) (hρ₂ : Disjoint ρ' (range G₂)) {a₁ a₂ : I} (ha₁ : 0 < a₁)
-    (ha₂ : 0 < a₂) (ha₁' : a₁ < 1) (ha₂' : a₂ < 1) (hb₁ : ∀ s, s ≤ a₁ → G₁ s ∈ discBd Q)
-    (hb₂ : ∀ s, s ≤ a₂ → G₂ s ∈ discBd Q) :
-    ∃ Δ, IsClosedDisc Δ ∧ Δ ⊆ r ∪ {x} ∧ discBd Δ = range G₁ ∪ range G₂ := by
+theorem exists_disc_of_corner [T2Space S] (hS : IsClosedSurface S) {Q W r ρ' : Set S} (hQ :
+    IsClosedDisc Q) {x c : S} (hxQ : x ∈ discBd Q) (hW : IsOpen W) (hxW : x ∈ W) (hr : IsOpenDisc
+    r) (hxr : x ∉ r) {G₁ G₂ : I → S} (hG₁ : Continuous G₁) (hG₂ : Continuous G₂) (hi₁ :
+    Function.Injective G₁) (hi₂ : Function.Injective G₂) (h₁0 : G₁ 0 = x) (h₂0 : G₂ 0 = x) (h₁1 :
+    G₁ 1 = c) (h₂1 : G₂ 1 = c) (hmeet : range G₁ ∩ range G₂ ⊆ {x, c}) (hr₁ : ∀ s, s ≠ 0 → G₁ s ∈
+    r) (hr₂ : ∀ s, s ≠ 0 → G₂ s ∈ r) (hin : ∀ y ∈ W, y ∈ Q → y ∉ discBd Q → y ∈ ρ') (hρr : ρ' ⊆ r)
+    (hρ₁ : Disjoint ρ' (range G₁)) (hρ₂ : Disjoint ρ' (range G₂)) {a₁ a₂ : I} (ha₁ : 0 < a₁) (ha₂
+    : 0 < a₂) (ha₁' : a₁ < 1) (ha₂' : a₂ < 1) (hb₁ : ∀ s, s ≤ a₁ → G₁ s ∈ discBd Q) (hb₂ : ∀ s, s
+    ≤ a₂ → G₂ s ∈ discBd Q) : ∃ Δ, IsClosedDisc Δ ∧ Δ ⊆ r ∪ {x} ∧ discBd Δ = range G₁ ∪ range G₂
+    := by
   obtain ⟨W', hW', hxW', hcap⟩ := exists_cap hS hQ hxQ hW hxW
   obtain ⟨u₁, hu₁, hu₁a, hu₁W⟩ := exists_pos_le hG₁ hW' (h₁0 ▸ hxW') ha₁
   obtain ⟨u₂, hu₂, hu₂a, hu₂W⟩ := exists_pos_le hG₂ hW' (h₂0 ▸ hxW') ha₂
@@ -303,9 +302,8 @@ theorem exists_disc_of_corner [T2Space S] (hS : IsClosedSurface S) {Q W r ρ' : 
     · rintro y rfl
       exact ⟨hcR₁, hcR₂⟩
   have hT : IsLineWithEnds (T₁ ∪ T₂) (G₁ u₁) (G₂ u₂) := IsLineWithEnds.union lT₁ lT₂ hTT
-  have hL : IsLineWithEnds (R₁ ∪ R₂) (G₁ u₁) (G₂ u₂) :=
-    IsLineWithEnds.union (GraphMinor.GM11.IsLineWithEnds.symm lR₁)
-      (GraphMinor.GM11.IsLineWithEnds.symm lR₂) hRR
+  have hL : IsLineWithEnds (R₁ ∪ R₂) (G₁ u₁) (G₂ u₂) := IsLineWithEnds.union
+    (GraphMinor.GM11.IsLineWithEnds.symm lR₁) (GraphMinor.GM11.IsLineWithEnds.symm lR₂) hRR
   have hy₁T : G₁ u₁ ∈ T₁ := ⟨u₁, ⟨hu₁.le, le_rfl⟩, rfl⟩
   have hy₂T : G₂ u₂ ∈ T₂ := ⟨u₂, ⟨hu₂.le, le_rfl⟩, rfl⟩
   have hy₁R : G₁ u₁ ∈ R₁ := ⟨u₁, ⟨le_rfl, hu₁1.le⟩, rfl⟩
@@ -389,8 +387,7 @@ theorem exists_disc_of_corner [T2Space S] (hS : IsClosedSurface S) {Q W r ρ' : 
       · exact (hTL ⟨hyT, hyL⟩).elim (fun e => hnC (e ▸ hend.1)) fun e => hnC (e ▸ hend.2)
       · exact hLU y hyL (hQρ y hy' hyT)
     · exact hnC hyC
-  have hinter := corner_discs_inter hS hQ₁ hΔ' hCb' hCbQ hYfr hxQ₁ hxC
-    (fun hxΔ => hxr (hΔ'r hxΔ))
+  have hinter := corner_discs_inter hS hQ₁ hΔ' hCb' hCbQ hYfr hxQ₁ hxC (fun hxΔ => hxr (hΔ'r hxΔ))
   obtain ⟨hU, hUb⟩ := disc_union Δ' Q₁ C _ _ hΔ' hQ₁ hC hinter hCb' hCbQ
   have hcovG₁ : range G₁ = T₁ ∪ R₁ := range_eq_image_halves G₁ u₁
   have hcovG₂ : range G₂ = T₂ ∪ R₂ := range_eq_image_halves G₂ u₂
