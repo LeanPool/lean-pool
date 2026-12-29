@@ -1022,9 +1022,9 @@ noncomputable def findTermFilterSymbols (p : Language.symbols L → Prop) :
     have ih₁ := findTermFilterSymbols p t₁ (Set.Subset.trans Set.subset_union_left h)
     have ih₂ := findTermFilterSymbols p t₂ (Set.Subset.trans Set.subset_union_right h)
     exact
-      ⟨preterm.app ih₁.1 ih₂.1, by
+      ⟨preterm.app ih₁.val ih₂.val, by
         simp only [onTerm]
-        exact congrArg₂ preterm.app ih₁.2 ih₂.2⟩
+        exact congrArg₂ preterm.app ih₁.property ih₂.property⟩
 
 /-- Flypitch construction `find_formula_filter_symbols`, retained by the first-order soundness
 and completeness development.
@@ -1040,18 +1040,18 @@ noncomputable def findFormulaFilterSymbols (p : Language.symbols L → Prop) :
     have ih₁ := findTermFilterSymbols p t₁ (Set.Subset.trans Set.subset_union_left h)
     have ih₂ := findTermFilterSymbols p t₂ (Set.Subset.trans Set.subset_union_right h)
     exact
-      ⟨preformula.equal ih₁.1 ih₂.1, by
+      ⟨preformula.equal ih₁.val ih₂.val, by
         simp only [onFormula];
-        exact congrArg₂ preformula.equal ih₁.2 ih₂.2⟩
+        exact congrArg₂ preformula.equal ih₁.property ih₂.property⟩
   | _, preformula.rel R, h => ⟨preformula.rel ⟨R, h (Set.mem_singleton _)⟩, rfl⟩
   | _, preformula.apprel f t, h =>
     by
     have ih₁ := findFormulaFilterSymbols p f (Set.Subset.trans Set.subset_union_left h)
     have ih₂ := findTermFilterSymbols p t (Set.Subset.trans Set.subset_union_right h)
     exact
-      ⟨preformula.apprel ih₁.1 ih₂.1, by
+      ⟨preformula.apprel ih₁.val ih₂.val, by
         simp only [onFormula];
-        exact congrArg₂ preformula.apprel ih₁.2 ih₂.2⟩
+        exact congrArg₂ preformula.apprel ih₁.property ih₂.property⟩
   | _, preformula.imp f₁ f₂, h =>
     by
     have ih₁ :=
@@ -1059,14 +1059,14 @@ noncomputable def findFormulaFilterSymbols (p : Language.symbols L → Prop) :
     have ih₂ :=
       findFormulaFilterSymbols p f₂ (Set.Subset.trans Set.subset_union_right h)
     exact
-      ⟨preformula.imp ih₁.1 ih₂.1, by
+      ⟨preformula.imp ih₁.val ih₂.val, by
         simp only [onFormula];
-        exact congrArg₂ preformula.imp ih₁.2 ih₂.2⟩
+        exact congrArg₂ preformula.imp ih₁.property ih₂.property⟩
   | _, preformula.all f, h =>
     by
     have ih := findFormulaFilterSymbols p f h
     exact
-      ⟨preformula.all ih.1, by simp only [onFormula]; exact congrArg preformula.all ih.2⟩
+      ⟨preformula.all ih.val, by simp only [onFormula]; exact congrArg preformula.all ih.property⟩
 
 end
 
@@ -1096,7 +1096,7 @@ noncomputable def generalizeConstant {Γ : Set (formula L)} (c : L.constants)
       ⟨c', hc'⟩
           -- c'.val = c, but c'.2 says Sum.inl ⟨0, c'.val⟩ ≠ Sum.inl ⟨0, c⟩
     exact
-      c'.2
+      c'.property
         (congrArg (Sum.inl ∘ Sigma.mk 0) hc')
           -- f lifts back to the filtered language
   have hf' : symbolsInFormula f ⊆ {s | p s} := by intro s hs hps; subst hps; exact hf hs
@@ -1109,8 +1109,8 @@ noncomputable def generalizeConstant {Γ : Set (formula L)} (c : L.constants)
       intro s hs hps; subst hps;
       exact hΓ ⟨_, Set.mem_image_of_mem _ hf'mem, hs⟩
     exact
-      ⟨(findFormulaFilterSymbols p f' hf'sym).1,
-        (findFormulaFilterSymbols p f' hf'sym).2⟩
+      ⟨(findFormulaFilterSymbols p f' hf'sym).val,
+        (findFormulaFilterSymbols p f' hf'sym).property⟩
         -- Build Γ₀ as preimage of Γ under ψ.on_formula
   let Γ₀ := ψ.onFormula ⁻¹' Γ
   have hΓ₀ : ψ.onFormula '' Γ₀ = Γ :=
@@ -1125,7 +1125,7 @@ noncomputable def generalizeConstant {Γ : Set (formula L)} (c : L.constants)
       liftFormula1 (ψ.onFormula g) = ψ.onFormula (liftFormula1 g) :=
     fun g => by simp [liftFormula1, on_formula_lift_at]
   conv_lhs => rw [← hΓ₀]
-  rw [Set.image_image, Set.image_congr' comm, ← Set.image_image]
+  rw [Set.image_image, Set.image_congr' rfl comm, ← Set.image_image]
     -- Apply ψ.on_prf: suffices lift_formula1 '' Γ₀ ⊢ f₀
   apply ψ.onPrf
   have H' : ψ.onFormula '' Γ₀ ⊢ (ψ.onFormula f₀) [preterm.func c // 0]f := by rwa [hΓ₀]
