@@ -233,26 +233,19 @@ end Graph
 -- ============================================================================================
 
 /-- Reconstruct a text's graph from the contractions after the active pair is removed. -/
-private theorem inst_hasGraph_after_preInteract {c d B D n : ℕ} {α β : S.Sym}
-    {C : Multiset (ℕ × S.Sym)} {W : Multiset (Sym2 (End ℕ))}
-    {r : Rule S (S.arity α) (S.arity β)}
-    {Lr : List (Term S (Fin (S.arity α) ⊕ Fin (S.arity β) ⊕ Fin r.internal) ×
-      Term S (Fin (S.arity α) ⊕ Fin (S.arity β) ⊕ Fin r.internal))}
-    {R' : Graph S (Fin (S.arity α) ⊕ Fin (S.arity β) ⊕ Fin r.internal)} {H' : Graph S ℕ}
-    {f : Fin r.internal → ℕ}
-    {g' : Fin (S.arity α) ⊕ Fin (S.arity β) ⊕ Fin r.internal → ℕ}
-    (hGwf : (⟨(c, α) ::ₘ (d, β) ::ₘ C, s(.port c 0, .port d 0) ::ₘ W, n⟩ :
-      Graph S ℕ).WF)
-    (hLr : r.net = Net.ofList Lr)
-    (hR'c : Relation.ReflTransGen Graph.Contract (Graph.raw D Lr) R')
-    (hH' : Relation.ReflTransGen Graph.Contract (Graph.preInteract c d C W n R' id g') H')
-    (hH'1 : ∀ x, H'.ends.count (.name x) ≤ 1)
-    (hWB : ∀ y, End.name y ∈ W.bind Graph.wireEnds → y < B)
-    (hDG : ∀ x ∈ ((c, α) ::ₘ (d, β) ::ₘ C).map Prod.fst, x < D)
-    (hg'P : ∀ e ∈ C.bind Graph.cellPorts, ∀ w, g' w ≠ e.flatName (Graph.realPn B))
-    (leftPort : ∀ i, g' (.inl i) = Graph.realPn B c (i.val + 1))
-    (rightPort : ∀ j, g' (.inr (.inl j)) = Graph.realPn B d (j.val + 1))
-    (wirePort : ∀ w, g' (.inr (.inr w)) = f w) :
+private theorem inst_hasGraph_after_preInteract {c d B D n : ℕ} {α β : S.Sym} {C : Multiset (ℕ ×
+    S.Sym)} {W : Multiset (Sym2 (End ℕ))} {r : Rule S (S.arity α) (S.arity β)} {Lr : List (Term S
+    (Fin (S.arity α) ⊕ Fin (S.arity β) ⊕ Fin r.internal) × Term S (Fin (S.arity α) ⊕ Fin (S.arity
+    β) ⊕ Fin r.internal))} {R' : Graph S (Fin (S.arity α) ⊕ Fin (S.arity β) ⊕ Fin r.internal)} {H'
+    : Graph S ℕ} {f : Fin r.internal → ℕ} {g' : Fin (S.arity α) ⊕ Fin (S.arity β) ⊕ Fin r.internal
+    → ℕ} (hGwf : (⟨(c, α) ::ₘ (d, β) ::ₘ C, s(.port c 0, .port d 0) ::ₘ W, n⟩ : Graph S ℕ).WF)
+    (hLr : r.net = Net.ofList Lr) (hR'c : Relation.ReflTransGen Graph.Contract (Graph.raw D Lr)
+    R') (hH' : Relation.ReflTransGen Graph.Contract (Graph.preInteract c d C W n R' id g') H')
+    (hH'1 : ∀ x, H'.ends.count (.name x) ≤ 1) (hWB : ∀ y, End.name y ∈ W.bind Graph.wireEnds → y <
+    B) (hDG : ∀ x ∈ ((c, α) ::ₘ (d, β) ::ₘ C).map Prod.fst, x < D) (hg'P : ∀ e ∈ C.bind
+    Graph.cellPorts, ∀ w, g' w ≠ e.flatName (Graph.realPn B)) (leftPort : ∀ i, g' (.inl i) =
+    Graph.realPn B c (i.val + 1)) (rightPort : ∀ j, g' (.inr (.inl j)) = Graph.realPn B d (j.val +
+    1)) (wirePort : ∀ w, g' (.inr (.inr w)) = f w) :
     let xs : Fin (S.arity α) → Term S ℕ := fun i => var (Graph.realPn B c (i.val + 1))
     let ys : Fin (S.arity β) → Term S ℕ := fun j => var (Graph.realPn B d (j.val + 1))
     let Γ := Graph.flat (Graph.realPn B) (Graph.realLn B) (⟨C, W, n⟩ : Graph S ℕ)
@@ -311,9 +304,8 @@ private theorem inst_hasGraph_after_preInteract {c d B D n : ℕ} {α β : S.Sym
     fun j => s(End.name (Graph.realLn B j), End.name (Graph.realLn B j)) with hLp
   set R'w := R'.wires.map (Sym2.map (End.map id g')) with hR'w
   set cut' := Graph.cutEnd c d (fun i => g' (.inl i)) (fun j => g' (.inr (.inl j))) with hcut'
-  have e1 : (R'.mapEnd (End.map id g')).union SΓ =
-      ⟨R'.cells + C, P.map (fun e => s(.name (e.flatName (Graph.realPn B)), e)) +
-        (R'w + (Wn + Lp)), R'.loops⟩ := by
+  have e1 : (R'.mapEnd (End.map id g')).union SΓ = ⟨R'.cells + C, P.map (fun e => s(.name
+      (e.flatName (Graph.realPn B)), e)) + (R'w + (Wn + Lp)), R'.loops⟩ := by
     simp only [Graph.union, Graph.mapEnd, hSΓ, Graph.stubGraph, Graph.mk.injEq, add_zero,
       true_and, and_true]
     exact add_left_comm _ _ _
@@ -409,8 +401,7 @@ private theorem inst_hasGraph_after_preInteract {c d B D n : ℕ} {α β : S.Sym
     cases z with
     | name y =>
       have hy := hWB y hz
-      simp only [End.flatName_name, Graph.stubBack, Graph.unflat_low hy,
-        hcut', Graph.cutEnd]
+      simp only [End.flatName_name, Graph.stubBack, Graph.unflat_low hy, hcut', Graph.cutEnd]
       split_ifs <;> rfl
     | port x i =>
       obtain ⟨γ, hγ, hi⟩ := hGwf.cell x i (by

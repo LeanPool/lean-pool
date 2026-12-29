@@ -374,21 +374,15 @@ omit [CompactSpace X] in
 /-- **The link construction** (design §4.1 step 5, one chain link): the piece function `f`,
 its packaged `(0,1)`-form `η`, and the five assembly facts. Degenerate links (`A = B`) yield
 the constant `1` and the zero form. -/
-theorem exists_link [DecidableEq X] {A B : X} {e : OpenPartialHomeomorph X ℂ}
-    (he : e ∈ maximalAtlas 𝓘(ℂ) ω X) (hA : A ∈ e.source) (hB : B ∈ e.source)
-    {c : ℂ} {r : ℝ} (hball : ball c r ⊆ e.target)
-    (hAm : e A ∈ ball c r) (hBm : e B ∈ ball c r) :
-    ∃ (f : X → ℂ) (η : RS.Form01 X),
-      ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ f {A}ᶜ
-      ∧ (∀ x, x ≠ A → x ≠ B → f x ≠ 0)
-      ∧ (∀ x, x ≠ A → x ≠ B → RS.wirtingerDbar (f ∘ ⇑(chartAt ℂ x).symm) (chartAt ℂ x x)
-          = η.coeffAt x (chartAt ℂ x x) * f x)
-      ∧ (∀ x : X, ∃ C : ℂ, C ≠ 0 ∧ Tendsto
-          (fun z => f ((chartAt ℂ x).symm z) * (z - chartAt ℂ x x) ^ (-(linkOrd A B x)))
-          (nhdsWithin (chartAt ℂ x x) {chartAt ℂ x x}ᶜ) (nhds C))
-      ∧ (∀ (PU : SurfPoU X) (θ : RS.Form1 X) (Gp : ℂ → ℂ),
-          (∀ z ∈ ball c r, HasDerivAt Gp (RS.coeffIn e θ z) z) →
-          pairing PU η θ = (Real.pi : ℂ) * (Gp (e B) - Gp (e A))) := by
+theorem exists_link [DecidableEq X] {A B : X} {e : OpenPartialHomeomorph X ℂ} (he : e ∈
+    maximalAtlas 𝓘(ℂ) ω X) (hA : A ∈ e.source) (hB : B ∈ e.source) {c : ℂ} {r : ℝ} (hball : ball c
+    r ⊆ e.target) (hAm : e A ∈ ball c r) (hBm : e B ∈ ball c r) : ∃ (f : X → ℂ) (η : RS.Form01 X),
+    ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ f {A}ᶜ ∧ (∀ x, x ≠ A → x ≠ B → f x ≠ 0) ∧ (∀ x, x ≠ A → x ≠ B →
+    RS.wirtingerDbar (f ∘ ⇑(chartAt ℂ x).symm) (chartAt ℂ x x) = η.coeffAt x (chartAt ℂ x x) * f
+    x) ∧ (∀ x : X, ∃ C : ℂ, C ≠ 0 ∧ Tendsto (fun z => f ((chartAt ℂ x).symm z) * (z - chartAt ℂ x
+    x) ^ (-(linkOrd A B x))) (nhdsWithin (chartAt ℂ x x) {chartAt ℂ x x}ᶜ) (nhds C)) ∧ (∀ (PU :
+    SurfPoU X) (θ : RS.Form1 X) (Gp : ℂ → ℂ), (∀ z ∈ ball c r, HasDerivAt Gp (RS.coeffIn e θ z) z)
+    → pairing PU η θ = (Real.pi : ℂ) * (Gp (e B) - Gp (e A))) := by
   classical
   by_cases hAB : A = B
   · -- the degenerate link
@@ -484,8 +478,7 @@ theorem exists_link [DecidableEq X] {A B : X} {e : OpenPartialHomeomorph X ℂ}
         rw [hf_source y hye, P.g_one (by rw [← dist_eq_norm]; exact hnotmem.le)]
       · exact hf_not_source y hye
     -- membership bookkeeping
-    have himg_mem : ∀ {x : X}, x ∈ e.source →
-        e x ≠ P.α → ContDiffAt ℝ ∞ P.g (e x) := by
+    have himg_mem : ∀ {x : X}, x ∈ e.source → e x ≠ P.α → ContDiffAt ℝ ∞ P.g (e x) := by
       intro x _ hx
       exact P.g_contDiffAt hx
     -- (1) smoothness off the pole
@@ -515,8 +508,7 @@ theorem exists_link [DecidableEq X] {A B : X} {e : OpenPartialHomeomorph X ℂ}
       · rw [hf_not_source x hxe]
         exact one_ne_zero
     -- local eventual descriptions of `f ∘ (chartAt x).symm` near the center
-    have hlocal_in : ∀ {x : X}, x ∈ e.source →
-        (f ∘ ⇑(chartAt ℂ x).symm) =ᶠ[nhds (chartAt ℂ x x)]
+    have hlocal_in : ∀ {x : X}, x ∈ e.source → (f ∘ ⇑(chartAt ℂ x).symm) =ᶠ[nhds (chartAt ℂ x x)]
           (P.g ∘ (⇑e ∘ ⇑(chartAt ℂ x).symm)) := by
       intro x hxe
       have hsymm_cont : ContinuousAt (⇑(chartAt ℂ x).symm) (chartAt ℂ x x) :=
@@ -534,28 +526,24 @@ theorem exists_link [DecidableEq X] {A B : X} {e : OpenPartialHomeomorph X ℂ}
       have hsymm_cont : ContinuousAt (⇑(chartAt ℂ x).symm) (chartAt ℂ x x) :=
         (chartAt ℂ x).symm.continuousAt (by simp)
       have hpre : (⇑(chartAt ℂ x).symm) ⁻¹' (Kf)ᶜ ∈ nhds (chartAt ℂ x x) := by
-        refine hsymm_cont.preimage_mem_nhds
-          (hKf_compact.isClosed.isOpen_compl.mem_nhds ?_)
+        refine hsymm_cont.preimage_mem_nhds (hKf_compact.isClosed.isOpen_compl.mem_nhds ?_)
         rw [(chartAt ℂ x).left_inv (mem_chart_source ℂ x)]
         exact hxK
       filter_upwards [hpre] with z hz
       exact hf_one_off_Kf _ hz
     -- (3) the dbar log matching at chart centers
-    have hdlog : ∀ x, x ≠ A → x ≠ B →
-        RS.wirtingerDbar (f ∘ ⇑(chartAt ℂ x).symm) (chartAt ℂ x x)
+    have hdlog : ∀ x, x ≠ A → x ≠ B → RS.wirtingerDbar (f ∘ ⇑(chartAt ℂ x).symm) (chartAt ℂ x x)
           = D.form.coeffAt x (chartAt ℂ x x) * f x := by
       intro x hxA hxB
       by_cases hxe : x ∈ e.source
       · set τ : ℂ → ℂ := ⇑e ∘ ⇑(chartAt ℂ x).symm with hτ_def
-        have hz₀mem : chartAt ℂ x x ∈
-            ⇑(chartAt ℂ x) '' ((chartAt ℂ x).source ∩ e.source) :=
+        have hz₀mem : chartAt ℂ x x ∈ ⇑(chartAt ℂ x) '' ((chartAt ℂ x).source ∩ e.source) :=
           ⟨x, ⟨mem_chart_source ℂ x, hxe⟩, rfl⟩
         have hτz₀ : τ (chartAt ℂ x x) = e x := by
           rw [hτ_def]
           simp only [Function.comp_apply, (chartAt ℂ x).left_inv (mem_chart_source ℂ x)]
         have hτdiff : DifferentiableAt ℂ τ (chartAt ℂ x x) :=
-          (RS.analyticAt_trans he (IsManifold.chart_mem_maximalAtlas x)
-            (mem_chart_target ℂ x)
+          (RS.analyticAt_trans he (IsManifold.chart_mem_maximalAtlas x) (mem_chart_target ℂ x)
             (by rw [(chartAt ℂ x).left_inv (mem_chart_source ℂ x)]; exact hxe)).differentiableAt
         have hexA : e x ≠ P.α := fun heq => hxA (e.injOn hxe hA heq)
         have hexB : e x ≠ P.β := fun heq => hxB (e.injOn hxe hB heq)
@@ -569,8 +557,7 @@ theorem exists_link [DecidableEq X] {A B : X} {e : OpenPartialHomeomorph X ℂ}
           _ = (starRingEnd ℂ) (deriv τ (chartAt ℂ x x)) *
               RS.wirtingerDbar P.g (τ (chartAt ℂ x x)) :=
               RS.wirtingerDbar_comp_differentiableAt P.g (chartAt ℂ x x) hgd hτdiff
-          _ = (starRingEnd ℂ) (deriv τ (chartAt ℂ x x)) *
-              (P.dlog (e x) * P.g (e x)) := by
+          _ = (starRingEnd ℂ) (deriv τ (chartAt ℂ x x)) * (P.dlog (e x) * P.g (e x)) := by
               rw [hτz₀, P.wirtingerDbar_g hexA hexB]
           _ = D.form.coeffAt x (chartAt ℂ x x) * f x := by
               rw [D.form_coeffAt_center hxe, hf_source x hxe]
@@ -579,8 +566,7 @@ theorem exists_link [DecidableEq X] {A B : X} {e : OpenPartialHomeomorph X ℂ}
               rw [hD_def]
               ring
       · have hev := hlocal_out hxe
-        rw [RS.wirtingerDbar_congr_nhds _ _ _ hev,
-          D.form_coeffAt_center_of_notMem hxe, zero_mul]
+        rw [RS.wirtingerDbar_congr_nhds _ _ _ hev, D.form_coeffAt_center_of_notMem hxe, zero_mul]
         exact RS.wirtingerDbar_const (chartAt ℂ x x) 1
     -- (4) the factor limits
     have hfactor := exists_linkOrd_factor hAB he hA hB rfl rfl heAB hf_source hlocal_out

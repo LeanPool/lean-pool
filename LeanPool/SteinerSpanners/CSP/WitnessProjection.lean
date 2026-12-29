@@ -135,12 +135,10 @@ lemma cardIntersection_sub_le {α : Type*} [DecidableEq α] (M A B : Finset α) 
   have hMA : (M ∩ A).card ≤ A.card := Finset.card_le_card Finset.inter_subset_right
   omega
 
-lemma candMWit_proj {N q : ℕ} (C₁ r_star m : ℕ)
-    (a b : Fin N → Fin q) (z_prev : Fin m → (Fin N → Fin q)) (x : Fin N → Fin q)
-    (ω : cspIota N q → Bool) (hω_keep : ω (Sum.inr x) = true)
-    (hx_wit : x ∈ bicliqueWitnessList (symROf ω) C₁ r_star a b) :
-    ∃ w ∈ candMWit C₁ r_star a b m z_prev x,
-      ∀ i ∈ candQCand C₁ a b m z_prev x w, ω i = true := by
+lemma candMWit_proj {N q : ℕ} (C₁ r_star m : ℕ) (a b : Fin N → Fin q) (z_prev : Fin m → (Fin N →
+    Fin q)) (x : Fin N → Fin q) (ω : cspIota N q → Bool) (hω_keep : ω (Sum.inr x) = true) (hx_wit
+    : x ∈ bicliqueWitnessList (symROf ω) C₁ r_star a b) : ∃ w ∈ candMWit C₁ r_star a b m z_prev x,
+    ∀ i ∈ candQCand C₁ a b m z_prev x w, ω i = true := by
   let K_max := cspKMax C₁
   let M := candMFresh a b m z_prev x
   let W_ab := disagreeSet x a ∪ disagreeSet x b
@@ -149,8 +147,7 @@ lemma candMWit_proj {N q : ℕ} (C₁ r_star m : ℕ)
     simp only [M, candMFresh, cspRvc, Finset.mem_filter, Finset.mem_univ, true_and,
       Finset.mem_union, Finset.mem_image] at hv
     simp only [disagreeSet, Finset.mem_inter, Finset.mem_filter, Finset.mem_univ, true_and]
-    exact ⟨fun h => hv (Or.inl (Or.inl ⟨v, h ▸ rfl⟩)),
-           fun h => hv (Or.inl (Or.inr ⟨v, h ▸ rfl⟩))⟩
+    exact ⟨fun h => hv (Or.inl (Or.inl ⟨v, h ▸ rfl⟩)), fun h => hv (Or.inl (Or.inr ⟨v, h ▸ rfl⟩))⟩
   simp only [bicliqueWitnessList, satisfyingSet, Finset.mem_filter, Finset.mem_univ,
     true_and] at hx_wit
   rcases hx_wit with ⟨hx_hom, _, _, _, _, k, hk_le, A, B_fut₀, B_out₀, I_k,
@@ -169,8 +166,7 @@ lemma candMWit_proj {N q : ℕ} (C₁ r_star m : ℕ)
     Classical.choose (Finset.exists_subset_card_eq (hs_le_Bo r'))
   have hB_sub_spec : ∀ r' : Fin k, B_sub r' ⊆ B_out₀ r' ∧ (B_sub r').card = s_target r' :=
     fun r' => Classical.choose_spec (Finset.exists_subset_card_eq (hs_le_Bo r'))
-  let U_out : Finset (Fin K_max × Fin N) :=
-    (Finset.univ : Finset (Fin K_max)).biUnion (fun r =>
+  let U_out : Finset (Fin K_max × Fin N) := (Finset.univ : Finset (Fin K_max)).biUnion (fun r =>
       if hr : r.1 < k then (B_sub ⟨r.1, hr⟩).image (fun v => (r, v)) else ∅)
   have hMr_eq : ∀ (r : Fin K_max) (hr : r.1 < k),
       M.filter (fun u => τ u = r.succ) = M ∩ A ⟨r.1, hr⟩ := by
@@ -277,12 +273,10 @@ lemma candMWit_proj {N q : ℕ} (C₁ r_star m : ℕ)
           intro u hu
           simp only [Finset.mem_sdiff, Finset.mem_inter] at hu ⊢
           exact ⟨hu.1.2, fun h => hu.2 ⟨hu.1.1, h⟩⟩
-        have h80_r : (80 : ℝ) *
-            ((((Finset.univ.filter (fun j : Fin k => (⟨r.1, hr⟩ : Fin k) < j)).biUnion A ∪ I_k) \
-              B_fut₀ ⟨r.1, hr⟩).card : ℝ) ≤ (r_star : ℝ) := by linarith
-        have h80_nat : 80 *
-            (((Finset.univ.filter (fun j : Fin k => (⟨r.1, hr⟩ : Fin k) < j)).biUnion A ∪ I_k) \
-              B_fut₀ ⟨r.1, hr⟩).card ≤ r_star := by exact_mod_cast h80_r
+        have h80_r : (80 : ℝ) * ((((Finset.univ.filter (fun j : Fin k => (⟨r.1, hr⟩ : Fin k) <
+            j)).biUnion A ∪ I_k) \ B_fut₀ ⟨r.1, hr⟩).card : ℝ) ≤ (r_star : ℝ) := by linarith
+        have h80_nat : 80 * (((Finset.univ.filter (fun j : Fin k => (⟨r.1, hr⟩ : Fin k) <
+            j)).biUnion A ∪ I_k) \ B_fut₀ ⟨r.1, hr⟩).card ≤ r_star := by exact_mod_cast h80_r
         exact le_trans (Nat.mul_le_mul_left 80 (Finset.card_le_card hsdiff_sub)) h80_nat
       · -- Disjoint (B_out r) (M_r ∪ I_tilde r)
         change Disjoint (W_ab.filter (fun v => (r, v) ∈ U_out)) _

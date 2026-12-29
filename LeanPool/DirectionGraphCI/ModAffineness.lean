@@ -858,17 +858,12 @@ If `2 * D.ncard ≤ Fintype.card F + 1` and `S` is a `q`-clique containing `0`, 
 2. either `S = (d.submodule : Set (F × F))` for some `d ∈ D` (an `F`-line), OR there exists a
    proper subfield `K : Subfield F` (`2 < Nat.card K` and `Nat.card K < Fintype.card F`) such that
    `∀ c ∈ K, ∀ u ∈ S, c • u ∈ S` AND `Fintype.card F / Nat.card K + 1 ≤ (dirOfSet S).ncard`. -/
-theorem q_clique_zero_structure {F : Type*} [Field F] [Fintype F]
-    {D : Set (PG1 F)} (h2D : 2 * D.ncard ≤ Fintype.card F + 1)
-    {S : Set (F × F)} (h0S : (0 : F × F) ∈ S) (hcardS : S.ncard = Fintype.card F)
-    (hclq : ∀ x ∈ S, ∀ y ∈ S, x ≠ y → (directionGraph F D).Adj x y) :
-    (∀ u ∈ S, ∀ v ∈ S, u - v ∈ S) ∧
-    ((∃ d ∈ D, S = (d.submodule : Set (F × F))) ∨
-      ∃ K : Subfield F,
-        2 < Nat.card K ∧
-        Nat.card K < Fintype.card F ∧
-        (∀ c ∈ K, ∀ u ∈ S, c • u ∈ S) ∧
-        Fintype.card F / Nat.card K + 1 ≤ (dirOfSet S).ncard) := by
+theorem q_clique_zero_structure {F : Type*} [Field F] [Fintype F] {D : Set (PG1 F)} (h2D : 2 *
+    D.ncard ≤ Fintype.card F + 1) {S : Set (F × F)} (h0S : (0 : F × F) ∈ S) (hcardS : S.ncard =
+    Fintype.card F) (hclq : ∀ x ∈ S, ∀ y ∈ S, x ≠ y → (directionGraph F D).Adj x y) : (∀ u ∈ S, ∀
+    v ∈ S, u - v ∈ S) ∧ ((∃ d ∈ D, S = (d.submodule : Set (F × F))) ∨ ∃ K : Subfield F, 2 <
+    Nat.card K ∧ Nat.card K < Fintype.card F ∧ (∀ c ∈ K, ∀ u ∈ S, c • u ∈ S) ∧ Fintype.card F /
+    Nat.card K + 1 ≤ (dirOfSet S).ncard) := by
   classical
   set q := Fintype.card F
   have hq2 : 2 ≤ q := Fintype.one_lt_card
@@ -981,9 +976,8 @@ theorem q_clique_zero_structure {F : Type*} [Field F] [Fintype F]
     have hs2 : 2 < ringChar F ^ e := by
       by_contra hs_le2
       have hs_eq2 : ringChar F ^ e = 2 := by omega
-      obtain ⟨hdeg, hq_pow⟩ : ∃ hdeg : ℕ, q = ringChar F ^ hdeg :=
-        ⟨Module.finrank (ZMod (ringChar F)) F,
-          hq_nat.symm.trans (natCard_eq_ringChar_pow_finrank F)⟩
+      obtain ⟨hdeg, hq_pow⟩ : ∃ hdeg : ℕ, q = ringChar F ^ hdeg := ⟨Module.finrank (ZMod (ringChar
+        F)) F, hq_nat.symm.trans (natCard_eq_ringChar_pow_finrank F)⟩
       have hp : (ringChar F).Prime := CharP.char_is_prime F (ringChar F)
       have he1 : e = 1 := by
         by_contra hne1
@@ -1158,8 +1152,7 @@ theorem exists_addEquiv_connSet_of_iso {F : Type*} [Field F] [Fintype F]
   let tr : Equiv.Perm (F × F) := affHomothety 1 (-iso₀ 0)
   have htr_inv : (directionGraph F D').comap tr.symm = directionGraph F D' :=
     directionGraph_isGInvariant F D' tr (affHomothety_mem 1 (-iso₀ 0))
-  let iso : directionGraph F D ≃g directionGraph F D' :=
-    { toEquiv := iso₀.toEquiv.trans tr
+  let iso : directionGraph F D ≃g directionGraph F D' := { toEquiv := iso₀.toEquiv.trans tr
       map_rel_iff' := @fun a b => by
         simp only [Equiv.trans_apply]
         have h : (directionGraph F D').Adj (tr (iso₀ a)) (tr (iso₀ b)) ↔
@@ -1178,8 +1171,7 @@ theorem exists_addEquiv_connSet_of_iso {F : Type*} [Field F] [Fintype F]
     have hsub_ne : a - b ≠ 0 := sub_ne_zero.mpr hab
     have hmem : a - b ∈ d'.submodule := d'.submodule.sub_mem ha hb
     exact ⟨hsub_ne, (mem_submodule_iff_mk_eq hsub_ne).mp hmem ▸ hd'⟩
-  have hpre_sub : ∀ d' ∈ D',
-      ∃ U : AddSubgroup (F × F),
+  have hpre_sub : ∀ d' ∈ D', ∃ U : AddSubgroup (F × F),
         (U : Set (F × F)) = iso.symm '' (d'.submodule : Set (F × F)) ∧
         (U : Set (F × F)).ncard = Fintype.card F ∧
         (∀ x : F × F, ∀ u ∈ U, iso (x + u) - iso x ∈ d'.submodule) := by
@@ -1196,8 +1188,7 @@ theorem exists_addEquiv_connSet_of_iso {F : Type*} [Field F] [Fintype F]
       rw [iso.apply_symm_apply, iso.apply_symm_apply]
       exact hline_clq' d' hd' a ha b hb hab
     have hsubS := (q_clique_zero_structure h2D h0S hcardS hclqS).1
-    let U : AddSubgroup (F × F) :=
-      { carrier := S
+    let U : AddSubgroup (F × F) := { carrier := S
         add_mem' := @fun a b ha hb => by
           have hneg : -b ∈ S := by simpa using hsubS 0 h0S b hb
           simpa [sub_neg_eq_add] using hsubS a ha (-b) hneg
@@ -1317,8 +1308,7 @@ theorem exists_addEquiv_connSet_of_iso {F : Type*} [Field F] [Fintype F]
     intro a b hab
     apply addSubgroup_sup_eq_top_of_ncard_eq _ _ (ncard_dir_submodule a) (ncard_dir_submodule b)
       (hL_inf hab)
-  have hU_inf : ∀ {U V : AddSubgroup (F × F)} {a b : PG1 F},
-      a ≠ b →
+  have hU_inf : ∀ {U V : AddSubgroup (F × F)} {a b : PG1 F}, a ≠ b →
       (U : Set (F × F)) = iso.symm '' (a.submodule : Set (F × F)) →
       (V : Set (F × F)) = iso.symm '' (b.submodule : Set (F × F)) →
       U ⊓ V = ⊥ := by
@@ -1345,12 +1335,10 @@ theorem exists_addEquiv_connSet_of_iso {F : Type*} [Field F] [Fintype F]
   have hU13s := addSubgroup_sup_eq_top_of_ncard_eq U₁ U₃ hU₁_card hU₃_card hU13i
   have hU23s := addSubgroup_sup_eq_top_of_ncard_eq U₂ U₃ hU₂_card hU₃_card hU23i
   have hiso_add : ∀ x y : F × F, iso (x + y) = iso x + iso y :=
-    map_add_of_three_cosets U₁ U₂ U₃ L₁ L₂ L₃
-      hU12i hU12s hU13i hU13s hU23i hU23s
+    map_add_of_three_cosets U₁ U₂ U₃ L₁ L₂ L₃ hU12i hU12s hU13i hU13s hU23i hU23s
       (hL_inf h12) (hL_sup h12) (hL_inf h13) (hL_sup h13) (hL_inf h23) (hL_sup h23)
       iso hiso0 hcos₁ hcos₂ hcos₃
-  let M : (F × F) ≃+ (F × F) :=
-    { toEquiv := iso.toEquiv
+  let M : (F × F) ≃+ (F × F) := { toEquiv := iso.toEquiv
       map_add' := hiso_add }
   refine ⟨M, fun w => ?_⟩
   rw [← directionGraph_adj_zero_iff, ← directionGraph_adj_zero_iff]

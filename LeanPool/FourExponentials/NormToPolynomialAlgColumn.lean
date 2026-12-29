@@ -103,41 +103,32 @@ and let $Q\in\mathbb{Z}[X][Y]$ be monic in $Y$ with $Q(\omega,\omega_1)=0$ and m
 suppose that the derivatives of the functions $F_q$ have reduced presentations as in the conclusion
 of `FourExponentials.exists_iteratedDeriv_reduced_presentation_column`. Then the conclusion of
 `FourExponentials.norm_to_polynomial_alg` holds. -/
-theorem norm_to_polynomial_alg_column
-    (x₁ x₂ y₁ y₂ : ℂ) (ω ω₁ : ℂ) (Q : Polynomial (Polynomial ℤ)) (hQm : Q.Monic)
-    (hQroot : Polynomial.eval₂ (Polynomial.eval₂RingHom (Int.castRingHom ℂ) ω) ω₁ Q = 0)
-    (hQmin : ∀ A : Polynomial (Polynomial ℤ), A.natDegree < Q.natDegree →
-        Polynomial.eval₂ (Polynomial.eval₂RingHom (Int.castRingHom ℂ) ω) ω₁ A = 0 → A = 0)
-    (hpres : ReducedPresentations x₁ x₂ y₁ y₂ ω ω₁ Q (fun S T a m => 1 + m + S + T * a))
-    (κ κ' : ℝ) (hκ : 0 < κ) (hκ' : 0 < κ') :
-    ∃ k : ℝ, 0 < k ∧ ∀ C : ℝ, ∃ N₀ : ℕ, ∀ N : ℕ, N₀ < N →
-      ∀ M : ℕ, (M : ℝ) ≤ κ * ⌊(N : ℝ) ^ 2 / Real.sqrt (Real.log (N : ℝ))⌋₊ →
-      ∀ q : Fin ⌊(N : ℝ) ^ 2 / Real.sqrt (Real.log (N : ℝ))⌋₊ → Fin (2 * N) → Fin (2 * N) → Fin M →
-          Fin Q.natDegree → ℤ,
-      (∀ i j k' μ ν, |((q i j k' μ ν : ℤ) : ℝ)| ≤ Real.exp (κ * ((N : ℝ) ^ 2 *
-          Real.sqrt (Real.log (N : ℝ))))) →
-      ∀ a b s : ℕ, a < 14 * ⌊(N : ℝ) / Real.sqrt (Real.log (N : ℝ))⌋₊ → b < 14 * ⌊(N : ℝ) *
-          Real.sqrt (Real.log (N : ℝ))⌋₊ → s < ⌊(N : ℝ) ^ 2 / Real.sqrt (Real.log (N : ℝ))⌋₊ / 2 →
-      iteratedDeriv s (fun z : ℂ => ∑ i : Fin ⌊(N : ℝ) ^ 2 / Real.sqrt (Real.log (N : ℝ))⌋₊,
-          ∑ j : Fin (2 * N), ∑ k' : Fin (2 * N),
-              (fun i j k' => ∑ μ : Fin M, ∑ ν : Fin Q.natDegree, ((q i j k' μ ν : ℤ) : ℂ) *
-                  ω ^ (μ : ℕ) * ω₁ ^ (ν : ℕ)) i j k' * z ^ (i : ℕ) * Complex.exp ((((j : ℕ) : ℂ) *
-                      x₁ + ((k' : ℕ) : ℂ) * x₂) * z)) ((a : ℂ) * y₁ + (b : ℂ) * y₂) ≠ 0 →
-      ‖iteratedDeriv s (fun z : ℂ => ∑ i : Fin ⌊(N : ℝ) ^ 2 / Real.sqrt (Real.log (N : ℝ))⌋₊,
-          ∑ j : Fin (2 * N), ∑ k' : Fin (2 * N),
-              (fun i j k' => ∑ μ : Fin M, ∑ ν : Fin Q.natDegree, ((q i j k' μ ν : ℤ) : ℂ) *
-                  ω ^ (μ : ℕ) * ω₁ ^ (ν : ℕ)) i j k' * z ^ (i : ℕ) * Complex.exp ((((j : ℕ) : ℂ) *
-                      x₁ + ((k' : ℕ) : ℂ) * x₂) * z)) ((a : ℂ) * y₁ + (b : ℂ) * y₂)‖
-          ≤ Real.exp (-(((N : ℝ) ^ 4 * Real.sqrt (Real.log (N : ℝ))) / κ')) →
-      ∃ P : Polynomial ℤ, P ≠ 0 ∧
-        (∀ i : ℕ, |(P.coeff i : ℝ)| ≤ Real.exp (k * (if (N : ℝ) ≤ 3 then (N : ℝ) - 3 + 9 *
-            Real.sqrt (Real.log 3) else (N : ℝ) ^ 2 * Real.sqrt (Real.log (N : ℝ))))) ∧
-        (P.natDegree : ℝ) ≤ k * (if (N : ℝ) ≤ 3 then (N : ℝ) - 3 + 9 /
-            Real.sqrt (Real.log 3) else (N : ℝ) ^ 2 / Real.sqrt (Real.log (N : ℝ))) ∧
-        ‖Polynomial.aeval ω P‖ < Real.exp (-(C * (k * (if (N : ℝ) ≤ 3 then (N : ℝ) - 3 + 9 *
-            Real.sqrt (Real.log 3) else (N : ℝ) ^ 2 * Real.sqrt (Real.log (N : ℝ)))) * (k *
-                (if (N : ℝ) ≤ 3 then (N : ℝ) - 3 + 9 / Real.sqrt (Real.log 3) else (N : ℝ) ^ 2 /
-                    Real.sqrt (Real.log (N : ℝ)))))) := by
+theorem norm_to_polynomial_alg_column (x₁ x₂ y₁ y₂ : ℂ) (ω ω₁ : ℂ) (Q : Polynomial (Polynomial ℤ))
+    (hQm : Q.Monic) (hQroot : Polynomial.eval₂ (Polynomial.eval₂RingHom (Int.castRingHom ℂ) ω) ω₁
+    Q = 0) (hQmin : ∀ A : Polynomial (Polynomial ℤ), A.natDegree < Q.natDegree → Polynomial.eval₂
+    (Polynomial.eval₂RingHom (Int.castRingHom ℂ) ω) ω₁ A = 0 → A = 0) (hpres :
+    ReducedPresentations x₁ x₂ y₁ y₂ ω ω₁ Q (fun S T a m => 1 + m + S + T * a)) (κ κ' : ℝ) (hκ : 0
+    < κ) (hκ' : 0 < κ') : ∃ k : ℝ, 0 < k ∧ ∀ C : ℝ, ∃ N₀ : ℕ, ∀ N : ℕ, N₀ < N → ∀ M : ℕ, (M : ℝ) ≤
+    κ * ⌊(N : ℝ) ^ 2 / Real.sqrt (Real.log (N : ℝ))⌋₊ → ∀ q : Fin ⌊(N : ℝ) ^ 2 / Real.sqrt
+    (Real.log (N : ℝ))⌋₊ → Fin (2 * N) → Fin (2 * N) → Fin M → Fin Q.natDegree → ℤ, (∀ i j k' μ ν,
+    |((q i j k' μ ν : ℤ) : ℝ)| ≤ Real.exp (κ * ((N : ℝ) ^ 2 * Real.sqrt (Real.log (N : ℝ))))) → ∀
+    a b s : ℕ, a < 14 * ⌊(N : ℝ) / Real.sqrt (Real.log (N : ℝ))⌋₊ → b < 14 * ⌊(N : ℝ) * Real.sqrt
+    (Real.log (N : ℝ))⌋₊ → s < ⌊(N : ℝ) ^ 2 / Real.sqrt (Real.log (N : ℝ))⌋₊ / 2 → iteratedDeriv s
+    (fun z : ℂ => ∑ i : Fin ⌊(N : ℝ) ^ 2 / Real.sqrt (Real.log (N : ℝ))⌋₊, ∑ j : Fin (2 * N), ∑ k'
+    : Fin (2 * N), (fun i j k' => ∑ μ : Fin M, ∑ ν : Fin Q.natDegree, ((q i j k' μ ν : ℤ) : ℂ) * ω
+    ^ (μ : ℕ) * ω₁ ^ (ν : ℕ)) i j k' * z ^ (i : ℕ) * Complex.exp ((((j : ℕ) : ℂ) * x₁ + ((k' : ℕ)
+    : ℂ) * x₂) * z)) ((a : ℂ) * y₁ + (b : ℂ) * y₂) ≠ 0 → ‖iteratedDeriv s (fun z : ℂ => ∑ i : Fin
+    ⌊(N : ℝ) ^ 2 / Real.sqrt (Real.log (N : ℝ))⌋₊, ∑ j : Fin (2 * N), ∑ k' : Fin (2 * N), (fun i j
+    k' => ∑ μ : Fin M, ∑ ν : Fin Q.natDegree, ((q i j k' μ ν : ℤ) : ℂ) * ω ^ (μ : ℕ) * ω₁ ^ (ν :
+    ℕ)) i j k' * z ^ (i : ℕ) * Complex.exp ((((j : ℕ) : ℂ) * x₁ + ((k' : ℕ) : ℂ) * x₂) * z)) ((a :
+    ℂ) * y₁ + (b : ℂ) * y₂)‖ ≤ Real.exp (-(((N : ℝ) ^ 4 * Real.sqrt (Real.log (N : ℝ))) / κ')) → ∃
+    P : Polynomial ℤ, P ≠ 0 ∧ (∀ i : ℕ, |(P.coeff i : ℝ)| ≤ Real.exp (k * (if (N : ℝ) ≤ 3 then (N
+    : ℝ) - 3 + 9 * Real.sqrt (Real.log 3) else (N : ℝ) ^ 2 * Real.sqrt (Real.log (N : ℝ))))) ∧
+    (P.natDegree : ℝ) ≤ k * (if (N : ℝ) ≤ 3 then (N : ℝ) - 3 + 9 / Real.sqrt (Real.log 3) else (N
+    : ℝ) ^ 2 / Real.sqrt (Real.log (N : ℝ))) ∧ ‖Polynomial.aeval ω P‖ < Real.exp (-(C * (k * (if
+    (N : ℝ) ≤ 3 then (N : ℝ) - 3 + 9 * Real.sqrt (Real.log 3) else (N : ℝ) ^ 2 * Real.sqrt
+    (Real.log (N : ℝ)))) * (k * (if (N : ℝ) ≤ 3 then (N : ℝ) - 3 + 9 / Real.sqrt (Real.log 3) else
+    (N : ℝ) ^ 2 / Real.sqrt (Real.log (N : ℝ)))))) := by
   simp only [ReducedPresentations] at hpres
   -- The presentation of the derivatives, the norm down to `ℚ(ω)`, and the growth bound for
   -- the grid `T ≤ 14 N`.
@@ -150,9 +141,8 @@ theorem norm_to_polynomial_alg_column
   -- One constant `k` for the height, the degree and the value.
   have hlw : 0 ≤ Real.log (max 1 ‖ω‖) := Real.log_nonneg (le_max_left _ _)
   obtain ⟨β, hβ⟩ : ∃ β : ℝ, β = 4 * κ * Q.natDegree + 6 + κ + κ₅ := ⟨_, rfl⟩
-  obtain ⟨k, hk⟩ : ∃ k : ℝ,
-      k = Q.natDegree * (c₁ + β + (κ + 31 * c) * (1 + Real.log (max 1 ‖ω‖))) + κ₅ + 1 :=
-    ⟨_, rfl⟩
+  obtain ⟨k, hk⟩ : ∃ k : ℝ, k = Q.natDegree * (c₁ + β + (κ + 31 * c) * (1 + Real.log (max 1 ‖ω‖)))
+    + κ₅ + 1 := ⟨_, rfl⟩
   have hβ0 : 0 ≤ β := by rw [hβ]; positivity
   have hk0 : 0 < k := by rw [hk]; positivity
   refine ⟨k, hk0, fun C => ⟨max 3 ⌈Real.exp ((2 * κ' * (|C| * k ^ 2 + k + 1)) ^ 2)⌉₊,
@@ -197,8 +187,7 @@ theorem norm_to_polynomial_alg_column
     linarith [mul_le_mul_of_nonneg_left hs1 (by positivity : (0 : ℝ) ≤ (N : ℝ) ^ 2)]
   have hAN : (N : ℝ) ^ 2 * s ≤ (N : ℝ) ^ 4 := by
     linarith [mul_le_mul_of_nonneg_left hsN (by positivity : (0 : ℝ) ≤ (N : ℝ) ^ 2)]
-  have hAB : (N : ℝ) ^ 2 * s * ((N : ℝ) ^ 2 / s) = (N : ℝ) ^ 4 := by
-    field_simp
+  have hAB : (N : ℝ) ^ 2 * s * ((N : ℝ) ^ 2 / s) = (N : ℝ) ^ 4 := by field_simp
   generalize hA : (N : ℝ) ^ 2 * s = A at hBA hLA hAN hAB ⊢
   generalize hB : (N : ℝ) ^ 2 / s = B at hSr hB1 hBA hAB hNt ⊢
   have hA1 : 1 ≤ A := hB1.trans hBA
@@ -212,11 +201,9 @@ theorem norm_to_polynomial_alg_column
   obtain ⟨Λ, hΛ, hΛb, R, hRy, hRl, hRx, hRid⟩ := hc S (2 * N) M a b m
   have h5 := hA5 N S (2 * N) a b m hN3
   rw [hs, hA, hB] at h5
-  have hL5 := h5 hSr hmS (by omega)
-    (by have : (a : ℝ) ≤ 14 * t₁ := by exact_mod_cast (by omega : a ≤ 14 * t₁)
-        push_cast; linarith)
-    (by have : (b : ℝ) ≤ 14 * t₂ := by exact_mod_cast (by omega : b ≤ 14 * t₂)
-        push_cast; linarith)
+  have hL5 := h5 hSr hmS (by omega) (by have : (a : ℝ) ≤ 14 * t₁ := by exact_mod_cast (by omega :
+    a ≤ 14 * t₁) push_cast; linarith) (by have : (b : ℝ) ≤ 14 * t₂ := by exact_mod_cast (by omega
+    : b ≤ 14 * t₂) push_cast; linarith)
   have hΛe : ‖Λ‖ ≤ Real.exp (κ₅ * A) := by
     refine hΛb.trans (le_trans ?_ hL5)
     exact_mod_cast Nat.le_mul_of_pos_right _ (by positivity)
@@ -253,8 +240,7 @@ theorem norm_to_polynomial_alg_column
               FourExponentials.NormToPolynomialAlg.norm_to_polynomial_alg_length_sum_le _ _ _ fun ν
                   _ =>
       FourExponentials.NormToPolynomialAlg.length_C_C_mul_le (hqq i j k' μ ν) ((Nat.cast_le.2 (hRl i
-          j k' μ
-          ν)).trans hL5)).trans ?_
+          j k' μ ν)).trans hL5)).trans ?_
     simp only [Finset.card_univ, Fintype.card_fin]
     push_cast
     have hN6 : (N : ℝ) ^ 6 ≤ Real.exp (6 * A) := by
@@ -280,9 +266,8 @@ theorem norm_to_polynomial_alg_column
       mul_le_mul_of_nonneg_left hNa hc0]
   have hX : ((c₁ * lP : ℕ) : ℝ) ≤ Real.exp ((c₁ + β) * A) := by
     rw [Nat.cast_mul, add_mul, Real.exp_add]
-    exact mul_le_mul (FourExponentials.NormToPolynomialAlg.le_exp_mul (Nat.cast_nonneg _) hA1) hlPe
-        (Nat.cast_nonneg _)
-      (Real.exp_pos _).le
+    exact mul_le_mul (FourExponentials.NormToPolynomialAlg.le_exp_mul (Nat.cast_nonneg _) hA1)
+      hlPe (Nat.cast_nonneg _) (Real.exp_pos _).le
   have hd0 : (0 : ℝ) ≤ Q.natDegree := Nat.cast_nonneg _
   refine ⟨P, hP0, fun i => ?_, ?_, ?_⟩
   · -- the height
@@ -293,9 +278,8 @@ theorem norm_to_polynomial_alg_column
     rw [← Real.exp_nat_mul]
     refine Real.exp_le_exp.2 ?_
     rw [hk]
-    linarith [mul_nonneg (by positivity : (0 : ℝ) ≤
-      Q.natDegree * ((κ + 31 * c) * (1 + Real.log (max 1 ‖ω‖))) + κ₅ + 1)
-      (by linarith : (0 : ℝ) ≤ A)]
+    linarith [mul_nonneg (by positivity : (0 : ℝ) ≤ Q.natDegree * ((κ + 31 * c) * (1 + Real.log
+      (max 1 ‖ω‖))) + κ₅ + 1) (by linarith : (0 : ℝ) ≤ A)]
   · -- the degree
     rw [ite_eq_right hN3']
     have h1 : (P.natDegree : ℝ) ≤

@@ -95,15 +95,12 @@ private theorem sum_conditioned_scale {N : ℕ} {Φ : Type} [Fintype Φ] {C : Ty
   field_simp
 
 open Classical in
-theorem hypL62_of_flags_oc {p : ℝ} (hp : 1 < p) (h4 : Lemma62.Hyp_eq2_1 p)
-    (h5 : Lemma62.Hyp_lemma2_2 p) :
-    ∃ c2 : ℝ, 0 < c2 ∧ ∀ α : ℝ, 0 < α → α ≤ 1 → ∃ c3 : ℝ, 0 < c3 ∧ ∀ q : ℝ, p < q → q ≤ p + 1 →
-    ∃ c5 : ℝ, 0 ≤ c5 ∧
-    ∀ {N : ℕ} {Φ : Type} [Fintype Φ] {C : Type} [DecidableEq C] (π : Proc N Φ C)
-      (F : Flags.FlagSetup N),
-      π.Hyp → π.x = F.x → π.y = F.y → (∀ (c : C) (U : Finset (Fin N)), π.r (π.Icell c) U = F.r
-          (π.Icell c) U) →
-      (∀ g, ∃ f ∈ F.flags, π.P g = f.2 ∧ π.S g = F.flagSlope f) →
+theorem hypL62_of_flags_oc {p : ℝ} (hp : 1 < p) (h4 : Lemma62.Hyp_eq2_1 p) (h5 :
+    Lemma62.Hyp_lemma2_2 p) : ∃ c2 : ℝ, 0 < c2 ∧ ∀ α : ℝ, 0 < α → α ≤ 1 → ∃ c3 : ℝ, 0 < c3 ∧ ∀ q :
+    ℝ, p < q → q ≤ p + 1 → ∃ c5 : ℝ, 0 ≤ c5 ∧ ∀ {N : ℕ} {Φ : Type} [Fintype Φ] {C : Type}
+    [DecidableEq C] (π : Proc N Φ C) (F : Flags.FlagSetup N), π.Hyp → π.x = F.x → π.y = F.y → (∀
+    (c : C) (U : Finset (Fin N)), π.r (π.Icell c) U = F.r (π.Icell c) U) → (∀ g, ∃ f ∈ F.flags,
+    π.P g = f.2 ∧ π.S g = F.flagSlope f) →
       HypL62 π q c2 c3 c5 α := by
   obtain ⟨c2, hc2, hrest⟩ := Lemma62Flags.lemma6_2_flags hp h4 h5
   refine ⟨c2, hc2, fun α hα hα1 => ?_⟩
@@ -218,9 +215,8 @@ theorem hypL62_of_flags_oc {p : ℝ} (hp : 1 < p) (h4 : Lemma62.Hyp_eq2_1 p)
     have h := sum_conditioned_subtype π l g Fs (fun _ => True)
     rw [Finset.filter_true_of_mem (fun _ _ => trivial)] at h
     simpa only [and_true, ν, Fs'] using hDα.trans_eq h
-  have hdyadicRange' : ∀ (pos : Bool) (i : ℤ), ∑ x ∈ Fs' with
-      SDyadicRange pos i (F.aS (fl x.1) - F.flagSlope (fl x.1) * x0 + y0), ν x ≤
-        (2 : ℝ) ^ (-u0) := by
+  have hdyadicRange' : ∀ (pos : Bool) (i : ℤ), ∑ x ∈ Fs' with SDyadicRange pos i (F.aS (fl x.1) -
+      F.flagSlope (fl x.1) * x0 + y0), ν x ≤ (2 : ℝ) ^ (-u0) := by
     intro pos i
     have h := sum_conditioned_subtype π l g Fs (fun ω => SDyadicRange pos i (Yof π x0 y0 ω))
     simpa only [Fs', Finset.filter_filter, hz_eq, ν, and_comm] using h.symm.le.trans (hDb pos i)
@@ -253,16 +249,14 @@ theorem hypL62_of_flags_oc {p : ℝ} (hp : 1 < p) (h4 : Lemma62.Hyp_eq2_1 p)
     have e1 : ∑ x with (2 : ℝ) ^ (-(c2 * u0)) < ∑ y with cell y = cell x, ν y, ν x =
         ∑ x : Φ' with (2 : ℝ) ^ (-(c2 * u0)) < π.model.toFilt.cond (3 * l) x.1, ν x :=
       Finset.sum_congr (Finset.filter_congr fun x _ => by rw [hprc x]) fun _ _ => rfl
-    have e2 := sum_sub_filter (hAt π.model l g)
-      (fun ω => (2 : ℝ) ^ (-(c2 * u0)) < π.model.toFilt.cond (3 * l) ω)
-      (fun ω => π.μ ω / π.model.toFilt.am (3 * l) g)
+    have e2 := sum_sub_filter (hAt π.model l g) (fun ω => (2 : ℝ) ^ (-(c2 * u0)) <
+      π.model.toFilt.cond (3 * l) ω) (fun ω => π.μ ω / π.model.toFilt.am (3 * l) g)
     rw [e1]
     refine (e2.trans (Finset.sum_div _ _ _).symm).le.trans ?_
     rw [div_le_iff₀ ham]
     exact h57
   have key := hK u0 hu0 F (π.Icell (π.hist l g).1) (Usp (π.hist l g).2) Jc ν (fun x => fl x.1)
-    cell Fs' x0 y0 (by unfold Proc.Icell; exact Set.ordConnected_Ico)
-    (fun J => by
+    cell Fs' x0 y0 (by unfold Proc.Icell; exact Set.ordConnected_Ico) (fun J => by
       change (π.Icell (cJ J)).OrdConnected
       unfold Proc.Icell
       exact Set.ordConnected_Ico)
@@ -282,10 +276,9 @@ theorem hypL62_of_flags_oc {p : ℝ} (hp : 1 < p) (h4 : Lemma62.Hyp_eq2_1 p)
     change ν x * -Real.logb 2 (∑ y with cell y = cell x, ν y) =
       ν x * -Real.logb 2 (π.model.toFilt.cond (3 * l) x.1)
     rw [hprc x]
-  have hrhs : ∑ J, (∑ x with cell x = J, ν x) *
-      Real.logb 2 (F.r (π.Icell (π.hist l g).1) (Usp (π.hist l g).2) /
-        F.r (Jc J) (Usp (π.hist l g).2)) =
-      ∑ x : Φ', ν x * Real.logb 2 (π.rr (3 * l) x.1 / π.rr (3 * l + 1) x.1) := by
+  have hrhs : ∑ J, (∑ x with cell x = J, ν x) * Real.logb 2 (F.r (π.Icell (π.hist l g).1) (Usp
+      (π.hist l g).2) / F.r (Jc J) (Usp (π.hist l g).2)) = ∑ x : Φ', ν x * Real.logb 2 (π.rr (3 *
+      l) x.1 / π.rr (3 * l + 1) x.1) := by
     rw [hfib]
     refine Finset.sum_congr rfl fun x _ => ?_
     rw [π.rr_three, π.rr_three1, hmemH.1 x.2, hr, hr]

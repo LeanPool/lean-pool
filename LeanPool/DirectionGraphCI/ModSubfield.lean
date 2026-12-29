@@ -242,10 +242,10 @@ def subfieldOfSubring {F : Type*} [Field F] [Finite F] (R : Subring F) : Subfiel
         apply Subtype.ext
         exact mul_left_cancel₀ hx0 (congrArg Subtype.val heq)
       obtain ⟨y, hy⟩ := Finite.surjective_of_injective hinj 1
-      have hmul : x * y.1 = 1 := congrArg Subtype.val hy
-      have hinv : x⁻¹ = y.1 := inv_eq_of_mul_eq_one_right hmul
+      have hmul : x * y.val = 1 := congrArg Subtype.val hy
+      have hinv : x⁻¹ = y.val := inv_eq_of_mul_eq_one_right hmul
       rw [hinv]
-      exact y.2
+      exact y.property
 
 @[simp]
 theorem mem_subfieldOfSubring {F : Type*} [Field F] [Finite F] {R : Subring F} {x : F} :
@@ -344,7 +344,7 @@ theorem exists_zmod_poly_frobenius_orbit {F : Type*} [Field F] [Finite F]
     ext n
     rw [Polynomial.coeff_map]
     simp only [Q₀, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply]
-    rw [Finset.sum_ite_eq']
+    rw [Finset.sum_ite_eq]
     split_ifs with hn
     · exact hf n
     · rw [Finset.mem_range, not_lt] at hn

@@ -2687,8 +2687,7 @@ private lemma tri_wA_branch_contradiction {F F_in F_out F_1 F_in_rem : List Seg}
       (s.pt u) d.1)
     (hcov_1 : ∀ α, unionProj F_in α = unionProj F_1 α ∪ unionProj F_in_rem α)
     (hw_1 : ∀ w : ℝ → ℝ, sumWeight w F_1 + sumWeight w F_in_rem = sumWeight w F_in)
-    (hF1_X1 : ∀ s ∈ F_1, s.toSet ⊆ triX1)
-    (hW1_ge :
+    (hF1_X1 : ∀ s ∈ F_1, s.toSet ⊆ triX1) (hW1_ge :
       ((4580 / 10000 : ℝ) * ((8 / 100) * (17320508 / 10 ^ 7) / 2 - 1 / 10 ^ 9 - totalLen F_out) -
           18 * (166 / 10 ^ 6 + 3 / 2 * (1 / 10 ^ 9))) / 2 ≤
         (F_1.map fun s => s.len * max 0 (Real.sin (angDistModPi s.angle 0 - 60 / 100))).sum) :
@@ -2781,11 +2780,9 @@ private lemma tri_wA_branch_contradiction {F F_in F_out F_1 F_in_rem : List Seg}
     linarith only [h]
   -- Lower bound W_A(F_2) by summing I2b on F_2 and I2a on F_1, F_rest, F_out!
   set wA : ℝ → ℝ := fun θ => max 0 (Real.sin (angDistModPi θ 0 - 60 / 100))
-  have hW2_ge :
-      (4110 / 10000 : ℝ) * (34 / 100 - 1 / 10 ^ 9 - totalLen F_out) +
+  have hW2_ge : (4110 / 10000 : ℝ) * (34 / 100 - 1 / 10 ^ 9 - totalLen F_out) +
           (2486 / 10000) * ((17320508 / 10 ^ 7) / 2 - 1 / 10 ^ 9) -
-          (2158 / 10000) * (3 / 2 + 166 / 10 ^ 6) -
-          18 * (166 / 10 ^ 6 + 3 / 2 * (1 / 10 ^ 9)) ≤
+          (2158 / 10000) * (3 / 2 + 166 / 10 ^ 6) - 18 * (166 / 10 ^ 6 + 3 / 2 * (1 / 10 ^ 9)) ≤
         (F_2.map fun s => s.len * wA s.angle).sum := by
     have hI2b := sumWeight_mono F_2 tri_lagrange_I2b
     have hI2a_1 := sumWeight_mono F_1 tri_lagrange_I2a
@@ -2857,8 +2854,7 @@ private lemma tri_wA_branch_contradiction {F F_in F_out F_1 F_in_rem : List Seg}
       (by positivity)
   have hmatch : (∫⁻ α in I, MeasureTheory.volume (unionProj F_in α)) + ENNReal.ofReal S ≤
       (F_in.map fun s => ∫⁻ α in I, ENNReal.ofReal (s.projLen α)).sum :=
-    tri_one_pair_waste (F_rem := F_rest) hI_sub hS_nn
-      (fun α x hx => by
+    tri_one_pair_waste (F_rem := F_rest) hI_sub hS_nn (fun α x hx => by
         rw [hcov_1, ← hs2.2.1] at hx
         rcases hx with h1 | (h2 | hr)
         · exact Or.inl (Or.inr h1)
@@ -2866,19 +2862,14 @@ private lemma tri_wA_branch_contradiction {F F_in F_out F_1 F_in_rem : List Seg}
         · exact Or.inr hr)
       (fun w => by linarith only [hw_1 w, hs2.1 w])
       hcross
-  have hcroft := crofton_disjoint_intervals_waste (K := unitEquilateralTriangle) (F := F)
-    (F_in := F_in) (F_out := F_out) (η := 1 / 10 ^ 9) (P_K := 3) (c_out := 9954910 / 10 ^ 7)
-    hop (by norm_num) (by norm_num) hcov_D hlen_add (by rw
-      [lintegral_volume_proj_unitEquilateralTriangle])
-    hout_rat [(I, S)]
-    (by simp [I, measurableSet_Icc])
-    (by intro J hJ; simp only [List.mem_cons, List.not_mem_nil, or_false] at hJ; rcases hJ with
-      rfl; exact hI_sub)
-    (by simp)
-    (by intro J hJ; simp only [List.mem_cons, List.not_mem_nil, or_false] at hJ; rcases hJ with
-      rfl; exact hS_nn)
-    (by intro J hJ; simp only [List.mem_cons, List.not_mem_nil, or_false] at hJ; rcases hJ with
-      rfl; exact hmatch)
+  have hcroft := crofton_disjoint_intervals_waste (K := unitEquilateralTriangle) (F := F) (F_in :=
+    F_in) (F_out := F_out) (η := 1 / 10 ^ 9) (P_K := 3) (c_out := 9954910 / 10 ^ 7) hop (by
+    norm_num) (by norm_num) hcov_D hlen_add (by rw
+    [lintegral_volume_proj_unitEquilateralTriangle]) hout_rat [(I, S)] (by simp [I,
+    measurableSet_Icc]) (by intro J hJ; simp only [List.mem_cons, List.not_mem_nil, or_false] at
+    hJ; rcases hJ with rfl; exact hI_sub) (by simp) (by intro J hJ; simp only [List.mem_cons,
+    List.not_mem_nil, or_false] at hJ; rcases hJ with rfl; exact hS_nn) (by intro J hJ; simp only
+    [List.mem_cons, List.not_mem_nil, or_false] at hJ; rcases hJ with rfl; exact hmatch)
   simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero] at hcroft
   rw [hk_out] at hcroft
   -- Feed into tri_final_bout_contradiction!

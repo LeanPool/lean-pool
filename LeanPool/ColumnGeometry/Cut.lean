@@ -55,7 +55,7 @@ private theorem reduce (S : Finset C) (d : ℤ) (h : good C S (2 * d))
     · exact ⟨0, Or.inr ha⟩
     by_contra! q
     have pos : 0 < ∑ x ∈ A, sign ((0 : Label C) x) := by
-      simp [sign, card_pos, nonempty_iff_ne_empty, ha]
+      simp [sign, card_pos, ne_empty_iff_nonempty.symm, ha]
     have e := sum_pos' (fun l (_ : l ∈ (univ : Finset (Label C))) => (q l).1)
       ⟨0, mem_univ _, pos⟩
     omega

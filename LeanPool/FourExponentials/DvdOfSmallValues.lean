@@ -92,13 +92,11 @@ $$
 \bigl((1+|\alpha|)(d+\delta)\bigr)^{d+\delta}H^{\delta}h^{d}\bigl(|P(\alpha)|+|Q(\alpha)|\bigr)<1,
 $$
 then $Q$ divides $P$. -/
-theorem dvd_of_small_values
-    (P Q : Polynomial ℤ) (hQ : Irreducible Q) (α : ℂ) (H h : ℝ) (hH : 1 ≤ H) (hh : 1 ≤ h)
-    (hPH : ∀ i : ℕ, |(P.coeff i : ℝ)| ≤ H) (hQh : ∀ i : ℕ, |(Q.coeff i : ℝ)| ≤ h)
-    (hsmall : ((1 + ‖α‖) * ((P.natDegree + Q.natDegree : ℕ) : ℝ)) ^ (P.natDegree + Q.natDegree)
-        * H ^ Q.natDegree * h ^ P.natDegree
-        * (‖Polynomial.aeval α P‖ + ‖Polynomial.aeval α Q‖) < 1) :
-    Q ∣ P := by
+theorem dvd_of_small_values (P Q : Polynomial ℤ) (hQ : Irreducible Q) (α : ℂ) (H h : ℝ) (hH : 1 ≤
+    H) (hh : 1 ≤ h) (hPH : ∀ i : ℕ, |(P.coeff i : ℝ)| ≤ H) (hQh : ∀ i : ℕ, |(Q.coeff i : ℝ)| ≤ h)
+    (hsmall : ((1 + ‖α‖) * ((P.natDegree + Q.natDegree : ℕ) : ℝ)) ^ (P.natDegree + Q.natDegree) *
+    H ^ Q.natDegree * h ^ P.natDegree * (‖Polynomial.aeval α P‖ + ‖Polynomial.aeval α Q‖) < 1) : Q
+    ∣ P := by
   classical
   by_contra hndvd
   have hα0 : 0 ≤ ‖α‖ := norm_nonneg α
@@ -203,8 +201,7 @@ theorem dvd_of_small_values
     rwa [hprod] at hb
   -- coordinates of `X` are entries of the adjugate
   have hrepr : ∀ j, (((degreeLT.basis ℤ d).prod (degreeLT.basis ℤ δ)).reindex finSumFinEquiv).repr X
-      j
-      = A.adjugate j ⟨0, hNpos⟩ := by
+      j = A.adjugate j ⟨0, hNpos⟩ := by
     intro j
     rw [hXdef, adjSylvester, Matrix.toLin_apply, Module.Basis.repr_sum_self]
     simp only [Matrix.mulVec, dotProduct]
@@ -220,8 +217,7 @@ theorem dvd_of_small_values
     by_cases hk : k < d
     · have := hrepr (Fin.castAdd δ ⟨k, hk⟩)
       simp only [Module.Basis.repr_reindex_apply, finSumFinEquiv_symm_apply_castAdd,
-          Module.Basis.prod_repr_inl,
-        degreeLT.basis_repr] at this
+        Module.Basis.prod_repr_inl, degreeLT.basis_repr] at this
       rw [this]; exact hadj _ _
     · have hdeg : (X.1 : ℤ[X]).degree < d := mem_degreeLT.mp X.1.property
       rw [coeff_eq_zero_of_degree_lt (lt_of_lt_of_le hdeg (by exact_mod_cast not_lt.mp hk))]
@@ -231,8 +227,7 @@ theorem dvd_of_small_values
     by_cases hk : k < δ
     · have := hrepr (Fin.natAdd d ⟨k, hk⟩)
       simp only [Module.Basis.repr_reindex_apply, finSumFinEquiv_symm_apply_natAdd,
-          Module.Basis.prod_repr_inr,
-        degreeLT.basis_repr] at this
+        Module.Basis.prod_repr_inr, degreeLT.basis_repr] at this
       rw [this]; exact hadj _ _
     · have hdeg : (X.2 : ℤ[X]).degree < δ := mem_degreeLT.mp X.2.property
       rw [coeff_eq_zero_of_degree_lt (lt_of_lt_of_le hdeg (by exact_mod_cast not_lt.mp hk))]
@@ -243,8 +238,7 @@ theorem dvd_of_small_values
     intro p n hn hp hB
     by_cases hp0 : p = 0
     · subst hp0; simp only [map_zero, norm_zero]; positivity
-    have hnat : p.natDegree < N :=
-      lt_of_lt_of_le ((natDegree_lt_iff_degree_lt hp0).mpr hp) hn
+    have hnat : p.natDegree < N := lt_of_lt_of_le ((natDegree_lt_iff_degree_lt hp0).mpr hp) hn
     rw [aeval_eq_sum_range' hnat]
     calc ‖∑ i ∈ Finset.range N, p.coeff i • α ^ i‖
         ≤ ∑ i ∈ Finset.range N, ‖p.coeff i • α ^ i‖ := norm_sum_le _ _
@@ -252,17 +246,15 @@ theorem dvd_of_small_values
           apply Finset.sum_le_sum
           intro i hi
           rw [zsmul_eq_mul, norm_mul, norm_pow, Complex.norm_intCast]
-          have h1 : ‖α‖ ^ i ≤ (1 + ‖α‖) ^ N :=
-            (pow_le_pow_left₀ hα0 (by linarith) i).trans
+          have h1 : ‖α‖ ^ i ≤ (1 + ‖α‖) ^ N := (pow_le_pow_left₀ hα0 (by linarith) i).trans
               (pow_le_pow_right₀ (by linarith) (Finset.mem_range.mp hi).le)
           exact mul_le_mul (hB i) h1 (by positivity) hB0
       _ = N * B * (1 + ‖α‖) ^ N := by simp [Finset.sum_const]; ring
   have hA1 := heval (X.1 : ℤ[X]) d (by omega) (mem_degreeLT.mp X.1.property) hX1
   have hA2 := heval (X.2 : ℤ[X]) δ (by omega) (mem_degreeLT.mp X.2.property) hX2
   -- evaluate the identity at `α`
-  have hev : ((P.resultant Q d δ : ℤ) : ℂ)
-      = Polynomial.aeval α P * Polynomial.aeval α (X.2 : ℤ[X])
-        + Polynomial.aeval α Q * Polynomial.aeval α (X.1 : ℤ[X]) := by
+  have hev : ((P.resultant Q d δ : ℤ) : ℂ) = Polynomial.aeval α P * Polynomial.aeval α (X.2 :
+      ℤ[X]) + Polynomial.aeval α Q * Polynomial.aeval α (X.1 : ℤ[X]) := by
     have := congrArg (Polynomial.aeval α) hX
     simp only [map_add, map_mul, eq_intCast, map_intCast] at this
     exact this.symm

@@ -850,15 +850,11 @@ private theorem no_three_baer_sublines {F : Type*} [Field F] [Finite F]
 The direction sets have the same size, between `4` and `32`. Given an additive equivalence
 carrying `connSet F D` onto `connSet F D'`, a semilinear equivalence carries the same sets
 onto each other. -/
-theorem case64_semilinear {F : Type*} [Field F] [Fintype F]
-    {D D' : Set (PG1 F)}
-    (hp2 : ringChar F = 2) (hq64 : Fintype.card F = 64)
-    (hD4 : 4 ≤ D.ncard) (hcard_eq : D'.ncard = D.ncard)
-    (h2D : 2 * D.ncard ≤ Fintype.card F + 1)
-    (M : (F × F) ≃+ (F × F))
-    (hM : ∀ w : F × F, w ∈ connSet F D ↔ M w ∈ connSet F D') :
-    ∃ g : (F × F) ≃+ (F × F),
-      IsSemilinearPerm g ∧ ∀ w : F × F, w ∈ connSet F D ↔ g w ∈ connSet F D' := by
+theorem case64_semilinear {F : Type*} [Field F] [Fintype F] {D D' : Set (PG1 F)} (hp2 : ringChar F
+    = 2) (hq64 : Fintype.card F = 64) (hD4 : 4 ≤ D.ncard) (hcard_eq : D'.ncard = D.ncard) (h2D : 2
+    * D.ncard ≤ Fintype.card F + 1) (M : (F × F) ≃+ (F × F)) (hM : ∀ w : F × F, w ∈ connSet F D ↔
+    M w ∈ connSet F D') : ∃ g : (F × F) ≃+ (F × F), IsSemilinearPerm g ∧ ∀ w : F × F, w ∈ connSet
+    F D ↔ g w ∈ connSet F D' := by
   classical
   have hq_p : Nat.card F = ringChar F ^ 6 := by
     rw [Nat.card_eq_fintype_card, hq64, hp2]
@@ -898,8 +894,7 @@ theorem case64_semilinear {F : Type*} [Field F] [Fintype F]
       have hMv_im : M v ∈ M '' (d₁.submodule : Set (F × F)) := hd₁_eq ▸ hMvy
       obtain ⟨u, hud₁, hu_eq⟩ := hMv_im
       have huv : u = v := M.injective hu_eq
-      have hd_eq : d₁ = d :=
-        Eq.trans ((mem_submodule_iff_mk_eq hv0).mp (huv ▸ hud₁)).symm
+      have hd_eq : d₁ = d := Eq.trans ((mem_submodule_iff_mk_eq hv0).mp (huv ▸ hud₁)).symm
           ((mem_submodule_iff_mk_eq hv0).mp hvd)
       exact hd.2 ⟨y, hd_eq ▸ hd₁_eq.symm⟩
     have hbad_struct : ∀ d ∈ F_bad,
@@ -986,8 +981,7 @@ theorem case64_semilinear {F : Type*} [Field F] [Fintype F]
             -- Union bound: no 3 pairwise distinct `K₈`-Baer sublines can fit inside `E` (`21 > 18`)
             have hno_three_sublines := no_three_baer_sublines K₈ hc8 E hE_le18
             -- 2-bucket pigeonhole on `F_K K₈` (`8 ≤ (F_K K₈).ncard`)
-            obtain ⟨a₁, ha₁⟩ : (F_K K₈).Nonempty :=
-              (Set.ncard_pos (Set.toFinite _)).mp (by omega)
+            obtain ⟨a₁, ha₁⟩ : (F_K K₈).Nonempty := (Set.ncard_pos (Set.toFinite _)).mp (by omega)
             obtain ⟨_, L₁, hL₁⟩ :=
               baer_subline_of_bad_K8 hq64 K₈ hc8 hcard_eq h2D M hM ha₁.1.1 ha₁.1.2 ha₁.2
             let B₁ := { d ∈ F_K K₈ | meetsM d = pg1Map L₁ '' pg1Subfield K₈ }
@@ -998,8 +992,7 @@ theorem case64_semilinear {F : Type*} [Field F] [Fintype F]
                 have := Set.ncard_sdiff_add_ncard_of_subset (show B₁ ⊆ F_K K₈ from fun _ h => h.1)
                 dsimp only [Rest]
                 omega
-              obtain ⟨a₂, ha₂⟩ : Rest.Nonempty :=
-                (Set.ncard_pos (Set.toFinite _)).mp (by omega)
+              obtain ⟨a₂, ha₂⟩ : Rest.Nonempty := (Set.ncard_pos (Set.toFinite _)).mp (by omega)
               obtain ⟨_, L₂, hL₂⟩ :=
                 baer_subline_of_bad_K8 hq64 K₈ hc8 hcard_eq h2D M hM ha₂.1.1.1 ha₂.1.1.2 ha₂.1.2
               have hne12 : pg1Map L₁ '' pg1Subfield K₈ ≠ pg1Map L₂ '' pg1Subfield K₈ := by
@@ -1017,11 +1010,8 @@ theorem case64_semilinear {F : Type*} [Field F] [Fintype F]
                   exact hd.2 ⟨hd.1, hL₃.trans heq.symm⟩
                 have hne23 : pg1Map L₂ '' pg1Subfield K₈ ≠ pg1Map L₃ '' pg1Subfield K₈ :=
                   fun heq => hne23' (hL₃.trans heq.symm)
-                exact hno_three_sublines L₁ L₂ L₃
-                  (hL₁ ▸ hmeets_sub_E a₁ ha₁.1)
-                  (hL₂ ▸ hmeets_sub_E a₂ ha₂.1.1)
-                  (hL₃ ▸ hmeets_sub_E d hd.1.1)
-                  hne12 hne13 hne23
+                exact hno_three_sublines L₁ L₂ L₃ (hL₁ ▸ hmeets_sub_E a₁ ha₁.1)
+                  (hL₂ ▸ hmeets_sub_E a₂ ha₂.1.1) (hL₃ ▸ hmeets_sub_E d hd.1.1) hne12 hne13 hne23
               have hB₂_ge5 : 5 ≤ B₂.ncard :=
                 hRest_ge5.trans (Set.ncard_le_ncard hRest_sub_B₂ (Set.toFinite _))
               exact ⟨L₂, by dsimp only [B₂] at hB₂_ge5; omega⟩
@@ -1040,8 +1030,7 @@ theorem case64_semilinear {F : Type*} [Field F] [Fintype F]
         have h13 : d₁ ≠ d₃ := Ne.symm (Set.mem_singleton_iff.not.mp hd₃_s.2)
         have h14 : d₁ ≠ d₄ := Ne.symm (Set.mem_singleton_iff.not.mp hd₄_s.2)
         have hFlin := four_in_opposite_regulus_implies_conj_FLinear hq64 K₈ hc8 M L₀
-          h12 h13 h14 h23 h24 h34
-          (by
+          h12 h13 h14 h23 h24 h34 (by
             rintro d (rfl | rfl | rfl | rfl)
             · exact hd₁B.1.2
             · exact hd₂_s.1.1.2

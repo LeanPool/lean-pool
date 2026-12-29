@@ -30,49 +30,49 @@ section SL2Basics
 
 variable {F : Type*} [Field F]
 
-@[simp] lemma sl2_mul_val (A B : SL2 F) : (A * B).1 = A.1 * B.1 := rfl
-@[simp] lemma sl2_one_val : ((1 : SL2 F)).1 = 1 := rfl
+@[simp] lemma sl2_mul_val (A B : SL2 F) : (A * B).val = A.val * B.val := rfl
+@[simp] lemma sl2_one_val : ((1 : SL2 F)).val = 1 := rfl
 
-lemma det_sl2 (M : SL2 F) : M.1 0 0 * M.1 1 1 - M.1 0 1 * M.1 1 0 = 1 := by
+lemma det_sl2 (M : SL2 F) : M.val 0 0 * M.val 1 1 - M.val 0 1 * M.val 1 0 = 1 := by
   rw [← Matrix.det_fin_two]
-  exact M.2
+  exact M.property
 
 /-- Negate a determinant-one matrix of size two. -/
 def negSL (M : SL2 F) : SL2 F :=
-  ⟨-M.1, by simp [Matrix.det_fin_two, det_sl2 M]⟩
+  ⟨-M.val, by simp [Matrix.det_fin_two, det_sl2 M]⟩
 
-lemma negSL_val (M : SL2 F) : (negSL M).1 = -M.1 := rfl
+lemma negSL_val (M : SL2 F) : (negSL M).val = -M.val := rfl
 
 lemma negSL_negSL (M : SL2 F) : negSL (negSL M) = M := by
   ext i j; simp [negSL]
 
 lemma negSL_one_mul (M : SL2 F) : negSL (1 : SL2 F) * M = negSL M := by
   apply Subtype.ext
-  change (-1 : Matrix (Fin 2) (Fin 2) F) * M.1 = -M.1
+  change (-1 : Matrix (Fin 2) (Fin 2) F) * M.val = -M.val
   simp
 
 lemma mul_negSL_one (M : SL2 F) : M * negSL (1 : SL2 F) = negSL M := by
   apply Subtype.ext
-  change M.1 * (-1 : Matrix (Fin 2) (Fin 2) F) = -M.1
+  change M.val * (-1 : Matrix (Fin 2) (Fin 2) F) = -M.val
   simp
 
 lemma negSL_ne_self (h2 : (2 : F) ≠ 0) (M : SL2 F) : negSL M ≠ M := by
   intro h
-  have h00 : -M.1 0 0 = M.1 0 0 := congrArg (fun X : SL2 F => X.1 0 0) h
-  have h01 : -M.1 0 1 = M.1 0 1 := congrArg (fun X : SL2 F => X.1 0 1) h
-  have ha : M.1 0 0 = 0 := by
-    have : (2 : F) * M.1 0 0 = 0 := by linear_combination -h00
+  have h00 : -M.val 0 0 = M.val 0 0 := congrArg (fun X : SL2 F => X.val 0 0) h
+  have h01 : -M.val 0 1 = M.val 0 1 := congrArg (fun X : SL2 F => X.val 0 1) h
+  have ha : M.val 0 0 = 0 := by
+    have : (2 : F) * M.val 0 0 = 0 := by linear_combination -h00
     exact (mul_eq_zero.mp this).resolve_left h2
-  have hb : M.1 0 1 = 0 := by
-    have : (2 : F) * M.1 0 1 = 0 := by linear_combination -h01
+  have hb : M.val 0 1 = 0 := by
+    have : (2 : F) * M.val 0 1 = 0 := by linear_combination -h01
     exact (mul_eq_zero.mp this).resolve_left h2
   have hd := det_sl2 M
   rw [ha, hb] at hd
   simp at hd
 
 lemma sl2_inv_val (M : SL2 F) :
-    (M⁻¹).1 = !![M.1 1 1, -M.1 0 1; -M.1 1 0, M.1 0 0] := by
-  let N : SL2 F := ⟨!![M.1 1 1, -M.1 0 1; -M.1 1 0, M.1 0 0], by
+    (M⁻¹).val = !![M.val 1 1, -M.val 0 1; -M.val 1 0, M.val 0 0] := by
+  let N : SL2 F := ⟨!![M.val 1 1, -M.val 0 1; -M.val 1 0, M.val 0 0], by
     simp only [Matrix.det_fin_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_fin_one]
     have hd := det_sl2 M
@@ -80,7 +80,7 @@ lemma sl2_inv_val (M : SL2 F) :
   have hMN : M * N = 1 := by
     apply Subtype.ext
     ext i j
-    change (M.1 * N.1) i j = (1 : Matrix (Fin 2) (Fin 2) F) i j
+    change (M.val * N.val) i j = (1 : Matrix (Fin 2) (Fin 2) F) i j
     have hd := det_sl2 M
     fin_cases i <;> fin_cases j <;>
       simp [N, Matrix.mul_apply, Fin.sum_univ_two]
@@ -100,28 +100,31 @@ lemma mem_center_sl2_iff (M : SL2 F) :
     let u2 : SL2 F := ⟨!![1, 0; 1, 1], by simp [Matrix.det_fin_two]⟩
     have hc1 := hcomm u1
     have hc2 := hcomm u2
-    have e10 : (u1.1 * M.1) 1 1 = (M.1 * u1.1) 1 1 := congrArg (fun X : SL2 F => X.1 1 1) hc1
-    have e01 : (u1.1 * M.1) 0 1 = (M.1 * u1.1) 0 1 := congrArg (fun X : SL2 F => X.1 0 1) hc1
-    have e00 : (u2.1 * M.1) 0 0 = (M.1 * u2.1) 0 0 := congrArg (fun X : SL2 F => X.1 0 0) hc2
+    have e10 : (u1.val * M.val) 1 1 = (M.val * u1.val) 1 1 :=
+        congrArg (fun X : SL2 F => X.val 1 1) hc1
+    have e01 : (u1.val * M.val) 0 1 = (M.val * u1.val) 0 1 :=
+        congrArg (fun X : SL2 F => X.val 0 1) hc1
+    have e00 : (u2.val * M.val) 0 0 = (M.val * u2.val) 0 0 :=
+        congrArg (fun X : SL2 F => X.val 0 0) hc2
     simp only [Matrix.mul_apply, Fin.sum_univ_two] at e10 e01 e00
-    change 0 * M.1 0 1 + 1 * M.1 1 1 = M.1 1 0 * 1 + M.1 1 1 * 1 at e10
-    change 1 * M.1 0 1 + 1 * M.1 1 1 = M.1 0 0 * 1 + M.1 0 1 * 1 at e01
-    change 1 * M.1 0 0 + 0 * M.1 1 0 = M.1 0 0 * 1 + M.1 0 1 * 1 at e00
-    have hc : M.1 1 0 = 0 := by linear_combination -e10
-    have had : M.1 0 0 = M.1 1 1 := by linear_combination -e01
-    have hb : M.1 0 1 = 0 := by linear_combination -e00
-    have hsq : M.1 0 0 * M.1 0 0 = 1 := by
+    change 0 * M.val 0 1 + 1 * M.val 1 1 = M.val 1 0 * 1 + M.val 1 1 * 1 at e10
+    change 1 * M.val 0 1 + 1 * M.val 1 1 = M.val 0 0 * 1 + M.val 0 1 * 1 at e01
+    change 1 * M.val 0 0 + 0 * M.val 1 0 = M.val 0 0 * 1 + M.val 0 1 * 1 at e00
+    have hc : M.val 1 0 = 0 := by linear_combination -e10
+    have had : M.val 0 0 = M.val 1 1 := by linear_combination -e01
+    have hb : M.val 0 1 = 0 := by linear_combination -e00
+    have hsq : M.val 0 0 * M.val 0 0 = 1 := by
       have hd := det_sl2 M
       rw [← had, hb, hc] at hd
       simpa using hd
-    have hfac : (M.1 0 0 - 1) * (M.1 0 0 + 1) = 0 := by linear_combination hsq
+    have hfac : (M.val 0 0 - 1) * (M.val 0 0 + 1) = 0 := by linear_combination hsq
     rcases mul_eq_zero.mp hfac with h1 | hm1
     · left
-      have ha1 : M.1 0 0 = 1 := sub_eq_zero.mp h1
+      have ha1 : M.val 0 0 = 1 := sub_eq_zero.mp h1
       ext i j
       fin_cases i <;> fin_cases j <;> simp [ha1, ← had, hb, hc]
     · right
-      have ham1 : M.1 0 0 = -1 := eq_neg_of_add_eq_zero_left hm1
+      have ham1 : M.val 0 0 = -1 := eq_neg_of_add_eq_zero_left hm1
       ext i j
       fin_cases i <;> fin_cases j <;> simp [negSL, ham1, ← had, hb, hc]
   · rintro (rfl | rfl)
@@ -160,19 +163,19 @@ variable {F : Type*} [Field F] [DecidableEq F]
 
 /-- The fractional linear action of a determinant-one matrix on the projective line. -/
 def slAct (M : SL2 F) (P : PG1 F) : PG1 F :=
-  let a := M.1 0 0
-  let b := M.1 0 1
-  let c := M.1 1 0
-  let d := M.1 1 1
+  let a := M.val 0 0
+  let b := M.val 0 1
+  let c := M.val 1 0
+  let d := M.val 1 1
   match P with
   | none => if c = 0 then none else some (a / c)
   | some x => if c * x + d = 0 then none else some ((a * x + b) / (c * x + d))
 
 private lemma slAct_some_eq_some_iff (M : SL2 F) (x y : F) :
     slAct M (some x) = some y ↔
-      M.1 1 0 * x + M.1 1 1 ≠ 0 ∧
-        (M.1 0 0 * x + M.1 0 1) / (M.1 1 0 * x + M.1 1 1) = y := by
-  by_cases h : M.1 1 0 * x + M.1 1 1 = 0 <;> simp [slAct, h]
+      M.val 1 0 * x + M.val 1 1 ≠ 0 ∧
+        (M.val 0 0 * x + M.val 0 1) / (M.val 1 0 * x + M.val 1 1) = y := by
+  by_cases h : M.val 1 0 * x + M.val 1 1 = 0 <;> simp [slAct, h]
 
 lemma slAct_one (P : PG1 F) : slAct (1 : SL2 F) P = P := by
   cases P with
@@ -185,13 +188,13 @@ lemma slAct_negSL (M : SL2 F) (P : PG1 F) : slAct (negSL M) P = slAct M P := by
     simp only [slAct, negSL, Matrix.neg_apply, neg_eq_zero, neg_div_neg_eq]
   | some x =>
     simp only [slAct, negSL, Matrix.neg_apply]
-    have hd : -M.1 1 0 * x + -M.1 1 1 = -(M.1 1 0 * x + M.1 1 1) := by ring
-    have hn : -M.1 0 0 * x + -M.1 0 1 = -(M.1 0 0 * x + M.1 0 1) := by ring
+    have hd : -M.val 1 0 * x + -M.val 1 1 = -(M.val 1 0 * x + M.val 1 1) := by ring
+    have hn : -M.val 0 0 * x + -M.val 0 1 = -(M.val 0 0 * x + M.val 0 1) := by ring
     simp only [hd, hn, neg_eq_zero, neg_div_neg_eq]
 
 lemma slAct_mul (M N : SL2 F) (P : PG1 F) : slAct (M * N) P = slAct M (slAct N P) := by
-  have hN : N.1 0 0 * N.1 1 1 - N.1 0 1 * N.1 1 0 = 1 := det_sl2 N
-  have hMN00 : (M * N).1 0 0 = M.1 0 0 * N.1 0 0 + M.1 0 1 * N.1 1 0 := by
+  have hN : N.val 0 0 * N.val 1 1 - N.val 0 1 * N.val 1 0 = 1 := det_sl2 N
+  have hMN00 : (M * N).val 0 0 = M.val 0 0 * N.1 0 0 + M.1 0 1 * N.1 1 0 := by
     change (M.1 * N.1) 0 0 = _; simp [Matrix.mul_apply, Fin.sum_univ_two]
   have hMN01 : (M * N).1 0 1 = M.1 0 0 * N.1 0 1 + M.1 0 1 * N.1 1 1 := by
     change (M.1 * N.1) 0 1 = _; simp [Matrix.mul_apply, Fin.sum_univ_two]

@@ -342,8 +342,7 @@ private theorem fderiv_kills_normal_of_eqOn {F : Type*} [NormedAddCommGroup F]
 Same hypotheses as `local_convergence_at_base_point` but with a gen conclusion:
 existence of a ball where any initial state s₀ with small Lyapunov value
 produces iterates staying in Ω with geometric Lyapunov decay. -/
-private theorem localConvergenceAtBasePointGenProof
-    {d : ℕ} (hd : 0 < d)
+private theorem localConvergenceAtBasePointGenProof {d : ℕ} (hd : 0 < d)
     (L : ℝ≥0) (hL : 0 < (L : ℝ))
     (μ : ℝ) (hμ : 0 < μ) (hμ_le_L : μ ≤ ↑L)
     (μ_minus : ℝ) (hμ_minus : 0 < μ_minus) (hμ_minus_lt : μ_minus < μ)
@@ -378,22 +377,16 @@ private theorem localConvergenceAtBasePointGenProof
         ‖s.v‖ ^ 2 + μ_minus * ‖normalDispOfState π η s‖ ^ 2 ≤
           C_coer * lyapunovOfState P μ_minus π f η s) ∧
       -- Iterate behavior
-      ∀ s₀ : NesterovState d,
-        s₀.x ∈ Metric.ball mstar δ →
-        s₀.lookahead η ∈ Metric.ball mstar δ →
+      ∀ s₀ : NesterovState d, s₀.x ∈ Metric.ball mstar δ → s₀.lookahead η ∈ Metric.ball mstar δ →
         lyapunovOfState P μ_minus π f η s₀ ≤ δ ^ 2 →
-        (∀ n : ℕ,
-          (nesterovSeqGen f η ρ s₀ n).x ∈ Ω ∧
+        (∀ n : ℕ, (nesterovSeqGen f η ρ s₀ n).x ∈ Ω ∧
           (nesterovSeqGen f η ρ s₀ n).lookahead η ∈ Ω) ∧
-        (∀ n : ℕ,
-          (nesterovSeqGen f η ρ s₀ n).x ∈ Metric.ball mstar r_ball ∧
+        (∀ n : ℕ, (nesterovSeqGen f η ρ s₀ n).x ∈ Metric.ball mstar r_ball ∧
           (nesterovSeqGen f η ρ s₀ n).lookahead η ∈ Metric.ball mstar r_ball) ∧
-        (∀ n : ℕ,
-          lyapunovOfState P μ_minus π f η (nesterovSeqGen f η ρ s₀ (n + 1)) ≤
+        (∀ n : ℕ, lyapunovOfState P μ_minus π f η (nesterovSeqGen f η ρ s₀ (n + 1)) ≤
             (1 - (1 - θ) * Real.sqrt (μ_minus * η)) ^ (n + 1) *
             lyapunovOfState P μ_minus π f η s₀) ∧
-        (∀ j : ℕ, ∀ t : ℝ, 0 ≤ t → t ≤ 1 →
-          π ((nesterovSeqGen f η ρ s₀ j).lookahead η) +
+        (∀ j : ℕ, ∀ t : ℝ, 0 ≤ t → t ≤ 1 → π ((nesterovSeqGen f η ρ s₀ j).lookahead η) +
             t • ((nesterovSeqGen f η ρ s₀ j).lookahead η -
                   π ((nesterovSeqGen f η ρ s₀ j).lookahead η)) ∈ U) := by
   have : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
@@ -404,8 +397,7 @@ private theorem localConvergenceAtBasePointGenProof
   have hμ'_lt : μ_minus < μ := hμ_minus_lt
   have hη_pos : (0 : ℝ) < η := one_div_pos.mpr hL
   -- ── local_fiberwise_geometry ───────────────────────────────────
-  have hlem1 : ∃ (U_plus : Set (E d)) (ε : ℝ),
-      IsOpen U_plus ∧ mstar ∈ U_plus ∧ 0 < ε ∧
+  have hlem1 : ∃ (U_plus : Set (E d)) (ε : ℝ), IsOpen U_plus ∧ mstar ∈ U_plus ∧ 0 < ε ∧
       ε ≤ Real.sqrt (μ_minus / η) ∧
       IsCompact (closure U_plus) ∧ closure U_plus ⊆ U ∧
       Convex ℝ U_plus ∧
@@ -414,12 +406,9 @@ private theorem localConvergenceAtBasePointGenProof
       (∀ x ∈ U_plus, f x - fStar f ≥ μ_minus / 2 * (Metric.infDist x S) ^ 2) ∧
       (∀ x ∈ U_plus, @inner ℝ _ _ (gradient f x) (x - π x) ≥
         f x - fStar f + μ_minus / 2 * ‖x - π x‖ ^ 2) ∧
-      (∀ x ∈ U_plus, ∀ ξ : E d,
-        hessianQuadForm f x ξ ≥ -ε * ‖ξ‖ ^ 2) ∧
-      (∀ ξ : E d, fderiv ℝ π mstar ξ = 0 →
-        hessianQuadForm f mstar ξ ≥ μ * ‖ξ‖ ^ 2) ∧
-      (∀ x ∈ U_plus, ∀ t : ℝ, 0 ≤ t → t ≤ 1 →
-        π x + t • (x - π x) ∈ U) := by
+      (∀ x ∈ U_plus, ∀ ξ : E d, hessianQuadForm f x ξ ≥ -ε * ‖ξ‖ ^ 2) ∧
+      (∀ ξ : E d, fderiv ℝ π mstar ξ = 0 → hessianQuadForm f mstar ξ ≥ μ * ‖ξ‖ ^ 2) ∧
+      (∀ x ∈ U_plus, ∀ t : ℝ, 0 ≤ t → t ≤ 1 → π x + t • (x - π x) ∈ U) := by
     obtain ⟨U_plus, ε, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13⟩ :=
       local_fiberwise_geometry hd f L hL μ hμ μ_minus hμ_minus hμ_minus_lt η rfl
         (one_div_pos.mpr hL) S hS_argmin U hTub_sub hPL
@@ -430,8 +419,7 @@ private theorem localConvergenceAtBasePointGenProof
   -- Derive DifferentiableOn and LipschitzOnWith on U_plus from U hypotheses
   have hf_C2_on_U : ContDiffOn ℝ 2 f U := hf_C2
   have hf_diffOn_Up : DifferentiableOn ℝ f U_plus :=
-    (hf_C2.differentiableOn (by decide : (2 : WithTop ℕ∞) ≠ 0)).mono
-      (subset_closure.trans hU_sub)
+    (hf_C2.differentiableOn (by decide : (2 : WithTop ℕ∞) ≠ 0)).mono (subset_closure.trans hU_sub)
   have hf_lip_Up : LipschitzOnWith L (gradient f) U_plus :=
     hf_lip.mono (subset_closure.trans hU_sub)
   -- ── Define P = Dπ(m⋆), the tangent projector at the base point ──
@@ -448,10 +436,8 @@ private theorem localConvergenceAtBasePointGenProof
     exact (huniq (π y) ⟨h1.1, h1.2⟩).trans
       (huniq (π' y) ⟨h2.1, by rw [dist_eq_norm]; exact h2.2⟩).symm
   have h_evt_eq' : π =ᶠ[𝓝 mstar] π' :=
-    (hTub_sub.isOpen.eventually_mem (hTub_sub.subset hmstar)).mono
-      (fun y hy => hπ_eq_on_U' y hy)
-  have h_fderiv_eq' : fderiv ℝ π mstar = fderiv ℝ π' mstar :=
-    h_evt_eq'.fderiv_eq
+    (hTub_sub.isOpen.eventually_mem (hTub_sub.subset hmstar)).mono (fun y hy => hπ_eq_on_U' y hy)
+  have h_fderiv_eq' : fderiv ℝ π mstar = fderiv ℝ π' mstar := h_evt_eq'.fderiv_eq
   have hDπ_cont : ContinuousAt (fun x => fderiv ℝ π x) mstar := by
     have hCA_π' : ContinuousAt (fderiv ℝ π') mstar :=
       (hπ'_C1 mstar hmstar).continuousAt_fderiv one_ne_zero
@@ -484,8 +470,7 @@ private theorem localConvergenceAtBasePointGenProof
   have hπ_kills_normal : ∀ x ∈ U_plus, fderiv ℝ π (π x) (x - π x) = 0 := fun x hx =>
     fderiv_kills_normal_of_eqOn hTub_sub.isOpen hTub_sub.subset
       (fun y hy => (hπ_on_U y hy).1) hπ_eq_on_U' hπ'_kills (hU_sub (subset_closure hx))
-  have hπ_diff_near : ∃ δ_diff > 0,
-      ∀ z ∈ Metric.ball mstar δ_diff, DifferentiableAt ℝ π z :=
+  have hπ_diff_near : ∃ δ_diff > 0, ∀ z ∈ Metric.ball mstar δ_diff, DifferentiableAt ℝ π z :=
     exists_ball_differentiableAt_of_eqOn hTub_sub.isOpen (hTub_sub.subset hmstar)
       (hπ'_C1 mstar hmstar) hπ_eq_on_U'
   -- Apply curv_absorb_assembly_gen
@@ -501,8 +486,7 @@ private theorem localConvergenceAtBasePointGenProof
   -- ── Segment estimate (identical to LocalArgument) ──────────────
   have hSegment_hyp : ∀ x z : E d, x ∈ U_plus → z ∈ U_plus →
       (∀ t : ℝ, 0 ≤ t → t ≤ 1 → (1 - t) • z + t • x ∈ U_plus) →
-      @inner ℝ _ _ (gradient f x) (x - z) ≥
-        f x - f z - ε / 2 * ‖x - z‖ ^ 2 := fun x z _ _ hseg =>
+      @inner ℝ _ _ (gradient f x) (x - z) ≥ f x - f z - ε / 2 * ‖x - z‖ ^ 2 := fun x z _ _ hseg =>
     inner_gradient_ge_of_hessian_lower_on_segment f ε hU_open hTub_sub.isOpen hU_sub
       hf_C2_on_U hHessLow x z hseg
   -- ── lyapunov_contraction_gen ───────────────────────────────────

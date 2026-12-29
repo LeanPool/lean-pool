@@ -725,22 +725,18 @@ theorem exchangeability_chain_bound {X : Type u} [MeasurableSpace X] [Infinite X
     (C : ConceptClass X Bool) (c : Concept X Bool)
     (_hmeas_C : ∀ h ∈ C, Measurable h) (_hc_meas : Measurable c)
     (m : ℕ) (hm : 0 < m) (ε : ℝ) (hε : 0 < ε) (_hε2 : ε ≤ 2) (_hC : C.Nonempty)
-    (hE_nullmeas : MeasureTheory.NullMeasurableSet
-      {p : (Fin m → X) × (Fin m → X) | ∃ h ∈ C,
+    (hE_nullmeas : MeasureTheory.NullMeasurableSet {p : (Fin m → X) × (Fin m → X) | ∃ h ∈ C,
         EmpiricalError X Bool h (fun i => (p.2 i, c (p.2 i))) (zeroOneLoss Bool) -
         EmpiricalError X Bool h (fun i => (p.1 i, c (p.1 i))) (zeroOneLoss Bool) ≥ ε / 2}
       ((MeasureTheory.Measure.pi (fun _ : Fin m => D)).prod
        (MeasureTheory.Measure.pi (fun _ : Fin m => D)))) :
     let μ := MeasureTheory.Measure.pi (fun _ : Fin m => D)
-    (μ.prod μ)
-      {p : (Fin m → X) × (Fin m → X) | ∃ h ∈ C,
+    (μ.prod μ) {p : (Fin m → X) × (Fin m → X) | ∃ h ∈ C,
         EmpiricalError X Bool h (fun i => (p.2 i, c (p.2 i))) (zeroOneLoss Bool) -
         EmpiricalError X Bool h (fun i => (p.1 i, c (p.1 i))) (zeroOneLoss Bool) ≥ ε / 2}
-    ≤ ENNReal.ofReal (↑(GrowthFunction X C (2 * m)) *
-        Real.exp (-(↑m * ε ^ 2 / 8))) := by
+    ≤ ENNReal.ofReal (↑(GrowthFunction X C (2 * m)) * Real.exp (-(↑m * ε ^ 2 / 8))) := by
   intro μ
-  set bound := (↑(GrowthFunction X C (2 * m)) : ℝ) * Real.exp (-(↑m * ε ^ 2 / 8))
-    with hbound_def
+  set bound := (↑(GrowthFunction X C (2 * m)) : ℝ) * Real.exp (-(↑m * ε ^ 2 / 8)) with hbound_def
   have hbound_nonneg : 0 ≤ bound := mul_nonneg (Nat.cast_nonneg' _) (Real.exp_pos _).le
   set E := {p : (Fin m → X) × (Fin m → X) | ∃ h ∈ C,
     EmpiricalError X Bool h (fun i => (p.2 i, c (p.2 i))) (zeroOneLoss Bool) -
@@ -749,8 +745,7 @@ theorem exchangeability_chain_bound {X : Type u} [MeasurableSpace X] [Infinite X
   by_cases h_triv : 1 ≤ bound
   · -- Case 1: bound ≥ 1, so probability ≤ 1 ≤ bound
     have : MeasureTheory.IsProbabilityMeasure (μ.prod μ) := inferInstance
-    calc (μ.prod μ) E
-        ≤ (μ.prod μ) Set.univ := MeasureTheory.measure_mono (Set.subset_univ _)
+    calc (μ.prod μ) E ≤ (μ.prod μ) Set.univ := MeasureTheory.measure_mono (Set.subset_univ _)
       _ = 1 := MeasureTheory.measure_univ
       _ = ENNReal.ofReal 1 := ENNReal.ofReal_one.symm
       _ ≤ ENNReal.ofReal bound := ENNReal.ofReal_le_ofReal h_triv

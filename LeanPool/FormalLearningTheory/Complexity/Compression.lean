@@ -813,8 +813,7 @@ private theorem witness_mem_moranKernel {X : Type u} [DecidableEq X] {T : ℕ} (
 
     The agent must provide: `compressCore`, `blockHyp`, `rowHyp`,
     `hsmall`, `hsub`, `hagree`, `hmajor`. These are the MY wiring. -/
-private theorem moran_yehudayoff_forward_construction
-    (X : Type u) (C : ConceptClass X Bool)
+private theorem moran_yehudayoff_forward_construction (X : Type u) (C : ConceptClass X Bool)
     (_hne : C.Nonempty)
     (L : ProperFiniteSupportLearner X C)
     (hC : VCDim X C < ⊤)
@@ -849,8 +848,7 @@ private theorem moran_yehudayoff_forward_construction
       let hvc_bound := agreeTests_boolVCDim_le C c Y HY
         (fun h hh => hypothesisEnvelope_sub L c Y h hh) (le_of_eq hd.symm)
       (hVCApprox (agreeTests c Y HY) hvc_bound p).choose
-  let compressCore : {m : ℕ} → (Fin m → X × Bool) →
-      Finset (X × Bool) × IncidenceInfo Tvc Kreal :=
+  let compressCore : {m : ℕ} → (Fin m → X × Bool) → Finset (X × Bool) × IncidenceInfo Tvc Kreal :=
     fun {m} S =>
       if hreal : ∃ c ∈ C, ∀ i : Fin m, c (S i).1 = (S i).2 then
         let c := hreal.choose
@@ -877,8 +875,7 @@ private theorem moran_yehudayoff_forward_construction
   let rowHyp : {m : ℕ} → (S : Fin m → X × Bool) →
       (∃ c ∈ C, ∀ i : Fin m, c (S i).1 = (S i).2) → Fin Tvc → X → Bool :=
     fun {m} S _hreal t x => blockHyp (compressCore S).1 (compressCore S).2 t x
-  have hsmall : ∀ {m : ℕ} (S : Fin m → X × Bool),
-      (compressCore S).1.card ≤ Kreal := by
+  have hsmall : ∀ {m : ℕ} (S : Fin m → X × Bool), (compressCore S).1.card ≤ Kreal := by
     intro m S; dsimp only [compressCore]
     split
     · next hreal =>
@@ -898,8 +895,7 @@ private theorem moran_yehudayoff_forward_construction
         simp
     · next => -- ¬realizable branch
       simp
-  have hsub : ∀ {m : ℕ} (S : Fin m → X × Bool),
-      ↑(compressCore S).1 ⊆ Set.range S := by
+  have hsub : ∀ {m : ℕ} (S : Fin m → X × Bool), ↑(compressCore S).1 ⊆ Set.range S := by
     intro m S p hp; dsimp only [compressCore] at hp
     split at hp
     · next hreal =>
@@ -932,8 +928,7 @@ private theorem moran_yehudayoff_forward_construction
   have hagree : ∀ {m : ℕ} (S : Fin m → X × Bool)
       (hreal : ∃ c ∈ C, ∀ i : Fin m, c (S i).1 = (S i).2)
       (i : Fin m) (t : Fin Tvc),
-      blockHyp (compressCore S).1 (compressCore S).2 t (S i).1 =
-        rowHyp S hreal t (S i).1 := by
+      blockHyp (compressCore S).1 (compressCore S).2 t (S i).1 = rowHyp S hreal t (S i).1 := by
     intro m S hreal i t; rfl
   have hmajor : ∀ {m : ℕ} (S : Fin m → X × Bool)
       (hreal : ∃ c ∈ C, ∀ i : Fin m, c (S i).1 = (S i).2)
@@ -945,8 +940,7 @@ private theorem moran_yehudayoff_forward_construction
     have hm : 0 < m := Fin.pos i
     -- Phase 1: Roundtrip — decoded block hyp = raw representative.
     -- (`dsimp only [localLet]` works on goals, not hypotheses, so unfold in the goal first.)
-    have h_kernel_labels : ∀ pair ∈ (compressCore S).1,
-        pair.2 = hreal.choose pair.1 := by
+    have h_kernel_labels : ∀ pair ∈ (compressCore S).1, pair.2 = hreal.choose pair.1 := by
       -- Unfold compressCore in the GOAL, resolve dite branches, THEN intro
       let reps := mkReps S hreal hm
       let getWitness : Fin Tvc → Finset X :=
@@ -971,8 +965,7 @@ private theorem moran_yehudayoff_forward_construction
       have hrep : L.learn (labeledSampleOfFinset c W) = (reps t).val := hWspec.2
       have hlabels : ∀ p ∈ (compressCore S).1, p.2 = c p.1 := h_kernel_labels
       -- The roundtrip: use roundtrip_blockHyp_eq_rep
-      have hrt := roundtrip_blockHyp_eq_rep
-        (learn := fun {m} => L.learn)
+      have hrt := roundtrip_blockHyp_eq_rep (learn := fun {m} => L.learn)
         (kernel := (compressCore S).1) (c := c) (K := Kreal)
         (W := W) (h := (reps t).val)
         hKbound hWker hlabels hrep (x := (S i).1)

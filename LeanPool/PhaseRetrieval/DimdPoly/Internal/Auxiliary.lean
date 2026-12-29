@@ -563,13 +563,9 @@ private theorem explicitPhaseOptimized_bound_of_l2_closure
     (hQ_mem : MeasureTheory.MemLp Q 2 (explicitGamma d))
     (Qn : ℕ -> (Fin d -> ℂ) -> ℂ)
     (hQn_poly : ∀ n, Qn n ∈ Set.range (explicitEvalPkappa κ))
-    (hQn_lim :
-      Filter.Tendsto
-        (fun n => explicitGaussianL2DistanceSq (Qn n) Q)
+    (hQn_lim : Filter.Tendsto (fun n => explicitGaussianL2DistanceSq (Qn n) Q)
         Filter.atTop (nhds (0 : ℝ)))
-    (hfinite :
-      ∀ n, ∃ θ : ℂ, ‖θ‖ = 1 ∧
-        explicitGaussianL2DistanceSq P (fun z => θ * Qn n z) ≤
+    (hfinite : ∀ n, ∃ θ : ℂ, ‖θ‖ = 1 ∧ explicitGaussianL2DistanceSq P (fun z => θ * Qn n z) ≤
           C_P ^ 2 * explicitModulusDistanceSq P (Qn n)) :
     explicitPhaseOptimizedDistanceSq P Q ≤
       C_P ^ 2 * explicitModulusDistanceSq P Q := by
@@ -577,9 +573,7 @@ private theorem explicitPhaseOptimized_bound_of_l2_closure
   let M : ℝ := explicitModulusDistanceSq P Q
   have hM_nonneg : 0 ≤ M := explicitModulusDistanceSq_nonneg P Q
   have hδ_tendsto : Filter.Tendsto δ Filter.atTop (nhds (0 : ℝ)) := by simpa [δ] using hQn_lim.sqrt
-  have hbound_n :
-      ∀ n,
-        explicitPhaseOptimizedDistanceSq P Q ≤
+  have hbound_n : ∀ n, explicitPhaseOptimizedDistanceSq P Q ≤
           (C_P * (Real.sqrt M + δ n) + δ n) ^ 2 := by
     intro n
     rcases hfinite n with ⟨θ, hθ, hθ_bound⟩
@@ -617,16 +611,11 @@ private theorem explicitPhaseOptimized_bound_of_l2_closure
         funext z
         ring
       rw [hdecomp]
-      have htri :=
-        MeasureTheory.lpNorm_add_le
-          (p := (2 : ENNReal))
-          (μ := explicitGamma d)
+      have htri := MeasureTheory.lpNorm_add_le (p := (2 : ENNReal)) (μ := explicitGamma d)
           (f := fun z => P z - θ * Qn n z)
           (g := fun z => θ * (Qn n z - Q z))
           hPQnθ_mem (by norm_num)
-      have hscale :
-          MeasureTheory.lpNorm (fun z => θ * (Qn n z - Q z)) 2
-              (explicitGamma d) =
+      have hscale : MeasureTheory.lpNorm (fun z => θ * (Qn n z - Q z)) 2 (explicitGamma d) =
             MeasureTheory.lpNorm (fun z => Qn n z - Q z) 2
               (explicitGamma d) := by
         rw [show (fun z => θ * (Qn n z - Q z)) =
@@ -634,9 +623,7 @@ private theorem explicitPhaseOptimized_bound_of_l2_closure
         rw [MeasureTheory.lpNorm_const_smul]
         simp [hθ]
       rw [hscale] at htri
-      have hδ_eq :
-          MeasureTheory.lpNorm (fun z => Qn n z - Q z) 2 (explicitGamma d) =
-            δ n := by
+      have hδ_eq : MeasureTheory.lpNorm (fun z => Qn n z - Q z) 2 (explicitGamma d) = δ n := by
               rw [← sqrt_explicitGaussianL2DistanceSq_eq_lpNorm (Qn n) Q
                 hQnQ_mem.aestronglyMeasurable]
       rw [hδ_eq] at htri
@@ -677,10 +664,7 @@ private theorem explicitPhaseOptimized_bound_of_l2_closure
             fun z => (‖P z‖ - ‖Q z‖) + (‖Q z‖ - ‖Qn n z‖) := by
         simp_all
       rw [hdecomp]
-      have htri :=
-        MeasureTheory.lpNorm_add_le
-          (p := (2 : ENNReal))
-          (μ := explicitGamma d)
+      have htri := MeasureTheory.lpNorm_add_le (p := (2 : ENNReal)) (μ := explicitGamma d)
           (f := fun z => ‖P z‖ - ‖Q z‖)
           (g := fun z => ‖Q z‖ - ‖Qn n z‖)
           hmodQ_mem (by norm_num)

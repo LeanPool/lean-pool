@@ -440,13 +440,10 @@ theorem op6_decreaseN {g : Nat} {L b thn els : Verb} {x : Noun} {rn2 rc : Action
     (ht23 : isTerminal (Verb.node .null (Verb.leaf 2) (Verb.leaf 3)) = true)
     (hvv : evalN (g + 1) L.noun
         (Noun.cell (Noun.atom 6) (Verb.node rn2 b (Verb.node rc thn els)).noun) = some x) :
-    vcostN (g + 1 + 1)
-        (Verb.node .star L
-          (Verb.node .star (Verb.node rc thn els)
+    vcostN (g + 1 + 1) (Verb.node .star L (Verb.node .star (Verb.node rc thn els)
             (Verb.node .null (Verb.leaf 0)
               (Verb.node .star (Verb.node .null (Verb.leaf 2) (Verb.leaf 3))
-                (Verb.node .null (Verb.leaf 0)
-                  (Verb.node .star L
+                (Verb.node .null (Verb.leaf 0) (Verb.node .star L
                     (Verb.node .null (Verb.leaf 4) (Verb.node .null (Verb.leaf 4) b))))))))
       < ncost (g + 1 + 1) L.noun
           (Verb.node .null (Verb.leaf 6) (Verb.node rn2 b (Verb.node rc thn els))).noun := by
@@ -471,9 +468,7 @@ theorem op6_decreaseN {g : Nat} {L b thn els : Verb} {x : Noun} {rn2 rc : Action
     have hbound : ∀ (branchNoun : Verb),
         (sbv = Noun.atom 0 ∧ branchNoun = thn ∨ sbv = Noun.atom 1 ∧ branchNoun = els) →
         evalN g L.noun branchNoun.noun = some x →
-        vcostN (g + 1 + 1)
-          (Verb.node .star L
-            (Verb.node .star (Verb.node rc thn els)
+        vcostN (g + 1 + 1) (Verb.node .star L (Verb.node .star (Verb.node rc thn els)
               (Verb.node .null (Verb.leaf 0)
                 (Verb.node .star (Verb.node .null (Verb.leaf 2) (Verb.leaf 3))
                   (Verb.node .null (Verb.leaf 0)

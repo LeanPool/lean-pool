@@ -655,20 +655,17 @@ theorem exists_dir_exact_lineSize_and_lower_bound {e : ℕ} {f : F → F}
   omega
 
 /-- The lower-degree part of the root polynomial satisfies an equation with constant quotient. -/
-private theorem root_poly_recurrence {e : ℕ} {f : F → F}
-    (he : HasLineMultiplicityDvd (ringChar F ^ e) f) (he1 : 1 ≤ e)
-    (hs2 : 2 < ringChar F ^ e) (hlt : ringChar F ^ e < Nat.card F) {d : F}
-    (u : Polynomial F) (R : (Polynomial F)[X])
-    (hR_zero2 : ∀ i : ℕ, 2 ≤ i → (directionSet f).ncard ≤ i → R.coeff i = 0)
-    (hg_eq : u ^ (ringChar F ^ e) = Polynomial.X ^ Nat.card F - Polynomial.X +
-      Polynomial.C ((nonDirectionPoly f).eval d) * evalY d R)
-    (hu_monic : u.Monic) (hu_deg : u.natDegree = Nat.card F / ringChar F ^ e)
-    (hu_dvd_Xq : u ∣ Polynomial.X ^ Nat.card F - Polynomial.X) :
+private theorem root_poly_recurrence {e : ℕ} {f : F → F} (he : HasLineMultiplicityDvd (ringChar F
+    ^ e) f) (he1 : 1 ≤ e) (hs2 : 2 < ringChar F ^ e) (hlt : ringChar F ^ e < Nat.card F) {d : F}
+    (u : Polynomial F) (R : (Polynomial F)[X]) (hR_zero2 : ∀ i : ℕ, 2 ≤ i → (directionSet f).ncard
+    ≤ i → R.coeff i = 0) (hg_eq : u ^ (ringChar F ^ e) = Polynomial.X ^ Nat.card F - Polynomial.X
+    + Polynomial.C ((nonDirectionPoly f).eval d) * evalY d R) (hu_monic : u.Monic) (hu_deg :
+    u.natDegree = Nat.card F / ringChar F ^ e) (hu_dvd_Xq : u ∣ Polynomial.X ^ Nat.card F -
+    Polynomial.X) :
     let s := ringChar F ^ e
     let q := Nat.card F
     let w := u - Polynomial.X ^ (q / s)
-    2 ≤ q / s ∧ w.natDegree < q / s ∧
-      ∃ c₀ : F, c₀ ≠ 0 ∧
+    2 ≤ q / s ∧ w.natDegree < q / s ∧ ∃ c₀ : F, c₀ ≠ 0 ∧
         Polynomial.X + w ^ s = Polynomial.C c₀ * (Polynomial.X ^ (q / s) + w) := by
   classical
   let _ := Fintype.ofFinite F
@@ -696,8 +693,7 @@ private theorem root_poly_recurrence {e : ℕ} {f : F → F}
     rw [hqt, Nat.mul_div_cancel_left _ hs_pos]
     by_contra hlt2
     have ht1 : t ≤ 1 := by omega
-    have h1 : q ≤ s := by
-      rw [hqt]; exact (Nat.mul_le_mul_left s ht1).trans (by simp)
+    have h1 : q ≤ s := by rw [hqt]; exact (Nat.mul_le_mul_left s ht1).trans (by simp)
     omega
   have hm_lt_qs : m < q / s := by
     rcases hsdvdq with ⟨t, hqt⟩
@@ -828,13 +824,11 @@ private theorem root_poly_recurrence {e : ℕ} {f : F → F}
           omega
         have hnum : s * m + m < 2 * (q / s) := by
           have h1 : (s - 1) * s * ((s + 1) * m) ≤ (s + 1) * (q - s) := by
-            calc (s - 1) * s * ((s + 1) * m)
-                = (s + 1) * ((s - 1) * (s * m)) := by ring
+            calc (s - 1) * s * ((s + 1) * m) = (s + 1) * ((s - 1) * (s * m)) := by ring
               _ ≤ (s + 1) * (q - s) := Nat.mul_le_mul_left (s + 1) hm_bound
           have h2 : (s + 1) * (q - s) < (s + 1) * q :=
             Nat.mul_lt_mul_of_pos_left (Nat.sub_lt (by omega) hs_pos) (by omega)
-          have h3 : (s + 1) * q ≤ (2 * (s - 1)) * q :=
-            Nat.mul_le_mul_right q (by omega)
+          have h3 : (s + 1) * q ≤ (2 * (s - 1)) * q := Nat.mul_le_mul_right q (by omega)
           have h4 : (2 * (s - 1)) * q = (s - 1) * s * (2 * (q / s)) := by
             calc (2 * (s - 1)) * q
                 = (s - 1) * (2 * (s * (q / s))) := by rw [Nat.mul_div_cancel' hsdvdq]; ring
@@ -871,15 +865,12 @@ private theorem root_poly_recurrence {e : ℕ} {f : F → F}
 1. there exists a subfield `K : Subfield F` of cardinality `s`, and
 2. there exists an `F`-polynomial `u : Polynomial F` of degree `q / s` that is `K`-linear on `F`
    and vanishes at `c : F` iff `∃ x : F, f x - d * x = c`. -/
-theorem exists_linearized_image_poly {e : ℕ} {f : F → F}
-    (hmax : IsMaxDirectionPrimePow e f) (hs2 : 2 < ringChar F ^ e)
-    (hlt : ringChar F ^ e < Nat.card F) (hf0 : f 0 = 0) {d : F}
-    (hkd : lineIntersectionCount f d 0 = ringChar F ^ e) :
-    (∃ K : Subfield F, Nat.card K = ringChar F ^ e) ∧
-      ∃ u : Polynomial F, u.natDegree = Nat.card F / ringChar F ^ e ∧
-        (∀ a b : F, u.eval (a + b) = u.eval a + u.eval b) ∧
-        (∀ c : F, c ^ (ringChar F ^ e) = c → ∀ x : F, u.eval (c * x) = c * u.eval x) ∧
-        (∀ c : F, u.eval c = 0 ↔ ∃ x : F, f x - d * x = c) := by
+theorem exists_linearized_image_poly {e : ℕ} {f : F → F} (hmax : IsMaxDirectionPrimePow e f) (hs2
+    : 2 < ringChar F ^ e) (hlt : ringChar F ^ e < Nat.card F) (hf0 : f 0 = 0) {d : F} (hkd :
+    lineIntersectionCount f d 0 = ringChar F ^ e) : (∃ K : Subfield F, Nat.card K = ringChar F ^
+    e) ∧ ∃ u : Polynomial F, u.natDegree = Nat.card F / ringChar F ^ e ∧ (∀ a b : F, u.eval (a +
+    b) = u.eval a + u.eval b) ∧ (∀ c : F, c ^ (ringChar F ^ e) = c → ∀ x : F, u.eval (c * x) = c *
+    u.eval x) ∧ (∀ c : F, u.eval c = 0 ↔ ∃ x : F, f x - d * x = c) := by
   classical
   let _ := Fintype.ofFinite F
   set p := ringChar F; set s := p ^ e; set q := Nat.card F
@@ -954,10 +945,8 @@ theorem exists_linearized_image_poly {e : ℕ} {f : F → F}
   have hw0 : w.coeff 0 = 0 := by
     rw [Polynomial.coeff_sub, Polynomial.coeff_X_pow, Polynomial.coeff_zero_eq_eval_zero, hu0,
       ite_eq_right (by omega : (0 : ℕ) ≠ q / s), sub_zero]
-  have hw_coeff_eq : ∀ k : ℕ,
-      c₀ * w.coeff k = (if k = 1 then 1 else 0) +
-        (if s ∣ k then (w.coeff (k / s)) ^ s else 0) -
-        (if k = q / s then c₀ else 0) := by
+  have hw_coeff_eq : ∀ k : ℕ, c₀ * w.coeff k = (if k = 1 then 1 else 0) +
+        (if s ∣ k then (w.coeff (k / s)) ^ s else 0) - (if k = q / s then c₀ else 0) := by
     intro k
     have hc := congrArg (fun P : Polynomial F ↦ P.coeff k) hrec
     have hws_coeff : (w ^ s).coeff k = if s ∣ k then (w.coeff (k / s)) ^ s else 0 := by
@@ -1006,8 +995,7 @@ theorem exists_linearized_image_poly {e : ℕ} {f : F → F}
             exact absurd ((mul_eq_zero.mp heq).resolve_left hc₀_ne) hwk
   have hqs_pow : ∃ b : ℕ, q / s = s ^ b := by
     have heq := hw_coeff_eq (q / s)
-    have hwqs0 : w.coeff (q / s) = 0 :=
-      Polynomial.coeff_eq_zero_of_natDegree_lt hw_deg_lt
+    have hwqs0 : w.coeff (q / s) = 0 := Polynomial.coeff_eq_zero_of_natDegree_lt hw_deg_lt
     have hqs_ne1 : q / s ≠ 1 := by omega
     rw [hwqs0, mul_zero, ite_eq_right hqs_ne1, ite_eq_left rfl, zero_add] at heq
     have hdvd_qs : s ∣ q / s := by

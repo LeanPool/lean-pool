@@ -149,9 +149,7 @@ def kernelSplitting {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     ContinuousLinearEquiv.mk annYLinearEquiv annYToF.continuous lFA.continuous
   let coordF : StrongDual ℝ X →L[ℝ] Forms.continuousAnnihilator Y :=
     lFA.comp rF
-  let coordY : StrongDual ℝ X →L[ℝ]
-      Forms.continuousAnnihilator eta.radical :=
-    lYA.comp rY
+  let coordY : StrongDual ℝ X →L[ℝ] Forms.continuousAnnihilator eta.radical := lYA.comp rY
   let coordinates : StrongDual ℝ X →L[ℝ]
       (Forms.continuousAnnihilator Y ×
         Forms.continuousAnnihilator eta.radical) :=
@@ -161,9 +159,7 @@ def kernelSplitting {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
         Forms.continuousAnnihilator eta.radical) →L[ℝ] StrongDual ℝ X :=
     (Forms.continuousAnnihilator Y).subtypeL.coprod
       (Forms.continuousAnnihilator eta.radical).subtypeL
-  let dualLinearEquiv :
-      StrongDual ℝ X ≃ₗ[ℝ]
-        (Forms.continuousAnnihilator Y ×
+  let dualLinearEquiv : StrongDual ℝ X ≃ₗ[ℝ] (Forms.continuousAnnihilator Y ×
           Forms.continuousAnnihilator eta.radical) :=
     { toFun := coordinates
       invFun := sumCoordinates
@@ -202,9 +198,7 @@ def kernelSplitting {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
               congrArg (b : StrongDual ℝ X) (hProj x)
       map_add' := coordinates.map_add
       map_smul' := coordinates.map_smul }
-  let dualEquiv :
-      StrongDual ℝ X ≃L[ℝ]
-        (Forms.continuousAnnihilator Y ×
+  let dualEquiv : StrongDual ℝ X ≃L[ℝ] (Forms.continuousAnnihilator Y ×
           Forms.continuousAnnihilator eta.radical) :=
     ContinuousLinearEquiv.mk dualLinearEquiv coordinates.continuous
       sumCoordinates.continuous

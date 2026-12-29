@@ -1225,13 +1225,8 @@ private lemma existence_hBch_exp :
   linarith only [hstep1, hstep2, hstep3]
 
 open Classical in
-private lemma existence_hBcand_exp :
-    ∀ (C₁ : ℕ),
-    (3 : ℕ) ≤ C₁ →
-    ∀ (r_star : ℕ),
-    (1000 : ℕ) * C₁ < r_star →
-    (3001 : ℝ) ≤ (↑r_star : ℝ) →
-    (9 : ℝ) ≤ (↑(C₁ ^ (2 : ℕ)) : ℝ) →
+private lemma existence_hBcand_exp : ∀ (C₁ : ℕ), (3 : ℕ) ≤ C₁ → ∀ (r_star : ℕ),
+    (1000 : ℕ) * C₁ < r_star → (3001 : ℝ) ≤ (↑r_star : ℝ) → (9 : ℝ) ≤ (↑(C₁ ^ (2 : ℕ)) : ℝ) →
     (1000 : ℝ) ≤ (↑(cspLam0 C₁) : ℝ) →
     (0 : ℝ) < cspSigmaEdge C₁ r_star →
     (∀ (s : ℕ),
@@ -1255,10 +1250,7 @@ private lemma existence_hBcand_exp :
     (0 : ℝ) ≤ bernWeight (cspPIota C₁ r_star) ω) →
     (∀ i : cspIota (2 ^ cspL C₁ * r_star) (cspQ C₁),
     0 ≤ cspPIota C₁ r_star i ∧ cspPIota C₁ r_star i ≤ 1) →
-    (∀ (V_keep : Finset (Assignment C₁ r_star))
-    (Q_edges :
-    Finset
-    (Fin (2 ^ cspL C₁ * r_star) ×
+    (∀ (V_keep : Finset (Assignment C₁ r_star)) (Q_edges : Finset (Fin (2 ^ cspL C₁ * r_star) ×
     Fin (2 ^ cspL C₁ * r_star) × Fin (cspQ C₁) × Fin (cspQ C₁))),
     ∏ i ∈ Finset.image Sum.inr V_keep ∪ Finset.image Sum.inl Q_edges,
     cspPIota C₁ r_star i =
@@ -1271,8 +1263,7 @@ private lemma existence_hBcand_exp :
       hp_keep_pos hp_keep_up h_ball_sum hσ_up hn0_pos hW_nn hp_iota h_prod_iota
   have h_seq :=
     (finite_bernoulli_cylinder_and_sequential_moment (cspPIota C₁ r_star) hp_iota).2.2.2
-  let BallPairs := Finset.univ.filter
-    (fun ab : (Fin (2 ^ cspL C₁ * r_star) → Fin (cspQ C₁)) ×
+  let BallPairs := Finset.univ.filter (fun ab : (Fin (2 ^ cspL C₁ * r_star) → Fin (cspQ C₁)) ×
               (Fin (2 ^ cspL C₁ * r_star) → Fin (cspQ C₁)) =>
       ab.1 ≠ ab.2 ∧ dHam ab.1 ab.2 ≤ C₁ * r_star)
   have hpt : ∀ ω : cspIota (2 ^ cspL C₁ * r_star) (cspQ C₁) → Bool,
@@ -1305,8 +1296,7 @@ private lemma existence_hBcand_exp :
     exact_mod_cast (hpt ω)
   rw [weightedFilteredCardinality_sum] at hstep1
   let α_cand : ℝ := (2 : ℝ) ^ (- (72 / 100 : ℝ) * (cspLam0 C₁ : ℝ) * (r_star : ℝ))
-  have h_pair_cand : ∀ ab ∈ BallPairs,
-      ∑ ω : cspIota (2 ^ cspL C₁ * r_star) (cspQ C₁) → Bool,
+  have h_pair_cand : ∀ ab ∈ BallPairs, ∑ ω : cspIota (2 ^ cspL C₁ * r_star) (cspQ C₁) → Bool,
         (if (ab.1 ∈ cspPRaw ω ∧ ab.2 ∈ cspPRaw ω) ∧
             cspKMom C₁ ≤ ((cspPRaw ω).filter (fun x => x ∈ bicliqueWitnessList (symROf ω) C₁
               r_star ab.1 ab.2)).card
@@ -1411,16 +1401,13 @@ private lemma existence_hBcand_exp :
     cspN0 C₁ r_star * (2 : ℝ) ^ ((7 * (C₁ ^ 2 : ℕ) : ℝ) * (cspLam0 C₁ : ℝ) * (r_star : ℝ)) *
       α_cand ^ cspKMom C₁ := by
     calc
-      ∑ ab ∈ BallPairs, _
-        ≤ ∑ ab ∈ BallPairs,
-            ((cspPKeep C₁ r_star) ^ 2 *
+      ∑ ab ∈ BallPairs, _ ≤ ∑ ab ∈ BallPairs, ((cspPKeep C₁ r_star) ^ 2 *
               (cspPEdge C₁ r_star) ^ (homQueries ab.1 ∪ homQueries ab.2).card) *
               α_cand ^ cspKMom C₁ := Finset.sum_le_sum h_pair_cand
       _ = (∑ ab ∈ BallPairs, (cspPKeep C₁ r_star) ^ 2 *
             (cspPEdge C₁ r_star) ^ (homQueries ab.1 ∪ homQueries ab.2).card) *
             α_cand ^ cspKMom C₁ := (Finset.sum_mul _ _ _).symm
-      _ ≤ cspN0 C₁ r_star *
-            (2 : ℝ) ^ ((7 * (C₁ ^ 2 : ℕ) : ℝ) * (cspLam0 C₁ : ℝ) * (r_star : ℝ)) *
+      _ ≤ cspN0 C₁ r_star * (2 : ℝ) ^ ((7 * (C₁ ^ 2 : ℕ) : ℝ) * (cspLam0 C₁ : ℝ) * (r_star : ℝ)) *
             α_cand ^ cspKMom C₁ :=
             mul_le_mul_of_nonneg_right h_ball_sum (by positivity)
   have hstep3 : cspN0 C₁ r_star *
@@ -1614,13 +1601,8 @@ private lemma existence_h_margin :
   exact le_trans h1 h2
 
 open Classical in
-private lemma existence_h_final :
-    ∀ (C₁ : ℕ),
-    (3 : ℕ) ≤ C₁ →
-    ∀ (r_star : ℕ),
-    (0 : ℝ) < (↑r_star : ℝ) →
-    (3001 : ℝ) ≤ (↑r_star : ℝ) →
-    (1000 : ℝ) ≤ (↑(cspLam0 C₁) : ℝ) →
+private lemma existence_h_final : ∀ (C₁ : ℕ), (3 : ℕ) ≤ C₁ → ∀ (r_star : ℕ),
+    (0 : ℝ) < (↑r_star : ℝ) → (3001 : ℝ) ≤ (↑r_star : ℝ) → (1000 : ℝ) ≤ (↑(cspLam0 C₁) : ℝ) →
     (6000 : ℝ) ≤ (↑(cspBeta0 C₁) : ℝ) →
     (1 : ℝ) ≤ (2 : ℝ) ^ ((2 : ℕ) * cspL C₁) →
     (∀ c ≤ (4 : ℝ), c * (↑r_star : ℝ) / (2 : ℝ) ^ (998 : ℕ) ≤ (↑r_star : ℝ)) →
@@ -1628,10 +1610,7 @@ private lemma existence_h_final :
     : ℝ)) ≤
     cspN0 C₁ r_star →
     cspN0 C₁ r_star ≤ (2 : ℝ) ^ ((↑(cspBeta0 C₁) : ℝ) * (2 : ℝ) ^ ((2 : ℕ) * cspL C₁) * (↑r_star
-    : ℝ)) →
-    (0 : ℝ) < cspN0 C₁ r_star →
-    (1 : ℝ) ≤ cspGamma r_star →
-    ∀ (ω₀ : Outcome C₁ r_star),
+    : ℝ)) → (0 : ℝ) < cspN0 C₁ r_star → (1 : ℝ) ≤ cspGamma r_star → ∀ (ω₀ : Outcome C₁ r_star),
     (1 / 1024 : ℝ) * (cspGamma r_star)⁻¹ ^ (2 : ℕ) * cspN0 C₁ r_star ≤
     (↑(cspPRaw ω₀ \ cspBBad C₁ r_star ω₀).card : ℝ) →
     (↑(cspPRaw ω₀ \ cspBBad C₁ r_star ω₀).card : ℝ) ≤
@@ -1640,10 +1619,7 @@ private lemma existence_h_final :
     (192 : ℝ) *
     (↑{xy ∈
     (cspPRaw ω₀ \ cspBBad C₁ r_star ω₀) ×ˢ
-    (cspPRaw ω₀ \ cspBBad C₁ r_star ω₀) |
-    dHam xy.1 xy.2 = r_star}.card :
-    ℝ) →
-    ∃ (R :
+    (cspPRaw ω₀ \ cspBBad C₁ r_star ω₀) | dHam xy.1 xy.2 = r_star}.card : ℝ) → ∃ (R :
     Fin (2 ^ cspL C₁ * r_star) → Fin (2 ^ cspL C₁ * r_star) →
     Fin (cspQ C₁) → Fin (cspQ C₁) → Prop)
     (X_set : Finset (Assignment C₁ r_star)),
@@ -1652,35 +1628,17 @@ private lemma existence_h_final :
     ((2 : ℝ) ^
     ((98 / 100 : ℝ) * (↑(cspBeta0 C₁) : ℝ) * (2 : ℝ) ^ ((2 : ℕ) * cspL C₁) *
     (↑r_star : ℝ)) ≤
-    (↑X_set.card : ℝ) ∧
-    (↑X_set.card : ℝ) ≤
-    (2 : ℝ) ^
-    ((102 / 100 : ℝ) * (↑(cspBeta0 C₁) : ℝ) *
+    (↑X_set.card : ℝ) ∧ (↑X_set.card : ℝ) ≤ (2 : ℝ) ^ ((102 / 100 : ℝ) * (↑(cspBeta0 C₁) : ℝ) *
     (2 : ℝ) ^ ((2 : ℕ) * cspL C₁) *
     (↑r_star : ℝ))) ∧
     (2 : ℝ) ^ ((1 / 5 : ℝ) * (↑(cspLam0 C₁) : ℝ) * (↑r_star : ℝ)) *
     (↑X_set.card : ℝ) ≤
     (192 : ℝ) * (↑{xy ∈ X_set ×ˢ X_set | dHam xy.1 xy.2 = r_star}.card : ℝ) ∧
     (∀ x ∈ X_set,
-    ∀ u ∈ X_set,
-    ∀ z ∈ satisfyingSet R,
-    dHam x u ≤ C₁ * r_star →
-    dHam x z ≤ C₁ * r_star →
-    cspInvEta0 C₁ * (threeWayDisagree x u z).card ≤ r_star) ∧
-    (∀ x ∈ X_set,
-    ∀ w₀ ∈ X_set,
-    x ≠ w₀ →
-    dHam x w₀ ≤ C₁ * r_star →
-    {y ∈ X_set |
-    y ≠ x ∧
-    y ≠ w₀ ∧
-    dHam x y = r_star ∧
-    r_star <
-    (4 : ℕ) *
-    (disagreeSet x w₀ ∩ disagreeSet x y).card}.card <
-    cspKCh C₁) ∧
-    (∀ a ∈ X_set,
-    ∀ b ∈ X_set,
+    ∀ u ∈ X_set, ∀ z ∈ satisfyingSet R, dHam x u ≤ C₁ * r_star → dHam x z ≤ C₁ * r_star →
+    cspInvEta0 C₁ * (threeWayDisagree x u z).card ≤ r_star) ∧ (∀ x ∈ X_set, ∀ w₀ ∈ X_set, x ≠ w₀ →
+    dHam x w₀ ≤ C₁ * r_star → {y ∈ X_set | y ≠ x ∧ y ≠ w₀ ∧ dHam x y = r_star ∧ r_star < (4 : ℕ) *
+    (disagreeSet x w₀ ∩ disagreeSet x y).card}.card < cspKCh C₁) ∧ (∀ a ∈ X_set, ∀ b ∈ X_set,
     a ≠ b →
     dHam a b ≤ C₁ * r_star →
     {x ∈ X_set | x ∈ bicliqueWitnessList R C₁ r_star a b}.card <
@@ -1711,8 +1669,7 @@ private lemma existence_h_final :
         Real.rpow_add (by norm_num : (0 : ℝ) < 2)]
       exact mul_le_mul_of_nonneg_left hn0_low (by positivity)
     have hlow2 : (2 : ℝ) ^ ((98 / 100 : ℝ) * (cspBeta0 C₁ : ℝ) * (2 : ℝ) ^ (2 * cspL C₁) *
-      (r_star : ℝ)) ≤
-        (2 : ℝ) ^ (- (10 : ℝ) + (- (2 * (r_star : ℝ) / ((2 : ℝ) ^ (998 : ℕ)))) +
+      (r_star : ℝ)) ≤ (2 : ℝ) ^ (- (10 : ℝ) + (- (2 * (r_star : ℝ) / ((2 : ℝ) ^ (998 : ℕ)))) +
           (99 / 100 : ℝ) * (cspBeta0 C₁ : ℝ) * (2 : ℝ) ^ (2 * cspL C₁) * (r_star : ℝ)) := by
       apply Real.rpow_le_rpow_of_exponent_le (by norm_num)
       set d998 : ℝ := 2 * (r_star : ℝ) / ((2 : ℝ) ^ (998 : ℕ))
@@ -1738,8 +1695,7 @@ private lemma existence_h_final :
             (2 : ℝ) ^ ((cspBeta0 C₁ : ℝ) * (2 : ℝ) ^ (2 * cspL C₁) * (r_star : ℝ)) :=
         mul_le_mul_of_nonneg_left hn0_up (by positivity)
       calc
-        72 * cspGamma r_star * cspN0 C₁ r_star
-          ≤ (2 : ℝ) ^ (7 : ℝ) * cspGamma r_star *
+        72 * cspGamma r_star * cspN0 C₁ r_star ≤ (2 : ℝ) ^ (7 : ℝ) * cspGamma r_star *
               (2 : ℝ) ^ ((cspBeta0 C₁ : ℝ) * (2 : ℝ) ^ (2 * cspL C₁) * (r_star : ℝ)) :=
             le_trans hm1 hm2
         _ = (2 : ℝ) ^ ((7 : ℝ) + (r_star : ℝ) / ((2 : ℝ) ^ (998 : ℕ)) +
@@ -1775,8 +1731,7 @@ private lemma existence_h_final :
       have hlam_r : (r_star : ℝ) ≤ (1 / 1000 : ℝ) * (cspLam0 C₁ : ℝ) * (r_star : ℝ) := by
         nlinarith only [hlam0_real, hr_pos_real]
       linarith only [hdiv_le, hlam_r, hr_pos_real]
-    convert! le_trans (mul_le_mul_of_nonneg_right hD_div (Nat.cast_nonneg _))
-      hE_dense_raw using 1
+    convert! le_trans (mul_le_mul_of_nonneg_right hD_div (Nat.cast_nonneg _)) hE_dense_raw using 1
   · intro x hx u hu z hz hdu hdz
     by_contra hgt
     push Not at hgt

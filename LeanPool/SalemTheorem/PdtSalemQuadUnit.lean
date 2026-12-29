@@ -898,12 +898,9 @@ theorem reciprocal_quadratic_of_inv_root
   have hrefl_ne := monic_reflect_ne_zero
   have hrefl_deg : ∀ W : Polynomial ℚ, (W.reflect W.natDegree).natDegree ≤ W.natDegree :=
     fun W => Polynomial.reverse_natDegree_le W
-  have hdeq : (minpoly ℚ alpha).natDegree = (minpoly ℚ (alpha⁻¹ : ℝ)).natDegree :=
-    le_antisymm
-      (le_trans (Polynomial.natDegree_le_of_dvd hdvd_a_revb (hrefl_ne _ hmonic_b))
-        (hrefl_deg _))
-      (le_trans (Polynomial.natDegree_le_of_dvd hdvd_b_reva (hrefl_ne _ hmonic_a))
-        (hrefl_deg _))
+  have hdeq : (minpoly ℚ alpha).natDegree = (minpoly ℚ (alpha⁻¹ : ℝ)).natDegree := le_antisymm
+      (le_trans (Polynomial.natDegree_le_of_dvd hdvd_a_revb (hrefl_ne _ hmonic_b)) (hrefl_deg _))
+      (le_trans (Polynomial.natDegree_le_of_dvd hdvd_b_reva (hrefl_ne _ hmonic_a)) (hrefl_deg _))
   -- zero is a root of neither complex minimal polynomial
   have hcoeff0_ne := minpoly_map_eval_zero_ne
   -- (d) every complex root of `minpoly ℚ alpha` is `alpha` or `1/alpha`
@@ -948,8 +945,7 @@ theorem reciprocal_quadratic_of_inv_root
     Polynomial.nodup_roots hsepC
   have hmonicC : ((minpoly ℚ alpha).map (algebraMap ℚ ℂ)).Monic := hmonic_a.map _
   have hCne : (minpoly ℚ alpha).map (algebraMap ℚ ℂ) ≠ 0 := hmonicC.ne_zero
-  have hsplits : ((minpoly ℚ alpha).map (algebraMap ℚ ℂ)).Splits :=
-    IsAlgClosed.splits _
+  have hsplits : ((minpoly ℚ alpha).map (algebraMap ℚ ℂ)).Splits := IsAlgClosed.splits _
   have hdegC : ((minpoly ℚ alpha).map (algebraMap ℚ ℂ)).natDegree
       = (minpoly ℚ alpha).natDegree := hmonic_a.natDegree_map _
   have hcard : ((minpoly ℚ alpha).map (algebraMap ℚ ℂ)).roots.card
@@ -984,12 +980,10 @@ theorem reciprocal_quadratic_of_inv_root
   -- Gauss steps for both minimal polynomials
   have hmza : minpoly ℚ alpha = (minpoly ℤ alpha).map (algebraMap ℤ ℚ) :=
     minpoly.isIntegrallyClosed_eq_field_fractions' ℚ hint_a
-  have hcoeffa : ∀ i : ℕ,
-      (minpoly ℚ alpha).coeff i = (((minpoly ℤ alpha).coeff i : ℤ) : ℚ) := by
+  have hcoeffa : ∀ i : ℕ, (minpoly ℚ alpha).coeff i = (((minpoly ℤ alpha).coeff i : ℤ) : ℚ) := by
     intro i
     rw [hmza, Polynomial.coeff_map, eq_intCast]
-  have hmzb : minpoly ℚ (alpha⁻¹ : ℝ)
-      = (minpoly ℤ (alpha⁻¹ : ℝ)).map (algebraMap ℤ ℚ) :=
+  have hmzb : minpoly ℚ (alpha⁻¹ : ℝ) = (minpoly ℤ (alpha⁻¹ : ℝ)).map (algebraMap ℤ ℚ) :=
     minpoly.isIntegrallyClosed_eq_field_fractions' ℚ hint_b
   have hcoeffb : ∀ i : ℕ, (minpoly ℚ (alpha⁻¹ : ℝ)).coeff i
       = (((minpoly ℤ (alpha⁻¹ : ℝ)).coeff i : ℤ) : ℚ) := by
@@ -1000,12 +994,10 @@ theorem reciprocal_quadratic_of_inv_root
   · -- (f) degree 1 is impossible: `1/alpha` would be an integer in `(0, 1)`
     exfalso
     have h1b : (minpoly ℚ (alpha⁻¹ : ℝ)).natDegree = 1 := by omega
-    have heqb : minpoly ℚ (alpha⁻¹ : ℝ)
-        = X + Polynomial.C ((minpoly ℚ (alpha⁻¹ : ℝ)).coeff 0) :=
+    have heqb : minpoly ℚ (alpha⁻¹ : ℝ) = X + Polynomial.C ((minpoly ℚ (alpha⁻¹ : ℝ)).coeff 0) :=
       hmonic_b.eq_X_add_C h1b
     have haev := minpoly.aeval ℚ (alpha⁻¹ : ℝ)
-    rw [heqb, map_add, Polynomial.aeval_X, Polynomial.aeval_C, hcoeffb 0,
-      map_intCast] at haev
+    rw [heqb, map_add, Polynomial.aeval_X, Polynomial.aeval_C, hcoeffb 0, map_intCast] at haev
     have h3 : (-1 : ℝ) < (((minpoly ℤ (alpha⁻¹ : ℝ)).coeff 0 : ℤ) : ℝ) := by linarith
     have h4 : (((minpoly ℤ (alpha⁻¹ : ℝ)).coeff 0 : ℤ) : ℝ) < 0 := by linarith
     have h5 : (-1 : ℤ) < (minpoly ℤ (alpha⁻¹ : ℝ)).coeff 0 := by exact_mod_cast h3

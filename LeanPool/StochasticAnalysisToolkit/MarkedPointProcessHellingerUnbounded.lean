@@ -2256,28 +2256,25 @@ With `Pʸ = L_∞ · P` on `𝓕_∞`, it suffices that `L_∞ > 0` `P`-almost s
 most `4 E_P ∫ 1{φ < c⁻¹, H ≤ K} (√φ - 1)²` (small for large `c` since `φ > 0`), the density
 satisfies `L^{y'}_n ≤ e^{4K} L_n` for the stopped and clamped factor `y'`, whose limit is
 positive. -/
-theorem IsMPPLocallyFinite.trim_iSup_poissonMPPKernel_absolutelyContinuous
-    [StandardBorelSpace E] [Nonempty E] (hloc : IsMPPLocallyFinite ν y) (z₀ : E)
-    (hy : ∀ n, Measurable (y n))
-    [∀ n, IsMarkovKernel (girsanovKernel (poissonMPPKernel ν z₀ n) (y n))]
-    (hexpl : ∀ t : ℝ≥0, ∀ᵐ ω ∂(mppLaw (fun n => girsanovKernel (poissonMPPKernel ν z₀ n) (y n))
-      μ₀), ∃ n, (t : ℝ≥0∞) < seqTime n ω)
-    (hpos : ∀ n p, y n p ≠ 0) (hP : IsMPPHellingerFinite ν y (mppLaw (poissonMPPKernel ν z₀) μ₀))
-    (hQP : (mppLaw (fun n => girsanovKernel (poissonMPPKernel ν z₀ n) (y n)) μ₀).trim
-        (iSup_le (mppFiltrationNNReal (measurable_seqTime (E := E)) measurable_seqMark).le) ≪
-      (mppLaw (poissonMPPKernel ν z₀) μ₀).trim
-        (iSup_le (mppFiltrationNNReal (measurable_seqTime (E := E)) measurable_seqMark).le)) :
-    (mppLaw (poissonMPPKernel ν z₀) μ₀).trim
-        (iSup_le (mppFiltrationNNReal (measurable_seqTime (E := E)) measurable_seqMark).le) ≪
-      (mppLaw (fun n => girsanovKernel (poissonMPPKernel ν z₀ n) (y n)) μ₀).trim
-        (iSup_le (mppFiltrationNNReal (measurable_seqTime (E := E)) measurable_seqMark).le) := by
+theorem IsMPPLocallyFinite.trim_iSup_poissonMPPKernel_absolutelyContinuous [StandardBorelSpace E]
+    [Nonempty E] (hloc : IsMPPLocallyFinite ν y) (z₀ : E) (hy : ∀ n, Measurable (y n)) [∀ n,
+    IsMarkovKernel (girsanovKernel (poissonMPPKernel ν z₀ n) (y n))] (hexpl : ∀ t : ℝ≥0, ∀ᵐ ω
+    ∂(mppLaw (fun n => girsanovKernel (poissonMPPKernel ν z₀ n) (y n)) μ₀), ∃ n, (t : ℝ≥0∞) <
+    seqTime n ω) (hpos : ∀ n p, y n p ≠ 0) (hP : IsMPPHellingerFinite ν y (mppLaw
+    (poissonMPPKernel ν z₀) μ₀)) (hQP : (mppLaw (fun n => girsanovKernel (poissonMPPKernel ν z₀ n)
+    (y n)) μ₀).trim (iSup_le (mppFiltrationNNReal (measurable_seqTime (E := E))
+    measurable_seqMark).le) ≪ (mppLaw (poissonMPPKernel ν z₀) μ₀).trim (iSup_le
+    (mppFiltrationNNReal (measurable_seqTime (E := E)) measurable_seqMark).le)) : (mppLaw
+    (poissonMPPKernel ν z₀) μ₀).trim (iSup_le (mppFiltrationNNReal (measurable_seqTime (E := E))
+    measurable_seqMark).le) ≪ (mppLaw (fun n => girsanovKernel (poissonMPPKernel ν z₀ n) (y n))
+    μ₀).trim (iSup_le (mppFiltrationNNReal (measurable_seqTime (E := E)) measurable_seqMark).le)
+    := by
   set P := mppLaw (poissonMPPKernel ν z₀) μ₀ with hPdef
   set Q := mppLaw (fun n => girsanovKernel (poissonMPPKernel ν z₀ n) (y n)) μ₀ with hQdef
   set 𝒢 := mppFiltrationNNReal (measurable_seqTime (E := E)) measurable_seqMark with h𝒢
   have hle := iSup_le 𝒢.le
-  obtain ⟨L, hL, hmart, hiff⟩ := exists_martingale_mppGirsanovDensityAt_uniformIntegrable_iff
-    (G := poissonMPPKernel ν z₀) (y := y) (μ₀ := μ₀) hy (ae_poissonMPPKernel_lt_or_eq_top z₀)
-    hexpl
+  obtain ⟨L, hL, hmart, hiff⟩ := exists_martingale_mppGirsanovDensityAt_uniformIntegrable_iff (G
+    := poissonMPPKernel ν z₀) (y := y) (μ₀ := μ₀) hy (ae_poissonMPPKernel_lt_or_eq_top z₀) hexpl
   have hUI := hiff.2 hQP
   have heq := trim_mppLaw_girsanovKernel_iSup_eq_withDensity_limitProcess hy
     (ae_poissonMPPKernel_lt_or_eq_top z₀) hexpl (fun t => hmart.1 t) hL hUI
@@ -2285,9 +2282,8 @@ theorem IsMPPLocallyFinite.trim_iSup_poissonMPPKernel_absolutelyContinuous
   have hmartN : Martingale (fun (n : ℕ) ω => (L n ω).toReal) (natFiltration 𝒢) P :=
     ⟨fun n => hmart.1 n, fun i j hij => hmart.2 i j (Nat.cast_le.2 hij)⟩
   have hconv : ∀ᵐ ω ∂P, Tendsto (fun n : ℕ => (L n ω).toReal) atTop (𝓝 (Lim ω)) :=
-    hmartN.submartingale.ae_tendsto_limitProcess
-      ((iSup_comp_le (fun t => eLpNorm (fun ω => (L t ω).toReal) 1 P) _).trans_lt
-        hUI.iSup_eLpNorm_lt)
+    hmartN.submartingale.ae_tendsto_limitProcess ((iSup_comp_le (fun t => eLpNorm (fun ω => (L t
+    ω).toReal) 1 P) _).trans_lt hUI.iSup_eLpNorm_lt)
   have hLimm : Measurable Lim := Filtration.stronglyMeasurable_limit_process'.measurable
   suffices hpos' : ∀ᵐ ω ∂P, 0 < Lim ω by
     rw [heq]
@@ -2296,11 +2292,10 @@ theorem IsMPPLocallyFinite.trim_iSup_poissonMPPKernel_absolutelyContinuous
   have hLp : ∀ n : ℕ, L n =ᵐ[P] poissonPredGirsanovDensityAt ν y ((n : ℝ≥0) : ℝ≥0∞) := fun n => by
     rw [← hloc.mppGirsanovDensityAt_poissonMPPKernel z₀ hy (ENNReal.coe_lt_top (r := n))]
     exact hL n
-  have hLpfin : ∀ n : ℕ, ∀ᵐ ω ∂P, poissonPredGirsanovDensityAt ν y ((n : ℝ≥0) : ℝ≥0∞) ω ≠ ⊤ :=
-    fun n => (ae_lt_top (hloc.measurable_poissonPredGirsanovDensityAt z₀ hy ENNReal.coe_lt_top)
-      (ne_top_of_le_ne_top ENNReal.one_ne_top
-        (hloc.lintegral_poissonPredGirsanovDensityAt_le_one z₀ hy ENNReal.coe_lt_top))).mono
-      fun _ h => h.ne
+  have hLpfin : ∀ n : ℕ, ∀ᵐ ω ∂P, poissonPredGirsanovDensityAt ν y ((n : ℝ≥0) : ℝ≥0∞) ω ≠ ⊤ := fun
+    n => (ae_lt_top (hloc.measurable_poissonPredGirsanovDensityAt z₀ hy ENNReal.coe_lt_top)
+    (ne_top_of_le_ne_top ENNReal.one_ne_top (hloc.lintegral_poissonPredGirsanovDensityAt_le_one z₀
+    hy ENNReal.coe_lt_top))).mono fun _ h => h.ne
   have hincP : ∀ᵐ ω ∂P, ω ∈ mppIncreasing seqTime :=
     ae_mppLaw_lt_or_eq_top (ae_poissonMPPKernel_lt_or_eq_top z₀)
   have hexplP : ∀ᵐ ω ∂P, ∀ k : ℕ, ∃ n, (k : ℝ≥0∞) < seqTime n ω := ae_all_iff.2 fun k =>
@@ -2318,9 +2313,8 @@ theorem IsMPPLocallyFinite.trim_iSup_poissonMPPKernel_absolutelyContinuous
   set Kₑ : ℝ≥0∞ := (K : ℝ≥0∞) with hKₑ
   have hKne : Kₑ ≠ ⊤ := ENNReal.natCast_ne_top K
   set A : ℕ → Set ℝ≥0∞ := fun j => Iio (ENNReal.ofReal ((j : ℝ) + 4)⁻¹) with hA
-  have hlimA : ∀ᵐ ω ∂P, ∀ n, ∀ᵐ q ∂((ennvolume.prod ν).restrict
-      (Ioc (seqTime n ω) (seqTime (n + 1) ω) ×ˢ univ)),
-        ∀ᶠ j in atTop, y n (mppHist seqTime seqMark n ω, q) ∉ A j := by
+  have hlimA : ∀ᵐ ω ∂P, ∀ n, ∀ᵐ q ∂((ennvolume.prod ν).restrict (Ioc (seqTime n ω) (seqTime (n +
+      1) ω) ×ˢ univ)), ∀ᶠ j in atTop, y n (mppHist seqTime seqMark n ω, q) ∉ A j := by
     refine ae_of_all _ fun ω n => ae_of_all _ fun q => ?_
     set a := y n (mppHist seqTime seqMark n ω, q)
     rcases eq_or_ne a ⊤ with ha | ha
@@ -2374,15 +2368,13 @@ theorem IsMPPLocallyFinite.trim_iSup_poissonMPPKernel_absolutelyContinuous
   have hmartN' : Martingale (fun (n : ℕ) ω => (L' n ω).toReal) (natFiltration 𝒢) P :=
     ⟨fun n => hmart'.1 n, fun i j hij => hmart'.2 i j (Nat.cast_le.2 hij)⟩
   have hconv' : ∀ᵐ ω ∂P, Tendsto (fun n : ℕ => (L' n ω).toReal) atTop (𝓝 (Lim' ω)) :=
-    hmartN'.submartingale.ae_tendsto_limitProcess
-      ((iSup_comp_le (fun t => eLpNorm (fun ω => (L' t ω).toReal) 1 P) _).trans_lt
-        hUI'.iSup_eLpNorm_lt)
+    hmartN'.submartingale.ae_tendsto_limitProcess ((iSup_comp_le (fun t => eLpNorm (fun ω => (L' t
+    ω).toReal) 1 P) _).trans_lt hUI'.iSup_eLpNorm_lt)
   have hLim'm : Measurable[⨆ t, 𝒢 t] Lim' := by
     have h := (Filtration.stronglyMeasurable_limitProcess (𝓕 := natFiltration 𝒢)
       (X := fun (n : ℕ) ω => (L' n ω).toReal) (P := P)).measurable
     rwa [iSup_natFiltration_eq 𝒢] at h
-  have hpos'' : ∀ᵐ ω ∂P, 0 < Lim' ω :=
-    ae_pos_of_trim_eq_withDensity hle hLim'm heq' hequiv.2
+  have hpos'' : ∀ᵐ ω ∂P, 0 < Lim' ω := ae_pos_of_trim_eq_withDensity hle hLim'm heq' hequiv.2
   have hLp' : ∀ n : ℕ, L' n =ᵐ[P] poissonPredGirsanovDensityAt ν y' ((n : ℝ≥0) : ℝ≥0∞) :=
     fun n => by
       rw [← _root_.ProbabilityTheory.MarkedPointProcess.mppGirsanovDensityAt_poissonMPPKernel z₀
@@ -2407,8 +2399,7 @@ theorem IsMPPLocallyFinite.trim_iSup_poissonMPPKernel_absolutelyContinuous
             ∂(mppCounting seqTime seqMark ω) ∂P := by
           refine lintegral_mono_ae ?_
           filter_upwards [hincP] with ω hω
-          refine le_trans (tsum_le_tsum fun k => ?_)
-            (tsum_indicator_le_lintegral_mppCounting hω
+          refine le_trans (tsum_le_tsum fun k => ?_) (tsum_indicator_le_lintegral_mppCounting hω
               (fun n => measurable_hellingerCount hy Kₑ measurableSet_Iio n))
           by_cases hk : ω ∈ S k
           · rw [indicator_of_mem hk, indicator_of_mem (show ω (k + 1) ∈ Iio (⊤ : ℝ≥0∞) ×ˢ
@@ -2416,8 +2407,7 @@ theorem IsMPPLocallyFinite.trim_iSup_poissonMPPKernel_absolutelyContinuous
           · rw [indicator_of_notMem hk]
             exact zero_le
       _ = ∫⁻ ω, ∑' n, ∫⁻ q in Ioc (seqTime n ω) (seqTime (n + 1) ω) ×ˢ univ,
-          hellingerCount ν y Kₑ (A j) n (mppHist seqTime seqMark n ω, q) ∂(ennvolume.prod ν)
-            ∂P :=
+          hellingerCount ν y Kₑ (A j) n (mppHist seqTime seqMark n ω, q) ∂(ennvolume.prod ν) ∂P :=
           lintegral_mppCounting_poissonMPPKernel z₀
             (fun n => measurable_hellingerCount hy Kₑ measurableSet_Iio n)
       _ ≤ ∫⁻ ω, 4 * hellingerTail ν y Kₑ (A j) ω ∂P :=
@@ -2450,17 +2440,15 @@ theorem IsMPPLocallyFinite.trim_iSup_poissonMPPKernel_absolutelyContinuous
         by_contra hlt
         rw [not_le] at hlt
         refine hnS k ⟨hT.trans_lt ENNReal.coe_lt_top, ?_⟩
-        have hmem : (mppHist seqTime seqMark k ω, ω (k + 1)) ∈
-            {p | y k p ∈ A j ∧ hellingerHist ν y k p.1 p.2.1 ≤ Kₑ} :=
-          ⟨hlt, (hH'.trans_le (mppHellingerAt_mono ω hT)).trans hHn⟩
+        have hmem : (mppHist seqTime seqMark k ω, ω (k + 1)) ∈ {p | y k p ∈ A j ∧ hellingerHist ν
+          y k p.1 p.2.1 ≤ Kₑ} := ⟨hlt, (hH'.trans_le (mppHellingerAt_mono ω hT)).trans hHn⟩
         rw [hellingerCount, indicator_of_mem hmem, Pi.one_apply]
       have hcomp := hellingerClamp_le_poissonPredGirsanovDensityAt hloc hy hKne hc
         ENNReal.coe_lt_top hm hHn hsmall
       rw [h6 n, h7 n]
-      calc (poissonPredGirsanovDensityAt ν y' ((n : ℝ≥0) : ℝ≥0∞) ω).toReal
-          ≤ (ENNReal.ofReal (Real.exp (4 * Kₑ.toReal)) *
-              poissonPredGirsanovDensityAt ν y ((n : ℝ≥0) : ℝ≥0∞) ω).toReal :=
-            ENNReal.toReal_mono (ENNReal.mul_ne_top ENNReal.ofReal_ne_top (h8 n)) hcomp
+      calc (poissonPredGirsanovDensityAt ν y' ((n : ℝ≥0) : ℝ≥0∞) ω).toReal ≤ (ENNReal.ofReal
+          (Real.exp (4 * Kₑ.toReal)) * poissonPredGirsanovDensityAt ν y ((n : ℝ≥0) : ℝ≥0∞)
+          ω).toReal := ENNReal.toReal_mono (ENNReal.mul_ne_top ENNReal.ofReal_ne_top (h8 n)) hcomp
         _ = _ := by rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (Real.exp_pos _).le]
     have hlim := le_of_tendsto_of_tendsto' h4 (h3.const_mul (Real.exp (4 * Kₑ.toReal))) hineq
     exact hω (pos_of_mul_pos_right (h5.trans_le hlim) (Real.exp_pos _).le)

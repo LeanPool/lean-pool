@@ -421,12 +421,8 @@ theorem unconditionalWeightedClippedMatchedVerifierAndMassLoss
     (effect : (p : I × K) → (H p →L[ℂ] H p))
     (contraction : ∀ p, ‖effect p‖ ≤ 1)
     (actual canonical source : (p : I × K) → H p)
-    (actual_mass :
-      (∑ i : I, weight i *
-        ∑ k : K, ‖actual (i, k)‖ ^ 2) ≤ 1)
-    (canonical_mass :
-      (∑ i : I, weight i *
-        ∑ k : K, ‖canonical (i, k)‖ ^ 2) ≤ 1)
+    (actual_mass : (∑ i : I, weight i * ∑ k : K, ‖actual (i, k)‖ ^ 2) ≤ 1)
+    (canonical_mass : (∑ i : I, weight i * ∑ k : K, ‖canonical (i, k)‖ ^ 2) ≤ 1)
     (canonical_row_mass : ∀ i : I,
       (∑ k : K, ‖canonical (i, k)‖ ^ 2) ≤ 1)
     (same_work_mass : ∀ (i : I) (k : K),
@@ -436,17 +432,11 @@ theorem unconditionalWeightedClippedMatchedVerifierAndMassLoss
         quadraticExpectation (effect (i, k)) (source (i, k)) =
           ‖source (i, k)‖ ^ 2 * win i)
     (Δclean Δclip bad : ℝ)
-    (clean_deviation :
-      (∑ i : I, weight i *
-        ∑ k : K,
+    (clean_deviation : (∑ i : I, weight i * ∑ k : K,
           ‖actual (i, k) - canonical (i, k)‖ ^ 2) ≤ Δclean)
-    (clip_deviation :
-      (∑ i : I, weight i *
-        ∑ k : K,
+    (clip_deviation : (∑ i : I, weight i * ∑ k : K,
           ‖canonical (i, k) - source (i, k)‖ ^ 2) ≤ Δclip)
-    (actual_success :
-      1 - bad ≤ ∑ i : I, weight i *
-        ∑ k : K, ‖actual (i, k)‖ ^ 2) :
+    (actual_success : 1 - bad ≤ ∑ i : I, weight i * ∑ k : K, ‖actual (i, k)‖ ^ 2) :
     (∑ i : I, weight i * win i) - bad -
         4 * Real.sqrt Δclean - 2 * Real.sqrt Δclip ≤
       ∑ i : I, weight i *
@@ -627,144 +617,84 @@ open QuantumParallelRepetition.ClassicalSampling
 
 attribute [local instance] Classical.propDecidable
 
-theorem unconditionalFairPhysicalFlaggedStoppingTransfer
-    {X Y A B : Type}
+theorem unconditionalFairPhysicalFlaggedStoppingTransfer {X Y A B : Type}
     [Fintype X] [Fintype Y] [Fintype A] [Fintype B]
-    (G : Game X Y A B) (n : ℕ) (S : Strategy (G.repeat n))
-    (D : Finset (Fin n))
-    (remaining : 0 < (Finset.univ \ D).card)
-    (positive : 0 < repeatedPostselectionMass G n S D)
-    (base : ExactHistoryFlag X Y A B D)
-    (denominator : ℕ) (denominator_positive : 0 < denominator)
-    (numerator : ExactLocalSamplerIndex X Y D →
-      ExactHistoryFlag X Y A B D → ℕ)
-    (rational_normalized : ∀ index,
-      (∑ history, numerator index history) = denominator)
-    (support_preserving : ∀ index history,
-      0 < exactLocalConditionalFamily D base
+    (G : Game X Y A B) (n : ℕ) (S : Strategy (G.repeat n)) (D : Finset (Fin n))
+    (remaining : 0 < (Finset.univ \ D).card) (positive : 0 < repeatedPostselectionMass G n S D)
+    (base : ExactHistoryFlag X Y A B D) (denominator : ℕ) (denominator_positive : 0 < denominator)
+    (numerator : ExactLocalSamplerIndex X Y D → ExactHistoryFlag X Y A B D → ℕ)
+    (rational_normalized : ∀ index, (∑ history, numerator index history) = denominator)
+    (support_preserving : ∀ index history, 0 < exactLocalConditionalFamily D base
           (exactLocallySampleableLaw G n S D) index history →
         0 < numerator index history)
-    (nonempty : ∀ index,
-      (rationalMarked denominator (numerator index)).Nonempty)
-    {L : ℕ} {ι : Fin (L + 1) → Type}
-    [∀ r, Fintype (ι r)] [∀ r, DecidableEq (ι r)]
-    (PA : ExactSourceSharedFlag X Y A B D denominator →
-      (r : Fin (L + 1)) → X → POVM A (ι r))
-    (PB : ExactSourceSharedFlag X Y A B D denominator →
-      (r : Fin (L + 1)) → Y → POVM B (ι r))
+    (nonempty : ∀ index, (rationalMarked denominator (numerator index)).Nonempty)
+    {L : ℕ} {ι : Fin (L + 1) → Type} [∀ r, Fintype (ι r)] [∀ r, DecidableEq (ι r)]
+    (PA : ExactSourceSharedFlag X Y A B D denominator → (r : Fin (L + 1)) → X → POVM A (ι r))
+    (PB : ExactSourceSharedFlag X Y A B D denominator → (r : Fin (L + 1)) → Y → POVM B (ι r))
     (U : ExactSourceSharedFlag X Y A B D denominator →
       X → Matrix.unitaryGroup (Σ r : Fin (L + 1), ι r) ℂ)
     (V : ExactSourceSharedFlag X Y A B D denominator →
       Y → Matrix.unitaryGroup (Σ r : Fin (L + 1), ι r) ℂ)
-    (z : ExactSourceSharedFlag X Y A B D denominator →
-      EuclideanSpace ℂ
-        ((Σ r : Fin (L + 1), ι r) ×
-          (Σ r : Fin (L + 1), ι r)))
+    (z : ExactSourceSharedFlag X Y A B D denominator → EuclideanSpace ℂ
+        ((Σ r : Fin (L + 1), ι r) × (Σ r : Fin (L + 1), ι r)))
     (z_normalized : ∀ flag, ‖z flag‖ = 1)
-    (matched :
-      ExactSourceSharedFlag X Y A B D denominator ×
-        (X × Y) → Bool)
-    {K : Type*} [Fintype K]
-    {H : ExactLocallySampleableTuple X Y A B D × K → Type*}
-    [∀ p, NormedAddCommGroup (H p)]
-    [∀ p, InnerProductSpace ℂ (H p)]
-    (effect : (p : ExactLocallySampleableTuple X Y A B D × K) →
-      (H p →L[ℂ] H p))
+    (matched : ExactSourceSharedFlag X Y A B D denominator × (X × Y) → Bool)
+    {K : Type*} [Fintype K] {H : ExactLocallySampleableTuple X Y A B D × K → Type*}
+    [∀ p, NormedAddCommGroup (H p)] [∀ p, InnerProductSpace ℂ (H p)]
+    (effect : (p : ExactLocallySampleableTuple X Y A B D × K) → (H p →L[ℂ] H p))
     (contraction : ∀ p, ‖effect p‖ ≤ 1)
-    (actual canonical source :
-      (p : ExactLocallySampleableTuple X Y A B D × K) → H p)
-    (actual_mass :
-      (∑ h : ExactLocallySampleableTuple X Y A B D,
-        exactLocallySampleableLaw G n S D h *
-          ∑ k : K, ‖actual (h, k)‖ ^ 2) ≤ 1)
-    (canonical_mass :
-      (∑ h : ExactLocallySampleableTuple X Y A B D,
-        exactLocallySampleableLaw G n S D h *
-          ∑ k : K, ‖canonical (h, k)‖ ^ 2) ≤ 1)
+    (actual canonical source : (p : ExactLocallySampleableTuple X Y A B D × K) → H p)
+    (actual_mass : (∑ h : ExactLocallySampleableTuple X Y A B D,
+        exactLocallySampleableLaw G n S D h * ∑ k : K, ‖actual (h, k)‖ ^ 2) ≤ 1)
+    (canonical_mass : (∑ h : ExactLocallySampleableTuple X Y A B D,
+        exactLocallySampleableLaw G n S D h * ∑ k : K, ‖canonical (h, k)‖ ^ 2) ≤ 1)
     (canonical_row_mass : ∀ h : ExactLocallySampleableTuple X Y A B D,
       (∑ k : K, ‖canonical (h, k)‖ ^ 2) ≤ 1)
     (same_work_mass : ∀ (h : ExactLocallySampleableTuple X Y A B D)
       (k : K), ‖source (h, k)‖ = ‖canonical (h, k)‖)
     (supported_born : ∀ h : ExactLocallySampleableTuple X Y A B D,
-      exactLocallySampleableLaw G n S D h ≠ 0 →
-        ∀ k : K,
-          quadraticExpectation (effect (h, k)) (source (h, k)) =
-            ‖source (h, k)‖ ^ 2 *
+      exactLocallySampleableLaw G n S D h ≠ 0 → ∀ k : K,
+          quadraticExpectation (effect (h, k)) (source (h, k)) = ‖source (h, k)‖ ^ 2 *
               exactSourceConditionalWinningProbability G n S D h)
     (epsilon lam deviation clipping bad : ℝ)
-    (clean_deviation :
-      (∑ h : ExactLocallySampleableTuple X Y A B D,
+    (clean_deviation : (∑ h : ExactLocallySampleableTuple X Y A B D,
         exactLocallySampleableLaw G n S D h *
           ∑ k : K, ‖actual (h, k) - canonical (h, k)‖ ^ 2) ≤ deviation)
-    (clip_deviation :
-      (∑ h : ExactLocallySampleableTuple X Y A B D,
+    (clip_deviation : (∑ h : ExactLocallySampleableTuple X Y A B D,
         exactLocallySampleableLaw G n S D h *
           ∑ k : K, ‖canonical (h, k) - source (h, k)‖ ^ 2) ≤ clipping)
-    (actual_success :
-      1 - bad ≤
-        ∑ h : ExactLocallySampleableTuple X Y A B D,
-          exactLocallySampleableLaw G n S D h *
-            ∑ k : K, ‖actual (h, k)‖ ^ 2)
-    (history_born_nonnegative :
-      ∀ h : ExactLocallySampleableTuple X Y A B D,
-        0 ≤ ∑ k : K,
+    (actual_success : 1 - bad ≤ ∑ h : ExactLocallySampleableTuple X Y A B D,
+          exactLocallySampleableLaw G n S D h * ∑ k : K, ‖actual (h, k)‖ ^ 2)
+    (history_born_nonnegative : ∀ h : ExactLocallySampleableTuple X Y A B D, 0 ≤ ∑ k : K,
           quadraticExpectation (effect (h, k)) (actual (h, k)))
-    (history_born_bounded :
-      ∀ h : ExactLocallySampleableTuple X Y A B D,
-        (∑ k : K,
+    (history_born_bounded : ∀ h : ExactLocallySampleableTuple X Y A B D, (∑ k : K,
           quadraticExpectation (effect (h, k)) (actual (h, k))) ≤ 1)
-    (source_failure :
-      uniformRemainingFailure
-          (strategyEventLaw (G.repeat n) S)
+    (source_failure : uniformRemainingFailure (strategyEventLaw (G.repeat n) S)
           (repeatedCoordinateWin G n) D < epsilon / 2)
-    (total_variation :
-      QuantumParallelRepetition.Pinsker.finiteTotalVariation
-        (flaggedQuestionWeight G
-          (exactSourceSharedFlagWeight D denominator))
-        (exactSourceAliceFlagCoupling
-          G n S D denominator numerator nonempty) ≤ lam)
-    (mismatch :
-      (∑ outcome :
-        ExactSourceSharedFlag X Y A B D denominator × (X × Y),
-        flaggedQuestionWeight G
-          (exactSourceSharedFlagWeight D denominator) outcome *
+    (total_variation : QuantumParallelRepetition.Pinsker.finiteTotalVariation
+        (flaggedQuestionWeight G (exactSourceSharedFlagWeight D denominator))
+        (exactSourceAliceFlagCoupling G n S D denominator numerator nonempty) ≤ lam)
+    (mismatch : (∑ outcome : ExactSourceSharedFlag X Y A B D denominator × (X × Y),
+        flaggedQuestionWeight G (exactSourceSharedFlagWeight D denominator) outcome *
           if matched outcome then 0 else 1) ≤ 4 * lam)
-    (matched_physical_branch :
-      ∀ (flag : ExactSourceSharedFlag X Y A B D denominator)
-        (x : X) (y : Y),
-        matched (flag, (x, y)) = true →
-          (∑ k : K,
-            quadraticExpectation
-              (effect
-                (exactSourceAliceSampleTuple
-                  D denominator numerator nonempty (flag, (x, y)), k))
-              (actual
-                (exactSourceAliceSampleTuple
+    (matched_physical_branch : ∀ (flag : ExactSourceSharedFlag X Y A B D denominator)
+        (x : X) (y : Y), matched (flag, (x, y)) = true → (∑ k : K, quadraticExpectation (effect
+                (exactSourceAliceSampleTuple D denominator numerator nonempty (flag, (x, y)), k))
+              (actual (exactSourceAliceSampleTuple
                   D denominator numerator nonempty (flag, (x, y)), k))) ≤
-            ∑ j : Fin L,
-              quadraticExpectation
-                (Matrix.toEuclideanCLM
+            ∑ j : Fin L, quadraticExpectation (Matrix.toEuclideanCLM
                   (n := ι j.succ × ι j.succ) (𝕜 := ℂ)
-                  (actualStoppingBranchWinningEffect
-                    G (PA flag) (PB flag) j.succ j.succ x y))
-                (actualStoppingBranchVector
-                  (actualStoppingQuestionLocalAction
+                  (actualStoppingBranchWinningEffect G (PA flag) (PB flag) j.succ j.succ x y))
+                (actualStoppingBranchVector (actualStoppingQuestionLocalAction
                     (U flag x) (V flag y) (z flag))
                   j.succ j.succ)) :
-    1 - epsilon / 2 - 5 * lam -
-        (bad + 4 * Real.sqrt deviation + 2 * Real.sqrt clipping) ≤
-      (pureFlaggedStrategy G
-        (exactSourceSharedFlagWeight D denominator)
+    1 - epsilon / 2 - 5 * lam - (bad + 4 * Real.sqrt deviation + 2 * Real.sqrt clipping) ≤
+      (pureFlaggedStrategy G (exactSourceSharedFlagWeight D denominator)
         (exactSourceSharedFlagWeight_nonneg D denominator)
-        (exactSourceSharedFlagWeight_sum D remaining denominator)
-        z z_normalized
-        (fun flag x => unitaryConjugatePOVM
-          (U flag x)
-          (dependentBlockPOVM
+        (exactSourceSharedFlagWeight_sum D remaining denominator) z z_normalized
+        (fun flag x => unitaryConjugatePOVM (U flag x) (dependentBlockPOVM
             (fun r => PA flag r x)))
-        (fun flag y => unitaryConjugatePOVM
-          (V flag y)
-          (dependentBlockPOVM
+        (fun flag y => unitaryConjugatePOVM (V flag y) (dependentBlockPOVM
             (fun r => PB flag r y)))).winProbability := by
   classical
   let weight := exactSourceSharedFlagWeight (X := X) (Y := Y) (A := A) (B := B) D denominator
@@ -773,8 +703,7 @@ theorem unconditionalFairPhysicalFlaggedStoppingTransfer
   let history := exactSourceAliceSampleTuple D denominator numerator nonempty
   let physical := fun h : ExactLocallySampleableTuple X Y A B D =>
     ∑ k : K, quadraticExpectation (effect (h, k)) (actual (h, k))
-  let flagPhysical := fun outcome :
-      ExactSourceSharedFlag X Y A B D denominator × (X × Y) =>
+  let flagPhysical := fun outcome : ExactSourceSharedFlag X Y A B D denominator × (X × Y) =>
     physical (history outcome)
   have weight_nonnegative : ∀ flag, 0 ≤ weight flag :=
     exactSourceSharedFlagWeight_nonneg D denominator
@@ -782,34 +711,26 @@ theorem unconditionalFairPhysicalFlaggedStoppingTransfer
     exactSourceSharedFlagWeight_sum D remaining denominator
   have p_normalized : (∑ outcome, p outcome) = 1 :=
     flaggedQuestionWeight_sum G weight weight_normalized
-  have q_normalized : (∑ outcome, q outcome) = 1 :=
-    exactSourceAliceFlagCoupling_sum
+  have q_normalized : (∑ outcome, q outcome) = 1 := exactSourceAliceFlagCoupling_sum
       G n S D remaining positive base denominator denominator_positive
       numerator rational_normalized support_preserving nonempty
-  have fair_verifier :=
-    unconditionalWeightedClippedMatchedVerifierAndMassLoss
-      (exactLocallySampleableLaw G n S D)
-      (exactLocallySampleableLaw_nonneg G n S D positive)
+  have fair_verifier := unconditionalWeightedClippedMatchedVerifierAndMassLoss
+      (exactLocallySampleableLaw G n S D) (exactLocallySampleableLaw_nonneg G n S D positive)
       (exactLocallySampleableLaw_sum G n S D remaining positive)
       (exactSourceConditionalWinningProbability G n S D)
       (fun h =>
-        (exactSourceConditionalWinningProbability_bounds
-          G n S D positive h).2)
+        (exactSourceConditionalWinningProbability_bounds G n S D positive h).2)
       effect contraction actual canonical source
       actual_mass canonical_mass canonical_row_mass
       same_work_mass supported_born
       deviation clipping bad
       clean_deviation clip_deviation actual_success
-  have fair_win :
-      1 - epsilon / 2 ≤
-        ∑ h : ExactLocallySampleableTuple X Y A B D,
-          exactLocallySampleableLaw G n S D h *
-            exactSourceConditionalWinningProbability
+  have fair_win : 1 - epsilon / 2 ≤ ∑ h : ExactLocallySampleableTuple X Y A B D,
+          exactLocallySampleableLaw G n S D h * exactSourceConditionalWinningProbability
               G n S D h :=
     (exactSourceConditionalWinningProbability_gt_of_uniform_failure
       G n S D remaining positive source_failure).le
-  have pushforward :
-      (∑ outcome, q outcome * flagPhysical outcome) =
+  have pushforward : (∑ outcome, q outcome * flagPhysical outcome) =
         ∑ h : ExactLocallySampleableTuple X Y A B D,
           exactLocallySampleableLaw G n S D h * physical h := by
     exact (exactSourceAliceFlagCoupling_expectation
@@ -819,63 +740,44 @@ theorem unconditionalFairPhysicalFlaggedStoppingTransfer
       ExactSourceSharedFlag X Y A B D denominator × (X × Y)) :
       0 ≤ flagPhysical outcome :=
     history_born_nonnegative (history outcome)
-  have flagPhysical_bounded (outcome :
-      ExactSourceSharedFlag X Y A B D denominator × (X × Y)) :
+  have flagPhysical_bounded (outcome : ExactSourceSharedFlag X Y A B D denominator × (X × Y)) :
       flagPhysical outcome ≤ 1 :=
     history_born_bounded (history outcome)
   have transferred := winning_expectation_transfer p q flagPhysical p_normalized q_normalized
     flagPhysical_nonnegative flagPhysical_bounded
-  have p_nonnegative (outcome :
-      ExactSourceSharedFlag X Y A B D denominator × (X × Y)) :
+  have p_nonnegative (outcome : ExactSourceSharedFlag X Y A B D denominator × (X × Y)) :
       0 ≤ p outcome :=
-    flaggedQuestionWeight_nonneg
-      G weight weight_nonnegative outcome
+    flaggedQuestionWeight_nonneg G weight weight_nonnegative outcome
   have discarded := matched_payoff_discard_le
     p flagPhysical p_nonnegative flagPhysical_bounded matched
-  have mismatch' :
-      (∑ outcome, p outcome * if matched outcome then 0 else 1) ≤
-        4 * lam := by
+  have mismatch' : (∑ outcome, p outcome * if matched outcome then 0 else 1) ≤ 4 * lam := by
     exact mismatch
-  have physical_transfer :
-      1 - epsilon / 2 - 5 * lam -
+  have physical_transfer : 1 - epsilon / 2 - 5 * lam -
           (bad + 4 * Real.sqrt deviation + 2 * Real.sqrt clipping) ≤
         ∑ outcome, p outcome *
           if matched outcome then flagPhysical outcome else 0 := by
     rw [← pushforward] at fair_verifier
-    change
-      (∑ h : ExactLocallySampleableTuple X Y A B D,
-        exactLocallySampleableLaw G n S D h *
+    change (∑ h : ExactLocallySampleableTuple X Y A B D, exactLocallySampleableLaw G n S D h *
           exactSourceConditionalWinningProbability G n S D h) -
           bad - 4 * Real.sqrt deviation - 2 * Real.sqrt clipping ≤
         ∑ outcome, q outcome * flagPhysical outcome at fair_verifier
     linarith only [total_variation, mismatch, fair_win, transferred, discarded, fair_verifier]
-  let stop := fun outcome :
-      ExactSourceSharedFlag X Y A B D denominator × (X × Y) =>
-      ∑ j : Fin L,
-        quadraticExpectation
-          (Matrix.toEuclideanCLM
-            (n := ι j.succ × ι j.succ) (𝕜 := ℂ)
-            (actualStoppingBranchWinningEffect
-              G (PA outcome.1) (PB outcome.1)
+  let stop := fun outcome : ExactSourceSharedFlag X Y A B D denominator × (X × Y) =>
+      ∑ j : Fin L, quadraticExpectation (Matrix.toEuclideanCLM (n := ι j.succ × ι j.succ) (𝕜 := ℂ)
+            (actualStoppingBranchWinningEffect G (PA outcome.1) (PB outcome.1)
               j.succ j.succ outcome.2.1 outcome.2.2))
-          (actualStoppingBranchVector
-            (actualStoppingQuestionLocalAction
-              (U outcome.1 outcome.2.1)
+          (actualStoppingBranchVector (actualStoppingQuestionLocalAction (U outcome.1 outcome.2.1)
               (V outcome.1 outcome.2.2) (z outcome.1))
             j.succ j.succ)
-  have stop_nonnegative (outcome :
-      ExactSourceSharedFlag X Y A B D denominator × (X × Y)) :
+  have stop_nonnegative (outcome : ExactSourceSharedFlag X Y A B D denominator × (X × Y)) :
       0 ≤ stop outcome := by
     unfold stop
     refine Finset.sum_nonneg fun j _ => ?_
-    exact actualStoppingBranchBorn_nonneg
-      G (PA outcome.1) (PB outcome.1)
-      (actualStoppingQuestionLocalAction
-        (U outcome.1 outcome.2.1)
+    exact actualStoppingBranchBorn_nonneg G (PA outcome.1) (PB outcome.1)
+      (actualStoppingQuestionLocalAction (U outcome.1 outcome.2.1)
         (V outcome.1 outcome.2.2) (z outcome.1))
       j.succ j.succ outcome.2.1 outcome.2.2
-  have matched_stop :
-      (∑ outcome, p outcome *
+  have matched_stop : (∑ outcome, p outcome *
         if matched outcome then flagPhysical outcome else 0) ≤
       ∑ outcome, p outcome * stop outcome := by
     refine Finset.sum_le_sum fun outcome _ => ?_
@@ -884,47 +786,30 @@ theorem unconditionalFairPhysicalFlaggedStoppingTransfer
     · simp only [matching, ite_true]
       rcases outcome with ⟨flag, x, y⟩
       exact matched_physical_branch flag x y matching
-    · have false_match : matched outcome = false :=
-        Bool.eq_false_of_not_eq_true matching
+    · have false_match : matched outcome = false := Bool.eq_false_of_not_eq_true matching
       simp only [false_match, Bool.false_eq]
       exact stop_nonnegative outcome
-  have physical_stopping :=
-    actualStoppingQuestionLocalFlaggedWinningProbability_ge_matched
+  have physical_stopping := actualStoppingQuestionLocalFlaggedWinningProbability_ge_matched
       G weight weight_nonnegative weight_normalized
       PA PB U V z z_normalized
-  have reindex :
-      (∑ outcome, p outcome * stop outcome) =
-        ∑ flag, weight flag *
-          (∑ x : X, ∑ y : Y, G.questionWeight x y *
-            ∑ j : Fin L,
-              quadraticExpectation
-                (Matrix.toEuclideanCLM
-                  (n := ι j.succ × ι j.succ) (𝕜 := ℂ)
-                  (actualStoppingBranchWinningEffect
-                    G (PA flag) (PB flag) j.succ j.succ x y))
-                (actualStoppingBranchVector
-                  (actualStoppingQuestionLocalAction
+  have reindex : (∑ outcome, p outcome * stop outcome) = ∑ flag, weight flag *
+          (∑ x : X, ∑ y : Y, G.questionWeight x y * ∑ j : Fin L, quadraticExpectation
+                (Matrix.toEuclideanCLM (n := ι j.succ × ι j.succ) (𝕜 := ℂ)
+                  (actualStoppingBranchWinningEffect G (PA flag) (PB flag) j.succ j.succ x y))
+                (actualStoppingBranchVector (actualStoppingQuestionLocalAction
                     (U flag x) (V flag y) (z flag))
                   j.succ j.succ)) := by
-    simp only [p, flaggedQuestionWeight, stop,
-      Fintype.sum_prod_type]
+    simp only [p, flaggedQuestionWeight, stop, Fintype.sum_prod_type]
     simp_rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun flag _ => ?_
     refine Finset.sum_congr rfl fun x _ => ?_
     refine Finset.sum_congr rfl fun y _ => ?_
     ac_rfl
-  change
-    1 - epsilon / 2 - 5 * lam -
-        (bad + 4 * Real.sqrt deviation + 2 * Real.sqrt clipping) ≤
-      (pureFlaggedStrategy G weight weight_nonnegative weight_normalized
-        z z_normalized
-        (fun flag x => unitaryConjugatePOVM
-          (U flag x)
-          (dependentBlockPOVM
+  change 1 - epsilon / 2 - 5 * lam - (bad + 4 * Real.sqrt deviation + 2 * Real.sqrt clipping) ≤
+      (pureFlaggedStrategy G weight weight_nonnegative weight_normalized z z_normalized
+        (fun flag x => unitaryConjugatePOVM (U flag x) (dependentBlockPOVM
             (fun r => PA flag r x)))
-        (fun flag y => unitaryConjugatePOVM
-          (V flag y)
-          (dependentBlockPOVM
+        (fun flag y => unitaryConjugatePOVM (V flag y) (dependentBlockPOVM
             (fun r => PB flag r y)))).winProbability
   rw [reindex] at matched_stop
   exact physical_transfer.trans (matched_stop.trans physical_stopping)

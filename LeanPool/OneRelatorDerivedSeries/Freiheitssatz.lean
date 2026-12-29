@@ -1370,16 +1370,11 @@ lemma freiheitssatz_expSum_zero_other {n : ℕ}
     hΨ_bar_mk hΨ_eq_ρ hfA_inj
 
 /-- Subcase B: `exp_t(r) = 0`, `r` involves `t` and at least one other generator. -/
-lemma freiheitssatz_expSum_zero_self {n : ℕ}
-    (ih : ∀ m < n, FreiheitssatzAt m)
-    {S : Type} [DecidableEq S] (r : FreeGroup S) (t : S)
-    (hlen_r : r.toWord.length = n)
-    (hcr : IsCyclicallyReduced r)
-    (ht : ∃ b : Bool, (t, b) ∈ r.toWord)
-    (hother : ∃ s : S, s ≠ t ∧ ∃ b : Bool, (s, b) ∈ r.toWord)
-    (hsum : expSumInt t r = 0) :
-    Function.Injective
-      ((PresentedGroup.mk ({r} : Set (FreeGroup S))).comp
+lemma freiheitssatz_expSum_zero_self {n : ℕ} (ih : ∀ m < n, FreiheitssatzAt m)
+    {S : Type} [DecidableEq S] (r : FreeGroup S) (t : S) (hlen_r : r.toWord.length = n)
+    (hcr : IsCyclicallyReduced r) (ht : ∃ b : Bool, (t, b) ∈ r.toWord)
+    (hother : ∃ s : S, s ≠ t ∧ ∃ b : Bool, (s, b) ∈ r.toWord) (hsum : expSumInt t r = 0) :
+    Function.Injective ((PresentedGroup.mk ({r} : Set (FreeGroup S))).comp
         (FreeGroup.map (Subtype.val : {s : S // s ≠ t} → S))) := by
   let M_raw := rewriteList t 0 r.toWord
   have hredM : FreeGroup.reduce M_raw = M_raw := rewriteList_reduced (FreeGroup.reduce_toWord r)
@@ -1415,8 +1410,7 @@ lemma freiheitssatz_expSum_zero_self {n : ℕ}
     rw [FreeGroup.toWord_mk, liftListToSub_reduced hP0_all hredM]
   have hr0_len : r0.toWord.length < n := by
     rw [hr0_word, liftListToSub_length]; exact hM_len
-  have hr0_cr : IsCyclicallyReduced r0 :=
-    liftListToSub_cyclicallyReduced hP0_all hredM hcrM
+  have hr0_cr : IsCyclicallyReduced r0 := liftListToSub_cyclicallyReduced hP0_all hredM hcrM
   -- Pick sM with (sM, M) in r0 and sm with (sm, m) in r0
   obtain ⟨pM, hpM_mem, hpM_eq⟩ := List.mem_map.1 hM_mem
   obtain ⟨pm, hpm_mem, hpm_eq⟩ := List.mem_map.1 hm_mem
@@ -1459,8 +1453,7 @@ lemma freiheitssatz_expSum_zero_self {n : ℕ}
       apply FreeGroup.ext_hom; intro p; simp [fB, incB0]
     rw [hcomp]
     exact hinj_m.comp (freeGroup_map_injective hincB0_inj)
-  let shift : A0 ≃ B0 :=
-    { toFun := fun p =>
+  let shift : A0 ≃ B0 := { toFun := fun p =>
         ⟨⟨(p.val.val.1, p.val.val.2 + 1), ⟨by have := p.val.property.1; omega, by have := p.property; omega⟩⟩,
          by dsimp only; have := p.val.property.1; omega⟩
       invFun := fun q =>
@@ -1485,8 +1478,7 @@ lemma freiheitssatz_expSum_zero_self {n : ℕ}
         apply Subtype.ext
         change PresentedGroup.of p.val = fA (FreeGroup.of p)
         simp [fA, PresentedGroup.of]
-      change (MonoidHom.ofInjective hfB_inj
-        (FreeGroup.freeGroupCongr shift
+      change (MonoidHom.ofInjective hfB_inj (FreeGroup.freeGroupCongr shift
           ((MonoidHom.ofInjective hfA_inj).symm ⟨PresentedGroup.of p.val, hmemA⟩)) : H0) = _
       rw [h1]
       change fB (FreeGroup.freeGroupCongr shift (FreeGroup.of p)) = PresentedGroup.of (shift p).val
@@ -1496,12 +1488,10 @@ lemma freiheitssatz_expSum_zero_self {n : ℕ}
   -- Define Ψ : FreeGroup S →* Equiv.Perm Ω
   let toA0_m : {s : S // s ≠ t} → A0 := fun s =>
     ⟨⟨(s, m), ⟨le_refl m, le_of_lt hm_lt_M⟩⟩, hm_lt_M⟩
-  let Ψ : FreeGroup S →* Equiv.Perm Ω :=
-    FreeGroup.lift (fun s =>
+  let Ψ : FreeGroup S →* Equiv.Perm Ω := FreeGroup.lift (fun s =>
       if hst : s = t then τ
       else τ ^ (-m) * ρ (PresentedGroup.of (toA0_m ⟨s, hst⟩).val) * τ ^ m)
-  have hΨ_S0 : ∀ p : S0,
-      Ψ (schreierEmbed t (FreeGroup.of p.val)) = ρ (PresentedGroup.of p) := by
+  have hΨ_S0 : ∀ p : S0, Ψ (schreierEmbed t (FreeGroup.of p.val)) = ρ (PresentedGroup.of p) := by
     rintro ⟨⟨s, i⟩, ⟨hmi, hiM⟩⟩
     simp only [schreierEmbed, FreeGroup.lift_apply_of, map_mul, map_zpow, Ψ, ↓reduceDIte, s.property]
     obtain ⟨k, hk⟩ : ∃ k : ℕ, i = m + (k : ℤ) := ⟨(i - m).toNat, by omega⟩
@@ -1574,8 +1564,7 @@ lemma freiheitssatz_expSum_zero_self {n : ℕ}
   have htoA0_inj : Function.Injective toA0_m := fun s₁ s₂ h => by
     have := congrArg (fun p : A0 => p.val.val.1) h
     exact this
-  have hcomp_inj : Function.Injective
-      (Ψ_bar.comp ((PresentedGroup.mk {r}).comp
+  have hcomp_inj : Function.Injective (Ψ_bar.comp ((PresentedGroup.mk {r}).comp
         (FreeGroup.map (Subtype.val : {s : S // s ≠ t} → S)))) := by
     rw [hΨ_comp]
     exact (MulAut.conj (τ ^ (-m))).injective.comp

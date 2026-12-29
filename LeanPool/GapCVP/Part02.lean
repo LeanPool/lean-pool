@@ -3539,17 +3539,13 @@ private theorem allCorrectedVerifierWindows_actual_fullPackedStep
     (first next : Position width → CompletePhaseCell machine.tm)
     (hfirstTyped : PhaseRowAtomsWellTyped machine width first)
     (hnextTyped : PhaseRowAtomsWellTyped machine width next)
-    (hboundary : ∀ position : Position width,
-      completeIsFirstBlock machine.tm (first position) =
+    (hboundary : ∀ position : Position width, completeIsFirstBlock machine.tm (first position) =
         decide (position.val = 0))
-    (hfirstHoles : ∀ stack : machine.tm.K,
-      NoInteriorPaddingHoles machine.tm
+    (hfirstHoles : ∀ stack : machine.tm.K, NoInteriorPaddingHoles machine.tm
         (fullPackedPhaseStackAtoms machine width first stack))
     (hfirstLength : ∀ stack : machine.tm.K,
-      ((fullPackedPhaseStackAtoms machine width first stack).filter
-        Option.isSome).length ≤ width)
-    (hwindows : ∀ position : Position width,
-      StackSoundAnchoredVerificationAllowed machine
+      ((fullPackedPhaseStackAtoms machine width first stack).filter Option.isSome).length ≤ width)
+    (hwindows : ∀ position : Position width, StackSoundAnchoredVerificationAllowed machine
         (anchoredVerifierWindowAt machine.tm width
           first next position)) :
     machine.tm.step
@@ -3612,10 +3608,7 @@ private theorem allCorrectedVerifierWindows_actual_fullPackedStep
                 (completeMachineHead machine.tm (next 0)) =
                   some nextControl := by
             simpa only [completeMachineHead] using hnextControl
-          have hqueryValue :
-              query =
-                ((firstControl,
-                  (fun stack => stackAtomsOfBlock machine.tm
+          have hqueryValue : query = ((firstControl, (fun stack => stackAtomsOfBlock machine.tm
                     (completeMachineHead machine.tm (first 0)) stack),
                   nextControl),
                   (fun stack => stackAtomsOfBlock machine.tm
@@ -3645,17 +3638,13 @@ private theorem allCorrectedVerifierWindows_actual_fullPackedStep
             allCorrectedVerifierWindows_fullPacked_decoded_suffix
               machine width first next hfirstTyped hnextTyped
               hboundary hfirstHoles hfirstLength hwindows
-          have hstacks :
-              scriptStacks
-                  (fun stack => decodedFullPackedPhaseStack
+          have hstacks : scriptStacks (fun stack => decodedFullPackedPhaseStack
                     machine width first stack) run.2.2 =
                 (fun stack => decodedFullPackedPhaseStack
                   machine width next stack) := by
             funext stack
             have hcheck := hchecks stack
-            change
-              ((first 0).script.2.1 stack).1.val =
-                    run.2.2.dropped stack ∧
+            change ((first 0).script.2.1 stack).1.val = run.2.2.dropped stack ∧
                 ((first 0).script.2.1 stack).2.1.val =
                     (run.2.2.pushed stack).length ∧
                   (decodedAtomBlock machine stack
@@ -3668,18 +3657,14 @@ private theorem allCorrectedVerifierWindows_actual_fullPackedStep
             rw [fullPackedPhaseStack_firstBlock_decode
               machine width next hnextTyped stack
               (hnextHoles stack)] at hprefix
-            have hpushBound :
-                (run.2.2.pushed stack).length ≤
-                  blockSize machine.tm := by
+            have hpushBound : (run.2.2.pushed stack).length ≤ blockSize machine.tm := by
               have hfin := ((first 0).script.2.1 stack).2.1.isLt
               omega
             simp only [List.take_take,
               Nat.min_eq_left hpushBound] at hprefix
             have hcommon := hsuffix stack
             rw [hcheck.1, hcheck.2.1] at hcommon
-            have hnextStack :
-                decodedFullPackedPhaseStack machine width next stack =
-                  scriptStacks
+            have hnextStack : decodedFullPackedPhaseStack machine width next stack = scriptStacks
                     (fun target => decodedFullPackedPhaseStack
                       machine width first target)
                     run.2.2 stack := by
@@ -3708,9 +3693,7 @@ private theorem allCorrectedVerifierWindows_actual_fullPackedStep
           have hrun := finiteHeadScriptRun_eq_fullPacked
             machine width first hfirstTyped hfirstHoles
             label firstControl.2
-          change
-            run = executePrefixScript (machine.tm.m label)
-              firstControl.2
+          change run = executePrefixScript (machine.tm.m label) firstControl.2
               (fun stack => decodedFullPackedPhaseStack
                 machine width first stack)
               (emptyPrefixScript machine.tm.Γ) at hrun

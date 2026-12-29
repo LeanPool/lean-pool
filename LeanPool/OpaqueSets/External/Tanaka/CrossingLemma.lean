@@ -700,11 +700,9 @@ lemma crossing_bands_lintegral {n m : ℕ} (p : Fin n → E2) (q : Fin m → E2)
       linarith [Finset.le_sup' (fun i' => proj (β + Real.pi / 2) (p i')) (Finset.mem_univ i)]
     linarith
   -- Pairwise overlap lower bound for every (k, l)
-  have hpair : ∀ k : Fin n, ∀ l : Fin m,
-      ENNReal.ofReal (w ^ 2 / D) ≤
+  have hpair : ∀ k : Fin n, ∀ l : Fin m, ENNReal.ofReal (w ^ 2 / D) ≤
         ∫⁻ α in Set.Icc α_L α_R, ENNReal.ofReal (w - |f' k α - g' l α|) := fun k l => by
-    refine lintegral_tent_ge hα hw hD
-      ((hcont_f' k).sub (hcont_g' l)).continuousOn ?_ ?_ ?_
+    refine lintegral_tent_ge hα hw hD ((hcont_f' k).sub (hcont_g' l)).continuousOn ?_ ?_ ?_
     · intro α₁ hα₁ α₂ hα₂ h12
       have hC_f : ∀ i : Fin n, proj α₂ (p i) ≤ proj α₁ (p i) + ∫ β in α₁..α₂, M_env β := fun i => by
         rw [← sub_le_iff_le_add', proj_sub_eq_integral]
@@ -715,8 +713,7 @@ lemma crossing_bands_lintegral {n m : ℕ} (p : Fin n → E2) (q : Fin m → E2)
         exact Finset.le_sup' (fun i' => proj (β + Real.pi / 2) (p i')) (Finset.mem_univ i)
       have hC_g : ∀ j : Fin m, proj α₁ (q j) + ∫ β in α₁..α₂, m_env β ≤ proj α₂ (q j) := fun j => by
         rw [← le_sub_iff_add_le', proj_sub_eq_integral]
-        refine intervalIntegral.integral_mono_on h12
-          (hm_cont.intervalIntegrable _ _)
+        refine intervalIntegral.integral_mono_on h12 (hm_cont.intervalIntegrable _ _)
           ((by unfold proj; fun_prop : Continuous fun β => proj (β + Real.pi / 2)
             (q j)).intervalIntegrable _ _)
           fun β _ => ?_
@@ -729,10 +726,8 @@ lemma crossing_bands_lintegral {n m : ℕ} (p : Fin n → E2) (q : Fin m → E2)
         rw [← intervalIntegral.integral_sub (hM_cont.intervalIntegrable _ _)
           (hm_cont.intervalIntegrable _ _)]
         calc
-          ∫ β in α₁..α₂, (M_env β - m_env β)
-              ≤ ∫ _ in α₁..α₂, D :=
-            intervalIntegral.integral_mono_on h12
-              ((hM_cont.sub hm_cont).intervalIntegrable _ _)
+          ∫ β in α₁..α₂, (M_env β - m_env β) ≤ ∫ _ in α₁..α₂, D :=
+            intervalIntegral.integral_mono_on h12 ((hM_cont.sub hm_cont).intervalIntegrable _ _)
               intervalIntegrable_const
               fun β hβ => hMm_le β ⟨hα₁.1.trans hβ.1, hβ.2.trans hα₂.2⟩
           _ = D * (α₂ - α₁) := by rw [intervalIntegral.integral_const, smul_eq_mul, mul_comm]

@@ -136,13 +136,9 @@ private theorem exists_eigenvector_of_listProd_apply_eq_zero {F V : Type*} [Fiel
 is additively conjugate via `M_add : (F × F) ≃+ (F × F)` to scalar multiplication `p ↦ c • p`,
 then `T` is `GL(2, F)`-conjugate to `diag(c ^ (p ^ u), c ^ (p ^ v))` for some `u, v < d`. -/
 theorem exists_diag_frobenius_of_addConj {F : Type*} [Field F] [Finite F]
-    {d : ℕ} (hd : 1 ≤ d) (hq : Nat.card F = ringChar F ^ d)
-    (M_add : (F × F) ≃+ (F × F)) (c : F)
-    (T : (F × F) ≃ₗ[F] (F × F))
-    (hT : ∀ p : F × F, T p = M_add (c • M_add.symm p)) :
-    ∃ (h : (F × F) ≃ₗ[F] (F × F)) (u v : ℕ),
-      u < d ∧ v < d ∧
-      ∀ p : F × F, h.symm (T (h p)) =
+    {d : ℕ} (hd : 1 ≤ d) (hq : Nat.card F = ringChar F ^ d) (M_add : (F × F) ≃+ (F × F)) (c : F)
+    (T : (F × F) ≃ₗ[F] (F × F)) (hT : ∀ p : F × F, T p = M_add (c • M_add.symm p)) :
+    ∃ (h : (F × F) ≃ₗ[F] (F × F)) (u v : ℕ), u < d ∧ v < d ∧ ∀ p : F × F, h.symm (T (h p)) =
         (c ^ (ringChar F ^ u) * p.1, c ^ (ringChar F ^ v) * p.2) := by
   classical
   let _ := Fintype.ofFinite F
@@ -151,8 +147,7 @@ theorem exists_diag_frobenius_of_addConj {F : Type*} [Field F] [Finite F]
   let L_roots : List F := S.toList
   have hnodup : L_roots.Nodup := S.nodup_toList
   have hmem_roots : ∀ β : F, β ∈ L_roots ↔ β ∈ S := fun β => Finset.mem_toList
-  have hpow : ∀ (n : ℕ) (p : F × F),
-      (T.toLinearMap ^ n) p = M_add ((c ^ n) • M_add.symm p) := by
+  have hpow : ∀ (n : ℕ) (p : F × F), (T.toLinearMap ^ n) p = M_add ((c ^ n) • M_add.symm p) := by
     intro n
     induction n with
     | zero => intro p; simp
@@ -177,14 +172,12 @@ theorem exists_diag_frobenius_of_addConj {F : Type*} [Field F] [Finite F]
       simp only [smul_mul_assoc, one_mul, LinearMap.smul_apply]
       rw [hpow n p, ← addEquiv_map_zmod_smul M_add a, smul_smul, Algebra.algebraMap_eq_smul_one,
         smul_mul_assoc, one_mul]
-  have hprod_zero :
-      ∀ p : F × F,
+  have hprod_zero : ∀ p : F × F,
         ((L_roots.map (fun β => T.toLinearMap - β • (1 : Module.End F (F × F)))).prod) p = 0 := by
     have hpoly_list : S.prod (fun β => Polynomial.X - Polynomial.C β) =
         (L_roots.map (fun β => Polynomial.X - Polynomial.C β)).prod :=
       (Finset.prod_map_toList S (fun β => Polynomial.X - Polynomial.C β)).symm
-    have hmap_eval :
-        Polynomial.aeval T.toLinearMap (Q₀.map (algebraMap (ZMod (ringChar F)) F)) =
+    have hmap_eval : Polynomial.aeval T.toLinearMap (Q₀.map (algebraMap (ZMod (ringChar F)) F)) =
           (L_roots.map (fun β => T.toLinearMap - β • (1 : Module.End F (F × F)))).prod := by
       rw [hmap, hpoly_list, map_list_prod, List.map_map]
       congr 1
@@ -195,9 +188,8 @@ theorem exists_diag_frobenius_of_addConj {F : Type*} [Field F] [Finite F]
     rw [← hmap_eval, haeval_T Q₀ p, haeval, zero_smul, M_add.map_zero]
   -- Step 1: Find a nonzero eigenvector `e₁` of `T` with eigenvalue `β₁ ∈ L_roots`
   have hw10_ne : ((1 : F), (0 : F)) ≠ 0 := by simp
-  obtain ⟨β₁, hβ₁L, e₁, he₁_ne, he₁_eig⟩ :=
-    exists_eigenvector_of_listProd_apply_eq_zero T.toLinearMap L_roots (1, 0) hw10_ne
-      (hprod_zero (1, 0))
+  obtain ⟨β₁, hβ₁L, e₁, he₁_ne, he₁_eig⟩ := exists_eigenvector_of_listProd_apply_eq_zero
+    T.toLinearMap L_roots (1, 0) hw10_ne (hprod_zero (1, 0))
   have hβ₁S : β₁ ∈ S := (hmem_roots β₁).mp hβ₁L
   -- Step 2: Complete `e₁` to a basis `{e₁, f₂}` of `F × F`
   have hex_f2 : ∃ f₂ : F × F, det2 e₁ f₂ ≠ 0 := by
@@ -210,8 +202,7 @@ theorem exists_diag_frobenius_of_addConj {F : Type*} [Field F] [Finite F]
       simp [det2, h10, h2]
   obtain ⟨f₂, hdet₀⟩ := hex_f2
   let B₀ : (F × F) ≃ₗ[F] (F × F) := linearEquivOfBasis2 e₁ f₂ hdet₀
-  let L' : Module.End F (F × F) :=
-    B₀.symm.toLinearMap.comp (T.toLinearMap.comp B₀.toLinearMap)
+  let L' : Module.End F (F × F) := B₀.symm.toLinearMap.comp (T.toLinearMap.comp B₀.toLinearMap)
   have hL'_conj : ∀ (A : List F) (p : F × F),
       ((A.map (fun β => L' - β • (1 : Module.End F (F × F)))).prod) p =
         B₀.symm (((A.map (fun β => T.toLinearMap - β • (1 : Module.End F (F × F)))).prod)
@@ -1012,27 +1003,20 @@ under either *(i)* `K = subfieldOfPow F 1` (`s = p, k = d ≥ 2`) or *(ii)* `p =
 K = subfieldOfPow F 2` (`s = 4, k = 3, r = 7`), if `r` is a Zsigmondy prime for `(s, k)` and
 `M_K : (F × F) ≃ₗ[K] (F × F)` maps `connSet F D` to `connSet F D'`, then there exists a
 semilinear permutation `g` mapping `connSet F D` to `connSet F D'`. -/
-theorem sylow_rigidity_semilinear {F : Type*} [Field F] [Fintype F]
-    {D D' : Set (PG1 F)} {d s k r : ℕ}
-    (hd1 : 1 ≤ d) (hq_p : Nat.card F = ringChar F ^ d)
-    (K : Subfield F) (hs : Nat.card K = s) (hk_dim : Module.finrank K F = k)
-    (hs2 : 2 ≤ s) (hk2 : 2 ≤ k) (hq_pow : Fintype.card F = s ^ k)
-    (hz : Zsigmondy.IsZsigmondyPrime s k r)
-    (M_K : (F × F) ≃ₗ[K] (F × F))
-    (hM_K : ∀ w : F × F, w ∈ connSet F D ↔ M_K w ∈ connSet F D')
-    (hcase : (K = subfieldOfPow F 1 ∧ s = ringChar F ∧ k = d) ∨
-      (ringChar F = 2 ∧ d = 6 ∧ K = subfieldOfPow F 2 ∧ s = 4 ∧ k = 3 ∧ r = 7)) :
-    ∃ g : (F × F) ≃+ (F × F),
-      IsSemilinearPerm g ∧ ∀ w, w ∈ connSet F D ↔ g w ∈ connSet F D' := by
+theorem sylow_rigidity_semilinear {F : Type*} [Field F] [Fintype F] {D D' : Set (PG1 F)} {d s k r
+    : ℕ} (hd1 : 1 ≤ d) (hq_p : Nat.card F = ringChar F ^ d) (K : Subfield F) (hs : Nat.card K = s)
+    (hk_dim : Module.finrank K F = k) (hs2 : 2 ≤ s) (hk2 : 2 ≤ k) (hq_pow : Fintype.card F = s ^
+    k) (hz : Zsigmondy.IsZsigmondyPrime s k r) (M_K : (F × F) ≃ₗ[K] (F × F)) (hM_K : ∀ w : F × F,
+    w ∈ connSet F D ↔ M_K w ∈ connSet F D') (hcase : (K = subfieldOfPow F 1 ∧ s = ringChar F ∧ k =
+    d) ∨ (ringChar F = 2 ∧ d = 6 ∧ K = subfieldOfPow F 2 ∧ s = 4 ∧ k = 3 ∧ r = 7)) : ∃ g : (F × F)
+    ≃+ (F × F), IsSemilinearPerm g ∧ ∀ w, w ∈ connSet F D ↔ g w ∈ connSet F D' := by
   classical
   have hr_fact : Fact r.Prime := ⟨hz.prime⟩
   let G := (F × F) ≃ₗ[K] (F × F)
   have _ : Finite G := Finite.of_injective DFunLike.coe DFunLike.coe_injective
   set a := (s ^ k - 1).factorization r
-  have hsk1_pos : 0 < s ^ k - 1 :=
-    Nat.sub_pos_of_lt (one_lt_pow₀ (by omega : 1 < s) (by omega))
-  have ha_pos : 1 ≤ a :=
-    (Nat.Prime.dvd_iff_one_le_factorization hz.prime hsk1_pos.ne').mp hz.dvd
+  have hsk1_pos : 0 < s ^ k - 1 := Nat.sub_pos_of_lt (one_lt_pow₀ (by omega : 1 < s) (by omega))
+  have ha_pos : 1 ≤ a := (Nat.Prime.dvd_iff_one_le_factorization hz.prime hsk1_pos.ne').mp hz.dvd
   obtain ⟨c, hc_gen⟩ := IsCyclic.exists_generator (α := Fˣ)
   have hord_c : orderOf c = s ^ k - 1 := by
     rw [orderOf_eq_card_of_forall_mem_zpowers hc_gen, Nat.card_eq_fintype_card,
@@ -1124,8 +1108,7 @@ theorem sylow_rigidity_semilinear {F : Type*} [Field F] [Fintype F]
   let z_F : (F × F) ≃ₗ[F] (F × F) :=
     upgradeToFLinearOfCentralizesZsigmondy hs hs2 hq_pow hz ha_pos hord_c₀' z (fun v => by
       exact congrArg (fun f : G => f v) hz_comm_c0')
-  let M_add₂ : (F × F) ≃+ (F × F) :=
-    M_add₁.trans (h.symm.toAddEquiv.trans (twistY F j).symm)
+  let M_add₂ : (F × F) ≃+ (F × F) := M_add₁.trans (h.symm.toAddEquiv.trans (twistY F j).symm)
   have hz_add : ∀ p : F × F, z_F p = M_add₂ ((c : F) • M_add₂.symm p) := fun p => by
     change M_j_K.symm (h.symm (z₁'_hom c (h (M_j_K p)))) =
       (twistY F j).symm (h.symm (M_add₁ ((c : F) • M_add₁.symm (h (twistY F j p)))))
@@ -1145,9 +1128,8 @@ theorem sylow_rigidity_semilinear {F : Type*} [Field F] [Fintype F]
     change (h_K * M_j_K)⁻¹ * ((a₁ : G) * (M_K⁻¹ * scaleK (c ^ t) * M_K⁻¹⁻¹) * (a₁ : G)⁻¹) *
         (h_K * M_j_K)⁻¹⁻¹ = scaleK (c ^ t)
     rw [hscale_K M_K⁻¹, hscale_K (a₁ : G), hscale_K (h_K * M_j_K)⁻¹]
-  obtain ⟨c_α, hz_eq_scale, hc_α⟩ :=
-    untwisted_is_scalar K c c₀ c₀' rfl ha_pos hord_c hord_c₀ hz hcase z w hα_lt hβ_lt
-      hw_diag hz_pow_m hfixed
+  obtain ⟨c_α, hz_eq_scale, hc_α⟩ := untwisted_is_scalar K c c₀ c₀' rfl ha_pos hord_c hord_c₀ hz
+    hcase z w hα_lt hβ_lt hw_diag hz_pow_m hfixed
   have hsurj_pow (u : Fˣ) : ∃ t : ℕ, c_α ^ t = u := by
     let eqvα : Fˣ ≃* Fˣ := Units.mapEquiv (frobPowEquiv F α).toMulEquiv
     obtain ⟨t, ht⟩ := (isOfFinOrder_of_finite c).mem_powers_iff_mem_zpowers.mpr
@@ -1158,8 +1140,7 @@ theorem sylow_rigidity_semilinear {F : Type*} [Field F] [Fintype F]
     rw [map_pow, eqvα.apply_symm_apply] at heq
     rwa [hc_α]
   -- Apply norm-fiber untwisting and Babai’s criterion.
-  have hZ1'_stab : ∀ u : Fˣ, ∀ x : F × F,
-      x ∈ connSet F D →
+  have hZ1'_stab : ∀ u : Fˣ, ∀ x : F × F, x ∈ connSet F D →
         h ((u : F) * (h.symm x).1, (u : F) ^ (ringChar F ^ j) * (h.symm x).2) ∈ connSet F D := by
     intro u x hx
     obtain ⟨t, rfl⟩ := hsurj_pow u
@@ -1180,9 +1161,8 @@ theorem sylow_rigidity_semilinear {F : Type*} [Field F] [Fintype F]
       A₀'.pow_mem (A₀'.mul_mem (A₀'.mul_mem a₁.2 (hconj_mem c)) (A₀'.inv_mem a₁.2)) t
     have hmem := (hz1'_mem x).mp hx
     rw [hzt] at hmem
-    have happ : (h_K * M_j_K * scaleK (c_α ^ t) * M_j_K⁻¹ * h_K⁻¹) x =
-        h (((c_α ^ t : Fˣ) : F) * (h.symm x).1,
-          ((c_α ^ t : Fˣ) : F) ^ (ringChar F ^ j) * (h.symm x).2) := by
+    have happ : (h_K * M_j_K * scaleK (c_α ^ t) * M_j_K⁻¹ * h_K⁻¹) x = h (((c_α ^ t : Fˣ) : F) *
+        (h.symm x).1, ((c_α ^ t : Fˣ) : F) ^ (ringChar F ^ j) * (h.symm x).2) := by
       change h (((c_α ^ t : Fˣ) : F) * ((twistY F j).symm (h.symm x)).1,
         (((c_α ^ t : Fˣ) : F) * ((twistY F j).symm (h.symm x)).2) ^ (ringChar F ^ j)) = _
       congr 1

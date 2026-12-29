@@ -110,19 +110,13 @@ private lemma card_lt_at_left_boundary {α : Type*} [DecidableEq α] {ℓ : ℕ}
   omega
 
 /-- **Theorem 2.2(a) (Last-Hit Edge Charging, Module 2)** -/
-theorem thm_2_2a_proof :
-    ∀ (C₁ rStar N q K : ℕ), 2 ≤ C₁ → 1 ≤ rStar → 2 ≤ N → 2 ≤ q → 1 ≤ K →
-      ∀ (X : Finset (Fin N → Fin q)) (G_hat : SimpleGraph ↥X)
-        (L : ↥X → ↥X → Finset ↥X),
-        (∀ a b : ↥X, G_hat.Adj a b →
-          0 < hammingDist a.val b.val ∧ hammingDist a.val b.val ≤ C₁ * rStar) →
-        (∀ x y : ↥X, hammingDist x.val y.val = rStar →
-          ∃ q_walk : G_hat.Walk x y,
-            q_walk.IsPath ∧ ∀ z ∈ q_walk.support, hammingDist x.val z.val ≤ C₁ * rStar) →
-        ListSizeCond C₁ rStar K X L →
-        OverlapCond C₁ rStar K X →
-        ListHitCond C₁ rStar X L →
-        (exactDistPairs X rStar).card ≤ 2 * K ^ 2 * Nat.card G_hat.edgeSet := by
+theorem thm_2_2a_proof : ∀ (C₁ rStar N q K : ℕ), 2 ≤ C₁ → 1 ≤ rStar → 2 ≤ N → 2 ≤ q → 1 ≤ K → ∀ (X
+    : Finset (Fin N → Fin q)) (G_hat : SimpleGraph ↥X) (L : ↥X → ↥X → Finset ↥X), (∀ a b : ↥X,
+    G_hat.Adj a b → 0 < hammingDist a.val b.val ∧ hammingDist a.val b.val ≤ C₁ * rStar) → (∀ x y :
+    ↥X, hammingDist x.val y.val = rStar → ∃ q_walk : G_hat.Walk x y, q_walk.IsPath ∧ ∀ z ∈
+    q_walk.support, hammingDist x.val z.val ≤ C₁ * rStar) → ListSizeCond C₁ rStar K X L →
+    OverlapCond C₁ rStar K X → ListHitCond C₁ rStar X L → (exactDistPairs X rStar).card ≤ 2 * K ^
+    2 * Nat.card G_hat.edgeSet := by
   classical
   intro C₁ rStar N q K _ hrStar _ _ _ X G_hat L hG_adj hG_path hListSize hOverlap hListHit
   let : Fintype G_hat.Dart := Fintype.ofFinite _
@@ -130,12 +124,10 @@ theorem thm_2_2a_proof :
   have h_dart_card : (Finset.univ : Finset G_hat.Dart).card = 2 * Nat.card G_hat.edgeSet := by
     rw [Finset.card_univ, ← Nat.card_eq_fintype_card]
     have h := G_hat.dart_card_eq_twice_card_edges
-    simpa only [SimpleGraph.edgeFinset, Set.toFinset_card,
-      ← Nat.card_eq_fintype_card] using h
+    simpa only [SimpleGraph.edgeFinset, Set.toFinset_card, ← Nat.card_eq_fintype_card] using h
   let dartPinFiber : G_hat.Dart → Finset (↥X × ↥X) :=
     fun d => (insert d.toProd.1 (L d.toProd.1 d.toProd.2)) ×ˢ ({d.toProd.2} : Finset ↥X)
-  let P_pin : Finset (↥X × ↥X) :=
-    ((Finset.univ : Finset G_hat.Dart).biUnion dartPinFiber).filter
+  let P_pin : Finset (↥X × ↥X) := ((Finset.univ : Finset G_hat.Dart).biUnion dartPinFiber).filter
       (fun p => 0 < hammingDist p.1.val p.2.val ∧ hammingDist p.1.val p.2.val ≤ C₁ * rStar)
   have h_dart_fiber_le : ∀ d : G_hat.Dart, (dartPinFiber d).card ≤ K := by
     intro d
@@ -149,16 +141,13 @@ theorem thm_2_2a_proof :
       Finset.card_biUnion_le
     have h3 : ∑ d ∈ (Finset.univ : Finset G_hat.Dart), (dartPinFiber d).card ≤
         (Finset.univ : Finset G_hat.Dart).card * K := by
-      simpa [smul_eq_mul] using
-        Finset.sum_le_card_nsmul (Finset.univ : Finset G_hat.Dart)
+      simpa [smul_eq_mul] using Finset.sum_le_card_nsmul (Finset.univ : Finset G_hat.Dart)
           (fun d => (dartPinFiber d).card) K (fun d _ => h_dart_fiber_le d)
     calc
-      P_pin.card ≤ (Finset.univ : Finset G_hat.Dart).card * K :=
-        le_trans h1 (le_trans h2 h3)
+      P_pin.card ≤ (Finset.univ : Finset G_hat.Dart).card * K := le_trans h1 (le_trans h2 h3)
       _ = (2 * Nat.card G_hat.edgeSet) * K := by rw [h_dart_card]
       _ = 2 * K * Nat.card G_hat.edgeSet := by ring
-  let CherrySet : ↥X → ↥X → Finset ↥X :=
-    fun x w₀ => Finset.univ.filter (fun y : ↥X =>
+  let CherrySet : ↥X → ↥X → Finset ↥X := fun x w₀ => Finset.univ.filter (fun y : ↥X =>
       y ≠ x ∧ y ≠ w₀ ∧
       hammingDist x.val y.val = rStar ∧
       (rStar : ℝ) / 4 < ((disagreeSet x.val w₀.val ∩ disagreeSet x.val y.val).card : ℝ))
@@ -167,13 +156,10 @@ theorem thm_2_2a_proof :
   have h_cherry_fiber_le : ∀ p ∈ P_pin, (CherryFiber p).card ≤ K := by
     intro p hp
     simp only [P_pin, Finset.mem_filter] at hp
-    have h_ch_lt : (CherrySet p.1 p.2).card < K :=
-      hOverlap p.1 p.2 hp.2.1 hp.2.2
+    have h_ch_lt : (CherrySet p.1 p.2).card < K := hOverlap p.1 p.2 hp.2.1 hp.2.2
     have h := pinFiber_card_le (a := p.2) (b := p.1) h_ch_lt
-    simpa only [CherryFiber, Finset.card_product, Finset.card_singleton, one_mul, mul_one]
-      using h
-  have h_cover_card :
-      (P_pin.biUnion CherryFiber).card ≤ 2 * K ^ 2 * Nat.card G_hat.edgeSet := by
+    simpa only [CherryFiber, Finset.card_product, Finset.card_singleton, one_mul, mul_one] using h
+  have h_cover_card : (P_pin.biUnion CherryFiber).card ≤ 2 * K ^ 2 * Nat.card G_hat.edgeSet := by
     have h1 : (P_pin.biUnion CherryFiber).card ≤ ∑ p ∈ P_pin, (CherryFiber p).card :=
       Finset.card_biUnion_le
     have h2 : ∑ p ∈ P_pin, (CherryFiber p).card ≤ P_pin.card * K := by
@@ -181,8 +167,7 @@ theorem thm_2_2a_proof :
         Finset.sum_le_card_nsmul P_pin (fun p => (CherryFiber p).card) K h_cherry_fiber_le
     calc
       (P_pin.biUnion CherryFiber).card ≤ P_pin.card * K := le_trans h1 h2
-      _ ≤ (2 * K * Nat.card G_hat.edgeSet) * K :=
-        Nat.mul_le_mul_right K h_Ppin_card
+      _ ≤ (2 * K * Nat.card G_hat.edgeSet) * K := Nat.mul_le_mul_right K h_Ppin_card
       _ = 2 * K ^ 2 * Nat.card G_hat.edgeSet := by ring
   let E_sub : Finset (↥X × ↥X) :=
     Finset.univ.filter (fun xy : ↥X × ↥X => hammingDist xy.1.val xy.2.val = rStar)
@@ -272,8 +257,7 @@ theorem thm_2_2a_proof :
         have h_le : s₀ + t.1 ≤ m := by have := t.2; omega
         have : s₀ + t.1 = 0 := hu_eq (s₀ + t.1) 0 h_le (by omega) h_u
         omega
-      have hw_step : ∀ s : Fin ℓ,
-          0 < hammingDist (w s.castSucc).val (w s.succ).val ∧
+      have hw_step : ∀ s : Fin ℓ, 0 < hammingDist (w s.castSucc).val (w s.succ).val ∧
           hammingDist (w s.castSucc).val (w s.succ).val ≤ C₁ * rStar := by
         intro s
         have hs_lt : s₀ + s.1 < m := by have := s.2; omega
@@ -466,18 +450,12 @@ private lemma peel_coordinates {N rStar ℓ : ℕ} (hrStar : 1 ≤ rStar)
 /-- **Theorem 2.2(b) (Biclique Bottleneck Lemma, Module 2)**
 Note: `HighDimSteinerSpanners.Proofs.Glue.lem_5_1_proof` provides Lemma 5.1
     (`lem_5_1_interval_crossing`) ready to use. -/
-theorem thm_2_2b_proof :
-    ∀ (C₁ rStar N ℓ : ℕ), 2 ≤ C₁ → 1 ≤ rStar → 1 ≤ N → 1 ≤ ℓ →
-      ∀ (F : Fin (ℓ + 1) → Finset (Fin N)),
-        (∀ i : Fin (ℓ + 1), (F i).card ≤ C₁ * rStar) →
-        ((F 0 ∩ F (Fin.last ℓ)).card : ℝ) ≤ (rStar : ℝ) / 4 →
-        ∃ (s : Fin ℓ) (k : ℕ), k ≤ 8 * C₁ ∧
-          ∃ (t : Fin k → Fin (ℓ + 1)) (A : Fin k → Finset (Fin N)) (I_k : Finset (Fin N)),
-            Pairwise (fun i j => Disjoint (A i) (A j)) ∧
-            (∀ r : Fin k, Disjoint (A r) I_k) ∧
-            Finset.univ.biUnion A ∪ I_k = F s.castSucc ∩ F s.succ ∧
-            (I_k.card : ℝ) ≤ (rStar : ℝ) / 2 ∧
-            ∀ r : Fin k,
+theorem thm_2_2b_proof : ∀ (C₁ rStar N ℓ : ℕ), 2 ≤ C₁ → 1 ≤ rStar → 1 ≤ N → 1 ≤ ℓ → ∀ (F : Fin (ℓ
+    + 1) → Finset (Fin N)), (∀ i : Fin (ℓ + 1), (F i).card ≤ C₁ * rStar) → ((F 0 ∩ F (Fin.last
+    ℓ)).card : ℝ) ≤ (rStar : ℝ) / 4 → ∃ (s : Fin ℓ) (k : ℕ), k ≤ 8 * C₁ ∧ ∃ (t : Fin k → Fin (ℓ +
+    1)) (A : Fin k → Finset (Fin N)) (I_k : Finset (Fin N)), Pairwise (fun i j => Disjoint (A i)
+    (A j)) ∧ (∀ r : Fin k, Disjoint (A r) I_k) ∧ Finset.univ.biUnion A ∪ I_k = F s.castSucc ∩ F
+    s.succ ∧ (I_k.card : ℝ) ≤ (rStar : ℝ) / 2 ∧ ∀ r : Fin k,
               let I_rem := (Finset.univ.filter (fun j : Fin k => r < j)).biUnion A ∪ I_k
               Disjoint (A r) (F (t r)) ∧
               I_rem ⊆ F (t r) ∧
@@ -519,10 +497,9 @@ theorem thm_2_2b_proof :
     intro r
     obtain ⟨hdisj, hsub, hout_z⟩ := hA_step r
     refine ⟨hdisj, hsub, ?_⟩
-    have hout_r : 4 * (((A_seq s r).card : ℝ)) - (rStar : ℝ) ≤
-        4 * ((((W_fn s ∩ F (t_fn s r)) \ (A_seq s r ∪
-          ((Finset.univ.filter (fun j : Fin (k_fn s) => r < j)).biUnion (A_seq s) ∪ T_fn
-              s))).card : ℝ)) := by
+    have hout_r : 4 * (((A_seq s r).card : ℝ)) - (rStar : ℝ) ≤ 4 * ((((W_fn s ∩ F (t_fn s r)) \
+        (A_seq s r ∪ ((Finset.univ.filter (fun j : Fin (k_fn s) => r < j)).biUnion (A_seq s) ∪
+        T_fn s))).card : ℝ)) := by
       exact_mod_cast hout_z
     linarith
   · exfalso
@@ -666,8 +643,7 @@ theorem thm_2_2b_proof :
     have hRiRk : R i + 1 ≤ R k := by omega
     have hRk_high : R k ≤ ℓ := hR_high k hk_lt
     have hRi_low : i + 1 ≤ R i := hR_low i hi_lt
-    have hdrop : ∀ (i : Fin ℓ) (j : Fin (ℓ + 1)),
-        rStar ≤ 8 * (T_fn i \ F j).card →
+    have hdrop : ∀ (i : Fin ℓ) (j : Fin (ℓ + 1)), rStar ≤ 8 * (T_fn i \ F j).card →
           4 * (F j ∩ (F i.castSucc ∪ F i.succ)).card + rStar < 4 * (T_fn i).card :=
       fun i j => (h_spec i).2.2.2.2.2 j
     have h_tk_lt_ti := card_lt_at_right_boundary F T_fn L R rStar h_good_seg h_bad_R hdrop
