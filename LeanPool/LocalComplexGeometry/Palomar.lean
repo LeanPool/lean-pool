@@ -176,21 +176,28 @@ private theorem expandedGeometry_of_hasGeometricFiniteProjection
     hncard, hsurj, hproper⟩ := h
   refine ⟨a, u, U, R, hU, h0, hconn, hR, ?_, ha, ?_, ha0,
     ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · simpa [dropLastCLM, baseProjectionCLM, lastCoordinateCLM,
-      wptAmbientEquiv, wptAmbientLinearEquiv] using hF
-  · simpa [dropLastCLM, baseProjectionCLM, lastCoordinateCLM,
-      wptAmbientEquiv, wptAmbientLinearEquiv] using hu
-  · simpa [dropLastCLM, baseProjectionCLM, lastCoordinateCLM,
-      wptAmbientEquiv, wptAmbientLinearEquiv, preparedValue] using hprepared
-  · simpa [dropLastCLM, baseProjectionCLM, lastCoordinateCLM,
-      wptAmbientEquiv, wptAmbientLinearEquiv] using hunit
-  · simpa [preparedValue] using hpreparedBoundary
-  · simpa [appendLastCLE, wptAmbientEquiv, wptAmbientLinearEquiv] using
-      hFBoundary
-  · simpa [appendLastCLE, wptAmbientEquiv, wptAmbientLinearEquiv] using
-      hfinite
-  · simpa [appendLastCLE, wptAmbientEquiv, wptAmbientLinearEquiv] using
-      hncard
+  · change AnalyticOnNhd ℂ F
+      {x | dropLastCLM n x ∈ U ∧ ‖lastCoordinateCLM n x‖ < R}
+    exact hF
+  · change AnalyticOnNhd ℂ u
+      {x | dropLastCLM n x ∈ U ∧ ‖lastCoordinateCLM n x‖ < R}
+    exact hu
+  · change ∀ x, dropLastCLM n x ∈ U → ‖lastCoordinateCLM n x‖ < R →
+      F x = u x * preparedValue a (dropLastCLM n x) (lastCoordinateCLM n x)
+    exact hprepared
+  · change ∀ x, dropLastCLM n x ∈ U → ‖lastCoordinateCLM n x‖ < R → u x ≠ 0
+    exact hunit
+  · change ∀ z ∈ U, ∀ w : ℂ, ‖w‖ = R → preparedValue a z w ≠ 0
+    exact hpreparedBoundary
+  · change ∀ z ∈ U, ∀ w : ℂ, ‖w‖ = R →
+      F (appendLastCLE n (z, w)) ≠ 0
+    exact hFBoundary
+  · change ∀ z ∈ U, Set.Finite
+      {w : ℂ | ‖w‖ < R ∧ F (appendLastCLE n (z, w)) = 0}
+    exact hfinite
+  · change ∀ z ∈ U, Set.ncard
+      {w : ℂ | ‖w‖ < R ∧ F (appendLastCLE n (z, w)) = 0} ≤ d
+    exact hncard
   · change Function.Surjective (localProjection F U R)
     exact hsurj
   · change IsProperMap (localProjection F U R)
