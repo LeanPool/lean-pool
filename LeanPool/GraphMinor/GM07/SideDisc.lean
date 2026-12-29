@@ -29,6 +29,16 @@ open Set Topology Metric Function GraphMinor.Surface GraphMinor.GM11
 
 local notation "I" => unitInterval
 
+private theorem quarter₂_lt_one : quarter₂ < (1 : I) :=
+  unitInterval.lt_one_iff_ne_one.mpr fun e => by
+    have h1 := congrArg Subtype.val e
+    norm_num [quarter₂] at h1
+
+private theorem zero_lt_quarter₂ : (0 : I) < quarter₂ :=
+  unitInterval.pos_iff_ne_zero.mpr fun e => by
+    have h1 := congrArg Subtype.val e
+    norm_num [quarter₂] at h1
+
 variable {T : Type} [TopologicalSpace T]
 
 /-- Star discs at finitely many vertices, disjoint, each off a given closed set. -/
@@ -147,13 +157,8 @@ theorem exists_piece {Γ Γ₁ : Drawing T} {K X : Set T} {R : T → Set T}
     have h1 : 0 < z := unitInterval.pos_iff_ne_zero.mpr fun e => hn.1 (by rw [e])
     have h2 : z < 1 := unitInterval.lt_one_iff_ne_one.mpr fun e => hn.2 (by rw [e])
     exact hγ.not_V hf h1 h2 (hVK hv)
-  have hq1 : quarter₂ < (1 : I) := unitInterval.lt_one_iff_ne_one.mpr fun e => by
-    have h1 := congrArg Subtype.val e
-    norm_num [quarter₂] at h1
-  have hq0 : (0 : I) < quarter₂ := unitInterval.pos_iff_ne_zero.mpr fun e => by
-    have h1 := congrArg Subtype.val e
-    norm_num [quarter₂] at h1
-  obtain ⟨s, t, hs0, hsm, hmt, hsb, hspre, hcase, hmiss⟩ := hγ.exists_cut hf hR' hstar h0 hq1 hm
+  obtain ⟨s, t, hs0, hsm, hmt, hsb, hspre, hcase, hmiss⟩ := hγ.exists_cut hf hR' hstar h0
+    quarter₂_lt_one hm
     (fun h1 v hv he => hoffV v hv _ hγ.mem1 (fun e => h1 (e ▸ hv)) he)
     (fun v hv ⟨y, h1, h2⟩ => hvert v hv (hcl ▸ hends v hv ⟨y, h1, hcl.symm ▸ h2⟩))
     (fun hne h1 => ⟨hoffV _ h1 _ hγ.mem0 (Ne.symm hne), hoffV _ h0 _ hγ.mem1 hne⟩)
@@ -643,12 +648,8 @@ theorem exists_disc_of_side (hS : IsClosedSurface T) (hsph : IsSphere T)
     have hx2 : x ∈ discBd B₀ := hDU ▸ hx.2
     have hxV := hbd ⟨hx.1, hx2⟩
     exact ⟨hxV, hDV ▸ ⟨hxV, hx2⟩⟩
-  have hE₁ : Γ.E ⊆ (Γ.glue D hmeet).E := by
-    rw [Drawing.glue_E]
-    exact subset_union_left
-  have hD₁ : D.E ⊆ (Γ.glue D hmeet).E := by
-    rw [Drawing.glue_E]
-    exact subset_union_right
+  have hE₁ : Γ.E ⊆ (Γ.glue D hmeet).E := by rw [Drawing.glue_E]; exact subset_union_left
+  have hD₁ : D.E ⊆ (Γ.glue D hmeet).E := by rw [Drawing.glue_E]; exact subset_union_right
   have hV₁ : Γ.V ⊆ (Γ.glue D hmeet).V := subset_union_left
   have hDV₁ : D.V ⊆ (Γ.glue D hmeet).V := subset_union_right
   have hB₀V : ∀ x ∈ Γ.U, x ∈ B₀ → x ∈ discBd B₀ ∧ x ∈ Γ.V := fun x hx h => by
@@ -670,12 +671,6 @@ theorem exists_disc_of_side (hS : IsClosedSurface T) (hsph : IsSphere T)
   choose! γ hγ hγK using hor
   have hzex : ∀ v : T, ∃ z ∈ discBd B₀, z ≠ v := fun v => hB₀.isOArc_discBd.exists_ne v
   choose z hz hzv using hzex
-  have hq1 : quarter₂ < (1 : I) := unitInterval.lt_one_iff_ne_one.mpr fun e => by
-    have h1 := congrArg Subtype.val e
-    norm_num [quarter₂] at h1
-  have hq0 : (0 : I) < quarter₂ := unitInterval.pos_iff_ne_zero.mpr fun e => by
-    have h1 := congrArg Subtype.val e
-    norm_num [quarter₂] at h1
   let P : T → Set T := fun v => (Γ.V \ {v}) ∪ (⋃ e ∈ {e ∈ Γ.E | v ∉ closure e}, closure e) ∪
     ((fun e => γ e quarter₂) '' 𝓔) ∪ E₀ ∪ (if v ∈ discBd B₀ then {z v} else B₀)
   have hPc : ∀ v ∈ K, IsClosed (P v) := fun v _ => by
@@ -691,7 +686,7 @@ theorem exists_disc_of_side (hS : IsClosedSurface T) (hsph : IsSphere T)
     · obtain ⟨e, he, h1⟩ := mem_iUnion₂.mp h
       exact he.2 h1
     · have h' : γ e quarter₂ = v := h
-      exact (hγ e he).not_V he.1 hq0 hq1 (h'.symm ▸ hKV hv)
+      exact (hγ e he).not_V he.1 zero_lt_quarter₂ quarter₂_lt_one (h'.symm ▸ hKV hv)
     · exact disjoint_left.mp hKE hv h
     · split_ifs at h with h2
       · exact hzv v h.symm

@@ -2235,12 +2235,9 @@ private theorem mobCuffPairSet_subset_collar (δ : Circle → ℝ) :
 /-- The pinched crosscap split on `GluedSpace hb_inj` touching `subBd Λ` only at `g '' W_pts`. -/
 theorem exists_pinched_crosscapSplit {S : Type w} [TopologicalSpace S] [T2Space S]
     [ConnectedSpace S] (hS : IsClosedSurface S) {Λ : Set S}
-    (hΛ_open : IsOpen Λ) (hΛ : IsOpenDisc Λ)
-    (hCD : IsClosedDisc (closure Λ))
-    (hdiscBd : discBd (closure Λ) = subBd Λ)
-    (hOArc : IsOArc (subBd Λ))
-    (hout : ∀ x ∈ closure Λ \ Λ, x ∈ closure (closure Λ)ᶜ)
-    (g : Circle ≃ₜ ↥(subBd Λ))
+    (hΛ_open : IsOpen Λ) (hΛ : IsOpenDisc Λ) (hCD : IsClosedDisc (closure Λ))
+    (hdiscBd : discBd (closure Λ) = subBd Λ) (hOArc : IsOArc (subBd Λ))
+    (hout : ∀ x ∈ closure Λ \ Λ, x ∈ closure (closure Λ)ᶜ) (g : Circle ≃ₜ ↥(subBd Λ))
     (hb_inj : Function.Injective (crosscapGlueMap hΛ_open g))
     {W_pts : Set Circle} (hW_cl : IsClosed W_pts) (hW_ne : W_pts.Nonempty) :
     let S' := GluedSpace hb_inj
@@ -3409,83 +3406,49 @@ private theorem crosscap_base_inclusion_and_retraction
   exact ⟨g_unp, f_unp, hg_unp_mem, hf_unp_inl, hg_unp_cont, hfg_unp_inv, hg_unp_K, hf_unp_cont'⟩
 
 private theorem assemble_rigid_span_on_added_crosscap
-    {S : Type w}
-    [TopologicalSpace S]
-    [T2Space S]
-    {α : Type u}
-    {β : Type v}
-    (G : Graph α β)
-    (H : Drawing S)
-    (η : SpanEmbedding H G)
-    (θ_star : ℕ)
-    (θ : ℕ)
-    (φ : ℕ)
+    {S : Type w} [TopologicalSpace S] [T2Space S] {α : Type u} {β : Type v} (G : Graph α β)
+    (H : Drawing S) (η : SpanEmbedding H G) (θ_star : ℕ) (θ : ℕ) (φ : ℕ)
     (T_star : Set (Hypergraph α β × Hypergraph α β))
-    (T : Set (Hypergraph S (Set S) × Hypergraph S (Set S)))
-    (Λ : Set S)
-    (P : Fin φ → Graph α β)
-    (a : Fin φ → S)
-    (b : Fin φ → S)
-    (hSpan : IsSigmaSpan G H η θ_star θ T_star T)
-    (hOArc : IsOArc (subBd Λ))
-    (hφ : 3 ≤ φ)
-    (hφ_le : φ ≤ θ)
+    (T : Set (Hypergraph S (Set S) × Hypergraph S (Set S))) (Λ : Set S) (P : Fin φ → Graph α β)
+    (a : Fin φ → S) (b : Fin φ → S) (hSpan : IsSigmaSpan G H η θ_star θ T_star T)
+    (hOArc : IsOArc (subBd Λ)) (hφ : 3 ≤ φ) (hφ_le : φ ≤ θ)
     (hP_disj : Pairwise fun i j => Disjoint V(P i) V(P j))
-    (hFree_ab : IsFreeSet H.toHypergraph T θ (range a ∪ range b))
-    (hS : IsClosedSurface S)
-    [ConnectedSpace S]
-    (hRigid_H : IsRigid H)
-    (hResp_H : IsRespectfulDrawingTangle H θ T)
-    (hT : IsTangle H.toHypergraph θ T)
-    (hθ : 3 ≤ θ)
-    (hΛ_open : IsOpen Λ)
-    (hΛ_disc : IsOpenDisc Λ)
-    (hout : ∀ x ∈ closure Λ \ Λ, x ∈ closure (closure Λ)ᶜ)
-    (hCD : IsClosedDisc (closure Λ))
-    (hdiscBd : discBd (closure Λ) = subBd Λ)
-    (hSubBd_sub_U : subBd Λ ⊆ H.U)
-    (hK_comp : IsCompact (univ \ Λ))
-    (hHU : H.U ⊆ (univ \ Λ))
-    (g : Circle ≃ₜ ↑(subBd Λ))
+    (hFree_ab : IsFreeSet H.toHypergraph T θ (range a ∪ range b)) (hS : IsClosedSurface S)
+    [ConnectedSpace S] (hRigid_H : IsRigid H) (hResp_H : IsRespectfulDrawingTangle H θ T)
+    (hT : IsTangle H.toHypergraph θ T) (hθ : 3 ≤ θ) (hΛ_open : IsOpen Λ) (hΛ_disc : IsOpenDisc Λ)
+    (hout : ∀ x ∈ closure Λ \ Λ, x ∈ closure (closure Λ)ᶜ) (hCD : IsClosedDisc (closure Λ))
+    (hdiscBd : discBd (closure Λ) = subBd Λ) (hSubBd_sub_U : subBd Λ ⊆ H.U)
+    (hK_comp : IsCompact (univ \ Λ)) (hHU : H.U ⊆ (univ \ Λ)) (g : Circle ≃ₜ ↑(subBd Λ))
     (hwb_eq_neg : ∀ (i : Fin φ), (fun i : Fin φ => Circle.exp (crosscapModelAngle φ (φ + i.val))) i
       = -(fun i : Fin φ => Circle.exp (crosscapModelAngle φ i.val)) i)
-    (ha_inj : Injective a)
-    (hb_inj_fn : Injective b)
-    (hab_ne : ∀ (i j : Fin φ), a i ≠ b j)
-    (u_pt : Fin φ → unitInterval)
-    (hu_int : ∀ (i : Fin φ), 0 < ↑(u_pt i) ∧ ↑(u_pt i) < 1)
+    (ha_inj : Injective a) (hb_inj_fn : Injective b) (hab_ne : ∀ (i j : Fin φ), a i ≠ b j)
+    (u_pt : Fin φ → unitInterval) (hu_int : ∀ (i : Fin φ), 0 < ↑(u_pt i) ∧ ↑(u_pt i) < 1)
     (htop_upt : ∀ (i : Fin φ), circleTop (u_pt i) = (fun i : Fin φ => Circle.exp
       (crosscapModelAngle φ i.val)) i)
     (hbot_upt : ∀ (i : Fin φ), circleBot (u_pt i) = (fun i : Fin φ => Circle.exp
       (crosscapModelAngle φ (φ + i.val))) i)
-    (hu_inj : Injective u_pt)
-    (hb_inj : Injective (crosscapGlueMap hΛ_open g))
-    [this : T2Space (GluedSpace hb_inj)]
-    (hS' : IsClosedSurface (GluedSpace hb_inj))
+    (hu_inj : Injective u_pt) (hb_inj : Injective (crosscapGlueMap hΛ_open g))
+    [this : T2Space (GluedSpace hb_inj)] (hS' : IsClosedSurface (GluedSpace hb_inj))
     [hConn' : ConnectedSpace (GluedSpace hb_inj)]
     (hCrosscap : IsObtainedByAddingCrosscap S (GluedSpace hb_inj))
     (hinr_emb : IsClosedEmbedding (GluedSpace.inr hb_inj))
     (hS₁_cl : IsClosed (range (GluedSpace.inl hb_inj)))
-    (hS₂_cl : IsClosed (range (GluedSpace.inr hb_inj)))
-    (C_unp : Fin 1 → Set (GluedSpace hb_inj))
+    (hS₂_cl : IsClosed (range (GluedSpace.inr hb_inj))) (C_unp : Fin 1 → Set (GluedSpace hb_inj))
     (ι_unp : ↑(range (GluedSpace.inl hb_inj)) → S)
     (hSplit_unp : IsCappedSplit C_unp (range (GluedSpace.inl hb_inj)) (range (GluedSpace.inr
       hb_inj)) ι_unp ![Λ])
     (hC_unp_0 : C_unp 0 = GluedSpace.inr hb_inj '' bd MobiusBand)
     (hι_unp_inl : ∀ (y : ↑(univ \ Λ)), ι_unp ⟨GluedSpace.inl hb_inj y, ⟨y, rfl⟩⟩ = ↑y)
     (hS12_inter : (range (GluedSpace.inl hb_inj)) ∩ (range (GluedSpace.inr hb_inj)) = C_unp 0)
-    (g_unp : S → (GluedSpace hb_inj))
-    (f_unp : (GluedSpace hb_inj) → S)
+    (g_unp : S → (GluedSpace hb_inj)) (f_unp : (GluedSpace hb_inj) → S)
     (hg_unp_mem : ∀ (y : S) (hy : y ∈ (univ \ Λ)), g_unp y = GluedSpace.inl hb_inj ⟨y, hy⟩)
-    (hg_unp_cont : ContinuousOn g_unp (univ \ Λ))
-    (hfg_unp_inv : LeftInvOn f_unp g_unp (univ \ Λ))
+    (hg_unp_cont : ContinuousOn g_unp (univ \ Λ)) (hfg_unp_inv : LeftInvOn f_unp g_unp (univ \ Λ))
     (hf_unp_cont' : ContinuousOn f_unp (g_unp '' (univ \ Λ)))
     (hH₁_U : (liftDrawingOn hK_comp hg_unp_cont hf_unp_cont' hfg_unp_inv H hHU).U = g_unp '' H.U)
     (hH₁_V : (liftDrawingOn hK_comp hg_unp_cont hf_unp_cont' hfg_unp_inv H hHU).V = g_unp '' H.V)
     (hH₁_sub_S₁ : (liftDrawingOn hK_comp hg_unp_cont hf_unp_cont' hfg_unp_inv H hHU).U ⊆ (range
       (GluedSpace.inl hb_inj)))
-    (ha_K : ∀ (i : Fin φ), a i ∈ (univ \ Λ))
-    (hb_K : ∀ (i : Fin φ), b i ∈ (univ \ Λ))
+    (ha_K : ∀ (i : Fin φ), a i ∈ (univ \ Λ)) (hb_K : ∀ (i : Fin φ), b i ∈ (univ \ Λ))
     (ha'_V : ∀ i : Fin φ, g_unp (a i) ∈ (liftDrawingOn hK_comp hg_unp_cont hf_unp_cont'
       hfg_unp_inv H hHU).V)
     (hb'_V : ∀ i : Fin φ, g_unp (b i) ∈ (liftDrawingOn hK_comp hg_unp_cont hf_unp_cont'

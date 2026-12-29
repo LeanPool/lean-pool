@@ -879,6 +879,19 @@ private theorem distinct_rerouting_rays_avoid_each_other
   exact hwne e he hz f hf hzf hef (ray_eq hx₀ hp.2.1 hq.2.1 hp.2.2.2.1 hq.2.2.2.1 hp.2.2.1
     hq.2.2.1 (unitInterval.pos_iff_ne_zero.mpr ht) (unitInterval.pos_iff_ne_zero.mpr ht') h2)
 
+/-- An edge of a surface forest that joins `a` and `c` is a line with the ends `a` and `c`. -/
+private theorem isLineWithEnds_closure_of_isLink [T2Space S] {H : Drawing S}
+    (hH : IsSurfaceForest H) {e : Set S} {a c : S} (hl : H.toGraph.IsLink e a c) :
+    IsLineWithEnds (closure e) a c := by
+  obtain ⟨u, v, -, hcap, hline⟩ := edge_line_of_forest hH.2 hl.1
+  have h1 := hl.2.2.2
+  rw [hcap] at h1
+  rcases pair_eq_pair_iff.mp h1 with ⟨h2, h3⟩ | ⟨h2, h3⟩
+  · rw [← h2, ← h3]
+    exact hline
+  · rw [← h2, ← h3]
+    exact hline.symm
+
 /-- **The step of (4.4) at one root.** Let `T` be a component of the forest `L`, with the point `z`
 on `bd(Σ)`, and let `N` be a flat open set around `T`. If the only vertex of `H` on `T` is `z`, and
 the edges of `H` split as in `SplitEdge`, then we can change `H` inside `N` so that it meets `T`
@@ -1024,14 +1037,7 @@ theorem exists_root_step (hS : IsSurface S) {L : Drawing S} {φ : S' → S}
         · exact hline
         · exact hline.symm
       · rw [hMn e hz]
-        obtain ⟨u, v, -, hcap, hline⟩ := edge_line_of_forest hH.2 hl.1
-        have h1 := hl.2.2.2
-        rw [hcap] at h1
-        rcases pair_eq_pair_iff.mp h1 with ⟨h2, h3⟩ | ⟨h2, h3⟩
-        · rw [← h2, ← h3]
-          exact hline
-        · rw [← h2, ← h3]
-          exact hline.symm) (fun e he q hq => by
+        exact isLineWithEnds_closure_of_isLink hH hl) (fun e he q hq => by
       by_cases hz : z ∈ closure e
       · rw [hMs e hz] at hq
         rcases hq.1 with h1 | h1
@@ -1073,16 +1079,7 @@ theorem exists_root_step (hS : IsSurface S) {L : Drawing S} {φ : S' → S}
           · exact h1 _
           · exact h2 _
       · rw [hMn e hz]
-        obtain ⟨u, v, -, hcap, hline⟩ := edge_line_of_forest hH.2 hl.1
-        have h1 := hl.2.2.2
-        rw [hcap] at h1
-        have hline' : IsLineWithEnds (closure e) a c := by
-          rcases pair_eq_pair_iff.mp h1 with ⟨h2, h3⟩ | ⟨h2, h3⟩
-          · rw [← h2, ← h3]
-            exact hline
-          · rw [← h2, ← h3]
-            exact hline.symm
-        obtain ⟨p, hp⟩ := exists_path_of_line hline'
+        obtain ⟨p, hp⟩ := exists_path_of_line (isLineWithEnds_closure_of_isLink hH hl)
         exact ⟨p, p, hp, hp, Path.Homotopic.refl _⟩)
   have hYN : Y ⊆ N := fun q hq => (hYM q hq).1
   have hMY : ∀ e ∈ H.E, M e ⊆ closure e ∪ Y := fun e he q hq => by

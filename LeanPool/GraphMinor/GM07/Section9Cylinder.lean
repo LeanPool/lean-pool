@@ -1722,13 +1722,11 @@ private theorem pulled_disc_sides_meet_along_candidate
 theorem lemma_9_3_claim_2 {S Z : Type u} [TopologicalSpace S] [T2Space S]
     [TopologicalSpace Z] [T2Space Z] [ConnectedSpace Z]
     (hCS_Z : IsClosedSurface Z) (hSphZ : IsSphere Z) {j : S → Z} (hj : IsClosedEmbedding j)
-    (G : Drawing S) {F₁ F₂ barI₁ barI₂ : Set S} {u v z : S} {r m : ℕ}
-    (hDisj : Disjoint F₁ F₂)
+    (G : Drawing S) {F₁ F₂ barI₁ barI₂ : Set S} {u v z : S} {r m : ℕ} (hDisj : Disjoint F₁ F₂)
     (hbarI₁_norm : G.IsNormal barI₁) (hbarI₂_norm : G.IsNormal barI₂)
     (hbarI₁_ends : IsLineWithEnds barI₁ u z) (hbarI₂_ends : IsLineWithEnds barI₂ z v)
     (hu : u ∈ barI₁ ∩ F₂) (hbarI₁_disj : Disjoint barI₁ F₁)
-    (hv : v ∈ barI₂ ∩ F₁) (hbarI₂_disj : Disjoint barI₂ F₂)
-    (h2r : 2 * r ≤ m)
+    (hv : v ∈ barI₂ ∩ F₁) (hbarI₂_disj : Disjoint barI₂ F₂) (h2r : 2 * r ≤ m)
     (hbarI₁_ncard : (G.V ∩ barI₁).ncard = r) (hbarI₂_ncard : (G.V ∩ barI₂).ncard = m - r)
     (hmin : ∀ F : Set S, G.IsNormal F → IsLine F → (F ∩ F₁).Nonempty → (F ∩ F₂).Nonempty →
       m ≤ (G.V ∩ F).ncard)
@@ -1745,8 +1743,7 @@ theorem lemma_9_3_claim_2 {S Z : Type u} [TopologicalSpace S] [T2Space S]
     (hD₁_in_E₂ : D₁ ⊆ discInt E₂) (hE₂_in_E₁ : E₂ ⊆ discInt E₁)
     (hD₂_in_E₁' : D₂ ⊆ discInt E₁') (hE₁'_in_E₂' : E₁' ⊆ discInt E₂')
     (hbarI₁_in_E₁ : j '' barI₁ ⊆ discInt E₁) (hbarI₂_in_E₂' : j '' barI₂ ⊆ discInt E₂')
-    (hjz_D₃ : j z ∈ discInt D₃)
-    (hk12 : r ≤ maxDisjointPaths G F₁ F₂) :
+    (hjz_D₃ : j z ∈ discInt D₃) (hk12 : r ≤ maxDisjointPaths G F₁ F₂) :
     let P : Fin 3 → Set Z := ![D₁, D₂, D₃]
     let hP : ∀ i, IsClosedDisc (P i) := fun i => by
       fin_cases i

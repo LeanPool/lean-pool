@@ -287,6 +287,49 @@ theorem exists_society_maps {α : Type v} {β : Type w} {G : Graph α β} {H : D
   choose ψ ψ' h using hparts
   exact ⟨Pd, ψ, ψ', hPs, hPE, hPV, h⟩
 
+omit [T2Space S] in
+/-- A point of a subdrawing that is a vertex of the drawing is a vertex of the subdrawing. -/
+private theorem mem_V_of_isSubdrawing {P H : Drawing S} (hP : P.IsSubdrawing H) {z : S}
+    (hz : z ∈ P.U) (hzV : z ∈ H.V) : z ∈ P.V := by
+  by_contra hn
+  obtain ⟨e, he, hze⟩ := P.exists_edge_of_mem hz hn
+  exact edge_notMem_V (hP.2 he) hze hzV
+
+omit [T2Space S] in
+/-- Two subdrawings without common edges meet only at vertices. -/
+private theorem mem_V_of_mem_two_subdrawings {P Q H : Drawing S} (hP : P.IsSubdrawing H)
+    (hQ : Q.IsSubdrawing H) (hE : Disjoint P.E Q.E) {x : S} (hxP : x ∈ P.U) (hxQ : x ∈ Q.U) :
+    x ∈ H.V := by
+  by_contra hn
+  obtain ⟨e, he, hxe⟩ := P.exists_edge_of_mem hxP fun h => hn (hP.1 h)
+  obtain ⟨f, hf, hxf⟩ := Q.exists_edge_of_mem hxQ fun h => hn (hQ.1 h)
+  have heq := H.edge_eq_of_mem (hP.2 he) (hQ.2 hf) hxe hxf
+  subst heq
+  exact disjoint_left.mp hE he hf
+
+omit [T2Space S] in
+/-- The parts of a drawing that belong to the societies of a segregation cover the drawing. -/
+private theorem iUnion_segregation_parts_eq {α : Type v} {β : Type w} {G : Graph α β}
+    {H : Drawing S} (η : SpanEmbedding H G) {S_seg : Set (Society α β)}
+    (hseg : IsThreeSegregation G S_seg) {Pd : Society α β → Drawing S}
+    (hPs : ∀ S₀, (Pd S₀).IsSubdrawing H)
+    (hPE : ∀ S₀, (Pd S₀).E = {e | e ∈ H.E ∧ η.eMap e ∈ E(S₀.G)})
+    (hPV : ∀ S₀ ∈ S_seg, (Pd S₀).V = {v | v ∈ H.V ∧ η.vMap v ∈ V(S₀.G)}) :
+    (⋃ i : S_seg, (Pd i.val).U) = H.U := by
+  apply subset_antisymm (iUnion_subset fun i : S_seg => (hPs i.val).U_subset)
+  intro z hz
+  by_cases hzV : z ∈ H.V
+  · obtain ⟨S₀, hS₀, h⟩ := seg_vertex η hseg hzV
+    refine mem_iUnion.mpr ⟨⟨S₀, hS₀⟩, (Pd S₀).V_subset_U ?_⟩
+    rw [hPV S₀ hS₀]
+    exact ⟨hzV, h⟩
+  · obtain ⟨e, he, hze⟩ := H.exists_edge_of_mem hz hzV
+    obtain ⟨S₀, hS₀, h⟩ := seg_edge η hseg he
+    have heP : e ∈ (Pd S₀).E := by
+      rw [hPE]
+      exact ⟨he, h⟩
+    exact mem_iUnion.mpr ⟨⟨S₀, hS₀⟩, (Pd S₀).closure_subset_U heP (subset_closure hze)⟩
+
 /-- **The first step of the proof of (6.5).** See the module docstring. -/
 theorem union_drawing_65 {α : Type v} {β : Type w} {G : Graph α β} {H : Drawing S} {Δ : Set S}
     (hΔ : IsClosedDisc Δ) (hbdΔ : subBd Δ = discBd Δ) (hHΔ : H.U ⊆ Δ) (hHbd : H.U ∩ subBd Δ ⊆ H.V)
@@ -325,9 +368,7 @@ theorem union_drawing_65 {α : Type v} {β : Type w} {G : Graph α β} {H : Draw
   have hPU_V : ∀ S₀ ∈ S_seg, ∀ z ∈ (Pd S₀).U, z ∈ H.V → z ∈ {v | v ∈ H.V ∧ η.vMap v ∈ V(S₀.G)} := by
     intro S₀ hS₀ z hz hzV
     rw [← hPV S₀ hS₀]
-    by_contra hn
-    obtain ⟨e, he, hze⟩ := (Pd S₀).exists_edge_of_mem hz hn
-    exact edge_notMem_V ((hPs S₀).2 he) hze hzV
+    exact mem_V_of_isSubdrawing (hPs S₀) hz hzV
   -- A point of one part that goes into the disc of another society is a shared vertex.
   have hcross : ∀ i j : S_seg, i ≠ j → ∀ z ∈ (Pd i.val).U, ψ i z ∈ α_disc j.val →
       z ∈ barPart η i.val ∧ η.vMap z ∈ j.val.Ω.bar := by
@@ -358,15 +399,11 @@ theorem union_drawing_65 {α : Type v} {β : Type w} {G : Graph α β} {H : Draw
       by_cases hij : i = j
       · rw [hij]
       have hne : i.val ≠ j.val := fun h => hij (Subtype.ext h)
-      have hxV : x ∈ H.V := by
-        by_contra hn
-        obtain ⟨e, he, hxe⟩ := (Pd i.val).exists_edge_of_mem hxi fun h => hn ((hPs i.val).1 h)
-        obtain ⟨f, hf, hxf⟩ := (Pd j.val).exists_edge_of_mem hxj fun h => hn ((hPs j.val).1 h)
-        have heq := H.edge_eq_of_mem ((hPs i.val).2 he) ((hPs j.val).2 hf) hxe hxf
-        rw [hPE] at he hf
-        subst heq
-        exact disjoint_left.mp (hseg.1.edge_disjoint i.val i.property j.val j.property hne) he.2
-            hf.2
+      have hxV : x ∈ H.V := mem_V_of_mem_two_subdrawings (hPs i.val) (hPs j.val)
+        (disjoint_left.mpr fun e he hf => by
+          rw [hPE] at he hf
+          exact disjoint_left.mp (hseg.1.edge_disjoint i.val i.property j.val j.property hne) he.2
+            hf.2) hxi hxj
       have hi := hPU_V i.val i.property x hxi hxV
       have hj := hPU_V j.val j.property x hxj hxV
       obtain ⟨h₅, h₆⟩ := hseg.1.vertex_inter_subset i.val i.property j.val j.property hne ⟨hi.2,
@@ -387,20 +424,7 @@ theorem union_drawing_65 {α : Type v} {β : Type w} {G : Graph α β} {H : Draw
       have h₇ := hηv hX.1 hX'.1 h₆
       rw [(h₁ i).left hz, ← hzz, (h₁ j).left hz']
       exact h₇)
-  have hcover : (⋃ i : S_seg, (Pd i.val).U) = H.U := by
-    apply subset_antisymm (iUnion_subset fun i : S_seg => (hPs i.val).U_subset)
-    intro z hz
-    by_cases hzV : z ∈ H.V
-    · obtain ⟨S₀, hS₀, h⟩ := seg_vertex η hseg hzV
-      refine mem_iUnion.mpr ⟨⟨S₀, hS₀⟩, (Pd S₀).V_subset_U ?_⟩
-      rw [hPV S₀ hS₀]
-      exact ⟨hzV, h⟩
-    · obtain ⟨e, he, hze⟩ := H.exists_edge_of_mem hz hzV
-      obtain ⟨S₀, hS₀, h⟩ := seg_edge η hseg he
-      have heP : e ∈ (Pd S₀).E := by
-        rw [hPE]
-        exact ⟨he, h⟩
-      exact mem_iUnion.mpr ⟨⟨S₀, hS₀⟩, (Pd S₀).closure_subset_U heP (subset_closure hze)⟩
+  have hcover := iUnion_segregation_parts_eq η hseg hPs hPE hPV
   rw [hcover] at hΦ
   have hHc : IsCompact H.U := hΔ.isCompact.of_isClosed_subset H.isClosed_U hHΔ
   let H' := mapD hΦ hHc H subset_rfl
@@ -497,17 +521,13 @@ theorem union_drawing_65 {α : Type v} {β : Type w} {G : Graph α β} {H : Draw
         obtain ⟨S₁, hS₁, h₆⟩ := seg_edge η hseg heH
         by_cases hii : S₁ = S₀
         · exact hii ▸ h₆
-        · have heP : e.val ∈ (Pd S₁).E := by
-            rw [hPE]
-            exact ⟨heH, h₆⟩
+        · have heP : e.val ∈ (Pd S₁).E := by rw [hPE]; exact ⟨heH, h₆⟩
           have hzU : z ∈ (Pd S₁).U := (Pd S₁).closure_subset_U heP (subset_closure hz)
           have h₇ : ψ ⟨S₁, hS₁⟩ z ∈ α_disc S₀ := hΦi ⟨S₁, hS₁⟩ hzU ▸ h₅ (mem_image_of_mem Φ hz)
           have h₈ := hcross ⟨S₁, hS₁⟩ i₀ (fun h => hii (congrArg Subtype.val h)) z hzU h₇
           exact absurd h₈.1.1 (edge_notMem_V heH hz)
       · rintro h₅ _ ⟨y, hy, rfl⟩
-        have heP : e.val ∈ (Pd S₀).E := by
-          rw [hPE]
-          exact ⟨heH, h₅⟩
+        have heP : e.val ∈ (Pd S₀).E := by rw [hPE]; exact ⟨heH, h₅⟩
         have hyU : y ∈ (Pd S₀).U := (Pd S₀).closure_subset_U heP (subset_closure hy)
         rw [hΦi i₀ hyU]
         exact h₂ i₀ hyU
