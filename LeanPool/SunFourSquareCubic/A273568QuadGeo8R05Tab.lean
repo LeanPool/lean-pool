@@ -3644,7 +3644,7 @@ noncomputable def flagTab : BTree Nat :=
     ["400az14/8z24/4z22/1z59/8z34/8z49/8z139/20001z57/4z40/4z21/8z26/"]))) (.node (.leaf
     certificateQuadGeo8R05TabMask172) (.leaf (sunMask% ["1z86/400000004z30/4z18/1z16/"]))))
     (.node (.node (.leaf
-    0x10000400000000000200000000000000000000000000000000000000000000000004000000000100000000000000000)
+    (sunMask% ["100004z11/2z49/40000000001z17/"]))
     (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0)))))) (.node (.node (.node (.node (.node (.leaf
     certificateQuadGeo8R05TabMask173) (.leaf certificateQuadGeo8R05TabMask174)) (.node (.leaf
     certificateQuadGeo8R05TabMask175) (.leaf certificateQuadGeo8R05TabMask176))) (.node (.node

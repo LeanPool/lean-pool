@@ -1418,7 +1418,8 @@ noncomputable def quadGeo2R03NegZC20 : List Nat :=
   [70283, 31755, 0, 79682, 17076, 25251, 22534, 17367, 108846, 24077, 59791, 41344, 105865, 52474,
     45006, 71439, 184968, 92040, 78922, 102927, 64582, 77428, 62068, 109546, 115679, 60725, 52384,
     102660, 103921, 197135, 204536, 131658, 247390]
-private theorem eq20 : m17 ||| fastAccum 5865 maskTab 15 pool (1, 2, 4) (1, 3, -8) (1, 1, 0) quadGeo2R03NegZC20 =
+private theorem eq20 :
+  m17 ||| fastAccum 5865 maskTab 15 pool (1, 2, 4) (1, 3, -8) (1, 1, 0) quadGeo2R03NegZC20 =
   m20 := by decide +kernel
 private theorem sp20 : fastSparse 18 24 m20 maskTab R03.flagTab = true := by decide +kernel
 private noncomputable def c21 : List Nat :=

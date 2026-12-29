@@ -2377,7 +2377,8 @@ noncomputable def quadGeo6R00NegZC80 : List Nat :=
     214730, 72178, 84818, 72419, 84926, 84930, 145220, 79499, 18458, 153953, 73030, 214737, 79720,
     73370, 61731, 79885, 214754, 27066, 85813, 85089, 47459, 214661, 85110, 74630, 136038, 75157,
     85219, 85260, 80133, 75266, 80160, 85268, 118871]
-private theorem eq80 : m64 ||| fastAccum 8265 maskTab 15 pool (0, 1, 3) (-3, -3, -4) (1, 1, 0) quadGeo6R00NegZC80
+private theorem eq80 :
+  m64 ||| fastAccum 8265 maskTab 15 pool (0, 1, 3) (-3, -3, -4) (1, 1, 0) quadGeo6R00NegZC80
   = m80 := by decide +kernel
 private noncomputable def c81 : List Nat :=
   [38259, 88355, 9079, 9113, 22375, 75561, 27477, 75602, 9223, 63229, 63293, 88913, 213711,

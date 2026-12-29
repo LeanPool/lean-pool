@@ -1308,7 +1308,8 @@ private noncomputable def m84 : Nat := certificateQuadGeo2R09PosXMask87
 
 /-- Ordered certificate data `quadGeo2R09PosXC0` for the quad geo2r09pos x case. -/
 noncomputable def quadGeo2R09PosXC0 : List Nat := []
-private theorem eq0 : 0 ||| fastAccum 5865 maskTab 15 pool (4, 1, 2) (1, 0, 0) (0, 1, 1) quadGeo2R09PosXC0 = m0
+private theorem eq0 :
+  0 ||| fastAccum 5865 maskTab 15 pool (4, 1, 2) (1, 0, 0) (0, 1, 1) quadGeo2R09PosXC0 = m0
   := by decide +kernel
 private noncomputable def c1c0 : List Nat :=
   [63768, 22266, 16829, 63805, 22395, 33943, 72378, 114173, 95826, 142, 22564, 33557, 44190,

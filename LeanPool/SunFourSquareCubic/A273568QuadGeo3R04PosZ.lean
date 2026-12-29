@@ -1332,7 +1332,8 @@ noncomputable def quadGeo3R04PosZC6 : List Nat :=
     8452, 70431, 36630, 110374, 45751, 123140, 52920, 181794, 8607, 1020, 92804, 22232, 81991,
     116819, 54689, 62093, 111469, 303755, 232238, 219691, 4155, 132075, 152654, 105523, 208716,
     164137, 31033, 254834, 148797, 280343, 178253, 156276]
-private theorem eq6 : m2 ||| fastAccum 7395 maskTab 15 pool (2, 1, 4) (5, 5, 8) (1, 1, 0) quadGeo3R04PosZC6 = m6
+private theorem eq6 :
+  m2 ||| fastAccum 7395 maskTab 15 pool (2, 1, 4) (5, 5, 8) (1, 1, 0) quadGeo3R04PosZC6 = m6
   := by decide +kernel
 private theorem sp6 : fastSparse 18 30 m6 maskTab R04.flagTab = true := by decide +kernel
 private noncomputable def c7 : List Nat :=
