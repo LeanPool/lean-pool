@@ -95,6 +95,9 @@ local instance compatibilityTensorNormalizationPolynomialAlgebra :
     Algebra S[X] (S ⊗[C] integralClosure C[X] N) :=
   bridgeTensorNormalizationPolynomialAlgebra C S N
 
+-- Find scalar actions on tensor products through the algebra structures first.
+attribute [local instance high] Algebra.toSMul
+
 /-- The algebra structure from `C` to `(integralClosure C[X] N)` used in the exact constant
     extension finite place compatibility construction. -/
 local instance compatibilityOldNormalizationConstantAlgebra :
@@ -361,8 +364,6 @@ theorem exactConstantExtensionUpstairsFinitePlace_eq_compatibleNormalizationTran
       (heightOneSpectrumEquivOfAlgEquiv e q).asIdeal =
         q.asIdeal.comap e.symm := rfl
   rw [hActualIdeal, hDirectIdeal]
-  rw [show qTensor.asIdeal = q.asIdeal.comap
-      (finiteFieldConstantExtensionIntegralClosureAlgEquiv C S N) by rfl]
   ext x
   change finiteFieldConstantExtensionIntegralClosureAlgEquiv C S N
       (eNorm.symm x) ∈ q.asIdeal ↔ e.symm x ∈ q.asIdeal
@@ -650,8 +651,6 @@ theorem exactConstantExtensionCompatibleBaseFinitePlace_under_original
       (ExactConstantExtension C N S) x)) ∈ qTensor.asIdeal ↔
     finiteFieldConstantExtensionIntegralClosureRingHom C S N x ∈ q.asIdeal
   let eTensor := finiteFieldConstantExtensionIntegralClosureAlgEquiv C S N
-  have hTensorIdeal : qTensor.asIdeal = q.asIdeal.comap eTensor := rfl
-  rw [hTensorIdeal]
   change eTensor (eNorm.symm (eBase (finiteIntegralClosureMap C N
       (ExactConstantExtension C N S) x))) ∈ q.asIdeal ↔
     finiteFieldConstantExtensionIntegralClosureRingHom C S N x ∈ q.asIdeal
