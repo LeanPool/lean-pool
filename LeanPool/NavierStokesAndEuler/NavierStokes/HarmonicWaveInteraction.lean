@@ -40,18 +40,18 @@ open scoped Topology ContDiff BigOperators ComplexConjugate
 variable {D : Type} [NormedAddCommGroup D] [NormedSpace ℝ D]
 
 omit [NormedAddCommGroup D] [NormedSpace ℝ D] in
-@[simp] theorem coeff_add (a b : Coefficients D) (j : ℤ) (x : D) :
+theorem coeff_add (a b : Coefficients D) (j : ℤ) (x : D) :
     (a + b) j x = a j x + b j x := rfl
 
 omit [NormedAddCommGroup D] [NormedSpace ℝ D] in
-@[simp] theorem coeff_sub (a b : Coefficients D) (j : ℤ) (x : D) :
+theorem coeff_sub (a b : Coefficients D) (j : ℤ) (x : D) :
     (a - b) j x = a j x - b j x := rfl
 
 omit [NormedAddCommGroup D] [NormedSpace ℝ D] in
-@[simp] theorem coeff_neg (a : Coefficients D) (j : ℤ) (x : D) : (-a) j x = -a j x := rfl
+theorem coeff_neg (a : Coefficients D) (j : ℤ) (x : D) : (-a) j x = -a j x := rfl
 
 omit [NormedAddCommGroup D] [NormedSpace ℝ D] in
-@[simp] theorem coeff_zero (j : ℤ) (x : D) : (0 : Coefficients D) j x = 0 := rfl
+theorem coeff_zero (j : ℤ) (x : D) : (0 : Coefficients D) j x = 0 := rfl
 
 omit [NormedAddCommGroup D] [NormedSpace ℝ D] in
 @[simp] theorem constant_mul (f : D → ℂ) (a : Coefficients D) (j : ℤ) (x : D) :
