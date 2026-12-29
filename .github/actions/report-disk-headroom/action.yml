@@ -4,19 +4,32 @@ description: >-
   this job, and warn on main when little is left. The whole-pool build and
   its archives grow with the pool while the runner's disk does not; this is
   the figure that says how far the next "No space left on device" is.
+inputs:
+  wait-for-cleanup:
+    description: Wait for and verify the cleanup before using the reclaimed space.
+    default: 'false'
 runs:
   using: composite
   steps:
-    - name: Report the lowest free disk space of this job
+    - name: Check cleanup outcome
+      if: inputs.wait-for-cleanup == 'true'
       shell: bash
       run: |
-        cleanup_log="$RUNNER_TEMP/disk-cleanup.log"
-        if [ -f "$cleanup_log" ]; then
-          cat "$cleanup_log"
-          if ! grep -q '^Disk cleanup finished' "$cleanup_log"; then
-            echo "::warning title=Disk cleanup incomplete::The free-disk-space action could not delete all the software it names. Its log is above."
+        status="$RUNNER_TEMP/disk-cleanup.status"
+        if timeout 300 bash -c 'until [ -s "$1" ]; do sleep 1; done' _ "$status"; then
+          cat "$RUNNER_TEMP/disk-cleanup.log"
+          if [ "$(cat "$status")" = 0 ]; then
+            exit 0
           fi
+        else
+          cat "$RUNNER_TEMP/disk-cleanup.log"
         fi
+        echo "::error::Runner disk cleanup failed or did not finish within five minutes."
+        exit 1
+    - name: Report the lowest free disk space of this job
+      if: inputs.wait-for-cleanup != 'true'
+      shell: bash
+      run: |
         samples="$RUNNER_TEMP/free-disk-samples.txt"
         lowest=$(grep -E '^ *[0-9]+$' "$samples" 2> /dev/null | sort -n | head -n 1 || true)
         if [ -z "$lowest" ]; then

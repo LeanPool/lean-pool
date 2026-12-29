@@ -211,6 +211,24 @@ def test_failures_and_corrupt_receipts_are_rechecked(repository: Path) -> None:
     assert _run(repository)[0].misses == 3
 
 
+def test_scoped_validation_drops_malformed_receipt_keys(repository: Path) -> None:
+    """A bad key does not interrupt a scoped run or discard valid receipts."""
+    directory = repository / ".lake/validation-cache/v1"
+    previous = ValidationCache(repository, directory)
+    previous.check("lint", ["LeanPool.B"], lambda: [])
+    previous.save()
+    path = directory / "passes.json"
+    saved = json.loads(path.read_text())
+    saved["receipts"]["lint"] = saved["receipts"]["lint:LeanPool.B"]
+    path.write_text(json.dumps(saved))
+
+    scoped = ValidationCache(repository, directory, units=frozenset({"A"}))
+    scoped.keep_unchecked(lint=False)
+    scoped.check("declarations", ["LeanPool.A"], lambda: [])
+    scoped.save()
+    assert read_receipts(path).keys() == {"lint:LeanPool.B", "declarations:LeanPool.A"}
+
+
 def test_added_deleted_sources_change_coverage(repository: Path) -> None:
     """New files are checked and deleted units are removed from the cache."""
     _run(repository)

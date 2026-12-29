@@ -61,6 +61,7 @@ import os
 import re
 import subprocess
 import sys
+from itertools import batched
 from pathlib import Path
 
 try:
@@ -108,12 +109,6 @@ NON_INPUTS = re.compile(
 )
 PROJECT_CONTENT = re.compile(r"LeanPool/(?!projects/)([A-Za-z]\w*)(?:\.lean|/.+)")
 PROJECT_CARD = re.compile(r"LeanPool/projects/[^/]+\.yaml")
-# The keywords are optional because a long module name may follow them on a line
-# of its own. A line of prose that starts with a module only adds that project.
-POOL_IMPORT = (
-    r"^[[:space:]]*((public[[:space:]]+)?(meta[[:space:]]+)?import[[:space:]]+"
-    r"(all[[:space:]]+)?)?LeanPool\.[^.[:space:]]+"
-)
 # A dependency scan can require a build for these known review entry points.
 # Every other Python path needs a build because imports may be dynamic.
 REVIEW_ONLY_PYTHON = {
@@ -345,27 +340,44 @@ def dirty_projects(changed_files: list[str], known: set[str]) -> set[str]:
     return dirty
 
 
-def project_imports() -> dict[str, set[str]]:
-    """Map each project to the other projects that its sources import.
-
-    Read from the text, so an import inside a comment counts as well. That can
-    only add a project to what a job compiles and checks.
-    """
-    listing = subprocess.run(
-        ["git", "grep", "-I", "-o", "-E", POOL_IMPORT, "--", "LeanPool/*.lean"],
-        stdout=subprocess.PIPE,
+def imported_modules(paths: tuple[Path, ...]) -> list[list[str]]:
+    """Read direct imports using the pinned Lean toolchain, without elaboration."""
+    names = [path.as_posix() for path in paths]
+    if any("\n" in name or "\r" in name for name in names):
+        raise ValueError("Lean import parser cannot read a multiline path")
+    parsed = subprocess.run(
+        ["lean", "--deps-json", "--stdin"],
+        input="\n".join(names) + "\n",
+        capture_output=True,
         text=True,
-        check=False,
+        check=True,
     )
-    if listing.returncode > 1:  # 1 means that nothing matched
-        raise subprocess.CalledProcessError(listing.returncode, "git grep")
+    results = json.loads(parsed.stdout)["imports"]
+    imports = []
+    for path, result in zip(paths, results, strict=True):
+        if result["errors"] or result["result"] is None:
+            raise ValueError(
+                f"could not parse the imports of {path}: {result['errors']}"
+            )
+        modules = [entry["module"] for entry in result["result"]["imports"]]
+        if not all(isinstance(module, str) for module in modules):
+            raise ValueError(f"invalid import data for {path}")
+        imports.append(modules)
+    return imports
+
+
+def project_imports(sources: dict[str, list[Path]]) -> dict[str, set[str]]:
+    """Map each project to its direct dependencies on other pool projects."""
+    owners = {path: project for project, paths in sources.items() for path in paths}
     imports: dict[str, set[str]] = {}
-    for line in listing.stdout.splitlines():
-        path, _, statement = line.partition(":")
-        project = path.split("/")[1].removesuffix(".lean")
-        imported = statement.rpartition("LeanPool.")[2]
-        if imported != project:
-            imports.setdefault(project, set()).add(imported)
+    for paths in batched(owners, 2048):
+        for path, modules in zip(paths, imported_modules(paths), strict=True):
+            project = owners[path]
+            for module in modules:
+                prefix, _, remainder = module.partition(".")
+                imported = remainder.split(".", 1)[0]
+                if prefix == "LeanPool" and imported in sources and imported != project:
+                    imports.setdefault(project, set()).add(imported)
     return imports
 
 
@@ -418,10 +430,17 @@ def affected_projects(
     projects = {name for name in touched if name is not None}
     if touched != projects or not projects <= sources.keys():
         return set()
-    imports = {
-        project: imported & sources.keys()
-        for project, imported in project_imports().items()
-    }
+    try:
+        imports = project_imports(sources)
+    except (
+        OSError,
+        subprocess.SubprocessError,
+        ValueError,
+        TypeError,
+        KeyError,
+    ) as error:
+        print(f"warning: falling back to a pool build: {error}", file=sys.stderr)
+        return set()
     importers: dict[str, set[str]] = {}
     for project, imported in imports.items():
         for name in imported:

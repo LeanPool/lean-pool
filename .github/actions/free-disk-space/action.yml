@@ -15,6 +15,10 @@ description: >-
   compressed filesystem, where the pool build takes under a third of its size.
   Run it after the checkout and before the first cache restore; Workflow
   Lint enforces that.
+inputs:
+  defer-cleanup:
+    description: Complete the first pool-cache restore before checking cleanup.
+    default: 'false'
 runs:
   using: composite
   steps:
@@ -45,13 +49,17 @@ runs:
           /opt/pipx
           /home/runner/.rustup
       run: |
+        status="$RUNNER_TEMP/disk-cleanup.status"
+        rm -f -- "$status"
         (
           set -euo pipefail
+          trap 'printf "%s\n" "$?" > "$status.tmp"; mv -- "$status.tmp" "$status"' EXIT
           docker system prune --all --force > /dev/null &
+          docker_pid=$!
           printf '%s\n' /usr/local/lib/android/sdk/* "$LEAN_POOL_CLEANUP_PATHS" \
             | sudo xargs -d '\n' -r -n 1 -P 0 rm -rf --
           sudo rm -rf /usr/local/lib/android
-          wait
+          wait "$docker_pid"
           df -h /
           echo "Disk cleanup finished after $SECONDS seconds."
         ) > "$RUNNER_TEMP/disk-cleanup.log" 2>&1 < /dev/null &
@@ -91,3 +99,8 @@ runs:
       run: |
         nohup sh -c 'while :; do df -B1 --output=avail / | tail -n 1; sleep 10; done' \
           > "$RUNNER_TEMP/free-disk-samples.txt" 2> /dev/null < /dev/null &
+    - name: Check disk cleanup
+      if: inputs.defer-cleanup != 'true'
+      uses: ./.github/actions/report-disk-headroom
+      with:
+        wait-for-cleanup: 'true'
