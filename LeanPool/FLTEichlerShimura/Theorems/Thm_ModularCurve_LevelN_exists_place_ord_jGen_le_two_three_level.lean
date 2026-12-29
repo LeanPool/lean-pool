@@ -244,7 +244,7 @@ theorem jsub_mem (c : ℂ) : (fun τ : ℍ => LevelN.jAnalytic τ - c) ∈ Level
     funext τ
     simp [LevelN.coe_jGen, Algebra.algebraMap_eq_smul_one]
   rw [this]
-  exact (LevelN.jGen M - algebraMap ℂ (LevelN.ring M) c).2
+  exact (LevelN.jGen M - algebraMap ℂ (LevelN.ring M) c).property
 
 omit [IsFractionRing (↥(ring M)) K] in
 omit [NeZero M] in

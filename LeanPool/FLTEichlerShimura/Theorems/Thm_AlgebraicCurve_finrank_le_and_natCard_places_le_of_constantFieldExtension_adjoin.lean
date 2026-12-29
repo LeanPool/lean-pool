@@ -123,7 +123,7 @@ variable [Algebra F E] [Algebra k E] [IsScalarTower k K' E] [IsScalarTower k F E
 theorem exists_mul_aeval_eq (l : K'⟮t⟯) :
     ∃ p q : Polynomial K', Polynomial.aeval t q ≠ 0 ∧ (l : L) * Polynomial.aeval t q =
       Polynomial.aeval t p := by
-  obtain ⟨r, s, hrs⟩ := (IntermediateField.mem_adjoin_simple_iff K' (l : L)).mp l.2
+  obtain ⟨r, s, hrs⟩ := (IntermediateField.mem_adjoin_simple_iff K' (l : L)).mp l.property
   by_cases hs : Polynomial.aeval t s = 0
   · refine ⟨0, 1, by simp, ?_⟩
     rw [hrs, hs, div_zero, zero_mul, map_zero]
@@ -281,40 +281,42 @@ theorem natCard_places_le (y : F) (hy : Transcendental k y) [FiniteDimensional k
     · intro h; by_contra h'; have := h1.mp (by omega); omega
   obtain ⟨D, hD, -⟩ := AlgebraicCurve.HasPrincipalDivisors.exists_divisor (K := k) u hu
   have hfin_pos : Finite {P : AlgebraicCurve.Place k F // 0 < P.ord u} := by
-    apply Finite.of_injective (fun P => (⟨P.1, by
-      rw [Finsupp.mem_support_iff, hD]; exact P.2.ne'⟩ : D.support))
+    apply Finite.of_injective (fun P => (⟨P.val, by
+      rw [Finsupp.mem_support_iff, hD]; exact P.property.ne'⟩ : D.support))
     intro P₁ P₂ h; exact Subtype.ext (congrArg (fun z : D.support => (z : AlgebraicCurve.Place k F))
       h)
   have hfin_neg : Finite {P : AlgebraicCurve.Place k F // P.ord u < 0} := by
-    apply Finite.of_injective (fun P => (⟨P.1, by
-      rw [Finsupp.mem_support_iff, hD]; exact P.2.ne⟩ : D.support))
+    apply Finite.of_injective (fun P => (⟨P.val, by
+      rw [Finsupp.mem_support_iff, hD]; exact P.property.ne⟩ : D.support))
     intro P₁ P₂ h; exact Subtype.ext (congrArg (fun z : D.support => (z : AlgebraicCurve.Place k F))
       h)
   constructor
   · let f : {P : AlgebraicCurve.Place K' E // 0 < P.ord (algebraMap F E u)} →
         {P : AlgebraicCurve.Place k F // 0 < P.ord u} := fun P =>
-      ⟨(hcomap P.1 P.2.ne').choose,
-        (hsign_pos P.1 _ (hcomap P.1 P.2.ne').choose_spec).mp P.2⟩
+      ⟨(hcomap P.val P.property.ne').choose,
+        (hsign_pos P.val _ (hcomap P.val P.property.ne').choose_spec).mp P.property⟩
     suffices hf : Function.Injective f from
       ⟨Finite.of_injective f hf, Nat.card_le_card_of_injective f hf⟩
     intro P₁ P₂ h
     apply Subtype.ext
-    have h' := congrArg (fun z : {P : AlgebraicCurve.Place k F // 0 < P.ord u} => z.1) h
-    exact huniq _ P₁.1 P₂.1 (hcomap P₁.1 P₁.2.ne').choose_spec.symm
-      (by rw [show (hcomap P₁.1 P₁.2.ne').choose = (hcomap P₂.1 P₂.2.ne').choose from h']
-          exact (hcomap P₂.1 P₂.2.ne').choose_spec.symm)
+    have h' := congrArg (fun z : {P : AlgebraicCurve.Place k F // 0 < P.ord u} => z.val) h
+    exact huniq _ P₁.val P₂.val (hcomap P₁.val P₁.property.ne').choose_spec.symm
+      (by rw [show (hcomap P₁.val P₁.property.ne').choose =
+            (hcomap P₂.val P₂.property.ne').choose from h']
+          exact (hcomap P₂.val P₂.property.ne').choose_spec.symm)
   · let f : {P : AlgebraicCurve.Place K' E // P.ord (algebraMap F E u) < 0} →
         {P : AlgebraicCurve.Place k F // P.ord u < 0} := fun P =>
-      ⟨(hcomap P.1 P.2.ne).choose,
-        (hsign_neg P.1 _ (hcomap P.1 P.2.ne).choose_spec).mp P.2⟩
+      ⟨(hcomap P.val P.property.ne).choose,
+        (hsign_neg P.val _ (hcomap P.val P.property.ne).choose_spec).mp P.property⟩
     suffices hf : Function.Injective f from
       ⟨Finite.of_injective f hf, Nat.card_le_card_of_injective f hf⟩
     intro P₁ P₂ h
     apply Subtype.ext
-    have h' := congrArg (fun z : {P : AlgebraicCurve.Place k F // P.ord u < 0} => z.1) h
-    exact huniq _ P₁.1 P₂.1 (hcomap P₁.1 P₁.2.ne).choose_spec.symm
-      (by rw [show (hcomap P₁.1 P₁.2.ne).choose = (hcomap P₂.1 P₂.2.ne).choose from h']
-          exact (hcomap P₂.1 P₂.2.ne).choose_spec.symm)
+    have h' := congrArg (fun z : {P : AlgebraicCurve.Place k F // P.ord u < 0} => z.val) h
+    exact huniq _ P₁.val P₂.val (hcomap P₁.val P₁.property.ne).choose_spec.symm
+      (by rw [show (hcomap P₁.val P₁.property.ne).choose =
+            (hcomap P₂.val P₂.property.ne).choose from h']
+          exact (hcomap P₂.val P₂.property.ne).choose_spec.symm)
 
 omit [IsAlgClosed k] [CharZero k] in
 theorem finiteDimensional_adjoin_of_coe_eq [FiniteDimensional K'⟮t⟯ E] (x : E) (hx : (x : L) = t) :
