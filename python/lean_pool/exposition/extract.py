@@ -16,7 +16,8 @@ import shutil
 import subprocess
 import tempfile
 import time
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from collections.abc import Callable
+from concurrent.futures import Future, ThreadPoolExecutor, as_completed
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
@@ -37,6 +38,14 @@ GLOBAL_INPUTS = (
 # Build options reach the extractor through all consumed module artifacts.
 # Missing public artifacts conservatively retain the build configuration.
 BUILD_CONFIGURATION = "lakefile.toml"
+# Failures of one project's own extraction: Lean exited with an error, was
+# stopped at the time limit, or wrote unusable output. An `OSError` is the
+# machine's failure and is never attributed to a project.
+PROJECT_FAILURES = (
+    subprocess.CalledProcessError,
+    subprocess.TimeoutExpired,
+    ValueError,
+)
 COMPILED = Path(".lake/build/lib/lean")
 
 
@@ -182,10 +191,48 @@ class Extraction:
     seconds: float
 
 
+@dataclass
+class Failure:
+    """One project whose extraction failed, and how long it ran."""
+
+    project: str
+    seconds: float
+    reason: str
+
+
+class ProjectError(Exception):
+    """Carry a project's failed extraction to the loop that decides its effect."""
+
+    def __init__(self, failure: Failure, error: Exception) -> None:
+        """Keep the original error so that a failed run still raises it."""
+        super().__init__(f"{failure.project}: {failure.reason}")
+        self.failure = failure
+        self.error = error
+
+
+def describe(error: Exception) -> str:
+    """Say in one line why a project's extraction failed."""
+    if isinstance(error, subprocess.TimeoutExpired):
+        return f"stopped at the time limit of {error.timeout:.0f} seconds"
+    if isinstance(error, subprocess.CalledProcessError):
+        return f"Lean exited with status {error.returncode}"
+    return str(error)
+
+
 def extract_project(
-    root: Path, cache: Path, project: str, digest: str, lean: str, refresh: bool
+    root: Path,
+    cache: Path,
+    project: str,
+    digest: str,
+    lean: str,
+    refresh: bool,
+    seconds: float | None = None,
 ) -> Extraction:
-    """Reuse a verified output pair or run Lean in this project's own environment."""
+    """Reuse a verified output pair or run Lean in this project's own environment.
+
+    Lean is stopped after ``seconds``. The elan proxy replaces itself with the
+    compiler, so stopping the child process stops the extraction.
+    """
     started = time.monotonic()
     directory = cache / project / digest
     if not refresh and cache_valid(directory, digest):
@@ -199,10 +246,17 @@ def extract_project(
         command += [str(staging / name) for name in OUTPUTS] + [f"LeanPool.{project}"]
         try:
             with (staging / "extract.log").open("w") as log:
-                subprocess.run(command, cwd=root, stdout=log, stderr=log, check=True)
+                subprocess.run(
+                    command,
+                    cwd=root,
+                    stdout=log,
+                    stderr=log,
+                    check=True,
+                    timeout=seconds,
+                )
             validate_output(staging / OUTPUTS[0], {"id", "m"})
             validate_output(staging / OUTPUTS[1], {"m", "c"})
-        except (subprocess.CalledProcessError, OSError, ValueError):
+        except (*PROJECT_FAILURES, OSError):
             shutil.copyfile(staging / "extract.log", directory.parent / "failed.log")
             LOGGER.exception(
                 "%s failed; log: %s", project, directory.parent / "failed.log"
@@ -237,20 +291,32 @@ def combine(results: list[Extraction], destinations: tuple[Path, Path]) -> None:
                 temporary.unlink(missing_ok=True)
 
 
-def prune_cache(cache: Path, results: list[Extraction]) -> None:
-    """Save only current projects and their current generation in the CI cache."""
+def prune_cache(
+    cache: Path, results: list[Extraction], failed: list[Failure] | None = None
+) -> None:
+    """Save only current projects and their current generation in the CI cache.
+
+    A project left out of this run keeps its directory, which holds the log of
+    its failed extraction.
+    """
     retained = {result.directory for result in results}
+    current = {result.project for result in results}
+    current.update(failure.project for failure in failed or [])
     for path in cache.iterdir():
         if path.is_dir():
             for generation in path.iterdir():
                 if generation.is_dir() and generation not in retained:
                     shutil.rmtree(generation)
-            if path.name not in {result.project for result in results}:
+            if path.name not in current:
                 shutil.rmtree(path)
 
 
 def write_timings(
-    destination: Path | None, started: float, results: list[Extraction], state: str
+    destination: Path | None,
+    started: float,
+    results: list[Extraction],
+    state: str,
+    failed: list[Failure] | None = None,
 ) -> None:
     """Keep atomic progress diagnostics even if another project never finishes."""
     if destination is None:
@@ -260,6 +326,9 @@ def write_timings(
         "seconds": time.monotonic() - started,
         "state": state,
         "projects": [asdict(item) for item in sorted(results, key=lambda x: x.project)],
+        "failed": [
+            asdict(item) for item in sorted(failed or [], key=lambda x: x.project)
+        ],
     }
     with tempfile.NamedTemporaryFile(
         mode="w", dir=destination.parent, delete=False
@@ -273,6 +342,52 @@ def write_timings(
             temporary.unlink(missing_ok=True)
 
 
+def attempt(
+    root: Path,
+    cache: Path,
+    project: str,
+    digest: str,
+    lean: str,
+    refresh: bool,
+    seconds: float | None,
+) -> Extraction:
+    """Extract one project and time the failure of its own extraction."""
+    started = time.monotonic()
+    try:
+        return extract_project(root, cache, project, digest, lean, refresh, seconds)
+    except PROJECT_FAILURES as error:
+        elapsed = time.monotonic() - started
+        failure = Failure(project, elapsed, describe(error))
+        raise ProjectError(failure, error) from error
+
+
+def gather(
+    futures: list[Future[Extraction]],
+    results: list[Extraction],
+    failed: list[Failure],
+    max_omitted: int,
+    report: Callable[[str], None],
+) -> None:
+    """Wait for every extraction, then raise the failure that stops the run.
+
+    Completed siblings of a failed project stay cached for the next run, so
+    nothing is cancelled.
+    """
+    failure: Exception | None = None
+    for future in as_completed(futures):
+        try:
+            results.append(future.result())
+        except ProjectError as error:
+            failed.append(error.failure)
+            if len(failed) > max_omitted:
+                failure = failure or error.error
+        except Exception as error:
+            failure = failure or error
+        report("failed" if failure else "in_progress")
+    if failure is not None:
+        raise failure
+
+
 def run_extraction(
     root: Path,
     cache: Path,
@@ -281,14 +396,31 @@ def run_extraction(
     lean: str = "lean",
     refresh: bool = False,
     timings: Path | None = None,
+    project_seconds: float | None = None,
+    max_omitted: int = 0,
+    failed: list[Failure] | None = None,
 ) -> list[Extraction]:
-    """Extract every indexed project, reusing only matching content-addressed data."""
+    """Extract every indexed project, reusing only matching content-addressed data.
+
+    Each project's Lean process is stopped after ``project_seconds``. Up to
+    ``max_omitted`` projects whose own extraction fails are left out of the
+    published output; one more fails the run with that project's error. Every
+    failed project is appended to ``failed``, also when the run fails. The
+    defaults set no limit and publish only when every project succeeds.
+    """
     if jobs < 1:
         raise ValueError("jobs must be positive")
+    if max_omitted < 0:
+        raise ValueError("max_omitted cannot be negative")
     started = time.monotonic()
     results: list[Extraction] = []
+    failed = [] if failed is None else failed
+
+    def report(state: str) -> None:
+        write_timings(timings, started, results, state, failed)
+
     try:
-        write_timings(timings, started, results, "in_progress")
+        report("in_progress")
         names = projects(root)
         digests: dict[Path, str] = {}
         fingerprints = {name: fingerprint(root, name, digests) for name in names}
@@ -296,38 +428,35 @@ def run_extraction(
         with ThreadPoolExecutor(max_workers=jobs) as executor:
             futures = [
                 executor.submit(
-                    extract_project,
+                    attempt,
                     root,
                     cache,
                     name,
                     fingerprints[name],
                     lean,
                     refresh,
+                    project_seconds,
                 )
                 for name in names
             ]
-            failure: Exception | None = None
-            for future in as_completed(futures):
-                try:
-                    results.append(future.result())
-                except Exception as error:
-                    failure = failure or error
-                write_timings(
-                    timings, started, results, "failed" if failure else "in_progress"
-                )
-            if failure is not None:
-                raise failure
+            gather(futures, results, failed, max_omitted, report)
         results.sort(key=lambda result: result.project)
         combine(results, destinations)
-        prune_cache(cache, results)
-        write_timings(timings, started, results, "complete")
+        prune_cache(cache, results, failed)
+        report("complete")
         return results
     except BaseException:
         try:
-            write_timings(timings, started, results, "failed")
+            report("failed")
         except Exception:
             LOGGER.exception("Could not write failed extraction timings")
         raise
+
+
+def optional_seconds(name: str) -> float | None:
+    """Read a time limit from the environment; unset or empty means no limit."""
+    value = os.environ.get(name, "")
+    return float(value) if value else None
 
 
 def main() -> None:
@@ -347,23 +476,49 @@ def main() -> None:
     parser.add_argument(
         "--refresh", action="store_true", help="Re-extract even valid cache hits"
     )
+    parser.add_argument(
+        "--project-seconds",
+        type=float,
+        default=optional_seconds("EXTRACT_PROJECT_SECONDS"),
+        help="Stop one project's Lean process after this long (default: no limit)",
+    )
+    parser.add_argument(
+        "--max-omitted",
+        type=int,
+        default=int(os.environ.get("EXTRACT_MAX_OMITTED", "0")),
+        help="Publish without up to this many projects whose extraction failed",
+    )
     arguments = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="exposition: %(message)s")
     started = time.monotonic()
-    results = run_extraction(
-        Path.cwd(),
-        arguments.cache.resolve(),
-        (arguments.declarations, arguments.commands),
-        arguments.jobs,
-        arguments.lean,
-        arguments.refresh,
-        Path(".lake/exposition-timings.json"),
-    )
+    failed: list[Failure] = []
+    try:
+        results = run_extraction(
+            Path.cwd(),
+            arguments.cache.resolve(),
+            (arguments.declarations, arguments.commands),
+            arguments.jobs,
+            arguments.lean,
+            arguments.refresh,
+            Path(".lake/exposition-timings.json"),
+            arguments.project_seconds,
+            arguments.max_omitted,
+            failed,
+        )
+    finally:
+        for failure in sorted(failed, key=lambda item: item.project):
+            print(
+                "::warning title=Exposition extraction failed::"
+                f"{failure.project}: {failure.reason} "
+                f"(ran {failure.seconds:.0f} seconds)",
+                flush=True,
+            )
     LOGGER.info(
-        "Finished in %.1fs; %d/%d cache hits",
+        "Finished in %.1fs; %d/%d cache hits; %d left out",
         time.monotonic() - started,
         sum(item.cached for item in results),
         len(results),
+        len(failed),
     )
 
 

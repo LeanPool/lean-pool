@@ -23,6 +23,12 @@ until API documentation and exposition both pass validation. `/SOURCE_SHA` and
 `/deployments/<commit>.txt` identify the published revision. A manual dispatch
 on another branch produces build artifacts but cannot publish Pages.
 
+The exposition is published without a project whose extraction runs for two
+hours or fails, up to three projects. The `Extract declarations` step names each
+in a warning on the run's page, and the next run tries it again. Before this
+rule one such project withheld the whole site for a week (from December 23,
+2026).
+
 ## Incremental analysis
 
 The pinned doc-gen fork implements interproject linking from upstream

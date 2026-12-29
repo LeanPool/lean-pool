@@ -155,7 +155,16 @@ CI uploads `exposition-extraction-diagnostics`, containing per-project wall time
 cache-hit flags, and extraction logs. Local timings are in
 `.lake/exposition-timings.json`; failed process logs are retained next to the
 project's cache generations. This makes cold-run hotspots measurable without
-changing extraction semantics or skipping projects.
+changing extraction semantics.
+
+By default every project must be extracted, with no time limit; the
+verification workflow runs this way. `--project-seconds` (or
+`EXTRACT_PROJECT_SECONDS`) stops one project's Lean process at a limit, and
+`--max-omitted` (or `EXTRACT_MAX_OMITTED`) publishes without up to that many
+projects whose own extraction was stopped, exited with an error or wrote
+unusable output. Each is named in a warning and under `failed` in the timings,
+and is tried again by the next run. One failure more fails the run, and so does
+any failure of the machine. Only the daily publication sets both.
 
 The local SumDifferenceExponent smoke test produced identical SHA-256 hashes
 for both output files on cold extraction, cache reuse, and forced refresh.

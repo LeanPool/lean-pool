@@ -182,6 +182,13 @@ jobs:
       env:
         LEAN_CMD: /home/runner/.elan/bin/lean
         EXTRACT_JOBS: '2'
+        # One project whose extraction never ended withheld the whole site
+        # for a week from December 23, 2026. A project stopped at the limit,
+        # or whose extraction fails, is left out of this publication and named
+        # in a warning; a fourth fails the run. The slowest project needs 78
+        # minutes, and three stopped projects still fit the job's time limit.
+        EXTRACT_PROJECT_SECONDS: '7200'
+        EXTRACT_MAX_OMITTED: '3'
       run: ~/.elan/bin/lake env bash scripts/exposition/extract-all.sh exposition-dump.jsonl exposition-commands.jsonl
     - name: Save project extraction cache
       id: extraction-cache-save
