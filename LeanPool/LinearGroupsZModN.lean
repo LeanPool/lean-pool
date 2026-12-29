@@ -16,16 +16,13 @@ public import LeanPool.LinearGroupsZModN.FiniteRing
 /-!
 # The orders of GL(n) and SL(n) over finite commutative rings and strong approximation for SL(n, Z)
 
-Source: doi:10.1007/978-0-387-27226-9
+Source: url:https://github.com/mycaule/lean-pool/tree/f78082ba099dbf7406c7359baecf06fb01c6d655/LeanPool/LinearGroupsZModN
 Authors: Michel Hua
 Status: verified
 Main declarations: `LeanPool.LinearGroupsZModN.card_GL_finite`,
   `LeanPool.LinearGroupsZModN.card_SL_finite`,
   `LeanPool.LinearGroupsZModN.card_isUnimodular_finite`,
-  `LeanPool.LinearGroupsZModN.map_surjective_of_surjective`,
-  `LeanPool.LinearGroupsZModN.index_ker_map_eq`,
-  `LeanPool.LinearGroupsZModN.exists_col_eq_of_surjective`,
-  `LeanPool.LinearGroupsZModN.card_GL_of_isLocalHom`,
+  `LeanPool.LinearGroupsZModN.index_ker_map_eq`, `LeanPool.LinearGroupsZModN.card_GL_of_isLocalHom`,
   `LeanPool.LinearGroupsZModN.card_SL_mul_of_isLocalHom`,
   `LeanPool.LinearGroupsZModN.card_GL_zmod_prime_pow`,
   `LeanPool.LinearGroupsZModN.card_SL_zmod_prime_pow`, `LeanPool.LinearGroupsZModN.card_GL_zmod`,
@@ -75,9 +72,9 @@ For `n = 2`, this gives the index `N³ ∏_{p ∣ N} (1 - p⁻²)` of Mathlib's
   the modulus by the Chinese remainder theorem, and the closed forms in `ℚ`, from Mathlib's
   order of `GL(n, 𝔽_p)` and Euler's product for the totient.
 * `LeanPool.LinearGroupsZModN.Surjective`: surjectivity of `SL(ι, A) → SL(ι, B)` for every
-  finite index type, by induction on the size, and the case `ℤ → ℤ/N`. The induction uses the
-  pooled semilocal stable range theorem `IsCoprime.exists_isUnit_add_mul` and elementary matrices
-  `1 + u vᵀ` with `v · u = 0`.
+  finite index type, by induction on the size, and the case `ℤ → ℤ/N`. The column reduction
+  uses the pooled semilocal unit lemma `IsCoprime.exists_isUnit_add_mul` and Tau Ceti's
+  elementary action on unimodular rows and lifting of elementary matrices.
 * `LeanPool.LinearGroupsZModN.Index`: the index of the principal congruence subgroup.
 * `LeanPool.LinearGroupsZModN.Unimodular`: Jordan's totient counts unimodular vectors for `N ≥ 1`,
   and with `n ≥ 2` each vector lifts to a column of a matrix of `SL(n, ℤ)`; the lifting is proved
@@ -86,15 +83,15 @@ For `n = 2`, this gives the index `N³ ∏_{p ∣ N} (1 - p⁻²)` of Mathlib's
   number of unimodular vectors for every finite commutative ring `R`, the case of a finite local
   ring, and the index of the kernel of `SL(n, A) → SL(n, R)`.
 
-Mathlib has the order of `GL(n, 𝔽_q)` and `SL(n, 𝔽_q)` over finite fields
-(`Matrix.card_GL_field`, `Matrix.card_SL_field`); Tau Ceti has the surjectivity of
-`SL(2, ℤ) → SL(2, ℤ/N)` and the equality `[SL(2, ℤ) : Γ(N)] = |SL(2, ℤ/N)|`
-(`CongruenceSubgroup.index_Gamma`), without the closed form. This project gives the orders over
-every finite commutative ring, the closed forms, and the surjectivity for every matrix size.
+Mathlib supplies the finite-field counts (`Matrix.card_GL_field`, `Matrix.card_SL_field`).
+The finite-ring formulas use these counts in the product over all maximal ideals and also give
+an explicit kernel index for every finite quotient in positive rank. Tau Ceti supplies the
+rank-two integer reduction and the corresponding index theorem, as well as the elementary
+row action used in the lifting proof. Tau Ceti's general special-linear and row-lifting
+theorems are available beyond the pinned revision.
 
-References: F. Diamond and J. Shurman, *A first course in modular forms*, Graduate Texts in
-Mathematics 228, Springer (2005), Section 1.2 and its exercises (the index of `Γ(N)` and the
-surjectivity of `SL(2, ℤ) → SL(2, ℤ/N)`); G. Shimura, *Introduction to the arithmetic theory of
-automorphic functions*, Princeton University Press (1971), Section 1.6. The statements for a
-general matrix size are classical.
+Diamond and Shurman, *A First Course in Modular Forms*, Graduate Texts in Mathematics 228,
+Springer (2005), Exercises 1.2.2(b) and 1.2.3(b), give the rank-two reduction and index for
+positive integer moduli. The counts over arbitrary finite rings and semilocal lifting extend
+beyond those exercises.
 -/

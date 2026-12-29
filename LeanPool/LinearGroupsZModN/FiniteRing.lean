@@ -10,6 +10,7 @@ public import LeanPool.LinearGroupsZModN.Surjective
 public import LeanPool.LinearGroupsZModN.Unimodular
 public import Mathlib.RingTheory.Artinian.Module
 public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+import Mathlib.LinearAlgebra.Matrix.Unique
 
 /-!
 # The orders of `GL(n, R)` and `SL(n, R)` for a finite commutative ring `R`
@@ -140,22 +141,10 @@ variable (R) in
 theorem card_units_finite :
     (Nat.card Rˣ : ℚ) = (Nat.card R : ℚ) *
       ∏ m : MaximalSpectrum R, (1 - (Nat.card (R ⧸ m.asIdeal) : ℚ)⁻¹) := by
-  classical
-  have h : Nat.card Rˣ = Nat.card (RingHom.ker (residueMap R)) *
-      ∏ m : MaximalSpectrum R, (Nat.card (R ⧸ m.asIdeal) - 1) := by
-    rw [card_units_of_isLocalHom _ (residueMap_surjective R),
-      Nat.card_congr MulEquiv.piUnits.toEquiv, Nat.card_pi]
-    congr 1
-    refine Finset.prod_congr rfl fun m _ ↦ ?_
-    let _ : Field (R ⧸ m.asIdeal) := Ideal.Quotient.field m.asIdeal
-    exact Nat.card_units (R ⧸ m.asIdeal)
-  rw [h, card_eq_card_ker_residueMap_mul (R := R), Nat.cast_mul, Nat.cast_mul, mul_assoc,
-    Nat.cast_prod, Nat.cast_prod, ← Finset.prod_mul_distrib]
-  congr 1
-  refine Finset.prod_congr rfl fun m _ ↦ ?_
-  have h0 : (Nat.card (R ⧸ m.asIdeal) : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (card_quotient_ne_zero m)
-  rw [Nat.cast_sub (Nat.one_le_iff_ne_zero.mpr (card_quotient_ne_zero m)), mul_sub, mul_one,
-    mul_inv_cancel₀ h0, Nat.cast_one]
+  let unitsEquiv : GL (Fin 1) R ≃* Rˣ :=
+    Units.mapEquiv (Matrix.uniqueRingEquiv (m := Fin 1) (A := R)).toMulEquiv
+  rw [← Nat.card_congr unitsEquiv.toEquiv, card_GL_finite]
+  norm_num [Finset.Icc_self]
 
 variable (R) in
 /-- **The order of `SL(n, R)`:** `|SL(n, R)| = |R| ^ (n² - 1) ∏_m ∏_{i = 2}^{n} (1 - q_m⁻ⁱ)` for
@@ -188,9 +177,6 @@ variable (R : Type*) [CommRing R] [Finite R] [IsLocalRing R]
 theorem card_GL_of_isLocalRing (n : ℕ) :
     (Nat.card (GL (Fin n) R) : ℚ) = (Nat.card R : ℚ) ^ (n * n) *
       ∏ i ∈ Finset.Icc 1 n, (1 - ((Nat.card (IsLocalRing.ResidueField R) : ℚ) ^ i)⁻¹) := by
-  let _ : Unique (MaximalSpectrum R) :=
-    ⟨⟨⟨IsLocalRing.maximalIdeal R, inferInstance⟩⟩,
-      fun m ↦ MaximalSpectrum.ext (IsLocalRing.eq_maximalIdeal m.isMaximal)⟩
   rw [card_GL_finite, Fintype.prod_unique]
   rfl
 
@@ -199,9 +185,6 @@ theorem card_GL_of_isLocalRing (n : ℕ) :
 theorem card_SL_of_isLocalRing (n : ℕ) [NeZero n] :
     (Nat.card (SpecialLinearGroup (Fin n) R) : ℚ) = (Nat.card R : ℚ) ^ (n * n - 1) *
       ∏ i ∈ Finset.Icc 2 n, (1 - ((Nat.card (IsLocalRing.ResidueField R) : ℚ) ^ i)⁻¹) := by
-  let _ : Unique (MaximalSpectrum R) :=
-    ⟨⟨⟨IsLocalRing.maximalIdeal R, inferInstance⟩⟩,
-      fun m ↦ MaximalSpectrum.ext (IsLocalRing.eq_maximalIdeal m.isMaximal)⟩
   rw [card_SL_finite, Fintype.prod_unique]
   rfl
 
@@ -239,35 +222,27 @@ theorem card_isUnimodular_finite (R : Type*) [CommRing R] [Finite R]
     (Nat.card {v : Fin n → R // Module.IsUnimodular R v} : ℚ) = (Nat.card R : ℚ) ^ n *
       ∏ m : MaximalSpectrum R, (1 - ((Nat.card (R ⧸ m.asIdeal) : ℚ) ^ n)⁻¹) := by
   classical
-  have hsurj : Function.Surjective
-      ((residueMap R : R →+ ∀ m : MaximalSpectrum R, R ⧸ m.asIdeal).compLeft (Fin n)) := fun x ↦ by
-    choose y hy using fun i ↦ residueMap_surjective R (x i)
-    exact ⟨y, funext hy⟩
-  have key := card_preimage_of_surjective _ hsurj {x | ∀ m, (fun i ↦ x i m) ≠ 0}
-  have hne (m : MaximalSpectrum R) :
-      Nat.card {x : Fin n → R ⧸ m.asIdeal // x ≠ 0} = Nat.card (R ⧸ m.asIdeal) ^ n - 1 := by
+  let nonzeroReductions (x : Fin n → ∀ m : MaximalSpectrum R, R ⧸ m.asIdeal) : Prop :=
+    ∀ m, (fun i ↦ x i m) ≠ 0
+  have hprod : Nat.card {x // nonzeroReductions x} =
+      ∏ m : MaximalSpectrum R, (Nat.card (R ⧸ m.asIdeal) ^ n - 1) := by
+    let reorder :=
+      (Equiv.piComm (fun (_ : Fin n) (m : MaximalSpectrum R) ↦ R ⧸ m.asIdeal)).subtypeEquivOfSubtype
+        (p := fun x ↦ ∀ m, x m ≠ 0)
+    let separate : {x // nonzeroReductions x} ≃
+        ∀ m : MaximalSpectrum R, {v : Fin n → R ⧸ m.asIdeal // v ≠ 0} :=
+      reorder.trans (Equiv.subtypePiEquivPi (p := fun _ v ↦ v ≠ 0))
+    rw [Nat.card_congr separate, Nat.card_pi]
+    refine Finset.prod_congr rfl fun m _ ↦ ?_
     have := finite_quotient m
-    have h := Nat.card_congr (Equiv.optionSubtypeNe (0 : Fin n → R ⧸ m.asIdeal))
-    rw [Finite.card_option, Nat.card_fun, Nat.card_fin] at h
-    omega
-  have hprod : Nat.card {x : Fin n → ∀ m : MaximalSpectrum R, R ⧸ m.asIdeal //
-      ∀ m, (fun i ↦ x i m) ≠ 0} =
-        ∏ m : MaximalSpectrum R, (Nat.card (R ⧸ m.asIdeal) ^ n - 1) := by
-    let e : {x : Fin n → ∀ m : MaximalSpectrum R, R ⧸ m.asIdeal // ∀ m, (fun i ↦ x i m) ≠ 0} ≃
-        ∀ m : MaximalSpectrum R, {x : Fin n → R ⧸ m.asIdeal // x ≠ 0} :=
-      { toFun x m := ⟨fun i ↦ x.val i m, x.property m⟩
-        invFun y := ⟨fun i m ↦ (y m).val i, fun m ↦ (y m).property⟩
-        left_inv _ := rfl
-        right_inv _ := rfl }
-    rw [Nat.card_congr e, Nat.card_pi]
-    exact Finset.prod_congr rfl fun m _ ↦ hne m
+    rw [card_nonzero_vectors, Fintype.card_fin]
   have hcount : Nat.card {v : Fin n → R // Module.IsUnimodular R v} =
       (∏ m : MaximalSpectrum R, (Nat.card (R ⧸ m.asIdeal) ^ n - 1)) *
         Nat.card (RingHom.ker (residueMap R)) ^ n := by
-    rw [Nat.card_congr (kerCompLeftEquiv (residueMap R)), Nat.card_pi, Finset.prod_const,
-      Finset.card_univ, Fintype.card_fin] at key
-    rw [← hprod]
-    refine Eq.trans ?_ key
+    have count := card_preimage_compLeft_of_surjective (residueMap R) (residueMap_surjective R)
+      nonzeroReductions
+    rw [Fintype.card_fin, hprod] at count
+    rw [← count]
     exact Nat.card_congr (Equiv.subtypeEquivRight fun v ↦ isUnimodular_iff_forall_maximal v)
   rw [hcount, card_eq_card_ker_residueMap_mul (R := R), Nat.cast_mul, Nat.cast_mul, mul_pow,
     mul_comm, mul_assoc, Nat.cast_pow, Nat.cast_prod, Nat.cast_prod, ← Finset.prod_pow,

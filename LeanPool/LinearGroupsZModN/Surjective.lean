@@ -12,6 +12,7 @@ import Mathlib.Data.Fintype.Powerset
 import LeanPool.CommutativeAlgebraToolkit.SemilocalStableRange
 public import Mathlib.Data.Fintype.Option
 public import Mathlib.RingTheory.Int.Basic
+import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Stability.Surjective
 
 /-!
 # Lifting matrices of determinant one
@@ -19,24 +20,13 @@ public import Mathlib.RingTheory.Int.Basic
 Let `φ : A → B` be a surjective homomorphism of commutative rings, `B` with finitely many maximal
 ideals, for instance finite. For every finite index type `ι`, every matrix of determinant one over
 `B` is the image of a matrix of determinant one over `A`. The case `ℤ → ℤ/N` is the surjectivity of
-reduction `SL(ι, ℤ) → SL(ι, ℤ/N)`. This is classical; the proof here is by induction on the size,
-with only two kinds of matrices of determinant one:
+reduction `SL(ι, ℤ) → SL(ι, ℤ/N)`. The proof uses elementary row reduction from Tau Ceti,
+lifting of the elementary subgroup along `φ`, and induction on the index type.
 
-* `1 + e_s vᵀ` with `v_s = 0`, which adds to the coordinate `s` of a vector the combination `v · x`
-  of the other coordinates (`reach_rowOp`);
-* `1 + u e_sᵀ` with `u_s = 0`, which adds `x_s u` to a vector `x` (`reach_colOp`).
-
-Both have determinant `1` by the matrix determinant lemma, and both lift from `B` to `A` entry by
-entry, if zero is lifted to zero. The steps are:
-
-1. **Stable range one for `B`** is the pooled `IsCoprime.exists_isUnit_add_mul`: if `z x + y = 1`
-   in `B`, then `x + t y` is a unit for some `t`.
-2. **Columns** (`reach_single`): with at least two coordinates, the images of matrices of
-   determinant one over `A` carry every unimodular vector of `Bⁿ` to the basis vector `e_s`; the
-   last column of a matrix of determinant one is unimodular.
-3. **Blocks** (`mem_reductionRange_of_toBlocks`): a matrix of determinant one of the block shape
-   `[[C, 0], [r, 1]]` is `diag(C, 1) [[1, 0], [r, 1]]`, a product of images once `C` lifts.
-4. **Induction** on the index type (`Fintype.induction_empty_option`).
+1. The pooled semilocal unit lemma establishes the bound `TauCeti.HasStableRangeLE B 1`.
+2. The transposed elementary action sends any unimodular column to a standard basis vector.
+3. A determinant-one matrix of block shape `[[C, 0], [r, 1]]` then lifts as the product
+   `diag(C, 1) [[1, 0], [r, 1]]` once the smaller matrix `C` lifts.
 
 ## Main results
 
@@ -134,69 +124,38 @@ theorem reach_colOp (hφ : Function.Surjective φ) (s : ι) {u : ι → B} (hu :
   · subst hi; simp
   · simp [hi]
 
+private theorem stableRange_one [Finite (MaximalSpectrum B)] : TauCeti.HasStableRangeLE B 1 := by
+  refine TauCeti.hasStableRangeLE_iff_exists_sum_eq_one.mpr fun a b hab ↦ ?_
+  rw [Fin.sum_univ_two] at hab
+  have coprime : IsCoprime (a 0) (a 1) := ⟨b 0, b 1, by simpa [mul_comm] using hab⟩
+  obtain ⟨t, ht⟩ := coprime.exists_isUnit_add_mul
+  obtain ⟨d, hd⟩ := ht.exists_right_inv
+  refine ⟨fun _ ↦ t, fun _ ↦ d, ?_⟩
+  rw [Fin.sum_univ_one]
+  change (a 0 + a 1 * t) * d = 1
+  simpa only [mul_comm (a 1) t] using hd
+
 /-- **Unimodular vectors.** Let `φ : A → B` be surjective, `B` with finitely many maximal ideals.
 For two distinct coordinates `s ≠ j`, every unimodular vector of `B^ι` is carried to `e_s` by the
 image of a matrix of determinant one over `A`. -/
 theorem reach_single [Finite (MaximalSpectrum B)] (hφ : Function.Surjective φ) {s j : ι}
     (hj : j ≠ s) {c w : ι → B} (hw : w ⬝ᵥ c = 1) : Reach φ c (Pi.single s 1) := by
   classical
-  -- Step 1: make the `s`-coordinate a unit.
-  set w' := Function.update w s 0
-  have hsplit : w s * c s + w' ⬝ᵥ c = 1 := by
-    rw [← hw]
-    conv_rhs => rw [show w = w' + Pi.single s (w s) by
-      ext i; by_cases hi : i = s <;> simp [w', hi]]
-    rw [add_dotProduct, single_dotProduct, add_comm]
-  obtain ⟨t, ht⟩ := IsCoprime.exists_isUnit_add_mul ⟨w s, 1, by simpa using hsplit⟩
-  have hv : (t • w') s = 0 := by simp [w']
-  set a := c s + t * (w' ⬝ᵥ c)
-  set x₁ := c + ((t • w') ⬝ᵥ c) • Pi.single s (1 : B)
-  have hx₁s : x₁ s = a := by simp [x₁, a, smul_dotProduct]
-  obtain ⟨b, hab⟩ : ∃ b, a * b = 1 := ht.exists_right_inv
-  refine (reach_rowOp hφ s hv c).trans ?_
-  -- Step 2: clear the other coordinates.
-  set u₂ : ι → B := fun i ↦ if i = s then 0 else -(x₁ i * b)
-  have hu₂s : u₂ s = 0 := by simp [u₂]
-  have hx₂ : x₁ + x₁ s • u₂ = a • Pi.single s 1 := by
-    ext i
-    by_cases hi : i = s
-    · subst hi; simp [u₂, hx₁s]
-    · simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, u₂, hi, ↓reduceIte, hx₁s,
-        Pi.single_apply, mul_zero]
-      rw [mul_neg, mul_comm (x₁ i), ← mul_assoc, hab, one_mul,
-        add_neg_cancel]
-  refine (reach_colOp hφ s hu₂s x₁).trans ?_
-  rw [hx₂]
-  -- Step 3: turn `a e_s` into `e_s`, through the coordinate `j`.
-  have hj' : ∀ {r : B}, (r • Pi.single j (1 : B)) s = 0 := by simp [hj.symm]
-  refine (reach_colOp hφ s (hj' (r := (1 - a) * b)) _).trans ?_
-  have hx₃ : a • Pi.single s (1 : B) + (a • Pi.single s (1 : B)) s •
-      ((1 - a) * b) • Pi.single j (1 : B) =
-      a • Pi.single s 1 + (1 - a) • Pi.single j 1 := by
-    ext i
-    by_cases hi : i = j
-    · subst hi
-      simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Pi.single_eq_same, mul_one,
-        Pi.single_eq_of_ne hj]
-      rw [mul_comm (1 - a), ← mul_assoc, hab, one_mul]
-    · simp [hi]
-  rw [hx₃]
-  refine (reach_rowOp hφ s (v := Pi.single j 1) (by simp [hj.symm]) _).trans ?_
-  have hx₄ : a • Pi.single s (1 : B) + (1 - a) • Pi.single j 1 +
-      (Pi.single j (1 : B) ⬝ᵥ (a • Pi.single s (1 : B) + (1 - a) • Pi.single j 1)) •
-        Pi.single s 1 = Pi.single s 1 + (1 - a) • Pi.single j 1 := by
-    ext i
-    by_cases hi : i = s
-    · subst hi; simp [hj.symm]
-    · simp [hj, hi]
-  rw [hx₄]
-  refine (reach_colOp hφ s (hj' (r := -(1 - a))) _).trans ⟨1, one_mem _, ?_⟩
-  ext i
-  by_cases hi : i = s
-  · subst hi; simp [hj.symm]
-  · by_cases hij : i = j
-    · subst hij; simp [hi]
-    · simp [hi, hij]
+  have hcard : 2 ≤ Fintype.card ι := Fintype.one_lt_card_iff.mpr ⟨j, s, hj⟩
+  have hc : Module.IsUnimodular B c :=
+    TauCeti.Module.isUnimodular_pi_iff.mpr ⟨w, by
+      simpa only [dotProduct, mul_comm] using hw⟩
+  obtain ⟨e, he, hrow⟩ :=
+    (stableRange_one (B := B)).exists_vecMul_elementarySubgroup_eq_single hcard hc s
+  obtain ⟨lift, hlift, hmap⟩ := φ.exists_mem_elementarySubgroup_unitsMap_mapMatrix_eq hφ he
+  have hdet : (lift : Matrix ι ι A).det = 1 := by
+    exact congrArg Units.val (MonoidHom.mem_ker.mp (TauCeti.elementarySubgroup_le_ker_det hlift))
+  let g : SpecialLinearGroup ι A := ⟨(lift : Matrix ι ι A)ᵀ, by rw [det_transpose, hdet]⟩
+  refine ⟨SpecialLinearGroup.map φ g, ⟨g, rfl⟩, ?_⟩
+  have htranspose : (SpecialLinearGroup.map φ g : Matrix ι ι B) = (e : Matrix ι ι B)ᵀ :=
+    congrArg (fun u : GL ι B ↦ (u : Matrix ι ι B)ᵀ) hmap
+  rw [htranspose, mulVec_transpose]
+  exact hrow
 
 end Reach
 
@@ -269,15 +228,8 @@ theorem surjective_sum_unit [Finite (MaximalSpectrum B)] (hφ : Function.Surject
   change M ∈ reductionRange (α ⊕ Unit) φ
   set M' := (M : Matrix (α ⊕ Unit) (α ⊕ Unit) B)
   rcases isEmpty_or_nonempty α with hα | hα
-  · have h₁₂ : M'.toBlocks₁₂ = 0 := by
-      ext i
-      exact isEmptyElim i
-    refine mem_reductionRange_of_toBlocks hφ hP M h₁₂ ?_
-    have h := M.property
-    rw [show (M : Matrix (α ⊕ Unit) (α ⊕ Unit) B) = M' from rfl, ← fromBlocks_toBlocks M',
-      h₁₂, det_fromBlocks_zero₁₂, det_isEmpty, one_mul, det_unique] at h
-    ext ⟨⟩ ⟨⟩
-    exact h
+  · let _ : Subsingleton (α ⊕ Unit) := (Equiv.emptySum α Unit).injective.subsingleton
+    exact ⟨1, Subsingleton.elim _ _⟩
   · obtain ⟨a⟩ := hα
     set s : α ⊕ Unit := Sum.inr ()
     have hw : (fun i ↦ ((M⁻¹ : SpecialLinearGroup (α ⊕ Unit) B) :

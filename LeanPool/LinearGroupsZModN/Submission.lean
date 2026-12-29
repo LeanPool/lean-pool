@@ -36,12 +36,6 @@ public theorem problem_card_isUnimodular_finite :
         ∏ m : MaximalSpectrum R, (1 - ((Nat.card (R ⧸ m.asIdeal) : ℚ) ^ n)⁻¹) :=
   card_isUnimodular_finite
 
-public theorem problem_map_surjective_of_surjective :
-    ∀ {A B : Type*} [CommRing A] [CommRing B] {φ : A →+* B} [Finite (MaximalSpectrum B)],
-      Function.Surjective φ → ∀ (ι : Type*) [Fintype ι] [DecidableEq ι],
-        Function.Surjective (SpecialLinearGroup.map (n := ι) φ) :=
-  map_surjective_of_surjective
-
 public theorem problem_index_ker_map_eq :
     ∀ {A R : Type*} [CommRing A] [CommRing R] {φ : A →+* R} [Finite R]
       [Fintype (MaximalSpectrum R)], Function.Surjective φ → ∀ (n : ℕ) [NeZero n],
@@ -49,13 +43,6 @@ public theorem problem_index_ker_map_eq :
         ∏ m : MaximalSpectrum R, ∏ i ∈ Finset.Icc 2 n,
           (1 - ((Nat.card (R ⧸ m.asIdeal) : ℚ) ^ i)⁻¹) :=
   index_ker_map_eq
-
-public theorem problem_exists_col_eq_of_surjective :
-    ∀ {ι : Type*} [Fintype ι] [DecidableEq ι] {A B : Type*} [CommRing A] [CommRing B]
-      [Finite (MaximalSpectrum B)] {φ : A →+* B}, Function.Surjective φ → ∀ {s j : ι}, j ≠ s →
-      ∀ {c : ι → B}, Module.IsUnimodular B c →
-        ∃ γ : SpecialLinearGroup ι A, ∀ i, φ ((γ : Matrix ι ι A) i s) = c i :=
-  exists_col_eq_of_surjective
 
 public theorem problem_card_GL_of_isLocalHom :
     ∀ {n : Type*} [Fintype n] [DecidableEq n] {R S : Type*} [CommRing R] [CommRing S]

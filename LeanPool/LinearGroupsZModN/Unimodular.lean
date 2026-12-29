@@ -93,6 +93,24 @@ def kerCompLeftEquiv {S : Type*} [CommRing S] (ψ : R →+* S) :
   left_inv _ := rfl
   right_inv _ := rfl
 
+/-- Each vector in a prescribed set of reductions has the same number of lifts. -/
+theorem card_preimage_compLeft_of_surjective [Fintype ι] [Finite R] {S : Type*} [CommRing S]
+    (ψ : R →+* S) (hψ : Function.Surjective ψ) (P : (ι → S) → Prop) :
+    Nat.card {v : ι → R // P (ψ ∘ v)} =
+      Nat.card {x : ι → S // P x} * Nat.card (RingHom.ker ψ) ^ Fintype.card ι := by
+  classical
+  have h := card_preimage_of_surjective ((ψ : R →+ S).compLeft ι) hψ.comp_left {x | P x}
+  rw [Nat.card_congr (kerCompLeftEquiv ψ), Nat.card_pi, Finset.prod_const, Finset.card_univ] at h
+  exact h
+
+/-- The number of nonzero vectors over a finite type with zero. -/
+theorem card_nonzero_vectors [Fintype ι] {S : Type*} [Zero S] [Finite S] :
+    Nat.card {x : ι → S // x ≠ 0} = Nat.card S ^ Fintype.card ι - 1 := by
+  classical
+  have h := Nat.card_congr (Equiv.optionSubtypeNe (0 : ι → S))
+  rw [Finite.card_option, Nat.card_fun, Nat.card_eq_fintype_card (α := ι)] at h
+  omega
+
 /-- **Counting unimodular vectors along a surjective local homomorphism to a field:**
 `(|K| ^ |ι| - 1) |ker φ| ^ |ι|` of them. -/
 theorem card_isUnimodular_of_isLocalHom [Fintype ι] [Finite R] (hφ : Function.Surjective φ) :
@@ -100,17 +118,8 @@ theorem card_isUnimodular_of_isLocalHom [Fintype ι] [Finite R] (hφ : Function.
       (Nat.card K ^ Fintype.card ι - 1) * Nat.card (RingHom.ker φ) ^ Fintype.card ι := by
   classical
   have : Finite K := Finite.of_surjective φ hφ
-  have hsurj : Function.Surjective ((φ : R →+ K).compLeft ι) := fun x ↦ by
-    choose y hy using fun i ↦ hφ (x i)
-    exact ⟨y, funext hy⟩
-  have key := card_preimage_of_surjective _ hsurj {x | x ≠ 0}
-  rw [Nat.card_congr (kerCompLeftEquiv φ), Nat.card_pi] at key
-  simp only [Set.coe_ofPred, Set.mem_ofPred_eq, Finset.prod_const, Finset.card_univ] at key
-  have hne : Nat.card {x : ι → K // x ≠ 0} = Nat.card K ^ Fintype.card ι - 1 := by
-    have h := Nat.card_congr (Equiv.optionSubtypeNe (0 : ι → K))
-    rw [Finite.card_option, Nat.card_fun, Nat.card_eq_fintype_card (α := ι)] at h
-    omega
-  rw [← hne, ← key]
+  rw [← card_nonzero_vectors (S := K) (ι := ι),
+    ← card_preimage_compLeft_of_surjective φ hφ (fun x : ι → K ↦ x ≠ 0)]
   exact Nat.card_congr (Equiv.subtypeEquivRight fun v ↦ isUnimodular_iff_of_isLocalHom φ v)
 
 end Local
