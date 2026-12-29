@@ -2406,7 +2406,7 @@ private lemma reflBSeg_angle_eq {s : Seg} (hlen : 0 < s.len) :
       (⟨Real.cos (-s.angle - Real.pi / 3), Real.sin (-s.angle - Real.pi / 3)⟩ : ℂ) *
         (s.len : ℂ) := by
     apply Complex.ext <;> simp [mul_comm]
-  rw [hz, Complex.arg_mul_real hlen]; rfl
+  rw [hz, Complex.arg_mul_ofReal _ hlen]; rfl
 
 private lemma sumWeight_map_reflBSeg (F : List Seg) (w : ℝ → ℝ) :
     sumWeight w (F.map reflBSeg) = sumWeight (fun θ => w (reflBAngle θ)) F := by
