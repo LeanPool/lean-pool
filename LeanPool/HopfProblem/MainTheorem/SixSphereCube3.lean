@@ -188,7 +188,7 @@ private theorem SixSphereCube.cubeInteriorSphereHomeomorph_infty :
   rfl
 
 private def SixSphereCube.cubeSphereMap : C(Fin 6 → (unitInterval), StandardSphere) :=
-  (cubeInteriorSphereHomeomorph : C(OnePoint CubeInterior, StandardSphere)).comp
+  (cubeInteriorSphereHomeomorph.toContinuousMap : C(OnePoint CubeInterior, StandardSphere)).comp
     (collapseMap (Cube.boundary (Fin 6)) isClosed_cubeBoundary)
 
 @[simp]
@@ -225,7 +225,7 @@ private def
     C(StandardSphere, X) :=
   (collapseLift (Cube.boundary (Fin 6)) isClosed_cubeBoundary cubeBoundary_nonempty p.val x
         (fun u hu => p.property u hu)).comp
-    (cubeInteriorSphereHomeomorph.symm : C(StandardSphere, OnePoint CubeInterior))
+    (cubeInteriorSphereHomeomorph.symm.toContinuousMap : C(StandardSphere, OnePoint CubeInterior))
 
 private theorem SixSphereCube.factorMap_cubeSphereMap {X : Type*} [TopologicalSpace X] {x : X}
     (p : GenLoop (Fin 6) X x) (u : Fin 6 → (unitInterval)) :

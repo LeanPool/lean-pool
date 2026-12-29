@@ -150,7 +150,7 @@ private theorem PeriodTorusHigherHomology.homeomorphHomologyEquiv_symm_apply {X 
     [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) (n : ℕ)
     (a : SingularMayerVietoris.SingularHomology Y n) :
     (homeomorphHomologyEquiv e n).symm a =
-      SingularMayerVietoris.singularHomologyMap (e.symm : C(Y, X)) n a :=
+      SingularMayerVietoris.singularHomologyMap (e.symm.toContinuousMap : C(Y, X)) n a :=
   rfl
 
 @[simp]

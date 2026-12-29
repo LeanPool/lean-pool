@@ -60,10 +60,10 @@ theorem pull_bijective (p : C(E, X)) (s : C(X, E))
   ⟨pull_injective p s h,fun b => ⟨H.pull s b,by rw [← H.pull_comp,H.pull_homotopic h',H.pull_id]⟩⟩
 
 theorem pull_homeo (e : E ≃ₜ X) : Bijective (H.pull (e : C(E,X))) := by
-  apply pull_bijective _ (e.symm : C(X, E))
+  apply pull_bijective _ (e.symm.toContinuousMap : C(X, E))
   · rw [show ContinuousMap.comp (e : C(E,X)) e.symm = .id X from
       ContinuousMap.ext fun _ => e.apply_symm_apply _]
-  · rw [show ContinuousMap.comp (e.symm : C(X,E)) e = .id E from
+  · rw [show ContinuousMap.comp (e.symm.toContinuousMap : C(X,E)) e = .id E from
       ContinuousMap.ext fun _ => e.symm_apply_apply _]
 
 theorem VanishesAbove.pull {d} (h : VanishesAbove X d) (p : C(E, X)) (hp : Surjective (H.pull p)) :

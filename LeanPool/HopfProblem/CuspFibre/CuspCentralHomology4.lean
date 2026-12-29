@@ -1284,7 +1284,7 @@ private theorem CuspCentralHomology.compactPhaseCircleMap_coordinates (v : Fin 2
     (compactFibreTorusHomeomorph :
             C(ToricSpace.CompactFibreTorus, PeriodTorusHigherHomology.ProductTorus 2)).comp
         ((compactPhaseCircleMap v).comp
-          (circleCoordinateHomeomorph.symm : C(AddCircle (1 : ℝ), _root_.Circle))) =
+          (circleCoordinateHomeomorph.symm.toContinuousMap : C(AddCircle (1 : ℝ), _root_.Circle))) =
       PeriodTorusHigherHomology.coordinateCircleMap v := by
   apply ContinuousMap.ext
   intro z
@@ -1306,7 +1306,8 @@ private theorem CuspCentralHomology.compactPhaseCircleMap_positiveHomology (v : 
               1).comp
           ((SingularMayerVietoris.singularHomologyMap (compactPhaseCircleMap v) 1).comp
             (SingularMayerVietoris.singularHomologyMap
-              (circleCoordinateHomeomorph.symm : C(AddCircle (1 : ℝ), _root_.Circle)) 1)))
+              (circleCoordinateHomeomorph.symm.toContinuousMap : C(AddCircle
+                  (1 : ℝ), _root_.Circle)) 1)))
         (PeriodTorusHigherHomology.circleHomologyOneEquiv.symm 1) =
       _
   rw [← PeriodTorusHigherHomology.singularHomologyMap_comp, ←
@@ -1462,9 +1463,10 @@ private theorem CuspCentralHomology.additiveCirclePowerMap_homology_mo1973_14644
   simp [mul_comm]
 
 private theorem CuspCentralHomology.circlePowerMap_coordinate_mo1973_14645 (k : ℤ) :
-    (circleCoordinateHomeomorph : C(_root_.Circle, AddCircle (1 : ℝ))).comp (circlePowerMap k) =
+    (circleCoordinateHomeomorph.toContinuousMap : C(_root_.Circle, AddCircle (1 : ℝ))).comp
+        (circlePowerMap k) =
       (additiveCirclePowerMap_mo1973_14639 k).comp
-        (circleCoordinateHomeomorph : C(_root_.Circle, AddCircle (1 : ℝ))) := by
+        (circleCoordinateHomeomorph.toContinuousMap : C(_root_.Circle, AddCircle (1 : ℝ))) := by
   apply ContinuousMap.ext
   intro z
   exact circleCoordinateHomeomorph_zpow z k
@@ -1477,12 +1479,12 @@ private theorem CuspCentralHomology.unitCircleHomologyOneEquiv_circlePowerMap (k
   change
     PeriodTorusHigherHomology.circleHomologyOneEquiv
         (SingularMayerVietoris.singularHomologyMap
-          (circleCoordinateHomeomorph : C(_root_.Circle, AddCircle (1 : ℝ))) 1
+          (circleCoordinateHomeomorph.toContinuousMap : C(_root_.Circle, AddCircle (1 : ℝ))) 1
           (SingularMayerVietoris.singularHomologyMap (circlePowerMap k) 1 a)) =
       k *
         PeriodTorusHigherHomology.circleHomologyOneEquiv
           (SingularMayerVietoris.singularHomologyMap
-            (circleCoordinateHomeomorph : C(_root_.Circle, AddCircle (1 : ℝ))) 1 a)
+            (circleCoordinateHomeomorph.toContinuousMap : C(_root_.Circle, AddCircle (1 : ℝ))) 1 a)
   rw [← LinearMap.comp_apply, ← PeriodTorusHigherHomology.singularHomologyMap_comp,
     circlePowerMap_coordinate_mo1973_14645, PeriodTorusHigherHomology.singularHomologyMap_comp,
     LinearMap.comp_apply]
@@ -2558,7 +2560,8 @@ private theorem CuspCentralHomology.BaseCover.circleBoundaryMap_coe (z : Circle)
   rfl
 
 private def CuspCentralHomology.BaseCover.circleThetaMap : C(Circle, CuspCentralHomology.Theta) :=
-  (boundaryThetaHomeomorph : C(boundary, CuspCentralHomology.Theta)).comp circleBoundaryMap
+  (boundaryThetaHomeomorph.toContinuousMap : C(boundary, CuspCentralHomology.Theta)).comp
+      circleBoundaryMap
 
 private theorem CuspCentralHomology.BaseCover.thetaBaseMap_circleThetaMap :
     CuspCentralHomology.thetaBaseMap.comp circleThetaMap =
@@ -3655,19 +3658,22 @@ private theorem
         (SingularMayerVietoris.singularHomologyMap (ContinuousMap.fst : C(X × _root_.Circle, X))
           (n + 1)) := by
   let β : C(AddCircle (1 : ℝ), D) :=
-    α.comp (circleCoordinateHomeomorph.symm : C(AddCircle (1 : ℝ), _root_.Circle))
+    α.comp (circleCoordinateHomeomorph.symm.toContinuousMap : C(AddCircle (1 : ℝ), _root_.Circle))
   have hβ : SingularMayerVietoris.singularHomologyMap β 1 = 0 := by
-    rw [show β = α.comp (circleCoordinateHomeomorph.symm : C(AddCircle (1 : ℝ), _root_.Circle))
+    rw [show β = α.comp (circleCoordinateHomeomorph.symm.toContinuousMap : C(AddCircle
+        (1 : ℝ), _root_.Circle))
         from rfl,
       PeriodTorusHigherHomology.singularHomologyMap_comp, hα, LinearMap.zero_comp]
   let g : C(AddCircle (1 : ℝ) × X, X × _root_.Circle) :=
-    (circleParametrizedSourceHomeomorph X : C(AddCircle (1 : ℝ) × X, X × _root_.Circle))
+    ((circleParametrizedSourceHomeomorph X).toContinuousMap : C(AddCircle
+        (1 : ℝ) × X, X × _root_.Circle))
   have hmap :
     ((ContinuousMap.id X).prodMap α).comp g =
-      (Homeomorph.prodComm D X : C(D × X, X × D)).comp (β.prodMap (ContinuousMap.id X)) :=
+      ((Homeomorph.prodComm D X).toContinuousMap : C(D × X, X × D)).comp (β.prodMap
+          (ContinuousMap.id X)) :=
     rfl
   have hsection :
-    (Homeomorph.prodComm D X : C(D × X, X × D)).comp
+    ((Homeomorph.prodComm D X).toContinuousMap : C(D × X, X × D)).comp
         ((ContinuousMap.const X (β 0)).prodMk (ContinuousMap.id X)) =
       productParameterSection X (α 1) := by
     apply ContinuousMap.ext

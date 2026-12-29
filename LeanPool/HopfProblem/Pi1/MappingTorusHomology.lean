@@ -185,7 +185,7 @@ private def ThreefoldOverlapMappingTorus.Elliptic.specialBoundaryInclusionAt (j 
       ThreefoldOverlapMappingTorus.Radius j.order
         (SpecialPeriods.Threefold.specialBaseCover.radius (Option.some j)))
     (θ : ℝ) : C(SpecialBoundary j, ThreefoldOverlapMappingTorus.PuncturedPiece (Option.some j)) :=
-  ((specialPuncturedHomeomorph j).symm : C(_, _)).comp
+  ((specialPuncturedHomeomorph j).symm.toContinuousMap : C(_, _)).comp
     (boundaryInclusionAt j j.twist (Elliptic.mainTwist_admissible j)
       (SpecialPeriods.Threefold.specialBaseCover.radius (Option.some j)) a θ)
 
@@ -411,7 +411,8 @@ private theorem MappingTorusHomology.Covering.lowerSection_period {X : Type} [To
 private theorem MappingTorusHomology.Covering.lowerSection_component {X : Type} [TopologicalSpace X]
     (f : X ≃ₜ X) (k : ℕ) :
     (MappingTorus.HomologyCover.intersectionHomotopyEquiv f).toFun.comp (lowerSection f k) =
-      (⟨Sum.inl, continuous_inl⟩ : C(X, X ⊕ X)).comp ((f ^ k : X ≃ₜ X) : C(X, X)) := by
+      (⟨Sum.inl, continuous_inl⟩ : C(X, X ⊕ X)).comp ((f ^ k : X ≃ₜ X).toContinuousMap :
+          C(X, X)) := by
   apply ContinuousMap.ext
   intro x
   exact MappingTorus.HomologyCover.intersectionHomotopyEquiv_inl f _
@@ -419,7 +420,8 @@ private theorem MappingTorusHomology.Covering.lowerSection_component {X : Type} 
 private theorem MappingTorusHomology.Covering.upperSection_component {X : Type} [TopologicalSpace X]
     (f : X ≃ₜ X) (k : ℕ) :
     (MappingTorus.HomologyCover.intersectionHomotopyEquiv f).toFun.comp (upperSection f k) =
-      (⟨Sum.inr, continuous_inr⟩ : C(X, X ⊕ X)).comp ((f ^ k : X ≃ₜ X) : C(X, X)) := by
+      (⟨Sum.inr, continuous_inr⟩ : C(X, X ⊕ X)).comp ((f ^ k : X ≃ₜ X).toContinuousMap :
+          C(X, X)) := by
   apply ContinuousMap.ext
   intro x
   exact MappingTorus.HomologyCover.intersectionHomotopyEquiv_inr f _
@@ -428,7 +430,8 @@ private theorem MappingTorusHomology.Covering.lowerSection_homology_coordinates 
     [TopologicalSpace X] (f : X ≃ₜ X) (k n : ℕ) (a : SingularMayerVietoris.SingularHomology X n) :
     MappingTorusHomology.intersectionHomologyEquiv f n
         (SingularMayerVietoris.singularHomologyMap (lowerSection f k) n a) =
-      (SingularMayerVietoris.singularHomologyMap ((f ^ k : X ≃ₜ X) : C(X, X)) n a, 0) := by
+      (SingularMayerVietoris.singularHomologyMap ((f ^ k : X ≃ₜ X).toContinuousMap : C(X, X)) n a,
+          0) := by
   rw [MappingTorusHomology.intersectionHomologyEquiv_apply, ← LinearMap.comp_apply, ←
     PeriodTorusHigherHomology.singularHomologyMap_comp, lowerSection_component,
     PeriodTorusHigherHomology.singularHomologyMap_comp]
@@ -438,7 +441,8 @@ private theorem MappingTorusHomology.Covering.upperSection_homology_coordinates 
     [TopologicalSpace X] (f : X ≃ₜ X) (k n : ℕ) (a : SingularMayerVietoris.SingularHomology X n) :
     MappingTorusHomology.intersectionHomologyEquiv f n
         (SingularMayerVietoris.singularHomologyMap (upperSection f k) n a) =
-      (0, SingularMayerVietoris.singularHomologyMap ((f ^ k : X ≃ₜ X) : C(X, X)) n a) := by
+      (0, SingularMayerVietoris.singularHomologyMap ((f ^ k : X ≃ₜ X).toContinuousMap : C(X, X)) n
+          a) := by
   rw [MappingTorusHomology.intersectionHomologyEquiv_apply, ← LinearMap.comp_apply, ←
     PeriodTorusHigherHomology.singularHomologyMap_comp, upperSection_component,
     PeriodTorusHigherHomology.singularHomologyMap_comp]
@@ -905,7 +909,8 @@ private theorem
 private def MappingTorusHomology.Covering.homologyNorm {X : Type} [TopologicalSpace X] (m : ℕ)
     (B : X ≃ₜ X) (n : ℕ) :
     SingularMayerVietoris.SingularHomology X n →ₗ[ℤ] SingularMayerVietoris.SingularHomology X n :=
-  ∑ k ∈ Finset.range m, SingularMayerVietoris.singularHomologyMap ((B ^ k : X ≃ₜ X) : C(X, X)) n
+  ∑ k ∈ Finset.range m, SingularMayerVietoris.singularHomologyMap
+      ((B ^ k : X ≃ₜ X).toContinuousMap : C(X, X)) n
 
 @[simp]
 private theorem
@@ -913,7 +918,8 @@ private theorem
     (B : X ≃ₜ X) (n : ℕ) (a : SingularMayerVietoris.SingularHomology X n) :
     homologyNorm m B n a =
       ∑ k ∈ Finset.range m,
-        SingularMayerVietoris.singularHomologyMap ((B ^ k : X ≃ₜ X) : C(X, X)) n a := by
+        SingularMayerVietoris.singularHomologyMap ((B ^ k : X ≃ₜ X).toContinuousMap : C(X, X)) n
+            a := by
   simp only [homologyNorm, LinearMap.sum_apply]
 
 private theorem
@@ -945,9 +951,11 @@ private theorem
   unfold homologyNorm
   calc
     (∑ k ∈ Finset.range m,
-          SingularMayerVietoris.singularHomologyMap ((B.symm ^ k : X ≃ₜ X) : C(X, X)) n) =
+          SingularMayerVietoris.singularHomologyMap ((B.symm ^ k : X ≃ₜ X).toContinuousMap :
+              C(X, X)) n) =
         ∑ k ∈ Finset.range m,
-          SingularMayerVietoris.singularHomologyMap ((B ^ (m - 1 - k + 1) : X ≃ₜ X) : C(X, X))
+          SingularMayerVietoris.singularHomologyMap ((B ^ (m - 1 - k +
+              1) : X ≃ₜ X).toContinuousMap : C(X, X))
             n := by
       apply Finset.sum_congr rfl
       intro k hk
@@ -956,16 +964,20 @@ private theorem
       rw [homeomorph_symm_pow_eq m B hB k hkm.le, hexp]
     _ =
         ∑ k ∈ Finset.range m,
-          SingularMayerVietoris.singularHomologyMap ((B ^ (k + 1) : X ≃ₜ X) : C(X, X)) n :=
+          SingularMayerVietoris.singularHomologyMap ((B ^ (k +
+              1) : X ≃ₜ X).toContinuousMap : C(X, X)) n :=
       (Finset.sum_range_reflect
-        (fun k => SingularMayerVietoris.singularHomologyMap ((B ^ (k + 1) : X ≃ₜ X) : C(X, X)) n)
+        (fun k => SingularMayerVietoris.singularHomologyMap ((B ^ (k +
+            1) : X ≃ₜ X).toContinuousMap : C(X, X)) n)
         m)
     _ =
         ∑ k ∈ Finset.range m,
-          SingularMayerVietoris.singularHomologyMap ((B ^ k : X ≃ₜ X) : C(X, X)) n := by
+          SingularMayerVietoris.singularHomologyMap ((B ^ k : X ≃ₜ X).toContinuousMap : C(X, X))
+              n := by
       apply
         sum_range_shift_of_endpoints_mo1973_27356
-          (fun k => SingularMayerVietoris.singularHomologyMap ((B ^ k : X ≃ₜ X) : C(X, X)) n) m
+          (fun k => SingularMayerVietoris.singularHomologyMap ((B ^ k : X ≃ₜ X).toContinuousMap :
+              C(X, X)) n) m
       rw [hB, pow_zero]
 
 private def MappingTorusHomology.Covering.uCrossChain {X : Type} [TopologicalSpace X] (f : X ≃ₜ X)

@@ -1086,7 +1086,7 @@ private theorem
     (p : PeriodDomain) :
     (Elliptic.HigherHomology.splitPeriodTorusHomeomorph j p :
             C(p.Torus, AddCircle (1 : ℝ) × PeriodTorusHigherHomology.ProductTorus 3)).comp
-        (Elliptic.flatTorusPeriodHomeomorph p : C(RealTorus₄, p.Torus)) =
+        ((Elliptic.flatTorusPeriodHomeomorph p).toContinuousMap : C(RealTorus₄, p.Torus)) =
       (Elliptic.HigherHomology.splitFlatTorusHomeomorph j :
         C(RealTorus₄, AddCircle (1 : ℝ) × PeriodTorusHigherHomology.ProductTorus 3)) := by
   apply ContinuousMap.ext
@@ -1115,7 +1115,8 @@ private theorem PeriodFamily.Boundary.EllipticTopFibre.surfacePeriodCoverCircleB
               C(p.val.Torus, AddCircle (1 : ℝ) × PeriodTorusHigherHomology.ProductTorus 3))
             4).comp
         (SingularMayerVietoris.singularHomologyMap
-          (Elliptic.flatTorusPeriodHomeomorph p.val : C(RealTorus₄, p.val.Torus)) 4) =
+          ((Elliptic.flatTorusPeriodHomeomorph p.val).toContinuousMap : C(RealTorus₄, p.val.Torus))
+              4) =
       SingularMayerVietoris.singularHomologyMap
         (Elliptic.HigherHomology.splitFlatTorusHomeomorph j :
           C(RealTorus₄, AddCircle (1 : ℝ) × PeriodTorusHigherHomology.ProductTorus 3))

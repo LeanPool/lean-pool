@@ -70,7 +70,8 @@ private theorem ThreefoldHomology.BoundaryFirst.boundaryMonodromy_one_coordinate
     change
       PeriodFamily.FlatTorus.singularH1Equiv
           (SingularMayerVietoris.singularHomologyMap
-            (SpecialPeriods.CuspFamily.cuspTorusHomeomorph 1 : C(RealTorus₄, RealTorus₄)) 1 a) =
+            ((SpecialPeriods.CuspFamily.cuspTorusHomeomorph 1).toContinuousMap : C(RealTorus₄,
+                RealTorus₄)) 1 a) =
         M₀ *ᵥ PeriodFamily.FlatTorus.singularH1Equiv a
     rw [← SpecialPeriods.triangleTorusHomeomorph_cusp_zpow 1]
     change
@@ -89,7 +90,8 @@ private theorem ThreefoldHomology.BoundaryFirst.boundaryMonodromy_one_coordinate
     change
       PeriodFamily.FlatTorus.singularH1Equiv
           (SingularMayerVietoris.singularHomologyMap
-            (Elliptic.flatTorusAffine j j.twist : C(RealTorus₄, RealTorus₄)) 1 a) =
+            ((Elliptic.flatTorusAffine j j.twist).toContinuousMap : C(RealTorus₄, RealTorus₄)) 1 a)
+                =
         j.matrix *ᵥ PeriodFamily.FlatTorus.singularH1Equiv a
     rw [PeriodFamily.Boundary.flatTorusAffine_homology_triangle]
     change
@@ -175,7 +177,7 @@ private theorem ThreefoldHomology.BoundaryFirst.boundaryMonodromy_zero_identity
   apply (PeriodTorusHigherHomology.connectedHomologyZeroEquiv RealTorus₄).injective
   exact
     PeriodTorusHigherHomology.connectedHomologyZeroEquiv_natural
-      (ThreefoldOverlapMappingTorus.monodromy i : C(RealTorus₄, RealTorus₄)) a
+      ((ThreefoldOverlapMappingTorus.monodromy i).toContinuousMap : C(RealTorus₄, RealTorus₄)) a
 
 private theorem ThreefoldHomology.BoundaryFirst.boundaryWangDifference_zero
     (i : SpecialPeriods.Threefold.Puncture) :

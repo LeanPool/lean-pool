@@ -276,7 +276,7 @@ private def ThreefoldHomologyCuspFibre.heightFibreHomeomorph (D : SpecialPeriods
 private theorem ThreefoldHomologyCuspFibre.heightFibreHomeomorph_inclusion
     (D : SpecialPeriods.CuspFamily.Data) (h : ThreefoldOverlapMappingTorus.Cusp.Height D.radius) :
     (actualFibreInclusion D (heightParameter D h)).comp
-        (heightFibreHomeomorph D h : C(RealTorus₄, _)) =
+        ((heightFibreHomeomorph D h).toContinuousMap : C(RealTorus₄, _)) =
       fibreToFull D h :=
   rfl
 
