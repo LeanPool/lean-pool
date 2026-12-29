@@ -186,7 +186,7 @@ private lemma card_killed_cocycles {r : ℕ} {I : Type*} {ι : Type} {k q : ℕ}
     · simp [Pi.bot_def, *]
     exact G.elim fun γ hγ ↦ Nat.card_le_card_of_injective _ (.of_ker
       ((LinearMap.proj γ).domRestrict _) fun ⟨_, x⟩ ↦ Subtype.ext ∘ funext ∘
-      hγ (cocycleKer (W.restrictTo _).ρ x.2.2) (x.val · ∘ const _) (x.2.1.isOpen_preimage {0} (by
+      hγ (cocycleKer (W.restrictTo _).ρ x.2.2) (x.left · ∘ const _) (x.2.1.isOpen_preimage {0} (by
       simp)))
 
 private lemma section_mul_or_conj {H G : Type*} [Group H] [Group G]

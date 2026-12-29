@@ -267,7 +267,8 @@ lemma exact_mulMu_proj : Surjective (proj c) ∧ Injective (mulMu c) ∧ Exact (
 /-- For a p-adic test with ring R, the multiplicative map x ↦ [x] from the tilt R^♭ to B =
 W(R^♭)[1/p]/(ker θ)², the image of the Teichmüller lift. -/
 def teichmullerLift : tilt c →* thickeningOver c :=
-  (algebraMap (WittVector p c.TiltRing) c.Thickening).toMonoidHom.comp (@teichmuller p c.TiltRing ..)
+  (algebraMap (WittVector p c.TiltRing) c.Thickening).toMonoidHom.comp
+      (@teichmuller p c.TiltRing ..)
 
 end thickeningOver
 

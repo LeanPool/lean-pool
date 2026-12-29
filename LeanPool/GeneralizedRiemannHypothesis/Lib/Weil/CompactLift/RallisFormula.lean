@@ -127,7 +127,7 @@ lemma exists_lift_ofAlgForm_eq_smul [CMType E] [Fintype n] [Fintype n'] {κ l l'
     (by erw [pairWeil_integrated_fin, H · ·]; simp) _) (L.comp <| k.jetMatrix
     <| k.ω ⟨·, z⟩ f), map_classIntegral L 1 (k.integrand_mem_smoothInvariants f φ z)]
   iterate 2 simp [L, algFormCoeff, Kernel.lift, field]
-  simp [← e, pairWeil_integrated_all, realPairWeil_schurCoeffPoly hκ, gramForm_apply, ← i,
+  simp [← e, MvPolynomial.aeval_X_left_apply, pairWeil_integrated_all, realPairWeil_schurCoeffPoly hκ, gramForm_apply, ← i,
     thetaKernel, star_highestVector, field, conjWeylRep,
     schurJet_jetSeries_eq_smul hκ c, ↓dotProduct_schurJet_mulVec, dotProduct_mulVec, -mulVec_mulVec]
 

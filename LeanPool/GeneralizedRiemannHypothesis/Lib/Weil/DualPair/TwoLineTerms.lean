@@ -102,6 +102,29 @@ lemma modKernel_mul_Kf_right k Ψ P g x h : modKernel S T a b 𝔪 Ψ P g (x, h 
   b 𝔪 ((a.val (detFin s' k.val) : ℂ) • (Ψ <| (𝔪.reductionK₀ k)⁻¹.val * ·)) P g (x, h) := by
   simpa using (pairWeil_modDatum_Kf S T a b _ 1 .. ▸ pairTheta_mul (p := (g, x, h)) .. :)
 
+omit [WeilData E] in
+private lemma liftFn_toRows {m m' l : Type _} (Ψ : Matrix m l 𝔪.ResRing → ℂ)
+    (Ψ' : Matrix m' l 𝔪.ResRing → ℂ) :
+    𝔪.liftFn ((fun x : Matrix (m ⊕ m') l 𝔪.ResRing ↦ Ψ x.toRows₁ * Ψ' x.toRows₂) ∘ vecToMat) =
+      fun x ↦ 𝔪.liftFn (Ψ ∘ vecToMat) (fun i ↦ x (.inl i.1, i.2)) *
+        𝔪.liftFn (Ψ' ∘ vecToMat) fun i ↦ x (.inr i.1, i.2) := by
+  funext x
+  by_cases upper : ∀ i : m × l, idem 𝔪.places * x (.inl i.1, i.2) ∈ Ô E
+  · by_cases lower : ∀ i : m' × l, idem 𝔪.places * x (.inr i.1, i.2) ∈ Ô E
+    · have both : ∀ i, idem 𝔪.places * x i ∈ Ô E
+        | (.inl a, b) => upper (a, b)
+        | (.inr a, b) => lower (a, b)
+      rw [Modulus.liftFn_apply, Modulus.liftFn_apply, Modulus.liftFn_apply, dite_eq_left both,
+        dite_eq_left upper, dite_eq_left lower]
+      rfl
+    · have zero : 𝔪.liftFn (Ψ' ∘ vecToMat) (fun i : m' × l ↦ x (.inr i.1, i.2)) = 0 :=
+        dif_neg lower
+      rw [zero, mul_zero]
+      exact dif_neg fun both ↦ lower fun i ↦ both (.inr i.1, i.2)
+  · have zero : 𝔪.liftFn (Ψ ∘ vecToMat) (fun i : m × l ↦ x (.inl i.1, i.2)) = 0 := dif_neg upper
+    rw [zero, zero_mul]
+    exact dif_neg fun both ↦ upper fun i ↦ both (.inl i.1, i.2)
+
 /-- Seesaw identity in the second space: the kernel of (S, T ⊕ V) for characters a, bb′, the
 product ΨΨ′ on the two row blocks and PP′, at (g, h ⊕ h′), is θ^{S,T}_{a,b}[Ψ,P](g,h) ·
 θ^{S,V}_{a,b′}[Ψ′,P′](g,h′). -/
@@ -109,7 +132,8 @@ lemma modKernel_sum_right b' Ψ Ψ' P P' g h h' :
   modKernel S (T.sum V) a (b * b') 𝔪 (fun x ↦ Ψ x.toRows₁ * Ψ'
   x.toRows₂) (renameRowsCols .inl id P * renameRowsCols .inr id P') g (.sum (h, h')) = modKernel S T
   a b 𝔪 Ψ P g h * modKernel S V a b' 𝔪 Ψ' P' g h' := by erw [← theta_boxProd_target signs_comp_refl,
-  ← pairWeil_boxProd_target, boxProd_integrated, realBoxProd_polyVector, boxProd_name] <;> aesop
+  ← pairWeil_boxProd_target, boxProd_integrated, realBoxProd_polyVector, boxProd_name] <;>
+  first | exact liftFn_toRows .. | aesop
 
 /-- Seesaw identity in the first space: the kernel of (S ⊕ V, T) for characters aa′, b, the
 product ΨΨ′ on the two column blocks and PP′, at (g ⊕ g′, h), is θ^{S,T}_{a,b}[Ψ,P](g,h) ·

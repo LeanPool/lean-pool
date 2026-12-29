@@ -140,8 +140,9 @@ lemma liftFn_eq_residueDatum (hS : places 𝔪 = Set.range w) f :
   @forall_comm ι, Matrix.map, vecToMat, reduceAt, ← residueOrZero_coe, RingHom.codRestrict]; congr
 
 lemma exists_modulus_places_eq (hw : ∀ i j, star (w i) ≠ w j) : ∃ 𝔪, places 𝔪 = Set.range w ∧
-  univ.inf (w · |>.asIdeal) ≤ 𝔪.ideal := have h (u : FinPlace E) := u.isPrime.inf_le'.trans
-                                     (u.isPrime.prod_le.symm.trans (prod_places_le_iff (u := w)))
+  univ.inf (w · |>.asIdeal) ≤ 𝔪.ideal :=
+  have h (u : FinPlace E) := u.isPrime.inf_le'.trans
+    (u.isPrime.prod_le.symm.trans (prod_places_le_iff (u := w)))
   ⟨⟨_, mt (isPrime_bot.inf_le'.1 ·.le) (by simp [(w _).ne_bot]), by grind⟩, Set.ext h, le_rfl⟩
 
 end
@@ -224,7 +225,10 @@ lemma staircase_harmonic_highest {r n} [Fintype r] [Fintype n] {s γ γ' ν l l'
   choose f h _ using fun η ↦ @exists_equiv_decrPosition {c // s c = η} _ (η * l ·) (by simp; grind)
   have {η c} : f η c = o c := by rw [← h, ho]; apply card_nbij (↑) <;> simp_intro _ <;> grind
   choose ρ κ hρ hκ using fun (t : Σ η p, Fin (k η (@Fin.val (Fintype.card n) p))) (i : Fin t.2.1) ↦
-    (⟨(u t.1).symm ⟨i, by lia⟩, (f t.1).symm ⟨i, by grind [t.2.2.isLt]⟩, by
+    (⟨(u t.1).symm ⟨i, by lia⟩, (f t.1).symm ⟨i, by
+      by_contra! large
+      have empty := hk t.1 t.2.1 (by convert large.trans_lt i.isLt) t.2.1.isLt
+      exact (Fin.cast empty t.2.2).elim0⟩, by
     simp [Subtype.coe_eq_iff]; grind⟩ : ∃ a c, (∀ b, a = b ↔ decrPosition (t.1.val • l') b = i) ∧
     ∀ d, c = d ↔ s d = t.1 ∧ o d = i)
   obtain ⟨h1, h2⟩ := (hρ · · _ |>.1 rfl), (hκ · · _ |>.1 rfl)

@@ -377,6 +377,7 @@ private lemma mem_besselU_iff_fibre {ι : Type} [DecidableEq ι] (f : FinPlace E
   have A {p : T → Prop} := forall_fibre (T := T) f (p := p)
   simp [mem_besselU, toFibreGroups, U.map, funext_iff, ↓A, evalFibre, RingHom.pi_apply,
     ite_apply, @forall_comm ι, -Sum.forall]
+  grind
 
 include h in
 omit [S.IsAdmissible] in

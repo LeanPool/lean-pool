@@ -133,7 +133,7 @@ lemma CoeffCompBij.periodAlg_of_almostCoeff {C C'} [Category C] [Category C'] {p
   have ⟨w, z, _⟩ := witt_reduction_spec OFlat OFlat
   let c : wittMaxIdeal →ₗ[Ainf] MaxIdealFlat := (Algebra.linearMap ..).restrict (q :=
     (IsLocalRing.maximalIdeal _).restrictScalars _) fun _ ↦ (mem_wittMaxIdeal.1 · 0)
-  have hc : IsReductionMod p c := ⟨(⟨⟨_, teichmuller_mem_wittMaxIdeal ·.2⟩, rfl⟩), fun _ ↦ by
+  have hc : IsReductionMod p c := ⟨(⟨⟨_, teichmuller_mem_wittMaxIdeal ·.property⟩, rfl⟩), fun _ ↦ by
     erw [Subtype.ext_iff, w.2]; simp [Subtype.ext_iff]; aesop (add simp [wittMaxIdeal, p_ne_zero])⟩
   let P := asModules (wittFunctor (k := OFlat)) ⋙ tensorWith S (S ⊗[Ainf] wittMaxIdeal); let Q :=
     moduleCompletion S p

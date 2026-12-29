@@ -223,7 +223,8 @@ lemma LValueData.theta_pairWeil_fockDatum η y g h :
   (conjWeylRep _ X.auxPair.detExp y⁻¹ (X.kernelForm g h)) := by
   erw [pairWeil_integrated_all, gramForm_apply, mulVec_mulVec, dotProduct_mulVec,
     dotProduct_schurJet_mulVec]
-  simp [harmonicPoly_eq_schurCoeffPoly, realPairWeil_schurCoeffPoly X.isLiftWeight]
+  simp [harmonicPoly_eq_schurCoeffPoly, realPairWeil_schurCoeffPoly X.isLiftWeight,
+    MvPolynomial.aeval_X_left_apply]
 
 /-- If all jet degrees vanish, every coordinate of `LValueData.kernelForm` at finite points g, h is
 the theta kernel `modKernel` with characters 1 and b, polynomial 1 and the datum
@@ -236,7 +237,8 @@ lemma LValueData.kernelForm_of_jetDeg_eq_zero g h (k : X.jetDeg = 0) i : X.kerne
     ← pairWeil_integrated_fin]
   congr
   · simp [AuxPair.a]
-  · apply C_injective
+  · trace_state
+    apply C_injective
     simpa [nablaBasis_eq_one, schurDetExp, k, smul_eq_C_mul] using
       sum_schur_smul_nablaBasis X.isLiftWeight.1 ..
 

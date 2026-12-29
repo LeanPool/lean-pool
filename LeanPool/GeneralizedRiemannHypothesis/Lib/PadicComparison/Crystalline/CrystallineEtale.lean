@@ -174,7 +174,8 @@ lemma hasCrysComparison_of_witt (b : FullSubcategory IsPerfectTorsionFree) {T} (
     homTiltIso.hom ≫ algFunctor.whiskerLeft
     (pointMap ⟨k ≫ algBaseChangeAdj.unit.app _⟩)) (v :=
     tilt.whiskerLeft (pointMap (Y := periodAlg .. ⋙
-    reprBy _) ⟨𝟙 _⟩) ≫ .mk fun _ ↦ by exact ↾(⟨⟨·.1⟩⟩)) (by ext; exact up_inj.2 (ext_apply fun _ ↦
+    reprBy _) ⟨𝟙 _⟩) ≫ .mk fun _ ↦ by exact ↾(⟨⟨·.down⟩⟩)) (by ext; exact up_inj.2
+                                                                 (ext_apply fun _ ↦
     (congrArg _ (thetaIso_hom_one_tmul ..)).trans ((testToThickening_theta ..).trans
     (congrArg _ (.symm (adicMap_algebraMap ..)))))) (.of_bijective fun E ↦ ULift.map_bijective.2
     ((hk.comp_bijective _ (by erw [E.p_eq_zero_mod_pdIdeal, span_zero]; tauto)).comp
@@ -184,9 +185,11 @@ lemma hasCrysComparison_of_witt (b : FullSubcategory IsPerfectTorsionFree) {T} (
       ⟨f, by simpa [witt_reduction_spec OFlat] using!
       (map_natCast ..).trans E.p_eq_zero_mod_pdIdeal⟩
     let ⟨w, a, H⟩ := E.property.existsUnique_witt_lift p_eq_zero_of_algebra_oFlat F
-    use! w, (w.comp _).congr_fun ((E.property.existsUnique_witt_lift p_eq_zero_of_algebra_oFlat
-      (F.comp _)).unique (a <| ·.map _) ((toPdReduction _).1.2 · |>.trans (c _).symm)), ext_apply a,
-      fun g k ↦ ext_apply (RingHom.congr_fun (H _ (congr($(k).1 ·)))))).comp
+    exact ⟨ofHom { toRingHom := w
+                   commutes' := (w.comp _).congr_fun ((E.property.existsUnique_witt_lift
+                     p_eq_zero_of_algebra_oFlat (F.comp _)).unique (a <| ·.map _)
+                     ((toPdReduction _).hom'.commutes' · |>.trans (c _).symm)) }, ext_apply a,
+      fun g k ↦ ext_apply (RingHom.congr_fun (H _ (congr($(k).hom' ·))))⟩)).comp
     ((algBaseChangeAdj.homEquiv ..).bijective.comp ((isBijOnCompletion_completion.comp_bijective
     ((algCompletion.of ..).app _) E.property.complete).comp InducedCategory.homEquiv.bijective)))))
     (.of_bijective fun c ↦ ((ULift.map_bijective.2 (hk.comp_bijective _
@@ -194,8 +197,8 @@ lemma hasCrysComparison_of_witt (b : FullSubcategory IsPerfectTorsionFree) {T} (
     (homTiltIso.app _).toEquiv.bijective)) (.transfer (CoeffCompBij.periodAlg_of_almostCoeff
     (β := 𝟙 (ObjectProperty.lift _ _ isPerfectTorsionFree_tilt ⋙ ι _)) (α :=
     freeAbMap (.mk fun _ ↦ by
-        exact ↾(⟨⟨·.1⟩⟩))) (hasFlatBaseChange_reprFunctor _) h.toIsPeriodRingPair (fun _ _ ↦
-    hasFlatBaseChange_of_iso_reprBy homTiltIso.symm ..) (·.2) isPerfectTorsionFree_tilt
+        exact ↾(⟨⟨·.down⟩⟩))) (hasFlatBaseChange_reprFunctor _) h.toIsPeriodRingPair (fun _ _ ↦
+    hasFlatBaseChange_of_iso_reprBy homTiltIso.symm ..) (·.property) isPerfectTorsionFree_tilt
     ((isAcyclicAt_almostCoeff h.pFlat_smul_eq_zero _).transfer bijective_id)) bijective_id)
 
 open AddMonoidAlgebra Algebra TensorProduct AlgebraMonoidAlgebra in
@@ -213,8 +216,10 @@ lemma hasCrysComparison_of_etale G [AddCommMonoid.{0} G] [Module ℚ≥0 G] (B :
   have ⟨c, w, z, _⟩ := witt_reduction_spec OFlat b
   let := (liftNCRingHom (WittVector.map b.algebra.algebraMap) ((teichmuller p).comp
     (includeLeftRingHom.toMonoidHom.comp (of ..))) fun _ _ ↦ .all ..).toAlgebra
-  let e := quotientKerAlgEquivOfSurjective (f := ⟨constantCoeff, (constantCoeff.comp (algebraMap W
-    _)).congr_fun (by ext <;> simp [*, b, W, algebraMap_toAlgebra, map_one])⟩) c.1
+  let e := quotientKerAlgEquivOfSurjective (f :=
+    { toRingHom := constantCoeff
+      commutes' := (constantCoeff.comp (algebraMap W _)).congr_fun
+        (by ext <;> simp [*, b, W, algebraMap_toAlgebra, map_one]) }) c.1
   obtain ⟨κ, hκ⟩ := @FormallySmooth.exists_mkₐ_comp_eq_of_isAdicComplete _ _ _ _ _ _ _ _ _ _
     (z ▸ w.complete :) (e.symm.toAlgHom.comp includeRight)
   exact ((Comparison.isClosedClass (.restrict ..) testToThickening).iff_of_isIso (freeAb.map

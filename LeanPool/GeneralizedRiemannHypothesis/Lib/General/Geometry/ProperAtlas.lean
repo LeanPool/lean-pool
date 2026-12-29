@@ -75,8 +75,9 @@ lemma hasAtlas_algPoints d [IsProper W.hom] [h : SmoothOfRelativeDimension d (sn
     refine ⟨_, hV.opensRange_fromSpec.ge hz, ⟨_, y, _, MvPolynomial.aeval_unique g ▸ H, fun A φ ψ ↦
       (by simpa [m, hy, cancel_mono] using congrArg t ·), isOpenSub_of_landsIn t m _ ?q⟩, ?q⟩
     simpa -proj [← hy] using fun A x ↦ ⟨fun ⟨φ, e⟩ ↦ e ▸ ⟨_, (m ..).symm⟩, fun ⟨φ, e⟩ ↦ ⟨⟨ofHom
-      ⟨_, by simpa [v] using e =≫ snd ..⟩⟩, up_inj.2 (OverMorphism.ext (by erw [← u, m, e, u]))⟩⟩
-  exact (finite_cover_nhds ((V _).2.mem_nhds <| hV ·)).elim fun T e ↦ ⟨_,
+      { toRingHom := _, commutes' := by simpa [v] using e =≫ snd .. }⟩, up_inj.2 (OverMorphism.ext
+          (by erw [← u, m, e, u]))⟩⟩
+  exact (finite_cover_nhds ((V _).is_open'.mem_nhds <| hV ·)).elim fun T e ↦ ⟨_,
     (a <| T.equivFin.symm ·), fun K k x ↦ let := k.toField
     by simpa [T.equivFin.surjective.exists, ↓h, landsIn_iff_mem] using e.ge ⟨⟩⟩
 

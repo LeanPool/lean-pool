@@ -201,8 +201,9 @@ lemma Data.le_jetExponent (hj : j < D.m) (H : D.IsSmallNonsplit p) ev :
   D.f * D.logB ^ 2 * (D.a / p) / D.m ≤ D.jetExponent p j ev := by
   obtain ⟨o, _, hs⟩ := q.out.two_le, D.hasLogUpper_of_le (D.n_mono hj),
       lowColumns_lowBoxes_bounds hj
-  rw [gain, mul_div_cancel_left₀ _ (mod_cast by lia), jetExponent, mul_div_assoc]; set N :=
-    boxes D.κ _
+  rw [gain, mul_div_cancel_left₀ _ (mod_cast by lia), jetExponent, mul_div_assoc]
+  dsimp only
+  set N := boxes D.κ _
   generalize v : (D.a / p / _ : ℝ) = u; have z : N = #D.tops * D.a + ∑ σ, (D.lowBoxes j σ : ℝ) := by
     simp [N, lowBoxes, sum_ite, filter_ne', (by grind [n] : 1 < D.n (j + 1))]; simp [κ]
   have ⟨h3, _⟩ : D.x ^ 60 ≤ u ∧ 0 ≤ u := by grw [← v, H.1]; use D.le_of_hasLogBound; bound
