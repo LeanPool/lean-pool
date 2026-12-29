@@ -963,7 +963,8 @@ theorem triangularHilbert_unique_extension :
     triangularBoundConstant_nonneg
   intro F₀ F₁ F₂
   simpa only [triangularHilbertLinear_apply, e, ContinuousLinearMap.coe_coe,
-    SchwartzMap.toLpCLM_apply, SchwartzMap.toLp, Lp.norm_toLp] using
+    SchwartzMap.toLpCLM_apply, SchwartzMap.norm_toLp,
+    Lp.norm_toLp] using
     triangularHilbert_bound F₀ F₁ F₂
 
 end L3Extension
