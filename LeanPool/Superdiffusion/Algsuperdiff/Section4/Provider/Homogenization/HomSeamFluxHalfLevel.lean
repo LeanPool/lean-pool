@@ -95,9 +95,9 @@ theorem hlevelDualHalfFluxAt_of_seam [NeZero d] (M : ABKModel d) (L : ℤ)
     (p : FiniteLpExponent) (s2 : FractionalOrder) {g : Vec d → Vec d}
     {Ccg Kg Kh KhInf S Cen0 Ktest : ℝ} (hCcg0 : 0 ≤ Ccg) (hs : 0 < homS M)
     (hlog : 4 ≤ |Real.log M.gamma|) (hgamma1 : M.gamma < 1) (hCgap : 0 < Cgap)
-    (hss2 : homS M < s2.1) (hs2lt : s2.1 < 1 / 2)
-    (hs2gt : 1 / 2 - (d : ℝ) / p.exponent.toReal < s2.1)
-    (hs2gap : 5 < 10 * s2.1 * Real.log 3)
+    (hss2 : homS M < s2.val) (hs2lt : s2.val < 1 / 2)
+    (hs2gt : 1 / 2 - (d : ℝ) / p.exponent.toReal < s2.val)
+    (hs2gap : 5 < 10 * s2.val * Real.log 3)
     (hKtest : Ktest =
       cgTestConstBase d (1 / 2) (7 * homS M / 8) p.conjugate.exponent.toReal)
     (hKg : HolderSeminormBoundOn (openCubeSet (originCube d m)) (1 / 2) Kg g)
@@ -119,7 +119,7 @@ theorem hlevelDualHalfFluxAt_of_seam [NeZero d] (M : ABKModel d) (L : ℤ)
         (7 * (recutOrderBase M hlog).1 / 8) p.conjugate.exponent.toReal *
         (Real.rpow 3 (7 * (recutOrderBase M hlog).1 / 8 * (m : ℝ)) *
           coarseGrainingFinitePRHS Ccg
-            (7 * (recutOrderBase M hlog).1 / 8) s2.1 sigmaBarM
+            (7 * (recutOrderBase M hlog).1 / 8) s2.val sigmaBarM
             (recutPinnedE1Flux M L omega m jn hsig (recutOrderBase M hlog))
             (recutPinnedE2Flux M L omega m jn hsig (recutOrderBase M hlog))
             (recutPinnedDg m s2 p g) S ((originCube d m).scale - (jn : ℤ))) ≤
@@ -168,8 +168,8 @@ theorem hlevelDualHalfFluxAt_of_seam [NeZero d] (M : ABKModel d) (L : ℤ)
     refine le_of_eq ?_
     simp only [recutOrderBase_val]
     rw [← hKtest, show (7 * homS M / 8 : ℝ) = 7 / 8 * homS M from by ring,
-      show (3 : ℝ) ^ (s2.1 * ((((homN M m : ℤ)) : ℝ) - (m : ℝ))) =
-        (3 : ℝ) ^ (s2.1 * (((homN M m : ℤ)) : ℝ) - s2.1 * (m : ℝ)) from by
+      show (3 : ℝ) ^ (s2.val * ((((homN M m : ℤ)) : ℝ) - (m : ℝ))) =
+        (3 : ℝ) ^ (s2.val * (((homN M m : ℤ)) : ℝ) - s2.val * (m : ℝ)) from by
       congr 1
       ring]
 

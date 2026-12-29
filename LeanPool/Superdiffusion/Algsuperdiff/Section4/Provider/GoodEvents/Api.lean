@@ -70,7 +70,7 @@ def goodEventThreshold (M : ABKModel d) (s : {s : ℝ // 0 < s}) (ep : ℝ) : �
 theorem goodEventThreshold_nonneg (M : ABKModel d) (s : {s : ℝ // 0 < s})
     {ep : ℝ} (hep : 0 ≤ ep) : 0 ≤ goodEventThreshold M s ep :=
   mul_nonneg
-    (mul_nonneg (mul_nonneg s.2.le hep) (Real.sqrt_nonneg _))
+    (mul_nonneg (mul_nonneg s.property.le hep) (Real.sqrt_nonneg _))
     (inv_nonneg.mpr (Real.sqrt_nonneg _))
 
 /-- The threshold is monotone in `ε`. -/
@@ -78,7 +78,7 @@ theorem goodEventThreshold_mono (M : ABKModel d) (s : {s : ℝ // 0 < s})
     {ep ep' : ℝ} (h : ep ≤ ep') :
     goodEventThreshold M s ep ≤ goodEventThreshold M s ep' :=
   mul_le_mul_of_nonneg_right
-    (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left h s.2.le)
+    (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left h s.property.le)
       (Real.sqrt_nonneg _))
     (inv_nonneg.mpr (Real.sqrt_nonneg _))
 

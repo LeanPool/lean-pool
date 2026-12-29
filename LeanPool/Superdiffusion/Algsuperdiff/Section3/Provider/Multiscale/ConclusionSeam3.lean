@@ -158,7 +158,7 @@ def seamLayerObject (M : ABKModel d) (m : ℤ) (hn : ℕ → ℕ) (k : ℕ) (ell
   M.gamma * (3 : ℝ) ^ (-(2 * M.gamma * (ell : ℝ))) *
     Real.sqrt (∑ Q ∈ whitneyLayer (d := d) m hn k,
       cubeMassRatio (originCube d m) Q *
-        cubeAverage Q (streamIncrementLpDensity 4 (ell - (h : ℤ)) L omega.1))
+        cubeAverage Q (streamIncrementLpDensity 4 (ell - (h : ℤ)) L omega.val))
 
 
 /-! ## Seam 3 -/

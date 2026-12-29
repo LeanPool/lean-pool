@@ -173,10 +173,10 @@ characterization theorem of the coarse-matrix derivative. -/
 theorem pathLinearTerm_isDoubledMuMinimizer_eq {U : Domain d} (a : CoeffOn U)
     (h : LInfSkewMatrixFieldOn U) (p q : Vec d) {X : DoubledField d}
     (hX : IsDoubledMuMinimizer U a (-p, q) X) :
-    pathLinearTerm a h.1.1 X =
+    pathLinearTerm a h.val.val X =
       (1 / 2 : ℝ) * blockVecDot (p, -q)
-        (blockMatVecMul (coarseMatrixDerivative U a h.1) (p, -q)) := by
-  obtain ⟨-, hFormula, -⟩ := coarseMatrixDerivative_characterization U a h.1
+        (blockMatVecMul (coarseMatrixDerivative U a h.val) (p, -q)) := by
+  obtain ⟨-, hFormula, -⟩ := coarseMatrixDerivative_characterization U a h.val
   have hvAdj := canonicalMaximizer_isMaximizer
     (responseExistenceTheory U a.transpose) p (-q)
   have hv := canonicalMaximizer_isMaximizer (responseExistenceTheory U a) p q
@@ -199,44 +199,44 @@ theorem pathLinearTerm_isDoubledMuMinimizer_eq {U : Domain d} (a : CoeffOn U)
     (fun x => vecDot
       ((canonicalMaximizer (responseExistenceTheory U a.transpose)
         p (-q)).toSolution.toH1.grad x)
-      (matVecMul (h.1.1 x)
+      (matVecMul (h.val.val x)
         ((canonicalMaximizer (responseExistenceTheory U a)
           p q).toSolution.toH1.grad x)))
-  change volumeAverage (U : Set (Vec d)) (pathLinearDensity a h.1.1 X) = _
+  change volumeAverage (U : Set (Vec d)) (pathLinearDensity a h.val.val X) = _
   rw [show ((1 / 2 : ℝ) * average U (fun x => vecDot
         ((canonicalMaximizer (responseExistenceTheory U a.transpose)
           p (-q)).toSolution.toH1.grad x)
-        (matVecMul (h.1.1 x)
+        (matVecMul (h.val.val x)
           ((canonicalMaximizer (responseExistenceTheory U a)
             p q).toSolution.toH1.grad x))))
       = volumeAverage (U : Set (Vec d)) ((1 / 2 : ℝ) • fun x => vecDot
         ((canonicalMaximizer (responseExistenceTheory U a.transpose)
           p (-q)).toSolution.toH1.grad x)
-        (matVecMul (h.1.1 x)
+        (matVecMul (h.val.val x)
           ((canonicalMaximizer (responseExistenceTheory U a)
             p q).toSolution.toH1.grad x))) from hsmul.symm]
   apply volumeAverage_congr_ae
-  filter_upwards [h.2, hplus, hminus] with x hskew hpx hmx
+  filter_upwards [h.property, hplus, hminus] with x hskew hpx hmx
   set B : Vec d :=
     (blockMatVecMul (blockCoeffField a.toCoeffField x) (X.eval x)).2 with hB
-  change -vecDot (matVecMul (h.1.1 x) (X.potential x)) B =
+  change -vecDot (matVecMul (h.val.val x) (X.potential x)) B =
     (1 / 2 : ℝ) * vecDot
       ((canonicalMaximizer (responseExistenceTheory U a.transpose)
         p (-q)).toSolution.toH1.grad x)
-      (matVecMul (h.1.1 x)
+      (matVecMul (h.val.val x)
         ((canonicalMaximizer (responseExistenceTheory U a)
           p q).toSolution.toH1.grad x))
   rw [← hpx, ← hmx]
   have hz1 : vecDot (X.potential x)
-      (matVecMul (h.1.1 x) (X.potential x)) = 0 :=
+      (matVecMul (h.val.val x) (X.potential x)) = 0 :=
     vecDot_matVecMul_self_eq_zero_of_symmPart_eq_zero hskew (X.potential x)
-  have hz2 : vecDot B (matVecMul (h.1.1 x) B) = 0 :=
+  have hz2 : vecDot B (matVecMul (h.val.val x) B) = 0 :=
     vecDot_matVecMul_self_eq_zero_of_symmPart_eq_zero hskew B
-  have hanti : vecDot (X.potential x) (matVecMul (h.1.1 x) B) =
-      -vecDot B (matVecMul (h.1.1 x) (X.potential x)) :=
+  have hanti : vecDot (X.potential x) (matVecMul (h.val.val x) B) =
+      -vecDot B (matVecMul (h.val.val x) (X.potential x)) :=
     vecDot_matVecMul_antisymm_of_symmPart_eq_zero hskew (X.potential x) B
-  have hcomm : vecDot (matVecMul (h.1.1 x) (X.potential x)) B =
-      vecDot B (matVecMul (h.1.1 x) (X.potential x)) :=
+  have hcomm : vecDot (matVecMul (h.val.val x) (X.potential x)) B =
+      vecDot B (matVecMul (h.val.val x) (X.potential x)) :=
     vecDot_comm _ _
   rw [sub_eq_add_neg, matVecMul_add, vecDot_add_left, vecDot_neg_left,
     vecDot_add_right, vecDot_add_right, hz1, hz2, hanti, hcomm]

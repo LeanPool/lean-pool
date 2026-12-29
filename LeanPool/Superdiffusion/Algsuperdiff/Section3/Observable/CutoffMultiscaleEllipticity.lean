@@ -72,7 +72,7 @@ noncomputable def cutoffLowerEllipticityInvLiteral (M : ABKModel d)
     (q : CoarseEllipticityExponent) : CutoffSample d → ℝ := by
   letI : NeZero d := neZero_of_model_CutoffMultiscaleEllipticity M
   exact fun omega =>
-    (Ch04.lambdaSqCoeffField (originCube d domainScale) s q.1
+    (Ch04.lambdaSqCoeffField (originCube d domainScale) s q.val
       (Cutoff.coefficientCutoff M.nu cutoffScale omega))⁻¹
 
 /-- Literal upper multiscale ellipticity of the actual cutoff field.  This is
@@ -81,7 +81,7 @@ noncomputable def cutoffUpperEllipticityLiteral (M : ABKModel d)
     (domainScale cutoffScale : ℤ) (s : ℝ)
     (q : CoarseEllipticityExponent) : CutoffSample d → ℝ := by
   letI : NeZero d := neZero_of_model_CutoffMultiscaleEllipticity M
-  exact fun omega => Ch04.LambdaSqCoeffField (originCube d domainScale) s q.1
+  exact fun omega => Ch04.LambdaSqCoeffField (originCube d domainScale) s q.val
     (Cutoff.coefficientCutoff M.nu cutoffScale omega)
 
 /-- **Genuine** measurability of the centered inverse lower multiscale
@@ -94,7 +94,7 @@ theorem measurable_cutoffLowerEllipticityInvLiteral (M : ABKModel d)
   exact Algsuperdiff.Section3.Provider.BadEvents.measurable_comp_lambdaSqCoeffField_inv
     (Cutoff.measurable_coefficientCutoff M.nu cutoffScale)
     (Cutoff.coefficientCutoff_aeLocallyUniformlyEllipticField M cutoffScale)
-    (originCube d domainScale) hs q.1 q.2
+    (originCube d domainScale) hs q.val q.property
 
 /-- **Genuine** measurability of the centered upper multiscale ellipticity
 literal, from the carrier-source engine at the centered cube. -/
@@ -106,7 +106,7 @@ theorem measurable_cutoffUpperEllipticityLiteral (M : ABKModel d)
   exact Algsuperdiff.Section3.Provider.BadEvents.measurable_comp_LambdaSqCoeffField
     (Cutoff.measurable_coefficientCutoff M.nu cutoffScale)
     (Cutoff.coefficientCutoff_aeLocallyUniformlyEllipticField M cutoffScale)
-    (originCube d domainScale) hs q.1 q.2
+    (originCube d domainScale) hs q.val q.property
 
 private theorem cutoffLowerEllipticityInvLiteral_nonneg (M : ABKModel d)
     (domainScale cutoffScale : ℤ) {s : ℝ} (hs : 0 < s)
@@ -121,7 +121,8 @@ private theorem cutoffLowerEllipticityInvLiteral_nonneg (M : ABKModel d)
     exact Ch02.lambdaSq_nonneg (originCube d domainScale)
       (Ch04.triadicCoeffFamilyOfAELocallyUniformlyEllipticField
         (Cutoff.coefficientCutoff M.nu cutoffScale omega)
-        (Cutoff.coefficientCutoff_aeLocallyUniformlyEllipticField M cutoffScale omega)) hs q.2
+        (Cutoff.coefficientCutoff_aeLocallyUniformlyEllipticField M cutoffScale omega)) hs
+        q.property
 
 private theorem cutoffUpperEllipticityLiteral_nonneg (M : ABKModel d)
     (domainScale cutoffScale : ℤ) {s : ℝ} (hs : 0 < s)
@@ -135,7 +136,7 @@ private theorem cutoffUpperEllipticityLiteral_nonneg (M : ABKModel d)
   exact Ch02.LambdaSq_nonneg (originCube d domainScale)
     (Ch04.triadicCoeffFamilyOfAELocallyUniformlyEllipticField
       (Cutoff.coefficientCutoff M.nu cutoffScale omega)
-      (Cutoff.coefficientCutoff_aeLocallyUniformlyEllipticField M cutoffScale omega)) hs q.2
+      (Cutoff.coefficientCutoff_aeLocallyUniformlyEllipticField M cutoffScale omega)) hs q.property
 
 /-- The actual inverse lower multiscale ellipticity: the literal, clamped at `0`. -/
 noncomputable def cutoffLowerEllipticityInv (M : ABKModel d)

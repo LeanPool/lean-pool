@@ -275,7 +275,7 @@ theorem switchCubeEnergy_indicator_le_ae_of_shell_ae (dimension : 2 ≤ d)
       rwa [gridSwitchDiscount_eq_of_mem Q j lowScale hR] at h
     exact blockVecDot_coarseBlockMatrix_le_switch_absorbed_cube dimension M R
       lowScale highScale omega (centeredFreshShellUnitCube M R hle omega)
-      (freshShellCubeAverage_skew R omega.1 lowScale highScale)
+      (freshShellCubeAverage_skew R omega.val lowScale highScale)
       (centeredFreshShellUnitCube_shift M R hle omega)
       hD0 (gridSwitchDiscount_le_one Q j lowScale) hS0
       (lambdaSq_coefficientCutoffTriadicCoeffFamily_pos M R lowScale omega) hgrad

@@ -78,14 +78,14 @@ variable {d : ℕ}
 /-- The outer scales `l ≤ k`, enumerated by the depth `k − l ∈ ℕ`. -/
 def lowerScaleEquiv (k : ℤ) : ℕ ≃ {n : ℤ // n ≤ k} where
   toFun p := ⟨k - (p : ℤ), by omega⟩
-  invFun n := (k - n.1).toNat
+  invFun n := (k - n.val).toNat
   left_inv p := by
     change (k - (k - (p : ℤ))).toNat = p
     omega
   right_inv n := by
     refine Subtype.ext ?_
-    change k - (((k - n.1).toNat : ℕ) : ℤ) = n.1
-    have hn := n.2
+    change k - (((k - n.val).toNat : ℕ) : ℤ) = n.val
+    have hn := n.property
     omega
 
 /-- **The inner object of `D₃(k)`**, formed in `ℝ≥0∞` at the `ℓ¹` reading of the
@@ -93,8 +93,8 @@ anchor's `D₃` term. -/
 def hessInnerE (M : ABKModel d) (alpha : ℝ) (k : ℤ) (omega : Cutoff.CutoffSample d) :
     ℝ≥0∞ :=
   ∑' n : {n : ℤ // n ≤ k},
-    ENNReal.ofReal (stepThreeWt alpha (k - n.1)) *
-      ∑ i ∈ Finset.Icc (n.1 - 1) k, ENNReal.ofReal (scoreG1b M k i omega)
+    ENNReal.ofReal (stepThreeWt alpha (k - n.val)) *
+      ∑ i ∈ Finset.Icc (n.val - 1) k, ENNReal.ofReal (scoreG1b M k i omega)
 
 /-- The real-valued inner object; at the divergent samples this is `0`, which only
 strengthens every upper-tail statement about it. -/
@@ -147,8 +147,8 @@ theorem hessInnerE_eq_wsumE (M : ABKModel d) (alpha : ℝ) (k : ℤ)
       wsumE (fun p => hessBlock M k p) (stepThreeWeight alpha) omega := by
   rw [hessInnerE, ← (lowerScaleEquiv k).tsum_eq
       (fun n : {n : ℤ // n ≤ k} =>
-        ENNReal.ofReal (stepThreeWt alpha (k - n.1)) *
-          ∑ i ∈ Finset.Icc (n.1 - 1) k, ENNReal.ofReal (scoreG1b M k i omega)),
+        ENNReal.ofReal (stepThreeWt alpha (k - n.val)) *
+          ∑ i ∈ Finset.Icc (n.val - 1) k, ENNReal.ofReal (scoreG1b M k i omega)),
     wsumE]
   refine tsum_congr fun p => ?_
   have hwt : stepThreeWt alpha (k - (k - (p : ℤ))) = stepThreeWeight alpha p := by

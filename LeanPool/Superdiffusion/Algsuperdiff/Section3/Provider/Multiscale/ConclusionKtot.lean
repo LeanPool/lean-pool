@@ -224,7 +224,7 @@ the comparison is a pointwise statement about one shell field. -/
 theorem w1Infinity_incrementUnitCube₂_le (Q : TriadicCube d) (n L : ℤ)
     (omega : CutoffSample d) :
     (incrementUnitCube₂ Q n L omega).w1Infinity ≤
-      max (incrementOscGauge₂ Q n L omega) (cubeSupBound Q n L omega.1) := by
+      max (incrementOscGauge₂ Q n L omega) (cubeSupBound Q n L omega.val) := by
   rw [UnitCubeSkewW2Infinity.w1Infinity]
   refine max_le ?_ ?_
   · refine le_trans ?_ (le_max_left _ _)
@@ -235,23 +235,23 @@ theorem w1Infinity_incrementUnitCube₂_le (Q : TriadicCube d) (n L : ℤ)
           (ShellField.deriv
             (ShellField.spatialScale ((3 : ℝ) ^ Q.scale)
               (ShellField.translate (cubeBasePoint Q)
-                (shellIncrement omega.1 n L))) y) := by
+                (shellIncrement omega.val n L))) y) := by
       rw [frozen_matrixDerivativeNorm_eq]
       rfl
     rw [Real.norm_eq_abs, hval,
       abs_of_nonneg (ShellField.matrixDerivativeNorm_nonneg _)]
     refine le_trans (matrixDerivativeNorm_deriv_le_unitCubeDerivNorm _ hy) ?_
     have hgoal : incrementOscGauge₂ Q n L omega =
-        cubeOscGauge Q (shellIncrement omega.1 n L) := rfl
-    rw [hgoal, ← max_unitCubeDerivNorm_cube Q (shellIncrement omega.1 n L)]
+        cubeOscGauge Q (shellIncrement omega.val n L) := rfl
+    rw [hgoal, ← max_unitCubeDerivNorm_cube Q (shellIncrement omega.val n L)]
     exact le_max_right _ _
   · refine le_trans ?_ (le_max_right _ _)
-    refine toReal_eLpNorm_le' (cubeSupBound_nonneg Q n L omega.1) fun y hy => ?_
+    refine toReal_eLpNorm_le' (cubeSupBound_nonneg Q n L omega.val) fun y hy => ?_
     have hval : (incrementUnitCube₂ Q n L omega).toLInfSkewMatrixFieldOn.1.1 y =
-        shellIncrement omega.1 n L (((3 : ℝ) ^ Q.scale) • y + cubeBasePoint Q) := rfl
+        shellIncrement omega.val n L (((3 : ℝ) ^ Q.scale) • y + cubeBasePoint Q) := rfl
     rw [Real.norm_eq_abs, hval, abs_of_nonneg (matrixNorm_nonneg _),
       matrixNorm_eq_matrixOperatorNorm, shellIncrement_apply]
-    exact matrixOperatorNorm_finiteShellIncrement_le_cubeSupBound omega.1 Q n L
+    exact matrixOperatorNorm_finiteShellIncrement_le_cubeSupBound omega.val Q n L
       (mem_openCubeSet_of_mem_unitOpenCube Q hy)
 
 /-! ## The oscillation half on good cubes -/
@@ -321,7 +321,7 @@ theorem w1Infinity_incrementUnitCube₂_le_max_oscThreshold (M : ABKModel d)
     (Q : TriadicCube d) {omega : CutoffSample d} (homega : omega ∉ badOsc M Q)
     {L : ℤ} (hL : Q.scale ≤ L) :
     (incrementUnitCube₂ Q Q.scale L omega).w1Infinity ≤
-      max (oscThreshold M Q.scale) (cubeSupBound Q Q.scale L omega.1) :=
+      max (oscThreshold M Q.scale) (cubeSupBound Q Q.scale L omega.val) :=
   le_trans (w1Infinity_incrementUnitCube₂_le Q Q.scale L omega)
     (max_le_max (incrementOscGauge_le_oscThreshold M Q homega hL) le_rfl)
 
@@ -341,7 +341,7 @@ theorem isBigOWith_gammaSigma_two_layerSup_cubeSupBound_cutoffLaw (hd : 2 ≤ d)
       (IndependentSums.gammaSigma 2)
       (fun omega : CutoffSample d =>
         (whitneyLayer (d := d) m hn n).sup' hne fun Q =>
-          cubeSupBound Q (m - (n : ℤ) - (hn n : ℤ)) L omega.1)
+          cubeSupBound Q (m - (n : ℤ) - (hn n : ℤ)) L omega.val)
       ((3 * max 1 (Real.log (((whitneyLayer (d := d) m hn n).card : ℕ) : ℝ))) ^ (2 : ℝ)⁻¹ *
         ((3 * max 1 (Real.log (((subcubeShifts d (m - (n : ℤ) - (hn n : ℤ))
               (m - (n : ℤ) - (hn n : ℤ))).card : ℕ) : ℝ))) ^ (2 : ℝ)⁻¹ *

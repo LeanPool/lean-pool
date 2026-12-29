@@ -606,7 +606,7 @@ theorem coarse_ellipticity_lower_branchPayload_lt_two_of_finiteQPresplit
                                 (div_pos M.shellPrefix.gamma_pos (by norm_num))
                               (Real.exp_pos
                                 (-(Clow⁻¹ * ((E : ℝ)⁻¹) ^ 2 *
-                                    M.gamma⁻¹)))).trans_le hsWindow.1)
+                                    M.gamma⁻¹)))).trans_le hsWindow.val)
                           (CoarseEllipticityExponent.finite r) omega *
                         (Annealed.sigmaBar M (m - 1) : ℝ) ≤
                       Ydet omega + Y omega) ∧
@@ -627,7 +627,7 @@ theorem coarse_ellipticity_lower_branchPayload_lt_two_of_finiteQPresplit
     Real.exp_pos _
   have hwin : M.gamma / 2 +
       Real.exp (-(Clow⁻¹ * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹)) ≤ s :=
-    hsWindow.1
+    hsWindow.val
   have hs : (0 : ℝ) < s := by
     linarith [M.shellPrefix.gamma_pos]
   have hgap : (0 : ℝ) < 2 * s - M.gamma := by

@@ -46,7 +46,7 @@ variable {d : ℕ}
 
 /-- The matrix-valued lower-infinite shell series at one physical point. -/
 def cutoffValue (m : ℤ) (omega : CutoffSample d) (x : Vec d) : Mat d :=
-  fun i j => ∑' r : ℕ, omega.1 (m - (r : ℤ)) x i j
+  fun i j => ∑' r : ℕ, omega.val (m - (r : ℤ)) x i j
 
 private theorem exists_mem_openOriginCube (x : Vec d) :
     ∃ ell : ℤ, x ∈ openCubeSet (originCube d ell) := by
@@ -85,7 +85,7 @@ private theorem continuous_finiteLowerCutoff_entry (m : ℤ) (q : ℕ)
   rw [hfun]
   exact continuous_finsetSum _ fun r _ =>
     ((continuous_apply j).comp
-      ((continuous_apply i).comp (omega (m - (r : ℤ))).1.1.continuous))
+      ((continuous_apply i).comp (omega (m - (r : ℤ))).val.1.continuous))
 
 theorem continuous_cutoffValue_entry (m : ℤ) (omega : CutoffSample d)
     (i j : Fin d) :
@@ -94,13 +94,13 @@ theorem continuous_cutoffValue_entry (m : ℤ) (omega : CutoffSample d)
   intro x
   obtain ⟨ell, hx⟩ := exists_mem_openOriginCube x
   have hlim := lowerTailGood_tendstoUniformlyOn_finiteLowerCutoff_entry
-    omega.2 ell m i j
+    omega.property ell m i j
   have hcont : ContinuousOn
       (fun x : Vec d => cutoffValue m omega x i j)
       (openCubeSet (originCube d ell)) := by
     exact hlim.continuousOn <|
       (Filter.Eventually.of_forall fun q =>
-        (continuous_finiteLowerCutoff_entry m q omega.1 i j).continuousOn).frequently
+        (continuous_finiteLowerCutoff_entry m q omega.val i j).continuousOn).frequently
   exact (hcont x hx).continuousAt ((isOpen_openCubeSet (originCube d ell)).mem_nhds hx)
 
 /-- The actual lower-infinite cutoff `k_m = sum_{n <= m} j_n`, defined only
@@ -115,7 +115,7 @@ def cutoff (m : ℤ) (omega : CutoffSample d) : RegCoeffField d where
 @[simp]
 theorem cutoff_apply_entry (m : ℤ) (omega : CutoffSample d) (x : Vec d)
     (i j : Fin d) :
-    cutoff m omega x i j = ∑' r : ℕ, omega.1 (m - (r : ℤ)) x i j :=
+    cutoff m omega x i j = ∑' r : ℕ, omega.val (m - (r : ℤ)) x i j :=
   rfl
 
 theorem continuous_cutoff_entry (m : ℤ) (omega : CutoffSample d) (i j : Fin d) :
@@ -132,11 +132,12 @@ theorem measurable_cutoff_apply_entry (m : ℤ) (x : Vec d) (i j : Fin d) :
     intro omega
     obtain ⟨ell, hx⟩ := exists_mem_openOriginCube x
     simpa only [cutoff_apply_entry] using!
-      (lowerTailGood_tendstoUniformlyOn_finiteLowerCutoff_entry omega.2 ell m i j).tendsto_at hx
+      (lowerTailGood_tendstoUniformlyOn_finiteLowerCutoff_entry omega.property ell m i j).tendsto_at
+          hx
 
 private theorem measurable_shell_entry_uncurried (n : ℤ) (i j : Fin d) :
-    Measurable (fun p : CutoffSample d × Vec d => p.1.1 n p.2 i j) := by
-  have hshell : Measurable (fun p : CutoffSample d × Vec d => p.1.1 n) :=
+    Measurable (fun p : CutoffSample d × Vec d => p.1.val n p.2 i j) := by
+  have hshell : Measurable (fun p : CutoffSample d × Vec d => p.1.val n) :=
     (measurable_pi_apply _).comp (measurable_subtypeVal.comp measurable_fst)
   have heval : Measurable (fun q : Algsuperdiff.Frozen.Assumptions.ShellField d × Vec d =>
       q.1 q.2 i j) := by
@@ -152,11 +153,11 @@ private theorem measurable_shell_entry_uncurried (n : ℤ) (i j : Fin d) :
 
 private theorem measurable_finiteLowerCutoff_apply_entry_uncurried (m : ℤ) (q : ℕ)
     (i j : Fin d) :
-    Measurable (fun p : CutoffSample d × Vec d => finiteLowerCutoff m q p.1.1 p.2 i j) := by
-  have hfun : (fun p : CutoffSample d × Vec d => finiteLowerCutoff m q p.1.1 p.2 i j) =
-      fun p => ∑ r ∈ Finset.range q, p.1.1 (m - (r : ℤ)) p.2 i j := by
+    Measurable (fun p : CutoffSample d × Vec d => finiteLowerCutoff m q p.1.val p.2 i j) := by
+  have hfun : (fun p : CutoffSample d × Vec d => finiteLowerCutoff m q p.1.val p.2 i j) =
+      fun p => ∑ r ∈ Finset.range q, p.1.val (m - (r : ℤ)) p.2 i j := by
     funext p
-    exact finiteLowerCutoff_apply_entry_eq_sum_range_desc m q p.1.1 p.2 i j
+    exact finiteLowerCutoff_apply_entry_eq_sum_range_desc m q p.1.val p.2 i j
   rw [hfun]
   exact Finset.measurable_sum _ fun r _ =>
     measurable_shell_entry_uncurried (m - (r : ℤ)) i j
@@ -170,7 +171,8 @@ private theorem measurable_cutoff_apply_entry_uncurried (m : ℤ) (i j : Fin d) 
     intro p
     obtain ⟨ell, hp⟩ := exists_mem_openOriginCube p.2
     simpa only [cutoff_apply_entry] using!
-      (lowerTailGood_tendstoUniformlyOn_finiteLowerCutoff_entry p.1.2 ell m i j).tendsto_at hp
+      (lowerTailGood_tendstoUniformlyOn_finiteLowerCutoff_entry p.1.property ell m i j).tendsto_at
+          hp
 
 private theorem measurable_entryTestR_cutoff (m : ℤ) (i j : Fin d)
     (phi : Vec d → ℝ) (hphi : IsProbeR phi) :
@@ -199,24 +201,24 @@ theorem measurable_cutoff (m : ℤ) :
 
 private theorem summable_cutoff_entry (m : ℤ) (omega : CutoffSample d)
     (x : Vec d) (i j : Fin d) :
-    Summable (fun r : ℕ => omega.1 (m - (r : ℤ)) x i j) := by
+    Summable (fun r : ℕ => omega.val (m - (r : ℤ)) x i j) := by
   obtain ⟨ell, hx⟩ := exists_mem_openOriginCube x
-  refine (lowerTailGood_summable omega.2 ell m).of_norm_bounded fun r => ?_
+  refine (lowerTailGood_summable omega.property ell m).of_norm_bounded fun r => ?_
   simpa only [Real.norm_eq_abs] using
-    abs_entry_le_localCubeControl ell (omega.1 (m - (r : ℤ))) hx i j
+    abs_entry_le_localCubeControl ell (omega.val (m - (r : ℤ))) hx i j
 
 theorem cutoff_skew (m : ℤ) (omega : CutoffSample d) (x : Vec d) :
     (cutoff m omega x).transpose = -cutoff m omega x := by
   ext i j
   rw [Matrix.transpose_apply, Matrix.neg_apply, cutoff_apply_entry]
   calc
-    (∑' r : ℕ, omega.1 (m - (r : ℤ)) x j i) =
-        ∑' r : ℕ, -omega.1 (m - (r : ℤ)) x i j := by
+    (∑' r : ℕ, omega.val (m - (r : ℤ)) x j i) =
+        ∑' r : ℕ, -omega.val (m - (r : ℤ)) x i j := by
       apply tsum_congr
       intro r
       exact Algsuperdiff.Frozen.Assumptions.ShellField.skew_entry
-        (omega.1 (m - (r : ℤ))) x j i
-    _ = -(∑' r : ℕ, omega.1 (m - (r : ℤ)) x i j) := by
+        (omega.val (m - (r : ℤ))) x j i
+    _ = -(∑' r : ℕ, omega.val (m - (r : ℤ)) x i j) := by
       rw [tsum_neg]
 
 private theorem sub_natCast_toNat_eq_of_le {n m : ℤ} (hnm : n ≤ m) :
@@ -229,21 +231,21 @@ the carrier equality equivalent to `k_m - k_n = sum_(n,m] j_k`; phrasing it
 without subtraction preserves CoarseGraining's additive regular-field carrier. -/
 theorem cutoff_add_finiteShellIncrement (omega : CutoffSample d) {n m : ℤ}
     (hnm : n ≤ m) :
-    cutoff n omega + finiteShellIncrement omega.1 n m = cutoff m omega := by
+    cutoff n omega + finiteShellIncrement omega.val n m = cutoff m omega := by
   apply RegCoeffField.ext
   intro x
   ext i j
   let L : ℕ := (m - n).toNat
   have hL : m - (L : ℤ) = n := by
     simpa [L] using sub_natCast_toNat_eq_of_le hnm
-  have hfinite : finiteShellIncrement omega.1 n m x i j =
-      ∑ r ∈ Finset.range L, omega.1 (m - (r : ℤ)) x i j := by
+  have hfinite : finiteShellIncrement omega.val n m x i j =
+      ∑ r ∈ Finset.range L, omega.val (m - (r : ℤ)) x i j := by
     rw [← hL]
-    change finiteLowerCutoff m L omega.1 x i j = _
-    exact finiteLowerCutoff_apply_entry_eq_sum_range_desc m L omega.1 x i j
+    change finiteLowerCutoff m L omega.val x i j = _
+    exact finiteLowerCutoff_apply_entry_eq_sum_range_desc m L omega.val x i j
   have hsum := summable_cutoff_entry m omega x i j
-  have htail : (fun r : ℕ => omega.1 (m - ((r + L : ℕ) : ℤ)) x i j) =
-      fun r : ℕ => omega.1 (n - (r : ℤ)) x i j := by
+  have htail : (fun r : ℕ => omega.val (m - ((r + L : ℕ) : ℤ)) x i j) =
+      fun r : ℕ => omega.val (n - (r : ℤ)) x i j := by
     funext r
     have hcast : ((r + L : ℕ) : ℤ) = (r : ℤ) + (L : ℤ) := by norm_num
     have hindex : m - ((r + L : ℕ) : ℤ) = n - (r : ℤ) := by
@@ -262,14 +264,14 @@ theorem cutoff_add_finiteShellIncrement (omega : CutoffSample d) {n m : ℤ}
 `k_m - k_n = sum_(n,m] j_k`. -/
 theorem cutoff_sub_cutoff_eq_finiteShellIncrement (omega : CutoffSample d)
     {n m : ℤ} (hnm : n ≤ m) (x : Vec d) :
-    cutoff m omega x - cutoff n omega x = finiteShellIncrement omega.1 n m x := by
+    cutoff m omega x - cutoff n omega x = finiteShellIncrement omega.val n m x := by
   have h := congrArg (fun a : RegCoeffField d => a x)
     (cutoff_add_finiteShellIncrement omega hnm)
-  change cutoff n omega x + finiteShellIncrement omega.1 n m x = cutoff m omega x at h
+  change cutoff n omega x + finiteShellIncrement omega.val n m x = cutoff m omega x at h
   ext i j
   have hentry := congrFun (congrFun h i) j
   change cutoff m omega x i j - cutoff n omega x i j =
-    finiteShellIncrement omega.1 n m x i j
+    finiteShellIncrement omega.val n m x i j
   apply sub_eq_iff_eq_add.mpr
   simpa only [Matrix.add_apply, add_comm] using hentry.symm
 

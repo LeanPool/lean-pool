@@ -63,18 +63,19 @@ variable {d : ℕ}
 
 /-- The display pin's low order `s₁′ = s/8` (the sharp choice). -/
 def recutOrderLow (s : FractionalOrder) : FractionalOrder :=
-  ⟨s.1 / 8, by have h := s.2.1; linarith only [h], by have h := s.2.2; linarith only [h]⟩
+  ⟨s.val / 8, by have h := s.property.1; linarith only [h],
+    by have h := s.property.2; linarith only [h]⟩
 
-@[simp] theorem recutOrderLow_val (s : FractionalOrder) : (recutOrderLow s).1 = s.1 / 8 := rfl
+@[simp] theorem recutOrderLow_val (s : FractionalOrder) : (recutOrderLow s).1 = s.val / 8 := rfl
 
 /-- The display pin's dual order `s′ = 7s/8` (the sharp choice: the carrier
 comparison's weight hypothesis holds with EQUALITY there). -/
 def recutOrderDual (s : FractionalOrder) : FractionalOrder :=
-  ⟨7 * s.1 / 8, by have h := s.2.1; linarith only [h],
-    by have h := s.2.2; linarith only [h]⟩
+  ⟨7 * s.val / 8, by have h := s.property.1; linarith only [h],
+    by have h := s.property.2; linarith only [h]⟩
 
 @[simp] theorem recutOrderDual_val (s : FractionalOrder) :
-    (recutOrderDual s).1 = 7 * s.1 / 8 := rfl
+    (recutOrderDual s).1 = 7 * s.val / 8 := rfl
 
 /-- **The CORRECTED window pin** `s₂ = 49/100`.  The earlier value `s₂ = 3/8` is
 inside the membership band at `p = 4d` but fails the gap absorption's

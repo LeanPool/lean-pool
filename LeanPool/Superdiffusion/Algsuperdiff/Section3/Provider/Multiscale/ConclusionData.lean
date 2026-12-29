@@ -277,7 +277,7 @@ theorem isBigOWith_gammaSigma_two_layerSup_cubeSupBound_whitneyWaveCubeScale (hd
       (IndependentSums.gammaSigma 2)
       (fun omega : CutoffSample d =>
         (whitneyLayer (d := d) m hn n).sup' hne fun Q =>
-          cubeSupBound Q (m - (n : ℤ) - (hn n : ℤ)) L omega.1)
+          cubeSupBound Q (m - (n : ℤ) - (hn n : ℤ)) L omega.val)
       (whitneyWaveLayerPenalty d m hn n * whitneyWaveCubeScale M L) := by
   refine (isBigOWith_gammaSigma_two_layerSup_cubeSupBound_cutoffLaw hd M m hn hne
     hL).mono_scale ?_
@@ -313,7 +313,7 @@ theorem measureReal_exists_cubeSupBound_gt_le (hd : 2 ≤ d) (M : ABKModel d) (m
     (hn : ℕ → ℕ) {L : ℤ} (hmL : m ≤ L) {t : ℝ} (ht : 1 ≤ t) :
     (cutoffSampleLaw M).toMeasure.real
         {omega : CutoffSample d | ∃ k : ℕ, ∃ Q ∈ whitneyLayer (d := d) m hn k,
-          whitneyWaveLayerScale M m hn k L * t < cubeSupBound Q Q.scale L omega.1} ≤
+          whitneyWaveLayerScale M m hn k L * t < cubeSupBound Q Q.scale L omega.val} ≤
       2 * (IndependentSums.gammaSigma 2 t)⁻¹ := by
   classical
   set q : ℝ := Real.exp (-(t ^ 2)) with hqdef
@@ -335,7 +335,7 @@ theorem measureReal_exists_cubeSupBound_gt_le (hd : 2 ≤ d) (M : ABKModel d) (m
     rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast, ← Real.exp_neg]
   set E : ℕ → Set (CutoffSample d) := fun k =>
     {omega : CutoffSample d | ∃ Q ∈ whitneyLayer (d := d) m hn k,
-      whitneyWaveLayerScale M m hn k L * t < cubeSupBound Q Q.scale L omega.1} with hEdef
+      whitneyWaveLayerScale M m hn k L * t < cubeSupBound Q Q.scale L omega.val} with hEdef
   have hEk : ∀ k : ℕ, (cutoffSampleLaw M).toMeasure.real (E k) ≤ q ^ (k + 1) := by
     intro k
     have hnn : (0 : ℝ) ≤ 1 + (k : ℝ) := by positivity
@@ -373,7 +373,7 @@ theorem measureReal_exists_cubeSupBound_gt_le (hd : 2 ≤ d) (M : ABKModel d) (m
       have hEeq : E k = IndependentSums.upperTailEvent
           (fun omega : CutoffSample d =>
             (whitneyLayer (d := d) m hn k).sup' hne fun Q =>
-              cubeSupBound Q (m - (k : ℤ) - (hn k : ℤ)) L omega.1)
+              cubeSupBound Q (m - (k : ℤ) - (hn k : ℤ)) L omega.val)
           (whitneyWaveLayerPenalty d m hn k * whitneyWaveCubeScale M L *
             (Real.sqrt (1 + (k : ℝ)) * t)) := by
         ext omega
@@ -438,7 +438,7 @@ theorem measureReal_exists_cubeSupBound_gt_le (hd : 2 ≤ d) (M : ABKModel d) (m
   have htoReal := ENNReal.toReal_mono ENNReal.ofReal_ne_top hmeasure
   rw [ENNReal.toReal_ofReal (by positivity)] at htoReal
   have hset : {omega : CutoffSample d | ∃ k : ℕ, ∃ Q ∈ whitneyLayer (d := d) m hn k,
-      whitneyWaveLayerScale M m hn k L * t < cubeSupBound Q Q.scale L omega.1} = ⋃ k, E k := by
+      whitneyWaveLayerScale M m hn k L * t < cubeSupBound Q Q.scale L omega.val} = ⋃ k, E k := by
     ext omega
     simp only [hEdef, Set.mem_ofPred_eq, Set.mem_iUnion]
   rw [hset, hqgamma]

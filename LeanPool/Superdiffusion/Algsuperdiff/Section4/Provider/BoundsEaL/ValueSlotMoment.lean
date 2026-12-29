@@ -153,7 +153,7 @@ theorem lFreeValueSlot_eq_linfty_add_meanValueTail (m : ℤ) (R : TriadicCube d)
     lFreeValueSlot m (tailSeriesGauge m) R omega =
       Cutoff.localCubeControl R.scale
           (ShellField.translate (Support.triadicLatticePoint R.scale R.index)
-            (shellIncrement omega.1 (R.scale - 2) m)) +
+            (shellIncrement omega.val (R.scale - 2) m)) +
         centeringConst d *
           ((3 : ℝ) ^ (2 * m) * tailSeriesGauge m m (0 : Fin d → ℤ) omega) :=
   rfl

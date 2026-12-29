@@ -98,7 +98,7 @@ theorem measureReal_exists_allLCubeSupBound_gt_le
         {omega : CutoffSample d | ∃ r : ℕ, ∃ k : ℕ,
           ∃ Q ∈ whitneyLayer (d := d) n hn k,
             whitneyWaveLayerScale M n hn k (L₀ + (r : ℤ)) * allLWaveAmplitude t r <
-              cubeSupBound Q Q.scale (L₀ + (r : ℤ)) omega.1} ≤
+              cubeSupBound Q Q.scale (L₀ + (r : ℤ)) omega.val} ≤
       allLWavePrice t := by
   classical
   let μ := (cutoffSampleLaw M).toMeasure
@@ -106,7 +106,7 @@ theorem measureReal_exists_allLCubeSupBound_gt_le
     {omega : CutoffSample d | ∃ k : ℕ,
       ∃ Q ∈ whitneyLayer (d := d) n hn k,
         whitneyWaveLayerScale M n hn k (L₀ + (r : ℤ)) * allLWaveAmplitude t r <
-          cubeSupBound Q Q.scale (L₀ + (r : ℤ)) omega.1}
+          cubeSupBound Q Q.scale (L₀ + (r : ℤ)) omega.val}
   let A : ℝ := 2 * (IndependentSums.gammaSigma 2 t)⁻¹
   let q : ℝ := Real.exp (-1)
   have hq0 : 0 ≤ q := (Real.exp_pos _).le
@@ -147,7 +147,7 @@ theorem measureReal_exists_allLCubeSupBound_gt_le
       {omega : CutoffSample d | ∃ r : ℕ, ∃ k : ℕ,
         ∃ Q ∈ whitneyLayer (d := d) n hn k,
           whitneyWaveLayerScale M n hn k (L₀ + (r : ℤ)) * allLWaveAmplitude t r <
-            cubeSupBound Q Q.scale (L₀ + (r : ℤ)) omega.1} = ⋃ r, E r := by
+            cubeSupBound Q Q.scale (L₀ + (r : ℤ)) omega.val} = ⋃ r, E r := by
     ext omega
     simp [E]
   rw [hset]
@@ -159,7 +159,7 @@ def randomHsepAllLWaveEnvelope (M : ABKModel d) (n : ℤ)
     (E b : ℝ) (k₀ : ℕ) (L₀ : ℤ) (t : ℝ) (omega : CutoffSample d) : Prop :=
   ∀ (r k : ℕ), ∀ Q ∈ whitneyLayer (d := d) n
       (whitneyScale M n E b k₀ omega) k,
-    cubeSupBound Q Q.scale (L₀ + (r : ℤ)) omega.1 ≤
+    cubeSupBound Q Q.scale (L₀ + (r : ℤ)) omega.val ≤
       whitneyWaveLayerScale M n (whitneyScale M n E b k₀ omega) k
         (L₀ + (r : ℤ)) * allLWaveAmplitude t r
 
@@ -221,7 +221,7 @@ theorem measureReal_not_randomHsepAllLWaveEnvelope_le
       ∃ Q ∈ whitneyLayer (d := d) n (whitneyScaleSeq b h k₀) k,
         whitneyWaveLayerScale M n (whitneyScaleSeq b h k₀) k
               (L₀ + (r : ℤ)) * allLWaveAmplitude t r <
-          cubeSupBound Q Q.scale (L₀ + (r : ℤ)) omega.1}
+          cubeSupBound Q Q.scale (L₀ + (r : ℤ)) omega.val}
   have hfixed : ∀ h : ℕ,
       (cutoffSampleLaw M).toMeasure.real (B h) ≤ allLWavePrice t := by
     intro h
@@ -270,7 +270,7 @@ theorem measurableSet_randomHsepAllLWaveEnvelope
   let D : ℕ → Set (CutoffSample d) := fun h =>
     {omega : CutoffSample d | ∀ (r k : ℕ),
       ∀ Q ∈ whitneyLayer (d := d) n (whitneyScaleSeq b h k₀) k,
-        cubeSupBound Q Q.scale (L₀ + (r : ℤ)) omega.1 ≤
+        cubeSupBound Q Q.scale (L₀ + (r : ℤ)) omega.val ≤
           whitneyWaveLayerScale M n (whitneyScaleSeq b h k₀) k
             (L₀ + (r : ℤ)) * allLWaveAmplitude t r}
   have hD : ∀ h : ℕ, MeasurableSet (D h) := by
@@ -279,7 +279,7 @@ theorem measurableSet_randomHsepAllLWaveEnvelope
         ⋂ r : ℕ, ⋂ k : ℕ,
           ⋂ Q ∈ whitneyLayer (d := d) n (whitneyScaleSeq b h k₀) k,
             {omega : CutoffSample d |
-              cubeSupBound Q Q.scale (L₀ + (r : ℤ)) omega.1 ≤
+              cubeSupBound Q Q.scale (L₀ + (r : ℤ)) omega.val ≤
                 whitneyWaveLayerScale M n (whitneyScaleSeq b h k₀) k
                   (L₀ + (r : ℤ)) * allLWaveAmplitude t r} := by
       ext omega

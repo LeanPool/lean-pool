@@ -359,7 +359,7 @@ theorem measurable_analyticCubeResolvent (mu : PositiveShift) {f : Vec d → ℝ
     · rw [analyticCubeResolvent, dite_eq_right hx]
       have hnot : ¬ ∃ y : wholeSpaceCube d m, (y : Vec d) = x := by
         rintro ⟨y, rfl⟩
-        exact hx y.2
+        exact hx y.property
       exact (Function.extend_apply' v (0 : Vec d → ℝ) x hnot).symm
   rw [heq]
   exact measurable_domainExtension hU.isOpen.measurableSet hv

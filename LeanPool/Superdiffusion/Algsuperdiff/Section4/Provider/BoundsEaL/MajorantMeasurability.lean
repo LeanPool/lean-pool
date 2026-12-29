@@ -88,7 +88,7 @@ theorem measurable_tailLayerTerm (m k : ℤ) (v : Fin d → ℤ) (i : ℤ) :
   · have hfun : (fun omega : Cutoff.CutoffSample d => tailLayerTerm m k v omega i) =
         fun omega : Cutoff.CutoffSample d =>
           Support.shellW1InfGradNorm k
-            (ShellField.translate (Support.triadicLatticePoint k v) (omega.1 i)) := by
+            (ShellField.translate (Support.triadicLatticePoint k v) (omega.val i)) := by
       funext omega
       rw [tailLayerTerm, ite_eq_left h]
     rw [hfun]

@@ -102,7 +102,7 @@ def shellSumValuePath (n m : ℤ) (omega : ShellSeq d) : C(Vec d, Mat d) :=
 @[simp]
 theorem shellSumValuePath_apply (n m : ℤ) (omega : ShellSeq d) (x : Vec d) :
     shellSumValuePath n m omega x = finiteShellIncrement omega n m x := by
-  rw [shellSumValuePath, ContinuousMap.sum_apply, finiteShellIncrement_apply]
+  rw [shellSumValuePath, sum_apply, finiteShellIncrement_apply]
   rfl
 
 theorem measurable_shellSumValuePath (n m : ℤ) :

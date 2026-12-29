@@ -64,21 +64,21 @@ theorem responseJOnCube_le_descendantsAverage_responseJ
   classical
   let Pcell : DomainPartition (cubeDomain Q) := descendantsDomainPartition Q j
   have hcell :
-      ∀ i : Pcell.Cell, CoeffOn.RestrictsTo (F.coeffOn Q) (F.coeffOn i.1) := by
+      ∀ i : Pcell.Cell, CoeffOn.RestrictsTo (F.coeffOn Q) (F.coeffOn i.val) := by
     intro i
     exact F.restrictsTo_of_subset
-      (openCubeSet_subset_of_mem_descendantsAtDepth i.2)
+      (openCubeSet_subset_of_mem_descendantsAtDepth i.property)
   have hsub :
       responseJ (cubeDomain Q) (F.coeffOn Q) p q ≤
         Pcell.weightedAverage fun i =>
-          responseJ (Pcell.cell i) (F.coeffOn i.1) p q :=
+          responseJ (Pcell.cell i) (F.coeffOn i.val) p q :=
     (responseSubadditivityAndScalingTheory
       (cubeDomain Q) (F.coeffOn Q)).responseJ_subadditive
-        Pcell (fun i : Pcell.Cell => F.coeffOn i.1) hcell p q
+        Pcell (fun i : Pcell.Cell => F.coeffOn i.val) hcell p q
   calc
     responseJ (cubeDomain Q) (F.coeffOn Q) p q
         ≤ Pcell.weightedAverage fun i =>
-            responseJ (Pcell.cell i) (F.coeffOn i.1) p q := hsub
+            responseJ (Pcell.cell i) (F.coeffOn i.val) p q := hsub
     _ = descendantsAverage Q j
           (fun R => responseJ (cubeDomain R) (F.coeffOn R) p q) := by
         simpa [Pcell] using!

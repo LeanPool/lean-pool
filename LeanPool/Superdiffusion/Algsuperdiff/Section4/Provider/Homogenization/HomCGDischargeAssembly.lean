@@ -256,7 +256,7 @@ theorem exists_printedCoarseGrainingFiniteP_smoothDual (d : ℕ) (hd : 2 ≤ d)
     letI : NeZero d := ⟨by omega⟩
     ∃ C : ℝ≥0∞, C < ∞ ∧
       ∀ (m n : ℤ) (hnm : n < m) (s1 s s2 : FractionalOrder),
-        s1.1 < s.1 → s.1 < s2.1 →
+        s1.val < s.val → s.val < s2.val →
       ∀ (a : Book.Ch02.CoeffOn (Book.Ch02.cubeDomain (originCube d m)))
         (sigma0 : ℝ) (hsigma0 : 0 < sigma0) (g : Vec d → Vec d),
         MemCubeEuclideanFullWsp (originCube d m) s2 p g →
@@ -264,7 +264,7 @@ theorem exists_printedCoarseGrainingFiniteP_smoothDual (d : ℕ) (hd : 2 ≤ d)
         IsForcedEquation (originCube d m) a u g →
         IsScalarForcedEquation (originCube d m) sigma0 v g →
         HasH10Difference (originCube d m) u v →
-        ENNReal.ofReal (Real.rpow 3 (-s.1 * (m : ℝ))) *
+        ENNReal.ofReal (Real.rpow 3 (-s.val * (m : ℝ))) *
             centeredCubeFluxComparisonSmoothDualLHS m a sigma0 u v s p ≤
           localCoarseGrainingLpRHS C (originCube d m) n
             (by simpa [originCube] using hnm.le) a sigma0 hsigma0 g u s1 s s2 p := by
@@ -285,16 +285,16 @@ theorem exists_printedCoarseGrainingFiniteP_smoothDual (d : ℕ) (hd : 2 ≤ d)
   have h2 := localFluxDefect_smoothDualAverage_le hnm hn a sigma0 u s p
   have h3 := hClc p hp m n hnm s1 s s2 hs1s hss2 a sigma0 hsigma0 g hg u hu
   set Cd : ℝ≥0∞ := cubeEuclideanNegativeWspSmoothDualBesovConstant d with hCd
-  set W : ℝ≥0∞ := ENNReal.ofReal (Real.rpow 3 (-s.1 * (m : ℝ))) with hW
-  set Wmn : ℝ≥0∞ := ENNReal.ofReal (Real.rpow 3 (s.1 * (((m - n : ℤ) : ℝ)))) with hWmn
-  set Wn : ℝ≥0∞ := ENNReal.ofReal (Real.rpow 3 (s.1 * (n : ℝ))) with hWn
+  set W : ℝ≥0∞ := ENNReal.ofReal (Real.rpow 3 (-s.val * (m : ℝ))) with hW
+  set Wmn : ℝ≥0∞ := ENNReal.ofReal (Real.rpow 3 (s.val * (((m - n : ℤ) : ℝ)))) with hWmn
+  set Wn : ℝ≥0∞ := ENNReal.ofReal (Real.rpow 3 (s.val * (n : ℝ))) with hWn
   set A : ℝ≥0∞ := centeredCubeLocalFluxDefectSmoothDualLpAverage m n hnm a sigma0 u s p
     with hA
   set B : ℝ≥0∞ := localFluxDefectNegativeBesovLpAverage (originCube d m) n hn a sigma0 u s p
     with hB
   set R : ℝ≥0∞ := localCoarseGrainingLpRHS Clc (originCube d m) n hn a sigma0 hsigma0
     g u s1 s s2 p with hR
-  have htriple : W * Wmn * Wn = 1 := ofReal_three_rpow_scale_triple s.1 m n
+  have htriple : W * Wmn * Wn = 1 := ofReal_three_rpow_scale_triple s.val m n
   calc W * centeredCubeFluxComparisonSmoothDualLHS m a sigma0 u v s p
       ≤ W * (Ccz * Wmn * A) := by gcongr
     _ ≤ W * (Ccz * Wmn * (Cd * Wn * B)) := by gcongr

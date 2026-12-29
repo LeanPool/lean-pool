@@ -577,7 +577,7 @@ their cells. -/
 def layerSimplexFourthMass (m : ℤ) (hn : ℕ → ℕ) (k : ℕ) (n1 n2 : ℤ)
     (omega : CutoffSample d) : ℝ :=
   ∑ Q ∈ whitneyLayer (d := d) m hn k, ∑ T ∈ whitneySimplexCells (d := d) m hn k Q,
-    cellWeight m T * simplexIncrementFourth n1 n2 omega.1 T
+    cellWeight m T * simplexIncrementFourth n1 n2 omega.val T
 
 
 /-- **The per-simplex to per-cube step, over the whole Whitney layer.**  This is
@@ -589,11 +589,11 @@ theorem layerSimplexFourthMass_le {m : ℤ} {hn : ℕ → ℕ} {k : ℕ}
     layerSimplexFourthMass m hn k n1 n2 omega
       ≤ simplexToCubeConst d *
         ∑ Q ∈ whitneyLayer (d := d) m hn k, cubeMassRatio (originCube d m) Q *
-          cubeAverage Q (streamIncrementLpDensity 4 n1 n2 omega.1) := by
+          cubeAverage Q (streamIncrementLpDensity 4 n1 n2 omega.val) := by
   classical
   rw [layerSimplexFourthMass, Finset.mul_sum]
   exact Finset.sum_le_sum fun Q hQ =>
-    sum_cellWeight_mul_simplexIncrementFourth_le hstep hQ n1 n2 omega.1
+    sum_cellWeight_mul_simplexIncrementFourth_le hstep hQ n1 n2 omega.val
 
 /-- **The display's per-simplex left-hand object** (with the prefactor pulled out
 of the square root): `γ 3^{−2γℓ} (∑_{𝔰} (|𝔰|/|□_m|) |(k_L −
@@ -620,14 +620,14 @@ theorem seamSimplexObject_le_mul_seamLayerObject (M : ABKModel d) {m : ℤ} {hn 
     mul_nonneg M.shellPrefix.gamma_pos.le (Real.rpow_nonneg (by norm_num) _)
   have hsum : 0 ≤ ∑ Q ∈ whitneyLayer (d := d) m hn k,
       cubeMassRatio (originCube d m) Q *
-        cubeAverage Q (streamIncrementLpDensity 4 (ell - (h : ℤ)) L omega.1) :=
+        cubeAverage Q (streamIncrementLpDensity 4 (ell - (h : ℤ)) L omega.val) :=
     Finset.sum_nonneg fun Q _ => mul_nonneg (cubeMassRatio_nonneg _ Q)
       (cubeAverage_nonneg_of_nonneg_on fun x _ =>
         streamIncrementLpDensity_nonneg 4 _ _ _ x)
   have hsqrt : Real.sqrt (layerSimplexFourthMass m hn k (ell - (h : ℤ)) L omega)
       ≤ (d : ℝ) ^ 2 * Real.sqrt (∑ Q ∈ whitneyLayer (d := d) m hn k,
           cubeMassRatio (originCube d m) Q *
-            cubeAverage Q (streamIncrementLpDensity 4 (ell - (h : ℤ)) L omega.1)) := by
+            cubeAverage Q (streamIncrementLpDensity 4 (ell - (h : ℤ)) L omega.val)) := by
     have h1 := Real.sqrt_le_sqrt hmass
     rw [simplexToCubeConst, Real.sqrt_mul (by positivity)] at h1
     have h2 : Real.sqrt ((d : ℝ) ^ 4) = (d : ℝ) ^ 2 := by
@@ -640,12 +640,12 @@ theorem seamSimplexObject_le_mul_seamLayerObject (M : ABKModel d) {m : ℤ} {hn 
       ≤ M.gamma * (3 : ℝ) ^ (-(2 * M.gamma * (ell : ℝ))) *
         ((d : ℝ) ^ 2 * Real.sqrt (∑ Q ∈ whitneyLayer (d := d) m hn k,
           cubeMassRatio (originCube d m) Q *
-            cubeAverage Q (streamIncrementLpDensity 4 (ell - (h : ℤ)) L omega.1))) :=
+            cubeAverage Q (streamIncrementLpDensity 4 (ell - (h : ℤ)) L omega.val))) :=
         mul_le_mul_of_nonneg_left hsqrt hpref
     _ = (d : ℝ) ^ 2 * (M.gamma * (3 : ℝ) ^ (-(2 * M.gamma * (ell : ℝ))) *
         Real.sqrt (∑ Q ∈ whitneyLayer (d := d) m hn k,
           cubeMassRatio (originCube d m) Q *
-            cubeAverage Q (streamIncrementLpDensity 4 (ell - (h : ℤ)) L omega.1))) := by
+            cubeAverage Q (streamIncrementLpDensity 4 (ell - (h : ℤ)) L omega.val))) := by
         ring
 
 /-! ## Composition with the proved local seam-2 / seam-3 results -/

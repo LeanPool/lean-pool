@@ -86,7 +86,7 @@ noncomputable def cubeLowerEllipticityInvLiteral (M : ABKModel d)
     CutoffSample d → ℝ := by
   letI : NeZero d := neZero_of_model M
   exact fun omega =>
-    (Ch04.lambdaSqCoeffField Q s q.1
+    (Ch04.lambdaSqCoeffField Q s q.val
       (Cutoff.coefficientCutoff M.nu cutoffScale omega))⁻¹
 
 /-- Literal upper multiscale ellipticity of the actual cutoff field on an
@@ -96,7 +96,7 @@ noncomputable def cubeUpperEllipticityLiteral (M : ABKModel d)
     (q : Algsuperdiff.Section3.CoarseEllipticityExponent) :
     CutoffSample d → ℝ := by
   letI : NeZero d := neZero_of_model M
-  exact fun omega => Ch04.LambdaSqCoeffField Q s q.1
+  exact fun omega => Ch04.LambdaSqCoeffField Q s q.val
     (Cutoff.coefficientCutoff M.nu cutoffScale omega)
 
 /-- The general-cube inverse lower multiscale ellipticity **literal** of the
@@ -108,7 +108,7 @@ theorem measurable_cubeLowerEllipticityInvLiteral (M : ABKModel d)
   let : NeZero d := neZero_of_model M
   exact measurable_comp_lambdaSqCoeffField_inv
     (Cutoff.measurable_coefficientCutoff M.nu cutoffScale)
-    (Cutoff.coefficientCutoff_aeLocallyUniformlyEllipticField M cutoffScale) Q hs q.1 q.2
+    (Cutoff.coefficientCutoff_aeLocallyUniformlyEllipticField M cutoffScale) Q hs q.val q.property
 
 /-- The general-cube upper multiscale ellipticity **literal** of the actual
 cutoff is genuinely measurable. -/
@@ -119,7 +119,7 @@ theorem measurable_cubeUpperEllipticityLiteral (M : ABKModel d)
   let : NeZero d := neZero_of_model M
   exact measurable_comp_LambdaSqCoeffField
     (Cutoff.measurable_coefficientCutoff M.nu cutoffScale)
-    (Cutoff.coefficientCutoff_aeLocallyUniformlyEllipticField M cutoffScale) Q hs q.1 q.2
+    (Cutoff.coefficientCutoff_aeLocallyUniformlyEllipticField M cutoffScale) Q hs q.val q.property
 
 private theorem cubeLowerEllipticityInvLiteral_nonneg (M : ABKModel d)
     (Q : TriadicCube d) (cutoffScale : ℤ) {s : ℝ} (hs : 0 < s)
@@ -136,7 +136,7 @@ private theorem cubeLowerEllipticityInvLiteral_nonneg (M : ABKModel d)
       (Ch04.triadicCoeffFamilyOfAELocallyUniformlyEllipticField
         (Cutoff.coefficientCutoff M.nu cutoffScale omega)
         (Cutoff.coefficientCutoff_aeLocallyUniformlyEllipticField M cutoffScale
-          omega)) hs q.2
+          omega)) hs q.property
 
 private theorem cubeUpperEllipticityLiteral_nonneg (M : ABKModel d)
     (Q : TriadicCube d) (cutoffScale : ℤ) {s : ℝ} (hs : 0 < s)
@@ -152,7 +152,7 @@ private theorem cubeUpperEllipticityLiteral_nonneg (M : ABKModel d)
     (Ch04.triadicCoeffFamilyOfAELocallyUniformlyEllipticField
       (Cutoff.coefficientCutoff M.nu cutoffScale omega)
       (Cutoff.coefficientCutoff_aeLocallyUniformlyEllipticField M cutoffScale
-        omega)) hs q.2
+        omega)) hs q.property
 
 /-- The actual `lambda_{s,q}^{-1}(Q; a_r)` on an arbitrary triadic cube: the
 literal, clamped at `0`. -/

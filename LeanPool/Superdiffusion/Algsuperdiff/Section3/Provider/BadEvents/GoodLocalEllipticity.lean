@@ -193,7 +193,7 @@ theorem cubeLowerEllipticityInvLiteral_inv_eq (M : ABKModel d)
     (q : Algsuperdiff.Section3.CoarseEllipticityExponent)
     (omega : CutoffSample d) :
     (cubeLowerEllipticityInvLiteral M Q cutoffScale s q omega)⁻¹ =
-      Ch04.lambdaSqCoeffField Q s q.1
+      Ch04.lambdaSqCoeffField Q s q.val
         (Cutoff.coefficientCutoff M.nu cutoffScale omega) :=
   inv_inv _
 

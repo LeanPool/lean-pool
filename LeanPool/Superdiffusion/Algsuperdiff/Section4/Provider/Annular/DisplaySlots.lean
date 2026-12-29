@@ -141,13 +141,13 @@ def shellBlockLatticeAtom (M : ABKModel d) (m : ℤ) (omega : Cutoff.CutoffSampl
   ENNReal.ofReal ((3 : ℝ) ^ ((2 - M.gamma) * (k : ℝ))) *
     ⨆ v : ↥(Support.latticeCubeSet d k m),
       ENNReal.ofReal (Support.shellW2InfNormAt
-        (Support.triadicLatticePoint k v.1) k (omega.1 k))
+        (Support.triadicLatticePoint k v.1) k (omega.val k))
 
 /-- The `n`-slot of the display's fourth term. -/
 def clauseOneTermFourSlot (M : ABKModel d) (m : ℤ) (s : {s : ℝ // 0 < s})
     (omega : Cutoff.CutoffSample d) (n : {n : ℤ // n ≤ m}) : ℝ≥0∞ :=
-  ENNReal.ofReal ((3 : ℝ) ^ (-(1 / 2 : ℝ) * (s : ℝ) * ((m - n.1 : ℤ) : ℝ))) *
-    ∑ k ∈ Finset.Icc (n.1 - 1) m, shellBlockLatticeAtom M m omega k ^ 2
+  ENNReal.ofReal ((3 : ℝ) ^ (-(1 / 2 : ℝ) * (s : ℝ) * ((m - n.val : ℤ) : ℝ))) *
+    ∑ k ∈ Finset.Icc (n.val - 1) m, shellBlockLatticeAtom M m omega k ^ 2
 
 theorem clauseOneTermFour_eq_tsum (M : ABKModel d) (m : ℤ) (s : {s : ℝ // 0 < s})
     (omega : Cutoff.CutoffSample d) :
@@ -218,7 +218,7 @@ theorem ofReal_shellSingleSum_le_clauseOneTermFour (M : ABKModel d) (m : ℤ)
 /-- The lattice maximum of the shell `W^{2,∞}` norms over `3^k Z^d ∩ □_m`. -/
 def shellW2InfLatticeMax (m : ℤ) (omega : Cutoff.CutoffSample d) (k : ℤ) : ℝ :=
   Proportion.fmax (latticeCubeFinset d k m)
-    fun v => Support.shellW2InfNormAt (Support.triadicLatticePoint k v) k (omega.1 k)
+    fun v => Support.shellW2InfNormAt (Support.triadicLatticePoint k v) k (omega.val k)
 
 /-- The real shell block family `A(k) = 3^{(2−γ)k} max_z ‖j_k‖_{W^{2,∞}(z+□_k)}`
 of the single shell sum. -/

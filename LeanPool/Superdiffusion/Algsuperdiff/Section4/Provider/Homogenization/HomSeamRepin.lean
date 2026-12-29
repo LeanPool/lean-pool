@@ -235,11 +235,11 @@ performs between the two printed displays.  The halving is not a slack: at
 equal orders the inequality fails. -/
 theorem parentTruncatedOne_le_parentTruncatedTwo_half (Q : TriadicCube d) (n : ℤ)
     (hn : n ≤ Q.scale) (a : Ch02.CoeffOn (Ch02.cubeDomain Q)) (sigma0 : ℝ)
-    (hsigma0 : 0 < sigma0) (t u : FractionalOrder) (htu : u.1 = t.1 / 2) :
+    (hsigma0 : 0 < sigma0) (t u : FractionalOrder) (htu : u.val = t.val / 2) :
     Ch02.parentTruncatedHomogenizationErrorInfinityOneScalar Q n hn a sigma0 hsigma0 t ≤
       Ch02.parentTruncatedHomogenizationErrorInfinityTwoScalar Q n hn a sigma0 hsigma0 u := by
-  have ht : 0 < t.1 := t.2.1
-  have he1 : -u.1 * 2 = -t.1 := by rw [htu]; ring
+  have ht : 0 < t.val := t.property.1
+  have he1 : -u.val * 2 = -t.val := by rw [htu]; ring
   rw [Ch02.parentTruncatedHomogenizationErrorInfinityOneScalar_eq_tsum,
     Ch02.parentTruncatedHomogenizationErrorInfinityTwoScalar_eq_tsum]
   simp only [he1]
@@ -256,23 +256,23 @@ is below `K`.  The scale sum is monotone in the right direction; the constant is
 purely the ratio `c_{s₁,2}/c_{s₂,2}` of the two normalizations. -/
 theorem parentTruncatedTwo_le_of_order_le (Q : TriadicCube d) (n : ℤ)
     (hn : n ≤ Q.scale) (a : Ch02.CoeffOn (Ch02.cubeDomain Q)) (sigma0 : ℝ)
-    (hsigma0 : 0 < sigma0) (s1 s2 : FractionalOrder) {K : ℝ} (hle : s2.1 ≤ s1.1)
+    (hsigma0 : 0 < sigma0) (s1 s2 : FractionalOrder) {K : ℝ} (hle : s2.val ≤ s1.val)
     (hK0 : 0 ≤ K)
-    (hK : 1 - (3 : ℝ) ^ (-s1.1 * 2) ≤ K * (1 - (3 : ℝ) ^ (-s2.1 * 2))) :
+    (hK : 1 - (3 : ℝ) ^ (-s1.val * 2) ≤ K * (1 - (3 : ℝ) ^ (-s2.val * 2))) :
     Ch02.parentTruncatedHomogenizationErrorInfinityTwoScalar Q n hn a sigma0 hsigma0 s1 ≤
       ENNReal.ofReal (Real.sqrt K) *
         Ch02.parentTruncatedHomogenizationErrorInfinityTwoScalar Q n hn a sigma0 hsigma0
           s2 := by
-  have hb : (0 : ℝ) < s2.1 * 2 := by have := s2.2.1; linarith only [this]
-  have hab : s2.1 * 2 ≤ s1.1 * 2 := by linarith only [hle]
+  have hb : (0 : ℝ) < s2.val * 2 := by have := s2.property.1; linarith only [this]
+  have hab : s2.val * 2 ≤ s1.val * 2 := by linarith only [hle]
   have hna : ∀ x : ℝ, -x * 2 = -(x * 2) := fun x => by ring
   have hseries := tsum_geomWeight_order_le
     (R := fun j : ℕ =>
       Ch02.parentTruncatedNormalizedBlockResponseScalarEMaxAtScale Q (n - (j : ℤ))
         (by omega) a sigma0 hsigma0)
-    (a := s1.1 * 2) (b := s2.1 * 2) (K := K) hb hab hK0
-    (by rw [← hna s1.1, ← hna s2.1]; exact hK)
-  simp only [← hna s1.1, ← hna s2.1] at hseries
+    (a := s1.val * 2) (b := s2.val * 2) (K := K) hb hab hK0
+    (by rw [← hna s1.val, ← hna s2.val]; exact hK)
+  simp only [← hna s1.val, ← hna s2.val] at hseries
   rw [Ch02.parentTruncatedHomogenizationErrorInfinityTwoScalar_eq_tsum,
     Ch02.parentTruncatedHomogenizationErrorInfinityTwoScalar_eq_tsum]
   refine le_trans (ENNReal.rpow_le_rpow hseries (by norm_num)) (le_of_eq ?_)
@@ -285,19 +285,19 @@ omit [NeZero d] in
 `c_{2s,2} = c_{s,2}(1 + 3^{-2s})` and `3^{-2s} ≤ 1`. -/
 theorem parentTruncatedTwo_le_sqrtTwo_half (Q : TriadicCube d) (n : ℤ)
     (hn : n ≤ Q.scale) (a : Ch02.CoeffOn (Ch02.cubeDomain Q)) (sigma0 : ℝ)
-    (hsigma0 : 0 < sigma0) (s1 s2 : FractionalOrder) (hhalf : s2.1 = s1.1 / 2) :
+    (hsigma0 : 0 < sigma0) (s1 s2 : FractionalOrder) (hhalf : s2.val = s1.val / 2) :
     Ch02.parentTruncatedHomogenizationErrorInfinityTwoScalar Q n hn a sigma0 hsigma0 s1 ≤
       ENNReal.ofReal (Real.sqrt 2) *
         Ch02.parentTruncatedHomogenizationErrorInfinityTwoScalar Q n hn a sigma0 hsigma0
           s2 := by
-  have hs2 : 0 < s2.1 := s2.2.1
-  have hle : s2.1 ≤ s1.1 := by rw [hhalf] at hs2 ⊢; linarith only [hs2]
-  have hx0 : (0 : ℝ) < (3 : ℝ) ^ (-s2.1 * 2) := Real.rpow_pos_of_pos (by norm_num) _
-  have hx1 : (3 : ℝ) ^ (-s2.1 * 2) < 1 :=
-    Real.rpow_lt_one_of_one_lt_of_neg (x := (3 : ℝ)) (by norm_num) (z := -s2.1 * 2)
+  have hs2 : 0 < s2.val := s2.property.1
+  have hle : s2.val ≤ s1.val := by rw [hhalf] at hs2 ⊢; linarith only [hs2]
+  have hx0 : (0 : ℝ) < (3 : ℝ) ^ (-s2.val * 2) := Real.rpow_pos_of_pos (by norm_num) _
+  have hx1 : (3 : ℝ) ^ (-s2.val * 2) < 1 :=
+    Real.rpow_lt_one_of_one_lt_of_neg (x := (3 : ℝ)) (by norm_num) (z := -s2.val * 2)
       (by linarith only [hs2])
-  have hsq : (3 : ℝ) ^ (-s1.1 * 2) = ((3 : ℝ) ^ (-s2.1 * 2)) ^ (2 : ℕ) := by
-    rw [← Real.rpow_natCast ((3 : ℝ) ^ (-s2.1 * 2)) 2,
+  have hsq : (3 : ℝ) ^ (-s1.val * 2) = ((3 : ℝ) ^ (-s2.val * 2)) ^ (2 : ℕ) := by
+    rw [← Real.rpow_natCast ((3 : ℝ) ^ (-s2.val * 2)) 2,
       ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 3)]
     congr 1
     rw [hhalf]

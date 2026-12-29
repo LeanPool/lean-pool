@@ -123,15 +123,15 @@ def SpineDatumRecutCoreFluxAtHalfSupGrad (M : ABKModel d) (Cgap : ℝ)
       (∀ x ∈ openCubeSet (originCube d m), ‖h.grad x‖ ≤ KhInf) →
       HasGradientOn (openCubeSet (originCube d m)) h.toFun h.grad →
       ∃ (jn : ℕ) (Cw S EB : ℝ) (s : FractionalOrder) (Fflux : Vec d → Vec d),
-        0 < jn ∧ s.1 + (d : ℝ) / p.exponent.toReal ≤ 1 / 2 ∧
-        7 * s.1 / 8 < s2.1 ∧ 0 ≤ Cw ∧
-        spineClauseConst d s.1 p.exponent.toReal Cw (stepFourSchauderConstU d) ≤ Kabs ∧
+        0 < jn ∧ s.val + (d : ℝ) / p.exponent.toReal ≤ 1 / 2 ∧
+        7 * s.val / 8 < s2.val ∧ 0 ≤ Cw ∧
+        spineClauseConst d s.val p.exponent.toReal Cw (stepFourSchauderConstU d) ≤ Kabs ∧
         0 ≤ EB ∧
         ENNReal.ofReal EB ≤ ethmB M Cgap Y m (homN M m) sb omega ∧
         (∀ G : Vec d → Vec d,
           (∀ x ∈ openCubeSet (originCube d m), G x = u.grad x - v.grad x) →
           CoarseGrainingSupMultiscale (originCube d m) jn Ccg
-            s.1 (s.1 / 4) s2.1 p.exponent.toReal sigmaBarM
+            s.val (s.val / 4) s2.val p.exponent.toReal sigmaBarM
             (recutPinnedE1Flux M L omega m jn hsig s)
             (recutPinnedE2Flux M L omega m jn hsig s) (recutPinnedDg m s2 p g)
             (printedLocalEnergy (fluxCorrectedCoeffOn M L m (originCube d m) omega) u)
@@ -139,19 +139,19 @@ def SpineDatumRecutCoreFluxAtHalfSupGrad (M : ABKModel d) (Cgap : ℝ)
         0 ≤ S ∧
         (∀ N : ℕ,
           coarseGrainingEnergyPartial (originCube d m) p.exponent.toReal
-            (s.1 - s.1 / 4) jn N
+            (s.val - s.val / 4) jn N
             (printedLocalEnergy (fluxCorrectedCoeffOn M L m (originCube d m) omega) u) ≤
               S) ∧
-        coarseGrainingFinitePRHS Ccg s.1 s2.1 sigmaBarM
+        coarseGrainingFinitePRHS Ccg s.val s2.val sigmaBarM
             (recutPinnedE1Flux M L omega m jn hsig s)
             (recutPinnedE2Flux M L omega m jn hsig s) (recutPinnedDg m s2 p g) S
             ((originCube d m).scale - (jn : ℤ)) ≤
           sigmaBarM *
             (Cw * EB * dataBracket sigmaBarM (Real.rpow 3 ((m : ℝ) / 2)) Kg KhInf Kh) ∧
-        cgTestConst d (originCube d m) (1 / 2) (7 * s.1 / 8)
+        cgTestConst d (originCube d m) (1 / 2) (7 * s.val / 8)
             p.conjugate.exponent.toReal *
-            (Real.rpow 3 (7 * s.1 / 8 * (m : ℝ)) *
-              coarseGrainingFinitePRHS Ccg (7 * s.1 / 8) s2.1
+            (Real.rpow 3 (7 * s.val / 8 * (m : ℝ)) *
+              coarseGrainingFinitePRHS Ccg (7 * s.val / 8) s2.val
                 sigmaBarM (recutPinnedE1Flux M L omega m jn hsig s)
                 (recutPinnedE2Flux M L omega m jn hsig s) (recutPinnedDg m s2 p g) S
                 ((originCube d m).scale - (jn : ℤ))) ≤
@@ -177,26 +177,26 @@ def SpineDatumCoarseGrainingRecutFluxHalfSupGrad (M : ABKModel d) (Cgap : ℝ)
       HasGradientOn (openCubeSet (originCube d m)) h.toFun h.grad →
       ∃ (jn : ℕ) (Cw Ccg E1 E2 Dg S EB : ℝ) (p : FiniteLpExponent)
         (s s1' s' s2 : FractionalOrder) (Fflux : Vec d → Vec d),
-        0 < jn ∧ s.1 + (d : ℝ) / p.exponent.toReal ≤ 1 / 2 ∧ 0 ≤ Cw ∧
-        spineClauseConst d s.1 p.exponent.toReal Cw (stepFourSchauderConstU d) ≤ Kabs ∧
+        0 < jn ∧ s.val + (d : ℝ) / p.exponent.toReal ≤ 1 / 2 ∧ 0 ≤ Cw ∧
+        spineClauseConst d s.val p.exponent.toReal Cw (stepFourSchauderConstU d) ≤ Kabs ∧
         0 ≤ EB ∧
         ENNReal.ofReal EB ≤ ethmB M Cgap Y m (homN M m) sb omega ∧
-        s1'.1 = s.1 / 8 ∧ s'.1 = 7 * s.1 / 8 ∧
-        s'.1 < s2.1 ∧ s2.1 < 1 / 2 ∧
-        1 / 2 - (d : ℝ) / p.exponent.toReal < s2.1 ∧
+        s1'.val = s.val / 8 ∧ s'.val = 7 * s.val / 8 ∧
+        s'.val < s2.val ∧ s2.val < 1 / 2 ∧
+        1 / 2 - (d : ℝ) / p.exponent.toReal < s2.val ∧
         (∀ G : Vec d → Vec d,
           (∀ x ∈ openCubeSet (originCube d m), G x = u.grad x - v.grad x) →
-          CoarseGrainingSupMultiscale (originCube d m) jn Ccg s.1 (s.1 / 4) s2.1
+          CoarseGrainingSupMultiscale (originCube d m) jn Ccg s.val (s.val / 4) s2.val
             p.exponent.toReal sigmaBarM E1 E2 Dg
             (printedLocalEnergy (fluxCorrectedCoeffOn M L m (originCube d m) omega) u)
             G Fflux) ∧
         0 ≤ S ∧
         (∀ N : ℕ,
           coarseGrainingEnergyPartial (originCube d m) p.exponent.toReal
-            (s.1 - s.1 / 4) jn N
+            (s.val - s.val / 4) jn N
             (printedLocalEnergy (fluxCorrectedCoeffOn M L m (originCube d m) omega) u) ≤
               S) ∧
-        coarseGrainingFinitePRHS Ccg s.1 s2.1 sigmaBarM E1 E2 Dg S
+        coarseGrainingFinitePRHS Ccg s.val s2.val sigmaBarM E1 E2 Dg S
             ((originCube d m).scale - (jn : ℤ)) ≤
           sigmaBarM *
             (Cw * EB * dataBracket sigmaBarM (Real.rpow 3 ((m : ℝ) / 2)) Kg KhInf Kh) ∧
@@ -212,9 +212,9 @@ def SpineDatumCoarseGrainingRecutFluxHalfSupGrad (M : ABKModel d) (Cgap : ℝ)
             (fractionalOrderHalf s1') ≤ ENNReal.ofReal E2 ∧
         ABK26.cubeEuclideanPositiveBesovOverlapESeminorm (originCube d m) s2 p g ≤
           ENNReal.ofReal Dg ∧
-        cgTestConst d (originCube d m) (1 / 2) s'.1 p.conjugate.exponent.toReal *
-            (Real.rpow 3 (s'.1 * (m : ℝ)) *
-              coarseGrainingFinitePRHS Ccg s'.1 s2.1 sigmaBarM E1 E2 Dg S
+        cgTestConst d (originCube d m) (1 / 2) s'.val p.conjugate.exponent.toReal *
+            (Real.rpow 3 (s'.val * (m : ℝ)) *
+              coarseGrainingFinitePRHS Ccg s'.val s2.val sigmaBarM E1 E2 Dg S
                 ((originCube d m).scale - (jn : ℤ))) ≤
           Real.rpow 3 ((1 / 2 : ℝ) * (m : ℝ)) *
             (sigmaBarM *
@@ -227,8 +227,8 @@ the sup clause. -/
 theorem spineDatumCoarseGrainingRecutFluxAtHalfSupGrad_of_core [NeZero d]
     (M : ABKModel d) (Cgap : ℝ) (Y : Cutoff.CutoffSample d → ℝ≥0∞) (m : ℤ)
     (sb : {s : ℝ // 0 < s}) {sigmaBarM Kabs Ccg : ℝ} (hsig : 0 < sigmaBarM)
-    (p : FiniteLpExponent) (s2 : FractionalOrder) (hs2lt : s2.1 < 1 / 2)
-    (hs2gt : 1 / 2 - (d : ℝ) / p.exponent.toReal < s2.1) (hCcg0 : 0 ≤ Ccg)
+    (p : FiniteLpExponent) (s2 : FractionalOrder) (hs2lt : s2.val < 1 / 2)
+    (hs2gt : 1 / 2 - (d : ℝ) / p.exponent.toReal < s2.val) (hCcg0 : 0 ≤ Ccg)
     (hCcgDom : cgDualBoundConstFlux d p ≤ ENNReal.ofReal Ccg)
     (omega : Cutoff.CutoffSample d)
     (hcore : SpineDatumRecutCoreFluxAtHalfSupGrad M Cgap Y m sb sigmaBarM hsig Kabs Ccg

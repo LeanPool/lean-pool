@@ -156,7 +156,7 @@ theorem parentTruncatedTwo_fluxCorrected_eq_ofReal_representative [NeZero d]
     Ch02.parentTruncatedHomogenizationErrorInfinityTwoScalar (originCube d m) n hn
         (fluxCorrectedCoeffOn M L m (originCube d m) omega)
         ((Annealed.sigmaBar M m : ℝ)) (Annealed.sigmaBar M m).2 t =
-      ENNReal.ofReal (fluxCorrectedTwoScaleErrorFunctional M L m n t.1 omega) := by
+      ENNReal.ofReal (fluxCorrectedTwoScaleErrorFunctional M L m n t.val omega) := by
   have hscale : ∀ k : ℤ, k ≤ (originCube d m).scale →
       Ch02.maxDescendantNormalizedBlockResponseAtScale (originCube d m) k
           (rootPointwiseCoeffFamily (originCube d m)
@@ -169,23 +169,23 @@ theorem parentTruncatedTwo_fluxCorrected_eq_ofReal_representative [NeZero d]
       omega hk (scalarMatrix (d := d) ((Annealed.sigmaBar M m : ℝ)))]
     exact Ch02.finsetSupReal_congr _ fun R _ => hall R
   have hsum :
-      (∑' l : ℕ, Ch02.geometricWeight t.1 2 l *
+      (∑' l : ℕ, Ch02.geometricWeight t.val 2 l *
         Ch02.maxDescendantNormalizedBlockResponseAtScale (originCube d m) (n - (l : ℤ))
           (rootPointwiseCoeffFamily (originCube d m)
             (fluxCorrectedCoeffOn M L m (originCube d m) omega))
           (scalarMatrix (d := d) ((Annealed.sigmaBar M m : ℝ)))) =
-      ∑' l : ℕ, Ch02.geometricWeight t.1 2 l *
+      ∑' l : ℕ, Ch02.geometricWeight t.val 2 l *
         fluxCorrectedMaxDescendantNormalizedBlockResponseRepresentative M L m
           (originCube d m) (n - (l : ℤ))
           (isotropicComparatorMatrix (Annealed.sigmaBar M m)) omega :=
-    tsum_congr fun l => congrArg (fun x => Ch02.geometricWeight t.1 2 l * x)
+    tsum_congr fun l => congrArg (fun x => Ch02.geometricWeight t.val 2 l * x)
       (hscale (n - (l : ℤ)) ((sub_le_self n (by exact_mod_cast Nat.zero_le l)).trans hn))
-  have hnonneg : 0 ≤ ∑' l : ℕ, Ch02.geometricWeight t.1 2 l *
+  have hnonneg : 0 ≤ ∑' l : ℕ, Ch02.geometricWeight t.val 2 l *
       fluxCorrectedMaxDescendantNormalizedBlockResponseRepresentative M L m
         (originCube d m) (n - (l : ℤ))
         (isotropicComparatorMatrix (Annealed.sigmaBar M m)) omega :=
-    tsum_nonneg fun l => twoScale_term_nonneg M L m n t.2.1 l omega
-  have hleft0 : 0 ≤ Ch02.HomogenizationErrorFinite (originCube d m) n t.1 .infinity 2
+    tsum_nonneg fun l => twoScale_term_nonneg M L m n t.property.1 l omega
+  have hleft0 : 0 ≤ Ch02.HomogenizationErrorFinite (originCube d m) n t.val .infinity 2
       (rootPointwiseCoeffFamily (originCube d m)
         (fluxCorrectedCoeffOn M L m (originCube d m) omega))
       (scalarMatrix (d := d) ((Annealed.sigmaBar M m : ℝ))) := by
@@ -193,21 +193,21 @@ theorem parentTruncatedTwo_fluxCorrected_eq_ofReal_representative [NeZero d]
     refine Real.rpow_nonneg (tsum_nonneg fun l => mul_nonneg ?_ ?_) _
     · simpa only [Ch02.geometricWeight_eq_old] using
         HCPolySupport.geometricWeight_nonneg l
-          (by linarith only [t.2.1] : 0 ≤ t.1 * (2 : ℝ))
+          (by linarith only [t.property.1] : 0 ≤ t.val * (2 : ℝ))
     · exact Real.rpow_nonneg (Ch02.scaleResponseAtScale_infinity_nonneg (originCube d m)
         ((sub_le_self n (by exact_mod_cast Nat.zero_le l)).trans hn) _ _) _
-  have hleftsq : (Ch02.HomogenizationErrorFinite (originCube d m) n t.1 .infinity 2
+  have hleftsq : (Ch02.HomogenizationErrorFinite (originCube d m) n t.val .infinity 2
       (rootPointwiseCoeffFamily (originCube d m)
         (fluxCorrectedCoeffOn M L m (originCube d m) omega))
       (scalarMatrix (d := d) ((Annealed.sigmaBar M m : ℝ)))) ^ 2 =
-      ∑' l : ℕ, Ch02.geometricWeight t.1 2 l *
+      ∑' l : ℕ, Ch02.geometricWeight t.val 2 l *
         fluxCorrectedMaxDescendantNormalizedBlockResponseRepresentative M L m
           (originCube d m) (n - (l : ℤ))
           (isotropicComparatorMatrix (Annealed.sigmaBar M m)) omega := by
-    rw [Ch02.homogenizationErrorFinite_infinity_two_sq_eq_tsum (originCube d m) hn t.2.1,
+    rw [Ch02.homogenizationErrorFinite_infinity_two_sq_eq_tsum (originCube d m) hn t.property.1,
       hsum]
-  have hrightsq : fluxCorrectedTwoScaleErrorFunctional M L m n t.1 omega ^ 2 =
-      ∑' l : ℕ, Ch02.geometricWeight t.1 2 l *
+  have hrightsq : fluxCorrectedTwoScaleErrorFunctional M L m n t.val omega ^ 2 =
+      ∑' l : ℕ, Ch02.geometricWeight t.val 2 l *
         fluxCorrectedMaxDescendantNormalizedBlockResponseRepresentative M L m
           (originCube d m) (n - (l : ℤ))
           (isotropicComparatorMatrix (Annealed.sigmaBar M m)) omega :=
@@ -215,19 +215,19 @@ theorem parentTruncatedTwo_fluxCorrected_eq_ofReal_representative [NeZero d]
   rw [parentTruncatedHomogenizationErrorInfinityTwoScalar_eq_ofReal]
   congr 1
   calc
-    Ch02.HomogenizationErrorFinite (originCube d m) n t.1 .infinity 2
+    Ch02.HomogenizationErrorFinite (originCube d m) n t.val .infinity 2
         (rootPointwiseCoeffFamily (originCube d m)
           (fluxCorrectedCoeffOn M L m (originCube d m) omega))
         (scalarMatrix (d := d) ((Annealed.sigmaBar M m : ℝ))) =
-        Real.sqrt ((Ch02.HomogenizationErrorFinite (originCube d m) n t.1 .infinity 2
+        Real.sqrt ((Ch02.HomogenizationErrorFinite (originCube d m) n t.val .infinity 2
           (rootPointwiseCoeffFamily (originCube d m)
             (fluxCorrectedCoeffOn M L m (originCube d m) omega))
           (scalarMatrix (d := d) ((Annealed.sigmaBar M m : ℝ)))) ^ 2) :=
       (Real.sqrt_sq hleft0).symm
-    _ = Real.sqrt (fluxCorrectedTwoScaleErrorFunctional M L m n t.1 omega ^ 2) := by
+    _ = Real.sqrt (fluxCorrectedTwoScaleErrorFunctional M L m n t.val omega ^ 2) := by
       rw [hleftsq, hrightsq]
-    _ = fluxCorrectedTwoScaleErrorFunctional M L m n t.1 omega :=
-      Real.sqrt_sq (fluxCorrectedTwoScaleErrorFunctional_nonneg M L m n t.1 omega)
+    _ = fluxCorrectedTwoScaleErrorFunctional M L m n t.val omega :=
+      Real.sqrt_sq (fluxCorrectedTwoScaleErrorFunctional_nonneg M L m n t.val omega)
 
 /-! ## 4. The public carrier, at the `{s // 0 < s}` order and a.e. -/
 
@@ -247,13 +247,13 @@ theorem ae_forall_parentTruncatedTwo_fluxCorrected_eq_representative [NeZero d]
             (fluxCorrectedCoeffOn M L m (originCube d m) omega)
             ((Annealed.sigmaBar M m : ℝ)) (Annealed.sigmaBar M m).2 t =
           ENNReal.ofReal
-            (fluxCorrectedTwoScaleErrorRepresentative M L m n ⟨t.1, t.2.1⟩ omega) := by
+            (fluxCorrectedTwoScaleErrorRepresentative M L m n ⟨t.val, t.property.1⟩ omega) := by
   have hall : ∀ᵐ omega ∂(Cutoff.cutoffSampleLaw M).toMeasure,
       ∀ L : {L : ℤ // m ≤ L}, ∀ R : TriadicCube d,
         Ch02.normalizedBlockResponseMax R
-            (fluxCorrectedCoeffFamily M L.1 m (originCube d m) omega)
+            (fluxCorrectedCoeffFamily M L.val m (originCube d m) omega)
             (isotropicComparatorMatrix (Annealed.sigmaBar M m)) =
-          fluxCorrectedNormalizedBlockResponseRepresentative M L.1 m (originCube d m) R
+          fluxCorrectedNormalizedBlockResponseRepresentative M L.val m (originCube d m) R
             (isotropicComparatorMatrix (Annealed.sigmaBar M m)) omega :=
     MeasureTheory.ae_all_iff.2 fun L =>
       ae_forall_normalizedBlockResponseMax_fluxCorrected_eq_representative M L.1 m

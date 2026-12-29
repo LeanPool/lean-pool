@@ -358,7 +358,7 @@ def waveL4Head (M : ABKModel d) (ell : ℤ) (h : ℕ) : ℝ :=
 
 /-- The random part of `e.km.kn.Lp` at `p = 4`, at the lower increment. -/
 def waveL4Tail (M : ABKModel d) (lout ell : ℤ) (h : ℕ) (omega : CutoffSample d) : ℝ :=
-  streamIncrementLpTail M 4 lout (ell - (h : ℤ)) ell omega.1 ^ ((4 : ℝ)⁻¹)
+  streamIncrementLpTail M 4 lout (ell - (h : ℤ)) ell omega.val ^ ((4 : ℝ)⁻¹)
 
 /-- The `Gamma_2` scale of the random part: the `p = 4` root of the mass-level
 gain, i.e. the printed `C gamma^{-1/2} 3^{gamma ell} 3^{-(d/8)(lout-ell)}`. -/
@@ -398,13 +398,13 @@ theorem waveL4Head_nonneg (M : ABKModel d) (ell : ℤ) (h : ℕ) : 0 ≤ waveL4H
 
 theorem waveL4Tail_nonneg (M : ABKModel d) (lout ell : ℤ) (h : ℕ)
     (omega : CutoffSample d) : 0 ≤ waveL4Tail M lout ell h omega :=
-  Real.rpow_nonneg (streamIncrementLpTail_nonneg M 4 lout _ ell omega.1) _
+  Real.rpow_nonneg (streamIncrementLpTail_nonneg M 4 lout _ ell omega.val) _
 
 theorem waveL4Tail_zero (M : ABKModel d) (lout ell : ℤ) (omega : CutoffSample d) :
     waveL4Tail M lout ell 0 omega = 0 := by
   rw [waveL4Tail]
   simp only [Nat.cast_zero, sub_zero]
-  rw [streamIncrementLpTail_self M (by norm_num : (0 : ℝ) < 4) lout ell omega.1,
+  rw [streamIncrementLpTail_self M (by norm_num : (0 : ℝ) < 4) lout ell omega.val,
     Real.zero_rpow (by norm_num : ((4 : ℝ)⁻¹) ≠ 0)]
 
 theorem waveL4TailScale_pos (M : ABKModel d) (lout ell : ℤ) (i : ℕ) :
@@ -458,17 +458,17 @@ theorem waveL4TailScale_eq (M : ABKModel d) (lout ell : ℤ) (h : ℕ) :
 lower increment. -/
 theorem streamIncrementLpNorm_le_waveL4Head_add_waveL4Tail (M : ABKModel d)
     (lout ell : ℤ) (h : ℕ) (omega : CutoffSample d) :
-    streamIncrementLpNorm 4 lout (ell - (h : ℤ)) ell omega.1 ≤
+    streamIncrementLpNorm 4 lout (ell - (h : ℤ)) ell omega.val ≤
       waveL4Head M ell h + waveL4Tail M lout ell h omega := by
   rcases Nat.eq_zero_or_pos h with hzero | hpos
   · subst hzero
     simp only [Nat.cast_zero, sub_zero]
-    rw [streamIncrementLpNorm_self (by norm_num : (0 : ℝ) < 4) lout ell omega.1]
+    rw [streamIncrementLpNorm_self (by norm_num : (0 : ℝ) < 4) lout ell omega.val]
     exact add_nonneg (waveL4Head_nonneg M ell 0) (waveL4Tail_nonneg M lout ell 0 omega)
   · have hnm : ell - (h : ℤ) < ell := by
       have h1 : (1 : ℤ) ≤ (h : ℤ) := by exact_mod_cast hpos
       omega
-    exact (streamIncrementLpNorm_head_tail_gain M (by norm_num : (1 : ℝ) ≤ 4) hnm lout).1 omega.1
+    exact (streamIncrementLpNorm_head_tail_gain M (by norm_num : (1 : ℝ) ≤ 4) hnm lout).1 omega.val
 
 theorem measurable_waveL4Tail (M : ABKModel d) (lout ell : ℤ) (h : ℕ) :
     Measurable (waveL4Tail M lout ell h) := by

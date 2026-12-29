@@ -619,7 +619,7 @@ condition enters the statement. -/
 noncomputable def fluxCorrectedErrorObservableSup (M : ABKModel d) (m : ℤ)
     (s : {s : ℝ // 0 < s}) : Cutoff.CutoffSample d → ℝ≥0∞ :=
   fun omega => ⨆ L : {L : ℤ // m ≤ L},
-    ENNReal.ofReal (fluxCorrectedErrorRepresentative M L.1 m s omega)
+    ENNReal.ofReal (fluxCorrectedErrorRepresentative M L.val m s omega)
 
 /-- The squared supremum `sup_{L ≥ m} 𝓔_{s,∞,2}(…)²`, the left-hand side of the
 main display of `p.mathcalE.annular.decomp` read literally (the square is
@@ -627,7 +627,7 @@ inside the supremum, as printed). -/
 noncomputable def fluxCorrectedErrorObservableSqSup (M : ABKModel d) (m : ℤ)
     (s : {s : ℝ // 0 < s}) : Cutoff.CutoffSample d → ℝ≥0∞ :=
   fun omega => ⨆ L : {L : ℤ // m ≤ L},
-    ENNReal.ofReal (fluxCorrectedErrorRepresentative M L.1 m s omega ^ 2)
+    ENNReal.ofReal (fluxCorrectedErrorRepresentative M L.val m s omega ^ 2)
 
 theorem measurable_fluxCorrectedErrorObservableSup (M : ABKModel d) (m : ℤ)
     (s : {s : ℝ // 0 < s}) :
@@ -641,7 +641,7 @@ theorem le_fluxCorrectedErrorObservableSup (M : ABKModel d) (m : ℤ)
       fluxCorrectedErrorObservableSup M m s omega :=
   le_iSup
     (fun L : {L : ℤ // m ≤ L} =>
-      ENNReal.ofReal (fluxCorrectedErrorRepresentative M L.1 m s omega)) ⟨L, hL⟩
+      ENNReal.ofReal (fluxCorrectedErrorRepresentative M L.val m s omega)) ⟨L, hL⟩
 
 theorem fluxCorrectedErrorObservableSup_le (M : ABKModel d) (m : ℤ)
     (s : {s : ℝ // 0 < s}) (omega : Cutoff.CutoffSample d) {t : ℝ≥0∞}
@@ -656,9 +656,9 @@ theorem ae_forall_fluxCorrectedError_eq_representative (M : ABKModel d) (m : ℤ
     (s : {s : ℝ // 0 < s}) :
     ∀ᵐ omega ∂(Cutoff.cutoffSampleLaw M).toMeasure,
       ∀ L : {L : ℤ // m ≤ L},
-        @fluxCorrectedError d M L.1 m (s : ℝ)
+        @fluxCorrectedError d M L.val m (s : ℝ)
           omega =
-          fluxCorrectedErrorRepresentative M L.1 m s omega :=
+          fluxCorrectedErrorRepresentative M L.val m s omega :=
   MeasureTheory.ae_all_iff.2 fun L =>
     fluxCorrectedError_ae_eq_representative M L.1 m s
 

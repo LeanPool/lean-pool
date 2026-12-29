@@ -57,7 +57,7 @@ variable {d : ℕ}
 
 theorem measurable_shellW1InfGradNorm_translate_comp (k i : ℤ) (y : Vec d) :
     Measurable fun omega : CutoffSample d =>
-      Section4.Support.shellW1InfGradNorm k (ShellField.translate y (omega.1 i)) :=
+      Section4.Support.shellW1InfGradNorm k (ShellField.translate y (omega.val i)) :=
   (Section4.Support.measurable_shellW1InfGradNorm k).comp
     ((ShellField.measurable_translate y).comp
       ((measurable_pi_apply i).comp measurable_subtypeVal))

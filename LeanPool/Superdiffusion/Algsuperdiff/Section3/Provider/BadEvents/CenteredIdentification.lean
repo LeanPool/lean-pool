@@ -99,7 +99,7 @@ theorem cubeLowerEllipticityInvLiteral_eq (M : ABKModel d)
     (Q : TriadicCube d) (cutoffScale : ℤ) (s : ℝ)
     (q : Algsuperdiff.Section3.CoarseEllipticityExponent) (omega : CutoffSample d) :
     cubeLowerEllipticityInvLiteral M Q cutoffScale s q omega =
-      (Ch02.lambdaSq Q s q.1
+      (Ch02.lambdaSq Q s q.val
         (Ch04.triadicCoeffFamilyOfAELocallyUniformlyEllipticField
           (coefficientCutoff M.nu cutoffScale omega)
           (coefficientCutoff_aeLocallyUniformlyEllipticField M cutoffScale
@@ -116,7 +116,7 @@ theorem cubeUpperEllipticityLiteral_eq (M : ABKModel d)
     (Q : TriadicCube d) (cutoffScale : ℤ) (s : ℝ)
     (q : Algsuperdiff.Section3.CoarseEllipticityExponent) (omega : CutoffSample d) :
     cubeUpperEllipticityLiteral M Q cutoffScale s q omega =
-      Ch02.LambdaSq Q s q.1
+      Ch02.LambdaSq Q s q.val
         (Ch04.triadicCoeffFamilyOfAELocallyUniformlyEllipticField
           (coefficientCutoff M.nu cutoffScale omega)
           (coefficientCutoff_aeLocallyUniformlyEllipticField M cutoffScale

@@ -468,10 +468,10 @@ theorem exists_ethmB_seam_factor_moments (d : ℕ) (cstar : ℝ) (hcstar : 0 < c
   have hzero : (m : ℝ) - (m : ℝ) = 0 := sub_self _
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · /- slot (i): the re-pinned first factor, `s'/2 = s/16`, gap `k` -/
-    have hcong : fluxCorrectedTwoScaleErrorObservableSup M m (homN M m) (homHalf (homSeamBase M
-      hs)) = fluxCorrectedTwoScaleErrorObservableSup M m (homN M m) ⟨homS M / 16, by linarith only
-      [hs]⟩ := fluxCorrectedTwoScaleErrorObservableSup_congr_order M m (homN M m) (by simp only
-      [homHalf_val, homSeamBase_val]; ring)
+    have hcong : fluxCorrectedTwoScaleErrorObservableSup M m (homN M m) (homHalf (homSeamBase M hs))
+      = fluxCorrectedTwoScaleErrorObservableSup M m (homN M m) ⟨homS M / 16, by linarith only [hs]⟩
+      := fluxCorrectedTwoScaleErrorObservableSup_congr_order M m (homN M m)
+      (by simp only [homHalf_val, homSeamBase_val]; ring)
     rw [hcong]
     have happ := hanchor M hcs hanchor_gate m (homN M m) hnm hmn (homS M / 16)
       ⟨hlow16, by linarith only [hs4, hs]⟩ (by linarith only [hs]) q ⟨hqlo16, hup16⟩

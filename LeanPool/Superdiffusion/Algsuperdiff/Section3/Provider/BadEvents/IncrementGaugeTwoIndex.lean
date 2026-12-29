@@ -241,7 +241,7 @@ theorem measurable_shellIncrement (n L : ℤ) :
 
 /-- The literal stream increment is measurable on the cutoff sample carrier. -/
 theorem measurable_shellIncrement_cutoffSample (n L : ℤ) :
-    Measurable fun omega : CutoffSample d => shellIncrement omega.1 n L :=
+    Measurable fun omega : CutoffSample d => shellIncrement omega.val n L :=
   (measurable_shellIncrement n L).comp measurable_subtypeVal
 
 /-! ## The single-shell-field cube gauge -/
@@ -320,7 +320,7 @@ theorem cubeOscGauge_sum_le {ι : Type*} (Q : TriadicCube d) (s : Finset ι)
 with an increment base `n` that need not be the cube scale `j = Q.scale`.  This
 is the gauge of `e.good.local.events` (ABK26). -/
 def incrementOscGauge₂ (Q : TriadicCube d) (n L : ℤ) : CutoffSample d → ℝ :=
-  fun omega => cubeOscGauge Q (shellIncrement omega.1 n L)
+  fun omega => cubeOscGauge Q (shellIncrement omega.val n L)
 
 theorem incrementOscGauge₂_nonneg (Q : TriadicCube d) (n L : ℤ)
     (omega : CutoffSample d) : 0 ≤ incrementOscGauge₂ Q n L omega :=
@@ -337,7 +337,7 @@ theorem incrementOscGauge₂_le_sum_shellOscGauge (Q : TriadicCube d) (n L : ℤ
     (omega : CutoffSample d) :
     incrementOscGauge₂ Q n L omega ≤
       ∑ k ∈ Finset.Ioc n L, shellOscGauge Q k omega :=
-  cubeOscGauge_sum_le Q (Finset.Ioc n L) omega.1
+  cubeOscGauge_sum_le Q (Finset.Ioc n L) omega.val
 
 /-! ## The two-index unit-cube bridge -/
 
@@ -396,7 +396,7 @@ theorem gradientW1Infinity_cubeUnitCube_le (Q : TriadicCube d) (h : ShellField d
 /-- The two-index rescaled literal increment. -/
 def incrementUnitCube₂ (Q : TriadicCube d) (n L : ℤ) (omega : CutoffSample d) :
     UnitCubeSkewW2Infinity d :=
-  cubeUnitCube Q (shellIncrement omega.1 n L)
+  cubeUnitCube Q (shellIncrement omega.val n L)
 
 /-- The two-index rescaled increment has the manuscript's values
 `(k_L - k_n)(z + 3^j y)`. -/

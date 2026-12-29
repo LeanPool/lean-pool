@@ -233,8 +233,8 @@ theorem flipLayer_seqValuePath (k : ℤ) (omega : ShellSeq d) :
 private theorem neg_vadd_path (z : Vec d) (f : C(Vec d, Mat d)) :
     -(z +ᵥ f) = z +ᵥ (-f) :=
   ContinuousMap.ext fun x => by
-    rw [ContinuousMap.neg_apply, ShellField.vadd_apply, ShellField.vadd_apply,
-      ContinuousMap.neg_apply]
+    rw [neg_apply, ShellField.vadd_apply, ShellField.vadd_apply,
+      neg_apply]
 
 theorem flipLayer_vadd (k : ℤ) (z : Vec d) (F : ℤ → C(Vec d, Mat d)) :
     flipLayer k (z +ᵥ F) = z +ᵥ flipLayer (d := d) k F := by
@@ -313,7 +313,7 @@ theorem flipKoopman_layerForcingL2 (M : ABKModel d) (e : Vec d) (k l : ℤ) :
         = -HilbertVec.ofVec (matVecMul (F l 0) e)
       rw [flipLayer_self]
       change HilbertVec.ofVec (matVecMul ((-(F l)) 0) e) = _
-      rw [ContinuousMap.neg_apply]
+      rw [neg_apply]
       refine PiLp.ext fun i => ?_
       simp only [PiLp.neg_apply, matVecMul, Matrix.neg_apply]
       rw [← Finset.sum_neg_distrib]
