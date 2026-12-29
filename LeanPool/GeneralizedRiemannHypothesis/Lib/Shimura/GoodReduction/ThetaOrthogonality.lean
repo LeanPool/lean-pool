@@ -113,7 +113,7 @@ lemma finite_range_nsmul_torsion {α} {p : torsionPoints L → α} (hn : n ≠ 0
   (L.mkQ ·)) : (range fun x : L.comap (n • (torsionPoints L).subtype) ↦ p x).Finite := .subset
   (.image _ (finite_of_fg_torsion (L.map (L.mkQ ∘ₗ ((n⁻¹ : ℂ) • 1))) fun ⟨_, l, k, rfl⟩ ↦
   ⟨⟨n, by simpa⟩, by simpa [← Quotient.mk_smul, ← smul_assoc, *]⟩)) (range_subset_iff.2
-  (⟨_, ⟨_, ·.2, by simp [← Nat.cast_smul_eq_nsmul ℂ, *]⟩, h.extend_apply (p ∘ 0) _⟩))
+  (⟨_, ⟨_, ·.property, by simp [← Nat.cast_smul_eq_nsmul ℂ, *]⟩, h.extend_apply (p ∘ 0) _⟩))
 
 /-- A lattice L of full rank in V is cocompact. -/
 lemma isCocompact_of_isFullRankLattice : L.toAddSubgroup.Cocpt :=
@@ -139,7 +139,7 @@ omit [IsFullRankLattice L] in
 lemma LatticeForm.HasShiftBound.of_doubling {ι} (B : ι → LatticeForm L) (w : ι →
   _) : let P D := ∀ i, (B i).HasShiftBound v (w i) D
   Nonempty (Subtype P) → (∀ D, P D → ∀ i, (B i + B i).HasShiftBound v (w i) (D * C)) → P C := by
-  intro P _ h; have m := (le_iInf_mul fun C : Subtype P ↦ C.2 · · · ·)
+  intro P _ h; have m := (le_iInf_mul fun C : Subtype P ↦ C.property · · · ·)
   exact (m · · · · |>.trans (mul_le_mul_left (by nlinarith [le_sqrt_iff_sq_le.1 (ciInf_le'
     (@Subtype.val _ P) ⟨sqrt (_ * C), fun i φ k ↦ by
     simpa [← sq, ← le_sqrt_iff_sq_le, sqrt_mul] using h _ m i _ (mul_shift_mem_sizes k k 0)⟩)]) _))
@@ -263,7 +263,8 @@ lemma IsAppellHumbert.exists_proportional_orbit_lattice {O} [CommRing O] [IsDoma
     have o (M : Submodule O _) (x : thetaSpace ..) (s : ∀ r : _ ⧸ H, _ → c r.out • B.thetaShift
       r.out (u a • x) ∈ M) j : x.val z • (g j).val ∈ M :=
       (M.smul_mem_iff_of_isUnit (isUnit_of_dvd_unit
-      (card_dvd_exponent_nsmul_rank' (_ ⧸ H) (Quot.ind ((eq_zero_iff _).2 <| t _ ·.2))).natCast
+      (card_dvd_exponent_nsmul_rank' (_ ⧸ H) (Quot.ind ((eq_zero_iff _).2 <|
+      t _ ·.property))).natCast
       (by simp [n.pow]))).1 (Eq.subst (by
       ext
       simp only [LinearMap.smul_apply, SetLike.val_smul, LinearMap.coe_restrict_apply,

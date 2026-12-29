@@ -42,7 +42,7 @@ lemma IsPrimitiveMatrix.exists_map_subtype_eq : IsPrimitiveMatrix O X → ∃ Y,
 
 lemma isPrimitiveMatrix_iff {g} : IsPrimitiveMatrix O g ↔ ∃ x ∈ intGL n O, x.val = g :=
   ⟨fun ⟨a, _, b, e⟩ ↦ ⟨(.mkOfMulEqOne _ _
-  e)⁻¹, mem_intGL.2 ⟨a, b⟩, rfl⟩, fun ⟨x, h, e⟩ ↦ e ▸ (mem_intGL.1 h).imp_right (⟨_, ·, x.4⟩)⟩
+  e)⁻¹, mem_intGL.2 ⟨a, b⟩, rfl⟩, fun ⟨x, h, e⟩ ↦ e ▸ (mem_intGL.1 h).imp_right (⟨_, ·, x.inv_val⟩)⟩
 
 variable [Fintype k] [StablyUnram E] {X Y : Matrix n k (𝔸f E)}
 
@@ -96,7 +96,8 @@ lemma exists_orthonormal_mul {n k α} [Fintype n] [Fintype k] [LinearOrder α]
       (X * b.val)ᴴ * (X * b.val) = 1 | ⟨L, _⟩ => let B := PiLp.basisFun 2 ℂ k
   let := LinearOrder.lift' (toLex ∘ Function.prod wt embeddingToCardinal) (by aesop_cat)
   let := (monoEquivOfFin k rfl).symm.locallyFiniteOrderBot
-  let := NormedAddCommGroup.induced _ _ X.toEuclideanLin (.of_comp (f := (L *ᵥ ·.1)) (by aesop_cat))
+  let := NormedAddCommGroup.induced _ _ X.toEuclideanLin (.of_comp (f := (L *ᵥ ·.ofLp)) (by
+      aesop_cat))
   let := induced X.toEuclideanLin
   have := (transpose_mul ..).symm.trans (gram_eq_one_iff_orthonormal.2
     (gramSchmidtNormed_orthonormal B.linearIndependent))

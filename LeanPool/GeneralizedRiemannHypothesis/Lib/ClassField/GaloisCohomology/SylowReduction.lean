@@ -66,10 +66,19 @@ and s(x)⁻¹ g s(g⁻¹x) ∈ U for all x and g. -/
 lemma exists_coset_section : ∃ s : Γ ⧸ U.toSubgroup → Γ, (∀ g ∈ U.toSubgroup, s g = 1) ∧
     (∀ x, (s x)⁻¹ • x = ⟦1⟧) ∧
   ∀ x g,
-  (s x)⁻¹ * g * s (g⁻¹ • x) ∈ U.toSubgroup := ⟨(·.out * (@QuotientGroup.mk _ _ U 1).out⁻¹), by
-      simp_all [←
-  eq_inv_smul_iff, ← SetLike.ext_iff.1 (stabilizer_quotient U.toSubgroup), mul_smul,
-  -stabilizer_quotient]⟩
+  (s x)⁻¹ * g * s (g⁻¹ • x) ∈ U.toSubgroup := by
+  let one : Γ ⧸ U.toSubgroup := QuotientGroup.mk 1
+  have fixed : one.out⁻¹ • one = one := by
+    rw [inv_smul_eq_iff, MulAction.Quotient.smul_mk, smul_eq_mul, mul_one, QuotientGroup.out_eq']
+  have translate (x : Γ ⧸ U.toSubgroup) : (x.out * one.out⁻¹) • one = x := by
+    rw [mul_smul, fixed, MulAction.Quotient.smul_mk, smul_eq_mul, mul_one, QuotientGroup.out_eq']
+  refine ⟨(·.out * one.out⁻¹), fun g hg ↦ ?_, fun x ↦ inv_smul_eq_iff.2 (translate x).symm,
+    fun x g ↦ ?_⟩
+  · rw [show (g : Γ ⧸ U.toSubgroup) = one from QuotientGroup.eq.2 (by simpa using hg)]
+    exact mul_inv_cancel _
+  · refine (SetLike.ext_iff.1 (stabilizer_quotient U.toSubgroup) _).1 (mem_stabilizer_iff.2 ?_)
+    change ((x.out * one.out⁻¹)⁻¹ * g * ((g⁻¹ • x).out * one.out⁻¹)) • one = one
+    rw [mul_smul, mul_smul, translate, smul_inv_smul, inv_smul_eq_iff, translate]
 
 /-- Shapiro's lemma in degree zero: for U open in Γ, every Γ-equivariant function Γ ⧸ U → M has
 the form gU ↦ g·y for some U-invariant y in M. -/

@@ -409,10 +409,21 @@ lemma phiThetaCube_spec : ∀ z, z + C.t ∉ C.Λ → C.σ z ^ 2 = C.translatedW
     C.θ_eq_zero_iff.2] using (@C.theta_add_mul_theta_sub _ · · (-C.t))
   have e := by simpa +contextual (disch := (try unfold translatedWp); fun_prop) [EqOn] using
     (EqOn.deriv · C.isClosed_lattice.isOpen_compl.preimage_of_continuous) x
-  simp [phiThetaCube]; grind [exp_ne_zero, by
+  have k := by
     simpa (disch := fun_prop) using
       EqOn.deriv (s := {z : ℂ | z + C.t ∉ C.Λ}) (fun {_} hz ↦ e hz)
-        C.isClosed_lattice.isOpen_compl.preimage_of_continuous (by simp : 0 + C.t ∉ _)]
+        C.isClosed_lattice.isOpen_compl.preimage_of_continuous (by simp : 0 + C.t ∉ _)
+  simp only [show C.translatedWp 0 = 0 by simp [translatedWp]] at k
+  have nonzero : C.σ C.t ^ 4 ≠ 0 := fun h ↦ by simp [h, exp_ne_zero] at k
+  intro z hz
+  have square : C.σ z ^ 2 = C.translatedWp z * C.θ z ^ 2 := mul_left_cancel₀ nonzero
+    (by linear_combination x z hz - C.σ z ^ 2 * k / 2)
+  have derivative : 2 * C.σ z * deriv C.σ z = C.θ z * (2 * deriv C.θ z * C.translatedWp z +
+      C.θ z * (2 * C.translatedWpDeriv z + C.translatedWp z * C.a₁)) := mul_left_cancel₀ nonzero
+    (by linear_combination e hz - C.σ z * deriv C.σ z * k)
+  exact ⟨square, by
+    simp [phiThetaCube]
+    linear_combination C.θ z * derivative - (2 * deriv C.θ z + C.θ z * C.a₁) * square⟩
 
 /-- For a CM datum, G² + a₁σ²θG = σ⁶ + σ²θ⁴ on ℂ, where G is `CMLattice.phiThetaCube`: the cubic φ²
 + a₁ξφ = ξ³ + ξ multiplied by θ⁶, with G in the role of φθ³. -/
