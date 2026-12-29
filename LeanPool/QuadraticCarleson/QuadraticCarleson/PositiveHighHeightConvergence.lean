@@ -27,6 +27,7 @@ namespace PositiveHighHeightEstimate
 
 theorem memLp_highHeightMajorant (B : ℕ) {b : ℝ → ℂ} (hb : MemLp b 2) :
     MemLp (highHeightMajorant B b) 2 := by
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ℝ≥0∞) ≠ 0)]
   apply (highHeightMajorant_eLpNorm_le B hb).trans_lt
   exact ENNReal.mul_lt_top
     (ENNReal.mul_lt_top highHeightTailConstant_lt_top (by finiteness)) hb.eLpNorm_lt_top

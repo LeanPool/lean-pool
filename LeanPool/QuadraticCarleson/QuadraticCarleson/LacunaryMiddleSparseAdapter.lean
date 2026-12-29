@@ -42,11 +42,11 @@ section
 
 /-- Canonical enumeration of the finite modulation block. -/
 def modulationBlockIndex (B : ℕ) (τ : ℤ) (j : Fin (Q B τ).card) : ℤ :=
-  ((Q B τ).equivFin.symm j).1
+  ((Q B τ).equivFin.symm j).val
 
 theorem modulationBlockIndex_mem (B : ℕ) (τ : ℤ) (j : Fin (Q B τ).card) :
     modulationBlockIndex B τ j ∈ Q B τ :=
-  ((Q B τ).equivFin.symm j).2
+  ((Q B τ).equivFin.symm j).property
 
 /-- The family, indexed only by the paper's modulation block, whose members
 are finite maxima over the chosen sharp truncation radii. -/
@@ -83,14 +83,14 @@ theorem finiteRadiusFrozenBlockHilbertMaxEnorm_le_finiteMax
     dsimp only [j, modulationBlockIndex]
     simp only [Equiv.symm_apply_apply]
   calc
-    ‖quadraticHilbertTrunc (dyadicModulation m) ε.1.1
+    ‖quadraticHilbertTrunc (dyadicModulation m) ε.val.val
         (frozenBlockInput lacunaryAmplitude f k B c τ) x‖ₑ ≤
         ENNReal.ofReal ‖finiteRadiusQuadraticHilbertMaxTestOperator
           (dyadicModulation m) s (frozenBlockInputL0 f k B c τ) x‖ := by
       have h := quadraticHilbertTrunc_enorm_le_finiteRadiusTestOperator
         (dyadicModulation m) s hε (frozenBlockInputL0 f k B c τ) x
       change
-        ‖quadraticHilbertTrunc (dyadicModulation m) ε.1.1
+        ‖quadraticHilbertTrunc (dyadicModulation m) ε.val.val
             (frozenBlockInput lacunaryAmplitude f k B c τ) x‖ₑ ≤
           ENNReal.ofReal ‖finiteRadiusQuadraticHilbertMaxTestOperator
             (dyadicModulation m) s (frozenBlockInputL0 f k B c τ) x‖ at h

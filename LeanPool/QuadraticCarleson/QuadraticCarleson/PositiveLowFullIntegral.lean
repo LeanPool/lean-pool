@@ -117,7 +117,7 @@ theorem integral_paperLowCZKernel_mul_disjointLevelAtomSum
 
 /-- The actual finite low-height kernel, maximized over all real nonzero modulations. -/
 noncomputable def paperLowLevelMaximal (B : ℕ) (b : ℝ → ℂ) (x : ℝ) : ℝ≥0∞ :=
-  ⨆ lam : {lam : ℝ // lam ≠ 0}, ‖∫ y, paperLowCZKernel lam.1 lam.2 B x y * b y‖ₑ
+  ⨆ lam : {lam : ℝ // lam ≠ 0}, ‖∫ y, paperLowCZKernel lam.val lam.property B x y * b y‖ₑ
 
 theorem paperLowLevelMaximal_disjointLevelAtomSum_le
     {ι : Type*} [Countable ι] (B : ℕ) {A : ℕ → ℝ} {f : ℝ → ℂ}
@@ -128,13 +128,13 @@ theorem paperLowLevelMaximal_disjointLevelAtomSum_le
       ∑' i : ι, paperLowBadAtomMaximal B (levelAtom A f k (z i) (R i)) (z i) (R i) x := by
   apply iSup_le
   intro lam
-  rw [integral_paperLowCZKernel_mul_disjointLevelAtomSum lam.2 B hf hfi hAk z R hdisj x]
+  rw [integral_paperLowCZKernel_mul_disjointLevelAtomSum lam.property B hf hfi hAk z R hdisj x]
   apply eNorm_tsum_le_tsum_eNorm.trans
   apply tsum_le_tsum
   intro i
   simpa only [ofReal_norm, paperLowBadAtomMaximal] using le_iSup (fun μ : {μ : ℝ // μ ≠ 0} ↦
     ENNReal.ofReal ‖∫ y in centeredInterval (z i) (R i),
-      paperLowCZKernel μ.1 μ.2 B x y * levelAtom A f k (z i) (R i) y‖) lam
+      paperLowCZKernel μ.val μ.property B x y * levelAtom A f k (z i) (R i) y‖) lam
 
 end PositiveLowFullEstimate
 end QuadraticCarleson

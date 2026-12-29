@@ -784,6 +784,7 @@ theorem memLp_two_centeredHardyLittlewoodMaximal_enorm
   have hp : eLpNorm M 2 volume ^ 2 < (⊤ : ℝ≥0∞) := by
     rw [eLpNorm_two_sq_lintegral M hm.aestronglyMeasurable]
     simpa only [eNorm_eq_self] using hM
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ℝ≥0∞) ≠ 0)]
   exact (ENNReal.pow_lt_top_iff.mp hp).resolve_right (by decide +kernel)
 
 theorem memLp_two_lowPassKernelConvolution

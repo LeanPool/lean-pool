@@ -303,17 +303,17 @@ theorem canonicalScaleLowAction_eq_zero_of_tooLarge
     hf hfi hAk]
   have hzero (I : {I : stoppingCell f //
       I ∈ dyadicAtomScaleClass (stoppingLength (f := f)) j}) :
-      (∫ y in centeredInterval (stoppingCenter I.1) (stoppingLength I.1),
+      (∫ y in centeredInterval (stoppingCenter I.val) (stoppingLength I.val),
         paperLowCZKernel
             (dyadicModulation m) (dyadicModulation_pos m).ne' B x y *
-          levelAtom A f k (stoppingCenter I.1) (stoppingLength I.1) y) = 0 := by
+          levelAtom A f k (stoppingCenter I.val) (stoppingLength I.val) y) = 0 := by
     rw [← integral_paperLowCZKernel_mul_levelAtom_eq_setIntegral
       (dyadicModulation_pos m).ne' B k
-        (stoppingCenter I.1) (stoppingLength I.1) x]
+        (stoppingCenter I.val) (stoppingLength I.val) x]
     apply integral_paperLowCZKernel_mul_levelAtom_eq_zero_of_tooLarge
-      k B c m j hlarge (stoppingLength_pos I.1) I.2.1
+      k B c m j hlarge (stoppingLength_pos I.val) I.property.1
     intro hxI
-    exact hx (mem_iUnion.mpr ⟨I.1, hxI⟩)
+    exact hx (mem_iUnion.mpr ⟨I.val, hxI⟩)
   simp only [hzero, tsum_zero]
 
 /-- The genuine action on the signed error is the negative finite sum of

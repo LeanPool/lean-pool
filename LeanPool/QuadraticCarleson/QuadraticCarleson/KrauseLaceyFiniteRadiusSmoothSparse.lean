@@ -30,11 +30,11 @@ open KrauseLaceySparseReflection
 
 /-- The lowest rounded dyadic scale; the empty family uses the harmless index zero. -/
 noncomputable def finiteRadiusLowerIndex (s : Finset densePositiveRadii) : ℤ :=
-  if hs : s.Nonempty then s.inf' hs (fun ε ↦ dyadicFloorScale ε.1.1 ε.1.2 + 4) else 0
+  if hs : s.Nonempty then s.inf' hs (fun ε ↦ dyadicFloorScale ε.val.val ε.val.property + 4) else 0
 
 theorem finiteRadiusLowerIndex_le (s : Finset densePositiveRadii)
     (ε : densePositiveRadii) (hε : ε ∈ s) :
-    finiteRadiusLowerIndex s ≤ dyadicFloorScale ε.1.1 ε.1.2 + 4 := by
+    finiteRadiusLowerIndex s ≤ dyadicFloorScale ε.val.val ε.val.property + 4 := by
   rw [finiteRadiusLowerIndex, dite_eq_left ⟨ε, hε⟩]
   exact Finset.inf'_le _ hε
 
@@ -43,11 +43,11 @@ the genuine dyadic suffix maximum. -/
 theorem enorm_roundedSmoothHighPass_le_dyadicMax
     (lam : ℝ) (s : Finset densePositiveRadii) (ε : densePositiveRadii) (hε : ε ∈ s)
     (f : L0Infinity) (x : ℝ) :
-    ‖smoothQuadraticHighPass lam (dyadicCeilRadius ε.1.1 ε.1.2) f x‖ₑ ≤
+    ‖smoothQuadraticHighPass lam (dyadicCeilRadius ε.val.val ε.val.property) f x‖ₑ ≤
       ‖dyadicSmoothHighPassMaxOperator lam (finiteRadiusLowerIndex s) f x‖ₑ := by
   have hj := finiteRadiusLowerIndex_le s ε hε
-  let m : ℕ := (dyadicFloorScale ε.1.1 ε.1.2 + 4 - finiteRadiusLowerIndex s).toNat
-  have hm : finiteRadiusLowerIndex s + (m : ℤ) = dyadicFloorScale ε.1.1 ε.1.2 + 4 := by
+  let m : ℕ := (dyadicFloorScale ε.val.val ε.val.property + 4 - finiteRadiusLowerIndex s).toNat
+  have hm : finiteRadiusLowerIndex s + (m : ℤ) = dyadicFloorScale ε.val.val ε.val.property + 4 := by
     dsimp [m]
     rw [Int.toNat_of_nonneg (sub_nonneg.mpr hj)]
     omega
