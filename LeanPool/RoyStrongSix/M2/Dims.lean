@@ -143,13 +143,13 @@ theorem hfun_prodSet_ge (h0 : Submodule K (Fin d0 → K)) (U : Submodule ℚ (Fi
     intro c hc
     have hc' : ∑ i, c i • restr h0 U (P i) = 0 := by
       funext g
-      have := congrArg (fun x : R => (x : GPt K d0 d1 → K) g.1) hc
+      have := congrArg (fun x : R => (x : GPt K d0 d1 → K) g.val) hc
       simp only [Submodule.coe_sum, Submodule.coe_smul, Finset.sum_apply, Pi.smul_apply,
         smul_eq_mul, ZeroMemClass.coe_zero, Pi.zero_apply, f] at this
       simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply, restr]
       rw [← this]
       refine Finset.sum_congr rfl fun i _ => ?_
-      have hg : g.1 ∈ G0 := (mem_prodSet_lsat_iff h0 U g.1).mpr g.2
+      have hg : g.val ∈ G0 := (mem_prodSet_lsat_iff h0 U g.val).mpr g.property
       rw [restrE_apply, ite_eq_left hg, eval_liftP]
     exact (Fintype.linearIndependent_iff.mp hind) c hc'
   exact hf.fintype_card_le_finrank
@@ -359,7 +359,7 @@ theorem hfun_prodSet_le (h0 : Submodule K (Fin d0 → K)) (U : Submodule ℚ (Fi
     have hβ : ∀ β ∈ Qα.support, ∀ i, β i < N0 + 1 := fun β hβ i =>
       Nat.lt_succ_of_le ((Finsupp.le_degree i β).trans ((le_totalDegree hβ).trans hQdeg))
     have hrep : restrE G0 (monomial e (P.coeff e)) = ∑ β ∈ Qα.support.attach,
-        (P.coeff e * Qα.coeff β.1) • Φ (fun i => ⟨β.1 i, hβ β.1 β.2 i⟩, w') := by
+        (P.coeff e * Qα.coeff β.val) • Φ (fun i => ⟨β.val i, hβ β.val β.property i⟩, w') := by
       funext g
       rw [restrE_apply, Finset.sum_apply]
       by_cases hg : g ∈ G0
@@ -374,8 +374,8 @@ theorem hfun_prodSet_le (h0 : Submodule K (Fin d0 → K)) (U : Submodule ℚ (Fi
         rw [show (fun j => (e (Sum.inr (Sum.inl j)) : ℤ) - e (Sum.inr (Sum.inr j))) = m from rfl]
         rw [Finset.sum_mul, Finset.mul_sum, ← Finset.sum_attach]
         refine Finset.sum_congr rfl fun β _ => ?_
-        rw [show (∏ i ∈ β.1.support, L g.1 i ^ β.1 i) = ∏ i, L g.1 i ^ β.1 i from
-          Finsupp.prod_fintype β.1 (fun i k => L g.1 i ^ k) (fun _ => pow_zero _)]
+        rw [show (∏ i ∈ β.val.support, L g.1 i ^ β.val i) = ∏ i, L g.1 i ^ β.val i from
+          Finsupp.prod_fintype β.val (fun i k => L g.1 i ^ k) (fun _ => pow_zero _)]
         ring
       · rw [ite_eq_right hg]
         simp [Φ, hg]

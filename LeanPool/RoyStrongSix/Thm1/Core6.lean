@@ -41,12 +41,12 @@ theorem card_Mono_ge {L0 L1 A B : ℕ} (hA : d0 * A ≤ L0) (hB : d1 * B ≤ L1)
       constructor
       · calc (∑ i, ((Fin.castLE (by omega) (x.1 i) : Fin (L0 + 1)) : ℕ)) ≤ ∑ _i : Fin d0, A :=
               Finset.sum_le_sum fun i _ => by
-                simpa only [Fin.val_castLE] using Nat.lt_succ_iff.mp (x.1 i).2
+                simpa only [Fin.val_castLE] using Nat.lt_succ_iff.mp (x.1 i).isLt
           _ = d0 * A := by simp
           _ ≤ L0 := hA
       · calc (∑ j, ((Fin.castLE (by omega) (x.2 j) : Fin (L1 + 1)) : ℕ)) ≤ ∑ _j : Fin d1, B :=
               Finset.sum_le_sum fun j _ => by
-                simpa only [Fin.val_castLE] using Nat.lt_succ_iff.mp (x.2 j).2
+                simpa only [Fin.val_castLE] using Nat.lt_succ_iff.mp (x.2 j).isLt
           _ = d1 * B := by simp
           _ ≤ L1 := hB⟩
   have hf : Function.Injective f := by
