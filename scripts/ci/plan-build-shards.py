@@ -354,8 +354,9 @@ def planned_shards(
 
     File count decides for ordinary changes. Predicted cost raises the
     number when the files are expensive, so that each shard's build fits a
-    job with time to spare; a project that costs more than a shard's share
-    still gets a shard to itself.
+    job with time to spare. A project that costs more than a shard's share
+    fills one shard whatever it costs, so it counts as one; the others are
+    divided by the share.
 
     Costs count only when they are seconds. `project_costs` falls back to
     source bytes when it cannot calibrate, and with no measured unit in
@@ -380,8 +381,9 @@ def planned_shards(
     )
     by_cost = 0
     if calibrated:
-        seconds = math.fsum(costs[name] for name in targets)
-        by_cost = math.ceil(seconds / SHARD_SECONDS)
+        alone = [name for name in targets if costs[name] > SHARD_SECONDS]
+        shared = math.fsum(costs[name] for name in targets if name not in alone)
+        by_cost = len(alone) + math.ceil(shared / SHARD_SECONDS)
     return min(SHARD_LIMIT, max(2, by_files, by_cost))
 
 

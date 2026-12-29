@@ -111,12 +111,56 @@ def test_watch_stops_a_running_build_at_its_deadline(tmp_path: Path, capfd) -> N
     assert survivors.stdout == ""
 
 
-def test_a_build_that_ends_before_its_deadline_keeps_its_status() -> None:
-    """A deadline that is not reached changes nothing."""
+def test_a_build_that_ends_before_its_deadline_keeps_its_status(
+    tmp_path: Path,
+) -> None:
+    """A deadline that is not reached changes nothing and leaves no file."""
     later = time.time() + 3600
+    marker = tmp_path / "stopped"
     failing = [sys.executable, "-c", "raise SystemExit(3)"]
-    assert limits.watch(failing, limit=60, deadline=later) == 3
-    assert limits.watch([sys.executable, "-c", "pass"], limit=60, deadline=later) == 0
+    assert limits.watch(failing, limit=60, deadline=later, deadline_file=marker) == 3
+    passing = [sys.executable, "-c", "pass"]
+    assert limits.watch(passing, limit=60, deadline=later, deadline_file=marker) == 0
+    assert not marker.exists()
+
+
+def test_only_the_watchdog_can_say_that_the_deadline_stopped_the_build(
+    tmp_path: Path,
+) -> None:
+    """A build that exits 75 by itself failed; the file tells the two apart."""
+    marker = tmp_path / "stopped"
+    own = [sys.executable, "-c", f"raise SystemExit({limits.DEADLINE_STATUS})"]
+    later = time.time() + 3600
+    assert limits.watch(own, limit=60, deadline=later, deadline_file=marker) == 75
+    assert not marker.exists()
+    status = limits.watch(
+        fake_lean(tmp_path, 120),
+        limit=3600,
+        poll=0.2,
+        grace=0.5,
+        deadline=time.time() + 1,
+        deadline_file=marker,
+    )
+    assert status == 75 and marker.exists()
+
+
+def test_failed_targets_are_read_from_lakes_own_lines() -> None:
+    """Lake marks a failed target and goes on; the mark is all a stopped build has."""
+    log = "\n".join(
+        [
+            "✔ [1/5] Built LeanPool.Sample.Fine (1.0s)",
+            "✖ [2/5] Building LeanPool.Sample.Broken (25s)",
+            "error: LeanPool/Sample/Broken.lean:59:22: boom",
+            "2026-12-29T06:18:45.3Z ✖ [5007/5155] Building LeanPool.Other.Bad (2s)",
+            "info: a message that mentions ✖ [1/2] Building Nothing",
+            "⚠ [3/5] Replayed LeanPool.Sample.Warned",
+        ]
+    )
+    assert limits.failed_targets(log) == [
+        "LeanPool.Sample.Broken",
+        "LeanPool.Other.Bad",
+    ]
+    assert limits.failed_targets("✔ [1/1] Built LeanPool.Sample.Fine (1.0s)\n") == []
 
 
 TRACE = '{"synthetic": false, "outputs": {"o": ["a.olean"]}, "log": [], "depHash": "1"}'
@@ -347,10 +391,21 @@ def test_only_the_shard_job_has_a_deadline() -> None:
         scripts = "\n".join(s.get("run", "") for s in job["steps"])
         if name == "shard":
             assert scripts.count('--deadline "$deadline"') == 1
+            assert scripts.count('--deadline-file "$stopped"') == 1
             assert scripts.count("${unfinished:+--unfinished}") == 1
+            # Status 75 alone is not the deadline, and a build that had
+            # already failed is not unfinished.
+            accepted = scripts.index(
+                'if [ "$status" -eq 75 ] && [ -e "$stopped" ]; then'
+            )
+            failed = scripts.index(
+                "build_time_limits failed-targets --log shard-build.log"
+            )
+            assert accepted < failed < scripts.index('echo "unfinished=true"')
         else:
             assert "--deadline" not in scripts, name
             assert "--unfinished" not in scripts, name
+            assert "failed-targets" not in scripts, name
     finalize = "\n".join(
         s.get("run", "") for s in WORKFLOW["jobs"]["finalize"]["steps"]
     )
@@ -478,6 +533,32 @@ def test_the_build_step_fails_a_build_that_fails(tmp_path: Path) -> None:
     assert (status, output) == (1, "")
 
 
+def test_a_target_that_failed_before_the_deadline_fails_the_shard(
+    tmp_path: Path,
+) -> None:
+    """One target fails while another is still compiling when time runs out."""
+    lake = SLOW_LAKE.replace(
+        "sleep 300",
+        'echo "✖ [2/3] Building LeanPool.Sample.Broken (2s)"\n'
+        'echo "error: LeanPool/Sample/Broken.lean:1:0: a transient failure"\n'
+        "sleep 300",
+    )
+    status, output, log = run_build_step(tmp_path, lake, seconds_left=3)
+    assert status == 1
+    assert output == ""
+    assert "reached its time budget" in log
+    assert "✖ [2/3] Building LeanPool.Sample.Broken" in log
+
+
+def test_a_build_that_exits_with_the_deadline_status_itself_fails(
+    tmp_path: Path,
+) -> None:
+    """Status 75 from the build is a failure; only the watchdog's file excuses it."""
+    lake = '[ "$2" = "LeanPoolLinters:shared" ] || exit 75\n'
+    status, output, _ = run_build_step(tmp_path, lake, seconds_left=3600)
+    assert (status, output) == (75, "")
+
+
 def test_an_unfinished_build_with_a_warning_still_fails(tmp_path: Path) -> None:
     """Running out of time does not excuse what was compiled."""
     lake = SLOW_LAKE.replace(
@@ -526,16 +607,32 @@ def test_expensive_projects_get_more_shards(tmp_path: Path) -> None:
     costs["U0"] += 1
     assert planned(sources, costs) == 31
     assert planned(sources, dict.fromkeys(sources, share * 5)) == limit
-    assert PLANNER["MAX_SHARDS"] < limit
+    assert PLANNER["MAX_SHARDS"] < limit < len(sources)
 
 
 def test_unmeasured_projects_count_at_the_measured_rate(tmp_path: Path) -> None:
     """An estimate from source size is in seconds once one unit calibrates it."""
     share = PLANNER["SHARD_SECONDS"]
-    sources = sources_of(tmp_path, {"Measured": 2, "New0": 4, "New1": 4, "New2": 6})
-    # Two bytes took one share, so the other fourteen bytes are seven shares.
-    assert planned(sources, {"Measured": float(share)}) == 8
-    assert planned(sources, {"Measured": float(share), "Deleted": 9e9}) == 8
+    sizes = {"Measured": 8, "New0": 1, "New1": 2, "New2": 3, "New3": 4}
+    sources = sources_of(tmp_path, sizes)
+    # Eight bytes took two thirds of a share, so the other ten bytes take
+    # five sixths: a share and a half in all, and no project fills a shard.
+    measured = {"Measured": share * 2 / 3}
+    assert planned(sources, measured) == 2
+    assert planned(sources, {"Measured": share * 4 / 3 + 1}) == 1 + 2
+    assert planned(sources, {**measured, "Deleted": 9e9}) == 2
+
+
+def test_an_oversized_project_counts_as_one_shard(tmp_path: Path) -> None:
+    """It fills one shard whatever it costs; only the rest is divided."""
+    share = PLANNER["SHARD_SECONDS"]
+    sources = sources_of(tmp_path, {f"U{index}": 1 for index in range(31)})
+    costs = dict.fromkeys(sources, share / 2)
+    costs["U0"] = share * 8
+    # Fifteen shares of ordinary work and one project of eight shares.
+    assert planned(sources, costs) == 1 + 15
+    costs["U1"] = share + 1
+    assert planned(sources, costs) == 2 + 15
 
 
 @pytest.mark.parametrize(
@@ -571,7 +668,7 @@ def test_a_costly_project_is_alone_and_the_rest_fit_a_job(tmp_path: Path) -> Non
         name: share * 1.6 if name.startswith("Giant") else 3600.0 for name in names
     }
     count = planned(sources, costs)
-    assert count == math.ceil(math.fsum(costs.values()) / share)
+    assert count == 3 + math.ceil(200 * 3600 / share)
     for load, members in PLANNER["assign_shards"](costs, count):
         if any(name.startswith("Giant") for name in members):
             assert len(members) == 1

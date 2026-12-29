@@ -781,17 +781,23 @@ jobs:
           # Built alone first, under the same limits and into the same log,
           # the plugin is up to date for every one of them.
           PYTHONPATH=python python3 -m lean_pool.build_time_limits watch ${time_base:+--base "$time_base"} -- ~/.elan/bin/lake build LeanPoolLinters:shared 2>&1 | tee shard-build.log
-          # A build still running at the deadline is stopped with status 75.
-          # That is not a failure: the files it compiled are complete, they
-          # pass the same checks below, and `finalize` compiles the others
-          # under its own warning gate and its own `check` of every file.
+          # A build still running at the deadline is stopped: `watch` returns
+          # 75 and writes the file below, which the build cannot do for it.
+          # That is not a failure, provided nothing had failed: Lake goes on
+          # after a failed target and reports the failure only at the end. The
+          # files that were compiled are complete, they pass the same checks
+          # below, and `finalize` compiles the others under its own warning
+          # gate and its own `check` of every file.
+          stopped="$RUNNER_TEMP/build-stopped-at-deadline"
+          rm -f "$stopped"
           status=0
           {
             # shellcheck disable=SC2086 # modules is a space-separated list on purpose
-            PYTHONPATH=python python3 -m lean_pool.build_time_limits watch ${time_base:+--base "$time_base"} --deadline "$deadline" -- ~/.elan/bin/lake build $modules 2>&1 | tee -a shard-build.log
+            PYTHONPATH=python python3 -m lean_pool.build_time_limits watch ${time_base:+--base "$time_base"} --deadline "$deadline" --deadline-file "$stopped" -- ~/.elan/bin/lake build $modules 2>&1 | tee -a shard-build.log
           } || status=$?
           unfinished=""
-          if [ "$status" -eq 75 ]; then
+          if [ "$status" -eq 75 ] && [ -e "$stopped" ]; then
+            PYTHONPATH=python python3 -m lean_pool.build_time_limits failed-targets --log shard-build.log
             unfinished=true
             echo "unfinished=true" >> "$GITHUB_OUTPUT"
           elif [ "$status" -ne 0 ]; then

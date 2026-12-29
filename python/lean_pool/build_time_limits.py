@@ -27,9 +27,12 @@ Existing files are only checked once a PR changes them. Times are the wall-clock
 times Lake reports for each module on the CI runner.
 
 A job ends after six hours and keeps nothing it has not uploaded. ``watch
---deadline`` therefore stops a build at a given time with its own exit status
-(75), so the job can still upload what it compiled; ``check --unfinished``
-then judges the files that were compiled and leaves the others to the job
+--deadline`` therefore stops a build at a given time, so the job can still
+upload what it compiled. It says so twice: with its exit status (75) and by
+writing ``--deadline-file``, which no build can do for it. Lake goes on after
+a target fails, so ``failed-targets`` then lists the failures the log shows:
+a build that had already failed is not unfinished. ``check --unfinished``
+judges the files that were compiled and leaves the others to the job
 that finishes the build, whose own ``check`` takes no such option. A compiler
 stopped at the deadline can leave a truncated output, so ``complete-outputs``
 keeps, of the new build files, only those of modules that finished.
@@ -88,6 +91,8 @@ RECEIPT_SUFFIX = ".timing.json"
 MODULE_OUTPUT_ROOTS = (".lake/build/lib/lean/LeanPool", ".lake/build/ir/LeanPool")
 # Every compiled output Lean loads for a module; a rebuild rewrites them all.
 TIMED_OUTPUT_SUFFIXES = (".olean", ".olean.private", ".olean.server")
+# Lake's line for a failed target, with or without the runner's timestamp.
+_FAILED_LINE = re.compile(r"^(?:\S+Z )?✖ \[\d+/\d+\] \S+ (\S+)", re.MULTILINE)
 _BUILT_LINE = re.compile(
     r"Built (?P<module>LeanPool(?:\.[^\s:()]+)+) "
     r"\((?P<value>\d+(?:\.\d+)?)(?P<unit>ms|s)\)"
@@ -699,6 +704,7 @@ def watch(
     grace: float = TERMINATE_GRACE_SECONDS,
     memory: MemoryLimits | None = None,
     deadline: float | None = None,
+    deadline_file: Path | None = None,
 ) -> int:
     """Run a build with identity-bound descendant monitoring and complete cleanup.
 
@@ -710,6 +716,9 @@ def watch(
         memory: The memory limits to enforce.
         deadline: Time (seconds since the epoch) at which a build that is
             still running is stopped, or None for no deadline.
+        deadline_file: Written when, and only when, this function stopped
+            the build at the deadline. The build's own exit status could
+            be 75 too; this file cannot come from the build.
 
     Returns:
         124 if a Lean process exceeded its time limit, 123 if one was stopped
@@ -775,6 +784,8 @@ def watch(
                     "compiled are kept; a later job compiles the rest.",
                     flush=True,
                 )
+                if deadline_file is not None:
+                    deadline_file.write_text(f"{minutes:.0f}\n")
                 status = DEADLINE_STATUS
                 break
             identity = owned.get(child.pid)
@@ -1139,6 +1150,17 @@ def complete_outputs(paths: Iterable[str], root: Path = Path()) -> list[str]:
     return kept
 
 
+def failed_targets(log: str) -> list[str]:
+    """List the targets a Lake build log reports as failed.
+
+    Lake prints ``✖ [i/n] Building <target>`` when a target fails and goes
+    on with the targets that do not depend on it; only at the end does it
+    exit non-zero. A build stopped before that end has no exit status of
+    its own, and these lines are what it had already reported.
+    """
+    return _FAILED_LINE.findall(log)
+
+
 def main(arguments: list[str] | None = None) -> int:
     """Command-line entry point."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -1153,6 +1175,11 @@ def main(arguments: list[str] | None = None) -> int:
         "--deadline",
         type=float,
         help="stop a build still running at this time (seconds since the epoch)",
+    )
+    watch_parser.add_argument(
+        "--deadline-file",
+        type=Path,
+        help="written when the build was stopped at the deadline",
     )
     watch_parser.add_argument("build", nargs=argparse.REMAINDER)
     prepare_parser = commands.add_parser(
@@ -1171,6 +1198,10 @@ def main(arguments: list[str] | None = None) -> int:
         "complete-outputs",
         help="filter new build files on stdin to those of finished modules",
     )
+    failed_parser = commands.add_parser(
+        "failed-targets", help="fail if a build log reports failed targets"
+    )
+    failed_parser.add_argument("--log", type=Path, required=True)
     check_parser.add_argument(
         "--unfinished",
         action="store_true",
@@ -1187,9 +1218,15 @@ def main(arguments: list[str] | None = None) -> int:
             options.limit,
             memory=MemoryLimits(added=added, root=options.root),
             deadline=options.deadline,
+            deadline_file=options.deadline_file,
         )
     if options.command == "prepare":
         return prepare(options.base, options.root, options.modules)
+    if options.command == "failed-targets":
+        failed = failed_targets(options.log.read_text(errors="replace"))
+        for target in failed:
+            print(f"::error::{target} had failed before the build was stopped.")
+        return 1 if failed else 0
     if options.command == "complete-outputs":
         names = sys.stdin.read().splitlines()
         kept = complete_outputs(names)
