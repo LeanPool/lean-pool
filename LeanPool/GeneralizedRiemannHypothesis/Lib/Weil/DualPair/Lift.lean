@@ -142,7 +142,8 @@ lemma integrable_prod_weightFn {m} [Fintype m] {u F} {U : Space E m u} (w : U.Mo
   F ∈ U.rapidFunctions) φ : Integrable (fun p ↦ (⇑w.weightFn * F) p.1 *
   (K.θ ((K.ω (p.2, w.groupMap p.1)) φ) * y p.2)) (U.quotMeasure.prod S.quotMeasure) := .of_bound
   (hr.1.rec (r.1.rec (by fun_prop))) _ (.of_forall (by
-  grw [norm_mul, (K.exists_norm_theta_mul_le hr).choose_spec.choose_spec, w.4.choose_spec ·.1,
+  grw [norm_mul, (K.exists_norm_theta_mul_le hr).choose_spec.choose_spec,
+      w.height_le.choose_spec ·.1,
     le_abs_self (_ ^ _)] <;> simp only [Prod.forall, Complex.norm_mul, mul_pow, abs_mul,
       height_pos, pow_pos, abs_of_pos, abs_pow, ← mul_assoc, le_of_lt]
   grw [(r.2.mul w.isModerate _).choose_spec]))

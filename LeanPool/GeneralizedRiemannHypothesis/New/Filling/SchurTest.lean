@@ -221,8 +221,8 @@ lemma lintegral_boxCutoff_le_of_average [S.IsAdmissible] c (m : Measure X) [SFin
     have e t := ((Equiv.inv _).tsum_eq _).trans
       congr(∑' k : (S.classUnip₀ c).subgroupOf (S.classUnip c),
         $(lintegral_mul_left_eq_self (μ := .pi fun _ ↦ 𝔰.besselHaar₀)
-          (fun u ↦ (p * F) (((u * t) · |>.1) * x) * p (S.ratToInf k * (u · |>.1) * x))
-          (⟨_, ratToInf_mem_besselU0 k⁻¹.2.2 ·⟩)))
+          (fun u ↦ (p * F) (((u * t) · |>.val) * x) * p (S.ratToInf k * (u · |>.val) * x))
+          (⟨_, ratToInf_mem_besselU0 k⁻¹.property.2 ·⟩)))
   on_goal 1 =>
     simp (disch := first | fun_prop | simp [← mem_subgroupOf]) only [Equiv.inv_apply,
       inv_inv, subtype_apply, Pi.mul_apply, mul_assoc, Subgroup.coe_mul,

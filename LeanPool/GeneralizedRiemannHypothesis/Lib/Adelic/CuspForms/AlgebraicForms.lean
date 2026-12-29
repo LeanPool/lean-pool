@@ -92,7 +92,7 @@ noncomputable def toAlgForm (V : Space E n s) [i : V.IsStd] (h : IsHCParam κ e 
   V.Form (typeKernel l s) ≃ₗ[ℂ] AlgForm n κ e := .symm (.ofBijective ((ofAlgForm ..).codRestrict _
   (isForm_ofAlgForm h)) (by exact i.std_induction ⟨(injective_iff_map_eq_zero _).2 fun φ z ↦ by
   ext; exact highestVector_cyclic (h · |>.1) e (.proj _) _ (.inl (inv_inv · ▸
-    congr($(z).1 (_, _)))),
+    congr($(z).val (_, _)))),
   fun ⟨y, ⟨c, r, K, k⟩, _, f⟩ ↦
   ⟨⟨fun g ↦ ∫ x, (Fintype.card (WeylIndex n κ) * y (x, g)) • conjWeylRep κ e x (highestVector κ l),
   isOpen_mono (H₁ := K.toSubgroup) (H₂ := rightStab _) (fun a b g ↦ by

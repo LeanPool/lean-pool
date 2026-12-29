@@ -47,7 +47,8 @@ lemma IsSplitPrimeToDisc.exists_place_above_ne [U : StablyUnram E] {u} (h :
       obtain ⟨v, ⟨⟩⟩ := FinPlace.comap_surjective (algebraMap K E)
         ⟨P, l.1, by cases l.2; aesop (add simp u.ne_bot)⟩
       exact mem_image_of_mem _ (by grind [=_ below_star, star_star, (o (v.below _)).2
-        (by simpa using l.2.over.le)]), ncard_coe_finset, card_image_le, card_le_four]) _
+        (by simpa using l.2.over.le)]), ncard_coe_finset, card_image_le, card_le_four]
+    exact le_rfl) _
     ((z.pow (by lia) t.1).intermediateField_adjoin_isCyclotomicExtension _))
   exact p.out.not_dvd_one (dvd_gcd (H 80 63 4) (H 63 80 6))
 

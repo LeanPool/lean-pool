@@ -59,7 +59,7 @@ lemma SplitPlaces.apply_inertia_eq_zero (h : IsPlaceOver A v) {i γ τ} (k : s.v
     (t · <| s.inertiaGroup_le (s.level_notMem i) (s.isPlaceOver i) ·)
   have j := k ▸ hτ.conj g
   cases hγ.exists_apply_eq_nsmul (s.isPlaceOver i) (s.level_notMem i ∘ Ideal.mem_of_dvd _
-    s.dvd_level.natCast) j _ (z.property.1.1 · (by simp)) (by grind [z.property.2])
+    s.dvd_level.natCast) j _ (z.property.1.isOpen_preimage · (by simp)) (by grind [z.property.2])
   simpa [← mul_assoc, *] using cocycle_conj_eq_smul (a := V.ρ) z.property.2 (d _ j (z.val g⁻¹⁻¹))
 
 /-- Let U fix V, mV = 0, γ_i satisfy `IsTameGeneratorFor`, and ζ^(b(y)_i) = φ_i r/r for N-units y =
@@ -95,7 +95,8 @@ lemma SplitPlaces.power_residue_reciprocity (γ : ι → G) (hγ : ∀ i, IsTame
     exact .trans (sub_eq_zero.1 (κ.map_sub .. ▸ J (S.isPlaceOver θ) (S.level_notMem _) _
       (O.ordRat_eq_zero_iff.1 (by simp [*, Q, O.ordRat_ofBase, (s.isPlaceOver
       _).isUniformiser_iff.1, n.2 ▸ (S.isPlaceOver θ).ordRat_ofBase x])) (a.conj _))) ((fun c : ℤ ↦
-      j ((C ⟨_, ((c • ofBase G Ω (.ofMul π)).2 ·)⟩ (c • unitsRep θ.2.out⁻¹ y) (by simp [(ofBase G Ω
+      j ((C ⟨_, ((c • ofBase G Ω (.ofMul π)).property ·)⟩ (c • unitsRep θ.2.out⁻¹ y)
+          (by simp [(ofBase G Ω
       _).property _, smul_comm m, ← map_nsmul, *]) _).trans (.trans (by simp [← zsmul_one, ← l,
       smul_sub, -zsmul_eq_mul] : unitsRep (_ : G) _ - _ = _) (map_cycCharMod_mul ..).symm))) _)
   let b := AddMonoidHom.mk' (fun x i ↦ (κ ((fixedSUnits N U).inclusion inf_le_right x)).val ⟨_,
@@ -106,7 +107,8 @@ lemma SplitPlaces.power_residue_reciprocity (γ : ι → G) (hγ : ∀ i, IsTame
   refine ⟨b, by tauto, fun P p ↦ (snd_mem_Z1 p).elim fun y z ↦ ?_, fun _ f hf a ↦ by
     choose ξ v e using
       (S.isPlaceOver · |>.exists_localArtin_eq ((inv_inv _).substr (S.isFrob _).1) 1)
-    obtain ⟨_, ⟨x, rfl⟩, _, ⟨hx, H⟩, E⟩ := mem_sup.1 (Ξ (finite_natCast_mem _) hd (·.1.mem_of_dvd
+    obtain ⟨_, ⟨x, rfl⟩, _, ⟨hx, H⟩,
+        E⟩ := mem_sup.1 (Ξ (finite_natCast_mem _) hd (·.asIdeal.mem_of_dvd
       s.dvd_level.natCast) (∏ θ, locIdele _ (ξ θ) ^ (cycCharMod Ω m θ.2.out * f θ).val)
       (by simp [(S.isPlaceOver _).artinAt_eq_of_localArtin_eq (e _), ofBase_mem_sUnits,
       ← toAdd_eq_zero, ← map_nsmul, ← map_sum, mul_comm (f _), mul_assoc, *]))
@@ -153,7 +155,7 @@ lemma SplitPlaces.power_residue_reciprocity (γ : ι → G) (hγ : ∀ i, IsTame
     (hilbert90_unitsRep ⟨fun g : Q ↦ (rootPowHom ..).val (u
     (P.2 g)), by fun_prop, by simp [← map_cycCharMod_mul, *]⟩).elim fun r e ↦ ?_)⟩
   obtain ⟨a, hr⟩ := ((ofBase_bijective Q).2 ⟨m • r, by simp [← add_eq_of_eq_sub (e _),
-        ← map_nsmul]⟩).imp fun _ ↦ (congr($(·).1).symm)
+        ← map_nsmul]⟩).imp fun _ ↦ (congr($(·).val).symm)
   have E {g : Q} (k : P.2 g = 0) := by simpa [k] using (e g).symm
   have J {B v} k h := (@J B v k h ⟨_,
     f⟩ (i _ (k.valuation_natCast_eq_one_iff.2 h)) · · ▸ map_zero (ofZMod m))
@@ -161,10 +163,12 @@ lemma SplitPlaces.power_residue_reciprocity (γ : ι → G) (hγ : ∀ i, IsTame
     _ from cocycle_conj_eq_smul (a :=
     V.ρ) z _ ▸ n _ a ▸ j (C _ r hr _ ▸ e _)]; ac_rfl) (sum_ord_smul_frob_eq_zero (?_ :
     m • ofZModCocycle m _ = 0) (artin_reciprocity ⟨_, IsProGalois.isOpen_stabilizer _⟩ (congr($(E <|
-    hc · ·).1)) (resH2_cyclicClass_eq_zero hr (⟨ext ·.2, ?_⟩))) S.v_injective (⟨S.isPlaceOver ·,
+    hc · ·).val)) (resH2_cyclicClass_eq_zero hr (⟨ext ·.property, ?_⟩))) S.v_injective
+        (⟨S.isPlaceOver ·,
     (S.isFrob _).1, J (S.isPlaceOver _) (S.level_notMem _)⟩) fun u k ↦ (em _).imp (fun l ↦ (A'
     _).abelianLift_artinAt_eq_one_iff.2 (resH2_cyclicClass_eq_zero hr (⟨E <|
-    hD u l _ ·.2, ?_⟩))) fun l ↦ ⟨⟨r, hr ▸ by simp, (E <| p.2.2 · <| (S.mem_inertia_iff _).2 ⟨_, l,
+    hD u l _ ·.property, ?_⟩))) fun l ↦ ⟨⟨r, hr ▸ by simp, (E <| p.2.2 · <| (S.mem_inertia_iff _).2
+                                                       ⟨_, l,
     k, _, A' u, ·⟩)⟩, J (A' u) l⟩) <;> simp [funext_iff, ← map_nsmul]
 
 end GRH

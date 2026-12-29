@@ -244,9 +244,11 @@ attribute [local simp] funext_iff pairSign pairWeil mat_inv stdForm mem_ratVecto
 attribute [local simp ←] ext_iff Complex.inv_eq_conj AddChar.map_neg_eq_inv
 
 lemma weilMultiplier_neg {t} {g₁ : G E t} : s = -t → g.mat = g₁.mat → conj (weilMultiplier g₁) =
-  upsilonU1.val g₁.det * weilMultiplier g := by rintro ⟨⟩ h; erw [ext_mat (h.trans g₁.mat_neg.symm),
-  upsilon_eq_prod_mul_of_v_eq, G.neg] <;> simp -implicitDefEqProofs
- [MulEquiv.prodCongr, field, -coe_det, ← units_ne_iff_eq_neg, ← upsilon_mul_finMultiplier]
+  upsilonU1.val g₁.det * weilMultiplier g := by
+  rintro ⟨⟩ h
+  erw [ext_mat (h.trans g₁.mat_neg.symm), upsilon_eq_prod_mul_of_v_eq, G.neg] <;>
+    simp -implicitDefEqProofs [MulEquiv.prodCongr, field, -coe_det, ← units_ne_iff_eq_neg,
+      ← upsilon_mul_finMultiplier]
 
 omit [WeilData E] in
 @[simp] lemma G.det_neg : g.neg.det = g.det := by simp

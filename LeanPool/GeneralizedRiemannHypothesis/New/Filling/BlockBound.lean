@@ -628,7 +628,7 @@ lemma sum_pairWeight_le : ∑ c, ∑ c', ∑' (γ) (γ'), S.pairWeight j c c' γ
               ((submoduleIndex_dvd_of_le (K' := _ ⊓ _) .id le_rfl (by simp)).trans
                 ((submoduleIndex_gIdele_smul
                   (one_le_xRowsIndex_and_saturationIndex h.2.choose_spec.1 h.1.2).1
-                  (colLattice_le (col_mem_colLattice ·.1))).dvd.trans
+                  (colLattice_le (col_mem_colLattice ·.val))).dvd.trans
                   (submoduleIndex_dvd_of_le _ (fun
                     | _, ⟨v, hv, rfl⟩ => ⟨_, ⟨_, hv, rfl⟩, by simp⟩)
                     le_sup_left))) dvd_rfl))) (by exact i.property.ge)]
@@ -679,7 +679,7 @@ lemma enorm_amplitudeSum_le_classSize_top (hT : S.IsStable T) (h : ∀ γ ∈ T,
     have gT : g ∈ T := by
       simpa using! (hT 1 (by simp) _ x⁻¹.property.1 _).2 o.1
     have nonsingular := (hasLevel_last (h g gT)).2.1.isUnit
-    cases eq_one_of_mem_besselU_of_fix (B := frameImage g.1.1 *
+    cases eq_one_of_mem_besselU_of_fix (B := frameImage g.val.val *
       (S.frameProducts g)⁻¹.submatrix id _) l.1 (by
         erw [← Matrix.mul_assoc, ← frameImage_mul, ← e', frameImage_mul_of_mem_besselU0
           (mul_mem m b.property).2]) (by

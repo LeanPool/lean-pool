@@ -225,8 +225,9 @@ private lemma lintegral_cell_density_compare (f : 𝔰.G₁ → ℝ≥0∞)
     refine lintegral_mono fun w ↦ ?_
     conv_lhs =>
       erw [lintegral_map (g := Subtype.val)]
-      erw [lintegral_map]
-      all_goals tactic => first | rfl | fun_prop
+      · erw [lintegral_map]
+        all_goals tactic => first | rfl | fun_prop
+      all_goals tactic => fun_prop
     repeat erw [lintegral_prod]
     · gcongr with x
       · rw [lintegral_lintegral_swap, lintegral_prod]
@@ -425,10 +426,11 @@ lemma RealPlaceSizes.ten_le (hF : RealPlaceSizes 𝔰 ρ s b) : 4 ≤ ρ := by
 
 /-- For L ≥ 4 and |σ| ≤ ϱ, the measure on the quadric of isotropic vectors gives the set of vectors
 with all entries at most L^j a mass at most L^{198n(j+1)}. -/
-private lemma quadricMeasure_norm_le (h4 : 4 ≤ L) {σ : Type} [Fintype σ] (j : ℕ)
+lemma quadricMeasure_norm_le (h4 : 4 ≤ L) {σ : Type} [Fintype σ] (j : ℕ)
     (h : card σ ≤ 𝔰.ϱ) :
-    quadricMeasure (hyperbolicGram σ (0 : Matrix Empty Empty ℂ)) 0 {v | ∀ a, ‖v a‖ ≤ L ^ j} ≤
-      (.ofReal L ^ 2) ^ (99 * 𝔰.n * (j + 1)) := by
+    Place.quadricMeasure (hyperbolicGram σ (0 : Matrix Empty Empty ℂ)) 0
+        {v | ∀ a, ‖v a‖ ≤ L ^ j} ≤
+      (ENNReal.ofReal L ^ 2) ^ (99 * 𝔰.n * (j + 1)) := by
   refine .trans_eq ?_ (mul_one _)
   grw [Measure.map_apply, prod_apply_symm, complexPlace_skewMeasure, lintegral_map_le,
     ← lintegral_cauchyPDF_eq_one 0 one_ne_zero, ← lintegral_const_mul]
@@ -526,7 +528,7 @@ private lemma quadricMeasure_norm_le (h4 : 4 ≤ L) {σ : Type} [Fintype σ] (j 
 
 /-- The majorant φ of inverse volumes asked for by the field `Gauge.com`, for the level at ℂ and
 the sizes B_j = {x : |x| ≤ L^j}. -/
-private lemma RealPlaceSizes.exists_closePairs_majorant (hF : RealPlaceSizes 𝔰 ρ s b)
+lemma RealPlaceSizes.exists_closePairs_majorant (hF : RealPlaceSizes 𝔰 ρ s b)
     (hρ : ρ ≤ L) : ∀ x ∈ hF.complexLevel.boxSet, ∀ y ∈ hF.complexLevel.positions,
     ∀ v : Matrix (Fin 𝔰.ϱ) _ ℂ, let W := {w | v *ᵥ w = 0 ∧
       (x⁻¹.val.val *ᵥ hF.complexLevel.orthonormalPart *ᵥ w,

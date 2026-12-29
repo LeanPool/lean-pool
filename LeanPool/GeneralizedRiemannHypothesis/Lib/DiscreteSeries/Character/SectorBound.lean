@@ -56,6 +56,10 @@ lemma abs_det_lowerLiePart (h : IsBorelMatrix o b) (p : ∀ i, 0 < b i i) ε' :
     rw [sum_eq_single (j, i)] <;> grind [h.inv, h.inv_apply_diag, IsBorelMatrix, BlockTriangular]
   have E p q (H : q ≤ p) : ?T p q = ite (p = q) (ite (o p.1 < o p.2) (x p.2 p.1) (x p.1 p.2)) 0 :=
     by
+    have near : |o q.1 - o q.2| ≤ |o p.1 - o p.2| := by
+      grind [H.imp_right List.head_le_of_lt]
+    have upper := (le_abs_self _).trans near
+    have lower := (neg_le_neg near).trans (neg_abs_le _)
     simp only [stdBasis, skewCoords, signMatrix, lowerLiePart, lowerMask, entryMask, Pi.one_apply,
       and_true, ContinuousLinearMap.restrictScalars_add,
       ContinuousLinearMap.restrictScalars_smul, ContinuousLinearMap.toLinearMap_mul,
@@ -77,8 +81,23 @@ lemma abs_det_lowerLiePart (h : IsBorelMatrix o b) (p : ∀ i, 0 < b i i) ε' :
       LinearEquiv.trans_apply, coe_ofLinearEquiv_symm, Matrix.symm_of, coe_rowEquiv, row_of,
       Module.Basis.repr_reindex, Finsupp.equivMapDomain_apply, Pi.basis_repr, Pi.basisFun_repr]
     split_ifs <;>
-    (try lia) <;> (repeat rw [z]) <;> simp [skewOfReal, ← e, ite_apply] <;> grind [ofReal_zero,
-    H.imp_right List.head_le_of_lt, abs_unit_intCast (α := ℝ) (ε p.1)]
+    (try lia) <;> (repeat rw [z]) <;> simp [skewOfReal, ← e, ite_apply] <;> first
+      | exact absurd (ho (by omega)) ‹¬p.1 = p.2›
+      | (intro k l far
+         have direct : ¬(k = q.1 ∧ l = q.2) := by
+           rintro ⟨rfl, rfl⟩
+           have := abs_cases (o p.1 - o p.2)
+           omega
+         have reverse : ¬(l = q.1 ∧ k = q.2) := by
+           rintro ⟨rfl, rfl⟩
+           have := abs_cases (o p.1 - o p.2)
+           omega
+         left
+         split_ifs <;> first
+           | exact absurd ⟨‹k = q.1›, ‹l = q.2›⟩ direct
+           | exact absurd ⟨‹l = q.1›, ‹k = q.2›⟩ reverse
+           | simp)
+      | grind [ofReal_zero, H.imp_right List.head_le_of_lt, abs_unit_intCast (α := ℝ) (ε p.1)]
   rw [det_of_isUpperTriangular fun _ ↦ by grind]
   simp only [Std.le_refl, E, ↓reduceIte, Fintype.prod_prod_type, norm_prod, apply_ite norm,
     norm_div, norm_mul, Real.norm_eq_abs, abs_unit_intCast, mul_one, one_mul, diagChar, ← e,

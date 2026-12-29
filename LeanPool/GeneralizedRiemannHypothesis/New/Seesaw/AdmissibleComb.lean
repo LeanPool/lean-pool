@@ -69,7 +69,8 @@ lemma smul {c} (hc : c ∈ integralAway n) (hc' : p → ∀ σ : ℂ ≃+* ℂ, 
   (fun _ ↦ ⟨.single · c, by simp_all [apply_ite]⟩)
 
 lemma smul_of_eq_zero_or_isOfFinOrder {ζ : ℂ} (o : ζ = 0 ∨ IsOfFinOrder ζ) : IsAdmissibleComb v A n
-  d p B (ζ • z) := have {R} [NormedField R] (f : ℂ →+* R) := o.elim (by aesop) (f.1.isOfFinOrder ·
+  d p B (ζ • z) := have {R} [NormedField R] (f : ℂ →+* R) :=
+      o.elim (by aesop) (f.toMonoidHom.isOfFinOrder ·
     |>.norm_eq_one.le); h.smul (by tauto) fun _ σ ↦ this σ.toRingHom
 
 lemma of_eq_isOfFinOrder_smul : (∀ x ∈ A, ∃ ζ : ℂ, IsOfFinOrder ζ ∧ ∃ y ∈ A', v x = ζ • v' y) →
@@ -87,7 +88,7 @@ every module over ι⁻¹(𝒪_{ℂ_l}) containing all v x. -/
 lemma smul_mem {l} [Fact l.Prime] [PadicPlace l] (hq : l.Coprime n) {M : Submodule embValRing Z}
     (hv : ∀ x ∈ A, v x ∈ M) : (d : ℂ) • z ∈ M := by
   obtain ⟨r, h, ⟨⟩⟩ := h
-  simpa using! sum_mem (M.smul_mem ⟨_, h.2 _ l hq _⟩ ∘ hv · ∘ h.1 _)
+  simpa using! sum_mem (M.smul_mem ⟨_, h.integral _ l hq _⟩ ∘ hv · ∘ h.support_subset _)
 
 omit h
 
