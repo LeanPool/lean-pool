@@ -5078,8 +5078,9 @@ theorem frobeniusSq_le_rank_opNorm_sq (A : Matrix d n ℝ) :
       simpa only [conjTranspose_eq_transpose_of_trivial,
           pow_two] using congrArg (fun t : ℝ => (A.rank : ℝ)*t) hn
 
-omit [DecidableEq n] [Fintype d] [DecidableEq d] in
-theorem matrix_rank_sub_le (A B : Matrix d n ℝ) : (A-B).rank ≤ A.rank+B.rank := by
+omit [Fintype n] [DecidableEq n] [Fintype d] [DecidableEq d] in
+theorem matrix_rank_sub_le [Finite n] (A B : Matrix d n ℝ) : (A-B).rank ≤ A.rank+B.rank := by
+  have := Fintype.ofFinite n
   have hr : (A-B).mulVecLin.range ≤ A.mulVecLin.range ⊔ B.mulVecLin.range := by
     rintro x ⟨y, rfl⟩
     have hA : A.mulVecLin y ∈ A.mulVecLin.range ⊔ B.mulVecLin.range :=
@@ -5091,6 +5092,8 @@ theorem matrix_rank_sub_le (A B : Matrix d n ℝ) : (A-B).rank ≤ A.rank+B.rank
     change (A-B) *ᵥ y ∈ _
     rw [Matrix.sub_mulVec]
     exact Submodule.sub_mem _ hA hB
+  rw [← Matrix.finrank_range_mulVecLin (A-B), ← Matrix.finrank_range_mulVecLin A,
+    ← Matrix.finrank_range_mulVecLin B]
   exact (Submodule.finrank_mono hr).trans (Submodule.finrank_add_le_finrank_add_finrank _ _)
 
 /-- Exact real Gram square-root factor, including all deficient ranks. -/
@@ -5653,7 +5656,7 @@ theorem rank_le_two_of_maximumVolume_zero (V : Matrix (Fin 3) ι ℝ)
   by_contra! hgt
   have hrank : V.rank = 3 := by omega
   have hspanrank : Module.finrank ℝ (Submodule.span ℝ (Set.range V.col)) = 3 := by
-    rwa [← Matrix.finrank_span_range_col]
+    rwa [Matrix.finrank_span_range_col]
   have hex := Submodule.exists_fun_fin_finrank_span_eq ℝ (Set.range V.col)
   rw [hspanrank] at hex
   obtain ⟨f, hf, _, hli⟩ := hex
@@ -5726,7 +5729,8 @@ theorem exists_perpendicular_of_maximumVolume_zero (V : Matrix (Fin 3) ι ℝ)
     intro hi
     have hdim := LinearMap.finrank_range_of_inj hi
     have heq : Vᵀ.rank = 3 := by
-      simpa only [Matrix.rank, Module.finrank_fintype_fun_eq_card, Fintype.card_fin] using hdim
+      rw [← Matrix.finrank_range_mulVecLin]
+      simpa only [Module.finrank_fintype_fun_eq_card, Fintype.card_fin] using hdim
     rw [Matrix.rank_transpose] at heq
     omega
   have hk : Vᵀ.mulVecLin.ker ≠ ⊥ := by
@@ -5978,13 +5982,14 @@ lemma proper_alignment_of_pivot_coordinates {n : Type*}
   exact selected_pivot_reflection_move P c hn
 
 /-- Lower rank needs no pivot and pays zero. Empty column sets are included. -/
-lemma proper_alignment_of_rank_le_two {n : Type*} [Fintype n]
+lemma proper_alignment_of_rank_le_two {n : Type*} [Finite n]
     (V W : Matrix (Fin 3) n ℝ) (O : Matrix (Fin 3) (Fin 3) ℝ) (q0 : ℝ)
     (hV : V.rank ≤ 2) (hO : Oᵀ * O = 1)
     (halign : ∀ e, ‖O.toEuclideanLin (column V e) - column W e‖ ≤ q0) :
     ∃ R : Matrix (Fin 3) (Fin 3) ℝ, Rᵀ * R = 1 ∧ R.det = 1 ∧
       ∀ e, ‖R.toEuclideanLin (column V e) - column W e‖ ≤ q0 := by
   classical
+  have := Fintype.ofFinite n
   obtain ⟨F, hF, hd, hfix⟩ := rank_le_two_reflection V hV
   have hf : ∀ e, ‖F.toEuclideanLin (column V e) - column V e‖ ≤ 0 := by
     intro e
