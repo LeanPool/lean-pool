@@ -90,7 +90,7 @@ theorem classify {E : Set (GPt K d0 d1)} (hE : IsSubgroupG E)
     have := congrArg (fun f => f (bV k)) (hLi i)
     simp only [LinearMap.comp_apply, Submodule.subtype_apply] at this
     simp only [L, LinearMap.pi_apply, this, Module.Basis.coord_apply, Module.Basis.repr_self,
-      Finsupp.single_apply]
+      Finsupp.single_apply, eq_comm]
   have hxV : ∀ x' ∈ V, x' = ∑ i, L x' i • (bV i : Fin d0 → K) := by
     intro x' hx'
     have h1 : (⟨x', hx'⟩ : V) = ∑ i, bV.repr ⟨x', hx'⟩ i • bV i := (bV.sum_repr _).symm

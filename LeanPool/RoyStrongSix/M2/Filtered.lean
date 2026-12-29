@@ -56,7 +56,7 @@ theorem bdeg_single (β : σ → ι) (s : σ) (i : ι) :
     bdeg β (Finsupp.single s 1) i = if β s = i then 1 else 0 := by
   classical
   simp only [bdeg, Finsupp.single_apply]
-  rw [Finset.sum_eq_single s (fun b _ hb => by simp [Ne.symm hb]) (by simp)]
+  rw [Finset.sum_eq_single s (fun b _ hb => by simp [hb]) (by simp)]
   simp
 
 omit [DecidableEq σ] in
