@@ -426,12 +426,11 @@ private lemma descentsVanish_of_auxDescentPairing [WeilData E] {y : O.FormV}
 /-- Suppose ψ ≠ 1 at each place of Q, the reflection sums of all nonzero rows at M kill y, and
 the conjugate u-coordinate of y has zero descent to W for all data P ⊗ Υ. Then its descents
 vanish for all data vacuum off M, Q and conjugates. -/
-lemma AuxPair.descentsVanish_of_reflectionSum [WeilData E]
-    {y} u (hQ : ∀ i, O.ψ (O.twistPlace i) ≠ 1)
-    (hM : ∀ i (v : ∀ _, _), v i ≠ 0 → O.formAction.asAlgebraHom (piTensorElem fun i ↦
+lemma AuxPair.descentsVanish_of_reflectionSum [WeilData E] {y} u (hQ : ∀ i, O.ψ (O.twistPlace i) ≠
+  1) (hM : ∀ i (v : ∀ _, _), v i ≠ 0 → O.formAction.asAlgebraHom (piTensorElem fun i ↦
   reflectionSum (O.ψ _) (v i)) y = 0) (h0 : ∀ P, lift (pairThetaKer _ _ O.a 1).swap (integrated _
-  (polyVector _ P) O.auxDatum.1) (star (algFormCoeff 1 u y.1)) = 0) : DescentsVanish O.W (stdSpace E
-  n) O.a O.places.conjClosureᶜ (star (algFormCoeff 1 u y.1)) := by
+  (polyVector _ P) O.auxDatum.1) (star (algFormCoeff 1 u y.1)) = 0) : DescentsVanish O.W (stdSpace
+  E n) O.a O.places.conjClosureᶜ (star (algFormCoeff 1 u y.1)) := by
   refine descentsVanish_of_auxDescentPairing u fun P g Ψ hΨ ↦ ?_
   let D := auxDescentPairing u P g
   refine IsSchwartzBruhat.mem_of_cosets (S := O.places) (D.flip y).ker fun _ _ ↦
@@ -450,9 +449,8 @@ lemma AuxPair.descentsVanish_of_reflectionSum [WeilData E]
       isSchwartzBruhat_residueDatum O.resDetDatum O.apart.2
     let Ψ x := residueDatum O.placeAt O.resDetDatum
       ((G.onHom ((g.1, A), (1 : G E (1 : n → ℤˣ)))).2⁻¹.1.1 *ᵥ x)
-    have translation (x : n × r → 𝔸f E) :
-        (G.onHom ((g.1, A), (1 : G E (1 : n → ℤˣ)))).2⁻¹.1.1 *ᵥ x =
-          matToVec (vecToMat x * A.1.1) := by
+    have translation (x : n × r → 𝔸f E) : (G.onHom ((g.1, A), (1 : G E (1 : n → ℤˣ)))).2⁻¹.1.1 *ᵥ
+        x = matToVec (vecToMat x * A.1.1) := by
       rw [onHom_snd_inv_mulVec]
       change matToVec ((1 : Matrix n n (𝔸f E)) * vecToMat x * A.1.1) = _
       rw [Matrix.one_mul]
@@ -460,8 +458,7 @@ lemma AuxPair.descentsVanish_of_reflectionSum [WeilData E]
       obtain ⟨hx, m, p⟩ := by simpa [Ψ, -Sum.forall] using hq
       let Z i : Matrix n r (LocInt _) := (⟨_, hx i · ·⟩)
       have form_one : O.formAction 1 y = y := by simp
-      refine .trans ?_ (lv (Z · - inclMatrix _ O.incl) (fun _ ↦
-        inclMatrix _ O.incl)
+      refine .trans ?_ (lv (Z · - inclMatrix _ O.incl) (fun _ ↦ inclMatrix _ O.incl)
         (Sum.rec 1 (.mk'' _ <| MulChar.apply_ne_zero_iff.1 <| p ·)) _ q ?_ fun j a b ↦ ?_)
       · simp only [residueDatum, ↓onHom_snd_inv_mulVec, matToVec, Prod.snd_one, inv_one,
           OneMemClass.coe_one, Units.val_one, one_classical, Matrix.one_mul, Prod.forall,
@@ -487,8 +484,7 @@ lemma AuxPair.descentsVanish_of_reflectionSum [WeilData E]
       have matrixMap : (M * B).map Subtype.val = M.map Subtype.val * B.map Subtype.val :=
         Matrix.map_mul (f := (LocInt (O.placeAt j)).subtype)
       have position : (Z j).map Subtype.val = (vecToMat q * A.1.1).map ev := rfl
-      have equality :
-          M.map Subtype.val * (inclMatrix (𝔸f E) O.incl * A⁻¹.1.1).map ev =
+      have equality : M.map Subtype.val * (inclMatrix (𝔸f E) O.incl * A⁻¹.1.1).map ev =
             (vecToMat q).map ev := by
         calc
           _ = (M * B).map Subtype.val * (A⁻¹.1.1).map ev := by
@@ -499,9 +495,8 @@ lemma AuxPair.descentsVanish_of_reflectionSum [WeilData E]
           _ = _ := by
             have inverse : A.1.1 * A⁻¹.1.1 = (1 : Matrix r r (𝔸f E)) := Units.mul_inv A.1
             rw [Matrix.mul_assoc, inverse, Matrix.mul_one]
-      change t⁻¹.1 (O.placeAt j) * (q (a, b) (O.placeAt j) -
-        (M.map Subtype.val * (inclMatrix (𝔸f E) O.incl * A⁻¹.1.1).map ev) a b) ∈
-        LocInt (O.placeAt j)
+      change t⁻¹.1 (O.placeAt j) * (q (a, b) (O.placeAt j) - (M.map Subtype.val * (inclMatrix (𝔸f
+        E) O.incl * A⁻¹.1.1).map ev) a b) ∈ LocInt (O.placeAt j)
       rw [equality]
       change t⁻¹.1 (O.placeAt j) * (q (a, b) (O.placeAt j) - q (a, b) (O.placeAt j)) ∈ _
       simp
@@ -525,8 +520,7 @@ lemma AuxPair.descentsVanish_of_reflectionSum [WeilData E]
     have twistReduced i : ((vecToMat z * A.1.1).map
         (residueOrZero ∘ evalAt (O.placeAt (.inr i)))).submatrix O.incl id = 1 := by
       ext a b
-      exact (reduced (.inr i) (O.incl a) b (by simp [d])).trans
-        (by simp [Matrix.one_apply])
+      exact (reduced (.inr i) (O.incl a) b (by simp [d])).trans (by simp [Matrix.one_apply])
     have hz : Ψ z ≠ 0 := by
       dsimp only [Ψ]
       rw [translation]
@@ -549,9 +543,8 @@ lemma AuxPair.descentsVanish_of_reflectionSum [WeilData E]
         funext fun x ↦ congrArg (residueDatum O.placeAt O.resDetDatum) (translation x)
       rw [exactTranslation]
       exact auxDescentPairing_translated_eq_zero u P g A hA' (h0 P)
-    have center_zero : C center y = 0 :=
-      value_eq_zero_of_finite_coset_sum F Ψ (cosetIndicator O.places t) pairing hz h translated
-        (fun q hq ↦ H q (hF q hq))
+    have center_zero : C center y = 0 := value_eq_zero_of_finite_coset_sum F Ψ (cosetIndicator
+      O.places t) pairing hz h translated (fun q hq ↦ H q (hF q hq))
     exact (mul_eq_zero_iff_left hz).1 ((H z hz).trans center_zero)
   have zeroUniformizer (j : O.ChosenIndex ⊕ O.TwistIndex) :
       residue (LocInt (O.placeAt j)) ⟨(uniformizer _).1, (v_uniformizer _).trans_le (by tauto)⟩ =

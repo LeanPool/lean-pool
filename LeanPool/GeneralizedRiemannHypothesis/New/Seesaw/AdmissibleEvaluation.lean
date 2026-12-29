@@ -531,9 +531,8 @@ lemma exists_isAdmissibleEval_std : ∃ k : Gf E (_ × X'), ∃ γ, ∃ b : _ �
       ((h u).1.1 *ᵥ x) i = (u.1.1 *ᵥ (x ⟨·, i.2⟩)) i.1 := by
     rw [kron]
     simp [entrywise, Fintype.sum_prod_type]
-  have move (x : T × X' → 𝔸f E) (i : T × X') :
-      ((h γ).1.1 *ᵥ x) i = x i + A * (x (e, i.2) + l * x (e', i.2)) * ρ i.1 :=
-    (kv γ x i).trans (hv (x ⟨·, i.2⟩) i.1)
+  have move (x : T × X' → 𝔸f E) (i : T × X') : ((h γ).1.1 *ᵥ x) i = x i + A * (x (e, i.2) + l * x
+    (e', i.2)) * ρ i.1 := (kv γ x i).trans (hv (x ⟨·, i.2⟩) i.1)
   have O {x} (y : Ô E) (e : x = y.1) : x ∈ Ô E := e ▸ y.2
   let Z := (stdSpace E X').hom (flipSum (stdSpace E (X ⊕ Unit)) (stdSpace E (X'' ⊕ Unit)))
   have s {ι : Type} [Fintype ι] (v : ι → _) : semichar (star j.1 * v ·) = 1 := by
@@ -582,10 +581,8 @@ lemma exists_isAdmissibleEval_std : ∃ k : Gf E (_ × X'), ∃ γ, ∃ b : _ �
   have neighbour m : IsNeighbourVector π δ (b₁ m) (γ.1.1 · m) := by
     refine ⟨?_, ?_, ?_, ?_, ?_⟩
     · calc
-        δ * b₁ m = A * π⁻¹.1 * (c.1 * (δ * j.1) * ↑(θ e' m) +
-            (δ * star j.1) * ↑(θ e m)) := by
-          change δ * (A * π⁻¹.1 * ((c.1 * j.1) * ↑(θ e' m) +
-            star j.1 * ↑(θ e m))) = _
+        δ * b₁ m = A * π⁻¹.1 * (c.1 * (δ * j.1) * ↑(θ e' m) + (δ * star j.1) * ↑(θ e m)) := by
+          change δ * (A * π⁻¹.1 * ((c.1 * j.1) * ↑(θ e' m) + star j.1 * ↑(θ e m))) = _
           ring
         _ = _ := by rw [delta_j, delta_star_j]; rfl
     · intro i he he'
