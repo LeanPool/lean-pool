@@ -233,21 +233,6 @@ noncomputable def gWppfdpivrangencdlitrawStage2 (A B R : Class) {Result : Type}
     by
     change freshVar proofSupport 6 ≠ freshVar proofSupport 7
     exact freshVar_injective proofSupport (i := 6) (j := 7) (by decide)
-  exact continuation fresh_v_not_A fresh_v_not_B fresh_v_not_R fresh_u_not_A fresh_u_not_B
-      fresh_u_not_R fresh_y_not_A fresh_y_not_B fresh_y_not_R fresh_f_not_A fresh_f_not_B
-      fresh_f_not_R fresh_v_ne_u fresh_v_ne_k fresh_v_ne_y fresh_v_ne_h fresh_v_ne_t fresh_v_ne_f
-      fresh_v_ne_g fresh_v_ne_z fresh_u_ne_k fresh_u_ne_y fresh_u_ne_h fresh_u_ne_t fresh_u_ne_f
-      fresh_u_ne_g fresh_u_ne_z fresh_k_ne_y fresh_k_ne_h fresh_k_ne_t fresh_y_ne_h fresh_y_ne_t
-      fresh_y_ne_f fresh_y_ne_g fresh_y_ne_z fresh_h_ne_t fresh_h_ne_f fresh_h_ne_g fresh_f_ne_g
-
-/-- Stage 2 of the certificate `gWppfdpivrangencdlitraw`, deriving `fresh_g_ne_z`. -/
-@[expose]
-noncomputable def gWppfdpivrangencdlitrawStage2 (A B R : Class) {Result : Type}
-    (continuation : _ → Result) :=
-  show Result from by
-  let proofSupport : Finset Var := A.fv ∪ B.fv ∪ R.fv
-  let g : Var := freshVar proofSupport 7
-  let z : Var := freshVar proofSupport 8
   have fresh_g_ne_z : g ≠ z :=
     by
     change freshVar proofSupport 7 ≠ freshVar proofSupport 8

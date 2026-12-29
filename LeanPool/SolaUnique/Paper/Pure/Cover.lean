@@ -68,7 +68,7 @@ private theorem dirichlet_piece_frontier_gap_pos {n : ℕ}
     rw [hempty] at hxy
     exact hxy.elim
   · have hcont : Continuous fun z : ↥(Problem.dirichlet.carrier Ω) × (Fin n → ℝ) =>
-        len ((z.val : Fin n → ℝ) - z.property) :=
+        len ((z.1 : Fin n → ℝ) - z.2) :=
       continuous_len.comp ((continuous_subtypeVal.comp continuous_fst).sub continuous_snd)
     obtain ⟨z, hz, hmin⟩ := (hK.prod hF).exists_isMinOn hne hcont.continuousOn
     have hzpos : 0 < len ((z.1 : Fin n → ℝ) - z.2) := by
