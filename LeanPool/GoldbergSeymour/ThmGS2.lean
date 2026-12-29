@@ -29,7 +29,7 @@ theorem ThmGS2 {V E : Type*} [Fintype V] [Fintype E] [DecidableEq E]
   have reduction := IncidentCoreReduction G
   change
     (forall e : E,
-      Sym2.map (fun x : IncidentVertex G => x.1) (H.ends e) = G.ends e) /\
+      Sym2.map (fun x : IncidentVertex G => x.val) (H.ends e) = G.ends e) /\
     (forall x : IncidentVertex G, exists e : E, Incident H x e) /\
     (Critical H <-> Critical G) /\
     ChromaticIndex H = ChromaticIndex G /\

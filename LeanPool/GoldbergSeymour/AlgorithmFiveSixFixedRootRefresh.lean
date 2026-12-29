@@ -175,7 +175,7 @@ theorem AlgorithmFiveSixFixedRootRefresh {V E : Type*} [Fintype V] [Fintype E] [
     T phi phi ett hmod hMP W corrW baseW HW goodW
   have hcountV : K.dividerCount = H.dividerCount + 1 := hcount.trans hcountW
   have hlastIndex : Fin.cast (congrArg (fun n : ℕ => n + 1) hcount) (Fin.last K.dividerCount) =
-      Fin.last HW.dividerCount := Fin.ext (by simpa using hcount)
+      Fin.last HW.dividerCount := Fin.ext (by simp)
   have hlastV := hstagesV (Fin.last K.dividerCount)
   dsimp only at hlastV
   rw [hlastIndex] at hlastV
