@@ -5,29 +5,27 @@ Authors: RuochengYan20, QSMX816
 -/
 module
 
-public import LeanPool.SunFourSquareCubic.A273568Pruner0x11Batch0
-public import LeanPool.SunFourSquareCubic.A273568Pruner0x11Batch1
-public import LeanPool.SunFourSquareCubic.A273568Pruner0x11Batch2
+public import LeanPool.SunFourSquareCubic.A273568PruneCombine
+public import LeanPool.SunFourSquareCubic.A273568Pruner0x11Group0
+public import LeanPool.SunFourSquareCubic.A273568Pruner0x11Group1
+public import LeanPool.SunFourSquareCubic.A273568Pruner0x11Group2
 
-/-! # Pruner0x11 -/
+/-! # Checked pruning row -/
 
 @[expose] public section
 
 namespace Sun273568.Prune17
 
-
-/-- Ordered certificate data `r0x11` for the pruner0x11 case. -/
+/-- The ordered cuts for this pruning row. -/
 noncomputable def r0x11 : List Cut :=
-  r0x11Chunk0 ++ r0x11Chunk1 ++ r0x11Chunk2 ++ r0x11Chunk3 ++ r0x11Chunk4 ++ r0x11Chunk5 ++
-  r0x11Chunk6 ++ r0x11Chunk7 ++ r0x11Chunk8 ++ r0x11Chunk9 ++ r0x11Chunk10 ++ r0x11Chunk11 ++
-  r0x11Chunk12 ++ r0x11Chunk13 ++ r0x11Chunk14
+  r0x11Group0 ++ r0x11Group1 ++ r0x11Group2
 
 theorem okr0x11 : validRow layer0 layer1 (5,3,3) r0x11 = true := by
-  simp only [validRow, r0x11, removed_append,
-    r0x11Chunk0_checked, r0x11Chunk1_checked, r0x11Chunk2_checked, r0x11Chunk3_checked,
-    r0x11Chunk4_checked, r0x11Chunk5_checked, r0x11Chunk6_checked, r0x11Chunk7_checked,
-    r0x11Chunk8_checked, r0x11Chunk9_checked, r0x11Chunk10_checked, r0x11Chunk11_checked,
-    r0x11Chunk12_checked, r0x11Chunk13_checked, r0x11Chunk14_checked]
+  have checked : removed layer0 (5,3,3) r0x11 =
+      r0x11Group0Mask ||| r0x11Group1Mask ||| r0x11Group2Mask :=
+    removed_combine (removed_combine (r0x11Group0_checked) r0x11Group1_checked)
+      r0x11Group2_checked
+  rw [validRow, checked]
   decide +kernel
 
 end Sun273568.Prune17

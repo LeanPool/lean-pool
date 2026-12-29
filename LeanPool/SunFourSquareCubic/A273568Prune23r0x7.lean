@@ -5,34 +5,30 @@ Authors: RuochengYan20, QSMX816
 -/
 module
 
-public import LeanPool.SunFourSquareCubic.A273568Prune23r0x7Batch0
-public import LeanPool.SunFourSquareCubic.A273568Prune23r0x7Batch1
-public import LeanPool.SunFourSquareCubic.A273568Prune23r0x7Batch2
-public import LeanPool.SunFourSquareCubic.A273568Prune23r0x7Batch3
-public import LeanPool.SunFourSquareCubic.A273568Prune23r0x7Batch4
+public import LeanPool.SunFourSquareCubic.A273568Prune23Combine
+public import LeanPool.SunFourSquareCubic.A273568Prune23r0x7Group0
+public import LeanPool.SunFourSquareCubic.A273568Prune23r0x7Group1
+public import LeanPool.SunFourSquareCubic.A273568Prune23r0x7Group2
+public import LeanPool.SunFourSquareCubic.A273568Prune23r0x7Group3
+public import LeanPool.SunFourSquareCubic.A273568Prune23r0x7Group4
 
-/-! # Prune23r0x7 -/
+/-! # Checked pruning row -/
 
 @[expose] public section
 
 namespace Sun273568.Prune23
 
-
-/-- Ordered certificate data `r0x7` for the prune23r0x7 case. -/
+/-- The ordered cuts for this pruning row. -/
 noncomputable def r0x7 : List Cut :=
-  r0x7Chunk0 ++ r0x7Chunk1 ++ r0x7Chunk2 ++ r0x7Chunk3 ++ r0x7Chunk4 ++ r0x7Chunk5 ++ r0x7Chunk6
-  ++ r0x7Chunk7 ++ r0x7Chunk8 ++ r0x7Chunk9 ++ r0x7Chunk10 ++ r0x7Chunk11 ++ r0x7Chunk12 ++
-  r0x7Chunk13 ++ r0x7Chunk14 ++ r0x7Chunk15 ++ r0x7Chunk16 ++ r0x7Chunk17 ++ r0x7Chunk18 ++
-  r0x7Chunk19 ++ r0x7Chunk20 ++ r0x7Chunk21 ++ r0x7Chunk22 ++ r0x7Chunk23
+  r0x7Group0 ++ r0x7Group1 ++ r0x7Group2 ++ r0x7Group3 ++ r0x7Group4
 
 theorem okr0x7 : validRow layer0 layer1 (3,3,5) r0x7 = true := by
-  simp only [validRow, r0x7, removed_append,
-    r0x7Chunk0_checked, r0x7Chunk1_checked, r0x7Chunk2_checked, r0x7Chunk3_checked,
-    r0x7Chunk4_checked, r0x7Chunk5_checked, r0x7Chunk6_checked, r0x7Chunk7_checked,
-    r0x7Chunk8_checked, r0x7Chunk9_checked, r0x7Chunk10_checked, r0x7Chunk11_checked,
-    r0x7Chunk12_checked, r0x7Chunk13_checked, r0x7Chunk14_checked, r0x7Chunk15_checked,
-    r0x7Chunk16_checked, r0x7Chunk17_checked, r0x7Chunk18_checked, r0x7Chunk19_checked,
-    r0x7Chunk20_checked, r0x7Chunk21_checked, r0x7Chunk22_checked, r0x7Chunk23_checked]
+  have checked : removed layer0 (3,3,5) r0x7 =
+      r0x7Group0Mask ||| r0x7Group1Mask ||| r0x7Group2Mask ||| r0x7Group3Mask |||
+      r0x7Group4Mask :=
+    removed_combine (removed_combine (removed_combine (removed_combine (r0x7Group0_checked)
+      r0x7Group1_checked) r0x7Group2_checked) r0x7Group3_checked) r0x7Group4_checked
+  rw [validRow, checked]
   decide +kernel
 
 end Sun273568.Prune23

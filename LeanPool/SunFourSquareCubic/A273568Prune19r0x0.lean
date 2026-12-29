@@ -5,32 +5,28 @@ Authors: RuochengYan20, QSMX816
 -/
 module
 
-public import LeanPool.SunFourSquareCubic.A273568Prune19r0x0Batch0
-public import LeanPool.SunFourSquareCubic.A273568Prune19r0x0Batch1
-public import LeanPool.SunFourSquareCubic.A273568Prune19r0x0Batch2
-public import LeanPool.SunFourSquareCubic.A273568Prune19r0x0Batch3
+public import LeanPool.SunFourSquareCubic.A273568Prune19Combine
+public import LeanPool.SunFourSquareCubic.A273568Prune19r0x0Group0
+public import LeanPool.SunFourSquareCubic.A273568Prune19r0x0Group1
+public import LeanPool.SunFourSquareCubic.A273568Prune19r0x0Group2
+public import LeanPool.SunFourSquareCubic.A273568Prune19r0x0Group3
 
-/-! # Prune19r0x0 -/
+/-! # Checked pruning row -/
 
 @[expose] public section
 
 namespace Sun273568.Prune19
 
-
-/-- Ordered certificate data `r0x0` for the prune19r0x0 case. -/
+/-- The ordered cuts for this pruning row. -/
 noncomputable def r0x0 : List Cut :=
-  r0x0Chunk0 ++ r0x0Chunk1 ++ r0x0Chunk2 ++ r0x0Chunk3 ++ r0x0Chunk4 ++ r0x0Chunk5 ++ r0x0Chunk6
-  ++ r0x0Chunk7 ++ r0x0Chunk8 ++ r0x0Chunk9 ++ r0x0Chunk10 ++ r0x0Chunk11 ++ r0x0Chunk12 ++
-  r0x0Chunk13 ++ r0x0Chunk14 ++ r0x0Chunk15 ++ r0x0Chunk16 ++ r0x0Chunk17 ++ r0x0Chunk18 ++
-  r0x0Chunk19
+  r0x0Group0 ++ r0x0Group1 ++ r0x0Group2 ++ r0x0Group3
 
 theorem okr0x0 : validRow layer0 layer1 (0,1,3) r0x0 = true := by
-  simp only [validRow, r0x0, removed_append,
-    r0x0Chunk0_checked, r0x0Chunk1_checked, r0x0Chunk2_checked, r0x0Chunk3_checked,
-    r0x0Chunk4_checked, r0x0Chunk5_checked, r0x0Chunk6_checked, r0x0Chunk7_checked,
-    r0x0Chunk8_checked, r0x0Chunk9_checked, r0x0Chunk10_checked, r0x0Chunk11_checked,
-    r0x0Chunk12_checked, r0x0Chunk13_checked, r0x0Chunk14_checked, r0x0Chunk15_checked,
-    r0x0Chunk16_checked, r0x0Chunk17_checked, r0x0Chunk18_checked, r0x0Chunk19_checked]
+  have checked : removed layer0 (0,1,3) r0x0 =
+      r0x0Group0Mask ||| r0x0Group1Mask ||| r0x0Group2Mask ||| r0x0Group3Mask :=
+    removed_combine (removed_combine (removed_combine (r0x0Group0_checked)
+      r0x0Group1_checked) r0x0Group2_checked) r0x0Group3_checked
+  rw [validRow, checked]
   decide +kernel
 
 end Sun273568.Prune19
