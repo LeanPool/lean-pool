@@ -287,20 +287,9 @@ variable {D : Ty} {a b : Ty} {X : Ctx (groupSig D)}
   {N : ℕ} {gs : GensData} {d : D.denote} {n₀ n : ℕ} {L : LabelData}
   {sIn Lg Blift Bgen Bo Bk Bcr Bd : ℕ}
 
-/-- **Case 2b's Johnson route.** Under Case 2b's hypotheses (as in `RunsWithin.m5Case2bProg`)
-and the test (`c2bJD = true`: `x`'s first leaf `X₀` is a Johnson leaf): the answer is correct
-for `G` on `W` (no isomorphism when the degrees differ, `cp2_degD_eq`), and the children are
-`StepChild |W| m`, `c2bR` copies of one list with windows summing to at most
-`max(m, uB!) · |W|`. No orbit is stuck
-(`alignRd_cj_ns`): the coloured pair of `X₀` is aligned (`cj2b_reach`), valid (`cj2b_valid`),
-Johnson (`choiceLeavesD_along`) and has small colour classes (`cj2b_hq`). Assumed: the
-backend's charges, `RDBounds`, the per-orbit `RDOrbit` for `st = (2, X₀)`, and the bound `uB`
-on the union cells.
+section Case2bCJ
 
-Its Johnson-route hypotheses (`hBg1`, `hD`, `hu`) are needed only with the facts `CJFacts` of the
-first coloured pair, which the proof establishes before aligning (stage 14j-5c, `PLAN-14.md` §14.8
-item 4); `RunsWithin.c2bCJProg` states them without these facts. -/
-theorem RunsWithin.c2bCJProg_jp (hOc : MeetsContractOn DV Case2b.c2bOps X.O) (hPc : ∀ op x,
+variable (hOc : MeetsContractOn DV Case2b.c2bOps X.O) (hPc : ∀ op x,
     Case2b.c2bOps op → GroupPre DV op x → X.Pre op x) (hO : MeetsContractOn DV rdOps X.O) (hPre :
     ∀ op x, rdOps op → GroupPre DV op x → X.Pre op x) (hI : HInstValid DV (((xy, w, PermData.one
     N, N, gs, d), n₀, n, some L) : HInstData D)) {G₀ : Subgroup (Perm (Fin N))} (B : BackendBounds
@@ -342,22 +331,42 @@ theorem RunsWithin.c2bCJProg_jp (hOc : MeetsContractOn DV Case2b.c2bOps X.O) (hP
     = some X₀ → CJFacts (N - n) (cjFirst2bD N n Φx (degD X.O N n (N, fxs, ex) Φx - 1) X₀) → ∀ gs'
     d' O', RDSet DV n N gs w L (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n)) (cjFirst2bD N n
     Φx (degD X.O N n (N, fxs, ex) Φx - 1) X₀)).2.1 sIn gs' d' O' → RDOrbit X body DV n N w L (2,
-    cjFirst2bD N n Φx (degD X.O N n (N, fxs, ex) Φx - 1) X₀) sIn Bd gs' d' O') (hu : ∀ X₀,
-    m5Leaf2b X.O N n (N, fxs, ex) Φx = some X₀ → CJFacts (N - n) (cjFirst2bD N n Φx (degD X.O N n
-    (N, fxs, ex) Φx - 1) X₀) → ∀ gs' d' O', RDSet DV n N gs w L (Giant.g1Model X.O n (N, gs, d)
-    (cjohnOps (N - n)) (cjFirst2bD N n Φx (degD X.O N n (N, fxs, ex) Φx - 1) X₀)).2.1 sIn gs' d'
-    O' → ((labJUD X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2 L O').getD (O'.headD
-    0) []).length ≤ uB) : ∃ X₀ : OutD, m5Leaf2b X.O N n (N, fxs, ex) Φx = some X₀ ∧ X₀.1 = 2 ∧ ∃
-    (ans : AnswerData D) (ch : List (ℕ × Option ℕ)), RunsWithin X body (Main.c2bCJProg sub n₀ n L
-    xy w (N, gs, d) (N, fxs, ex) (N, fys, ey) Φx Φy) ans ((ch.map fun x => C x.1 x.2).sum +
-    c2bCJCost n N sIn gs.length Φx.length Φy.length (degD X.O N n (N, fxs, ex) Φx - 1) (cjohnGensD
-    (N - n) (cjFirst2bD N n Φx (degD X.O N n (N, fxs, ex) Φx - 1) X₀)).length B.Bstab Bg (sojZ (N
-    - n)) BgP Bmem BkA BlA Bg1 Bgen (w.1.length * rdOrbitWork N n w.1.length s sIn (max (N - n)
-    uB.factorial) Bd Blift Bgen Bo 0 + dynSeqCost N w.1.length Bo + 5) (fun M => (Bm M).Borb) (fun
-    M => (Bm M).Bstab) (fun M => (Bm M).Btr)) ∧ AnsOK DV N (w.denote N) 1 (GensData.denote N gs)
-    (xy.1.denote N) (xy.2.denote N) ans ∧ (∀ c : CosetData D, ans = some c → c.2.gens.length ≤
-    sIn) ∧ ChildList w.1.length (c2bR N n Φy.length (degD X.O N n (N, fxs, ex) Φx - 1) (sojZ (N -
-    n)) * max (N - n) uB.factorial) (StepChild w.1.length (N - n)) ch := by
+    cjFirst2bD N n Φx (degD X.O N n (N, fxs, ex) Φx - 1) X₀) sIn Bd gs' d' O')
+
+include hOc hPc hO hPre hI B hGG₀ Bm hG halt hloc heq hFxv hFyv hFxs hFys hFx₀ hFy₀ hFxe hFye hFxi
+  hFyi hΦxn hΦxl hΦx2 hΦxo hΦyn hΦyl hΦy2 hΦyo hngx hngy hJ hBg hBgP hBmem hBkA hBlA hBg1 hsub hB
+  hs hLY hLg hm5 hD
+
+/-- **Case 2b's Johnson route.** Under Case 2b's hypotheses (as in `RunsWithin.m5Case2bProg`)
+and the test (`c2bJD = true`: `x`'s first leaf `X₀` is a Johnson leaf): the answer is correct
+for `G` on `W` (no isomorphism when the degrees differ, `cp2_degD_eq`), and the children are
+`StepChild |W| m`, `c2bR` copies of one list with windows summing to at most
+`max(m, uB!) · |W|`. No orbit is stuck
+(`alignRd_cj_ns`): the coloured pair of `X₀` is aligned (`cj2b_reach`), valid (`cj2b_valid`),
+Johnson (`choiceLeavesD_along`) and has small colour classes (`cj2b_hq`). Assumed: the
+backend's charges, `RDBounds`, the per-orbit `RDOrbit` for `st = (2, X₀)`, and the bound `uB`
+on the union cells.
+
+Its Johnson-route hypotheses (`hBg1`, `hD`, `hu`) are needed only with the facts `CJFacts` of the
+first coloured pair, which the proof establishes before aligning (stage 14j-5c, `PLAN-14.md` §14.8
+item 4); `RunsWithin.c2bCJProg` states them without these facts. -/
+theorem RunsWithin.c2bCJProg_jp
+    (hu : ∀ X₀, m5Leaf2b X.O N n (N, fxs, ex) Φx = some X₀ → CJFacts (N - n) (cjFirst2bD N n Φx
+      (degD X.O N n (N, fxs, ex) Φx - 1) X₀) → ∀ gs' d' O', RDSet DV n N gs w L (Giant.g1Model X.O
+      n (N, gs, d) (cjohnOps (N - n)) (cjFirst2bD N n Φx (degD X.O N n (N, fxs, ex) Φx - 1)
+      X₀)).2.1 sIn gs' d' O' → ((labJUD X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2
+      L O').getD (O'.headD 0) []).length ≤ uB) :
+    ∃ X₀ : OutD, m5Leaf2b X.O N n (N, fxs, ex) Φx = some X₀ ∧ X₀.1 = 2 ∧ ∃ (ans : AnswerData D)
+      (ch : List (ℕ × Option ℕ)), RunsWithin X body (Main.c2bCJProg sub n₀ n L xy w (N, gs, d) (N,
+      fxs, ex) (N, fys, ey) Φx Φy) ans ((ch.map fun x => C x.1 x.2).sum + c2bCJCost n N sIn
+      gs.length Φx.length Φy.length (degD X.O N n (N, fxs, ex) Φx - 1) (cjohnGensD (N - n)
+      (cjFirst2bD N n Φx (degD X.O N n (N, fxs, ex) Φx - 1) X₀)).length B.Bstab Bg (sojZ (N - n))
+      BgP Bmem BkA BlA Bg1 Bgen (w.1.length * rdOrbitWork N n w.1.length s sIn (max (N - n)
+      uB.factorial) Bd Blift Bgen Bo 0 + dynSeqCost N w.1.length Bo + 5) (fun M => (Bm M).Borb)
+      (fun M => (Bm M).Bstab) (fun M => (Bm M).Btr)) ∧ AnsOK DV N (w.denote N) 1 (GensData.denote
+      N gs) (xy.1.denote N) (xy.2.denote N) ans ∧ (∀ c : CosetData D, ans = some c →
+      c.2.gens.length ≤ sIn) ∧ ChildList w.1.length (c2bR N n Φy.length (degD X.O N n (N, fxs, ex)
+      Φx - 1) (sojZ (N - n)) * max (N - n) uB.factorial) (StepChild w.1.length (N - n)) ch := by
   classical
   have hGv : GroupValid DV N gs d := hI.valid.group
   have hw : w.Valid N := hI.valid.win
@@ -539,6 +548,8 @@ theorem RunsWithin.c2bCJProg_jp (hOc : MeetsContractOn DV Case2b.c2bOps X.O) (hP
     clear_value X₀c Ys j
     clear * - hal'
     omega
+
+end Case2bCJ
 
 /-- `RunsWithin.c2bCJProg_jp` with the Johnson-route hypotheses stated without the pair's
 facts. -/

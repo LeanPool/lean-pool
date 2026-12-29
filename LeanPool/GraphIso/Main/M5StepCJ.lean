@@ -383,21 +383,9 @@ variable {D : Ty} {a b : Ty} {X : Ctx (groupSig D)}
   {N : ℕ} {gs : GensData} {d : D.denote} {n₀ n : ℕ} {L : LabelData} {st : ℕ × CJData}
   {sIn Lg Blift Bgen Bo Bk Bcr Bd : ℕ}
 
-/-- **M5's dispatch with coloured Johnson alignment.** Under the hypotheses of
-`RunsWithin.m5Dispatch` and, for the Johnson routes of Cases 2b and 3, `RDOrbit` at
-`st = (2, X₀)`, the align charges, the bound `uB` on the union cells and `Lg ≥ R · (sIn + 1)`
-for the numbers `R` of candidates: the answer is correct for `G` on `W`. The cost is the
-children's (`StepChild |W| m`, factor `m5CFCJ`), `m5CKCJ` sub-calls without a hint on windows of
-at most `n / k` points, `m5CH` on windows of at most `|W| / 2` points, and the work `m5WCJ`.
-The Johnson routes have no stuck work (`RunsWithin.c2bCJProg`, `RunsWithin.c3CJRouteProg`).
+section M5DispatchCJ
 
-Stage 14j-5c (`PLAN-14.md` §14.8 item 4): the hypotheses of Cases 2b and 3 carry the premises
-under which their routes use them: `x`'s case (Case 2b: tag `2`, not Case 2a; Case 3: tag neither
-`1` nor `2`); for the partition routes (`hBg1₂ᵦ`, `hBg1₃`) a first leaf or structure that is not a
-Johnson one (`X₀.1 ≠ 2`); for the Johnson routes (`hBg1J₂`, `hDJ₂`, `hu₂`, `hBg1J₃`, `hDJ₃`,
-`hu₃`) a Johnson one (`X₀.1 = 2`) with the facts `CJFacts` of its coloured pair.
-`RunsWithin.m5DispatchCJ` follows from this one. -/
-theorem RunsWithin.m5DispatchCJ_jp (hO : MeetsContractOn DV m5Ops X.O) (hPre : ∀ op x, m5Ops op →
+variable (hO : MeetsContractOn DV m5Ops X.O) (hPre : ∀ op x, m5Ops op →
     GroupPre DV op x → X.Pre op x) (hI : HInstValid DV (((xy, w, PermData.one N, N, gs, d), n₀, n,
     some L) : HInstData D)) {hC : CertSetting (GensData.denote N gs) n} {φ : strGroup hC →* Perm
     (Fin (N - n))} (hφ : IsPhi hC φ) (halt : alternatingGroup (Fin (N - n)) ≤ (baseHom _ n
@@ -565,6 +553,27 @@ theorem RunsWithin.m5DispatchCJ_jp (hO : MeetsContractOn DV m5Ops X.O) (hPre : �
       sIn gs' d' O' → RDOrbit X body DV n N w L (2, cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N,
       fxs, ex))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀) sIn Bd gs'
       d' O')
+
+include hO hPre hI hφ halt hwS h5 hk hm12 B hgs hGG₀ Bk' hsk Bm hsub hCmono hs hB hLg hst β hFxv
+  hFyv hFxs hFys hFxe hFye hBgP hBmem hBkA hBlA hBg hBgk hBgs hBk3 hBo3 hBcr3 hB3 hBox hBoy hBg1₁
+  hD₁ hBg1₂ₐ hBgen₂ₐ hBpb hBgm hBlift hBker hsK hBgn hBg1₂ᵦ hBgen₂ᵦ hD₂ᵦ hBg1₃ hBgen₃ hD₃ hLgJ
+  hBg1J₂ hLY₂ hDJ₂ hu₂ hBg1J₃ hLY₃ hDJ₃
+
+/-- **M5's dispatch with coloured Johnson alignment.** Under the hypotheses of
+`RunsWithin.m5Dispatch` and, for the Johnson routes of Cases 2b and 3, `RDOrbit` at
+`st = (2, X₀)`, the align charges, the bound `uB` on the union cells and `Lg ≥ R · (sIn + 1)`
+for the numbers `R` of candidates: the answer is correct for `G` on `W`. The cost is the
+children's (`StepChild |W| m`, factor `m5CFCJ`), `m5CKCJ` sub-calls without a hint on windows of
+at most `n / k` points, `m5CH` on windows of at most `|W| / 2` points, and the work `m5WCJ`.
+The Johnson routes have no stuck work (`RunsWithin.c2bCJProg`, `RunsWithin.c3CJRouteProg`).
+
+Stage 14j-5c (`PLAN-14.md` §14.8 item 4): the hypotheses of Cases 2b and 3 carry the premises
+under which their routes use them: `x`'s case (Case 2b: tag `2`, not Case 2a; Case 3: tag neither
+`1` nor `2`); for the partition routes (`hBg1₂ᵦ`, `hBg1₃`) a first leaf or structure that is not a
+Johnson one (`X₀.1 ≠ 2`); for the Johnson routes (`hBg1J₂`, `hDJ₂`, `hu₂`, `hBg1J₃`, `hDJ₃`,
+`hu₃`) a Johnson one (`X₀.1 = 2`) with the facts `CJFacts` of its coloured pair.
+`RunsWithin.m5DispatchCJ` follows from this one. -/
+theorem RunsWithin.m5DispatchCJ_jp
     (hu₃ : (m5Cs X.O n N (N, fxs, ex)).1 ≠ 1 → (m5Cs X.O n N (N, fxs, ex)).1 ≠ 2 → ∀ cXX X₀,
       Case3.ColChar φ (strOn hC.le (xy.1.denote N)) (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os
       X.O n N (N, fxs, ex))).length (fixPtsD (m5Os X.O n N (N, fxs, ex))) (fixPtsD (m5Os X.O n N
@@ -714,19 +723,9 @@ theorem RunsWithin.m5DispatchCJ_jp (hO : MeetsContractOn DV m5Ops X.O) (hPre : �
         rw [m5WCJ, hsel]
         simp
       · change iso (w.denote N) 1 (GensData.denote N gs) (xy.1.denote N) (xy.2.denote N) = ∅
-        refine Set.eq_empty_of_forall_notMem fun g hg => hok ?_
-        have hly := m5_large_iso hC φ k hwS hWG hg hFxe hFye hFxi hFyi (hcx.1.1 h2)
-        have h2y : (m5Cs X.O n N (N, fys, ey)).1 = 2 := hcy.1.2 hly
-        obtain ⟨hΦyn, hΦyl, hΦy2, hΦyo⟩ := hcy.2.1 h2y
-        have hiffx := m5_isA_iff hOcs hPcs B Bm hFxv hFxs hFx₀ hFxi h2
-        have hiffy := m5_isA_iff hOcs hPcs B Bm hFyv hFys hFy₀ hFyi h2y
-        have htt := m5_tupTrans_iso hC φ k hwS hWG hg hFxe hFye hFxi hFyi hΦxn hΦxl hΦx2 hΦxo
-          hΦyn hΦyl hΦy2 hΦyo
-        have hAeq : m5IsA X.O n N (N, fxs, ex) = m5IsA X.O n N (N, fys, ey) := by
-          rw [Bool.eq_iff_iff, ← hiffx, ← hiffy]
-          exact htt.symm
-        rw [hAeq, h2y]
-        cases m5IsA X.O n N (N, fys, ey) <;> simp
+        exact Set.eq_empty_of_forall_notMem fun g hg => hok <|
+          m5_case2_agree hOcs hPcs B Bm hC φ k hwS hWG hg hFxv hFyv hFxs hFys hFxe hFye hFx₀ hFy₀
+            hFxi hFyi h2
   · -- Case 3
     have h3 : (m5Cs X.O n N (N, fxs, ex)).1 = 3 := by
       rcases m5_caseD_tag (N - n) (m5Os X.O n N (N, fxs, ex)) with h | h | h
@@ -761,6 +760,8 @@ theorem RunsWithin.m5DispatchCJ_jp (hO : MeetsContractOn DV m5Ops X.O) (hPre : �
       simp only [m5Wb]
       omega
     · simpa only [m5CFCJ, hsel] using hch
+
+end M5DispatchCJ
 
 /-- `RunsWithin.m5DispatchCJ_jp` with Case 2b's Johnson-route hypotheses stated for every first
 leaf. -/
@@ -1045,12 +1046,9 @@ variable {D : Ty} {a b : Ty} {X : Ctx (groupSig D)}
   {N : ℕ} {gs : GensData} {d : D.denote} {n₀ n : ℕ} {L : LabelData} {st : ℕ × CJData}
   {sIn Lg Blift Bgen Bo Bk Bcr Bd : ℕ}
 
-/-- **The dispatch with no stuck orbit, with Case 2b's counts for `y` assumed only in Case 2b**
-(stage 14j-6b-1, `PLAN-14.md` §14.11 item 5): as `RunsWithin.m5DispatchCJ_ns_jp`, with
-`hBgen₂ᵦ` and `hLY₂` needed only when `y`'s case is Case 2b (tag `2`, not Case 2a), the only
-case in which the dispatch uses them. There `y`'s degree is bounded under `TransitivityBound`
-(`degD_le_T`), so the bounds hold at a depth bound; in Case 2a it may be close to `|Φ|`. -/
-theorem RunsWithin.m5DispatchCJ_ns_jpC (hO : MeetsContractOn DV m5Ops X.O) (hPre : ∀ op x, m5Ops
+section M5DispatchCJNs
+
+variable (hO : MeetsContractOn DV m5Ops X.O) (hPre : ∀ op x, m5Ops
     op → GroupPre DV op x → X.Pre op x) (hI : HInstValid DV (((xy, w, PermData.one N, N, gs, d),
     n₀, n, some L) : HInstData D)) {hC : CertSetting (GensData.denote N gs) n} {φ : strGroup hC →*
     Perm (Fin (N - n))} (hφ : IsPhi hC φ) (halt : alternatingGroup (Fin (N - n)) ≤ (baseHom _ n
@@ -1221,6 +1219,18 @@ theorem RunsWithin.m5DispatchCJ_ns_jpC (hO : MeetsContractOn DV m5Ops X.O) (hPre
       sIn gs' d' O' → RDOrbit X body DV n N w L (2, cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N,
       fxs, ex))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀) sIn Bd gs'
       d' O')
+
+include hO hPre hI hφ halt hwS h5 hk hm12 B hgs hGG₀ Bk' hsk Bm hsub hCmono hs hB hLg hst β hFxv
+  hFyv hFxs hFys hFxe hFye hBgP hBmem hBkA hBlA hBg hBgk hBgs hBox hBoy hBg1₁ hD₁ hBg1₂ₐ hBgen₂ₐ
+  hBpb hBgm hBlift hBker hsK hBgn hBg1₂ᵦ hBgen₂ᵦ hD₂ᵦ hpart₂ᵦ hBg1₃ hBgen₃ hD₃ hnt₃ hpart₃ hLgJ
+  hBg1J₂ hLY₂ hDJ₂ hu₂ hBg1J₃ hLY₃ hDJ₃
+
+/-- **The dispatch with no stuck orbit, with Case 2b's counts for `y` assumed only in Case 2b**
+(stage 14j-6b-1, `PLAN-14.md` §14.11 item 5): as `RunsWithin.m5DispatchCJ_ns_jp`, with
+`hBgen₂ᵦ` and `hLY₂` needed only when `y`'s case is Case 2b (tag `2`, not Case 2a), the only
+case in which the dispatch uses them. There `y`'s degree is bounded under `TransitivityBound`
+(`degD_le_T`), so the bounds hold at a depth bound; in Case 2a it may be close to `|Φ|`. -/
+theorem RunsWithin.m5DispatchCJ_ns_jpC
     (hu₃ : (m5Cs X.O n N (N, fxs, ex)).1 ≠ 1 → (m5Cs X.O n N (N, fxs, ex)).1 ≠ 2 → ∀ cXX X₀,
       Case3.ColChar φ (strOn hC.le (xy.1.denote N)) (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os
       X.O n N (N, fxs, ex))).length (fixPtsD (m5Os X.O n N (N, fxs, ex))) (fixPtsD (m5Os X.O n N
@@ -1378,19 +1388,9 @@ theorem RunsWithin.m5DispatchCJ_ns_jpC (hO : MeetsContractOn DV m5Ops X.O) (hPre
         rw [m5WnsCJ, hsel]
         simp
       · change iso (w.denote N) 1 (GensData.denote N gs) (xy.1.denote N) (xy.2.denote N) = ∅
-        refine Set.eq_empty_of_forall_notMem fun g hg => hok ?_
-        have hly := m5_large_iso hC φ k hwS hWG hg hFxe hFye hFxi hFyi (hcx.1.1 h2)
-        have h2y : (m5Cs X.O n N (N, fys, ey)).1 = 2 := hcy.1.2 hly
-        obtain ⟨hΦyn, hΦyl, hΦy2, hΦyo⟩ := hcy.2.1 h2y
-        have hiffx := m5_isA_iff hOcs hPcs B Bm hFxv hFxs hFx₀ hFxi h2
-        have hiffy := m5_isA_iff hOcs hPcs B Bm hFyv hFys hFy₀ hFyi h2y
-        have htt := m5_tupTrans_iso hC φ k hwS hWG hg hFxe hFye hFxi hFyi hΦxn hΦxl hΦx2 hΦxo
-          hΦyn hΦyl hΦy2 hΦyo
-        have hAeq : m5IsA X.O n N (N, fxs, ex) = m5IsA X.O n N (N, fys, ey) := by
-          rw [Bool.eq_iff_iff, ← hiffx, ← hiffy]
-          exact htt.symm
-        rw [hAeq, h2y]
-        cases m5IsA X.O n N (N, fys, ey) <;> simp
+        exact Set.eq_empty_of_forall_notMem fun g hg => hok <|
+          m5_case2_agree hOcs hPcs B Bm hC φ k hwS hWG hg hFxv hFyv hFxs hFys hFxe hFye hFx₀ hFy₀
+            hFxi hFyi h2
   · -- Case 3
     have htag := m5_caseD_tag (N - n) (m5Os X.O n N (N, fxs, ex))
     have h3 : (m5Cs X.O n N (N, fxs, ex)).1 = 3 := (htag.resolve_left h1).resolve_left h2
@@ -1422,6 +1422,8 @@ theorem RunsWithin.m5DispatchCJ_ns_jpC (hO : MeetsContractOn DV m5Ops X.O) (hPre
       simp only [m5Wb]
       omega
     · simpa only [m5CFnsCJ, hsel] using hch
+
+end M5DispatchCJNs
 
 /-- **M5's dispatch with coloured Johnson alignment and no stuck orbit.** Under the hypotheses
 of `RunsWithin.m5Dispatch_ns`, with the partition hypotheses of Cases 2b and 3 (`hpart₂ᵦ`,
@@ -1935,24 +1937,9 @@ variable {D : Ty} {a b : Ty} {X : Ctx (groupSig D)}
   {N : ℕ} {gs : GensData} {d : D.denote} {n₀ n : ℕ} {L : LabelData} {st : ℕ × CJData}
   {sIn Lg Blift Bgen Bo Bk Bcr Bd : ℕ}
 
-/-- **M5 on the restricted instance with coloured Johnson alignment.** Under the hypotheses of
-`RunsWithin.m5CoreProg` (a hinted instance `I = (x, y, W, 1 • G)` with labels `L`, the string
-positions `[0, n)` all in the window `W`, `G` faithful on the strings with a giant base action on
-`m = N − n ≥ 12` points) and those of the Johnson routes (`RunsWithin.m5DispatchCJ_jp`), each for
-every pair of full groups `M5Full` allows: the answer is
-correct for `I`. The cost is the children's (`StepChild |W| m`, factor `m5CFCJ`),
-`2 · certCount` certificate sub-calls and `m5CKCJ` comparison sub-calls (Case 3, the colourings
-counted twice) without a hint on windows of at most `n / k` points, `m5CH` sub-calls without a
-hint on windows of at most `|W| / 2` points (Case 2a's pullback), and the work
-`m5CoreWorkCJ`.
+section M5CoreCJ
 
-Stage 14j-5c (`PLAN-14.md` §14.8 item 4): the hypotheses of Cases 2b and 3 carry the premises
-under which their routes use them: `x`'s case (Case 2b: tag `2`, not Case 2a; Case 3: tag neither
-`1` nor `2`); for the partition routes (`hBg1₂ᵦ`, `hBg1₃`) a first leaf or structure that is not a
-Johnson one (`X₀.1 ≠ 2`); for the Johnson routes (`hBg1J₂`, `hDJ₂`, `hu₂`, `hBg1J₃`, `hDJ₃`,
-`hu₃`) a Johnson one (`X₀.1 = 2`) with the facts `CJFacts` of its coloured pair.
-`RunsWithin.m5CoreCJProg` follows from this one. -/
-theorem RunsWithin.m5CoreCJProg_jp (hO : MeetsContractOn DV m5Ops X.O) (hPre : ∀ op x, m5Ops op →
+variable (hO : MeetsContractOn DV m5Ops X.O) (hPre : ∀ op x, m5Ops op →
     GroupPre DV op x → X.Pre op x) (hI : HInstValid DV (((xy, w, PermData.one N, N, gs, d), n₀, n,
     some L) : HInstData D)) {hC : CertSetting (GensData.denote N gs) n} {φ : strGroup hC →* Perm
     (Fin (N - n))} (hφ : IsPhi hC φ) (halt : alternatingGroup (Fin (N - n)) ≤ (baseHom _ n
@@ -2027,9 +2014,32 @@ theorem RunsWithin.m5CoreCJProg_jp (hO : MeetsContractOn DV m5Ops X.O) (hPre : �
     (hBker : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote), Giant.PbSubP DV G₀
       xy w.1.length sIn (xy, w', σ', N, gs', d') → X.B.call GroupOp.kernel ((N, gs', d'), w')
       (X.O.run GroupOp.kernel ((N, gs', d'), w')) ≤ β.Bker)
-    (hsK : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote),
-      Giant.PbSubP DV G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') →
-      (X.O.run GroupOp.kernel ((N, gs', d'), w')).2.1.length ≤ β.sK)
+
+include hO hPre hI hφ halt hwS h5 hk h2k hm12 B hgs hGG₀ Bk' hsk Bm hsub hCmono hs hB hLg hst β
+  hBgP hBmem hBkA hBlA hBg hBgk hBgs hBF hBk3 hBo3 hBcr3 hB3 hBox hBoy hBg1₁ hD₁ hBg1₂ₐ hBgen₂ₐ
+  hBpb hBgm hBlift hBker
+
+/-- **M5 on the restricted instance with coloured Johnson alignment.** Under the hypotheses of
+`RunsWithin.m5CoreProg` (a hinted instance `I = (x, y, W, 1 • G)` with labels `L`, the string
+positions `[0, n)` all in the window `W`, `G` faithful on the strings with a giant base action on
+`m = N − n ≥ 12` points) and those of the Johnson routes (`RunsWithin.m5DispatchCJ_jp`), each for
+every pair of full groups `M5Full` allows: the answer is
+correct for `I`. The cost is the children's (`StepChild |W| m`, factor `m5CFCJ`),
+`2 · certCount` certificate sub-calls and `m5CKCJ` comparison sub-calls (Case 3, the colourings
+counted twice) without a hint on windows of at most `n / k` points, `m5CH` sub-calls without a
+hint on windows of at most `|W| / 2` points (Case 2a's pullback), and the work
+`m5CoreWorkCJ`.
+
+Stage 14j-5c (`PLAN-14.md` §14.8 item 4): the hypotheses of Cases 2b and 3 carry the premises
+under which their routes use them: `x`'s case (Case 2b: tag `2`, not Case 2a; Case 3: tag neither
+`1` nor `2`); for the partition routes (`hBg1₂ᵦ`, `hBg1₃`) a first leaf or structure that is not a
+Johnson one (`X₀.1 ≠ 2`); for the Johnson routes (`hBg1J₂`, `hDJ₂`, `hu₂`, `hBg1J₃`, `hDJ₃`,
+`hu₃`) a Johnson one (`X₀.1 = 2`) with the facts `CJFacts` of its coloured pair.
+`RunsWithin.m5CoreCJProg` follows from this one. -/
+theorem RunsWithin.m5CoreCJProg_jp
+    (hsK : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote), Giant.PbSubP DV G₀
+      xy w.1.length sIn (xy, w', σ', N, gs', d') → (X.O.run GroupOp.kernel ((N, gs', d'),
+      w')).2.1.length ≤ β.sK)
     (hBgn : ∀ hs : GensData, GensData.AllValid N hs → hs.length ≤ β.sK + s → GensData.denote N hs
       ≤ G₀ → X.B.call GroupOp.generate (N, hs) (X.O.run GroupOp.generate (N, hs)) ≤ β.Bgn)
     -- Case 2b
@@ -2202,6 +2212,8 @@ theorem RunsWithin.m5CoreCJProg_jp (hO : MeetsContractOn DV m5Ops X.O) (hPre : �
       (xy.1.denote N) (xy.2.denote N) ans
     rw [PermData.denote_one]
     exact hok
+
+end M5CoreCJ
 
 /-- `RunsWithin.m5CoreCJProg_jp` with Case 2b's Johnson-route hypotheses stated for every first
 leaf. -/
@@ -2419,11 +2431,9 @@ variable {D : Ty} {a b : Ty} {X : Ctx (groupSig D)}
   {N : ℕ} {gs : GensData} {d : D.denote} {n₀ n : ℕ} {L : LabelData} {st : ℕ × CJData}
   {sIn Lg Blift Bgen Bo Bk Bcr Bd : ℕ}
 
-/-- **M5 on the restricted instance with no stuck orbit, with Case 2b's counts for `y` assumed
-only in Case 2b** (stage 14j-6b-1, `PLAN-14.md` §14.11 item 5): as
-`RunsWithin.m5CoreCJProg_ns_jp`, with `hBgen₂ᵦ` and `hLY₂` needed only for a full group of `y`
-in Case 2b (`RunsWithin.m5DispatchCJ_ns_jpC`). -/
-theorem RunsWithin.m5CoreCJProg_ns_jpC (hO : MeetsContractOn DV m5Ops X.O) (hPre : ∀ op x, m5Ops
+section M5CoreCJNs
+
+variable (hO : MeetsContractOn DV m5Ops X.O) (hPre : ∀ op x, m5Ops
     op → GroupPre DV op x → X.Pre op x) (hI : HInstValid DV (((xy, w, PermData.one N, N, gs, d),
     n₀, n, some L) : HInstData D)) {hC : CertSetting (GensData.denote N gs) n} {φ : strGroup hC →*
     Perm (Fin (N - n))} (hφ : IsPhi hC φ) (halt : alternatingGroup (Fin (N - n)) ≤ (baseHom _ n
@@ -2507,6 +2517,16 @@ theorem RunsWithin.m5CoreCJProg_ns_jpC (hO : MeetsContractOn DV m5Ops X.O) (hPre
       n N (N, fs, e)).2 - 1) (Case2b.sojZ (N - n)) * (sIn + 1) → GensData.denote N gs' ≤
       GensData.denote N gs → X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N,
       gs')) ≤ β.Bgen₂ᵦ)
+
+include hO hPre hI hφ halt hwS h5 hk h2k hm12 B hgs hGG₀ Bk' hsk Bm hsub hCmono hs hB hLg hst β
+  hBgP hBmem hBkA hBlA hBg hBgk hBgs hBF hBox hBoy hBg1₁ hD₁ hBg1₂ₐ hBgen₂ₐ hBpb hBgm hBlift hBker
+  hsK hBgn hBg1₂ᵦ hBgen₂ᵦ
+
+/-- **M5 on the restricted instance with no stuck orbit, with Case 2b's counts for `y` assumed
+only in Case 2b** (stage 14j-6b-1, `PLAN-14.md` §14.11 item 5): as
+`RunsWithin.m5CoreCJProg_ns_jp`, with `hBgen₂ᵦ` and `hLY₂` needed only for a full group of `y`
+in Case 2b (`RunsWithin.m5DispatchCJ_ns_jpC`). -/
+theorem RunsWithin.m5CoreCJProg_ns_jpC
     (hD₂ᵦ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀, m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n
       N (N, fs, e)).2 = some X₀ → ∀ gs' d' O', RDSet DV n N gs w L (Giant.g1Model X.O n (N, gs, d)
       (Case2b.outOps (N - n)) X₀).2.1 sIn gs' d' O' → RDOrbit X body DV n N w L st sIn Bd gs' d'
@@ -2678,6 +2698,8 @@ theorem RunsWithin.m5CoreCJProg_ns_jpC (hO : MeetsContractOn DV m5Ops X.O) (hPre
       (xy.1.denote N) (xy.2.denote N) ans
     rw [PermData.denote_one]
     exact hok
+
+end M5CoreCJNs
 
 /-- **M5 on the restricted instance with coloured Johnson alignment and no stuck orbit.** Under
 the hypotheses of `RunsWithin.m5CoreProg_ns` (with `m · (sIn + 1) ≤ Lg`, `st` not a coloured
@@ -3115,21 +3137,9 @@ variable {D : Ty} {a b : Ty} {X : Ctx (groupSig D)}
   {xyP : StrData × StrData} {wP : WinData} {σP : PermData} {NP : ℕ} {gsP : GensData}
   {dP : D.denote} {nP : ℕ} {LP : LabelData}
 
-/-- **M5 with coloured Johnson alignment as a step.** As `RunsWithin.m5StepProg`, with
-`m5CoreCJProg` on the restricted instance: under the hypotheses of `RunsWithin.m5StepProg` and
-those of the Johnson routes (`RunsWithin.m5CoreCJProg_jp`, for every certificate setting and every
-`φ`), the answer is correct for `(wP, σP • GP, xP, yP)`; the cost is `rbCost` around M5's; the
-children of the step are `StepChild |wP| m` with factor `m5CFCJ`, and M5's sub-calls without a
-hint are counted (`2 · certCount + m5CKCJ` on windows of at most `|wP| / k` points, `m5CH` on
-windows of at most `|wP| / 2`).
+section M5StepCJ
 
-Stage 14j-5c (`PLAN-14.md` §14.8 item 4): the hypotheses of Cases 2b and 3 carry the premises
-under which their routes use them: `x`'s case (Case 2b: tag `2`, not Case 2a; Case 3: tag neither
-`1` nor `2`); for the partition routes (`hBg1₂ᵦ`, `hBg1₃`) a first leaf or structure that is not a
-Johnson one (`X₀.1 ≠ 2`); for the Johnson routes (`hBg1J₂`, `hDJ₂`, `hu₂`, `hBg1J₃`, `hDJ₃`,
-`hu₃`) a Johnson one (`X₀.1 = 2`) with the facts `CJFacts` of its coloured pair.
-`RunsWithin.m5StepCJProg` follows from this one. -/
-theorem RunsWithin.m5StepCJProg_jp (hO : MeetsContractOn DV m5Ops X.O)
+variable (hO : MeetsContractOn DV m5Ops X.O)
     (hPre : ∀ op x, m5Ops op → GroupPre DV op x → X.Pre op x)
     -- the parent
     (hIP : HInstValid DV (((xyP, (wP, (σP, (NP, gsP, dP)))), (n₀, (nP, some LP))) : HInstData D))
@@ -3277,6 +3287,26 @@ theorem RunsWithin.m5StepCJProg_jp (hO : MeetsContractOn DV m5Ops X.O)
       n (N, gs, d)).2.1) (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N,
       gs, d)) (cjohnGensD (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2 (Case2b.degD X.O N n
       (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀))))) ≤ Bg1J₂)
+
+include hO hPre hIP haltP hsubP hG' hxy hw hn hL h5 hk h2k hm12 B hgs hGG₀ Bk' hsk Bm hCmono hs hB
+  hLg hst β hBgP hBmem hBkA hBlA hBg hBgk hBgs hBF hBk3 hBo3 hBcr3 hB3 hBox hBoy hBg1₁ hD₁ hBg1₂ₐ
+  hBgen₂ₐ hBpb hBgm hBlift hBker hsK hBgn hBg1₂ᵦ hBgen₂ᵦ hD₂ᵦ hBg1₃ hBgen₃ hD₃ hLgJ hBg1J₂
+
+/-- **M5 with coloured Johnson alignment as a step.** As `RunsWithin.m5StepProg`, with
+`m5CoreCJProg` on the restricted instance: under the hypotheses of `RunsWithin.m5StepProg` and
+those of the Johnson routes (`RunsWithin.m5CoreCJProg_jp`, for every certificate setting and every
+`φ`), the answer is correct for `(wP, σP • GP, xP, yP)`; the cost is `rbCost` around M5's; the
+children of the step are `StepChild |wP| m` with factor `m5CFCJ`, and M5's sub-calls without a
+hint are counted (`2 · certCount + m5CKCJ` on windows of at most `|wP| / k` points, `m5CH` on
+windows of at most `|wP| / 2`).
+
+Stage 14j-5c (`PLAN-14.md` §14.8 item 4): the hypotheses of Cases 2b and 3 carry the premises
+under which their routes use them: `x`'s case (Case 2b: tag `2`, not Case 2a; Case 3: tag neither
+`1` nor `2`); for the partition routes (`hBg1₂ᵦ`, `hBg1₃`) a first leaf or structure that is not a
+Johnson one (`X₀.1 ≠ 2`); for the Johnson routes (`hBg1J₂`, `hDJ₂`, `hu₂`, `hBg1J₃`, `hDJ₃`,
+`hu₃`) a Johnson one (`X₀.1 = 2`) with the facts `CJFacts` of its coloured pair.
+`RunsWithin.m5StepCJProg` follows from this one. -/
+theorem RunsWithin.m5StepCJProg_jp
     (hLY₂ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N - n))),
       IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → Case2b.c2bR N n (m5Cs X.O n N (N, fs,
       e)).2.length (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) (Case2b.sojZ
@@ -3439,14 +3469,14 @@ theorem RunsWithin.m5StepCJProg_jp (hO : MeetsContractOn DV m5Ops X.O)
     · rw [e1, hm] at hSt
       exact hSt)
   -- M5 on the restricted instance
-  obtain ⟨fxs, fys, ex, ey, ans', ch, hFx, hFy, hrun', hok', hg', hch⟩ :=
-    RunsWithin.m5CoreCJProg_jp (X := X) (body := body) (sub := sub) (hC := hC) hO hPre hI' hφ
-    halt' hwS h5 (by omega) (by omega) (by omega) B hgs hGG₀ Bk' hsk Bm hsubR hCmono hs hB (by rw
-    [hm]; exact hLg) hst β hBgP hBmem hBkA hBlA hBg hBgk hBgs hBF hBk3 hBo3 hBcr3 hB3 (hBox hC φ
-    hφ) (hBoy hC φ hφ) (hBg1₁ hC φ hφ) (hD₁ hC φ hφ) (hBg1₂ₐ hC φ hφ) hBgen₂ₐ hBpb hBgm hBlift
-    hBker hsK hBgn (hBg1₂ᵦ hC φ hφ) (hBgen₂ᵦ hC φ hφ) (hD₂ᵦ hC φ hφ) (hBg1₃ hC φ hφ) (hBgen₃ hC φ
-    hφ) (hD₃ hC φ hφ) (by rw [hm]; exact hLgJ) (hBg1J₂ hC φ hφ) (hLY₂ hC φ hφ) (hDJ₂ hC φ hφ) (hu₂
-    hC φ hφ) (hBg1J₃ hC φ hφ) (hLY₃ hC φ hφ) (hDJ₃ hC φ hφ) (hu₃ hC φ hφ)
+  obtain ⟨fxs, fys, ex, ey, ans', ch, hFx, hFy, hrun', hok', hg', hch⟩ := RunsWithin.m5CoreCJProg_jp
+    (X := X) (body := body) (sub := sub) (hC := hC) hO hPre hI' hφ halt' hwS h5 (by omega)
+    (by omega) (by omega) B hgs hGG₀ Bk' hsk Bm hsubR hCmono hs hB (by rw [hm]; exact hLg) hst β
+    hBgP hBmem hBkA hBlA hBg hBgk hBgs hBF hBk3 hBo3 hBcr3 hB3 (hBox hC φ hφ) (hBoy hC φ hφ) (hBg1₁
+    hC φ hφ) (hD₁ hC φ hφ) (hBg1₂ₐ hC φ hφ) hBgen₂ₐ hBpb hBgm hBlift hBker hsK hBgn (hBg1₂ᵦ hC φ hφ)
+    (hBgen₂ᵦ hC φ hφ) (hD₂ᵦ hC φ hφ) (hBg1₃ hC φ hφ) (hBgen₃ hC φ hφ) (hD₃ hC φ hφ)
+    (by rw [hm]; exact hLgJ) (hBg1J₂ hC φ hφ) (hLY₂ hC φ hφ) (hDJ₂ hC φ hφ) (hu₂ hC φ hφ) (hBg1J₃ hC
+    φ hφ) (hLY₃ hC φ hφ) (hDJ₃ hC φ hφ) (hu₃ hC φ hφ)
   -- the restriction around it
   obtain ⟨ans, hrun, hok, hgen⟩ := RunsWithin.restrictBaseProg (X := X) (body := body) (cont :=
     fun I => Main.m5CoreCJProg sub I k st) hOr hPr hIP (s' := sIn) ⟨ans', by rw [hIeq]; exact
@@ -3455,9 +3485,11 @@ theorem RunsWithin.m5StepCJProg_jp (hO : MeetsContractOn DV m5Ops X.O)
   rw [e1, hm] at hch
   exact hch
 
-/-- `RunsWithin.m5StepCJProg_jp` with Case 2b's Johnson-route hypotheses stated for every first
-leaf. -/
-theorem RunsWithin.m5StepCJProg (hO : MeetsContractOn DV m5Ops X.O)
+end M5StepCJ
+
+section M5StepCJAll
+
+variable (hO : MeetsContractOn DV m5Ops X.O)
     (hPre : ∀ op x, m5Ops op → GroupPre DV op x → X.Pre op x)
     -- the parent
     (hIP : HInstValid DV (((xyP, (wP, (σP, (NP, gsP, dP)))), (n₀, (nP, some LP))) : HInstData D))
@@ -3533,9 +3565,16 @@ theorem RunsWithin.m5StepCJProg (hO : MeetsContractOn DV m5Ops X.O)
       (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) ((setOps (N - n)).gens (m5Cs X.O n N (N,
       fs, e)).2))).map (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
       (Giant.g1Model X.O n (N, gs, d) (setOps (N - n)) (m5Cs X.O n N (N, fs, e)).2) ≤ β.Bg1₂ₐ)
-    (hBgen₂ₐ : ∀ gs' : GensData, GensData.AllValid N gs' → gs'.length ≤ sIn + 1 →
-      GensData.denote N gs' ≤ GensData.denote N gs →
-      X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₂ₐ)
+
+include hO hPre hIP haltP hsubP hG' hxy hw hn hL h5 hk h2k hm12 B hgs hGG₀ Bk' hsk Bm hCmono hs hB
+  hLg hst β hBgP hBmem hBkA hBlA hBg hBgk hBgs hBF hBk3 hBo3 hBcr3 hB3 hBox hBoy hBg1₁ hD₁ hBg1₂ₐ
+
+/-- `RunsWithin.m5StepCJProg_jp` with Case 2b's Johnson-route hypotheses stated for every first
+leaf. -/
+theorem RunsWithin.m5StepCJProg
+    (hBgen₂ₐ : ∀ gs' : GensData, GensData.AllValid N gs' → gs'.length ≤ sIn + 1 → GensData.denote
+      N gs' ≤ GensData.denote N gs → X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate
+      (N, gs')) ≤ β.Bgen₂ₐ)
     (hBpb : ∀ gs', GensData.AllValid N gs' →
       gs'.length ≤ (sIn + 1) * (sIn + 1) + sIn + sIn → GensData.denote N gs' ≤ G₀ →
       X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bpb)
@@ -3693,6 +3732,8 @@ theorem RunsWithin.m5StepCJProg (hO : MeetsContractOn DV m5Ops X.O)
     hBg1J₃ hC φ hφ fs e hF cXX X₀ h₁ h₂ h₃) hLY₃ (fun hC φ hφ fs e hF _ _ cXX X₀ h₁ h₂ h₃ _ =>
     hDJ₃ hC φ hφ fs e hF cXX X₀ h₁ h₂ h₃) (fun hC φ hφ fs e hF _ _ cXX X₀ h₁ h₂ h₃ _ => hu₃ hC φ
     hφ fs e hF cXX X₀ h₁ h₂ h₃) hBgmR hBliftR hBkerR hsKR hBgnR
+
+end M5StepCJAll
 
 end StepSpecCJ
 

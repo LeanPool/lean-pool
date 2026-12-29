@@ -514,7 +514,7 @@ theorem orbitalModel_spec (hO : MeetsContractOn DV orbitalOps X.O) {N n : ℕ} {
     obtain ⟨g, hg⟩ := htr ⟨0, hpos⟩ u
     have h1 := baseHom_apply (hG := hinv) g ⟨0, hpos⟩
     rw [hg] at h1
-    refine ⟨hn, by omega, g.1, g.2, ?_⟩
+    refine ⟨hn, by omega, g.val, g.property, ?_⟩
     have h2 := congrArg Fin.val h1
     simp only [basePos, Nat.add_zero] at h2
     exact Fin.ext h2.symm
@@ -553,7 +553,7 @@ theorem orbitalModel_spec (hO : MeetsContractOn DV orbitalOps X.O) {N n : ℕ} {
     intro x hx
     have hxw : x.val ∈ (WinData.ofPoints N (basePts n N)).1 := by
       rw [WinData.ofPoints_fst]
-      exact mem_basePts.2 ⟨hx, x.2⟩
+      exact mem_basePts.2 ⟨hx, x.isLt⟩
     obtain ⟨t, ht, hxt⟩ := GraphIso.exists_block hbl hxw
     exact ⟨t, ht, hxt, get_blockIdx hwv hbl ht hxt⟩
   have hidx_eq : ∀ x y : Fin N, x ∈ baseSet n N → y ∈ baseSet n N →
@@ -571,7 +571,7 @@ theorem orbitalModel_spec (hO : MeetsContractOn DV orbitalOps X.O) {N n : ℕ} {
       obtain ⟨_, _, h, hh, hhe⟩ := hor.1 hyt
       exact ⟨h, hh, hhe⟩
     · rintro ⟨h, hh, hhe⟩
-      have hyt : y.val ∈ os[t] := hor.2 ⟨x.2, y.2, h, hh, hhe⟩
+      have hyt : y.val ∈ os[t] := hor.2 ⟨x.isLt, y.isLt, h, hh, hhe⟩
       rw [hxi, get_blockIdx hwv hbl ht hyt]
   -- the entries
   have hentry : ∀ u v : Fin (N - n), get (orbitalModel X.O n (N, gs, d))
@@ -580,7 +580,7 @@ theorem orbitalModel_spec (hO : MeetsContractOn DV orbitalOps X.O) {N n : ℕ} {
     have hval : orbitalModel X.O n (N, gs, d) = matrixOf (N - n)
         (orbEntry n (blockIdx N os) (transArr N tr)) := by
       simp only [orbitalModel, orbitsModel, hH, os, tr]
-    rw [hval, get_matrixOf u.2 v.2, orbEntry, PermData.val_denote_inv_apply (hρ u).1]
+    rw [hval, get_matrixOf u.isLt v.isLt, orbEntry, PermData.val_denote_inv_apply (hρ u).1]
     rfl
   have hbase : ∀ u v : Fin (N - n), (ρ u)⁻¹ (basePos v) ∈ baseSet n N := fun u v =>
     hinv _ (inv_mem (hρG u)) _ (basePos_mem v)
@@ -602,13 +602,13 @@ theorem orbitalModel_spec (hO : MeetsContractOn DV orbitalOps X.O) {N n : ℕ} {
       change ρ u' (h ((ρ u)⁻¹ (basePos v))) = _
       rw [hhe, hρinv]
   · rintro ⟨⟨g', g, rfl⟩, hgu, hgv⟩
-    have hgu' : g.1 (basePos u) = basePos u' := by
+    have hgu' : g.val (basePos u) = basePos u' := by
       rw [← baseHom_apply (hG := hinv)]
       exact congrArg basePos hgu
-    have hgv' : g.1 (basePos v) = basePos v' := by
+    have hgv' : g.val (basePos v) = basePos v' := by
       rw [← baseHom_apply (hG := hinv)]
       exact congrArg basePos hgv
-    refine ⟨(ρ u')⁻¹ * g.1 * ρ u, mem_pointStab.2 ⟨mul_mem (mul_mem (inv_mem (hρG u')) g.2)
+    refine ⟨(ρ u')⁻¹ * g.val * ρ u, mem_pointStab.2 ⟨mul_mem (mul_mem (inv_mem (hρG u')) g.property)
       (hρG u), ?_⟩, ?_⟩
     · rw [Perm.mul_apply, Perm.mul_apply, hρn, hgu', hρn']
     · rw [Perm.mul_apply, Perm.mul_apply, hρinv, hgv']
@@ -713,7 +713,7 @@ end RelColSpecs
 relation `arrRel`. -/
 theorem relColModel_spec (L : Array ℕ) {m : ℕ} (a b : ℕ) (u v : Fin m) :
     get (relColModel L m a b) (u.val * m + v.val) = relCol (arrRel L m a b) u v := by
-  rw [relColModel, get_matrixOf u.2 v.2]
+  rw [relColModel, get_matrixOf u.isLt v.isLt]
   unfold relColEntry relCol
   by_cases huv : u = v
   · subst huv

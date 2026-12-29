@@ -40,20 +40,9 @@ variable {D : Ty} {a b : Ty} {X : Ctx (groupSig D)}
   {xyP : StrData × StrData} {wP : WinData} {σP : PermData} {NP : ℕ} {gsP : GensData}
   {dP : D.denote} {nP : ℕ} {LP : LabelData}
 
-/-- **M5 with coloured Johnson alignment as a step, without stuck orbits** (stage 14j-6b-1,
-`PLAN-14.md` §14.11 item 5). The restriction composed with `RunsWithin.m5CoreCJProg_ns_jpC`, as
-`RunsWithin.m5StepCJProg_jp` composes `RunsWithin.m5CoreCJProg_jp`. The hypotheses are those of
-`RunsWithin.m5StepCJProg_jp` (for every certificate setting and every `φ`), except:
-* the kernel reduction's charges (`hBk3`, `hBo3`, `hBcr3`, `hB3`) are dropped: Case 3 never runs
-  it, and no orbit is stuck;
-* `Lg` needs only `m · (sIn + 1)`, not `m! · (sIn + 1)`;
-* Case 2b's partition leaves and Case 3's partition structures are colored `t`-partitions with
-  `4t ≤ 3m` (`hpart₂ᵦ`, `hpart₃`), and Case 3 has no twins (`hnt₃`);
-* Case 2b's counts for `y` (`hBgen₂ᵦ`, `hLY₂`) are needed only when `y`'s case is Case 2b.
+section M5StepCJNs
 
-The answer is correct for the parent; the cost is `rbCost` around M5's, with the work
-`m5CoreWorkNsCJ`; the children are `StepChild |wP| m` with factor `m5CFnsCJ` (no `m!`). -/
-theorem RunsWithin.m5StepCJProg_ns (hO : MeetsContractOn DV m5Ops X.O)
+variable (hO : MeetsContractOn DV m5Ops X.O)
     (hPre : ∀ op x, m5Ops op → GroupPre DV op x → X.Pre op x)
     -- the parent
     (hIP : HInstValid DV (((xyP, (wP, (σP, (NP, gsP, dP)))), (n₀, (nP, some LP))) : HInstData D))
@@ -209,6 +198,25 @@ theorem RunsWithin.m5StepCJProg_ns (hO : MeetsContractOn DV m5Ops X.O)
       n (N, gs, d)).2.1) (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N,
       gs, d)) (cjohnGensD (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2 (Case2b.degD X.O N n
       (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀))))) ≤ Bg1J₂)
+
+include hO hPre hIP haltP hsubP hG' hxy hw hn hL h5 hk h2k hm12 B hgs hGG₀ Bk' hsk Bm hCmono hs hB
+  hLg hst β hBgP hBmem hBkA hBlA hBg hBgk hBgs hBF hBox hBoy hBg1₁ hD₁ hBg1₂ₐ hBgen₂ₐ hBpb hBgm
+  hBlift hBker hsK hBgn hBg1₂ᵦ hBgen₂ᵦ hD₂ᵦ hpart₂ᵦ hBg1₃ hBgen₃ hD₃ hnt₃ hpart₃ hLgJ hBg1J₂
+
+/-- **M5 with coloured Johnson alignment as a step, without stuck orbits** (stage 14j-6b-1,
+`PLAN-14.md` §14.11 item 5). The restriction composed with `RunsWithin.m5CoreCJProg_ns_jpC`, as
+`RunsWithin.m5StepCJProg_jp` composes `RunsWithin.m5CoreCJProg_jp`. The hypotheses are those of
+`RunsWithin.m5StepCJProg_jp` (for every certificate setting and every `φ`), except:
+* the kernel reduction's charges (`hBk3`, `hBo3`, `hBcr3`, `hB3`) are dropped: Case 3 never runs
+  it, and no orbit is stuck;
+* `Lg` needs only `m · (sIn + 1)`, not `m! · (sIn + 1)`;
+* Case 2b's partition leaves and Case 3's partition structures are colored `t`-partitions with
+  `4t ≤ 3m` (`hpart₂ᵦ`, `hpart₃`), and Case 3 has no twins (`hnt₃`);
+* Case 2b's counts for `y` (`hBgen₂ᵦ`, `hLY₂`) are needed only when `y`'s case is Case 2b.
+
+The answer is correct for the parent; the cost is `rbCost` around M5's, with the work
+`m5CoreWorkNsCJ`; the children are `StepChild |wP| m` with factor `m5CFnsCJ` (no `m!`). -/
+theorem RunsWithin.m5StepCJProg_ns
     (hLY₂ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N - n))),
       IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → (m5Cs X.O n N (N, fs, e)).1 = 2 →
       m5IsA X.O n N (N, fs, e) = false → Case2b.c2bR N n (m5Cs X.O n N (N, fs, e)).2.length
@@ -374,13 +382,13 @@ theorem RunsWithin.m5StepCJProg_ns (hO : MeetsContractOn DV m5Ops X.O)
   -- M5 on the restricted instance
   obtain ⟨fxs, fys, ex, ey, ans', ch, hFx, hFy, hrun', hok', hg', hch⟩ :=
     RunsWithin.m5CoreCJProg_ns_jpC (X := X) (body := body) (sub := sub) (hC := hC) hO hPre hI' hφ
-    halt' hwS h5 (by omega) (by omega) (by omega) B hgs hGG₀ Bk' hsk Bm hsubR hCmono hs hB (by rw
-    [hm]; exact hLg) hst β hBgP hBmem hBkA hBlA hBg hBgk hBgs hBF (hBox hC φ hφ) (hBoy hC φ hφ)
-    (hBg1₁ hC φ hφ) (hD₁ hC φ hφ) (hBg1₂ₐ hC φ hφ) hBgen₂ₐ hBpb hBgm hBlift hBker hsK hBgn (hBg1₂ᵦ
-    hC φ hφ) (hBgen₂ᵦ hC φ hφ) (hD₂ᵦ hC φ hφ) (hpart₂ᵦ hC φ hφ) (hBg1₃ hC φ hφ) (hBgen₃ hC φ hφ)
-    (hD₃ hC φ hφ) (hnt₃ hC φ hφ) (hpart₃ hC φ hφ) (by rw [hm]; exact hLgJ) (hBg1J₂ hC φ hφ) (hLY₂
-    hC φ hφ) (hDJ₂ hC φ hφ) (hu₂ hC φ hφ) (hBg1J₃ hC φ hφ) (hLY₃ hC φ hφ) (hDJ₃ hC φ hφ) (hu₃ hC φ
-    hφ)
+    halt' hwS h5 (by omega) (by omega) (by omega) B hgs hGG₀ Bk' hsk Bm hsubR hCmono hs hB
+    (by rw [hm]; exact hLg) hst β hBgP hBmem hBkA hBlA hBg hBgk hBgs hBF (hBox hC φ hφ) (hBoy hC φ
+    hφ) (hBg1₁ hC φ hφ) (hD₁ hC φ hφ) (hBg1₂ₐ hC φ hφ) hBgen₂ₐ hBpb hBgm hBlift hBker hsK hBgn
+    (hBg1₂ᵦ hC φ hφ) (hBgen₂ᵦ hC φ hφ) (hD₂ᵦ hC φ hφ) (hpart₂ᵦ hC φ hφ) (hBg1₃ hC φ hφ) (hBgen₃ hC φ
+    hφ) (hD₃ hC φ hφ) (hnt₃ hC φ hφ) (hpart₃ hC φ hφ) (by rw [hm]; exact hLgJ) (hBg1J₂ hC φ hφ)
+    (hLY₂ hC φ hφ) (hDJ₂ hC φ hφ) (hu₂ hC φ hφ) (hBg1J₃ hC φ hφ) (hLY₃ hC φ hφ) (hDJ₃ hC φ hφ) (hu₃
+    hC φ hφ)
   -- the restriction around it
   obtain ⟨ans, hrun, hok, hgen⟩ := RunsWithin.restrictBaseProg (X := X) (body := body) (cont :=
     fun I => Main.m5CoreCJProg sub I k st) hOr hPr hIP (s' := sIn) ⟨ans', by rw [hIeq]; exact
@@ -388,6 +396,8 @@ theorem RunsWithin.m5StepCJProg_ns (hO : MeetsContractOn DV m5Ops X.O)
   refine ⟨fxs, fys, ex, ey, ans, ch, ⟨hC, φ, hφ, hFx, hFy⟩, hrun, hok, hgen, ?_⟩
   rw [e1, hm] at hch
   exact hch
+
+end M5StepCJNs
 
 end StepNs
 
