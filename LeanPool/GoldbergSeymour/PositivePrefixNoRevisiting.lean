@@ -481,7 +481,7 @@ private abbrev PositivePrefixParallelVertexUnique.{u_1, u_2}
 
 /-- Swapping the component of a chosen defective vertex exchanges its missing colors. -/
 private abbrev PositivePrefixSwapMissingColors.{u_1, u_2}
-    {V : Type u_1} {E : Type u_2} [Fintype V] [Fintype E] [DecidableEq E]
+    {V : Type u_1} {E : Type u_2} [Fintype V] [Fintype E]
     (G : LooplessMultigraph V E) (k : ℕ) (e0 : E) : Prop :=
   open scoped Classical Sym2 in
   ∀ (X : TreeSequence G e0) (C : Finset (Fin k)) (phi : PartialEdgeColoring E k)
