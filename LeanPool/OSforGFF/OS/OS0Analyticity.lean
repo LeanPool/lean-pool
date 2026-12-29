@@ -402,7 +402,7 @@ lemma gff_cf_slice_entire (f_re f_im : OSforGFF.TestFunction) :
   have hF'_meas : AEStronglyMeasurable
       (fun ω => ContinuousLinearMap.smulRight (1 : ℂ →L[ℂ] ℂ) (b ω * F t₀ ω))
       (muGFF m).toMeasure :=
-    ((ContinuousLinearMap.smulRightL ℂ ℂ ℂ (1 : ℂ →L[ℂ] ℂ)).continuous.measurable.comp
+    ((ContinuousLinearMap.smulRightL ℂ ℂ ℂ ℂ ℂ (1 : ℂ →L[ℂ] ℂ)).continuous.measurable.comp
       (h_b_meas.mul (Complex.continuous_exp.measurable.comp
         (h_a_meas.add (h_b_meas.const_mul t₀))))).aestronglyMeasurable
   -- Bound for derivative norm
