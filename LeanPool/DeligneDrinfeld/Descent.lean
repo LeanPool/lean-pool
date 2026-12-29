@@ -38,7 +38,7 @@ theorem factor_of_kernel (f : V →ₗ[K] E) (l : V →ₗ[K] K) (h : f.ker ≤ 
   change g (f v)=r (f.rangeRestrict v) at hh
   change g (f v)=l v
   rw [hh]
-  simp only [r,LinearMap.comp_apply,LinearEquiv.coe_coe]
+  simp only [r,LinearMap.comp_apply,LinearEquiv.coe_toLinearMap]
   exact congrArg (f.ker.liftQ l h) (f.quotKerEquivRange.symm_apply_apply (f.ker.mkQ v))
 
 theorem nonvanishing {S : Type*} [AddCommGroup S] [Module K S]
@@ -117,7 +117,8 @@ theorem tree_coefficient (t : UniversalEmbedding.Tree α) (w : FreeMonoid α) :
   simp
 /-- The linear functional extracting a word coefficient from the rational associative image. -/
 def coefficient (w : FreeMonoid α) : FreeLieAlgebra ℚ α →ₗ[ℚ] ℚ :=
-  (Finsupp.lapply w).comp ((MonoidAlgebra.coeffLinearEquiv ℚ).toLinearMap.comp embed.toLinearMap)
+  (FunLike.evalLinearMap ℚ (FreeMonoid α →₀ ℚ) w).comp
+    ((MonoidAlgebra.coeffLinearEquiv ℚ).toLinearMap.comp embed.toLinearMap)
 /-- The real scalar extension of the rational word coefficient functional. -/
 def realCoefficient (w : FreeMonoid α) : T (FreeLieAlgebra ℚ α) →ₗ[ℝ] ℝ :=
   TensorProduct.AlgebraTensorModule.lift (LinearMap.smulRight (LinearMap.id : ℝ →ₗ[ℝ] ℝ)
@@ -134,8 +135,8 @@ theorem coefficient_free {wt : α → ℕ} {n : ℕ} {p : FreeLieAlgebra ℝ α}
     rw [free_tree,realCoefficient_tmul,one_mul]
     exact tree_coefficient t w
   | zero => simp
-  | add p q _ _ hp hq => simp only [map_add,hp,hq,MonoidAlgebra.coeff_add,Finsupp.add_apply]
-  | smul s p _ hp => simp only [map_smul,hp,MonoidAlgebra.coeff_smul,Finsupp.smul_apply]
+  | add p q _ _ hp hq => simp only [map_add,hp,hq,MonoidAlgebra.coeff_add,add_apply]
+  | smul s p _ hp => simp only [map_smul,hp,MonoidAlgebra.coeff_smul,smul_apply]
 theorem realCoefficient_tensor (w : FreeMonoid α) (u : T (FreeLieAlgebra ℚ α)) :
     realCoefficient w u=TensorProduct.rid ℚ ℝ ((coefficient w).lTensor ℝ u) := by
   induction u using TensorProduct.inductionOn with

@@ -488,8 +488,8 @@ theorem continuous_rectExtend {a b c d : ℝ} (hab : a ≤ b) (hcd : c ≤ d) {�
     (hΩ : ContinuousOn Ω.uncurry (Icc c d ×ˢ Icc a b)) : Continuous
       (rectExtend hab hcd Ω).uncurry := by
   apply hΩ.comp_continuous
-    (((continuous_subtype_val.comp (continuous_projIcc (h:=hcd))).comp continuous_fst).prodMk
-      ((continuous_subtype_val.comp (continuous_projIcc (h:=hab))).comp continuous_snd))
+    (((continuous_subtypeVal.comp (continuous_projIcc (h:=hcd))).comp continuous_fst).prodMk
+      ((continuous_subtypeVal.comp (continuous_projIcc (h:=hab))).comp continuous_snd))
   intro p
   exact ⟨(projIcc c d hcd p.1).property,(projIcc a b hab p.2).property⟩
 
