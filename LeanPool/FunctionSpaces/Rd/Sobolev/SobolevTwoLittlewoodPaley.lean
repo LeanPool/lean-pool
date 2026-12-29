@@ -12,6 +12,7 @@ public import Mathlib.Analysis.Fourier.Convolution
 public import Mathlib.Analysis.Fourier.LpSpace
 public import Mathlib.Analysis.Distribution.Sobolev
 public import Mathlib.Analysis.FunctionalSpaces.BesselPotentialSpace
+public import TauCeti.Analysis.Sobolev.BesselPotential.Distribution
 
 /-
 Modified for Lean Pool: module names and imports adapted.
@@ -71,19 +72,6 @@ of `J_s U`, also in `ℝ≥0∞` (`BesselPotentialSpace.enorm_toLp_eq`).
 open MeasureTheory Filter Module
 open scoped ENNReal SchwartzMap FourierTransform LineDeriv Real BesselPotentialSpace
 open TemperedDistribution (besselPotential)
-
-namespace BesselPotentialSpace
-
-variable {E F : Type*} [NormedAddCommGroup E] [NormedAddCommGroup F] [InnerProductSpace ℝ E]
-  [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [CompleteSpace F] [NormedSpace ℂ F]
-  {s : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
-
-/-- `‖J_s U‖_p = ‖U‖` in `ℝ≥0∞`, for `U ∈ H^{s,p}(E, F)`: the norm of the Bessel potential space
-is the norm of the `L_p` function `J_s U` (Mathlib's `BesselPotentialSpace.norm_toLp_eq`). -/
-theorem enorm_toLp_eq (U : H^{s, p}(E, F)) : ‖U.toLp‖ₑ = ‖U‖ₑ := by
-  rw [← ofReal_norm, ← ofReal_norm, norm_toLp_eq]
-
-end BesselPotentialSpace
 
 namespace Rd
 
