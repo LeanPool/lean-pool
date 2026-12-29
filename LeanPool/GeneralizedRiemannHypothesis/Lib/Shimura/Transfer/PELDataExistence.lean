@@ -106,7 +106,7 @@ lemma exists_test_function {w₀ w₁ J χ π} {φ : W} (h₂ : φ ∈ levelSpac
   have d := spanOn.mul (D'' := {g | ∃ s, StrictMono (v <| s · |>.1) ∧
     ∃ k l : proIwahori, dualComponent _ g = k.val * diagGL s * l.val}) u₁ o
     (fun | _, ⟨j, rfl⟩, g, p => ⟨(.mk0 N (mod_cast n) * t ·), by
-       simpa [StrictMono, pos_iff_ne_zero, n], j, 1, by
+       simpa [StrictMono, _root_.pos_iff_ne_zero, n], j, 1, by
        simp [↓map_mul, ↓dualComponent_conjAtSplit, ↓MonoidHom.mem_ker.1 p.2,
        dualComponent, invTransposeGL, Equiv.symm, Units.ext_iff, Matrix.map_natCast, map_zero]⟩)
   use b₁ * b₀, mul_assoc b₁ .. ▸ fun m ↦ ⟨(?_ : _ ∈ (levelSpace (π.comp (conjAtSplit w₁))

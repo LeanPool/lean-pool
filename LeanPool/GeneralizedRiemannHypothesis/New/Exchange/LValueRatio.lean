@@ -5,6 +5,7 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 -/
 module
 
+public import Mathlib.Data.Pi.Interval
 public import LeanPool.GeneralizedRiemannHypothesis.New.Seesaw.IndexTypes
 
 -- Adapted for Lean Pool from lsernau/grh-lean, compact edition (72fead1).

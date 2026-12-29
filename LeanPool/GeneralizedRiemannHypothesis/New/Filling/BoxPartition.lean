@@ -715,7 +715,7 @@ section
 omit [StablyUnram E]
 
 lemma HasLevel.minorNorm_pos (h : S₁.HasLevel j' γ₂) : 0 < S₁.minorNorm j' γ₂ := by simp [minorNorm,
-  h.2, pos_iff_ne_zero]
+  h.2, _root_.pos_iff_ne_zero]
 
 lemma HasLevel.inv {S : Filling E 𝔰} {j : Fin (𝔰.ϱ + 2)} {γ} (h : S.HasLevel j γ) : S.HasLevel j
   γ⁻¹ := by
