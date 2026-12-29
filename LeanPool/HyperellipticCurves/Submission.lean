@@ -57,7 +57,7 @@ public theorem problem_main_affine_numberField.{u_1, u_2} :
                 ↥(IsDedekindDomain.HeightOneSpectrum.valuationSubringAtPrime K v))
               fA) →
           ∀ {r : ℕ},
-            2 * r + Ideal.ramificationIdx' (Ideal.under ℤ v.asIdeal) v.asIdeal + 1 <
+            2 * r + Ideal.ramificationIdx v.asIdeal ℤ + 1 <
                 ringChar.{u_1}
                   (IsLocalRing.ResidueField
                     ↥(IsDedekindDomain.HeightOneSpectrum.valuationSubringAtPrime K v)) →

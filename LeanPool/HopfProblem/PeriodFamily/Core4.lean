@@ -768,7 +768,7 @@ private theorem
   apply (PeriodTorusHigherHomology.connectedHomologyZeroEquiv RealTorus₄).injective
   exact
     PeriodTorusHigherHomology.connectedHomologyZeroEquiv_natural
-      (SpecialPeriods.triangleTorusHomeomorph g : C(RealTorus₄, RealTorus₄)) a
+      ((SpecialPeriods.triangleTorusHomeomorph g).toContinuousMap : C(RealTorus₄, RealTorus₄)) a
 
 private def PeriodFamily.Homology.overlapHomologyAction (b : SlitBaseLift) (i : Fin 3) (n : ℕ) :
     SingularMayerVietoris.SingularHomology RealTorus₄ n →ₗ[ℤ]
@@ -931,7 +931,7 @@ attribute [local instance] SpecialPeriods.triangleTorusAction
     SpecialPeriods.triangleTorusAction_continuous in
 private theorem PeriodFamily.Boundary.flatTorusAffine_eq_translation_triangle (j : Elliptic.Kind)
     (v : Lattice) :
-    (Elliptic.flatTorusAffine j v : C(RealTorus₄, RealTorus₄)) =
+    ((Elliptic.flatTorusAffine j v).toContinuousMap : C(RealTorus₄, RealTorus₄)) =
       (PeriodTorusHigherHomology.rightTranslation
             (standardLattice.mkQ ((1 / (j.order : ℝ)) • Elliptic.realCast v))).comp
         (SpecialPeriods.triangleTorusHomeomorph (SpecialPeriods.Triangle.ellipticGenerator j) :
@@ -956,7 +956,7 @@ private theorem
     PeriodFamily.Boundary.flatTorusAffine_homology_triangle (j : Elliptic.Kind) (v : Lattice)
     (n : ℕ) :
     SingularMayerVietoris.singularHomologyMap
-        (Elliptic.flatTorusAffine j v : C(RealTorus₄, RealTorus₄)) n =
+        ((Elliptic.flatTorusAffine j v).toContinuousMap : C(RealTorus₄, RealTorus₄)) n =
       (PeriodFamily.Homology.triangleHomologyEquiv (SpecialPeriods.Triangle.ellipticGenerator j)
           n).toLinearMap := by
   rw [flatTorusAffine_eq_translation_triangle, PeriodTorusHigherHomology.singularHomologyMap_comp,
@@ -995,7 +995,7 @@ private theorem PeriodFamily.Boundary.ellipticWangBoundary_generator_fixed (j : 
   change
     MappingTorusHomology.wangBoundary (Elliptic.flatTorusAffine j v) n a -
         SingularMayerVietoris.singularHomologyMap
-          (Elliptic.flatTorusAffine j v : C(RealTorus₄, RealTorus₄)) n
+          ((Elliptic.flatTorusAffine j v).toContinuousMap : C(RealTorus₄, RealTorus₄)) n
           (MappingTorusHomology.wangBoundary (Elliptic.flatTorusAffine j v) n a) =
       0 at he
   rw [flatTorusAffine_homology_triangle] at he
@@ -1421,7 +1421,7 @@ private theorem PeriodFamily.Homology.intersectionToUpper_comp_piece
     (intersectionToUpper D).comp
         (⟨Subtype.val, continuous_subtypeVal⟩ : C(intersectionPiece D i, familyIntersection D)) =
       (overlapFamilyToUpper D (intersectionIndex i)).comp
-        (intersectionPieceHomeomorph D i : C(_, _)) :=
+        ((intersectionPieceHomeomorph D i).toContinuousMap : C(_, _)) :=
   rfl
 
 private theorem PeriodFamily.Homology.intersectionToLower_comp_piece
@@ -1429,7 +1429,7 @@ private theorem PeriodFamily.Homology.intersectionToLower_comp_piece
     (intersectionToLower D).comp
         (⟨Subtype.val, continuous_subtypeVal⟩ : C(intersectionPiece D i, familyIntersection D)) =
       (overlapFamilyToLower D (intersectionIndex i)).comp
-        (intersectionPieceHomeomorph D i : C(_, _)) :=
+        ((intersectionPieceHomeomorph D i).toContinuousMap : C(_, _)) :=
   rfl
 
 private def PeriodFamily.Homology.upperHomotopyEquiv
@@ -1657,7 +1657,7 @@ private theorem PeriodFamily.Homology.openPartitionHomeomorph_symm_toContinuousM
     [TopologicalSpace X] (U : Fin 3 → TopologicalSpace.Opens X)
     (hdisj : Pairwise fun i j : Fin 3 => Disjoint (U i : Set X) (U j : Set X))
     (hcover : (⋃ i, (U i : Set X)) = Set.univ) :
-    ((openPartitionHomeomorph U hdisj hcover).symm : C(openPartitionSum U, X)) =
+    ((openPartitionHomeomorph U hdisj hcover).symm.toContinuousMap : C(openPartitionSum U, X)) =
       openPartitionSumMap U := by
   apply ContinuousMap.ext
   exact openPartitionHomeomorph_symm_apply U hdisj hcover
@@ -1688,7 +1688,7 @@ private theorem PeriodFamily.Homology.openPartitionHomologyEquiv_symm_apply {X :
           SingularMayerVietoris.singularHomologyMap (openPartitionInclusion U 2) n a.2.2) := by
   change
     SingularMayerVietoris.singularHomologyMap
-        ((openPartitionHomeomorph U hdisj hcover).symm : C(openPartitionSum U, X)) n
+        ((openPartitionHomeomorph U hdisj hcover).symm.toContinuousMap : C(openPartitionSum U, X)) n
         ((tripleSumHomologyEquiv (U 0) (U 1) (U 2) n).symm a) =
       _
   rw [openPartitionHomeomorph_symm_toContinuousMap]
@@ -1899,7 +1899,7 @@ private theorem PeriodFamily.Homology.lowerHomologyEquiv_intersection
           n (intersectionHomologyEquiv D b n a).2.2 := by
   have hidentity :
     SingularMayerVietoris.singularHomologyMap
-        (Homeomorph.refl RealTorus₄ : C(RealTorus₄, RealTorus₄)) n =
+        ((Homeomorph.refl RealTorus₄).toContinuousMap : C(RealTorus₄, RealTorus₄)) n =
       LinearMap.id := by
     change SingularMayerVietoris.singularHomologyMap (ContinuousMap.id RealTorus₄) n = _
     exact PeriodTorusHigherHomology.singularHomologyMap_id RealTorus₄ n

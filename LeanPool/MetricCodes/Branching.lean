@@ -4384,8 +4384,8 @@ theorem coeff_gramPairPolynomial_pivot {r n : ℕ}
       MvPolynomial.coeff_monomial, ite_eq_right_iff, ]
     simpa only [gramPivotExponent, mul_one, one_ne_zero, imp_false, gramSummandExponent, ne_eq]
       using
-      (show gramSummandExponent z k ≠ gramPivotExponent hn z from fun h =>
-        hk ((gramSummandExponent_eq_pivot_iff hn z k).mp h))
+      (show gramPivotExponent hn z ≠ gramSummandExponent z k from fun h =>
+        hk ((gramSummandExponent_eq_pivot_iff hn z k).mp h.symm))
   · simp only [Finset.mem_univ, not_true_eq_false, IsEmpty.forall_iff]
 
 /-- The quadratic integer variable weight used to distinguish the leading Gram monomial. -/
@@ -4640,7 +4640,6 @@ theorem gramPairPolynomial_support_exponent {r n : ℕ}
   have hsum := MvPolynomial.support_sum hd
   obtain ⟨k, _, hk⟩ := Finset.mem_biUnion.mp hsum
   refine ⟨k, ?_⟩
-  symm
   simpa only [gramSummandExponent, MvPolynomial.X, MvPolynomial.monomial_mul_monomial, mul_one,
     MvPolynomial.mem_support_iff, MvPolynomial.coeff_monomial, ne_eq, ite_eq_right_iff, one_ne_zero,
     imp_false, Decidable.not_not] using hk

@@ -231,7 +231,7 @@ theorem condExp_expCell_eq_one {c : Ω → ℝ} {r : ℝ≥0}
   have hXt : Measurable (X t) := ((hX.stronglyAdapted t).mono (𝓕.le t)).measurable
   have hXr : Measurable (X r) := ((hX.stronglyAdapted r).mono (𝓕.le r)).measurable
   have h_meas_diff : Measurable (fun ω ↦ X t ω - X r ω) := hXt.sub hXr
-  have hΔlaw : HasLaw (fun ω ↦ X t ω - X r ω) (gaussianReal 0 (nndist (t : ℝ) (r : ℝ))) P :=
+  have hΔlaw : HasLaw (fun ω ↦ X t ω - X r ω) (gaussianReal 0 (nnDist (t : ℝ) (r : ℝ))) P :=
     hX.hasLaw_sub t r
   have htr : (0 : ℝ) ≤ (t : ℝ) - (r : ℝ) := sub_nonneg.mpr (NNReal.coe_le_coe.mpr hrt)
   set ft : Ω → ℝ := fun ω ↦ Real.exp (c ω * (X t ω - X r ω)) with hftdef
@@ -314,7 +314,7 @@ lemma integrable_cellIncrement {c : Ω → ℝ} (hc_meas : Measurable c) {K : �
       - (c ω) ^ 2 * (NNReal.toReal q - NNReal.toReal p) / 2)) P := by
   have hXq : Measurable (X q) := ((hX.stronglyAdapted q).mono (𝓕.le q)).measurable
   have hXp : Measurable (X p) := ((hX.stronglyAdapted p).mono (𝓕.le p)).measurable
-  have hΔlaw : HasLaw (fun ω ↦ X q ω - X p ω) (gaussianReal 0 (nndist (q : ℝ) (p : ℝ))) P :=
+  have hΔlaw : HasLaw (fun ω ↦ X q ω - X p ω) (gaussianReal 0 (nnDist (q : ℝ) (p : ℝ))) P :=
     hX.hasLaw_sub q p
   have hpqr : (0 : ℝ) ≤ NNReal.toReal q - NNReal.toReal p :=
       sub_nonneg.mpr (NNReal.coe_le_coe.mpr hpq)
@@ -452,7 +452,7 @@ theorem mul_cellExp_isMartingale {M : ℝ≥0 → Ω → ℝ} (hM : Martingale M
             - (c ω) ^ 2 * (NNReal.toReal (min q t) - NNReal.toReal p) / 2) := by
         funext ω; rw [cellExp, min_eq_left hpt]
       have hΔlaw : HasLaw (fun ω ↦ X (min q t) ω - X p ω)
-          (gaussianReal 0 (nndist ((min q t : ℝ≥0) : ℝ) ((p : ℝ≥0) : ℝ))) P :=
+          (gaussianReal 0 (nnDist ((min q t : ℝ≥0) : ℝ) ((p : ℝ≥0) : ℝ))) P :=
         hX.hasLaw_sub (min q t) p
       have hindepΔ : IndepFun (M p) (fun ω ↦ X (min q t) ω - X p ω) P :=
         Indep.symm (indep_of_indep_of_le_right (hX.indep p (min q t) hpqt)

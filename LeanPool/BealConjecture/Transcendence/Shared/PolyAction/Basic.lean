@@ -88,11 +88,11 @@ lemma monoEval_X (m : σ →₀ ℕ) :
   rw [monomial_eq, map_one, one_mul, monoEval]
 
 lemma bind₁_monomial_eq (f : τ → MvPolynomial σ R) (m : τ →₀ ℕ) (c : R) :
-    bind₁ f (monomial m c) = C c * monoEval m f :=
-  bind₁_monomial f m c
+    aeval f (monomial m c) = C c * monoEval m f :=
+  aeval_monomial f m c
 
 lemma bind₁_monomial_one (f : τ → MvPolynomial σ R) (m : τ →₀ ℕ) :
-    bind₁ f (monomial m 1) = monoEval m f := by
+    aeval f (monomial m 1) = monoEval m f := by
   rw [bind₁_monomial_eq, map_one, one_mul]
 
 lemma sum_monomial_coeff_on [Fintype I] (idx : I → σ →₀ ℕ)
@@ -149,7 +149,7 @@ lemma ClosedOn.map (h : ClosedOn out inp f) (φ : R →+* S) :
 
 lemma ClosedOn.bind (h : ClosedOn out inp f) {p : MvPolynomial τ R}
     (hp : ∀ m ∈ p.support, m ∈ Set.range out) :
-    ∀ m ∈ (bind₁ f p).support, m ∈ Set.range inp := by
+    ∀ m ∈ (aeval f p).support, m ∈ Set.range inp := by
   intro m hm
   rw [p.as_sum, map_sum, mem_support_iff, coeff_sum] at hm
   obtain ⟨n, hn, hnm⟩ := Finset.exists_ne_zero_of_sum_ne_zero hm
@@ -159,7 +159,7 @@ lemma ClosedOn.bind (h : ClosedOn out inp f) {p : MvPolynomial τ R}
 
 lemma ClosedOn.comp (h : ClosedOn out inp f) {inp' : K → υ →₀ ℕ}
     {g : σ → MvPolynomial υ R} (hg : ClosedOn inp inp' g) :
-    ClosedOn out inp' (fun i => bind₁ g (f i)) := by
+    ClosedOn out inp' (fun i => aeval g (f i)) := by
   intro i
   rw [← map_monoEval]
   exact hg.bind (h i)
@@ -167,7 +167,7 @@ lemma ClosedOn.comp (h : ClosedOn out inp f) {inp' : K → υ →₀ ℕ}
 lemma coeff_bind₁_of_support [Fintype I] (hi : Function.Injective out)
     {p : MvPolynomial τ R} (hp : ∀ m ∈ p.support, m ∈ Set.range out)
     (f : τ → MvPolynomial σ R) (m : σ →₀ ℕ) :
-    coeff m (bind₁ f p) = ∑ i, coeff (out i) p * coeff m (monoEval (out i) f) := by
+    coeff m (aeval f p) = ∑ i, coeff (out i) p * coeff m (monoEval (out i) f) := by
   conv_lhs => rw [← sum_monomial_coeff_on out hi p hp]
   simp_rw [map_sum, coeff_sum, bind₁_monomial_eq, coeff_C_mul]
 
@@ -175,7 +175,7 @@ lemma coeff_vecMul_subMat [Fintype I] (hi : Function.Injective out)
     {p : MvPolynomial τ R} (hp : ∀ m ∈ p.support, m ∈ Set.range out)
     (inp : J → σ →₀ ℕ) (f : τ → MvPolynomial σ R) :
     (fun i => coeff (out i) p) ᵥ* subMat out inp f =
-      fun j => coeff (inp j) (bind₁ f p) := by
+      fun j => coeff (inp j) (aeval f p) := by
   funext j
   exact (coeff_bind₁_of_support hi hp f (inp j)).symm
 
@@ -189,13 +189,13 @@ lemma subMat_mul_apply_of_support (hi : Function.Injective inp) {i : I}
     (h : ∀ m ∈ (monoEval (out i) f).support, m ∈ Set.range inp)
     (inp' : K → υ →₀ ℕ) (g : σ → MvPolynomial υ R) (j : K) :
     (subMat out inp f * subMat inp inp' g) i j =
-      subMat out inp' (fun k => bind₁ g (f k)) i j := by
+      subMat out inp' (fun k => aeval g (f k)) i j := by
   rw [subMat_apply, ← map_monoEval]
   exact (coeff_bind₁_of_support hi h g (inp' j)).symm
 
 lemma subMat_mul_of_closed (hi : Function.Injective inp)
     (h : ClosedOn out inp f) (inp' : K → υ →₀ ℕ) (g : σ → MvPolynomial υ R) :
-    subMat out inp f * subMat inp inp' g = subMat out inp' (fun k => bind₁ g (f k)) := by
+    subMat out inp f * subMat inp inp' g = subMat out inp' (fun k => aeval g (f k)) := by
   ext i j
   exact subMat_mul_apply_of_support hi (h i) inp' g j
 
@@ -237,20 +237,20 @@ lemma map_affine (φ : R →+* S) (i : τ) :
   simp [affine]
 
 lemma bind₁_affine (g : σ → MvPolynomial υ R) (i : τ) :
-    bind₁ g (affine M b i) = (M.map C *ᵥ g) i + C (b i) :=
+    aeval g (affine M b i) = (M.map C *ᵥ g) i + C (b i) :=
   eval₂Hom_affine M b C g i
 
 lemma bind₁_affine_affine [Fintype υ] (N : Matrix σ υ R) (c : σ → R) (i : τ) :
-    bind₁ (affine N c) (affine M b i) =
+    aeval (affine N c) (affine M b i) =
       affine (M * N) (M *ᵥ c + b) i := by
   rw [bind₁_affine]
   simp [affine_eq, Matrix.mulVec_add, Matrix.map_mul, RingHom.map_mulVec,
     add_assoc]
 
 lemma bind₁_affine_comp [Fintype υ] (N : Matrix σ υ R) (c : σ → R) (p : MvPolynomial τ R) :
-    bind₁ (affine N c) (bind₁ (affine M b) p) =
-      bind₁ (affine (M * N) (M *ᵥ c + b)) p := by
-  simp_rw [bind₁_bind₁, bind₁_affine_affine]
+    aeval (affine N c) (aeval (affine M b) p) =
+      aeval (affine (M * N) (M *ᵥ c + b)) p := by
+  simp_rw [comp_aeval_apply, bind₁_affine_affine]
 
 @[simp] lemma affine_one [DecidableEq σ] :
     affine (1 : Matrix σ σ R) 0 = X := by
@@ -307,7 +307,7 @@ lemma totalDegree_affine_le (i : τ) :
   rcases (mem_support_affine ..).mp hm with ⟨j, rfl, -⟩|⟨rfl, -⟩ <;> simp
 
 lemma totalDegree_bind₁_affine_le (p : MvPolynomial τ R) :
-    (bind₁ (affine M b) p).totalDegree ≤ p.totalDegree := by
+    (aeval (affine M b) p).totalDegree ≤ p.totalDegree := by
   simpa using totalDegree_bind₁_le (totalDegree_affine_le M b) p
 
 end affine
@@ -396,11 +396,11 @@ lemma fromCoeffs_affMat (m : Mon τ d) :
 variable {d} [Finite τ]
 
 lemma coeffVec_bind₁_affine {p : MvPolynomial τ R} (hp : p.totalDegree ≤ d) :
-    coeffVec d (bind₁ (affine M b) p) = coeffVec d p ᵥ* affMat d M b :=
+    coeffVec d (aeval (affine M b) p) = coeffVec d p ᵥ* affMat d M b :=
   (coeff_vecMul_subMat Mon.val_injective (totalDegree_le_iff_Mon.mp hp) _ _).symm
 
 lemma bind₁_affine_fromCoeffs (c : Mon τ d → R) :
-    bind₁ (affine M b) (fromCoeffs c) = fromCoeffs (c ᵥ* affMat d M b) := by
+    aeval (affine M b) (fromCoeffs c) = fromCoeffs (c ᵥ* affMat d M b) := by
   apply coeffVec_ext ((totalDegree_bind₁_affine_le M b _).trans (totalDegree_fromCoeffs c))
     (totalDegree_fromCoeffs _)
   rw [coeffVec_bind₁_affine M b (totalDegree_fromCoeffs c),

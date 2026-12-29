@@ -672,13 +672,13 @@ theorem spectralRadius_eq_one_and_isPrimitive_of_transferMatrix_shifted_trace
       (transferMatrix_hasEigenvalue_iff T z).mp hz
     have hzSpec : z ∈ spectrum ℂ M.toLin' :=
       Module.End.hasEigenvalue_iff_mem_spectrum.mp hzM
-    simpa [M, Matrix.spectrum_toLin'] using hzSpec
+    simpa [M, Matrix.spectrum_mulVecLin] using hzSpec
   have h1M : (1 : ℂ) ∈ spectrum ℂ M := by
     have : (1 : ℂ) ∈ spectrum ℂ M \ {0} := by rw [hnonzero]; simp
     exact this.1
   have h1EigM : Module.End.HasEigenvalue M.toLin' (1 : ℂ) := by
     rw [Module.End.hasEigenvalue_iff_mem_spectrum]
-    simpa [Matrix.spectrum_toLin'] using h1M
+    simpa [Matrix.spectrum_mulVecLin] using h1M
   have h1EigT : Module.End.HasEigenvalue T (1 : ℂ) := by
     exact (transferMatrix_hasEigenvalue_iff T 1).mpr h1EigM
   have hspecCont :

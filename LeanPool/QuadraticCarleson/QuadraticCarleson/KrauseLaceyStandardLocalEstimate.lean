@@ -179,10 +179,9 @@ theorem energyStandardSourceTailMaximal_le_prefix
       J.carrier ⊆ K.carrier ∨ K.carrier ⊆ J.carrier ∨ Disjoint J.carrier K.carrier)
     (N : Finset RealInterval) (hN : N ⊆ energyStandardIntervals S f I₀ k₀ s scale) (x : ℝ) :
     energyStandardSourceTailMaximal S f I₀ k₀ s scale N x ≤
-      2 * energyStandardGenerationPrefixMaximal S f I₀ k₀ s scale N x := by
+      2 * energyStandardGenerationPrefixMaximal S f I₀ k₀ s scale N x :=
   have : Nonempty {ell : ℤ // k₀ + s ≤ ell} := ⟨⟨k₀ + s, le_rfl⟩⟩
-  exact ciSup_le fun ell ↦
-    norm_energyStandard_tailAction_le_prefix I₀ k₀ s scale hlam N hN ell.val x
+  ciSup_le fun ell ↦ norm_energyStandard_tailAction_le_prefix I₀ k₀ s scale hlam N hN ell.val x
 
 theorem energyStandardSourceTailMaximal_nonneg
     {S : Finset RealInterval} {f : ℝ → ℂ} (I₀ : RealInterval) (k₀ s : ℤ)

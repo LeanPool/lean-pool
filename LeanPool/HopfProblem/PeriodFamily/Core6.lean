@@ -2118,7 +2118,8 @@ private theorem
     (F : C(MappingTorus.Torus f, MappingTorus.Torus g)) (G : ℝ → C(X, Y))
     (hF : ∀ (t : ℝ) (x : X), F (MappingTorus.mk f (t, x)) = MappingTorus.mk g (-t, G t x)) :
     (reflectionIntersectionMap f g F G hF).comp (PeriodFamily.Boundary.lowerComponentFibre f) =
-      (PeriodFamily.Boundary.upperComponentFibre g).comp ((g.symm : C(Y, Y)).comp (G (1 / 4))) := by
+      (PeriodFamily.Boundary.upperComponentFibre g).comp ((g.symm.toContinuousMap : C(Y, Y)).comp
+          (G (1 / 4))) := by
   apply ContinuousMap.ext
   intro x
   apply Subtype.ext
@@ -2135,7 +2136,8 @@ private theorem
     (F : C(MappingTorus.Torus f, MappingTorus.Torus g)) (G : ℝ → C(X, Y))
     (hF : ∀ (t : ℝ) (x : X), F (MappingTorus.mk f (t, x)) = MappingTorus.mk g (-t, G t x)) :
     (reflectionIntersectionMap f g F G hF).comp (PeriodFamily.Boundary.upperComponentFibre f) =
-      (PeriodFamily.Boundary.lowerComponentFibre g).comp ((g.symm : C(Y, Y)).comp (G (3 / 4))) := by
+      (PeriodFamily.Boundary.lowerComponentFibre g).comp ((g.symm.toContinuousMap : C(Y, Y)).comp
+          (G (3 / 4))) := by
   apply ContinuousMap.ext
   intro x
   apply Subtype.ext
@@ -2177,7 +2179,8 @@ private theorem PeriodFamily.Boundary.EllipticCapProduct.reflectionIntersectionC
     (hF : ∀ (t : ℝ) (x : X), F (MappingTorus.mk f (t, x)) = MappingTorus.mk g (-t, G t x)) (n : ℕ)
     (a : SingularMayerVietoris.SingularHomology X n) :
     reflectionIntersectionComparison f g F G hF n (a, 0) =
-      (0, SingularMayerVietoris.singularHomologyMap ((g.symm : C(Y, Y)).comp (G (1 / 4))) n a) := by
+      (0, SingularMayerVietoris.singularHomologyMap ((g.symm.toContinuousMap : C(Y, Y)).comp
+          (G (1 / 4))) n a) := by
   rw [reflectionIntersectionComparison_apply,
     PeriodFamily.Boundary.intersectionHomologyEquiv_symm_lower, ← LinearMap.comp_apply, ←
     PeriodTorusHigherHomology.singularHomologyMap_comp, reflectionIntersectionMap_lower,
@@ -2190,7 +2193,8 @@ private theorem PeriodFamily.Boundary.EllipticCapProduct.reflectionIntersectionC
     (hF : ∀ (t : ℝ) (x : X), F (MappingTorus.mk f (t, x)) = MappingTorus.mk g (-t, G t x)) (n : ℕ)
     (a : SingularMayerVietoris.SingularHomology X n) :
     reflectionIntersectionComparison f g F G hF n (0, a) =
-      (SingularMayerVietoris.singularHomologyMap ((g.symm : C(Y, Y)).comp (G (3 / 4))) n a, 0) := by
+      (SingularMayerVietoris.singularHomologyMap ((g.symm.toContinuousMap : C(Y, Y)).comp
+          (G (3 / 4))) n a, 0) := by
   rw [reflectionIntersectionComparison_apply,
     PeriodFamily.Boundary.intersectionHomologyEquiv_symm_upper, ← LinearMap.comp_apply, ←
     PeriodTorusHigherHomology.singularHomologyMap_comp, reflectionIntersectionMap_upper,
@@ -2203,8 +2207,10 @@ private theorem PeriodFamily.Boundary.EllipticCapProduct.reflectionIntersectionC
     (hF : ∀ (t : ℝ) (x : X), F (MappingTorus.mk f (t, x)) = MappingTorus.mk g (-t, G t x)) (n : ℕ)
     (a b : SingularMayerVietoris.SingularHomology X n) :
     reflectionIntersectionComparison f g F G hF n (a, b) =
-      (SingularMayerVietoris.singularHomologyMap ((g.symm : C(Y, Y)).comp (G (3 / 4))) n b,
-        SingularMayerVietoris.singularHomologyMap ((g.symm : C(Y, Y)).comp (G (1 / 4))) n a) := by
+      (SingularMayerVietoris.singularHomologyMap ((g.symm.toContinuousMap : C(Y, Y)).comp
+          (G (3 / 4))) n b,
+        SingularMayerVietoris.singularHomologyMap ((g.symm.toContinuousMap : C(Y, Y)).comp
+            (G (1 / 4))) n a) := by
   have hab : (a, b) = (a, (0 : SingularMayerVietoris.SingularHomology X n)) + (0, b) := by
     ext <;> simp
   rw [hab, map_add, reflectionIntersectionComparison_lower,
@@ -2251,9 +2257,11 @@ private theorem PeriodFamily.Boundary.EllipticCapProduct.reflection_boundaryCoor
     (a : SingularMayerVietoris.SingularHomology (MappingTorus.Torus f) (n + 1)) :
     MappingTorusHomology.boundaryCoordinates g n
         (SingularMayerVietoris.singularHomologyMap F (n + 1) a) =
-      (SingularMayerVietoris.singularHomologyMap ((g.symm : C(Y, Y)).comp (G (3 / 4))) n
+      (SingularMayerVietoris.singularHomologyMap ((g.symm.toContinuousMap : C(Y, Y)).comp
+          (G (3 / 4))) n
           (MappingTorusHomology.wangBoundary f n a),
-        -SingularMayerVietoris.singularHomologyMap ((g.symm : C(Y, Y)).comp (G (1 / 4))) n
+        -SingularMayerVietoris.singularHomologyMap ((g.symm.toContinuousMap : C(Y, Y)).comp
+            (G (1 / 4))) n
             (MappingTorusHomology.wangBoundary f n a)) := by
   rw [reflection_boundaryCoordinates_comparison f g F G hF, reflectionIntersectionComparison_pair,
     map_neg]
@@ -2265,7 +2273,8 @@ private theorem PeriodFamily.Boundary.EllipticCapProduct.wangBoundary_timeReflec
     (a : SingularMayerVietoris.SingularHomology (MappingTorus.Torus f) (n + 1)) :
     MappingTorusHomology.wangBoundary g n
         (SingularMayerVietoris.singularHomologyMap F (n + 1) a) =
-      -SingularMayerVietoris.singularHomologyMap ((g.symm : C(Y, Y)).comp (G (3 / 4))) n
+      -SingularMayerVietoris.singularHomologyMap ((g.symm.toContinuousMap : C(Y, Y)).comp
+          (G (3 / 4))) n
           (MappingTorusHomology.wangBoundary f n a) := by
   change
     -(MappingTorusHomology.boundaryCoordinates g n
@@ -2280,7 +2289,8 @@ private theorem PeriodFamily.Boundary.EllipticCapProduct.wangBoundary_timeReflec
     (h : C(X, Y)) (n : ℕ)
     (a : SingularMayerVietoris.SingularHomology (MappingTorus.Torus f) (n + 1))
     (hquarter :
-      SingularMayerVietoris.singularHomologyMap ((g.symm : C(Y, Y)).comp (G (3 / 4))) n
+      SingularMayerVietoris.singularHomologyMap ((g.symm.toContinuousMap : C(Y, Y)).comp
+          (G (3 / 4))) n
           (MappingTorusHomology.wangBoundary f n a) =
         SingularMayerVietoris.singularHomologyMap h n (MappingTorusHomology.wangBoundary f n a)) :
     MappingTorusHomology.wangBoundary g n
@@ -2403,7 +2413,7 @@ private theorem
       SingularMayerVietoris.SingularHomology (Elliptic.HigherHomology.mappingTorusModel j)
         (n + 1)) :
     SingularMayerVietoris.singularHomologyMap
-        ((Elliptic.HigherHomology.fibreTorusHomeomorph j).symm : C(_, _)) n
+        ((Elliptic.HigherHomology.fibreTorusHomeomorph j).symm.toContinuousMap : C(_, _)) n
         (MappingTorusHomology.wangBoundary (Elliptic.HigherHomology.fibreTorusHomeomorph j).symm n
           a) =
       MappingTorusHomology.wangBoundary (Elliptic.HigherHomology.fibreTorusHomeomorph j).symm n
@@ -2418,7 +2428,7 @@ private theorem
   change
     MappingTorusHomology.wangBoundary (Elliptic.HigherHomology.fibreTorusHomeomorph j).symm n a -
         SingularMayerVietoris.singularHomologyMap
-          ((Elliptic.HigherHomology.fibreTorusHomeomorph j).symm : C(_, _)) n
+          ((Elliptic.HigherHomology.fibreTorusHomeomorph j).symm.toContinuousMap : C(_, _)) n
           (MappingTorusHomology.wangBoundary (Elliptic.HigherHomology.fibreTorusHomeomorph j).symm
             n a) =
       0 at h
@@ -2430,7 +2440,8 @@ private theorem PeriodFamily.Boundary.EllipticCapProduct.affine_symm_capSectionF
       SingularMayerVietoris.SingularHomology (Elliptic.HigherHomology.mappingTorusModel j)
         (n + 1)) :
     SingularMayerVietoris.singularHomologyMap
-        (((Elliptic.flatTorusAffine j j.twist).symm : C(RealTorus₄, RealTorus₄)).comp
+        (((Elliptic.flatTorusAffine j j.twist).symm.toContinuousMap : C(RealTorus₄,
+            RealTorus₄)).comp
           (capSectionFibre j s))
         n
         (MappingTorusHomology.wangBoundary (Elliptic.HigherHomology.fibreTorusHomeomorph j).symm n
@@ -2439,7 +2450,7 @@ private theorem PeriodFamily.Boundary.EllipticCapProduct.affine_symm_capSectionF
         (MappingTorusHomology.wangBoundary (Elliptic.HigherHomology.fibreTorusHomeomorph j).symm n
           a) := by
   have hmap :
-    ((Elliptic.flatTorusAffine j j.twist).symm : C(RealTorus₄, RealTorus₄)).comp
+    ((Elliptic.flatTorusAffine j j.twist).symm.toContinuousMap : C(RealTorus₄, RealTorus₄)).comp
         (capSectionFibre j s) =
       (capSectionFibre j (s - 1)).comp
         ((Elliptic.HigherHomology.fibreTorusHomeomorph j).symm :
@@ -3702,7 +3713,7 @@ private theorem PeriodFamily.Boundary.EllipticCapKernelWang.surfaceCover_split (
               (SpecialPeriods.EllipticFilling.specialLocalData j).centralPeriod :
             C(_, _)).comp
         ((surfaceCover j).comp
-          ((Elliptic.HigherHomology.splitFlatTorusHomeomorph j).symm : C(_, _))) =
+          ((Elliptic.HigherHomology.splitFlatTorusHomeomorph j).symm.toContinuousMap : C(_, _))) =
       MappingTorusHomology.Covering.productCover j.order
         (Elliptic.HigherHomology.fibreTorusHomeomorph j)
         (Elliptic.HigherHomology.fibreTorusHomeomorph_pow_order j) := by
@@ -3740,7 +3751,8 @@ private theorem PeriodFamily.Boundary.EllipticCapKernelWang.surfaceCover_split_h
         (SpecialPeriods.EllipticFilling.specialLocalData j).centralPeriod n
         (SingularMayerVietoris.singularHomologyMap (surfaceCover j) n
           (SingularMayerVietoris.singularHomologyMap
-            ((Elliptic.HigherHomology.splitFlatTorusHomeomorph j).symm : C(_, _)) n a)) =
+            ((Elliptic.HigherHomology.splitFlatTorusHomeomorph j).symm.toContinuousMap : C(_, _)) n
+                a)) =
       MappingTorusHomology.Covering.productCoverHomology j.order
         (Elliptic.HigherHomology.fibreTorusHomeomorph j)
         (Elliptic.HigherHomology.fibreTorusHomeomorph_pow_order j) n a := by
@@ -3763,7 +3775,7 @@ private theorem
         (SpecialPeriods.EllipticFilling.specialLocalData j).centralPeriod n
         (SingularMayerVietoris.singularHomologyMap (surfaceCover j) n
           (SingularMayerVietoris.singularHomologyMap
-            ((Elliptic.HigherHomology.splitFlatTorusHomeomorph j).symm : C(_, _)) n
+            ((Elliptic.HigherHomology.splitFlatTorusHomeomorph j).symm.toContinuousMap : C(_, _)) n
             (PeriodTorusHigherHomology.circleSectionHomology
               (PeriodTorusHigherHomology.ProductTorus 3) n a))) =
       MappingTorusHomology.fibreHomologyMap (Elliptic.HigherHomology.fibreTorusHomeomorph j).symm
@@ -3779,7 +3791,8 @@ private theorem PeriodFamily.Boundary.EllipticCapKernelWang.surfaceCover_split_c
           (SpecialPeriods.EllipticFilling.specialLocalData j).centralPeriod (n + 1)
           (SingularMayerVietoris.singularHomologyMap (surfaceCover j) (n + 1)
             (SingularMayerVietoris.singularHomologyMap
-              ((Elliptic.HigherHomology.splitFlatTorusHomeomorph j).symm : C(_, _)) (n + 1)
+              ((Elliptic.HigherHomology.splitFlatTorusHomeomorph j).symm.toContinuousMap : C(_, _))
+                  (n + 1)
               (PeriodTorusHigherHomology.positiveCircleCross
                 (PeriodTorusHigherHomology.ProductTorus 3) n a)))) =
       Elliptic.HigherHomology.fibreHomologyNorm j n a := by
@@ -4879,7 +4892,8 @@ private def PeriodFamily.CapKernelShear.threeHeadMap
       (PeriodTorusHigherHomology.CircleTopology.Circle) ×
         ((PeriodTorusHigherHomology.CircleTopology.Circle) ×
           PeriodTorusHigherHomology.ProductTorus 2)) :=
-  (threeSwapCoordinates : C(_, _)).comp ((shearOn 3 χ).comp (threeSwapCoordinates.symm : C(_, _)))
+  (threeSwapCoordinates.toContinuousMap : C(_, _)).comp ((shearOn 3 χ).comp
+      (threeSwapCoordinates.symm.toContinuousMap : C(_, _)))
 
 private theorem PeriodFamily.CapKernelShear.threeHeadMap_fst
     (χ :
@@ -4896,8 +4910,8 @@ private theorem PeriodFamily.CapKernelShear.threeSwapCoordinates_shear
     (χ :
       C(PeriodTorusHigherHomology.ProductTorus 3,
         (PeriodTorusHigherHomology.CircleTopology.Circle))) :
-    (threeSwapCoordinates : C(_, _)).comp (shearOn 3 χ) =
-      (threeHeadMap χ).comp (threeSwapCoordinates : C(_, _)) := by
+    (threeSwapCoordinates.toContinuousMap : C(_, _)).comp (shearOn 3 χ) =
+      (threeHeadMap χ).comp (threeSwapCoordinates.toContinuousMap : C(_, _)) := by
   apply ContinuousMap.ext
   intro p
   change

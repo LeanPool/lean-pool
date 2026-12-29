@@ -118,7 +118,7 @@ private theorem Degree.BasedDiskLifting.exists_based_disk_lift {V : Type*} [Norm
   let F := SpecialPeriods.Threefold.SphereHomologyEquivalence.sphereMap x
   let e := Degree.DiskCube.homeomorph L
   let q : GenLoop (Fin 6) SpecialPeriods.Threefold.Space (F SixSphereCube.sphereBasePoint) :=
-    ⟨u.comp (e.symm : C(_, _)), fun z hz =>
+    ⟨u.comp (e.symm.toContinuousMap : C(_, _)), fun z hz =>
       hu (e.symm z) ((Degree.DiskCube.symm_boundary_iff L z).mpr hz)⟩
   obtain ⟨a, ha⟩ := (Degree.sphereMap_piSix_bijective x).2 ⟦q⟧
   obtain ⟨p, hp⟩ := Quotient.exists_rep a
@@ -519,9 +519,9 @@ private theorem Degree.Sphere.real_unitSphere_finite : (Metric.sphere (0 : ℝ) 
 
 private theorem Degree.Sphere.homotopic_const_of_homeomorph {Z W X : Type} [TopologicalSpace Z]
     [TopologicalSpace W] [TopologicalSpace X] (e : Z ≃ₜ W) (u : C(Z, X)) (x : X)
-    (h : (u.comp (e.symm : C(W, Z))).Homotopic (ContinuousMap.const W x)) :
+    (h : (u.comp (e.symm.toContinuousMap : C(W, Z))).Homotopic (ContinuousMap.const W x)) :
     u.Homotopic (ContinuousMap.const Z x) := by
-  have hh := h.comp (ContinuousMap.Homotopic.refl (e : C(Z, W)))
+  have hh := h.comp (ContinuousMap.Homotopic.refl (e.toContinuousMap : C(Z, W)))
   convert hh using 1
   · apply ContinuousMap.ext
     intro z
@@ -562,7 +562,7 @@ private theorem Degree.Sphere.boundary_homotopic_const_of_pi {V : Type} [NormedA
             dsimp [n]
             omega)
       let e := Degree.UnitSphereEquiv.homeomorph L
-      let v : C(Degree.SphereCube.Sphere n, X) := u.comp (e.symm : C(_, _))
+      let v : C(Degree.SphereCube.Sphere n, X) := u.comp (e.symm.toContinuousMap : C(_, _))
       let := hpi n hn hnd (v (Degree.SphereCube.point n))
       obtain ⟨H⟩ := Degree.SphereCube.homotopicRel_const_of_subsingleton hn v
       have hstart : v.Homotopic (ContinuousMap.const _ (v (Degree.SphereCube.point n))) :=
@@ -619,12 +619,13 @@ private theorem Degree.CylinderFilling.exists_filling {V X : Type} [NormedAddCom
   let e := Degree.CylinderBall.boundaryHomeomorph (V := V)
   let u :=
     b.comp
-      (e.symm : C(Degree.DiskCylinder.Sphere (E := ℝ × V), Degree.CylinderBall.boundary (V := V)))
+      (e.symm.toContinuousMap : C(Degree.DiskCylinder.Sphere (E :=
+          ℝ × V), Degree.CylinderBall.boundary (V := V)))
   have hdim : Module.finrank ℝ (ℝ × V) ≤ d := by
     simpa only [Module.finrank_prod, Module.finrank_self, Nat.add_comm] using hd
   obtain ⟨v, hv, _⟩ := Degree.Sphere.exists_boundary_extension_of_pi hpi hdim u x
   let G : C((unitInterval) × Degree.DiskCylinder.Disk (E := V), X) :=
-    v.comp (Degree.CylinderBall.homeomorph (V := V) : C(_, _))
+    v.comp ((Degree.CylinderBall.homeomorph (V := V)).toContinuousMap : C(_, _))
   have hb (p : Degree.CylinderBall.boundary (V := V)) : G p.val = b p := by
     change v (Degree.DiskCylinder.boundaryToDisk (Degree.CylinderBall.boundaryHomeomorph p)) = b p
     exact
@@ -1450,9 +1451,9 @@ private theorem
           K (t, p.val) = J (t, p) := by
   let e := Degree.CylinderBall.homeomorph (V := V)
   let b := Degree.CylinderBall.boundaryHomeomorph (V := V)
-  let f' : C(Degree.DiskCylinder.Disk (E := ℝ × V), Y) := f.comp (e.symm : C(_, _))
+  let f' : C(Degree.DiskCylinder.Disk (E := ℝ × V), Y) := f.comp (e.symm.toContinuousMap : C(_, _))
   let J' : C((unitInterval) × Degree.DiskCylinder.Sphere (E := ℝ × V), Y) :=
-    J.comp ((ContinuousMap.id (unitInterval)).prodMap (b.symm : C(_, _)))
+    J.comp ((ContinuousMap.id (unitInterval)).prodMap (b.symm.toContinuousMap : C(_, _)))
   have h0' : ∀ s, J' (0, s) = f' (Degree.DiskCylinder.boundaryToDisk s) := fun s => h0 (b.symm s)
   let H := Degree.DiskCylinder.extend f' J' h0'
   let K : C((unitInterval) × ((unitInterval) × Degree.DiskCylinder.Disk (E := V)), Y) :=
@@ -2030,7 +2031,7 @@ private theorem Degree.SphereBasepoint.exists_adjustment {Y : Type*} [Topologica
     exact P.source.trans (congrArg u (SixSphereCube.cubeSphereMap_boundary _ hs)).symm
   let W := Degree.DiskCylinder.extend f side h0
   let C : C((unitInterval) × (Fin 6 → (unitInterval)), Y) :=
-    W.comp ((ContinuousMap.id (unitInterval)).prodMap (e.symm : C(_, _)))
+    W.comp ((ContinuousMap.id (unitInterval)).prodMap (e.symm.toContinuousMap : C(_, _)))
   have hCboundary (t : (unitInterval)) (z : Fin 6 → (unitInterval))
     (hz : z ∈ Cube.boundary (Fin 6)) : C (t, z) = P t := by
     let s : Degree.DiskCylinder.Sphere (E := V) :=
@@ -4447,7 +4448,8 @@ private theorem MorseCancel.same_image_sphere_maps_unit {Y : Type} [TopologicalS
           k • SingularMayerVietoris.singularHomologyMap α 2 := by
   let e : (Smale.Hemisphere.Sphere 2) ≃ₜ (Smale.Hemisphere.Sphere 2) :=
     hβ.toHomeomorph.trans ((Homeomorph.setCongr hrange).trans hα.toHomeomorph.symm)
-  have heq : α.comp (e : C((Smale.Hemisphere.Sphere 2), (Smale.Hemisphere.Sphere 2))) = β := by
+  have heq : α.comp (e.toContinuousMap : C((Smale.Hemisphere.Sphere 2),
+      (Smale.Hemisphere.Sphere 2))) = β := by
     apply ContinuousMap.ext
     intro x
     have hh :=
@@ -5723,7 +5725,7 @@ private theorem MorseCancel.choose_prescribed_normal_passage {E M Y N : Type} [N
             (Smale.LinearSphereAction.sphereMap L.toContinuousLinearMap L.injective) 2 =
           k •
             SingularMayerVietoris.singularHomologyMap
-              (e : C((Smale.Hemisphere.Sphere 2), Metric.sphere (0 : N) 1)) 2 := by
+              (e.toContinuousMap : C((Smale.Hemisphere.Sphere 2), Metric.sphere (0 : N) 1)) 2 := by
   have hbij :
     Function.Bijective
       (SingularMayerVietoris.singularHomologyMap

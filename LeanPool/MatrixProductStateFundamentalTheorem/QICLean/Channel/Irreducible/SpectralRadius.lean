@@ -182,10 +182,9 @@ theorem spectralRadius_eq_of_posDef_eigenvector_of_positive
               (similarityMap (D := D) S T)) := by
       rfl
     rw [hT'_clm]
-    exact spectralRadius_smul
+    exact spectralRadius_smul (r : ℂ)⁻¹
       ((Module.End.toContinuousLinearMap (Matrix (Fin D) (Fin D) ℂ))
         (similarityMap (D := D) S T))
-      (c := (r : ℂ)⁻¹) (inv_ne_zero hr_complex)
   have hnorm_inv : (‖((r : ℂ)⁻¹)‖₊ : ℝ≥0∞) = (ENNReal.ofReal r)⁻¹ := by
     let rInvNN : ℝ≥0 := ⟨r⁻¹, by positivity⟩
     have hnorm_cast : ‖(r : ℂ)‖ = r := by

@@ -4156,7 +4156,8 @@ attribute [local instance] PeriodTorusHigherHomology.integerLinearMapModule
 private def CuspCentralHomology.additiveCircleParametrizedMap {X D : Type} [TopologicalSpace X]
     [TopologicalSpace D] (a : C(X × D, D)) (β : C(AddCircle (1 : ℝ), D)) :
     C(AddCircle (1 : ℝ) × X, D) :=
-  (a.comp (Homeomorph.prodComm D X : C(D × X, X × D))).comp (β.prodMap (ContinuousMap.id X))
+  (a.comp ((Homeomorph.prodComm D X).toContinuousMap : C(D × X, X × D))).comp (β.prodMap
+      (ContinuousMap.id X))
 
 attribute [local instance] PeriodTorusHigherHomology.integerLinearMapModule
     PeriodTorusHigherHomology.integerTensorModule in
@@ -4164,9 +4165,11 @@ private theorem
     CuspCentralHomology.circleParametrizedMap_comp_source {X D : Type} [TopologicalSpace X]
     [TopologicalSpace D] (a : C(X × D, D)) (α : C(_root_.Circle, D)) :
     (circleParametrizedMap a α).comp
-        (circleParametrizedSourceHomeomorph X : C(AddCircle (1 : ℝ) × X, X × _root_.Circle)) =
+        ((circleParametrizedSourceHomeomorph X).toContinuousMap : C(AddCircle
+            (1 : ℝ) × X, X × _root_.Circle)) =
       additiveCircleParametrizedMap a
-        (α.comp (circleCoordinateHomeomorph.symm : C(AddCircle (1 : ℝ), _root_.Circle))) :=
+        (α.comp (circleCoordinateHomeomorph.symm.toContinuousMap : C(AddCircle
+            (1 : ℝ), _root_.Circle))) :=
   rfl
 
 attribute [local instance] PeriodTorusHigherHomology.integerLinearMapModule
@@ -4238,9 +4241,10 @@ private theorem CuspCentralHomology.circleParametrizedHomologyMap_eq_zero {X D :
       SingularMayerVietoris.singularHomologyMap (circleParametrizedOrbit a α) (n + 1) = 0) :
     SingularMayerVietoris.singularHomologyMap (circleParametrizedMap a α) (n + 1) = 0 := by
   let β : C(AddCircle (1 : ℝ), D) :=
-    α.comp (circleCoordinateHomeomorph.symm : C(AddCircle (1 : ℝ), _root_.Circle))
+    α.comp (circleCoordinateHomeomorph.symm.toContinuousMap : C(AddCircle (1 : ℝ), _root_.Circle))
   have hβ : SingularMayerVietoris.singularHomologyMap β 1 = 0 := by
-    rw [show β = α.comp (circleCoordinateHomeomorph.symm : C(AddCircle (1 : ℝ), _root_.Circle))
+    rw [show β = α.comp (circleCoordinateHomeomorph.symm.toContinuousMap : C(AddCircle
+        (1 : ℝ), _root_.Circle))
         from rfl,
       PeriodTorusHigherHomology.singularHomologyMap_comp, hα, LinearMap.zero_comp]
   have hsectionMap :

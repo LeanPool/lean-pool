@@ -162,7 +162,7 @@ private def fiberEquiv (α : Type*) [Fintype α] [DecidableEq α] (k : ℕ) :
     Class (Option α) k ≃ Σ a : α, fixedFiber a k := by
   let p (a : Option α) (f : Perm α) :=
     (∀ y, insertLetter a f y ≠ y) ∧ (insertLetter a f).cycleType.card = k
-  have hnone (f : {f // p none f}) : False := f.property.1 none (insert_none _ _)
+  have hnone : IsEmpty {f // p none f} := ⟨fun f => f.property.1 none (insert_none _ _)⟩
   calc
     Class (Option α) k ≃ {z : Option α × Perm α // p z.1 z.2} :=
       (subtypeEquivOfSubtype decomposeOption.symm).symm

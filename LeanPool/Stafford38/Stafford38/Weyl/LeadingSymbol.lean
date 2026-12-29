@@ -88,12 +88,12 @@ theorem presentedPrincipalComponent_basis {n : ℕ}
     by_cases hmq : m = q
     · subst q
       simp [hm]
-    · simp [hmq]
+    · simp [Ne.symm hmq]
   · simp only [ite_eq_right hm, AddMonoidAlgebra.coeff_zero, zero_apply]
     by_cases hqm : q = m
     · subst q
       simp [hm]
-    · simp [ Ne.symm hqm]
+    · simp [hqm]
 
 theorem weightedHomogeneousComponent_monomial {n N : ℕ}
     (w : PhaseVar n → ℕ) (m : PhaseVar n →₀ ℕ) (c : k) :
@@ -109,12 +109,12 @@ theorem weightedHomogeneousComponent_monomial {n N : ℕ}
     by_cases hmq : m = q
     · subst q
       simp [hm]
-    · simp [hmq]
+    · simp [Ne.symm hmq]
   · simp only [ite_eq_right hm, AddMonoidAlgebra.coeff_zero, zero_apply]
     by_cases hqm : q = m
     · subst q
       simp [hm]
-    · simp [ Ne.symm hqm]
+    · simp [hqm]
 
 theorem weightedHomogeneousComponent_rename
     {n r T : ℕ} (wOld : PhaseVar n → ℕ) (wNew : PhaseVar r → ℕ)

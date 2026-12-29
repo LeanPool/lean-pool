@@ -2868,7 +2868,8 @@ private theorem
       (k = 1 ∨ k = -1) ∧
         SingularMayerVietoris.singularHomologyMap g 2 =
           k •
-            SingularMayerVietoris.singularHomologyMap (e : C((Smale.Hemisphere.Sphere 2), Y)) 2 :=
+            SingularMayerVietoris.singularHomologyMap
+                (e.toContinuousMap : C((Smale.Hemisphere.Sphere 2), Y)) 2 :=
   by
   let H := SphereHomology.unitSphereHomologyTopEquiv 1
   let B := LinearEquiv.ofBijective (SingularMayerVietoris.singularHomologyMap g 2) hg

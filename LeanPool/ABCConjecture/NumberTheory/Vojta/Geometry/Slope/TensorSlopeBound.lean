@@ -74,14 +74,14 @@ lemma proj_exact (i : Fin n) :
   intro x
   constructor
   · intro h
-    have hx : x.1 ∈ cut b i.val := by
+    have hx : x.val ∈ cut b i.val := by
       intro j hj
       rcases (show i ≤ j from hj).eq_or_lt with rfl|hj
       · exact h
-      · exact x.2 j hj
-    exact ⟨⟨x.1, hx⟩, rfl⟩
+      · exact x.property j hj
+    exact ⟨⟨x.val, hx⟩, rfl⟩
   · rintro ⟨y, rfl⟩
-    exact y.2 i le_rfl
+    exact y.property i le_rfl
 
 lemma rank_step [FiniteDimensional K E] (i : Fin n) :
     finrank K (cut b (i.val + 1)) = 1 + finrank K (cut b i.val) := by
@@ -110,7 +110,7 @@ lemma adapted {v : V} (hm : (m v).Nondegenerate) {ε : ℝ} (hε : 0 < ε) :
     have hpos : 0 < line b m i v 1 :=
       (h.quotient (G.nonarch v) _ (proj_surj b i)).pos one_ne_zero
     obtain ⟨x, hx, hle⟩ := h.exists_lift (G.nonarch v) _ (proj_surj b i) 1 hε
-    refine ⟨x, x.2, hx, ?_⟩
+    refine ⟨x, x.property, hx, ?_⟩
     rw [Real.exp_add, cost, Real.exp_log hpos]
     exact hle
   choose x hx diag hle using step

@@ -565,7 +565,7 @@ private def PeriodFamily.GammaZero.sectionRetraction
     (s : C(U, SpecialPeriods.TriangleRegularPoint))
     (hs : ∀ x, SpecialPeriods.triangleRegularProject (s x) = x.val) :
     C(PeriodFamily.Homology.familyOpen D U, familyOpen D U) :=
-  ((sectionChart D U s hs).symm : C(_, _)).comp
+  ((sectionChart D U s hs).symm.toContinuousMap : C(_, _)).comp
     ⟨fun x =>
       ((PeriodFamily.Homology.sectionChart D U s hs x).1,
         fibreRetraction (PeriodFamily.Homology.sectionChart D U s hs x).2),

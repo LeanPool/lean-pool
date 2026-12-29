@@ -2558,8 +2558,7 @@ private theorem trace_restrict_range_of_idem {ι : Type*} [Fintype ι]
   have htr2 : LinearMap.trace ℂ (W × W') (LinearMap.prodMap fW (0 : W' →ₗ[ℂ] W')) =
       LinearMap.trace ℂ W fW + LinearMap.trace ℂ W' (0 : W' →ₗ[ℂ] W') :=
     LinearMap.trace_prodMap' fW (0 : W' →ₗ[ℂ] W')
-  rw [← Matrix.trace_toLin'_eq (A * Q), show (A * Q).toLin' = (A * Q).mulVecLin from rfl,
-    htr1, htr2, map_zero, add_zero]
+  rw [← Matrix.trace_mulVecLin_eq (A * Q), htr1, htr2, map_zero, add_zero]
 
 /-- Trace of `T(g) Z_γ weightProj (hwFill γ r)` equals `χ^γ(g)`. -/
 private theorem trace_permTensorMat_mul_centralProj_weightProj {N r : ℕ} (γ : Nat.Partition N)

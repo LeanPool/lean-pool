@@ -70,10 +70,7 @@ theorem spectralRadius_transferMap_smul
   rw [hmap]
   change spectralRadius ℂ ((c * starRingEnd ℂ c) • E) =
     (ENNReal.ofNNReal ‖c‖₊) ^ 2 * spectralRadius ℂ E
-  have hrad := spectralRadius_smul E
-    (c := c * starRingEnd ℂ c) (mul_ne_zero hc (star_ne_zero.mpr hc))
-  rw [hrad]
-  rw [nnNorm_mul]
+  rw [spectralRadius_smul, eNorm_eq_nnNorm, nnNorm_mul]
   have hcstar : ‖starRingEnd ℂ c‖₊ = ‖c‖₊ := nnNorm_star c
   rw [hcstar, ENNReal.coe_mul, pow_two]
 

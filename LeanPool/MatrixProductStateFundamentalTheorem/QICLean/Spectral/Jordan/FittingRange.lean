@@ -60,7 +60,7 @@ theorem mem_range_toLin'_of_eigenvector
     (heig : M *ᵥ φ = μ • φ) :
     φ ∈ LinearMap.range (Matrix.toLin' M) := by
   refine LinearMap.mem_range.mpr ⟨μ⁻¹ • φ, ?_⟩
-  simp only [Matrix.mulVecLin_apply, Matrix.mulVec_smul, heig, smul_smul,
+  simp only [Matrix.toLin'_apply', Matrix.mulVecLin_apply, Matrix.mulVec_smul, heig, smul_smul,
     inv_mul_cancel₀ hμ, one_smul]
 
 /-- A transpose eigenvector with nonzero eigenvalue lies in the range of vecMulLinear. -/
@@ -466,10 +466,10 @@ theorem vec_eq_zero_of_mulVec_eq_zero_of_mem_range_pow
   have hdisj : Disjoint (LinearMap.ker f) (LinearMap.range (f ^ D)) :=
     Module.End.disjoint_ker_range_pow (D := D) (f := f)
   have hv' : v ∈ LinearMap.range (f ^ D) := by
-    simpa only [f, Matrix.mulVecLin_pow] using hv
+    simpa only [f, Matrix.toLin'_apply', Matrix.mulVecLin_pow] using hv
   have hker : v ∈ LinearMap.ker f := by
     refine LinearMap.mem_ker.mpr ?_
-    simpa only [f, Matrix.mulVecLin_apply] using hMv
+    simpa only [f, Matrix.toLin'_apply', Matrix.mulVecLin_apply] using hMv
   have hinter : (LinearMap.ker f ⊓ LinearMap.range (f ^ D)) = ⊥ := hdisj.eq_bot
   have hvInf : v ∈ (LinearMap.ker f ⊓ LinearMap.range (f ^ D)) := ⟨hker, hv'⟩
   have : v ∈ (⊥ : Submodule ℂ (Fin D → ℂ)) := by
@@ -493,7 +493,7 @@ theorem eq_zero_of_mul_eq_zero_of_mem_range_mulLeft_pow
         ((M ^ D) * Y).col j ∈ LinearMap.range (Matrix.toLin' (M ^ D)) := by
       refine (LinearMap.mem_range).2 ?_
       refine ⟨Y.col j, ?_⟩
-      rw [Matrix.mulVecLin_apply]
+      rw [Matrix.toLin'_apply', Matrix.mulVecLin_apply]
       ext i
       simp [Matrix.mulVec, Matrix.col_apply, Matrix.mul_apply, dotProduct]
     have hcolKilled : M *ᵥ (((M ^ D) * Y).col j) = 0 := by

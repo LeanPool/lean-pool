@@ -837,7 +837,7 @@ private theorem
     MappingTorus.HomologyCover.intersectionToV_twistedFold {X : Type} [TopologicalSpace X]
     (f : X ≃ₜ X) :
     (homotopyEquivV f).toFun.comp (intersectionToV f) =
-      (PeriodTorusHigherHomology.sumElimMap (ContinuousMap.id X) (f : C(X, X))).comp
+      (PeriodTorusHigherHomology.sumElimMap (ContinuousMap.id X) (f.toContinuousMap : C(X, X))).comp
         (intersectionHomotopyEquiv f).toFun := by
   apply ContinuousMap.ext
   intro q

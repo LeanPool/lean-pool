@@ -69,7 +69,7 @@ theorem star_algebraMap (s : S) :
 /-- `star` as an `S`-algebra automorphism of `QuadraticAlgebra R a b`,
 for any base `S` of the coefficient ring `R`. -/
 def starAlgEquivOfAlgebra : QuadraticAlgebra R a b ≃ₐ[S] QuadraticAlgebra R a b :=
-  AlgEquiv.ofCommutes (f := starRingAut) star_algebraMap
+  AlgEquiv.ofCommutes starRingAut star_algebraMap
 
 @[simp]
 theorem starAlgEquivOfAlgebra_apply (z : QuadraticAlgebra R a b) :

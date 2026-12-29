@@ -5177,16 +5177,19 @@ private theorem ThreefoldHomology.EllipticFibre.periodHomologyEquiv_affine (j : 
     (a : SingularMayerVietoris.SingularHomology RealTorus₄ n) :
     PeriodTorusHigherHomology.homeomorphHomologyEquiv (Elliptic.flatTorusPeriodHomeomorph p.val) n
         (SingularMayerVietoris.singularHomologyMap
-          (Elliptic.flatTorusAffine j j.twist : C(RealTorus₄, RealTorus₄)) n a) =
+          ((Elliptic.flatTorusAffine j j.twist).toContinuousMap : C(RealTorus₄, RealTorus₄)) n a) =
       SingularMayerVietoris.singularHomologyMap
-        (Elliptic.HigherHomology.periodAffineHomeomorph j p : C(p.val.Torus, p.val.Torus)) n
+        ((Elliptic.HigherHomology.periodAffineHomeomorph j p).toContinuousMap : C(p.val.Torus,
+            p.val.Torus)) n
         (PeriodTorusHigherHomology.homeomorphHomologyEquiv
           (Elliptic.flatTorusPeriodHomeomorph p.val) n a) := by
   have h :
-    (Elliptic.flatTorusPeriodHomeomorph p.val : C(RealTorus₄, p.val.Torus)).comp
-        (Elliptic.flatTorusAffine j j.twist : C(RealTorus₄, RealTorus₄)) =
-      (Elliptic.HigherHomology.periodAffineHomeomorph j p : C(p.val.Torus, p.val.Torus)).comp
-        (Elliptic.flatTorusPeriodHomeomorph p.val : C(RealTorus₄, p.val.Torus)) := by
+    ((Elliptic.flatTorusPeriodHomeomorph p.val).toContinuousMap : C(RealTorus₄, p.val.Torus)).comp
+        ((Elliptic.flatTorusAffine j j.twist).toContinuousMap : C(RealTorus₄, RealTorus₄)) =
+      ((Elliptic.HigherHomology.periodAffineHomeomorph j p).toContinuousMap : C(p.val.Torus,
+          p.val.Torus)).comp
+        ((Elliptic.flatTorusPeriodHomeomorph p.val).toContinuousMap : C(RealTorus₄,
+            p.val.Torus)) := by
     ext x
     exact Elliptic.flatTorusAffine_periodHomeomorph j p j.twist x
   have hh :=
@@ -5201,9 +5204,11 @@ private theorem ThreefoldHomology.EllipticFibre.periodHomologyEquiv_affine_symm 
     (a : SingularMayerVietoris.SingularHomology RealTorus₄ n) :
     PeriodTorusHigherHomology.homeomorphHomologyEquiv (Elliptic.flatTorusPeriodHomeomorph p.val) n
         (SingularMayerVietoris.singularHomologyMap
-          ((Elliptic.flatTorusAffine j j.twist).symm : C(RealTorus₄, RealTorus₄)) n a) =
+          ((Elliptic.flatTorusAffine j j.twist).symm.toContinuousMap : C(RealTorus₄, RealTorus₄)) n
+              a) =
       SingularMayerVietoris.singularHomologyMap
-        ((Elliptic.HigherHomology.periodAffineHomeomorph j p).symm : C(p.val.Torus, p.val.Torus))
+        ((Elliptic.HigherHomology.periodAffineHomeomorph j p).symm.toContinuousMap : C(p.val.Torus,
+            p.val.Torus))
         n
         (PeriodTorusHigherHomology.homeomorphHomologyEquiv
           (Elliptic.flatTorusPeriodHomeomorph p.val) n a) := by

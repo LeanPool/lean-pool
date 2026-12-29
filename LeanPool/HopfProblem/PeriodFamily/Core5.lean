@@ -463,7 +463,7 @@ private theorem PeriodFamily.FlatTorus.flatTorusCircleHomeomorph_triangle_comp
     (g : SpecialPeriods.TriangleGroup) :
     (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
             C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4)).comp
-        (SpecialPeriods.triangleTorusHomeomorph g : C(RealTorus₄, RealTorus₄)) =
+        ((SpecialPeriods.triangleTorusHomeomorph g).toContinuousMap : C(RealTorus₄, RealTorus₄)) =
       (PeriodTorusHigherHomology.torusMatrixMap
             (SpecialPeriods.triangleDualRepresentation g : LatticeMatrix)).comp
         (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
@@ -602,7 +602,8 @@ private theorem
               C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4))
             n).comp
         (SingularMayerVietoris.singularHomologyMap
-          (SpecialPeriods.triangleTorusHomeomorph g : C(RealTorus₄, RealTorus₄)) n) =
+          ((SpecialPeriods.triangleTorusHomeomorph g).toContinuousMap : C(RealTorus₄, RealTorus₄))
+              n) =
       (SingularMayerVietoris.singularHomologyMap
             (PeriodTorusHigherHomology.torusMatrixMap
               (SpecialPeriods.triangleDualRepresentation g : LatticeMatrix))
@@ -622,7 +623,8 @@ private theorem PeriodFamily.FlatTorus.flatTorusCircleHomology_triangle_apply
           C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4))
         n
         (SingularMayerVietoris.singularHomologyMap
-          (SpecialPeriods.triangleTorusHomeomorph g : C(RealTorus₄, RealTorus₄)) n a) =
+          ((SpecialPeriods.triangleTorusHomeomorph g).toContinuousMap : C(RealTorus₄, RealTorus₄)) n
+              a) =
       SingularMayerVietoris.singularHomologyMap
         (PeriodTorusHigherHomology.torusMatrixMap
           (SpecialPeriods.triangleDualRepresentation g : LatticeMatrix))
@@ -637,7 +639,8 @@ private theorem PeriodFamily.FlatTorus.singularH2Equiv_inducedHomology_triangle
     (g : SpecialPeriods.TriangleGroup) (a : SingularMayerVietoris.SingularHomology RealTorus₄ 2) :
     singularH2Equiv
         (SingularMayerVietoris.singularHomologyMap
-          (SpecialPeriods.triangleTorusHomeomorph g : C(RealTorus₄, RealTorus₄)) 2 a) =
+          ((SpecialPeriods.triangleTorusHomeomorph g).toContinuousMap : C(RealTorus₄, RealTorus₄)) 2
+              a) =
       exteriorPower.map 2 (SpecialPeriods.triangleDualRepresentation g : LatticeMatrix).mulVecLin
         (singularH2Equiv a) := by
   change
@@ -647,7 +650,8 @@ private theorem PeriodFamily.FlatTorus.singularH2Equiv_inducedHomology_triangle
             C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4))
           2
           (SingularMayerVietoris.singularHomologyMap
-            (SpecialPeriods.triangleTorusHomeomorph g : C(RealTorus₄, RealTorus₄)) 2 a)) =
+            ((SpecialPeriods.triangleTorusHomeomorph g).toContinuousMap : C(RealTorus₄, RealTorus₄))
+                2 a)) =
       exteriorPower.map 2 (SpecialPeriods.triangleDualRepresentation g : LatticeMatrix).mulVecLin
         (PeriodTorusHigherHomology.coordinateTorusH2ExteriorEquiv
           (SingularMayerVietoris.singularHomologyMap
@@ -661,7 +665,8 @@ private theorem PeriodFamily.FlatTorus.singularH3Equiv_inducedHomology_triangle
     (g : SpecialPeriods.TriangleGroup) (a : SingularMayerVietoris.SingularHomology RealTorus₄ 3) :
     singularH3Equiv
         (SingularMayerVietoris.singularHomologyMap
-          (SpecialPeriods.triangleTorusHomeomorph g : C(RealTorus₄, RealTorus₄)) 3 a) =
+          ((SpecialPeriods.triangleTorusHomeomorph g).toContinuousMap : C(RealTorus₄, RealTorus₄)) 3
+              a) =
       exteriorPower.map 3 (SpecialPeriods.triangleDualRepresentation g : LatticeMatrix).mulVecLin
         (singularH3Equiv a) := by
   change
@@ -671,7 +676,8 @@ private theorem PeriodFamily.FlatTorus.singularH3Equiv_inducedHomology_triangle
             C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4))
           3
           (SingularMayerVietoris.singularHomologyMap
-            (SpecialPeriods.triangleTorusHomeomorph g : C(RealTorus₄, RealTorus₄)) 3 a)) =
+            ((SpecialPeriods.triangleTorusHomeomorph g).toContinuousMap : C(RealTorus₄, RealTorus₄))
+                3 a)) =
       exteriorPower.map 3 (SpecialPeriods.triangleDualRepresentation g : LatticeMatrix).mulVecLin
         (PeriodTorusHigherHomology.coordinateTorusH3ExteriorEquiv
           (SingularMayerVietoris.singularHomologyMap
@@ -685,7 +691,8 @@ private theorem PeriodFamily.FlatTorus.singularH2Coordinates_inducedHomology_tri
     (g : SpecialPeriods.TriangleGroup) (a : SingularMayerVietoris.SingularHomology RealTorus₄ 2) :
     singularH2Coordinates
         (SingularMayerVietoris.singularHomologyMap
-          (SpecialPeriods.triangleTorusHomeomorph g : C(RealTorus₄, RealTorus₄)) 2 a) =
+          ((SpecialPeriods.triangleTorusHomeomorph g).toContinuousMap : C(RealTorus₄, RealTorus₄)) 2
+              a) =
       LocalSystemMatrices.exteriorSquare
           (SpecialPeriods.triangleDualRepresentation g : LatticeMatrix) *ᵥ
         singularH2Coordinates a := by
@@ -698,7 +705,8 @@ private theorem PeriodFamily.FlatTorus.singularH3Coordinates_inducedHomology_tri
     (g : SpecialPeriods.TriangleGroup) (a : SingularMayerVietoris.SingularHomology RealTorus₄ 3) :
     singularH3Coordinates
         (SingularMayerVietoris.singularHomologyMap
-          (SpecialPeriods.triangleTorusHomeomorph g : C(RealTorus₄, RealTorus₄)) 3 a) =
+          ((SpecialPeriods.triangleTorusHomeomorph g).toContinuousMap : C(RealTorus₄, RealTorus₄)) 3
+              a) =
       LocalSystemMatrices.exteriorCube
           (SpecialPeriods.triangleDualRepresentation g : LatticeMatrix) *ᵥ
         singularH3Coordinates a := by
@@ -1290,9 +1298,9 @@ private def PeriodFamily.Homology.topDegreeCircleMap (A : Matrix (Fin 4) (Fin 4)
         PeriodTorusHigherHomology.ProductTorus 3,
       (PeriodTorusHigherHomology.CircleTopology.Circle) ×
         PeriodTorusHigherHomology.ProductTorus 3) :=
-  (PeriodTorusHigherHomology.productTorusSuccHomeomorph 3 : C(_, _)).comp
+  ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 3).toContinuousMap : C(_, _)).comp
     ((PeriodTorusHigherHomology.torusMatrixMap A).comp
-      ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 3).symm : C(_, _)))
+      ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 3).symm.toContinuousMap : C(_, _)))
 
 @[simp]
 private theorem PeriodFamily.Homology.topDegreeCircleMap_apply (A : Matrix (Fin 4) (Fin 4) ℤ)
@@ -1315,8 +1323,8 @@ private theorem PeriodFamily.Homology.topDegreeCircleMap_homeomorph (A : Matrix 
 private theorem
     PeriodFamily.Homology.topDegreeCircleMap_comp_homeomorph (A : Matrix (Fin 4) (Fin 4) ℤ) :
     (topDegreeCircleMap A).comp
-        (PeriodTorusHigherHomology.productTorusSuccHomeomorph 3 : C(_, _)) =
-      (PeriodTorusHigherHomology.productTorusSuccHomeomorph 3 : C(_, _)).comp
+        ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 3).toContinuousMap : C(_, _)) =
+      ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 3).toContinuousMap : C(_, _)).comp
         (PeriodTorusHigherHomology.torusMatrixMap A) := by
   apply ContinuousMap.ext
   intro x
@@ -1525,7 +1533,7 @@ private theorem PeriodFamily.Homology.topDegreeTorusCoordinates_matrix (A : Latt
   change
     circleTopDegreeCoordinates
         (SingularMayerVietoris.singularHomologyMap
-          (PeriodTorusHigherHomology.productTorusSuccHomeomorph 3 : C(_, _)) 4
+          ((PeriodTorusHigherHomology.productTorusSuccHomeomorph 3).toContinuousMap : C(_, _)) 4
           (SingularMayerVietoris.singularHomologyMap (PeriodTorusHigherHomology.torusMatrixMap A)
             4 a)) =
       _
@@ -1655,7 +1663,8 @@ private theorem PeriodFamily.HomologyDifference.triangleHomologyFour_identity
           C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4))
         4
         (SingularMayerVietoris.singularHomologyMap
-          (SpecialPeriods.triangleTorusHomeomorph g : C(RealTorus₄, RealTorus₄)) 4 a) =
+          ((SpecialPeriods.triangleTorusHomeomorph g).toContinuousMap : C(RealTorus₄, RealTorus₄)) 4
+              a) =
       SingularMayerVietoris.singularHomologyMap
         (PeriodTorusHigherHomology.flatTorusCircleHomeomorph :
           C(RealTorus₄, PeriodTorusHigherHomology.ProductTorus 4))
@@ -2757,7 +2766,8 @@ private theorem
 
 private def PeriodFamily.BoundaryLoopSquares.loopOnCircle {X : Type*} [TopologicalSpace X] {a : X}
     (p : Path a a) : C(LoopCircle, X) :=
-  (loopOnQuotient p).comp (AddCircle.homeoIccQuot (1 : ℝ) 0 : C(LoopCircle, LoopQuotient))
+  (loopOnQuotient p).comp ((AddCircle.homeoIccQuot (1 : ℝ) 0).toContinuousMap : C(LoopCircle,
+      LoopQuotient))
 
 @[simp]
 private theorem PeriodFamily.BoundaryLoopSquares.loopOnCircle_unit {X : Type*} [TopologicalSpace X]
@@ -4795,7 +4805,8 @@ private theorem PeriodFamily.Boundary.Cusp.upperColumn_mem (x : RealTorus₄) :
 
 private theorem PeriodFamily.Boundary.Cusp.monodromyHomology_triangle (n : ℕ) :
     SingularMayerVietoris.singularHomologyMap
-        (ThreefoldOverlapMappingTorus.Cusp.monodromy : C(RealTorus₄, RealTorus₄)) n =
+        (ThreefoldOverlapMappingTorus.Cusp.monodromy.toContinuousMap : C(RealTorus₄, RealTorus₄)) n
+            =
       (PeriodFamily.Homology.triangleHomologyEquiv SpecialPeriods.triangleCuspGenerator
           n).toLinearMap := by
   have hm :
@@ -4822,7 +4833,8 @@ private theorem PeriodFamily.Boundary.Cusp.wangBoundary_generator_fixed (n : ℕ
   change
     MappingTorusHomology.wangBoundary ThreefoldOverlapMappingTorus.Cusp.monodromy n a -
         SingularMayerVietoris.singularHomologyMap
-          (ThreefoldOverlapMappingTorus.Cusp.monodromy : C(RealTorus₄, RealTorus₄)) n
+          (ThreefoldOverlapMappingTorus.Cusp.monodromy.toContinuousMap : C(RealTorus₄, RealTorus₄))
+              n
           (MappingTorusHomology.wangBoundary ThreefoldOverlapMappingTorus.Cusp.monodromy n a) =
       0 at he
   rw [monodromyHomology_triangle] at he
@@ -5189,7 +5201,7 @@ private def PeriodFamily.Boundary.pieceFibreProjection
     C(PeriodFamily.Homology.intersectionPiece D i, RealTorus₄) :=
   (PeriodFamily.Homology.overlapHomotopyEquiv D b
         (PeriodFamily.Homology.intersectionIndex i)).toFun.comp
-    (PeriodFamily.Homology.intersectionPieceHomeomorph D i : C(_, _))
+    ((PeriodFamily.Homology.intersectionPieceHomeomorph D i).toContinuousMap : C(_, _))
 
 private theorem PeriodFamily.Boundary.pieceFibreProjection_homology
     (D : PeriodFamily.Data ℂ SpecialPeriods.TriangleRegularPoint)
@@ -5290,7 +5302,8 @@ private theorem PeriodFamily.Boundary.componentFibreMap_eq_deck_comp {X : Type} 
             q)
     (F : C(X, RealTorus₄)) (hF : ∀ x, (C x).val = D.quotient (z, F x)) :
     componentFibreMap D b C i hC =
-      (SpecialPeriods.triangleTorusHomeomorph g⁻¹ : C(RealTorus₄, RealTorus₄)).comp F := by
+      ((SpecialPeriods.triangleTorusHomeomorph g⁻¹).toContinuousMap : C(RealTorus₄,
+          RealTorus₄)).comp F := by
   apply ContinuousMap.ext
   intro x
   rw [componentFibreMap_apply]
@@ -5337,7 +5350,8 @@ private theorem
     (F : C(X, RealTorus₄)) (hF : ∀ x, (C x).val = D.quotient (z, F x)) (n : ℕ) :
     SingularMayerVietoris.singularHomologyMap (componentFibreMap D b C i hC) n =
       (SingularMayerVietoris.singularHomologyMap
-            (SpecialPeriods.triangleTorusHomeomorph g⁻¹ : C(RealTorus₄, RealTorus₄)) n).comp
+            ((SpecialPeriods.triangleTorusHomeomorph g⁻¹).toContinuousMap : C(RealTorus₄,
+                RealTorus₄)) n).comp
         (SingularMayerVietoris.singularHomologyMap F n) := by
   rw [componentFibreMap_eq_deck_comp D b C i hC q z g hz F hF,
     PeriodTorusHigherHomology.singularHomologyMap_comp]
@@ -5361,7 +5375,8 @@ private theorem
     (n : ℕ) :
     SingularMayerVietoris.singularHomologyMap (componentFibreMap D b C i hC) n =
       (SingularMayerVietoris.singularHomologyMap
-            (SpecialPeriods.triangleTorusHomeomorph g⁻¹ : C(RealTorus₄, RealTorus₄)) n).comp
+            ((SpecialPeriods.triangleTorusHomeomorph g⁻¹).toContinuousMap : C(RealTorus₄,
+                RealTorus₄)) n).comp
         (SingularMayerVietoris.singularHomologyMap F n) := by
   rw [componentFibreMap_homology_deck_comp D b C i hC q z g hz
       ((PeriodTorusHigherHomology.rightTranslation v).comp F) hF,
@@ -5388,7 +5403,8 @@ private theorem PeriodFamily.Boundary.intersectionHomology_component_affine {X :
         (SingularMayerVietoris.singularHomologyMap C n a) =
       componentCoordinates i
         (SingularMayerVietoris.singularHomologyMap
-          (SpecialPeriods.triangleTorusHomeomorph g⁻¹ : C(RealTorus₄, RealTorus₄)) n
+          ((SpecialPeriods.triangleTorusHomeomorph g⁻¹).toContinuousMap : C(RealTorus₄, RealTorus₄))
+              n
           (SingularMayerVietoris.singularHomologyMap F n a)) := by
   rw [intersectionHomology_componentMap D b C i hC n a,
     componentFibreMap_homology_affine D b C i hC q z g hz F v hF n, LinearMap.comp_apply]

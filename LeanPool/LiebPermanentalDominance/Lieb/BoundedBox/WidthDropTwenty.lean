@@ -1626,7 +1626,7 @@ theorem coeff_det_alternantMatrix {d : ℕ} (μ ν : YoungDiagram) (hμ : μ.col
       refine Finset.prod_congr rfl fun i _ => ?_
       rw [alternantMatrix, Matrix.of_apply, X_pow_eq_monomial]
       rfl
-    rw [hprod, Units.smul_def, MvPolynomial.coeff_smul, MvPolynomial.coeff_monomial]
+    rw [hprod, Units.smul_def, AddMonoidAlgebra.coeff_smul_apply, MvPolynomial.coeff_monomial]
     by_cases hc : σ = 1 ∧ μ = ν
     · obtain ⟨rfl, rfl⟩ := hc
       have he : ∑ i, Finsupp.single ((1 : Perm (Fin d)) i) (shiftedRowLen μ d i) =
@@ -1647,7 +1647,7 @@ theorem coeff_det_alternantMatrix {d : ℕ} (μ ν : YoungDiagram) (hμ : μ.col
         rw [← this, Finset.sum_eq_single (σ⁻¹ j)]
         · simp
         · intro i _ hi
-          rw [Finsupp.single_apply, ite_eq_right (fun h' => hi (by rw [← h']; simp))]
+          rw [Finsupp.single_apply, ite_eq_right (fun h' => hi (by rw [h']; simp))]
         · simp
       have hσ := perm_eq_one_of_strictAnti (strictAnti_shiftedRowLen μ d)
         (strictAnti_shiftedRowLen ν d) σ⁻¹ hj

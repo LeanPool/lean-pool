@@ -307,7 +307,7 @@ theorem transferMatrix_hasEigenvalue_iff
     refine Module.End.hasEigenvalue_of_hasEigenvector (x := Matrix.vec X) ?_
     rw [Module.End.hasEigenvector_iff]
     constructor
-    · rw [Module.End.mem_eigenspace_iff, Matrix.toLin'_apply,
+    · rw [Module.End.mem_eigenspace_iff, Matrix.toLin'_apply', Matrix.mulVecLin_apply,
         transferMatrix_mulVec_eq, hX.apply_eq_smul, Matrix.vec_smul]
     · exact fun hv => hX.2 (Matrix.vec_inj.mp (by simpa using hv))
   · intro h
@@ -318,7 +318,7 @@ theorem transferMatrix_hasEigenvalue_iff
     constructor
     · rw [Module.End.mem_eigenspace_iff]
       apply (Matrix.vec_inj (A := T X) (B := μ • X)).mp
-      rw [Matrix.vec_smul, ← transferMatrix_mulVec_eq, ← Matrix.toLin'_apply]
+      rw [Matrix.vec_smul, ← transferMatrix_mulVec_eq, ← Matrix.mulVecLin_apply]
       exact hv.apply_eq_smul
     · intro hX
       apply hv.2

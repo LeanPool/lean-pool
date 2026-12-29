@@ -3637,7 +3637,7 @@ private def Degree.PassageHomology.cylinderSlice {E : Type} [NormedAddCommGroup 
 private def Degree.PassageHomology.cylinderLink {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (τ : ℝ) (u : Metric.sphere (0 : E) 1) (ε : ℝ) (hε : 0 < ε) (hεu : ε < Real.exp τ) :
     C(Metric.sphere (0 : E) 1, ({(τ, u)}ᶜ : Set (ℝ × Metric.sphere (0 : E) 1))) :=
-  ((puncturedCylinderHomeomorph τ u).symm : C(_, _)).comp
+  ((puncturedCylinderHomeomorph τ u).symm.toContinuousMap : C(_, _)).comp
     (linkingSphere (cylinderPuncture τ u) ε hε (by rwa [norm_cylinderPuncture]))
 
 private theorem Degree.PassageHomology.punctured_cylinder_endpoint_relation {E : Type}

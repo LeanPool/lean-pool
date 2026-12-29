@@ -2735,7 +2735,7 @@ private theorem rankOne_idem_comm_eq_smul {I : Type*} [Fintype I]
     have h1 : Matrix.trace H = LinearMap.trace ℂ (I → ℂ) fH := by
       rw [LinearMap.trace_eq_matrix_trace ℂ (Pi.basisFun ℂ I) fH]
       congr 1; ext i j
-      simp [fH, Matrix.toLin'_apply, Matrix.mulVec, dotProduct, Pi.single_apply]
+      simp [fH, Matrix.mulVec, dotProduct, Pi.single_apply]
     rw [h1, LinearMap.trace_eq_matrix_trace ℂ b fH]
     simp only [Matrix.trace, Matrix.diag, Fintype.sum_sum_type, LinearMap.toMatrix_apply]
     have hL : ∀ i : Fin (Module.finrank ℂ ↥R), b.repr (fH (b (Sum.inl i))) (Sum.inl i) = 1 :=

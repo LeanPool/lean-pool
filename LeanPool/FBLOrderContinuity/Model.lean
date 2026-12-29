@@ -575,7 +575,7 @@ private theorem hp_norm_eq_zero_iff (p : Exponent) (f : HP p E) :
       have hle := ofReal_abs_le_freeNormExt p f.1 ψ hψnorm
       rw [hzero] at hle
       have habs : |f.1 ψ| ≤ 0 :=
-        (ENNReal.ofReal_eq_zero.mp (le_zero_iff.mp hle))
+        (ENNReal.ofReal_eq_zero.mp (nonpos_iff_eq_zero.mp hle))
       exact abs_eq_zero.mp (le_antisymm habs (abs_nonneg _))
     by_cases hφ : φ = 0
     · subst φ
@@ -983,7 +983,7 @@ private theorem continuous_llExpr_weak_eval {n : ℕ} (x : Fin n → E) (e : LLe
     Continuous (fun φ : WeakDual ℝ E => LLexpr.eval (fun i => φ (x i)) e) := by
   induction e with
   | zero => exact continuous_const
-  | var i => exact WeakDual.eval_continuous (x i)
+  | var i => exact WeakDual.continuous_eval continuous_id (x i)
   | add e₁ e₂ h₁ h₂ => exact h₁.add h₂
   | smul c e h => exact continuous_const.mul h
   | sup e₁ e₂ h₁ h₂ => exact h₁.sup h₂
@@ -3520,12 +3520,11 @@ theorem dual_pullback_weakstar_dense (T : F →L[ℝ] E)
     rw [mem_closure_iff_nhds]
     intro U hU
     have hEmb : Topology.IsEmbedding (fun θ : WeakDual ℝ F => (θ : F → ℝ)) :=
-      WeakBilin.isEmbedding (by
+      LinearMap.IsWeak.isEmbedding (B := WeakDual.pairing ℝ F) (by
         intro a b hab
         apply ContinuousLinearMap.ext
         intro x
-        simpa only [topDualPairing_apply] using
-          congrArg (fun l : F →ₗ[ℝ] ℝ => l x) hab)
+        exact congrArg (fun l : F →ₗ[ℝ] ℝ => l x) hab)
     have hnhds : (𝓝 φ : Filter (WeakDual ℝ F)) =
         Filter.comap (fun θ : WeakDual ℝ F => (θ : F → ℝ))
           (𝓝 (fun x : F => φ x)) := hEmb.isInducing.nhds_eq_comap φ
@@ -3551,7 +3550,7 @@ private theorem weakDual_finite_separator (C : Set (WeakDual ℝ E)) (hC : IsCom
   classical
   let U (x : S) : Set (WeakDual ℝ E) := {φ | 1 < |φ x|}
   have hU (x : S) : IsOpen (U x) :=
-    isOpen_lt continuous_const (WeakDual.eval_continuous (x : E)).abs
+    isOpen_lt continuous_const (WeakDual.continuous_eval continuous_id (x : E)).abs
   have hcover : C ⊆ ⋃ x : S, U x := by
     intro φ hφ
     obtain ⟨x, hx, hval⟩ := hS φ hφ
@@ -3650,7 +3649,7 @@ theorem weakDual_exists_compact_separator (C : Set (WeakDual ℝ E))
           ⋂ x ∈ s, {φ : WeakDual ℝ E | |φ x| ≤ 1} := by ext φ; simp
       rw [heq]
       exact isClosed_biInter fun x _ =>
-        isClosed_le (WeakDual.eval_continuous x).abs continuous_const
+        isClosed_le (WeakDual.continuous_eval continuous_id x).abs continuous_const
     have hlarge (φ : WeakDual ℝ E) (hφ : φ ∈ D) : (n : ℝ) + 1 < ‖φ.toStrongDual‖ := by
       by_contra hn
       obtain ⟨x, hx, hval⟩ := hs φ hφ.1.1 (le_of_not_gt hn)

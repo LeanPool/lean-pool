@@ -49,15 +49,15 @@ theorem actionF_velocity (w : BoundarySubgroup p) (x : i.Configurations) :
 
 theorem actionF_velocity_apply {w : BoundarySubgroup p} (x : i.Configurations) (ξ
   : Lie (i.Group w)) :
-    (i.constrainedAction w).velocity x ξ = i.action.velocity x ξ.1.1 := by
+    (i.constrainedAction w).velocity x ξ = i.action.velocity x ξ.val.1 := by
   rw [actionF_velocity, ContinuousLinearMap.comp_apply, gi, LiePullback.dLie_fstG]
 
 theorem dLie_gi {w : BoundarySubgroup p} (ξ : Lie (i.Group w)) :
-    (i.gi w).dLie ξ = ξ.1.1 :=
+    (i.gi w).dLie ξ = ξ.val.1 :=
   LiePullback.dLie_fstG ..
 
 theorem dLie_gw {w : BoundarySubgroup p} (ξ : Lie (i.Group w)) :
-    (i.gw w).dLie ξ = ξ.1.2 :=
+    (i.gw w).dLie ξ = ξ.val.2 :=
   LiePullback.dLie_sndG ..
 
 end
@@ -148,7 +148,7 @@ private theorem actionF_split (w : BoundarySubgroup p) :
     change P (I (B (i.action.velocity 0 ((i.gi w).dLie ξ)) - (i.gi w).dLie ξ) - J ((i.gw w).dLie
       ξ)) =
       P (I (B ((i.constrainedAction w).velocity 0 ξ))) - ξ
-    have hsum : I ξ.1.1 + J ξ.1.2 = ξ.1 := Prod.ext (add_zero _) (zero_add _)
+    have hsum : I ξ.val.1 + J ξ.val.2 = ξ.val := Prod.ext (add_zero _) (zero_add _)
     rw [actionF_velocity_apply, dLie_gi, dLie_gw, map_sub I, sub_sub, hsum, map_sub, hP]
   rw [← he]
   exact hZ.clm_comp P

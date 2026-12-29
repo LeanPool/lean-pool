@@ -54,7 +54,7 @@ and `t` satisfies a polynomial `m` whose derivative does not vanish at `ρ t` fo
 theorem exists_isIdempotentElem_ker_eq_span (ρ : B →ₐ[F] F) {t : B}
     (hgen : Algebra.adjoin F {t} = ⊤) {m : F[X]} (hm : aeval t m = 0)
     (hm' : m.derivative.eval (ρ t) ≠ 0) :
-    ∃ γ : B, IsIdempotentElem γ ∧ RingHom.ker ρ = Ideal.span {1 - γ} := by
+    ∃ γ : B, IsIdempotentElem γ ∧ RingHom.ker (ρ : B →+* F) = Ideal.span {1 - γ} := by
   set α := ρ t
   have hev (g : F[X]) : ρ (aeval t g) = g.eval α := by
     rw [← aeval_algHom_apply]; exact congrFun (coe_aeval_eq_eval α) g
@@ -90,8 +90,9 @@ theorem exists_isIdempotentElem_ker_eq_span (ρ : B →ₐ[F] F) {t : B}
       exact Ideal.mul_mem_right _ _ hmem
     · -- `ρ (1 - γ) = (u(X - Cα))(α) = 0`
       intro x hx
-      rw [Set.mem_singleton_iff.mp hx, SetLike.mem_coe, RingHom.mem_ker, hγ, hev,
-        show (1 : F[X]) - v * q = u * (X - C α) by linear_combination -huv]
+      rw [Set.mem_singleton_iff.mp hx, SetLike.mem_coe, RingHom.mem_ker]
+      change ρ (1 - aeval t (v * q)) = 0
+      rw [hγ, hev, show (1 : F[X]) - v * q = u * (X - C α) by linear_combination -huv]
       simp
 
 end
