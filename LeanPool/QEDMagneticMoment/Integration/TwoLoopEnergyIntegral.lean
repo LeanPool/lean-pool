@@ -288,7 +288,7 @@ theorem integrable_inv_neg_quadratic_add_pow {A : Matrix (Fin 2) (Fin 2) ℝ} (h
   set g : (Fin 2 → ℝ) → ℂ := fun s => ((-((s 0 ^ 2 + s 1 ^ 2 : ℝ) : ℂ) + w) ^ n)⁻¹
   have hfun : (fun t : Fin 2 → ℝ => ((-((t ⬝ᵥ A *ᵥ t : ℝ) : ℂ) + w) ^ n)⁻¹) = g ∘ e := by
     funext t
-    simp only [Function.comp_apply, he, toLin'_apply, g, dotProduct_mulVec_eq_cholesky hA t, M]
+    simp only [Function.comp_apply, he, mulVecLin_apply, g, dotProduct_mulVec_eq_cholesky hA t, M]
   have hemb : MeasurableEmbedding (e : (Fin 2 → ℝ) → (Fin 2 → ℝ)) :=
     e.toHomeomorph.measurableEmbedding
   rw [hfun, ← hemb.integrable_map_iff]
@@ -316,7 +316,7 @@ theorem integral_inv_neg_quadratic_add_pow {A : Matrix (Fin 2) (Fin 2) ℝ} (hA 
   have hfun : (fun t : Fin 2 → ℝ => ((-((t ⬝ᵥ A *ᵥ t : ℝ) : ℂ) + w) ^ n)⁻¹) =
       fun t => g (e t) := by
     funext t
-    simp only [he, toLin'_apply, g, dotProduct_mulVec_eq_cholesky hA t, M]
+    simp only [he, mulVecLin_apply, g, dotProduct_mulVec_eq_cholesky hA t, M]
   have hemb : MeasurableEmbedding (e : (Fin 2 → ℝ) → (Fin 2 → ℝ)) :=
     e.toHomeomorph.measurableEmbedding
   rw [hfun, ← hemb.integral_map]

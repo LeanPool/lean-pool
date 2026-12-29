@@ -114,7 +114,7 @@ theorem native_signed_euler_frozen_pair_energy {Ω d m : Type*} [M : MeasurableS
         (r k) C C C0 C0 (node T tm t0 j) bm sm bb sb wm (wd.fresh s t st) (wd.axes s t st)
         (wd.oneInt s t st) (wd.mean s t st) (wd.twoInt s t st) (wd.second s t st)
     have h0 : 0 ≤ r k - T j := sub_nonneg.mpr leL
-    have hH : r k - T j ≤ H := sub_le_sub (rb k kn) s.2.1
+    have hH : r k - T j ≤ H := sub_le_sub (rb k kn) s.property.1
     dsimp only at ans ⊢
     simp_rw [native_signed_lift_euler_path_on_cell sign β v σ T tm W Y N j jn (r k) leL leR]
     refine ⟨ans.1, ?_⟩
@@ -155,7 +155,7 @@ theorem native_signed_euler_frozen_pair_energy {Ω d m : Type*} [M : MeasurableS
   have sr : r k ≤ r (k + 1) := rm (Nat.le_succ k)
   have st : s ≤ t := sr
   have hp : 0 ≤ h := sub_nonneg.mpr st
-  have hH : h ≤ H := sub_le_sub t.2.2 s.2.1
+  have hH : h ≤ H := sub_le_sub t.property.2 s.property.1
   have ax : @Measurable Ω (d → ℝ) (F (r k)) _ A := (node Tx Txm x0 _).mono (Fm xl) le_rfl
   have ay : @Measurable Ω (d → ℝ) (F (r k)) _ B := (node Ty Tym y0 _).mono (Fm yl) le_rfl
   have fx := lag Tx Txm x0 nx (lx k) k kn.le jx xl (sr.trans xr) meshx xg
@@ -239,11 +239,12 @@ theorem native_signed_euler_pair_observed_rate {Ω d m : Type*}
   let K := (1+H)*Lb^2+2*Ls^2
   let S := (Fintype.card d : ℝ)*C^2*H+2*(Fintype.card d : ℝ)*(Fintype.card m : ℝ)*C^2
   let J := 3*S*(1+3*K*H*Real.exp ((1+3*K)*H))*(meshx+meshy)
-  have ab : a ≤ b := (r 0).2.1.trans (r 0).2.2
+  have ab : a ≤ b := (r 0).property.1.trans (r 0).property.2
   have hn0 : 0 ≤ H := sub_nonneg.mpr ab
   have j0 : 0 ≤ J := by dsimp only [J,S,K]; positivity
   have Lest := native_signed_euler_frozen_pair_energy P ab F W Fm Wm wd sign β v σ Y Ym
-    βm vm sm Tx Ty (fun k => (r k:ℝ)) Txm Tym (fun k l kl => rm kl) x0 y0 r0 nx ny n (r n).2.2
+    βm vm sm Tx Ty (fun k => (r k:ℝ)) Txm Tym (fun k l kl => rm kl) x0 y0 r0 nx ny n
+        (r n).property.2
     lx ly meshx meshy C Lb Ls mx my C0
     (fun k kn => ⟨(pxr k kn).1,pxl k,(pxr k kn).2,xg k kn⟩)
     (fun k kn => ⟨(pyr k kn).1,pyl k,(pyr k kn).2,yg k kn⟩) bb sb bLip sLip
@@ -285,7 +286,7 @@ theorem native_signed_euler_pair_observed_rate {Ω d m : Type*}
     induction k with
     | zero => simp
     | succ k ih => rw [sum_range_succ,ih]; dsimp only [h]; ring
-  have tsum : (∑ k ∈ range n, h k) ≤ H := by rw [sumT,r0]; exact sub_le_sub_right (r n).2.2 _
+  have tsum : (∑ k ∈ range n, h k) ≤ H := by rw [sumT,r0]; exact sub_le_sub_right (r n).property.2 _
   have total (p : ℕ → ℝ) (c : ℝ) (c0 : 0 ≤ c) (bp : ∀ k < n, p k ≤ c*J) :
       (∑ k ∈ range n, h k*p k) ≤ H*(c*J) := by
     calc

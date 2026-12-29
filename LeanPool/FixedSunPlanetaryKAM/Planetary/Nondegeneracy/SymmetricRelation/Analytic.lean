@@ -61,12 +61,12 @@ lemma esymm_sorted (M : Mat n) (hM : M.IsHermitian) (i : Fin n) :
   have hk : (Fin.rev i).val ≤ Multiset.card (Finset.univ.val.map s) := by
     simp only [Multiset.card_map, Finset.card_val, Finset.card_univ, Fintype.card_fin,
       Fin.val_rev]
-    have := i.2; omega
+    have := i.isLt; omega
   rw [hch, Multiset.prod_X_sub_C_coeff _ hk]
   have hc : Multiset.card (Finset.univ.val.map s) - (Fin.rev i).val = i.val + 1 := by
     simp only [Multiset.card_map, Finset.card_val, Finset.card_univ, Fintype.card_fin,
       Fin.val_rev]
-    have := i.2; omega
+    have := i.isLt; omega
   rw [hc, ← mul_assoc, ← pow_add, ← two_mul, pow_mul]
   simp
 

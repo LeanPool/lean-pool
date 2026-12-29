@@ -106,11 +106,11 @@ theorem sorted_le_of_quad_le (B C : Mat n) (hB : B.IsHermitian) (hC : C.IsHermit
   obtain ⟨w, hw⟩ := exists_eigenframe B hB
   obtain ⟨u, hu⟩ := exists_eigenframe C hC
   let f : Vec n →ₗ[ℝ] ({j : Fin n // j ≠ i} → ℝ) :=
-    { toFun := fun x j => if j.1 < i then w j.1 ⬝ᵥ x else u j.1 ⬝ᵥ x
+    { toFun := fun x j => if j.val < i then w j.val ⬝ᵥ x else u j.val ⬝ᵥ x
       map_add' := fun x y => by
-        funext j; by_cases hj : j.1 < i <;> simp [hj, dotProduct_add]
+        funext j; by_cases hj : j.val < i <;> simp [hj, dotProduct_add]
       map_smul' := fun c x => by
-        funext j; by_cases hj : j.1 < i <;> simp [hj, dotProduct_smul] }
+        funext j; by_cases hj : j.val < i <;> simp [hj, dotProduct_smul] }
   have hlt : Module.finrank ℝ ({j : Fin n // j ≠ i} → ℝ) < Module.finrank ℝ (Vec n) := by
     simp [Module.finrank_fintype_fun_eq_card, Fintype.card_subtype_compl]
     have : 0 < n := Fin.pos i

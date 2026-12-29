@@ -136,7 +136,7 @@ lemma exists_cutoff (C : HandleSites) :∃ m : C.ambientSurface → ℝ, Continu
    exact C.torusInclusion_boundary p (puncturedTorus_subset_chart w) u
  obtain ⟨f, a, b, c⟩ := exists_continuous_zero_one_of_isClosed C.isCompact_boundary.isClosed
    C.isCompact_handles.isClosed r
- exact ⟨_, f.2, c, a, b⟩
+ exact ⟨_, f.continuous_toFun, c, a, b⟩
 
 /-- Abbreviation for `(exists_cutoff C).choose`. -/
 abbrev interpolationCoefficient (C : HandleSites) := (exists_cutoff C).choose
