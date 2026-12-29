@@ -111,3 +111,17 @@ need them. The browser builds the same document from a shortened page. On the si
 December 29, 2026 this took 1.16 GB off 8.67 GB of pages. A page with markup the module
 does not know stops the publication and is named in the error; extend the module's
 grammar for it, with a test.
+
+The deployment job leaves out of the exposition's project files the references that its
+pages never read ([`pages_site.py`](../python/lean_pool/pages_site.py)), 0.31 GB of
+2.01 GB on the same site. What the pages read is defined by
+[`minimal.js`](../python/lean_pool/exposition/static/assets/minimal.js); a test runs
+that script on both forms.
+
+## Size limit
+
+GitHub Pages refuses a site whose tar file is over 10 GB, and its error does not say how
+large the site is. The `Check site size` step measures the tar file before the upload.
+It fails above 10 GiB (10.74 GB) and warns from 90% of that, naming the largest
+projects each time. GitHub does not document whether it counts in GB or GiB. If it
+refuses a site between 10.00 and 10.74 GB, lower `LIMIT_BYTES` in `pages_site.py`.
