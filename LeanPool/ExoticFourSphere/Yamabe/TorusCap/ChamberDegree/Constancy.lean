@@ -246,7 +246,7 @@ public theorem flagDegree_const {D : ExteriorData} (hD : D.DegreeHypotheses) (c 
     isOpen_isolatingSet := hD.openU.preimage <|
       show Continuous (fun z : c.cell × D.i.Configurations =>
         ((⟨z.1, z.1.property.1⟩ : alcove), z.2)) from
-        (continuous_fst.subtype_val.subtype_mk _).prodMk continuous_snd
+        (continuous_fst.subtypeVal.subtype_mk _).prodMk continuous_snd
     mem := fun _ _ => and_comm
     upper := hD.flag_upper c
   }

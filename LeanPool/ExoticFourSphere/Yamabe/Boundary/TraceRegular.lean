@@ -69,7 +69,7 @@ private lemma dense_synthesis {s : ℝ} (hs : (Fintype.card (Fin 3) : ℝ) / 2 <
     Complex.continuous_ofReal.comp ((b.coord i).continuous_of_finiteDimensional.comp f.continuous)⟩
   have he : ∑ i, R (b i) (g i) = f := by
     ext x
-    rw [ContinuousMap.sum_apply]
+    rw [sum_apply]
     exact b.sum_repr (f x)
   change f ∈ S.topologicalClosure
   exact he ▸ S.topologicalClosure.sum_mem fun _ _ => main _ _

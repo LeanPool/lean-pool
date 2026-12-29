@@ -197,7 +197,7 @@ theorem flag_upper (c : Chamber) (t : c.cell) :
   intro z hz
   choose x hx hxz using hz
   obtain ⟨v, y, hy, s, hs, hv, g, hg⟩ := he.compact (fun n => (z n).1) x
-    (fun n => e.admitted_flag c (z n).1.2 (hx n))
+    (fun n => e.admitted_flag c (z n).1.property (hx n))
   let u : c.cell := ⟨v, c.isCompact_cell.isClosed.mem_of_tendsto hv
     (Eventually.of_forall fun n => (z (s n)).1.property)⟩
   have hu : Tendsto (fun n => (z (s n)).1) atTop (𝓝 u) := tendsto_subtype_rng.mpr hv
