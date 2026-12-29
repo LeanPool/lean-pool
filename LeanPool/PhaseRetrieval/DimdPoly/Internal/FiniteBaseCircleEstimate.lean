@@ -38,16 +38,16 @@ explicit support and gap parameters.
 /-- `lowPoly`: low Poly. -/
 noncomputable def lowPoly {D : Nat} (q : Fin (D + 1) -> ℂ) :
     AddCircle (2 * Real.pi) -> ℂ :=
-  fun t => ∑ n : Fin (D + 1), q n * circleChar n.1 t
+  fun t => ∑ n : Fin (D + 1), q n * circleChar n.val t
 
 /-- `bandPoly`: band Poly. -/
 noncomputable def bandPoly (N : Nat) {L : Nat} (p : Fin L -> ℂ) :
     AddCircle (2 * Real.pi) -> ℂ :=
-  fun t => ∑ m : Fin L, p m * circleChar (N + m.1) t
+  fun t => ∑ m : Fin L, p m * circleChar (N + m.val) t
 
 private noncomputable def slowBandPoly {L : Nat} (p : Fin L -> ℂ) :
     AddCircle (2 * Real.pi) -> ℂ :=
-  fun t => ∑ m : Fin L, p m * circleChar m.1 t
+  fun t => ∑ m : Fin L, p m * circleChar m.val t
 
 private theorem bandPoly_eq_fast_mul_slow
     (N : Nat) {L : Nat} (p : Fin L -> ℂ) (x : Circle) :
@@ -112,31 +112,31 @@ private theorem norm_circleChar_sub_le
 
 private theorem norm_charSum_sub_le_chord {K : Nat}
     (f : Fin K -> ℂ) (x y : Circle) :
-    ‖(∑ n : Fin K, f n * circleChar n.1 x) -
-        (∑ n : Fin K, f n * circleChar n.1 y)‖ <=
-      (∑ n : Fin K, ‖f n‖ * (n.1 : ℝ)) * ‖zeta x - zeta y‖ := by
+    ‖(∑ n : Fin K, f n * circleChar n.val x) -
+        (∑ n : Fin K, f n * circleChar n.val y)‖ <=
+      (∑ n : Fin K, ‖f n‖ * (n.val : ℝ)) * ‖zeta x - zeta y‖ := by
   have hsum :
-      (∑ n : Fin K, f n * circleChar n.1 x) -
-          (∑ n : Fin K, f n * circleChar n.1 y) =
+      (∑ n : Fin K, f n * circleChar n.val x) -
+          (∑ n : Fin K, f n * circleChar n.val y) =
         ∑ n : Fin K,
-          f n * (circleChar n.1 x - circleChar n.1 y) := by
+          f n * (circleChar n.val x - circleChar n.val y) := by
     simp [Finset.sum_sub_distrib, mul_sub]
   calc
-    ‖(∑ n : Fin K, f n * circleChar n.1 x) -
-          (∑ n : Fin K, f n * circleChar n.1 y)‖
+    ‖(∑ n : Fin K, f n * circleChar n.val x) -
+          (∑ n : Fin K, f n * circleChar n.val y)‖
         = ‖∑ n : Fin K,
-            f n * (circleChar n.1 x - circleChar n.1 y)‖ := by rw [hsum]
+            f n * (circleChar n.val x - circleChar n.val y)‖ := by rw [hsum]
     _ <= ∑ n : Fin K,
-        ‖f n * (circleChar n.1 x - circleChar n.1 y)‖ :=
+        ‖f n * (circleChar n.val x - circleChar n.val y)‖ :=
         norm_sum_le _ _
     _ <= ∑ n : Fin K,
-        ‖f n‖ * ((n.1 : ℝ) * ‖zeta x - zeta y‖) := by
+        ‖f n‖ * ((n.val : ℝ) * ‖zeta x - zeta y‖) := by
         refine Finset.sum_le_sum ?_
         intro n hn
         rw [norm_mul]
         exact mul_le_mul_of_nonneg_left
-          (norm_circleChar_sub_le n.1 x y) (norm_nonneg (f n))
-    _ = (∑ n : Fin K, ‖f n‖ * (n.1 : ℝ)) *
+          (norm_circleChar_sub_le n.val x y) (norm_nonneg (f n))
+    _ = (∑ n : Fin K, ‖f n‖ * (n.val : ℝ)) *
         ‖zeta x - zeta y‖ := by
         rw [Finset.sum_mul]
         congr
@@ -144,26 +144,26 @@ private theorem norm_charSum_sub_le_chord {K : Nat}
         ac_rfl
 
 private theorem charSlope_nonneg {K : Nat} (f : Fin K -> ℂ) :
-    0 <= ∑ n : Fin K, ‖f n‖ * (n.1 : ℝ) := Finset.sum_nonneg fun n hn =>
-    mul_nonneg (norm_nonneg (f n)) (by exact_mod_cast Nat.zero_le n.1)
+    0 <= ∑ n : Fin K, ‖f n‖ * (n.val : ℝ) := Finset.sum_nonneg fun n hn =>
+    mul_nonneg (norm_nonneg (f n)) (by exact_mod_cast Nat.zero_le n.val)
 
 private theorem norm_lowPoly_sub_le_chord {D : Nat}
     (q : Fin (D + 1) -> ℂ) (x y : Circle) :
     ‖lowPoly q x - lowPoly q y‖ <=
-      (∑ n : Fin (D + 1), ‖q n‖ * (n.1 : ℝ)) * ‖zeta x - zeta y‖ :=
+      (∑ n : Fin (D + 1), ‖q n‖ * (n.val : ℝ)) * ‖zeta x - zeta y‖ :=
   norm_charSum_sub_le_chord q x y
 
 private theorem lowPoly_slope_nonneg {D : Nat} (q : Fin (D + 1) -> ℂ) :
-    0 <= ∑ n : Fin (D + 1), ‖q n‖ * (n.1 : ℝ) := charSlope_nonneg q
+    0 <= ∑ n : Fin (D + 1), ‖q n‖ * (n.val : ℝ) := charSlope_nonneg q
 
 private theorem norm_slowBandPoly_sub_le_chord {L : Nat}
     (p : Fin L -> ℂ) (x y : Circle) :
     ‖slowBandPoly p x - slowBandPoly p y‖ <=
-      (∑ m : Fin L, ‖p m‖ * (m.1 : ℝ)) * ‖zeta x - zeta y‖ :=
+      (∑ m : Fin L, ‖p m‖ * (m.val : ℝ)) * ‖zeta x - zeta y‖ :=
   norm_charSum_sub_le_chord p x y
 
 private theorem slowBandPoly_slope_nonneg {L : Nat} (p : Fin L -> ℂ) :
-    0 <= ∑ m : Fin L, ‖p m‖ * (m.1 : ℝ) := charSlope_nonneg p
+    0 <= ∑ m : Fin L, ‖p m‖ * (m.val : ℝ) := charSlope_nonneg p
 
 private theorem continuous_circleChar (n : Nat) : Continuous (circleChar n) := by
   unfold circleChar zeta
@@ -173,14 +173,14 @@ private theorem continuous_slowBandPoly {L : Nat} (p : Fin L -> ℂ) :
     Continuous (slowBandPoly p) := by
   unfold slowBandPoly
   exact continuous_finsetSum _ fun m hm =>
-    continuous_const.mul (continuous_circleChar m.1)
+    continuous_const.mul (continuous_circleChar m.val)
 
 private noncomputable def slowBandPolyDerivCircle {L : Nat}
     (p : Fin L -> ℂ) : Circle -> ℂ :=
   fun x => ∑ m : Fin L,
-    p m * ((2 * Real.pi * Complex.I * (m.1 : ℤ) /
+    p m * ((2 * Real.pi * Complex.I * (m.val : ℤ) /
       ((2 * Real.pi : ℝ) : ℂ)) *
-        AddCircle.fourier (m.1 : ℤ) x)
+        AddCircle.fourier (m.val : ℤ) x)
 
 private noncomputable def slowBandPolyDeriv {L : Nat} (p : Fin L -> ℂ) :
     ℝ -> ℂ :=
@@ -191,7 +191,7 @@ private theorem continuous_slowBandPolyDerivCircle {L : Nat}
     Continuous (slowBandPolyDerivCircle p) := by
   unfold slowBandPolyDerivCircle
   exact continuous_finsetSum _ fun m hm =>
-    continuous_const.mul (continuous_const.mul (AddCircle.fourier (m.1 : ℤ)).continuous)
+    continuous_const.mul (continuous_const.mul (AddCircle.fourier (m.val : ℤ)).continuous)
 
 private theorem continuous_slowBandPolyDeriv {L : Nat} (p : Fin L -> ℂ) :
     Continuous (slowBandPolyDeriv p) := by
@@ -212,15 +212,15 @@ private theorem hasDerivAt_slowBandPoly_mk {L : Nat}
       (u := Finset.univ)
       (x := t)
       (A := fun (m : Fin L) y =>
-        p m * AddCircle.fourier (m.1 : ℤ) (QuotientAddGroup.mk y : Circle))
+        p m * AddCircle.fourier (m.val : ℤ) (QuotientAddGroup.mk y : Circle))
       (A' := fun (m : Fin L) =>
-        p m * ((2 * Real.pi * Complex.I * (m.1 : ℤ) /
+        p m * ((2 * Real.pi * Complex.I * (m.val : ℤ) /
           ((2 * Real.pi : ℝ) : ℂ)) *
-            AddCircle.fourier (m.1 : ℤ) (QuotientAddGroup.mk t : Circle)))
+            AddCircle.fourier (m.val : ℤ) (QuotientAddGroup.mk t : Circle)))
       (by
         intro m hm
         exact (AddCircle.hasDerivAt_fourier (T := 2 * Real.pi)
-          (m.1 : ℤ) t).const_mul (p m)))
+          (m.val : ℤ) t).const_mul (p m)))
 
 private theorem hasDerivAt_slowBandPoly_shift {L : Nat}
     (p : Fin L -> ℂ) (a x : ℝ) :
@@ -238,13 +238,13 @@ private theorem continuous_lowPoly {D : Nat} (q : Fin (D + 1) -> ℂ) :
     Continuous (lowPoly q) := by
   unfold lowPoly
   exact continuous_finsetSum _ fun n hn =>
-    continuous_const.mul (continuous_circleChar n.1)
+    continuous_const.mul (continuous_circleChar n.val)
 
 private theorem continuous_bandPoly (N : Nat) {L : Nat} (p : Fin L -> ℂ) :
     Continuous (bandPoly N p) := by
   unfold bandPoly
   exact continuous_finsetSum _ fun m hm =>
-    continuous_const.mul (continuous_circleChar (N + m.1))
+    continuous_const.mul (continuous_circleChar (N + m.val))
 
 /-- `circleL2Sq`: circle L2 Sq. -/
 noncomputable def circleL2Sq (f : AddCircle (2 * Real.pi) -> ℂ) : ℝ :=
@@ -775,7 +775,7 @@ private theorem Crot_le_circleConst_of_pos {D : Nat} (hD : 0 < D) :
 
 private noncomputable def polyOfCoeff {D : Nat} (q : Fin (D + 1) -> ℂ) :
     Polynomial ℂ :=
-  ∑ n : Fin (D + 1), Polynomial.C (q n) * Polynomial.X ^ n.1
+  ∑ n : Fin (D + 1), Polynomial.C (q n) * Polynomial.X ^ n.val
 
 private theorem lowPoly_eq_polyOnCircle {D : Nat}
     (q : Fin (D + 1) -> ℂ) (x : Circle) :
@@ -789,10 +789,10 @@ private theorem natDegree_polyOfCoeff_le {D : Nat}
   unfold polyOfCoeff
   refine Polynomial.natDegree_sum_le_of_forall_le
     (Finset.univ : Finset (Fin (D + 1)))
-    (fun n : Fin (D + 1) => Polynomial.C (q n) * Polynomial.X ^ n.1) ?_
+    (fun n : Fin (D + 1) => Polynomial.C (q n) * Polynomial.X ^ n.val) ?_
   intro n hn
-  exact (Polynomial.natDegree_C_mul_X_pow_le (q n) n.1).trans
-    (Nat.le_of_lt_succ n.2)
+  exact (Polynomial.natDegree_C_mul_X_pow_le (q n) n.val).trans
+    (Nat.le_of_lt_succ n.isLt)
 
 private theorem roots_card_polyOfCoeff_le {D : Nat}
     (q : Fin (D + 1) -> ℂ) :
@@ -806,13 +806,13 @@ private theorem roots_card_polyOfCoeff_eq_natDegree {D : Nat}
 
 private theorem coeff_polyOfCoeff {D : Nat}
     (q : Fin (D + 1) -> ℂ) (n : Fin (D + 1)) :
-    (polyOfCoeff q).coeff n.1 = q n := by
+    (polyOfCoeff q).coeff n.val = q n := by
   simp only [polyOfCoeff, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul,
     Polynomial.coeff_X_pow, mul_ite, mul_one, mul_zero]
   rw [Finset.sum_eq_single n]
   · simp
   · intro b hb hbn
-    have hne : n.1 ≠ b.1 := by
+    have hne : n.val ≠ b.val := by
       intro hval
       exact hbn (Fin.ext hval.symm)
     simp [hne]
@@ -824,7 +824,7 @@ private theorem polyOfCoeff_ne_zero_of_ne_zero {D : Nat}
   intro hpoly
   apply hq
   funext n
-  have hcoeff := congrArg (fun p : Polynomial ℂ => p.coeff n.1) hpoly
+  have hcoeff := congrArg (fun p : Polynomial ℂ => p.coeff n.val) hpoly
   simpa only [Pi.zero_apply, coeff_polyOfCoeff q n, Polynomial.coeff_zero] using hcoeff
 
 private theorem leadingCoeff_polyOfCoeff_ne_zero_of_ne_zero {D : Nat}
@@ -834,17 +834,18 @@ private theorem leadingCoeff_polyOfCoeff_ne_zero_of_ne_zero {D : Nat}
 
 private theorem natDegree_polyOfCoeff_pos_of_nonconst {D : Nat}
     {q : Fin (D + 1) -> ℂ}
-    (hnonconst_coeff : ∃ n : Fin (D + 1), n.1 ≠ 0 ∧ q n ≠ 0) :
+    (hnonconst_coeff : ∃ n : Fin (D + 1), n.val ≠ 0 ∧ q n ≠ 0) :
     0 < (polyOfCoeff q).natDegree := by
   rcases hnonconst_coeff with ⟨n, hn_pos, hnq⟩
-  have hcoeff : (polyOfCoeff q).coeff n.1 ≠ 0 := by simpa only [coeff_polyOfCoeff q n, ne_eq] using
+  have hcoeff : (polyOfCoeff q).coeff n.val ≠ 0 := by simpa only [coeff_polyOfCoeff q n,
+                                                        ne_eq] using
     hnq
   exact lt_of_lt_of_le (Nat.pos_of_ne_zero hn_pos)
     (Polynomial.le_natDegree_of_ne_zero hcoeff)
 
 private theorem exists_mem_roots_polyOfCoeff_of_nonconst {D : Nat}
     {q : Fin (D + 1) -> ℂ}
-    (hnonconst_coeff : ∃ n : Fin (D + 1), n.1 ≠ 0 ∧ q n ≠ 0) :
+    (hnonconst_coeff : ∃ n : Fin (D + 1), n.val ≠ 0 ∧ q n ≠ 0) :
     ∃ ζ : ℂ, ζ ∈ (polyOfCoeff q).roots := by
   have hdeg : 0 < (polyOfCoeff q).natDegree :=
     natDegree_polyOfCoeff_pos_of_nonconst hnonconst_coeff
@@ -1471,7 +1472,7 @@ private theorem carrierArc_mu_real_eq_inv_nat
     μCircle.real (arcSet (carrierArc N k)) = (N : ℝ)⁻¹ := by
   rw [carrierArc_mu_real_eq_length_div_period k, carrierArc_length k]
   have hT_pos : 0 < (2 * Real.pi : ℝ) := by positivity
-  have hNnat : 0 < N := Nat.lt_of_le_of_lt (Nat.zero_le k.1) k.2
+  have hNnat : 0 < N := Nat.lt_of_le_of_lt (Nat.zero_le k.val) k.isLt
   have hNpos : (0 : ℝ) < (N : ℝ) := by exact_mod_cast hNnat
   field_simp [hT_pos.ne', hNpos.ne']
 
@@ -1791,7 +1792,7 @@ private theorem carrierAverage_eq_interval_average
         ∫ t in (carrierArc N k).left..(carrierArc N k).right,
           f (QuotientAddGroup.mk t : Circle) := by
   rw [carrierAverage, carrierArc_setIntegral_eq_intervalIntegral_complex_wip]
-  have hNnat : 0 < N := Nat.lt_of_le_of_lt (Nat.zero_le k.1) k.2
+  have hNnat : 0 < N := Nat.lt_of_le_of_lt (Nat.zero_le k.val) k.isLt
   have hNpos : (0 : ℝ) < (N : ℝ) := by exact_mod_cast hNnat
   have hTpos : 0 < (2 * Real.pi : ℝ) := by positivity
   have hcoeff_real :
@@ -1908,12 +1909,12 @@ private theorem carrierAverage_variance_carrier_le_derivative_interval
     (by positivity)
 
 private theorem carrierArc_right_le_left_of_lt_wip
-    {N : Nat} {k l : Fin N} (hkl : k.1 < l.1) :
+    {N : Nat} {k l : Fin N} (hkl : k.val < l.val) :
     (carrierArc N k).right <= (carrierArc N l).left := by
   unfold carrierArc
-  have hNnat : 0 < N := Nat.lt_of_le_of_lt (Nat.zero_le k.1) k.2
+  have hNnat : 0 < N := Nat.lt_of_le_of_lt (Nat.zero_le k.val) k.isLt
   have hNpos : (0 : ℝ) < (N : ℝ) := by exact_mod_cast hNnat
-  have hsucc : ((k.1 + 1 : Nat) : ℝ) <= (l.1 : ℝ) := by exact_mod_cast Nat.succ_le_of_lt hkl
+  have hsucc : ((k.val + 1 : Nat) : ℝ) <= (l.val : ℝ) := by exact_mod_cast Nat.succ_le_of_lt hkl
   have hT_nonneg : 0 <= (2 * Real.pi : ℝ) := by positivity
   exact div_le_div_of_nonneg_right
     (mul_le_mul_of_nonneg_left hsucc hT_nonneg) (le_of_lt hNpos)
@@ -1935,12 +1936,12 @@ private theorem carrierIocImage_disjoint_wip
   have hab : a = b :=
     quotient_mk_injOn_Ioc_zero_period_wip ha_fund hb_fund (hax.trans hbx.symm)
   subst b
-  by_cases hklt : k.1 < l.1
+  by_cases hklt : k.val < l.val
   · have hle := carrierArc_right_le_left_of_lt_wip (N := N) (k := k) (l := l) hklt
     exact (not_lt_of_ge (le_trans ha.2 hle)) hb.1
-  · have hlk : l.1 < k.1 := by
-      have hle : l.1 <= k.1 := Nat.le_of_not_gt hklt
-      have hne : l.1 ≠ k.1 := by
+  · have hlk : l.val < k.val := by
+      have hle : l.val <= k.val := Nat.le_of_not_gt hklt
+      have hne : l.val ≠ k.val := by
         intro hval
         apply hkl
         ext
@@ -2148,7 +2149,7 @@ private theorem carrierArc_length_le_canonical_delta
     arcLength (carrierArc N k) <=
       (1 / (128 * ((D + 1 : Nat) : ℝ))) *
         (16 * (circleGoodBudget D : ℝ) / (N : ℝ)) := by
-  have hNnat : 0 < N := Nat.lt_of_le_of_lt (Nat.zero_le k.1) k.2
+  have hNnat : 0 < N := Nat.lt_of_le_of_lt (Nat.zero_le k.val) k.isLt
   have hNpos : (0 : ℝ) < (N : ℝ) := by exact_mod_cast hNnat
   have hsucc_pos : (0 : ℝ) < ((D + 1 : Nat) : ℝ) := by positivity
   have hbad_ge : (D + 1 : Nat) <= circleBadConst D :=
@@ -2261,7 +2262,7 @@ private theorem carrierAverage_sub_mean_integral_zero
     (∫ x in arcSet (carrierArc N k),
         f x - carrierAverage (N := N) k f ∂ μCircle) = 0 := by
   let s : Set Circle := arcSet (carrierArc N k)
-  have hNnat : 0 < N := Nat.lt_of_le_of_lt (Nat.zero_le k.1) k.2
+  have hNnat : 0 < N := Nat.lt_of_le_of_lt (Nat.zero_le k.val) k.isLt
   have hNneR : (N : ℝ) ≠ 0 := by exact_mod_cast (ne_of_gt hNnat)
   have hmu : (μCircle.restrict s).real Set.univ = (N : ℝ)⁻¹ := by
     rw [MeasureTheory.Measure.real, MeasureTheory.Measure.restrict_apply MeasurableSet.univ]
@@ -2605,11 +2606,11 @@ private theorem slowBandPoly_sub_carrierBase_le_slope_length
     {N L : Nat} (k : Fin N) (p : Fin L -> ℂ) :
     ∀ x ∈ arcSet (carrierArc N k),
       ‖slowBandPoly p x - slowBandPoly p (carrierBase k)‖ <=
-        (∑ m : Fin L, ‖p m‖ * (m.1 : ℝ)) *
+        (∑ m : Fin L, ‖p m‖ * (m.val : ℝ)) *
           arcLength (carrierArc N k) := by
   intro x hx
   have hchord := carrierArc_chord_le_length k x hx
-  let S : ℝ := ∑ m : Fin L, ‖p m‖ * (m.1 : ℝ)
+  let S : ℝ := ∑ m : Fin L, ‖p m‖ * (m.val : ℝ)
   have hS_nonneg : 0 <= S := by exact slowBandPoly_slope_nonneg p
   have hosc := norm_slowBandPoly_sub_le_chord p x (carrierBase k)
   have hmul : S * ‖zeta x - zeta (carrierBase k)‖ <=
@@ -2743,7 +2744,7 @@ private theorem goodCarrier_absolute_oscillation_of_chord_bound
     (hchord : ∀ x ∈ arcSet (carrierArc N k),
       ‖zeta x - zeta (carrierBase k)‖ <= R)
     (hslope :
-      (∑ n : Fin (D + 1), ‖q n‖ * (n.1 : ℝ)) * R <=
+      (∑ n : Fin (D + 1), ‖q n‖ * (n.val : ℝ)) * R <=
         theta *
           (‖(polyOfCoeff q).leadingCoeff‖ *
             delta ^ (polyOfCoeff q).roots.card)) :
@@ -2753,7 +2754,7 @@ private theorem goodCarrier_absolute_oscillation_of_chord_bound
           (‖(polyOfCoeff q).leadingCoeff‖ *
             delta ^ (polyOfCoeff q).roots.card) := by
   intro x hx
-  let S : ℝ := ∑ n : Fin (D + 1), ‖q n‖ * (n.1 : ℝ)
+  let S : ℝ := ∑ n : Fin (D + 1), ‖q n‖ * (n.val : ℝ)
   have hS_nonneg : 0 <= S := by exact lowPoly_slope_nonneg q
   have hosc := norm_lowPoly_sub_le_chord q x (carrierBase k)
   have hSR : S * ‖zeta x - zeta (carrierBase k)‖ <= S * R :=
@@ -2876,7 +2877,7 @@ private theorem goodCarrier_base_mass_le_actual_defect_plus_fast_variance_error_
     {k : Fin N} (hgood :
       k ∉ badCarrierIndices N (polyOfCoeff q).roots delta)
     (hslope :
-      (∑ n : Fin (D + 1), ‖q n‖ * (n.1 : ℝ)) *
+      (∑ n : Fin (D + 1), ‖q n‖ * (n.val : ℝ)) *
           arcLength (carrierArc N k) <=
         theta *
           (‖(polyOfCoeff q).leadingCoeff‖ *
@@ -2958,7 +2959,7 @@ private theorem
     {k : Fin N} (hgood :
       k ∉ badCarrierIndices N (polyOfCoeff q).roots delta)
     (hslope :
-      (∑ n : Fin (D + 1), ‖q n‖ * (n.1 : ℝ)) *
+      (∑ n : Fin (D + 1), ‖q n‖ * (n.val : ℝ)) *
           arcLength (carrierArc N k) <=
         theta *
           (‖(polyOfCoeff q).leadingCoeff‖ *
@@ -3269,11 +3270,11 @@ private theorem circleL2Sq_slowBandPolyDerivCircle {L : Nat}
     (p : Fin L -> ℂ) :
     circleL2Sq (slowBandPolyDerivCircle p) =
       ∑ m : Fin L,
-        ‖p m * (2 * Real.pi * Complex.I * (m.1 : ℤ) /
+        ‖p m * (2 * Real.pi * Complex.I * (m.val : ℤ) /
           ((2 * Real.pi : ℝ) : ℂ))‖ ^ 2 := by
   rw [show slowBandPolyDerivCircle p =
       fun t : Circle => ∑ m : Fin L,
-        (p m * (2 * Real.pi * Complex.I * (m.1 : ℤ) /
+        (p m * (2 * Real.pi * Complex.I * (m.val : ℤ) /
           ((2 * Real.pi : ℝ) : ℂ))) *
           AddCircle.fourier (m.val : ℤ) t by
     ext t
@@ -3282,7 +3283,7 @@ private theorem circleL2Sq_slowBandPolyDerivCircle {L : Nat}
     intro m hm
     ring]
   exact parseval_fin_fourier
-    (fun m : Fin L => p m * (2 * Real.pi * Complex.I * (m.1 : ℤ) /
+    (fun m : Fin L => p m * (2 * Real.pi * Complex.I * (m.val : ℤ) /
       ((2 * Real.pi : ℝ) : ℂ)))
 
 private theorem slowBandPolyDerivCircle_l2_le {L : Nat}
@@ -3295,24 +3296,24 @@ private theorem slowBandPolyDerivCircle_l2_le {L : Nat}
   have hT_ne : ((2 * Real.pi : ℝ) : ℂ) ≠ 0 := by
     exact_mod_cast (ne_of_gt (by positivity : (0 : ℝ) < 2 * Real.pi))
   have h_coeff_norm :
-      ‖p m * (2 * Real.pi * Complex.I * (m.1 : ℤ) /
+      ‖p m * (2 * Real.pi * Complex.I * (m.val : ℤ) /
           ((2 * Real.pi : ℝ) : ℂ))‖ ^ 2 =
-        (m.1 : ℝ) ^ 2 * ‖p m‖ ^ 2 := by
+        (m.val : ℝ) ^ 2 * ‖p m‖ ^ 2 := by
     have hsimpl :
-        (2 * Real.pi * Complex.I * (m.1 : ℤ) /
+        (2 * Real.pi * Complex.I * (m.val : ℤ) /
             ((2 * Real.pi : ℝ) : ℂ)) =
-          Complex.I * (m.1 : ℂ) := by
+          Complex.I * (m.val : ℂ) := by
       push_cast
       field_simp [hT_ne]
     rw [hsimpl, norm_mul, norm_mul, Complex.norm_I,
       one_mul, Complex.norm_natCast]
     ring
   rw [h_coeff_norm]
-  have hm_le : (m.1 : ℝ) <= (L : ℝ) - 1 := by
-    have hmlt : m.1 < L := m.2
-    exact_mod_cast (show (m.1 : ℤ) <= (L : ℤ) - 1 by omega)
-  have hm_nonneg : 0 <= (m.1 : ℝ) := by exact_mod_cast Nat.zero_le m.1
-  have hm_lower : -((L : ℝ) - 1) <= (m.1 : ℝ) := by linarith only [hm_le]
+  have hm_le : (m.val : ℝ) <= (L : ℝ) - 1 := by
+    have hmlt : m.val < L := m.isLt
+    exact_mod_cast (show (m.val : ℤ) <= (L : ℤ) - 1 by omega)
+  have hm_nonneg : 0 <= (m.val : ℝ) := by exact_mod_cast Nat.zero_le m.val
+  have hm_lower : -((L : ℝ) - 1) <= (m.val : ℝ) := by linarith only [hm_le]
   exact mul_le_mul_of_nonneg_right
     (sq_le_sq' hm_lower hm_le) (sq_nonneg _)
 
@@ -3427,33 +3428,33 @@ private theorem sum_carrierAverage_variance_le_global
 
 private theorem slowBandPoly_slope_sq_le_L_cubed_l2 {L : Nat}
     (p : Fin L -> ℂ) :
-    (∑ m : Fin L, ‖p m‖ * (m.1 : ℝ)) ^ 2 <=
+    (∑ m : Fin L, ‖p m‖ * (m.val : ℝ)) ^ 2 <=
       (L : ℝ) ^ 3 * circleL2Sq (slowBandPoly p) := by
   let S : Finset (Fin L) := Finset.univ
   have hcs :
-      (∑ m : Fin L, ‖p m‖ * (m.1 : ℝ)) ^ 2 <=
+      (∑ m : Fin L, ‖p m‖ * (m.val : ℝ)) ^ 2 <=
         (L : ℝ) *
-          ∑ m : Fin L, (‖p m‖ * (m.1 : ℝ)) ^ 2 := by
+          ∑ m : Fin L, (‖p m‖ * (m.val : ℝ)) ^ 2 := by
     have h :=
       (sq_sum_le_card_mul_sum_sq
         (s := S)
-        (f := fun m : Fin L => ‖p m‖ * (m.1 : ℝ)) : _)
+        (f := fun m : Fin L => ‖p m‖ * (m.val : ℝ)) : _)
     simpa only [ge_iff_le, Finset.card_univ, Fintype.card_fin, S] using h
   have hsum :
-      ∑ m : Fin L, (‖p m‖ * (m.1 : ℝ)) ^ 2 <=
+      ∑ m : Fin L, (‖p m‖ * (m.val : ℝ)) ^ 2 <=
         (L : ℝ) ^ 2 * ∑ m : Fin L, ‖p m‖ ^ 2 := by
     calc
-      ∑ m : Fin L, (‖p m‖ * (m.1 : ℝ)) ^ 2
-          = ∑ m : Fin L, ‖p m‖ ^ 2 * (m.1 : ℝ) ^ 2 := by
+      ∑ m : Fin L, (‖p m‖ * (m.val : ℝ)) ^ 2
+          = ∑ m : Fin L, ‖p m‖ ^ 2 * (m.val : ℝ) ^ 2 := by
               congr
               ext m
               ring
       _ <= ∑ m : Fin L, ‖p m‖ ^ 2 * (L : ℝ) ^ 2 := by
           refine Finset.sum_le_sum ?_
           intro m hm
-          have hmL : (m.1 : ℝ) <= (L : ℝ) := by exact_mod_cast Nat.le_of_lt m.2
-          have hm_nonneg : 0 <= (m.1 : ℝ) := by exact_mod_cast Nat.zero_le m.1
-          have hsq : (m.1 : ℝ) ^ 2 <= (L : ℝ) ^ 2 :=
+          have hmL : (m.val : ℝ) <= (L : ℝ) := by exact_mod_cast Nat.le_of_lt m.isLt
+          have hm_nonneg : 0 <= (m.val : ℝ) := by exact_mod_cast Nat.zero_le m.val
+          have hsq : (m.val : ℝ) ^ 2 <= (L : ℝ) ^ 2 :=
             pow_le_pow_left₀ hm_nonneg hmL 2
           exact mul_le_mul_of_nonneg_left hsq (sq_nonneg ‖p m‖)
       _ = (L : ℝ) ^ 2 * ∑ m : Fin L, ‖p m‖ ^ 2 := by
@@ -3463,9 +3464,9 @@ private theorem slowBandPoly_slope_sq_le_L_cubed_l2 {L : Nat}
           ac_rfl
   have hL_nonneg : 0 <= (L : ℝ) := by exact_mod_cast Nat.zero_le L
   calc
-    (∑ m : Fin L, ‖p m‖ * (m.1 : ℝ)) ^ 2
+    (∑ m : Fin L, ‖p m‖ * (m.val : ℝ)) ^ 2
         <= (L : ℝ) *
-          ∑ m : Fin L, (‖p m‖ * (m.1 : ℝ)) ^ 2 := hcs
+          ∑ m : Fin L, (‖p m‖ * (m.val : ℝ)) ^ 2 := hcs
     _ <= (L : ℝ) * ((L : ℝ) ^ 2 * ∑ m : Fin L, ‖p m‖ ^ 2) :=
         mul_le_mul_of_nonneg_left hsum hL_nonneg
     _ = (L : ℝ) ^ 3 * circleL2Sq (slowBandPoly p) := by
@@ -3479,7 +3480,7 @@ private theorem slowBandPoly_sub_carrierBase_sq_le_L_cubed_l2_length_sq
         ((L : ℝ) ^ 3 * circleL2Sq (slowBandPoly p)) *
           arcLength (carrierArc N k) ^ 2 := by
   intro x hx
-  let S : ℝ := ∑ m : Fin L, ‖p m‖ * (m.1 : ℝ)
+  let S : ℝ := ∑ m : Fin L, ‖p m‖ * (m.val : ℝ)
   let ell : ℝ := arcLength (carrierArc N k)
   have hosc :
       ‖slowBandPoly p x - slowBandPoly p (carrierBase k)‖ <= S * ell := by
@@ -3548,8 +3549,8 @@ private theorem norm_slowBandPoly_le_sum_norm {L : Nat}
     ‖slowBandPoly p x‖ <= ∑ m : Fin L, ‖p m‖ := by
   calc
     ‖slowBandPoly p x‖ =
-        ‖∑ m : Fin L, p m * circleChar m.1 x‖ := by rfl
-    _ <= ∑ m : Fin L, ‖p m * circleChar m.1 x‖ := by exact norm_sum_le _ _
+        ‖∑ m : Fin L, p m * circleChar m.val x‖ := by rfl
+    _ <= ∑ m : Fin L, ‖p m * circleChar m.val x‖ := by exact norm_sum_le _ _
     _ = ∑ m : Fin L, ‖p m‖ := by
           congr
           ext m
@@ -4383,7 +4384,7 @@ private theorem zero_degree_coeff_ne_zero
 
 private theorem lowPoly_eq_const_of_tail_zero {D : Nat}
     (q : Fin (D + 1) -> ℂ)
-    (htail : ∀ n : Fin (D + 1), n.1 ≠ 0 -> q n = 0) :
+    (htail : ∀ n : Fin (D + 1), n.val ≠ 0 -> q n = 0) :
     lowPoly q = fun _ => q (0 : Fin (D + 1)) := by
   ext x
   unfold lowPoly
@@ -4396,12 +4397,12 @@ private theorem lowPoly_eq_const_of_tail_zero {D : Nat}
 
 private theorem constant_coeff_ne_zero_of_tail_zero {D : Nat}
     {q : Fin (D + 1) -> ℂ} (hq : q ≠ 0)
-    (htail : ∀ n : Fin (D + 1), n.1 ≠ 0 -> q n = 0) :
+    (htail : ∀ n : Fin (D + 1), n.val ≠ 0 -> q n = 0) :
     q (0 : Fin (D + 1)) ≠ 0 := by
   intro h0
   apply hq
   funext n
-  by_cases hn : n.1 = 0
+  by_cases hn : n.val = 0
   · simp_all only [ne_eq, Fin.val_eq_zero_iff, Pi.zero_apply]
   · exact htail n hn
 
@@ -4512,7 +4513,7 @@ private theorem finite_base_circle_estimate_constant_low
     {D L N : Nat} (hL : 1 <= L)
     (hsep : circleGap D * L <= N)
     (q : Fin (D + 1) -> ℂ) (p : Fin L -> ℂ) (hq : q ≠ 0)
-    (htail : ∀ n : Fin (D + 1), n.1 ≠ 0 -> q n = 0) :
+    (htail : ∀ n : Fin (D + 1), n.val ≠ 0 -> q n = 0) :
     circleL2Sq (bandPoly N p) <=
       circleConst D * defectSq (lowPoly q) (bandPoly N p) := by
   let c : ℂ := q (0 : Fin (D + 1))
@@ -4732,13 +4733,13 @@ theorem finite_base_circle_estimate
     by_cases hD : D = 0
     · subst D
       exact finite_base_circle_estimate_degree_zero hL hsep q p hzero
-    by_cases htail : ∀ n : Fin (D + 1), n.1 ≠ 0 -> q n = 0
+    by_cases htail : ∀ n : Fin (D + 1), n.val ≠ 0 -> q n = 0
     · exact finite_base_circle_estimate_constant_low hL hsep q p hzero htail
     have hD_pos : 0 < D := Nat.pos_of_ne_zero hD
     have hCrot_le_const : Crot <= circleConst D :=
       Crot_le_circleConst_of_pos hD_pos
     have hnonconst_coeff :
-        ∃ n : Fin (D + 1), n.1 ≠ 0 ∧ q n ≠ 0 := by
+        ∃ n : Fin (D + 1), n.val ≠ 0 ∧ q n ≠ 0 := by
       simp_all
     have hpoly_natDegree_pos : 0 < (polyOfCoeff q).natDegree :=
       natDegree_polyOfCoeff_pos_of_nonconst hnonconst_coeff

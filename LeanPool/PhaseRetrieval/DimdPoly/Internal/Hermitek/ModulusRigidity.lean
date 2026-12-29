@@ -71,8 +71,8 @@ private theorem hermiteSeries_finiteCoeffSeq {k d : ℕ} (a : Fin (d + 1) → �
   unfold hermiteSeries finiteHermiteSum finiteCoeffSeq
   rw [tsum_eq_sum (s := Finset.range (d + 1))]
   · have hleft :
-        (∑ x : Fin (d + 1), if (x : ℕ) ≤ d then a x * Phi k x.1 z else 0) =
-          ∑ n : Fin (d + 1), a n * Phi k n.1 z := by
+        (∑ x : Fin (d + 1), if (x : ℕ) ≤ d then a x * Phi k x.val z else 0) =
+          ∑ n : Fin (d + 1), a n * Phi k n.val z := by
         refine Finset.sum_congr rfl ?_
         intro n hn
         have hnle : (n : ℕ) ≤ d := Nat.le_of_lt_succ n.is_lt
@@ -272,7 +272,7 @@ private theorem qkn_self_ratio_prod_tendsto_one {k j q : ℕ} :
 
 /-- A finite sum of indicators collapses to the single matching index. -/
 private lemma sum_ite_index_eq {d J : ℕ} (hJ : J < d + 1) (f : Fin (d + 1) → ℂ) :
-    (∑ i : Fin (d + 1), if i.1 = J then f i else 0) = f ⟨J, hJ⟩ := by
+    (∑ i : Fin (d + 1), if i.val = J then f i else 0) = f ⟨J, hJ⟩ := by
   rw [Finset.sum_eq_single ⟨J, hJ⟩]
   · simp
   · intro i _ hi
@@ -285,65 +285,65 @@ private theorem pair_coeff_normalized_tendsto
       (fun r : ℝ =>
         ∑ p : Fin (d + 1) × Fin (d + 1),
           a p.1 * star (a p.2) *
-            (if (p.1.1 : ℤ) - (p.2.1 : ℤ) = (d : ℤ) - (n : ℤ) then 1 else 0) *
-            ((qkn k p.1.1 r : ℂ) / (qkn k d r : ℂ)) *
-            ((qkn k p.2.1 r : ℂ) / (qkn k n.1 r : ℂ)))
+            (if (p.1.val : ℤ) - (p.2.val : ℤ) = (d : ℤ) - (n : ℤ) then 1 else 0) *
+            ((qkn k p.1.val r : ℂ) / (qkn k d r : ℂ)) *
+            ((qkn k p.2.val r : ℂ) / (qkn k n.val r : ℂ)))
       Filter.atTop (𝓝 (a ⟨d, Nat.lt_succ_self d⟩ * star (a n))) := by
   classical
   let topPair : Fin (d + 1) × Fin (d + 1) := (⟨d, Nat.lt_succ_self d⟩, n)
   let lim : Fin (d + 1) × Fin (d + 1) → ℂ :=
     fun p => if p = topPair then a ⟨d, Nat.lt_succ_self d⟩ * star (a n) else 0
   obtain ⟨Rd, hRd, hd_nonzero⟩ := qkn_eventually_nonzero k d
-  obtain ⟨Rn, hRn, hn_nonzero⟩ := qkn_eventually_nonzero k n.1
+  obtain ⟨Rn, hRn, hn_nonzero⟩ := qkn_eventually_nonzero k n.val
   have hsum :
       Filter.Tendsto
         (fun r : ℝ =>
           ∑ p : Fin (d + 1) × Fin (d + 1),
             a p.1 * star (a p.2) *
-              (if (p.1.1 : ℤ) - (p.2.1 : ℤ) = (d : ℤ) - (n : ℤ) then 1 else 0) *
-              ((qkn k p.1.1 r : ℂ) / (qkn k d r : ℂ)) *
-              ((qkn k p.2.1 r : ℂ) / (qkn k n.1 r : ℂ)))
+              (if (p.1.val : ℤ) - (p.2.val : ℤ) = (d : ℤ) - (n : ℤ) then 1 else 0) *
+              ((qkn k p.1.val r : ℂ) / (qkn k d r : ℂ)) *
+              ((qkn k p.2.val r : ℂ) / (qkn k n.val r : ℂ)))
         Filter.atTop (𝓝 (∑ p : Fin (d + 1) × Fin (d + 1), lim p)) := by
     refine tendsto_finsetSum
       (s := (Finset.univ : Finset (Fin (d + 1) × Fin (d + 1))))
       (f := fun p : Fin (d + 1) × Fin (d + 1) => fun r : ℝ =>
         a p.1 * star (a p.2) *
-          (if (p.1.1 : ℤ) - (p.2.1 : ℤ) = (d : ℤ) - (n : ℤ) then 1 else 0) *
-          ((qkn k p.1.1 r : ℂ) / (qkn k d r : ℂ)) *
-          ((qkn k p.2.1 r : ℂ) / (qkn k n.1 r : ℂ)))
+          (if (p.1.val : ℤ) - (p.2.val : ℤ) = (d : ℤ) - (n : ℤ) then 1 else 0) *
+          ((qkn k p.1.val r : ℂ) / (qkn k d r : ℂ)) *
+          ((qkn k p.2.val r : ℂ) / (qkn k n.val r : ℂ)))
       (a := lim) ?_
     intro p hp
     by_cases htop : p = topPair
     · subst htop
       have hif :
-          (if (d : ℤ) - (n.1 : ℤ) = (d : ℤ) - (n : ℤ) then (1 : ℂ) else 0) = 1 := by simp
+          (if (d : ℤ) - (n.val : ℤ) = (d : ℤ) - (n : ℤ) then (1 : ℂ) else 0) = 1 := by simp
       have hEq :
           (fun r : ℝ =>
             a ⟨d, Nat.lt_succ_self d⟩ * star (a n) *
-              (if (d : ℤ) - (n.1 : ℤ) = (d : ℤ) - (n : ℤ) then 1 else 0) *
+              (if (d : ℤ) - (n.val : ℤ) = (d : ℤ) - (n : ℤ) then 1 else 0) *
               ((qkn k d r : ℂ) / (qkn k d r : ℂ)) *
-              ((qkn k n.1 r : ℂ) / (qkn k n.1 r : ℂ))) =ᶠ[Filter.atTop]
+              ((qkn k n.val r : ℂ) / (qkn k n.val r : ℂ))) =ᶠ[Filter.atTop]
             fun _ => (lim topPair : ℂ) := by
         filter_upwards [Filter.eventually_ge_atTop Rd, Filter.eventually_ge_atTop Rn] with r hrD hrN
         have hd : (qkn k d r : ℂ) ≠ 0 := by exact_mod_cast hd_nonzero r hrD
-        have hn : (qkn k n.1 r : ℂ) ≠ 0 := by exact_mod_cast hn_nonzero r hrN
+        have hn : (qkn k n.val r : ℂ) ≠ 0 := by exact_mod_cast hn_nonzero r hrN
         have hselfd : ((qkn k d r : ℂ) / (qkn k d r : ℂ)) = 1 := by field_simp [hd]
-        have hselfn : ((qkn k n.1 r : ℂ) / (qkn k n.1 r : ℂ)) = 1 := by field_simp [hn]
+        have hselfn : ((qkn k n.val r : ℂ) / (qkn k n.val r : ℂ)) = 1 := by field_simp [hn]
         rw [hif, hselfd, hselfn]
         simp [topPair, lim]
       exact hEq.tendsto
-    · by_cases hdiff : (p.1.1 : ℤ) - (p.2.1 : ℤ) = (d : ℤ) - (n : ℤ)
-      · have hnot_d : p.1.1 ≠ d := by
+    · by_cases hdiff : (p.1.val : ℤ) - (p.2.val : ℤ) = (d : ℤ) - (n : ℤ)
+      · have hnot_d : p.1.val ≠ d := by
           intro hdi
-          have hj : p.2.1 = n.1 := by omega
+          have hj : p.2.val = n.val := by omega
           exact htop (by
             ext <;> simp [topPair, hdi, hj])
-        have hnot_n : p.2.1 ≠ n.1 := by
+        have hnot_n : p.2.val ≠ n.val := by
           intro hjn
           simp_all
-        have h1 : p.1.1 < d := lt_of_le_of_ne (Nat.le_of_lt_succ p.1.2) hnot_d
-        have h2le : p.2.1 ≤ n.1 := by omega
-        have h2 : p.2.1 < n.1 := lt_of_le_of_ne h2le hnot_n
+        have h1 : p.1.val < d := lt_of_le_of_ne (Nat.le_of_lt_succ p.1.isLt) hnot_d
+        have h2le : p.2.val ≤ n.val := by omega
+        have h2 : p.2.val < n.val := lt_of_le_of_ne h2le hnot_n
         have hprod0 := qkn_ratio_prod_tendsto_zero (k := k) h1 h2
         simpa [topPair, lim, hdiff, htop, mul_assoc, mul_left_comm, mul_comm] using
           hprod0.const_mul (a p.1 * star (a p.2))
@@ -354,21 +354,22 @@ private theorem fourierCoeff_pair_expansion
     {D : ℕ} (c : Fin D → ℂ) (m : ℤ) :
     AddCircle.fourierCoeff (fun t : Circle =>
       ∑ p : Fin D × Fin D,
-        c p.1 * star (c p.2) * AddCircle.fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ)) t) m =
+        c p.1 * star (c p.2) * AddCircle.fourier ((p.1.val : ℤ) - (p.2.val : ℤ)) t) m =
       ∑ p : Fin D × Fin D,
-        c p.1 * star (c p.2) * (if (p.1.1 : ℤ) - (p.2.1 : ℤ) = m then 1 else 0) := by
+        c p.1 * star (c p.2) * (if (p.1.val : ℤ) - (p.2.val : ℤ) = m then 1 else 0) := by
   classical
   have hsumfun :
       (∑ p : Fin D × Fin D,
-        fun t : Circle => c p.1 * star (c p.2) * AddCircle.fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ)) t) =
+        fun t : Circle => c p.1 * star (c p.2) *
+            AddCircle.fourier ((p.1.val : ℤ) - (p.2.val : ℤ)) t) =
       fun t : Circle => ∑ p : Fin D × Fin D,
-        c p.1 * star (c p.2) * AddCircle.fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ)) t := by
+        c p.1 * star (c p.2) * AddCircle.fourier ((p.1.val : ℤ) - (p.2.val : ℤ)) t := by
     ext t
     simp [Finset.sum_apply]
   have hsum := AddCircle.fourierCoeff_sum
     (s := (Finset.univ : Finset (Fin D × Fin D)))
     (f := fun p : Fin D × Fin D => fun t : Circle =>
-      c p.1 * star (c p.2) * AddCircle.fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ)) t)
+      c p.1 * star (c p.2) * AddCircle.fourier ((p.1.val : ℤ) - (p.2.val : ℤ)) t)
     (by
       intro p hp
       refine integrable_circle_of_continuous ?_
@@ -378,41 +379,41 @@ private theorem fourierCoeff_pair_expansion
   have hsum'' :
       AddCircle.fourierCoeff (fun t : Circle =>
         ∑ p : Fin D × Fin D,
-          c p.1 * star (c p.2) * AddCircle.fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ)) t) m =
+          c p.1 * star (c p.2) * AddCircle.fourier ((p.1.val : ℤ) - (p.2.val : ℤ)) t) m =
       ∑ p : Fin D × Fin D,
         AddCircle.fourierCoeff (fun t : Circle =>
-          c p.1 * star (c p.2) * AddCircle.fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ)) t) m := by
+          c p.1 * star (c p.2) * AddCircle.fourier ((p.1.val : ℤ) - (p.2.val : ℤ)) t) m := by
     simpa only [Finset.sum_apply] using hsum'
   rw [hsum'']
   refine Finset.sum_congr rfl ?_
   intro p hp
   have hfreq :
-      AddCircle.fourierCoeff (T := T) (AddCircle.fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ))) m =
-        if (p.1.1 : ℤ) - (p.2.1 : ℤ) = m then 1 else 0 := by
+      AddCircle.fourierCoeff (T := T) (AddCircle.fourier ((p.1.val : ℤ) - (p.2.val : ℤ))) m =
+        if (p.1.val : ℤ) - (p.2.val : ℤ) = m then 1 else 0 := by
     have hpi :
-        Pi.single (ι := ℤ) (M := fun _ => ℂ) ((p.1.1 : ℤ) - (p.2.1 : ℤ)) (1 : ℂ) m =
-          if (p.1.1 : ℤ) - (p.2.1 : ℤ) = m then 1 else 0 := by
+        Pi.single (ι := ℤ) (M := fun _ => ℂ) ((p.1.val : ℤ) - (p.2.val : ℤ)) (1 : ℂ) m =
+          if (p.1.val : ℤ) - (p.2.val : ℤ) = m then 1 else 0 := by
       rw [Pi.single_apply]
       simp [eq_comm]
     simpa using
       (congrArg (fun F : ℤ → ℂ => F m)
-        (AddCircle.fourierCoeff_fourier (T := T) ((p.1.1 : ℤ) - (p.2.1 : ℤ)))).trans hpi
+        (AddCircle.fourierCoeff_fourier (T := T) ((p.1.val : ℤ) - (p.2.val : ℤ)))).trans hpi
   calc
     AddCircle.fourierCoeff (fun t : Circle =>
-      c p.1 * star (c p.2) * AddCircle.fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ)) t) m =
+      c p.1 * star (c p.2) * AddCircle.fourier ((p.1.val : ℤ) - (p.2.val : ℤ)) t) m =
         c p.1 * star (c p.2) * AddCircle.fourierCoeff (T := T)
-          (AddCircle.fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ))) m := by
+          (AddCircle.fourier ((p.1.val : ℤ) - (p.2.val : ℤ))) m := by
             simpa [mul_assoc] using
               (AddCircle.fourierCoeff_const_mul (T := T)
-                (f := AddCircle.fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ)))
+                (f := AddCircle.fourier ((p.1.val : ℤ) - (p.2.val : ℤ)))
                 (c := c p.1 * star (c p.2)) (n := m))
-    _ = c p.1 * star (c p.2) * (if (p.1.1 : ℤ) - (p.2.1 : ℤ) = m then 1 else 0) := by rw [hfreq]
+    _ = c p.1 * star (c p.2) * (if (p.1.val : ℤ) - (p.2.val : ℤ) = m then 1 else 0) := by rw [hfreq]
 
 /-- Explicit Fourier expansion of a finite circle polynomial. -/
 private theorem finiteCirclePoly_sum
     {k d : ℕ} (a : Fin (d + 1) → ℂ) {r : ℝ} (_hr : 0 < r) (t : Circle) :
     finiteCirclePoly k r a t =
-      ∑ i : Fin (d + 1), a i * (qkn k i.1 r : ℂ) * AddCircle.fourier (i.1 : ℤ) t := by
+      ∑ i : Fin (d + 1), a i * (qkn k i.val r : ℂ) * AddCircle.fourier (i.val : ℤ) t := by
   rw [finiteCirclePoly,
     show positiveTrigonometricPolynomial (frequencyBand 0 (d + 1)) (finiteCircleCoeff k r a) t =
       ∑ n ∈ frequencyBand 0 (d + 1), finiteCircleCoeff k r a n * AddCircle.fourier (n : ℤ) t by rfl]
@@ -471,9 +472,9 @@ theorem growth_forces_finite :
     have hq :
         ∀ i : Fin (d + 1),
           ∃ R C : ℝ,
-            1 ≤ R ∧ 0 < C ∧ ∀ r ≥ R, ‖(qkn k i.1 r : ℂ)‖ ≤ C * r ^ i.1 := by
+            1 ≤ R ∧ 0 < C ∧ ∀ r ≥ R, ‖(qkn k i.val r : ℂ)‖ ≤ C * r ^ i.val := by
       intro i
-      simpa using qkn_eventual_upper_bound k i.1
+      simpa using qkn_eventual_upper_bound k i.val
     choose R_i C_i hR_i hC_i hqi using hq
     have hnonemptyR : (Finset.univ.image R_i).Nonempty := by
       simp_all
@@ -497,15 +498,15 @@ theorem growth_forces_finite :
     have hr1 : 1 ≤ r := le_trans (le_max_left _ _) hr
     have hrbar : Rbar ≤ r := le_trans (le_max_right _ _) hr
     have hr_pos : 0 < r := lt_of_lt_of_le zero_lt_one hr1
-    have hqmax : ∀ i : Fin (d + 1), ‖(qkn k i.1 r : ℂ)‖ ≤ Cmax * r ^ d := by
+    have hqmax : ∀ i : Fin (d + 1), ‖(qkn k i.val r : ℂ)‖ ≤ Cmax * r ^ d := by
       intro i
       have hRi : R_i i ≤ r := le_trans (hRbar_ge i) hrbar
-      have hq0 : ‖(qkn k i.1 r : ℂ)‖ ≤ C_i i * r ^ i.1 := hqi i r hRi
+      have hq0 : ‖(qkn k i.val r : ℂ)‖ ≤ C_i i * r ^ i.val := hqi i r hRi
       have hCi : C_i i ≤ Cmax := hCmax_ge i
-      have hi_le : i.1 ≤ d := Nat.le_of_lt_succ i.is_lt
+      have hi_le : i.val ≤ d := Nat.le_of_lt_succ i.is_lt
       have hCmax_nonneg : 0 ≤ Cmax := hCmax_pos.le
       calc
-        ‖(qkn k i.1 r : ℂ)‖ ≤ C_i i * r ^ i.1 := hq0
+        ‖(qkn k i.val r : ℂ)‖ ≤ C_i i * r ^ i.val := hq0
         _ ≤ Cmax * r ^ d := by gcongr
     have hconst :
         (∑ i : Fin (d + 1), ‖a i‖ * Cmax) * r ^ d =
@@ -514,18 +515,19 @@ theorem growth_forces_finite :
         ∀ t : Circle, ‖finiteCirclePoly k r a t‖ ≤ (∑ i : Fin (d + 1), ‖a i‖ * Cmax) * r ^ d := by
       intro t
       have hraw :
-          ‖∑ i : Fin (d + 1), a i * (qkn k i.1 r : ℂ) * AddCircle.fourier (i.1 : ℤ) t‖ ≤
+          ‖∑ i : Fin (d + 1), a i * (qkn k i.val r : ℂ) * AddCircle.fourier (i.val : ℤ) t‖ ≤
             (∑ i : Fin (d + 1), ‖a i‖ * Cmax) * r ^ d := by
         calc
-        ‖∑ i : Fin (d + 1), a i * (qkn k i.1 r : ℂ) * AddCircle.fourier (i.1 : ℤ) t‖
-            ≤ ∑ i : Fin (d + 1), ‖a i * (qkn k i.1 r : ℂ) * AddCircle.fourier (i.1 : ℤ) t‖ :=
+        ‖∑ i : Fin (d + 1), a i * (qkn k i.val r : ℂ) * AddCircle.fourier (i.val : ℤ) t‖
+            ≤ ∑ i : Fin (d + 1), ‖a i * (qkn k i.val r : ℂ) * AddCircle.fourier (i.val : ℤ) t‖ :=
               norm_sum_le _ _
-        _ = ∑ i : Fin (d + 1), ‖a i‖ * ‖(qkn k i.1 r : ℂ)‖ * ‖(AddCircle.fourier (i.1 : ℤ)) t‖ := by
+        _ = ∑ i : Fin (d + 1), ‖a i‖ * ‖(qkn k i.val r : ℂ)‖ *
+            ‖(AddCircle.fourier (i.val : ℤ)) t‖ := by
               simp_all
         _ ≤ ∑ i : Fin (d + 1), ‖a i‖ * Cmax * r ^ d := by
               refine Finset.sum_le_sum ?_
               intro i hi
-              have hfour : ‖(AddCircle.fourier (i.1 : ℤ)) t‖ = 1 := by
+              have hfour : ‖(AddCircle.fourier (i.val : ℤ)) t‖ = 1 := by
                 simp [AddCircle.fourier_apply, Circle.norm_coe]
               rw [hfour, mul_one]
               have hmul := mul_le_mul_of_nonneg_left (hqmax i) (norm_nonneg (a i))
@@ -573,7 +575,7 @@ private theorem finiteSeries_mul_star_expand {D : ℕ} (c : Fin D → ℂ) (t : 
     (∑ n : Fin D, c n * AddCircle.fourier (n : ℤ) t) *
         star (∑ n : Fin D, c n * AddCircle.fourier (n : ℤ) t) =
       ∑ p : Fin D × Fin D,
-        c p.1 * star (c p.2) * AddCircle.fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ)) t := by
+        c p.1 * star (c p.2) * AddCircle.fourier ((p.1.val : ℤ) - (p.2.val : ℤ)) t := by
   have hstar : star (∑ n : Fin D, c n * AddCircle.fourier (n : ℤ) t) =
       ∑ n : Fin D, star (c n * AddCircle.fourier (n : ℤ) t) := by simp
   have hconj : ∀ (x : Fin D) (t : Circle),
@@ -594,22 +596,22 @@ private theorem finiteCirclePoly_normSq_fourierCoeff
       finiteCirclePoly k r c t * star (finiteCirclePoly k r c t)) m =
     ∑ p : Fin (d + 1) × Fin (d + 1),
       c p.1 * star (c p.2) *
-        (if (p.1.1 : ℤ) - (p.2.1 : ℤ) = m then 1 else 0) *
-        (qkn k p.1.1 r : ℂ) * (qkn k p.2.1 r : ℂ) := by
+        (if (p.1.val : ℤ) - (p.2.val : ℤ) = m then 1 else 0) *
+        (qkn k p.1.val r : ℂ) * (qkn k p.2.val r : ℂ) := by
   have hprod_eq :
       (fun t : Circle => finiteCirclePoly k r c t * star (finiteCirclePoly k r c t)) =
       fun t : Circle =>
         ∑ p : Fin (d + 1) × Fin (d + 1),
-          (c p.1 * (qkn k p.1.1 r : ℂ)) * star (c p.2 * (qkn k p.2.1 r : ℂ)) *
-            AddCircle.fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ)) t := by
+          (c p.1 * (qkn k p.1.val r : ℂ)) * star (c p.2 * (qkn k p.2.val r : ℂ)) *
+            AddCircle.fourier ((p.1.val : ℤ) - (p.2.val : ℤ)) t := by
     ext t
     rw [finiteCirclePoly_sum (k := k) (a := c) hr t]
-    exact finiteSeries_mul_star_expand (fun i : Fin (d + 1) => c i * (qkn k i.1 r : ℂ)) t
+    exact finiteSeries_mul_star_expand (fun i : Fin (d + 1) => c i * (qkn k i.val r : ℂ)) t
   have hcoeff := congrArg (fun F : Circle → ℂ => AddCircle.fourierCoeff F m) hprod_eq
   simpa [mul_assoc, mul_left_comm, mul_comm, qkn_real] using
     (hcoeff.trans
       (fourierCoeff_pair_expansion (D := d + 1)
-        (c := fun i : Fin (d + 1) => c i * (qkn k i.1 r : ℂ)) (m := m)))
+        (c := fun i : Fin (d + 1) => c i * (qkn k i.val r : ℂ)) (m := m)))
 
 /-- Clearing the `qkn` denominators from a normalized pair sum. -/
 private theorem pairSum_ratio_mul_den
@@ -617,14 +619,14 @@ private theorem pairSum_ratio_mul_den
     (hd : (qkn k d r : ℂ) ≠ 0) (hn : (qkn k n1 r : ℂ) ≠ 0) :
     (∑ p : Fin (d + 1) × Fin (d + 1),
       c p.1 * star (c p.2) *
-        (if (p.1.1 : ℤ) - (p.2.1 : ℤ) = m then 1 else 0) *
-        ((qkn k p.1.1 r : ℂ) / (qkn k d r : ℂ)) *
-        ((qkn k p.2.1 r : ℂ) / (qkn k n1 r : ℂ))) *
+        (if (p.1.val : ℤ) - (p.2.val : ℤ) = m then 1 else 0) *
+        ((qkn k p.1.val r : ℂ) / (qkn k d r : ℂ)) *
+        ((qkn k p.2.val r : ℂ) / (qkn k n1 r : ℂ))) *
       ((qkn k d r : ℂ) * (qkn k n1 r : ℂ)) =
     ∑ p : Fin (d + 1) × Fin (d + 1),
       c p.1 * star (c p.2) *
-        (if (p.1.1 : ℤ) - (p.2.1 : ℤ) = m then 1 else 0) *
-        (qkn k p.1.1 r : ℂ) * (qkn k p.2.1 r : ℂ) := by
+        (if (p.1.val : ℤ) - (p.2.val : ℤ) = m then 1 else 0) *
+        (qkn k p.1.val r : ℂ) * (qkn k p.2.val r : ℂ) := by
   rw [Finset.sum_mul]
   refine Finset.sum_congr rfl ?_
   intro p hp
@@ -639,13 +641,13 @@ private lemma finite_modulus_coeff_rel {k d : ℕ} (a b : Fin (d + 1) → ℂ)
       (∑ n : Fin D, c n * AddCircle.fourier (n : ℤ) t) *
           star (∑ n : Fin D, c n * AddCircle.fourier (n : ℤ) t) =
         ∑ p : Fin D × Fin D,
-          c p.1 * star (c p.2) * AddCircle.fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ)) t)
+          c p.1 * star (c p.2) * AddCircle.fourier ((p.1.val : ℤ) - (p.2.val : ℤ)) t)
     (_hsumA : ∀ {r : ℝ}, 0 < r → ∀ t : Circle,
       finiteCirclePoly k r a t =
-        ∑ i : Fin (d + 1), a i * (qkn k i.1 r : ℂ) * AddCircle.fourier (i.1 : ℤ) t)
+        ∑ i : Fin (d + 1), a i * (qkn k i.val r : ℂ) * AddCircle.fourier (i.val : ℤ) t)
     (_hsumB : ∀ {r : ℝ}, 0 < r → ∀ t : Circle,
       finiteCirclePoly k r b t =
-        ∑ i : Fin (d + 1), b i * (qkn k i.1 r : ℂ) * AddCircle.fourier (i.1 : ℤ) t)
+        ∑ i : Fin (d + 1), b i * (qkn k i.val r : ℂ) * AddCircle.fourier (i.val : ℤ) t)
     (hpoly_norm : ∀ {r : ℝ}, 0 < r →
       ∀ t : Circle, ‖finiteCirclePoly k r b t‖ = ‖finiteCirclePoly k r a t‖) :
     ∀ n : Fin (d + 1), topA * star (a n) = topB * star (b n) := by
@@ -654,25 +656,25 @@ private lemma finite_modulus_coeff_rel {k d : ℕ} (a b : Fin (d + 1) → ℂ)
   let rawA : ℝ → ℂ := fun r =>
     ∑ p : Fin (d + 1) × Fin (d + 1),
       a p.1 * star (a p.2) *
-        (if (p.1.1 : ℤ) - (p.2.1 : ℤ) = m then 1 else 0) *
-        (qkn k p.1.1 r : ℂ) * (qkn k p.2.1 r : ℂ)
+        (if (p.1.val : ℤ) - (p.2.val : ℤ) = m then 1 else 0) *
+        (qkn k p.1.val r : ℂ) * (qkn k p.2.val r : ℂ)
   let rawB : ℝ → ℂ := fun r =>
     ∑ p : Fin (d + 1) × Fin (d + 1),
       b p.1 * star (b p.2) *
-        (if (p.1.1 : ℤ) - (p.2.1 : ℤ) = m then 1 else 0) *
-        (qkn k p.1.1 r : ℂ) * (qkn k p.2.1 r : ℂ)
+        (if (p.1.val : ℤ) - (p.2.val : ℤ) = m then 1 else 0) *
+        (qkn k p.1.val r : ℂ) * (qkn k p.2.val r : ℂ)
   let Fa : ℝ → ℂ := fun r =>
     ∑ p : Fin (d + 1) × Fin (d + 1),
       a p.1 * star (a p.2) *
-        (if (p.1.1 : ℤ) - (p.2.1 : ℤ) = m then 1 else 0) *
-        ((qkn k p.1.1 r : ℂ) / (qkn k d r : ℂ)) *
-        ((qkn k p.2.1 r : ℂ) / (qkn k n.1 r : ℂ))
+        (if (p.1.val : ℤ) - (p.2.val : ℤ) = m then 1 else 0) *
+        ((qkn k p.1.val r : ℂ) / (qkn k d r : ℂ)) *
+        ((qkn k p.2.val r : ℂ) / (qkn k n.val r : ℂ))
   let Fb : ℝ → ℂ := fun r =>
     ∑ p : Fin (d + 1) × Fin (d + 1),
       b p.1 * star (b p.2) *
-        (if (p.1.1 : ℤ) - (p.2.1 : ℤ) = m then 1 else 0) *
-        ((qkn k p.1.1 r : ℂ) / (qkn k d r : ℂ)) *
-        ((qkn k p.2.1 r : ℂ) / (qkn k n.1 r : ℂ))
+        (if (p.1.val : ℤ) - (p.2.val : ℤ) = m then 1 else 0) *
+        ((qkn k p.1.val r : ℂ) / (qkn k d r : ℂ)) *
+        ((qkn k p.2.val r : ℂ) / (qkn k n.val r : ℂ))
   have hAcoeff : ∀ r : ℝ, 0 < r →
       AddCircle.fourierCoeff (fun t : Circle =>
         finiteCirclePoly k r a t * star (finiteCirclePoly k r a t)) m = rawA r :=
@@ -701,7 +703,7 @@ private lemma finite_modulus_coeff_rel {k d : ℕ} (a b : Fin (d + 1) → ℂ)
       congrArg (fun F : Circle → ℂ => AddCircle.fourierCoeff F m) hprod_eq
     exact (hAcoeff r hr).symm.trans (hcoeff.trans (hBcoeff r hr))
   obtain ⟨Rd, hRd, hRd_nonzero⟩ := qkn_eventually_nonzero k d
-  obtain ⟨Rn, hRn, hRn_nonzero⟩ := qkn_eventually_nonzero k n.1
+  obtain ⟨Rn, hRn, hRn_nonzero⟩ := qkn_eventually_nonzero k n.val
   have hEqFaFb : Fa =ᶠ[Filter.atTop] Fb := by
     filter_upwards [Filter.eventually_ge_atTop (max Rd Rn)] with r hr
     have h1 : 1 ≤ r := by
@@ -710,11 +712,11 @@ private lemma finite_modulus_coeff_rel {k d : ℕ} (a b : Fin (d + 1) → ℂ)
     have hr_pos : 0 < r := lt_of_lt_of_le zero_lt_one h1
     have hraw := hraw_eq r hr_pos
     have hd : (qkn k d r : ℂ) ≠ 0 := by exact_mod_cast hRd_nonzero r (le_trans (le_max_left _ _) hr)
-    have hn : (qkn k n.1 r : ℂ) ≠ 0 := by
+    have hn : (qkn k n.val r : ℂ) ≠ 0 := by
       exact_mod_cast hRn_nonzero r (le_trans (le_max_right _ _) hr)
-    have hmulA := pairSum_ratio_mul_den (k := k) a m n.1 hd hn
-    have hmulB := pairSum_ratio_mul_den (k := k) b m n.1 hd hn
-    have hD : ((qkn k d r : ℂ) * (qkn k n.1 r : ℂ)) ≠ 0 := mul_ne_zero hd hn
+    have hmulA := pairSum_ratio_mul_den (k := k) a m n.val hd hn
+    have hmulB := pairSum_ratio_mul_den (k := k) b m n.val hd hn
+    have hD : ((qkn k d r : ℂ) * (qkn k n.val r : ℂ)) ≠ 0 := mul_ne_zero hd hn
     exact mul_right_cancel₀ hD (hmulA.trans (hraw.trans hmulB.symm))
   have hFa_tendsto : Filter.Tendsto Fa Filter.atTop (𝓝 (topA * star (a n))) := by
     rw [htopA]
@@ -784,9 +786,9 @@ theorem finite_modulus_rigidity :
   have hfun : finiteHermiteSum k b = w • finiteHermiteSum k a := by
     funext z
     calc
-      finiteHermiteSum k b z = ∑ n : Fin (d + 1), w * (a n * Phi k n.1 z) := by
+      finiteHermiteSum k b z = ∑ n : Fin (d + 1), w * (a n * Phi k n.val z) := by
         simp [finiteHermiteSum, hb_coeff, mul_assoc, mul_left_comm, mul_comm]
-      _ = w * ∑ n : Fin (d + 1), a n * Phi k n.1 z := by rw [Finset.mul_sum]
+      _ = w * ∑ n : Fin (d + 1), a n * Phi k n.val z := by rw [Finset.mul_sum]
   refine ⟨w, hw_norm, hfun⟩
 
 /-- Full modulus rigidity inside `H_k`. -/
@@ -799,7 +801,7 @@ theorem modulus_rigidity :
           (∀ z : ℂ, ‖G z‖ = ‖finiteHermiteSum k a z‖) →
             ∃ w : ℂ, ‖w‖ = 1 ∧ G = w • finiteHermiteSum k a := by
   intro k d a hTop G hG hmod
-  let b : Fin (d + 1) → ℂ := fun n => hermiteCoeff k G n.1
+  let b : Fin (d + 1) → ℂ := fun n => hermiteCoeff k G n.val
   have hvanish : ∀ n : ℕ, d < n → hermiteCoeff k G n = 0 :=
     growth_forces_finite (k := k) (d := d) (a := a) hTop hG hmod
   have hcoeffs : hermiteCoeff k G = finiteCoeffSeq b := by
@@ -848,11 +850,12 @@ private lemma fourierCoeff_star
 private theorem star_finiteCirclePoly_sum
     {k d : ℕ} (a : Fin (d + 1) → ℂ) {r : ℝ} (hr : 0 < r) (t : Circle) :
     star (finiteCirclePoly k r a t) =
-      ∑ i : Fin (d + 1), star (a i) * (qkn k i.1 r : ℂ) * AddCircle.fourier (-(i.1 : ℤ)) t := by
+      ∑ i : Fin (d + 1), star (a i) * (qkn k i.val r : ℂ) * AddCircle.fourier (-(i.val : ℤ)) t := by
   rw [finiteCirclePoly_sum (k := k) (a := a) (r := r) hr t]
   have hstar :
-      star (∑ i : Fin (d + 1), a i * (qkn k i.1 r : ℂ) * AddCircle.fourier (i.1 : ℤ) t) =
-        ∑ i : Fin (d + 1), star (a i * (qkn k i.1 r : ℂ) * AddCircle.fourier (i.1 : ℤ) t) := by simp
+      star (∑ i : Fin (d + 1), a i * (qkn k i.val r : ℂ) * AddCircle.fourier (i.val : ℤ) t) =
+        ∑ i : Fin (d + 1), star (a i * (qkn k i.val r : ℂ) * AddCircle.fourier (i.val : ℤ) t) := by
+            simp
   rw [hstar]
   refine Finset.sum_congr rfl ?_
   intro i hi
@@ -908,14 +911,14 @@ private theorem fourierCoeff_circleSeries_mul_star_finiteCirclePoly
     (hG : G ∈ Hk k) {r : ℝ} (hr : 0 < r) (m : ℤ) :
     AddCircle.fourierCoeff (fun t : Circle =>
       circleSeries k (hermiteCoeff k G) r t * star (finiteCirclePoly k r a t)) m =
-      ∑ i : Fin (d + 1), star (a i) * (qkn k i.1 r : ℂ) *
-        AddCircle.fourierCoeff (circleSeries k (hermiteCoeff k G) r) (m + i.1) := by
+      ∑ i : Fin (d + 1), star (a i) * (qkn k i.val r : ℂ) *
+        AddCircle.fourierCoeff (circleSeries k (hermiteCoeff k G) r) (m + i.val) := by
   have hfun :
       (fun t : Circle => circleSeries k (hermiteCoeff k G) r t * star (finiteCirclePoly k r a t)) =
         fun t : Circle =>
           ∑ i : Fin (d + 1),
-            (star (a i) * (qkn k i.1 r : ℂ)) *
-              (circleSeries k (hermiteCoeff k G) r t * AddCircle.fourier (-(i.1 : ℤ)) t) := by
+            (star (a i) * (qkn k i.val r : ℂ)) *
+              (circleSeries k (hermiteCoeff k G) r t * AddCircle.fourier (-(i.val : ℤ)) t) := by
     funext t
     rw [star_finiteCirclePoly_sum a hr t, mul_sum]
     refine Finset.sum_congr rfl ?_
@@ -927,8 +930,8 @@ private theorem fourierCoeff_circleSeries_mul_star_finiteCirclePoly
       (s := (Finset.univ : Finset (Fin (d + 1))))
       (f := fun i : Fin (d + 1) =>
         fun t : Circle =>
-          (star (a i) * (qkn k i.1 r : ℂ)) *
-            (circleSeries k (hermiteCoeff k G) r t * AddCircle.fourier (-(i.1 : ℤ)) t))
+          (star (a i) * (qkn k i.val r : ℂ)) *
+            (circleSeries k (hermiteCoeff k G) r t * AddCircle.fourier (-(i.val : ℤ)) t))
       (by
         intro i hi
         refine integrable_circle_of_continuous ?_
@@ -938,12 +941,12 @@ private theorem fourierCoeff_circleSeries_mul_star_finiteCirclePoly
   have hsum' := congrArg (fun F => F m) hsum
   rw [show (∑ i : Fin (d + 1),
         fun t : Circle =>
-          (star (a i) * (qkn k i.1 r : ℂ)) *
-            (circleSeries k (hermiteCoeff k G) r t * AddCircle.fourier (-(i.1 : ℤ)) t)) =
+          (star (a i) * (qkn k i.val r : ℂ)) *
+            (circleSeries k (hermiteCoeff k G) r t * AddCircle.fourier (-(i.val : ℤ)) t)) =
       (fun t : Circle =>
         ∑ i : Fin (d + 1),
-          (star (a i) * (qkn k i.1 r : ℂ)) *
-            (circleSeries k (hermiteCoeff k G) r t * AddCircle.fourier (-(i.1 : ℤ)) t)) by
+          (star (a i) * (qkn k i.val r : ℂ)) *
+            (circleSeries k (hermiteCoeff k G) r t * AddCircle.fourier (-(i.val : ℤ)) t)) by
       funext t
       simp [Finset.sum_apply]] at hsum'
   simp only [Finset.sum_apply] at hsum'
@@ -953,18 +956,18 @@ private theorem fourierCoeff_circleSeries_mul_star_finiteCirclePoly
   calc
     AddCircle.fourierCoeff
         (fun t : Circle =>
-          (star (a i) * (qkn k i.1 r : ℂ)) *
-            (circleSeries k (hermiteCoeff k G) r t * AddCircle.fourier (-(i.1 : ℤ)) t)) m
-      = (star (a i) * (qkn k i.1 r : ℂ)) *
+          (star (a i) * (qkn k i.val r : ℂ)) *
+            (circleSeries k (hermiteCoeff k G) r t * AddCircle.fourier (-(i.val : ℤ)) t)) m
+      = (star (a i) * (qkn k i.val r : ℂ)) *
           AddCircle.fourierCoeff (fun t : Circle =>
-            circleSeries k (hermiteCoeff k G) r t * AddCircle.fourier (-(i.1 : ℤ)) t) m := by
+            circleSeries k (hermiteCoeff k G) r t * AddCircle.fourier (-(i.val : ℤ)) t) m := by
             exact
               (AddCircle.fourierCoeff_const_mul (T := T)
                 (f := fun t : Circle =>
-                  circleSeries k (hermiteCoeff k G) r t * AddCircle.fourier (-(i.1 : ℤ)) t)
-                (c := star (a i) * (qkn k i.1 r : ℂ)) (n := m))
-    _ = (star (a i) * (qkn k i.1 r : ℂ)) *
-          AddCircle.fourierCoeff (circleSeries k (hermiteCoeff k G) r) (m + i.1) := by
+                  circleSeries k (hermiteCoeff k G) r t * AddCircle.fourier (-(i.val : ℤ)) t)
+                (c := star (a i) * (qkn k i.val r : ℂ)) (n := m))
+    _ = (star (a i) * (qkn k i.val r : ℂ)) *
+          AddCircle.fourierCoeff (circleSeries k (hermiteCoeff k G) r) (m + i.val) := by
             rw [fourierCoeff_mul_fourier]
             norm_num
 
@@ -974,14 +977,14 @@ private theorem fourierCoeff_circleSeries_mul_star_finiteCirclePoly_nat
     (hG : G ∈ Hk k) {r : ℝ} (hr : 0 < r) (ell : ℕ) :
     AddCircle.fourierCoeff (fun t : Circle =>
       circleSeries k (hermiteCoeff k G) r t * star (finiteCirclePoly k r a t)) ell =
-      ∑ i : Fin (d + 1), star (a i) * (qkn k i.1 r : ℂ) *
-        (hermiteCoeff k G (ell + i.1) * (qkn k (ell + i.1) r : ℂ)) := by
+      ∑ i : Fin (d + 1), star (a i) * (qkn k i.val r : ℂ) *
+        (hermiteCoeff k G (ell + i.val) * (qkn k (ell + i.val) r : ℂ)) := by
   rw [fourierCoeff_circleSeries_mul_star_finiteCirclePoly a hG hr ell]
   refine Finset.sum_congr rfl ?_
   intro i hi
   have hcoeff :=
     circleSeries_fourierCoeff_hermiteCoeff
-      (k := k) (G := G) hG (r := r) hr (ell + i.1)
+      (k := k) (G := G) hG (r := r) hr (ell + i.val)
   simp_all
 
 /-- The normalized circle series has no negative Fourier coefficients. -/
@@ -1057,9 +1060,9 @@ private theorem fourierCoeff_star_circleSeries_mul_star_finiteCirclePoly_nat
     AddCircle.fourierCoeff (fun t : Circle =>
       star (circleSeries k (hermiteCoeff k G) r t * star (finiteCirclePoly k r a t))) ell =
       ∑ i : Fin (d + 1),
-        if _h : ell ≤ i.1 then
-          star (hermiteCoeff k G (i.1 - ell)) * a i *
-            ((qkn k i.1 r : ℂ) * (qkn k (i.1 - ell) r : ℂ))
+        if _h : ell ≤ i.val then
+          star (hermiteCoeff k G (i.val - ell)) * a i *
+            ((qkn k i.val r : ℂ) * (qkn k (i.val - ell) r : ℂ))
         else 0 := by
   calc
     AddCircle.fourierCoeff (fun t : Circle =>
@@ -1072,30 +1075,31 @@ private theorem fourierCoeff_star_circleSeries_mul_star_finiteCirclePoly_nat
                   circleSeries k (hermiteCoeff k G) r t * star (finiteCirclePoly k r a t))
                 (m := (ell : ℤ)))
     _ = star
-          (∑ i : Fin (d + 1), star (a i) * (qkn k i.1 r : ℂ) *
-            AddCircle.fourierCoeff (circleSeries k (hermiteCoeff k G) r) ((-(ell : ℤ)) + i.1)) := by
+          (∑ i : Fin (d + 1), star (a i) * (qkn k i.val r : ℂ) *
+            AddCircle.fourierCoeff (circleSeries k (hermiteCoeff k G) r) ((-(ell : ℤ)) +
+                i.val)) := by
           rw [fourierCoeff_circleSeries_mul_star_finiteCirclePoly (a := a) hG hr (-ell)]
     _ = ∑ i : Fin (d + 1),
           star
-            (star (a i) * (qkn k i.1 r : ℂ) *
+            (star (a i) * (qkn k i.val r : ℂ) *
               AddCircle.fourierCoeff (circleSeries k (hermiteCoeff k G) r) ((-(ell : ℤ)) +
-                  i.1)) := by simp
+                  i.val)) := by simp
     _ = ∑ i : Fin (d + 1),
-          if h : ell ≤ i.1 then
-            star (hermiteCoeff k G (i.1 - ell)) * a i *
-              ((qkn k i.1 r : ℂ) * (qkn k (i.1 - ell) r : ℂ))
+          if h : ell ≤ i.val then
+            star (hermiteCoeff k G (i.val - ell)) * a i *
+              ((qkn k i.val r : ℂ) * (qkn k (i.val - ell) r : ℂ))
           else 0 := by
           refine Finset.sum_congr rfl ?_
           intro i hi
-          by_cases h : ell ≤ i.1
-          · have hidx : (-(ell : ℤ)) + i.1 = ((i.1 - ell : ℕ) : ℤ) := by omega
+          by_cases h : ell ≤ i.val
+          · have hidx : (-(ell : ℤ)) + i.val = ((i.val - ell : ℕ) : ℤ) := by omega
             rw [hidx,
-              circleSeries_fourierCoeff_hermiteCoeff (k := k) (G := G) hG (r := r) hr (i.1 - ell)]
+              circleSeries_fourierCoeff_hermiteCoeff (k := k) (G := G) hG (r := r) hr (i.val - ell)]
             simp [h, qkn_real, mul_assoc, mul_left_comm, mul_comm]
-          · have hidx : (-(ell : ℤ)) + i.1 = -((ell - i.1 - 1 : ℕ) + 1 : ℤ) := by omega
+          · have hidx : (-(ell : ℤ)) + i.val = -((ell - i.val - 1 : ℕ) + 1 : ℤ) := by omega
             rw [hidx,
               circleSeries_neg_fourierCoeff_eq_zero
-                (k := k) (G := G) hG (r := r) hr (ell - i.1 - 1)]
+                (k := k) (G := G) hG (r := r) hr (ell - i.val - 1)]
             simp [h]
 
 /-- A complex number with zero real part is anti-self-adjoint. -/
@@ -1158,12 +1162,12 @@ private theorem positive_mode_mixed_eq_zero
     (hG : G ∈ Hk k)
     (hzero : ∀ z : ℂ, Complex.re (G z * star (finiteHermiteSum k a z)) = 0)
     {r : ℝ} (hr : 0 < r) (ell : ℕ) :
-    (∑ i : Fin (d + 1), star (a i) * (qkn k i.1 r : ℂ) *
-      (hermiteCoeff k G (ell + i.1) * (qkn k (ell + i.1) r : ℂ))) +
+    (∑ i : Fin (d + 1), star (a i) * (qkn k i.val r : ℂ) *
+      (hermiteCoeff k G (ell + i.val) * (qkn k (ell + i.val) r : ℂ))) +
     (∑ i : Fin (d + 1),
-      if _h : ell ≤ i.1 then
-        star (hermiteCoeff k G (i.1 - ell)) * a i *
-          ((qkn k i.1 r : ℂ) * (qkn k (i.1 - ell) r : ℂ))
+      if _h : ell ≤ i.val then
+        star (hermiteCoeff k G (i.val - ell)) * a i *
+          ((qkn k i.val r : ℂ) * (qkn k (i.val - ell) r : ℂ))
       else 0) = 0 := by
   have hfun :
       (fun t : Circle =>
@@ -1186,7 +1190,8 @@ private theorem positive_mode_mixed_eq_zero
   let g : Circle → ℂ := fun t : Circle => star (f t)
   have hp : Continuous (fun t : Circle => finiteCirclePoly k r a t) := by
     let F : Circle → ℂ :=
-      fun t : Circle => ∑ i : Fin (d + 1), a i * (qkn k i.1 r : ℂ) * AddCircle.fourier (i.1 : ℤ) t
+      fun t : Circle => ∑ i : Fin (d + 1), a i * (qkn k i.val r : ℂ) *
+          AddCircle.fourier (i.val : ℤ) t
     have hF : Continuous F := by
       classical
       refine continuous_finsetSum _ ?_
@@ -1226,30 +1231,31 @@ private theorem positive_mode_main_sum_tendsto
     Filter.Tendsto
       (fun r : ℝ =>
         ∑ i : Fin (d + 1),
-          star (a i) * hermiteCoeff k G (ell + i.1) *
-            (((qkn k i.1 r : ℂ) / (qkn k d r : ℂ)) *
-              ((qkn k (ell + i.1) r : ℂ) / (qkn k (d + ell) r : ℂ))))
+          star (a i) * hermiteCoeff k G (ell + i.val) *
+            (((qkn k i.val r : ℂ) / (qkn k d r : ℂ)) *
+              ((qkn k (ell + i.val) r : ℂ) / (qkn k (d + ell) r : ℂ))))
       Filter.atTop
       (𝓝 (star (topCoeff a) * hermiteCoeff k G (d + ell))) := by
   have hsum :
       Filter.Tendsto
         (fun r : ℝ =>
           ∑ i : Fin (d + 1),
-            star (a i) * hermiteCoeff k G (ell + i.1) *
-              (((qkn k i.1 r : ℂ) / (qkn k d r : ℂ)) *
-                ((qkn k (ell + i.1) r : ℂ) / (qkn k (d + ell) r : ℂ))))
+            star (a i) * hermiteCoeff k G (ell + i.val) *
+              (((qkn k i.val r : ℂ) / (qkn k d r : ℂ)) *
+                ((qkn k (ell + i.val) r : ℂ) / (qkn k (d + ell) r : ℂ))))
         Filter.atTop
         (𝓝
-          (∑ i : Fin (d + 1), if i.1 = d then star (a i) * hermiteCoeff k G (d + ell) else 0)) := by
+          (∑ i : Fin (d + 1), if i.val = d then star (a i) * hermiteCoeff k G (d +
+              ell) else 0)) := by
     refine tendsto_finsetSum (s := (Finset.univ : Finset (Fin (d + 1))))
       (f := fun i : Fin (d + 1) => fun r : ℝ =>
-        star (a i) * hermiteCoeff k G (ell + i.1) *
-          (((qkn k i.1 r : ℂ) / (qkn k d r : ℂ)) *
-            ((qkn k (ell + i.1) r : ℂ) / (qkn k (d + ell) r : ℂ))))
+        star (a i) * hermiteCoeff k G (ell + i.val) *
+          (((qkn k i.val r : ℂ) / (qkn k d r : ℂ)) *
+            ((qkn k (ell + i.val) r : ℂ) / (qkn k (d + ell) r : ℂ))))
       (a := fun i : Fin (d + 1) =>
-        if i.1 = d then star (a i) * hermiteCoeff k G (d + ell) else 0) ?_
+        if i.val = d then star (a i) * hermiteCoeff k G (d + ell) else 0) ?_
     intro i hi
-    by_cases hid : i.1 = d
+    by_cases hid : i.val = d
     · have hratio : Filter.Tendsto
           (fun r : ℝ =>
             ((qkn k d r : ℂ) / (qkn k d r : ℂ)) *
@@ -1260,13 +1266,13 @@ private theorem positive_mode_main_sum_tendsto
       subst hi_eq
       simpa [topCoeff, Nat.add_comm, mul_assoc] using
         (hratio.const_mul (star (a ⟨d, Nat.lt_succ_self d⟩) * hermiteCoeff k G (d + ell)))
-    · have hi_lt : i.1 < d := lt_of_le_of_ne (Nat.le_of_lt_succ i.2) hid
-      have hless : ell + i.1 < d + ell := by omega
+    · have hi_lt : i.val < d := lt_of_le_of_ne (Nat.le_of_lt_succ i.isLt) hid
+      have hless : ell + i.val < d + ell := by omega
       simpa [hid, mul_assoc] using
         ((qkn_ratio_prod_tendsto_zero (k := k) hi_lt hless).const_mul
-          (star (a i) * hermiteCoeff k G (ell + i.1)))
+          (star (a i) * hermiteCoeff k G (ell + i.val)))
   have htop :
-      (∑ i : Fin (d + 1), if i.1 = d then star (a i) * hermiteCoeff k G (d + ell) else 0) =
+      (∑ i : Fin (d + 1), if i.val = d then star (a i) * hermiteCoeff k G (d + ell) else 0) =
         star (topCoeff a) * hermiteCoeff k G (d + ell) := by
     rw [sum_ite_index_eq (Nat.lt_succ_self d)]
     simp [topCoeff]
@@ -1278,39 +1284,39 @@ private theorem positive_mode_error_sum_tendsto_zero
     Filter.Tendsto
       (fun r : ℝ =>
         ∑ i : Fin (d + 1),
-        if _h : ell ≤ i.1 then
-          star (hermiteCoeff k G (i.1 - ell)) * a i *
-            (((qkn k i.1 r : ℂ) / (qkn k (d + ell) r : ℂ)) *
-              ((qkn k (i.1 - ell) r : ℂ) / (qkn k d r : ℂ)))
+        if _h : ell ≤ i.val then
+          star (hermiteCoeff k G (i.val - ell)) * a i *
+            (((qkn k i.val r : ℂ) / (qkn k (d + ell) r : ℂ)) *
+              ((qkn k (i.val - ell) r : ℂ) / (qkn k d r : ℂ)))
         else 0)
       Filter.atTop (𝓝 (0 : ℂ)) := by
   have hsum :
       Filter.Tendsto
         (fun r : ℝ =>
           ∑ i : Fin (d + 1),
-            if h : ell ≤ i.1 then
-              star (hermiteCoeff k G (i.1 - ell)) * a i *
-                (((qkn k i.1 r : ℂ) / (qkn k (d + ell) r : ℂ)) *
-                  ((qkn k (i.1 - ell) r : ℂ) / (qkn k d r : ℂ)))
+            if h : ell ≤ i.val then
+              star (hermiteCoeff k G (i.val - ell)) * a i *
+                (((qkn k i.val r : ℂ) / (qkn k (d + ell) r : ℂ)) *
+                  ((qkn k (i.val - ell) r : ℂ) / (qkn k d r : ℂ)))
             else 0)
         Filter.atTop (𝓝 (∑ _ : Fin (d + 1), (0 : ℂ))) := by
     refine tendsto_finsetSum (s := (Finset.univ : Finset (Fin (d + 1))))
       (f := fun i : Fin (d + 1) => fun r : ℝ =>
-        if h : ell ≤ i.1 then
-          star (hermiteCoeff k G (i.1 - ell)) * a i *
-            (((qkn k i.1 r : ℂ) / (qkn k (d + ell) r : ℂ)) *
-              ((qkn k (i.1 - ell) r : ℂ) / (qkn k d r : ℂ)))
+        if h : ell ≤ i.val then
+          star (hermiteCoeff k G (i.val - ell)) * a i *
+            (((qkn k i.val r : ℂ) / (qkn k (d + ell) r : ℂ)) *
+              ((qkn k (i.val - ell) r : ℂ) / (qkn k d r : ℂ)))
         else 0)
       (a := fun _ : Fin (d + 1) => (0 : ℂ)) ?_
     intro i hi
-    by_cases h : ell ≤ i.1
-    · have hi_lt : i.1 < d + ell := by omega
-      have hlt : i.1 - ell < d := by
-        have hi_le : i.1 ≤ d := Nat.le_of_lt_succ i.2
+    by_cases h : ell ≤ i.val
+    · have hi_lt : i.val < d + ell := by omega
+      have hlt : i.val - ell < d := by
+        have hi_le : i.val ≤ d := Nat.le_of_lt_succ i.isLt
         omega
       simpa [h, mul_assoc] using
         ((qkn_ratio_prod_tendsto_zero (k := k) hi_lt hlt).const_mul
-          (star (hermiteCoeff k G (i.1 - ell)) * a i))
+          (star (hermiteCoeff k G (i.val - ell)) * a i))
     · simp [h]
   simpa using hsum
 
@@ -1323,14 +1329,14 @@ private theorem high_coeff_vanish
   let F : ℝ → ℂ :=
     fun r : ℝ =>
       (∑ i : Fin (d + 1),
-        star (a i) * hermiteCoeff k G (ell + i.1) *
-          (((qkn k i.1 r : ℂ) / (qkn k d r : ℂ)) *
-            ((qkn k (ell + i.1) r : ℂ) / (qkn k (d + ell) r : ℂ)))) +
+        star (a i) * hermiteCoeff k G (ell + i.val) *
+          (((qkn k i.val r : ℂ) / (qkn k d r : ℂ)) *
+            ((qkn k (ell + i.val) r : ℂ) / (qkn k (d + ell) r : ℂ)))) +
       (∑ i : Fin (d + 1),
-        if h : ell ≤ i.1 then
-          star (hermiteCoeff k G (i.1 - ell)) * a i *
-            (((qkn k i.1 r : ℂ) / (qkn k (d + ell) r : ℂ)) *
-              ((qkn k (i.1 - ell) r : ℂ) / (qkn k d r : ℂ)))
+        if h : ell ≤ i.val then
+          star (hermiteCoeff k G (i.val - ell)) * a i *
+            (((qkn k i.val r : ℂ) / (qkn k (d + ell) r : ℂ)) *
+              ((qkn k (i.val - ell) r : ℂ) / (qkn k d r : ℂ)))
         else 0)
   have hFtendsto :
       Filter.Tendsto F Filter.atTop (𝓝 (star (topCoeff a) * hermiteCoeff k G (d + ell))) := by
@@ -1348,11 +1354,11 @@ private theorem high_coeff_vanish
     have hEq : ((qkn k d r : ℂ) * (qkn k (d + ell) r : ℂ)) * F r = 0 := by
       have hNorm :
           ((qkn k d r : ℂ) * (qkn k (d + ell) r : ℂ)) * F r =
-            (∑ i : Fin (d + 1), star (a i) * (qkn k i.1 r : ℂ) *
-              (hermiteCoeff k G (ell + i.1) * (qkn k (ell + i.1) r : ℂ))) +
-            (∑ i : Fin (d + 1), if h : ell ≤ i.1 then
-              star (hermiteCoeff k G (i.1 - ell)) * a i *
-                ((qkn k i.1 r : ℂ) * (qkn k (i.1 - ell) r : ℂ)) else 0) := by
+            (∑ i : Fin (d + 1), star (a i) * (qkn k i.val r : ℂ) *
+              (hermiteCoeff k G (ell + i.val) * (qkn k (ell + i.val) r : ℂ))) +
+            (∑ i : Fin (d + 1), if h : ell ≤ i.val then
+              star (hermiteCoeff k G (i.val - ell)) * a i *
+                ((qkn k i.val r : ℂ) * (qkn k (i.val - ell) r : ℂ)) else 0) := by
         dsimp [F]
         rw [mul_add]
         congr 1
@@ -1363,7 +1369,7 @@ private theorem high_coeff_vanish
         · rw [Finset.mul_sum]
           refine Finset.sum_congr rfl ?_
           intro i hi
-          by_cases h : ell ≤ i.1
+          by_cases h : ell ≤ i.val
           · simp [h]
             field_simp [hd, hn]
           · simp [h]
@@ -1380,9 +1386,9 @@ relation. -/
 private def finitePositiveModeMainSum
     (k d : ℕ) (a b : Fin (d + 1) → ℂ) (n : Fin (d + 1)) (r : ℝ) : ℂ :=
   ∑ i : Fin (d + 1),
-    star (a i) * (if h : d - n.1 + i.1 < d + 1 then b ⟨d - n.1 + i.1, h⟩ else 0) *
-      (((qkn k i.1 r : ℂ) / (qkn k n.1 r : ℂ)) *
-        ((qkn k (d - n.1 + i.1) r : ℂ) / (qkn k d r : ℂ)))
+    star (a i) * (if h : d - n.val + i.val < d + 1 then b ⟨d - n.val + i.val, h⟩ else 0) *
+      (((qkn k i.val r : ℂ) / (qkn k n.val r : ℂ)) *
+        ((qkn k (d - n.val + i.val) r : ℂ) / (qkn k d r : ℂ)))
 
 /-- The main normalized positive-mode sum converges to the top/lower coefficient interaction. -/
 private theorem finite_positive_mode_main_tendsto
@@ -1396,52 +1402,52 @@ private theorem finite_positive_mode_main_tendsto
         Filter.atTop
         (𝓝
           (∑ i : Fin (d + 1),
-            if i.1 = n.1 then star (a i) * b ⟨d, Nat.lt_succ_self d⟩ else 0)) := by
+            if i.val = n.val then star (a i) * b ⟨d, Nat.lt_succ_self d⟩ else 0)) := by
     refine tendsto_finsetSum (s := (Finset.univ : Finset (Fin (d + 1))))
       (f := fun i : Fin (d + 1) => fun r : ℝ =>
-        star (a i) * (if h : d - n.1 + i.1 < d + 1 then b ⟨d - n.1 + i.1, h⟩ else 0) *
-          (((qkn k i.1 r : ℂ) / (qkn k n.1 r : ℂ)) *
-            ((qkn k (d - n.1 + i.1) r : ℂ) / (qkn k d r : ℂ))))
+        star (a i) * (if h : d - n.val + i.val < d + 1 then b ⟨d - n.val + i.val, h⟩ else 0) *
+          (((qkn k i.val r : ℂ) / (qkn k n.val r : ℂ)) *
+            ((qkn k (d - n.val + i.val) r : ℂ) / (qkn k d r : ℂ))))
       (a := fun i : Fin (d + 1) =>
-        if i.1 = n.1 then star (a i) * b ⟨d, Nat.lt_succ_self d⟩ else 0) ?_
+        if i.val = n.val then star (a i) * b ⟨d, Nat.lt_succ_self d⟩ else 0) ?_
     intro i hi
-    by_cases hi_eq : i.1 = n.1
+    by_cases hi_eq : i.val = n.val
     · have hi_eq' : i = n := Fin.ext hi_eq
       subst i
-      have hidx : d - n.1 + n.1 = d := by omega
-      have hlt : d - n.1 + n.1 < d + 1 := by omega
+      have hidx : d - n.val + n.val = d := by omega
+      have hlt : d - n.val + n.val < d + 1 := by omega
       have hratio :
           Filter.Tendsto
             (fun r : ℝ =>
-              ((qkn k n.1 r : ℂ) / (qkn k n.1 r : ℂ)) *
-                ((qkn k (d - n.1 + n.1) r : ℂ) / (qkn k d r : ℂ)))
+              ((qkn k n.val r : ℂ) / (qkn k n.val r : ℂ)) *
+                ((qkn k (d - n.val + n.val) r : ℂ) / (qkn k d r : ℂ)))
             Filter.atTop (𝓝 (1 : ℂ)) := by
-        simpa [hidx] using qkn_self_ratio_prod_tendsto_one (k := k) (j := n.1) (q := d)
+        simpa [hidx] using qkn_self_ratio_prod_tendsto_one (k := k) (j := n.val) (q := d)
       simpa [finitePositiveModeMainSum, hidx, hlt, mul_assoc] using
         (hratio.const_mul (star (a n) * b ⟨d, Nat.lt_succ_self d⟩))
-    · by_cases hi_lt : i.1 < n.1
-      · have hless2 : d - n.1 + i.1 < d := by omega
-        have hlt : d - n.1 + i.1 < d + 1 := by omega
+    · by_cases hi_lt : i.val < n.val
+      · have hless2 : d - n.val + i.val < d := by omega
+        have hlt : d - n.val + i.val < d + 1 := by omega
         simpa [hi_eq, hi_lt, hlt, finitePositiveModeMainSum, mul_assoc] using
           ((qkn_ratio_prod_tendsto_zero (k := k) hi_lt hless2).const_mul
-            (star (a i) * b ⟨d - n.1 + i.1, by omega⟩))
-      · have hnot : ¬ d - n.1 + i.1 < d + 1 := by omega
+            (star (a i) * b ⟨d - n.val + i.val, by omega⟩))
+      · have hnot : ¬ d - n.val + i.val < d + 1 := by omega
         simp only [hi_eq, dite_eq_right hnot, mul_zero, zero_mul]
         exact tendsto_const_nhds
   have htop :
-      (∑ i : Fin (d + 1), if i.1 = n.1 then star (a i) * b ⟨d, Nat.lt_succ_self d⟩ else 0) =
-        star (a n) * b ⟨d, Nat.lt_succ_self d⟩ := by rw [sum_ite_index_eq n.2]
+      (∑ i : Fin (d + 1), if i.val = n.val then star (a i) * b ⟨d, Nat.lt_succ_self d⟩ else 0) =
+        star (a n) * b ⟨d, Nat.lt_succ_self d⟩ := by rw [sum_ite_index_eq n.isLt]
   exact htop ▸ hsum
 
 private def finitePositiveModeErrorSum
     (k d : ℕ) (a b : Fin (d + 1) → ℂ) (n : Fin (d + 1)) (r : ℝ) : ℂ :=
   ∑ i : Fin (d + 1),
-    if h : d - n.1 ≤ i.1 then
-      star (b ⟨i.1 - (d - n.1), by
-        have hi : i.1 ≤ d := Nat.le_of_lt_succ i.2
+    if h : d - n.val ≤ i.val then
+      star (b ⟨i.val - (d - n.val), by
+        have hi : i.val ≤ d := Nat.le_of_lt_succ i.isLt
         omega⟩) * a i *
-        (((qkn k i.1 r : ℂ) / (qkn k d r : ℂ)) *
-          ((qkn k (i.1 - (d - n.1)) r : ℂ) / (qkn k n.1 r : ℂ)))
+        (((qkn k i.val r : ℂ) / (qkn k d r : ℂ)) *
+          ((qkn k (i.val - (d - n.val)) r : ℂ) / (qkn k n.val r : ℂ)))
     else 0
 
 /-- The normalized correction terms in the finite positive-mode relation vanish except at the top
@@ -1455,125 +1461,126 @@ private theorem finite_positive_mode_error_tendsto
       Filter.Tendsto
         (fun r : ℝ => finitePositiveModeErrorSum k d a b n r)
         Filter.atTop
-        (𝓝 (∑ i : Fin (d + 1), if i.1 = d then star (b n) * a i else 0)) := by
+        (𝓝 (∑ i : Fin (d + 1), if i.val = d then star (b n) * a i else 0)) := by
     refine tendsto_finsetSum (s := (Finset.univ : Finset (Fin (d + 1))))
       (f := fun i : Fin (d + 1) => fun r : ℝ =>
-        if h : d - n.1 ≤ i.1 then
-          star (b ⟨i.1 - (d - n.1), by
-            have hi : i.1 ≤ d := Nat.le_of_lt_succ i.2
+        if h : d - n.val ≤ i.val then
+          star (b ⟨i.val - (d - n.val), by
+            have hi : i.val ≤ d := Nat.le_of_lt_succ i.isLt
             omega⟩) * a i *
-            (((qkn k i.1 r : ℂ) / (qkn k d r : ℂ)) *
-              ((qkn k (i.1 - (d - n.1)) r : ℂ) / (qkn k n.1 r : ℂ)))
+            (((qkn k i.val r : ℂ) / (qkn k d r : ℂ)) *
+              ((qkn k (i.val - (d - n.val)) r : ℂ) / (qkn k n.val r : ℂ)))
         else 0)
-      (a := fun i : Fin (d + 1) => if i.1 = d then star (b n) * a i else 0) ?_
+      (a := fun i : Fin (d + 1) => if i.val = d then star (b n) * a i else 0) ?_
     intro i hi
-    by_cases hi_eq : i.1 = d
+    by_cases hi_eq : i.val = d
     · have hi_eq' : i = ⟨d, Nat.lt_succ_self d⟩ := Fin.ext hi_eq
       subst i
-      have hidx : d - (d - n.1) = n.1 := by omega
-      have hge : d - n.1 ≤ d := by omega
+      have hidx : d - (d - n.val) = n.val := by omega
+      have hge : d - n.val ≤ d := by omega
       have hratio :
           Filter.Tendsto
             (fun r : ℝ =>
               ((qkn k d r : ℂ) / (qkn k d r : ℂ)) *
-                ((qkn k (d - (d - n.1)) r : ℂ) / (qkn k n.1 r : ℂ)))
+                ((qkn k (d - (d - n.val)) r : ℂ) / (qkn k n.val r : ℂ)))
             Filter.atTop (𝓝 (1 : ℂ)) := by
-        simpa [hidx] using qkn_self_ratio_prod_tendsto_one (k := k) (j := d) (q := n.1)
+        simpa [hidx] using qkn_self_ratio_prod_tendsto_one (k := k) (j := d) (q := n.val)
       simpa [finitePositiveModeErrorSum, hidx, hge, mul_assoc] using
         (hratio.const_mul (star (b n) * a ⟨d, Nat.lt_succ_self d⟩))
-    · have hi_lt : i.1 < d := lt_of_le_of_ne (Nat.le_of_lt_succ i.2) hi_eq
-      by_cases hi_ge : d - n.1 ≤ i.1
-      · have hless2 : i.1 - (d - n.1) < n.1 := by omega
+    · have hi_lt : i.val < d := lt_of_le_of_ne (Nat.le_of_lt_succ i.isLt) hi_eq
+      by_cases hi_ge : d - n.val ≤ i.val
+      · have hless2 : i.val - (d - n.val) < n.val := by omega
         simpa [hi_eq, hi_ge, finitePositiveModeErrorSum, mul_assoc] using
           ((qkn_ratio_prod_tendsto_zero (k := k) hi_lt hless2).const_mul
-            (star (b ⟨i.1 - (d - n.1), by
-              have hi : i.1 ≤ d := Nat.le_of_lt_succ i.2
+            (star (b ⟨i.val - (d - n.val), by
+              have hi : i.val ≤ d := Nat.le_of_lt_succ i.isLt
               omega⟩) * a i))
       · simp [hi_eq, hi_ge]
   have htop :
-      (∑ i : Fin (d + 1), if i.1 = d then star (b n) * a i else 0) =
+      (∑ i : Fin (d + 1), if i.val = d then star (b n) * a i else 0) =
         star (b n) * a ⟨d, Nat.lt_succ_self d⟩ := by rw [sum_ite_index_eq (Nat.lt_succ_self d)]
   exact htop ▸ hsum
 
 private theorem finite_positive_mode_main_raw
     {k d : ℕ} (a b : Fin (d + 1) → ℂ) (n : Fin (d + 1)) {r : ℝ} :
     (∑ i : Fin (d + 1),
-      star (a i) * (qkn k i.1 r : ℂ) *
-        (hermiteCoeff k (finiteHermiteSum k b) (d - n.1 + i.1) * (qkn k (d - n.1 + i.1) r : ℂ))) =
+      star (a i) * (qkn k i.val r : ℂ) *
+        (hermiteCoeff k (finiteHermiteSum k b) (d - n.val + i.val) * (qkn k (d - n.val +
+            i.val) r : ℂ))) =
     ∑ i : Fin (d + 1),
-      star (a i) * (if h : d - n.1 + i.1 < d + 1 then b ⟨d - n.1 + i.1, h⟩ else 0) *
-        ((qkn k i.1 r : ℂ) * (qkn k (d - n.1 + i.1) r : ℂ)) := by
+      star (a i) * (if h : d - n.val + i.val < d + 1 then b ⟨d - n.val + i.val, h⟩ else 0) *
+        ((qkn k i.val r : ℂ) * (qkn k (d - n.val + i.val) r : ℂ)) := by
   refine Finset.sum_congr rfl ?_
   intro i hi
-  by_cases hidx : d - n.1 + i.1 < d + 1
+  by_cases hidx : d - n.val + i.val < d + 1
   · simp [hermiteCoeff_finiteHermiteSum, hidx, mul_assoc, mul_left_comm, mul_comm]
   · simp [hermiteCoeff_finiteHermiteSum, hidx, mul_left_comm, mul_comm]
 
 private theorem finite_positive_mode_error_raw
     {k d : ℕ} (a b : Fin (d + 1) → ℂ) (n : Fin (d + 1)) {r : ℝ} :
     (∑ i : Fin (d + 1),
-      if _h : d - n.1 ≤ i.1 then
-        star (hermiteCoeff k (finiteHermiteSum k b) (i.1 - (d - n.1))) * a i *
-          ((qkn k i.1 r : ℂ) * (qkn k (i.1 - (d - n.1)) r : ℂ))
+      if _h : d - n.val ≤ i.val then
+        star (hermiteCoeff k (finiteHermiteSum k b) (i.val - (d - n.val))) * a i *
+          ((qkn k i.val r : ℂ) * (qkn k (i.val - (d - n.val)) r : ℂ))
       else 0) =
     ∑ i : Fin (d + 1),
-      if h : d - n.1 ≤ i.1 then
-        star (b ⟨i.1 - (d - n.1), by
-          have _hi' : i.1 ≤ d := Nat.le_of_lt_succ i.2
+      if h : d - n.val ≤ i.val then
+        star (b ⟨i.val - (d - n.val), by
+          have _hi' : i.val ≤ d := Nat.le_of_lt_succ i.isLt
           omega⟩) * a i *
-          ((qkn k i.1 r : ℂ) * (qkn k (i.1 - (d - n.1)) r : ℂ))
+          ((qkn k i.val r : ℂ) * (qkn k (i.val - (d - n.val)) r : ℂ))
       else 0 := by
   refine Finset.sum_congr rfl ?_
   intro i hi
-  by_cases h : d - n.1 ≤ i.1
-  · have hlt : i.1 - (d - n.1) < d + 1 := by
-      have hi' : i.1 ≤ d := Nat.le_of_lt_succ i.2
+  by_cases h : d - n.val ≤ i.val
+  · have hlt : i.val - (d - n.val) < d + 1 := by
+      have hi' : i.val ≤ d := Nat.le_of_lt_succ i.isLt
       omega
     simp [h, hermiteCoeff_finiteHermiteSum, hlt]
   · simp [h]
 
 private theorem finitePositiveModeMainSum_mul_den
     {k d : ℕ} (a b : Fin (d + 1) → ℂ) (n : Fin (d + 1)) {r : ℝ}
-    (hd : (qkn k d r : ℂ) ≠ 0) (hn : (qkn k n.1 r : ℂ) ≠ 0) :
-    ((qkn k d r : ℂ) * (qkn k n.1 r : ℂ)) * finitePositiveModeMainSum k d a b n r =
+    (hd : (qkn k d r : ℂ) ≠ 0) (hn : (qkn k n.val r : ℂ) ≠ 0) :
+    ((qkn k d r : ℂ) * (qkn k n.val r : ℂ)) * finitePositiveModeMainSum k d a b n r =
       ∑ i : Fin (d + 1),
-        star (a i) * (if h : d - n.1 + i.1 < d + 1 then b ⟨d - n.1 + i.1, h⟩ else 0) *
-          ((qkn k i.1 r : ℂ) * (qkn k (d - n.1 + i.1) r : ℂ)) := by
+        star (a i) * (if h : d - n.val + i.val < d + 1 then b ⟨d - n.val + i.val, h⟩ else 0) *
+          ((qkn k i.val r : ℂ) * (qkn k (d - n.val + i.val) r : ℂ)) := by
   unfold finitePositiveModeMainSum
   rw [mul_sum]
   refine Finset.sum_congr rfl ?_
   intro i hi
-  by_cases hidx : d - n.1 + i.1 < d + 1
+  by_cases hidx : d - n.val + i.val < d + 1
   · simp [hidx, mul_assoc, mul_comm]
     field_simp [hd, hn]
   · simp [hidx]
 
 private theorem finitePositiveModeErrorSum_mul_den
     {k d : ℕ} (a b : Fin (d + 1) → ℂ) (n : Fin (d + 1)) {r : ℝ}
-    (hd : (qkn k d r : ℂ) ≠ 0) (hn : (qkn k n.1 r : ℂ) ≠ 0) :
-    ((qkn k d r : ℂ) * (qkn k n.1 r : ℂ)) * finitePositiveModeErrorSum k d a b n r =
+    (hd : (qkn k d r : ℂ) ≠ 0) (hn : (qkn k n.val r : ℂ) ≠ 0) :
+    ((qkn k d r : ℂ) * (qkn k n.val r : ℂ)) * finitePositiveModeErrorSum k d a b n r =
       ∑ i : Fin (d + 1),
-        if h : d - n.1 ≤ i.1 then
-          star (b ⟨i.1 - (d - n.1), by
-            have _hi' : i.1 ≤ d := Nat.le_of_lt_succ i.2
+        if h : d - n.val ≤ i.val then
+          star (b ⟨i.val - (d - n.val), by
+            have _hi' : i.val ≤ d := Nat.le_of_lt_succ i.isLt
             omega⟩) * a i *
-            ((qkn k i.1 r : ℂ) * (qkn k (i.1 - (d - n.1)) r : ℂ))
+            ((qkn k i.val r : ℂ) * (qkn k (i.val - (d - n.val)) r : ℂ))
         else 0 := by
   unfold finitePositiveModeErrorSum
   rw [mul_sum]
   refine Finset.sum_congr rfl ?_
   intro i hi
-  by_cases h : d - n.1 ≤ i.1
+  by_cases h : d - n.val ≤ i.val
   · have hcalc :
-        ((qkn k d r : ℂ) * (qkn k n.1 r : ℂ)) *
-            (star (b ⟨i.1 - (d - n.1), by
-              have hi' : i.1 ≤ d := Nat.le_of_lt_succ i.2
+        ((qkn k d r : ℂ) * (qkn k n.val r : ℂ)) *
+            (star (b ⟨i.val - (d - n.val), by
+              have hi' : i.val ≤ d := Nat.le_of_lt_succ i.isLt
               omega⟩) * a i *
-              (((qkn k i.1 r : ℂ) / (qkn k d r : ℂ)) *
-                ((qkn k (i.1 - (d - n.1)) r : ℂ) / (qkn k n.1 r : ℂ)))) =
-          star (b ⟨i.1 - (d - n.1), by
-            have hi' : i.1 ≤ d := Nat.le_of_lt_succ i.2
-            omega⟩) * a i * ((qkn k i.1 r : ℂ) * (qkn k (i.1 - (d - n.1)) r : ℂ)) := by
+              (((qkn k i.val r : ℂ) / (qkn k d r : ℂ)) *
+                ((qkn k (i.val - (d - n.val)) r : ℂ) / (qkn k n.val r : ℂ)))) =
+          star (b ⟨i.val - (d - n.val), by
+            have hi' : i.val ≤ d := Nat.le_of_lt_succ i.isLt
+            omega⟩) * a i * ((qkn k i.val r : ℂ) * (qkn k (i.val - (d - n.val)) r : ℂ)) := by
       field_simp [hd, hn]
     simpa [h, mul_assoc, mul_left_comm, mul_comm] using hcalc
   · simp [h]
@@ -1582,7 +1589,7 @@ private theorem finite_positive_mode_relation
     {k d : ℕ} (a b : Fin (d + 1) → ℂ) (n : Fin (d + 1))
     (hzero : ∀ z : ℂ, Complex.re (finiteHermiteSum k b z * star (finiteHermiteSum k a z)) = 0) :
     star (a n) * b ⟨d, Nat.lt_succ_self d⟩ + star (b n) * a ⟨d, Nat.lt_succ_self d⟩ = 0 := by
-  let ell : ℕ := d - n.1
+  let ell : ℕ := d - n.val
   let F : ℝ → ℂ :=
     fun r : ℝ => finitePositiveModeMainSum k d a b n r + finitePositiveModeErrorSum k d a b n r
   have hFtendsto : Filter.Tendsto F Filter.atTop
@@ -1590,42 +1597,43 @@ private theorem finite_positive_mode_relation
     exact (finite_positive_mode_main_tendsto (k := k) (d := d) a b n).add
       (finite_positive_mode_error_tendsto (k := k) (d := d) a b n)
   obtain ⟨Rd, hRd, hd_nonzero⟩ := qkn_eventually_nonzero k d
-  obtain ⟨Rn, hRn, hn_nonzero⟩ := qkn_eventually_nonzero k n.1
+  obtain ⟨Rn, hRn, hn_nonzero⟩ := qkn_eventually_nonzero k n.val
   have hFzero : F =ᶠ[Filter.atTop] fun _ : ℝ => (0 : ℂ) := by
     have hG : finiteHermiteSum k b ∈ Hk k := finiteHermiteSum_mem_Hk k b
     filter_upwards [Filter.eventually_ge_atTop Rd, Filter.eventually_ge_atTop Rn] with r hrD hrN
     have hd : (qkn k d r : ℂ) ≠ 0 := by exact_mod_cast hd_nonzero r hrD
-    have hn : (qkn k n.1 r : ℂ) ≠ 0 := by exact_mod_cast hn_nonzero r hrN
+    have hn : (qkn k n.val r : ℂ) ≠ 0 := by exact_mod_cast hn_nonzero r hrN
     have hr : 0 < r := lt_of_lt_of_le zero_lt_one (le_trans hRd hrD)
     have hraw := positive_mode_mixed_eq_zero (k := k) (d := d) (a := a) (G := finiteHermiteSum k b)
       hG hzero (r := r) hr ell
     have hraw0 :
         (∑ i : Fin (d + 1),
-          star (a i) * (qkn k i.1 r : ℂ) *
-            (hermiteCoeff k (finiteHermiteSum k b) (d - n.1 + i.1) *
-              (qkn k (d - n.1 + i.1) r : ℂ))) +
+          star (a i) * (qkn k i.val r : ℂ) *
+            (hermiteCoeff k (finiteHermiteSum k b) (d - n.val + i.val) *
+              (qkn k (d - n.val + i.val) r : ℂ))) +
         (∑ i : Fin (d + 1),
-          if h : d - n.1 ≤ i.1 then
-            star (hermiteCoeff k (finiteHermiteSum k b) (i.1 - (d - n.1))) * a i *
-              ((qkn k i.1 r : ℂ) * (qkn k (i.1 - (d - n.1)) r : ℂ))
+          if h : d - n.val ≤ i.val then
+            star (hermiteCoeff k (finiteHermiteSum k b) (i.val - (d - n.val))) * a i *
+              ((qkn k i.val r : ℂ) * (qkn k (i.val - (d - n.val)) r : ℂ))
           else 0) = 0 := by exact hraw
     rw [finite_positive_mode_main_raw (k := k) (d := d) (a := a) (b := b) n (r := r),
       finite_positive_mode_error_raw (k := k) (d := d) (a := a) (b := b) n (r := r)] at hraw0
-    have hEq : ((qkn k d r : ℂ) * (qkn k n.1 r : ℂ)) * F r = 0 := by
+    have hEq : ((qkn k d r : ℂ) * (qkn k n.val r : ℂ)) * F r = 0 := by
       calc
-        ((qkn k d r : ℂ) * (qkn k n.1 r : ℂ)) * F r
-            = ((qkn k d r : ℂ) * (qkn k n.1 r : ℂ)) * finitePositiveModeMainSum k d a b n r +
-                ((qkn k d r : ℂ) * (qkn k n.1 r : ℂ)) * finitePositiveModeErrorSum k d a b n r := by
+        ((qkn k d r : ℂ) * (qkn k n.val r : ℂ)) * F r
+            = ((qkn k d r : ℂ) * (qkn k n.val r : ℂ)) * finitePositiveModeMainSum k d a b n r +
+                ((qkn k d r : ℂ) * (qkn k n.val r : ℂ)) *
+                    finitePositiveModeErrorSum k d a b n r := by
                   dsimp [F]
                   ring
         _ = (∑ i : Fin (d + 1),
-              star (a i) * (if h : d - n.1 + i.1 < d + 1 then b ⟨d - n.1 + i.1, h⟩ else 0) *
-                ((qkn k i.1 r : ℂ) * (qkn k (d - n.1 + i.1) r : ℂ))) +
+              star (a i) * (if h : d - n.val + i.val < d + 1 then b ⟨d - n.val + i.val, h⟩ else 0) *
+                ((qkn k i.val r : ℂ) * (qkn k (d - n.val + i.val) r : ℂ))) +
               (∑ i : Fin (d + 1),
-                if h : d - n.1 ≤ i.1 then
-                  star (b ⟨i.1 - (d - n.1), by
-                    have hi' : i.1 ≤ d := Nat.le_of_lt_succ i.2
-                    omega⟩) * a i * ((qkn k i.1 r : ℂ) * (qkn k (i.1 - (d - n.1)) r : ℂ))
+                if h : d - n.val ≤ i.val then
+                  star (b ⟨i.val - (d - n.val), by
+                    have hi' : i.val ≤ d := Nat.le_of_lt_succ i.isLt
+                    omega⟩) * a i * ((qkn k i.val r : ℂ) * (qkn k (i.val - (d - n.val)) r : ℂ))
                 else 0) := by
                   rw [finitePositiveModeMainSum_mul_den (k := k) (d := d) (a := a) (b := b) n hd hn,
                     finitePositiveModeErrorSum_mul_den (k := k) (d := d) (a := a) (b := b) n hd hn]
@@ -1685,13 +1693,13 @@ private theorem finite_real_part_rigidity
   funext z
   calc
     finiteHermiteSum k b z
-        = ∑ n : Fin (d + 1), (lam * a n) * Phi k n.1 z := by simp [finiteHermiteSum, hb_coeff]
-    _ = lam * ∑ n : Fin (d + 1), a n * Phi k n.1 z := by
+        = ∑ n : Fin (d + 1), (lam * a n) * Phi k n.val z := by simp [finiteHermiteSum, hb_coeff]
+    _ = lam * ∑ n : Fin (d + 1), a n * Phi k n.val z := by
           rw [Finset.mul_sum]
           refine Finset.sum_congr rfl ?_
           intro n hn
           ring
-    _ = (Complex.I * (c : ℂ)) * ∑ n : Fin (d + 1), a n * Phi k n.1 z := by simp [hc]
+    _ = (Complex.I * (c : ℂ)) * ∑ n : Fin (d + 1), a n * Phi k n.val z := by simp [hc]
     _ = ((Complex.I * (c : ℂ)) • finiteHermiteSum k a) z := by
           simp [finiteHermiteSum, Pi.smul_apply, smul_eq_mul, Finset.mul_sum, mul_assoc,
             mul_left_comm]
@@ -1705,7 +1713,7 @@ theorem real_part_rigidity :
           (∀ z : ℂ, Complex.re (G z * star (finiteHermiteSum k a z)) = 0) →
             ∃ c : ℝ, G = ((Complex.I * (c : ℂ)) • finiteHermiteSum k a) := by
   intro k d a hTop G hG hzero
-  let b : Fin (d + 1) → ℂ := fun n => hermiteCoeff k G n.1
+  let b : Fin (d + 1) → ℂ := fun n => hermiteCoeff k G n.val
   have hvanish : ∀ n : ℕ, d < n → hermiteCoeff k G n = 0 := by
     intro n hn
     have hEll : 1 ≤ n - d := by omega

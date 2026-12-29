@@ -337,7 +337,7 @@ private theorem norm_tsum_subtype_compl_le_of_finset_bound_wip
     rw [Finset.disjoint_left]
     intro alpha halpha hE
     rcases Finset.mem_map.mp halpha with ⟨beta, hbeta, rfl⟩
-    exact beta.2 hE
+    exact beta.property hE
   have hsum :
       Finset.sum T (fun alpha : {alpha // alpha ∉ (E : Set ι)} => f alpha) =
         Finset.sum T' f := by simp [T']
@@ -1530,7 +1530,11 @@ private theorem finite_head_bad_limit_defect_quotient_ae_tendsto_zero_wip
           ENNReal.ofReal (1 / ((m + 1 : Nat) : ℝ)) := by
     intro m
     have hf_mem_m := hf_mem m
-    have hfin : MeasureTheory.eLpNorm (f m) 2 (gammaD d) ≠ ⊤ := by simpa using hf_mem_m.ne
+    have hfin : MeasureTheory.eLpNorm (f m) 2 (gammaD d) ≠ ⊤ := by
+      have hmem : MeasureTheory.eLpNorm (f m) 2 (gammaD d) < ⊤ :=
+        (MeasureTheory.memLp_iff_eLpNorm_of_ne_zero (f := f m)
+          (μ := gammaD d) (p := 2) (by norm_num)).mp hf_mem_m
+      exact hmem.ne
     refine (ENNReal.le_ofReal_iff_toReal_le hfin (by positivity)).2 ?_
     rw [MeasureTheory.toReal_eLpNorm, hf_eq m,
       MeasureTheory.lpNorm_const_smul]

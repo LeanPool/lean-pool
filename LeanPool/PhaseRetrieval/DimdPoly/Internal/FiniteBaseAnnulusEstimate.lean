@@ -1294,25 +1294,25 @@ private theorem lowPoly_fiberCoeffLow_eq_sum_annulus
   have hdecomp :=
     Finset.sum_fiberwise_of_maps_to
       (s := F.support) (t := Finset.univ) (g := g)
-      (h := fun alpha halpha => by simp) (f := fun alpha => A alpha * circleChar (g alpha).1 x)
+      (h := fun alpha halpha => by simp) (f := fun alpha => A alpha * circleChar (g alpha).val x)
   calc
     lowPoly (fiberCoeffLow q0 D F z) x
         = ∑ n : Fin (D + 1),
             (∑ alpha ∈ F.support.filter (fun alpha => g alpha = n), A alpha) *
-              circleChar n.1 x := by simp [lowPoly, fiberCoeffLow, g, A]
+              circleChar n.val x := by simp [lowPoly, fiberCoeffLow, g, A]
     _ = ∑ n : Fin (D + 1),
             ∑ alpha ∈ F.support.filter (fun alpha => g alpha = n),
-              A alpha * circleChar (g alpha).1 x := by
+              A alpha * circleChar (g alpha).val x := by
           refine Finset.sum_congr rfl ?_
           intro n hn
           rw [Finset.sum_mul]
           refine Finset.sum_congr rfl ?_
           simp_all
-    _ = ∑ alpha ∈ F.support, A alpha * circleChar (g alpha).1 x := by simpa using hdecomp
+    _ = ∑ alpha ∈ F.support, A alpha * circleChar (g alpha).val x := by simpa using hdecomp
     _ = ∑ alpha ∈ F.support, A alpha * circleChar (alpha q0) x := by
           refine Finset.sum_congr rfl ?_
           intro alpha halpha
-          have hgval : (g alpha).1 = alpha q0 := by simp [g, fiberIndexLow, hD alpha halpha]
+          have hgval : (g alpha).val = alpha q0 := by simp [g, fiberIndexLow, hD alpha halpha]
           rw [hgval]
     _ = ∑ alpha ∈ F.support,
           F alpha * Phi kappa alpha z * circleChar (alpha q0) x := by simp [A]
@@ -1360,27 +1360,27 @@ private theorem bandPoly_fiberCoeffBand_eq_sum_annulus
     Finset.sum_fiberwise_of_maps_to
       (s := H.support) (t := Finset.univ) (g := g)
       (h := fun alpha halpha => by simp)
-      (f := fun alpha => A alpha * circleChar (N + (g alpha).1) x)
+      (f := fun alpha => A alpha * circleChar (N + (g alpha).val) x)
   calc
     bandPoly N (fiberCoeffBand q0 N L hL H z) x
         = ∑ m : Fin L,
             (∑ alpha ∈ H.support.filter (fun alpha => g alpha = m), A alpha) *
-              circleChar (N + m.1) x := by simp [bandPoly, fiberCoeffBand, g, A]
+              circleChar (N + m.val) x := by simp [bandPoly, fiberCoeffBand, g, A]
     _ = ∑ m : Fin L,
             ∑ alpha ∈ H.support.filter (fun alpha => g alpha = m),
-              A alpha * circleChar (N + (g alpha).1) x := by
+              A alpha * circleChar (N + (g alpha).val) x := by
           refine Finset.sum_congr rfl ?_
           intro m hm
           rw [Finset.sum_mul]
           refine Finset.sum_congr rfl ?_
           simp_all
-    _ = ∑ alpha ∈ H.support, A alpha * circleChar (N + (g alpha).1) x := by simpa using hdecomp
+    _ = ∑ alpha ∈ H.support, A alpha * circleChar (N + (g alpha).val) x := by simpa using hdecomp
     _ = ∑ alpha ∈ H.support, A alpha * circleChar (alpha q0) x := by
           refine Finset.sum_congr rfl ?_
           intro alpha halpha
           have hlt : alpha q0 < N + L := (hband alpha halpha).2
           have hle : N ≤ alpha q0 := (hband alpha halpha).1
-          have hgval : N + (g alpha).1 = alpha q0 := by
+          have hgval : N + (g alpha).val = alpha q0 := by
             simp [g, fiberIndexBand, hlt]
             omega
           rw [hgval]
@@ -1875,8 +1875,8 @@ private theorem highAnnulusMass_eq_tsum_high_annulus
     let e :
         {j // j ∉ lowAnnuli d J} ≃
           ↑({j : Idx d | j ∉ lowAnnuli d J} : Set (Idx d)) :=
-      { toFun := fun j => ⟨j.1, j.2⟩
-        invFun := fun j => ⟨j.1, j.2⟩
+      { toFun := fun j => ⟨j.val, j.property⟩
+        invFun := fun j => ⟨j.val, j.property⟩
         left_inv := fun j => by rfl
         right_inv := fun j => by rfl }
     calc
