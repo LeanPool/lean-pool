@@ -5,7 +5,7 @@ Authors: Lean Pool contributors
 -/
 module
 
-public import LeanPool.RegularTilings.Tiling
+public import LeanPool.RegularTilings.Symmetries
 public import LeanPool.RegularTilings.Trichotomy
 meta import LeanPoolLinters.Challenge
 
@@ -25,6 +25,27 @@ public theorem problem_exists_tiling.{u} :
       (IsHyperbolic p q → ∃ S : MirrorSystem (schlafliMatrix hp hq) UpperHalfPlane,
         IsChamberAction (S.act cs) S.chamber S.interior ∧
           ∀ i, S.act cs (cs.simple i) = S.r i) :=
+  sorry
+
+public theorem problem_exists_cellular_tiling.{u} :
+    ∀ {p q : ℕ} {hp : p ≠ 1} {hq : q ≠ 1} {W : Type u} [Group W]
+      (cs : CoxeterSystem (schlafliMatrix hp hq) W),
+      (IsSpherical p q → ∃ S : MirrorSystem (schlafliMatrix hp hq) Sphere.S2,
+        IsChamberAction (S.act cs) S.chamber S.interior ∧ IsCellular cs S ∧
+          isometries cs S = (S.act cs).range) ∧
+      (IsEuclidean p q → ∃ S : MirrorSystem (schlafliMatrix hp hq) ℂ,
+        IsChamberAction (S.act cs) S.chamber S.interior ∧ IsCellular cs S ∧
+          (isometries cs S = (S.act cs).range ↔ ¬(p = 2 ∧ q = 0))) ∧
+      (IsHyperbolic p q → ∃ S : MirrorSystem (schlafliMatrix hp hq) UpperHalfPlane,
+        IsChamberAction (S.act cs) S.chamber S.interior ∧ IsCellular cs S ∧
+          isometries cs S = (S.act cs).range) :=
+  sorry
+
+public theorem problem_exists_isometry_not_act.{u} :
+    ∀ {p q : ℕ} {hp : p ≠ 1} {hq : q ≠ 1} {W : Type u} [Group W]
+      (cs : CoxeterSystem (schlafliMatrix hp hq) W), p = 2 → q = 0 →
+      ∀ h : coeff p ^ 2 + coeff q ^ 2 = 4,
+      ∃ φ ∈ isometries cs (planeMirrors hp hq h), ∀ g, φ ≠ (planeMirrors hp hq h).act cs g :=
   sorry
 
 public theorem problem_MirrorSystem_IsTame_isChamberAction.{u, v, w} :

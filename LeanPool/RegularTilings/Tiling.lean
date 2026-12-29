@@ -35,7 +35,7 @@ space.
 * `stabiliser_cases`: the stabilisers of the points.
 * `free_iff`: the subgroups which act freely.
 
-The faces themselves, as unions of triangles, are not studied here.
+The faces and the edges as cells are studied in `LeanPool.RegularTilings.Cells`.
 
 ## References
 
