@@ -8,7 +8,7 @@ module
 public import LeanPool.StochasticAnalysisToolkit.OptionalSampling
 public import LeanPool.StochasticAnalysisToolkit.IntegrableVariation
 public import TauCeti.Probability.Martingale.ClassD
-import LeanPool.StochasticAnalysisToolkit.TauCetiBackports
+import TauCeti.Probability.Process.Stopping
 import TauCeti.MeasureTheory.Function.UniformIntegrable
 import TauCeti.Probability.Martingale.LpLimit
 
@@ -158,7 +158,7 @@ theorem Martingale.locallyStopped_isUniformlyIntegrableMartingale [IsFiniteMeasu
     ext t ω
     simp only [stoppedProcess, ← WithTop.coe_min, WithTop.untopA, WithTop.untopD_coe]
   refine isUniformlyIntegrableMartingale_of_ae_eq_condExp (hX.integrable c) ?_
-    (fun ω ↦ TauCetiBackports.IsCadlag.stoppedProcess (hcadlag ω)) fun t ↦ ?_
+    (fun ω ↦ IsCadlag.stoppedProcess (hcadlag ω)) fun t ↦ ?_
   · rw [hstop]
     exact fun t ↦ (hX.stronglyAdapted (min t c)).mono (𝓕.mono (min_le_left t c))
   · rw [hstop]
