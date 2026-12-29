@@ -9,6 +9,7 @@ public import LeanPool.RiemannRochFunctionFields.Genus.Ramification
 import Mathlib.Algebra.Polynomial.Degree.IsMonicOfDegree
 public import LeanPool.RiemannRochFunctionFields.EllipticCurve.Instances
 import LeanPool.RiemannRochFunctionFields.EllipticCurve.Dedekind
+public import Mathlib.RingTheory.RamificationInertia.Ramification
 import LeanPool.RiemannRochFunctionFields.FundamentalIdentity
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
@@ -238,27 +239,23 @@ include W in
 omit [WeierstrassCurve.IsElliptic W] in
 lemma infinity_ramificationIdx_eq_two
     (v : IsDedekindDomain.HeightOneSpectrum S∞) :
-    (IsLocalRing.maximalIdeal A∞).ramificationIdx' v.asIdeal = 2 := by
+    v.asIdeal.ramificationIdx A∞ = 2 := by
   let p := IsLocalRing.maximalIdeal A∞
   let P := v.asIdeal
   have hle2 : Ideal.map (algebraMap A∞ S∞) p ≤ P ^ 2 :=
     infinity_map_maximalIdeal_le_sq W K v
-  have hpP : Ideal.map (algebraMap A∞ S∞) p ≤ P :=
-    hle2.trans (Ideal.pow_le_self (by omega))
-  have hne1 : p.ramificationIdx' P ≠ 1 :=
-    (Ideal.ramificationIdx'_ne_one_iff hpP).2 hle2
   have hp0 : p ≠ ⊥ :=
     Ring.ne_bot_of_isMaximal_of_not_isField (IsLocalRing.maximalIdeal.isMaximal A∞)
       (IsDiscreteValuationRing.not_isField A∞)
   have hunder : P.under A∞ = p :=
     IsLocalRing.eq_maximalIdeal (Ideal.IsMaximal.under A∞ P)
   let : P.LiesOver p := ⟨hunder.symm⟩
-  have hne0 : p.ramificationIdx' P ≠ 0 :=
-    Ideal.IsDedekindDomain.ramificationIdx'_ne_zero_of_liesOver (S := S∞) P hp0
-  have hle : p.ramificationIdx' P ≤ Module.finrank k⟮X⟯ K :=
+  have hge : 2 ≤ P.ramificationIdx A∞ :=
+    Ideal.le_ramificationIdx_of_map_le_pow p P (Ideal.map_ne_bot_of_ne_bot hp0) hle2
+  have hle : P.ramificationIdx A∞ ≤ Module.finrank k⟮X⟯ K :=
     Ideal.ramificationIdx'_le_finrank (S := S∞) k⟮X⟯ K hp0 P
   rw [W.finrank_ratFunc_eq_two K] at hle
-  change p.ramificationIdx' P = 2
+  change P.ramificationIdx A∞ = 2
   omega
 
 include W in
@@ -266,7 +263,7 @@ omit [WeierstrassCurve.IsElliptic W] in
 lemma infinity_sum_ramification_inertia :
     let p := IsLocalRing.maximalIdeal A∞
     ∑ P ∈ IsDedekindDomain.primesOverFinset p S∞,
-      p.ramificationIdx' P * P.inertiaDeg A∞ = 2 := by
+      P.ramificationIdx A∞ * P.inertiaDeg A∞ = 2 := by
   dsimp
   have hp0 : IsLocalRing.maximalIdeal A∞ ≠ ⊥ :=
     Ring.ne_bot_of_isMaximal_of_not_isField (IsLocalRing.maximalIdeal.isMaximal A∞)
@@ -290,13 +287,13 @@ lemma infinity_inertiaDeg_eq_one
   have hP : P ∈ IsDedekindDomain.primesOverFinset p S∞ :=
     (IsDedekindDomain.mem_primesOverFinset_iff hp0 (P := P)).2
       ⟨v.isPrime, (show P.LiesOver p from inferInstance)⟩
-  let g : Ideal S∞ → ℕ := fun Q => p.ramificationIdx' Q * Q.inertiaDeg A∞
+  let g : Ideal S∞ → ℕ := fun Q => Q.ramificationIdx A∞ * Q.inertiaDeg A∞
   have hsum : (∑ Q ∈ IsDedekindDomain.primesOverFinset p S∞, g Q) = 2 := by
     simpa [g] using infinity_sum_ramification_inertia W K
   have hterm : g P ≤ 2 := by
     rw [← hsum, ← Finset.add_sum_erase _ _ hP]
     omega
-  have he : p.ramificationIdx' P = 2 := infinity_ramificationIdx_eq_two W K v
+  have he : P.ramificationIdx A∞ = 2 := infinity_ramificationIdx_eq_two W K v
   have hfpos : 0 < P.inertiaDeg A∞ := Ideal.inertiaDeg_pos P A∞
   dsimp [g] at hterm
   rw [he] at hterm
@@ -327,7 +324,7 @@ lemma infinity_heightOne_unique
     (IsDedekindDomain.mem_primesOverFinset_iff hp0 (P := Q)).2
       ⟨w.isPrime, (show Q.LiesOver p from inferInstance)⟩
   by_contra hne
-  let g : Ideal S∞ → ℕ := fun R => p.ramificationIdx' R * R.inertiaDeg A∞
+  let g : Ideal S∞ → ℕ := fun R => R.ramificationIdx A∞ * R.inertiaDeg A∞
   let F := IsDedekindDomain.primesOverFinset p S∞
   have hsum : F.sum g = 2 := by
     simpa [F, g] using infinity_sum_ramification_inertia W K
@@ -338,8 +335,8 @@ lemma infinity_heightOne_unique
     calc
       (F.erase P).sum g + g P = F.sum g := Finset.sum_erase_add F g hP
       _ = 2 := hsum
-  have heP : p.ramificationIdx' P = 2 := infinity_ramificationIdx_eq_two W K v
-  have heQ : p.ramificationIdx' Q = 2 := infinity_ramificationIdx_eq_two W K w
+  have heP : P.ramificationIdx A∞ = 2 := infinity_ramificationIdx_eq_two W K v
+  have heQ : Q.ramificationIdx A∞ = 2 := infinity_ramificationIdx_eq_two W K w
   have hfP : 0 < P.inertiaDeg A∞ := Ideal.inertiaDeg_pos P A∞
   have hfQ : 0 < Q.inertiaDeg A∞ := Ideal.inertiaDeg_pos Q A∞
   dsimp [g] at hQle hdecomp
