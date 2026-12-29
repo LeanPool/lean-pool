@@ -180,7 +180,7 @@ private noncomputable def slowBandPolyDerivCircle {L : Nat}
   fun x => ∑ m : Fin L,
     p m * ((2 * Real.pi * Complex.I * (m.1 : ℤ) /
       ((2 * Real.pi : ℝ) : ℂ)) *
-        fourier (m.1 : ℤ) x)
+        AddCircle.fourier (m.1 : ℤ) x)
 
 private noncomputable def slowBandPolyDeriv {L : Nat} (p : Fin L -> ℂ) :
     ℝ -> ℂ :=
@@ -191,7 +191,7 @@ private theorem continuous_slowBandPolyDerivCircle {L : Nat}
     Continuous (slowBandPolyDerivCircle p) := by
   unfold slowBandPolyDerivCircle
   exact continuous_finsetSum _ fun m hm =>
-    continuous_const.mul (continuous_const.mul (fourier (m.1 : ℤ)).continuous)
+    continuous_const.mul (continuous_const.mul (AddCircle.fourier (m.1 : ℤ)).continuous)
 
 private theorem continuous_slowBandPolyDeriv {L : Nat} (p : Fin L -> ℂ) :
     Continuous (slowBandPolyDeriv p) := by
@@ -205,20 +205,21 @@ private theorem hasDerivAt_slowBandPoly_mk {L : Nat}
       (slowBandPolyDeriv p t) t := by
   unfold slowBandPoly slowBandPolyDeriv
   unfold slowBandPolyDerivCircle
-  simpa only [circleChar_eq_fourier_nat, fourier_apply, natCast_zsmul, mul_assoc, Int.cast_natCast,
+  simpa only [circleChar_eq_fourier_nat, AddCircle.fourier_apply, natCast_zsmul, mul_assoc,
+      Int.cast_natCast,
     Complex.ofReal_mul, Complex.ofReal_ofNat] using
     (HasDerivAt.fun_sum
       (u := Finset.univ)
       (x := t)
       (A := fun (m : Fin L) y =>
-        p m * fourier (m.1 : ℤ) (QuotientAddGroup.mk y : Circle))
+        p m * AddCircle.fourier (m.1 : ℤ) (QuotientAddGroup.mk y : Circle))
       (A' := fun (m : Fin L) =>
         p m * ((2 * Real.pi * Complex.I * (m.1 : ℤ) /
           ((2 * Real.pi : ℝ) : ℂ)) *
-            fourier (m.1 : ℤ) (QuotientAddGroup.mk t : Circle)))
+            AddCircle.fourier (m.1 : ℤ) (QuotientAddGroup.mk t : Circle)))
       (by
         intro m hm
-        exact (hasDerivAt_fourier (T := 2 * Real.pi)
+        exact (AddCircle.hasDerivAt_fourier (T := 2 * Real.pi)
           (m.1 : ℤ) t).const_mul (p m)))
 
 private theorem hasDerivAt_slowBandPoly_shift {L : Nat}
@@ -3248,7 +3249,7 @@ private theorem circleL2Sq_nonneg
 
 private theorem parseval_fin_fourier {L : Nat} (c : Fin L -> ℂ) :
     circleL2Sq (fun t : Circle =>
-      ∑ m : Fin L, c m * fourier (m.val : ℤ) t) =
+      ∑ m : Fin L, c m * AddCircle.fourier (m.val : ℤ) t) =
     ∑ m : Fin L, ‖c m‖ ^ 2 := by
   let frequencies : Fin L ↪ ℤ :=
     ⟨fun i => (i.val : ℤ), fun i j h => Fin.ext (Nat.cast_injective h)⟩
@@ -3259,7 +3260,7 @@ private theorem parseval_fin_fourier {L : Nat} (c : Fin L -> ℂ) :
 private theorem circleL2Sq_slowBandPoly {L : Nat} (p : Fin L -> ℂ) :
     circleL2Sq (slowBandPoly p) = ∑ m : Fin L, ‖p m‖ ^ 2 := by
   rw [show slowBandPoly p =
-      fun t : Circle => ∑ m : Fin L, p m * fourier (m.val : ℤ) t by
+      fun t : Circle => ∑ m : Fin L, p m * AddCircle.fourier (m.val : ℤ) t by
     ext t
     simp [slowBandPoly, circleChar_eq_fourier_nat]]
   exact parseval_fin_fourier p
@@ -3274,7 +3275,7 @@ private theorem circleL2Sq_slowBandPolyDerivCircle {L : Nat}
       fun t : Circle => ∑ m : Fin L,
         (p m * (2 * Real.pi * Complex.I * (m.1 : ℤ) /
           ((2 * Real.pi : ℝ) : ℂ))) *
-          fourier (m.val : ℤ) t by
+          AddCircle.fourier (m.val : ℤ) t by
     ext t
     unfold slowBandPolyDerivCircle
     refine Finset.sum_congr rfl ?_

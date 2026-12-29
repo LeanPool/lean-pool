@@ -391,9 +391,9 @@ theorem zeroPaddingBand
     ext t
     have hfilter :
         (∑ m : Fin L, (if N + m.1 ∈ E then b (N + m.1) else 0) *
-          fourier ((N + m.1 : ℕ) : ℤ) t) =
+          AddCircle.fourier ((N + m.1 : ℕ) : ℤ) t) =
         Finset.sum (Finset.univ.filter fun m : Fin L => N + m.1 ∈ E)
-          (fun m => b (N + m.1) * fourier ((N + m.1 : ℕ) : ℤ) t) := by
+          (fun m => b (N + m.1) * AddCircle.fourier ((N + m.1 : ℕ) : ℤ) t) := by
       simp_rw [ite_mul, zero_mul]
       rw [← Finset.sum_filter]
     rw [positiveFrequencyPolynomial, bandLimitedPolynomial, hfilter]

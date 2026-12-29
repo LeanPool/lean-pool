@@ -130,14 +130,14 @@ private lemma fockNormSq_polar {D : ℕ} (a : Fin D → ℂ) :
 
 -- to_mathlib: Mathlib.Analysis.Fourier.AddCircle
 private lemma fourier_pow_eq (n : ℕ) (t : AddCircle T) :
-    ((fourier 1 t : ℂ)) ^ n = (fourier (↑n : ℤ) t : ℂ) := by
+    ((AddCircle.fourier 1 t : ℂ)) ^ n = (AddCircle.fourier (↑n : ℤ) t : ℂ) := by
   induction n with
   | zero => simp
-  | succ n ih => rw [pow_succ, ih, ← fourier_add]; push_cast; ring
+  | succ n ih => rw [pow_succ, ih, ← AddCircle.fourier_add]; push_cast; ring
 
 private lemma polyEvalCircle_eq_polyEval {D : ℕ} (a : Fin D → ℂ)
     (r : ℝ) (t : AddCircle T) :
-    polyEvalCircle a r t = polyEval a (↑r * (fourier 1 t : ℂ)) := by
+    polyEvalCircle a r t = polyEval a (↑r * (AddCircle.fourier 1 t : ℂ)) := by
   simp only [polyEvalCircle, polyEval]
   congr 1; ext k
   rw [mul_pow, ← fourier_pow_eq]; ring
@@ -157,14 +157,14 @@ private lemma continuous_polyEvalCircle {D : ℕ} (a : Fin D → ℂ) (r : ℝ) 
     Continuous (polyEvalCircle a r) := by
   unfold polyEvalCircle
   apply continuous_finsetSum; intro k _
-  exact continuous_const.mul (fourier _).continuous
+  exact continuous_const.mul (AddCircle.fourier _).continuous
 
 private lemma continuous_mul_fourier_pow (r : ℝ) (n : ℕ) :
-    Continuous (fun t : AddCircle T => ((↑r : ℂ) * (fourier 1 t : ℂ)) ^ n) :=
-  ((continuous_const.mul (fourier 1).continuous).pow n)
+    Continuous (fun t : AddCircle T => ((↑r : ℂ) * (AddCircle.fourier 1 t : ℂ)) ^ n) :=
+  ((continuous_const.mul (AddCircle.fourier 1).continuous).pow n)
 
 private lemma continuous_localPoly_circle {D : ℕ} (a : Fin D → ℂ) (M j : ℕ) (r : ℝ) :
-    Continuous (fun t : AddCircle T => localPoly a M j (↑r * (fourier 1 t : ℂ))) := by
+    Continuous (fun t : AddCircle T => localPoly a M j (↑r * (AddCircle.fourier 1 t : ℂ))) := by
   unfold localPoly blockPoly
   apply continuous_finsetSum; intro ℓ _
   apply continuous_finsetSum; intro k _
@@ -174,10 +174,10 @@ private lemma continuous_localPoly_circle {D : ℕ} (a : Fin D → ℂ) (M j : �
   · simp only [h, ite_false]; exact continuous_const
 
 private lemma continuous_remainderPoly_circle {D : ℕ} (a : Fin D → ℂ) (M j : ℕ) (r : ℝ) :
-    Continuous (fun t : AddCircle T => remainderPoly a M j (↑r * (fourier 1 t : ℂ))) := by
-  change Continuous (fun t => polyEval a (↑r * (fourier 1 t : ℂ)) -
-    localPoly a M j (↑r * (fourier 1 t : ℂ)))
-  have h1 : Continuous (fun t : AddCircle T => polyEval a (↑r * (fourier 1 t : ℂ))) := by
+    Continuous (fun t : AddCircle T => remainderPoly a M j (↑r * (AddCircle.fourier 1 t : ℂ))) := by
+  change Continuous (fun t => polyEval a (↑r * (AddCircle.fourier 1 t : ℂ)) -
+    localPoly a M j (↑r * (AddCircle.fourier 1 t : ℂ)))
+  have h1 : Continuous (fun t : AddCircle T => polyEval a (↑r * (AddCircle.fourier 1 t : ℂ))) := by
     unfold polyEval
     apply continuous_finsetSum; intro k _
     exact continuous_const.mul (continuous_mul_fourier_pow r (k.val + 1))
@@ -205,10 +205,10 @@ private lemma circle_level_bound {D : ℕ} (hD : 1 ≤ D) (a : Fin D → ℂ)
           ∂AddCircle.haarAddCircle) +
       (4 * 1620 ^ 2 + 2) *
         (∫ t : AddCircle T,
-          ‖remainderPoly a 5 j (↑r * (fourier 1 t : ℂ))‖ ^ 2
+          ‖remainderPoly a 5 j (↑r * (AddCircle.fourier 1 t : ℂ))‖ ^ 2
           ∂AddCircle.haarAddCircle) := by
-  set V := fun t : AddCircle T => localPoly a 5 j (↑r * (fourier 1 t : ℂ))
-  set R := fun t : AddCircle T => remainderPoly a 5 j (↑r * (fourier 1 t : ℂ))
+  set V := fun t : AddCircle T => localPoly a 5 j (↑r * (AddCircle.fourier 1 t : ℂ))
+  set R := fun t : AddCircle T => remainderPoly a 5 j (↑r * (AddCircle.fourier 1 t : ℂ))
   set U := polyEvalCircle a r
   have hcV : Continuous V := continuous_localPoly_circle a 5 j r
   have hcR : Continuous R := continuous_remainderPoly_circle a 5 j r
@@ -318,7 +318,7 @@ private lemma circleRhoSqIntegral_continuous {D : ℕ} (a : Fin D → ℂ) :
     unfold polyEvalCircle
     apply continuous_finsetSum; intro k _
     exact ((continuous_const.mul ((Complex.continuous_ofReal.comp continuous_fst).pow _)).mul
-      ((fourier _).continuous.comp continuous_snd))
+      ((AddCircle.fourier _).continuous.comp continuous_snd))
   have h_uncurry : Continuous (Function.uncurry
       (fun r (t : AddCircle T) => (rho (polyEvalCircle a r t)) ^ 2)) :=
     (continuous_rho.comp h_jc).pow 2
@@ -482,7 +482,7 @@ private lemma annular_circle_bound {D : ℕ} (hD : 1 ≤ D) (a : Fin D → ℂ) 
       (∑ j ∈ Finset.range J,
         2 * ∫ r in (j : ℝ)..(j + 1 : ℝ), r * Real.exp (-r ^ 2) *
           (∫ t : AddCircle T,
-            ‖remainderPoly a 5 j (↑r * (fourier 1 t : ℂ))‖ ^ 2
+            ‖remainderPoly a 5 j (↑r * (AddCircle.fourier 1 t : ℂ))‖ ^ 2
             ∂AddCircle.haarAddCircle)) := by
   -- Generic lemma: per-j bound → summed bound with constants distributed
   have h_sum_distrib : ∀ (F G H : ℕ → ℝ) (C₁ C₂ : ℝ) (s : Finset ℕ),
@@ -507,7 +507,7 @@ private lemma annular_circle_bound {D : ℕ} (hD : 1 ≤ D) (a : Fin D → ℂ) 
   let g : ℝ → ℝ := fun r =>
     ∫ t : AddCircle T, (rho (polyEvalCircle a r t)) ^ 2 ∂AddCircle.haarAddCircle
   let h : ℝ → ℝ := fun r =>
-    ∫ t : AddCircle T, ‖remainderPoly a 5 j (↑r * (fourier 1 t : ℂ))‖ ^ 2
+    ∫ t : AddCircle T, ‖remainderPoly a 5 j (↑r * (AddCircle.fourier 1 t : ℂ))‖ ^ 2
       ∂AddCircle.haarAddCircle
   change 2 * ∫ r in (j : ℝ)..(↑j + 1 : ℝ), w r * f r ≤
     C₁ * (2 * ∫ r in (↑j : ℝ)..(↑j + 1 : ℝ), w r * g r) +
@@ -526,14 +526,14 @@ private lemma annular_circle_bound {D : ℕ} (hD : 1 ≤ D) (a : Fin D → ℂ) 
   have hg_cont : Continuous g := circleRhoSqIntegral_continuous a
   have hh_cont : Continuous h := by
     have h_jc2 : Continuous (fun (p : ℝ × AddCircle T) =>
-        remainderPoly a 5 j (↑p.1 * (fourier 1 p.2 : ℂ))) := by
+        remainderPoly a 5 j (↑p.1 * (AddCircle.fourier 1 p.2 : ℂ))) := by
       simp only [remainderPoly]
       apply Continuous.sub
       · unfold polyEval
         apply continuous_finsetSum; intro k _
         exact continuous_const.mul
           (((Complex.continuous_ofReal.comp continuous_fst).mul
-            ((fourier 1).continuous.comp continuous_snd)).pow _)
+            ((AddCircle.fourier 1).continuous.comp continuous_snd)).pow _)
       · unfold localPoly blockPoly
         apply continuous_finsetSum; intro ℓ _
         apply continuous_finsetSum; intro k _
@@ -541,14 +541,15 @@ private lemma annular_circle_bound {D : ℕ} (hD : 1 ≤ D) (a : Fin D → ℂ) 
         · simp only [hk, ite_true]
           exact continuous_const.mul
             (((Complex.continuous_ofReal.comp continuous_fst).mul
-              ((fourier 1).continuous.comp continuous_snd)).pow _)
+              ((AddCircle.fourier 1).continuous.comp continuous_snd)).pow _)
         · simp only [hk, ite_false]; exact continuous_const
     have h_uncurry2 : Continuous (Function.uncurry
-        (fun (r : ℝ) (t : AddCircle T) => ‖remainderPoly a 5 j (↑r * (fourier 1 t : ℂ))‖ ^ 2)) :=
+        (fun (r : ℝ) (t : AddCircle T) => ‖remainderPoly a 5 j (↑r *
+            (AddCircle.fourier 1 t : ℂ))‖ ^ 2)) :=
       ((continuous_norm.comp h_jc2).pow 2 : Continuous (fun p : ℝ × AddCircle T =>
-        ‖remainderPoly a 5 j (↑p.1 * (fourier 1 p.2 : ℂ))‖ ^ 2))
+        ‖remainderPoly a 5 j (↑p.1 * (AddCircle.fourier 1 p.2 : ℂ))‖ ^ 2))
     have h_set2 : Continuous (fun (r : ℝ) => ∫ t in Set.univ,
-        ‖remainderPoly a 5 j (↑r * (fourier 1 t : ℂ))‖ ^ 2 ∂AddCircle.haarAddCircle) :=
+        ‖remainderPoly a 5 j (↑r * (AddCircle.fourier 1 t : ℂ))‖ ^ 2 ∂AddCircle.haarAddCircle) :=
       continuous_parametric_integral_of_continuous h_uncurry2 isCompact_univ
     simp only [MeasureTheory.setIntegral_univ] at h_set2; exact h_set2
   have hw_cont : Continuous w := continuous_id.mul
@@ -678,7 +679,7 @@ private lemma pre_absorption {D : ℕ} (hD : 1 ≤ D) (a : Fin D → ℂ) :
   set S_leak := ∑ j ∈ Finset.range J,
       2 * ∫ r in (j : ℝ)..(j + 1 : ℝ), r * Real.exp (-r ^ 2) *
         (∫ t : AddCircle T,
-          ‖remainderPoly a 5 j (↑r * (fourier 1 t : ℂ))‖ ^ 2
+          ‖remainderPoly a 5 j (↑r * (AddCircle.fourier 1 t : ℂ))‖ ^ 2
           ∂AddCircle.haarAddCircle)
   have h1 : fockNormSq a < S_fock + δ / 2 := by linarith only [hJ₀, h_mono_fock]
   have h2 : S_fock ≤ 4 * 1620 ^ 2 * S_rho + C * S_leak := annular_circle_bound hD a J

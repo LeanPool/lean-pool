@@ -112,26 +112,27 @@ lemma freqBlock_card (ℓ : ℕ) : (freqBlock ℓ).card = 2 * ℓ + 1 := by
 -- to_mathlib: Mathlib.Analysis.Fourier.AddCircle
 /-- Power of `fourier 1` equals the corresponding Fourier mode. -/
 private lemma fourier_pow (t : AddCircle T) (n : ℕ) :
-    ((fourier 1 t : ℂ)) ^ n = (fourier (↑n : ℤ) t : ℂ) := by
+    ((AddCircle.fourier 1 t : ℂ)) ^ n = (AddCircle.fourier (↑n : ℤ) t : ℂ) := by
   induction n with
   | zero => simp
-  | succ n ih => rw [pow_succ, ih, ← fourier_add]; push_cast; ring
+  | succ n ih => rw [pow_succ, ih, ← AddCircle.fourier_add]; push_cast; ring
 
 -- to_mathlib: Mathlib.Analysis.Fourier.AddCircle
 /-- Power of `fourier (-1)` equals the corresponding negative Fourier mode. -/
 private lemma fourier_neg_pow (t : AddCircle T) (n : ℕ) :
-    ((fourier (-1 : ℤ) t : ℂ)) ^ n = (fourier (-(↑n : ℤ)) t : ℂ) := by
+    ((AddCircle.fourier (-1 : ℤ) t : ℂ)) ^ n = (AddCircle.fourier (-(↑n : ℤ)) t : ℂ) := by
   induction n with
   | zero => simp
   | succ n ih =>
-    rw [pow_succ, ih, ← fourier_add]; congr 1; push_cast; ring_nf
+    rw [pow_succ, ih, ← AddCircle.fourier_add]; congr 1; push_cast; ring_nf
 
 -- to_mathlib: Mathlib.Analysis.Fourier.AddCircle
 /-- The integral of a nonzero Fourier mode vanishes. -/
 private lemma integral_fourier_ne_zero (k : ℤ) (hk : k ≠ 0) :
-    ∫ t : AddCircle T, (fourier k t : ℂ) ∂AddCircle.haarAddCircle = 0 := by
-  have h := congr_fun (fourierCoeff_fourier (T := T) 0) (-k)
-  simp only [fourierCoeff, fourier_zero, Pi.single_apply, neg_neg, smul_eq_mul, mul_one] at h
+    ∫ t : AddCircle T, (AddCircle.fourier k t : ℂ) ∂AddCircle.haarAddCircle = 0 := by
+  have h := congr_fun (AddCircle.fourierCoeff_fourier (T := T) 0) (-k)
+  simp only [AddCircle.fourierCoeff, AddCircle.fourier_zero, Pi.single_apply, neg_neg, smul_eq_mul,
+      mul_one] at h
   rwa [ite_eq_right (by omega)] at h
 
 /-- Continuous functions on `AddCircle T` are integrable w.r.t. Haar measure. -/
@@ -141,17 +142,17 @@ private lemma addCircle_integrable {f : AddCircle T → ℂ} (hf : Continuous f)
 
 /-- A monomial term `c * (r * fourier 1 t) ^ n` is continuous in `t`. -/
 private lemma continuous_term (c : ℂ) (r : ℝ) (n : ℕ) :
-    Continuous (fun t : AddCircle T => c * ((↑r : ℂ) * (fourier 1 t : ℂ)) ^ n) :=
-  continuous_const.mul (continuous_const.mul (fourier 1).continuous |>.pow n)
+    Continuous (fun t : AddCircle T => c * ((↑r : ℂ) * (AddCircle.fourier 1 t : ℂ)) ^ n) :=
+  continuous_const.mul (continuous_const.mul (AddCircle.fourier 1).continuous |>.pow n)
 
 /-- Each summand in the double-sum expansion of blockPoly products is integrable. -/
 private lemma integrable_term {D : ℕ} (a : Fin D → ℂ) (ℓ₁ ℓ₂ : ℕ) (r : ℝ)
     (i j : Fin D) :
     Integrable (fun t : AddCircle T =>
       (if (i.val + 1) ∈ freqBlock ℓ₁
-        then a i * ((↑r : ℂ) * (fourier 1 t : ℂ)) ^ (i.val + 1) else 0) *
+        then a i * ((↑r : ℂ) * (AddCircle.fourier 1 t : ℂ)) ^ (i.val + 1) else 0) *
       starRingEnd ℂ (if (j.val + 1) ∈ freqBlock ℓ₂
-        then a j * ((↑r : ℂ) * (fourier 1 t : ℂ)) ^ (j.val + 1) else 0))
+        then a j * ((↑r : ℂ) * (AddCircle.fourier 1 t : ℂ)) ^ (j.val + 1) else 0))
     AddCircle.haarAddCircle := by
   apply addCircle_integrable; apply Continuous.mul
   · split_ifs <;> [exact continuous_term _ _ _; exact continuous_const]
@@ -163,41 +164,41 @@ private lemma integrable_term {D : ℕ} (a : Fin D → ℂ) (ℓ₁ ℓ₂ : ℕ
 private lemma integral_cross_term_eq_zero {D : ℕ} (a : Fin D → ℂ) (r : ℝ)
     (k₁ k₂ : Fin D) (hne_k : (k₁.val + 1 : ℕ) ≠ k₂.val + 1) :
     ∫ t : AddCircle T,
-      a k₁ * ((↑r : ℂ) * (fourier 1 t : ℂ)) ^ (k₁.val + 1) *
-      (starRingEnd ℂ) (a k₂ * ((↑r : ℂ) * (fourier 1 t : ℂ)) ^ (k₂.val + 1))
+      a k₁ * ((↑r : ℂ) * (AddCircle.fourier 1 t : ℂ)) ^ (k₁.val + 1) *
+      (starRingEnd ℂ) (a k₂ * ((↑r : ℂ) * (AddCircle.fourier 1 t : ℂ)) ^ (k₂.val + 1))
       ∂AddCircle.haarAddCircle = 0 := by
   set c := a k₁ * starRingEnd ℂ (a k₂) *
     (↑r : ℂ) ^ (k₁.val + 1 + (k₂.val + 1))
   set m := (↑(k₁.val + 1) - ↑(k₂.val + 1) : ℤ) with hm_def
   have key : ∀ t : AddCircle T,
-      a k₁ * ((↑r : ℂ) * (fourier 1 t : ℂ)) ^ (k₁.val + 1) *
-      (starRingEnd ℂ) (a k₂ * ((↑r : ℂ) * (fourier 1 t : ℂ)) ^ (k₂.val + 1)) =
-      c * (fourier m t : ℂ) := by
+      a k₁ * ((↑r : ℂ) * (AddCircle.fourier 1 t : ℂ)) ^ (k₁.val + 1) *
+      (starRingEnd ℂ) (a k₂ * ((↑r : ℂ) * (AddCircle.fourier 1 t : ℂ)) ^ (k₂.val + 1)) =
+      c * (AddCircle.fourier m t : ℂ) := by
     intro t
     rw [map_mul (f := starRingEnd ℂ), map_pow (f := starRingEnd ℂ),
         map_mul (f := starRingEnd ℂ) (x := (↑r : ℂ)), Complex.conj_ofReal,
-        ← fourier_neg (n := (1 : ℤ)),
-        mul_pow (a := (↑r : ℂ)) (b := (fourier 1 t : ℂ)),
-        mul_pow (a := (↑r : ℂ)) (b := (fourier (-1 : ℤ) t : ℂ)),
+        ← AddCircle.fourier_neg (n := (1 : ℤ)),
+        mul_pow (a := (↑r : ℂ)) (b := (AddCircle.fourier 1 t : ℂ)),
+        mul_pow (a := (↑r : ℂ)) (b := (AddCircle.fourier (-1 : ℤ) t : ℂ)),
         fourier_pow t (k₁.val + 1), fourier_neg_pow t (k₂.val + 1)]
     simp only [c, m]
     calc a k₁ * ((↑r : ℂ) ^ (k₁.val + 1) *
-            (fourier (↑(k₁.val + 1) : ℤ) t : ℂ)) *
+            (AddCircle.fourier (↑(k₁.val + 1) : ℤ) t : ℂ)) *
           (starRingEnd ℂ (a k₂) * ((↑r : ℂ) ^ (k₂.val + 1) *
-            (fourier (-(↑(k₂.val + 1) : ℤ)) t : ℂ)))
+            (AddCircle.fourier (-(↑(k₂.val + 1) : ℤ)) t : ℂ)))
         = (a k₁ * starRingEnd ℂ (a k₂) *
             ((↑r : ℂ) ^ (k₁.val + 1) * (↑r : ℂ) ^ (k₂.val + 1))) *
-          ((fourier (↑(k₁.val + 1) : ℤ) t : ℂ) *
-            (fourier (-(↑(k₂.val + 1) : ℤ)) t : ℂ)) := by ring
+          ((AddCircle.fourier (↑(k₁.val + 1) : ℤ) t : ℂ) *
+            (AddCircle.fourier (-(↑(k₂.val + 1) : ℤ)) t : ℂ)) := by ring
       _ = (a k₁ * starRingEnd ℂ (a k₂) *
             (↑r : ℂ) ^ (k₁.val + 1 + (k₂.val + 1))) *
-          (fourier (↑(k₁.val + 1) - ↑(k₂.val + 1) : ℤ) t : ℂ) := by
-            rw [pow_add, ← fourier_add]; congr 1; ring
+          (AddCircle.fourier (↑(k₁.val + 1) - ↑(k₂.val + 1) : ℤ) t : ℂ) := by
+            rw [pow_add, ← AddCircle.fourier_add]; congr 1; ring
   simp_rw [key]
   have hm : m ≠ 0 := by simp only [m]; push_cast; omega
-  have h_eq : ∫ t : AddCircle T, c * (fourier m t : ℂ)
+  have h_eq : ∫ t : AddCircle T, c * (AddCircle.fourier m t : ℂ)
       ∂AddCircle.haarAddCircle =
-      c * ∫ t : AddCircle T, (fourier m t : ℂ) ∂AddCircle.haarAddCircle :=
+      c * ∫ t : AddCircle T, (AddCircle.fourier m t : ℂ) ∂AddCircle.haarAddCircle :=
     integral_const_mul c _
   rw [h_eq, integral_fourier_ne_zero m hm, mul_zero]
 
@@ -273,8 +274,8 @@ For `ℓ₁ ≠ ℓ₂`, `r ≥ 0`:
 theorem blocks_orthogonal_circle {D : ℕ} (a : Fin D → ℂ) {ℓ₁ ℓ₂ : ℕ}
     (_h₁ : 1 ≤ ℓ₁) (_h₂ : 1 ≤ ℓ₂) (hne : ℓ₁ ≠ ℓ₂) (r : ℝ) (_hr : 0 ≤ r) :
     ∫ t : AddCircle T,
-      (blockPoly a ℓ₁ (↑r * (fourier 1 t : ℂ))) *
-      starRingEnd ℂ (blockPoly a ℓ₂ (↑r * (fourier 1 t : ℂ)))
+      (blockPoly a ℓ₁ (↑r * (AddCircle.fourier 1 t : ℂ))) *
+      starRingEnd ℂ (blockPoly a ℓ₂ (↑r * (AddCircle.fourier 1 t : ℂ)))
       ∂AddCircle.haarAddCircle = 0 := by
   simp_rw [blockPoly, map_sum, Finset.sum_mul, Finset.mul_sum]
   rw [integral_finsetSum Finset.univ (fun k₁ _ =>

@@ -42,8 +42,8 @@ private lemma real_cont_integrable {f : AddCircle T → ℝ} (hf : Continuous f)
   hf.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
 
 private lemma P_continuous {E : Finset ℕ} (b : ℕ → ℂ) :
-    Continuous (fun t : AddCircle T => ∑ n ∈ E, b n * (fourier (n : ℤ)) t) :=
-  continuous_finsetSum _ (fun _ _ => (map_continuous (fourier _)).const_mul _)
+    Continuous (fun t : AddCircle T => ∑ n ∈ E, b n * (AddCircle.fourier (n : ℤ)) t) :=
+  continuous_finsetSum _ (fun _ _ => (map_continuous (AddCircle.fourier _)).const_mul _)
 
 private lemma rho_continuous : Continuous (rho : ℂ → ℝ) :=
   continuous_abs.comp
@@ -52,23 +52,24 @@ private lemma rho_continuous : Continuous (rho : ℂ → ℝ) :=
 /-! ### Fourier orthogonality -/
 
 private lemma integral_fourier_eq_zero (n : ℤ) (hn : n ≠ 0) :
-    ∫ t : AddCircle T, (fourier n) t ∂AddCircle.haarAddCircle = 0 := by
-  have h : fourierCoeff (fun t => (fourier (0 : ℤ) : C(AddCircle T, ℂ)) t) (-n) = 0 := by
-    rw [show (fun t => (fourier (0 : ℤ) : C(AddCircle T, ℂ)) t) =
-        (fourier 0 : C(AddCircle T, ℂ)) from rfl, fourierCoeff_fourier]
+    ∫ t : AddCircle T, (AddCircle.fourier n) t ∂AddCircle.haarAddCircle = 0 := by
+  have h : AddCircle.fourierCoeff (fun t => (AddCircle.fourier (0 : ℤ) : C(AddCircle T, ℂ)) t)
+      (-n) = 0 := by
+    rw [show (fun t => (AddCircle.fourier (0 : ℤ) : C(AddCircle T, ℂ)) t) =
+        (AddCircle.fourier 0 : C(AddCircle T, ℂ)) from rfl, AddCircle.fourierCoeff_fourier]
     simp [Pi.single, Function.update, hn]
-  rw [fourierCoeff] at h
-  simp only [fourier_zero, smul_eq_mul, mul_one, neg_neg] at h; exact h
+  rw [AddCircle.fourierCoeff] at h
+  simp only [AddCircle.fourier_zero, smul_eq_mul, mul_one, neg_neg] at h; exact h
 
 private lemma integral_P_eq_zero {E : Finset ℕ}
     (hE_pos : ∀ n ∈ E, 1 ≤ n) (b : ℕ → ℂ) :
-    ∫ t : AddCircle T, (∑ n ∈ E, b n * (fourier (n : ℤ)) t)
+    ∫ t : AddCircle T, (∑ n ∈ E, b n * (AddCircle.fourier (n : ℤ)) t)
       ∂AddCircle.haarAddCircle = 0 := by
   rw [integral_finsetSum _
-    (fun n _ => cont_integrable ((map_continuous (fourier _)).const_mul _))]
+    (fun n _ => cont_integrable ((map_continuous (AddCircle.fourier _)).const_mul _))]
   apply Finset.sum_eq_zero; intro n hn
-  have : ∫ t : AddCircle T, b n * (fourier (n : ℤ)) t ∂AddCircle.haarAddCircle =
-      b n * ∫ t : AddCircle T, (fourier (n : ℤ)) t ∂AddCircle.haarAddCircle :=
+  have : ∫ t : AddCircle T, b n * (AddCircle.fourier (n : ℤ)) t ∂AddCircle.haarAddCircle =
+      b n * ∫ t : AddCircle T, (AddCircle.fourier (n : ℤ)) t ∂AddCircle.haarAddCircle :=
     integral_const_mul _ _
   rw [this, integral_fourier_eq_zero _ (by have := hE_pos n hn; omega), mul_zero]
 
@@ -76,7 +77,7 @@ private lemma integral_P_eq_zero {E : Finset ℕ}
 private lemma integral_re_P_eq_zero {E : Finset ℕ}
     (hE_pos : ∀ n ∈ E, 1 ≤ n) (b : ℕ → ℂ)
     (P : AddCircle T → ℂ)
-    (hP : P = fun t => ∑ n ∈ E, b n * fourier (n : ℤ) t) :
+    (hP : P = fun t => ∑ n ∈ E, b n * AddCircle.fourier (n : ℤ) t) :
     ∫ t : AddCircle T, (P t).re ∂AddCircle.haarAddCircle = 0 := by
   have hP_cont : Continuous P := by rw [hP]; exact P_continuous b
   have hP_int : Integrable P AddCircle.haarAddCircle := cont_integrable hP_cont
@@ -90,18 +91,18 @@ private lemma integral_re_P_eq_zero {E : Finset ℕ}
 -- Parseval: circleNormSq P = ∑ ‖b(n)‖²
 -- The `Lp`/orthonormal-basis rewriting below generates a large elaboration term.
 private lemma parseval_finite {E : Finset ℕ} (b : ℕ → ℂ) :
-    circleNormSq (fun t : AddCircle T => ∑ n ∈ E, b n * (fourier (n : ℤ)) t) =
+    circleNormSq (fun t : AddCircle T => ∑ n ∈ E, b n * (AddCircle.fourier (n : ℤ)) t) =
     ∑ n ∈ E, ‖b n‖ ^ 2 := by
-  let Pcont : C(AddCircle T, ℂ) := ∑ n ∈ E, b n • fourier (n : ℤ)
+  let Pcont : C(AddCircle T, ℂ) := ∑ n ∈ E, b n • AddCircle.fourier (n : ℤ)
   let PLp := (ContinuousMap.toLp (α := AddCircle T) 2 AddCircle.haarAddCircle ℂ) Pcont
   let E' := E.map ⟨(Nat.cast : ℕ → ℤ), Nat.cast_injective⟩
   let c : ℤ → ℂ := fun k => b (Int.toNat k)
-  have hPLp : PLp = ∑ k ∈ E', c k • fourierLp 2 k := by
-    simp only [PLp, Pcont, E', c, fourierLp, map_sum, map_smul]
+  have hPLp : PLp = ∑ k ∈ E', c k • AddCircle.fourierLp 2 k := by
+    simp only [PLp, Pcont, E', c, AddCircle.fourierLp, map_sum, map_smul]
     rw [Finset.sum_map]; simp
   have hinner_orth :
       @inner ℂ _ _ PLp PLp = Complex.ofReal (∑ n ∈ E, ‖b n‖ ^ 2) := by
-    rw [hPLp, orthonormal_fourier.inner_sum c c E']
+    rw [hPLp, AddCircle.orthonormal_fourier.inner_sum c c E']
     rw [show E' = E.map ⟨(Nat.cast : ℕ → ℤ), Nat.cast_injective⟩ from rfl]
     rw [Finset.sum_map, Complex.ofReal_sum]; congr 1; ext n
     simp only [Function.Embedding.coeFn_mk, c, Int.toNat_natCast]
@@ -111,16 +112,16 @@ private lemma parseval_finite {E : Finset ℕ} (b : ℕ → ℂ) :
   have hae := ContinuousMap.coeFn_toLp
     (μ := AddCircle.haarAddCircle) (𝕜 := ℂ) (p := 2) Pcont
   have hPcont_eq : ∀ t : AddCircle T, (Pcont : AddCircle T → ℂ) t =
-      ∑ n ∈ E, b n * (fourier (n : ℤ)) t := by
+      ∑ n ∈ E, b n * (AddCircle.fourier (n : ℤ)) t := by
     intro t
     simp [Pcont, FunLike.coe_sum, FunLike.coe_smul, smul_eq_mul]
-  calc circleNormSq (fun t : AddCircle T => ∑ n ∈ E, b n * (fourier (n : ℤ)) t)
+  calc circleNormSq (fun t : AddCircle T => ∑ n ∈ E, b n * (AddCircle.fourier (n : ℤ)) t)
       = ∫ t : AddCircle T, ‖(↑↑PLp : AddCircle T → ℂ) t‖ ^ 2
           ∂AddCircle.haarAddCircle := by
           unfold circleNormSq; symm; apply integral_congr_ae
           filter_upwards [hae] with t ht
           show ‖(↑↑PLp : AddCircle T → ℂ) t‖ ^ 2 =
-            ‖∑ n ∈ E, b n * (fourier (n : ℤ)) t‖ ^ 2
+            ‖∑ n ∈ E, b n * (AddCircle.fourier (n : ℤ)) t‖ ^ 2
           rw [show (↑↑PLp : AddCircle T → ℂ) t = Pcont t from ht, hPcont_eq t]
     _ = (∫ t : AddCircle T, @inner ℂ ℂ _ ((↑↑PLp : AddCircle T → ℂ) t)
             ((↑↑PLp : AddCircle T → ℂ) t) ∂AddCircle.haarAddCircle).re := by
@@ -150,18 +151,18 @@ private lemma parseval_finite {E : Finset ℕ} (b : ℕ → ℂ) :
 private lemma circle_linfty_bound {L : ℕ} (_hL : 1 ≤ L) {E : Finset ℕ}
     (hE : E.card = L) (_hE_pos : ∀ n ∈ E, 1 ≤ n)
     (b : ℕ → ℂ) (P : AddCircle T → ℂ)
-    (hP : P = fun t => ∑ n ∈ E, b n * fourier (n : ℤ) t) :
+    (hP : P = fun t => ∑ n ∈ E, b n * AddCircle.fourier (n : ℤ) t) :
     ∀ t : AddCircle T,
       ‖P t‖ ≤ Real.sqrt L * Real.sqrt (circleNormSq P) := by
   intro t
   have h1 : ‖P t‖ ≤ ∑ n ∈ E, ‖b n‖ := by
     rw [hP]; simp only
-    calc ‖∑ n ∈ E, b n * (fourier (n : ℤ)) t‖
-        ≤ ∑ n ∈ E, ‖b n * (fourier (n : ℤ)) t‖ := norm_sum_le _ _
+    calc ‖∑ n ∈ E, b n * (AddCircle.fourier (n : ℤ)) t‖
+        ≤ ∑ n ∈ E, ‖b n * (AddCircle.fourier (n : ℤ)) t‖ := norm_sum_le _ _
       _ = ∑ n ∈ E, ‖b n‖ := by
         congr 1
         ext n
-        rw [norm_mul, fourier_apply, Circle.norm_coe, mul_one]
+        rw [norm_mul, AddCircle.fourier_apply, Circle.norm_coe, mul_one]
   have h2 : (∑ n ∈ E, ‖b n‖) ≤
       Real.sqrt L * Real.sqrt (∑ n ∈ E, ‖b n‖ ^ 2) := by
     have hcs := Real.sum_sqrt_mul_sqrt_le (s := E)
@@ -179,30 +180,30 @@ private lemma circle_linfty_bound {L : ℕ} (_hL : 1 ≤ L) {E : Finset ℕ}
 private lemma integral_fourier_sum_sq_eq_zero {E : Finset ℕ}
     (hE_pos : ∀ n ∈ E, 1 ≤ n) (b : ℕ → ℂ) :
     ∫ t : AddCircle T,
-      (∑ n ∈ E, b n * (fourier (n : ℤ)) t) ^ 2
+      (∑ n ∈ E, b n * (AddCircle.fourier (n : ℤ)) t) ^ 2
         ∂AddCircle.haarAddCircle = 0 := by
   have hsq : ∀ t : AddCircle T,
-      (∑ n ∈ E, b n * (fourier (n : ℤ)) t) ^ 2 =
+      (∑ n ∈ E, b n * (AddCircle.fourier (n : ℤ)) t) ^ 2 =
       ∑ n ∈ E, ∑ m ∈ E,
-        (b n * b m) * (fourier ((n : ℤ) + (m : ℤ))) t := by
+        (b n * b m) * (AddCircle.fourier ((n : ℤ) + (m : ℤ))) t := by
     intro t; rw [sq, Finset.sum_mul]
     congr 1; ext n; rw [Finset.mul_sum]
-    congr 1; ext m; rw [fourier_add (x := t)]; ring
+    congr 1; ext m; rw [AddCircle.fourier_add (x := t)]; ring
   simp_rw [hsq]
   rw [integral_finsetSum _ (fun n _ =>
     cont_integrable (continuous_finsetSum _ (fun m _ =>
-      (map_continuous (fourier _)).const_mul _)))]
+      (map_continuous (AddCircle.fourier _)).const_mul _)))]
   apply Finset.sum_eq_zero; intro n hn
   rw [integral_finsetSum _ (fun m _ =>
-    cont_integrable ((map_continuous (fourier _)).const_mul _))]
+    cont_integrable ((map_continuous (AddCircle.fourier _)).const_mul _))]
   apply Finset.sum_eq_zero; intro m hm
   have key :
       ∫ t : AddCircle T,
-        (b n * b m) * (fourier ((n : ℤ) + (m : ℤ))) t
+        (b n * b m) * (AddCircle.fourier ((n : ℤ) + (m : ℤ))) t
           ∂AddCircle.haarAddCircle =
       (b n * b m) *
         ∫ t : AddCircle T,
-          (fourier ((n : ℤ) + (m : ℤ))) t ∂AddCircle.haarAddCircle :=
+          (AddCircle.fourier ((n : ℤ) + (m : ℤ))) t ∂AddCircle.haarAddCircle :=
     integral_const_mul _ _
   rw [key]
   rw [integral_fourier_eq_zero _
@@ -215,7 +216,7 @@ private lemma integral_fourier_sum_sq_eq_zero {E : Finset ℕ}
 private lemma equal_l2_masses {L : ℕ} (_hL : 1 ≤ L) {E : Finset ℕ}
     (_hE : E.card = L) (hE_pos : ∀ n ∈ E, 1 ≤ n) (b : ℕ → ℂ)
     (P : AddCircle T → ℂ)
-    (hP : P = fun t => ∑ n ∈ E, b n * fourier (n : ℤ) t) :
+    (hP : P = fun t => ∑ n ∈ E, b n * AddCircle.fourier (n : ℤ) t) :
     ∫ t : AddCircle T, (P t).re ^ 2 ∂AddCircle.haarAddCircle =
     ∫ t : AddCircle T, (P t).im ^ 2 ∂AddCircle.haarAddCircle := by
   have hP_cont : Continuous P := by rw [hP]; exact P_continuous b
@@ -332,7 +333,7 @@ private lemma integral_norm_pow4_le {P : AddCircle T → ℂ}
 private lemma small_amplitude {L : ℕ} (hL : 1 ≤ L) {E : Finset ℕ}
     (hE : E.card = L) (hE_pos : ∀ n ∈ E, 1 ≤ n)
     (b : ℕ → ℂ) (P : AddCircle T → ℂ)
-    (hP : P = fun t => ∑ n ∈ E, b n * fourier (n : ℤ) t)
+    (hP : P = fun t => ∑ n ∈ E, b n * AddCircle.fourier (n : ℤ) t)
     (hx : Real.sqrt (circleNormSq P) ≤ 1 / (4 * Real.sqrt L)) :
     ∫ t : AddCircle T, (rho (P t)) ^ 2 ∂AddCircle.haarAddCircle ≥
       3 / 16 * circleNormSq P := by
@@ -406,7 +407,7 @@ private lemma small_amplitude {L : ℕ} (hL : 1 ≤ L) {E : Finset ℕ}
 private lemma integral_one_plus_P_sq {E : Finset ℕ}
     (hE_pos : ∀ n ∈ E, 1 ≤ n) (b : ℕ → ℂ)
     (P : AddCircle T → ℂ)
-    (hP : P = fun t => ∑ n ∈ E, b n * fourier (n : ℤ) t) :
+    (hP : P = fun t => ∑ n ∈ E, b n * AddCircle.fourier (n : ℤ) t) :
     ∫ t : AddCircle T, ‖(1 : ℂ) + P t‖ ^ 2
       ∂AddCircle.haarAddCircle = 1 + circleNormSq P := by
   have hP_cont : Continuous P := by rw [hP]; exact P_continuous b
@@ -519,7 +520,7 @@ private lemma integral_cauchy_schwarz {α : Type*} [MeasurableSpace α]
 private lemma large_amplitude {L : ℕ} (hL : 1 ≤ L) {E : Finset ℕ}
     (hE : E.card = L) (hE_pos : ∀ n ∈ E, 1 ≤ n)
     (b : ℕ → ℂ) (P : AddCircle T → ℂ)
-    (hP : P = fun t => ∑ n ∈ E, b n * fourier (n : ℤ) t)
+    (hP : P = fun t => ∑ n ∈ E, b n * AddCircle.fourier (n : ℤ) t)
     (hx : Real.sqrt (circleNormSq P) > 1 / (4 * Real.sqrt L)) :
     ∫ t : AddCircle T, (rho (P t)) ^ 2 ∂AddCircle.haarAddCircle ≥
       circleNormSq P / (144 * L) := by
@@ -647,7 +648,7 @@ private lemma large_amplitude {L : ℕ} (hL : 1 ≤ L) {E : Finset ℕ}
 theorem local_circle_estimate {L : ℕ} (hL : 1 ≤ L) {E : Finset ℕ}
     (hE : E.card = L) (hE_pos : ∀ n ∈ E, 1 ≤ n)
     (b : ℕ → ℂ) (P : AddCircle T → ℂ)
-    (hP : P = fun t => ∑ n ∈ E, b n * fourier (n : ℤ) t) :
+    (hP : P = fun t => ∑ n ∈ E, b n * AddCircle.fourier (n : ℤ) t) :
     circleNormSq P ≤ 144 * L *
       (∫ t : AddCircle T, (rho (P t)) ^ 2
         ∂AddCircle.haarAddCircle) := by

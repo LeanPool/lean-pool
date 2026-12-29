@@ -229,7 +229,7 @@ private theorem circle_series_norm_eq_of_modulus_eq
   have hnorm := hmod (circlePoint r t)
   rw [hGrep, hUrep] at hnorm
   exact norm_circleLeadingFactor_mul_cancel hr
-    (by simp [fourier_apply, Circle.norm_coe]) hnorm
+    (by simp [AddCircle.fourier_apply, Circle.norm_coe]) hnorm
 
 private theorem qkn_ratio_tendsto_zero {k i d : ℕ} (hi : i < d) :
     Filter.Tendsto (fun r : ℝ => ((qkn k i r : ℂ) / (qkn k d r : ℂ))) Filter.atTop (𝓝 (0 : ℂ)) := by
@@ -352,23 +352,23 @@ private theorem pair_coeff_normalized_tendsto
 
 private theorem fourierCoeff_pair_expansion
     {D : ℕ} (c : Fin D → ℂ) (m : ℤ) :
-    fourierCoeff (fun t : Circle =>
+    AddCircle.fourierCoeff (fun t : Circle =>
       ∑ p : Fin D × Fin D,
-        c p.1 * star (c p.2) * fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ)) t) m =
+        c p.1 * star (c p.2) * AddCircle.fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ)) t) m =
       ∑ p : Fin D × Fin D,
         c p.1 * star (c p.2) * (if (p.1.1 : ℤ) - (p.2.1 : ℤ) = m then 1 else 0) := by
   classical
   have hsumfun :
       (∑ p : Fin D × Fin D,
-        fun t : Circle => c p.1 * star (c p.2) * fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ)) t) =
+        fun t : Circle => c p.1 * star (c p.2) * AddCircle.fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ)) t) =
       fun t : Circle => ∑ p : Fin D × Fin D,
-        c p.1 * star (c p.2) * fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ)) t := by
+        c p.1 * star (c p.2) * AddCircle.fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ)) t := by
     ext t
     simp [Finset.sum_apply]
   have hsum := AddCircle.fourierCoeff_sum
     (s := (Finset.univ : Finset (Fin D × Fin D)))
     (f := fun p : Fin D × Fin D => fun t : Circle =>
-      c p.1 * star (c p.2) * fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ)) t)
+      c p.1 * star (c p.2) * AddCircle.fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ)) t)
     (by
       intro p hp
       refine integrable_circle_of_continuous ?_
@@ -376,18 +376,18 @@ private theorem fourierCoeff_pair_expansion
   rw [hsumfun] at hsum
   have hsum' := congrArg (fun F => F m) hsum
   have hsum'' :
-      fourierCoeff (fun t : Circle =>
+      AddCircle.fourierCoeff (fun t : Circle =>
         ∑ p : Fin D × Fin D,
-          c p.1 * star (c p.2) * fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ)) t) m =
+          c p.1 * star (c p.2) * AddCircle.fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ)) t) m =
       ∑ p : Fin D × Fin D,
-        fourierCoeff (fun t : Circle =>
-          c p.1 * star (c p.2) * fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ)) t) m := by
+        AddCircle.fourierCoeff (fun t : Circle =>
+          c p.1 * star (c p.2) * AddCircle.fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ)) t) m := by
     simpa only [Finset.sum_apply] using hsum'
   rw [hsum'']
   refine Finset.sum_congr rfl ?_
   intro p hp
   have hfreq :
-      fourierCoeff (T := T) (fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ))) m =
+      AddCircle.fourierCoeff (T := T) (AddCircle.fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ))) m =
         if (p.1.1 : ℤ) - (p.2.1 : ℤ) = m then 1 else 0 := by
     have hpi :
         Pi.single (ι := ℤ) (M := fun _ => ℂ) ((p.1.1 : ℤ) - (p.2.1 : ℤ)) (1 : ℂ) m =
@@ -396,15 +396,15 @@ private theorem fourierCoeff_pair_expansion
       simp [eq_comm]
     simpa using
       (congrArg (fun F : ℤ → ℂ => F m)
-        (fourierCoeff_fourier (T := T) ((p.1.1 : ℤ) - (p.2.1 : ℤ)))).trans hpi
+        (AddCircle.fourierCoeff_fourier (T := T) ((p.1.1 : ℤ) - (p.2.1 : ℤ)))).trans hpi
   calc
-    fourierCoeff (fun t : Circle =>
-      c p.1 * star (c p.2) * fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ)) t) m =
-        c p.1 * star (c p.2) * fourierCoeff (T := T)
-          (fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ))) m := by
+    AddCircle.fourierCoeff (fun t : Circle =>
+      c p.1 * star (c p.2) * AddCircle.fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ)) t) m =
+        c p.1 * star (c p.2) * AddCircle.fourierCoeff (T := T)
+          (AddCircle.fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ))) m := by
             simpa [mul_assoc] using
               (AddCircle.fourierCoeff_const_mul (T := T)
-                (f := fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ)))
+                (f := AddCircle.fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ)))
                 (c := c p.1 * star (c p.2)) (n := m))
     _ = c p.1 * star (c p.2) * (if (p.1.1 : ℤ) - (p.2.1 : ℤ) = m then 1 else 0) := by rw [hfreq]
 
@@ -412,10 +412,10 @@ private theorem fourierCoeff_pair_expansion
 private theorem finiteCirclePoly_sum
     {k d : ℕ} (a : Fin (d + 1) → ℂ) {r : ℝ} (_hr : 0 < r) (t : Circle) :
     finiteCirclePoly k r a t =
-      ∑ i : Fin (d + 1), a i * (qkn k i.1 r : ℂ) * fourier (i.1 : ℤ) t := by
+      ∑ i : Fin (d + 1), a i * (qkn k i.1 r : ℂ) * AddCircle.fourier (i.1 : ℤ) t := by
   rw [finiteCirclePoly,
     show positiveTrigonometricPolynomial (frequencyBand 0 (d + 1)) (finiteCircleCoeff k r a) t =
-      ∑ n ∈ frequencyBand 0 (d + 1), finiteCircleCoeff k r a n * fourier (n : ℤ) t by rfl]
+      ∑ n ∈ frequencyBand 0 (d + 1), finiteCircleCoeff k r a n * AddCircle.fourier (n : ℤ) t by rfl]
   have hband : frequencyBand 0 (d + 1) = Finset.range (d + 1) := by
     simpa [HermiteLEAN.frequencyBand] using
       (show Finset.Icc 0 d = Finset.range (d + 1) by
@@ -425,7 +425,7 @@ private theorem finiteCirclePoly_sum
   refine Finset.sum_congr rfl ?_
   intro x hx
   have hxle : (x : ℕ) ≤ d := Nat.le_of_lt_succ x.is_lt
-  simp [finiteCircleCoeff, fourier_apply, hxle]
+  simp [finiteCircleCoeff, AddCircle.fourier_apply, hxle]
 
 /-- Modulus equality against a finite Hermite sum forces vanishing of high Hermite coefficients. -/
 /-
@@ -514,19 +514,19 @@ theorem growth_forces_finite :
         ∀ t : Circle, ‖finiteCirclePoly k r a t‖ ≤ (∑ i : Fin (d + 1), ‖a i‖ * Cmax) * r ^ d := by
       intro t
       have hraw :
-          ‖∑ i : Fin (d + 1), a i * (qkn k i.1 r : ℂ) * fourier (i.1 : ℤ) t‖ ≤
+          ‖∑ i : Fin (d + 1), a i * (qkn k i.1 r : ℂ) * AddCircle.fourier (i.1 : ℤ) t‖ ≤
             (∑ i : Fin (d + 1), ‖a i‖ * Cmax) * r ^ d := by
         calc
-        ‖∑ i : Fin (d + 1), a i * (qkn k i.1 r : ℂ) * fourier (i.1 : ℤ) t‖
-            ≤ ∑ i : Fin (d + 1), ‖a i * (qkn k i.1 r : ℂ) * fourier (i.1 : ℤ) t‖ :=
+        ‖∑ i : Fin (d + 1), a i * (qkn k i.1 r : ℂ) * AddCircle.fourier (i.1 : ℤ) t‖
+            ≤ ∑ i : Fin (d + 1), ‖a i * (qkn k i.1 r : ℂ) * AddCircle.fourier (i.1 : ℤ) t‖ :=
               norm_sum_le _ _
-        _ = ∑ i : Fin (d + 1), ‖a i‖ * ‖(qkn k i.1 r : ℂ)‖ * ‖(fourier (i.1 : ℤ)) t‖ := by
+        _ = ∑ i : Fin (d + 1), ‖a i‖ * ‖(qkn k i.1 r : ℂ)‖ * ‖(AddCircle.fourier (i.1 : ℤ)) t‖ := by
               simp_all
         _ ≤ ∑ i : Fin (d + 1), ‖a i‖ * Cmax * r ^ d := by
               refine Finset.sum_le_sum ?_
               intro i hi
-              have hfour : ‖(fourier (i.1 : ℤ)) t‖ = 1 := by
-                simp [fourier_apply, Circle.norm_coe]
+              have hfour : ‖(AddCircle.fourier (i.1 : ℤ)) t‖ = 1 := by
+                simp [AddCircle.fourier_apply, Circle.norm_coe]
               rw [hfour, mul_one]
               have hmul := mul_le_mul_of_nonneg_left (hqmax i) (norm_nonneg (a i))
               simpa [mul_assoc] using hmul
@@ -537,52 +537,52 @@ theorem growth_forces_finite :
         ‖hermiteCoeff k G n * (qkn k n r : ℂ)‖ ≤
           (∑ i : Fin (d + 1), ‖a i‖) * Cmax * r ^ d := by
       have hbound : ∀ᵐ t ∂AddCircle.haarAddCircle,
-          ‖fourier (-(n : ℤ)) t • circleSeries k (hermiteCoeff k G) r t‖ ≤
+          ‖AddCircle.fourier (-(n : ℤ)) t • circleSeries k (hermiteCoeff k G) r t‖ ≤
             (∑ i : Fin (d + 1), ‖a i‖ * Cmax) * r ^ d := by
         refine Filter.Eventually.of_forall ?_
         intro t
         rw [norm_smul]
-        have hfour : ‖(fourier (-(n : ℤ))) t‖ = 1 := by
-          simp [fourier_apply, Circle.norm_coe]
+        have hfour : ‖(AddCircle.fourier (-(n : ℤ))) t‖ = 1 := by
+          simp [AddCircle.fourier_apply, Circle.norm_coe]
         rw [hfour, one_mul]
         rw [circle_series_norm_eq_of_modulus_eq (k := k) (d := d) (a := a) (G := G) hG hmod r
           hr_pos t]
         exact hpoly_bound t
       have hInt0 :
-          ‖∫ t : Circle, fourier (-(n : ℤ)) t • circleSeries k (hermiteCoeff k G) r t
+          ‖∫ t : Circle, AddCircle.fourier (-(n : ℤ)) t • circleSeries k (hermiteCoeff k G) r t
               ∂AddCircle.haarAddCircle‖ ≤
             (∑ i : Fin (d + 1), ‖a i‖ * Cmax) * r ^ d := by
         simpa using
           MeasureTheory.norm_integral_le_of_norm_le_const
             (μ := AddCircle.haarAddCircle) (f := fun t : Circle =>
-              fourier (-(n : ℤ)) t • circleSeries k (hermiteCoeff k G) r t)
+              AddCircle.fourier (-(n : ℤ)) t • circleSeries k (hermiteCoeff k G) r t)
             (C := (∑ i : Fin (d + 1), ‖a i‖ * Cmax) * r ^ d) hbound
       have hfour :
-          fourierCoeff (circleSeries k (hermiteCoeff k G) r) (n : ℤ) =
+          AddCircle.fourierCoeff (circleSeries k (hermiteCoeff k G) r) (n : ℤ) =
             hermiteCoeff k G n * (qkn k n r : ℂ) := by
         simpa using
           (circleSeries_fourierCoeff_hermiteCoeff (k := k) (G := G) hG (r := r) hr_pos n)
       rw [← hfour]
-      simpa [fourierCoeff, hconst] using hInt0
+      simpa [AddCircle.fourierCoeff, hconst] using hInt0
     exact hpoint
   have hlower := qkn_eventual_lower_bound' k n
   exact coeff_eq_zero_of_qkn_eventual_bounds hn hupper hlower
 
 /-- Expanding `|∑ cₙ eₙ|²` over a Fourier basis as a double sum of frequency differences. -/
 private theorem finiteSeries_mul_star_expand {D : ℕ} (c : Fin D → ℂ) (t : Circle) :
-    (∑ n : Fin D, c n * fourier (n : ℤ) t) *
-        star (∑ n : Fin D, c n * fourier (n : ℤ) t) =
+    (∑ n : Fin D, c n * AddCircle.fourier (n : ℤ) t) *
+        star (∑ n : Fin D, c n * AddCircle.fourier (n : ℤ) t) =
       ∑ p : Fin D × Fin D,
-        c p.1 * star (c p.2) * fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ)) t := by
-  have hstar : star (∑ n : Fin D, c n * fourier (n : ℤ) t) =
-      ∑ n : Fin D, star (c n * fourier (n : ℤ) t) := by simp
+        c p.1 * star (c p.2) * AddCircle.fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ)) t := by
+  have hstar : star (∑ n : Fin D, c n * AddCircle.fourier (n : ℤ) t) =
+      ∑ n : Fin D, star (c n * AddCircle.fourier (n : ℤ) t) := by simp
   have hconj : ∀ (x : Fin D) (t : Circle),
       (starRingEnd ℂ) ↑(AddCircle.toCircle ((x : ℕ) • t)) =
         ↑(AddCircle.toCircle (-((x : ℕ) • t))) := by
     intro x t
     rw [← Circle.coe_inv_eq_conj, ← AddCircle.toCircle_neg]
   rw [hstar, Fintype.sum_mul_sum]
-  simp only [hconj, fourier_apply, natCast_zsmul, star_mul', RCLike.star_def, mul_assoc,
+  simp only [hconj, AddCircle.fourier_apply, natCast_zsmul, star_mul', RCLike.star_def, mul_assoc,
     mul_left_comm, mul_comm]
   rw [← Fintype.sum_prod_type']
   simp [mul_assoc, sub_eq_add_neg]
@@ -590,7 +590,7 @@ private theorem finiteSeries_mul_star_expand {D : ℕ} (c : Fin D → ℂ) (t : 
 /-- The `m`-th Fourier coefficient of `|finiteCirclePoly|²` as an explicit pair sum. -/
 private theorem finiteCirclePoly_normSq_fourierCoeff
     {k d : ℕ} (c : Fin (d + 1) → ℂ) {r : ℝ} (hr : 0 < r) (m : ℤ) :
-    fourierCoeff (fun t : Circle =>
+    AddCircle.fourierCoeff (fun t : Circle =>
       finiteCirclePoly k r c t * star (finiteCirclePoly k r c t)) m =
     ∑ p : Fin (d + 1) × Fin (d + 1),
       c p.1 * star (c p.2) *
@@ -601,11 +601,11 @@ private theorem finiteCirclePoly_normSq_fourierCoeff
       fun t : Circle =>
         ∑ p : Fin (d + 1) × Fin (d + 1),
           (c p.1 * (qkn k p.1.1 r : ℂ)) * star (c p.2 * (qkn k p.2.1 r : ℂ)) *
-            fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ)) t := by
+            AddCircle.fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ)) t := by
     ext t
     rw [finiteCirclePoly_sum (k := k) (a := c) hr t]
     exact finiteSeries_mul_star_expand (fun i : Fin (d + 1) => c i * (qkn k i.1 r : ℂ)) t
-  have hcoeff := congrArg (fun F : Circle → ℂ => fourierCoeff F m) hprod_eq
+  have hcoeff := congrArg (fun F : Circle → ℂ => AddCircle.fourierCoeff F m) hprod_eq
   simpa [mul_assoc, mul_left_comm, mul_comm, qkn_real] using
     (hcoeff.trans
       (fourierCoeff_pair_expansion (D := d + 1)
@@ -636,16 +636,16 @@ pointwise modulus equality of two finite Hermite sums.  Extracted from
 private lemma finite_modulus_coeff_rel {k d : ℕ} (a b : Fin (d + 1) → ℂ)
     (topA topB : ℂ) (htopA : topA = topCoeff a) (htopB : topB = topCoeff b)
     (_hprod_expand : ∀ {D : ℕ} (c : Fin D → ℂ) (t : Circle),
-      (∑ n : Fin D, c n * fourier (n : ℤ) t) *
-          star (∑ n : Fin D, c n * fourier (n : ℤ) t) =
+      (∑ n : Fin D, c n * AddCircle.fourier (n : ℤ) t) *
+          star (∑ n : Fin D, c n * AddCircle.fourier (n : ℤ) t) =
         ∑ p : Fin D × Fin D,
-          c p.1 * star (c p.2) * fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ)) t)
+          c p.1 * star (c p.2) * AddCircle.fourier ((p.1.1 : ℤ) - (p.2.1 : ℤ)) t)
     (_hsumA : ∀ {r : ℝ}, 0 < r → ∀ t : Circle,
       finiteCirclePoly k r a t =
-        ∑ i : Fin (d + 1), a i * (qkn k i.1 r : ℂ) * fourier (i.1 : ℤ) t)
+        ∑ i : Fin (d + 1), a i * (qkn k i.1 r : ℂ) * AddCircle.fourier (i.1 : ℤ) t)
     (_hsumB : ∀ {r : ℝ}, 0 < r → ∀ t : Circle,
       finiteCirclePoly k r b t =
-        ∑ i : Fin (d + 1), b i * (qkn k i.1 r : ℂ) * fourier (i.1 : ℤ) t)
+        ∑ i : Fin (d + 1), b i * (qkn k i.1 r : ℂ) * AddCircle.fourier (i.1 : ℤ) t)
     (hpoly_norm : ∀ {r : ℝ}, 0 < r →
       ∀ t : Circle, ‖finiteCirclePoly k r b t‖ = ‖finiteCirclePoly k r a t‖) :
     ∀ n : Fin (d + 1), topA * star (a n) = topB * star (b n) := by
@@ -674,11 +674,11 @@ private lemma finite_modulus_coeff_rel {k d : ℕ} (a b : Fin (d + 1) → ℂ)
         ((qkn k p.1.1 r : ℂ) / (qkn k d r : ℂ)) *
         ((qkn k p.2.1 r : ℂ) / (qkn k n.1 r : ℂ))
   have hAcoeff : ∀ r : ℝ, 0 < r →
-      fourierCoeff (fun t : Circle =>
+      AddCircle.fourierCoeff (fun t : Circle =>
         finiteCirclePoly k r a t * star (finiteCirclePoly k r a t)) m = rawA r :=
     fun r hr => finiteCirclePoly_normSq_fourierCoeff (k := k) a hr m
   have hBcoeff : ∀ r : ℝ, 0 < r →
-      fourierCoeff (fun t : Circle =>
+      AddCircle.fourierCoeff (fun t : Circle =>
         finiteCirclePoly k r b t * star (finiteCirclePoly k r b t)) m = rawB r :=
     fun r hr => finiteCirclePoly_normSq_fourierCoeff (k := k) b hr m
   have hraw_eq : ∀ r : ℝ, 0 < r → rawA r = rawB r := by
@@ -698,7 +698,7 @@ private lemma finite_modulus_coeff_rel {k d : ℕ} (a b : Fin (d + 1) → ℂ)
               symm
               exact (RCLike.mul_conj (finiteCirclePoly k r b t))
     have hcoeff :=
-      congrArg (fun F : Circle → ℂ => fourierCoeff F m) hprod_eq
+      congrArg (fun F : Circle → ℂ => AddCircle.fourierCoeff F m) hprod_eq
     exact (hAcoeff r hr).symm.trans (hcoeff.trans (hBcoeff r hr))
   obtain ⟨Rd, hRd, hRd_nonzero⟩ := qkn_eventually_nonzero k d
   obtain ⟨Rn, hRn, hRn_nonzero⟩ := qkn_eventually_nonzero k n.1
@@ -748,7 +748,7 @@ theorem finite_modulus_rigidity :
     have hnorm := hmod (circlePoint r t)
     rw [hB, hA] at hnorm
     exact norm_circleLeadingFactor_mul_cancel hr
-      (by simp [fourier_apply, Circle.norm_coe]) hnorm
+      (by simp [AddCircle.fourier_apply, Circle.norm_coe]) hnorm
   have hcoeff_rel : ∀ n : Fin (d + 1), topA * star (a n) = topB * star (b n) :=
     finite_modulus_coeff_rel a b topA topB rfl rfl
       (fun c t => finiteSeries_mul_star_expand c t)
@@ -828,30 +828,31 @@ private lemma exists_I_mul_of_re_eq_zero (z : ℂ) (hz : z.re = 0) :
 /-- Shifting a Fourier coefficient by a monomial. -/
 private lemma fourierCoeff_mul_fourier
     (f : Circle → ℂ) (m n : ℤ) :
-    fourierCoeff (fun t => f t * fourier n t) m = fourierCoeff f (m - n) := by
-  simp [fourierCoeff, mul_assoc, mul_comm, sub_eq_add_neg]
+    AddCircle.fourierCoeff (fun t => f t * AddCircle.fourier n t) m =
+        AddCircle.fourierCoeff f (m - n) := by
+  simp [AddCircle.fourierCoeff, mul_assoc, mul_comm, sub_eq_add_neg]
 
 /-- Fourier coefficients commute with conjugation up to the expected sign change. -/
 private lemma fourierCoeff_star
     (f : Circle → ℂ) (m : ℤ) :
-    fourierCoeff (fun t => star (f t)) m = star (fourierCoeff f (-m)) := by
+    AddCircle.fourierCoeff (fun t => star (f t)) m = star (AddCircle.fourierCoeff f (-m)) := by
   calc
-    fourierCoeff (fun t => star (f t)) m
-        = star (∫ t : Circle, fourier m t * f t ∂AddCircle.haarAddCircle) := by
-          simpa [fourierCoeff, mul_comm, mul_left_comm, mul_assoc] using
+    AddCircle.fourierCoeff (fun t => star (f t)) m
+        = star (∫ t : Circle, AddCircle.fourier m t * f t ∂AddCircle.haarAddCircle) := by
+          simpa [AddCircle.fourierCoeff, mul_comm, mul_left_comm, mul_assoc] using
             (integral_conj (μ := AddCircle.haarAddCircle)
-              (f := fun t : Circle => fourier m t * f t))
-    _ = star (fourierCoeff f (-m)) := by simp [fourierCoeff]
+              (f := fun t : Circle => AddCircle.fourier m t * f t))
+    _ = star (AddCircle.fourierCoeff f (-m)) := by simp [AddCircle.fourierCoeff]
 
 /-- Conjugating a finite circle polynomial flips its Fourier modes. -/
 private theorem star_finiteCirclePoly_sum
     {k d : ℕ} (a : Fin (d + 1) → ℂ) {r : ℝ} (hr : 0 < r) (t : Circle) :
     star (finiteCirclePoly k r a t) =
-      ∑ i : Fin (d + 1), star (a i) * (qkn k i.1 r : ℂ) * fourier (-(i.1 : ℤ)) t := by
+      ∑ i : Fin (d + 1), star (a i) * (qkn k i.1 r : ℂ) * AddCircle.fourier (-(i.1 : ℤ)) t := by
   rw [finiteCirclePoly_sum (k := k) (a := a) (r := r) hr t]
   have hstar :
-      star (∑ i : Fin (d + 1), a i * (qkn k i.1 r : ℂ) * fourier (i.1 : ℤ) t) =
-        ∑ i : Fin (d + 1), star (a i * (qkn k i.1 r : ℂ) * fourier (i.1 : ℤ) t) := by simp
+      star (∑ i : Fin (d + 1), a i * (qkn k i.1 r : ℂ) * AddCircle.fourier (i.1 : ℤ) t) =
+        ∑ i : Fin (d + 1), star (a i * (qkn k i.1 r : ℂ) * AddCircle.fourier (i.1 : ℤ) t) := by simp
   rw [hstar]
   refine Finset.sum_congr rfl ?_
   intro i hi
@@ -859,7 +860,7 @@ private theorem star_finiteCirclePoly_sum
       (starRingEnd ℂ) ↑(AddCircle.toCircle ((i : ℕ) • t)) =
         ↑(AddCircle.toCircle (-((i : ℕ) • t))) := by
     rw [← Circle.coe_inv_eq_conj, ← AddCircle.toCircle_neg]
-  simp [qkn_real, fourier_apply, hconj, mul_assoc, mul_left_comm, mul_comm]
+  simp [qkn_real, AddCircle.fourier_apply, hconj, mul_assoc, mul_left_comm, mul_comm]
 
 /-- The normalized circle series is continuous at each fixed radius. -/
 private lemma continuous_circleSeries_hermiteCoeff
@@ -868,53 +869,53 @@ private lemma continuous_circleSeries_hermiteCoeff
   rcases hermite_series_locally_uniform (k := k) (G := G) hG with ⟨g, hg, hcontG⟩
   have hCirclePoint : Continuous (fun t : Circle => circlePoint r t) := by
     unfold circlePoint
-    exact continuous_const.mul (fourier (1 : ℤ)).continuous
+    exact continuous_const.mul (AddCircle.fourier (1 : ℤ)).continuous
   have hcontGt : Continuous (fun t : Circle => G (circlePoint r t)) :=
     hcontG.comp hCirclePoint
   have hnonzero : (circleLeadingFactor k r : ℂ) ≠ 0 := circleLeadingFactor_ne_zero k hr
   have hEq :
       circleSeries k (hermiteCoeff k G) r =
         fun t : Circle =>
-          (circleLeadingFactor k r : ℂ)⁻¹ * (fourier (k : ℤ) t : ℂ) *
+          (circleLeadingFactor k r : ℂ)⁻¹ * (AddCircle.fourier (k : ℤ) t : ℂ) *
             G (circlePoint r t) := by
     funext t
-    have hfour : (fourier (k : ℤ) t : ℂ) * (fourier (-(k : ℤ)) t : ℂ) = 1 := by
-      rw [← fourier_add]
+    have hfour : (AddCircle.fourier (k : ℤ) t : ℂ) * (AddCircle.fourier (-(k : ℤ)) t : ℂ) = 1 := by
+      rw [← AddCircle.fourier_add]
       simp
     have hrepr :=
       circle_representation_hermiteCoeff (k := k) (G := G) hG r hr t
     have hcancel :
-        (circleLeadingFactor k r : ℂ)⁻¹ * (fourier (k : ℤ) t : ℂ) *
-            ((circleLeadingFactor k r : ℂ) * (fourier (-(k : ℤ)) t : ℂ) *
+        (circleLeadingFactor k r : ℂ)⁻¹ * (AddCircle.fourier (k : ℤ) t : ℂ) *
+            ((circleLeadingFactor k r : ℂ) * (AddCircle.fourier (-(k : ℤ)) t : ℂ) *
               circleSeries k (hermiteCoeff k G) r t)
           = circleSeries k (hermiteCoeff k G) r t := by
-      rw [show (circleLeadingFactor k r : ℂ)⁻¹ * (fourier (k : ℤ) t : ℂ) *
-          ((circleLeadingFactor k r : ℂ) * (fourier (-(k : ℤ)) t : ℂ) *
+      rw [show (circleLeadingFactor k r : ℂ)⁻¹ * (AddCircle.fourier (k : ℤ) t : ℂ) *
+          ((circleLeadingFactor k r : ℂ) * (AddCircle.fourier (-(k : ℤ)) t : ℂ) *
             circleSeries k (hermiteCoeff k G) r t) =
           ((circleLeadingFactor k r : ℂ)⁻¹ * (circleLeadingFactor k r : ℂ)) *
-            ((fourier (k : ℤ) t : ℂ) * (fourier (-(k : ℤ)) t : ℂ)) *
+            ((AddCircle.fourier (k : ℤ) t : ℂ) * (AddCircle.fourier (-(k : ℤ)) t : ℂ)) *
               circleSeries k (hermiteCoeff k G) r t by ring,
         inv_mul_cancel₀ hnonzero, hfour, one_mul, one_mul]
     rw [← hcancel, hrepr]
   rw [hEq]
-  have hcontFour : Continuous (fun t : Circle => (fourier (k : ℤ) t : ℂ)) :=
-    (fourier (k : ℤ)).continuous
+  have hcontFour : Continuous (fun t : Circle => (AddCircle.fourier (k : ℤ) t : ℂ)) :=
+    (AddCircle.fourier (k : ℤ)).continuous
   exact (continuous_const.mul hcontFour).mul hcontGt
 
 /-- Fourier coefficients of the mixed circle product against a finite base point. -/
 private theorem fourierCoeff_circleSeries_mul_star_finiteCirclePoly
     {k d : ℕ} (a : Fin (d + 1) → ℂ) {G : ℂ → ℂ}
     (hG : G ∈ Hk k) {r : ℝ} (hr : 0 < r) (m : ℤ) :
-    fourierCoeff (fun t : Circle =>
+    AddCircle.fourierCoeff (fun t : Circle =>
       circleSeries k (hermiteCoeff k G) r t * star (finiteCirclePoly k r a t)) m =
       ∑ i : Fin (d + 1), star (a i) * (qkn k i.1 r : ℂ) *
-        fourierCoeff (circleSeries k (hermiteCoeff k G) r) (m + i.1) := by
+        AddCircle.fourierCoeff (circleSeries k (hermiteCoeff k G) r) (m + i.1) := by
   have hfun :
       (fun t : Circle => circleSeries k (hermiteCoeff k G) r t * star (finiteCirclePoly k r a t)) =
         fun t : Circle =>
           ∑ i : Fin (d + 1),
             (star (a i) * (qkn k i.1 r : ℂ)) *
-              (circleSeries k (hermiteCoeff k G) r t * fourier (-(i.1 : ℤ)) t) := by
+              (circleSeries k (hermiteCoeff k G) r t * AddCircle.fourier (-(i.1 : ℤ)) t) := by
     funext t
     rw [star_finiteCirclePoly_sum a hr t, mul_sum]
     refine Finset.sum_congr rfl ?_
@@ -927,7 +928,7 @@ private theorem fourierCoeff_circleSeries_mul_star_finiteCirclePoly
       (f := fun i : Fin (d + 1) =>
         fun t : Circle =>
           (star (a i) * (qkn k i.1 r : ℂ)) *
-            (circleSeries k (hermiteCoeff k G) r t * fourier (-(i.1 : ℤ)) t))
+            (circleSeries k (hermiteCoeff k G) r t * AddCircle.fourier (-(i.1 : ℤ)) t))
       (by
         intro i hi
         refine integrable_circle_of_continuous ?_
@@ -938,11 +939,11 @@ private theorem fourierCoeff_circleSeries_mul_star_finiteCirclePoly
   rw [show (∑ i : Fin (d + 1),
         fun t : Circle =>
           (star (a i) * (qkn k i.1 r : ℂ)) *
-            (circleSeries k (hermiteCoeff k G) r t * fourier (-(i.1 : ℤ)) t)) =
+            (circleSeries k (hermiteCoeff k G) r t * AddCircle.fourier (-(i.1 : ℤ)) t)) =
       (fun t : Circle =>
         ∑ i : Fin (d + 1),
           (star (a i) * (qkn k i.1 r : ℂ)) *
-            (circleSeries k (hermiteCoeff k G) r t * fourier (-(i.1 : ℤ)) t)) by
+            (circleSeries k (hermiteCoeff k G) r t * AddCircle.fourier (-(i.1 : ℤ)) t)) by
       funext t
       simp [Finset.sum_apply]] at hsum'
   simp only [Finset.sum_apply] at hsum'
@@ -950,20 +951,20 @@ private theorem fourierCoeff_circleSeries_mul_star_finiteCirclePoly
   refine Finset.sum_congr rfl ?_
   intro i hi
   calc
-    fourierCoeff
+    AddCircle.fourierCoeff
         (fun t : Circle =>
           (star (a i) * (qkn k i.1 r : ℂ)) *
-            (circleSeries k (hermiteCoeff k G) r t * fourier (-(i.1 : ℤ)) t)) m
+            (circleSeries k (hermiteCoeff k G) r t * AddCircle.fourier (-(i.1 : ℤ)) t)) m
       = (star (a i) * (qkn k i.1 r : ℂ)) *
-          fourierCoeff (fun t : Circle =>
-            circleSeries k (hermiteCoeff k G) r t * fourier (-(i.1 : ℤ)) t) m := by
+          AddCircle.fourierCoeff (fun t : Circle =>
+            circleSeries k (hermiteCoeff k G) r t * AddCircle.fourier (-(i.1 : ℤ)) t) m := by
             exact
               (AddCircle.fourierCoeff_const_mul (T := T)
                 (f := fun t : Circle =>
-                  circleSeries k (hermiteCoeff k G) r t * fourier (-(i.1 : ℤ)) t)
+                  circleSeries k (hermiteCoeff k G) r t * AddCircle.fourier (-(i.1 : ℤ)) t)
                 (c := star (a i) * (qkn k i.1 r : ℂ)) (n := m))
     _ = (star (a i) * (qkn k i.1 r : ℂ)) *
-          fourierCoeff (circleSeries k (hermiteCoeff k G) r) (m + i.1) := by
+          AddCircle.fourierCoeff (circleSeries k (hermiteCoeff k G) r) (m + i.1) := by
             rw [fourierCoeff_mul_fourier]
             norm_num
 
@@ -971,7 +972,7 @@ private theorem fourierCoeff_circleSeries_mul_star_finiteCirclePoly
 private theorem fourierCoeff_circleSeries_mul_star_finiteCirclePoly_nat
     {k d : ℕ} (a : Fin (d + 1) → ℂ) {G : ℂ → ℂ}
     (hG : G ∈ Hk k) {r : ℝ} (hr : 0 < r) (ell : ℕ) :
-    fourierCoeff (fun t : Circle =>
+    AddCircle.fourierCoeff (fun t : Circle =>
       circleSeries k (hermiteCoeff k G) r t * star (finiteCirclePoly k r a t)) ell =
       ∑ i : Fin (d + 1), star (a i) * (qkn k i.1 r : ℂ) *
         (hermiteCoeff k G (ell + i.1) * (qkn k (ell + i.1) r : ℂ)) := by
@@ -986,13 +987,13 @@ private theorem fourierCoeff_circleSeries_mul_star_finiteCirclePoly_nat
 /-- The normalized circle series has no negative Fourier coefficients. -/
 private lemma circleSeries_neg_fourierCoeff_eq_zero
     {k : ℕ} {G : ℂ → ℂ} (hG : G ∈ Hk k) {r : ℝ} (hr : 0 < r) :
-    ∀ m : ℕ, fourierCoeff (circleSeries k (hermiteCoeff k G) r) (-(m + 1 : ℤ)) = 0 := by
+    ∀ m : ℕ, AddCircle.fourierCoeff (circleSeries k (hermiteCoeff k G) r) (-(m + 1 : ℤ)) = 0 := by
   intro m
   let fcont : C(Circle, ℂ) :=
     ⟨circleSeries k (hermiteCoeff k G) r, continuous_circleSeries_hermiteCoeff hG r hr⟩
   let fLp := ContinuousMap.toLp (p := 2) AddCircle.haarAddCircle ℂ fcont
-  let s : ℤ → ℝ := fun n => ‖fourierCoeff fLp n‖ ^ 2
-  have hsummable : Summable s := by exact (hasSum_sq_fourierCoeff fLp).summable
+  let s : ℤ → ℝ := fun n => ‖AddCircle.fourierCoeff fLp n‖ ^ 2
+  have hsummable : Summable s := by exact (AddCircle.hasSum_sq_fourierCoeff fLp).summable
   have hsummable_nat : Summable (fun n : ℕ => s n) :=
     hsummable.comp_injective Nat.cast_injective
   have hsummable_neg : Summable (fun n : ℕ => s (-(n + 1 : ℤ))) := by
@@ -1011,12 +1012,13 @@ private lemma circleSeries_neg_fourierCoeff_eq_zero
       simp [fcont, fLp, ht]
     calc
       ∑' n : ℤ, s n = ∫ t : Circle, ‖fLp t‖ ^ 2 ∂AddCircle.haarAddCircle := by
-        exact (tsum_sq_fourierCoeff fLp)
+        exact (AddCircle.tsum_sq_fourierCoeff fLp)
       _ = circleL2Sq (circleSeries k (hermiteCoeff k G) r) := hIntEq
-  have hcoeff : ∀ n : ℕ, fourierCoeff fLp n = hermiteCoeff k G n * (qkn k n r : ℂ) := by
+  have hcoeff : ∀ n : ℕ, AddCircle.fourierCoeff fLp n = hermiteCoeff k G n * (qkn k n r : ℂ) := by
     intro n
     calc
-      fourierCoeff fLp n = fourierCoeff fcont n := fourierCoeff_toLp (f := fcont) n
+      AddCircle.fourierCoeff fLp n = AddCircle.fourierCoeff fcont n :=
+          AddCircle.fourierCoeff_toLp (f := fcont) n
       _ = hermiteCoeff k G n * (qkn k n r : ℂ) :=
           circleSeries_fourierCoeff_hermiteCoeff (k := k) (G := G) hG (r := r) hr n
   have hnat_eq :
@@ -1043,16 +1045,16 @@ private lemma circleSeries_neg_fourierCoeff_eq_zero
       positivity
   have hsq : s (-(m + 1 : ℤ)) = 0 :=
     le_antisymm (hneg_sum_zero ▸ htermle) (by positivity)
-  have hsqLp : fourierCoeff fLp (-(m + 1 : ℤ)) = 0 := by
-    have hsq' : ‖fourierCoeff fLp (-(m + 1 : ℤ))‖ ^ 2 = 0 := by exact hsq
+  have hsqLp : AddCircle.fourierCoeff fLp (-(m + 1 : ℤ)) = 0 := by
+    have hsq' : ‖AddCircle.fourierCoeff fLp (-(m + 1 : ℤ))‖ ^ 2 = 0 := by exact hsq
     exact norm_eq_zero.mp (sq_eq_zero_iff.mp hsq')
-  exact (fourierCoeff_toLp (f := fcont) (-(m + 1 : ℤ))).symm.trans hsqLp
+  exact (AddCircle.fourierCoeff_toLp (f := fcont) (-(m + 1 : ℤ))).symm.trans hsqLp
 
 /-- Positive Fourier modes of the conjugate mixed product only keep indices `i ≥ ell`. -/
 private theorem fourierCoeff_star_circleSeries_mul_star_finiteCirclePoly_nat
     {k d : ℕ} (a : Fin (d + 1) → ℂ) {G : ℂ → ℂ}
     (hG : G ∈ Hk k) {r : ℝ} (hr : 0 < r) (ell : ℕ) :
-    fourierCoeff (fun t : Circle =>
+    AddCircle.fourierCoeff (fun t : Circle =>
       star (circleSeries k (hermiteCoeff k G) r t * star (finiteCirclePoly k r a t))) ell =
       ∑ i : Fin (d + 1),
         if _h : ell ≤ i.1 then
@@ -1060,9 +1062,9 @@ private theorem fourierCoeff_star_circleSeries_mul_star_finiteCirclePoly_nat
             ((qkn k i.1 r : ℂ) * (qkn k (i.1 - ell) r : ℂ))
         else 0 := by
   calc
-    fourierCoeff (fun t : Circle =>
+    AddCircle.fourierCoeff (fun t : Circle =>
         star (circleSeries k (hermiteCoeff k G) r t * star (finiteCirclePoly k r a t))) ell
-      = star (fourierCoeff (fun t : Circle =>
+      = star (AddCircle.fourierCoeff (fun t : Circle =>
           circleSeries k (hermiteCoeff k G) r t * star (finiteCirclePoly k r a t)) (-ell)) := by
             simpa using
               (fourierCoeff_star
@@ -1071,12 +1073,13 @@ private theorem fourierCoeff_star_circleSeries_mul_star_finiteCirclePoly_nat
                 (m := (ell : ℤ)))
     _ = star
           (∑ i : Fin (d + 1), star (a i) * (qkn k i.1 r : ℂ) *
-            fourierCoeff (circleSeries k (hermiteCoeff k G) r) ((-(ell : ℤ)) + i.1)) := by
+            AddCircle.fourierCoeff (circleSeries k (hermiteCoeff k G) r) ((-(ell : ℤ)) + i.1)) := by
           rw [fourierCoeff_circleSeries_mul_star_finiteCirclePoly (a := a) hG hr (-ell)]
     _ = ∑ i : Fin (d + 1),
           star
             (star (a i) * (qkn k i.1 r : ℂ) *
-              fourierCoeff (circleSeries k (hermiteCoeff k G) r) ((-(ell : ℤ)) + i.1)) := by simp
+              AddCircle.fourierCoeff (circleSeries k (hermiteCoeff k G) r) ((-(ell : ℤ)) +
+                  i.1)) := by simp
     _ = ∑ i : Fin (d + 1),
           if h : ell ≤ i.1 then
             star (hermiteCoeff k G (i.1 - ell)) * a i *
@@ -1121,7 +1124,7 @@ private theorem circleSeries_star_finiteCirclePoly_add_star_eq_zero
     circleSeries k (hermiteCoeff k G) r t * star (finiteCirclePoly k r a t) +
       star (circleSeries k (hermiteCoeff k G) r t * star (finiteCirclePoly k r a t)) = 0 := by
   let c : ℂ := circleLeadingFactor k r
-  let f : ℂ := (fourier (-(k : ℤ)) t : ℂ)
+  let f : ℂ := (AddCircle.fourier (-(k : ℤ)) t : ℂ)
   let s : ℂ := circleSeries k (hermiteCoeff k G) r t
   let p : ℂ := finiteCirclePoly k r a t
   have hGrep := circle_representation_hermiteCoeff (k := k) (G := G) hG r hr t
@@ -1133,7 +1136,7 @@ private theorem circleSeries_star_finiteCirclePoly_add_star_eq_zero
   have hc : star c = c := by simp [c, circleLeadingFactor]
   have hf : star f * f = 1 := by
     have hmul : star f * f = ‖f‖ ^ 2 := by simpa [sq] using (RCLike.conj_mul f)
-    rw [hmul, show ‖f‖ = 1 by simp [f, fourier_apply, Circle.norm_coe]]
+    rw [hmul, show ‖f‖ = 1 by simp [f, AddCircle.fourier_apply, Circle.norm_coe]]
     norm_num
   have hcc : star (c * c) = c * c := by simp [hc]
   have hx : (c * f * s) * star (c * f * p) = (c * c) * (s * star p) :=
@@ -1171,19 +1174,19 @@ private theorem positive_mode_mixed_eq_zero
     exact circleSeries_star_finiteCirclePoly_add_star_eq_zero
       (k := k) (d := d) (a := a) hG hzero hr t
   have hcoeff0 :
-      fourierCoeff
+      AddCircle.fourierCoeff
         (fun t : Circle =>
           circleSeries k (hermiteCoeff k G) r t * star (finiteCirclePoly k r a t) +
             star (circleSeries k (hermiteCoeff k G) r t * star (finiteCirclePoly k r a t)))
         ell = 0 := by
     rw [hfun]
-    simp [fourierCoeff]
+    simp [AddCircle.fourierCoeff]
   let f : Circle → ℂ :=
     fun t : Circle => circleSeries k (hermiteCoeff k G) r t * star (finiteCirclePoly k r a t)
   let g : Circle → ℂ := fun t : Circle => star (f t)
   have hp : Continuous (fun t : Circle => finiteCirclePoly k r a t) := by
     let F : Circle → ℂ :=
-      fun t : Circle => ∑ i : Fin (d + 1), a i * (qkn k i.1 r : ℂ) * fourier (i.1 : ℤ) t
+      fun t : Circle => ∑ i : Fin (d + 1), a i * (qkn k i.1 r : ℂ) * AddCircle.fourier (i.1 : ℤ) t
     have hF : Continuous F := by
       classical
       refine continuous_finsetSum _ ?_
@@ -1198,15 +1201,15 @@ private theorem positive_mode_mixed_eq_zero
   have hf : Integrable f AddCircle.haarAddCircle := integrable_circle_of_continuous hcontf
   have hg : Integrable g AddCircle.haarAddCircle := integrable_circle_of_continuous hcontf.star
   have hadd :
-      fourierCoeff
+      AddCircle.fourierCoeff
           (fun t : Circle =>
             circleSeries k (hermiteCoeff k G) r t * star (finiteCirclePoly k r a t) +
               star (circleSeries k (hermiteCoeff k G) r t * star (finiteCirclePoly k r a t))) ell =
-        fourierCoeff
+        AddCircle.fourierCoeff
             (fun t : Circle =>
               circleSeries k (hermiteCoeff k G) r t * star (finiteCirclePoly k r a t))
             ell +
-          fourierCoeff
+          AddCircle.fourierCoeff
             (fun t : Circle =>
               star (circleSeries k (hermiteCoeff k G) r t * star (finiteCirclePoly k r a t)))
             ell := by

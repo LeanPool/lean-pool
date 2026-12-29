@@ -330,7 +330,7 @@ private lemma fourier_unitAddCircle_coe_apply (k : ℤ) (x : ℝ) :
 
 private lemma integral_fourier_unitAddCircle_eq_zero {k : ℤ} (hk : k ≠ 0) :
     (∫ t : UnitAddCircle, @AddCircle.fourier (1 : ℝ) k t ∂AddCircle.haarAddCircle) = 0 := by
-  simpa [fourierCoeff, AddCircle.fourier_zero, neg_eq_zero, hk] using
+  simpa [AddCircle.fourierCoeff, AddCircle.fourier_zero, neg_eq_zero, hk] using
     congr_fun (AddCircle.fourierCoeff_fourier (T := (1 : ℝ)) 0) (-k)
 
 private lemma norm_expAvg_int_eq_natAbs (s : ℕ → ℝ) (k : ℤ) (N m : ℕ) :
@@ -605,7 +605,8 @@ theorem isWellDistributedModOne_iff_forall_continuousMap (s : ℕ → ℝ) :
     fun hcont h hh ↦ ?_⟩
   have hk : (h : ℤ) ≠ 0 := by omega
   simpa only [integral_fourier_unitAddCircle_eq_zero hk, sub_zero,
-    fourier_unitAddCircle_coe_apply, Int.cast_natCast] using hcont (@AddCircle.fourier (1 : ℝ) (h : ℤ))
+    fourier_unitAddCircle_coe_apply, Int.cast_natCast] using hcont (@AddCircle.fourier (1 : ℝ)
+        (h : ℤ))
 
 /-- Continuous $1$-periodic characterization of well-distribution modulo $1$. -/
 theorem isWellDistributedModOne_iff_forall_periodic (s : ℕ → ℝ) :

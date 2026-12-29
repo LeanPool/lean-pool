@@ -606,8 +606,9 @@ theorem highFrequencyBandEstimate
   -/
   by_cases hL0 : L = 0
   · subst hL0
-    simp only [circleL2NormSq, bandLimitedPolynomial, univ_eq_empty, Nat.cast_add, fourier_apply,
-      fourier_add', natCast_zsmul, sum_empty, norm_zero, ne_eq, OfNat.ofNat_ne_zero,
+    simp only [circleL2NormSq, bandLimitedPolynomial, univ_eq_empty, Nat.cast_add,
+        AddCircle.fourier_apply,
+      AddCircle.fourier_add', natCast_zsmul, sum_empty, norm_zero, ne_eq, OfNat.ofNat_ne_zero,
       not_false_eq_true, zero_pow, integral_zero, norm_eq_abs, sq_abs, integral_const,
       probReal_univ, smul_eq_mul, one_mul, Nat.ofNat_pos, mul_nonneg_iff_of_pos_left]
     positivity

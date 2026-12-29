@@ -36,42 +36,43 @@ namespace FockSPR
 
 /-- `(fourier 1 t)^n = fourier n t` on `AddCircle T`. -/
 private lemma fourier_pow (n : ℕ) (t : AddCircle T) :
-    ((fourier 1 t : ℂ) ^ n : ℂ) = (fourier (n : ℤ) t : ℂ) := by
+    ((AddCircle.fourier 1 t : ℂ) ^ n : ℂ) = (AddCircle.fourier (n : ℤ) t : ℂ) := by
   induction n with
   | zero => simp
-  | succ n ih => rw [pow_succ, ih, ← fourier_add]; push_cast; ring
+  | succ n ih => rw [pow_succ, ih, ← AddCircle.fourier_add]; push_cast; ring
 
 /-- `∫ fourier n = δ_{n,0}` w.r.t. normalized Haar. -/
 private lemma integral_fourier (n : ℤ) :
-    ∫ t : AddCircle T, (fourier n t : ℂ) ∂AddCircle.haarAddCircle =
+    ∫ t : AddCircle T, (AddCircle.fourier n t : ℂ) ∂AddCircle.haarAddCircle =
     if n = 0 then 1 else 0 := by
-  have h := fourierCoeff_fourier (T := T) 0
+  have h := AddCircle.fourierCoeff_fourier (T := T) 0
   have h1 := congr_fun h (-n)
   simp only [Pi.single_apply] at h1
-  rw [fourierCoeff] at h1
+  rw [AddCircle.fourierCoeff] at h1
   simp_all
 
 /-- Fourier orthogonality: `∫ fourier(m) · conj(fourier(n)) = δ_{m,n}`. -/
 private lemma fourier_orthogonality (m n : ℤ) :
-    ∫ t : AddCircle T, (fourier m t : ℂ) * (starRingEnd ℂ) (fourier n t : ℂ)
+    ∫ t : AddCircle T, (AddCircle.fourier m t : ℂ) * (starRingEnd ℂ) (AddCircle.fourier n t : ℂ)
       ∂AddCircle.haarAddCircle =
     if m = n then 1 else 0 := by
   have key : ∀ t : AddCircle T,
-      (fourier m t : ℂ) * (starRingEnd ℂ) (fourier n t : ℂ) = (fourier (m - n) t : ℂ) := by
-    intro t; rw [← fourier_neg (n := n), ← fourier_add]; ring_nf
+      (AddCircle.fourier m t : ℂ) * (starRingEnd ℂ) (AddCircle.fourier n t : ℂ) =
+          (AddCircle.fourier (m - n) t : ℂ) := by
+    intro t; rw [← AddCircle.fourier_neg (n := n), ← AddCircle.fourier_add]; ring_nf
   simp_rw [key]; rw [integral_fourier]; simp [sub_eq_zero]
 
 /-- Rewrite `blockPoly` at `r · fourier(1)(t)` as a Fourier series. -/
 private lemma blockPoly_fourier_expansion {D : ℕ} (a : Fin D → ℂ) (ℓ : ℕ)
     (r : ℝ) (t : AddCircle T) :
-    blockPoly a ℓ (↑r * (fourier 1 t : ℂ)) =
+    blockPoly a ℓ (↑r * (AddCircle.fourier 1 t : ℂ)) =
     ∑ k : Fin D, if (k.val + 1) ∈ freqBlock ℓ
-      then (a k * (r : ℂ) ^ (k.val + 1)) * (fourier ((k.val + 1 : ℕ) : ℤ) t : ℂ)
+      then (a k * (r : ℂ) ^ (k.val + 1)) * (AddCircle.fourier ((k.val + 1 : ℕ) : ℤ) t : ℂ)
       else 0 := by
   unfold blockPoly
   congr 1; ext k; split_ifs with h
-  · have : (↑r * (fourier 1 t : ℂ)) ^ (k.val + 1) =
-        (r : ℂ) ^ (k.val + 1) * (fourier ((k.val + 1 : ℕ) : ℤ) t : ℂ) := by
+  · have : (↑r * (AddCircle.fourier 1 t : ℂ)) ^ (k.val + 1) =
+        (r : ℂ) ^ (k.val + 1) * (AddCircle.fourier ((k.val + 1 : ℕ) : ℤ) t : ℂ) := by
       rw [mul_pow, ← fourier_pow]
     rw [this]; ring
   · rfl
@@ -134,7 +135,7 @@ private lemma dist_peak_ge_symmetric {n ℓ : ℕ} (hℓ : 1 ≤ ℓ) (hn : n �
 /-- Circle Parseval: `∫ ‖blockPoly a ℓ (r·ζ)‖² d(haar)(ζ) = ∑_k [k+1 ∈ I_ℓ] ‖a_k‖² r^{2(k+1)}`.
 This uses Fourier orthogonality: the monomials `fourier n` are orthonormal. -/
 private lemma blockPoly_circle_norm_sq {D : ℕ} (a : Fin D → ℂ) (ℓ : ℕ) (r : ℝ) :
-    ∫ t : AddCircle T, ‖blockPoly a ℓ (↑r * (fourier 1 t : ℂ))‖ ^ 2
+    ∫ t : AddCircle T, ‖blockPoly a ℓ (↑r * (AddCircle.fourier 1 t : ℂ))‖ ^ 2
       ∂AddCircle.haarAddCircle =
     ∑ k : Fin D, if (k.val + 1) ∈ freqBlock ℓ
       then ‖a k‖ ^ 2 * (r : ℝ) ^ (2 * (k.val + 1)) else 0 := by
@@ -142,8 +143,8 @@ private lemma blockPoly_circle_norm_sq {D : ℕ} (a : Fin D → ℂ) (ℓ : ℕ)
   set c : Fin D → ℂ := fun k =>
     if (k.val + 1) ∈ freqBlock ℓ then a k * (r : ℂ) ^ (k.val + 1) else 0 with hc_def
   have hbp : ∀ t : AddCircle T,
-      blockPoly a ℓ (↑r * (fourier 1 t : ℂ)) =
-      ∑ k : Fin D, c k * (fourier ((k.val + 1 : ℕ) : ℤ) t : ℂ) := by
+      blockPoly a ℓ (↑r * (AddCircle.fourier 1 t : ℂ)) =
+      ∑ k : Fin D, c k * (AddCircle.fourier ((k.val + 1 : ℕ) : ℤ) t : ℂ) := by
     intro t; rw [blockPoly_fourier_expansion]
     congr 1; ext k; simp only [hc_def]; split_ifs <;> simp
   simp_rw [hbp]
@@ -157,32 +158,33 @@ private lemma blockPoly_circle_norm_sq {D : ℕ} (a : Fin D → ℂ) (ℓ : ℕ)
     have hci : ∀ (g : AddCircle T → ℂ), Continuous g → Integrable g AddCircle.haarAddCircle :=
       fun g hg => hg.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
     have hfc : Continuous (fun t : AddCircle T =>
-        ∑ k : Fin D, c k * (fourier ((k.val + 1 : ℕ) : ℤ) t : ℂ)) :=
-      continuous_finsetSum _ fun k _ => continuous_const.mul (fourier _).continuous
+        ∑ k : Fin D, c k * (AddCircle.fourier ((k.val + 1 : ℕ) : ℤ) t : ℂ)) :=
+      continuous_finsetSum _ fun k _ => continuous_const.mul (AddCircle.fourier _).continuous
     -- Integrability for pairs
     have hint_pair : ∀ (k1 k2 : Fin D), Integrable (fun t : AddCircle T =>
         (c k1 * (starRingEnd ℂ) (c k2)) *
-        ((fourier ((k1.val + 1 : ℕ) : ℤ) t : ℂ) *
-         (starRingEnd ℂ) (fourier ((k2.val + 1 : ℕ) : ℤ) t : ℂ)))
+        ((AddCircle.fourier ((k1.val + 1 : ℕ) : ℤ) t : ℂ) *
+         (starRingEnd ℂ) (AddCircle.fourier ((k2.val + 1 : ℕ) : ℤ) t : ℂ)))
         AddCircle.haarAddCircle :=
       fun k1 k2 => hci _ (continuous_const.mul
-        ((fourier _).continuous.mul (continuous_star.comp (fourier _).continuous)))
+        ((AddCircle.fourier _).continuous.mul (continuous_star.comp
+            (AddCircle.fourier _).continuous)))
     -- Compute complex integral of f * conj f
     have hcx_int : ∫ t : AddCircle T,
-        (∑ k : Fin D, c k * (fourier ((k.val + 1 : ℕ) : ℤ) t : ℂ)) *
-        (starRingEnd ℂ) (∑ k : Fin D, c k * (fourier ((k.val + 1 : ℕ) : ℤ) t : ℂ))
+        (∑ k : Fin D, c k * (AddCircle.fourier ((k.val + 1 : ℕ) : ℤ) t : ℂ)) *
+        (starRingEnd ℂ) (∑ k : Fin D, c k * (AddCircle.fourier ((k.val + 1 : ℕ) : ℤ) t : ℂ))
         ∂AddCircle.haarAddCircle =
         ↑(∑ k : Fin D, ‖c k‖ ^ 2) := by
       -- Expand
       simp_rw [map_sum, Finset.mul_sum, Finset.sum_mul, map_mul]
       -- Rearrange each term
       simp_rw [show ∀ (k1 k2 : Fin D) (t : AddCircle T),
-          c k1 * (fourier ((k1.val + 1 : ℕ) : ℤ) t : ℂ) *
+          c k1 * (AddCircle.fourier ((k1.val + 1 : ℕ) : ℤ) t : ℂ) *
           ((starRingEnd ℂ) (c k2) *
-           (starRingEnd ℂ) (fourier ((k2.val + 1 : ℕ) : ℤ) t : ℂ)) =
+           (starRingEnd ℂ) (AddCircle.fourier ((k2.val + 1 : ℕ) : ℤ) t : ℂ)) =
           (c k1 * (starRingEnd ℂ) (c k2)) *
-          ((fourier ((k1.val + 1 : ℕ) : ℤ) t : ℂ) *
-           (starRingEnd ℂ) (fourier ((k2.val + 1 : ℕ) : ℤ) t : ℂ))
+          ((AddCircle.fourier ((k1.val + 1 : ℕ) : ℤ) t : ℂ) *
+           (starRingEnd ℂ) (AddCircle.fourier ((k2.val + 1 : ℕ) : ℤ) t : ℂ))
         from fun k1 k2 t => by ring]
       -- Exchange integral and double sum
       rw [integral_finsetSum _ (fun k2 _ =>
@@ -195,20 +197,20 @@ private lemma blockPoly_circle_norm_sq {D : ℕ} (a : Fin D → ℂ) (ℓ : ℕ)
       have heval : ∀ (k1 k2 : Fin D),
           ∫ (a : AddCircle T),
             c k1 * (starRingEnd ℂ) (c k2) *
-            ((fourier ((k1.val + 1 : ℕ) : ℤ) a : ℂ) *
-             (starRingEnd ℂ) (fourier ((k2.val + 1 : ℕ) : ℤ) a : ℂ))
+            ((AddCircle.fourier ((k1.val + 1 : ℕ) : ℤ) a : ℂ) *
+             (starRingEnd ℂ) (AddCircle.fourier ((k2.val + 1 : ℕ) : ℤ) a : ℂ))
           ∂AddCircle.haarAddCircle =
           if k1 = k2 then (↑(‖c k1‖ ^ 2) : ℂ) else 0 := by
         intro k1 k2
         have : ∫ (t : AddCircle T),
             c k1 * (starRingEnd ℂ) (c k2) *
-            ((fourier ((k1.val + 1 : ℕ) : ℤ) t : ℂ) *
-             (starRingEnd ℂ) (fourier ((k2.val + 1 : ℕ) : ℤ) t : ℂ))
+            ((AddCircle.fourier ((k1.val + 1 : ℕ) : ℤ) t : ℂ) *
+             (starRingEnd ℂ) (AddCircle.fourier ((k2.val + 1 : ℕ) : ℤ) t : ℂ))
             ∂AddCircle.haarAddCircle =
             c k1 * (starRingEnd ℂ) (c k2) *
             ∫ (t : AddCircle T),
-              (fourier ((k1.val + 1 : ℕ) : ℤ) t : ℂ) *
-              (starRingEnd ℂ) (fourier ((k2.val + 1 : ℕ) : ℤ) t : ℂ)
+              (AddCircle.fourier ((k1.val + 1 : ℕ) : ℤ) t : ℂ) *
+              (starRingEnd ℂ) (AddCircle.fourier ((k2.val + 1 : ℕ) : ℤ) t : ℂ)
             ∂AddCircle.haarAddCircle :=
           MeasureTheory.integral_const_mul _ _
         rw [this, fourier_orthogonality]
@@ -221,28 +223,29 @@ private lemma blockPoly_circle_norm_sq {D : ℕ} (a : Fin D → ℂ) (ℓ : ℕ)
     -- From complex integral to real integral:
     -- ‖f t‖² = re(f t * conj(f t)), so ∫ ‖f‖² = re(∫ f * conj f) = ∑ ‖c_k‖²
     have hfconj : ∀ t : AddCircle T,
-        (‖∑ k : Fin D, c k * (fourier ((k.val + 1 : ℕ) : ℤ) t : ℂ)‖ ^ 2 : ℝ) =
-        ((∑ k : Fin D, c k * (fourier ((k.val + 1 : ℕ) : ℤ) t : ℂ)) *
-         (starRingEnd ℂ) (∑ k : Fin D, c k * (fourier ((k.val + 1 : ℕ) : ℤ) t : ℂ))).re := by
+        (‖∑ k : Fin D, c k * (AddCircle.fourier ((k.val + 1 : ℕ) : ℤ) t : ℂ)‖ ^ 2 : ℝ) =
+        ((∑ k : Fin D, c k * (AddCircle.fourier ((k.val + 1 : ℕ) : ℤ) t : ℂ)) *
+         (starRingEnd ℂ) (∑ k : Fin D, c k * (AddCircle.fourier ((k.val + 1 : ℕ) : ℤ) t : ℂ))).re :=
+             by
       intro t; rw [Complex.mul_conj']; norm_cast
     conv_lhs => arg 2; ext t; rw [hfconj t]
     have hfci : Integrable (fun t : AddCircle T =>
-        (∑ k : Fin D, c k * (fourier ((k.val + 1 : ℕ) : ℤ) t : ℂ)) *
-        (starRingEnd ℂ) (∑ k : Fin D, c k * (fourier ((k.val + 1 : ℕ) : ℤ) t : ℂ)))
+        (∑ k : Fin D, c k * (AddCircle.fourier ((k.val + 1 : ℕ) : ℤ) t : ℂ)) *
+        (starRingEnd ℂ) (∑ k : Fin D, c k * (AddCircle.fourier ((k.val + 1 : ℕ) : ℤ) t : ℂ)))
         AddCircle.haarAddCircle :=
       hci _ (hfc.mul (continuous_star.comp hfc))
     -- ∫ re(g) = re(∫ g) for integrable g
     have key : ∫ (t : AddCircle T),
-        ((∑ k : Fin D, c k * (fourier ((k.val + 1 : ℕ) : ℤ) t : ℂ)) *
-          (starRingEnd ℂ) (∑ k : Fin D, c k * (fourier ((k.val + 1 : ℕ) : ℤ) t : ℂ))).re
+        ((∑ k : Fin D, c k * (AddCircle.fourier ((k.val + 1 : ℕ) : ℤ) t : ℂ)) *
+          (starRingEnd ℂ) (∑ k : Fin D, c k * (AddCircle.fourier ((k.val + 1 : ℕ) : ℤ) t : ℂ))).re
         ∂AddCircle.haarAddCircle =
       (∫ (t : AddCircle T),
-        (∑ k : Fin D, c k * (fourier ((k.val + 1 : ℕ) : ℤ) t : ℂ)) *
-        (starRingEnd ℂ) (∑ k : Fin D, c k * (fourier ((k.val + 1 : ℕ) : ℤ) t : ℂ))
+        (∑ k : Fin D, c k * (AddCircle.fourier ((k.val + 1 : ℕ) : ℤ) t : ℂ)) *
+        (starRingEnd ℂ) (∑ k : Fin D, c k * (AddCircle.fourier ((k.val + 1 : ℕ) : ℤ) t : ℂ))
         ∂AddCircle.haarAddCircle).re := by
       change (∫ (t : AddCircle T),
-          RCLike.re ((∑ k : Fin D, c k * (fourier ((k.val + 1 : ℕ) : ℤ) t : ℂ)) *
-            (starRingEnd ℂ) (∑ k : Fin D, c k * (fourier ((k.val + 1 : ℕ) : ℤ) t : ℂ)))
+          RCLike.re ((∑ k : Fin D, c k * (AddCircle.fourier ((k.val + 1 : ℕ) : ℤ) t : ℂ)) *
+            (starRingEnd ℂ) (∑ k : Fin D, c k * (AddCircle.fourier ((k.val + 1 : ℕ) : ℤ) t : ℂ)))
           ∂AddCircle.haarAddCircle) = _
       exact integral_re hfci
     rw [key, hcx_int]; norm_cast
@@ -274,7 +277,7 @@ This one-sided bound decays only for `j > ℓ + 1`. The two-sided bound, with
 -/
 theorem block_annulus_leakage {D : ℕ} (a : Fin D → ℂ) {ℓ : ℕ} (hℓ : 1 ≤ ℓ) (j : ℕ) :
     2 * ∫ r in (j : ℝ)..(j + 1 : ℝ), r * Real.exp (-r ^ 2) *
-      (∫ t : AddCircle T, ‖blockPoly a ℓ (↑r * (fourier 1 t : ℂ))‖ ^ 2
+      (∫ t : AddCircle T, ‖blockPoly a ℓ (↑r * (AddCircle.fourier 1 t : ℂ))‖ ^ 2
         ∂AddCircle.haarAddCircle) ≤
       Real.exp (1 / 4) *
         Real.exp (-(max ((j : ℤ) - ℓ - 1) 0 : ℤ) ^ 2) *
@@ -414,7 +417,7 @@ but using `dist_peak_ge_symmetric` instead of `dist_peak_ge_max_zero`. -/
 private lemma block_annulus_leakage_symmetric {D : ℕ} (a : Fin D → ℂ) {ℓ : ℕ}
     (hℓ : 1 ≤ ℓ) (j : ℕ) :
     2 * ∫ r in (j : ℝ)..(j + 1 : ℝ), r * Real.exp (-r ^ 2) *
-      (∫ t : AddCircle T, ‖blockPoly a ℓ (↑r * (fourier 1 t : ℂ))‖ ^ 2
+      (∫ t : AddCircle T, ‖blockPoly a ℓ (↑r * (AddCircle.fourier 1 t : ℂ))‖ ^ 2
         ∂AddCircle.haarAddCircle) ≤
       Real.exp (1 / 4) *
         Real.exp (-(max (max ((j : ℤ) - ℓ - 1) ((ℓ : ℤ) - j - 1)) 0 : ℤ) ^ 2) *
@@ -580,26 +583,26 @@ private lemma remainderPoly_eq_sum_far_blocks {D : ℕ} (a : Fin D → ℂ) (M :
 `ℓ ≥ 1`, `∫ ‖∑ U_ℓ‖² = ∑ ∫ ‖U_ℓ‖²` by orthogonality (blocks_orthogonal_circle). -/
 private lemma circle_norm_sq_sum_blocks {D : ℕ} (a : Fin D → ℂ)
     (S : Finset ℕ) (hS : ∀ ℓ ∈ S, 1 ≤ ℓ) (r : ℝ) (hr : 0 ≤ r) :
-    ∫ t : AddCircle T, ‖∑ ℓ ∈ S, blockPoly a ℓ (↑r * (fourier 1 t : ℂ))‖ ^ 2
+    ∫ t : AddCircle T, ‖∑ ℓ ∈ S, blockPoly a ℓ (↑r * (AddCircle.fourier 1 t : ℂ))‖ ^ 2
       ∂AddCircle.haarAddCircle =
-    ∑ ℓ ∈ S, ∫ t : AddCircle T, ‖blockPoly a ℓ (↑r * (fourier 1 t : ℂ))‖ ^ 2
+    ∑ ℓ ∈ S, ∫ t : AddCircle T, ‖blockPoly a ℓ (↑r * (AddCircle.fourier 1 t : ℂ))‖ ^ 2
       ∂AddCircle.haarAddCircle := by
   -- Helper: continuous functions on AddCircle are integrable
   have hci : ∀ (g : AddCircle T → ℂ), Continuous g → Integrable g AddCircle.haarAddCircle :=
     fun g hg => hg.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   have hcont_block : ∀ ℓ, Continuous (fun t : AddCircle T =>
-      blockPoly a ℓ (↑r * (fourier 1 t : ℂ))) := by
+      blockPoly a ℓ (↑r * (AddCircle.fourier 1 t : ℂ))) := by
     intro ℓ; unfold blockPoly
     apply continuous_finsetSum; intro k _
     split_ifs
-    · exact continuous_const.mul ((continuous_const.mul (fourier _).continuous).pow _)
+    · exact continuous_const.mul ((continuous_const.mul (AddCircle.fourier _).continuous).pow _)
     · exact continuous_const
   have hcont_sum : Continuous (fun t : AddCircle T =>
-      ∑ ℓ ∈ S, blockPoly a ℓ (↑r * (fourier 1 t : ℂ))) :=
+      ∑ ℓ ∈ S, blockPoly a ℓ (↑r * (AddCircle.fourier 1 t : ℂ))) :=
     continuous_finsetSum _ fun ℓ _ => hcont_block ℓ
   have hint_pair : ∀ (ℓ₁ ℓ₂ : ℕ), Integrable (fun t : AddCircle T =>
-      blockPoly a ℓ₁ (↑r * (fourier 1 t : ℂ)) *
-      (starRingEnd ℂ) (blockPoly a ℓ₂ (↑r * (fourier 1 t : ℂ))))
+      blockPoly a ℓ₁ (↑r * (AddCircle.fourier 1 t : ℂ)) *
+      (starRingEnd ℂ) (blockPoly a ℓ₂ (↑r * (AddCircle.fourier 1 t : ℂ))))
       AddCircle.haarAddCircle :=
     fun ℓ₁ ℓ₂ => hci _ ((hcont_block ℓ₁).mul (continuous_star.comp (hcont_block ℓ₂)))
   -- ‖f‖² = re(f * conj f)
@@ -608,23 +611,23 @@ private lemma circle_norm_sq_sum_blocks {D : ℕ} (a : Fin D → ℂ)
   -- Cross terms vanish
   have hcross : ∀ ℓ₁ ∈ S, ∀ ℓ₂ ∈ S, ℓ₁ ≠ ℓ₂ →
       ∫ t : AddCircle T,
-        blockPoly a ℓ₁ (↑r * (fourier 1 t : ℂ)) *
-        (starRingEnd ℂ) (blockPoly a ℓ₂ (↑r * (fourier 1 t : ℂ)))
+        blockPoly a ℓ₁ (↑r * (AddCircle.fourier 1 t : ℂ)) *
+        (starRingEnd ℂ) (blockPoly a ℓ₂ (↑r * (AddCircle.fourier 1 t : ℂ)))
         ∂AddCircle.haarAddCircle = 0 :=
     fun ℓ₁ hℓ₁ ℓ₂ hℓ₂ hne => blocks_orthogonal_circle a (hS ℓ₁ hℓ₁) (hS ℓ₂ hℓ₂) hne r hr
   -- LHS: rewrite ‖∑ f_ℓ‖² = re((∑ f_ℓ) * conj(∑ f_ℓ))
   conv_lhs => arg 2; ext t; rw [hnorm_sq]
   rw [show ∫ t : AddCircle T,
-      ((∑ ℓ ∈ S, blockPoly a ℓ (↑r * (fourier 1 t : ℂ))) *
-       starRingEnd ℂ (∑ ℓ ∈ S, blockPoly a ℓ (↑r * (fourier 1 t : ℂ)))).re
+      ((∑ ℓ ∈ S, blockPoly a ℓ (↑r * (AddCircle.fourier 1 t : ℂ))) *
+       starRingEnd ℂ (∑ ℓ ∈ S, blockPoly a ℓ (↑r * (AddCircle.fourier 1 t : ℂ)))).re
       ∂AddCircle.haarAddCircle =
       (∫ t : AddCircle T,
-       (∑ ℓ ∈ S, blockPoly a ℓ (↑r * (fourier 1 t : ℂ))) *
-       starRingEnd ℂ (∑ ℓ ∈ S, blockPoly a ℓ (↑r * (fourier 1 t : ℂ)))
+       (∑ ℓ ∈ S, blockPoly a ℓ (↑r * (AddCircle.fourier 1 t : ℂ))) *
+       starRingEnd ℂ (∑ ℓ ∈ S, blockPoly a ℓ (↑r * (AddCircle.fourier 1 t : ℂ)))
        ∂AddCircle.haarAddCircle).re from by
     change (∫ t : AddCircle T,
-        RCLike.re ((∑ ℓ ∈ S, blockPoly a ℓ (↑r * (fourier 1 t : ℂ))) *
-          starRingEnd ℂ (∑ ℓ ∈ S, blockPoly a ℓ (↑r * (fourier 1 t : ℂ))))
+        RCLike.re ((∑ ℓ ∈ S, blockPoly a ℓ (↑r * (AddCircle.fourier 1 t : ℂ))) *
+          starRingEnd ℂ (∑ ℓ ∈ S, blockPoly a ℓ (↑r * (AddCircle.fourier 1 t : ℂ))))
         ∂AddCircle.haarAddCircle) = _
     exact integral_re (hci _ (hcont_sum.mul (continuous_star.comp hcont_sum)))]
   -- Expand product of sums: conj distributes, then multiply sums
@@ -632,12 +635,12 @@ private lemma circle_norm_sq_sum_blocks {D : ℕ} (a : Fin D → ℂ)
   -- Goal: (∫ t, (∑ f_ℓ) * conj(∑ f_ℓ) ∂haar).re = ∑_ℓ ∫ ‖f_ℓ‖²
   -- Step B1: Exchange integral and double sum (complex-valued)
   have step1 : ∫ t : AddCircle T,
-      (∑ ℓ₁ ∈ S, blockPoly a ℓ₁ (↑r * (fourier 1 t : ℂ))) *
-      starRingEnd ℂ (∑ ℓ₂ ∈ S, blockPoly a ℓ₂ (↑r * (fourier 1 t : ℂ)))
+      (∑ ℓ₁ ∈ S, blockPoly a ℓ₁ (↑r * (AddCircle.fourier 1 t : ℂ))) *
+      starRingEnd ℂ (∑ ℓ₂ ∈ S, blockPoly a ℓ₂ (↑r * (AddCircle.fourier 1 t : ℂ)))
       ∂AddCircle.haarAddCircle =
       ∑ ℓ ∈ S, ∫ t : AddCircle T,
-        blockPoly a ℓ (↑r * (fourier 1 t : ℂ)) *
-        (starRingEnd ℂ) (blockPoly a ℓ (↑r * (fourier 1 t : ℂ)))
+        blockPoly a ℓ (↑r * (AddCircle.fourier 1 t : ℂ)) *
+        (starRingEnd ℂ) (blockPoly a ℓ (↑r * (AddCircle.fourier 1 t : ℂ)))
         ∂AddCircle.haarAddCircle := by
     -- Expand conj(∑) = ∑ conj, then distribute
     conv_lhs => arg 2; ext t; rw [map_sum]; rw [Finset.sum_mul]; arg 2; ext ℓ₁; rw [Finset.mul_sum]
@@ -654,16 +657,16 @@ private lemma circle_norm_sq_sum_blocks {D : ℕ} (a : Fin D → ℂ)
   congr 1; ext ℓ
   -- re(∫ f * conj f) = ∫ re(f * conj f) = ∫ ‖f‖²
   rw [show (∫ t : AddCircle T,
-      blockPoly a ℓ (↑r * (fourier 1 t : ℂ)) *
-      (starRingEnd ℂ) (blockPoly a ℓ (↑r * (fourier 1 t : ℂ)))
+      blockPoly a ℓ (↑r * (AddCircle.fourier 1 t : ℂ)) *
+      (starRingEnd ℂ) (blockPoly a ℓ (↑r * (AddCircle.fourier 1 t : ℂ)))
       ∂AddCircle.haarAddCircle).re =
-      ∫ t : AddCircle T, (blockPoly a ℓ (↑r * (fourier 1 t : ℂ)) *
-      (starRingEnd ℂ) (blockPoly a ℓ (↑r * (fourier 1 t : ℂ)))).re
+      ∫ t : AddCircle T, (blockPoly a ℓ (↑r * (AddCircle.fourier 1 t : ℂ)) *
+      (starRingEnd ℂ) (blockPoly a ℓ (↑r * (AddCircle.fourier 1 t : ℂ)))).re
       ∂AddCircle.haarAddCircle from by
     symm
     change (∫ t : AddCircle T,
-        RCLike.re (blockPoly a ℓ (↑r * (fourier 1 t : ℂ)) *
-          starRingEnd ℂ (blockPoly a ℓ (↑r * (fourier 1 t : ℂ))))
+        RCLike.re (blockPoly a ℓ (↑r * (AddCircle.fourier 1 t : ℂ)) *
+          starRingEnd ℂ (blockPoly a ℓ (↑r * (AddCircle.fourier 1 t : ℂ))))
         ∂AddCircle.haarAddCircle) = _
     exact integral_re (hint_pair ℓ ℓ)]
   congr 1; ext t; rw [← hnorm_sq]
@@ -673,12 +676,12 @@ energies. -/
 private lemma remainder_annulus_le_far_blocks {D : ℕ} (a : Fin D → ℂ) {M : ℕ}
     (_hM : 1 ≤ M) (j : ℕ) :
     2 * ∫ r in (j : ℝ)..(j + 1 : ℝ), r * Real.exp (-r ^ 2) *
-      (∫ t : AddCircle T, ‖remainderPoly a M j (↑r * (fourier 1 t : ℂ))‖ ^ 2
+      (∫ t : AddCircle T, ‖remainderPoly a M j (↑r * (AddCircle.fourier 1 t : ℂ))‖ ^ 2
         ∂AddCircle.haarAddCircle) ≤
     ∑ ℓ ∈ Finset.Icc 1 (maxBlockIndex D),
       if (j + M < ℓ ∨ ℓ + M < j) then
         2 * ∫ r in (j : ℝ)..(j + 1 : ℝ), r * Real.exp (-r ^ 2) *
-          (∫ t : AddCircle T, ‖blockPoly a ℓ (↑r * (fourier 1 t : ℂ))‖ ^ 2
+          (∫ t : AddCircle T, ‖blockPoly a ℓ (↑r * (AddCircle.fourier 1 t : ℂ))‖ ^ 2
             ∂AddCircle.haarAddCircle)
       else 0 := by
   set S := (Finset.Icc 1 (maxBlockIndex D)).filter (fun ℓ => j + M < ℓ ∨ ℓ + M < j)
@@ -686,19 +689,19 @@ private lemma remainder_annulus_le_far_blocks {D : ℕ} (a : Fin D → ℂ) {M :
     fun ℓ hℓ => (Finset.mem_Icc.mp (Finset.mem_filter.mp hℓ).1).1
   -- Step 1: Pointwise identity for circle norms using Pythagorean identity
   have hpw : ∀ r : ℝ, 0 ≤ r →
-      ∫ t : AddCircle T, ‖remainderPoly a M j (↑r * (fourier 1 t : ℂ))‖ ^ 2
+      ∫ t : AddCircle T, ‖remainderPoly a M j (↑r * (AddCircle.fourier 1 t : ℂ))‖ ^ 2
         ∂AddCircle.haarAddCircle =
-      ∑ ℓ ∈ S, ∫ t : AddCircle T, ‖blockPoly a ℓ (↑r * (fourier 1 t : ℂ))‖ ^ 2
+      ∑ ℓ ∈ S, ∫ t : AddCircle T, ‖blockPoly a ℓ (↑r * (AddCircle.fourier 1 t : ℂ))‖ ^ 2
         ∂AddCircle.haarAddCircle := by
     intro r hr
     simp_rw [remainderPoly_eq_sum_far_blocks a M j]
     exact circle_norm_sq_sum_blocks a S hS1 r hr
   -- Step 2: Rewrite the integrand using the pointwise identity
   have heq : ∫ r in (j : ℝ)..(j + 1 : ℝ), r * Real.exp (-r ^ 2) *
-      (∫ t : AddCircle T, ‖remainderPoly a M j (↑r * (fourier 1 t : ℂ))‖ ^ 2
+      (∫ t : AddCircle T, ‖remainderPoly a M j (↑r * (AddCircle.fourier 1 t : ℂ))‖ ^ 2
         ∂AddCircle.haarAddCircle) =
       ∫ r in (j : ℝ)..(j + 1 : ℝ), r * Real.exp (-r ^ 2) *
-      (∑ ℓ ∈ S, ∫ t : AddCircle T, ‖blockPoly a ℓ (↑r * (fourier 1 t : ℂ))‖ ^ 2
+      (∑ ℓ ∈ S, ∫ t : AddCircle T, ‖blockPoly a ℓ (↑r * (AddCircle.fourier 1 t : ℂ))‖ ^ 2
         ∂AddCircle.haarAddCircle) := by
     apply intervalIntegral.integral_congr
     intro r hr
@@ -709,17 +712,17 @@ private lemma remainder_annulus_le_far_blocks {D : ℕ} (a : Fin D → ℂ) {M :
   -- Step 3: Distribute weight over the sum inside the integral
   have integrand_eq : ∀ r : ℝ,
       r * Real.exp (-r ^ 2) *
-      (∑ ℓ ∈ S, ∫ t : AddCircle T, ‖blockPoly a ℓ (↑r * (fourier 1 t : ℂ))‖ ^ 2
+      (∑ ℓ ∈ S, ∫ t : AddCircle T, ‖blockPoly a ℓ (↑r * (AddCircle.fourier 1 t : ℂ))‖ ^ 2
         ∂AddCircle.haarAddCircle) =
       ∑ ℓ ∈ S, r * Real.exp (-r ^ 2) *
-        (∫ t : AddCircle T, ‖blockPoly a ℓ (↑r * (fourier 1 t : ℂ))‖ ^ 2
+        (∫ t : AddCircle T, ‖blockPoly a ℓ (↑r * (AddCircle.fourier 1 t : ℂ))‖ ^ 2
           ∂AddCircle.haarAddCircle) :=
     fun r => Finset.mul_sum S _ (r * Real.exp (-r ^ 2))
   simp_rw [integrand_eq]
   -- Step 4: Exchange integral and sum (continuous functions on bounded interval)
   have hint : ∀ ℓ, IntervalIntegrable
       (fun r : ℝ => r * Real.exp (-r ^ 2) *
-        (∫ t : AddCircle T, ‖blockPoly a ℓ (↑r * (fourier 1 t : ℂ))‖ ^ 2
+        (∫ t : AddCircle T, ‖blockPoly a ℓ (↑r * (AddCircle.fourier 1 t : ℂ))‖ ^ 2
           ∂AddCircle.haarAddCircle))
       (volume : Measure ℝ) (j : ℝ) (j + 1 : ℝ) := by
     intro ℓ
@@ -738,11 +741,11 @@ private lemma remainder_annulus_le_far_blocks {D : ℕ} (a : Fin D → ℂ) {M :
   rw [show ∑ ℓ ∈ Finset.Icc 1 (maxBlockIndex D),
       (if (j + M < ℓ ∨ ℓ + M < j) then
         2 * ∫ r in (j : ℝ)..(j + 1 : ℝ), r * Real.exp (-r ^ 2) *
-          (∫ t : AddCircle T, ‖blockPoly a ℓ (↑r * (fourier 1 t : ℂ))‖ ^ 2
+          (∫ t : AddCircle T, ‖blockPoly a ℓ (↑r * (AddCircle.fourier 1 t : ℂ))‖ ^ 2
             ∂AddCircle.haarAddCircle)
       else 0) =
       ∑ ℓ ∈ S, 2 * ∫ r in (j : ℝ)..(j + 1 : ℝ), r * Real.exp (-r ^ 2) *
-          (∫ t : AddCircle T, ‖blockPoly a ℓ (↑r * (fourier 1 t : ℂ))‖ ^ 2
+          (∫ t : AddCircle T, ‖blockPoly a ℓ (↑r * (AddCircle.fourier 1 t : ℂ))‖ ^ 2
             ∂AddCircle.haarAddCircle)
     from (Finset.sum_filter _ _).symm]
 
@@ -832,7 +835,7 @@ theorem total_leakage_bound {D : ℕ} (a : Fin D → ℂ) {M : ℕ} (hM : 2 ≤ 
     ∀ ε > 0, ∃ bound, ∀ J ≥ bound,
     (∑ j ∈ Finset.range J,
       2 * ∫ r in (j : ℝ)..(j + 1 : ℝ), r * Real.exp (-r ^ 2) *
-        (∫ t : AddCircle T, ‖remainderPoly a M j (↑r * (fourier 1 t : ℂ))‖ ^ 2
+        (∫ t : AddCircle T, ‖remainderPoly a M j (↑r * (AddCircle.fourier 1 t : ℂ))‖ ^ 2
           ∂AddCircle.haarAddCircle)) ≤
     (etaCoeff M J + ε) * fockNormSq a := by
   intro ε hε
@@ -840,7 +843,7 @@ theorem total_leakage_bound {D : ℕ} (a : Fin D → ℂ) {M : ℕ} (hM : 2 ≤ 
   intro J hJbound
   suffices h : (∑ j ∈ Finset.range J,
       2 * ∫ r in (j : ℝ)..(j + 1 : ℝ), r * Real.exp (-r ^ 2) *
-        (∫ t : AddCircle T, ‖remainderPoly a M j (↑r * (fourier 1 t : ℂ))‖ ^ 2
+        (∫ t : AddCircle T, ‖remainderPoly a M j (↑r * (AddCircle.fourier 1 t : ℂ))‖ ^ 2
           ∂AddCircle.haarAddCircle)) ≤
     etaCoeff M J * fockNormSq a by
     calc _ ≤ etaCoeff M J * fockNormSq a := h
@@ -866,14 +869,14 @@ theorem total_leakage_bound {D : ℕ} (a : Fin D → ℂ) {M : ℕ} (hM : 2 ≤ 
   calc ∑ j ∈ Finset.range J,
         2 * ∫ r in (j : ℝ)..(j + 1 : ℝ), r * Real.exp (-r ^ 2) *
           (∫ t : AddCircle T,
-            ‖remainderPoly a M j (↑r * (fourier 1 t : ℂ))‖ ^ 2
+            ‖remainderPoly a M j (↑r * (AddCircle.fourier 1 t : ℂ))‖ ^ 2
             ∂AddCircle.haarAddCircle)
       ≤ ∑ j ∈ Finset.range J,
         ∑ ℓ ∈ Finset.Icc 1 (maxBlockIndex D),
           if (j + M < ℓ ∨ ℓ + M < j) then
             2 * ∫ r in (j : ℝ)..(j + 1 : ℝ), r * Real.exp (-r ^ 2) *
               (∫ t : AddCircle T,
-                ‖blockPoly a ℓ (↑r * (fourier 1 t : ℂ))‖ ^ 2
+                ‖blockPoly a ℓ (↑r * (AddCircle.fourier 1 t : ℂ))‖ ^ 2
                 ∂AddCircle.haarAddCircle)
           else 0 := by
         apply Finset.sum_le_sum; intro j _

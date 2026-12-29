@@ -18,6 +18,7 @@ import Mathlib.Tactic.Basify
 import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 import Mathlib.Tactic.Measurability.Init
 import Mathlib.Tactic.TypeStar
+public import Mathlib.RingTheory.Localization.Integer
 
 /-! # Integral coordinates for a rational evaluation map -/
 

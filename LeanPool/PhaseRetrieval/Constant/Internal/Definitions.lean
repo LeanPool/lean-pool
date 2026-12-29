@@ -71,7 +71,7 @@ def polyEval {D : ℕ} (a : Fin D → ℂ) (z : ℂ) : ℂ :=
 /-- Restriction of the polynomial to `|z| = r`, viewed as a function on `AddCircle T`.
 `polyEvalCircle a r t = ∑_k a(k) * r^{k+1} * fourier(k+1)(t)`. -/
 def polyEvalCircle {D : ℕ} (a : Fin D → ℂ) (r : ℝ) : AddCircle T → ℂ :=
-  fun t => ∑ k : Fin D, a k * (r : ℂ) ^ (k.val + 1) * fourier ((k.val + 1 : ℕ) : ℤ) t
+  fun t => ∑ k : Fin D, a k * (r : ℂ) ^ (k.val + 1) * AddCircle.fourier ((k.val + 1 : ℕ) : ℤ) t
 
 /-! ## Def 1.4: Fock norm squared (finite) -/
 
@@ -123,9 +123,9 @@ private lemma polarCoord_symm_pow (r θ : ℝ) (n : ℕ) :
 
 /-- The key link: `fourier n (QuotientAddGroup.mk θ) = exp(I * n * θ)` for `T = 2π`. -/
 private lemma fourier_mk_eq_exp (n : ℤ) (θ : ℝ) :
-    (fourier n (QuotientAddGroup.mk θ : AddCircle T) : ℂ) =
+    (AddCircle.fourier n (QuotientAddGroup.mk θ : AddCircle T) : ℂ) =
     Complex.exp (Complex.I * ↑n * ↑θ) := by
-  rw [fourier_coe_apply]
+  rw [AddCircle.fourier_coe_apply]
   congr 1
   simp only [T]
   push_cast
@@ -175,11 +175,11 @@ private lemma integral_Ioo_eq_T_smul_haar
 private lemma norm_polyEvalCircle_le {D : ℕ} (a : Fin D → ℂ) (r : ℝ) (t : AddCircle T) :
     ‖polyEvalCircle a r t‖ ≤ ∑ k : Fin D, ‖a k‖ * |r| ^ (k.val + 1) := by
   unfold polyEvalCircle
-  calc ‖∑ k : Fin D, a k * (r : ℂ) ^ (k.val + 1) * fourier ((k.val + 1 : ℕ) : ℤ) t‖
-      ≤ ∑ k : Fin D, ‖a k * (r : ℂ) ^ (k.val + 1) * fourier ((k.val + 1 : ℕ) : ℤ) t‖ :=
+  calc ‖∑ k : Fin D, a k * (r : ℂ) ^ (k.val + 1) * AddCircle.fourier ((k.val + 1 : ℕ) : ℤ) t‖
+      ≤ ∑ k : Fin D, ‖a k * (r : ℂ) ^ (k.val + 1) * AddCircle.fourier ((k.val + 1 : ℕ) : ℤ) t‖ :=
         norm_sum_le _ _
     _ ≤ ∑ k : Fin D, ‖a k‖ * |r| ^ (k.val + 1) := by
-        simp_all [fourier_apply, Circle.norm_coe]
+        simp_all [AddCircle.fourier_apply, Circle.norm_coe]
 
 /-- ‖polyEvalCircle a r t‖² ≤ D * ∑ ‖a_k‖² * r^{2(k+1)}, a convenient bound.
     Actually, we prove the simpler bound: ≤ (∑ ‖a_k‖ * |r|^{k+1})² . -/
@@ -204,7 +204,7 @@ private lemma continuous_polyEvalCircle_comp {D : ℕ} (a : Fin D → ℂ) :
   intro k _
   exact Continuous.mul (Continuous.mul continuous_const
     ((continuous_ofReal.comp continuous_fst).pow _))
-    ((fourier ((k.val + 1 : ℕ) : ℤ) : C(AddCircle T, ℂ)).continuous.comp
+    ((AddCircle.fourier ((k.val + 1 : ℕ) : ℤ) : C(AddCircle T, ℂ)).continuous.comp
       (continuous_mk_addCircle.comp continuous_snd))
 
 -- to_mathlib: Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
@@ -254,7 +254,7 @@ private lemma integrableOn_polar_norm {D : ℕ} (a : Fin D → ℂ) :
       apply Continuous.mul
       · exact (continuous_norm.comp (continuous_finsetSum _ (fun k _ =>
           Continuous.mul (Continuous.mul continuous_const continuous_const)
-            ((fourier ((k.val + 1 : ℕ) : ℤ) : C(AddCircle T, ℂ)).continuous.comp
+            ((AddCircle.fourier ((k.val + 1 : ℕ) : ℤ) : C(AddCircle T, ℂ)).continuous.comp
               continuous_mk_addCircle)))).pow 2
       · exact continuous_const
     exact (hcont_theta.continuousOn.integrableOn_compact isCompact_Icc).mono_set
@@ -329,7 +329,7 @@ private lemma integrableOn_polar_norm {D : ℕ} (a : Fin D → ℂ) :
                 apply Continuous.mul
                 · exact (continuous_norm.comp (continuous_finsetSum _ (fun k _ =>
                     Continuous.mul (Continuous.mul continuous_const continuous_const)
-                      ((fourier ((k.val + 1 : ℕ) : ℤ) : C(AddCircle T, ℂ)).continuous.comp
+                      ((AddCircle.fourier ((k.val + 1 : ℕ) : ℤ) : C(AddCircle T, ℂ)).continuous.comp
                         continuous_mk_addCircle)))).pow 2
                 · exact continuous_const
               exact hcont_y.continuousOn.integrableOn_compact isCompact_Icc
