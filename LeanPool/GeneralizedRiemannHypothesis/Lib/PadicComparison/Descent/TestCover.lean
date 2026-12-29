@@ -62,7 +62,7 @@ lemma exists_cell_over {B} [CommRing.{0} B] {m} (_ : IsPrime m) (h : IsSMulRegul
     (by simp_all [mul_right_comm]))⟩, _ ^ 1, π 1, (N p hp <| by simpa using pow_dvd_iff.1 ·.dvd)⟩
   ⟨_, _, @.mk _ _ _ _ ⟨⟩ isAdicComplete (((IsTest.pi).of_surjective Q).of_surjective S)
     (r.ne one_ne_zero ∘ by simp), π.comp (γ.comp
-    (.pi fun _ ↦ .comp (.codRestrict _ _ g) _)), (N · · <| S.isLocalHom.1 _ · |>.dvd)⟩
+    (.pi fun _ ↦ .comp (.codRestrict _ _ g) _)), (N · · <| S.isLocalHom.map_nonunit _ · |>.dvd)⟩
 
 attribute [local simp↓] smodEq_span_pow_iff_dvd
 
@@ -76,12 +76,14 @@ instance exists_padicTest_cover : HasCoveringPoints algFunctor := .mk fun B c z 
                                        (by simpa [IsSolution] using hV.prec' _ (by simp_all
           [← h.map_dvd_iff]))} (h.isTest isTest_of_preValuationRing).toIsAIC ?_ <;>
         simp_all [← h.1.eq_iff, ← h.map_dvd_iff, dvd_total, hV.haus, hV.p_ne_zero]⟩
-  exact ⟨_, (@cellPoint _ _ _ _ ⟨i c z.down.hom'.toRingHom c.nonempty.some⟩ _ _ (·.2) fun _ ↦
+  exact ⟨_, (@cellPoint _ _ _ _ ⟨i c z.down.hom'.toRingHom c.nonempty.some⟩ _ _ (·.property) fun _ ↦
       algebraMap ..).2,
     fun d
-    ⟨z⟩ ↦ have e x := funext (congr($(hφ d z.1.1 ·) x));
-    ⟨⟨.pi fun j ↦ (φ d z.hom'.toRingHom j).kerLift.comp
-    (evalRingHom (_ ⧸ ·.1) (i ..)), (z.1.2 · ▸ e _)⟩, congr(⟨$(ConcreteCategory.ext_apply e)⟩)⟩⟩
+    ⟨z⟩ ↦ have e x := funext (congr($(hφ d z.hom'.toRingHom ·) x));
+    ⟨{
+      toRingHom := .pi fun j ↦ (φ d z.hom'.toRingHom j).kerLift.comp
+        (evalRingHom (_ ⧸ ·.val) (i ..))
+      commutes' := (z.hom'.commutes' · ▸ e _) }, congr(⟨$(ConcreteCategory.ext_apply e)⟩)⟩⟩
 
 instance : algFunctor.Full := ⟨by tauto⟩
 
@@ -122,7 +124,7 @@ lemma IsAffinelyCovered.devissage_bijective {M N f} (h : @Devissage C _ M N f) (
   exact ⟨_, ⟨(⟨e · ≫ ofHom (mkₐ ..)⟩), fun _ _ ↦ (h ..).2 ((le_iSup J.uncurry
     (_, _)).trans mk_ker.ge)⟩, fun d x ↦ ⟨⟨ofHom (liftₐ _ _ (iSup_le fun _ ↦ (h ..).1 (by
     simpa [-Functor.map_comp] using! x.property ..)))⟩,
-    congr(⟨(⟨$(Sigma.ι_comp_desc (x.val · |>.1) ·)⟩), _⟩)⟩⟩⟩)
+    congr(⟨(⟨$(Sigma.ι_comp_desc (x.val · |>.down) ·)⟩), _⟩)⟩⟩⟩)
     <;> solve_by_elim [forall_bijective_iff_bijectiveUpTo.1, h.isClosedClass.1,
     (isZero_kernel_of_mono _).eq_of_src, h.isClosedClass.of_bijective,
     pointMap_id_bijective_of_fullyFaithful])) _)) Y k)

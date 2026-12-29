@@ -62,7 +62,7 @@ lemma stoneWeierstrass_ultrametric (N : Submodule k C(X, k)) φ (h : ∀ a, ∃ 
   have b (c : B) := mem_closedBall_zero_iff.1 c.property.2
   -- `m`: a maximal ideal of `B` that holds all `w` such that `w φ` is near `N`
   have ⟨m, _, I⟩ := Ideal.exists_le_maximal (comap (.toSpanSingleton B _ φ) (⟨N.toAddSubmonoid,
-      (·.2.1 _)⟩ ⊔
+      (·.property.1 _)⟩ ⊔
     ⟨(closedBall_openAddSubgroup _ o).toAddSubgroup.toAddSubmonoid, fun c _ ↦ by
     simpa using! norm_mul_le_of_le (b c)⟩)) (by
     simpa [Ideal.eq_top_iff_one, Submodule.mem_sup, ← eq_sub_iff_add_eq'] using n)
@@ -140,9 +140,9 @@ lemma mem_uniformClosure_weylRep_coeff {l N Φ} [Fact l.Prime] [Algebra ℚ_[l] 
   let y (x : (Σ _ : Φ, Fin N) × ℕ) := ite (x.2 ≤ x.1.2) (v x.1.2) 0
   let κ (d : Φ → ℕ) τ h := (N + 1) ^ (4 * (N - h)) + ite (h = 1) (d τ) 0
   let E F : C(X, k) := ⟨fun γ ↦
-    (rowSubst (z γ ·|>.1) F).eval y, by
+    (rowSubst (z γ ·|>.val) F).eval y, by
     simp only [rowSubst, map_aeval, map_sum, smul_eval, eval_X, coe_eval₂Hom,
-      eval₂_eq, RingHom.coe_comp, Function.comp_apply, eval_C]
+      eval₂_eq, RingHom.coe_comp, Function.comp_apply]
     fun_prop⟩
   let w := ∏ τ, @tableauPoly _ _ k _ (N + 1) (κ 0 τ) (Sigma.mk τ) fun h _ ↦ Fin.castLE h.is_le
   refine mem_uniformClosure.2 fun ε o ↦ (stoneWeierstrass_ultrametric (span k {E F | (d) (F ∈ nabla

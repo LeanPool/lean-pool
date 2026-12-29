@@ -5,6 +5,7 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 -/
 module
 
+public import Mathlib.LinearAlgebra.DirectSum.Finite
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.PadicHodge.Comparison.CrystallineLimit
 
 -- Adapted for Lean Pool from lsernau/grh-lean, compact edition (72fead1).
@@ -111,7 +112,7 @@ lemma IsEigenQuotient.exists_word_kill_of_jump_eq_zero [Finite ι] {γ : _ →�
   refine (exists_words_comb_eq_zero (Φ u) (by aesop)
     (by intros; ext; exact congrArg _ congr($(hc' ..) _)) fun f
     hf ↦ let := γ.toModule; (@h.2.2.2 _ _ _ _ (of_algHom (γ.extendScalarsOfIsLocalization _ _⁰))
-    (⟨f · |>.1.1, by simp [Algebra.smul_def]⟩) fun _ s _ ↦ by
+    (⟨f · |>.val.toAddHom, by simp [Algebra.smul_def]⟩) fun _ s _ ↦ by
     simpa [ha, RingHom.toModule_smul, Algebra.smul_def] using! congr(($(hf s) _).val _)).elim fun φ
     hφ ↦ by
       ext
@@ -139,7 +140,7 @@ lemma IsEigenQuotient.exists_word_kill_of_jump_eq_zero [Finite ι] {γ : _ →�
     Finsupp.sum]) y).trans (if e : w l = u then by aesop (erase simp finsupp_sum_apply) else
     have ⟨_, _, x, _⟩ := y.exists_sum_tmul_eq
     tate_eq_zero_of_chi_twist (e ∘ neg_inj.1) (nhds_one_le_map_nearOne Γ ((Filter.Eventually.all
-      (z.2 <|
+      (z.property <|
     x ·)).mono fun g _ ↦ by simpa [Λ, *, Finset.smul_sum, tensorAction] using congr(Λ $(hy g) z))))
 
 end GRH

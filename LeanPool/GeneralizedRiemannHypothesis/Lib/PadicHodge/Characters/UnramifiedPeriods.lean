@@ -52,11 +52,11 @@ lemma eval₂_eq_zero_of_pos_pow {K A n} [Field K] [Ring A] {g : K →+* A} {α 
       (IsAlgebraic.of_finite K _).exists_coeff_ne_zero_and_aeval_eq_zero y
     simp_rw [aeval_eq_sum_range, ← map_pow] at z
     apply_fun lift (.mkPiAlgebraFin ..) ∘ₗ PiTensorProduct.map fun i ↦
-      .coprod .id (Algebra.linearMap K Z) ∘ₗ .mulLeft K (S, -α i) ∘ₗ AlgHom.toLinearMap
-      ⟨lift _ (aeval (T, a i)).toRingHom (by
-        simp [*, q, mem_span_singleton', aeval_prod_apply, eval_prod,
-          Finset.prod_eq_zero (mem_univ i)]),
-        aeval_C _⟩ at z
+      .coprod .id (Algebra.linearMap K Z) ∘ₗ .mulLeft K (S, -α i) ∘ₗ AlgHom.toLinearMap {
+        toRingHom := lift _ (aeval (T, a i)).toRingHom (by
+          simp [*, q, mem_span_singleton', aeval_prod_apply, eval_prod,
+            Finset.prod_eq_zero (mem_univ i)])
+        commutes' := aeval_C _ } at z
     simp_all [sum_range_succ', ← List.prod_ofFn, map_list_prod, Function.comp_def, sub_eq_add_neg]
   all_goals simp_all [Z, Subring.mem_centralizer_iff, ← map_mul, mul_comm, Subtype.ext_iff]
 
@@ -354,7 +354,8 @@ lemma isPotCrys_of_unramified_char [Algebra (PadicAlgCl p) T] [IsScalarTower ℤ
     (by ext; simp [Submodule.mem_span_of_mem, D])))
   use S, ?_, fun s k w ↦ ⟨S, (cancel_right Z).1 ?_⟩ <;> ext γ
   · simpa using y.exists_finset.elim fun S Y ↦ (exists_gp_eq_algHom γ).elim fun s r ↦
-      (jump_twist_of_period (v := 0) (ν ·⁻¹ |>.1) (hy.map (Θ γ)).ne_zero (K.mp ((S.eventually_all.2
+      (jump_twist_of_period (v := 0) (ν ·⁻¹ |>.val) (hy.map (Θ γ)).ne_zero
+          (K.mp ((S.eventually_all.2
       fun i _ ↦ eventually_nearOne_apply_eq Γ (s i.2)).mono fun g l ⟨o, h, k⟩ ↦ by
       simpa +contextual [Θ, *] using congr(Θ γ $h).symm)) (by simp [e])).symm
   · simp [linearFrob_apply, P _ s, *]
