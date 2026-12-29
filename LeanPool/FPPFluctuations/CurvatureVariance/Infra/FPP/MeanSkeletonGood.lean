@@ -55,7 +55,7 @@ theorem exists_good_skeleton {X : Vertex m} (π : (latticeGraph m).Walk 0 X) (h�
   have hqK' : q ≤ K := hqK.trans (max_le hK hK1)
   refine ⟨q, d, Finset.mem_Icc.mpr ⟨hq, hqK'⟩, ?_, ?_, ?_, ?_⟩
   · intro j
-    simpa [d, point_sub] using hup j j.2
+    simpa [d, point_sub] using hup j j.isLt
   · rw [← skelVert_self, hsk q le_rfl, hvq]
   · intro j hj
     simpa [d, point_sub] using hlo j hj

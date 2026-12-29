@@ -98,7 +98,7 @@ theorem finite_edgesWithin_candidateBox (t : ℝ) (L : ℕ) (_hL : 1 ≤ L) (i�
   have he' : ∀ v ∈ (e : Sym2 (Vertex 1)), v ∈ V := he.2
   generalize heq : (e : Sym2 (Vertex 1)) = s at he' ⊢
   induction s using Sym2.ind with
-  | h u v =>
+  | mk u v =>
     exact ⟨(u, v), ⟨he' _ (Sym2.mem_mk_left _ _), he' _ (Sym2.mem_mk_right _ _)⟩, rfl⟩
 
 theorem gluedField_apply_of_mem (t : ℝ) (L : ℕ) (i₀ y₀ : ℤ) (ℓ K : ℕ) (w R : ℝ) (ω : Config 1)

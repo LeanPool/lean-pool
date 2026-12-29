@@ -152,30 +152,33 @@ private theorem regMean_exception_bound {Ω : Type} [MeasurableSpace Ω] (P : Me
   rw [show B * n ^ (k * 2) * (H * (n ^ (k * 2))⁻¹) = B * H by
     field_simp, Real.mul_rpow hB hH]
 
-/-- The rounded strip trial gives all positive-part moments and a negative trial
-of uniformly positive probability. The width threshold is independent of the moment order. -/
-theorem positive_origin_trial_bounds (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (g c J L : ℝ) (hg : 0 < g) (hc : 0 < c) (hJ : 0 < J) (hL : 0 < L)
-    (N₀ : ℕ)
-    (hgrowth : ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ n : ℕ, 1 ≤ n →
-      g * (n : ℝ) ^ (1 / 4 : ℝ) ≤ scaleR μ n t)
-    (hupper : ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ n : ℕ, 1 ≤ n → ∀ u : ℝ, 1 ≤ u →
+/-- The statement assumed as `hupper` in `positive_origin_trial_bounds`. -/
+private abbrev PositiveOriginTrialBoundsHupper (P : Measure (Config 1)) (μ : PtNorm 1)
+    (J : ℝ) : Prop :=
+    ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ n : ℕ, 1 ≤ n → ∀ u : ℝ, 1 ≤ u →
       P {ω | J * u ^ 2 * scaleR μ n t <
           |(passageTime ω 0 (vtx n (round ((n : ℝ) * t))) : ℝ) - n * slopeCost μ t|} ≤
-        ENNReal.ofReal (Real.exp (-u)))
-    (hlower : ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ n : ℕ, N₀ ≤ n →
+        ENNReal.ofReal (Real.exp (-u))
+
+/-- The statement assumed as `hlower` in `positive_origin_trial_bounds`. -/
+private abbrev PositiveOriginTrialBoundsHlower (P : Measure (Config 1)) (μ : PtNorm 1)
+    (c : ℝ) (N₀ : ℕ) : Prop :=
+    ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ n : ℕ, N₀ ≤ n →
       ENNReal.ofReal c ≤
         P {ω | (passageTime ω 0 (vtx n (round ((n : ℝ) * t))) : ℝ) <
-          n * slopeCost μ t - c * scaleR μ n t})
-    (hcmp : ∀ v : ℝ, ∃ H : ℝ, 0 < H ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ n : ℕ, 2 ≤ n →
+          n * slopeCost μ t - c * scaleR μ n t}
+
+/-- The statement assumed as `hcmp` in `positive_origin_trial_bounds`. -/
+private abbrev PositiveOriginTrialBoundsHcmp (P : Measure (Config 1)) (L : ℝ) : Prop :=
+    ∀ v : ℝ, ∃ H : ℝ, 0 < H ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ n : ℕ, 2 ≤ n →
       P {ω | (passageTime ω 0 (vtx n (round ((n : ℝ) * t))) : ℝ≥0∞) +
             ENNReal.ofReal (L * Real.log n ^ L) <
           stripTime 0 n ω 0 (vtx n (round ((n : ℝ) * t)))} ≤
-        ENNReal.ofReal (H * (n : ℝ) ^ (-v)))
-    (hfinite : ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ n : ℕ, 2 ≤ n →
-      ∀ᵐ ω ∂P, regFlat μ t (deriv (slopeCost μ) t) 0 n 0 ω ≠ ⊥) :
+        ENNReal.ofReal (H * (n : ℝ) ^ (-v))
+
+/-- The conclusion of `positive_origin_trial_bounds`. -/
+private abbrev PositiveOriginTrialBoundsConclusion (P : Measure (Config 1))
+    (μ : PtNorm 1) (c : ℝ) : Prop :=
     ∃ N : ℕ, 2 ≤ N ∧
       (∀ k : ℕ, ∃ B : ℝ, 0 < B ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ n : ℕ, N ≤ n →
         let X := fun ω => (regFlat μ t (deriv (slopeCost μ) t) 0 n 0 ω).toReal
@@ -183,7 +186,61 @@ theorem positive_origin_trial_bounds (F : Measure ℝ≥0) [IsProbabilityMeasure
           ENNReal.ofReal (B * scaleR μ n t ^ k)) ∧
       ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ n : ℕ, N ≤ n →
         ENNReal.ofReal (c / 2) ≤ P {ω |
-          (regFlat μ t (deriv (slopeCost μ) t) 0 n 0 ω).toReal < -(c / 2 * scaleR μ n t)} := by
+          (regFlat μ t (deriv (slopeCost μ) t) 0 n 0 ω).toReal < -(c / 2 * scaleR μ n t)}
+
+private theorem positive_origin_trial_bounds_core_hdata (μ : PtNorm (1 : ℕ)) (g c L : ℝ)
+    (hg : (0 : ℝ) < g) (hc : (0 : ℝ) < c) (hL : (0 : ℝ) < L) (N₀ : ℕ)
+    (hgrowth : ∀ (t : ℝ), |t| ≤ (5 / 4 : ℝ) → ∀ (n : ℕ), (1 : ℕ) ≤ n → g * (↑n : ℝ) ^ (1 / 4 : ℝ)
+        ≤ scaleR μ (↑n : ℝ) t) (H₀ : ℝ) :
+    let R : ℝ := ((↑μ : Seminorm ℝ (Pt (1 : ℕ))) : Pt (1 : ℕ) → ℝ) (pt2 (0 : ℝ) (1 : ℝ)) / (2 : ℝ)
+    ∀ (N₁ : ℕ)
+      (_hN₁ : ∀ (n : ℕ), N₁ ≤ n → (2 : ℕ) ≤ n → L * Real.log (↑n : ℝ) ^ L + R ≤ c / (2 : ℝ) * (g *
+          (↑n : ℝ) ^ (1 / 4 : ℝ)) ∧ H₀ * (↑n : ℝ) ^ (-8 : ℝ) ≤ c / (2 : ℝ)),
+    let N : ℕ := max (2 : ℕ) (max N₀ N₁)
+    ∀ (_hN : (2 : ℕ) ≤ N) (t : ℝ) (_ht : |t| ≤ (5 / 4 : ℝ)) (n : ℕ) (_hn : N ≤ n),
+    let y := round ((↑n : ℝ) * t);
+        let q := scaleR μ (↑n : ℝ) t;
+        let ℓ := regLinear μ t (deriv (slopeCost μ) t) (0 : Vertex (1 : ℕ)) (vtx (↑n : ℤ) y);
+        let err := L * Real.log (↑n : ℝ) ^ L;
+        let E := {ω : Config (1 : ℕ) | (↑(passageTime ω (0 : Vertex (1 : ℕ)) (vtx (↑n : ℤ) y)) :
+            ℝ≥0∞) + ENNReal.ofReal err < stripTime (0 : ℤ) (↑n : ℤ) ω (0 : Vertex (1 : ℕ)) (vtx
+            (↑n : ℤ) y)};
+        g ≤ q ∧ |ℓ - (↑n : ℝ) * slopeCost μ t| ≤ R ∧ err + R ≤ c / (2 : ℝ) * q ∧ ∀ ω ∉ E,
+        (stripTime (0 : ℤ) (↑n : ℤ) ω (0 : Vertex (1 : ℕ)) (vtx (↑n : ℤ) y)).toReal ≤
+        (↑(passageTime ω (0 : Vertex (1 : ℕ)) (vtx (↑n : ℤ) y)) : ℝ) + err := by
+  intro R N₁ hN₁ N hN t ht n hn
+  have hn₂ := hN.trans hn
+  have hn₁ : 1 ≤ n := by omega
+  have hnR : (1 : ℝ) ≤ n := by exact_mod_cast hn₁
+  have hb := hgrowth t ht n hn₁
+  refine ⟨(le_mul_of_one_le_right hg.le (Real.one_le_rpow hnR (by norm_num))).trans hb,
+    regMean_round_charge μ t n, ?_, ?_⟩
+  · exact (hN₁ n (le_trans (le_max_right N₀ N₁) ((le_max_right 2 _).trans hn)) hn₂).1.trans
+      (mul_le_mul_of_nonneg_left hb (by positivity))
+  · intro ω hw
+    have herr : 0 ≤ L * Real.log n ^ L := by positivity
+    have he : stripTime 0 n ω 0 (vtx n (round ((n : ℝ) * t))) ≤
+        (passageTime ω 0 (vtx n (round ((n : ℝ) * t))) : ℝ≥0∞) +
+          ENNReal.ofReal (L * Real.log n ^ L) := le_of_not_gt hw
+    have hfin : (passageTime ω 0 (vtx n (round ((n : ℝ) * t))) : ℝ≥0∞) +
+        ENNReal.ofReal (L * Real.log n ^ L) ≠ ⊤ :=
+      ENNReal.add_ne_top.mpr ⟨ENNReal.coe_ne_top, ENNReal.ofReal_ne_top⟩
+    simpa only [ENNReal.toReal_add ENNReal.coe_ne_top ENNReal.ofReal_ne_top,
+      ENNReal.coe_toReal, ENNReal.toReal_ofReal herr] using ENNReal.toReal_mono hfin he
+
+/-- The proof of `positive_origin_trial_bounds`, stated with names for its long hypotheses and its
+conclusion. -/
+private theorem positive_origin_trial_bounds_core (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F) (μ : PtNorm 1)
+    (g c J L : ℝ) (hg : 0 < g) (hc : 0 < c) (hJ : 0 < J) (hL : 0 < L) (N₀ : ℕ)
+    (hgrowth : ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ n : ℕ, 1 ≤ n →
+      g * (n : ℝ) ^ (1 / 4 : ℝ) ≤ scaleR μ n t) (hupper : PositiveOriginTrialBoundsHupper P μ J)
+    (hlower : PositiveOriginTrialBoundsHlower P μ c N₀) (hcmp : PositiveOriginTrialBoundsHcmp P L)
+    (hfinite : ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ n : ℕ, 2 ≤ n →
+      ∀ᵐ ω ∂P, regFlat μ t (deriv (slopeCost μ) t) 0 n 0 ω ≠ ⊥) :
+    PositiveOriginTrialBoundsConclusion P μ c := by
+  unfold PositiveOriginTrialBoundsConclusion
   obtain ⟨H₀, hH₀, hcmp₀⟩ := hcmp 8
   let R := μ.1 (pt2 0 1) / 2
   have hR : 0 ≤ R := div_nonneg (apply_nonneg _ _) (by norm_num)
@@ -200,24 +257,8 @@ theorem positive_origin_trial_bounds (F : Measure ℝ≥0) [IsProbabilityMeasure
       g ≤ q ∧ |ℓ - n * slopeCost μ t| ≤ R ∧ err + R ≤ c / 2 * q ∧
         ∀ ω ∉ E, (stripTime 0 n ω 0 (vtx n y)).toReal ≤
           (passageTime ω 0 (vtx n y) : ℝ) + err := by
-    have hn₂ := hN.trans hn
-    have hn₁ : 1 ≤ n := by omega
-    have hnR : (1 : ℝ) ≤ n := by exact_mod_cast hn₁
-    have hb := hgrowth t ht n hn₁
-    refine ⟨(le_mul_of_one_le_right hg.le (Real.one_le_rpow hnR (by norm_num))).trans hb,
-      regMean_round_charge μ t n, ?_, ?_⟩
-    · exact (hN₁ n (le_trans (le_max_right N₀ N₁) ((le_max_right 2 _).trans hn)) hn₂).1.trans
-        (mul_le_mul_of_nonneg_left hb (by positivity))
-    · intro ω hw
-      have herr : 0 ≤ L * Real.log n ^ L := by positivity
-      have he : stripTime 0 n ω 0 (vtx n (round ((n : ℝ) * t))) ≤
-          (passageTime ω 0 (vtx n (round ((n : ℝ) * t))) : ℝ≥0∞) +
-            ENNReal.ofReal (L * Real.log n ^ L) := le_of_not_gt hw
-      have hfin : (passageTime ω 0 (vtx n (round ((n : ℝ) * t))) : ℝ≥0∞) +
-          ENNReal.ofReal (L * Real.log n ^ L) ≠ ⊤ :=
-        ENNReal.add_ne_top.mpr ⟨ENNReal.coe_ne_top, ENNReal.ofReal_ne_top⟩
-      simpa only [ENNReal.toReal_add ENNReal.coe_ne_top ENNReal.ofReal_ne_top,
-        ENNReal.coe_toReal, ENNReal.toReal_ofReal herr] using ENNReal.toReal_mono hfin he
+    exact positive_origin_trial_bounds_core_hdata μ g c L hg hc hL N₀ hgrowth H₀ N₁ hN₁ hN t ht n
+      hn
   refine ⟨N, hN, ?_, ?_⟩
   · intro k
     obtain ⟨H, hH, hcmpk⟩ := hcmp (k * 2 : ℕ)
@@ -379,5 +420,40 @@ theorem positive_origin_trial_bounds (F : Measure ℝ≥0) [IsProbabilityMeasure
       ring
     rw [ht] at h
     exact (ENNReal.add_le_add_iff_right ENNReal.ofReal_ne_top).mp h
+
+/-- The rounded strip trial gives all positive-part moments and a negative trial
+of uniformly positive probability. The width threshold is independent of the moment order. -/
+theorem positive_origin_trial_bounds (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (g c J L : ℝ) (hg : 0 < g) (hc : 0 < c) (hJ : 0 < J) (hL : 0 < L)
+    (N₀ : ℕ)
+    (hgrowth : ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ n : ℕ, 1 ≤ n →
+      g * (n : ℝ) ^ (1 / 4 : ℝ) ≤ scaleR μ n t)
+    (hupper : ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ n : ℕ, 1 ≤ n → ∀ u : ℝ, 1 ≤ u →
+      P {ω | J * u ^ 2 * scaleR μ n t <
+          |(passageTime ω 0 (vtx n (round ((n : ℝ) * t))) : ℝ) - n * slopeCost μ t|} ≤
+        ENNReal.ofReal (Real.exp (-u)))
+    (hlower : ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ n : ℕ, N₀ ≤ n →
+      ENNReal.ofReal c ≤
+        P {ω | (passageTime ω 0 (vtx n (round ((n : ℝ) * t))) : ℝ) <
+          n * slopeCost μ t - c * scaleR μ n t})
+    (hcmp : ∀ v : ℝ, ∃ H : ℝ, 0 < H ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ n : ℕ, 2 ≤ n →
+      P {ω | (passageTime ω 0 (vtx n (round ((n : ℝ) * t))) : ℝ≥0∞) +
+            ENNReal.ofReal (L * Real.log n ^ L) <
+          stripTime 0 n ω 0 (vtx n (round ((n : ℝ) * t)))} ≤
+        ENNReal.ofReal (H * (n : ℝ) ^ (-v)))
+    (hfinite : ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ n : ℕ, 2 ≤ n →
+      ∀ᵐ ω ∂P, regFlat μ t (deriv (slopeCost μ) t) 0 n 0 ω ≠ ⊥) :
+    ∃ N : ℕ, 2 ≤ N ∧
+      (∀ k : ℕ, ∃ B : ℝ, 0 < B ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ n : ℕ, N ≤ n →
+        let X := fun ω => (regFlat μ t (deriv (slopeCost μ) t) 0 n 0 ω).toReal
+        (∫⁻ ω, ENNReal.ofReal ((max 0 (X ω)) ^ k) ∂P) ≤
+          ENNReal.ofReal (B * scaleR μ n t ^ k)) ∧
+      ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ n : ℕ, N ≤ n →
+        ENNReal.ofReal (c / 2) ≤ P {ω |
+          (regFlat μ t (deriv (slopeCost μ) t) 0 n 0 ω).toReal < -(c / 2 * scaleR μ n t)} :=
+  positive_origin_trial_bounds_core F hexp P hP μ g c J L hg hc hJ hL N₀ hgrowth hupper hlower
+    hcmp hfinite
 
 end FPPCurvature

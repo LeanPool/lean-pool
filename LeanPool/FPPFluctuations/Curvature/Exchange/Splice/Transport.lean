@@ -31,7 +31,7 @@ theorem splice_layerOf_shift {L : ℕ} (hL : 0 < L) (k v : ℤ) (x : Edge 1) :
   have hn : (L : ℤ) ≠ 0 := by omega
   obtain ⟨e, he⟩ := x
   induction e using Sym2.ind with
-  | h u w =>
+  | mk u w =>
     have hm : min (u.1 + k * L) (w.1 + k * L) = min u.1 w.1 + k * L := by omega
     change min (u.1 + k * L) (w.1 + k * L) / (L : ℤ) =
       min u.1 w.1 / (L : ℤ) + k ∧

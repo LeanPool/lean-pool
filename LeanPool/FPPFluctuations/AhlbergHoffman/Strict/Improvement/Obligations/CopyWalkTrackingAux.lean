@@ -40,8 +40,8 @@ original walk.
 -/
 theorem tracking_translateWalk (n : ℕ+) (d : Plane) (p : ParametrizedWalk) (z : ℤ × ℤ) (u : ℝ) :
     (1 / (n : ℝ)) • walkPoint (translateWalk p z) u - (1 / (n : ℝ)) • toPlane z -
-        (translateWalk p z).1.2 u • d =
-      (1 / (n : ℝ)) • walkPoint p u - p.1.2 u • d := by
+        (translateWalk p z).val.2 u • d =
+      (1 / (n : ℝ)) • walkPoint p u - p.val.2 u • d := by
   rw [walkPoint_translateWalk, smul_add]
   show _ = _
   abel

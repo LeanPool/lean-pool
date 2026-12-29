@@ -229,10 +229,10 @@ block events of probability at most `q ≤ 392^{-16}`. Then the shape theorem is
 be `μ(1, b)`; the slopes `aL ≤ aR` enter only through the scale conditions and the block events. -/
 theorem false_of_chunkHyp {P : Measure Config} [IsProbabilityMeasure P] {F : Measure ℝ≥0}
     [IsProbabilityMeasure F] (hP : IsIIDWeights P F) (hF : ∀ x, F {x} = 0) {μ : PlaneNorm}
-    (hμ : IsShapeNorm P μ) (H : ChunkHyp (μ.1 (dirVec b)) aL aR b L s η K) {q : ℝ≥0∞}
+    (hμ : IsShapeNorm P μ) (H : ChunkHyp (μ.val (dirVec b)) aL aR b L s η K) {q : ℝ≥0∞}
     (hq0 : q ≤ (((1 / 392 : ℝ≥0) ^ 16 : ℝ≥0) : ℝ≥0∞))
-    (hq : ∀ p, P (pathEvent (famBlock (μ.1 (dirVec b)) aL aR b L s η K p)) ≤ q) : False := by
-  set m₀ := μ.1 (dirVec b) with hm₀
+    (hq : ∀ p, P (pathEvent (famBlock (μ.val (dirVec b)) aL aR b L s η K p)) ≤ q) : False := by
+  set m₀ := μ.val (dirVec b) with hm₀
   set a := (aL + aR) / 2 with ha
   have hs1 : 1 ≤ s := by have := H.hs; omega
   have hBC := ae_eventually_notMem_chunkEvent H hP hF hq0 hq
@@ -244,14 +244,14 @@ theorem false_of_chunkHyp {P : Measure Config} [IsProbabilityMeasure P] {F : Mea
   set ε : ℝ := A / (16 * L) with hε
   have hεpos : 0 < ε := by positivity
   -- the shape theorem along `(t, ⌊bt⌋)`
-  have hshape : ∀ᶠ t : ℕ in atTop, |(passageTime ω 0 (zt b t) : ℝ) - μ.1 (toPlane (zt b t))| /
+  have hshape : ∀ᶠ t : ℕ in atTop, |(passageTime ω 0 (zt b t) : ℝ) - μ.val (toPlane (zt b t))| /
       ‖toPlane (zt b t)‖ < ε := by
     have ht : Tendsto (zt b) atTop cofinite := by
       rw [← Nat.cofinite_eq_atTop]; exact (zt_injective b).tendsto_cofinite
     exact (hω2.comp ht) (Iio_mem_nhds hεpos)
   obtain ⟨t₀, ht₀⟩ := eventually_atTop.1 hshape
-  set C₀ : ℝ := μ.1 e1 + 1 + |a| + ε with hC₀
-  have hC₀pos : 0 ≤ C₀ := by have := apply_nonneg μ.1 e1; positivity
+  set C₀ : ℝ := μ.val e1 + 1 + |a| + ε with hC₀
+  have hC₀pos : 0 ≤ C₀ := by have := apply_nonneg μ.val e1; positivity
   set t : ℕ := t₀ + 1 + 2 * L * (N₀ + 1) + ⌈(16 * L * C₀ + 8 * A * L + A) / (2 * A)⌉₊ with htdef
   have ht1 : 1 ≤ t := by omega
   have htbig : (16 * L * C₀ + 8 * A * L + A) ≤ 2 * A * t := by
@@ -296,9 +296,9 @@ theorem false_of_chunkHyp {P : Measure Config} [IsProbabilityMeasure P] {F : Mea
     omega
   rw [div_lt_iff₀ hnpos] at hsh
   have hnorm := norm_toPlane_zt_le H.hb t
-  have hmu := seminorm_toPlane_zt_le (b := b) μ.1 t
+  have hmu := seminorm_toPlane_zt_le (b := b) μ.val t
   have hlin := linZ_zt_ge (b := b) m₀ a t
-  have hT : (passageTime ω 0 (zt b t) : ℝ) ≤ μ.1 (toPlane (zt b t)) + ε * (2 * t + 1) := by
+  have hT : (passageTime ω 0 (zt b t) : ℝ) ≤ μ.val (toPlane (zt b t)) + ε * (2 * t + 1) := by
     have := (abs_lt.1 hsh).2
     nlinarith
   -- combine

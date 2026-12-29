@@ -138,13 +138,9 @@ private theorem far_pair_sum_bound (M n : ℕ) (hn₁ : (1 : ℝ) ≤ n) {δ J �
     _ = ((2 * M + 1 : ℝ) ^ 2 * G) * (n ^ (2 : ℝ) * Real.exp (-(δ / J) * n)) := by ring
     _ ≤ η := hsmall
 
-/-- Each cut outside a physical cone forces a linear-size downward deviation. -/
-theorem sc_tight_loc_far (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
-    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
-    (d H B D η c₀ : ℝ) (hd : 0 < d) (hH : 0 < H) (hB : 0 < B) (hD : 0 < D)
-    (hη : 0 < η) (hc₀ : 0 < c₀) :
+/-- The conclusion of `sc_tight_loc_far`. -/
+private abbrev ScTightLocFarConclusion (P : Measure (Config 1)) (μ : PtNorm 1)
+    (d H B D η c₀ : ℝ) : Prop :=
     ∃ (e₀ : ℝ) (n₀ : ℕ), 0 < e₀ ∧ ∀ (c : ScStripFrame),
       n₀ ≤ c.n → |c.t| ≤ 2 → c₀ * c.Q ≤ c.width μ → c.width μ ≤ e₀ * c.n →
       ∀ (o : Vertex 1) (a : ℤ), 0 ≤ a → (a : ℝ) ≤ H * c.n → ∀ rev : Bool,
@@ -155,7 +151,180 @@ theorem sc_tight_loc_far (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (if rev then c.reduced μ (o + vtx l k) (o + vtx a i)
           (passageTime ω (o + vtx l k) (o + vtx a i) : ℝ)
         else c.reduced μ (o + vtx a i) (o + vtx l k)
-          (passageTime ω (o + vtx a i) (o + vtx l k) : ℝ)) ≤ D} ≤ ENNReal.ofReal η := by
+          (passageTime ω (o + vtx a i) (o + vtx l k) : ℝ)) ≤ D} ≤ ENNReal.ofReal η
+
+private theorem sc_tight_loc_far_core_hE (F : Measure ℝ≥0)
+    (hexp : ∃ (b : ℝ), 0 < b ∧ Integrable (fun (x : ℝ≥0) ↦ Real.exp (b * (↑x : ℝ))) F)
+    (_hatom : (F : Set ℝ≥0 → ℝ≥0∞) {minWeight F} < 1 / 2) (P : Measure (Config 1))
+    [IsProbabilityMeasure P] (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
+    (d H B D : ℝ) (hd : 0 < d) (hH : 0 < H) (C : ℝ)
+    (hconc : ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F → ∀ (x y :
+        Vertex 1), x ≠ y → ∀ (v : ℝ), 1 ≤ v → (P : Set (Config 1) → ℝ≥0∞) {ω : Config 1 | C *
+        (√(‖point y - point x‖ * v) + v) < |(↑(passageTime ω x y) : ℝ) - ∫ (ω' : Config 1),
+        (↑(passageTime ω' x y) : ℝ) ∂P|} ≤ ENNReal.ofReal (Real.exp (-v))) (aux2 : ℝ)
+    (hmean : ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F → ∀ (μ : PtNorm
+        1), IsTimeConstant P μ → ∀ (x y : Vertex 1), x ≠ y → ((↑μ : Seminorm ℝ (Pt 1)) : Pt 1 → ℝ)
+        (point y - point x) ≤ ∫ (ω : Config 1), (↑(passageTime ω x y) : ℝ) ∂P ∧ ∫ (ω : Config 1),
+        (↑(passageTime ω x y) : ℝ) ∂P ≤ ((↑μ : Seminorm ℝ (Pt 1)) : Pt 1 → ℝ) (point y - point x)
+        + aux2 * √‖point y - point x‖ * Real.log (2 + ‖point y - point x‖)) :
+    let e : ℝ := 1 / (1 + 6 * H / d)
+    ∀ (κ : ℝ) (u₀ : ℝ) (_hκ : 0 < κ)
+      (_hgap : ∀ (t u a b : ℝ), |t| ≤ 2 → 0 < u → u ≤ u₀ → 0 ≤ a → e * (|a| + |b|) ≤ |b - t * a| →
+          a * slopeCost μ t + symmSecant μ t u * (b - t * a) + κ * (|a| + |b|) ≤ ((↑μ : Seminorm ℝ
+          (Pt 1)) : Pt 1 → ℝ) (pt2 a b)),
+    let J : ℝ := 1 + (2 * H + 2) * (8 / d)
+    ∀ (_hJ : 0 < J) (δ : ℝ) (_hδ : 0 < δ)
+      (_hscale : ∀ {R r : ℝ}, 0 ≤ r → r ≤ R → C * (√(r * (δ * R)) + δ * R) ≤ κ / 2 * R),
+    let g : ℤ → ℝ := fun (k : ℤ) ↦ Real.exp (-(δ / J) * |(↑k : ℝ)|)
+    ∀ (T : ℝ) (n₀ : ℕ) (_hn₀ : max T (J / δ) ≤ (↑n₀ : ℝ)) (c : ScStripFrame) (_hn : n₀ ≤ c.n)
+      (_ht : |c.t| ≤ 2) (o : Vertex 1) (a : ℤ) (_ha : 0 ≤ a) (_haH : (↑a : ℝ) ≤ H * (↑c.n : ℝ))
+      (rev : Bool),
+    let n : ℝ := (↑c.n : ℝ)
+    let w : ℝ := c.width μ
+    ∀ (_hn₁ : 1 ≤ n) (_hnpos : 0 < n) (_hwpos : 0 < w) (_hu : c.width μ / n ≤ u₀)
+      (_hBw₁ : B * c.width μ ≤ n) (_hBw₂ : B * c.width μ ≤ d * n / 2)
+      (_hDQ : D * c.Q ≤ κ * d * n / 16) (_hnn : (↑n₀ : ℝ) ≤ n) (_hnJ : J / δ ≤ n),
+    let E : ℤ × ℤ → ℤ → Set (Config 1) := fun (il : ℤ × ℤ) (k : ℤ) ↦ {ω : Config 1 |
+        let i := il.1;
+        let l := il.2;
+        let p := o + vtx a i;
+        let q := o + vtx l k;
+        let u := if rev = true then q else p;
+        let v := if rev = true then p else q;
+        0 ≤ l ∧ (↑l : ℝ) ≤ H * n ∧ (if rev = true then l ≤ a else a ≤ l) ∧ |scCoordY c.t w (vtx a
+        i)| ≤ B ∧ d * n < |(↑k : ℝ) - c.t * (↑l : ℝ)| ∧ c.reduced μ u v (↑(passageTime ω u v) : ℝ)
+        ≤ D}
+    let f : ℤ → ℝ := fun (k : ℤ) ↦ Real.exp (-(δ / J) * n) * g k
+    ∀ (il : ℤ × ℤ) (k : ℤ),
+    (P : Set (Config 1) → ℝ≥0∞) (E il k) ≤ ENNReal.ofReal (f k) := by
+  intro e κ u₀ hκ hgap J hJ δ hδ hscale g T n₀ hn₀ c hn ht o a ha haH rev n w hn₁ hnpos hwpos hu
+    hBw₁ hBw₂ hDQ hnn hnJ E f il k
+  obtain ⟨i, l⟩ := il
+  let p := o + vtx a i
+  let q := o + vtx l k
+  let u := if rev then q else p
+  let v := if rev then p else q
+  let z := v - u
+  let A : ℝ := z.1
+  let b : ℝ := z.2 0
+  let S := |A| + |b|
+  by_cases h : 0 ≤ l ∧ (l : ℝ) ≤ H * n ∧ (if rev then l ≤ a else a ≤ l) ∧
+      |scCoordY c.t w (vtx a i)| ≤ B ∧ d * n < |(k : ℝ) - c.t * l|
+  · obtain ⟨hl, hlH, ho, hi, hk⟩ := h
+    have ha₀ : (0 : ℝ) ≤ a := by exact_mod_cast ha
+    have hl₀ : (0 : ℝ) ≤ l := by exact_mod_cast hl
+    have hab : (A = (l : ℝ) - a ∧ b = (k : ℝ) - i) ∨
+        (A = (a : ℝ) - l ∧ b = (i : ℝ) - k) := by
+      cases rev <;> simp [A, b, z, u, v, p, q, vtx, Int.cast_sub]
+    have hA : 0 ≤ A ∧ A ≤ H * n := by
+      cases rev
+      · change a ≤ l at ho
+        have ho' : (a : ℝ) ≤ l := by exact_mod_cast ho
+        simp only [A, z, u, v, Bool.false_eq_true, ite_false, p, q, Prod.fst_sub, Prod.fst_add,
+          vtx, Int.cast_sub, Int.cast_add]
+        constructor <;> linarith only [ho', hlH, ha₀]
+      · change l ≤ a at ho
+        have ho' : (l : ℝ) ≤ a := by exact_mod_cast ho
+        simp only [A, z, u, v, ite_true, p, q, Prod.fst_sub, Prod.fst_add, vtx, Int.cast_sub,
+          Int.cast_add]
+        constructor <;> linarith only [ho', haH, hl₀]
+    have hir : |(i : ℝ) - c.t * a| ≤ B * w := by
+      exact (div_le_iff₀ hwpos).1 (by simpa only [scCoordY, vtx, abs_div, abs_of_pos hwpos] using
+        hi :
+          |(i : ℝ) - c.t * a| / w ≤ B)
+    have hi' : |(i : ℝ)| ≤ (2 * H + 1) * n := calc
+      _ ≤ |(i : ℝ) - c.t * a| + |c.t * a| := by
+        simpa only [sub_add_cancel] using abs_add_le ((i : ℝ) - c.t * a) (c.t * a)
+      _ ≤ (2 * H + 1) * n := by
+        rw [abs_mul, abs_of_nonneg ha₀]
+        have hm := mul_le_mul ht haH ha₀ (by norm_num : (0 : ℝ) ≤ 2)
+        linarith only [hm, hir, hBw₁, show (2 * H + 1) * n = 2 * (H * n) + n by ring]
+    have hki : |(k : ℝ)| ≤ |b| + |(i : ℝ)| := by
+      rcases hab with ⟨_, hb⟩ | ⟨_, hb⟩
+      · rw [hb]
+        simpa only [sub_add_cancel] using abs_add_le ((k : ℝ) - i) (i : ℝ)
+      · rw [hb, abs_sub_comm (i : ℝ)]
+        simpa only [sub_add_cancel] using abs_add_le ((k : ℝ) - i) (i : ℝ)
+    have hres : |b - c.t * A| = |((k : ℝ) - c.t * l) - ((i : ℝ) - c.t * a)| := by
+      rcases hab with ⟨ha', hb⟩ | ⟨ha', hb⟩
+      · rw [ha', hb]; congr 1; ring
+      · rw [ha', hb, abs_sub_comm ((k : ℝ) - c.t * l)]
+        congr 1; ring
+    have hres' : d * n / 2 ≤ |b - c.t * A| := by
+      rw [hres]
+      have hh := abs_sub_abs_le_abs_sub ((k : ℝ) - c.t * l) ((i : ℝ) - c.t * a)
+      linarith only [hh, hk, hir, hBw₂]
+    obtain ⟨hcone, hSJ⟩ := far_geometry hH hd ht hA.1 hA.2 hki hi' hres'
+    have hS : d * n / 4 ≤ S := by
+      have hh := abs_sub b (c.t * A)
+      rw [abs_mul, abs_of_nonneg hA.1] at hh
+      have hm := mul_le_mul_of_nonneg_right ht hA.1
+      dsimp only [S]
+      rw [abs_of_nonneg hA.1]
+      linarith only [hres', hh, hm, abs_nonneg b]
+    have hz : u ≠ v := by
+      intro heq
+      have hzero : z = 0 := sub_eq_zero.mpr heq.symm
+      have hzero' : S = 0 := by simp [S, A, b, hzero]
+      exact (ne_of_gt ((by positivity : 0 < d * n / 4).trans_le hS)) hzero'
+    have hshape := hgap c.t (w / n) A b ht (div_pos hwpos hnpos) hu hA.1 hcone
+    have hnorm : ‖point v - point u‖ ≤ S := by
+      rw [← point_sub]
+      exact sc_tight_loc_norm_le z
+    have hsh : scLinear μ c.t (c.secant μ) (v - u) + κ * S ≤ μ.1 (point v - point u) := by
+      rw [← point_sub, sc_tight_loc_point_coords]
+      exact hshape
+    have hv : 1 ≤ δ * S := by
+      have hj := (div_le_iff₀ hδ).1 hnJ
+      have hsn : n ≤ J * S := by
+        change n + |(k : ℝ)| ≤ J * S at hSJ
+        linarith only [hSJ, abs_nonneg (k : ℝ)]
+      have hh : J ≤ δ * (J * S) := hj.trans (by rw [mul_comm n δ]; gcongr)
+      have h' : J * 1 ≤ J * (δ * S) := by
+        have hreorder : δ * (J * S) = J * (δ * S) := by ring
+        linarith only [hh, hreorder]
+      exact le_of_mul_le_mul_left h' hJ
+    have hsum : D * c.Q ≤ κ * S / 4 :=
+      hDQ.trans (by
+        have hh := mul_le_mul_of_nonneg_left hS hκ.le
+        linarith only [hh, show κ * (d * n / 4) = 4 * (κ * d * n / 16) by ring])
+    refine ((measure_mono ?_).trans (hconc P hP u v hz (δ * S) hv)).trans ?_
+    · intro ω hω
+      have hlow := (hmean P hP μ hμ u v hz).1
+      have hcost : (passageTime ω u v : ℝ) - scLinear μ c.t (c.secant μ) (v - u) ≤ D * c.Q :=
+        (div_le_iff₀ c.hQ).1 hω.2.2.2.2.2
+      have hdev : κ / 2 * S < (∫ ω', (passageTime ω' u v : ℝ) ∂P) -
+          (passageTime ω u v : ℝ) := by
+        have hpos : 0 < κ * S := mul_pos hκ ((by positivity : 0 < d * n / 4).trans_le hS)
+        linarith only [hlow, hsh, hcost, hsum, hpos]
+      exact (hscale (norm_nonneg _) hnorm).trans_lt (hdev.trans_le (by
+        rw [abs_sub_comm]
+        exact le_abs_self _))
+    · apply ENNReal.ofReal_le_ofReal
+      dsimp only [f, g]
+      rw [← Real.exp_add]
+      apply Real.exp_le_exp.mpr
+      have hh : (n + |(k : ℝ)|) / J ≤ S := (div_le_iff₀ hJ).2
+        (by simpa only [mul_comm S J] using hSJ)
+      have hh' := mul_le_mul_of_nonneg_left hh hδ.le
+      linarith only [hh', show δ * ((n + |(k : ℝ)|) / J) =
+        δ / J * n + δ / J * |(k : ℝ)| by ring]
+  · have hEmpty : E (i, l) k = ∅ := by
+      ext ω
+      change (_ ∧ _) ↔ False
+      tauto
+    rw [hEmpty, measure_empty]
+    exact zero_le
+
+/-- The proof of `sc_tight_loc_far`, stated with names for its long hypotheses and its conclusion.
+-/
+private theorem sc_tight_loc_far_core (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (d H B D η c₀ : ℝ)
+    (hd : 0 < d) (hH : 0 < H) (hB : 0 < B) (hD : 0 < D) (hη : 0 < η) (hc₀ : 0 < c₀) :
+    ScTightLocFarConclusion P μ d H B D η c₀ := by
+  unfold ScTightLocFarConclusion
   let hW := assumptionW_of_atom_lt_half F hexp hatom
   obtain ⟨C, hC, hconc⟩ := measure_abs_passageTime_sub_integral_gt_le F hW
   obtain ⟨_, _, hmean⟩ := integral_passageTime_sub_timeConstant_bounds F hW
@@ -205,122 +374,9 @@ theorem sc_tight_loc_far (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       c.reduced μ u v (passageTime ω u v : ℝ) ≤ D}
   let f (k : ℤ) := Real.exp (-(δ / J) * n) * g k
   have hE (il : ℤ × ℤ) (k : ℤ) : P (E il k) ≤ ENNReal.ofReal (f k) := by
-    obtain ⟨i, l⟩ := il
-    let p := o + vtx a i
-    let q := o + vtx l k
-    let u := if rev then q else p
-    let v := if rev then p else q
-    let z := v - u
-    let A : ℝ := z.1
-    let b : ℝ := z.2 0
-    let S := |A| + |b|
-    by_cases h : 0 ≤ l ∧ (l : ℝ) ≤ H * n ∧ (if rev then l ≤ a else a ≤ l) ∧
-        |scCoordY c.t w (vtx a i)| ≤ B ∧ d * n < |(k : ℝ) - c.t * l|
-    · obtain ⟨hl, hlH, ho, hi, hk⟩ := h
-      have ha₀ : (0 : ℝ) ≤ a := by exact_mod_cast ha
-      have hl₀ : (0 : ℝ) ≤ l := by exact_mod_cast hl
-      have hab : (A = (l : ℝ) - a ∧ b = (k : ℝ) - i) ∨
-          (A = (a : ℝ) - l ∧ b = (i : ℝ) - k) := by
-        cases rev <;> simp [A, b, z, u, v, p, q, vtx, Int.cast_sub]
-      have hA : 0 ≤ A ∧ A ≤ H * n := by
-        cases rev
-        · change a ≤ l at ho
-          have ho' : (a : ℝ) ≤ l := by exact_mod_cast ho
-          simp only [A, z, u, v, Bool.false_eq_true, ite_false, p, q, Prod.fst_sub, Prod.fst_add,
-            vtx, Int.cast_sub, Int.cast_add]
-          constructor <;> linarith only [ho', hlH, ha₀]
-        · change l ≤ a at ho
-          have ho' : (l : ℝ) ≤ a := by exact_mod_cast ho
-          simp only [A, z, u, v, ite_true, p, q, Prod.fst_sub, Prod.fst_add, vtx, Int.cast_sub,
-            Int.cast_add]
-          constructor <;> linarith only [ho', haH, hl₀]
-      have hir : |(i : ℝ) - c.t * a| ≤ B * w := by
-        exact (div_le_iff₀ hwpos).1 (by simpa only [scCoordY, vtx, abs_div, abs_of_pos hwpos] using
-          hi :
-            |(i : ℝ) - c.t * a| / w ≤ B)
-      have hi' : |(i : ℝ)| ≤ (2 * H + 1) * n := calc
-        _ ≤ |(i : ℝ) - c.t * a| + |c.t * a| := by
-          simpa only [sub_add_cancel] using abs_add_le ((i : ℝ) - c.t * a) (c.t * a)
-        _ ≤ (2 * H + 1) * n := by
-          rw [abs_mul, abs_of_nonneg ha₀]
-          have hm := mul_le_mul ht haH ha₀ (by norm_num : (0 : ℝ) ≤ 2)
-          linarith only [hm, hir, hBw₁, show (2 * H + 1) * n = 2 * (H * n) + n by ring]
-      have hki : |(k : ℝ)| ≤ |b| + |(i : ℝ)| := by
-        rcases hab with ⟨_, hb⟩ | ⟨_, hb⟩
-        · rw [hb]
-          simpa only [sub_add_cancel] using abs_add_le ((k : ℝ) - i) (i : ℝ)
-        · rw [hb, abs_sub_comm (i : ℝ)]
-          simpa only [sub_add_cancel] using abs_add_le ((k : ℝ) - i) (i : ℝ)
-      have hres : |b - c.t * A| = |((k : ℝ) - c.t * l) - ((i : ℝ) - c.t * a)| := by
-        rcases hab with ⟨ha', hb⟩ | ⟨ha', hb⟩
-        · rw [ha', hb]; congr 1; ring
-        · rw [ha', hb, abs_sub_comm ((k : ℝ) - c.t * l)]
-          congr 1; ring
-      have hres' : d * n / 2 ≤ |b - c.t * A| := by
-        rw [hres]
-        have hh := abs_sub_abs_le_abs_sub ((k : ℝ) - c.t * l) ((i : ℝ) - c.t * a)
-        linarith only [hh, hk, hir, hBw₂]
-      obtain ⟨hcone, hSJ⟩ := far_geometry hH hd ht hA.1 hA.2 hki hi' hres'
-      have hS : d * n / 4 ≤ S := by
-        have hh := abs_sub b (c.t * A)
-        rw [abs_mul, abs_of_nonneg hA.1] at hh
-        have hm := mul_le_mul_of_nonneg_right ht hA.1
-        dsimp only [S]
-        rw [abs_of_nonneg hA.1]
-        linarith only [hres', hh, hm, abs_nonneg b]
-      have hz : u ≠ v := by
-        intro heq
-        have hzero : z = 0 := sub_eq_zero.mpr heq.symm
-        have hzero' : S = 0 := by simp [S, A, b, hzero]
-        exact (ne_of_gt ((by positivity : 0 < d * n / 4).trans_le hS)) hzero'
-      have hshape := hgap c.t (w / n) A b ht (div_pos hwpos hnpos) hu hA.1 hcone
-      have hnorm : ‖point v - point u‖ ≤ S := by
-        rw [← point_sub]
-        exact sc_tight_loc_norm_le z
-      have hsh : scLinear μ c.t (c.secant μ) (v - u) + κ * S ≤ μ.1 (point v - point u) := by
-        rw [← point_sub, sc_tight_loc_point_coords]
-        exact hshape
-      have hv : 1 ≤ δ * S := by
-        have hj := (div_le_iff₀ hδ).1 hnJ
-        have hsn : n ≤ J * S := by
-          change n + |(k : ℝ)| ≤ J * S at hSJ
-          linarith only [hSJ, abs_nonneg (k : ℝ)]
-        have hh : J ≤ δ * (J * S) := hj.trans (by rw [mul_comm n δ]; gcongr)
-        have h' : J * 1 ≤ J * (δ * S) := by
-          have hreorder : δ * (J * S) = J * (δ * S) := by ring
-          linarith only [hh, hreorder]
-        exact le_of_mul_le_mul_left h' hJ
-      have hsum : D * c.Q ≤ κ * S / 4 :=
-        hDQ.trans (by
-          have hh := mul_le_mul_of_nonneg_left hS hκ.le
-          linarith only [hh, show κ * (d * n / 4) = 4 * (κ * d * n / 16) by ring])
-      refine ((measure_mono ?_).trans (hconc P hP u v hz (δ * S) hv)).trans ?_
-      · intro ω hω
-        have hlow := (hmean P hP μ hμ u v hz).1
-        have hcost : (passageTime ω u v : ℝ) - scLinear μ c.t (c.secant μ) (v - u) ≤ D * c.Q :=
-          (div_le_iff₀ c.hQ).1 hω.2.2.2.2.2
-        have hdev : κ / 2 * S < (∫ ω', (passageTime ω' u v : ℝ) ∂P) -
-            (passageTime ω u v : ℝ) := by
-          have hpos : 0 < κ * S := mul_pos hκ ((by positivity : 0 < d * n / 4).trans_le hS)
-          linarith only [hlow, hsh, hcost, hsum, hpos]
-        exact (hscale (norm_nonneg _) hnorm).trans_lt (hdev.trans_le (by
-          rw [abs_sub_comm]
-          exact le_abs_self _))
-      · apply ENNReal.ofReal_le_ofReal
-        dsimp only [f, g]
-        rw [← Real.exp_add]
-        apply Real.exp_le_exp.mpr
-        have hh : (n + |(k : ℝ)|) / J ≤ S := (div_le_iff₀ hJ).2
-          (by simpa only [mul_comm S J] using hSJ)
-        have hh' := mul_le_mul_of_nonneg_left hh hδ.le
-        linarith only [hh', show δ * ((n + |(k : ℝ)|) / J) =
-          δ / J * n + δ / J * |(k : ℝ)| by ring]
-    · have hEmpty : E (i, l) k = ∅ := by
-        ext ω
-        change (_ ∧ _) ↔ False
-        tauto
-      rw [hEmpty, measure_empty]
-      exact zero_le
+    exact sc_tight_loc_far_core_hE F hexp hatom P hP μ hμ d H B D hd hH C hconc _ hmean κ u₀ hκ
+      hgap hJ δ hδ hscale T n₀ hn₀ c hn ht o a ha haH rev hn₁ hnpos hwpos hu hBw₁ hBw₂ hDQ hnn hnJ
+      il k
   refine (measure_mono ?_).trans ((sc_tight_loc_measure_finset_iUnion P (I ×ˢ I) E f
     (fun k => mul_nonneg (Real.exp_nonneg _) (hg k)) (hgS.mul_left _) (fun il _ k =>
       hE il k)).trans ?_)
@@ -352,5 +408,25 @@ theorem sc_tight_loc_far (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     refine ⟨hl, hlH, ho, hi, hk, ?_⟩
     cases rev <;> exact hcost
   · exact ENNReal.ofReal_le_ofReal (far_pair_sum_bound M c.n hn₁ g hG (hT n hnT).le)
+
+/-- Each cut outside a physical cone forces a linear-size downward deviation. -/
+theorem sc_tight_loc_far (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
+    (d H B D η c₀ : ℝ) (hd : 0 < d) (hH : 0 < H) (hB : 0 < B) (hD : 0 < D)
+    (hη : 0 < η) (hc₀ : 0 < c₀) :
+    ∃ (e₀ : ℝ) (n₀ : ℕ), 0 < e₀ ∧ ∀ (c : ScStripFrame),
+      n₀ ≤ c.n → |c.t| ≤ 2 → c₀ * c.Q ≤ c.width μ → c.width μ ≤ e₀ * c.n →
+      ∀ (o : Vertex 1) (a : ℤ), 0 ≤ a → (a : ℝ) ≤ H * c.n → ∀ rev : Bool,
+      P {ω | ∃ i l k : ℤ, 0 ≤ l ∧ (l : ℝ) ≤ H * c.n ∧
+        (if rev then l ≤ a else a ≤ l) ∧
+        |scCoordY c.t (c.width μ) (vtx a i)| ≤ B ∧
+        d * c.n < |(k : ℝ) - c.t * l| ∧
+        (if rev then c.reduced μ (o + vtx l k) (o + vtx a i)
+          (passageTime ω (o + vtx l k) (o + vtx a i) : ℝ)
+        else c.reduced μ (o + vtx a i) (o + vtx l k)
+          (passageTime ω (o + vtx a i) (o + vtx l k) : ℝ)) ≤ D} ≤ ENNReal.ofReal η :=
+  sc_tight_loc_far_core F hexp hatom P hP μ hμ d H B D η c₀ hd hH hB hD hη hc₀
 
 end FPPLattice

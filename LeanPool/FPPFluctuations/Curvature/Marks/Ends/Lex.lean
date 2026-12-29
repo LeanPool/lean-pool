@@ -158,7 +158,7 @@ RSample)
     walkCutHeight L i W.walk = walkCutHeight L i V.walk := by
   obtain ⟨e, he⟩ := e
   induction e using Sym2.ind with
-  | h u v =>
+  | mk u v =>
     obtain ⟨hlo, hhi, pW, qW, hwe, hpW, hqW⟩ := ends_split_at_edge W.layered he heW
     obtain ⟨_, _, pV, qV, hve, hpV, hqV⟩ := ends_split_at_edge V.layered he heV
     have hWV := approach_append_overlapping_layer hlo hhi hpW hqV
