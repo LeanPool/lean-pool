@@ -3981,4 +3981,5 @@ public import LeanPool.SunFourSquareCubic.A273568WitnessGroup8
 public import LeanPool.SunFourSquareCubic.A273568WitnessGroup9
 public import LeanPool.SunFourSquareCubic.A273568Witnesses
 public import LeanPool.SunFourSquareCubic.CertificateHex
+public import LeanPool.SunFourSquareCubic.RegenerateCertificates
 public import LeanPool.SunFourSquareCubic.Submission
