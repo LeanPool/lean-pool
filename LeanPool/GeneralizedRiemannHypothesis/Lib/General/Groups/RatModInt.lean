@@ -39,7 +39,7 @@ e^{2πix}. -/
 noncomputable def QZ.expUnit : Multiplicative QZ →* ℂˣ := Circle.toUnits.comp
   (toCircle_addChar.compAddMonoidHom (map _ (.zmultiples 1) (Rat.castHom ℝ) (by simp))).toMonoidHom
 
-lemma QZ.expUnit_eq_one_iff {a} : expUnit a = 1 ↔ a = 1 := a.ind' fun _ ↦ by
+lemma QZ.expUnit_eq_one_iff {a} : expUnit a = 1 ↔ a = 1 := a.ind fun _ ↦ by
   erw [Units.ext_iff, Complex.exp_eq_one_iff, coe_eq_zero_iff]; simp [field, @eq_comm ℂ]; norm_cast
 
 variable [DivisibleBy W ℤ] {a : A} [NeZero n]

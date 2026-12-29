@@ -79,7 +79,7 @@ lemma IsTraceNondeg.of_span_piMat {s} (u : span k (.range s) = ⊤) (e : ∀ g, 
 
 lemma exists_rep_of_trace {s : G →* PiMat k d} (u : span k (.range s) = ⊤) (τ : PiMat k d →ₗ[k] k)
   (c : ∀ x y, τ (x * y) = τ (y * x)) (h : ∀ i, ∃ m : ℕ, τ (piMatrixUnit i) = m) (e : τ 1 = card n) :
-    ∃ r, IsTraceNondeg (n := n) r ∧ ∀ g, (r g).1.trace = τ (s g) := by
+    ∃ r, IsTraceNondeg (n := n) r ∧ ∀ g, (r g).val.trace = τ (s g) := by
   choose m h using h
   have eτ : τ = lsum k _ k (m · • traceLinearMap ..) := by
     ext i a b
@@ -136,13 +136,13 @@ lemma exists_wedderburn (f : H →* G) (h : HasSemiprimeSpan k ρ) (hf :
   have u := MonoidHom.mclosure_range (ρ.comp f) ▸ adjoin_eq_span k _
   have := of_finite k A
   have c g : A ≤ A.comap (MulSemiringAction.toAlgHom k B (toConjAct (ρ.toHomUnits g))) :=
-    adjoin_le fun _ ⟨y, _⟩ ↦ subset_adjoin ((hf.1 _ ⟨y, rfl⟩ g).imp (by aesop))
+    adjoin_le fun _ ⟨y, _⟩ ↦ subset_adjoin ((hf.conj_mem _ ⟨y, rfl⟩ g).imp (by aesop))
   have ⟨size, d, h, ⟨e⟩⟩ := (isSemisimpleRing_iff_jacobson.2
     ((eq_bot_or_exists_atom_le _).resolve_right fun ⟨_, a, l⟩ ↦ a.bot_lt.2 fun (x : A) m ↦
-    x.ext (h _ (span_mono (by simp) (u.le x.2)) fun g ↦ by
+    x.ext (h _ (span_mono (by simp) (u.le x.property)) fun g ↦ by
     simpa [units_smul_def, mul_assoc, Subtype.ext_iff] using (a.2 _ (FG.of_finite.jacobson_smul_lt
       a.1)).le (smul_mem_smul (@Ring.le_comap_jacobson _ _ _ _ (.restrict _ _ _ (c g⁻¹)) ⟨(⟨⟨_, c g
-      ·.2⟩, by aesop⟩)⟩ _ (l m)) m)))).exists_algEquiv_pi_matrix_of_isAlgClosed k
+      ·.property⟩, by aesop⟩)⟩ _ (l m)) m)))).exists_algEquiv_pi_matrix_of_isAlgClosed k
   have e : A ≃ₐ[k] PiMat k d := by
     let equivalences (decideEq : (i : Fin size) → DecidableEq (Fin (d i))) :=
       letI := decideEq
@@ -176,7 +176,8 @@ r = tr φρ, then r(g)P = Pφ(ρ(g)) for some invertible P.
 
 Known result: this is the Brauer–Nesbitt theorem. -/
 lemma IsTraceNondeg.exists_conj_of_trace_eq (h : IsTraceNondeg r) (φ : B →ₐ[k] _) (j :
-  HasSemiprimeSpan k ρ) (t : ∀ g, (r g).1.trace = (φ (ρ g)).trace) : ∃ P : GL n k, ∀ g, (r g).1 *
+  HasSemiprimeSpan k ρ) (t : ∀ g, (r g).val.trace = (φ (ρ g)).trace) : ∃ P : GL n k, ∀ g,
+      (r g).val *
   P = P * φ (ρ g) := have ⟨_, _, _, s, f, _, u, a⟩ :=
     exists_wedderburn (((coeHom _).comp r).prod ρ) (.id G) fun x m ↦ by simp_all [Prod.ext_iff,
     (span_prod_le _ _ (span_mono _ m)).imp (h.hasSemiprimeSpan _) (j _)]
@@ -191,7 +192,7 @@ omit [CharZero k] [IsAlgClosed k] in
 non-degenerate trace form on the span of its image, is continuous as soon as its trace is
 continuous. -/
 lemma IsTraceNondeg.continuous_of_trace [TopologicalSpace k] [IsTopologicalRing k] [TopologicalSpace
-  G] [IsTopologicalGroup G] (h : IsTraceNondeg r) (hc : Continuous (r · |>.1.trace)) :
+  G] [IsTopologicalGroup G] (h : IsTraceNondeg r) (hc : Continuous (r · |>.val.trace)) :
   Continuous r := .of_coeHom_comp (continuous_matrix fun i j ↦ mem_span.1
   (FiniteDimensional.mem_span_of_iInf_ker_le_ker (K := (entryLinearMap k k i j).domRestrict (span
   k (Set.range (r ·)))) (L := fun g ↦ (traceLinearMap .. ∘ₗ .mulRight _ ↑(r g)).domRestrict _)

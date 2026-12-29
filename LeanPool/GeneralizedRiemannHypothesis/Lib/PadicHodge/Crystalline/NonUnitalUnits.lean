@@ -58,7 +58,7 @@ lemma mem_span_fixed {G Γ A V R} [Group G] [Group Γ] [L : Field A] [AddCommGro
 
 /-- If a set s spans K^n over a field K, some invertible n×n matrix has all its columns in s. -/
 lemma exists_GL_col_mem_of_span {K n} [Field K] [Fintype n] s (h : ⊤ ≤ Submodule.span K s) :
-  ∃ U : GL n K, ∀ i, U.1.col i ∈ s := ⟨(Matrix.linearIndependent_col_iff_isUnit.1
+  ∃ U : GL n K, ∀ i, U.val.col i ∈ s := ⟨(Matrix.linearIndependent_col_iff_isUnit.1
   ((Module.Basis.linearIndependent _).comp _ ((Pi.basisFun ..).indexEquiv
   (Module.Basis.ofSpan h)).injective)).unit, fun _ ↦ Module.Basis.ofSpan_subset h ⟨_, rfl⟩⟩
 
