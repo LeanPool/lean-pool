@@ -120,7 +120,7 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
-          fetch-depth: 0
+          fetch-depth: 2147483647
 
       # A push to main outside the queue (such as the generated-metadata
       # commit) makes GitHub rebuild every queued group, but the discarded
@@ -184,7 +184,9 @@ jobs:
           # PRs in that group count here too, so look back to main itself.
           receipts_base="$BASE_SHA"
           if [ -n "$BASE_SHA" ]; then
-            receipts_base=$(git merge-base origin/main HEAD || echo "$BASE_SHA")
+            if git fetch --quiet --no-tags origin main; then
+              receipts_base=$(git merge-base FETCH_HEAD HEAD || echo "$BASE_SHA")
+            fi
           elif [ "$GITHUB_EVENT_NAME" = push ]; then
             # A newer push replaces a waiting run, so this run may be the first
             # for several merges. It picks up the results of all of them.
@@ -373,7 +375,7 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
-          fetch-depth: 0
+          fetch-depth: 2147483647
 
       # No disk cleanup: without the pool build, a runner that starts with about
       # 85 GiB free ends this job with 65.
@@ -588,7 +590,7 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
-          fetch-depth: 0
+          fetch-depth: 2147483647
 
       - name: Free runner disk space
         id: disk-preparation
@@ -982,7 +984,7 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
-          fetch-depth: 0
+          fetch-depth: 2147483647
 
       - name: Free runner disk space
         id: disk-preparation
@@ -1220,7 +1222,7 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
-          fetch-depth: 0
+          fetch-depth: 2147483647
 
       - name: Free runner disk space
         id: disk-preparation
@@ -1592,7 +1594,7 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
-          fetch-depth: 0
+          fetch-depth: 2147483647
 
       - name: Free runner disk space
         id: disk-preparation

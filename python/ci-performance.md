@@ -295,9 +295,16 @@ too. The archives and the fallback, there and in `proof-profile.yml`, can then g
 Packing the projects of a pull request walked the whole build output, for 80 to
 96 seconds. It now visits only those projects.
 
-Fetching less Git history does not help. On the same day a full fetch took 40 to
-54 seconds, a fetch of one commit 43 to 70, and a fetch without old file contents
-90 once the files were written.
+`actions/checkout` fetches every branch when it is asked for all history, and the
+repository has over 1,100. The jobs that need history ask for a depth that no
+history reaches, `2147483647`, which Git reads as "all". They get the complete
+history of the commit under test and no other branch. On December 29, 2026, on an
+Azure machine, that took 33 to 38 seconds instead of 64 to 67. Older commits that a
+step compares with are in that history, or the step fetches them by their ID.
+
+Fetching less history than that does not help: one commit took 37 to 39 seconds,
+because GitHub then has to pack its files anew. A fetch without old file contents
+took one second, and writing the files then 63 to 69 instead of 15.
 
 Documentation retains its separate, integrity-checked SQLite checkpoints. They
 still depend on available cache capacity; this change reduces duplicate data

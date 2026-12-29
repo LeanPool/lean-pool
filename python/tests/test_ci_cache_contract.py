@@ -18,6 +18,8 @@ from lean_pool.workflow_disk import COMPRESSION_SCRIPT
 WORKFLOWS = Path(__file__).resolve().parents[2] / ".github/workflows"
 ACTIONS = WORKFLOWS.parent / "actions"
 RESTORE_POOL = "./.github/actions/restore-pool-build"
+# The largest depth Git knows, which it reads as no limit.
+ALL_HISTORY = 2147483647
 
 
 DEPENDENCY_PIN = (
@@ -637,6 +639,87 @@ def test_assembly_restores_projects_once_and_main_owns_full_cache():
                 key = step["with"]["key"]
                 if key.startswith(("LeanPoolBuild-", "LeanDependencies-")):
                     assert "github.ref == 'refs/heads/main'" in step["if"]
+
+
+@pytest.mark.parametrize(
+    ("workflow", "checkouts"),
+    [
+        ("content-pr-guard.yml", 1),
+        ("docs.yml", 1),
+        ("exposition-verify.yml", 1),
+        ("lean_action_ci.yml", 6),
+        ("python_ci.yml", 1),
+    ],
+)
+def test_checks_fetch_the_history_of_their_own_commit_only(
+    workflow: str, checkouts: int
+) -> None:
+    """Depth 0 fetches over a thousand branches, which takes twice as long."""
+    jobs = yaml.safe_load((WORKFLOWS / workflow).read_text())["jobs"]
+    depths = [
+        step["with"]["fetch-depth"]
+        for job in jobs.values()
+        for step in job.get("steps", [])
+        if "fetch-depth" in step.get("with", {})
+    ]
+    assert depths == [ALL_HISTORY] * checkouts
+
+
+def test_that_history_is_complete_and_leads_back_to_main(tmp_path: Path) -> None:
+    """The depth cuts nothing off, and a queue group still finds where main is."""
+    origin, clone = tmp_path / "origin", tmp_path / "clone"
+
+    def git(root: Path, *arguments: str) -> str:
+        identity = ("-c", "user.name=T", "-c", "user.email=t@example.com")
+        command = ["git", *identity, *arguments]
+        return subprocess.check_output(command, cwd=root, text=True).strip()
+
+    def commit(name: str) -> str:
+        git(origin, "commit", "--quiet", "--allow-empty", "-m", name)
+        return git(origin, "rev-parse", "HEAD")
+
+    for root in (origin, clone):
+        root.mkdir()
+        git(root, "init", "--quiet", "--initial-branch=main")
+    git(origin, "config", "uploadpack.allowAnySHA1InWant", "true")
+    first, main = commit("first"), commit("second")
+    git(origin, "checkout", "--quiet", "-b", "unrelated")
+    unrelated = commit("unrelated")
+    git(origin, "checkout", "--quiet", "-b", "queue", "main")
+    ahead, group = commit("group ahead"), commit("group")
+    git(origin, "checkout", "--quiet", "main")
+    git(clone, "remote", "add", "origin", f"file://{origin}")
+    git(
+        clone,
+        "fetch",
+        "--quiet",
+        "--no-tags",
+        f"--depth={ALL_HISTORY}",
+        "origin",
+        group,
+    )
+    git(clone, "checkout", "--quiet", "--detach", group)
+    assert git(clone, "rev-parse", "--is-shallow-repository") == "false"
+    known = git(clone, "rev-list", "--all", "HEAD").splitlines()
+    assert known == [group, ahead, main, first]
+    assert unrelated not in known
+
+    jobs = yaml.safe_load((WORKFLOWS / "lean_action_ci.yml").read_text())["jobs"]
+    checkers = {step.get("id"): step for step in jobs["plan"]["steps"]}["checkers"]
+    script = checkers["run"].split('echo "revision=$revision" >> "$GITHUB_OUTPUT"')[1]
+    output = tmp_path / "output"
+    subprocess.run(
+        ["bash", "-euo", "pipefail", "-c", script],
+        cwd=clone,
+        env={
+            "PATH": os.environ["PATH"],
+            "BASE_SHA": ahead,
+            "GITHUB_EVENT_NAME": "merge_group",
+            "GITHUB_OUTPUT": str(output),
+        },
+        check=True,
+    )
+    assert output.read_text() == f"receipts_base={main}\n"
 
 
 def test_queue_groups_hand_their_projects_from_pull_request_to_main() -> None:
