@@ -5,6 +5,7 @@ Authors: RuochengYan20, QSMX816
 -/
 module
 
+public import Mathlib.Tactic.NormNum.Prime
 public import LeanPool.SunFourSquareCubic.A273568PanelProof
 public import LeanPool.SunFourSquareCubic.A273568Probe149
 public import LeanPool.SunFourSquareCubic.A273568Panelg149x0x0
@@ -127,7 +128,7 @@ theorem done149 : Complete 149 := by
 
 theorem done181 : Complete 181 := by
   refine conclude (D:=ds181) (by rfl) (by decide) (Int.isCoprime_iff_gcd_eq_one.mpr (by decide))
-    (gives (by decide) proof181) ?_
+    (gives (by norm_num) proof181) ?_
   intro s x hx b r hr
   simp only [Geo.labels,List.mem_cons,List.not_mem_nil,or_false] at hx
   cases s <;> rcases hx with rfl|rfl|rfl|rfl|rfl
@@ -204,7 +205,7 @@ theorem done181 : Complete 181 := by
 
 theorem done241 : Complete 241 := by
   refine conclude (D:=ds241) (by rfl) (by decide) (Int.isCoprime_iff_gcd_eq_one.mpr (by decide))
-    (gives (by decide) proof241) ?_
+    (gives (by norm_num) proof241) ?_
   intro s x hx b r hr
   simp only [Geo.labels,List.mem_cons,List.not_mem_nil,or_false] at hx
   cases s <;> rcases hx with rfl|rfl|rfl|rfl|rfl
