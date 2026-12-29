@@ -71,7 +71,7 @@ noncomputable def normalFormEquiv (hp : φ p = 1) : (LinearMap.ker φ × ℝ) �
   map_smul' c x := by simp [smul_add, smul_smul]
   invFun x := (⟨x - φ x • p, by simp [hp]⟩, φ x)
   left_inv x := by
-    have hx : φ x.1 = 0 := x.1.2
+    have hx : φ x.1 = 0 := x.1.property
     ext <;> simp [hx, hp]
   right_inv x := by simp
 
@@ -152,7 +152,7 @@ theorem PolytopeSet.polytopeSet_facetBase (hQ : PolytopeSet Q) (F : Face Q)
       (LinearMap.fst ℝ _ ℝ ∘ₗ (normalFormEquiv hp).symm.toLinearMap).toAffineMap '' F := by
     ext h
     refine ⟨fun hh ↦ ⟨_, hh, Subtype.ext ?_⟩, ?_⟩
-    · have : φ h = 0 := h.2
+    · have : φ h = 0 := h.property
       simp [this, hp]
     · rintro ⟨x, hx, rfl⟩
       simpa [hF1 x hx] using hx

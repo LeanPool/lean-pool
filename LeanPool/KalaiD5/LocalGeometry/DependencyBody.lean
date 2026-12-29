@@ -185,7 +185,7 @@ theorem polytopeSet_depBody (hp : p ∈ depBody ν) (hpos : ∀ i, 0 < p i) :
     -- A nonzero `t` with coordinate sum `0` has a negative coordinate.
     obtain ⟨i, hi⟩ : ∃ i, (t : ι → ℝ) i < 0 := by
       by_contra! h
-      have hsum := (mem_depDir_iff.1 t.2).2
+      have hsum := (mem_depDir_iff.1 t.property).2
       exact ht (funext fun i ↦ le_antisymm
         ((Finset.sum_eq_zero_iff_of_nonneg fun j _ ↦ h j).1 hsum i (Finset.mem_univ i) ▸ le_rfl)
         (h i))
@@ -217,7 +217,7 @@ theorem polytopeSet_depBody (hp : p ∈ depBody ν) (hpos : ∀ i, 0 < p i) :
       change β i t ≤ 1 at h
       rw [hβ, neg_le, le_div_iff₀ (hpos i)] at h
       linarith
-    have htK := mem_depDir_iff.1 t.2
+    have htK := mem_depDir_iff.1 t.property
     refine ⟨fun i ↦ by simpa using ht i, ?_, ?_⟩
     · simp only [Pi.add_apply, add_smul, Finset.sum_add_distrib, htK.1, hp.2.1, add_zero]
     · simp only [Pi.add_apply, Finset.sum_add_distrib, htK.2, hp.2.2, zero_add]
@@ -279,7 +279,7 @@ theorem exists_mem_zeroSet_eq_of_face (L : Face (depBody ν)) (hL : (L : Set (ι
     ∃ z ∈ (L : Set (ι → ℝ)), {i | z i = 0} = {i | ∀ z' ∈ (L : Set (ι → ℝ)), z' i = 0} := by
   classical
   obtain ⟨z₀, hz₀⟩ := hL
-  have hLK : (L : Set (ι → ℝ)) ⊆ depBody ν := L.isFaceOf.isExtreme.1
+  have hLK : (L : Set (ι → ℝ)) ⊆ depBody ν := L.isFaceOf.isExtreme.subset
   -- for each `i`, a point of `L` that is nonzero at `i` if there is one, and `z₀` otherwise
   let p : Option ι → ι → ℝ := fun o ↦ o.elim z₀ fun i ↦
     if h : ∃ z ∈ (L : Set (ι → ℝ)), z i ≠ 0 then h.choose else z₀
@@ -313,7 +313,7 @@ theorem coe_eq_setOf_forall_zero (L : Face (depBody ν))
     (hL : (L : Set (ι → ℝ)).Nonempty) :
     (L : Set (ι → ℝ)) =
       {z ∈ depBody ν | ∀ i ∈ {i | ∀ z' ∈ (L : Set (ι → ℝ)), z' i = 0}, z i = 0} := by
-  have hLK : (L : Set (ι → ℝ)) ⊆ depBody ν := L.isFaceOf.isExtreme.1
+  have hLK : (L : Set (ι → ℝ)) ⊆ depBody ν := L.isFaceOf.isExtreme.subset
   obtain ⟨z, hzL, hzZ⟩ := exists_mem_zeroSet_eq_of_face ν L hL
   refine Subset.antisymm (fun y hy ↦ ⟨hLK hy, fun i hi ↦ hi y hy⟩) ?_
   rintro μ ⟨hμ, hμZ⟩
@@ -364,13 +364,14 @@ dependency body `K` onto the realized exact zero sets, with inverse `Z ↦ K_Z`.
 noncomputable def depBodyFaceEquiv :
     {L : Face (depBody ν) // (L : Set (ι → ℝ)).Nonempty} ≃
       {Z : Set ι // ∃ z ∈ depBody ν, {i | z i = 0} = Z} where
-  toFun L := ⟨{i | ∀ z ∈ (L.1 : Set (ι → ℝ)), z i = 0}, by
-    obtain ⟨z, hz, hzZ⟩ := exists_mem_zeroSet_eq_of_face ν L.1 L.2
-    exact ⟨z, L.1.isFaceOf.isExtreme.1 hz, hzZ⟩⟩
-  invFun Z := ⟨⟨_, isFaceOf_depBody_zeroFace ν Z.1 Z.2⟩, by
-    obtain ⟨z, hz, hzZ⟩ := Z.2
+  toFun L := ⟨{i | ∀ z ∈ (L.val : Set (ι → ℝ)), z i = 0}, by
+    obtain ⟨z, hz, hzZ⟩ := exists_mem_zeroSet_eq_of_face ν L.val L.property
+    exact ⟨z, L.val.isFaceOf.isExtreme.subset hz, hzZ⟩⟩
+  invFun Z := ⟨⟨_, isFaceOf_depBody_zeroFace ν Z.val Z.property⟩, by
+    obtain ⟨z, hz, hzZ⟩ := Z.property
     exact ⟨z, hz, fun i hi ↦ (Set.ext_iff.1 hzZ i).2 hi⟩⟩
-  left_inv L := Subtype.ext (SetLike.coe_injective (coe_eq_setOf_forall_zero ν L.1 L.2).symm)
+  left_inv L := Subtype.ext (SetLike.coe_injective
+      (coe_eq_setOf_forall_zero ν L.val L.property).symm)
   right_inv := by
     rintro ⟨_, z, hz, rfl⟩
     refine Subtype.ext (Set.ext fun i ↦ ⟨fun h ↦ h z ⟨hz, fun j hj ↦ hj⟩, fun hi y hy ↦ hy.2 i hi⟩)
@@ -394,8 +395,8 @@ theorem depBodyFaceEquiv_subset_iff (L L' : {L : Face (depBody ν) // (L : Set (
       (depBodyFaceEquiv ν L' : Set ι) ⊆ (depBodyFaceEquiv ν L : Set ι) := by
   rw [coe_depBodyFaceEquiv, coe_depBodyFaceEquiv]
   refine ⟨fun h i hi z hz ↦ hi z (h hz), fun h z hz ↦ ?_⟩
-  rw [coe_eq_setOf_forall_zero ν L'.1 L'.2]
-  rw [coe_eq_setOf_forall_zero ν L.1 L.2] at hz
+  rw [coe_eq_setOf_forall_zero ν L'.val L'.property]
+  rw [coe_eq_setOf_forall_zero ν L.val L.property] at hz
   exact ⟨hz.1, fun i hi ↦ hz.2 i (h hi)⟩
 
 end Faces

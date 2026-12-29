@@ -112,36 +112,36 @@ namespace PolytopeSet
 /-- The faces of a face `F` of `P` are the faces of `P` below `F`, via `Face.ofFace`. -/
 private def faceEquivBelow (F : Face P) : Face (F : Set E) ≃ {K : Face P // K ≤ F} where
   toFun K := ⟨F.ofFace K, K.isFaceOf.isExtreme.subset⟩
-  invFun K := ⟨K.1, K.1.isFaceOf.of_subset F.isFaceOf K.2⟩
+  invFun K := ⟨K.val, K.val.isFaceOf.of_subset F.isFaceOf K.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
 private theorem coe_faceEquivBelow (F : Face P) (K : Face (F : Set E)) :
-    (((faceEquivBelow F K).1 : Face P) : Set E) = K :=
+    (((faceEquivBelow F K).val : Face P) : Set E) = K :=
   rfl
 
 /-- The faces of rank `k` of a face `F`, as the faces of `P` of rank `k` below `F`. -/
 private def rankEquivBelow (F : Face P) (k : ℕ) :
-    {K : Face (F : Set E) // K.rank = k} ≃ {C : {C : Face P // C.rank = k} // C.1 ≤ F} where
-  toFun K := ⟨⟨F.ofFace K.1, K.2⟩, K.1.isFaceOf.isExtreme.subset⟩
-  invFun C := ⟨⟨C.1.1, C.1.1.isFaceOf.of_subset F.isFaceOf C.2⟩, C.1.2⟩
+    {K : Face (F : Set E) // K.rank = k} ≃ {C : {C : Face P // C.rank = k} // C.val ≤ F} where
+  toFun K := ⟨⟨F.ofFace K.val, K.property⟩, K.val.isFaceOf.isExtreme.subset⟩
+  invFun C := ⟨⟨C.val.val, C.val.val.isFaceOf.of_subset F.isFaceOf C.property⟩, C.val.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
 private theorem coe_rankEquivBelow (F : Face P) (k : ℕ) (K : {K : Face (F : Set E) // K.rank = k}) :
-    (((rankEquivBelow F k K).1.1 : Face P) : Set E) = K.1 :=
+    (((rankEquivBelow F k K).val.val : Face P) : Set E) = K.val :=
   rfl
 
 /-- The faces `F` of rank `n` of `P` above a face `C` are counted by a `Finset` filter. -/
 private theorem natCard_above_eq_card_filter (n : ℕ) (C : Face P)
     [Fintype {F : Face P // F.rank = n}]
-    [DecidablePred fun F : {F : Face P // F.rank = n} ↦ C ≤ F.1] :
+    [DecidablePred fun F : {F : Face P // F.rank = n} ↦ C ≤ F.val] :
     Nat.card {F : Face P // C ≤ F ∧ F.rank = n} =
-      (Finset.univ.filter fun F : {F : Face P // F.rank = n} ↦ C ≤ F.1).card := by
+      (Finset.univ.filter fun F : {F : Face P // F.rank = n} ↦ C ≤ F.val).card := by
   rw [← Fintype.card_subtype, ← Nat.card_eq_fintype_card]
   exact (Nat.card_congr
-    { toFun := fun F ↦ ⟨F.1.1, F.2, F.1.2⟩
-      invFun := fun F ↦ ⟨⟨F.1, F.2.2⟩, F.2.1⟩
+    { toFun := fun F ↦ ⟨F.val.val, F.property, F.val.property⟩
+      invFun := fun F ↦ ⟨⟨F.val, F.property.2⟩, F.property.1⟩
       left_inv := fun _ ↦ rfl
       right_inv := fun _ ↦ rfl }).symm
 
@@ -158,27 +158,29 @@ private theorem finsum_finsum_faces_eq (hP : PolytopeSet P) (n k : ℕ) (h : Set
   have := Fintype.ofFinite {F : Face P // F.rank = n}
   have := Fintype.ofFinite {C : Face P // C.rank = k}
   have hin : ∀ F : {F : Face P // F.rank = n},
-      ∑ᶠ C : {C : Face (F.1 : Set E) // C.rank = k}, h (C : Set E) =
-        ∑ C : {C : Face P // C.rank = k}, if C.1 ≤ F.1 then h (C : Set E) else 0 := by
+      ∑ᶠ C : {C : Face (F.val : Set E) // C.rank = k}, h (C : Set E) =
+        ∑ C : {C : Face P // C.rank = k}, if C.val ≤ F.val then h (C : Set E) else 0 := by
     intro F
-    rw [← finsum_comp_equiv (rankEquivBelow F.1 k).symm, finsum_eq_sum_of_fintype,
+    rw [← finsum_comp_equiv (rankEquivBelow F.val k).symm, finsum_eq_sum_of_fintype,
       ← Finset.sum_filter]
-    exact (Finset.sum_subtype (Finset.univ.filter fun C : {C : Face P // C.rank = k} ↦ C.1 ≤ F.1)
+    exact (Finset.sum_subtype (Finset.univ.filter fun C : {C : Face P // C.rank = k} ↦ C.val ≤
+        F.val)
       (fun C ↦ by simp) fun C ↦ h (C : Set E)).symm
   simp_rw [hin]
   rw [finsum_eq_sum_of_fintype, finsum_eq_sum_of_fintype, Finset.sum_comm]
   refine Finset.sum_congr rfl fun C _ ↦ ?_
-  rw [← Finset.sum_filter, Finset.sum_const, natCard_above_eq_card_filter n C.1,
+  rw [← Finset.sum_filter, Finset.sum_const, natCard_above_eq_card_filter n C.val,
     nsmul_eq_mul, mul_comm]
 
 /-- The flags `G₁ ≤ G₂` of a face `F` of `P`, as the flags of `P` with `G₂ ≤ F`. -/
 private def flagEquivBelow (F : Face P) (a b : ℕ) :
     {p : Face (F : Set E) × Face (F : Set E) // p.1.rank = a ∧ p.2.rank = b ∧ p.1 ≤ p.2} ≃
       {p : Face P × Face P // p.1.rank = a ∧ p.2.rank = b ∧ p.1 ≤ p.2 ∧ p.2 ≤ F} where
-  toFun p := ⟨(F.ofFace p.1.1, F.ofFace p.1.2), p.2.1, p.2.2.1, p.2.2.2,
-    p.1.2.isFaceOf.isExtreme.subset⟩
-  invFun p := ⟨(faceEquivBelow F |>.symm ⟨p.1.1, p.2.2.2.1.trans p.2.2.2.2⟩,
-    (faceEquivBelow F).symm ⟨p.1.2, p.2.2.2.2⟩), p.2.1, p.2.2.1, p.2.2.2.1⟩
+  toFun p := ⟨(F.ofFace p.val.1, F.ofFace p.val.2), p.property.1, p.property.2.1, p.property.2.2,
+    p.val.2.isFaceOf.isExtreme.subset⟩
+  invFun p := ⟨(faceEquivBelow F |>.symm ⟨p.val.1, p.property.2.2.1.trans p.property.2.2.2⟩,
+    (faceEquivBelow F).symm ⟨p.val.2,
+        p.property.2.2.2⟩), p.property.1, p.property.2.1, p.property.2.2.1⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
@@ -278,14 +280,16 @@ private theorem natCard_flag_vertex_ridge_facet_eq_finsum (hP : PolytopeSet P) :
   -- the counting map
   let f : {t : Face P × Face P × Face P // t.1.rank = 1 ∧ t.2.1.rank = 4 ∧ t.2.2.rank = 5 ∧
         t.1 ≤ t.2.1 ∧ t.2.1 ≤ t.2.2} → {F : Face P // F.rank = 5} :=
-    fun t ↦ ⟨t.1.2.2, t.2.2.2.1⟩
+    fun t ↦ ⟨t.val.2.2, t.property.2.2.1⟩
   rw [natCard_eq_finsum_fiber f]
   refine finsum_congr fun F ↦ Nat.card_congr ?_
   -- its fibre over `F`
   exact
-    { toFun := fun t ↦ ⟨(t.1.1.1, t.1.1.2.1), t.1.2.1, t.1.2.2.1, t.1.2.2.2.2.1,
-        t.1.2.2.2.2.2.trans_eq (congrArg Subtype.val t.2)⟩
-      invFun := fun p ↦ ⟨⟨(p.1.1, p.1.2, F.1), p.2.1, p.2.2.1, F.2, p.2.2.2.1, p.2.2.2.2⟩, rfl⟩
+    { toFun := fun t ↦ ⟨(t.val.val.1, t.val.val.2.1), t.val.property.1, t.val.property.2.1,
+        t.val.property.2.2.2.1,
+        t.val.property.2.2.2.2.trans_eq (congrArg Subtype.val t.property)⟩
+      invFun := fun p ↦ ⟨⟨(p.val.1, p.val.2, F.val), p.property.1, p.property.2.1, F.property,
+          p.property.2.2.1, p.property.2.2.2⟩, rfl⟩
       left_inv := fun ⟨⟨⟨v, R, F'⟩, ht⟩, hF⟩ ↦ by subst hF; rfl
       right_inv := fun _ ↦ rfl }
 
@@ -353,8 +357,8 @@ theorem finsum_toricG2_facets (hP : PolytopeSet P) (h5 : finrank ℝ (vectorSpan
           p.1.rank = 1 ∧ p.2.rank = 4 ∧ p.1 ≤ p.2} : ℤ) - 3 * (f[((F : Face P) : Set E), 1] : ℤ) -
         3 * (f[((F : Face P) : Set E), 4] : ℤ) + 10 := fun F ↦ by
     rw [natCard_rank_one_facet hP]
-    exact (F.1.isFaceOf.polytopeSet hP).toricG2_eq_flag_of_finrank_eq_four
-      (F.1.finrank_vectorSpan_of_rank_eq_add_one (k := 4) F.2)
+    exact (F.val.isFaceOf.polytopeSet hP).toricG2_eq_flag_of_finrank_eq_four
+      (F.val.finrank_vectorSpan_of_rank_eq_add_one (k := 4) F.property)
   simp only [finsum_eq_sum_of_fintype] at a4 h0 h3 hc ⊢
   simp only [hg, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum]
   rw [a4, ← h0, ← h3, hc, hridge]

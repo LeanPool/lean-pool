@@ -84,7 +84,7 @@ theorem exists_le_rank_eq_finrank {Z : Set E} (hZ : PolytopeSet Z) (G : Face Z)
     have hHT : ((Ψ.symm K : Set.Icc F T) : Face Z) = T := SetLike.coe_injective h
     rw [hHT] at hH
     omega
-  have := hmax _ ⟨hGF.trans (Ψ.symm K).2.1, hHZ⟩
+  have := hmax _ ⟨hGF.trans (Ψ.symm K).property.1, hHZ⟩
   omega
 
 end Face

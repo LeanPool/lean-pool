@@ -67,18 +67,19 @@ private def iccRankEquiv {Y : Set E} {F G : Face X} (Ψ : Set.Icc F G ≃o Face 
     (P : Face X → Prop) (Q : Face Y → Prop) (hPQ : ∀ H : Set.Icc F G, P H ↔ Q (Ψ H)) :
     {K : Face X // K.rank = k + F.rank ∧ (F ≤ K ∧ K ≤ G) ∧ P K} ≃
       {L : Face Y // L.rank = k ∧ Q L} where
-  toFun K := ⟨Ψ ⟨K.1, K.2.2.1⟩, by
-      have h1 := hΨ ⟨K.1, K.2.2.1⟩
-      have h2 := K.2.1
-      change (Ψ ⟨K.1, K.2.2.1⟩).rank + F.rank = K.1.rank at h1
-      omega, (hPQ ⟨K.1, K.2.2.1⟩).1 K.2.2.2⟩
-  invFun L := ⟨(Ψ.symm L.1 : Face X), by
-      have h1 := hΨ (Ψ.symm L.1)
-      have h2 := L.2.1
+  toFun K := ⟨Ψ ⟨K.val, K.property.2.1⟩, by
+      have h1 := hΨ ⟨K.val, K.property.2.1⟩
+      have h2 := K.property.1
+      change (Ψ ⟨K.val, K.property.2.1⟩).rank + F.rank = K.val.rank at h1
+      omega, (hPQ ⟨K.val, K.property.2.1⟩).1 K.property.2.2⟩
+  invFun L := ⟨(Ψ.symm L.val : Face X), by
+      have h1 := hΨ (Ψ.symm L.val)
+      have h2 := L.property.1
       rw [Ψ.apply_symm_apply] at h1
-      omega, (Ψ.symm L.1).2, (hPQ (Ψ.symm L.1)).2 (by rw [Ψ.apply_symm_apply]; exact L.2.2)⟩
+      omega, (Ψ.symm L.val).property, (hPQ (Ψ.symm L.val)).2
+          (by rw [Ψ.apply_symm_apply]; exact L.property.2)⟩
   left_inv K := Subtype.ext (by simp)
-  right_inv L := Subtype.ext (Ψ.apply_symm_apply L.1)
+  right_inv L := Subtype.ext (Ψ.apply_symm_apply L.val)
 
 /-- Along an order isomorphism `Ψ : [F, G] ≃o Face Y` that lowers ranks by `rk F`, two faces of
 the interval meet exactly in `F` iff their images are disjoint: `H ∩ H'` is their meet in `[F, G]`,
@@ -86,8 +87,8 @@ the interval meet exactly in `F` iff their images are disjoint: `H ∩ H'` is th
 private theorem inter_eq_iff_disjoint {Y : Set E} {F G : Face X} (Ψ : Set.Icc F G ≃o Face Y)
     (hΨ : ∀ H : Set.Icc F G, (Ψ H).rank + F.rank = (H : Face X).rank) (H H' : Set.Icc F G) :
     ((H : Face X) : Set E) ∩ (H' : Face X) = F ↔ Disjoint (Ψ H : Set E) (Ψ H') := by
-  let M : Set.Icc F G := ⟨⟨_, H.1.isFaceOf.inter H'.1.isFaceOf⟩,
-    subset_inter H.2.1 H'.2.1, inter_subset_left.trans H.2.2⟩
+  let M : Set.Icc F G := ⟨⟨_, H.val.isFaceOf.inter H'.val.isFaceOf⟩,
+    subset_inter H.property.1 H'.property.1, inter_subset_left.trans H.property.2⟩
   have hMH : M ≤ H := show ((H : Face X) : Set E) ∩ (H' : Face X) ⊆ (H : Face X) from
     inter_subset_left
   have hMH' : M ≤ H' := show ((H : Face X) : Set E) ∩ (H' : Face X) ⊆ (H' : Face X) from
@@ -101,7 +102,7 @@ private theorem inter_eq_iff_disjoint {Y : Set E} {F G : Face X} (Ψ : Set.Icc F
     have h3 : Ψ.symm N ≤ M := show ((Ψ.symm N : Face X) : Set E) ⊆ (H : Face X) ∩ (H' : Face X)
       from subset_inter h1 h2
     exact Ψ.symm_apply_le.1 h3
-  let bot : Set.Icc F G := ⟨F, le_rfl, H.2.1.trans H.2.2⟩
+  let bot : Set.Icc F G := ⟨F, le_rfl, H.property.1.trans H.property.2⟩
   have hbot : (Ψ bot : Set E) = ∅ := by
     have h := hΨ bot
     change (Ψ bot).rank + F.rank = F.rank at h
@@ -113,7 +114,7 @@ private theorem inter_eq_iff_disjoint {Y : Set E} {F G : Face X} (Ψ : Set.Icc F
     rw [this, hbot]
   · intro h
     have hle : M ≤ bot := Ψ.le_iff_le.1 (show (Ψ M : Set E) ⊆ Ψ bot by rw [h]; exact empty_subset _)
-    exact subset_antisymm hle (subset_inter H.2.1 H'.2.1)
+    exact subset_antisymm hle (subset_inter H.property.1 H'.property.1)
 
 /-- The vertices `x` of a polytope `Z` with a property `p` correspond to the faces `{x}` of rank `1`
 all of whose points have the property `p`. -/
@@ -121,15 +122,15 @@ private noncomputable def singletonFaceEquiv {Z : Set E} (hZ : PolytopeSet Z) (p
     {x : E // x ∈ extremePoints ℝ Z ∧ p x} ≃
       {L : Face Z // L.rank = 1 ∧ ∀ y ∈ (L : Set E), p y} :=
   Equiv.ofBijective
-    (fun x ↦ ⟨⟨{x.1}, convex_singleton _, isExtreme_singleton.2 x.2.1⟩,
-      (Face.rank_eq_one_iff hZ _).2 ⟨x.1, x.2.1, rfl⟩,
-      fun y hy ↦ (mem_singleton_iff.1 hy) ▸ x.2.2⟩)
+    (fun x ↦ ⟨⟨{x.val}, convex_singleton _, isExtreme_singleton.2 x.property.1⟩,
+      (Face.rank_eq_one_iff hZ _).2 ⟨x.val, x.property.1, rfl⟩,
+      fun y hy ↦ (mem_singleton_iff.1 hy) ▸ x.property.2⟩)
     ⟨fun x x' h ↦ Subtype.ext (singleton_eq_singleton_iff.1
         (congrArg (fun L : {L : Face Z // L.rank = 1 ∧ ∀ y ∈ (L : Set E), p y} ↦
-          (L.1 : Set E)) h)),
+          (L.val : Set E)) h)),
       fun L ↦ by
-        obtain ⟨v, hv, hL⟩ := (Face.rank_eq_one_iff hZ L.1).1 L.2.1
-        exact ⟨⟨v, hv, L.2.2 v (hL ▸ rfl)⟩, Subtype.ext (SetLike.coe_injective hL.symm)⟩⟩
+        obtain ⟨v, hv, hL⟩ := (Face.rank_eq_one_iff hZ L.val).1 L.property.1
+        exact ⟨⟨v, hv, L.property.2 v (hL ▸ rfl)⟩, Subtype.ext (SetLike.coe_injective hL.symm)⟩⟩
 
 /-- A vertex of a face `R` of `X` is a vertex of `X`. -/
 private theorem mem_extremePoints_of_face (R : Face X) (hw : w ∈ extremePoints ℝ (R : Set E)) :
@@ -192,7 +193,7 @@ private theorem exists_extremePoints_equiv {Y : Set E} (hY : PolytopeSet Y) {F G
     (hΨ : ∀ H : Set.Icc F G, (Ψ H).rank + F.rank = (H : Face X).rank) :
     ∃ Φ : {K : Face X // K.rank = 2 ∧ w ∈ (K : Set E) ∧ (K : Set E) ⊆ R} ≃
         extremePoints ℝ (Ψ ⟨R, hFR, hRG⟩ : Set E),
-      ∀ K, ∃ hK : K.1 ∈ Set.Icc F G, ({(Φ K).1} : Set E) = Ψ ⟨K.1, hK⟩ := by
+      ∀ K, ∃ hK : K.val ∈ Set.Icc F G, ({(Φ K).val} : Set E) = Ψ ⟨K.val, hK⟩ := by
   have hF1 := Face.rank_eq_one_of_coe_eq_singleton _ hF
   set C : Face Y := Ψ ⟨R, hFR, hRG⟩
   have hiff : ∀ K : Face X, K.rank = 2 ∧ w ∈ (K : Set E) ∧ (K : Set E) ⊆ R ↔
@@ -216,9 +217,9 @@ private theorem exists_extremePoints_equiv {Y : Set E} (hY : PolytopeSet Y) {F G
     (fun L : Face Y ↦ ∀ y ∈ (L : Set E), y ∈ (C : Set E)) hPQ
   let s := singletonFaceEquiv hY (fun y ↦ y ∈ (C : Set E))
   refine ⟨(Equiv.subtypeEquivRight hiff).trans (e.trans (s.symm.trans
-    (Equiv.subtypeEquivRight hV))), fun K ↦ ⟨((hiff K.1).1 K.2).2.1, ?_⟩⟩
+    (Equiv.subtypeEquivRight hV))), fun K ↦ ⟨((hiff K.val).1 K.property).2.1, ?_⟩⟩
   exact congrArg (fun L : {L : Face Y // L.rank = 1 ∧ ∀ y ∈ (L : Set E), y ∈ (C : Set E)} ↦
-    (L.1 : Set E)) (s.apply_symm_apply (e ⟨K.1, (hiff K.1).1 K.2⟩))
+    (L.val : Set E)) (s.apply_symm_apply (e ⟨K.val, (hiff K.val).1 K.property⟩))
 
 /-! ### Main results -/
 
@@ -255,7 +256,7 @@ theorem facetExcess_eq_add_exteriorCycleRank (hX : PolytopeSet X)
     facetExcess X w =
       ((Nat.card {K : Face X // K.rank = 2 ∧ w ∈ (K : Set E) ∧ (K : Set E) ⊆ R} : ℤ) - 3) +
         ∑ᶠ K : {K : Face X // K.rank = 2 ∧ w ∈ (K : Set E) ∧ (K : Set E) ⊆ R},
-          edgeDefect X (K.1 : Set E) +
+          edgeDefect X (K.val : Set E) +
         exteriorCycleRank X R w := by
   have hwR : w ∈ (R : Set E) := extremePoints_subset hw
   have hwX : w ∈ extremePoints ℝ X := mem_extremePoints_of_face R hw
@@ -278,7 +279,7 @@ theorem facetExcess_eq_add_exteriorCycleRank (hX : PolytopeSet X)
     have h := hΨ ⟨top, hFR.trans hRG, le_rfl⟩
     change (Ψ ⟨top, hFR.trans hRG, le_rfl⟩).rank + vf.rank = top.rank at h
     have hle : Ψ.symm ⟨Y, IsFaceOf.self hY.convex⟩ ≤ ⟨top, hFR.trans hRG, le_rfl⟩ :=
-      (Ψ.symm ⟨Y, IsFaceOf.self hY.convex⟩).2.2
+      (Ψ.symm ⟨Y, IsFaceOf.self hY.convex⟩).property.2
     have hYtop : ((Ψ ⟨top, hFR.trans hRG, le_rfl⟩ : Face Y) : Set E) = Y :=
       subset_antisymm (Ψ ⟨top, hFR.trans hRG, le_rfl⟩).isFaceOf.isExtreme.subset
         (Ψ.symm_apply_le.1 hle)
@@ -303,25 +304,25 @@ theorem facetExcess_eq_add_exteriorCycleRank (hX : PolytopeSet X)
       Nat.card {K : Face X // K.rank = 2 ∧ w ∈ (K : Set E) ∧ (K : Set E) ⊆ R} := by
     rw [← Nat.card_coe_set_eq, Nat.card_congr Φ.symm]
   have hdeg : ∀ K : {K : Face X // K.rank = 2 ∧ w ∈ (K : Set E) ∧ (K : Set E) ⊆ R},
-      (Nat.card {G : Face Y // G.rank = 2 ∧ (Φ K).1 ∈ (G : Set E)} : ℤ) - 3 =
-        edgeDefect X (K.1 : Set E) := fun K ↦ by
+      (Nat.card {G : Face Y // G.rank = 2 ∧ (Φ K).val ∈ (G : Set E)} : ℤ) - 3 =
+        edgeDefect X (K.val : Set E) := fun K ↦ by
     obtain ⟨hK, hKs⟩ := hΦ K
-    have h := natCard_rank_ge_orderIso_Icc Ψ hΨ ⟨K.1, hK⟩ 2
+    have h := natCard_rank_ge_orderIso_Icc Ψ hΨ ⟨K.val, hK⟩ 2
     rw [hvf1] at h
-    have h1 : Nat.card {G : Face Y // G.rank = 2 ∧ (Φ K).1 ∈ (G : Set E)} =
-        Nat.card {G : Face X // G.rank = 3 ∧ (K.1 : Set E) ⊆ G} := by
+    have h1 : Nat.card {G : Face Y // G.rank = 2 ∧ (Φ K).val ∈ (G : Set E)} =
+        Nat.card {G : Face X // G.rank = 3 ∧ (K.val : Set E) ⊆ G} := by
       refine Eq.trans (Nat.card_congr (Equiv.subtypeEquivRight fun G ↦ ?_))
         (h.trans (Nat.card_congr (Equiv.subtypeEquivRight fun G ↦ ?_)))
       · rw [← singleton_subset_iff, hKs]
         rfl
       · exact ⟨fun h ↦ ⟨h.1, h.2.1⟩, fun h ↦ ⟨h.1, h.2, G.isFaceOf.isExtreme.subset⟩⟩
-    obtain ⟨a, -, b, -, -, hKab⟩ := (Face.rank_eq_two_iff hX K.1).1 K.2.1
-    have hab : IsEdge X a b := ⟨K.1, K.2.1, hKab⟩
+    obtain ⟨a, -, b, -, -, hKab⟩ := (Face.rank_eq_two_iff hX K.val).1 K.property.1
+    have hab : IsEdge X a b := ⟨K.val, K.property.1, hKab⟩
     rw [h1, edgeDefect, hKab, hX.natCard_facets_supset_edge_eq h4 hab]
   have hsum : ∑ᶠ x ∈ extremePoints ℝ (C : Set E),
       ((Nat.card {G : Face Y // G.rank = 2 ∧ x ∈ (G : Set E)} : ℤ) - 3) =
         ∑ᶠ K : {K : Face X // K.rank = 2 ∧ w ∈ (K : Set E) ∧ (K : Set E) ⊆ R},
-          edgeDefect X (K.1 : Set E) := by
+          edgeDefect X (K.val : Set E) := by
     rw [← finsum_set_coe_eq_finsum_mem, ← finsum_comp_equiv Φ]
     exact finsum_congr hdeg
   rw [facetExcess, ← hf2, hη, hf0.symm, ← hsum]

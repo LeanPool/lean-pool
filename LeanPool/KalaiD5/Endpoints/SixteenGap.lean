@@ -134,7 +134,7 @@ theorem pairCharge_eq_one_or_eq_four_of_excess_eq_thirty_two [FiniteDimensional 
     · exact absurd h (not_infinite_iff_finite.2 inferInstance)
   induction π using Quotient.inductionOn with
   | h G =>
-    exact charge_eq_one_or_eq_four_of_excess_eq_thirty_two hX hfull hc h5 h16 hA hpyr hx G.2
+    exact charge_eq_one_or_eq_four_of_excess_eq_thirty_two hX hfull hc h5 h16 hA hpyr hx G.property
       (fun h ↦ hσ'.false ⟨Quotient.mk _ G, h⟩) fun hu ↦ hκ (Quotient.mk _ G) hu
 
 /-- **Sixteen gap (c), the endpoint**: in the setting of (b), `x(X) ≠ 32`.

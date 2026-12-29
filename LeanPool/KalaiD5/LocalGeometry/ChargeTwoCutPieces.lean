@@ -158,9 +158,9 @@ private theorem natCard_edges_mem_above_le (hX : PolytopeSet X) {w : E}
     hX.extremePoints_finite.subset fun _ hy ↦ hy.1.mem_extremePoints_right
   have : Finite {y | IsEdge X w y ∧ δ < g y} := finiteNeighbours.to_subtype
   refine Nat.card_le_card_of_surjective (fun y ↦ ⟨⟨segment ℝ w y,
-    (isEdge_iff_isFaceOf_segment.1 y.2.1).2⟩,
-    (Face.rank_eq_two_iff_of_coe_eq_segment _ rfl).2 (isEdge_iff_isFaceOf_segment.1 y.2.1).1,
-    ⟨y, right_mem_segment ℝ w y, y.2.2⟩, left_mem_segment ℝ w y⟩) ?_
+    (isEdge_iff_isFaceOf_segment.1 y.property.1).2⟩,
+    (Face.rank_eq_two_iff_of_coe_eq_segment _ rfl).2 (isEdge_iff_isFaceOf_segment.1 y.property.1).1,
+    ⟨y, right_mem_segment ℝ w y, y.property.2⟩, left_mem_segment ℝ w y⟩) ?_
   rintro ⟨K, hK, ⟨z, hzK, hgz⟩, hwK⟩
   obtain ⟨y, hy, hKy⟩ := exists_isEdge_of_rank_eq_two hX hw K hK hwK
   refine ⟨⟨y, hy, ?_⟩, Subtype.ext (SetLike.coe_injective hKy.symm)⟩
@@ -194,13 +194,13 @@ private theorem natCard_edges_mem_cut (hX : PolytopeSet X)
   rw [hX.natCard_rank_mem_inter_halfSpace h0 hgw 2]
   have hA : Nat.card {K : Face X // K.rank = 2 ∧ (∃ z ∈ (K : Set E), δ < g z) ∧
       w ∈ (K : Set E)} ≤ Nat.card {K : Face X // K.rank = 2 ∧ w ∈ (K : Set E)} :=
-    Nat.card_le_card_of_injective (fun K ↦ ⟨K.1, K.2.1, K.2.2.2⟩) fun _ _ h ↦
+    Nat.card_le_card_of_injective (fun K ↦ ⟨K.val, K.property.1, K.property.2.2⟩) fun _ _ h ↦
       Subtype.ext (Subtype.mk.inj h)
   rcases (show δ ≤ g w from hgw).lt_or_eq with hlt | heq
   · -- `w` is above the hyperplane: a simple vertex of `X`, and in no face of the section
     have hB : Nat.card {Q : Face (X ∩ {x | g x = δ}) // Q.rank = 2 ∧ w ∈ (Q : Set E)} = 0 := by
       rw [Nat.card_eq_zero]
-      exact Or.inl ⟨fun Q ↦ hlt.ne' (Q.1.isFaceOf.isExtreme.subset Q.2.2).2⟩
+      exact Or.inl ⟨fun Q ↦ hlt.ne' (Q.val.isFaceOf.isExtreme.subset Q.property.2).2⟩
     have hα : degreeExcess X w = 0 := by
       by_contra h
       exact hlt.ne' (hgN w ⟨hwX, h⟩)

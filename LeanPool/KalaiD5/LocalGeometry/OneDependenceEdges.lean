@@ -466,16 +466,16 @@ theorem thirty_two_le_natCard_edges_of_weights (h : IsAntipodalReps Q v) (hQ : P
     · obtain ⟨⟨p, b⟩, hp, rfl⟩ := Finset.mem_image.1 hq
       exact Or.inr ⟨rfl, (Finset.mem_filter.1 (Finset.mem_product.1 hp).1).2.1⟩
   have hinj : Function.Injective fun q : (I1 ∪ I2 : Finset _) ↦
-      (⟨K q, hKrank q q.2⟩ : {K : Face Q // K.rank = 2}) := by
+      (⟨K q, hKrank q q.property⟩ : {K : Face Q // K.rank = 2}) := by
     intro q q' hF
     have hKK : K q = K q' := congrArg Subtype.val hF
-    have hseg : segment ℝ (pt q.1.1) (pt q.1.2) = segment ℝ (pt q'.1.1) (pt q'.1.2) := by
-      rw [← hKseg q q.2, ← hKseg q' q'.2, hKK]
+    have hseg : segment ℝ (pt q.val.1) (pt q.val.2) = segment ℝ (pt q'.val.1) (pt q'.val.2) := by
+      rw [← hKseg q q.property, ← hKseg q' q'.property, hKK]
     have m1 := hQ.mem_pair_of_segment_eq (hptext _) (hptext _) hseg
-    have m2 : pt q.1.2 ∈ ({pt q'.1.1, pt q'.1.2} : Set E) :=
-      hQ.mem_pair_of_segment_eq (hptext q.1.2) (hptext q.1.1) (by rw [segment_symm, hseg])
+    have m2 : pt q.val.2 ∈ ({pt q'.val.1, pt q'.val.2} : Set E) :=
+      hQ.mem_pair_of_segment_eq (hptext q.val.2) (hptext q.val.1) (by rw [segment_symm, hseg])
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff, hpt] at m1 m2
-    exact Subtype.ext (Canon.eq_of_mem (hcanon _ q.2) (hcanon _ q'.2) m1 m2)
+    exact Subtype.ext (Canon.eq_of_mem (hcanon _ q.property) (hcanon _ q'.property) m1 m2)
   have hI1card : I1.card = 20 := by
     rw [hI1, Finset.card_image_of_injective _ (fun p p' hpp' ↦ by simpa [Prod.ext_iff] using hpp')]
     decide
@@ -522,7 +522,7 @@ theorem exists_dep_ne_zero (h : IsAntipodalReps Q v) (hQ : PolytopeSet Q) (hfull
   have hl : ∀ l ∈ CubeSection.depSpace v, ∃ r : ℝ, l = r • (a : ι → ℝ) := fun l hl ↦ by
     obtain ⟨r, hr⟩ := hmul ⟨l, hl⟩
     exact ⟨r, (congrArg Subtype.val hr).symm⟩
-  refine ⟨a, fun i hi ↦ ?_, a.2, hl⟩
+  refine ⟨a, fun i hi ↦ ?_, a.property, hl⟩
   have : i ∈ CubeSection.coordSet v := by
     rw [CubeSection.mem_coordSet_iff_forall_depSpace]
     intro l hl'

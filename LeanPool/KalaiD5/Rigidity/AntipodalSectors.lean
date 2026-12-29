@@ -229,7 +229,7 @@ theorem finrank_eqLoads_inf_evenLoads {X : Set E} (hX : X.Finite) (hneg : ∀ x 
   have hSinj : Function.Injective S := by
     rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
     intro g hg
-    have hgH := (Finsupp.mem_supported' ℝ _).1 g.2
+    have hgH := (Finsupp.mem_supported' ℝ _).1 g.property
     refine Subtype.ext (Finsupp.ext fun x => ?_)
     by_cases hx : x ∈ H
     · have := hS g x
@@ -239,7 +239,7 @@ theorem finrank_eqLoads_inf_evenLoads {X : Set E} (hX : X.Finite) (hneg : ∀ x 
   have hSrange : LinearMap.range S = V := by
     refine le_antisymm ?_ fun f hf => ?_
     · rintro _ ⟨g, rfl⟩
-      have hgH := (Finsupp.mem_supported' ℝ _).1 g.2
+      have hgH := (Finsupp.mem_supported' ℝ _).1 g.property
       refine Submodule.mem_inf.2 ⟨(Finsupp.mem_supported' ℝ _).2 fun x hx => ?_,
         sub_loadNeg_mem_evenLoads _⟩
       rw [hS, hgH x fun h => hx (hHX h), hgH (-x) fun h => hx (neg_neg x ▸ hneg _ (hHX h)),

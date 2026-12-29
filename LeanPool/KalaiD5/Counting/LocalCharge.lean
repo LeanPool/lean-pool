@@ -82,7 +82,7 @@ theorem exists_vertexFigure_card (hX : PolytopeSet X) {v : E} (hv : v ∈ Set.ex
   have hYtopY : (Ytop : Set E) = Y := by
     refine subset_antisymm Ytop.isFaceOf.isExtreme.subset ?_
     let topY : Face Y := ⟨Y, IsFaceOf.self hY.convex⟩
-    have : Ψ.symm topY ≤ ⟨top, hvf, le_rfl⟩ := (Ψ.symm topY).2.2
+    have : Ψ.symm topY ≤ ⟨top, hvf, le_rfl⟩ := (Ψ.symm topY).property.2
     have h2 : topY ≤ Ytop := by
       simpa using Ψ.monotone this
     exact h2
@@ -90,15 +90,16 @@ theorem exists_vertexFigure_card (hX : PolytopeSet X) {v : E} (hv : v ∈ Set.ex
   rw [hYtopY] at hvs
   refine ⟨Y, hY, by omega, fun k ↦ ?_⟩
   let e₁ : {K : Face X // K.rank = k + 1 ∧ v ∈ (K : Set E)} ≃
-      {H : Set.Icc vf top // H.1.rank = k + 1} :=
-    { toFun := fun K ↦ ⟨⟨K.1, singleton_subset_iff.2 K.2.2, K.1.isFaceOf.isExtreme.subset⟩, K.2.1⟩
-      invFun := fun H ↦ ⟨H.1.1, H.2, H.1.2.1 rfl⟩
+      {H : Set.Icc vf top // H.val.rank = k + 1} :=
+    { toFun := fun K ↦ ⟨⟨K.val, singleton_subset_iff.2 K.property.2,
+        K.val.isFaceOf.isExtreme.subset⟩, K.property.1⟩
+      invFun := fun H ↦ ⟨H.val.val, H.property, H.val.property.1 rfl⟩
       left_inv := fun _ ↦ rfl
       right_inv := fun _ ↦ rfl }
   refine Nat.card_congr (e₁.trans (Equiv.subtypeEquiv Ψ.toEquiv fun H ↦ ?_))
   have := hΨ H
-  change (Ψ H).rank + vf.rank = H.1.rank at this
-  change H.1.rank = k + 1 ↔ (Ψ H).rank = k
+  change (Ψ H).rank + vf.rank = H.val.rank at this
+  change H.val.rank = k + 1 ↔ (Ψ H).rank = k
   omega
 
 /-! ### (C1) The planar bound at a vertex -/
@@ -121,7 +122,7 @@ theorem natCard_twoFaces_mem_le (hX : PolytopeSet X)
   have hnn : 0 ≤ ∑ᶠ C : {C : Face Y // C.rank = 3},
       (((Set.extremePoints ℝ (C : Set E)).ncard : ℤ) - 3) := by
     refine finsum_nonneg fun C ↦ ?_
-    have := three_le_ncard_extremePoints_twoFace hY C.1 C.2
+    have := three_le_ncard_extremePoints_twoFace hY C.val C.property
     omega
   omega
 

@@ -52,14 +52,14 @@ theorem faceCount_image_of_injective (φ : E' →ᵃ[ℝ] E) (hφ : Function.Inj
       IsFaceOf (φ ⁻¹' (G : Set E)) P ∧ φ '' (φ ⁻¹' (G : Set E)) = G :=
     IsFaceOf.preimage_of_injective φ hφ G.isFaceOf
   let e : {F : Face P // (F : Set E').Nonempty} ≃ {G : Face (φ '' P) // (G : Set E).Nonempty} :=
-    { toFun := fun F => ⟨⟨φ '' F.1, (isFaceOf_image_iff_of_injective φ hφ).2 F.1.isFaceOf⟩,
-        F.2.image φ⟩
-      invFun := fun G => ⟨⟨φ ⁻¹' G.1, (hpre G.1).1⟩,
-        Set.Nonempty.of_image (show (φ '' (φ ⁻¹' (G.1 : Set E))).Nonempty by
-          rw [(hpre G.1).2]; exact G.2)⟩
+    { toFun := fun F => ⟨⟨φ '' F.val, (isFaceOf_image_iff_of_injective φ hφ).2 F.val.isFaceOf⟩,
+        F.property.image φ⟩
+      invFun := fun G => ⟨⟨φ ⁻¹' G.val, (hpre G.val).1⟩,
+        Set.Nonempty.of_image (show (φ '' (φ ⁻¹' (G.val : Set E))).Nonempty by
+          rw [(hpre G.val).2]; exact G.property)⟩
       left_inv := fun F => Subtype.ext <| SetLike.coe_injective <|
-        hφ.preimage_image (F.1 : Set E')
-      right_inv := fun G => Subtype.ext <| SetLike.coe_injective (hpre G.1).2 }
+        hφ.preimage_image (F.val : Set E')
+      right_inv := fun G => Subtype.ext <| SetLike.coe_injective (hpre G.val).2 }
   exact (Nat.card_congr e).symm
 
 /-- A point has exactly one nonempty face, itself. -/
@@ -67,7 +67,7 @@ theorem faceCount_singleton (x : E) : faceCount ({x} : Set E) = 1 := by
   rw [faceCount, Nat.card_eq_one_iff_exists]
   refine ⟨⟨⟨{x}, .self (convex_singleton x)⟩, singleton_nonempty x⟩, fun F => ?_⟩
   refine Subtype.ext <| SetLike.coe_injective ?_
-  exact (subset_singleton_iff_eq.1 F.1.isFaceOf.isExtreme.subset).resolve_left F.2.ne_empty
+  exact (subset_singleton_iff_eq.1 F.val.isFaceOf.isExtreme.subset).resolve_left F.property.ne_empty
 
 /-- `faceCount_image_affineEquiv` for a linear equivalence. -/
 private theorem faceCount_image_linearEquiv (e : E' ≃ₗ[ℝ] E) (P : Set E') :

@@ -233,7 +233,7 @@ theorem polytopeSet_preimage_ker (h : IsAntipodalReps Q v) (hQ : PolytopeSet Q)
     ext y
     constructor
     · intro hy
-      have hy0 : φ y = 0 := y.2
+      have hy0 : φ y = 0 := y.property
       exact ⟨y, hy, Subtype.ext (by rw [LinearMap.coe_toAffineMap, hπ, hy0, zero_smul, sub_zero])⟩
     · rintro ⟨x, hx, rfl⟩
       have := (h.convexHull_subset hQ hφ (h.image_proj_subset hQ hφ ⟨x, hx, rfl⟩)).1

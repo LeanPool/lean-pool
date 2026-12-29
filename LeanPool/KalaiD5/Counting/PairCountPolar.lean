@@ -120,11 +120,11 @@ theorem natCard_disjoint_facets_eq_ncard_noncofacial_polar_sub (hH : PolytopeSet
   let F : {K : Face H // K.rank = k + 2} ≃ extremePoints ℝ (polar ((fun y ↦ y - c) '' H)) :=
     (f.subtypeEquiv fun K ↦ by have := hr K; omega).trans w
   have hF : ∀ K : {K : Face H // K.rank = k + 2},
-      ((f K.1 : Face (polar ((fun y ↦ y - c) '' H))) : Set (Module.Dual ℝ E)) = {(F K).1} :=
-    fun K ↦ hw ⟨f K.1, by have := hr K.1; have := K.2; omega⟩
+      ((f K.val : Face (polar ((fun y ↦ y - c) '' H))) : Set (Module.Dual ℝ E)) = {(F K).val} :=
+    fun K ↦ hw ⟨f K.val, by have := hr K.val; have := K.property; omega⟩
   have hmem : ∀ (K : {K : Face H // K.rank = k + 2})
       (G : Face (polar ((fun y ↦ y - c) '' H))),
-      (F K).1 ∈ (G : Set (Module.Dual ℝ E)) ↔ f K.1 ≤ G := fun K G ↦ by
+      (F K).val ∈ (G : Set (Module.Dual ℝ E)) ↔ f K.val ≤ G := fun K G ↦ by
     rw [← singleton_subset_iff, ← hF K]
     exact Iff.rfl
   have hbot : ((f ⟨∅, IsFaceOf.empty⟩ : Face (polar ((fun y ↦ y - c) '' H))) :
@@ -132,16 +132,16 @@ theorem natCard_disjoint_facets_eq_ncard_noncofacial_polar_sub (hH : PolytopeSet
     rw [hcoe]
     change polarFace _ ((fun y ↦ y - c) '' (∅ : Set E)) = _
     rw [Set.image_empty, polarFace_empty]
-  have hne : ∀ K : {K : Face H // K.rank = k + 2}, (K.1 : Set E).Nonempty := fun K ↦
+  have hne : ∀ K : {K : Face H // K.rank = k + 2}, (K.val : Set E).Nonempty := fun K ↦
     ne_empty_iff_nonempty.1 fun h0 ↦ by
-      have h1 := (Face.rank_eq_zero_iff K.1).2 h0
-      have h2 := K.2
+      have h1 := (Face.rank_eq_zero_iff K.val).2 h0
+      have h2 := K.property
       omega
   -- two facets are disjoint iff their dual vertices lie in no common proper face
   have key : ∀ K K' : {K : Face H // K.rank = k + 2},
-      Disjoint (K.1 : Set E) (K'.1 : Set E) ↔
-        ((F K).1 ≠ (F K').1 ∧ ∀ G : Face (polar ((fun y ↦ y - c) '' H)),
-          (F K).1 ∈ (G : Set (Module.Dual ℝ E)) → (F K').1 ∈ (G : Set (Module.Dual ℝ E)) →
+      Disjoint (K.val : Set E) (K'.val : Set E) ↔
+        ((F K).val ≠ (F K').val ∧ ∀ G : Face (polar ((fun y ↦ y - c) '' H)),
+          (F K).val ∈ (G : Set (Module.Dual ℝ E)) → (F K').val ∈ (G : Set (Module.Dual ℝ E)) →
           (G : Set (Module.Dual ℝ E)) = polar ((fun y ↦ y - c) '' H)) := by
     intro K K'
     constructor
@@ -157,9 +157,9 @@ theorem natCard_disjoint_facets_eq_ncard_noncofacial_polar_sub (hH : PolytopeSet
         rw [← f.apply_symm_apply G, hcoe, h0]
         simp [polarFace_empty]
     · rintro ⟨-, hG⟩
-      set G0 : Face H := ⟨(K.1 : Set E) ∩ K'.1, K.1.isFaceOf.inter K'.1.isFaceOf⟩ with hG0
-      have h1 : f K.1 ≤ f G0 := (hle _ _).2 Set.inter_subset_left
-      have h2 : f K'.1 ≤ f G0 := (hle _ _).2 Set.inter_subset_right
+      set G0 : Face H := ⟨(K.val : Set E) ∩ K'.val, K.val.isFaceOf.inter K'.val.isFaceOf⟩ with hG0
+      have h1 : f K.val ≤ f G0 := (hle _ _).2 Set.inter_subset_left
+      have h2 : f K'.val ≤ f G0 := (hle _ _).2 Set.inter_subset_right
       have h3 := hG (f G0) ((hmem K _).2 h1) ((hmem K' _).2 h2)
       have h4 : G0 = ⟨∅, IsFaceOf.empty⟩ :=
         f.injective (SetLike.coe_injective (h3.trans hbot.symm))
@@ -167,16 +167,18 @@ theorem natCard_disjoint_facets_eq_ncard_noncofacial_polar_sub (hH : PolytopeSet
       exact congrArg (fun G : Face H ↦ (G : Set E)) h4
   rw [← Nat.card_coe_set_eq]
   refine Nat.card_congr
-    { toFun := fun p ↦ ⟨((F ⟨p.1.1, p.2.1⟩).1, (F ⟨p.1.2, p.2.2.1⟩).1), (F _).2, (F _).2,
-        ((key ⟨p.1.1, p.2.1⟩ ⟨p.1.2, p.2.2.1⟩).1 p.2.2.2).1,
-        ((key ⟨p.1.1, p.2.1⟩ ⟨p.1.2, p.2.2.1⟩).1 p.2.2.2).2⟩
-      invFun := fun s ↦ ⟨((F.symm ⟨s.1.1, s.2.1⟩).1, (F.symm ⟨s.1.2, s.2.2.1⟩).1),
-        (F.symm _).2, (F.symm _).2, ?_⟩
+    { toFun := fun p ↦ ⟨((F ⟨p.val.1, p.property.1⟩).val, (F ⟨p.val.2, p.property.2.1⟩).val),
+        (F _).property, (F _).property,
+        ((key ⟨p.val.1, p.property.1⟩ ⟨p.val.2, p.property.2.1⟩).1 p.property.2.2).1,
+        ((key ⟨p.val.1, p.property.1⟩ ⟨p.val.2, p.property.2.1⟩).1 p.property.2.2).2⟩
+      invFun := fun s ↦ ⟨((F.symm ⟨s.val.1, s.property.1⟩).val, (F.symm ⟨s.val.2,
+          s.property.2.1⟩).val),
+        (F.symm _).property, (F.symm _).property, ?_⟩
       left_inv := fun p ↦ ?_
       right_inv := fun s ↦ ?_ }
-  · have := (key (F.symm ⟨s.1.1, s.2.1⟩) (F.symm ⟨s.1.2, s.2.2.1⟩)).2
+  · have := (key (F.symm ⟨s.val.1, s.property.1⟩) (F.symm ⟨s.val.2, s.property.2.1⟩)).2
     simp only [Equiv.apply_symm_apply] at this
-    exact this ⟨s.2.2.2.1, s.2.2.2.2⟩
+    exact this ⟨s.property.2.2.1, s.property.2.2.2⟩
   · simp
   · simp
 
@@ -210,10 +212,10 @@ theorem natCard_disjoint_facets_eq_finsum (hH : PolytopeSet H) {k : ℕ}
     (hk : finrank ℝ (vectorSpan ℝ H) = k + 2) :
     (Nat.card {p : Face H × Face H // p.1.rank = k + 2 ∧ p.2.rank = k + 2 ∧
         Disjoint (p.1 : Set E) (p.2 : Set E)} : ℤ) =
-      ∑ᶠ Y : {Y : Face H // Y.rank ≤ k}, (-1 : ℤ) ^ Y.1.rank *
-        ((Nat.card {K : Face H // K.rank = k + 2 ∧ Y.1 ≤ K} : ℤ) *
-            ((Nat.card {K : Face H // K.rank = k + 2 ∧ Y.1 ≤ K} : ℤ) - 1) -
-          2 * (Nat.card {K : Face H // K.rank = k + 1 ∧ Y.1 ≤ K} : ℤ)) := by
+      ∑ᶠ Y : {Y : Face H // Y.rank ≤ k}, (-1 : ℤ) ^ Y.val.rank *
+        ((Nat.card {K : Face H // K.rank = k + 2 ∧ Y.val ≤ K} : ℤ) *
+            ((Nat.card {K : Face H // K.rank = k + 2 ∧ Y.val ≤ K} : ℤ) - 1) -
+          2 * (Nat.card {K : Face H // K.rank = k + 1 ∧ Y.val ≤ K} : ℤ)) := by
   have := hH.finite_face
   have := Fintype.ofFinite (Face H)
   choose J hJ using exists_inf_face (H := H)
@@ -364,7 +366,7 @@ theorem natCard_disjoint_facets_eq_finsum (hH : PolytopeSet H) {k : ℕ}
     · rw [hH.finsum_Icc_neg_one_pow_rank (lt_of_le_of_ne (hbotle J0) (Ne.symm hJ0))]
       simp [hJ0]
   -- (4) exchange the order of summation
-  have hfin : ∀ g : Face H → ℤ, ∑ᶠ Y : {Y : Face H // Y.rank ≤ k}, g Y.1 = ∑ Y ∈ Ys, g Y := by
+  have hfin : ∀ g : Face H → ℤ, ∑ᶠ Y : {Y : Face H // Y.rank ≤ k}, g Y.val = ∑ Y ∈ Ys, g Y := by
     intro g
     rw [finsum_subtype_eq_finsum_cond (f := g) (fun Y : Face H ↦ Y.rank ≤ k),
       finsum_cond_eq_sum_of_cond_iff _ (t := Ys) (fun {Y} _ ↦ (hYs Y).symm)]
@@ -402,13 +404,13 @@ theorem natCard_disjoint_facets_eq_of_finrank_eq_four (hH : PolytopeSet H)
       ((Nat.card {K : Face H // K.rank = 4} : ℤ) * ((Nat.card {K : Face H // K.rank = 4} : ℤ) - 1) -
           2 * (Nat.card {K : Face H // K.rank = 3} : ℤ)) -
         ∑ᶠ Y : {Y : Face H // Y.rank = 1},
-          ((Nat.card {K : Face H // K.rank = 4 ∧ Y.1 ≤ K} : ℤ) *
-              ((Nat.card {K : Face H // K.rank = 4 ∧ Y.1 ≤ K} : ℤ) - 1) -
-            2 * (Nat.card {K : Face H // K.rank = 3 ∧ Y.1 ≤ K} : ℤ)) +
+          ((Nat.card {K : Face H // K.rank = 4 ∧ Y.val ≤ K} : ℤ) *
+              ((Nat.card {K : Face H // K.rank = 4 ∧ Y.val ≤ K} : ℤ) - 1) -
+            2 * (Nat.card {K : Face H // K.rank = 3 ∧ Y.val ≤ K} : ℤ)) +
         ∑ᶠ Y : {Y : Face H // Y.rank = 2},
-          ((Nat.card {K : Face H // K.rank = 4 ∧ Y.1 ≤ K} : ℤ) *
-              ((Nat.card {K : Face H // K.rank = 4 ∧ Y.1 ≤ K} : ℤ) - 1) -
-            2 * (Nat.card {K : Face H // K.rank = 3 ∧ Y.1 ≤ K} : ℤ)) := by
+          ((Nat.card {K : Face H // K.rank = 4 ∧ Y.val ≤ K} : ℤ) *
+              ((Nat.card {K : Face H // K.rank = 4 ∧ Y.val ≤ K} : ℤ) - 1) -
+            2 * (Nat.card {K : Face H // K.rank = 3 ∧ Y.val ≤ K} : ℤ)) := by
   have := hH.finite_face
   have := Fintype.ofFinite (Face H)
   rw [hH.natCard_disjoint_facets_eq_finsum (k := 2) (by omega)]
@@ -421,9 +423,9 @@ theorem natCard_disjoint_facets_eq_of_finrank_eq_four (hH : PolytopeSet H)
     rw [Face.rank_eq_zero_iff]
     exact ⟨fun h ↦ SetLike.coe_injective h, fun h ↦ h ▸ rfl⟩
   -- split the sum over the faces of rank at most `2` by rank
-  have hsplit : ∑ᶠ Y : {Y : Face H // Y.rank ≤ 2}, (-1 : ℤ) ^ Y.1.rank * G Y.1 =
-      (∑ᶠ Y : {Y : Face H // Y.rank = 0}, G Y.1) - ∑ᶠ Y : {Y : Face H // Y.rank = 1}, G Y.1 +
-        ∑ᶠ Y : {Y : Face H // Y.rank = 2}, G Y.1 := by
+  have hsplit : ∑ᶠ Y : {Y : Face H // Y.rank ≤ 2}, (-1 : ℤ) ^ Y.val.rank * G Y.val =
+      (∑ᶠ Y : {Y : Face H // Y.rank = 0}, G Y.val) - ∑ᶠ Y : {Y : Face H // Y.rank = 1}, G Y.val +
+        ∑ᶠ Y : {Y : Face H // Y.rank = 2}, G Y.val := by
     rw [finsum_subtype_eq_finsum_cond (f := fun Y : Face H ↦ (-1 : ℤ) ^ Y.rank * G Y)
       (fun Y : Face H ↦ Y.rank ≤ 2), finsum_subtype_eq_finsum_cond (f := G)
       (fun Y : Face H ↦ Y.rank = 0), finsum_subtype_eq_finsum_cond (f := G)
@@ -448,7 +450,7 @@ theorem natCard_disjoint_facets_eq_of_finrank_eq_four (hH : PolytopeSet H)
     have : ¬ Y.rank ≤ 2 := by omega
     simp [hY0, hY1, hY2, this]
   rw [hsplit]
-  have h0' : ∑ᶠ Y : {Y : Face H // Y.rank = 0}, G Y.1 = G bot := by
+  have h0' : ∑ᶠ Y : {Y : Face H // Y.rank = 0}, G Y.val = G bot := by
     rw [finsum_eq_single _ ⟨bot, (h0 bot).2 rfl⟩]
     rintro ⟨Y, hY⟩ hne
     exact absurd (Subtype.ext ((h0 Y).1 hY)) hne

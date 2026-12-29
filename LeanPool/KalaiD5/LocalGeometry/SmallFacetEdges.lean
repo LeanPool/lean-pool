@@ -117,7 +117,7 @@ private theorem natCard_tetrahedra_add_two_mul_eq_finsum :
   rw [hT, hZ, finsum_eq_sum_of_fintype]
   push_cast
   rw [Finset.mul_sum, ← Finset.sum_add_distrib]
-  exact Finset.sum_congr rfl fun R _ ↦ (weight_eq hX hcap R.2).symm
+  exact Finset.sum_congr rfl fun R _ ↦ (weight_eq hX hcap R.property).symm
 
 /-- For a four-polytope all of whose facets have at most five
 vertices, `#T + 2 #Z = 5 + 4 u - 5 v - 3 g` in `ℤ`, with `u = charge X`, `v = vertexSurplus X`,

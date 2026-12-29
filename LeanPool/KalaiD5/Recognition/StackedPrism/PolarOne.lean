@@ -204,7 +204,7 @@ private theorem minimal_isPosCircuit_iff (hQ : PolytopeSet Q)
   · rintro ⟨v, hv, rfl⟩
     exact ⟨ev.symm ⟨v, hv⟩, setOf_notMem_eq ev e hinc hv⟩
   · rintro ⟨k, rfl⟩
-    refine ⟨ev k, (ev k).2, ?_⟩
+    refine ⟨ev k, (ev k).property, ?_⟩
     ext u
     simp only [mem_ofPred_eq, hinc]
 
@@ -261,7 +261,7 @@ private theorem exists_zeroSet_eq_singleton_of_active (hQ : PolytopeSet Q)
     have := (Face.rank_eq_zero_iff L).2 hemp
     omega
   obtain ⟨z, hzL, hz⟩ := exists_mem_zeroSet_eq_of_face _ L hne
-  exact ⟨z, L.isFaceOf.isExtreme.1 hzL, hz.trans hi⟩
+  exact ⟨z, L.isFaceOf.isExtreme.subset hzL, hz.trans hi⟩
 
 /-- Step 3: some active label lies outside `Z°_{R_4} = {w, g_4}`. Otherwise the active normals,
 which positively span `K₀°*` (`exists_nonneg_sum_depCoord_active`), lie in the span of

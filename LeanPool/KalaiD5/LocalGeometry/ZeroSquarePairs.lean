@@ -110,7 +110,7 @@ omit [FiniteDimensional ℝ E] in
 /-- The facets contribute `∑_G M(G) = 4 · 4 + 2 · 2 = 20`: four square pyramids and two bipyramids
 (`natCard_facetKinds_of_sparse` with `e = 3`). -/
 private theorem finsum_nonEdgePairs_facets :
-    ∑ᶠ K : {K : Face X // K.rank = 4}, nonEdgePairs (K.1 : Set E) = 20 := by
+    ∑ᶠ K : {K : Face X // K.rank = 4}, nonEdgePairs (K.val : Set E) = 20 := by
   classical
   have := hX.finite_face
   have := Fintype.ofFinite {K : Face X // K.rank = 4}
@@ -125,7 +125,7 @@ private theorem finsum_nonEdgePairs_facets :
   have hZ' := natCard_facets_and_eq_sum (X := X) fun G ↦
     (V (G : Set E)).ncard = 5 ∧ Nat.card {K : Face (G : Set E) // K.rank = 2} = 9
   rw [finsum_eq_sum_of_fintype,
-    Finset.sum_congr rfl fun K _ ↦ nonEdgePairs_facet hX hcap K.2, Finset.sum_add_distrib,
+    Finset.sum_congr rfl fun K _ ↦ nonEdgePairs_facet hX hcap K.property, Finset.sum_add_distrib,
     ← Finset.mul_sum, ← Finset.mul_sum, ← hS', ← hZ', hS, hZ]
   norm_num
 
@@ -165,7 +165,7 @@ private theorem nonEdgePairs_twoFace (hne : X.Nonempty) {C : Face X} (hC : C.ran
 omit [FiniteDimensional ℝ E] hf8 in
 /-- The `2`-faces contribute `∑_C M(C) = 4 Δ₂ = 8`, as `Δ₂ = g + 2v - u = 2`. -/
 private theorem finsum_nonEdgePairs_twoFaces :
-    ∑ᶠ T : {T : Face X // T.rank = 3}, nonEdgePairs (T.1 : Set E) = 8 := by
+    ∑ᶠ T : {T : Face X // T.rank = 3}, nonEdgePairs (T.val : Set E) = 8 := by
   classical
   have := hX.finite_face
   have := Fintype.ofFinite {T : Face X // T.rank = 3}
@@ -177,7 +177,8 @@ private theorem finsum_nonEdgePairs_twoFaces :
     extremePoints_subset
   rw [twoFaceExcess, finsum_eq_sum_of_fintype] at hΔ
   rw [finsum_eq_sum_of_fintype,
-    Finset.sum_congr rfl fun T _ ↦ nonEdgePairs_twoFace hX h4 hcap hne T.2, ← Finset.mul_sum, hΔ]
+    Finset.sum_congr rfl fun T _ ↦ nonEdgePairs_twoFace hX h4 hcap hne T.property, ← Finset.mul_sum,
+        hΔ]
   norm_num
 
 omit [FiniteDimensional ℝ E] in

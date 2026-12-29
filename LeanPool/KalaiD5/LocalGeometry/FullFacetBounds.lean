@@ -140,13 +140,13 @@ theorem CentralAt.two_mul_card_add_one_le_natCard_facets (hQ : PolytopeSet Q)
     obtain ⟨k, hk⟩ : ∃ k, R.rank = k + 1 := ⟨R.rank - 1, by omega⟩
     obtain ⟨x, y, hxy, -⟩ := Nat.card_eq_two_iff.1 (hQ.natCard_facets_ge_ridge (k := k)
       (by omega) R hk)
-    by_cases hx : x.1 = F
-    · exact ⟨y.1, by omega, y.2.1, fun hy ↦ hxy (Subtype.ext (hx.trans hy.symm))⟩
-    · exact ⟨x.1, by omega, x.2.1, hx⟩
+    by_cases hx : x.val = F
+    · exact ⟨y.val, by omega, y.property.1, fun hy ↦ hxy (Subtype.ext (hx.trans hy.symm))⟩
+    · exact ⟨x.val, by omega, x.property.1, hx⟩
   choose! G hGr hRG hGF using hother
   -- the facets `g none = F` and `g (some R) = F_R`, with witnesses `W o ≤ g o`
-  let g : Option Y → Face Q := fun o ↦ o.elim F fun R ↦ G R.1
-  let W : Option Y → Face Q := fun o ↦ o.elim F fun R ↦ R.1
+  let g : Option Y → Face Q := fun o ↦ o.elim F fun R ↦ G R.val
+  let W : Option Y → Face Q := fun o ↦ o.elim F fun R ↦ R.val
   have hgr : ∀ o, (g o).rank = finrank ℝ E := by
     rintro (_ | ⟨R, hR⟩)
     exacts [hF, hGr R hR]
@@ -195,7 +195,7 @@ theorem CentralAt.two_mul_card_add_one_le_natCard_facets (hQ : PolytopeSet Q)
   let φ : Option Y × Bool → {K : Face Q // K.rank = finrank ℝ E} := fun p ↦ ⟨⟨s p, hs p⟩, hsr p⟩
   have hφ : Function.Injective φ := by
     rintro ⟨o, b⟩ ⟨o', b'⟩ h
-    have h' : s (o, b) = s (o', b') := congrArg (fun K : {K : Face Q // _} ↦ (K.1 : Set E)) h
+    have h' : s (o, b) = s (o', b') := congrArg (fun K : {K : Face Q // _} ↦ (K.val : Set E)) h
     cases b <;> cases b' <;> simp only [s, Bool.cond_true, Bool.cond_false, neg_inj] at h'
     · rw [hginj o o' (SetLike.coe_set_eq.1 h')]
     · exact absurd h'.symm (hneg o' o)

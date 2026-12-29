@@ -56,16 +56,16 @@ theorem PolytopeSet.exists_square_of_natCard_twoFaces_eq_seven {K : Set E}
   have := Fintype.ofFinite {C : Face K // C.rank = 3}
   rw [twoFaceExcess, finsum_eq_sum_of_fintype] at hex
   have hnn : ∀ C ∈ (Finset.univ : Finset {C : Face K // C.rank = 3}),
-      0 ≤ (((extremePoints ℝ (C.1 : Set E)).ncard : ℤ) - 3) := fun C _ ↦ by
-    have := three_le_ncard_extremePoints_twoFace hK C.1 C.2
+      0 ≤ (((extremePoints ℝ (C.val : Set E)).ncard : ℤ) - 3) := fun C _ ↦ by
+    have := three_le_ncard_extremePoints_twoFace hK C.val C.property
     omega
   obtain ⟨C, -, hC⟩ := Finset.exists_ne_zero_of_sum_ne_zero (s := Finset.univ)
-    (f := fun C : {C : Face K // C.rank = 3} ↦ (((extremePoints ℝ (C.1 : Set E)).ncard : ℤ) - 3))
+    (f := fun C : {C : Face K // C.rank = 3} ↦ (((extremePoints ℝ (C.val : Set E)).ncard : ℤ) - 3))
     (by rw [hex]; norm_num)
   have hle := Finset.single_le_sum hnn (Finset.mem_univ C)
   rw [hex] at hle
   have h0 := hnn C (Finset.mem_univ C)
-  exact ⟨C.1, C.2, by omega⟩
+  exact ⟨C.val, C.property, by omega⟩
 
 /-! ### Part (d) -/
 
@@ -165,7 +165,7 @@ theorem card_le_two_of_complementary_of_square {X : Set E} (hX : PolytopeSet X)
     Q.finrank_vectorSpan_of_rank_eq_add_one (k := 2) hQ
   -- the restrictions of each pair of `M` to `R`, and then to `Q`
   have hdat : ∀ p : M, ∃ T T' : Face (R : Set E), ∃ U U' : Face (Q : Set E),
-      (T : Set E) = (p.1.1 : Set E) ∩ R ∧ (T' : Set E) = (p.1.2 : Set E) ∩ R ∧
+      (T : Set E) = (p.val.1 : Set E) ∩ R ∧ (T' : Set E) = (p.val.2 : Set E) ∩ R ∧
       (T.rank = 3 ∧ (extremePoints ℝ (T : Set E)).ncard = 3) ∧
       (T'.rank = 3 ∧ (extremePoints ℝ (T' : Set E)).ncard = 3) ∧
       Disjoint (extremePoints ℝ (T : Set E)) (extremePoints ℝ (T' : Set E)) ∧
@@ -173,7 +173,7 @@ theorem card_le_two_of_complementary_of_square {X : Set E} (hX : PolytopeSet X)
       (U.rank = 2 ∧ (extremePoints ℝ (U : Set E)).ncard = 2) ∧
       (U'.rank = 2 ∧ (extremePoints ℝ (U' : Set E)).ncard = 2) ∧
       Disjoint (extremePoints ℝ (U : Set E)) (extremePoints ℝ (U' : Set E)) := fun p ↦ by
-    obtain ⟨h1, h2, h3, h4', h5⟩ := hM p.1 p.2
+    obtain ⟨h1, h2, h3, h4', h5⟩ := hM p.val p.property
     exact exists_restriction_to_square hX h4 h8 hR hR6 hQ hQ4 h1 h3 h2 h4' h5
   choose T T' U U' hT hT' hTd hT'd hTdisj hU hU' hUd hU'd hUdisj using hdat
   -- the map `p ↦ (U p, U' p)` is injective, up to exchanging the two entries
@@ -190,13 +190,13 @@ theorem card_le_two_of_complementary_of_square {X : Set E} (hX : PolytopeSet X)
     have e1 := congrArg (Sym2.map fun F : Face (R : Set E) ↦ (F : Set E)) e2'
     simp only [Sym2.map_mk] at e1
     rw [hT p, hT' p, hT q, hT' q] at e1
-    obtain ⟨hp1, hp2, hp1n, hp2n, hpd⟩ := hM p.1 p.2
-    obtain ⟨hq1, hq2, hq1n, hq2n, hqd⟩ := hM q.1 q.2
+    obtain ⟨hp1, hp2, hp1n, hp2n, hpd⟩ := hM p.val p.property
+    obtain ⟨hq1, hq2, hq1n, hq2n, hqd⟩ := hM q.val q.property
     have e0 := hX.sym2_eq_of_complementary_of_inter_eq (d := 4) (by norm_num) h4 (by omega) hR
       (by omega) ⟨hp1, hp1n⟩ ⟨hp2, hp2n⟩ ⟨hq1, hq1n⟩ ⟨hq2, hq2n⟩ hpd hqd e1
     by_contra hne
-    have hne' : p.1 ≠ q.1 := fun h ↦ hne (Subtype.ext h)
-    obtain ⟨-, h12, -, -⟩ := hMM p.1 p.2 q.1 q.2 hne'
+    have hne' : p.val ≠ q.val := fun h ↦ hne (Subtype.ext h)
+    obtain ⟨-, h12, -, -⟩ := hMM p.val p.property q.val q.property hne'
     rcases Sym2.eq_iff.1 e0 with ⟨h1, h2⟩ | ⟨h1, -⟩
     · exact hne' (Prod.ext h1 h2)
     · exact h12 h1

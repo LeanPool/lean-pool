@@ -106,18 +106,18 @@ theorem CentralAt.even_natCard_rank (hc : CentralAt 0 P) {k : ℕ} (hk1 : 1 ≤ 
     (hk : k ≤ Module.finrank ℝ (vectorSpan ℝ P)) :
     Even (Nat.card {G : Face P // G.rank = k}) := by
   let f : {G : Face P // G.rank = k} → {G : Face P // G.rank = k} := fun G ↦
-    ⟨⟨-(G.1 : Set E), hc.isFaceOf_neg G.1.isFaceOf⟩,
-      (Face.rank_eq_of_coe_eq_neg (F := G.1) rfl).trans G.2⟩
+    ⟨⟨-(G.val : Set E), hc.isFaceOf_neg G.val.isFaceOf⟩,
+      (Face.rank_eq_of_coe_eq_neg (F := G.val) rfl).trans G.property⟩
   refine even_natCard_of_involutive (f := f) (fun G ↦ ?_) fun G h ↦ ?_
   · refine Subtype.ext (SetLike.coe_injective ?_)
-    exact neg_neg (G.1 : Set E)
-  · have hG : (G.1 : Set E).Nonempty :=
+    exact neg_neg (G.val : Set E)
+  · have hG : (G.val : Set E).Nonempty :=
       ne_empty_iff_nonempty.1 fun h0 ↦ by
-        have := (Face.rank_eq_zero_iff G.1).2 h0
+        have := (Face.rank_eq_zero_iff G.val).2 h0
         omega
-    refine hc.neg_ne_self G.1.isFaceOf hG (fun hGP ↦ ?_) (congrArg (fun K ↦ (K.1 : Set E)) h)
-    have := Face.rank_eq_finrank_vectorSpan_add_one G.1 hG
-    have hGP' : (G.1 : Set E) = P := hGP
+    refine hc.neg_ne_self G.val.isFaceOf hG (fun hGP ↦ ?_) (congrArg (fun K ↦ (K.val : Set E)) h)
+    have := Face.rank_eq_finrank_vectorSpan_add_one G.val hG
+    have hGP' : (G.val : Set E) = P := hGP
     rw [hGP'] at this
     omega
 

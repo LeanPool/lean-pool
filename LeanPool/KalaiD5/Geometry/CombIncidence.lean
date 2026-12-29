@@ -51,7 +51,7 @@ private theorem isFaceOf_inter_biInter {ι : Type*} {X : Set E} (hX : Convex ℝ
   refine ⟨hX.inter (convex_iInter₂ fun i _ ↦ (f i).isFaceOf.convex), inter_subset_left,
     fun x₁ hx₁ x₂ hx₂ z hz hzs ↦ ?_⟩
   exact mem_inter hx₁ (mem_iInter₂.2 fun i hi ↦
-    (f i).isFaceOf.isExtreme.2 hx₁ hx₂ (mem_iInter₂.1 hz.2 i hi) hzs)
+    (f i).isFaceOf.isExtreme.left_mem_of_mem_openSegment hx₁ hx₂ (mem_iInter₂.1 hz.2 i hi) hzs)
 
 /-- Every proper face `G` of a polytope `X` is the intersection of the facets of `X` containing it
 (the first step of the proof of `combEquiv_of_incidence`). For `G = ∅` this says that
@@ -88,7 +88,7 @@ theorem IsFaceOf.eq_sInter_facets {X : Set E} (hX : PolytopeSet X) (G : Face X)
   have hYT : ((Ψ T' : Face Y) : Set E) = Y := by
     refine Subset.antisymm (Ψ T').isFaceOf.isExtreme.subset ?_
     have : (⟨Y, IsFaceOf.self hY.convex⟩ : Face Y) ≤ Ψ T' :=
-      Ψ.symm_apply_le.1 (Ψ.symm _).2.2
+      Ψ.symm_apply_le.1 (Ψ.symm _).property.2
     exact this
   have hYne : Y.Nonempty := ⟨y, (Ψ K').isFaceOf.isExtreme.subset hy⟩
   have hXne : X.Nonempty := ⟨x, hxK.1⟩
@@ -101,7 +101,7 @@ theorem IsFaceOf.eq_sInter_facets {X : Set E} (hX : PolytopeSet X) (G : Face X)
   obtain ⟨R, hR, hwR⟩ := hY.exists_facet_notMem hw.2
   have hrR : R.rank + G.rank = ((Ψ.symm R : Set.Icc G T) : Face X).rank := by
     simpa only [Ψ.apply_symm_apply] using hΨ (Ψ.symm R)
-  have hRS : ((Ψ.symm R : Set.Icc G T) : Face X) ∈ S := ⟨by omega, (Ψ.symm R).2.1⟩
+  have hRS : ((Ψ.symm R : Set.Icc G T) : Face X) ∈ S := ⟨by omega, (Ψ.symm R).property.1⟩
   have hKR : K' ≤ Ψ.symm R := fun z hz ↦ mem_iInter₂.1 hz.2 _ hRS
   exact hwR ((Ψ.le_symm_apply.1 hKR) hw.1)
 
@@ -114,14 +114,14 @@ variable {X : Set E} {Y : Set F}
 private def incFace (hY : Convex ℝ Y)
     (ef : {G : Face X // G.rank = finrank ℝ (vectorSpan ℝ X)} ≃
       {G : Face Y // G.rank = finrank ℝ (vectorSpan ℝ Y)}) (G : Face X) : Face Y :=
-  ⟨Y ∩ ⋂ R ∈ {R : {G : Face X // G.rank = finrank ℝ (vectorSpan ℝ X)} | (G : Set E) ⊆ R.1},
-    ((ef R).1 : Set F), isFaceOf_inter_biInter hY (fun R ↦ (ef R).1) _⟩
+  ⟨Y ∩ ⋂ R ∈ {R : {G : Face X // G.rank = finrank ℝ (vectorSpan ℝ X)} | (G : Set E) ⊆ R.val},
+    ((ef R).val : Set F), isFaceOf_inter_biInter hY (fun R ↦ (ef R).val) _⟩
 
 private theorem mem_incFace {hY : Convex ℝ Y}
     {ef : {G : Face X // G.rank = finrank ℝ (vectorSpan ℝ X)} ≃
       {G : Face Y // G.rank = finrank ℝ (vectorSpan ℝ Y)}} {G : Face X} {y : F} :
     y ∈ (incFace hY ef G : Set F) ↔ y ∈ Y ∧ ∀ R : {G : Face X // G.rank =
-      finrank ℝ (vectorSpan ℝ X)}, (G : Set E) ⊆ R.1 → y ∈ ((ef R).1 : Set F) := by
+      finrank ℝ (vectorSpan ℝ X)}, (G : Set E) ⊆ R.val → y ∈ ((ef R).val : Set F) := by
   change y ∈ Y ∩ _ ↔ _
   simp only [mem_inter_iff, mem_iInter₂, mem_ofPred_eq]
 
@@ -134,8 +134,8 @@ private theorem incFace_mono (hY : Convex ℝ Y)
 /-- Every face `G` of a polytope `X`, proper or not, is the trace on `X` of the facets containing
 it. -/
 private theorem inter_biInter_facets (hX : PolytopeSet X) (G : Face X) :
-    X ∩ ⋂ R ∈ {R : {G : Face X // G.rank = finrank ℝ (vectorSpan ℝ X)} | (G : Set E) ⊆ R.1},
-      (R.1 : Set E) = G := by
+    X ∩ ⋂ R ∈ {R : {G : Face X // G.rank = finrank ℝ (vectorSpan ℝ X)} | (G : Set E) ⊆ R.val},
+      (R.val : Set E) = G := by
   refine Subset.antisymm (fun x hx ↦ ?_)
     fun x hx ↦ ⟨G.isFaceOf.isExtreme.subset hx, mem_iInter₂.2 fun R hR ↦ hR hx⟩
   by_cases hG : (G : Set E) = X
@@ -151,13 +151,14 @@ private theorem coe_mem_incFace_iff (hX : PolytopeSet X) (hY : PolytopeSet Y)
     (ef : {G : Face X // G.rank = finrank ℝ (vectorSpan ℝ X)} ≃
       {G : Face Y // G.rank = finrank ℝ (vectorSpan ℝ Y)})
     (hinc : ∀ (v : extremePoints ℝ X) (G : {G : Face X // G.rank = finrank ℝ (vectorSpan ℝ X)}),
-      (v : E) ∈ (G.1 : Set E) ↔ (ev v : F) ∈ ((ef G).1 : Set F))
+      (v : E) ∈ (G.val : Set E) ↔ (ev v : F) ∈ ((ef G).val : Set F))
     (G : Face X) (v : extremePoints ℝ X) :
     (ev v : F) ∈ (incFace hY.convex ef G : Set F) ↔ (v : E) ∈ (G : Set E) := by
   rw [mem_incFace]
   conv_rhs => rw [← inter_biInter_facets hX G]
   simp only [mem_inter_iff, mem_iInter₂, mem_ofPred_eq, ← hinc]
-  exact and_congr (iff_of_true (extremePoints_subset (ev v).2) (extremePoints_subset v.2))
+  exact and_congr (iff_of_true (extremePoints_subset (ev v).property)
+      (extremePoints_subset v.property))
     Iff.rfl
 
 private theorem hinc_symm
@@ -165,9 +166,9 @@ private theorem hinc_symm
     (ef : {G : Face X // G.rank = finrank ℝ (vectorSpan ℝ X)} ≃
       {G : Face Y // G.rank = finrank ℝ (vectorSpan ℝ Y)})
     (hinc : ∀ (v : extremePoints ℝ X) (G : {G : Face X // G.rank = finrank ℝ (vectorSpan ℝ X)}),
-      (v : E) ∈ (G.1 : Set E) ↔ (ev v : F) ∈ ((ef G).1 : Set F))
+      (v : E) ∈ (G.val : Set E) ↔ (ev v : F) ∈ ((ef G).val : Set F))
     (w : extremePoints ℝ Y) (H : {G : Face Y // G.rank = finrank ℝ (vectorSpan ℝ Y)}) :
-    (w : F) ∈ (H.1 : Set F) ↔ (ev.symm w : E) ∈ ((ef.symm H).1 : Set E) := by
+    (w : F) ∈ (H.val : Set F) ↔ (ev.symm w : E) ∈ ((ef.symm H).val : Set E) := by
   rw [hinc, ev.apply_symm_apply, ef.apply_symm_apply]
 
 /-- The construction from `Y` inverts the construction from `X`. -/
@@ -176,7 +177,7 @@ private theorem incFace_symm_incFace (hX : PolytopeSet X) (hY : PolytopeSet Y)
     (ef : {G : Face X // G.rank = finrank ℝ (vectorSpan ℝ X)} ≃
       {G : Face Y // G.rank = finrank ℝ (vectorSpan ℝ Y)})
     (hinc : ∀ (v : extremePoints ℝ X) (G : {G : Face X // G.rank = finrank ℝ (vectorSpan ℝ X)}),
-      (v : E) ∈ (G.1 : Set E) ↔ (ev v : F) ∈ ((ef G).1 : Set F))
+      (v : E) ∈ (G.val : Set E) ↔ (ev v : F) ∈ ((ef G).val : Set F))
     (G : Face X) : incFace hX.convex ef.symm (incFace hY.convex ef G) = G := by
   refine SetLike.coe_injective ?_
   set H := incFace hX.convex ef.symm (incFace hY.convex ef G)
@@ -201,7 +202,7 @@ theorem combEquiv_of_incidence (hX : PolytopeSet X) (hY : PolytopeSet Y)
     (ef : {G : Face X // G.rank = finrank ℝ (vectorSpan ℝ X)} ≃
       {G : Face Y // G.rank = finrank ℝ (vectorSpan ℝ Y)})
     (hinc : ∀ (v : extremePoints ℝ X) (G : {G : Face X // G.rank = finrank ℝ (vectorSpan ℝ X)}),
-      (v : E) ∈ (G.1 : Set E) ↔ (ev v : F) ∈ ((ef G).1 : Set F)) :
+      (v : E) ∈ (G.val : Set E) ↔ (ev v : F) ∈ ((ef G).val : Set F)) :
     CombEquiv X Y :=
   ⟨Equiv.toOrderIso
     ⟨incFace hY.convex ef, incFace hX.convex ef.symm, incFace_symm_incFace hX hY ev ef hinc,

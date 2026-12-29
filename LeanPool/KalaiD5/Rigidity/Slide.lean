@@ -43,7 +43,7 @@ sends a load on `S ∪ {v}` to the load `w_y ↦ F(y) / t_y`, balanced at `v`. -
 private noncomputable def slideLoad (v : E) (t : E → ℝ) (S : Finset E) :
     (E →₀ E) →ₗ[ℝ] (E →₀ E) :=
   ∑ y ∈ S, ((t y)⁻¹ • (Finsupp.lsingle (lineMap v y (t y)) - Finsupp.lsingle v)) ∘ₗ
-    Finsupp.lapply y
+    FunLike.evalLinearMap ℝ (E →₀ E) y
 
 /-- `slideLoad` as an explicit sum over `S`. -/
 private theorem slideLoad_apply (v : E) (t : E → ℝ) (S : Finset E) (F : E →₀ E) :
@@ -232,7 +232,7 @@ private theorem slideLoad_barRow_mem {Y : Set E} {B₀ : Set (Sym2 E)}
     Submodule.subset_span ⟨_, Or.inr ⟨y, hy, rfl⟩, rfl⟩
   rcases he with he | ⟨y, hy, rfl⟩
   · induction e using Sym2.ind with
-    | h x y =>
+    | mk x y =>
       have hx : x ∈ Y := hB₀ _ he x (Sym2.mem_mk_left x y)
       have hy : y ∈ Y := hB₀ _ he y (Sym2.mem_mk_right x y)
       by_cases hxy : x = y
@@ -278,7 +278,7 @@ theorem rowspace_slide_eq_eqLoads {v : E} {Y : Set E} (hY : Y.Finite) (hvY : v �
     refine rowspace_le_eqLoads ?_
     rintro e (⟨e', he', rfl⟩ | ⟨y, hy, rfl⟩) z hz
     · induction e' using Sym2.ind with
-      | h x y =>
+      | mk x y =>
         rw [Sym2.map_mk, Sym2.mem_iff] at hz
         rcases hz with rfl | rfl
         · exact mem_insert_of_mem _ ⟨x, hB₀ _ he' x (Sym2.mem_mk_left x y), rfl⟩
@@ -295,7 +295,7 @@ theorem rowspace_slide_eq_eqLoads {v : E} {Y : Set E} (hY : Y.Finite) (hvY : v �
   have hinjΛ : Function.Injective ((slideLoad v t S).domRestrict (eqLoads (insert v Y))) := by
     rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
     intro F hF
-    have hF' : (F : E →₀ E) ∈ eqLoads (insert v (S : Set E)) := by rw [hS]; exact F.2
+    have hF' : (F : E →₀ E) ∈ eqLoads (insert v (S : Set E)) := by rw [hS]; exact F.property
     exact Subtype.ext (eq_zero_of_slideLoad_eq_zero hinjS hneS htS hF' hF)
   have hfin : finrank ℝ ((eqLoads (insert v Y)).map (slideLoad v t S)) =
       finrank ℝ (eqLoads (insert v Y)) := by

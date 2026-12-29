@@ -152,22 +152,22 @@ theorem four_mul_sub_fifteen_add_toricG2_le_two_mul_charge (hX : PolytopeSet X)
       (finrank_vectorSpan_of_rank_eq_four R hR) hsimp
   let R0 : {S : Face X // S.rank = 4} := ⟨R, hR⟩
   have hnn : ∀ S ∈ Finset.univ.erase R0,
-      0 ≤ (Nat.card {K : Face (S.1 : Set E) // K.rank = 3} : ℤ) -
-        (extremePoints ℝ (S.1 : Set E)).ncard := by
+      0 ≤ (Nat.card {K : Face (S.val : Set E) // K.rank = 3} : ℤ) -
+        (extremePoints ℝ (S.val : Set E)).ncard := by
     intro S hS
-    have hSR : S.1 ≠ R := fun h ↦ (Finset.mem_erase.1 hS).1 (Subtype.ext h)
+    have hSR : S.val ≠ R := fun h ↦ (Finset.mem_erase.1 hS).1 (Subtype.ext h)
     have h5 := hX.ncard_extremePoints_le_five_of_simplicial_two_exterior h4 hR hsimp hxy hext
-      S.1 S.2 hSR
-    have : (extremePoints ℝ (S.1 : Set E)).ncard ≤
-        Nat.card {K : Face (S.1 : Set E) // K.rank = 3} :=
-      (S.1.isFaceOf.polytopeSet hX).ncard_le_natCard_rank_three_of_ncard_le_five
-        (finrank_vectorSpan_of_rank_eq_four S.1 S.2) h5
+      S.val S.property hSR
+    have : (extremePoints ℝ (S.val : Set E)).ncard ≤
+        Nat.card {K : Face (S.val : Set E) // K.rank = 3} :=
+      (S.val.isFaceOf.polytopeSet hX).ncard_le_natCard_rank_three_of_ncard_le_five
+        (finrank_vectorSpan_of_rank_eq_four S.val S.property) h5
     omega
   rw [finsum_eq_sum_of_fintype, ← Finset.add_sum_erase _ _ (Finset.mem_univ R0)] at hmom
   have hsum := Finset.sum_nonneg hnn
   simp only [vertexSurplus, facetSurplus] at hmom
-  have hR0 : (Nat.card {K : Face (R0.1 : Set E) // K.rank = 3} : ℤ) -
-      (extremePoints ℝ (R0.1 : Set E)).ncard = (extremePoints ℝ (R : Set E)).ncard - 4 := by
+  have hR0 : (Nat.card {K : Face (R0.val : Set E) // K.rank = 3} : ℤ) -
+      (extremePoints ℝ (R0.val : Set E)).ncard = (extremePoints ℝ (R : Set E)).ncard - 4 := by
     change (Nat.card {K : Face (R : Set E) // K.rank = 3} : ℤ) -
       ((extremePoints ℝ (R : Set E)).ncard : ℤ) = _
     omega

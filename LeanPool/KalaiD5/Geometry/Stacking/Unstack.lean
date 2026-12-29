@@ -142,7 +142,7 @@ private theorem exists_edgeCoords (hX : PolytopeSet X) (hw : w ∈ extremePoints
       ∀ x, φ x = φ w - ∑ u, L (x - w) u := by
   set W := vectorSpan ℝ X with hW
   have hmem : ∀ u : {u // IsEdge X w u}, (u : E) - w ∈ W := fun u ↦
-    vsub_mem_vectorSpan ℝ (extremePoints_subset u.2.mem_extremePoints_right)
+    vsub_mem_vectorSpan ℝ (extremePoints_subset u.property.mem_extremePoints_right)
       (extremePoints_subset hw)
   let b : {u // IsEdge X w u} → W := fun u ↦ ⟨(u : E) - w, hmem u⟩
   have hspan : Submodule.span ℝ (range fun u : {u // IsEdge X w u} ↦ (u : E) - w) = W := by
@@ -168,6 +168,7 @@ private theorem exists_edgeCoords (hX : PolytopeSet X) (hw : w ∈ extremePoints
   refine ⟨g, -∑ u, (LinearMap.proj u).comp g, fun u v ↦ ?_, fun x hx ↦ ?_, fun x ↦ ?_⟩
   · have h : (u : E) - w = (B u : W) := (hB u).symm
     rw [h, hgW, B.repr_self, Finsupp.single_apply]
+    simp only [eq_comm]
   · calc x = ((∑ u, B.repr ⟨x, hx⟩ u • B u : W) : E) := by rw [B.sum_repr]
       _ = ∑ u, g x u • ((u : E) - w) := by
         rw [Submodule.coe_sum]
@@ -449,7 +450,7 @@ theorem exists_simplex_convexHull_setOf_isEdge (hX : PolytopeSet X)
   ext x
   refine ⟨fun hx ↦ ⟨e.symm ⟨x, hx⟩, by simp⟩, ?_⟩
   rintro ⟨i, rfl⟩
-  exact (e i).2
+  exact (e i).property
 
 /-- Step (5) of the unstacking lemma, the beyond condition (the field `IsStacking.beyond`), with
 the actual neighbour functional `φ` of `PolytopeSet.exists_unstack_coords`: `φ = c` on `N`, `φ < c`

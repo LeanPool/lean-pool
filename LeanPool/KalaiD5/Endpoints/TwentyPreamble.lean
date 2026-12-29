@@ -165,7 +165,7 @@ private theorem finsum_pairLift_facetLoss_nonneg {F : Type*} [AddCommGroup F] [M
   rw [finsum_eq_sum_of_fintype]
   refine Finset.sum_nonneg fun π _ ↦ ?_
   induction π using Quotient.inductionOn with
-  | h G => exact h G.1 G.2
+  | h G => exact h G.val G.property
 
 /-- **Twenty preamble (c)**: `Λ_P = 2 y - 26 - k`. -/
 theorem finsum_pairLift_facetLoss_twenty (hP : PolytopeSet P) (hfull : FullDim P)

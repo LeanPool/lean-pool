@@ -71,8 +71,8 @@ private theorem natCard_covers_eq_one {P : Set E} (hP : PolytopeSet P) (hne : P.
   refine Nat.card_eq_one_iff_exists.2
     ⟨⟨T, show (A : Set E) ⊆ P from A.isFaceOf.isExtreme.subset, hT⟩, fun R ↦ ?_⟩
   refine Subtype.ext (SetLike.coe_injective ?_)
-  change (R.1 : Set E) = P
-  rw [Face.coe_eq_iff_rank_eq hP hne, R.2.2, hA]
+  change (R.val : Set E) = P
+  rw [Face.coe_eq_iff_rank_eq hP hne, R.property.2, hA]
 
 /-- The main case `2 ≤ dim A ≤ d - 2` of the face-link stress theorem. -/
 private theorem finrank_stressSpace_add_mul_le_of_three_le_rank [FiniteDimensional ℝ E]
@@ -104,10 +104,10 @@ private theorem finrank_stressSpace_add_mul_le_of_three_le_rank [FiniteDimension
   have := hP.finite_face
   let ι := {R : Face P // A ≤ R ∧ R.rank = A.rank + 1}
   let e : Fin (Nat.card ι) ≃ ι := (Finite.equivFin ι).symm
-  let R : Fin (Nat.card ι) → Face P := fun i ↦ (e i).1
+  let R : Fin (Nat.card ι) → Face P := fun i ↦ (e i).val
   have hR : Function.Injective R := Subtype.val_injective.comp e.injective
-  have hAR : ∀ i, A ≤ R i := fun i ↦ (e i).2.1
-  have hRr : ∀ i, (R i).rank = A.rank + 1 := fun i ↦ (e i).2.2
+  have hAR : ∀ i, A ≤ R i := fun i ↦ (e i).property.1
+  have hRr : ∀ i, (R i).rank = A.rank + 1 := fun i ↦ (e i).property.2
   have hex : ∀ i, ∃ x, x ∈ Set.extremePoints ℝ (R i : Set E) \ Set.extremePoints ℝ (A : Set E) :=
     fun i ↦ by
       have hlt : A < R i := lt_of_le_of_ne (hAR i) fun h ↦ by

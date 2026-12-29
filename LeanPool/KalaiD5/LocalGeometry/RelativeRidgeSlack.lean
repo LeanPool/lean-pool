@@ -116,10 +116,10 @@ in `R`, disjoint from `R`, and crossing `R`. -/
 private theorem sum_vertices_edgeDefect_mul_edgeWeight (hX : PolytopeSet X) (R : Face X) :
     ∑ w ∈ hX.extremePoints_finite.toFinset,
         ∑ᶠ K : {K : Face X // K.rank = 2 ∧ w ∈ (K : Set E)},
-          edgeDefect X (K.1 : Set E) * edgeWeight R w K.1 =
-      4 * ∑ᶠ K : {K : Face X // K.rank = 2 ∧ (K : Set E) ⊆ R}, edgeDefect X (K.1 : Set E) +
+          edgeDefect X (K.val : Set E) * edgeWeight R w K.val =
+      4 * ∑ᶠ K : {K : Face X // K.rank = 2 ∧ (K : Set E) ⊆ R}, edgeDefect X (K.val : Set E) +
         2 * ∑ᶠ K : {K : Face X // K.rank = 2 ∧ Disjoint (K : Set E) R},
-          edgeDefect X (K.1 : Set E) := by
+          edgeDefect X (K.val : Set E) := by
   classical
   have := hX.finite_face
   have := Fintype.ofFinite (Face X)
@@ -154,8 +154,8 @@ private theorem natCard_edges_mem_face {P : Set E} (R : Face P) (w : E) :
     Nat.card {K : Face (R : Set E) // K.rank = 2 ∧ w ∈ (K : Set E)} =
       Nat.card {K : Face P // K.rank = 2 ∧ w ∈ (K : Set E) ∧ (K : Set E) ⊆ R} := by
   refine Nat.card_congr (Equiv.ofBijective
-    (fun K ↦ ⟨R.ofFace K.1, by simpa using K.2.1, by simpa using K.2.2,
-      K.1.isFaceOf.isExtreme.subset⟩) ⟨?_, ?_⟩)
+    (fun K ↦ ⟨R.ofFace K.val, by simpa using K.property.1, by simpa using K.property.2,
+      K.val.isFaceOf.isExtreme.subset⟩) ⟨?_, ?_⟩)
   · exact fun K L h ↦ Subtype.ext (Face.ofFace_injective R (congrArg Subtype.val h))
   · rintro ⟨K, hK, hwK, hKR⟩
     obtain ⟨K', hK'⟩ := Face.exists_ofFace_eq R K hKR
@@ -205,7 +205,7 @@ private theorem vertex_identity (hX : PolytopeSet X) (h4 : finrank ℝ (vectorSp
       3 * (if w ∈ (R : Set E) then exteriorCycleRank X R w else 0) +
         (if w ∈ (R : Set E) then 0 else 2 * degreeExcess X w - facetExcess X w) +
         ∑ᶠ K : {K : Face X // K.rank = 2 ∧ w ∈ (K : Set E)},
-          edgeDefect X (K.1 : Set E) * edgeWeight R w K.1 := by
+          edgeDefect X (K.val : Set E) * edgeWeight R w K.val := by
   classical
   have := hX.finite_face
   have := Fintype.ofFinite (Face X)
@@ -252,9 +252,9 @@ theorem relative_ridge_slack_eq (hX : PolytopeSet X)
     3 * charge X + flagDefect X -
         3 * (2 * ((Nat.card {G : Face (R : Set E) // G.rank = 3} : ℤ) - 4) -
           (((extremePoints ℝ (R : Set E)).ncard : ℤ) - 4)) =
-      4 * ∑ᶠ K : {K : Face X // K.rank = 2 ∧ (K : Set E) ⊆ R}, edgeDefect X (K.1 : Set E) +
+      4 * ∑ᶠ K : {K : Face X // K.rank = 2 ∧ (K : Set E) ⊆ R}, edgeDefect X (K.val : Set E) +
         2 * ∑ᶠ K : {K : Face X // K.rank = 2 ∧ Disjoint (K : Set E) R},
-          edgeDefect X (K.1 : Set E) +
+          edgeDefect X (K.val : Set E) +
         ∑ᶠ w ∈ extremePoints ℝ X \ (R : Set E), (2 * degreeExcess X w - facetExcess X w) +
         3 * ∑ᶠ w ∈ extremePoints ℝ (R : Set E), exteriorCycleRank X R w := by
   classical
@@ -297,11 +297,11 @@ theorem three_mul_ridgeMoment_le (hX : PolytopeSet X)
       3 * charge X + flagDefect X := by
   have h := hX.relative_ridge_slack_eq h4 hR
   have h1 : 0 ≤ ∑ᶠ K : {K : Face X // K.rank = 2 ∧ (K : Set E) ⊆ R},
-      edgeDefect X (K.1 : Set E) :=
-    finsum_nonneg fun K ↦ edgeDefect_nonneg_of_rank_eq_two hX h4 K.2.1
+      edgeDefect X (K.val : Set E) :=
+    finsum_nonneg fun K ↦ edgeDefect_nonneg_of_rank_eq_two hX h4 K.property.1
   have h2 : 0 ≤ ∑ᶠ K : {K : Face X // K.rank = 2 ∧ Disjoint (K : Set E) R},
-      edgeDefect X (K.1 : Set E) :=
-    finsum_nonneg fun K ↦ edgeDefect_nonneg_of_rank_eq_two hX h4 K.2.1
+      edgeDefect X (K.val : Set E) :=
+    finsum_nonneg fun K ↦ edgeDefect_nonneg_of_rank_eq_two hX h4 K.property.1
   have h3 : 0 ≤ ∑ᶠ w ∈ extremePoints ℝ X \ (R : Set E),
       (2 * degreeExcess X w - facetExcess X w) := by
     rw [finsum_mem_def]

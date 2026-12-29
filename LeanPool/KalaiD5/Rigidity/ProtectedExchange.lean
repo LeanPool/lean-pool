@@ -93,7 +93,7 @@ theorem exists_protected_exchange {B S C : Set (Sym2 E)} (hB : B.Finite) (hS : S
       (by
         rintro _ ⟨c, rfl⟩
         rw [← hBS]
-        exact subset_span ⟨c, Or.inr c.2, rfl⟩)
+        exact subset_span ⟨c, Or.inr c.property, rfl⟩)
     exact Set.toFinite C
   obtain ⟨b, hbt, hCb, hspan, hbli⟩ :=
     exists_linearIndepOn_extension hindOn (subset_union_right : C ⊆ B ∪ C)

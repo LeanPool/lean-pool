@@ -71,8 +71,8 @@ private theorem finsum_natCard_comm {α β : Type*} [Finite α] [Finite β] (r :
   have := Fintype.ofFinite β
   rw [finsum_eq_sum_of_fintype, finsum_eq_sum_of_fintype, ← Nat.card_sigma, ← Nat.card_sigma]
   exact Nat.card_congr
-    { toFun := fun p ↦ ⟨p.2.1, p.1, p.2.2⟩
-      invFun := fun p ↦ ⟨p.2.1, p.1, p.2.2⟩
+    { toFun := fun p ↦ ⟨p.2.val, p.1, p.2.property⟩
+      invFun := fun p ↦ ⟨p.2.val, p.1, p.2.property⟩
       left_inv := fun _ ↦ rfl
       right_inv := fun _ ↦ rfl }
 
@@ -107,8 +107,8 @@ theorem ncard_extremePoints_twoFace_eq_three_of_nine (hY : PolytopeSet Y)
   have hf2 : Nat.card {G : Face Y // G.rank = 3} = 6 := by
     rcases (five_vertex_counts hY h3 h5).1 with ⟨h1, -⟩ | ⟨-, h2⟩ <;> omega
   have hge := fun D : {C : Face Y // C.rank = 3} ↦
-    hY.three_le_ncard_extremePoints_twoFace D.1 D.2
-  have h0 := finsum_sub_three_eq (fun D : {C : Face Y // C.rank = 3} ↦ (V (D.1 : Set E)).ncard)
+    hY.three_le_ncard_extremePoints_twoFace D.val D.property
+  have h0 := finsum_sub_three_eq (fun D : {C : Face Y // C.rank = 3} ↦ (V (D.val : Set E)).ncard)
     (k := 0) ((hY.finsum_ncard_extremePoints_twoFaces h3).trans (by omega))
   rw [finsum_eq_sum_of_fintype, Nat.cast_zero,
     Finset.sum_eq_zero_iff_of_nonneg fun D _ ↦ by have := hge D; omega] at h0
@@ -128,28 +128,28 @@ theorem exists_unique_square_of_eight (hY : PolytopeSet Y)
   have hf2 : Nat.card {G : Face Y // G.rank = 3} = 5 := by
     rcases (five_vertex_counts hY h3 h5).1 with ⟨-, h2⟩ | ⟨h1, -⟩ <;> omega
   have hge := fun D : {C : Face Y // C.rank = 3} ↦
-    hY.three_le_ncard_extremePoints_twoFace D.1 D.2
+    hY.three_le_ncard_extremePoints_twoFace D.val D.property
   classical
-  have h1 := finsum_sub_three_eq (fun D : {C : Face Y // C.rank = 3} ↦ (V (D.1 : Set E)).ncard)
+  have h1 := finsum_sub_three_eq (fun D : {C : Face Y // C.rank = 3} ↦ (V (D.val : Set E)).ncard)
     (k := 1) ((hY.finsum_ncard_extremePoints_twoFaces h3).trans (by omega))
   rw [finsum_eq_sum_of_fintype] at h1
   have hnn : ∀ D ∈ (Finset.univ : Finset {C : Face Y // C.rank = 3}),
-      0 ≤ ((V (D.1 : Set E)).ncard : ℤ) - 3 := fun D _ ↦ by have := hge D; omega
+      0 ≤ ((V (D.val : Set E)).ncard : ℤ) - 3 := fun D _ ↦ by have := hge D; omega
   obtain ⟨D, -, hD⟩ := Finset.exists_ne_zero_of_sum_ne_zero (s := Finset.univ)
-    (f := fun D : {C : Face Y // C.rank = 3} ↦ ((V (D.1 : Set E)).ncard : ℤ) - 3)
+    (f := fun D : {C : Face Y // C.rank = 3} ↦ ((V (D.val : Set E)).ncard : ℤ) - 3)
     (by rw [h1]; norm_num)
   have hle := Finset.single_le_sum hnn (Finset.mem_univ D)
-  have hD4 : (V (D.1 : Set E)).ncard = 4 := by
+  have hD4 : (V (D.val : Set E)).ncard = 4 := by
     have := hge D
     rw [h1] at hle
     omega
-  refine ⟨D.1, ⟨D.2, hD4⟩, fun B hB ↦ ?_⟩
+  refine ⟨D.val, ⟨D.property, hD4⟩, fun B hB ↦ ?_⟩
   by_contra hne
   have hD' : (⟨B, hB.1⟩ : {C : Face Y // C.rank = 3}) ≠ D := fun h ↦ hne (congrArg Subtype.val h)
   have h2 := Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ {D, ⟨B, hB.1⟩})
     fun D _ _ ↦ hnn D (Finset.mem_univ D)
   rw [Finset.sum_pair hD'.symm, h1] at h2
-  have hB4 : (V ((⟨B, hB.1⟩ : {C : Face Y // C.rank = 3}).1 : Set E)).ncard = 4 := hB.2
+  have hB4 : (V ((⟨B, hB.1⟩ : {C : Face Y // C.rank = 3}).val : Set E)).ncard = 4 := hB.2
   omega
 
 /-- **Kind S**): in a three-polytope with five
@@ -188,12 +188,13 @@ theorem natCard_edges_mem_eq_three_iff_mem_square (hY : PolytopeSet Y)
   have hout : Nat.card {K : Face Y // K.rank = 2 ∧ ¬(K : Set E) ⊆ B} ≤
       Nat.card {K : Face Y // K.rank = 2 ∧ a ∈ (K : Set E)} := by
     refine Nat.card_le_card_of_injective
-      (fun K ↦ ⟨K.1, K.2.1, ?_⟩) fun K L h ↦ Subtype.ext (by simpa using congrArg Subtype.val h)
+      (fun K ↦ ⟨K.val, K.property.1,
+          ?_⟩) fun K L h ↦ Subtype.ext (by simpa using congrArg Subtype.val h)
     by_contra haK
-    obtain ⟨v, hv, u, hu, -, hK⟩ := (Face.rank_eq_two_iff hY K.1).1 K.2.1
-    refine K.2.2 ?_
-    have hvK : v ∈ (K.1 : Set E) := hK ▸ left_mem_segment ℝ v u
-    have huK : u ∈ (K.1 : Set E) := hK ▸ right_mem_segment ℝ v u
+    obtain ⟨v, hv, u, hu, -, hK⟩ := (Face.rank_eq_two_iff hY K.val).1 K.property.1
+    refine K.property.2 ?_
+    have hvK : v ∈ (K.val : Set E) := hK ▸ left_mem_segment ℝ v u
+    have huK : u ∈ (K.val : Set E) := hK ▸ right_mem_segment ℝ v u
     rw [hK]
     exact B.isFaceOf.convex.segment_subset ((hmem v hv).2 fun h ↦ haK (h ▸ hvK))
       ((hmem u hu).2 fun h ↦ haK (h ▸ huK))
@@ -228,7 +229,7 @@ private theorem natCard_face_pred {X : Set E} (F : Face X) (n : ℕ) (p : Set E 
     Nat.card {K : Face (F : Set E) // K.rank = n ∧ p K} =
       Nat.card {K : Face X // (K : Set E) ⊆ F ∧ K.rank = n ∧ p K} := by
   refine Nat.card_congr (Equiv.ofBijective
-    (fun K ↦ ⟨F.ofFace K.1, K.1.isFaceOf.isExtreme.subset, by simpa using K.2⟩) ⟨?_, ?_⟩)
+    (fun K ↦ ⟨F.ofFace K.val, K.val.isFaceOf.isExtreme.subset, by simpa using K.property⟩) ⟨?_, ?_⟩)
   · exact fun K L h ↦ Subtype.ext (Face.ofFace_injective F (congrArg Subtype.val h))
   · rintro ⟨K, hK, hn⟩
     obtain ⟨K', hK'⟩ := Face.exists_ofFace_eq F K hK
@@ -251,22 +252,23 @@ theorem finsum_natCard_squares_mem_facets (hX : PolytopeSet X)
   have := hX.finite_face
   have := Fintype.ofFinite {C : Face X // C.rank = 3 ∧ w ∈ (C : Set E) ∧ (V (C : Set E)).ncard = 4}
   let r : {C : Face X // C.rank = 3 ∧ w ∈ (C : Set E) ∧ (V (C : Set E)).ncard = 4} →
-      {G : Face X // G.rank = 4 ∧ w ∈ (G : Set E)} → Prop := fun C G ↦ C.1 ≤ G.1
+      {G : Face X // G.rank = 4 ∧ w ∈ (G : Set E)} → Prop := fun C G ↦ C.val ≤ G.val
   have h1 : ∀ G : {G : Face X // G.rank = 4 ∧ w ∈ (G : Set E)},
-      Nat.card {C : Face (G.1 : Set E) // C.rank = 3 ∧ w ∈ (C : Set E) ∧
+      Nat.card {C : Face (G.val : Set E) // C.rank = 3 ∧ w ∈ (C : Set E) ∧
         (V (C : Set E)).ncard = 4} = Nat.card {C // r C G} := fun G ↦ by
-    rw [natCard_face_pred G.1 3 (fun S ↦ w ∈ S ∧ (V S).ncard = 4)]
+    rw [natCard_face_pred G.val 3 (fun S ↦ w ∈ S ∧ (V S).ncard = 4)]
     exact Nat.card_congr
-      { toFun := fun C ↦ ⟨⟨C.1, C.2.2⟩, C.2.1⟩
-        invFun := fun C ↦ ⟨C.1.1, C.2, C.1.2⟩
+      { toFun := fun C ↦ ⟨⟨C.val, C.property.2⟩, C.property.1⟩
+        invFun := fun C ↦ ⟨C.val.val, C.property, C.val.property⟩
         left_inv := fun _ ↦ rfl
         right_inv := fun _ ↦ rfl }
   have h2 : ∀ C : {C : Face X // C.rank = 3 ∧ w ∈ (C : Set E) ∧ (V (C : Set E)).ncard = 4},
       Nat.card {G // r C G} = 2 := fun C ↦ by
-    refine Eq.trans (Nat.card_congr ?_) (natCard_facets_ge_ridge hX (k := 2) (by omega) C.1 C.2.1)
+    refine Eq.trans (Nat.card_congr ?_) (natCard_facets_ge_ridge hX (k :=
+        2) (by omega) C.val C.property.1)
     exact
-      { toFun := fun G ↦ ⟨G.1.1, G.2, G.1.2.1⟩
-        invFun := fun G ↦ ⟨⟨G.1, G.2.2, G.2.1 C.2.2.1⟩, G.2.1⟩
+      { toFun := fun G ↦ ⟨G.val.val, G.property, G.val.property.1⟩
+        invFun := fun G ↦ ⟨⟨G.val, G.property.2, G.property.1 C.property.2.1⟩, G.property.1⟩
         left_inv := fun _ ↦ rfl
         right_inv := fun _ ↦ rfl }
   rw [finsum_congr h1, ← finsum_natCard_comm r, finsum_congr h2, finsum_eq_sum_of_fintype,
@@ -280,21 +282,21 @@ private theorem natCard_rank_le_orderIso_Icc {Y : Set E} {F G : Face X}
     Nat.card {K : Face Y // K.rank = k ∧ K ≤ Ψ H} =
       Nat.card {K : Face X // K.rank = k + F.rank ∧ F ≤ K ∧ K ≤ H} := by
   refine Nat.card_congr
-    { toFun := fun K ↦ ⟨(Ψ.symm K.1 : Face X), ?_, (Ψ.symm K.1).2.1, ?_⟩
-      invFun := fun K ↦ ⟨Ψ ⟨K.1, K.2.2.1, K.2.2.2.trans H.2.2⟩, ?_, ?_⟩
+    { toFun := fun K ↦ ⟨(Ψ.symm K.val : Face X), ?_, (Ψ.symm K.val).property.1, ?_⟩
+      invFun := fun K ↦ ⟨Ψ ⟨K.val, K.property.2.1, K.property.2.2.trans H.property.2⟩, ?_, ?_⟩
       left_inv := fun K ↦ ?_
       right_inv := fun K ↦ ?_ }
-  · have := hΨ (Ψ.symm K.1)
+  · have := hΨ (Ψ.symm K.val)
     rw [Ψ.apply_symm_apply] at this
-    have := K.2.1
+    have := K.property.1
     omega
-  · simpa using Ψ.symm.monotone K.2.2
-  · have h1 := hΨ ⟨K.1, K.2.2.1, K.2.2.2.trans H.2.2⟩
-    have h2 := K.2.1
-    change (Ψ ⟨K.1, _⟩).rank + F.rank = K.1.rank at h1
+  · simpa using Ψ.symm.monotone K.property.2
+  · have h1 := hΨ ⟨K.val, K.property.2.1, K.property.2.2.trans H.property.2⟩
+    have h2 := K.property.1
+    change (Ψ ⟨K.val, _⟩).rank + F.rank = K.val.rank at h1
     omega
-  · exact Ψ.monotone K.2.2.2
-  · exact Subtype.ext (Ψ.apply_symm_apply K.1)
+  · exact Ψ.monotone K.property.2.2
+  · exact Subtype.ext (Ψ.apply_symm_apply K.val)
   · exact Subtype.ext (by simp)
 
 /-- `X` as a face of itself. -/
@@ -320,7 +322,7 @@ private theorem exists_vertexFigure (hX : PolytopeSet X) (h4 : finrank ℝ (vect
   let topY : Face Y := ⟨Y, IsFaceOf.self hY.convex⟩
   have htopY : Ψ ⟨topFace hX, hvf, le_rfl⟩ = topY := by
     refine le_antisymm (Ψ ⟨topFace hX, hvf, le_rfl⟩).isFaceOf.isExtreme.subset ?_
-    have : Ψ.symm topY ≤ ⟨topFace hX, hvf, le_rfl⟩ := (Ψ.symm topY).2.2
+    have : Ψ.symm topY ≤ ⟨topFace hX, hvf, le_rfl⟩ := (Ψ.symm topY).property.2
     simpa using Ψ.monotone this
   have h1 := hrk ⟨topFace hX, hvf, le_rfl⟩
   rw [htopY] at h1
@@ -349,28 +351,29 @@ theorem finsum_natCard_edges_mem_facets (hX : PolytopeSet X)
   -- the faces of rank `n + 1` of `X` through `w` are the faces of rank `n` of `Y`
   let e : ∀ n : ℕ, {K : Face X // K.rank = n + 1 ∧ w ∈ (K : Set E)} ≃
       {C : Face Y // C.rank = n} := fun n ↦
-    ({ toFun := fun K ↦ ⟨⟨K.1, singleton_subset_iff.2 K.2.2, K.1.isFaceOf.isExtreme.subset⟩, K.2.1⟩
-       invFun := fun H ↦ ⟨H.1.1, H.2, H.1.2.1 rfl⟩
+    ({ toFun := fun K ↦ ⟨⟨K.val, singleton_subset_iff.2 K.property.2,
+        K.val.isFaceOf.isExtreme.subset⟩, K.property.1⟩
+       invFun := fun H ↦ ⟨H.val.val, H.property, H.val.property.1 rfl⟩
        left_inv := fun _ ↦ rfl
        right_inv := fun _ ↦ rfl } :
       {K : Face X // K.rank = n + 1 ∧ w ∈ (K : Set E)} ≃
-        {H : Set.Icc (Face.ofExtremePoint hw) (topFace hX) // H.1.rank = n + 1}).trans
+        {H : Set.Icc (Face.ofExtremePoint hw) (topFace hX) // H.val.rank = n + 1}).trans
       (Equiv.subtypeEquiv Ψ.toEquiv fun H ↦ by
         have := hrk H
-        change H.1.rank = n + 1 ↔ (Ψ H).rank = n
+        change H.val.rank = n + 1 ↔ (Ψ H).rank = n
         omega)
   -- the edges of `G` at `w` are the vertices of the face `Ψ G` of `Y`
   have hdeg : ∀ G : {G : Face X // G.rank = 4 ∧ w ∈ (G : Set E)},
-      Nat.card {K : Face (G.1 : Set E) // K.rank = 2 ∧ w ∈ (K : Set E)} =
-        (V ((e 3 ⟨G.1, G.2.1, G.2.2⟩ : Face Y) : Set E)).ncard := fun G ↦ by
+      Nat.card {K : Face (G.val : Set E) // K.rank = 2 ∧ w ∈ (K : Set E)} =
+        (V ((e 3 ⟨G.val, G.property.1, G.property.2⟩ : Face Y) : Set E)).ncard := fun G ↦ by
     let H : Set.Icc (Face.ofExtremePoint hw) (topFace hX) :=
-      ⟨G.1, singleton_subset_iff.2 G.2.2, G.1.isFaceOf.isExtreme.subset⟩
-    calc Nat.card {K : Face (G.1 : Set E) // K.rank = 2 ∧ w ∈ (K : Set E)}
-        = Nat.card {K : Face X // (K : Set E) ⊆ G.1 ∧ K.rank = 2 ∧ w ∈ (K : Set E)} :=
-          natCard_face_pred G.1 2 (fun S ↦ w ∈ S)
+      ⟨G.val, singleton_subset_iff.2 G.property.2, G.val.isFaceOf.isExtreme.subset⟩
+    calc Nat.card {K : Face (G.val : Set E) // K.rank = 2 ∧ w ∈ (K : Set E)}
+        = Nat.card {K : Face X // (K : Set E) ⊆ G.val ∧ K.rank = 2 ∧ w ∈ (K : Set E)} :=
+          natCard_face_pred G.val 2 (fun S ↦ w ∈ S)
       _ = Nat.card {K : Face X //
             K.rank = 1 + (Face.ofExtremePoint hw).rank ∧ Face.ofExtremePoint hw ≤ K ∧
-              K ≤ H.1} :=
+              K ≤ H.val} :=
           Nat.card_congr (Equiv.subtypeEquivRight fun K ↦ by
             rw [hvfrk]
             exact ⟨fun h ↦ ⟨h.2.1, singleton_subset_iff.2 h.2.2, h.1⟩,
@@ -389,7 +392,8 @@ theorem finsum_natCard_edges_mem_facets (hX : PolytopeSet X)
       = ∑ᶠ G : {G : Face X // G.rank = 3 + 1 ∧ w ∈ (G : Set E)},
           (V ((e 3 G : Face Y) : Set E)).ncard := finsum_congr hdeg
     _ = ∑ᶠ C : {C : Face Y // C.rank = 3}, (V (C : Set E)).ncard :=
-        finsum_comp_equiv (e 3) (f := fun C : {C : Face Y // C.rank = 3} ↦ (V (C.1 : Set E)).ncard)
+        finsum_comp_equiv (e 3) (f := fun C : {C : Face Y // C.rank =
+            3} ↦ (V (C.val : Set E)).ncard)
     _ = 2 * Nat.card {C : Face Y // C.rank = 2} := hY.finsum_ncard_extremePoints_twoFaces h3
     _ = 2 * Nat.card {K : Face X // K.rank = 3 ∧ w ∈ (K : Set E)} :=
         congrArg (2 * ·) (Nat.card_congr (e 2)).symm
@@ -415,7 +419,7 @@ private theorem facet_identity {G : Set E} (hG : PolytopeSet G)
   rw [h3] at hge
   have hnosq : (∀ C : Face G, C.rank = 3 → (V (C : Set E)).ncard = 3) →
       Nat.card {C : Face G // C.rank = 3 ∧ w ∈ (C : Set E) ∧ (V (C : Set E)).ncard = 4} = 0 :=
-    fun h ↦ Nat.card_eq_zero.2 (Or.inl ⟨fun C ↦ by have := h C.1 C.2.1; omega⟩)
+    fun h ↦ Nat.card_eq_zero.2 (Or.inl ⟨fun C ↦ by have := h C.val C.property.1; omega⟩)
   rcases (by omega : (V G).ncard = 4 ∨ (V G).ncard = 5) with h4 | h5
   · -- tetrahedron
     have hn : (V G).ncard = finrank ℝ (vectorSpan ℝ G) + 1 := by omega
@@ -433,14 +437,15 @@ private theorem facet_identity {G : Set E} (hG : PolytopeSet G)
       · have hq : Nat.card {C : Face G // C.rank = 3 ∧ w ∈ (C : Set E) ∧
             (V (C : Set E)).ncard = 4} = 1 := by
           rw [Nat.card_eq_one_iff_unique]
-          exact ⟨⟨fun C D ↦ Subtype.ext ((huniq C.1 ⟨C.2.1, C.2.2.2⟩).trans
-            (huniq D.1 ⟨D.2.1, D.2.2.2⟩).symm)⟩, ⟨⟨B, hB, hwB, hB4⟩⟩⟩
+          exact ⟨⟨fun C D ↦ Subtype.ext ((huniq C.val ⟨C.property.1, C.property.2.2⟩).trans
+            (huniq D.val ⟨D.property.1, D.property.2.2⟩).symm)⟩, ⟨⟨B, hB, hwB, hB4⟩⟩⟩
         have := hiff.2 hwB
         rw [hq]
         split_ifs <;> omega
       · have hq : Nat.card {C : Face G // C.rank = 3 ∧ w ∈ (C : Set E) ∧
             (V (C : Set E)).ncard = 4} = 0 :=
-          Nat.card_eq_zero.2 (Or.inl ⟨fun C ↦ hwB (huniq C.1 ⟨C.2.1, C.2.2.2⟩ ▸ C.2.2.1)⟩)
+          Nat.card_eq_zero.2 (Or.inl ⟨fun C ↦ hwB (huniq C.val ⟨C.property.1,
+              C.property.2.2⟩ ▸ C.property.2.1)⟩)
         have := mt hiff.1 hwB
         rw [hq]
         split_ifs <;> omega
@@ -466,21 +471,22 @@ private theorem even_natCard_tetrahedra_add_apices_core (hX : PolytopeSet X)
   have hP1 := hX.finsum_natCard_edges_mem_facets h4 hw
   have hP2 := hX.finsum_natCard_squares_mem_facets h4 hw
   rw [finsum_eq_sum_of_fintype] at hP1 hP2
-  let pT : {G : Face X // G.rank = 4 ∧ w ∈ (G : Set E)} → Prop := fun G ↦ (V (G.1 : Set
+  let pT : {G : Face X // G.rank = 4 ∧ w ∈ (G : Set E)} → Prop := fun G ↦ (V (G.val : Set
     E)).ncard = 4
   let pZ : {G : Face X // G.rank = 4 ∧ w ∈ (G : Set E)} → Prop := fun G ↦
-    (V (G.1 : Set E)).ncard = 5 ∧ Nat.card {K : Face (G.1 : Set E) // K.rank = 2} = 9 ∧
-      Nat.card {K : Face (G.1 : Set E) // K.rank = 2 ∧ w ∈ (K : Set E)} = 3
+    (V (G.val : Set E)).ncard = 5 ∧ Nat.card {K : Face (G.val : Set E) // K.rank = 2} = 9 ∧
+      Nat.card {K : Face (G.val : Set E) // K.rank = 2 ∧ w ∈ (K : Set E)} = 3
   have hid : ∀ G : {G : Face X // G.rank = 4 ∧ w ∈ (G : Set E)},
-      Nat.card {K : Face (G.1 : Set E) // K.rank = 2 ∧ w ∈ (K : Set E)} +
-        Nat.card {C : Face (G.1 : Set E) // C.rank = 3 ∧ w ∈ (C : Set E) ∧
+      Nat.card {K : Face (G.val : Set E) // K.rank = 2 ∧ w ∈ (K : Set E)} +
+        Nat.card {C : Face (G.val : Set E) // C.rank = 3 ∧ w ∈ (C : Set E) ∧
           (V (C : Set E)).ncard = 4} + (if pT G then 1 else 0) + (if pZ G then 1 else 0) = 4 :=
     fun G ↦ by
-    have h3 : finrank ℝ (vectorSpan ℝ (G.1 : Set E)) = 3 := by
-      have := Face.rank_eq_finrank_vectorSpan_add_one G.1 ⟨w, G.2.2⟩
+    have h3 : finrank ℝ (vectorSpan ℝ (G.val : Set E)) = 3 := by
+      have := Face.rank_eq_finrank_vectorSpan_add_one G.val ⟨w, G.property.2⟩
       omega
-    have hV : V (G.1 : Set E) = (G.1 : Set E) ∩ V X := G.1.isFaceOf.extremePoints_eq
-    exact facet_identity (G.1.isFaceOf.polytopeSet hX) h3 (hcap G.1 G.2.1 G.2.2) (hV ▸ ⟨G.2.2, hw⟩)
+    have hV : V (G.val : Set E) = (G.val : Set E) ∩ V X := G.val.isFaceOf.extremePoints_eq
+    exact facet_identity (G.val.isFaceOf.polytopeSet hX) h3 (hcap G.val G.property.1 G.property.2)
+        (hV ▸ ⟨G.property.2, hw⟩)
   have hsum := Finset.sum_congr rfl fun G (_ : G ∈ Finset.univ) ↦ hid G
   simp only [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, smul_eq_mul] at hsum
   rw [Fintype.card_eq_nat_card] at hsum
@@ -488,16 +494,18 @@ private theorem even_natCard_tetrahedra_add_apices_core (hX : PolytopeSet X)
   have hZ := natCard_subtype_eq_sum pZ
   have eT : Nat.card {G : Face X // G.rank = 4 ∧ (V (G : Set E)).ncard = 4 ∧ w ∈ (G : Set E)} =
       Nat.card {G // pT G} := Nat.card_congr
-    { toFun := fun G ↦ ⟨⟨G.1, G.2.1, G.2.2.2⟩, G.2.2.1⟩
-      invFun := fun G ↦ ⟨G.1.1, G.1.2.1, G.2, G.1.2.2⟩
+    { toFun := fun G ↦ ⟨⟨G.val, G.property.1, G.property.2.2⟩, G.property.2.1⟩
+      invFun := fun G ↦ ⟨G.val.val, G.val.property.1, G.property, G.val.property.2⟩
       left_inv := fun _ ↦ rfl
       right_inv := fun _ ↦ rfl }
   have eZ : Nat.card {G : Face X // G.rank = 4 ∧ (V (G : Set E)).ncard = 5 ∧
       Nat.card {K : Face (G : Set E) // K.rank = 2} = 9 ∧ w ∈ (G : Set E) ∧
       Nat.card {K : Face (G : Set E) // K.rank = 2 ∧ w ∈ (K : Set E)} = 3} =
       Nat.card {G // pZ G} := Nat.card_congr
-    { toFun := fun G ↦ ⟨⟨G.1, G.2.1, G.2.2.2.2.1⟩, G.2.2.1, G.2.2.2.1, G.2.2.2.2.2⟩
-      invFun := fun G ↦ ⟨G.1.1, G.1.2.1, G.2.1, G.2.2.1, G.1.2.2, G.2.2.2⟩
+    { toFun := fun G ↦ ⟨⟨G.val, G.property.1, G.property.2.2.2.1⟩, G.property.2.1, G.property.2.2.1,
+        G.property.2.2.2.2⟩
+      invFun := fun G ↦ ⟨G.val.val, G.val.property.1, G.property.1, G.property.2.1,
+          G.val.property.2, G.property.2.2⟩
       left_inv := fun _ ↦ rfl
       right_inv := fun _ ↦ rfl }
   rw [eT, eZ, Nat.even_iff]

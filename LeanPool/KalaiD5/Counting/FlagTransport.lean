@@ -109,8 +109,8 @@ private theorem finrank_vectorSpan_image (S : Set E') :
 /-- (4) `g₂^tor(φ '' X) = g₂^tor(X)` for an injective affine map `φ`. -/
 theorem toricG2_image_of_injective : toricG2 (φ '' X) = toricG2 X := by
   have hsum : ∑ᶠ C : {C : Face (φ '' X) // C.rank = 3},
-      (((extremePoints ℝ (C.1 : Set E)).ncard : ℤ) - 3) =
-      ∑ᶠ C : {C : Face X // C.rank = 3}, (((extremePoints ℝ (C.1 : Set E')).ncard : ℤ) - 3) := by
+      (((extremePoints ℝ (C.val : Set E)).ncard : ℤ) - 3) =
+      ∑ᶠ C : {C : Face X // C.rank = 3}, (((extremePoints ℝ (C.val : Set E')).ncard : ℤ) - 3) := by
     rw [← finsum_comp_equiv ((faceImageEquiv φ hφ X).toEquiv.subtypeEquiv fun F ↦ by
       rw [OrderIso.coe_toEquiv, rank_faceImageEquiv])]
     refine finsum_congr fun C ↦ ?_

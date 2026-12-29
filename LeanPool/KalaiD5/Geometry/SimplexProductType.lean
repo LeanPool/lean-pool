@@ -223,7 +223,7 @@ theorem exists_facetEquiv_of_combEquiv_simplexModel_prod {X : Set E} (hX : Polyt
       (extremePoints_simplexModel_prod p q)
     refine ⟨e.trans (Ψ.symm.toEquiv.subtypeEquiv fun G ↦ ?_), ω, fun i j k ↦ ?_⟩
     · rw [OrderIso.coe_toEquiv, Face.rank_orderIso_apply hY hX Ψ.symm]
-    · have := hω (i, j) (e k).1
+    · have := hω (i, j) (e k).val
       simp only [Equiv.trans_apply, Equiv.subtypeEquiv_apply, OrderIso.coe_toEquiv]
       rw [this]
       exact he i j k
@@ -250,12 +250,12 @@ theorem exists_face_missing_eq {X : Set E} (hX : PolytopeSet X) {p q : ℕ}
     refine convex_sInter fun B hB ↦ ?_
     rcases hB with rfl | ⟨k, -, rfl⟩
     · exact hX.convex
-    · exact (ρ k).1.isFaceOf.convex
+    · exact (ρ k).val.isFaceOf.convex
   have hext : IsExtreme ℝ X (⋂₀ fam) := by
     refine isExtreme_sInter hfam fun B hB ↦ ?_
     rcases hB with rfl | ⟨k, -, rfl⟩
     · exact IsExtreme.refl ℝ _
-    · exact (ρ k).1.isFaceOf.isExtreme
+    · exact (ρ k).val.isFaceOf.isExtreme
   let A : Face X := ⟨⋂₀ fam, hconv, hext⟩
   have hAsub : ∀ k ∉ M, (A : Set E) ⊆ ((ρ k : Face X) : Set E) := fun k hk ↦
     sInter_subset_of_mem (mem_insert_of_mem _ ⟨k, hk, rfl⟩)
@@ -263,7 +263,7 @@ theorem exists_face_missing_eq {X : Set E} (hX : PolytopeSet X) {p q : ℕ}
     intro i hi j hj
     refine mem_sInter.2 fun B hB ↦ ?_
     rcases hB with rfl | ⟨k, hk, rfl⟩
-    · exact extremePoints_subset (ω (i, j)).2
+    · exact extremePoints_subset (ω (i, j)).property
     · by_contra hnot
       rcases (hρω i j k).1 hnot with rfl | rfl
       · exact hk (by rw [hM]; exact Or.inl ⟨i, hi, rfl⟩)

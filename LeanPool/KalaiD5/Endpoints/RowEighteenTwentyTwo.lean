@@ -71,16 +71,16 @@ omit [FiniteDimensional ℝ E] in
 /-- A facet (a face of rank `5`) of a polytope is a polytope of dimension `4`. -/
 theorem polytopeSet_facet {X : Set E} (hX : PolytopeSet X)
     (G : {G : Face X // G.rank = 5}) :
-    PolytopeSet (G.1 : Set E) ∧ finrank ℝ (vectorSpan ℝ (G.1 : Set E)) = 4 :=
-  ⟨G.1.isFaceOf.polytopeSet hX, G.1.finrank_vectorSpan_of_rank_eq_add_one (k := 4) G.2⟩
+    PolytopeSet (G.val : Set E) ∧ finrank ℝ (vectorSpan ℝ (G.val : Set E)) = 4 :=
+  ⟨G.val.isFaceOf.polytopeSet hX, G.val.finrank_vectorSpan_of_rank_eq_add_one (k := 4) G.property⟩
 
 omit [FiniteDimensional ℝ E] in
 /-- A facet `F` of a full-dimensional polytope `X` centred at `0` in a five-dimensional space has
 `2 f₀(F) ≤ f₀(X)` (`two_mul_ncard_extremePoints_le_of_isFaceOf`): `F ≠ X` by dimension. -/
 theorem two_mul_ncard_facet_le {X : Set E} (hX : PolytopeSet X) (hfull : FullDim X)
     (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5) (G : {G : Face X // G.rank = 5}) :
-    2 * (extremePoints ℝ (G.1 : Set E)).ncard ≤ (extremePoints ℝ X).ncard := by
-  refine two_mul_ncard_extremePoints_le_of_isFaceOf hX hc G.1.isFaceOf fun h ↦ ?_
+    2 * (extremePoints ℝ (G.val : Set E)).ncard ≤ (extremePoints ℝ X).ncard := by
+  refine two_mul_ncard_extremePoints_le_of_isFaceOf hX hc G.val.isFaceOf fun h ↦ ?_
   have h4 := (polytopeSet_facet hX G).2
   rw [h, ← direction_affineSpan, hfull, AffineSubspace.direction_top, finrank_top, h5] at h4
   omega
@@ -89,7 +89,7 @@ omit [FiniteDimensional ℝ E] in
 /-- A sum over the antipodal facet pairs of a function that is nonnegative on every facet is
 nonnegative. -/
 private theorem finsum_pairLift_nonneg {X : Set E} (φ : Set E → ℤ) (hφ : ∀ Y, φ (-Y) = φ Y)
-    (h : ∀ G : {G : Face X // G.rank = 5}, 0 ≤ φ (G.1 : Set E)) :
+    (h : ∀ G : {G : Face X // G.rank = 5}, 0 ≤ φ (G.val : Set E)) :
     0 ≤ ∑ᶠ π : AntipodalPairs X 5, pairLift φ hφ π :=
   finsum_nonneg fun π ↦ Quotient.inductionOn π h
 
@@ -259,7 +259,8 @@ theorem finsum_vertexSurplus_le_two_mul_add {X : Set E} (hX : PolytopeSet X) (hf
     | h G =>
       obtain ⟨hG, h4⟩ := polytopeSet_facet hX G
       have := two_mul_ncard_facet_le hX hfull hc h5 G
-      rcases hG.vertexSurplus_le_two_mul_facetSurplus_or_typeA h4 (by omega) (hD G.1 G.2) with
+      rcases hG.vertexSurplus_le_two_mul_facetSurplus_or_typeA h4 (by omega)
+          (hD G.val G.property) with
         h | ⟨hA, hv, he⟩
       · have : (0 : ℤ) ≤ if IsSourcePair (Quotient.mk _ G) then 1 else 0 := by split_ifs <;> simp
         change vertexSurplus _ ≤ 2 * facetSurplus _ + _

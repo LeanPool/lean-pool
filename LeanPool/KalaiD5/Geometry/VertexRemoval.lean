@@ -88,7 +88,7 @@ namespace IsFaceOf
 theorem inter_of_subset {C X' : Set E} (hC : IsFaceOf C X) (hX' : Convex ℝ X') (hsub : X' ⊆ X) :
     IsFaceOf (C ∩ X') X' :=
   ⟨hC.convex.inter hX', ⟨inter_subset_right, fun _ hy _ hz _ hp hpyz ↦
-    ⟨hC.isExtreme.2 (hsub hy) (hsub hz) hp.1 hpyz, hy⟩⟩⟩
+    ⟨hC.isExtreme.left_mem_of_mem_openSegment (hsub hy) (hsub hz) hp.1 hpyz, hy⟩⟩⟩
 
 /-- The core of clauses (b), (c): for a face `C` of a polytope `X`, the intersection of
 `C` with `X' = conv (V(X) \ {x})` is `conv (V(C) \ {x})`, and it is a face of `X'`. -/

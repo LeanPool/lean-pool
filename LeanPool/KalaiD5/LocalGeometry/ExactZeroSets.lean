@@ -275,7 +275,7 @@ theorem faceCount_sub_self_eq_one_add_natCard_exists_mem_depBody (hF : PolytopeS
   have hD := hF.sub hF
   have hne : F.Nonempty := ⟨0, zero_mem_of_core h0⟩
   -- the pair `(A, B)` underlying an element of `Option 𝒫`, with `(F, F)` for `none`
-  let pr : Option P → Set W × Set W := fun o ↦ o.elim (F, F) fun AB ↦ (AB.1.1, AB.1.2)
+  let pr : Option P → Set W × Set W := fun o ↦ o.elim (F, F) fun AB ↦ (AB.val.1, AB.val.2)
   have hpr : ∀ o, ∃ ℓ : Module.Dual ℝ W,
       {x ∈ F | ∀ y ∈ F, ℓ y ≤ ℓ x} = (pr o).1 ∧ {x ∈ F | ∀ y ∈ F, ℓ x ≤ ℓ y} = (pr o).2 := by
     rintro (_ | ⟨AB, ⟨hAne, hAF⟩, ⟨hBne, hBF⟩, z, hz, hzZ⟩)
@@ -288,7 +288,7 @@ theorem faceCount_sub_self_eq_one_add_natCard_exists_mem_depBody (hF : PolytopeS
   have hpr_ne : ∀ o, ((pr o).1 - (pr o).2).Nonempty := by
     rintro (_ | AB)
     · exact hne.sub hne
-    · exact AB.2.1.1.sub AB.2.2.1.1
+    · exact AB.property.1.1.sub AB.property.2.1.1
   let Ψ : Option P → {X : Face (F - F) // (X : Set W).Nonempty} := fun o ↦
     ⟨⟨(pr o).1 - (pr o).2, by
       obtain ⟨ℓ, hA, hB⟩ := hpr o
@@ -305,7 +305,7 @@ theorem faceCount_sub_self_eq_one_add_natCard_exists_mem_depBody (hF : PolytopeS
         exact Prod.ext (SetLike.coe_injective h.1) (SetLike.coe_injective h.2)
     intro o o' h
     have h' : (pr o).1 - (pr o).2 = (pr o').1 - (pr o').2 :=
-      congrArg (fun X : {X : Face (F - F) // (X : Set W).Nonempty} ↦ (X.1 : Set W)) h
+      congrArg (fun X : {X : Face (F - F) // (X : Set W).Nonempty} ↦ (X.val : Set W)) h
     refine hpr_inj (Prod.ext ?_ ?_)
     · rw [← (setOf_exists_sub_mem_sub hF (hpr o)).1, ← (setOf_exists_sub_mem_sub hF (hpr o')).1, h']
     · rw [← (setOf_exists_sub_mem_sub hF (hpr o)).2, ← (setOf_exists_sub_mem_sub hF (hpr o')).2, h']
@@ -360,15 +360,17 @@ private theorem natCard_eq_finsum_of_unique {α β : Type*} [Finite β] {Q : α 
     Nat.card {a // Q a} = ∑ᶠ b, Nat.card {a // R a b} := by
   have := Fintype.ofFinite β
   have : ∀ b, Finite {a // R a b} := fun b ↦
-    Finite.of_injective (fun a : {a // R a b} ↦ (⟨a.1, (hQ a.1).2 ⟨b, a.2⟩⟩ : {a // Q a}))
+    Finite.of_injective (fun a : {a // R a b} ↦ (⟨a.val, (hQ a.val).2 ⟨b,
+        a.property⟩⟩ : {a // Q a}))
       fun x y h ↦ Subtype.ext (by simpa using h)
   rw [finsum_eq_sum_of_fintype, ← Nat.card_sigma]
   exact Nat.card_congr
-    { toFun := fun a ↦ ⟨((hQ a.1).1 a.2).choose, a.1, ((hQ a.1).1 a.2).choose_spec⟩
-      invFun := fun x ↦ ⟨x.2.1, (hQ _).2 ⟨x.1, x.2.2⟩⟩
+    { toFun := fun a ↦ ⟨((hQ a.val).1 a.property).choose, a.val,
+        ((hQ a.val).1 a.property).choose_spec⟩
+      invFun := fun x ↦ ⟨x.2.val, (hQ _).2 ⟨x.1, x.2.property⟩⟩
       left_inv := fun _ ↦ rfl
       right_inv := fun x ↦ Sigma.subtype_ext
-        (hR _ _ _ ((hQ x.2.1).1 ((hQ _).2 ⟨x.1, x.2.2⟩)).choose_spec x.2.2) rfl }
+        (hR _ _ _ ((hQ x.2.val).1 ((hQ _).2 ⟨x.1, x.2.property⟩)).choose_spec x.2.property) rfl }
 
 /-- A set `Z` is a realized exact zero set iff it is `z(L)` for a nonempty face `L` of the
 dependency body (`depBodyFaceEquiv`). -/
@@ -376,17 +378,17 @@ private theorem exists_mem_depBody_iff_exists_face {V : Type*} [AddCommGroup V] 
     (ν : ι → V) (Z : Set ι) :
     (∃ z ∈ depBody ν, {i | z i = 0} = Z) ↔
       ∃ L : {L : Face (depBody ν) // (L : Set (ι → ℝ)).Nonempty},
-        Z = {i | ∀ z ∈ (L.1 : Set (ι → ℝ)), z i = 0} := by
+        Z = {i | ∀ z ∈ (L.val : Set (ι → ℝ)), z i = 0} := by
   refine ⟨fun h ↦ ⟨(depBodyFaceEquiv ν).symm ⟨Z, h⟩, ?_⟩, ?_⟩
   · rw [← coe_depBodyFaceEquiv, Equiv.apply_symm_apply]
   · rintro ⟨L, rfl⟩
-    exact (depBodyFaceEquiv ν L).2
+    exact (depBodyFaceEquiv ν L).property
 
 /-- `z(L)` determines the nonempty face `L` of the dependency body (`depBodyFaceEquiv`). -/
 private theorem eq_of_setOf_forall_eq_zero {V : Type*} [AddCommGroup V] [Module ℝ V]
     {ν : ι → V} {L L' : {L : Face (depBody ν) // (L : Set (ι → ℝ)).Nonempty}}
-    (h : {i | ∀ z ∈ (L.1 : Set (ι → ℝ)), z i = 0} =
-      {i | ∀ z ∈ (L'.1 : Set (ι → ℝ)), z i = 0}) : L = L' :=
+    (h : {i | ∀ z ∈ (L.val : Set (ι → ℝ)), z i = 0} =
+      {i | ∀ z ∈ (L'.val : Set (ι → ℝ)), z i = 0}) : L = L' :=
   (depBodyFaceEquiv ν).injective (Subtype.ext h)
 
 /-- The nonempty faces of the dependency body of the facet normals form a finite type, since the
@@ -413,7 +415,7 @@ theorem faceCount_sub_self_eq_one_add_finsum_depBodyFace (hF : PolytopeSet F)
         ((AB.2 : Set W).Nonempty ∧ (AB.2 : Set W) ≠ F) ∧
         {i | ¬ (AB.1 : Set W) ⊆ ((e i : Face F) : Set W)} ∩
           {i | ¬ (AB.2 : Set W) ⊆ ((e i : Face F) : Set W)} =
-          {i | ∀ z ∈ (L.1 : Set (ι → ℝ)), z i = 0}} := by
+          {i | ∀ z ∈ (L.val : Set (ι → ℝ)), z i = 0}} := by
   have := hF.finite_face
   have := finite_depBodyFace e hF h0
   rw [faceCount_sub_self_eq_one_add_natCard_exists_mem_depBody e hF h0]
@@ -434,14 +436,15 @@ theorem natCard_isStrictlyAntipodal_eq_finsum_depBodyFace (hF : PolytopeSet F)
           (L : Set (ι → ℝ)).Nonempty},
         Nat.card {p : W × W // p.1 ∈ extremePoints ℝ F ∧ p.2 ∈ extremePoints ℝ F ∧ p.1 ≠ p.2 ∧
           {i | p.1 ∉ ((e i : Face F) : Set W)} ∩ {i | p.2 ∉ ((e i : Face F) : Set W)} =
-            {i | ∀ z ∈ (L.1 : Set (ι → ℝ)), z i = 0}} := by
+            {i | ∀ z ∈ (L.val : Set (ι → ℝ)), z i = 0}} := by
   have := finite_depBodyFace e hF h0
   have := hF.extremePoints_finite.to_subtype
   rw [natCard_isStrictlyAntipodal_eq_natCard_exists_mem_depBody e hF h0]
   refine natCard_eq_finsum_of_unique ?_ (fun p ↦ ?_)
     fun p L L' h h' ↦ eq_of_setOf_forall_eq_zero (h.2.2.2.symm.trans h'.2.2.2)
   · exact Finite.of_injective
-      (fun p ↦ ((⟨p.1.1, p.2.1⟩ : extremePoints ℝ F), (⟨p.1.2, p.2.2.1⟩ : extremePoints ℝ F)))
+      (fun p ↦ ((⟨p.val.1, p.property.1⟩ : extremePoints ℝ F), (⟨p.val.2,
+          p.property.2.1⟩ : extremePoints ℝ F)))
       fun p q h ↦ Subtype.ext (Prod.ext (congrArg (fun x ↦ (x.1 : W)) h)
         (congrArg (fun x ↦ (x.2 : W)) h))
   · rw [exists_mem_depBody_iff_exists_face]

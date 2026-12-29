@@ -98,8 +98,9 @@ private theorem le_natCard_isStrictlyAntipodal_of_core [FiniteDimensional ℝ E]
   have hV : Finite (extremePoints ℝ F) := hF.extremePoints_finite.to_subtype
   have hfin : Finite {pr : E × E // IsStrictlyAntipodal F pr.1 pr.2} := by
     refine Finite.of_injective (fun pr : {pr : E × E // IsStrictlyAntipodal F pr.1 pr.2} ↦
-      ((⟨pr.1.1, (isStrictlyAntipodal_mem_extremePoints hF.convex pr.2).1⟩ : extremePoints ℝ F),
-        (⟨pr.1.2, (isStrictlyAntipodal_mem_extremePoints hF.convex pr.2).2⟩ :
+      ((⟨pr.val.1, (isStrictlyAntipodal_mem_extremePoints hF.convex pr.property).1⟩ : extremePoints
+          ℝ F),
+        (⟨pr.val.2, (isStrictlyAntipodal_mem_extremePoints hF.convex pr.property).2⟩ :
           extremePoints ℝ F))) fun a b h ↦ ?_
     simp only [Prod.mk.injEq, Subtype.mk.injEq] at h
     exact Subtype.ext (Prod.ext h.1 h.2)
@@ -107,7 +108,8 @@ private theorem le_natCard_isStrictlyAntipodal_of_core [FiniteDimensional ℝ E]
   have hsa : ∀ (i i' : Fin (p + 1)) (j j' : Fin (q + 1)), i ≠ i' → j ≠ j' →
       IsStrictlyAntipodal F (ω (i, j)) (ω (i', j')) := by
     intro i i' j j' hi hj
-    refine isStrictlyAntipodal_of_forall_mem_or_mem e hF h0 (ω (i, j)).2 (ω (i', j')).2
+    refine isStrictlyAntipodal_of_forall_mem_or_mem e hF h0 (ω (i, j)).property
+        (ω (i', j')).property
       (fun h ↦ ?_) fun k ↦ ?_
     · have := ω.injective (Subtype.ext h)
       simp only [Prod.mk.injEq] at this
@@ -119,7 +121,7 @@ private theorem le_natCard_isStrictlyAntipodal_of_core [FiniteDimensional ℝ E]
   let f : {x : Fin (p + 1) × Fin (p + 1) // x.1 ≠ x.2} ×
       {y : Fin (q + 1) × Fin (q + 1) // y.1 ≠ y.2} →
       {pr : E × E // IsStrictlyAntipodal F pr.1 pr.2} := fun x ↦
-    ⟨(ω (x.1.1.1, x.2.1.1), ω (x.1.1.2, x.2.1.2)), hsa _ _ _ _ x.1.2 x.2.2⟩
+    ⟨(ω (x.1.val.1, x.2.val.1), ω (x.1.val.2, x.2.val.2)), hsa _ _ _ _ x.1.property x.2.property⟩
   have hf : Function.Injective f := by
     rintro ⟨⟨⟨a, a'⟩, ha⟩, ⟨⟨b, b'⟩, hb⟩⟩ ⟨⟨⟨c, c'⟩, hc⟩, ⟨⟨d, d'⟩, hd⟩⟩ h
     have h' := congrArg Subtype.val h

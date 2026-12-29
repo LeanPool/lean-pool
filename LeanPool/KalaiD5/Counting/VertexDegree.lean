@@ -62,15 +62,15 @@ theorem finrank_le_natCard_edges_mem (hX : PolytopeSet X) {v : E}
     (injOn_lineMap_cut hδ hW).ncard_image] at hcard
   -- the edges `[v, w]` at `v` inject into the faces of rank `2` through `v`
   let f : {w | IsEdge X v w} → {K : Face X // K.rank = 2 ∧ v ∈ (K : Set E)} := fun w ↦
-    ⟨⟨segment ℝ v w, (isEdge_iff_isFaceOf_segment.1 w.2).2⟩,
-      (Face.rank_eq_two_iff_of_coe_eq_segment _ rfl).2 (isEdge_iff_isFaceOf_segment.1 w.2).1,
+    ⟨⟨segment ℝ v w, (isEdge_iff_isFaceOf_segment.1 w.property).2⟩,
+      (Face.rank_eq_two_iff_of_coe_eq_segment _ rfl).2 (isEdge_iff_isFaceOf_segment.1 w.property).1,
       left_mem_segment ℝ v w⟩
   have hf : Function.Injective f := by
     intro w w' h
     have hseg : segment ℝ v w = segment ℝ v w' :=
-      congrArg (fun K : {K : Face X // K.rank = 2 ∧ v ∈ (K : Set E)} ↦ (K.1 : Set E)) h
-    obtain ⟨hvw, hface⟩ := isEdge_iff_isFaceOf_segment.1 w.2
-    have hvw' := (isEdge_iff_isFaceOf_segment.1 w'.2).1
+      congrArg (fun K : {K : Face X // K.rank = 2 ∧ v ∈ (K : Set E)} ↦ (K.val : Set E)) h
+    obtain ⟨hvw, hface⟩ := isEdge_iff_isFaceOf_segment.1 w.property
+    have hvw' := (isEdge_iff_isFaceOf_segment.1 w'.property).1
     have hw : (w : E) ∈ Set.extremePoints ℝ (segment ℝ v w') := by
       rw [← hseg, extremePoints_segment]; exact mem_insert_of_mem _ rfl
     rw [extremePoints_segment, mem_insert_iff, mem_singleton_iff] at hw

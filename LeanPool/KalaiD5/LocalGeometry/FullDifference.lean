@@ -170,8 +170,9 @@ number `a(F)` of unordered pairs is an integer, half of it. No hypothesis on `F`
 there are infinitely many pairs, `Nat.card` is `0`. -/
 theorem even_natCard_isStrictlyAntipodal (F : Set E) :
     Even (Nat.card {p : E × E // IsStrictlyAntipodal F p.1 p.2}) :=
-  even_natCard_of_involutive (s := fun p ↦ ⟨p.1.swap, p.2.symm⟩) (fun _ ↦ rfl)
-    fun p h ↦ p.2.1 (congrArg (fun q : {p : E × E // IsStrictlyAntipodal F p.1 p.2} ↦ q.1.2) h)
+  even_natCard_of_involutive (s := fun p ↦ ⟨p.val.swap, p.property.symm⟩) (fun _ ↦ rfl)
+    fun p h ↦ p.property.1 (congrArg (fun q : {p : E × E // IsStrictlyAntipodal F p.1 p.2} ↦
+        q.val.2) h)
 
 variable {A : Set E} {a b : E}
 
@@ -215,8 +216,8 @@ left side is `1` and the right side `0`. -/
 theorem PolytopeSet.ncard_extremePoints_sub_self (hA : PolytopeSet A) (hA2 : A.Nontrivial) :
     (extremePoints ℝ (A - A)).ncard = Nat.card {p : E × E // IsStrictlyAntipodal A p.1 p.2} := by
   rw [← Nat.card_coe_set_eq]
-  refine (Nat.card_eq_of_bijective (fun p ↦ ⟨p.1.1 - p.1.2,
-    p.2.sub_mem_extremePoints hA.convex⟩) ⟨?_, ?_⟩).symm
+  refine (Nat.card_eq_of_bijective (fun p ↦ ⟨p.val.1 - p.val.2,
+    p.property.sub_mem_extremePoints hA.convex⟩) ⟨?_, ?_⟩).symm
   · rintro ⟨⟨a, b⟩, hab⟩ ⟨⟨a', b'⟩, hab'⟩ h
     have hsub : a' - b' = a - b := (congrArg Subtype.val h).symm
     obtain ⟨rfl, rfl⟩ := hab.eq_of_sub_eq hab'.mem_left hab'.mem_right hsub
@@ -356,50 +357,53 @@ private theorem natCard_twoBaseHull (hA : PolytopeSet A) (q : ℕ → Prop) (hq 
   let Φ : {K : Face A // q K.rank} ⊕ ({K : Face A // q K.rank} ⊕
       {X : Face (A - A) // q (X.rank + 1) ∧ (X : Set H).Nonempty}) →
       {G : Face (twoBaseHull A A) // q G.rank}
-    | .inl K => ⟨topFace hA.convex K.1,
-        (rank_eq_of_coe_eq_image _ topEmb_injective K.1 (topFace hA.convex K.1) rfl).symm ▸ K.2⟩
-    | .inr (.inl K) => ⟨botFace hA.convex K.1,
-        (rank_eq_of_coe_eq_image _ botEmb_injective K.1 (botFace hA.convex K.1) rfl).symm ▸ K.2⟩
-    | .inr (.inr X) => ⟨mixedFace hA X.1 X.2.2,
-        (rank_eq_rank_add_one_of_coe_eq hA X.1 X.2.2 (mixedFace hA X.1 X.2.2) rfl).symm ▸ X.2.1⟩
+    | .inl K => ⟨topFace hA.convex K.val,
+        (rank_eq_of_coe_eq_image _ topEmb_injective K.val (topFace hA.convex K.val) rfl).symm ▸
+            K.property⟩
+    | .inr (.inl K) => ⟨botFace hA.convex K.val,
+        (rank_eq_of_coe_eq_image _ botEmb_injective K.val (botFace hA.convex K.val) rfl).symm ▸
+            K.property⟩
+    | .inr (.inr X) => ⟨mixedFace hA X.val X.property.2,
+        (rank_eq_rank_add_one_of_coe_eq hA X.val X.property.2 (mixedFace hA X.val X.property.2)
+            rfl).symm ▸ X.property.1⟩
   -- the three classes are told apart by the levels `1` and `-1` of the last coordinate
   have htop : ∀ K : Face A, ∀ z ∈ topEmb H '' K, z.2 = 1 := by rintro K _ ⟨x, -, rfl⟩; rfl
   have hbot : ∀ K : Face A, ∀ z ∈ botEmb H '' K, z.2 = -1 := by rintro K _ ⟨x, -, rfl⟩; rfl
-  have htb : ∀ K K' : {K : Face A // q K.rank}, topEmb H '' (K.1 : Set H) ≠ botEmb H '' K'.1 :=
+  have htb : ∀ K K' : {K : Face A // q K.rank}, topEmb H '' (K.val : Set H) ≠ botEmb H '' K'.val :=
     fun K K' h ↦ by
-      obtain ⟨x, hx⟩ := hneA K.1 K.2
-      have := hbot K'.1 _ (h ▸ mem_image_of_mem _ hx)
+      obtain ⟨x, hx⟩ := hneA K.val K.property
+      have := hbot K'.val _ (h ▸ mem_image_of_mem _ hx)
       norm_num [topEmb] at this
   have hmix : ∀ X : {X : Face (A - A) // q (X.rank + 1) ∧ (X : Set H).Nonempty}, ∀ K : Face A,
-      topEmb H '' (K : Set H) ≠ mixedFace hA X.1 X.2.2 ∧
-        botEmb H '' (K : Set H) ≠ mixedFace hA X.1 X.2.2 := fun X K ↦ by
-    obtain ⟨⟨z, hz, -, hz1⟩, ⟨w, hw, -, hw1⟩⟩ := PolytopeSet.isMixed_twoBaseHull_diff (hXf X.1)
-      X.2.2
+      topEmb H '' (K : Set H) ≠ mixedFace hA X.val X.property.2 ∧
+        botEmb H '' (K : Set H) ≠ mixedFace hA X.val X.property.2 := fun X K ↦ by
+    obtain ⟨⟨z, hz, -, hz1⟩, ⟨w, hw, -, hw1⟩⟩ := PolytopeSet.isMixed_twoBaseHull_diff (hXf X.val)
+      X.property.2
     refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
     · have := (htop K w (h ▸ hw)).symm.trans (mem_singleton_iff.1 hw1)
       norm_num at this
     · have := (hbot K z (h ▸ hz)).symm.trans (mem_singleton_iff.1 hz1)
       norm_num at this
   have hinj : Function.Injective Φ := by
-    have key : ∀ x y, (((Φ x).1 : Face _) : Set (H × ℝ)) = (Φ y).1 → x = y := by
+    have key : ∀ x y, (((Φ x).val : Face _) : Set (H × ℝ)) = (Φ y).val → x = y := by
       rintro (K | K | X) (K' | K' | X') h
       · exact congrArg Sum.inl (Subtype.ext (SetLike.coe_injective
           ((image_injective.2 topEmb_injective) h)))
       · exact absurd h (htb K K')
-      · exact absurd h (hmix X' K.1).1
+      · exact absurd h (hmix X' K.val).1
       · exact absurd h.symm (htb K' K)
       · exact congrArg (fun K ↦ Sum.inr (Sum.inl K)) (Subtype.ext (SetLike.coe_injective
           ((image_injective.2 botEmb_injective) h)))
-      · exact absurd h (hmix X' K.1).2
-      · exact absurd h.symm (hmix X K'.1).1
-      · exact absurd h.symm (hmix X K'.1).2
+      · exact absurd h (hmix X' K.val).2
+      · exact absurd h.symm (hmix X K'.val).1
+      · exact absurd h.symm (hmix X K'.val).2
       · have h' := congrArg mixedDiff h
-        change mixedDiff (twoBaseHull (diffLeft A X.1) (diffRight A X.1)) =
-          mixedDiff (twoBaseHull (diffLeft A X'.1) (diffRight A X'.1)) at h'
-        rw [hA.mixedDiff_twoBaseHull_diff (hXf X.1) X.2.2,
-          hA.mixedDiff_twoBaseHull_diff (hXf X'.1) X'.2.2] at h'
+        change mixedDiff (twoBaseHull (diffLeft A X.val) (diffRight A X.val)) =
+          mixedDiff (twoBaseHull (diffLeft A X'.val) (diffRight A X'.val)) at h'
+        rw [hA.mixedDiff_twoBaseHull_diff (hXf X.val) X.property.2,
+          hA.mixedDiff_twoBaseHull_diff (hXf X'.val) X'.property.2] at h'
         exact congrArg (fun X ↦ Sum.inr (Sum.inr X)) (Subtype.ext (SetLike.coe_injective h'))
-    exact fun x y h ↦ key x y (congrArg (fun G ↦ ((G.1 : Face _) : Set (H × ℝ))) h)
+    exact fun x y h ↦ key x y (congrArg (fun G ↦ ((G.val : Face _) : Set (H × ℝ))) h)
   have hsurj : Function.Surjective Φ := by
     rintro ⟨G, hG⟩
     have hGne := hne G hG

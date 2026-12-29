@@ -94,7 +94,7 @@ private theorem natCard_ofFace {P : Set E} (R : Face P) (q : Face P → Prop) :
     Nat.card {K : Face (R : Set E) // q (R.ofFace K)} =
       Nat.card {K : Face P // (K : Set E) ⊆ R ∧ q K} := by
   refine Nat.card_congr (Equiv.ofBijective
-    (fun K ↦ ⟨R.ofFace K.1, K.1.isFaceOf.isExtreme.subset, K.2⟩) ⟨?_, ?_⟩)
+    (fun K ↦ ⟨R.ofFace K.val, K.val.isFaceOf.isExtreme.subset, K.property⟩) ⟨?_, ?_⟩)
   · exact fun K L h ↦ Subtype.ext (Face.ofFace_injective R (congrArg Subtype.val h))
   · rintro ⟨K, hK, hq⟩
     obtain ⟨K', hK'⟩ := Face.exists_ofFace_eq R K hK
@@ -183,8 +183,8 @@ theorem combEquiv_prism_of_typeA {Y : Set E} (hY : PolytopeSet Y)
     have := hRP.finite_face
     have := Fintype.ofFinite (Face (R : Set E))
     have hterm : ∀ C : {C : Face (R : Set E) // C.rank = 3},
-        (((extremePoints ℝ (C.1 : Set E)).ncard : ℤ) - 3) =
-          if (extremePoints ℝ (C.1 : Set E)).ncard = 4 then 1 else 0 := by
+        (((extremePoints ℝ (C.val : Set E)).ncard : ℤ) - 3) =
+          if (extremePoints ℝ (C.val : Set E)).ncard = 4 then 1 else 0 := by
       rintro ⟨C, hC⟩
       have hC' : (R.ofFace C).rank = 3 := by
         rw [Face.rank_eq_of_coe_eq (show ((R.ofFace C : Face Y) : Set E) = C from rfl)]
@@ -196,7 +196,7 @@ theorem combEquiv_prism_of_typeA {Y : Set E} (hY : PolytopeSet Y)
         simp [h']
     rw [finsum_eq_sum_of_fintype, Finset.sum_congr rfl fun C _ ↦ hterm C, Finset.sum_boole]
     have : (Finset.univ.filter fun C : {C : Face (R : Set E) // C.rank = 3} ↦
-        (extremePoints ℝ (C.1 : Set E)).ncard = 4).card = 3 := by
+        (extremePoints ℝ (C.val : Set E)).ncard = 4).card = 3 := by
       refine Eq.trans ?_ hcount
       rw [← Nat.card_congr (Equiv.subtypeSubtypeEquivSubtypeInter
         (fun C : Face (R : Set E) ↦ C.rank = 3)
@@ -265,22 +265,22 @@ private theorem natCard_six_vertices (h : IsStacking X Y G w)
   refine Eq.trans ?_ hY6
   have hG4 : (extremePoints ℝ G).ncard = 4 := by rw [h.ncard_extremePoints_facet, hd]
   have hface : ∀ R : {R : Face Y // R.rank = 4 ∧ (extremePoints ℝ (R : Set E)).ncard = 6},
-      IsFaceOf (R.1 : Set E) X := fun R ↦
-    h.isFaceOf_of_rank_eq R.1 (by rw [hd]; exact R.2.1) fun e ↦ by
-      have := R.2.2
+      IsFaceOf (R.val : Set E) X := fun R ↦
+    h.isFaceOf_of_rank_eq R.val (by rw [hd]; exact R.property.1) fun e ↦ by
+      have := R.property.2
       rw [e, hG4] at this
       omega
   symm
   refine Nat.card_congr (Equiv.ofBijective
-    (fun R ↦ ⟨⟨R.1, hface R⟩, (Face.rank_eq_of_coe_eq (K := (⟨R.1, hface R⟩ : Face X))
-      (L := R.1) rfl).trans R.2.1, R.2.2⟩)
+    (fun R ↦ ⟨⟨R.val, hface R⟩, (Face.rank_eq_of_coe_eq (K := (⟨R.val, hface R⟩ : Face X))
+      (L := R.val) rfl).trans R.property.1, R.property.2⟩)
     ⟨fun R R' e ↦ Subtype.ext (SetLike.coe_injective (congrArg (fun F : {F : Face X // _} ↦
-      (F.1 : Set E)) e)), fun F ↦ ?_⟩)
-  rcases h.facet_cases hA F.1 F.2.1 with ⟨K, hK, -, hFK⟩ | h4
+      (F.val : Set E)) e)), fun F ↦ ?_⟩)
+  rcases h.facet_cases hA F.val F.property.1 with ⟨K, hK, -, hFK⟩ | h4
   · refine ⟨⟨K, hK, ?_⟩, Subtype.ext (SetLike.coe_injective hFK.symm)⟩
     rw [← hFK]
-    exact F.2.2
-  · exact absurd (h4.symm.trans F.2.2) (by norm_num)
+    exact F.property.2
+  · exact absurd (h4.symm.trans F.property.2) (by norm_num)
 
 /-- Every facet of a stacking on a polytope of type `A` has four or six vertices. -/
 private theorem ncard_facet (h : IsStacking X Y G w)

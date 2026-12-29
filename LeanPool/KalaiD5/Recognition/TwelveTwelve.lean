@@ -58,7 +58,7 @@ private theorem finsum_facets_eq_flag {X : Set E} (hX : PolytopeSet X) :
   have hv : ∀ F : {F : Face X // F.rank = 4},
       ((extremePoints ℝ ((F : Face X) : Set E)).ncard : ℤ) =
         Nat.card {H : Face ((F : Face X) : Set E) // H.rank = 0 + 1} := fun F ↦ by
-    exact_mod_cast (F.1.isFaceOf.polytopeSet hX).natCard_rank_eq_one.symm
+    exact_mod_cast (F.val.isFaceOf.polytopeSet hX).natCard_rank_eq_one.symm
   have h0 : (∑ᶠ F : {F : Face X // F.rank = 4}, ((extremePoints ℝ (F : Set E)).ncard : ℤ)) =
       Nat.card {p : Face X × Face X // p.1.rank = 1 ∧ p.2.rank = 4 ∧ p.1 ≤ p.2} := by
     rw [finsum_congr hv, ← Nat.cast_finsum, ← hX.natCard_flag_pair_eq_finsum 0 3]
@@ -129,7 +129,7 @@ private theorem exists_simple_facet {X : Set E} (hX : PolytopeSet X) (hc : Centr
       (0 : ℤ) ≤ 2 * (Nat.card {K : Face ((F : Face X) : Set E) // K.rank = 2} : ℤ) -
           3 * (extremePoints ℝ ((F : Face X) : Set E)).ncard := by
     intro F _
-    obtain ⟨hpoly, hdim, -⟩ := facet_facts hX hc hvs F.1 F.2
+    obtain ⟨hpoly, hdim, -⟩ := facet_facts hX hc hvs F.val F.property
     have := hpoly.finrank_mul_ncard_le_two_mul_natCard
     rw [hdim] at this
     have : (3 * (extremePoints ℝ ((F : Face X) : Set E)).ncard : ℤ) ≤
@@ -145,7 +145,7 @@ private theorem exists_simple_facet {X : Set E} (hX : PolytopeSet X) (hc : Centr
     push Not at h5
     have h6 : 6 ≤ (extremePoints ℝ ((F : Face X) : Set E)).ncard := by omega
     have := hzero F hF
-    exact (hcon F.1 F.2 h6 (by omega)).elim
+    exact (hcon F.val F.property h6 (by omega)).elim
   have := Finset.sum_le_sum hle
   rw [Finset.sum_const, Finset.card_univ, ← Nat.card_eq_fintype_card, hm] at this
   norm_num at this

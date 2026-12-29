@@ -114,7 +114,7 @@ theorem natCard_flag_one_four_sub_eq_finsum (hP : PolytopeSet P) :
   rw [h1, h0, Nat.cast_finsum, Nat.cast_finsum, finsum_eq_sum_of_fintype, finsum_eq_sum_of_fintype,
     finsum_eq_sum_of_fintype, Finset.mul_sum, ← Finset.sum_sub_distrib]
   refine Finset.sum_congr rfl fun F _ ↦ ?_
-  have hF : PolytopeSet ((F : Face P) : Set E) := F.1.isFaceOf.polytopeSet hP
+  have hF : PolytopeSet ((F : Face P) : Set E) := F.val.isFaceOf.polytopeSet hP
   rw [natCard_rank_eq_one hF]
 
 /-- `V = f_{024} - 3 f_{02} - 3 f_{24} + 9 f_2`, by expanding each summand and
@@ -220,7 +220,7 @@ theorem finsum_polygonDefect_polar_eq_sub (hP : PolytopeSet P) (h5 : finrank ℝ
           ((fun y ↦ y - c) '' (C : Set E)))).ncard : ℤ) - 3) =
       ∑ᶠ C : {C : Face P // C.rank = 3}, (((extremePoints ℝ (C : Set E)).ncard : ℤ) - 3) *
         ((Nat.card {F : Face P // C ≤ F ∧ F.rank = 5} : ℤ) - 3) :=
-  finsum_congr fun C ↦ by rw [ncard_extremePoints_dualFace hP h5 hc C.1]
+  finsum_congr fun C ↦ by rw [ncard_extremePoints_dualFace hP h5 hc C.val]
 
 /-- **Second half of positivity**: a `2`-face `C` of a five-polytope lies in at least three
 facets, since `φ(C) = f_0(C*)` and `C*` is a `2`-face of `Q`. -/
@@ -253,8 +253,8 @@ theorem finsum_polygonDefect_nonneg (hP : PolytopeSet P) (h5 : finrank ℝ E = 5
     0 ≤ ∑ᶠ C : {C : Face P // C.rank = 3}, (((extremePoints ℝ (C : Set E)).ncard : ℤ) - 3) *
         ((Nat.card {F : Face P // C ≤ F ∧ F.rank = 5} : ℤ) - 3) :=
   finsum_nonneg fun C ↦ by
-    have ha := three_le_ncard_extremePoints_twoFace hP C.1 C.2
-    have hb := three_le_natCard_facets_ge_twoFace hP h5 hc C.1 C.2
+    have ha := three_le_ncard_extremePoints_twoFace hP C.val C.property
+    have hb := three_le_natCard_facets_ge_twoFace hP h5 hc C.val C.property
     exact mul_nonneg (by omega) (by omega)
 
 /-- The polygon defect of `Q`, computed with the facets of `Q`, equals `V`. The
@@ -268,9 +268,9 @@ theorem finsum_polygonDefect_polar (hP : PolytopeSet P) (h5 : finrank ℝ E = 5)
         ((Nat.card {F : Face P // C ≤ F ∧ F.rank = 5} : ℤ) - 3) := by
   rw [← finsum_comp_equiv (twoFaceEquiv hP h5 hc)]
   refine finsum_congr fun C ↦ ?_
-  change (((extremePoints ℝ (dualFace hP hc C.1 : Set (Dual ℝ E))).ncard : ℤ) - 3) *
+  change (((extremePoints ℝ (dualFace hP hc C.val : Set (Dual ℝ E))).ncard : ℤ) - 3) *
       ((Nat.card {G : Face (polar ((fun y ↦ y - c) '' P)) //
-        dualFace hP hc C.1 ≤ G ∧ G.rank = 5} : ℤ) - 3) = _
+        dualFace hP hc C.val ≤ G ∧ G.rank = 5} : ℤ) - 3) = _
   rw [coe_dualFace, ncard_extremePoints_dualFace hP h5 hc, natCard_facets_ge_dualFace hP h5 hc,
     mul_comm]
 
@@ -334,11 +334,11 @@ theorem sub_twelve_le_excess (hP : PolytopeSet P) (h5 : finrank ℝ E = 5) {c : 
   have hV := finsum_polygonDefect_nonneg hP h5 hc
   have hA : 0 ≤ (fl[P, 2, 5] : ℤ) - 2 * fl[P, 1, 5] := by
     rw [natCard_flag_one_four_sub_eq_finsum hP]
-    exact finsum_nonneg fun F ↦ natCard_edges_sub_two_mul_ncard_nonneg hP F.1 F.2
+    exact finsum_nonneg fun F ↦ natCard_edges_sub_two_mul_ncard_nonneg hP F.val F.property
   have hB : 0 ≤ (fl[P, 1, 4] : ℤ) - 2 * fl[P, 1, 5] := by
     rw [natCard_flag_zero_three_sub_eq_finsum_polar hP h5 hc]
     exact finsum_nonneg fun G ↦
-      natCard_edges_sub_two_mul_ncard_nonneg (polytopeSet_polar_sub hP hc) G.1 G.2
+      natCard_edges_sub_two_mul_ncard_nonneg (polytopeSet_polar_sub hP hc) G.val G.property
   linarith
 
 /-- A finite sum of nonnegative integers vanishes iff every term does. -/
@@ -379,12 +379,13 @@ theorem excess_eq_sub_twelve_iff (hP : PolytopeSet P) (h5 : finrank ℝ E = 5) {
     natCard_flag_zero_three_sub_eq_finsum_polar hP h5 hc] at hS
   have hV : ∀ C : {C : Face P // C.rank = 3}, 0 ≤ (((extremePoints ℝ (C : Set E)).ncard : ℤ) - 3) *
       ((Nat.card {F : Face P // C ≤ F ∧ F.rank = 5} : ℤ) - 3) := fun C ↦ by
-    have ha := three_le_ncard_extremePoints_twoFace hP C.1 C.2
-    have hb := three_le_natCard_facets_ge_twoFace hP h5 hc C.1 C.2
+    have ha := three_le_ncard_extremePoints_twoFace hP C.val C.property
+    have hb := three_le_natCard_facets_ge_twoFace hP h5 hc C.val C.property
     exact mul_nonneg (by omega) (by omega)
-  have hA := fun F : {F : Face P // F.rank = 5} ↦ natCard_edges_sub_two_mul_ncard_nonneg hP F.1 F.2
+  have hA := fun F : {F : Face P // F.rank = 5} ↦ natCard_edges_sub_two_mul_ncard_nonneg hP F.val
+      F.property
   have hB := fun G : {G : Face (polar ((fun y ↦ y - c) '' P)) // G.rank = 5} ↦
-    natCard_edges_sub_two_mul_ncard_nonneg hQ G.1 G.2
+    natCard_edges_sub_two_mul_ncard_nonneg hQ G.val G.property
   refine (eq_sub_twelve_iff_of_slack hS (finsum_nonneg hV) (finsum_nonneg hA)
     (finsum_nonneg hB)).trans ?_
   rw [finsum_eq_zero_iff_of_nonneg hA, finsum_eq_zero_iff_of_nonneg hB,
@@ -392,16 +393,16 @@ theorem excess_eq_sub_twelve_iff (hP : PolytopeSet P) (h5 : finrank ℝ E = 5) {
   refine and_congr ⟨fun h F hF ↦ ?_, fun h F ↦ ?_⟩ (and_congr ⟨fun h G hG ↦ ?_, fun h G ↦ ?_⟩
     ⟨fun h C hC ↦ ?_, fun h C ↦ ?_⟩)
   · exact (natCard_edges_sub_two_mul_ncard_eq_zero_iff hP F hF).1 (h ⟨F, hF⟩)
-  · exact (natCard_edges_sub_two_mul_ncard_eq_zero_iff hP F.1 F.2).2 (h F.1 F.2)
+  · exact (natCard_edges_sub_two_mul_ncard_eq_zero_iff hP F.val F.property).2 (h F.val F.property)
   · exact (natCard_edges_sub_two_mul_ncard_eq_zero_iff hQ G hG).1 (h ⟨G, hG⟩)
-  · exact (natCard_edges_sub_two_mul_ncard_eq_zero_iff hQ G.1 G.2).2 (h G.1 G.2)
+  · exact (natCard_edges_sub_two_mul_ncard_eq_zero_iff hQ G.val G.property).2 (h G.val G.property)
   · rw [ncard_extremePoints_dualFace hP h5 hc]
     have h' : (((extremePoints ℝ (C : Set E)).ncard : ℤ) - 3) *
         ((Nat.card {F : Face P // C ≤ F ∧ F.rank = 5} : ℤ) - 3) = 0 := h ⟨C, hC⟩
     rcases mul_eq_zero.1 h' with h0 | h0
     · left; omega
     · right; omega
-  · have h' := h C.1 C.2
+  · have h' := h C.val C.property
     rw [ncard_extremePoints_dualFace hP h5 hc] at h'
     rcases h' with h0 | h0
     · simp [h0]
@@ -448,7 +449,7 @@ theorem CentralAt.even_finsum_polygonDefect (hP : PolytopeSet P)
   have hn : Function.Involutive n := fun G ↦ SetLike.coe_injective (neg_neg (G : Set E))
   have hrank : ∀ G, (n G).rank = G.rank := fun G ↦ Face.rank_eq_of_coe_eq_neg rfl
   let σ : {C : Face P // C.rank = 3} → {C : Face P // C.rank = 3} :=
-    fun C ↦ ⟨n C, (hrank C).trans C.2⟩
+    fun C ↦ ⟨n C, (hrank C).trans C.property⟩
   -- the summand is invariant under negation
   set g : {C : Face P // C.rank = 3} → ℤ := fun C ↦
     (((extremePoints ℝ (C : Set E)).ncard : ℤ) - 3) *
@@ -467,15 +468,15 @@ theorem CentralAt.even_finsum_polygonDefect (hP : PolytopeSet P)
     simp only [hg, h0, h1]
   -- no `2`-face is its own antipode
   have hσ : ∀ C, σ C ≠ C := fun C h ↦ by
-    have hne := C.1.nonempty_of_rank_eq_add_one (k := 2) C.2
-    have h2 := C.1.finrank_vectorSpan_of_rank_eq_add_one (k := 2) C.2
-    refine hc.neg_ne_self C.1.isFaceOf hne (fun hCP ↦ ?_) (congrArg (fun K ↦ (K.1 : Set E)) h)
+    have hne := C.val.nonempty_of_rank_eq_add_one (k := 2) C.property
+    have h2 := C.val.finrank_vectorSpan_of_rank_eq_add_one (k := 2) C.property
+    refine hc.neg_ne_self C.val.isFaceOf hne (fun hCP ↦ ?_) (congrArg (fun K ↦ (K.val : Set E)) h)
     have hCP' : ((C : Face P) : Set E) = P := hCP
     rw [hCP', hd] at h2
     omega
   rw [← ZMod.intCast_eq_zero_iff_even, finsum_eq_sum_of_fintype, Int.cast_sum]
   refine Finset.sum_involution (fun C _ ↦ σ C) (fun C _ ↦ ?_) (fun C _ _ ↦ hσ C)
-    (fun C _ ↦ Finset.mem_univ _) (fun C _ ↦ Subtype.ext (hn C.1))
+    (fun C _ ↦ Finset.mem_univ _) (fun C _ ↦ Subtype.ext (hn C.val))
   change ((g C : ℤ) : ZMod 2) + ((g (σ C) : ℤ) : ZMod 2) = 0
   rw [hgσ, ← two_mul]
   exact mul_eq_zero_of_left rfl _
