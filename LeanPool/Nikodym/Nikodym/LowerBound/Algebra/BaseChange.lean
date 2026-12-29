@@ -156,7 +156,7 @@ theorem finrank_map_inf_restrictTotalDegree (I : Ideal (MvPolynomial (Fin d) K))
     exact linearIndependent_iff'.mp b.linearIndependent s (fun j ↦ π (g j)) h2 i hi
   -- the base-changed basis lies in `V'`
   have hmem : ∀ j, v j ∈ V' := fun j ↦ by
-    have hj := Submodule.mem_inf.mp (b j).2
+    have hj := Submodule.mem_inf.mp (b j).property
     refine Submodule.mem_inf.mpr ⟨Ideal.mem_map_of_mem ι hj.1, ?_⟩
     rw [mem_restrictTotalDegree_iff, totalDegree_map]
     exact mem_restrictTotalDegree_iff.mp hj.2

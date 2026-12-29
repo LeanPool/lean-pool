@@ -199,7 +199,7 @@ omit [ConnectedSpace X] in
 /-- Away from the base points the twisted form has no residue. Split out of
 `exists_isolating_nhds_periodSubgroup` for the 200-line proof size we hold ourselves to. -/
 private theorem resAt_twisted_eq_zero_off_base {S : Finset (Fin (genus X))}
-    {a : Fin (genus X) → X} {a' x' : (↥S : Type) → X} (ha'_def : a' = fun i => a i.1)
+    {a : Fin (genus X) → X} {a' x' : (↥S : Type) → X} (ha'_def : a' = fun i => a i.val)
     {F : RS.Mero X} (hFordx : ∀ i, F.ord (x' i) = 1)
     (hFord0 : ∀ y, (∀ i, y ≠ a' i) → (∀ i, y ≠ x' i) → F.ord y = 0) :
     ∀ k, ∀ y ∉ (Finset.univ.image a : Set X),
@@ -220,7 +220,7 @@ private theorem resAt_twisted_eq_zero_off_base {S : Finset (Fin (genus X))}
       have hya : ∀ i : (↥S : Type), y ≠ a' i := by
         intro i hcon
         exact hy (Finset.mem_coe.mpr
-          (Finset.mem_image.mpr ⟨i.1, Finset.mem_univ _, (ha'_def ▸ hcon).symm⟩))
+          (Finset.mem_image.mpr ⟨i.val, Finset.mem_univ _, (ha'_def ▸ hcon).symm⟩))
       have hFy : F.ord y = 0 := hFord0 y hya hyx
       rw [hFy]
       simpa using MForm.ofForm1_ord_nonneg (basis X k) y
@@ -333,7 +333,7 @@ theorem exists_isolating_nhds_periodSubgroup (hg : 1 ≤ genus X) (hupgrade : Di
       intro i
       have hlhs : (∑ j, pathIntegralₗ (σ j) : Form1 X →ₗ[ℂ] ℂ) (basis X i)
           = ∑ j, pathIntegral (σ j) (basis X i) := by
-        simp [LinearMap.sum_apply, pathIntegralₗ]
+        rw [LinearMap.sum_apply]; exact Finset.sum_congr rfl (fun j hj => rfl)
       rw [hlhs]
       simp only [hσint]
       change ∑ j, gp i j (w j) = pathIntegral γ (basis X i)
@@ -343,7 +343,8 @@ theorem exists_isolating_nhds_periodSubgroup (hg : 1 ≤ genus X) (hupgrade : Di
       rw [← hγ]; rfl
     intro η
     have := congrFun (congrArg DFunLike.coe hL) η
-    simpa [pathIntegralₗ] using this
+    rw [LinearMap.sum_apply] at this
+    exact this
   -- `t ≠ 0` forces some `x j ≠ a j`.
   have hSne : ∃ j, x j ≠ a j := by
     by_contra hcon
@@ -357,25 +358,25 @@ theorem exists_isolating_nhds_periodSubgroup (hg : 1 ≤ genus X) (hupgrade : Di
   have hSmem : ∀ {j}, j ∈ S ↔ x j ≠ a j := by intro j; simp [hS_def]
   obtain ⟨j₀, hj₀⟩ := hSne
   have hSne' : S.Nonempty := ⟨j₀, hSmem.mpr hj₀⟩
-  set a' : (↥S : Type) → X := fun i => a i.1 with ha'_def
-  set x' : (↥S : Type) → X := fun i => x i.1 with hx'_def
+  set a' : (↥S : Type) → X := fun i => a i.val with ha'_def
+  set x' : (↥S : Type) → X := fun i => x i.val with hx'_def
   have ha'inj : Function.Injective a' := fun i i' h => Subtype.ext (hainj h)
   have hVj : ∀ j, x j ∈ V j := fun j => ⟨w j, hwj j, rfl⟩
   have hx'inj : Function.Injective x' := by
     intro i i' h
     by_contra hne
     have h' : x (i : Fin (genus X)) = x (i' : Fin (genus X)) := h
-    have hmem2 : x (i : Fin (genus X)) ∈ V (i' : Fin (genus X)) := by rw [h']; exact hVj i'.1
-    exact (Set.disjoint_left.mp (hVdisj (Subtype.coe_ne_coe.mpr hne)) (hVj i.1)) hmem2
+    have hmem2 : x (i : Fin (genus X)) ∈ V (i' : Fin (genus X)) := by rw [h']; exact hVj i'.val
+    exact (Set.disjoint_left.mp (hVdisj (Subtype.coe_ne_coe.mpr hne)) (hVj i.val)) hmem2
   have hax' : ∀ i i' : (↥S : Type), a' i ≠ x' i' := by
     intro i i' heq
     have heq' : a (i : Fin (genus X)) = x (i' : Fin (genus X)) := heq
     rcases eq_or_ne (i : Fin (genus X)) (i' : Fin (genus X)) with hii' | hii'
     · rw [hii'] at heq'
-      exact (hSmem.mp i'.2) heq'.symm
-    · have hmem2 : a (i : Fin (genus X)) ∈ V (i' : Fin (genus X)) := by rw [heq']; exact hVj i'.1
-      exact (Set.disjoint_left.mp (hVdisj hii') (haV i.1)) hmem2
-  set γ' : ∀ i : (↥S : Type), Path (a' i) (x' i) := fun i => σ i.1 with hγ'_def
+      exact (hSmem.mp i'.property) heq'.symm
+    · have hmem2 : a (i : Fin (genus X)) ∈ V (i' : Fin (genus X)) := by rw [heq']; exact hVj i'.val
+      exact (Set.disjoint_left.mp (hVdisj hii') (haV i.val)) hmem2
+  set γ' : ∀ i : (↥S : Type), Path (a' i) (x' i) := fun i => σ i.val with hγ'_def
   have hmemS : (fun k => ∑ i : (↥S : Type), pathIntegral (γ' i) (basis X k)) ∈ periodSubgroup X :=
       by
     have hSsum : ∀ k, ∑ i : (↥S : Type), pathIntegral (γ' i) (basis X k)
@@ -414,15 +415,15 @@ theorem exists_isolating_nhds_periodSubgroup (hg : 1 ≤ genus X) (hupgrade : Di
       have hjnS : j ∉ S := fun hjS => (hSmem.mp hjS) hj
       have hij_ne : ∀ i : (↥S : Type), (i : Fin (genus X)) ≠ j := by
         intro i hij
-        exact hjnS (by rw [← hij]; exact i.2)
+        exact hjnS (by rw [← hij]; exact i.property)
       apply hFord0
       · intro i heq
         have heq' : a j = a (i : Fin (genus X)) := heq
-        have hmem2 : a j ∈ V (i : Fin (genus X)) := by rw [heq']; exact haV i.1
+        have hmem2 : a j ∈ V (i : Fin (genus X)) := by rw [heq']; exact haV i.val
         exact Set.disjoint_left.mp (hVdisj (hij_ne i).symm) (haV j) hmem2
       · intro i heq
         have heq' : a j = x (i : Fin (genus X)) := heq
-        have hmem2 : a j ∈ V (i : Fin (genus X)) := by rw [heq']; exact hVj i.1
+        have hmem2 : a j ∈ V (i : Fin (genus X)) := by rw [heq']; exact hVj i.val
         exact Set.disjoint_left.mp (hVdisj (hij_ne i).symm) (haV j) hmem2
     · rw [ite_eq_right hj]
       exact hForda ⟨j, hSmem.mpr hj⟩
@@ -458,7 +459,7 @@ theorem discreteTopology_periodSubgroup (hupgrade : DiscretenessHyp X) :
   by_cases hgen : genus X = 0
   · have hsub : Subsingleton (Fin (genus X) → ℂ) := by rw [hgen]; infer_instance
     have hsubsingle : Subsingleton (periodSubgroup X) :=
-        ⟨fun a b => Subtype.ext (hsub.elim a.1 b.1)⟩
+        ⟨fun a b => Subtype.ext (hsub.elim a.val b.val)⟩
     rw [discreteTopology_iff_forall_isOpen]
     intro s
     rcases Set.eq_empty_or_nonempty s with rfl | ⟨p, hp⟩
@@ -476,7 +477,7 @@ theorem discreteTopology_periodSubgroup (hupgrade : DiscretenessHyp X) :
       simp only [Set.mem_preimage, Set.mem_singleton_iff]
       constructor
       · intro ht
-        exact Subtype.ext (hWiso t.1 t.2 (interior_subset ht))
+        exact Subtype.ext (hWiso t.val t.property (interior_subset ht))
       · intro ht
         rw [ht, AddSubgroup.coe_zero]
         exact mem_interior_iff_mem_nhds.mpr hWmem

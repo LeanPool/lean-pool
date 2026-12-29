@@ -134,7 +134,7 @@ theorem all [TopologicalSpace A] [CompactSpace A]
     (f : A → ℝ) (hf : Continuous f) : Approximable v f := by
   let eval : Obj K S →* C(A,ℝ) := {
     toFun := fun x => ⟨fun a => v a x,(Point.continuous_eval x).comp hv⟩
-    map_one' := ContinuousMap.ext fun a => (v a).2.one
+    map_one' := ContinuousMap.ext fun a => (v a).property.one
     map_mul' := fun x y => ContinuousMap.ext fun a => (v a).mul x y
   }
   let B := Algebra.adjoin ℝ (MonoidHom.mrange eval : Set C(A,ℝ))

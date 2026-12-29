@@ -968,7 +968,8 @@ theorem memLp_girsanovCoreLog [IsProbabilityMeasure P] [SFinite ν] (hψ₀m : M
     rw [← lintegral_eNorm_sq_eq_eLpNorm_sq hHm.aestronglyMeasurable]
     exact ne_top_of_le_ne_top (ENNReal.mul_ne_top (by norm_num) hK)
       (lintegral_eNorm_girsanovCoreLog_sq_le hψ₀m hψ₀ hφ hφK)
-  exact lt_top_iff_ne_top.2 fun htop => h2 (by rw [htop]; exact ENNReal.top_pow two_ne_zero)
+  exact (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 (lt_top_iff_ne_top.2 fun htop =>
+    h2 (by rw [htop]; exact ENNReal.top_pow two_ne_zero))
 
 /-- **The compensator correction is finite**: `∫_{[0, T] × E} (φ₁ - 1 - log φ₁) dλ ≤ 28 K`
 almost surely under the Hellinger bound, since `φ₁ - 1 - log φ₁ ≤ 28 (√φ - 1)²` on the core. -/

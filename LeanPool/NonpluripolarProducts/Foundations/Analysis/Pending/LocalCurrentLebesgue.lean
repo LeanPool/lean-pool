@@ -173,7 +173,7 @@ theorem ae_forall_posCone_nonneg {ν : Measure (ComplexModel n)} {g : (ComplexMo
   have _ := hDc.to_subtype
   have h : ∀ᵐ x ∂ν, ∀ γ : D, 0 ≤ g x γ := by
     rw [ae_all_iff]
-    exact fun γ => hgp γ (hDC γ.2)
+    exact fun γ => hgp γ (hDC γ.property)
   filter_upwards [h] with x hx γ hγ
   have hcont : Continuous (g x) := (g x).continuous_of_finiteDimensional
   have hclosed : IsClosed {γ : formSpan n q | 0 ≤ g x γ} := isClosed_le continuous_const hcont
@@ -398,7 +398,7 @@ theorem ae_forall_eq_of_posCone {μ : Measure (ComplexModel n)} {P : ComplexMode
   have key : ∀ i, ∃ c₁ c₂ : formSpan n q, c₁ ∈ posCone n q ∧ c₂ ∈ posCone n q ∧ formBasis n q i =
     c₁ - c₂ := by
     intro i
-    obtain ⟨C, hC, -, h2⟩ := exists_orderUnit (formBasis n q i).2
+    obtain ⟨C, hC, -, h2⟩ := exists_orderUnit (formBasis n q i).property
     exact ⟨C • kahlerPower n q + formBasis n q i, C • kahlerPower n q, h2, smul_mem_spCone hω hC,
       (add_sub_cancel_left _ _).symm⟩
   choose c₁ c₂ hc₁ hc₂ hc using key

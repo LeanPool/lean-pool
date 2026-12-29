@@ -94,7 +94,7 @@ lemma bar_doubleCoset_eq (g₁ g₂ : G)
 /-- The induced action of the anti-involution on double cosets, defined via `Quotient.lift`. -/
 noncomputable def onHeckeCoset (D : HeckeCoset P) : HeckeCoset P :=
   Quotient.lift (fun (g : P.Δ) =>
-    (⟦⟨ι.bar (g : G), ι.bar_mem_Δ g.2⟩⟧ : HeckeCoset P))
+    (⟦⟨ι.bar (g : G), ι.bar_mem_Δ g.property⟩⟧ : HeckeCoset P))
     (fun a b (h : @Setoid.r _ (dcSetoid P) a b) => by
       rw [HeckeCoset.eq_iff]
       exact ι.bar_doubleCoset_eq _ _ h) D
@@ -102,7 +102,7 @@ noncomputable def onHeckeCoset (D : HeckeCoset P) : HeckeCoset P :=
 /-- `onHeckeCoset ⟦g⟧` equals `⟦bar(g)⟧`. -/
 lemma onHeckeCoset_mk (g : P.Δ) :
     ι.onHeckeCoset (⟦g⟧ : HeckeCoset P) =
-    (⟦⟨ι.bar (g : G), ι.bar_mem_Δ g.2⟩⟧ : HeckeCoset P) := rfl
+    (⟦⟨ι.bar (g : G), ι.bar_mem_Δ g.property⟩⟧ : HeckeCoset P) := rfl
 
 /-- The set underlying `onHeckeCoset D` is the double coset of the barred representative. -/
 lemma onHeckeCoset_toSet (D : HeckeCoset P) :
@@ -160,7 +160,7 @@ private lemma inverse_product_mem_doubleCoset
   rw [Set.mem_singleton_iff] at hw
   have hprod' : g_D * k =
       (rep : G) * g₁ * ((j_rep : G) * (HeckeCoset.rep D₂ : G)) := by rw [← hw]; exact hprod
-  refine ⟨(j_rep : G), j_rep.2, k⁻¹, P.H.inv_mem hk, ?_⟩
+  refine ⟨(j_rep : G), j_rep.property, k⁻¹, P.H.inv_mem hk, ?_⟩
   calc g₁⁻¹ * (rep : G)⁻¹ * g_D
       = g₁⁻¹ * (rep : G)⁻¹ *
           ((rep : G) * g₁ * ((j_rep : G) * (HeckeCoset.rep D₂ : G)) * k⁻¹) := by
@@ -173,7 +173,7 @@ private lemma inverse_product_mem_doubleCoset
 private lemma conj_mem_of_stabilizer (g : G)
     (n : ((ConjAct.toConjAct g • P.H).subgroupOf P.H)) :
     g⁻¹ * (n : G) * g ∈ P.H := by
-  have := n.2
+  have := n.property
   rw [Subgroup.mem_subgroupOf, Subgroup.mem_pointwise_smul_iff_inv_smul_mem,
     ConjAct.smul_def] at this
   simpa [ConjAct.ofConjAct_toConjAct] using this
@@ -242,7 +242,7 @@ private lemma fwd_inj_i (g₁ g₂ : P.Δ) (g_D : G)
       (((g₁ : G))⁻¹ * (i₁.out : G)⁻¹ * g_D) (((g₁ : G))⁻¹ * (i₂.out : G)⁻¹ * g_D)
       ((g₂ : G))
       (a₁ : G) b₁ (a₂ : G) b₂
-      a₁.2 hb₁ a₂.2 hb₂ hbarx₁_eq hbarx₂_eq ha_kernel)
+      a₁.property hb₁ a₂.property hb₂ hbarx₁_eq hbarx₂_eq ha_kernel)
 
 private lemma fwd_y_mem (g₁ g₂ g_D : G)
     (i_val : G) (hi : i_val ∈ (P.H : Set G))
@@ -277,9 +277,9 @@ private lemma fwd_y_mem (g₁ g₂ g_D : G)
       hq₀_eq, ← key1]; group
   rw [hy_calc, hbar₁']
   exact ⟨(g₂⁻¹ * hn₂_val⁻¹ * g₂) * b_val * h1₁,
-    P.H.mul_mem (P.H.mul_mem (by convert P.H.inv_mem hn₂_mem using 1; group) hb) h1₁.2,
+    P.H.mul_mem (P.H.mul_mem (by convert P.H.inv_mem hn₂_mem using 1; group) hb) h1₁.property,
     h2₁ * ι.bar i_val * h'_val,
-    P.H.mul_mem (P.H.mul_mem h2₁.2 (ι.bar_mem_H hi)) h'_mem, by group⟩
+    P.H.mul_mem (P.H.mul_mem h2₁.property (ι.bar_mem_H hi)) h'_mem, by group⟩
 
 private lemma fwd_pair_mem (g₁ : P.Δ) (g₂ g_D q₀_val : G)
     (j'_val : G) (c : P.H) (d_val : G) (hd : d_val ∈ (P.H : Set G))
@@ -323,7 +323,7 @@ private lemma heckeMultiplicity_le_comm (h_fix : ∀ D : HeckeCoset P, ι.onHeck
   set g_D := (HeckeCoset.rep D : G)
   obtain ⟨h1D, h2D, hbarD⟩ := bar_rep_mem_doubleCoset ι h_fix D
   obtain ⟨h1₁, h2₁, hbar₁⟩ := bar_rep_mem_doubleCoset ι h_fix D₁
-  set q₀ : decompQuot P (HeckeCoset.rep D) := ⟦⟨(h1D : G), h1D.2⟩⟧
+  set q₀ : decompQuot P (HeckeCoset.rep D) := ⟦⟨(h1D : G), h1D.property⟩⟧
   have hunif := heckeMultiplicity_uniform P (HeckeCoset.rep D₂) (HeckeCoset.rep D₁) D q₀
   unfold heckeMultiplicity; push_cast; rw [← hunif]; norm_cast
   have bar_mem_dc := bar_mem_doubleCoset ι h_fix
@@ -353,18 +353,18 @@ private lemma heckeMultiplicity_le_comm (h_fix : ∀ D : HeckeCoset P, ι.onHeck
       obtain ⟨h', hq₀_eq⟩ : ∃ h' : P.H, (q₀.out : G) * g_D =
           ι.bar g_D * (h' : G) := by
         obtain ⟨n, hn_eq⟩ := QuotientGroup.mk_out_eq_mul
-          ((ConjAct.toConjAct g_D • P.H).subgroupOf P.H) ⟨(h1D : G), h1D.2⟩
+          ((ConjAct.toConjAct g_D • P.H).subgroupOf P.H) ⟨(h1D : G), h1D.property⟩
         have hn_coe : (q₀.out : G) = (h1D : G) * (n : G) := by
           simpa [Subgroup.coe_mul] using congr_arg (Subtype.val : ↥P.H → G) hn_eq
         have hn_conj : g_D⁻¹ * (n : G) * g_D ∈ P.H := conj_mem_of_stabilizer g_D n
         have hbarD' : ι.bar g_D = (h1D : G) * g_D * (h2D : G) := hbarD
         exact ⟨⟨(h2D : G)⁻¹ * (g_D⁻¹ * (n : G) * g_D),
-          P.H.mul_mem (P.H.inv_mem h2D.2) hn_conj⟩, by rw [hn_coe, hbarD']; group⟩
+          P.H.mul_mem (P.H.inv_mem h2D.property) hn_conj⟩, by rw [hn_coe, hbarD']; group⟩
       obtain ⟨n₂, hn₂_eq⟩ := QuotientGroup.mk_out_eq_mul
         ((ConjAct.toConjAct g₂ • P.H).subgroupOf P.H) a
-      exact fwd_y_mem ι g₁ g₂ g_D (i.out : G) i.out.2 (a : G) b_val hb
+      exact fwd_y_mem ι g₁ g₂ g_D (i.out : G) i.out.property (a : G) b_val hb
         hbarx_dc.choose_spec.2.choose_spec.2 h1₁ h2₁ hbar₁
-        (j'.out : G) (q₀.out : G) (h' : G) hq₀_eq h'.2 (n₂ : G)
+        (j'.out : G) (q₀.out : G) (h' : G) hq₀_eq h'.property (n₂ : G)
         (conj_mem_of_stabilizer g₂ n₂)
         (by simpa [Subgroup.coe_mul] using congr_arg (Subtype.val : ↥P.H → G) hn₂_eq)
     have hy_dc : ∃ h₁ ∈ (P.H : Set G), ∃ h₂ ∈ (P.H : Set G),

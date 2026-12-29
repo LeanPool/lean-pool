@@ -137,7 +137,7 @@ lemma exists_iso_single_of_isIndecomposable {M : CD D} (hM : Indecomposable M) :
       (subProj_subIncl_add M p q hcov hdisj)
   let : Unique (subObj M p).ι :=
     { default := ⟨i₀, by simp [p]⟩
-      uniq := fun x => Subtype.ext (by simpa [p] using x.2) }
+      uniq := fun x => Subtype.ext (by simpa [p] using x.property) }
   let e₀ : subObj M p ≅ single D (M.X i₀) := Mat_.isoSingleOfUnique (subObj M p)
   refine ⟨M.X i₀, ?_⟩
   rcases hM.2 _ _ iso with hp | hq

@@ -251,7 +251,7 @@ noncomputable def symm
     {hp : Nat.Prime p} {N : Nat} {K0 K1 : ChartMap hp N}
     (J : ChartHomotopy hp N K0 K1) : ChartHomotopy hp N K1 K0 where
   value q w t := J.value q w
-    ⟨1 - t.1, by constructor <;> linarith [t.2.1, t.2.2]⟩
+    ⟨1 - t.val, by constructor <;> linarith [t.property.1, t.property.2]⟩
   continuous_value := by
     intro q
     exact (J.continuous_value q).comp
@@ -270,10 +270,10 @@ noncomputable def trans
     {hp : Nat.Prime p} {N : Nat} {K0 K1 K2 : ChartMap hp N}
     (J01 : ChartHomotopy hp N K0 K1)
     (J12 : ChartHomotopy hp N K1 K2) : ChartHomotopy hp N K0 K2 where
-  value q w t := if t.1 <= 1 / 2 then
-      J01.value q w (clampUnit (2 * t.1))
+  value q w t := if t.val <= 1 / 2 then
+      J01.value q w (clampUnit (2 * t.val))
     else
-      J12.value q w (clampUnit (2 * t.1 - 1))
+      J12.value q w (clampUnit (2 * t.val - 1))
   continuous_value := by
     intro q
     apply Continuous.if_le
@@ -289,7 +289,7 @@ noncomputable def trans
     · exact continuous_subtypeVal.comp continuous_snd
     · exact continuous_const
     · intro z hz
-      have h2 : (2 : Real) * z.2.1 = 1 := by rw [hz]; norm_num
+      have h2 : (2 : Real) * z.2.val = 1 := by rw [hz]; norm_num
       have hA : clampUnit (2 * (z.2 : Real)) = ⟨1, by norm_num⟩ := by
         apply Subtype.ext
         simp [clampUnit, h2]
@@ -359,8 +359,8 @@ noncomputable def originalPLToGlobal
       (originalPLMap hp A.toRegularApproximation k)
       (ofGlobalMap hp (A.toRegularApproximation.level + k) F) where
   value q w t :=
-    (1 - t.1) • (originalPLMap hp A.toRegularApproximation k).value q w +
-      t.1 • F.map
+    (1 - t.val) • (originalPLMap hp A.toRegularApproximation k).value q w +
+      t.val • F.map
         (chart hp (A.toRegularApproximation.level + k) q
           (StandardSimplex.toDelta w))
   continuous_value := by
@@ -410,7 +410,7 @@ noncomputable def originalPLToGlobal
     let q0 := ancestorTopCell hp A.toRegularApproximation.level k q
     let w0 := ancestorWeight A.toRegularApproximation.level k q w
     have h := A.toRegularApproximation.zeroFreeStraightLine q0 w0
-      ⟨1 - t.1, by constructor <;> linarith [t.2.1, t.2.2]⟩
+      ⟨1 - t.val, by constructor <;> linarith [t.property.1, t.property.2]⟩
     simpa [originalPLMap, ChartMap.refine, baseOriginalPLMap,
       q0, w0, chart_eq_ancestor, add_smul, smul_add, add_comm] using h
 

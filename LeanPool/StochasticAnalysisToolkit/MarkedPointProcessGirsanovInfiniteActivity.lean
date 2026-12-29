@@ -460,7 +460,7 @@ private theorem setLIntegral_Ioc_prod_eq_ofReal [IsFiniteMeasure ν'] {f : ℝ�
     ofReal_integral_eq_lintegral_ofReal hint ((ae_restrict_iff' measurableSet_Ioc).2
       (ae_of_all _ fun x hx => mul_nonneg (hG0 x hx) ENNReal.toReal_nonneg))]
   refine setLIntegral_congr_fun measurableSet_Ioc fun x hx => ?_
-  have hx0 : 0 ≤ x := (lt_of_le_of_lt u.2 hx.1).le
+  have hx0 : 0 ≤ x := (lt_of_le_of_lt u.val_nonneg hx.1).le
   simp only [Real.coe_toNNReal _ hx0, hm]
   rw [ENNReal.ofReal_mul (hG0 x hx), ENNReal.ofReal_toReal (ne_top_of_le_ne_top hCne (hle _))]
 
@@ -494,7 +494,7 @@ private theorem driftOn_mul_add_eq [IsFiniteMeasure ν'] (hφ : Measurable φ) {
       hle).trans_eq ?_
     rw [ENNReal.toReal_mul, ENNReal.coe_toReal]
   set M : ℝ := (K + c + 1 : ℝ) * m1 with hM
-  have hKc : 0 ≤ (K : ℝ) ∧ 0 ≤ (c : ℝ) := ⟨K.2, c.2⟩
+  have hKc : 0 ≤ (K : ℝ) ∧ 0 ≤ (c : ℝ) := ⟨K.val_nonneg, c.val_nonneg⟩
   have haM : ∀ y : ℝ, |(fun _ : ℝ => m1) y| ≤ M := fun y => by
     rw [abs_of_nonneg hm10, hM]; nlinarith
   have hbM : ∀ y, |b y| ≤ M := fun y => by

@@ -372,8 +372,9 @@ with the same finite `L²` norm as in the untrimmed product (`eLpNorm_trim`). -/
 lemma memLp_uncurry_trim (hBmeas : ∀ t, Measurable (B t))
     (V : SimpleProcess ℝ (natFiltration (mΩ := mΩ) hBmeas)) :
     MemLp (Function.uncurry ⇑V) 2
-      ((timeMeasure.prod μ).trim (natFiltration hBmeas).predictable_le_prod) :=
-  by rw [memLp_iff, eLpNorm_trim _ V.isStronglyPredictable]; exact memLp_uncurry_prod hBmeas V
+      ((timeMeasure.prod μ).trim (natFiltration hBmeas).predictable_le_prod) := by
+  rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero, eLpNorm_trim _ V.isStronglyPredictable]
+  exact (memLp_uncurry_prod hBmeas V).eLpNorm_lt_top
 
 /-- **The embedding** of a simple process into the predictable `L²` space, as the class of
 its uncurried version. The codomain `Lp ℝ 2 ((timeMeasure.prod μ).trim …)` is *definitionally*

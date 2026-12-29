@@ -183,7 +183,7 @@ theorem twoSkeleton_restrict_inter_neg_eq_empty {P : Set E} (hc : CentralAt 0 P)
     twoSkeleton (F : Set E) (a.restrict F) ∩ twoSkeleton (F' : Set E) (a.restrict F') = ∅ := by
   refine eq_empty_of_forall_notMem fun e ⟨he, he'⟩ ↦ ?_
   induction e using Sym2.ind with
-  | h x y =>
+  | mk x y =>
     have hx := (mem_extremePoints_of_mem_twoSkeleton he (Sym2.mem_mk_left x y)).1
     have hx' := (mem_extremePoints_of_mem_twoSkeleton he' (Sym2.mem_mk_left x y)).1
     rw [h] at hx'
@@ -198,7 +198,7 @@ theorem map_neg_notMem_twoSkeleton_restrict {P : Set E} (hc : CentralAt 0 P) (a 
       e.map Neg.neg ∉ twoSkeleton (F : Set E) (a.restrict F) := by
   intro e he he'
   induction e using Sym2.ind with
-  | h x y =>
+  | mk x y =>
     have hx := (mem_extremePoints_of_mem_twoSkeleton he (Sym2.mem_mk_left x y)).1
     have hx' := (mem_extremePoints_of_mem_twoSkeleton he'
       (by rw [Sym2.map_mk]; exact Sym2.mem_mk_left (-x) (-y))).1

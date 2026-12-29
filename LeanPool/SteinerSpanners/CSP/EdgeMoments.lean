@@ -88,21 +88,21 @@ private lemma edgeMoments_hbound1 :
         (q0 - 1) ^ (r0 - b) := by
     intro T hT
     have hT_card : T.card = r0 - b := (Finset.mem_powersetCard.mp hT).2
-    let P_target := Fintype.piFinset (fun v : ↥T => Finset.univ.erase (x v.1))
+    let P_target := Fintype.piFinset (fun v : ↥T => Finset.univ.erase (x v.val))
     have hP_card : P_target.card = (q0 - 1) ^ (r0 - b) := by
       rw [Fintype.card_piFinset]
-      have h1 : ∀ v : ↥T, (Finset.univ.erase (x v.1)).card = q0 - 1 := by
+      have h1 : ∀ v : ↥T, (Finset.univ.erase (x v.val)).card = q0 - 1 := by
         intro v
         rw [Finset.card_erase_of_mem (Finset.mem_univ _), Finset.card_univ, Fintype.card_fin]
       simp_rw [h1]
       simp [Finset.prod_const, hT_card]
     rw [← hP_card]
-    apply Finset.card_le_card_of_injOn (fun z (v : ↥T) => z v.1)
+    apply Finset.card_le_card_of_injOn (fun z (v : ↥T) => z v.val)
     · intro z hz
       simp only [Finset.mem_coe, Finset.mem_filter] at hz
       rw [Finset.mem_coe, Fintype.mem_piFinset]
       intro v
-      have hvT : v.1 ∈ T_of z := by rw [hz.2]; exact v.2
+      have hvT : v.val ∈ T_of z := by rw [hz.2]; exact v.property
       simp only [T_of, disagreeSet, Finset.mem_sdiff, Finset.mem_filter, Finset.mem_univ,
         true_and] at hvT
       exact Finset.mem_erase.mpr ⟨hvT.1.symm, Finset.mem_univ _⟩
@@ -317,8 +317,8 @@ private lemma edgeMoments_hX_bound :
       simp [U_target, Fintype.card_bool, hK₁_card]
     rw [← hU_card]
     apply Finset.card_le_card_of_injOn
-      (fun x' => ((fun v : ↥K₁ => decide (x' v.1 = x v.1)),
-                  (fun w : ↥(Finset.univ \ K₁) => x' w.1)))
+      (fun x' => ((fun v : ↥K₁ => decide (x' v.val = x v.val)),
+                  (fun w : ↥(Finset.univ \ K₁) => x' w.val)))
     · intro x' _; exact Finset.mem_coe.mpr (Finset.mem_univ _)
     · intro x'₁ hx₁ x'₂ hx₂ heq
       simp only [Finset.mem_coe, Finset.mem_filter] at hx₁ hx₂
@@ -397,13 +397,13 @@ private lemma edgeMoments_hY_bound :
         rw [hD_card, hK₂_card] at hadd
         omega
       let B_univ : Finset (↥K₂ → Bool) := Finset.univ
-      let P_rem := Fintype.piFinset (fun w : ↥(D \ K₂) => Finset.univ.erase (x' w.1))
+      let P_rem := Fintype.piFinset (fun w : ↥(D \ K₂) => Finset.univ.erase (x' w.val))
       have hBP_card : (B_univ ×ˢ P_rem).card = 2 ^ k₂ * (q0 - 1) ^ (r0 - k₂) := by
         rw [Finset.card_product]
         have hB : B_univ.card = 2 ^ k₂ := by simp [B_univ, Fintype.card_bool, hK₂_card]
         have hP : P_rem.card = (q0 - 1) ^ (r0 - k₂) := by
           rw [Fintype.card_piFinset]
-          have h1 : ∀ w : ↥(D \ K₂), (Finset.univ.erase (x' w.1)).card = q0 - 1 := by
+          have h1 : ∀ w : ↥(D \ K₂), (Finset.univ.erase (x' w.val)).card = q0 - 1 := by
             intro w
             rw [Finset.card_erase_of_mem (Finset.mem_univ _), Finset.card_univ, Fintype.card_fin]
           simp_rw [h1]
@@ -411,15 +411,15 @@ private lemma edgeMoments_hY_bound :
         rw [hB, hP]
       rw [← hBP_card]
       apply Finset.card_le_card_of_injOn
-        (fun y' => ((fun v : ↥K₂ => decide (y' v.1 = x v.1)),
-                    (fun w : ↥(D \ K₂) => y' w.1)))
+        (fun y' => ((fun v : ↥K₂ => decide (y' v.val = x v.val)),
+                    (fun w : ↥(D \ K₂) => y' w.val)))
       · intro y' hy'
         simp only [Finset.mem_coe, Finset.mem_filter] at hy'
         rw [Finset.mem_coe, Finset.mem_product]
         refine ⟨Finset.mem_univ _, Fintype.mem_piFinset.mpr (fun w => ?_)⟩
-        have hwD : w.1 ∈ disagreeSet x' y' := by
+        have hwD : w.val ∈ disagreeSet x' y' := by
           rw [hy'.1.2]
-          exact (Finset.mem_sdiff.mp w.2).1
+          exact (Finset.mem_sdiff.mp w.property).1
         simp only [disagreeSet, Finset.mem_filter, Finset.mem_univ, true_and] at hwD
         exact Finset.mem_erase.mpr ⟨hwD.symm, Finset.mem_univ _⟩
       · intro y'₁ hy₁ y'₂ hy₂ heq

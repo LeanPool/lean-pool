@@ -78,9 +78,9 @@ theorem CentralAt.two_mul_natCard_ridges_add_two_le_of_ncard_le_seven
   have := hFp.finite_face
   have := Fintype.ofFinite {R : Face (F : Set E) // R.rank = 4}
   have key := hc.two_mul_card_add_one_le_natCard_facets hX hfull (by omega) (by rwa [h5])
-    ((Finset.univ : Finset {R : Face (F : Set E) // R.rank = 4}).image fun R ↦ F.ofFace R.1)
+    ((Finset.univ : Finset {R : Face (F : Set E) // R.rank = 4}).image fun R ↦ F.ofFace R.val)
     ?_ ?_
-  · have hi : Function.Injective fun R : {R : Face (F : Set E) // R.rank = 4} ↦ F.ofFace R.1 :=
+  · have hi : Function.Injective fun R : {R : Face (F : Set E) // R.rank = 4} ↦ F.ofFace R.val :=
       (Face.ofFace_injective F).comp Subtype.val_injective
     rw [Finset.card_image_of_injective _ hi, Finset.card_univ, ← Nat.card_eq_fintype_card,
       h5] at key
@@ -88,10 +88,10 @@ theorem CentralAt.two_mul_natCard_ridges_add_two_le_of_ncard_le_seven
     exact_mod_cast (by omega : 2 * Nat.card {R : Face (F : Set E) // R.rank = 4} + 2 ≤ _)
   · intro R hR
     obtain ⟨i, -, rfl⟩ := Finset.mem_image.1 hR
-    exact ⟨by rw [Face.rank_ofFace, i.2, h5], (i.1).isFaceOf.isExtreme.subset⟩
+    exact ⟨by rw [Face.rank_ofFace, i.property, h5], (i.val).isFaceOf.isExtreme.subset⟩
   · intro R hR R' hR'
     obtain ⟨i, -, rfl⟩ := Finset.mem_image.1 hR
     obtain ⟨j, -, rfl⟩ := Finset.mem_image.1 hR'
-    exact inter_nonempty_of_ncard_le_seven hFp h7 i.1 j.1 i.2 j.2
+    exact inter_nonempty_of_ncard_le_seven hFp h7 i.val j.val i.property j.property
 
 end KalaiD5

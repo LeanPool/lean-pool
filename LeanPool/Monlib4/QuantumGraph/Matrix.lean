@@ -172,7 +172,7 @@ theorem QuantumGraph.Real.matrix_isOrthogonalProjection
     LinearMap.isOrthogonalProjection_iff]
   rw [IsIdempotentElem, ← _root_.map_mul,
     ← map_mul (tensorToKronecker (R := ℂ) (m := n) (n := n)),
-    ← map_mul (StarAlgEquiv.lTensor _ _), ← Psi.schurMul, hA.1]
+    ← map_mul (StarAlgEquiv.lTensor _ _), ← Psi.schurMul, hA.isIdempotentElem]
   refine ⟨rfl, ?_⟩
   rw [isSelfAdjoint_iff, ← map_star]
   rw [(StarAlgEquiv.injective onb.toMatrix.symm).eq_iff]

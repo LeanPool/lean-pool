@@ -177,7 +177,7 @@ lemma MDifferentiable_div {F G : ℍ → ℂ}
     rw [← h_eq]; exact DifferentiableAt_MDifferentiableAt h
   have h_eq : (fun z => F z / G z) ∘ ofComplex =ᶠ[nhds ↑τ]
       (F ∘ ofComplex) / (G ∘ ofComplex) := by
-    filter_upwards [isOpen_upperHalfPlaneSet.mem_nhds τ.2] with w hw
+    filter_upwards [isOpen_upperHalfPlaneSet.mem_nhds τ.coe_im_pos] with w hw
     simp only [Function.comp, ofComplex_apply_of_im_pos hw, Pi.div_apply]
   exact ((MDifferentiableAt_DifferentiableAt (hF τ)).div
     (MDifferentiableAt_DifferentiableAt (hG τ))
@@ -234,7 +234,7 @@ theorem D_qexp_term (n : ℤ) (a : ℂ) (z : ℍ) :
   simp only [D]
   have h_agree : ((fun w : ℍ => a * cexp (2 * π * I * n * w)) ∘ ofComplex) =ᶠ[nhds (z : ℂ)]
       (fun w : ℂ => a * cexp (2 * π * I * n * w)) := by
-    filter_upwards [isOpen_upperHalfPlaneSet.mem_nhds z.2] with w hw
+    filter_upwards [isOpen_upperHalfPlaneSet.mem_nhds z.coe_im_pos] with w hw
     simp only [Function.comp_apply, ofComplex_apply_of_im_pos hw, UpperHalfPlane.coe_mk]
   rw [h_agree.deriv_eq, (hasDerivAt_qexp a n z).deriv]
   field_simp [two_pi_I_ne_zero]
@@ -250,7 +250,7 @@ theorem D_qexp_tsum (a : ℕ → ℂ) (z : ℍ)
     (_hsum : Summable (fun n => a n * cexp (2 * π * I * n * z)))
     (hsum_deriv : ∀ K : Set ℂ, K ⊆ {w : ℂ | 0 < w.im} → IsCompact K →
         ∃ u : ℕ → ℝ, Summable u ∧ ∀ n (k : K), ‖a n * (2 * π * I * n) *
-          cexp (2 * π * I * n * k.1)‖ ≤ u n) :
+          cexp (2 * π * I * n * k.val)‖ ≤ u n) :
     D (fun w => ∑' n, a n * cexp (2 * π * I * n * w)) z =
       ∑' n : ℕ, (n : ℂ) * a n * cexp (2 * π * I * n * z) := by
   simp only [D]
@@ -290,17 +290,18 @@ theorem D_qexp_tsum (a : ℕ → ℂ) (z : ℍ)
         ‖derivWithin (fun w => a n * cexp (2 * π * I * n * w)) {w : ℂ | 0 < w.im} k‖ ≤ u n := by
     intro K hK1 hK2
     obtain ⟨u, hu_sum, hu_bound⟩ := hsum_deriv K hK1 hK2
-    exact ⟨u, hu_sum, fun n k => by rw [derivWithin_qexp _ _ _ (hK1 k.2)]; exact hu_bound n k⟩
+    exact ⟨u, hu_sum, fun n k => by
+      rw [derivWithin_qexp _ _ _ (hK1 k.property)]; exact hu_bound n k⟩
   have h_tsum_deriv := hasDerivAt_tsum_fun (fun n w => a n * cexp (2 * π * I * n * w))
-    isOpen_upperHalfPlaneSet (z : ℂ) z.2 hf_sum hu hf_diff
+    isOpen_upperHalfPlaneSet (z : ℂ) z.coe_im_pos hf_sum hu hf_diff
   have h_agree : ((fun w : ℍ => ∑' n, a n * cexp (2 * π * I * n * w)) ∘ ofComplex) =ᶠ[nhds (z : ℂ)]
       (fun w => ∑' n, a n * cexp (2 * π * I * n * w)) := by
-    filter_upwards [isOpen_upperHalfPlaneSet.mem_nhds z.2] with w hw
+    filter_upwards [isOpen_upperHalfPlaneSet.mem_nhds z.coe_im_pos] with w hw
     simp only [Function.comp_apply, ofComplex_apply_of_im_pos hw, UpperHalfPlane.coe_mk]
   rw [h_agree.deriv_eq, h_tsum_deriv.deriv]
   have h_deriv_simp : ∀ n, derivWithin (fun w => a n * cexp (2 * π * I * n * w))
       {w : ℂ | 0 < w.im} z = a n * (2 * π * I * n) * cexp (2 * π * I * n * z) :=
-    fun n => derivWithin_qexp _ _ _ z.2
+    fun n => derivWithin_qexp _ _ _ z.coe_im_pos
   simp_rw [h_deriv_simp, ← tsum_mul_left]
   congr 1; funext n; field_simp [two_pi_I_ne_zero]
 
@@ -316,14 +317,14 @@ theorem D_qexp_tsum_pnat (a : ℕ+ → ℂ) (z : ℍ)
     (hsum : Summable (fun n : ℕ+ => a n * cexp (2 * π * I * n * z)))
     (hsum_deriv : ∀ K : Set ℂ, K ⊆ {w : ℂ | 0 < w.im} → IsCompact K →
         ∃ u : ℕ+ → ℝ, Summable u ∧ ∀ n (k : K), ‖a n * (2 * π * I * n) *
-          cexp (2 * π * I * n * k.1)‖ ≤ u n) :
+          cexp (2 * π * I * n * k.val)‖ ≤ u n) :
     D (fun w => ∑' n : ℕ+, a n * cexp (2 * π * I * n * w)) z =
       ∑' n : ℕ+, (n : ℂ) * a n * cexp (2 * π * I * n * z) := by
   let a' : ℕ → ℂ := fun n => if h : 0 < n then a ⟨n, h⟩ else 0
   have ha' : ∀ n : ℕ+, a' n = a n := fun n => dite_eq_left n.pos
   have hsum_deriv' : ∀ K : Set ℂ, K ⊆ {w : ℂ | 0 < w.im} → IsCompact K →
       ∃ u : ℕ → ℝ, Summable u ∧ ∀ n (k : K), ‖a' n * (2 * π * I * n) *
-        cexp (2 * π * I * n * k.1)‖ ≤ u n := fun K hK hKc => by
+        cexp (2 * π * I * n * k.val)‖ ≤ u n := fun K hK hKc => by
     obtain ⟨u, hu_sum, hu_bound⟩ := hsum_deriv K hK hKc
     let u' : ℕ → ℝ := fun n => if h : 0 < n then u ⟨n, h⟩ else 0
     have hu' : ∀ n : ℕ+, u' n = u n := fun n => dite_eq_left n.pos

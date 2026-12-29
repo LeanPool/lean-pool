@@ -334,7 +334,7 @@ theorem realGaugeLocalStability
                 ‖(Submodule.subtypeₗᵢ S f0 : L2Tensor d) z‖)
             2 (gammaD d) := by
     intro g hg
-    rcases g.2 with ⟨G, hG⟩
+    rcases g.property with ⟨G, hG⟩
     have hinner_val :
         inner ℂ (evalPkappaL2 kappa G) (evalPkappaL2 kappa F) = 0 := by
       change inner ℂ (g : L2Tensor d) (f0 : L2Tensor d) = 0 at hg

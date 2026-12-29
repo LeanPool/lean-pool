@@ -213,11 +213,11 @@ theorem isBeatPoint_subtype {Z : Set X} (y : Z) (hy : IsBeatPoint (Specializatio
       ∀ z ∈ Z, Specialization.toEquiv (y : X) < Specialization.toEquiv z →
         Specialization.toEquiv y₀ ≤ Specialization.toEquiv z) := by
   rcases hy with ⟨y₀, hy₀, hmax⟩ | ⟨y₀, hy₀, hmin⟩
-  · refine Or.inl ⟨(Specialization.ofEquiv y₀ : Z), (Specialization.ofEquiv y₀).2,
+  · refine Or.inl ⟨(Specialization.ofEquiv y₀ : Z), (Specialization.ofEquiv y₀).property,
       (toEquiv_lt_subtype_iff (Specialization.ofEquiv y₀) y).1 hy₀, fun z hz hzy => ?_⟩
     exact (toEquiv_le_subtype_iff ⟨z, hz⟩ (Specialization.ofEquiv y₀)).1
       (hmax _ ((toEquiv_lt_subtype_iff ⟨z, hz⟩ y).2 hzy))
-  · refine Or.inr ⟨(Specialization.ofEquiv y₀ : Z), (Specialization.ofEquiv y₀).2,
+  · refine Or.inr ⟨(Specialization.ofEquiv y₀ : Z), (Specialization.ofEquiv y₀).property,
       (toEquiv_lt_subtype_iff y (Specialization.ofEquiv y₀)).1 hy₀, fun z hz hzy => ?_⟩
     exact (toEquiv_le_subtype_iff (Specialization.ofEquiv y₀) ⟨z, hz⟩).1
       (hmin _ ((toEquiv_lt_subtype_iff y ⟨z, hz⟩).2 hzy))
@@ -241,7 +241,7 @@ theorem exists_smaller_of_isBeatPoint [Finite X] [T0Space X] {Z : Set X}
     (hy : IsBeatPoint (Specialization.toEquiv y)) :
     ∃ Z' ⊂ Z, (∀ g : G, ∀ z ∈ Z', g • z ∈ Z') ∧ IsStrongDeformationRetract Z' := by
   set O : Set X := Set.range fun g : G => g • (y : X) with hOdef
-  have hOZ : O ⊆ Z := by rintro _ ⟨g, rfl⟩; exact hZ g _ y.2
+  have hOZ : O ⊆ Z := by rintro _ ⟨g, rfl⟩; exact hZ g _ y.property
   have hOanti : ∀ a ∈ O, ∀ b ∈ O,
       Specialization.toEquiv a ≤ Specialization.toEquiv b → a = b := by
     rintro _ ⟨g, rfl⟩ _ ⟨h, rfl⟩ hab
@@ -256,7 +256,7 @@ theorem exists_smaller_of_isBeatPoint [Finite X] [T0Space X] {Z : Set X}
     change h • (y : X) = g • z at hh
     rw [mul_smul, hh, inv_smul_smul]
   have hsub : Z \ O ⊂ Z :=
-    (Set.ssubset_iff_of_subset Set.sdiff_subset).2 ⟨y, y.2, fun h => h.2 ⟨1, one_smul _ _⟩⟩
+    (Set.ssubset_iff_of_subset Set.sdiff_subset).2 ⟨y, y.property, fun h => h.2 ⟨1, one_smul _ _⟩⟩
   refine ⟨Z \ O, hsub, hOinv, ?_⟩
   rcases isBeatPoint_subtype y hy with ⟨y₀, hy₀Z, hy₀, hmax⟩ | ⟨y₀, hy₀Z, hy₀, hmin⟩
   · have ht : ∀ o ∈ O, orbitTarget (G := G) (y : X) y₀ o ∈ Z ∧
@@ -345,7 +345,7 @@ theorem exists_fixedPoint_of_contractibleSpace [Finite X] [T0Space X] [Contracti
       rcases hy with ⟨z, hz, -⟩ | ⟨z, hz, -⟩ <;> exact hz.ne (Subsingleton.elim (α := Unit) _ _))
     (e.trans u)
   refine ⟨h.symm (), fun g => ?_⟩
-  have hmem : g • (h.symm () : X) ∈ C := hC g _ (h.symm ()).2
+  have hmem : g • (h.symm () : X) ∈ C := hC g _ (h.symm ()).property
   have : (⟨_, hmem⟩ : C) = h.symm () := h.injective (Subsingleton.elim _ _)
   exact congrArg Subtype.val this
 

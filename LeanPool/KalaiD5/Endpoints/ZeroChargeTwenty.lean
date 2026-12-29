@@ -118,12 +118,14 @@ private theorem shore_facts {X : Set F} (hX : PolytopeSet X) (hfull : FullDim X)
     intro G
     have hnn : ∀ π ∈ Finset.univ, 0 ≤ pairCharge (π : AntipodalPairs X 5) := fun π _ ↦
       Quotient.inductionOn π fun G ↦
-        (facet_aux hX G.1 G.2).1.charge_nonneg_of_finrank_eq_four (facet_aux hX G.1 G.2).2
+        (facet_aux hX G.val G.property).1.charge_nonneg_of_finrank_eq_four
+            (facet_aux hX G.val G.property).2
     have h0 := (Finset.sum_eq_zero_iff_of_nonneg hnn).1
       (by rw [← finsum_eq_sum_of_fintype]; exact hr) (Quotient.mk _ G) (Finset.mem_univ _)
     exact h0
   have htype : ∀ G : {G : Face X // G.rank = 5}, _ := fun G ↦
-    facet_type hX G.1 G.2 (hu G) (vertexSurplus_le_five_of_twenty hX hfull hc h5 hn hm G.1 G.2)
+    facet_type hX G.val G.property (hu G) (vertexSurplus_le_five_of_twenty hX hfull hc h5 hn hm
+        G.val G.property)
   -- `e ≤ 1` at every node
   have he1 : ∀ π : AntipodalPairs X 5, pairLift facetSurplus facetSurplus_neg π ≤ 1 := by
     intro π
@@ -139,10 +141,10 @@ private theorem shore_facts {X : Set F} (hX : PolytopeSet X) (hfull : FullDim X)
       ∑ᶠ π : AntipodalPairs X 5, pairLift facetSurplus facetSurplus_neg π ≤ 7 := by
     intro G₀ hD
     have h7 := hc.natCard_nodes_le_seven_of_combEquiv_D hX hfull h5
-      (by have := hX.fv_one_eq_ncard_extremePoints; omega) G₀.2 hD
+      (by have := hX.fv_one_eq_ncard_extremePoints; omega) G₀.property hD
     set p : AntipodalPairs X 5 → Prop := fun π ↦ ∃ G : {G : Face X // G.rank = 5},
-      Quotient.mk _ G = π ∧ (9 ≤ (extremePoints ℝ (G.1 : Set F)).ncard ∨
-        CombEquiv (G.1 : Set F) (simplexModel 3 ×ˢ simplexModel 1)) with hp
+      Quotient.mk _ G = π ∧ (9 ≤ (extremePoints ℝ (G.val : Set F)).ncard ∨
+        CombEquiv (G.val : Set F) (simplexModel 3 ×ˢ simplexModel 1)) with hp
     have hle : ∀ π ∈ Finset.univ, pairLift facetSurplus facetSurplus_neg π ≤
         if p π then (1 : ℤ) else 0 := by
       intro π _

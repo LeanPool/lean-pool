@@ -1069,6 +1069,11 @@ lemma charFunctional_map_projection [SeparableSpace E] [IsHilbertNuclear E] [Non
   · exact ((Complex.measurable_ofReal.comp (WeakDual.eval_measurable f)).const_mul
       Complex.I |>.cexp).aestronglyMeasurable
 
+omit [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [IsTopologicalAddGroup E]
+  [ContinuousSMul ℝ E] in
+private lemma finsetReindexEquiv_apply (J : Finset E) (x : ↥J → ℝ) (i : Fin J.card) :
+    finsetReindexEquiv J x i = x (J.equivFin.symm i) := rfl
+
 /-- Uniqueness via pushforward factoring: μ' = ν.map P. -/
 lemma uniqueness_via_projection [SeparableSpace E] [IsHilbertNuclear E] [Nonempty E]
     (Φ : E → ℂ) (h_continuous : Continuous Φ)
@@ -1109,9 +1114,8 @@ lemma uniqueness_via_projection [SeparableSpace E] [IsHilbertNuclear E] [Nonempt
         l (∑ k : Fin J.card, (ξ k) • finsetTestVectors J k) := by
       intro l
       simp only [PiLp.inner_apply,
-        finsetPiMeasEquiv, finsetReindexEquiv, finsetTestVectors,
-        MeasurableEquiv.trans_apply, MeasurableEquiv.coe_mk, Equiv.coe_fn_mk,
-        MeasurableEquiv.coe_toLp, Function.comp_apply, Finset.restrict,
+        finsetPiMeasEquiv, finsetReindexEquiv_apply, finsetTestVectors,
+        MeasurableEquiv.trans_apply, MeasurableEquiv.coe_toLp, Function.comp_apply, Finset.restrict,
         weakDualEmbed]
       simp_all only [RCLike.inner_apply, conj_trivial, map_sum, map_smul, smul_eq_mul]
     simp_rw [h_inner_eq, mul_comm _ Complex.I]

@@ -252,7 +252,7 @@ private theorem square_mul_mem_riemannRochSpace
     (G : F) ^ 2 * v ^ k ∈ riemannRochSpace Dk := by
   rw [AlgebraicCurve.mem_riemannRochSpace_iff]
   intro P
-  have hG := (AlgebraicCurve.mem_riemannRochSpace_iff.mp G.2) P
+  have hG := (AlgebraicCurve.mem_riemannRochSpace_iff.mp G.property) P
   by_cases hG0 : (G : F) = 0
   · left; rw [hG0]; ring
   · right
@@ -445,7 +445,7 @@ theorem solution
             LaurentSeries ℂ)
       (((b i : ↥(riemannRochSpace (k • Dw))) :
           ↥(laurentBaseChange ℂ (qExpFunctionFieldC ℚ (CongruenceSubgroup.Gamma1 M)))) ^ 2 * v ^
-            k).2
+            k).property
       (hshape i).1 (hshape i).2
   have hsq : ∀ i : Fin d,
       HahnSeries.ofPowerSeries ℤ ℂ (qExpansion 1 (F₂ i)) =
@@ -466,7 +466,7 @@ theorem solution
           ↥(laurentBaseChange ℂ (qExpFunctionFieldC ℚ (CongruenceSubgroup.Gamma1 M)))) :
             LaurentSeries ℂ))
       ((b i : ↥(riemannRochSpace (k • Dw))) :
-          ↥(laurentBaseChange ℂ (qExpFunctionFieldC ℚ (CongruenceSubgroup.Gamma1 M)))).2
+          ↥(laurentBaseChange ℂ (qExpFunctionFieldC ℚ (CongruenceSubgroup.Gamma1 M)))).property
       (F₂ i) (hsq i)
   refine ⟨d, f, ?_, ?_⟩
   · exact linearIndependent_of_qExpansion_basis (k • Dw) b w hw0 f hf

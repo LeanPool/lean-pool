@@ -260,10 +260,11 @@ theorem finsum_pairLift_vertexSurplus_le_of_ncard_eq_sixteen_of_noFullA
     intro σ
     induction σ using Quotient.inductionOn with
     | h G =>
-      obtain ⟨hu, he⟩ := vertexSurplus_le_of_ncard_eq_sixteen_of_noFullA hX hfull hc h5 h16 G.2 hA
-      have hFp : PolytopeSet (G.1 : Set E) := G.1.isFaceOf.polytopeSet hX
+      obtain ⟨hu, he⟩ := vertexSurplus_le_of_ncard_eq_sixteen_of_noFullA hX hfull hc h5 h16
+          G.property hA
+      have hFp : PolytopeSet (G.val : Set E) := G.val.isFaceOf.polytopeSet hX
       have hg := hFp.toricG2_nonneg (by
-        rw [G.1.finrank_vectorSpan_of_rank_eq_add_one (k := 4) G.2]
+        rw [G.val.finrank_vectorSpan_of_rank_eq_add_one (k := 4) G.property]
         norm_num)
       exact ⟨he, by change vertexSurplus _ ≤ toricG2 _ + 2 * charge _; omega⟩
   simp only [chargeSum, finsum_eq_sum_of_fintype]

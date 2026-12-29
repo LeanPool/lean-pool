@@ -140,7 +140,7 @@ theorem baseChange_inf_eq [SMulCommClass R S S]
     change (LinearMap.ker f).subtype.baseChange S v = y at hv
     let g : LinearMap.ker f →ₗ[R] ↥(p ⊓ q) :=
       { toFun := fun u =>
-          ⟨(u : M), ⟨u.1.property, by
+          ⟨(u : M), ⟨u.val.property, by
             have hu : (u : M) ∈ LinearMap.ker q.mkQ := by
               change q.mkQ (u : M) = 0
               exact u.property

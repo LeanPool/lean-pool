@@ -128,9 +128,13 @@ def ofRat (q : ℚ) : RationalTangentDisc := ⟨axisPt q, axisPt_mem_carrier q�
 /-- The space is nonempty. -/
 instance : Nonempty RationalTangentDisc := ⟨ofRat 0⟩
 
+/-- Points of the open upper half-plane, seen in the Niemytzki plane, lie in `carrier`. -/
+theorem ofUpper_mem_carrier (q : {q : ℝ × ℝ // 0 < q.2}) : Niemytzki.ofUpper q ∈ carrier :=
+  mem_carrier_of_pos (by simpa using q.property)
+
 /-- The inclusion of the open upper half-plane, with its Euclidean topology. -/
 def ofHalfPlane (q : {q : ℝ × ℝ // 0 < q.2}) : RationalTangentDisc :=
-  ⟨Niemytzki.ofUpper q, mem_carrier_of_pos (by simpa using q.property)⟩
+  ⟨Niemytzki.ofUpper q, ofUpper_mem_carrier q⟩
 
 /-- The inclusion of the open upper half-plane is continuous. -/
 theorem continuous_ofHalfPlane : Continuous ofHalfPlane :=

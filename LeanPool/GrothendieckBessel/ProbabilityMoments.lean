@@ -48,7 +48,7 @@ instance closedComplexUnitDisk_nonempty : Nonempty ClosedComplexUnitDisk :=
 /-- Coercions from the closed unit disk have norm at most one. -/
 theorem ClosedComplexUnitDisk.norm_coe_le_one (z : ClosedComplexUnitDisk) :
     ‖(z : ℂ)‖ ≤ 1 := by
-  simpa using (mem_closedBall_zero_iff.mp z.2)
+  simpa using (mem_closedBall_zero_iff.mp z.property)
 
 /-- Package a complex number whose norm is at most one as a point of the closed unit disk. -/
 def Complex.toClosedUnitDisk (z : ℂ) (hz : ‖z‖ ≤ 1) : ClosedComplexUnitDisk :=

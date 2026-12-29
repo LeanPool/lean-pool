@@ -30,7 +30,7 @@ abbrev TreeBandIndex (n : ℕ) := Option (TreeNonterminal n)
 /-- Support of a sibling band, with `none` denoting the root band. -/
 def treeBandSupport (n : ℕ) : TreeBandIndex n → Set (TreeNode n)
   | none => {TreeNode.root n}
-  | some u => {t | TreeNode.parent t = u.1 ∧ t ≠ TreeNode.root n}
+  | some u => {t | TreeNode.parent t = u.val ∧ t ≠ TreeNode.root n}
 
 /-- Coordinate projection onto a sibling band. -/
 noncomputable def treeBandProjection (n : ℕ) (B : TreeBandIndex n)
@@ -55,12 +55,11 @@ noncomputable def treeBandOfNode (n : ℕ) (t : TreeNode n) : TreeBandIndex n :=
       some ⟨TreeNode.parent t, by
         have htpos : 0 < TreeNode.level t := Nat.pos_of_ne_zero fun hzero ↦ h (by
           apply Subtype.ext
-          have hnil : t.1 = [] := List.length_eq_zero_iff.mp (by
-            simpa [TreeNode.level] using hzero)
-          simpa [TreeNode.root] using hnil)
+          have hnil : t.val = [] := List.length_eq_zero_iff.mp hzero
+          exact hnil)
         have hp : TreeNode.level (TreeNode.parent t) = TreeNode.level t - 1 := by
-          simp [TreeNode.parent, TreeNode.level]
-        have htn : TreeNode.level t ≤ n := t.2
+          exact List.length_dropLast ..
+        have htn : TreeNode.level t ≤ n := t.property
         omega⟩
 
 /-- Assigns every node to its canonical root or sibling band; used to partition
@@ -83,7 +82,7 @@ theorem treeBandOfNode_eq_of_mem (n : ℕ) (t : TreeNode n)
       have htroot : t = TreeNode.root n := by simpa [treeBandSupport] using ht
       simp [treeBandOfNode, htroot]
   | some u =>
-      have ht' : TreeNode.parent t = u.1 ∧ t ≠ TreeNode.root n := by
+      have ht' : TreeNode.parent t = u.val ∧ t ≠ TreeNode.root n := by
         simpa [treeBandSupport] using ht
       simp [treeBandOfNode, ht'.2, ht'.1]
 
@@ -212,7 +211,7 @@ theorem treeRho_finiteBandProjection (n : ℕ)
 upshift of all coefficients in that band. -/
 noncomputable def treeBandParent (n : ℕ) : TreeBandIndex n → TreeNode n
   | none => TreeNode.root n
-  | some u => u.1
+  | some u => u.val
 
 /-- Identifies a nonroot node's parent with the representative of its band;
 used to analyze the support of the upshift. -/
@@ -221,7 +220,8 @@ theorem parent_eq_treeBandParent (n : ℕ) (t : TreeNode n) :
   classical
   by_cases ht : t = TreeNode.root n
   · subst t
-    simp [treeBandOfNode, treeBandParent, TreeNode.parent, TreeNode.root]
+    rw [treeBandOfNode_eq_of_mem n (TreeNode.root n) none (Set.mem_singleton _)]
+    rfl
   · simp [treeBandOfNode, treeBandParent, ht]
 
 /-- The upshift `S_n`, merging coefficients at their parents. -/
@@ -260,7 +260,7 @@ theorem treeParent_weight_le (n : ℕ) (t : TreeNode n) :
     (2 : ℝ) ^ (-(TreeNode.level (TreeNode.parent t) : ℤ)) ≤
       2 * (2 : ℝ) ^ (-(TreeNode.level t : ℤ)) := by
   have hp : TreeNode.level (TreeNode.parent t) = TreeNode.level t - 1 := by
-    simp [TreeNode.parent, TreeNode.level]
+    exact List.length_dropLast ..
   by_cases ht : TreeNode.level t = 0
   · simp [hp, ht]
   · have hz : -(TreeNode.level (TreeNode.parent t) : ℤ) =
@@ -273,23 +273,24 @@ that upshifting increases the associated tree operator. -/
 theorem treeCylinder_subset_parent (n : ℕ) (t : TreeNode n) :
     treeCylinder n t ⊆ treeCylinder n (TreeNode.parent t) := by
   intro α hα j
+  have hlevel : TreeNode.level (TreeNode.parent t) = TreeNode.level t - 1 :=
+    List.length_dropLast ..
   let j' : Fin (TreeNode.level t) := ⟨j, by
-    exact j.isLt.trans_le (by simp [TreeNode.parent, TreeNode.level])⟩
+    exact j.isLt.trans_le (hlevel.le.trans (Nat.sub_le _ _))⟩
   have hj := hα j'
   have hpref : strictPrefix (TreeNode.parent t) j = strictPrefix t j' := by
     apply Subtype.ext
     apply Subtype.ext
-    change t.1.dropLast.take j = t.1.take j'
-    have htne : t.1 ≠ [] := by
+    change t.val.dropLast.take j = t.val.take j'
+    have htne : t.val ≠ [] := by
       intro ht
-      have hjlt := j.isLt
-      simp [TreeNode.parent, TreeNode.level, ht] at hjlt
+      have hjlt : j.val < t.val.dropLast.length := j.isLt
+      simp [ht] at hjlt
     nth_rewrite 2 [← List.dropLast_append_getLast htne]
     exact (List.take_append_of_le_length j.isLt.le).symm
-  have hget : (TreeNode.parent t).1.get j = t.1.get j' := by
+  have hget : (TreeNode.parent t).val.get j = t.val.get j' := by
     rw [List.get_eq_getElem, List.get_eq_getElem]
-    simp [TreeNode.parent]
-    rfl
+    exact List.getElem_dropLast _
   rw [hpref, hget]
   exact hj
 
@@ -419,7 +420,7 @@ theorem tree_sharp_subsequence
   obtain ⟨l, _, φ, hφ, hlim⟩ :=
     (SeqCompactSpace.isSeqCompact_univ
       (X := TreeBandIndex n → Set.Icc (0 : ℝ) D)) (x := y) (fun _ ↦ Set.mem_univ _)
-  refine ⟨φ, hφ, fun B ↦ ⟨(l B).1, ?_⟩⟩
+  refine ⟨φ, hφ, fun B ↦ ⟨(l B).val, ?_⟩⟩
   have hcoord := tendsto_pi_nhds.mp hlim B
   simpa [y, Function.comp_def] using tendsto_subtype_rng.mp hcoord
 
@@ -478,11 +479,11 @@ private theorem exists_positive_finite_sum_budget {ι : Type*} [Countable ι]
 theorem tree_trim (n : ℕ) (x : ℕ → TreeComponent n) (w : ℕ → TreeCoefficients n)
     {ε : ℝ} (hε : 0 < ε)
     (hw : ∀ m, 0 ≤ w m)
-    (hdom : ∀ m, (x m).1 ≤ treeOperator n (w m))
+    (hdom : ∀ m, (x m).val ≤ treeOperator n (w m))
     (hrho : ∀ m, treeRho n (w m) < 1 + ε / 4)
     (hsharp : ∀ B : TreeBandIndex n, ∃ l : ℝ,
       Tendsto (fun m ↦ treeRho n (treeBandProjection n B (w m))) atTop (nhds l)) :
-    ∃ w' : ℕ → TreeCoefficients n, (∀ m, 0 ≤ w' m ∧ (x m).1 ≤ treeOperator n (w' m) ∧
+    ∃ w' : ℕ → TreeCoefficients n, (∀ m, 0 ≤ w' m ∧ (x m).val ≤ treeOperator n (w' m) ∧
         treeRho n (w' m) < 1 + ε / 2) ∧
       (recurrentBands n w').Finite := by
   classical
@@ -583,7 +584,7 @@ theorem tree_trim (n : ℕ) (x : ℕ → TreeComponent n) (w : ℕ → TreeCoeff
       by_cases ht : t = TreeNode.root n <;> simp [treeBasis, ht]
     refine ⟨add_nonneg (hkeep_nonneg m) hroot_nonneg, ?_, ?_⟩
     · calc
-        (x m).1 ≤ treeOperator n (w m) := hdom m
+        (x m).val ≤ treeOperator n (w m) := hdom m
         _ = treeOperator n (w m - r m) + treeOperator n (r m) := by
           rw [← treeOperator_add]
           congr 1
@@ -608,7 +609,7 @@ theorem tree_trim (n : ℕ) (x : ℕ → TreeComponent n) (w : ℕ → TreeCoeff
           · exact treeRho_mono_of_nonneg n (hkeep_nonneg m) hkeep_le
           · rw [treeRho_smul, abs_of_nonneg
               (mul_nonneg hM.le (treeRho_nonneg n (r m)))]
-            simp [treeBasis, treeRho, TreeNode.root, TreeNode.level]
+            simp [treeBasis, treeRho, show TreeNode.level (TreeNode.root n) = 0 from rfl]
         _ < 1 + ε / 2 := by
           have hMr : M * treeRho n (r m) < ε / 4 := by
             calc

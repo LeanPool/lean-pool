@@ -82,6 +82,13 @@ noncomputable def similarityMap (C : Matrix (Fin D) (Fin D) ℂ)
   map_smul' a X := by
     simp [Matrix.mul_assoc]
 
+/-- The value of `similarityMap C E` at a matrix. -/
+theorem similarityMap_apply (C : Matrix (Fin D) (Fin D) ℂ)
+    (E : Matrix (Fin D) (Fin D) ℂ →ₗ[ℂ] Matrix (Fin D) (Fin D) ℂ)
+    (X : Matrix (Fin D) (Fin D) ℂ) :
+    similarityMap C E X = C⁻¹ * E (C * X * Cᴴ) * (Cᴴ)⁻¹ :=
+  rfl
+
 /-- Positive congruence similarity preserves positivity of a matrix map.
 
 For `similarityMap C E`, the input is first conjugated by `C` and the output

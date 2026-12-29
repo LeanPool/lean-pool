@@ -34,10 +34,10 @@ lemma memLp_nemytskii_of_globally_lipschitz_of_aestronglyMeas
     {L : Ω → ℝ} (hL' : eLpNorm L ⊤ μ < ⊤)
     (hfL : ∀ᵐ ω : Ω ∂μ, ∀ ξ η : D, ‖f ω ξ - f ω η‖ ≤ L ω * ‖ξ - η‖) :
     MemLp (fun ω : Ω => f ω (u ω)) p μ := by
-  have hLp : MemLp L ∞ μ := hL'
+  have hLp : MemLp L ∞ μ := (memLp_iff_eLpNorm_of_ne_zero ENNReal.top_ne_zero).2 hL'
   have bound_mem : MemLp (fun ω => ‖f ω 0‖ + L ω * ‖u ω‖) p μ :=
     hf0p.norm.add (hLp.smul hup.norm)
-  apply (eLpNorm_mono_ae hfu ?_).trans_lt bound_mem
+  refine bound_mem.mono hfu ?_
   filter_upwards [hfL] with ω hω
   have bound := hω (u ω) 0
   simp only [sub_zero] at bound

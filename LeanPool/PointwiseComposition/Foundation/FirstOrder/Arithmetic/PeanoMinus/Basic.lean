@@ -345,9 +345,9 @@ noncomputable scoped instance instLinearOrderModel : LinearOrder M
     rintro x y (rfl | hx) <;> try simp
     rintro (rfl | hy) <;> try simp
     exact False.elim <| Arithmetic.lt_irrefl _ <| Arithmetic.lt_trans _ _ _ hx hy
-  le_total := by
-    intro x y
-    rcases Arithmetic.lt_tri x y with (h | rfl | h) <;> simp [*, le_def]
+  le_total := fun x y ↦
+    (Arithmetic.lt_tri x y).elim (fun h ↦ Or.inl (Or.inr h)) fun h ↦
+      h.elim (fun h ↦ Or.inl (Or.inl h)) fun h ↦ Or.inr (Or.inr h)
   lt_iff_le_not_ge := fun x y ↦
     ⟨fun h =>
       ⟨Or.inr h, by

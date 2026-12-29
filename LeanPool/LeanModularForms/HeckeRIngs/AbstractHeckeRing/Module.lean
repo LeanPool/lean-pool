@@ -93,11 +93,11 @@ lemma smulOrbit_lcRel (g : P.Δ) {β₁ β₂ : P.Δ} (h : lcRel P β₁ β₂) 
   -- j.out = (k⁻¹ * i.out) * n for some n in the conjugate subgroup
   obtain ⟨n, hn_eq⟩ := QuotientGroup.mk_out_eq_mul
     ((ConjAct.toConjAct (g : G) • P.H).subgroupOf P.H)
-    ⟨k⁻¹ * i.out, P.H.mul_mem (P.H.inv_mem hk) i.out.2⟩
+    ⟨k⁻¹ * i.out, P.H.mul_mem (P.H.inv_mem hk) i.out.property⟩
   have hj_coe : (j.out : G) = k⁻¹ * (i.out : G) * (n : G) := by
     have := congr_arg (Subtype.val : P.H → G) hn_eq; simpa [Subgroup.coe_mul] using this
   have hn_conj : (g : G)⁻¹ * (n : G) * g ∈ P.H := by
-    have := n.2; rw [Subgroup.mem_subgroupOf, Subgroup.mem_pointwise_smul_iff_inv_smul_mem,
+    have := n.property; rw [Subgroup.mem_subgroupOf, Subgroup.mem_pointwise_smul_iff_inv_smul_mem,
       ConjAct.smul_def] at this
     simpa [ConjAct.ofConjAct_toConjAct] using this
   rw [hj_coe, ← hβ'_eq]
@@ -239,10 +239,10 @@ private lemma smul_one_eval (T : 𝕋 P Z) (D : HeckeCoset P) (m : HeckeLeftCose
   rw [_root_.sum_apply]
   simp_rw [_root_.sum_apply, Finsupp.single_apply]
   rw [Finset.sum_eq_single D]
-  · rw [Finset.sum_eq_single_of_mem m hm (fun b _ hb => ite_eq_right hb), ite_eq_left rfl]
+  · rw [Finset.sum_eq_single_of_mem m hm (fun b _ hb => ite_eq_right hb.symm), ite_eq_left rfl]
   · intro D' _ hne
     exact Finset.sum_eq_zero fun i hi =>
-      ite_eq_right (fun heq => absurd (heq ▸ hi)
+      ite_eq_right (fun heq => absurd (heq.symm ▸ hi)
         (Finset.disjoint_left.mp
           (smulOrbit_disjoint_of_ne P (HeckeCoset.rep D) (HeckeCoset.rep D')
             (HeckeLeftCoset.rep (HeckeLeftCoset.one P))

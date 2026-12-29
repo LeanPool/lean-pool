@@ -111,7 +111,7 @@ theorem cellDimension_eq
 def cellHomeomorph (c : FoxNeuwirthTopCell p) :
     FoxNeuwirthWeights p ≃ₜ ↥(cellCarrier c) where
   toFun w := ⟨(c, w), rfl⟩
-  invFun z := z.1.2
+  invFun z := z.val.2
   left_inv w := rfl
   right_inv z := by
     apply Subtype.ext

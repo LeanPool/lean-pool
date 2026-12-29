@@ -126,10 +126,10 @@ private theorem exists_square_le_pyramid (hX : PolytopeSet X) {Q : Face X} (hQ :
   have := hQP.finite_face
   have : Fintype {K : Face (Q : Set E) // K.rank = 3} := Fintype.ofFinite _
   set f : {K : Face (Q : Set E) // K.rank = 3} → ℤ :=
-    fun K ↦ ((extremePoints ℝ (K.1 : Set E)).ncard : ℤ) - 3 with hf
+    fun K ↦ ((extremePoints ℝ (K.val : Set E)).ncard : ℤ) - 3 with hf
   have hnonneg : ∀ K, 0 ≤ f K := fun K ↦ by
-    have := rank_le_ncard_extremePoints hQP K.1
-    have h3 := K.2
+    have := rank_le_ncard_extremePoints hQP K.val
+    have h3 := K.property
     simp only [hf]
     omega
   have hsum : ∑ K, f K = 1 := by
@@ -139,9 +139,9 @@ private theorem exists_square_le_pyramid (hX : PolytopeSet X) {Q : Face X} (hQ :
   have hle : f K ≤ ∑ K, f K :=
     Finset.single_le_sum (fun K _ ↦ hnonneg K) (Finset.mem_univ K)
   have hK1 : f K = 1 := by have := hnonneg K; omega
-  refine ⟨Q.ofFace K.1, by simpa using K.2, ?_, K.1.isFaceOf.isExtreme.subset⟩
+  refine ⟨Q.ofFace K.val, by simpa using K.property, ?_, K.val.isFaceOf.isExtreme.subset⟩
   simp only [hf] at hK1
-  change (extremePoints ℝ (K.1 : Set E)).ncard = 4
+  change (extremePoints ℝ (K.val : Set E)).ncard = 4
   omega
 
 /-- At most `Δ₂(R)` faces of rank `3` of a polytope `R` have four vertices: every face of rank `3`

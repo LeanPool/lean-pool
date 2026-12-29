@@ -151,7 +151,7 @@ theorem natCard_rank_three_eq_six_of_pentagon {Y : Set E} (hY : PolytopeSet Y)
     rw [twoFaceExcess, finsum_eq_single _ ⟨B, hB⟩]
     · simp [h5]
     · intro C hCB
-      have := (hC C.1 C.2 fun h ↦ hCB (Subtype.ext h)).1
+      have := (hC C.val C.property fun h ↦ hCB (Subtype.ext h)).1
       simp [this]
   have h1 := hY.twoFaceExcess_eq_of_finrank_eq_three h3
   rw [hΔ, h6] at h1
@@ -187,8 +187,8 @@ theorem squareCount_le_one_of_natCard_not_isQQSquare_eq_one {Y : Set E} (hY : Po
   have := hY.finite_face
   let f : {D : Face (K : Set E) // D.rank = 3 ∧ (extremePoints ℝ (D : Set E)).ncard = 4} →
       {C : Face Y // C.rank = 3 ∧ (extremePoints ℝ (C : Set E)).ncard = 4 ∧ ¬ C.IsQQSquare} :=
-    fun D ↦ ⟨K.ofFace D.1, D.2.1, D.2.2,
-      fun hq ↦ hKs (hq.2.2 K hK D.1.isFaceOf.isExtreme.subset)⟩
+    fun D ↦ ⟨K.ofFace D.val, D.property.1, D.property.2,
+      fun hq ↦ hKs (hq.2.2 K hK D.val.isFaceOf.isExtreme.subset)⟩
   have hf : Function.Injective f := fun D D' h ↦
     Subtype.ext (SetLike.coe_injective (congrArg (fun C ↦ ((Subtype.val C : Face Y) : Set E)) h))
   have := Nat.card_le_card_of_injective f hf
@@ -249,15 +249,15 @@ private theorem finsum_eq_natCard_bipyramids_add_sum {X : Set E}
       (Nat.card {K : Face X // K.rank = 4 ∧ (extremePoints ℝ (K : Set E)).ncard = 5 ∧
         Nat.card {C : Face (K : Set E) // C.rank = 3} = 6} : ℤ) +
       ∑ K : {K : Face X // K.rank = 4},
-        (((Nat.card {C : Face (K.1 : Set E) // C.rank = 3} : ℤ) -
-          (extremePoints ℝ (K.1 : Set E)).ncard) -
-          if (extremePoints ℝ (K.1 : Set E)).ncard = 5 ∧
-            Nat.card {C : Face (K.1 : Set E) // C.rank = 3} = 6 then 1 else 0) := by
+        (((Nat.card {C : Face (K.val : Set E) // C.rank = 3} : ℤ) -
+          (extremePoints ℝ (K.val : Set E)).ncard) -
+          if (extremePoints ℝ (K.val : Set E)).ncard = 5 ∧
+            Nat.card {C : Face (K.val : Set E) // C.rank = 3} = 6 then 1 else 0) := by
   have h : (Nat.card {K : Face X // K.rank = 4 ∧ (extremePoints ℝ (K : Set E)).ncard = 5 ∧
       Nat.card {C : Face (K : Set E) // C.rank = 3} = 6} : ℤ) =
       ∑ K : {K : Face X // K.rank = 4},
-        if (extremePoints ℝ (K.1 : Set E)).ncard = 5 ∧
-          Nat.card {C : Face (K.1 : Set E) // C.rank = 3} = 6 then (1 : ℤ) else 0 := by
+        if (extremePoints ℝ (K.val : Set E)).ncard = 5 ∧
+          Nat.card {C : Face (K.val : Set E) // C.rank = 3} = 6 then (1 : ℤ) else 0 := by
     rw [Finset.sum_boole, Nat.card_congr (Equiv.subtypeSubtypeEquivSubtypeInter
       (fun K : Face X ↦ K.rank = 4) fun K : Face X ↦ (extremePoints ℝ (K : Set E)).ncard = 5 ∧
         Nat.card {C : Face (K : Set E) // C.rank = 3} = 6).symm, Nat.card_eq_fintype_card,
@@ -392,11 +392,11 @@ theorem natCard_bipyramids_add_one_le_finsum_of_squareCount_sub_eq_one {X : Set 
   obtain ⟨J, hJ, hJ1, hJs⟩ := exists_facet_square_not_pyramid hX h1
   rw [finsum_eq_natCard_bipyramids_add_sum]
   have hle := Finset.single_le_sum (f := fun K : {K : Face X // K.rank = 4} ↦
-      (((Nat.card {C : Face (K.1 : Set E) // C.rank = 3} : ℤ) -
-        (extremePoints ℝ (K.1 : Set E)).ncard) -
-        if (extremePoints ℝ (K.1 : Set E)).ncard = 5 ∧
-          Nat.card {C : Face (K.1 : Set E) // C.rank = 3} = 6 then 1 else 0))
-    (fun K _ ↦ weight_nonneg hX hcap h1 K.2) (Finset.mem_univ ⟨J, hJ⟩)
+      (((Nat.card {C : Face (K.val : Set E) // C.rank = 3} : ℤ) -
+        (extremePoints ℝ (K.val : Set E)).ncard) -
+        if (extremePoints ℝ (K.val : Set E)).ncard = 5 ∧
+          Nat.card {C : Face (K.val : Set E) // C.rank = 3} = 6 then 1 else 0))
+    (fun K _ ↦ weight_nonneg hX hcap h1 K.property) (Finset.mem_univ ⟨J, hJ⟩)
   have := (one_le_weight hX hcap h1 hJ hJ1 hJs).2.1
   simp only at hle
   linarith
@@ -433,16 +433,16 @@ theorem finsum_eq_natCard_bipyramids_add_one_iff {X : Set E}
     obtain ⟨J, hJ, hJ1, hJs⟩ := exists_facet_square_not_pyramid hX h1
     obtain ⟨hJj, hJw, hJw1⟩ := one_le_weight hX hcap h1 hJ hJ1 hJs
     have hsum := Finset.add_sum_erase Finset.univ (fun K : {K : Face X // K.rank = 4} ↦
-      (((Nat.card {C : Face (K.1 : Set E) // C.rank = 3} : ℤ) -
-        (extremePoints ℝ (K.1 : Set E)).ncard) -
-        if (extremePoints ℝ (K.1 : Set E)).ncard = 5 ∧
-          Nat.card {C : Face (K.1 : Set E) // C.rank = 3} = 6 then 1 else 0))
+      (((Nat.card {C : Face (K.val : Set E) // C.rank = 3} : ℤ) -
+        (extremePoints ℝ (K.val : Set E)).ncard) -
+        if (extremePoints ℝ (K.val : Set E)).ncard = 5 ∧
+          Nat.card {C : Face (K.val : Set E) // C.rank = 3} = 6 then 1 else 0))
       (Finset.mem_univ ⟨J, hJ⟩)
     simp only at hsum
     have hrest := Finset.sum_nonneg fun (K : {K : Face X // K.rank = 4})
-      (_ : K ∈ Finset.univ.erase ⟨J, hJ⟩) ↦ weight_nonneg hX hcap h1 K.2
+      (_ : K ∈ Finset.univ.erase ⟨J, hJ⟩) ↦ weight_nonneg hX hcap h1 K.property
     have hzero := (Finset.sum_eq_zero_iff_of_nonneg fun (K : {K : Face X // K.rank = 4})
-      (_ : K ∈ Finset.univ.erase ⟨J, hJ⟩) ↦ weight_nonneg hX hcap h1 K.2).1
+      (_ : K ∈ Finset.univ.erase ⟨J, hJ⟩) ↦ weight_nonneg hX hcap h1 K.property).1
       (by linarith)
     obtain ⟨h6, h7⟩ := hJw1 (by linarith)
     have hJP : PolytopeSet (J : Set E) := J.isFaceOf.polytopeSet hX
@@ -457,15 +457,15 @@ theorem finsum_eq_natCard_bipyramids_add_one_iff {X : Set E}
           Finset.mem_univ _⟩))
   · rintro ⟨J, hJ, h6, -, h7, hall⟩
     have hsum := Finset.add_sum_erase Finset.univ (fun K : {K : Face X // K.rank = 4} ↦
-      (((Nat.card {C : Face (K.1 : Set E) // C.rank = 3} : ℤ) -
-        (extremePoints ℝ (K.1 : Set E)).ncard) -
-        if (extremePoints ℝ (K.1 : Set E)).ncard = 5 ∧
-          Nat.card {C : Face (K.1 : Set E) // C.rank = 3} = 6 then 1 else 0))
+      (((Nat.card {C : Face (K.val : Set E) // C.rank = 3} : ℤ) -
+        (extremePoints ℝ (K.val : Set E)).ncard) -
+        if (extremePoints ℝ (K.val : Set E)).ncard = 5 ∧
+          Nat.card {C : Face (K.val : Set E) // C.rank = 3} = 6 then 1 else 0))
       (Finset.mem_univ ⟨J, hJ⟩)
     simp only at hsum
     rw [Finset.sum_eq_zero fun (K : {K : Face X // K.rank = 4})
-      (hK : K ∈ Finset.univ.erase ⟨J, hJ⟩) ↦ weight_eq_zero_of_kind hX K.2
-        (hall K.1 K.2 fun h ↦ (Finset.mem_erase.1 hK).1 (Subtype.ext h)), add_zero] at hsum
+      (hK : K ∈ Finset.univ.erase ⟨J, hJ⟩) ↦ weight_eq_zero_of_kind hX K.property
+        (hall K.val K.property fun h ↦ (Finset.mem_erase.1 hK).1 (Subtype.ext h)), add_zero] at hsum
     rw [← hsum, h6, h7]
     norm_num
 

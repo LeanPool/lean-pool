@@ -10,6 +10,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Comp
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.InnerProductSpace.Basic
 import LeanPool.RiemannMappingTheorem.DerivInj
+import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.MeasureTheory.Covering.Besicovitch
 
 /-!

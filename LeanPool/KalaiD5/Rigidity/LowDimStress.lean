@@ -39,7 +39,7 @@ theorem stressSpace_eq_bot_of_subsingleton {B : Set (Sym2 E)} (hB : B.Subsinglet
   rcases isEmpty_or_nonempty B with hB0 | ⟨⟨e, he⟩⟩
   · exact linearIndependent_empty_type
   · have : Unique B := ⟨⟨⟨e, he⟩⟩, fun b => Subsingleton.elim _ _⟩
-    exact linearIndependent_unique_iff.2 (hrow _ (default : B).2)
+    exact linearIndependent_unique_iff.2 (hrow _ (default : B).property)
 
 namespace PolytopeSet
 

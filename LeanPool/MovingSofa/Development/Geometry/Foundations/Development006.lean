@@ -128,7 +128,7 @@ def IsMonotoneSofa (s : Set Point) : Prop :=
 /-- The finite-angle outer approximation to a cap. -/
 def angleCap (Θ : AngleSet) (K : CapSpace Θ.angle) : Set Point :=
   (stripParallelogram Θ.angle).1 ∩
-    ⋂ t ∈ Θ.directions, (rotatingHallwayParts (K.1 : Set Point) (t : Real.Angle)).outerQuadrant
+    ⋂ t ∈ Θ.directions, (rotatingHallwayParts (K.val : Set Point) (t : Real.Angle)).outerQuadrant
 
 end MovingSofa
 
@@ -1111,8 +1111,8 @@ theorem hasRotationAngle_of_subset_supportingHallways (s S : Set Point) (ω : �
   let m : I → Point ≃ᵃⁱ[ℝ] Point := fun r ↦
     (supportingPlacementEquiv s ((ω * (r : ℝ) : ℝ) : Real.Angle)).symm
   have hθ (r : I) : ω * (r : ℝ) ∈ Icc (0 : ℝ) ω := by
-    exact ⟨mul_nonneg hω r.2.1,
-      (mul_le_mul_of_nonneg_left r.2.2 hω).trans_eq (mul_one ω)⟩
+    exact ⟨mul_nonneg hω r.property.1,
+      (mul_le_mul_of_nonneg_left r.property.2 hω).trans_eq (mul_one ω)⟩
   have hall (r : I) : m r '' S ⊆ hallway := by
     rintro p ⟨q, hq, rfl⟩
     apply inverse_supportingPlacement_mem_hallway
@@ -2419,7 +2419,7 @@ circles has no atom at a normal direction of the right upper quarter. -/
 theorem HasCapDensities.surfaceAreaMeasure_singleton_eq_zero_of_mem_Ico
     {K : RightAngleCapSpace} {r s : ℝ → ℝ≥0} (hK : HasCapDensities K r s) {t : ℝ}
     (ht : t ∈ Ico 0 (Real.pi / 2)) :
-    surfaceAreaMeasure K.1 {(t : Real.Angle)} = 0 := by
+    surfaceAreaMeasure K.val {(t : Real.Angle)} = 0 := by
   have he := congrArg (fun μ : Measure Real.Angle ↦ μ {(t : Real.Angle)}) hK.2.2.1
   have hm : (t : Real.Angle) ∈
       (fun x : ℝ ↦ (x : Real.Angle)) '' Ico 0 (Real.pi / 2) := ⟨t, ht, rfl⟩
@@ -2436,7 +2436,7 @@ circles has no atom at a normal direction of the left upper quarter. -/
 theorem HasCapDensities.surfaceAreaMeasure_singleton_eq_zero_of_mem_Ioc
     {K : RightAngleCapSpace} {r s : ℝ → ℝ≥0} (hK : HasCapDensities K r s) {t : ℝ}
     (ht : t ∈ Ioc 0 (Real.pi / 2)) :
-    surfaceAreaMeasure K.1 {((t + Real.pi / 2 : ℝ) : Real.Angle)} = 0 := by
+    surfaceAreaMeasure K.val {((t + Real.pi / 2 : ℝ) : Real.Angle)} = 0 := by
   have he := congrArg (fun μ : Measure Real.Angle ↦
     μ {((t + Real.pi / 2 : ℝ) : Real.Angle)}) hK.2.2.2
   have hm : ((t + Real.pi / 2 : ℝ) : Real.Angle) ∈
@@ -2467,13 +2467,13 @@ theorem capDensities_contact_eq (K : RightAngleCapSpace)
   obtain ⟨r, s, hK⟩ := hK
   constructor
   · intro t ht
-    have h := (surfaceAreaMeasure_atom_length K.1 (t : Real.Angle)).2.2
+    have h := (surfaceAreaMeasure_atom_length K.val (t : Real.Angle)).2.2
     rw [hK.surfaceAreaMeasure_singleton_eq_zero_of_mem_Ico ht] at h
     simp only [ENNReal.toReal_zero, zero_smul, add_zero] at h
     have h' : (capVertices K t).1.1 = (capVertices K t).1.2 := h
     exact ⟨h', by simp only [tangentArmLengths, h']⟩
   · intro t ht
-    have h := (surfaceAreaMeasure_atom_length K.1
+    have h := (surfaceAreaMeasure_atom_length K.val
       ((t + Real.pi / 2 : ℝ) : Real.Angle)).2.2
     rw [hK.surfaceAreaMeasure_singleton_eq_zero_of_mem_Ioc ht] at h
     simp only [ENNReal.toReal_zero, zero_smul, add_zero] at h
@@ -2568,7 +2568,7 @@ theorem capUpperBoundary_connected {ω : ℝ} (K : CapSpace ω) :
         Set.mem_inter_iff, Set.mem_prod, Set.mem_univ, true_and]]
     exact (isCompact_univ.prod K.val.isCompact).inter_right heq
   let _ : CompactSpace G := isCompact_iff_compactSpace.mp hG
-  let π : G → I := fun q ↦ q.1.1
+  let π : G → I := fun q ↦ q.val.1
   have hπcont : Continuous π := continuous_fst.comp continuous_subtypeVal
   have hπsurj : Function.Surjective π := by
     intro t
@@ -2588,12 +2588,12 @@ theorem capUpperBoundary_connected {ω : ℝ} (K : CapSpace ω) :
       · rintro ⟨x, -, rfl⟩
         simp [π, e]
       · intro hq
-        have hqt : q.1.1 = t := by simpa [π] using hq
-        have hqx : q.1.2 ∈ exposedEdge K.val ((t : ℝ) : Real.Angle) := by
+        have hqt : q.val.1 = t := by simpa [π] using hq
+        have hqx : q.val.2 ∈ exposedEdge K.val ((t : ℝ) : Real.Angle) := by
           have hqG := q.property
-          change q.1.2 ∈ exposedEdge K.val (((q.1.1 : I) : ℝ) : Real.Angle) at hqG
+          change q.val.2 ∈ exposedEdge K.val (((q.val.1 : I) : ℝ) : Real.Angle) at hqG
           simpa [hqt] using hqG
-        let x : E := ⟨q.1.2, hqx⟩
+        let x : E := ⟨q.val.2, hqx⟩
         refine ⟨x, Set.mem_univ x, ?_⟩
         apply Subtype.ext
         apply Prod.ext
@@ -2606,12 +2606,12 @@ theorem capUpperBoundary_connected {ω : ℝ} (K : CapSpace ω) :
   have hGconn : IsConnected (Set.univ : Set G) := by
     exact hπquot.isCoinducing.isConnected_preimage_of_isClosed hfiber isClosed_univ
       isConnected_univ
-  have himage : (fun q : G ↦ q.1.2) '' Set.univ = capUpperBoundary K := by
+  have himage : (fun q : G ↦ q.val.2) '' Set.univ = capUpperBoundary K := by
     ext x
     simp only [Set.mem_image, Set.mem_univ, true_and, capUpperBoundary, Set.mem_iUnion]
     constructor
     · rintro ⟨q, rfl⟩
-      exact ⟨q.1.1, q.1.1.property, q.property⟩
+      exact ⟨q.val.1, q.val.1.property, q.property⟩
     · rintro ⟨t, ht, hx⟩
       exact ⟨⟨(⟨t, ht⟩, x), hx⟩, rfl⟩
   rw [← himage]
@@ -3983,7 +3983,7 @@ theorem intervalStieltjesMeasure_eq_sum_properEdgeNormals
     intro t ht
     exact ⟨hEa t ht.1, not_ne_iff.mp (fun hne ↦ ht.2 ⟨hEa t ht.1, hne⟩)⟩
   have hdiffzero : μ (E \ S) = 0 := by
-    rw [← eNorm_eq_zero, ← le_zero_iff]
+    rw [← eNorm_eq_zero, ← nonpos_iff_eq_zero]
     exact (μ.eNorm_measure_le_variation (E \ S)).trans
       (by rw [measure_mono_null hdiffsub hTzero])
   have hsplit : E = S ∩ E ∪ (E \ S) := by
@@ -4657,7 +4657,7 @@ theorem surfaceAreaMeasure_angleImage_eq_setLIntegral (K : ConvexBody Point) {a 
       exists_intervalBV_of_hasDerivAt hab.le (φ i) (ψ i) (hderiv i) (hcontψ i)
     have hfe : f i = G := by
       refine RightContinuousIntervalBV.toFun_injective (funext fun t ↦ ?_)
-      rw [hftoFun i t, hGfun t, hvertex (t : ℝ) t.2]
+      rw [hftoFun i t, hGfun t, hvertex (t : ℝ) t.property]
     rw [hfe]
     exact hGdens
   -- the sum over the two coordinates of the Stieltjes integrals
@@ -5362,7 +5362,7 @@ theorem surfaceAreaMeasure_convexBodyCombination (t : I)
     (ENNReal.mul_ne_top ENNReal.ofReal_ne_top hKtop)
     (ENNReal.mul_ne_top ENNReal.ofReal_ne_top hLtop),
     ENNReal.toReal_mul, ENNReal.toReal_mul]
-  rw [ENNReal.toReal_ofReal (sub_nonneg.mpr t.2.2), ENNReal.toReal_ofReal t.2.1]
+  rw [ENNReal.toReal_ofReal (sub_nonneg.mpr t.property.2), ENNReal.toReal_ofReal t.property.1]
 
 end MovingSofa
 
@@ -7733,7 +7733,7 @@ theorem convexArcArea_eq_curveAreaFunctional_of_injOn {K : ConvexBody Point} {α
     (hend : f b = (edgeVertices K (β : Real.Angle)).2) :
     convexArcArea K α β = curveAreaFunctional x := by
   have hxinj : Function.Injective x.val := fun s t hst ↦
-    Subtype.ext (hinj s.2 t.2 (by rw [← hx s, ← hx t, hst]))
+    Subtype.ext (hinj s.property t.property (by rw [← hx s, ← hx t, hst]))
   have hrange : Set.range x.val = convexBoundaryArc K α β := by
     rw [← himage, Set.image_eq_range]
     exact congrArg Set.range (funext hx)

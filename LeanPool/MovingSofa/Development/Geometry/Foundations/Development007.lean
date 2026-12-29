@@ -570,7 +570,7 @@ namespace MovingSofa
 
 /-- The uniformly spaced interior directions for a right-angle polygonal approximation. -/
 def rightAngleSet (n : ℕ) (hn : 2 ≤ n) : AngleSet :=
-  uniformAngleSet (Real.pi / 2) (by positivity) le_rfl n hn
+  uniformAngleSet (Real.pi / 2) Real.pi_div_two_pos le_rfl n hn
 
 /-- The angular mesh size `π/(2n)`. -/
 def polygonStepSize (n : ℕ) : ℝ := (Real.pi / 2) / n
@@ -2296,7 +2296,7 @@ lemma hausdorffMeasure_frontier_inter_boundaryLine_eq_volume_slice {n : ℕ}
     E H i R hBound, MeasureTheory.hausdorffMeasure_lineMap_image,
     MeasureTheory.hausdorffMeasure_real]
   have hdist := dist_framePoint_zero_one (H i).angle (H i).height
-  have hnndist : nndist
+  have hnndist : nnDist
       (framePoint (H i).angle (H i).height 0)
       (framePoint (H i).angle (H i).height 1) = 1 := by
     apply NNReal.eq
@@ -3260,7 +3260,8 @@ namespace MovingSofa
 theorem mem_rightAngleSet_directions_iff (n : ℕ) (hn : 2 ≤ n) (t : ℝ) :
     t ∈ (rightAngleSet n hn).directions ↔
       ∃ i : ℕ, i ∈ Finset.Ioo 0 n ∧ t = i * polygonStepSize n := by
-  simp only [rightAngleSet, uniformAngleSet, Finset.mem_image]
+  change t ∈ (Finset.Ioo 0 n).image (fun i : ℕ ↦ (i : ℝ) / n * (Real.pi / 2)) ↔ _
+  simp only [Finset.mem_image]
   constructor
   · rintro ⟨i, hi, rfl⟩
     refine ⟨i, hi, ?_⟩
@@ -3333,8 +3334,8 @@ theorem rightAngle_polygon_normals_eq (n : ℕ) (hn : 2 ≤ n) :
   constructor
   · rintro (⟨r, hr, rfl⟩ | ha)
     · exact ⟨r, Or.inl hr, rfl⟩
-    · simp only [capLowerNormals, rightAngleSet, uniformAngleSet,
-        Set.mem_insert_iff] at ha
+    · change a ∈ capLowerNormals (Real.pi / 2) at ha
+      simp only [capLowerNormals, Set.mem_insert_iff] at ha
       rcases ha with ha | ha
       · subst a
         refine ⟨3 * Real.pi / 2, Or.inr rfl, ?_⟩
@@ -3345,7 +3346,8 @@ theorem rightAngle_polygon_normals_eq (n : ℕ) (hn : 2 ≤ n) :
   · rintro ⟨r, hr | rfl, rfl⟩
     · exact Or.inl ⟨r, hr, rfl⟩
     · right
-      simp [capLowerNormals, rightAngleSet, uniformAngleSet]
+      change (((3 * Real.pi / 2 : ℝ) : Real.Angle)) ∈ capLowerNormals (Real.pi / 2)
+      simp [capLowerNormals]
 
 /-- The predecessor of a right-angle grid direction is zero or again a grid direction. -/
 theorem rightAngleSet_sub_step (n : ℕ) (hn : 2 ≤ n) {t : ℝ}
@@ -5246,20 +5248,27 @@ noncomputable section
 
 namespace MovingSofa
 
+/-- Continuity of the reflected arm integral operator. -/
+theorem armIntegralOperator_continuous (f : C(Set.Icc (0 : ℝ) (Real.pi / 2), NNReal)) :
+    Continuous (fun x : Set.Icc (0 : ℝ) (Real.pi / 2) ↦
+      1 + ∫ u in (0 : ℝ)..(x : ℝ),
+        magicFunctions.2 (f (Set.projIcc 0 (Real.pi / 2) Real.pi_div_two_pos.le
+          (Real.pi / 2 - u)))) := by
+  have hf : Continuous (fun u : ℝ ↦
+      magicFunctions.2 (f (Set.projIcc 0 (Real.pi / 2) Real.pi_div_two_pos.le
+        (Real.pi / 2 - u)))) := by
+    unfold magicFunctions
+    fun_prop
+  exact continuous_const.add
+    ((intervalIntegral.differentiable_integral_of_continuous hf).continuous.comp
+      continuous_subtypeVal)
+
 /-- Integrate the reflected arm profile through the second magic function and add one. -/
 def armIntegralOperator (f : C(Set.Icc (0 : ℝ) (Real.pi / 2), NNReal)) :
     C(Set.Icc (0 : ℝ) (Real.pi / 2), ℝ) where
   toFun x := 1 + ∫ u in (0 : ℝ)..(x : ℝ),
-    magicFunctions.2 (f (Set.projIcc 0 (Real.pi / 2) (by positivity) (Real.pi / 2 - u)))
-  continuous_toFun := by
-    have hf : Continuous (fun u : ℝ ↦
-        magicFunctions.2 (f (Set.projIcc 0 (Real.pi / 2) (by positivity)
-          (Real.pi / 2 - u)))) := by
-      unfold magicFunctions
-      fun_prop
-    exact continuous_const.add
-      ((intervalIntegral.differentiable_integral_of_continuous hf).continuous.comp
-        continuous_subtypeVal)
+    magicFunctions.2 (f (Set.projIcc 0 (Real.pi / 2) Real.pi_div_two_pos.le (Real.pi / 2 - u)))
+  continuous_toFun := armIntegralOperator_continuous f
 
 /-- Iteratively improve the nonnegative arm lower bound by taking the maximum with its
 integral update. -/
@@ -5999,8 +6008,12 @@ private theorem reflectedAngleSet_uniformAngleSet (ω : ℝ) (hω : 0 < ω)
     (hω' : ω ≤ Real.pi / 2) (n : ℕ) (hn : 2 ≤ n) :
     reflectedAngleSet (uniformAngleSet ω hω hω' n hn) =
       uniformAngleSet ω hω hω' n hn := by
-  unfold reflectedAngleSet uniformAngleSet
-  congr 1
+  have hext : ∀ {A B : AngleSet}, A.angle = B.angle → A.directions = B.directions → A = B := by
+    rintro ⟨_, _, _, _, _, _⟩ ⟨_, _, _, _, _, _⟩ rfl rfl
+    rfl
+  refine hext rfl ?_
+  change ((Finset.Ioo 0 n).image (fun i : ℕ ↦ (i : ℝ) / n * ω)).image (fun t ↦ ω - t) =
+    (Finset.Ioo 0 n).image (fun i : ℕ ↦ (i : ℝ) / n * ω)
   ext t
   constructor
   · intro ht
@@ -6047,7 +6060,9 @@ theorem balancedMaximumCap_mirror {ω : ℝ} (K : CapSpace ω)
     let R := castPolygonCap heq W.choose
     refine ⟨R, ?_, ?_⟩
     · rw [castPolygonCap_coe]
-      simpa [W, uniformAngleSet] using W.choose_spec.1
+      have hW := W.choose_spec.1
+      change (W.choose.val.val : Set Point) = mirrorReflection ω '' (Q i).val.val at hW
+      simpa [W] using hW
     · exact isMaximumPolygonCap_castPolygonCap heq W.choose_spec.2
   let R : ∀ i, PolygonCapSpace
       (uniformAngleSet ω P.property.1 P.property.2.1 (n i) (hn i)) :=
@@ -8594,8 +8609,8 @@ private theorem continuous_nondegenerateCapData_right (K : RightAngleCapSpace)
     Continuous (nondegenerateCapData K hD).1.1 := by
   have h := continuousOn_replace_right_endpoint (by positivity : (0 : ℝ) < Real.pi / 2)
     (fun t : ℝ ↦ (capVertices K t).1.1) ((capVertices K (Real.pi / 2)).1.2)
-    (fun t ht ↦ (contact_oneSided_limits K.1 t).1)
-    (fun t ht ↦ ?_) (contact_oneSided_limits K.1 (Real.pi / 2)).2.2.2.1
+    (fun t ht ↦ (contact_oneSided_limits K.val t).1)
+    (fun t ht ↦ ?_) (contact_oneSided_limits K.val (Real.pi / 2)).2.2.2.1
   · apply (continuousOn_iff_continuous_domRestrict.mp h).congr
     intro t
     dsimp [Set.domRestrict, nondegenerateCapData]
@@ -8603,16 +8618,16 @@ private theorem continuous_nondegenerateCapData_right (K : RightAngleCapSpace)
     · rw [heq]
     · rfl
   · have heq := (capDensities_contact_eq K hD).1 t ⟨ht.1.le, ht.2⟩ |>.1
-    change (edgeVertices K.1 (t : Real.Angle)).1 =
-      (edgeVertices K.1 (t : Real.Angle)).2 at heq
-    simpa only [← heq, capVertices] using (contact_oneSided_limits K.1 t).2.2.2.1
+    change (edgeVertices K.val (t : Real.Angle)).1 =
+      (edgeVertices K.val (t : Real.Angle)).2 at heq
+    simpa only [← heq, capVertices] using (contact_oneSided_limits K.val t).2.2.2.1
 
 private theorem continuous_nondegenerateCapData_left (K : RightAngleCapSpace)
     (hD : ∃ r s, HasCapDensities K r s) :
     Continuous (nondegenerateCapData K hD).1.2 := by
   let f : ℝ → Point := fun t ↦ (capVertices K t).2.1
   have hr (t : ℝ) : Tendsto f (𝓝[>] t) (𝓝 (f t)) := by
-    apply (contact_oneSided_limits K.1 (t + Real.pi / 2)).1.comp
+    apply (contact_oneSided_limits K.val (t + Real.pi / 2)).1.comp
     apply tendsto_nhdsWithin_iff.mpr
     constructor
     · exact (tendsto_id.mono_left nhdsWithin_le_nhds).add_const _
@@ -8621,10 +8636,10 @@ private theorem continuous_nondegenerateCapData_left (K : RightAngleCapSpace)
       simpa only [add_comm] using add_lt_add_right (Set.mem_Ioi.mp hu) (Real.pi / 2)
   have hl (t : ℝ) (ht : t ∈ Ioc 0 (Real.pi / 2)) :
       Tendsto f (𝓝[<] t) (𝓝 (f t)) := by
-    have h := (contact_oneSided_limits K.1 (t + Real.pi / 2)).2.2.2.1
+    have h := (contact_oneSided_limits K.val (t + Real.pi / 2)).2.2.2.1
     have heq := (capDensities_contact_eq K hD).2 t ht |>.1
-    change (edgeVertices K.1 ((t + Real.pi / 2 : ℝ) : Real.Angle)).1 =
-      (edgeVertices K.1 ((t + Real.pi / 2 : ℝ) : Real.Angle)).2 at heq
+    change (edgeVertices K.val ((t + Real.pi / 2 : ℝ) : Real.Angle)).1 =
+      (edgeVertices K.val ((t + Real.pi / 2 : ℝ) : Real.Angle)).2 at heq
     rw [← heq] at h
     apply h.comp
     apply tendsto_nhdsWithin_iff.mpr
@@ -8645,7 +8660,7 @@ private theorem continuous_nondegenerateCapData_arms (K : RightAngleCapSpace)
     (hD : ∃ r s, HasCapDensities K r s) :
     Continuous (nondegenerateCapData K hD).2.1 ∧
     Continuous (nondegenerateCapData K hD).2.2 := by
-  have hy := (continuous_outerCorner K.1).comp
+  have hy := (continuous_outerCorner K.val).comp
     (continuous_subtypeVal : Continuous (fun t : Icc (0 : ℝ) (Real.pi / 2) ↦ (t : ℝ)))
   have hn := continuous_normalVector_real.comp
     (continuous_subtypeVal : Continuous (fun t : Icc (0 : ℝ) (Real.pi / 2) ↦ (t : ℝ)))
@@ -8744,13 +8759,13 @@ theorem nondegenerateCap_continuity (K : RightAngleCapSpace)
 /-- The corner coordinates of a right-angle cap in its moving frame. -/
 theorem inner_capInnerCorner (K : RightAngleCapSpace) (t : ℝ) :
     inner ℝ (capInnerCorner K t) (normalVector (t : Real.Angle)) =
-        supportValue (K.1 : Set Point) (t : Real.Angle) - 1 ∧
+        supportValue (K.val : Set Point) (t : Real.Angle) - 1 ∧
       inner ℝ (capInnerCorner K t) (tangentVector (t : Real.Angle)) =
-        supportValue (K.1 : Set Point) ((t + Real.pi / 2 : ℝ) : Real.Angle) - 1 := by
+        supportValue (K.val : Set Point) ((t + Real.pi / 2 : ℝ) : Real.Angle) - 1 := by
   constructor
-  · have h := inner_supportingPlacement_normalVector (K.1 : Set Point) (t : Real.Angle) 0
+  · have h := inner_supportingPlacement_normalVector (K.val : Set Point) (t : Real.Angle) 0
     simpa [capInnerCorner, rotatingHallwayParts, hallwayParts] using h
-  · have h := inner_supportingPlacement_tangentVector (K.1 : Set Point) (t : Real.Angle) 0
+  · have h := inner_supportingPlacement_tangentVector (K.val : Set Point) (t : Real.Angle) 0
     rw [← Real.Angle.coe_add] at h
     simpa [capInnerCorner, rotatingHallwayParts, hallwayParts] using h
 
@@ -8759,19 +8774,19 @@ theorem capSupport_hasDerivAt (K : RightAngleCapSpace)
     (hinj : SatisfiesInjectivityCondition K) :
     ∃ dh dj : ℝ → ℝ,
       (∀ t ∈ Set.Ioo (0 : ℝ) (Real.pi / 2),
-        HasDerivAt (fun u : ℝ ↦ supportValue (K.1 : Set Point) (u : Real.Angle)) (dh t) t) ∧
+        HasDerivAt (fun u : ℝ ↦ supportValue (K.val : Set Point) (u : Real.Angle)) (dh t) t) ∧
       (∀ t ∈ Set.Ioo (0 : ℝ) (Real.pi / 2),
-        HasDerivAt (fun u : ℝ ↦ supportValue (K.1 : Set Point) (u : Real.Angle)) (dj t)
+        HasDerivAt (fun u : ℝ ↦ supportValue (K.val : Set Point) (u : Real.Angle)) (dj t)
           (t + Real.pi / 2)) ∧
       (∀ t ∈ Set.Ioo (0 : ℝ) (Real.pi / 2),
-        dh t - supportValue (K.1 : Set Point) ((t + Real.pi / 2 : ℝ) : Real.Angle) + 1 < 0) ∧
+        dh t - supportValue (K.val : Set Point) ((t + Real.pi / 2 : ℝ) : Real.Angle) + 1 < 0) ∧
       (∀ t ∈ Set.Ioo (0 : ℝ) (Real.pi / 2),
-        0 < dj t + supportValue (K.1 : Set Point) (t : Real.Angle) - 1) := by
+        0 < dj t + supportValue (K.val : Set Point) (t : Real.Angle) - 1) := by
   obtain ⟨-, hC1, hsign⟩ := hinj
   have hxn : ∀ t : ℝ, inner ℝ (capInnerCorner K t) (normalVector (t : Real.Angle)) =
-      supportValue (K.1 : Set Point) (t : Real.Angle) - 1 := fun t => (inner_capInnerCorner K t).1
+      supportValue (K.val : Set Point) (t : Real.Angle) - 1 := fun t => (inner_capInnerCorner K t).1
   have hxt : ∀ t : ℝ, inner ℝ (capInnerCorner K t) (tangentVector (t : Real.Angle)) =
-      supportValue (K.1 : Set Point) ((t + Real.pi / 2 : ℝ) : Real.Angle) - 1 :=
+      supportValue (K.val : Set Point) ((t + Real.pi / 2 : ℝ) : Real.Angle) - 1 :=
     fun t => (inner_capInnerCorner K t).2
   have hdiff : ∀ t ∈ Set.Ioo (0 : ℝ) (Real.pi / 2),
       HasDerivAt (capInnerCorner K) (deriv (capInnerCorner K) t) t := by
@@ -8782,11 +8797,11 @@ theorem capSupport_hasDerivAt (K : RightAngleCapSpace)
   have hderivEq : ∀ t ∈ Set.Ioo (0 : ℝ) (Real.pi / 2),
       derivWithin (capInnerCorner K) (Set.Icc 0 (Real.pi / 2)) t = deriv (capInnerCorner K) t :=
     fun t ht => derivWithin_of_mem_nhds (Icc_mem_nhds ht.1 ht.2)
-  have hfunn : (fun u : ℝ ↦ supportValue (K.1 : Set Point) (u : Real.Angle)) =
+  have hfunn : (fun u : ℝ ↦ supportValue (K.val : Set Point) (u : Real.Angle)) =
       fun u : ℝ ↦ inner ℝ (capInnerCorner K u) (normalVector (u : Real.Angle)) + 1 := by
     funext u; rw [hxn u]; ring
   have hfunt :
-      (fun u : ℝ ↦ supportValue (K.1 : Set Point) ((u + Real.pi / 2 : ℝ) : Real.Angle)) =
+      (fun u : ℝ ↦ supportValue (K.val : Set Point) ((u + Real.pi / 2 : ℝ) : Real.Angle)) =
       fun u : ℝ ↦ inner ℝ (capInnerCorner K u) (tangentVector (u : Real.Angle)) + 1 := by
     funext u; rw [hxt u]; ring
   refine ⟨fun t ↦ inner ℝ (capInnerCorner K t) (tangentVector (t : Real.Angle)) +
@@ -8798,7 +8813,7 @@ theorem capSupport_hasDerivAt (K : RightAngleCapSpace)
     exact ((hdiff t ht).inner ℝ (hasDerivAt_normalVector t)).add_const 1
   · intro t ht
     refine (hasDerivAt_comp_add_const_iff (f := fun u : ℝ ↦
-      supportValue (K.1 : Set Point) (u : Real.Angle)) t (Real.pi / 2)).mp ?_
+      supportValue (K.val : Set Point) (u : Real.Angle)) t (Real.pi / 2)).mp ?_
     rw [hfunt]
     have hd := ((hdiff t ht).inner ℝ (hasDerivAt_tangentVector t)).add_const 1
     rw [inner_neg_right] at hd
@@ -8867,7 +8882,7 @@ namespace MovingSofa
 
 /-- Lowering a right-angle cap point vertically to the base line keeps it inside the cap. -/
 theorem basePoint_mem_of_rightAngleCap (K : RightAngleCapSpace) {q : Point}
-    (hq : q ∈ (K.1 : Set Point)) : (!₂[q 0, 0] : Point) ∈ (K.1 : Set Point) := by
+    (hq : q ∈ (K.val : Set Point)) : (!₂[q 0, 0] : Point) ∈ (K.val : Set Point) := by
   have hq0 : (!₂[q 0, 0] : Point) 0 = q 0 := rfl
   have hq1 : (!₂[q 0, 0] : Point) 1 = 0 := rfl
   have hqy : 0 ≤ q 1 := by
@@ -8883,7 +8898,7 @@ theorem basePoint_mem_of_rightAngleCap (K : RightAngleCapSpace) {q : Point}
     · exact ⟨h.1, by linarith only [h.2, Real.pi_pos]⟩
     · exact ⟨by linarith only [h.1, Real.pi_pos], by linarith only [h.2]⟩
   have hsin : 0 ≤ Real.sin t := Real.sin_nonneg_of_nonneg_of_le_pi htI.1 htI.2
-  have hqt := inner_le_supportValue_of_isCompact K.1.isCompact hq (t : Real.Angle)
+  have hqt := inner_le_supportValue_of_isCompact K.val.isCompact hq (t : Real.Angle)
   rw [inner_normalVector_real] at hqt
   rw [inner_normalVector_real, hq0, hq1]
   nlinarith only [hqt, hsin, hqy]
@@ -9193,35 +9208,35 @@ theorem exists_mem_inner_eq_sub_one_of_deriv_signs
 
 /-- The lowered horizontal extremes of a right-angle cap lie under all right and left cuts. -/
 theorem exists_cap_base_points (K : RightAngleCapSpace) :
-    ∃ pR ∈ (K.1 : Set Point), ∃ pL ∈ (K.1 : Set Point),
+    ∃ pR ∈ (K.val : Set Point), ∃ pL ∈ (K.val : Set Point),
       inner ℝ pR (normalVector ((Real.pi / 2 : ℝ) : Real.Angle)) = 0 ∧
       inner ℝ pL (normalVector ((Real.pi / 2 : ℝ) : Real.Angle)) = 0 ∧
       (∀ t ∈ Set.Icc (0 : ℝ) (Real.pi / 2),
-        supportValue (K.1 : Set Point) (t : Real.Angle) - 1 ≤
+        supportValue (K.val : Set Point) (t : Real.Angle) - 1 ≤
           inner ℝ pR (normalVector (t : Real.Angle))) ∧
       (∀ t ∈ Set.Icc (0 : ℝ) (Real.pi / 2),
-        supportValue (K.1 : Set Point) ((t + Real.pi / 2 : ℝ) : Real.Angle) - 1 ≤
+        supportValue (K.val : Set Point) ((t + Real.pi / 2 : ℝ) : Real.Angle) - 1 ≤
           inner ℝ pL (normalVector ((t + Real.pi / 2 : ℝ) : Real.Angle))) := by
-  have hheight : ∀ q ∈ (K.1 : Set Point), 0 ≤ q 1 ∧ q 1 ≤ 1 := by
+  have hheight : ∀ q ∈ (K.val : Set Point), 0 ≤ q 1 ∧ q 1 ≤ 1 := by
     intro q hq
     have hlo := K.inner_normalVector_pi_div_two_nonneg hq
-    have hhi := inner_le_supportValue_of_isCompact K.1.isCompact hq
+    have hhi := inner_le_supportValue_of_isCompact K.val.isCompact hq
       ((Real.pi / 2 : ℝ) : Real.Angle)
     rw [K.property.2.2.2.1] at hhi
     rw [inner_normalVector_pi_div_two] at hlo hhi
     exact ⟨hlo, hhi⟩
-  obtain ⟨A, hA, hAeq⟩ := exists_mem_inner_eq_supportValue K.1 ((0 : ℝ) : Real.Angle)
-  obtain ⟨C, hC, hCeq⟩ := exists_mem_inner_eq_supportValue K.1 ((Real.pi : ℝ) : Real.Angle)
+  obtain ⟨A, hA, hAeq⟩ := exists_mem_inner_eq_supportValue K.val ((0 : ℝ) : Real.Angle)
+  obtain ⟨C, hC, hCeq⟩ := exists_mem_inner_eq_supportValue K.val ((Real.pi : ℝ) : Real.Angle)
   rw [inner_normalVector_real, Real.cos_zero, Real.sin_zero] at hAeq
   rw [inner_normalVector_real, Real.cos_pi, Real.sin_pi] at hCeq
-  have hAmax : ∀ q ∈ (K.1 : Set Point), q 0 ≤ A 0 := by
+  have hAmax : ∀ q ∈ (K.val : Set Point), q 0 ≤ A 0 := by
     intro q hq
-    have h := inner_le_supportValue_of_isCompact K.1.isCompact hq ((0 : ℝ) : Real.Angle)
+    have h := inner_le_supportValue_of_isCompact K.val.isCompact hq ((0 : ℝ) : Real.Angle)
     rw [inner_normalVector_real, Real.cos_zero, Real.sin_zero] at h
     linarith only [h, hAeq]
-  have hCmin : ∀ q ∈ (K.1 : Set Point), C 0 ≤ q 0 := by
+  have hCmin : ∀ q ∈ (K.val : Set Point), C 0 ≤ q 0 := by
     intro q hq
-    have h := inner_le_supportValue_of_isCompact K.1.isCompact hq ((Real.pi : ℝ) : Real.Angle)
+    have h := inner_le_supportValue_of_isCompact K.val.isCompact hq ((Real.pi : ℝ) : Real.Angle)
     rw [inner_normalVector_real, Real.cos_pi, Real.sin_pi] at h
     linarith only [h, hCeq]
   refine ⟨!₂[A 0, 0], basePoint_mem_of_rightAngleCap K hA, !₂[C 0, 0],
@@ -9234,14 +9249,14 @@ theorem exists_cap_base_points (K : RightAngleCapSpace) :
     have hsin : 0 ≤ Real.sin t :=
       Real.sin_nonneg_of_nonneg_of_le_pi ht.1 (by linarith only [ht.2, Real.pi_pos])
     have hsin1 : Real.sin t ≤ 1 := Real.sin_le_one t
-    have hbound : supportValue (K.1 : Set Point) (t : Real.Angle) ≤ A 0 * Real.cos t + 1 := by
-      refine csSup_le (K.1.nonempty.image _) ?_
+    have hbound : supportValue (K.val : Set Point) (t : Real.Angle) ≤ A 0 * Real.cos t + 1 := by
+      refine csSup_le (K.val.nonempty.image _) ?_
       rintro _ ⟨q, hq, rfl⟩
       dsimp only
       rw [inner_normalVector_real]
       nlinarith only [hAmax q hq, (hheight q hq).2, hcos, hsin, hsin1]
     rw [inner_normalVector_real]
-    change supportValue (K.1 : Set Point) (t : Real.Angle) - 1 ≤ A 0 * Real.cos t + 0 * Real.sin t
+    change supportValue (K.val : Set Point) (t : Real.Angle) - 1 ≤ A 0 * Real.cos t + 0 * Real.sin t
     linarith only [hbound]
   · intro t ht
     have hcos : 0 ≤ Real.cos t :=
@@ -9249,15 +9264,15 @@ theorem exists_cap_base_points (K : RightAngleCapSpace) :
     have hcos1 : Real.cos t ≤ 1 := Real.cos_le_one t
     have hsin : 0 ≤ Real.sin t :=
       Real.sin_nonneg_of_nonneg_of_le_pi ht.1 (by linarith only [ht.2, Real.pi_pos])
-    have hbound : supportValue (K.1 : Set Point) ((t + Real.pi / 2 : ℝ) : Real.Angle) ≤
+    have hbound : supportValue (K.val : Set Point) ((t + Real.pi / 2 : ℝ) : Real.Angle) ≤
         -(C 0) * Real.sin t + 1 := by
-      refine csSup_le (K.1.nonempty.image _) ?_
+      refine csSup_le (K.val.nonempty.image _) ?_
       rintro _ ⟨q, hq, rfl⟩
       dsimp only
       rw [inner_normalVector_real, Real.cos_add_pi_div_two, Real.sin_add_pi_div_two]
       nlinarith only [hCmin q hq, (hheight q hq).2, hcos, hcos1, hsin]
     rw [inner_normalVector_real, Real.cos_add_pi_div_two, Real.sin_add_pi_div_two]
-    change supportValue (K.1 : Set Point) ((t + Real.pi / 2 : ℝ) : Real.Angle) - 1 ≤
+    change supportValue (K.val : Set Point) ((t + Real.pi / 2 : ℝ) : Real.Angle) - 1 ≤
       C 0 * -Real.sin t + 0 * Real.cos t
     linarith only [hbound]
 
@@ -9265,14 +9280,14 @@ theorem exists_cap_base_points (K : RightAngleCapSpace) :
 theorem exists_right_tail_contact (K : RightAngleCapSpace)
     (hinj : SatisfiesInjectivityCondition K) {r : ℝ}
     (hr : r ∈ Set.Ioo (0 : ℝ) (Real.pi / 2)) :
-    ∃ p ∈ (K.1 : Set Point),
+    ∃ p ∈ (K.val : Set Point),
       inner ℝ p (normalVector (r : Real.Angle)) =
-        supportValue (K.1 : Set Point) (r : Real.Angle) - 1 ∧
+        supportValue (K.val : Set Point) (r : Real.Angle) - 1 ∧
       ∀ t ∈ Set.Icc r (Real.pi / 2),
-        supportValue (K.1 : Set Point) (t : Real.Angle) - 1 ≤
+        supportValue (K.val : Set Point) (t : Real.Angle) - 1 ≤
           inner ℝ p (normalVector (t : Real.Angle)) := by
   obtain ⟨dh, dj, h1, h2, h3, h4⟩ := capSupport_hasDerivAt K hinj
-  exact exists_mem_inner_eq_sub_one_of_deriv_signs K.1.isCompact K.1.convex K.1.nonempty
+  exact exists_mem_inner_eq_sub_one_of_deriv_signs K.val.isCompact K.val.convex K.val.nonempty
     dh dj h1 h2 h3 h4 K.property.2.2.2.1
     (fun q hq => K.inner_normalVector_pi_div_two_nonneg hq) hr
 
@@ -9280,46 +9295,46 @@ theorem exists_right_tail_contact (K : RightAngleCapSpace)
 theorem exists_left_tail_contact (K : RightAngleCapSpace)
     (hinj : SatisfiesInjectivityCondition K) {l : ℝ}
     (hl : l ∈ Set.Ioo (0 : ℝ) (Real.pi / 2)) :
-    ∃ p ∈ (K.1 : Set Point),
+    ∃ p ∈ (K.val : Set Point),
       inner ℝ p (normalVector ((l + Real.pi / 2 : ℝ) : Real.Angle)) =
-        supportValue (K.1 : Set Point) ((l + Real.pi / 2 : ℝ) : Real.Angle) - 1 ∧
+        supportValue (K.val : Set Point) ((l + Real.pi / 2 : ℝ) : Real.Angle) - 1 ∧
       ∀ t ∈ Set.Icc (0 : ℝ) l,
-        supportValue (K.1 : Set Point) ((t + Real.pi / 2 : ℝ) : Real.Angle) - 1 ≤
+        supportValue (K.val : Set Point) ((t + Real.pi / 2 : ℝ) : Real.Angle) - 1 ≤
           inner ℝ p (normalVector ((t + Real.pi / 2 : ℝ) : Real.Angle)) := by
   obtain ⟨dh, dj, h1, h2, h3, h4⟩ := capSupport_hasDerivAt K hinj
   have hcast : ∀ a b : ℝ, a = b → ((a : ℝ) : Real.Angle) = ((b : ℝ) : Real.Angle) :=
     fun a b h => by rw [h]
   have hsv : ∀ u : ℝ,
-      supportValue (reflectedBody (Real.pi / 2) K.1 : Set Point) (u : Real.Angle) =
-        supportValue (K.1 : Set Point) ((Real.pi - u : ℝ) : Real.Angle) :=
-    supportValue_reflectedBody_pi_div_two K.1
-  have hfunS : (fun w : ℝ ↦ supportValue (reflectedBody (Real.pi / 2) K.1 : Set Point)
+      supportValue (reflectedBody (Real.pi / 2) K.val : Set Point) (u : Real.Angle) =
+        supportValue (K.val : Set Point) ((Real.pi - u : ℝ) : Real.Angle) :=
+    supportValue_reflectedBody_pi_div_two K.val
+  have hfunS : (fun w : ℝ ↦ supportValue (reflectedBody (Real.pi / 2) K.val : Set Point)
       (w : Real.Angle)) =
-      fun w : ℝ ↦ supportValue (K.1 : Set Point) ((Real.pi - w : ℝ) : Real.Angle) :=
+      fun w : ℝ ↦ supportValue (K.val : Set Point) ((Real.pi - w : ℝ) : Real.Angle) :=
     funext hsv
   have hrefl : ∀ u : ℝ, u ∈ Set.Ioo (0 : ℝ) (Real.pi / 2) →
       Real.pi / 2 - u ∈ Set.Ioo (0 : ℝ) (Real.pi / 2) :=
     fun u hu => ⟨by linarith only [hu.2], by linarith only [hu.1]⟩
   have hsvL : ∀ u : ℝ,
-      supportValue (reflectedBody (Real.pi / 2) K.1 : Set Point)
+      supportValue (reflectedBody (Real.pi / 2) K.val : Set Point)
           ((u + Real.pi / 2 : ℝ) : Real.Angle) =
-        supportValue (K.1 : Set Point) ((Real.pi / 2 - u : ℝ) : Real.Angle) := by
+        supportValue (K.val : Set Point) ((Real.pi / 2 - u : ℝ) : Real.Angle) := by
     intro u
     rw [hsv (u + Real.pi / 2),
       hcast _ _ (show Real.pi - (u + Real.pi / 2) = Real.pi / 2 - u by ring)]
   have hsvR : ∀ u : ℝ,
-      supportValue (reflectedBody (Real.pi / 2) K.1 : Set Point) (u : Real.Angle) =
-        supportValue (K.1 : Set Point) ((Real.pi / 2 - u + Real.pi / 2 : ℝ) : Real.Angle) := by
+      supportValue (reflectedBody (Real.pi / 2) K.val : Set Point) (u : Real.Angle) =
+        supportValue (K.val : Set Point) ((Real.pi / 2 - u + Real.pi / 2 : ℝ) : Real.Angle) := by
     intro u
     rw [hsv u, hcast _ _ (show Real.pi - u = Real.pi / 2 - u + Real.pi / 2 by ring)]
   obtain ⟨q0, hq0s, hq0line, hq0bound⟩ :=
     exists_mem_inner_eq_sub_one_of_deriv_signs
-      (reflectedBody (Real.pi / 2) K.1).isCompact (reflectedBody (Real.pi / 2) K.1).convex
-      (reflectedBody (Real.pi / 2) K.1).nonempty
+      (reflectedBody (Real.pi / 2) K.val).isCompact (reflectedBody (Real.pi / 2) K.val).convex
+      (reflectedBody (Real.pi / 2) K.val).nonempty
       (fun u ↦ -dj (Real.pi / 2 - u)) (fun u ↦ -dh (Real.pi / 2 - u))
       (by
         intro u hu
-        have hF : HasDerivAt (fun w : ℝ ↦ supportValue (K.1 : Set Point) (w : Real.Angle))
+        have hF : HasDerivAt (fun w : ℝ ↦ supportValue (K.val : Set Point) (w : Real.Angle))
             (dj (Real.pi / 2 - u)) (Real.pi - u) := by
           rw [show Real.pi - u = Real.pi / 2 - u + Real.pi / 2 by ring]
           exact h2 _ (hrefl u hu)
@@ -9327,7 +9342,7 @@ theorem exists_left_tail_contact (K : RightAngleCapSpace)
         exact HasDerivAt.comp_const_sub Real.pi u hF)
       (by
         intro u hu
-        have hF : HasDerivAt (fun w : ℝ ↦ supportValue (K.1 : Set Point) (w : Real.Angle))
+        have hF : HasDerivAt (fun w : ℝ ↦ supportValue (K.val : Set Point) (w : Real.Angle))
             (dh (Real.pi / 2 - u)) (Real.pi - (u + Real.pi / 2)) := by
           rw [show Real.pi - (u + Real.pi / 2) = Real.pi / 2 - u by ring]
           exact h1 _ (hrefl u hu)
@@ -9350,7 +9365,7 @@ theorem exists_left_tail_contact (K : RightAngleCapSpace)
           hcast _ _ (show Real.pi - Real.pi / 2 = Real.pi / 2 by ring)]
         exact K.inner_normalVector_pi_div_two_nonneg hv)
       (show Real.pi / 2 - l ∈ Set.Ioo (0 : ℝ) (Real.pi / 2) from hrefl l hl)
-  obtain ⟨p, hpK, rfl⟩ : ∃ p ∈ (K.1 : Set Point), capReflection (Real.pi / 2) p = q0 := hq0s
+  obtain ⟨p, hpK, rfl⟩ : ∃ p ∈ (K.val : Set Point), capReflection (Real.pi / 2) p = q0 := hq0s
   refine ⟨p, hpK, ?_, ?_⟩
   · rw [inner_capReflection_pi_div_two,
       hcast _ _ (show Real.pi - (Real.pi / 2 - l) = l + Real.pi / 2 by ring)] at hq0line
@@ -9407,9 +9422,9 @@ structure DistinguishedCapSide where
 def distinguishedCapSides (K : RightAngleCapSpace) : DistinguishedCapSide × DistinguishedCapSide :=
   let r := paperGerverConstants.2.1
   let l := paperGerverConstants.2.2
-  (⟨(rotatingHallwayParts (K.1 : Set Point) (r : Real.Angle)).b,
+  (⟨(rotatingHallwayParts (K.val : Set Point) (r : Real.Angle)).b,
       (innerWallUpperHalfPlanes K r).1, (wedgeEndpoints K r).1, capInnerCorner K r⟩,
-    ⟨(rotatingHallwayParts (K.1 : Set Point) (l : Real.Angle)).d,
+    ⟨(rotatingHallwayParts (K.val : Set Point) (l : Real.Angle)).d,
       (innerWallUpperHalfPlanes K l).2, (wedgeEndpoints K l).2, capInnerCorner K l⟩)
 
 /-- The right distinguished fan point is the right wedge endpoint at the right Gerver angle. -/
@@ -9431,83 +9446,83 @@ theorem distinguishedCapSides_snd_corner (K : RightAngleCapSpace) :
 /-- Canonical tails are convex bodies and satisfy all support and endpoint-line identities. -/
 theorem canonicalTailSets_properties (K : SpecialCapSpace) :
     (canonicalTailSets K).1.Nonempty ∧ IsCompact (canonicalTailSets K).1 ∧ Convex ℝ
-      (canonicalTailSets K).1 ∧ (canonicalTailSets K).1 ⊆ (K.1.1 : Set Point) ∧
+      (canonicalTailSets K).1 ∧ (canonicalTailSets K).1 ⊆ (K.val.val : Set Point) ∧
     (canonicalTailSets K).2.Nonempty ∧ IsCompact (canonicalTailSets K).2 ∧ Convex ℝ
-      (canonicalTailSets K).2 ∧ (canonicalTailSets K).2 ⊆ (K.1.1 : Set Point) ∧
+      (canonicalTailSets K).2 ∧ (canonicalTailSets K).2 ⊆ (K.val.val : Set Point) ∧
     (∀ t ∈ Set.Icc paperGerverConstants.2.1 (Real.pi / 2),
-      supportValue K.1.1 (t : Real.Angle) +
+      supportValue K.val.val (t : Real.Angle) +
         supportValue (canonicalTailSets K).1 ((Real.pi + t : ℝ) : Real.Angle) ≤ 1) ∧
     (∀ t ∈ ({paperGerverConstants.2.1, Real.pi / 2} : Set ℝ),
-      supportValue K.1.1 (t : Real.Angle) +
+      supportValue K.val.val (t : Real.Angle) +
         supportValue (canonicalTailSets K).1 ((Real.pi + t : ℝ) : Real.Angle) = 1) ∧
     (supportingLineHalfPlane (canonicalTailSets K).1 ((3 * Real.pi / 2 : ℝ) : Real.Angle)).1 =
       normalLine ((Real.pi / 2 : ℝ) : Real.Angle) 0 ∧
     (supportingLineHalfPlane (canonicalTailSets K).1 ((Real.pi + paperGerverConstants.2.1 : ℝ) :
       Real.Angle)).1 =
-      (distinguishedCapSides K.1).1.wall ∧
+      (distinguishedCapSides K.val).1.wall ∧
     (∀ t ∈ Set.Icc (0 : ℝ) paperGerverConstants.2.2,
-      supportValue K.1.1 ((Real.pi / 2 + t : ℝ) : Real.Angle) +
+      supportValue K.val.val ((Real.pi / 2 + t : ℝ) : Real.Angle) +
         supportValue (canonicalTailSets K).2 ((3 * Real.pi / 2 + t : ℝ) : Real.Angle) ≤ 1) ∧
     (∀ t ∈ ({0, paperGerverConstants.2.2} : Set ℝ),
-      supportValue K.1.1 ((Real.pi / 2 + t : ℝ) : Real.Angle) +
+      supportValue K.val.val ((Real.pi / 2 + t : ℝ) : Real.Angle) +
         supportValue (canonicalTailSets K).2 ((3 * Real.pi / 2 + t : ℝ) : Real.Angle) = 1) ∧
     (supportingLineHalfPlane (canonicalTailSets K).2 ((3 * Real.pi / 2 : ℝ) : Real.Angle)).1 =
       normalLine ((Real.pi / 2 : ℝ) : Real.Angle) 0 ∧
     (supportingLineHalfPlane (canonicalTailSets K).2 ((3 * Real.pi / 2 + paperGerverConstants.2.2
       : ℝ) : Real.Angle)).1 =
-      (distinguishedCapSides K.1).2.wall := by
+      (distinguishedCapSides K.val).2.wall := by
   have hcast : ∀ a b : ℝ, a = b → ((a : ℝ) : Real.Angle) = ((b : ℝ) : Real.Angle) :=
     fun a b h => by rw [h]
   obtain ⟨hr, hl, -⟩ := paperGerverConstants_snd_mem_Ioo
-  have htop : supportValue (K.1.1 : Set Point) ((Real.pi / 2 : ℝ) : Real.Angle) = 1 :=
-    K.1.property.2.2.2.1
+  have htop : supportValue (K.val.val : Set Point) ((Real.pi / 2 : ℝ) : Real.Angle) = 1 :=
+    K.val.property.2.2.2.1
   -- membership characterizations of the two tails
   have hBmem : ∀ p : Point, p ∈ (canonicalTailSets K).1 ↔
-      (p ∈ (K.1.1 : Set Point) ∧ ∀ t ∈ Set.Icc paperGerverConstants.2.1 (Real.pi / 2),
-        supportValue (K.1.1 : Set Point) (t : Real.Angle) - 1 ≤
+      (p ∈ (K.val.val : Set Point) ∧ ∀ t ∈ Set.Icc paperGerverConstants.2.1 (Real.pi / 2),
+        supportValue (K.val.val : Set Point) (t : Real.Angle) - 1 ≤
           inner ℝ p (normalVector (t : Real.Angle))) := by
     intro p
     simp [canonicalTailSets, innerWallUpperHalfPlanes, normalHalfPlane]
   have hDmem : ∀ p : Point, p ∈ (canonicalTailSets K).2 ↔
-      (p ∈ (K.1.1 : Set Point) ∧ ∀ t ∈ Set.Icc (0 : ℝ) paperGerverConstants.2.2,
-        supportValue (K.1.1 : Set Point) ((t + Real.pi / 2 : ℝ) : Real.Angle) - 1 ≤
+      (p ∈ (K.val.val : Set Point) ∧ ∀ t ∈ Set.Icc (0 : ℝ) paperGerverConstants.2.2,
+        supportValue (K.val.val : Set Point) ((t + Real.pi / 2 : ℝ) : Real.Angle) - 1 ≤
           inner ℝ p (normalVector ((t + Real.pi / 2 : ℝ) : Real.Angle))) := by
     intro p
     simp [canonicalTailSets, innerWallUpperHalfPlanes, normalHalfPlane]
   -- domain properties
-  obtain ⟨pR, hpRK, pL, hpLK, hpRy, hpLy, hpRcut, hpLcut⟩ := exists_cap_base_points K.1
+  obtain ⟨pR, hpRK, pL, hpLK, hpRy, hpLy, hpRcut, hpLcut⟩ := exists_cap_base_points K.val
   have hpRB : pR ∈ (canonicalTailSets K).1 :=
     (hBmem pR).mpr ⟨hpRK, fun t ht => hpRcut t ⟨le_trans hr.1.le ht.1, ht.2⟩⟩
   have hpLD : pL ∈ (canonicalTailSets K).2 :=
     (hDmem pL).mpr ⟨hpLK, fun t ht => hpLcut t ⟨ht.1, le_trans ht.2 hl.2.le⟩⟩
   have hBne : (canonicalTailSets K).1.Nonempty := ⟨pR, hpRB⟩
   have hDne : (canonicalTailSets K).2.Nonempty := ⟨pL, hpLD⟩
-  have hBsub : (canonicalTailSets K).1 ⊆ (K.1.1 : Set Point) := fun p hp => ((hBmem p).mp hp).1
-  have hDsub : (canonicalTailSets K).2 ⊆ (K.1.1 : Set Point) := fun p hp => ((hDmem p).mp hp).1
+  have hBsub : (canonicalTailSets K).1 ⊆ (K.val.val : Set Point) := fun p hp => ((hBmem p).mp hp).1
+  have hDsub : (canonicalTailSets K).2 ⊆ (K.val.val : Set Point) := fun p hp => ((hDmem p).mp hp).1
   have hBcomp : IsCompact (canonicalTailSets K).1 :=
-    K.1.1.isCompact.inter_right (isClosed_biInter fun t _ => isClosed_normalHalfPlane _ _ true)
+    K.val.val.isCompact.inter_right (isClosed_biInter fun t _ => isClosed_normalHalfPlane _ _ true)
   have hDcomp : IsCompact (canonicalTailSets K).2 :=
-    K.1.1.isCompact.inter_right (isClosed_biInter fun t _ => isClosed_normalHalfPlane _ _ true)
+    K.val.val.isCompact.inter_right (isClosed_biInter fun t _ => isClosed_normalHalfPlane _ _ true)
   have hBconv : Convex ℝ (canonicalTailSets K).1 :=
-    K.1.1.convex.inter (convex_iInter fun t => convex_iInter fun _ =>
+    K.val.val.convex.inter (convex_iInter fun t => convex_iInter fun _ =>
       convex_normalHalfPlane _ _ true)
   have hDconv : Convex ℝ (canonicalTailSets K).2 :=
-    K.1.1.convex.inter (convex_iInter fun t => convex_iInter fun _ =>
+    K.val.val.convex.inter (convex_iInter fun t => convex_iInter fun _ =>
       convex_normalHalfPlane _ _ true)
   -- the two support inequalities
   have hBbound : ∀ t ∈ Set.Icc paperGerverConstants.2.1 (Real.pi / 2),
       supportValue (canonicalTailSets K).1 ((Real.pi + t : ℝ) : Real.Angle) ≤
-        1 - supportValue (K.1.1 : Set Point) (t : Real.Angle) := by
+        1 - supportValue (K.val.val : Set Point) (t : Real.Angle) := by
     intro t ht
     have h := supportValue_le_of_cut hBne (a := t) (b := Real.pi + t)
       (hcast _ _ (by ring)) (fun p hp => ((hBmem p).mp hp).2 t ht)
     linarith only [h]
   have hDbound : ∀ t ∈ Set.Icc (0 : ℝ) paperGerverConstants.2.2,
       supportValue (canonicalTailSets K).2 ((3 * Real.pi / 2 + t : ℝ) : Real.Angle) ≤
-        1 - supportValue (K.1.1 : Set Point) ((Real.pi / 2 + t : ℝ) : Real.Angle) := by
+        1 - supportValue (K.val.val : Set Point) ((Real.pi / 2 + t : ℝ) : Real.Angle) := by
     intro t ht
     have hc : ∀ p ∈ (canonicalTailSets K).2,
-        supportValue (K.1.1 : Set Point) ((Real.pi / 2 + t : ℝ) : Real.Angle) - 1 ≤
+        supportValue (K.val.val : Set Point) ((Real.pi / 2 + t : ℝ) : Real.Angle) - 1 ≤
           inner ℝ p (normalVector ((Real.pi / 2 + t : ℝ) : Real.Angle)) := by
       intro p hp
       have h := ((hDmem p).mp hp).2 t ht
@@ -9535,20 +9550,20 @@ theorem canonicalTailSets_properties (K : SpecialCapSpace) :
     · have h := le_supportValue_of_cut hDcomp (a := Real.pi / 2) (b := 3 * Real.pi / 2)
         (hcast _ _ (by ring)) hpLD hpLy
       linarith only [h]
-  obtain ⟨pr, hprK, hprline, hprcut⟩ := exists_right_tail_contact K.1 K.property.1 hr
-  obtain ⟨pl, hplK, hplline, hplcut⟩ := exists_left_tail_contact K.1 K.property.1 hl
+  obtain ⟨pr, hprK, hprline, hprcut⟩ := exists_right_tail_contact K.val K.property.1 hr
+  obtain ⟨pl, hplK, hplline, hplcut⟩ := exists_left_tail_contact K.val K.property.1 hl
   have hprB : pr ∈ (canonicalTailSets K).1 := (hBmem pr).mpr ⟨hprK, hprcut⟩
   have hplD : pl ∈ (canonicalTailSets K).2 := (hDmem pl).mpr ⟨hplK, hplcut⟩
   have hBeqR : supportValue (canonicalTailSets K).1
       ((Real.pi + paperGerverConstants.2.1 : ℝ) : Real.Angle) =
-      1 - supportValue (K.1.1 : Set Point) ((paperGerverConstants.2.1 : ℝ) : Real.Angle) := by
+      1 - supportValue (K.val.val : Set Point) ((paperGerverConstants.2.1 : ℝ) : Real.Angle) := by
     refine le_antisymm (hBbound _ ⟨le_refl _, hr.2.le⟩) ?_
     have h := le_supportValue_of_cut hBcomp (a := paperGerverConstants.2.1)
       (b := Real.pi + paperGerverConstants.2.1) (hcast _ _ (by ring)) hprB hprline
     linarith only [h]
   have hDeqL : supportValue (canonicalTailSets K).2
       ((3 * Real.pi / 2 + paperGerverConstants.2.2 : ℝ) : Real.Angle) =
-      1 - supportValue (K.1.1 : Set Point)
+      1 - supportValue (K.val.val : Set Point)
         ((Real.pi / 2 + paperGerverConstants.2.2 : ℝ) : Real.Angle) := by
     refine le_antisymm (hDbound _ ⟨hl.1.le, le_refl _⟩) ?_
     rw [hcast _ _ (show paperGerverConstants.2.2 + Real.pi / 2 =
@@ -9557,18 +9572,18 @@ theorem canonicalTailSets_properties (K : SpecialCapSpace) :
       (b := 3 * Real.pi / 2 + paperGerverConstants.2.2) (hcast _ _ (by ring)) hplD hplline
     linarith only [h]
   -- the distinguished walls
-  have hwallR : (distinguishedCapSides K.1).1.wall =
+  have hwallR : (distinguishedCapSides K.val).1.wall =
       normalLine ((paperGerverConstants.2.1 : ℝ) : Real.Angle)
-        (supportValue (K.1.1 : Set Point) ((paperGerverConstants.2.1 : ℝ) : Real.Angle) - 1) :=
-    (rotatingHallwayParts_formulas (K.1.1 : Set Point)
+        (supportValue (K.val.val : Set Point) ((paperGerverConstants.2.1 : ℝ) : Real.Angle) - 1) :=
+    (rotatingHallwayParts_formulas (K.val.val : Set Point)
       ((paperGerverConstants.2.1 : ℝ) : Real.Angle)).2.2.2.2.1
-  have hwallL : (distinguishedCapSides K.1).2.wall =
+  have hwallL : (distinguishedCapSides K.val).2.wall =
       normalLine
         (((paperGerverConstants.2.2 : ℝ) : Real.Angle) + ((Real.pi / 2 : ℝ) : Real.Angle))
-        (supportValue (K.1.1 : Set Point)
+        (supportValue (K.val.val : Set Point)
           (((paperGerverConstants.2.2 : ℝ) : Real.Angle) +
             ((Real.pi / 2 : ℝ) : Real.Angle)) - 1) :=
-    (rotatingHallwayParts_formulas (K.1.1 : Set Point)
+    (rotatingHallwayParts_formulas (K.val.val : Set Point)
       ((paperGerverConstants.2.2 : ℝ) : Real.Angle)).2.2.2.2.2.2.1
   have hangL :
       ((paperGerverConstants.2.2 : ℝ) : Real.Angle) + ((Real.pi / 2 : ℝ) : Real.Angle) =
@@ -9996,7 +10011,7 @@ private theorem capInnerCorner_right_projection_neg (K : SpecialCapSpace) :
     le_trans GerversSofa.ABφθSpec.existsUnique.choose_spec.1.2.1
       GerversSofa.ABφθSpec.existsUnique.choose_spec.1.2.2.1
   -- the injectivity condition: a continuously differentiable corner with strict interior signs
-  obtain ⟨-, hcd, hsign⟩ := K.2.1
+  obtain ⟨-, hcd, hsign⟩ := K.property.1
   set D : ℝ → Point := derivWithin (capInnerCorner K.val) (Set.Icc 0 (Real.pi / 2)) with hDdef
   have hdw : ∀ s ∈ Set.Icc (0 : ℝ) (Real.pi / 2),
       HasDerivWithinAt (capInnerCorner K.val) (D s) (Set.Icc (0 : ℝ) (Real.pi / 2)) s :=
@@ -10047,7 +10062,7 @@ private theorem capInnerCorner_left_projection_neg (K : SpecialCapSpace) :
     le_trans GerversSofa.ABφθSpec.existsUnique.choose_spec.1.2.1
       GerversSofa.ABφθSpec.existsUnique.choose_spec.1.2.2.1
   -- the injectivity condition: a continuously differentiable corner with strict interior signs
-  obtain ⟨-, hcd, hsign⟩ := K.2.1
+  obtain ⟨-, hcd, hsign⟩ := K.property.1
   set D : ℝ → Point := derivWithin (capInnerCorner K.val) (Set.Icc 0 (Real.pi / 2)) with hDdef
   have hdw : ∀ s ∈ Set.Icc (0 : ℝ) (Real.pi / 2),
       HasDerivWithinAt (capInnerCorner K.val) (D s) (Set.Icc (0 : ℝ) (Real.pi / 2)) s :=

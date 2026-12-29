@@ -57,7 +57,7 @@ theorem box_monomial_mem {n k : ℕ} (e : BoxExponents n k) :
   intro d hd j
   have h : d = boxExponent e := by
     by_contra h
-    exact hd (by simp [coeff_monomial, Ne.symm h])
+    exact hd (by simp [coeff_monomial, h])
   rw [h, boxExponent_apply]
   exact (e j).isLt
 
@@ -94,7 +94,8 @@ theorem exists_relation_of_not_independent {n k : ℕ} (γ : AlgebraicTuple n)
   have hbox : P ∈ boxSpace k := (boxSpace k).sum_mem
     (fun d _ ↦ (boxSpace k).smul_mem (c d) (box_monomial_mem d))
   have he : P.coeff (boxExponent e) = c e := by
-    simp only [P, coeff_sum, coeff_smul, coeff_monomial, boxExponent_injective.eq_iff]
+    simp only [P, coeff_sum, AddMonoidAlgebra.coeff_smul_apply, coeff_monomial,
+      boxExponent_injective.eq_iff]
     simp
   refine ⟨P, hbox, ?_, ?_⟩
   · intro h

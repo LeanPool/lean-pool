@@ -75,7 +75,7 @@ theorem Θ₃_as_jacobiTheta₂ (τ : ℍ) : Θ₃ τ = jacobiTheta₂ (0 : ℂ)
 
 theorem Θ₄_term_as_jacobiTheta₂_term (τ : ℍ) (n : ℤ) :
     Θ₄Term n τ = jacobiTheta₂_term n (1 / 2 : ℂ) τ := by
-  rw [Θ₄Term, jacobiTheta₂_term, ← exp_pi_mul_I, ← exp_intCast_mul, ← Complex.exp_add]
+  rw [Θ₄Term, jacobiTheta₂_term, ← exp_pi_mul_I, ← Complex.exp_intCast_mul, ← Complex.exp_add]
   ring_nf
 
 theorem Θ₄_as_jacobiTheta₂ (τ : ℍ) : Θ₄ τ = jacobiTheta₂ (1 / 2 : ℂ) τ := by
@@ -84,9 +84,12 @@ theorem Θ₄_as_jacobiTheta₂ (τ : ℍ) : Θ₄ τ = jacobiTheta₂ (1 / 2 : 
 section H_SlashInvariant
 
 /-- Slash action of various elements on H₂, H₃, H₄ -/
-lemma H₂_negI_action : (H₂ ∣[(2 : ℤ)] negI.1) = H₂ := modular_slash_negI_of_even H₂ (2: ℤ) even_two
-lemma H₃_negI_action : (H₃ ∣[(2 : ℤ)] negI.1) = H₃ := modular_slash_negI_of_even H₃ (2: ℤ) even_two
-lemma H₄_negI_action : (H₄ ∣[(2 : ℤ)] negI.1) = H₄ := modular_slash_negI_of_even H₄ (2: ℤ) even_two
+lemma H₂_negI_action : (H₂ ∣[(2 : ℤ)] negI.val) = H₂ :=
+    modular_slash_negI_of_even H₂ (2: ℤ) even_two
+lemma H₃_negI_action : (H₃ ∣[(2 : ℤ)] negI.val) = H₃ :=
+    modular_slash_negI_of_even H₃ (2: ℤ) even_two
+lemma H₄_negI_action : (H₄ ∣[(2 : ℤ)] negI.val) = H₄ :=
+    modular_slash_negI_of_even H₄ (2: ℤ) even_two
 
 /-- These three transformation laws follow directly from tsum definition. -/
 lemma H₂_T_action : (H₂ ∣[(2 : ℤ)] T) = -H₂ := by
@@ -148,14 +151,14 @@ lemma H₄_T_inv_action : (H₄ ∣[(2 : ℤ)] T⁻¹) = H₃ := by
   nth_rw 1 [← H₃_T_action, ← slash_mul, mul_inv_cancel, slash_one]
 
 /-- Use α = T * T -/
-lemma H₂_α_action : (H₂ ∣[(2 : ℤ)] α.1) = H₂ := by simp only [α_eq_T_sq, sq, slash_mul, H₂_T_action,
-  neg_slash, neg_neg]
+lemma H₂_α_action : (H₂ ∣[(2 : ℤ)] α.val) = H₂ := by
+  simp only [α_val_eq_T_sq, sq, slash_mul, H₂_T_action, neg_slash, neg_neg]
 
-lemma H₃_α_action : (H₃ ∣[(2 : ℤ)] α.1) = H₃ := by
-  simp [α_eq_T_sq, sq, slash_mul, H₃_T_action, H₄_T_action]
+lemma H₃_α_action : (H₃ ∣[(2 : ℤ)] α.val) = H₃ := by
+  simp [α_val_eq_T_sq, sq, slash_mul, H₃_T_action, H₄_T_action]
 
-lemma H₄_α_action : (H₄ ∣[(2 : ℤ)] α.1) = H₄ := by
-  simp [α_eq_T_sq, sq, slash_mul, H₃_T_action, H₄_T_action]
+lemma H₄_α_action : (H₄ ∣[(2 : ℤ)] α.val) = H₄ := by
+  simp [α_val_eq_T_sq, sq, slash_mul, H₃_T_action, H₄_T_action]
 
 /-- Use jacobiTheta₂_functional_equation -/
 lemma H₂_S_action : (H₂ ∣[(2 : ℤ)] S) = -H₄ := by
@@ -254,27 +257,27 @@ lemma H₄_S_inv_action : (H₄ ∣[(2 : ℤ)] S⁻¹) = -H₂ := by
   rw [← neg_eq_iff_eq_neg.mpr H₂_S_action, neg_slash, ← slash_mul, mul_inv_cancel, slash_one]
 
 /-- Use β = -S * α^(-1) * S -/
-lemma H₂_β_action : (H₂ ∣[(2 : ℤ)] β.1) = H₂ := calc
-  _ = (((H₂ ∣[(2 : ℤ)] negI.1) ∣[(2 : ℤ)] S) ∣[(2 : ℤ)] α.1⁻¹) ∣[(2 : ℤ)] S := by
+lemma H₂_β_action : (H₂ ∣[(2 : ℤ)] β.val) = H₂ := calc
+  _ = (((H₂ ∣[(2 : ℤ)] negI.val) ∣[(2 : ℤ)] S) ∣[(2 : ℤ)] α.val⁻¹) ∣[(2 : ℤ)] S := by
     simp only [β_eq_negI_mul_S_mul_α_inv_mul_S, InvMemClass.coe_inv, slash_mul]
   _ = _ := by
-    rw [H₂_negI_action, H₂_S_action, neg_slash, neg_slash, α_eq_T_sq]
+    rw [H₂_negI_action, H₂_S_action, neg_slash, neg_slash, α_val_eq_T_sq]
     simp only [sq, _root_.mul_inv_rev, slash_mul, H₄_T_inv_action, H₃_T_inv_action, H₄_S_action,
       neg_neg]
 
-lemma H₃_β_action : (H₃ ∣[(2 : ℤ)] β.1) = H₃ := calc
-  _ = (((H₃ ∣[(2 : ℤ)] negI.1) ∣[(2 : ℤ)] S) ∣[(2 : ℤ)] α.1⁻¹) ∣[(2 : ℤ)] S := by
+lemma H₃_β_action : (H₃ ∣[(2 : ℤ)] β.val) = H₃ := calc
+  _ = (((H₃ ∣[(2 : ℤ)] negI.val) ∣[(2 : ℤ)] S) ∣[(2 : ℤ)] α.val⁻¹) ∣[(2 : ℤ)] S := by
     simp only [β_eq_negI_mul_S_mul_α_inv_mul_S, InvMemClass.coe_inv, slash_mul]
   _ = _ := by
-    rw [H₃_negI_action, H₃_S_action, neg_slash, neg_slash, α_eq_T_sq]
+    rw [H₃_negI_action, H₃_S_action, neg_slash, neg_slash, α_val_eq_T_sq]
     simp only [sq, _root_.mul_inv_rev, slash_mul, H₃_T_inv_action, H₄_T_inv_action, H₃_S_action,
       neg_neg]
 
-lemma H₄_β_action : (H₄ ∣[(2 : ℤ)] β.1) = H₄ := calc
-  _ = (((H₄ ∣[(2 : ℤ)] negI.1) ∣[(2 : ℤ)] S) ∣[(2 : ℤ)] α.1⁻¹) ∣[(2 : ℤ)] S := by
+lemma H₄_β_action : (H₄ ∣[(2 : ℤ)] β.val) = H₄ := calc
+  _ = (((H₄ ∣[(2 : ℤ)] negI.val) ∣[(2 : ℤ)] S) ∣[(2 : ℤ)] α.val⁻¹) ∣[(2 : ℤ)] S := by
     simp only [β_eq_negI_mul_S_mul_α_inv_mul_S, InvMemClass.coe_inv, slash_mul]
   _ = _ := by
-    rw [H₄_negI_action, H₄_S_action, neg_slash, neg_slash, α_eq_T_sq]
+    rw [H₄_negI_action, H₄_S_action, neg_slash, neg_slash, α_val_eq_T_sq]
     simp only [sq, _root_.mul_inv_rev, slash_mul, H₂_T_inv_action, neg_slash, neg_neg, H₂_S_action]
 
 /-- H₂, H₃, H₄ are modular forms of weight 2 and level Γ(2) -/
@@ -312,7 +315,7 @@ lemma H₂_SIF_MDifferentiable : MDiff H₂SIF := by
       simp only [Function.comp_apply, ofComplex_apply, H₂SIF, SlashInvariantForm.coe_mk]
     rw [← this]
     exact h_diff.mdifferentiableAt.comp τ τ.mdifferentiable_coe
-  have hU : {z : ℂ | 0 < z.im} ∈ 𝓝 (τ : ℂ) := isOpen_upperHalfPlaneSet.mem_nhds τ.2
+  have hU : {z : ℂ | 0 < z.im} ∈ 𝓝 (τ : ℂ) := isOpen_upperHalfPlaneSet.mem_nhds τ.coe_im_pos
   let F : ℂ → ℂ := fun t => (cexp (((π : ℂ) * I / 4) * t) * jacobiTheta₂ (t / 2) t) ^ 4
   have hF : DifferentiableAt ℂ F (τ : ℂ) := by
     have h_exp : DifferentiableAt ℂ (fun t : ℂ => cexp ((π * I / 4) * t)) (τ : ℂ) :=
@@ -321,7 +324,7 @@ lemma H₂_SIF_MDifferentiable : MDiff H₂SIF := by
       let f : ℂ → ℂ × ℂ := fun t : ℂ => (t / 2, t)
       let g : ℂ × ℂ → ℂ := fun p => jacobiTheta₂ p.1 p.2
       have hg : DifferentiableAt ℂ g (f (τ : ℂ)) :=
-        by simpa [f] using (hasFDerivAt_jacobiTheta₂ ((τ : ℂ) / 2) τ.2).differentiableAt
+        by simpa [f] using (hasFDerivAt_jacobiTheta₂ ((τ : ℂ) / 2) τ.coe_im_pos).differentiableAt
       have hf : DifferentiableAt ℂ f (τ : ℂ) :=
         (differentiableAt_id.mul_const ((2 : ℂ)⁻¹)).prodMk differentiableAt_id
       simpa [f, g] using (DifferentiableAt.fun_comp' (τ : ℂ) hg hf)
@@ -375,7 +378,7 @@ lemma differentiableAt_jacobiTheta₂_half (τ : ℍ) :
   have hf : DifferentiableAt ℂ f ↑τ :=
     (differentiableAt_id.mul_const ((2 : ℂ)⁻¹)).prodMk differentiableAt_id
   have hg : DifferentiableAt ℂ (fun p : ℂ × ℂ => jacobiTheta₂ p.1 p.2) (f ↑τ) :=
-    by simpa [f] using (hasFDerivAt_jacobiTheta₂ ((τ : ℂ) / 2) τ.2).differentiableAt
+    by simpa [f] using (hasFDerivAt_jacobiTheta₂ ((τ : ℂ) / 2) τ.coe_im_pos).differentiableAt
   simpa [f, Function.comp_def] using DifferentiableAt.comp (x := (τ : ℂ)) hg hf
 
 lemma Θ₂_MDifferentiable : MDiff Θ₂ := by
@@ -478,7 +481,7 @@ lemma isBoundedAtImInfty_H₃_aux (z : ℍ) (hz : 1 ≤ z.im) :
     rw [mul_assoc, im_ofReal_mul, ← Int.cast_pow, ← ofReal_intCast, im_ofReal_mul]
     simp [← mul_assoc]
   have h_sum (z : ℍ) : Summable fun n : ℤ ↦ rexp (-π * n ^ 2 * z.im) := by
-    have := (summable_jacobiTheta₂_term_iff 0 z).mpr z.2
+    have := (summable_jacobiTheta₂_term_iff 0 z).mpr z.coe_im_pos
     rw [← summable_norm_iff, ← summable_ofReal] at this
     simp_rw [jacobiTheta₂_term, mul_zero, zero_add, mul_right_comm _ I, norm_exp_mul_I, h_rw]
       at this
@@ -505,7 +508,7 @@ theorem isBoundedAtImInfty_H₃ : IsBoundedAtImInfty H₃ := by
   simp_rw [Θ₃_term_as_jacobiTheta₂_term]
   apply Summable.norm
   rw [summable_jacobiTheta₂_term_iff]
-  exact z.2
+  exact z.coe_im_pos
 
 theorem isBoundedAtImInfty_H₄ : IsBoundedAtImInfty H₄ := by
   simp_rw [UpperHalfPlane.isBoundedAtImInfty_iff, H₄, Θ₄]
@@ -521,7 +524,7 @@ theorem isBoundedAtImInfty_H₄ : IsBoundedAtImInfty H₄ := by
   simp_rw [Θ₄_term_as_jacobiTheta₂_term]
   apply Summable.norm
   rw [summable_jacobiTheta₂_term_iff]
-  exact z.2
+  exact z.coe_im_pos
 
 theorem isBoundedAtImInfty_H_slash : IsBoundedAtImInfty (H₂ ∣[(2 : ℤ)] γ)
       ∧ IsBoundedAtImInfty (H₃ ∣[(2 : ℤ)] γ) ∧ IsBoundedAtImInfty (H₄ ∣[(2 : ℤ)] γ) := by

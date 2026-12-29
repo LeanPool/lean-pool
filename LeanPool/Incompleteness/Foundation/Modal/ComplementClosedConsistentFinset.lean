@@ -231,15 +231,15 @@ abbrev ComplementClosedConsistentFinset (𝓢 : S) (Ψ : FormulaFinset α) := { 
 
 namespace ComplementClosedConsistentFinset
 
-instance : Membership (Formula α) (ComplementClosedConsistentFinset 𝓢 Ψ) := ⟨fun X φ => φ ∈ X.1⟩
+instance : Membership (Formula α) (ComplementClosedConsistentFinset 𝓢 Ψ) := ⟨fun X φ => φ ∈ X.val⟩
 
-lemma consistent (X : ComplementClosedConsistentFinset 𝓢 Ψ) : Consistent 𝓢 X := X.2.1
+lemma consistent (X : ComplementClosedConsistentFinset 𝓢 Ψ) : Consistent 𝓢 X := X.property.1
 
-lemma closed (X : ComplementClosedConsistentFinset 𝓢 Ψ) : ComplementaryClosed X Ψ := X.2.2
+lemma closed (X : ComplementClosedConsistentFinset 𝓢 Ψ) : ComplementaryClosed X Ψ := X.property.2
 
 variable {X X₁ X₂ : ComplementClosedConsistentFinset 𝓢 Ψ}
 
-@[simp] lemma unprovable_falsum : X.1 *⊬[𝓢] ⊥ := X.consistent
+@[simp] lemma unprovable_falsum : X.val *⊬[𝓢] ⊥ := X.consistent
 
 lemma mem_compl_of_not_mem (hs : ψ ∈ Ψ) : ψ ∉ X → -ψ ∈ X := by
   intro h;
@@ -249,7 +249,7 @@ lemma mem_compl_of_not_mem (hs : ψ ∈ Ψ) : ψ ∉ X → -ψ ∈ X := by
 
 lemma mem_of_not_mem_compl (hs : ψ ∈ Ψ) : -ψ ∉ X → ψ ∈ X := Not.imp_symm (mem_compl_of_not_mem hs)
 
-lemma equality_def : X₁ = X₂ ↔ X₁.1 = X₂.1 := by
+lemma equality_def : X₁ = X₂ ↔ X₁.val = X₂.val := by
   constructor;
   · intro h; cases h; rfl;
   · intro h; cases X₁; cases X₂; simp_all;
@@ -259,7 +259,7 @@ variable [Entailment.Classical 𝓢]
 lemma lindenbaum
   {Φ Ψ : FormulaFinset α}
   (X_sub : Φ ⊆ Ψ⁻) (X_consis : Φ.Consistent 𝓢)
-  : ∃ X' : ComplementClosedConsistentFinset 𝓢 Ψ, Φ ⊆ X'.1 := by
+  : ∃ X' : ComplementClosedConsistentFinset 𝓢 Ψ, Φ ⊆ X'.val := by
   obtain ⟨Y, ⟨_, _, _⟩⟩ := FormulaFinset.existsConsistentComplementaryClosed X_sub X_consis;
   use ⟨Y, (by assumption), (by assumption)⟩;
 

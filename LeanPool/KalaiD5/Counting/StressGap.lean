@@ -78,13 +78,13 @@ private theorem toricG2_facet_nonneg (hP : PolytopeSet P) (F : {F : Face P // F.
     0 ≤ toricG2 ((F : Face P) : Set E) := by
   have hne : ((F : Face P) : Set E).Nonempty :=
     ne_empty_iff_nonempty.1 fun h0 ↦ by
-      have := (Face.rank_eq_zero_iff F.1).2 h0
-      have := F.2
+      have := (Face.rank_eq_zero_iff F.val).2 h0
+      have := F.property
       omega
-  have h1 := Face.rank_eq_finrank_vectorSpan_add_one F.1 hne
-  have h2 := F.2
+  have h1 := Face.rank_eq_finrank_vectorSpan_add_one F.val hne
+  have h2 := F.property
   have h3 : finrank ℝ (vectorSpan ℝ ((F : Face P) : Set E)) = 4 := by omega
-  exact (F.1.isFaceOf.polytopeSet hP).toricG2_nonneg ((by norm_num : 3 ≤ 4).trans h3.ge)
+  exact (F.val.isFaceOf.polytopeSet hP).toricG2_nonneg ((by norm_num : 3 ≤ 4).trans h3.ge)
 
 /-- The sum of the toric `g₂` over the facets is nonnegative. -/
 private theorem finsum_toricG2_facets_nonneg (hP : PolytopeSet P) :
@@ -123,8 +123,8 @@ private theorem two_mul_toricG2_add_le (hP : PolytopeSet P) (hfull : FullDim P)
     2 * (toricG2 ((F : Face P) : Set E) + toricG2 ((G : Face P) : Set E)) ≤ toricTau P := by
   have hdP := finrank_vectorSpan_eq_five_of_fullDim hfull h5
   obtain ⟨a, ha⟩ := ApexChoice.exists_isAntipodal hP hc (by omega)
-  exact PolytopeSet.two_mul_toricG2_add_toricG2_le_toricTau hP hc hdP ha (by rw [F.2, hdP])
-    (by rw [G.2, hdP]) hGF hGnF
+  exact PolytopeSet.two_mul_toricG2_add_toricG2_le_toricTau hP hc hdP ha (by rw [F.property, hdP])
+    (by rw [G.property, hdP]) hGF hGnF
 
 /-- If `τ(P) = 0`, every facet stress vanishes, so their sum is `0`. -/
 private theorem finsum_toricG2_facets_eq_zero (hP : PolytopeSet P) (hfull : FullDim P)
@@ -154,8 +154,8 @@ private theorem finsum_toricG2_facets_le_two (hP : PolytopeSet P) (hfull : FullD
     have := toricG2_facet_nonneg hP F
     omega
   let nF : {F : Face P // F.rank = 5} :=
-    ⟨⟨-((F : Face P) : Set E), hc.isFaceOf_neg F.1.isFaceOf⟩,
-      (Face.rank_eq_of_coe_eq_neg (F := F.1) rfl).trans F.2⟩
+    ⟨⟨-((F : Face P) : Set E), hc.isFaceOf_neg F.val.isFaceOf⟩,
+      (Face.rank_eq_of_coe_eq_neg (F := F.val) rfl).trans F.property⟩
   -- every facet outside `{F, -F}` has stress `0`
   have hout : ∀ G ∈ (Finset.univ : Finset {F : Face P // F.rank = 5}), G ∉ ({F, nF} : Finset _) →
       toricG2 ((G : Face P) : Set E) = 0 := by
@@ -304,7 +304,7 @@ private theorem polygonDefect_eq_zero (hP : PolytopeSet P) (hfull : FullDim P)
   have h0 := hc.core_zero hP hfull
   rw [← PolytopeSet.finsum_mul_eq_zero_of_toricTau_eq_zero hP hfull hc h5 h]
   refine finsum_congr fun C ↦ ?_
-  rw [natCard_rank_four_ge_eq_natCard_rank_five_ge hP h0 h5 C.1 C.2]
+  rw [natCard_rank_four_ge_eq_natCard_rank_five_ge hP h0 h5 C.val C.property]
 
 /-- **`τ(P) = 0`**: if `τ(P) = 0` then
 every facet stress of `P` vanishes, so `T = 10`; the vanishing of the middle stress gives `V = 0`,

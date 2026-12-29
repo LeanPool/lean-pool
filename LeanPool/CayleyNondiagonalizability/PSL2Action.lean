@@ -299,8 +299,8 @@ def hPow (r : F) : PSL2 F :=
 lemma hPowSL_zero : hPowSL (0 : F) = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [hPowSL]
 
-lemma hPowSL_one : hPowSL (1 : F) = hSL F := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [hPowSL, hSL]
+lemma hPowSL_one : hPowSL (1 : F) = hSL F :=
+  Subtype.ext rfl
 
 lemma hPowSL_add (r s : F) : hPowSL (r + s) = hPowSL r * hPowSL s := by
   apply Subtype.ext

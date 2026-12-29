@@ -117,7 +117,7 @@ abbrev miniCanonicalModel (φ : Formula ℕ) : Kripke.Model where
 
 lemma truthlemma_lemma1
   {X : ComplementClosedConsistentFinset (Hilbert.Grz) (φ.subformulasGrz)} (hq : □ψ ∈ φ.subformulas)
-  : ((X.1.prebox.modalBox) ∪ {□(ψ ==> □ψ), -ψ}) ⊆ (φ.subformulasGrz)⁻ := by
+  : ((X.val.prebox.modalBox) ∪ {□(ψ ==> □ψ), -ψ}) ⊆ (φ.subformulasGrz)⁻ := by
   simp only [FormulaFinset.complementary];
   intro χ hr;
   replace hr : χ = □(ψ ==> □ψ) ∨ χ = -ψ ∨ (∃ a, □a ∈ X ∧ □a = χ) := by
@@ -140,7 +140,7 @@ lemma truthlemma_lemma1
 lemma truthlemma_lemma2
   {X : ComplementClosedConsistentFinset (Hilbert.Grz) (φ.subformulasGrz)} (hq₁ : □ψ ∈
     φ.subformulas) (hq₂ : □ψ ∉ X)
-  : FormulaFinset.Consistent (Hilbert.Grz) ((X.1.prebox.modalBox) ∪ {□(ψ ==> □ψ), -ψ}) := by
+  : FormulaFinset.Consistent (Hilbert.Grz) ((X.val.prebox.modalBox) ∪ {□(ψ ==> □ψ), -ψ}) := by
     apply FormulaFinset.intro_union_consistent;
     rintro Γ₁ Γ₂ ⟨hΓ₁, hΓ₂⟩;
     replace hΓ₂ : ∀ χ ∈ Γ₂, χ = □(ψ ==> □ψ) ∨ χ = -ψ := by
@@ -167,12 +167,12 @@ lemma truthlemma_lemma2
           conjconj_subset! (by simp)) this;
     have : (Hilbert.Grz) ⊢! □⋀Γ₁ ==> □ψ := imp_trans''! axiomFour! this;
     have : (Hilbert.Grz) ⊢! ⋀□'Γ₁ ==> □ψ := imp_trans''! collect_box_conj! this;
-    have : (Hilbert.Grz) ⊢! ⋀□'(X.1.prebox.modalBox |>.toList) ==> □ψ :=
+    have : (Hilbert.Grz) ⊢! ⋀□'(X.val.prebox.modalBox |>.toList) ==> □ψ :=
       imp_trans''! (conjconj_subset! (by
         intro χ hχ
         exact List.box_subset_mono (fun {ψ} hψ ↦ Finset.mem_toList.mpr (hΓ₁ ψ hψ)) hχ
       )) this;
-    have : (Hilbert.Grz) ⊢! ⋀□'(X.1.prebox.toList) ==> □ψ := imp_trans''! (conjconj_provable! (by
+    have : (Hilbert.Grz) ⊢! ⋀□'(X.val.prebox.toList) ==> □ψ := imp_trans''! (conjconj_provable! (by
       intro ψ hq;
       simp only [Finset.eq_prebox_premultibox_one, Finset.eq_box_multibox_one,
         List.eq_box_multibox_one, Finset.mem_toList, Finset.toList_toFinset,
@@ -185,7 +185,7 @@ lemma truthlemma_lemma2
     )) this;
     have : X *⊢[(Hilbert.Grz)]! □ψ := by
       apply Context.provable_iff.mpr;
-      use □'X.1.prebox.toList;
+      use □'X.val.prebox.toList;
       constructor;
       · simp;
       · assumption;

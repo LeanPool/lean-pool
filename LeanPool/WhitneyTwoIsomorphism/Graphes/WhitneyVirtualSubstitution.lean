@@ -455,13 +455,35 @@ theorem whitneySubstituteVirtual_identify
       (whitneyIdentify (whitneySubstituteVirtual G H a b)
         (Sum.inl x) (Sum.inl y) (fun h => hne (Sum.inl.inj h))).reindexVertices
           (whitneyDisjointUnionIdentifyEquiv (W := {w : W // w ≠ a ∧ w ≠ b}) y) := by
+  have h_inl (z : {v : V // v ≠ y}) :
+      (whitneyDisjointUnionIdentifyEquiv (W := {w : W // w ≠ a ∧ w ≠ b}) y) (Sum.inl z) =
+        ⟨Sum.inl z.val, fun h => z.property (Sum.inl.inj h)⟩ := rfl
+  have h_inr (z : {w : W // w ≠ a ∧ w ≠ b}) :
+      (whitneyDisjointUnionIdentifyEquiv (W := {w : W // w ≠ a ∧ w ≠ b}) y) (Sum.inr z) =
+        ⟨Sum.inr z, by simp⟩ := rfl
   unfold whitneySubstituteVirtual whitneyGlue whitneyDeleteVirtual
     whitneyIdentify Network.reindexVertices
   congr 1 <;> funext e <;> cases e with
   | inl e =>
     unfold whitneyIdentifyVertex
     by_cases ht : G.tail (some e) = y <;> by_cases hh : G.head (some e) = y <;>
-      simp [ht, hh, whitneyDisjointUnionIdentifyEquiv]
+      simp only [ne_eq]
+    all_goals
+      apply (whitneyDisjointUnionIdentifyEquiv y).injective
+      simp only [Equiv.apply_symm_apply]
+      simp only [Sum.elim_inl]
+      rw [h_inl]
+      have htail :
+          (Sum.inl (α := V) (β := {w : W // w ≠ a ∧ w ≠ b}) (G.tail (some e)) =
+            Sum.inl (α := V) (β := {w : W // w ≠ a ∧ w ≠ b}) y) ↔
+            G.tail (some e) = y := by
+        simp only [Sum.inl.injEq]
+      have hhead :
+          (Sum.inl (α := V) (β := {w : W // w ≠ a ∧ w ≠ b}) (G.head (some e)) =
+            Sum.inl (α := V) (β := {w : W // w ≠ a ∧ w ≠ b}) y) ↔
+            G.head (some e) = y := by
+        simp only [Sum.inl.injEq]
+      split_ifs; simp_all
   | inr e =>
     unfold whitneyGlueRight
     dsimp only [Sum.elim]
@@ -469,7 +491,22 @@ theorem whitneySubstituteVirtual_identify
     all_goals
       unfold whitneyIdentifyVertex
       by_cases ht : G.tail none = y <;> by_cases hh : G.head none = y <;>
-        simp_all [whitneyDisjointUnionIdentifyEquiv]
+        simp only [ne_eq, Sum.inl.injEq]
+    all_goals
+      apply (whitneyDisjointUnionIdentifyEquiv y).injective
+      simp only [Equiv.apply_symm_apply]
+      first | rw [h_inl] | rw [h_inr]
+      have htail :
+          (Sum.inl (α := V) (β := {w : W // w ≠ a ∧ w ≠ b}) (G.tail none) =
+            Sum.inl (α := V) (β := {w : W // w ≠ a ∧ w ≠ b}) y) ↔
+            G.tail none = y := by
+        simp only [Sum.inl.injEq]
+      have hhead :
+          (Sum.inl (α := V) (β := {w : W // w ≠ a ∧ w ≠ b}) (G.head none) =
+            Sum.inl (α := V) (β := {w : W // w ≠ a ∧ w ≠ b}) y) ↔
+            G.head none = y := by
+        simp only [Sum.inl.injEq]
+      split_ifs <;> simp_all only [Sum.inr_ne_inl]
 
 end WhitneySubstitutionIdentify
 end Theorie.Reseaux

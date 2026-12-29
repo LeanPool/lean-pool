@@ -123,8 +123,8 @@ of their product `H(σ_i τ_j)H`. -/
 noncomputable def mulMap (g₁ g₂ : P.Δ)
     (i : decompQuot P g₁ × decompQuot P g₂) : HeckeCoset P :=
   ⟦⟨i.1.out * g₁ * (i.2.out * g₂),
-    Submonoid.mul_mem _ (by exact mul_mem_delta P.H P.Δ i.1.out g₁ P.h₀)
-      (by exact mul_mem_delta P.H P.Δ i.2.out g₂ P.h₀)⟩⟧
+    Submonoid.mul_mem _ (Submonoid.mul_mem _ (P.h₀ i.1.out.property) g₁.property)
+      (Submonoid.mul_mem _ (P.h₀ i.2.out.property) g₂.property)⟩⟧
 
 /-- Shimura's multiplicity (Proposition 3.2): `heckeMultiplicity(g₁, g₂, d)` counts pairs
 `(i,j)` such that `σᵢ τⱼ H = ξ H`. -/
@@ -506,9 +506,8 @@ noncomputable def m (g₁ g₂ : P.Δ) : (HeckeCoset P) →₀ ℤ :=
     fun d => heckeMultiplicity P g₁ g₂ (HeckeCoset.rep d),
     fun a =>
       ⟨heckeMultiplicity_pos_of_mem_mulSupport P g₁ g₂ a,
-        fun hm => by
-          by_contra hemp
-          exact hm (heckeMultiplicity_eq_zero_of_nmem_mulSupport P g₁ g₂ a hemp)⟩⟩
+        fun hm => Classical.byContradiction fun hemp =>
+          hm (heckeMultiplicity_eq_zero_of_nmem_mulSupport P g₁ g₂ a hemp)⟩⟩
 
 /-- The multiplication on the Hecke ring, defined via the multiplicity function `m`. -/
 noncomputable instance (P : HeckePair G) : Mul (𝕋 P ℤ) where

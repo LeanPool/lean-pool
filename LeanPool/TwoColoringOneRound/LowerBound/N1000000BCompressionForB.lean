@@ -64,46 +64,47 @@ noncomputable instance : Fintype (Correlation.G n) := by infer_instance
 noncomputable def B (r : Block) : Matrix V (Fin 3) Q :=
   fun u j => bVal r j (dirIdxBase u)
 
-private lemma dirIdxBase_eq_of_baseOrbit {k : DirIdx} (u : BaseOrbit k) : dirIdxBase u.1 = k := by
+private lemma dirIdxBase_eq_of_baseOrbit {k : DirIdx} (u : BaseOrbit k) : dirIdxBase u.val = k := by
   classical
-  have h1 : maskAt (dirIdxBase u.1) = dirMask baseVertex u.1 := maskAt_dirIdxBase (u := u.1)
-  have h2 : maskAt (dirIdxBase u.1) = maskAt k := by simpa using h1.trans u.2
+  have h1 : maskAt (dirIdxBase u.val) = dirMask baseVertex u.val := maskAt_dirIdxBase (u := u.val)
+  have h2 : maskAt (dirIdxBase u.val) = maskAt k := by simpa using h1.trans u.property
   exact maskAt_injective h2
 
 private lemma B_eq_bVal_of_baseOrbit (r : Block) {k : DirIdx} (u : BaseOrbit k) (j : Fin 3) :
-    B r u.1 j = bVal r j k := by
+    B r u.val j = bVal r j k := by
   simp [B, dirIdxBase_eq_of_baseOrbit (u := u)]
 
 -- An equivalence `V ≃ Σ k, BaseOrbit k` for reindexing `Fintype` sums.
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 noncomputable def vertexSigmaEquiv : V ≃ Σ k : DirIdx, BaseOrbit k where
   toFun := fun u => ⟨dirIdxBase u, ⟨u, (maskAt_dirIdxBase (u := u)).symm⟩⟩
-  invFun := fun s => s.2.1
+  invFun := fun s => s.2.val
   left_inv := by
     intro u
     rfl
   right_inv := by
     rintro ⟨k, u⟩
     -- First, identify the index by injectivity of `maskAt`.
-    have hk : dirIdxBase u.1 = k := dirIdxBase_eq_of_baseOrbit (u := u)
+    have hk : dirIdxBase u.val = k := dirIdxBase_eq_of_baseOrbit (u := u)
     -- Reduce to equality in the fiber using proof irrelevance.
     refine Sigma.ext hk ?_
     -- The predicates defining the two subtypes are equivalent by rewriting with `hk`,
     -- so `HEq` reduces to equality of the underlying vertices.
     have hpred :
         ∀ x : V,
-          (dirMask baseVertex x = maskAt (dirIdxBase u.1)) ↔ (dirMask baseVertex x = maskAt k) := by
+          (dirMask baseVertex x = maskAt (dirIdxBase u.val)) ↔ (dirMask baseVertex x =
+              maskAt k) := by
       simp_all
     -- Use `Subtype.heq_iff_coe_eq` to reduce the `HEq` goal.
-    have : (u.1 : V) = u.1 := rfl
+    have : (u.val : V) = u.val := rfl
     exact (Subtype.heq_iff_coe_eq hpred).2 this
 
 private lemma sum_over_vertices_eq_sum_over_orbits (f : V → Q) :
-    (∑ u : V, f u) = ∑ s : Σ k : DirIdx, BaseOrbit k, f s.2.1 := by
+    (∑ u : V, f u) = ∑ s : Σ k : DirIdx, BaseOrbit k, f s.2.val := by
   classical
   -- Reindex along `vertexSigmaEquiv`.
   have :=
-    (Fintype.sum_equiv vertexSigmaEquiv (fun u => f u) (fun s => f s.2.1) (by
+    (Fintype.sum_equiv vertexSigmaEquiv (fun u => f u) (fun s => f s.2.val) (by
       intro u
       rfl))
   simpa using this
@@ -111,9 +112,9 @@ private lemma sum_over_vertices_eq_sum_over_orbits (f : V → Q) :
 -- The intersection fiber `Inter u a d` is the same as the `a`-orbit with the additional
 -- constraint `dirMask v u = maskAt d`.
 private noncomputable def interEquivBaseOrbit {k : DirIdx} (u : BaseOrbit k) (a d : DirIdx) :
-    Inter u a d ≃ { v : BaseOrbit a // dirMask v.1 u.1 = maskAt d } where
-  toFun := fun w => ⟨⟨w.1, w.2.1⟩, w.2.2⟩
-  invFun := fun w => ⟨w.1.1, ⟨w.1.2, w.2⟩⟩
+    Inter u a d ≃ { v : BaseOrbit a // dirMask v.val u.val = maskAt d } where
+  toFun := fun w => ⟨⟨w.val, w.property.1⟩, w.property.2⟩
+  invFun := fun w => ⟨w.val.val, ⟨w.val.property, w.property⟩⟩
   left_inv := by
     intro w
     rfl
@@ -122,12 +123,12 @@ private noncomputable def interEquivBaseOrbit {k : DirIdx} (u : BaseOrbit k) (a 
     rfl
 
 private lemma sum_A_over_baseOrbit_eq_N {k : DirIdx} (u : BaseOrbit k) (a d : DirIdx) :
-    (∑ v : BaseOrbit a, (A d) u.1 v.1) = (N k a d : Q) := by
+    (∑ v : BaseOrbit a, (A d) u.val v.val) = (N k a d : Q) := by
   classical
   -- First, rewrite the sum as a sum of `0/1` indicators.
-  let p : BaseOrbit a → Prop := fun v => dirMask v.1 u.1 = maskAt d
+  let p : BaseOrbit a → Prop := fun v => dirMask v.val u.val = maskAt d
   have hA : (∑ v : BaseOrbit a,
-    (A d) u.1 v.1) = ∑ v : BaseOrbit a,
+    (A d) u.val v.val) = ∑ v : BaseOrbit a,
     (if p v then (1 : Q) else 0) := by
     refine Fintype.sum_congr _ _ ?_
     intro v
@@ -186,20 +187,20 @@ theorem congr_A_eq_compBasis (r : Block) (d : DirIdx) :
       (∑ u : V, ∑ v : V, B r u p * A d u v * B r v q)
         =
       ∑ su : Σ k : DirIdx, BaseOrbit k,
-        ∑ v : V, B r su.2.1 p * A d su.2.1 v * B r v q := by
+        ∑ v : V, B r su.2.val p * A d su.2.val v * B r v q := by
     simpa using (sum_over_vertices_eq_sum_over_orbits (f := fun u => ∑ v : V,
       B r u p * A d u v * B r v q))
   rw [hU]
   have hV :
-      (∑ su : Σ k : DirIdx, BaseOrbit k, ∑ v : V, B r su.2.1 p * A d su.2.1 v * B r v q)
+      (∑ su : Σ k : DirIdx, BaseOrbit k, ∑ v : V, B r su.2.val p * A d su.2.val v * B r v q)
         =
       ∑ su : Σ k : DirIdx, BaseOrbit k,
         ∑ sv : Σ a : DirIdx, BaseOrbit a,
-          B r su.2.1 p * A d su.2.1 sv.2.1 * B r sv.2.1 q := by
+          B r su.2.val p * A d su.2.val sv.2.val * B r sv.2.val q := by
     refine Fintype.sum_congr _ _ ?_
     intro su
     simpa using (sum_over_vertices_eq_sum_over_orbits
-      (f := fun v => B r su.2.1 p * A d su.2.1 v * B r v q))
+      (f := fun v => B r su.2.val p * A d su.2.val v * B r v q))
   rw [hV]
   -- Convert the sigma-type sums into iterated sums over `k,u,a,v`.
   simp only [Fintype.sum_sigma, B_eq_bVal_of_baseOrbit]
@@ -207,27 +208,27 @@ theorem congr_A_eq_compBasis (r : Block) (d : DirIdx) :
   -- First, factor the constants `bVal r p k` and `bVal r q a` out of the `v`-sum.
   have hvFactor :
       ∀ (k : DirIdx) (u : BaseOrbit k) (a : DirIdx),
-        (∑ v : BaseOrbit a, bVal r p k * (A d) u.1 v.1 * bVal r q a)
-          = bVal r p k * (∑ v : BaseOrbit a, (A d) u.1 v.1) * bVal r q a := by
+        (∑ v : BaseOrbit a, bVal r p k * (A d) u.val v.val * bVal r q a)
+          = bVal r p k * (∑ v : BaseOrbit a, (A d) u.val v.val) * bVal r q a := by
     intro k u a
     classical
     rw [← Finset.sum_mul, ← Finset.mul_sum]
   -- Apply the factorization and evaluate the `v`-sum via `sum_A_over_baseOrbit_eq_N`.
   have hvEval :
       ∀ (k : DirIdx) (u : BaseOrbit k) (a : DirIdx),
-        (∑ v : BaseOrbit a, bVal r p k * (A d) u.1 v.1 * bVal r q a)
+        (∑ v : BaseOrbit a, bVal r p k * (A d) u.val v.val * bVal r q a)
           = bVal r p k * (N k a d : Q) * bVal r q a := by
     intro k u a
     calc
-      (∑ v : BaseOrbit a, bVal r p k * (A d) u.1 v.1 * bVal r q a)
-          = bVal r p k * (∑ v : BaseOrbit a, (A d) u.1 v.1) * bVal r q a := hvFactor k u a
+      (∑ v : BaseOrbit a, bVal r p k * (A d) u.val v.val * bVal r q a)
+          = bVal r p k * (∑ v : BaseOrbit a, (A d) u.val v.val) * bVal r q a := hvFactor k u a
       _ = bVal r p k * (N k a d : Q) * bVal r q a := by
             -- Rewrite the inner sum using the intersection-number formula.
             rw [sum_A_over_baseOrbit_eq_N (u := u) (a := a) (d := d)]
   -- Rewrite the inner `v`-sum using `hvEval`.
   have hVsum :
       (∑ k : DirIdx, ∑ u : BaseOrbit k, ∑ a : DirIdx,
-          ∑ v : BaseOrbit a, bVal r p k * (A d) u.1 v.1 * bVal r q a)
+          ∑ v : BaseOrbit a, bVal r p k * (A d) u.val v.val * bVal r q a)
         =
         ∑ k : DirIdx, ∑ u : BaseOrbit k, ∑ a : DirIdx,
           bVal r p k * (N k a d : Q) * bVal r q a := by
@@ -271,7 +272,7 @@ theorem congr_A_eq_compBasis (r : Block) (d : DirIdx) :
 theorem congr_ASymm_eq_compBasisSymm (r : Block) (d : DirIdx) :
     (B r)ᴴ * (ASymm d) * (B r) = compBasisSymm r d := by
   classical
-  by_cases hFix : tTr[d.1]! = d.1
+  by_cases hFix : tTr[d.val]! = d.val
   · -- Fixed point: both `ASymm` and `compBasisSymm` are just the directed object.
     have hAS : ASymm d = A d := by
       unfold N1000000OrbitalBasis.ASymm
@@ -285,7 +286,7 @@ theorem congr_ASymm_eq_compBasisSymm (r : Block) (d : DirIdx) :
   · -- Non-fixed: `ASymm d = A d + A dTr`,
     -- and `compBasisSymm r d = compBasis r d + compBasis r (invDir d)`.
     let dTr : DirIdx :=
-      ⟨tTr[d.1]!, by
+      ⟨tTr[d.val]!, by
         -- `tTr` is a permutation of the 34 indices.
         fin_cases d <;> decide⟩
     have hAS : ASymm d = A d + A dTr := by
@@ -295,7 +296,7 @@ theorem congr_ASymm_eq_compBasisSymm (r : Block) (d : DirIdx) :
       unfold compBasisSymm
       -- Avoid unfolding `tTr` by using `ite_eq_right` directly.
       simpa using (ite_eq_right hFix :
-        (if tTr[d.1]! = d.1 then compBasis r d else compBasis r d + compBasis r (invDir d))
+        (if tTr[d.val]! = d.val then compBasis r d else compBasis r d + compBasis r (invDir d))
           = (compBasis r d + compBasis r (invDir d)))
     -- Rewrite both sides using these decompositions.
     rw [hAS, hCB]
@@ -317,7 +318,7 @@ theorem congr_ASymm_eq_compBasisSymm (r : Block) (d : DirIdx) :
 -- The concrete scaled compression identity for our chosen `B`.
 theorem compressionHypScaledForB :
     ∀ f : Coloring n, ∀ r : Block,
-      (blockScales[r.1]! : Q) • S (xFromColoring f) r =
+      (blockScales[r.val]! : Q) • S (xFromColoring f) r =
         (B r)ᴴ * (corrAvgMatrix (f := f)) * (B r) := by
   classical
   intro f r
@@ -330,8 +331,8 @@ theorem compressionHypScaledForB :
   have hCompressed :
       (B r)ᴴ * (corrAvgMatrix (f := f)) * (B r)
         =
-        (blockScales[r.1]! : Q) • S0 r
-          + ∑ i : Var, (xFromColoring f i) • ((blockScales[r.1]! : Q) • Si r i) := by
+        (blockScales[r.val]! : Q) • S0 r
+          + ∑ i : Var, (xFromColoring f i) • ((blockScales[r.val]! : Q) • Si r i) := by
     calc
         (B r)ᴴ * (corrAvgMatrix (f := f)) * (B r)
             = (B r)ᴴ *
@@ -372,21 +373,21 @@ theorem compressionHypScaledForB :
                   Matrix.mul_assoc]
               simp_all
       _ =
-          (blockScales[r.1]! : Q) • S0 r
-            + ∑ i : Var, (xFromColoring f i) • ((blockScales[r.1]! : Q) • Si r i) := by
+          (blockScales[r.val]! : Q) • S0 r
+            + ∑ i : Var, (xFromColoring f i) • ((blockScales[r.val]! : Q) • Si r i) := by
               -- The computed identities match the compressed basis with the certificate blocks.
               simp [compBasis_id_matches_S0 (r := r), compBasisSymm_var_matches_Si (r := r)]
   -- Now rewrite the left-hand side into the same shape and conclude.
   calc
-    (blockScales[r.1]! : Q) • S (xFromColoring f) r
+    (blockScales[r.val]! : Q) • S (xFromColoring f) r
         =
-        (blockScales[r.1]! : Q) • S0 r
-          + ∑ i : Var, (xFromColoring f i) • ((blockScales[r.1]! : Q) • Si r i) := by
+        (blockScales[r.val]! : Q) • S0 r
+          + ∑ i : Var, (xFromColoring f i) • ((blockScales[r.val]! : Q) • Si r i) := by
           -- Distribute the outer scale through `S = S0 + ∑ x • Si`, commuting scalars as needed.
           -- (We use `Finset.smul_sum` since the big sum is a `Finset.univ` sum.)
           have hComm :
               ∀ x : Q, ∀ M : Matrix (Fin 3) (Fin 3) Q,
-                (blockScales[r.1]! : Q) • (x • M) = x • ((blockScales[r.1]! : Q) • M) := by
+                (blockScales[r.val]! : Q) • (x • M) = x • ((blockScales[r.val]! : Q) • M) := by
             intro x M
             -- Both sides are `(blockScales * x) • M` up to commutativity of `ℚ`.
             simp [smul_smul, mul_comm]

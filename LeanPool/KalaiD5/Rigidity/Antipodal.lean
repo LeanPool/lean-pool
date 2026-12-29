@@ -80,12 +80,12 @@ theorem loadNeg_eq_neg_iff {f : E →₀ E} : loadNeg f = -f ↔ f ∈ evenLoads
 /-- The row of a negated bar: `ρ_{-e} = J ρ_e`. -/
 theorem barRow_map_neg (e : Sym2 E) : barRow (e.map Neg.neg) = loadNeg (barRow e) := by
   induction e using Sym2.ind with
-  | h x y =>
+  | mk x y =>
     classical
     ext z
     simp only [Sym2.map_mk, barRow_mk, loadNeg_apply, add_apply]
     rw [Finsupp.single_apply, Finsupp.single_apply, Finsupp.single_apply, Finsupp.single_apply]
-    simp only [neg_eq_iff_eq_neg (a := x), neg_eq_iff_eq_neg (a := y)]
+    simp only [neg_eq_iff_eq_neg (a := z)]
     split_ifs <;> abel
 
 /-- The rowspace of the negated framework is the image of the rowspace under `J`. -/
@@ -163,10 +163,10 @@ variable {B : Set (Sym2 E)}
 
 /-- Bar negation `e ↦ -e`, as a permutation of the bars of an antipodal framework. -/
 def barNeg (hB : IsAntipodal B) : Equiv.Perm B where
-  toFun e := ⟨(e : Sym2 E).map Neg.neg, hB.map_neg_mem _ e.2⟩
-  invFun e := ⟨(e : Sym2 E).map Neg.neg, hB.map_neg_mem _ e.2⟩
-  left_inv e := Subtype.ext (map_neg_map_neg e.1)
-  right_inv e := Subtype.ext (map_neg_map_neg e.1)
+  toFun e := ⟨(e : Sym2 E).map Neg.neg, hB.map_neg_mem _ e.property⟩
+  invFun e := ⟨(e : Sym2 E).map Neg.neg, hB.map_neg_mem _ e.property⟩
+  left_inv e := Subtype.ext (map_neg_map_neg e.val)
+  right_inv e := Subtype.ext (map_neg_map_neg e.val)
 
 omit [Module ℝ E] in
 @[simp]
@@ -192,12 +192,12 @@ theorem weightNeg_apply (hB : IsAntipodal B) (ω : B →₀ ℝ) (e : B) :
 omit [Module ℝ E] in
 theorem mem_evenWeights_iff (hB : IsAntipodal B) {ω : B →₀ ℝ} :
     ω ∈ evenWeights B ↔ ∀ e, ω (hB.barNeg e) = ω e :=
-  ⟨fun h e => h e.1 e.2 _, fun h e he _ => h ⟨e, he⟩⟩
+  ⟨fun h e => h e.val e.property _, fun h e he _ => h ⟨e, he⟩⟩
 
 omit [Module ℝ E] in
 theorem mem_oddWeights_iff (hB : IsAntipodal B) {ω : B →₀ ℝ} :
     ω ∈ oddWeights B ↔ ∀ e, ω (hB.barNeg e) = -ω e :=
-  ⟨fun h e => h e.1 e.2 _, fun h e he _ => h ⟨e, he⟩⟩
+  ⟨fun h e => h e.val e.property _, fun h e he _ => h ⟨e, he⟩⟩
 
 /-- `δ_B ∘ α = J ∘ δ_B`. -/
 theorem equilibriumMap_weightNeg (hB : IsAntipodal B) (ω : B →₀ ℝ) :

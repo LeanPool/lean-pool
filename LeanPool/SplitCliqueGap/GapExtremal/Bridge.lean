@@ -64,7 +64,7 @@ theorem e_eq_card_adjPairs (S : Finset V) : e B S = (adjPairs B S).card := by
   refine Finset.card_bij (fun s _ => s.toFinset) ?_ ?_ ?_
   · intro s hs
     induction s using Sym2.ind with
-    | h u v =>
+    | mk u v =>
       rw [SimpleGraph.mem_edgeFinset, SimpleGraph.mem_edgeSet] at hs
       simp only [Sym2.toFinset_mk_eq, Finset.mem_filter, Finset.mem_powersetCard]
       refine ⟨⟨?_, Finset.card_pair hs.1.ne⟩, u, by simp, v, by simp, hs.1⟩
@@ -74,7 +74,7 @@ theorem e_eq_card_adjPairs (S : Finset V) : e B S = (adjPairs B S).card := by
       exacts [hs.2.1, hs.2.2]
   · intro s hs t _ hst
     induction s using Sym2.ind with
-    | h a b =>
+    | mk a b =>
       rw [SimpleGraph.mem_edgeFinset, SimpleGraph.mem_edgeSet] at hs
       have hab := hs.1
       have ha : a ∈ t.toFinset := hst ▸ (by simp)
@@ -288,28 +288,29 @@ abbrev KIdx := {S : Finset V // 2 ≤ S.card} ⊕ {p : Finset V // p ∈ jPairs 
 variable (B) in
 /-- The two endpoints of a marked pair. -/
 noncomputable def ends (k : {p : Finset V // p ∈ jPairs B univ}) : V × V :=
-  let h := Finset.card_eq_two.mp (two_of_mem_jPairs k.2)
+  let h := Finset.card_eq_two.mp (two_of_mem_jPairs k.property)
   (h.choose, h.choose_spec.choose)
 
 theorem ends_spec (k : {p : Finset V // p ∈ jPairs B univ}) :
-    (ends B k).1 ≠ (ends B k).2 ∧ k.1 = {(ends B k).1, (ends B k).2} :=
-  (Finset.card_eq_two.mp (two_of_mem_jPairs k.2)).choose_spec.choose_spec
+    (ends B k).1 ≠ (ends B k).2 ∧ k.val = {(ends B k).1, (ends B k).2} :=
+  (Finset.card_eq_two.mp (two_of_mem_jPairs k.property)).choose_spec.choose_spec
 
 variable (B) in
 /-- The cliques of the fractional packing. -/
 noncomputable def cliqueOf (φ : V → V → H) : KIdx B → Finset (V ⊕ H)
-  | .inl S => S.1.disjSum ∅
-  | .inr k => k.1.disjSum {φ (ends B k).1 (ends B k).2}
+  | .inl S => S.val.disjSum ∅
+  | .inr k => k.val.disjSum {φ (ends B k).1 (ends B k).2}
 
 variable (B) in
 /-- The weights of the fractional packing. -/
 noncomputable def weightOf (y : Finset V → ℝ) : KIdx B → ℝ
-  | .inl S => y S.1
-  | .inr k => 1 - resLoad y k.1
+  | .inl S => y S.val
+  | .inr k => 1 - resLoad y k.val
 
 omit [DecidableEq H] [Fintype H] in
 theorem host_of_ends {φ : V → V → H} (hH : HostHyp B N φ) (k : {p : Finset V // p ∈ jPairs B univ})
-    {a : V} (ha : a ∈ k.1) : ∃ b, a ≠ b ∧ k.1 = {a, b} ∧ φ (ends B k).1 (ends B k).2 = φ a b := by
+    {a : V} (ha : a ∈ k.val) : ∃ b, a ≠ b ∧ k.val = {a, b} ∧ φ (ends B k).1 (ends B k).2 =
+        φ a b := by
   obtain ⟨hne, hk⟩ := ends_spec k
   rw [hk] at ha
   simp only [mem_insert, mem_singleton] at ha
@@ -340,7 +341,7 @@ theorem load_host {φ : V → V → H} (hH : HostHyp B N φ) {y : Finset V → �
     (if ({Sum.inl a, Sum.inr h} : Finset (V ⊕ H)) ⊆ cliqueOf B φ (Sum.inr k)
       then weightOf B y (Sum.inr k) else 0) with hf
   have hcond : ∀ k, ({Sum.inl a, Sum.inr h} : Finset (V ⊕ H)) ⊆ cliqueOf B φ (Sum.inr k) →
-      a ∈ k.1 ∧ h = φ (ends B k).1 (ends B k).2 := by
+      a ∈ k.val ∧ h = φ (ends B k).1 (ends B k).2 := by
     intro k hsub
     have ha := hsub (by simp : (Sum.inl a : V ⊕ H) ∈ ({Sum.inl a, Sum.inr h} : Finset (V ⊕ H)))
     have hh := hsub (by simp : (Sum.inr h : V ⊕ H) ∈ ({Sum.inl a, Sum.inr h} : Finset (V ⊕ H)))
@@ -352,16 +353,17 @@ theorem load_host {φ : V → V → H} (hH : HostHyp B N φ) {y : Finset V → �
     rw [Finset.sum_eq_single k0]
     · rw [ite_eq_left hk0]
       simp only [weightOf]
-      linarith [resLoad_nonneg hy k0.1]
+      linarith [resLoad_nonneg hy k0.val]
     · intro k _ hne
       refine ite_eq_right fun hsub => hne ?_
       obtain ⟨ha, hh⟩ := hcond k hsub
       obtain ⟨ha0, hh0⟩ := hcond k0 hk0
       obtain ⟨b, hab, hk, hφ⟩ := host_of_ends hH k ha
       obtain ⟨b0, hab0, hk0', hφ0⟩ := host_of_ends hH k0 ha0
-      have hn : ¬ B.Adj a b := nonadj_of_mem_jPairs k.2 a (by rw [hk]; simp) b (by rw [hk]; simp)
+      have hn : ¬ B.Adj a b := nonadj_of_mem_jPairs k.property a (by rw [hk]; simp) b
+          (by rw [hk]; simp)
       have hn0 : ¬ B.Adj a b0 :=
-        nonadj_of_mem_jPairs k0.2 a (by rw [hk0']; simp) b0 (by rw [hk0']; simp)
+        nonadj_of_mem_jPairs k0.property a (by rw [hk0']; simp) b0 (by rw [hk0']; simp)
       have hbb : b = b0 := hH.inj a b b0 hab hn hab0 hn0 (by rw [← hφ, ← hφ0, ← hh, ← hh0])
       exact Subtype.ext (by rw [hk, hk0', hbb])
     · simp
@@ -388,7 +390,7 @@ theorem load_core {φ : V → V → H} {y : Finset V → ℝ} (hy : ResPack y) (
       simp only [mem_insert, mem_singleton] at hx
       rcases hx with rfl | rfl <;> rw [Finset.inl_mem_disjSum] <;> assumption
   have hsubT : ∀ k : {p : Finset V // p ∈ jPairs B univ},
-      ({Sum.inl a, Sum.inl b} : Finset (V ⊕ H)) ⊆ cliqueOf B φ (Sum.inr k) ↔ k.1 = {a, b} := by
+      ({Sum.inl a, Sum.inl b} : Finset (V ⊕ H)) ⊆ cliqueOf B φ (Sum.inr k) ↔ k.val = {a, b} := by
     intro k
     simp only [cliqueOf]
     constructor
@@ -400,7 +402,7 @@ theorem load_core {φ : V → V → H} {y : Finset V → ℝ} (hy : ResPack y) (
       refine Finset.eq_of_subset_of_card_le (fun x hx => ?_) ?_
       · simp only [mem_insert, mem_singleton] at hx
         rcases hx with rfl | rfl <;> assumption
-      · rw [two_of_mem_jPairs k.2, card_pair hab]
+      · rw [two_of_mem_jPairs k.property, card_pair hab]
     · intro hk x hx
       simp only [mem_insert, mem_singleton] at hx
       rcases hx with rfl | rfl <;> rw [Finset.inl_mem_disjSum, hk] <;> simp
@@ -416,7 +418,7 @@ theorem load_core {φ : V → V → H} {y : Finset V → ℝ} (hy : ResPack y) (
               (fun S => if a ∈ S ∧ b ∈ S then y S else 0)]
             refine Finset.sum_congr rfl fun S _ => ?_
             simp only [cliqueOf, weightOf]
-            exact if_congr (hsubS S.1) rfl rfl
+            exact if_congr (hsubS S.val) rfl rfl
       _ ≤ _ := Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
           (fun S _ _ => by split_ifs <;> simp [hy.nonneg S])
   have hp2 : ∑ k : {p : Finset V // p ∈ jPairs B univ},
@@ -452,12 +454,12 @@ theorem host_fractional_partition {φ : V → V → H} (hH : HostHyp B N φ) {y 
       simp only [cliqueOf, Finset.mem_disjSum, Finset.notMem_empty] at hu hv
       rcases u with x | h <;> rcases v with x' | h' <;> simp_all
     · obtain ⟨hne, hk⟩ := ends_spec k
-      have h1 : (ends B k).1 ∈ k.1 := by rw [hk]; simp
-      have h2 : (ends B k).2 ∈ k.1 := by rw [hk]; simp
-      have hnadj := nonadj_of_mem_jPairs k.2 _ h1 _ h2
+      have h1 : (ends B k).1 ∈ k.val := by rw [hk]; simp
+      have h2 : (ends B k).2 ∈ k.val := by rw [hk]; simp
+      have hnadj := nonadj_of_mem_jPairs k.property _ h1 _ h2
       have hcov := hH.cover _ _ hne hnadj
       refine ⟨?_, ?_⟩
-      · simp [cliqueOf, Finset.card_disjSum, two_of_mem_jPairs k.2]
+      · simp [cliqueOf, Finset.card_disjSum, two_of_mem_jPairs k.property]
       · intro u hu v hv huv
         simp only [cliqueOf] at hu hv
         rcases u with x | h <;> rcases v with x' | h'
@@ -479,7 +481,7 @@ theorem host_fractional_partition {φ : V → V → H} (hH : HostHyp B N φ) {y 
   have hz : ∀ k, 0 ≤ weightOf B y k := by
     rintro (S | k)
     · exact hy.nonneg _
-    · simp only [weightOf]; linarith [hres k.1 k.2]
+    · simp only [weightOf]; linarith [hres k.val k.property]
   -- loads
   have hload : ∀ u v, (hostGraph N).Adj u v → loadQ (weightOf B y) (cliqueOf B φ) {u, v} ≤ 1 := by
     rintro (a | h) (b | h') huv
@@ -510,7 +512,7 @@ theorem host_fractional_partition {φ : V → V → H} (hH : HostHyp B N φ) {y 
       rw [← Finset.sum_coe_sort (jPairs B univ)]
       refine Finset.sum_congr rfl fun k _ => ?_
       simp only [weightOf, cliqueOf, Finset.card_disjSum, Finset.card_singleton,
-        two_of_mem_jPairs k.2]
+        two_of_mem_jPairs k.property]
       norm_num
       ring
     have hw : ∀ S, y S * ((((S.card.choose 2 : ℕ) : ℝ)) - 1) =
@@ -543,8 +545,8 @@ theorem host_fractional_partition {φ : V → V → H} (hH : HostHyp B N φ) {y 
   · intro hsmall
     apply completion_card_le (by decide)
     rintro (S | p) hn
-    · simpa [cliqueOf] using hsmall S.1 hn
-    · simp [cliqueOf, Finset.card_disjSum, two_of_mem_jPairs p.2]
+    · simpa [cliqueOf] using hsmall S.val hn
+    · simp [cliqueOf, Finset.card_disjSum, two_of_mem_jPairs p.property]
   · rw [completion_sum hcl, hval]
 
 /-- **Fractional side.** -/

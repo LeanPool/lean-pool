@@ -122,7 +122,7 @@ theorem windowToT_windowMap {D D' : RS.Divisor X} (h : D ≤ D') (φ : RS.LinSys
       by_contra hne
       exact hp (RS.Cech.mem_diffSupp_iff.2 hne)
     rw [hDeq]
-    exact RS.mem_linSys_iff.mp φ.2 p
+    exact RS.mem_linSys_iff.mp φ.property p
 
 theorem windowConnectT_windowMap {D D' : RS.Divisor X} (h : D ≤ D') (φ : RS.LinSys D') :
     windowConnectT h (RS.Cech.windowMap h φ) = 0 := by
@@ -169,7 +169,7 @@ theorem windowConnectT_eq_zero_iff {D D' : RS.Divisor X} (h : D ≤ D') (w : RS.
     by_cases hp : p ∈ RS.Cech.diffSupp D D'
     · set q : RS.Cech.diffSupp D D' := ⟨p, hp⟩ with hq_def
       have hxi_ord : ((-(D' p) : ℤ) : WithTop ℤ) ≤
-          (ξ q : RS.MeroGermOn X (chartAt ℂ p).source).ord p := (ξ q).2
+          (ξ q : RS.MeroGermOn X (chartAt ℂ p).source).ord p := (ξ q).property
       have hDD' : D p ≤ D' p := Function.locallyFinsuppWithin.le_def.1 h p
       have hDp_le : ((-(D' p) : ℤ) : WithTop ℤ) ≤ ((-(D p) : ℤ) : WithTop ℤ) := by
         exact_mod_cast (show -(D' p) ≤ -(D p) from by omega)
@@ -243,7 +243,7 @@ theorem truncT_windowToT_eq_zero {D D' : RS.Divisor X} (h : D ≤ D') (w : RS.Ce
       rw [RS.LaurentTail.windowToT_apply D D' h w ⟨p, hp⟩, ← hξ,
         RS.LaurentTail.windowAtToTailAt_mk]
     rw [hval, truncAt_mk, TailAt.mk_eq_zero_iff]
-    exact ξ.2
+    exact ξ.property
   · rw [windowToT_apply_of_not_mem h w hp, map_zero]
 
 /-- The harder half: a class killed by `H1TailIncl` already comes from `windowConnectT` — an
@@ -308,7 +308,7 @@ theorem exact_windowConnectT_H1TailIncl {D D' : RS.Divisor X} (h : D ≤ D') :
 
 /-! ### The rank ledger, and `chiT`'s additivity -/
 
-omit [T1Space X] [DecidableEq X] in
+omit [T1Space X] [DecidableEq X] [IsManifold 𝓘(ℂ, ℂ) ω X] in
 /-- `sixterm_rank1`'s tail-level analogue — unchanged from `Finiteness.Chi`'s own proof (no `H¹`
 appears in it at all: it is purely about `L(D)`/`L(D')`/`Window D D'`). -/
 private theorem sixterm_rankT1 {D D' : RS.Divisor X} (h : D ≤ D') :

@@ -489,7 +489,7 @@ theorem exists_orderUnit_bound {w : SmoothRealForm n M 2} (hw : w.IsHermitian) (
         testSpace n M q) - φ ∈ positiveCone n M q ∧
       c • (⟨formPow w q, formPow_mem_testSpace (fun e z hz => (hw e z hz).1) q⟩ :
         testSpace n M q) + φ ∈ positiveCone n M q := by
-  obtain ⟨c, hc, hb⟩ := exists_pointwiseOrderBound hw q φ.2
+  obtain ⟨c, hc, hb⟩ := exists_pointwiseOrderBound hw q φ.property
   refine ⟨c, hc, fun e z hz => ?_, fun e z hz => ?_⟩
   · change (c • formPow w q - (φ : SmoothRealForm n M (2 * q))).coeff e z ∈ spCone q
     simpa only [coeff_sub, coeff_smul, formPow_coeff] using (hb e z hz).1
@@ -614,7 +614,7 @@ omit hf in
 /-- Pullback of test forms along a holomorphic map, as a linear map. -/
 def pullbackTestLM (hf' : ContMDiff 𝓘(ℂ, ComplexModel k) 𝓘(ℂ, ComplexModel n) ∞ f) (q : ℕ) :
     testSpace n M q →ₗ[ℝ] testSpace k V q where
-  toFun φ := ⟨SmoothRealForm.pullback hf' φ, pullback_mem_testSpace hf' q φ.2⟩
+  toFun φ := ⟨SmoothRealForm.pullback hf' φ, pullback_mem_testSpace hf' q φ.property⟩
   map_add' φ ψ := Subtype.ext (pullback_add hf' (φ : SmoothRealForm n M (2 * q)) ψ)
   map_smul' c φ := by
     ext1

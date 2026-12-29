@@ -135,7 +135,8 @@ theorem tree_transient
     intro ht
     have hB := hv_band_notMem ht
     apply hB
-    simpa [treeBandOfNode] using hnone
+    rw [treeBandOfNode_eq_of_mem n (TreeNode.root n) none (Set.mem_singleton _)]
+    exact hnone
   have hpair : Pairwise fun i j ↦
       ParentDisjoint ((v i).support : Set (TreeNode n))
         ((v j).support : Set (TreeNode n)) := by
@@ -150,9 +151,17 @@ theorem tree_transient
     have hBnot : B ∉ Λ := hv_band_notMem hti
     have hBsame : treeBandOfNode n tj = B := by
       change treeBandOfNode n tj = treeBandOfNode n ti
-      rw [treeBandOfNode, dite_eq_right htjroot, treeBandOfNode, dite_eq_right htiroot]
-      congr 2
-      exact hptj.trans hpti.symm
+      have hmem := node_mem_its_treeBand n ti
+      apply treeBandOfNode_eq_of_mem
+      cases hband : treeBandOfNode n ti with
+      | none =>
+          rw [hband] at hmem
+          exact absurd hmem htiroot
+      | some u =>
+          rw [hband] at hmem
+          have hparent : TreeNode.parent ti = u.val ∧ ti ≠ TreeNode.root n := hmem
+          exact show TreeNode.parent tj = u.val ∧ tj ≠ TreeNode.root n from
+            ⟨(hptj.trans hpti.symm).trans hparent.1, htjroot⟩
     have hwti : ti ∈ (w i).support := by
       rw [Finsupp.mem_support_iff]
       have hvne := Finsupp.mem_support_iff.mp hti
@@ -186,26 +195,26 @@ private theorem exists_thinned_treeMajorants
     (hxpos : ∀ m, 0 ≤ x m) (hxnorm : ∀ m, componentLatticeNorm n (x m) ≤ 1)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ (Λ : Finset (TreeBandIndex n)) (W : ℕ → TreeCoefficients n),
-      none ∈ Λ ∧ (∀ m, 0 ≤ W m) ∧ (∀ m, (x m).1 ≤ treeOperator n (W m)) ∧
+      none ∈ Λ ∧ (∀ m, 0 ≤ W m) ∧ (∀ m, (x m).val ≤ treeOperator n (W m)) ∧
       (∀ m, treeRho n (W m) < 1 + ε / 2) ∧
       ∀ B ∉ Λ, {m | (treeBandProjection n B (W m)).support.Nonempty}.Subsingleton := by
   classical
   have hquarter : 0 < ε / 4 := div_pos hε (by norm_num)
   choose w hw hmajor hrho using fun m ↦
-    exists_treeMajorant_lt n (x m).1 hquarter
-  have hdom (m : ℕ) : (x m).1 ≤ treeOperator n (w m) := by
-    have hxpos' : 0 ≤ (x m).1 := hxpos m
+    exists_treeMajorant_lt n (x m).val hquarter
+  have hdom (m : ℕ) : (x m).val ≤ treeOperator n (w m) := by
+    have hxpos' : 0 ≤ (x m).val := hxpos m
     simpa [abs_of_nonneg hxpos'] using hmajor m
   have hrho' (m : ℕ) : treeRho n (w m) < 1 + ε / 4 := by
     have hn := hxnorm m
-    change treeSeminorm n (x m).1 ≤ 1 at hn
+    change treeSeminorm n (x m).val ≤ 1 at hn
     linarith [hrho m]
   obtain ⟨φ, hφ, hsharp⟩ :=
     tree_sharp_subsequence n w (1 + ε / 4) (fun m ↦ (hrho' m).le)
   have hφid (m : ℕ) : m ≤ φ m := hφ.id_le m
-  have hdomφ (m : ℕ) : (x m).1 ≤ treeOperator n (w (φ m)) := by
+  have hdomφ (m : ℕ) : (x m).val ≤ treeOperator n (w (φ m)) := by
     have hxm := hxmono (hφid m)
-    change (x m).1 ≤ (x (φ m)).1 at hxm
+    change (x m).val ≤ (x (φ m)).val at hxm
     exact hxm.trans (hdom (φ m))
   obtain ⟨wt, hwt, hrec⟩ := tree_trim n x (fun m ↦ w (φ m)) hε
     (fun m ↦ hw (φ m)) hdomφ (fun m ↦ hrho' (φ m)) hsharp
@@ -219,9 +228,9 @@ private theorem exists_thinned_treeMajorants
   have hψid (m : ℕ) : m ≤ ψ m := hψ.id_le m
   let W : ℕ → TreeCoefficients n := fun m ↦ wt (ψ m)
   have hWpos (m : ℕ) : 0 ≤ W m := (hwt (ψ m)).1
-  have hWdom (m : ℕ) : (x m).1 ≤ treeOperator n (W m) := by
+  have hWdom (m : ℕ) : (x m).val ≤ treeOperator n (W m) := by
     have hxm := hxmono (hψid m)
-    change (x m).1 ≤ (x (ψ m)).1 at hxm
+    change (x m).val ≤ (x (ψ m)).val at hxm
     exact hxm.trans (hwt (ψ m)).2.1
   have hWrho (m : ℕ) : treeRho n (W m) < 1 + ε / 2 :=
     (hwt (ψ m)).2.2
@@ -236,7 +245,7 @@ theorem component_moderated
     (hxpos : ∀ m, 0 ≤ x m) (hxnorm : ∀ m, componentLatticeNorm n (x m) ≤ 1)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ w : TreeCoefficients n, 0 ≤ w ∧
-      (∀ m, (x m).1 ≤ treeOperator n w) ∧ treeRho n w ≤ 2 + ε := by
+      (∀ m, (x m).val ≤ treeOperator n w) ∧ treeRho n w ≤ 2 + ε := by
   classical
   obtain ⟨Λ, W, hnoneΛ, hWpos, hWdom, hWrho, hthinW⟩ :=
     exists_thinned_treeMajorants n x hxmono hxpos hxnorm hε
@@ -277,15 +286,15 @@ theorem component_moderated
       _ ≤ M * (2 + ε) := mul_le_mul_of_nonneg_left (hUrho m).le hM.le
       _ = D := rfl
   let y : ℕ → ↥P → Set.Icc (-D) D := fun m t ↦
-    ⟨U m t.1, by
-      have habs := hUcoord m t.1
+    ⟨U m t.val, by
+      have habs := hUcoord m t.val
       exact ⟨(neg_le_neg habs).trans (neg_abs_le _), (le_abs_self _).trans habs⟩⟩
   let : SeqCompactSpace (↥P → Set.Icc (-D) D) := inferInstance
   obtain ⟨l, _, θ, hθ, hlim⟩ :=
     (SeqCompactSpace.isSeqCompact_univ (X := ↥P → Set.Icc (-D) D))
       (x := y) (fun _ ↦ Set.mem_univ _)
   let coeff : TreeNode n → ℝ := fun t ↦
-    if ht : t ∈ P then (l ⟨t, ht⟩).1 else 0
+    if ht : t ∈ P then (l ⟨t, ht⟩).val else 0
   let u : TreeCoefficients n := Finsupp.onFinset P coeff (by
     intro t ht
     by_contra htP
@@ -392,15 +401,15 @@ theorem component_moderated
       _ = treeOperator n u + η • treeFunction n (TreeNode.root n) := add_comm _ _
   let b : BoundedContinuousFunction (TreeProduct n) ℝ :=
     treeOperator n u + η • treeFunction n (TreeNode.root n)
-  let z : BoundedContinuousFunction (TreeProduct n) ℝ := ((x j).1 - b)⁺
+  let z : BoundedContinuousFunction (TreeProduct n) ℝ := ((x j).val - b)⁺
   have hzpos : 0 ≤ z := posPart_nonneg _
   have hzlower (k : ℕ) : z ≤ treeOperator n (V (χ k)) := by
     have hjχ : j ≤ χ k := by
       have hK : j ≤ k + K := le_trans (le_max_left j m₀) (Nat.le_add_left K k)
       exact hK.trans (hθ.id_le (k + K))
     have hxjχ := hxmono hjχ
-    change (x j).1 ≤ (x (χ k)).1 at hxjχ
-    have hxW : (x j).1 ≤ treeOperator n (W (χ k)) :=
+    change (x j).val ≤ (x (χ k)).val at hxjχ
+    have hxW : (x j).val ≤ treeOperator n (W (χ k)) :=
       hxjχ.trans (hWdom (χ k))
     have hdecomp : treeOperator n (W (χ k)) =
         treeOperator n (U₀ (χ k)) + treeOperator n (V (χ k)) := by
@@ -409,23 +418,23 @@ theorem component_moderated
       dsimp [V]
       abel
     have hup := (treeUpshift_basic n (U₀ (χ k)) (hU₀pos (χ k))).2
-    have hmain : (x j).1 ≤ b + treeOperator n (V (χ k)) := by
+    have hmain : (x j).val ≤ b + treeOperator n (V (χ k)) := by
       calc
-        (x j).1 ≤ treeOperator n (W (χ k)) := hxW
+        (x j).val ≤ treeOperator n (W (χ k)) := hxW
         _ = treeOperator n (U₀ (χ k)) + treeOperator n (V (χ k)) := hdecomp
         _ ≤ treeOperator n (U (χ k)) + treeOperator n (V (χ k)) :=
           add_le_add hup le_rfl
         _ ≤ b + treeOperator n (V (χ k)) :=
           add_le_add (happrox k) le_rfl
-    have hdiff : (x j).1 - b ≤ treeOperator n (V (χ k)) := by
+    have hdiff : (x j).val - b ≤ treeOperator n (V (χ k)) := by
       rw [sub_le_iff_le_add]
       simpa [add_comm] using hmain
-    change ((x j).1 - b) ⊔ 0 ≤ treeOperator n (V (χ k))
+    change ((x j).val - b) ⊔ 0 ≤ treeOperator n (V (χ k))
     exact sup_le hdiff (treeOperator_nonneg n (V (χ k)) (hVpos (χ k)))
   have hz0 := htransient_subseq χ hχ z hzpos hzlower
-  have hxb : (x j).1 ≤ b := by
+  have hxb : (x j).val ≤ b := by
     rw [← sub_nonpos]
-    exact (le_posPart ((x j).1 - b)).trans_eq hz0
+    exact (le_posPart ((x j).val - b)).trans_eq hz0
   have hpoint := hxb α
   simpa [b, treeFunction_root] using hpoint
 

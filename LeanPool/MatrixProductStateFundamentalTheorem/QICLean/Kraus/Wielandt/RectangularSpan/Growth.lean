@@ -66,7 +66,7 @@ rectangular spans associated with `(K i₀) ^ D`. -/
 noncomputable def rectSpanLeftStep (n : ℕ) :
     (rectSpan ((K i₀) ^ D) K n) →ₗ[ℂ]
       (rectSpan ((K i₀) ^ D) K (n + 1)) where
-  toFun x := ⟨(K i₀) * x.1, mulLeft_mem_rectSpan_pow_succ K i₀ n x.2⟩
+  toFun x := ⟨(K i₀) * x.val, mulLeft_mem_rectSpan_pow_succ K i₀ n x.property⟩
   map_add' x y := by ext; simp [Matrix.mul_add]
   map_smul' a x := by ext; simp
 
@@ -78,18 +78,18 @@ This is the injectivity step in the proof of Lemma 2(b) of arXiv:0909.5347. -/
 theorem rectSpanLeftStep_injective (n : ℕ) :
     Function.Injective (rectSpanLeftStep K i₀ n) := by
   intro x y hxy
-  have hmat : (K i₀) * x.1 = (K i₀) * y.1 := congrArg Subtype.val hxy
-  have hz : (K i₀) * (x.1 - y.1) = 0 := by
+  have hmat : (K i₀) * x.val = (K i₀) * y.val := congrArg Subtype.val hxy
+  have hz : (K i₀) * (x.val - y.val) = 0 := by
     simpa [Matrix.mul_sub, sub_eq_zero] using hmat
   have hrect_le_range :
       rectSpan ((K i₀) ^ D) K n ≤ LinearMap.range (LinearMap.mulLeft ℂ ((K i₀) ^ D)) := by
     rw [rectSpan]
     exact LinearMap.map_le_range
-  have hzRange : (x.1 - y.1) ∈ LinearMap.range (LinearMap.mulLeft ℂ ((K i₀) ^ D)) :=
-    Submodule.sub_mem _ (hrect_le_range x.2) (hrect_le_range y.2)
-  have hzero : x.1 - y.1 = 0 :=
+  have hzRange : (x.val - y.val) ∈ LinearMap.range (LinearMap.mulLeft ℂ ((K i₀) ^ D)) :=
+    Submodule.sub_mem _ (hrect_le_range x.property) (hrect_le_range y.property)
+  have hzero : x.val - y.val = 0 :=
     Matrix.eq_zero_of_mul_eq_zero_of_mem_range_mulLeft_pow
-      (D := D) (M := K i₀) (X := x.1 - y.1) hzRange hz
+      (D := D) (M := K i₀) (X := x.val - y.val) hzRange hz
   exact Subtype.ext (by simpa [sub_eq_zero] using hzero)
 
 /-- Finrank is non-decreasing along the rectangular spans associated with

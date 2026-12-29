@@ -77,21 +77,29 @@ noncomputable def PiMat.transposeStarAlgEquiv
   map_smul' _ _ := rfl
   map_star' _ := rfl
 
+theorem Matrix.toEuclideanLin_map_mul {n : Type*} [Fintype n] [DecidableEq n]
+    (x y : Matrix n n ℂ) :
+    Matrix.toEuclideanLin (x * y) =
+      Matrix.toEuclideanLin x * Matrix.toEuclideanLin y := by
+  simp only [Matrix.toLpLin_eq_toLin,
+    Matrix.toLin_mul (PiLp.basisFun 2 ℂ n) (PiLp.basisFun 2 ℂ n)]
+  rfl
+
+theorem Matrix.toEuclideanLin_map_star {n : Type*} [Fintype n] [DecidableEq n]
+    (x : Matrix n n ℂ) :
+    (AlgEquiv.ofLinearEquiv (Matrix.toEuclideanLin) Matrix.toEuclideanLin_map_mul) (star x) =
+      star ((AlgEquiv.ofLinearEquiv (Matrix.toEuclideanLin) Matrix.toEuclideanLin_map_mul) x) := by
+  simp only [AlgEquiv.ofLinearEquiv_apply, Matrix.toEuclideanLin_eq_toLin_orthonormal,
+    LinearMap.star_eq_adjoint, Matrix.star_eq_conjTranspose,
+    Matrix.toLin_conjTranspose]
+
 /-- Matrix algebra as endomorphisms of Euclidean space, as a star-algebra equivalence. -/
 noncomputable abbrev Matrix.toEuclideanStarAlgEquiv
   {n : Type*} [Fintype n] [DecidableEq n] :
     (Matrix n n ℂ) ≃⋆ₐ[ℂ] (EuclideanSpace ℂ n →ₗ[ℂ] EuclideanSpace ℂ n) :=
   StarAlgEquiv.ofAlgEquiv
-    (AlgEquiv.ofLinearEquiv (Matrix.toEuclideanLin)
-      (Matrix.toLpLin_one (p := (2 : ENNReal)))
-      (fun x y => by
-        simp only [Matrix.toLpLin_eq_toLin,
-          Matrix.toLin_mul (PiLp.basisFun 2 ℂ n) (PiLp.basisFun 2 ℂ n)]
-        rfl))
-    (fun _ => by
-      simp only [AlgEquiv.ofLinearEquiv_apply, Matrix.toEuclideanLin_eq_toLin_orthonormal,
-        LinearMap.star_eq_adjoint, Matrix.star_eq_conjTranspose,
-        Matrix.toLin_conjTranspose])
+    (AlgEquiv.ofLinearEquiv (Matrix.toEuclideanLin) Matrix.toEuclideanLin_map_mul)
+    Matrix.toEuclideanLin_map_star
 theorem Matrix.toEuclideanStarAlgEquiv_coe {n : Type*} [Fintype n] [DecidableEq n] :
   ⇑(Matrix.toEuclideanStarAlgEquiv :
     Matrix n n ℂ ≃⋆ₐ[ℂ] EuclideanSpace ℂ n →ₗ[ℂ] EuclideanSpace ℂ n) =
@@ -717,7 +725,7 @@ theorem QuantumGraph.trivialGraph :
   exact ⟨Qam.Nontracial.TrivialGraph.qam⟩
 
 omit [Fintype ι] [DecidableEq ι]
-  [Nonempty ι] [∀ (i : ι), Nontrivial (p i)] in
+  [Nonempty ι] [∀ (i : ι), Nontrivial (p i)] [(i : ι) → DecidableEq (p i)] in
 theorem PiMat.piAlgEquiv_trace_apply
   (f : (i : ι) → (Matrix (p i) (p i) ℂ ≃ₐ[ℂ] Matrix (p i) (p i) ℂ))
   (x : PiMat ℂ ι p) (a : ι) :
@@ -913,7 +921,7 @@ theorem QuantumGraph.Real.piMat_conj_unitary :
   intro A hA U hU
   constructor
   · rw [← StarAlgEquiv.toAlgEquiv_toAlgHom_toLinearMap,
-      QuantumSet.schurMul_algHom_comp_algHom_adjoint, hA.1]
+      QuantumSet.schurMul_algHom_comp_algHom_adjoint, hA.isIdempotentElem]
   · have hadj := innerAutStarAlg_adjoint_eq_symm_of hU
     simp_rw [hadj]
     change LinearMap.IsReal

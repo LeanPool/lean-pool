@@ -88,7 +88,8 @@ def includeBlock {o : Type _} [DecidableEq o] {m' : o → Type _} {α : Type _} 
 theorem includeBlock_apply {o : Type _} [DecidableEq o] {m' : o → Type _} {α : Type _}
     [CommSemiring α] {i : o} (x : Matrix (m' i) (m' i) α) :
     (includeBlock : Matrix (m' i) (m' i) α →ₗ[α] PiMat α o m') x = fun j : o =>
-      dite (i = j) (fun h => Eq.mp (by rw [h]) x) fun _ => 0 := by
+      dite (i = j) (fun h => Eq.mp (congrArg (fun k => Matrix (m' k) (m' k) α) h) x)
+        fun _ => 0 := by
   ext j₁ j₂ j₃
   simp only [includeBlock, LinearMap.coe_single, Pi.single, Function.update, eq_comm,
     Pi.zero_apply]
@@ -425,7 +426,7 @@ theorem mul {k : Type _} [Fintype k] [DecidableEq k] {s : k → Type _}
 def hasMul {k : Type _} [Fintype k] [DecidableEq k] {s : k → Type _}
     [∀ i, Fintype (s i)] :
     Mul (BlockDiagonals R k s)
-    where mul x y := ⟨↑x * ↑y, IsBlockDiagonal.mul x.2 y.2⟩
+    where mul x y := ⟨↑x * ↑y, IsBlockDiagonal.mul x.property y.property⟩
 
 theorem coe_mul {k : Type _} [Fintype k] [DecidableEq k] {s : k → Type _}
     [∀ i, Fintype (s i)]
@@ -470,7 +471,7 @@ theorem npow {k : Type _} [Fintype k] [DecidableEq k] {s : k → Type _}
 def hasNpow {k : Type _} [Fintype k] [DecidableEq k] {s : k → Type _}
     [∀ i, Fintype (s i)] [∀ i, DecidableEq (s i)] :
     Pow (BlockDiagonals R k s) ℕ
-    where pow x n := ⟨(x : Matrix (Σ i, s i) (Σ i, s i) R) ^ n, IsBlockDiagonal.npow n x.2⟩
+    where pow x n := ⟨(x : Matrix (Σ i, s i) (Σ i, s i) R) ^ n, IsBlockDiagonal.npow n x.property⟩
 
 theorem coe_npow {k : Type _} [Fintype k] [DecidableEq k] {s : k → Type _}
     [∀ i, Fintype (s i)] [∀ i, DecidableEq (s i)] (n : ℕ)
@@ -684,7 +685,7 @@ theorem apply_of_ne {R : Type _} [CommSemiring R] {k : Type _} [DecidableEq k]
 theorem apply_of_ne_coe {R : Type _} [CommSemiring R] {k : Type _} [DecidableEq k] {s : k → Type _}
     (x : (BlockDiagonals R k s)) (i j : Σ i, s i)
     (h : i.fst ≠ j.fst) : (x : Matrix (Σ i, s i) (Σ i, s i) R) i j = 0 :=
-  IsBlockDiagonal.apply_of_ne x.2 i j h
+  IsBlockDiagonal.apply_of_ne x.property i j h
 
 open scoped Kronecker
 

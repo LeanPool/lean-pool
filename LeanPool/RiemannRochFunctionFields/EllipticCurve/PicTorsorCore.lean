@@ -236,7 +236,7 @@ lemma finiteDivisorClass_single_finite
     change FractionalIdeal.count K w (v.asIdeal :
       FractionalIdeal (ringOfIntegers k K)⁰ K) = _
     rw [FractionalIdeal.count_maximal]
-    simp [Finsupp.single_apply]
+    simp [Finsupp.single_apply, eq_comm]
   have hpart : finitePart (k := k) K (Finsupp.single (Sum.inl v) 1) =
       Finsupp.single v 1 := by
     ext w
@@ -253,11 +253,11 @@ variable {R S : Type*} [CommRing R] [CommRing S]
 
 lemma classGroup_mulEquiv_mk0 (e : R ≃+* S) (I : (Ideal R)⁰) :
     ClassGroup.mulEquiv e (ClassGroup.mk0 I) =
-      ClassGroup.mk0 ⟨I.1.map e,
+      ClassGroup.mk0 ⟨I.val.map e,
         by
           rw [mem_nonZeroDivisors_iff_ne_zero]
           exact (Ideal.map_eq_bot_iff_of_injective e.injective).not.mpr
-            (mem_nonZeroDivisors_iff_ne_zero.mp I.2)⟩ := by
+            (mem_nonZeroDivisors_iff_ne_zero.mp I.property)⟩ := by
   exact ClassGroup.mulEquiv_mk0 e I
 
 end Transport
@@ -267,7 +267,7 @@ noncomputable def degreeOneClass
     (z : {v : PlaceA k K // placeDegree k K v = 1}) :
     ClassGroup W.CoordinateRing :=
   (ClassGroup.mulEquiv (coordinateRingEquivIntegers W K).toRingEquiv).symm
-    (Additive.toMul <| finiteDivisorClass (k := k) K (Finsupp.single z.1 1))
+    (Additive.toMul <| finiteDivisorClass (k := k) K (Finsupp.single z.val 1))
 
 omit [Algebra k K] [IsScalarTower k k[X] K] [IsFullConstantField k K] in
 lemma degreeOneClass_placeOfPoint (P : W.Point) :
@@ -297,11 +297,11 @@ lemma degreeOneClass_placeOfPoint (P : W.Point) :
           change v.asIdeal ≠ ⊥
           exact v.ne_bot⟩
       have hv : placeOfPoint W K (.some x y h) = Sum.inl v := rfl
-      have hmap : J = ⟨I.1.map e,
+      have hmap : J = ⟨I.val.map e,
           by
             rw [mem_nonZeroDivisors_iff_ne_zero]
             exact (Ideal.map_eq_bot_iff_of_injective e.injective).not.mpr
-              (mem_nonZeroDivisors_iff_ne_zero.mp I.2)⟩ := by
+              (mem_nonZeroDivisors_iff_ne_zero.mp I.property)⟩ := by
         apply Subtype.ext
         change v.asIdeal = u.asIdeal.map e
         exact Ideal.comap_symm e
@@ -323,8 +323,8 @@ omit [Algebra k K] [IsScalarTower k k[X] K] [IsFullConstantField k K] in
 lemma degreeOneClass_injective :
     Function.Injective (degreeOneClass W K) := by
   intro z w hzw
-  obtain ⟨P, hP⟩ := exists_point_of_place_degree_one W K z.1 z.2
-  obtain ⟨Q, hQ⟩ := exists_point_of_place_degree_one W K w.1 w.2
+  obtain ⟨P, hP⟩ := exists_point_of_place_degree_one W K z.val z.property
+  obtain ⟨Q, hQ⟩ := exists_point_of_place_degree_one W K w.val w.property
   have hz : z = ⟨placeOfPoint W K P, placeOfPoint_deg_one W K P⟩ :=
     Subtype.ext hP
   have hw : w = ⟨placeOfPoint W K Q, placeOfPoint_deg_one W K Q⟩ :=

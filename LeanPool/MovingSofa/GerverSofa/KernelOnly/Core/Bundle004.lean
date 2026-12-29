@@ -1009,6 +1009,11 @@ open LeanCert.Engine
 @[simp] theorem mathConst_pi_toReal :
     MathConst.pi.toReal = Real.pi := rfl
 
+private theorem scalarModel_var_value {n : Nat} (k : Fin n) (x : Vec n) :
+    (ScalarModel.var n k).value x = x k := rfl
+private theorem scalarModel_const_value {n : Nat} (c : ℝ) (x : Vec n) :
+    (ScalarModel.const n c).value x = c := rfl
+
 /-! Reduced semantic correspondence. -/
 theorem reducedExpr_eval_0 (u : Fin 4 → ℝ) :
     evalFin (reducedExpr (0 : Fin 4)) u =
@@ -1017,9 +1022,8 @@ theorem reducedExpr_eval_0 (u : Fin 4 → ℝ) :
   rw [hm]
   simp [reducedExpr, reducedExprList, reducedAffine, affineFromBox,
     scaledVar, boxMid, boxRad, eadd, esub, emul, escale, esin, ecos,
-    ec, ev, epi, evalFin, finEnv, Reduced.models, ScalarModel.var,
-    ScalarModel.const, ScalarModel.add, ScalarModel.neg, ScalarModel.sub,
-    ScalarModel.mul, ScalarModel.scale, ScalarModel.sin, ScalarModel.cos]; ring
+    ec, ev, epi, evalFin, finEnv, Reduced.models, scalarModel_var_value,
+    scalarModel_const_value]; ring
 theorem reducedExpr_eval_1 (u : Fin 4 → ℝ) :
     evalFin (reducedExpr (1 : Fin 4)) u =
       Reduced.vectorSystem (reducedAffine u) (1 : Fin 4) := by
@@ -1027,9 +1031,8 @@ theorem reducedExpr_eval_1 (u : Fin 4 → ℝ) :
   rw [hm]
   simp [reducedExpr, reducedExprList, reducedAffine, affineFromBox,
     scaledVar, boxMid, boxRad, eadd, esub, emul, escale, esin, ecos,
-    ec, ev, epi, evalFin, finEnv, Reduced.models, ScalarModel.var,
-    ScalarModel.const, ScalarModel.add, ScalarModel.neg, ScalarModel.sub,
-    ScalarModel.mul, ScalarModel.scale, ScalarModel.sin, ScalarModel.cos]
+    ec, ev, epi, evalFin, finEnv, Reduced.models, scalarModel_var_value,
+    scalarModel_const_value]; ring
 
 theorem reducedExpr_eval_2 (u : Fin 4 → ℝ) :
     evalFin (reducedExpr (2 : Fin 4)) u =
@@ -1038,9 +1041,8 @@ theorem reducedExpr_eval_2 (u : Fin 4 → ℝ) :
   rw [hm]
   simp [reducedExpr, reducedExprList, reducedAffine, affineFromBox,
     scaledVar, boxMid, boxRad, eadd, esub, emul, escale, esin, ecos,
-    ec, ev, epi, evalFin, finEnv, Reduced.models, ScalarModel.var,
-    ScalarModel.const, ScalarModel.add, ScalarModel.neg, ScalarModel.sub,
-    ScalarModel.mul, ScalarModel.scale, ScalarModel.sin, ScalarModel.cos]
+    ec, ev, epi, evalFin, finEnv, Reduced.models, scalarModel_var_value,
+    scalarModel_const_value]; ring
 
 theorem reducedExpr_eval_3 (u : Fin 4 → ℝ) :
     evalFin (reducedExpr (3 : Fin 4)) u =
@@ -1049,9 +1051,8 @@ theorem reducedExpr_eval_3 (u : Fin 4 → ℝ) :
   rw [hm]
   simp [reducedExpr, reducedExprList, reducedAffine, affineFromBox,
     scaledVar, boxMid, boxRad, eadd, esub, emul, escale, esin, ecos,
-    ec, ev, epi, evalFin, finEnv, Reduced.models, ScalarModel.var,
-    ScalarModel.const, ScalarModel.add, ScalarModel.neg, ScalarModel.sub,
-    ScalarModel.mul, ScalarModel.scale, ScalarModel.sin, ScalarModel.cos]
+    ec, ev, epi, evalFin, finEnv, Reduced.models, scalarModel_var_value,
+    scalarModel_const_value]; ring
 
 theorem reduced_systemEval_eq (u : Fin 4 → ℝ) :
     systemEval reducedExpr u = Reduced.vectorSystem (reducedAffine u) := by
@@ -1084,7 +1085,7 @@ theorem fullExpr_eval_0 (u : Fin 22 → ℝ) :
   change evalFin (esub (fv 18) (fv 10)) u =
     ((fullVars.e1 - fullVars.a1).model.value (fullAffine u))
   simp [fv, fullAffine, affineFromBox, scaledVar, eadd, esub, emul, ec, ev, evalFin, finEnv,
-    fullVars, inputDual]
+    fullVars]
   ring
 
 theorem fullExpr_eval_1 (u : Fin 22 → ℝ) :
@@ -1094,7 +1095,7 @@ theorem fullExpr_eval_1 (u : Fin 22 → ℝ) :
   change evalFin (eadd (fv 19) (fv 11)) u =
     ((fullVars.e2 + fullVars.a2).model.value (fullAffine u))
   simp [fv, fullAffine, affineFromBox, scaledVar, eadd, emul, ec, ev, evalFin, finEnv,
-    fullVars, inputDual]
+    fullVars]
 
 theorem fullExpr_eval_2 (u : Fin 22 → ℝ) :
     evalFin (fullExpr (2 : Fin 22)) u =
@@ -1103,7 +1104,7 @@ theorem fullExpr_eval_2 (u : Fin 22 → ℝ) :
   change evalFin (esub (eadd (fv 16) (fv 12)) (escale (1 / 4) epi)) u =
     ((fullVars.d1 + fullVars.b1 - (1 / 4 : ℚ) * piDual).model.value (fullAffine u))
   simp [fv, fullAffine, affineFromBox, scaledVar, eadd, esub, emul, escale, ec, ev, epi,
-    evalFin, finEnv, fullVars, inputDual, piDual]
+    evalFin, finEnv, fullVars]
   ring
 
 theorem fullExpr_eval_3 (u : Fin 22 → ℝ) :
@@ -1115,7 +1116,7 @@ theorem fullExpr_eval_3 (u : Fin 22 → ℝ) :
     ((fullVars.d2 - fullVars.b2 - (1 / 4 : ℚ) * piDual *
     ((2 : ℚ) * fullVars.b1 - (1 / 4 : ℚ) * piDual)).model.value (fullAffine u))
   simp [fv, fullAffine, affineFromBox, scaledVar, eadd, esub, emul, escale, ec, ev, epi,
-    evalFin, finEnv, fullVars, inputDual, piDual]
+    evalFin, finEnv, fullVars]
   ring
 
 theorem fullExpr_eval_4 (u : Fin 22 → ℝ) :
@@ -1125,7 +1126,7 @@ theorem fullExpr_eval_4 (u : Fin 22 → ℝ) :
   change evalFin (eadd (esub (fv 15) (fv 14)) (escale (1 / 2) epi)) u =
     ((fullVars.c2 - fullVars.c1 + (1 / 2 : ℚ) * piDual).model.value (fullAffine u))
   simp [fv, fullAffine, affineFromBox, scaledVar, eadd, esub, emul, escale, ec, ev, epi,
-    evalFin, finEnv, fullVars, inputDual, piDual]
+    evalFin, finEnv, fullVars]
   ring
 
 theorem fullExpr_eval_5 (u : Fin 22 → ℝ) :
@@ -1135,7 +1136,7 @@ theorem fullExpr_eval_5 (u : Fin 22 → ℝ) :
   change evalFin (eadd (esub (fv 0) (ec 1)) (fv 10)) u =
     ((fullVars.k11 - SoundDual.pointConst 1 + fullVars.a1).model.value (fullAffine u))
   simp [fv, fullAffine, affineFromBox, scaledVar, eadd, esub, emul, ec, ev, evalFin, finEnv,
-    fullVars, inputDual]
+    fullVars]
   ring
 
 theorem fullExpr_eval_6 (u : Fin 22 → ℝ) :
@@ -1145,7 +1146,7 @@ theorem fullExpr_eval_6 (u : Fin 22 → ℝ) :
   change evalFin (esub (fv 1) (ec (1 / 4))) u =
     ((fullVars.k12 - SoundDual.pointConst (1 / 4)).model.value (fullAffine u))
   simp [fv, fullAffine, affineFromBox, scaledVar, eadd, esub, emul, ec, ev, evalFin, finEnv,
-    fullVars, inputDual]
+    fullVars]
   ring
 
 theorem fullExpr_eval_7 (u : Fin 22 → ℝ) :
@@ -1155,7 +1156,7 @@ theorem fullExpr_eval_7 (u : Fin 22 → ℝ) :
   change evalFin (eadd (fv 11) (ec (1 / 4))) u =
     ((fullVars.a2 + SoundDual.pointConst (1 / 4)).model.value (fullAffine u))
   simp [fv, fullAffine, affineFromBox, scaledVar, eadd, emul, ec, ev, evalFin, finEnv,
-    fullVars, inputDual]
+    fullVars]
 
 theorem fullExpr_eval_8 (u : Fin 22 → ℝ) :
     evalFin (fullExpr (8 : Fin 22)) u =
@@ -1165,8 +1166,7 @@ theorem fullExpr_eval_8 (u : Fin 22 → ℝ) :
     (((pathPieceDual 1 phiDual fullVars).1 -
     (pathPieceDual 2 phiDual fullVars).1).model.value (fullAffine u))
   simp [fv, phiE, rotE, pathPieceE, fullAffine, affineFromBox, scaledVar, eadd, eneg, esub,
-    emul, esin, ecos, ec, ev, evalFin, finEnv, fullVars, inputDual, phiDual, rotDual,
-    pathPieceDual]
+    emul, esin, ecos, ec, ev, evalFin, finEnv, fullVars, rotDual, pathPieceDual]
   ring
 
 theorem fullExpr_eval_9 (u : Fin 22 → ℝ) :
@@ -1177,8 +1177,7 @@ theorem fullExpr_eval_9 (u : Fin 22 → ℝ) :
     (((pathPieceDual 1 phiDual fullVars).2 -
     (pathPieceDual 2 phiDual fullVars).2).model.value (fullAffine u))
   simp [fv, phiE, rotE, pathPieceE, fullAffine, affineFromBox, scaledVar, eadd, eneg, esub,
-    emul, esin, ecos, ec, ev, evalFin, finEnv, fullVars, inputDual, phiDual, rotDual,
-    pathPieceDual]
+    emul, esin, ecos, ec, ev, evalFin, finEnv, fullVars, rotDual, pathPieceDual]
   ring
 
 theorem fullExpr_eval_10 (u : Fin 22 → ℝ) :
@@ -1189,8 +1188,8 @@ theorem fullExpr_eval_10 (u : Fin 22 → ℝ) :
     (((pathPrimeDual 1 phiDual fullVars).1 -
     (pathPrimeDual 2 phiDual fullVars).1).model.value (fullAffine u))
   simp [fv, phiE, rotE, alphaBetaE, pathPrimeE, fullAffine, affineFromBox, scaledVar, eadd,
-    eneg, esub, emul, escale, esin, ecos, ec, ev, evalFin, finEnv, fullVars, inputDual,
-    phiDual, rotDual, alphaBetaDual, pathPrimeDual]
+    eneg, esub, emul, escale, esin, ecos, ec, ev, evalFin, finEnv, fullVars,
+    rotDual, alphaBetaDual, pathPrimeDual]
   ring
 
 theorem fullExpr_eval_11 (u : Fin 22 → ℝ) :
@@ -1201,8 +1200,8 @@ theorem fullExpr_eval_11 (u : Fin 22 → ℝ) :
     (((pathPrimeDual 1 phiDual fullVars).2 -
     (pathPrimeDual 2 phiDual fullVars).2).model.value (fullAffine u))
   simp [fv, phiE, rotE, alphaBetaE, pathPrimeE, fullAffine, affineFromBox, scaledVar, eadd,
-    eneg, esub, emul, escale, esin, ecos, ec, ev, evalFin, finEnv, fullVars, inputDual,
-    phiDual, rotDual, alphaBetaDual, pathPrimeDual]
+    eneg, esub, emul, escale, esin, ecos, ec, ev, evalFin, finEnv, fullVars,
+    rotDual, alphaBetaDual, pathPrimeDual]
   ring
 
 theorem fullExpr_eval_12 (u : Fin 22 → ℝ) :
@@ -1213,8 +1212,7 @@ theorem fullExpr_eval_12 (u : Fin 22 → ℝ) :
     (((pathPieceDual 2 thetaDual fullVars).1 -
     (pathPieceDual 3 thetaDual fullVars).1).model.value (fullAffine u))
   simp [fv, thetaE, rotE, pathPieceE, fullAffine, affineFromBox, scaledVar, eadd, eneg, esub,
-    emul, esin, ecos, ec, ev, evalFin, finEnv, fullVars, inputDual, thetaDual, rotDual,
-    pathPieceDual]
+    emul, esin, ecos, ec, ev, evalFin, finEnv, fullVars, rotDual, pathPieceDual]
   ring_nf
 
 theorem fullExpr_eval_13 (u : Fin 22 → ℝ) :
@@ -1225,8 +1223,7 @@ theorem fullExpr_eval_13 (u : Fin 22 → ℝ) :
     (((pathPieceDual 2 thetaDual fullVars).2 -
     (pathPieceDual 3 thetaDual fullVars).2).model.value (fullAffine u))
   simp [fv, thetaE, rotE, pathPieceE, fullAffine, affineFromBox, scaledVar, eadd, eneg, esub,
-    emul, esin, ecos, ec, ev, evalFin, finEnv, fullVars, inputDual, thetaDual, rotDual,
-    pathPieceDual]
+    emul, esin, ecos, ec, ev, evalFin, finEnv, fullVars, rotDual, pathPieceDual]
   ring_nf
 
 theorem fullExpr_eval_14 (u : Fin 22 → ℝ) :
@@ -1237,8 +1234,8 @@ theorem fullExpr_eval_14 (u : Fin 22 → ℝ) :
     (((pathPrimeDual 2 thetaDual fullVars).1 -
     (pathPrimeDual 3 thetaDual fullVars).1).model.value (fullAffine u))
   simp [fv, thetaE, rotE, alphaBetaE, pathPrimeE, fullAffine, affineFromBox, scaledVar, eadd,
-    eneg, esub, emul, escale, esin, ecos, ec, ev, evalFin, finEnv, fullVars, inputDual,
-    thetaDual, rotDual, alphaBetaDual, pathPrimeDual]
+    eneg, esub, emul, escale, esin, ecos, ec, ev, evalFin, finEnv, fullVars,
+    rotDual, alphaBetaDual, pathPrimeDual]
   ring_nf
 
 theorem fullExpr_eval_15 (u : Fin 22 → ℝ) :
@@ -1249,8 +1246,8 @@ theorem fullExpr_eval_15 (u : Fin 22 → ℝ) :
     (((pathPrimeDual 2 thetaDual fullVars).2 -
     (pathPrimeDual 3 thetaDual fullVars).2).model.value (fullAffine u))
   simp [fv, thetaE, rotE, alphaBetaE, pathPrimeE, fullAffine, affineFromBox, scaledVar, eadd,
-    eneg, esub, emul, escale, esin, ecos, ec, ev, evalFin, finEnv, fullVars, inputDual,
-    thetaDual, rotDual, alphaBetaDual, pathPrimeDual]
+    eneg, esub, emul, escale, esin, ecos, ec, ev, evalFin, finEnv, fullVars,
+    rotDual, alphaBetaDual, pathPrimeDual]
   ring_nf
 
 theorem fullExpr_eval_16 (u : Fin 22 → ℝ) :
@@ -1261,8 +1258,8 @@ theorem fullExpr_eval_16 (u : Fin 22 → ℝ) :
     (((pathPieceDual 3 etaDual fullVars).1 -
     (pathPieceDual 4 etaDual fullVars).1).model.value (fullAffine u))
   simp [fv, thetaE, etaE, rotE, pathPieceE, fullAffine, affineFromBox, scaledVar, eadd, eneg,
-    esub, emul, escale, esin, ecos, ec, ev, epi, evalFin, finEnv, fullVars, inputDual, piDual,
-    thetaDual, etaDual, rotDual, pathPieceDual]
+    esub, emul, escale, esin, ecos, ec, ev, epi, evalFin, finEnv, fullVars,
+    rotDual, pathPieceDual]
   ring_nf
 
 theorem fullExpr_eval_17 (u : Fin 22 → ℝ) :
@@ -1273,8 +1270,8 @@ theorem fullExpr_eval_17 (u : Fin 22 → ℝ) :
     (((pathPieceDual 3 etaDual fullVars).2 -
     (pathPieceDual 4 etaDual fullVars).2).model.value (fullAffine u))
   simp [fv, thetaE, etaE, rotE, pathPieceE, fullAffine, affineFromBox, scaledVar, eadd, eneg,
-    esub, emul, escale, esin, ecos, ec, ev, epi, evalFin, finEnv, fullVars, inputDual, piDual,
-    thetaDual, etaDual, rotDual, pathPieceDual]
+    esub, emul, escale, esin, ecos, ec, ev, epi, evalFin, finEnv, fullVars,
+    rotDual, pathPieceDual]
   ring_nf
 
 theorem fullExpr_eval_18 (u : Fin 22 → ℝ) :
@@ -1285,8 +1282,8 @@ theorem fullExpr_eval_18 (u : Fin 22 → ℝ) :
     (((pathPieceDual 4 tauDual fullVars).1 -
     (pathPieceDual 5 tauDual fullVars).1).model.value (fullAffine u))
   simp [fv, phiE, tauE, rotE, pathPieceE, fullAffine, affineFromBox, scaledVar, eadd, eneg,
-    esub, emul, escale, esin, ecos, ec, ev, epi, evalFin, finEnv, fullVars, inputDual, piDual,
-    phiDual, tauDual, rotDual, pathPieceDual]
+    esub, emul, escale, esin, ecos, ec, ev, epi, evalFin, finEnv, fullVars,
+    rotDual, pathPieceDual]
   ring_nf
 
 theorem fullExpr_eval_19 (u : Fin 22 → ℝ) :
@@ -1297,8 +1294,8 @@ theorem fullExpr_eval_19 (u : Fin 22 → ℝ) :
     (((pathPieceDual 4 tauDual fullVars).2 -
     (pathPieceDual 5 tauDual fullVars).2).model.value (fullAffine u))
   simp [fv, phiE, tauE, rotE, pathPieceE, fullAffine, affineFromBox, scaledVar, eadd, eneg,
-    esub, emul, escale, esin, ecos, ec, ev, epi, evalFin, finEnv, fullVars, inputDual, piDual,
-    phiDual, tauDual, rotDual, pathPieceDual]
+    esub, emul, escale, esin, ecos, ec, ev, epi, evalFin, finEnv, fullVars,
+    rotDual, pathPieceDual]
   ring_nf
 
 theorem fullExpr_eval_20 (u : Fin 22 → ℝ) :
@@ -1312,8 +1309,7 @@ theorem fullExpr_eval_20 (u : Fin 22 → ℝ) :
       (alphaBetaDual 3 etaDual fullVars).1 * etaDual.sin)).model.value (fullAffine u))
   simp [fv, phiE, thetaE, etaE, rotE, pathPieceE, alphaBetaE, fullAffine, affineFromBox,
     scaledVar, eadd, eneg, esub, emul, escale, esin, ecos, ec, ev, epi, evalFin, finEnv,
-    fullVars, inputDual, piDual, phiDual, thetaDual, etaDual, rotDual, pathPieceDual,
-    alphaBetaDual]
+    fullVars, rotDual, pathPieceDual, alphaBetaDual]
   ring_nf
 
 theorem fullExpr_eval_21 (u : Fin 22 → ℝ) :
@@ -1327,8 +1323,7 @@ theorem fullExpr_eval_21 (u : Fin 22 → ℝ) :
       (alphaBetaDual 3 etaDual fullVars).1 * etaDual.cos)).model.value (fullAffine u))
   simp [fv, phiE, thetaE, etaE, rotE, pathPieceE, alphaBetaE, fullAffine, affineFromBox,
     scaledVar, eadd, eneg, esub, emul, escale, esin, ecos, ec, ev, epi, evalFin, finEnv,
-    fullVars, inputDual, piDual, phiDual, thetaDual, etaDual, rotDual, pathPieceDual,
-    alphaBetaDual]
+    fullVars, rotDual, pathPieceDual, alphaBetaDual]
   ring_nf
 
 end

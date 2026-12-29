@@ -2310,10 +2310,7 @@ private theorem adaptedCanonicalNoInstance_gapNO400 :
   rw [adaptedCanonicalNoInstance_distanceSquared]
   have noProof := canonicalNoInstance_squaredNo400
   simp only [GapCVP.Core.SquaredNoAt, decide_eq_true_eq] at noProof
-  have h := noProof z
-  simpa only [gapFactor400, adaptedCanonicalNoInstance, Core.canonicalNoInstance, one_div,
-      Nat.cast_one,
-      Real.one_rpow, Rat.cast_inv, Rat.cast_ofNat, one_mul, inv_pow, gt_iff_lt] using h
+  exact noProof z
 
 /-- GapCVP reduction support. -/
 @[expose]
@@ -3024,7 +3021,7 @@ private theorem bitValue_decide (value : ZMod 2) :
     have hval : j.val ≠ i.val := by
       intro heq
       exact hji (Fin.ext heq)
-    simp only [coeff_monomial_apply, hval, ↓reduceIte]
+    simp only [coeff_monomial_apply, hval.symm, ↓reduceIte]
   · simp only [Finset.mem_univ, not_true_eq_false, coeff_monomial_same, IsEmpty.forall_iff]
 
 theorem wordPolynomial_coeff_eq_zero {e : ℕ}
@@ -3032,7 +3029,7 @@ theorem wordPolynomial_coeff_eq_zero {e : ℕ}
     (wordPolynomial word).coeff k = 0 := by
   classical
   simp only [wordPolynomial, finsetSum_coeff, coeff_monomial_apply,
-      show ∀ i : Fin e, i.val ≠ k by
+      show ∀ i : Fin e, k ≠ i.val by
           intro i h
           have := i.isLt
           omega,
@@ -3259,6 +3256,7 @@ private theorem wordPolynomial_mul_coeff {e : ℕ}
       finsetSum_coeff,
       coeff_monomial_apply]
   rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => if_congr eq_comm rfl rfl
 
 theorem wordPolynomial_multiplyWords {e : ℕ}
     (left right : Word e) :
@@ -3554,7 +3552,7 @@ theorem wordPolynomial_xorAt {d : ℕ}
     · have hval : index.val ≠ i.val := by
         intro h
         exact hi (Fin.ext h.symm)
-      simp only [xorAt, hi, ↓reduceIte, hval, add_zero]
+      simp only [xorAt, hi, ↓reduceIte, hval.symm, add_zero]
   · have hlarge : d ≤ k := Nat.le_of_not_gt hk
     have hindex : index.val ≠ k := by
       have hlt := index.isLt
@@ -3563,7 +3561,7 @@ theorem wordPolynomial_xorAt {d : ℕ}
       Polynomial.coeff_add,
       wordPolynomial_coeff_eq_zero _ k hlarge,
       Polynomial.coeff_monomial_apply]
-    simp only [hindex, ↓reduceIte, add_zero]
+    simp only [hindex.symm, ↓reduceIte, add_zero]
 
 /-- GapCVP reduction support. -/
 @[expose] def shiftXor {e : ℕ} (lower : Word e) (degree : ℕ)

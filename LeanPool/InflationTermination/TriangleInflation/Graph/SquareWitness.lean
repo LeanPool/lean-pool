@@ -432,7 +432,7 @@ theorem sqWit_inj_eq (hm : 3 ≤ m) (q : ℝ) (hq0 : 0 ≤ q) (S : Finset (GObs 
       = pushforward (parWit (cycle m hm) t q) (gRestrict S) := by
   obtain ⟨ι, hι⟩ := hS
   refine push_eq hm q hq0 (gRestrict S) (Equiv.refl _) fun B =>
-    ⟨B.image (fun p : ↥S => p.1), spread_copy hm ι ((image_val_subset hm B).trans hι),
+    ⟨B.image (fun p : ↥S => p.val), spread_copy hm ι ((image_val_subset hm B).trans hι),
       fun ω => ?_⟩
   rw [Finset.prod_image (val_inj_on B)]
   rfl
@@ -452,7 +452,7 @@ theorem sqWit_ai_eq (hm : 3 ≤ m) (q : ℝ) (hq0 : 0 ≤ q) {n : ℕ}
     ext x
     simp [hBfdef, Finset.mem_sigma]
   set A : Fin n → Finset (GObs (cycle m hm) t) :=
-    fun k => (Bf k).image (fun y : ↥(S k) => y.1) with hAdef
+    fun k => (Bf k).image (fun y : ↥(S k) => y.val) with hAdef
   have hAsub : ∀ k, A k ⊆ S k := fun k => image_val_subset hm (Bf k)
   have hAcopy : ∀ k, A k ⊆ copySet (ιf k) := fun k => (hAsub k).trans (hιf k)
   have hAai : ∀ k k', k ≠ k' → Disjoint (gAncestorsOf (A k)) (gAncestorsOf (A k')) := by

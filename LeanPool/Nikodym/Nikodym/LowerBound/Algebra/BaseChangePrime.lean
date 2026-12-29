@@ -228,13 +228,15 @@ theorem isPrime_map_ratFunc (I : Ideal (MvPolynomial (Fin d) K)) [hI : I.IsPrime
         (MvPolynomial.map (Polynomial.C : K →+* K[X])) =
           (Polynomial.C : MvPolynomial (Fin d) K →+* Polynomial (MvPolynomial (Fin d) K)) := by
       refine MvPolynomial.ringHom_ext (fun c ↦ ?_) (fun i ↦ ?_)
-      · simp only [RingHom.comp_apply, MvPolynomial.map_C, RingEquiv.coe_toRingHom, e,
-          AlgEquiv.coe_toRingEquiv, AlgEquiv.trans_apply,
-          ← MvPolynomial.optionEquivRight_C, AlgEquiv.symm_apply_apply,
+      · rw [RingHom.comp_apply, MvPolynomial.map_C]
+        change (MvPolynomial.optionEquivLeft K (Fin d))
+          ((MvPolynomial.optionEquivRight K (Fin d)).symm (MvPolynomial.C (Polynomial.C c))) = _
+        rw [← MvPolynomial.optionEquivRight_C, AlgEquiv.symm_apply_apply,
           MvPolynomial.optionEquivLeft_C]
-      · simp only [RingHom.comp_apply, MvPolynomial.map_X, RingEquiv.coe_toRingHom, e,
-          AlgEquiv.coe_toRingEquiv, AlgEquiv.trans_apply,
-          ← MvPolynomial.optionEquivRight_X_some, AlgEquiv.symm_apply_apply,
+      · rw [RingHom.comp_apply, MvPolynomial.map_X]
+        change (MvPolynomial.optionEquivLeft K (Fin d))
+          ((MvPolynomial.optionEquivRight K (Fin d)).symm (MvPolynomial.X i)) = _
+        rw [← MvPolynomial.optionEquivRight_X_some, AlgEquiv.symm_apply_apply,
           MvPolynomial.optionEquivLeft_X_some]
     exact congrArg (fun φ ↦ φ f) h
   have heC : ∀ c : K[X], e (MvPolynomial.C c) = c.map MvPolynomial.C := by
@@ -243,13 +245,15 @@ theorem isPrime_map_ratFunc (I : Ideal (MvPolynomial (Fin d) K)) [hI : I.IsPrime
         (MvPolynomial.C : K[X] →+* MvPolynomial (Fin d) K[X]) =
           Polynomial.mapRingHom (MvPolynomial.C : K →+* MvPolynomial (Fin d) K) := by
       refine Polynomial.ringHom_ext (fun a ↦ ?_) ?_
-      · simp only [RingHom.comp_apply, Polynomial.coe_mapRingHom, Polynomial.map_C,
-          RingEquiv.coe_toRingHom, e, AlgEquiv.coe_toRingEquiv,
-          AlgEquiv.trans_apply, ← MvPolynomial.optionEquivRight_C, AlgEquiv.symm_apply_apply,
+      · rw [RingHom.comp_apply, Polynomial.coe_mapRingHom, Polynomial.map_C]
+        change (MvPolynomial.optionEquivLeft K (Fin d))
+          ((MvPolynomial.optionEquivRight K (Fin d)).symm (MvPolynomial.C (Polynomial.C a))) = _
+        rw [← MvPolynomial.optionEquivRight_C, AlgEquiv.symm_apply_apply,
           MvPolynomial.optionEquivLeft_C]
-      · simp only [RingHom.comp_apply, Polynomial.coe_mapRingHom, Polynomial.map_X,
-          RingEquiv.coe_toRingHom, e, AlgEquiv.coe_toRingEquiv,
-          AlgEquiv.trans_apply, ← MvPolynomial.optionEquivRight_X_none, AlgEquiv.symm_apply_apply,
+      · rw [RingHom.comp_apply, Polynomial.coe_mapRingHom, Polynomial.map_X]
+        change (MvPolynomial.optionEquivLeft K (Fin d))
+          ((MvPolynomial.optionEquivRight K (Fin d)).symm (MvPolynomial.C Polynomial.X)) = _
+        rw [← MvPolynomial.optionEquivRight_X_none, AlgEquiv.symm_apply_apply,
           MvPolynomial.optionEquivLeft_X_none]
     exact congrArg (fun φ ↦ φ c) h
   -- the extension of `I` to `K[X]` is prime
@@ -259,10 +263,13 @@ theorem isPrime_map_ratFunc (I : Ideal (MvPolynomial (Fin d) K)) [hI : I.IsPrime
     rw [← Ideal.map_symm, Ideal.map_map, hJdef]
     congr 1
     refine RingHom.ext fun f ↦ ?_
-    rw [RingHom.comp_apply, RingEquiv.coe_toRingHom, eq_comm, RingEquiv.symm_apply_eq, he]
+    change MvPolynomial.map (Polynomial.C : K →+* K[X]) f = e.symm (Polynomial.C f)
+    rw [eq_comm, RingEquiv.symm_apply_eq]
+    exact (he f).symm
   have : (I.map (Polynomial.C : MvPolynomial (Fin d) K →+* _)).IsPrime :=
     Ideal.isPrime_map_C_of_isPrime
-  have hJprime : J.IsPrime := hJ ▸ Ideal.comap_isPrime e _
+  have hJprime : J.IsPrime :=
+    hJ ▸ Ideal.IsPrime.comap (e : MvPolynomial (Fin d) K[X] →+* Polynomial (MvPolynomial (Fin d) K))
   -- nonzero constants of `K[X]` avoid `J`
   have hdisj : Disjoint ((((nonZeroDivisors K[X]).map
       (MvPolynomial.C : K[X] →+* MvPolynomial (Fin d) K[X])) : Submonoid _) : Set _)
@@ -270,7 +277,9 @@ theorem isPrime_map_ratFunc (I : Ideal (MvPolynomial (Fin d) K)) [hI : I.IsPrime
     rw [Set.disjoint_left]
     rintro x ⟨c, hc, rfl⟩ hx
     have hc0 : c ≠ 0 := nonZeroDivisors.ne_zero hc
-    rw [SetLike.mem_coe, hJ, Ideal.mem_comap, heC, Ideal.mem_map_C_iff] at hx
+    rw [SetLike.mem_coe, hJ, Ideal.mem_comap] at hx
+    change e (MvPolynomial.C c) ∈ Ideal.map (Polynomial.C : MvPolynomial (Fin d) K →+* _) I at hx
+    rw [heC, Ideal.mem_map_C_iff] at hx
     have hlc := hx c.natDegree
     rw [Polynomial.coeff_map, ← Polynomial.leadingCoeff] at hlc
     apply hI.ne_top

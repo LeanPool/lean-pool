@@ -94,15 +94,15 @@ theorem weakFatou_iterated_unitBall
     rcases hz with ⟨hz0, B, hB, hBne, hBdir, hBlub⟩
     let : Nonempty B := hBne.to_subtype
     let : IsDirectedOrder B := hBdir.isDirectedOrder
-    let f : B → X := fun b ↦ b.1
+    let f : B → X := fun b ↦ b.val
     have hfmono : Monotone f := fun _ _ h ↦ h
     have hfrange : Set.range f = B := by
       ext y
       simp [f]
     have hpz : p z ≤ K := by
-      have h := hK.2 f z hfmono (fun b ↦ (hB b.2).2)
+      have h := hK.2 f z hfmono (fun b ↦ (hB b.property).2)
         (by simpa [hfrange] using hBlub) 1
-        (fun b ↦ hB b.2 |>.1)
+        (fun b ↦ hB b.property |>.1)
       simpa using h
     have hpx : p x ≤ K := (p.solid hxz).trans hpz
     refine ⟨K⁻¹ • x, ?_, by simp [smul_smul, hKpos.ne']⟩
@@ -154,16 +154,16 @@ theorem fatou_iterated_unitBall
       rcases hz with ⟨hz0, B, hB, hBne, hBdir, hBlub⟩
       let : Nonempty B := hBne.to_subtype
       let : IsDirectedOrder B := hBdir.isDirectedOrder
-      let f : B → X := fun b ↦ b.1
+      let f : B → X := fun b ↦ b.val
       have hfmono : Monotone f := fun _ _ h ↦ h
       have hfrange : Set.range f = B := by
         ext y
         simp [f]
-      have hpnorm := hp f z hfmono (fun b ↦ (hB b.2).2)
+      have hpnorm := hp f z hfmono (fun b ↦ (hB b.property).2)
         (by simpa [hfrange] using hBlub)
       have hpz : p z ≤ 1 := hpnorm.2 (by
         rintro _ ⟨_, ⟨b, rfl⟩, rfl⟩
-        exact (hB b.2).1)
+        exact (hB b.property).1)
       exact (p.solid hxz).trans hpz
     · exact subset_orderAdherence (unitBallFor p)
   have hall : ∀ m, iteratedOrderAdherence (unitBallFor p) m = unitBallFor p := by
@@ -215,37 +215,37 @@ theorem weakNakano_of_weakSequentialNakano_p
   let : TopologicalSpace.SeparableSpace ↥A := inferInstance
   obtain ⟨d, hdense⟩ := TopologicalSpace.exists_dense_seq ↥A
   let join : ↥A → ↥A → ↥A := fun a b ↦
-    ⟨Classical.choose (hAdir a.1 a.2 b.1 b.2),
-      (Classical.choose_spec (hAdir a.1 a.2 b.1 b.2)).1⟩
-  have hjoin_left (a b : ↥A) : a.1 ≤ (join a b).1 :=
-    (Classical.choose_spec (hAdir a.1 a.2 b.1 b.2)).2.1
-  have hjoin_right (a b : ↥A) : b.1 ≤ (join a b).1 :=
-    (Classical.choose_spec (hAdir a.1 a.2 b.1 b.2)).2.2
+    ⟨Classical.choose (hAdir a.val a.property b.val b.property),
+      (Classical.choose_spec (hAdir a.val a.property b.val b.property)).1⟩
+  have hjoin_left (a b : ↥A) : a.val ≤ (join a b).val :=
+    (Classical.choose_spec (hAdir a.val a.property b.val b.property)).2.1
+  have hjoin_right (a b : ↥A) : b.val ≤ (join a b).val :=
+    (Classical.choose_spec (hAdir a.val a.property b.val b.property)).2.2
   let z : ℕ → ↥A := fun m ↦
     Nat.rec (d 0) (fun k a ↦ join a (d (k + 1))) m
   have hz_succ (m : ℕ) : z (m + 1) = join (z m) (d (m + 1)) := by simp [z]
-  have hzmono : Monotone (fun m ↦ (z m).1) := by
+  have hzmono : Monotone (fun m ↦ (z m).val) := by
     apply monotone_nat_of_le_succ
     intro m
     rw [hz_succ]
     exact hjoin_left _ _
-  have hd_le_z : ∀ m, (d m).1 ≤ (z m).1 := by
+  have hd_le_z : ∀ m, (d m).val ≤ (z m).val := by
     intro m
     cases m with
     | zero => simp [z]
     | succ m => rw [hz_succ]; exact hjoin_right _ _
-  have hzpos : ∀ m, 0 ≤ (z m).1 := fun m ↦ hApos (z m).2
-  have hzbdd : BddAbove (Set.range fun m ↦ (z m).1) := by
+  have hzpos : ∀ m, 0 ≤ (z m).val := fun m ↦ hApos (z m).property
+  have hzbdd : BddAbove (Set.range fun m ↦ (z m).val) := by
     rcases hAbdd with ⟨b, hb⟩
-    exact ⟨b, by rintro _ ⟨m, rfl⟩; exact hb (z m).2⟩
-  have hzp : ∀ m, p (z m).1 ≤ 1 := fun m ↦ hAp _ (z m).2
+    exact ⟨b, by rintro _ ⟨m, rfl⟩; exact hb (z m).property⟩
+  have hzp : ∀ m, p (z m).val ≤ 1 := fun m ↦ hAp _ (z m).property
   obtain ⟨y, hypos, hyupper, hyp⟩ :=
-    hseq.2 (fun m ↦ (z m).1) hzmono hzpos hzbdd hzp ε hε
+    hseq.2 (fun m ↦ (z m).val) hzmono hzpos hzbdd hzp ε hε
   refine ⟨y, hypos, ?_, hyp⟩
-  have hd_upper : ∀ m, (d m).1 ≤ y := fun m ↦ (hd_le_z m).trans (hyupper m)
-  have hclosed : IsClosed {a : ↥A | a.1 ≤ y} :=
+  have hd_upper : ∀ m, (d m).val ≤ y := fun m ↦ (hd_le_z m).trans (hyupper m)
+  have hclosed : IsClosed {a : ↥A | a.val ≤ y} :=
     isClosed_Iic.preimage continuous_subtypeVal
-  have hclosure : closure (Set.range d) ⊆ {a : ↥A | a.1 ≤ y} := by
+  have hclosure : closure (Set.range d) ⊆ {a : ↥A | a.val ≤ y} := by
     apply closure_minimal
     · rintro _ ⟨m, rfl⟩
       exact hd_upper m

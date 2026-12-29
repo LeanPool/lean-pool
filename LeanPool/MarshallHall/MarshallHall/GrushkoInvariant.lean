@@ -40,7 +40,7 @@ variable {G H : Type u} [Group G] [Group H]
 /-- Identifies packaged arrows of a rose with its explicitly indexed oriented edges. -/
 def roseAllArrowEquiv {n : ℕ} (w : Fin n → List (Sum G H)) :
     AllArrow (V := RoseVertex w) ≃ RoseEdge w :=
-  { toFun := fun e => e.2.2.1
+  { toFun := fun e => e.2.2.val
     invFun := fun e =>
       ⟨roseEdgeSource e, roseEdgeTarget e, ⟨e, rfl, rfl⟩⟩
     left_inv := by

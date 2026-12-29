@@ -232,10 +232,15 @@ theorem neg_ofSets (s t : Set G) [Small s] [Small t] : -!{s | t} = !{-t | -s} :=
 @[simp]
 theorem neg_ofSets_const (s : Set G) [Small s] :
     -!{fun _ ↦ s} = !{fun _ ↦ -s} := by
-  rw [ofSets_eq_ofSets_cases, ofSets_eq_ofSets_cases]
-  simp only [Player.cases, neg_ofSets, ofSets_inj']
-  funext p
-  cases p <;> rfl
+  rw [show !{fun _ ↦ s} = !{s | s} by
+    apply ofSets_inj'.2
+    funext p
+    cases p <;> rfl,
+    show !{fun _ ↦ -s} = !{-s | -s} by
+      apply ofSets_inj'.2
+      funext p
+      cases p <;> rfl]
+  exact neg_ofSets s s
 
 instance : NegZeroClass G where
   neg_zero := by simp only [zero_def, neg_ofSets_const, Set.neg_empty]
@@ -583,8 +588,18 @@ theorem ofSets_add_ofSets' (st₁ st₂ : Player → Set G)
     [Small (st₁ .left)] [Small (st₂ .left)] [Small (st₁ .right)] [Small (st₂ .right)] :
     !{st₁} + !{st₂} =
       !{fun p ↦ (· + !{st₂}) '' st₁ p ∪ (!{st₁} + ·) '' st₂ p} := by
-  rw [ofSets_eq_ofSets_cases, ofSets_eq_ofSets_cases st₂, ofSets_eq_ofSets_cases (fun _ ↦ _ ∪ _),
-    ofSets_add_ofSets]
+  rw [show !{st₁} = !{st₁ .left | st₁ .right} by
+    apply ofSets_inj'.2
+    funext p
+    cases p <;> rfl,
+    show !{st₂} = !{st₂ .left | st₂ .right} by
+      apply ofSets_inj'.2
+      funext p
+      cases p <;> rfl]
+  apply Eq.trans (ofSets_add_ofSets _ _ _ _)
+  apply (ofSets_inj').2
+  funext p
+  cases p <;> rfl
 
 theorem natCast_add_one_ofSets {n : ℕ} : ((n + 1 : ℕ) : G) = !{{(n : G)} | ∅} := by
   induction n with

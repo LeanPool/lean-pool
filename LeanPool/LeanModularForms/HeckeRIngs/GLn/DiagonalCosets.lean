@@ -58,7 +58,8 @@ this is a junk value that simplifies the API by avoiding an explicit positivity 
 noncomputable def diagMat (a : Fin n → ℕ) : GL (Fin n) ℚ :=
   if h : ∀ i, 0 < a i then
     GeneralLinearGroup.mkOfDetNeZero (Matrix.diagonal (fun i => (a i : ℚ)))
-      (by exact natDiagDetNeZero n a h)
+      (Matrix.det_diagonal.trans_ne
+        (ne_of_gt (Finset.prod_pos fun i _ => Nat.cast_pos.mpr (h i))))
   else 1
 
 @[simp] lemma diagMat_val (a : Fin n → ℕ) (ha : ∀ i, 0 < a i) :
@@ -110,7 +111,7 @@ end HeckeDiagonal
 
 /-- The divisibility chain condition `a₁ | a₂ | ... | aₙ` for positive integer sequences. -/
 def DivChain (a : Fin n → ℕ) : Prop :=
-  ∀ (i : ℕ) (hi : i + 1 < n), a ⟨i, by omega⟩ ∣ a ⟨i + 1, hi⟩
+  ∀ (i : ℕ) (hi : i + 1 < n), a ⟨i, Nat.lt_of_succ_lt hi⟩ ∣ a ⟨i + 1, hi⟩
 
 lemma divChain_const (c : ℕ) : DivChain n (fun _ => c) :=
   fun _ _ => dvd_refl _

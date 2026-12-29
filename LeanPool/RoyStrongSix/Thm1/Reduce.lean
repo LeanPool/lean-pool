@@ -251,7 +251,7 @@ theorem basic_small {Y : Submodule ℚ (E d0 d1)} {W V : Submodule ℂ (E d0 d1)
       rw [← hx, PsiC_incl,
         show psiK h0 x = 0 by rw [← LinearMap.mem_ker, ker_psiK]; exact hxh, map_zero]
     · funext k
-      exact absurd k.2 (by omega)
+      exact absurd k.isLt (by omega)
   have hYs : Y.map (s.restrictScalars ℚ) = ⊥ := by
     rw [eq_bot_iff]
     rintro _ ⟨y, hy, rfl⟩
@@ -288,7 +288,7 @@ theorem basic_small {Y : Submodule ℚ (E d0 d1)} {W V : Submodule ℂ (E d0 d1)
     have hfst : Function.Injective
         (LinearMap.fst ℂ (Fin (d0 - finrank Qb h0) → ℂ) (Fin (finrank ℚ ↥U0) → ℂ)) := by
       intro a b hab
-      refine Prod.ext hab (funext fun k => absurd k.2 (by omega))
+      refine Prod.ext hab (funext fun k => absurd k.isLt (by omega))
     rw [(Submodule.equivMapOfInjective _ hfst (V.map s)).finrank_eq, hV0def, ← Submodule.map_comp,
       ← Submodule.map_comp]
     rfl

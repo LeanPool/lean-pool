@@ -24,7 +24,7 @@ namespace Hilbert16
 
 /- Compare in the original state coordinate, so competitors need not be positive. -/
 private theorem eqOn_exp_of_normalized_ode
-    {Q : Type*} [NormedAddCommGroup Q] [NormedSpace ℝ Q] [FiniteDimensional ℝ Q]
+    {Q : Type*} [NormedAddCommGroup Q] [NormedSpace ℝ Q]
     (Ω : Set (Q × ℝ × ℝ)) (hΩ : IsOpen Ω) (E : Q → ℝ → ℝ → ℝ)
     (hE : ContDiffOn ℝ ∞ (fun z : Q × ℝ × ℝ ↦ E z.1 z.2.1 z.2.2) Ω)
     (p : Q) (r s : ℝ) (hs : 0 < s) (hs1 : s ≤ 1) (z φ : ℝ → ℝ)

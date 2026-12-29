@@ -24,34 +24,34 @@ namespace LeanPool.PoincareThreeBody
 
 /-- Interior first actions whose semimajor axis lies in the collision band. -/
 abbrev CollisionBandInteriorPositiveAction (eccentricity : ℝ) :=
-  {action : InteriorPositiveAction eccentricity // 1 / 2 < action.1.1 ^ 2}
+  {action : InteriorPositiveAction eccentricity // 1 / 2 < action.val.val ^ 2}
 
 /-- Positive rational resonances restricted to the collision band. -/
 def resonantCollisionBandActions (eccentricity : ℝ) :
     Set (CollisionBandInteriorPositiveAction eccentricity) :=
   {action | ∃ p q : ℕ, 0 < p ∧ 0 < q ∧
-    action.1.1.1 = resonantFirstAction p q}
+    action.val.val.val = resonantFirstAction p q}
 
 theorem resonantCollisionBandActions_dense (eccentricity : ℝ) :
     Dense (resonantCollisionBandActions eccentricity) := by
   refine (Subtype.dense_iff
-    (s := {candidate : InteriorPositiveAction eccentricity | 1 / 2 < candidate.1.1 ^ 2})
+    (s := {candidate : InteriorPositiveAction eccentricity | 1 / 2 < candidate.val.val ^ 2})
     (t := resonantCollisionBandActions eccentricity)).mpr ?_
   intro action haction
   have hopen : IsOpen
-      {candidate : InteriorPositiveAction eccentricity | 1 / 2 < candidate.1.1 ^ 2} :=
+      {candidate : InteriorPositiveAction eccentricity | 1 / 2 < candidate.val.val ^ 2} :=
     isOpen_lt continuous_const ((continuous_subtypeVal.comp continuous_subtypeVal).pow 2)
   have hclosure := (resonantInteriorPositiveActions_dense eccentricity).open_subset_closure_inter
     hopen haction
   have himage :
       ((↑) : CollisionBandInteriorPositiveAction eccentricity →
           InteriorPositiveAction eccentricity) '' resonantCollisionBandActions eccentricity =
-        {candidate : InteriorPositiveAction eccentricity | 1 / 2 < candidate.1.1 ^ 2} ∩
+        {candidate : InteriorPositiveAction eccentricity | 1 / 2 < candidate.val.val ^ 2} ∩
           resonantInteriorPositiveActions eccentricity := by
     ext candidate
     constructor
     · rintro ⟨bandAction, hresonant, rfl⟩
-      exact ⟨bandAction.2, hresonant⟩
+      exact ⟨bandAction.property, hresonant⟩
     · rintro ⟨hband, hresonant⟩
       exact ⟨⟨candidate, hband⟩, hresonant, rfl⟩
   have hclosures := congrArg closure himage
@@ -67,9 +67,9 @@ theorem IsFirstIntegralFamily.wedge_leadingActionDifferential_eq_zero_at_collisi
     (eccentricity : AdmissibleResonantEccentricity p q) :
     wedge (delaunayFrequency (resonantFirstAction p q))
       (leadingActionDifferential F
-        (fixedEccentricityAction eccentricity.1 (resonantFirstAction p q))) = 0 := by
+        (fixedEccentricityAction eccentricity.val (resonantFirstAction p q))) = 0 := by
   let actionCurve : AdmissibleResonantEccentricity p q → ActionSpace :=
-    fun candidate ↦ fixedEccentricityAction candidate.1 (resonantFirstAction p q)
+    fun candidate ↦ fixedEccentricityAction candidate.val (resonantFirstAction p q)
   let differential : AdmissibleResonantEccentricity p q → ActionSpace :=
     fun candidate ↦ leadingActionDifferential F (actionCurve candidate)
   have hactionCurve : Continuous actionCurve := by
@@ -80,16 +80,16 @@ theorem IsFirstIntegralFamily.wedge_leadingActionDifferential_eq_zero_at_collisi
     intro candidate
     have hfirstAction := resonantFirstAction_pos hp hq
     have haction : actionCurve candidate ∈ ProgradeEllipticActions := by
-      exact ⟨angularActionFromEccentricity_pos hfirstAction candidate.2.1
-          candidate.2.2.1,
-        angularActionFromEccentricity_lt_firstAction hfirstAction candidate.2.1⟩
-    have heRecover : eccentricityFromActions (actionCurve candidate) = candidate.1 :=
+      exact ⟨angularActionFromEccentricity_pos hfirstAction candidate.property.1
+          candidate.property.2.1,
+        angularActionFromEccentricity_lt_firstAction hfirstAction candidate.property.1⟩
+    have heRecover : eccentricityFromActions (actionCurve candidate) = candidate.val :=
       eccentricityFromActions_angularActionFromEccentricity hfirstAction
-        candidate.2.1.le candidate.2.2.1
+        candidate.property.1.le candidate.property.2.1
     have hapoapsis : (actionCurve candidate) 0 ^ 2 *
         (1 + eccentricityFromActions (actionCurve candidate)) < 1 := by
       rw [heRecover]
-      exact candidate.2.2.2
+      exact candidate.property.2.2
     exact (IsJointlyAnalytic.continuousAt_leadingActionDifferential
       hδ hanalytic haction hapoapsis).comp hactionCurve.continuousAt
   apply wedge_eq_zero_of_dense_resonances
@@ -100,8 +100,8 @@ theorem IsFirstIntegralFamily.wedge_leadingActionDifferential_eq_zero_at_collisi
     rcases hcandidate with ⟨orientation, haverage⟩
     have horthogonal :=
       IsFirstIntegralFamily.resonantLeadingDifferential_orthogonal
-        hδ hanalytic hfirstIntegral hp hq candidate.2.1 candidate.2.2.1
-          candidate.2.2.2 haverage
+        hδ hanalytic hfirstIntegral hp hq candidate.property.1 candidate.property.2.1
+          candidate.property.2.2 haverage
     apply wedge_eq_zero_of_resonance (resonanceVector_ne_zero hp)
       (resonantFirstAction_is_resonant hp hq)
     simpa [differential, actionCurve, fixedEccentricityAction,
@@ -116,21 +116,21 @@ theorem IsFirstIntegralFamily.wedge_leadingActionDifferential_eq_zero_on_collisi
     {eccentricity : ℝ} (heccentricity : 0 < eccentricity)
     (heccentricityOne : eccentricity < 1)
     (action : CollisionBandInteriorPositiveAction eccentricity) :
-    wedge (delaunayFrequency action.1.1.1)
+    wedge (delaunayFrequency action.val.val.val)
       (leadingActionDifferential F
-        (fixedEccentricityAction eccentricity action.1.1.1)) = 0 := by
+        (fixedEccentricityAction eccentricity action.val.val.val)) = 0 := by
   let frequency : CollisionBandInteriorPositiveAction eccentricity → ActionSpace :=
-    fun candidate ↦ delaunayFrequency candidate.1.1.1
+    fun candidate ↦ delaunayFrequency candidate.val.val.val
   let differential : CollisionBandInteriorPositiveAction eccentricity → ActionSpace :=
     fun candidate ↦ leadingActionDifferential F
-      (fixedEccentricityAction eccentricity candidate.1.1.1)
+      (fixedEccentricityAction eccentricity candidate.val.val.val)
   have hfrequency : Continuous frequency :=
     (continuous_delaunayFrequencyOnPositive.comp continuous_subtypeVal).comp
       continuous_subtypeVal
   have hdifferential : Continuous differential := by
     rw [continuous_iff_continuousAt]
     intro candidate
-    let interiorCandidate : InteriorPositiveAction eccentricity := candidate.1
+    let interiorCandidate : InteriorPositiveAction eccentricity := candidate.val
     have hbase := IsJointlyAnalytic.continuous_leadingActionDifferentialAtEccentricity
       hδ hanalytic heccentricity heccentricityOne
     exact hbase.continuousAt.comp continuousAt_subtypeVal
@@ -139,10 +139,10 @@ theorem IsFirstIntegralFamily.wedge_leadingActionDifferential_eq_zero_on_collisi
   intro resonant hresonant
   rcases hresonant with ⟨p, q, hp, hq, hfirst⟩
   have haxisHalf : 1 / 2 < resonantSemimajorAxis p q := by
-    simpa [resonantSemimajorAxis, ← hfirst] using resonant.2
+    simpa [resonantSemimajorAxis, ← hfirst] using resonant.property
   have hapoapsis : resonantFirstAction p q ^ 2 * (1 + eccentricity) < 1 := by
     rw [← hfirst]
-    exact resonant.1.2
+    exact resonant.val.property
   have haxisOne : resonantSemimajorAxis p q < 1 := by
     have hfactor : 1 < 1 + eccentricity := by linarith
     have hstrict : resonantFirstAction p q ^ 2 <

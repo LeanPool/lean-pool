@@ -187,7 +187,8 @@ theorem timeDerivativeOfFirstChaos_apply (hB : IsPreBrownianReal B P)
 /-- On a simple tensor `1_A • J₁ g` the time derivative is `(t, ω) ↦ g t · 1_A ω`. -/
 theorem timeDerivativeOfFirstChaos_indicatorConstLp (hB : IsPreBrownianReal B P)
     (A : FiniteMeasurableSet P) (g : Lp ℝ 2 nonnegativeLebesgueMeasure) :
-    timeDerivativeOfFirstChaos hB (indicatorConstLp 2 A.2.1 A.2.2 (wienerIntegralEquiv hB g)) =
+    timeDerivativeOfFirstChaos hB (indicatorConstLp 2 A.property.1 A.property.2
+        (wienerIntegralEquiv hB g)) =
       tensorLp A g := by
   rw [timeDerivativeOfFirstChaos_apply, compLpₗᵢ_indicatorConstLp]
   change fubiniLift (indicatorLp A ((wienerIntegralEquiv hB).symm (wienerIntegralEquiv hB g))) = _
@@ -199,7 +200,7 @@ theorem inner_timeDerivativeOfFirstChaos_tensorLp (hB : IsPreBrownianReal B P)
     (U : Lp (firstChaos hB) 2 P) (A : FiniteMeasurableSet P)
     (g : Lp ℝ 2 nonnegativeLebesgueMeasure) :
     ⟪timeDerivativeOfFirstChaos hB U, tensorLp A g⟫_ℝ =
-      ∫ ω in A.1, ⟪wienerIntegral hB g, (U ω : RandomL2 P)⟫_ℝ ∂P := by
+      ∫ ω in A.val, ⟪wienerIntegral hB g, (U ω : RandomL2 P)⟫_ℝ ∂P := by
   rw [timeDerivativeOfFirstChaos_apply, inner_fubiniLift_tensorLp]
   apply integral_congr_ae
   filter_upwards [ae_restrict_of_ae
@@ -241,7 +242,7 @@ theorem firstChaos_le_space (hB : IsPreBrownianReal B P) (L : ℝ≥0 → Strong
   rw [Submodule.span_le]
   rintro _ ⟨t, rfl⟩
   rw [brownianLp_eq_ofDual hB L hL t]
-  exact (ofDual P (L t)).2
+  exact (ofDual P (L t)).property
 
 /-- **The contract's time derivative**, given the identification of the Cameron--Martin space with
 the first chaos: `L²(P; Space P) → L²(ℝ≥0 × W)`, an isometry. -/
@@ -269,7 +270,7 @@ of `σ(B) = ⊤`, hence of itself, hence zero. -/
 theorem brownianLp_mem_space (hB : IsPreBrownianReal B P) (L : ℝ≥0 → StrongDual ℝ W)
     (hL : ∀ t w, B t w = L t w) (t : ℝ≥0) : brownianLp hB t ∈ Space P := by
   rw [brownianLp_eq_ofDual hB L hL t]
-  exact (ofDual P (L t)).2
+  exact (ofDual P (L t)).property
 
 /-- The finite Gaussian vector `(Z, (B i)_{i ∈ I})` attached to `Z ∈ Space P`. -/
 noncomputable def spaceVector (B : ℝ≥0 → W → ℝ) (Z : RandomL2 P) (I : Finset ℝ≥0) (w : W) :
@@ -401,8 +402,8 @@ theorem indep_comap_processMeasurableSpace (hB : IsPreBrownianReal B P)
       ⨆ i : I, MeasurableSpace.comap (B i) (borel ℝ) := by
     intro I J
     refine ⟨I ∪ J, ?_, ?_⟩
-    · exact iSup_le fun i ↦ le_iSup_of_le ⟨i.1, Finset.mem_union_left _ i.2⟩ le_rfl
-    · exact iSup_le fun i ↦ le_iSup_of_le ⟨i.1, Finset.mem_union_right _ i.2⟩ le_rfl
+    · exact iSup_le fun i ↦ le_iSup_of_le ⟨i.val, Finset.mem_union_left _ i.property⟩ le_rfl
+    · exact iSup_le fun i ↦ le_iSup_of_le ⟨i.val, Finset.mem_union_right _ i.property⟩ le_rfl
   have hmeas : ∀ t, Measurable (B t) := fun t ↦ by
     have : B t = fun w ↦ L t w := funext (hL t)
     rw [this]

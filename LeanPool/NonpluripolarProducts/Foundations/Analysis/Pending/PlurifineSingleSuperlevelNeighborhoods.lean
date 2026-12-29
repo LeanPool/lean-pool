@@ -52,7 +52,7 @@ private theorem ordinary_open_sublevel {f : ComplexModel n → ℝ}
     (hf : PlurisubharmonicOn (fun z => (f z : EReal)) Ω) (b : ℝ) :
     IsOpen {z : Ω | f z.val < b} := by
   have hsc : UpperSemicontinuousOn (fun z : Ω => (f z.val : EReal)) univ :=
-    hf.upperSemicontinuousOn.comp continuous_subtype_val.continuousOn
+    hf.upperSemicontinuousOn.comp continuous_subtypeVal.continuousOn
       (fun z _ => z.property)
   convert (upperSemicontinuousOn_univ_iff.mp hsc).isOpen_preimage (b : EReal) using 1
   ext z

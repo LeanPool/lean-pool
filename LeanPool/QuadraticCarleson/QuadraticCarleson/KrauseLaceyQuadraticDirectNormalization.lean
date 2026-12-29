@@ -104,14 +104,14 @@ theorem localizedTailMaximal_smul
   unfold localizedTailMaximal
   calc
     (⨆ ell : {ell : ℤ // ell₀ ≤ ell},
-        ‖localizedTailAction scale S (L0Infinity.smul c f) ell.1 x‖ₑ) =
+        ‖localizedTailAction scale S (L0Infinity.smul c f) ell.val x‖ₑ) =
         ⨆ ell : {ell : ℤ // ell₀ ≤ ell},
-          ‖c‖ₑ * ‖localizedTailAction scale S f ell.1 x‖ₑ := by
+          ‖c‖ₑ * ‖localizedTailAction scale S f ell.val x‖ₑ := by
       apply iSup_congr
       intro ell
-      rw [localizedTailAction_smul c scale S f ell.1 x, eNorm_mul]
+      rw [localizedTailAction_smul c scale S f ell.val x, eNorm_mul]
     _ = ‖c‖ₑ * ⨆ ell : {ell : ℤ // ell₀ ≤ ell},
-          ‖localizedTailAction scale S f ell.1 x‖ₑ :=
+          ‖localizedTailAction scale S f ell.val x‖ₑ :=
       (ENNReal.mul_iSup _ _).symm
 
 

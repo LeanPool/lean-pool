@@ -521,7 +521,7 @@ theorem indepExpect_fourier_pow_le (μ : ι → ℕ → ℝ) (L : Finset (Finset
       mul_smul_comm, mul_one]
   have hβ : ∀ (p : Fin N → Finset ι) i,
       (∑ l, ∑ j ∈ p l, Finsupp.single j 1 : ι →₀ ℕ) i ≤ N := fun p i ↦ by
-    rw [Finset.sum_apply']
+    rw [sum_apply]
     simp only [Finsupp.finset_sum_single_one_apply]
     calc ∑ l, (if i ∈ p l then 1 else 0) ≤ ∑ _l : Fin N, 1 :=
           sum_le_sum fun l _ ↦ by split_ifs <;> simp

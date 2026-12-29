@@ -70,7 +70,7 @@ private theorem half_mobius_target_cover {M : Type*} [TopologicalSpace M]
     push Not at hy
     refine ⟨?_, fun h => absurd h (not_le.2 hy)⟩
     have hy0 : (0 : ℝ) < (y : ℝ) := lt_trans (half_pos hμR) hy
-    have hy1 : (y : ℝ) ≤ 1 := y.2.2
+    have hy1 : (y : ℝ) ≤ 1 := y.property.2
     -- the point `w := k/y - k` of `a.target` mapping to `y`
     have hknn : (k : ℝ) ≤ (k : ℝ) / (y : ℝ) := by
       rw [le_div_iff₀ hy0]

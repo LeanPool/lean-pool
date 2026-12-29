@@ -329,7 +329,7 @@ theorem exists_eisenstein_generator (n : ℕ) (hn : 0 < n)
   -- the adjoin recovers `L`
   have hxL : x ∈ L := by
     rw [hx]
-    exact ξL.2
+    exact ξL.property
   have hle : IntermediateField.adjoin K {x} ≤ L := by
     rw [IntermediateField.adjoin_le_iff]
     simpa using hxL
@@ -439,7 +439,7 @@ private theorem norm_derivative_core {π : 𝒪[K]} (hπ : Irreducible π) {x : 
       Polynomial.aeval ξ (Polynomial.derivative g) = ξ ^ (n - 1) * w := by
     have := hYmem
     rwa [Ideal.span_singleton_pow, Ideal.mem_span_singleton] at this
-  have hWint : IsIntegral 𝒪[K] ((w : ↥L')) := w.2
+  have hWint : IsIntegral 𝒪[K] ((w : ↥L')) := w.property
   obtain ⟨W, hWeq⟩ := IsIntegrallyClosed.isIntegral_iff.mp
     (Algebra.isIntegral_norm K (R := 𝒪[K]) hWint)
   -- the norm of the generator

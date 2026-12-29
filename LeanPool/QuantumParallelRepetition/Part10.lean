@@ -155,10 +155,10 @@ theorem unconditionalSelectedGaugeRetainedPOVMNaturality_effect
   rcases p with ⟨⟨φ, i⟩, k⟩
   rcases q with ⟨⟨ψ, j⟩, l⟩
   by_cases phase : φ = ψ <;> by_cases work : k = l <;>
-    simp only [physical8SelectedGlobalTargetWorkEquiv, unitaryConjugatePOVM, mul_assoc, phase,
-      work, directDSVActualReindexedRetainedPOVM_effect, Equiv.coe_fn_mk, Matrix.mul_apply,
+    simp only [physical8SelectedGlobalTargetWorkEquiv_apply, unitaryConjugatePOVM_effect,
+      phase, work, directDSVActualReindexedRetainedPOVM_effect, Matrix.mul_apply,
       conjTranspose_apply, RCLike.star_def, ↓reduceIte, mul_one, Prod.mk.injEq, ite_and, mul_ite,
-      mul_zero, ite_mul, zero_mul, Fintype.sum_sigma, eq_comm, sum_ite_irrel, sum_ite_eq',
+      mul_zero, zero_mul, Fintype.sum_sigma, eq_comm, sum_ite_irrel, sum_ite_eq',
       mem_univ, sum_const_zero, Fintype.sum_prod_type,
       unconditionalMixedConjugateSigmaAtomLift_apply, sum_ite_eq, and_true, and_false, map_zero,
       ite_self, and_self]

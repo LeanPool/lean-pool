@@ -207,7 +207,8 @@ theorem exists_orthonormal_forms [Fintype ι] [DecidableEq ι] (t : ℕ) :
     refine gaussianExpect_mul_self_pos fun h0 ↦ hx (_root_.funext fun α ↦ ?_)
     have h := congrArg (fun p : MvPolynomial ι ℝ ↦ p.coeff (α : ι →₀ ℕ)) h0
     simp only [coeff_sum, coeff_C_mul, v, coeff_monomial, AddMonoidAlgebra.coeff_zero] at h
-    rwa [sum_eq_single α (fun β _ hβ ↦ by rw [ite_eq_right fun h ↦ hβ (Subtype.ext h), mul_zero])
+    rwa [sum_eq_single α
+      (fun β _ hβ ↦ by rw [ite_eq_right fun h ↦ hβ (Subtype.ext h.symm), mul_zero])
       (by simp), ite_eq_left rfl, mul_one] at h
   obtain ⟨q, horth, hqv, hvq⟩ := exists_orthonormal (gaussianExpect ι) v hpos
   choose y hy using hvq
@@ -243,7 +244,8 @@ theorem exists_orthonormal_le [Finite ι] [DecidableEq ι] (ℓ : MvPolynomial �
       fun h0 ↦ hx (_root_.funext fun α ↦ ?_)
     have h := congrArg (fun p : MvPolynomial ι ℝ ↦ p.coeff (α : ι →₀ ℕ)) h0
     simp only [coeff_sum, coeff_C_mul, v, coeff_monomial, AddMonoidAlgebra.coeff_zero] at h
-    rwa [sum_eq_single α (fun β _ hβ ↦ by rw [ite_eq_right fun h ↦ hβ (Subtype.ext h), mul_zero])
+    rwa [sum_eq_single α
+      (fun β _ hβ ↦ by rw [ite_eq_right fun h ↦ hβ (Subtype.ext h.symm), mul_zero])
       (by simp), ite_eq_left rfl, mul_one] at h
   obtain ⟨q, horth, hqv, hvq⟩ := exists_orthonormal ℓ v hpos
   choose y hy using hvq

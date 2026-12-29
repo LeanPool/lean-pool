@@ -162,7 +162,7 @@ theorem exists_staircase_refinement_oscillation
   let deltas : Finset Real := Finset.univ.image delta
   have hQ : Nonempty Q := ⟨
     (((ReferenceAffineOrbitCount.selectedOrbitEquivTopSupport hp)
-      (Quotient.mk'' BarredPermutation.TopCell.evenRepresentative)).1,
+      (Quotient.mk'' BarredPermutation.TopCell.evenRepresentative)).val,
       fun _ => Equiv.refl _), ⟨0, hp.pos⟩⟩
   have hdeltas : deltas.Nonempty :=
     ⟨delta (Classical.choice hQ),

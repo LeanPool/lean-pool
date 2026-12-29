@@ -95,7 +95,7 @@ theorem norm_zeroHilbertTrunc_le_of_maximal_le
   apply (ENNReal.ofReal_le_ofReal_iff ha).mp
   rw [ofReal_norm]
   exact (le_iSup (fun δ : {δ : ℝ // 0 < δ} ↦
-    ‖quadraticHilbertTrunc 0 δ.1 f x‖ₑ) ⟨ε, hε⟩).trans hmax
+    ‖quadraticHilbertTrunc 0 δ.val f x‖ₑ) ⟨ε, hε⟩).trans hmax
 
 /-- A positive tail-oscillation obstruction to the Cauchy property. Its
 outer measure suffices; no measurability of the uncountable quantifiers is

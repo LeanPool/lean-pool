@@ -68,25 +68,25 @@ theorem two_mul_finsum_pairLift_toricG2_le_or_of_ncard_le_eighteen {X : Set E}
     rw [vectorSpan_eq_top_of_core (hc.core_zero hX hfull), finrank_top, h5]
   -- (a) the stress price at every facet, with `δ = 0`
   have hF : ∀ G : {G : Face X // G.rank = 5},
-      2 * toricG2 ((G.1 : Face X) : Set E) -
-          2 * (if 3 ≤ toricG2 ((G.1 : Face X) : Set E) then (1 : ℤ) else 0) ≤
-        charge ((G.1 : Face X) : Set E) := by
+      2 * toricG2 ((G.val : Face X) : Set E) -
+          2 * (if 3 ≤ toricG2 ((G.val : Face X) : Set E) then (1 : ℤ) else 0) ≤
+        charge ((G.val : Face X) : Set E) := by
     intro G
-    have hGne : ((G.1 : Face X) : Set E).Nonempty := by
-      rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff, G.2]; omega
-    have hGf : IsFaceOf ((G.1 : Face X) : Set E) X := G.1.isFaceOf
-    have hGp : PolytopeSet ((G.1 : Face X) : Set E) := hGf.polytopeSet hX
-    have hr := Face.rank_eq_finrank_vectorSpan_add_one G.1 hGne
-    have h4 : finrank ℝ (vectorSpan ℝ ((G.1 : Face X) : Set E)) = 4 := by
-      rw [G.2] at hr; omega
-    have hGX : ((G.1 : Face X) : Set E) ≠ X :=
-      G.1.coe_ne_of_rank_eq_finrank (by rw [G.2, hd]) (by omega)
+    have hGne : ((G.val : Face X) : Set E).Nonempty := by
+      rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff, G.property]; omega
+    have hGf : IsFaceOf ((G.val : Face X) : Set E) X := G.val.isFaceOf
+    have hGp : PolytopeSet ((G.val : Face X) : Set E) := hGf.polytopeSet hX
+    have hr := Face.rank_eq_finrank_vectorSpan_add_one G.val hGne
+    have h4 : finrank ℝ (vectorSpan ℝ ((G.val : Face X) : Set E)) = 4 := by
+      rw [G.property] at hr; omega
+    have hGX : ((G.val : Face X) : Set E) ≠ X :=
+      G.val.coe_ne_of_rank_eq_finrank (by rw [G.property, hd]) (by omega)
     have hB := two_mul_ncard_extremePoints_le_of_isFaceOf hX hc hGf hGX
-    have hv4 : vertexSurplus ((G.1 : Face X) : Set E) ≤ 4 := by
+    have hv4 : vertexSurplus ((G.val : Face X) : Set E) ≤ 4 := by
       simp only [vertexSurplus]; omega
-    have hδ : ¬ (vertexSurplus ((G.1 : Face X) : Set E) = 4 ∧
-        charge ((G.1 : Face X) : Set E) = 0) := fun hvu ↦
-      hD G.1 G.2 ((hGp.vertexSurplus_eq_four_and_charge_eq_zero_iff h4).1 hvu)
+    have hδ : ¬ (vertexSurplus ((G.val : Face X) : Set E) = 4 ∧
+        charge ((G.val : Face X) : Set E) = 0) := fun hvu ↦
+      hD G.val G.property ((hGp.vertexSurplus_eq_four_and_charge_eq_zero_iff h4).1 hvu)
     have hp := hGp.charge_stress_price_of_nine h4 hv4
     simp only [hδ, ↓reduceIte] at hp
     linarith
@@ -109,14 +109,14 @@ theorem two_mul_finsum_pairLift_toricG2_le_or_of_ncard_le_eighteen {X : Set E}
       | h G =>
         intro hF3 hG3
         by_contra hne
-        have hGF : ((G.1 : Face X) : Set E) ≠ F.1 := fun h ↦ hne (Quotient.sound (Or.inl h))
-        have hGnF : ((G.1 : Face X) : Set E) ≠ -((F.1 : Face X) : Set E) :=
+        have hGF : ((G.val : Face X) : Set E) ≠ F.val := fun h ↦ hne (Quotient.sound (Or.inl h))
+        have hGnF : ((G.val : Face X) : Set E) ≠ -((F.val : Face X) : Set E) :=
           fun h ↦ hne (Quotient.sound (Or.inr h))
         obtain ⟨a, ha⟩ := ApexChoice.exists_isAntipodal hX hc (by omega)
         have h2 := PolytopeSet.two_mul_toricG2_add_toricG2_le_toricTau hX hc hd ha
-          (by rw [F.2, hd]) (by rw [G.2, hd]) hGF hGnF
-        change 3 ≤ toricG2 ((F.1 : Face X) : Set E) at hF3
-        change 3 ≤ toricG2 ((G.1 : Face X) : Set E) at hG3
+          (by rw [F.property, hd]) (by rw [G.property, hd]) hGF hGnF
+        change 3 ≤ toricG2 ((F.val : Face X) : Set E) at hF3
+        change 3 ≤ toricG2 ((G.val : Face X) : Set E) at hG3
         omega
   -- (c) the sum over the nodes
   have := hX.finite_face
@@ -149,14 +149,15 @@ theorem exists_isFullFacet_of_ncard_eq_sixteen_of_fv_five_le_eighteen {X : Set E
     intro π
     induction π using Quotient.inductionOn with
     | h G =>
-      have hGf : IsFaceOf ((G.1 : Face X) : Set E) X := G.1.isFaceOf
-      have hGX : ((G.1 : Face X) : Set E) ≠ X :=
-        G.1.coe_ne_of_rank_eq_finrank (by rw [G.2, hd]) (by omega)
+      have hGf : IsFaceOf ((G.val : Face X) : Set E) X := G.val.isFaceOf
+      have hGX : ((G.val : Face X) : Set E) ≠ X :=
+        G.val.coe_ne_of_rank_eq_finrank (by rw [G.property, hd]) (by omega)
       have hB := two_mul_ncard_extremePoints_le_of_isFaceOf hX hc hGf hGX
-      have hne : 2 * (extremePoints ℝ ((G.1 : Face X) : Set E)).ncard ≠
+      have hne : 2 * (extremePoints ℝ ((G.val : Face X) : Set E)).ncard ≠
           (extremePoints ℝ X).ncard := fun h ↦
-        hno' G.1 (isFullFacet_of_two_mul_ncard_extremePoints_eq hX hfull hc (by rw [G.2, h5]) h)
-      change vertexSurplus ((G.1 : Face X) : Set E) ≤ 2
+        hno' G.val (isFullFacet_of_two_mul_ncard_extremePoints_eq hX hfull hc (by rw [G.property,
+                                                                                    h5]) h)
+      change vertexSurplus ((G.val : Face X) : Set E) ≤ 2
       simp only [vertexSurplus]
       omega
   have := hX.finite_face

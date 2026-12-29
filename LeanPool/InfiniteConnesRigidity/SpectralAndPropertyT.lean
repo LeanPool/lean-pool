@@ -2990,7 +2990,7 @@ def characterVectorFunctionalLinear
   toFun f :=
     (inner ℂ x ((calculus (characterRealComplexification f)) x)).re
   map_add' f g := by
-    simp only [characterRealComplexification_add, map_add, add_apply, CStarModule.inner_add_right,
+    simp only [characterRealComplexification_add, map_add, add_apply, inner_add_right,
       Complex.add_re]
   map_smul' r f := by
     rw [characterRealComplexification_smul, map_smul]

@@ -686,7 +686,7 @@ theorem hasSum_wienerChaos (hB : IsPreBrownianReal B P) (htotal : IsWienerTotal 
     (F : RandomL2 P) :
     HasSum
       (fun n : ℕ =>
-        ((wienerChaosEquiv hB htotal F) n).1)
+        ((wienerChaosEquiv hB htotal F) n).val)
       F := by
   simpa [wienerChaosEquiv] using
     (wienerChaos_isHilbertSum_of_total hB htotal).hasSum_linearIsometryEquiv_symm

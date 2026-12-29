@@ -11,6 +11,7 @@ public import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
 import Mathlib.GroupTheory.FiniteAbelian.Basic
 import Mathlib.LinearAlgebra.Dimension.Torsion.Basic
 import Mathlib.LinearAlgebra.Dimension.Torsion.Finite
+import Mathlib.NumberTheory.Padics.PadicVal.Basic
 
 /-!
 # Hilbert's theorem 92
@@ -116,8 +117,8 @@ lemma lemma2 [Module A G] (S : systemOfUnits p G s) (hs : S.IsFundamental)
       have : i = j ↔ j ∉ Set.range (Fin.succAbove i) := by simp [@eq_comm _ i]
       split_ifs with hij
       · rw [Finsupp.mapDomain_of_notMem_range, zero_add, hij]
-        rwa [← this]
-      · obtain ⟨j, rfl⟩ := not_imp_comm.mp this.mpr hij
+        exact this.mp hij.symm
+      · obtain ⟨j, rfl⟩ := not_imp_comm.mp this.mpr (Ne.symm hij)
         rw [Finsupp.mapDomain_apply_of_injective Fin.succAbove_right_injective, add_zero,
           Finsupp.comapDomain_apply]
     have := S'.isMaximal p hp G hf

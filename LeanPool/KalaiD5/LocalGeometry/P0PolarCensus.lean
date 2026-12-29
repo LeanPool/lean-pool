@@ -87,54 +87,56 @@ theorem exists_unique_edge_edgeDefect_pos_of_flagDefect_eq_one (hX : PolytopeSet
   have := hX.finite_face
   have := Fintype.ofFinite {K : Face X // K.rank = 2}
   -- every edge has nonnegative defect
-  have hnn : ∀ K : {K : Face X // K.rank = 2}, 0 ≤ edgeDefect X (K.1 : Set E) := by
+  have hnn : ∀ K : {K : Face X // K.rank = 2}, 0 ≤ edgeDefect X (K.val : Set E) := by
     intro K
-    obtain ⟨v, hv', w, -, -, hK⟩ := (Face.rank_eq_two_iff hX K.1).1 K.2
+    obtain ⟨v, hv', w, -, -, hK⟩ := (Face.rank_eq_two_iff hX K.val).1 K.property
     rw [hK]
-    exact hX.edgeDefect_nonneg h4 hv' ⟨K.1, K.2, hK⟩
+    exact hX.edgeDefect_nonneg h4 hv' ⟨K.val, K.property, hK⟩
   have hsum := hX.finsum_edgeDefect h4
   rw [finsum_eq_sum_of_fintype, hz] at hsum
   -- the positive-defect edge
-  obtain ⟨K₀, hK₀⟩ : ∃ K₀ : {K : Face X // K.rank = 2}, 0 < edgeDefect X (K₀.1 : Set E) := by
+  obtain ⟨K₀, hK₀⟩ : ∃ K₀ : {K : Face X // K.rank = 2}, 0 < edgeDefect X (K₀.val : Set E) := by
     by_contra h
     simp only [not_exists, not_lt] at h
-    have : ∑ K : {K : Face X // K.rank = 2}, edgeDefect X (K.1 : Set E) ≤ 0 :=
+    have : ∑ K : {K : Face X // K.rank = 2}, edgeDefect X (K.val : Set E) ≤ 0 :=
       Finset.sum_nonpos fun K _ ↦ h K
     omega
-  have hother : ∀ K : {K : Face X // K.rank = 2}, K ≠ K₀ → edgeDefect X (K.1 : Set E) = 0 := by
+  have hother : ∀ K : {K : Face X // K.rank = 2}, K ≠ K₀ → edgeDefect X (K.val : Set E) = 0 := by
     intro K hK
-    have := Finset.add_le_sum (f := fun K : {K : Face X // K.rank = 2} ↦ edgeDefect X (K.1 : Set E))
+    have := Finset.add_le_sum (f := fun K : {K : Face X // K.rank = 2} ↦ edgeDefect X
+        (K.val : Set E))
       (fun i _ ↦ hnn i) (Finset.mem_univ K) (Finset.mem_univ K₀) hK
     have := hnn K
     omega
-  have hK₀1 : edgeDefect X (K₀.1 : Set E) = 1 := by
+  have hK₀1 : edgeDefect X (K₀.val : Set E) = 1 := by
     have := Finset.single_le_sum
-      (f := fun K : {K : Face X // K.rank = 2} ↦ edgeDefect X (K.1 : Set E))
+      (f := fun K : {K : Face X // K.rank = 2} ↦ edgeDefect X (K.val : Set E))
       (fun i _ ↦ hnn i) (Finset.mem_univ K₀)
     omega
-  obtain ⟨p, hp, p', hp', hpp', hK₀s⟩ := (Face.rank_eq_two_iff hX K₀.1).1 K₀.2
+  obtain ⟨p, hp, p', hp', hpp', hK₀s⟩ := (Face.rank_eq_two_iff hX K₀.val).1 K₀.property
   -- the endpoints have label `(1, 1)`, by the corner identity
-  have hend : ∀ x ∈ extremePoints ℝ X, x ∈ (K₀.1 : Set E) →
+  have hend : ∀ x ∈ extremePoints ℝ X, x ∈ (K₀.val : Set E) →
       (degreeExcess X x, facetExcess X x) = (1, 1) := by
     intro x hx hxK
     have hc := hX.two_mul_facetExcess_sub_degreeExcess h4 hx
     have := Fintype.ofFinite {K : Face X // K.rank = 2 ∧ x ∈ (K : Set E)}
     rw [finsum_eq_sum_of_fintype] at hc
     have hge : 1 ≤ ∑ K : {K : Face X // K.rank = 2 ∧ x ∈ (K : Set E)},
-        edgeDefect X (K.1 : Set E) := by
+        edgeDefect X (K.val : Set E) := by
       have := Finset.single_le_sum
-        (f := fun K : {K : Face X // K.rank = 2 ∧ x ∈ (K : Set E)} ↦ edgeDefect X (K.1 : Set E))
-        (fun i _ ↦ hnn ⟨i.1, i.2.1⟩) (Finset.mem_univ ⟨K₀.1, K₀.2, hxK⟩)
+        (f := fun K : {K : Face X // K.rank = 2 ∧ x ∈ (K : Set E)} ↦ edgeDefect X (K.val : Set E))
+        (fun i _ ↦ hnn ⟨i.val, i.property.1⟩) (Finset.mem_univ ⟨K₀.val, K₀.property, hxK⟩)
       simp only at this
       omega
     have hl := hX.label_mem_of_facetSurplus_le_two h4 he hnp hx
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Prod.mk.injEq] at hl ⊢
     omega
-  have hpK : p ∈ (K₀.1 : Set E) := hK₀s ▸ left_mem_segment ℝ p p'
-  have hp'K : p' ∈ (K₀.1 : Set E) := hK₀s ▸ right_mem_segment ℝ p p'
+  have hpK : p ∈ (K₀.val : Set E) := hK₀s ▸ left_mem_segment ℝ p p'
+  have hp'K : p' ∈ (K₀.val : Set E) := hK₀s ▸ right_mem_segment ℝ p p'
   obtain ⟨c11, -, -⟩ := hX.ncard_label_of_facetSurplus_le_two h4 he hnp
   rw [hz] at c11
-  refine ⟨p, hp, p', hp', hpp', ⟨K₀.1, K₀.2, hK₀s⟩, by rw [← hK₀s]; exact hK₀1, hend p hp hpK,
+  refine ⟨p, hp, p', hp', hpp', ⟨K₀.val, K₀.property, hK₀s⟩, by rw [← hK₀s]; exact hK₀1,
+      hend p hp hpK,
     hend p' hp' hp'K, ?_, ?_⟩
   · intro K hK hKs
     refine hother ⟨K, hK⟩ fun h ↦ hKs ?_

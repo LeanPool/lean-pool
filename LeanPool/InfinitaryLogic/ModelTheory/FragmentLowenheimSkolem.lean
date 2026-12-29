@@ -107,7 +107,7 @@ private theorem exists_stage_of_tuple {X : Set M} {n : ℕ} (a : Fin n → lsHul
     ∃ K, ∀ i, (a i : M) ∈ (Substructure.closure L (lsStage A X K) : Set M) := by
   have hmem : ∀ i, ∃ k, (a i : M) ∈ (Substructure.closure L (lsStage A X k) : Set M) := by
     intro i
-    have h := (a i).2
+    have h := (a i).property
     have h2 : (a i : M) ∈ (lsHull A X : Set M) := h
     rw [coe_lsHull A X] at h2
     exact Set.mem_iUnion.mp h2
@@ -140,7 +140,7 @@ private def tvSlice (Y : Set M) (n : ℕ) : Type (max u v w) :=
 open Classical in
 /-- The choice map from a slice: the chosen counterexample, when one exists. -/
 private noncomputable def tvSliceWitness (Y : Set M) (n : ℕ) : tvSlice A Y n → Option M := fun q =>
-  if h : ∃ m' : M, ¬q.1.1.Realize Empty.elim (Fin.snoc q.1.2 m') then some h.choose else none
+  if h : ∃ m' : M, ¬q.val.1.Realize Empty.elim (Fin.snoc q.val.2 m') then some h.choose else none
 
 private theorem tvWitnessSet_subset_iUnion (Y : Set M) :
     tvWitnessSet A Y ⊆ ⋃ n : ℕ, Option.some ⁻¹' Set.range (tvSliceWitness A Y n) := by
@@ -183,21 +183,21 @@ private theorem mk_tvSlice_le (Y : Set M) (n : ℕ) :
   have hYlift : Cardinal.lift.{max u v w} (Cardinal.mk Y)
       = Cardinal.lift.{max u v} (Cardinal.mk Y) := lift_mk_umax
   have hinj : Function.Injective (fun q : tvSlice A Y n =>
-      ((⟨q.1.1, q.2.1⟩, fun i => ⟨q.1.2 i, q.2.2 i⟩) :
+      ((⟨q.val.1, q.property.1⟩, fun i => ⟨q.val.2 i, q.property.2 i⟩) :
         {φ : L.BoundedFormulaω Empty (n + 1) //
           (⟨n, φ.all⟩ : Σ n, L.BoundedFormulaω Empty n) ∈ A.toSet} × (Fin n → Y))) := by
     intro q r h
-    have h1 : q.1.1 = r.1.1 := congrArg (fun p => (p.1 : L.BoundedFormulaω Empty (n + 1))) h
-    have h2 : q.1.2 = r.1.2 := funext fun i =>
+    have h1 : q.val.1 = r.val.1 := congrArg (fun p => (p.1 : L.BoundedFormulaω Empty (n + 1))) h
+    have h2 : q.val.2 = r.val.2 := funext fun i =>
       congrArg (fun p => (p.2 i : M)) h
     exact Subtype.ext (Prod.ext h1 h2)
   have hφle : Cardinal.mk {φ : L.BoundedFormulaω Empty (n + 1) //
       (⟨n, φ.all⟩ : Σ n, L.BoundedFormulaω Empty n) ∈ A.toSet} ≤ Cardinal.mk A.toSet := by
-    refine Cardinal.mk_le_of_injective (f := fun φ => (⟨⟨n, φ.1.all⟩, φ.2⟩ : A.toSet)) ?_
+    refine Cardinal.mk_le_of_injective (f := fun φ => (⟨⟨n, φ.val.all⟩, φ.property⟩ : A.toSet)) ?_
     intro φ ψ h
-    have h1 : (⟨n, φ.1.all⟩ : Σ n, L.BoundedFormulaω Empty n) = ⟨n, ψ.1.all⟩ :=
+    have h1 : (⟨n, φ.val.all⟩ : Σ n, L.BoundedFormulaω Empty n) = ⟨n, ψ.val.all⟩ :=
       congrArg Subtype.val h
-    have h2 : φ.1.all = ψ.1.all := eq_of_heq (Sigma.mk.injEq .. ▸ h1).2
+    have h2 : φ.val.all = ψ.val.all := eq_of_heq (Sigma.mk.injEq .. ▸ h1).2
     exact Subtype.ext (by injection h2)
   have hYle : Cardinal.mk (Fin n → Y) ≤ max Cardinal.aleph0 (Cardinal.mk Y) := by
     have hpow : Cardinal.mk (Fin n → Y) = Cardinal.mk Y ^ (n : Cardinal) := by

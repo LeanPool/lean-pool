@@ -59,14 +59,14 @@ private theorem natCard_rank_one_eq_ncard (hX : PolytopeSet X) (p : Face X → P
     Nat.card {B : Face X // B.rank = 1 ∧ p B} = {x ∈ extremePoints ℝ X | q x}.ncard := by
   rw [← Nat.card_coe_set_eq]
   symm
-  refine Nat.card_congr (Equiv.ofBijective (fun x ↦ ⟨Face.ofExtremePoint x.2.1,
-    Face.rank_ofExtremePoint x.2.1, (hpq x.1 x.2.1).2 x.2.2⟩)
+  refine Nat.card_congr (Equiv.ofBijective (fun x ↦ ⟨Face.ofExtremePoint x.property.1,
+    Face.rank_ofExtremePoint x.property.1, (hpq x.val x.property.1).2 x.property.2⟩)
     ⟨fun x y h ↦ ?_, fun B ↦ ?_⟩)
-  · have := congrArg (fun B : {B : Face X // B.rank = 1 ∧ p B} ↦ ((B.1 : Face X) : Set E)) h
+  · have := congrArg (fun B : {B : Face X // B.rank = 1 ∧ p B} ↦ ((B.val : Face X) : Set E)) h
     exact Subtype.ext (singleton_eq_singleton_iff.1 this)
-  · obtain ⟨x, hx, hB⟩ := (Face.rank_eq_one_iff hX B.1).1 B.2.1
-    have hBeq : Face.ofExtremePoint hx = B.1 := SetLike.coe_injective hB.symm
-    exact ⟨⟨x, hx, (hpq x hx).1 (hBeq ▸ B.2.2)⟩, Subtype.ext hBeq⟩
+  · obtain ⟨x, hx, hB⟩ := (Face.rank_eq_one_iff hX B.val).1 B.property.1
+    have hBeq : Face.ofExtremePoint hx = B.val := SetLike.coe_injective hB.symm
+    exact ⟨⟨x, hx, (hpq x hx).1 (hBeq ▸ B.property.2)⟩, Subtype.ext hBeq⟩
 
 /-- The faces of two equal sets. -/
 private def faceCongr {P Q : Set E} (h : P = Q) : Face P ≃o Face Q where

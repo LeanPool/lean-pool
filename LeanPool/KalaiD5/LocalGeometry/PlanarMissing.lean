@@ -201,7 +201,7 @@ private theorem exists_coord (hF : PolytopeSet F) (h0 : ∀ x : W, ∃ t : ℝ, 
 private theorem exists_face_zeroSet_eq {V : Type*} [AddCommGroup V] [Module ℝ V] (ν : ι → V)
     (Z : Set ι) (h : ∃ z ∈ depBody ν, {i | z i = 0} = Z) :
     ∃ L : {L : Face (depBody ν) // (L : Set (ι → ℝ)).Nonempty},
-      {i | ∀ z ∈ (L.1 : Set (ι → ℝ)), z i = 0} = Z :=
+      {i | ∀ z ∈ (L.val : Set (ι → ℝ)), z i = 0} = Z :=
   ⟨(depBodyFaceEquiv ν).symm ⟨Z, h⟩, congrArg Subtype.val
     ((depBodyFaceEquiv ν).apply_symm_apply ⟨Z, h⟩)⟩
 
@@ -215,7 +215,7 @@ private theorem exists_face_zeroSet_eq_singleton (hF : PolytopeSet F)
         r • depCoord (fun i ↦ facetNormal F ((e i : Face F) : Set W)) x)
     (hx : IsActive (fun i ↦ facetNormal F ((e i : Face F) : Set W)) x) :
     ∃ L : {L : Face (depBody fun i ↦ facetNormal F ((e i : Face F) : Set W)) //
-        (L : Set (ι → ℝ)).Nonempty}, {i | ∀ z ∈ (L.1 : Set (ι → ℝ)), z i = 0} = {x} := by
+        (L : Set (ι → ℝ)).Nonempty}, {i | ∀ z ∈ (L.val : Set (ι → ℝ)), z i = 0} = {x} := by
   obtain ⟨L, hL, hLx⟩ := hx
   obtain ⟨p, hp, hpos⟩ := exists_pos_mem_depBody e hF h0
   refine ⟨⟨L, nonempty_of_facet e hF h0 hq L hL⟩, ?_⟩
@@ -270,9 +270,9 @@ theorem add_min_le_natCard_isStrictlyAntipodal (hF : PolytopeSet F)
   rw [natCard_isStrictlyAntipodal_eq_finsum_depBodyFace e hF h0, finsum_eq_sum_of_fintype]
   -- the sum over a finset of faces is bounded by the sum over all faces
   have hsub : ∀ s : Finset {L : Face (depBody ν) // (L : Set (ι → ℝ)).Nonempty},
-      ∑ L ∈ s, N {i | ∀ z ∈ (L.1 : Set (ι → ℝ)), z i = 0} ≤
+      ∑ L ∈ s, N {i | ∀ z ∈ (L.val : Set (ι → ℝ)), z i = 0} ≤
         ∑ L : {L : Face (depBody ν) // (L : Set (ι → ℝ)).Nonempty},
-          N {i | ∀ z ∈ (L.1 : Set (ι → ℝ)), z i = 0} := fun s ↦
+          N {i | ∀ z ∈ (L.val : Set (ι → ℝ)), z i = 0} := fun s ↦
     Finset.sum_le_sum_of_subset (Finset.subset_univ s)
   obtain ⟨L₀, hL₀⟩ := exists_face_zeroSet_eq ν ∅
     ⟨p, hp, by ext y; simp [(hpos y).ne']⟩
@@ -281,10 +281,10 @@ theorem add_min_le_natCard_isStrictlyAntipodal (hF : PolytopeSet F)
       hkact
     have hd : L₀ ≠ Lk := fun h ↦ by
       rw [h, hLk] at hL₀
-      exact (Set.singleton_ne_empty k) hL₀
+      exact (Set.singleton_nonempty k).ne_empty hL₀
     calc N ∅ + min (N {k}) (N {i} + N {j}) ≤ N ∅ + N {k} :=
           Nat.add_le_add_left (min_le_left _ _) _
-      _ = ∑ L ∈ ({L₀, Lk} : Finset _), N {i | ∀ z ∈ (L.1 : Set (ι → ℝ)), z i = 0} := by
+      _ = ∑ L ∈ ({L₀, Lk} : Finset _), N {i | ∀ z ∈ (L.val : Set (ι → ℝ)), z i = 0} := by
           rw [Finset.sum_pair hd, hL₀, hLk]
       _ ≤ _ := hsub _
   · -- Step 4: `i` and `j` are active
@@ -312,16 +312,16 @@ theorem add_min_le_natCard_isStrictlyAntipodal (hF : PolytopeSet F)
     obtain ⟨Lj, hLj⟩ := exists_face_zeroSet_eq_singleton e hF h0 hq2 (hne (Or.inr (Or.inl rfl))) hj
     have hd0i : L₀ ≠ Li := fun h ↦ by
       rw [h, hLi] at hL₀
-      exact (Set.singleton_ne_empty i) hL₀
+      exact (Set.singleton_nonempty i).ne_empty hL₀
     have hd0j : L₀ ≠ Lj := fun h ↦ by
       rw [h, hLj] at hL₀
-      exact (Set.singleton_ne_empty j) hL₀
+      exact (Set.singleton_nonempty j).ne_empty hL₀
     have hdij : Li ≠ Lj := fun h ↦ by
       rw [h, hLj] at hLi
       exact hij (Set.singleton_eq_singleton_iff.1 hLi.symm)
     calc N ∅ + min (N {k}) (N {i} + N {j}) ≤ N ∅ + (N {i} + N {j}) :=
           Nat.add_le_add_left (min_le_right _ _) _
-      _ = ∑ L ∈ ({L₀, Li, Lj} : Finset _), N {i | ∀ z ∈ (L.1 : Set (ι → ℝ)), z i = 0} := by
+      _ = ∑ L ∈ ({L₀, Li, Lj} : Finset _), N {i | ∀ z ∈ (L.val : Set (ι → ℝ)), z i = 0} := by
           rw [Finset.sum_insert (by simp [hd0i, hd0j]), Finset.sum_pair hdij, hL₀, hLi, hLj]
       _ ≤ _ := hsub _
 

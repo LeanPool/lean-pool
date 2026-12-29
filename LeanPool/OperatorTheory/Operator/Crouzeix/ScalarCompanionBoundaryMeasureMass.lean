@@ -12,6 +12,8 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.DerivIntegrable
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 
+import Mathlib.Analysis.Calculus.DSlope
+
 /-!
 # Automatic mass of the boundary double-layer density
 

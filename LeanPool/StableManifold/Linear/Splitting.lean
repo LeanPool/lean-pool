@@ -257,7 +257,7 @@ private lemma aeval_restrict_eq_zero {A : E →L[ℝ] E} {q : ℝ[X]} {p : Submo
     aeval ((A.restrict h : p →L[ℝ] p) : p →ₗ[ℝ] p) q = 0 := by
   ext x
   rw [toLinearMap_restrict, coe_aeval_restrict_apply]
-  simpa using hp x.2
+  simpa using hp x.property
 
 variable [FiniteDimensional ℝ E]
 

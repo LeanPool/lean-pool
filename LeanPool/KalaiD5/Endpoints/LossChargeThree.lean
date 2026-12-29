@@ -64,8 +64,8 @@ private theorem node_bounds (hX : PolytopeSet X) (σ : AntipodalPairs X 5) :
       pairLift flagDefect flagDefect_neg σ ≤ 3 * pairCharge σ := by
   induction σ using Quotient.inductionOn with
   | h G =>
-    have hG : PolytopeSet (G.1 : Set F) := G.1.isFaceOf.polytopeSet hX
-    have h4 := G.1.finrank_vectorSpan_of_rank_eq_add_one (k := 4) G.2
+    have hG : PolytopeSet (G.val : Set F) := G.val.isFaceOf.polytopeSet hX
+    have h4 := G.val.finrank_vectorSpan_of_rank_eq_add_one (k := 4) G.property
     exact ⟨hG.charge_nonneg_of_finrank_eq_four h4, hG.flagDefect_nonneg h4,
       hG.flagDefect_le_three_mul_charge h4⟩
 
@@ -143,9 +143,9 @@ private theorem fifteen_le_of_node (hX : PolytopeSet X)
     15 ≤ pairLift facetLoss facetLoss_neg σ := by
   induction σ using Quotient.inductionOn with
   | h G =>
-    have hG : PolytopeSet (G.1 : Set E) := G.1.isFaceOf.polytopeSet hX
-    have h4 := G.1.finrank_vectorSpan_of_rank_eq_add_one (k := 4) G.2
-    refine hG.fifteen_le_facetLoss h4 (hv G.1 G.2) ?_
+    have hG : PolytopeSet (G.val : Set E) := G.val.isFaceOf.polytopeSet hX
+    have h4 := G.val.finrank_vectorSpan_of_rank_eq_add_one (k := 4) G.property
+    refine hG.fifteen_le_facetLoss h4 (hv G.val G.property) ?_
     change charge _ = 3 at h3
     change flagDefect _ = 9 at h9
     omega

@@ -131,7 +131,7 @@ lemma whiskerLeft_ι_sumTensorIso_hom (k : ℕ) :
       Sigma.ι (fun _ : ℕ => Q ⊗ W) k := by
   have h : Sigma.ι (fun _ : ℕ => Q ⊗ W) k ≫ (sumTensorIso Q W).inv =
       Q ◁ Sigma.ι (fun _ : ℕ => W) k := by
-    rw [PreservesCoproduct.inv_hom]
+    rw [PreservesCoproduct.iso_inv]
     exact ι_comp_sigmaComparison (tensorLeft Q) (fun _ : ℕ => W) k
   rw [← h, Category.assoc, Iso.inv_hom_id, Category.comp_id]
 

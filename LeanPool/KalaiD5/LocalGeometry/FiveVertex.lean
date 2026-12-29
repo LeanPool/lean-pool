@@ -266,11 +266,11 @@ private theorem exists_square {Y : Set E} (hY : PolytopeSet Y)
     (hΘ : ∀ G, G.rank + (OrderDual.ofDual (Θ G)).rank = 4)
     (ef : Fin 3 ⊕ Fin 2 ≃ {G : Face (simplexModel 2 ×ˢ simplexModel 1) // G.rank = 2 + 1})
     (hef : ∀ (i : Fin 3) (j : Fin 2) (k : Fin 3 ⊕ Fin 2),
-      ((Pi.single i 1 : Fin 3 → ℝ), (Pi.single j 1 : Fin 2 → ℝ)) ∉ ((ef k).1 : Set _) ↔
+      ((Pi.single i 1 : Fin 3 → ℝ), (Pi.single j 1 : Fin 2 → ℝ)) ∉ ((ef k).val : Set _) ↔
         k = Sum.inl i ∨ k = Sum.inr j)
     {v : E} (hv : v ∈ extremePoints ℝ Y)
     (hadj : ∀ w ∈ extremePoints ℝ Y, w ≠ v → IsEdge Y v w) :
-    ∃ i : Fin 3, OrderDual.ofDual (Θ (Face.ofExtremePoint hv)) = (ef (Sum.inl i)).1 := by
+    ∃ i : Fin 3, OrderDual.ofDual (Θ (Face.ofExtremePoint hv)) = (ef (Sum.inl i)).val := by
   have hr1 : (Face.ofExtremePoint hv).rank = 1 := Face.rank_ofExtremePoint hv
   have hr : (OrderDual.ofDual (Θ (Face.ofExtremePoint hv))).rank = 2 + 1 := by
     have := hΘ (Face.ofExtremePoint hv)
@@ -281,10 +281,10 @@ private theorem exists_square {Y : Set E} (hY : PolytopeSet Y)
   exfalso
   -- the other triangle `Δ_2 × {e_j'}`
   obtain ⟨j', hj'⟩ : ∃ j' : Fin 2, j' ≠ j := ⟨j + 1, by fin_cases j <;> decide⟩
-  set W := Θ.symm (OrderDual.toDual (ef (Sum.inr j')).1)
+  set W := Θ.symm (OrderDual.toDual (ef (Sum.inr j')).val)
   have hW1 : W.rank = 1 := by
     have := hΘ W
-    rw [OrderIso.apply_symm_apply, OrderDual.ofDual_toDual, (ef (Sum.inr j')).2] at this
+    rw [OrderIso.apply_symm_apply, OrderDual.ofDual_toDual, (ef (Sum.inr j')).property] at this
     omega
   obtain ⟨w, hw, hWw⟩ := (Face.rank_eq_one_iff hY W).1 hW1
   have hwv : w ≠ v := by
@@ -302,10 +302,10 @@ private theorem exists_square {Y : Set E} (hY : PolytopeSet Y)
   have hWK : W ≤ K := show (W : Set E) ⊆ K by
     rw [hWw, hKs, singleton_subset_iff]
     exact right_mem_segment ℝ v w
-  have h1 : (K' : Set ((Fin 3 → ℝ) × (Fin 2 → ℝ))) ⊆ (ef (Sum.inr j)).1 := by
+  have h1 : (K' : Set ((Fin 3 → ℝ) × (Fin 2 → ℝ))) ⊆ (ef (Sum.inr j)).val := by
     rw [congrArg Subtype.val hk]
     exact Θ.monotone hvK
-  have h2 : (K' : Set ((Fin 3 → ℝ) × (Fin 2 → ℝ))) ⊆ (ef (Sum.inr j')).1 := by
+  have h2 : (K' : Set ((Fin 3 → ℝ) × (Fin 2 → ℝ))) ⊆ (ef (Sum.inr j')).val := by
     have := Θ.monotone hWK
     simp only [W, OrderIso.apply_symm_apply] at this
     exact this
@@ -344,8 +344,8 @@ private theorem equator {Y : Set E} (hY : PolytopeSet Y) (h3 : finrank ℝ (vect
   obtain ⟨ic, hic⟩ := exists_square hY Θ hΘ ef hef hc (hadj hc hdc)
   -- distinct vertices go to distinct squares
   have hinj : ∀ {v w : E} (hv : v ∈ extremePoints ℝ Y) (hw : w ∈ extremePoints ℝ Y) {i : Fin 3},
-      OrderDual.ofDual (Θ (Face.ofExtremePoint hv)) = (ef (Sum.inl i)).1 →
-      OrderDual.ofDual (Θ (Face.ofExtremePoint hw)) = (ef (Sum.inl i)).1 → v = w := by
+      OrderDual.ofDual (Θ (Face.ofExtremePoint hv)) = (ef (Sum.inl i)).val →
+      OrderDual.ofDual (Θ (Face.ofExtremePoint hw)) = (ef (Sum.inl i)).val → v = w := by
     intro v w hv hw i h1 h2
     have h := Θ.injective (OrderDual.ofDual.injective (h1.trans h2.symm))
     exact singleton_eq_singleton_iff.1 (congrArg (fun G : Face Y ↦ (G : Set E)) h)
@@ -355,8 +355,8 @@ private theorem equator {Y : Set E} (hY : PolytopeSet Y) (h3 : finrank ℝ (vect
   -- the face `G` goes to a face `G'` inside the three squares
   set G' : Face (simplexModel 2 ×ˢ simplexModel 1) := OrderDual.ofDual (Θ G)
   have hsub : ∀ {v : E} (hv : v ∈ extremePoints ℝ Y) {i : Fin 3}, v ∈ (G : Set E) →
-      OrderDual.ofDual (Θ (Face.ofExtremePoint hv)) = (ef (Sum.inl i)).1 →
-      (G' : Set ((Fin 3 → ℝ) × (Fin 2 → ℝ))) ⊆ (ef (Sum.inl i)).1 := by
+      OrderDual.ofDual (Θ (Face.ofExtremePoint hv)) = (ef (Sum.inl i)).val →
+      (G' : Set ((Fin 3 → ℝ) × (Fin 2 → ℝ))) ⊆ (ef (Sum.inl i)).val := by
     intro v hv i hvG h
     rw [← h]
     exact Θ.monotone ((Face.ofExtremePoint_le_iff hv G).2 hvG)
@@ -364,7 +364,7 @@ private theorem equator {Y : Set E} (hY : PolytopeSet Y) (h3 : finrank ℝ (vect
     by_contra hne
     obtain ⟨i, l, hil⟩ := exists_vertex_mem_prism _ (ne_empty_iff_nonempty.1 hne)
     have hmiss : ∀ i' : Fin 3, i' = i →
-        (G' : Set ((Fin 3 → ℝ) × (Fin 2 → ℝ))) ⊆ (ef (Sum.inl i')).1 → False :=
+        (G' : Set ((Fin 3 → ℝ) × (Fin 2 → ℝ))) ⊆ (ef (Sum.inl i')).val → False :=
       fun i' hi' hs ↦ (hef i l (Sum.inl i')).2 (Or.inl (by rw [hi'])) (hs hil)
     have : i = ia ∨ i = ib ∨ i = ic := by omega
     rcases this with rfl | rfl | rfl

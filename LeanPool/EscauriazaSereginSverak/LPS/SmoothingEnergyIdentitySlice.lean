@@ -216,12 +216,12 @@ theorem lps_linearStokes_slice_balance_ae {c d : ℝ}
   have hAν : ∀ k, MemLp (A k) 2 ν := by
     intro k
     cases k with
-    | inl i => exact (memLp_pi_iff.1 (lps_memLp_slab_to_prod hDtv)) i
+    | inl i => exact (memLp_pi_iff.1 (lps_memLp_slab_to_prod_of_memLp hDtv)) i
     | inr ij =>
       have h1 : MemLp (fun y : Vec3 × ℝ => Dv (parabolicHomeomorph.symm y) ij.1 ij.2) 2 ν :=
-        (memLp_pi_iff.1 ((memLp_pi_iff.1 (lps_memLp_slab_to_prod hDv)) ij.1)) ij.2
+        (memLp_pi_iff.1 ((memLp_pi_iff.1 (lps_memLp_slab_to_prod_of_memLp hDv)) ij.1)) ij.2
       have h2 : MemLp (fun y : Vec3 × ℝ => H (parabolicHomeomorph.symm y) ij.1 ij.2) 2 ν :=
-        lps_memLp_slab_to_prod (hH ij.1 ij.2)
+        lps_memLp_slab_to_prod_of_memLp (hH ij.1 ij.2)
       have h3 : MemLp (fun y : Vec3 × ℝ =>
           if ij.1 = ij.2 then q (parabolicHomeomorph.symm y) else 0) 2 ν := by
         by_cases hij : ij.1 = ij.2
@@ -229,7 +229,7 @@ theorem lps_linearStokes_slice_balance_ae {c d : ℝ}
               if ij.1 = ij.2 then q (parabolicHomeomorph.symm y) else 0) =
               fun y => q (parabolicHomeomorph.symm y) := funext fun y => by simp [hij]
           rw [hfun]
-          exact lps_memLp_slab_to_prod hq
+          exact lps_memLp_slab_to_prod_of_memLp hq
         · have hfun : (fun y : Vec3 × ℝ =>
               if ij.1 = ij.2 then q (parabolicHomeomorph.symm y) else 0) =
               fun _ => 0 := funext fun y => by simp [hij]

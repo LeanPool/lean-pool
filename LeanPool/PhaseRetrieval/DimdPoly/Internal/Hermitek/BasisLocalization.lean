@@ -442,7 +442,7 @@ private lemma continuous_finiteHermiteSumCircle_comp
         finiteHermiteSum k a (circlePoint p.1 ((QuotientAddGroup.mk p.2 : Circle)))) := by
   exact
     (continuous_finsetSum (s := (Finset.univ : Finset (Fin D))) fun n _ =>
-      continuous_const.mul ((continuous_Phi k n.1).comp continuous_circlePoint_mk))
+      continuous_const.mul ((continuous_Phi k n.val).comp continuous_circlePoint_mk))
 
 private lemma integrableOn_annulus_polar_finiteHermiteSum
     (k : ℕ)
@@ -669,7 +669,7 @@ private lemma annulusIntegralSq_finiteHermiteSum_eq_radial
           radial r := by rw [hset_eq]
 
 private def singleCoeff (n : ℕ) : Fin (n + 1) → ℂ :=
-  fun m => if m.1 = n then 1 else 0
+  fun m => if m.val = n then 1 else 0
 
 private lemma finiteHermiteSum_singleCoeff
     (k n : ℕ) :
@@ -681,7 +681,7 @@ private lemma finiteHermiteSum_singleCoeff
   rw [Finset.sum_eq_single_of_mem n0 hn0]
   · simp [n0]
   · intro m hm hne
-    have hm_ne : m.1 ≠ n := by
+    have hm_ne : m.val ≠ n := by
       intro hm_eq
       apply hne
       exact Fin.ext hm_eq
@@ -709,7 +709,7 @@ private lemma annulusIntegralSq_Phi_eq
         ((((r ^ k) / Real.sqrt ((Nat.factorial k : ℕ) : ℝ)) ^ 2) *
           |qkn k n r| ^ 2)
   rw [show circleL2Sq (finiteCirclePoly k r (singleCoeff n)) =
-      ∑ m : Fin (n + 1), ‖singleCoeff n m‖ ^ 2 * |qkn k m.1 r| ^ 2 by
+      ∑ m : Fin (n + 1), ‖singleCoeff n m‖ ^ 2 * |qkn k m.val r| ^ 2 by
       simpa only [sq_abs] using
         (finiteCirclePoly_l2_identity (k := k) (r := r) (a := singleCoeff n))]
   let n0 : Fin (n + 1) := ⟨n, Nat.lt_succ_self n⟩
@@ -719,7 +719,7 @@ private lemma annulusIntegralSq_Phi_eq
     rw [hn0_one]
     simp [n0]
   · intro m hm hne
-    have hm_ne : m.1 ≠ n := by
+    have hm_ne : m.val ≠ n := by
       intro hm_eq
       apply hne
       exact Fin.ext hm_eq

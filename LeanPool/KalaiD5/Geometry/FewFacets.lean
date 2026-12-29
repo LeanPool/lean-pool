@@ -107,12 +107,12 @@ theorem finrank_le_natCard_facets_mem (hX : PolytopeSet X) (hv : v ∈ Set.extre
   set W := vectorSpan ℝ X
   let ι := {G : Face X // G.rank = finrank ℝ W ∧ v ∈ (G : Set E)}
   have : Fintype ι := Fintype.ofFinite ι
-  let U : ι → Submodule ℝ E := fun G ↦ vectorSpan ℝ (G.1 : Set E)
-  have hU : ∀ i, U i ≤ W := fun i ↦ vectorSpan_mono ℝ i.1.isFaceOf.isExtreme.subset
+  let U : ι → Submodule ℝ E := fun G ↦ vectorSpan ℝ (G.val : Set E)
+  have hU : ∀ i, U i ≤ W := fun i ↦ vectorSpan_mono ℝ i.val.isFaceOf.isExtreme.subset
   have hd : ∀ i, finrank ℝ W ≤ finrank ℝ (U i) + 1 := fun i ↦ by
-    have h1 := Face.rank_eq_finrank_vectorSpan_add_one i.1 ⟨v, i.2.2⟩
-    have h2 := i.2.1
-    change finrank ℝ W ≤ finrank ℝ (vectorSpan ℝ (i.1 : Set E)) + 1
+    have h1 := Face.rank_eq_finrank_vectorSpan_add_one i.val ⟨v, i.property.2⟩
+    have h2 := i.property.1
+    change finrank ℝ W ≤ finrank ℝ (vectorSpan ℝ (i.val : Set E)) + 1
     omega
   have key := finrank_le_finrank_inf_iInf_add_card U hU hd Finset.univ
   rw [Nat.card_eq_fintype_card, ← Finset.card_univ]
@@ -139,7 +139,7 @@ private theorem natCard_facets_mem_add_natCard_notMem (hX : PolytopeSet X) :
     (fun G : Face X ↦ G.rank = finrank ℝ (vectorSpan ℝ X)) (fun G ↦ v ∉ (G : Set E))).symm
   rw [h1, h2]
   rw [← Nat.card_sum]
-  exact Nat.card_congr (Equiv.sumCompl (fun G : α ↦ v ∈ (G.1 : Set E)))
+  exact Nat.card_congr (Equiv.sumCompl (fun G : α ↦ v ∈ (G.val : Set E)))
 
 /-- Some facet of a polytope `X` avoids a vertex `v`. -/
 theorem exists_facet_notMem (hX : PolytopeSet X) (hv : v ∈ Set.extremePoints ℝ X) :
@@ -219,14 +219,14 @@ theorem exists_isPyramid_of_ncard_add_one (hX : PolytopeSet X) {G : Face X}
   refine Nat.card_eq_one_iff_unique.2 ⟨⟨fun G' G'' ↦ ?_⟩, ⟨⟨G, hG, haG⟩⟩⟩
   -- a facet avoiding `a` equals `G`
   have key : ∀ G' : {G' : Face X // G'.rank = finrank ℝ (vectorSpan ℝ X) ∧ a ∉ (G' : Set E)},
-      G'.1 = G := fun G' ↦ by
-    have hG'p : PolytopeSet (G'.1 : Set E) := G'.1.isFaceOf.polytopeSet hX
-    have hle : G'.1 ≤ G := by
-      change (G'.1 : Set E) ⊆ (G : Set E)
+      G'.val = G := fun G' ↦ by
+    have hG'p : PolytopeSet (G'.val : Set E) := G'.val.isFaceOf.polytopeSet hX
+    have hle : G'.val ≤ G := by
+      change (G'.val : Set E) ⊆ (G : Set E)
       rw [← hG'p.convexHull_extremePoints]
       refine convexHull_min (fun w hw ↦ ?_) G.isFaceOf.convex
-      have hw' : w ∈ (G'.1 : Set E) ∩ extremePoints ℝ X := G'.1.isFaceOf.extremePoints_eq ▸ hw
-      exact hother w hw'.2 fun h ↦ G'.2.2 (h ▸ hw'.1)
+      have hw' : w ∈ (G'.val : Set E) ∩ extremePoints ℝ X := G'.val.isFaceOf.extremePoints_eq ▸ hw
+      exact hother w hw'.2 fun h ↦ G'.property.2 (h ▸ hw'.1)
     refine hle.eq_or_lt.elim id fun hlt ↦ ?_
     have := Face.rank_strictMono hX hlt
     omega
@@ -250,8 +250,8 @@ private theorem natCard_notMem_eq_one_of_isPyramid {R : Set E} (h : IsPyramid X 
     · rw [h.finrank_vectorSpan hR]
       exact Face.rank_eq_finrank_vectorSpan_add_one T hR
   refine Nat.card_eq_one_iff_unique.2 ⟨⟨fun G G' ↦ ?_⟩, ⟨⟨T, hT, hvR⟩⟩⟩
-  have hG := h.eq_of_rank_eq_of_notMem G.1 G.2.1 G.2.2
-  have hG' := h.eq_of_rank_eq_of_notMem G'.1 G'.2.1 G'.2.2
+  have hG := h.eq_of_rank_eq_of_notMem G.val G.property.1 G.property.2
+  have hG' := h.eq_of_rank_eq_of_notMem G'.val G'.property.1 G'.property.2
   exact Subtype.ext (SetLike.coe_injective (hG.trans hG'.symm))
 
 /-- Exactly one facet of `X` avoids the vertex `v` iff `v` lies in all facets but one: with

@@ -44,7 +44,7 @@ theorem edge_const {α : Type*} {f : Pt → α} {a b : Pt} (hab : a ≠ b)
     (h : ∀ m ∈ openSegment ℝ a b, ∃ r, ∀ᶠ y in GmL a b m, f y = r) :
     ∃ r, ∀ m ∈ openSegment ℝ a b, ∀ᶠ y in GmL a b m, f y = r := by
   choose g hg using h
-  let G : openSegment ℝ a b → α := fun z => g z.1 z.2
+  let G : openSegment ℝ a b → α := fun z => g z.val z.property
   have n : ∀ m ∈ openSegment ℝ a b, (GmL a b m).NeBot := fun m hm =>
     gmL_neBot hab (ccw_seg (openSegment_subset_segment _ _ _ hm)).ge
   have h1 : IsLocallyConstant G := by

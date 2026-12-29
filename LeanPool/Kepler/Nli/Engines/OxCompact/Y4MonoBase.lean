@@ -1641,6 +1641,107 @@ private theorem fold_derivAlgInitial (acc acc2 : List ((Fin 6 → ℝ) → ℝ))
     (fold_cons_eq s10 (fold_cons_eq s11 (fold_cons_eq s12 (fold_cons_eq s13 (fold_cons_eq s14
     (fold_cons_eq s15 (fold_cons_eq s16 (fold_cons_eq s17 (fold_cons_eq s18 rfl))))))))))))))))))
 
+/-- The second face term of `derivAlgBody`: the nodes for the edges `b1` and `b2`, folded on top of
+the nineteen values `t0`, …, `t18` which `fold_derivAlgInitial` leaves on the stack. -/
+private theorem fold_derivAlgOpposite (acc acc2 : List ((Fin 6 → ℝ) → ℝ))
+    (j b1 b2 : Fin 6) (cJ cB1 cB2 db1 db2 : ℕ) (fCJ fCB1 fCB2 fDb1 fDb2 : (Fin 6 → ℝ) → ℝ)
+    (t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 : (Fin 6 → ℝ) → ℝ)
+    (hr : acc.length + 20 = acc2.length)
+    (get_acc : ∀ (m : List ((Fin 6 → ℝ) → ℝ)) (idx : ℕ) (f : (Fin 6 → ℝ) → ℝ),
+      idx < acc.length ∧ OxI.idxGetG acc idx = some f → OxI.idxGetG (m ++ acc2) idx = some f)
+    (get_y : ∀ (m : List ((Fin 6 → ℝ) → ℝ)) (i : Fin 6),
+      OxI.idxGetG (m ++ acc2) i.val = some (fun x => x i))
+    (hCJ : cJ < acc.length ∧ OxI.idxGetG acc cJ = some fCJ)
+    (hCB1 : cB1 < acc.length ∧ OxI.idxGetG acc cB1 = some fCB1)
+    (hCB2 : cB2 < acc.length ∧ OxI.idxGetG acc cB2 = some fCB2)
+    (hDb1 : db1 < acc.length ∧ OxI.idxGetG acc db1 = some fDb1)
+    (hDb2 : db2 < acc.length ∧ OxI.idxGetG acc db2 = some fDb2) :
+    let r := acc.length + 20
+    let t19 : (Fin 6 → ℝ) → ℝ := fun x => fCB1 x * x j
+    let t20 : (Fin 6 → ℝ) → ℝ := fun x => fCJ x * x b1
+    let t21 : (Fin 6 → ℝ) → ℝ := fun x => t19 x - t20 x
+    let t22 : (Fin 6 → ℝ) → ℝ := fun x => t21 x * x b1
+    let t23 : (Fin 6 → ℝ) → ℝ := fun x => t22 x * fDb1 x
+    let t24 : (Fin 6 → ℝ) → ℝ := fun x => fCB2 x * x j
+    let t25 : (Fin 6 → ℝ) → ℝ := fun x => fCJ x * x b2
+    let t26 : (Fin 6 → ℝ) → ℝ := fun x => t24 x - t25 x
+    let t27 : (Fin 6 → ℝ) → ℝ := fun x => t26 x * x b2
+    let t28 : (Fin 6 → ℝ) → ℝ := fun x => t27 x * fDb2 x
+    let t29 : (Fin 6 → ℝ) → ℝ := fun x => t23 x + t28 x
+    let t30 : (Fin 6 → ℝ) → ℝ := fun x => t29 x * t1 x
+    let t31 : (Fin 6 → ℝ) → ℝ := fun x => t18 x - t30 x
+    FoldI evalOxFun6I [
+        mk2 4 cB1 j.val, mk2 4 cJ b1.val, mk2 3 (r+19) (r+20), mk2 4 (r+21) b1.val, mk2 4 (r+22)
+          db1,
+        mk2 4 cB2 j.val, mk2 4 cJ b2.val, mk2 3 (r+24) (r+25), mk2 4 (r+26) b2.val, mk2 4 (r+27)
+          db2,
+        mk2 2 (r+23) (r+28), mk2 4 (r+29) (r+1), mk2 3 (r+18) (r+30)]
+        ([t18, t17, t16, t15, t14, t13, t12, t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0]
+          ++ acc2) =
+      some ([t31, t30, t29, t28, t27, t26, t25, t24, t23, t22, t21, t20, t19, t18, t17, t16, t15,
+        t14, t13, t12, t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0] ++ acc2) := by
+  intro r t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31
+  change r = acc2.length at hr
+  have s19 : evalOxFun6I ([t18, t17, t16, t15, t14, t13, t12, t11, t10, t9, t8, t7, t6, t5, t4, t3,
+    t2, t1, t0] ++ acc2) (mk2 4 cB1 j.val) = some t19 := by
+    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]; rw [get_acc _ cB1 fCB1 hCB1, get_y _ j];
+      rfl
+  have s20 : evalOxFun6I ([t19, t18, t17, t16, t15, t14, t13, t12, t11, t10, t9, t8, t7, t6, t5, t4,
+    t3, t2, t1, t0] ++ acc2) (mk2 4 cJ b1.val) = some t20 := by
+    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]; rw [get_acc _ cJ fCJ hCJ, get_y _ b1]; rfl
+  have s21 : evalOxFun6I ([t20, t19, t18, t17, t16, t15, t14, t13, t12, t11, t10, t9, t8, t7, t6,
+    t5, t4, t3, t2, t1, t0] ++ acc2) (mk2 3 (r + 19) (r + 20)) = some t21 := by
+    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
+    rw [hr, idxGetI_of_prefix _ acc2 19 (by simp), idxGetI_of_prefix _ acc2 20 (by simp)]; rfl
+  have s22 : evalOxFun6I ([t21, t20, t19, t18, t17, t16, t15, t14, t13, t12, t11, t10, t9, t8, t7,
+    t6, t5, t4, t3, t2, t1, t0] ++ acc2) (mk2 4 (r + 21) b1.val) = some t22 := by
+    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
+    rw [hr, idxGetI_of_prefix _ acc2 21 (by simp), get_y _ b1]; rfl
+  have s23 : evalOxFun6I ([t22, t21, t20, t19, t18, t17, t16, t15, t14, t13, t12, t11, t10, t9, t8,
+    t7, t6, t5, t4, t3, t2, t1, t0] ++ acc2) (mk2 4 (r + 22) db1) = some t23 := by
+    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
+    rw [hr, idxGetI_of_prefix _ acc2 22 (by simp), get_acc _ db1 fDb1 hDb1]; rfl
+  have s24 : evalOxFun6I ([t23, t22, t21, t20, t19, t18, t17, t16, t15, t14, t13, t12, t11, t10, t9,
+    t8, t7, t6, t5, t4, t3, t2, t1, t0] ++ acc2) (mk2 4 cB2 j.val) = some t24 := by
+    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]; rw [get_acc _ cB2 fCB2 hCB2, get_y _ j];
+      rfl
+  have s25 : evalOxFun6I ([t24, t23, t22, t21, t20, t19, t18, t17, t16, t15, t14, t13, t12, t11,
+    t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0] ++ acc2) (mk2 4 cJ b2.val) = some t25 := by
+    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]; rw [get_acc _ cJ fCJ hCJ, get_y _ b2]; rfl
+  have s26 : evalOxFun6I ([t25, t24, t23, t22, t21, t20, t19, t18, t17, t16, t15, t14, t13, t12,
+    t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0] ++ acc2) (mk2 3 (r + 24) (r + 25)) = some t26
+    := by
+    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
+    rw [hr, idxGetI_of_prefix _ acc2 24 (by simp), idxGetI_of_prefix _ acc2 25 (by simp)]; rfl
+  have s27 : evalOxFun6I ([t26, t25, t24, t23, t22, t21, t20, t19, t18, t17, t16, t15, t14, t13,
+    t12, t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0] ++ acc2) (mk2 4 (r + 26) b2.val) = some
+    t27 := by
+    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
+    rw [hr, idxGetI_of_prefix _ acc2 26 (by simp), get_y _ b2]; rfl
+  have s28 : evalOxFun6I ([t27, t26, t25, t24, t23, t22, t21, t20, t19, t18, t17, t16, t15, t14,
+    t13, t12, t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0] ++ acc2) (mk2 4 (r + 27) db2) = some
+    t28 := by
+    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
+    rw [hr, idxGetI_of_prefix _ acc2 27 (by simp), get_acc _ db2 fDb2 hDb2]; rfl
+  have s29 : evalOxFun6I ([t28, t27, t26, t25, t24, t23, t22, t21, t20, t19, t18, t17, t16, t15,
+    t14, t13, t12, t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0] ++ acc2) (mk2 2 (r + 23) (r +
+    28)) = some t29 := by
+    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
+    rw [hr, idxGetI_of_prefix _ acc2 23 (by simp), idxGetI_of_prefix _ acc2 28 (by simp)]; rfl
+  have s30 : evalOxFun6I ([t29, t28, t27, t26, t25, t24, t23, t22, t21, t20, t19, t18, t17, t16,
+    t15, t14, t13, t12, t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0] ++ acc2) (mk2 4 (r + 29)
+    (r + 1)) = some t30 := by
+    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
+    rw [hr, idxGetI_of_prefix _ acc2 29 (by simp), idxGetI_of_prefix _ acc2 1 (by simp)]; rfl
+  have s31 : evalOxFun6I ([t30, t29, t28, t27, t26, t25, t24, t23, t22, t21, t20, t19, t18, t17,
+    t16, t15, t14, t13, t12, t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0] ++ acc2) (mk2 3 (r +
+    18) (r + 30)) = some t31 := by
+    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
+    rw [hr, idxGetI_of_prefix _ acc2 18 (by simp), idxGetI_of_prefix _ acc2 30 (by simp)]; rfl
+  exact fold_cons_eq s19 (fold_cons_eq s20 (fold_cons_eq s21 (fold_cons_eq s22 (fold_cons_eq s23
+    (fold_cons_eq s24 (fold_cons_eq s25 (fold_cons_eq s26 (fold_cons_eq s27 (fold_cons_eq s28
+    (fold_cons_eq s29 (fold_cons_eq s30 (fold_cons_eq s31 rfl))))))))))))
+
 /-- Generic compositional fold of Euclidean Schläfli `derivAlgBody`: proves ONE theorem
 covering ALL THREE algebraic cores (`oxDerivAlg4`, `oxDerivAlg1`, `oxDerivAlg2`)! -/
 theorem Y4MonoAux.fold_derivAlgBody {ns : Bool} {acc : List ((Fin 6 → ℝ) → ℝ)}
@@ -1749,62 +1850,9 @@ theorem Y4MonoAux.fold_derivAlgBody {ns : Bool} {acc : List ((Fin 6 → ℝ) →
   let t36 : (Fin 6 → ℝ) → ℝ := fun x => t35 x + t32 x
   have hInitial := fold_derivAlgInitial acc acc2 j opp a1 a2 b1 b2 cOpp cJ cA1 cA2 da1 da2
     fCOpp fCJ fCA1 fCA2 fDa1 fDa2 hr hgetUa hgetUb get_acc get_y hCOpp hCJ hCA1 hCA2 hDa1 hDa2
-  have s19 : evalOxFun6I ([t18, t17, t16, t15, t14, t13, t12, t11, t10, t9, t8, t7, t6, t5, t4, t3,
-    t2, t1, t0] ++ acc2) (mk2 4 cB1 j.val) = some t19 := by
-    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]; rw [get_acc _ cB1 fCB1 hCB1, get_y _ j];
-      rfl
-  have s20 : evalOxFun6I ([t19, t18, t17, t16, t15, t14, t13, t12, t11, t10, t9, t8, t7, t6, t5, t4,
-    t3, t2, t1, t0] ++ acc2) (mk2 4 cJ b1.val) = some t20 := by
-    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]; rw [get_acc _ cJ fCJ hCJ, get_y _ b1]; rfl
-  have s21 : evalOxFun6I ([t20, t19, t18, t17, t16, t15, t14, t13, t12, t11, t10, t9, t8, t7, t6,
-    t5, t4, t3, t2, t1, t0] ++ acc2) (mk2 3 (r + 19) (r + 20)) = some t21 := by
-    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
-    rw [hr, idxGetI_of_prefix _ acc2 19 (by simp), idxGetI_of_prefix _ acc2 20 (by simp)]; rfl
-  have s22 : evalOxFun6I ([t21, t20, t19, t18, t17, t16, t15, t14, t13, t12, t11, t10, t9, t8, t7,
-    t6, t5, t4, t3, t2, t1, t0] ++ acc2) (mk2 4 (r + 21) b1.val) = some t22 := by
-    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
-    rw [hr, idxGetI_of_prefix _ acc2 21 (by simp), get_y _ b1]; rfl
-  have s23 : evalOxFun6I ([t22, t21, t20, t19, t18, t17, t16, t15, t14, t13, t12, t11, t10, t9, t8,
-    t7, t6, t5, t4, t3, t2, t1, t0] ++ acc2) (mk2 4 (r + 22) db1) = some t23 := by
-    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
-    rw [hr, idxGetI_of_prefix _ acc2 22 (by simp), get_acc _ db1 fDb1 hDb1]; rfl
-  have s24 : evalOxFun6I ([t23, t22, t21, t20, t19, t18, t17, t16, t15, t14, t13, t12, t11, t10, t9,
-    t8, t7, t6, t5, t4, t3, t2, t1, t0] ++ acc2) (mk2 4 cB2 j.val) = some t24 := by
-    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]; rw [get_acc _ cB2 fCB2 hCB2, get_y _ j];
-      rfl
-  have s25 : evalOxFun6I ([t24, t23, t22, t21, t20, t19, t18, t17, t16, t15, t14, t13, t12, t11,
-    t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0] ++ acc2) (mk2 4 cJ b2.val) = some t25 := by
-    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]; rw [get_acc _ cJ fCJ hCJ, get_y _ b2]; rfl
-  have s26 : evalOxFun6I ([t25, t24, t23, t22, t21, t20, t19, t18, t17, t16, t15, t14, t13, t12,
-    t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0] ++ acc2) (mk2 3 (r + 24) (r + 25)) = some t26
-    := by
-    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
-    rw [hr, idxGetI_of_prefix _ acc2 24 (by simp), idxGetI_of_prefix _ acc2 25 (by simp)]; rfl
-  have s27 : evalOxFun6I ([t26, t25, t24, t23, t22, t21, t20, t19, t18, t17, t16, t15, t14, t13,
-    t12, t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0] ++ acc2) (mk2 4 (r + 26) b2.val) = some
-    t27 := by
-    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
-    rw [hr, idxGetI_of_prefix _ acc2 26 (by simp), get_y _ b2]; rfl
-  have s28 : evalOxFun6I ([t27, t26, t25, t24, t23, t22, t21, t20, t19, t18, t17, t16, t15, t14,
-    t13, t12, t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0] ++ acc2) (mk2 4 (r + 27) db2) = some
-    t28 := by
-    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
-    rw [hr, idxGetI_of_prefix _ acc2 27 (by simp), get_acc _ db2 fDb2 hDb2]; rfl
-  have s29 : evalOxFun6I ([t28, t27, t26, t25, t24, t23, t22, t21, t20, t19, t18, t17, t16, t15,
-    t14, t13, t12, t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0] ++ acc2) (mk2 2 (r + 23) (r +
-    28)) = some t29 := by
-    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
-    rw [hr, idxGetI_of_prefix _ acc2 23 (by simp), idxGetI_of_prefix _ acc2 28 (by simp)]; rfl
-  have s30 : evalOxFun6I ([t29, t28, t27, t26, t25, t24, t23, t22, t21, t20, t19, t18, t17, t16,
-    t15, t14, t13, t12, t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0] ++ acc2) (mk2 4 (r + 29)
-    (r + 1)) = some t30 := by
-    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
-    rw [hr, idxGetI_of_prefix _ acc2 29 (by simp), idxGetI_of_prefix _ acc2 1 (by simp)]; rfl
-  have s31 : evalOxFun6I ([t30, t29, t28, t27, t26, t25, t24, t23, t22, t21, t20, t19, t18, t17,
-    t16, t15, t14, t13, t12, t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0] ++ acc2) (mk2 3 (r +
-    18) (r + 30)) = some t31 := by
-    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
-    rw [hr, idxGetI_of_prefix _ acc2 18 (by simp), idxGetI_of_prefix _ acc2 30 (by simp)]; rfl
+  have hOpposite := fold_derivAlgOpposite acc acc2 j b1 b2 cJ cB1 cB2 db1 db2 fCJ fCB1 fCB2 fDb1
+    fDb2 t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 hr get_acc get_y
+    hCJ hCB1 hCB2 hDb1 hDb2
   have s32 : evalOxFun6I ([t31, t30, t29, t28, t27, t26, t25, t24, t23, t22, t21, t20, t19, t18,
     t17, t16, t15, t14, t13, t12, t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0] ++ acc2) (mk2 4
     (r + 31) 14) = some t32 := by
@@ -1854,11 +1902,8 @@ theorem Y4MonoAux.fold_derivAlgBody {ns : Bool} {acc : List ((Fin 6 → ℝ) →
         mk2 4 (r+31) 14, mkc (if cfg.gHalf then ⟨1, 23⟩ else ⟨1, 11⟩),
         mk2 4 j.val dxJ, mk2 4 (r+34) (r+33), mk2 2 (r+35) (r+32)] acc2 =
         some (t36 :: tailList ++ acc2) :=
-      fold_append_chain hInitial (fold_cons_eq s19 (fold_cons_eq s20 (fold_cons_eq s21
-        (fold_cons_eq s22 (fold_cons_eq s23
-        (fold_cons_eq s24 (fold_cons_eq s25 (fold_cons_eq s26 (fold_cons_eq s27 (fold_cons_eq s28
-        (fold_cons_eq s29 (fold_cons_eq s30 (fold_cons_eq s31 (fold_cons_eq s32 (fold_cons_eq s33
-        (fold_cons_eq s34 (fold_cons_eq s35 (fold_cons_eq s36 rfl))))))))))))))))))
+      fold_append_chain hInitial (fold_append_chain hOpposite (fold_cons_eq s32 (fold_cons_eq s33
+        (fold_cons_eq s34 (fold_cons_eq s35 (fold_cons_eq s36 rfl))))))
     have hc := fold_append_chain h12 ht
     simpa only [List.append_assoc, List.cons_append, acc2, r] using hc
   refine ⟨tailList ++ mUb ++ mUa, ?_, by simp [tailList, hlUa, hlUb]⟩

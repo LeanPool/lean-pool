@@ -67,7 +67,7 @@ noncomputable def twistYLinearEquiv {F : Type*} [Field F] [Finite F] {K : Subfie
     {j : ℕ} (hK : K ≤ subfieldOfPow F j) : (F × F) ≃ₗ[K] (F × F) where
   toAddEquiv := twistY F j
   map_smul' c p := by
-    have hc : (c : F) ^ (ringChar F ^ j) = (c : F) := hK c.2
+    have hc : (c : F) ^ (ringChar F ^ j) = (c : F) := hK c.property
     change ((c : F) * p.1, ((c : F) * p.2) ^ (ringChar F ^ j)) =
       ((c : F) * p.1, (c : F) * p.2 ^ (ringChar F ^ j))
     rw [mul_pow, hc]
@@ -95,7 +95,7 @@ def addEquivToPrimeSubfieldLinearEquiv {F : Type*} [Field F] [Finite F]
   map_smul' c v := by
     let _ : Algebra (ZMod (ringChar F)) F := ZMod.algebra F (ringChar F)
     have hc : (c : F) ^ ringChar F = (c : F) := by
-      have h := c.2
+      have h := c.property
       rwa [mem_subfieldOfPow, pow_one] at h
     obtain ⟨a, ha⟩ := (pow_ringChar_eq_self_iff_mem_range_zmod (c : F)).mp hc
     change M ((c : F) • v) = (c : F) • M v
@@ -221,7 +221,8 @@ theorem exists_diag_frobenius_of_addConj {F : Type*} [Field F] [Finite F]
       ((L_roots.map (fun β => L' - β • (1 : Module.End F (F × F)))).prod) p = 0 := fun p => by
     rw [hL'_conj L_roots p, hprod_zero (B₀ p), B₀.symm.map_zero]
   have hB0_10 : B₀ (1, 0) = e₁ := by
-    ext <;> simp [B₀, linearEquivOfBasis2]
+    change (1 * e₁.1 + 0 * f₂.1, 1 * e₁.2 + 0 * f₂.2) = e₁
+    ext <;> simp
   have hL'_10 : L' (1, 0) = (β₁, 0) := by
     change B₀.symm (T (B₀ (1, 0))) = (β₁, 0)
     rw [hB0_10]
@@ -434,7 +435,8 @@ private noncomputable def linearEquivEquivLinearIndependent {K V : Type*}
   let b₀ : Module.Basis (Fin n) K V := Module.finBasisOfFinrankEq K V hn
   { toFun := fun e => ⟨fun i => e (b₀ i), b₀.linearIndependent.map' e.toLinearMap e.ker⟩
     invFun := fun s =>
-      b₀.equiv (basisOfLinearIndependentOfCardEqFinrank' s.1 s.2 (by simp [hn])) (Equiv.refl _)
+      b₀.equiv (basisOfLinearIndependentOfCardEqFinrank' s.val s.property (by simp [hn]))
+          (Equiv.refl _)
     left_inv := fun e => LinearEquiv.toLinearMap_injective (b₀.ext fun i => by
       simp only [LinearEquiv.coe_toLinearMap, Module.Basis.equiv_apply, Equiv.refl_apply,
         coe_basisOfLinearIndependentOfCardEqFinrank'])
@@ -606,8 +608,8 @@ private theorem isCommutative_of_isPGroup_gl2 {F : Type*} [Field F] [Fintype F]
     rw [Nat.card_zpowers, hord_c₀]
   have hcard_P : Nat.card P_prod = r ^ (2 * a) := by
     have heqv : P_prod ≃ C_sub × C_sub :=
-      { toFun := fun x => (⟨x.1.1, x.2.1⟩, ⟨x.1.2, x.2.2⟩)
-        invFun := fun y => ⟨(y.1.1, y.2.1), ⟨y.1.2, y.2.2⟩⟩
+      { toFun := fun x => (⟨x.val.1, x.property.1⟩, ⟨x.val.2, x.property.2⟩)
+        invFun := fun y => ⟨(y.1.val, y.2.val), ⟨y.1.property, y.2.property⟩⟩
         left_inv := fun x => rfl
         right_inv := fun y => rfl }
     rw [Nat.card_congr heqv, Nat.card_prod, hcard_C, ← pow_add, two_mul]
@@ -628,8 +630,8 @@ private theorem isCommutative_of_isPGroup_gl2 {F : Type*} [Field F] [Fintype F]
     rw [map_mul, map_mul]
     apply Subtype.ext
     change (eqv ⟨x, hxQ⟩ : G) * (eqv ⟨y, hyQ⟩ : G) = (eqv ⟨y, hyQ⟩ : G) * (eqv ⟨x, hxQ⟩ : G)
-    have hxT : (eqv ⟨x, hxQ⟩ : G) ∈ T_r := (eqv ⟨x, hxQ⟩).2
-    have hyT : (eqv ⟨y, hyQ⟩ : G) ∈ T_r := (eqv ⟨y, hyQ⟩).2
+    have hxT : (eqv ⟨x, hxQ⟩ : G) ∈ T_r := (eqv ⟨x, hxQ⟩).property
+    have hyT : (eqv ⟨y, hyQ⟩ : G) ∈ T_r := (eqv ⟨y, hyQ⟩).property
     exact hTr_comm _ hxT _ hyT
   exact congrArg Subtype.val hxy
 
@@ -1159,7 +1161,7 @@ theorem sylow_rigidity_semilinear {F : Type*} [Field F] [Fintype F] {D D' : Set 
         _ = h_K * M_j_K * scaleK (c_α ^ t) * M_j_K⁻¹ * h_K⁻¹ := by
               rw [← h2]; group
     have hz1'_mem : z₁' ^ t ∈ A₀' :=
-      A₀'.pow_mem (A₀'.mul_mem (A₀'.mul_mem a₁.2 (hconj_mem c)) (A₀'.inv_mem a₁.2)) t
+      A₀'.pow_mem (A₀'.mul_mem (A₀'.mul_mem a₁.property (hconj_mem c)) (A₀'.inv_mem a₁.property)) t
     have hmem := (hz1'_mem x).mp hx
     rw [hzt] at hmem
     have happ : (h_K * M_j_K * scaleK (c_α ^ t) * M_j_K⁻¹ * h_K⁻¹) x = h (((c_α ^ t : Fˣ) : F) *
@@ -1173,7 +1175,7 @@ theorem sylow_rigidity_semilinear {F : Type*} [Field F] [Fintype F] {D D' : Set 
   let b_K : G := h_K * M_j_K * h_K⁻¹
   have hb_mem : b_K ∈ A₀' := twist_conj_stabilizes_connSet h j hZ1'_stab
   let u_G : G := b_K⁻¹ * (a₁ : G)
-  have hu_mem : u_G ∈ A₀' := A₀'.mul_mem (A₀'.inv_mem hb_mem) a₁.2
+  have hu_mem : u_G ∈ A₀' := A₀'.mul_mem (A₀'.inv_mem hb_mem) a₁.property
   refine babai_criterion M_K.toAddEquiv u_G.toAddEquiv hM_K hu_mem (fun u => ?_)
   obtain ⟨t, rfl⟩ := hsurj_pow u
   refine ⟨c ^ t, fun y => ?_⟩

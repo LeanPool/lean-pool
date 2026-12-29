@@ -1152,6 +1152,13 @@ def strategyEventLaw (G : Game X Y A B) (S : Strategy G) :
       _ = 1 := by
             simpa only [mul_one] using G.weight_normalized
 
+theorem strategyEventLaw_weight (G : Game X Y A B) (S : Strategy G)
+    (ω : StrategyOutcome X Y A B) :
+    (strategyEventLaw G S).weight ω =
+      G.questionWeight ω.1 ω.2.1 *
+        S.outcomeProbability ω.1 ω.2.1 ω.2.2.1 ω.2.2.2 :=
+  rfl
+
 private def strategyWinEvent (G : Game X Y A B) :
     Finset (StrategyOutcome X Y A B) :=
   Finset.univ.filter
@@ -2769,6 +2776,13 @@ def fullHistoryRemaining (n : ℕ)
     (D L : Finset (Fin n)) : Finset (Fin n) :=
   (Finset.univ \ D) \ L
 
+theorem mem_fullHistoryRemaining
+    {n : ℕ} {D L : Finset (Fin n)} {i : Fin n}
+    (hiD : i ∉ D) (hiL : i ∉ L) :
+    i ∈ fullHistoryRemaining n D L := by
+  simp only [fullHistoryRemaining, Finset.mem_sdiff, Finset.mem_univ, hiD, not_false_eq_true,
+    and_self, hiL]
+
 /-- A partial transcript split into conditioned, revealed, and remaining coordinates. -/
 @[ext (iff := false)] structure FullSubsetHistory
     (X Y : Type*)
@@ -2794,9 +2808,7 @@ def fullHistoryAliceQuestion
     Fin n → X := fun i =>
   if hiD : i ∈ D then h.aliceConditioned ⟨i, hiD⟩
   else if hiL : i ∈ L then h.aliceRevealed ⟨i, hiL⟩
-  else hidden ⟨i, by
-    simp only [fullHistoryRemaining, Finset.mem_sdiff, Finset.mem_univ, hiD, not_false_eq_true,
-      and_self, hiL]⟩
+  else hidden ⟨i, mem_fullHistoryRemaining hiD hiL⟩
 
 /-- The full history bob question construction used in the quantum parallel-repetition argument. -/
 def fullHistoryBobQuestion
@@ -2807,9 +2819,7 @@ def fullHistoryBobQuestion
     Fin n → Y := fun i =>
   if hiD : i ∈ D then h.bobConditioned ⟨i, hiD⟩
   else if hiL : i ∈ L then hidden ⟨i, hiL⟩
-  else h.bobRemaining ⟨i, by
-    simp only [fullHistoryRemaining, Finset.mem_sdiff, Finset.mem_univ, hiD, not_false_eq_true,
-      and_self, hiL]⟩
+  else h.bobRemaining ⟨i, mem_fullHistoryRemaining hiD hiL⟩
 
 private def fullHistoryQuestionEquiv
     {X Y : Type*}

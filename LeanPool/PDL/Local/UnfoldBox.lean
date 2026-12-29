@@ -139,7 +139,7 @@ Note: In `F`, `P` and `Bset` we use lists not sets, to eventually make formulas.
 /-- The test constraints produced by box unfolding under a test profile. -/
 def F : (α : Program) → (ℓ : TP α) → List Formula
 | ·_ , _ => ∅
-| ?'τ, ℓ => if ℓ ⟨τ, by simp [testsOfProgram]⟩ then ∅ else [~ τ]
+| ?'τ, ℓ => if ℓ ⟨τ, List.mem_singleton_self τ⟩ then ∅ else [~ τ]
 | α⋓β, ℓ => F α ℓ ∪ F β ℓ
 | α;'β, ℓ => F α ℓ ∪ F β ℓ
 | ∗α, ℓ => F α ℓ
@@ -165,7 +165,7 @@ lemma F_sub_testsOfProgram_map_neg (α : Program) (ℓ : TP α) :
 /-- The residual program sequences produced by box unfolding under a test profile. -/
 def P : (α : Program) →  (ℓ : TP α) → List (List Program)
 | ·a, _ => [ [(·a : Program)] ]
-| ?' τ, ℓ => if ℓ ⟨τ, by simp [testsOfProgram]⟩ then [ [] ] else ∅
+| ?' τ, ℓ => if ℓ ⟨τ, List.mem_singleton_self τ⟩ then [ [] ] else ∅
 | α ⋓ β, ℓ => P α ℓ ∪ P β ℓ
 | α;'β, ℓ => ((P α ℓ).filter (· != [])).map (fun as => as ++ [β])
              ∪ (if [] ∈ P α ℓ then (P β ℓ) else [])

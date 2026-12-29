@@ -133,7 +133,7 @@ lemma LoadedPathRepeat.to_rep {H X} (lpr : LoadedPathRepeat H X) : rep H X := by
   grind
 
 lemma LoadedPathRepeat.ext {Hist X} (lprA lprB : LoadedPathRepeat Hist X) :
-    lprA.1 = lprB.1 → lprA = lprB := by
+    lprA.val = lprB.val → lprA = lprB := by
   rcases lprA with ⟨a, ha⟩
   rcases lprB with ⟨b, hb⟩
   grind only []
@@ -319,7 +319,7 @@ lemma Tableau.size_next_lt_of_loc {Hist X} {tab : Tableau Hist X}
   subst tab_def
   simp only [size]
   rw [@Nat.lt_one_add_iff]
-  exact Finset.single_le_sum (f := fun x : {x // x ∈ endNodesOf lt} => (next x.1 x.2).size)
+  exact Finset.single_le_sum (f := fun x : {x // x ∈ endNodesOf lt} => (next x.val x.property).size)
     (fun _ _ => Nat.zero_le _) (Finset.mem_attach _ ⟨Y, Y_in⟩)
 
 lemma Tableau.size_next_lt_of_pdl {Hist X Y} {tab : Tableau Hist X}
@@ -334,9 +334,9 @@ def decidableExistsEndNodeOf {X} {lt : LocalTableau X}
     {f : (Y : Sequent) → Y ∈ endNodesOf lt → Prop}
     {dec : (Y : Sequent) → (Y_in : Y ∈ endNodesOf lt) → Decidable (f Y Y_in)} :
     Decidable (∃ Y, ∃ Y_in : Y ∈ endNodesOf lt, f Y Y_in) := by
-  have : DecidablePred (fun x : {x // x ∈ endNodesOf lt} => f x.1 x.2) :=
-    fun x => dec x.1 x.2
-  refine decidable_of_iff (∃ x ∈ (endNodesOf lt).attach, f x.1 x.2) ?_
+  have : DecidablePred (fun x : {x // x ∈ endNodesOf lt} => f x.val x.property) :=
+    fun x => dec x.val x.property
+  refine decidable_of_iff (∃ x ∈ (endNodesOf lt).attach, f x.val x.property) ?_
   simp
 
 @[instance_reducible]

@@ -127,12 +127,13 @@ theorem exists_facet_convexHull_insert_diff_of_simple (hX : PolytopeSet X)
       ∃ u : {u // IsEdge X w u},
         extremePoints ℝ ((K : Face X) : Set E) = insert w ({v | IsEdge X w v} \ {(u : E)}) :=
     fun K ↦ by
-      obtain ⟨m, s, hs⟩ := hstar K.1 K.2.1 K.2.2
-      obtain ⟨u, hu, h⟩ := exists_extremePoints_facet_eq hX hw hsimple K.1 K.2.1 K.2.2 s hs
+      obtain ⟨m, s, hs⟩ := hstar K.val K.property.1 K.property.2
+      obtain ⟨u, hu, h⟩ := exists_extremePoints_facet_eq hX hw hsimple K.val K.property.1
+          K.property.2 s hs
       exact ⟨⟨u, hu⟩, h⟩
   choose f hf using hex
   have hinj : Function.Injective f := fun K K' h ↦ Subtype.ext <| SetLike.coe_injective <|
-    (K.1.isFaceOf.polytopeSet hX).eq_of_extremePoints_eq (K'.1.isFaceOf.polytopeSet hX)
+    (K.val.isFaceOf.polytopeSet hX).eq_of_extremePoints_eq (K'.val.isFaceOf.polytopeSet hX)
       ((hf K).trans (by rw [h, hf K']))
   have : Finite {u // IsEdge X w u} := (setOf_isEdge_finite hX).to_subtype
   have hcard : Nat.card {u // IsEdge X w u} ≤
@@ -141,9 +142,10 @@ theorem exists_facet_convexHull_insert_diff_of_simple (hX : PolytopeSet X)
       ncard_setOf_isEdge_of_simple hX hw hsimple]
     exact hX.finrank_le_natCard_facets_mem hw
   obtain ⟨K, hK⟩ := (hinj.bijective_of_nat_card_le hcard).2 ⟨u, hu⟩
-  have hKc : convexHull ℝ (extremePoints ℝ ((K.1 : Face X) : Set E)) = ((K.1 : Face X) : Set E) :=
-    (K.1.isFaceOf.polytopeSet hX).convexHull_extremePoints
-  refine ⟨K.1, ?_, K.2.1⟩
+  have hKc : convexHull ℝ (extremePoints ℝ ((K.val : Face X) : Set E)) =
+      ((K.val : Face X) : Set E) :=
+    (K.val.isFaceOf.polytopeSet hX).convexHull_extremePoints
+  refine ⟨K.val, ?_, K.property.1⟩
   rw [← hKc, hf K, hK]
 
 /-! ### Step (8): the other facets of `Y` are faces of `X` -/
@@ -307,7 +309,7 @@ theorem isFaceOf_of_facet_ne_of_simple (hX : PolytopeSet X)
       · rw [hu, ← hℓ, hℓx, zero_smul]
         exact Submodule.zero_mem _
       · refine Submodule.smul_mem _ _ (AffineSubspace.vsub_mem_direction
-          (subset_affineSpan ℝ _ (mem_insert_of_mem w ⟨u.2, fun h ↦ hu (Subtype.ext h)⟩))
+          (subset_affineSpan ℝ _ (mem_insert_of_mem w ⟨u.property, fun h ↦ hu (Subtype.ext h)⟩))
           (subset_affineSpan ℝ _ (mem_insert w _)))
     have hxK : x ∈ (K₀ : Set E) := by
       rw [show (K₀ : Set E) = X ∩ affineSpan ℝ (K₀ : Set E) from

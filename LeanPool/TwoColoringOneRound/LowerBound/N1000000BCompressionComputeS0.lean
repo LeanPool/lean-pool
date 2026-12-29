@@ -27,12 +27,12 @@ open Distributed2Coloring.LowerBound.N1000000Z
 -- This file performs large, mostly-automatic simplifications over big rational expressions;
 -- increasing `maxHeartbeats` avoids spurious timeouts in the kernel reduction.
 theorem compBasis_id_matches_S0 :
-    ∀ r : Block, compBasis r idDirIdx = (blockScales[r.1]! : Q) • S0 r := by
+    ∀ r : Block, compBasis r idDirIdx = (blockScales[r.val]! : Q) • S0 r := by
   intro r
   classical
   ext p q
   -- Reduce the `S0` entry by cancelling `gcd(|s|, D)` to avoid huge intermediate products.
-  let s : Int := N1000000Z.matGet (S0Num r) p.1 q.1
+  let s : Int := N1000000Z.matGet (S0Num r) p.val q.val
   let g : Nat := Nat.gcd s.natAbs D
   let s' : Int := s / (g : Int)
   let D' : Nat := D / g
@@ -51,9 +51,9 @@ theorem compBasis_id_matches_S0 :
   -- Reduce to an integer cross-multiplication identity (discharged by finite computation).
   have hInt :
       compBasisIntEntry (r := r) (d := idDirIdx) p q *
-          Int.ofNat ((blockScales[r.1]! : Q).den * D')
+          Int.ofNat ((blockScales[r.val]! : Q).den * D')
         =
-        (blockScales[r.1]! : Q).num * s' * Int.ofNat (basisDen r * basisDen r) := by
+        (blockScales[r.val]! : Q).num * s' * Int.ofNat (basisDen r * basisDen r) := by
     -- Computed once (by `decide`) in small per-block modules to avoid OOM in a single file.
     have hGoal : S0IntGoal r p q := s0IntGoal_all (r := r) (p := p) (q := q)
     simpa [S0IntGoal, s, g, s', D'] using hGoal
@@ -64,26 +64,26 @@ theorem compBasis_id_matches_S0 :
     have hgpos : 0 < g := Nat.gcd_pos_of_pos_right _ (by decide : 0 < D)
     have hg_le : g ≤ D := Nat.le_of_dvd (by decide : 0 < D) (Nat.gcd_dvd_right s.natAbs D)
     exact Nat.div_pos hg_le hgpos
-  have hden2 : ((blockScales[r.1]! : Q).den * D' : Q) ≠ 0 := by
-    have hNat : 0 < (blockScales[r.1]! : Q).den * D' :=
-      Nat.mul_pos (Rat.den_pos (blockScales[r.1]! : Q)) hD'pos
+  have hden2 : ((blockScales[r.val]! : Q).den * D' : Q) ≠ 0 := by
+    have hNat : 0 < (blockScales[r.val]! : Q).den * D' :=
+      Nat.mul_pos (Rat.den_pos (blockScales[r.val]! : Q)) hD'pos
     exact_mod_cast (Nat.ne_of_gt hNat)
   have hEqFrac :
       ((compBasisIntEntry (r := r) (d := idDirIdx) p q : Int) : Q) /
             ((basisDen r : Q) * (basisDen r : Q))
         =
-        (((blockScales[r.1]! : Q).num * s' : Int) : Q) /
-            ((blockScales[r.1]! : Q).den * D' : Q) := by
+        (((blockScales[r.val]! : Q).num * s' : Int) : Q) /
+            ((blockScales[r.val]! : Q).den * D' : Q) := by
     apply (div_eq_div_iff hden1 hden2).2
     exact_mod_cast hInt
   have hScale :
-      (blockScales[r.1]! : Q) * ((s' : Q) / (D' : Q))
+      (blockScales[r.val]! : Q) * ((s' : Q) / (D' : Q))
         =
-        (((blockScales[r.1]! : Q).num * s' : Int) : Q) /
-          ((blockScales[r.1]! : Q).den * D' : Q) := by
+        (((blockScales[r.val]! : Q).num * s' : Int) : Q) /
+          ((blockScales[r.val]! : Q).den * D' : Q) := by
     -- Avoid rewriting `q0` into `q0.num / q0.den` (which introduces self-referential projections);
     -- instead rewrite `q0.num / q0.den` back to `q0`.
-    let q0 : Q := blockScales[r.1]!
+    let q0 : Q := blockScales[r.val]!
     have hFrac :
         ((q0.num : Q) / (q0.den : Q)) * ((s' : Q) / (D' : Q))
           =
@@ -97,15 +97,15 @@ theorem compBasis_id_matches_S0 :
       q0 * ((s' : Q) / (D' : Q))
           = ((q0.num : Q) / (q0.den : Q)) * ((s' : Q) / (D' : Q)) := by simpa using hToQ0.symm
       _ = (((q0.num * s' : Int) : Q) / (q0.den * D' : Q)) := by simpa using hFrac
-      _ = (((blockScales[r.1]! : Q).num * s' : Int) : Q) /
-            ((blockScales[r.1]! : Q).den * D' : Q) := by
+      _ = (((blockScales[r.val]! : Q).num * s' : Int) : Q) /
+            ((blockScales[r.val]! : Q).den * D' : Q) := by
             rfl
   have hsRed' : (s' : Q) / (D' : Q) = (s : Q) / (D : Q) := by simpa using hsRed.symm
   have hEqFracScaled :
       ((compBasisIntEntry (r := r) (d := idDirIdx) p q : Int) : Q) /
             ((basisDen r : Q) * (basisDen r : Q))
         =
-        (blockScales[r.1]! : Q) * ((s : Q) / (D : Q)) := by
+        (blockScales[r.val]! : Q) * ((s : Q) / (D : Q)) := by
     simp_all
   -- Finish by rewriting `compBasis` and `S0` entrywise into their fraction forms.
   simpa [compBasis_entry_eq_div, N1000000WeakDuality.S0, N1000000WeakDuality.S0Num,

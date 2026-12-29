@@ -53,7 +53,7 @@ theorem eighty_one_add_le_faceCount_of_isFaceOf (hP : PolytopeSet P) (hfull : Fu
         4 * (Set.extremePoints ℝ F).ncard ≤ faceCount P := by
   obtain ⟨g, hg0, hgF, hbound⟩ := exists_section_facet_bound hP hc hF hFne hFP
   obtain ⟨x₀, hx₀⟩ := hFne
-  have hx₀P : x₀ ∈ P := hF.isExtreme.1 hx₀
+  have hx₀P : x₀ ∈ P := hF.isExtreme.subset hx₀
   -- the section is a centred polytope through `0`
   have hS : PolytopeSet (P ∩ {x | g x = 0}) := hP.polytopeSet_inter_hyperplane_of_forall_ne hg0
   have hcS : CentralAt 0 (P ∩ {x | g x = 0}) := hc.inter_ker g

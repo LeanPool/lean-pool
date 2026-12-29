@@ -90,12 +90,13 @@ theorem exists_polygon_zeroSets (hF : PolytopeSet F) (h0 : ∀ x : W, ∃ t : �
   have := hK.finite_face
   -- the edges of the polygon `K` and their zero sets
   let z : {L : Face (depBody ν) // L.rank = finrank ℝ (vectorSpan ℝ (depBody ν))} → Set ι :=
-    fun L ↦ {i | ∀ x ∈ (L.1 : Set (ι → ℝ)), x i = 0}
+    fun L ↦ {i | ∀ x ∈ (L.val : Set (ι → ℝ)), x i = 0}
   have heq : ∀ L L' : {L : Face (depBody ν) // L.rank = finrank ℝ (vectorSpan ℝ (depBody ν))},
       ∀ i, i ∈ z L → i ∈ z L' → L = L' := fun L L' i hi hi' ↦
-    Subtype.ext (SetLike.coe_injective ((eq_setOf_eq_zero_of_facet e hF h0 L.1 L.2 hi).trans
-      (eq_setOf_eq_zero_of_facet e hF h0 L'.1 L'.2 hi').symm))
-  have hzne : ∀ L, (z L).Nonempty := fun L ↦ exists_mem_zeroSet_of_facet e hF h0 L.1 L.2
+    Subtype.ext (SetLike.coe_injective ((eq_setOf_eq_zero_of_facet e hF h0 L.val L.property
+        hi).trans
+      (eq_setOf_eq_zero_of_facet e hF h0 L'.val L'.property hi').symm))
+  have hzne : ∀ L, (z L).Nonempty := fun L ↦ exists_mem_zeroSet_of_facet e hF h0 L.val L.property
   have hzinj : Function.Injective z := fun L L' h ↦ by
     obtain ⟨i, hi⟩ := hzne L
     exact heq L L' i hi (h ▸ hi)
@@ -106,7 +107,7 @@ theorem exists_polygon_zeroSets (hF : PolytopeSet F) (h0 : ∀ x : W, ∃ t : �
     simp only [Finset.mem_image, Finset.mem_univ, true_and]
     constructor
     · rintro ⟨L, hL, hi⟩; exact ⟨z ⟨L, hL⟩, ⟨⟨L, hL⟩, rfl⟩, hi⟩
-    · rintro ⟨_, ⟨L, rfl⟩, hi⟩; exact ⟨L.1, L.2, hi⟩
+    · rintro ⟨_, ⟨L, rfl⟩, hi⟩; exact ⟨L.val, L.property, hi⟩
   refine ⟨Finset.univ.image z, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · -- at least three edges
     rw [Finset.card_image_of_injective _ hzinj, Finset.card_univ, ← Nat.card_eq_fintype_card]
@@ -123,9 +124,9 @@ theorem exists_polygon_zeroSets (hF : PolytopeSet F) (h0 : ∀ x : W, ∃ t : �
     exact Set.disjoint_left.2 fun i hi hi' ↦ hne (congrArg z (heq L L' i hi hi'))
   · simp only [Finset.mem_image, Finset.mem_univ, true_and]
     rintro _ ⟨L, rfl⟩ i hi j hj hij
-    have hsm := depCoord_eq_smul_of_facet e hF h0 hq2 L.1 L.2 hi hj hp hpos
-    have hγi := depCoord_ne_zero_of_facet e hF h0 hq2 L.1 L.2 hi
-    have hγj := depCoord_ne_zero_of_facet e hF h0 hq2 L.1 L.2 hj
+    have hsm := depCoord_eq_smul_of_facet e hF h0 hq2 L.val L.property hi hj hp hpos
+    have hγi := depCoord_ne_zero_of_facet e hF h0 hq2 L.val L.property hi
+    have hγj := depCoord_ne_zero_of_facet e hF h0 hq2 L.val L.property hj
     have hc : 0 < p j / p i := div_pos (hpos j) (hpos i)
     have hsm' : depCoord ν i = (p j / p i)⁻¹ • depCoord ν j := by
       rw [hsm, smul_smul, inv_mul_cancel₀ hc.ne', one_smul]
@@ -146,14 +147,14 @@ theorem exists_polygon_zeroSets (hF : PolytopeSet F) (h0 : ∀ x : W, ∃ t : �
         Finset.sum_eq_zero fun i _ ↦ by
           have : c i = 0 := by
             by_contra hci
-            exact i.2 ((hactive i).1 (hcact i hci))
+            exact i.property ((hactive i).1 (hcact i hci))
           rw [this, zero_smul]
       rw [hz, add_zero]
     have his : i ∈ s := ⟨z L, Finset.mem_image_of_mem z (Finset.mem_univ L), hi⟩
     obtain ⟨S, hS, hiS⟩ := exists_minimal_isPosCircuit_mem hspan ⟨i, his⟩
     refine ⟨Subtype.val '' S, minimal_isPosCircuit_image_val hS, ⟨⟨i, his⟩, hiS, rfl⟩, ?_⟩
     rintro _ ⟨j, -, rfl⟩
-    obtain ⟨J, hJ, hjJ⟩ := j.2
+    obtain ⟨J, hJ, hjJ⟩ := j.property
     obtain ⟨L', -, rfl⟩ := Finset.mem_image.1 hJ
     exact ⟨z L', ⟨L', rfl⟩, hjJ⟩
   · -- the count, reading the count on the faces `K` and the edges
@@ -163,40 +164,40 @@ theorem exists_polygon_zeroSets (hF : PolytopeSet F) (h0 : ∀ x : W, ∃ t : �
     let top : {L : Face (depBody ν) // (L : Set (ι → ℝ)).Nonempty} :=
       ⟨⟨depBody ν, IsFaceOf.self hK.convex⟩, ⟨p, hp⟩⟩
     have hLne : ∀ L : {L : Face (depBody ν) // L.rank = finrank ℝ (vectorSpan ℝ (depBody ν))},
-        (L.1 : Set (ι → ℝ)).Nonempty := fun L ↦ by
+        (L.val : Set (ι → ℝ)).Nonempty := fun L ↦ by
       rw [← ne_empty_iff_nonempty]
       intro hemp
-      have := (Face.rank_eq_zero_iff L.1).2 hemp
-      have := L.2
+      have := (Face.rank_eq_zero_iff L.val).2 hemp
+      have := L.property
       omega
     let f : Option {L : Face (depBody ν) // L.rank = finrank ℝ (vectorSpan ℝ (depBody ν))} →
         {L : Face (depBody ν) // (L : Set (ι → ℝ)).Nonempty} :=
-      fun o ↦ o.elim top fun L ↦ ⟨L.1, hLne L⟩
-    have hztop : {i | ∀ x ∈ ((top.1 : Face (depBody ν)) : Set (ι → ℝ)), x i = 0} = ∅ :=
+      fun o ↦ o.elim top fun L ↦ ⟨L.val, hLne L⟩
+    have hztop : {i | ∀ x ∈ ((top.val : Face (depBody ν)) : Set (ι → ℝ)), x i = 0} = ∅ :=
       setOf_forall_mem_depBody_eq_zero e hF h0
     have hfinj : Function.Injective f := by
       rintro (_ | L) (_ | L') h
       · rfl
       · exfalso
         have h' := congrArg (fun L : {L : Face (depBody ν) // (L : Set (ι → ℝ)).Nonempty} ↦
-          {i | ∀ x ∈ (L.1 : Set (ι → ℝ)), x i = 0}) h
+          {i | ∀ x ∈ (L.val : Set (ι → ℝ)), x i = 0}) h
         simp only [f, Option.elim] at h'
         rw [hztop] at h'
         exact (hzne L').ne_empty h'.symm
       · exfalso
         have h' := congrArg (fun L : {L : Face (depBody ν) // (L : Set (ι → ℝ)).Nonempty} ↦
-          {i | ∀ x ∈ (L.1 : Set (ι → ℝ)), x i = 0}) h
+          {i | ∀ x ∈ (L.val : Set (ι → ℝ)), x i = 0}) h
         simp only [f, Option.elim] at h'
         rw [hztop] at h'
         exact (hzne L).ne_empty h'
       · simp only [f, Option.elim, Subtype.mk.injEq] at h
         exact congrArg some (Subtype.ext h)
     calc N ∅ + ∑ L, N (z L)
-        = ∑ o : Option _, N {i | ∀ x ∈ ((f o).1 : Set (ι → ℝ)), x i = 0} := by
+        = ∑ o : Option _, N {i | ∀ x ∈ ((f o).val : Set (ι → ℝ)), x i = 0} := by
           rw [Fintype.sum_option]
           simp only [f, Option.elim, hztop]
           rfl
-      _ = ∑ L ∈ Finset.univ.image f, N {i | ∀ x ∈ (L.1 : Set (ι → ℝ)), x i = 0} := by
+      _ = ∑ L ∈ Finset.univ.image f, N {i | ∀ x ∈ (L.val : Set (ι → ℝ)), x i = 0} := by
           rw [Finset.sum_image fun o _ o' _ h ↦ hfinj h]
       _ ≤ _ := Finset.sum_le_sum_of_subset (Finset.subset_univ _)
 

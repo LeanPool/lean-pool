@@ -66,7 +66,7 @@ theorem Face.toWithBot_of_not_nonempty {X : Set E} (G : Face X)
 
 /-- The inverse of `Face.toWithBot`. -/
 def Face.ofWithBot {X : Set E} : WithBot (NonemptyFace X) → Face X :=
-  WithBot.recBotCoe ⟨∅, IsFaceOf.empty⟩ fun G ↦ G.1
+  WithBot.recBotCoe ⟨∅, IsFaceOf.empty⟩ fun G ↦ G.val
 
 /-- The face poset of `X` is `WithBot` of its nonempty faces: the empty set is the least face. -/
 noncomputable def Face.orderIsoWithBot (X : Set E) : Face X ≃o WithBot (NonemptyFace X) where
@@ -81,7 +81,7 @@ noncomputable def Face.orderIsoWithBot (X : Set E) : Face X ≃o WithBot (Nonemp
   right_inv G := by
     induction G using WithBot.recBotCoe with
     | bot => exact Face.toWithBot_of_not_nonempty _ not_nonempty_empty
-    | coe G => exact Face.toWithBot_of_nonempty _ G.2
+    | coe G => exact Face.toWithBot_of_nonempty _ G.property
   map_rel_iff' {G H} := by
     by_cases hG : (G : Set E).Nonempty
     · by_cases hH : (H : Set E).Nonempty
@@ -147,10 +147,10 @@ def nonemptyFaceProdOrderIso {E' : Type*} [AddCommGroup E'] [Module ℝ E'] (P :
   toEquiv := nonemptyFaceProdEquiv P Q
   map_rel_iff' {H H'} := by
     refine ⟨fun h ↦ ?_, fun h ↦ ⟨image_mono h, image_mono h⟩⟩
-    change (H.1 : Set (E × E')) ⊆ H'.1
-    calc (H.1 : Set (E × E')) = _ := H.1.isFaceOf.eq_prod
+    change (H.val : Set (E × E')) ⊆ H'.val
+    calc (H.val : Set (E × E')) = _ := H.val.isFaceOf.eq_prod
       _ ⊆ _ := prod_mono h.1 h.2
-      _ = H'.1 := H'.1.isFaceOf.eq_prod.symm
+      _ = H'.val := H'.val.isFaceOf.eq_prod.symm
 
 end WithBot
 

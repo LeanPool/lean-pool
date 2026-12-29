@@ -46,7 +46,7 @@ public
 lemma oneOfPair_aux (hH : H ⊆ X ×ˢ X) : #{yz ∈ H | yz.1 = x} = #{c ∈ X | (x, c) ∈ H} := by
   refine card_nbij' Prod.snd (fun c ↦ (x, c)) ?_ (by simp [Set.MapsTo])
     (by grind [Set.LeftInvOn]) (by simp [Set.LeftInvOn])
-  simpa +contextual [Set.MapsTo, eq_comm] using fun a b hab _ ↦ (mem_product.1 (hH hab)).2
+  simpa +contextual [Set.MapsTo, eq_comm] using fun b hb ↦ (mem_product.1 (hH hb)).2
 
 /-- Elements of `X` with at least the threshold density of partners in `H`. -/
 @[expose]

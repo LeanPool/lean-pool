@@ -248,7 +248,6 @@ variable (hm1 : 1 ≤ m) (b : ℕ → ℚ) (β : Fin (m + 1) → ℤ)
 
 include hβ in
 lemma tmin_allocK_ge (h : ℕ) (kf : ℤ) : (kf : ℚ) / 2 ≤ tmin hm1 (allocK β h kf) b := by
-  unfold tmin
   refine Finset.le_inf' _ _ fun c hc => ?_
   have hc0 := (Finset.mem_erase.mp hc).1
   unfold topw allocK

@@ -153,15 +153,15 @@ theorem codedDeletionCoefficient_internal_eq_zero
     (hp : Nat.Prime p)
     (target : Simplex p (p - 2))
     (k : Fin ((p - 2) + 2))
-    (hk : k.1 < p - 1) :
+    (hk : k.val < p - 1) :
     codedDeletionCoefficient hp target k = 0 := by
-  by_cases hk0 : k.1 = 0
+  by_cases hk0 : k.val = 0
   · have hk' : k = bottomDelIdx := by
       apply Fin.ext
       simpa [bottomDelIdx] using hk0
     subst k
     exact codedDeletionCoefficient_bottom_eq_zero hp target
-  · let i : Fin (p - 2) := ⟨k.1 - 1, by omega⟩
+  · let i : Fin (p - 2) := ⟨k.val - 1, by omega⟩
     have hk' : k = i.succ.castSucc := by
       apply Fin.ext
       simp [i]
@@ -196,7 +196,7 @@ theorem cast_simplex_apply {a b : ℕ} (h : a = b) (s : Simplex p a) (i : Fin (b
 
 /-- The value of `Fin.succAbove` as an explicit `if`. -/
 theorem val_succAbove_eq {n : ℕ} (k : Fin (n + 1)) (j : Fin n) :
-    (k.succAbove j).1 = if j.1 < k.1 then j.1 else j.1 + 1 := by
+    (k.succAbove j).val = if j.val < k.val then j.val else j.val + 1 := by
   rcases lt_or_ge j.castSucc k with hlt | hge
   · rw [Fin.succAbove_of_castSucc_lt _ _ hlt, ite_eq_left]
     · simp
@@ -265,7 +265,7 @@ theorem simplestRoute_codeIndexedInternalCancellation :
     ∀ {p : Nat} (hp : Nat.Prime p)
       (target : FoxNeuwirthOrderComplex.Simplex p (p - 2))
       (k : Fin ((p - 2) + 2)),
-      k.1 < p - 1 →
+      k.val < p - 1 →
       FoxNeuwirthOrderComplex.MaximalFlagCode.codedDeletionCoefficient hp target k = 0 :=
   fun hp target k hk =>
     FoxNeuwirthOrderComplex.MaximalFlagCode.codedDeletionCoefficient_internal_eq_zero

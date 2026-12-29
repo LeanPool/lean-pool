@@ -184,7 +184,7 @@ theorem natCard_isStrictlyAntipodal_image (φ : W →ᵃ[ℝ] E) (hφ : Function
       Nat.card {p : W × W // IsStrictlyAntipodal X p.1 p.2} := by
   let f : {p : W × W // IsStrictlyAntipodal X p.1 p.2} →
       {p : E × E // IsStrictlyAntipodal (φ '' X) p.1 p.2} :=
-    fun p ↦ ⟨(φ p.1.1, φ p.1.2), (isStrictlyAntipodal_image_iff φ hφ).2 p.2⟩
+    fun p ↦ ⟨(φ p.val.1, φ p.val.2), (isStrictlyAntipodal_image_iff φ hφ).2 p.property⟩
   have hf : Function.Bijective f := by
     constructor
     · intro p q h

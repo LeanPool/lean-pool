@@ -157,8 +157,8 @@ theorem finite_bernoulli_cylinder_and_sequential_moment {ι : Type} [Fintype ι]
               Q m z_prev b w ⊆ U (m + 1) (Fin.snoc z_prev b) \ U m z_prev) →
           (∀ ω : ι → Bool, Base ω → (∀ i ∈ S₀, ω i = true) ∧
             (∀ z : Fin K → β, Function.Injective z → (∀ m : Fin K, z m ∈ A ω) → ∀ m : Fin K,
-                ∃ w ∈ M_wit m.1 (fun t : Fin m.1 => z (t.castLE (Nat.le_of_lt m.isLt))) (z m),
-                  ∀ i ∈ Q m.1 (fun t : Fin m.1 => z (t.castLE (Nat.le_of_lt m.isLt))) (z m) w,
+                ∃ w ∈ M_wit m.val (fun t : Fin m.val => z (t.castLE (Nat.le_of_lt m.isLt))) (z m),
+                  ∀ i ∈ Q m.val (fun t : Fin m.val => z (t.castLE (Nat.le_of_lt m.isLt))) (z m) w,
                     ω i = true)) →
           (∀ m < K, ∀ z_prev : Fin m → β,
             Function.Injective z_prev → (∀ t : Fin m, z_prev t ∈ Pool) →
@@ -251,8 +251,9 @@ by
         _ = (∏ i ∈ Acc, p i) * α_step ^ (r + 1) := by rw [mul_assoc, ← pow_succ']
   have bernWeight_le_tailInd : ∀ (ω : ι → Bool) (z : Fin K → β), Function.Injective z →
       (∀ s : Fin K, z s ∈ Pool) →
-      (∀ s : Fin K, ∃ w ∈ M_wit s.1 (fun t : Fin s.1 => z (t.castLE (Nat.le_of_lt s.isLt))) (z s),
-          ∀ i ∈ Q s.1 (fun t : Fin s.1 => z (t.castLE (Nat.le_of_lt s.isLt))) (z s) w,
+      (∀ s : Fin K, ∃ w ∈ M_wit s.val (fun t : Fin s.val => z (t.castLE (Nat.le_of_lt s.isLt)))
+          (z s),
+          ∀ i ∈ Q s.val (fun t : Fin s.val => z (t.castLE (Nat.le_of_lt s.isLt))) (z s) w,
             ω i = true) →
       ∀ (r m : ℕ) (hmr : m + r = K) (Acc : Finset ι), (∀ i ∈ Acc, ω i = true) → bernWeight p ω ≤
           tailInd r m (fun t : Fin m => z (t.castLE (Nat.le.intro hmr))) Acc ω := by
@@ -315,9 +316,9 @@ by
     · rw [ite_eq_left h]
       obtain ⟨T₀, hT₀_sub, hT₀_card⟩ := Finset.exists_subset_card_eq h.2
       let e : Fin K ≃ ↥T₀ := (finCongr hT₀_card.symm).trans T₀.equivFin.symm
-      let z : Fin K → β := fun s => (e s).1
+      let z : Fin K → β := fun s => (e s).val
       have hz_inj : Function.Injective z := Subtype.val_injective.comp e.injective
-      have hz_A : ∀ s : Fin K, z s ∈ A ω := fun s => hT₀_sub (e s).2
+      have hz_A : ∀ s : Fin K, z s ∈ A ω := fun s => hT₀_sub (e s).property
       have hz_pool : ∀ s : Fin K, z s ∈ Pool := fun s => hA_sub ω (hz_A s)
       obtain ⟨hω_S₀, hwit_all⟩ := hBase_wit ω h.1
       have hdom := bernWeight_le_tailInd ω z hz_inj hz_pool (hwit_all z hz_inj hz_A)

@@ -45,7 +45,7 @@ namespace ZeroSum
 def equivKernel (n : ℕ) :
     ZeroSum n ≃ LinearMap.ker (coordinateSum n) where
   toFun v := ⟨fun i => v i, v.sum_coe⟩
-  invFun v := ⟨v.1, v.2⟩
+  invFun v := ⟨v.val, v.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
@@ -113,7 +113,7 @@ end ZeroSum
 noncomputable def ZeroSum.linearEquivKer :
     ZeroSum n ≃ₗ[ℝ] LinearMap.ker (coordinateSum n) where
   toFun v := ⟨fun i => v i, v.sum_coe⟩
-  invFun v := ⟨v.1, v.2⟩
+  invFun v := ⟨v.val, v.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
   map_add' _ _ := rfl

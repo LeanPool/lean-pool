@@ -276,8 +276,8 @@ theorem lowerFacetOccurrenceVertex_eq
         (Sum.inr cell, k) at hlower
       let i : Fin p := ⟨0, hp.pos⟩
       have hi := hlower i
-      have hnonneg := (D.cells.facetSignature (cell, k) i).time.2.1
-      change (1 + (D.cells.facetSignature (cell, k) i).time.1) / 2 = 0 at hi
+      have hnonneg := (D.cells.facetSignature (cell, k) i).time.property.1
+      change (1 + (D.cells.facetSignature (cell, k) i).time.val) / 2 = 0 at hi
       exfalso
       linarith
 
@@ -302,8 +302,8 @@ theorem upperFacetOccurrenceVertex_eq
         (Sum.inl cell, k) at hupper
       let i : Fin p := ⟨0, hp.pos⟩
       have hi := hupper i
-      have hle := (C.cells.facetSignature (cell, k) i).time.2.2
-      change (C.cells.facetSignature (cell, k) i).time.1 / 2 = 1 at hi
+      have hle := (C.cells.facetSignature (cell, k) i).time.property.2
+      change (C.cells.facetSignature (cell, k) i).time.val / 2 = 1 at hi
       exfalso
       linarith
   | inr cell =>
@@ -354,7 +354,7 @@ theorem lowerFacet_exhaustive_of_left
       have hc : C.cells.IsLowerFacetOccurrence oc := by
         intro i
         have hi := ho i
-        change (C.cells.facetSignature oc i).time.1 / 2 = 0 at hi
+        change (C.cells.facetSignature oc i).time.val / 2 = 0 at hi
         linarith
       obtain ⟨q, hq⟩ := hC (C.cells.facetClass oc) hc
       refine ⟨q, ?_⟩
@@ -363,8 +363,8 @@ theorem lowerFacet_exhaustive_of_left
   | inr cell =>
       let i : Fin p := ⟨0, hp.pos⟩
       have hi := ho i
-      have hnonneg := (D.cells.facetSignature (cell, k) i).time.2.1
-      change (1 + (D.cells.facetSignature (cell, k) i).time.1) / 2 = 0 at hi
+      have hnonneg := (D.cells.facetSignature (cell, k) i).time.property.1
+      change (1 + (D.cells.facetSignature (cell, k) i).time.val) / 2 = 0 at hi
       linarith
 
 /-- Upper-facet exhaustiveness propagates from the right external region. -/
@@ -380,15 +380,15 @@ theorem upperFacet_exhaustive_of_right
   | inl cell =>
       let i : Fin p := ⟨0, hp.pos⟩
       have hi := ho i
-      have hle := (C.cells.facetSignature (cell, k) i).time.2.2
-      change (C.cells.facetSignature (cell, k) i).time.1 / 2 = 1 at hi
+      have hle := (C.cells.facetSignature (cell, k) i).time.property.2
+      change (C.cells.facetSignature (cell, k) i).time.val / 2 = 1 at hi
       linarith
   | inr cell =>
       let od : D.cells.FacetOccurrence := (cell, k)
       have hd : D.cells.IsUpperFacetOccurrence od := by
         intro i
         have hi := ho i
-        change (1 + (D.cells.facetSignature od i).time.1) / 2 = 1 at hi
+        change (1 + (D.cells.facetSignature od i).time.val) / 2 = 1 at hi
         linarith
       obtain ⟨q, hq⟩ := hD (D.cells.facetClass od) hd
       refine ⟨q, ?_⟩

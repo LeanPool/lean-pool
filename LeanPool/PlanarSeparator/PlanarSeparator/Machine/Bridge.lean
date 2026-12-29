@@ -52,8 +52,8 @@ structure Enc (R : Kasteleyn.RotationSystem G) (w : V → ℕ) (n m : ℕ) (vi :
 
 theorem two_le_of {n m : ℕ} (vi : V ≃ Fin n) (di : G.Dart ≃ Fin m) (hm : 1 ≤ m) : 2 ≤ n := by
   have d := di.symm ⟨0, hm⟩
-  have h1 := (vi d.fst).2
-  have h2 := (vi d.snd).2
+  have h1 := (vi d.fst).isLt
+  have h2 := (vi d.snd).isLt
   have : (vi d.fst : ℕ) ≠ vi d.snd := fun e => d.adj.ne (vi.injective (Fin.ext e))
   omega
 
@@ -68,10 +68,10 @@ theorem exists_dart {i : ℕ} (hi : i < m) : ∃ d, (di d : ℕ) = i :=
   ⟨di.symm ⟨i, hi⟩, by simp⟩
 
 theorem nwf : NWf n m ofs tl rv ro where
-  tl_lt i hi := by obtain ⟨d, rfl⟩ := exists_dart (di := di) hi; rw [hE.tl_eq]; exact (vi _).2
-  rv_lt i hi := by obtain ⟨d, rfl⟩ := exists_dart (di := di) hi; rw [hE.rv_eq]; exact (di _).2
+  tl_lt i hi := by obtain ⟨d, rfl⟩ := exists_dart (di := di) hi; rw [hE.tl_eq]; exact (vi _).isLt
+  rv_lt i hi := by obtain ⟨d, rfl⟩ := exists_dart (di := di) hi; rw [hE.rv_eq]; exact (di _).isLt
   rv_rv i hi := by obtain ⟨d, rfl⟩ := exists_dart (di := di) hi; rw [hE.rv_eq, hE.rv_eq]; simp
-  ro_lt i hi := by obtain ⟨d, rfl⟩ := exists_dart (di := di) hi; rw [hE.ro_eq]; exact (di _).2
+  ro_lt i hi := by obtain ⟨d, rfl⟩ := exists_dart (di := di) hi; rw [hE.ro_eq]; exact (di _).isLt
   ro_inj i hi j hj e := by
     obtain ⟨d, rfl⟩ := exists_dart (di := di) hi
     obtain ⟨d', rfl⟩ := exists_dart (di := di) hj
@@ -95,7 +95,7 @@ theorem nwf : NWf n m ofs tl rv ro where
       by_contra hne
       rcases Nat.lt_or_gt_of_ne hne with h | h
       · have := hE.ofs_mono (vi d.fst + 1) v (by omega) (by omega); omega
-      · have := hE.ofs_mono (v + 1) (vi d.fst) (by omega) (vi _).2.le; omega
+      · have := hE.ofs_mono (v + 1) (vi d.fst) (by omega) (vi _).isLt.le; omega
 
 theorem nconn (hG : G.Connected) (hn : 0 < n) : NConn n m tl rv := by
   intro S h0 hstep v hv
@@ -105,7 +105,7 @@ theorem nconn (hG : G.Connected) (hn : 0 < n) : NConn n m tl rv := by
     induction hx with
     | refl => simpa [r] using h0
     | @tail y z _ hyz ih =>
-      have := hstep (di ⟨(y, z), hyz⟩) (di _).2 (by rw [hE.tl_eq]; exact ih)
+      have := hstep (di ⟨(y, z), hyz⟩) (di _).isLt (by rw [hE.tl_eq]; exact ih)
       rwa [hE.rv_eq, hE.tl_eq] at this
   have := key (vi.symm ⟨v, hv⟩) ((SimpleGraph.reachable_iff_reflTransGen _ _).1
     (hG.preconnected _ _))
@@ -169,12 +169,12 @@ open StDart
 
 variable (di) in
 /-- The parent dart of a vertex other than the vertex `0`. -/
-def pdart (v : V) (h : (vi v : ℕ) ≠ 0) : G.Dart := di.symm ⟨pr (vi v), (hpar _ (vi v).2 h).1⟩
+def pdart (v : V) (h : (vi v : ℕ) ≠ 0) : G.Dart := di.symm ⟨pr (vi v), (hpar _ (vi v).isLt h).1⟩
 
 include hE in
 theorem pdart_fst (v : V) (h : (vi v : ℕ) ≠ 0) : (pdart di hpar v h).fst = v := by
   apply vi.injective; apply Fin.ext
-  rw [← hE.tl_eq, pdart, Equiv.apply_symm_apply]; exact (hpar _ (vi v).2 h).2.1
+  rw [← hE.tl_eq, pdart, Equiv.apply_symm_apply]; exact (hpar _ (vi v).isLt h).2.1
 
 include hE in
 theorem vi_pdart_snd (v : V) (h : (vi v : ℕ) ≠ 0) :
@@ -198,7 +198,7 @@ def gtree (hn : 0 < n) : GTree G where
   height_lt v hv := by
     have h : (vi v : ℕ) ≠ 0 := fun e => hv (by rw [Equiv.eq_symm_apply]; exact Fin.ext e)
     rw [dite_eq_right h, vi_pdart_snd hE]
-    have := (hpar _ (vi v).2 h).2.2
+    have := (hpar _ (vi v).isLt h).2.2
     omega
 
 variable [Fintype V] [DecidableEq V] [DecidableRel G.Adj]
@@ -206,7 +206,7 @@ variable [Fintype V] [DecidableEq V] [DecidableRel G.Adj]
 variable (di rv ro) in
 /-- The representative of a face: the dart of the face with the smallest number. -/
 noncomputable def repF (f : (Map.ofRotation R).Face) : G.Dart :=
-  di.symm ⟨frepF (ph rv ro) (di (faceRep R f)), lt_of_le_of_lt (frepF_le _) (di _).2⟩
+  di.symm ⟨frepF (ph rv ro) (di (faceRep R f)), lt_of_le_of_lt (frepF_le _) (di _).isLt⟩
 
 omit [Fintype V] [DecidableEq V] [DecidableRel G.Adj] in
 theorem di_repF_val (f : (Map.ofRotation R).Face) :
@@ -218,7 +218,7 @@ include hE in
 theorem di_repF (d : G.Dart) :
     (di (repF di rv ro ((Map.ofRotation R).face d)) : ℕ) = frepF (ph rv ro) (di d) := by
   rw [di_repF_val]
-  exact (frepF_eq hE.nwf.nperm (di d).2
+  exact (frepF_eq hE.nwf.nperm (di d).isLt
     ((hE.orb_iff d (faceRep R _)).2 (face_faceRep R _).symm)).symm
 
 omit [Fintype V] [DecidableEq V] [DecidableRel G.Adj] in
@@ -233,14 +233,14 @@ variable (di) in
 numbers `3 x, 3 x + 1, 3 x + 2`. -/
 def cdE : StDart G.Dart ≃ Fin (3 * m) where
   toFun
-    | old d => ⟨3 * di d, by have := (di d).2; omega⟩
+    | old d => ⟨3 * di d, by have := (di d).isLt; omega⟩
     | up d => ⟨3 * di ((Map.ofRotation R).φ.symm d) + 1, by
-        have := (di ((Map.ofRotation R).φ.symm d)).2; omega⟩
-    | down d => ⟨3 * di d + 2, by have := (di d).2; omega⟩
+        have := (di ((Map.ofRotation R).φ.symm d)).isLt; omega⟩
+    | down d => ⟨3 * di d + 2, by have := (di d).isLt; omega⟩
   invFun y :=
-    if y.1 % 3 = 0 then old (di.symm ⟨y.1 / 3, by omega⟩)
-    else if y.1 % 3 = 1 then up ((Map.ofRotation R).φ (di.symm ⟨y.1 / 3, by omega⟩))
-    else down (di.symm ⟨y.1 / 3, by omega⟩)
+    if y.val % 3 = 0 then old (di.symm ⟨y.val / 3, by omega⟩)
+    else if y.val % 3 = 1 then up ((Map.ofRotation R).φ (di.symm ⟨y.val / 3, by omega⟩))
+    else down (di.symm ⟨y.val / 3, by omega⟩)
   left_inv x := by
     cases x with
     | old d =>
@@ -269,10 +269,10 @@ every face hanging from the initial vertex of its representative. -/
 noncomputable def liftT (hn : 0 < n) : (Map.ofRotation R).stellar.SpTree :=
   liftTreeWith R (gtree vi di hE hpar hn) (repF di rv ro) (face_repF hE)
 
-omit [DecidableEq V] in
+omit [DecidableEq V] [DecidableRel G.Adj] in
 theorem liftT_root (hn : 0 < n) : (liftT vi di hE hpar hn).root = .inl (vi.symm ⟨0, hn⟩) := rfl
 
-omit [DecidableEq V] in
+omit [DecidableEq V] [DecidableRel G.Adj] in
 theorem inl_ne_root_iff (hn : 0 < n) (v : V) :
     (.inl v : V ⊕ _) ≠ (liftT vi di hE hpar hn).root ↔ (vi v : ℕ) ≠ 0 := by
   rw [liftT_root, Ne, Sum.inl.injEq, Equiv.eq_symm_apply, Fin.ext_iff]
@@ -282,7 +282,7 @@ theorem gtree_parent (hn : 0 < n) {v : V} (h : (vi v : ℕ) ≠ 0) :
     (gtree vi di hE hpar hn).parent v = (pdart di hpar v h).snd := by
   simp only [gtree, h, ↓reduceDIte]
 
-omit [DecidableEq V] in
+omit [DecidableEq V] [DecidableRel G.Adj] in
 theorem par_inl (hn : 0 < n) {v : V} (h : (vi v : ℕ) ≠ 0)
     (h' : (.inl v : V ⊕ _) ≠ (liftT vi di hE hpar hn).root) :
     (liftT vi di hE hpar hn).par (.inl v) h' = old (pdart di hpar v h) := by
@@ -292,7 +292,7 @@ theorem par_inl (hn : 0 < n) {v : V} (h : (vi v : ℕ) ≠ 0)
   · exact (pdart_fst hE hpar v h).symm
   · exact gtree_parent hE hpar hn h
 
-omit [DecidableEq V] in
+omit [DecidableEq V] [DecidableRel G.Adj] in
 theorem isTree_old (hn : 0 < n) (d : G.Dart) : (liftT vi di hE hpar hn).IsTree (old d) ↔
     ∃ v, ∃ h : (vi v : ℕ) ≠ 0, d = pdart di hpar v h ∨ d = (pdart di hpar v h).symm := by
   constructor
@@ -314,7 +314,7 @@ theorem isTree_old (hn : 0 < n) (d : G.Dart) : (liftT vi di hE hpar hn).IsTree (
     · exact Or.inl rfl
     · exact Or.inr rfl
 
-omit [DecidableEq V] in
+omit [DecidableEq V] [DecidableRel G.Adj] in
 theorem isTree_up (hn : 0 < n) (d : G.Dart) : (liftT vi di hE hpar hn).IsTree (up d) ↔
     d = repF di rv ro ((Map.ofRotation R).face d) := by
   constructor
@@ -334,7 +334,7 @@ theorem isTree_up (hn : 0 < n) (d : G.Dart) : (liftT vi di hE hpar hn).IsTree (u
     change up d = up _
     exact congrArg up hd
 
-omit [DecidableEq V] in
+omit [DecidableEq V] [DecidableRel G.Adj] in
 theorem isTree_down (hn : 0 < n) (d : G.Dart) : (liftT vi di hE hpar hn).IsTree (down d) ↔
     d = repF di rv ro ((Map.ofRotation R).face d) := by
   constructor
@@ -387,7 +387,7 @@ theorem ind_frepF (d : G.Dart) :
     apply Fin.ext
     rw [h2]; omega
 
-omit [DecidableEq V] in
+omit [DecidableEq V] [DecidableRel G.Adj] in
 /-- **The coded stellar subdivision.** The arrays written by the front half code the stellar
 subdivision of the map of `R` with its spanning tree `liftT`. -/
 theorem coded (hn : 0 < n) (mem : ℕ → ℕ)
@@ -410,13 +410,13 @@ theorem coded (hn : 0 < n) (mem : ℕ → ℕ)
       refine ⟨?_, hT⟩
       obtain ⟨v, h, hd⟩ := hT
       have hp : (di (pdart di hpar v h) : ℕ) = pr (vi v) := by simp [pdart]
-      obtain ⟨t1, t2⟩ := htm1 (vi v) (by omega) (vi v).2
+      obtain ⟨t1, t2⟩ := htm1 (vi v) (by omega) (vi v).isLt
       rcases hd with rfl | rfl
       · rw [hp]; exact t1
       · have : (di (pdart di hpar v h).symm : ℕ) = rv (pr (vi v)) := by rw [← hp, hE.rv_eq]
         rw [this]; exact t2
     · right
-      refine ⟨htm0 _ (di d).2 fun u h1 h2 => ⟨fun e => hT ?_, fun e => hT ?_⟩, hT⟩
+      refine ⟨htm0 _ (di d).isLt fun u h1 h2 => ⟨fun e => hT ?_, fun e => hT ?_⟩, hT⟩
       · refine ⟨vi.symm ⟨u, h2⟩, by simp; omega, Or.inl ?_⟩
         apply di.injective; apply Fin.ext; simp [pdart, e]
       · refine ⟨vi.symm ⟨u, h2⟩, by simp; omega, Or.inr ?_⟩
@@ -427,24 +427,24 @@ theorem coded (hn : 0 < n) (mem : ℕ → ℕ)
   have hup : ∀ d, mem (3 * m + (cdE (R := R) di (up d) : ℕ)) =
       if d = repF di rv ro ((Map.ofRotation R).face d) then 1 else 0 := fun d => by
     rw [cdE_up, show 3 * m + (3 * (di ((Map.ofRotation R).φ.symm d) : ℕ) + 1) =
-      3 * m + 3 * di ((Map.ofRotation R).φ.symm d) + 1 by ring, (hD _ (di _).2).2.2.2.2, hphi]
+      3 * m + 3 * di ((Map.ofRotation R).φ.symm d) + 1 by ring, (hD _ (di _).isLt).2.2.2.2, hphi]
     exact ind_frepF hE d
   have hdown : ∀ d, mem (3 * m + (cdE (R := R) di (down d) : ℕ)) =
       if d = repF di rv ro ((Map.ofRotation R).face d) then 1 else 0 := fun d => by
     rw [cdE_down, show 3 * m + (3 * (di d : ℕ) + 2) = 3 * m + 3 * di d + 2 by ring,
-      (hD _ (di _).2).2.2.2.1]
+      (hD _ (di _).isLt).2.2.2.1]
     exact ind_frepF hE d
   refine ⟨fun x => ?_, fun x => ?_, fun x => ?_, fun x => ?_⟩
   · cases x with
     | old d =>
       simp only [Map.stellar_α, Map.stα_old, Map.ofRotation_α, cdE_old]
-      rw [(hD _ (di d).2).1, hE.rv_eq]
+      rw [(hD _ (di d).isLt).1, hE.rv_eq]
     | up d =>
       simp only [Map.stellar_α, Map.stα_up, cdE_up, cdE_down]
-      rw [(hD _ (di _).2).2.1, hphi]
+      rw [(hD _ (di _).isLt).2.1, hphi]
     | down d =>
       simp only [Map.stellar_α, Map.stα_down, cdE_up, cdE_down]
-      have := (hD _ (di ((Map.ofRotation R).φ.symm d)).2).2.2.1
+      have := (hD _ (di ((Map.ofRotation R).φ.symm d)).isLt).2.2.1
       rw [hphi] at this; exact this
   · cases x with
     | old d =>
@@ -477,7 +477,7 @@ theorem coded (hn : 0 < n) (mem : ℕ → ℕ)
 omit [Fintype V] [DecidableEq V] [DecidableRel G.Adj] in
 include hE in
 theorem ofs_vi_lt (hofs : ∀ v < n, ofs v < ofs (v + 1)) (v : V) : ofs (vi v) < m :=
-  lt_of_lt_of_le (hofs _ (vi v).2) (hE.nwf.ofs_le_m (vi v).2)
+  lt_of_lt_of_le (hofs _ (vi v).isLt) (hE.nwf.ofs_le_m (vi v).isLt)
 
 omit [Fintype V] [DecidableEq V] [DecidableRel G.Adj] in
 include hE in
@@ -506,8 +506,8 @@ theorem vert_firstF [Finite G.Dart] (hofs : ∀ v < n, ofs v < ofs (v + 1))
     simp only [firstF, Map.stellar_vert_old, Map.ofRotation_vert, Sum.inl.injEq]
     apply vi.injective; apply Fin.ext
     rw [← hE.tl_eq, Equiv.apply_symm_apply]
-    exact ((hE.nwf.blk _ (ofs_vi_lt hE hofs v) _ (vi v).2).2
-      ⟨le_rfl, hofs _ (vi v).2⟩)
+    exact ((hE.nwf.blk _ (ofs_vi_lt hE hofs v) _ (vi v).isLt).2
+      ⟨le_rfl, hofs _ (vi v).isLt⟩)
   | inr f => simp only [firstF, Map.stellar_vert_down, face_repF hE]
 
 /-- **The face weights.** With the stellar subdivision coded by `cdE`, the face weights written by
@@ -523,7 +523,7 @@ theorem hFw (hn : 0 < n) (hofs : ∀ v < n, ofs v < ofs (v + 1)) (l₁ j j' : �
       ((Map.ofRotation R).stellar.face x) := by
   classical
   generalize hq : (cdE (R := R) di x : ℕ) / 3 = q
-  have hqm : q < m := by have := (cdE (R := R) di x).2; omega
+  have hqm : q < m := by have := (cdE (R := R) di x).isLt; omega
   set e := di.symm ⟨q, hqm⟩
   have hface : (Map.ofRotation R).stellar.face x = (Map.ofRotation R).stellar.face (old e) := by
     rw [hC.face_eq_iff, hq, cdE_old]; simp [e]
@@ -546,11 +546,11 @@ theorem hFw (hn : 0 < n) (hofs : ∀ v < n, ofs v < ofs (v + 1)) (l₁ j j' : �
       rw [ite_eq_right]
       intro h
       exact absurd (vi.injective (Fin.ext (by
-        simpa using ofs_inj hE hofs (vi v).2 hu h))) hv
+        simpa using ofs_inj hE hofs (vi v).isLt hu h))) hv
     · simp
   · push Not at hex
     rw [hfw0 q hqm hex]
-    exact (sum_eq_zero fun v _ => ite_eq_right (fun h => absurd h (hex _ (vi v).2))).symm
+    exact (sum_eq_zero fun v _ => ite_eq_right (fun h => absurd h (hex _ (vi v).isLt))).symm
 
 /-! ### The root paths -/
 
@@ -590,8 +590,8 @@ theorem mem_anc_inl (hn : 0 < n) (hL0 : L 0 = 0) (u x : V) :
       rw [Map.SpTree.anc_of_ne _ hne, mem_insert, Sum.inl.injEq, hpi,
         gtree_parent hE hpar hn hu]
       have hp := vi_pdart_snd hE hpar u hu
-      have hLp := (hpar _ (vi u).2 hu).2.2
-      rw [ih _ (by rw [hp]; omega) _ rfl, ancN_iff hpar (vi u).2 hu, hp, Fin.val_inj,
+      have hLp := (hpar _ (vi u).isLt hu).2.2
+      rw [ih _ (by rw [hp]; omega) _ rfl, ancN_iff hpar (vi u).isLt hu, hp, Fin.val_inj,
         vi.apply_eq_iff_eq]
       exact or_congr eq_comm Iff.rfl
 
@@ -742,7 +742,7 @@ theorem inside_marks (hC : Coded M T k cd A Tm) (hM : M.IsPlane) (hk : 0 < k) {F
         · rw [hC.fi_face, ite_eq_left hp]
         · simp only [pdF, hC.fi_face, ite_eq_left hp]
           rw [show pd k c₁.nmem ((cd a : ℕ) / 3) = cd a from hp.2, dartN_cd]
-      · rcases hC.pdor hk hS hall hM (cd a) (cd a).2 hT0 with ⟨h1, h2⟩ | ⟨h1, h2⟩
+      · rcases hC.pdor hk hS hall hM (cd a) (cd a).isLt hT0 with ⟨h1, h2⟩ | ⟨h1, h2⟩
         · exact absurd ⟨Nat.pos_of_ne_zero h1, h2⟩ hp
         · refine ⟨M.face (M.α a), ?_, ?_, ?_⟩
           · rw [Ne, hfi0, hC.fi_face, ← hC.A_cd]; exact h1

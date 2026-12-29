@@ -88,8 +88,8 @@ private theorem finsum_natCard_comm {α β : Type*} [Finite α] [Finite β] (r :
   have := Fintype.ofFinite β
   rw [finsum_eq_sum_of_fintype, finsum_eq_sum_of_fintype, ← Nat.card_sigma, ← Nat.card_sigma]
   exact Nat.card_congr
-    { toFun := fun p ↦ ⟨p.2.1, p.1, p.2.2⟩
-      invFun := fun p ↦ ⟨p.2.1, p.1, p.2.2⟩
+    { toFun := fun p ↦ ⟨p.2.val, p.1, p.2.property⟩
+      invFun := fun p ↦ ⟨p.2.val, p.1, p.2.property⟩
       left_inv := fun _ ↦ rfl
       right_inv := fun _ ↦ rfl }
 
@@ -147,7 +147,7 @@ private theorem flags_of_typeA {Y : Set E'} (hY : PolytopeSet Y)
     fl[Y, 1, 5] = 8 * f[Y, 5] ∧ fl[Y, 3, 5] = 14 * f[Y, 5] ∧ fl[Y, 4, 5] = 6 * f[Y, 5] := by
   have := hY.finite_face
   have hc := fun F : {F : Face Y // F.rank = 5} ↦
-    (CombEquiv.typeA_faces (F.1.isFaceOf.polytopeSet hY) (hA F.1 F.2)).1
+    (CombEquiv.typeA_faces (F.val.isFaceOf.polytopeSet hY) (hA F.val F.property)).1
   have hm : ∀ c : ℕ, ∑ᶠ _ : {F : Face Y // F.rank = 5}, c = c * f[Y, 5] := fun c ↦ by
     rw [finsum_const_eq, smul_eq_mul, mul_comm]
   refine ⟨?_, ?_, ?_⟩
@@ -173,22 +173,23 @@ private theorem natCard_facets_ge_triangle_eq (hX : PolytopeSet X)
   have hd : finrank ℝ (vectorSpan ℝ X) = 5 := by rw [vectorSpan_eq_top_of_core h0, finrank_top, h5]
   have h := natCard_mul_eq_mul (p := 2) (q := 1)
     (fun (R : {R : Face X // C ≤ R ∧ R.rank = 4 ∧ (extremePoints ℝ (R : Set E)).ncard = 4})
-      (F : {F : Face X // C ≤ F ∧ F.rank = 5}) ↦ R.1 ≤ F.1) (fun R ↦ ?_) (fun F ↦ ?_)
+      (F : {F : Face X // C ≤ F ∧ F.rank = 5}) ↦ R.val ≤ F.val) (fun R ↦ ?_) (fun F ↦ ?_)
   · omega
   · -- the facets containing a ridge `R ⊇ C`
-    refine (Nat.card_congr ?_).trans (hX.natCard_facets_ge_ridge (k := 3) hd R.1 R.2.2.1)
+    refine (Nat.card_congr ?_).trans (hX.natCard_facets_ge_ridge (k := 3) hd R.val R.property.2.1)
     exact
-      { toFun := fun F ↦ ⟨F.1.1, F.2, F.1.2.2⟩
-        invFun := fun F ↦ ⟨⟨F.1, R.2.1.trans F.2.1, F.2.2⟩, F.2.1⟩
+      { toFun := fun F ↦ ⟨F.val.val, F.property, F.val.property.2⟩
+        invFun := fun F ↦ ⟨⟨F.val, R.property.1.trans F.property.1, F.property.2⟩, F.property.1⟩
         left_inv := fun _ ↦ rfl
         right_inv := fun _ ↦ rfl }
   · -- the ridges with four vertices between `C` and a facet `F`, read in `F`
-    have hA := CombEquiv.typeA_faces (F.1.isFaceOf.polytopeSet hX) (hF F.1 F.2.2)
+    have hA := CombEquiv.typeA_faces (F.val.isFaceOf.polytopeSet hX) (hF F.val F.property.2)
     refine (Nat.card_congr ?_).trans
-      (hA.2.2.2.1 ⟨C, C.isFaceOf.of_subset F.1.isFaceOf F.2.1⟩ hC hC3)
+      (hA.2.2.2.1 ⟨C, C.isFaceOf.of_subset F.val.isFaceOf F.property.1⟩ hC hC3)
     exact
-      { toFun := fun R ↦ ⟨⟨R.1.1, R.1.1.isFaceOf.of_subset F.1.isFaceOf R.2⟩, R.1.2⟩
-        invFun := fun R ↦ ⟨⟨F.1.ofFace R.1, R.2⟩, R.1.isFaceOf.isExtreme.subset⟩
+      { toFun := fun R ↦ ⟨⟨R.val.val, R.val.val.isFaceOf.of_subset F.val.isFaceOf R.property⟩,
+          R.val.property⟩
+        invFun := fun R ↦ ⟨⟨F.val.ofFace R.val, R.property⟩, R.val.isFaceOf.isExtreme.subset⟩
         left_inv := fun _ ↦ rfl
         right_inv := fun _ ↦ rfl }
 
@@ -198,27 +199,28 @@ pairs (triangle, facet containing it), and each facet contains `8` triangles
 private theorem finsum_natCard_facets_ge_triangle (hX : PolytopeSet X)
     (hF : ∀ F : Face X, F.rank = 5 → CombEquiv (F : Set E) (simplexModel 3 ×ˢ simplexModel 1)) :
     ∑ᶠ C : {C : Face X // C.rank = 3 ∧ (extremePoints ℝ (C : Set E)).ncard = 3},
-        Nat.card {F : Face X // C.1 ≤ F ∧ F.rank = 5} = 8 * f[X, 5] := by
+        Nat.card {F : Face X // C.val ≤ F ∧ F.rank = 5} = 8 * f[X, 5] := by
   have := hX.finite_face
   have h := finsum_natCard_comm
     (fun (C : {C : Face X // C.rank = 3 ∧ (extremePoints ℝ (C : Set E)).ncard = 3})
-      (F : {F : Face X // F.rank = 5}) ↦ C.1 ≤ F.1)
+      (F : {F : Face X // F.rank = 5}) ↦ C.val ≤ F.val)
   have h1 : ∀ C : {C : Face X // C.rank = 3 ∧ (extremePoints ℝ (C : Set E)).ncard = 3},
-      Nat.card {F : {F : Face X // F.rank = 5} // C.1 ≤ F.1} =
-        Nat.card {F : Face X // C.1 ≤ F ∧ F.rank = 5} := fun C ↦
+      Nat.card {F : {F : Face X // F.rank = 5} // C.val ≤ F.val} =
+        Nat.card {F : Face X // C.val ≤ F ∧ F.rank = 5} := fun C ↦
     Nat.card_congr
-      { toFun := fun F ↦ ⟨F.1.1, F.2, F.1.2⟩
-        invFun := fun F ↦ ⟨⟨F.1, F.2.2⟩, F.2.1⟩
+      { toFun := fun F ↦ ⟨F.val.val, F.property, F.val.property⟩
+        invFun := fun F ↦ ⟨⟨F.val, F.property.2⟩, F.property.1⟩
         left_inv := fun _ ↦ rfl
         right_inv := fun _ ↦ rfl }
   have h2 : ∀ F : {F : Face X // F.rank = 5},
       Nat.card {C : {C : Face X // C.rank = 3 ∧ (extremePoints ℝ (C : Set E)).ncard = 3} //
-        C.1 ≤ F.1} = 8 := fun F ↦ by
-    have hA := CombEquiv.typeA_faces (F.1.isFaceOf.polytopeSet hX) (hF F.1 F.2)
+        C.val ≤ F.val} = 8 := fun F ↦ by
+    have hA := CombEquiv.typeA_faces (F.val.isFaceOf.polytopeSet hX) (hF F.val F.property)
     refine (Nat.card_congr ?_).trans hA.2.2.1.1
     exact
-      { toFun := fun C ↦ ⟨⟨C.1.1, C.1.1.isFaceOf.of_subset F.1.isFaceOf C.2⟩, C.1.2⟩
-        invFun := fun C ↦ ⟨⟨F.1.ofFace C.1, C.2⟩, C.1.isFaceOf.isExtreme.subset⟩
+      { toFun := fun C ↦ ⟨⟨C.val.val, C.val.val.isFaceOf.of_subset F.val.isFaceOf C.property⟩,
+          C.val.property⟩
+        invFun := fun C ↦ ⟨⟨F.val.ofFace C.val, C.property⟩, C.val.isFaceOf.isExtreme.subset⟩
         left_inv := fun _ ↦ rfl
         right_inv := fun _ ↦ rfl }
   rw [finsum_congr h1, finsum_congr h2, finsum_const_eq, smul_eq_mul, mul_comm] at h
@@ -237,20 +239,20 @@ private theorem natCard_triangles_add_flag (hX : PolytopeSet X)
   have := hX.finite_face
   have hc : ∀ x : E, ∃ t : ℝ, 0 < t ∧ (0 : E) + t • x ∈ X := by simpa using h0
   -- a `2`-face `C` has `3` or `4` vertices, as a face of rank `3` of a facet `F ⊇ C`
-  have h34 : ∀ C : {C : Face X // C.rank = 3}, (extremePoints ℝ (C.1 : Set E)).ncard = 3 ∨
-      (extremePoints ℝ (C.1 : Set E)).ncard = 4 := by
+  have h34 : ∀ C : {C : Face X // C.rank = 3}, (extremePoints ℝ (C.val : Set E)).ncard = 3 ∨
+      (extremePoints ℝ (C.val : Set E)).ncard = 4 := by
     intro C
-    have h3 := hX.three_le_natCard_facets_ge_twoFace h5 hc C.1 C.2
-    obtain ⟨⟨F, hCF, hF5⟩⟩ : Nonempty {F : Face X // C.1 ≤ F ∧ F.rank = 5} :=
+    have h3 := hX.three_le_natCard_facets_ge_twoFace h5 hc C.val C.property
+    obtain ⟨⟨F, hCF, hF5⟩⟩ : Nonempty {F : Face X // C.val ≤ F ∧ F.rank = 5} :=
       Nat.card_pos_iff.1 (by omega) |>.1
     exact (CombEquiv.typeA_faces (F.isFaceOf.polytopeSet hX) (hF F hF5)).2.1
-      ⟨C.1, C.1.isFaceOf.of_subset F.isFaceOf hCF⟩ C.2
+      ⟨C.val, C.val.isFaceOf.of_subset F.isFaceOf hCF⟩ C.property
   have h := natCard_eq_three_add_finsum _ h34
   rw [Nat.card_congr (Equiv.subtypeSubtypeEquivSubtypeInter (fun C : Face X ↦ C.rank = 3)
     fun C ↦ (extremePoints ℝ (C : Set E)).ncard = 3)] at h
   rw [hX.natCard_flag_pair_eq_finsum 0 2]
   convert h using 2
-  exact finsum_congr fun C ↦ (C.1.isFaceOf.polytopeSet hX).natCard_rank_eq_one
+  exact finsum_congr fun C ↦ (C.val.isFaceOf.polytopeSet hX).natCard_rank_eq_one
 
 /-- **Mixed simplex-prism (a)**: no
 five-polytope `X` with core point `0` has every facet of `X` and every facet of `X°` of type
@@ -279,12 +281,13 @@ theorem PolytopeSet.not_forall_combEquiv_prism (hX : PolytopeSet X)
   have hφ := finsum_natCard_facets_ge_triangle hX hF
   have h4 : 4 * Nat.card {C : Face X // C.rank = 3 ∧ (extremePoints ℝ (C : Set E)).ncard = 3} ≤
       ∑ᶠ C : {C : Face X // C.rank = 3 ∧ (extremePoints ℝ (C : Set E)).ncard = 3},
-        Nat.card {F : Face X // C.1 ≤ F ∧ F.rank = 5} := by
+        Nat.card {F : Face X // C.val ≤ F ∧ F.rank = 5} := by
     rw [mul_comm, ← smul_eq_mul, ← finsum_const_eq]
     refine finsum_le_finsum (Set.toFinite _) (Set.toFinite _) fun C ↦ ?_
-    have h3 := hX.three_le_natCard_facets_ge_twoFace h5 (c := 0) (by simpa using h0) C.1 C.2.1
-    have h2 := natCard_facets_ge_triangle_eq hX h0 h5 hF C.1 C.2.1 C.2.2
-    change 4 ≤ Nat.card {F : Face X // C.1 ≤ F ∧ F.rank = 5}
+    have h3 := hX.three_le_natCard_facets_ge_twoFace h5 (c :=
+        0) (by simpa using h0) C.val C.property.1
+    have h2 := natCard_facets_ge_triangle_eq hX h0 h5 hF C.val C.property.1 C.property.2
+    change 4 ≤ Nat.card {F : Face X // C.val ≤ F ∧ F.rank = 5}
     omega
   omega
 
@@ -311,14 +314,14 @@ private theorem facet_simplex_or_prism {Y : Set E'} (hY : PolytopeSet Y) (K : Fa
 omit [FiniteDimensional ℝ E] in
 /-- Counting the vertex–facet flags by facets: `∑_F (8 - f₀ F) = 8 f_4 - f_{04}`, in `ℤ`. -/
 private theorem finsum_eight_sub_eq {Y : Set E'} (hY : PolytopeSet Y) :
-    ∑ᶠ K : {K : Face Y // K.rank = 5}, (8 - ((extremePoints ℝ (K.1 : Set E')).ncard : ℤ)) =
+    ∑ᶠ K : {K : Face Y // K.rank = 5}, (8 - ((extremePoints ℝ (K.val : Set E')).ncard : ℤ)) =
       8 * (f[Y, 5] : ℤ) - fl[Y, 1, 5] := by
   have := hY.finite_face
   have := Fintype.ofFinite {K : Face Y // K.rank = 5}
   have h : fl[Y, 1, 5] =
-      ∑ᶠ K : {K : Face Y // K.rank = 5}, (extremePoints ℝ (K.1 : Set E')).ncard :=
+      ∑ᶠ K : {K : Face Y // K.rank = 5}, (extremePoints ℝ (K.val : Set E')).ncard :=
     (hY.natCard_flag_pair_eq_finsum 0 4).trans
-      (finsum_congr fun K ↦ (K.1.isFaceOf.polytopeSet hY).natCard_rank_eq_one)
+      (finsum_congr fun K ↦ (K.val.isFaceOf.polytopeSet hY).natCard_rank_eq_one)
   rw [h, Nat.cast_finsum, finsum_eq_sum_of_fintype, finsum_eq_sum_of_fintype,
     Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ, nsmul_eq_mul,
     Nat.card_eq_fintype_card]
@@ -329,15 +332,15 @@ omit [FiniteDimensional ℝ E] in
 nonnegative multiple of `3` (three times the number of facets with five vertices), and it vanishes
 only if every facet has `8` vertices. -/
 private theorem eight_mul_sub_flag {Y : Set E'} (hY : PolytopeSet Y)
-    (hv : ∀ K : {K : Face Y // K.rank = 5}, (extremePoints ℝ (K.1 : Set E')).ncard = 5 ∨
-      (extremePoints ℝ (K.1 : Set E')).ncard = 8) :
+    (hv : ∀ K : {K : Face Y // K.rank = 5}, (extremePoints ℝ (K.val : Set E')).ncard = 5 ∨
+      (extremePoints ℝ (K.val : Set E')).ncard = 8) :
     (∃ σ : ℕ, 8 * (f[Y, 5] : ℤ) - fl[Y, 1, 5] = 3 * σ) ∧
       (8 * (f[Y, 5] : ℤ) - fl[Y, 1, 5] = 0 →
-        ∀ K : {K : Face Y // K.rank = 5}, (extremePoints ℝ (K.1 : Set E')).ncard = 8) := by
+        ∀ K : {K : Face Y // K.rank = 5}, (extremePoints ℝ (K.val : Set E')).ncard = 8) := by
   have := hY.finite_face
   rw [← finsum_eight_sub_eq hY]
   obtain ⟨h1, h2⟩ := finsum_zero_or_three
-    (fun K : {K : Face Y // K.rank = 5} ↦ 8 - ((extremePoints ℝ (K.1 : Set E')).ncard : ℤ))
+    (fun K : {K : Face Y // K.rank = 5} ↦ 8 - ((extremePoints ℝ (K.val : Set E')).ncard : ℤ))
     fun K ↦ by rcases hv K with h | h <;> rw [h] <;> norm_num
   exact ⟨h1, fun h K ↦ by have := h2 h K; omega⟩
 
@@ -355,9 +358,10 @@ theorem CentralAt.not_forall_combEquiv_simplex_or_prism (hX : PolytopeSet X) (hf
         CombEquiv (G : Set (Module.Dual ℝ E)) (simplexModel 3 ×ˢ simplexModel 1)) : False := by
   have h0 := hc.core_zero hX hfull
   have hQ := hX.polytopeSet_polar h0
-  have hFs := fun F : {F : Face X // F.rank = 5} ↦ facet_simplex_or_prism hX F.1 F.2 (hF F.1 F.2)
+  have hFs := fun F : {F : Face X // F.rank = 5} ↦ facet_simplex_or_prism hX F.val F.property
+      (hF F.val F.property)
   have hGs := fun G : {G : Face (polar X) // G.rank = 5} ↦
-    facet_simplex_or_prism hQ G.1 G.2 (hG G.1 G.2)
+    facet_simplex_or_prism hQ G.val G.property (hG G.val G.property)
   -- Step 1: no local stress, so `τ(X) = τ(X°)` and `T = 10 + 4 τ(X)`
   have hgX := hc.two_mul_finsum_toricG2_facets hX hfull h5
   have hgQ := hc.two_mul_finsum_toricG2_facets_polar hX hfull h5

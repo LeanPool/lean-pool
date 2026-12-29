@@ -105,7 +105,7 @@ theorem optionEquivLeft_monic_of_isHomogeneous
               (fun _ _ ↦ Nat.zero_le _)).mp hdegree x hx
         · exact Finsupp.notMem_support_iff.mp hx
       rw [hzero]
-      rw [MvPolynomial.coeff_one, ite_eq_right (Ne.symm hm)]
+      simp [MvPolynomial.coeff_one, hm]
 
 theorem canonicalNormalPolynomial_monic {n N : ℕ}
     {d : PresentedWeyl k (n + 1)}

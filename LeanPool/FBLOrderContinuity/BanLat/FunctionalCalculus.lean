@@ -61,7 +61,7 @@ noncomputable def latticeLinearFunctions (n : ℕ) :
 
 instance instCoeFunLatticeLinearFunctions :
     CoeFun (latticeLinearFunctions n) (fun _ ↦ (Fin n → ℝ) → ℝ) where
-  coe f := f.1
+  coe f := f.val
 
 namespace LatticeLinearFunction
 
@@ -95,7 +95,7 @@ theorem exists_expression (f : latticeLinearFunctions n) :
     ∃ e : LLexpr n,
       LLexpr.eval (continuousCoordinate n) e =
         (f : C(Fin n → ℝ, ℝ)) := by
-  exact (mem_latticeLinearFunctions_iff f.1).mp f.2
+  exact (mem_latticeLinearFunctions_iff f.val).mp f.property
 
 /-- For every lattice-linear function on `ℝⁿ`, `expressionRepresentative` is
 a formal lattice-linear expression representing it. -/
@@ -106,7 +106,7 @@ noncomputable def expressionRepresentative (f : latticeLinearFunctions n) : LLex
 original lattice-linear function. -/
 theorem eval_expressionRepresentative (f : latticeLinearFunctions n) :
     LLexpr.eval (continuousCoordinate n) (expressionRepresentative f) =
-      (f.1 : C(Fin n → ℝ, ℝ)) :=
+      (f.val : C(Fin n → ℝ, ℝ)) :=
   Classical.choose_spec (exists_expression f)
 
 /-- Evaluating an expression of coordinate functions on `ℝⁿ` at a point agrees
@@ -245,7 +245,7 @@ variable {n : ℕ}
 
 instance instCoeFun :
     CoeFun (posHomFunctions n) (fun _ ↦ (Fin n → ℝ) → ℝ) where
-  coe f := f.1
+  coe f := f.val
 
 /-- Positively homogeneous functions are equal if they agree pointwise. -/
 @[ext]
@@ -257,7 +257,7 @@ theorem ext {f g : posHomFunctions n} (h : ∀ x, f x = g x) : f = g := by
 theorem map_smul_of_nonneg (f : posHomFunctions n) (c : ℝ) (hc : 0 ≤ c)
     (x : Fin n → ℝ) :
     f (c • x) = c • f x := by
-  exact f.2 c hc x
+  exact f.property c hc x
 
 /-- A positively homogeneous function vanishes at zero. -/
 @[simp]
@@ -313,7 +313,7 @@ noncomputable instance instCompactSpaceEllInfinityUnitSphere :
 lemma isGreatest_coord_abs (x : ellInfinityUnitSphere n) :
     IsGreatest (Set.range fun i : Fin n => |(x : Fin n → ℝ) i|) 1 := by
   have hnorm : ‖(x : Fin n → ℝ)‖ = 1 := by
-    have hx := x.2
+    have hx := x.property
     change dist (x : Fin n → ℝ) 0 = 1 at hx
     rwa [dist_zero_right] at hx
   have : Nonempty (Fin n) := by
@@ -340,7 +340,7 @@ noncomputable def restrict :
   refine
     { toFun := fun f =>
         ⟨fun x => f (x : Fin n → ℝ),
-          f.1.continuous.comp continuous_subtypeVal⟩
+          f.val.continuous.comp continuous_subtypeVal⟩
       map_add' := ?_
       map_smul' := ?_
       map_sup' := ?_
@@ -359,20 +359,20 @@ noncomputable def normalize :
   ⟨‖(x : Fin n → ℝ)‖⁻¹ • x, by
     rw [ellInfinityUnitSphere, Metric.mem_sphere, dist_zero_right, norm_smul, norm_inv,
       Real.norm_eq_abs, abs_norm,
-      inv_mul_cancel₀ (norm_ne_zero_iff.mpr x.2)]⟩
+      inv_mul_cancel₀ (norm_ne_zero_iff.mpr x.property)]⟩
 
 /-- Normalization is continuous away from the origin. -/
 theorem continuous_normalize : Continuous (normalize (n := n)) := by
   apply continuous_induced_rng.mpr
   exact (continuous_norm.comp continuous_subtypeVal).inv₀
-    (fun x => norm_ne_zero_iff.mpr x.2) |>.smul continuous_subtypeVal
+    (fun x => norm_ne_zero_iff.mpr x.property) |>.smul continuous_subtypeVal
 
 /-- For every `x ∈ ℝⁿ, x ≠ 0`, `‖x‖_∞ · normalize x = x`. -/
 lemma norm_smul_normalize (x : {x : Fin n → ℝ // x ≠ 0}) :
     ‖(x : Fin n → ℝ)‖ • (normalize x : Fin n → ℝ) = x := by
   change ‖(x : Fin n → ℝ)‖ • (‖(x : Fin n → ℝ)‖⁻¹ • (x : Fin n → ℝ)) =
     (x : Fin n → ℝ)
-  rw [smul_smul, mul_inv_cancel₀ (norm_ne_zero_iff.mpr x.2), one_smul]
+  rw [smul_smul, mul_inv_cancel₀ (norm_ne_zero_iff.mpr x.property), one_smul]
 
 /-- Normalize a nonzero vector to the unit sphere of `(ℝⁿ,‖·‖_∞)`. -/
 noncomputable def unitNormalize (x : Fin n → ℝ) (hx : x ≠ 0) :
@@ -438,7 +438,7 @@ theorem radialExtension_of_ne (f : C(ellInfinityUnitSphere n, ℝ))
 theorem radialExtension_sphere (f : C(ellInfinityUnitSphere n, ℝ))
     (y : ellInfinityUnitSphere n) : radialExtension f (y : Fin n → ℝ) = f y := by
   have hnorm : ‖(y : Fin n → ℝ)‖ = 1 := by
-    have hy_mem := y.2
+    have hy_mem := y.property
     change dist (y : Fin n → ℝ) 0 = 1 at hy_mem
     rw [dist_zero_right] at hy_mem
     exact hy_mem
@@ -512,7 +512,7 @@ noncomputable def extend : C(ellInfinityUnitSphere n, ℝ) → posHomFunctions n
         ((continuous_norm.comp continuous_subtypeVal).smul
           (f.continuous.comp (continuous_normalize (n := n))))
       intro y
-      exact (radialExtension_of_ne f y.2).symm
+      exact (radialExtension_of_ne f y.property).symm
     exact hcontinuous.continuousAt (isOpen_compl_singleton.mem_nhds hx)
 
 /-- Restricting the radial extension of a continuous function on the unit sphere
@@ -747,7 +747,7 @@ noncomputable def functionalCalculusOfPosData
       C(AMSpaceWithUnit.LatticeCharacter ↥(OrderIdeal.principal e), ℝ) :=
     { toFun := fun f =>
         ⟨fun φ => f (fun i => φ (x' i)),
-          f.1.continuous.comp (continuous_pi fun i =>
+          f.val.continuous.comp (continuous_pi fun i =>
             AMSpaceWithUnit.LatticeCharacter.continuous_eval _ (x' i))⟩
       map_add' := fun _ _ => rfl
       map_smul' := fun _ _ => rfl
@@ -787,15 +787,15 @@ noncomputable def functionalCalculusData
 a tuple `x₁,...,xₙ ∈ X`. -/
 noncomputable def functionalCalculus (x : Fin n → X) :
     VecLatHom (posHomFunctions n) X :=
-  (functionalCalculusData x).1
+  (functionalCalculusData x).val
 
 /-- The positively homogeneous functional calculus sends the `i`-th coordinate
 function to `x i`. -/
 @[simp]
 theorem functionalCalculus_coordinate (x : Fin n → X) (i : Fin n) :
     functionalCalculus x (coordinate i) = x i := by
-  change (functionalCalculusData x).1 (coordinate i) = x i
-  exact (functionalCalculusData x).2 i
+  change (functionalCalculusData x).val (coordinate i) = x i
+  exact (functionalCalculusData x).property i
 
 /-- On lattice-linear functions, the positively homogeneous functional
 calculus agrees with the lattice-linear functional calculus. -/
@@ -989,7 +989,7 @@ homogeneous functions. -/
 def comp (f : posHomFunctions m) (g : Fin m → posHomFunctions n) :
     posHomFunctions n := by
   refine ⟨⟨fun x ↦ f (fun i ↦ g i x), ?_⟩, ?_⟩
-  · exact f.1.continuous.comp (continuous_pi fun i ↦ (g i).1.continuous)
+  · exact f.val.continuous.comp (continuous_pi fun i ↦ (g i).val.continuous)
   · intro c hc x
     change f (fun i ↦ g i (c • x)) = c • f (fun i ↦ g i x)
     have hg : (fun i ↦ g i (c • x)) = c • (fun i ↦ g i x) := by

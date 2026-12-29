@@ -196,7 +196,7 @@ theorem companion_loaded : s ♥ t → (nodeAt s).isLoaded ∧ (nodeAt t).isLoad
     rw [nodeAt_companionOf_eq_toHistory_get_lpr_val]
     have := PathIn.toHistory_eq_Hist s
     simp only [List.append_nil] at this
-    convert lpr.2.2 lpr.val (by simp)
+    convert lpr.property.2 lpr.val (by simp)
     exact (Fin.heq_ext_iff (congrArg List.length this)).mpr rfl
 
 /-- The companion is strictly before the the repeat. -/
@@ -213,7 +213,7 @@ theorem companion_to_repeat_all_loaded {X} {tab : Tableau .nil X}
     (tabAt_l_def : (tabAt l).snd.snd = Tableau.lrep lpr)
     (c_def : c = companionOf l lpr tabAt_l_def)
     : ∀ (k : Fin (List.length l.toHistory + 1)),
-      (k.1 ≤ lpr.1.1.succ) → (nodeAt (l.rewind k)).isLoaded := by
+      (k.val ≤ lpr.val.val.succ) → (nodeAt (l.rewind k)).isLoaded := by
   intro ⟨k, k_lt_l_len⟩ k_lt_lpr
   simp only [PathIn.nodeAt_rewind_eq_toHistory_get]
   cases k
@@ -451,7 +451,7 @@ theorem trans_flip_before.irrefl {X} {tab : Tableau .nil X} :
   constructor
   intro p
   rw [Relation.TransGen.flip_iff]
-  exact (@trans_before.irrefl X tab).1 p
+  exact (@trans_before.irrefl X tab).irrefl p
 
 /-- The `before` relation in a tableau is converse well-founded. -/
 theorem flip_before.wellFounded {X} {tab : Tableau .nil X} :
@@ -541,7 +541,7 @@ theorem c_claim {a : Sequent} {tab : Tableau [] a} (t l c : PathIn tab) :
     rw [←def_t]
     apply companion_to_repeat_all_loaded lpr tabAt_l_def c_def k'
     apply Fin.le_def.1 at k'_le_k
-    have k_is_lpr_succ : k.1 = lpr.1.1.succ := by
+    have k_is_lpr_succ : k.val = lpr.val.val.succ := by
       have ⟨k_val, k_def⟩ := k
       have ⟨⟨lpr_len, lpr_len_pf⟩, ⟨eq_con, loaded_con⟩⟩ := lpr
       unfold companionOf at c_def
@@ -564,7 +564,7 @@ theorem ePropB.c {X} {tab : Tableau .nil X} (s t : PathIn tab) :
       cases hyp
       case inl tes =>
         absurd slt
-        exact edge.TransGen_isAsymm.1 t s (Relation.TransGen.single tes)
+        exact edge.TransGen_isAsymm.asymm t s (Relation.TransGen.single tes)
       case inr ths =>
         have con := (companion_loaded ths).2
         simp_all [Sequent.isFree]
@@ -611,7 +611,7 @@ theorem ePropB.d {tab : Tableau .nil X} (s t : PathIn tab) :
       cases hyp
       case inl tes =>
         absurd slt
-        exact edge.TransGen_isAsymm.1 t s (Relation.TransGen.single tes)
+        exact edge.TransGen_isAsymm.asymm t s (Relation.TransGen.single tes)
       case inr ths =>
         have con := (companion_loaded ths).1
         simp_all [Sequent.isFree]

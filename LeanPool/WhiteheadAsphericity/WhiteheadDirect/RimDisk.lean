@@ -28,11 +28,11 @@ variable {n : ℕ} (g : RimGrid n)
 
 theorem radius (i : Fin n) (r s : I) :
     ‖(r : ℝ) • (g.arc i s).val‖ = (r : ℝ) := by
-  rw [norm_smul_of_nonneg r.2.1,mem_sphere_zero_iff_norm.mp (g.arc i s).property,mul_one]
+  rw [norm_smul_of_nonneg r.property.1,mem_sphere_zero_iff_norm.mp (g.arc i s).property,mul_one]
 
 /-- Scale a point of a chosen rim arc by the radial coordinate. -/
 def point (i : Fin n) (r s : I) : Disk 2 :=
-  ⟨(r : ℝ) • (g.arc i s).val,mem_closedBall_zero_iff.mpr ((g.radius i r s).le.trans r.2.2)⟩
+  ⟨(r : ℝ) • (g.arc i s).val,mem_closedBall_zero_iff.mpr ((g.radius i r s).le.trans r.property.2)⟩
 
 theorem norm (i : Fin n) (r s : I) : ‖(g.point i r s).val‖ = (r : ℝ) :=
   g.radius i r s

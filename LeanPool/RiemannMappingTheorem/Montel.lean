@@ -56,12 +56,12 @@ lemma UniformlyBoundedOn.equicontinuousOn (h1 : UniformlyBoundedOn F U) (hU : Is
   rw [equicontinuousAt_iff]
   rintro ε hε
   refine ⟨δ ⊓ ε / M, gt_iff_lt.2 (lt_inf_iff.2 ⟨hδ, div_pos hε hMp⟩), fun w hw i => ?_⟩
-  change dist (F i z) (F i w.1) < ε
+  change dist (F i z) (F i w.val) < ε
   have e1 : ∀ x ∈ closedBall z δ, DifferentiableAt ℂ (F i) x :=
     fun x hx => (h2 i).differentiableAt (hU.mem_nhds (h hx))
   have e2 : ∀ x ∈ closedBall z δ, ‖_root_.deriv (F i) x‖ ≤ M := by simpa [MapsTo] using hM i
   have e3 : z ∈ closedBall z δ := mem_closedBall_self hδ.le
-  have e4 : w.1 ∈ closedBall z δ := by
+  have e4 : w.val ∈ closedBall z δ := by
     simpa [mem_closedBall, Subtype.dist_eq] using (lt_inf_iff.1 hw).1.le
   rw [dist_eq_norm]
   have hzw : ‖z - w.val‖ < ε / M := by
@@ -73,15 +73,15 @@ lemma UniformlyBoundedOn.equicontinuousOn (h1 : UniformlyBoundedOn F U) (hU : Is
 
 theorem uniformlyBoundedOn_𝓑 (hQ : ∀ K ∈ compacts U, IsCompact (Q K)) :
     UniformlyBoundedOn ((↑) : 𝓑 U Q → 𝓒 U) U :=
-  fun K hK => ⟨Q K, hQ K hK, fun f => f.2.2 K hK⟩
+  fun K hK => ⟨Q K, hQ K hK, fun f => f.property.2 K hK⟩
 
 theorem isCompact_𝓑 (hU : IsOpen U) (hQ : ∀ K ∈ compacts U, IsCompact (Q K)) :
     IsCompact (𝓑 U Q) := by
   have l1 (K) (hK : K ∈ compacts U) : EquicontinuousOn ((↑) : 𝓑 U Q → 𝓒 U) K :=
-    (uniformlyBoundedOn_𝓑 hQ).equicontinuousOn hU (fun f => f.2.1) hK
+    (uniformlyBoundedOn_𝓑 hQ).equicontinuousOn hU (fun f => f.property.1) hK
   have l2 (K) (hK : K ∈ compacts U) (x) (_hx : x ∈ K) :
-      ∃ L, IsCompact L ∧ ∀ i : 𝓑 U Q, i.1 x ∈ L :=
-    ⟨Q K, hQ K hK, fun f => f.2.2 K hK _hx⟩
+      ∃ L, IsCompact L ∧ ∀ i : 𝓑 U Q, i.val x ∈ L :=
+    ⟨Q K, hQ K hK, fun f => f.property.2 K hK _hx⟩
   rw [isCompact_iff_compactSpace]
   refine ArzelaAscoli.compactSpace_of_isClosedEmbedding (𝔖 := compacts U)
     (fun K hK => hK.2) ?_ l1 l2

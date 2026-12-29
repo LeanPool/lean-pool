@@ -250,7 +250,7 @@ private theorem exists_facet_ne_mem (h : IsStacking X Y G w)
     have hG : ∀ H : {H : Face Y // H.rank = finrank ℝ (vectorSpan ℝ Y) ∧ v ∈ (H : Set E)},
         ((H : Face Y) : Set E) = G := fun H ↦ by
       by_contra hne
-      exact hcon H H.2.1 hne H.2.2
+      exact hcon H H.property.1 hne H.property.2
     exact ⟨fun H₁ H₂ ↦ Subtype.ext (SetLike.coe_injective ((hG H₁).trans (hG H₂).symm))⟩
   have := Finite.card_le_one_iff_subsingleton.2 hsub
   omega

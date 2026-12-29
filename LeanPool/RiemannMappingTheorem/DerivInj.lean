@@ -7,6 +7,7 @@ module
 
 public import LeanPool.RiemannMappingTheorem.Cindex
 import LeanPool.RiemannMappingTheorem.Hurwitz
+import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.Complex.RemovableSingularity
 
 /-!

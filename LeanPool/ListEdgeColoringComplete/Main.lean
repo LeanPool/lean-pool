@@ -49,7 +49,7 @@ theorem exists_starMember_eq_inl (f : V ≃ Fin n) {v : V} (e : (⊤ : SimpleGra
   obtain ⟨e, he⟩ := e
   obtain ⟨w, rfl⟩ := Sym2.mem_iff_exists.mp hv
   have hvw : w ≠ v := fun h => by simp [h] at he
-  exact ⟨f w, by rw [starMember_of_ne f hvw]⟩
+  exact ⟨f w, starMember_of_ne f hvw⟩
 
 /-- The certificate exponent of an actual edge is its target degree, at most `n - 1`. -/
 theorem expo_canonicalPerm_inl_lt [Fintype V] (f : V ≃ Fin n)

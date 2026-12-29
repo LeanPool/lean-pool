@@ -175,7 +175,7 @@ private theorem aeval_wvec_eval_pairing (ρ : ℝ) (μ : ι → ℝ) (z : Ω × 
       aeval (fun _ ↦ interpPoly ρ μ (Y z.1) z.2) f := by
   let e : Option ι → MvPolynomial (Option ι) ℝ := fun o ↦ C (jointVec Y z o)
   have h1 : eval e (aeval (fun _ ↦ pairing) f) = aeval (fun _ ↦ eval e pairing) f :=
-    comp_aeval_apply ((aeval e).restrictScalars ℝ) f
+    comp_aeval_apply (fun _ ↦ pairing) ((aeval e).restrictScalars ℝ) f
   have h2 : aeval (wvec ρ μ) (eval e pairing) =
       interpPoly ρ μ (Y z.1) z.2 := by
     simp only [pairing, map_sum, map_mul, eval_C, eval_X, aeval_X]

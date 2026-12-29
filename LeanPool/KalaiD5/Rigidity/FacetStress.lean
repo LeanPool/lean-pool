@@ -146,7 +146,7 @@ theorem apply_eq_zero_of_facets (hP : PolytopeSet P) (hc : CentralAt 0 P)
   have hmemX : ∀ e : twoSkeleton P a, (e : Sym2 E) ∈ twoSkeleton (X : Set E) (a.restrict X) ↔
       ∀ z ∈ (e : Sym2 E), z ∈ (S : Set E) ∧ z ∈ (T : Set E) := fun e ↦ by
     rw [twoSkeleton_restrict hP a X]
-    exact ⟨fun h ↦ h.2, fun h ↦ ⟨e.2, h⟩⟩
+    exact ⟨fun h ↦ h.2, fun h ↦ ⟨e.property, h⟩⟩
   have hdisj : ∀ (U : Face P), U.rank = finrank ℝ (vectorSpan ℝ P) →
       ∀ z, z ∈ (U : Set E) → z ∈ -(U : Set E) → False := fun U hU z hz hz' ↦ by
     have := hc.inter_neg_eq_empty U.isFaceOf (U.coe_ne_of_rank_eq_finrank hU (by omega))

@@ -26,9 +26,9 @@ namespace PDL
 def BuildTree.toModel {X} (bt : BuildTree [] X) :
     (Σ W : Finset (Finset Formula), KripkeModel W) :=
   ⟨ bt.collect.attach.image PreState.forms -- W -- NOTE .forms here, not .wforms
-  , { val := fun X p => Formula.atom_prop p ∈ X.1 -- valuation V(p)
+  , { val := fun X p => Formula.atom_prop p ∈ X.val -- valuation V(p)
     , Rel := fun a X Y => -- relation Rₐ
-        ∃ φ, (~⌈·a⌉φ) ∈ X.1 ∧ X.1.pdlProjection a ∪ {~φ} ⊆ Y.1 }⟩
+        ∃ φ, (~⌈·a⌉φ) ∈ X.val ∧ X.val.pdlProjection a ∪ {~φ} ⊆ Y.val }⟩
 
 /-- Helper lemma saying (the formula sets of) all pre-states are in the model graph. -/
 lemma PreState.mem_toModel {X : Sequent} {bt : BuildTree [] X} {π : PreState bt} :
@@ -147,7 +147,7 @@ lemma Match.exists_step {H X} {bt : BuildTree H X} (m : Match bt) (bas : m.endSe
 lemma Match.not_isFreeRepeat_of_loaded {H X} {bt : BuildTree H X} {m : Match bt}
     (hl : m.endSeq.isLoaded) : ¬ m.btAt.2.2.isFreeRepeat := by
   intro h
-  exact absurd hl (by simpa using! (BuildTree.getFreeRepeat h).2.2)
+  exact absurd hl (by simpa using! (BuildTree.getFreeRepeat h).property.2)
 
 /-- Any `Match` can be replaced by one that ends at the same sequent and is not at a free
 repeat: if we are at a free repeat we go to its companion, which is strictly shorter. -/
@@ -184,12 +184,12 @@ lemma BuildTree.collect_contains_root_head_of_not_freeRepeat {H X} (bt : BuildTr
   case loc nbas someLT next =>
     rcases List.exists_mem_of_ne_nil _ someLT with ⟨lt, lt_in⟩
     rcases Finset.ne_empty_iff_nonempty.mp
-      (LocalTableau.pathsTo_ne_nil (lt := lt.1) (Y := (next lt).4) BuildChoice.frth_mem)
+      (LocalTableau.pathsTo_ne_nil (lt := lt.val) (Y := (next lt).4) BuildChoice.frth_mem)
       with ⟨p, p_in⟩
     refine ⟨p, BuildTree.mem_collect_loc.mpr ⟨lt, lt_in, Or.inl p_in⟩, ?_⟩
     rw [LocalTableau.mem_pathsTo] at p_in
-    have hhead := @LocalTableau.pathsHead_eq_self X lt.1 p p_in.1
-    rw [List.head?_eq_some_head (LocalTableau.paths_mem_nonempty lt.1 p p_in.1), hhead]
+    have hhead := @LocalTableau.pathsHead_eq_self X lt.val p p_in.1
+    rw [List.head?_eq_some_head (LocalTableau.paths_mem_nonempty lt.val p p_in.1), hhead]
   case freeRepeat fr =>
     simp [BuildTree.isFreeRepeat] at h
   all_goals

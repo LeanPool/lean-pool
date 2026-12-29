@@ -84,7 +84,9 @@ theorem dead_not_on_bottom_path (live : List (Fin n)) (v : Fin n)
   rintro ⟨j, hj⟩
   by_cases hlast : j.val = p.length
   · have he : j = ⟨p.length, by omega⟩ := Fin.ext hlast
-    have hv : p.last = v := by simpa only [he, Path.last] using hj
+    have hv : p.last = v := by
+      rw [he] at hj
+      exact hj
     exact hdead.1 (hv ▸ hbottom)
   · have hjlt : j.val < p.length := by have := j.isLt; omega
     exact hdead.2 (p.vertex ⟨j.val + 1, by omega⟩) (hlive _) (by
@@ -173,7 +175,9 @@ def restrictPath (live : List (Fin n)) (p : Path H) (hlive : ∀ j, p.vertex j �
     Path (restricted H live) where
   length := p.length
   vertex := p.vertex
-  adjacent j := ⟨hlive _, hlive _, p.adjacent j⟩
+  adjacent j :=
+    show (restricted H live).Edge (p.vertex ⟨j.val, by omega⟩) (p.vertex ⟨j.val + 1, by omega⟩) from
+      ⟨hlive _, hlive _, p.adjacent j⟩
 
 omit [DecidableRel H.Edge] in
 /-- Every path started at a live vertex remains live; the artificial isolated
@@ -182,9 +186,11 @@ theorem restricted_path_live (live : List (Fin n)) (p : Path (restricted H live)
     (hfirst : p.first ∈ live) (j : Fin (p.length + 1)) : p.vertex j ∈ live := by
   by_cases hj : j.val = 0
   · have he : j = ⟨0, by omega⟩ := Fin.ext hj
-    simpa only [he, Path.first] using hfirst
-  · have hh := (p.adjacent ⟨j.val - 1, by omega⟩).2.1
-    simpa only [Nat.sub_add_cancel (by omega : 1 ≤ j.val), Fin.eta] using hh
+    rw [he]
+    exact hfirst
+  · have hh : (restricted H live).Edge (p.vertex ⟨j.val - 1, by omega⟩)
+        (p.vertex ⟨j.val - 1 + 1, by omega⟩) := p.adjacent ⟨j.val - 1, by omega⟩
+    simpa only [Nat.sub_add_cancel (by omega : 1 ≤ j.val), Fin.eta] using hh.2.1
 
 /-- The actual pruned graph meets DDFS's bottom-reachability requirement. -/
 theorem prune_reachBottom (live : List (Fin n)) : ReachBottom (restricted H (prune H live)) := by

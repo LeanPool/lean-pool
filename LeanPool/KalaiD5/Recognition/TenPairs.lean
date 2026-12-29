@@ -91,7 +91,7 @@ theorem IsAntipodalReps.hanner_of_hanner_preimage_ker {ι : Type*} [DecidableEq 
     intro x hx hxu
     obtain ⟨y, -, rfl⟩ := hx
     obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.1 hxu
-    have h0 : φ y = 0 := y.2
+    have h0 : φ y = 0 := y.property
     have : φ (a • v i) = a := by simp [hp]
     rw [ha] at this
     rw [← ha, show a = 0 by rw [← this]; exact h0, zero_smul]

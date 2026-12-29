@@ -94,7 +94,7 @@ theorem coeffHom_intCast (z : ℤ) :
 
 theorem coeffHom_X : CoeffHom (Polynomial.X : Polynomial (HoleRing k N)) 0 := by
   intro j
-  by_cases h : 1 = j
+  by_cases h : j = 1
   · simpa only [Polynomial.coeff_X, ite_eq_left h, map_one] using
       multiHom_C (N := N) (1 : k)
   · simp only [Polynomial.coeff_X, ite_eq_right h, isMultiHomogeneous_zero]

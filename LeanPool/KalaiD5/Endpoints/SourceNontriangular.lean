@@ -46,10 +46,10 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E] {X : Set E}
 private theorem natCard_ofFace' (F : Face X) {p : Face X → Prop} {q : Face (F : Set E) → Prop}
     (hpq : ∀ K, q K ↔ p (F.ofFace K)) (hp : ∀ K, p K → (K : Set E) ⊆ F) :
     Nat.card {K : Face (F : Set E) // q K} = Nat.card {K : Face X // p K} := by
-  refine Nat.card_congr (Equiv.ofBijective (fun K ↦ ⟨F.ofFace K.1, (hpq K.1).1 K.2⟩)
+  refine Nat.card_congr (Equiv.ofBijective (fun K ↦ ⟨F.ofFace K.val, (hpq K.val).1 K.property⟩)
     ⟨fun K L h ↦ Subtype.ext (Face.ofFace_injective F (congrArg Subtype.val h)), fun K ↦ ?_⟩)
-  obtain ⟨K', hK'⟩ := Face.exists_ofFace_eq F K.1 (hp K.1 K.2)
-  exact ⟨⟨K', (hpq K').2 (hK' ▸ K.2)⟩, Subtype.ext hK'⟩
+  obtain ⟨K', hK'⟩ := Face.exists_ofFace_eq F K.val (hp K.val K.property)
+  exact ⟨⟨K', (hpq K').2 (hK' ▸ K.property)⟩, Subtype.ext hK'⟩
 
 /-- the four prism ridges of a source -/
 private theorem natCard_prismRidges (hX : PolytopeSet X) {F : Face X}
@@ -110,7 +110,7 @@ private theorem exists_sq (hX : PolytopeSet X) {F : Face X} (hF : F.rank = 5)
     (h₂ : R₂.rank = 4 ∧ (extremePoints ℝ (R₂ : Set E)).ncard = 6 ∧ R₂ ≤ F) (h12 : R₁ ≠ R₂)
     (hq : facetMult X ((R₁ : Set E) ∩ R₂) ≠ 3) :
     ∃ s : {C : Face X // C.rank = 3 ∧ C ≤ F ∧ (extremePoints ℝ (C : Set E)).ncard = 4 ∧
-      facetMult X (C : Set E) ≠ 3}, (s.1 : Set E) = (R₁ : Set E) ∩ R₂ := by
+      facetMult X (C : Set E) ≠ 3}, (s.val : Set E) = (R₁ : Set E) ∩ R₂ := by
   obtain ⟨S, hS, hS4, hSe, -⟩ :=
     hX.exists_square_eq_inter_of_typeA hF hA h₁.1 h₂.1 h₁.2.2 h₂.2.2 h₁.2.1 h₂.2.1 h12
   exact ⟨⟨S, hS, fun x hx ↦ h₁.2.2 (show x ∈ (R₁ : Set E) ∩ R₂ from hSe ▸ hx).1, hS4,
@@ -146,7 +146,7 @@ private theorem sq_ne (hX : PolytopeSet X) {F : Face X} (hF : F.rank = 5)
     (m₁ : A₁.rank = 4 ∧ (extremePoints ℝ (A₁ : Set E)).ncard = 6 ∧ A₁ ≤ F)
     (m₂ : A₂.rank = 4 ∧ (extremePoints ℝ (A₂ : Set E)).ncard = 6 ∧ A₂ ≤ F) (h12 : A₁ ≠ A₂)
     (mB : B₂.rank = 4 ∧ (extremePoints ℝ (B₂ : Set E)).ncard = 6 ∧ B₂ ≤ F)
-    (hs : (s.1 : Set E) = (A₁ : Set E) ∩ A₂) (ht : (t.1 : Set E) = (B₁ : Set E) ∩ B₂)
+    (hs : (s.val : Set E) = (A₁ : Set E) ∩ A₂) (ht : (t.val : Set E) = (B₁ : Set E) ∩ B₂)
     (hB1 : B₂ ≠ A₁) (hB2 : B₂ ≠ A₂) : s ≠ t := fun hst ↦ by
   have he : (A₁ : Set E) ∩ A₂ = (B₁ : Set E) ∩ B₂ := by rw [← hs, ← ht, hst]
   rcases eq_or_eq_of_inter_le hX hF hA m₁ m₂ h12 mB.1 mB.2.2 (he ▸ inter_subset_right) with

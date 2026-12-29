@@ -172,7 +172,7 @@ theorem wedge_mem_formSpan {q : ℕ} {γ : RealForm n (2 * q)} (hγ : γ ∈ for
 /-- The wedge with a real `(1,1)`-form, as a linear map `Λ_q → Λ_{q+1}`. -/
 def wedgeLM (q : ℕ) {β : RealForm n 2} (hβ : IsOneOne β) :
     formSpan n q →ₗ[ℝ] formSpan n (q + 1) where
-  toFun γ := ⟨coordinateWedge (γ : RealForm n (2 * q)) β, wedge_mem_formSpan γ.2 hβ⟩
+  toFun γ := ⟨coordinateWedge (γ : RealForm n (2 * q)) β, wedge_mem_formSpan γ.property hβ⟩
   map_add' γ γ' := by
     ext1
     simp only [Submodule.coe_add, ← wedgeBilin_apply, map_add, LinearMap.add_apply]
@@ -332,7 +332,7 @@ theorem exists_density_of_measure (hT : IsPositive T) (σ : Measure U) [IsLocall
       ∀ φ : 𝓓(U, ℝ), T γ φ = ∫ x : U, φ x * f x ∂σ := by
   classical
   let _ : LocallyCompactSpace U := U.isOpen.locallyCompactSpace
-  obtain ⟨C, hC, h₁, h₂⟩ := exists_orderUnit γ.2
+  obtain ⟨C, hC, h₁, h₂⟩ := exists_orderUnit γ.property
   set w₀ : formSpan n q := kahlerPower n q with hω
   set γ₁ : formSpan n q := C • w₀ + (-1 : ℝ) • γ with hγ₁def
   set γ₂ : formSpan n q := C • w₀ + γ with hγ₂def
@@ -537,7 +537,7 @@ theorem exists_abs_density_le (hT : IsPositive T) (γ : formSpan n q) :
     exact hbound _
   · have hne : ¬ ∃ y : U, (y : ComplexModel n) = x := by
       rintro ⟨y, rfl⟩
-      exact hx y.2
+      exact hx y.property
     have : density hT γ x = 0 := by
       rw [density, Function.extend_apply' _ _ _ hne]
       rfl

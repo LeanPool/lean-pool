@@ -55,7 +55,7 @@ theorem norm_zeno_operator_sub_le (P H : E →L[ℂ] E) (hP : IsStarProjection P
         - exp ((-(t : ℂ) * Complex.I) • (P * H * P)) * P‖
       ≤ 2 * (|t| * ‖H‖) ^ 2 * Real.exp (|t| * ‖H‖) / n := by
   have h := norm_zeno_sub_le P ((-(t : ℂ) * Complex.I) • H) hP.isIdempotentElem
-    (IsStarProjection.norm_le P hP) n hn
+    hP.norm_le n hn
   have hnorm : ‖(-(t : ℂ) * Complex.I) • H‖ = |t| * ‖H‖ := by
     rw [norm_smul, norm_mul, norm_neg, Complex.norm_I, mul_one, Complex.norm_real,
       Real.norm_eq_abs]

@@ -106,7 +106,7 @@ private theorem bonamiOn_empty [Fintype ι] {m : ι → ℕ → ℝ} {s : ℕ} (
     rw [coeff_C]
     split_ifs with h
     · rw [h]
-    · exact notMem_support_iff.1 fun hβ ↦ h (hz j β hβ).symm
+    · exact notMem_support_iff.1 fun hβ ↦ h (hz j β hβ)
   have hW : ∀ j, weightedSqNorm c (F j) = (F j).coeff 0 ^ 2 := fun j ↦ by
     rw [weightedSqNorm_eq_of_support_subset c fun β hβ ↦ mem_singleton.2 (hz j β hβ),
       sum_singleton, map_zero, pow_zero, C_1, one_mul]

@@ -25,14 +25,14 @@ abbrev PairOutside (ℓ q : GLeaf tree) := {x : GLeaf tree // x ≠ ℓ ∧ x �
 @[expose] def forgetSecondLeaf (ℓ q : GLeaf tree) (s : TTree) :
     (PairOutside tree ℓ q ⊕ GLeaf (fun _ : Fin 1 => s)) →
       ({x : GLeaf tree // x ≠ ℓ} ⊕ GLeaf (fun _ : Fin 1 => s)) :=
-  Sum.map (fun x => ⟨x.1, x.2.1⟩) id
+  Sum.map (fun x => ⟨x.val, x.property.1⟩) id
 
 theorem forgetSecondLeaf_injective (ℓ q : GLeaf tree) (s : TTree) :
     Function.Injective (forgetSecondLeaf tree ℓ q s) := by
   apply Function.Injective.sumMap
   · intro x y h
     apply Subtype.ext
-    have hh := congrArg (fun z : {x : GLeaf tree // x ≠ ℓ} => z.1) h
+    have hh := congrArg (fun z : {x : GLeaf tree // x ≠ ℓ} => z.val) h
     exact hh
   · exact Function.injective_id
 
@@ -47,9 +47,9 @@ theorem forgetSecondLeaf_injective (ℓ q : GLeaf tree) (s : TTree) :
     have he := graftLeafMap_injective tree ℓ s h
     cases x with
     | inl x =>
-      have he' : (⟨x.1, x.2.1⟩ : {a : GLeaf tree // a ≠ ℓ}) = ⟨q, hq⟩ := Sum.inl.inj he
-      have hx := congrArg (fun z : {a : GLeaf tree // a ≠ ℓ} => z.1) he'
-      exact x.2.2 hx
+      have he' : (⟨x.val, x.property.1⟩ : {a : GLeaf tree // a ≠ ℓ}) = ⟨q, hq⟩ := Sum.inl.inj he
+      have hx := congrArg (fun z : {a : GLeaf tree // a ≠ ℓ} => z.val) he'
+      exact x.property.2 hx
     | inr x =>
       change (Sum.inr x : {a : GLeaf tree // a ≠ ℓ} ⊕ GLeaf (fun _ : Fin 1 => s)) =
         .inl ⟨q, hq⟩ at he
@@ -76,8 +76,8 @@ theorem graftPairLeafMap_injective (ℓ q : GLeaf tree) (hq : q ≠ ℓ) (s r : 
 theorem card_pairOutside (ℓ q : GLeaf tree) (hq : q ≠ ℓ) :
     Fintype.card (PairOutside tree ℓ q) + 2 = Fintype.card (GLeaf tree) := by
   let e : PairOutside tree ℓ q ≃ {x : {x : GLeaf tree // x ≠ ℓ} // x ≠ ⟨q, hq⟩} :=
-    { toFun x := ⟨⟨x.1, x.2.1⟩, fun he => x.2.2 (congrArg Subtype.val he)⟩
-      invFun x := ⟨x.1.1, x.1.2, fun he => x.2 (Subtype.ext he)⟩
+    { toFun x := ⟨⟨x.val, x.property.1⟩, fun he => x.property.2 (congrArg Subtype.val he)⟩
+      invFun x := ⟨x.val.val, x.val.property, fun he => x.property (Subtype.ext he)⟩
       left_inv x := by apply Subtype.ext; rfl
       right_inv x := by apply Subtype.ext; apply Subtype.ext; rfl }
   have h1 := Fintype.card_congr (Equiv.optionSubtypeNe ℓ)
@@ -112,11 +112,11 @@ theorem graftPairLeafMap_card (ℓ q : GLeaf tree) (hq : q ≠ ℓ) (s r : TTree
 /-- The first inserted leaf addresses are prefixed by the first slot address. -/
 theorem graftPairLeafEquiv_left (ℓ q : GLeaf tree) (hq : q ≠ ℓ) (s r : TTree)
     (x : GLeaf (fun _ : Fin 1 => s)) :
-    (graftPairLeafEquiv tree ℓ q hq s r (.inl (.inr x))).1 = (ℓ.1.1, ℓ.1.2 ++ x.1.2) := rfl
+    (graftPairLeafEquiv tree ℓ q hq s r (.inl (.inr x))).val = (ℓ.val.1, ℓ.val.2 ++ x.val.2) := rfl
 
 /-- The second inserted leaf addresses are prefixed by the second slot address. -/
 theorem graftPairLeafEquiv_right (ℓ q : GLeaf tree) (hq : q ≠ ℓ) (s r : TTree)
     (x : GLeaf (fun _ : Fin 1 => r)) :
-    (graftPairLeafEquiv tree ℓ q hq s r (.inr x)).1 = (q.1.1, q.1.2 ++ x.1.2) := rfl
+    (graftPairLeafEquiv tree ℓ q hq s r (.inr x)).val = (q.val.1, q.val.2 ++ x.val.2) := rfl
 
 end WaveTurbulence.Comb

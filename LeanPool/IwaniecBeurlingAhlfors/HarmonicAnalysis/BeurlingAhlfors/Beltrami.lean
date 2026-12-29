@@ -128,6 +128,7 @@ private theorem bel_memLp_of_eq {k p : ℝ} (hk : 0 ≤ k) (hk1 : k < 1) (hp : 1
   have hP1 : 1 ≤ P := by
     rw [← ENNReal.ofReal_one]
     exact ENNReal.ofReal_le_ofReal hp
+  have hP0 : 0 < P := zero_lt_one.trans_le hP1
   -- the operator `T u = μ · 𝓑 u` on `L²`
   have hμt : MemLp μ ∞ volume := memLp_top_of_bound hμm k (ae_of_all _ hμk)
   set T : Lp ℂ 2 (volume : Measure ℂ) →L[ℂ] Lp ℂ 2 (volume : Measure ℂ) :=
@@ -189,7 +190,8 @@ private theorem bel_memLp_of_eq {k p : ℝ} (hk : 0 ≤ k) (hk1 : k < 1) (hp : 1
     | succ n ih =>
       rw [pow_succ', mul_apply_eq_comp]
       have hmem : MemLp ((T ^ n) h) P volume :=
-        ih.trans_lt (ENNReal.mul_lt_top (ENNReal.pow_lt_top (hr.trans ENNReal.one_lt_top)) hh)
+        (memLp_iff_eLpNorm_of_pos hP0).2 (ih.trans_lt (ENNReal.mul_lt_top
+          (ENNReal.pow_lt_top (hr.trans ENNReal.one_lt_top)) hh.eLpNorm_lt_top))
       calc eLpNorm (T ((T ^ n) h)) P volume ≤ r * eLpNorm ((T ^ n) h) P volume := hTP _ hmem
         _ ≤ r * (r ^ n * H) := by gcongr
         _ = r ^ (n + 1) * H := by ring
@@ -237,11 +239,12 @@ private theorem bel_memLp_of_eq {k p : ℝ} (hk : 0 ≤ k) (hk1 : k < 1) (hp : 1
     · simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one hk hk1).mul_const ‖ω‖
   -- Fatou's lemma along an almost everywhere convergent subsequence
   obtain ⟨ns, -, hns⟩ := (tendstoInMeasure_of_tendsto_Lp hconv).exists_seq_tendsto_ae
+  refine (memLp_iff_eLpNorm_of_pos hP0).2 ?_
   calc eLpNorm ω P volume ≤ atTop.liminf fun n => eLpNorm (S (ns n)) P volume :=
         Lp.eLpNorm_lim_le_liminf_eLpNorm (fun n => Lp.aestronglyMeasurable _) _
           (Lp.aestronglyMeasurable ω) hns
     _ ≤ (1 - r)⁻¹ * H := liminf_le_of_frequently_le' (Frequently.of_forall fun n => hSP' _)
-    _ < ⊤ := ENNReal.mul_lt_top (ENNReal.inv_lt_top.2 (tsub_pos_of_lt hr)) hh
+    _ < ⊤ := ENNReal.mul_lt_top (ENNReal.inv_lt_top.2 (tsub_pos_of_lt hr)) hh.eLpNorm_lt_top
 
 /-- **Bojarski's integrability criterion**: if `k ‖𝓑‖_p < 1`, `0 ≤ k < 1`, `2 ≤ p`, then every
 `f ∈ W^{1,2}_loc (Ω)` with `|∂_zbar f| ≤ k |∂f|` almost everywhere in the open set `Ω` has
@@ -360,7 +363,9 @@ theorem memLpLoc_of_beltrami {Ω : Set ℂ} (hΩ : IsOpen Ω) {k p : ℝ} (hk : 
     (memLp_congr_ae (memLp_dzbarPart hDg2).coeFn_toLp).1 hωP
   have hdz : MemLp (fun z => dzPart (Dg z)) P volume := by
     refine (memLp_congr_ae hBω).1 ?_
-    exact (eLpNorm_beurlingL2_le hp1 ω hωP).trans_lt (ENNReal.mul_lt_top hfin.lt_top hωP)
+    exact (memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.2 (by linarith))).2
+      ((eLpNorm_beurlingL2_le hp1 ω hωP).trans_lt
+        (ENNReal.mul_lt_top hfin.lt_top hωP.eLpNorm_lt_top))
   have hDgP : MemLp Dg P volume := by
     refine (hdz.norm.add hdbar.norm).of_le hDg2.aestronglyMeasurable (ae_of_all _ fun z => ?_)
     rw [Pi.add_apply, Real.norm_of_nonneg (by positivity)]

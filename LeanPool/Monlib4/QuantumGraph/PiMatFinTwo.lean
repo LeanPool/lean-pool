@@ -102,7 +102,7 @@ theorem AlgEquiv.PiMat_finTwo_same
     simp only [Fin.isValue, ← hf] at hf'
     have :
       (MatProdAlgEquivPiMat _).symm.trans
-      (f'.trans (MatProdAlgEquivPiMat _)) = f :=
+      (f'.trans (MatProdAlgEquivPiMat (PiFinTwoSame n))) = f :=
     by ext1; simp [f']
     simp_all
   · right
@@ -543,10 +543,10 @@ theorem QuantumGraph.Real.conj_proj_isReal
     LinearMap.real_of_isReal (LinearMap.single_isReal  (R := ℂ) (ι := ι) (φ := fun r =>
       Mat ℂ (p r)) _),
     LinearMap.real_of_isReal (LinearMap.proj_isReal  (R := ℂ) (ι := ι)
-      (φ := fun r => Mat ℂ (p r)) _), LinearMap.real_of_isReal hf.2, and_true]
+      (φ := fun r => Mat ℂ (p r)) _), LinearMap.real_of_isReal hf.isReal, and_true]
   rw [← LinearMap.proj_adjoint,
     ← AlgHom.proj_toLinearMap]
-  simp_rw [QuantumSet.schurMul_algHom_comp_algHom_adjoint, hf.1]
+  simp_rw [QuantumSet.schurMul_algHom_comp_algHom_adjoint, hf.isIdempotentElem]
 
 open scoped Classical in
 omit [DecidableEq ι] [(i : ι) → DecidableEq (p i)] in
@@ -715,13 +715,13 @@ theorem QuantumGraph.Real.proj_adjoint_comp_proj_conj_isRealQuantumGraph
   · rw [schurMul_proj_adjoint_comp (hφ := hφ), schurMul_proj_comp]
     simp only [← LinearMap.comp_assoc]
     rw [schurMul_comp_proj, schurMul_comp_proj_adjoint]
-    simp only [LinearMap.comp_assoc, hf.1]
+    simp only [LinearMap.comp_assoc, hf.isIdempotentElem]
   · simp only [LinearMap.isReal_iff, LinearMap.real_comp,
       LinearMap.proj_adjoint, LinearMap.real_of_isReal
         (LinearMap.single_isReal  (R := ℂ) (φ := fun r => Mat ℂ (p r)) _),
       LinearMap.real_of_isReal (LinearMap.proj_isReal  (R := ℂ) (φ := fun r => Mat ℂ (p r))
         _),
-      LinearMap.real_of_isReal hf.2]
+      LinearMap.real_of_isReal hf.isReal]
 
 open scoped Classical in
 omit [DecidableEq ι] [(i : ι) → DecidableEq (p i)] in
@@ -822,7 +822,7 @@ theorem piMat_isRealQuantumGraph_iff_forall_conj_adjoint_proj_comp_proj
     congr
     ext1 i
     rw [Finset.sum_eq_add_sum_sdiff_singleton_of_mem (Finset.mem_univ i)]
-    simp only [LinearMap.comp_assoc, (h i).1, add_eq_left]
+    simp only [LinearMap.comp_assoc, (h i).isIdempotentElem, add_eq_left]
     apply Finset.sum_eq_zero
     intro j hj
     simp only [Finset.mem_sdiff, Finset.mem_univ, Finset.mem_singleton, true_and] at hj
@@ -834,7 +834,7 @@ theorem piMat_isRealQuantumGraph_iff_forall_conj_adjoint_proj_comp_proj
   · simp only [LinearMap.isReal_iff]
     rw [LinearMap.eq_sum_conj_adjoint_proj_comp_proj (hφ := hφ) f]
     simp only [LinearMap.real_sum,
-      LinearMap.comp_assoc, LinearMap.real_of_isReal (h _).2]
+      LinearMap.comp_assoc, LinearMap.real_of_isReal (h _).isReal]
 
 theorem Pi.single_zero_piFinTwo_same_apply (x : Matrix n n ℂ) :
   (Pi.single 0 x : PiMat ℂ (Fin 2) _) =
@@ -864,7 +864,8 @@ theorem PiMatFinTwoSameSwapAlgEquiv_apply_piSingle_zero (x : Matrix n n ℂ) :
     PiMatFinTwoSameSwapAlgEquiv_apply, Pi.single_one_piFinTwo_same_apply]
 
 theorem PiMatFinTwoSameSwapAlgEquiv_comp_linearMapSingle_zero :
-  PiMatFinTwoSameSwapAlgEquiv.toLinearMap.comp (LinearMap.single ℂ _ 0) =
+  PiMatFinTwoSameSwapAlgEquiv.toLinearMap.comp
+      (LinearMap.single ℂ (fun i : Fin 2 => Mat ℂ (PiFinTwoSame n i)) 0) =
     (LinearMap.single ℂ _ 1 : _ →ₗ[ℂ] PiMat ℂ (Fin 2) (PiFinTwoSame n)) := by
   simp only [LinearMap.ext_iff, LinearMap.comp_apply,
     LinearMap.single_apply]
@@ -877,7 +878,8 @@ theorem PiMatFinTwoSameSwapAlgEquiv_apply_piSingle_one (x : Matrix n n ℂ) :
     PiMat_finTwo_same_swap_swap]
 
 theorem PiMatFinTwoSameSwapAlgEquiv_comp_linearMapSingle_one :
-  PiMatFinTwoSameSwapAlgEquiv.toLinearMap ∘ₗ (LinearMap.single ℂ _ 1) =
+  PiMatFinTwoSameSwapAlgEquiv.toLinearMap ∘ₗ
+      (LinearMap.single ℂ (fun i : Fin 2 => Mat ℂ (PiFinTwoSame n i)) 1) =
     (LinearMap.single ℂ _ 0 : _ →ₗ[ℂ] PiMat ℂ (Fin 2) (PiFinTwoSame n)) := by
   simp only [LinearMap.ext_iff, LinearMap.comp_apply,
     LinearMap.single_apply]
@@ -893,8 +895,8 @@ theorem QuantumGraph.Real.schurProjection_proj_conj
   withPiBlockCoalgebraQuantumCtx[φ]
   intro f hf i
   constructor
-  · rw [schurMul_proj_comp, schurMul_comp_proj_adjoint (hφ := hφ), hf.1]
+  · rw [schurMul_proj_comp, schurMul_comp_proj_adjoint (hφ := hφ), hf.isIdempotentElem]
   · rw [LinearMap.isReal_iff]
-    simp_rw [LinearMap.real_comp, LinearMap.real_of_isReal hf.2, LinearMap.proj_adjoint,
+    simp_rw [LinearMap.real_comp, LinearMap.real_of_isReal hf.isReal, LinearMap.proj_adjoint,
     LinearMap.real_of_isReal (LinearMap.proj_isReal (φ := fun r => Mat ℂ (p r)) _),
     LinearMap.real_of_isReal (LinearMap.single_isReal (φ := fun r => Mat ℂ (p r)) _)]

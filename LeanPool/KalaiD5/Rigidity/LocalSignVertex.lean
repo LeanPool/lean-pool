@@ -66,13 +66,13 @@ theorem stress_equilibrium_at_vertex {B : Set (Sym2 E)} {ω : B →₀ ℝ}
           refine (Finset.sum_subset (Finset.subset_union_right (s₁ := ω.support))
             fun e _ he ↦ ?_).symm
           by_cases hxe : x ∈ (e : Sym2 E)
-          · obtain ⟨i, hi⟩ := hcover e e.2 hxe
+          · obtain ⟨i, hi⟩ := hcover e e.property hxe
             exact absurd (Finset.mem_image.2 ⟨i, Finset.mem_univ _, Subtype.ext hi.symm⟩) he
           · rw [barRow_apply_of_notMem hxe, smul_zero]
       _ = ∑ i, ω (φ i) • barRow (φ i : Sym2 E) x := Finset.sum_image fun i _ j _ h ↦ hφ h
   rw [Finsupp.sum, hsum] at h0
   have hrow : ∀ i, barRow (φ i : Sym2 E) x = x - b i := fun i ↦ by
-    simp only [φ, barRow_mk, add_apply, Finsupp.single_apply, ite_true, hbx i,
+    simp only [φ, barRow_mk, add_apply, Finsupp.single_apply, ite_true, (hbx i).symm,
       ite_false, add_zero]
   simp only [hrow] at h0
   rw [← neg_eq_zero, ← h0, ← Finset.sum_neg_distrib]
@@ -160,7 +160,7 @@ theorem PolytopeSet.four_le_ncard_changingCorners {X : Set E} (hX : PolytopeSet 
   have hnotflat : ¬ ∃ F ∈ faces, ∀ i, ω ⟨s(x, b i), hmem i⟩ ≠ 0 → i ∈ F := by
     rintro ⟨_, ⟨C, hC, hxC, rfl⟩, hF⟩
     refine hnf ⟨C, hC, hxC, fun e he hxe z hz ↦ ?_⟩
-    obtain ⟨i, hi⟩ := hcover e e.2 hxe
+    obtain ⟨i, hi⟩ := hcover e e.property hxe
     have hei : e = ⟨s(x, b i), hmem i⟩ := Subtype.ext hi
     rw [hei] at he
     have hbi : b i ∈ (C : Set E) := hF i he

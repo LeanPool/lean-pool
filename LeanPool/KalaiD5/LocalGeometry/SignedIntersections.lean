@@ -232,7 +232,7 @@ private theorem facets_through_ridge (hX : PolytopeSet X) (hfull : FullDim X)
     omega
   obtain ⟨x, y, -, hxy⟩ := Nat.card_eq_two_iff.1
     (hX.natCard_facets_ge_ridge hdX R (by omega))
-  have hmem : ∀ K : Face X, K.rank = finrank ℝ E ∧ R ≤ K → K = x.1 ∨ K = y.1 := by
+  have hmem : ∀ K : Face X, K.rank = finrank ℝ E ∧ R ≤ K → K = x.val ∨ K = y.val := by
     intro K hK
     have : (⟨K, hK.2, by omega⟩ : {F : Face X // R ≤ F ∧ F.rank = finrank ℝ E - 2 + 2}) ∈
         ({x, y} : Set _) := by
@@ -257,9 +257,9 @@ theorem CentralAt.existsUnique_ridge_neighbour (hX : PolytopeSet X) (hfull : Ful
   obtain ⟨x, y, hxy, -⟩ := Nat.card_eq_two_iff.1
     (hX.natCard_facets_ge_ridge hdX R (by omega))
   obtain ⟨G, hG⟩ : ∃ G : Face X, G.rank = finrank ℝ E ∧ R ≤ G ∧ G ≠ F := by
-    by_cases hx : x.1 = F
-    · exact ⟨y.1, by omega, y.2.1, fun hy ↦ hxy (Subtype.ext (hx.trans hy.symm))⟩
-    · exact ⟨x.1, by omega, x.2.1, hx⟩
+    by_cases hx : x.val = F
+    · exact ⟨y.val, by omega, y.property.1, fun hy ↦ hxy (Subtype.ext (hx.trans hy.symm))⟩
+    · exact ⟨x.val, by omega, x.property.1, hx⟩
   refine ⟨G, hG, fun G' hG' ↦ ?_⟩
   rcases facets_through_ridge hX hfull hR hd ⟨hG'.1, hG'.2.1⟩ ⟨hG.1, hG.2.1⟩ ⟨hF, hRF⟩ with
     h | h | h

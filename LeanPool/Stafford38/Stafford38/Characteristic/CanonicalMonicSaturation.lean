@@ -207,8 +207,7 @@ theorem pderiv_eq_one_of_order_one_fibreOnly
     by_cases hm : m = Finsupp.single (.inr t) 1
     · subst m
       dsimp [Q] at hmQne
-      rw [hcoeff, MvPolynomial.coeff_X] at hmQne
-      simp at hmQne
+      simp [hcoeff, MvPolynomial.coeff_X] at hmQne
     · have hPzero : P.coeff m = 0 := by
         by_contra hP
         exact hm
@@ -216,10 +215,9 @@ theorem pderiv_eq_one_of_order_one_fibreOnly
             k t hP hhom hfibre hmt)
       have hXzero : (MvPolynomial.X (.inr t) : SymbolRing k n).coeff m = 0 := by
         rw [MvPolynomial.coeff_X]
-        simp [Ne.symm hm]
+        simp [hm]
       dsimp [Q] at hmQne
-      rw [hPzero, hXzero, sub_zero] at hmQne
-      exact hmQne rfl
+      simp [hPzero, hXzero] at hmQne
   have hQderiv : MvPolynomial.pderiv (.inr t : PhaseVar n) Q = 0 :=
     MvPolynomial.pderiv_eq_zero_of_notMem_vars hQt
   have hdecomp : P = Q + MvPolynomial.X (.inr t) := by

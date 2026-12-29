@@ -67,7 +67,7 @@ theorem inclL_injective : Function.Injective (inclL d0 d1) := fun x y h => by
   exact Prod.ext (incl_injective d0 h1) (incl_injective d1 h2)
 
 theorem algVec_incl {n : ℕ} (x : Fin n → Qb) : AlgVec (incl n x) := fun i =>
-  mem_algebraicClosure_iff.mp (x i).2
+  mem_algebraicClosure_iff.mp (x i).property
 
 /-- Every algebraic vector comes from `Qbar^n`. -/
 theorem exists_incl_of_algVec {n : ℕ} {u : Fin n → ℂ} (hu : AlgVec u) : ∃ x, incl n x = u :=
@@ -141,7 +141,7 @@ theorem PsiC_surjective : Function.Surjective (PsiC h0) := qC_surjective h0
 noncomputable def phiRow (k : Fin (finrank ℚ U)) : Fin d1 → ℚ := (Module.finBasis ℚ U k : Fin d1
   → ℚ)
 
-theorem phiRow_mem (k : Fin (finrank ℚ U)) : phiRow U k ∈ U := (Module.finBasis ℚ U k).2
+theorem phiRow_mem (k : Fin (finrank ℚ U)) : phiRow U k ∈ U := (Module.finBasis ℚ U k).property
 
 theorem phiRow_linearIndependent : LinearIndependent ℚ (phiRow U) :=
   (Module.finBasis ℚ U).linearIndependent.map' U.subtype (Submodule.ker_subtype U)

@@ -129,7 +129,7 @@ theorem minimal_isPosCircuit_depCoord_iff_stackedPrismInc (hF : PolytopeSet F)
   · rintro ⟨v, hv, rfl⟩
     exact ⟨ev.symm ⟨v, hv⟩, setOf_notMem_eq ev e hinc hv⟩
   · rintro ⟨u, rfl⟩
-    refine ⟨ev u, (ev u).2, ?_⟩
+    refine ⟨ev u, (ev u).property, ?_⟩
     ext k
     simp only [mem_ofPred_eq, hinc]
 
@@ -202,7 +202,7 @@ theorem exists_zeroSet_eq_singleton_of_active_stackedPrismInc (hF : PolytopeSet 
     have := (Face.rank_eq_zero_iff L).2 hemp
     omega
   obtain ⟨z, hzL, hz⟩ := exists_mem_zeroSet_eq_of_face _ L hne
-  exact ⟨z, L.isFaceOf.isExtreme.1 hzL, hz.trans hk'⟩
+  exact ⟨z, L.isFaceOf.isExtreme.subset hzL, hz.trans hk'⟩
 
 /-- Step 3: every active label `k` lies in
 the missing set of some vertex label `u` all of whose labels are active. The coordinate normals of

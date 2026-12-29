@@ -40,7 +40,7 @@ theorem isSubordinate_pushSimplex_sInclusion (S : Set X) (n : ℕ)
     (τ : singularSimplices (TopCat.of S) n) :
     IsSubordinate S (pushSimplex (sInclusion S) n τ) := by
   rintro _ ⟨x, rfl⟩
-  exact (singularSimplexAsContinuousMap (TopCat.of S) n τ x).2
+  exact (singularSimplexAsContinuousMap (TopCat.of S) n τ x).property
 
 theorem pushSimplex_sInclusion_injective (S : Set X) (n : ℕ) :
     Function.Injective (pushSimplex (sInclusion S) n) := by

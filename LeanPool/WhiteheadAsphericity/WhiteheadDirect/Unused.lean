@@ -97,7 +97,7 @@ theorem bridge (h : FreeArc C e)
   · intro t
     apply Subtype.ext
     change min 1 |g (e t) - c| = (t : ℝ)
-    rw [onArc,add_sub_cancel_right,abs_of_nonneg t.2.1,min_eq_right t.2.2]
+    rw [onArc,add_sub_cancel_right,abs_of_nonneg t.property.1,min_eq_right t.property.2]
   · intro x hx
     by_cases eq : g x = c
     · exact .inl (Subtype.ext (by simp [q,eq]))

@@ -88,10 +88,11 @@ theorem sum_apply_eq_zero_of_forall {m : ℕ} (R : LocalProductCurrent n U m) {�
       ext1
       rw [Submodule.coe_sum, Submodule.coe_zero]
       simpa only [Submodule.coe_smul] using h x
-    let coefficient : formSpan n m →ₗ[ℝ] ℝ := (Finsupp.lapply k).comp b.repr.toLinearMap
+    let coefficient : formSpan n m →ₗ[ℝ] ℝ :=
+      (FunLike.evalLinearMap ℝ _ k).comp b.repr.toLinearMap
     have evaluated := congrArg coefficient h0
     simp only [map_sum, map_smul, smul_eq_mul, map_zero] at evaluated
-    simpa only [coefficient, LinearMap.comp_apply, Finsupp.lapply_apply,
+    simpa only [coefficient, LinearMap.comp_apply, FunLike.evalLinearMap_apply,
       LinearEquiv.coe_toLinearMap, mul_comm] using evaluated
   rw [hz, map_zero]
 
@@ -367,7 +368,7 @@ variable {r k m : ℕ} {α : ComplexModel n → RealForm n (2 * k)}
 
 theorem coeff_sum_mem_formSpan (c : Fin (Module.finrank ℝ (formSpan n k)) → ℝ) :
     ∑ i, c i • ((formBasis n k i : formSpan n k) : RealForm n (2 * k)) ∈ formSpan n k :=
-  Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (formBasis n k i).2
+  Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (formBasis n k i).property
 
 /-- The forms `(γ ∧ T) ∧ bᵢ` and `(γ ∧ bᵢ) ∧ T` agree (`T` a real `(1,1)`-form). -/
 theorem wedgeSpan_wedgeLM (h : r + 1 + k = m + 1) (h' : r + k = m) {T : RealForm n 2}
@@ -376,7 +377,7 @@ theorem wedgeSpan_wedgeLM (h : r + 1 + k = m + 1) (h' : r + k = m) {T : RealForm
   ext1
   rw [coe_wedgeSpan_apply h _ _ (by omega), coe_wedgeLM_apply, coe_wedgeLM_apply,
     coe_wedgeSpan_apply h' _ _ (by omega)]
-  exact wedgeTo_wedgeTo_comm (γ : RealForm n (2 * r)) T β.2 rfl _ _ rfl
+  exact wedgeTo_wedgeTo_comm (γ : RealForm n (2 * r)) T β.property rfl _ _ rfl
 
 /-- The vanishing of `∑_a (P ∧ Π₁₁(e^a ∧ ℓ)) ∧ D_a` when `∑_a e^a ∧ D_a = 0`, `D_a ∈ Λ_k`. -/
 theorem sum_wedgeTo_coordinateWedge_testForm_eq_zero (D : Fin (n * 2) → RealForm n (2 * k))

@@ -665,13 +665,13 @@ theorem measure_inter_eq_zero_of_local {μ : Measure (ComplexModel n)} {s : Set 
     μ (s ∩ U) = 0 := by
   choose! W hWo hxW hW0 using h
   obtain ⟨T, hTc, hTU⟩ := TopologicalSpace.isOpen_iUnion_countable
-    (fun x : (U : Set (ComplexModel n)) => W x) fun x => hWo x x.2
+    (fun x : (U : Set (ComplexModel n)) => W x) fun x => hWo x x.property
   have hcover : s ∩ U ⊆ ⋃ i ∈ T, s ∩ W i := by
     intro z hz
     have : z ∈ ⋃ i ∈ T, W (i : (ComplexModel n)) := hTU ▸ mem_iUnion.2 ⟨⟨z, hz.2⟩, hxW z hz.2⟩
     obtain ⟨i, hi, hzi⟩ := mem_iUnion₂.1 this
     exact mem_iUnion₂.2 ⟨i, hi, hz.1, hzi⟩
-  exact measure_mono_null hcover ((measure_biUnion_null_iff hTc).2 fun i _ => hW0 i i.2)
+  exact measure_mono_null hcover ((measure_biUnion_null_iff hTc).2 fun i _ => hW0 i i.property)
 
 /-- **Relative Bedford–Taylor products with a base current not charging pluripolar sets do not
 charge pluripolar sets** (FPT `lem:bounded-product-preserves-nonpolar-current`): if the trace

@@ -241,7 +241,11 @@ theorem prod_factors_one_div_compMult_ge (M : ℕ) (f : ArithmeticFunction ℝ)
   calc
     f d * ∏ p ∈ d.primeFactors, 1 / (1 - f p)
         = ∏ p ∈ d.primeFactors, f p / (1 - f p) := by
-      conv => { lhs; congr; rw [←Nat.prod_primeFactors_of_squarefree hd] }
+      conv =>
+        lhs
+        congr
+        · rw [←Nat.prod_primeFactors_of_squarefree hd]
+        · skip
       rw [hf.isMultiplicative.map_prod_of_subset_primeFactors _ _ subset_rfl,
         ← Finset.prod_mul_distrib]
       simp_rw [one_div, div_eq_mul_inv]
@@ -262,7 +266,7 @@ theorem prod_factors_sum_pow_compMult (M : ℕ) (hM : M ≠ 0)
     = ∑ m ∈ (d ^ M).divisors.filter (d ∣ ·), f m := by
   rw [Finset.prod_sum]
   let i : (a : _) → (ha : a ∈ Finset.pi d.primeFactors fun p => Finset.Icc 1 M) → ℕ :=
-    fun a _ => ∏ p ∈ d.primeFactors.attach, p.1 ^ (a p p.2)
+    fun a _ => ∏ p ∈ d.primeFactors.attach, p.val ^ (a p p.property)
   have hfact_i : ∀ a ha,
       ∀ p, Nat.factorization (i a ha) p = if hp : p ∈ d.primeFactors then a p hp else 0 := by
     intro a ha p
@@ -273,7 +277,7 @@ theorem prod_factors_sum_pow_compMult (M : ℕ) (hM : M ≠ 0)
       · ring
       · simp_all
       · simp_all
-      · exact fun q _ => pow_ne_zero _ (ne_of_gt (Nat.pos_of_mem_primeFactors q.2))
+      · exact fun q _ => pow_ne_zero _ (ne_of_gt (Nat.pos_of_mem_primeFactors q.property))
     · rw [dite_eq_right hp]
       by_cases hpp : p.Prime
       swap
@@ -325,17 +329,17 @@ theorem prod_factors_sum_pow_compMult (M : ℕ) (hM : M ≠ 0)
       simp_rw [Finset.mem_pi, Finset.mem_Icc] at ha
       exact (ha p hp).1
   have h : ∀ (a : _) (ha : a ∈ Finset.pi d.primeFactors fun _p => Finset.Icc 1 M),
-      ∏ p ∈ d.primeFactors.attach, f (p.1 ^ (a p p.2)) = f (i a ha) := by
+      ∏ p ∈ d.primeFactors.attach, f (p.val ^ (a p p.property)) = f (i a ha) := by
     intro a ha
     apply symm
     apply hf.isMultiplicative.map_prod
     intro x _ y _ hxy
     simp_rw [Finset.mem_pi, Finset.mem_Icc, Nat.succ_le_iff] at ha
-    apply (Nat.coprime_pow_left_iff (ha x x.2).1 ..).mpr
-    apply (Nat.coprime_pow_right_iff (ha y y.2).1 ..).mpr
-    have hxp := Nat.prime_of_mem_primeFactors x.2
+    apply (Nat.coprime_pow_left_iff (ha x x.property).1 ..).mpr
+    apply (Nat.coprime_pow_right_iff (ha y y.property).1 ..).mpr
+    have hxp := Nat.prime_of_mem_primeFactors x.property
     rw [Nat.Prime.coprime_iff_not_dvd hxp]
-    rw [Nat.prime_dvd_prime_iff_eq hxp (Nat.prime_of_mem_primeFactors y.2)]
+    rw [Nat.prime_dvd_prime_iff_eq hxp (Nat.prime_of_mem_primeFactors y.property)]
     exact fun hc => hxy (Subtype.ext hc)
   have i_inj : ∀ a ha b hb, i a ha = i b hb → a = b := by
     intro a ha b hb hiab

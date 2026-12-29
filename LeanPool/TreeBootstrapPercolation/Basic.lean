@@ -137,7 +137,6 @@ private lemma copyCount_eq_card_subtype {W V : Type*} [Fintype V]
       @Fintype.card {S : G.Subgraph // Nonempty (H ≃g S.coe)} (by classical infer_instance) := by
   classical
   rw [SimpleGraph.copyCount]
-  exact (Fintype.card_subtype (fun S : G.Subgraph => Nonempty (H ≃g S.coe))).symm
 
 private lemma card_lt_iff_not_surjective {α β : Type*} [Fintype α] [Fintype β] (e : α ↪ β) :
     Fintype.card α < Fintype.card β ↔ ∃ b : β, ∀ a : α, e a ≠ b := by
@@ -170,7 +169,7 @@ private lemma copyCount_lt_of_le_iff {W V : Type*} [Fintype V]
   classical
   let emb : {S : G.Subgraph // Nonempty (H ≃g S.coe)} ↪
       {S' : G'.Subgraph // Nonempty (H ≃g S'.coe)} :=
-    ⟨fun x => ⟨liftSubgraph hle x.1, x.2⟩, fun x₁ x₂ h => by
+    ⟨fun x => ⟨liftSubgraph hle x.val, x.property⟩, fun x₁ x₂ h => by
       apply Subtype.ext
       exact liftSubgraph_injective hle (congrArg Subtype.val h)⟩
   rw [copyCount_eq_card_subtype G H, copyCount_eq_card_subtype G' H,
@@ -192,7 +191,7 @@ private lemma copyCount_lt_of_le_iff {W V : Type*} [Fintype V]
   · rintro ⟨S', hS', x, y, hSxy, hnGxy⟩
     refine ⟨⟨S', hS'⟩, ?_⟩
     intro ⟨S₀, _⟩ heq
-    have hAdj_eq : S₀.Adj = S'.Adj := congrArg (fun z => z.1.Adj) heq
+    have hAdj_eq : S₀.Adj = S'.Adj := congrArg (fun z => z.val.Adj) heq
     have hS₀xy : S₀.Adj x y := by rwa [hAdj_eq]
     exact hnGxy (S₀.adj_sub hS₀xy)
 
@@ -228,7 +227,7 @@ lemma bootstrapStep_adj_iff_completes {W V : Type*} [Fintype V]
       · exact S'.adj_symm hSxy
     have hu_mem : u ∈ S'.verts := S'.edge_vert hSuv
     have hv_mem : v ∈ S'.verts := S'.edge_vert (S'.adj_symm hSuv)
-    refine ⟨hu_ne_v, fun w => (φ w).1, Subtype.val_injective.comp φ.injective, ?_, ?_⟩
+    refine ⟨hu_ne_v, fun w => (φ w).val, Subtype.val_injective.comp φ.injective, ?_, ?_⟩
     · refine ⟨φ.symm ⟨u, hu_mem⟩, φ.symm ⟨v, hv_mem⟩, ?_, ?_, ?_⟩
       · exact (φ.symm.map_rel_iff).mpr hSuv
       · simp

@@ -74,7 +74,7 @@ private theorem eq_of_le_of_rank_eq (hX : PolytopeSet X) {A B : Face X} (hAB : A
 /-- Two members of the same antipodal pair are equal or antipodal as sets. -/
 private theorem coe_eq_or_eq_neg {k : ℕ} {G H : {G : Face X // G.rank = k}}
     (h : Quotient.mk (antipodalSetoid X k) G = Quotient.mk _ H) :
-    (G.1 : Set E) = H.1 ∨ (G.1 : Set E) = -(H.1 : Set E) :=
+    (G.val : Set E) = H.val ∨ (G.val : Set E) = -(H.val : Set E) :=
   Quotient.exact h.symm
 
 /-- The vertices of a face `K ≤ H` are vertices of `H`. -/
@@ -128,7 +128,7 @@ private theorem mem_commonSquares_and_eq_four (hX : PolytopeSet X) (hfull : Full
     (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5) (h18 : (extremePoints ℝ X).ncard = 18)
     {π π' : AntipodalPairs X 5} (hπ : IsSourcePair π) (hπ' : IsSourcePair π')
     (h : IsPrismAdjacent π π') (hV : polygonDefect X = 6) {σ : AntipodalPairs X 3}
-    (hσ : ∃ C, Quotient.mk _ C = σ ∧ (extremePoints ℝ (C.1 : Set E)).ncard = 4)
+    (hσ : ∃ C, Quotient.mk _ C = σ ∧ (extremePoints ℝ (C.val : Set E)).ncard = 4)
     (h4 : 4 ≤ orbitFacetMult σ) : σ ∈ commonSquares π π' ∧ orbitFacetMult σ = 4 := by
   classical
   have := hX.finite_face
@@ -138,7 +138,7 @@ private theorem mem_commonSquares_and_eq_four (hX : PolytopeSet X) (hfull : Full
   have hT4 : ∀ τ ∈ commonSquares π π', 4 ≤ orbitFacetMult τ := fun τ hτ ↦
     four_le_orbitFacetMult_of_mem_commonSquares hX hfull hc h5 h18 hπ hπ' h.1 hτ
   have hsq : ∀ τ ∈ insert σ (commonSquares π π'),
-      ∃ C, Quotient.mk _ C = τ ∧ (extremePoints ℝ (C.1 : Set E)).ncard = 4 := by
+      ∃ C, Quotient.mk _ C = τ ∧ (extremePoints ℝ (C.val : Set E)).ncard = 4 := by
     rintro τ (rfl | ⟨⟨C, F, hC, -, hC4, -⟩, -⟩)
     · exact hσ
     · exact ⟨C, hC, hC4⟩
@@ -188,13 +188,13 @@ private theorem le_of_mem_commonSquares (hX : PolytopeSet X) (hfull : FullDim X)
     · exact Or.inr (by rw [← h₁, ← h₂]; exact hDF'')
     · refine Or.inr ?_
       rw [← neg_neg (C : Set E), Set.neg_subset_neg]
-      change -((⟨C, hC⟩ : {G : Face X // G.rank = 3}).1 : Set E) ⊆ _
+      change -((⟨C, hC⟩ : {G : Face X // G.rank = 3}).val : Set E) ⊆ _
       rw [← h₁, ← h₂]
       exact hDF''
     · refine Or.inl ?_
       rw [← Set.neg_subset_neg]
-      change -((⟨C, hC⟩ : {G : Face X // G.rank = 3}).1 : Set E) ⊆
-        -((⟨F', hF'⟩ : {G : Face X // G.rank = 5}).1 : Set E)
+      change -((⟨C, hC⟩ : {G : Face X // G.rank = 3}).val : Set E) ⊆
+        -((⟨F', hF'⟩ : {G : Face X // G.rank = 5}).val : Set E)
       rw [← h₁, ← h₂]
       exact hDF''
   rcases hCF' with hCF' | hCF'

@@ -44,10 +44,6 @@ private theorem core4Spec_cap_eq_three (i : Fin 4) : core4Spec.cap i = 3 := by
 private theorem core4Spec_bonus_eq : core4Spec.bonus = 13 := by
   decide
 
-private lemma FrameSpec.supportList_length (spec : FrameSpec) :
-    spec.supportList.length = spec.bonus := by
-  simp [FrameSpec.supportList, FrameSpec.bonus]
-
 private lemma FrameSpec.supports_card (spec : FrameSpec) :
     spec.supports.card = spec.bonus := by
   simp [FrameSpec.supports, spec.supportList_length]

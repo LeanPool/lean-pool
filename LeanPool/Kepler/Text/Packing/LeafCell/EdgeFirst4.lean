@@ -544,7 +544,7 @@ theorem pa18e_affInd_of_barV3 (V : Set V3) (a b c d : V3) (hp : Packing V)
   have hrange : Set.range (fun x : ↥S => (x : V3)) = S := by
     ext y
     constructor
-    · rintro ⟨x, rfl⟩; exact x.2
+    · rintro ⟨x, rfl⟩; exact x.property
     · intro hy; exact ⟨⟨y, hy⟩, rfl⟩
   refine fun hdep => hdep ?_
   rw [affineIndependent_iff_not_finrank_vectorSpan_le ℝ
@@ -618,7 +618,8 @@ private theorem pa18e_radv_mono {s t : Set V3} (hs : ¬ affineDependent s)
   have hainds : AffineIndependent ℝ (fun x : ↥s => (x : V3)) := not_not.mp hs
   have haindt : AffineIndependent ℝ (fun x : ↥t => (x : V3)) :=
     hainds.comp_embedding
-      (⟨fun x => ⟨(x : V3), hsub x.2⟩, fun _ _ h => Subtype.ext (Subtype.mk.inj h)⟩ : ↥t ↪ ↥s)
+      (⟨fun x => ⟨(x : V3), hsub x.property⟩,
+          fun _ _ h => Subtype.ext (Subtype.mk.inj h)⟩ : ↥t ↪ ↥s)
   have hctd : ∀ w ∈ t, radV t = dist (circumcenter t) w :=
     fun w hw => OAPVION2_concl t (not_not.mpr haindt) w hw
   have hcsd : ∀ w ∈ s, radV s = dist (circumcenter s) w :=

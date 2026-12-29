@@ -56,7 +56,7 @@ abbrev GaoComponent (β : Ordinal.{u}) :=
 /-- The padded dependent product containing every required Gao component;
 used for the global arbitrary-iteration witness. -/
 abbrev GaoIterationProduct (κ : Cardinal.{u}) :=
-  (∀ β : GaoComponentIndex κ, GaoComponent β.1) ×
+  (∀ β : GaoComponentIndex κ, GaoComponent β.val) ×
     (ULift.{u + 1, u} (Cardinal.ord κ).ToType → ℝ)
 
 /-- Supplies pointwise order compatibility with addition on the iteration
@@ -105,11 +105,11 @@ theorem mk_gaoSuccessorGenerator_le
     Cardinal.mk (GaoSuccessorGenerator β) ≤ Cardinal.lift.{u + 1, u} κ := by
   let bound : Ordinal.{u} := (Ordinal.omega0 ^ β + 1) + 1
   let e : GaoIndex β ↪ Set.Iio bound :=
-    ⟨fun ζ ↦ ⟨ζ.1, by
-        change ζ.1 < (Ordinal.omega0 ^ β + 1) + 1
+    ⟨fun ζ ↦ ⟨ζ.val, by
+        change ζ.val < (Ordinal.omega0 ^ β + 1) + 1
         rw [← Order.succ_eq_add_one, Order.lt_succ_iff]
-        exact ζ.2⟩,
-      fun _ _ h ↦ Subtype.ext (congrArg (fun z : Set.Iio bound ↦ z.1) h)⟩
+        exact ζ.property⟩,
+      fun _ _ h ↦ Subtype.ext (congrArg (fun z : Set.Iio bound ↦ z.val) h)⟩
   have hβcard : β.card ≤ κ := Ordinal.card_le_iff.mpr hβ
   have hpowcard : (Ordinal.omega0 ^ β).card ≤ κ := by
     refine (Ordinal.card_opow_le Ordinal.omega0 β).trans ?_
@@ -148,29 +148,29 @@ remain distinguishable under solid domination. -/
 noncomputable def gaoComponentGenerator
     (κ : Cardinal.{u}) (hκ : Cardinal.aleph0 ≤ κ)
     (β : GaoComponentIndex κ)
-    (a : ULift.{u + 1, u} (Cardinal.ord κ).ToType) : GaoComponent β.1 := by
+    (a : ULift.{u + 1, u} (Cardinal.ord κ).ToType) : GaoComponent β.val := by
   classical
-  exact if h : ∃ ζ : GaoSuccessorGenerator β.1,
-        gaoGeneratorEmbedding κ hκ β.1 β.2 ζ = a then
-      ordinalProjection β.1 (Classical.choose h).1
+  exact if h : ∃ ζ : GaoSuccessorGenerator β.val,
+        gaoGeneratorEmbedding κ hκ β.val β.property ζ = a then
+      ordinalProjection β.val (Classical.choose h).val
     else 0
 
 /-- Evaluates a component generator after embedding into the padded product;
 used to relate global generators to their Gao coordinates. -/
 theorem gaoComponentGenerator_embedding
     (κ : Cardinal.{u}) (hκ : Cardinal.aleph0 ≤ κ)
-    (β : GaoComponentIndex κ) (ζ : GaoSuccessorGenerator β.1) :
+    (β : GaoComponentIndex κ) (ζ : GaoSuccessorGenerator β.val) :
     gaoComponentGenerator κ hκ β
-        (gaoGeneratorEmbedding κ hκ β.1 β.2 ζ) =
-      ordinalProjection β.1 ζ.1 := by
+        (gaoGeneratorEmbedding κ hκ β.val β.property ζ) =
+      ordinalProjection β.val ζ.val := by
   rw [gaoComponentGenerator, dite_eq_left ⟨ζ, rfl⟩]
   congr 1
-  exact congrArg (fun η : GaoSuccessorGenerator β.1 ↦ η.1)
-    ((gaoGeneratorEmbedding κ hκ β.1 β.2).injective
+  exact congrArg (fun η : GaoSuccessorGenerator β.val ↦ η.val)
+    ((gaoGeneratorEmbedding κ hκ β.val β.property).injective
       (Classical.choose_spec
-        (show ∃ η : GaoSuccessorGenerator β.1,
-            gaoGeneratorEmbedding κ hκ β.1 β.2 η =
-              gaoGeneratorEmbedding κ hκ β.1 β.2 ζ from ⟨ζ, rfl⟩)))
+        (show ∃ η : GaoSuccessorGenerator β.val,
+            gaoGeneratorEmbedding κ hκ β.val β.property η =
+              gaoGeneratorEmbedding κ hκ β.val β.property ζ from ⟨ζ, rfl⟩)))
 
 /-- The diagonal generator in the full product for a fixed cardinal index;
 its range generates the global solid set. -/
@@ -183,13 +183,13 @@ noncomputable def gaoGlobalGenerator
 /-- Projection from the global product to one continuous-function component;
 used to transfer adherence membership downward. -/
 def gaoProductProjection (κ : Cardinal.{u}) (β : GaoComponentIndex κ) :
-    GaoIterationProduct κ → GaoComponent β.1 := fun x ↦ x.1 β
+    GaoIterationProduct κ → GaoComponent β.val := fun x ↦ x.1 β
 
 /-- Single-coordinate inclusion of a Gao component into the padded product;
 used to lift adherence witnesses upward. -/
 noncomputable def gaoProductInclusion
     (κ : Cardinal.{u}) (β : GaoComponentIndex κ) :
-    GaoComponent β.1 → GaoIterationProduct κ := fun x ↦
+    GaoComponent β.val → GaoIterationProduct κ := fun x ↦
   (Pi.single β x, 0)
 
 /-- Shows that coordinate projection preserves order convergence; used to
@@ -235,8 +235,8 @@ theorem orderConvergesTo_gaoProductProjection
 to lift component adherence witnesses into the global product. -/
 theorem orderConvergesTo_gaoProductInclusion
     (κ : Cardinal.{u}) (β : GaoComponentIndex κ)
-    {i : Type v} [Preorder i] {f : i → GaoComponent β.1}
-    {x : GaoComponent β.1} (hfx : OrderConvergesTo f x) :
+    {i : Type v} [Preorder i] {f : i → GaoComponent β.val}
+    {x : GaoComponent β.val} (hfx : OrderConvergesTo f x) :
     OrderConvergesTo (fun j ↦ gaoProductInclusion κ β (f j))
       (gaoProductInclusion κ β x) := by
   classical
@@ -290,9 +290,9 @@ theorem orderConvergesTo_gaoProductInclusion
       constructor
       · intro γ
         change |((Pi.single
-            (M := fun δ : GaoComponentIndex κ ↦ GaoComponent δ.1) β (f j) -
-          Pi.single (M := fun δ : GaoComponentIndex κ ↦ GaoComponent δ.1) β x) γ)| ≤
-            (Pi.single (M := fun δ : GaoComponentIndex κ ↦ GaoComponent δ.1)
+            (M := fun δ : GaoComponentIndex κ ↦ GaoComponent δ.val) β (f j) -
+          Pi.single (M := fun δ : GaoComponentIndex κ ↦ GaoComponent δ.val) β x) γ)| ≤
+            (Pi.single (M := fun δ : GaoComponentIndex κ ↦ GaoComponent δ.val)
               β (r k)) γ
         by_cases hγ : γ = β
         · subst γ
@@ -315,7 +315,7 @@ theorem gaoProductProjection_orderAdherence
 /-- Transfers component order-adherence membership through coordinate
 inclusion; used for the reverse stage comparison. -/
 theorem gaoProductInclusion_orderAdherence
-    (κ : Cardinal.{u}) (β : GaoComponentIndex κ) (A : Set (GaoComponent β.1)) :
+    (κ : Cardinal.{u}) (β : GaoComponentIndex κ) (A : Set (GaoComponent β.val)) :
     gaoProductInclusion κ β '' orderAdherence A ⊆
       orderAdherence (gaoProductInclusion κ β '' A) := by
   rintro _ ⟨x, ⟨i, hpre, hdir, hne, f, hfA, hfx⟩, rfl⟩
@@ -334,25 +334,25 @@ theorem gaoComponentGenerator_mem
     (κ : Cardinal.{u}) (hκ : Cardinal.aleph0 ≤ κ)
     (β : GaoComponentIndex κ)
     (a : ULift.{u + 1, u} (Cardinal.ord κ).ToType) :
-    gaoComponentGenerator κ hκ β a ∈ GaoStageSet β.1 1 := by
+    gaoComponentGenerator κ hκ β a ∈ GaoStageSet β.val 1 := by
   classical
   rw [gaoComponentGenerator]
   split
   next h =>
     let ζ := Classical.choose h
-    have hζ := ζ.2
-    refine ⟨ζ.1, hζ, ?_⟩
-    have hnonneg : 0 ≤ ordinalProjection β.1 ζ.1 := by
+    have hζ := ζ.property
+    refine ⟨ζ.val, hζ, ?_⟩
+    have hnonneg : 0 ≤ ordinalProjection β.val ζ.val := by
       intro x
-      simp only [ordinalProjection]
+      change (0 : ℝ) ≤ if x.val ζ.val then 1 else 0
       split_ifs <;> norm_num
     rw [abs_of_nonneg hnonneg]
   next h =>
-    let ζ : GaoIndex β.1 := ⟨0, by simp⟩
+    let ζ : GaoIndex β.val := ⟨0, by simp⟩
     refine ⟨ζ, ⟨by simp [ζ], by simp [ζ, leastCNFExponent]⟩, ?_⟩
-    have hnonneg : 0 ≤ ordinalProjection β.1 ζ := by
+    have hnonneg : 0 ≤ ordinalProjection β.val ζ := by
       intro x
-      simp only [ordinalProjection]
+      change (0 : ℝ) ≤ if x.val ζ then 1 else 0
       split_ifs <;> norm_num
     simpa using hnonneg
 
@@ -361,9 +361,9 @@ component; used as the base case of `gaoProjection_stage`. -/
 theorem gaoProjection_initial
     (κ : Cardinal.{u}) (hκ : Cardinal.aleph0 ≤ κ)
     (β : GaoComponentIndex κ) :
-    gaoProductProjection κ β '' gaoIterationSet κ hκ ⊆ GaoStageSet β.1 1 := by
+    gaoProductProjection κ β '' gaoIterationSet κ hκ ⊆ GaoStageSet β.val 1 := by
   rintro _ ⟨x, ⟨g, ⟨a, rfl⟩, hx⟩, rfl⟩
-  apply isSolid_gaoStageSet β.1 1 (gaoComponentGenerator_mem κ hκ β a)
+  apply isSolid_gaoStageSet β.val 1 (gaoComponentGenerator_mem κ hκ β a)
   exact hx.1 β
 
 /-- Proves the initial inclusion of a component Gao stage into the global
@@ -371,11 +371,11 @@ solid set; used as the base case of `gaoInclusion_stage`. -/
 theorem gaoInclusion_initial
     (κ : Cardinal.{u}) (hκ : Cardinal.aleph0 ≤ κ)
     (β : GaoComponentIndex κ) :
-    gaoProductInclusion κ β '' GaoStageSet β.1 1 ⊆ gaoIterationSet κ hκ := by
+    gaoProductInclusion κ β '' GaoStageSet β.val 1 ⊆ gaoIterationSet κ hκ := by
   classical
   rintro _ ⟨x, ⟨ζ, hζ, hx⟩, rfl⟩
-  let ζ' : GaoSuccessorGenerator β.1 := ⟨ζ, hζ⟩
-  let a := gaoGeneratorEmbedding κ hκ β.1 β.2 ζ'
+  let ζ' : GaoSuccessorGenerator β.val := ⟨ζ, hζ⟩
+  let a := gaoGeneratorEmbedding κ hκ β.val β.property ζ'
   refine ⟨gaoGlobalGenerator κ hκ a, ⟨a, rfl⟩, ?_⟩
   constructor
   · intro γ
@@ -384,15 +384,15 @@ theorem gaoInclusion_initial
     · subst γ
       simp only [gaoProductInclusion, gaoGlobalGenerator, Pi.single_eq_same]
       rw [gaoComponentGenerator_embedding]
-      have hnonneg : 0 ≤ ordinalProjection β.1 ζ := by
+      have hnonneg : 0 ≤ ordinalProjection β.val ζ := by
         intro y
-        simp only [ordinalProjection]
+        change (0 : ℝ) ≤ if y.val ζ then 1 else 0
         split_ifs <;> norm_num
       dsimp only [ζ']
       rw [abs_of_nonneg hnonneg]
       exact hx
     · change |(Pi.single
-          (M := fun δ : GaoComponentIndex κ ↦ GaoComponent δ.1) β x) γ| ≤
+          (M := fun δ : GaoComponentIndex κ ↦ GaoComponent δ.val) β x) γ| ≤
         |gaoComponentGenerator κ hκ γ a|
       rw [Pi.single_eq_of_ne hγ]
       simp
@@ -408,7 +408,7 @@ theorem gaoProjection_stage
     (β : GaoComponentIndex κ) : ∀ η : Ordinal.{u + 1},
     gaoProductProjection κ β ''
         (canonicalOrderAdherenceTower (gaoIterationSet κ hκ)).stage η ⊆
-      (canonicalOrderAdherenceTower (GaoStageSet β.1 1)).stage η := by
+      (canonicalOrderAdherenceTower (GaoStageSet β.val 1)).stage η := by
   intro η
   induction η using Ordinal.limitRecOn with
   | zero =>
@@ -418,16 +418,16 @@ theorem gaoProjection_stage
       rw [← Order.succ_eq_add_one,
         (canonicalOrderAdherenceTower (gaoIterationSet κ hκ)).stage_succ] at hx
       rw [← Order.succ_eq_add_one,
-        (canonicalOrderAdherenceTower (GaoStageSet β.1 1)).stage_succ]
+        (canonicalOrderAdherenceTower (GaoStageSet β.val 1)).stage_succ]
       apply orderAdherence_mono ih
       exact gaoProductProjection_orderAdherence κ β _ ⟨x, hx, rfl⟩
   | limit η hη ih =>
       rintro _ ⟨x, hx, rfl⟩
       rw [(canonicalOrderAdherenceTower (gaoIterationSet κ hκ)).stage_limit η hη] at hx
-      rw [(canonicalOrderAdherenceTower (GaoStageSet β.1 1)).stage_limit η hη]
+      rw [(canonicalOrderAdherenceTower (GaoStageSet β.val 1)).stage_limit η hη]
       rcases Set.mem_iUnion.mp hx with ⟨δ, hxδ⟩
       apply Set.mem_iUnion.mpr
-      exact ⟨δ, ih δ.1 δ.2 ⟨x, hxδ, rfl⟩⟩
+      exact ⟨δ, ih δ.val δ.property ⟨x, hxδ, rfl⟩⟩
 
 /-- Propagates component inclusion through every adherence stage; paired with
 `gaoProjection_stage` to compare the two towers. -/
@@ -435,7 +435,7 @@ theorem gaoInclusion_stage
     (κ : Cardinal.{u}) (hκ : Cardinal.aleph0 ≤ κ)
     (β : GaoComponentIndex κ) : ∀ η : Ordinal.{u + 1},
     gaoProductInclusion κ β ''
-        (canonicalOrderAdherenceTower (GaoStageSet β.1 1)).stage η ⊆
+        (canonicalOrderAdherenceTower (GaoStageSet β.val 1)).stage η ⊆
       (canonicalOrderAdherenceTower (gaoIterationSet κ hκ)).stage η := by
   intro η
   induction η using Ordinal.limitRecOn with
@@ -444,18 +444,18 @@ theorem gaoInclusion_stage
   | add_one η ih =>
       rintro _ ⟨x, hx, rfl⟩
       rw [← Order.succ_eq_add_one,
-        (canonicalOrderAdherenceTower (GaoStageSet β.1 1)).stage_succ] at hx
+        (canonicalOrderAdherenceTower (GaoStageSet β.val 1)).stage_succ] at hx
       rw [← Order.succ_eq_add_one,
         (canonicalOrderAdherenceTower (gaoIterationSet κ hκ)).stage_succ]
       apply orderAdherence_mono ih
       exact gaoProductInclusion_orderAdherence κ β _ ⟨x, hx, rfl⟩
   | limit η hη ih =>
       rintro _ ⟨x, hx, rfl⟩
-      rw [(canonicalOrderAdherenceTower (GaoStageSet β.1 1)).stage_limit η hη] at hx
+      rw [(canonicalOrderAdherenceTower (GaoStageSet β.val 1)).stage_limit η hη] at hx
       rw [(canonicalOrderAdherenceTower (gaoIterationSet κ hκ)).stage_limit η hη]
       rcases Set.mem_iUnion.mp hx with ⟨δ, hxδ⟩
       apply Set.mem_iUnion.mpr
-      exact ⟨δ, ih δ.1 δ.2 ⟨x, hxδ, rfl⟩⟩
+      exact ⟨δ, ih δ.val δ.property ⟨x, hxδ, rfl⟩⟩
 
 /-- Supplies the ordinal successor inequality needed to choose the component
 whose strict stage witnesses a prescribed global stage. -/
@@ -485,19 +485,19 @@ theorem gaoIterationTower_strict
   have hκsucc : Cardinal.aleph0 ≤ Order.succ κ := hκ.trans (Order.le_succ κ)
   have hlimit := Cardinal.isSuccLimit_ord hκsucc
   let β : GaoComponentIndex κ := ⟨Order.succ δ, hlimit.succ_lt hδ⟩
-  let C := canonicalOrderAdherenceTower (GaoStageSet β.1 1)
-  have hδβ : δ ≤ β.1 := by
+  let C := canonicalOrderAdherenceTower (GaoStageSet β.val 1)
+  have hδβ : δ ≤ β.val := by
     dsimp only [β]
     exact Order.le_succ δ
-  have hδoneβ : δ + 1 ≤ β.1 := by
+  have hδoneβ : δ + 1 ≤ β.val := by
     dsimp only [β]
     rw [Order.succ_eq_add_one]
-  have hgamma : 1 + δ ≤ β.1 :=
+  have hgamma : 1 + δ ≤ β.val :=
     (one_add_le_add_one_ordinal δ).trans hδoneβ
-  obtain ⟨ζ, hζnext, hζprev⟩ := ordinalProjection_strict_stage β.1 (1 + δ) hgamma
-  let p := ordinalProjection β.1 ζ
-  have hCδ := gao_orderAdherence_stage_formula β.1 C δ hδβ
-  have hCnext := gao_orderAdherence_stage_formula β.1 C (δ + 1) hδoneβ
+  obtain ⟨ζ, hζnext, hζprev⟩ := ordinalProjection_strict_stage β.val (1 + δ) hgamma
+  let p := ordinalProjection β.val ζ
+  have hCδ := gao_orderAdherence_stage_formula β.val C δ hδβ
+  have hCnext := gao_orderAdherence_stage_formula β.val C (δ + 1) hδoneβ
   have hpCnext : p ∈ C.stage (Ordinal.lift.{u + 1, u} (δ + 1)) := by
     rw [hCnext]
     simpa only [p, add_assoc] using hζnext
@@ -583,7 +583,7 @@ theorem solidGeneratorNumber_gaoIterationSet
       rcases hc with ⟨A, hAc, hAS⟩
       rw [← hAc]
       have hbelow : ∀ a : ULift.{u + 1, u} (Cardinal.ord κ).ToType,
-          ∃ x : A, |gaoGlobalGenerator κ hκ a| ≤ |x.1| := by
+          ∃ x : A, |gaoGlobalGenerator κ hκ a| ≤ |x.val| := by
         intro a
         have hgenS : gaoGlobalGenerator κ hκ a ∈ solidHull A := by
           rw [hAS]
@@ -593,11 +593,11 @@ theorem solidGeneratorNumber_gaoIterationSet
       choose x hx using hbelow
       have habove : ∀ a : ULift.{u + 1, u} (Cardinal.ord κ).ToType,
           ∃ b : ULift.{u + 1, u} (Cardinal.ord κ).ToType,
-            |(x a).1| ≤ |gaoGlobalGenerator κ hκ b| := by
+            |(x a).val| ≤ |gaoGlobalGenerator κ hκ b| := by
         intro a
-        have hxS : (x a).1 ∈ gaoIterationSet κ hκ := by
+        have hxS : (x a).val ∈ gaoIterationSet κ hκ := by
           rw [← hAS]
-          exact ⟨(x a).1, (x a).2, le_rfl⟩
+          exact ⟨(x a).val, (x a).property, le_rfl⟩
         rcases hxS with ⟨g, ⟨b, rfl⟩, hxb⟩
         exact ⟨b, hxb⟩
       choose b hb using habove
@@ -606,8 +606,8 @@ theorem solidGeneratorNumber_gaoIterationSet
         have hab' : |gaoGlobalGenerator κ hκ a| ≤
             |gaoGlobalGenerator κ hκ (b a')| := by
           calc
-            |gaoGlobalGenerator κ hκ a| ≤ |(x a).1| := hx a
-            _ = |(x a').1| := by rw [haa']
+            |gaoGlobalGenerator κ hκ a| ≤ |(x a).val| := hx a
+            _ = |(x a').val| := by rw [haa']
             _ ≤ |gaoGlobalGenerator κ hκ (b a')| := hb a'
         have ha'b : a' = b a' :=
           gaoGlobalGenerator_index_eq_of_abs_le κ hκ ((hx a').trans (hb a'))

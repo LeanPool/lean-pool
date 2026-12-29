@@ -156,7 +156,7 @@ theorem pv_aestronglyMeasurable_comp_scalingParabolic {E : Type} [TopologicalSpa
   exact hs.comp_measurable (pvScalingEquiv R hR z₀).measurable
 
 /-- Lᵖ membership transfers through parabolic scaling. -/
-theorem pv_memLp_comp_scalingParabolic {E : Type} [NormedAddCommGroup E]
+theorem pv_memLp_comp_scalingParabolic_of_memLp {E : Type} [NormedAddCommGroup E]
     (R : ℝ) (hR : 0 < R) (z₀ : ParabolicPoint) {S : Set ParabolicPoint}
     {f : ParabolicPoint → E} {q : ℝ≥0∞} (hf : MemLp f q (volume.restrict S)) :
     MemLp (f ∘ CKN.scalingParabolic R z₀) q
@@ -164,5 +164,23 @@ theorem pv_memLp_comp_scalingParabolic {E : Type} [NormedAddCommGroup E]
   have hs := hf.smul_measure (c := ENNReal.ofReal (R⁻¹ ^ 5)) ENNReal.ofReal_ne_top
   rw [← pvScaling_map_restrict R hR z₀ S] at hs
   exact hs.comp_of_map (pvScalingEquiv R hR z₀).measurable.aemeasurable
+
+/-- Parabolic scaling preserves a finite seminorm at every exponent. -/
+theorem pv_memLp_comp_scalingParabolic {E : Type} [NormedAddCommGroup E]
+    (R : ℝ) (hR : 0 < R) (z₀ : ParabolicPoint) {S : Set ParabolicPoint}
+    {f : ParabolicPoint → E} {q : ℝ≥0∞}
+    (hf : AEStronglyMeasurable f (volume.restrict S) ∧
+      eLpNorm f q (volume.restrict S) < ⊤) :
+    AEStronglyMeasurable (f ∘ CKN.scalingParabolic R z₀)
+        (volume.restrict (CKN.scalingParabolic R z₀ ⁻¹' S)) ∧
+      eLpNorm (f ∘ CKN.scalingParabolic R z₀) q
+        (volume.restrict (CKN.scalingParabolic R z₀ ⁻¹' S)) < ⊤ := by
+  by_cases hq : q = 0
+  · subst q
+    have hm := pv_aestronglyMeasurable_comp_scalingParabolic R hR z₀ hf.1
+    exact ⟨hm, by simp [eLpNorm_exponent_zero hm]⟩
+  · have hm := pv_memLp_comp_scalingParabolic_of_memLp R hR z₀
+      ((memLp_iff_eLpNorm_of_ne_zero hq).2 hf.2)
+    exact ⟨hm.aestronglyMeasurable, hm.eLpNorm_lt_top⟩
 
 end ESS

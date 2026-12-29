@@ -187,24 +187,29 @@ private theorem localEnergy_energyDensity_memLp
       (∑ i : Fin 3, square₀ i x) + (∑ i : Fin 3, ∑ j : Fin 3, cubic₀ i j x) +
         ((∑ i : Fin 3, pressure₀ i x) +
           ∑ i : Fin 3, ∑ j : Fin 3, gradient₀ i j x)) 1 μ := by
+  have hDoubleSum {f : Fin 3 → Fin 3 → α → ℝ} (hf : ∀ i j, MemLp (f i j) 1 μ) :
+      MemLp (fun x => ∑ i, ∑ j, f i j x) 1 μ :=
+    (memLp_iff_eLpNorm_of_ne_zero one_ne_zero).2
+      (localEnergy_memLp_double_sum (fun i j =>
+        ⟨(hf i j).aestronglyMeasurable, (hf i j).eLpNorm_lt_top⟩)).2
   have hSquareSum (n : ℕ) : MemLp (fun x => ∑ i : Fin 3, square n i x) 1 μ :=
     memLp_finsetSum Finset.univ (by intro i hi; exact hSquare n i)
   have hSquareSum₀ : MemLp (fun x => ∑ i : Fin 3, square₀ i x) 1 μ :=
     memLp_finsetSum Finset.univ (by intro i hi; exact hSquare₀ i)
   have hCubicSum (n : ℕ) : MemLp (fun x => ∑ i : Fin 3, ∑ j : Fin 3,
-      cubic n i j x) 1 μ := localEnergy_memLp_double_sum (fun i j => hCubic n i j)
+      cubic n i j x) 1 μ := hDoubleSum (fun i j => hCubic n i j)
   have hCubicSum₀ : MemLp (fun x => ∑ i : Fin 3, ∑ j : Fin 3,
-      cubic₀ i j x) 1 μ := localEnergy_memLp_double_sum (fun i j => hCubic₀ i j)
+      cubic₀ i j x) 1 μ := hDoubleSum (fun i j => hCubic₀ i j)
   have hPressureSum (n : ℕ) : MemLp (fun x => ∑ i : Fin 3, pressure n i x) 1 μ :=
     memLp_finsetSum Finset.univ (by intro i hi; exact hPressure n i)
   have hPressureSum₀ : MemLp (fun x => ∑ i : Fin 3, pressure₀ i x) 1 μ :=
     memLp_finsetSum Finset.univ (by intro i hi; exact hPressure₀ i)
   have hStressSum (n : ℕ) : MemLp (fun x => ∑ i : Fin 3, ∑ j : Fin 3,
-      stress n i j x) 1 μ := localEnergy_memLp_double_sum (fun i j => hStress n i j)
+      stress n i j x) 1 μ := hDoubleSum (fun i j => hStress n i j)
   have hGradientSum (n : ℕ) : MemLp (fun x => ∑ i : Fin 3, ∑ j : Fin 3,
-      gradient n i j x) 1 μ := localEnergy_memLp_double_sum (fun i j => hGradient n i j)
+      gradient n i j x) 1 μ := hDoubleSum (fun i j => hGradient n i j)
   have hGradientSum₀ : MemLp (fun x => ∑ i : Fin 3, ∑ j : Fin 3,
-      gradient₀ i j x) 1 μ := localEnergy_memLp_double_sum (fun i j => hGradient₀ i j)
+      gradient₀ i j x) 1 μ := hDoubleSum (fun i j => hGradient₀ i j)
   constructor
   · intro n
     simpa only [Pi.add_def] using ((hSquareSum n).add (hCubicSum n)).add

@@ -370,7 +370,7 @@ theorem wedgeTo_mem_spCone : ∀ (k r m : ℕ) {P : RealForm n (2 * r)}, P ∈ s
     | smul a x _ hx =>
       intro h
       rw [show a • x = (a : ℝ) • x from rfl, wedgeTo_smul_right]
-      exact smul_mem_spCone (hx h) a.2
+      exact smul_mem_spCone (hx h) a.val_nonneg
   | succ k ih =>
     intro r m P hP Q hQ
     induction hQ using Submodule.span_induction with
@@ -393,7 +393,7 @@ theorem wedgeTo_mem_spCone : ∀ (k r m : ℕ) {P : RealForm n (2 * r)}, P ∈ s
     | smul a x _ hx =>
       intro h
       rw [show a • x = (a : ℝ) • x from rfl, wedgeTo_smul_right]
-      exact smul_mem_spCone (hx h) a.2
+      exact smul_mem_spCone (hx h) a.val_nonneg
 
 /-- The exterior product maps `Λ_r × Λ_k` into `Λ_m`, `r + k = m`. -/
 theorem wedgeTo_mem_formSpan {r k m : ℕ} {P : RealForm n (2 * r)} (hP : P ∈ formSpan n r)
@@ -415,7 +415,7 @@ variable (n) in
 def wedgeSpan {r k m : ℕ} (h : r + k = m) : formSpan n r →ₗ[ℝ] formSpan n k →ₗ[ℝ] formSpan n m :=
   LinearMap.mk₂ ℝ
     (fun γ β => ⟨wedgeTo (by omega : 2 * r + 2 * k = 2 * m) (γ : RealForm n (2 * r))
-      (β : RealForm n (2 * k)), wedgeTo_mem_formSpan γ.2 β.2 _⟩)
+      (β : RealForm n (2 * k)), wedgeTo_mem_formSpan γ.property β.property _⟩)
     (fun γ γ' β => by ext1; exact wedgeTo_add_left _ _ _ _)
     (fun c γ β => by ext1; exact wedgeTo_smul_left _ _ _ _)
     (fun γ β β' => by ext1; exact wedgeTo_add_right _ _ _ _)

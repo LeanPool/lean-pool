@@ -215,8 +215,8 @@ open GapCVP.CLStructuralCNFOutputMachinesUnconditional GapCVP.CNFDependentFiveFa
 def actualWindowIndexEquiv (T : ℕ) :
     Window T ≃ (Fin T × Position T) where
   toFun window :=
-    (⟨window.1.1.val, by have h := window.2; omega⟩,
-      window.1.2)
+    (⟨window.val.1.val, by have h := window.property; omega⟩,
+      window.val.2)
   invFun index := windowAt index.1 index.2
   left_inv window := by
     apply Subtype.ext
@@ -249,7 +249,7 @@ def totalForbiddenTransitionFamilyClauses {T S : ℕ}
       if specification.allowed candidate.2 = false then
         transitionClause candidate.1 candidate.2
       else
-        atLeastOneClause candidate.1.1.1 candidate.1.1.2)
+        atLeastOneClause candidate.1.val.1 candidate.1.val.2)
 
 /-- GapCVP reduction support. -/
 def totalFiveFamilySourceClauseCandidates {T S : ℕ}
@@ -292,7 +292,7 @@ private theorem totalForbiddenTransitionFamilyClauses_mem_tableauFormula
   · simp only [hvalid, Bool.true_eq_false, ↓reduceIte] at hvalue
     subst clause
     exact atLeastOneClause_mem_tableauFormula specification
-      candidate.1.1.1 candidate.1.1.2
+      candidate.1.val.1 candidate.1.val.2
 
 private theorem executableAtMostOneFamilyClauses_subset_total
     (T S : ℕ) (clause : Clause T S)

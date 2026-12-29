@@ -4421,11 +4421,11 @@ private theorem measurableSet_polynomialFirstNontrivial_lt :
       obtain ⟨n, hn⟩ := ENat.ne_top_iff_exists.mp hxne
       have hxval : polynomialFirstNontrivial p.1 = (n : ℕ∞) := hn.symm
       have hx := (polynomialFirstNontrivial_eq_coe_iff p.1 n).mp hxval
-      refine ⟨n, ⟨hx.1, fun m => hx.2 m.1 m.2⟩, ?_⟩
+      refine ⟨n, ⟨hx.1, fun m => hx.2 m.val m.property⟩, ?_⟩
       intro m
       by_contra hm
       have hle : polynomialFirstNontrivial p.2 ≤ (n : ℕ∞) :=
-        (polynomialFirstNontrivial_le_coe_iff p.2 n).mpr ⟨m.1, m.2, hm⟩
+        (polynomialFirstNontrivial_le_coe_iff p.2 n).mpr ⟨m.val, m.property, hm⟩
       rw [hxval] at h
       exact (not_lt_of_ge hle) h
     · rintro ⟨n, ⟨hxn, hxmin⟩, hymin⟩
@@ -4444,10 +4444,10 @@ private theorem measurableSet_polynomialFirstNontrivial_lt :
   refine ((measurableSet_eq_fun
     ((measurable_pi_apply n).comp measurable_fst) measurable_const).compl.inter
       (MeasurableSet.iInter fun m : {m : ℕ // m < n} =>
-        measurableSet_eq_fun ((measurable_pi_apply m.1).comp measurable_fst)
+        measurableSet_eq_fun ((measurable_pi_apply m.val).comp measurable_fst)
           measurable_const)).inter ?_
   exact MeasurableSet.iInter fun m : {m : ℕ // m ≤ n} =>
-    measurableSet_eq_fun ((measurable_pi_apply m.1).comp measurable_snd)
+    measurableSet_eq_fun ((measurable_pi_apply m.val).comp measurable_snd)
       measurable_const
 
 /-- Cross-module support for the infinite Connes-rigidity construction. -/
@@ -8125,11 +8125,10 @@ private theorem transvection_linear_apply_coordinate
     (Matrix.SpecialLinearGroup.toLin'
       (Matrix.SpecialLinearGroup.transvection hij f) v) k =
       v k + if k = i then f * v j else 0 := by
-  simp only [SpecialLinearGroup.toLin', Matrix.SpecialLinearGroup.coe_inv, MonoidHom.coe_mk,
-    OneHom.coe_mk, SpecialLinearGroup.transvection_coe, map_add, toLin'_one,
-    LinearEquiv.coe_ofLinearMap, LinearMap.add_apply, LinearMap.id_coe, id_eq, toLin'_apply,
-    single_mulVec_eq, Pi.add_apply, Pi.smul_apply, Pi.single_apply, smul_eq_mul, mul_ite, mul_one,
-    mul_zero]
+  change (Matrix.SpecialLinearGroup.transvection hij f • v) k = _
+  simp only [Matrix.SpecialLinearGroup.smul_def, SpecialLinearGroup.transvection_coe,
+    smul_eq_mulVec, add_mulVec, one_mulVec, single_mulVec_eq, Pi.add_apply, Pi.smul_apply,
+    Pi.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero]
 
 /-- Cross-module support for the infinite Connes-rigidity construction. -/
 private def transvectionTensor {i j : Index} (hij : i ≠ j) (f : R) : T ≃ₗ[F] T :=

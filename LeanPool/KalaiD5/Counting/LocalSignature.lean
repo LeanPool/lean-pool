@@ -107,15 +107,16 @@ fibre over `v` is the set of faces of rank `k` above `v`. -/
 private theorem natCard_flag_vertex_eq_sum (hX : PolytopeSet X) (k : ℕ)
     [Fintype {v : Face X // v.rank = 1}] :
     (fl[X, 1, k] : ℤ) =
-      ∑ v : {v : Face X // v.rank = 1}, (Nat.card {H : Face X // v.1 ≤ H ∧ H.rank = k} : ℤ) := by
+      ∑ v : {v : Face X // v.rank = 1}, (Nat.card {H : Face X // v.val ≤ H ∧ H.rank = k} : ℤ) := by
   have := hX.finite_face
   let f : {p : Face X × Face X // p.1.rank = 1 ∧ p.2.rank = k ∧ p.1 ≤ p.2} →
-      {v : Face X // v.rank = 1} := fun p ↦ ⟨p.1.1, p.2.1⟩
+      {v : Face X // v.rank = 1} := fun p ↦ ⟨p.val.1, p.property.1⟩
   rw [natCard_eq_finsum_fiber f, Nat.cast_finsum, finsum_eq_sum_of_fintype]
   refine Finset.sum_congr rfl fun v _ ↦ congrArg _ (Nat.card_congr ?_)
   exact
-    { toFun := fun p ↦ ⟨p.1.1.2, (congrArg Subtype.val p.2).symm.trans_le p.1.2.2.2, p.1.2.2.1⟩
-      invFun := fun H ↦ ⟨⟨(v.1, H.1), v.2, H.2.2, H.2.1⟩, rfl⟩
+    { toFun := fun p ↦ ⟨p.val.val.2,
+        (congrArg Subtype.val p.property).symm.trans_le p.val.property.2.2, p.val.property.2.1⟩
+      invFun := fun H ↦ ⟨⟨(v.val, H.val), v.property, H.property.2, H.property.1⟩, rfl⟩
       left_inv := fun ⟨⟨⟨v', H⟩, hp⟩, hv⟩ ↦ by subst hv; rfl
       right_inv := fun _ ↦ rfl }
 
@@ -152,7 +153,8 @@ theorem natCard_flag_one_three_eq_of_finrank_eq_four (hX : PolytopeSet X)
         Nat.card {K : Face (G : Set E) // K.rank = 2} +
         Nat.card {K : Face (G : Set E) // K.rank = 3}) = ∑ _G : {G : Face X // G.rank = 4}, 2 :=
     Finset.sum_congr rfl fun G _ ↦
-      euler_three (G.1.isFaceOf.polytopeSet hX) (G.1.finrank_vectorSpan_of_rank_eq_add_one G.2)
+      euler_three (G.val.isFaceOf.polytopeSet hX) (G.val.finrank_vectorSpan_of_rank_eq_add_one
+          G.property)
   simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ,
     ← Nat.card_eq_fintype_card, nsmul_eq_mul] at hsum
   have h0 := natCard_flag_rank_four_eq_sum hX 0
@@ -199,10 +201,10 @@ theorem natCard_flag_zero_two_eq_of_finrank_eq_four (hX : PolytopeSet X)
   have := hX.finite_face
   have := Fintype.ofFinite {v : Face X // v.rank = 1}
   have hsum : ∑ v : {v : Face X // v.rank = 1},
-      ((Nat.card {H : Face X // v.1 ≤ H ∧ H.rank = 2} : ℤ) -
-        Nat.card {H : Face X // v.1 ≤ H ∧ H.rank = 3} +
-        Nat.card {H : Face X // v.1 ≤ H ∧ H.rank = 4}) = ∑ _v : {v : Face X // v.rank = 1}, 2 :=
-    Finset.sum_congr rfl fun v _ ↦ euler_vertex_top hX h4 v.1 v.2
+      ((Nat.card {H : Face X // v.val ≤ H ∧ H.rank = 2} : ℤ) -
+        Nat.card {H : Face X // v.val ≤ H ∧ H.rank = 3} +
+        Nat.card {H : Face X // v.val ≤ H ∧ H.rank = 4}) = ∑ _v : {v : Face X // v.rank = 1}, 2 :=
+    Finset.sum_congr rfl fun v _ ↦ euler_vertex_top hX h4 v.val v.property
   simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ,
     ← Nat.card_eq_fintype_card, nsmul_eq_mul] at hsum
   have k2 := natCard_flag_vertex_eq_sum hX 2
@@ -324,9 +326,9 @@ theorem flagDefect_nonneg (hX : PolytopeSet X) (h4 : finrank ℝ (vectorSpan ℝ
   have := hX.finite_face
   have := Fintype.ofFinite {v : Face X // v.rank = 1}
   have hle : ∑ v : {v : Face X // v.rank = 1},
-      (3 * (Nat.card {H : Face X // v.1 ≤ H ∧ H.rank = 2} : ℤ)) ≤
-      ∑ v : {v : Face X // v.rank = 1}, 2 * (Nat.card {H : Face X // v.1 ≤ H ∧ H.rank = 3} : ℤ) :=
-    Finset.sum_le_sum fun v _ ↦ by exact_mod_cast three_mul_natCard_le_vertex hX h4 v.1 v.2
+      (3 * (Nat.card {H : Face X // v.val ≤ H ∧ H.rank = 2} : ℤ)) ≤
+      ∑ v : {v : Face X // v.rank = 1}, 2 * (Nat.card {H : Face X // v.val ≤ H ∧ H.rank = 3} : ℤ) :=
+    Finset.sum_le_sum fun v _ ↦ by exact_mod_cast three_mul_natCard_le_vertex hX h4 v.val v.property
   rw [← Finset.mul_sum, ← Finset.mul_sum, ← natCard_flag_vertex_eq_sum hX 2,
     ← natCard_flag_vertex_eq_sum hX 3] at hle
   have e1 : (fl[X, 1, 2] : ℤ) = 2 * f[X, 2] := by exact_mod_cast natCard_flag_vertex_edge hX

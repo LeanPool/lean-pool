@@ -326,7 +326,7 @@ theorem counit_mul_modAut_symm' [hA : QuantumSet A] (a b : A) (r : ℝ) :
       ring_nf
     _ = counit (modAut (r + 1) b * a) := by
       rw [← AlgEquiv.toLinearMap_apply, ← LinearMap.comp_apply,
-        (QuantumSet.modAut_isCoalgHom _).1, add_comm]
+        (QuantumSet.modAut_isCoalgHom _).counit_comp, add_comm]
 
 theorem rmul_adjoint [hB : QuantumSet B] (a : B) :
     LinearMap.adjoint (rmul a : B →ₗ[ℂ] B) =
@@ -580,7 +580,7 @@ lemma _root_.QuantumSet.counit_tensor_star_left_eq_bra [QuantumSet A] (x : A) :
       bra ℂ x := by
   ext
   simp only [Function.comp_apply, mul'_apply, innerSL_apply_apply]
-  nth_rw 1 [← (QuantumSet.modAut_isCoalgHom (A := A) (r := k A)).1]
+  nth_rw 1 [← (QuantumSet.modAut_isCoalgHom (A := A) (r := k A)).counit_comp]
   simp only [LinearMap.comp_apply, AlgEquiv.toLinearMap_apply, map_mul,
     modAut_apply_modAut, add_neg_cancel, starAlgebra.modAut_zero, AlgEquiv.one_apply]
   exact Eq.symm (QuantumSet.inner_eq_counit _ _)

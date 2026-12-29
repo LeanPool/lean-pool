@@ -823,7 +823,8 @@ theorem exists_clarkOcone_witness_unit :
     have heq : eLpNorm F 2 P₀ = eLpNorm id 2 ((poissonMeasure 1).map (Nat.cast : ℕ → ℝ)) := by
       rw [← hlaw_F.map_eq]
       exact (eLpNorm_map_measure aestronglyMeasurable_id hlaw_F.aemeasurable).symm
-    exact heq.trans_lt hm2
+    exact (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr
+      (heq.trans_lt ((memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mp hm2))
   have hF_int : Integrable F P₀ := hF_L2.integrable one_le_two
   have hF_mean : ∫ μ, F μ ∂P₀ = 1 := by
     have hm := integral_of_hasLaw_map_cast_poissonMeasure hlaw_F

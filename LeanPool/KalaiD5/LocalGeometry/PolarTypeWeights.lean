@@ -153,10 +153,10 @@ theorem exists_zeroSet_family_of_combEquiv_polar
     unfold omitFacetPairs
     have hmap : ∀ q : {p : Face H × Face H // p.1.rank = 4 ∧ p.2.rank = 4 ∧ p.1 ≠ p.2 ∧
         extremePoints ℝ H \ ((p.1 : Set W) ∪ p.2) = lab '' J},
-        pt q.1.1 ∈ extremePoints ℝ X'' ∧ pt q.1.2 ∈ extremePoints ℝ X'' ∧
-          pt q.1.1 ≠ pt q.1.2 ∧
-          {l | pt q.1.1 ∉ ((e l : Face X'') : Set (vectorSpan ℝ X'))} ∩
-            {l | pt q.1.2 ∉ ((e l : Face X'') : Set (vectorSpan ℝ X'))} = J := by
+        pt q.val.1 ∈ extremePoints ℝ X'' ∧ pt q.val.2 ∈ extremePoints ℝ X'' ∧
+          pt q.val.1 ≠ pt q.val.2 ∧
+          {l | pt q.val.1 ∉ ((e l : Face X'') : Set (vectorSpan ℝ X'))} ∩
+            {l | pt q.val.2 ∉ ((e l : Face X'') : Set (vectorSpan ℝ X'))} = J := by
       rintro ⟨⟨R, S⟩, hR, hS, hne, hJ⟩
       refine ⟨hpt R hR, hpt S hS, fun h ↦ hne (hptinj R S hR hS h), ?_⟩
       ext l
@@ -172,7 +172,7 @@ theorem exists_zeroSet_family_of_combEquiv_polar
         · exact h2 ((hmem S hS l).2 h)
       · rintro ⟨-, h⟩
         exact ⟨fun h' ↦ h (Or.inl ((hmem R hR l).1 h')), fun h' ↦ h (Or.inr ((hmem S hS l).1 h'))⟩
-    refine Nat.card_le_card_of_injective (fun q ↦ ⟨(pt q.1.1, pt q.1.2), hmap q⟩) ?_
+    refine Nat.card_le_card_of_injective (fun q ↦ ⟨(pt q.val.1, pt q.val.2), hmap q⟩) ?_
     rintro ⟨⟨R, S⟩, hR, hS, hne, hJ⟩ ⟨⟨R', S'⟩, hR', hS', hne', hJ'⟩ h
     simp only [Subtype.mk.injEq, Prod.mk.injEq] at h
     obtain ⟨h1, h2⟩ := h
@@ -181,7 +181,7 @@ theorem exists_zeroSet_family_of_combEquiv_polar
       {G : Face X'' // G.rank = finrank ℝ (vectorSpan ℝ X')})) := by
     rw [Set.image_empty]
     unfold coverFacetPairs omitFacetPairs
-    refine Nat.card_le_card_of_injective (fun q ↦ ⟨q.1, ?_⟩) ?_
+    refine Nat.card_le_card_of_injective (fun q ↦ ⟨q.val, ?_⟩) ?_
     · obtain ⟨⟨R, S⟩, hR, hS, hRS⟩ := q
       refine ⟨hR, hS, fun heq ↦ ?_, Set.sdiff_eq_empty.2 fun w hw ↦ ?_⟩
       · have heq' : R = S := heq

@@ -313,8 +313,8 @@ private lemma exists_alt_ne_zero {C : Set E} (h2 : Module.finrank ℝ (vectorSpa
     have := LinearMap.congr_fun h (b j)
     simp only [LinearMap.comp_apply, Submodule.subtype_apply, Module.Basis.coord_apply,
       Module.Basis.repr_self, Finsupp.single_apply] at this
-    rw [this]
-  refine ⟨A, fun u ↦ by simp [A]; ring, b 0, (b 0).2, b 1, (b 1).2, ?_⟩
+    simp only [this, eq_comm]
+  refine ⟨A, fun u ↦ by simp [A]; ring, b 0, (b 0).property, b 1, (b 1).property, ?_⟩
   have h₁₀ := hb φ₁ 0 0 hφ₁
   have h₁₁ := hb φ₁ 0 1 hφ₁
   have h₂₀ := hb φ₂ 1 0 hφ₂
@@ -359,14 +359,14 @@ private def polygonEdge (hinj : Function.Injective x)
 
 private lemma coe_polygonEdge (hinj : Function.Injective x)
     (hcons : ∀ i : Fin (n + 3), IsEdge C (x i) (x (i + 1))) (i : Fin (n + 3)) :
-    ((polygonEdge hinj hcons i).1 : Set E) = segment ℝ (x i) (x (i + 1)) :=
+    ((polygonEdge hinj hcons i).val : Set E) = segment ℝ (x i) (x (i + 1)) :=
   rfl
 
 /-- A vertex `x k` lies in the edge `[x i, x (i + 1)]` iff `k = i` or `k = i + 1`. -/
 private lemma mem_polygonEdge_iff (hinj : Function.Injective x)
     (hrange : Set.range x = extremePoints ℝ C)
     (hcons : ∀ i : Fin (n + 3), IsEdge C (x i) (x (i + 1))) (i k : Fin (n + 3)) :
-    x k ∈ ((polygonEdge hinj hcons i).1 : Set E) ↔ k = i ∨ k = i + 1 := by
+    x k ∈ ((polygonEdge hinj hcons i).val : Set E) ↔ k = i ∨ k = i + 1 := by
   rw [coe_polygonEdge]
   constructor
   · intro hk
@@ -391,8 +391,8 @@ private lemma polygonEdge_bijective (hC : PolytopeSet C) (hinj : Function.Inject
     fun i ↦ (hedge _ _).2 ⟨i, Or.inl ⟨rfl, rfl⟩⟩
   constructor
   · intro i j hij
-    have hmem : ∀ k, (x k ∈ ((polygonEdge hinj hcons i).1 : Set E)) ↔
-        x k ∈ ((polygonEdge hinj hcons j).1 : Set E) := fun k ↦ by rw [hij]
+    have hmem : ∀ k, (x k ∈ ((polygonEdge hinj hcons i).val : Set E)) ↔
+        x k ∈ ((polygonEdge hinj hcons j).val : Set E) := fun k ↦ by rw [hij]
     have h₁ := (mem_polygonEdge_iff hinj hrange hcons j i).1
       ((hmem i).1 ((mem_polygonEdge_iff hinj hrange hcons i i).2 (Or.inl rfl)))
     have h₂ := (mem_polygonEdge_iff hinj hrange hcons j (i + 1)).1
@@ -431,7 +431,8 @@ theorem PolytopeSet.natCard_polygon_edges_mem {C : Set E} (hC : PolytopeSet C)
       Nat.card {i : Fin (n + 3) // k = i ∨ k = i + 1} := by
     refine Nat.card_congr ((Equiv.subtypeSubtypeEquivSubtypeInter (fun G : Face C ↦ G.rank = 2)
       (fun G ↦ x k ∈ (G : Set E))).symm.trans
-      (Equiv.subtypeEquiv (p := fun g : {G : Face C // G.rank = 2} ↦ x k ∈ ((g.1 : Face C) : Set E))
+      (Equiv.subtypeEquiv (p := fun g : {G : Face C // G.rank =
+          2} ↦ x k ∈ ((g.val : Face C) : Set E))
         (q := fun i : Fin (n + 3) ↦ k = i ∨ k = i + 1) e.symm (fun g ↦ ?_)))
     obtain ⟨i, rfl⟩ := e.surjective g
     rw [e.symm_apply_apply]

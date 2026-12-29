@@ -64,8 +64,8 @@ private theorem not_isPrismAdjacent_of_tetraRidge_of_prismRidge
   obtain ⟨S, D, hS, hSG, hS6, hSD, hDG, hDH⟩ := (isPrismAdjacent_mk_iff hX hfull hc h5 hG _).1 h
   have hSR : S ≠ R := by
     rintro rfl
-    have hDF : D.1 = F := (existsUnique_ridge_neighbour hX hfull (by omega) (F := G) (R := S)
-      (hG.trans h5.symm) (by rw [h5]; omega) hSG).unique ⟨D.2.trans h5.symm, hSD, hDG⟩
+    have hDF : D.val = F := (existsUnique_ridge_neighbour hX hfull (by omega) (F := G) (R := S)
+      (hG.trans h5.symm) (by rw [h5]; omega) hSG).unique ⟨D.property.trans h5.symm, hSD, hDG⟩
       ⟨hF.trans h5.symm, hRF, hGF.symm⟩
     apply hHπ
     rw [← hDH]
@@ -79,11 +79,12 @@ private theorem not_isPrismAdjacent_of_tetraRidge_of_prismRidge
     exact (CombEquiv.typeA_tetrahedra (F.isFaceOf.polytopeSet hX) hFA).2 R' T' hR hR6 hT hT4
   have hFG : (F : Set E) ∩ G = R :=
     Face.coe_inter_eq_of_rank_eq_add_one hX hRF hRG (by omega) (by omega) hGF.symm
-  have hGD : (G : Set E) ∩ D.1 = S :=
+  have hGD : (G : Set E) ∩ D.val = S :=
     Face.coe_inter_eq_of_rank_eq_add_one hX hSG hSD (by omega) (by omega) hDG.symm
   have hFH : (F : Set E) ∩ H = T :=
     Face.coe_inter_eq_of_rank_eq_add_one hX hTF hTH (by omega) (by omega) hHF.symm
-  rcases (Quotient.exact hDH.symm : (D.1 : Set E) = H ∨ (D.1 : Set E) = -(H : Set E)) with hD | hD
+  rcases (Quotient.exact hDH.symm : (D.val : Set E) = H ∨ (D.val : Set E) =
+      -(H : Set E)) with hD | hD
   · -- `D = H`: then `R ∩ S = F ∩ G ∩ H = R ∩ T`, a square with three vertices
     have hRS : (R : Set E) ∩ S = (R : Set E) ∩ T := by
       rw [← hFG, ← hGD, ← hFH, hD]
@@ -102,7 +103,7 @@ private theorem not_isPrismAdjacent_of_tetraRidge_of_prismRidge
       rw [Set.disjoint_left]
       intro x hx hxS
       have hxH : x ∈ (H : Set E) := hTH (extremePoints_subset hx).2
-      have hxD : x ∈ (D.1 : Set E) := hSD (extremePoints_subset hxS)
+      have hxD : x ∈ (D.val : Set E) := hSD (extremePoints_subset hxS)
       rw [hD] at hxD
       exact Set.eq_empty_iff_forall_notMem.1 hHe x ⟨hxH, hxD⟩
     have hsub : extremePoints ℝ ((R : Set E) ∩ T) ∪ extremePoints ℝ (S : Set E) ⊆
@@ -151,32 +152,37 @@ theorem nine_le_natCard_of_isPrismAdjacent (hX : PolytopeSet X)
   have : Finite (AntipodalPairs X 5) := Quotient.finite _
   obtain ⟨F, rfl⟩ := Quotient.exists_rep π
   have hFA := (isSourcePair_mk_iff F).1 hπ
-  obtain ⟨R, G, hR, hRF, hR6, hRG, hGF, rfl⟩ := (isPrismAdjacent_mk_iff hX hfull hc h5 F.2 _).1 h
+  obtain ⟨R, G, hR, hRF, hR6, hRG, hGF,
+      rfl⟩ := (isPrismAdjacent_mk_iff hX hfull hc h5 F.property _).1 h
   have hGA := (isSourcePair_mk_iff G).1 hπ'
   -- a tetrahedral ridge `T` of `F` and the neighbour `H` of `F` across it
-  have hFX := F.1.isFaceOf.polytopeSet hX
+  have hFX := F.val.isFaceOf.polytopeSet hX
   obtain ⟨h8, -⟩ := exists_omittedPair_of_source hX hc h18 hFA
-  obtain ⟨x, hx⟩ : (extremePoints ℝ (F.1 : Set E)).Nonempty :=
+  obtain ⟨x, hx⟩ : (extremePoints ℝ (F.val : Set E)).Nonempty :=
     Set.nonempty_of_ncard_ne_zero (by omega)
   obtain ⟨T', hT', hT4, -⟩ := (CombEquiv.typeA_tetrahedra hFX hFA).1 x hx
-  set T : Face X := F.1.ofFace T' with hTdef
-  have hTF : T ≤ F.1 := fun y hy ↦ T'.isFaceOf.isExtreme.subset hy
+  set T : Face X := F.val.ofFace T' with hTdef
+  have hTF : T ≤ F.val := fun y hy ↦ T'.isFaceOf.isExtreme.subset hy
   have hT : T.rank = 4 := hT'
   obtain ⟨H, ⟨hH, hTH, hHF⟩, -⟩ := existsUnique_ridge_neighbour hX hfull (by omega)
-    (F.2.trans h5.symm) (by rw [h5]; omega) hTF
+    (F.property.trans h5.symm) (by rw [h5]; omega) hTF
   rw [h5] at hH
-  obtain ⟨hne, hnadj⟩ := mk_ne_and_not_isPrismAdjacent_of_tetraRidge hX hfull hc h5 F.2 hFA hT
+  obtain ⟨hne, hnadj⟩ :=
+      mk_ne_and_not_isPrismAdjacent_of_tetraRidge hX hfull hc h5 F.property hFA hT
     hT4 hTF hH hTH hHF
-  have hnadj' := not_isPrismAdjacent_of_tetraRidge_of_prismRidge hX hfull hc h5 h18 F.2 G.2 hH
+  have hnadj' := not_isPrismAdjacent_of_tetraRidge_of_prismRidge hX hfull hc h5 h18 F.property
+      G.property hH
     hFA hGA hR hRF hRG hR6 hGF hT hT4 hTF hTH hHF hne
   -- the eight prism neighbours and the ninth node
   set τ : AntipodalPairs X 5 := Quotient.mk _ ⟨H, hH⟩ with hτdef
   set N := {ν : AntipodalPairs X 5 | IsPrismAdjacent (Quotient.mk _ F) ν} with hNdef
   set N' := {ν : AntipodalPairs X 5 | IsPrismAdjacent (Quotient.mk _ G) ν} with hN'def
   have hN : N.ncard = 4 := by
-    rw [← Nat.card_coe_set_eq]; exact (prismNeighbours_of_source hX hfull hc h5 h18 F.2 hFA).1
+    rw [← Nat.card_coe_set_eq]; exact (prismNeighbours_of_source hX hfull hc h5 h18 F.property
+        hFA).1
   have hN' : N'.ncard = 4 := by
-    rw [← Nat.card_coe_set_eq]; exact (prismNeighbours_of_source hX hfull hc h5 h18 G.2 hGA).1
+    rw [← Nat.card_coe_set_eq]; exact (prismNeighbours_of_source hX hfull hc h5 h18 G.property
+        hGA).1
   have hdisj : Disjoint N N' := Set.disjoint_left.2 fun ν h1 h2 ↦
     not_isPrismAdjacent_of_common hX hfull hc h5 h18 hπ h1 h2 h
   have hτ : τ ∉ N ∪ N' := by
@@ -212,12 +218,13 @@ theorem twelve_le_polygonDefect_of_ne_of_not_isPrismAdjacent [FiniteDimensional 
   obtain ⟨F, rfl⟩ := Quotient.exists_rep π
   obtain ⟨G, rfl⟩ := Quotient.exists_rep π'
   have hK : ∀ K : {K : Face X // K.rank = 5},
-      CombEquiv (K.1 : Set E) (simplexModel 3 ×ˢ simplexModel 1) → ¬ SelectsK4 K.1 :=
-    fun K hKA hK4 ↦ hne ((eq_mk_of_selectsK4 hX hfull hc h5 h18 K.2 hKA hK4 ht hπ).trans
-      (eq_mk_of_selectsK4 hX hfull hc h5 h18 K.2 hKA hK4 ht hπ').symm)
+      CombEquiv (K.val : Set E) (simplexModel 3 ×ˢ simplexModel 1) → ¬ SelectsK4 K.val :=
+    fun K hKA hK4 ↦ hne ((eq_mk_of_selectsK4 hX hfull hc h5 h18 K.property hKA hK4 ht hπ).trans
+      (eq_mk_of_selectsK4 hX hfull hc h5 h18 K.property hKA hK4 ht hπ').symm)
   have hFA := (isSourcePair_mk_iff F).1 hπ
   have hGA := (isSourcePair_mk_iff G).1 hπ'
-  exact twelve_le_polygonDefect_of_not_isPrismAdjacent hX hfull hc h5 h18 F.2 G.2 hFA hGA
+  exact twelve_le_polygonDefect_of_not_isPrismAdjacent hX hfull hc h5 h18 F.property G.property hFA
+      hGA
     (hK F hFA) (hK G hGA) hne hnot
 
 /-- **Three sources nine (b)** for a selection `𝒜`: on at most ten nodes, three selected

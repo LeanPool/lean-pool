@@ -139,8 +139,8 @@ theorem PolytopeSet.ridges_of_combEquiv_D (hX : PolytopeSet X) {F : Face X}
   refine ⟨h9, ?_, hv6, fun R R' hR hR' hRF hR'F ↦ ?_⟩
   · rw [← hc6]
     exact Nat.card_congr
-      { toFun := fun R ↦ ⟨⟨R.1, R.1.isFaceOf.of_subset F.isFaceOf R.2.2⟩, R.2.1⟩
-        invFun := fun K ↦ ⟨F.ofFace K.1, K.2, K.1.isFaceOf.isExtreme.subset⟩
+      { toFun := fun R ↦ ⟨⟨R.val, R.val.isFaceOf.of_subset F.isFaceOf R.property.2⟩, R.property.1⟩
+        invFun := fun K ↦ ⟨F.ofFace K.val, K.property, K.val.isFaceOf.isExtreme.subset⟩
         left_inv := fun _ ↦ rfl
         right_inv := fun _ ↦ rfl }
   · by_contra hne
@@ -301,37 +301,40 @@ theorem CentralAt.natCard_prismAdjacent_nodes_of_combEquiv_D
     Nat.card {π : AntipodalPairs X 5 // π ≠ Quotient.mk _ ⟨F, hF⟩ ∧
       ∃ G : {G : Face X // G.rank = 5}, Quotient.mk _ G = π ∧
         ∃ R : Face X, R.rank = 4 ∧
-          ((R : Set E) = (F : Set E) ∩ G.1 ∨ (R : Set E) = (F : Set E) ∩ -(G.1 : Set E))} = 6 := by
+          ((R : Set E) = (F : Set E) ∩ G.val ∨ (R : Set E) =
+              (F : Set E) ∩ -(G.val : Set E))} = 6 := by
   obtain ⟨-, hcard, -, hmeet⟩ := hX.ridges_of_combEquiv_D hD
   have hd : 2 ≤ finrank ℝ E := by omega
   have hF' : F.rank = finrank ℝ E := hF.trans h5.symm
-  have hrR : ∀ R : {R : Face X // R.rank = 4 ∧ R ≤ F}, R.1.rank + 1 = finrank ℝ E := fun R ↦ by
-    rw [R.2.1, h5]
+  have hrR : ∀ R : {R : Face X // R.rank = 4 ∧ R ≤ F}, R.val.rank + 1 = finrank ℝ E := fun R ↦ by
+    rw [R.property.1, h5]
   -- the neighbour across each ridge of `F`
   choose N hN using fun R : {R : Face X // R.rank = 4 ∧ R ≤ F} ↦
-    (CentralAt.existsUnique_ridge_neighbour hX hfull hd hF' (hrR R) R.2.2).exists
+    (CentralAt.existsUnique_ridge_neighbour hX hfull hd hF' (hrR R) R.property.2).exists
   have hN5 : ∀ R, (N R).rank = 5 := fun R ↦ (hN R).1.trans h5
-  have hinter : ∀ R, (F : Set E) ∩ N R = R.1 := fun R ↦
-    Face.coe_inter_eq_of_rank_eq_add_one hX R.2.2 (hN R).2.1 (by rw [hF', hrR R])
+  have hinter : ∀ R, (F : Set E) ∩ N R = R.val := fun R ↦
+    Face.coe_inter_eq_of_rank_eq_add_one hX R.property.2 (hN R).2.1 (by rw [hF', hrR R])
       (by rw [(hN R).1, hrR R]) (hN R).2.2.symm
   have hneF : ∀ R, (N R : Set E) ≠ F := fun R h ↦ (hN R).2.2 (SetLike.coe_injective h)
   have hnenF : ∀ R, (N R : Set E) ≠ -(F : Set E) := fun R ↦
-    hc.ridge_neighbour_ne_neg hfull hd hF' (hrR R) R.2.2 (hN R).2.1
+    hc.ridge_neighbour_ne_neg hfull hd hF' (hrR R) R.property.2 (hN R).2.1
   let ν : {R : Face X // R.rank = 4 ∧ R ≤ F} → {π : AntipodalPairs X 5 //
       π ≠ Quotient.mk _ ⟨F, hF⟩ ∧ ∃ G : {G : Face X // G.rank = 5}, Quotient.mk _ G = π ∧
         ∃ R : Face X, R.rank = 4 ∧
-          ((R : Set E) = (F : Set E) ∩ G.1 ∨ (R : Set E) = (F : Set E) ∩ -(G.1 : Set E))} := fun R ↦
+          ((R : Set E) = (F : Set E) ∩ G.val ∨ (R : Set E) = (F : Set E) ∩ -(G.val : Set E))} := fun
+              R ↦
     ⟨Quotient.mk _ ⟨N R, hN5 R⟩, fun h ↦ by
       rcases Quotient.exact h with h | h
       · exact hneF R h.symm
       · exact hnenF R (by rw [h, neg_neg]),
-      ⟨N R, hN5 R⟩, rfl, R.1, R.2.1, Or.inl (hinter R).symm⟩
+      ⟨N R, hN5 R⟩, rfl, R.val, R.property.1, Or.inl (hinter R).symm⟩
   have hinj : Function.Injective ν := by
     intro R R' h
     by_contra hRR'
-    have hRR'1 : R.1 ≠ R'.1 := fun e ↦ hRR' (Subtype.ext e)
+    have hRR'1 : R.val ≠ R'.val := fun e ↦ hRR' (Subtype.ext e)
     obtain ⟨h₁, h₂⟩ := hc.ridge_neighbour_ne hX hfull hF' (hN R).1 (hN R').1 (hrR R) (hrR R')
-      hRR'1 (hmeet R.1 R'.1 R.2.1 R'.2.1 R.2.2 R'.2.2) R.2.2 R'.2.2 (hN R).2.1 (hN R').2.1
+      hRR'1 (hmeet R.val R'.val R.property.1 R'.property.1 R.property.2 R'.property.2) R.property.2
+          R'.property.2 (hN R).2.1 (hN R').2.1
       (hN R).2.2 (hN R').2.2
     rcases Quotient.exact (congrArg Subtype.val h) with h | h
     · exact h₁ h.symm
@@ -370,31 +373,32 @@ theorem CentralAt.natCard_nodes_le_seven_of_combEquiv_D
     (h20 : (extremePoints ℝ X).ncard ≤ 20) {F : Face X} (hF : F.rank = 5)
     (hD : CombEquiv (F : Set E) (simplexModel 2 ×ˢ simplexModel 2)) :
     Nat.card {π : AntipodalPairs X 5 // ∃ G : {G : Face X // G.rank = 5}, Quotient.mk _ G = π ∧
-      (9 ≤ (extremePoints ℝ (G.1 : Set E)).ncard ∨
-        CombEquiv (G.1 : Set E) (simplexModel 3 ×ˢ simplexModel 1))} ≤ 7 := by
+      (9 ≤ (extremePoints ℝ (G.val : Set E)).ncard ∨
+        CombEquiv (G.val : Set E) (simplexModel 3 ×ˢ simplexModel 1))} ≤ 7 := by
   set T : Set (AntipodalPairs X 5) := {π | π ≠ Quotient.mk _ ⟨F, hF⟩ ∧
       ∃ G : {G : Face X // G.rank = 5}, Quotient.mk _ G = π ∧
         ∃ R : Face X, R.rank = 4 ∧
-          ((R : Set E) = (F : Set E) ∩ G.1 ∨ (R : Set E) = (F : Set E) ∩ -(G.1 : Set E))} with hT
+          ((R : Set E) = (F : Set E) ∩ G.val ∨ (R : Set E) = (F : Set E) ∩ -(G.val : Set E))} with
+              hT
   have hT6 : T.ncard = 6 := by
     rw [hT, ← Nat.card_coe_set_eq]
     exact hc.natCard_prismAdjacent_nodes_of_combEquiv_D hX hfull h5 hF hD
   have hsub : {π : AntipodalPairs X 5 | ∃ G : {G : Face X // G.rank = 5}, Quotient.mk _ G = π ∧
-      (9 ≤ (extremePoints ℝ (G.1 : Set E)).ncard ∨
-        CombEquiv (G.1 : Set E) (simplexModel 3 ×ˢ simplexModel 1))} ⊆
+      (9 ≤ (extremePoints ℝ (G.val : Set E)).ncard ∨
+        CombEquiv (G.val : Set E) (simplexModel 3 ×ˢ simplexModel 1))} ⊆
       insert (Quotient.mk _ ⟨F, hF⟩) T := by
     rintro π ⟨G, rfl, hG9⟩
     by_cases hπ : Quotient.mk _ G = (Quotient.mk _ ⟨F, hF⟩ : AntipodalPairs X 5)
     · exact Or.inl hπ
     · refine Or.inr ⟨hπ, G, rfl, ?_⟩
-      have hGF : (G.1 : Set E) ≠ F := fun e ↦ hπ (Quotient.sound (Or.inl e.symm))
-      have hGF' : (G.1 : Set E) ≠ -(F : Set E) := fun e ↦ hπ (Quotient.sound (Or.inr (by
+      have hGF : (G.val : Set E) ≠ F := fun e ↦ hπ (Quotient.sound (Or.inl e.symm))
+      have hGF' : (G.val : Set E) ≠ -(F : Set E) := fun e ↦ hπ (Quotient.sound (Or.inr (by
         rw [e, neg_neg])))
-      exact hc.exists_ridge_eq_inter_of_combEquiv_D hX hfull h5 h20 hF hD G.2 hGF hGF' hG9
+      exact hc.exists_ridge_eq_inter_of_combEquiv_D hX hfull h5 h20 hF hD G.property hGF hGF' hG9
   have hTfin : T.Finite := Set.finite_of_ncard_ne_zero (by rw [hT6]; norm_num)
   change Nat.card ↑{π : AntipodalPairs X 5 | ∃ G : {G : Face X // G.rank = 5},
-    Quotient.mk _ G = π ∧ (9 ≤ (extremePoints ℝ (G.1 : Set E)).ncard ∨
-      CombEquiv (G.1 : Set E) (simplexModel 3 ×ˢ simplexModel 1))} ≤ 7
+    Quotient.mk _ G = π ∧ (9 ≤ (extremePoints ℝ (G.val : Set E)).ncard ∨
+      CombEquiv (G.val : Set E) (simplexModel 3 ×ˢ simplexModel 1))} ≤ 7
   rw [Nat.card_coe_set_eq]
   calc _ ≤ (insert (Quotient.mk _ ⟨F, hF⟩) T).ncard := ncard_le_ncard hsub (hTfin.insert _)
     _ ≤ T.ncard + 1 := ncard_insert_le _ _

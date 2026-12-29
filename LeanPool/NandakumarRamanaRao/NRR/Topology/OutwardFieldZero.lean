@@ -77,20 +77,20 @@ theorem exists_zero_closedBall_of_inner_pos_on_sphere
     ∃ x : Ambient d, x ∈ closedBall 0 1 ∧ F x = 0 := by
   by_contra hzero
   push Not at hzero
-  have hFne : ∀ x : SphereOddDegree.Disk d, F x.1 ≠ 0 := by
+  have hFne : ∀ x : SphereOddDegree.Disk d, F x.val ≠ 0 := by
     intro x hx
-    exact hzero x.1 x.2 hx
+    exact hzero x.val x.property hx
   let r : C(SphereOddDegree.Disk d, Sphere d) :=
-    radialNormalizeMap (fun x => F x.1)
+    radialNormalizeMap (fun x => F x.val)
       (hF.comp continuous_subtypeVal) hFne
   let incl : C(Sphere d, SphereOddDegree.Disk d) :=
-    ⟨fun x => ⟨x.1, by
-        have hxnorm : ‖(x.1 : Ambient d)‖ = 1 := by
+    ⟨fun x => ⟨x.val, by
+        have hxnorm : ‖(x.val : Ambient d)‖ = 1 := by
           simp
         simp⟩,
       Continuous.subtype_mk continuous_subtypeVal (by
         intro x
-        have hxnorm : ‖(x.1 : Ambient d)‖ = 1 := by
+        have hxnorm : ‖(x.val : Ambient d)‖ = 1 := by
           simp
         simp)⟩
   let boundaryMap : C(Sphere d, Sphere d) := r.comp incl
@@ -108,18 +108,18 @@ theorem exists_zero_closedBall_of_inner_pos_on_sphere
   have hboundary_id : ContinuousMap.Homotopic boundaryMap
       (ContinuousMap.id (Sphere d)) := by
     have hcomb_ne : ∀ p : unitInterval × Sphere d,
-        (1 - (p.1 : Real)) • F p.2.1 + (p.1 : Real) • p.2.1 ≠ 0 := by
+        (1 - (p.1 : Real)) • F p.2.val + (p.1 : Real) • p.2.val ≠ 0 := by
       intro p hEq
-      have ht1 : (p.1 : Real) ≤ 1 := p.1.2.2
-      have hp_norm : ‖(p.2.1 : Ambient d)‖ = 1 := by
+      have ht1 : (p.1 : Real) ≤ 1 := p.1.property.2
+      have hp_norm : ‖(p.2.val : Ambient d)‖ = 1 := by
         simp
-      have hout' : 0 < inner Real p.2.1 (F p.2.1) := hout p.2.1 hp_norm
-      have hinner : 0 < inner Real p.2.1
-          ((1 - (p.1 : Real)) • F p.2.1 + (p.1 : Real) • p.2.1) := by
+      have hout' : 0 < inner Real p.2.val (F p.2.val) := hout p.2.val hp_norm
+      have hinner : 0 < inner Real p.2.val
+          ((1 - (p.1 : Real)) • F p.2.val + (p.1 : Real) • p.2.val) := by
         rw [inner_add_right, inner_smul_right, inner_smul_right,
           real_inner_self_eq_norm_sq, hp_norm]
         norm_num
-        have ht0 : 0 ≤ (p.1 : Real) := p.1.2.1
+        have ht0 : 0 ≤ (p.1 : Real) := p.1.property.1
         by_cases ht : (p.1 : Real) = 1
         · rw [ht]
           norm_num
@@ -128,7 +128,7 @@ theorem exists_zero_closedBall_of_inner_pos_on_sphere
       rw [hEq, inner_zero_right] at hinner
       exact lt_irrefl 0 hinner
     let V : unitInterval × Sphere d → Ambient d := fun p =>
-      (1 - (p.1 : Real)) • F p.2.1 + (p.1 : Real) • p.2.1
+      (1 - (p.1 : Real)) • F p.2.val + (p.1 : Real) • p.2.val
     have hV : Continuous V := by
       fun_prop
     let Hmap : C(unitInterval × Sphere d, Sphere d) :=

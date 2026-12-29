@@ -111,8 +111,8 @@ theorem mem_bar_iff (x : LaurentSeries 𝕂) :
   rw [bar_eq_restrictScalars ℓ, mem_restrictScalars]
 
 def jTr : (𝕂⟮jqModC 𝕂⟯⟮jqNModC 𝕂 ℓ⟯) ≃+* modularFunctionFieldBar ℓ where
-  toFun x := ⟨x, (mem_bar_iff ℓ _).mpr x.2⟩
-  invFun y := ⟨y, (mem_bar_iff ℓ _).mp y.2⟩
+  toFun x := ⟨x, (mem_bar_iff ℓ _).mpr x.property⟩
+  invFun y := ⟨y, (mem_bar_iff ℓ _).mp y.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
   map_mul' _ _ := rfl

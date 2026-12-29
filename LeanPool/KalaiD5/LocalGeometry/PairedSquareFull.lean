@@ -176,7 +176,7 @@ theorem CentralAt.two_hundred_forty_seven_le_faceCount_of_isFullFacet_P0_polar {
   have : Fintype {K : Face (F : Set E) // K.rank = 4} := Fintype.ofFinite _
   -- the eight facets of `F`, as ridges of `Q`
   let Y : Finset (Face Q) :=
-    Finset.univ.image fun K : {K : Face (F : Set E) // K.rank = 4} ↦ F.ofFace K.1
+    Finset.univ.image fun K : {K : Face (F : Set E) // K.rank = 4} ↦ F.ofFace K.val
   have hYcard : Y.card = 8 := by
     rw [Finset.card_image_of_injective, Finset.card_univ, ← Nat.card_eq_fintype_card, h8]
     intro K K' h
@@ -194,24 +194,24 @@ theorem CentralAt.two_hundred_forty_seven_le_faceCount_of_isFullFacet_P0_polar {
   have hY : ∀ R ∈ Y, R.rank + 1 = finrank ℝ E ∧ R ≤ F := by
     intro R hR
     obtain ⟨K, -, rfl⟩ := Finset.mem_image.1 hR
-    refine ⟨by rw [Face.rank_ofFace, K.2, h5], fun x hx ↦ K.1.isFaceOf.isExtreme.subset hx⟩
+    refine ⟨by rw [Face.rank_ofFace, K.property, h5], fun x hx ↦ K.val.isFaceOf.isExtreme.subset hx⟩
   -- any two of them share a vertex: `4 + 4 > 7`
   have hYY : ∀ R ∈ Y, ∀ R' ∈ Y, ((R : Set E) ∩ (R' : Set E)).Nonempty := by
     intro R hR R' hR'
     obtain ⟨K, -, rfl⟩ := Finset.mem_image.1 hR
     obtain ⟨K', -, rfl⟩ := Finset.mem_image.1 hR'
-    have hK := hvert K.1 K.2
-    have hK' := hvert K'.1 K'.2
-    have hsubK : extremePoints ℝ (K.1 : Set E) ⊆ extremePoints ℝ (F : Set E) :=
-      K.1.isFaceOf.isExtreme.extremePoints_subset_extremePoints
-    have hsubK' : extremePoints ℝ (K'.1 : Set E) ⊆ extremePoints ℝ (F : Set E) :=
-      K'.1.isFaceOf.isExtreme.extremePoints_subset_extremePoints
+    have hK := hvert K.val K.property
+    have hK' := hvert K'.val K'.property
+    have hsubK : extremePoints ℝ (K.val : Set E) ⊆ extremePoints ℝ (F : Set E) :=
+      K.val.isFaceOf.isExtreme.extremePoints_subset_extremePoints
+    have hsubK' : extremePoints ℝ (K'.val : Set E) ⊆ extremePoints ℝ (F : Set E) :=
+      K'.val.isFaceOf.isExtreme.extremePoints_subset_extremePoints
     have hfin := hFpoly.extremePoints_finite
     have hu7 := ncard_le_ncard (union_subset hsubK hsubK') hfin
-    have hui := ncard_union_add_ncard_inter (extremePoints ℝ (K.1 : Set E))
-      (extremePoints ℝ (K'.1 : Set E)) (hfin.subset hsubK) (hfin.subset hsubK')
+    have hui := ncard_union_add_ncard_inter (extremePoints ℝ (K.val : Set E))
+      (extremePoints ℝ (K'.val : Set E)) (hfin.subset hsubK) (hfin.subset hsubK')
     obtain ⟨x, hx⟩ :
-        (extremePoints ℝ (K.1 : Set E) ∩ extremePoints ℝ (K'.1 : Set E)).Nonempty := by
+        (extremePoints ℝ (K.val : Set E) ∩ extremePoints ℝ (K'.val : Set E)).Nonempty := by
       rw [← ncard_pos ((hfin.subset hsubK).inter_of_left _)]; omega
     simp only [Face.coe_ofFace]
     exact ⟨x, extremePoints_subset hx.1, extremePoints_subset hx.2⟩

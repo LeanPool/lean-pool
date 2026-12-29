@@ -50,14 +50,15 @@ def bandVal (r s : I) :=
 theorem bounds (r s : I) : 0 ≤ P.v j i r s ∧ P.v j i r s ≤ (s : ℝ) ∧
     P.v j i r s ≤ 1 - (r : ℝ) ∧ (s : ℝ) - P.v j i r s ≤ r := by
   unfold v
-  have a := sub_nonneg.mpr r.2.2
+  have a := sub_nonneg.mpr r.property.2
   split
-  · exact ⟨mul_nonneg a s.2.1,mul_le_of_le_one_left s.2.1 (sub_le_self _ r.2.1),
-      mul_le_of_le_one_right a s.2.2,by nlinarith [r.2.1,s.2.2]⟩
-  · refine ⟨le_min s.2.1 a,min_le_left _ _,min_le_right _ _,?_⟩
+  · exact ⟨mul_nonneg a s.property.1,mul_le_of_le_one_left s.property.1
+        (sub_le_self _ r.property.1),
+      mul_le_of_le_one_right a s.property.2,by nlinarith [r.property.1,s.property.2]⟩
+  · refine ⟨le_min s.property.1 a,min_le_left _ _,min_le_right _ _,?_⟩
     rcases le_total (s : ℝ) (1 - (r : ℝ)) with h|h
-    · rw [min_eq_left h,sub_self]; exact r.2.1
-    rw [min_eq_right h]; linarith [s.2.2]
+    · rw [min_eq_left h,sub_self]; exact r.property.1
+    rw [min_eq_right h]; linarith [s.property.2]
 
 theorem band_first (r s : I) (h : A = B ∨ (s : ℝ) ≤ 1 - (r : ℝ)) :
     P.bandVal j i r s ∈ P.shape.simplex (.inr (⟨j,i⟩,1)) := by
@@ -71,7 +72,7 @@ theorem band_first (r s : I) (h : A = B ∨ (s : ℝ) ≤ 1 - (r : ℝ)) :
   dsimp only
   rw [low]
   exact Tile.mem (a := A) (b := U) (c := V)
-    (by simp [shape,tile]) (by simp [shape,tile]) (by simp [shape,tile]) r.2.1
+    (by simp [shape,tile]) (by simp [shape,tile]) (by simp [shape,tile]) r.property.1
     (sub_nonneg.mpr (P.bounds j i r s).2.2.1) (P.bounds j i r s).1 (by ring)
 
 theorem band_second (r s : I) (h : A ≠ B ∧ 1 - (r : ℝ) ≤ (s : ℝ)) :
@@ -83,17 +84,19 @@ theorem band_second (r s : I) (h : A ≠ B ∧ 1 - (r : ℝ) ≤ (s : ℝ)) :
   rw [eq,sub_self,wt_zero,add_zero]
   exact Tile.mem (a := A) (b := B) (c := V)
     (by simp [shape,tile]) (by simp [shape,tile]) (by simp [shape,tile])
-    (by linarith [s.2.2]) (sub_nonneg.mpr h.2) (sub_nonneg.mpr r.2.2) (by ring)
+    (by linarith [s.property.2]) (sub_nonneg.mpr h.2) (sub_nonneg.mpr r.property.2) (by ring)
+
+theorem band_mem (r s : I) : ∃ t, P.bandVal j i r s ∈ P.shape.simplex t := by
+  by_cases h : A = B ∨ (s : ℝ) ≤ 1 - (r : ℝ)
+  · exact ⟨_,P.band_first j i r s h⟩
+  push Not at h
+  exact ⟨_,P.band_second j i r s ⟨h.1,h.2.le⟩⟩
 
 open scoped Classical in
 /-- The point of the cap represented by the band coordinates. -/
 def band (r s : I) : P.shape.Space where
   val := P.bandVal j i r s
-  property := by
-    by_cases h : A = B ∨ (s : ℝ) ≤ 1 - (r : ℝ)
-    · exact ⟨_,P.band_first j i r s h⟩
-    push Not at h
-    exact ⟨_,P.band_second j i r s ⟨h.1,h.2.le⟩⟩
+  property := P.band_mem j i r s
 
 theorem continuous_band : Continuous fun z : I × I => P.band j i z.1 z.2 := by
   let f (z : I × I) := P.band j i z.1 z.2
@@ -114,9 +117,9 @@ theorem continuous_band : Continuous fun z : I × I => P.band j i z.1 z.2 := by
   rw [← continuousOn_univ,← cover]
   apply ContinuousOn.union_of_isClosed _ _ cs ct
   · exact continuousOn_iff_continuous_domRestrict.mpr (Tile.continuous_tile _ _
-      (hc.comp continuous_subtypeVal) (fun z : S => P.band_first j i _ _ (.inr z.2)))
+      (hc.comp continuous_subtypeVal) (fun z : S => P.band_first j i _ _ (.inr z.property)))
   · exact continuousOn_iff_continuous_domRestrict.mpr (Tile.continuous_tile _ _
-      (hc.comp continuous_subtypeVal) (fun z : T => P.band_second j i _ _ ⟨e,z.2⟩))
+      (hc.comp continuous_subtypeVal) (fun z : T => P.band_second j i _ _ ⟨e,z.property⟩))
 
 end CapPlan
 end WhiteheadDirect

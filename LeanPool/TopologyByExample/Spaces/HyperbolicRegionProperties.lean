@@ -19,11 +19,14 @@ David R. MacIver, who reviews it and is responsible for it.
 open Set Topology TopologicalSpace Cardinal
 namespace TopologyByExample.HyperbolicRegion
 
+/-- The points above `(1,1)` satisfy the defining inequality of the region. -/
+theorem one_mk_mem (t : Ici (1 : ℝ)) : ((1 : ℝ), t.val) ∈ hyperbolicRegionSet := by
+  change 1 ≤ 1 * t.val
+  simpa only [one_mul, mem_Ici] using t.property
+
 /-- The vertical ray above `(1,1)` lies in the region. -/
 def verticalRay : Ici (1 : ℝ) → HyperbolicRegion :=
-  fun t ↦ ⟨(1, t.val), by
-    change 1 ≤ 1 * t.val
-    simpa only [one_mul, mem_Ici] using t.property⟩
+  fun t ↦ ⟨(1, t.val), one_mk_mem t⟩
 
 /-- The vertical ray is injective. -/
 theorem verticalRay_injective : Function.Injective verticalRay := by

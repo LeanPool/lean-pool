@@ -56,14 +56,14 @@ private theorem eq_of_segment_eq {w w' : E} (hpw : p ≠ w) (h : segment ℝ p w
 `w ↦ [p, w]`. -/
 private theorem exists_equiv_edges (hX : PolytopeSet X) (hp : p ∈ extremePoints ℝ X) :
     ∃ e : {w // IsEdge X p w} ≃ {K : Face X // K.rank = 2 ∧ p ∈ (K : Set E)},
-      ∀ w, ((e w).1 : Set E) = segment ℝ p w := by
+      ∀ w, ((e w).val : Set E) = segment ℝ p w := by
   refine ⟨Equiv.ofBijective
-    (fun w ↦ ⟨⟨segment ℝ p w, (isEdge_iff_isFaceOf_segment.1 w.2).2⟩,
-      (Face.rank_eq_two_iff_of_coe_eq_segment _ rfl).2 (isEdge_iff_isFaceOf_segment.1 w.2).1,
+    (fun w ↦ ⟨⟨segment ℝ p w, (isEdge_iff_isFaceOf_segment.1 w.property).2⟩,
+      (Face.rank_eq_two_iff_of_coe_eq_segment _ rfl).2 (isEdge_iff_isFaceOf_segment.1 w.property).1,
       left_mem_segment ℝ p w⟩) ⟨?_, ?_⟩, fun w ↦ rfl⟩
   · intro w w' h
-    exact Subtype.ext (eq_of_segment_eq (isEdge_iff_isFaceOf_segment.1 w.2).1
-      (congrArg (fun K : {K : Face X // K.rank = 2 ∧ p ∈ (K : Set E)} ↦ (K.1 : Set E)) h))
+    exact Subtype.ext (eq_of_segment_eq (isEdge_iff_isFaceOf_segment.1 w.property).1
+      (congrArg (fun K : {K : Face X // K.rank = 2 ∧ p ∈ (K : Set E)} ↦ (K.val : Set E)) h))
   · rintro ⟨K, hK, hpK⟩
     obtain ⟨a, -, b, -, hab, hG⟩ := (Face.rank_eq_two_iff hX K).1 hK
     have hp' : p ∈ extremePoints ℝ (K : Set E) := by
@@ -129,7 +129,7 @@ three-polytope `Y`, lowering ranks by `1`. -/
 private theorem exists_figure (hX : PolytopeSet X) (h4 : finrank ℝ (vectorSpan ℝ X) = 4)
     (hp : p ∈ extremePoints ℝ X) :
     ∃ Y : Set E, PolytopeSet Y ∧ finrank ℝ (vectorSpan ℝ Y) = 3 ∧
-      ∃ Ψ : {K : Face X // p ∈ (K : Set E)} ≃o Face Y, ∀ K, (Ψ K).rank + 1 = K.1.rank := by
+      ∃ Ψ : {K : Face X // p ∈ (K : Set E)} ≃o Face Y, ∀ K, (Ψ K).rank + 1 = K.val.rank := by
   let top : Face X := ⟨X, IsFaceOf.self hX.convex⟩
   let vf : Face X := ⟨{p}, convex_singleton _, isExtreme_singleton.2 hp⟩
   have hpX : p ∈ X := extremePoints_subset hp
@@ -151,39 +151,39 @@ private theorem exists_figure (hX : PolytopeSet X) (h4 : finrank ℝ (vectorSpan
   have hYtopY : (Ytop : Set E) = Y := by
     refine subset_antisymm Ytop.isFaceOf.isExtreme.subset ?_
     let topY : Face Y := ⟨Y, IsFaceOf.self hY.convex⟩
-    have : Ψ.symm topY ≤ ⟨top, hvf, le_rfl⟩ := (Ψ.symm topY).2.2
+    have : Ψ.symm topY ≤ ⟨top, hvf, le_rfl⟩ := (Ψ.symm topY).property.2
     have h2 : topY ≤ Ytop := by
       simpa using Ψ.monotone this
     exact h2
   have hvs := Face.rank_eq_finrank_vectorSpan_add_one Ytop hYne
   rw [hYtopY] at hvs
   let e₀ : {K : Face X // p ∈ (K : Set E)} ≃ Set.Icc vf top :=
-    { toFun := fun K ↦ ⟨K.1, singleton_subset_iff.2 K.2, K.1.isFaceOf.isExtreme.subset⟩
-      invFun := fun H ↦ ⟨H.1, H.2.1 rfl⟩
+    { toFun := fun K ↦ ⟨K.val, singleton_subset_iff.2 K.property, K.val.isFaceOf.isExtreme.subset⟩
+      invFun := fun H ↦ ⟨H.val, H.property.1 rfl⟩
       left_inv := fun _ ↦ rfl
       right_inv := fun _ ↦ rfl }
   refine ⟨Y, hY, by omega, { toEquiv := e₀.trans Ψ.toEquiv, map_rel_iff' := ?_ }, fun K ↦ ?_⟩
   · intro K K'
     exact Ψ.le_iff_le
   · have := hΨ (e₀ K)
-    change (Ψ (e₀ K)).rank + vf.rank = K.1.rank at this
-    change (Ψ (e₀ K)).rank + 1 = K.1.rank
+    change (Ψ (e₀ K)).rank + vf.rank = K.val.rank at this
+    change (Ψ (e₀ K)).rank + 1 = K.val.rank
     omega
 
 /-- The faces of rank `k` of the figure `Y` are the faces of rank `k + 1` of `X` through `p`. -/
 private theorem natCard_rank_figure {Y : Set E} (Ψ : {K : Face X // p ∈ (K : Set E)} ≃o Face Y)
-    (hΨ : ∀ K, (Ψ K).rank + 1 = K.1.rank) (k : ℕ) :
+    (hΨ : ∀ K, (Ψ K).rank + 1 = K.val.rank) (k : ℕ) :
     Nat.card {H : Face Y // H.rank = k} =
       Nat.card {K : Face X // K.rank = k + 1 ∧ p ∈ (K : Set E)} :=
   Nat.card_congr
-    { toFun := fun H ↦ ⟨(Ψ.symm H.1).1, by
-        have := hΨ (Ψ.symm H.1)
+    { toFun := fun H ↦ ⟨(Ψ.symm H.val).val, by
+        have := hΨ (Ψ.symm H.val)
         rw [Ψ.apply_symm_apply] at this
-        have := H.2
-        omega, (Ψ.symm H.1).2⟩
-      invFun := fun K ↦ ⟨Ψ ⟨K.1, K.2.2⟩, by
-        have h1 : (Ψ ⟨K.1, K.2.2⟩).rank + 1 = K.1.rank := hΨ ⟨K.1, K.2.2⟩
-        have := K.2.1
+        have := H.property
+        omega, (Ψ.symm H.val).property⟩
+      invFun := fun K ↦ ⟨Ψ ⟨K.val, K.property.2⟩, by
+        have h1 : (Ψ ⟨K.val, K.property.2⟩).rank + 1 = K.val.rank := hΨ ⟨K.val, K.property.2⟩
+        have := K.property.1
         omega⟩
       left_inv := fun H ↦ Subtype.ext (by simp)
       right_inv := fun K ↦ Subtype.ext (by simp) }
@@ -191,21 +191,22 @@ private theorem natCard_rank_figure {Y : Set E} (Ψ : {K : Face X // p ∈ (K : 
 /-- The faces of rank `k` of `Y` above the vertex-or-face `Ψ K` are the faces of rank `k + 1` of
 `X` above `K`, for a face `K` through `p`. -/
 private theorem natCard_rank_ge_figure {Y : Set E} (Ψ : {K : Face X // p ∈ (K : Set E)} ≃o Face Y)
-    (hΨ : ∀ K, (Ψ K).rank + 1 = K.1.rank) (K : {K : Face X // p ∈ (K : Set E)}) (k : ℕ) :
+    (hΨ : ∀ K, (Ψ K).rank + 1 = K.val.rank) (K : {K : Face X // p ∈ (K : Set E)}) (k : ℕ) :
     Nat.card {H : Face Y // H.rank = k ∧ Ψ K ≤ H} =
-      Nat.card {G : Face X // G.rank = k + 1 ∧ K.1 ≤ G} :=
+      Nat.card {G : Face X // G.rank = k + 1 ∧ K.val ≤ G} :=
   Nat.card_congr
-    { toFun := fun H ↦ ⟨(Ψ.symm H.1).1, by
-        have := hΨ (Ψ.symm H.1)
+    { toFun := fun H ↦ ⟨(Ψ.symm H.val).val, by
+        have := hΨ (Ψ.symm H.val)
         rw [Ψ.apply_symm_apply] at this
-        have := H.2.1
+        have := H.property.1
         omega, by
-        have := Ψ.symm.monotone H.2.2
+        have := Ψ.symm.monotone H.property.2
         rwa [Ψ.symm_apply_apply] at this⟩
-      invFun := fun G ↦ ⟨Ψ ⟨G.1, G.2.2 K.2⟩, by
-        have h1 : (Ψ ⟨G.1, G.2.2 K.2⟩).rank + 1 = G.1.rank := hΨ ⟨G.1, G.2.2 K.2⟩
-        have := G.2.1
-        omega, Ψ.monotone G.2.2⟩
+      invFun := fun G ↦ ⟨Ψ ⟨G.val, G.property.2 K.property⟩, by
+        have h1 : (Ψ ⟨G.val, G.property.2 K.property⟩).rank + 1 = G.val.rank := hΨ ⟨G.val,
+            G.property.2 K.property⟩
+        have := G.property.1
+        omega, Ψ.monotone G.property.2⟩
       left_inv := fun H ↦ Subtype.ext (by simp)
       right_inv := fun G ↦ Subtype.ext (by simp) }
 
@@ -275,7 +276,7 @@ private theorem bipyramid_faces (hX : PolytopeSet X) (h4 : finrank ℝ (vectorSp
     intro w w' K K' hK hK' hpK hpK' a b ha hb hww' hab
     subst hab
     have h1 : Ψ ⟨K, hpK⟩ = Ψ ⟨K', hpK'⟩ := SetLike.coe_injective (ha.trans hb.symm)
-    have h2 := congrArg (fun K : {K : Face X // p ∈ (K : Set E)} ↦ (K.1 : Set E))
+    have h2 := congrArg (fun K : {K : Face X // p ∈ (K : Set E)} ↦ (K.val : Set E))
       (Ψ.injective h1)
     have hpw : p ≠ w := fun h ↦ by
       have := (Face.rank_eq_two_iff_of_coe_eq_segment K hK.2).1 hK.1
@@ -289,7 +290,7 @@ private theorem bipyramid_faces (hX : PolytopeSet X) (h4 : finrank ℝ (vectorSp
   obtain ⟨hedge, hall⟩ := hsix a ha b hb c hc hda hdb hdc hab hac hbc
   constructor
   · obtain ⟨L, hL2, hL⟩ := hedge
-    refine ⟨(Ψ.symm L).1, ?_, ?_, ?_⟩
+    refine ⟨(Ψ.symm L).val, ?_, ?_, ?_⟩
     · have := hΨ (Ψ.symm L)
       rw [Ψ.apply_symm_apply] at this
       omega

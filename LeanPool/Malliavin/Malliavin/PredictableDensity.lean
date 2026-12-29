@@ -80,8 +80,7 @@ recall MeasureTheory.lpMeas.ae_eq_zero_of_forall_setIntegral_eq_zero
     {α : Type u_1} {E' : Type u_2} {𝕜 : Type u_3} {p : ℝ≥0∞}
     {m m0 : MeasurableSpace α} {μ : Measure α} [RCLike 𝕜]
     [NormedAddCommGroup E'] [InnerProductSpace 𝕜 E'] [CompleteSpace E']
-    [NormedSpace ℝ E'] (hm : m ≤ m0) (f : lpMeas E' 𝕜 m p μ)
-    (hp_ne_zero : p ≠ 0) (hp_ne_top : p ≠ ∞)
+    [NormedSpace ℝ E'] (hm : m ≤ m0) (f : lpMeas E' 𝕜 m p μ) (hp_ne_top : p ≠ ∞)
     (hf_int_finite : ∀ s, MeasurableSet[m] s → μ s < ∞ →
       IntegrableOn (f : Lp E' p μ) s μ)
     (hf_zero : ∀ s : Set α, MeasurableSet[m] s → μ s < ∞ →
@@ -525,7 +524,7 @@ lemma ae_eq_zero_of_orthogonal_elementaryPredictable
       U ∈ elementaryPredictableSpan (P := P) 𝓕 → ⟪U, g⟫_ℝ = 0) :
     (g : ℝ≥0 × W → ℝ) =ᵐ[nonnegativeLebesgueMeasure.prod P] 0 := by
   apply lpMeas.ae_eq_zero_of_forall_setIntegral_eq_zero
-    (predictable_le_prod 𝓕) g (by norm_num) (by norm_num)
+    (predictable_le_prod 𝓕) g (by norm_num)
   · intro s _hs hμs
     exact integrableOn_Lp_of_measure_ne_top
       (g : TimeProcessL2 P) one_le_two hμs.ne

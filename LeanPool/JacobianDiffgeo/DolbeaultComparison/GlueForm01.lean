@@ -59,6 +59,7 @@ theorem Form01.ext_center {η η' : Form01 X}
 /-! ### Compat: a local repeat of `Jacobian.Dbar.Operator`'s private
 `contDiffOn_comp_chartAt_symm_of_contMDiffOn` (needed here too, and not exported there). -/
 
+omit [IsManifold 𝓘(ℂ, ℂ) ω X] in
 private theorem contDiffOn_comp_chart_symm_of_contMDiffOn {u : X → ℂ} {s : Set X}
     (hu : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ u s) (x₀ : X) :
     ContDiffOn ℝ ∞ (u ∘ ⇑(chartAt ℂ x₀).symm) (⇑(chartAt ℂ x₀) '' (s ∩ (chartAt ℂ x₀).source)) := by

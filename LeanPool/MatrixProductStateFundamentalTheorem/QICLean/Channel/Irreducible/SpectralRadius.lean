@@ -87,7 +87,7 @@ theorem spectralRadius_similarityMap_eq
     apply LinearMap.ext
     intro X
     ext i j
-    simp [similarityMap, LinearEquiv.conjAlgEquiv_apply, Matrix.mul_assoc]
+    simp [similarityMap_apply,LinearEquiv.conjAlgEquiv_apply, Matrix.mul_assoc]
   have hspec_left :
       spectrum ℂ (Φ (similarityMap (D := D) C E)) =
         spectrum ℂ (similarityMap (D := D) C E) :=
@@ -190,7 +190,7 @@ theorem spectralRadius_eq_of_posDef_eigenvector_of_positive
     have hnorm_cast : ‖(r : ℂ)‖ = r := by
       simp [abs_of_pos hr]
     have hnorm_nnn : ‖((r : ℂ)⁻¹)‖₊ = rInvNN := by
-      apply Subtype.ext
+      apply NNReal.eq
       change ‖((r : ℂ)⁻¹)‖ = (rInvNN : ℝ)
       rw [show (rInvNN : ℝ) = r⁻¹ by rfl, norm_inv]
       simpa using congrArg Inv.inv hnorm_cast

@@ -68,14 +68,14 @@ namespace PolytopeSet
 theorem natCard_rank_eq_one (hP : PolytopeSet X) :
     Nat.card {K : Face X // K.rank = 1} = (Set.extremePoints ℝ X).ncard := by
   let g : Set.extremePoints ℝ X → Face X := fun v ↦
-    ⟨{v.1}, convex_singleton _, isExtreme_singleton.2 v.2⟩
+    ⟨{v.val}, convex_singleton _, isExtreme_singleton.2 v.property⟩
   have hg : Function.Injective g := fun v w h ↦
     Subtype.ext (singleton_eq_singleton_iff.1 (congrArg (fun K : Face X ↦ (K : Set E)) h))
   have hrange : Set.range g = {K : Face X | K.rank = 1} := by
     ext K
     change (∃ v, g v = K) ↔ K.rank = 1
     rw [Face.rank_eq_one_iff hP]
-    refine ⟨fun ⟨v, hv⟩ ↦ ⟨v.1, v.2, by rw [← hv]; rfl⟩, fun ⟨v, hv, h⟩ ↦ ⟨⟨v, hv⟩, ?_⟩⟩
+    refine ⟨fun ⟨v, hv⟩ ↦ ⟨v.val, v.property, by rw [← hv]; rfl⟩, fun ⟨v, hv, h⟩ ↦ ⟨⟨v, hv⟩, ?_⟩⟩
     exact SetLike.coe_injective h.symm
   have h1 : Nat.card {K : Face X // K.rank = 1} = Nat.card (Set.range g) := by
     rw [hrange]; rfl
@@ -85,7 +85,7 @@ theorem natCard_rank_eq_one (hP : PolytopeSet X) :
 theorem natCard_rank_eq_zero (X : Set E) : Nat.card {K : Face X // K.rank = 0} = 1 := by
   refine Nat.card_eq_one_iff_unique.2 ⟨⟨fun K L ↦ Subtype.ext (SetLike.coe_injective ?_)⟩,
     ⟨⟨⟨∅, IsFaceOf.empty⟩, (Face.rank_eq_zero_iff _).2 rfl⟩⟩⟩
-  rw [(Face.rank_eq_zero_iff K.1).1 K.2, (Face.rank_eq_zero_iff L.1).1 L.2]
+  rw [(Face.rank_eq_zero_iff K.val).1 K.property, (Face.rank_eq_zero_iff L.val).1 L.property]
 
 /-- A nonempty polytope `X` is the only face of rank `dim X + 1`. -/
 theorem natCard_rank_eq_finrank_add_one (hX : PolytopeSet X) (hne : X.Nonempty) {d : ℕ}
@@ -94,7 +94,8 @@ theorem natCard_rank_eq_finrank_add_one (hX : PolytopeSet X) (hne : X.Nonempty) 
   subst hd
   refine Nat.card_eq_one_iff_unique.2 ⟨⟨fun K L ↦ Subtype.ext (SetLike.coe_injective ?_)⟩,
     ⟨⟨⟨X, IsFaceOf.self hX.convex⟩, ?_⟩⟩⟩
-  · rw [(Face.coe_eq_iff_rank_eq hX hne K.1).2 K.2, (Face.coe_eq_iff_rank_eq hX hne L.1).2 L.2]
+  · rw [(Face.coe_eq_iff_rank_eq hX hne K.val).2 K.property,
+        (Face.coe_eq_iff_rank_eq hX hne L.val).2 L.property]
   · exact (Face.coe_eq_iff_rank_eq hX hne ⟨X, IsFaceOf.self hX.convex⟩).1 rfl
 
 /-- **The graded form of Euler's relation**: grouping the faces of a
@@ -164,9 +165,9 @@ private theorem natCard_vertex_interval_rank_eq_one (hX : PolytopeSet X) {F : Fa
   refine Nat.card_eq_one_iff_unique.2 ⟨⟨fun H L ↦ ?_⟩,
     ⟨⟨⟨{v}, convex_singleton _, isExtreme_singleton.2 hv⟩, rfl, ?_, ?_⟩⟩⟩
   · have key : ∀ H : {H : Face X // v ∈ (H : Set E) ∧ (H : Set E) ⊆ F ∧ H.rank = 1},
-        ((H.1 : Face X) : Set E) = {v} := fun H ↦ by
-      obtain ⟨w, -, hw⟩ := (Face.rank_eq_one_iff hX H.1).1 H.2.2.2
-      have := H.2.1
+        ((H.val : Face X) : Set E) = {v} := fun H ↦ by
+      obtain ⟨w, -, hw⟩ := (Face.rank_eq_one_iff hX H.val).1 H.property.2.2
+      have := H.property.1
       rw [hw, mem_singleton_iff] at this
       rw [hw, this]
     exact Subtype.ext (SetLike.coe_injective ((key H).trans (key L).symm))
@@ -178,17 +179,17 @@ private theorem natCard_vertex_interval_rank_eq_five (hX : PolytopeSet X) {F : F
     Nat.card {H : Face X // v ∈ (H : Set E) ∧ (H : Set E) ⊆ F ∧ H.rank = 5} = 1 := by
   refine Nat.card_eq_one_iff_unique.2 ⟨⟨fun H L ↦ ?_⟩, ⟨⟨F, hvF, subset_rfl, hF⟩⟩⟩
   have key : ∀ H : {H : Face X // v ∈ (H : Set E) ∧ (H : Set E) ⊆ F ∧ H.rank = 5},
-      H.1 = F := fun H ↦ by
+      H.val = F := fun H ↦ by
     by_contra hne
-    have := Face.rank_strictMono hX (lt_of_le_of_ne H.2.2.1 hne)
+    have := Face.rank_strictMono hX (lt_of_le_of_ne H.property.2.1 hne)
     omega
   exact Subtype.ext ((key H).trans (key L).symm)
 
 private theorem natCard_vertex_interval_rank_eq_zero {F : Face X} {v : E} :
     Nat.card {H : Face X // v ∈ (H : Set E) ∧ (H : Set E) ⊆ F ∧ H.rank = 0} = 0 := by
   refine Nat.card_eq_zero.2 (Or.inl ⟨fun H ↦ ?_⟩)
-  have := (Face.rank_eq_zero_iff H.1).1 H.2.2.2
-  exact (this ▸ H.2.1 : v ∈ (∅ : Set E))
+  have := (Face.rank_eq_zero_iff H.val).1 H.property.2.2
+  exact (this ▸ H.property.1 : v ∈ (∅ : Set E))
 
 /-- **Euler's relation on a vertex-facet interval**: if `v`
 is a vertex lying in a face `F` of rank `5` of `X`, and `a_j` is the number of faces `H` of `X`

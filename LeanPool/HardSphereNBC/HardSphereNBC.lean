@@ -123,7 +123,7 @@ lemma measurable_hardSphereActiveExact_edge {k d : Nat} [NeZero k]
     Measurable
       (fun r : HardSphereConfiguration k d => hardSphereActiveExact r e) := by
   induction e using Sym2.ind with
-  | h i j =>
+  | mk i j =>
     rw [show (fun r => hardSphereActiveExact r s(i, j)) =
       (fun r => decide
         (‖hardSpherePosition r i - hardSpherePosition r j‖ < (1 : ℝ))) by
@@ -227,7 +227,7 @@ lemma hardSphereEdgeDistance_lt_one_of_overlap {k d : Nat} [NeZero k]
   have hactive : activeEdge (hardSphereActiveExact r) e := by
     simpa [activeEdgeFinset] using he
   induction e using Sym2.ind with
-  | h i j =>
+  | mk i j =>
     have htrue : hardSphereActiveExact r s(i, j) = true := hactive.2
     simpa [hardSphereEdgeDistance_mk, hardSphereActiveExact_mk] using
       (of_decide_eq_true htrue)

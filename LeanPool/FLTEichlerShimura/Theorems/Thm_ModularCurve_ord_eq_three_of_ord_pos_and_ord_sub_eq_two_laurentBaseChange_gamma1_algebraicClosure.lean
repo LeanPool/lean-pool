@@ -102,7 +102,7 @@ theorem isDomain_levelN_ring (N : ℕ) [NeZero N] : IsDomain ↥(ModularCurve.Le
     ModularCurve.LevelN.jAnalytic (fun τ => rfl)
   obtain ⟨-, -, -, -, -, hdom⟩ := h
   have : NoZeroDivisors ↥(ModularCurve.LevelN.ring N) := ⟨fun {a b} hab => by
-    have := hdom a b a.2 b.2 (by rw [← Subalgebra.coe_mul, hab]; rfl)
+    have := hdom a b a.property b.property (by rw [← Subalgebra.coe_mul, hab]; rfl)
     rcases this with h0 | h0
     · left; exact Subtype.ext h0
     · right; exact Subtype.ext h0⟩
@@ -185,7 +185,7 @@ private theorem ModularCurve.NoEllAux.keyEQ
   have hσt : ∀ g : K ≃ₐ[ℂ⟮t⟯] K, g t = t := fun g =>
     g.commutes (⟨t, htmem⟩ : ℂ⟮t⟯)
   have hle' : ℂ⟮t⟯ ≤ E :=
-    adjoin_simple_le_iff.mpr (by rw [← hv]; exact v.2)
+    adjoin_simple_le_iff.mpr (by rw [← hv]; exact v.property)
   let rSH : (K ≃ₐ[ℂ⟮t⟯] K) →* (K ≃ₐ[ℂ] K) :=
     { toFun := fun g => g.restrictScalars ℂ
       map_one' := AlgEquiv.ext fun _ => rfl
@@ -200,7 +200,7 @@ private theorem ModularCurve.NoEllAux.keyEQ
   have hrange : σ.range = rSH.range := by
     have hle : σ.range ≤ rSH.range := by
       rintro _ ⟨d, rfl⟩
-      exact ⟨.ofCommutes (σ d).toRingEquiv fun z => hfixL d z z.2, AlgEquiv.ext fun _ => rfl⟩
+      exact ⟨.ofCommutes (σ d).toRingEquiv fun z => hfixL d z z.property, AlgEquiv.ext fun _ => rfl⟩
     refine Subgroup.eq_of_le_of_card_ge hle (le_of_eq ?_)
     show Nat.card rSH.range = Nat.card σ.range
     rw [← Subgroup.index_ker σ, hker, ← hdeg, ← IsGalois.card_aut_eq_finrank]
@@ -208,11 +208,12 @@ private theorem ModularCurve.NoEllAux.keyEQ
   let gmap : {g : K ≃ₐ[ℂ⟮t⟯] K //
         SemilinearAut.ofAlgAut (g.restrictScalars ℂ) • W₀ = W₀} →
       {ψ' : {ψ' : ↥E →ₐ[ℂ] K // ψ' (v) = t} //
-        W₀.restrictAlong ψ'.1 (hint ψ'.1 ψ'.2) = W₀.restrictAlong ψ (hint ψ hψ)} := fun g =>
-    have hψg : (((g.1 : K →ₐ[ℂ⟮t⟯] K).restrictScalars ℂ).comp ψ) (v) = t := by
-      rw [AlgHom.comp_apply, AlgHom.restrictScalars_apply, hψ]; exact hσt g.1
-    ⟨⟨((g.1 : K →ₐ[ℂ⟮t⟯] K).restrictScalars ℂ).comp ψ, hψg⟩,
-      ((h4 ψ _ hψ hψg).mpr ⟨g.1, g.2, rfl⟩).symm⟩
+        W₀.restrictAlong ψ'.val (hint ψ'.val ψ'.property) =
+            W₀.restrictAlong ψ (hint ψ hψ)} := fun g =>
+    have hψg : (((g.val : K →ₐ[ℂ⟮t⟯] K).restrictScalars ℂ).comp ψ) (v) = t := by
+      rw [AlgHom.comp_apply, AlgHom.restrictScalars_apply, hψ]; exact hσt g.val
+    ⟨⟨((g.val : K →ₐ[ℂ⟮t⟯] K).restrictScalars ℂ).comp ψ, hψg⟩,
+      ((h4 ψ _ hψ hψg).mpr ⟨g.val, g.property, rfl⟩).symm⟩
   have hsurj : Function.Surjective gmap := by
     rintro ⟨⟨ψ', hψ'⟩, heq⟩
     obtain ⟨g, hg, rfl⟩ := (h4 ψ ψ' hψ hψ').mp heq.symm
@@ -239,7 +240,7 @@ private theorem ModularCurve.NoEllAux.keyEQ
       exact hTle hzmem
     let E₂ : IntermediateField ℂ⟮t⟯ K := extendScalars hle'
     let ψ₂ : ↥E₂ →ₐ[ℂ⟮t⟯] K :=
-      { ψ.toRingHom with commutes' := fun z => hψfix z z.2 }
+      { ψ.toRingHom with commutes' := fun z => hψfix z z.property }
     have hψ₂ : ∀ e : ↥E, ψ₂ e = ψ e := fun _ => rfl
     let φ' : K →ₐ[ℂ⟮t⟯] K := ψ₂.liftNormal K
     have hφ' : ∀ e : E, φ' (e : K) = ψ e := fun e => AlgHom.liftNormal_commutes ψ₂ K e
@@ -284,7 +285,7 @@ private theorem ModularCurve.NoEllAux.keyEQ
     rintro ⟨g₁, hg₁⟩ ⟨g₂, hg₂⟩ heq
     have hcomp : ((g₁ : K →ₐ[ℂ⟮t⟯] K).restrictScalars ℂ).comp ψ =
         ((g₂ : K →ₐ[ℂ⟮t⟯] K).restrictScalars ℂ).comp ψ :=
-      congrArg (fun e => e.1.1) heq
+      congrArg (fun e => e.val.val) heq
     have hg : g₂⁻¹ * g₁ = 1 := by
       refine hclaim (g₂⁻¹ * g₁) ?_ ?_
       · rw [show (g₂⁻¹ * g₁).restrictScalars ℂ = (g₂.restrictScalars ℂ)⁻¹ * g₁.restrictScalars ℂ

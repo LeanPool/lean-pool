@@ -386,7 +386,7 @@ theorem tendsto_weighted_nonneg {q : ℕ} (hP : PClaim n q) {U : Opens (ComplexM
       simp only [χj, ← Finset.sum_mul, h1, one_mul]
     · simp [χj, image_eq_zero_of_notMem_tsupport hz]
   have hpiece (j : Fin t.card) := tendsto_weighted_ball hP hμf hPμ hF hG
-    (hR _ (htK _ (e.symm j).2)) (hRU _ (htK _ (e.symm j).2)) (hχj j) (hχj0 j) (hχjs j)
+    (hR _ (htK _ (e.symm j).property)) (hRU _ (htK _ (e.symm j).property)) (hχj j) (hχj0 j) (hχjs j)
   have hDc (k : ℕ) := continuousOn_mixedDensity fun i ↦ ((hF.1 i).1 k).1
   have hIk (j : Fin t.card) (k : ℕ) :
       Integrable fun z ↦ χj j z * G k z * mixedDensity (fun i ↦ F i k) z := by

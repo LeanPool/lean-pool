@@ -77,7 +77,7 @@ theorem norm_phaseIntegral_layer_zero_le_one {d : ℕ} (L γ δ : ℝ)
     (LG : LayeredGarden 2) (h0 : ∀ a, LG.layer a = 0) (hp : LG.garden.IsPlain)
     {t s : ℝ} (ht : t ≤ 1) (hs : s ≤ 1) (s₁ s₂ : ℝ)
     (k : GNode LG.garden.tree → Mom d) :
-    ‖phaseIntegral L γ δ LG.garden (kDomain LG (fun b => if b.1.1=0 then t else s) s₁) s₂ k‖ ≤
+    ‖phaseIntegral L γ δ LG.garden (kDomain LG (fun b => if b.val.1=0 then t else s) s₁) s₂ k‖ ≤
       1 := by
   rw [kDomain_eq_cplDom LG h0 hp ht hs s₁, phaseIntegral_cplDom_eq L γ δ hp]
   exact norm_cplB_le_one LG.garden ht hs _

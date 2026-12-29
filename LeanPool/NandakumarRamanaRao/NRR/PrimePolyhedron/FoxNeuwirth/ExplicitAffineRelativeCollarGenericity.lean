@@ -98,7 +98,7 @@ def RequiresMovableGenericityWitness
 /-- Restrict a full assignment to its movable parameter subtype. -/
 noncomputable def movableRestriction
     (base : Assignment hp C) : MovableParameter hp C → Real :=
-  fun q => base q.1
+  fun q => base q.val
 
 /-- A horizontal local facet of an endpoint-fixed collar has nonzero determinant because it is
 literally one of the two supplied stable endpoint facets. -/

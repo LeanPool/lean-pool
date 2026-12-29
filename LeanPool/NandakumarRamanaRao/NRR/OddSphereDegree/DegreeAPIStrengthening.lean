@@ -76,8 +76,7 @@ theorem degreeOfIsoTop_well_defined {n : ℕ} (e e' : SphereTopHomologyIso n)
         = RingHom.id ℤ := Subsingleton.elim _ _
   have h := RingHom.ext_iff.mp key
     (degreeRingEquivOfIso _ e' (.of ((singularHomologyℤ n).map g)))
-  rw [RingHom.comp_apply, RingHom.id_apply, RingEquiv.toRingHom_eq_coe,
-    RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, RingEquiv.coe_toRingHom,
+  rw [RingHom.comp_apply, RingHom.id_apply, RingEquiv.coe_toRingHom, RingEquiv.coe_toRingHom,
     RingEquiv.symm_apply_apply, degreeRingEquivOfIso_apply,
     degreeRingEquivOfIso_apply] at h
   exact h

@@ -72,7 +72,7 @@ private theorem depCoord_eq_smul_of_pos {V : Type*} [AddCommGroup V] [Module ℝ
     {i j : ι} (hi : ∀ z ∈ (L : Set (ι → ℝ)), z i = 0) (hj : ∀ z ∈ (L : Set (ι → ℝ)), z j = 0)
     (hγ : depCoord ν i ≠ 0) : depCoord ν j = (p j / p i) • depCoord ν i := by
   obtain ⟨z0, hz0⟩ := hne
-  have hz0K : z0 ∈ depBody ν := L.isFaceOf.isExtreme.1 hz0
+  have hz0K : z0 ∈ depBody ν := L.isFaceOf.isExtreme.subset hz0
   have hrk := Face.rank_eq_finrank_vectorSpan_add_one L ⟨z0, hz0⟩
   rw [hL, vectorSpan_depBody hp hpos] at hrk
   set U := vectorSpan ℝ (L : Set (ι → ℝ))
@@ -80,7 +80,7 @@ private theorem depCoord_eq_smul_of_pos {V : Type*} [AddCommGroup V] [Module ℝ
     change vectorSpan ℝ (L : Set (ι → ℝ)) ≤ _
     rw [vectorSpan_def, Submodule.span_le]
     rintro _ ⟨a, ha, b, hb, rfl⟩
-    exact sub_mem_depDir (L.isFaceOf.isExtreme.1 ha) (L.isFaceOf.isExtreme.1 hb)
+    exact sub_mem_depDir (L.isFaceOf.isExtreme.subset ha) (L.isFaceOf.isExtreme.subset hb)
   set N := (LinearMap.ker (depCoord ν i)).map (depDir ν).subtype
   have hUN : U ≤ N := fun t ht ↦ by
     refine ⟨⟨t, hUK ht⟩, ?_, rfl⟩
@@ -209,7 +209,7 @@ theorem mem_or_mem_of_facet (hF : PolytopeSet F)
   obtain ⟨h, c, hc⟩ := (sum_smul_depCoord_eq_zero_iff (nu e) μ).1 hdep
   -- the level sets of the facets through `v`
   have hlev : ∀ m, v ∈ ((e m : Face F) : Set W) → nu e m v = 1 := fun m hm ↦
-    (coe_eq_setOf_facetNormal hF h0 (e m).2 ▸ hm : v ∈ {y ∈ F | nu e m y = 1}).2
+    (coe_eq_setOf_facetNormal hF h0 (e m).property ▸ hm : v ∈ {y ∈ F | nu e m y = 1}).2
   -- `h + c v = 0`
   have hk : h + c • v = 0 := by
     refine hF.eq_zero_of_forall_facet hv (by rw [vectorSpan_eq_top_of_core h0]; trivial) ?_
@@ -222,7 +222,7 @@ theorem mem_or_mem_of_facet (hF : PolytopeSet F)
     have hmj : m ≠ j := fun h ↦ hvj (h ▸ hvm)
     have hμm : μ m = 0 := by simp [hμ, hmi, hmj]
     have h1 : c + nu e m h = 0 := by rw [← hc m, hμm]
-    rw [← hmH, vectorSpan_facet_eq_ker hF h0 (e m).2 ⟨v, hvm⟩]
+    rw [← hmH, vectorSpan_facet_eq_ker hF h0 (e m).property ⟨v, hvm⟩]
     change nu e m (h + c • v) = 0
     rw [map_add, map_smul, hlev m hvm, smul_eq_mul, mul_one, add_comm]
     exact h1
@@ -232,9 +232,9 @@ theorem mem_or_mem_of_facet (hF : PolytopeSet F)
     ring
   -- `ν i v < 1` and `ν j v < 1`, as `v ∉ G i`, `v ∉ G j`
   have hlt : ∀ m, v ∉ ((e m : Face F) : Set W) → 0 < 1 - nu e m v := fun m hm ↦ by
-    have hle := facetNormal_le_one hF h0 (e m).2 v hv.1
+    have hle := facetNormal_le_one hF h0 (e m).property v hv.1
     refine sub_pos.2 (lt_of_le_of_ne hle fun h1 ↦ hm ?_)
-    rw [coe_eq_setOf_facetNormal hF h0 (e m).2]
+    rw [coe_eq_setOf_facetNormal hF h0 (e m).property]
     exact ⟨hv.1, h1⟩
   have h1 := hlt i hvi
   have h2 := hlt j hvj

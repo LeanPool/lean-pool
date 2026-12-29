@@ -57,7 +57,7 @@ theorem coeff_axisPolynomial {n : ℕ} (t : PhaseVar n)
               exact hit (hsub i him)
             rw [Finsupp.notMem_support_iff.mp hi]
             rw [Finsupp.single_apply]
-            simp [Ne.symm hit]
+            simp [hit]
         rw [hm]
         rw [axisPolynomial, MvPolynomial.aeval_monomial]
         rw [Finsupp.prod_single_index (by simp)]
@@ -67,13 +67,13 @@ theorem coeff_axisPolynomial {n : ℕ} (t : PhaseVar n)
         · have hs : Finsupp.single t (m t) ≠ Finsupp.single t N := by
             intro h
             exact hmt (Finsupp.single_injective t h)
-          simp [hmt, hs]
+          simp [Ne.symm hmt, Ne.symm hs]
       · push Not at hsub
         rcases hsub with ⟨i, hi, hit⟩
         have hmne : m ≠ Finsupp.single t N := by
           intro hm
           subst m
-          simp [ Ne.symm hit] at hi
+          simp [hit] at hi
         rw [axisPolynomial, MvPolynomial.aeval_monomial]
         have hz : m.prod
             (fun i e => (if i = t then MvPolynomial.X ()
@@ -83,7 +83,7 @@ theorem coeff_axisPolynomial {n : ℕ} (t : PhaseVar n)
           have hmi : m i ≠ 0 := Finsupp.mem_support_iff.mp hi
           simp [hit, hmi]
         rw [hz, mul_zero]
-        simp [MvPolynomial.coeff_monomial, hmne]
+        simp [MvPolynomial.coeff_monomial, Ne.symm hmne]
   | add p q hp hq =>
       simp [map_add, hp, hq]
 

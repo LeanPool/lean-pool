@@ -84,7 +84,7 @@ theorem exists_config_chart [Nonempty X] :
 theorem locally_secondCountable_subtype {Z : Type*} [TopologicalSpace Z] {C : Set Z}
     (h : ∀ z ∈ C, ∃ U : Set Z, z ∈ U ∧ IsOpen U ∧ SecondCountableTopology U)
     (q : C) : ∃ W : Set C, q ∈ W ∧ IsOpen W ∧ SecondCountableTopology W := by
-  obtain ⟨U, hqU, hUo, hUsc⟩ := h q.1 q.2
+  obtain ⟨U, hqU, hUo, hUsc⟩ := h q.val q.property
   refine ⟨Subtype.val ⁻¹' U, hqU, hUo.preimage continuous_subtypeVal, ?_⟩
   have := hUsc
   exact (Topology.IsEmbedding.subtypeVal.restrictPreimage U).secondCountableTopology
@@ -129,22 +129,22 @@ theorem secondCountable_configY {e : OpenPartialHomeomorph X ℂ}
     refine poincare_volterra
       (locally_secondCountable_subtype fun z _ ↦
         ConjEtale.locally_secondCountable z)
-      (f := fun q : C ↦ ConjEtale.eval q.1)
+      (f := fun q : C ↦ ConjEtale.eval q.val)
       (ConjEtale.continuous_eval.comp continuous_subtypeVal) ?_
     intro q
-    obtain ⟨U, hU, hUdisc⟩ := ConjEtale.eval_discrete_fibers hu hYo hYc hwm hwp hne q.1
+    obtain ⟨U, hU, hUdisc⟩ := ConjEtale.eval_discrete_fibers hu hYo hYc hwm hwp hne q.val
     refine ⟨Subtype.val ⁻¹' U, continuous_subtypeVal.continuousAt.preimage_mem_nhds hU, ?_⟩
     intro w hw heval
-    exact Subtype.ext (hUdisc w.1 hw heval)
+    exact Subtype.ext (hUdisc w.val hw heval)
   -- descend along the restricted projection
-  have hCY : ∀ q : C, ConjEtale.proj q.1 ∈ Y := fun q ↦ q.1.2.1
-  set g : C → Y := fun q ↦ ⟨ConjEtale.proj q.1, hCY q⟩ with hg_def
+  have hCY : ∀ q : C, ConjEtale.proj q.val ∈ Y := fun q ↦ q.val.property.1
+  set g : C → Y := fun q ↦ ⟨ConjEtale.proj q.val, hCY q⟩ with hg_def
   have hgcont : Continuous g :=
     Continuous.subtype_mk
       ((ConjEtale.continuous_proj).comp continuous_subtypeVal) hCY
   have hgsurj : Function.Surjective g := by
     intro y
-    obtain ⟨q, hqC, hqy⟩ := ConjEtale.surjOn_proj_connectedComponent hu hYo hYc q₀ y.2
+    obtain ⟨q, hqC, hqy⟩ := ConjEtale.surjOn_proj_connectedComponent hu hYo hYc q₀ y.property
     exact ⟨⟨q, hqC⟩, Subtype.ext hqy⟩
   have hgopen : IsOpenMap g := by
     intro T hT
@@ -154,7 +154,7 @@ theorem secondCountable_configY {e : OpenPartialHomeomorph X ℂ}
       ext y
       constructor
       · rintro ⟨q, hq, rfl⟩
-        exact ⟨q.1, ⟨hq, q.2⟩, rfl⟩
+        exact ⟨q.val, ⟨hq, q.property⟩, rfl⟩
       · rintro ⟨q, ⟨hqT, hqC⟩, hqy⟩
         exact ⟨⟨q, hqC⟩, hqT, Subtype.ext hqy⟩
     rw [himg]

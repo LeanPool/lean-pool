@@ -215,7 +215,7 @@ theorem weakTendsto_mulBorel {S : ℕ → LocalProductCurrent n U q}
   have hK : IsCompact K := φ.hasCompactSupport
   have hKU : K ⊆ U := φ.tsupport_subset
   have hφ0 : ∀ x ∉ K, φ x = 0 := fun x hx => image_eq_zero_of_notMem_tsupport hx
-  obtain ⟨C, hC0, h₁, h₂⟩ := exists_orderUnit γ.2
+  obtain ⟨C, hC0, h₁, h₂⟩ := exists_orderUnit γ.property
   obtain ⟨M, hM⟩ := exists_traceMeasure_le_of_weakTendsto hS hconv hK hKU
   obtain ⟨Φ, hΦ⟩ : ∃ Φ : ℝ, ∀ x, |φ x| ≤ Φ := by
     obtain ⟨Φ, hΦ⟩ := φ.continuous.bounded_above_of_compact_support φ.hasCompactSupport

@@ -372,7 +372,7 @@ lemma covariance_imaginary_L2_bound (m : ℝ) [Fact (0 < m)] (f : TestFunction�
     simpa [h_re_eq] using h_weight_pull
   -- Plancherel: ∫‖F‖² = ∫‖toComplex fIm‖²
   have h_plancherel : ∫ k, ‖F k‖^2 ∂volume = ∫ x, ‖(toComplex fIm) x‖^2 ∂volume := by
-    simpa [F] using fourier_plancherel_schwartz (toComplex fIm)
+    simp [F]
   -- Pointwise bound: ‖Im f‖ ≤ ‖f‖ ⇒ squares and integrals obey same inequality
   have h_im_pointwise : ∀ x, ‖(toComplex fIm) x‖^2 ≤ ‖f x‖^2 := by
     intro x

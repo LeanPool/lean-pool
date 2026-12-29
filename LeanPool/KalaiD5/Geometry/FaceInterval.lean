@@ -55,7 +55,7 @@ theorem exists_orderIso_Icc_of_coe_eq_empty {X : Set E} {F G : Face X}
     ∃ Ψ : Set.Icc F G ≃o Face (G : Set E),
       ∀ H, ((Ψ H : Face (G : Set E)) : Set E) = ((H : Face X) : Set E) := by
   refine ⟨RelIso.ofSurjective (OrderEmbedding.ofMapLEIff
-    (fun H ↦ (⟨H.1, H.1.isFaceOf.of_subset G.isFaceOf H.2.2⟩ : Face (G : Set E)))
+    (fun H ↦ (⟨H.val, H.val.isFaceOf.of_subset G.isFaceOf H.property.2⟩ : Face (G : Set E)))
     fun _ _ ↦ Iff.rfl) fun K ↦ ⟨⟨G.ofFace K, ?_, K.isFaceOf.isExtreme.subset⟩, rfl⟩,
     fun _ ↦ rfl⟩
   change (F : Set E) ⊆ K
@@ -75,18 +75,19 @@ private theorem exists_orderIso_Icc_inter_hyperplane {X : Set E} (hX : PolytopeS
     ∃ F' G' : Face ((G : Set E) ∩ {x | g x = δ}), F' ≤ G' ∧
       (F' : Set E) = (F : Set E) ∩ {x | g x = δ} ∧
       ∃ Φ : Set.Icc F G ≃o Set.Icc F' G',
-        ∀ H, ((Φ H).1 : Set E) = ((H : Face X) : Set E) ∩ {x | g x = δ} := by
+        ∀ H, ((Φ H).val : Set E) = ((H : Face X) : Set E) ∩ {x | g x = δ} := by
   have hG := G.isFaceOf.polytopeSet hX
   have hface : ∀ H : Set.Icc F G, IsFaceOf ((H : Face X) : Set E) (G : Set E) := fun H ↦
-    H.1.isFaceOf.of_subset G.isFaceOf H.2.2
-  have hvH : ∀ H : Set.Icc F G, v ∈ ((H : Face X) : Set E) := fun H ↦ H.2.1 hvF
+    H.val.isFaceOf.of_subset G.isFaceOf H.property.2
+  have hvH : ∀ H : Set.Icc F G, v ∈ ((H : Face X) : Set E) := fun H ↦ H.property.1 hvF
   let cut : Set.Icc F G → Face ((G : Set E) ∩ {x | g x = δ}) := fun H ↦
     ⟨_, (hface H).inter_convex (convex_hyperplane g.isLinear δ)⟩
   have hmono : ∀ H₁ H₂ : Set.Icc F G, cut H₁ ≤ cut H₂ ↔ H₁ ≤ H₂ := fun H₁ H₂ ↦
     hG.inter_hyperplane_subset_iff hv hδ hW (hface H₁) (hface H₂) (hvH H₁) (hvH H₂)
   refine ⟨cut ⟨F, le_rfl, hFG⟩, cut ⟨G, hFG, le_rfl⟩, (hmono _ _).2 hFG, rfl,
     RelIso.ofSurjective (OrderEmbedding.ofMapLEIff
-      (fun H ↦ ⟨cut H, (hmono _ _).2 H.2.1, (hmono _ _).2 H.2.2⟩) fun H₁ H₂ ↦ hmono H₁ H₂) ?_,
+      (fun H ↦ ⟨cut H, (hmono _ _).2 H.property.1,
+          (hmono _ _).2 H.property.2⟩) fun H₁ H₂ ↦ hmono H₁ H₂) ?_,
     fun _ ↦ rfl⟩
   -- Surjectivity: every face `K'` of the vertex figure is `K ∩ {g = δ}` for a face `K ∋ v` of `G`.
   rintro ⟨K', hFK', hK'G⟩
@@ -122,7 +123,7 @@ theorem PolytopeSet.exists_orderIso_Icc {X : Set E} (hX : PolytopeSet X) {F G : 
         (K' : Set E) = ((H : Face X) : Set E) ∩ {x | g x = δ} →
           K'.rank + 1 = (H : Face X).rank := fun H K' hK' ↦
       (Face.rank_inter_hyperplane_add_one hG hv hδ hW
-        ⟨_, H.1.isFaceOf.of_subset G.isFaceOf H.2.2⟩ K' (H.2.1 hvF.1) hK').trans
+        ⟨_, H.val.isFaceOf.of_subset G.isFaceOf H.property.2⟩ K' (H.property.1 hvF.1) hK').trans
         (Face.rank_eq_of_coe_eq rfl)
     have hF'rk : F'.rank = n := by
       have : F'.rank + 1 = F.rank := hrk ⟨F, le_rfl, hFG⟩ F' hF'
@@ -184,8 +185,9 @@ theorem ncard_Ioo_eq_two {X : Set E} (hX : PolytopeSet X) {F G : Face X} (hFG : 
       have h1 := hΨ (Ψ.symm K)
       rw [Ψ.apply_symm_apply] at h1
       change K.rank = 1 at hK
-      change F < (Ψ.symm K).1 ∧ (Ψ.symm K).1 < G
-      refine ⟨lt_of_le_of_ne (Ψ.symm K).2.1 fun h ↦ ?_, lt_of_le_of_ne (Ψ.symm K).2.2 fun h ↦ ?_⟩
+      change F < (Ψ.symm K).val ∧ (Ψ.symm K).val < G
+      refine ⟨lt_of_le_of_ne (Ψ.symm K).property.1 fun h ↦ ?_,
+          lt_of_le_of_ne (Ψ.symm K).property.2 fun h ↦ ?_⟩
       · rw [← h] at h1
         omega
       · rw [h] at h1
@@ -196,7 +198,8 @@ theorem ncard_Ioo_eq_two {X : Set E} (hX : PolytopeSet X) {F G : Face X} (hFG : 
   refine hY.ncard_rank_eq_one_of_rank_eq_two ?_
   set T : Face Y := ⟨Y, IsFaceOf.self hY.convex⟩
   have hTG : T = Ψ ⟨G, hFG, le_rfl⟩ :=
-    le_antisymm (Ψ.symm_apply_le.1 (Ψ.symm T).2.2) (Ψ ⟨G, hFG, le_rfl⟩).isFaceOf.isExtreme.subset
+    le_antisymm (Ψ.symm_apply_le.1 (Ψ.symm T).property.2) (Ψ ⟨G, hFG,
+        le_rfl⟩).isFaceOf.isExtreme.subset
   have := hΨ ⟨G, hFG, le_rfl⟩
   rw [hTG]
   change (Ψ ⟨G, hFG, le_rfl⟩).rank + F.rank = G.rank at this

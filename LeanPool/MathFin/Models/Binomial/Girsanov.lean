@@ -193,7 +193,7 @@ theorem map_flips_coinFlipMeasure_eq_withDensity (hp0 : 0 < p) (hp : p < 1) (hq 
   have hwq (b : Bool) : 0 ≤ if b then (q : ℝ) else 1 - q := by cases b <;> simp [hq1r]
   have hwp (b : Bool) : 0 ≤ if b then (p : ℝ) else 1 - p := by cases b <;> simp [hp1r.le]
   have hprod : 0 ≤ ∏ i, binomialRN p q (x i) :=
-    prod_nonneg fun i _ ↦ binomialRN_nonneg p.2 hp1r q.2 hq1r (x i)
+    prod_nonneg fun i _ ↦ binomialRN_nonneg p.val_nonneg hp1r q.val_nonneg hq1r (x i)
   rw [← ENNReal.ofReal_prod_of_nonneg fun i _ ↦ hwq (x i),
     ← ENNReal.ofReal_prod_of_nonneg fun i _ ↦ hwp (x i), ← ENNReal.ofReal_mul hprod]
   congr 1

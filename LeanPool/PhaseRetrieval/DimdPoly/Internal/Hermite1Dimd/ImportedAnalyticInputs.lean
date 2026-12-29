@@ -54,7 +54,7 @@ private lemma integral_funUnique_one {E : Type*} [NormedAddCommGroup E] [NormedS
 private theorem sum_Icc_eq_sum_Fin {α : Type*} [AddCommMonoid α]
     (N L : ℕ) (hL : 1 ≤ L) (f : ℕ → α) :
     ∑ n ∈ Finset.Icc N (N + L - 1), f n =
-      ∑ m : Fin L, f (N + m.1) := by
+      ∑ m : Fin L, f (N + m.val) := by
   symm
   apply Finset.sum_nbij (fun (m : Fin L) => N + m.val)
   · intro m _

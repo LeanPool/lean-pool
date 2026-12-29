@@ -411,6 +411,7 @@ theorem evalHom_injective_one (p : ℕ) (hp : p.Prime) :
       show (Int.castRingHom (HeckeAlgebra 1)) (R.coeff d) =
         (R.coeff d) • (1 : HeckeAlgebra 1) from by rw [Int.coe_castRingHom, zsmul_one],
       smul_mul_assoc, one_mul, _root_.smul_apply, Finsupp.single_apply, smul_eq_mul]
+    exact congrArg (R.coeff d * ·) (if_congr eq_comm rfl rfl)
   erw [Finset.sum_congr rfl step]
   -- The TDiag condition in the sum is equivalent to d = s
   have hTd : ∀ d, (TDiag (n := 1) (fun _ => p ^ d 0) = D) ↔ d = s := by

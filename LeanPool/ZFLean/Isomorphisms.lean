@@ -690,7 +690,7 @@ noncomputable def uncurrify {A B C : ZFSet} (g : ZFSet)
                 let f := @ᶻg ⟨a, by
                     simp_all
                   ⟩
-                have hf := mem_funs.mp f.2
+                have hf := mem_funs.mp f.property
                 @ᶻf ⟨b, by
                     simp_all
                   ⟩
@@ -710,7 +710,7 @@ theorem currify_of_uncurrify {A B C : ZFSet} (f : ZFSet)
     rw [lambda_ext_iff]
     · intro x hx
       simp_rw [dite_eq_left_of_eq_true (eq_true hx)]
-      rw [lambda_eta (mem_funs.mp (@ᶻf ⟨x, by rwa [is_func_dom_eq hf]⟩).2),
+      rw [lambda_eta (mem_funs.mp (@ᶻf ⟨x, by rwa [is_func_dom_eq hf]⟩).property),
         lambda_ext_iff]
       · intro y hy
         simp_rw [dite_eq_left_of_eq_true (eq_true hy)]

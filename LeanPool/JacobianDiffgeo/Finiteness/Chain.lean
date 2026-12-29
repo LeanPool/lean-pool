@@ -181,15 +181,15 @@ theorem ShrinkChain.nonempty [T2Space X] [CompactSpace X] : Nonempty (ShrinkChai
       Filter.univ_mem
   choose U hUgood hxU hUsubUstar hUcompact using
     fun x : X => exists_chartDisk_closure_basis (x := x) (W := (Ustar x : Set X))
-      ((Ustar x).2.mem_nhds (hxUstar x))
+      ((Ustar x).is_open'.mem_nhds (hxUstar x))
   choose V hVgood hxV hVsubU hVcompact using
     fun x : X => exists_chartDisk_closure_basis (x := x) (W := (U x : Set X))
-      ((U x).2.mem_nhds (hxU x))
+      ((U x).is_open'.mem_nhds (hxU x))
   choose W hWgood hxW hWsubV hWcompact using
     fun x : X => exists_chartDisk_closure_basis (x := x) (W := (V x : Set X))
-      ((V x).2.mem_nhds (hxV x))
+      ((V x).is_open'.mem_nhds (hxV x))
   obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover
-    (fun x : X => (W x : Set X)) (fun x => (W x).2) (by
+    (fun x : X => (W x : Set X)) (fun x => (W x).is_open') (by
       intro x _
       exact mem_iUnion.2 ⟨x, hxW x⟩)
   classical
@@ -317,7 +317,7 @@ theorem resNC1_mapsTo_NZ1 (h : ∀ i, P' i ≤ P i) {f : NC1 T P} (hf : f ∈ NZ
 /-- Restriction of bounded cocycles between same-index levels. -/
 noncomputable def resZ (h : ∀ i, P' i ≤ P i) : NZ1 T P →L[ℂ] NZ1 T P' :=
   ((resNC1 T P P' h).comp (NZ1 T P).subtypeL).codRestrict (NZ1 T P')
-    (fun f => resNC1_mapsTo_NZ1 T P P' h f.2)
+    (fun f => resNC1_mapsTo_NZ1 T P P' h f.property)
 
 /-! ### Forster 14.6(b): the trade subspace `L` and its two Schwartz-cospan projections -/
 
@@ -394,10 +394,10 @@ noncomputable def tradeCompact : tradeSpace T →L[ℂ] NZ1 T T.V :=
       (tradeSpace T).subtypeL)
 
 @[simp] theorem tradePi_apply (x : tradeSpace T) :
-    tradePi T x = x.1.2.1 := rfl
+    tradePi T x = x.val.2.1 := rfl
 
 @[simp] theorem tradeCompact_apply (x : tradeSpace T) :
-    tradeCompact T x = resZ T T.U T.V T.V_le_U x.1.1 := rfl
+    tradeCompact T x = resZ T T.U T.V T.V_le_U x.val.1 := rfl
 
 /- NOTE (resolution of the former `TODO(blocker)`; recorded for future units). The four trade
 declarations above were blocked by what looked like an `IsTopologicalAddGroup`-on-`NZ1`

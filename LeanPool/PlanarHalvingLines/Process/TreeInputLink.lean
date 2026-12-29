@@ -33,7 +33,7 @@ theorem link_A (π : Proc M.N M.Φ (ℕ × ℤ)) (hI : π.toInput = treeInput M 
       sc_eq := fun c => rfl
       wc_eq := fun c => rfl
       dep_le := fun l g => by
-        change (cellA M σ l (M.F.flagSlope g.1)).1 ≤ (cellA M σ (l + 1) (M.F.flagSlope g.1)).1
+        change (cellA M σ l (M.F.flagSlope g.val)).1 ≤ (cellA M σ (l + 1) (M.F.flagSlope g.val)).1
         rw [cellA_flag, cellA_flag]
         exact dpt_mono l g }
 

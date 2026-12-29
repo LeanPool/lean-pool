@@ -56,10 +56,14 @@ noncomputable def projector (S : Submodule 𝕜 (EuclideanSpace 𝕜 n)) : Hermi
     exact h1⟩
 
 theorem projector_add_orthogonal : projector S + projector Sᗮ = 1 := by
-  unfold projector;
-  erw [ Subtype.mk_eq_mk ];
-  ext i j; simp only [ContinuousLinearMap.toLinearMap_comp, Submodule.toLinearMap_subtypeL,
-    Matrix.add_apply, LinearMap.toMatrix_apply, OrthonormalBasis.coe_toBasis,
+  unfold projector
+  apply HermitianMat.ext
+  change
+    (LinearMap.toMatrix (EuclideanSpace.basisFun n 𝕜).toBasis (EuclideanSpace.basisFun n 𝕜).toBasis
+        (S.subtype ∘ₗ S.orthogonalProjectionOnto) +
+      LinearMap.toMatrix (EuclideanSpace.basisFun n 𝕜).toBasis (EuclideanSpace.basisFun n 𝕜).toBasis
+        (Sᗮ.subtype ∘ₗ Sᗮ.orthogonalProjectionOnto)) = (1 : Matrix n n 𝕜)
+  ext i j; simp only [Matrix.add_apply, LinearMap.toMatrix_apply, OrthonormalBasis.coe_toBasis,
     EuclideanSpace.basisFun_apply, LinearMap.coe_comp, Submodule.coe_subtype,
     ContinuousLinearMap.coe_coe, Function.comp_apply,
     Submodule.coe_orthogonalProjectionOnto_apply, OrthonormalBasis.coe_toBasis_repr_apply,

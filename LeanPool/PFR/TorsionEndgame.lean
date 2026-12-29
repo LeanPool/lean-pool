@@ -16,6 +16,7 @@ import LeanPool.ZhangYeungInequality.PFR.Mathlib.Probability.Independence.Basic
 import Mathlib.Algebra.Group.Pointwise.Finset.BigOperators
 import Mathlib.Algebra.Group.Pointwise.Set.Card
 import Mathlib.Combinatorics.Additive.RuzsaCovering
+public import Mathlib.GroupTheory.Complement
 
 /-!
 # Endgame for the Torsion PFR theorem

@@ -87,7 +87,7 @@ private theorem natCard_missing_eq_labelledOmitPairs (hF : PolytopeSet F)
     rw [Set.ext_iff, Finset.ext_iff]
     simp [hlab]
   rw [labelledOmitPairs, ← Nat.card_eq_finsetCard]
-  refine Nat.card_congr (Equiv.ofBijective (fun p ↦ ⟨(lab p.1.1, lab p.1.2), ?_⟩) ⟨?_, ?_⟩)
+  refine Nat.card_congr (Equiv.ofBijective (fun p ↦ ⟨(lab p.val.1, lab p.val.2), ?_⟩) ⟨?_, ?_⟩)
   · obtain ⟨⟨y, y'⟩, hy, hy', hne, hJ⟩ := p
     exact Finset.mem_filter.2 ⟨Finset.mem_product.2 ⟨hlabL y hy, hlabL y' hy'⟩,
       fun h ↦ hne (hinj y hy y' hy' h), (hmiss y y').1 hJ⟩
@@ -230,9 +230,9 @@ private theorem exists_labelled_zeroSet_family_of_image {W : Type*} [AddCommGrou
   let e : Fin n ≃ {G : Face Q // G.rank = finrank ℝ W} :=
     Equiv.ofBijective (fun i ↦ ⟨M.symm (τ i), hrank i⟩) ⟨fun i j h ↦ hτ (M.symm.injective
       (congrArg Subtype.val h)), fun G ↦ by
-        have hG : (M G.1).rank = 4 := by
-          rw [Face.rank_orderIso_apply hQ hX M G.1, G.2, hW]
-        obtain ⟨i, hi⟩ := hτs (M G.1) hG
+        have hG : (M G.val).rank = 4 := by
+          rw [Face.rank_orderIso_apply hQ hX M G.val, G.property, hW]
+        obtain ⟨i, hi⟩ := hτs (M G.val) hG
         exact ⟨i, Subtype.ext (by simp only [hi, OrderIso.symm_apply_apply])⟩⟩
   have hmem : ∀ i y, y ∈ ((e i : Face Q) : Set W) ↔ T y ∈ (τ i : Set E) := fun i y ↦ Iff.rfl
   have hL' : ∀ s : Finset (Fin n), s ∈ L ↔

@@ -28,7 +28,7 @@ open TTree Set
 /-- **The time domain of a tree with a lone leaf, node by node.** -/
 def treeDomFL (T : TTree) (lp : Option TTree.Path) (s u : ℝ) : Set (TB T → ℝ) :=
   {τ | LoneOK lp s u ∧ ∀ p, 0 < τ p ∧ τ p < u ∧ (∀ q : TB T, q.IsChild p → τ q < τ p) ∧
-    ∀ i : Fin 3, lp = some (p.1 ++ [i]) → s < τ p}
+    ∀ i : Fin 3, lp = some (p.val ++ [i]) → s < τ p}
 
 theorem subLone_eq_some {lp : Option TTree.Path} {i : Fin 3} {q : TTree.Path} :
     subLone lp i = some q ↔ lp = some (i :: q) := by
@@ -46,7 +46,7 @@ theorem treeDomFL_eq : ∀ (T : TTree) (lp : Option TTree.Path) (s u : ℝ),
   | .leaf, lp, s, u => by
     ext τ
     simp only [treeDomFL, treeDomL, Set.mem_ofPred_eq, and_iff_left_iff_imp]
-    exact fun _ p => absurd p.2 (not_mem_branching_leaf _)
+    exact fun _ p => absurd p.property (not_mem_branching_leaf _)
   | .node l m r, lp, s, u => by
     ext τ
     change τ ∈ treeDomFL (.node l m r) lp s u ↔
@@ -69,7 +69,7 @@ theorem treeDomFL_eq : ∀ (T : TTree) (lp : Option TTree.Path) (s u : ℝ),
       have hsubt : ∀ i : Fin 3, restrT i τ ∈
           treeDomFL (tchild (TTree.node l m r) i) (subLone lp i) s (tRoot τ) := by
         intro i
-        refine ⟨fun hs => ?_, fun q => ⟨(h _).1, hbelow i q.1 _, fun q' ⟨k, hk⟩ =>
+        refine ⟨fun hs => ?_, fun q => ⟨(h _).1, hbelow i q.val _, fun q' ⟨k, hk⟩ =>
           (h _).2.2.1 _ ⟨k, ?_⟩,
           fun k hk => (h _).2.2.2 k ?_⟩⟩
         · rw [subLone_eq_some] at hs
@@ -89,9 +89,9 @@ theorem treeDomFL_eq : ∀ (T : TTree) (lp : Option TTree.Path) (s u : ℝ),
       refine ⟨hL, ?_⟩
       rintro ⟨_ | ⟨i, p'⟩, hp⟩
       · refine ⟨h0, hu, fun q ⟨k, hk⟩ => ?_, fun k hk => ?_⟩
-        · have hk' : q.1 = k :: [] := by simpa using hk
+        · have hk' : q.val = k :: [] := by simpa using hk
           have hq0 : ([] : TTree.Path) ∈ (tchild (TTree.node l m r) k).branching :=
-            (cons_mem_branching_node l m r k []).1 (hk' ▸ q.2)
+            (cons_mem_branching_node l m r k []).1 (hk' ▸ q.property)
           have := (hsubt k).2 ⟨[], hq0⟩
           have e : q = TB.sub l m r k ⟨[], hq0⟩ := Subtype.ext hk'
           rw [e]
@@ -101,9 +101,9 @@ theorem treeDomFL_eq : ∀ (T : TTree) (lp : Option TTree.Path) (s u : ℝ),
           (cons_mem_branching_node l m r i p').1 hp
         have hh := (hsubt i).2 ⟨p', hp'⟩
         refine ⟨hh.1, hh.2.1.trans hu, fun q ⟨k, hk⟩ => ?_, fun k hk => hh.2.2.2 k ?_⟩
-        · have hk' : q.1 = i :: (p' ++ [k]) := by simpa using hk
+        · have hk' : q.val = i :: (p' ++ [k]) := by simpa using hk
           have hq0 : p' ++ [k] ∈ (tchild (TTree.node l m r) i).branching :=
-            (cons_mem_branching_node l m r i _).1 (hk' ▸ q.2)
+            (cons_mem_branching_node l m r i _).1 (hk' ▸ q.property)
           have e : q = TB.sub l m r i ⟨p' ++ [k], hq0⟩ := Subtype.ext hk'
           rw [e]
           exact hh.2.2.1 ⟨p' ++ [k], hq0⟩ ⟨k, rfl⟩

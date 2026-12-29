@@ -55,7 +55,7 @@ namespace BarredPermutation
 
 /-- Number of bars strictly before the rank of a label.  This is the zero-based block number. -/
 def blockIndex (c : BarredPermutation p) (i : Fin p) : ℕ :=
-  (c.bars.filter fun k => k.1 < (c.rank i).1).card
+  (c.bars.filter fun k => k.val < (c.rank i).val).card
 
 /-- Two labels lie on the same vertical line in the represented stratum. -/
 def SameBlock (c : BarredPermutation p) (i j : Fin p) : Prop :=
@@ -157,8 +157,8 @@ def IsFace (a b : BarredPermutation p) : Prop :=
   (∀ i j, a.blockIndex i ≤ a.blockIndex j →
       b.blockIndex i ≤ b.blockIndex j) ∧
   (∀ i j, a.SameBlock i j →
-      ((a.rank i).1 < (a.rank j).1 ↔
-        (b.rank i).1 < (b.rank j).1)) ∧
+      ((a.rank i).val < (a.rank j).val ↔
+        (b.rank i).val < (b.rank j).val)) ∧
   a.dualDimension ≤ b.dualDimension
 
 theorem isFace_refl (a : BarredPermutation p) :

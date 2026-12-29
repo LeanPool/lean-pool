@@ -111,8 +111,8 @@ theorem lps_kineticEnergy_hasWeakDerivOn {c d : ℝ}
   -- product-coordinate components and their zero extensions
   let V : Fin 3 → Vec3 × ℝ → ℝ := fun i q => v (parabolicHomeomorph.symm q) i
   let G : Fin 3 → Vec3 × ℝ → ℝ := fun i q => Dtv (parabolicHomeomorph.symm q) i
-  have hV (i : Fin 3) : MemLp (V i) 2 ν := (memLp_pi_iff.1 (lps_memLp_slab_to_prod hv)) i
-  have hG (i : Fin 3) : MemLp (G i) 2 ν := (memLp_pi_iff.1 (lps_memLp_slab_to_prod hDtv)) i
+  have hV (i : Fin 3) : MemLp (V i) 2 ν := (memLp_pi_iff.1 (lps_memLp_slab_to_prod_of_memLp hv)) i
+  have hG (i : Fin 3) : MemLp (G i) 2 ν := (memLp_pi_iff.1 (lps_memLp_slab_to_prod_of_memLp hDtv)) i
   have hW (i : Fin 3) : MemLp (P.indicator (V i)) 2 volume :=
     (memLp_indicator_iff_restrict hPm.nullMeasurableSet).2 (by rw [hPν]; exact hV i)
   have hT (i : Fin 3) : MemLp (P.indicator (G i)) 2 volume :=

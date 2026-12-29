@@ -83,7 +83,7 @@ theorem chargeSum_add_finsum_vertexSurplus_add_finsum_toricG2_le_three_mul
       | h G =>
         obtain ⟨hG, h4⟩ := polytopeSet_facet hX G
         have h2 := two_mul_ncard_facet_le hX hfull hc h5 G
-        have hv : vertexSurplus (G.1 : Set E) ≤ 3 := by unfold vertexSurplus; omega
+        have hv : vertexSurplus (G.val : Set E) ≤ 3 := by unfold vertexSurplus; omega
         have hid := hG.toricG2_eq_of_finrank_eq_four h4
         have hg0 := hG.toricG2_nonneg (by omega)
         have hcap := hG.two_mul_toricG2_le_flagDefect_of_eight h4 hv

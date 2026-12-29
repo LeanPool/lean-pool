@@ -311,24 +311,25 @@ namespace PolytopeSet
 (surjectivity is `Face.rank_eq_one_iff`). -/
 noncomputable def extremePointsEquivRankOne (hP : PolytopeSet P) :
     Set.extremePoints ℝ P ≃ {G : Face P // G.rank = 1} :=
-  Equiv.ofBijective (fun v ↦ ⟨Face.ofExtremePoint v.2, Face.rank_ofExtremePoint v.2⟩)
+  Equiv.ofBijective (fun v ↦ ⟨Face.ofExtremePoint v.property, Face.rank_ofExtremePoint v.property⟩)
     ⟨fun v w h ↦ Subtype.ext (singleton_eq_singleton_iff.1
-        (congrArg (fun G : {G : Face P // G.rank = 1} ↦ (G.1 : Set E)) h)),
+        (congrArg (fun G : {G : Face P // G.rank = 1} ↦ (G.val : Set E)) h)),
       fun G ↦ by
-        obtain ⟨v, hv, hG⟩ := (Face.rank_eq_one_iff hP G.1).1 G.2
+        obtain ⟨v, hv, hG⟩ := (Face.rank_eq_one_iff hP G.val).1 G.property
         exact ⟨⟨v, hv⟩, Subtype.ext (SetLike.coe_injective hG.symm)⟩⟩
 
 /-- `extremePointsEquivRankOne` sends a vertex `v` to the face `{v}`. -/
 @[simp]
 theorem extremePointsEquivRankOne_apply_coe (hP : PolytopeSet P)
-    (v : Set.extremePoints ℝ P) : (hP.extremePointsEquivRankOne v).1 = Face.ofExtremePoint v.2 :=
+    (v : Set.extremePoints ℝ P) : (hP.extremePointsEquivRankOne v).val =
+        Face.ofExtremePoint v.property :=
   rfl
 
 /-- A face of rank `1` of a polytope is the singleton of the vertex it corresponds to under
 `extremePointsEquivRankOne`. -/
 theorem coe_extremePointsEquivRankOne_symm_apply (hP : PolytopeSet P)
     (G : {G : Face P // G.rank = 1}) :
-    (G.1 : Set E) = {((hP.extremePointsEquivRankOne.symm G : Set.extremePoints ℝ P) : E)} := by
+    (G.val : Set E) = {((hP.extremePointsEquivRankOne.symm G : Set.extremePoints ℝ P) : E)} := by
   conv_lhs => rw [← hP.extremePointsEquivRankOne.apply_symm_apply G]
   rfl
 

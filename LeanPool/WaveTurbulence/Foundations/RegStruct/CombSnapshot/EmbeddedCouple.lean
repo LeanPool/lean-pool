@@ -26,10 +26,10 @@ variable {w : ℕ} {tree : Fin w → TTree} {G : Garden w}
 
 /-- The actual subtree at a valid forest node, obtained from proved extraction existence. -/
 @[expose] noncomputable def nodeSubtree (a : GNode tree) : TTree :=
-  Classical.choose ((subtree_exists_iff (tree a.1.1) a.1.2).mpr a.2)
+  Classical.choose ((subtree_exists_iff (tree a.val.1) a.val.2).mpr a.property)
 
-theorem nodeSubtree_spec (a : GNode tree) : subtree (tree a.1.1) a.1.2 = some (nodeSubtree a) :=
-  Classical.choose_spec ((subtree_exists_iff (tree a.1.1) a.1.2).mpr a.2)
+theorem nodeSubtree_spec (a : GNode tree) : subtree (tree a.val.1) a.val.2 = some (nodeSubtree a) :=
+  Classical.choose_spec ((subtree_exists_iff (tree a.val.1) a.val.2).mpr a.property)
 
 /-- Two incomparable rooted subtrees, with their actual source shapes. -/
 @[expose] noncomputable def twoRootSubforest (a b : GNode tree) (hab : a.Incomparable b) :

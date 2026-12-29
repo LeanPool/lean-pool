@@ -366,20 +366,20 @@ private lemma not_gaugePhaseEquiv_of_orthogonal_cyclicSector_traces
       Matrix (Fin (dim k)) (Fin (dim k)) ℂ ≃ₗ[ℂ] cornerSubmodule (P k)}
     (hIntertwine : ∀ k (X : Matrix (Fin (dim k)) (Fin (dim k)) ℂ),
       (φ k (Kraus.transferMap (ι := (Fin m → α)) (n := Fin (dim k))
-          (fun i => (blocks k i)ᴴ) X)).1 =
+          (fun i => (blocks k i)ᴴ) X)).val =
         Kraus.transferMap (ι := (Fin m → α)) (n := Fin D)
-          (fun i => (P k * Kraus.block A m i)ᴴ) ((φ k X).1))
+          (fun i => (P k * Kraus.block A m i)ᴴ) ((φ k X).val))
     (hMul : ∀ k (X Y : Matrix (Fin (dim k)) (Fin (dim k)) ℂ),
-      (φ k (X * Y)).1 = (φ k X).1 * (φ k Y).1)
+      (φ k (X * Y)).val = (φ k X).val * (φ k Y).val)
     (hStar : ∀ k (X : Matrix (Fin (dim k)) (Fin (dim k)) ℂ),
-      (φ k Xᴴ).1 = ((φ k X).1)ᴴ)
+      (φ k Xᴴ).val = ((φ k X).val)ᴴ)
     (hLetter : ∀ k (i : Fin m → α),
-      (φ k (blocks k i)).1 = P k * (Kraus.block A m) i * P k)
+      (φ k (blocks k i)).val = P k * (Kraus.block A m) i * P k)
     {V : (k : Fin m) → Matrix (Fin D) (Fin (dim k)) ℂ}
     (hV_iso : ∀ k, (V k)ᴴ * V k = 1)
     (hV_range : ∀ k, V k * (V k)ᴴ = P k)
     (hEmbed : ∀ k (X : Matrix (Fin (dim k)) (Fin (dim k)) ℂ),
-      (φ k X).1 = V k * X * (V k)ᴴ)
+      (φ k X).val = V k * X * (V k)ᴴ)
     (hNondeg : ∀ k, dim k ≠ 0)
     {u v : Fin m} (_huv : u ≠ v) (hdim : dim v = dim u)
     (hOrth : P u * P v = 0) :
@@ -397,14 +397,14 @@ private lemma not_gaugePhaseEquiv_of_orthogonal_cyclicSector_traces
       V u * blocks u i * (V u)ᴴ = P u * (Kraus.block A m) i * P u := by
     intro i
     calc
-      V u * blocks u i * (V u)ᴴ = (φ u (blocks u i)).1 := by
+      V u * blocks u i * (V u)ᴴ = (φ u (blocks u i)).val := by
         exact (hEmbed u (blocks u i)).symm
       _ = P u * (Kraus.block A m) i * P u := hLetter u i
   have hCorner_v : ∀ i : (Fin m → α),
       V v * blocks v i * (V v)ᴴ = P v * (Kraus.block A m) i * P v := by
     intro i
     calc
-      V v * blocks v i * (V v)ᴴ = (φ v (blocks v i)).1 := by
+      V v * blocks v i * (V v)ᴴ = (φ v (blocks v i)).val := by
         exact (hEmbed v (blocks v i)).symm
       _ = P v * (Kraus.block A m) i * P v := hLetter v i
   -- The gauge-phase relation gives a nonzero vector in the `(u,v)` corner; the
@@ -463,20 +463,20 @@ lemma sectorBlocks_not_gaugePhaseEquiv_of_ne
         mpv (blocks k) σ = (P k * Kraus.evalWord (Kraus.block A m) (List.ofFn σ)).trace)
     (hIntertwine : ∀ k (X : Matrix (Fin (dim k)) (Fin (dim k)) ℂ),
       (φ k (Kraus.transferMap (ι := (Fin m → α)) (n := Fin (dim k))
-          (fun i => (blocks k i)ᴴ) X)).1 =
+          (fun i => (blocks k i)ᴴ) X)).val =
         Kraus.transferMap (ι := (Fin m → α)) (n := Fin D)
-          (fun i => (P k * Kraus.block A m i)ᴴ) ((φ k X).1))
+          (fun i => (P k * Kraus.block A m i)ᴴ) ((φ k X).val))
     (hMul : ∀ k (X Y : Matrix (Fin (dim k)) (Fin (dim k)) ℂ),
-      (φ k (X * Y)).1 = (φ k X).1 * (φ k Y).1)
+      (φ k (X * Y)).val = (φ k X).val * (φ k Y).val)
     (hStar : ∀ k (X : Matrix (Fin (dim k)) (Fin (dim k)) ℂ),
-      (φ k Xᴴ).1 = ((φ k X).1)ᴴ)
+      (φ k Xᴴ).val = ((φ k X).val)ᴴ)
     (hLetter : ∀ k (i : Fin m → α),
-      (φ k (blocks k i)).1 = P k * (Kraus.block A m) i * P k)
+      (φ k (blocks k i)).val = P k * (Kraus.block A m) i * P k)
     {V : (k : Fin m) → Matrix (Fin D) (Fin (dim k)) ℂ}
     (hV_iso : ∀ k, (V k)ᴴ * V k = 1)
     (hV_range : ∀ k, V k * (V k)ᴴ = P k)
     (hEmbed : ∀ k (X : Matrix (Fin (dim k)) (Fin (dim k)) ℂ),
-      (φ k X).1 = V k * X * (V k)ᴴ)
+      (φ k X).val = V k * X * (V k)ᴴ)
     (hNondeg : ∀ k, dim k ≠ 0)
     {u v : Fin m} (huv : u ≠ v) (hdim : dim u = dim v) :
     ¬ GaugePhaseEquiv
@@ -525,20 +525,20 @@ private theorem sectorOverlap_tendsto_delta_of_cyclicSectorDecomp
         mpv (blocks k) σ = (P k * Kraus.evalWord (Kraus.block A m) (List.ofFn σ)).trace)
     (hIntertwine : ∀ k (X : Matrix (Fin (dim k)) (Fin (dim k)) ℂ),
       (φ k (Kraus.transferMap (ι := (Fin m → α)) (n := Fin (dim k))
-          (fun i => (blocks k i)ᴴ) X)).1 =
+          (fun i => (blocks k i)ᴴ) X)).val =
         Kraus.transferMap (ι := (Fin m → α)) (n := Fin D)
-          (fun i => (P k * Kraus.block A m i)ᴴ) ((φ k X).1))
+          (fun i => (P k * Kraus.block A m i)ᴴ) ((φ k X).val))
     (hMul : ∀ k (X Y : Matrix (Fin (dim k)) (Fin (dim k)) ℂ),
-      (φ k (X * Y)).1 = (φ k X).1 * (φ k Y).1)
+      (φ k (X * Y)).val = (φ k X).val * (φ k Y).val)
     (hStar : ∀ k (X : Matrix (Fin (dim k)) (Fin (dim k)) ℂ),
-      (φ k Xᴴ).1 = ((φ k X).1)ᴴ)
+      (φ k Xᴴ).val = ((φ k X).val)ᴴ)
     (hLetter : ∀ k (i : Fin m → α),
-      (φ k (blocks k i)).1 = P k * (Kraus.block A m) i * P k)
+      (φ k (blocks k i)).val = P k * (Kraus.block A m) i * P k)
     {V : (k : Fin m) → Matrix (Fin D) (Fin (dim k)) ℂ}
     (hV_iso : ∀ k, (V k)ᴴ * V k = 1)
     (hV_range : ∀ k, V k * (V k)ᴴ = P k)
     (hEmbed : ∀ k (X : Matrix (Fin (dim k)) (Fin (dim k)) ℂ),
-      (φ k X).1 = V k * X * (V k)ᴴ)
+      (φ k X).val = V k * X * (V k)ᴴ)
     (hNondeg : ∀ k, dim k ≠ 0)
     (u v : Fin m) :
     Tendsto
@@ -634,20 +634,20 @@ private theorem blockTensor_selfOverlap_tendsto_of_cyclicSectorDecomp
         mpv (blocks k) σ = (P k * Kraus.evalWord (Kraus.block A m) (List.ofFn σ)).trace)
     (hIntertwine : ∀ k (X : Matrix (Fin (dim k)) (Fin (dim k)) ℂ),
       (φ k (Kraus.transferMap (ι := (Fin m → α)) (n := Fin (dim k))
-          (fun i => (blocks k i)ᴴ) X)).1 =
+          (fun i => (blocks k i)ᴴ) X)).val =
         Kraus.transferMap (ι := (Fin m → α)) (n := Fin D)
-          (fun i => (P k * Kraus.block A m i)ᴴ) ((φ k X).1))
+          (fun i => (P k * Kraus.block A m i)ᴴ) ((φ k X).val))
     (hMul : ∀ k (X Y : Matrix (Fin (dim k)) (Fin (dim k)) ℂ),
-      (φ k (X * Y)).1 = (φ k X).1 * (φ k Y).1)
+      (φ k (X * Y)).val = (φ k X).val * (φ k Y).val)
     (hStar : ∀ k (X : Matrix (Fin (dim k)) (Fin (dim k)) ℂ),
-      (φ k Xᴴ).1 = ((φ k X).1)ᴴ)
+      (φ k Xᴴ).val = ((φ k X).val)ᴴ)
     (hLetter : ∀ k (i : Fin m → α),
-      (φ k (blocks k i)).1 = P k * (Kraus.block A m) i * P k)
+      (φ k (blocks k i)).val = P k * (Kraus.block A m) i * P k)
     {V : (k : Fin m) → Matrix (Fin D) (Fin (dim k)) ℂ}
     (hV_iso : ∀ k, (V k)ᴴ * V k = 1)
     (hV_range : ∀ k, V k * (V k)ᴴ = P k)
     (hEmbed : ∀ k (X : Matrix (Fin (dim k)) (Fin (dim k)) ℂ),
-      (φ k X).1 = V k * X * (V k)ᴴ)
+      (φ k X).val = V k * X * (V k)ᴴ)
     (hNondeg : ∀ k, dim k ≠ 0) :
     Tendsto
       (fun k => mpvOverlap (α := (Fin m → α))

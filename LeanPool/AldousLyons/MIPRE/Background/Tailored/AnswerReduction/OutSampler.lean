@@ -69,7 +69,7 @@ def ldDirect : DirectSampler 3 LIDT.CL.Ty :=
 side by side. -/
 def arTyped {ℓ : ℕ} (S : CL.Sampler (ℓ + 1)) :
     TypedSampler (max (ℓ + 1) 3) (Role × LIDT.CL.Ty) :=
-  TypedSampler.prodDirect (oracleSampler S) (R.ldDirect lam mu sigma) (max (ℓ + 1) 3) (by omega)
+  TypedSampler.prodDirect (oracleSampler S) (R.ldDirect lam mu sigma) (max (ℓ + 1) 3)
     (le_max_left _ _) (le_max_right _ _)
 
 /-- **The typed sampler's CL functions are the answer-reduced family.** -/

@@ -91,19 +91,20 @@ private theorem ncard_diff_le_of_cut (hX : PolytopeSet X) (C : Face X) (μ : Mod
     exact Nat.zero_le _
   have hconn : G.Connected := by
     have : Nonempty W := ⟨⟨w, hw⟩⟩
-    exact ⟨fun a b ↦ hpath a b (hX.reflTransGen_isEdge_of_lt μ t a.2.1 b.2.1
-      ((hcut a a.2.1).1 a.2.2) ((hcut b b.2.1).1 b.2.2)) a.2 b.2⟩
+    exact ⟨fun a b ↦ hpath a b (hX.reflTransGen_isEdge_of_lt μ t a.property.1 b.property.1
+      ((hcut a a.property.1).1 a.property.2) ((hcut b b.property.1).1 b.property.2)) a.property
+          b.property⟩
   have hcard := hconn.card_vert_le_card_edgeSet_add_one
   -- each edge of the graph is an edge of `X` disjoint from `C`, and different edges differ
   have hex : ∀ e : G.edgeSet, ∃ F : Face X, F.rank = 2 ∧ Disjoint (F : Set E) (C : Set E) ∧
-      ∀ a b : W, s(a, b) = e.1 → (F : Set E) = segment ℝ (a : E) b := by
+      ∀ a b : W, s(a, b) = e.val → (F : Set E) = segment ℝ (a : E) b := by
     rintro ⟨e, he⟩
     induction e using Sym2.ind with
     | _ a b =>
       obtain ⟨hne, hface⟩ := isEdge_iff_isFaceOf_segment.1 ((SimpleGraph.mem_edgeSet G).1 he)
       refine ⟨⟨_, hface⟩, (Face.rank_eq_two_iff_of_coe_eq_segment _ rfl).2 hne,
-        (C.isFaceOf.disjoint_segment_iff (extremePoints_subset a.2.1)
-          (extremePoints_subset b.2.1)).2 ⟨a.2.2, b.2.2⟩, fun a' b' h ↦ ?_⟩
+        (C.isFaceOf.disjoint_segment_iff (extremePoints_subset a.property.1)
+          (extremePoints_subset b.property.1)).2 ⟨a.property.2, b.property.2⟩, fun a' b' h ↦ ?_⟩
       rcases Sym2.eq_iff.1 h with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
       · rfl
       · exact segment_symm ℝ _ _
@@ -111,14 +112,14 @@ private theorem ncard_diff_le_of_cut (hX : PolytopeSet X) (C : Face X) (μ : Mod
   have hinj : Function.Injective fun e : G.edgeSet ↦
       (⟨f e, hf1 e, hf2 e⟩ : {F : Face X // F.rank = 2 ∧ Disjoint (F : Set E) (C : Set E)}) := by
     rintro ⟨e, he⟩ ⟨e', he'⟩ h
-    have h' : f ⟨e, he⟩ = f ⟨e', he'⟩ := congrArg (fun F ↦ (F.1 : Face X)) h
+    have h' : f ⟨e, he⟩ = f ⟨e', he'⟩ := congrArg (fun F ↦ (F.val : Face X)) h
     induction e using Sym2.ind with
     | _ a b =>
     induction e' using Sym2.ind with
     | _ a' b' =>
     have h1 := hf3 ⟨s(a, b), he⟩ a b rfl
     have h2 := hf3 ⟨s(a', b'), he'⟩ a' b' rfl
-    have h3 : segment ℝ a.1 b.1 = segment ℝ a'.1 b'.1 := by
+    have h3 : segment ℝ a.val b.val = segment ℝ a'.val b'.val := by
       rw [← h1, ← h2, h']
     have h4 := congrArg (Set.extremePoints ℝ) h3
     rw [extremePoints_segment, extremePoints_segment] at h4

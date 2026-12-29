@@ -63,12 +63,12 @@ def PACLearnableWithAdviceRegular
 /-- First m₁ coordinates of a sample of size m₁ + m₂. -/
 def adviceTrainSample {X : Type u} {m₁ m₂ : ℕ}
     (S : Fin (m₁ + m₂) → X × Bool) : Fin m₁ → X × Bool :=
-  fun i => S ⟨i.1, Nat.lt_add_right m₂ i.2⟩
+  fun i => S ⟨i.val, Nat.lt_add_right m₂ i.isLt⟩
 
 /-- Next m₂ coordinates of a sample of size m₁ + m₂. -/
 def adviceValSample {X : Type u} {m₁ m₂ : ℕ}
     (S : Fin (m₁ + m₂) → X × Bool) : Fin m₂ → X × Bool :=
-  fun j => S ⟨m₁ + j.1, Nat.add_lt_add_left j.2 m₁⟩
+  fun j => S ⟨m₁ + j.val, Nat.add_lt_add_left j.isLt m₁⟩
 
 /-- Choose the advice value with minimum validation empirical error. -/
 noncomputable def bestAdvice {X : Type u}
@@ -237,7 +237,7 @@ private lemma pi_cylinder_set_eq {ι : Type*} [Fintype ι]
     (S : Set (∀ _i : {i // p i}, X))
     (_hS : MeasurableSet S) :
     MeasureTheory.Measure.pi (fun _ : ι => D)
-      {xs : ι → X | (fun i : {i // p i} => xs i.1) ∈ S} =
+      {xs : ι → X | (fun i : {i // p i} => xs i.val) ∈ S} =
     MeasureTheory.Measure.pi (fun _ : {i // p i} => D) S := by
   -- Use measurePreserving_piEquivPiSubtypeProd to decompose D^ι into D^{p} × D^{¬p}
   set μ := MeasureTheory.Measure.pi (fun _ : ι => D)
@@ -247,7 +247,7 @@ private lemma pi_cylinder_set_eq {ι : Type*} [Fintype ι]
   have h_mp := MeasureTheory.measurePreserving_piEquivPiSubtypeProd (fun _ : ι => D) p
   -- D^ι = (D^{p} × D^{¬p}) ∘ e⁻¹
   -- {xs | proj xs ∈ S} = e⁻¹ (S ×ˢ univ)
-  have h_eq : {xs : ι → X | (fun i : {i // p i} => xs i.1) ∈ S} =
+  have h_eq : {xs : ι → X | (fun i : {i // p i} => xs i.val) ∈ S} =
       e ⁻¹' (S ×ˢ Set.univ) := by
     ext xs
     simp only [Set.mem_ofPred_eq, Set.mem_preimage, Set.mem_prod, Set.mem_univ, and_true]
@@ -294,7 +294,7 @@ private lemma nat_pair_sample_marginal
     (fun f : {i : Fin N // p i} → X => fun j : Fin n => f (e₁ j)) ⁻¹' Success
   -- Show usedPrefix⁻¹'(Success) = cylinder set for SuccessSub
   have h_eq : (usedPrefix (X := X) m₁ m₂) ⁻¹' Success =
-      {xs : Fin N → X | (fun j : {i : Fin N // p i} => xs j.1) ∈ SuccessSub} := by
+      {xs : Fin N → X | (fun j : {i : Fin N // p i} => xs j.val) ∈ SuccessSub} := by
     ext xs
     simp only [Set.mem_preimage, Set.mem_ofPred_eq, SuccessSub, p, N, n]
     constructor <;> intro h <;> (convert h using 1; rfl)
@@ -629,11 +629,11 @@ private theorem adviceGoodFull_subset_goal {X : Type u} [MeasurableSpace X]
       Equiv.sumPiEquivProdPi, Fin.natAdd]
   have h_composed_fst : ∀ (xs' : Fin (Nat.pair m₁ m₂) → X) (i : Fin m₁),
       (splitUsedEquiv (X := X) m₁ m₂ (usedPrefix (X := X) m₁ m₂ xs')).1 i =
-      xs' ⟨i.1, by have := Nat.left_le_pair m₁ m₂; omega⟩ := by
+      xs' ⟨i.val, by have := Nat.left_le_pair m₁ m₂; omega⟩ := by
     intro xs' i; rw [h_split_fst]; simp [usedPrefix, Fin.castLE, Fin.castAdd]
   have h_composed_snd : ∀ (xs' : Fin (Nat.pair m₁ m₂) → X) (j : Fin m₂),
       (splitUsedEquiv (X := X) m₁ m₂ (usedPrefix (X := X) m₁ m₂ xs')).2 j =
-      xs' ⟨m₁ + j.1, by have := Nat.add_le_pair m₁ m₂; omega⟩ := by
+      xs' ⟨m₁ + j.val, by have := Nat.add_le_pair m₁ m₂; omega⟩ := by
     intro xs' j; rw [h_split_snd]; simp [usedPrefix, Fin.castLE, Fin.natAdd]
   have h_full_hyp : ∀ xs' : Fin (Nat.pair m₁ m₂) → X,
       LA.learnWithAdvice
@@ -708,9 +708,9 @@ theorem advice_elimination (X : Type u) [MeasurableSpace X]
       let m₁ := (Nat.unpair m).1
       let m₂ := (Nat.unpair m).2
       let train : Fin m₁ → X × Bool :=
-        fun i => S ⟨i.1, lt_of_lt_of_le i.2 (Nat.unpair_left_le m)⟩
+        fun i => S ⟨i.val, lt_of_lt_of_le i.isLt (Nat.unpair_left_le m)⟩
       let val : Fin m₂ → X × Bool :=
-        fun j => S ⟨m₁ + j.1, by have := Nat.unpair_add_le m; omega⟩
+        fun j => S ⟨m₁ + j.val, by have := Nat.unpair_add_le m; omega⟩
       let cand := fun a => LA.learnWithAdvice a train
       cand (bestAdvice cand val),
     fun _ => Set.mem_univ _⟩, ?mf, ?pac⟩

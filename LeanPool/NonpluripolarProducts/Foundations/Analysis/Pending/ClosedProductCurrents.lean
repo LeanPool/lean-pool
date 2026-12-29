@@ -266,14 +266,14 @@ def closedTestForm (f g : M → ℝ) (hf : ChartSmooth (n := n) f) (hg : ChartSm
     (k : ℕ) → (Fin k → ClosedRealOneOneForm n M) → testSpace n M (k + 1)
   | 0, _ => ⟨wedgeTwo unitForm (pi11Form (exactPair f g hf hg)),
       wedgeTwo_mem_testSpace unitForm_mem_testSpace (isTypeOneOne_pi11Form _)⟩
-  | k + 1, β => wedgeTestLM (β (Fin.last k)).2.2 (k + 1)
+  | k + 1, β => wedgeTestLM (β (Fin.last k)).property.2 (k + 1)
       (closedTestForm f g hf hg k fun j => β j.castSucc)
 
 theorem closedTestForm_snoc (f g : M → ℝ) (hf : ChartSmooth (n := n) f)
     (hg : ChartSmooth (n := n) g) (k : ℕ) (β : Fin k → ClosedRealOneOneForm n M)
     (γ : ClosedRealOneOneForm n M) :
     closedTestForm f g hf hg (k + 1) (Fin.snoc β γ) =
-      wedgeTestLM γ.2.2 (k + 1) (closedTestForm f g hf hg k β) := by
+      wedgeTestLM γ.property.2 (k + 1) (closedTestForm f g hf hg k β) := by
   rw [closedTestForm]
   simp only [Fin.snoc_last, Fin.snoc_castSucc]
 
@@ -338,7 +338,7 @@ theorem isClosedCurrent_of_tendsto : ∀ {q : ℕ} {ι : Type*} {l : Filter ι} 
 /-- **The wedge of a closed current with a closed `(1,1)`-form is closed.** -/
 theorem IsClosedCurrent.wedge {k : ℕ} {T : ProductCurrent n M (k + 1 + 1)}
     (hT : IsClosedCurrent T) (γ : ClosedRealOneOneForm n M) :
-    IsClosedCurrent (PositiveProductCurrents.wedge γ.2.2 T) := by
+    IsClosedCurrent (PositiveProductCurrents.wedge γ.property.2 T) := by
   intro f g hf hg β
   rw [wedge_apply, ← closedTestForm_snoc]
   exact hT f g hf hg (Fin.snoc β γ)

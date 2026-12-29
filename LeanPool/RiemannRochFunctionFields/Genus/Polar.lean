@@ -149,7 +149,7 @@ theorem polarDivisor_pos {x : K} (hx : x ≠ 0) (hnt : ¬IsAlgebraic k x) :
     · subst hw
       simp only [Finsupp.single_apply, ite_eq_left]
       exact le_rfl
-    · rw [Finsupp.single_apply, ite_eq_right (Ne.symm hw)]
+    · rw [Finsupp.single_apply, ite_eq_right hw]
       exact polarDivisor_nonneg k K x w
   have hle : (placeDegree k K v : ℤ) * (polarDivisor k K x v) ≤
       deg k K (polarDivisor k K x) := by
@@ -601,7 +601,7 @@ theorem finiteDimensional_rationalSubfield {x : K} (hx : Transcendental k x) :
     exact haev p
   -- the inclusion ring hom k[t] →+* N
   let χ : Algebra.adjoin k ({t} : Set K) →+* N :=
-    { toFun := fun a => ⟨a.1, hsub a.1 a.2⟩
+    { toFun := fun a => ⟨a.val, hsub a.val a.property⟩
       map_one' := rfl
       map_mul' := fun _ _ => rfl
       map_zero' := rfl

@@ -75,13 +75,13 @@ theorem continuous_finitePositiveDyadicTailMaxOperator (lam : ℝ) (j : ℤ) (N 
     (f : L0Infinity) : Continuous (finitePositiveDyadicTailMaxOperator lam j N f) := by
   have hm : Continuous (finitePositiveDyadicTailMaxNNNorm lam j N f) :=
     Continuous.finset_sup_apply fun n hn ↦ (continuous_finitePositiveDyadicTail lam j n f).nnNorm
-  exact Complex.continuous_ofReal.comp (continuous_subtypeVal.comp hm)
+  exact Complex.continuous_ofReal.comp (NNReal.continuous_coe.comp hm)
 
 theorem continuous_finiteFullDyadicTailMaxOperator (lam : ℝ) (j : ℤ) (N : ℕ)
     (f : L0Infinity) : Continuous (finiteFullDyadicTailMaxOperator lam j N f) := by
   have hm : Continuous (finiteFullDyadicTailMaxNNNorm lam j N f) :=
     Continuous.finset_sup_apply fun n hn ↦ (continuous_finiteFullDyadicTail lam j n f).nnNorm
-  exact Complex.continuous_ofReal.comp (continuous_subtypeVal.comp hm)
+  exact Complex.continuous_ofReal.comp (NNReal.continuous_coe.comp hm)
 
 theorem locallyIntegrable_finitePositiveDyadicTailMaxOperator (lam : ℝ) (j : ℤ) (N : ℕ)
     (f : L0Infinity) : LocallyIntegrable (finitePositiveDyadicTailMaxOperator lam j N f) volume :=
@@ -102,11 +102,17 @@ theorem norm_fullDyadicTailMax_le_positive_add_reflected
     ‖finiteFullDyadicTailMaxOperator lam j N f x‖ ≤
       ‖finitePositiveDyadicTailMaxOperator lam j N f x‖ +
         ‖reflectedOperator (finitePositiveDyadicTailMaxOperator lam j N) f x‖ := by
-  simpa only [finiteFullDyadicTailMaxOperator, finitePositiveDyadicTailMaxOperator,
-    reflectedOperator, L0Infinity.reflect, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg
-      (NNReal.coe_nonneg _),
-    ← NNReal.coe_add, NNReal.coe_le_coe] using
-    finiteFullDyadicTailMaxNNNorm_le_positive_add_reflect lam j N (memLp_two_L0Infinity f) x
+  simp only [finiteFullDyadicTailMaxOperator, finitePositiveDyadicTailMaxOperator,
+    reflectedOperator]
+  simp only [Complex.norm_real, Real.norm_eq_abs,
+    abs_of_nonneg (NNReal.coe_nonneg _)]
+  change (finiteFullDyadicTailMaxNNNorm lam j N f x : ℝ) ≤
+    (finitePositiveDyadicTailMaxNNNorm lam j N f x : ℝ) +
+      (finitePositiveDyadicTailMaxNNNorm lam j N (fun y ↦ f (-y)) (-x) : ℝ)
+  rw [← NNReal.coe_add]
+  exact NNReal.coe_le_coe.mpr
+    (finiteFullDyadicTailMaxNNNorm_le_positive_add_reflect lam j N
+      (memLp_two_L0Infinity f) x)
 
 /-- The finite full dyadic maximum inherits the positive-half sparse bound
 with exactly a factor two, uniformly in all scale and modulation parameters. -/
@@ -172,14 +178,14 @@ theorem continuous_finitePositiveDyadicSuffixMaxOperator (lam : ℝ) (j : ℤ) (
   have hm : Continuous (finitePositiveDyadicSuffixMaxNNNorm lam j N f) :=
     Continuous.finset_sup_apply fun m hm ↦
       (continuous_finitePositiveDyadicTail lam (j + m) (N - m) f).nnNorm
-  exact Complex.continuous_ofReal.comp (continuous_subtypeVal.comp hm)
+  exact Complex.continuous_ofReal.comp (NNReal.continuous_coe.comp hm)
 
 theorem continuous_finiteFullDyadicSuffixMaxOperator (lam : ℝ) (j : ℤ) (N : ℕ)
     (f : L0Infinity) : Continuous (finiteFullDyadicSuffixMaxOperator lam j N f) := by
   have hm : Continuous (finiteFullDyadicSuffixMaxNNNorm lam j N f) :=
     Continuous.finset_sup_apply fun m hm ↦
       (continuous_finiteFullDyadicTail lam (j + m) (N - m) f).nnNorm
-  exact Complex.continuous_ofReal.comp (continuous_subtypeVal.comp hm)
+  exact Complex.continuous_ofReal.comp (NNReal.continuous_coe.comp hm)
 
 theorem locallyIntegrable_finitePositiveDyadicSuffixMaxOperator (lam : ℝ) (j : ℤ) (N : ℕ)
     (f : L0Infinity) : LocallyIntegrable (finitePositiveDyadicSuffixMaxOperator lam j N f) volume :=
@@ -200,10 +206,17 @@ theorem norm_fullDyadicSuffixMax_le_positive_add_reflected
     ‖finiteFullDyadicSuffixMaxOperator lam j N f x‖ ≤
       ‖finitePositiveDyadicSuffixMaxOperator lam j N f x‖ +
         ‖reflectedOperator (finitePositiveDyadicSuffixMaxOperator lam j N) f x‖ := by
-  simpa only [finiteFullDyadicSuffixMaxOperator, finitePositiveDyadicSuffixMaxOperator,
-    reflectedOperator, L0Infinity.reflect, Complex.norm_real, Real.norm_eq_abs,
-    abs_of_nonneg (NNReal.coe_nonneg _), ← NNReal.coe_add, NNReal.coe_le_coe] using
-    finiteFullDyadicSuffixMaxNNNorm_le_positive_add_reflect lam j N (memLp_two_L0Infinity f) x
+  simp only [finiteFullDyadicSuffixMaxOperator, finitePositiveDyadicSuffixMaxOperator,
+    reflectedOperator]
+  simp only [Complex.norm_real, Real.norm_eq_abs,
+    abs_of_nonneg (NNReal.coe_nonneg _)]
+  change (finiteFullDyadicSuffixMaxNNNorm lam j N f x : ℝ) ≤
+    (finitePositiveDyadicSuffixMaxNNNorm lam j N f x : ℝ) +
+      (finitePositiveDyadicSuffixMaxNNNorm lam j N (fun y ↦ f (-y)) (-x) : ℝ)
+  rw [← NNReal.coe_add]
+  exact NNReal.coe_le_coe.mpr
+    (finiteFullDyadicSuffixMaxNNNorm_le_positive_add_reflect lam j N
+      (memLp_two_L0Infinity f) x)
 
 /-- KL's moving-lower-cutoff maximum, with the exact reflection factor two. -/
 theorem hasSparseOnePBound_fullDyadicSuffixMax

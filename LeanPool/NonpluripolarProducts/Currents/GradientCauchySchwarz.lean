@@ -110,8 +110,8 @@ theorem testForm_sum_smul (a : Fin (n * 2)) (c : Fin (n * 2) → ℝ)
   ext w
   rw [ClosedProductCurrents.eq_vec_two w, testForm_apply]
   simp only [sum_apply, smul_apply,
-    testForm_apply, FunLike.coe_sum, Finset.sum_apply,
-    FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
+    testForm_apply,
+    smul_eq_mul, Finset.mul_sum]
   rw [← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib,
     Finset.sum_div]
   refine Finset.sum_congr rfl fun b _ => ?_

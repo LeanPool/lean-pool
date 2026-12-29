@@ -8774,7 +8774,7 @@ positive tangent direction, so it is counterclockwise. -/
 private lemma isOrientedJordanParametrization_positiveGraphLoop (hab : a < b)
     (hf : ContinuousOn f (Set.Icc a b)) (ha : f a = 0) (hb : f b = 0)
     (hpos : ∀ x ∈ Set.Ioo a b, 0 < f x) :
-    IsOrientedJordanParametrization (by norm_num : (0 : ℝ) ≤ 2)
+    IsOrientedJordanParametrization zero_le_two
       (Set.range (positiveGraphLoop a b f)) true (positiveGraphLoop a b f) := by
   have hL : (0 : ℝ) < b - a := sub_pos.mpr hab
   set θ : Real.Angle := ((-(Real.pi / 2) : ℝ) : Real.Angle) with hθ
@@ -8979,7 +8979,7 @@ end PositiveGraph
 theorem positiveGraphLoop_counterclockwise (a b : ℝ) (hab : a < b) (f : ℝ → ℝ)
     (hf : ContinuousOn f (Set.Icc a b)) (ha : f a = 0) (hb : f b = 0)
     (hpos : ∀ x ∈ Set.Ioo a b, 0 < f x) :
-    IsOrientedJordanParametrization (by norm_num : (0 : ℝ) ≤ 2)
+    IsOrientedJordanParametrization zero_le_two
       (Set.range (positiveGraphLoop a b f)) true (positiveGraphLoop a b f) ∧
     jordanInterior (Set.range (positiveGraphLoop a b f)) =
       {p : Point | a < p 0 ∧ p 0 < b ∧ 0 < p 1 ∧ p 1 < f (p 0)} :=

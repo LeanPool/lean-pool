@@ -80,8 +80,8 @@ private lemma exists_alt_ne_zero {C : Set E} (h2 : Module.finrank ℝ (vectorSpa
     have := LinearMap.congr_fun h (b j)
     simp only [LinearMap.comp_apply, Submodule.subtype_apply, Module.Basis.coord_apply,
       Module.Basis.repr_self, Finsupp.single_apply] at this
-    rw [this]
-  refine ⟨A, fun u ↦ by simp [A]; ring, b 0, (b 0).2, b 1, (b 1).2, ?_⟩
+    simp only [this, eq_comm]
+  refine ⟨A, fun u ↦ by simp [A]; ring, b 0, (b 0).property, b 1, (b 1).property, ?_⟩
   have h₁₀ := hb φ₁ 0 0 hφ₁
   have h₁₁ := hb φ₁ 0 1 hφ₁
   have h₂₀ := hb φ₂ 1 0 hφ₂

@@ -58,7 +58,7 @@ theorem support_mapDomain_subtypeVal_subset {B : Set (Sym2 E)} (ω : B →₀ �
   classical
   intro e he
   obtain ⟨e', -, rfl⟩ := Finset.mem_image.1 (Finsupp.mapDomain_support he)
-  exact e'.2
+  exact e'.property
 
 omit [AddCommGroup E] [Module ℝ E] in
 /-- The extension of a nonzero `ω : B →₀ ℝ` by zero to all bars is nonzero. -/
@@ -118,10 +118,10 @@ omit [Module ℝ E] in
 theorem barRow_apply_of_notMem {e : Sym2 E} {p : E} (hp : p ∉ e) : barRow e p = 0 := by
   classical
   induction e using Sym2.ind with
-  | h u v =>
+  | mk u v =>
     rw [Sym2.mem_iff, not_or] at hp
     rw [barRow_mk, add_apply, Finsupp.single_apply, Finsupp.single_apply,
-      ite_eq_right fun h ↦ hp.1 h.symm, ite_eq_right fun h ↦ hp.2 h.symm, add_zero]
+      ite_eq_right hp.1, ite_eq_right hp.2, add_zero]
 
 /-- A combination of rows of bars missing `p` vanishes at `p`. -/
 theorem linearCombination_barRow_apply_of_notMem {f : Sym2 E →₀ ℝ} {p : E}
@@ -137,7 +137,7 @@ theorem linearCombination_barRow_mem_eqLoads {f : Sym2 E →₀ ℝ} {S : Set E}
   refine Submodule.finsuppSum_mem _ _ _ _ fun e he ↦ Submodule.smul_mem _ _ ?_
   have hS := h e (Finsupp.mem_support_iff.2 he)
   induction e using Sym2.ind with
-  | h u v => exact barRow_mem_eqLoads (hS u (Sym2.mem_mk_left u v)) (hS v (Sym2.mem_mk_right u v))
+  | mk u v => exact barRow_mem_eqLoads (hS u (Sym2.mem_mk_left u v)) (hS v (Sym2.mem_mk_right u v))
 
 /-! ### Equilibrium at a vertex with two stressed directions -/
 
@@ -175,7 +175,7 @@ theorem eq_zero_of_support_subset_pair {P : Set E} {x y z : E}
     Finsupp.sum_of_support_subset f hsupp (fun e c ↦ c • barRow e) fun e _ ↦ zero_smul ℝ _,
     Finset.sum_pair hne] at h0
   simp only [add_apply, smul_apply, barRow_mk, Finsupp.single_apply, ite_true,
-    ite_eq_right hxy.symm, ite_eq_right hxz.symm, add_zero] at h0
+    ite_eq_right hxy, ite_eq_right hxz, add_zero] at h0
   obtain ⟨h1, h2⟩ := eq_zero_of_smul_sub_add_smul_sub hy hz hx hyz hxy.symm hxz.symm h0
   ext e
   by_contra he

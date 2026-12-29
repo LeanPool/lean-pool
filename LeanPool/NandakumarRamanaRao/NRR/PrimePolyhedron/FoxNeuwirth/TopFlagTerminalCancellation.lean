@@ -41,7 +41,7 @@ namespace Simplex
 
 /-- The index of a vertex in a strict chain is bounded by its dual dimension. -/
 theorem index_le_dualDimension (s : Simplex p d) (i : Fin (d + 1)) :
-    i.1 ≤ (s i).dualDimension := by
+    i.val ≤ (s i).dualDimension := by
   induction i using Fin.induction with
   | zero => simp
   | succ i ih =>
@@ -129,7 +129,7 @@ def terminalIndex (hp : Nat.Prime p) : Fin ((p - 2) + 2) :=
     omega⟩
 
 @[simp] theorem terminalIndex_val (hp : Nat.Prime p) :
-    (terminalIndex hp).1 = p - 1 :=
+    (terminalIndex hp).val = p - 1 :=
   rfl
 
 /-- The terminal index is the last index of the maximal flag. -/
@@ -155,8 +155,8 @@ noncomputable instance (hp : Nat.Prime p) (target : Simplex p (p - 2)) :
 theorem terminalSource_castSucc
     (hp : Nat.Prime p) (target : Simplex p (p - 2))
     (u : TerminalSource hp target) (i : Fin ((p - 2) + 1)) :
-    u.1 i.castSucc = target i := by
-  have h : u.1.restrict (FaceMap.delete (terminalIndex hp)) i = target i := by rw [u.2]
+    u.val i.castSucc = target i := by
+  have h : u.val.restrict (FaceMap.delete (terminalIndex hp)) i = target i := by rw [u.property]
   rw [Simplex.restrict_apply] at h
   simpa [terminalIndex_eq_last hp, FaceMap.delete] using h
 
@@ -164,10 +164,10 @@ theorem terminalSource_castSucc
 theorem terminalSource_last_dualDimension
     (hp : Nat.Prime p) (target : Simplex p (p - 2))
     (u : TerminalSource hp target) :
-    (u.1 (Fin.last ((p - 2) + 1))).dualDimension = p - 1 := by
+    (u.val (Fin.last ((p - 2) + 1))).dualDimension = p - 1 := by
   apply Nat.le_antisymm
   · exact dualDimension_le_top hp.pos _
-  · have hlow := Simplex.index_le_dualDimension u.1 (Fin.last ((p - 2) + 1))
+  · have hlow := Simplex.index_le_dualDimension u.val (Fin.last ((p - 2) + 1))
     simp only [Fin.val_last] at hlow
     have := hp.two_le
     omega
@@ -178,7 +178,7 @@ theorem terminalSource_target_last_dualDimension
     (u : TerminalSource hp target) :
     (target (Fin.last (p - 2))).dualDimension = p - 2 := by
   have hlow := Simplex.index_le_dualDimension target (Fin.last (p - 2))
-  have hface := u.1.properFace
+  have hface := u.val.properFace
     (Fin.castSucc_lt_last (n := (p - 2) + 1) (Fin.last (p - 2)))
   have htop := terminalSource_last_dualDimension hp target u
   have hinit := terminalSource_castSucc hp target u (Fin.last (p - 2))
@@ -192,12 +192,12 @@ noncomputable def terminalSourceToTopExtension
     (hp : Nat.Prime p) (target : Simplex p (p - 2))
     (u : TerminalSource hp target) :
     FoxNeuwirth.TopExtension (target (Fin.last (p - 2))) := by
-  let c : BarredPermutation p := u.1 (Fin.last ((p - 2) + 1))
+  let c : BarredPermutation p := u.val (Fin.last ((p - 2) + 1))
   have hcdim : c.dualDimension = p - 1 :=
     terminalSource_last_dualDimension hp target u
   have hctop : c.IsTop := isTop_of_dualDimension_eq_top hp.pos c hcdim
   refine ⟨⟨c, hctop⟩, ?_⟩
-  have hface := u.1.properFace
+  have hface := u.val.properFace
     (Fin.castSucc_lt_last (n := (p - 2) + 1) (Fin.last (p - 2)))
   have hinit := terminalSource_castSucc hp target u (Fin.last (p - 2))
   have hfdim := terminalSource_target_last_dualDimension hp target u
@@ -213,22 +213,22 @@ theorem properFace_topExtension
     (ha : (target (Fin.last (p - 2))).dualDimension = p - 2)
     (c : FoxNeuwirth.TopExtension (target (Fin.last (p - 2))))
     (i : Fin ((p - 2) + 1)) :
-    ProperFace (target i) (c.1 : BarredPermutation p) := by
-  have hfacet : ProperFace (target (Fin.last (p - 2))) (c.1 : BarredPermutation p) := by
-    refine ⟨c.2.1, ?_⟩
-    have htop := BarredPermutation.TopCell.dimension hp c.1
+    ProperFace (target i) (c.val : BarredPermutation p) := by
+  have hfacet : ProperFace (target (Fin.last (p - 2))) (c.val : BarredPermutation p) := by
+    refine ⟨c.property.1, ?_⟩
+    have htop := BarredPermutation.TopCell.dimension hp c.val
     have := hp.two_le
     omega
   by_cases hi : i = Fin.last (p - 2)
   · simpa [hi] using hfacet
   · have hilt : i < Fin.last (p - 2) := by
       apply Fin.lt_def.mpr
-      have hi' : i.1 ≠ p - 2 := by
+      have hi' : i.val ≠ p - 2 := by
         intro hval
         apply hi
         apply Fin.ext
         simpa using hval
-      have hiBound := i.2
+      have hiBound := i.isLt
       simp only [Fin.val_last]
       omega
     exact properFace_trans (target.properFace hilt) hfacet
@@ -240,11 +240,11 @@ noncomputable def topExtensionToTerminalSource
     (c : FoxNeuwirth.TopExtension (target (Fin.last (p - 2)))) :
     TerminalSource hp target := by
   let source : Simplex p ((p - 2) + 1) :=
-    Simplex.snoc target (c.1 : BarredPermutation p)
+    Simplex.snoc target (c.val : BarredPermutation p)
       (properFace_topExtension hp target ha c)
   refine ⟨source, ?_⟩
   rw [terminalIndex_eq_last hp]
-  exact Simplex.snoc_restrict_omit_last target (c.1 : BarredPermutation p)
+  exact Simplex.snoc_restrict_omit_last target (c.val : BarredPermutation p)
     (properFace_topExtension hp target ha c)
 
 /-- Terminal source flags are exactly top-cell extensions of the final facet. -/
@@ -306,7 +306,7 @@ the subdivision coefficient is independent of the terminal source. -/
 theorem liftedTerminalChain_eq_of_terminalSource
     (hp : Nat.Prime p) (target : Simplex p (p - 2))
     (u v : TerminalSource hp target) :
-    liftedTerminalChain hp u.1 = liftedTerminalChain hp v.1 := by
+    liftedTerminalChain hp u.val = liftedTerminalChain hp v.val := by
   unfold liftedTerminalChain
   rw [simplicialChain_cast_apply]
   rw [simplicialChain_cast_apply]
@@ -339,7 +339,7 @@ theorem liftedTerminalChain_eq_of_terminalSource
     -- For r'.castSucc: u.1 r'.castSucc = target r' = v.1 r'.castSucc
     -- For r'.succ: either r'.succ = i.castSucc for some i (then same as above)
     -- or r'.succ = Fin.last ((p-2)+1) : Fin p (then both are top cells, barIndicator = 0)
-    have h_u_castSucc : u.1 r'.castSucc = v.1 r'.castSucc := hu_cast.trans hv_cast.symm
+    have h_u_castSucc : u.val r'.castSucc = v.val r'.castSucc := hu_cast.trans hv_cast.symm
     -- For r'.succ, we need to handle two cases
     -- First, check if r' = Fin.last (p-2) : Fin ((p-2)+1)
     by_cases hr' : r' = Fin.last (p - 2)
@@ -347,13 +347,13 @@ theorem liftedTerminalChain_eq_of_terminalSource
       have hr'_last : r'.succ = Fin.last ((p - 2) + 1) := by
         simp only [hr', Fin.succ_last]
       rw [hr'_last]
-      have hcdim : (u.1 (Fin.last ((p - 2) + 1))).dualDimension = p - 1 :=
+      have hcdim : (u.val (Fin.last ((p - 2) + 1))).dualDimension = p - 1 :=
         terminalSource_last_dualDimension hp target u
-      have hctop : (u.1 (Fin.last ((p - 2) + 1))).IsTop := isTop_of_dualDimension_eq_top hp.pos
+      have hctop : (u.val (Fin.last ((p - 2) + 1))).IsTop := isTop_of_dualDimension_eq_top hp.pos
         _ hcdim
-      have hcdim' : (v.1 (Fin.last ((p - 2) + 1))).dualDimension = p - 1 :=
+      have hcdim' : (v.val (Fin.last ((p - 2) + 1))).dualDimension = p - 1 :=
         terminalSource_last_dualDimension hp target v
-      have hctop' : (v.1 (Fin.last ((p - 2) + 1))).IsTop := isTop_of_dualDimension_eq_top hp.pos
+      have hctop' : (v.val (Fin.last ((p - 2) + 1))).IsTop := isTop_of_dualDimension_eq_top hp.pos
         _ hcdim'
       simp only [barIndicator_of_not_mem _ _ (by rw [hctop]; simp), sub_zero,
         barIndicator_of_not_mem _ _ (by rw [hctop']; simp)]
@@ -375,10 +375,10 @@ theorem liftedTerminalChain_eq_of_terminalSource
         ext
         simp only [i, Fin.castSucc_mk]
         rfl
-      have hi_bar_eq : barIndicator (u.1 i.castSucc) k = barIndicator (v.1 i.castSucc) k := by
+      have hi_bar_eq : barIndicator (u.val i.castSucc) k = barIndicator (v.val i.castSucc) k := by
         rw [hi_castSucc_u, hi_castSucc_v]
       have h_castSucc_eq : (Fin.cast hpc r).castSucc = r'.castSucc := rfl
-      have h_castSucc_bar : barIndicator (u.1 (Fin.cast hpc r).castSucc) k = barIndicator (v.1
+      have h_castSucc_bar : barIndicator (u.val (Fin.cast hpc r).castSucc) k = barIndicator (v.val
         (Fin.cast hpc r).castSucc) k := by
         rw [h_castSucc_eq, hu_cast, hv_cast]
       rw [← rsucc_cast_eq, hi_eq.symm]
@@ -390,7 +390,7 @@ theorem deletionCoefficient_terminal_eq_source_sum
     deletionCoefficient hp target (terminalIndex hp) =
       ∑ u : TerminalSource hp target,
         SimplicialChain.faceSign (R := ZMod p) (terminalIndex hp) *
-          ((liftedTerminalChain hp) u.1) := by
+          ((liftedTerminalChain hp) u.val) := by
   classical
   simp only [deletionCoefficient, SimplicialChain.faceContribution]
   rw [← Finset.sum_filter]
@@ -431,28 +431,28 @@ theorem terminalCancellation (hp : Nat.Prime p) : TerminalCancellation hp := by
     have hsum :
         (∑ u : TerminalSource hp target,
           SimplicialChain.faceSign (R := ZMod p) (terminalIndex hp) *
-            ((liftedTerminalChain hp) u.1)) =
+            ((liftedTerminalChain hp) u.val)) =
         ∑ c : FoxNeuwirth.TopExtension a,
           SimplicialChain.faceSign (R := ZMod p) (terminalIndex hp) *
-            ((liftedTerminalChain hp) (e.symm c).1) := by
+            ((liftedTerminalChain hp) (e.symm c).val) := by
       simpa [a, e] using
         (Equiv.sum_comp e.symm
           (fun u : TerminalSource hp target =>
             SimplicialChain.faceSign (R := ZMod p) (terminalIndex hp) *
-              ((liftedTerminalChain hp) u.1))).symm
+              ((liftedTerminalChain hp) u.val))).symm
     rw [hsum]
     have hconst : ∀ c : FoxNeuwirth.TopExtension a,
-        ((liftedTerminalChain hp) (e.symm c).1) =
-        ((liftedTerminalChain hp) (e.symm base).1) := by
+        ((liftedTerminalChain hp) (e.symm c).val) =
+        ((liftedTerminalChain hp) (e.symm base).val) := by
       intro c
       exact liftedTerminalChain_eq_of_terminalSource hp target (e.symm c) (e.symm base)
     simp_rw [hconst]
     rw [show (∑ _c : FoxNeuwirth.TopExtension a,
         SimplicialChain.faceSign (R := ZMod p) (terminalIndex hp) *
-          ((liftedTerminalChain hp) (e.symm base).1)) =
+          ((liftedTerminalChain hp) (e.symm base).val)) =
         (Fintype.card (FoxNeuwirth.TopExtension a) : ZMod p) *
           (SimplicialChain.faceSign (R := ZMod p) (terminalIndex hp) *
-            ((liftedTerminalChain hp) (e.symm base).1)) by simp]
+            ((liftedTerminalChain hp) (e.symm base).val)) by simp]
     rw [topExtension_card_cast_eq_zero hp a]
     simp
   · apply Finset.sum_eq_zero

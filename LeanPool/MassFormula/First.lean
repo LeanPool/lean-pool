@@ -232,7 +232,7 @@ private lemma exists_uniformizer :
       push_cast at h3
       exact h3
     rw [hy', map_mul]
-    exact mul_le_of_le_one_right' (((valuation K).mem_integer_iff _).mp z.2)
+    exact mul_le_of_le_one_right' (((valuation K).mem_integer_iff _).mp z.property)
 
 omit [IsUniformAddGroup K] in
 /-- Any element of the open unit ball has valuation at most that of a given irreducible of
@@ -251,7 +251,7 @@ private lemma valuation_le_of_lt_one {π : 𝒪[K]} (hπ : Irreducible π) {y : 
     push_cast at h3
     exact h3
   rw [hy', map_mul]
-  exact mul_le_of_le_one_right' (((valuation K).mem_integer_iff _).mp z.2)
+  exact mul_le_of_le_one_right' (((valuation K).mem_integer_iff _).mp z.property)
 
 omit [IsUniformAddGroup K] in
 /-- Open balls are open: around any point, the basis ball of the same radius stays inside, by the
@@ -301,7 +301,7 @@ private lemma exists_rep : ∃ rep : 𝓀[K] → K, (∀ κ, rep κ ∈ 𝒪[K])
     (∀ κ κ' : 𝓀[K], valuation K (rep κ - rep κ') < 1 → κ = κ') := by
   have hsurj : Function.Surjective (IsLocalRing.residue 𝒪[K]) := IsLocalRing.residue_surjective
   set sec : 𝓀[K] → 𝒪[K] := Function.surjInv hsurj with hsec
-  refine ⟨fun κ => (sec κ : K), fun κ => (sec κ).2, fun z => ?_, fun κ κ' h => ?_⟩
+  refine ⟨fun κ => (sec κ : K), fun κ => (sec κ).property, fun z => ?_, fun κ κ' h => ?_⟩
   · have : ((z - sec (IsLocalRing.residue 𝒪[K] z) : 𝒪[K]) : K) =
         (z : K) - (sec (IsLocalRing.residue 𝒪[K] z) : K) := by push_cast; ac_rfl
     rw [← this, valuation_lt_one_iff_residue_eq_zero, map_sub,
@@ -658,7 +658,7 @@ private lemma coeff_mem_eisensteinSet {n : ℕ} (hn : 0 < n) {f : Polynomial �
     exact ⟨c, by rw [hb, hc]; ring⟩
   have hv0 : valuation K (algebraMap 𝒪[K] K (f.coeff 0)) = valuation K (π : K) := by
     have hbv : valuation K (b : K) = 1 := by
-      have hble : valuation K (b : K) ≤ 1 := ((valuation K).mem_integer_iff _).mp b.2
+      have hble : valuation K (b : K) ≤ 1 := ((valuation K).mem_integer_iff _).mp b.property
       have hbnl : ¬valuation K (b : K) < 1 := fun hlt =>
         Valuation.Integer.not_isUnit_iff_valuation_lt_one.mpr hlt hbu
       exact le_antisymm hble (not_lt.mp hbnl)
@@ -705,7 +705,7 @@ private lemma exists_isEisenstein_integral_model {n : ℕ} (hn : 0 < n) {a : Fin
       push_cast at h3
       rw [hcoeff 0 hn] at h3
       rw [h3, map_mul, map_pow]
-      exact mul_le_of_le_one_right' (((valuation K).mem_integer_iff _).mp z.2)
+      exact mul_le_of_le_one_right' (((valuation K).mem_integer_iff _).mp z.property)
     have hlb : valuation K (ϖ₀ : K) ≤ valuation K (a ⟨0, hn⟩) := by
       have := h2 (ϖ₀ : K) hϖlt
       rwa [toPoly_coeff_zero hn a] at this
@@ -2487,7 +2487,7 @@ counts of the map sending a root `x` to `K⟮x⟯` on the `n`-element root set, 
 sums them to `n` ([Serre 1978, eq. (3), p.1032; Lemma 1, p.1033][Serre1978]). -/
 theorem tsum_rootCount_of_separable {n : ℕ} (hn : 0 < n) {a : Fin n → K}
     (ha : a ∈ eisensteinSet K n) (hsep : (toPoly a).Separable) :
-    ∑' L : sigma K n, (rootCount L.1 a : ℝ≥0∞) = n := by
+    ∑' L : sigma K n, (rootCount L.val a : ℝ≥0∞) = n := by
   classical
   have hmonic : (toPoly a).Monic := by unfold toPoly; exact shape_monic _
   have hdeg : (toPoly a).natDegree = n := by unfold toPoly; exact shape_natDegree _
@@ -2535,7 +2535,7 @@ theorem tsum_rootCount_of_separable {n : ℕ} (hn : 0 < n) {a : Fin n → K}
       refine ⟨by rw [hS, Multiset.mem_toFinset, Polynomial.mem_aroots]; exact ⟨hne, hyroot⟩, ?_⟩
       have hle : IntermediateField.adjoin K {(y : SeparableClosure K)} ≤ M := by
         rw [IntermediateField.adjoin_le_iff]
-        exact Set.singleton_subset_iff.mpr y.2
+        exact Set.singleton_subset_iff.mpr y.property
       have hrank2 :
           Module.finrank K ↥(IntermediateField.adjoin K {(y : SeparableClosure K)}) = n := by
         have hint : IsIntegral K (y : SeparableClosure K) := ⟨toPoly a, hmonic, hyroot⟩
@@ -2559,15 +2559,15 @@ theorem tsum_rootCount_of_separable {n : ℕ} (hn : 0 < n) {a : Fin n → K}
         (Polynomial.aeval_algHom_apply M.val ((⟨x, hxmem⟩ : ↥M)) (toPoly a)).symm
       exact Subtype.val_injective (by rw [h3, hroot x hxS]; rfl)
   -- collapse the `tsum` to the finite image
-  have hzero : ∀ L : sigma K n, L.1 ∉ T → (rootCount L.1 a : ℝ≥0∞) = 0 := by
+  have hzero : ∀ L : sigma K n, L.val ∉ T → (rootCount L.val a : ℝ≥0∞) = 0 := by
     intro L hLT
-    rw [hfiber L.1 L.2]
+    rw [hfiber L.val L.property]
     norm_cast
     rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
     intro x hxS hadj
     exact hLT (hT ▸ Finset.mem_image.mpr ⟨x, hxS, hadj⟩)
-  have htsum : ∑' L : sigma K n, (rootCount L.1 a : ℝ≥0∞) =
-      ∑ L ∈ T.subtype (· ∈ sigma K n), (rootCount L.1 a : ℝ≥0∞) := by
+  have htsum : ∑' L : sigma K n, (rootCount L.val a : ℝ≥0∞) =
+      ∑ L ∈ T.subtype (· ∈ sigma K n), (rootCount L.val a : ℝ≥0∞) := by
     refine tsum_eq_sum ?_
     intro L hLT'
     refine hzero L fun hLT => hLT' ?_
@@ -2577,7 +2577,7 @@ theorem tsum_rootCount_of_separable {n : ℕ} (hn : 0 < n) {a : Fin n → K}
     intro M hM
     obtain ⟨x, hxS, rfl⟩ := Finset.mem_image.mp (hT ▸ hM)
     exact hmemsigma x hxS
-  have hsum2 : ∑ L ∈ T.subtype (· ∈ sigma K n), (rootCount L.1 a : ℝ≥0∞) =
+  have hsum2 : ∑ L ∈ T.subtype (· ∈ sigma K n), (rootCount L.val a : ℝ≥0∞) =
       ∑ M ∈ T, (rootCount M a : ℝ≥0∞) :=
     Finset.sum_subtype_of_mem (p := fun M => M ∈ sigma K n)
       (fun M => (rootCount M a : ℝ≥0∞)) hTsub
@@ -2606,7 +2606,7 @@ generator coincide), so the root counts over `sigma K n` sum to `n`
 theorem tsum_rootCount (n : ℕ) (hn : 0 < n)
     [MeasurableSpace (Fin n → K)] [BorelSpace (Fin n → K)] :
     ∀ᵐ a ∂((muCoeff K n).restrict (eisensteinSet K n)),
-      ∑' L : sigma K n, (rootCount L.1 a : ℝ≥0∞) = n := by
+      ∑' L : sigma K n, (rootCount L.val a : ℝ≥0∞) = n := by
   rcases Nat.lt_or_ge n 2 with hsmall | h2
   · -- `n = 1`: every Eisenstein polynomial is linear, hence separable
     have h1 : n = 1 := by omega
@@ -2688,7 +2688,7 @@ theorem countable_sigma (n : ℕ) (hn : 0 < n) : (sigma K n).Countable := by
       Set.inter_subset_right, fun b hb => ?_⟩
     have hbeq := hUeq b hb.1
     omega
-  choose O hOopen hOne hOsub hOge using fun L : ↥(sigma K n) => hex L.1 L.2
+  choose O hOopen hOne hOsub hOge using fun L : ↥(sigma K n) => hex L.val L.property
   -- the masses are positive ...
   have hOpos : ∀ L : ↥(sigma K n), muCoeff K n (O L) ≠ 0 := fun L =>
     (hOopen L).measure_ne_zero (muCoeff K n) (hOne L)
@@ -2717,14 +2717,14 @@ theorem countable_sigma (n : ℕ) (hn : 0 < n) : (sigma K n).Countable := by
           refine lintegral_mono_ae ?_
           filter_upwards [tsum_rootCount K n hn] with b hb
           calc ∑ L ∈ s, (O L).indicator 1 b
-              ≤ ∑ L ∈ s, (rootCount L.1 b : ℝ≥0∞) := by
+              ≤ ∑ L ∈ s, (rootCount L.val b : ℝ≥0∞) := by
                 refine Finset.sum_le_sum fun L _ => ?_
                 by_cases hbO : b ∈ O L
                 · rw [Set.indicator_of_mem hbO, Pi.one_apply]
                   exact_mod_cast hOge L b hbO
                 · rw [Set.indicator_of_notMem hbO]
                   exact zero_le
-            _ ≤ ∑' L : sigma K n, (rootCount L.1 b : ℝ≥0∞) := sum_le_tsum s
+            _ ≤ ∑' L : sigma K n, (rootCount L.val b : ℝ≥0∞) := sum_le_tsum s
             _ = (n : ℝ≥0∞) := hb
       _ = (n : ℝ≥0∞) * muCoeff K n (eisensteinSet K n) := setLIntegral_const _ _
   -- a family of positive masses with bounded finite subsums has countable index
@@ -2757,7 +2757,7 @@ that the root counts sum to `n` into an identity between the sum of the
 mass formula, the bound `n - 1 ≤ d L` (`sub_one_le_d`) converting `q ^ n * (1 / q ^ (d L + 1))`
 into `1 / q ^ c L` ([Serre 1978, Theorem 1, p.1031][Serre1978]). -/
 theorem tsum_one_div_q_pow_c (n : ℕ) (hn : 0 < n) :
-    ∑' L : sigma K n, 1 / (q K : ℝ≥0∞) ^ c L.1 = n := by
+    ∑' L : sigma K n, 1 / (q K : ℝ≥0∞) ^ c L.val = n := by
   let : MeasurableSpace (Fin n → K) := borel _
   have : BorelSpace (Fin n → K) := ⟨rfl⟩
   have hQ1 : (1 : ℝ≥0∞) < (q K : ℝ≥0∞) := by exact_mod_cast one_lt_q K
@@ -2769,20 +2769,20 @@ theorem tsum_one_div_q_pow_c (n : ℕ) (hn : 0 < n) :
     ne_top_of_le_ne_top ENNReal.one_ne_top tsub_le_self
   have : Countable (sigma K n) := (countable_sigma K n hn).to_subtype
   -- the summed change-of-variables identity, still carrying the factor `1 - q⁻¹`
-  have key : (∑' L : sigma K n, (q K : ℝ≥0∞)⁻¹ ^ (d L.1 + 1)) * (1 - (q K : ℝ≥0∞)⁻¹) =
+  have key : (∑' L : sigma K n, (q K : ℝ≥0∞)⁻¹ ^ (d L.val + 1)) * (1 - (q K : ℝ≥0∞)⁻¹) =
       (n : ℝ≥0∞) * (q K : ℝ≥0∞)⁻¹ ^ n * (1 - (q K : ℝ≥0∞)⁻¹) := by
     rw [← ENNReal.tsum_mul_right]
-    calc ∑' L : sigma K n, (q K : ℝ≥0∞)⁻¹ ^ (d L.1 + 1) * (1 - (q K : ℝ≥0∞)⁻¹)
+    calc ∑' L : sigma K n, (q K : ℝ≥0∞)⁻¹ ^ (d L.val + 1) * (1 - (q K : ℝ≥0∞)⁻¹)
         = ∑' L : sigma K n,
-            ∫⁻ a in eisensteinSet K n, (rootCount L.1 a : ℝ≥0∞) ∂(muCoeff K n) :=
-          tsum_congr fun L => (lintegral_rootCount K n hn L.1 L.2).symm
+            ∫⁻ a in eisensteinSet K n, (rootCount L.val a : ℝ≥0∞) ∂(muCoeff K n) :=
+          tsum_congr fun L => (lintegral_rootCount K n hn L.val L.property).symm
       _ = ∫⁻ a in eisensteinSet K n,
-            ∑' L : sigma K n, (rootCount L.1 a : ℝ≥0∞) ∂(muCoeff K n) :=
+            ∑' L : sigma K n, (rootCount L.val a : ℝ≥0∞) ∂(muCoeff K n) :=
           -- `f` and `μ` are pinned explicitly: leaving them to unification against
           -- the `aemeasurable_rootCount` terms sends the elaborator into a `whnf` loop
           (lintegral_tsum (μ := (muCoeff K n).restrict (eisensteinSet K n))
-            (f := fun (L : sigma K n) (a : Fin n → K) => (rootCount L.1 a : ℝ≥0∞))
-            fun L => aemeasurable_rootCount K n hn L.1 L.2).symm
+            (f := fun (L : sigma K n) (a : Fin n → K) => (rootCount L.val a : ℝ≥0∞))
+            fun L => aemeasurable_rootCount K n hn L.val L.property).symm
       _ = ∫⁻ _ in eisensteinSet K n, (n : ℝ≥0∞) ∂(muCoeff K n) := by
           refine lintegral_congr_ae ?_
           filter_upwards [tsum_rootCount K n hn] with a ha
@@ -2791,23 +2791,23 @@ theorem tsum_one_div_q_pow_c (n : ℕ) (hn : 0 < n) :
       _ = (n : ℝ≥0∞) * (q K : ℝ≥0∞)⁻¹ ^ n * (1 - (q K : ℝ≥0∞)⁻¹) := by
           rw [muCoeff_eisensteinSet K n hn, mul_assoc]
   -- cancel the factor `1 - q⁻¹`
-  have key2 : ∑' L : sigma K n, (q K : ℝ≥0∞)⁻¹ ^ (d L.1 + 1) =
+  have key2 : ∑' L : sigma K n, (q K : ℝ≥0∞)⁻¹ ^ (d L.val + 1) =
       (n : ℝ≥0∞) * (q K : ℝ≥0∞)⁻¹ ^ n := by
     have h := congrArg (· * (1 - (q K : ℝ≥0∞)⁻¹)⁻¹) key
     simpa [mul_assoc, ENNReal.mul_inv_cancel hfac0 hfactop] using h
   -- multiply through by `q^n`
-  have key3 : ∑' L : sigma K n, (q K : ℝ≥0∞) ^ n * (q K : ℝ≥0∞)⁻¹ ^ (d L.1 + 1) = n := by
+  have key3 : ∑' L : sigma K n, (q K : ℝ≥0∞) ^ n * (q K : ℝ≥0∞)⁻¹ ^ (d L.val + 1) = n := by
     rw [ENNReal.tsum_mul_left, key2, mul_left_comm, ← mul_pow,
       ENNReal.mul_inv_cancel hQ0 hQtop, one_pow, mul_one]
   -- identify the summands termwise, via the bound `n - 1 ≤ d (L)`
   refine Eq.trans (tsum_congr fun L => ?_) key3
-  have hd : n ≤ d L.1 + 1 := by
-    have h := sub_one_le_d K n hn L.1 L.2
+  have hd : n ≤ d L.val + 1 := by
+    have h := sub_one_le_d K n hn L.val L.property
     omega
-  obtain ⟨e, he⟩ : ∃ e, d L.1 + 1 = n + e := ⟨d L.1 + 1 - n, (Nat.add_sub_cancel' hd).symm⟩
-  have hce : c L.1 = e := by
+  obtain ⟨e, he⟩ : ∃ e, d L.val + 1 = n + e := ⟨d L.val + 1 - n, (Nat.add_sub_cancel' hd).symm⟩
+  have hce : c L.val = e := by
     unfold c
-    rw [(mem_sigma.mp L.2).1]
+    rw [(mem_sigma.mp L.property).1]
     omega
   rw [hce, he, pow_add, one_div, ENNReal.inv_pow, ← mul_assoc, ← mul_pow,
     ENNReal.mul_inv_cancel hQ0 hQtop, one_pow, one_mul]
