@@ -415,9 +415,9 @@ theorem DE1_tendsto_grad_pairing {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n �
   exact h3.congr fun m => ((hℓ _).2).symm
 
 /-- The limit of the term `∫ g·φ h'(w_j) Dw_j` of the approximate product identities. With
-`h̃ = h - h(0)` and `v_j = T_M w_j`, `φ h'(w_j) Dw_j = D(h̃(v_j) φ) - h̃(v_j) Dφ`. The elements
-`h̃(v_j) φ ∈ W^{1,p}_0(Ω)` are bounded (`‖DT_M w_j‖ₚ^p ≤ C M`), with values converging a.e. to
-`h̃(T_M u) φ` (`DE1_tendsto_grad_pairing`), and the second term converges by dominated
+`h~ = h - h(0)` and `v_j = T_M w_j`, `φ h'(w_j) Dw_j = D(h~(v_j) φ) - h~(v_j) Dφ`. The elements
+`h~(v_j) φ ∈ W^{1,p}_0(Ω)` are bounded (`‖DT_M w_j‖ₚ^p ≤ C M`), with values converging a.e. to
+`h~(T_M u) φ` (`DE1_tendsto_grad_pairing`), and the second term converges by dominated
 convergence. -/
 theorem DE1_tendsto_dot_deriv {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     (hΩ : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
@@ -451,7 +451,7 @@ theorem DE1_tendsto_dot_deriv {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → 
       ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), |φ x| ≤ Cφ :=
     ⟨_, lpNorm_nonneg, (ae_le_lpNorm_exponent_top hφb).mono fun x hx => by
       rwa [Real.norm_eq_abs] at hx⟩
-  -- `h̃ = h - h(0)`
+  -- `h~ = h - h(0)`
   obtain ⟨h', hh'⟩ : ∃ h' : ℝ → ℝ, h' = fun t => h t - h 0 := ⟨_, rfl⟩
   have hL' : LipschitzWith L h' := LipschitzWith.of_dist_le_mul fun s t => by
     rw [hh', dist_sub_right]
@@ -470,7 +470,7 @@ theorem DE1_tendsto_dot_deriv {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → 
     exact deriv_sub_const _
   -- the truncations `v_j = T_M w_j`
   choose v hv0 hvv hvg hvb using hC
-  -- the elements `h̃(v_j) φ` and `h̃(T_M u) φ` of `W^{1,p}_0(Ω)` with their gradients
+  -- the elements `h~(v_j) φ` and `h~(T_M u) φ` of `W^{1,p}_0(Ω)` with their gradients
   have hjet : ∀ y : SobolevSpace Ω p, y ∈ zeroTraceSubspace Ω p → ∃ z : SobolevSpace Ω p,
       z ∈ zeroTraceSubspace Ω p ∧
       z.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => h' (y.value x) * φ x) ∧
@@ -483,7 +483,7 @@ theorem DE1_tendsto_dot_deriv {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → 
     exact ⟨z, hz0, hzv, (sobolev_ofLp_grad_ae_eq (hzv.trans hZv.symm)).trans hZg⟩
   choose H hH0 hHv hHg using fun j => hjet (v j) (hv0 j)
   obtain ⟨H0, -, hH0v, hH0g⟩ := hjet V hV0
-  -- `φ h'(w_j) Dw_j = D(h̃(v_j) φ) - h̃(v_j) Dφ`
+  -- `φ h'(w_j) Dw_j = D(h~(v_j) φ) - h~(v_j) Dφ`
   have hid : ∀ j, (fun x => dot (g x) (φ x • (deriv h ((w j).value x) •
       WithLp.ofLp ((w j).grad x)))) =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
       (fun x => dot (g x) (WithLp.ofLp ((H j).grad x)) -
@@ -500,7 +500,7 @@ theorem DE1_tendsto_dot_deriv {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → 
     · rw [DE1_trunc_of_abs_le hM hw.le]
     · rw [deriv_eq_zero_of_constOutside hhM hhm (not_lt.1 hw)]
       simp only [smul_zero, zero_smul]
-  -- the pairing with `D(h̃(v_j) φ)` (weak compactness)
+  -- the pairing with `D(h~(v_j) φ)` (weak compactness)
   obtain ⟨c₁, c₂, hnorm⟩ := DE1_comp_mul_norm_le hΩ hL' hb hφ hφb
   have hgv : ∀ j, ‖(v j).grad‖ ≤ max 1 (C * M) := fun j => by
     by_cases hle : ‖(v j).grad‖ ≤ 1
@@ -539,7 +539,7 @@ theorem DE1_tendsto_dot_deriv {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → 
     have hE' := (EuclideanSpace.equiv (Fin n) ℝ).symm.toContinuousLinearMap.comp_memLp' hg
     exact hE'.norm.ae_eq (Eventually.of_forall fun x => norm_ofLp_eq_len _)
   have hP := DE1_tendsto_grad_pairing hΩ hp hg.aestronglyMeasurable hgl H hH0 H0 hK hc hlim
-  -- the term `h̃(v_j) Dφ` (dominated convergence)
+  -- the term `h~(v_j) Dφ` (dominated convergence)
   have hGφp : ∀ y : SobolevSpace Ω p, MemLp (fun x => h' (y.value x) • Gφ x) (ENNReal.ofReal p)
       (volume.restrict (Ω : Set (Fin n → ℝ))) := fun y => by
     refine (hφ.2.1.const_smul ((L : ℝ) * M)).of_le ?_ (Eventually.of_forall fun x => ?_)

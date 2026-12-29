@@ -245,7 +245,7 @@ theorem KB2_wolff_bound_lt_top {p : ℝ} (hp : 1 < p) {m : Measure (Fin n → �
   exact ENNReal.mul_lt_top (ENNReal.div_lt_top h2 (ENNReal.ofReal_pos.2 hδ).ne')
     ENNReal.ofReal_lt_top
 
-/-- The smooth radial cutoff `ψ = 1` on `B̄(c, a)`, `ψ = 0` off `B(c, b)`. -/
+/-- The smooth radial cutoff `ψ = 1` on `B‾(c, a)`, `ψ = 0` off `B(c, b)`. -/
 noncomputable def kb2Bump (c : Fin n → ℝ) (a b : ℝ) (y : Fin n → ℝ) : ℝ :=
   1 - Real.smoothTransition ((dot (y - c) (y - c) - a ^ 2) / (b ^ 2 - a ^ 2))
 

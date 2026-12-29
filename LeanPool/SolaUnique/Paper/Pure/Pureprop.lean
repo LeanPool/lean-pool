@@ -19,7 +19,7 @@ public import Mathlib.MeasureTheory.VectorMeasure.WithDensity
 # Pure strict selection (`pureprop`)
 
 Proposition `pureprop`. Let `b = A + E` be a centered
-field with recession rate in `Ω`, `λ` a finite signed measure on `𝓜` with `λ(Ω̄) = 0` in the Neumann
+field with recession rate in `Ω`, `λ` a finite signed measure on `𝓜` with `λ(Ω‾) = 0` in the Neumann
 problem, and `g ∈ T_g` in the Dirichlet problem.
 
 * (pu1) There is `u`, depending only on `b`, `λ` and `g`, selected (`Selects`, display (select),

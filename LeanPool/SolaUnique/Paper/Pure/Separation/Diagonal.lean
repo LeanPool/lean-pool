@@ -31,7 +31,7 @@ namespace PLaplace.Paper.lemSeparation
     (K : Set S) (x : Fin n → ℝ) : ENNReal :=
   ⨅ y ∈ K, ENNReal.ofReal (len (x - (y : Fin n → ℝ)))
 
-/-- The restriction of a continuous test on `Ω̄` to the measure carrier. -/
+/-- The restriction of a continuous test on `Ω‾` to the measure carrier. -/
 @[expose] def closureTest {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (φ : C(↥(closure (Ω : Set (Fin n → ℝ))), ℝ)) : C(↥(P.carrier Ω), ℝ) :=
   φ.comp ⟨fun y => ⟨y, carrier_subset_closure P Ω y.property⟩,
@@ -414,7 +414,7 @@ open Classical in
 /-- `lem:separation#diagonal`: from weak convergence of both Jordan parts
 choose smooth cutoffs and one increasing schedule for all four pieces. On its tail the retained
 densities are dominated, supported in disjoint shrinking neighborhoods, and have the four weak
-limits against continuous tests on `Ω̄`. -/
+limits against continuous tests on `Ω‾`. -/
 theorem diagonal {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (K : Fin 4 → Set ↥(P.carrier Ω)) (hK : ∀ i, IsCompact (K i))

@@ -226,7 +226,7 @@ theorem lem_trunc.sobolev {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (
       -- (ts1): `a(·, Dū) ∈ L^q`, `1 ≤ q < n/(n-1)`
       (∀ q : ℝ, 1 ≤ q → q < (n : ℝ) / ((n : ℝ) - 1) →
         MemLp (fun x => a x (G x)) (ENNReal.ofReal q) (volume.restrict (Ω : Set (Fin n → ℝ)))) ∧
-      -- (ts1): `ū̃` is finite q.e. on `𝓜`
+      -- (ts1): `ū~` is finite q.e. on `𝓜`
       (∃ ut : (Fin n → ℝ) → ℝ, Measurable ut ∧
         ∀ (k : ℝ) (hk : 0 < k) (w : SobolevSpace Ω p),
           w.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk (u x)) →

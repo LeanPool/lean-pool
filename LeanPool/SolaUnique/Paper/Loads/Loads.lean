@@ -23,7 +23,7 @@ import LeanPool.SolaUnique.Paper.Loads.Loads.LoadStability
 
 Proposition `prop:loads`. Let `b = A + E` be a centered
 field with recession rate in `Ω`, `λ` a finite signed measure on `𝓜`, `ℒ ∈ V'`, `g ∈ T_g` in the
-Dirichlet problem, and `λ(Ω̄) + ℒ(1) = 0` in the Neumann problem (`IsNeumannBalanced`).
+Dirichlet problem, and `λ(Ω‾) + ℒ(1) = 0` in the Neumann problem (`IsNeumannBalanced`).
 
 * (lo1) There is `u = u[b, λ, ℒ, g]` selected (`Selects`, (eq:loads-conv)) by every strict energy
   approximation `(λ_j, ℒ_j, U_j)` of `(λ, ℒ)` for `b` (frozen `IsStrictEnergyApproximationDirichlet`
@@ -108,7 +108,7 @@ theorem prop_loads {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
         IsCenteredFieldWithRecessionRate Ω p hp hpn b →
         ∀ Λ : ℝ, SatisfiesCenteredStructure Ω p hp hpn ν Λ b →
         ∀ (lam : SignedMeasure ↥(P.carrier Ω)) (g : PrescribedTrace P Ω hΩb hΩL p),
-          -- the balance `λ(Ω̄) + ℒ(1) = 0` in the Neumann problem
+          -- the balance `λ(Ω‾) + ℒ(1) = 0` in the Neumann problem
           let Balanced : (↥(P.testSubmodule Ω p) →L[ℝ] ℝ) → Prop :=
             match P, lam with
             | .dirichlet, _ => fun _ => True

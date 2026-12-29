@@ -769,7 +769,7 @@ theorem lem_patch.boundary {k : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens 
       (Disjoint O {x | distK x ≤ ENNReal.ofReal (δ₁ / 6)} →
         m.pos = 0 ∧ m.neg = 0 ∧
         ∀ᶠ j in atTop, ∀ ι, (mSeq ι j).pos = 0 ∧ (mSeq ι j).neg = 0)
-    -- the separated measure `λ̂` on `Ω̄`
+    -- the separated measure `λ̂` on `Ω‾`
     let lamHatBar : SignedMeasure ↥(closure (Ω : Set (Fin (k + 1) → ℝ))) :=
       (separatedCombination P Ω lam).map (Set.inclusion (carrier_subset_closure P Ω))
     -- (ii) boundary patches (Neumann problem)

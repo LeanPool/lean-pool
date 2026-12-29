@@ -26,7 +26,7 @@ The setting is (L) (`SatisfiesLocalFluxAssumptions`) with
 `m_{i,j} ≥ 0`; the field `b` has the structure constants `ν, Λ`. The limit measure `m` of (L2) is
 an argument with the clause (L2) for it, and `v = v_i` is the fixed limit of (L3) for the index
 `i`, with weak gradient `Dv` (`IsLocalFluxLimit`, as in `IsRatioSetting`). The ball is
-`B̄_R(x₀) ⊂ Q`. `Φ` and `𝓜` are `fluxExcess` and `fluxDensity` of `eq:PhiD`.
+`B‾_R(x₀) ⊂ Q`. `Φ` and `𝓜` are `fluxExcess` and `fluxDensity` of `eq:PhiD`.
 
 Constants: `c₁ = c₁(data)` and `β ∈ (0,1)` are chosen after `n, p, ν, Λ` only; the error constant
 `c(σ) = c(data, σ)` and `c₂ = c₂(data, s)` are functions of `σ` and of `s` alone, chosen at the same
@@ -118,7 +118,7 @@ private theorem exists_homogeneous_comparison {n : ℕ} {p : ℝ} (hp : 2 < p) (
       dot (b y (Dh y)) (WithLp.ofLp (ψ.grad y))
     rw [hy]
 
-/-- `lem:decay`: under (L) with `m_{i,j} ≥ 0` and `B̄_R(x₀) ⊂ Q`,
+/-- `lem:decay`: under (L) with `m_{i,j} ≥ 0` and `B‾_R(x₀) ⊂ Q`,
 `Φ(σR) ≤ c₁ σ^β Φ(R) + c(σ) 𝓜(R)` for every `0 < σ ≤ 1/4` and
 `R (⨍_{B_{R/2}} |Dv|^s)^{1/s} ≤ c₂ [Φ(R) + 𝓜(R)]` for every `1 ≤ s < s*`, with
 `c₁ = c₁(data)`, `c(σ) = c(data, σ)` and `c₂ = c₂(data, s)`. -/

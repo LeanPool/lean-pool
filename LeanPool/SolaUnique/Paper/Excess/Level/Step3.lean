@@ -416,7 +416,7 @@ variable {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (ℓ : ℕ) (hℓ : 1 ≤ ℓ) (M₀ : ℝ)
     (V : zeroTraceSubspace Ω p)
     (hV : (V : SobolevSpace Ω p).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
-      fun x => trunc ℓ (by exact_mod_cast (zero_lt_one.trans_le hℓ)) (u x))
+      fun x => trunc ℓ (Nat.cast_pos.2 (zero_lt_one.trans_le hℓ)) (u x))
     (W : SobolevSpace Ω p)
     (hRamp : ∀ ε : ℝ, 0 < ε →
       (∀ᵐ x ∂volume.restrict (Ω : Set (Fin n → ℝ)), 0 ≤ levelEnergyDensity a u G ℓ ε x) ∧
@@ -426,13 +426,13 @@ variable {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hId : ∀ (ε : ℝ) (hε : 0 < ε), ε < 1 →
       ∀ (φ : (Fin n → ℝ) → ℝ) (K : NNReal), LipschitzWith K φ →
         (∃ C : ℝ, ∀ x, |φ x| ≤ C) →
-        Integrable (fun x => ramp ℓ ε hε (trunc ((ℓ : ℝ) + 1) (by positivity) (u x)) *
+        Integrable (fun x => ramp ℓ ε hε (trunc ((ℓ : ℝ) + 1) ℓ.cast_add_one_pos (u x)) *
           dot (a x (WithLp.ofLp (W.grad x))) (fun i => lineDeriv ℝ φ x (Pi.single i 1)))
           (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
         (∫ x in (Ω : Set (Fin n → ℝ)), φ x * levelEnergyDensity a u G ℓ ε x) =
           (∫ᵛ x, φ (x : Fin n → ℝ) * ramp ℓ ε hε (ut x) ∂<•(m ((ℓ : ℝ) + 1))) -
           ∫ x in (Ω : Set (Fin n → ℝ)),
-            ramp ℓ ε hε (trunc ((ℓ : ℝ) + 1) (by positivity) (u x)) *
+            ramp ℓ ε hε (trunc ((ℓ : ℝ) + 1) ℓ.cast_add_one_pos (u x)) *
               dot (a x (WithLp.ofLp (W.grad x))) (fun i => lineDeriv ℝ φ x (Pi.single i 1)))
 
 include Ω hΩb hΩc hΩL p hp hpn ν Λ hν hνΛ a ha hgrowth u ut hutm G m mstar hmstar ℓ hℓ M₀ V hV W

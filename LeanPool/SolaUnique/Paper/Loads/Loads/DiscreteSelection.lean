@@ -27,7 +27,7 @@ converge strictly, the energy solutions exist by Lemma `energylem`, and along ev
 
 The clause (lo2) of `prop_loads`, word for word, in the setting of `prop_loads` (`b = A + E`
 centered with recession rate, `λ` finite signed on `𝓜`, `ℒ ∈ V'`, `g ∈ T_g`, and the balance
-`λ(Ω̄) + ℒ(1) = 0` in the Neumann problem), for a function `u` that is the selection of (lo1): every
+`λ(Ω‾) + ℒ(1) = 0` in the Neumann problem), for a function `u` that is the selection of (lo1): every
 strict energy approximation of `(λ, ℒ)` for `b` selects `u` (`Selects`, (eq:loads-conv)). The local
 definitions `Balanced`, `IsApprox` and `Prescribed` are those of `prop_loads`. The constant of (lo3)
 and the normalization of `u` do not enter.
@@ -52,7 +52,7 @@ theorem prop_loads.discrete_selection {n : ℕ} (Ω : TopologicalSpace.Opens (Fi
     (hb : IsCenteredFieldWithRecessionRate Ω p hp hpn b)
     (lam : SignedMeasure ↥(P.carrier Ω)) (g : PrescribedTrace P Ω hΩb hΩL p)
     (ℒ : ↥(P.testSubmodule Ω p) →L[ℝ] ℝ) :
-    -- the balance `λ(Ω̄) + ℒ(1) = 0` in the Neumann problem
+    -- the balance `λ(Ω‾) + ℒ(1) = 0` in the Neumann problem
     let Balanced : (↥(P.testSubmodule Ω p) →L[ℝ] ℝ) → Prop :=
       match P, lam with
       | .dirichlet, _ => fun _ => True

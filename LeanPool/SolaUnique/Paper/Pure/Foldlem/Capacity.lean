@@ -24,13 +24,13 @@ public import LeanPool.SolaUnique.Library.Geometry.LipschitzDomain.AmbientDensit
 Clause (fo5) of Lemma `foldlem`: a set
 `E ⊂ O` is polar if and only if `Ψ⁻¹(E) ∪ R(Ψ⁻¹(E))` is polar; `α_Ψ` does not charge polar sets if
 `α ⌞ O` does not, and is carried by a polar set if `α ⌞ O` is; for `w ∈ W^{1,p}(Ω) ∩ L^∞(Ω)` the
-quasi continuous representative of `w_Ψ` is `(w̃)_Ψ` quasi everywhere in `O_Ψ`.
+quasi continuous representative of `w_Ψ` is `(w~)_Ψ` quasi everywhere in `O_Ψ`.
 
 The clause (fo5) of `foldlem`, word for word, with the hypotheses it uses: the bounded Lipschitz
-domain `Ω`, the boundary chart `(𝒰, Ψ)` and the relatively open `O ⊂ 𝒰 ∩ Ω̄` (`IsFoldPatch`), and
+domain `Ω`, the boundary chart `(𝒰, Ψ)` and the relatively open `O ⊂ 𝒰 ∩ Ω‾` (`IsFoldPatch`), and
 the folded patch `O_Ψ` as an `Opens` `OΨ`. As there, the two measure statements are read with total
 variations, and the last one holds for every quasi continuous representative of `w_Ψ` on `O_Ψ` and
-the fold of every quasi continuous representative of `w` on `Ω̄` (`IsQuasiRepOn`).
+the fold of every quasi continuous representative of `w` on `Ω‾` (`IsQuasiRepOn`).
 -/
 
 @[expose] public section

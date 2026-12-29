@@ -507,7 +507,7 @@ theorem lem_trunc.source_support {n : ℕ} (P : Problem) (Ω : TopologicalSpace.
                 ((m k).restrict {x | k ≤ ut (x : Fin n → ℝ)}) E = 0 ∧
               SignedMeasure.totalVariation
                 (-(m k).restrict {x | ut (x : Fin n → ℝ) ≤ -k}) E = 0) ∧
-            -- `β_k^+` is carried by `{ū̃ = k}`, `β_k^-` by `{ū̃ = -k}`
+            -- `β_k^+` is carried by `{ū~ = k}`, `β_k^-` by `{ū~ = -k}`
             SignedMeasure.totalVariation ((m k).restrict {x | k ≤ ut (x : Fin n → ℝ)})
                 {x | ut (x : Fin n → ℝ) ≠ k} = 0 ∧
             SignedMeasure.totalVariation (-(m k).restrict {x | ut (x : Fin n → ℝ) ≤ -k})

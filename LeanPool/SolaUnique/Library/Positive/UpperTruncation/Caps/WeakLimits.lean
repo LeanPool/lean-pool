@@ -125,7 +125,7 @@ theorem UT2_weakLimit_value {n : ℕ} {W : TopologicalSpace.Opens (Fin n → ℝ
     _ = 0 := by rw [integral_sub i1 i2, heq, sub_self]
 
 /-- **The energy bound.** Supersolutions in `D` with values in `[m, M]` have gradients
-bounded in `Lᵖ(B(x0, 2r))` uniformly, when `B̄(x0, 4r) ⊆ D` (`UT2_energy_le_of_isSupersolution`
+bounded in `Lᵖ(B(x0, 2r))` uniformly, when `B‾(x0, 4r) ⊆ D` (`UT2_energy_le_of_isSupersolution`
 with a cutoff equal to `1` on `B(x0, 2r)`). -/
 theorem UT2_ball_energy (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : ℝ))
     (hκ : 1 ≤ κ) (D : TopologicalSpace.Opens (Fin n → ℝ))
@@ -247,7 +247,7 @@ theorem UT2_ball_energy (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : ℝ))
 
 /-- **The weak limit.** For a sequence of supersolutions in `D`, bounded between `m`
 and `M`, below `v` and converging pointwise to `v`, on the ball `W = B(x0, 2r)` (with
-`B̄(x0, 4r) ⊆ D`): the gradients are bounded in `Lᵖ(W)` (`UT2_ball_energy`), a subsequence
+`B‾(x0, 4r) ⊆ D`): the gradients are bounded in `Lᵖ(W)` (`UT2_ball_energy`), a subsequence
 converges weakly in `W^{1,p}(W)` by reflexivity, the limit is `v` with some weak gradient `G`, and
 the
 gradients of the subsequence converge to `G` weakly against `L^{p'}(W)` coordinatewise. -/

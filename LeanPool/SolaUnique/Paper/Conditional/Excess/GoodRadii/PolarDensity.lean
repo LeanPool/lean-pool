@@ -22,7 +22,7 @@ public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 
 The conditional version `lem_good_radii.polar_density_of_inputs` of
 `lem:good-radii#polar-density`: for a finite measure `Ξ` on `ℝⁿ`, `2 < p < n`, and a polar Borel set
-`N`, `limsup_{r → 0+} r^{1-n} Ξ(B̄_r(x)) = ∞` for `Ξ`-a.e. `x ∈ N`, with the closed ball
+`N`, `limsup_{r → 0+} r^{1-n} Ξ(B‾_r(x)) = ∞` for `Ξ`-a.e. `x ∈ N`, with the closed ball
 `{y | len (y - x) ≤ r}`.
 
 Premises, statements of the library (not imported here):
@@ -32,7 +32,7 @@ the start of the
 * `h_fine_cover`: `PLaplace.Capacity.exists_fine_cover_of_hausdorff_zero`; applied with `s = n -
 1` to that
   null set, it gives the fine covers used to show that each low-density set
-  `{x ∈ N | Ξ(B̄_r(x)) ≤ K r^{n-1} for 0 < r < δ}` is `Ξ`-null
+  `{x ∈ N | Ξ(B‾_r(x)) ≤ K r^{n-1} for 0 < r < δ}` is `Ξ`-null
   (`A5_measure_lowDensity_eq_zero`).
 
 The exceptional set lies in the countable union of these low-density sets, so no measurability
@@ -47,7 +47,7 @@ open scoped ENNReal NNReal
 namespace PLaplace.Paper
 
 /-- A set `B` of written-out diameter `d < δ` meets a set `S`, all of whose points `x` satisfy
-`Ξ(B̄_r(x)) ≤ K r^s` for `0 < r < δ`, in a set of `Ξ`-measure at most `K d^s`. -/
+`Ξ(B‾_r(x)) ≤ K r^s` for `0 < r < δ`, in a set of `Ξ`-measure at most `K d^s`. -/
 theorem A5_measure_inter_le_of_diam {n : ℕ} (Ξ : Measure (Fin n → ℝ)) {s : ℝ} (hs : 0 < s)
     {K : ℝ≥0∞} (hK : K ≠ ⊤) {δ : ℝ} (B S : Set (Fin n → ℝ))
     (hS : ∀ x ∈ S, ∀ r : ℝ, 0 < r → r < δ →
@@ -78,7 +78,7 @@ theorem A5_measure_inter_le_of_diam {n : ℕ} (Ξ : Measure (Fin n → ℝ)) {s 
     ENNReal.ofReal_toReal hd_top] at h
 
 /-- Given fine covers of `N` with arbitrarily small `s`-dimensional sums, the set of points of
-`N` at which `Ξ(B̄_r(x)) ≤ K r^s` for all `0 < r < δ` is `Ξ`-null. -/
+`N` at which `Ξ(B‾_r(x)) ≤ K r^s` for all `0 < r < δ` is `Ξ`-null. -/
 theorem A5_measure_lowDensity_eq_zero {n : ℕ} (Ξ : Measure (Fin n → ℝ)) {s : ℝ} (hs : 0 < s)
     {N : Set (Fin n → ℝ)}
     (hcover : ∀ ε δ : ℝ≥0, 0 < ε → 0 < δ → ∃ A : ℕ → Set (Fin n → ℝ), N ⊆ ⋃ j, A j ∧

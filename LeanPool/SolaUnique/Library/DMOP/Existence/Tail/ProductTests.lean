@@ -364,8 +364,8 @@ theorem DE1_comp_mul_mem_zero {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → 
 /-- The product hypothesis of `IsProduct` passes to every element of `W^{1,p}_0(Ω)`: if `h` is
 Lipschitz and constant on `(-∞, -M]` and on `[M, ∞)`, `T_M u` and `h(u) φ` are values of elements of
 `W^{1,p}_0(Ω)`, and `φ ∈ W^{1,p}(Ω)` is bounded, then `h(v) φ` is the value of an element of
-`W^{1,p}_0(Ω)` for every `v ∈ W^{1,p}_0(Ω)`. With `h̃ = h - h(0)`,
-`h(0) φ = h(T_M u) φ - h̃(T_M u) φ` and `h(v) φ = h̃(v) φ + h(0) φ` (`DE1_comp_mul_mem_zero`). -/
+`W^{1,p}_0(Ω)` for every `v ∈ W^{1,p}_0(Ω)`. With `h~ = h - h(0)`,
+`h(0) φ = h(T_M u) φ - h~(T_M u) φ` and `h(v) φ = h~(v) φ + h(0) φ` (`DE1_comp_mul_mem_zero`). -/
 theorem DE1_mul_mem_zero_of_trunc {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     (hΩ : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
     {h : ℝ → ℝ} {L : NNReal} (hL : LipschitzWith L h) {M : ℝ} (hM : 0 < M)

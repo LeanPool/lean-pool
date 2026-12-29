@@ -681,13 +681,13 @@ variable {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
     {C₁ : ℝ} (hC₁ : 1 ≤ C₁) (hWL : ∀ (x : Fin n → ℝ) (r m : ℝ), 0 < r →
       closure (euclidBall x (3 * r) : Set (Fin n → ℝ)) ⊆ (Q : Set (Fin n → ℝ)) →
       (∀ y ∈ (euclidBall x (3 * r) : Set (Fin n → ℝ)), (m : EReal) ≤ u y) →
-      (PLaplace.wolff p (by linarith) (μ.map Subtype.val) x r : EReal) ≤
+      (PLaplace.wolff p (one_lt_two.trans hp) (μ.map Subtype.val) x r : EReal) ≤
         (C₁ : EReal) * (u x - m))
     {C₂ : ℝ} (hC₂ : 1 ≤ C₂) (hWU : ∀ (x : Fin n → ℝ) (R m : ℝ), 0 < R →
       closure (euclidBall x (3 * R) : Set (Fin n → ℝ)) ⊆ (Q : Set (Fin n → ℝ)) →
       (∀ y ∈ (euclidBall x (3 * R) : Set (Fin n → ℝ)), (m : EReal) ≤ u y) →
       u x - m ≤ (C₂ : EReal) * ((⨅ y : (euclidBall x R : Set (Fin n → ℝ)), u y - m) +
-        (PLaplace.wolff p (by linarith) (μ.map Subtype.val) x (2 * R) : EReal)))
+        (PLaplace.wolff p (one_lt_two.trans hp) (μ.map Subtype.val) x (2 * R) : EReal)))
     {C₃ : ℝ} (hC₃ : 1 ≤ C₃) (hKB : ∀ (x₀ : Fin n → ℝ) (R : ℝ), 0 < R →
       ∀ (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (μ : Measure (euclidBall x₀ (4 * R))),
         Positive.StructureOn (euclidBall x₀ (4 * R)) p ν (max Λ ν) b →
@@ -706,10 +706,10 @@ variable {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
           ∀ r : ℝ, 0 < r → r < R →
             ∃ L : ℝ, 0 < L ∧
               (∀ x ∈ (euclidBall x₀ (4 * R) : Set (Fin n → ℝ)),
-                ((PLaplace.wolff p (by linarith) (μ.map Subtype.val) x r /
+                ((PLaplace.wolff p (one_lt_two.trans hp) (μ.map Subtype.val) x r /
                     ENNReal.ofReal C₃ : ENNReal) : EReal) ≤ w x ∧
-                w x ≤ ((ENNReal.ofReal L +
-                    ENNReal.ofReal C₃ * PLaplace.wolff p (by linarith) (μ.map Subtype.val) x r :
+                w x ≤ ((ENNReal.ofReal L + ENNReal.ofReal C₃ *
+                    PLaplace.wolff p (one_lt_two.trans hp) (μ.map Subtype.val) x r :
                     ENNReal) : EReal)) ∧
               ∀ lam : ℝ, L < lam →
                 ENNReal.ofReal ν *
@@ -717,7 +717,7 @@ variable {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
                       ENNReal.ofReal (len (G x)) ^ p
                       ∂(volume.restrict (euclidBall x₀ (4 * R) : Set (Fin n → ℝ))) ≤
                   ENNReal.ofReal lam * μ {y | ENNReal.ofReal (lam / L) <
-                    PLaplace.wolff p (by linarith) (μ.map Subtype.val) (y : Fin n → ℝ) r})
+                    PLaplace.wolff p (one_lt_two.trans hp) (μ.map Subtype.val) (y : Fin n → ℝ) r})
 
 include Q p ν Λ b u G μ hp hpn hν hΛ hb hm hu hμ hφ hφc hφQ hCφ hg hgB hgM hδ hδQ hm₀ hη₀ hη₀c
   hη₀Q hη₀0 hη₀D hη₁ hη₁c hη₁D hη₁0 hη₁1 hη₁D0 hC₁ hWL hC₂ hWU hC₃ hKB

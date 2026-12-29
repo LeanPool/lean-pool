@@ -29,8 +29,8 @@ every weak solution `h` (a sub- and a supersolution with the same gradient `G`) 
 of a structural equation has finite essential extrema on every `B(x, t)`, `t < R`, and
 `ω(r) ≤ C (r/s)^β ω(s)` for `0 < r ≤ s < R`, where `ω(ρ) = ess sup_{B(x,ρ)} h - ess inf_{B(x,ρ)} h`.
 
-* Finite extrema: the closed ball `B̄(x, t)` is compact and is covered by finitely many balls
-  `B(z, (R - t)/4)`, `z ∈ B̄(x, t)`, whose closed doubles lie in `B(x, R)`; the local subsolution
+* Finite extrema: the closed ball `B‾(x, t)` is compact and is covered by finitely many balls
+  `B(z, (R - t)/4)`, `z ∈ B‾(x, t)`, whose closed doubles lie in `B(x, R)`; the local subsolution
   bound
   bounds `h` above on each of them. The same applied to `-h`, a subsolution for the reflected field
   `b⁻(y, ξ) = -b(y, -ξ)` (which satisfies the same structure conditions), bounds `h` below.
@@ -134,7 +134,7 @@ theorem HD1_essInf_ne_top {α : Type*} [MeasurableSpace α] {μ : Measure α} (h
   exact EReal.coe_ne_top (f y) (top_le_iff.1 hy)
 
 /-- A bound on every small ball whose closed double lies in `B(x, R)` gives a bound on
-`B(x, t)`, `t < R`, through a finite cover of the compact `B̄(x, t)`. -/
+`B(x, t)`, `t < R`, through a finite cover of the compact `B‾(x, t)`. -/
 theorem HD1_ae_le_of_cover {n : ℕ} {v : (Fin n → ℝ) → ℝ} {x : Fin n → ℝ} {R t : ℝ}
     (htR : t < R)
     (hloc : ∀ (z : Fin n → ℝ) (r : ℝ), 0 < r →

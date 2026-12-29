@@ -19,12 +19,12 @@ public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 # Folds across a boundary chart (`eq:BPsi`)
 
 Subsection "Boundary charts and folding": let `(𝒰, Ψ)` be a boundary
-chart as in `(eq:charts)` and `J := DΨ`; let `O ⊂ 𝒰 ∩ Ω̄` be relatively open in `Ω̄`. The folded
+chart as in `(eq:charts)` and `J := DΨ`; let `O ⊂ 𝒰 ∩ Ω‾` be relatively open in `Ω‾`. The folded
 patch is `O_Ψ := Ψ⁻¹(O) ∪ R(Ψ⁻¹(O)) ⊂ 𝒬`, and the folds are
 
 * for a function `w` on `O`: `w_Ψ(y) := w(Ψ(y))` if `y ∈ O_Ψ`, `y_n ≥ 0`, and
   `w_Ψ(y) := w(Ψ(Ry))` if `y ∈ O_Ψ`, `y_n < 0`;
-* for a finite signed measure `α` on `Ω̄`: `α_Ψ := (Ψ⁻¹)_#(α⌞O) + R_#(Ψ⁻¹)_#(α⌞O)`;
+* for a finite signed measure `α` on `Ω‾`: `α_Ψ := (Ψ⁻¹)_#(α⌞O) + R_#(Ψ⁻¹)_#(α⌞O)`;
 * for a vector field `B : Ω × ℝⁿ → ℝⁿ`: `B_Ψ(y, z) := |det J(y)| J(y)⁻¹ B(Ψ(y), J(y)^{-T} z)` if
   `y ∈ 𝒬⁺`, and `B_Ψ(y, z) := R B_Ψ(Ry, Rz)` if `y ∈ 𝒬⁻` (`eq:BPsi`).
 
@@ -40,7 +40,7 @@ The folds are ambient functions: `w_Ψ` is `0` off `O_Ψ`, and `B_Ψ(y, ·)` is 
 `y_n = 0` (a null set, where the source does not define it); values of `B_Ψ` for `y ∉ 𝒬` play no
 part. The measure `α` is a `SignedMeasure` on `↥(closure Ω)` and `α_Ψ` a `SignedMeasure` on `ℝⁿ`
 carried by `O_Ψ`. The push-forward `(Ψ⁻¹)_#(α⌞O)` is taken along the map equal to `Ψ⁻¹` on `O`
-and to `0` elsewhere in `Ω̄`; it agrees with `Ψ⁻¹` where `α⌞O` lives, and it is measurable, being
+and to `0` elsewhere in `Ω‾`; it agrees with `Ψ⁻¹` where `α⌞O` lives, and it is measurable, being
 continuous on the relatively open set `O ⊆ 𝒰` and constant off it, so the push-forward is not
 Lean's default value `0` for non-measurable maps. The identities `(eq:fold-meas)` and the openness
 of `O_Ψ` are separate facts; the reflection symmetry `R(O_Ψ) = O_Ψ` is
@@ -55,7 +55,7 @@ namespace PLaplace.Paper
 
 /-- `eq:charts`, one chart: `(𝒰, Ψ)` is a boundary chart of `Ω`, a
 bi-Lipschitz homeomorphism `Ψ : 𝒬 → 𝒰` with `Ψ(𝒬⁺) = 𝒰 ∩ Ω`, `Ψ(𝒬⁰) = 𝒰 ∩ ∂Ω`,
-`Ψ(𝒬⁻) = 𝒰 \ Ω̄`. -/
+`Ψ(𝒬⁻) = 𝒰 \ Ω‾`. -/
 def IsBoundaryChart {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
     (Ψ : OpenPartialHomeomorph (Fin (k + 1) → ℝ) (Fin (k + 1) → ℝ)) : Prop :=
   let Q : Set (Fin (k + 1) → ℝ) := openBox (n := k + 1) (fun _ => -1) (fun _ => 1)
@@ -68,8 +68,8 @@ def IsBoundaryChart {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 1) → ℝ)
     ⇑Ψ '' Qzero = Ψ.target ∩ frontier (Ω : Set (Fin (k + 1) → ℝ)) ∧
     ⇑Ψ '' Qminus = Ψ.target \ closure (Ω : Set (Fin (k + 1) → ℝ))
 
-/-- `eq:BPsi`: `(𝒰, Ψ)` is a boundary chart and `O ⊂ 𝒰 ∩ Ω̄` is relatively
-open in `Ω̄`. -/
+/-- `eq:BPsi`: `(𝒰, Ψ)` is a boundary chart and `O ⊂ 𝒰 ∩ Ω‾` is relatively
+open in `Ω‾`. -/
 def IsFoldPatch {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
     (Ψ : OpenPartialHomeomorph (Fin (k + 1) → ℝ) (Fin (k + 1) → ℝ))
     (O : Set (Fin (k + 1) → ℝ)) : Prop :=
@@ -102,7 +102,7 @@ noncomputable def foldFunction {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 
     else 0
 
 open Classical in
-/-- `eq:BPsi`: the fold of a finite signed measure `α` on `Ω̄`,
+/-- `eq:BPsi`: the fold of a finite signed measure `α` on `Ω‾`,
 `α_Ψ = (Ψ⁻¹)_#(α⌞O) + R_#(Ψ⁻¹)_#(α⌞O)`. -/
 noncomputable def foldMeasure {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
     (Ψ : OpenPartialHomeomorph (Fin (k + 1) → ℝ) (Fin (k + 1) → ℝ))

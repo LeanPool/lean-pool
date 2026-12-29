@@ -25,7 +25,7 @@ The constants `c ≥ 1` and `β ∈ (0,1)` depend only on
 `Q`, the field `b` (centered in `Q` with the constants `ν, Λ`), the functions and the balls.
 
 * (l1): `ess sup_{B_r(x₀)} v₊ ≤ c ⨍_{B_{2r}(x₀)} v₊` for a weak subsolution `v` in `Q` and
-  `B̄_{2r}(x₀) ⊂ Q`. Both sides are read in `[0, ∞]` (essential supremum and lower average of
+  `B‾_{2r}(x₀) ⊂ Q`. Both sides are read in `[0, ∞]` (essential supremum and lower average of
   `ENNReal.ofReal v = v₊`), so neither side has a filled-in value.
 * (l2): for `h ∈ W^{1,p}(B_r)`, with weak gradient `Dh`, a weak solution in `B_r = B_r(x₀) ⊂ Q`,
   every `h₀ ∈ ℝ` and `0 < σ ≤ 1/4`: `osc_{B_{σr}} h ≤ c σ^β ⨍_{B_r} |h - h₀|` and

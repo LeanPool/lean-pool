@@ -32,7 +32,7 @@ by its defining properties: `h_j ∈ W^{1,p}(B_R)` with weak gradient `Dh_j`, `h
 W^{1,p}_0(B_R)` (some element of `zeroTraceSubspace` has value `h_j - v_j` a.e. on `B_R`), and
 `h_j` is a weak solution of `-div b(x, Dh_j) = 0` in `B_R`. `Dv_j` is any weak gradient of `v_j`
 in `W^{1,p}_loc(Q)`. Since `m_j ≥ 0`, `m_j(B_R)` is the mass of the open ball for the positive
-Jordan part (finite, as `B̄_R` is a compact subset of `Q`). The integrability of `|Dv_j - Dh_j|^s`
+Jordan part (finite, as `B‾_R` is a compact subset of `Q`). The integrability of `|Dv_j - Dh_j|^s`
 on `B_R` is part of the conclusion.
 -/
 

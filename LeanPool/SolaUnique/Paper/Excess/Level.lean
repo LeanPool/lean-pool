@@ -31,18 +31,18 @@ under Assumption (T), for an integer `ℓ ≥ 1`.
 
 The data fixed before the lemma are arguments, in the form of `lem_trunc`:
 * (T) with its constant `M₀`, and the measures `m_k` of Section 7.2;
-* `ū̃`, a real Borel `ut` with `T_k ut` the quasi continuous representative of
+* `ū~`, a real Borel `ut` with `T_k ut` the quasi continuous representative of
   `T_k ū` on `𝓜` for every `k > 0` (it exists by `lem_trunc`, (ts1));
 * `Dū`, a field `G` with `DT_k ū = 1_{|ū| < k} G` for every `k > 0` (`lem_trunc`, (ts1)); this
   determines `G` a.e. on `Ω`;
-* `m_*` of `lem_trunc` (ts2), given by `m_k ⌞ {|ū̃| < k} = m_* ⌞ {|ū̃| < k}` for every `k > 0`;
-  since `ū̃` is real valued, this determines `m_*`.
+* `m_*` of `lem_trunc` (ts2), given by `m_k ⌞ {|ū~| < k} = m_* ⌞ {|ū~| < k}` for every `k > 0`;
+  since `ū~` is real valued, this determines `m_*`.
 
-`β_k^+ = m_k ⌞ {ū̃ ≥ k}` (ts3). The conclusion: a nonnegative measure `ς_ℓ` on `𝓜` with
-`ς_ℓ(𝓜) ≤ M₀`, not charging polar sets, with `ς_ℓ({ū̃ < ℓ}) = 0`, such that for every real
+`β_k^+ = m_k ⌞ {ū~ ≥ k}` (ts3). The conclusion: a nonnegative measure `ς_ℓ` on `𝓜` with
+`ς_ℓ(𝓜) ≤ M₀`, not charging polar sets, with `ς_ℓ({ū~ < ℓ}) = 0`, such that for every real
 `k > ℓ` the function `Y_{ℓ,k} = (min{ū, k} - ℓ)_+` lies in `V`, its gradient is
 `1_{ℓ < ū < k} Dū`, and `(eq:Y-eq)`
-`∫_Ω a(x, DY_{ℓ,k})·Dφ = ∫_{{ℓ < ū̃ < k}} φ dm_* + ∫ φ dβ_k^+ - ∫ φ dς_ℓ` holds for all
+`∫_Ω a(x, DY_{ℓ,k})·Dφ = ∫_{{ℓ < ū~ < k}} φ dm_* + ∫ φ dβ_k^+ - ∫ φ dς_ℓ` holds for all
 `φ ∈ C_c^∞(ℝⁿ)`, also in the Dirichlet problem. The gradient and the equation
 are stated for every Sobolev class with value `Y_{ℓ,k}` a.e.; the left integrand is stated
 integrable, and the right integrals are of a bounded continuous function against finite measures.
@@ -157,7 +157,7 @@ theorem lem_level {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n �
         ∫ x in (Ω : Set (Fin n → ℝ)), dot (a x (WithLp.ofLp (w.grad x)))
             (fun i => fderiv ℝ φ x (Pi.single i 1)) =
           ∫ᵛ x, φ (x : Fin n → ℝ) ∂<•(m k))
-    -- `ū̃`
+    -- `ū~`
     (ut : (Fin n → ℝ) → ℝ) (_hutm : Measurable ut)
     (_hut : ∀ (k : ℝ) (hk : 0 < k) (w : SobolevSpace Ω p),
       w.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk (u x)) →
