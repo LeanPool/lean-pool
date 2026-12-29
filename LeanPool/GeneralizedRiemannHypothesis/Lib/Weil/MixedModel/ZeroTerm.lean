@@ -852,15 +852,19 @@ along the splitting D. -/
 lemma exists_tsum_mixedTerm_le : ∃ B, IsCompact B ∧ ∃ M : NNReal,
   ∀ {ι} [AddGroup ι] (φ : ι →+ _) f, ∑' ξ, ‖D.mixedTerm (φ ξ) f‖ₑ ≤ (φ ⁻¹' B).encard * M * ‖f‖ₑ :=
   ((D.exists_isAdapted_and_frame_eq 1).choose_spec.1.exists_omega_vacElem_of_isMixedLaw
-  D.isMixedLaw_mixedTerm).elim fun c hc ↦ (wiener_bound D.zeroTerm (right_ne_zero_of_mul_eq_one
-  (conj_delta_mul_weilRep_vacElem ..)) ({
-    toFun := (D.lAdelic *ᵥ ·)
-    map_zero' := mulVec_zero _
-    map_add' := mulVec_add _
-    continuous_toFun := by fun_prop } : (p → 𝔸 E) →ₜ+ (n → 𝔸 E))
-  (((integrable_norm_sq (stdSpace ..).vacElem).ofReal.const_mul c).smul_const V₀.vacElem)
-  D.lCoord.mulVec (by intros; erw [← mixedTerm_zero, isMixedLaw_mixedTerm, hc]; simp [← ofReal_norm,
-  norm_smul, vacElem]) :)
+  D.isMixedLaw_mixedTerm).elim fun c hc ↦ by
+  let lead : (p → 𝔸 E) →ₜ+ (n → 𝔸 E) :=
+    { toFun := (D.lAdelic *ᵥ ·)
+      map_zero' := mulVec_zero _
+      map_add' := mulVec_add _
+      continuous_toFun := by fun_prop }
+  have lead_apply x : lead x = D.lAdelic *ᵥ x := rfl
+  exact (wiener_bound D.zeroTerm (right_ne_zero_of_mul_eq_one (conj_delta_mul_weilRep_vacElem ..))
+    lead (((integrable_norm_sq (stdSpace ..).vacElem).ofReal.const_mul c).smul_const V₀.vacElem)
+    D.lCoord.mulVec (by
+      intros
+      erw [← mixedTerm_zero, isMixedLaw_mixedTerm, hc]
+      simp [lead_apply, ← ofReal_norm, norm_smul, vacElem]) :)
 
 lemma tsum_enorm_mixedTerm_le : ∃ M : NNReal, ∀ f, ∑' ξ, ‖D.mixedTerm (toAdele ∘ ξ) f‖ₑ ≤
   M * ‖f‖ₑ := D.exists_tsum_mixedTerm_le.elim fun _ ⟨k, M, h⟩ ↦

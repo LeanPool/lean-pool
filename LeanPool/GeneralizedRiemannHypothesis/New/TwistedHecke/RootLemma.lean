@@ -223,8 +223,9 @@ lemma TwistingData.root_lemma i (ha : a ≠ a') τ c {f α} (l : ℕ) (h : ∀ g
     mul_sub, sum_mul, mul_assoc] using hj : l < _)).trans (h (mapDomain π α) _))
     (coeff_uniqueAlgEquiv ..).symm))
   have : _ ≤ weight m α := (stepanov_count (.comp ..) (weight e α) (fun H ↦ h0 ?_) fun r ↦
-    Polynomial.X_pow_dvd_iff.2 fun _ _ ↦ by simpa [← AlgHom.mul_apply, ← map_mul, -map_aeval,
-    coeff_map] using (V _ S.1)).trans (Polynomial.natDegree_le_iff_coeff_eq_zero.2 fun _ _ ↦ V _ A)
+    Polynomial.X_pow_dvd_iff.2 fun _ _ ↦ by
+      simpa [← AlgHom.mul_apply, ← map_mul, coeff_map] using V _ S.1).trans
+    (Polynomial.natDegree_le_iff_coeff_eq_zero.2 fun _ _ ↦ V _ A)
   · simp +zetaDelta only [one_add_val_sub_one_sub, pow_ite, weight_eq_sum, smul_eq_mul, mul_ite,
       mul_zero, T.card_residueField, ← mul_assoc, ← Finset.sum_mul, ← @cast_le ℝ, cast_mul,
       cast_sum, cast_ite, cast_pow, CharP.cast_eq_zero, fieldLe, excessWeight, div_eq_mul_inv,
@@ -241,10 +242,21 @@ lemma TwistingData.root_lemma i (ha : a ≠ a') τ c {f α} (l : ℕ) (h : ∀ g
         DFunLike.ite_apply, unique_single_eq_iff, FunLike.coe_zero, Pi.zero_apply, ← ite_and, χ,
         u]
       congr!
-      use by bound, fun _ : mapDomain .. = _ ∧ weight m β = _ ↦ by
-        have weights := congr(($(hm α) + $((hm β).symm)).weight m)
-        simpa +zetaDelta [*, by
-          simpa +zetaDelta [*, add_comm, weight_single, T.prime.ne_zero, -ite_mul]
-            using weights] using (hm β).symm) (by simp_all)
+      refine ⟨by rintro rfl; exact ⟨rfl, weight_apply ..⟩, fun ⟨(p : mapDomain π α = mapDomain π β),
+        (q : weight m α = β.sum fun b n ↦ n • m b)⟩ ↦ ?_⟩
+      rw [← weight_apply] at q
+      have low : m (y i) = 0 := by grind [rootVar]
+      have high : 0 < m (x i) := by
+        have fixed : x i = x (x i).2 := by simp [x]
+        simp only [m, ite_eq_left fixed]
+        exact Nat.mul_pos (Nat.pow_pos (mod_cast one_pos.trans T.one_lt_P)) (mod_cast qPos)
+      have left := congr(weight m $(hm α))
+      have right := congr(weight m $(hm β))
+      simp only [map_add, p, q, weight_single, smul_eq_mul, low, mul_zero, add_zero] at left right
+      have same : α (y i) = β (y i) :=
+        Nat.eq_of_mul_eq_mul_right high (Nat.add_left_cancel (left.symm.trans right))
+      have sum := hm α
+      rw [p, same, hm β] at sum
+      exact (add_right_cancel sum).symm) (by simp_all)
 
 end GRH
