@@ -141,8 +141,8 @@ lemma Pic.pull_comp c : pull (q ≫ p) c = pull q (pull p c) := c.out_eq ▸ rfl
 
 @[simp] lemma Pic.pull_id c : pull (𝟙 X) c = c := c.out_eq ▸ rfl
 
-lemma Pic.eq_zero_of_isLocalRing (c : Pic (Spec A)) [IsLocalRing A] : c = 0 := c.ind fun _ ↦
-    (exists_landsIn _ (𝟙 _)).elim fun i h ↦
+lemma Pic.eq_zero_of_isLocalRing (c : Pic (Spec A)) [IsLocalRing A] : c = 0 :=
+  Quotient.inductionOn c fun _ ↦ (exists_landsIn _ (𝟙 _)).elim fun i h ↦
   picClass_eq_of_le _ (by tauto) (by simp [transition_self _ _ _ _ (mono _ h)])
 
 end

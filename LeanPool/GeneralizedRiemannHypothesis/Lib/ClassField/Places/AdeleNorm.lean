@@ -131,13 +131,13 @@ lemma finiteIndex_idele_subgroup_of_isOpen H (h : H.IsOpen) (h' : ∀ x : Kˣ,
   rw [← relIndex_mul_index (le_sup_left (b := principalIdele.range)),
     ← relIndex_mul_index le_sup_left]
   simpa [← index_comap] using ⟨((Units.map (.pi fun φ ↦ signHom.toMonoidHom.comp
-    _)).ker.finiteIndex_of_le (h' · ∘ (sign_eq_one_iff.1 congr($(·).1 ·)))).index_ne_zero,
+    _)).ker.finiteIndex_of_le (h' · ∘ (sign_eq_one_iff.1 congr($(·).val ·)))).index_ne_zero,
     isCompact_idelesUnitOff_empty.relIndex_ne_zero (isOpen_mono le_sup_left h),
     (finiteIndex_of_le (exists_idele_classGroup_hom.choose_spec.trans_le (by
     order))).index_ne_zero⟩⟩
 
 instance : NonarchimedeanGroup (𝔸f K)ˣ := have : TotallyDisconnectedSpace (𝔸f K)ˣ := ⟨fun s _ h ↦
-    s.subsingleton_of_image (by aesop_cat) (h.image (·.1 ·) (by fun_prop)).subsingleton⟩
+    s.subsingleton_of_image (by aesop_cat) (h.image (·.val ·) (by fun_prop)).subsingleton⟩
   have := (@isCompact_idelesUnitOff_empty K _ _).compactSpace
   .nonarchimedean_of_emb (idelesUnitOff ∅).subtype
     (isOpen_idelesUnitOff _).isOpenEmbedding_subtypeVal
@@ -207,7 +207,7 @@ noncomputable def localNorm :=
 
 lemma adeleNorm_mem_Ohat {y} (h : y ∈ Ô L) : adeleNorm K L y ∈ Ô K :=
   Set.MapsTo.closure_left (by simpa using
-  (isIntegral_norm K ·.2)) (by fun_prop) isCompact_Ô.isClosed (Subtype.dense_iff.1 dense_Ô h)
+  (isIntegral_norm K ·.property)) (by fun_prop) isCompact_Ô.isClosed (Subtype.dense_iff.1 dense_Ô h)
 
 /-- For number fields L/K, a finite place w of L and y in L_w^×, the norm to K of the finite
 idele that is y at w and 1 elsewhere is 1 at every place except the one below w. -/

@@ -43,7 +43,7 @@ lemma IsLocalGalois.of_finite (V : OpenSubgroup Γ) (k' := ↥(fixedFieldOf V.to
   let O := valRingBelow k A
   let P := valRingBelow k' A
   rcases (algebraMap k Ω).charZero, IsScalarTower.algebraMap_apply k k' Ω,
-    (⟨(F ⟨_, ·.2⟩ |>.tower_bot_of_field.tower_bot val_injective)⟩ : Algebra.IsIntegral O P)
+    (⟨(F ⟨_, ·.property⟩ |>.tower_bot_of_field.tower_bot val_injective)⟩ : Algebra.IsIntegral O P)
   rcases isNoetherian O k k' P, isNoetherianRing O k k' P, FaithfulSMul.tower_bot O P k'
   have L : IsLocalGalois V.toSubgroup k' A :=
     ⟨(H ·), ⟨ne_bot_of_liesOver_of_ne_bot d.not_a_field' _⟩, finite_of_finite hf⟩
@@ -72,7 +72,9 @@ order normalised on k. -/
 lemma IsLocalGalois.exists_ordRat_eq_intCast {x} (h : ∀ g ∈ inertiaGroup Γ A, unitsRep g x = x) :
   ∃ n : ℤ, ordRat k A x = n := (G.of_finite (id ⟨_, G.toIsProGalois.isOpen_stabilizer _⟩)).elim
       fun L ⟨⟨_, _, o⟩, _⟩ ↦
-  L.exists_isUniformiser.rec fun _ p ↦ (p.exists_val_eq_zpow L ⟨_, (·.2)⟩ (x.ne_zero ∘ mk.inj)).imp
-  fun _ ↦ by simpa [o, o.2 (congr($(h · ·).1)), -id_eq] using! (p.val_pow_eq_iff_mul_ordRat L 1 _).1
+  L.exists_isUniformiser.rec fun _ p ↦
+      (p.exists_val_eq_zpow L ⟨_, (·.property)⟩ (x.ne_zero ∘ mk.inj)).imp
+  fun _ ↦ by simpa [o, o.2 (congr($(h · ·).val)),
+      -id_eq] using! (p.val_pow_eq_iff_mul_ordRat L 1 _).1
 
 end GRH

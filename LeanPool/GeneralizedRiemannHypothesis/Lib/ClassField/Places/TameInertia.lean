@@ -93,7 +93,7 @@ lemma IsLocalGalois.tame_inertia {P} [Monoid P] (f : inertiaGroup Γ A →* P) (
   (hP : ∀ g, f g ^ n = 1) : stabilizer _ y ≤ f.ker ∧ ∀ s, (IsPrimitiveRoot (s • y / y) n → ∀ g, ∃ i,
   f g = f s ^ i) ∧ ∀ q φ, IsFrob A q φ → ∃ h, f ⟨φ * s * φ⁻¹, h⟩ = f s ^ q := by
   obtain ⟨⟨⟩, ⟨M, l⟩⟩ := ne_zero_of_tame_root hn hy, @IsPGroup.exists_card_dvd_pow n _ _
-    (quotient_finite_of_isOpen _ hf) (⟨1, ·.ind (by simp [← mk_pow, *])⟩), Fact.mk hf
+    (quotient_finite_of_isOpen _ hf) (⟨1, ·.inductionOn (by simp [← mk_pow, *])⟩), Fact.mk hf
   use ?K, fun s ↦ have E g i (e : g.val • y / y = (s.val • y / y) ^ i) : f g = f s ^ i :=
       (f.eq_iff.2
     (?K (by simp_all [mul_smul, ← inertia_pow_smul_div _ hn hy,

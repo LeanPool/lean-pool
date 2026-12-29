@@ -204,12 +204,12 @@ invariants g₂(L) = a and g₃(L) = b. -/
 lemma exists_lattice_of_g₂_g₃ {a b} (h : a ^ 3 - 27 * b ^ 2 ≠ 0) : ∃ L, g₂ L = a ∧ g₃ L = b := by
   let g := ↑(E₄.pow 3) - ((12 * a) ^ 3 /ₚ .mk0 _ h) • modularForm CuspForm.discriminant
   by_contra!
-  refine inv_ne_zero (?n I) (congrFun (levelOne_neg_weight_eq_zero ⟨_⟩ (@ModularForm.mk _ (-12) ⟨_,
+  refine inv_ne_zero (?n .I) (congrFun (levelOne_neg_weight_eq_zero ⟨_⟩ (@ModularForm.mk _ (-12) ⟨_,
     forall_mem_range.2 ?f⟩ (g.holo'.inv ?n) (OnePoint.isBoundedAt_iff_forall_SL2Z · |>.2 fun γ _ ↦
     ?f γ ▸ ((((tendsto_sub_nhds_zero_iff.1 (IsZeroAtImInfty.of_exp_decay (exp_decay_sub_atImInfty'
     E₄))).pow 3).sub (discriminant_isZeroAtImInfty.const_mul _)).inv₀
     (by norm_num [ModularFormClass.analyticAt_cuspFunction_zero, ← @qExpansion_coeff_zero 1,
-    (E_qExpansion_coeff), ↓SlashInvariantFormClass.periodic_comp_ofComplex])).isBigO_one _))) I)
+    (E_qExpansion_coeff), ↓SlashInvariantFormClass.periodic_comp_ofComplex])).isBigO_one _))) .I)
   · simp [slash_def, UpperHalfPlane.σ, SlashInvariantForm.slash_action_eqn'' g]
   intro τ
   obtain ⟨⟨c, _⟩, t⟩ := IsSepClosed.exists_pow_nat_eq (12 * a / E₄ τ) 4,
@@ -301,11 +301,11 @@ lemma CMLattice.exists_latticeModule_eq_scaledIdeal_mul 𝔠 C : ∃ D u, lattic
 /-- If the lattice Λ of C is u𝔞, x = (u, 𝔞), the additive isomorphism 𝔞 ≅ Λ given by
 multiplication by u. -/
 def QuadField.latticeEquiv : x.2 ≃+ C.Λ :=
-  .ofBijective (AddHom.mk (⟨_, id <| h.ge <| mem_scaledIdeal.2 ⟨_, ·.2, rfl⟩⟩)
+  .ofBijective (AddHom.mk (⟨_, id <| h.ge <| mem_scaledIdeal.2 ⟨_, ·.property, rfl⟩⟩)
   (fun _ _ ↦ Subtype.ext (mul_add ..)))
   ⟨fun a b equality ↦ Subtype.ext (Subtype.ext
     (mul_left_cancel₀ x.1.ne_zero (congrArg Subtype.val equality))),
-    (by simpa [mem_scaledIdeal, Subtype.ext_iff] using h.le ·.2)⟩
+    (by simpa [mem_scaledIdeal, Subtype.ext_iff] using h.le ·.property)⟩
 
 /-- Let d be a prime ≡ 7 mod 8. If the lattice of C equals u𝔞, with x = (u, 𝔞), u ∈ ℂ^× and 𝔞 a
 nonzero fractional ideal of K = ℚ(√−d), then its area is |u|²·N(𝔞)·√d/2. -/

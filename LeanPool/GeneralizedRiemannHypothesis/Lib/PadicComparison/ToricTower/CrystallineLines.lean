@@ -224,7 +224,8 @@ attribute [local simp] Algebra.smul_def floor_add_natCast floor_le lt_floor_add_
 ℚ≥0) of a unit y of A/𝔡(A) form a line for B_max ⊗ D: their homotopy quotient by the twist
 of `rootSystems` has the cohomology of h_A. -/
 lemma rootSystemsAreLines_crysTest {p} [ThePrime p] [h : CrysPeriodAlgebra] :
-  RootSystemsAreLines crysPeriodCoeff (pdReduction ocToAmaxModPd) := fun A ⟨y⟩ ↦ y.ind fun t hy ↦
+  RootSystemsAreLines crysPeriodCoeff (pdReduction ocToAmaxModPd) := fun A ⟨y⟩ ↦
+  y.inductionOn fun t hy ↦
   let z : A[ℚ≥0] := single 0 t - single 1 1
   have o := (exists_preEnvelope_basis A (I := Set.Ico 0 1) z (.reindex (basis ..) ⟨fun c ↦
     (⟨c - ⌊c⌋₊, by simp [tsub_lt_iff_left]⟩, ⌊c⌋₊), fun (a, n) ↦ a + n, by aesop_cat, by aesop_cat⟩)

@@ -32,7 +32,7 @@ lemma IsDualFamily.sum_le_of_fourier {E} [Field E] [NumberField E] [IsTotallyCom
   i * -x) * ofReal (F x)‖ ≤ S) : ∑ t ∈ T, F t ≤ S := le_of_forall_lt_imp_le_of_dense fun m _ ↦ by
   choose f _ fc f₀ hf _ using exists_continuousMap_one_of_isCompact_subset_isOpen
     isCompact_singleton (isOpenMap_coe _ isOpen_setOfPred_eventually_nhds) (forall_eq.2 ⟨0,
-    lowerSemicontinuousAt_sum (a := T) (add_zero ·.1 ▸ hT _ · |>.comp (by fun_prop)) m (by simpa),
+    lowerSemicontinuousAt_sum (a := T) (add_zero ·.val ▸ hT _ · |>.comp (by fun_prop)) m (by simpa),
     mk_zero (ratAdeles E)⟩)
   refine have p : IsContPeriodic (ratAdeles E) (f ·) := ⟨by fun_prop, ?_⟩
     have J := f.continuous_toFun.integral_pos_of_hasCompactSupport_nonneg_ne_zero (μ :=

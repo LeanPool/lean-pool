@@ -54,7 +54,7 @@ the matrices x⁻¹A + B, with A rational and B adelic, supported on S, are dens
 adelic matrices. -/
 lemma denseRange_rat_matrix_add {E m n : Type*} [Field E] [CMType E] [Fintype n] {S} (h :
   S.Nonempty) (x : GL n (𝔸 E)) : DenseRange fun p : Matrix n m E × _ ↦ x⁻¹.val * p.1.map toAdele +
-  idemAdele (E := E) S • p.2 := (x.1.invOf_mul_cancel_left · ▸ map_mem_closure (by fun_prop)
+  idemAdele (E := E) S • p.2 := (x.val.invOf_mul_cancel_left · ▸ map_mem_closure (by fun_prop)
   (DenseRange.piMap (fun _ ↦ .piMap fun _ ↦ strong_approximation h) _)
   fun | _, ⟨_, rfl⟩ => ⟨(_, _), ((x.inv.mul_add ..).trans (congrArg _ (x.inv.mul_smul ..))).symm⟩)
 

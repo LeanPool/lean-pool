@@ -160,7 +160,7 @@ lemma volume_map_mulVec_adele : volume.map (a.val *ᵥ ·) = ENNReal.ofReal (ide
 standard measure forward to |det(b)^n det a|⁻¹ times itself, with |·| the module of an
 idele. -/
 lemma volume_map_mul_mul_adele (b : GL Unit (𝔸 E)) : volume.map (α := Matrix n Unit (𝔸 E))
-  (a.val * · * b.1) = ENNReal.ofReal (ideleAbs (b.det ^ Fintype.card n * a.det))⁻¹ • volume := by
+  (a.val * · * b.val) = ENNReal.ofReal (ideleAbs (b.det ^ Fintype.card n * a.det))⁻¹ • volume := by
   -- Vectorising turns `x ↦ a * x * b` into multiplication by the Kronecker product `bᵀ ⊗ a`,
   -- whose determinant is `b.det ^ card n * a.det`.
   let vecEquiv : Matrix n Unit (𝔸 E) ≃ₜ+ (Unit × n → 𝔸 E) :=
