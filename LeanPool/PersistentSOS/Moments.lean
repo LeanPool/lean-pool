@@ -109,27 +109,29 @@ theorem basisPair_covers : ∀ i j : Fin 15, ∃ b : MomentIndex,
       exact ⟨b, hb.symm⟩
 
 @[simp] theorem variableExponent_zero : variableExponent 0 = 0 := by
-  simp [variableExponent]
+  rfl
 
 @[simp] theorem variableExponent_succ (i : Fin 14) :
     variableExponent i.succ = Finsupp.single i 1 := by
-  simp [variableExponent, Fin.succ_ne_zero]
+  rfl
 
 theorem momentBasis_zero : ∃ b : MomentIndex, momentBasis b = 0 := by
   obtain ⟨b, h | h⟩ := basisPair_covers 0 0
-  all_goals exact ⟨b, by simp [momentBasis, h]⟩
+  all_goals exact ⟨b, by simp only [momentBasis, h, variableExponent_zero, add_zero]⟩
 
 theorem momentBasis_single (i : Fin 14) :
     ∃ b : MomentIndex, momentBasis b = Finsupp.single i 1 := by
   obtain ⟨b, h | h⟩ := basisPair_covers 0 i.succ
-  · exact ⟨b, by simp [momentBasis, h]⟩
-  · exact ⟨b, by simp [momentBasis, h]⟩
+  · exact ⟨b, by simp only [momentBasis, h, variableExponent_zero,
+      variableExponent_succ, zero_add]⟩
+  · exact ⟨b, by simp only [momentBasis, h, variableExponent_zero,
+      variableExponent_succ, add_zero]⟩
 
 theorem momentBasis_pair (i j : Fin 14) :
     ∃ b : MomentIndex, momentBasis b = Finsupp.single i 1 + Finsupp.single j 1 := by
   obtain ⟨b, h | h⟩ := basisPair_covers i.succ j.succ
-  · exact ⟨b, by simp [momentBasis, h]⟩
-  · exact ⟨b, by simp [momentBasis, h, add_comm]⟩
+  · exact ⟨b, by simp only [momentBasis, h, variableExponent_succ]⟩
+  · exact ⟨b, by simp only [momentBasis, h, variableExponent_succ, add_comm]⟩
 
 theorem momentBasis_covers (d : Exponent) (hd : d.sum (fun _ n => n) ≤ 2) :
     ∃ b : MomentIndex, momentBasis b = d := by
