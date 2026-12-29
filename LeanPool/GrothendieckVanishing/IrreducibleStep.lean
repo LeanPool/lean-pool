@@ -92,7 +92,6 @@ theorem sHom_stalk_bijective_at
     change T.map (TopCat.Sheaf.zeroOutsideInt.sHomVal hRsh s) _ = _
     rw [TopCat.Presheaf.stalkFunctor_map_germ_apply]
     simp_all
-    rfl
   have h_surj : Function.Surjective sHom_x := by
     intro a; obtain ⟨k, hk⟩ := hgen a
     refine ⟨k • TopCat.Presheaf.germ (TopCat.Sheaf.zeroOutsideInt U).obj U x hxU
@@ -426,7 +425,7 @@ theorem closedComplementVanishing
     Subsingleton (Sheaf.H (⟨C, hC⟩ : TopCat.Sheaf AddCommGrpCat.{u} X) n) := by
   let Csh : TopCat.Sheaf AddCommGrpCat.{u} X := ⟨C, hC⟩
   set Y := (V : Set X)ᶜ
-  have hYcl : IsClosed Y := V.2.isClosed_compl
+  have hYcl : IsClosed Y := V.is_open'.isClosed_compl
   have hY_dim_lt_top : topologicalKrullDim Y < ⊤ := by
     change topologicalKrullDim (Set.compl (V : Set X)) < ⊤
     exact topologicalKrullDim_lt_top_of_lt_nat (by simpa [gt_iff_lt] using hn)
@@ -490,7 +489,7 @@ theorem zeroOutsideInt_cohomology_vanishing
     topologicalKrullDim_lt_top_of_lt_nat hVcompl_lt_succ
   have hVcompl_lt_X : topologicalKrullDim (Set.compl (V : Set X)) < topologicalKrullDim X :=
     topologicalKrullDim_lt_of_isIrreducible_of_isClosed
-      V.2.isClosed_compl
+      V.is_open'.isClosed_compl
       (Set.compl_ne_univ.mpr (Set.ne_empty_iff_nonempty.mp
         (Opens.coe_eq_empty.not.mpr hV)))
       hVcompl_lt_top
@@ -543,7 +542,7 @@ theorem subsheaf_zeroOutsideInt_vanishing
       have hV'compl_lt_X :
           topologicalKrullDim (Set.compl (V' : Set X)) < topologicalKrullDim X :=
         topologicalKrullDim_lt_of_isIrreducible_of_isClosed
-          V'.2.isClosed_compl
+          V'.is_open'.isClosed_compl
           (Set.compl_ne_univ.mpr (Set.ne_empty_iff_nonempty.mp
             (Opens.coe_eq_empty.not.mpr hV'ne)))
           hV'compl_lt_top
