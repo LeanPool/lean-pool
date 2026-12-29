@@ -345,7 +345,7 @@ theorem dfsNode_dom (n : Nat) (f : Nat → Nat → Bool) : ∀ (fuel : Nat) (pat
       (fun l hl => hpthc l hl v (by simp)) (hjmpc.child v)) habort2
   case refine_10 =>
     intro fuel path invPath p processed orb st v vs habort orb1 hmark p' s hind inW p'' tr href
-      childInv' st1 st2 habort2 orb2 ih1 _ih1' ih2 D hnode htcex hverts hnodup hfuel hnone
+      childInv' st1 st2 habort2 orb2 ih1 ih2 D hnode htcex hverts hnodup hfuel hnone
       hgood hpthc hjmpc hloop hproc hmarkP hgens
     obtain ⟨c, htc, hv, hcell⟩ := hverts v (by simp)
     have hchild : child (Graph.ofOracle n f) p v = (p'', tr) := by rw [child, hind]; exact href
