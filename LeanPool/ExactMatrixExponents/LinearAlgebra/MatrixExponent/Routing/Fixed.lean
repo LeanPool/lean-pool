@@ -277,7 +277,7 @@ theorem flex_covers (q : Proposal T H) (g : J → I ⊕ E) (u : Finset J) (m : �
   have hV (j) : 1 ≤ V j := by
     apply one_le_prod
     intro i _
-    have h := pow_le_pow_left' (hT i) (q.orders j i)
+    have h := pow_le_pow_left (hT i) (q.orders j i)
     rw [one_pow] at h
     exact h
   let l := m + Fintype.card q.move.letter
@@ -289,7 +289,7 @@ theorem flex_covers (q : Proposal T H) (g : J → I ⊕ E) (u : Finset J) (m : �
     rw [bundle, bundle, ← prod_pow]
     exact prod_le_prod fun i _ => by
       rw [← pow_mul]
-      exact pow_le_pow_right' (hV i) (rounded_covers a m hz t i)
+      exact pow_le_pow_right (hV i) (rounded_covers a m hz t i)
   have cmp := q.batch_scaled u hu m l z (Nat.le_add_right _ _) round
   refine q.place_trade g u m l hd (fun j => T j ^ z) n (fun j => U j ^ z) ?_ ?_
   · intro j

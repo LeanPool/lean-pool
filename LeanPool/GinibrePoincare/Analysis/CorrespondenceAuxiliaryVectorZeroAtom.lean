@@ -68,13 +68,13 @@ theorem vectorSpectralMeasure_zero_atom (R : H →L[ℂ] H) (hR : IsSelfAdjoint 
     let f : ℝ → ℝ := fun r => 1-resolventEvolutionMultiplier (t : ℝ) r
     have hf : Continuous f := continuous_const.sub (resolventEvolutionMultiplier_continuous _)
     let φ : C_c(spectrum ℝ R, ℝ) :=
-      ⟨⟨fun r => f r.val, hf.comp continuous_subtype_val⟩,
+      ⟨⟨fun r => f r.val, hf.comp continuous_subtypeVal⟩,
         HasCompactSupport.of_compactSpace _⟩
     have hφ : ∀ r : spectrum ℝ R, 0 ≤ φ r := by
       intro r
       exact sub_nonneg.mpr (resolventEvolutionMultiplier_mem_unit_interval
         t.coe_nonneg (hSpec r.property)).2
-    have hK : IsCompact K := (isClosed_eq continuous_subtype_val continuous_const).isCompact
+    have hK : IsCompact K := (isClosed_eq continuous_subtypeVal continuous_const).isCompact
     have hφK : ∀ r ∈ K, φ r = 1 := by
       intro r hr
       change 1-resolventEvolutionMultiplier (t : ℝ) r.val = 1
@@ -117,7 +117,7 @@ theorem vectorSpectralMeasure_zero_atom (R : H →L[ℂ] H) (hR : IsSelfAdjoint 
 theorem ginibreResolventVectorSpectralMeasure_zero_atom (n : ℕ) (hn : 0 < n)
     (u : ginibreSymmetricL2 n) : ginibreResolventVectorSpectralMeasure n hn u {0} = 0 := by
   unfold ginibreResolventVectorSpectralMeasure
-  rw [Measure.map_apply measurable_subtype_coe (measurableSet_singleton 0)]
+  rw [Measure.map_apply measurable_subtypeVal (measurableSet_singleton 0)]
   exact vectorSpectralMeasure_zero_atom _ (ginibreFullComplexResolvent_isSelfAdjoint n hn)
     (ginibreFullComplexResolvent_spectrum n hn) (ginibreFullComplexResolvent_denseRange n hn) u
 

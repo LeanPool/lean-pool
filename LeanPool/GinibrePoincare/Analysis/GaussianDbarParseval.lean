@@ -908,7 +908,7 @@ theorem coeff_raw (ρ : ℝ) (p q : ℕ) (d : ComplexHermiteIndex →₀ ℕ) :
           (Nat.choose p k : ℂ) * (Nat.choose q k : ℂ)) by
     intro k
     exact C_mul_Z_pow_mul_W_pow_eq_monomial _ _ _]
-  simp [eq_comm]
+  simp
 
 theorem hermiteExponent_injective_of_le {p q k l : ℕ}
     (hk : k ≤ p) (hl : l ≤ p)

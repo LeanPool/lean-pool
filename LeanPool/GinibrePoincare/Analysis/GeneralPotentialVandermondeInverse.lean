@@ -94,7 +94,8 @@ theorem potentialInverseVandermonde_memLp (n : ℕ) (hn : 0 < n)
     (potentialVandermondeMultiplier_continuous n hV).measurable.inv.aestronglyMeasurable.mul
       ((Lp.aestronglyMeasurable v).mono_ac
         (potentialMeasure_absolutelyContinuous_configurationVolume n V))
-  rw [memLp_iff, eLpNorm_eq_eLpNorm' (by norm_num) (by norm_num) hf,
+  rw [memLp_iff_eLpNorm_of_ne_zero (p := 2) (by norm_num)]
+  rw [eLpNorm_eq_eLpNorm' (by norm_num) (by norm_num) hf,
     eLpNorm'_eq_lintegral_eNorm]
   norm_num only [ENNReal.toReal_ofNat]
   rw [potentialInverseVandermonde_lintegral n hn hV hfin v]

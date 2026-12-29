@@ -50,7 +50,7 @@ theorem weighted_state (v : AddValuation K (WithTop ℚ)) (hv : constants E K �
       refine Summable.of_nonneg_of_le (fun n => hp _ _) ?_ (hg.mul_right C)
       intro n
       unfold L
-      rw [Int.cast_natCast, neg_mul, ← mul_neg, Real.exp_nat_mul]
+      rw [Int.cast_natCast, neg_mul, ← mul_neg, Real.exp_natCast_mul]
       exact mul_le_mul_of_nonneg_left (best_le _ _ _ (fun l _ => hC l)) (by positivity)
     · obtain ⟨m, hm⟩ := best_floor v f hf A
       apply (summable_nat_add_iff (m + 1)).mp
@@ -527,7 +527,7 @@ theorem Family.assisted_star [Infinite E] (h : Family A d) (f : ITensor (integra
       have hl := scalar_bound f hscalar (Star.lagrange_bound D i hx)
       refine (mul_le_mul hl (pow_le_pow_left₀ hp ha N) (pow_nonneg hp _) (Real.exp_nonneg _)).trans
         ?_
-      rw [← Real.exp_nat_mul, ← Real.exp_add, ← Real.exp_nat_mul, Real.exp_le_exp]
+      rw [← Real.exp_natCast_mul, ← Real.exp_add, ← Real.exp_natCast_mul, Real.exp_le_exp]
       have hc := Star.credit_bound D R μ d N hμ i
       unfold Star.credit at hc
       linarith only [hc]

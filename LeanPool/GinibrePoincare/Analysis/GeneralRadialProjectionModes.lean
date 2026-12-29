@@ -77,14 +77,14 @@ theorem planarLebesguePhase_comp (a b : ℂ) (ha : ‖a‖ = 1) (hb : ‖b‖ = 
 `t ↦ u ∘ (z ↦ e^(2πit/T) z)`: the angular mode of order `k` of `u ∈ L²(ℂ)`. -/
 def planarRotationCoefficient {T : ℝ} [Fact (0 < T)]
     (u : PlanarLebesgueL2) (k : ℤ) : PlanarLebesgueL2 :=
-  fourierCoeff (fun t : AddCircle T =>
+  AddCircle.fourierCoeff (fun t : AddCircle T =>
     planarLebesguePhase (AddCircle.toCircle t) (Circle.norm_coe _) u) k
 
 theorem planarRotationCoefficient_eigen {T : ℝ} [Fact (0 < T)]
     (u : PlanarLebesgueL2) (k : ℤ) (s : AddCircle T) :
     planarLebesguePhase (AddCircle.toCircle s) (Circle.norm_coe _)
       (planarRotationCoefficient (T := T) u k) =
-    fourier k s • planarRotationCoefficient (T := T) u k := by
+    AddCircle.fourier k s • planarRotationCoefficient (T := T) u k := by
   unfold planarRotationCoefficient
   apply circle_orbit_fourierCoeff_eigen (fun t : AddCircle T =>
     planarLebesguePhase (AddCircle.toCircle t) (Circle.norm_coe _)) u

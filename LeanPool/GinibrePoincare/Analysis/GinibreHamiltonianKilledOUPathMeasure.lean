@@ -131,20 +131,21 @@ theorem ginibreHamiltonianKilledOUActionMeasure_reverse {Ω : Type*} [Measurable
     (hB : IsBrownianReal B P) (Z : Ω → ℝ) (hZ : HasLaw Z (gaussianReal 0 (1 / 2)) P)
     (hind : IndepFun Z (fun ω t => B t ω) P) (α R : ℝ) (T : ℝ≥0) :
     ((ginibreConfigurationOUReferenceLaw n B P Z (2*α/(n : ℝ)).toNNReal T).withDensity
-      (fun x => ENNReal.ofReal (ginibreHamiltonianKilledOUActionWeight n α (T : ℝ) R T.property
+      (fun x => ENNReal.ofReal (ginibreHamiltonianKilledOUActionWeight n α (T : ℝ) R T.val_nonneg
           x))).map
-      (fun x => x.comp (ginibreHamiltonianCompactReverseTime (T : ℝ) T.property)) =
+      (fun x => x.comp (ginibreHamiltonianCompactReverseTime (T : ℝ) T.val_nonneg)) =
     (ginibreConfigurationOUReferenceLaw n B P Z (2*α/(n : ℝ)).toNNReal T).withDensity
-      (fun x => ENNReal.ofReal (ginibreHamiltonianKilledOUActionWeight n α (T : ℝ) R T.property x))
+      (fun x => ENNReal.ofReal
+        (ginibreHamiltonianKilledOUActionWeight n α (T : ℝ) R T.val_nonneg x))
           := by
   exact invariant_measure_withDensity_of_invariant_weight _ _
     (ContinuousMap.continuous_precomp (ginibreHamiltonianCompactReverseTime (T : ℝ)
-        T.property)).measurable
+        T.val_nonneg)).measurable
     (ginibreConfigurationOUReferenceLaw_reverse n B P hB Z hZ hind _ T) _
     (ENNReal.measurable_ofReal.comp (ginibreHamiltonianKilledOUActionWeight_measurable n α (T : ℝ) R
-        T.property))
+        T.val_nonneg))
     (fun x => congrArg ENNReal.ofReal (ginibreHamiltonianKilledOUActionWeight_reverse n α (T : ℝ) R
-        T.property x))
+        T.val_nonneg x))
 
 end
 end GinibrePoincare

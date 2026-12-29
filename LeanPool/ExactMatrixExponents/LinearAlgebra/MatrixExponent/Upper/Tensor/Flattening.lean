@@ -172,9 +172,11 @@ private def insertBlockRows [DecidableEq Y] [DecidableEq Z]
 /-- Ordinary matrix rank is additive on block diagonal matrices. This is a
 statement about ranges of linear maps, with no tensor rank additivity premise. -/
 theorem blockMatrix_rank {m n p q : Type*}
-    [Finite m] [Fintype n] [Finite p] [Fintype q]
+    [Finite m] [Finite n] [Finite p] [Finite q]
     (A : Matrix m n Coeff) (B : Matrix p q Coeff) :
     Matrix.rank (blockMatrix A B) = A.rank + B.rank := by
+  let : Fintype n := Fintype.ofFinite n
+  let : Fintype q := Fintype.ofFinite q
   let : Fintype m := Fintype.ofFinite m
   let : Fintype p := Fintype.ofFinite p
   have hblock : blockMatrix A B = Matrix.fromBlocks A 0 0 B := by
@@ -206,8 +208,8 @@ theorem blockMatrix_rank {m n p q : Type*}
   let ep :
       ((LinearMap.range A.mulVecLin).prod (LinearMap.range B.mulVecLin)) ≃ₗ[Coeff]
         (LinearMap.range A.mulVecLin) × (LinearMap.range B.mulVecLin) :=
-    { toFun := fun x => (⟨x.1.1, x.2.1⟩, ⟨x.1.2, x.2.2⟩)
-      invFun := fun x => ⟨(x.1.1, x.2.1), ⟨x.1.2, x.2.2⟩⟩
+    { toFun := fun x => (⟨x.val.1, x.property.1⟩, ⟨x.val.2, x.property.2⟩)
+      invFun := fun x => ⟨(x.1.val, x.2.val), ⟨x.1.property, x.2.property⟩⟩
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl
       map_add' := fun _ _ => rfl
@@ -216,11 +218,12 @@ theorem blockMatrix_rank {m n p q : Type*}
     (Matrix.fromBlocks A 0 0 B).rank =
         Module.finrank Coeff
           ((LinearMap.range A.mulVecLin).prod (LinearMap.range B.mulVecLin)) :=
-      (e.ofSubmodules _ _ hmap).finrank_eq
+      (Matrix.finrank_range_mulVecLin _).symm.trans (e.ofSubmodules _ _ hmap).finrank_eq
     _ = Module.finrank Coeff
         ((LinearMap.range A.mulVecLin) × (LinearMap.range B.mulVecLin)) :=
       ep.finrank_eq
-    _ = A.rank + B.rank := Module.finrank_prod
+    _ = A.rank + B.rank := by
+      rw [Module.finrank_prod, Matrix.finrank_range_mulVecLin, Matrix.finrank_range_mulVecLin]
 
 /-- The cross rows of a full tensor direct sum are all zero; removing exactly
 these rows leaves the block diagonal matrix without changing its rank. -/

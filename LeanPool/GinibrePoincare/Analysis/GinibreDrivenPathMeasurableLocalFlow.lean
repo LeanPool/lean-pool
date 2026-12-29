@@ -79,12 +79,12 @@ theorem ginibreDrivenPath_measurable_local_flow (n : ℕ) (α : ℝ) (z : Config
     hLip.continuous hZero _ hUC
   let q : C(Icc 0 τ, Icc 0 ε) :=
     ⟨fun t => ⟨t, ⟨t.property.1, t.property.2.trans hτε⟩⟩,
-      continuous_subtype_val.subtype_mk _⟩
+      continuous_subtypeVal.subtype_mk _⟩
   let Ψ : drivenSmallNoiseSpace (Configuration n) δ → C(Icc 0 τ, Configuration n) :=
     fun N => (Φ N.val).comp q
   have hΨ : Continuous Ψ :=
     (ContinuousMap.compCLM (R := ℝ) (Configuration n) q).continuous.comp (hLip.continuous.comp
-        continuous_subtype_val)
+        continuous_subtypeVal)
   have hRange (N : drivenSmallNoiseSpace (Configuration n) δ) (t : Icc 0 τ) :
       Ψ N t ∈ U ∩ {x : Configuration n | CollisionFree x} :=
     hStay N.val (q t) N.property t.property.2

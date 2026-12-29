@@ -103,7 +103,7 @@ theorem ginibreDrivenGlobalPathElement_measurable {n : ℕ} (hn : 0 < n) (α : �
         ginibreDrivenMaximalValue n α p.2.val p.1.val (Real.toNNReal t) else p.1.val) :=
     (ginibreDrivenMaximalValue_joint_measurable hn α (Real.toNNReal t)).ite
     (ginibreDriven_global_joint_measurableSet hn α)
-    (continuous_subtype_val.comp continuous_fst).measurable
+    (continuous_subtypeVal.comp continuous_fst).measurable
   convert hm using 1
   funext p
   simp only [ginibreDrivenGlobalPathElement]

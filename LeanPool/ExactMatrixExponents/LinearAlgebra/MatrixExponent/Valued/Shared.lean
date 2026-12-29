@@ -66,7 +66,7 @@ private theorem scalar_values (g : ITensor O S →+* ℝ) (hg : Monotone g) (b :
   have hz : 0 ≤ g (ITensor.scalar O S c) := by
     simpa using hg (ITensor.zero_le (ITensor.scalar O S c))
   apply (pow_left_inj₀ hz (Real.exp_pos _).le q.den_pos.ne').mp
-  rw [eq, ← Real.exp_nat_mul]
+  rw [eq, ← Real.exp_natCast_mul]
   have he : (q : ℝ) * q.den = q.num := by exact_mod_cast q.mul_den_eq_num
   rw [← he]
   congr 1

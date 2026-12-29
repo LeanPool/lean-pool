@@ -292,7 +292,7 @@ theorem ExtendsAt.span (h : ExtendsAt P x) :
       exact ha.trans (add_le_add_right ih _)
   have hsum : val T ≤ ∑ v ∈ s, val v :=
     (hf (((Tensor.padding A).le_iff _ _).mpr hrel)).trans (subadd s)
-  have hne : s.Nonempty := Finset.nonempty_iff_ne_empty.mpr fun he => by
+  have hne : s.Nonempty := Finset.ne_empty_iff_nonempty.mp fun he => by
     rw [he, Finset.sum_empty] at hsum
     exact hpos.not_ge hsum
   obtain ⟨v, hv, hm⟩ := Finset.exists_max_image s val hne
@@ -528,8 +528,8 @@ def changeAt {e : A → ℕ} (i : A) (x : States 1 e) {h : ℕ} (w : Level 1 h) 
   ⟨Function.update (fun l => (x l).val) i w.val j, by
     by_cases hj : j = i
     · subst j
-      simpa using w.2
-    · simpa [hj] using (x j).2⟩
+      simpa using w.property
+    · simpa [hj] using (x j).property⟩
 
 omit [Fintype A] in
 open scoped Classical in
@@ -671,9 +671,9 @@ private theorem units {q e : ℕ} (a : Level 1 q) (b : Level 1 e) :
   have hs (t : Wedge 1) (ht : t ∈ v.support) :
       Sphere.energy t.val ∈ range (⌊Sphere.width q e⌋₊ + 1) := by
     refine mem_range.mpr (Nat.lt_succ_of_le (Nat.le_floor ?_))
-    simpa only [a.2, b.2] using hv t ht
+    simpa only [a.property, b.property] using hv t ht
   refine ⟨v, fun x y => ?_⟩
-  have hh := he x.val y.val (x.2.trans a.2.symm) (y.2.trans b.2.symm)
+  have hh := he x.val y.val (x.property.trans a.property.symm) (y.property.trans b.property.symm)
   simp only [Finsupp.linearCombination_apply, Finsupp.sum, smul_eq_mul, ← Subtype.ext_iff] at hh
   rw [← hh, ← sum_fiberwise_of_maps_to hs]
   refine sum_congr rfl fun h _ => ?_
@@ -683,7 +683,7 @@ private theorem units {q e : ℕ} (a : Level 1 q) (b : Level 1 e) :
     ?_ (fun _ _ _ => rfl)
   intro t _ ht
   have hv' : t.val ∈ v.support := Finsupp.mem_support_iff.mpr (left_ne_zero_of_mul ht)
-  exact ⟨t.val, mem_filter.mpr ⟨hv', t.2⟩, ht, rfl⟩
+  exact ⟨t.val, mem_filter.mpr ⟨hv', t.property⟩, ht, rfl⟩
 
 variable (z : A → F) (i : A) (e : A → ℕ) (q : ℕ)
 
@@ -698,7 +698,7 @@ private theorem coefficient (hz : Function.Injective z) (T : Finset F) (hd : Dis
   obtain ⟨f, hf⟩ := recover_level (r := 1) (mark z i) T hd h q (e i) _ hT
   obtain ⟨c, hc, hc'⟩ := order_added z i (Function.update e i h) q
   refine ⟨fun s => f s / c, fun x a w => ?_⟩
-  rw [hf a w.val _ w.2 (rest_avoids z hz i x) (weight_rest _ _ _)]
+  rw [hf a w.val _ w.property (rest_avoids z hz i x) (weight_rest _ _ _)]
   refine sum_congr rfl fun s _ => ?_
   rw [hc', changeAt_val, ite_eq_left rfl, rest_changeAt, ← mul_assoc, div_mul_cancel₀ _ hc]
   rfl
@@ -829,8 +829,8 @@ private def selectWord {e : A → ℕ} (i j : A) {h : ℕ} (v : Level 1 h) (w : 
     Level 1 (Function.update e i h j) :=
   ⟨if j = i then v.val else w.val, by
     by_cases hj : j = i
-    · simpa [hj] using v.2
-    · simpa [hj] using w.2⟩
+    · simpa [hj] using v.property
+    · simpa [hj] using w.property⟩
 
 open scoped Classical in
 private theorem probe (z : A → F) (hz : Function.Injective z) (e : A → ℕ) (i : A) (q : ℕ)

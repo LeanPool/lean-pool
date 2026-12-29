@@ -612,7 +612,7 @@ private theorem absorb_log {A B C D : ℝ} (hC : 0 ≤ C) (hD : 0 ≤ D)
     (by positivity) (by positivity)
   intro n hn
   rw [← Real.mul_rpow (by positivity) (by positivity), Real.rpow_def_of_pos (by positivity),
-    ← Real.exp_nat_mul, ← Real.exp_nat_mul, ← Real.exp_add, Real.exp_le_exp]
+    ← Real.exp_natCast_mul, ← Real.exp_natCast_mul, ← Real.exp_add, Real.exp_le_exp]
   have he := Real.log_le_log (by positivity : 0 < 1 + (n : ℝ) * D)
     (show 1 + (n : ℝ) * D ≤ (1 + D) * (n + 1) by linarith)
   linarith only [h n hn, mul_le_mul_of_nonneg_left he hC]

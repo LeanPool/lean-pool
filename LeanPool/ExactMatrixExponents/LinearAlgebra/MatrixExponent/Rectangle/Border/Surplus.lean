@@ -102,7 +102,7 @@ theorem ZClosure.cells (h : ZClosure (rankSet F i j k r) (coefficients w)) {u : 
   have hh := cell_bound F _ _ _ _ (pow_pos hi n) (pow_pos hj n) (pow_pos hk n) _ s hs₀ hs'
     (rankW_spec (WPower w n))
   simp only [hs, short_pow, Nat.cast_pow, Real.log_pow, ← mul_sub] at hh
-  rw [homogeneous F ha (sub_nonneg.mpr hb) hc (Nat.cast_nonneg _), Real.exp_nat_mul] at hh
+  rw [homogeneous F ha (sub_nonneg.mpr hb) hc (Nat.cast_nonneg _), Real.exp_natCast_mul] at hh
   rw [one_mul, Real.rpow_natCast]
   exact hh.trans (by exact_mod_cast closure_pow h n)
 

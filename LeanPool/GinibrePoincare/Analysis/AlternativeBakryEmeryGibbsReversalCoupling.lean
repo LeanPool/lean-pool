@@ -71,7 +71,7 @@ theorem bakryEmeryGibbsOU_normalized_equation {Ω : Type*} {n : ℕ} (hn : 0 < n
   congr 1
   apply intervalIntegral.integral_congr
   intro s hs
-  have hs0 : 0 ≤ s := (show s ∈ Icc (0 : ℝ) (t : ℝ) by simpa [uIcc_of_le t.property] using hs).1
+  have hs0 : 0 ≤ s := (show s ∈ Icc (0 : ℝ) (t : ℝ) by simpa [uIcc_of_le t.val_nonneg] using hs).1
   unfold ginibreHamiltonianOUReferenceProcess ginibreHamiltonianOUValue
   dsimp only
   rw [Real.coe_toNNReal _ hs0, hcoef]
@@ -93,14 +93,14 @@ theorem bakryEmeryGibbs_actual_stopped_coupling {Ω : Type*} {n : ℕ} (hn : 0 <
     ∀ sample t (ht : t ≤ θ sample),
       bakryEmeryGibbsPath W hW κ hκ hc T
         (z, bakryEmeryCorrectedCompactDriver n W hW B T Y hYC sample)
-        ⟨(t : ℝ), ⟨t.property, by exact_mod_cast ht.trans (hθ sample)⟩⟩ =
+        ⟨(t : ℝ), ⟨t.val_nonneg, by exact_mod_cast ht.trans (hθ sample)⟩⟩ =
       ginibreHamiltonianOUReferenceProcess n ((n : ℝ)^2) z B t sample := by
   intro sample
   let y : ℝ → Configuration n := fun s => Y s.toNNReal sample
   let N := bakryEmeryCorrectedCompactDriver n W hW B T Y hYC sample
   have hy : Continuous y := (hYC sample).comp continuous_real_toNNReal
   have hEq : ∀ t ∈ Icc (0 : ℝ) (θ sample : ℝ), y t = z+
-      (configurationEuclideanEquiv n).symm (bkWeightedExtension T T.property N t)+
+      (configurationEuclideanEquiv n).symm (bkWeightedExtension T T.val_nonneg N t)+
       ∫ s in (0 : ℝ)..t, bakryEmeryGibbsConfigurationDrift W (y s) := by
     intro t ht
     have htt : t.toNNReal ≤ θ sample := Real.toNNReal_le_iff_le_coe.mpr ht.2
@@ -131,13 +131,13 @@ theorem bakryEmeryGibbs_actual_stopped_coupling {Ω : Type*} {n : ℕ} (hn : 0 <
       rw [← intervalIntegral.integral_sub hiD hiOU]
       exact intervalIntegral.integral_congr (fun s _ =>
         bakryEmeryGibbsConfigurationTilt_eq_drift hn W (hW.differentiable (by norm_num)) (y s))
-    have hN : (configurationEuclideanEquiv n).symm (bkWeightedExtension T T.property N t) =
+    have hN : (configurationEuclideanEquiv n).symm (bkWeightedExtension T T.val_nonneg N t) =
         (ginibreBrownianFullContinuousNoise n B ((n : ℝ)^2) sample).val t -
           ∫ s in (0 : ℝ)..t, bakryEmeryGibbsConfigurationTilt n W (y s) := by
       have htT : t ∈ Icc (0 : ℝ) (T : ℝ) := ⟨ht.1, ht.2.trans (by exact_mod_cast hθ sample)⟩
-      have hEval : bkWeightedExtension (T : ℝ) T.property N t = N ⟨t, htT⟩ := by
+      have hEval : bkWeightedExtension (T : ℝ) T.val_nonneg N t = N ⟨t, htT⟩ := by
         unfold bkWeightedExtension
-        exact congrArg N (projIcc_of_mem T.property htT)
+        exact congrArg N (projIcc_of_mem T.val_nonneg htT)
       rw [hEval]
       simp only [N, bakryEmeryCorrectedCompactDriver, ContinuousMap.coe_mk,
           bakryEmeryOriginalCompactDriver]
@@ -159,9 +159,9 @@ theorem bakryEmeryGibbs_actual_stopped_coupling {Ω : Type*} {n : ℕ} (hn : 0 <
     rw [hs, hOU, hIOU, hN, hIt]
     abel
   have hId := bakryEmeryGibbsPath_prefix_identification W hW κ hκ hc z T N (θ sample)
-    (θ sample).property (by exact_mod_cast hθ sample) y hy.continuousOn hEq
+    (θ sample).val_nonneg (by exact_mod_cast hθ sample) y hy.continuousOn hEq
   intro t ht
-  have he := hId t ⟨t.property, by exact_mod_cast ht⟩
+  have he := hId t ⟨t.val_nonneg, by exact_mod_cast ht⟩
   simpa only [y, Real.toNNReal_coe, hStopped, min_eq_left ht] using he
 
 end

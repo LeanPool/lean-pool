@@ -70,14 +70,14 @@ theorem ginibreOriginalEquilibrium_two_radius_gamma_product {Ω : Type*}
     (B : (Fin n × Fin 2) → ℝ≥0 → Ω → ℝ) (hB : ∀ i, IsBrownianReal (B i) P)
     (hiB : iIndepFun (fun i ω t => B i t ω) P) (T : ℝ≥0) :
     (ginibreOriginalEquilibriumPathLaw n α T P B).map
-      (fun x => (ginibreCenterSquared n (x ⟨T, T.property, le_rfl⟩),
-        pairwiseRadius (x ⟨T, T.property, le_rfl⟩))) =
+      (fun x => (ginibreCenterSquared n (x ⟨T, T.val_nonneg, le_rfl⟩),
+        pairwiseRadius (x ⟨T, T.val_nonneg, le_rfl⟩))) =
       (gammaMeasure 1 1).prod (gammaMeasure (recenteredGammaShape n : ℝ) 1) := by
   have hm : Measurable (fun z : Configuration n => (ginibreCenterSquared n z, pairwiseRadius z)) :=
       by
     unfold ginibreCenterSquared pairwiseRadius coordinateSum
     fun_prop
-  have he : Measurable (fun x : C(Icc (0 : ℝ) (T : ℝ), Configuration n) => x ⟨T, T.property,
+  have he : Measurable (fun x : C(Icc (0 : ℝ) (T : ℝ), Configuration n) => x ⟨T, T.val_nonneg,
       le_rfl⟩) :=
     (continuous_eval_const _).measurable
   have hl := ginibreOriginalEquilibriumPathLaw_terminal (by omega : 0<n) α P B hB hiB T

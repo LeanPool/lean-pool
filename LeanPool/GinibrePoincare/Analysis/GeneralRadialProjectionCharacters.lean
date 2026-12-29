@@ -36,6 +36,7 @@ SOFTWARE.
 module
 
 public import LeanPool.GinibrePoincare.Analysis.GeneralRadialProjectionFourier
+import Mathlib.MeasureTheory.Group.Integral
 
 /-!
 # General radial projection characters
@@ -66,12 +67,12 @@ theorem circle_fourierCoeff_translate {T : ℝ} [Fact (0 < T)]
       simp only [AddCircle.fourier_apply, smul_add, AddCircle.toCircle_add, Circle.coe_mul]
     have hcancel : AddCircle.fourier k s * AddCircle.fourier (-k) s = 1 := by
       rw [← AddCircle.fourier_add]
-      simp only [add_neg_cancel, fourier_zero]
+      simp only [add_neg_cancel, AddCircle.fourier_zero]
     rw [hsum]
     calc
       _ = AddCircle.fourier (-k) t * (AddCircle.fourier k s * AddCircle.fourier (-k) s) := by ring
       _ = _ := by rw [hcancel, mul_one]
-  unfold fourierCoeff
+  unfold AddCircle.fourierCoeff
   calc
     (∫ t : AddCircle T, AddCircle.fourier (-k) t • f (t + s) ∂AddCircle.haarAddCircle) =
         ∫ t : AddCircle T, AddCircle.fourier k s • (AddCircle.fourier (-k) (t + s) • f (t + s))
@@ -81,7 +82,7 @@ theorem circle_fourierCoeff_translate {T : ℝ} [Fact (0 < T)]
     _ = AddCircle.fourier k s • (∫ t : AddCircle T, AddCircle.fourier (-k) (t + s) • f (t + s)
           ∂AddCircle.haarAddCircle) := integral_smul _ _
     _ = _ := congrArg (fun v => AddCircle.fourier k s • v)
-      (integral_add_right_eq_self (fun t : AddCircle T => fourier (-k) t • f t) s)
+      (integral_add_right_eq_self (fun t : AddCircle T => AddCircle.fourier (-k) t • f t) s)
 
 /-- Actual circle-orbit Fourier coefficients are genuine unitary eigenvectors. -/
 theorem circle_orbit_fourierCoeff_eigen {T : ℝ} [Fact (0 < T)]
@@ -92,10 +93,9 @@ theorem circle_orbit_fourierCoeff_eigen {T : ℝ} [Fact (0 < T)]
     (s : AddCircle T) (k : ℤ) :
     U s (AddCircle.fourierCoeff (fun t => U t x) k) =
       AddCircle.fourier k s • AddCircle.fourierCoeff (fun t => U t x) k := by
-  rw [fourierCoeff]
-  change (U s).toLinearIsometry (∫ t : AddCircle T, AddCircle.fourier
-      (-k) t • U t x ∂AddCircle.haarAddCircle)
-      = _
+  rw [AddCircle.fourierCoeff]
+  change (U s).toLinearIsometry (∫ t : AddCircle T,
+      AddCircle.fourier (-k) t • U t x ∂AddCircle.haarAddCircle) = _
   rw [← (U s).toLinearIsometry.integral_comp_comm]
   have he : (fun t => U s (AddCircle.fourier (-k) t • U t x)) =
       (fun t => AddCircle.fourier (-k) t • U (t + s) x) := by

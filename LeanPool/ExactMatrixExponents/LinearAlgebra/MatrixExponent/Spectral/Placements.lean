@@ -131,9 +131,9 @@ private theorem project_prod [DecidableEq S] {d : ℕ} (b : Module.Basis (Fin d)
 private theorem repr_sum {d : ℕ} (b : Module.Basis (Fin d) K L) (j : Fin d)
     {X : Type} [Fintype X] (u : X → L) (v : X → K) :
     b.repr (∑ y, u y * algebraMap K L (v y)) j = ∑ y, b.repr (u y) j * v y := by
-  rw [map_sum, Finsupp.finsetSum_apply]
+  rw [map_sum, sum_apply]
   refine Finset.sum_congr rfl fun y _ => ?_
-  rw [mul_comm, ← Algebra.smul_def, map_smul, Finsupp.smul_apply, smul_eq_mul, mul_comm]
+  rw [mul_comm, ← Algebra.smul_def, map_smul, smul_apply, smul_eq_mul, mul_comm]
 
 open Classical in
 theorem descend [Nonempty S] [Module.Finite K L] {A B : Raw K S}
