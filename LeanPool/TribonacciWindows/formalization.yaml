@@ -158,7 +158,7 @@ review:
     reviewed the shared checker. A separate check of the total machine reduction compared all
     six counts under both conventions. No human peer review is claimed.
 fidelity:
-  divergences: All fifteen partial machine statements are unchanged. The partial state type is Fin
+  divergences: All fifteen earlier statements are unchanged. The partial state type is Fin
     n, with undefined output represented by none. The finite table does not formalize the general
     quotient theorem, an asymptotic growth law or a complexity bound for constructing machines.
     All six place-value counts are separate results. We remove resource overrides and split the
