@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The Interior and Union Problems for sets of uniqueness
+  description: A set of the circle is a set of uniqueness for trigonometric series if all of its closed
+    subsets are sets of uniqueness. Countable unions of Borel sets of uniqueness are sets of uniqueness,
+    even after adjoining one arbitrary set of uniqueness. The proofs develop Fourier-analytic support
+    and localization for pseudofunctions, use an analytic splitting argument, and apply Borel determinacy.
+  authors:
+  - Peter Burton
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 42A63
+  - 03E15
+sources:
+- title: The Interior Problem and the Union Problem for sets of uniqueness
+  id: https://hexagonmath.org/pdf/2612.10825v1
+  type: paper
+  relationship: formalizes
+  location: Theorems A–D and Corollary 8.1
+- title: Sets of uniqueness in Lean 4
+  id: https://github.com/peterburton1728/sets-of-uniqueness/tree/762cddb5aaeb65099762cb79339ad09fcd1a2565
+  type: repository
+  relationship: adapts
+related_formalizations:
+- title: Sven Manthe, A formalization of Borel determinacy in Lean
+  id: https://arxiv.org/abs/2502.03432
+  relationship: builds-on
+  note: The Union proof imports the existing Lean Pool port of the Borel determinacy theorem.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: SetsOfUniqueness.isSetOfUniqueness_of_forall_isClosed_subset
+  - declaration: SetsOfUniqueness.isSetOfUniqueness_iUnion_of_borel
+  - declaration: Uniq.isSetOfUniqueness_union_iUnion_of_borel
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus 5.6
+    tool_setup: Peter Burton selected the problems, directed the research and approved the final statements.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
