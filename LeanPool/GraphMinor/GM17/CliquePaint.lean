@@ -132,6 +132,17 @@ private theorem finite_node_pairs {M : Set S} (hfin : M.Finite) :
   rintro p ⟨a, ha, b, hb, -, rfl⟩
   exact ⟨(a, b), ⟨ha, hb⟩, rfl⟩
 
+private theorem isLineWithEnds_of_pair_eq {L : Set S} {A B a b : S} (h : IsLineWithEnds L A B)
+    (he : ({a, b} : Set S) = {A, B}) (hne : A ≠ B) : IsLineWithEnds L a b := by
+  have hA : A = a ∨ A = b := (Set.ext_iff.1 he _).2 (Or.inl rfl)
+  have hB : B = a ∨ B = b := (Set.ext_iff.1 he _).2 (Or.inr rfl)
+  rcases hA with e1 | e1 <;> rcases hB with e2 | e2
+  · exact absurd (e1.trans e2.symm) hne
+  · rwa [e1, e2] at h
+  · rw [e1, e2] at h
+    exact h.symm
+  · exact absurd (e1.trans e2.symm) hne
+
 /-- One chord for each pair of a clique of nodes. Each is a line with the ends of the pair, its
 inner points lie in a region, chords are disjoint off their ends, and each has two sides at each
 inner point. -/
@@ -251,17 +262,7 @@ theorem exists_chords [ConnectedSpace S] (hS : IsSurface S) (h : CellHyps Γ) {M
   obtain rfl : 𝓟 = P := h𝓟
   refine ⟨fun a ha b hb hne' => ?_, fun p hp => ⟨rg p, hrg p hp, hinner p hp, fun x hx => ?_⟩, hdj⟩
   · have hp : ({a, b} : Set S) ∈ P := ⟨a, ha, b, hb, hne', rfl⟩
-    have h1 := hLl _ hp
-    have h2 := hpe _ hp
-    have hA : A {a, b} = a ∨ A {a, b} = b := (Set.ext_iff.1 h2 _).2 (Or.inl rfl)
-    have hB : B {a, b} = a ∨ B {a, b} = b := (Set.ext_iff.1 h2 _).2 (Or.inr rfl)
-    have hne2 := hab _ hp
-    rcases hA with e1 | e1 <;> rcases hB with e2 | e2
-    · exact absurd (e1.trans e2.symm) hne2
-    · rwa [e1, e2] at h1
-    · rw [e1, e2] at h1
-      exact h1.symm
-    · exact absurd (e1.trans e2.symm) hne2
+    exact isLineWithEnds_of_pair_eq (hLl _ hp) (hpe _ hp) (hab _ hp)
   · have hsysp := hsp p hp
     have hmp := hmem p hp
     have hr := hrg p hp

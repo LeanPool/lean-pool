@@ -172,22 +172,17 @@ theorem IsMatchSetting.exists_cuff_padOrder [Nonempty S] (hM : D.IsMatchSetting 
   by_cases hY : Y.Nonempty
   swap
   · refine ⟨c, g, hch, fun q _ _ _ => ⟨0, 0, ?_⟩⟩
-    have hE : ∀ x, x ∉ cap.emb '' cuffEnds P₀ b Θ := by
-      rintro _ ⟨y, hy, rfl⟩
-      exact hY ⟨y, hy⟩
-    exact ⟨(hM.finite_cuffEnds Θ).image _, fun x hx => absurd hx (hE x), fun x hx => absurd hx
-      (hE x), fun x hx => absurd hx (hE x), fun x hx => absurd hx (hE x), fun x hx => absurd hx
-        (hE x),
+    have hE : ∀ x, x ∉ cap.emb '' cuffEnds P₀ b Θ := fun _ ⟨y, hy, _⟩ => hY ⟨y, hy⟩
+    exact ⟨(hM.finite_cuffEnds Θ).image _, fun x hx => absurd hx (hE x),
+      fun x hx => absurd hx (hE x), fun x hx => absurd hx (hE x), fun x hx => absurd hx (hE x),
       fun x hx => absurd hx (hE x), fun a _ _ ha => absurd ha (hE _)⟩
   obtain ⟨y₀, e₀, he₀, heΘ, hy₀⟩ := hY
   obtain ⟨s₀, hs₀, hs₀Θ, -⟩ := exists_side_of_cuffEnds hS hM.edge hΘ he₀ heΘ
   obtain ⟨n₀, hn₀, hn₀Θ⟩ := Frame.exists_vertex_of_side hS hs₀ hΘ hs₀Θ
   have hcl : IsClosed Θ := ((cuff_statement S hS).2.2 _ hΘ).isCompact.isClosed
   have hCbd : discBd (closure (cap.cuffDisc Θ)) = cap.emb '' Θ := cap.cuffDisc_bd Θ hΘ
-  have hΘC : ∀ x ∈ Θ, cap.emb x ∈ discBd (closure (cap.cuffDisc Θ)) := by
-    intro x hx
-    rw [hCbd]
-    exact mem_image_of_mem _ hx
+  have hΘC : ∀ x ∈ Θ, cap.emb x ∈ discBd (closure (cap.cuffDisc Θ)) :=
+    fun x hx => hCbd.ge (mem_image_of_mem _ hx)
   have hnorm : ∀ (c₁ : Shat → ℂ) (g₁ : ℂ → Shat), IsChart (closure (cap.cuffDisc Θ)) c₁ g₁
     → ∀ x ∈ Θ, ‖c₁ (cap.emb x)‖ = 1 := fun c₁ g₁ h₁ x hx => by
     have : c₁ (cap.emb x) ∈ sphere (0 : ℂ) 1 := by rw [← h₁.bd]; exact mem_image_of_mem _ (hΘC x hx)
@@ -248,10 +243,8 @@ theorem IsMatchSetting.exists_cuff_padOrder [Nonempty S] (hM : D.IsMatchSetting 
   have hA₀ : ∀ y : {y // y ∈ Y}, A₀ y.val = pos (sd y) y.val := fun y => dite_eq_left y.property
   have hU₀ : ∀ y : {y // y ∈ Y}, U₀ y.val = pos (sd y) (endVertex P₀ D.P b y.val) := fun y
     => dite_eq_left y.property
-  have hee : ∀ y : {y // y ∈ Y}, ee (A₀ y.val) = κ y.val := by
-    intro y
-    rw [hA₀]
-    exact (hpos _ _ (hyc y)).2
+  have hee : ∀ y : {y // y ∈ Y}, ee (A₀ y.val) = κ y.val := fun y => by
+    rw [hA₀]; exact (hpos _ _ (hyc y)).2
   have hYΘ : ∀ y ∈ Y, y ∈ Θ := fun y hy => (hM.cuffEnds_subset hS hΘ hy).1
   have hinj : ∀ y y' : {y // y ∈ Y}, A₀ y.val = A₀ y'.val → y.val = y'.val := fun y y' he => hκi
     (hYΘ _ y.property) (hYΘ _ y'.property) (by rw [← hee, ← hee, he])
@@ -262,8 +255,7 @@ theorem IsMatchSetting.exists_cuff_padOrder [Nonempty S] (hM : D.IsMatchSetting 
     have e1 : A₀ y.val = 1 := le_antisymm h1'.2 (by linarith [h2'.1])
     have e2 : A₀ y'.val = 0 := le_antisymm (by linarith [h1'.2]) h2'.1
     refine hne (hκi (hYΘ _ y.property) (hYΘ _ y'.property) ?_)
-    rw [← hee, ← hee, e1, e2]
-    simp [ee]
+    rw [← hee, ← hee, e1, e2]; simp [ee]
   have hback : ∀ {y}, capBack cap (cap.emb y) = y := fun {y} => capBack_emb cap y
   refine ⟨fun x => A₀ (capBack cap x), fun x => U₀ (capBack cap x),
     (hM.finite_cuffEnds Θ).image _, hsub, ?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -312,11 +304,9 @@ theorem IsMatchSetting.exists_cuff_padOrder [Nonempty S] (hM : D.IsMatchSetting 
           (σ s) (endVertex P₀ D.P b x'.val) := by
         rintro x x' (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) h
         · exact hM.lineCoord_endVertex_le hS s.property.1 (hγ s) (σ s) (h0 s) (h1 s) hΘ s.property.2
-              (hed _)
-            (hed _) (hes _) e₂ (hbs _) b₂ (hsh _) s₂ (hyt _) (hyt _) h
+            (hed _) (hed _) (hes _) e₂ (hbs _) b₂ (hsh _) s₂ (hyt _) (hyt _) h
         · exact hM.lineCoord_endVertex_le hS s.property.1 (hγ s) (σ s) (h0 s) (h1 s) hΘ s.property.2
-              (hed _)
-            (hed _) e₂ (hes _) b₂ (hbs _) s₂ (hsh _) (hyt _) (hyt _) h
+            (hed _) (hed _) e₂ (hes _) b₂ (hbs _) s₂ (hsh _) (hyt _) (hyt _) h
       rcases hlm s with hm | hm
       · have h3 : lineCoord (σ s) y < lineCoord (σ s) y' := (hm.lt_iff_lt hc1 hc2).mp hlt
         exact hm.monotoneOn hc3 hc4 (key (Or.inl ⟨rfl, rfl⟩) h3)
@@ -362,9 +352,8 @@ theorem IsMatchSetting.exists_cuff_padOrder [Nonempty S] (hM : D.IsMatchSetting 
     let Y₂ : {y // y ∈ Y} := ⟨y', hy'⟩
     let Y₃ : {y // y ∈ Y} := ⟨y'', hy''⟩
     exact circleCyclic_ee_iff (hwin Y₁ Y₂ n1) (hwin Y₂ Y₁ n1.symm) (hwin Y₂ Y₃ n2)
-      (hwin Y₃ Y₂ n2.symm) (hwin Y₁ Y₃ n3) (hwin Y₃ Y₁ n3.symm) (fun h => n1 (hinj Y₁ Y₂ h)) (fun h
-        => n2 (hinj Y₂ Y₃ h))
-      (fun h => n3 (hinj Y₁ Y₃ h))
+      (hwin Y₃ Y₂ n2.symm) (hwin Y₁ Y₃ n3) (hwin Y₃ Y₁ n3.symm) (fun h => n1 (hinj Y₁ Y₂ h))
+      (fun h => n2 (hinj Y₂ Y₃ h)) (fun h => n3 (hinj Y₁ Y₃ h))
 
 end TangleDatum
 
