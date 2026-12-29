@@ -9,6 +9,7 @@ module
 
 public import LeanPool.ABCConjecture.NumberTheory.Transcendence.MatrixApprox.Basic
 import LeanPool.ABCConjecture.NumberTheory.Transcendence.Shared.Rank
+import TauCeti.LinearAlgebra.Matrix.Rank
 
 /-!
 # Rank factorizations
