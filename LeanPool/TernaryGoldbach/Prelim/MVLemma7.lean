@@ -445,7 +445,7 @@ theorem tsum_hd : ∑' d : ℕ, hm d / d = 1 := by
   rw [← h]
   have hfac : ∀ p : Nat.Primes, ∑' e : ℕ, hm ((p : ℕ) ^ e) / ((p : ℕ) ^ e : ℕ) = 1 := by
     intro p
-    have hp := p.2
+    have hp := p.property
     have hp1 : (1 : ℝ) < (p : ℕ) := by exact_mod_cast hp.one_lt
     rw [tsum_eq_sum (s := range 3) fun e he => by
       simp only [mem_range, not_lt] at he
