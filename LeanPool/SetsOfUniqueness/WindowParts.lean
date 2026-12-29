@@ -156,7 +156,7 @@ theorem rest_part (Θ : Wiener) (y₀ d : ℝ) (hd : 0 < d) (f r : ℝ → ℂ) 
       (Complex.exp ((2 * Real.pi * j / d * (x - y₀) : ℝ) * Complex.I) * r x))
     have e1 : (fun l : ℤ => f x * Complex.exp (-(n * x * Complex.I)) *
         (Complex.exp ((2 * Real.pi * j / d * (x - y₀) : ℝ) * Complex.I) * r x) *
-        (coeff Θ l * fourier l ((2 * Real.pi * (x - y₀) / d : ℝ) : 𝕋))) =
+        (coeff Θ l * AddCircle.fourier l ((2 * Real.pi * (x - y₀) / d : ℝ) : 𝕋))) =
           fun l => Fl l x := by
       funext l
       simp only [Fl, u, κ]

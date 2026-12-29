@@ -173,28 +173,28 @@ theorem tree_lemma {σ : Type*} (val : σ → PF) (H : σ → Set 𝕋) (succ : 
     have hA0 : Finite (A 0) := (hAfin 0).to_subtype
     have hAn : ∀ n, Nonempty (A n) := fun n => (hAne n).to_subtype
     obtain ⟨f, hf⟩ := exists_seq_forall_proj_of_forall_finite (α := fun n => A n)
-      (fun {i j} hij q => ⟨par^[j - i] q.1, hAit (j - i) i q.1 (by
+      (fun {i j} hij q => ⟨par^[j - i] q.val, hAit (j - i) i q.val (by
         have : i + (j - i) = j := by omega
-        rw [this]; exact q.2)⟩)
+        rw [this]; exact q.property)⟩)
       (fun i a => by simp)
       (fun i j k hij hjk a => by
         apply Subtype.ext
-        change par^[j - i] (par^[k - j] a.1) = par^[k - i] a.1
+        change par^[j - i] (par^[k - j] a.val) = par^[k - i] a.val
         rw [← Function.iterate_add_apply]; congr 1; omega)
       (fun i a => have := (hAfin (i + 1)).to_subtype; Set.toFinite _)
-    have hf1 : ∀ n, par (f (n + 1)).1 = (f n).1 := fun n => by
+    have hf1 : ∀ n, par (f (n + 1)).val = (f n).val := fun n => by
       have h1 := congrArg Subtype.val (hf (Nat.le_succ n))
-      have h2 : par^[n.succ - n] (f (n + 1)).1 = (f n).1 := h1
+      have h2 : par^[n.succ - n] (f (n + 1)).val = (f n).val := h1
       have h3 : n.succ - n = 1 := by omega
       rw [h3] at h2; exact h2
-    refine ⟨fun n => (f n).1.1, ?_, fun n => ?_, fun n => (f n).2.2⟩
-    · have h0 : (f 0).1 ∈ (W 0).support := (f 0).2.1
+    refine ⟨fun n => (f n).val.1, ?_, fun n => ?_, fun n => (f n).property.2⟩
+    · have h0 : (f 0).val ∈ (W 0).support := (f 0).property.1
       rw [hW0] at h0
       have := Finsupp.support_single_subset h0
       rw [Finset.mem_singleton] at this
-      change (f 0).1.1 = s₀
+      change (f 0).val.1 = s₀
       rw [this]
-    · have h := (hpar n _ (f (n + 1)).2.1).2.1
+    · have h := (hpar n _ (f (n + 1)).property.1).2.1
       rw [hf1] at h; exact h
 
 end Uniq

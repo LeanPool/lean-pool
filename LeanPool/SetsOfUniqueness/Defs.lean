@@ -27,7 +27,7 @@ abbrev 𝕋 : Type := AddCircle (2 * Real.pi)
 /-- The `N`-th symmetric partial sum `∑_{|n| ≤ N} c n * exp (i n x)` of the trigonometric series
 with the coefficients `c`. -/
 noncomputable def partialSum (c : ℤ → ℂ) (N : ℕ) (x : 𝕋) : ℂ :=
-  ∑ n ∈ Finset.Icc (-(N : ℤ)) N, c n * fourier n x
+  ∑ n ∈ Finset.Icc (-(N : ℤ)) N, c n * AddCircle.fourier n x
 
 /-- `P` is a *set of uniqueness*: a trigonometric series whose symmetric partial sums converge to
 `0` at every point outside `P` has only zero coefficients. -/
@@ -38,12 +38,12 @@ instance factTwoPiPos : Fact (0 < 2 * Real.pi) := ⟨Real.two_pi_pos⟩
 
 /-- The finite character expansion of a symmetric partial sum. -/
 theorem partialSum_apply (c : ℤ → ℂ) (N : ℕ) (x : 𝕋) :
-    partialSum c N x = ∑ n ∈ Finset.Icc (-(N : ℤ)) N, c n * fourier n x := rfl
+    partialSum c N x = ∑ n ∈ Finset.Icc (-(N : ℤ)) N, c n * AddCircle.fourier n x := rfl
 
 /-- The character of frequency `n` at a real point `x` is `exp (i n x)`. -/
 theorem fourier_coe_two_pi (n : ℤ) (x : ℝ) :
-    fourier n (x : 𝕋) = Complex.exp (n * x * Complex.I) := by
-  rw [fourier_coe_apply]
+    AddCircle.fourier n (x : 𝕋) = Complex.exp (n * x * Complex.I) := by
+  rw [AddCircle.fourier_coe_apply]
   congr 1
   have : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
   push_cast; field_simp

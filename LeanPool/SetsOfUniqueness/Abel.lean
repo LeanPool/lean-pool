@@ -26,8 +26,8 @@ open Filter Topology MeasureTheory Set
 /-- The partial sum of order `N + 1` adds the two terms with the frequencies `±(N + 1)`. -/
 theorem partialSum_succ (c : ℤ → ℂ) (N : ℕ) (y : 𝕋) :
     partialSum c (N + 1) y = partialSum c N y +
-      (c ((N + 1 : ℕ) : ℤ) * fourier ((N + 1 : ℕ) : ℤ) y +
-        c (-((N + 1 : ℕ) : ℤ)) * fourier (-((N + 1 : ℕ) : ℤ)) y) := by
+      (c ((N + 1 : ℕ) : ℤ) * AddCircle.fourier ((N + 1 : ℕ) : ℤ) y +
+        c (-((N + 1 : ℕ) : ℤ)) * AddCircle.fourier (-((N + 1 : ℕ) : ℤ)) y) := by
   rw [partialSum_apply, partialSum_apply]
   have h : Finset.Icc (-((N + 1 : ℕ) : ℤ)) ((N + 1 : ℕ) : ℤ) =
       insert (((N + 1 : ℕ) : ℤ)) (insert (-((N + 1 : ℕ) : ℤ)) (Finset.Icc (-(N : ℤ)) N)) := by
@@ -40,7 +40,7 @@ theorem partialSum_succ (c : ℤ → ℂ) (N : ℕ) (y : 𝕋) :
 /-- Summation by parts: the sum of `θ(n)` times the terms with the frequencies `±n`, `1 ≤ n ≤ K`, is
 the sum of `θ(n) - θ(n + 1)` times the partial sums `s_n`, plus `θ(K + 1) s_K - θ(1) s_0`. -/
 theorem abel_id (c : ℤ → ℂ) (y : 𝕋) (θ : ℕ → ℂ) (K : ℕ) :
-    ∑ n ∈ Finset.Icc 1 K, θ n * (c n * fourier n y + c (-n) * fourier (-n) y) =
+    ∑ n ∈ Finset.Icc 1 K, θ n * (c n * AddCircle.fourier n y + c (-n) * AddCircle.fourier (-n) y) =
       θ (K + 1) * partialSum c K y - θ 1 * partialSum c 0 y +
         ∑ n ∈ Finset.Icc 1 K, (θ n - θ (n + 1)) * partialSum c n y := by
   induction K with
@@ -54,8 +54,8 @@ theorem abel_id (c : ℤ → ℂ) (y : 𝕋) (θ : ℕ → ℂ) (K : ℕ) :
 the frequencies `±n`, times `θ(n)`, add up to at most `2 M` times the total variation of `θ`. -/
 theorem abel_symm (c : ℤ → ℂ) (y : 𝕋) (M : ℝ) (h : ∀ N : ℕ, ‖partialSum c N y‖ ≤ M)
     (θ : ℕ → ℂ) (L : ℕ) (hθ : ∀ n, L < n → θ n = 0) :
-    ‖∑ n ∈ Finset.Icc 1 L, θ n * (c n * fourier n y +
-        c (-n) * fourier (-n) y)‖ ≤
+    ‖∑ n ∈ Finset.Icc 1 L, θ n * (c n * AddCircle.fourier n y +
+        c (-n) * AddCircle.fourier (-n) y)‖ ≤
       2 * M * ∑ n ∈ Finset.Icc 1 L, ‖θ (n + 1) - θ n‖ := by
   have hM : 0 ≤ M := (norm_nonneg _).trans (h 0)
   have h1 : ∀ K : ℕ, θ 1 = ∑ n ∈ Finset.Icc 1 K, (θ n - θ (n + 1)) + θ (K + 1) := by
@@ -91,7 +91,7 @@ theorem abel_half (c : ℤ → ℂ) (y₀ y₁ M : ℝ) (hy : y₀ ≤ y₁) (σ
     (θ : ℕ → ℂ) (L : ℕ) (hθ : ∀ n, L < n → θ n = 0) :
     ‖∑ n ∈ Finset.Icc 1 L, θ n *
         (Complex.exp (((σ * n : ℤ) : ℂ) * (2 * (y₁ - y₀)) * Complex.I) - 1) *
-        (c (σ * n) * fourier (σ * n) (y₀ : 𝕋))‖ ≤
+        (c (σ * n) * AddCircle.fourier (σ * n) (y₀ : 𝕋))‖ ≤
       2 * M * (2 * ∑ n ∈ Finset.Icc 1 L, ‖θ (n + 1) - θ n‖ +
         (y₁ - y₀) * ∑ n ∈ Finset.Icc 1 L, ‖θ n‖) := by
   have hM : 0 ≤ M := (norm_nonneg _).trans (h₀ 0)
@@ -100,11 +100,11 @@ theorem abel_half (c : ℤ → ℂ) (y₀ y₁ M : ℝ) (hy : y₀ ≤ y₁) (σ
   let θ' : ℕ → ℂ := fun n => θ n * Complex.exp (((σ * n : ℤ) : ℂ) * a * Complex.I)
   have e : ∑ n ∈ Finset.Icc 1 L, θ n *
         (Complex.exp (((σ * n : ℤ) : ℂ) * (2 * (y₁ - y₀)) * Complex.I) - 1) *
-        (c (σ * n) * fourier (σ * n) (y₀ : 𝕋)) =
-      ∑ n ∈ Finset.Icc 1 L, θ' n * (c n * fourier n (y₁ : 𝕋) +
-          c (-n) * fourier (-n) (y₁ : 𝕋)) -
-      ∑ n ∈ Finset.Icc 1 L, θ n * (c n * fourier n (y₀ : 𝕋) +
-          c (-n) * fourier (-n) (y₀ : 𝕋)) := by
+        (c (σ * n) * AddCircle.fourier (σ * n) (y₀ : 𝕋)) =
+      ∑ n ∈ Finset.Icc 1 L, θ' n * (c n * AddCircle.fourier n (y₁ : 𝕋) +
+          c (-n) * AddCircle.fourier (-n) (y₁ : 𝕋)) -
+      ∑ n ∈ Finset.Icc 1 L, θ n * (c n * AddCircle.fourier n (y₀ : 𝕋) +
+          c (-n) * AddCircle.fourier (-n) (y₀ : 𝕋)) := by
     rw [← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl fun n _ => ?_
     have hy1 : (y₁ : ℂ) = y₀ + a := by rw [ha]; push_cast; ring
@@ -187,7 +187,7 @@ theorem abel_shift (c : ℤ → ℂ) (y₀ y₁ M : ℝ) (hy : y₀ ≤ y₁)
     (h₀ : ∀ N : ℕ, ‖partialSum c N (y₀ : 𝕋)‖ ≤ M) (h₁ : ∀ N : ℕ, ‖partialSum c N (y₁ : 𝕋)‖ ≤ M)
     (θ : ℤ → ℂ) (L : ℕ) (hθ : ∀ n : ℤ, (L : ℤ) < |n| → θ n = 0) :
     ‖∑ n ∈ Finset.Icc (-(L : ℤ)) L, θ n * (Complex.exp (n * (2 * (y₁ - y₀)) * Complex.I) - 1) *
-        (c n * fourier n (y₀ : 𝕋))‖ ≤
+        (c n * AddCircle.fourier n (y₀ : 𝕋))‖ ≤
       4 * M * (∑ n ∈ Finset.Icc (-(L : ℤ) - 1) L, ‖θ (n + 1) - θ n‖ +
         2 * (y₁ - y₀) * ∑ n ∈ Finset.Icc (-(L : ℤ)) L, ‖θ n‖) := by
   have hM : 0 ≤ M := (norm_nonneg _).trans (h₀ 0)
@@ -241,7 +241,7 @@ theorem abel_shift (c : ℤ → ℂ) (y₀ y₁ M : ℝ) (hy : y₀ ≤ y₁)
       obtain ⟨n', hn', h⟩ := hx'
       omega
   have z : θ 0 * (Complex.exp ((0 : ℤ) * (2 * ((y₁ : ℂ) - y₀)) * Complex.I) - 1) *
-        (c 0 * fourier 0 (y₀ : 𝕋)) = 0 := by simp
+        (c 0 * AddCircle.fourier 0 (y₀ : 𝕋)) = 0 := by simp
   have hs0 : 0 ≤ ∑ n ∈ Finset.Icc (-(L : ℤ)) L, ‖θ n‖ := Finset.sum_nonneg fun _ _ => norm_nonneg _
   rw [z, zero_add]
   refine (norm_add_le _ _).trans ((add_le_add p q).trans ?_)
