@@ -74,11 +74,11 @@ omit [Fintype n] in
 lemma denseRange_toRealVectors : DenseRange (@toRealVectors E n _ _) :=
   .piMap (const _ denseRange_Φ)
 
-instance : DiscreteTopology (classLattice g ⊥ Q) := continuous_subtype_val
+instance : DiscreteTopology (classLattice g ⊥ Q) := continuous_subtypeVal
   |>.discrete_of_tendsto_cofinite_cocompact (tendsto_cofinite_cocompact_iff.2 fun _ K ↦
   (((isCovolOneLattice_ratVectors.finite_preimage
   ((K.prod (isCompact_pi_infinite (const _ isCompact_Ô))).image_auto fun p i ↦
-  (Q.symm p.1 i, mulVec g p.2 i))).image _).preimage injOn_subtype_val
+  (Q.symm p.1 i, mulVec g p.2 i))).image _).preimage injOn_subtypeVal
   ).subset fun ⟨_, y, h, e⟩ H ↦ ⟨_, ⟨(_, _), ⟨H, torsionClass_eq_zero.1 h⟩, by aesop⟩, e⟩)
 
 instance [DiscreteTopology (classLattice g S Q)] : IsZLattice ℝ (classLattice g S Q) :=

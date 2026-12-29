@@ -52,7 +52,7 @@ lemma IsEdgeFamily.exists_adjoint_first_arrow {l k' Φ Φ'} (h : IsEdgeFamily a 
   obtain ⟨⟨c, _⟩, κ, K⟩ := exists_modKernel_neg_left S T, h'.petersson_descent_eq _
   exact ⟨c • conj κ • _, (reindex_equiv (formNegEquiv ..).symm).1.2 fun y x ↦ by
   simp only [modDescent, modDatum, Pi.smul_comp, map_smul, _root_.smul_apply,
-    LinearMap.smul_apply, LinearIsometryEquiv.apply_symm_apply, CStarModule.inner_op_smul_left,
+    LinearMap.smul_apply, LinearIsometryEquiv.apply_symm_apply, CStarModule.inner_smul_left,
     RCLike.star_def, RingHomCompTriple.comp_apply, RingHom.id_apply]
   erw [← star_inj, mul_comm, mul_comm _ κ, ← K, inner_eq_petersson,
     h.isArrow_modDatum.1.coe_formLift]; simp_all [modKernel, pairTheta, Space.lift, Space.petersson,

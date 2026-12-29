@@ -528,7 +528,7 @@ noncomputable def RealPlaceSizes.gauge (hF : RealPlaceSizes 𝔰 ρ s b) (hρ : 
     rw [complexPlace_md_apply, ← ofReal_norm]
     calc
       ENNReal.ofReal ‖u.1‖ ^ 2 ≤ ENNReal.ofReal (L ^ j) ^ 2 :=
-        pow_le_pow_left' (ENNReal.ofReal_le_ofReal hu) 2
+        pow_le_pow_left (ENNReal.ofReal_le_ofReal hu) 2
       _ = (ENNReal.ofReal L ^ 2) ^ j := by
         rw [ENNReal.ofReal_pow nonnegativeL, ← pow_mul, ← pow_mul, Nat.mul_comm]
   · grw [Measure.map_apply, prod_apply_symm, complexPlace_skewMeasure, lintegral_map_le,

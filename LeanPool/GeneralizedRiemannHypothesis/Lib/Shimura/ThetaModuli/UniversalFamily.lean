@@ -264,7 +264,7 @@ lemma nonempty_universalFamily {E} [Field E] [CMBase E] {D M} {R :
       l.mem_open (LineBundle.opens ..).2 (landsIn_iff_mem.1 ((R ..).1.2 ?_)))⟩
     have L i := by simpa [thetaShift, valuation_multiplier_mul_bicharacter]
       using congr(v ($(x.thetaShift_thetaCoord (frameTorsionClass_ratLift u.1) i) 0))
-    simpa [v.mem_maximalIdeal_iff, e, le_mul_inv_iff₀, n, ← L, zero_lt_iff] using!
+    simpa [v.mem_maximalIdeal_iff, e, le_mul_inv_iff₀, n, ← L, pos_iff_ne_zero] using!
       H _ w (u + _))).elim ((IsUnit.mul_iff.1 (by_contra (exists_max_ideal_of_mem_nonunits · |>.elim
         fun m ⟨e, k⟩ ↦ (hR m e).elim fun n ⟨_, _, _, _, a, c, _⟩ ↦ notMem_of_isCoprime_of_mem c
       a (by simpa using add_mem ((mem_or_mem' k).resolve_right n.2) a)))).elim

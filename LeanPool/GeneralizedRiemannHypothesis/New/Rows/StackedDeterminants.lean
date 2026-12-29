@@ -366,7 +366,7 @@ M_{τk} g_τᵀ stacked over x_τ to ∏_τ (det c_τ · det g_τ)^{#ι(τ)} tim
 the matrices M_{τk}. -/
 lemma twoSidedSubst_stackedDetProd : twoSidedSubst c g (stackedDetProd e fun τ k ↦ M τ k * (g τ)ᵀ) =
     (∏ τ, ((c τ).det * (g τ).det) ^ card (ι τ)) • stackedDetProd e M := funext (by
-  simp only [aeval_eq_bind₁, stackedDetProd, stackedDet, Matrix.map_mul, map_prod, hom_bind₁,
+  simp only [stackedDetProd, stackedDet, Matrix.map_mul, map_prod, map_aeval,
     ↓RingHom.map_det, map_sum, smul_eval, eval_X, RingHom.mapMatrix_apply, coe_eval₂Hom,
     ← card_univ, ← prod_smul, smul_prod]
   congr!

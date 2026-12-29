@@ -114,7 +114,7 @@ lemma fockLaplacian_eq_zero (ih : ∀ k < j, polyDegreeLE k ≤ G) (h : P ∈ pe
     | solve | simp
     | simp
       grind [glOp_mem_polyDegreeLE, units_natAbs, Units.coe_neg_one, Units.ext_iff,
-        IsConcreteLE.le_iff]
+        le_iff_mem_imp_mem]
 
 /-- Let P be K-highest of weight ν for the oscillator action on rows, Q_ab = Σ ∂_{ac}∂_{bc}P
 over c with σε_aε'_c = +. If no nonzero Q_ab, ε_a ≠ ε_b, is K-highest of weight ν − e_a +

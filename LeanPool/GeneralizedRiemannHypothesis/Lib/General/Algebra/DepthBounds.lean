@@ -92,7 +92,7 @@ z^D in g(∑ c_x z_x) is (∏ c_x^{D_x}) · |D|! · g_{|D|} / ∏ D_x!, with |D|
 and g_n the n-th coefficient of g. -/
 @[simp] lemma coeff_subst_linearSeries : (g.subst (linearSeries c)).coeff D = (∏ x, c x ^ D x) *
     (D.degree ! * g.coeff D.degree) / ∏ x, ↑(D x)! := by
-  simpa [aeval_monomial, prod_fintype, smul_pow, prod_smul, -aeval_eq_bind₁, X_pow_eq_monomial,
+  simpa [aeval_monomial, prod_fintype, smul_pow, prod_smul, X_pow_eq_monomial,
     linSubst, ← monomial_sum_one, ← single_finsetSum, field, Finset.prod_eq_zero_iff,
     degree_eq_sum, mul_comm] using! jet_subst_linearSeries _ (monomial D 1) g
 

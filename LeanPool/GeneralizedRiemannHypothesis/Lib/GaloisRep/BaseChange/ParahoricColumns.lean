@@ -51,7 +51,7 @@ lemma exists_coboundary_proIwahori (hσ : σ ^ p = 1) {c} (vc : v c ≤ 1) (hc :
   ∃ t ∈ proIwahori, s * t.map σ = t :=
   have := (mem_proIwahori.1 <| twistedNorm_mem (.map σ) · (by simp [*]) hs)
   (exists_proIwahori_coe_eq (∑ l ∈ range p, (σ ^ l) c • (twistedNorm (.map σ) l s).1)
-    (by simp_all [v.map_sum_le, mul_le_one']) (by simp_all (maxDischargeDepth := 3) [← hc,
+    (by simp_all [v.map_sum_le, mul_le_one]) (by simp_all (maxDischargeDepth := 3) [← hc,
     ← sum_sub_distrib, ← mul_sub_one, v.map_sum_lt, mul_lt_of_le_one_of_lt])).imp fun _ ⟨k, h⟩ ↦
     ⟨k, Units.ext (h ▸ fixed_sum (.comp (.mulLeft s.1) σ.mapMatrix.toAddMonoidHom) _ (by aesop) :)⟩
 

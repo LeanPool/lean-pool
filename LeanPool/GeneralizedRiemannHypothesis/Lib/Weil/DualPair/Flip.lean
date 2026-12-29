@@ -111,7 +111,7 @@ lemma flipCoords_map_omega {V'} g h f : (flipCoords hc rfl).map ((V.hom W).ω (o
   apply ω_map
   all_goals try solve | simp [↓onHom_mulVec, flipCoords_apply, mat_inv]
   simp only [RingHom.id_apply, pairChar_apply, SubmonoidClass.coe_pow,
-    ContinuousMonoidHom.pow_apply, Circle.coe_pow]
+    _root_.pow_apply, Circle.coe_pow]
   convert weilMultiplier_neg _ (onHom (g, h))⁻¹.mat_neg <;>
     try solve | simp [← adelicAction_Δ, det_onHom]
   rw [weilMultiplier, finMultiplier, ((saturatingElem _).2.map_of_le_comap
@@ -153,12 +153,12 @@ lemma exists_pairTheta_flip V' (l : G E t') (hl : V'.x.1 * l.mat = star (flipIde
 
 /-- The ℂ-algebra map on polynomials sending the variable X_(τ,i,j) to −s_i t_j X_(τ,j,i):
 transposition with signs. -/
-noncomputable def flipPoly t s := bind₁ fun p :
+noncomputable def flipPoly t s := aeval fun p :
     InfinitePlace E × n × a ↦ (homSigns (-t) s p.2 : ℂ) • X (R := ℂ) (p.1, p.2.swap)
 
 lemma realMap_flipCoords_polyVector P : (flipCoords (s := s) hc ht).realMap (polyVector _ P) =
   polyVector _ (flipPoly t' s P) := by
-  ext; simp [realMap, ← aeval_eq_eval, aeval_bind₁, ↓vac_realEquiv, flipPoly]
+  ext; simp [realMap, ← aeval_eq_eval, comp_aeval_apply, ↓vac_realEquiv, flipPoly]
   congr; aesop (add simp [holCoord_eq, flipCoords, mul_comm])
 
 end GRH

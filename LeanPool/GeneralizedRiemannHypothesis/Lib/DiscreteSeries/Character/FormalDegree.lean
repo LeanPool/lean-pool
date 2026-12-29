@@ -124,7 +124,7 @@ lemma Orbital.exists_laurent_orbital_integral [Nonempty n] (hg :
   let X γ := (s γ : ℂ) • (toHCParam ε (ν γ)).kTypeChar; have : Nonempty W := ⟨1, rfl⟩
   choose Y he hA using fun γ ↦ ((weyl_character_kTypeChar hg.1 (hν γ)).elim fun ⟨P, h⟩ k ↦ ⟨s γ * P,
     (fun y x ↦ by
-      simp only [coe_mk, ContinuousMap.coe_smul, Pi.smul_apply, smul_eq_mul, map_mul,
+      simp only [coe_mk, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, map_mul,
         map_intCast, ← h, _root_.mul_eq_mul_left_iff, cast_eq_zero, X, c]
       exact .inl congr($(.trans (by group) (integral_mul_left_eq_self _ y⁻¹)) / _)),
     eq_of_torusEval_eq fun x ↦ (hs γ (torusEval x <| alternant ε ·) (by
@@ -153,7 +153,7 @@ lemma Orbital.exists_laurent_orbital_integral [Nonempty n] (hg :
     have hS x : torusEval x S =
       star (torusEval x D) := by simp [S, torusEval, ← Circle.coe_inv_eq_conj]
     trans ⟪L (Φ (S * .single γ 1)), L ψ⟫_ℂ
-    · simp only [inner_toLp, ContinuousMap.mul_apply, L]
+    · simp only [inner_toLp, _root_.mul_apply, L]
       congr with k
       erw [← bv k, key _ (S * Y γ) fun x ↦ ?_, hd, he]
       · simp [*, field]
@@ -496,7 +496,7 @@ lemma Orbital.harish_chandra_degree_and_orbital {n : Type} [Fintype n] {ε} {l :
     rw [alternant_apply, Fintype.sum_eq_single 1] <;> simp [funext_iff, Perm.ext_iff]
     grind [HasGap], by simp [rootCone]; grind⟩ rfl
   suffices R : P = c • E ε by
-    simp only [coeff_smul, Finsupp.coe_smul, Pi.smul_apply, smul_eq_mul, mul_one, R, q1] at p1
+    simp only [coeff_smul, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, mul_one, R, q1] at p1
     refine ⟨by simpa [c, s, abs_of_pos, formalDegree_pos hg, s1,
       ← weyl_dimension_formula g.signs_one, field, ne_of_gt] using congr(‖$p1‖), fun x u ↦
       star_injective (mul_left_cancel₀ (torusEval_rootProd_ne_zero l.compactForm Eq u) ?_)⟩

@@ -124,7 +124,7 @@ lemma _root_.GRH.isSphericalWith_toAlgForm_iff {y w p} {u : _ ≠ w} : IsSpheric
   (rightRegular ..) u p (V.toAlgForm h y).1 ↔ IsSphericalWith (V.formRep _) u p y := by
   simp only [IsSphericalWith, mem_levelSpace, MonoidHom.one_apply, one_smul, Subtype.forall,
     mem_inf, Gf.mem_supportedOn, Set.mem_singleton_iff, and_imp, ← (V.toAlgForm h).apply_eq_iff_eq,
-    AddEquiv.coe_mk, AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearEquiv.coe_coe,
+    AddEquiv.coe_mk, AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearEquiv.coe_toLinearMap,
     LinearEquiv.invFun_eq_symm, Equiv.coe_fn_mk, toAlgForm_formRep, Subtype.ext_iff,
     smoothFormRep_apply_apply_coe, map_smul, SetLike.val_smul, and_congr_right_iff]
   congr!

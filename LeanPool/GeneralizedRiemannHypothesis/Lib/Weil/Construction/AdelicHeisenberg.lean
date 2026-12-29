@@ -33,7 +33,7 @@ standard hermitian form of signs s. -/
 noncomputable def adelicHeis E [Field E] [CMType E]
     [WeilData E] {n} [Fintype n] (s : n → ℤˣ) : Heisenberg (n → 𝔸 E) := by refine ⟨fun x y ↦
   stdAddChar E (toAdele (j / 2) * star y ⬝ᵥ stdForm E s *ᵥ x), ?_, ?_, fun x ↦
-  stdAddChar_half (_ : 𝔸 E) ▸ ?_, ?_, .subtype_val (by fun_prop)⟩ <;> simp [mul_add, neg_div,
+  stdAddChar_half (_ : 𝔸 E) ▸ ?_, ?_, .subtypeVal (by fun_prop)⟩ <;> simp [mul_add, neg_div,
   AddChar.map_add_eq_mul, ← star_dotProduct, star_mulVec_dotProduct, Circle.norm_coe]
 
 end GRH

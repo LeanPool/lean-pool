@@ -36,8 +36,9 @@ abbrev unitsModule [IsProGalois Γ K Ω] := of (@unitsRep Γ ..) (continuous_pro
 
 instance [Finite A] : Finite (A →+ DiscreteUnits Ω) := .of_equiv _ toMultiplicativeLeft.symm
 
-instance : DivisibleBy (DiscreteUnits Ω) ℤ := @AddGroup.divisibleByIntOfDivisibleByNat _ _
-  (divisibleByOfSMulRightSurj _ _ (swap (·.exists_nsmul)))
+instance : IsDivisibleBy (DiscreteUnits Ω) ℤ :=
+  AddGroup.isDivisibleBy_int_iff_isDivisibleBy_nat.2
+    ((isDivisibleBy_iff_smul_surjective _ _).2 (swap (·.exists_nsmul)))
 
 variable {Γ} (b : A →+ B →+ C)
 attribute [local simp] ext_iff LE.le forall_mk funext_iff continuous_prod_of_discrete_right

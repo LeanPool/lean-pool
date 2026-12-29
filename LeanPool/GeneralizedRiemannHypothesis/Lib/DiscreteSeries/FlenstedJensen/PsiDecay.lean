@@ -23,7 +23,7 @@ variable {n} [Fintype n] {ε l h} (hg : @HasGap n _ ε l h) {c : ℕ} (hc : c �
 
 lemma weightMinors_pos {z} (hz :
   PosDef z) w : 0 < @weightMinors n _ w z := by apply finprod_induction <;>
-  simp_all [principalMinor, toSquareBlockProp, toBlock, det_pos, hz.submatrix, apply_ite]
+  simp_all [principalMinor, toBlock, det_pos, hz.submatrix, apply_ite]
 
 include hg hc
 

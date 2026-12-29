@@ -391,12 +391,13 @@ private lemma differentMultiplicity_of_not_dvd {E L : Type} [Field E] [NumberFie
     [NumberField L] [Algebra E L] (u : FinPlace L)
     (unramified : ¬u.1 ∣ differentIdeal (𝓞 E) (𝓞 L)) :
     multiplicity u.1 (differentIdeal ℤ (𝓞 L)) =
-      (u.below E).1.ramificationIdx' u.1 * multiplicity (u.below E).1 (differentIdeal ℤ (𝓞 E)) := by
+      u.1.ramificationIdx (𝓞 E) * multiplicity (u.below E).1 (differentIdeal ℤ (𝓞 E)) := by
   apply multiplicity_eq_of_emultiplicity_eq_some
   rw [differentIdeal_eq_differentIdeal_mul_differentIdeal ℤ (𝓞 E) (𝓞 L),
     emultiplicity_mul u.prime, emultiplicity_eq_zero.mpr unramified]
-  simp [emultiplicity_eq_multiplicity, ne_bot,
-    emultiplicity_map_eq_ramificationIdx'_mul (v := (u.below E).1), irreducible]
+  rw [← multiplicity_map_eq_ramificationIdx_mul (u.below E).1 u.1 u.ne_bot,
+    ← FiniteMultiplicity.emultiplicity_eq_multiplicity] <;>
+    simp [finiteMultiplicity, ne_bot, u.prime.ne_one, map_eq_bot_iff_of_injective]
 
 private lemma log_valuation_j_of_star_eq {E : Type} [Field E] [CMType E] [WeilData E]
     (w : FinPlace E) (hw : star w = w) :
@@ -448,10 +449,9 @@ lemma nonempty_weilData_of_unramified {E L : Type} [Field E] [CMType E] [Field L
   have order_even (u : FinPlace L) (fixed : star u = u) : 2 ∣ (v (s.val u)).log := by
     let w := u.below E
     have fixedBelow : star w = w := by rw [← below_star, fixed]
-    refine ⟨-(w.1.ramificationIdx' u.1 * (v (α.val w)).log), ?_⟩
+    refine ⟨-(u.1.ramificationIdx (𝓞 E) * (v (α.val w)).log), ?_⟩
     rw [order_s, differentMultiplicity_of_not_dvd u (hu u fixed), ← w.valuation_liesOver L,
-      log_pow, log_valuation_j_of_star_eq w fixedBelow,
-      ← w.1.ramificationIdx'_eq_ramificationIdx _ w.ne_bot]
+      log_pow, log_valuation_j_of_star_eq w fixedBelow]
     push_cast
     ring
   obtain ⟨order, _⟩ := exists_wellFoundedLT (FinPlace L)

@@ -107,7 +107,7 @@ lemma weylRep_coeff_eq_prod_weightMinors {n} [∀ τ, Fintype (n τ)] (p : ∀ �
     Fintype.card_fin, map_prod, map_pow, schurDetExp_self, detPow_zero, mul_one,
     MvPolynomial.smul_eval, eval_rowSubst, transpose_apply, of_apply, RingHom.map_det,
     RingHom.mapMatrix_apply, ← prod_mul_distrib, diagramWeight, sum_range (n := rankAt ..),
-    Finsupp.coe_finsetSum, Finsupp.coe_smul, nsmul_eq_mul, Finset.sum_apply, Pi.mul_apply,
+    FunLike.coe_sum, FunLike.coe_smul, nsmul_eq_mul, Finset.sum_apply, Pi.mul_apply,
     Pi.natCast_apply, Nat.cast_id, Finsupp.single_apply, Prod.mk.injEq, ite_and, sum_ite_irrel,
     Finset.sum_ite_eq', mem_range, sum_const_zero, mul_ite, mul_zero, mem_univ, ↓reduceIte,
     val_fin_lt, Nat.cast_sum, Nat.cast_ite, CharP.cast_eq_zero]
@@ -139,7 +139,7 @@ lemma schur_orthogonality e (f : _ →ₗ[ℂ] ℂ) a b c : ∫ x, f (conjWeylRe
   obtain ⟨_, _, z, ⟨⟩⟩ := hL (traceLinearMap ..), hL (f ∘ₗ toLin'.1.flip b), scalar_of_commute_schur
     fun g h ↦ by simpa [smul_left_cancel_iff] using! hB fun τ ↦ U.of (by simp) (.map _ conj) (by
     simpa using! congr($(h τ)ᵀᴴ))
-  simp_all [trace_mul_cycle (weylRep κ e _), ← map_mul, ← trace_toLin'_eq,
+  simp_all [trace_mul_cycle (weylRep κ e _), ← map_mul, ← trace_mulVecLin_eq,
     ↓trace_diagonal, -weylRep, mul_comm]
 
 /-- If each l_w is injective, the vector v⁺ = `highestVector` κ l is a unit vector for the Gram form

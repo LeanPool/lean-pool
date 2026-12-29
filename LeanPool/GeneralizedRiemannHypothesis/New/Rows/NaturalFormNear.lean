@@ -299,7 +299,7 @@ lemma Data.exists_fNatural_approx {P} {D : Data P} (j : D.LiftIndex) :
     key (A := (C · y)) 0 bot_le fun _ ↦ by
       simp only [realPairWeil, zpow_natCast, _root_.zpow_neg, prod_mul_distrib, prod_inv_distrib,
         MonoidHom.coe_mk, OneHom.coe_mk, smul_apply, ← a, map_smul,
-        CStarModule.inner_op_smul_right, Complex.norm_mul, norm_prod, norm_pow, U.norm_det,
+        CStarModule.inner_smul_right, Complex.norm_mul, norm_prod, norm_pow, U.norm_det,
         one_pow, prod_const_one, norm_inv, norm_zpow, _root_.one_zpow, inv_one, mul_one,
         one_mul, pow_zero, C]
       grw [norm_inner_le_norm, r]

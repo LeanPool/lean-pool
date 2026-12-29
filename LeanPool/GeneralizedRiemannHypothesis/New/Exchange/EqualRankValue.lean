@@ -220,8 +220,8 @@ lemma exchange_of_partners {E} [Field E] [CMType E] [WeilData E] {n m r p b} [Fi
     g) using 1
   · simp only [thetaIntegral, pairTheta, pairWeil, rankTwist, ne_eq, OfNat.ofNat_ne_zero,
       not_false_eq_true, mul_div_cancel_left₀, pairChar_apply, Subgroup.coe_mul,
-      InvMemClass.coe_inv, SubmonoidClass.coe_pow, ContinuousMonoidHom.mul_apply,
-      circleChar_inv_apply, ContinuousMonoidHom.pow_apply, Circle.coe_mul, Circle.coe_inv,
+      InvMemClass.coe_inv, SubmonoidClass.coe_pow, _root_.mul_apply,
+      circleChar_inv_apply, _root_.pow_apply, Circle.coe_mul, Circle.coe_inv,
       Circle.coe_pow, OneMemClass.coe_one, ContinuousMonoidHom.one_toFun, Circle.coe_one,
       inv_one, mul_one, MonoidHom.coe_mk, OneHom.coe_mk, Int.cast_ofNat_Int, Pi.zero_apply,
       Int.reduceAdd, smul_apply, map_smul, Space.θ_apply, smul_eq_mul, _root_.mul_inv_rev,
@@ -229,8 +229,8 @@ lemma exchange_of_partners {E} [Field E] [CMType E] [WeilData E] {n m r p b} [Fi
     repeat congr with; field
   · simp only [pairTheta, pairWeil, rankTwist, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
       mul_div_cancel_left₀, _root_.mul_inv_rev, inv_inv, pairChar_apply, Subgroup.coe_mul,
-      InvMemClass.coe_inv, SubmonoidClass.coe_pow, ContinuousMonoidHom.mul_apply,
-      circleChar_inv_apply, ContinuousMonoidHom.pow_apply, Circle.coe_mul, Circle.coe_inv,
+      InvMemClass.coe_inv, SubmonoidClass.coe_pow, _root_.mul_apply,
+      circleChar_inv_apply, _root_.pow_apply, Circle.coe_mul, Circle.coe_inv,
       Circle.coe_pow, MonoidHom.coe_mk, OneHom.coe_mk, G.det_neg, smul_apply, map_smul,
       Space.θ_apply, smul_eq_mul, ← integral_const_mul, Pi.smul_apply, thetaIntegral, ↓this,
       isForm_neg_iff_and_integral_neg U (flipSpace U), k]

@@ -261,7 +261,8 @@ lemma coeff_eq_dsCoeff_of_isKHighest g : B (ι v) (π g (ι v)) = B (ι v) (ι v
   have generatedApply X y : σ.generatedBy x X y = ⟨_, _⟩ := rfl
   obtain ⟨⟨_, normGenerator, b⟩⟩ := hg.isUnitaryCasimirGe_dsAction, isKHighest_dsGenerator hg,
     (⟨fun a b ⟨⟨_, v, rfl⟩, _⟩ ⟨⟨_, w, rfl⟩, _⟩ ↦ by
-        simp only [generatedApply, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+        simp only [generatedApply, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
+            Function.comp_apply,
           ClosedSubmodule.coe_inner, Units.val_mul, Int.cast_mul, mul_assoc]
         erw [q, q]
         simp [*], by

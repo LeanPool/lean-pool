@@ -47,12 +47,12 @@ lemma Data.stdClassSum_carrierXi_eq_lineMultiplier {P} {D : Data P} j i {n} (f g
     Fintype.linearCombination_apply, sum_mul, mul_right_comm _ (rename _ _)] using! sum_comm
   · ext1 ⟨τ, a, s | s⟩
     · simp only [rename_X, Prod.map_apply, id_eq, Sum.elim_inl, Function.comp_apply,
-        fockLetters, auxPair, Int.pred_toNat, aeval_eq_bind₁, bind₁_X_right, map_sum, inFirstCols,
+        fockLetters, auxPair, Int.pred_toNat, aeval_X, map_sum, inFirstCols,
         AlgHom.coe_comp, aeval_X, aevalTower_X]
       rw [sum_eq_single] <;> grind [basisVec, D.basisNumber.eq_symm_apply, signsW]
     · simp only [rename_X, Prod.map_apply, id_eq, Sum.elim_inr, fockLetters, auxPair,
       Int.pred_toNat,
-        aeval_eq_bind₁, bind₁_X_right, map_sum, inFirstCols, AlgHom.coe_comp,
+        aeval_X, map_sum, inFirstCols, AlgHom.coe_comp,
         Function.comp_apply,
         aeval_X, aevalTower_C]
 

@@ -261,7 +261,7 @@ lemma lintegral_heisenbergMeasure_le {Φ Ψ : _ → _} (u : Aˣ) (k : ∫⁻ x i
         Finset.mem_univ, not_lt, forall_const, Sum.forall, floorOf.eq_1, Fin.val_fin_le,
         floorOf.eq_3, floorOf.eq_4, floorOf.eq_2, not_and, not_forall, not_le, and_imp, false_and,
         pow_eq_top_iff, and_self, Units.isUnit, IsUnit.pow, mul_eq_top, rpow_eq_zero_iff, inv_pos,
-        Nat.ofNat_pos, and_true, inv_neg'', or_self, one_le_c_and_ne_top, Nat.add_eq_zero_iff,
+        Nat.ofNat_pos, and_true, inv_neg_iff, or_self, one_le_c_and_ne_top, Nat.add_eq_zero_iff,
         and_false, rpow_eq_top_iff, ↓measurableSet_vecsOfSize]
   grw [volume_le]; bound
 

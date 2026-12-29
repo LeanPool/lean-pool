@@ -262,7 +262,7 @@ lemma IntegralPlace.exists_isLatticeLevel {N} [IsHermUnit (latMiddleGram 𝔰 N)
       dsimp only [pair]
       fun_prop)
   have C := isClosed_of_entries_eq_one (J := J) (mem_floorGroup (l := 𝔰.n))
-  have w := MeasurableEmbedding.subtype_coe C.measurableSet
+  have w := MeasurableEmbedding.subtypeVal C.measurableSet
   let ν : Measure besselH := .inv (haarMeasure ⟨⟨_, unitaryLevel_open_compact.2.inv.preimage_val
     C⟩, 1, by simp [unitaryLevel_open_compact.1.preimage_val.interior_eq]⟩)
   have n := (w.map_apply ν (unitaryLevel R 1 J)).trans
@@ -306,8 +306,8 @@ R, and Λ = 2/md(α). -/
   obtain ⟨J, c, _, G, o⟩ := h.integral_data.1.isIntMatrix, le_two_of_pow_le_ofReal h.zeta_rank.1,
     h.zeta_rank, h.integral_data.2, one_le_two.trans l
   have L j : (md (α ^ j).1)⁻¹ ≤ (2 / P.md α) ^ j := by grw [← one_le_two]; simp [ENNReal.inv_pow]
-  have Z {j n k} (e : j * n + 1 ≤ k) := (mul_le_mul' (c.trans l) (pow_le_pow_left' (L j) n)).trans
-    ((pow_le_pow_right' o e).trans_eq' (by ring))
+  have Z {j n k} (e : j * n + 1 ≤ k) := (mul_le_mul' (c.trans l) (pow_le_pow_left (L j) n)).trans
+    ((pow_le_pow_right o e).trans_eq' (by ring))
   refine { ofSize j := {x | α ^ j * x ∈ R}
            Λ := 2 / P.md α
            mul_mem_ofSize := ?_
@@ -403,7 +403,7 @@ R, and Λ = 2/md(α). -/
   exacts [(by grind [R.mul_mem · ·]), by simp_all [pow_succ'], ⟨by simp, by constructor
     <;> exact (by simpa [*] using isAdelic.1.1 ·)⟩, by simp [pow_mem hα], by simp_all
     [h.integral_data.1.isUnit_det_and_isIntMatrix_inv.2 _], (isCompact_O.preimage_smul <|
-    α ^ ·), by lia, by simp [ENNReal.div_eq_top], by simp [*, G.1 _], by
+    α ^ ·), by lia, by simp [ENNReal.div_eq_top_iff], by simp [*, G.1 _], by
     simp_all [h.box_eq, unitaryLevel, mem_intGL, -Sum.forall], by simp_all [h.box_eq], fun j u k ↦
     (L j).trans' (by simpa [mul_comm] using md_le_one (α ^ j * u) k),
     (L · |>.trans (by bound) |> (volume_setOf_mul_mem _).trans_le),

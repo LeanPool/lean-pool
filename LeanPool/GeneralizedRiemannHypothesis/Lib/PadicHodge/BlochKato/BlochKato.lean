@@ -161,7 +161,8 @@ private lemma rank_comap_frob_sub_prod_eq {ι : Type} {k : ι → ℤ}
     ext y
     simp only [MonoidHom.CompTriple.comp_eq, DistribMulAction.toModuleEnd_apply, ker_prod,
       Submodule.mem_inf, mem_ker, LinearMap.sub_apply, DistribSMul.toLinearMap_apply,
-      one_apply_eq_self, sub_eq_zero, funext_iff, Pi.smul_apply, coe_comp, LinearEquiv.coe_coe,
+      one_apply_eq_self, sub_eq_zero, funext_iff, Pi.smul_apply, coe_comp,
+          LinearEquiv.coe_toLinearMap,
       comp_def, Function.comp_apply, mkQ_apply, Quotient.mk_eq_zero, range_comp, range_compLeft,
       mem_map_equiv, LinearEquiv.symm_apply_apply, Submodule.mem_pi, Set.mem_univ, compLeft_apply,
       AlgHom.coe_toLinearMap, coe_toAlgHom', LinearMap.mem_range, AlgHom.toLinearMap_apply,

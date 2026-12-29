@@ -51,10 +51,10 @@ lemma linSubst_letterMinor {i} {c : p → n} {κ} (hi : ∀ a, s' (i a) = κ) (h
     transpose_submatrix, blockDiagonal_transpose, Matrix.add_apply, mul_diagonal, diagonal_mul,
     submatrix_apply, blockDiagonal_apply, Prod.snd_swap, Prod.fst_swap, kroneckerMap_apply,
     Matrix.one_apply, transpose_apply, ite_mul, zero_mul, mul_ite, mul_zero, mul_one,
-    conjTranspose_apply, RCLike.star_def, sum_prod_type, aeval_eq_bind₁, transpose_of,
-    AlgHom.mapMatrix_apply, Matrix.map, of_apply, bind₁_X_right, Set.mem_range,
+    conjTranspose_apply, RCLike.star_def, sum_prod_type, transpose_of,
+    AlgHom.mapMatrix_apply, Matrix.map, of_apply, aeval_X, Set.mem_range,
     exists_apply_eq_apply, (h _).2, AddMonoidAlgebra.coeff_sum, AddMonoidAlgebra.coeff_smul,
-    Finsupp.coe_finsetSum, Finsupp.coe_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul,
+    FunLike.coe_sum, FunLike.coe_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul,
     reindex_apply, Equiv.symm_trans, Equiv.symm_symm, Equiv.coe_trans, RingHom.mapMatrix_apply,
     Equiv.ofInjective_apply, @Matrix.mul_apply p, coeff_C_mul]
   rw [sum_of_injective c] <;> aesop
@@ -111,14 +111,14 @@ lemma realPairWeil_mem_span_pairedDetProd i {Y : Matrix n' n' E} (hY : IsUnit Y)
         Matrix.one_apply,
         mul_ite, mul_one, mul_zero, InvMemClass.coe_inv, coe_units_inv, ite_smul, zero_smul,
         sum_ite_irrel, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte, Finset.sum_ite_eq',
-        aeval_eq_bind₁, letterMinor, AlgHom.map_det, AlgHom.mapMatrix_apply, of_apply,
-        bind₁_X_right,
+        letterMinor, AlgHom.map_det, AlgHom.mapMatrix_apply, of_apply,
+        aeval_X,
         elim_inl, MultilinearMap.coe_restrictScalars, AlternatingMap.coe_multilinearMap] at *
       congr with
       first
       | (solve | simp [← e, C_mul', smul_sum])
       | simp only [← e, C_mul', smul_sum, of_apply, AddMonoidAlgebra.coeff_sum,
-          AddMonoidAlgebra.coeff_smul, Finsupp.coe_finsetSum, Finsupp.coe_smul, Finset.sum_apply,
+          AddMonoidAlgebra.coeff_smul, FunLike.coe_sum, FunLike.coe_smul, Finset.sum_apply,
           Pi.smul_apply, smul_eq_mul]
         rw [sum_comm]
         simp only [Matrix.mul_apply, of_apply, Finset.sum_mul, mul_assoc]

@@ -33,7 +33,7 @@ in S. For matrices this says uΛ = Λ ∩ g⁻¹Λ. -/
 def Sat := ↑u ∈ S ∧ g.1 * u ∈ S ∧ ∃ l ∈ S, ∃ m ∈ S, u⁻¹ = l + m * g
 
 variable {S g u}
-attribute [local simp] Sat add_mul mul_assoc Circle.norm_coe RingHom.map_det IsConcreteLE.le_iff
+attribute [local simp] Sat add_mul mul_assoc Circle.norm_coe RingHom.map_det le_iff_mem_imp_mem
 
 lemma Sat.inv_mul_mem x p : Sat S g u → x ∈ S ∧ g * x ∈ S ∧ p → u⁻¹ * x ∈ S := by aesop
 
@@ -69,7 +69,7 @@ lemma Sat.map_evalAt (h : Sat (Ô E).matrix b u) w : Sat (LocInt w).matrix (b.ma
 
 end
 
-attribute [local simp] Sat add_mul mul_assoc Circle.norm_coe RingHom.map_det IsConcreteLE.le_iff
+attribute [local simp] Sat add_mul mul_assoc Circle.norm_coe RingHom.map_det le_iff_mem_imp_mem
 
 open MeasureTheory Matrix ComplexConjugate NumberField GeneralLinearGroup WeilData stdLattice Valued
   GRH.Sat

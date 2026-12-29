@@ -39,14 +39,17 @@ e^{2πix}. -/
 noncomputable def QZ.expUnit : Multiplicative QZ →* ℂˣ := Circle.toUnits.comp
   (toCircle_addChar.compAddMonoidHom (map _ (.zmultiples 1) (Rat.castHom ℝ) (by simp))).toMonoidHom
 
-lemma QZ.expUnit_eq_one_iff {a} : expUnit a = 1 ↔ a = 1 := a.ind fun _ ↦ by
+lemma QZ.expUnit_eq_one_iff {a} : expUnit a = 1 ↔ a = 1 := by
+  induction a using Quotient.ind
   erw [Units.ext_iff, Complex.exp_eq_one_iff, coe_eq_zero_iff]; simp [field, @eq_comm ℂ]; norm_cast
 
-variable [DivisibleBy W ℤ] {a : A} [NeZero n]
+variable [IsDivisibleBy W ℤ] {a : A} [NeZero n]
 
 lemma QZ.exists_extend f (u : A →+ W) (h : ker f ≤ u.ker) : ∃ v :
-    B →+ W, ∀ a, v (f a) = u a := ((Module.Baer.of_divisible W).extension_property_addMonoidHom _
-    (kerLift_injective f) (QuotientAddGroup.lift _ u h)).imp fun _ e _ ↦ DFunLike.congr_fun e ⟦_⟧
+    B →+ W, ∀ a, v (f a) = u a := 
+    have := AddGroup.isDivisibleBy_int_iff_isDivisibleBy_nat.1 ‹IsDivisibleBy W ℤ›
+    ((Module.Baer.of_isDivisibleBy W).extension_property_addMonoidHom _ (kerLift_injective f)
+    (QuotientAddGroup.lift _ u h)).imp fun _ e _ ↦ DFunLike.congr_fun e ⟦_⟧
 
 lemma QZ.eq_zero_of_forall_hom_eq_zero : (∀ u : A →+ QZ, u a = 0) → a = 0 :=
   CharacterModule.eq_zero_of_character_apply

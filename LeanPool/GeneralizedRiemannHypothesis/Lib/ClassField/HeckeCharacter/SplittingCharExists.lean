@@ -40,7 +40,7 @@ lemma nonempty_splittingChar {E : Type} [Field E] [CMType E] [StablyUnram E] (hE
   let S : (𝔸 E)ˣ →ₜ* Circle :=
     ⟨.mk' phase (by intro x y; dsimp [phase]; aesop (add simp mul_div_mul_comm)), continuousPhase⟩
   obtain ⟨χ, k, H⟩ := exists_monoidHom_extend (C := Circle) (d :=
-    Surjective.divisibleBy _ exp_surjective exp_zsmul) ((idelesUnitOff ∅).comap
+    Surjective.isDivisibleBy _ exp_surjective exp_zsmul) ((idelesUnitOff ∅).comap
     (map (.snd ..))).subtype (S.domRestrict _) ((Units.map toAdele.1).coprod
     (.id _ * starMulAut.toMonoidHom)).range fun ⟨_, g⟩ e ↦ ext (show univ.prod _ = _ by
     obtain ⟨⟨⟨y, b⟩, rfl⟩, h⟩ := e, mem_idelesUnitOff.1 g

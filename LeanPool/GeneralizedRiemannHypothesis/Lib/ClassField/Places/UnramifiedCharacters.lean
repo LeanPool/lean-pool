@@ -86,7 +86,7 @@ lemma exists_placeOfEmb_extension : ∃ φ : LocField (placeOfEmb σ) →+* F, C
   have := (uniformContinuous_uniformly_extend ⟨rfl⟩ D u).continuous
   ⟨(algebraMap ..).comp (extendRingHom ⟨rfl⟩ D u), by
     refine ⟨?_, ?_⟩
-    · exact continuous_subtype_val.comp this
+    · exact continuous_subtypeVal.comp this
     · have := D.eq ?_ this.norm (.rpow_const (p := c) continuous_norm (by grind)) <;>
         simp_all [extendRingHom, extend_eq, u.continuous, funext_iff, Valuation.IsEquiv,
           ← coe_le_coe, Real.rpow_le_rpow_iff]⟩
@@ -141,7 +141,7 @@ inertia and has χ(φ) = r. -/
 lemma existsUnique_unramified_char {φ} (hφ : IsFrob A (residueCard k A) φ) r :
     ∃! χ : QZChar Γ, (∀ g ∈ inertiaGroup Γ A, χ.1 g = 0) ∧ χ.1 φ = r := have := L.6
   let N : ℕ+ := ⟨residueCard k A ^ addOrderOf r - 1, by simp [this.one_lt_card, r.isAddTorsion]⟩
-  have hN : A N = 1 := by simp [N, map_sub_eq_of_lt_right, pow_lt_one', r.isAddTorsion,
+  have hN : A N = 1 := by simp [N, map_sub_eq_of_lt_right, pow_lt_one, r.isAddTorsion,
     valuation_residueCard_lt_one]
   (QZ.exists_extend (zmultiplesHom _ (Additive.ofMul (cycCharMod Ω N φ))) (zmultiplesHom _ r) (by
     simpa [Nat.dvd_iff_mod_eq_zero, Nat.sub_eq_iff_eq_add NeZero.one_le, N, this.one_lt_card.ne',

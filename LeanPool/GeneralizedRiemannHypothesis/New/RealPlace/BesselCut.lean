@@ -143,7 +143,7 @@ private lemma peak_norm_le {Y : 𝔰.G₁ → EuclideanSpace ℂ I} (hY : IsBess
       rw [← fx, convolve]
       exact eNorm_integral_le_lintegral_eNorm _
     calc
-      _ ≤ (∫⁻ t, normTerm t) ^ 2 := pow_le_pow_left' peak _
+      _ ≤ (∫⁻ t, normTerm t) ^ 2 := pow_le_pow_left peak _
       _ ≤ _ := estimate.trans (by
         dsimp only [squareBound]
         rw [lintegral_const_mul' _ _ (by finiteness)]

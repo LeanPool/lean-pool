@@ -88,7 +88,7 @@ lemma detPeriod_insert {𝔪' : Modulus E} [h : α.HasWeight (-c ·) ψ] (hψ : 
     · bound
     · change _ = ψ v (det (.map _ (residueOrZero ∘ evalAt v)))
       erw [hψ v hv, MulChar.trivial_apply]
-      split <;> simp_all [rank_of_isUnit, card_sub_rank, prod_eq_zero (i := 0), zero_lt_iff,
+      split <;> simp_all [rank_of_isUnit, card_sub_rank, prod_eq_zero (i := 0), pos_iff_ne_zero,
         coe_mulVecLin, LinearMap.ker_eq_bot, mulVec_injective_iff_isUnit, ↓← isUnit_iff_isUnit_det])
   have s {𝔪} (u : ∀ w ∉ 𝔪.places, ψ w = 1) : Kf .. ≤ rightStab
     (detKernel n α c 𝔪 (𝔪.charOfTamePart ψ ·.det)) := Subtype.forall'.2 (by simp [detKernel,

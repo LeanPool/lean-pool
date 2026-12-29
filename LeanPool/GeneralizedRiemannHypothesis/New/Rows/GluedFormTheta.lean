@@ -48,7 +48,7 @@ private lemma depth_vacuum_norm {P} (D : Data P) (m : D.Φ → ℕ)
     ‖σ ((Q : ℂ) * intVacuum V (finVec y))‖ ≤ exp (D.f * D.m / D.k * D.b) := by
   intro V Q
   grw [(P.exists_algEquiv_norm_eq σ).choose_spec, map_mul, norm_mul, norm_intVacuum_le,
-    ← exp_nat_mul, ((le_add_of_nonneg_right (by positivity)).trans (add_assoc ..).ge : _ ≤ P.c)]
+    ← exp_natCast_mul, ((le_add_of_nonneg_right (by positivity)).trans (add_assoc ..).ge : _ ≤ P.c)]
   have coefficient : ‖(P.exists_algEquiv_norm_eq σ).choose (Q : ℂ)‖ = (Q : ℝ) := by simp
   rw [coefficient]
   simp only [Q, Data.depthLossInt, Fintype.card_prod, Fintype.card_fin, Fintype.card_unique,
@@ -68,7 +68,7 @@ private lemma coeff_rename_blocks {ι β R : Type*} [Finite ι] [Fintype β] [Co
   · simp only [Finsupp.mapDomain, Finsupp.single_zero, implies_true, Finsupp.sum_fintype,
       sum_prod_type,
       univ_unique, PUnit.default_eq_unit, sum_singleton, sum_const, card_singleton, one_smul]
-  · simp only [mem_finsuppAntidiag, Finsupp.ext_iff, Finsupp.coe_finsetSum, Finset.sum_apply,
+  · simp only [mem_finsuppAntidiag, Finsupp.ext_iff, FunLike.coe_sum, Finset.sum_apply,
       Finsupp.equivFunOnFinite_symm_apply_apply, Prod.forall, subset_univ, and_true, mem_piFinset,
       Set.Finite.mem_toFinset, Set.mem_preimage, Finsupp.mapDomain, Finsupp.single_zero,
         implies_true,
@@ -155,7 +155,7 @@ private lemma depth_indicator_at_prime {P} (D : Data P) (m : D.Φ → ℕ)
           sum_const_zero,
           neg_zero, zero_sub, nonsplitWeight, one_pow, add_self_div_two, cast_ite, Int.reduceNeg,
             reduceCtorEq, ↓reduceIte,
-          one_div, rpow_zero, one_mul, map_zero, CharP.cast_eq_zero, mul_zero, Finsupp.coe_zero,
+          one_div, rpow_zero, one_mul, map_zero, CharP.cast_eq_zero, mul_zero, FunLike.coe_zero,
             Pi.zero_apply,
           factorial_zero, sum_const, Finset.card_univ, Fintype.card_prod, Fintype.card_unique,
             mul_one, nsmul_eq_mul, l]
@@ -612,7 +612,7 @@ lemma DividedSplitting.theta_productForm h h' y η g : O.θ (V.productForm L (h,
           (by simp_all [stackOverGenScalar, ← submatrix_map, fromRows_ext_iff])]; simp [inclMatrix]
   · simp [show star _ = _ from map_cartanProduct V.low.1 V.low.2 _ _ _ conj, V.low, HasColumnsBelow,
       AuxPair.harmonicPoly, mixedCartan_mulVec_cartanProduct, letterPoly, rowSubst, fockLetters,
-      inclMatrix, MvPolynomial.rename_bind₁, MvPolynomial.bind₁_bind₁]; rfl
+      inclMatrix, MvPolynomial.rename_aeval, MvPolynomial.comp_aeval_apply]; rfl
 
 /-- If `DividedSplitting.IsGlued` s L and bb′ = O.b, the theta lift at g of ∑_h
 `DividedSplitting.productForm`(h, h′)(conj(c·y(h)), η), class sum at level `rowFixingLevel`, is

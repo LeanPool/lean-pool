@@ -143,7 +143,7 @@ lemma minkowski_pow_le_abs_det [NormedAddCommGroup S] [InnerProductSpace ℝ S]
       simp [hz]
     apply (not_lt_of_ge (h y hy hy'))
     have small : ‖coordinates y‖ < ρ / √m := by
-      simpa only [Metric.mem_ball, dist_zero_right, LinearEquiv.coe_coe,
+      simpa only [Metric.mem_ball, dist_zero_right, LinearEquiv.coe_toLinearMap,
         LinearEquiv.restrictScalars_apply] using close
     have positive : 0 < √(m : ℝ) := Real.sqrt_pos.2 (by exact_mod_cast hm)
     calc

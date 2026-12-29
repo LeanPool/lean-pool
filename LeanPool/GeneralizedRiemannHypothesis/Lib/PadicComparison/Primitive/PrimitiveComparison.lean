@@ -195,7 +195,7 @@ lemma finite_and_primitive_comparison [IsAlgClosed Ω] (ac : IsAcyclicOnPerfect 
     refine (lerayHirsch_of_sum_equiv (N := freeAb Y) Ψ m γ.hom c.coeffHom θ coefficient E ?_)
     intro index degree value
     simp only [← lof_eq_of (ZMod p), AddEquiv.trans_apply, AddEquiv.coe_mk, AddHom.toFun_eq_coe,
-      LinearMap.coe_toAddHom, LinearEquiv.coe_coe, LinearEquiv.invFun_eq_symm,
+      LinearMap.coe_toAddHom, LinearEquiv.coe_toLinearMap, LinearEquiv.invFun_eq_symm,
       LinearEquiv.trans_symm, LinearEquiv.symm_symm, Equiv.coe_fn_mk, LinearEquiv.trans_apply,
       equivFinsuppOfBasisLeft_symm_apply, tmul_zero, Finsupp.sum_single_index,
       directSumRight_tmul_lof, E]

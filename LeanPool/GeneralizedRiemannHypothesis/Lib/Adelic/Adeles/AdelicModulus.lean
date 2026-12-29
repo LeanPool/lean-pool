@@ -123,7 +123,8 @@ lemma volume_map_mulVec_adele : volume.map (a.1 *ᵥ ·) = ENNReal.ofReal (idele
       (Algebra.norm_complex_apply (z w)).trans (Complex.sq_norm (z w)).symm
   have h_det : LinearMap.det L.toLinearMap = rInf := by
     change LinearMap.det ((toLin' (a.val.map (RingHom.fst _ (𝔸f E)))).restrictScalars ℝ) = rInf
-    rw [det_restrictScalars, det_toLin', h_norm, ← RingHom.mapMatrix_apply, ← RingHom.map_det]
+    rw [det_restrictScalars, toLin'_apply', det_mulVecLin, h_norm,
+      ← RingHom.mapMatrix_apply, ← RingHom.map_det]
     rfl
   have h_inf : Measure.map L.toLinearMap addHaar = ENNReal.ofReal rInf⁻¹ • addHaar := by
     simpa [h_det, rInf, Finset.prod_pow] using

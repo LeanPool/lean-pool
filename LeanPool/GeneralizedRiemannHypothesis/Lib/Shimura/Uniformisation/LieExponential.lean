@@ -155,7 +155,7 @@ lemma isPosRiemann_of_re_pos (h : ∀ u ≠ 0, 0 < (B u u).re) : IsPosRiemann B 
   have := (h <| I • ·); simp_all; grind
 
 lemma IsPosRiemann.nsmul (h : IsPosRiemann B) {n} : n ≠ 0 →
-  IsPosRiemann (n • B) := by simp_all [zero_lt_iff]
+  IsPosRiemann (n • B) := by simp_all [pos_iff_ne_zero]
 
 instance [h : IsPosRiemann B] [NeZero n] : IsPosRiemann (n • B) := h.nsmul NeZero.out
 

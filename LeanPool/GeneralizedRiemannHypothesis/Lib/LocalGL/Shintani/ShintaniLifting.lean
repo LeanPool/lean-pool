@@ -54,7 +54,7 @@ lemma sum_evalGL_prod_eq_zero_iff [LinearOrder ι] (b : n → ι) [Fintype ι] {
     Representation.ofMulAction_single, _root_.smul_eq_mul, LinearMap.zero_apply, ←
     L.quotKerEquivRange.map_eq_zero_iff, map_sum, map_smul, Subtype.ext_iff,
     AddSubmonoidClass.coe_finsetSum, SetLike.val_smul, LinearMap.quotKerEquivRange_apply_mk,
-    LinearEquiv.coe_coe, MonoidAlgebra.coeffLinearEquiv_apply, MonoidAlgebra.coeff_single,
+    LinearEquiv.coe_toLinearMap, MonoidAlgebra.coeffLinearEquiv_apply, MonoidAlgebra.coeff_single,
     Finsupp.lift_apply, zero_smul, Finsupp.sum_single_index, one_smul, ZeroMemClass.coe_zero,
     ↓finsum_eq_sum_of_fintype, RCLike.star_def, star_prod]
   use fun e y ↦ ((MulAut.conj y).sum_comp _).rec (by simpa [h, evalGL_conj] using congr(A y $e)),

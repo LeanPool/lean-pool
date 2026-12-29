@@ -26,7 +26,7 @@ lemma BesselSystem.orthonormal {𝔰 b f} (B : BesselSystem 𝔰 b f) i j :
   have measurableAction : MeasurableSMul₂ (↥(besselU : Subgroup 𝔰.G₁)) 𝔰.G₁ :=
     ⟨by
       change Measurable (fun x : ↥(besselU : Subgroup 𝔰.G₁) × 𝔰.G₁ ↦ (x.1 : 𝔰.G₁) * x.2)
-      exact (measurable_subtype_coe.comp measurable_fst).mul measurable_snd⟩
+      exact (measurable_subtypeVal.comp measurable_fst).mul measurable_snd⟩
   let W : 𝔰.G₁ → EuclideanSpace ℂ B.I := B.W .full
   have hW : IsBesselFunction B.rep W := B.tail.isBesselFunction .full
   have integrable : Integrable W besselQuotMeasure := B.tail.integrable

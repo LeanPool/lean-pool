@@ -134,13 +134,13 @@ Known result: Theta correspondence of discrete series for real unitary dual pair
 harmonics. -/
 lemma IsMatch.unique {P Q} (hP : T.IsPreJointHarmonic l l' P) (hQ : T.IsPreJointHarmonic l l' Q) :
     ∃ c : ℂ, P = c • Q := by
-  let f (x : ι → ℂ) := bind₁ (X + (.C <| x ·))
+  let f (x : ι → ℂ) := aeval (X + (.C <| x ·))
   let M := T.IsMatchedPair l l'; let x i : ℂ := ite (M.uncurry (T.varEquiv.symm i)) 1 0
   have hf P i : f x (pderiv i P) = pderiv i (f x P) := by
     induction P using induction_on <;> simp_all [f, apply_ite]
   have N F : T.IsPreJointHarmonic l l' F → (f x F).coeff 0 ≠ 0 := fun ⟨o, L', D, ⟨W, L⟩, D'⟩ h ↦ by
     have ⟨n, p, z⟩ := (f x F).support.exists_min_image (·.degree) (support_nonempty.2 fun k ↦ by
-      simpa [f, bind₁_bind₁, o] using congr(f (-x) $k))
+      simpa [f, comp_aeval_apply, o] using congr(f (-x) $k))
     have ⟨(r, c), k⟩ := (reindex_equiv T.varEquiv).2.1.1 (n.ne_iff.1 (by grind : n ≠ 0))
     obtain ⟨t, rfl⟩ := le_iff_exists_add'.1 (n.single_le_iff.2 k.pos)
     have K {κ S G} {a b : κ → ι} j (E : ∑ k ∈ S, X (a k) * pderiv (b k) F = G)
@@ -155,10 +155,10 @@ lemma IsMatch.unique {P Q} (hP : T.IsPreJointHarmonic l l' P) (hQ : T.IsPreJoint
         mul_one, mul_zero, neg_add_rev, neg_inj, Equiv.symm_trans, Equiv.prodComm_symm,
         Equiv.coe_trans, Equiv.coe_prodComm, Equiv.trans_apply, Equiv.prodComm_apply,
         Prod.swap_prod_mk, true_and, Nat.succ_eq_add_one, zero_add, mem_support_iff, map_add,
-        Finsupp.degree_single, Order.add_one_le_iff, Finsupp.coe_add, Pi.add_apply,
-        Finsupp.single_eq_same, Finsupp.coe_zero, Pi.zero_apply, Nat.add_eq_zero_iff,
-        one_ne_zero, and_false, not_false_eq_true, ← E, map_sum, map_mul, bind₁_X_right, add_mul,
-        AddMonoidAlgebra.coeff_sum, AddMonoidAlgebra.coeff_add, Finsupp.coe_finsetSum,
+        Finsupp.degree_single, Order.add_one_le_iff, FunLike.coe_add, Pi.add_apply,
+        Finsupp.single_eq_same, FunLike.coe_zero, Pi.zero_apply, Nat.add_eq_zero_iff,
+        one_ne_zero, and_false, not_false_eq_true, ← E, map_sum, map_mul, aeval_X, add_mul,
+        AddMonoidAlgebra.coeff_sum, AddMonoidAlgebra.coeff_add, FunLike.coe_sum,
         coeff_X_mul', Finsupp.mem_support_iff, ite_not, coeff_C_mul, f] at *
       rw [sum_eq_single j] at k' <;> grind
         [coeff_pderiv, Finsupp.degree_single, t.sub_add_single_one_cancel, Nat.cast_add_one_ne_zero]
@@ -172,7 +172,7 @@ lemma IsMatch.unique {P Q} (hP : T.IsPreJointHarmonic l l' P) (hQ : T.IsPreJoint
       mem_univ, true_and, Equiv.trans_apply, Equiv.prodComm_apply, Prod.swap_prod_mk,
       Equiv.symm_apply_apply, Function.uncurry_apply_pair, ne_eq, ite_eq_right_iff, one_ne_zero,
       imp_false, Decidable.not_not, not_true_eq_false, not_and, not_forall, centredParam, hf,
-      coeff_pderiv, map_zero, AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply,
+      coeff_pderiv, map_zero, AddMonoidAlgebra.coeff_zero, FunLike.coe_zero, Pi.zero_apply,
       mul_eq_zero, mem_support_iff.1 p, false_or, x] at this
     clear * - this hm
     cases hm.3 r <;> grind [pairSign, hm.4 c, val_mul, Units.ext, hm.1.1, hm.2.1]

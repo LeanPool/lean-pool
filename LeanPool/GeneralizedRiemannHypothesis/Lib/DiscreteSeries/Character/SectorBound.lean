@@ -68,7 +68,7 @@ lemma abs_det_lowerLiePart (h : IsBorelMatrix o b) (p : ∀ i, 0 < b i i) ε' :
       coe_ofLinearEquiv, coe_comp, coe_mk, AddHom.coe_mk, FunLike.coe_mul_eq_comp,
       LinearMap.coe_add, coe_restrictScalars, LinearMap.coe_smul, map_comp_add, mulLeft_apply,
       mulLeftRight_apply, Pi.add_apply, LinearMap.sub_apply, one_apply_eq_self,
-      mul_apply_eq_comp, LinearEquiv.coe_coe, ContinuousLinearEquiv.coe_toLinearEquiv,
+      mul_apply_eq_comp, LinearEquiv.coe_toLinearMap, ContinuousLinearEquiv.coe_toLinearEquiv,
       starL'_apply, ContinuousLinearMap.coe_coe, ContinuousLinearMap.mulLeftRight_apply,
       Pi.smul_apply, smul_of, diagonal_mul, Matrix.add_apply, Matrix.sub_apply, of_apply,
       mul_diagonal, star_apply, RCLike.star_def, smul_eq_mul, mul_ite, mul_zero, mul_re,
@@ -166,7 +166,7 @@ lemma integral_haar_eq_integral_openOrbit {F : _ → ℂ} (hB : ∀ (y : GL n �
   b‖ ^ 2 * F y) (c : Continuous (F · : GL n ℂ → ℂ)) : Integrable (F · : USign ε → ℂ) ∧ ∫ g :
   USign ε, F g = (∫ k : USign 1, F k.1.1) - ∫ k in {k : USign 1 | k.1.1 ∈ openOrbit ε o}ᶜ, F k := by
   have ⟨S, L⟩ := (isOpen_openOrbit_and_lintegral_le ho ε 1).imp_left (·.measurableSet)
-  have K := integrable_of_compactSpace (X := USign 1) (ν := volume) (c.comp' continuous_subtype_val)
+  have K := integrable_of_compactSpace (X := USign 1) (ν := volume) (c.comp' continuous_subtypeVal)
   have E f h := (((isOpen_openOrbit_and_lintegral_le ho ..).2 f h).antisymm (L f h)).trans
     (lintegral_indicator S _)
   simp only [fun g : USign ε ↦ (exists_orthonormal_mul o ⟨_, g.1.4⟩).elim (b := ↑g ∈ openOrbit 1 o)
@@ -189,7 +189,8 @@ open Nat Orbital AddCircle HCParam
 lemma weyl_dimension_formula {n} [Fintype n] {l : @HCParam n 1} {h} (hg : l.HasGap h) :
   l.lowestKType.kTypeNormSq⁻¹ = weylDimensionPoly l := by
   have L (a : HCParam 1) := tendsto_finsetProd ⊤ fun i _ ↦ tendsto_finsetProd {j | l j < l i} fun j
-    _ ↦ ((hasDerivAt_fourier 1 (a i) 0).sub (hasDerivAt_fourier 1 (a j) 0)).tendsto_slope_zero
+    _ ↦ ((AddCircle.hasDerivAt_fourier 1 (a i) 0).sub (AddCircle.hasDerivAt_fourier 1
+        (a j) 0)).tendsto_slope_zero
   have E (t : ℝ) := ((weyl_character_kTypeChar hg.1 hg.isKDominant_lowestKType).2 (@toCircle 1 t ^
     l.lowerCount Eq ·)).trans (by rw [torusEval_alternant, ← det_transpose]; simp [weyl_denominator
     hg.1, torusEval_alternant, transpose, zpow_comm] :
@@ -197,7 +198,8 @@ lemma weyl_dimension_formula {n} [Fintype n] {l : @HCParam n 1} {h} (hg : l.HasG
   simp only [torusEval, Circle.coe_zpow, rootProd, Pi.one_apply, true_and, map_prod, map_sub,
     AddMonoidAlgebra.lift_single, MonoidHom.coe_mk, OneHom.coe_mk, toAdd_ofAdd,
     Pi.single_apply, pow_ite, zpow_ofNat, pow_one, pow_zero, prod_ite_eq', mem_univ,
-    ↓reduceIte, smul_eq_mul, one_mul, Pi.add_apply, top_eq_univ, fourier_apply, toCircle_zsmul,
+    ↓reduceIte, smul_eq_mul, one_mul, Pi.add_apply, top_eq_univ, AddCircle.fourier_apply,
+        toCircle_zsmul,
     zero_add, Pi.sub_apply, QuotientAddGroup.mk_zero, toCircle_zero, Circle.coe_one,
     _root_.one_zpow, sub_self, sub_zero, real_smul, ofReal_inv, prod_mul_distrib,
     prod_inv_distrib, prod_const, ofReal_one, div_one, smul_zero, mul_one, ← mul_sub] at E L
@@ -279,14 +281,14 @@ lemma le_norm_weightMinors_twoPowDiagConj i j m (hu : uᴴ = u.1⁻¹) (k : ∀ 
   have entry :
       principalMinor (twoPowDiagConj u (-(f ⊓ f c))) (· = j) =
         ((∑ a : n, ‖u a j‖ ^ 2 * 2 ^ (-(f ⊓ f c) a) : ℝ) : ℂ) := by
-    simp [principalMinor.eq_1, default, toSquareBlockProp, Matrix.mul_apply (M := _ * _),
+    simp [principalMinor.eq_1, default, Matrix.mul_apply (M := _ * _),
       Matrix.mul_diagonal, ← conj_mul', mul_right_comm, Complex.ofReal_sum]
   nth_grw 3 [← re_le_norm]
   split
   · simp only [V, q, mem_Ioc, ‹l i - ↑h < t ∧ t ≤ l i›, true_and, entry, ofReal_re]
     have diagonalEntry :
         principalMinor (twoPowDiagConj 1 (f c)) (· = j) = (2 : ℂ) ^ f c := by
-      simp [principalMinor.eq_1, default, toSquareBlockProp]
+      simp [principalMinor.eq_1, default]
     rw [diagonalEntry]
     grw [← single_le_sum (fun a _ ↦ by positivity) (mem_univ i)]
     simp only [norm_zpow, norm_ofNat, Pi.inf_apply, Pi.intCast_apply, Int.cast_eq,

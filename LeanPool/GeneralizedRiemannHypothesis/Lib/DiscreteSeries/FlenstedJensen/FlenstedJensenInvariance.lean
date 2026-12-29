@@ -149,7 +149,7 @@ lemma flenstedJensen_eq_of_accretive {g a b} (ha : a ∈ blockDiagAlg ε) (h1 :
   rw [sum_congr rfl (h4 ·.1 _), (by simp +zetaDelta [mul_assoc, *, ← matrix_eq_sum_single] : X =
     c (∑ ⟨i, j⟩ : n × n, Y i j • single i j 1)), map_sum, map_sum, ContinuousMap.sum_apply,
     ← s.sum_compl_add_sum]
-  simp +contextual only [compl_filter, ↓not_and_or, not_lt, map_smul, ContinuousMap.coe_smul,
+  simp +contextual only [compl_filter, ↓not_and_or, not_lt, map_smul, FunLike.coe_smul,
     Pi.smul_apply, smul_eq_mul, sum_filter, ite_or, ne_eq, not_false_eq_true, y, zero_mul,
     ite_not, by
     simpa using fun i j (o : l j ≤ l i) q ↦

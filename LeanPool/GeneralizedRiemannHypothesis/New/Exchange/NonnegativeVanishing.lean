@@ -139,7 +139,7 @@ private lemma invariant_fock_functional_eq_zero {E a b n : Type} [Field E] [CMTy
     | simp only [Pi.one_apply, inv_one, OneMemClass.coe_one, Units.val_one, Matrix.one_apply,
         mul_ite, mul_one, mul_zero, InvMemClass.coe_inv, coe_units_inv, ite_smul, zero_smul,
         sum_ite_irrel, Finset.sum_ite_eq, mem_univ, ↓reduceIte, Finset.sum_ite_eq',
-        MvPolynomial.aeval_eq_bind₁, map_one, polyVector_one]
+        map_one, polyVector_one]
     | solve
       | simp only [mem_blockDiagAlg_iff_commute, commute_iff_eq]
         intro w
@@ -282,7 +282,7 @@ lemma centreCoeff_eq_zero_of_not_negative {E} [Field E] [CMType E] [H : WeilData
     integral_quotMeasure_eq_zero_of_mean volume fixedLeft continuousTerm subgroup
       κ (fun _ (d : C) ↦ (d : H)) 1 (fun _ ↦ preserves) (a := 0) zero_ne_one
       (fun k a ↦ by simpa only [zero_smul] using meanZero k a)
-      (fun _ ↦ measurable_subtype_coe)
+      (fun _ ↦ measurable_subtypeVal)
   simp only [mul_one] at J
   exact J.trans averageZero
 

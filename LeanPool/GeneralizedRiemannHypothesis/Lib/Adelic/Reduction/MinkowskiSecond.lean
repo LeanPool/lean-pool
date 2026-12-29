@@ -121,7 +121,7 @@ lemma G.continuous_iff {X} [TopologicalSpace X] {f : X → G E s} :
     Continuous f ↔ Continuous (f · |>.mat) := isClosedEmbedding_mat.continuous_iff
 
 instance {E : Type _} [Field E] [CMType E] (W : Space E n 1) : DiscreteTopology W.Γf :=
-    continuous_subtype_val.discrete_of_tendsto_cofinite_cocompact (.mono_left (by
+    continuous_subtypeVal.discrete_of_tendsto_cofinite_cocompact (.mono_left (by
   simpa [← Filter.coprod_cocompact] using!
     W.ratEmbed.tendsto_coe_cofinite_of_isDiscrete W.ratEmbed_injective
     ⟨W.discreteTopology_Gamma⟩) Set.rangeFactorization_surjective.le_map_cofinite)
@@ -193,7 +193,7 @@ lemma minkowski_second (y : GL n _) : ∃ Y, ∃ (x : n → ℤ), (det Y ≠ 0 �
   choose N o h using exists_forall_mul_mem_Ô (Prod.snd ∘ y.2.uncurry)
   obtain ⟨_, ⟨Y, x, hY, ⟨⟩⟩, hm⟩ :=
     @exists_least_of_bdd (∃ Y x, _ ∧ Finset.univ.sum x = ·) ⟨_, fun _ ⟨Y, x, h, e⟩ ↦
-    e ▸ (le_zpow_iff_clog_le (by simp) (by simp [rootDiscr_pos, zero_lt_iff])).1 (@cast_pow .. ▸
+    e ▸ (le_zpow_iff_clog_le (by simp) (by simp [rootDiscr_pos, pos_iff_ne_zero])).1 (@cast_pow .. ▸
     (div_le_iff₀' ideleAbs_pos).2 (H Y x h).le)⟩ ⟨_, Matrix.diagonal N, _, ⟨by simpa, fun j ↦
     ⟨by simpa [apply_ite, mul_comm] using! (h ⟨·, j⟩), self_le_zpow_clog _root_.one_lt_two _⟩⟩, rfl⟩
   let g := .map toAdele (.mk'' Yᵀ (by simp [*]))⁻¹ * y

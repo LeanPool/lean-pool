@@ -43,8 +43,8 @@ lemma isFiniteTypeAt_char [Unique m] (c : Continuous μ) (H :
   IsFiniteTypeAt r A ∧ HasJumpsAt r A (fun _ ↦ {0}) ∧ ∀ s, PolyKillsAt r A s (X - C (μ s).1) :=
   have I := ((H.sep (· ≠ 1)).isClosed.preimage c).compl_mem_nhds (by simp)
   have K [l : PadicPlaceEmbedding ..] := isPotCrys_of_unramified_char l.inducesPlace.2.1 (ν :=
-    μ.domRestrict (decompGroup ..)) (c.comp continuous_subtype_val)
-    (.mono (continuousAt_subtype_val I) (by aesop (add simp l.isWeilPair_zero_iff))) (by simp)
+    μ.domRestrict (decompGroup ..)) (c.comp continuous_subtypeVal)
+    (.mono (continuousAt_subtypeVal I) (by aesop (add simp l.isWeilPair_zero_iff))) (by simp)
   ⟨⟨fun _ ↦ .mono I (by aesop), K.1⟩, by simp [JumpsRelAt, K, hasJumps_of_cyclotomicGp_zpow 0 _ _],
   fun _ ↦ ⟨by aesop, K.2.2 _ _⟩⟩
 

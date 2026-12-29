@@ -32,7 +32,7 @@ variable {p} [ThePrime p]
 /-- The ring homomorphism A_inf = W(O^♭) → W(k), k the residue field of O^♭, that reduces each
 Witt coordinate. -/
 noncomputable def toWittResidue : Ainf →ₐ[ℤ_[p]] WittVector p (ResidueField OFlat) :=
-  ⟨map (residue _), wittVector_map_algebraMap _⟩
+  { toRingHom := map (residue _), commutes' := wittVector_map_algebraMap _ }
 
 variable {k} [CommRing k] [CharP k p] [PerfectRing k p] {a c : WittVector p k}
 

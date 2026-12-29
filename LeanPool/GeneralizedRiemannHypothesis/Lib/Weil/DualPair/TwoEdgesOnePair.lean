@@ -38,7 +38,6 @@ variable {E n n₀ : Type} [Field E] [CMType E] [Fintype n] [Fintype n₀]
   (D : U.Splitting V₀ {i // 0 < wt i}) (hD : D.k = inclMatrix E val)
 
 attribute [local simp] ratCoordMatrix_eq map_inclMatrix kAdelic iAdelic HasDegreeGe
-  toSquareBlockProp_def
 
 @[simp] lemma ratCoordMatrix_onHom : (U.hom V₀).ratCoordMatrix (.onHom (g, g₀)) =
   V₀.ratCoordMatrix g₀ ⊗ₖ (U.ratCoordMatrix g⁻¹)ᵀ := by simp [hom]
@@ -167,7 +166,7 @@ lemma arrowProduct_twistedPairWeil g g' g'' : arrowProduct (twistedPairWeil (ran
   simp only [arrowProduct, Equiv.prodCongr_refl_refl, Equiv.trans_refl, pairWeil,
     pairChar_apply, MonoidHom.coe_mk, OneHom.coe_mk, _root_.smul_apply, map_smul,
     ContinuousLinearMap.comp_apply, flipCoords_map_omega, SubmonoidClass.coe_pow,
-    ContinuousMonoidHom.pow_apply, Circle.coe_pow, ← mul_smul, tripleWeil]
+    _root_.pow_apply, Circle.coe_pow, ← mul_smul, tripleWeil]
   rw [omega_boxProd]
   all_goals first | solve | module | aesop
 

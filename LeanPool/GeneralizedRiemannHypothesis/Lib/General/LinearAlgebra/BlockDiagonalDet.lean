@@ -26,7 +26,7 @@ variable {n} [Fintype.{0} n] {ε} (σ) (g : @USign n _ ε)
 lemma norm_det_blockDiagPart : ‖(blockDiagPart ε g).det‖ = ‖principalMinor g (ε · =
   σ)‖ ^ 2 := by rw [twoBlockTriangular_det₀ _ (ε · =
   σ), (_ : _ * _ = principalMinor g (ε · = σ) * principalMinor g (ε · ≠ σ)),
-  principalMinor_compl] <;> congr 2 <;> aesop (add simp [blockDiagPart, toSquareBlockProp, sq])
+  principalMinor_compl] <;> congr 2 <;> aesop (add simp [blockDiagPart, sq])
 
 @[simp] lemma U.principalMinor_sign_ne_zero : principalMinor g (ε · = σ) ≠ 0 :=
   (by simpa [·] using norm_det_blockDiagPart σ g)

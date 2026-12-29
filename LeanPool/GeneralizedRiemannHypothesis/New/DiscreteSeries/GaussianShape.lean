@@ -100,7 +100,7 @@ lemma dsCoeff_gaussian_shape [Nonempty n]
       y2 (t ≤ (-paramAddRho l) ·) (by simp [← hg.paramAddRho_lt_iff]; lia) k
     refine ⟨_, by rw [weightMinors_eq_det_zpow_mul_prod (d k ▸ exp_ne_zero _) _ _
       (neg_sum_abs_le_and_le_sum_abs _), d, funext f,
-      ← exp_int_mul, ← exp_sum, ← exp_add, sub_sub_self], ?_⟩
+      ← exp_intCast_mul, ← exp_sum, ← exp_add, sub_sub_self], ?_⟩
     simp_rw [sum_add_distrib, ← sub_sub, sum_norm_lie_coordProj_sq, ← sum_div, add_mul]
     conv_lhs => enter [1, 1]; simp [lowestKType, E, q, trace, sub_mul, mul_sum,
       ← sum_norm_lie_coordProj_sq]; ring_nf

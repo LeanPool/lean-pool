@@ -189,7 +189,7 @@ lemma classOfInv_bijective : Bijective (classOfInv Γ k A) := ⟨isClassOfInv_cl
 is the restriction of the class in H²(Γ, Ω^×) with invariant r, for some r in ℚ/ℤ. -/
 lemma exists_resH2_classOfInv_eq y : ∃ r, (unitsModule Γ).resH2 V (classOfInv Γ k A r) = y :=
   ((of_finite V).1.classOfInv_bijective.2.comp
-  (DivisibleBy.surjective_smul _ ℤ (by simp)) y).imp fun _ ↦ (resH2_classOfInv V).trans
+  (IsDivisibleBy.surjective_smul _ ℤ (by simp)) y).imp fun _ ↦ (resH2_classOfInv V).trans
 
 open Nat HasEnoughRootsOfUnity NeZero LinearMap CommGroup Ideal
 variable {A : ValuationSubring Ω} [h : IsLocalGalois Γ k A]

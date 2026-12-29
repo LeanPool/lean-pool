@@ -119,7 +119,7 @@ lemma Parameters.exists_cyclotomic_different_factor {R N} [CommRing R] [IsDomain
   p ∣ M ↔ p ≠ l) ∧ ∃ V, V ∣ ↑M ∧ (cyclotomic N R).derivative.eval ζ * (ζ ^ r - 1) * M = N * V := by
   have ⟨hl, ⟨r, e⟩, hN⟩ := N.mem_primeFactors.1 l.2
   obtain ⟨⟨q, hq⟩, a, M, hM, rfl⟩ := @X_pow_sub_one_mul_cyclotomic_dvd_X_pow_sub_one_of_dvd R _ r N
-    (by simp_all [hl.one_lt, zero_lt_iff]), r.exists_eq_pow_mul_and_not_dvd (by lia) _ hl.ne_one
+    (by simp_all [hl.one_lt, pos_iff_ne_zero]), r.exists_eq_pow_mul_and_not_dvd (by lia) _ hl.ne_one
   have := by simpa [← expand_mul, expand_pow_cyclotomic hl, ← e, M.mul_comm, mul_assoc, hζ.1,
     derivative_expand, (hζ.isRoot_cyclotomic hN.bot_lt).eq_zero, pow_sub_one_mul hN,
     derivative_X_pow, -Nat.cast_mul] using congr(((expand R (l ^ a)

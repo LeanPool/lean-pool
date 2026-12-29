@@ -139,11 +139,11 @@ lemma exists_period_map [Flat S K] (h : IsPeriodRingPair p S K) : ∃ J : ∀ Y,
   all_goals refine (reindex_equiv (E _).symm).1.2 (·.inductionOn (fun a x ↦ (hT _ _ _
     (x.map _ _ n)).trans ?_) (by simp_all))
   · simpa [hT] using (map_pull_eq_pull_map ..).symm
-  simp only [op_obj, LinearEquiv.coe_coe, AlgebraTensorModule.rid_symm_apply,
+  simp only [op_obj, LinearEquiv.coe_toLinearMap, AlgebraTensorModule.rid_symm_apply,
     LinearEquiv.refl_symm, LinearEquiv.refl_toLinearMap, LinearMap.id_coe, id_eq,
     TensorProduct.mk_apply, whiskerLeft_twice, MulSemiringAction.toAlgAut_apply,
     ← map_pull_eq_pull_map (Category.id_comp _), H.map_id, hT, pull_trans]
-  refine (congrArg (pull _ · n x) (freeAb.hom_ext fun _ _ ↦ congrArg FreeAbelianGroup.of
+  refine (congrArg (pull _ · n x) (freeAb.hom_ext fun _ _ ↦ congrArg FreeAddCommGroup.of
     (baseChangeOf.ext (congrArg ULift.up (Spec.map_comp_assoc (𝟙 _) ..)) fun x ↦ by
     erw [eq_comm, structMap_twist, smul_coe_Cp,
       hj]; rfl))).trans congr(pull ⟨_, $(?_)⟩ _ n x); ext d ⟨y⟩

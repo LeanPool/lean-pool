@@ -112,7 +112,7 @@ lemma eventually_exists_isLatticeIn {r :
   choose c z e hm using exists_auerbach (Pi.basisFun ..) (fun x : Σ _, G ↦ .proj x.1 ∘ₗ
     (r x.2).1.toLin') (fun _ h ↦ funext (by simpa using h ⟨·, 1⟩)) (.id _) (by
       simp only [LinearMap.coe_comp, LinearMap.coe_proj, Function.comp_apply, Function.eval,
-        toLin'_apply, RingHom.id_apply, continuous_sigma_iff]
+        toLin'_apply', mulVecLin_apply, RingHom.id_apply, continuous_sigma_iff]
       fun_prop)
   let P : GL n (PadicAlgCl ℓ) := mkOfMulEqOne _ (of z)ᵀ
     (.trans (Matrix.ext (congr($(e ·) <| z ·).symm)) z.toMatrix_self)

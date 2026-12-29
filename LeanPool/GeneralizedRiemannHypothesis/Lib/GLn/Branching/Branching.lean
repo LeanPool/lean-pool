@@ -66,8 +66,8 @@ lemma scalar_of_commute_schur {T} (h : ∀ g : ∀ τ, Matrix (n τ) _ ℂ, (∀
   use ?_, toLin'.injective (ext_schur_weylEval (rowPos n) (by
     simp_all only [← funext (H _), implies_true, fockPairing_toPoly_nablaBasis,
       ← toPoly_weylEval, fockPairing_toPoly_toPoly, mul_assoc, mul_eq_mul_left_iff,
-      Int.cast_eq_zero, hookNumber_ne_zero, or_false, scalar_apply, toLin'_apply,
-      diagonal_const_mulVec, ← mulVec_smul, forall_eq, v]
+      Int.cast_eq_zero, hookNumber_ne_zero, or_false, scalar_apply, toLin'_apply',
+      mulVecLin_apply, diagonal_const_mulVec, ← mulVec_smul, forall_eq, v]
     rw [funext p]; tauto))
 
 section
@@ -250,7 +250,7 @@ lemma PolyRep.exists_int_duality_matrix : ∃ J, ∀ R [CommRing R] g, (∀ τ, 
     focus
       simp [← w, aeval_def, ← eval_map]
       rfl
-    simp only [diagramWeight, sum_range, Finsupp.coe_finsetSum, Finsupp.coe_smul, nsmul_eq_mul,
+    simp only [diagramWeight, sum_range, FunLike.coe_sum, FunLike.coe_smul, nsmul_eq_mul,
       Finset.sum_apply, Pi.mul_apply, Pi.natCast_apply, Nat.cast_id, Finsupp.single_apply,
       Prod.mk.injEq,
       ite_and, sum_ite_irrel, sum_boole, sum_const_zero, mul_ite, mul_zero, sum_ite_eq', mem_univ,
@@ -327,7 +327,7 @@ lemma exists_dual_isometry : ∃ (J : Matrix ..) (J' :
       refine prod_eq_one fun τ _ ↦ ?_
       rw [weightEq τ, ← mul_pow, show (inverse τ).det = ((G τ)⁻¹).det from det_transpose _,
         mul_comm (G τ).det, det_nonsing_inv_mul_det _ (units τ), one_pow]
-    simp only [toLin'_apply, map_product, ← mulVec_mulVec, hv]
+    simp only [toLin'_apply', mulVecLin_apply, map_product, ← mulVec_mulVec, hv]
     rw [hN G units, mulVec_smul]
     simp only [Pi.inv_apply]
     change _ • M.map Int.cast *ᵥ schur c' inverse *ᵥ _ = _
@@ -350,7 +350,7 @@ lemma exists_dual_isometry : ∃ (J : Matrix ..) (J' :
     refine ⟨by simpa using hJ R 1, fun g ↦ toLin'.injective (ext_schur_weylEval e ?_)⟩
     intro h v hv
     rw [hv]
-    simp only [toLin'_apply, ← mulVec_mulVec]
+    simp only [toLin'_apply', mulVecLin_apply, ← mulVec_mulVec]
     let G (τ : Φ) : Matrix (n τ) (n τ) R := (g τ).1
     let H (τ : Φ) : Matrix (n τ) (n τ) R := (h τ).1
     let inverse (W : ∀ τ, Matrix (n τ) (n τ) R) (τ : Φ) := ((W τ)⁻¹)ᵀ
@@ -649,7 +649,8 @@ lemma PolyRep.exists_int_branching_of_weylKernel {c : ℤ} {η : _ → ℤ} (hη
   change L S _ = L S _
   refine MvPolynomial.funext fun x ↦ ?_
   simp only [transpose_of, toLin'_mul, LinearMap.coe_comp, Function.comp_apply,
-    toLin'_apply, FitsRanks.refl, schurDetExp_self, schur_mulVec_weylEval_of_detExp_zero,
+    toLin'_apply', mulVecLin_apply, FitsRanks.refl, schurDetExp_self,
+    schur_mulVec_weylEval_of_detExp_zero,
     prod_mul_distrib, mul_smul, map_smul, LinearMap.smul_apply, smul_eval]
   let v : WeylIndexFam n κ₀ → S := (of B)ᵀ.map (↑) *ᵥ weylEval N (γ + κ') y
   let x' (p : Sigma n × ℕ) := ∑ a, (g p.1.fst)ᵀ p.1.snd a * x (⟨p.1.fst, a⟩, p.2)

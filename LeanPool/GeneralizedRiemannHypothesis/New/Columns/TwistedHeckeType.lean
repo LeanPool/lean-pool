@@ -382,7 +382,7 @@ private lemma parahoric_conj_local_iff {E n : Type} [Field E] [CMType E] [Fintyp
       simp [hi, not_lt.1 hj, ← WithZero.exp_add]
     · have small : WithZero.exp (-1 : ℤ) ≤ 1 :=
         WithZero.exp_le_exp.2 (by norm_num)
-      simp [hi, mul_le_one' integral small]
+      simp [hi, mul_le_one integral small]
     · simp [hi, integral]
   have inverse : (d⁻¹ * jw β * d)⁻¹ = d⁻¹ * jw β⁻¹ * d := by simp [mul_assoc]
   rw [hM, mem_intGL, inverse]

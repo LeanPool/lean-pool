@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Algebra.Order.Star.Int
 public import Mathlib.LinearAlgebra.Matrix.Swap
+public import Mathlib.LinearAlgebra.Matrix.Vec
 public import Mathlib.NumberTheory.LegendreSymbol.AddCharacter
 public import Mathlib.NumberTheory.MulChar.Lemmas
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.General.LinearAlgebra.AdelicRingDefs

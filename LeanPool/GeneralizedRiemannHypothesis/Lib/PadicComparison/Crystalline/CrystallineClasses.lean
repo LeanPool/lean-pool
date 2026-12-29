@@ -323,7 +323,8 @@ lemma span_range_crysComparison_pull_eq_top (_ : IsIso i) [IsDomain S] [IsDiscre
     ((ker_mkQ _).symm.trans (LinearMap.ker_eq_top.2 ?_))
   ext z; exact (Quotient.mk_eq_zero _).2 (subset_span ⟨z, .symm (by
     simp only [pullₗ, pull_id_eq_push, ZeroHom.toFun_eq_coe, AddMonoidHom.toZeroHom_coe, mk_apply,
-      LinearEquiv.coe_coe, trans_apply, baseChange_tmul, ofBijective_apply, baseChangeMap_tmul,
+      LinearEquiv.coe_toLinearMap, trans_apply, baseChange_tmul, ofBijective_apply,
+          baseChangeMap_tmul,
       LinearMap.coe_mk, AddHom.coe_mk, ← H.push_comp, Category.assoc, t, u, θ]
     exact (crysComparison.pull_push _ _ _ (by
       ext

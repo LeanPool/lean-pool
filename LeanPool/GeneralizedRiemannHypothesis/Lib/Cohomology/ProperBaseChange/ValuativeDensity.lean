@@ -281,7 +281,7 @@ end
 
 section
 
-open CategoryTheory Function FreeAbelianGroup AddCommGrpCat
+open CategoryTheory Function FreeAddCommGroup AddCommGrpCat
 variable (C) {C'} [Category C] [Category C'] {F : AbFunctor C} {F' : AbFunctor C'} {U}
 
 /-- For a category C, the product category C × Bℕ, where Bℕ is the one-object category whose
@@ -317,7 +317,7 @@ lemma TimesBNat.isBijective_induced {X} : IsLine F (SemiCartesianMonoidalCategor
   natWithShift) := HasUnivPoints.isBijective (⟨⟨·, ⟨⟩⟩, ⟨·, ⟨.zero⟩⟩, 𝟙 _, by aesop,
   fun _ _ f e ↦ ⟨(f, _), ⟨congr(($e.symm, _)), by simp⟩, by bound⟩, by simpa using! bijective_id⟩)
 
-private def wangRetraction {X : Type 1} (t : X → X) : ℕ → X → FreeAbelianGroup (X × ULift.{1} ℕ)
+private def wangRetraction {X : Type 1} (t : X → X) : ℕ → X → FreeAddCommGroup (X × ULift.{1} ℕ)
   | 0, _ => 0
   | k + 1, x => wangRetraction t k (t x) - of (x, ⟨k⟩)
 
@@ -650,7 +650,7 @@ lemma IsCohomDense.of_affine_cover {Y Λ U J} [Finite.{1} J] {V : J → _} (r : 
     (by simp) (·.2.2) fun _ ⟨_, ⟨g⟩, rfl⟩ m M ↦ have ⟨_, ⟨i, rfl⟩, k⟩ := (Set.not_subset.1
       (comap_ne_top g.hom M.1.1 ∘ (eq_top_mono · (span_single_eq_top _)) ∘ span_le.2))
     ⟨_, k, fun D ⟨l⟩ v ↦ (((evalRingHom _ i).liftOfSurjective (surjective _)).symm.surjective ⟨(g ≫
-                                                         l).hom, by simp_all [IsConcreteLE.le_iff,
+                                                         l).hom, by simp_all [le_iff_mem_imp_mem,
       ← v.mul_right_eq_zero, ← map_mul, ← single_mul_left]⟩).elim
       fun u j ↦ i.2 D (congr(Y.map (_ ≫ ofHom $j.1) _) ▸ (G _).1 _ ⟨_⟩ ▸ Subtype.mem _)⟩) A ⟨𝟙 _⟩
 

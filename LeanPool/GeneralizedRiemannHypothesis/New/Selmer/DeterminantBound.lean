@@ -151,7 +151,7 @@ lemma norm_gram_det_le_of_operators {V W : Type} [AddCommGroup V] [Module ℂ V]
   rw [product] at t
   have mapped : (of (fun a b ↦ ιℓ (η a (x b)))).det = ιℓ (of (fun a b ↦ η a (x b))).det :=
     (RingHom.map_det ιℓ.toRingHom (of (fun a b ↦ η a (x b)))).symm
-  simpa [mapped, Real.exp_neg, exp_nat_mul, field] using t
+  simpa [mapped, Real.exp_neg, exp_natCast_mul, field] using t
 
 end
 

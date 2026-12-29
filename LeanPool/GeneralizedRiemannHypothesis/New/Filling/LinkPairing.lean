@@ -732,7 +732,7 @@ lemma HasLevel.exists_mem_link_termDisc_eq (h : S.HasLevel j γ) : ∃ a y,
 lemma one_le_xRowsIndex_and_saturationIndex (h : γ ∈ S.termsOver c s c') (hc : S.HasLevel j γ) : 1 ≤
   S.xRowsIndex j (S.termPosition c c' γ) ∧ 1 ≤ S.saturationIndex (S.termPosition c c' γ) ∧ 0 <
   S.classGauge j c c' γ := (exists_basis_matrix _).choose_spec.elim (exists_lifts_linkDiscSq_le h
-  hc) |>.elim (by simp_all [classGauge, hc.minorNorm_pos, ← not_lt, zero_lt_iff])
+  hc) |>.elim (by simp_all [classGauge, hc.minorNorm_pos, ← not_lt, pos_iff_ne_zero])
 
 private noncomputable def linkVectorPairMatrix
     (a a' : 𝔰.κ → E) (u u' : Unit → E) :

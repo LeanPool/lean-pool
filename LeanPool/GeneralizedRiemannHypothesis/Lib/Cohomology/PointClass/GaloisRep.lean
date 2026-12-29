@@ -149,7 +149,7 @@ lemma linearIndepOn_hodgeTateMap_pointClass {p k} [Field k] [EmbeddedInQpBar p k
     simpa [← M.val.injective.ne_iff]), (faithfulSMul_iff_algebraMap_injective
     ..).2 (.of_ker y fun a _ ↦ by
     choose G c D using exists_homogenization (isHomogeneous_X _ 0) (a.rename succ) .refl
-    simpa [D, comp_def, S, bind₁_rename] using h.1.map (aeval (cons (1 : S) X)) c (by
+    simpa [D, comp_def, S, aeval_rename] using h.1.map (aeval (cons (1 : S) X)) c (by
       erw [evalForms_map, ← comp_aeval]; simp [aeval_rename, y, *]))
   have G := IsAlgebraic.mk fun r ↦ (isAlgebraic_algebraMap_iff I).1
     (congr($(c.eq_comp_of_map_point_eq _ ((e.comp (ofHom M.val)).ext hg).symm) r ∈ M).mpr (φ.1 r).2)
@@ -171,7 +171,7 @@ lemma linearIndepOn_hodgeTateMap_pointClass {p k} [Field k] [EmbeddedInQpBar p k
     (G.1 (aeval w b)).exists_coeff_ne_zero_and_aeval_eq_zero (by simpa [← I.ne_iff])
   obtain ⟨⟨⟩, ⟨q, m⟩, _, f, D⟩ := equiv_iff_eq.1 ⟨(c.away δ).nonempty_basis_kaehler.some.indexEquiv
     U.nonempty_basis_kaehler.some⟩,
-    not_forall.1 (funext.mt q), exists_homogenization (Λ 0).2 (F.eval₂ (bind₁ (Λ ·.succ)).1 b) .refl
+    not_forall.1 (funext.mt q), exists_homogenization (Λ 0).2 (F.eval₂ (aeval (Λ ·.succ)).1 b) .refl
   let Q := projSpace.affinePoint (A := of k k) 0 q
   let Γ : Subfunctor (algPointsOf k R Y ⊗ projSpace k d) := {
     obj := fun A => {x | ∃ v h, IsUnimodCoords L x.1 v ∧ x.2 = projSpace.mk (evalForms Λ v) h}
@@ -226,10 +226,10 @@ lemma linearIndepOn_hodgeTateMap_pointClass {p k} [Field k] [EmbeddedInQpBar p k
         let := I.toField
         (mk_eq_mk_iff_exists_unit.1 e.symm).rec fun u e ↦
           ((T ..).ext (a.map_unit_smul φ u) ▸ B (V.smul ..) (.mk0 _ fun H ↦ m (by
-            simpa [aeval_bind₁ _, *, congrFun (((evalForms_smul _).trans
+            simpa [comp_aeval_apply _, *, congrFun (((evalForms_smul _).trans
               (congrArg _ _)).trans e), ← comp_def, aeval_algebraMap_apply, F.eval₂_eq_sum_range,
               sum_range_succ'] using V.smul φ.hom u f (IsHomogSolution.refl.map _ f (by
-                simpa [*, F.aeval_def, F.eval₂_eq_sum_range, aeval_bind₁ w] using! r)))) :)⟩)
+                simpa [*, F.aeval_def, F.eval₂_eq_sum_range, comp_aeval_apply w] using! r)))) :)⟩)
   · rw [show HodgeH.map projection (pointClass d Q) = ∑ y ∈ s, pointClass d y from E Q _ _ hs,
       map_sum]
     apply sum_eq_zero

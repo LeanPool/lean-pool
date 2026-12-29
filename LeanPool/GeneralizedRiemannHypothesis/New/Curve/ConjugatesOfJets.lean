@@ -198,7 +198,7 @@ private lemma norm_omega_vac_mul_le {n : Type} [Fintype n] {V : Space (P.E s) n 
   grw [k, ← θ_ϱ, norm_eq_sqrt_real_inner, Complex.inner, Complex.re_le_norm,
     (hasSum_dataInner ..).norm_le_of_bounded ((hasSum_extend_zero val_injective).2
     (hs.hasSum.mul_left (√P.d * D ^ 2).exp)) fun γ ↦ ?_, hl, add_comm, add_one_le_exp]
-  · simp only [← exp_nat_mul, Nat.cast_ofNat, ← exp_half, ne_eq, OfNat.ofNat_ne_zero,
+  · simp only [← exp_natCast_mul, Nat.cast_ofNat, ← exp_half, ne_eq, OfNat.ofNat_ne_zero,
       not_false_eq_true, mul_div_cancel_left₀, Nat.cast_mul, div_one, finrank_real_of_complex,
       finrank_euclideanSpace, card_prod, ← exp_add, exp_le_exp, fieldLe]
     grw [← numInfPlaces, card_infinitePlace_E, Nat.totient_le, sqrt_le_self_iff.2 (mod_cast by lia),

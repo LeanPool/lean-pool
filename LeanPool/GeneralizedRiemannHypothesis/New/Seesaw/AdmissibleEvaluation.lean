@@ -36,11 +36,11 @@ lemma mulVec_mem_weightedTranslations {M : Matrix n n₀ _} (h : IsIntMatrix (Ô
   y ∈ weightedTranslations q d) (h' : ∀ i j u, v (d i u) ≠ v (d' j u) → M i j (star u) = 0) :
   Mᴴ *ᵥ y ∈ weightedTranslations q d' := mulVec_eq_sum y _ ▸ sum_mem fun i _ j ↦ by
   simp_all [mem_Ô, IsIntMatrix]
-  grind +splitImp [mul_left_comm, mul_le_one', mul_eq_zero]
+  grind +splitImp [mul_left_comm, mul_le_one, mul_eq_zero]
 
 lemma star_mem_weightedTranslations {ι X c} (h : c ∈ Ô E) {d x} (hx : x ∈ weightedTranslations q d)
   (f : X → ι) : (fun i ↦ c * star (x (f i))) ∈ weightedTranslations q (star <| d <|
-  f ·) := by simp_all [mul_left_comm, mul_le_one', mem_Ô]
+  f ·) := by simp_all [mul_left_comm, mul_le_one, mem_Ô]
 
 lemma inv_xFin_mulVec_mem_of_spansLattice {E : Type} [Field E] [CMType E]
     [Finite n₀] {s N a π u c} {V :

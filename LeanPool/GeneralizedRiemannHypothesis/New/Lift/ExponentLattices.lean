@@ -55,7 +55,7 @@ lemma Lift.KummerChart.exists_depth_step (hn : n ≠ 0) : ∃ g : galMonoid, ∃
     n.rec (by simp) (⟨-ω⁻¹ ^ ·.succ, by simp [sub_mul, ← mul_pow]⟩)
   obtain ⟨⟨X, hX⟩, r, hr⟩ := (k.zTau_dvd_phi_pow_smul a).trans
     (_root_.map_dvd (toRingHom _ _ («φ» ^ a)) ((D.trans (sub_one_dvd_pow_sub_one ..)).trans A.dvd)),
-    (F.map (algebraMap ..)).binomExpansion k.z.1 (toGp g • k.z - _)
+    (F.map (algebraMap ..)).binom_expansion k.z.1 (toGp g • k.z - _)
   have ⟨υ, _⟩ := theta_surjective.exists.1 (?_ : thetaPhiInv a X ∣ p ^ cost a n)
   · use ⟨_, g, rfl⟩, .map (toRingHom _ _ («φ» ^ a)).1 ω, «φ» ^ a • υ, X, by
       erw [frobE_eq, smul_phi_pow_comm, ← h₀]
@@ -68,8 +68,9 @@ lemma Lift.KummerChart.exists_depth_step (hn : n ≠ 0) : ∃ g : galMonoid, ∃
     simp only [e, zTau, map_mul, mul_pow]; grw [← sub_eq_of_eq_add (sub_eq_of_eq_add ht),
       ← pow_dvd_pow (theta k.z) P.out.two_le, ← dvd_pow_self (theta d) out]
     use -t; simp [tau, (map_pow _ epsRoot p).symm.trans untilt_epsTilt]; ring) (by omega)]
-  erw [add_sub_cancel, eval_map_algebraMap, aeval_algHom_apply (AlgHom.mk (toRingHom ..) (fixes
-    g).1), hg, ← sub_one_mul, ← mul_geom_sum, ← mu, ← he, toRingHom_apply] at hr
+  erw [add_sub_cancel, eval_map_algebraMap, aeval_algHom_apply
+    { toRingHom := toRingHom .., commutes' := (fixes g).1 }, hg,
+    ← sub_one_mul, ← mul_geom_sum, ← mu, ← he, toRingHom_apply] at hr
   simp only [Subalgebra.aeval_coe, hG, MulMemClass.coe_mul, smul_mul', ← h₀, mul_assoc,
     eval_map_algebraMap, derivative_map, mul_left_comm _ k.E.1, ← mul_add, sq,
     mul_eq_mul_left_iff, k.E_ne_zero, or_false] at hr

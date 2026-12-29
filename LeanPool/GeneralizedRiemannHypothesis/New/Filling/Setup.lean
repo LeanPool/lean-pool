@@ -162,7 +162,7 @@ inverse of the scale of e_a on e*_a. -/
 def basisScale : 𝔰.BesselIndex → ℂ := let s a := S.kappa v ^ (𝔰.ϱ - a) / √S.N; (s ·) ⊕ᵥ
     ((1 ⊕ᵥ fun _ ↦ s 𝔰.ϱ) ⊕ᵥ (s ·)⁻¹)
 
-attribute [local simp] zero_lt_iff forall_fin_succ' splitGram middleGram pow_mul' fieldEq
+attribute [local simp] pos_iff_ne_zero forall_fin_succ' splitGram middleGram pow_mul' fieldEq
   discr_ne_zero
 
 lemma map_splitGram_ratMiddle {R'} [CommRing R'] (f : R →+* R') : (S.ratMiddle R).splitGram.map f =

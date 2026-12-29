@@ -267,7 +267,7 @@ lemma IntegralPlace.lintegral_contentIndex_pow_le (hμ : idealZeta P.R μ ≤ 2)
         isLeft_inl, ↓reduceIte, SetLike.mem_coe, Finset.prod_const, Finset.card_univ,
         isLeft_inr, Bool.false_eq_true, mem_ofPred_eq, mul_mul_mul_comm, Units.inv_mul,
         one_mul, inv_inv, hd.2]
-  exact (mul_le_of_le_one_right' (pow_le_one' (P.md t).mul_inv_le_one (s + k))).trans_eq' (by ring))
+  exact (mul_le_of_le_one_right' (pow_le_one (P.md t).mul_inv_le_one (s + k))).trans_eq' (by ring))
 
 private lemma IntegralPlace.flatChart_contentIndex_shift_le (i : Empty ⊕ ι)
     (β : Aˣ) (v r : Empty ⊕ ι → A) (t : Aˣ) (a : skewAdjoint A) (h : A) (w : ι → A)
@@ -464,7 +464,7 @@ lemma enorm_integral_codifferent {M : ℕ} {E} [Field E] [CMType E] [WeilData E]
   (ψf E ((2⁻¹ : E) * (z * (star x ⬝ᵥ x - β))) : ℂ) ∂μ‖ₑ =
   volume (SetLike.coe (codifferent E M)) * μ {x | m * (star x ⬝ᵥ x - β) ∈ Ô E} := by
   have := by simpa using congr(star $u)
-  rw [integral_integral_swap (.of_bound (Continuous.subtype_val
+  rw [integral_integral_swap (.of_bound (Continuous.subtypeVal
     (by fun_prop)).aestronglyMeasurable 1 (by simp [uncurry, Circle.norm_coe]))]
   simp (disch := simp [isOpen_codifferent, hβ, star_mul, add_mul, mul_add, AddChar.map_add_eq_mul])
     only [dotProduct, Pi.star_apply, setIntegral_char,

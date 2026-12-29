@@ -44,7 +44,7 @@ lemma Data.Pair.norm_conj_intAlgPart_le {P} {D} {p : @Pair P D} {n} [Fintype n] 
   simp only [← card_eq_fintype_card, pow_one, mul_one, Nat.card_prod, Nat.card_unique, cast_pow,
     cast_mul,
     PNat.val_ofNat, cast_one, Finset.range_one, diagramWeight, Pi.zero_apply, zero_nsmul,
-    Finset.sum_const_zero, Finsupp.coe_zero, CharP.cast_eq_zero, div_one, factorial_zero,
+    Finset.sum_const_zero, FunLike.coe_zero, CharP.cast_eq_zero, div_one, factorial_zero,
       log_one, add_zero,
     RCLike.star_def, zero_mul, zero_div, Real.sqrt_one, Finset.sum_const, Finset.card_univ,
       Nat.card_pi, Sum.elim_inr,

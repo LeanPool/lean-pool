@@ -57,7 +57,7 @@ lemma sum_tableauWeight_le τ A : A.sum (tableauWeight i τ ·) ≤ (range #A).s
 
 omit [Fintype Φ] [∀ τ, Fintype (n' τ)] in
 lemma PolyRep.eval_rowSubst z y f : eval y (@rowSubst Φ R _ n n' _ z f) = eval (fun x ↦ ∑ a,
-    z _ x.1.2 a * y (⟨_, a⟩, x.2)) f := (aeval_bind₁ ..).trans (by simp)
+    z _ x.1.2 a * y (⟨_, a⟩, x.2)) f := (comp_aeval_apply ..).trans (by simp)
 
 /-- If the sizes fit κ (`FitsRanks`), then ∏_τ det(y_τ)^{d_τ} · S_κ(z) ev_y = ev_{zy}, where ev
 is the evaluation vector, y_τ the first |n_τ| columns of block τ, and d_τ is given by
@@ -87,8 +87,8 @@ lemma map_nablaBasis_eq_mul_weylEval (φ : _ →ₗ[R] R) (h : φ (nablaBasis R 
   · rw [mul_comm, ← smul_eq_mul, ← map_smul]
     simp only [nablaBasis, tableauPoly, minor, Function.comp_apply, weylEval, map_prod,
       RingHom.map_det, RingHom.mapMatrix_apply, Matrix.map, of_apply, eval_X, permArray, weylKernel,
-      rowSubst, Fin.val_inj, ite_smul, one_smul, zero_smul, aeval_eq_bind₁, highestPoly,
-      AlgHom.map_det, AlgHom.mapMatrix_apply, bind₁_X_right, ← C_mul',
+      rowSubst, Fin.val_inj, ite_smul, one_smul, zero_smul, highestPoly,
+      AlgHom.map_det, AlgHom.mapMatrix_apply, aeval_X, ← C_mul',
       MonoidWithZeroHom.map_ite_one_zero, ← prod_mul_distrib, ← det_mul]
     congr!
     ext row col
@@ -115,23 +115,23 @@ lemma schur_one_row_eq_symPowMatrix {a m σ} [Fintype m] [Fintype σ] {k} (q : �
   choose φ B using fun i ↦ (⟨⟨∑ h, ∑ j, ∑ s, .single (q.symm ((i ()).1 h j s)) 1, by
     simp [@sum_comm _ _ σ, ← s, sum_range, mul_comm]⟩, by
     simp only [nablaBasis, univ_unique, PUnit.default_eq_unit, tableauPoly, minor,
-      Function.comp_apply, prod_singleton, monomial_sum_one, ← X.eq_1, map_prod, bind₁_X_right,
+      Function.comp_apply, prod_singleton, monomial_sum_one, ← X.eq_1, map_prod, aeval_X,
       apply_symm_apply]; congr! with ⟨_ | _ | _⟩ <;> simp [univ_eq_empty]
     grind [Fin]⟩ : ∃ d : Monomials σ a, nablaBasis ℂ m (fun () ↦ k) i =
-    bind₁ (X ⟨⟨(), q ·⟩, 0⟩) (monomial d 1))
+    aeval (X ⟨⟨(), q ·⟩, 0⟩) (monomial d 1))
   have e : φ.Bijective := ⟨fun i j c ↦ (@linearIndependent_nablaBasis _ ℂ).injective (by grind),
-    fun ⟨d, _⟩ ↦ Function.mtr (by simp_all [Subtype.ext_iff, rename_bind₁])
+    fun ⟨d, _⟩ ↦ Function.mtr (by simp_all [Subtype.ext_iff, rename_aeval])
       congr((rename (q.symm ·.1.2) $(sum_coords_nablaBasis
-    (show bind₁ (X ⟨⟨(), q ·⟩, 0⟩) (monomial d 1) ∈ nablaFam ℂ m fun () ↦ k by
+    (show aeval (X ⟨⟨(), q ·⟩, 0⟩) (monomial d 1) ∈ nablaFam ℂ m fun () ↦ k by
       simp_all only [gt_iff_lt, monomial_eq, C_1, Finsupp.prod_pow, one_mul, map_prod, map_pow,
-        bind₁_X_right, mem_finsuppAntidiag, subset_univ, and_true, mem_nabla, aeval_X, borelMul,
+        aeval_X, mem_finsuppAntidiag, subset_univ, and_true, mem_nabla, aeval_X, borelMul,
         zero_add, range_one, sum_singleton, mul_pow, prod_mul_distrib, prod_pow_eq_pow_sum,
         diagramWeight, univ_unique, PUnit.default_eq_unit]
       rw [sum_eq_ite 1] <;> simp_all <;> grind))).coeff d)⟩
   use .ofBijective φ e, fun c z ↦ congrFun₂ (.trans (funext₂ (by simp [schur_smul, s]))
     (schur_eq_of_expansion (z := fun () ↦
     c • z) (by simpa [*, monomial_eq, reindex_equiv q, ↓← e.sum_comp, symPowMatrix, linSubst]
-    using congr(bind₁ _ $(sum_monomials_eq_of_isHomogeneous <| φ · |>.isHomogeneous_linSubst _)))))
+    using congr(aeval _ $(sum_monomials_eq_of_isHomogeneous <| φ · |>.isHomogeneous_linSubst _)))))
 
 open Finsupp Nat RingHom
 variable {Φ : _} [Fintype Φ] {κ : Φ → ℕ → ℕ} {N : Φ → ℕ} {L : ℕ}

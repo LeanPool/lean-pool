@@ -155,7 +155,7 @@ lemma HCParam.IsKHighest.isHolOfWeight_coeffMap {c : Φ → USign ε → M →�
     have d {c} s := ((hasDerivAt_mul_const c).const_sub c).cexp.comp_ofReal.smul (hd τ h Y (x τ) s)
     have := is_const_of_deriv_eq_zero (d · |>.differentiableAt) (d · |>.deriv.trans (by
       simp [*, Y]; module)) 1 0
-    simp_all [exp_sum, exp_int_mul, show expU Y = t by
+    simp_all [exp_sum, exp_intCast_mul, show expU Y = t by
       ext : 2; simp [*, Y, exp_diagonal, exp_eq_exp_ℂ]]; module
   obtain ⟨V, ψ, ⟨d, z⟩, r⟩ := lowerLiePart_mem_unitaryLie ε ε' o 0,
     exists_borel_chart ε' o (lowerLiePart ε ε' o 0) hasStrictFDerivAt_exp_zero

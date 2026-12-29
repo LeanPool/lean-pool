@@ -124,14 +124,15 @@ lemma map_eq_and_flat_of_isCutOut [Field K] {ψ : κ → A →+* K} {r i σ c I�
     let g := ∑ j, ((of fun s b ↦ eval (P (a s)) (w A (.succAbove j b))).det * (-1) ^ j.val) • w A j
     have t {F} [Field F] {ρ : A →+* F} {I} (H : IsCutOut r _ σ c (ρ ∘ P ·) I) :=
       (H.mem_iff_vanish _ l _ ((restrictSupport_le_homogeneousSubmodule
-      g.property).map ρ)).2 (by simpa [det_succ_row_zero', Function.comp_def, ← C_mul', mul_rotate
-          (det
-      _), g, w] using! (N H id).2 (by simpa [H.rank] using ·.fintype_card_le_finrank) <| vecCons ·
+      g.property).map ρ)).2 (by
+      simpa [det_succ_row_zero', Function.comp_def, ← C_mul', mul_rotate (det _), g,
+        w] using! (N H id).2 (by simpa [H.rank] using ·.fintype_card_le_finrank) <| vecCons ·
           a)
     exact (fun s ↦ (g.property (g.val.support_map_subset _ s)).elim fun D ↦ (· ⟨_, by simp [*, U],
         rfl,
       D.symm ▸ restrictSupport_le_homogeneousSubmodule g.property, s⟩)) (o.degree_mem_support
-      (ne_zero_iff.2 ⟨m, by simpa [g, w, Fin.sum_univ_succ, SetCoe.ext_iff, hm] using! ha⟩))
+      (ne_zero_iff.2 ⟨m, by
+        simpa [g, w, Fin.sum_univ_succ, SetCoe.ext_iff, (hm · |>.symm)] using! ha⟩))
   have K {R j} [CommRing R] {ρ N} H x a := (div ρ H).le ((exists_homogenization
     (isHomogeneous_X ..) x ((@Nat.lt_pow_self j _ hr).le.trans' a)).imp fun _ ↦ .imp_right
     (· (mkₐ R N) (by simpa [U, V, h₀.X_sub_one_mem, (h _).X_sub_one_mem,

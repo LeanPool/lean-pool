@@ -102,7 +102,7 @@ lemma exists_test_function {w₀ w₁ J χ π} {φ : W} (h₂ : φ ∈ levelSpac
   have d := spanOn.mul (D'' := {g | ∃ s, StrictMono (v <| s · |>.1) ∧
     ∃ k l : proIwahori, dualComponent _ g = k.1 * diagGL s * l.1}) u₁ o
     (fun | _, ⟨j, rfl⟩, g, p => ⟨(.mk0 N (mod_cast n) * t ·), by
-       simpa [StrictMono, zero_lt_iff, n], j, 1, by
+       simpa [StrictMono, pos_iff_ne_zero, n], j, 1, by
        simp [↓map_mul, ↓dualComponent_conjAtSplit, ↓MonoidHom.mem_ker.1 p.2,
        dualComponent, invTransposeGL, Equiv.symm, Units.ext_iff, Matrix.map_natCast, map_zero]⟩)
   use b₁ * b₀, mul_assoc b₁ .. ▸ fun m ↦ ⟨(?_ : _ ∈ (levelSpace (π.comp (conjAtSplit w₁))
@@ -273,7 +273,7 @@ lemma exists_occursInWeight {E} [Field E] [CMType E] {a d₀} [HasQuadSubfield d
     have hP := isRoot_numberedRoots h
     let x σ : _ ↪ ℂ := ⟨fun i ↦ ite (p σ) (r σ i.rev)⁻¹ (r (star σ) i), fun _ ↦ by grind⟩
     erw [← mul_left_inj' (prod_ne_zero_iff.2 fun v _ ↦ det_vandermonde_ne_zero_iff'.2 (x (Φ v)).2),
-      trace_toLin'_eq, trace_smul, smul_mul_assoc, trace_weylRep _ _ (by simp_all [θ, x, r,
+      trace_mulVecLin_eq, trace_smul, smul_mul_assoc, trace_weylRep _ _ (by simp_all [θ, x, r,
          apply_ite, -coe_units_inv, -IsRoot.def, ← mem_spectrum_iff_isRoot_charpoly])]
     simp only [inv_inv, RingHom.map_det, RingHom.mapMatrix_apply, (y.1.map
       _).det_eq_prod_roots_charpoly, charpoly_map, prod_embeddings_eq_prod_pairs, ←

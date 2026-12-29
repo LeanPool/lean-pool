@@ -89,7 +89,7 @@ lemma local_clauses_of_retract {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E E' m m'} [
       ((denseRange_emb_padicAlgCl (e.comp c)).eq (by simpa [k, ← hφ] using! l.1.2 g))).subst l
     let J := OverGp.mk _ ⟨l.2.1.2⟩
     obtain ⟨H, n, o⟩ := @H ⟨_, l⟩, map_nearOne _ u.1.1.2 J.2,
-      (nearOne_eq_nhds_one l.2.1 ▸ continuousAt_subtype_val.eventually_mem hS).mono (M ·))
+      (nearOne_eq_nhds_one l.2.1 ▸ continuousAt_subtypeVal.eventually_mem hS).mono (M ·))
   · simp only [IsPotCrys, ← n, ← isAdmissible_comp_iff _ J.2]
     exact .of_jointly_injective le_rfl (by tauto) _ (by tauto) I
   · convert H t
@@ -338,7 +338,7 @@ lemma isPotCrys_of_unramified_char [Algebra (PadicAlgCl p) T] [IsScalarTower ℤ
     (Set.MapsTo.closure (by rintro _ ⟨⟨k, ⟨_, u, i, rfl⟩, hi⟩, rfl⟩; exact ⟨φ ^ k * i, by simp [↓W
     (toGp (φ ^ k * i))⁻¹ (f * k)
     (by simpa [IsWeilPair, residueCard_padic, ↓n] using! (hφ.pow k).mul_iff.2 hi), Θ,
-    b, (hU u _).1 (inv_mem hi), coe_eq]⟩) continuous_subtype_val (F hφ ⟨toGp g⁻¹, by simpa⟩)))⟩⟩
+    b, (hU u _).1 (inv_mem hi), coe_eq]⟩) continuous_subtypeVal (F hφ ⟨toGp g⁻¹, by simpa⟩)))⟩⟩
   let Φ := Algebra.TensorProduct.map (toAlgHom ℤ_[p] Ainf Bcris) ((toAlgHom _ _ T).comp O.1.val)
   have P (m : FrobGal) h g x y : tensorAction _ m (ρ g) (1 ⊗ₜ x * Φ y) =
     coefEnd _ _ (ν h).1 (1 ⊗ₜ ρ (h⁻¹ *

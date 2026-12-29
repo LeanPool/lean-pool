@@ -55,8 +55,9 @@ lemma FitsRanks.sum_diagramWeight_eq_boxes {n n' Φ} [Fintype n] [Fintype n'] [F
 
 lemma Parameters.exists_algEquiv_norm_eq (σ : ℂ ≃+* ℂ) : ∃ σ' : Gal(ℂ/P.K), ∀ z, ‖σ z‖ = ‖σ' z‖ :=
   (mk_eq_iff.1 (by
-  subsingleton) : .domRestrict σ P.K = _ ∨ _).elim (⟨.ofRingEquiv <| RingHom.congr_fun ·, by tauto⟩)
-  (⟨{ σ.trans starRingAut with commutes' := RingHom.congr_fun · }, by simp⟩)
+  subsingleton) : .domRestrict σ P.K = _ ∨ _).elim
+  (⟨.ofCommutes _ <| RingHom.congr_fun ·, by tauto⟩)
+  (⟨.ofCommutes (σ.trans starRingAut) <| RingHom.congr_fun ·, by simp⟩)
 
 private lemma Parameters.norm_jet_polynomial_le {s n n'} [Fintype n] [Fintype n'] {ea eb a b ψ ψ'}
   [AutChar.HasWeight a ea ψ] [hb : AutChar.HasWeight b eb ψ'] {B f} (H :
@@ -75,10 +76,10 @@ private lemma Parameters.norm_jet_polynomial_le {s n n'} [Fintype n] [Fintype n'
   choose t _ _ Λ _ _ l₁ _ l₃ _ using
     exists_semilinear_isJetConjugate ((stdSpace (P.E s) n).hom (stdSpace _ n')) disjoint_bot_left υ
   grw [← hr.3 ⟨⟩ υ, Finsupp.sum, sum_mul, sum_mul, norm_sum_le, add_right_comm]; gcongr
-  erw [G.onHom_fin, norm_mul, (?_ : Q.bind₁ _ = bind₁ _ (Q.aeval (c • X))),
+  erw [G.onHom_fin, norm_mul, (?_ : Q.aeval _ = aeval _ (Q.aeval (c • X))),
     ← jet_jetSeries_eq_theta, map_jet
     υ.toRingHom, l₁, jet_rename (Equiv.prodCongr _ 1).toEmbedding ((renameEquiv ..).right_inv _),
-    jet_jetSeries_eq_theta, theta_integrated, integral_smul_measure, exp_add, exp_nat_mul]
+    jet_jetSeries_eq_theta, theta_integrated, integral_smul_measure, exp_add, exp_natCast_mul]
   · grw [norm_smul, norm_integral_le_of_norm_le
       (.const_mul (.of_integral_ne_zero ((HasGaussianIntegral.integral_exp_eq (t :=
       (2 * L + 2)⁻¹) (by bound)).trans_ne (by positivity))) (A * exp _)) (.of_forall fun y ↦ ?_)]
@@ -102,9 +103,9 @@ private lemma Parameters.norm_jet_polynomial_le {s n n'} [Fintype n] [Fintype n'
           ite_true, identitySymm, Equiv.prodCongr_apply, Equiv.Perm.coe_one, monomial_eq,
           Finsupp.prod_pow, map_sum, map_mul, eval_C, map_prod, map_pow, eval_X, Pi.smul_apply,
           Function.comp_apply, Pi.star_apply, RCLike.star_def, smul_eq_mul,
-          AlgEquiv.apply_symm_apply, holCoord_eq, ← C_mul', aeval_eq_bind₁,
+          AlgEquiv.apply_symm_apply, holCoord_eq, ← C_mul',
           AlgEquiv.toEquiv_eq_coe, RingEquiv.toRingHom_eq_coe,
-          AlgEquiv.toRingEquiv_toRingHom, algHom_C, algebraMap_eq, bind₁_X_right, map_C,
+          AlgEquiv.toRingEquiv_toRingHom, algHom_C, algebraMap_eq, aeval_X, map_C,
           coe_coe, map_X, Equiv.invFun_as_coe, AlgEquiv.symm_toEquiv_eq_symm,
           renameEquiv_symm, Equiv.prodCongr_symm, Equiv.symm_symm, EquivLike.coe_coe,
           renameEquiv_apply, rename_X]
@@ -113,7 +114,7 @@ private lemma Parameters.norm_jet_polynomial_le {s n n'} [Fintype n] [Fintype n'
     exact Submodule.smul_mem _ _ vacElem_mem_finitePart
   · rw [Q.as_sum]
     simp only [← C_mul', mul_assoc, monomial_eq, Finsupp.prod_pow, map_sum, map_mul,
-      algHom_C, algebraMap_eq, map_prod, map_pow, bind₁_X_right, aeval_eq_bind₁, Pi.smul_apply]
+      algHom_C, algebraMap_eq, map_prod, map_pow, aeval_X, Pi.smul_apply]
 
 /-- Crude bounds for σ-conjugates of jets of ω(g,h)f, g, h finite, f a combination of translated
 vacua of size B: at most B_L·A·e^w along Q if |σQ(z)| ≤ A·e^{w+LR} on balls of squared radius
@@ -234,8 +235,9 @@ lemma exists_modKernel_integral_bound {P} (D : Data P) d : ∃ c ≠ 0, ∀ {a b
       · rintro l n hd rfl σ M B hM hB; have := (norm_nonneg _).trans (hB 0 (by simp))
         grw [map_smul, map_smul, map_smul, smul_eq_mul, map_mul, norm_mul,
           (P.norm_jet_le_of_isAdmissibleComb (isAdmissibleComb_vacuumDatum M
-          hM) g h).1 Q d 0 this fun z R e ↦ by simpa [exp_nat_mul, field, mul_comm B, ↓hQ] using (
-          comp_aeval_apply (σ.symm (exp R)⁻¹ • X ·) (aeval z) Q ▸ hB _ fun i ↦ le_of_sq_le_sq (by
+          hM) g h).1 Q d 0 this fun z R e ↦ by
+          simpa [exp_natCast_mul, field, mul_comm B, ↓hQ] using (
+            comp_aeval_apply (σ.symm (exp R)⁻¹ • X ·) (aeval z) Q ▸ hB _ fun i ↦ le_of_sq_le_sq (by
             simp only [Complex.ofReal_exp, map_inv₀, map_smul, aeval_X, smul_eq_mul, map_mul,
               RingEquiv.apply_symm_apply, Complex.norm_mul, norm_inv, Complex.norm_exp,
               Complex.ofReal_re, fieldLe]
@@ -301,7 +303,7 @@ lemma theta_pointForm [WeilData E]
       ((congrArg star (modKernel_mul_Kf_right ..)).trans ?_)
   have ⟨s, t⟩ := (exists_reduceAt_mul_incl_eq hY e).choose_spec.2
   set A := (exists_reduceAt_mul_incl_eq hY e).choose
-  simp only [SubmonoidClass.coe_pow, detFin, ContinuousMonoidHom.pow_apply, SetLike.coe_mem,
+  simp only [SubmonoidClass.coe_pow, detFin, _root_.pow_apply, SetLike.coe_mem,
     upsilonU1_det_of_mem_Kf, one_pow, Circle.coe_one, ← map_inv, Matrix.map_mul,
     reductionK₀_map_modulusResidue, one_smul, RCLike.star_def]
   congr 2

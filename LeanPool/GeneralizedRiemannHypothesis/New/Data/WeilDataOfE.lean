@@ -224,7 +224,7 @@ noncomputable def Parameters.α P s := let e := idem {w | c₀InE P s ∈ w.1}
     ⟨⟨(e * algebraMap _ _ · + (1 - e)), by simp⟩, by grind [idem_mul_self]⟩
 
 attribute [local simp] valuation_le_one Parameters.star_c₀InE Parameters.α idem_apply mem_Ô
-  mul_le_one'
+  mul_le_one
 
 lemma Parameters.inv_α_mem : (P.α s)⁻¹.1 ∈ Ô _ := by aesop
 
@@ -250,7 +250,8 @@ noncomputable instance Parameters.instWeilDataE : WeilData (P.E s) := by
     have N : Algebra.norm P.K (P.zetaInt s ^ m * (P.zetaInt s - 1)).val = 1 := by erw [map_mul,
                 isPrimitiveRoot_zeta.sub_one_norm_eq_eval_cyclotomic, map_pow,
       isPrimitiveRoot_zeta.norm_eq_one, one_pow,
-      eval_one_cyclotomic_not_prime_pow fun _ _ _ ↦ ?_] <;> grind [Parameters, ne (P.N₁ s),
+      eval_one_cyclotomic_of_not_isPrimePow ?_ ((isPrimePow_nat_iff _).not.2 ?_)] <;>
+      grind [Parameters, ne (P.N₁ s),
       Nat.prime_eq_prime_of_dvd_pow, Nat.prime_two, Nat.prime_three, irreducible_cyclotomic]
     ⟨((NumberField.RingOfIntegers.isUnit_norm _).1 ⟨1, ext N.symm⟩).unit ^
       (exists_zeta_pow_eq h).choose, by simp [↓prod_phi_eq_norm,

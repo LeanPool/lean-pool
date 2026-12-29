@@ -59,8 +59,8 @@ scoped[GRH.HasFiniteType] attribute [instance]
 scoped[decompGroup] attribute [instance] Classical.propDecidable
 
 open GRH.HasFiniteType
-attribute [local simp] map_rat_smul classSum.eq_1 le_def out_eq' mul_assoc mul_mem_cancel_right
-  mul_mem_cancel_left classIntegral smul_smul smul_sum inf_relIndex_right
+attribute [local simp] map_rat_smul classSum.eq_1 le_iff_mem_imp_mem out_eq' mul_assoc
+  mul_mem_cancel_right mul_mem_cancel_left classIntegral smul_smul smul_sum inf_relIndex_right
 
 omit [TopologicalSpace G] in
 lemma surjective_doubleCoset_mk_mul : Surjective fun x : DoubleCosets Γ K × _ ⧸ K'.subgroupOf K ↦

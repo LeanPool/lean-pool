@@ -207,8 +207,8 @@ lemma ClassMean.exists_mean {p : ℕ} (pp : p.Prime) (hp : ¬IsUnit (p : O)) f (
       congr!
       simp only [kroneckerPi, MonoidWithZeroHom.map_ite_one_zero, map_apply, of_apply,
         map_mul, map_X, linSubst, transpose_apply, kroneckerMap_apply, ← C_mul',
-        Fintype.sum_prod_type, aeval_eq_bind₁, Matrix.mul_apply, ← mul_assoc, mul_ite, mul_one,
-        mul_zero, univ.sum_mul, ← ext_iff, map_prod, bind₁_X_right, Finset.mul_sum, Y]
+        Fintype.sum_prod_type, Matrix.mul_apply, ← mul_assoc, mul_ite, mul_one,
+        mul_zero, univ.sum_mul, ← ext_iff, map_prod, aeval_X, Finset.mul_sum, Y]
       congr! 3
       grind [a.2 _, inv_mem a.2 _]
     let ρ : _ →ₗ[O] End O N := ⟨⟨(S · |>.toLin'.restrict (id ((sp ((N.compatibleMaps N).comap
@@ -267,12 +267,12 @@ lemma ClassMean.exists_mean {p : ℕ} (pp : p.Prime) (hp : ¬IsUnit (p : O)) f (
         rw [← Matrix.mulVec_single_one]
         exact columns j
       have mapsTo (v : (Fin (d : ℕ) → Fin k) → O) : toLin' A v ∈ N :=
-        ((range_toLin' A).trans_le (span_le.2 columnRange)) ⟨v, rfl⟩
+        ((range_mulVecLin A).trans_le (span_le.2 columnRange)) ⟨v, rfl⟩
       let restricted := codRestrict N (toLin' A) mapsTo
       have traceRestriction : trace O N (ρ (K (monomial α 1))) = trace O _ (toLin' A) :=
         trace_comp_comm' N.subtype restricted
       have traceFull : trace O _ (toLin' A) = Matrix.trace (g.map (q α • lcoeff O α)) := by
-        rw [Matrix.trace_toLin'_eq]
+        rw [toLin'_apply', Matrix.trace_mulVecLin_eq]
         exact congrArg Matrix.trace (hK α)
       change κ (monomial α 1) + trace O N (ρ (K (monomial α 1))) = _
       rw [u α h, traceRestriction, traceFull, traceEntries α,

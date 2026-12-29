@@ -255,7 +255,7 @@ lemma pairWeil_negSource h f : pairWeil S.neg T (a⁻¹ * upsilonU1 ^ card n) (b
   n') (g.neg, h) (negSource.map f) = negSource.map (pairWeil S T a b (g, h) f) := by
   simp only [pairWeil, pairChar_apply, Subgroup.coe_mul, InvMemClass.coe_inv,
     SubmonoidClass.coe_pow,
-    ContinuousMonoidHom.mul_apply, circleChar_inv_apply, ContinuousMonoidHom.pow_apply,
+    _root_.mul_apply, circleChar_inv_apply, _root_.pow_apply,
     Circle.coe_mul, Circle.coe_inv, Circle.coe_pow, _root_.mul_inv_rev, inv_inv, MonoidHom.coe_mk,
     OneHom.coe_mk, G.det_neg, _root_.smul_apply, ContinuousLinearMap.map_smulₛₗ, Complex.norm_mul,
     Circle.norm_coe, norm_inv, inv_one, mul_one, ← Complex.inv_eq_conj]
@@ -290,7 +290,7 @@ Hom(V₁,T) and f' on Hom(V₂,T). -/
 lemma pairWeil_boxProd_source h f f' : pairWeil (V₁.sum V₂) T (b * b') a (.sum (g₁, g₂),
   h) (boxProd homSigns_sum_source f f') = boxProd homSigns_sum_source (pairWeil V₁ T
   b a (g₁, h) f) (pairWeil V₂ T b' a (g₂, h) f') := by
-  simp only [pairWeil, pairChar_apply, Subgroup.coe_mul, ContinuousMonoidHom.mul_apply,
+  simp only [pairWeil, pairChar_apply, Subgroup.coe_mul, _root_.mul_apply,
     Circle.coe_mul, MonoidHom.coe_mk, OneHom.coe_mk,
     show (G.sum (g₁, g₂)).det = g₁.det * g₂.det by simp, map_mul, _root_.mul_inv_rev,
     _root_.smul_apply, map_smul]
@@ -304,7 +304,7 @@ Hom(T,V₁), Hom(T,V₂). -/
 lemma pairWeil_boxProd_target (H : g.mat.submatrix e e = fromBlocks g₁.mat 0 0 g₂.mat) h f f' :
   pairWeil T V a (b * b') (h, g) (boxProd (homSigns_sum_target hs) f f') = boxProd
   (homSigns_sum_target hs) (pairWeil T V₁ a b (h, g₁) f) (pairWeil T V₂ a b' (h, g₂) f') := by
-  simp only [pairWeil, pairChar_apply, Subgroup.coe_mul, ContinuousMonoidHom.mul_apply,
+  simp only [pairWeil, pairChar_apply, Subgroup.coe_mul, _root_.mul_apply,
     Circle.coe_mul, _root_.mul_inv_rev, MonoidHom.coe_mk, OneHom.coe_mk,
     show g.det = g₁.det * g₂.det by simpa using congr(det $H), map_mul, _root_.smul_apply,
     map_smul]

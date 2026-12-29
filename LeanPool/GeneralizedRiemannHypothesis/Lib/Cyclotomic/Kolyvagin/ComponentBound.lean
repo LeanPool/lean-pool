@@ -285,7 +285,7 @@ lemma artin_law_component (hq' : q ≡ 1 [MOD N * m]) (hM : ∀ g, m • x g = 0
     (b u).valuation_q_lt_one hq')
   refine ⟨_, fun u ↦ by simpa [T, ← (b u).ordRat_smul (s u)]
     using! (hw u).ordRat_ofBase (Γ := G) y, eq_zero_of_forall_hom_eq_zero fun lam ↦ ?_⟩
-  let χ : QZChar G := ⟨_, (hx.1.comp (lam <| d • ·)).continuous.comp continuous_subtype_val,
+  let χ : QZChar G := ⟨_, (hx.1.comp (lam <| d • ·)).continuous.comp continuous_subtypeVal,
     (by simp [*, cycPowDirichlet_smul_eq_self ·.2])⟩
   have L (A : ClosurePlace) := (A.valuation_le_one l).eq_or_lt.imp_right fun h g (_ : g.1
       ∈ decompGroup _ A) ↦ show χ.1 g = 0 by
@@ -332,7 +332,7 @@ lemma reciprocity_mod_ell [Finite M] (hN : IsUnit ((N * l).totient : O)) (hq' : 
     (O ∙ κ τ).subtype.toAddMonoidHom ((rootPowHom Ω l).1.comp (b.coord i)) (by aesop_cat))
   choose r hr using (show ∃ r, ∀ g : cycloGalGroup (N * l), L · _ =
     galUnitsRep g r - r from hilbert90_unitsRep ⟨_,
-    (hκ.1.comp _).continuous.comp continuous_subtype_val, fun g _ ↦ by erw [cycCharMod_eq_one_iff.1
+    (hκ.1.comp _).continuous.comp continuous_subtypeVal, fun g _ ↦ by erw [cycCharMod_eq_one_iff.1
     g.2] <;> simp [mul_smul, ← map_nsmul, hK, hκ.2.1, cycPowDirichlet_smul_eq_self g.2]⟩)
   choose m hm R using fun i ↦ artin_law_component ha h1 hB hφ hx hq' (congrFun hM) (y :=
     l • r i) (by simp [hK, ← add_eq_of_eq_sub (hr ..), ← map_nsmul]) (fun A a b ↦

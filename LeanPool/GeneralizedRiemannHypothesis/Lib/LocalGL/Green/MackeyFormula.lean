@@ -385,7 +385,8 @@ lemma Hall.blockAverage_mul (H : Hall k) (a : End k V) (b : End k W) :
     constructor
     · rintro ⟨P, _, s⟩ ⟨Q, _, t⟩ h
       simp only [StableSubspace.comap, coprod_apply, Sigma.subtype_ext_iff, SetLike.ext_iff,
-        mem_comap, LinearEquiv.coe_coe, skewProd_apply, one_apply_eq_self, mem_prod, Prod.forall,
+        mem_comap, LinearEquiv.coe_toLinearMap, skewProd_apply, one_apply_eq_self, mem_prod,
+            Prod.forall,
         φ] at h
       have same : P = Q := by
         ext w

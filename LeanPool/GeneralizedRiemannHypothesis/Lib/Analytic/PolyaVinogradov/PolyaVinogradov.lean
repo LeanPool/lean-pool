@@ -91,11 +91,14 @@ lemma polya_vinogradov (h : χ ≠ 1) (X : ℕ) : ‖∑ v ∈ Ioc 0 X, χ v‖ 
   grw [norm_smul, ← sum_erase _ (a := 0) (by simp [map_zero', ψ.level_one'.mt (by grind)]),
     norm_sum_le_of_le _ (n := (f ·.val)) fun k hk ↦ ?_, ← sum_image (val_injective M).injOn,
     (by grind : image _ _ ⊆ range (M + 1)), ← le_of_dvd _ ⟨r, hr⟩, ← harmonic_le_one_add_log]
-  iterate 3 simp [harmonic, field, sum_range_succ', f, ↓sum_flip (·⁻¹ : ℕ → ℝ), ← mul_sum]
+  · simp [harmonic, field, sum_range_succ', f, ↓sum_flip (·⁻¹ : ℕ → ℝ), ← mul_sum]
+    norm_num
+  iterate 2 simp [NeZero.pos]
   -- a geometric sum is at most `1 / sin (π x)`, `x = k / M`, and `sin (π x) ≥ 2 x (1 - x)`
-  simp_all only [ne_eq]
+  simp_all only [ne_eq, mem_erase, mem_univ, and_true, smul_eq_mul, Complex.norm_mul,
+    norm_gaussSum_of_isPrimitive]
   obtain ⟨x, c, hx, d⟩ : ∃ x > (0 : ℝ), k.val = M * x ∧ 0 < 1 - x := ⟨k.val / M, by
-    simp [field, -natCast_val, *]⟩
+    simp [field, val_lt, -natCast_val, *]⟩
   grw [← Ico_add_one_add_one_eq_Ioc, geom_sum_Ico (injective_stdAddChar.ne hk ∘ by
     simp) (by simp), norm_div, norm_sub_le, ← (?_ : 2 * (2 * x * (1 - x)) ≤ ‖(_ : ℂ) - 1‖)]
   · simp [val_le, field, ← two_mul, *]

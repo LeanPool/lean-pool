@@ -32,7 +32,7 @@ variable {Φ R S : Type} {F : Type _} [CommRing R] [CommRing S] [Fintype Φ] {n 
   [RingHomClass F R S] (φ : F) (g : ∀ τ, Matrix (n τ) (n τ) R) (x : ∀ τ, n τ → R)
 attribute [local simp] AlgHom.map_det Matrix.map Matrix.mul_apply minor tableauPoly prod_smul
   prod_univ_sum RingHom.map_det detPow sum_smul sum_mul Fintype.prod_sigma minorProduct
-  diagramWeight_apply smul_sum permArray bind₁_bind₁
+  diagramWeight_apply smul_sum permArray comp_aeval_apply
 attribute [local simp ←] rowSubst_rowSubst det_mul det_mul_column pow_mul
   diagramWeight_eq_columnWeight zsmul_eq_mul' C_mul'
   QuotientAddGroup.eq_zero_iff diagonal.eq_1 prod_pow_eq_pow_sum Fin.ext_iff mul_smul
@@ -70,7 +70,7 @@ lemma linearIndependent_nablaBasis : LinearIndependent R (nablaBasis R n κ) := 
     _ (· ≠ τ)])).2 (linearIndependent_smul (isStdTableauSet_epsilon.1 R).1 (ih (by simp [*]))))
 
 lemma isRegular_detPow {e} : IsRegular (detPow R n e) := isRegular_iff_mem_nonZeroDivisors.2
-  (mem_nonZeroDivisors_of_injective (f := (coeToMvPowerSeries.algHom _).comp (bind₁
+  (mem_nonZeroDivisors_of_injective (f := (coeToMvPowerSeries.algHom _).comp (aeval
   (permArray (rowPos n) - X))) ((coe_injective _ R).comp (Involutive.injective (by aesop_cat)))
   (MvPowerSeries.mem_nonZeroDivisors_of_constantCoeff (by simp [map_pow, map_sub])))
 
@@ -176,7 +176,8 @@ given by `schurDetExp`. -/
 /-- Base change: if the sizes fit κ (`FitsRanks`), then for a ring homomorphism φ the Schur
 matrix of φ(z), φ applied entrywise, is φ applied entrywise to the Schur matrix S_κ(z). -/
 @[simp ←] lemma schur_map : schur κ (z · |>.map φ) = (schur κ z).map φ := schur_eq_of_expansion (by
-  simpa [rowSubst, map_bind₁] using congr(map (φ : R →+* S) $(sum_schur_smul_nablaBasis h z ·)))
+  simpa [rowSubst, map_aeval_eq_aeval_map_map] using congr(map (φ : R →+*
+      S) $(sum_schur_smul_nablaBasis h z ·)))
 
 lemma map_schur i j : φ (schur κ z i j) = schur κ (fun τ ↦ of (φ <| z τ · ·)) i j :=
   schur_map h z φ ▸ rfl

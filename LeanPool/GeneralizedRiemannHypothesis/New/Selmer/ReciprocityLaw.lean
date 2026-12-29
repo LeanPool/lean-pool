@@ -102,7 +102,7 @@ private lemma card_killed_cocycles {r : ℕ} {I : Type*} {ι : Type} {k q : ℕ}
       (cycCharMod_eq_one_of_dvd hm (cyclic _ h))
   let O := OpenNormalSubgroup.mk ⟨_, isOpen_mono u V.1.2⟩
   have G {D : Subgroup _} [IsClosed (SetLike.coe D)] := exists_procyclic_generator (κ.domRestrict
-    D) (continuous_κ.comp continuous_subtype_val)
+    D) (continuous_κ.comp continuous_subtypeVal)
     (fun g ↦ κ_eq g ▸ four_dvd_cycChar_sub_one (p g))
   obtain ⟨γ, hγ⟩ := @G _ O.isClosed
   choose v n _ B R φ Q X _ using fun g : O × _ ↦ chebotarev (V.1.2.preimage (continuous_const_mul
@@ -220,8 +220,8 @@ private lemma pull_cyclotomic_cocycle {r e : ℕ}
 private lemma retraction_mem_inertiaAbove
     (p : Gal(Ω/maximalRealSubfield E) → Gal(Ω/E)) :
     let res : Gal(Ω/E) →* _ := AlgEquiv.restrictScalarsHom (maximalRealSubfield E)
-    let c₀ : Gal(Ω/maximalRealSubfield E) := {cmConj with commutes' x :=
-      (mem_maximalRealSubfield_iff_star_eq.1 x.2 ▸ cmConj_algebraMap x.1 :)}
+    let c₀ : Gal(Ω/maximalRealSubfield E) := .ofCommutes cmConj.toRingEquiv fun x ↦
+      (mem_maximalRealSubfield_iff_star_eq.1 x.2 ▸ cmConj_algebraMap x.1 :)
     (∀ g, res (p g) = if g ∈ res.range then g else g * c₀) →
       ∀ W g, g ∈ inertiaAbove W → p g ∈ inertiaAbove (primeBelowPlus ⁻¹' W) := by
   intro res c₀ o W g
@@ -262,8 +262,8 @@ lemma exists_isLaw {r} e (hr : 0 < r) (hf : 4 ≤ Fintype.card (InfinitePlace E)
   (x · |>.frob)) T z ∧ (∀ i, z (y i) = 0) ∧ ∃ g, IsUnit (z g) ∧ cycCharMod Ω (ℓ ^ r) g = 1 := by
   let K := maximalRealSubfield E
   let res : Gal(Ω/E) →* _ := AlgEquiv.restrictScalarsHom (maximalRealSubfield E)
-  let c₀ : Gal(Ω/maximalRealSubfield E) := {cmConj with commutes' x :=
-    (mem_maximalRealSubfield_iff_star_eq.1 x.2 ▸ cmConj_algebraMap x.1 :)}
+  let c₀ : Gal(Ω/maximalRealSubfield E) := .ofCommutes cmConj.toRingEquiv fun x ↦
+    (mem_maximalRealSubfield_iff_star_eq.1 x.2 ▸ cmConj_algebraMap x.1 :)
   obtain ⟨⟨⟨⟨ce, ij⟩, cl⟩, -, ix⟩, cs : IsComplexConj c₀, -, op⟩ := (@is_quadratic E _ _ _).2 ▸
     isClosedEmbedding_galois_restrict res, isComplexConj_cmConj,
     isOpenEmbedding_galois_restrict res (by tauto)

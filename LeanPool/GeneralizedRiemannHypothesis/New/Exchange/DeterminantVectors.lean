@@ -162,7 +162,7 @@ lemma surjOn_cone_integral_detVectors β z (hz : 1 ≤ z) (hn : card n' = 2 * (k
   have K x g (h : ∀ w, g w ∈ blockDiagAlg t') u :
       realPairWeil (card n' / 2 - (k + m ·) ·) 0 (1, g) (R x) u = detVectorFn s' t' k m x G u := by
     erw [realPairWeil_polyVector _ _ (by simp) h, IsVacuum.smul_apply, polyVector_apply,
-      aeval_bind₁]
+      comp_aeval_apply]
     set f := fun _ : _ × _ ↦ _
     simp [detVectorFn, pow_add, hn, zpow_sub₀, two_mul k, (by
       simpa [hn, two_mul, ← add_assoc] using negCount_neg_add s' :), fun w σ ↦ show
@@ -182,7 +182,7 @@ lemma surjOn_cone_integral_detVectors β z (hz : 1 ≤ z) (hn : card n' = 2 * (k
       simp only [Matrix.map_apply, of_apply]
       simp only [holCoord_eq, pairSign, one_mul, mul_eq_one_iff_eq_inv, Int.units_inv_eq_self,
         Pi.star_apply, RCLike.star_def, map_sum, apply_dite (eval _), map_mul, eval_C, eval_X,
-        Function.comp_apply, map_zero, dite_eq_ite, toSquareBlockProp, posCoordMatrix, vecToMat,
+        Function.comp_apply, map_zero, dite_eq_ite, posCoordMatrix, vecToMat,
         realVec, posProj, AddMonoidHom.mk'_apply, mulVec_diagonal, ite_mul, zero_mul,
         toBlock_apply, Matrix.mul_apply, conjTranspose_apply, Matrix.map_apply, of_apply,
         fst_sum, fst_mul, Finset.sum_apply, Pi.mul_apply, mul_ite, mul_zero, star_sum, sum_mul,

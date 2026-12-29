@@ -42,12 +42,12 @@ lemma norm_realInner_realHeisOp_le {ι : Type} [Fintype ι] [Nonempty ι] {ε P 
       ↓p.hasLaw.integral_comp i.1, mul_pow, pow_mul, ← two_mul,
       ↓Measure.integral_comp_inv_smul _ (‖v ·‖ ^ 2), div_pow, pow_add, field]
   simp_intro x [fun x ↦ (by simp (disch := positivity) [*, realVac, star_dot_self_eq_norm_sq, sq, c,
-    ← exp_nat_mul, mul_assoc, ← exp_add, field, star_trivial] : ‖v (c⁻¹ • x)‖ = ‖v x‖ * exp
+    ← exp_natCast_mul, mul_assoc, ← exp_add, field, star_trivial] : ‖v (c⁻¹ • x)‖ = ‖v x‖ * exp
     (‖toLp 2 x‖ ^ 2 / (n + A) / 2) ^ n / |c| ^ d), ↓modelInner_heisOp_vacElem,
     ← conj_modelInner]; grw [← two_mul_le_add_sq]
   simp only [mul_assoc, fieldLe, pow_right_comm _ d, sq_abs, ← pow_add, ← mul_pow, ← exp_add]
-  grw [sq_sqrt (by bound), add_one_le_exp, ← exp_nat_mul, hA, mul_div_left_comm,
-    div_self_le_one, exp_nat_mul, ← exp_one_mul_le_exp]; gcongr; field_simp
+  grw [sq_sqrt (by bound), add_one_le_exp, ← exp_natCast_mul, hA, mul_div_left_comm,
+    div_self_le_one, exp_natCast_mul, ← exp_one_mul_le_exp]; gcongr; field_simp
   grw [norm_le_add_norm_add, σ.1.1.l2_opNorm_mulVec (toLp 2 x), ← one_mul ‖_ + _‖,
     U.one_le_norm σ, add_sq_le]; linarith!
 

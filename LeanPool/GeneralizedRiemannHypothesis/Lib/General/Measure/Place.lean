@@ -227,7 +227,7 @@ lemma IsDisintegration.unique {l l'} (h : IsDisintegration μ T l) (k : IsDisint
       repeat erw [← f.toBoundedContinuousFunction.toReal_lintegral_coe_eq_integral]
       exact congr(($(eq_of_ae_eq (ae_eq_of_forall_setLIntegral_eq_of_sigmaFinite c.measurable
         d.measurable (by rintro _ ⟨s, m, rfl⟩ -; simpa (disch := fun_prop) [↓lintegral_mul_const,
-        ← lintegral_indicator (measurable_subtype_coe m), indicator] using (fun m ↦ (h.2 (fun (x, y)
+        ← lintegral_indicator (measurable_subtypeVal m), indicator] using (fun m ↦ (h.2 (fun (x, y)
         ↦ f y * s.indicator 1 (skewUnit.1 * x)) m ▸ k.2 _ m :)) (by fun_prop))) c d) b).toReal)
 
 lemma IsDisintegration.map {l M} {J : Matrix κ κ A} {L : Matrix ι κ A} (h :

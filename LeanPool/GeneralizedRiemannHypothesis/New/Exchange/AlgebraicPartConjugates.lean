@@ -101,8 +101,8 @@ lemma Data.Pair.log_norm_map_norm_sq_trivialLift {P} (D : Data P) n [Fintype n] 
       Complex.ofReal_mul, mul_pow, ← inner_self_eq_norm_sq_to_K (_ • X.trivialLift),
       ← Complex.ofReal_pow, mul_pow, pow_right_comm, D.norm_map_star_piG_sq 1, map_mul,
       LevelPlaces.map_inner_self_eq σ _ (J σ hν Y.7 rfl H.1 rfl hb)
-      (J {(starRingAut * σ.toRingEquiv * starRingAut :) with
-        commutes' x := by simpa using congr(star $(σ.4 (star x)))}
+      (J (.ofCommutes (starRingAut * σ.toRingEquiv * starRingAut :) fun x ↦ by
+        simpa using congr(star $(σ.commutes (star x))))
       hν _ rfl
       H.1 congr(.mulLeft (.mk $(by ext; simp [← map_star_complex, placePerm_spec])))
       (by simp [← Circle.coe_inv_eq_conj, ← hb · ·])) (by simp [multiplierRatio, div_mul_div_comm,

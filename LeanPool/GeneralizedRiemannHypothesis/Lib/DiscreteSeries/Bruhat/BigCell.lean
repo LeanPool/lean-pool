@@ -194,7 +194,7 @@ lemma heisenbergElem_mem_floorUnipotent : heisenbergElem (T := T) a p ∈ floorU
 variable {a p q}
 
 lemma mul_heisenbergElem (h : s ∈ GT (a + 1)) : s * heisenbergElem a p =
-  heisenbergElem a (s.1.1.toSquareBlockProp _ *ᵥ p.1, p.2) * s := by
+  heisenbergElem a (s.1.1.toBlock _ _ *ᵥ p.1, p.2) * s := by
   obtain _ := (mem_unitriGroup_succ_iff (b := a.castSucc) (by grind)).1
     (mem_unitriGroup_of_mem_floorGroup h), form_mulVec_mulVec s (Pi.single (inl a) 1)
   ext : 2; simp_all [inclMatrix_mulVec_floor_block, form_mulVec_mulVec, orbitPoint_eq_iff]
@@ -420,9 +420,10 @@ w_l(c) (`floorWeyl`) is measurable. -/
     fun_prop)
 
 lemma measurePreserving_floor_block_mulVec [H : IsHermUnit T.splitGram] (h : s ∈ GT l) :
-  MeasurePreserving (s.1.1.toSquareBlockProp (l ≤ floorOf ·) *ᵥ ·) := measurePreserving_mulVec _
+  MeasurePreserving (s.1.1.toBlock (l ≤ floorOf ·) (l ≤ floorOf ·) *ᵥ ·) :=
+  measurePreserving_mulVec _
   (by simpa [U.det, twoBlockTriangular_det' s.1.1 (l ≤ floorOf ·) (by grind [one_apply_ne]), show
-  toSquareBlockProp s.1.1 (¬l ≤ floorOf ·) = toBlock 1 _ _ by ext; apply h; grind]
+  toBlock s.1.1 (¬l ≤ floorOf ·) (¬l ≤ floorOf ·) = toBlock 1 _ _ by ext; apply h; grind]
   using (det (H.2.map detMonoidHom) s).2.1)
 
 lemma ae_mem_floorUnipotent [H : IsHermUnit T.splitGram] : ∀ᵐ x : T.G ∂heisenbergMeasure l,

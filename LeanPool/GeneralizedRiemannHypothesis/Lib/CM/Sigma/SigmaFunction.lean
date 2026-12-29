@@ -120,7 +120,7 @@ instance isAppellHumbert_hermitianForm : IsAppellHumbert L.hermitianForm (sigmaS
   ⟨by simp [field], by aesop, (exists_riemannForm_periods_eq_sign L).rec (by
   simp_rw [mem_lattice]; rintro k _ _ ⟨a, b, ⟨⟩⟩ _ ⟨c, d, ⟨⟩⟩
   erw [show riemannForm _ _ _ = ↑((c * b - d * a) * k) by simp_all; grind, mul_comm (_ * I),
-    exp_int_mul]
+    exp_intCast_mul]
   simp [neg_one_zpow_eq_ite, parity_simps,
     half_mem_lattice_iff_even]; grind [half_mem_lattice_iff_even L (a + c) (b + d)])⟩
 

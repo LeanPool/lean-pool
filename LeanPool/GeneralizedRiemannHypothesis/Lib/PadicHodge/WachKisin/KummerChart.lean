@@ -50,7 +50,7 @@ lemma Lift.Chart.IsChartOf.dvd_extendToBPlus (hc : c.IsChartOf 𝒥.toGp) {ι} [
     apply_fun aeval (a l : BdRPlus) at E
     grw [m.lt_two_pow_self]
     refine m.rec ⟨⟨t, k⟩, by simpa [← thetaBdR_eq_zero_iff]⟩ fun m ⟨t, h⟩ ↦ ⟨F.aeval t, ?_⟩
-    cases (F.map (ofId _ BdRPlus).1).binomExpansion (a l) (t - a l)
+    cases (F.map (ofId _ BdRPlus).1).binom_expansion (a l) (t - a l)
     grw [pow_succ, pow_mul, h]
     simp_all [aeval_algebraMap_apply, F]
   have I m y : (c.E : BPlus) ^ m ∣ ∑ l, (t ..).1 * _ ↔ _ ∣ (↑) ∘ a ⬝ᵥ ofId _ BdRPlus ∘ y :=

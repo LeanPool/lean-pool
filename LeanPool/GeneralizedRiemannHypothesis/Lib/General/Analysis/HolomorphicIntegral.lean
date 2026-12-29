@@ -146,6 +146,16 @@ lemma norm_sub_le_of_holomorphic_bdd {f : E → F} {c r B} (h : ∀ w ∈ ball c
   simpa [dist_eq_norm] using dist_le_div_mul_dist_of_mapsTo_ball (h · · |>.1.differentiableWithinAt)
     (by simp_all [MapsTo, dist_eq_norm, norm_sub_le_of_le, pos_of_mem_ball hz]) hz
 
+omit [NormedSpace ℂ F] in
+private lemma aestronglyMeasurable_of_eval {ι} [Finite ι] {g : X → ι → F}
+    (h : ∀ i, AEStronglyMeasurable (g · i) μ) : AEStronglyMeasurable g μ := by
+  classical
+  have := Fintype.ofFinite ι
+  rw [show g = fun x ↦ ∑ i, Pi.single i (g x i) from
+    funext fun x ↦ (Finset.univ_sum_single (g x)).symm]
+  exact Finset.aestronglyMeasurable_fun_sum _ fun i _ ↦
+    (continuous_single i).comp_aestronglyMeasurable (h i)
+
 /-- Complex differentiation under the integral sign: if each f(w, ·) is a.e. strongly measurable
 and, for w near z and all x, f(·, x) is differentiable at w with ‖f(w, x)‖ ≤ g(x), g
 integrable, then ∫ f(w, x) dμ is differentiable at z. -/
@@ -156,11 +166,9 @@ lemma eventually_differentiableAt_integral {f : E → X → F} {z g} [FiniteDime
   have d := .of_forall (k.self_of_nhds · |>.1.hasFDerivAt)
   ⟨_, (hasFDerivAt_integral_of_dominated_loc_of_lip' (ball_mem_nhds z o) (by tauto) (by simp_all
     [i.mono']) ((((finBasis ℂ E).equivFunL.arrowCongr 1).trans (.piRing _)).isHomeomorph.isEmbedding
-  |>.aestronglyMeasurable_comp_iff.1 (.of_eval fun _ ↦ memLp_zero_iff.2
-  (aestronglyMeasurable_of_tendsto_ae _ (by
-  fun_prop) (d.mono fun _ d ↦ (d.hasLineDerivAt _).tendsto_slope_zero)) : MemLp _ 0
-    _).aestronglyMeasurable
-  )
+  |>.aestronglyMeasurable_comp_iff.1 (aestronglyMeasurable_of_eval fun _ ↦
+  aestronglyMeasurable_of_tendsto_ae _ (by
+  fun_prop) (d.mono fun _ d ↦ (d.hasLineDerivAt _).tendsto_slope_zero)))
   (.of_forall fun x ↦ norm_sub_le_of_holomorphic_bdd (h · · x)) (by fun_prop) d).2⟩
 
 /-- Let N > 0 be measurable, T·N^t integrable and the integral of |T|·N^s finite. Then ∫ T·N^z dμ

@@ -64,7 +64,7 @@ lemma ne_one [IsCMField K] (hn : n ≠ 0) : ψ ≠ 1 := (ne_iff.1 hn).rec fun w 
   have := (by fun_prop (disch := simp) : ContinuousAt (fun y ↦ ∏ u, (y u / ‖y u‖ : ℂ) ^ n u)
     (exp ∘ Pi.single w (log (-1) / n w))).continuousWithinAt.eq_const_of_mem_closure
     (denseRange_Φ.sdiff_singleton 0 _) (by simpa [e] using (h.2 <| .mk0 · ·))
-  simp_all [neg_eq_self, log, apply_ite, ← exp_int_mul, mul_div]
+  simp_all [neg_eq_self, log, apply_ite, ← exp_intCast_mul, mul_div]
 
 open Real HeightOneSpectrum UniqueFactorizationMonoid FractionalIdeal Set in
 /-- Tate's finite integral: let f vanish off ideles integral outside S and units at S, see only
@@ -97,7 +97,7 @@ lemma tate_integral S (f : _ → ℂ) V μ [Measure.IsHaarMeasure μ] (hV : IsOp
       exact (mul_le_of_le_one_left (norm_nonneg _) (h.norm_heckeCoeff_le v)).trans b
     dsimp only [primeIdele]
     rw [map_mul, hl v, ← mul_assoc, div_mul_cancel, map_mul, map_mul, Nat.cast_mul,
-      natCast_mul_natCast_cpow, mul_mul_mul_comm, mul_assoc, ← ih]
+      natCast_mul_cpow, mul_mul_mul_comm, mul_assoc, ← ih]
     dsimp only [Z]
     by_cases (d x).1 = I <;> by_cases hv : v ∈ S
     · simp only [Units.val_mul, coe_mk0, coeIdeal_mul, ↓reduceIte, map_mul, finIdeleAbs_locIdele,
@@ -155,7 +155,7 @@ lemma exists_analyticAt_one_eulerProd (h0 : ψ ≠ 1) :
   choose hκ hI J using h.tate_integral T (adelicTent 1 d ⟨1, ·⟩) {y | d * (y.1 - 1) ∈ Ô K}
     .haar isOpen_Ô.preimage_of_continuous
     (by simp) (by simp_all [↓ite_eq_right_iff, le_antisymm_iff, mem_Ô]; grind
-    [map_sub_eq_of_lt_right]) (by aesop) (by simp [mem_Ô]; grind [mul_le_one', map_sub_le])
+    [map_sub_eq_of_lt_right]) (by aesop) (by simp [mem_Ô]; grind [mul_le_one, map_sub_le])
   have ⟨c, c1, hc⟩ : ∃ c, ideleModule c = 1 ∧ X c ≠ 1 := (exists_ne h0).imp' (fun a ↦
     (map (algebraMap ..).1 (mk0 _ (rpow_pos_of_pos (ideleModule_pos (1, a⁻¹)) (finrank ℚ K)⁻¹).ne'),
     a)) (by simp [X, ideleModule, finIdeleAbs,

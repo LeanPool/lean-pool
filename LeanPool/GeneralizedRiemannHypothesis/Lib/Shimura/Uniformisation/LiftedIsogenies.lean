@@ -130,7 +130,7 @@ lemma exists_torusModel {τ} {X : ThetaFamily D Z τ} {x : ThetaObject X _} (e :
   have W y z : 𝐞 (R (toRealVectors y) (toRealVectors z)) =
     ψf _ (xiForm D.ξ (M *ᵥ frameCoords 1 y) (frameCoords 1 z)) := Circle.ext (by
     have ⟨N, hN, H⟩ := exists_forall_mul_mem_Ô (m *ᵥ frameCoords 1 y ⊕ᵥ m *ᵥ frameCoords 1 z)
-    obtain ⟨_, ⟨⟩⟩ := DivisibleBy.surjective_smul _ ℤ (Nat.cast_ne_zero.2 hN) (y, z)
+    obtain ⟨_, ⟨⟩⟩ := IsDivisibleBy.surjective_smul _ ℤ (Nat.cast_ne_zero.2 hN) (y, z)
     simp [← nsmul_eq_mul, smul_smul, ← @torsionClass_eq_zero _ D.Index, ← Pi.smul_def] at H
     obtain ⟨⟨⟨_, a⟩, _, b⟩, _, rfl, c⟩ :=
       H.imp e.exists_isTranslationLift e.exists_isTranslationLift, H.elim (P _ _ _)

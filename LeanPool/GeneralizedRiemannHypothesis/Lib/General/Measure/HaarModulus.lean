@@ -127,7 +127,7 @@ lemma distribHaarChar_GL_eq_det (val : IsValuationPair O) (g : GL n R) :
   simpa [Units.ext (v := _ * diagGL d * _) e, genIndex_det_eq_one ho,
     ← genIndex_eq_inv_distribHaarChar, addHaarMeasure_self,
     real_def, ← distribHaarChar_mul, *] using fun C ↦ congr((Measure.pi fun _ ↦ addHaarMeasure
-    C).real $((image_congr' (f := (diagGL d • ·)) (funext <| Matrix.mulVec_diagonal _ ·)).trans
+    C).real $((image_congr' (f := (diagGL d • ·)) rfl (funext <| Matrix.mulVec_diagonal _ ·)).trans
     (piMap_image_univ_pi (d · • ·) (@const (Set R) n C))))
 
 end GRH

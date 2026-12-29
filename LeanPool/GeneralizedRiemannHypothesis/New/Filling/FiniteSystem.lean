@@ -67,8 +67,8 @@ private lemma tendsto_codifferent_integral
   let χ (a : LocProd T) (z : selfAdjoint (𝔸f E)) : ℂ :=
     ψf E ((2⁻¹ : E) * (z.1 * -adeleOfLocal T (b a)))
   have continuousχ (a : LocProd T) : Continuous (χ a) :=
-    continuous_ψf.subtype_val.comp
-      (continuous_const.mul (continuous_subtype_val.mul continuous_const))
+    continuous_ψf.subtypeVal.comp
+      (continuous_const.mul (continuous_subtypeVal.mul continuous_const))
   have χNorm (a : LocProd T) (z : selfAdjoint (𝔸f E)) : ‖χ a z‖ = 1 := Circle.norm_coe _
   refine tendsto_integral_filter_of_dominated_convergence (fun z ↦ ‖F z‖)
     (.of_forall fun p ↦ (integrable.1.mul (continuousχ p.2).aestronglyMeasurable).indicator
@@ -76,7 +76,7 @@ private lemma tendsto_codifferent_integral
     (.of_forall fun p ↦ .of_forall fun z ↦ (norm_indicator_le_norm_self ..).trans_eq
       (by erw [norm_mul, χNorm, mul_one])) integrable.norm (.of_forall fun z ↦ ?_)
   have χContinuous : Continuous fun p : (𝔸f E) × LocProd T ↦ χ p.2 z :=
-    continuous_ψf.subtype_val.comp (continuous_const.mul (continuous_const.mul
+    continuous_ψf.subtypeVal.comp (continuous_const.mul (continuous_const.mul
       (((continuous_adeleOfLocal T).comp continuousB).comp continuous_snd).neg))
   have limit : Tendsto (fun p : (𝔸f E) × LocProd T ↦ F z * χ p.2 z) (𝓝 (0, point))
       (𝓝 (F z)) :=
@@ -405,7 +405,7 @@ lemma Filling.IsFillingLevel.exists_finite_sieveSystem {E 𝔰} [Field E] [CMTyp
     grw [g_le_b_pow, (by linarith [S.thousand_le_b] : 2 ≤ S.b), pow_add _ 6 3, mul_assoc, pow_mul',
       ← pow_mul, ← pow_mul, ← pow_succ']
     gcongr; grw [Shape.n, ← S.ϱ_le]; omega) (N (by simp [denomIndex_ne_zero, mul_eq_top,
-    div_eq_top]) (IsStdLevel.enorm_floorForm_le (ξ := k.unit) Z _ hj (by omega) n.1 H))
+    div_eq_top_iff]) (IsStdLevel.enorm_floorForm_le (ξ := k.unit) Z _ hj (by omega) n.1 H))
   refine hF.psi_eq ▸ ⟨hm, fun L hl ↦ ⟨by simp, fun j p q ξ a ↦ ?_, by
     simp only [add_le_iff_nonpos_right, nonpos_iff_eq_zero, one_ne_zero, ↓reduceIte,
       div_eq_inv_mul, ← mul_assoc]

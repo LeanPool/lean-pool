@@ -82,7 +82,7 @@ include h h'
 lemma Grading.IsAdaptedBasis.ideleLogVal_le (e : IsIntMatrix v.integer
   ((g⁻¹ * g').map (evalAt w)).1) i : ideleLogVal (β' i) w ≤ ideleLogVal (β i) w := by
   simpa [mul_apply_string_of_blockTriangular h.inv.1 h'.1, h.inv.3, h'.3, field,
-    zero_lt_iff, -coe_units_inv] using (v.valuationSubring.1.comap (evalAt w)).matrix.mul_mem
+    pos_iff_ne_zero, -coe_units_inv] using (v.valuationSubring.1.comap (evalAt w)).matrix.mul_mem
     (mul_mem (mem_intGL_Ô.1 h.2 w).isIntMatrix e) (mem_intGL_Ô.1 h'.2 w).isIntMatrix_inv
     (Y.indexEquiv (.inr i)) (Y.indexEquiv (.inr i))
 

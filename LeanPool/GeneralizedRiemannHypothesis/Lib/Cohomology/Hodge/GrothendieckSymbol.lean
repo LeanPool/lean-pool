@@ -460,7 +460,7 @@ private lemma snocRel.detTensor_apply (c : HodgeTest k)
     exact freeAb.desc_of ..
   exact evaluation.trans <| congrArg
     (fun value : hodgeCoeff.obj c ↦
-      ((-1 : ℤ) ^ d • value) ⊗ₜ[ℤ] FreeAbelianGroup.of t.1.1.2)
+      ((-1 : ℤ) ^ d • value) ⊗ₜ[ℤ] FreeAddCommGroup.of t.1.1.2)
     (detCochain_apply_generator volumeForm c reduced)
 
 end
@@ -500,8 +500,8 @@ private lemma snocRel.exists_detTensor_boundary_eq
   -- Expand the boundary as an alternating sum and apply `detTensor` term by term.
   have h_boundary :
       (detTensor k d).app c ((boundary (snocRel k d) d).app c (.of ⟨((v, x), l), hl⟩)) =
-        ((a * A.det) • volumeForm.app c (.of v)) ⊗ₜ[ℤ] FreeAbelianGroup.of x := by
-    have h_sum := congrArg (fun r ↦ (r • volumeForm.app c (.of v)) ⊗ₜ[ℤ] FreeAbelianGroup.of x)
+        ((a * A.det) • volumeForm.app c (.of v)) ⊗ₜ[ℤ] FreeAddCommGroup.of x := by
+    have h_sum := congrArg (fun r ↦ (r • volumeForm.app c (.of v)) ⊗ₜ[ℤ] FreeAddCommGroup.of x)
       h_laplace
     erw [sum_app_apply, map_sum, sum_congr rfl fun _ _ ↦ map_zsmul ..]
     let original : (witnessed (snocRel k d) (d + 1)).obj c := ⟨((v, x), l), hl⟩

@@ -89,10 +89,10 @@ lemma realPairWeil_polyVector (hx : ∀ w, ↑(x w) ∈ blockDiagAlg s) (hy : �
   focus
     simp only [unitary_smul_eq_mulVec, InvMemClass.coe_inv, coe_units_inv, polyVector_apply,
       realVac, star_mulVec_dotProduct, conjTranspose_conjTranspose, mulVec_mulVec, ite_smul,
-      sum_ite_irrel, aeval_eq_bind₁, RingHom.id_apply, e]
+      sum_ite_irrel, RingHom.id_apply, e]
     simp only [← e, isUnit_iff_ne_zero, ne_eq, GeneralLinearGroup.det_ne_zero, not_false_eq_true,
       mul_nonsing_inv, one_mulVec, mul_eq_mul_right_iff, Complex.exp_ne_zero, or_false]
-    convert! (eval₂Hom_bind₁ ..).symm
+    convert! (map_aeval ..).symm
     nth_rw 1 [holCoord_eq, e]; norm_cast
   · simp only [pairSign, one_mul, mul_eq_one_iff_eq_inv, Int.units_inv_eq_self, pairHomInf, pairHom,
       MonoidHom.coe_comp, Function.comp_apply, val_blockU_apply_coe, MonoidHom.pi_apply,

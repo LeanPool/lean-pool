@@ -101,7 +101,7 @@ lemma residueCard_padic : residueCard ℚ_[p] (intQpBar p) = p :=
   (.subringCongr (t := subring p) (by aesop))).trans residueField).1).trans (by simp)
 
 instance isLocalGalois_padic : IsLocalGalois (Gp p) ℚ_[p] (intQpBar p) := ⟨fun g ↦
-  mem_decompGroup_iff.2 (by simp [← nndist_zero_right, ← nndist_smul g ·]), (congrArg (a₁ :=
+  mem_decompGroup_iff.2 (by simp [← nnDist_zero_right, ← nnDist_smul g ·]), (congrArg (a₁ :=
   subring p) (IsDiscreteValuationRing ·) (by aesop)).mp instIsDiscreteValuationRing,
   (Nat.card_ne_zero.1 (residueCard_padic.trans_ne NeZero.out)).2⟩
 

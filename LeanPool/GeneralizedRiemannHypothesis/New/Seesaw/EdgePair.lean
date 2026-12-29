@@ -386,7 +386,7 @@ lemma ArrowPair.zeroTerm_splitting_tripleWeil a b g g' k f :
     have h_par : Even (card ι + card ι'') := D.even_card_add
     simp only [card_sum, Fintype.card_subtype, Fintype.card_fin, Odd, Even, rankTwist,
       pairChar_apply, Subgroup.coe_mul, SubmonoidClass.coe_pow, det_inclX,
-      ContinuousMonoidHom.mul_apply, ContinuousMonoidHom.pow_apply, Circle.coe_mul,
+      _root_.mul_apply, _root_.pow_apply, Circle.coe_mul,
       Circle.coe_pow, _root_.mul_inv_rev, inv_pow, map_mul, map_pow, map_inv,
       Circle.coe_inv, inv_inv, smul_smul, D.det_embX] at h_rank h_rank' h_odd h_par ⊢
     congr 1

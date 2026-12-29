@@ -98,7 +98,8 @@ lemma Space.semilinear_intertwines_weil {σ} {L : _ →ₛₗ[σ] V.finitePart} 
   rw [show σ ∘ _ = ∑ y ∈ _, σ (d y) • schrodingerAct R (a.1 • y) (boxIndicator n R) by
     ext
     simp only [AddEquiv.symm_mk, AddHom.toFun_eq_coe, LinearMap.coe_toAddHom,
-      LinearEquiv.coe_coe, LinearEquiv.invFun_eq_symm, Equiv.symm_mk, AddEquiv.toEquiv_eq_coe,
+      LinearEquiv.coe_toLinearMap, LinearEquiv.invFun_eq_symm, Equiv.symm_mk,
+          AddEquiv.toEquiv_eq_coe,
       schrodingerAct, smul_add, dotProduct_add, dotProduct_smul, smul_eq_mul, EquivLike.coe_coe,
       AddEquiv.arrowCongr_apply, Equiv.refl_symm, Equiv.refl_apply, AddEquiv.coe_mk,
       Equiv.coe_fn_mk, LinearMap.ringLmapEquivSelf_symm_apply, LinearMap.coe_smulRight,
@@ -109,7 +110,8 @@ lemma Space.semilinear_intertwines_weil {σ} {L : _ →ₛₗ[σ] V.finitePart} 
       star_mul', map_zero, star_smul, smul_smul, smul_dotProduct, hψ, h]
     congr! 4
     grind [u.2.2]]
-  simp only [AddEquiv.symm_mk, AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearEquiv.coe_coe,
+  simp only [AddEquiv.symm_mk, AddHom.toFun_eq_coe, LinearMap.coe_toAddHom,
+      LinearEquiv.coe_toLinearMap,
     LinearEquiv.invFun_eq_symm, Equiv.symm_mk, AddEquiv.toEquiv_eq_coe, EquivLike.coe_coe,
     AddEquiv.arrowCongr_apply, Equiv.refl_symm, Equiv.refl_apply, AddEquiv.coe_mk,
     Equiv.coe_fn_mk, LinearMap.ringLmapEquivSelf_symm_apply, LinearMap.coe_smulRight,

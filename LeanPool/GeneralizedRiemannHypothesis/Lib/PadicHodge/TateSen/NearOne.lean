@@ -93,7 +93,7 @@ lemma tate_eq_zero_of_chi_twist {p} [ThePrime p] {x : ℂ_[p]} {u v : ℤ} (hu :
     ∘ pow_natAbs_eq_one.2 ∘ ext ∘ PadicInt.ext).mt (by simp [c]; norm_cast; simp [ne]; lia)⟩
   convert A ((mk0 _ (sub_ne_zero.2 c))⁻¹ • y * w) ?_ (1 - (γ • .id _ - .id _)) fun z hz ↦ ?_
   · simp +contextual only [ContinuousMap.toFun_eq_coe, ContinuousMap.sub_apply,
-      ContinuousMap.one_apply, ContinuousMap.coe_smul, ContinuousMap.coe_id, Pi.smul_apply,
+      _root_.one_apply, FunLike.coe_smul, ContinuousMap.coe_id, Pi.smul_apply,
       id_eq, _root_.smul_eq_mul, Function.comp_apply, Set.mem_Ici, ge_iff_le, Units.smul_def,
       val_inv_eq_inv_val, val_mk0, Algebra.smul_mul_assoc, smul_comm _ _⁻¹, smul_mul',
       smul_coe_Cp, ContinuousMap.id_apply, h, k]
@@ -103,7 +103,7 @@ lemma tate_eq_zero_of_chi_twist {p} [ThePrime p] {x : ℂ_[p]} {u v : ℤ} (hu :
       Algebra.smul_mul_assoc, smul_comm _ _⁻¹, smul_mul', one_zpow, one_smul, smul_coe_Cp,
       by simpa using hw, implies_true, h]
   · simp +contextual only [ContinuousMap.toFun_eq_coe, ContinuousMap.sub_apply,
-      ContinuousMap.one_apply, ContinuousMap.coe_smul, ContinuousMap.coe_id, Pi.smul_apply,
+      _root_.one_apply, FunLike.coe_smul, ContinuousMap.coe_id, Pi.smul_apply,
       id_eq, ContinuousMap.id_apply, Function.comp_apply, smul_coe_Cp, Set.mem_Ici]
     norm_cast
     simpa [map_sub, normalizedTrace_minpoly, ← C_1, -map_one] using

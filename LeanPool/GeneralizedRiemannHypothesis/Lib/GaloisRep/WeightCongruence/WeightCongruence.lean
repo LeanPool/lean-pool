@@ -45,7 +45,7 @@ open Module Finset IsUltrametricDist Matrix MvPolynomial Submodule Fintype Conti
 variable {X k : Type} [TopologicalSpace X] [CompactSpace X] [Nonempty X] [NormedField k]
   [IsUltrametricDist k]
 
-attribute [local simp] hom_bind₁ RingHom.map_det Finsupp.weight_eq_sum Finsupp.degree_eq_sum
+attribute [local simp] map_aeval RingHom.map_det Finsupp.weight_eq_sum Finsupp.degree_eq_sum
   closedBall_openAddSubgroup minor
 
 /-- Ultrametric Stone–Weierstrass for a module (multipliers and patching): X compact; if for every
@@ -73,8 +73,8 @@ lemma stoneWeierstrass_ultrametric (N : Submodule k C(X, k)) φ (h : ∀ a, ∃ 
       0 o.ne').preimage (f * g).2) (fun x _ ↦ Set.mem_iUnion.2 (by_contra fun c ↦ c ⟨1, by
       simpa using H _ fun f ↦ not_lt.1 fun l ↦ c ((exists_pow_lt_of_lt_one (by positivity : 0 < r /
       (‖g x‖ + 1)) l).imp' (f ^ ·) fun _ h ↦ by
-        simp only [SubmonoidClass.coe_pow, toFun_eq_coe, ContinuousMap.coe_mul,
-          ContinuousMap.coe_pow, Set.mem_preimage, Pi.mul_apply, Pi.pow_apply,
+        simp only [SubmonoidClass.coe_pow, toFun_eq_coe, FunLike.coe_mul,
+          FunLike.coe_pow, Set.mem_preimage, Pi.mul_apply, Pi.pow_apply,
           Metric.mem_closedBall, dist_zero_right, norm_mul, norm_pow]
         grw [h]
         simp [field])⟩)) fun e f ↦ ⟨e * f, by
@@ -137,7 +137,7 @@ lemma mem_uniformClosure_weylRep_coeff {l N Φ} [Fact l.Prime] [Algebra ℚ_[l] 
   let κ (d : Φ → ℕ) τ h := (N + 1) ^ (4 * (N - h)) + ite (h = 1) (d τ) 0
   let E F : C(X, k) := ⟨fun γ ↦
     (rowSubst (z γ ·|>.1) F).eval y, by
-    simp only [rowSubst, aeval_eq_bind₁, hom_bind₁, map_sum, smul_eval, eval_X, coe_eval₂Hom,
+    simp only [rowSubst, map_aeval, map_sum, smul_eval, eval_X, coe_eval₂Hom,
       eval₂_eq, RingHom.coe_comp, Function.comp_apply, eval_C]
     fun_prop⟩
   let w := ∏ τ, @tableauPoly _ _ k _ (N + 1) (κ 0 τ) (Sigma.mk τ) fun h _ ↦ Fin.castLE h.is_le

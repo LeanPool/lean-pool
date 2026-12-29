@@ -172,7 +172,7 @@ private lemma placeSpace_closedFibre {ℓ : ℕ} [ThePrime ℓ] {A : Type} [Comm
       cases @j.prime.2.2 e (1 - e) (by simp [i]) <;>
         [use ⊤; use ⊥] <;> rw [← span_singleton_le_iff_mem] at * <;> tauto) fun q T g ↦ ?_
   have M := isMaximal_iff.2 ⟨q.ne_top_iff_one.1 T, fun J t ↦ by grind [z.absolutely_flat t,
-    IsIdempotentElem, mul_mem_right, mul_mem_left, J.sub_mem_iff_left, IsConcreteLE.le_iff]⟩
+    IsIdempotentElem, mul_mem_right, mul_mem_left, J.sub_mem_iff_left, le_iff_mem_imp_mem]⟩
   exact closedFibre_killingPlaces z u q
 
 private abbrev cechClosedFibreMap {A : Type} [CommRing A] [IsLocalRing A]

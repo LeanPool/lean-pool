@@ -25,7 +25,8 @@ noncomputable section
 open Finset Subgroup ENNReal InnerProductSpace Level Matrix MeasureTheory IntegralPlace Place
   QuotientGroup SemilocalField Set Size MeasureTheory.Measure Measure ComplexOrder Function Filter
 
-attribute [local simp] div_eq_top mul_eq_top mul_mem indicator Units.smul_def weylRatio intVectors
+attribute [local simp] div_eq_top_iff mul_eq_top mul_mem indicator Units.smul_def weylRatio
+    intVectors
   le_of_lt mul_assoc mul_pow genIndex_pos prod_mem
 
 variable {A ι} {𝔰 : Shape} [SemilocalField A] [StarRing A] [P :
@@ -422,8 +423,8 @@ lemma lintegral_shells_le (hj : j ≤ 𝔰.ϱ) (hr : t + 10 ^ 8 * 𝔰.n ^ 4 ≤
       hk hk.1 hj H.2.1 (e := min (min σ 1) e ^ F.volumeExponent * Γ.Λ ^ (9999 * 𝔰.n)) (sq _).ge
       (fun x (k : x ∈ shell I) ↦ ⟨k.1, fun _ _ ↦ by
         simpa [Γ'] using! mul_mem z ((k.2.trans shellContent).ge (by simp) (some (_, _)))⟩)
-      fun x hx ↦ ?_, min_assoc, pow_le_pow_right_of_le_one' (by simp) (by lia : 400 * 𝔰.n ^ 2 *
-      (200000 * 𝔰.n ^ 2) + t ≤ F.volumeExponent), pow_add, pow_le_pow_left' inf_le_right t,
+      fun x hx ↦ ?_, min_assoc, pow_le_pow_right_of_le_one (by simp) (by lia : 400 * 𝔰.n ^ 2 *
+      (200000 * 𝔰.n ^ 2) + t ≤ F.volumeExponent), pow_add, pow_le_pow_left inf_le_right t,
       inf_le_left, pow_mul σ, eσ, ← pairingNorm_mul_le_massRatio Z,
       ← (md_ne_zero_and_ne_top (star c * c)).elim (@ENNReal.mul_div_cancel _ 2)]
     · simp [Γ', data_mem]
@@ -478,7 +479,7 @@ lemma lintegral_shells_le (hj : j ≤ 𝔰.ϱ) (hr : t + 10 ^ 8 * 𝔰.n ^ 4 ≤
       apply ((md_ne_zero_and_ne_top (C ^ (99 * 𝔰.n * 2))).elim ENNReal.mul_lt_mul_left o).not_ge
       simp only [mul_assoc, Units.val_pow_eq_pow_val, Units.coe_prod, map_pow, map_prod, one_mul, C]
       grw [← V, ← n, min_eq_left o.le, prod_const, ← pow_mul, ← pow_mul, ← pow_succ',
-        ← pow_le_pow_right_of_le_one' o.le (by grw [card_finset_fin_le]; lia : _ ≤ 400 * 𝔰.n ^ 2),
+        ← pow_le_pow_right_of_le_one o.le (by grw [card_finset_fin_le]; lia : _ ≤ 400 * 𝔰.n ^ 2),
         eσ, ← Γ.md_le _ (c⁻¹ * (star C * C) ^ _)
           (by simpa [hΓ, correction, ← pow_mul, mul_left_comm] using K),
         ← map_mul]
@@ -489,7 +490,7 @@ lemma lintegral_shells_le (hj : j ≤ 𝔰.ϱ) (hr : t + 10 ^ 8 * 𝔰.n ^ 4 ≤
       rw [weight, mul_pow]
       have exponent : 99 * (𝔰.n * 13) ≤ 9999 * 𝔰.n := by omega
       exact mul_le_mul' (mul_le_mul_right
-        (pow_le_pow_left' (pow_le_pow_right₀ Γ.one_le_Lambda exponent) 2) _) le_rfl
+        (pow_le_pow_left (pow_le_pow_right₀ Γ.one_le_Lambda exponent) 2) _) le_rfl
   · obtain ⟨y, -, a⟩ := exists_ne_zero_of_ae ae_stackMeasure_mem (ne_bot_of_le_ne_bot hx hf)
     obtain ⟨σ, -, a⟩ := exists_ne_zero_of_pivotModulus (left_ne_zero_of_mul a)
     obtain ⟨u, _, v, _, -, k⟩ := exists_of_inner_besselVector_ne_zero Z a
@@ -556,7 +557,7 @@ lemma enorm_floorForm_le {ω} (hK : 10 ^ 10 * 𝔰.n ^ 4 ≤ K)
       simpa [η], by grw [min_le_right, ← inv_md_eq_sqrt_genIndex_sq, ← map_mul]; simp
   grw +useKAbstract [Level.enorm_floorForm_le, lintegral_shells_le Z (t + 12) hj (by lia) (.refl Γ)
     D hf fun l x hx ↦ by grw [e x hx, data_mem.2.2.2.1, one_div, inv_md_eq_sqrt_genIndex_sq,
-    pow_right_comm, pow_le_pow_right_of_le_one' l.le (tsub_le_self : F.volumeExponent ≤ _)],
+    pow_right_comm, pow_le_pow_right_of_le_one l.le (tsub_le_self : F.volumeExponent ≤ _)],
     mul_assoc (_ * _), ← E (2 * 10 ^ 9 * 𝔰.n ^ 4) (by omega), pow_add, pow_mul _ 2 6, d,
     min_le_right, le_mul_of_one_le_left (genIndex_pos η).le (one_le_genIndex i (by
     simp)), ← map_mul, η.inv_mul_cancel_right, Γ.md_le _ β⁻¹ (by
@@ -583,7 +584,7 @@ lemma floorZeroForm_le_main_term : F.floorZeroForm Z ≤ F.groupMeasure Z * F.gr
     (lintegral_shells_le Z (t + 1 + (𝔰.n + 10 ^ 9 * 𝔰.n ^ 4)) bot_le (by lia) (.refl Γ) ⟨H,
     H, by simp⟩ (indicator_apply_le ?_) fun _ x hx ↦ ?_), inf_le_right, IntermediateGroup.massRatio,
     mul_right_comm (e ^ _), mul_assoc, ENNReal.div_mul_cancel (by simp)
-    (by simp), pow_add e, pow_le_pow_left' inf_le_left, pow_le_pow_left' inf_le_right]
+    (by simp), pow_add e, pow_le_pow_left inf_le_left, pow_le_pow_left inf_le_right]
   · simp [Γ, pow_add, ← mul_pow, ENNReal.inv_mul_cancel]
     ring_nf
     rfl

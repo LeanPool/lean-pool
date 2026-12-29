@@ -80,7 +80,7 @@ lemma AuxPair.pairWeil_upsilon k k' j (h : reduceFamily _ k' = firstBlockHom _ O
   simp_rw [auxDatum, ← modDatum_vacVector, pairWeil_modDatum_Kf, modDatum_vacVector, ← map_inv _ k',
     ← _root_.smul_apply, ← map_smul]
   erw [map_inv _ j⁻¹]; congr 3 with
-  simp only [SubmonoidClass.coe_pow, detFin, ContinuousMonoidHom.pow_apply, SetLike.coe_mem,
+  simp only [SubmonoidClass.coe_pow, detFin, _root_.pow_apply, SetLike.coe_mem,
     upsilonU1_det_of_mem_Kf, one_pow, one_mul, Circle.coe_inv,
     O.hasWeight.hasWeight_rankTwist.apply_det_eq_prod O.apart.1 O.tame_eq_one, prod_sum_type,
     _root_.mul_inv_rev, resDetDatum, ↓Matrix.map_mul, ↓reductionK₀_map_modulusResidue, map_inv,
@@ -157,15 +157,15 @@ on the Fock vector of `fockLetters` of F for sign c by substituting yᵀ (c = 1)
 lemma realPairWeil_fockLetters (s : r → _) ord γ' (y : GInf E 1) c F :
     realPairWeil (n' := n) (s := s) (fun _ ↦ negCount s) γ' (1, y) (fockLetters s ord c F) =
   fockLetters s ord c (rowSubst (fun τ ↦ ite (c = 1) (y τ).1.1ᵀ (y τ)⁻¹.1.1) F) := by
-  simp only [negCount, fockLetters, MvPolynomial.aeval_eq_bind₁, Pi.one_apply,
+  simp only [negCount, fockLetters, Pi.one_apply,
     OneMemClass.coe_one, Units.val_one, one_classical, one_mem, implies_true,
     mem_blockDiagAlg_one, realPairWeil_polyVector, Nat.card_eq_fintype_card, principalMinor_one,
     _root_.one_zpow, mul_one, mem_singleton, units_ne_neg_self, not_false_eq_true, prod_insert,
     principalMinor_of_forall, sub_self, zpow_ofNat, pow_zero, prod_singleton,
     principalMinor_of_forall_not, neg_neg, prod_const_one, inv_one, Matrix.one_apply, mul_ite,
     mul_zero, InvMemClass.coe_inv, coe_units_inv, ite_smul, zero_smul, sum_ite_irrel,
-    Finset.sum_ite_eq, mem_univ, ↓reduceIte, Finset.sum_ite_eq', MvPolynomial.bind₁_bind₁,
-    map_sum, MvPolynomial.bind₁_X_right, one_smul, rowSubst, map_smul, smul_sum]
+    Finset.sum_ite_eq, mem_univ, ↓reduceIte, Finset.sum_ite_eq', MvPolynomial.comp_aeval_apply,
+    map_sum, MvPolynomial.aeval_X, one_smul, rowSubst, map_smul, smul_sum]
   congr!; convert sum_comm; aesop
 
 /-- In the real Weil representation of the auxiliary pair with weights r₋ and any γ', a real

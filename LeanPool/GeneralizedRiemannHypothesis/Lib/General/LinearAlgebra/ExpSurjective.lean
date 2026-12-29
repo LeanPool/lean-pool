@@ -197,7 +197,7 @@ noncomputable abbrev diagTorusK t :=
     by_cases h : i = j
     · subst j
       simpa only [Matrix.diagonal_apply_eq, Function.comp_apply] using!
-        (continuous_subtype_val.comp (continuous_apply i) :
+        (continuous_subtypeVal.comp (continuous_apply i) :
           Continuous fun t : n → Circle ↦ (t i : ℂ))
     · simpa only [Matrix.diagonal_apply_ne _ h] using
         (continuous_const : Continuous fun _ : n → Circle ↦ (0 : ℂ))
@@ -251,7 +251,7 @@ lemma _root_.Matrix.IsAccretive.setOf_mem_nhds [Finite n] : z.IsAccretive →
   have nonzero (p : n → Prop) [DecidablePred p] : principalMinor z p ≠ 0 := by
     have minor : (z.submatrix (Subtype.val : Subtype p → n) Subtype.val).IsAccretive :=
       hz.submatrix Subtype.val_injective
-    simpa only [principalMinor, toSquareBlockProp, Matrix.toBlock] using! minor.det_ne_zero
+    simpa only [principalMinor, Matrix.toBlock] using! minor.det_ne_zero
   refine finprod_ne_zero fun _ ↦ div_ne_zero (nonzero _) ?_
   split <;> simp [hz.det_ne_zero]
 

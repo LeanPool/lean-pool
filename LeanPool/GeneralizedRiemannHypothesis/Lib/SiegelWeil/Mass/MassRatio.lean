@@ -71,7 +71,7 @@ lemma abs_log_mass_ratio_sub_le E [Field.{0} E] [CMType E] [WeilData E] j u (hu 
     Finset.card_univ, Fintype.card_sum, Fintype.card_fin, Fintype.card_unique, ENNReal.toReal_pow,
     ENNReal.coe_toReal, Complex.real_smul, Complex.ofReal_pow, mul_one, volume_codifferent,
     ENNReal.toReal_one, one_smul, Gf.coe_inv, coe_units_inv, LocallyConstant.indicator_apply,
-    indicator, mem_pi, mem_univ, SetLike.mem_coe, forall_const, Sum.forall, LocallyConstant.coe_one,
+    indicator, mem_pi, mem_univ, SetLike.mem_coe, forall_const, Sum.forall, FunLike.coe_one,
     Pi.one_apply, ← ite_and, NNReal.coe_tsum, apply_ite, NNReal.coe_one, NNReal.coe_zero, count',
     Complex.norm_real, norm_eq_abs, log_abs, classSum_stdRatPoints_eq_mass,
     abs_discr_eq_rootDiscr_pow, sqrt_sq_eq_abs, abs_pow, add_tsub_cancel_right, map_one,

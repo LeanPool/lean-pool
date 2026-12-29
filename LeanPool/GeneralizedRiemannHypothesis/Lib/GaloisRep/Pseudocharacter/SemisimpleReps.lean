@@ -5,12 +5,14 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 -/
 module
 
+public import Mathlib.Algebra.Ring.Action.ConjAct
 public import Mathlib.LinearAlgebra.Matrix.Rank
 public import Mathlib.RingTheory.Etale.Weakly
 public import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 public import Mathlib.RingTheory.Frobenius
 public import Mathlib.RingTheory.HopkinsLevitzki
 public import Mathlib.RingTheory.SimpleModule.IsAlgClosed
+public import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 public import Mathlib.RingTheory.TotallySplit
 public import Mathlib.Topology.Algebra.Group.Units
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.General.LinearAlgebra.CommonEigenvectors
@@ -61,7 +63,13 @@ variable {p : Matrix n n k} (f : PiMat k d →ₐ[k] Matrix N N k) (f' : PiMat k
   [CharZero k] [IsAlgClosed k] [Ring B] [Group H] [Algebra k B] [Module.Finite k B] (ρ : G →* B)
 
 lemma trace_of_idempotent (e : IsIdempotentElem p) : p.trace = p.rank ∧ (p = 0 ↔ p.trace = 0) := by
-  simp [p.trace_toLin'_eq ▸ (e.map toLinAlgEquiv').isProj_range.trace, range_eq_bot]; rfl
+  have trace_eq : p.trace = p.rank := by
+    rw [← p.trace_mulVecLin_eq, ← p.finrank_range_mulVecLin]
+    exact (e.map toLinAlgEquiv').isProj_range.trace
+  refine ⟨trace_eq, ?_⟩
+  rw [trace_eq, Nat.cast_eq_zero, ← p.finrank_range_mulVecLin, Submodule.finrank_eq_zero,
+    range_eq_bot]
+  exact (map_eq_zero_iff _ toLin'.injective).symm
 
 attribute [local ext] ext_linearMap
 
@@ -111,7 +119,10 @@ lemma mul_intertwiner U z : f z * intertwiner f f' U = intertwiner f f' U * f' z
 
 lemma exists_piMat_retract (h : ∀ i, (f' (piMatrixUnit i)).rank ≤ (f (piMatrixUnit i)).rank) :
     ∃ (P : Matrix N n k) (Q : Matrix n N k), Q * P = 1 ∧ ∀ z, f z * P = P * f' z := by
-  choose J j using (finrank_le_iff_exists_linearMap.1 <| h ·)
+  choose J j using fun i ↦ finrank_le_iff_exists_linearMap.1 (by
+    simpa only [finrank_range_mulVecLin] using h i :
+    Module.finrank k (LinearMap.range (f' (piMatrixUnit i)).mulVecLin) ≤
+      Module.finrank k (LinearMap.range (f (piMatrixUnit i)).mulVecLin))
   choose U u using (J · |> (Module.projective_lifting_property _ · (surjective_rangeRestrict _)))
   choose L l using (Submodule.subtype _ ∘ₗ J · |>.exists_leftInverse_of_injective (by aesop))
   refine ⟨_, intertwiner f' f (Submodule.subtype _ ∘ₗ L · |>.toMatrix'), ?_,

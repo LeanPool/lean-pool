@@ -184,7 +184,8 @@ lemma exists_rep_of_pseudo [IsAlgClosed k] [CharZero k] {T} (h : ∀ B, (∀ x :
   T g := by
   let t := (aeval T).toLinearMap ∘ₗ Finsupp.lift _ k G X ∘ₗ (coeffLinearEquiv k).1
   have h B (b : ∀ ρ : _ →ₐ[k] _, eval (trace <| ρ ·) B = 0) : B.eval t = 0 := B.aeval_bind₁ T _
-    ▸ h _ (by simpa [← aeval_eq_eval, aeval_bind₁] using b <| lift _ _ _ <| (Units.coeHom _).comp ·)
+    ▸ h _ (by simpa [← aeval_eq_eval,
+        comp_aeval_apply] using b <| lift _ _ _ <| (Units.coeHom _).comp ·)
   have c x y := by simpa [@trace_mul_comm n n] using h (X (x * y - y * x))
   let I : Ideal _ := ⟨((mul k _).compr₂ t).ker.1, (by simp_all [c ·])⟩
   have : I.IsTwoSided := ⟨by aesop⟩

@@ -292,8 +292,9 @@ lemma exists_twisted_weightRep_trace (hσ : σ ≠ 1) [hp : Fact (finrank E E').
   use fun δ ↦ congrArg _ (Matrix.ext fun i _ ↦ .trans (.symm (Equiv.prod_comp (finRotate _) _)) (by
     simp [G, val_add, ← hE, ← IsGalois.card_aut_eq_finrank]; rfl)), fun δ γ h ↦ .symm ?_
   simp only [prod_univ_succ, coe_ofNat_eq_mod, Nat.zero_mod, val_succ, ← cycleRange_last,
-    coe_trans, trace_toLin'_eq, trace, Matrix.diag_apply, submatrix_apply, Function.comp_apply,
-    id_eq, of_apply, apply_symm_apply, piCongrLeft'_apply, cycleRange_symm_zero,
+    coe_trans, toLin'_apply', trace_mulVecLin_eq, trace, Matrix.diag_apply,
+    submatrix_apply, Function.comp_apply, id_eq,
+    of_apply, apply_symm_apply, piCongrLeft'_apply, cycleRange_symm_zero,
     cycleRange_symm_succ, succAbove_last, reindex_equiv A.symm]
   trans (G 0 (j γ)).trace
   · simp [LinearMap.ext (g := toLin' _) (stdSpace_weightRep_apply γ), G, j, U.map, weylRep,

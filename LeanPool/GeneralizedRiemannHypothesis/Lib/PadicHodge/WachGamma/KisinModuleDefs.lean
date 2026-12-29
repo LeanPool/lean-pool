@@ -123,7 +123,8 @@ lemma TateTwist.smallPart_spec {m} {ρ : Rep ℤ_[p] Γ} (h : ∀ y, ∀ᶠ h in
     ((tensorQuotEquivQuotSMul ..).apply_eq_iff_eq.symm.trans (comm.trans SModEq.sub_mem))
   simp_all only [sub_eq_iff_eq_add, SetLike.mem_coe, smul_top_eq_map, map_span,
     Set.image_singleton, map_pow, map_natCast, LinearEquiv.refl_toLinearMap, LinearMap.flip_apply,
-    mk_apply, LinearMap.id_coe, id_eq, LinearEquiv.coe_coe, TensorProduct.lid_tmul, one_smul,
+    mk_apply, LinearMap.id_coe, id_eq, LinearEquiv.coe_toLinearMap, TensorProduct.lid_tmul,
+        one_smul,
     ← algebraMap_eq_smul_one, Submodule.restrictScalars_mem, mem_span_singleton, map_zero,
     s.exists, DiagTensor.smul_mk, phi_smul_wittCFlat, snd_φ, map_one, one_apply_eq_self,
     ← DiagTensor.mk.map_sub₂, mk_surjective.exists,

@@ -72,7 +72,7 @@ lemma exists_inertia_smul_eq_of_orbit_subset {x y T n} (hn : #T ≤ n) (hx : val
   y := have : x ≠ 0 ∧ A x ≠ 1 := hπ.val_lt_one.rec (by cases n <;> aesop)
   by simpa using (eq_of_subset_of_ncard_le (forall_mem_range.2 h) (mod_cast hn.trans (n.le_of_dvd
     ((nonempty_orbit x).ncard_pos (isLocallyConstant_smul x).range_finite) (by
-      simpa [*, ← zpow_natCast, ← zpow_mul, zero_lt_iff, ← Int.ofNat_dvd, index_stabilizer]
+      simpa [*, ← zpow_natCast, ← zpow_mul, pos_iff_ne_zero, ← Int.ofNat_dvd, index_stabilizer]
       using! G.exists_valuation_pow_inertia_index hπ this.1)))).ge hy
 
 lemma IsLocalGalois.exists_inertia_smul_eq_of_pow_eq {x y n} (hn : 0 < n) (hx : x ^ n =
@@ -92,7 +92,7 @@ lemma IsLocalGalois.tame_inertia {P} [Monoid P] (f : inertiaGroup Γ A →* P) (
   (hP : ∀ g, f g ^ n = 1) : stabilizer _ y ≤ f.ker ∧ ∀ s, (IsPrimitiveRoot (s • y / y) n → ∀ g, ∃ i,
   f g = f s ^ i) ∧ ∀ q φ, IsFrob A q φ → ∃ h, f ⟨φ * s * φ⁻¹, h⟩ = f s ^ q := by
   obtain ⟨⟨⟩, ⟨M, l⟩⟩ := ne_zero_of_tame_root hn hy, @IsPGroup.exists_card_dvd_pow n _ _
-    (quotient_finite_of_isOpen _ hf) (⟨1, ·.ind' (by simp [← mk_pow, *])⟩), Fact.mk hf
+    (quotient_finite_of_isOpen _ hf) (⟨1, ·.ind (by simp [← mk_pow, *])⟩), Fact.mk hf
   use ?K, fun s ↦ have E g i (e : g.1 • y / y = (s.1 • y / y) ^ i) : f g = f s ^ i := (f.eq_iff.2
     (?K (by simp_all [mul_smul, ← inertia_pow_smul_div _ hn hy,
       Subgroup.smul_def]))).trans (map_pow ..)

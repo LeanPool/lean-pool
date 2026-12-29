@@ -130,10 +130,11 @@ lemma Filling.lintegral_classCutoff_eq_unipCovolume {E} [Field E] [CMType E] [St
       genIndex_pos c.out.1.det, genIndex_pos S.piBar
     simp_all [genIndex_natCast, ← sq, le_of_lt]
     grind
-  let m a := (b.toSquareBlockProp (IsFreeEntry ⟨a, ·⟩))ᵀ
+  let m a := (b.toBlock (IsFreeEntry ⟨a, ·⟩) (IsFreeEntry ⟨a, ·⟩))ᵀ
   have d a : (m a).det =
     b.det := by simp [b.twoBlockTriangular_det (IsFreeEntry ⟨a, ·⟩) (by simp [e]; omega), m,
-    (by simp [toSquareBlockProp, ← ext_iff, e] : b.toSquareBlockProp (¬IsFreeEntry ⟨a, ·⟩) = 1)]
+    (by simp [← ext_iff, e] :
+      b.toBlock (¬IsFreeEntry ⟨a, ·⟩) (¬IsFreeEntry ⟨a, ·⟩) = 1)]
   have B a l j : (m a *ᵥ l ∘ (↑)) j = (l ᵥ* b) j :=
     sum_of_injective _ Subtype.val_injective _ _ (by revert j; simp [e]; lia) (mul_comm _ <| l ·)
   choose F hF vF uF using fun a ↦ exists_fundamental_domain_classLattice (fun j v ↦

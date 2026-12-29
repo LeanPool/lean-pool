@@ -472,8 +472,8 @@ lemma IsWeakBaseChange.exists_attached_descent {ℓ} [ThePrime ℓ] [PadicIso �
   obtain ⟨hφ, o⟩ := isOpenEmbedding_galois_restrict (Γ' := Gal(Ω/L))
     (AlgEquiv.restrictScalarsHom E) (by simp), (QZChar.isOpen_ker _).inter (QZChar.isOpen_ker χ)
   refine (fun c ↦ ⟨o, fun h A ↦ ?_, r'.comp i, c, by simp⟩) ⟨hr'.1.comp (hφ.continuous_iff.2
-    continuous_subtype_val), (hr'.2.1.comp L.fixingSubgroupEquiv.toMonoidHom).comp _,
-    o.isOpenMap_subtype_val, (hr'.2.2.2 · · |>.and (eventually_mostFrobenii he'.2 fun y ↦
+    continuous_subtypeVal), (hr'.2.1.comp L.fixingSubgroupEquiv.toMonoidHom).comp _,
+    o.isOpenMap_subtypeVal, (hr'.2.2.2 · · |>.and (eventually_mostFrobenii he'.2 fun y ↦
     (· y.prime_q)) |> mostFrobenii_push hφ _ |>.mp (eventually_mostFrobenii
     (he.2.and ((finite_ramified o).and hs.1.cj.compl_mem_cofinite)) fun x ⟨y,
     I, z⟩ B s e ↦ x.isPlaceOver.exists_above.rec fun u ⟨a,

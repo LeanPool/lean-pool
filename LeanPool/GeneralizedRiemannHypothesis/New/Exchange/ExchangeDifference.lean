@@ -81,7 +81,7 @@ lemma exists_isEquivariantLift σ (hn : 2 ∣ card n) {v v'} (hv : IsRapidDatum 
       inv_inv, mul_inv_cancel_right,
       InvMemClass.coe_inv, OneMemClass.coe_one, map_one, circleChar_inv_apply, inv_one,
       Circle.coe_one, Subgroup.coe_mul,
-      SubmonoidClass.coe_pow, ContinuousMonoidHom.mul_apply, ContinuousMonoidHom.pow_apply,
+      SubmonoidClass.coe_pow, _root_.mul_apply, _root_.pow_apply,
       Circle.coe_mul,
       Circle.coe_inv, Circle.coe_pow, one_div, _root_.mul_inv_rev, Real.sqrt_one,
       Complex.ofReal_one, one_pow, div_one,
@@ -129,8 +129,8 @@ lemma exists_isEquivariantLift σ (hn : 2 ∣ card n) {v v'} (hv : IsRapidDatum 
       hk (one_mem (Kf E b))
     simp only [rankTwist, Prod.mk_one_one, Subgroup.coe_mul, InvMemClass.coe_inv,
     SubmonoidClass.coe_pow, detFin,
-      map_one, ContinuousMonoidHom.mul_apply, circleChar_inv_apply, inv_one,
-      ContinuousMonoidHom.pow_apply, one_pow,
+      map_one, _root_.mul_apply, circleChar_inv_apply, inv_one,
+      _root_.pow_apply, one_pow,
       mul_one, hk, upsilonU1_det_of_mem_Kf, inv_inv, one_mul, nu_det_of_mem_Kf, localChar_det,
       zpow_ofNat, pow_zero,
       OneMemClass.coe_one, Units.val_one, one_classical, map_zero, Matrix.map_one,
@@ -138,7 +138,7 @@ lemma exists_isEquivariantLift σ (hn : 2 ∣ card n) {v v'} (hv : IsRapidDatum 
       Matrix.mul_one] at fixed
     simp only [rankTwist, Prod.mk_one_one, Set.star_preimage, Subgroup.coe_mul,
     SubmonoidClass.coe_pow, detFin,
-      map_one, ContinuousMonoidHom.pow_apply, one_pow, mul_one, hk,
+      map_one, _root_.pow_apply, one_pow, mul_one, hk,
       upsilonU1_det_of_mem_Kf, inv_one, Circle.coe_one, OneMemClass.coe_one, Units.val_one,
       one_classical, coe_comp,
       Function.comp_apply, map_zero, Matrix.map_one, Matrix.one_mul, transpose_mul,

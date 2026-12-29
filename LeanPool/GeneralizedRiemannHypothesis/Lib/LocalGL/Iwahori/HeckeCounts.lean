@@ -143,7 +143,7 @@ private lemma existsUnique_inv_mul_mem_proIwahori {t : Fin N → (LocField w)ˣ}
     simp only [mul_assoc, _root_.mul_inv_rev, mul_inv_cancel_left]
     rw [← mul_assoc u⁻¹, mem_proIwahori_iff_of_unitriangular h_conj_tri]
     simp [Ψ, UnitriangularClasses, funext_iff, Ideal.Quotient.eq_zero_iff_dvd, diagGL,
-      inv_mul_le_iff₀, le_div_iff₀, zero_lt_iff, (Valuation.integer.integers v).dvd_iff_le,
+      inv_mul_le_iff₀, le_div_iff₀, pos_iff_ne_zero, (Valuation.integer.integers v).dvd_iff_le,
       Algebra.algebraMap_ofSubring]
   -- `Ψ` is injective: in each column compare the entries from the bottom up.
   have h_inj : Ψ.Injective := by
@@ -232,7 +232,7 @@ noncomputable def partialHecke r j := heckeFun ρ (Kw ..) ((partialCosets r j).i
   have H g k l o (p : k ∈ blockParahoric (· + 1 - m)) (h : g ∈ @partialCosets _ _ _ w N m j) :
     _ * l ∈ partialCosets m j := ⟨mul_mul_mem_basicDoubleCoset h.1 p.1 o, fun b a c ↦
     sum_mem fun i _ ↦ mul_mem (o.isIntMatrix_inv ..)
-    (sum_mem fun l _ ↦ (map_mul ..).trans_le (if e : _ then mul_le_one' (h.2 l i e)
+    (sum_mem fun l _ ↦ (map_mul ..).trans_le (if e : _ then mul_le_one (h.2 l i e)
     (p.1.isIntMatrix_inv ..) else by grw [h.1.2.1]; simp [← lt_mul_exp_iff_le]; grind [inv_mem p]))⟩
   obtain _ := H (k * g) k⁻¹ 1, H (g * k) 1 k⁻¹, H g k 1, H g 1; aesop
 
@@ -299,7 +299,7 @@ lemma partialHecke_hyperplane_count {W} [AddCommGroup W] [Module ℂ W] {ψ : V 
         ∀ u ∈ L, ∀ i : Fin N, i.val < level → u i = 0 := by
     let z : Matrix (Fin N) (Fin N) (LocField w) := diagonal fun i ↦ if i.val < level then 1 else 0
     have integral := v_mul_inv_le_one_iff (z := z) (transposeGL_mem_basicDoubleCoset.2 basic)
-    simpa [z, L, partialCosets, basic, IsConcreteLE.le_iff, funext_iff, mulVec_diagonal,
+    simpa [z, L, partialCosets, basic, le_iff_mem_imp_mem, funext_iff, mulVec_diagonal,
       apply_ite, diagonal_apply, ite_apply, ← transpose_nonsing_inv] using integral
   have zeroBelow := (residueEquivalence r).1 h
   rw [residueEquivalence (r + 1), filter_congr (q := (· ∈ L)) fun u _ ↦ by

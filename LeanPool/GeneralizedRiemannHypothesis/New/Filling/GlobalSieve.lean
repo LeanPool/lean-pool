@@ -72,7 +72,7 @@ lemma sum_frequencies_le [WeilData E]
     simp +contextual), mul_sum, ofReal_sum_of_nonneg, sum_le_sum fun y hy ↦ ?_]
   · have rankOne : 1 = (!![1; y] : Matrix (Fin 2) (Fin 1) E).rank := by
       apply le_antisymm
-      · rw [rank_eq_finrank_span_cols]
+      · rw [← finrank_span_range_col]
         apply Module.finrank_pos_iff_exists_ne_zero.mpr
         refine ⟨⟨_, Submodule.subset_span ⟨0, rfl⟩⟩, fun h ↦ ?_⟩
         have entry := congrArg (fun x => x.1 0) h
@@ -405,7 +405,7 @@ lemma sieve [WeilData E]
       mem_image_of_mem _ h, sum_image fun p _ q _ e ↦ funext fun j ↦ ?_]
     · simp_rw [@prod_range _ _ i, @prod_comm (Fin i), ← prod_mul_distrib]
       gcongr 3 <;> simp [m]
-      split <;> simp +contextual [denomIndex, relIndex_eq_one.2, IsConcreteLE.le_iff, div_nonneg, *]
+      split <;> simp +contextual [denomIndex, relIndex_eq_one.2, le_iff_mem_imp_mem, div_nonneg, *]
     simpa [m, prod_range_succ] using congr($e j / $(@Fin.cases i (fun k ↦ m p k = m q k) (by bound)
       (congrFun e) j.castSucc))) 𝔰.ϱ le_rfl U hU).trans_eq' (by congr! <;> ext <;> simp)).trans ?_
   dsimp [boundExponent, latticeExponent, normalizationExponent, degree]

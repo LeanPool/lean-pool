@@ -169,7 +169,7 @@ lemma Pairing.ScaledCupBounds.of_isSafe {e₁ e₂ e₃ c c'} x w x' (he : e₁ 
     simpa [Pairing.CupBounds, b, Function.comp_def, map_nsmul, ← nsmul_eq_mul] using this
   refine cup_mem_B2_of_restriction hj b cocycle (k.Γ'.isOpen_of_mem_nhds (u (·.2)))
     (zmodPowToUnits _ ∘ (r • κ)) ?_ ?_
-  · refine (isLocallyConstant_of_eventually_mul (.mono (continuousAt_subtype_val N) ?_)).continuous
+  · refine (isLocallyConstant_of_eventually_mul (.mono (continuousAt_subtypeVal N) ?_)).continuous
     rintro h ⟨⟨⟩, ⟨⟩, e₁, e₀⟩ _
     simpa [*, -h₀, ↓nsmul_quot_eq_zero, eq_neg_add_iff_add_eq, h₀ _ (by
       convert sub_mem (sub_mem e₀ e₁) (hκ h); simp +zetaDelta [*, -smul_smul]; abel)] using key _ h

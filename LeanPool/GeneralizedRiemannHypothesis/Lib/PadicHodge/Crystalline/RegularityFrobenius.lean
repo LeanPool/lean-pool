@@ -66,7 +66,7 @@ lemma exists_retraction :
   induction x with
   | tmul a t =>
     simp only [ψ, AlgebraTensorModule.curry_apply, baseChange_tmul, coe_comp,
-      LinearEquiv.coe_coe, Function.comp_apply, piRight_symm_apply, liftBaseChange_tmul,
+      LinearEquiv.coe_toLinearMap, Function.comp_apply, piRight_symm_apply, liftBaseChange_tmul,
       TensorProduct.curry_apply, LinearMap.coe_restrictScalars]
     erw [leftInverse_apply_of_inj (ker_eq_bot.2 (Flat.lTensor_preserves_injective_linearMap _
       (.of_ker _ (hi · ∘ congrFun)))) (1 ⊗ₜ _), ← tmul_eq_smul_one_tmul]
@@ -97,7 +97,7 @@ lemma le_of_fixed_mem_of_saturated {W W' : Submodule Bcris (ι →₀ Bcris)} (h
   ∀ w, b • w ∈ W → w ∈ W) (hW : ∀ v ∈ W, ∀ᶠ g in F, toGp g • v ∈ W) (H : ∀ w ∈ W, (∀ᶠ g in F,
   toGp g • w = w) → w ∈ W') : W ≤ W' := le_of_echelon 1 fun v hv n h ↦ (ne_iff.1 n).rec fun k n ↦
   (fontaine_regularity hF v n ((hW v hv).mono fun _ ↦ (h _ · (by aesop) k))).imp
-  (by simp; grind [Finsupp.smul_apply, smul_eq_mul, left_eq_mul₀, mul_eq_zero])
+  (by simp; grind [_root_.smul_apply, smul_eq_mul, left_eq_mul₀, mul_eq_zero])
 
 /-- Let j have open image and every set of F contain the preimage of a neighbourhood of 1. If
 the elements of B⊗T fixed by F-almost all g span B⊗T over B = `Bcris`, then B⊗T has a

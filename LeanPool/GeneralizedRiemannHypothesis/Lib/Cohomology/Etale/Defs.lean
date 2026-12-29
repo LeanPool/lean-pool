@@ -29,7 +29,7 @@ namespace GRH
 
 noncomputable section
 
-open CategoryTheory Functor AddCommGrpCat AddMonoidHom Function Abelian Ext FreeAbelianGroup
+open CategoryTheory Functor AddCommGrpCat AddMonoidHom Function Abelian Ext FreeAddCommGroup
 
 
 

@@ -85,7 +85,7 @@ lemma summable_and_norm_gaussianTheta_le (hc : ∀ n, ‖c n‖ ≤ 1) (ht : 0 <
   have H := hasSum_pnat_iff_hasSum_succ.2 ((hasSum_nat_add_iff' 1).2
     ((hasSum_geometric_of_abs_lt_one (by simpa : |rexp (-t) ^ 2| < 1)).mul_left 3))
   refine (fun b ↦ ⟨H.summable.of_norm_bounded b, (tsum_of_norm_bounded H b).trans ?_⟩) fun n ↦ ?_
-  · grw [norm_mul, hc, norm_real, norm_gaussianMonomial_le] <;> simp [← Real.exp_nat_mul, field,
+  · grw [norm_mul, hc, norm_real, norm_gaussianMonomial_le] <;> simp [← Real.exp_natCast_mul, field,
       ht.le]
   simp [t.exp_neg, field, *]; nlinarith [t.add_one_le_exp]
 
@@ -162,7 +162,7 @@ lemma gaussianTheta_poisson_summation (ht : 0 < t) :
     (by simp [invDFT_apply, χ.sum_eq_zero_of_ne_one h1]) (((hasSum_sum (s := ⊤) fun a _ ↦
     (h' a).mul_left (χ a)).div_const q).congr_fun fun n ↦ by
     simp_rw [invDFT_apply, ← zsmul_eq_mul', AddChar.map_zsmul_eq_zpow, stdAddChar_apply]
-    simp [toCircle_apply, ← exp_int_mul, Finset.sum_mul, -natCast_val, field]; grind)
+    simp [toCircle_apply, ← exp_intCast_mul, Finset.sum_mul, -natCast_val, field]; grind)
   simp_all [mul_left_comm, ← Finset.mul_sum, ← a, abs_of_pos, field]
 
 /-- Theta functional equation in absolute value: for j ≤ 1, primitive non-principal χ mod q with

@@ -64,7 +64,7 @@ lemma sphericalCompat_of_split {ℓ E a D} [ThePrime ℓ] [PadicIso ℓ] [Field 
     isOpen_localCongruence⟩ ⊓ offPartComap l.star_ne V ⊓ ⟨_, isOpen_Kf⟩
   let χ : K.1 →* _ := ϑ.comp (.mk' (⟨_, ·.2.1.1⟩) (by simp [Subtype.ext_iff]))
   have localContinuous : Continuous (fun x : K.1 ↦ atPlace v x.1) :=
-    (continuous_atPlace v).comp continuous_subtype_val
+    (continuous_atPlace v).comp continuous_subtypeVal
   have quiet : χ =ᶠ[nhds (1 : K.1)] 1 := by
     have opens := (isOpen_localCongruence (n := Fin a) (w := v) (m := 1)).preimage localContinuous
     have member : (fun x : K.1 ↦ atPlace v x.1) ⁻¹'
@@ -208,7 +208,7 @@ lemma avatarCompatAt_of_stablyUnram {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E} [Fie
     refine have T :=
         local_clauses_of_retract 1 _ (by simp) (by tauto) c Filter.univ_mem ?_ (one_mul 1)
       (this θ.baseChange hu (S u (k ▸ u.1.absNorm_mem)).star_ne).imp T.1 (.imp (T.2.1 (by simp))
-        fun c s m l t ↦ (c (.ofRingEquiv (·.2 ⟨_, a (inv_mem t.1)⟩)) m l (by rwa [k])).elim fun y
+        fun c s m l t ↦ (c (.ofCommutes _ (·.2 ⟨_, a (inv_mem t.1)⟩)) m l (by rwa [k])).elim fun y
         ⟨o, e, p⟩ ↦ ⟨_, by simp [v_localNorm (f := 1), *], (hu.localArtin_adeleNorm j).1 e,
       by simpa [← adeleNorm_locIdele] using! T.2.2 _ ⟨⟩ p⟩)
     simp only [Set.mem_univ, MonoidHom.coe_comp, Function.comp_apply,

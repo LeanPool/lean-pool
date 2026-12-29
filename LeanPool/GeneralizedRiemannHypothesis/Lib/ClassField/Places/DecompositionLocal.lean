@@ -200,8 +200,8 @@ lemma ramification_in_tower (U : Subgroup Γ) [O :
     (h'.decompGroup_spec U).2.1, FinPlace.q,
     h.ordRat_fixedFieldOf_decompGroup Γ, h'.ordRat_fixedFieldOf_decompGroup U,
     ← absNorm_pow_inertiaDeg v.1, Nat.pow_right_inj v.one_lt_q] at *
-  cases by simpa [*, h.ordRat_ofBase, ← v.valuation_liesOver L, ramificationIdx'_eq_ramificationIdx,
-    v.3] using (congrArg _ (ext (u := (ofBase Γ Ω (.ofMul π)).1)
+  cases by simpa [*, h.ordRat_ofBase, ← v.valuation_liesOver L, v.3]
+    using (congrArg _ (ext (u := (ofBase Γ Ω (.ofMul π)).1)
       (IsScalarTower.algebraMap_apply ..))).trans (h'.ordRat_ofBase (Γ := U) (π.map _))
   exact ⟨(by simp_all [U.subgroupOf_eq_top.2 ·]), q ▸ by tauto⟩
 

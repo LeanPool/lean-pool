@@ -50,7 +50,7 @@ lemma IsLatticeIn.span_eq_top_of_tame_pair {G n} [Group G] [Fintype n] {γ φ q 
   let τ : G →* End (ResidueField ↑O) (n → ResidueField ↑O) :=
     (toLinAlgEquiv'.toRingHom.comp (residue ↑O).mapMatrix).toMonoidHom.comp u
   obtain ⟨v, hv⟩ := ((hasEigenvalue_iff_isRoot_charpoly (τ γ) _).2 (by
-    erw [charpoly_toLin', charpoly_map]
+    erw [charpoly_mulVecLin, charpoly_map]
     have rootOverLattice : (u γ).charpoly.IsRoot ζ :=
       Polynomial.IsRoot.of_map (h.charpoly_eq_map γ ▸ hζ) (by simp)
     exact rootOverLattice.map (residue ↑O))).exists_hasEigenvector
@@ -79,7 +79,7 @@ lemma IsLatticeIn.span_eq_top_of_tame_pair {G n} [Group G] [Fintype n] {γ φ q 
     intro c relation p
     apply Fintype.linearIndependent_iff.1 independent c _ p
     ext a b
-    simpa [operators, e, basis, Matrix.stdBasis, Module.Basis.toMatrix_apply, Matrix.toLin'_apply,
+    simpa [operators, e, basis, Matrix.stdBasis, Module.Basis.toMatrix_apply,
       Matrix.mulVec_single_one, Matrix.col_apply] using
       congrFun relation ((equivFin n) b, (equivFin n) a)
   have determinant : IsUnit (basis.det matrices) := by

@@ -247,7 +247,7 @@ lemma exists_isAdmissibleComb_reducedVacuum : ∃ C : ℂ, ∀ ϑ y,
           have I : g ∈ localLevel _ {w | ↑ϑ.levelNorm ∉ w.1} := by simp_all [localLevel, ← e]
           exact isAdmissibleComb_weil_vacElem _ (mul_one _) (fun y hy ↦
             mulVec_eq_sum _ g.1.1 ▸ (weightedTranslations ..).sum_mem fun j _ i w h
-            ↦ by erw [mul_left_comm, map_mul]; exact mul_le_one' ((I w h).isIntMatrix ..) (add_mem
+            ↦ by erw [mul_left_comm, map_mul]; exact mul_le_one ((I w h).isIntMatrix ..) (add_mem
             hx (fun j w _ ↦ mem_Ô.1 (mul_mem (star_mem_Ô (coe_mem_Ô _)) (hy j)) w) j w h))
             (fun _ _ hl ↦ by simp [← Complex.mul_conj', ← finMultiplier_inv,
             Parameters.norm_finMultiplier_eq_one, localLevel_le_integralAbove_of_coprime hl I]) (by

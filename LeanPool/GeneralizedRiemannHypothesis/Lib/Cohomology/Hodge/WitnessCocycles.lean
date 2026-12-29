@@ -29,7 +29,7 @@ noncomputable section
 
 section
 
-open CategoryTheory NatTrans Function FreeAbelianGroup AddCommGrpCat ShortComplex QuotientAddGroup
+open CategoryTheory NatTrans Function FreeAddCommGroup AddCommGrpCat ShortComplex QuotientAddGroup
 variable {C} [Category C] {F M N : C ⥤ Ab} {Y : C ⥤ Type 1} (A : C) (α : M ⟶ N) (U : Subfunctor Y)
 
 /-- For maps s_A: Y(A) → F(A) natural in A, the morphism Z[Y] → F sending [y] to s_A(y). -/
@@ -100,7 +100,7 @@ end
 
 attribute [-simp] zsmul_eq_mul Even.neg_pow map_smul
 
-open CategoryTheory MonoidalCategory Abelian.Ext FreeAbelianGroup QuotientAddGroup Fin ShortComplex
+open CategoryTheory MonoidalCategory Abelian.Ext FreeAddCommGroup QuotientAddGroup Fin ShortComplex
   abCoker H freeAb
 variable {C} [Category C] {m n} {V L : C ⥤ _} (R : Subfunctor (V ⊗ L))
 
@@ -143,7 +143,7 @@ lemma proj_boundary_of_eq_zero {A t} : (∃ l, (t.1.1, l) ∈ R A) → π (bound
     rw [show boundary R 0 = freeAb.map (reindexWitness R (Fin.succAbove (0 : Fin 1))) by
       simp [boundary]]
     exact (freeAb.map_of _ _ witness).trans
-      (congrArg FreeAbelianGroup.of (Subtype.ext (Prod.ext rfl (Subsingleton.elim _ _))))
+      (congrArg FreeAddCommGroup.of (Subtype.ext (Prod.ext rfl (Subsingleton.elim _ _))))
 
 /-- Write C_m for the functor of free abelian groups on points with m witnesses for R, and ∂ for
 the alternating sum of omissions. Then 0 → C_{m+1}/∂C_{m+2} → C_m → C_m/∂C_{m+1} → 0, with
@@ -152,7 +152,7 @@ lemma shortExact_cokerBoundary : ∃ w, ShortExact ⟨cokerBoundary R m, π (bou
   refine shortExact_of_app ?_ (fun _ _ ↦ (eq_zero_iff _).trans (.symm exists_mk))
     (fun _ ↦ mk_surjective)
   intro A
-  let chains (n : ℕ) := FreeAbelianGroup ((witnessed R n).obj A)
+  let chains (n : ℕ) := FreeAddCommGroup ((witnessed R n).obj A)
   let differential (n : ℕ) : chains (n + 1) →+ chains n := ((boundary R n).app A).hom
   let prepend (n : ℕ) (t : (witnessed R n).obj A)
       (h : ∃ l, (t.1.1, l) ∈ R A) : (witnessed R (n + 1)).obj A :=
@@ -162,7 +162,7 @@ lemma shortExact_cokerBoundary : ∃ w, ShortExact ⟨cokerBoundary R m, π (bou
   have prepend_basis (n : ℕ) (t : (witnessed R n).obj A) (h : ∃ l, (t.1.1, l) ∈ R A) :
       c n (of t) = of (prepend n t h) := by
     change (lift fun u : (witnessed R n).obj A ↦ ∑ᶠ h, of (prepend n u h)) (of t) = _
-    rw [FreeAbelianGroup.lift_apply_of]
+    rw [FreeAddCommGroup.lift_apply_of]
     exact finsum_eq_single (fun p ↦ of (prepend n t p)) h fun p ne ↦
       (ne (Subsingleton.elim _ _)).elim
   have differential_basis (n : ℕ) (t : (witnessed R (n + 1)).obj A) :

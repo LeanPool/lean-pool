@@ -101,7 +101,7 @@ lemma Orbital.weyl_character_kTypeChar (hl : l.Injective) (hν : IsKDominant ε 
       coe_units_inv,
       scalar_apply,
       ← smul_one_eq_diagonal, map_smul, one_mul, smul_eq_mul, Subtype.forall,
-      LinearMap.flip_apply, LinearEquiv.coe_coe,
+      LinearMap.flip_apply, LinearEquiv.coe_toLinearMap,
       toBilin'_apply', vecMulVec_mulVec, weightMinors_unitary_inv, op_smul_eq_smul,
       dotProduct_smul, conj_mul',
       one_mulVec, by simpa using M 1, mul_one] at a d
@@ -259,7 +259,7 @@ private lemma kType_multiplicity_of_character_expansion [Nonempty n] [hg : l.Has
       ∑ i, (b i).1.1.1 (g⁻¹ * k) * conj ((b i).1.1.1 (g⁻¹ * k)) ∂haarK ε := by
     funext g
     have continuousCoeff : Continuous fun k : maxCompactU ε ↦ l.dsCoeff (g⁻¹ * k * g :) :=
-      continuous_dsCoeff l ((continuous_const.mul continuous_subtype_val).mul continuous_const)
+      continuous_dsCoeff l ((continuous_const.mul continuous_subtypeVal).mul continuous_const)
     change (∫ k : maxCompactU ε, l.dsCoeff (g⁻¹ * k * g :) * conj (ν.kTypeChar k) ∂haarK ε) = _
     rw [Orbital.integral_mul_conj_kTypeChar continuousCoeff]
     apply integral_congr_ae

@@ -112,8 +112,8 @@ lemma E_mem_filtration (h : ε a = ε b) : ρ.E a b y ∈ ρ.filtration ε x s :
   induction s generalizing y with
   | zero => grind [filtration, mem_sInf]
   | succ s ih =>
-    apply mem_comap.1 (IsConcreteLE.le_iff.1 (sup_le _ (iSup₂_le _)) hy) <;>
-      simp [IsConcreteLE.le_iff, ρ.apply_apply_eq_swap_add_bracket (single a b _),
+    apply mem_comap.1 (le_iff_mem_imp_mem.1 (sup_le _ (iSup₂_le _)) hy) <;>
+      simp [le_iff_mem_imp_mem, ρ.apply_apply_eq_swap_add_bracket (single a b _),
         map_single_mul_single] <;> aesop
 
 omit hy
@@ -218,7 +218,7 @@ lemma HCParam.IsKHighest.casimir_bound [hg : l.HasGap g] (hw : l.IsKHighest ρ (
     smul_smul, ← sum_smul, casimirKValue, Int.cast_sum, Pi.inf_apply, inf_Prop_eq, filter_and,
     filter_eq, ↓reduceIte, mem_filter, not_true_eq_false, and_false, not_false_eq_true,
     singleton_inter_of_notMem, sum_empty, mem_univ, sum_const_zero, ofReal_zero,
-    CStarModule.inner_op_smul_right, inner_self_eq_norm_sq_to_K, coe_algebraMap, ← ofReal_pow,
+    CStarModule.inner_smul_right, inner_self_eq_norm_sq_to_K, coe_algebraMap, ← ofReal_pow,
     ← add_mul, zero_add, add_re, add_im, im_sum]
   grw [sum_nonpos (by simp_all [sum_nonpos, Int.units_ne_iff_eq_neg])] at k
   simp_all only [zero_add, norm_pos_iff, ne_eq, not_false_eq_true, pow_succ_pos,

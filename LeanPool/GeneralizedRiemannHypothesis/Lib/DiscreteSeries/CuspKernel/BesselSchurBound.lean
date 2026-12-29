@@ -128,7 +128,7 @@ lemma lintegral_sq_convolve :
     J.integral_eq, integral_integral_swap k, inv_inv, inner_smul_right, inner_self_eq_norm_sq_to_K,
     Complex.coe_algebraMap, ← integral_conj, map_mul, RingHomCompTriple.comp_apply,
     RingHom.id_apply, inner_conj_symm] at *
-  simp only [f, convolve, mul_assoc, CStarModule.inner_op_smul_right, mul_smul, integral_smul,
+  simp only [f, convolve, mul_assoc, CStarModule.inner_smul_right, mul_smul, integral_smul,
     inner_smul_left, map_div₀, ← integral_conj, map_mul, RingHomCompTriple.comp_apply,
     RingHom.id_apply, Complex.mul_conj', Complex.conj_ofReal, inner_self_eq_norm_sq_to_K,
     Complex.coe_algebraMap, integral_const_mul, inv_mul_cancel_left, *] at e

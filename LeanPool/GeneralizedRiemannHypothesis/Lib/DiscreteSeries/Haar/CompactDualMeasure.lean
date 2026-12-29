@@ -324,7 +324,7 @@ lemma measurePreserving_haarU : MeasurePreserving φ := have c := .subtype_mk (b
 end
 
 instance : (@volume (U J) _).IsHaarMeasure := by
-  have : SigmaFinite (haarU J) := by apply_rules [(measurePreserving_subtype_coe
+  have : SigmaFinite (haarU J) := by apply_rules [(measurePreserving_subtypeVal
     _).sigmaFinite, measurableEmbedding_cayleyChart.sigmaFinite_map]; measurability
   have := exists_subset_measure_lt_top .univ (by
     rw [← lintegral_one, @lintegral_eq_cayleyChart _ _ J, setLIntegral_pos_iff, inter_eq_right.2]

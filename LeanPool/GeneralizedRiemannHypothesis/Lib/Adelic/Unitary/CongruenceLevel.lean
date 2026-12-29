@@ -202,7 +202,8 @@ lemma permGL_mem_intGL σ {O : Subring R} : permGL σ ∈ intGL n O := ⟨permGL
 lemma diagGL_mul_permGL (t : n → Rˣ) σ : diagGL t * permGL σ = permGL σ * diagGL (t ∘ σ) := by aesop
 
 attribute [local simp] Perm.inv_def BlockTriangular diagonal_apply Matrix.single transvection
-  PEquiv.mul_toMatrix_toPEquiv PEquiv.toMatrix_mul_apply Units.val_inj mem_intGL_iff_det zero_lt_iff
+  PEquiv.mul_toMatrix_toPEquiv PEquiv.toMatrix_mul_apply Units.val_inj mem_intGL_iff_det
+      pos_iff_ne_zero
 
 attribute [simp] Representation.inv_apply_eq_iff
 
@@ -219,7 +220,7 @@ instance : IsLocalRing 𝒪[F] := inferInstance
 @[local simp] lemma residue_eq_one_iff_lt {a} : residue 𝒪[F] a = 1 ↔ v (a.1 - 1) < 1 :=
   residue_eq_iff_valuation_sub_lt_one
 
-attribute [local grind .] Valuation.zero_iff mul_lt_of_lt_of_le_one one_pos zero_le zero_lt_iff
+attribute [local grind .] Valuation.zero_iff mul_lt_of_lt_of_le_one one_pos zero_le pos_iff_ne_zero
 
 variable {g : GL n F} [CompactSpace 𝒪[F]] (P : GL n F → Prop) [LinearOrder n]
 

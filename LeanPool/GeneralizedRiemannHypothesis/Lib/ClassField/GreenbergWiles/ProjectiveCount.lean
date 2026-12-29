@@ -27,12 +27,12 @@ private lemma coordinate_sum_eq_zero {ι J V : Type} [Fintype ι] [AddCommGroup 
     (weights : ι → ZMod l) (vectors : ι → V) (h : ∑ i, weights i • vectors i = 0) (k : J) :
     ∑ i, weights i * c.repr (τ (vectors i)) k = 0 := by
   let coordinate : V →+ ZMod l :=
-    (Finsupp.lapply (R := ZMod l) (M := ZMod l) k).toAddMonoidHom.comp
+    (FunLike.evalLinearMap (ZMod l) (J →₀ ZMod l) k).toAddMonoidHom.comp
       (c.repr.toLinearMap.toAddMonoidHom.comp τ)
   have mapCoordinate (w : V) (a : ZMod l) :
       coordinate (a • w) = a * c.repr (τ w) k := by
     change c.repr (τ (a • w)) k = _
-    rw [ZMod.map_smul, map_smul, Finsupp.smul_apply, smul_eq_mul]
+    rw [ZMod.map_smul, map_smul, _root_.smul_apply, smul_eq_mul]
   simp only [← mapCoordinate, ← map_sum, h, map_zero]
 
 private lemma card_along_cocycles {T J D : Type} [AddCommGroup T] [AddCommGroup J]
@@ -51,7 +51,7 @@ private lemma recover_symbol_factor {l : ℕ} [Fact l.Prime] {A B V : Type}
     (β : A →+ B) (f : A →+ V) (vanishes : ∀ y : A, β y = 0 → f y = 0) :
     ∃ v : B →ₗ[ZMod l] V, ∀ y : A, v (β y) = f y := by
   have descent : β.rangeRestrict.ker ≤ f.ker := by
-    simpa [ker_rangeRestrict, IsConcreteLE.le_iff] using vanishes
+    simpa [ker_rangeRestrict, le_iff_mem_imp_mem] using vanishes
   let v₀ : β.range →+ V := liftOfSurjective _ β.rangeRestrict_surjective ⟨f, descent⟩
   obtain ⟨v, hv⟩ := LinearMap.exists_extend (p := β.range.toZModSubmodule l) (v₀.toZModLinearMap l)
   refine ⟨v, fun y ↦ ?_⟩
@@ -109,12 +109,12 @@ lemma SplitPlaces.card_trivialised_of_isHigmanProjective {G K R ι} [Group G] [T
         add_zero, map_sum, ZMod.map_smul, β, map_zero,
         one_smul, zero_add]
       · exact sum_equiv (.prodCongr 1 (.mulRight g)) _ _ (by simp)
-      · exact g.ind' (sub_eq_zero.1 congr($(v.2) ·) |>.symm)⟩) fun _ _ ↦ by ext <;> simp
+      · exact g.ind (sub_eq_zero.1 congr($(v.2) ·) |>.symm)⟩) fun _ _ ↦ by ext <;> simp
   let r : V.trivialisedCocycles (PlaceAboveS N) I →+ j.ker := mk' (fun P ↦
     ⟨(P.1.2 ∘ γ, 0), by ext <;> simp [j, β, (R _ _ P.2).2]⟩) (by simp [Subtype.ext_iff])
   let f (P : r.ker) := @Quotient.lift _ _ (MulAction.orbitRel U.1.1 _) P.1.1.1 fun _ x ⟨g, e⟩ ↦ by
     simpa [← e, t, (R _ _ P.1.2).1 (congr($(P.2).1.1 ·))] using! (P.1.2.2.1 g x).symm
-  have H P (g : G) y : W g (f P y) = f P ((g : _ ⧸ U.1.1) • y) + P.1.1.2 g := y.ind' (P.1.2.2.1 g)
+  have H P (g : G) y : W g (f P y) = f P ((g : _ ⧸ U.1.1) • y) + P.1.1.2 g := y.ind (P.1.2.2.1 g)
   let p : r.ker →+ d.range := mk' (fun P ↦
     ⟨P.1.1.2, ∑ x, W x (τ (W x⁻¹ (f P (x • ⟦Classical.ofNonempty⟧)))),
     funext fun g ↦ sub_eq_of_eq_add' ((map_sum ..).trans (hτ (P.1.1.2 g) ▸ (sum_equiv (.mulLeft ↑g)
@@ -145,7 +145,7 @@ lemma SplitPlaces.card_trivialised_of_isHigmanProjective {G K R ι} [Group G] [T
   have := ofSurjective j hj
   have cardinality := (card_hom_lattice_eq_card_equivariant l hτ u v w).trans
     (@card_congr _ p.ker ⟨fun F ↦ ⟨⟨⟨⟨(F.1 ⟦·⟧), 0⟩, by fun_prop, by simp [o, ← F.2]; tauto⟩,
-      rfl⟩, rfl⟩, fun P ↦ ⟨f P, (·.ind' (by simp [H, Subtype.mk.inj P.2]))⟩,
+      rfl⟩, rfl⟩, fun P ↦ ⟨f P, (·.ind (by simp [H, Subtype.mk.inj P.2]))⟩,
       fun _ ↦ by ext ⟨⟩; rfl, by rintro ⟨⟨⟨⟨⟩⟩⟩, ⟨⟩⟩; rfl⟩)
   have onto : p.range = ⊤ := p.range_eq_top.2 fun ⟨_, m, rfl⟩ ↦
     ⟨⟨⟨⟨fun _ ↦ m, _⟩, (V.coboundary m).2.1,

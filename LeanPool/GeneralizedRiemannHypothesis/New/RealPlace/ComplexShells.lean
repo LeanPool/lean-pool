@@ -166,7 +166,7 @@ private lemma pairing_norm_product_le (hW : Place.IsBessel W 1)
     intro y
     change ‖⟪F x, v y⟫_ℂ‖ₑ ^ 2 ≤ ENNReal.ofReal (‖F x‖ * ‖v y‖) ^ 2
     rw [← ofReal_norm]
-    exact pow_le_pow_left' (ENNReal.ofReal_le_ofReal (norm_inner_le_norm _ _)) 2
+    exact pow_le_pow_left (ENNReal.ofReal_le_ofReal (norm_inner_le_norm _ _)) 2
   grw [pairingBound besselF, pairingBound hW, hε, hF.lintegral_sq_cut_le]
   ring_nf
   rfl

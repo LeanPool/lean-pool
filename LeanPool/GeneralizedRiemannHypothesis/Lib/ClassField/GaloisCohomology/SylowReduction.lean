@@ -98,7 +98,7 @@ lemma index_smul_eq_sum_const m : U.index • m = M.sum U fun _ ↦
 image of β in H²(U, M) is the restriction of α, then summing values over Γ/U sends β to
 [Γ:U]·α. -/
 lemma mapH2_sum_eq_index_smul β α : M.resH2 _ α = M.shapiroH2 U β → (M.sum _).mapH2 β =
-  U.index • α := α.ind' fun x (h : ⟦_⟧ = _) ↦ shapiroH2_injective U (a₁ :=
+  U.index • α := α.ind fun x (h : ⟦_⟧ = _) ↦ shapiroH2_injective U (a₁ :=
   (const ..).mapH2 ⟦x⟧) h ▸ .symm congr(⟦$(by ext; apply index_smul_eq_sum_const)⟧)
 
 lemma cyclicClass_corestrictH0 χ w {v : M.H0} (e : M.corestrictH0 U w = v) α (a : M.resH2 _ α =
@@ -176,10 +176,10 @@ def HoldsCorestrictions (Y' : AddSubgroup (Z1 (M.restrictTo U).ρ)) (Y : AddSubg
 
 omit [IsTopologicalGroup Γ] [CompactSpace Γ] in
 lemma resH2_swap {U V α} : (M.restrictTo V).resH2 (subgroupOf U V) (M.resH2 _ α) = 0 →
-  (M.restrictTo U).resH2 (V.subgroupOf U) (M.resH2 _ α) = 0 := α.ind' fun _ ↦ by
+  (M.restrictTo U).resH2 (V.subgroupOf U) (M.resH2 _ α) = 0 := α.ind fun _ ↦ by
     let swap : V.subgroupOf U →ₜ* U.subgroupOf V :=
       ⟨.mk' (fun g ↦ ⟨⟨_, g.2⟩, g.1.2⟩) (by simp),
-        ((continuous_subtype_val.comp continuous_subtype_val).subtype_mk _).subtype_mk _⟩
+        ((continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _).subtype_mk _⟩
     exact (pairMapH2 swap LinearMap.id (fun _ _ ↦ rfl)).congr_arg
 
 /-- Let α in H²(Γ, M) die on open normal W. Suppose that for open U ⊇ W and open normal V ⊇ W of

@@ -38,7 +38,7 @@ lemma exists_inf_trivialOn_le {H} (hH : H.IsOpen) : ∃ S : Finset _,
     Set.mem_iUnion, Set.mem_ofPred_eq, exists_prop, and_imp]
   use fun w _ ↦ (?_ ∘ @m (S \ {w, star w}) (Gf.exists_supportedOn_mul_trivialOn
     {w} · |>.rec ?_)) ?_ <;> grind [Gf.mem_trivialOn, Gf.mem_supportedOn,
-    Gf.atPlace_star_eq_one_iff, star_star, Subgroup.mem_inf, mul_mem, IsConcreteLE.le_iff]
+    Gf.atPlace_star_eq_one_iff, star_star, Subgroup.mem_inf, mul_mem, le_iff_mem_imp_mem]
 
 /-- A form f has Hecke polynomial P at a split place w if and only if K_w fixes f and there are
 scalars t_j with T_{w,j} f = t_j f for all j and P = Σ(−1)^j q_w^{j(j−1)/2} t_j X^{n−j}. -/

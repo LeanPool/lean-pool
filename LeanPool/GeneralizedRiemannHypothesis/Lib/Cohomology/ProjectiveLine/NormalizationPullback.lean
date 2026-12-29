@@ -527,7 +527,7 @@ lemma hasLineFormula_tiltTheory M [Algebra A ℂ_[ℓ]] ac : (tiltTheory A M ac)
   have originZero : origin ⟨true⟩ ≫ disc = 0 := by
     apply freeAb.hom_ext
     intro c y
-    change (disc.app c).hom (((origin ⟨true⟩).app c).hom (FreeAbelianGroup.of y)) = 0
+    change (disc.app c).hom (((origin ⟨true⟩).app c).hom (FreeAddCommGroup.of y)) = 0
     erw [freeAb.desc_of]
     change ((oneSub (charTwist χ <| cond ·.1 (NNRat.coeHom : ℚ≥0 →+ ℚ) (-NNRat.coeHom))).app c).hom
       (.of ⟨⟨true⟩, ⟨evalZero _⟩⟩) = 0
@@ -538,10 +538,10 @@ lemma hasLineFormula_tiltTheory M [Algebra A ℂ_[ℓ]] ac : (tiltTheory A M ac)
       (cocycle (genericTestOver A)).extension.f = gluing ≫ f := by
     apply freeAb.hom_ext
     rintro c ⟨⟨_ | _⟩, y⟩
-    · have origin : (gluing (𝟭 (CommAlg OFlat))).app c (FreeAbelianGroup.of ⟨⟨false⟩, y⟩) =
-          FreeAbelianGroup.of ⟨⟨false⟩, ⟨evalZero _ ≫ y.1⟩⟩ := freeAb.desc_of ..
+    · have origin : (gluing (𝟭 (CommAlg OFlat))).app c (FreeAddCommGroup.of ⟨⟨false⟩, y⟩) =
+          FreeAddCommGroup.of ⟨⟨false⟩, ⟨evalZero _ ≫ y.1⟩⟩ := freeAb.desc_of ..
       have projection : (projFirst (B := pointOrTorus)).app c
-          (FreeAbelianGroup.of ⟨⟨false⟩, y⟩) = 0 := freeAb.desc_of ..
+          (FreeAddCommGroup.of ⟨⟨false⟩, y⟩) = 0 := freeAb.desc_of ..
       change ((cocycle (genericTestOver A)).extension.f.app c).hom
         (((kummerSeq (genericTestOver A)).g.app c).hom
           (powerHom.app c ((projFirst (B := pointOrTorus)).app c (.of ⟨⟨false⟩, y⟩)))) =
@@ -569,7 +569,7 @@ lemma hasLineFormula_tiltTheory M [Algebra A ℂ_[ℓ]] ac : (tiltTheory A M ac)
         simpa using ⟨rfl, Units.mul_inv _⟩
       have frame : v + F c (0, X') = F c (X - 1, 1) :=
         Prod.ext (ULift.ext_iff.2 (smul_unimodularRow_inj row).1)
-          ((zero_add _).trans (congrArg FreeAbelianGroup.of (smul_unimodularRow_inj row).2))
+          ((zero_add _).trans (congrArg FreeAddCommGroup.of (smul_unimodularRow_inj row).2))
       change ((cocycle (genericTestOver A)).extension.f.app c).hom
         (((kummerSeq (genericTestOver A)).g.app c).hom
           (powerHom.app c ((projFirst (B := pointOrTorus)).app c (.of ⟨⟨true⟩, y⟩)))) =
@@ -867,7 +867,7 @@ lemma IsProperOver.isCohomDense_of_coincidences {Λ Y Z D s} (h : @IsProperOver 
     refine ⟨⋃ (i) (j ∈ ε i), I _ (P i _ y) (P j _ y), ∅, fun B f ↦ ?_⟩
     have pair (i j : J) : Z.map f ((P i).app R y) = Z.map f ((P j).app R y) ↔
         ∀ a ∈ I R ((P i).app R y) ((P j).app R y), f a = 0 :=
-      (hI R _ _ B f).trans IsConcreteLE.le_iff
+      (hI R _ _ B f).trans le_iff_mem_imp_mem
     aesop (add simp [V, pair])
   · let z : Y.obj (CommRingCat.of K) := Y.map (CommRingCat.ofHom O.subtype) y
     refine ⟨fun i ↦ {j | P i _ z = P j _ z}, ?_, fun i j hij ↦ ?_⟩
@@ -1161,7 +1161,7 @@ lemma isGood_principal_open a :
       IsLerayHirschBasis θ (freeAb E) → IsLerayHirschBasis θ (freeAb Y) := by
     as_aux_lemma =>
       have b c k : Function.Bijective ((freeAb.map u).app c) :=
-        (FreeAbelianGroup.equivOfEquiv (.ofBijective (u.app c) (h c k))).bijective
+        (FreeAddCommGroup.equivOfEquiv (.ofBijective (u.app c) (h c k))).bijective
       have source := (Theory.locallyConstant.isCohomDense_botLocus Q).isCohomEquiv_of_bijective_on b
       have target := δ.isCohomEquiv_of_bijective_on
         (α := (restrictAlong (testOfPoint A (projLinePow (Fin d)))).map (freeAb.map u))

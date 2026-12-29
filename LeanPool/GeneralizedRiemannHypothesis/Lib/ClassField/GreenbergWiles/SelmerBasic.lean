@@ -85,7 +85,7 @@ lemma selmerZ1.finite_unramified_cocycles [Finite V] {S} (hS : S.Finite := by to
     tauto)) fun z hz ↦ by
       refine ⟨mem_univ _, fun w ↦ ?_⟩
       exact hz.1.imp (fun continuous ↦
-        continuous.comp (continuous_subtype_val.comp continuous_subtype_val)) (by tauto)
+        continuous.comp (continuous_subtypeVal.comp continuous_subtypeVal)) (by tauto)
   exact (injOn_iff_map_eq_zero (F := _ →+ _) _ (Z1 V.ρ ⊓ .pi (inertiaAbove Sᶜ) ⊥)).2
     fun z ⟨c, n⟩ h ↦ funext ((cocycleKer V.ρ c.2
     ).mul_mem_cancel_left congr($h.1 ·) |>.1 (QZChar.eq_zero_of_unramified_off _ e ⟨(z ·),

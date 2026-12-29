@@ -130,14 +130,14 @@ instance HasGaussianIntegral.pi : HasGaussianIntegral (a * card ι) fun x : ι �
 /-- For a natural number l, real x ≥ 0 and real v: x^l ≤ l!·exp(lv + x·e^{−v}). -/
 lemma pow_le_exp_log_factorial_add (l : ℕ) (x : NNReal) v : x ^ l ≤ Real.exp (.log l.factorial + l *
   v + x / .exp v) := by grw [Real.exp_add, ← Real.pow_div_factorial_le_exp (_ / _), Real.exp_add,
-  Real.exp_log, Real.exp_nat_mul] <;> simp [field, div_pow, l.factorial_pos]
+  Real.exp_log, Real.exp_natCast_mul] <;> simp [field, div_pow, l.factorial_pos]
 
 open CStarAlgebra ComplexConjugate ComplexOrder MatrixOrder Norms.L2Operator Function
 variable {n m} [Fintype n] [Fintype m] {x b : Matrix n n ℂ} (y) {p} [@DecidablePred n p]
   {ε : n → _} (g : USign ε)
 
 /-- The principal minor of the complex matrix y on the set of indices satisfying the condition p. -/
-def principalMinor p [@DecidablePred n p] : ℂ := (toSquareBlockProp y p).det
+def principalMinor p [@DecidablePred n p] : ℂ := (toBlock y p p).det
 
 /-- A principal minor of size k of x has modulus at most ‖x‖^k (operator norm). -/
 lemma norm_principalMinor_le_pow : ‖principalMinor x p‖ ≤ ‖x‖ ^ Fintype.card {i // p i} := by
@@ -149,11 +149,11 @@ lemma norm_principalMinor_le_pow : ‖principalMinor x p‖ ≤ ‖x‖ ^ Fintyp
 
 attribute [local aesop 1%] congr
 
-attribute [local simp] Fintype.sum_eq_zero toSquareBlockProp
+attribute [local simp] Fintype.sum_eq_zero
 
 @[local simp low] lemma principalMinor_eq_det : principalMinor x p =
   (1 - diagonal (if p · then 1 else 0) * (1 - x)).det := by rw [twoBlockTriangular_det₀ _ p,
-  principalMinor, (_ : toSquareBlockProp _ (¬p ·) = 1)] <;> aesop
+  principalMinor, (_ : toBlock _ (¬p ·) (¬p ·) = 1)] <;> aesop
 
 lemma principalMinor_fromBlocks {y p} [@DecidablePred (n ⊕ m) p] :
   principalMinor (fromBlocks x 0 0 y) p = principalMinor x (p <| .inl
@@ -170,7 +170,7 @@ lemma jacobi_complementary_minor (hx : x.det ≠ 0) : principalMinor x⁻¹ p =
   principalMinor x (¬p ·) / x.det := by simp [field, ← det_mul, mul_sub, sub_mul]; aesop
 
 @[fun_prop] lemma continuous_principalMinor : Continuous (principalMinor · p) := by
-  simp only [principalMinor, toSquareBlockProp_def]
+  simp only [principalMinor, toBlock, submatrix]
   fun_prop
 
 lemma principalMinor_of_forall (h : ∀ i, p i) : principalMinor x p = x.det := by aesop
@@ -188,13 +188,9 @@ lemma principalMinor_of_forall_not (h : ∀ i, ¬p i) : principalMinor x p = 1 :
 satisfy Δ_p(xb) = Δ_p(x)Δ_p(b). -/
 lemma principalMinor_mul (h : ∀ i j k, p i → ¬p j → p k → x i j = 0 ∨ b j k = 0) :
   principalMinor (x * b) p = principalMinor x p * principalMinor b p := by
-  simp only [principalMinor, toSquareBlockProp_def, ← det_mul]
+  simp only [principalMinor, ← det_mul]
   congr 1
-  have blocks (x : Matrix n n ℂ) : (of fun i j : { a // p a } ↦ x i j) =
-      x.toBlock p p := by
-    ext i j
-    simp
-  rw [blocks, blocks, blocks, toBlock_mul_eq_add p p p]
+  rw [toBlock_mul_eq_add p p p]
   ext i k
   rw [Matrix.add_apply, add_eq_left, Matrix.mul_apply]
   apply Finset.sum_eq_zero

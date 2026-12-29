@@ -49,7 +49,8 @@ lemma mem_span_fixed {G Γ A V R} [Group G] [Group Γ] [L : Field A] [AddCommGro
     (fun q : _ ⧸ U.comap j ↦ (MulDistribMulAction.toMonoidHom A (j q.out)).domRestrict
     (FixedPoints.submonoid U A)) fun q r e ↦ Quotient.out_equiv_out.1 (QuotientGroup.leftRel_apply.2
     (h' (by simpa [mul_smul, inv_smul_eq_iff] using! congr($e ·).symm))))).ge ⟨⟩,
-  (QuotientGroup.mk_out_eq_mul (U.comap j) 1).rec (by aesop)⟩
+  have ⟨b, e⟩ := QuotientGroup.mk_out_eq_mul (U.comap j) 1
+  by simpa using (congrArg (τ · y) e).trans (h _ (by simpa using Subgroup.mem_comap.1 b.property))⟩
 
 /-- For a ring homomorphism f: K → R that need not preserve 1, the homomorphism of unit groups x
 ↦ 1 + f(x − 1). -/

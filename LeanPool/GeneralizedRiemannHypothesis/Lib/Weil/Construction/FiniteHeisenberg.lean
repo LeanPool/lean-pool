@@ -47,7 +47,7 @@ lemma psi₀_apply z : psi₀ E z = ψf E (algebraMap E _ j * α.1 * star α.1 *
 @[simp] lemma norm_psi₀ z : ‖psi₀ E z‖ = 1 := norm_coe _
 
 @[fun_prop] lemma continuous_psi₀ : Continuous (psi₀ E) :=
-  continuous_ψf.subtype_val.comp (continuous_const_mul _)
+  continuous_ψf.subtypeVal.comp (continuous_const_mul _)
 
 lemma psi₀_star z : psi₀ E (star z) = psi₀ E (-z) := by simp [psi₀, ψf_star (-_), mul_right_comm]
 

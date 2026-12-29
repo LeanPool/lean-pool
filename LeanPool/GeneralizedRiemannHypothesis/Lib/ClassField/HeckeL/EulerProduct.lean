@@ -383,7 +383,7 @@ lemma hasSum_eulerProd (χ : Ideal (𝓞 K) →* ℂ) (hχ : ∀ I, ‖χ I‖ �
   · exact (summable_absNorm_rpow hs).of_norm_bounded (by grw [norm_mul_le, hχ]; simp)
   · rw [prod_cons, inv_inv, mul_left_comm, one_sub_mul]
     use (H.sub (((mul_right_injective₀ v.3).hasSum_iff (by grind [dvd_def])).1 ((H.mul_left
-      _).congr_fun (by simp [Prime.dvd_mul, prime, natCast_mul_natCast_cpow,
+      _).congr_fun (by simp [Prime.dvd_mul, prime, natCast_mul_cpow,
       prime_dvd_prime_iff_eq]; grind [asIdeal_inj])))).congr_fun fun _ ↦ (sub_sub_self ..).symm
   · split
     · simp_all [← one_eq_top, (prime _).not_dvd_one]

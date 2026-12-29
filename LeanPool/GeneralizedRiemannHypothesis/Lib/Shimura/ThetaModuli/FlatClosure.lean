@@ -75,7 +75,7 @@ lemma IsSeparatingFamily.prod [IsLocallyNoetherian S] [Flat A.hom] [Flat B.hom] 
     (dense_iff_closure_eq.2 genericPoints.closure).mono fun x hx ↦
       smoothGeneric x (isField_stalk_of_closure_mem_irreducibleComponents A.left x hx)
   obtain _ := (j ≫ A.hom).smoothLocus_eq_top_iff.1 (by simp [j, ← j.preimage_smoothLocus_eq]),
-    @of_isDominant _ _ j ⟨denseSmooth.denseRange_val⟩ _
+    @of_isDominant _ _ j ⟨denseSmooth.denseRange_subtypeVal⟩ _
   use isReduced ((pullbackRightPullbackFstIso _ _ j).inv ≫ snd ..), (k.2.preimage (Hom.isOpenMap
     _)).induction (fun t ⟨w, a⟩ ↦ (by simpa [range_map, whiskerLeft_left] using ⟨_, a⟩ : t ∈ range
     (A ◁ y w).1).choose_spec ▸ map_mem_closure (by fun_prop) ((h w).2 _) fun _ ⟨q, o⟩ ↦ o ▸

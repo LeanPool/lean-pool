@@ -183,7 +183,7 @@ lemma TwistingData.finrank_excessCond_le_volume [CharP K T.p] (ha : a.1 + 1 = a'
         Function.eval,
         _root_.map_sum, expand_monomial, LinearMap.mulRight_apply, monomial_mul_monomial, mul_one,
         mem_sigma, mem_univ, OneMemClass.coe_one, map_one, AlgHom.one_apply,
-        MvPolynomial.mem_support_iff, AddMonoidAlgebra.coeff_sum, Finsupp.coe_finsetSum,
+        MvPolynomial.mem_support_iff, AddMonoidAlgebra.coeff_sum, FunLike.coe_sum,
         coeff_monomial, ne_eq, true_and, p]
       rw [Fintype.sum_eq_single u fun v n ↦ Finset.sum_eq_zero fun _ _ ↦ ite_eq_right fun e ↦ n (by
       ext x; simpa [γ, mod_eq_of_lt, -mul_ite] using congr($e x % m))]; simpa [m1.ne']⟩
@@ -310,7 +310,7 @@ lemma TwistingData.index_mul_finrank_excessCond_le [CharP K T.p] (ha : a.1 + 1 =
         simp only [Pi.smul_apply, smul_eq_mul, τ]
         grw [σ2 _, ← add_one_le_exp]
         simp
-        grind))))] <;> try simp only [mul_pow, ← exp_nat_mul, mul_div_assoc, Finset.card_univ,
+        grind))))] <;> try simp only [mul_pow, ← exp_natCast_mul, mul_div_assoc, Finset.card_univ,
           ZMod.card, ENNReal.toReal_pow, toReal_eNorm, norm_mul, norm_eq_abs, abs_exp, norm_div,
           norm_pow, RCLike.norm_natCast, card_coe, card_finsuppAntidiag_nat_eq_choose,
           Fintype.card_fin, succ_add_sub_one, ne_eq, ENNReal.pow_eq_top_iff, eNorm_ne_top,

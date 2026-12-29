@@ -165,7 +165,7 @@ private lemma exists_integralPlaceAt [WeilData E] (S : Filling E 𝔰)
   refine ⟨IntegralPlace.mk (toPlace :=
     ⟨.mkOfMulEqOne _ _ e, ν, ⟨⟨fun x ↦ (.ofReal (genIndex x))⁻¹, by simp⟩,
     by simp [↓map_mul, ENNReal.mul_inv, genIndex_eq_inv_prod_norm, Finset.prod_nonneg]⟩,
-    S.charOnPlaces T, 1, continuous_ψf.subtype_val.comp ((continuous_adeleOfLocal T).const_mul
+    S.charOnPlaces T, 1, continuous_ψf.subtypeVal.comp ((continuous_adeleOfLocal T).const_mul
     _), by
       simp only [MonoidHom.coe_mk, OneHom.coe_mk, measurable_inv_iff, genIndex_eq_inv_prod_norm]
       fun_prop, by simp [s], ⟨by fun_prop, sp'⟩, by

@@ -37,7 +37,7 @@ namespace TwistingData
 open MvPolynomial Matrix IsLocalRing Function Module PiTensorProduct Finset Fintype Kronecker Equiv
   ClassMean Ideal Pointwise MatMul
 attribute [local simp] dotProduct prod_prod_type prod_eq_zero_iff mul_sum sum_mul vecMul
-  sum_prod_type mulVec polyOfCoeffs Matrix.map IsConcreteLE.le_iff Submodule.mem_sup_left
+  sum_prod_type mulVec polyOfCoeffs Matrix.map le_iff_mem_imp_mem Submodule.mem_sup_left
 attribute [local simp ←] map_mul kroneckerPi_mul Matrix.mul_apply
 attribute [-simp] Matrix.one_apply _root_.map_inv
 attribute [local grind .] dvd_trans pow_dvd_pow dvd_mul_of_dvd_right
@@ -239,8 +239,8 @@ private lemma projector_pairing_mem {ℓ : ℕ} (ha : a + 1 = r.1)
     (T.pow_dvd_coeff_conj_frobOperator ha i hn hℓ g (by
       simp only [letterConj, Matrix.map, map, Function.comp_apply, RingHom.coe_comp,
         coe_units_inv, mul_assoc, conjSubst, linSubst, kroneckerMap_apply, transpose_apply, ←
-        C_mul', map_mul, sum_prod_type, aeval_eq_bind₁, bind₁_X_right, map_sum, algHom_C,
-        algebraMap_eq, rename_X, eval₂Hom_C_eq_bind₁, of_apply, RingHom.coe_coe, map_pow,
+        C_mul', map_mul, sum_prod_type, aeval_X, map_sum, algHom_C,
+        algebraMap_eq, rename_X, coe_aeval_eq_eval₂Hom, of_apply, RingHom.coe_coe, map_pow,
         MonoidHom.coe_mk, OneHom.coe_mk, inv_inv]
       ext s d
       congr 3
@@ -539,7 +539,8 @@ lemma hasType_twisted_hecke (hp : ¬IsUnit (T.p : O)) {r ℓ κ y z} (big : Heck
       LinearMap.range_comp, Submodule.map_sup, Submodule.map_pointwise_smul, LinearEquiv.range_comp,
       sup_le_iff, le_sup_right, and_true]
     refine le_sup_of_le_left fun | _, ⟨F, rfl⟩ => ⟨ε ((b ·.2) * F), ?_⟩
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe, mulVecBilin_apply,
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
+        mulVecBilin_apply,
       mulVec_mulVec, LinearMap.flip_apply, vecMulBilin_apply, vecMul_vecMul, hY]
     erw [hj, j']
     congr!

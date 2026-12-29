@@ -86,9 +86,9 @@ lemma exists_lift_ofAlgForm_eq_smul [CMType E] [Fintype n] [Fintype n'] {κ l l'
       ← dotProduct_smul]
     erw [schur_mulVec_weylEval hκ.1, ← dotProduct_mulVec, ← PolyRep.eval_toPoly]
     simp only [of_apply, permArray, apply_ite, mul_one, mul_zero, toPoly_weylEval, weylKernel,
-      rowSubst, MvPolynomial.aeval_eq_bind₁, highestPoly, tableauPoly, minor, Function.comp_apply,
+      rowSubst, highestPoly, tableauPoly, minor, Function.comp_apply,
       Finset.prod_const, Finset.card_univ, card_fin, map_prod, map_pow, AlgHom.map_det,
-      AlgHom.mapMatrix_apply, Matrix.map, MvPolynomial.bind₁_X_right, Fin.val_castLE,
+      AlgHom.mapMatrix_apply, Matrix.map, MvPolynomial.aeval_X, Fin.val_castLE,
       RingHom.map_det, RingHom.mapMatrix_apply, map_sum, MvPolynomial.smul_eval,
       MvPolynomial.eval_X, smul_eq_mul, jointHarmonic, UnitsInt.univ, zsmul_eq_mul, Pi.one_apply,
       Units.val_one, one_mul, true_and, ite_and, Finset.sum_ite_irrel, Finset.sum_const_zero,

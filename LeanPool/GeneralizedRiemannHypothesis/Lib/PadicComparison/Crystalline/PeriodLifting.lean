@@ -69,7 +69,8 @@ lemma koszulExact_pd_line {K} [CommRing K] [Algebra A K] (E : CrysTest A) [Algeb
   choose w hw using fun n ↦ show ∃ w, γ (y n.succ) = y n.succ - q • v * (y n + p • w) from
     ((pdIdeal _).add_mem (pdIdeal_le_comap C (⟨_,
     hy ·⟩)) (smul_mem _ X (pdIdeal_le_comap C E.2.p_mem_pdIdeal)) n.succ).elim fun P h ↦
-    (P.binomExpansion 0 s).rec fun k e ↦ ⟨-d • v * k, nsmul_right_injective n.succ.factorial_ne_zero
+    (P.binom_expansion 0 s).rec fun k e ↦ ⟨-d • v * k,
+        nsmul_right_injective n.succ.factorial_ne_zero
     (by
       linear_combination
         (norm := (simp only [factorial, succ_eq_add_one, nsmul_eq_mul, cast_mul, cast_add, cast_one,
@@ -142,7 +143,7 @@ lemma CoeffCompBij.periodAlg_of_almostCoeff {C C'} [Category C] [Category C'] {p
     ((assoc _ _ _ _ S _).symm ≪≫ₗ equivOfCompatibleSMul OFlat ..)).restrictScalars _
   let e b : P b →+ _ := ((E b).1 ∘ₗ (wittConstCoeff b).lTensor _).toAddMonoidHom
   let q : P ⋙ Q ⋙ forget₂ .. ⟶ almostCoeff _ ⋙ forget₂ .. := ⟨fun b ↦ ofHom (.comp
-    (QuotientAddGroup.lift _ (e b) (by simp [↓IsConcreteLE.le_iff,
+    (QuotientAddGroup.lift _ (e b) (by simp [↓le_iff_mem_imp_mem,
     ↓mem_toAddSubgroup, ↓nsmulRange.mem_span_pow_smul_top_iff, ← Nat.cast_smul_eq_nsmul OFlat]))
     (AdicCompletion.eval _ _ 1).toAddMonoidHom), fun _ _ f ↦ ConcreteCategory.coe_ext (map_ext
     _ (DFunLike.congr_fun (tmul_ext : (e _).comp (P.2 f).1.toAddMonoidHom = .comp _ (e _)) <| · 1))⟩

@@ -36,7 +36,7 @@ lemma mem_powers_card_of_isLinearMap_pow F {i} [Field F] [Finite F] [Algebra F k
   -- roots of a separable polynomial, and a finite `F`-space has a power of `q` elements.
   let P : F[X] := X ^ (Fintype.card F * i) - X
   have h_sep : P.Separable := galois_poly_separable (ringChar F) _ (dvd_mul_of_dvd_left
-    (ringChar.dvd (FiniteField.cast_card_eq_zero F)) i)
+    (ringChar.dvd (Nat.cast_card_eq_zero F)) i)
   -- `x ↦ x ^ i` sends `0` to `0`, so `i ≠ 0`, and `card F > 1`.
   have h_ne : Fintype.card F * i ≠ 0 ∧ Fintype.card F * i ≠ 1 := by
     simpa [one_lt_card.ne'] using h_lin.map_zero

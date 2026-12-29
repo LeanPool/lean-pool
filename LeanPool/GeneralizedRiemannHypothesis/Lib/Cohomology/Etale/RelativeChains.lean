@@ -25,7 +25,7 @@ seal CategoryTheory.Abelian.Ext CategoryTheory.Abelian.Ext.instAddCommGroup
   CategoryTheory.Abelian.Ext.mapExactFunctor
 
 open CategoryTheory ShortComplex Function MonoidalCategory AddCommGrpCat QuotientAddGroup
-  AddMonoidHom FreeAbelianGroup Fintype
+  AddMonoidHom FreeAddCommGroup Fintype
 
 
 variable {C} [Category C] {V V' V'' : C ⥤ Type 1} {F M N : AbFunctor C} (U : Subfunctor V)

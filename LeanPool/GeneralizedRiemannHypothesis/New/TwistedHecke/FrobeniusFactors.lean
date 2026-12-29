@@ -93,7 +93,7 @@ lemma frobOperator_mem G [IsRealFiltration G] (α : _ → _ → Fin k → ℝ) x
   T.frobOperator r ℓ n ψ β γ ∈ G (weight x (exponentOf β) - N * (n * (k * ((ℓ + 2) * u)))) :=
   antitone (by simp [← Finset.sum_mul, ← cast_sum, Monomials.degree_eq, ← degree_eq_sum,
   exponentOf]) (prod_mem_graded _ _ _ fun s _ ↦ (show _ ∈ gaussFiltration G (k * ((ℓ + 2) * u) - x
-  ⟨·, s⟩) 0 by simpa [linSubst, bind₁_monomial, X, smul_monomial] using
+  ⟨·, s⟩) 0 by simpa [linSubst, aeval_monomial, X, smul_monomial] using
   prod_pow_mem_graded _ 0 _ _ fun c _ ↦ sum_mem fun b _ ↦ monomial_mem_gaussFiltration (by
   simp only [Pi.zero_apply, ↓weight_single, deepIndicator, ite_mul, one_mul, neg_mul,
     one_smul, zero_sub, neg_sub, hx]

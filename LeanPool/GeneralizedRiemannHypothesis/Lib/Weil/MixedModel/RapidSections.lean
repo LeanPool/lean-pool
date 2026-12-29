@@ -64,7 +64,8 @@ lemma MixedModel.exists_section {ι ι'} [Fintype ι] [Fintype ι'] {ε : ι →
         h.slice_vac, smul_smul, ← mulVec_mulVec, mul_assoc, Complex.exp_neg, mul_left_comm]
       rfl
     · simp only [map_smul, id_eq, _root_.smul_apply, LinearMap.coe_toContinuousLinearMap',
-        WithLp.ofLp_smul, ofLp_toLpLin, toLin'_apply, ← mulVec_smul, Function.uncurry_apply_pair,
+        WithLp.ofLp_smul, ofLp_toLpLin, toLin'_apply', mulVecLin_apply, ← mulVec_smul,
+        Function.uncurry_apply_pair,
         (by simpa using h.slice_realHeisOp · 0 0 ·), realHeis, dotProduct, Pi.star_apply,
         RCLike.star_def, signMatrix_one, one_mulVec, ← sum_sub_distrib, Pi.smul_apply, smul_eq_mul,
         map_mul, map_neg, conj_ofReal, conj_I, mul_neg, Pi.add_apply, map_add, fourierChar,
@@ -77,7 +78,7 @@ lemma MixedModel.exists_section {ι ι'} [Fintype ι] [Fintype ι'] {ε : ι →
     have ⟨r', J'⟩ : (@volume (EuclideanSpace ℂ p)).HasTemperateGrowth := inferInstance
     have ⟨C, H⟩ :=
       exists_pow_mul_norm_fourier_le hc (r' + ⌈‖k‖⌉₊ * N) (by
-      simp only [principalMinor, toSquareBlockProp, det_classical, det_apply, toBlock_apply,
+      simp only [principalMinor, det_classical, det_apply, toBlock_apply,
         star_sum, star_smul, star_prod, RCLike.star_def, dotProduct, Pi.star_apply, d]
       fun_prop) hq fun _ ↦
       image_eq_zero_of_notMem_tsupport

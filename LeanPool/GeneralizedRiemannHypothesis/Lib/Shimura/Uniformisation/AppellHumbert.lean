@@ -150,7 +150,7 @@ private lemma isAppellHumbert_of_double_eq {V : Type*} [FinComplexSpace V] {L : 
 
 attribute [-simp] lift_left fst_left snd_left
 attribute [local simp] fieldEq DFunLike.ext_iff funext_iff exp_add norm_smul pow
-attribute [local simp ←] comp_left exp_nat_mul Pic.pull_picClass
+attribute [local simp ←] comp_left exp_natCast_mul Pic.pull_picClass
 
 /-- Appell–Humbert theorem: if V/L ≅ A(ℂ) is a uniformisation and N a projective embedding of A
 whose class is symmetric and satisfies the parallelogram law `Pic.ParallelogramLaw`, the coordinates

@@ -247,7 +247,7 @@ private lemma linkEnergy_fixingSet_le [WeilData E] (Sg : Finset (S.chosenPlaces 
           rw [← sub_nonneg]
           ring_nf
           positivity
-        · grw [add_comm, add_one_le_exp, ← Real.exp_nat_mul, S.f_le_b,
+        · grw [add_comm, add_one_le_exp, ← Real.exp_natCast_mul, S.f_le_b,
           Real.exp_bound' _ _ one_pos] <;>
           simp only [range_one, sum_singleton, pow_zero, Nat.factorial_zero, Nat.cast_one, ne_eq,
             one_ne_zero, not_false_eq_true, div_self, pow_one, Nat.factorial_one, mul_one, div_one,
@@ -601,7 +601,7 @@ private lemma trace_complement_le [WeilData E] {g} {ρ : Representation ℂ S.GR
     ext
     simp [← map_one piTensorElem, -map_one]
     ring
-  simp only [MonoidAlgebra.coeff_sub, Finsupp.coe_sub, Pi.sub_apply, mul_sum, @sum_comm (_ × _),
+  simp only [MonoidAlgebra.coeff_sub, FunLike.coe_sub, Pi.sub_apply, mul_sum, @sum_comm (_ × _),
     re_sum,
     columnDim, Nat.cast_mul, Fin.forall_fin_two, Fin.isValue,
     ↓@norm_sq_eq_re_inner ℂ, ↓pr G.one_sub, LinearMap.coe_comp, Function.comp_apply, map_sub,
@@ -617,7 +617,7 @@ private lemma trace_complement_le [WeilData E] {g} {ρ : Representation ℂ S.GR
     MonoidHom.coe_mulSingle, LinearMap.add_apply, LinearMap.coe_sum, LinearMap.coe_smul,
       Finset.sum_apply,
     Pi.smul_apply, CStarModule.inner_add_right, CStarModule.inner_sum_right,
-      CStarModule.inner_op_smul_right,
+      CStarModule.inner_smul_right,
     (by simpa using (hu · 1)), splitAmplitude, add_div, sum_add_distrib, sub_nonneg,
     ge_iff_le] at hb' k ⊢
   obtain ⟨hzero, hone⟩ := hb'

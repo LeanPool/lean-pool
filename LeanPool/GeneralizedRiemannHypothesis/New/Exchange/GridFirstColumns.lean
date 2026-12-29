@@ -73,11 +73,11 @@ lemma diagonalPeriodForm_formRep {j h g} u y φ : diagonalPeriodForm ϑ h g (for
   (formRep _ _ (U.block (D.gridDiagEquiv j) (u, 1)) φ) = diagonalPeriodForm ϑ h g y φ := by
   refine (congrArg _ (funext fun x ↦ ?_)).trans ((gridSpace ..).integral_comp_mul_right u
     (fun a b x ↦ ?_) (y.2.1.rec (φ.2.1.rec (by fun_prop)))).1
-  · simp only [ContinuousMap.one_apply, formRep_apply, Prod.mul_def, mul_one, one_mul,
+  · simp only [_root_.one_apply, formRep_apply, Prod.mul_def, mul_one, one_mul,
       ContinuousMap.coe_mk, mul_eq_mul_left_iff]
     erw [← (U.block _).map_mul]
     aesop
-  simp only [ContinuousMap.one_apply, one_mul, ContinuousMap.coe_mk]
+  simp only [_root_.one_apply, one_mul, ContinuousMap.coe_mk]
   rw [y.2.rat_mul _ b, ← one_mul (1, _), ← Prod.mk_mul_mk, map_mul, map_mul,
     mul_assoc, φ.2.rat_mul] <;> simp_all [gridSpace_diag h, mem_Γ_iff_range, Space.reindex,
     sum, ← map_inv, reindex_equiv (D.gridDiagEquiv j), -coe_units_inv, -RingHom.mem_range]
@@ -193,7 +193,7 @@ lemma gridPeriod_eq_endPeriod Λ g : ∃ β, ∀ x, D'.gridPeriod Λ x le_rfl g 
   choose β H using D'.endBranching.2.2 g
   use β * (∏ z, c z) * D'.levelIndex 1 true D'.m D'.m / D'.levelIndex 1 true 0 D'.m,
     fun _ ↦ congr(Λ _ fun S ↦ $(by
-    simp only [diagonalPeriodForm, periodPairing, ContinuousMap.one_apply, one_mul,
+    simp only [diagonalPeriodForm, periodPairing, _root_.one_apply, one_mul,
       ContinuousMap.coe_mk, map_smul, LinearMap.smul_apply, LinearMap.mk₂_apply, smul_eq_mul,
       univ_bool, mem_singleton, Bool.true_eq_false, not_false_eq_true, prod_insert,
       prod_singleton, LinearMap.compl₂_apply, mulVecBilin_apply, dotProductBilin_apply_apply,

@@ -307,7 +307,7 @@ lemma Tate.index_formula {B C} [AddCommGroup B] [AddCommGroup C] (s : B →ₗ[�
 
 /-- Let f : A → G and θ : A → C be homomorphisms of abelian groups, C divisible, H a subgroup of
 G. If θ is trivial on f⁻¹(H), some homomorphism χ : G → C kills H and has χ∘f = θ. -/
-lemma exists_monoidHom_extend {A G C} [CommGroup A] [CommGroup G] [CommGroup C] [d : DivisibleBy
+lemma exists_monoidHom_extend {A G C} [CommGroup A] [CommGroup G] [CommGroup C] [d : IsDivisibleBy
   (Additive C) ℤ] (f : A →* G) (θ : A →* C) H (h : ∀ a, f a ∈ H → θ a = 1) : ∃ χ : G →* C, H ≤
   χ.ker ∧ ∀ a, χ (f a) = θ a := (QZ.exists_extend ((mk' H).comp f).toAdditive θ.toAdditive
   (h · ∘ (eq_one_iff _).1)).elim (⟨_, ·.toMultiplicative.comap_ker _ |>.subst (le_comap_mk' ..), ·⟩)

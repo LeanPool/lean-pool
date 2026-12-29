@@ -105,7 +105,7 @@ lemma siegel_weil {E n m p} [Field E] [CMType E]
       choose Y hY hv using (reindex_equiv toLin').2.1.1
         (((D'.lᴴ * S.J).toLin'.domRestrict D'.lagrangian.1).exists_extend_of_notMem outside 0)
       have vanishes (i) : (Y * P.k) i ι = 0 := by
-        simpa [Matrix.mul_apply, Matrix.toLin'_apply, Matrix.mulVec, dotProduct] using congrFun hv i
+        simpa [Matrix.mul_apply, Matrix.mulVec, dotProduct] using congrFun hv i
       have frameIdentity : Y * D'.k = 1 := by
         rw [← D'.gram_lk]
         ext i j
@@ -113,7 +113,8 @@ lemma siegel_weil {E n m p} [Field E] [CMType E]
           ⟨Pi.single j 1, D'.k.mulVec_single_one j⟩
         have coefficient := congrFun (LinearMap.congr_fun hY ⟨D'.k.col j, column⟩) i
         simpa only [LinearMap.comp_apply, Submodule.subtype_apply, LinearMap.domRestrict_apply,
-          Matrix.toLin'_apply, Matrix.mulVec, dotProduct, Matrix.col_apply, Matrix.mul_apply]
+          Matrix.toLin'_apply', Matrix.mulVecLin_apply, Matrix.mulVec, dotProduct,
+          Matrix.col_apply, Matrix.mul_apply]
           using coefficient
       use (exists_zeroTerm_normalisedTorus_le T P D' (Y.map toAdele * S.x.1) ?_
         isCompact_singleton).elim fun _ h ↦

@@ -387,7 +387,7 @@ lemma exists_ball_family {ν} (o : ModuliPoint E D.Index ν) : ∃ f : AnalyticF
     have ⟨N, hY, hN⟩ := exists_roots_eq_erase (star μ) (e.conj (z.1.map (Φ v₀))ᴴᵀ.toLin')
       (by simp [*, ← star_mulVec, ← e.symm_apply_eq.1 he₀]) fun w ↦ by
       simpa [hμ, ← he (_ ᵥ* _), ← he (e.symm _), hu₀.ne', h₀] using hZ (e.symm (0, w)) u₀
-    erw [e.charpoly_conj, charpoly_toLin', z.1.charpoly_map (star _)] at hN
+    erw [e.charpoly_conj, charpoly_mulVecLin, z.1.charpoly_map (star _)] at hN
     let G a := fibreEnd (D := D) μ N z a
     let K := ballEnd (D := D) μ N z α
     refine ⟨K, .mono (((f.U.2.prod f.U.2).preimage (f := fun p ↦ ((K p).1, p.1))

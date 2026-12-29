@@ -44,7 +44,7 @@ lemma exists_enorm_le_mul_weightedNorm_of_sub N : ∃ C : NNReal, ∀ t (ℓ : @
     (l.trans_le (by bound)) _ _ fun y hy ↦ ?_)) (by grw [ℓ.le_opNorm, ← ·]; simp [field, mul_pow]))⟩
   convert ENNReal.toReal_mono (by finiteness) (le_mul_of_le_mul_left (norm_le_weightedNorm N h)
     (le_mul_of_le_mul_left (weightedNorm_realHeisOp_le N (u (y, y * Star.star z)) z)
-    (lt_of_pow_lt_pow_left' 2
+    (lt_of_pow_lt_pow_left 2
     ((@H (y, y * Star.star z) (by
       simp only [one_div, Metric.mem_closedBall, dist_zero_right, Prod.norm_mk, sup_le_iff]
       grw [norm_mul_le, hy, l]
@@ -129,7 +129,7 @@ attribute [local simp] mul_sum sum_mul C_eq_smul_one coeff_homogeneousComponent 
 noncomputable instance : Invertible (complexLinearPart u) :=
   invertibleOfIsUnitDet _ <| have := (realAction ε).7 u u
   by rw [twoBlockTriangular_det₀ _ (ε · = -1), (_ : _ * _ = realMultiplier u * principalMinor u
-    (¬ε · = -1)), U.principalMinor_compl] <;> aesop (add simp [toSquareBlockProp, principalMinor,
+    (¬ε · = -1)), U.principalMinor_compl] <;> aesop (add simp [principalMinor,
     realMultiplier, RingHom.map_det, realAction, (u.1.det_ne_zero)], 1% congr)
 
 omit [Fintype ι] in
@@ -193,45 +193,45 @@ lemma fockMatrixCoeff_eq_realInner {κ} {d : ι → κ} (hd : ∀ i j, d i ≠ d
     (modelInner_weilRep (realAction ε) u ..).trans (fockMatrixCoeff_X_mul u⁻¹ (by
     simp [↓U.coe_inv IsHermInvolution.mul_self, signMatrix]; tauto) 1 h))) ?_
   · simp_all only [ne_eq, Int.units_ne_iff_eq_neg, and_imp, Set.mem_ofPred_eq, fockMatrixCoeff,
-      linSubst, complexLinearPart, posProj, Pi.neg_apply, neg_eq_iff_eq_neg, aeval_eq_bind₁,
+      linSubst, complexLinearPart, posProj, Pi.neg_apply, neg_eq_iff_eq_neg,
       map_add, _root_.add_apply, implies_true]
     clear * -
     grind [_root_.GRH.pderiv_comm]
   · simp_all only [ne_eq, Int.units_ne_iff_eq_neg, and_imp, Set.mem_ofPred_eq, fockMatrixCoeff,
-      linSubst, complexLinearPart, posProj, Pi.neg_apply, neg_eq_iff_eq_neg, aeval_eq_bind₁,
+      linSubst, complexLinearPart, posProj, Pi.neg_apply, neg_eq_iff_eq_neg,
       map_zero, _root_.zero_apply, mul_zero, implies_true]
   · simp_all only [ne_eq, Int.units_ne_iff_eq_neg, and_imp, Set.mem_ofPred_eq, fockMatrixCoeff,
-      linSubst, complexLinearPart, posProj, Pi.neg_apply, neg_eq_iff_eq_neg, aeval_eq_bind₁,
+      linSubst, complexLinearPart, posProj, Pi.neg_apply, neg_eq_iff_eq_neg,
       map_smul, ContinuousLinearMap.map_smulₛₗ, _root_.smul_apply, implies_true, smul_eq_mul]
     clear * -
     grind [_root_.GRH.pderiv_comm]
   · simp_all only [ne_eq, fockMatrixCoeff, polyVector_one, modelInner_vacElem, linSubst,
-      complexLinearPart, posProj, Pi.neg_apply, neg_eq_iff_eq_neg, aeval_eq_bind₁, map_one,
+      complexLinearPart, posProj, Pi.neg_apply, neg_eq_iff_eq_neg, map_one,
       polyVector_apply, map_zero, eval_zero, realVac, star_zero, dotProduct_zero, neg_zero,
       zero_div, exp_zero, mul_one, Set.mem_ofPred_eq, map_add, Heisenberg.IsVacuum.add_apply]
     clear * -
     grind [_root_.GRH.pderiv_comm]
   · simp_all only [fockMatrixCoeff, polyVector_one, modelInner_vacElem, linSubst,
-      complexLinearPart, posProj, Pi.neg_apply, neg_eq_iff_eq_neg, aeval_eq_bind₁, map_one,
+      complexLinearPart, posProj, Pi.neg_apply, neg_eq_iff_eq_neg, map_one,
       polyVector_apply, map_zero, eval_zero, realVac, star_zero, dotProduct_zero, neg_zero,
       zero_div, exp_zero, mul_one, Set.mem_ofPred_eq, Heisenberg.IsVacuum.zero_apply, mul_zero]
   · simp_all only [fockMatrixCoeff, polyVector_one, modelInner_vacElem, linSubst,
-      complexLinearPart, posProj, Pi.neg_apply, neg_eq_iff_eq_neg, aeval_eq_bind₁, map_one,
+      complexLinearPart, posProj, Pi.neg_apply, neg_eq_iff_eq_neg, map_one,
       polyVector_apply, map_zero, eval_zero, realVac, star_zero, dotProduct_zero, neg_zero,
       zero_div, exp_zero, mul_one, Set.mem_ofPred_eq, map_smul, Heisenberg.IsVacuum.smul_apply,
       constantCoeff_smul, smul_eq_mul]
     clear * -
     grind [_root_.GRH.pderiv_comm]
   · simp_all only [fockMatrixCoeff, polyVector_one, modelInner_vacElem, linSubst,
-      complexLinearPart, posProj, Pi.neg_apply, neg_eq_iff_eq_neg, aeval_eq_bind₁, map_one,
+      complexLinearPart, posProj, Pi.neg_apply, neg_eq_iff_eq_neg, map_one,
       polyVector_apply, map_zero, eval_zero, realVac, star_zero, dotProduct_zero, neg_zero,
       zero_div, exp_zero, mul_one, Submodule.mem_mk, AddSubmonoid.mem_mk, AddSubsemigroup.mem_mk,
       Set.mem_ofPred_eq, realWeil_vacVector_zero]
   · simp_all only [ne_eq, Int.units_ne_iff_eq_neg, and_imp, Set.mem_ofPred_eq, fockMatrixCoeff,
-      linSubst, complexLinearPart, posProj, Pi.neg_apply, neg_eq_iff_eq_neg, aeval_eq_bind₁,
+      linSubst, complexLinearPart, posProj, Pi.neg_apply, neg_eq_iff_eq_neg,
       Submodule.mem_mk, AddSubmonoid.mem_mk, AddSubsemigroup.mem_mk, implies_true,
       fockMatrixCoeff_X_mul u hd, ↓← conjTranspose_nonsing_inv, conjTranspose_apply,
-      RCLike.star_def, map_mul, bind₁_X_right, sum_mul, Algebra.smul_mul_assoc, map_sum, map_smul,
+      RCLike.star_def, map_mul, aeval_X, sum_mul, Algebra.smul_mul_assoc, map_sum, map_smul,
       ContinuousLinearMap.map_smulₛₗ, sum_apply, _root_.smul_apply, realInner_X_mul, smul_eq_mul,
       mul_sum]
     clear * -

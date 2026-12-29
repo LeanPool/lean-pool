@@ -49,7 +49,7 @@ lemma Data.exists_isTidy_integral_eq_gridPeriod : ∃ Φ, (∀ ϑ, IsTidy (4 * D
     false ϑ D.nat_le_of_hasLogBound 0).1 one_ne_zero).1 _ _ ((LevelPlaces.ker_reductionK₀_eq _).ge
     (mem_levelOf.1 a).2)) g)))), (D.iotaPlus_adjoint_weightedChain _ ϑ .refl · |>.2 Ξ)
   simp +unfoldPartialApp only [mem_levelSpace, MonoidHom.one_comp, MonoidHom.one_apply, one_smul,
-    petersson, Pi.one_apply, diagonalPeriodForm, periodPairing, ContinuousMap.one_apply, one_mul,
+    petersson, Pi.one_apply, diagonalPeriodForm, periodPairing, _root_.one_apply, one_mul,
     pow_zero, Prod.mk_one_one, ContinuousMap.coe_mk, LinearMap.mk₂_apply, gridPeriod, map_smul,
     LinearMap.smul_apply, smul_eq_mul, coe_conjForm, RingHomCompTriple.comp_apply,
     RingHom.id_apply,

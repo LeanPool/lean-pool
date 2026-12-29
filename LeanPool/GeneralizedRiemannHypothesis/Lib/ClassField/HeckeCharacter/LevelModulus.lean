@@ -133,10 +133,10 @@ lemma fockPairing_polarisation (M : S →ₗ[ℂ] ℂ) {r} q K (h : ∀ u : Φ �
     M (aeval (algebraMap ℂ S ∘ x) $e)))
   simp only [map_sum, algebraTensorAlgEquiv_tmul, linSubst, ite_and, transpose_apply, of_apply,
     ite_smul, zero_smul, Fintype.sum_prod_type, sum_ite_irrel, sum_ite_eq, Finset.mem_univ,
-    ↓reduceIte, sum_const_zero, aeval_eq_bind₁, map_smul, LinearMap.coe_sum, LinearMap.coe_smul,
+    ↓reduceIte, sum_const_zero, map_smul, LinearMap.coe_sum, LinearMap.coe_smul,
     Finset.sum_apply, Pi.smul_apply, ← map_fockPairing, Algebra.algebraMap_eq_smul_one,
     smul_eq_mul, Algebra.mul_smul_comm, mul_one, aeval_eq_eval, eval_map, ← eval₂_comp,
-    ↓← fockPairing_linSubst, sum_ite_eq', aeval_bind₁, aeval_X, Function.comp_apply,
+    ↓← fockPairing_linSubst, sum_ite_eq', comp_aeval_apply, aeval_X, Function.comp_apply,
     Prod.mk.injEq, forall_and, forall_const] at *
   rw [← (sub_eq_zero.1 (funext fun x ↦ .trans ((eval_rename (Prod.rec .mk) ..).symm.trans
     (PolyRep.zariski_dense_unitary (x ⟨·, ·, ·⟩) _ fun u hu ↦ ?_) :) ?_) : ∑ i ∈ s, M i.1 • i.2 =

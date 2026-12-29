@@ -454,7 +454,7 @@ lemma openCellChart_jacobian {𝔰 : Shape} : ∃ e : _ ≃ₗ[ℝ] _, MeasurePr
     Prod.mk_sub_mk, sub_neg_eq_add, Equiv.prodAssoc_apply, mulLeftLinearMap_one,
     LinearMap.comp_id, mulRightLinearMap_apply, K, LinearMap.id_coe, id_eq,
     one_apply_eq_self, ContinuousLinearEquiv.toLinearEquiv_symm, LinearMap.coe_fst,
-    LinearEquiv.coe_coe, ContinuousLinearEquiv.coe_symm_toLinearEquiv,
+    LinearEquiv.coe_toLinearMap, ContinuousLinearEquiv.coe_symm_toLinearEquiv,
     ContinuousLinearEquiv.coe_toLinearEquiv, LinearMap.coe_inl, Prod.mk.injEq,
     mulRightLinearMap_mul, conjTranspose_mul, mulLeftLinearMap_mul, mulLeftLinearMap_apply]
   rotate_right

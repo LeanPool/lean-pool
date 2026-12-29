@@ -26,7 +26,7 @@ seal CategoryTheory.Abelian.Ext CategoryTheory.Abelian.Ext.instAddCommGroup
 
 noncomputable section
 
-open AddCommGrpCat CategoryTheory FreeAbelianGroup Ideal NeZero Polynomial TotalH TensorProduct
+open AddCommGrpCat CategoryTheory FreeAddCommGroup Ideal NeZero Polynomial TotalH TensorProduct
   Abelian
 
 
@@ -250,7 +250,7 @@ lemma projLine.smul_unimodularRow_inj {q q'} {a b : Bˣ} (h : a.1 • @unimodula
 
 /-- For f: B → B' and q in P¹(B), a chosen unit ε of B' such that the image under f of the row
 of q is ε times the row of f(q). -/
-def projLine.rowUnit := @FreeAbelianGroup.lift _ (Gm B') _ fun q :
+def projLine.rowUnit := @FreeAddCommGroup.lift _ (Gm B') _ fun q :
     projLine B ↦ ⟨(exists_unit_smul_unimodularRow (q.1.out.map f f)).choose⟩
 
 lemma projLine.unimodularRow_map : (unimodularRow q).map f f = (rowUnit f (.of q)).1.toMul.1 •

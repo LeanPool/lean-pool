@@ -53,7 +53,7 @@ lemma integral_theta_eq_lift₂ {κ e e' e'' O k k'} {a b : O → _} (hk :
       simp only [tripleWeil, pairChar, InvMemClass.coe_inv, ContinuousMonoidHom.coe_toMonoidHom,
         Prod.mk.eta, MonoidHom.coe_comp, Function.comp_apply, MonoidHom.coprod_apply,
         MonoidHom.coe_ofClass, map_mul, mul_assoc, SubmonoidClass.coe_pow,
-        ContinuousMonoidHom.pow_apply, map_pow, ContinuousLinearMap.comp_smulₛₗ,
+        _root_.pow_apply, map_pow, ContinuousLinearMap.comp_smulₛₗ,
         RingHom.id_apply, _root_.smul_apply, ContinuousLinearMap.comp_apply, θ_apply,
         smul_eq_mul, F]
       fun_prop)
@@ -74,7 +74,7 @@ lemma integral_theta_eq_lift₂ {κ e e' e'' O k k'} {a b : O → _} (hk :
     ← integral_const_mul, mul_assoc, i, implies_true, ↓strongIntegral_apply, ↓integral_prod_symm, L]
   congr!; rw [mul_rotate', mul_rotate, mul_rotate', mul_assoc, ← hz, arrowProduct_twistedPairWeil]
   simp [← p, ← q, arrowProduct, flipPoly, pairSign, MvPolynomial.rename_eq_aeval,
-    MvPolynomial.bind₁_bind₁]; rfl
+    MvPolynomial.comp_aeval_apply]; rfl
 
 /-- For a pair D there is one constant z such that, for generic P on U(V), the integral over
 [B] × [B'] of P(gt) times the two constant terms at T, T' equals z∫_{[U(X)]} P(gt) ∫_{[U(X')]}
@@ -133,7 +133,7 @@ lemma ArrowPair.integral_constTermAtT_mul (D : ArrowPair X'' q Y Y' Y'') : ∃ z
       splitting, zeroTerm_comp]; rfl⟩) (by
       simp only [tripleWeil, pairChar, InvMemClass.coe_inv, ContinuousMonoidHom.coe_toMonoidHom,
         MonoidHom.coe_comp, Function.comp_apply, MonoidHom.coprod_apply, MonoidHom.coe_ofClass,
-        map_mul, mul_assoc, SubmonoidClass.coe_pow, ContinuousMonoidHom.pow_apply, map_pow,
+        map_mul, mul_assoc, SubmonoidClass.coe_pow, _root_.pow_apply, map_pow,
         _root_.smul_apply, map_smul, θ_apply, smul_eq_mul]; fun_prop)
     (one_mul x ▸ by simp +contextual [↓theta_tripleWeil_rat_mul])
   rw [← θ_ϱ, ← zeroTerm_rho_iAdelic, ← zeroTerm_rho_kAdelic

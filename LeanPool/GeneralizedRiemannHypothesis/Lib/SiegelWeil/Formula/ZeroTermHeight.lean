@@ -71,7 +71,7 @@ def CompleteSplitting.lagrangian : Lagrangian S :=
 
 omit [WeilData E] in
 lemma Lagrangian.eq_of_le {L L' : Lagrangian S} : L.1 ≤ L' → L =
-  L' := by grind +extAll [IsConcreteLE.le_iff]
+  L' := by grind +extAll [le_iff_mem_imp_mem]
 
 /-- For a Lagrangian L of S, a chosen rank r and splitting S = lE^r ⊕ kE^r into dual isotropic
 frames l, k such that kE^r = L. -/
@@ -208,7 +208,7 @@ lemma norm_zeroTerm_parabolic_mul {E n m p} [Field E] [CMType E] [WeilData E] [F
 lemma norm_zeroTerm_vacElem_pos g : 0 < ‖P.lagrangian.zeroTerm T
   (splitWeil S T (g, 1) (vacElem _))‖ := by
   simp only [pairWeil, one_mul, pairChar_apply, SubmonoidClass.coe_pow,
-    ContinuousMonoidHom.pow_apply, Circle.coe_pow, OneMemClass.coe_one,
+    _root_.pow_apply, Circle.coe_pow, OneMemClass.coe_one,
     ContinuousMonoidHom.one_toFun, Circle.coe_one, inv_one, mul_one, MonoidHom.coe_mk,
     OneHom.coe_mk, map_one, one_pow, one_smul, zeroTerm_lagrangian_eq_theta, θ_apply,
     norm_pos_iff, ne_eq]; generalize P.homSource T = P,

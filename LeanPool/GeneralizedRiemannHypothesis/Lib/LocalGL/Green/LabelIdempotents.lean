@@ -93,7 +93,8 @@ lemma labelChar_mul_det [Algebra k K] {n} [Fintype n] {T} [IsFaithfulMulChar K T
   let w (x : SimClass k) : ℂ := θ (x.charpoly.aroots K).prod
   have h_det_eq : χ g.val.det = w (simClassOf g.val.toLin') := by
     rw [← thetaChar_charName T, RingHom.map_det, det_eq_prod_roots_charpoly,
-      RingHom.mapMatrix_apply, charpoly_map, ← charpoly_toLin', ← charpoly_simClassOf]
+      RingHom.mapMatrix_apply, charpoly_map, ← charpoly_mulVecLin, ← toLin'_apply',
+      ← charpoly_simClassOf]
   have h_w_mul {m : ℕ} {f : Module.End k (Fin m → k)} (W : StableSubspace f) :
       w (simClassOf f) = w (simClassOf W.endOnSub) * w (simClassOf W.endOnQuot) := by
     simp [w, ← charpoly_endOnSub_mul_endOnQuot _ W, aroots_mul,

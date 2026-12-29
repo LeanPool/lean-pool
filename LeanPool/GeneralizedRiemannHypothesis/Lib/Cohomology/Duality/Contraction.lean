@@ -657,7 +657,7 @@ def IdealFamily.constToZeros : abCoker (ℓ • 𝟙 (_root_.GRH.relFreeAb I.top
   fun _ u ↦ (eq_zero_iff _).2 fun _ f e ↦ congr(⟨$(funext (·.2.1.elim (eq_top_mono bot_le
   (e ▸ I.topLocus.2 f u.2)))), _⟩))) (relFreeAb.hom_ext fun c
   x ↦ congr(⟦$(by
-    change (oneLocConst (g := g)).app c (ℓ • (FreeAbelianGroup.of x : _)) = 0
+    change (oneLocConst (g := g)).app c (ℓ • (FreeAddCommGroup.of x : _)) = 0
     erw [map_nsmul]
     exact Theory.locallyConstant.killed _ _)⟧))
 
@@ -666,9 +666,9 @@ lemma IdealFamily.isCohomEquiv_constToZeros (e : Θ.F = locConstAlong g) (hF :
   HasZariskiDescent (ringOf (φ ⋙ g)) F') : IsCohomEquiv F' (φ.whiskerLeft I.constToZeros) :=
   have a c (n : ℤ) : I.constToZeros c ⟦n • relFreeAb.mk I.topLocus ⟨⟩⟧ = ⟦⟨.const _ n⟩⟧ :=
     by
-      change ⟦(oneLocConst (g := g)).app c (n • FreeAbelianGroup.of PUnit.unit)⟧ = _
+      change ⟦(oneLocConst (g := g)).app c (n • FreeAddCommGroup.of PUnit.unit)⟧ = _
       refine congrArg (⟦·⟧) ?_
-      show (oneLocConst (g := g)).app c (n • FreeAbelianGroup.of PUnit.unit) = _
+      show (oneLocConst (g := g)).app c (n • FreeAddCommGroup.of PUnit.unit) = _
       have generator : (oneLocConst (g := g)).app c (.of PUnit.unit) =
           ⟨LocallyConstant.const _ (1 : ZMod ℓ)⟩ := freeAb.desc_of ..
       erw [map_zsmul, generator, ← zsmul_one]

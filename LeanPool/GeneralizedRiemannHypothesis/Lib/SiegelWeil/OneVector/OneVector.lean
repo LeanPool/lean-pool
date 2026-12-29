@@ -135,7 +135,8 @@ private lemma oneVector_coset_mem {E κ : Type} [Field E] [CMType E] [WeilData E
   use c⁻¹ • ϱ _ (D.lAdelic *ᵥ (0, -z ·.1)) (ω _ g (vacElem _)); ext x
   simp [x.one_mul ▸ sourceTerm_eq_mixedTerm _ (stdSpace ..) x, D, *,
     vacElem_apply_eq_prod_lineTheta, γ, vacuumFn, GRH.mem_integralBox, matToVec,
-    apply_ite norm, mul_assoc, sub_eq_add_neg, mul_pow, ne_of_gt, ← ofReal_pow, ← Real.exp_nat_mul,
+    apply_ite norm, mul_assoc, sub_eq_add_neg, mul_pow, ne_of_gt, ← ofReal_pow, ←
+        Real.exp_natCast_mul,
     dotProduct, @sum_comm _ _ κ, sum_prod_type, Unique.forall_iff]
   split <;> simp
 

@@ -27,7 +27,8 @@ variable (k N) (W R R' : Type) [CommRing W] [IsLocalRing W] [CommRing R] [CommRi
   (φ : R →+* R')
 attribute [local simp ←] prod_pow_eq_pow_sum add_assoc coeff_map Quotient.eq_zero_iff_dvd
 attribute [local simp] polyOfCoeffs exponentOf Finsupp.weight_eq_sum prod_prod_type_right
-  Fintype.prod_ite_zero prod_univ_sum sum_prod_type_right diagonal_apply linSubst_mul map_bind₁
+  Fintype.prod_ite_zero prod_univ_sum sum_prod_type_right diagonal_apply linSubst_mul
+      map_aeval_eq_aeval_map_map
   AlgHom.ext_iff smul_eq_C_mul
 
 /-- For natural r, the labelling of indices b in {0,…,k−1} equal to 0 if b < r and 1 otherwise. -/
@@ -151,7 +152,7 @@ lemma polyAction_X : T.polyAction g (X x) = ∑ b,
 
 lemma diagonal_pow_depth (x : R) : diagonal (x ^ T.depth k n r ·) = kroneckerPi fun s ↦
   symPowMatrix n (diagonal (n := Fin k) (x ^ T.deepIndicator r ⟨·, s⟩)) := by ext; simp [apply_ite,
-  -aeval_eq_bind₁, aeval_monomial, C_mul_X_eq_monomial, monomial_pow, ← monomial_sum_prod]; grind
+  aeval_monomial, C_mul_X_eq_monomial, monomial_pow, ← monomial_sum_prod]; grind
 
 /-- For a coefficient vector F, g sends ∑_β F(β) x^β to ∑_β (ρ(g)F)(β) x^β: the matrix ρ(g) =
 `TwistingData.letterRep` n g represents the action on forms of degree n in each letter. -/

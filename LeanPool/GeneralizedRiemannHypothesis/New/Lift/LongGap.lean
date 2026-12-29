@@ -508,8 +508,8 @@ lemma exists_comb_of_jumpMultiplicity_le {p} [ThePrime p] [Γ : GroupOverGp p] {
       have row := congr($(z.sum_repr ⟨_, Pi.single m 1, rfl⟩).1 l).symm
       rw [map_sub, map_sum, sub_eq_zero]
       simp only [Algebra.smul_def, map_mul, thetaBdR_ainf]
-      simp only [Matrix.toLin'_apply, Matrix.mulVec_single_one, Matrix.col_apply,
-        Matrix.of_apply, Submodule.coe_sum, Submodule.coe_smul, Finset.sum_apply,
+      simp only [Matrix.toLin'_apply', Matrix.mulVecLin_apply, Matrix.mulVec_single_one,
+        Matrix.col_apply, Matrix.of_apply, Submodule.coe_sum, Submodule.coe_smul, Finset.sum_apply,
         Pi.smul_apply, smul_eq_mul, ← z.coord_apply] at row
       rw [row]
       refine sum_congr rfl fun j _ ↦ ?_

@@ -165,7 +165,7 @@ p and every split w with w, wBar not among the chosen places over g, the lift ι
 trivial twist has eigensystem F_w at w. -/
 lemma Data.exists_isSphericalWith_iota p : ∃ F : _ → _, ∀ y ∈ D.eigenPart _ p,
   ∀ w (h : D.IsSplitOffLevel w), IsSphericalWith (rightRegular ..) h.1 (F w) (D.ι .one y).1 := by
-  simp only [ι, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+  simp only [ι, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
     isSphericalWith_toAlgForm_iff]
   rw [← val_last D.m]
   induction last _ using Fin.induction with

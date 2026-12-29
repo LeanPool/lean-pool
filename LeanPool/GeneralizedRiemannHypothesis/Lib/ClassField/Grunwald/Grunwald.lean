@@ -46,8 +46,8 @@ lemma grunwald [NumberField.IsTotallyComplex E] {p S} (hp : p.Prime) (hS : Set.F
   let R q := (powMonoidHom p).range.comap (ideleAt (v q))
   obtain ⟨_, θ, k, hB⟩ := N.finiteIndex_iff.2 (index_range_pow_eq
     (mod_cast @cokerKerIndex_eq_pow_finrank _ _ _ _ (SUnit.dirichlet_unit_theorem f).1)).1,
-    exists_monoidHom_extend (d := by exact instDivisibleByQZInt) (idelesUnitOff T ⊓ iInf R).subtype
-    (ψ.domRestrict _) principalIdele.range (by
+    exists_monoidHom_extend (d := by exact instIsDivisibleByQZInt)
+    (idelesUnitOff T ⊓ iInf R).subtype (ψ.domRestrict _) principalIdele.range (by
     simp only [ne_eq, subtype_apply, MonoidHom.mem_range, MonoidHom.domRestrict_apply,
       forall_exists_index, Subtype.forall, mem_inf, mem_idelesUnitOff, mem_iInf, and_imp]
     rintro _ a b x ⟨⟩

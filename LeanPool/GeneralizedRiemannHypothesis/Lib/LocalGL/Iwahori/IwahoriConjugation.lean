@@ -24,7 +24,7 @@ namespace GRH
 open Matrix WithZero Valued GeneralLinearGroup DoubleCoset Filter
 
 
-attribute [local simp] zero_lt_iff mul_assoc zpow_ne_zero _root_.zpow_add mem_proIwahori
+attribute [local simp] pos_iff_ne_zero mul_assoc zpow_ne_zero _root_.zpow_add mem_proIwahori
 attribute [local simp ←] map_zpow
 variable {F F' N} [Field F] [Valued F ℤᵐ⁰] [Field F'] [Valued F' ℤᵐ⁰]
   {g : GL (Fin N) F} {t : Fin N → Fˣ} (ht : StrictMono (v <| t · |>.1))

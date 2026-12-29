@@ -86,7 +86,7 @@ lemma mem_levelGU_of_local {g} (a : g ∈ GU ..) (b : g ∈ intGL n (Ô E)) (H :
 
 lemma isOpen_comap_conjAtSplit (h₀ : 𝔑 ≠ 0) : IsOpen ((levelGU n 𝔑).comap (conjAtSplit
   w)).carrier := .and (by simp) ((isOpen_congruenceGL_span h₀).preimage (.of_coeHom_comp
-  (Units.continuous_coe_inv.comp (continuous_atSplit w.2).subtype_val).matrix_transpose))
+  (Units.continuous_coe_inv.comp (continuous_atSplit w.2).subtypeVal).matrix_transpose))
 
 /-- Let w be split, 𝔑 ∉ wBar, κ ∈ K(𝔑). Then c', the unitary element equal to κ at w and 1 away
 from w, wBar, lies in K(𝔑), and c'⁻¹κ commutes with the whole image of `conjAtSplit` at w. -/
@@ -141,7 +141,7 @@ lemma heckeIsogeny_mem_GUPlus w U : heckeIsogeny w U ∈ GUPlus E n := have ⟨h
       (.mul (by simpa [ht] using! L (transposeGL (basicCosetRep U)) 1) (.isInt_conjTranspose (L _ _
       ((adeleMap_mem_Ohat _).2 (pow_mem (adeleNorm_mem_Ohat (by simp +contextual +decide [mem_Ô,
       ← and_forall_ne w.1])) _)) (by simpa [mul_comm (exp _), inv_def, hd, mul_pow,
-      mul_assoc] using! (mul_le_one' (pow_le_one' (v_uniformizer_inv_mul_le_one_iff.2 (by
+      mul_assoc] using! (mul_le_one (pow_le_one (v_uniformizer_inv_mul_le_one_iff.2 (by
       erw [(isEquiv_comap_locMap _ rfl).lt_one_iff_lt_one, ← toNormedField.norm_lt_one_iff,
         norm_localNorm]
       simp +decide)) _) <| (IsIntMatrix.isInt_transpose (R := (LocInt _).1) ht).adjugate · ·)))))

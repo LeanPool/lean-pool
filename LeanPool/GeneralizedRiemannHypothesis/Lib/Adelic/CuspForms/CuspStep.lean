@@ -172,7 +172,7 @@ lemma _root_.GRH.Space.IsForm.norm_le_of_firstMinimum_lt (hF : V.IsForm e F) (he
     simpa only [X, transpose_transpose] using
       rank_truncated_rows σ (fun o ↦ (Z o).1) Y (fun _ ↦ rfl) f (I f) k
   have ⟨e, b, hb⟩ := exists_mul_add_mul_eq (x := (X i)ᴴ * W.J) (y :=
-    X i.rev) (eq_of_le_of_finrank_le (by simp [L, IsConcreteLE.le_iff]) (by
+    X i.rev) (eq_of_le_of_finrank_le (by simp [L, le_iff_mem_imp_mem]) (by
     simpa [Nat.sub_add_cancel i.is_le, ↓← isUnit_iff_isUnit_det,
       ↓← card_sub_rank] using! add_le_add (R 1 i.rev) (R starRingAut i))).ge
   let A k := W.x⁻¹.1 * (X k).map toAdele

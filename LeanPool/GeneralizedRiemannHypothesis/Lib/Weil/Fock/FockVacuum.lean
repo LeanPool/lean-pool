@@ -80,7 +80,7 @@ instance isVacuum_realVac :
 
 lemma exists_norm_eval_le_exp : ∃ k C, ∀ l, ‖eval l P‖ ≤ |C| * .exp ((k : ℕ) * ‖l‖) :=
   ⟨_, _, fun l ↦ by
-  grw [eval_eq', norm_sum_le, ← le_abs_self, ‖l‖.exp_nat_mul, sum_mul]
+  grw [eval_eq', norm_sum_le, ← le_abs_self, ‖l‖.exp_natCast_mul, sum_mul]
   · simp only [Complex.norm_mul, norm_prod, norm_pow]
     grw [norm_le_pi_norm l, ‖l‖.le_exp_log, Real.log_le_self, P.monomial_le_degreeOf,
       prod_pow_eq_pow_sum] <;> bound⟩

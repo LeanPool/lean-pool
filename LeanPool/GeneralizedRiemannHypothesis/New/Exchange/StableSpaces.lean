@@ -54,7 +54,7 @@ lemma partner_mem_of_stdColDatum {p x s} (hp : p ∈ P) (hx : IsIntMatrix O x) (
   let d : GL n F := V.ϖ⁻¹ ^ c • .mk'' (1 - x * (s - V.ϖ ^ c • s))
     (by simp [↓det_one_sub_mul_comm x, *])
   have continuousCoe : Continuous (fun k : intGL n V.O ↦ (k : GL n F)) :=
-    continuous_subtype_val
+    continuous_subtypeVal
   have continuousInverse : Continuous (fun k : intGL n V.O ↦ (k.1.2 : Matrix n n F)) :=
     Units.continuous_val.comp continuousCoe.inv
   have L := isLocallyConstant_curry (Γ := intGL n O) (hS hp) (d.1 * ·.1.1 * ·)

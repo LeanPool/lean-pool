@@ -331,7 +331,8 @@ lemma IsPencil.length_le_of_unseen_class [PadicIntegerRing O ℓ] {i S L γ β} 
       (r₂ _ <| idOrConjInv_mem_inertiaAbove (τ := ·) a · (by simp [*]) ·)])
     have conj_tame := tame_generator_conj_inv a l
     simp only [Prod.smul_mk, nsmul_eq_mul, Prod.mk.injEq, evalConjPair, idOrConjInv, cond_eq_ite,
-      LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, EmbeddingLike.apply_eq_iff_eq,
+      LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
+          EmbeddingLike.apply_eq_iff_eq,
       @funext_iff Bool, LinearMap.funLeft_apply, Bool.forall_bool, Bool.false_eq_true,
       ↓reduceIte, cocycle_apply_inv Y, one_classical, I, v'] at e e'
     simpa [← e, e', add_neg_eq_zero] using (R _ w.2).2.2 ![P, star P] ![c.place,

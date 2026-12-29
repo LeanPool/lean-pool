@@ -161,7 +161,7 @@ lemma isOfFinOrder_level_char k : IsOfFinOrder (χ.comp (levelOf.reduction ..) k
 variable {E n : Type} [Field E] [NumberField E] [IsCMField E] [Fintype n] {S : LevelPlaces E}
   {H : Subgroup (∀ i, GL n (ResField (S.placeAt i)))} {χ : H →* ℂ} in
 instance : Fact (χ.comp (levelOf.reduction _ H) =ᶠ[nhds 1] 1) := ⟨.mono ((isOpen_levelOf (w :=
-  S.placeAt) (H := ⊥)).preimage continuous_subtype_val |>.mem_nhds (by simp)) fun k h ↦ by
+  S.placeAt) (H := ⊥)).preimage continuous_subtypeVal |>.mem_nhds (by simp)) fun k h ↦ by
   simp [show levelOf.reduction _ _ k = 1 from Subtype.ext (mem_levelOf.1 h).2]⟩
 
 /-- Let φ, B be forms, σ ∈ Aut ℂ, p a permutation of the infinite places carrying the weight of φ to
@@ -251,7 +251,7 @@ include hz
 /-- Hadamard's inequality: k forms of squared norm at most e^β at σ have squared covolume at
 most e^(kβ) at σ. -/
 lemma covolumeSq_le : covolumeSq z σ ≤ exp (k * β) := by
-  grw [covolumeSq, hadamard_det_inequality posSemidef_pairingMatrix, exp_nat_mul,
+  grw [covolumeSq, hadamard_det_inequality posSemidef_pairingMatrix, exp_natCast_mul,
     ← Fin.prod_const]; gcongr
   simpa [↓← Complex.re_eq_norm.2 posSemidef_pairingMatrix.diag_nonneg, pairingMatrix, normSqAt,
     weylNormSq, ← Complex.reLm_coe] using hz _

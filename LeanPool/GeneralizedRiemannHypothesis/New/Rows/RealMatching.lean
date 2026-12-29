@@ -63,7 +63,8 @@ include hγ
 attribute [local simp↓] mul_pow prod_ne_zero_iff posBlockEmb_spec diagTorus matchedPoly
   pairedDetProd stackedDetProd fst_prod snd_prod fst_sum C_mul' snd_sum smul_smul diagonal_apply
   AlgHom.map_det realPairWeil_polyVector Nat.card_eq_fintype_card val_posBlockEmb_apply_coe
-  letterMinor injective_id inl_injective bind₁_bind₁ smul_pow prod_smul prod_pair _root_.funext_iff
+  letterMinor injective_id inl_injective comp_aeval_apply smul_pow prod_smul prod_pair
+      _root_.funext_iff
 
 lemma realPairWeil_stackedDetProd k u : realPairWeil γ 0 (posBlockEmb j k,
   u) (posFockVector j (stackedDetProd e fun τ ↦ (η τ · * (k τ).1.1⁻¹ᵀ))) = (∏ τ,
@@ -98,9 +99,9 @@ private lemma realMatching_circle_integral
       ↓val_posBlockEmb_apply_coe, submatrix_apply, inv_one, Matrix.one_apply, mul_ite, mul_zero,
       Pi.inv_apply, _root_.mul_inv_rev, InvMemClass.coe_inv, coe_units_inv, ite_smul, zero_smul,
       sum_ite_irrel, Finset.sum_ite_eq, mem_univ, ↓reduceIte, Finset.sum_ite_eq', reindex_equiv
-      j, Equiv.symm_apply_apply, sum_sum_type, aeval_eq_bind₁, ↓matchedPoly, ↓letterMinor,
+      j, Equiv.symm_apply_apply, sum_sum_type, ↓matchedPoly, ↓letterMinor,
       ↓pairedDetProd, Matrix.map, algebraMap_eq, map_mul, map_prod, map_pow, ↓AlgHom.map_det,
-      AlgHom.mapMatrix_apply, of_apply, bind₁_X_right, elim_inr, Pi.neg_apply,
+      AlgHom.mapMatrix_apply, of_apply, aeval_X, elim_inr, Pi.neg_apply,
       fromBlocks_apply₁₂, Matrix.zero_apply, sum_const_zero, fromBlocks_apply₂₂, one_smul,
       zero_add, Circle.coe_inv, inv_pow, smul_mul, Matrix.smul_apply, smul_eq_mul,
       ↓C_mul', map_smul]; congr!; simp [η, entrywise, t, mul_comm])
@@ -132,7 +133,7 @@ lemma real_matching : ∃ Q₀, ∀ v, ∃ κ, ∀ (ℓ : _ → _ →L[ℂ] ℂ)
     (fun P ↦ ⟨_, funext fun ⟨ℓ, m⟩ ↦
     (mul_right_comm ..).trans (div_eq_of_eq_mul (fockPairing_star_self_pos (p := ∏ τ,
     letterMinor τ id id ^ card (ι τ)) (by simp [-letterMinor])).ne' (by
-    let T (s : ℂ) := ℓ (P.bind₁ fun x ↦ s ^ extend r 0 1 x.2.2 • X x)
+    let T (s : ℂ) := ℓ (P.aeval fun x ↦ s ^ extend r 0 1 x.2.2 • X x)
     have h z : ℓ (Ω P z) = T z := by
       simp [-diagTorus, Ω, *]; congr
       simp [r, t, extend, reindex_equiv j, reindex_equiv e, inv_diagonal, Ring.inverse,
@@ -140,10 +141,10 @@ lemma real_matching : ∃ Q₀, ∀ v, ∃ κ, ∀ (ℓ : _ → _ →L[ℂ] ℂ)
     have D τ k : stackedDet τ (η τ k) e = _ * det (of _) := (congrArg det (by
       ext ⟨⟩ ⟨⟩ <;> simp [η] <;> rfl)).trans (det_fromBlocks_zero₁₂' 1 ..)
     simpa [map_one, circleAverage, circleMap, *, det_apply, ↓det_one, ← (by
-      simp only [← aeval_eq_bind₁, aeval_def, algebraMap_eq, eval₂_eq, ↓C_mul', ↓smul_pow,
+      simp only [aeval_def, algebraMap_eq, eval₂_eq, ↓C_mul', ↓smul_pow,
         ↓prod_smul, prod_X_pow_eq_monomial, ↓smul_smul, map_sum, map_smul, smul_eq_mul, T]
       fun_prop : Differentiable ℂ T).diffContOnCl.circleAverage (c := 0) (R := 1)] using!
-      fockPairing_polarisation (X ⟨·, ·, r ·⟩) 1 (ℓ.1 ∘ₗ polyVector _) (P.bind₁ fun (τ, i, k) ↦
+      fockPairing_polarisation (X ⟨·, ·, r ·⟩) 1 (ℓ.1 ∘ₗ polyVector _) (P.aeval fun (τ, i, k) ↦
       extend r (X ⟨τ, i, ·⟩) 0 k) (T 0 • ∏ τ, letterMinor τ id id ^ card (ι τ)) fun u ↦ by
      unfold T; rw [← m u]
      simp [*, field, RingHom.map_det, Matrix.map]; congr; simp [reindex_equiv j, reindex_equiv e, r,
@@ -165,7 +166,8 @@ lemma real_matching : ∃ Q₀, ∀ v, ∃ κ, ∀ (ℓ : _ → _ →L[ℂ] ℂ)
         LinearMap.coe_snd, snd_mul, ↓snd_prod, snd_det, sub_eq_zero, ↓stackedDetProd,
         ↓matchedPoly, ↓letterMinor, algebraMap_eq, M]; congr!
       · funext z
-        simp only [Pi.mul_apply, Finset.prod_apply, evalₗ_apply, map_prod, hc, prod_mul_distrib,
+        simp only [Pi.mul_apply, Finset.prod_apply, FunLike.evalLinearMap_apply, map_prod, hc,
+            prod_mul_distrib,
           prod_const]
         congr 1
         refine prod_congr rfl fun τ _ ↦ prod_congr rfl fun i _ ↦ ?_

@@ -189,7 +189,7 @@ lemma stdClassSum_period_eq_zero (ε : N ⊕ l ≃ n) {κ Y e'} hY (C : _ →ₗ
       h)) .., ← Finset.mul_sum, ← rep_apply_apply, pairWeil_integrated_right,
       (by simp : (g, y, h) = (g, ↑h) * (1, y, 1)), realPairWeil_fockLetters]
     erw [hf, ← gramForm_conjWeylRep (D (1, y, h)).1⁻¹, hC _ y⁻¹ _ (by tauto),
-      pi_eq_sum_univ' (conjWeylRep κ _ _ _), toLin'_apply, ← star_inj]
+      pi_eq_sum_univ' (conjWeylRep κ _ _ _), toLin'_apply', mulVecLin_apply, ← star_inj]
     simp [algFormCoeff_apply, mul_assoc, weylRep, schur_map, -map_inv]; tauto
   have := (period_eq_zero (by fun_prop) hΓ (fun c m h ↦ sum_congr _ _ fun j ↦ by erw [← mul_one g, ←
     mk_mul_mk, pairTheta_mul, pairWeil_eq_smul_of_projOn_eq _ (hφ j)] <;> simp [↓m,

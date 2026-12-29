@@ -89,7 +89,7 @@ lemma exists_isJetConjugate_generator P : ∃ C : ℕ, ∀ s, ∃ B : _ → 𝔸
           Nat.cast_ofNat, Nat.cast_mul]
         grw [le_exp_log N, log_le_self, Nat.le_ceil M, ← numInfPlaces, card_infinitePlace_E,
           Nat.totient_le] <;>
-          simp only [← exp_nat_mul, Nat.cast_ofNat, Nat.cast_mul, ← exp_add, exp_le_exp,
+          simp only [← exp_natCast_mul, Nat.cast_ofNat, Nat.cast_mul, ← exp_add, exp_le_exp,
             one_le_exp_iff, Nat.ofNat_pos, mul_nonneg_iff_of_pos_left, Nat.cast_nonneg]
         clear * -
         grind

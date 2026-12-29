@@ -206,7 +206,7 @@ lemma exists_hasLargeSplit_of_pairs {P s p} [hp : Fact p.Prime] [PadicPlace p] (
     simp only [one_div, top_eq_univ, jet_monomial, factorial_zero, cast_one, implies_true,
       prod_fintype, one_mul, norm_mul, norm_prod, ne_eq, factorial_ne_zero, not_false_eq_true,
       norm_natCast_eq_inv_pow_padicValNat, inv_pow, prod_inv_distrib, prod_pow_eq_pow_sum,
-      MvPolynomial.monomial_mul_monomial, mul_one, Finsupp.coe_add, Pi.add_apply,
+      MvPolynomial.monomial_mul_monomial, mul_one, FunLike.coe_add, Pi.add_apply,
       ← add_choose_mul_factorial_mul_factorial, cast_mul, prod_mul_distrib, coeff_rescale, pow_zero,
       sum_add_distrib, ← degree_eq_sum, norm_pow, cast_nonneg, rpow_neg, fieldLe, F, hϖ] at e
     simp only [cast_nonneg, rpow_neg, inv_pow, prod_inv_distrib, prod_pow_eq_pow_sum,

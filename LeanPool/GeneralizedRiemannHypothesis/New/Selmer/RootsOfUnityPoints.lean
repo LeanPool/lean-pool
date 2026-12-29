@@ -115,7 +115,7 @@ lemma exists_root_of_unity_eval_large [Finite κ] (y : κ → ℝ) {r} (hy :
     have n : IsNonarchimedean (g t) := isNonarchimedean_gaussNorm _ isNonarchimedean_norm (by bound)
     have linear (b : O.1) : g t (X - C b) = ‖b.1‖ ⊔ ρ t :=
       eq_of_forall_ge_iff (by
-        simp only [U, AddMonoidAlgebra.coeff_sub, Finsupp.coe_sub, Pi.sub_apply, coeff_X,
+        simp only [U, AddMonoidAlgebra.coeff_sub, FunLike.coe_sub, Pi.sub_apply, coeff_X,
           AddSubgroupClass.coe_sub, ← Nat.and_forall_add_one, one_ne_zero, ↓reduceIte,
           ZeroMemClass.coe_zero, coeff_C_zero, zero_sub, norm_neg, pow_zero, mul_one,
           Nat.right_eq_add, coeff_C_succ, sub_zero, OneMemClass.coe_one, norm_one, zero_add,

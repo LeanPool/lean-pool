@@ -113,7 +113,7 @@ instance : Fact ((1 : K →* ℂ) =ᶠ[nhds 1] 1) := ⟨.rfl⟩
 identity. A function f : G → W with f(xk) = χ(k)f(x) for k in K is smooth. -/
 lemma mem_smoothFunctions_of_eigen (χ : K →* ℂ) [o : Fact (χ =ᶠ[nhds 1] 1)] (hK : @IsOpen G _ K) {f}
     (h : ∀ k : K, rightRegular ℂ G W k f = χ k • f) : f ∈ (smoothFunctions ℂ).1 := (rightStab
-  _).isOpen_of_mem_nhds (hK.isOpenMap_subtype_val.nhds_le 1 (o.1.mono (by simp_all [funext_iff])))
+  _).isOpen_of_mem_nhds (hK.isOpenMap_subtypeVal.nhds_le 1 (o.1.mono (by simp_all [funext_iff])))
 
 variable (e ρ χ) [o : Fact (χ =ᶠ[nhds 1] 1)] [H : HasFiniteType e.range K] [i : Fact (Injective e)]
 

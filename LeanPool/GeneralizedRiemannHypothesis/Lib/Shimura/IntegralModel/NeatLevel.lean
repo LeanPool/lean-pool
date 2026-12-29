@@ -358,7 +358,7 @@ lemma classAut_eq_bot {E : Type} [Field.{0} E] [CMType E] {w : ι → FinPlace E
     g).eq_one_of_congr_large_norm (⨅ i, ker (reduceAt (w i))) (by simpa [← stdSpace_embFin]
     using mod_cast (isSignedFrameFor_one _).1) (stdSpace_embFin γ ▸ ⟨hk, (⟨_,
     mem_iInf.2 fun a ↦ intGL.map_eq_one.1 congr($h a) · ·, rfl⟩)⟩) _ (by rwa [map_prod]) _) :
-    γ = 1), ratConj, IsConcreteLE.le_iff, mem_prod_finPlace_iff hw])
+    γ = 1), ratConj, le_iff_mem_imp_mem, mem_prod_finPlace_iff hw])
 
 end
 

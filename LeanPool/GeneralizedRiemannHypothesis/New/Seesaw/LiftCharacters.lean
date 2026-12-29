@@ -138,7 +138,7 @@ lemma Data.lastColDatum_conj_ne_zero_iff {j} (k : Gf _ (D.X j)) : l.lastColDatum
   simp only [exists_prop, ← forall_and]
   congr! 1; split <;> simp [inv_mul_cancel_of_invertible, *, l.3, inv_mul_le_one₀, mul_right_comm,
     D.isSplitLevel_piPlaces.1, ((D.isSplitLevel_piPlaces.4 _).1 (l.natCast_mem ..)).resolve_left]
-  · grind [mul_le_one', show exp (-1) ≤ 1 by tauto]
+  · grind [mul_le_one, show exp (-1) ≤ 1 by tauto]
   · simp [← v_conjLoc rfl (k.atPlace _ _ _ - 1)]
 
 lemma Data.atPlaces_conj_mem_mirabolic {j} (k : D.columnLevel j) :

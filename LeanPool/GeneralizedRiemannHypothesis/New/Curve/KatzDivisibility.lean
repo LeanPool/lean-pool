@@ -41,7 +41,7 @@ lemma CMLattice.katz_divisibility_limit {d} [PrimeSevenModEight d] (C :
     simp_all only [one_div, norm_mul, not_exists, not_and, not_le, ne_eq, Finsupp.degree_single,
       mul_one, coeff_coeToMvPowerSeries, ↓Finsupp.prod_pow, univ_unique, PUnit.default_eq_unit,
       prod_singleton, Fin.isValue, isNilpotent_iff_eq_zero, constantCoeff_linearSeries, ← subst_pow,
-      coeff_subst_linearSeries, Pi.one_apply, Finsupp.coe_add, Pi.add_apply, one_pow,
+      coeff_subst_linearSeries, Pi.one_apply, FunLike.coe_add, Pi.add_apply, one_pow,
       prod_const_one, map_add, one_mul, Fin.prod_univ_two, Finsupp.single_eq_same, zero_ne_one,
       not_false_eq_true, Finsupp.single_eq_of_ne, add_zero, one_ne_zero, zero_add, norm_div,
       Function.comp, ge_iff_le]
@@ -67,7 +67,7 @@ lemma CMLattice.katz_divisibility_limit {d} [PrimeSevenModEight d] (C :
       convert scale using 1 <;> simp only [b] <;> ring
     · simp only [fieldLt, fieldEq, fieldLe, Fin.isValue, coeff_subst_linearSeries, Matrix.of_apply,
       Matrix.cons_val', Matrix.cons_val_fin_one, Matrix.cons_val_zero, Fin.prod_univ_two, one_pow,
-      Matrix.cons_val_one, one_mul, mul_one, mem_antidiagonal, Finsupp.ext_iff, Finsupp.coe_add,
+      Matrix.cons_val_one, one_mul, mul_one, mem_antidiagonal, Finsupp.ext_iff, FunLike.coe_add,
       Pi.add_apply, Fin.forall_fin_two, Finsupp.single_eq_same, ne_eq, zero_ne_one,
       not_false_eq_true, Finsupp.single_eq_of_ne, add_zero, one_ne_zero, zero_add,
       _root_.mul_eq_zero, div_eq_zero_iff, pow_eq_zero_iff', true_and, cast_eq_zero,

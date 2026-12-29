@@ -105,7 +105,7 @@ lemma thetaShift_thetaProduct {p} (hp : IsRiemannTuple p D) (ht : ∑ k, star (p
   -- `exp (π i r c) = exp (π i c) ^ r`, and `exp (2 π i m) = 1` drops out.
   have h_pow (c : ℂ) : cexp (Real.pi * I * (D.r * c)) = cexp (Real.pi * I * c) ^
     D.r := by
-    simp [← exp_nat_mul, mul_left_comm]
+    simp [← exp_natCast_mul, mul_left_comm]
   have h_int (c : ℂ) : cexp (2 * Real.pi * I * (c + m)) = cexp (2 * Real.pi * I * c) := by
     simp [mul_add, exp_add, mul_comm _ (m : ℂ)]
   -- By adjunction and `h_chi` the multipliers give `χ(u) ^ r`; by `hm` the phases give

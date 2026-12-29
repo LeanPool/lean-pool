@@ -12,6 +12,7 @@ public import Mathlib.Analysis.Normed.Operator.Perturbation.StrictByFinite
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import Mathlib.Dynamics.Ergodic.Action.Regular
 public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 public import Mathlib.Probability.HasLaw
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.General.Analysis.ZpowSum
 

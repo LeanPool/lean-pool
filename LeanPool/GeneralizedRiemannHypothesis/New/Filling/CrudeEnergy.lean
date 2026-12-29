@@ -80,7 +80,7 @@ private lemma Filling.integral_bessel_cutoff_eq_zero
       ((stabilizer (S.classUnip c) (γ : S.G E ⧸ S.classUnip c')).map
         (S.ratToInf.domRestrict (S.classUnip c)))
       (NumberField.InfinitePlace E → 𝔰.G₁) :=
-    ⟨(measurable_subtype_coe.comp measurable_fst).mul measurable_snd⟩
+    ⟨(measurable_subtypeVal.comp measurable_fst).mul measurable_snd⟩
   have fiberHaar : (@volume (U 𝔰.J₁) (measureSpaceU 𝔰.J₁)).IsHaarMeasure := inferInstance
   have fiberSigmaFinite : SigmaFinite (@volume (U 𝔰.J₁) (measureSpaceU 𝔰.J₁)) :=
     Measure.IsHaarMeasure.sigmaFinite _
@@ -441,7 +441,7 @@ lemma Filling.energy_le_of_level_pairs j R (hc : ∀ γ ∈ T, S.HasLevel j γ) 
   have B Λ := enorm_amplitudeSum_le_classSize (T :=
     T ∩ link ⁻¹' {Λ}) (by grind [IsStable, link_besselU_mul]) (hc · ·.1)
   simp_rw [amplitudeSum, ← ((summable_amplitude T ..).hasSum.tsum_fiberwise (link ∘ (·.1))).tsum_eq]
-  grw [eNorm_tsum_le_tsum_eNorm]; simp_rw [← tsum_image _ injOn_subtype_val, tsum_subtype
+  grw [eNorm_tsum_le_tsum_eNorm]; simp_rw [← tsum_image _ injOn_subtypeVal, tsum_subtype
     (_ '' _), preimage_comp, Subtype.image_preimage_coe, T.inter_right_comm _ (_ ⁻¹' _),
     ← tsum_subtype, sq, m]
   have split {L : Type} (f : L × L → ℝ≥0∞) (D : Set (L × L)) :

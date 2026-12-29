@@ -201,7 +201,7 @@ lemma integral_quotMeasure_eq_zero_of_mean (hi : Γ.FixesLeft F) (hF :
     funext integratesToOne
   have unfoldMeasure :
       MeasurePreserving (fun p : G × H ↦ (p.2 : G) * p.1) ((μ.withDensity cutoff).prod haar) μ :=
-    ⟨(measurable_subtype_coe.comp measurable_snd).mul measurable_fst, by
+    ⟨(measurable_subtypeVal.comp measurable_snd).mul measurable_fst, by
       have mapEq := (measurePreserving_smul_prod measurableCutoff
         (ν := haar (G := H)) (μ := μ)).2
       rw [density, withDensity_const, one_smul] at mapEq

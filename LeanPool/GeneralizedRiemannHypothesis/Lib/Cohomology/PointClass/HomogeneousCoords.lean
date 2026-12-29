@@ -128,8 +128,8 @@ lemma exists_isNoetherNormalization (h : g ≠ 0) : ∃ d Λ, evalForms Λ g 0 �
       (by simpa [IsHomogSolution] using ·)
     · choose a _ using not_forall.1 (funext.mt (mul_ne_zero z (X_ne_zero 0)))
       refine I (fun i ↦ Λ i.succ - a i.succ • a⁻¹ 0 • Λ 0) fun x w H ↦ h₂ x w ?_
-      specialize w (c.aeval _ (Λ · |>.2)) ((aeval_bind₁ ..).trans h)
-      erw [aeval_bind₁, (funext ?_ : (Λ · |>.1.aeval x) =
+      specialize w (c.aeval _ (Λ · |>.2)) ((comp_aeval_apply ..).trans h)
+      erw [comp_aeval_apply, (funext ?_ : (Λ · |>.1.aeval x) =
         (a⁻¹ 0 • evalForms Λ x 0) • algebraMap k _ ∘ a), aeval_smul_of_isHomogeneous c,
         aeval_algebraMap_apply] at w <;> simp_all [forall_fin_succ, algebraMap_eq_smul_one]
     use n, Λ, by simpa using H (isHomogeneous_X ..), fun u ↦ ⟨fun _ _ c ↦ H c ∘ by simp [
@@ -137,7 +137,7 @@ lemma exists_isNoetherNormalization (h : g ≠ 0) : ∃ d Λ, evalForms Λ g 0 �
       isIntegralElem_of_valuationSubring fun V W ↦ ?_⟩
     choose j x hx using @exists_max _ _ _ ⟨i⟩ _ (V.valuation ∘ v)
     algebraize [(φ.1.codRestrict V W).comp (algebraMap k _)]
-    let S := AlgHom.mk V.subtype φ.2
+    let S : V →ₐ[_] _ := { toRingHom := V.subtype, commutes' := φ.2 }
     refine hx i ▸ mul_mem (x i).2 (V.mem_of_valuation_le_one _ (not_lt.1 fun t ↦ ?_))
     have E := (eq_inv_smul_iff₀ (ne_zero_of_map t.ne_zero)).2
       ((mul_comm _ (S ∘ x)).trans (funext hx))
@@ -175,7 +175,7 @@ lemma IsNoetherNormalization.exists_galois_closure (h : IsNoetherNormalization �
   have e : t • toAlgHom k (integralClosure L Ω) Ω ∘ (fun (σ, i) ↦ ⟨_, h.2 φ (evalForms Λ g) _ ((hb
     σ).smul j t⁻¹) (by erw [evalForms_smul, evalForms_map, y, c]; simp_all) i⟩) = j ∘ ↿b := by aesop
   refine ⟨.of _, .of .., ‹_›, _, b, (⟨hb ·, y _⟩), Z, .of_comp (funext J.2 ▸ algebraMap_injective
-    ..), fun φ ψ u E ↦ (exists_algHom_comp_eq_of_integral (aeval ↿b) _ (.tower_top (bind₁ (rename
+    ..), fun φ ψ u E ↦ (exists_algHom_comp_eq_of_integral (aeval ↿b) _ (.tower_top (aeval (rename
     (.mk 1) <| Λ ·)).1 _ ((ringHom_ext (by aesop)
     (by simpa [aeval_rename] using! congrFun (y 1))).symm.subst Z.to_isIntegral)) fun _ m ↦ (((e ▸
     IsHomogSolution.refl.smul _ t).of_ker j 1 (by aesop)).smul φ u).aeval_eq_zero_of_transcendental

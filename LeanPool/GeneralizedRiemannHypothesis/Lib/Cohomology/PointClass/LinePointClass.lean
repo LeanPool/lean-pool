@@ -119,7 +119,7 @@ private lemma pull_symbol_form_comp_contraction
   refine Cocycle.cohomClass_comp_eq_extClass _
     (shortExact_oneSubMu.2.map_of_exact (restrictAlong _)) _ _
     (fun _ ↦ Gm.ofCoord _ ≫ Gm.map (CommRingCat.ofHom (.pullbackFst ..))) (fun X ↦ ?_)
-    fun X Y f ↦ AddCommGrpCat.hom_ext (FreeAbelianGroup.lift_ext _ _ fun ⟨⟨v⟩, hv⟩ ↦ ?_)
+    fun X Y f ↦ AddCommGrpCat.hom_ext (FreeAddCommGroup.lift_ext _ _ fun ⟨⟨v⟩, hv⟩ ↦ ?_)
   · simp only [← Functor.map_comp, comp_obj, ShortComplex.map_X₃, whiskeringLeft_obj_obj,
       forget₂_commRingCat_obj, ShortComplex.map_X₂, AlgHom.toRingHom_eq_coe, ShortComplex.map_g,
       whiskeringLeft_obj_map, whiskerLeft_app, whiskerRight_app, Functor.comp_map,
@@ -187,7 +187,7 @@ private lemma origin_comp_oneSub_eq_zero (χ : Multiplicative ℚ →* OFlat) :
   change (δ.app c) ((z.app c) (.of y)) = 0
   rw [target]
   erw [freeAb.desc_of]
-  change FreeAbelianGroup.of q - FreeAbelianGroup.of
+  change FreeAddCommGroup.of q - FreeAddCommGroup.of
     ⟨q.1, ⟨charTwist χ (coeHom : ℚ≥0 →+ ℚ) ≫ q.2.1⟩⟩ = 0
   have twisted : charTwist χ (coeHom : ℚ≥0 →+ ℚ) ≫ q.2.1 = q.2.1 :=
     charTwist_comp_evalZero χ (coeHom : ℚ≥0 →+ ℚ)
@@ -350,7 +350,7 @@ private lemma lineGluing_false (c : PadicTest) (t : (tilt ⋙ reprBy (pointOrTor
       gluing.app c (.of ⟨⟨false⟩, t⟩) =
         .of (⟨⟨false⟩, ⟨evalZero _⟩⟩ : twoDiscs.obj c) := by
     erw [freeAb.desc_of]
-    exact congrArg FreeAbelianGroup.of (congrArg (fun x ↦
+    exact congrArg FreeAddCommGroup.of (congrArg (fun x ↦
       (⟨⟨false⟩, ⟨x⟩⟩ : twoDiscs.obj c)) (evalZero_comp _))
 private lemma lineGluing_true (c : PadicTest) (t : (tilt ⋙ reprBy (monoidAlg ℚ)).obj c) :
       gluing.app c (.of ⟨⟨true⟩, t⟩) =
@@ -395,7 +395,7 @@ private lemma lineDiscLift_gluing : gluing ≫ lineDiscLiftMap (p := p) (k := k)
       erw [glueTrue c t, _root_.map_sub, liftGenerator, liftGenerator]
       apply sub_eq_zero.2
       congr 1
-      apply congrArg FreeAbelianGroup.of
+      apply congrArg FreeAddCommGroup.of
       apply projSpace.mk_eq_mk_iff_cross_mul.2
       let neg := (b c ⟨discToTorus (-coeHom) ≫ t.down⟩).down
       let pos := (b c ⟨discToTorus coeHom ≫ t.down⟩).down
@@ -453,7 +453,7 @@ private lemma lineDiscToda_thirdSquare
       erw [freeAb.desc_of]
       let y : (tiltPointsSum pointOrTorus).obj c :=
         ⟨⟨false⟩, ⟨(𝟙 (pointOrTorus ⟨false⟩)) ≫ t.down⟩⟩
-      change FreeAbelianGroup.of x - FreeAbelianGroup.of y = 0
+      change FreeAddCommGroup.of x - FreeAddCommGroup.of y = 0
       have equal : y = x := congrArg (fun f : pointOrTorus ⟨false⟩ ⟶ tilt.obj c ↦
         (⟨⟨false⟩, ⟨f⟩⟩ : (tiltPointsSum pointOrTorus).obj c))
         (Category.id_comp t.down)
@@ -722,9 +722,9 @@ private lemma lineDiscToda_relativePullback
     apply oneSub_comp_eq_zero_of_fixed
     rintro c ⟨⟨i⟩, t⟩
     erw [liftGenerator, liftGenerator]
-    apply congrArg (fun a : FreeAbelianGroup ((projSpace k 1).obj (genericOver.obj c)) ↦
+    apply congrArg (fun a : FreeAddCommGroup ((projSpace k 1).obj (genericOver.obj c)) ↦
       a - .of (φ.app c (basePoint c)))
-    apply congrArg FreeAbelianGroup.of
+    apply congrArg FreeAddCommGroup.of
     cases i
     · exact congrArg (fun v : (genericOver ⋙ affineSpace k 1).obj c ↦
         (T ≫ pointMap (stdChart k 1 1).point).app (genericOver.obj c) v) (g c false t)
@@ -856,7 +856,7 @@ lemma projSpace.exists_hodgeTateMap_pointClass_line : ∃ η, hodgeTateMap 1 (po
               (projFirst_map_generator (B := fun _ ↦ monoidAlg ℚ≥0) b c ⟨⟨false⟩, t⟩).symm
         · exact (projFirst_map_generator (B := fun _ ↦ monoidAlg ℚ≥0) b c
             ⟨⟨true⟩, ⟨charTwist epsPow NNRat.coeHom ≫ t.down⟩⟩).trans
-              ((congrArg FreeAbelianGroup.of (g c true t)).trans
+              ((congrArg FreeAddCommGroup.of (g c true t)).trans
                 (projFirst_map_generator (B := fun _ ↦ monoidAlg ℚ≥0) b c ⟨⟨true⟩, t⟩).symm)))
       (lineDiscToda_thirdSquare W Wtrue ε (fun c t ↦ freeAb.desc_of _ _ c t))
       (by

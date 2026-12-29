@@ -49,7 +49,7 @@ functional of v_α ⊗ f, v_α the Fock vector of the monomial z^α. -/
 
 @[simp] lemma Space.jet_jetSeries_eq_theta f P a : jet ℂ P (V.jetSeries a f) =
   V.θ (V.integrated (polyVector _ (aeval (a • X ·) P)) f) :=
-  P.induction_on' (by simp [jetSeries_apply, jet_monomial, bind₁_monomial, smul_pow, field,
+  P.induction_on' (by simp [jetSeries_apply, jet_monomial, aeval_monomial, smul_pow, field,
   C_mul', prod_smul, prod_pow_eq_pow_sum, degree_apply, MvPowerSeries.coeff_apply]) (by aesop)
 
 /-- The number ∑_τ ∑_{h<N} h·κ_τ(h) of boxes in columns of height below N, where κ_τ(h) counts

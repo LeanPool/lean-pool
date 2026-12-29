@@ -282,8 +282,7 @@ private lemma albert_brauer_hasse_noether_prime α
   have vK {w : FinPlace L} (h : w.below K ∉ S) := by
     simpa [(w.isPlaceOver_placeOver.isPlaceOver_below.ramification_in_tower _
       w.isPlaceOver_placeOver).2.1 ((m _ h).1.2 _ w.isPlaceOver_placeOver.isPlaceOver_below),
-      (w.comap _).3,
-    Ideal.ramificationIdx'_eq_ramificationIdx] using (w.below K).valuation_liesOver L (K := K) w
+      (w.comap _).3] using (w.below K).valuation_liesOver L (K := K) w
   let t := MonoidHom.pi fun v : S ↦
     ((abelianLift χ).comp (artinAt Γ v.1)).rangeRestrict.comp (ideleAt _)
   have N y : t (.map (adeleNorm K L) y) = 1 := by ext; use abelianLift_artinAt_of_mem_closure
@@ -360,8 +359,8 @@ lemma albert_brauer_hasse_noether α (h : ∀ {A : ClosurePlace} {v : FinPlace K
     isOpen_of_isClosed_of_finiteIndex _ (normalCore_isClosed _ U.isClosed)⟩
   have coreVanishing : resH2 _ core α = 0 := by
     let restrictCore : core →ₜ* U := ⟨inclusion U.normalCore_le,
-      continuous_subtype_val.subtype_mk _⟩
-    exact α.ind' (fun _ ↦ (pairMapH2 restrictCore LinearMap.id (fun _ _ ↦ rfl)).congr_arg) e
+      continuous_subtypeVal.subtype_mk _⟩
+    exact α.ind (fun _ ↦ (pairMapH2 restrictCore LinearMap.id (fun _ _ ↦ rfl)).congr_arg) e
   apply AddSubgroup.mem_bot.mp
   refine mem_of_prime_step (M := unitsModule Γ) ⊥ (W := core) coreVanishing ?_
   intro U' V normal _ contains prime s memBottom restricted

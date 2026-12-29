@@ -158,8 +158,8 @@ lemma schurJet_jetSeries_eq_smul : schurJet κ (jetSeries _ c f) =
   ext
   simp only [schurJet, LinearMap.flip_apply, LinearMap.coe_comp, Function.comp_apply,
     LinearMap.mapMatrixLinear_apply, LinearMap.mapMatrix_apply, map_apply, jet_jetSeries_eq_theta,
-    ← C_mul', aeval_eq_bind₁, map_schur hκ.1, of_apply, bind₁_X_right, θ_apply,
-    Matrix.smul_apply, one_smul, bind₁_X_left, AlgHom.coe_id, id_eq, smul_eq_mul]
+    ← C_mul', map_schur hκ.1, of_apply, aeval_X, θ_apply,
+    Matrix.smul_apply, one_smul, aeval_X_left, AlgHom.coe_id, id_eq, smul_eq_mul]
   erw [schur_smul hκ.1, prod_pow_eq_pow_sum]
   simp [C_eq_smul_one, smul_pow]; tauto
 
