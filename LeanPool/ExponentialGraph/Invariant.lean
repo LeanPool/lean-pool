@@ -77,7 +77,7 @@ private theorem support_tangent_sub {n : ℕ} (i : Fin n) (P : MvPolynomial (Var
     (tangent i P - C (b : ℚ) * P).coeff e =
       P.coeff (e + Finsupp.single (Sum.inl i) 1) * ((e (Sum.inl i) : ℚ) + 1) +
       ((e (Sum.inr i) : ℚ) - (b : ℚ)) * P.coeff e := by
-  rw [coeff_sub, coeff_tangent, coeff_C_mul]
+  rw [AddMonoidAlgebra.coeff_sub_apply, coeff_tangent, coeff_C_mul]
   ring
 
 /-- A nonzero rational linear subspace invariant under all tangent operators
