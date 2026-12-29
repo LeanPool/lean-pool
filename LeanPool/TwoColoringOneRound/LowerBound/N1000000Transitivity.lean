@@ -61,24 +61,24 @@ theorem dirMask_isPartialPermMask (u v : V) : IsPartialPermMask (dirMask u v) :=
     -- At most one `j` satisfies `u_i = v_j`.
     refine (Finset.card_le_one.2 ?_)
     intro j₁ hj₁ j₂ hj₂
-    have h₁ : u.1 i = v.1 j₁ := of_decide_eq_true <|
+    have h₁ : u.val i = v.val j₁ := of_decide_eq_true <|
       (dirMask_testBit (u := u) (v := v) (i := i) (j := j₁)).symm.trans
         (Finset.mem_filter.1 hj₁).2
-    have h₂ : u.1 i = v.1 j₂ := of_decide_eq_true <|
+    have h₂ : u.val i = v.val j₂ := of_decide_eq_true <|
       (dirMask_testBit (u := u) (v := v) (i := i) (j := j₂)).symm.trans
         (Finset.mem_filter.1 hj₂).2
-    exact v.2 (h₁.symm.trans h₂)
+    exact v.property (h₁.symm.trans h₂)
   · intro j
     -- At most one `i` satisfies `u_i = v_j`.
     refine (Finset.card_le_one.2 ?_)
     intro i₁ hi₁ i₂ hi₂
-    have h₁ : u.1 i₁ = v.1 j := of_decide_eq_true <|
+    have h₁ : u.val i₁ = v.val j := of_decide_eq_true <|
       (dirMask_testBit (u := u) (v := v) (i := i₁) (j := j)).symm.trans
         (Finset.mem_filter.1 hi₁).2
-    have h₂ : u.1 i₂ = v.1 j := of_decide_eq_true <|
+    have h₂ : u.val i₂ = v.val j := of_decide_eq_true <|
       (dirMask_testBit (u := u) (v := v) (i := i₂) (j := j)).symm.trans
         (Finset.mem_filter.1 hi₂).2
-    exact u.2 (h₁.trans h₂.symm)
+    exact u.property (h₁.trans h₂.symm)
 
 theorem exists_dirIdx_of_dirMask (u v : V) : ∃ d : DirIdx, maskAt d = dirMask u v := by
   have hm : dirMask u v < (1 <<< 9) := by
@@ -106,8 +106,8 @@ theorem exists_perm_send_to_base (u : V) : ∃ σ : G, σ • u = baseVertex := 
   have hEmb :
       ∀ x y : Fin 3 ↪ SymN, ∃ σ : G, σ • x = y :=
     (MulAction.isMultiplyPretransitive_iff (G := G) (α := SymN) (n := 3)).1 hmtp
-  let x : Fin 3 ↪ SymN := ⟨u.1, u.2⟩
-  let y : Fin 3 ↪ SymN := ⟨baseVertex.1, baseVertex.2⟩
+  let x : Fin 3 ↪ SymN := ⟨u.val, u.property⟩
+  let y : Fin 3 ↪ SymN := ⟨baseVertex.val, baseVertex.property⟩
   rcases hEmb x y with ⟨σ, hσ⟩
   refine ⟨σ, ?_⟩
   apply Subtype.ext
@@ -117,25 +117,25 @@ theorem exists_perm_send_to_base (u : V) : ∃ σ : G, σ • u = baseVertex := 
 
 -- Stabilizer transitivity within a fixed base orbit.
 theorem exists_perm_fixing_base_of_baseOrbit (k : DirIdx) (w w' : BaseOrbit k) :
-    ∃ τ : G, τ • baseVertex = baseVertex ∧ τ • w.1 = w'.1 := by
+    ∃ τ : G, τ • baseVertex = baseVertex ∧ τ • w.val = w'.val := by
   classical
   let keyEmb (z : BaseOrbit k) : FreeCol k ↪ AvailFrom3 :=
-    ⟨fun j => ⟨z.1.1 j.1, baseOrbit_freeCoord_outside (u := z) j⟩, by
+    ⟨fun j => ⟨z.val.val j.val, baseOrbit_freeCoord_outside (u := z) j⟩, by
       intro a b hab
       apply Subtype.ext
-      have : z.1.1 a.1 = z.1.1 b.1 := by simpa using congrArg Subtype.val hab
-      exact z.1.2 this⟩
+      have : z.val.val a.val = z.val.val b.val := by simpa using congrArg Subtype.val hab
+      exact z.val.property this⟩
   let cutoff : SymN := ⟨3, by decide⟩
   let baseSet : Set SymN := Set.Iio cutoff
   let availEquiv : AvailFrom3 ≃ ↥(SubMulAction.ofFixingSubgroup G baseSet) := by
     refine
-      { toFun := fun x => ⟨x.1, by
-            change ¬ x.1 < cutoff
-            exact not_lt.2 x.2⟩
-        invFun := fun x => ⟨x.1, by
-            have hx : x.1 ∉ baseSet := x.2
-            have hx' : ¬ x.1 < cutoff := by simpa [baseSet] using hx
-            exact show (3 : Nat) ≤ x.1 from not_lt.1 hx'⟩
+      { toFun := fun x => ⟨x.val, by
+            change ¬ x.val < cutoff
+            exact not_lt.2 x.property⟩
+        invFun := fun x => ⟨x.val, by
+            have hx : x.val ∉ baseSet := x.property
+            have hx' : ¬ x.val < cutoff := by simpa [baseSet] using hx
+            exact show (3 : Nat) ≤ x.val from not_lt.1 hx'⟩
         left_inv := by intro x; rfl
         right_inv := by intro x; rfl }
   let m : Nat := Fintype.card (FreeCol k)
@@ -159,15 +159,15 @@ theorem exists_perm_fixing_base_of_baseOrbit (k : DirIdx) (w w' : BaseOrbit k) :
       (α := SubMulAction.ofFixingSubgroup G baseSet)
       (n := m)).1 hmtp
   rcases hEmb x y with ⟨τ, hτ⟩
-  refine ⟨τ.1, ?_, ?_⟩
-  · have hfix := (mem_fixingSubgroup_iff G).1 τ.2
+  refine ⟨τ.val, ?_, ?_⟩
+  · have hfix := (mem_fixingSubgroup_iff G).1 τ.property
     apply Subtype.ext
     funext i
-    have hi : baseVertex.1 i ∈ baseSet := by
-      change (baseVertex.1 i : SymN) < cutoff
+    have hi : baseVertex.val i ∈ baseSet := by
+      change (baseVertex.val i : SymN) < cutoff
       fin_cases i <;> decide
-    simpa using hfix (baseVertex.1 i) hi
-  · have hfix := (mem_fixingSubgroup_iff G).1 τ.2
+    simpa using hfix (baseVertex.val i) hi
+  · have hfix := (mem_fixingSubgroup_iff G).1 τ.property
     apply Subtype.ext
     funext j
     cases hcol : colMatch (maskAt k) j with
@@ -190,14 +190,16 @@ theorem exists_perm_fixing_base_of_baseOrbit (k : DirIdx) (w w' : BaseOrbit k) :
           rw [hei] at hthis'
           change τ • availEquiv (keyEmb w jf) = availEquiv (keyEmb w' jf)
           exact hthis'
-        change τ • w.1.1 j = w'.1.1 j
+        change τ • w.val.val j = w'.val.val j
         exact congrArg Subtype.val hτ_apply
     | some i =>
         have hi : colMatch (maskAt k) j = some i := by simp [hcol]
-        have hw : w.1.1 j = baseVertex.1 i := base_eq_of_colMatch (u := w) (j := j) (i := i) hi
-        have hw' : w'.1.1 j = baseVertex.1 i := base_eq_of_colMatch (u := w') (j := j) (i := i) hi
-        have hbase : baseVertex.1 i ∈ baseSet := by
-          change (baseVertex.1 i : SymN) < cutoff
+        have hw : w.val.val j = baseVertex.val i := base_eq_of_colMatch (u := w) (j := j) (i :=
+            i) hi
+        have hw' : w'.val.val j = baseVertex.val i := base_eq_of_colMatch (u := w') (j := j) (i :=
+            i) hi
+        have hbase : baseVertex.val i ∈ baseSet := by
+          change (baseVertex.val i : SymN) < cutoff
           fin_cases i <;> decide
         simp_all
 

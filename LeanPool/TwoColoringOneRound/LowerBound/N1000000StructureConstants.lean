@@ -54,16 +54,16 @@ lemma maskAt_lt_512 (d : DirIdx) : maskAt d < (1 <<< 9) := by
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def colMatch (m : Mask) (j : Fin 3) : Option (Fin 3) :=
-  if m.testBit (0 * 3 + j.val) then some ⟨0, by decide⟩
-  else if m.testBit (1 * 3 + j.val) then some ⟨1, by decide⟩
-  else if m.testBit (2 * 3 + j.val) then some ⟨2, by decide⟩
+  if m.testBit (0 * 3 + j.val) then some ⟨0, of_decide_eq_true rfl⟩
+  else if m.testBit (1 * 3 + j.val) then some ⟨1, of_decide_eq_true rfl⟩
+  else if m.testBit (2 * 3 + j.val) then some ⟨2, of_decide_eq_true rfl⟩
   else none
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def rowMatch (m : Mask) (i : Fin 3) : Option (Fin 3) :=
-  if m.testBit (i.val * 3 + 0) then some ⟨0, by decide⟩
-  else if m.testBit (i.val * 3 + 1) then some ⟨1, by decide⟩
-  else if m.testBit (i.val * 3 + 2) then some ⟨2, by decide⟩
+  if m.testBit (i.val * 3 + 0) then some ⟨0, of_decide_eq_true rfl⟩
+  else if m.testBit (i.val * 3 + 1) then some ⟨1, of_decide_eq_true rfl⟩
+  else if m.testBit (i.val * 3 + 2) then some ⟨2, of_decide_eq_true rfl⟩
   else none
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
@@ -95,8 +95,8 @@ def consistentAt (k a d : Mask) (j : Fin 3) : Bool :=
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def consistent (k a d : Mask) : Bool :=
-  consistentAt k a d ⟨0, by decide⟩ &&
-    consistentAt k a d ⟨1, by decide⟩ && consistentAt k a d ⟨2, by decide⟩
+  consistentAt k a d ⟨0, of_decide_eq_true rfl⟩ &&
+    consistentAt k a d ⟨1, of_decide_eq_true rfl⟩ && consistentAt k a d ⟨2, of_decide_eq_true rfl⟩
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def baseTypeCount (k : DirIdx) : Nat :=

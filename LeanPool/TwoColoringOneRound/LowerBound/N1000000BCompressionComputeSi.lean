@@ -42,12 +42,12 @@ private lemma rat_scale_mul_reduced_eq (q0 : Q) (s' : Int) (D' : Nat) :
 -- finitely-many integer identities (precomputed in `N1000000BCompressionComputeSiInt`).
 theorem compBasisSymm_var_matches_Si :
     ∀ r : Block, ∀ i : Var,
-      compBasisSymm r (varOrbit i) = (blockScales[r.1]! : Q) • Si r i := by
+      compBasisSymm r (varOrbit i) = (blockScales[r.val]! : Q) • Si r i := by
   intro r i
   classical
   ext p q
   -- Reduce the `Si` entry by cancelling `gcd(|s|, D)` to avoid huge intermediate products.
-  let s : Int := N1000000Z.matGet (SiNum r i) p.1 q.1
+  let s : Int := N1000000Z.matGet (SiNum r i) p.val q.val
   let g : Nat := Nat.gcd s.natAbs D
   let s' : Int := s / (g : Int)
   let D' : Nat := D / g
@@ -68,18 +68,18 @@ theorem compBasisSymm_var_matches_Si :
     have hgpos : 0 < g := Nat.gcd_pos_of_pos_right _ (by decide : 0 < D)
     have hg_le : g ≤ D := Nat.le_of_dvd (by decide : 0 < D) (Nat.gcd_dvd_right s.natAbs D)
     exact Nat.div_pos hg_le hgpos
-  have hden2 : ((blockScales[r.1]! : Q).den * D' : Q) ≠ 0 := by
-    have hNat : 0 < (blockScales[r.1]! : Q).den * D' :=
-      Nat.mul_pos (Rat.den_pos (blockScales[r.1]! : Q)) hD'pos
+  have hden2 : ((blockScales[r.val]! : Q).den * D' : Q) ≠ 0 := by
+    have hNat : 0 < (blockScales[r.val]! : Q).den * D' :=
+      Nat.mul_pos (Rat.den_pos (blockScales[r.val]! : Q)) hD'pos
     exact_mod_cast (Nat.ne_of_gt hNat)
   -- Reduce to an integer cross-multiplication identity, splitting on fixed-point vs
   -- non-fixed-point.
-  by_cases hFix : tTr[(varOrbit i).1]! = (varOrbit i).1
+  by_cases hFix : tTr[(varOrbit i).val]! = (varOrbit i).val
   · have hInt :
         compBasisIntEntry (r := r) (d := varOrbit i) p q *
-            Int.ofNat ((blockScales[r.1]! : Q).den * D')
+            Int.ofNat ((blockScales[r.val]! : Q).den * D')
           =
-          (blockScales[r.1]! : Q).num * s' * Int.ofNat (basisDen r * basisDen r) := by
+          (blockScales[r.val]! : Q).num * s' * Int.ofNat (basisDen r * basisDen r) := by
       have hGoal : SiIntGoal r i p q := siIntGoal_all (r := r) (i := i) (p := p) (q := q)
       have hGoal' := hGoal
       dsimp [SiIntGoal] at hGoal'
@@ -90,28 +90,28 @@ theorem compBasisSymm_var_matches_Si :
         ((compBasisIntEntry (r := r) (d := varOrbit i) p q : Int) : Q) /
               ((basisDen r : Q) * (basisDen r : Q))
           =
-          (((blockScales[r.1]! : Q).num * s' : Int) : Q) /
-              ((blockScales[r.1]! : Q).den * D' : Q) := by
+          (((blockScales[r.val]! : Q).num * s' : Int) : Q) /
+              ((blockScales[r.val]! : Q).den * D' : Q) := by
       apply (div_eq_div_iff hden1 hden2).2
       exact_mod_cast hInt
     have hScale :
-        (blockScales[r.1]! : Q) * ((s' : Q) / (D' : Q))
+        (blockScales[r.val]! : Q) * ((s' : Q) / (D' : Q))
           =
-          (((blockScales[r.1]! : Q).num * s' : Int) : Q) /
-            ((blockScales[r.1]! : Q).den * D' : Q) := by
+          (((blockScales[r.val]! : Q).num * s' : Int) : Q) /
+            ((blockScales[r.val]! : Q).den * D' : Q) := by
       simpa using
-        (rat_scale_mul_reduced_eq (q0 := blockScales[r.1]!) (s' := s') (D' := D'))
+        (rat_scale_mul_reduced_eq (q0 := blockScales[r.val]!) (s' := s') (D' := D'))
     have hsRed' : (s' : Q) / (D' : Q) = (s : Q) / (D : Q) := by simpa using hsRed.symm
     have hEqFracScaled :
         ((compBasisIntEntry (r := r) (d := varOrbit i) p q : Int) : Q) /
               ((basisDen r : Q) * (basisDen r : Q))
           =
-          (blockScales[r.1]! : Q) * ((s : Q) / (D : Q)) := by
+          (blockScales[r.val]! : Q) * ((s : Q) / (D : Q)) := by
       simp_all
     -- Convert the `Si` entry into the explicit quotient `s / D` and finish entrywise.
     have hSiEntry :
-        (blockScales[r.1]! : Q) * ((s : Q) / (D : Q)) =
-          ((blockScales[r.1]! : Q) • N1000000WeakDuality.Si r i) p q := by
+        (blockScales[r.val]! : Q) * ((s : Q) / (D : Q)) =
+          ((blockScales[r.val]! : Q) • N1000000WeakDuality.Si r i) p q := by
       simp [N1000000WeakDuality.Si, N1000000WeakDuality.SiNum, N1000000Z.toMat3Scaled,
         N1000000Z.matGet, s, Matrix.smul_apply]
     calc
@@ -122,14 +122,14 @@ theorem compBasisSymm_var_matches_Si :
       _ = ((compBasisIntEntry (r := r) (d := varOrbit i) p q : Int) : Q) /
             ((basisDen r : Q) * (basisDen r : Q)) := by
             simpa using (compBasis_entry_eq_div (r := r) (d := varOrbit i) (p := p) (q := q))
-      _ = (blockScales[r.1]! : Q) * ((s : Q) / (D : Q)) := hEqFracScaled
-      _ = ((blockScales[r.1]! : Q) • N1000000WeakDuality.Si r i) p q := by simpa using hSiEntry
+      _ = (blockScales[r.val]! : Q) * ((s : Q) / (D : Q)) := hEqFracScaled
+      _ = ((blockScales[r.val]! : Q) • N1000000WeakDuality.Si r i) p q := by simpa using hSiEntry
   · have hInt :
         (compBasisIntEntry (r := r) (d := varOrbit i) p q +
               compBasisIntEntry (r := r) (d := invDir (varOrbit i)) p q) *
-            Int.ofNat ((blockScales[r.1]! : Q).den * D')
+            Int.ofNat ((blockScales[r.val]! : Q).den * D')
           =
-          (blockScales[r.1]! : Q).num * s' * Int.ofNat (basisDen r * basisDen r) := by
+          (blockScales[r.val]! : Q).num * s' * Int.ofNat (basisDen r * basisDen r) := by
       have hGoal : SiIntGoal r i p q := siIntGoal_all (r := r) (i := i) (p := p) (q := q)
       have hGoal' := hGoal
       dsimp [SiIntGoal] at hGoal'
@@ -141,28 +141,28 @@ theorem compBasisSymm_var_matches_Si :
                   compBasisIntEntry (r := r) (d := invDir (varOrbit i)) p q) : Int) : Q) /
               ((basisDen r : Q) * (basisDen r : Q))
           =
-          (((blockScales[r.1]! : Q).num * s' : Int) : Q) /
-              ((blockScales[r.1]! : Q).den * D' : Q) := by
+          (((blockScales[r.val]! : Q).num * s' : Int) : Q) /
+              ((blockScales[r.val]! : Q).den * D' : Q) := by
       apply (div_eq_div_iff hden1 hden2).2
       exact_mod_cast hInt
     have hScale :
-        (blockScales[r.1]! : Q) * ((s' : Q) / (D' : Q))
+        (blockScales[r.val]! : Q) * ((s' : Q) / (D' : Q))
           =
-          (((blockScales[r.1]! : Q).num * s' : Int) : Q) /
-            ((blockScales[r.1]! : Q).den * D' : Q) := by
+          (((blockScales[r.val]! : Q).num * s' : Int) : Q) /
+            ((blockScales[r.val]! : Q).den * D' : Q) := by
       simpa using
-        (rat_scale_mul_reduced_eq (q0 := blockScales[r.1]!) (s' := s') (D' := D'))
+        (rat_scale_mul_reduced_eq (q0 := blockScales[r.val]!) (s' := s') (D' := D'))
     have hsRed' : (s' : Q) / (D' : Q) = (s : Q) / (D : Q) := by simpa using hsRed.symm
     have hEqFracScaled :
         (((compBasisIntEntry (r := r) (d := varOrbit i) p q +
                   compBasisIntEntry (r := r) (d := invDir (varOrbit i)) p q) : Int) : Q) /
               ((basisDen r : Q) * (basisDen r : Q))
           =
-          (blockScales[r.1]! : Q) * ((s : Q) / (D : Q)) := by
+          (blockScales[r.val]! : Q) * ((s : Q) / (D : Q)) := by
       simp_all
     have hSiEntry :
-        (blockScales[r.1]! : Q) * ((s : Q) / (D : Q)) =
-          ((blockScales[r.1]! : Q) • N1000000WeakDuality.Si r i) p q := by
+        (blockScales[r.val]! : Q) * ((s : Q) / (D : Q)) =
+          ((blockScales[r.val]! : Q) • N1000000WeakDuality.Si r i) p q := by
       simp [N1000000WeakDuality.Si, N1000000WeakDuality.SiNum, N1000000Z.toMat3Scaled,
         N1000000Z.matGet, s, Matrix.smul_apply]
     calc
@@ -200,8 +200,8 @@ theorem compBasisSymm_var_matches_Si :
                         ((basisDen r : Q) * (basisDen r : Q))).symm
             -- Now rewrite the numerator as a cast of an `Int` sum.
             simpa [Int.cast_add, add_assoc, add_comm, add_left_comm] using this
-      _ = (blockScales[r.1]! : Q) * ((s : Q) / (D : Q)) := hEqFracScaled
-      _ = ((blockScales[r.1]! : Q) • N1000000WeakDuality.Si r i) p q := by simpa using hSiEntry
+      _ = (blockScales[r.val]! : Q) * ((s : Q) / (D : Q)) := hEqFracScaled
+      _ = ((blockScales[r.val]! : Q) • N1000000WeakDuality.Si r i) p q := by simpa using hSiEntry
 
 end N1000000BCompressionCompute
 
