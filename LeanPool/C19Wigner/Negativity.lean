@@ -7,7 +7,7 @@ Authors: G. D. Partin
 /- Adapted from the MIT-licensed gpartin/LeanWignerDerivation. -/
 module
 
-public import LeanPool.C19Wigner.Overlap
+public import LeanPool.C19Wigner.Closure
 
 /-! # An all-tick quantitative negativity witness -/
 
@@ -85,8 +85,10 @@ omit [NeZero L] in
 theorem modeAt_norm (h : ℝ) (hs : StableBand h) (a : PacketMode L → ℂ) (n : ℕ)
     (k : Site L) (j : Fin 2) :
     ‖modeAt h (packetRates L) a n (k, j)‖ = ‖a (k, j)‖ := by
-  change ‖root L h k ^ n * a (k, j)‖ = _
-  rw [norm_mul, norm_pow, root_norm_one L hs, one_pow, one_mul]
+  apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
+  simpa only [Complex.normSq_eq_norm_sq] using
+    mode_weight_conserved h (packetRates L) a n (k, j)
+      ((by norm_num : (0 : ℝ) ≤ 361).trans (modalRate_lower L k)) (stable_packet_modes L hs (k, j))
 
 /-- Two distinct modes with arbitrary nonzero complex amplitudes. -/
 def twoMode (p r : Site L) (u v : ℂ) : PacketMode L → ℂ :=

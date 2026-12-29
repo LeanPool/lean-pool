@@ -79,7 +79,7 @@ theorem wigner_native_tick (h : ℝ) (a : PacketMode L → ℂ) (n : ℕ)
     (j : Fin 2) (x k : Site L) :
     wigner L (modeAt h (packetRates L) a (n + 1)) j x k =
       ∑ q, torusChar L (q + q) x * (beat L h k q * beatAt L h a n j k q) := by
-  unfold wigner
+  unfold wigner synthBeat
   exact Finset.sum_congr rfl fun q _ =>
     congrArg (torusChar L (q + q) x * ·) (beat_native_tick L h a n j k q)
 

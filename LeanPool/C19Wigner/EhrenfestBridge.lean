@@ -7,7 +7,7 @@ Authors: G. D. Partin
 /- Adapted from the MIT-licensed gpartin/LeanWignerDerivation. -/
 module
 
-public import LeanPool.C19Wigner.Streaming
+public import LeanPool.C19Wigner.LongWave
 public import LeanPool.C19Ehrenfest.Continuum
 
 /-! # Cross-check of the Wigner streaming velocity against the native Ehrenfest readout -/

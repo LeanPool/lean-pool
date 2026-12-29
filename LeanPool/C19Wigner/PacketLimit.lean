@@ -7,7 +7,7 @@ Authors: G. D. Partin
 /- Adapted from the MIT-licensed gpartin/LeanWignerDerivation. -/
 module
 
-public import LeanPool.C19Wigner.TickStreaming
+public import LeanPool.C19Wigner.Streaming
 public import Mathlib.Algebra.Order.Floor.Ring
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 

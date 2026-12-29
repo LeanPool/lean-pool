@@ -8,6 +8,7 @@ module
 
 public import LeanPool.C19Wigner.PacketGrid
 public import LeanPool.C19Wigner.Negativity
+public import LeanPool.C19Wigner.Overlap
 public import LeanPool.C19Wigner.Controls
 public import LeanPool.C19Wigner.EhrenfestBridge
 

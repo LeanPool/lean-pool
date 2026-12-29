@@ -68,6 +68,9 @@ theorem double_halve (L : ℕ) (ho : Odd L) (v : Site L) :
   change _ * v i + _ * v i = v i
   rw [← mul_add, ← two_mul, ← mul_assoc, half_scalar_mul_two L ho, one_mul]
 
+theorem doubling_injective (L : ℕ) (ho : Odd L) : Function.Injective (fun q : Site L => q + q) :=
+  Function.LeftInverse.injective (halve_double L ho)
+
 /-- Pass from midpoint and half-separation to the original ordered pair. -/
 def endpoints (L : ℕ) (ho : Odd L) : Site L × Site L ≃ Site L × Site L where
   toFun p := (p.1 + p.2, p.1 - p.2)

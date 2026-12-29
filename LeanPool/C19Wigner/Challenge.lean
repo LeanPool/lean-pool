@@ -8,6 +8,7 @@ module
 
 public import LeanPool.C19Wigner.PacketGrid
 public import LeanPool.C19Wigner.Negativity
+public import LeanPool.C19Wigner.Overlap
 meta import LeanPoolLinters.Challenge
 
 /-! # Wigner transport and interference on a cubic lattice -/

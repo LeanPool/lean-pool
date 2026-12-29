@@ -7,7 +7,7 @@ Authors: G. D. Partin
 /- Adapted from the MIT-licensed gpartin/LeanWignerDerivation. -/
 module
 
-public import LeanPool.C19Wigner.Closure
+public import LeanPool.C19Wigner.Readout
 
 /-! # The even-period obstruction and a single-mode control -/
 

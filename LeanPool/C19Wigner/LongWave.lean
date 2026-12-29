@@ -7,7 +7,7 @@ Authors: G. D. Partin
 /- Adapted from the MIT-licensed gpartin/LeanWignerDerivation. -/
 module
 
-public import LeanPool.C19Wigner.NativeTick
+public import LeanPool.C19QuantumSpeedLimit.Band
 public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 

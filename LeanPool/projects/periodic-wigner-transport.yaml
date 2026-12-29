@@ -1,11 +1,12 @@
 slug: periodic-wigner-transport
 title: Wigner transport and interference on a cubic lattice
 summary: >-
-  The free transverse sector of a centered cubic-lattice update induces a closed Wigner step
-  and exact position and momentum marginals on odd periodic grids. At a fixed stable
-  timestep, fixed finite bands converge uniformly on bounded slow-time intervals to the
-  streaming packet, the Wigner overlap is conserved, the phase step is reversible, and an
-  explicit two-mode family has a negative Wigner value at every tick.
+  Positive-frequency packets of the linearized free transverse update on odd periodic cubic
+  grids obey a closed Wigner step at a stable timestep. The Wigner readout has exact position
+  and momentum marginals. At a fixed stable timestep, finite bands converge uniformly on
+  bounded slow-time intervals to the streaming packet, the Wigner overlap is conserved, the
+  phase step is reversible, and an explicit two-mode family has a negative Wigner value at
+  every tick.
 branch: mathematical physics
 entry_module: LeanPool.C19Wigner
 authors:
@@ -33,7 +34,9 @@ main_declarations:
 main_results:
 - declaration: C19Wigner.wigner_closed_native_tick
   informal: >-
-    The exact one-tick Wigner update uses only the current phase-space readout.
+    At a stable timestep, the exact one-tick Wigner update uses only the current phase-space
+    readout for a positive-frequency packet whose paired transverse layers arise from the
+    same mode amplitudes.
 - declaration: C19Wigner.native_wigner_packet_converges
   informal: >-
     At a fixed stable native timestep, a fixed finite band converges uniformly on bounded
