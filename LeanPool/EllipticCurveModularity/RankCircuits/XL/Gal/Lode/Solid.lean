@@ -7,6 +7,7 @@ Authors: OpenAI
 
 module
 
+import LeanPool.EllipticCurveModularity.Support.NumberTheory.PrimeBounds
 public import LeanPool.EllipticCurveModularity.RankCircuits.XL.Gal.Lode.Edge
 
 /-! # Lifting periods of matrices across reduction -/
@@ -42,9 +43,7 @@ variable (hp : 3 ≤ p.val) (hq : q ≠ p) {r : LRes p q} (Y : Lifting r)
 
 include hp
 
-lemma two_mod : (2 : ZMod p) ≠ 0 := by
-  simpa using (mt (CharP.cast_eq_zero_iff (ZMod p) p.val 2).mp
-    (Nat.not_dvd_of_pos_of_lt (by decide) hp))
+lemma two_mod : (2 : ZMod p) ≠ 0 := two_ne_zero_zmod hp
 
 lemma two_ne_neg : (2 : ZMod p) ≠ -2 := by
   intro h

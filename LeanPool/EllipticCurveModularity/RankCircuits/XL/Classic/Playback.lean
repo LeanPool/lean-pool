@@ -54,8 +54,17 @@ theorem cut : ∀ᶠ q in cofinite, ∀ f, s.plays f 1 → Cusp f → ∀ n : �
   exact ⟨_,hg,hc.sub cy,fun l => by rw [map_sub, ey]; rfl⟩
 
 include s in
-theorem played [NeZero N] (hd : Diagnostic p t) (hs : Purify.Small p (Level.gamma0 N)) :
-    Heard p N r t := by
+/-- A common localized detecting tuple for pairings with zero, one, or two Hecke operators. -/
+theorem localized_pairings [NeZero N] (hd : Diagnostic p t)
+    (hs : Purify.Small p (Level.gamma0 N)) :
+    ∃ (ι : Type) (_ : Fintype ι) (x : ι → SymH p t)
+        (d : ι → SymH p t →ₗ[ℤ_[p]] Divs p),
+      (∀ i, Fixed (Level.gamma0 N) (x i)) ∧
+      (∑ i, d i (x i)) = Divs.coin p r ∧
+      ∀ᶠ q in cofinite,
+        (∑ i, d i (Hec q (x i))) = t q • Divs.coin p r ∧
+        ∀ᶠ l in cofinite,
+          (∑ i, d i (Hec l (Hec q (x i)))) = (t l * t q) • Divs.coin p r := by
   obtain ⟨ι,fin,ls,d,h⟩ := microphone N s.l
   have he (f a) (hf : s.plays f a) (hc : Cusp f) :
       ∑ i, d i (echo (ls i) f) = a • Divs.coin p r :=
@@ -82,8 +91,18 @@ theorem played [NeZero N] (hd : Diagnostic p t) (hs : Purify.Small p (Level.gamm
     exact hc.echo_fixed _ (s.flag hf)
   · simp only [LinearMap.comp_apply, val, he f 1 hf hc, one_smul]
   · filter_upwards [s.hecke] with q hq
+    constructor
+    · simp only [LinearMap.comp_apply, SymH.val_Hec, val, ← hc.echo_hec,
+        he _ _ (hq _ _ hf) (hc.hec q), mul_one]
+    filter_upwards [s.hecke] with l hl'
     simp only [LinearMap.comp_apply, SymH.val_Hec, val, ← hc.echo_hec,
-      he _ _ (hq _ _ hf) (hc.hec q), mul_one]
+      ← (hc.hec q).echo_hec, he _ _ (hl' _ _ (hq _ _ hf)) ((hc.hec q).hec l), mul_one]
+
+include s in
+theorem played [NeZero N] (hd : Diagnostic p t) (hs : Purify.Small p (Level.gamma0 N)) :
+    Heard p N r t := by
+  obtain ⟨ι, fin, x, d, fixed, coin, pairings⟩ := s.localized_pairings hd hs
+  exact ⟨ι, fin, x, d, fixed, coin, pairings.mono fun _ h => h.1⟩
 
 end Verse
 

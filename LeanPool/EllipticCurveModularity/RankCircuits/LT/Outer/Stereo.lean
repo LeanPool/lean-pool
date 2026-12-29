@@ -40,35 +40,8 @@ lemma stereo_verse [NeZero N] (s : Verse p N r t)
     (hd : Diagnostic p t) : Stereo p t r := by
   have hs : Purify.Small p (Level.gamma0 N) :=
     ⟨fun _ _ => Width.torsion_symbol _ _, Width.finite_symbol _ (Level.good_gamma0 _)⟩
-  obtain ⟨ι,fin,ls,d,h⟩ := microphone N s.l
-  have he (f a) (hf : s.plays f a) (hc : Cusp f) :
-      ∑ i, d i (echo (ls i) f) = a • Divs.coin p r :=
-    (h _ (s.flag hf).sheet hc).trans (s.value hf)
-  let good := fun x => ∃ f, s.plays f 1 ∧ Cusp f ∧ x = fun i => echo (ls i) f
-  have hg : ∃ x, good x := by
-    obtain ⟨f,hf,hc⟩ := s.cusp hd
-    exact ⟨_, f,hf,hc,rfl⟩
-  have hl : ∀ x, good x → ∀ i, Fixed (Level.gamma0 N) (x i) := by
-    rintro _ ⟨f,hf,hc,rfl⟩ i
-    exact hc.echo_fixed _ (s.flag hf)
-  have el : ∃ x, good x ∧ ∀ i, Localized p t (x i) := by
-    refine Purify.localize t hs _ hg hl ?_
-    filter_upwards [s.cut] with q hq
-    rintro _ ⟨f,hf,hc,rfl⟩ n hn
-    obtain ⟨g,hg,cg,eg⟩ := hq f hf hc n hn
-    exact ⟨g,hg,cg,funext fun i => (eg _).symm⟩
-  obtain ⟨_,⟨f,hf,hc,rfl⟩,hlocal⟩ := el
-  let x (i) : SymH p t :=
-    SymH.of _ (hc.echo_center _ (Flagged.center (s.flag hf))) (hlocal i)
-  have val (i) : SymH.val (x i) = echo (ls i) f := SymH.val_of ..
-  refine ⟨ι,fin,x, fun i => d i ∘ₗ SymH.val, ?_⟩
-  filter_upwards [s.hecke] with q hq
-  constructor
-  · simp only [LinearMap.comp_apply, SymH.val_Hec, val, ← hc.echo_hec,
-      he _ _ (hq _ _ hf) (hc.hec q), mul_one]
-  filter_upwards [s.hecke] with l hl
-  simp only [LinearMap.comp_apply, SymH.val_Hec, val, ← hc.echo_hec,
-    ← (hc.hec q).echo_hec, he _ _ (hl _ _ (hq _ _ hf)) ((hc.hec q).hec l), mul_one]
+  obtain ⟨ι, fin, x, d, -, -, pairings⟩ := s.localized_pairings hd hs
+  exact ⟨ι, fin, x, d, pairings⟩
 
 lemma stereo_bud [NeZero N] (h : Bud p N t)
     (hd : Diagnostic p t) (r : ℕ) : Stereo p t r :=

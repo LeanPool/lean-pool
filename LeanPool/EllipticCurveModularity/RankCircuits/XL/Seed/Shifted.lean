@@ -68,31 +68,6 @@ variable {ι G : Type} [Fintype ι] [AddCommGroup G] [Countable G]
   (T : HR.Tiling e v)
 
 open scoped Classical in
-private lemma corr (z : ι → ℝ) :
-    (∫ x in T.base, P e (x+z) * P e x) =
-      (1/2 : ℝ)^Fintype.card ι * ∑' g, gau 1 (z + e g) := by
-  obtain ⟨C,hC⟩ := P_bound T
-  have hi : Integrable (fun x ↦ P e (x+z) * gau 2 x) :=
-    (int_gau (by norm_num)).bdd_mul
-      (P_meas.comp (measurable_id'.add_const z)).aestronglyMeasurable
-      (Eventually.of_forall fun _ ↦ hC _)
-  calc
-    _ = ∫ x, P e (x+z) * gau 2 x := by
-        rw [← T.integral_period hi]
-        simp_rw [add_right_comm _ (e _) z, P_period, tsum_mul_left]
-        rfl
-    _ = ∑' g, ∫ x, gau 2 (x + (z + e g)) * gau 2 x := by
-        simp_rw [P, ← tsum_mul_right, add_assoc]
-        symm
-        apply integral_tsum_of_summable_integral_norm
-        · intro g
-          simp_rw [gau_corr]
-          exact ((int_gau (by norm_num)).comp_add_right _).mul_const _
-        · simp_rw [norm_mul, Real.norm_of_nonneg (gau_pos ..).le, integral_corr]
-          exact ((bounded T zero_lt_one).choose_spec z).1.mul_left _
-    _ = _ := by simp_rw [integral_corr, tsum_mul_left]
-
-open scoped Classical in
 private lemma cross (y : ι → ℝ) (hy : ∀ g, wave y (e g) = 1) (z : ι → ℝ) :
     conj (∫ x in T.base, (P e x : ℂ) * conj (wave y x)) *
       (∫ x in T.base, (P e (x+z) : ℂ) * conj (wave y x)) =
@@ -147,7 +122,7 @@ theorem shifted_poisson {I : Type} (y : I → ι → ℝ) (hy : Function.Injecti
     rw [mul_left_comm (exp v)]
     exact sat.mul_left _) ((hq z).toLp _)
   simp_rw [inner_two, μ, fun i ↦ cross T _ (hp i) z, Complex.conj_ofReal,
-    ← Complex.ofReal_mul, integral_complex_ofReal, corr T] at heq
+    ← Complex.ofReal_mul, integral_complex_ofReal, P_correlation T] at heq
   have hc : (↑((1/2 : ℝ)^Fintype.card ι) : ℂ) ≠ 0 :=
     Complex.ofReal_ne_zero.mpr (by positivity)
   rw [Complex.ofReal_mul, mul_left_comm (exp v : ℂ)] at heq

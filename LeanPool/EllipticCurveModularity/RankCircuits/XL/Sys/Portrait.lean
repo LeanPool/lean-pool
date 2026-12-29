@@ -7,6 +7,7 @@ Authors: OpenAI
 
 module
 
+import LeanPool.EllipticCurveModularity.Support.NumberTheory.PrimeBounds
 public import LeanPool.EllipticCurveModularity.RankCircuits.XL.Gal.Packet
 public import LeanPool.EllipticCurveModularity.RankCircuits.XL.Sys.Mirror
 
@@ -30,9 +31,8 @@ abbrev chi (p : Primes) : GQ →* ℤ_[p] := (Units.coeHom _).comp (cycl p)
 /-- The cyclotomic character mapped into `QL p`. -/
 abbrev qi (p : Primes) : GQ →* QL p := (ink p).toMonoidHom.comp (chi p)
 
-lemma two_ne_zero_mod (p : Primes) (hp : 3 ≤ (p : ℕ)) : (2 : ZMod p) ≠ 0 := by
-  have : ¬(p : ℕ) ∣ 2 := Nat.not_dvd_of_pos_of_lt (by decide) (by omega)
-  exact_mod_cast mt (ZMod.natCast_eq_zero_iff 2 p).mp this
+lemma two_ne_zero_mod (p : Primes) (hp : 3 ≤ (p : ℕ)) : (2 : ZMod p) ≠ 0 :=
+  two_ne_zero_zmod hp
 
 lemma two_reduces (p : Primes) : Reduces (2 : QL p) 2 := by
   simpa using Reduces.natCast (p := p) 2

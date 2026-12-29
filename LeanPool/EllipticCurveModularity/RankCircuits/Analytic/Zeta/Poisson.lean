@@ -169,28 +169,35 @@ lemma P_bound : ∃ C, ∀ x, ‖P e x‖ ≤ C := by
   rw [P, Real.norm_of_nonneg (tsum_nonneg (fun _ ↦ (gau_pos _ _).le))]
   exact (h x).2
 
-lemma P_energy :
-    (∫ x in T.base, ‖(P e x : ℂ)‖^2) = (1/2 : ℝ)^Fintype.card ι * theta e := by
-  simp_rw [Complex.norm_real, Real.norm_eq_abs, sq_abs]
+/-- The correlation of the periodized Gaussian with a translate of itself. -/
+lemma P_correlation (z : ι → ℝ) :
+    (∫ x in T.base, P e (x+z) * P e x) =
+      (1/2 : ℝ)^Fintype.card ι * ∑' g, gau 1 (z + e g) := by
   obtain ⟨C,hC⟩ := P_bound T
-  have hi : Integrable (fun x ↦ P e x * gau 2 x) :=
-    (int_gau (by norm_num)).bdd_mul P_meas.aestronglyMeasurable
-      (Filter.Eventually.of_forall hC)
+  have hi : Integrable (fun x ↦ P e (x+z) * gau 2 x) :=
+    (int_gau (by norm_num)).bdd_mul
+      (P_meas.comp (measurable_id'.add_const z)).aestronglyMeasurable
+      (Filter.Eventually.of_forall fun x ↦ hC (x + z))
   calc
-    _ = ∫ x, P e x * gau 2 x := by
+    _ = ∫ x, P e (x+z) * gau 2 x := by
         rw [← T.integral_period hi]
-        simp_rw [pow_two, P_period, tsum_mul_left]
+        simp_rw [add_right_comm _ (e _) z, P_period, tsum_mul_left]
         rfl
-    _ = ∑' g, ∫ x, gau 2 (x + e g) * gau 2 x := by
-        simp_rw [P, ← tsum_mul_right]
+    _ = ∑' g, ∫ x, gau 2 (x + (z + e g)) * gau 2 x := by
+        simp_rw [P, ← tsum_mul_right, add_assoc]
         symm
         apply integral_tsum_of_summable_integral_norm
         · intro g
           simp_rw [gau_corr]
           exact ((int_gau (by norm_num)).comp_add_right _).mul_const _
         · simp_rw [norm_mul, Real.norm_of_nonneg (gau_pos ..).le, integral_corr]
-          exact (summable_theta T).mul_left _
-    _ = _ := by simp_rw [integral_corr, tsum_mul_left]; rfl
+          exact ((bounded T zero_lt_one).choose_spec z).1.mul_left _
+    _ = _ := by simp_rw [integral_corr, tsum_mul_left]
+
+lemma P_energy :
+    (∫ x in T.base, ‖(P e x : ℂ)‖^2) = (1/2 : ℝ)^Fintype.card ι * theta e := by
+  simp_rw [Complex.norm_real, Real.norm_eq_abs, sq_abs, pow_two]
+  simpa only [add_zero, zero_add, theta] using P_correlation T 0
 
 lemma wave_P (y : ι → ℝ) (hy : ∀ g, wave y (e g) = 1) :
     ‖∫ x in T.base, (P e x : ℂ) * conj (wave y x)‖^2 =

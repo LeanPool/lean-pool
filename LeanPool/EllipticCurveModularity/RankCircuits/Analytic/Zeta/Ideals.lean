@@ -7,6 +7,7 @@ Authors: OpenAI
 
 module
 
+public import LeanPool.EllipticCurveModularity.Support.NumberTheory.PrincipalFractionalIdeal
 public import LeanPool.EllipticCurveModularity.RankCircuits.Analytic.Box
 public import Mathlib.NumberTheory.NumberField.Discriminant.Different
 public import LeanPool.EllipticCurveModularity.RankCircuits.Cash
@@ -75,11 +76,7 @@ lemma mass_dual (J : FI K) :
   ring
 
 /-- The homomorphism sending `x ∈ Kˣ` to the principal fractional ideal it generates. -/
-def prin : Kˣ →* FI K where
-  toFun x := Units.mk0 (FractionalIdeal.spanSingleton (𝓞 K)⁰ (x : K))
-    (FractionalIdeal.spanSingleton_ne_zero_iff.mpr x.ne_zero)
-  map_one' := Units.ext (map_one (FractionalIdeal.spanSingleton (𝓞 K)⁰))
-  map_mul' _ _ := Units.ext (map_mul (FractionalIdeal.spanSingleton (𝓞 K)⁰) _ _)
+def prin : Kˣ →* FI K := principalFractionalIdeal
 
 /-- The logarithm of the absolute value of `x` at the infinite place `w`. -/
 def archLog (x : Kˣ) (w : InfinitePlace K) := log (w x)

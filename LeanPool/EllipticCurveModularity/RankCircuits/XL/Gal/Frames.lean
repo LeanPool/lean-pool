@@ -7,6 +7,7 @@ Authors: OpenAI
 
 module
 
+import LeanPool.EllipticCurveModularity.Support.NumberTheory.PrimeBounds
 public import LeanPool.EllipticCurveModularity.RankCircuits.XL.Gal.Tilt
 public import LeanPool.EllipticCurveModularity.RankCircuits.XL.Gal.Dye
 public import LeanPool.EllipticCurveModularity.RankCircuits.XL.Gal.Lode.Two
@@ -102,11 +103,7 @@ lemma rescale_map_one (f : A →+* B) {a : Aˣ} (h : f a.val = 1) :
 
 end
 
-lemma two_ne (hp : 3 ≤ (p : ℕ)) : (2 : ZMod p) ≠ 0 := by
-  have h : ((2 : ℕ) : ZMod p) ≠ 0 := by
-    rw [Ne, ZMod.natCast_eq_zero_iff]
-    exact Nat.not_dvd_of_pos_of_lt (by decide) hp
-  simpa using h
+lemma two_ne (hp : 3 ≤ (p : ℕ)) : (2 : ZMod p) ≠ 0 := two_ne_zero_zmod hp
 
 lemma invol_sign {K : Type*} [Field K] (ht : (2 : K) ≠ 0) {x : Mat K}
     (hx : x ^ 2 = 1) (hd : x.det = -1) :

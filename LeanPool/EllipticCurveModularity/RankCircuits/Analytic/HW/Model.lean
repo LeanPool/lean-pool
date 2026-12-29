@@ -7,6 +7,7 @@ Authors: OpenAI
 
 module
 
+import LeanPool.EllipticCurveModularity.Support.NumberTheory.PrimeBounds
 public import LeanPool.EllipticCurveModularity.RankCircuits.Analytic.HW.Local
 public import LeanPool.EllipticCurveModularity.RankCircuits.EC.Atlas
 public import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
@@ -51,8 +52,7 @@ theorem exists_short (E : WeierstrassCurve ℚ) [E.IsElliptic] :
   exact ((s*c) • E).isUnit_Δ.ne_zero (by rw [e, map_Δ, h, map_zero])
 
 lemma eventually_large (n : ℕ) : ∀ᶠ p : Nat.Primes in cofinite, n < p.val :=
-  (Set.finite_Iic n).preimage Subtype.val_injective.injOn |>.subset
-    (fun p hp => show p.val ≤ n from not_lt.mp hp)
+  eventually_prime_gt n
 
 private lemma eventually_unit (n : ℤ) (hn : n ≠ 0) :
     ∀ᶠ p : Nat.Primes in cofinite, IsUnit (n : PadicInt p.val) := by

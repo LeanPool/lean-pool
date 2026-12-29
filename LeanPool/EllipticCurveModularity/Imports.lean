@@ -1337,6 +1337,8 @@ public import LeanPool.EllipticCurveModularity.RankCircuits.XL.Sys.Words
 public import LeanPool.EllipticCurveModularity.Submission
 public import LeanPool.EllipticCurveModularity.Support.Algebra.Order.MultiplicationBounds
 public import LeanPool.EllipticCurveModularity.Support.Logic.Equiv.ApplyEq
+public import LeanPool.EllipticCurveModularity.Support.NumberTheory.PrimeBounds
+public import LeanPool.EllipticCurveModularity.Support.NumberTheory.PrincipalFractionalIdeal
 public import LeanPool.EllipticCurveModularity.Transcendence.Curves.Cover.Branch
 public import LeanPool.EllipticCurveModularity.Transcendence.Curves.Cover.Frame
 public import LeanPool.EllipticCurveModularity.Transcendence.Curves.Cover.FrameDefs

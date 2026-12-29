@@ -7,6 +7,7 @@ Authors: OpenAI
 
 module
 
+public import LeanPool.EllipticCurveModularity.Support.NumberTheory.PrincipalFractionalIdeal
 public import Mathlib.NumberTheory.NumberField.Basic
 public import Mathlib.LinearAlgebra.Dimension.DivisionRing
 public import Mathlib.NumberTheory.RamificationInertia.Inertia
@@ -279,14 +280,8 @@ open scoped Classical in
 @[simp] lemma lat_le {I J : D K} : I.lat ≤ J.lat ↔ J ≤ I := fi_le
 end D
 
--- As in Zeta.prin.
-open scoped Classical in
 /-- The homomorphism sending a unit of `K` to the principal fractional ideal it generates. -/
-def FI.principal : Kˣ →* FI K where
-  toFun x := Units.mk0 (FractionalIdeal.spanSingleton (𝓞 K)⁰ (x : K))
-    (FractionalIdeal.spanSingleton_ne_zero_iff.mpr x.ne_zero)
-  map_one' := Units.ext (map_one (FractionalIdeal.spanSingleton (𝓞 K)⁰))
-  map_mul' _ _ := Units.ext (map_mul (FractionalIdeal.spanSingleton (𝓞 K)⁰) _ _)
+def FI.principal : Kˣ →* FI K := principalFractionalIdeal
 
 open scoped Classical in
 /-- Principal divisor, on all field elements with dummy 0 at 0. -/

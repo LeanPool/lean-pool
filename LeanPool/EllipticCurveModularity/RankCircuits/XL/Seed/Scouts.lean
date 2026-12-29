@@ -7,6 +7,7 @@ Authors: OpenAI
 
 module
 
+import LeanPool.EllipticCurveModularity.Support.NumberTheory.PrimeBounds
 public import LeanPool.EllipticCurveModularity.RankCircuits.XL.Seed.Palette
 import LeanPool.EllipticCurveModularity.RankCircuits.XL.Seed.Block
 import LeanPool.EllipticCurveModularity.RankCircuits.XL.Seed.Amplifier
@@ -104,10 +105,8 @@ lemma Scout.locate (H : Subgroup GQ) [H.Normal] (o : IsOpen (H : Set GQ))
   obtain ⟨u,rfl⟩ := surj y
   exact h u ((iff ..).mp (by rw [map_mul,map_mul,map_inv,e]))
 
-open scoped Classical in
 lemma prime_gt (n : ℕ) : ∀ᶠ p : Nat.Primes in cofinite, n < p.val :=
-  (Set.finite_Iic n).preimage (f := fun p : Nat.Primes ↦ p.val) (fun _ _ _ _ ↦ Subtype.ext)
-    |>.subset (fun p h ↦ show p.val ≤ n from not_lt.mp h)
+  eventually_prime_gt n
 
 open scoped Classical in
 open Topology in

@@ -6,6 +6,7 @@ Authors: OpenAI
 -- Modified by Lean Pool for the Lean 4.36.0 and Mathlib port.
 
 module
+import LeanPool.EllipticCurveModularity.Support.NumberTheory.PrimeBounds
 public import Mathlib.Analysis.Normed.Ring.Ultra
 public import LeanPool.EllipticCurveModularity.RankCircuits.LT.Base.Degree
 import LeanPool.EllipticCurveModularity.Support.Algebra.Order.MultiplicationBounds
@@ -66,11 +67,8 @@ lemma cofinite_row {P : Row → Prop} :
     Set.mem_image, Set.mem_ofPred_eq, reduceCtorEq, and_false, exists_const, or_false,
     Option.some.injEq, exists_eq_right, false_or]; exact h)
 
-open scoped Classical in
-lemma cofinite_large (n : ℕ) : ∀ᶠ p : Nat.Primes in cofinite, n < p.val := by
-  have h := (Subtype.val_injective (p:=Nat.Prime)).tendsto_cofinite
-  rw [Nat.cofinite_eq_atTop] at h
-  exact h.eventually (eventually_gt_atTop n)
+lemma cofinite_large (n : ℕ) : ∀ᶠ p : Nat.Primes in cofinite, n < p.val :=
+  eventually_prime_gt n
 
 open scoped Classical in
 lemma norm_rat_late (q : ℚ) : ∀ᶠ p : Nat.Primes in cofinite, ‖(q : ℚ_[p])‖ ≤ 1 := by

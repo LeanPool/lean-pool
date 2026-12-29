@@ -7,6 +7,7 @@ Authors: OpenAI
 
 module
 
+import LeanPool.EllipticCurveModularity.Support.NumberTheory.PrimeBounds
 public import LeanPool.EllipticCurveModularity.RankCircuits.XL.Gal.Gauge
 public import LeanPool.EllipticCurveModularity.RankCircuits.XL.North.Seal
 
@@ -60,9 +61,7 @@ lemma inv_mem_sample [Finite ι] {R : Subalgebra ℤ_[p] (ι → QL p)} {x : ι 
   · exact funext fun i => mul_inv_cancel₀ (norm_ne_zero_iff.mp ((hu i).trans_ne one_ne_zero))
   · exact integral_family fun i => by simp [hu]
 
-lemma residue_two (hp : 3 ≤ (p : ℕ)) : (2 : ZMod p) ≠ 0 := by
-  simpa using mt (CharP.cast_eq_zero_iff (ZMod p) p 2).mp
-    (Nat.not_dvd_of_pos_of_lt (by decide) hp)
+lemma residue_two (hp : 3 ≤ (p : ℕ)) : (2 : ZMod p) ≠ 0 := two_ne_zero_zmod hp
 
 lemma mem_half [Finite ι] (hp : 3 ≤ (p : ℕ)) (R : Subalgebra ℤ_[p] (ι → QL p)) :
     (fun _ => (2 : QL p)⁻¹) ∈ R := by
