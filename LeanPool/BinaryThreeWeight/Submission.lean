@@ -31,9 +31,10 @@ module
 public import LeanPool.BinaryThreeWeight.Arbitrary
 public import LeanPool.BinaryThreeWeight.SelfSharp
 public import LeanPool.BinaryThreeWeight.CubicClasses.ExactFour
+public import LeanPool.BinaryThreeWeight.Motion
 meta import LeanPoolLinters.Challenge
 
-/-! Binary codes of length 48, affine classes of cubic signs and six-dimensional sections. -/
+/-! Binary codes of length 48, coordinate motion, cubic signs and six-dimensional sections. -/
 
 challenge_pair
 
@@ -110,3 +111,21 @@ public theorem problem_bias :
       (_t : IsSign q) (_k : IsQuad q),
       (8 : ℤ) ∣ (∑ x, f x * q x) - ∑ x, f x :=
   LeanPool.BinaryThreeWeight.Unrestricted.Twist.bias
+
+public theorem problem_cubic_minimum :
+    ∀ {G : Type*} [AddCommGroup G] [Fintype G] {g : G → ℤ} (_s : IsSign g)
+      (_z : g 0 = 1) (_quad : ∀ u, IsQuad (diff g u)),
+      -3 * (Fintype.card G : ℤ) ≤ 4 * ∑ x, g x :=
+  LeanPool.BinaryThreeWeight.Bias.cubic_minimum
+
+public theorem problem_fixed_motion_upper :
+    ∀ {C : Code} {p : Equiv.Perm Position} [Fintype (fixedSubcode C p)] (_hw : AllowedWeights C),
+      (Fintype.card (fixedSubcode C p) : ℤ) * (motion p - 8 : ℤ) ≤ 2304 :=
+  LeanPool.BinaryThreeWeight.fixed_motion_upper
+
+public theorem problem_fixed_motion_lower :
+    ∀ {C : Code} {p : Equiv.Perm Position} [Fintype C] [Fintype (fixedSubcode C p)]
+      (_hw : AllowedWeights C) (_hp : Preserves C p),
+      40 * ((Fintype.card C : ℤ) - Fintype.card (fixedSubcode C p)) ≤
+        (Fintype.card C : ℤ) * motion p :=
+  LeanPool.BinaryThreeWeight.fixed_motion_lower
