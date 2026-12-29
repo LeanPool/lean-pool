@@ -498,7 +498,7 @@ theorem tendsto_mulBorel_collarMax {q m : ℕ} (hR : 0 < R) (hA : 0 < A) (hBU : 
     simp only [hfK _ x hx, hf₀K x hx]
     exact tendsto_const_nhds.max (hlim 0 x (hKU hx))
   -- the order unit and the test forms `c χ ω₀^m ∓ φ γ`
-  obtain ⟨C, hC0, hCm, hCp⟩ := exists_orderUnit γ.2
+  obtain ⟨C, hC0, hCm, hCp⟩ := exists_orderUnit γ.property
   obtain ⟨Φ, hΦ⟩ := φ.continuous.bounded_above_of_compact_support φ.hasCompactSupport
   have hΦ' : ∀ x, |φ x| ≤ Φ := fun x => by simpa [Real.norm_eq_abs] using hΦ x
   have hΦ0 : 0 ≤ Φ := (abs_nonneg _).trans (hΦ' z₀)

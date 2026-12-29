@@ -52,7 +52,7 @@ theorem restrict_eq_of_testFunction_integral_eq {U : Opens (ComplexModel n)}
     intro K hK
     rw [show ρ.comap Subtype.val K = ρ (Subtype.val '' K) by
       exact comap_subtypeVal_apply U.isOpen.measurableSet ρ K]
-    exact hρ _ (hK.image continuous_subtype_val) (by rintro _ ⟨x, _, rfl⟩; exact x.2)⟩
+    exact hρ _ (hK.image continuous_subtypeVal) (by rintro _ ⟨x, _, rfl⟩; exact x.property)⟩
   let _ := hfin μ hμf
   let _ := hfin ν hνf
   let _ : IsLocallyFiniteMeasure μU := inferInstance

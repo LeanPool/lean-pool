@@ -72,7 +72,7 @@ theorem measurable_indicator_of_isLocallyBoundedPshOn {u : E → ℝ}
     exact measurable_ereal_toReal.comp hm
   · have e : (U : Set E)ᶜ.domRestrict ((U : Set E).indicator u) = fun _ => 0 := by
       funext x
-      exact Set.indicator_of_notMem x.2 _
+      exact Set.indicator_of_notMem x.property _
     rw [e]
     exact measurable_const
 
