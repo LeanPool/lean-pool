@@ -528,14 +528,8 @@ theorem odd_value_nonzero (k : ℕ) : c (2*k+3) (2*k+2) (value (2*k+3))≠0 := b
 end KZComparison
 
 namespace KZGroupLike
-open scoped TensorProduct
+open scoped TensorProduct TensorFiltration
 open CutoffDepth CutoffKZ CutoffDiagonal KZCollar
-/-- The matrix-induced ring norm on the tensor square used to compare the group-like
-identity.
--/
-local instance (N : ℕ) : NormedRing (Q ℝ N⊗[ℝ]Q ℝ N) := FiniteAlgebraNorm.normedRing _
-/-- The compatible real normed algebra structure on that tensor square. -/
-local instance (N : ℕ) : NormedAlgebra ℝ (Q ℝ N⊗[ℝ]Q ℝ N) := FiniteAlgebraNorm.normedAlgebra _
 theorem associator_diagonal (N : ℕ) :
     diagonal N (associator (weight (N+N)) (X (N+N)) (Y (N+N)))=
     associator (weight N) (X N) (Y N)⊗ₜ[ℝ]associator (weight N) (X N) (Y N) := by
@@ -1427,7 +1421,7 @@ theorem first_order (hk : 0 < k) (n : ℕ) {a : V} (ha : a ∈ F.step n) :
     exact Nat.add_le_add_left (Nat.mul_le_mul_right k (by omega)) n
   convert hsum using 1; abel
 
-theorem unit_leading (hk : 0 < k) {a u : V} (_hu : u ∈ F.step 0) (ha : a - u ∈ F.step 1) :
+theorem unit_leading (hk : 0 < k) {a u : V} (ha : a - u ∈ F.step 1) :
     exp d a-a-d u∈F.step (k+1) := by
   have ha0 : a∈F.step 0 := by rw [F.initial]; trivial
   have h₁ := first_order F d k hd hk 0 ha0
@@ -1437,9 +1431,9 @@ theorem unit_leading (hk : 0 < k) {a u : V} (_hu : u ∈ F.step 0) (ha : a - u �
   have h₂' : d a-d u∈F.step (k+1) := by simpa only [Nat.add_comm 1 k] using h₂
   convert (F.step (k+1)).add_mem h₁' h₂' using 1; abel
 
-theorem normalizes (hk : 0 < k) {a b u : V} (hu : u ∈ F.step 0) (ha : a - u ∈ F.step 1)
+theorem normalizes (hk : 0 < k) {a b u : V} (ha : a - u ∈ F.step 1)
     (hfirst : b - a - d u ∈ F.step (k + 1)) : b-exp d a∈F.step (k+1) := by
-  have hh := unit_leading F d k hd hk hu ha
+  have hh := unit_leading F d k hd hk ha
   convert (F.step (k+1)).sub_mem hfirst hh using 1; abel
 
 end CategoryExp
@@ -1698,7 +1692,7 @@ theorem leading (k : ℕ) (hk : 0 < k) (hdF : ∀ n a, a ∈ (TruncatedWords.fil
       by
   rw [←one P N d hd h1 h p q]
   exact CategoryExp.unit_leading (filtration P N) _ k (raises P N d hd h1 h k hdF hhF p q)
-    hk (filtration_one P N) ha
+    hk ha
 
 end CutoffCategory
 

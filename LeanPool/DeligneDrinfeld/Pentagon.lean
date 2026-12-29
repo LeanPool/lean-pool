@@ -71,12 +71,6 @@ namespace RealDeligneDrinfeld.KZBraidPentagon
 open DeligneDrinfeld DeligneDrinfeld.FinitePicard DeligneDrinfeld.KZCollar
 open BraidInsertionExp T4Basic
 attribute [local instance] LieRing.ofAssociativeRing
-/-- The matrix-induced normed ring structure on the real truncated braid algebra. -/
-local instance (N : ℕ) : NormedRing (BraidCutoff.Q N) := FiniteAlgebraNorm.normedRing _
-/-- The real normed algebra structure on the truncated braid algebra compatible with its ring
-norm.
--/
-local instance (N : ℕ) : NormedAlgebra ℝ (BraidCutoff.Q N) := FiniteAlgebraNorm.normedAlgebra _
 /-- The nilpotent word-length filtration on the real truncated braid algebra. -/
 def F (N : ℕ) : NilpotentFiltration (BraidCutoff.Q N) where
   space := BraidCutoff.F N
@@ -421,7 +415,7 @@ abbrev Piece (n : ℕ) := weightPiece (fun _ : Edge => 1) n
 theorem of_mem (a : Edge) : FreeLieAlgebra.of ℝ a∈Piece 1 :=
   Submodule.subset_span (WeightedWord.generator _)
 theorem chord_mem (i j : Fin 4) : chord i j∈Piece 1 := by
-  unfold chord
+  unfold chord DeligneDrinfeld.ScalarBraid.chord
   split_ifs
   · exact of_mem _
   · exact of_mem _
@@ -577,8 +571,10 @@ theorem eval_mem {n : ℕ} {p : L} (hp : p ∈ Ln n) {a b : BraidFree} (ha : a �
   apply WeightBridge.map_mem (eval a b) (fun _ => 1) (fun _ => 1) _ hp
   intro i
   cases i
-  · simpa only [eval,FreeLieAlgebra.lift_of_apply,Bool.false_eq_true,↓reduceIte] using ha
-  · simpa only [eval,FreeLieAlgebra.lift_of_apply,↓reduceIte] using hb
+  · change eval a b x ∈ Piece 1
+    rwa [eval_x]
+  · change eval a b y ∈ Piece 1
+    rwa [eval_y]
 theorem homogeneous {n : ℕ} {p : L} (hp : p ∈ Ln n) : value p∈Piece n := by
   apply (Piece n).sub_mem
   · exact (Piece n).add_mem
@@ -658,7 +654,7 @@ theorem coefficient_solution (N : ℕ) : q N∈W := by
       have hr :=
         BraidInsertionSum.free_raises N Finset.univ (fun i : Fin N => q i.val) ns hqn hn 0 1
       have hh := CategoryExp.unit_leading (CutoffCategory.filtration ∅ N) (g.D 0 1) 1 hr (by omega)
-        (filtration_one ∅ N) (KZComparison.positive_weight N)
+        (KZComparison.positive_weight N)
       have hd1 := hr 0 1 (filtration_one ∅ N)
       have hh' := filtration_antitone (∅:Set (A ℝ Bool)) N (by omega : 1≤1+1) hh
       have hz := (FreeCutoffCategory.F N 1).add_mem ((FreeCutoffCategory.F N 1).add_mem hh' hd1)

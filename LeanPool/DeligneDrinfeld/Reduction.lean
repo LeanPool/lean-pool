@@ -229,12 +229,8 @@ theorem reduce_special (q : FreeLieAlgebra ℤ Bool) {n : ℕ}
 theorem eval_comp (a b c d : FreeLieAlgebra R Bool) (q : FreeLieAlgebra R Bool) :
     eval a b (eval c d q)=eval (eval a b c) (eval a b d) q := AssociativeEvaluation.map_eval _ _ _ _
 
-theorem eval_self (q : FreeLieAlgebra R Bool) : eval x y q=q := by
-  have h : eval (R:=R) x y=LieHom.id := by
-    apply FreeLieAlgebra.hom_ext
-    intro b
-    cases b <;> simp [eval,x,y]
-  exact LieHom.congr_fun h q
+theorem eval_self (q : FreeLieAlgebra R Bool) : eval x y q=q :=
+  LieHom.congr_fun (eval_xy_eq_id (R := R)) q
 
 theorem swapped {q : FreeLieAlgebra R Bool} (hq : antisymmetry q = 0)
     (a b : FreeLieAlgebra R Bool) : eval a b q+eval b a q=0 := by

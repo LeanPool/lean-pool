@@ -26,21 +26,6 @@ namespace DeligneDrinfeld
 section
 namespace FiniteAlgebraNorm
 open scoped Matrix.Norms.Operator
-variable (A : Type*) [Ring A] [Algebra ℝ A] [FiniteDimensional ℝ A]
-
-/-- The normed ring structure over the reals induced by the left-regular matrix representation. -/
-abbrev normedRing : NormedRing A :=
-  NormedRing.induced A (Matrix (Fin (Module.finrank ℝ A)) (Fin (Module.finrank ℝ A)) ℝ)
-    (Algebra.leftMulMatrix (Module.finBasis ℝ A))
-    (Algebra.leftMulMatrix_injective (Module.finBasis ℝ A))
-
-/-- The compatible real normed algebra structure induced by the left-regular matrix
-representation.
--/
-abbrev normedAlgebra : @NormedAlgebra ℝ A _ (normedRing A).toSeminormedRing :=
-  NormedAlgebra.induced ℝ A (Matrix (Fin (Module.finrank ℝ A)) (Fin (Module.finrank ℝ A)) ℝ)
-    (Algebra.leftMulMatrix (Module.finBasis ℝ A))
-
 variable (K A : Type*) [RCLike K] [Ring A] [Algebra K A] [FiniteDimensional K A]
 
 /-- The normed ring induced by the left-regular matrix representation over the base field `K`. -/
@@ -53,6 +38,18 @@ abbrev normedRingOver : NormedRing A :=
 abbrev normedAlgebraOver : @NormedAlgebra K A _ (normedRingOver K A).toSeminormedRing :=
   NormedAlgebra.induced K A (Matrix (Fin (Module.finrank K A)) (Fin (Module.finrank K A)) K)
     (Algebra.leftMulMatrix (Module.finBasis K A))
+
+variable (A : Type*) [Ring A] [Algebra ℝ A] [FiniteDimensional ℝ A]
+
+/-- The normed ring structure over the reals induced by the left-regular matrix representation. -/
+abbrev normedRing : NormedRing A :=
+  normedRingOver ℝ A
+
+/-- The compatible real normed algebra structure induced by the left-regular matrix
+representation.
+-/
+abbrev normedAlgebra : @NormedAlgebra ℝ A _ (normedRing A).toSeminormedRing :=
+  normedAlgebraOver ℝ A
 
 end FiniteAlgebraNorm
 
@@ -433,12 +430,12 @@ theorem initial (F : ℕ → Submodule R A) (G : ℕ → Submodule R B)
 variable {C D : Type*} [NormedRing C] [NormedRing D] [NormedAlgebra ℝ C] [NormedAlgebra ℝ D]
   [FiniteDimensional ℝ C] [FiniteDimensional ℝ D]
 /-- The matrix-induced normed ring structure on the tensor product of the real algebras. -/
-local instance instNormedRingTensorProductReal : NormedRing (C⊗[ℝ]D) :=
+scoped instance instNormedRingTensorProductReal : NormedRing (C⊗[ℝ]D) :=
   FiniteAlgebraNorm.normedRing _
 /-- The real normed algebra structure compatible with the matrix-induced norm on the tensor
 product.
 -/
-local instance instNormedAlgebraRealTensorProduct : NormedAlgebra ℝ (C⊗[ℝ]D) :=
+scoped instance instNormedAlgebraRealTensorProduct : NormedAlgebra ℝ (C⊗[ℝ]D) :=
   FiniteAlgebraNorm.normedAlgebra _
 
 /-- The tensor-product filtration with cutoff given by the sum of the factor cutoffs. -/

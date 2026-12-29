@@ -3141,12 +3141,8 @@ theorem lift_embed (f : α → U) (q : FreeLieAlgebra R α) :
 
 theorem map_eval {M N : Type*} [LieRing M] [LieAlgebra R M] [LieRing N] [LieAlgebra R N]
     (f : M →ₗ⁅R⁆ N) (a b : M) (q : FreeLieAlgebra R Bool) :
-    f (BaseChangeEquations.eval a b q)=BaseChangeEquations.eval (f a) (f b) q := by
-  have h : f.comp (BaseChangeEquations.eval a b)=BaseChangeEquations.eval (f a) (f b) := by
-    apply FreeLieAlgebra.hom_ext
-    intro i
-    cases i <;> simp [BaseChangeEquations.eval]
-  exact LieHom.congr_fun h q
+    f (BaseChangeEquations.eval a b q)=BaseChangeEquations.eval (f a) (f b) q :=
+  BaseChangeEquations.map_eval f a b q
 
 end AssociativeEvaluation
 namespace CharTwoAction

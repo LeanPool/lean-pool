@@ -174,7 +174,7 @@ def braidDilation (c : ℚ) : T4 →ₗ⁅ℚ⁆ T4 :=
     (by intros; rw [←smul_add,smul_lie,lie_smul,t_three _ _ _ ‹_› ‹_› ‹_›,smul_zero,smul_zero])
 
 @[simp] theorem braidDilation_t (c : ℚ) (i j : Fin 4) : braidDilation c (t i j)=c • t i j :=
-  T4Universal.lift_t _ _ _ _ _ _ _
+  by simp [braidDilation]
 
 theorem dilation_W (c : ℚ) {p : L} (hp : p ∈ W) : dilation c p∈W := by
   change IsSolution (dilation c p)
@@ -197,7 +197,9 @@ theorem dilation_homogeneous (c : ℚ) {n : ℕ} {p : L}
     c^(treeDegree (fun _ => 1) t) • t.eval := by
     intro t
     induction t with
-    | leaf a => cases a <;> simp [Tree.eval,dilation,x,y,treeDegree_leaf,eval]
+    | leaf a =>
+      cases a <;> simp [Tree.eval, dilation, x, y, BaseChangeEquations.x, BaseChangeEquations.y,
+        treeDegree_leaf, eval]
     | node t u ht hu =>
       simp only [Tree.eval,LieHom.map_lie,treeDegree_node,ht,hu,smul_lie,lie_smul,smul_smul,
         ←pow_add,Nat.add_comm]

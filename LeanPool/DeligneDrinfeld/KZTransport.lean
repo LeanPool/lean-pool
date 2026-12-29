@@ -975,9 +975,6 @@ namespace CutoffKZ
 open CutoffDepth FinitePicard KZCollar MeasureTheory Set Filter
 open scoped Topology
 
-instance normedRing (N : ℕ) : NormedRing (Q ℝ N) := FiniteAlgebraNorm.normedRing _
-instance normedAlgebra (N : ℕ) : NormedAlgebra ℝ (Q ℝ N) := FiniteAlgebraNorm.normedAlgebra _
-
 /-- The nilpotent word-length filtration of the real cutoff algebra. -/
 def weight (N : ℕ) : NilpotentFiltration (Q ℝ N) where
   space := TruncatedWords.filtration ∅ N
@@ -1207,12 +1204,8 @@ end KZCollar
 end
 
 namespace CutoffDiagonal
-open scoped TensorProduct
+open scoped TensorProduct TensorFiltration
 open CutoffDepth CutoffKZ FinitePicard
-/-- The matrix-induced ring norm on the tensor square of the real cutoff algebra. -/
-local instance (N : ℕ) : NormedRing (Q ℝ N⊗[ℝ]Q ℝ N) := FiniteAlgebraNorm.normedRing _
-/-- The compatible normed real algebra structure on the tensor square of the cutoff algebra. -/
-local instance (N : ℕ) : NormedAlgebra ℝ (Q ℝ N⊗[ℝ]Q ℝ N) := FiniteAlgebraNorm.normedAlgebra _
 
 /-- The algebra inclusion of the first factor of the tensor square. -/
 def left (N : ℕ) : Q ℝ N →ₐ[ℝ] Q ℝ N⊗[ℝ]Q ℝ N := Algebra.TensorProduct.includeLeft

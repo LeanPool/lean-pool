@@ -404,7 +404,7 @@ theorem swap_piece (N n : ℕ) (hn : n ≤ N) (u : CutoffDepth.Q ℝ N) :
   apply piece_natural N n hn _ _ (assoc_homogeneous y x WeightBridge.y_mem WeightBridge.x_mem)
   intro i
   rw [KZSwap.swap_gen,assoc_atom]
-  cases i <;> simp only [x,y,embed_of]
+  cases i <;> simp only [x, y, BaseChangeEquations.x, BaseChangeEquations.y, embed_of]
   all_goals rfl
 theorem rotate_piece (N n : ℕ) (hn : n ≤ N) (u : CutoffDepth.Q ℝ N) :
     TensorProjection.piece n (normalVal N (ComplexComparison.realRotate N u))=
@@ -414,9 +414,10 @@ theorem rotate_piece (N n : ℕ) (hn : n ≤ N) (u : CutoffDepth.Q ℝ N) :
   intro i
   rw [ComplexComparison.realRotate_gen,assoc_atom]
   cases i
-  · simp only [y,embed_of]; rfl
+  · simp only [y, BaseChangeEquations.y, embed_of]; rfl
   · change -CutoffDepth.gen N false-CutoffDepth.gen N true=quotient ∅ N (embed (-x-y))
-    simp only [map_sub,map_neg,x,y,embed_of]; rfl
+    simp only [map_sub, map_neg, x, y, BaseChangeEquations.x, BaseChangeEquations.y, embed_of]
+    rfl
 theorem anti (n : ℕ) : q n+eval y x (q n)=0 := by
   apply UniversalEmbedding.injective
   rw [map_add,map_zero,←assoc_embed, q_embed_any n n le_rfl]
@@ -457,8 +458,8 @@ theorem weight_one_form {p : L} (hp : p ∈ Ln 1) : ∃ a b : ℝ,p=a • x+b �
     obtain ⟨u,hu,rfl⟩ := hp
     obtain ⟨a,rfl⟩ := LowWeight.tree_degree_one u hu
     cases a
-    · exact ⟨1,0,by simp [Tree.eval,x]⟩
-    · exact ⟨0,1,by simp [Tree.eval,y]⟩
+    · exact ⟨1, 0, by simp [Tree.eval, x, BaseChangeEquations.x]⟩
+    · exact ⟨0, 1, by simp [Tree.eval, y, BaseChangeEquations.y]⟩
   | zero => exact ⟨0,0,by simp⟩
   | add p q _ _ hp hq =>
     obtain ⟨a,b,rfl⟩ := hp
@@ -473,7 +474,8 @@ theorem q_one : q 1=0 := by
   have hd := q_depth 1
   have ha := coeff_support hd (FreeMonoid.of false) (by simp [GenericIhara.depth])
   rw [h,map_add,map_smul,map_smul] at ha
-  simp only [MonoidAlgebra.coeff_add,MonoidAlgebra.coeff_smul,x,y,embed_of,atom,
+  simp only [MonoidAlgebra.coeff_add,MonoidAlgebra.coeff_smul,x,y,
+    BaseChangeEquations.x, BaseChangeEquations.y, embed_of, atom,
     MonoidAlgebra.coeff_single] at ha
   norm_num at ha
   change a+Finsupp.single (FreeMonoid.of true) b (FreeMonoid.of false)=0 at ha
@@ -483,9 +485,10 @@ theorem q_one : q 1=0 := by
       simp at hh),add_zero] at ha
   have hs := anti 1
   rw [h,ha,zero_smul,zero_add] at hs
+  simp only [map_smul, eval_y] at hs
   have hh := congrArg (fun p => MonoidAlgebra.coeff (embed p) (FreeMonoid.of false)) hs
-  simp only [map_add,map_smul,map_zero,eval,y,x,FreeLieAlgebra.lift_of_apply,↓reduceIte,embed_of,
-    atom,MonoidAlgebra.coeff_add,MonoidAlgebra.coeff_smul,MonoidAlgebra.coeff_single,
+  simp only [map_add, map_smul, map_zero, x, y, BaseChangeEquations.x, BaseChangeEquations.y,
+    embed_of, atom, MonoidAlgebra.coeff_add, MonoidAlgebra.coeff_smul, MonoidAlgebra.coeff_single,
     MonoidAlgebra.coeff_zero] at hh
   norm_num at hh
   change Finsupp.single (FreeMonoid.of true) b (FreeMonoid.of false)+b=0 at hh
@@ -510,8 +513,8 @@ theorem cyclic_weight_two {p : L} (hp : p ∈ Ln 2) : cyc p=(3 : ℝ) • p := b
       obtain ⟨a,rfl⟩ := LowWeight.tree_degree_one u (by omega)
       obtain ⟨b,rfl⟩ := LowWeight.tree_degree_one v (by omega)
       cases a <;> cases b <;>
-        simp [Tree.eval,cyc,eval,x,y,lie_sub,sub_lie,lie_skew,show (3 : ℝ)=(1+1+1) by norm_num,
-          add_smul]
+        simp [Tree.eval, cyc, eval, x, y, BaseChangeEquations.x, BaseChangeEquations.y,
+          lie_sub, sub_lie, lie_skew, show (3 : ℝ) = 1 + 1 + 1 by norm_num, add_smul]
   | zero => simp
   | add p q _ _ hp hq => simp only [map_add,hp,hq,smul_add]
   | smul c p _ hp => simp only [map_smul,hp,smul_smul,mul_comm]

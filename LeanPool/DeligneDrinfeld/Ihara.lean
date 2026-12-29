@@ -299,10 +299,10 @@ theorem rational_D (p q : L) : D p q=DeligneDrinfeld.D p q := by
     apply derivation_ext
     · change D p x=DeligneDrinfeld.D p x
       rw [D_x]
-      simp [D,x]
+      simp [D, x, BaseChangeEquations.x]
     · change D p y=DeligneDrinfeld.D p y
       rw [D_y]
-      simp [D,y]
+      simp [D, y, BaseChangeEquations.y]
   exact LieDerivation.congr_fun h q
 
 theorem rational_ihara (p q : L) : ihara p q=DeligneDrinfeld.ihara p q := by
@@ -1310,7 +1310,7 @@ theorem tree_weightedWord (t : UniversalEmbedding.Tree α) : WeightedWord wt (tr
       UniversalEmbedding.Tree.eval] using WeightedWord.bracket ht hu
 
 theorem weightPiece_eq (wt : α → ℕ) (n : ℕ) : weightPiece wt n=homogeneousLie (R:=ℚ) wt n := by
-  unfold weightPiece homogeneousLie
+  unfold weightPiece ScalarWeight.weightPiece homogeneousLie
   congr 1
   ext p
   constructor
@@ -1470,8 +1470,8 @@ theorem weight_one_form {p : L} (hp : p ∈ Ln 1) : ∃ a b : ℚ,p=a • x+b �
     obtain ⟨u,hu,rfl⟩ := hp
     obtain ⟨a,rfl⟩ := tree_degree_one u hu
     cases a
-    · exact ⟨1,0,by simp [Tree.eval,x]⟩
-    · exact ⟨0,1,by simp [Tree.eval,y]⟩
+    · exact ⟨1, 0, by simp [Tree.eval, x, BaseChangeEquations.x]⟩
+    · exact ⟨0, 1, by simp [Tree.eval, y, BaseChangeEquations.y]⟩
   | zero => exact ⟨0,0,by simp⟩
   | add p q _ _ hp hq =>
     obtain ⟨a,b,rfl⟩ := hp
@@ -1503,13 +1503,12 @@ def detector (a b : Fin 4) (hab : a ≠ b) : T4 →ₗ⁅ℚ⁆ ℚ :=
     (by intros; simp only [LieRing.of_associative_ring_bracket,mul_comm,sub_self])
 
 @[simp] theorem detector_t (a b : Fin 4) (hab : a ≠ b) (i j : Fin 4) :
-    detector a b hab (t i j)=edgeValue a b i j := T4Universal.lift_t _ _ _ _ _ _ _
+    detector a b hab (t i j)=edgeValue a b i j := by simp [detector]
 
 theorem weight_one_zero {p : L} (hp : p ∈ Wn 1) : p=0 := by
   obtain ⟨a,b,rfl⟩ := weight_one_form hp.2
   have h := hp.1.2.2
-  simp only [eval,map_add,map_smul,FreeLieAlgebra.lift_of_apply,x,y,Bool.false_eq_true,
-    ↓reduceIte] at h
+  simp only [map_add, map_smul, eval_x, eval_y] at h
   have h1 := congrArg (detector 0 1 (by decide)) h
   have h2 := congrArg (detector 2 3 (by decide)) h
   norm_num [map_add,map_smul,edgeValue,Fin.ext_iff] at h1 h2
@@ -1536,8 +1535,8 @@ theorem cyclic_weight_two {p : L} (hp : p ∈ Ln 2) : cyclic p=(3 : ℚ) • p :
       obtain ⟨a,rfl⟩ := tree_degree_one u (by omega)
       obtain ⟨b,rfl⟩ := tree_degree_one v (by omega)
       cases a <;> cases b <;>
-        simp [Tree.eval,cyclic,eval,x,y,lie_sub,sub_lie,lie_skew,show (3 : ℚ)=(1+1+1) by norm_num,
-          add_smul]
+        simp [Tree.eval, cyclic, eval, x, y, BaseChangeEquations.x, BaseChangeEquations.y,
+          lie_sub, sub_lie, lie_skew, show (3 : ℚ) = 1 + 1 + 1 by norm_num, add_smul]
   | zero => simp
   | add p q _ _ hp hq => simp only [map_add,hp,hq,smul_add]
   | smul c p _ hp => simp only [map_smul,hp,smul_smul,mul_comm]

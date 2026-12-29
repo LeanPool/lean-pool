@@ -127,7 +127,7 @@ theorem leading {n : ℕ} (N : ℕ) {q : L} (hq : q ∈ Ln n) (hn : 0 < n)
     DeligneDrinfeld.CategoryExp.act (data N hq) 0 1 a-a-j N q∈F N (n+1) := by
   rw [←unit N hq]
   exact DeligneDrinfeld.CategoryExp.unit_leading (DeligneDrinfeld.CutoffCategory.filtration P N)
-    _ n (raises N hq 0 1) hn (filtration_one P N) ha
+    _ n (raises N hq 0 1) hn ha
 
 end RealDeligneDrinfeld.FreeCutoffCategory
 
@@ -154,7 +154,8 @@ theorem freeMap_relation (N : ℕ) {p : BraidFree} (hp : p ∈ braidRelations) :
 /-- The map from the braid Lie algebra to its truncated associative presentation. -/
 def lieMap (N : ℕ) : T4 →ₗ⁅ℝ⁆ Q N := by
   have hk : braidIdeal ≤ (freeMap N).ker := by
-    rw [braidIdeal,LieSubmodule.lieSpan_le]
+    change DeligneDrinfeld.ScalarBraid.braidIdeal ≤ (freeMap N).ker
+    rw [DeligneDrinfeld.ScalarBraid.braidIdeal, LieSubmodule.lieSpan_le]
     intro p hp
     exact freeMap_relation N hp
   exact { braidIdeal.toSubmodule.liftQ (freeMap N).toLinearMap hk with
@@ -171,9 +172,12 @@ def projection : BraidFree →ₗ⁅ℝ⁆ T4 where
 
 @[simp] theorem lieMap_projection (N : ℕ) (p : BraidFree) : lieMap N (projection p)=freeMap N p :=
     rfl
-@[simp] theorem projection_of (a : Edge) : projection (FreeLieAlgebra.of ℝ a)=t a.val.1 a.val.2 :=
-    by
-  simp only [t,chord,dite_eq_left a.property]; rfl
+@[simp] theorem projection_of (a : Edge) :
+    projection (FreeLieAlgebra.of ℝ a) = t a.val.1 a.val.2 := by
+  change projection (FreeLieAlgebra.of ℝ a) = DeligneDrinfeld.ScalarBraid.t a.val.1 a.val.2
+  simp only [DeligneDrinfeld.ScalarBraid.t, DeligneDrinfeld.ScalarBraid.chord,
+    dite_eq_left a.property]
+  rfl
 theorem lieMap_of (N : ℕ) (a : Edge) : lieMap N (projection (FreeLieAlgebra.of ℝ a))=
     DeligneDrinfeld.TruncatedDerivation.gen presentation N a := by
   rw [lieMap_projection]
@@ -188,7 +192,8 @@ theorem lie_mem {N r s : ℕ} {a b : Q N} (ha : a ∈ F N r) (hb : b ∈ F N s) 
   exact (F N (r+s)).sub_mem (filtration_mul presentation N r s ha hb)
     (by simpa only [Nat.add_comm s r] using filtration_mul presentation N s r hb ha)
 theorem t_mem (N : ℕ) (i j : Fin 4) : lieMap N (t i j)∈F N 1 := by
-  unfold t chord
+  change lieMap N (DeligneDrinfeld.ScalarBraid.t i j) ∈ F N 1
+  unfold DeligneDrinfeld.ScalarBraid.t DeligneDrinfeld.ScalarBraid.chord
   split_ifs with hij hji
   · change lieMap N (projection (FreeLieAlgebra.of ℝ ⟨(i,j),hij⟩))∈_
     rw [lieMap_of]

@@ -63,9 +63,11 @@ theorem difference (k : ℕ)
       (fun a b => (free N s q n hqn).comp 0 0 0 b a)
       ((KZRealLog.data N).one false) ((free N s q n hqn).one 0)
   · exact KZRealLog.loop_x N
-  · simpa only [x,FreeCutoffCategory.j_of] using BraidInsertionSum.loop_x N s q n hqn
+  · simpa only [x, BaseChangeEquations.x, FreeCutoffCategory.j_of]
+      using BraidInsertionSum.loop_x N s q n hqn
   · exact KZRealLog.loop_false_y N
-  · simpa only [y,FreeCutoffCategory.j_of] using BraidInsertionSum.loop_y N s q n hqn
+  · simpa only [y, BaseChangeEquations.y, FreeCutoffCategory.j_of]
+      using BraidInsertionSum.loop_y N s q n hqn
   · exact hq
   · exact ha
 include hn in

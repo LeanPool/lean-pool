@@ -7,6 +7,7 @@ Authors: OpenAI
 module
 
 public import LeanPool.DeligneDrinfeld.Lattice
+public import LeanPool.DeligneDrinfeld.SolutionCategories
 
 /-!
 Copied from openai/math, commit 25d68c0,
@@ -186,32 +187,16 @@ open CategoryGauge
 theorem intertwine {M : Type*} [LieRing M] [LieAlgebra ℚ M]
     (D : LieDerivation ℚ M M) (q : L) (a b : M)
     (hx : D a = 0) (hy : D b = ⁅b, eval a b q⁆) (p : L) :
-    D (eval a b p)=eval a b (derivation q p) := by
-  induction p using freeLie_induction with
-  | h0 => simp only [map_zero]
-  | hg i =>
-    cases i
-    · change D (eval a b x)=eval a b (derivation q x)
-      simp only [eval_x,derivation_apply,D_x,map_zero,hx]
-    · change D (eval a b y)=eval a b (derivation q y)
-      simp only [eval_y,derivation_apply,D_y,LieHom.map_lie,hy]
-  | ha p r hp hr => simp only [map_add,hp,hr]
-  | hs s p hp => simp only [map_smul,hp]
-  | hl p r hp hr => simp only [LieHom.map_lie,LieDerivation.apply_lie_eq_add,map_add,hp,hr]
+    D (eval a b p)=eval a b (derivation q p) :=
+  DeligneDrinfeld.ScalarCategory.GaugeCompatibility.intertwine (derivation q) D q a b
+    (D_x q) (D_y q) hx hy p
 
 theorem compatible {M N O P : Type*} [LieRing M] [LieAlgebra ℚ M]
     [LieRing N] [LieAlgebra ℚ N] (g : Data ℚ M O) (k : Data ℚ N P)
     (F : M →ₗ⁅ℚ⁆ N) (f : O → P) (K : N)
     (hh : ∀ p, k.h (f p) = F (g.h p) + K)
-    (hd : ∀ z, k.d (F z) + ⁅K, F z⁆ = F (g.d z)) : Compatible F f g k := by
-  constructor
-  · intro p q
-    simp only [unit,hh,map_sub]
-    abel
-  · intro p z
-    simp only [loop_apply,hh,add_lie,map_add,LieHom.map_lie]
-    rw [←hd z]
-    abel
+    (hd : ∀ z, k.d (F z) + ⁅K, F z⁆ = F (g.d z)) : Compatible F f g k :=
+  DeligneDrinfeld.ScalarCategory.GaugeCompatibility.compatible g k F f K hh hd
 
 end GaugeCompatibility
 
@@ -220,54 +205,26 @@ open CategoricalValues CategoryGauge
 
 /-- The three-object action and gauge attached to a rational free Lie element. -/
 def data (q : L) : Data ℚ L (Fin 3) :=
-  ⟨derivation q,![0,q,q+rotateLie q]⟩
+  DeligneDrinfeld.ScalarCategory.ThreeSolutionCategory.data (derivation q) q
 
-@[simp] theorem loop_zero (q : L) : loop (data q) 0=derivation q := by
-  ext p
-  simp [loop_apply,data]
-@[simp] theorem value (q : L) : unit (data q) 0 1=q := by simp [unit,data]
+@[simp] theorem loop_zero (q : L) : loop (data q) 0=derivation q :=
+  DeligneDrinfeld.ScalarCategory.ThreeSolutionCategory.loop_zero (derivation q) q
 
-theorem anti {q : L} (hq : q ∈ W) : swapLie q= -q := by
-  exact eq_neg_of_add_eq_zero_right hq.1
+@[simp] theorem value (q : L) : unit (data q) 0 1=q :=
+  DeligneDrinfeld.ScalarCategory.ThreeSolutionCategory.value (derivation q) q
 
-theorem rotating_anti {q : L} (hq : q ∈ W) : swapLie (rotateLie q)=q+rotateLie q := by
-  change eval y x (eval y (-x-y) q)=q+eval y (-x-y) q
-  rw [map_eval,eval_y,map_sub,map_neg,eval_x,eval_y]
-  have h := solution_three hq x y
-  rw [eval_self,LieHom.id_apply,solution_swap hq (-x-y) x] at h
-  have hs : -y-x= -x-y := by abel
-  rw [hs]
-  exact (eq_of_sub_eq_zero (by simpa only [sub_eq_add_neg] using h)).symm
+theorem anti {q : L} (hq : q ∈ W) : swapLie q= -q :=
+  eq_neg_of_add_eq_zero_right hq.1
 
-theorem rotating_twice {q : L} (hq : q ∈ W) : rotateLie (q+rotateLie q)= -q := by
-  rw [map_add]
-  have hsq := LieHom.congr_fun rotate_squared q
-  change rotateLie (rotateLie q)=eval (-x-y) x q at hsq
-  rw [hsq]
-  exact eq_neg_of_add_eq_zero_right (by simpa only [rotateLie,add_assoc] using hq.2.1)
+theorem rotating_anti {q : L} (hq : q ∈ W) : swapLie (rotateLie q)=q+rotateLie q :=
+  DeligneDrinfeld.ScalarCategory.ThreeSolutionCategory.rotating_anti (anti hq) hq.2.1
 
-theorem swap {q : L} (hq : q ∈ W) : Compatible swapLie swapObjects (data q) (data q) := by
-  apply GaugeCompatibility.compatible (data q) (data q) swapLie swapObjects q
-  · intro i
-    fin_cases i
-    · simp [data,swapObjects]
-    · change 0=swapLie q+q
-      rw [anti hq,neg_add_cancel]
-    · change q+rotateLie q=swapLie (q+rotateLie q)+q
-      rw [map_add,anti hq,rotating_anti hq]
-      abel
-  · intro p
-    have hh := GaugeCompatibility.intertwine (loop (data q) 1) q y x
-      (by
-        simp only [loop_apply,data,D_y,derivation_apply,Matrix.cons_val_one,Matrix.cons_val_zero]
-        rw [←lie_skew y q]
-        abel)
-      (by
-        simp only [loop_apply,data,derivation_apply,D_x,zero_add,Matrix.cons_val_one,
-          Matrix.cons_val_zero]
-        change ⁅q,x⁆=⁅x,swapLie q⁆
-        rw [anti hq,lie_neg,←lie_skew x q,neg_neg]) p
-    simpa only [loop_apply,data,Matrix.cons_val_one,Matrix.cons_val_zero,swapLie,rotateLie] using hh
+theorem rotating_twice {q : L} (hq : q ∈ W) : rotateLie (q+rotateLie q)= -q :=
+  DeligneDrinfeld.ScalarCategory.ThreeSolutionCategory.rotating_twice hq.2.1
+
+theorem swap {q : L} (hq : q ∈ W) : Compatible swapLie swapObjects (data q) (data q) :=
+  DeligneDrinfeld.ScalarCategory.ThreeSolutionCategory.swap (d := derivation q)
+    (D_x q) (D_y q) (anti hq) hq.2.1
 
 theorem rotate {n : ℕ} {q : L} (hq : q ∈ W) (hqn : q ∈ Ln n) (hn : 2 < n) :
     Compatible rotateLie rotateObjects (data q) (data q) := by
@@ -276,27 +233,8 @@ theorem rotate {n : ℕ} {q : L} (hq : q ∈ W) (hqn : q ∈ Ln n) (hn : 2 < n) 
     have hanti : eval y x q= -q := anti hq
     rw [hanti,lie_neg] at hh
     exact neg_add_eq_zero.mp hh
-  apply GaugeCompatibility.compatible (data q) (data q) rotateLie rotateObjects q
-  · intro i
-    fin_cases i
-    · simp [data,rotateObjects]
-    · change q+rotateLie q=rotateLie q+q
-      exact add_comm _ _
-    · change 0=rotateLie (q+rotateLie q)+q
-      rw [rotating_twice hq,neg_add_cancel]
-  · intro p
-    have hh := GaugeCompatibility.intertwine (loop (data q) 1) q y (-x-y)
-      (by
-        simp only [loop_apply,data,D_y,derivation_apply,Matrix.cons_val_one,Matrix.cons_val_zero]
-        rw [←lie_skew y q]
-        abel)
-      (by
-        simp only [loop_apply,data,Matrix.cons_val_one,Matrix.cons_val_zero,map_sub,map_neg,
-          derivation_apply,D_x,D_y,zero_add]
-        change -⁅q,x⁆-(⁅y,q⁆+⁅q,y⁆)=⁅-x-y,rotateLie q⁆
-        rw [←hs,←lie_skew x q,←lie_skew y q]
-        abel) p
-    simpa only [loop_apply,data,Matrix.cons_val_one,Matrix.cons_val_zero,swapLie,rotateLie] using hh
+  exact DeligneDrinfeld.ScalarCategory.ThreeSolutionCategory.rotate (d := derivation q)
+    (D_x q) (D_y q) hq.2.1 hs
 
 end ThreeSolutionCategory
 
@@ -308,95 +246,40 @@ variable {n : ℕ} {q : L}
 two.
 -/
 def data (hq : q ∈ W) (hqn : q ∈ Ln n) (hn : 2 < n) : Data ℚ T4 (Fin 5) :=
-  ⟨T4Derivation.derivation hq hqn hn,![0,A q,A q+B q,T4SolutionData.D q,T4SolutionData.D q+E q]⟩
+  DeligneDrinfeld.ScalarCategory.FourSolutionCategory.data (T4SolutionData.data hq hqn hn)
 
 theorem edge (hq : q ∈ W) (hqn : q ∈ Ln n) (hn : 2 < n) (X Y : T4) (s t : Fin 5)
     (hu : unit (data hq hqn hn) s t = eval X Y q)
     (hx : loop (data hq hqn hn) s X = 0)
     (hy : loop (data hq hqn hn) s Y = ⁅Y, eval X Y q⁆) :
-    EdgeCompatible (eval X Y) 0 1 s t (ThreeSolutionCategory.data q) (data hq hqn hn) := by
-  constructor
-  · rw [ThreeSolutionCategory.value]; exact hu
-  · intro p
-    rw [ThreeSolutionCategory.loop_zero]
-    exact GaugeCompatibility.intertwine _ q X Y hx hy p
+    EdgeCompatible (eval X Y) 0 1 s t (ThreeSolutionCategory.data q) (data hq hqn hn) :=
+  DeligneDrinfeld.ScalarCategory.FourSolutionCategory.edge (T4SolutionData.data hq hqn hn)
+    (source := derivation q) (D_x q) (D_y q) X Y s t hu hx hy
 
 theorem AB (hq : q ∈ W) (hqn : q ∈ Ln n) (hn : 2 < n) :
-    EdgeCompatible (eval a b) 0 1 0 1 (ThreeSolutionCategory.data q) (data hq hqn hn) := by
-  apply edge hq hqn hn
-  · simp [data,unit,A]
-  · simp [data,loop_apply]
-  · simp [data,loop_apply,A]
+    EdgeCompatible (eval a b) 0 1 0 1 (ThreeSolutionCategory.data q) (data hq hqn hn) :=
+  DeligneDrinfeld.ScalarCategory.FourSolutionCategory.AB (T4SolutionData.data hq hqn hn)
+    (source := derivation q) (D_x q) (D_y q)
 
 theorem AD (hq : q ∈ W) (hqn : q ∈ Ln n) (hn : 2 < n) :
-    EdgeCompatible (eval (d+b) c) 0 1 0 3 (ThreeSolutionCategory.data q) (data hq hqn hn) := by
-  apply edge hq hqn hn
-  · simp [data,unit,T4SolutionData.D]
-  · simp only [data,loop_apply,Matrix.cons_val_zero,zero_lie,add_zero,map_add,
-      T4Derivation.derivation_d,T4Derivation.derivation_b,neg_add_cancel]
-  · simp [data,loop_apply,T4SolutionData.D]
+    EdgeCompatible (eval (d+b) c) 0 1 0 3 (ThreeSolutionCategory.data q) (data hq hqn hn) :=
+  DeligneDrinfeld.ScalarCategory.FourSolutionCategory.AD (T4SolutionData.data hq hqn hn)
+    (source := derivation q) (D_x q) (D_y q)
 
 theorem DE (hq : q ∈ W) (hqn : q ∈ Ln n) (hn : 2 < n) :
-    EdgeCompatible (eval a (b+e)) 0 1 3 4 (ThreeSolutionCategory.data q) (data hq hqn hn) := by
-  have hd := T4SolutionData.data hq hqn hn
-  apply edge hq hqn hn
-  · simp [data,unit,E]
-  · rw [loop_apply]
-    change T4Derivation.derivation hq hqn hn a+⁅T4SolutionData.D q,a⁆=0
-    rw [T4Derivation.derivation_a,zero_add]
-    exact commute_symm hd.aD
-  · rw [loop_apply]
-    change T4Derivation.derivation hq hqn hn (b+e)+⁅T4SolutionData.D q,b+e⁆=⁅b+e,E q⁆
-    rw [map_add,T4Derivation.derivation_b,T4Derivation.derivation_e,lie_add,
-      ←lie_skew (b+e) (T4SolutionData.D q)]
-    abel
+    EdgeCompatible (eval a (b+e)) 0 1 3 4 (ThreeSolutionCategory.data q) (data hq hqn hn) :=
+  DeligneDrinfeld.ScalarCategory.FourSolutionCategory.DE (T4SolutionData.data hq hqn hn)
+    (source := derivation q) (D_x q) (D_y q)
 
 theorem BC (hq : q ∈ W) (hqn : q ∈ Ln n) (hn : 2 < n) :
-    EdgeCompatible (eval (a+d) (e+c)) 0 1 1 2 (ThreeSolutionCategory.data q) (data hq hqn hn) := by
-  have hd := T4SolutionData.data hq hqn hn
-  apply edge hq hqn hn
-  · simp [data,unit,B]
-  · rw [loop_apply]
-    change T4Derivation.derivation hq hqn hn (a+d)+⁅A q,a+d⁆=0
-    rw [map_add,T4Derivation.derivation_a,T4Derivation.derivation_d,zero_add]
-    calc
-      _= -⁅a+b+d,A q⁆ := by
-        simp only [add_lie,lie_add]; rw [←lie_skew a (A q),←lie_skew d (A q)]; abel
-      _=0 := by rw [hd.KA,neg_zero]
-  · rw [loop_apply]
-    change T4Derivation.derivation hq hqn hn (e+c)+⁅A q,e+c⁆=⁅e+c,B q⁆
-    rw [map_add,T4Derivation.derivation_e,T4Derivation.derivation_c]
-    have hl := TangentBraid.velocity_L hd
-    change ⁅b,A q⁆+⁅c,T4SolutionData.D q⁆+(⁅b+e,T4SolutionData.D q+E q⁆-⁅b,A q⁆)=
-      ⁅b+c+e,A q+B q⁆ at hl
-    calc
-      _=(⁅b,A q⁆+⁅c,T4SolutionData.D q⁆+(⁅b+e,T4SolutionData.D q+E q⁆-⁅b,A q⁆))-⁅b,A q⁆+⁅A q,
-                                                                                         e+c⁆ := by
-        abel
-      _=⁅b+c+e,A q+B q⁆-⁅b,A q⁆+⁅A q,e+c⁆ := by rw [hl]
-      _=⁅e+c,B q⁆ := by
-        simp only [add_lie,lie_add]
-        rw [hd.bB,←lie_skew e (A q),←lie_skew c (A q)]
-        abel
+    EdgeCompatible (eval (a+d) (e+c)) 0 1 1 2 (ThreeSolutionCategory.data q) (data hq hqn hn) :=
+  DeligneDrinfeld.ScalarCategory.FourSolutionCategory.BC (T4SolutionData.data hq hqn hn)
+    (source := derivation q) (D_x q) (D_y q)
 
 theorem CE (hq : q ∈ W) (hqn : q ∈ Ln n) (hn : 2 < n) :
-    EdgeCompatible (eval b c) 0 1 2 4 (ThreeSolutionCategory.data q) (data hq hqn hn) := by
-  have hd := T4SolutionData.data hq hqn hn
-  apply edge hq hqn hn
-  · change (T4SolutionData.D q+E q)-(A q+B q)=C q
-    rw [pentagon hq]
-    abel
-  · rw [loop_apply]
-    change T4Derivation.derivation hq hqn hn b+⁅A q+B q,b⁆=0
-    rw [T4Derivation.derivation_b,add_lie,←lie_skew b (A q),commute_symm hd.bB]
-    abel
-  · rw [loop_apply]
-    change T4Derivation.derivation hq hqn hn c+⁅A q+B q,c⁆=⁅c,C q⁆
-    rw [T4Derivation.derivation_c]
-    have hc := TangentBraid.velocity_c hd
-    change ⁅c,T4SolutionData.D q⁆=⁅c,A q+B q⁆+⁅c,C q⁆ at hc
-    rw [hc,←lie_skew c (A q+B q)]
-    abel
+    EdgeCompatible (eval b c) 0 1 2 4 (ThreeSolutionCategory.data q) (data hq hqn hn) :=
+  DeligneDrinfeld.ScalarCategory.FourSolutionCategory.CE (T4SolutionData.data hq hqn hn)
+    (source := derivation q) (D_x q) (D_y q)
 
 end FourSolutionCategory
 
