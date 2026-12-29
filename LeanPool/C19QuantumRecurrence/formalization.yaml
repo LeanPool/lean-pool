@@ -4,8 +4,8 @@ project:
   name: Quantum recurrence and dephasing on a cubic lattice
   description: >-
     On the free positive-frequency transverse sector of a centered reciprocal two-field
-    cubic-lattice update, finite periodic packets return arbitrarily late. An explicit bound
-    groups distinct occupied relative phases. One two-mode packet is orthogonal at tick four
+    cubic-lattice update, finite periodic packets return arbitrarily late at a strictly
+    stable full-band timestep. An explicit bound groups distinct occupied relative phases. One two-mode packet is orthogonal at tick four
     and revives at tick eight. In infinite volume, continuous spectra dephase at stable
     steps. At any fixed tick, the conjugated, grid-normalized overlap of periodic samples
     of the same spectrum converges to the infinite spatial overlap under the stated
@@ -21,11 +21,18 @@ sources:
 - title: LeanQuantumRecurrenceDerivation
   id: https://github.com/gpartin/LeanQuantumRecurrenceDerivation/tree/7694e1138e22cc9a1cb4679e0617f6d92a237369
   relationship: other
-  note: The Lean Pool card cites the upstream formalization.
+  note: >-
+    The pinned upstream Lean development proves the finite-lattice integer-tick
+    spatial-overlap bound by counting distinct occupied relative phases at a strictly
+    stable full-band timestep.
 - title: Quantum Recurrence Theorem
   id: https://doi.org/10.1103/PhysRev.107.337
   relationship: other
-  note: The classical finite quantum recurrence theorem of Bocchieri and Loinger.
+  note: >-
+    Bocchieri and Loinger prove recurrence in Schrodinger state norm for discrete
+    energy spectra, including countably infinite spectra. This is background for
+    the finite-lattice integer-tick spatial-overlap theorem; its distinct-relative-phase
+    bound is from the pinned upstream Lean development.
 related_formalizations:
 - name: gpartin/LeanQuantumRecurrenceDerivation
   id: https://github.com/gpartin/LeanQuantumRecurrenceDerivation/tree/7694e1138e22cc9a1cb4679e0617f6d92a237369

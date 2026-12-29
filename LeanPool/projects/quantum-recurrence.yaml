@@ -2,8 +2,8 @@ slug: quantum-recurrence
 title: Quantum recurrence and dephasing on a cubic lattice
 summary: >-
   On the free positive-frequency transverse sector of a centered reciprocal two-field cubic-
-  lattice update, finite periodic packets return arbitrarily late. An explicit bound groups
-  distinct occupied relative phases. One two-mode packet is orthogonal at tick four and
+  lattice update, finite periodic packets return arbitrarily late at a strictly stable
+  full-band timestep. An explicit bound groups distinct occupied relative phases. One two-mode packet is orthogonal at tick four and
   revives at tick eight. In infinite volume, continuous spectra dephase at stable steps. At
   any fixed tick, the conjugated, grid-normalized overlap of periodic samples of the
   same spectrum converges to the infinite spatial overlap under the stated stability
@@ -33,9 +33,10 @@ main_declarations:
 main_results:
 - declaration: C19Recurrence.periodic_quantitative_revival
   informal: >-
-    For positive q, the normalized packet's overlap comes within 2/q of the reference
-    mode's unit phase at an arbitrarily late tick. The bound counts distinct occupied
-    relative phases.
+    At a strictly stable full-band timestep, for positive q and positive grid size,
+    a unit-spectral-mass packet's overlap comes within 2/q of the reference mode's
+    unit phase at a tick after any prescribed cutoff. The quantitative tick bound
+    counts distinct occupied relative phases.
 - declaration: C19Recurrence.orthogonal_four_revives_eight
   informal: >-
     The same spectral-edge packet has zero overlap at tick four and returns at tick eight up
