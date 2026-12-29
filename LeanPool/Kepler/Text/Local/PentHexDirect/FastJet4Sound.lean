@@ -2496,10 +2496,11 @@ theorem lagrange4_1BQCutSP_pos_j4 (cDih r1 c0 : OxI.QR) (cHalfSub cTwoDih cR1 c0
             (j4ToSJet_hess_rows _ _ hin _) (j4TetraPreAxis5_dih1_eqOn box ha3c ha4c) hD4_10)
           (sActiveEncl_of_eqOn (Y := mkD4Jet2 box.a (mkTetraPre56 box)) (j4ToSJet_isFull _ _ _)
             (j4ToSJet_hess_rows _ _ hin _) (j4TetraPreAxis5_dih2_eqOn box ha3c ha4c) hD4_20)
-      have hw0 := fj_linAff0_encl (b := cur) ((1 / 2 : ℝ) * ((25 / 13 : ℝ) * const1)) (2 * (qrToQ
-        cDih : ℝ)) ph_siMem_halfRhoSlope (by rw [add_comm]; exact V2Sound.siMem_add
-              (V2Sound.siMem_mul56 (V2Sound.siMem_sub (hb.c_mem 0) fj_siMem_two)
-                ph_siMem_halfRhoSlope) hTwo)
+      have hw0 := fj_linAff0_encl (b := cur) ((1 / 2 : ℝ) * ((25 / 13 : ℝ) * const1))
+        (2 * (qrToQ cDih : ℝ)) ph_siMem_halfRhoSlope (by
+          rw [add_comm]
+          exact V2Sound.siMem_add (V2Sound.siMem_mul56
+            (V2Sound.siMem_sub (hb.c_mem 0) fj_siMem_two) ph_siMem_halfRhoSlope) hTwo)
       have hw1 := fj_linAff1_encl (b := cur) ((1 / 2 : ℝ) * ((25 / 13 : ℝ) * const1)) 0
         ph_siMem_halfRhoSlope
         (by

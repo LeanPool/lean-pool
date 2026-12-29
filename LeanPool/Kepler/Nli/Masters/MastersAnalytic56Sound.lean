@@ -817,7 +817,8 @@ theorem gamma4Div2_hasDerivAt (axis : Fin 6) (lmMask : Fin 6 → Bool) (cC : ℝ
       fin_cases axis <;> simp only [deltaXY, deltaX, restDihPerm, vec6, Fin.isValue] <;> ring
     refine hd1.congr_deriv ?_
     rw [hD']; congr 1
-    fin_cases axis <;> ( dsimp only at hlma ⊢
+    fin_cases axis <;> (
+      dsimp only at hlma ⊢
       simp only [hf0, hf1, hf2, hf3, hf4, hf5] at hlma ⊢
       unfold schlafliTarget oxDerivTarget oxDerivAlg1
       simp only [hcoef, hdx_c0, hdx_c1, hdx_c2, hdx_c4, hdx_c5]
