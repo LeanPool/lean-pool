@@ -278,7 +278,7 @@ eigensystem p at w satisfies T_{w,i} y = t_i y for all i. -/
 lemma exists_heckeSplit_eq_smul p : ∃ t : ℕ → ℂ, ∀ y, IsSphericalWith π hw p y → ∀ i,
   heckeSplit π hw i y = t i • y := (Classical.skolem.1 (heckeSplit_mem_of_heckePolyOp
     ((LinearMap.id.smulRight (@Subtype.val _ (IsSphericalWith π hw p))).range.comap
-      (.pi (.applyₗ ·.1))) fun T ↦
-  ⟨_, funext (·.2.2 T |>.symm)⟩)).imp (by simp_all [funext_iff, -IsSphericalWith])
+      (.pi (.applyₗ ·.val))) fun T ↦
+  ⟨_, funext (·.property.2 T |>.symm)⟩)).imp (by simp_all [funext_iff, -IsSphericalWith])
 
 end GRH

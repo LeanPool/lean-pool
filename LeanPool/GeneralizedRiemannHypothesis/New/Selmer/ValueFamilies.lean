@@ -164,8 +164,9 @@ lemma exists_isFamily [PadicIso ℓ] {w} (hw : D.IsChosen w) (hℓ : w ∉ place
   choose y k using fun u ↦ (exists_divStar u).imp fun y k (τ : D.TameChar) ↦
       show τ.toAutChar.val u =
     (τ.toAutChar.baseChange.finPart
-    y).val by simpa [field] using! eq_of_mem_integralU1 τ.ψ_eq_one τ.hasWeight.apply_eq _
-    (mem_integralU1_of_snd_eq_one _ k)
+    y).val by
+      simpa [field] using! eq_of_mem_integralU1 τ.ψ_eq_one τ.hasWeight.apply_eq _
+        (mem_integralU1_of_snd_eq_one _ k)
   let val I (χ : AbsGal D →* _) := ∑ᶠ h, ∑ a,
     ιℓ (c I h a) * χ ((artinMap _ (y (u I h a))).out ^ (-s.val))
   have key {I} h {τ} e : val I (TameChar.invAvatar τ) =

@@ -5,6 +5,7 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 -/
 module
 
+public import Mathlib.Analysis.Analytic.IsolatedZeros
 public import Mathlib.Analysis.Complex.HalfPlane
 public import Mathlib.Topology.ExtendFrom
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.General.Analysis.HolomorphicIntegral

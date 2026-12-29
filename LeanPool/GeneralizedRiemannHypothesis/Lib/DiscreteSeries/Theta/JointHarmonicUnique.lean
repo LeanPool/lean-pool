@@ -18,6 +18,8 @@ This file: Weights of matched parameters; uniqueness up to scalar of the joint h
 
 namespace GRH
 
+open scoped WithCStarModule
+
 open Fintype (card)
 
 

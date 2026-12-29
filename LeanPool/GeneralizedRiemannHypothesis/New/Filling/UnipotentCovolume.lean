@@ -171,7 +171,7 @@ lemma Filling.lintegral_classCutoff_eq_unipCovolume {E} [Field E] [CMType E] [St
       rw [← mul_apply_eq_vecMul, show _ * _ = b * S.gIdele⁻¹ • ((S.termPosition c ..).val - 1) by
         simp [b, coe_termPosition, Matrix.map_sub]; rfl]
       simpa [e] using (S.principalLevel_eq_unitaryLevel.le (x := termPosition ..) γ.property.2).2 _
-      j
+        j
     have w v x ⦃a j⦄ (d : i = inr a ∧ j = eStar a ∨ i = inl a ∧ IsFreeEntry (a, j)) :=
       mul_row_of_lower_coordinates h v x d
     obtain ⟨rfl, a | a⟩ := G, i

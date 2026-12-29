@@ -23,6 +23,8 @@ Schur orthogonality: convolution with reproduced functions is an isometry up to 
 
 namespace GRH
 
+open scoped WithCStarModule
+
 open Matrix MeasureTheory ContinuousLinearMap ENNReal InnerProductSpace
 
 /-- The convolution F*x of a vector-valued function F and a complex function x on G: the

@@ -52,7 +52,7 @@ lemma PolyRep.exists_minorProduct_basis {Φ J m} [Finite m] [Fintype J] c τ h :
       sum, degree_le_iff, not_imp_comm]
     ⟨.of_ker _ fun a _ ↦ by_contra fun H ↦ ?_, wellFounded_lt.onFun (f := columnOrder.toSyn ∘
     columnOrder.degree ∘ rowExpansion y).fix fun f ih hf ↦ ?_⟩, @fun S t ↦
-    rec (nomatch ·.2 y) fun N _ f x ↦ ?_
+    rec (nomatch ·.invFun y) fun N _ f x ↦ ?_
   · have ⟨x, hx⟩ := a.splitSupport.exists_max_image (columnOrder.toSyn ·) (by simpa [splitSupport])
     simp_all [← (HasLeadingTerm.sum (L · _) _ (by grind) (absurd hx.1)).2, ← map_sum, sigma_sum,
       linearIndependent_iff, mem_splitSupport_iff_ne_zero, linearCombination_apply]

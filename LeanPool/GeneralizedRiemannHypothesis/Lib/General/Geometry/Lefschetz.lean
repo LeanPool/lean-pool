@@ -5,6 +5,7 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 -/
 module
 
+public import Mathlib.AlgebraicGeometry.FunctionField
 public import Mathlib.RingTheory.Artinian.Instances
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.Shimura.Deformation.DrinfeldLifting
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.General.Geometry.SmoothnessCriterion

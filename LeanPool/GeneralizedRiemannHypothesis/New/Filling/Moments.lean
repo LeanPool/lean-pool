@@ -42,6 +42,8 @@ series and spread of translates modulo any subspace. -/
 
 namespace GRH
 
+open scoped WithCStarModule
+
 open Module  Complex EuclideanSpace Finset Fint Fintype InnerProductSpace Matrix
   MeasureTheory IntegralPlace Real Matrix.Module
 

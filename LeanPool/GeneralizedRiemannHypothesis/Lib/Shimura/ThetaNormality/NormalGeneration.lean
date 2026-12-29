@@ -52,16 +52,18 @@ lemma exists_arc {S ι} [IsLocallyNoetherian S] [Finite ι] η (hη :
     stalkClosedPointTo _).hom, (maximalIdeal O).fg_of_isNoetherianRing
   let := (RingHom.codRestrict _ W hW).toAlgebra
   choose x k hk using ((Std.Total.mk fun a b ↦ ValuationRing.dvd_total b a).directed
-    (this.2 ·.1)).finite_le (inclusion (hr ▸ subset_span))
+    (this.algebraMap ·.val)).finite_le (inclusion (hr ▸ subset_span))
   let A := (aeval (R := O) k).range
   obtain ⟨⟨⟨p, ⟨_, h₁⟩, h₂⟩⟩, t, ht⟩ := nonempty_minimalPrimes (span_singleton_ne_top
     (x := algebraMap O A x) (x.property ∘ hl.map_nonunit _ ∘ .map A.val)),
     exists_isTranscendenceBasis A ℂ
   have P {σ} : (p.map (@C A σ _)).IsPrime := p.mk_ker ▸ ker_map (Ideal.Quotient.mk p) ▸ .comap _
   let e : _ ≃+* (Algebra.adjoin ..).toSubring := ht.1.aevalEquiv.toRingEquiv
-  obtain ⟨U, hU, hl⟩ := (LocalSubring.ofPrime _ ((p.map C).map e)).exists_le_valuationSubring
+  have prime : ((p.map C).map e.toRingHom).IsPrime := map_isPrime_of_equiv e
+  obtain ⟨U, hU, hl⟩ := (LocalSubring.ofPrime _
+    ((p.map C).map e.toRingHom)).exists_le_valuationSubring
   let f : _ →+* U := Subring.inclusion ((LocalSubring.le_ofPrime ..).trans hU)
-  have H : (maximalIdeal U).comap f = (p.map C).map e :=
+  have H : (maximalIdeal U).comap f = (p.map C).map e.toRingHom :=
     congr(under _ $(maximalIdeal_comap (Subring.inclusion hU))).trans LiesOver.over.symm
   have ⟨q, h₄@⟨⟨_, h₃⟩, _⟩, _⟩ := exists_minimalPrimes_le (H ▸ map_comap_le)
   simp only [map_le_iff_le_comap] at h₃

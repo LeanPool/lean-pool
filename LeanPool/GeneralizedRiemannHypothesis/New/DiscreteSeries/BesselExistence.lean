@@ -23,6 +23,8 @@ function explicitly large at a point where phases cancel. -/
 
 namespace GRH
 
+open scoped WithCStarModule
+
 open Matrix
 
 /-- A fixed unitary matrix p with pᴴJ₁p the diagonal matrix of the signs ε, where J₁ =

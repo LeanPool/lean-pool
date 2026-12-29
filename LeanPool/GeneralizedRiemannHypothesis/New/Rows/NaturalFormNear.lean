@@ -24,6 +24,8 @@ minimum bounded below). -/
 
 namespace GRH
 
+open scoped WithCStarModule
+
 open Finset Fintype Matrix NumberField Sum WeilData
 
 variable {E} [Field.{0} E] [CMType E] [WeilData E] {m : ℕ} [NeZero m]

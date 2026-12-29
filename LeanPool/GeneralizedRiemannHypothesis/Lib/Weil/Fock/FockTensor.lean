@@ -113,7 +113,7 @@ P(ζ(x))exp(−|x|²/2), where ζ(x)_i is xBar_i at positive and x_i at negative
 def polyVector ε : MvPolynomial ι ℂ →ₗ[ℂ] @fockSpace ι _ ε := .codRestrict _ (.pi fun x ↦
     (aeval (holCoord ε x)).toLinearMap.smulRight (realVac x)) (by
   induction · using induction_on
-  convert (‹_› • vacVector).2; ext; simp; aesop
+  convert (‹_› • vacVector).property; ext; simp; aesop
   convert have D c := (IsVacuum.modelSubmodule _).smul_mem (c / 2) (exists_hasDerivAt_realHeisOp
       (holCoord ε (Pi.single ‹_› c)) ‹_›).1
     add_mem (D 1) (D I)
@@ -203,7 +203,8 @@ def piTensor :
   MultilinearMap.mkContinuous (.codRestrict (.pi fun _ ↦ .compLinearMap (.mkPiAlgebra ..) fun _ ↦
   (modelEval _).toLinearMap) _ fun v ↦
       ⟨(integrable_map_equiv ..).1 (pi_realMeasure.subst (.fintype_prod
-  (v · |>.2.1))), by simpa [realHeis] using! fun _ ↦ congr(∏ τ, $((v τ).property.2 _))⟩) 1 (by
+  (v · |>.property.1))), by simpa [realHeis] using! fun _ ↦ congr(∏ τ, $((v τ).property.2 _))⟩) 1
+  (by
   aesop)
 
 @[simp] lemma piTensor_apply x : piTensor v x = ∏ τ, v τ (x ⟨τ, ·⟩) := rfl
@@ -224,7 +225,7 @@ block diagonal matrices. -/
 @[simps! apply_coe_val] def blockU : (T → USign ε) →* USign (ε <| @Prod.snd T _ ·) :=
   .mk' (fun u ↦ U.of IsHermInvolution.isUnit (blockMatrix (u ·)) (by
   simpa [← submatrix_mul_equiv (e₂ := .prodComm ..), -Equiv.coe_prodComm]
-  using congr(blockMatrix $(funext (u · |>.2))))) fun _ _ ↦ by ext : 2; apply map_mul
+  using congr(blockMatrix $(funext (u · |>.property))))) fun _ _ ↦ by ext : 2; apply map_mul
 
 lemma realMultiplier_blockU : realMultiplier (blockU u) = ∏ τ, realMultiplier (u τ) := by simp
 

@@ -33,6 +33,8 @@ spread. Few translates nearly span; height bound for a ratio of Gram determinant
 
 namespace GRH
 
+open scoped WithCStarModule
+
 open Module InnerProductSpace Finset EuclideanSpace Complex Matrix WithLp Fintype AddChar Submodule
   OrthonormalBasis LinearMap
 variable {G H k n m} [Group G] [Fintype G] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [Field k]

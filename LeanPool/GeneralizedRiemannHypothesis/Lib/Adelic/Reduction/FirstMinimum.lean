@@ -75,7 +75,7 @@ lemma exists_smul_mulVec_mem_latticeBall {Ω} (hΩ : IsCompact Ω) : ∃ c ≠ (
     ∀ y ∈ (V.move g').baseLattice,
   (c : E) • γ *ᵥ y ∈ (V.move g).latticeBall (c * R * ‖(V.move g').archCoords y‖) := by
   obtain ⟨c, nonzero, integral⟩ := exists_natCast_smul_mem_of_isCompact E
-    (hΩ.image_auto (·.1.1)) (isOpen_Ô.matrix.mem_nhds (Ô E).matrix.zero_mem)
+    (hΩ.image_auto (·.val.val)) (isOpen_Ô.matrix.mem_nhds (Ô E).matrix.zero_mem)
   refine ⟨c, nonzero, fun h r _ k ↦ (mem_and_norm_le_of_vecAtPoint _ _ _ (G.mat (_ * _)) _ r
     (by simp [move_vecAtPoint, ← ratEmbed_mulVec_vecAtPoint, ← G.mat_mul])).imp_left
     (· (integral _ ⟨_, h, rfl⟩) k)⟩

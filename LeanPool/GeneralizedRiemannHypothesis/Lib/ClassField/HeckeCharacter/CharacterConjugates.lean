@@ -62,7 +62,7 @@ namespace AutChar
 
 lemma eq_of_mem_integralU1 {f g : _ → ℂ} (hS : ∀ w ∉ S, ψ w = 1) (k : ∀ u a, f u = g u * ∏ᶠ w,
   ψ w (reduceAt w ⟨u.val.2, a⟩)) u (a : u ∈ integralU1 S) : f u =
-  g u := by simp_all [a.1, finprod_tame_eq_prod_reduceU1 _ hS, reduceU1, a.property]
+  g u := by simp_all [a.1, finprod_tame_eq_prod_reduceU1 _ hS, reduceU1, a.2]
 
 instance HasWeight.one : HasWeight (E := E) 1 0 1 := ⟨by simp, by simp [MulChar.one_apply]⟩
 
@@ -133,13 +133,14 @@ lemma exists_mem_tameChars (χ : _ ⧸ rationalU1 ⊔ integralU1 S →* ℂ) : �
   ((χ.toHomUnits.comp _).domRestrict _) ⊥ fun u a ↦ ext (le_comap_mk' _ χ.ker (mem_sup_right
   ⟨u.property.1, (congr($a ⟨·, ·⟩))⟩)))).elim fun φ H ↦ (exists_hasWeight (ψ := updateFinset 1 S
   (.ofUnitHom <| φ ·)) (χ.comp _) (le_sup_left.trans (le_comap_mk' _ χ.ker)) ?h (congr($(H.2 ⟨·, ·,
-  nofun⟩).1).symm.trans ?_)).elim fun _ ⟨h, k⟩ ↦ ⟨⟨(_, _), h, ?h⟩, k⟩ <;> simp_all
+  nofun⟩).val).symm.trans ?_)).elim fun _ ⟨h, k⟩ ↦ ⟨⟨(_, _), h, ?h⟩, k⟩ <;> simp_all
   [finprod_tame_eq_prod_reduceU1 (S := S), updateFinset, ← S.prod_attach, Pi.monoidHomMulEquiv]
 
 /-- There are finitely many characters of weight `0` and given tame level. -/
 instance finite_tameChars : Finite (tameChars S) :=
   .of_injective (fun χ ↦ (toUnits.comp (lift (rationalU1 ⊔ integralU1 S)
-  _ (sup_le χ.val.1.property (ext <| by simp [eq_of_mem_integralU1 χ.2.2 χ.2.1.2 · ·]))),
+  _ (sup_le χ.val.1.property (ext <| by
+  simp [eq_of_mem_integralU1 χ.property.2 χ.property.1.apply_eq · ·]))),
   S.restrict χ.val.2))
   fun a b h ↦ by
     ext u
@@ -154,7 +155,8 @@ lemma HasWeight.exists_pow_eq_prod (h : μ.HasWeight e ψ) (hu : u.val.1 = 1) : 
   (mem_sup.1 (pow_index_mem (_ ⊔ integralU1 h.finite_ramified.toFinset) u)).elim fun _ ⟨a, _, b,
       e⟩ ↦
   ⟨_, Nat.card_pos, (exists_unitary_of_mem_rationalU1 (inv_mem a)).imp fun _ ↦
-  (by simpa [← ·, hu, μ.2 _ a, mul_comm, eq_inv_mul_of_mul_eq e] using! And.intro (fun w ↦ (mem_Ô.1
+  (by simpa [← ·, hu, μ.property _ a, mul_comm, eq_inv_mul_of_mul_eq e] using! And.intro (fun w ↦
+      (mem_Ô.1
   b.1 w).antisymm (by simpa using
   (isUnit_reduceAt_unitary _ b.1 w).ne_zero)) (eq_of_mem_integralU1 (by simp) h.apply_eq _ b))⟩
 
@@ -191,7 +193,7 @@ lemma AutChar.HasWeight.exists_conj (h : μ.HasWeight e ψ) {σ : ℂ ≃+* ℂ}
   σ (Φ v x) = Φ (p v) x) : ∃ ν, HasWeight ν (e ∘ p.symm) (ψ · |>.ringHomComp σ) ∧ ∀ u, u.val.1 = 1 →
   ν.val u = σ (μ.val u) := by refine (exists_hasWeight ⟨⟨fun u ↦ (∏ v, u.val.1 (p v) ^ e v) * σ
   (μ.val u / ∏ v, u.val.1 v ^ e v), ?_⟩, ?_⟩ (fun u a ↦ (exists_unitary_of_mem_rationalU1 a).elim
-  (by simp [μ.2 u a, he, norm_map_unitary _ ·, ← ·, ← norm_pos_iff])) (S :=
+  (by simp [μ.property u a, he, norm_map_unitary _ ·, ← ·, ← norm_pos_iff])) (S :=
   h.finite_ramified.toFinset) ?_ fun u
   a ↦ congr($(Finset.prod_equiv p ?_ ?_) * $(?_))).imp fun _ ↦ .imp_right ?_ <;> simp +contextual
   [h.apply_eq, ← norm_pos_iff, mul_zpow, MulEquivClass.map_finprod, *]; grind

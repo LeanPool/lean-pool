@@ -27,6 +27,8 @@ elliptic orbital integrals equals p!q! times the conjugate of Weyl's character. 
 
 namespace GRH
 
+open scoped WithCStarModule
+
 open Matrix MeasureTheory Finset AddMonoidAlgebra Equiv ConjAct InnerProductSpace ContinuousMap
   CStarRing Norms.L2Operator Fintype Metric Int HCParam
 
@@ -61,7 +63,7 @@ private lemma Orbital.integrable_weightedOrbital [Nonempty n] (hg :
     (norm_le_of_nonempty _).2 fun k ↦ by
     let u := (b k)⁻¹ * x; let g := u⁻¹ * diagTorus ε (v k) * u
     let φ := (MulSemiringAction.toAlgHom ℂ (Matrix n n ℂ) (toConjAct u.val⁻¹)).comp
-    (diagonalAlgHom ℂ)
+      (diagonalAlgHom ℂ)
     have p s : ‖φ (∏ i ∈ s, ((v k · : n → ℂ) - (v k i).val • 1))‖ ≤
     (‖g.val.val‖ + ‖g.val.val‖) ^ #s := by
       induction s using cons_induction <;> simp [*, show φ _ = g by rfl, pow_succ',

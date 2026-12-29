@@ -18,6 +18,8 @@ vectors (known result; see Lib.DiscreteSeries.Rigidity.CasimirGrowth). -/
 
 namespace GRH
 
+open scoped WithCStarModule
+
 open Matrix InnerProductSpace Fintype Norms.L2Operator Real Int
 
 

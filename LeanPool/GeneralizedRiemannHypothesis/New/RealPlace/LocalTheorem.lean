@@ -30,6 +30,8 @@ Letters as in New.RealPlace.LevelGauge; fl_l is `Level.floorModulus`, 𝐌 is `L
 
 namespace GRH
 
+open scoped WithCStarModule
+
 noncomputable section
 
 

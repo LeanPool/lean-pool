@@ -26,6 +26,8 @@ multiplicities of discrete series: integer, one at lowest type, supported in con
 
 namespace GRH
 
+open scoped WithCStarModule
+
 open Finset Complex Equiv HCParam Matrix
 variable {n} [Fintype n] {ε} {l ν : @HCParam n ε} (k : maxCompactU ε)
 

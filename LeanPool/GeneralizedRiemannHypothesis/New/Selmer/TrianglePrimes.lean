@@ -99,8 +99,8 @@ private lemma exists_triangle_law_family {ℓ E} [ThePrime ℓ] [Field E]
       ⟨_, by simp [*], fun k ↦ (k.map_conj_mul γ b a B A).trans
       (by simp [p k, q k, m]; ring)⟩) _ (sub_mem (H.sum_smul_mem (t := univ) c fun j _ ↦ hv j) n)
     have h₄ (i : Set.Iio j) : (f i).2.2 u = 0 := by
-    by_cases i.val.1.val = j.1.val <;> simp [L (hz i),
-      prod_eq_zero (i := i.val.1.val), I, (by simpa [← hb] using congrFun A ⟨i, ·⟩), *]
+      by_cases i.val.1.val = j.1.val <;> simp [L (hz i),
+        prod_eq_zero (i := i.val.1.val), I, (by simpa [← hb] using congrFun A ⟨i, ·⟩), *]
     choose δ hδ V using hW _ _
     -- additive functions at the element that the next Frobenius approximates
     have Y (f : _ → ZMod (ℓ ^ ν)) n (hf : ∀ a b, κ a = 1 → κ b = 1 → f (a * b) = f a + f b) :

@@ -185,7 +185,7 @@ lemma QZChar.cyclicClass_spec χ : let U := OpenSubgroup.mk _ (isOpen_ker χ); (
         have P (v : Γ ⧸ U.toSubgroup → ℤ) l :=
             (congr($(S (v • a l)) - M.sum _
             (v • $(t l)) + $((mulLeft_bijective ↑l).sum_comp (v • ρ _ l ε))))
-          ((ofBase_bijective _).2 ⟨M.sum _ ε, (eq_of_eq congr($(P 1 ·)) ?_)⟩).imp fun _ ↦
+        ((ofBase_bijective _).2 ⟨M.sum _ ε, (eq_of_eq congr($(P 1 ·)) ?_)⟩).imp fun _ ↦
             (·.substr <| (Submodule.Quotient.eq _).2 ⟨fun g ↦ a g γ - M.ρ g (M.sum _ (c g • ε)), ?_,
             fun g l ↦ eq_of_eq congr($(e g l) γ + c g l • $(P 1 (g * l)) - M.ρ
             g $(by simpa [*] using P (c g) l)) ?_⟩)), (·.choose_spec ▸ resH2_cyclicClass_eq_zero

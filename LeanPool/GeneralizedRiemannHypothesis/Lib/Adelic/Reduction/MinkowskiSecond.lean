@@ -117,7 +117,8 @@ lemma G.isClosedEmbedding_mat : Topology.IsClosedEmbedding (mat : G E s → _) :
         continuous_apply
     · |>.fst')) (U.continuous_map continuous_snd)) (e.continuous_iff.2 continuous_mat))
 
-lemma G.ext_mat {g g' : G E s} : g.mat = g'.mat → g = g' := (isClosedEmbedding_mat.1.2 ·)
+lemma G.ext_mat {g g' : G E s} : g.mat = g'.mat → g = g' :=
+    (isClosedEmbedding_mat.toIsEmbedding.injective ·)
 
 lemma G.continuous_iff {X} [TopologicalSpace X] {f : X → G E s} :
     Continuous f ↔ Continuous (f · |>.mat) := isClosedEmbedding_mat.continuous_iff
@@ -244,7 +245,7 @@ lemma encard_le_of_dyadic_box {α B} (hB : IsCompact B) : ∃ C ≠ ∞, ∀ (x 
   grw [← ideleAbs_det_dyadicDiag_natCast, mul_comm, lintegral_encard_rat_points _ hS.measurableSet,
     ← iInf_le_lintegral]
   use le_iInf fun v ↦ mod_cast Set.encard_le_encard_of_injOn (fun ξ h ↦ ⟨_, ⟨(twoAtInfinity E ^
-    (-x⁺ + x) · |>.1), ?_, _, k ξ h, rfl⟩, _, ⟨_, ?_, _, (a v).choose_spec ▸ s v, rfl⟩, by
+    (-x⁺ + x) · |>.val), ?_, _, k ξ h, rfl⟩, _, ⟨_, ?_, _, (a v).choose_spec ▸ s v, rfl⟩, by
     ext1; simp [dyadicDiag, -map_zpow, _root_.zpow_add]; ring!⟩)
     ((add_left_injective _).comp_injOn u) <;> simp [field, posPart]
 

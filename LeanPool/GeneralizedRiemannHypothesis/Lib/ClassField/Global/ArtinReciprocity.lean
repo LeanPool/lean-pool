@@ -7,6 +7,7 @@ module
 
 public import Mathlib.GroupTheory.CosetCover
 public import Mathlib.RingTheory.Fintype
+public import Mathlib.RingTheory.Polynomial.Cyclotomic.Expand
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.ClassField.Global.AlbertBrauerHasseNoether
 
 -- Adapted for Lean Pool from lsernau/grh-lean, compact edition (72fead1).

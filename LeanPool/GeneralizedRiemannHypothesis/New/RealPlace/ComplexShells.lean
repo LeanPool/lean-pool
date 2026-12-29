@@ -19,6 +19,8 @@ This file: Summing the local theorem over shells at C; explicit band bound for f
 
 namespace GRH
 
+open scoped WithCStarModule
+
 noncomputable section
 
 open InnerProductSpace MeasureTheory Size Fintype Real Level Shape ENNReal Finset Gauge

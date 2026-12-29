@@ -207,7 +207,7 @@ lemma PadicTest.isLine_rootSystems {M} (ac : IsAcyclicOnPerfect (moduleCoeff (te
         (ϕ · _)) j ▸ (a j).2 n))⟩, ⟨$(tilt.map_injective (by ext; exact k ▸ U))⟩), _⟩)
       rintro ⟨⟨ψ⟩⟩ ⟨⟩; congr; ext
       exact D.tiltPiEquiv.eq_symm_apply.2
-      (funext (congr($(W · ((tiltMap _).comp ψ.toRingHom) ⟨RingHom.ext
+        (funext (congr($(W · ((tiltMap _).comp ψ.toRingHom) ⟨RingHom.ext
         fun y ↦ .symm ((tiltMap_comp ..).trans (U ▸ rfl)), fun _ ↦ untilt_tiltMap ..⟩) _))))))
       fun f ↦ by ext; exact congr(⟨(⟨$(MonoidHom.ext fun _ ↦ untilt_tiltMap f.toRingHom _)⟩,
       ⟨$(.symm

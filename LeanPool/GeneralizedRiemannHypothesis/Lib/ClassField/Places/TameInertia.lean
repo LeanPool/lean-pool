@@ -60,7 +60,7 @@ variable [TopologicalSpace Γ] [G : IsLocalGalois Γ k A]
 
 lemma IsLocalGalois.exists_valuation_pow_inertia_index (_ : y ≠ 0) : ∃ d : ℤ,
   A y ^ (stabilizer (inertiaGroup Γ A) y).index = valuationVia k A π ^
-  d := have ⟨⟨c, e⟩, h⟩ := exists_val_eq_pow_index (Γ := inertiaGroup Γ A) (·.2.1) y
+  d := have ⟨⟨c, e⟩, h⟩ := exists_val_eq_pow_index (Γ := inertiaGroup Γ A) (·.property.1) y
   h ▸ (G.exists_ordRat_eq_intCast (x :=
     .mk0 c (by simpa [·, valuationVia, *] using h.ge)) (DiscreteUnits.ext <| e ⟨·, ·⟩)).imp fun d ↦
     by simpa using! (hπ.val_pow_eq_iff_mul_ordRat G 1 _).2
