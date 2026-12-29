@@ -261,21 +261,6 @@ theorem stiffness_le_iff {x y : Rat} :
   simp [stiffness]
   constructor <;> intro h <;> grind
 
-theorem sectorA_eq_iff {x y : Rat} :
-    sectorA x = sectorA y ↔ x = y := by
-  simp [sectorA]
-  constructor <;> intro h <;> grind
-
-theorem sectorB_eq_iff {x y : Rat} :
-    sectorB x = sectorB y ↔ x = y := by
-  simp [sectorB]
-  constructor <;> intro h <;> grind
-
-theorem stiffness_eq_iff {x y : Rat} :
-    stiffness x = stiffness y ↔ x = y := by
-  simp [stiffness]
-  constructor <;> intro h <;> grind
-
 /-! ## Differences: exact channel slopes, no approximation -/
 
 theorem sectorA_sub (x y : Rat) :
@@ -289,6 +274,29 @@ theorem sectorB_sub (x y : Rat) :
 theorem stiffness_sub (x y : Rat) :
     stiffness x - stiffness y = (12 / 361) * (x - y) := by
   simp [stiffness] <;> grind
+
+private theorem channel_eq_iff_of_sub {f : Rat → Rat} {slope x y : Rat}
+    (nonzero : slope ≠ 0) (difference : f x - f y = slope * (x - y)) :
+    f x = f y ↔ x = y := by
+  constructor
+  · intro equal
+    have zero : slope * (x - y) = 0 := by grind
+    have := (Rat.mul_eq_zero.mp zero).resolve_left nonzero
+    grind
+  · rintro rfl
+    rfl
+
+theorem sectorA_eq_iff {x y : Rat} :
+    sectorA x = sectorA y ↔ x = y :=
+  channel_eq_iff_of_sub (by grind) (sectorA_sub x y)
+
+theorem sectorB_eq_iff {x y : Rat} :
+    sectorB x = sectorB y ↔ x = y :=
+  channel_eq_iff_of_sub (by grind) (sectorB_sub x y)
+
+theorem stiffness_eq_iff {x y : Rat} :
+    stiffness x = stiffness y ↔ x = y :=
+  channel_eq_iff_of_sub (by grind) (stiffness_sub x y)
 
 /-- Sensitivity ratio: a heavy-mass difference is exactly
 `102200000` times the light-mass difference at the same two
@@ -402,18 +410,18 @@ theorem sectorGap_sub (x y : Rat) :
 `sectorA S0 - sectorA rho` is `511/1000` of the compensation. -/
 theorem sectorA_boundary_gap (S0 rho : Rat) :
     sectorA S0 - sectorA rho
-      = (511 / 1000) * compensation S0 rho := by
-  simp [sectorA, compensation] <;> grind
+      = (511 / 1000) * compensation S0 rho :=
+  sectorA_sub S0 rho
 
 theorem sectorB_boundary_gap (S0 rho : Rat) :
     sectorB S0 - sectorB rho
-      = (1 / 200000000) * compensation S0 rho := by
-  simp [sectorB, compensation] <;> grind
+      = (1 / 200000000) * compensation S0 rho :=
+  sectorB_sub S0 rho
 
 theorem stiffness_boundary_gap (S0 rho : Rat) :
     stiffness S0 - stiffness rho
-      = (12 / 361) * compensation S0 rho := by
-  simp [stiffness, compensation] <;> grind
+      = (12 / 361) * compensation S0 rho :=
+  stiffness_sub S0 rho
 
 /-- Below the boundary, all three channels sit strictly below
 their boundary values; above it, strictly above. The boundary is

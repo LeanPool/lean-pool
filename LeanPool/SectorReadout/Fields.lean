@@ -50,18 +50,18 @@ theorem D_smul (c : Rat) (f : Field) :
 site by site; density gradient is recovered by `1000/511`. -/
 theorem D_sectorA (rho : Field) (n : Nat) :
     D (fun k => sectorA (rho k)) n
-      = (511 / 1000) * D rho n := by
-  simp [D, sectorA] <;> grind
+      = (511 / 1000) * D rho n :=
+  sectorA_sub (rho (n + 1)) (rho n)
 
 theorem D_sectorB (rho : Field) (n : Nat) :
     D (fun k => sectorB (rho k)) n
-      = (1 / 200000000) * D rho n := by
-  simp [D, sectorB] <;> grind
+      = (1 / 200000000) * D rho n :=
+  sectorB_sub (rho (n + 1)) (rho n)
 
 theorem D_stiffness (rho : Field) (n : Nat) :
     D (fun k => stiffness (rho k)) n
-      = (12 / 361) * D rho n := by
-  simp [D, stiffness] <;> grind
+      = (12 / 361) * D rho n :=
+  stiffness_sub (rho (n + 1)) (rho n)
 
 theorem density_grad_of_sectorA (rho : Field) (n : Nat) :
     D rho n
@@ -265,12 +265,7 @@ theorem profileCoupling_eq_zero_iff (ys : List Rat) :
     constructor
     · intro h
       have hsq : (b - a) ^ 2 = 0 := by grind
-      have hab : a = b := by
-        apply Classical.byContradiction; intro hne
-        have hpos : 0 < (b - a) ^ 2 := by
-          have := sq_pos_rat (show b - a ≠ 0 by grind)
-          grind
-        grind
+      have hab : a = b := by grind
       exact ⟨hab, ih.mp (by grind)⟩
     · intro h
       have hab : a = b := h.1

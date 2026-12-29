@@ -7,6 +7,8 @@ Authors: Joe Bolle
 module
 
 public import LeanPool.SectorReadout.Basic
+import Mathlib.Algebra.Order.Field.Rat
+import Mathlib.RingTheory.Polynomial.SmallDegreeVieta
 
 /-!
 # Sector readout: inversion, identifiability, consistency
@@ -20,8 +22,8 @@ measured triple is realizable by some density if and only if two
 explicit consistency relations hold. That is the overdetermined
 readout: three numbers, one degree of freedom, two independent
 falsifiable relations inside the model. Sum, gap, and product
-readouts are treated separately, including the exact two-fold
-ambiguity of the product. The `0.511` calibration is declared.
+readouts are treated separately. The product is invariant under
+reflection about `-10`, where the two alternatives coincide. The `0.511` calibration is declared.
 Background only: Joe Bolle,
 https://doi.org/10.5281/zenodo.25661461 (CC BY). This Lean
 formalization is original work by Joe Bolle
@@ -35,22 +37,22 @@ public section
 /-! ## Round trips: inverse after channel, channel after inverse -/
 
 theorem invA_sectorA (x : Rat) : invA (sectorA x) = x := by
-  simp [invA, sectorA] <;> grind
+  simp [invA, sectorA]; grind
 
 theorem invB_sectorB (x : Rat) : invB (sectorB x) = x := by
-  simp [invB, sectorB] <;> grind
+  simp [invB, sectorB]
 
 theorem invK_stiffness (x : Rat) : invK (stiffness x) = x := by
-  simp [invK, stiffness] <;> grind
+  simp [invK, stiffness]; grind
 
 theorem sectorA_invA (m : Rat) : sectorA (invA m) = m := by
-  simp [sectorA, invA] <;> grind
+  simp [sectorA, invA]; grind
 
 theorem sectorB_invB (m : Rat) : sectorB (invB m) = m := by
-  simp [sectorB, invB] <;> grind
+  simp [sectorB, invB]
 
 theorem stiffness_invK (k : Rat) : stiffness (invK k) = k := by
-  simp [stiffness, invK] <;> grind
+  simp [stiffness, invK]; grind
 
 /-! ## Fibers are singletons; every value is attained -/
 
@@ -115,29 +117,29 @@ theorem any_channel_determines_triple {x y : Rat}
 /-- Light mass from heavy mass: `b = 1/10000000 + a/102200000`. -/
 theorem sectorB_of_sectorA (x : Rat) :
     sectorB x = 1 / 10000000 + sectorA x / 102200000 := by
-  simp [sectorA, sectorB] <;> grind
+  simp [sectorA, sectorB]; grind
 
 /-- Heavy mass from light mass. -/
 theorem sectorA_of_sectorB (x : Rat) :
     sectorA x = 102200000 * sectorB x - 511 / 50 := by
-  simp [sectorA, sectorB] <;> grind
+  simp [sectorA, sectorB]; grind
 
 theorem stiffness_of_sectorA (x : Rat) :
     stiffness x = (12000 / 184471) * sectorA x := by
-  simp [stiffness, sectorA] <;> grind
+  simp [stiffness, sectorA]; grind
 
 theorem sectorA_of_stiffness (x : Rat) :
     sectorA x = (184471 / 12000) * stiffness x := by
-  simp [sectorA, stiffness] <;> grind
+  simp [sectorA, stiffness]; grind
 
 theorem stiffness_of_sectorB (x : Rat) :
     stiffness x = (240 / 361) * (10000000 * sectorB x - 1) := by
-  simp [stiffness, sectorB] <;> grind
+  simp [stiffness, sectorB]; grind
 
 theorem sectorB_of_stiffness (x : Rat) :
     sectorB x
       = 1 / 10000000 + (361 / 2400000000) * stiffness x := by
-  simp [sectorB, stiffness] <;> grind
+  simp [sectorB, stiffness]; grind
 
 /-- Conversions are mutually inverse on values, not only on
 densities: converting `a` to a light mass and back returns `a`. -/
@@ -212,13 +214,6 @@ theorem triple_consistent_iff (a b k : Rat) :
     · rw [hb, sectorB_of_sectorA (invA a), sectorA_invA]
     · rw [hk, stiffness_of_sectorA (invA a), sectorA_invA]
 
-/-- The density behind a consistent triple is unique. -/
-theorem triple_density_unique {a b k x y : Rat}
-    (hx : a = sectorA x ∧ b = sectorB x ∧ k = stiffness x)
-    (hy : a = sectorA y ∧ b = sectorB y ∧ k = stiffness y) :
-    x = y :=
-  sectorA_eq_iff.mp (hx.1.symm.trans hy.1)
-
 /-- Any two pair relations imply the third: the three pairwise
 consistency lines are redundant in exactly the way one degree of
 freedom predicts. Checked here as pure relations among `a b k`. -/
@@ -232,8 +227,8 @@ theorem pair_relations_redundant (a b k : Rat) :
     ∧ (k = (12000 / 184471) * a
         ∧ k = (240 / 361) * (10000000 * b - 1)
       → b = 1 / 10000000 + a / 102200000) := by
-  refine ⟨fun h => by rw [h.1, h.2] <;> grind,
-    fun h => by rw [h.2, h.1] <;> grind,
+  refine ⟨fun h => by rw [h.1, h.2]; grind,
+    fun h => by rw [h.2, h.1]; grind,
     fun h => by grind⟩
 
 /-- Inconsistent triple obstruction: if the light mass is off the
@@ -245,7 +240,7 @@ theorem inconsistent_triple_no_density {a b k : Rat}
   intro hex
   exact h ((triple_consistent_iff a b k).mp hex).1
 
-/-! ## Sum and gap readouts are injective; product is two-to-one -/
+/-! ## Sum and gap readouts are injective; product is reflection-invariant -/
 
 theorem sectorSum_eq_iff {x y : Rat} :
     sectorSum x = sectorSum y ↔ x = y := by
@@ -271,20 +266,24 @@ theorem sectorGap_eq_iff {x y : Rat} :
 theorem density_of_sectorGap (x : Rat) :
     (200000000 / 102199999) * (sectorGap x + 1 / 10000000)
       = x := by
-  simp [sectorGap, sectorA, sectorB] <;> grind
+  simp [sectorGap, sectorA, sectorB]; grind
 
 theorem density_of_sectorSum (x : Rat) :
     (200000000 / 102200001) * (sectorSum x - 1 / 10000000)
       = x := by
-  simp [sectorSum, sectorA, sectorB] <;> grind
+  simp [sectorSum, sectorA, sectorB]; grind
 
 /-- Gap sign threshold: heavy exceeds light exactly above the
 tiny density `20/102199999`. Below it the affine light offset
 wins; at it the sectors are equal. -/
 theorem sectorGap_pos_iff {x : Rat} :
     0 < sectorGap x ↔ 20 / 102199999 < x := by
-  rw [sectorGap_formula]
-  constructor <;> intro h <;> grind
+  have factor : sectorGap x =
+      (102199999 / 200000000) * (x - 20 / 102199999) := by
+    rw [sectorGap_formula]
+    grind
+  rw [factor, mul_pos_iff_of_pos_left (by grind), sub_pos]
+
 
 theorem sectorGap_eq_zero_iff {x : Rat} :
     sectorGap x = 0 ↔ x = 20 / 102199999 := by
@@ -298,22 +297,10 @@ theorem sector_ordered_of_lab {x : Rat} (hx : 1 ≤ x) :
   simp [sectorGap] at h
   grind
 
-private theorem mul_self_eq_mul_self_rat_iff {x y : Rat} :
-    x * x = y * y ↔ x = y ∨ x = -y := by
-  constructor
-  · intro h
-    have factor : (x - y) * (x + y) = 0 := by grind
-    rcases Rat.mul_eq_zero.mp factor with h | h
-    · left; grind
-    · right; grind
-  · rintro (rfl | h)
-    · rfl
-    · grind
-
 /-- Product ambiguity, exact: equal sector products at densities
 `x, y` force `x = y` or `x + y = -20`. The product channel alone
-cannot distinguish a density from its reflection about `-10`;
-every other channel here can. -/
+cannot distinguish a density from its reflection about `-10`.
+The two possibilities coincide exactly at `-10`. -/
 theorem sectorProduct_eq_iff {x y : Rat} :
     sectorProduct x = sectorProduct y
       ↔ x = y ∨ x + y = -20 := by
@@ -321,7 +308,7 @@ theorem sectorProduct_eq_iff {x y : Rat} :
       (y + 10) * (y + 10) := by
     rw [sectorProduct_formula, sectorProduct_formula]
     constructor <;> intro h <;> grind
-  rw [squares, mul_self_eq_mul_self_rat_iff]
+  rw [squares, mul_self_eq_mul_self_iff]
   constructor
   · rintro (h | h)
     · left; grind
@@ -330,9 +317,8 @@ theorem sectorProduct_eq_iff {x y : Rat} :
     · left; rfl
     · right; grind
 
-/-- On nonnegative densities the product ambiguity disappears:
-the reflection of a nonnegative density is nonpositive, so equal
-products with both densities positive force equality. -/
+/-- For positive densities, the reflected density is negative,
+so equal products force equality. -/
 theorem sectorProduct_injective_on_pos {x y : Rat}
     (hx : 0 < x) (hy : 0 < y)
     (h : sectorProduct x = sectorProduct y) : x = y := by
@@ -350,16 +336,23 @@ theorem readout_discriminant (a b : Rat) :
   grind
 
 /-- Unordered uniqueness: equal sum and equal product force the
-ordered pair to agree or to swap. No third possibility exists;
-ordering is exactly the extra bit sum/product readout needs. -/
+ordered pair to agree or to swap. An ordering bit distinguishes
+the arrangements when the masses differ. -/
 theorem sum_product_unordered_unique {a b a' b' : Rat}
     (hs : a + b = a' + b') (hp : a * b = a' * b') :
     (a = a' ∧ b = b') ∨ (a = b' ∧ b = a') := by
-  have hdisc : (a - b) * (a - b) = (a' - b') * (a' - b') := by
-    rw [readout_discriminant, readout_discriminant, hs, hp]
-  rcases mul_self_eq_mul_self_rat_iff.mp hdisc with h | h
-  · left; constructor <;> grind
-  · right; constructor <;> grind
+  let quadratic := Polynomial.C (1 : Rat) * Polynomial.X ^ 2 +
+      Polynomial.C (-(a + b)) * Polynomial.X + Polynomial.C (a * b)
+  have leftRoots : quadratic.roots = ({a, b} : Multiset Rat) := by
+    apply (Polynomial.roots_quadratic_eq_pair_iff_of_ne_zero one_ne_zero).2
+    simp
+  have rightRoots : quadratic.roots = ({a', b'} : Multiset Rat) := by
+    apply (Polynomial.roots_quadratic_eq_pair_iff_of_ne_zero one_ne_zero).2
+    simp [← hs, ← hp]
+  have roots := leftRoots.symm.trans rightRoots
+  rw [Multiset.insert_eq_cons, Multiset.insert_eq_cons] at roots
+  simp only [Multiset.cons_eq_cons, Multiset.singleton_inj] at roots
+  grind
 
 /-- Ordered uniqueness: with the ordering `b ≤ a`, `b' ≤ a'`
 known, sum and product determine the pair completely. -/
@@ -369,11 +362,6 @@ theorem sum_product_ordered_unique {a b a' b' : Rat}
   rcases sum_product_unordered_unique hs hp with h | h
   · exact h
   · constructor <;> grind
-
-/-- The sector sum determines density without any sign restriction. -/
-theorem sector_sum_product_determine {x y : Rat}
-    (hs : sectorSum x = sectorSum y) : x = y :=
-  sectorSum_eq_iff.mp hs
 
 /-! ## Ratio readout: light/heavy share falls as density rises -/
 
@@ -390,7 +378,7 @@ theorem light_share_decreasing {x y : Rat}
 millionth of the heavy mass, cross-multiplied exact form. -/
 theorem light_share_lab_bound {x : Rat} (hx : 1 ≤ x) :
     1000000 * sectorB x < sectorA x := by
-  simp [sectorA, sectorB] <;> grind
+  simp [sectorA, sectorB]; grind
 
 end
 

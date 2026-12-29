@@ -8,9 +8,12 @@ summary: >-
   C19 stiffness 12 x / 361, the three readout channels carry one
   degree of freedom: a triple is realizable iff two explicit
   consistency relations hold, any one channel determines the
-  density and the whole triple, the sector product has an exact
-  two-fold ambiguity x + y = -20, and heavy exceeds light iff
-  x > 20/102199999. Interval readout is exact with no widening,
+  density and the whole triple, and heavy exceeds light iff
+  x > 20/102199999. The product alone determines density up to
+  reflection about -10, with two distinct possibilities except
+  at -10. For arbitrary pairs of masses, sum and product determine
+  the unordered pair. An ordering bit distinguishes the arrangements
+  when the masses differ. Interval readout is exact with no widening,
   precision budgets are if-and-only-if with the channel slopes,
   and measured pairs off the consistency line beyond an explicit
   tolerance budget are obstructed. On fields and finite chains,
@@ -44,8 +47,13 @@ summary: >-
   for the rational channels, gradient laws and ordered readout, and
   PreparedStability for fixed-mean minimization of the compensated well
   and the two-site threshold. This development adds exact three-channel
-  consistency, precision, and arbitrary-well energy transport to heavy
-  coordinates. Joe Bolle developed the model with Kai AI assistance.
+  consistency with explicit equations and a common-density witness,
+  precision, and arbitrary-well energy transport to heavy coordinates.
+  For the quadratic open-chain model, the necessity of both bounds
+  under the fixed-mean constraint is established uniformly over all
+  lengths. The interval, single-channel, and sum/product observations
+  are model-specific instances of general Mathlib results.
+  Joe Bolle developed the model with Kai AI assistance.
   Joe Bolle,
   Density-Gradient and Bounce Gate Tests, Planet Y and
   AGC 322753 Stress Tests: Support Record 2026-12-26, https://doi.org/10.5281/zenodo.25661461
@@ -65,7 +73,7 @@ source:
   authors:
     - Joseph Bolle
   github_repo: malahydeal/lean-pool
-  url: https://github.com/malahydeal/lean-pool/tree/b4beb915159838d370f4de680dbc3b8afe5e19df/LeanPool/SectorReadout
+  url: https://github.com/malahydeal/lean-pool/tree/5b315c49ce1cc19e2dbf1cd8d3699f04185348b7/LeanPool/SectorReadout
 
 status: verified
 
@@ -81,12 +89,6 @@ provenance_evidence: >-
 main_declarations:
   - LeanPool.SectorReadout.constant_readout_minimizes_all_lengths_iff
   - LeanPool.SectorReadout.triple_consistent_iff
-  - LeanPool.SectorReadout.any_channel_determines_triple
-  - LeanPool.SectorReadout.sectorProduct_eq_iff
-  - LeanPool.SectorReadout.sum_product_unordered_unique
-  - LeanPool.SectorReadout.sectorGap_pos_iff
-  - LeanPool.SectorReadout.readout_interval_exact
-  - LeanPool.SectorReadout.precision_width_sectorA_iff
   - LeanPool.SectorReadout.tolerance_pair_obstruction
   - LeanPool.SectorReadout.varying_profile_all_channels
   - LeanPool.SectorReadout.coupling_zero_readout_iff
@@ -108,24 +110,6 @@ main_results:
   - declaration: LeanPool.SectorReadout.triple_consistent_iff
     informal: >-
       A triple (a,b,k) is the readout of some density iff b = 1/10000000 + a/102200000 and k = (12000/184471) a: three channels, one degree of freedom, two falsifiable consistency relations.
-  - declaration: LeanPool.SectorReadout.any_channel_determines_triple
-    informal: >-
-      Agreement in any one channel forces equal densities and equal readout triples.
-  - declaration: LeanPool.SectorReadout.sectorProduct_eq_iff
-    informal: >-
-      Equal sector products force equal densities or densities summing to -20: the exact two-fold product ambiguity.
-  - declaration: LeanPool.SectorReadout.sum_product_unordered_unique
-    informal: >-
-      Equal sum and equal product of two masses force the ordered pair to agree or swap; ordering is exactly the extra bit needed.
-  - declaration: LeanPool.SectorReadout.sectorGap_pos_iff
-    informal: >-
-      Heavy sector exceeds light sector iff density exceeds 20/102199999.
-  - declaration: LeanPool.SectorReadout.readout_interval_exact
-    informal: >-
-      Density interval membership is equivalent to membership in all three exact endpoint channel intervals; no widening or shrinking.
-  - declaration: LeanPool.SectorReadout.precision_width_sectorA_iff
-    informal: >-
-      Density interval width at most w iff heavy-mass interval width at most (511/1000) w: exact precision budget.
   - declaration: LeanPool.SectorReadout.tolerance_pair_obstruction
     informal: >-
       A measured pair off the consistency line by more than eb + ea/102200000 has no density within tolerances ea, eb of both measurements.

@@ -31,46 +31,6 @@ public theorem triple_consistent_iff_challenge :
           ∧ k = (12000 / 184471) * a :=
   sorry
 
-public theorem any_channel_determines_triple_challenge :
-    ∀ {x y : Rat}
-      (_h : sectorA x = sectorA y ∨ sectorB x = sectorB y
-        ∨ stiffness x = stiffness y),
-      x = y ∧ readoutTriple x = readoutTriple y :=
-  sorry
-
-public theorem sectorProduct_eq_iff_challenge :
-    ∀ {x y : Rat},
-      sectorProduct x = sectorProduct y
-        ↔ x = y ∨ x + y = -20 :=
-  sorry
-
-public theorem sum_product_unordered_unique_challenge :
-    ∀ {a b a' b' : Rat}
-      (_hs : a + b = a' + b') (_hp : a * b = a' * b'),
-      (a = a' ∧ b = b') ∨ (a = b' ∧ b = a') :=
-  sorry
-
-public theorem sectorGap_pos_iff_challenge :
-    ∀ {x : Rat},
-      0 < sectorGap x ↔ 20 / 102199999 < x :=
-  sorry
-
-public theorem readout_interval_exact_challenge :
-    ∀ {lo hi x : Rat},
-      InInterval lo hi x
-        ↔ InInterval (sectorA lo) (sectorA hi) (sectorA x)
-          ∧ InInterval (sectorB lo) (sectorB hi) (sectorB x)
-          ∧ InInterval (stiffness lo) (stiffness hi)
-              (stiffness x) :=
-  sorry
-
-public theorem precision_width_sectorA_iff_challenge :
-    ∀ {lo hi w : Rat},
-      intervalWidth lo hi ≤ w
-        ↔ intervalWidth (sectorA lo) (sectorA hi)
-            ≤ (511 / 1000) * w :=
-  sorry
-
 public theorem tolerance_pair_obstruction_challenge :
     ∀ {a b ea eb : Rat}
       (_h : eb + ea / 102200000

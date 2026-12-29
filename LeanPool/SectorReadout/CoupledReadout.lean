@@ -267,6 +267,18 @@ theorem profileEnergy_replicate (f : Rat → Rat) (kappa : Rat) (n : Nat) (m : R
   simp only [profileEnergy, profileLocal_replicate, profileCoupling_replicate]
   grind
 
+/-- Subtract the energy of the constant readout at the same length and mean. -/
+theorem readout_energy_difference {a b c kappa m : Rat}
+    {n : Nat} {ys : List Rat}
+    (hlen : ys.length = n) (htot : profileTotal ys = n * m) :
+    profileEnergy (wellA a b c) (kappaA kappa) (ys.map sectorA) -
+        profileEnergy (wellA a b c) (kappaA kappa) (List.replicate n (sectorA m))
+      = (a / 2) * profileFluctSq m ys + (kappa / 2) * profileCoupling ys := by
+  rw [← map_sectorA_replicate, coupled_energy_transport_sectorA,
+    coupled_energy_transport_sectorA, profileEnergy_replicate,
+    coupled_decomposition_density hlen htot]
+  grind
+
 /-! ## Constant readout profile minimizes at fixed total mass -/
 
 /-- **Readout-coordinate minimizer.** At fixed total density
@@ -284,11 +296,8 @@ theorem constant_readout_profile_minimizes
         (List.replicate n (sectorA m))
       ≤ profileEnergy (wellA a b c) (kappaA kappa)
           (ys.map sectorA) := by
-  rw [← map_sectorA_replicate,
-    coupled_energy_transport_sectorA,
-    coupled_energy_transport_sectorA,
-    coupled_decomposition_density hlen htot]
-  rw [profileEnergy_replicate]
+  have difference := readout_energy_difference
+    (a := a) (b := b) (c := c) (kappa := kappa) hlen htot
   have hf := profileFluctSq_nonneg m ys
   have hc := profileCoupling_nonneg ys
   have h1 : 0 ≤ (a / 2) * profileFluctSq m ys :=
@@ -310,11 +319,8 @@ theorem constant_readout_profile_strictly_minimizes
         (List.replicate n (sectorA m))
       < profileEnergy (wellA a b c) (kappaA kappa)
           (ys.map sectorA) := by
-  rw [← map_sectorA_replicate,
-    coupled_energy_transport_sectorA,
-    coupled_energy_transport_sectorA,
-    coupled_decomposition_density hlen htot]
-  rw [profileEnergy_replicate]
+  have difference := readout_energy_difference
+    (a := a) (b := b) (c := c) (kappa := kappa) hlen htot
   have hf := profileFluctSq_nonneg m ys
   have hc := profileCoupling_nonneg ys
   have hcpos : 0 < profileCoupling ys := by grind
@@ -328,28 +334,20 @@ theorem eq_replicate_of_fluctSq_eq_zero {m : Rat} {n : Nat}
     {ys : List Rat} (hlen : ys.length = n)
     (h : profileFluctSq m ys = 0) :
     ys = List.replicate n m := by
-  induction ys generalizing n with
-  | nil =>
-    simp at hlen
-    rw [← hlen]; simp
+  subst n
+  induction ys with
+  | nil => rfl
   | cons y ys ih =>
-    cases n with
-    | zero => simp at hlen
-    | succ n =>
-      rw [profileFluctSq_cons] at h
-      have hnn1 : 0 ≤ (y - m) ^ 2 := by
-        have := sq_nonneg_rat (y - m); grind
-      have hnn2 := profileFluctSq_nonneg m ys
-      have hsq : (y - m) ^ 2 = 0 := by grind
-      have hym : y = m := by
-        apply Classical.byContradiction; intro hne
-        have hpos : 0 < (y - m) ^ 2 := by
-          have := sq_pos_rat (show y - m ≠ 0 by grind)
-          grind
-        grind
-      have hlen' : ys.length = n := by
-        simp at hlen; exact hlen
-      rw [hym, ih hlen' (by grind), List.replicate_succ]
+    rw [profileFluctSq_cons] at h
+    have hnn1 : 0 ≤ (y - m) ^ 2 := by
+      have := sq_nonneg_rat (y - m)
+      grind
+    have hnn2 := profileFluctSq_nonneg m ys
+    have hsq : (y - m) ^ 2 = 0 := by grind
+    have hym : y = m := by grind
+    have tail := ih (by grind)
+    rw [List.length_cons, List.replicate_succ, hym]
+    exact congrArg (m :: ·) tail
 
 /-- Uniqueness in readout coordinates: positive curvature and
 energy equality with the constant readout profile force the
@@ -365,11 +363,8 @@ theorem readout_minimizer_unique_of_pos_curvature
           (List.replicate n (sectorA m))) :
     ys = List.replicate n m
       ∧ ys.map sectorA = List.replicate n (sectorA m) := by
-  rw [← map_sectorA_replicate,
-    coupled_energy_transport_sectorA,
-    coupled_energy_transport_sectorA,
-    coupled_decomposition_density hlen htot] at heq
-  rw [profileEnergy_replicate] at heq
+  have difference := readout_energy_difference (a := a) (b := b) (c := c) (kappa := kappa) hlen htot
+  rw [heq, Rat.sub_self] at difference
   have hf := profileFluctSq_nonneg m ys
   have hc := profileCoupling_nonneg ys
   have hfluct : profileFluctSq m ys = 0 := by
@@ -437,32 +432,10 @@ theorem readout_phase_threshold_iff
     have := sq_pos_rat hd; grind
   constructor
   · rw [htrade]
-    constructor
-    · intro h
-      have hneg : curvatureA a + 2 * kappaA kappa < 0 := by
-        apply Classical.byContradiction; intro hcon
-        have hnn : 0 ≤ (curvatureA a + 2 * kappaA kappa)
-            * delta ^ 2 :=
-          Rat.mul_nonneg (by grind) (by grind)
-        grind
-      rw [hscale] at hneg
-      apply Classical.byContradiction; intro hcon
-      have hnn : 0 ≤ (1000 / 511) ^ 2 * (a + 2 * kappa) :=
-        Rat.mul_nonneg (by grind) (by grind)
-      grind
-    · intro h
-      have hneg : curvatureA a + 2 * kappaA kappa < 0 := by
-        rw [hscale]
-        have hpos : (0 : Rat) < (1000 / 511) ^ 2 := by grind
-        have := Rat.mul_pos hpos (show (0 : Rat)
-          < -(a + 2 * kappa) by grind)
-        grind
-      have hprod : (curvatureA a + 2 * kappaA kappa)
-          * delta ^ 2 < 0 := by
-        have := Rat.mul_pos (show (0 : Rat)
-          < -(curvatureA a + 2 * kappaA kappa) by grind) hd2
-        grind
-      grind
+    have cancelBase {base shift : Rat} : base + shift < base ↔ shift < 0 := by
+      constructor <;> intro h <;> grind
+    rw [cancelBase, Rat.mul_neg_iff_of_pos_right hd2, hscale,
+      Rat.mul_neg_iff_of_pos_left (by grind : (0 : Rat) < (1000 / 511) ^ 2)]
   · simp [kappaA, curvatureA]
     constructor <;> intro h <;> grind
 

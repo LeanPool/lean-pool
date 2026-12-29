@@ -16,16 +16,11 @@ public import LeanPool.SectorReadout.Inversion
 /-!
 # Sector readout identifiability, exact interval precision, and coupled minimizers in readout coordinates
 
-Source: url:https://github.com/malahydeal/lean-pool/tree/b4beb915159838d370f4de680dbc3b8afe5e19df/LeanPool/SectorReadout
+Source: url:https://github.com/malahydeal/lean-pool/tree/5b315c49ce1cc19e2dbf1cd8d3699f04185348b7/LeanPool/SectorReadout
 Authors: Joseph Bolle
 Status: verified
 Main declarations: `LeanPool.SectorReadout.constant_readout_minimizes_all_lengths_iff`,
   `LeanPool.SectorReadout.triple_consistent_iff`,
-  `LeanPool.SectorReadout.any_channel_determines_triple`,
-  `LeanPool.SectorReadout.sectorProduct_eq_iff`,
-  `LeanPool.SectorReadout.sum_product_unordered_unique`, `LeanPool.SectorReadout.sectorGap_pos_iff`,
-  `LeanPool.SectorReadout.readout_interval_exact`,
-  `LeanPool.SectorReadout.precision_width_sectorA_iff`,
   `LeanPool.SectorReadout.tolerance_pair_obstruction`,
   `LeanPool.SectorReadout.varying_profile_all_channels`,
   `LeanPool.SectorReadout.coupling_zero_readout_iff`,

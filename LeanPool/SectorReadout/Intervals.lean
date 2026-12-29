@@ -7,6 +7,8 @@ Authors: Joe Bolle
 module
 
 public import LeanPool.SectorReadout.Inversion
+import Mathlib.Algebra.Order.Field.Rat
+import Mathlib.Order.Interval.Set.OrderEmbedding
 
 /-!
 # Sector readout: intervals, widths, and precision requirements
@@ -47,10 +49,15 @@ public section
 
 /-! ## Interval images are exact endpoint intervals -/
 
-private theorem interval_preimage_of_le_iff {f : Rat → Rat}
-    (h : ∀ a b, f a ≤ f b ↔ a ≤ b) {lo hi x : Rat} :
+private theorem interval_preimage_of_strictMono {f : Rat → Rat}
+    (h : StrictMono f) {lo hi x : Rat} :
     InInterval lo hi x ↔ InInterval (f lo) (f hi) (f x) := by
-  simp only [InInterval, h]
+  let embedding := OrderEmbedding.ofStrictMono f h
+  have intervals := embedding.preimage_Icc lo hi
+  change InInterval lo hi x ↔
+    x ∈ embedding ⁻¹' Set.Icc (embedding lo) (embedding hi)
+  rw [intervals]
+  rfl
 
 /-- Heavy-mass image of a density interval is exact: `x` lies in
 `[lo, hi]` if and only if `sectorA x` lies in
@@ -58,18 +65,18 @@ private theorem interval_preimage_of_le_iff {f : Rat → Rat}
 theorem sectorA_interval_iff {lo hi x : Rat} :
     InInterval lo hi x
       ↔ InInterval (sectorA lo) (sectorA hi) (sectorA x) :=
-  interval_preimage_of_le_iff (fun _ _ => sectorA_le_iff)
+  interval_preimage_of_strictMono (fun _ _ h => sectorA_lt_iff.mpr h)
 
 theorem sectorB_interval_iff {lo hi x : Rat} :
     InInterval lo hi x
       ↔ InInterval (sectorB lo) (sectorB hi) (sectorB x) :=
-  interval_preimage_of_le_iff (fun _ _ => sectorB_le_iff)
+  interval_preimage_of_strictMono (fun _ _ h => sectorB_lt_iff.mpr h)
 
 theorem stiffness_interval_iff {lo hi x : Rat} :
     InInterval lo hi x
       ↔ InInterval (stiffness lo) (stiffness hi)
           (stiffness x) :=
-  interval_preimage_of_le_iff (fun _ _ => stiffness_le_iff)
+  interval_preimage_of_strictMono (fun _ _ h => stiffness_lt_iff.mpr h)
 
 /-- All three channel intervals at once, exact. -/
 theorem readout_interval_exact {lo hi x : Rat} :
@@ -95,13 +102,12 @@ theorem interval_nested_iff {lo hi lo' hi' : Rat} :
 
 theorem interval_singleton_iff {lo hi : Rat} :
     lo = hi ↔ intervalWidth lo hi = 0 := by
-  simp [intervalWidth]
-  constructor <;> intro h <;> grind
+  rw [intervalWidth, sub_eq_zero]
+  exact eq_comm
 
 theorem interval_width_pos_iff {lo hi : Rat} :
     0 < intervalWidth lo hi ↔ lo < hi := by
-  simp [intervalWidth]
-  constructor <;> intro h <;> grind
+  exact sub_pos
 
 /-! ## Widths scale by the exact channel slopes -/
 
@@ -161,17 +167,17 @@ theorem stiffness_mid (lo hi : Rat) :
 theorem sectorA_radius (lo hi : Rat) :
     intervalRadius (sectorA lo) (sectorA hi)
       = (511 / 1000) * intervalRadius lo hi := by
-  simp [intervalRadius, sectorA] <;> grind
+  rw [intervalRadius, sectorA_sub, intervalRadius, mul_div_assoc]
 
 theorem sectorB_radius (lo hi : Rat) :
     intervalRadius (sectorB lo) (sectorB hi)
       = (1 / 200000000) * intervalRadius lo hi := by
-  simp [intervalRadius, sectorB] <;> grind
+  rw [intervalRadius, sectorB_sub, intervalRadius, mul_div_assoc]
 
 theorem stiffness_radius (lo hi : Rat) :
     intervalRadius (stiffness lo) (stiffness hi)
       = (12 / 361) * intervalRadius lo hi := by
-  simp [intervalRadius, stiffness] <;> grind
+  rw [intervalRadius, stiffness_sub, intervalRadius, mul_div_assoc]
 
 /-- Interval membership in midpoint/radius form is preserved
 exactly by the heavy channel: `|x - mid| ≤ radius` if and only
@@ -182,16 +188,10 @@ theorem sectorA_mid_radius_iff {lo hi x : Rat} :
             - intervalMid (sectorA lo) (sectorA hi))
           ≤ intervalRadius (sectorA lo) (sectorA hi) := by
   rw [sectorA_mid, sectorA_radius]
-  have h := abs_sectorA_sub x (intervalMid lo hi)
-  rw [h]
-  constructor <;> intro hle <;> grind
+  rw [abs_sectorA_sub]
+  exact (mul_le_mul_iff_right₀ (by grind : (0 : Rat) < 511 / 1000)).symm
 
 /-! ## Precision requirements are if-and-only-if -/
-
-private theorem scaled_le_iff {slope x y : Rat} (h : 0 < slope) :
-    x ≤ y ↔ slope * x ≤ slope * y :=
-  ⟨fun hxy => Rat.mul_le_mul_of_nonneg_left hxy (Rat.le_of_lt h),
-    fun hxy => Rat.le_of_mul_le_mul_left hxy h⟩
 
 /-- A density interval has width at most `w` if and only if its
 heavy-mass image has width at most `(511/1000) * w`. The
@@ -201,21 +201,21 @@ theorem precision_width_sectorA_iff {lo hi w : Rat} :
       ↔ intervalWidth (sectorA lo) (sectorA hi)
           ≤ (511 / 1000) * w := by
   rw [sectorA_width]
-  exact scaled_le_iff (by grind)
+  exact (mul_le_mul_iff_right₀ (by grind : (0 : Rat) < 511 / 1000)).symm
 
 theorem precision_width_sectorB_iff {lo hi w : Rat} :
     intervalWidth lo hi ≤ w
       ↔ intervalWidth (sectorB lo) (sectorB hi)
           ≤ (1 / 200000000) * w := by
   rw [sectorB_width]
-  exact scaled_le_iff (by grind)
+  exact (mul_le_mul_iff_right₀ (by grind : (0 : Rat) < 1 / 200000000)).symm
 
 theorem precision_width_stiffness_iff {lo hi w : Rat} :
     intervalWidth lo hi ≤ w
       ↔ intervalWidth (stiffness lo) (stiffness hi)
           ≤ (12 / 361) * w := by
   rw [stiffness_width]
-  exact scaled_le_iff (by grind)
+  exact (mul_le_mul_iff_right₀ (by grind : (0 : Rat) < 12 / 361)).symm
 
 /-- Tolerance form: density within `eps` of a target if and only
 if heavy mass within `(511/1000) * eps` of the target mass.
@@ -225,21 +225,21 @@ theorem tolerance_sectorA_iff {x t eps : Rat} :
       ↔ absRat (sectorA x - sectorA t)
           ≤ (511 / 1000) * eps := by
   rw [abs_sectorA_sub]
-  constructor <;> intro h <;> grind
+  exact (mul_le_mul_iff_right₀ (by grind : (0 : Rat) < 511 / 1000)).symm
 
 theorem tolerance_sectorB_iff {x t eps : Rat} :
     absRat (x - t) ≤ eps
       ↔ absRat (sectorB x - sectorB t)
           ≤ (1 / 200000000) * eps := by
   rw [abs_sectorB_sub]
-  constructor <;> intro h <;> grind
+  exact (mul_le_mul_iff_right₀ (by grind : (0 : Rat) < 1 / 200000000)).symm
 
 theorem tolerance_stiffness_iff {x t eps : Rat} :
     absRat (x - t) ≤ eps
       ↔ absRat (stiffness x - stiffness t)
           ≤ (12 / 361) * eps := by
   rw [abs_stiffness_sub]
-  constructor <;> intro h <;> grind
+  exact (mul_le_mul_iff_right₀ (by grind : (0 : Rat) < 12 / 361)).symm
 
 /-- Error amplification, squared exact form: squared density
 error is `(1000/511)^2` times squared heavy-mass error. -/
@@ -248,21 +248,21 @@ theorem density_error_sq_sectorA (x y : Rat) :
       = (1000 / 511) * (1000 / 511)
         * ((sectorA x - sectorA y)
             * (sectorA x - sectorA y)) := by
-  simp [sectorA] <;> grind
+  simp [sectorA]; grind
 
 theorem density_error_sq_sectorB (x y : Rat) :
     (x - y) * (x - y)
       = 200000000 * 200000000
         * ((sectorB x - sectorB y)
             * (sectorB x - sectorB y)) := by
-  simp [sectorB] <;> grind
+  simp [sectorB]; grind
 
 theorem density_error_sq_stiffness (x y : Rat) :
     (x - y) * (x - y)
       = (361 / 12) * (361 / 12)
         * ((stiffness x - stiffness y)
             * (stiffness x - stiffness y)) := by
-  simp [stiffness] <;> grind
+  simp [stiffness]; grind
 
 /-- Relative error is channel-invariant for the linear channels,
 cross-multiplied: at positive density, heavy-mass relative
@@ -271,13 +271,13 @@ theorem relative_error_sectorA {x t : Rat} :
     sectorA x * absRat (x - t)
       = x * absRat (sectorA x - sectorA t) := by
   rw [abs_sectorA_sub]
-  simp [sectorA] <;> grind
+  simp [sectorA]; grind
 
 theorem relative_error_stiffness {x t : Rat} :
     stiffness x * absRat (x - t)
       = x * absRat (stiffness x - stiffness t) := by
   rw [abs_stiffness_sub]
-  simp [stiffness] <;> grind
+  simp [stiffness]; grind
 
 /-! ## Tolerance consistency between channels -/
 
@@ -379,8 +379,7 @@ theorem interval_gap_sectorA {hi lo' : Rat}
     sectorA hi < sectorA lo'
       ∧ sectorA lo' - sectorA hi
         = (511 / 1000) * (lo' - hi) := by
-  refine ⟨sectorA_lt_iff.mpr h, ?_⟩
-  simp [sectorA] <;> grind
+  exact ⟨sectorA_lt_iff.mpr h, sectorA_sub lo' hi⟩
 
 end
 

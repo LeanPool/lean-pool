@@ -143,6 +143,22 @@ private theorem profileTotal_shift (m : Rat) (ys : List Rat) :
     simp only [List.map_cons, profileTotal_cons, ih, List.length_cons, Rat.natCast_add]
     grind
 
+private theorem shifted_sub (m x y : Rat) :
+    (x + m) - (y + m) = 1 * (x - y) := by
+  grind
+
+private theorem profileFluctSq_shift (m t : Rat) (ys : List Rat) :
+    profileFluctSq (m + t) (ys.map (· + t)) = profileFluctSq m ys := by
+  have h := profileFluctSq_map_of_sub (shifted_sub t) m ys
+  have unit : (1 : Rat) ^ (2 : Nat) = 1 := by grind
+  simpa only [unit, Rat.one_mul] using h
+
+private theorem profileCoupling_shift (t : Rat) (ys : List Rat) :
+    profileCoupling (ys.map (· + t)) = profileCoupling ys := by
+  have h := profileCoupling_map_of_sub (shifted_sub t) ys
+  have unit : (1 : Rat) ^ (2 : Nat) = 1 := by grind
+  simpa only [unit, Rat.one_mul] using h
+
 private theorem profileFluctSq_zero (ys : List Rat) : profileFluctSq 0 ys = profileSq ys := by
   have h : (fun y : Rat => (y - 0) ^ 2) = fun y => y ^ 2 := by
     funext y
@@ -195,36 +211,24 @@ theorem constant_readout_minimizes_all_lengths_iff (a b c kappa m : Rat) :
     let ys := xs.map (fun x => x + m)
     have total : profileTotal ys = (ys.length : Rat) * m := by
       simp [ys, profileTotal_shift, hx] <;> grind
-    have difference (x y : Rat) : (x + m) - (y + m) = 1 * (x - y) := by grind
-    have hunit : (1 : Rat) ^ (2 : Nat) = 1 := by grind
+    have difference := readout_energy_difference (a := a) (b := b) (c := c) (kappa := kappa) rfl total
     have square : profileFluctSq m ys = profileSq xs := by
-      have h := profileFluctSq_map_of_sub difference 0 xs
-      simpa [ys, profileFluctSq_zero, hunit, Rat.zero_add, Rat.one_mul] using h
-    have interface : profileCoupling ys = profileCoupling xs := by
-      simpa [ys, hunit, Rat.one_mul] using profileCoupling_map_of_sub difference xs
+      simpa only [ys, Rat.zero_add, profileFluctSq_zero] using profileFluctSq_shift 0 m xs
+    have interface : profileCoupling ys = profileCoupling xs := profileCoupling_shift m xs
+    rw [square, interface] at difference
     have nonnegative := stable ys total
-    rw [← map_sectorA_replicate, coupled_energy_transport_sectorA,
-      coupled_energy_transport_sectorA, profileEnergy_replicate,
-      coupled_decomposition_density rfl total, square, interface] at nonnegative
     grind
   · intro stable ys total
     let xs := ys.map (fun x => x + (-m))
     have hx : profileTotal xs = 0 := by
       simp [xs, profileTotal_shift, total]
       grind
-    have difference (x y : Rat) : x + (-m) - (y + (-m)) = 1 * (x - y) := by grind
-    have hzero : m + (-m) = 0 := by grind
-    have hunit : (1 : Rat) ^ (2 : Nat) = 1 := by grind
     have square : profileSq xs = profileFluctSq m ys := by
-      have h := profileFluctSq_map_of_sub difference m ys
-      simpa [xs, profileFluctSq_zero, hzero, hunit, Rat.one_mul] using h
-    have interface : profileCoupling xs = profileCoupling ys := by
-      simpa [xs, hunit, Rat.one_mul] using profileCoupling_map_of_sub difference ys
+      simpa only [xs, Rat.add_neg_cancel, profileFluctSq_zero] using profileFluctSq_shift m (-m) ys
     have nonnegative := stable xs hx
+    have interface : profileCoupling xs = profileCoupling ys := profileCoupling_shift (-m) ys
     rw [square, interface] at nonnegative
-    rw [← map_sectorA_replicate, coupled_energy_transport_sectorA,
-      coupled_energy_transport_sectorA, profileEnergy_replicate,
-      coupled_decomposition_density rfl total]
+    have difference := readout_energy_difference (a := a) (b := b) (c := c) (kappa := kappa) rfl total
     grind
 
 end

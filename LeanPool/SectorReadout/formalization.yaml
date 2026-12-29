@@ -25,7 +25,7 @@ sources:
       CC BY 4.0. The record supplies model background. The Lean
       formalization is original work by Joe Bolle with Kai AI
       assistance, Apache-2.0, at
-      https://github.com/malahydeal/lean-pool/tree/b4beb915159838d370f4de680dbc3b8afe5e19df/LeanPool/SectorReadout.
+      https://github.com/malahydeal/lean-pool/tree/5b315c49ce1cc19e2dbf1cd8d3699f04185348b7/LeanPool/SectorReadout.
   - title: "Density-dependent sector masses on Greg Partin's lattice"
     authors: ["Joe Bolle"]
     id: "https://github.com/malahydeal/density-sectors-lean/blob/9d249ce40c7a9dff9522faa4c55b55b9d861e113/DensitySectors.lean"
@@ -40,8 +40,15 @@ sources:
     type: "formalization"
     relationship: "background"
     note: >-
-      The rational mass laws, their gradients, and the C19 stiffness
-      model precede the three-channel consistency result.
+      The rational mass laws and their gradients precede the
+      three-channel consistency result.
+  - title: "DensityGradient C19 stiffness law and gradient"
+    id: "https://github.com/LeanPool/lean-pool/blob/f36359a0c3dce9dc86865888941f15a73c7ca845/LeanPool/DensityGradient/C19Density.lean"
+    type: "formalization"
+    relationship: "background"
+    note: >-
+      This module defines the C19 stiffness 12 times density divided
+      by 361 and proves its gradient law.
   - title: "DensityGradient interval and ordered-pair readout"
     id: "https://github.com/LeanPool/lean-pool/blob/f36359a0c3dce9dc86865888941f15a73c7ca845/LeanPool/DensityGradient/Critical.lean"
     type: "formalization"
@@ -49,7 +56,8 @@ sources:
     note: >-
       The earlier development supplies stiffness inversion, forward
       interval bounds, and the ordered sum/product readout proof.
-      SectorReadout keeps both branches of its squared-gap argument.
+      SectorReadout gives explicit equations and a common-density witness
+      for realization of all three channels.
   - title: "PreparedStability fixed-mean chain minimization"
     id: "https://github.com/LeanPool/lean-pool/blob/bafd5a26f5b79249ebfd70e43f922cbaf6a78892/LeanPool/PreparedStability/Chain.lean"
     type: "formalization"
@@ -104,30 +112,6 @@ status:
       axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.SectorReadout.triple_consistent_iff"
       file: "LeanPool/SectorReadout/Inversion.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.SectorReadout.any_channel_determines_triple"
-      file: "LeanPool/SectorReadout/Inversion.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.SectorReadout.sectorProduct_eq_iff"
-      file: "LeanPool/SectorReadout/Inversion.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.SectorReadout.sum_product_unordered_unique"
-      file: "LeanPool/SectorReadout/Inversion.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.SectorReadout.sectorGap_pos_iff"
-      file: "LeanPool/SectorReadout/Inversion.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.SectorReadout.readout_interval_exact"
-      file: "LeanPool/SectorReadout/Intervals.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.SectorReadout.precision_width_sectorA_iff"
-      file: "LeanPool/SectorReadout/Intervals.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "LeanPool.SectorReadout.tolerance_pair_obstruction"
@@ -194,8 +178,8 @@ review:
     single identifier naming the original theorem. Neither file
     uses a namespace; both open LeanPool.SectorReadout and keep
     bare identifiers. Both share the same direct imports
-    (CoupledReadout and Intervals), not the entry module
-    LeanPool.SectorReadout (which publicly imports the five
+    (ChainStability, CoupledReadout, and Intervals), not the entry module
+    LeanPool.SectorReadout (which publicly imports the six
     implementation modules) and not the generated Imports
     aggregate, which lists the entry, the implementation
     modules, and Submission, and leaves Challenge out.
