@@ -155,24 +155,16 @@ gradient `‖G‖` (plus the `L²` forcing `‖R‖`) by the **Wirtinger identit
 relation), so `‖Gx z‖ + ‖Gy z‖ ≤ 2(1+‖μ‖∞)·‖G z‖ + 2·‖R z‖` a.e. Averaging and a Jensen
 `L¹ ≤ L²` step on `‖R‖` fold `‖R‖` together with the N3 inhomogeneity `‖h‖` into the single
 `L²`-forcing `‖h‖ + ‖R‖`, giving a scale-invariant constant `A`. -/
-theorem reverseHolder_of_weakGradient {μ : ℂ → ℂ}
-    (hμmeas : Measurable μ) (hμfin : eLpNormEssSup μ volume ≠ ⊤)
-    (hμbound : eLpNormEssSup μ volume < 1) :
-    ∃ A : ℝ, 0 ≤ A ∧ ∀ {F G Gx Gy h R : ℂ → ℂ},
-      HasCompactSupport F → MemLp F 2 volume → MemLp G 2 volume → MemLp h 2 volume →
-      MemLp Gx 2 volume → MemLp Gy 2 volume →
-      HasWeakDirDeriv 1 Gx F Set.univ → HasWeakDirDeriv Complex.I Gy F Set.univ →
-      (∀ z, G z = (1 / 2 : ℂ) * (Gx z - Complex.I * Gy z)) →
-      G =ᵐ[volume] h + beurling (fun z => μ z * G z) →
-      MemLp R 2 volume →
-      (∀ᵐ z, (1 / 2 : ℂ) * (Gx z + Complex.I * Gy z) = μ z * G z + R z) →
-        ∀ (x : ℂ) (r : ℝ), 0 < r →
-          (⨍⁻ z in Metric.ball x r, (‖G z‖₊ : ℝ≥0∞) ^ (2 : ℝ) ∂volume) ^ (1 / (2 : ℝ)) ≤
-            ENNReal.ofReal A * (⨍⁻ z in Metric.ball x (4 * r), (‖G z‖₊ : ℝ≥0∞) ∂volume) +
-              ENNReal.ofReal A *
-                (⨍⁻ z in Metric.ball x (4 * r),
-                  ((‖h z‖₊ : ℝ≥0∞) + (‖R z‖₊ : ℝ≥0∞)) ^ (2 : ℝ) ∂volume)
-                  ^ (1 / (2 : ℝ)) := by
+theorem reverseHolder_of_weakGradient {μ : ℂ → ℂ} (hμmeas : Measurable μ) (hμfin : eLpNormEssSup μ
+    volume ≠ ⊤) (hμbound : eLpNormEssSup μ volume < 1) : ∃ A : ℝ, 0 ≤ A ∧ ∀ {F G Gx Gy h R : ℂ →
+    ℂ}, HasCompactSupport F → MemLp F 2 volume → MemLp G 2 volume → MemLp h 2 volume → MemLp Gx 2
+    volume → MemLp Gy 2 volume → HasWeakDirDeriv 1 Gx F Set.univ → HasWeakDirDeriv Complex.I Gy F
+    Set.univ → (∀ z, G z = (1 / 2 : ℂ) * (Gx z - Complex.I * Gy z)) → G =ᵐ[volume] h + beurling
+    (fun z => μ z * G z) → MemLp R 2 volume → (∀ᵐ z, (1 / 2 : ℂ) * (Gx z + Complex.I * Gy z) = μ z
+    * G z + R z) → ∀ (x : ℂ) (r : ℝ), 0 < r → (⨍⁻ z in Metric.ball x r, (‖G z‖₊ : ℝ≥0∞) ^ (2 : ℝ)
+    ∂volume) ^ (1 / (2 : ℝ)) ≤ ENNReal.ofReal A * (⨍⁻ z in Metric.ball x (4 * r), (‖G z‖₊ : ℝ≥0∞)
+    ∂volume) + ENNReal.ofReal A * (⨍⁻ z in Metric.ball x (4 * r), ((‖h z‖₊ : ℝ≥0∞) + (‖R z‖₊ :
+    ℝ≥0∞)) ^ (2 : ℝ) ∂volume) ^ (1 / (2 : ℝ)) := by
   classical
   -- N3: the `f`-level Caccioppoli constant `A₃` (depending only on `μ`).
   obtain ⟨A₃, hA₃, hCacc⟩ := caccioppoli_of_beltrami hμmeas hμfin hμbound
@@ -221,9 +213,8 @@ theorem reverseHolder_of_weakGradient {μ : ℂ → ℂ}
     rw [hB4_def, hB2_def, show (4 : ℝ) * r = 2 * (2 * r) by ring]
     exact volume_ball_double x (2 * r)
   -- Abbreviations: `oscF` and N3's `normH` over `2B`; the Wirtinger/gradient averages over `4B`.
-  set oscF : ℝ≥0∞ :=
-    (⨍⁻ z in B2, (‖F z - (⨍ w in B2, F w)‖₊ : ℝ≥0∞) ^ (2 : ℝ) ∂volume) ^ (1 / (2 : ℝ))
-    with hoscF_def
+  set oscF : ℝ≥0∞ := (⨍⁻ z in B2, (‖F z - (⨍ w in B2, F w)‖₊ : ℝ≥0∞) ^ (2 : ℝ) ∂volume) ^ (1 / (2
+    : ℝ)) with hoscF_def
   -- `normH` now holds the N3 forcing in its corrected `‖R‖`-form (the differential
   -- inhomogeneity `R = ∂BarF − μ·∂F`), still over `2B`.
   set normH : ℝ≥0∞ :=
@@ -232,17 +223,15 @@ theorem reverseHolder_of_weakGradient {μ : ℂ → ℂ}
   set avgR : ℝ≥0∞ := ⨍⁻ z in B4, (‖R z‖₊ : ℝ≥0∞) ∂volume with havgR_def
   set normR : ℝ≥0∞ :=
     (⨍⁻ z in B4, (‖R z‖₊ : ℝ≥0∞) ^ (2 : ℝ) ∂volume) ^ (1 / (2 : ℝ)) with hnormR_def
-  set normB : ℝ≥0∞ :=
-    (⨍⁻ z in B4, ((‖h z‖₊ : ℝ≥0∞) + (‖R z‖₊ : ℝ≥0∞)) ^ (2 : ℝ) ∂volume) ^ (1 / (2 : ℝ))
-    with hnormB_def
+  set normB : ℝ≥0∞ := (⨍⁻ z in B4, ((‖h z‖₊ : ℝ≥0∞) + (‖R z‖₊ : ℝ≥0∞)) ^ (2 : ℝ) ∂volume) ^ (1 /
+    (2 : ℝ)) with hnormB_def
   set avgGxGy : ℝ≥0∞ := ⨍⁻ z in B4, ((‖Gx z‖₊ : ℝ≥0∞) + (‖Gy z‖₊ : ℝ≥0∞)) ∂volume
     with havgGxGy_def
   -- ====================================================================
   -- (W) The pointwise Wirtinger bound, a.e. on `4B`:
   --     `‖Gx z‖ₑ + ‖Gy z‖ₑ ≤ ofReal A' · ‖G z‖ₑ + 2·‖R z‖ₑ`.
   -- ====================================================================
-  have hWirt : ∀ᵐ z ∂(volume.restrict B4),
-      (‖Gx z‖₊ : ℝ≥0∞) + (‖Gy z‖₊ : ℝ≥0∞)
+  have hWirt : ∀ᵐ z ∂(volume.restrict B4), (‖Gx z‖₊ : ℝ≥0∞) + (‖Gy z‖₊ : ℝ≥0∞)
         ≤ ENNReal.ofReal A' * (‖G z‖₊ : ℝ≥0∞) + 2 * (‖R z‖₊ : ℝ≥0∞) := by
     have hμae : ∀ᵐ z ∂(volume : Measure ℂ), (‖μ z‖₊ : ℝ≥0∞) ≤ ENNReal.ofReal M := by
       filter_upwards [ae_le_eLpNormEssSup (f := μ) (μ := volume)] with z hz
@@ -297,10 +286,9 @@ theorem reverseHolder_of_weakGradient {μ : ℂ → ℂ}
       · rw [eNorm_mul]; gcongr; rw [eNorm_eq_nnNorm]
       · rw [eNorm_eq_nnNorm]
     -- Sum and collect: coefficient `2·ofReal(1+M) = ofReal A'`, remainder `2·‖R‖ₑ`.
-    calc (‖Gx z‖₊ : ℝ≥0∞) + (‖Gy z‖₊ : ℝ≥0∞)
-        ≤ (ENNReal.ofReal (1 + M) * (‖G z‖₊ : ℝ≥0∞) + (‖R z‖₊ : ℝ≥0∞))
-            + (ENNReal.ofReal (1 + M) * (‖G z‖₊ : ℝ≥0∞) + (‖R z‖₊ : ℝ≥0∞)) :=
-          add_le_add hGxbd hGybd
+    calc (‖Gx z‖₊ : ℝ≥0∞) + (‖Gy z‖₊ : ℝ≥0∞) ≤ (ENNReal.ofReal (1 + M) * (‖G z‖₊ : ℝ≥0∞) + (‖R z‖₊
+        : ℝ≥0∞)) + (ENNReal.ofReal (1 + M) * (‖G z‖₊ : ℝ≥0∞) + (‖R z‖₊ : ℝ≥0∞)) := add_le_add
+        hGxbd hGybd
       _ = ENNReal.ofReal A' * (‖G z‖₊ : ℝ≥0∞) + 2 * (‖R z‖₊ : ℝ≥0∞) := by
           have hA'split : ENNReal.ofReal A' = ENNReal.ofReal (1 + M) + ENNReal.ofReal (1 + M) := by
             rw [← ENNReal.ofReal_add (by positivity) (by positivity), hA'_def]
@@ -328,8 +316,7 @@ theorem reverseHolder_of_weakGradient {μ : ℂ → ℂ}
   -- ====================================================================
   -- (J) Jensen: `avgR ≤ normR` and the forcing comparisons `normH, normR ≤ normB`.
   -- ====================================================================
-  have hRJensen : avgR ≤ normR :=
-    setLAverage_le_rpow_setLAverage_sq hVol0 hVoltop hRmeasR
+  have hRJensen : avgR ≤ normR := setLAverage_le_rpow_setLAverage_sq hVol0 hVoltop hRmeasR
   -- `‖R‖ ≤ ‖h‖ + ‖R‖` pointwise (same ball `4B`), so `normR ≤ normB`.
   have hnormR_le : normR ≤ normB := by
     rw [hnormR_def, hnormB_def]; gcongr with z
@@ -352,9 +339,8 @@ theorem reverseHolder_of_weakGradient {μ : ℂ → ℂ}
       gcongr
       exact le_add_self
     refine le_trans hstep ?_
-    refine le_trans (ENNReal.rpow_le_rpow
-      (htransfer (fun z => ((‖h z‖₊ : ℝ≥0∞) + (‖R z‖₊ : ℝ≥0∞)) ^ (2 : ℝ)))
-      (by norm_num : (0 : ℝ) ≤ 1/2)) ?_
+    refine le_trans (ENNReal.rpow_le_rpow (htransfer (fun z => ((‖h z‖₊ : ℝ≥0∞) + (‖R z‖₊ : ℝ≥0∞))
+      ^ (2 : ℝ))) (by norm_num : (0 : ℝ) ≤ 1/2)) ?_
     rw [hnormB_def, ENNReal.mul_rpow_of_nonneg _ _ (by norm_num : (0 : ℝ) ≤ 1/2),
       show (4 : ℝ≥0∞) ^ (1 / (2 : ℝ)) = 2 from by
         rw [show (4 : ℝ≥0∞) = ENNReal.ofReal 4 from by simp [ENNReal.ofReal_ofNat],
@@ -399,8 +385,7 @@ theorem reverseHolder_of_weakGradient {μ : ℂ → ℂ}
           exact le_trans hRJensen hnormR_le
   -- Second term: `A₃·normH ≤ A₃·(2·normB) = ofReal(2·A₃)·normB` (via the `2B → 4B` transfer).
   have hterm2 : ENNReal.ofReal A₃ * normH ≤ ENNReal.ofReal (2 * A₃) * normB := by
-    calc ENNReal.ofReal A₃ * normH
-        ≤ ENNReal.ofReal A₃ * (2 * normB) := by gcongr
+    calc ENNReal.ofReal A₃ * normH ≤ ENNReal.ofReal A₃ * (2 * normB) := by gcongr
       _ = ENNReal.ofReal (2 * A₃) * normB := by
           rw [show (2 : ℝ≥0∞) = ENNReal.ofReal 2 from by simp [ENNReal.ofReal_ofNat],
             ← mul_assoc, ← ENNReal.ofReal_mul hA₃, mul_comm A₃ 2]

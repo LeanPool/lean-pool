@@ -1574,20 +1574,16 @@ private lemma norm_le_double_of_quadratic_error {p w : ℂ} {K ρ : ℝ}
 `D t`. Near `t₀` there are parametrizations
 `χ t` with `G t (χ t w) = χ t (D t w)` on one disk, jointly continuous, and as close to the
 identity as a contraction factor `1/4` says. -/
-theorem koenigs_param {G : ℂ → ℂ → ℂ} {D : ℂ → ℂ} {t₀ : ℂ} {r s₀ M : ℝ} (hr : 0 < r) (hs₀ : 0 < s₀)
-    (hd : ∀ t ∈ ball t₀ s₀, DifferentiableOn ℂ (G t) (ball 0 r)) (hM : ∀ t ∈ ball t₀ s₀,
-        ∀ z ∈ ball (0 : ℂ) r, ‖G t z‖ ≤ M)
-    (hc : ContinuousOn (fun p : ℂ × ℂ => G p.1 p.2) (ball t₀ s₀ ×ˢ ball 0 r)) (h0 : ∀ t ∈ ball t₀
-        s₀, G t 0 = 0)
-    (hD : ∀ t ∈ ball t₀ s₀, HasDerivAt (G t) (D t) 0) (hDc : ContinuousOn D (ball t₀ s₀))
-        (hD1 : 1 < ‖D t₀‖) :
-    ∃ (s ρ : ℝ) (χ : ℂ → ℂ → ℂ), 0 < s ∧ s ≤ s₀ ∧ 0 < ρ ∧ ContinuousOn (fun p : ℂ × ℂ => χ p.1
-        p.2) (ball t₀ s ×ˢ ball 0 ρ) ∧
-      ∀ t ∈ ball t₀ s, 1 < ‖D t‖ ∧ DifferentiableOn ℂ (χ t) (ball 0 ρ) ∧ χ t 0 = 0 ∧ HasDerivAt (χ
-          t) 1 0 ∧
-        (∀ x ∈ ball (0 : ℂ) ρ, ∀ y ∈ ball (0 : ℂ) ρ, ‖χ t x - χ t y - (x - y)‖ ≤ 1 / 4 * ‖x - y‖) ∧
-        (∀ w ∈ ball (0 : ℂ) ρ, χ t w ∈ ball (0 : ℂ) r) ∧
-        ∀ w ∈ ball (0 : ℂ) ρ, D t * w ∈ ball (0 : ℂ) ρ → G t (χ t w) = χ t (D t * w) := by
+theorem koenigs_param {G : ℂ → ℂ → ℂ} {D : ℂ → ℂ} {t₀ : ℂ} {r s₀ M : ℝ} (hr : 0 < r) (hs₀ : 0 <
+    s₀) (hd : ∀ t ∈ ball t₀ s₀, DifferentiableOn ℂ (G t) (ball 0 r)) (hM : ∀ t ∈ ball t₀ s₀, ∀ z ∈
+    ball (0 : ℂ) r, ‖G t z‖ ≤ M) (hc : ContinuousOn (fun p : ℂ × ℂ => G p.1 p.2) (ball t₀ s₀ ×ˢ
+    ball 0 r)) (h0 : ∀ t ∈ ball t₀ s₀, G t 0 = 0) (hD : ∀ t ∈ ball t₀ s₀, HasDerivAt (G t) (D t)
+    0) (hDc : ContinuousOn D (ball t₀ s₀)) (hD1 : 1 < ‖D t₀‖) : ∃ (s ρ : ℝ) (χ : ℂ → ℂ → ℂ), 0 < s
+    ∧ s ≤ s₀ ∧ 0 < ρ ∧ ContinuousOn (fun p : ℂ × ℂ => χ p.1 p.2) (ball t₀ s ×ˢ ball 0 ρ) ∧ ∀ t ∈
+    ball t₀ s, 1 < ‖D t‖ ∧ DifferentiableOn ℂ (χ t) (ball 0 ρ) ∧ χ t 0 = 0 ∧ HasDerivAt (χ t) 1 0
+    ∧ (∀ x ∈ ball (0 : ℂ) ρ, ∀ y ∈ ball (0 : ℂ) ρ, ‖χ t x - χ t y - (x - y)‖ ≤ 1 / 4 * ‖x - y‖) ∧
+    (∀ w ∈ ball (0 : ℂ) ρ, χ t w ∈ ball (0 : ℂ) r) ∧ ∀ w ∈ ball (0 : ℂ) ρ, D t * w ∈ ball (0 : ℂ)
+    ρ → G t (χ t w) = χ t (D t * w) := by
   have ht₀ : t₀ ∈ ball t₀ s₀ := mem_ball_self hs₀
   have hM0 : 0 ≤ M := (norm_nonneg _).trans (hM t₀ ht₀ 0 (mem_ball_self hr))
   obtain ⟨C, hC, HC⟩ := taylor hr hM0
@@ -1612,8 +1608,7 @@ theorem koenigs_param {G : ℂ → ℂ → ℂ} {D : ℂ → ℂ} {t₀ : ℂ} {
     calc _ ≤ K * (1 / (12 * K)) := by gcongr; exact min_le_right _ _
       _ = 1 / 12 := by field_simp
   have hKρ : K * ρ ≤ 1 / 8 := by linarith
-  have hσr : 3 * σ ≤ r := by
-    linarith only [show σ ≤ r / 3 from min_le_left _ _]
+  have hσr : 3 * σ ≤ r := by linarith only [show σ ≤ r / 3 from min_le_left _ _]
   have hσC : 9 * C * σ ≤ (1 - a⁻¹) / 2 := by
     calc _ ≤ 9 * C * ((1 - a⁻¹) / (18 * C)) := by gcongr; exact min_le_right _ _
       _ = _ := by field_simp; norm_num
@@ -1639,8 +1634,7 @@ theorem koenigs_param {G : ℂ → ℂ → ℂ} {D : ℂ → ℂ} {t₀ : ℂ} {
         _ ≤ _ := hσC
   have hdiv : ∀ t ∈ ball t₀ s, ∀ w ∈ ball (0 : ℂ) ρ, ‖(D t)⁻¹ * w‖ ≤ a⁻¹ * ‖w‖ ∧ (D t)⁻¹ * w ∈
       ball (0 : ℂ) ρ := fun t ht w hw => by
-    have h1 : ‖(D t)⁻¹ * w‖ ≤ a⁻¹ * ‖w‖ := by
-      rw [norm_mul, norm_inv]; gcongr; exact (hsa t ht).le
+    have h1 : ‖(D t)⁻¹ * w‖ ≤ a⁻¹ * ‖w‖ := by rw [norm_mul, norm_inv]; gcongr; exact (hsa t ht).le
     refine ⟨h1, ?_⟩
     rw [mem_ball_zero_iff] at hw ⊢
     exact (h1.trans (mul_le_of_le_one_left (norm_nonneg _) hai.le)).trans_lt hw
@@ -1728,9 +1722,8 @@ theorem koenigs_param {G : ℂ → ℂ → ℂ} {D : ℂ → ℂ} {t₀ : ℂ} {
       simpa using this
     filter_upwards [h1.eventually_lt_const hε] with j hj p hp
     rw [dist_comm]
-    refine lt_of_le_of_lt (dist_le_of_le_geometric_of_tendsto (f := fun j => u p.1 j p.2)
-        q (K * ρ ^ 2) hq1 (fun j => ?_)
-      (hX p hp) j) hj
+    refine lt_of_le_of_lt (dist_le_of_le_geometric_of_tendsto (f := fun j => u p.1 j p.2) q (K * ρ
+      ^ 2) hq1 (fun j => ?_) (hX p hp) j) hj
     rw [dist_comm, dist_eq_norm]
     refine (uc p.1 hp.1 j p.2 hp.2).trans ?_
     have : ‖p.2‖ ≤ ρ := by have := hp.2; rw [mem_ball_zero_iff] at this; exact this.le
@@ -1754,20 +1747,17 @@ theorem koenigs_param {G : ℂ → ℂ → ℂ} {D : ℂ → ℂ} {t₀ : ℂ} {
       χ t (D t * w) := fun t ht w hw hw' => by
     have hDt : D t ≠ 0 := norm_pos_iff.1 (ha0.trans (hsa t ht))
     have h1 := (hχ t ht _ hw').comp (tendsto_add_atTop_nat 1)
-    have h2 : Tendsto (fun j => G t (u t j w)) atTop (𝓝 (G t (χ t w))) :=
-      ((hd t (ball_subset_ball hss ht)).differentiableAt (isOpen_ball.mem_nhds (χr t ht w
-          hw))).continuousAt.tendsto.comp
-        (hχ t ht w hw)
+    have h2 : Tendsto (fun j => G t (u t j w)) atTop (𝓝 (G t (χ t w))) := ((hd t (ball_subset_ball
+      hss ht)).differentiableAt (isOpen_ball.mem_nhds (χr t ht w hw))).continuousAt.tendsto.comp
+      (hχ t ht w hw)
     refine tendsto_nhds_unique h2 (h1.congr fun j => ?_)
     change G t (ku G D t j ((D t)⁻¹ * (D t * w))) = _
     rw [inv_mul_cancel_left₀ hDt]
   -- smaller disk
   have hρ3 : ball (0 : ℂ) (ρ / 3) ⊆ ball 0 ρ := ball_subset_ball (by linarith)
   refine ⟨s, ρ / 3, χ, hs, hss, by positivity, (hunif.continuousOn (Frequently.of_forall
-      uct)).mono (prod_mono subset_rfl hρ3),
-    fun t ht => ⟨ha1.trans (hsa t ht), (χd t ht).mono hρ3, ?_, ?_, ?_, fun w hw => χr t ht w (hρ3
-        hw),
-      fun w hw hw' => χe t ht w (hρ3 hw) (hρ3 hw')⟩⟩
+    uct)).mono (prod_mono subset_rfl hρ3), fun t ht => ⟨ha1.trans (hsa t ht), (χd t ht).mono hρ3,
+    ?_, ?_, ?_, fun w hw => χr t ht w (hρ3 hw), fun w hw hw' => χe t ht w (hρ3 hw) (hρ3 hw')⟩⟩
   · have := χa t ht 0 (mem_ball_self hρ); simpa using this
   · have h1 : χ t 0 = 0 := by have := χa t ht 0 (mem_ball_self hρ); simpa using this
     rw [hasDerivAt_iff_isLittleO_nhds_zero]
@@ -1778,9 +1768,8 @@ theorem koenigs_param {G : ℂ → ℂ → ℂ} {D : ℂ → ℂ} {t₀ : ℂ} {
       exact χa t ht w hw
     · exact Asymptotics.isLittleO_norm_pow_id one_lt_two
   · intro x hx y hy
-    have := lipschitz_bound_of_holomorphic_sup (fun w => χ t w - w) (B := K * ρ ^ 2)
-      (((χd t ht).sub differentiableOn_id).mono (ball_subset_ball (by linarith))) (fun z hz => ?_)
-          hx hy
+    have := lipschitz_bound_of_holomorphic_sup (fun w => χ t w - w) (B := K * ρ ^ 2) (((χd t
+      ht).sub differentiableOn_id).mono (ball_subset_ball (by linarith))) (fun z hz => ?_) hx hy
     · have e : χ t x - χ t y - (x - y) = χ t x - x - (χ t y - y) := by ring
       rw [e]
       refine this.trans ?_
@@ -3149,10 +3138,7 @@ theorem vertex_eq (hP : ParabolicFact) {ψ V y : ℂ → ℂ} {φ : ℂ → ℂ 
     (h : ∀ μ ∈ ball (0 : ℂ) 1, NB (ψ μ) (k * nm) μ (φ μ)) (hV : Branch ψ nm (ball 0 1) V)
     (hVl : Tendsto (fun μ => m nm (ψ μ) (V μ)) (𝓝[ball 0 1] 1) (𝓝 ξ))
     (hyd : DifferentiableOn ℂ y (ball 0 1))
-    (hy :
-      ∀ μ ∈ ball (0 : ℂ) 1,
-        (f (ψ μ))^[k * nm] (y μ) = y μ ∧
-          Land (φ μ) (y μ) ∧
+    (hy : ∀ μ ∈ ball (0 : ℂ) 1, (f (ψ μ))^[k * nm] (y μ) = y μ ∧ Land (φ μ) (y μ) ∧
             y μ ∈ frontier (φ μ '' ball 0 1) ∧ 1 < ‖m (k * nm) (ψ μ) (y μ)‖) :
     ∃ j : ℕ, ∀ μ ∈ ball (0 : ℂ) 1, y μ = (f (ψ μ))^[j] (V μ) :=
   by
@@ -3161,17 +3147,14 @@ theorem vertex_eq (hP : ParabolicFact) {ψ V y : ℂ → ℂ} {φ : ℂ → ℂ 
   have hnmn : nm < n := by simp only [n]; nlinarith
   have hVn : ∀ μ ∈ ball (0 : ℂ) 1, (f (ψ μ))^[n] (V μ) = V μ := fun μ hμ => by
     simp only [n]; rw [mul_comm, iterate_mul, iterate_fixed (fix_of_period (hV.per μ hμ))]
-  have hξ1 : ξ ≠ 1 :=
-    hξ.ne_one
-      (by omega)
+  have hξ1 : ξ ≠ 1 := hξ.ne_one (by omega)
         -- limits along an ultrafilter
   set 𝒰 := Ultrafilter.of (𝓝[<] (1 : ℝ))
   have h𝒰 : (𝒰 : Filter ℝ) ≤ 𝓝[<] 1 := Ultrafilter.of_le _
   have hrad : Tendsto (fun x : ℝ => (x : ℂ)) 𝒰 (𝓝[ball 0 1] 1) :=
     by
     refine tendsto_nhdsWithin_iff.2 ⟨?_, ?_⟩
-    · have :=
-        (Complex.continuous_ofReal.tendsto (1 : ℝ)).mono_left (h𝒰.trans nhdsWithin_le_nhds)
+    · have := (Complex.continuous_ofReal.tendsto (1 : ℝ)).mono_left (h𝒰.trans nhdsWithin_le_nhds)
       simpa using this
     · refine h𝒰 ?_
       filter_upwards [Ico_mem_nhdsLT (zero_lt_one' ℝ)] with x hx
@@ -3188,9 +3171,7 @@ theorem vertex_eq (hP : ParabolicFact) {ψ V y : ℂ → ℂ} {φ : ℂ → ℂ 
   obtain ⟨α, hα⟩ := hbd (g := fun x : ℝ => V x) (hev.mono fun x hx => hVn x hx)
   obtain ⟨w, hw⟩ := hbd (g := fun x : ℝ => φ x 0) (hev.mono fun x hx => (h x hx).fix)
   obtain ⟨y₁, hy₁⟩ := hbd (g := fun x : ℝ => y x) (hev.mono fun x hx => (hy x hx).1)
-  have hfixl :
-    ∀ {g : ℝ → ℂ} {a : ℂ} {p : ℕ},
-      Tendsto g 𝒰 (𝓝 a) →
+  have hfixl : ∀ {g : ℝ → ℂ} {a : ℂ} {p : ℕ}, Tendsto g 𝒰 (𝓝 a) →
         (∀ᶠ x : ℝ in 𝒰, (f (ψ x))^[p] (g x) = g x) → (f (ψ 1))^[p] a = a :=
     fun {g a p} h1 h2 =>
     tendsto_nhds_unique (tendsto_iter' hψl h1 p) (h1.congr' (h2.mono fun x hx => hx.symm))
@@ -3209,9 +3190,7 @@ theorem vertex_eq (hP : ParabolicFact) {ψ V y : ℂ → ℂ} {φ : ℂ → ℂ 
         mem_closure_of_tendsto ((tendsto_nhdsWithin_iff.1 hrad).1.prodMk_nhds hα)
           (hev.mono fun x hx => ⟨hx, rfl⟩)
   obtain ⟨hP1, hP2⟩ := hP (ψ 1) α nm k hnm (by omega) hαp (by rw [hαm]; exact hξ)
-  have hαn : (f (ψ 1))^[n] α = α :=
-    hfixl hα
-      (hev.mono fun x hx => hVn x hx)
+  have hαn : (f (ψ 1))^[n] α = α := hfixl hα (hev.mono fun x hx => hVn x hx)
         -- the limits of the attracting cycle and of `y` are on the parabolic cycle
   have hback : ∀ {z : ℂ}, (∃ i : ℕ, (f (ψ 1))^[i] α = z) → ∃ i : ℕ, (f (ψ 1))^[i] z = α :=
     by
@@ -3225,9 +3204,7 @@ theorem vertex_eq (hP : ParabolicFact) {ψ V y : ℂ → ℂ} {φ : ℂ → ℂ 
   obtain ⟨i₀, hi₀⟩ := hback (hP1 w (hfixl hw (hev.mono fun x hx => (h x hx).fix)) hwm)
   have hym : m n (ψ 1) y₁ = 1 :=
     tendsto_nhds_unique (tendsto_m hψl hy₁ n) ((mult_to_one hn hψ h hyd hy).mono_left h𝒰)
-  obtain ⟨j₀, hj₀⟩ :=
-    hback
-      (hP1 y₁ (hfixl hy₁ (hev.mono fun x hx => (hy x hx).1)) hym)
+  obtain ⟨j₀, hj₀⟩ := hback (hP1 y₁ (hfixl hy₁ (hev.mono fun x hx => (hy x hx).1)) hym)
         -- at one parameter `f^{j₀} y = V`
   have hone : ∃ x : ℝ, (x : ℂ) ∈ ball (0 : ℂ) 1 ∧ (f (ψ x))^[j₀] (y x) = V x :=
     by
@@ -3241,9 +3218,7 @@ theorem vertex_eq (hP : ParabolicFact) {ψ V y : ℂ → ℂ} {φ : ℂ → ℂ 
     have hz3 : z (k + 1) = fun x : ℝ => (f (ψ x))^[j₀] (y x) := by funext x; simp [z]
     have hcases : ∀ i ∈ Finset.range (k + 2), i < k ∨ i = k ∨ i = k + 1 := fun i hi => by
       rw [Finset.mem_range] at hi; omega
-    have hfixz :
-      ∀ x : ℝ,
-        (x : ℂ) ∈ ball (0 : ℂ) 1 →
+    have hfixz : ∀ x : ℝ, (x : ℂ) ∈ ball (0 : ℂ) 1 →
           ∀ i ∈ Finset.range (k + 2), (f (ψ x))^[n] (z i x) = z i x :=
       fun x hx i hi => by
       rcases hcases i hi with h1 | rfl | rfl
@@ -3347,9 +3322,7 @@ theorem vertex_eq (hP : ParabolicFact) {ψ V y : ℂ → ℂ} {φ : ℂ → ℂ 
   have hR1 : Root ψ n (ball 0 1) fun μ => (f (ψ μ))^[j₀] (y μ) :=
     ⟨differentiableOn_iter hψ hyd j₀, fun μ hμ => iter_fix (hy μ hμ).1 _⟩
   have hR2 : Root ψ n (ball 0 1) V := ⟨hV.diff, hVn⟩
-  have heq :=
-    Root.unique isOpen_ball (convex_ball (0 : ℂ) 1).isPreconnected hψ hR1 hR2 hx hxe
-      (by
+  have heq := Root.unique isOpen_ball (convex_ball (0 : ℂ) 1).isPreconnected hψ hR1 hR2 hx hxe (by
         rw [m_iter (hy x hx).1]
         intro e; have := (hy x hx).2.2.2; rw [e, norm_one] at this; exact lt_irrefl _ this)
   refine ⟨(n - 1) * j₀, fun μ hμ => ?_⟩

@@ -47,8 +47,7 @@ step is arXiv:1810.03580v3, Lemma 4.5(a). -/
 theorem ae_calibrated_endpoints_tendsto_coordinates_of_action
     (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (hμ : LPPStatements.NotAPointMass μ)
-    (hmoment : ∃ p : ℝ, 2 < p ∧
-      (∫⁻ t, ENNReal.ofReal (|t| ^ p) ∂μ) < ∞)
+    (hmoment : ∃ p : ℝ, 2 < p ∧ (∫⁻ t, ENNReal.ofReal (|t| ^ p) ∂μ) < ∞)
     {Ω : Type*} [TopologicalSpace Ω] [PolishSpace Ω]
     [MeasurableSpace Ω]
     (P : Measure Ω) [IsProbabilityMeasure P]
@@ -64,10 +63,8 @@ theorem ae_calibrated_endpoints_tendsto_coordinates_of_action
     (hRec : recoversWeightMapAE P weights B)
     (hInt₁ : Integrable (B 0 (1, 0)) P)
     (hInt₂ : Integrable (B 0 (0, 1)) P) :
-    ∀ᵐ ω ∂P, ∀ x : Lattice, ∀ d : ℕ → ℕ × ℕ,
-      (∀ n, (d n).1 + (d n).2 = n) →
-      ∀ p : (n : ℕ) → LPPDifferentiability.Path x (d n),
-        (∀ n, ∀ k : Fin ((d n).1 + (d n).2),
+    ∀ᵐ ω ∂P, ∀ x : Lattice, ∀ d : ℕ → ℕ × ℕ, (∀ n, (d n).1 + (d n).2 = n) →
+      ∀ p : (n : ℕ) → LPPDifferentiability.Path x (d n), (∀ n, ∀ k : Fin ((d n).1 + (d n).2),
           B ((p n).vertex k.castSucc) ((p n).vertex k.succ) ω =
             weights ω ((p n).vertex k.castSucc)) →
         Tendsto (fun n => x.1 + ((d n).1 : ℤ)) atTop atTop ∧
@@ -78,14 +75,11 @@ theorem ae_calibrated_endpoints_tendsto_coordinates_of_action
   have hMomentSpec := Classical.choose_spec hmoment
   have hOrder : 2 < momentOrder := by
     simpa only [momentOrder] using hMomentSpec.1
-  have hMoment :
-      (∫⁻ t, ENNReal.ofReal (|t| ^ momentOrder) ∂μ) < ∞ := by
+  have hMoment : (∫⁻ t, ENNReal.ofReal (|t| ^ momentOrder) ∂μ) < ∞ := by
     simpa only [momentOrder] using hMomentSpec.2
-  have hPositive :=
-    ProbabilityBasics.negative_moment_and_positive_tail_of_absolute_moment
+  have hPositive := ProbabilityBasics.negative_moment_and_positive_tail_of_absolute_moment
       μ hOrder hMoment
-  have hNegative :=
-    ProbabilityBasics.integrated_sqrt_lower_tail_lt_top_of_absolute_moment
+  have hNegative := ProbabilityBasics.integrated_sqrt_lower_tail_lt_top_of_absolute_moment
       μ hOrder hMoment
   obtain ⟨g, hgShape, _⟩ :=
     LPPDifferentiability.exists_unique_shape_martin μ hNegative hPositive.2
@@ -96,56 +90,45 @@ theorem ae_calibrated_endpoints_tendsto_coordinates_of_action
   -- This supplies the nondegeneracy assumption for Lemma 4.5(a).
   have hnonconstant : ¬ ∃ c : ℝ, ∀ᵐ t ∂μ, t = c :=
     (LPPStatements.notAPointMass_iff_not_ae_const μ).mp hμ
-  have hSecondMoment :=
-    LPPDifferentiability.sqrt_tail_integrable_sq μ hNegative hPositive.2
-  have hVariance :=
-    ProbabilityBasics.integral_centered_sq_pos_of_not_ae_const
+  have hSecondMoment := LPPDifferentiability.sqrt_tail_integrable_sq μ hNegative hPositive.2
+  have hVariance := ProbabilityBasics.integral_centered_sq_pos_of_not_ae_const
       μ hSecondMoment hnonconstant
   -- Two integrable origin edges control every signed cocycle increment.
   have hInt : ∀ x y : Lattice, Integrable (B x y) P :=
-    integrable_cocycle_of_integrable_origin_edges
-      P T B hShift hB hInt₁ hInt₂
+    integrable_cocycle_of_integrable_origin_edges P T B hShift hB hInt₁ hInt₂
   -- The unique shape supplies continuity, homogeneity and concavity.
-  have hGeometry := expected_rate_shape_geometry_of_absolute_moment
-    μ g hmoment hg
-  have hHom : ∀ (c : ℝ≥0) (z : Quadrant),
-      g (c • z) = (c : ℝ) * g z := by
+  have hGeometry := expected_rate_shape_geometry_of_absolute_moment μ g hmoment hg
+  have hHom : ∀ (c : ℝ≥0) (z : Quadrant), g (c • z) = (c : ℝ) * g z := by
     intro c z
     change g (c * z.1, c * z.2) = (c : ℝ) * g z
     exact hGeometry.2.1 c z
   have hConc : ∀ (x y : Quadrant) (a b : ℝ≥0), a + b = 1 →
       (a : ℝ) * g x + (b : ℝ) * g y ≤ g (a • x + b • y) := by
     intro x y a b hab
-    change (a : ℝ) * g x + (b : ℝ) * g y ≤
-      g (a * x.1 + b * y.1, a * x.2 + b * y.2)
+    change (a : ℝ) * g x + (b : ℝ) * g y ≤ g (a * x.1 + b * y.1, a * x.2 + b * y.2)
     exact hGeometry.2.2 x y a b hab
   -- Use conditional edge means on the original full-action invariant sigma algebra.
   let mΩ0 : MeasurableSpace Ω := inferInstance
   let I : MeasurableSpace Ω := @latticeInvariantSigma Ω mΩ0 T
   let : MeasurableSpace Ω := mΩ0
-  have hI : I ≤ mΩ0 :=
-    (iInf_le (fun z : Lattice => @MeasurableSpace.invariants Ω mΩ0 (T z))
+  have hI : I ≤ mΩ0 := (iInf_le (fun z : Lattice => @MeasurableSpace.invariants Ω mΩ0 (T z))
       (0 : Lattice)).trans (MeasurableSpace.invariants_le (T 0))
   let : IsFiniteMeasure (P.trim hI) := inferInstance
   let : SigmaFinite (P.trim hI) := inferInstance
   let u : Fin 2 → Ω → ℝ := fun i => P[B 0 (finiteEdgeStep i) | I]
-  let Δ : ℕ → Finset Lattice := fun n => insert 0
-    (((Finset.Icc (0 : ℤ) (n : ℤ)).product
-      (Finset.Icc (0 : ℤ) (n : ℤ))).filter
-        (fun v => v.1 + v.2 ≤ (n : ℤ)))
+  let Δ : ℕ → Finset Lattice := fun n => insert 0 (((Finset.Icc (0 : ℤ) (n : ℤ)).product
+      (Finset.Icc (0 : ℤ) (n : ℤ))).filter (fun v => v.1 + v.2 ≤ (n : ℤ)))
   -- The action triangle estimate controls all origin increments at once.
   have hTriangleRaw := ae_uniform_recovering_cocycle_triangle_shape_of_action
     μ hmoment P T weights hWeightsMeas hMarginal hzero hadd hShift B hB hInt hRec
   change ∀ᵐ ω ∂P, Tendsto (fun n : ℕ =>
-    (Δ n).sup' (by dsimp [Δ]; exact Finset.insert_nonempty _ _)
-      (fun v => |B 0 v ω -
+    (Δ n).sup' (by dsimp [Δ]; exact Finset.insert_nonempty _ _) (fun v => |B 0 v ω -
         (u 0 ω * (v.1 : ℝ) + u 1 ω * (v.2 : ℝ))|) / (n : ℝ))
       atTop (𝓝 0) at hTriangleRaw
   have hTriangle := hTriangleRaw
   -- Lemma 4.5(a) of arXiv:1810.03580v3 gives support for the random conditional drift,
   -- not its mean.
-  have hJR :=
-    recovering_cocycle_support_and_invariant_tilt Ω P μ T weights B g
+  have hJR := recovering_cocycle_support_and_invariant_tilt Ω P μ T weights B g
       hzero (fun z w ω => (hadd z w ω).symm) hShift hWeightsMeas hMarginal hWeightsShift
       hmoment hVariance hg hB hRec hInt₁ hInt₂
   have hSupport : ∀ᵐ ω ∂P, ∃ ξ : InteriorDirection,
@@ -153,40 +136,33 @@ theorem ae_calibrated_endpoints_tendsto_coordinates_of_action
     filter_upwards [hJR.1] with ω hω
     obtain ⟨ξ, hξ⟩ := hω
     refine ⟨ξ, ?_⟩
-    have hpair :
-        -(-P[B 0 (1, 0) | latticeInvariantSigma T] ω,
+    have hpair : -(-P[B 0 (1, 0) | latticeInvariantSigma T] ω,
           -P[B 0 (0, 1) | latticeInvariantSigma T] ω) =
           (P[B 0 (1, 0) | latticeInvariantSigma T] ω,
             P[B 0 (0, 1) | latticeInvariantSigma T] ω) := by
       ext <;> simp
     rw [hpair] at hξ
-    change (P[B 0 (1, 0) | I] ω, P[B 0 (0, 1) | I] ω) ∈
-      quadrantSuperdifferential g ξ.1
+    change (P[B 0 (1, 0) | I] ω, P[B 0 (0, 1) | I] ω) ∈ quadrantSuperdifferential g ξ.1
     exact hξ
   -- The all-start passage-shape event transfers through the weight factor.
-  have hShapeEnv := LPP.ae_normalized_passage_shape_all_starts
-    μ hNegative hPositive.2 g hg
+  have hShapeEnv := LPP.ae_normalized_passage_shape_all_starts μ hNegative hPositive.2 g hg
   have hWeightPreserving : MeasurePreserving weights P (environmentLaw μ) :=
     ⟨hWeightsMeas, hMarginal⟩
   have hShape := hWeightPreserving.quasiMeasurePreserving.ae hShapeEnv
   -- Pull both origin estimates back to every signed start before choosing paths.
-  have hTriangleAll : ∀ᵐ ω ∂P, ∀ x : Lattice,
-      Tendsto (fun n : ℕ =>
-        (Δ n).sup' (by dsimp [Δ]; exact Finset.insert_nonempty _ _)
-          (fun v => |B 0 v (T x ω) -
+  have hTriangleAll : ∀ᵐ ω ∂P, ∀ x : Lattice, Tendsto (fun n : ℕ =>
+        (Δ n).sup' (by dsimp [Δ]; exact Finset.insert_nonempty _ _) (fun v => |B 0 v (T x ω) -
             (u 0 (T x ω) * (v.1 : ℝ) + u 1 (T x ω) * (v.2 : ℝ))|) /
             (n : ℝ)) atTop (𝓝 0) := by
     apply ae_all_iff.mpr
     intro x
     exact (hShift x).quasiMeasurePreserving.ae hTriangle
-  have hSupportAll : ∀ᵐ ω ∂P, ∀ x : Lattice,
-      ∃ ξ : InteriorDirection,
+  have hSupportAll : ∀ᵐ ω ∂P, ∀ x : Lattice, ∃ ξ : InteriorDirection,
         (u 0 (T x ω), u 1 (T x ω)) ∈ quadrantSuperdifferential g ξ.1 := by
     apply ae_all_iff.mpr
     intro x
     exact (hShift x).quasiMeasurePreserving.ae hSupport
-  have hCov : ∀ᵐ ω ∂P, ∀ x v : Lattice,
-      B x (x + v) ω = B 0 v (T x ω) := by
+  have hCov : ∀ᵐ ω ∂P, ∀ x v : Lattice, B x (x + v) ω = B 0 v (T x ω) := by
     apply ae_all_iff.mpr
     intro x
     apply ae_all_iff.mpr
@@ -198,15 +174,12 @@ theorem ae_calibrated_endpoints_tendsto_coordinates_of_action
   intro x d hlen p hcal
   -- At this start the conditional drift gives a local interior support tilt.
   obtain ⟨ξ, hξ⟩ := hSupportω x
-  have hSupportAt :
-      SupportsAt g ξ (-u 0 (T x ω), -u 1 (T x ω)) := by
-    change ∀ z : Quadrant,
-      -(-u 0 (T x ω)) * ((ξ.1.1 : ℝ) - (z.1 : ℝ)) +
+  have hSupportAt : SupportsAt g ξ (-u 0 (T x ω), -u 1 (T x ω)) := by
+    change ∀ z : Quadrant, -(-u 0 (T x ω)) * ((ξ.1.1 : ℝ) - (z.1 : ℝ)) +
         -(-u 1 (T x ω)) * ((ξ.1.2 : ℝ) - (z.2 : ℝ)) ≤ g ξ.1 - g z
     intro z
     simpa only [neg_neg] using hξ z
-  let hLocal : SupportTilt g :=
-    ⟨(-u 0 (T x ω), -u 1 (T x ω)), ⟨ξ, hSupportAt⟩⟩
+  let hLocal : SupportTilt g := ⟨(-u 0 (T x ω), -u 1 (T x ω)), ⟨ξ, hSupportAt⟩⟩
   have hGaps := support_tilt_strict_axis_gaps_of_absolute_moment
     μ hmoment hnonconstant g hg hLocal
   obtain ⟨left, right, hLeft, hRight, hLeftMin, hRightMax, hContact⟩ :=
@@ -229,22 +202,18 @@ theorem ae_calibrated_endpoints_tendsto_coordinates_of_action
     natural_point_mem_lattice_triangle (hlen n)
   -- Covariance and the triangle bound control the centered endpoint increment.
   have hCenteredAbs : Tendsto (fun n : ℕ =>
-      |B x (x + (((d n).1 : ℤ), ((d n).2 : ℤ))) ω -
-        (u 0 (T x ω) * ((d n).1 : ℝ) +
+      |B x (x + (((d n).1 : ℤ), ((d n).2 : ℤ))) ω - (u 0 (T x ω) * ((d n).1 : ℝ) +
           u 1 (T x ω) * ((d n).2 : ℝ))| / (n : ℝ))
       atTop (𝓝 0) := by
     refine squeeze_zero' (Filter.Eventually.of_forall fun n =>
       div_nonneg (abs_nonneg _) (Nat.cast_nonneg _)) ?_ (hTriangleω x)
     filter_upwards [] with n
-    have hPoint := Finset.le_sup'
-      (fun v : Lattice => |B 0 v (T x ω) -
+    have hPoint := Finset.le_sup' (fun v : Lattice => |B 0 v (T x ω) -
         (u 0 (T x ω) * (v.1 : ℝ) + u 1 (T x ω) * (v.2 : ℝ))|)
       (hAtTriangle n)
-    have hCovPoint := hCovω x
-      (((d n).1 : ℤ), ((d n).2 : ℤ))
+    have hCovPoint := hCovω x (((d n).1 : ℤ), ((d n).2 : ℤ))
     have hEndpointPoint :
-        |B x (x + (((d n).1 : ℤ), ((d n).2 : ℤ))) ω -
-          (u 0 (T x ω) * ((d n).1 : ℝ) +
+        |B x (x + (((d n).1 : ℤ), ((d n).2 : ℤ))) ω - (u 0 (T x ω) * ((d n).1 : ℝ) +
             u 1 (T x ω) * ((d n).2 : ℝ))| ≤
           (Δ n).sup' (by dsimp [Δ]; exact Finset.insert_nonempty _ _)
             (fun v : Lattice => |B 0 v (T x ω) -

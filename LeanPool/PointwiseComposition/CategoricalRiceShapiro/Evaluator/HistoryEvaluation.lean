@@ -960,11 +960,9 @@ private theorem positive_recursion_entry [M↓[ℒₒᵣ] ⊧* 𝐏𝐀] (cell :
   obtain ⟨head, tail, hhead, htail, hvalue⟩ := codeListCons_args _ _ result _ hstep
   exact ⟨a, previous, head, tail, ha, hapos, hhead, htail, by rw [← hresult]; exact hvalue⟩
 
-private theorem eval_codeHistoryEvaluator_succ_extract_cell_core [M↓[ℒₒᵣ] ⊧* 𝐏𝐀]
-    (s qCode u y : M)
+private theorem eval_codeHistoryEvaluator_succ_extract_cell_core [M↓[ℒₒᵣ] ⊧* 𝐏𝐀] (s qCode u y : M)
     (h : Semiformula.Evalb ![y + 1, s, qCode, u] (code codeHistoryEvaluator)) :
-    u < s ∧
-      Semiformula.Evalb ![y + 1, s, qCode, u]
+    u < s ∧ Semiformula.Evalb ![y + 1, s, qCode, u]
         (code (codeEvaluatorCell codeEvaluatorHistoryBeforeCell (Code.proj (2 : Fin 3)))) := by
   let : M↓[ℒₒᵣ] ⊧* 𝐈Σ1 := models_of_subtheory (show M↓[ℒₒᵣ] ⊧* 𝐏𝐀 from inferInstance)
   let : M↓[ℒₒᵣ] ⊧* 𝐈𝐎𝐩𝐞𝐧 := models_of_subtheory (show M↓[ℒₒᵣ] ⊧* 𝐈Σ1 from inferInstance)
@@ -1023,9 +1021,7 @@ private theorem eval_codeHistoryEvaluator_succ_extract_cell_core [M↓[ℒₒᵣ
       have :=
         drops_zero_from (w 1) 0 u hz0 hdropRow u
           (FFL.FirstOrder.Arithmetic.zero_le u) le_rfl
-      exact
-        absurd (eval_unique hinner this)
-          (ne_of_gt hfpos)
+      exact absurd (eval_unique hinner this) (ne_of_gt hfpos)
             -- the outer lookup selects the row of the predecessor history
   rw [codeListGetOptional] at ha₁
   obtain ⟨g, hg, hbr₁⟩ := eval_codeIfPos_cases _ _ _ _ _ ha₁
@@ -1145,9 +1141,7 @@ private theorem eval_codeHistoryEvaluator_succ_extract_cell_core [M↓[ℒₒᵣ
   have hstepv :
     Semiformula.Evalb (aR :> ![aR - 1, q, m, H₀]) (code (codeSucc (Code.proj (0 : Fin 4)))) :=
     (eval_codeSucc_iff _ _ _).mpr ⟨aR - 1, (eval_proj_iff _ _ _).mpr rfl, hpredR.symm⟩
-  have hNsrc :
-    Semiformula.Evalb (u :> ![aR - 1, q, m, H₀])
-      (code
+  have hNsrc : Semiformula.Evalb (u :> ![aR - 1, q, m, H₀]) (code
         (codeSub (codeUnpair₁ (codeListLength (codeLift (codeLift (Code.proj (1 : Fin 2))))))
           (codeSucc (Code.proj (0 : Fin 4))))) :=
     by
@@ -2248,18 +2242,14 @@ private theorem eval_codeHistoryEvaluator_succ_of_cell [M↓[ℒₒᵣ] ⊧* �
     rw [eval_codeConst_iff]
     simp
       -- the stage `m`, the pair of `s` and `qCode`
-  have hmP :
-    Semiformula.Evalb
-      (FFL.FirstOrder.Arithmetic.pair s qCode :> ![s, qCode, u])
+  have hmP : Semiformula.Evalb (FFL.FirstOrder.Arithmetic.pair s qCode :> ![s, qCode, u])
       (code (codePair (Code.proj (0 : Fin 3)) (Code.proj (1 : Fin 3)))) :=
     eval_codePair _ _ s qCode ![s, qCode, u] ((eval_proj_iff _ _ _).mpr rfl)
       ((eval_proj_iff _ _ _).mpr rfl)
   generalize hmdef : FFL.FirstOrder.Arithmetic.pair s qCode =
     m at hmP
   obtain ⟨H₀, hH₀⟩ := eval_codeEvaluatorHistory_exists m
-  obtain ⟨H₁, hH₁⟩ :=
-    eval_codeEvaluatorHistory_exists
-      (m + 1)
+  obtain ⟨H₁, hH₁⟩ := eval_codeEvaluatorHistory_exists (m + 1)
         -- the drops of `H₁` up to index `m`
   have hself₁ : Semiformula.Evalb (H₁ :> ![H₁]) (code (Code.proj (0 : Fin 1))) :=
     (eval_proj_iff _ _ _).mpr rfl
@@ -2421,10 +2411,7 @@ private theorem eval_codeHistoryEvaluator_succ_of_cell [M↓[ℒₒᵣ] ⊧* �
     · rw [hpRv, add_sub_self, FFL.FirstOrder.Arithmetic.pi₁_pair,
         hcellvy]
         -- reassemble the two lookups in the history one step past `m`
-  have htab :
-    Semiformula.Evalb (H₁ :> ![s, qCode, u])
-      (code
-        (codeEvaluatorHistory.comp
+  have htab : Semiformula.Evalb (H₁ :> ![s, qCode, u]) (code (codeEvaluatorHistory.comp
           ![codeSucc (codePair (Code.proj (0 : Fin 3)) (Code.proj (1 : Fin 3)))])) :=
     by
     rw [eval_comp_iff]

@@ -37,14 +37,13 @@ open OrderMaintenance.Machine (Reg State)
 variable {K KH W : Nat}
 
 /-- **An insertion** (the context of `insertAgree` and `insertAfter_wb`): its peak. -/
-theorem insertAfter_peakG {TI : Core → Prop} {μ : Core → Nat} {J n R NB0 : Nat} {cap : Params → Nat}
-    {L : List Nat} {s : Core} {x : Nat} (hTC : TopContract TI μ J cap) (hT : TopWB K TI μ)
-    (hTI : ∀ t, TI t → OrderMaintenance.Proof.Top.TopInv t) (hC : CostInv TI μ J n R L s)
-    (hx : x ∈ L) (hk : 1 ≤ s.P.reservationBudget) (hR : J / s.P.reservationBudget + 1 ≤ R) (hn
-      : 1 ≤ n)
-    (hsize : 2 + 2 * ((s.count + 1) / (s.P.theta + 1 - cmax s.P)) ≤ n + 1)
-    (hcap : 2 + 2 * ((s.count + 1) / (s.P.theta + 1 - cmax s.P)) ≤ cap s.P)
-    (hI5 : (s.P.theta : ℝ) + R * (OrderMaintenance.Zeroing.Hn (n - 1) + 1) ≤ s.P.T) (hh : Nat)
+theorem insertAfter_peakG {TI : Core → Prop} {μ : Core → Nat} {J n R NB0 : Nat} {cap : Params →
+    Nat} {L : List Nat} {s : Core} {x : Nat} (hTC : TopContract TI μ J cap) (hT : TopWB K TI μ)
+    (hTI : ∀ t, TI t → OrderMaintenance.Proof.Top.TopInv t) (hC : CostInv TI μ J n R L s) (hx : x
+    ∈ L) (hk : 1 ≤ s.P.reservationBudget) (hR : J / s.P.reservationBudget + 1 ≤ R) (hn : 1 ≤ n)
+    (hsize : 2 + 2 * ((s.count + 1) / (s.P.theta + 1 - cmax s.P)) ≤ n + 1) (hcap : 2 + 2 *
+    ((s.count + 1) / (s.P.theta + 1 - cmax s.P)) ≤ cap s.P) (hI5 : (s.P.theta : ℝ) + R *
+    (OrderMaintenance.Zeroing.Hn (n - 1) + 1) ≤ s.P.T) (hh : Nat)
     {κ : Caps} (Lx : Loc) (hLx : Lx "x" = x) (hLh : Lx "h" = hh) (hpow : s.P.a = 2 ^ Nat.log2 s.P.a)
     (KI : InsCaps κ s) (Mc : Core → Prop)
     (hM4 : ∀ t, OrderMaintenance.Proof.Top.ts t = OrderMaintenance.Proof.Top.ts s → t.resJob =
@@ -53,20 +52,17 @@ theorem insertAfter_peakG {TI : Core → Prop} {μ : Core → Nat} {J n R NB0 : 
     (hMc : ∀ t, Mc t → TopCaps κ t ∧ PQCaps κ t ∧ t.prep = none ∧
       ∀ c, t.C.size ≤ c → ∀ j, (t.path.getX c).getX j = 0)
     (hMpop : ∀ t c t1, Mc t → pqPopMax.run t = .ok c t1 → Mc t1)
-    (hMjob : ∀ L s j t job r t1, ResInv TI s.P.reservationBudget J n R μ L s j t → Mc t →
-      t.resJob = some job →
-      (jobStep job).run t = .ok r t1 → ResInv TI s.P.reservationBudget J n R μ L s (j + 1) {
-        t1 with
+    (hMjob : ∀ L s j t job r t1, ResInv TI s.P.reservationBudget J n R μ L s j t → Mc t → t.resJob
+      = some job → (jobStep job).run t = .ok r t1 → ResInv TI s.P.reservationBudget J n R μ L s (j
+      + 1) { t1 with
         resJob := r
       } →
-      Mc {
-        t1 with
+      Mc { t1 with
         resJob := r
       })
     (hMsplit : ∀ L s j t c t1 t2, ResInv TI s.P.reservationBudget J n R μ L s j t → Mc t →
-      t.resJob = none → pqPopMax.run t = .ok c t1 →
-      (splitChunkStart c).run t1 = .ok () t2 → ResInv TI s.P.reservationBudget J n R μ L s (j +
-        1) t2 → Mc t2)
+      t.resJob = none → pqPopMax.run t = .ok c t1 → (splitChunkStart c).run t1 = .ok () t2 →
+      ResInv TI s.P.reservationBudget J n R μ L s (j + 1) t2 → Mc t2)
     (hW : WB K s) (hL : LabRoom K s.P) (hE : 4 * s.E.size + 8 ≤ 2 ^ K)
     (hG : s.Gs.size + 2 ≤ 2 ^ K) (hcnt : 2 * s.count + 4 ≤ 2 ^ K)
     (hNB : s.nodes.size + μ s ≤ NB0 + J * s.C.size)
@@ -80,8 +76,7 @@ theorem insertAfter_peakG {TI : Core → Prop} {μ : Core → Nat} {J n R NB0 : 
     Nat.div_le_div_right (Nat.le_succ s.count)
   have hcnt0 : 2 + 2 * (s.count / (s.P.theta + 1 - cmax s.P)) ≤ n + 1 := by omega
   obtain ⟨s1, s2, hrun1, hrun2, hPost, heG, hgC, hE12, hP1⟩ := insert_step hTC hC.low hC.ti hGm
-    hRO hx
-    hk hR hn hcnt0 hI5 hh
+    hRO hx hk hR hn hcnt0 hI5 hh
   have hyL : s.E.size ∈ OrderMaintenance.Spec.insertAfterL x s.E.size L :=
     (OrderMaintenance.Spec.mem_insertAfterL hx).mpr (Or.inl rfl)
   -- the state after the element insertion
@@ -205,10 +200,8 @@ theorem insertAfter_peakG {TI : Core → Prop} {μ : Core → Nat} {J n R NB0 : 
     (show gSz s (eG s x) + 1 < 2 ^ K by omega) (by omega)
   obtain ⟨Li, ni, ei, hyi, -⟩ := insertElem_agree κ s (Machine.State.setLocs (fun _ => 0) ["x",
     "h"] [x, hh])
-    (by
-      simp [Machine.State.setLocs, Machine.State.upd])
-    (by
-      simp [Machine.State.setLocs, Machine.State.upd]) hxE hgL.2.1
+    (by simp [Machine.State.setLocs, Machine.State.upd])
+    (by simp [Machine.State.setLocs, Machine.State.upd]) hxE hgL.2.1
     (by rcases hI.eN_mem hx with h | h
         · left; exact h
         · right; exact (hI.size_pos h).2)
@@ -222,8 +215,7 @@ theorem insertAfter_peakG {TI : Core → Prop} {μ : Core → Nat} {J n R NB0 : 
     Lx) hev ei
   set L1 := Machine.State.setLocs Lx ["y"] (insertElemP.rets.map Li)
   have h1y : L1 "y" = s.E.size := by
-    simp [L1, insertElemP, Machine.State.setLocs,
-      Machine.State.upd, hyi]
+    simp [L1, insertElemP, Machine.State.setLocs, Machine.State.upd, hyi]
   have hxK : x < 2 ^ K := by have := hGd.loc "x"; simpa [ΓH, hLx] using this
   have hhK : hh < 2 ^ KH := by have := hGd.loc "h"; simpa [ΓH, hLh] using this
   simp only [insertAfterP]
@@ -233,8 +225,7 @@ theorem insertAfter_peakG {TI : Core → Prop} {μ : Core → Nat} {J n R NB0 : 
   · simp only [pkList, List.map, List.foldr, Exp.pk, hLx, hLh]
     exact max_lt (pow_mono_lt hxK (by omega)) (max_lt (pow_mono_lt hhK hKH) (Nat.two_pow_pos _))
   · refine insertElem_pkok hCw hK hWK hKH ⟨hGd.enc, hGd.vb, fun r => ?_⟩ hFin
-    simp only [insertElemP, Machine.State.setLocs,
-      Machine.State.upd]
+    simp only [insertElemP, Machine.State.setLocs, Machine.State.upd]
     by_cases h1 : r = "h"
     · subst h1
       simpa [ΓH] using hhK
@@ -248,8 +239,7 @@ theorem insertAfter_peakG {TI : Core → Prop} {μ : Core → Nat} {J n R NB0 : 
   rw [c1] at h3
   injection h3 with e3 e4; subst e3 e4
   refine PKok.catch_bug (PKok.callS hCw (Γc := ΓK K) (Γe := ΓK K) hG3 (by jsafe) (fun _
-    => le_refl K)
-    (fun vs hvs hG0 => ?_) (by simp [bgP]) (by simp))
+    => le_refl K) (fun vs hvs hG0 => ?_) (by simp [bgP]) (by simp))
   simp only [evList, List.mapM_cons, Exp.ev, h1y, List.mapM_nil, Option.pure_def,
       Option.bind_eq_bind, Option.bind_some, Option.some.injEq] at hvs
   subst hvs

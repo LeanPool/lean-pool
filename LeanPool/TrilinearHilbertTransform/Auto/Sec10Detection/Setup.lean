@@ -2014,17 +2014,15 @@ theorem norm_le_of_enorm_le_four {x : ℂ} {W α β γ ε : ℝ} (hW : 0 ≤ W) 
 
 /-- Blueprint lem:detection, lines 1465-1467: clipping the three opponents of `R`
 at height `B` changes the local form by at most `3 C C₁ B^{-(q-2)/q}`. -/
-theorem detection_clipping {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r)
-    {w : ℝ × ℝ → ℂ} (hw : IsAdmissibleLocalKernel κ a₀ r w) (f : Fin 4 → ℝ → ℂ)
-    (hf : ∀ j, Measurable (f j)) {jR ih ku lv : Fin 4}
-    (h1 : jR ≠ ih) (h2 : jR ≠ ku) (h3 : jR ≠ lv) (h4 : ih ≠ ku) (h5 : ih ≠ lv) (h6 : ku ≠ lv)
-    {q C₁ B : ℝ} (hq : 2 < q) (hC₁ : 0 ≤ C₁) (hB1 : 1 ≤ B)
-    (hR : eLpNorm (f jR) 2 (normalizedIntervalMeasure a₀ r) ≤ ENNReal.ofReal C₁)
-    (hh : eLpNorm (f ih) (ENNReal.ofReal q) (normalizedIntervalMeasure a₀ r) ≤ 1)
-    (hu : eLpNorm (f ku) 2 (normalizedIntervalMeasure a₀ r) ≤ 1)
-    (hv : eLpNorm (f lv) 2 (normalizedIntervalMeasure a₀ r) ≤ 1) :
-    ‖localProgressionForm r w f‖ ≤ ‖localProgressionForm r w (clipExcept B jR f)‖ +
-      3 * (localFormUniformConstant κ * (C₁ * B ^ (-(q - 2) / q) * 1 * 1)) := by
+theorem detection_clipping {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r) {w : ℝ × ℝ → ℂ} (hw :
+    IsAdmissibleLocalKernel κ a₀ r w) (f : Fin 4 → ℝ → ℂ) (hf : ∀ j, Measurable (f j)) {jR ih ku
+    lv : Fin 4} (h1 : jR ≠ ih) (h2 : jR ≠ ku) (h3 : jR ≠ lv) (h4 : ih ≠ ku) (h5 : ih ≠ lv) (h6 :
+    ku ≠ lv) {q C₁ B : ℝ} (hq : 2 < q) (hC₁ : 0 ≤ C₁) (hB1 : 1 ≤ B) (hR : eLpNorm (f jR) 2
+    (normalizedIntervalMeasure a₀ r) ≤ ENNReal.ofReal C₁) (hh : eLpNorm (f ih) (ENNReal.ofReal q)
+    (normalizedIntervalMeasure a₀ r) ≤ 1) (hu : eLpNorm (f ku) 2 (normalizedIntervalMeasure a₀ r)
+    ≤ 1) (hv : eLpNorm (f lv) 2 (normalizedIntervalMeasure a₀ r) ≤ 1) : ‖localProgressionForm r w
+    f‖ ≤ ‖localProgressionForm r w (clipExcept B jR f)‖ + 3 * (localFormUniformConstant κ * (C₁ *
+    B ^ (-(q - 2) / q) * 1 * 1)) := by
   set ν := normalizedIntervalMeasure a₀ r with hν
   have : IsProbabilityMeasure ν := normalizedIntervalMeasure_probability a₀ hr
   set W' := localFormUniformConstant κ with hW'
@@ -2061,8 +2059,7 @@ theorem detection_clipping {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r)
       (fun y => norm_truncateNorm_le B g y)
   have hdf (g : ℝ → ℂ) (hg : Measurable g) :
       eLpNorm (g - truncateNorm B g) 2 ν ≤ eLpNorm g 2 ν := by
-    refine eLpNorm_mono (hg.sub (truncateNorm_measurable hg B)).aestronglyMeasurable
-      (fun y => ?_)
+    refine eLpNorm_mono (hg.sub (truncateNorm_measurable hg B)).aestronglyMeasurable (fun y => ?_)
     rw [Pi.sub_apply]
     unfold truncateNorm
     by_cases hy : y ∈ {y | ‖g y‖ ≤ B}
@@ -2081,10 +2078,8 @@ theorem detection_clipping {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r)
   set! e3 := Function.update f2 lv (v - vB) with he3
   have hf1m := measurable_update_slot hf ih (truncateNorm_measurable hhm B)
   have hf2m := measurable_update_slot hf1m ku (truncateNorm_measurable hum B)
-  have hf1fin := eLpNorm_update_ne_top hfin ih
-    (ne_top_of_le_ne_top (hfin ih) (htr h hhm))
-  have hf2fin := eLpNorm_update_ne_top hf1fin ku
-    (ne_top_of_le_ne_top (hfin ku) (htr u hum))
+  have hf1fin := eLpNorm_update_ne_top hfin ih (ne_top_of_le_ne_top (hfin ih) (htr h hhm))
+  have hf2fin := eLpNorm_update_ne_top hf1fin ku (ne_top_of_le_ne_top (hfin ku) (htr u hum))
   have hf1ku : f1 ku = u := by rw [hf1, Function.update_of_ne h4.symm]
   have hf2lv : f2 lv = v := by
     rw [hf2, Function.update_of_ne h6.symm, hf1, Function.update_of_ne h5.symm]
@@ -2176,8 +2171,7 @@ theorem detection_clipping {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r)
     rw [← ENNReal.ofReal_one]; exact ENNReal.ofReal_le_ofReal (by linarith)
   have hq'1' : (1 : ENNReal) ≤ ENNReal.ofReal q' := by
     rw [← ENNReal.ofReal_one]; exact ENNReal.ofReal_le_ofReal hq'1
-  have he1b : ‖localProgressionForm r w e1‖ ≤
-      W' * (C₁ * B ^ (-(q - 2) / q) * 1 * 1) := by
+  have he1b : ‖localProgressionForm r w e1‖ ≤ W' * (C₁ * B ^ (-(q - 2) / q) * 1 * 1) := by
     have hb := localProgressionForm_enorm_le_slots hr hw e1
       (measurable_update_slot hf ih (hhm.sub (truncateNorm_measurable hhm B)))
       h1 h2 h3 h4 h5 h6 2 2 2 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
@@ -2186,8 +2180,7 @@ theorem detection_clipping {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r)
       Function.update_of_ne h5.symm] at hb
     exact norm_le_of_enorm_le_four hW0 hC₁ hBe zero_le_one zero_le_one hb hR htail1
       (hu.trans_eq ENNReal.ofReal_one.symm) (hv.trans_eq ENNReal.ofReal_one.symm)
-  have he2b : ‖localProgressionForm r w e2‖ ≤
-      W' * (C₁ * 1 * B ^ (-(q - 2) / q) * 1) := by
+  have he2b : ‖localProgressionForm r w e2‖ ≤ W' * (C₁ * 1 * B ^ (-(q - 2) / q) * 1) := by
     have hb := localProgressionForm_enorm_le_slots hr hw e2
       (measurable_update_slot hf1m ku (hum.sub (truncateNorm_measurable hum B)))
       h1 h2 h3 h4 h5 h6 2 (ENNReal.ofReal q) (ENNReal.ofReal q') 2 (by norm_num) hq1' hq'1'
@@ -2198,8 +2191,7 @@ theorem detection_clipping {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r)
     exact norm_le_of_enorm_le_four hW0 hC₁ zero_le_one hBe zero_le_one hb hR
       (hhBq.trans_eq ENNReal.ofReal_one.symm) (htail2 u hum hu)
       (hv.trans_eq ENNReal.ofReal_one.symm)
-  have he3b : ‖localProgressionForm r w e3‖ ≤
-      W' * (C₁ * 1 * 1 * B ^ (-(q - 2) / q)) := by
+  have he3b : ‖localProgressionForm r w e3‖ ≤ W' * (C₁ * 1 * 1 * B ^ (-(q - 2) / q)) := by
     have hb := localProgressionForm_enorm_le_slots hr hw e3
       (measurable_update_slot hf2m lv (hvm.sub (truncateNorm_measurable hvm B)))
       h1 h2 h3 h4 h5 h6 2 (ENNReal.ofReal q) 2 (ENNReal.ofReal q') (by norm_num) hq1'

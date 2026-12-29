@@ -43,25 +43,18 @@ density defines a conservative transition semigroup. The smooth Whittaker
 witness is shared by all scalar Brownian input laws. -/
 theorem exists_smooth_whittaker_doob_semigroup (N : ℕ) :
     ∃ ψ : TodaState N → ℝ, ContDiff ℝ ∞ ψ ∧ (∀ x, whittakerValue N x (ψ x)) ∧
-      ∀ W : ProbabilityMeasure C(ℝ≥0, ℝ),
-        IsBrownianReal (fun u w => w u) W.toMeasure →
+      ∀ W : ProbabilityMeasure C(ℝ≥0, ℝ), IsBrownianReal (fun u w => w u) W.toMeasure →
         let R := fun (t : ℝ≥0) (x : TodaState N) (w : InputPaths N) =>
-          Real.exp (-(∫ s : ℝ in 0..(t : ℝ), ∑ i : Fin N,
-            Real.exp ((x i.succ + w i.succ s.toNNReal) -
-              (x i.castSucc + w i.castSucc s.toNNReal)))) *
-            ψ (fun i => x i + w i t) / ψ x
-        (∀ (x : TodaState N) (t : ℝ≥0),
-          (∀ w : InputPaths N,
-            Integrable (fun u : Iic t => ∑ i : Fin N,
-              Real.exp ((x i.succ + w i.succ u.1) -
-                (x i.castSucc + w i.castSucc u.1))) (occupationTimeMeasure t) ∧
-            IntervalIntegrable (fun s : ℝ => ∑ i : Fin N,
-              Real.exp ((x i.succ + w i.succ s.toNNReal) -
-                (x i.castSucc + w i.castSucc s.toNNReal))) volume 0 (t : ℝ)) ∧
-          (∀ w, 0 < R t x w) ∧ Integrable (R t x) (brownianInputLaw N W) ∧
-          (∫ w, R t x w ∂brownianInputLaw N W) = 1) ∧
-        ∃ K : ℝ≥0 → Kernel (TodaState N) (TodaState N),
-          isConservativeTransitionSemigroup N K ∧
+          Real.exp (-(∫ s : ℝ in 0..(t : ℝ), ∑ i : Fin N, Real.exp ((x i.succ + w i.succ
+            s.toNNReal) - (x i.castSucc + w i.castSucc s.toNNReal)))) * ψ (fun i => x i + w i t) /
+            ψ x
+        (∀ (x : TodaState N) (t : ℝ≥0), (∀ w : InputPaths N, Integrable (fun u : Iic t => ∑ i :
+          Fin N, Real.exp ((x i.succ + w i.succ u.1) - (x i.castSucc + w i.castSucc u.1)))
+          (occupationTimeMeasure t) ∧ IntervalIntegrable (fun s : ℝ => ∑ i : Fin N, Real.exp ((x
+          i.succ + w i.succ s.toNNReal) - (x i.castSucc + w i.castSucc s.toNNReal))) volume 0 (t :
+          ℝ)) ∧ (∀ w, 0 < R t x w) ∧ Integrable (R t x) (brownianInputLaw N W) ∧ (∫ w, R t x w
+          ∂brownianInputLaw N W) = 1) ∧
+        ∃ K : ℝ≥0 → Kernel (TodaState N) (TodaState N), isConservativeTransitionSemigroup N K ∧
           ∀ (t : ℝ≥0) (x : TodaState N), K t x =
             Measure.map (fun w : InputPaths N => fun i => x i + w i t)
               ((brownianInputLaw N W).withDensity (fun w => ENNReal.ofReal (R t x w))) := by
@@ -78,12 +71,10 @@ theorem exists_smooth_whittaker_doob_semigroup (N : ℕ) :
   let X := fun (t : ℝ≥0) (x : TodaState N) (w : InputPaths N) =>
     fun i => x i + w i t
   let R := fun (t : ℝ≥0) (x : TodaState N) (w : InputPaths N) =>
-    Real.exp (-(∫ r : ℝ in 0..(t : ℝ), ∑ i : Fin N,
-      Real.exp ((x i.succ + w i.succ r.toNNReal) -
+    Real.exp (-(∫ r : ℝ in 0..(t : ℝ), ∑ i : Fin N, Real.exp ((x i.succ + w i.succ r.toNNReal) -
         (x i.castSucc + w i.castSucc r.toNNReal)))) * ψ (X t x w) / ψ x
   let J := fun (t : ℝ≥0) (y : TodaState N) (z : C(Iic t, E)) =>
-    ∫ u : Iic t, ∑ i : Fin N,
-      Real.exp ((y i.succ + z u i.succ) - (y i.castSucc + z u i.castSucc))
+    ∫ u : Iic t, ∑ i : Fin N, Real.exp ((y i.succ + z u i.succ) - (y i.castSucc + z u i.castSucc))
       ∂occupationTimeMeasure t
   let Y := fun (t : ℝ≥0) (y : TodaState N) (z : C(Iic t, E)) =>
     fun i => y i + z ⟨t, le_rfl⟩ i
@@ -93,12 +84,10 @@ theorem exists_smooth_whittaker_doob_semigroup (N : ℕ) :
       Measure.map (X t x) (P.withDensity (fun w => ENNReal.ofReal (R t x w))) := hK t x
   -- Convert the actual real interval integral to the compact time carrier.
   have hJR (t : ℝ≥0) (x : TodaState N) (w : InputPaths N) :
-      J t x (FeynmanKacRegularityAux.vectorPathOn t w) =
-        ∫ r : ℝ in 0..(t : ℝ), ∑ i : Fin N,
+      J t x (FeynmanKacRegularityAux.vectorPathOn t w) = ∫ r : ℝ in 0..(t : ℝ), ∑ i : Fin N,
           Real.exp ((x i.succ + w i.succ r.toNNReal) -
             (x i.castSucc + w i.castSucc r.toNNReal)) := by
-    have he := (FeynmanKacRegularityAux.occupation_integral_eq_interval
-      (fun r : ℝ => ∑ i : Fin N,
+    have he := (FeynmanKacRegularityAux.occupation_integral_eq_interval (fun r : ℝ => ∑ i : Fin N,
         Real.exp ((x i.succ + w i.succ r.toNNReal) -
           (x i.castSucc + w i.castSucc r.toNNReal))) (by fun_prop) t).2.2
     simpa only [J, FeynmanKacRegularityAux.vectorPathOn, brownianVectorEval,
@@ -127,8 +116,7 @@ theorem exists_smooth_whittaker_doob_semigroup (N : ℕ) :
   have hD (t : ℝ≥0) : Measurable (fun p : TodaState N × C(Iic t, E) => D t p.1 p.2) :=
     ((hJ t).neg.exp.mul (hs.continuous.measurable.comp (hY t))).div
       (hs.continuous.measurable.comp measurable_fst)
-  have hpath (t : ℝ≥0) :=
-    FeynmanKacRegularityAux.measurable_vectorPathOn (ι := Fin (N + 1)) t
+  have hpath (t : ℝ≥0) := FeynmanKacRegularityAux.measurable_vectorPathOn (ι := Fin (N + 1)) t
   have hX (t : ℝ≥0) (x : TodaState N) : Measurable (X t x) :=
     Measurable.of_eval fun i => measurable_const.add
       ((ContinuousMap.measurable_eval t).comp (measurable_pi_apply i))
@@ -153,20 +141,15 @@ theorem exists_smooth_whittaker_doob_semigroup (N : ℕ) :
   let f : TodaState N × C(Iic q, E) → ℝ≥0∞ := fun p =>
     ENNReal.ofReal (D q p.1 p.2) * A.indicator (fun _ => 1) (Y q p.1 p.2)
   let ℱ := brownianVectorNaturalFiltration (ι := Fin (N + 1))
-  have hB : IsBrownianVectorOn ℱ 1 (s + q)
-      (fun u w => brownianVectorEval u.1 w) P :=
+  have hB : IsBrownianVectorOn ℱ 1 (s + q) (fun u w => brownianVectorEval u.1 w) P :=
     isBrownianVectorOn_pi_provider (fun _ : Fin (N + 1) => W) (fun _ => hW) (s + q)
-  have hZ : Measurable Z :=
-    FeynmanKacRegularityAux.measurable_vectorIncrementPathOn s q
-  obtain ⟨hlaw, hindep⟩ :=
-    FeynmanKacRegularityAux.vectorIncrementPathOn_law_indep hB s q le_rfl
+  have hZ : Measurable Z := FeynmanKacRegularityAux.measurable_vectorIncrementPathOn s q
+  obtain ⟨hlaw, hindep⟩ := FeynmanKacRegularityAux.vectorIncrementPathOn_law_indep hB s q le_rfl
   -- Observe the whole prefix using adaptedness in the natural past.
-  have hpast : Measurable[ℱ s]
-      (FeynmanKacRegularityAux.vectorPathOn (ι := Fin (N + 1)) s) := by
+  have hpast : Measurable[ℱ s] (FeynmanKacRegularityAux.vectorPathOn (ι := Fin (N + 1)) s) := by
     let : MeasurableSpace (InputPaths N) := ℱ s
     exact ContinuousMap.measurable_iff_eval.2 fun u =>
-      (hB.adapted ⟨u.1, u.2.trans (show s ≤ s + q from le_self_add)⟩).mono
-        (ℱ.mono u.2) le_rfl
+      (hB.adapted ⟨u.1, u.2.trans (show s ≤ s + q from le_self_add)⟩).mono (ℱ.mono u.2) le_rfl
   have hU : Measurable[ℱ s] U := by
     let : MeasurableSpace (InputPaths N) := ℱ s
     change Measurable (fun w : InputPaths N => fun i => x i + w i s)
@@ -192,27 +175,22 @@ theorem exists_smooth_whittaker_doob_semigroup (N : ℕ) :
   have hf : Measurable f :=
     (hD q).ennreal_ofReal.mul ((measurable_const.indicator hA).comp (hY q))
   -- Split the integrable potential at s on its actual compact time domain.
-  have hsplit (w : InputPaths N) :
-      J (s + q) x (FeynmanKacRegularityAux.vectorPathOn (s + q) w) =
+  have hsplit (w : InputPaths N) : J (s + q) x (FeynmanKacRegularityAux.vectorPathOn (s + q) w) =
         J s x (FeynmanKacRegularityAux.vectorPathOn s w) + J q (U w) (Z w) := by
     have hh := FeynmanKacRegularityAux.integral_prefix_add_interval
       (fun u : Iic (s + q) => ∑ i : Fin N,
         Real.exp ((x i.succ + w i.succ u.1) - (x i.castSucc + w i.castSucc u.1)))
-      ((hcert x (s + q)).1 w).1
-      ⟨s, (show s ≤ s + q from le_self_add)⟩ ⟨s + q, le_rfl⟩
+      ((hcert x (s + q)).1 w).1 ⟨s, (show s ≤ s + q from le_self_add)⟩ ⟨s + q, le_rfl⟩
       (show s ≤ s + q from le_self_add)
-    have htime :
-        J (s + q) x (FeynmanKacRegularityAux.vectorPathOn (s + q) w) =
+    have htime : J (s + q) x (FeynmanKacRegularityAux.vectorPathOn (s + q) w) =
           J s x (FeynmanKacRegularityAux.vectorPathOn s w) +
-          ∫ u : Iic q, ∑ i : Fin N,
-            Real.exp ((x i.succ + w i.succ (s + u.1)) -
+          ∫ u : Iic q, ∑ i : Fin N, Real.exp ((x i.succ + w i.succ (s + u.1)) -
               (x i.castSucc + w i.castSucc (s + u.1))) ∂occupationTimeMeasure q := by
       convert! hh using 1
       simp only [OccupationExponential.prefixTime, OccupationExponential.intervalTime]
       exact congrArg (fun r : ℝ≥0 =>
         J s x (FeynmanKacRegularityAux.vectorPathOn s w) +
-        ∫ u : Iic r, ∑ i : Fin N,
-          Real.exp ((x i.succ + w i.succ (s + u.1)) -
+        ∫ u : Iic r, ∑ i : Fin N, Real.exp ((x i.succ + w i.succ (s + u.1)) -
             (x i.castSucc + w i.castSucc (s + u.1))) ∂occupationTimeMeasure r)
         (add_tsub_cancel_left s q).symm
     rw [htime]
@@ -223,8 +201,7 @@ theorem exists_smooth_whittaker_doob_semigroup (N : ℕ) :
     apply Finset.sum_congr rfl
     intro i _
     congr 1
-    change (x i.succ + w i.succ (s + u.1)) -
-        (x i.castSucc + w i.castSucc (s + u.1)) =
+    change (x i.succ + w i.succ (s + u.1)) - (x i.castSucc + w i.castSucc (s + u.1)) =
       (x i.succ + w i.succ s + (w i.succ (s + u.1) - w i.succ s)) -
         (x i.castSucc + w i.castSucc s + (w i.castSucc (s + u.1) - w i.castSucc s))
     ring
@@ -247,11 +224,9 @@ theorem exists_smooth_whittaker_doob_semigroup (N : ℕ) :
   -- Freeze the past and replace the increment law by the original finite path law.
   have hfreeze := OccupationExponentialAux.lintegral_freeze_independent
     (ℱ.le s) hU hZ hindep f hf g hg
-  have hinner (y : TodaState N) :
-      (∫⁻ z, f (y, z) ∂P.map Z) = K q y A := by
+  have hinner (y : TodaState N) : (∫⁻ z, f (y, z) ∂P.map Z) = K q y A := by
     rw [hlaw.map_eq, lintegral_map (μ := P) (f := fun z => f (y, z))
-      (hf.comp (measurable_const.prodMk measurable_id)) (hpath q),
-      hKA q y A hA]
+      (hf.comp (measurable_const.prodMk measurable_id)) (hpath q), hKA q y A hA]
     apply lintegral_congr
     intro w
     dsimp only [f]
@@ -267,8 +242,7 @@ theorem exists_smooth_whittaker_doob_semigroup (N : ℕ) :
     _ = ∫⁻ y, K q y A ∂K s x := by
       rw [hkernel, lintegral_map ((K q).measurable_coe hA) (hX s x),
         lintegral_withDensity_eq_lintegral_mul P (g := fun w => K q (X s x w) A)
-          (hg.mono (ℱ.le s) le_rfl)
-          (((K q).measurable_coe hA).comp (hX s x))]
+          (hg.mono (ℱ.le s) le_rfl) (((K q).measurable_coe hA).comp (hX s x))]
       rfl
     _ = Kernel.comp (K q) (K s) x A := (Kernel.comp_apply' _ _ _ hA).symm
 

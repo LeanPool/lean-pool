@@ -366,8 +366,7 @@ theorem foster_krasikov_oscillatory_envelope (n : ℕ) (hn : 6 ≤ n) (x : ℝ)
       else
         Real.sqrt (16 * k ^ 2 - 16 * k + 6) / Real.sqrt (2 * k - 1) *
           (↑(n !) * ↑((n - 1)!) / ↑(((n - 1) / 2)!) ^ 2)
-    physicistsHermite n x ^ 2 * Real.exp (-x ^ 2) ≤ C *
-      ((2 * y ^ 2 - 4 * y + 3) /
+    physicistsHermite n x ^ 2 * Real.exp (-x ^ 2) ≤ C * ((2 * y ^ 2 - 4 * y + 3) /
         Real.sqrt (y * (4 * y ^ 4 - 12 * y ^ 3 + 9 * y ^ 2 + 10 * k * y - 12 * k))) *
       Real.exp (15 * (2 * k - y) / (2 * y * (2 * y - 3) ^ 2)) := by
   -- The squared polynomial and the envelope are invariant under reflection.
@@ -394,12 +393,10 @@ theorem foster_krasikov_oscillatory_envelope (n : ℕ) (hn : 6 ≤ n) (x : ℝ)
     have hsq : t ^ 2 ≤ x ^ 2 := by nlinarith [ht.1, ht.2]
     linarith only [show Y t = 2 * k - t ^ 2 from rfl, hx, hsq]
   have hY₀ (t : ℝ) (ht : t ∈ Icc 0 x) : 0 < Y t := by linarith [hY t ht]
-  have hg (t : ℝ) (ht : t ∈ Icc 0 x) : 0 < g t :=
-    fosterKrasikov_g_pos k (Y t) hk₀.le (hY t ht)
+  have hg (t : ℝ) (ht : t ∈ Icc 0 x) : 0 < g t := fosterKrasikov_g_pos k (Y t) hk₀.le (hY t ht)
   have hQ (t : ℝ) : 0 < Q t := by dsimp [Q]; nlinarith [sq_nonneg (Y t - 1)]
-  have hVform (t : ℝ) (ht : 3 / 2 < Y t) :
-      V t = 2 * (t * Y t * (2 * Y t - 3) * u t - Q t * v t) ^ 2 / (Y t * Q t) +
-        2 * g t / Q t * u t ^ 2 := by
+  have hVform (t : ℝ) (ht : 3 / 2 < Y t) : V t = 2 * (t * Y t * (2 * Y t - 3) * u t - Q t * v t) ^
+      2 / (Y t * Q t) + 2 * g t / Q t * u t ^ 2 := by
     have hyPos : 0 < Y t := by linarith
     exact fosterKrasikov_square_completion k t (Y t) (u t) (v t) rfl hyPos.ne' (hQ t).ne'
   have hVpos (t : ℝ) (ht : 3 / 2 < Y t) : 0 < V t := by
@@ -423,8 +420,7 @@ theorem foster_krasikov_oscillatory_envelope (n : ℕ) (hn : 6 ≤ n) (x : ℝ)
         (Y t * Q t) := by positivity
     have hu : u t = 0 := by
       by_contra h
-      have hpos : 0 < 2 * g t / Q t * u t ^ 2 :=
-        mul_pos (by positivity) (sq_pos_of_ne_zero h)
+      have hpos : 0 < 2 * g t / Q t * u t ^ 2 := mul_pos (by positivity) (sq_pos_of_ne_zero h)
       linarith only [hzero, hsquare, hpos]
     simp only [hu, mul_zero, zero_sub, neg_sq, zero_pow (by decide : 2 ≠ 0), add_zero] at hzero
     have hv : v t ≠ 0 := hsimple hu
@@ -457,8 +453,7 @@ theorem foster_krasikov_oscillatory_envelope (n : ℕ) (hn : 6 ≤ n) (x : ℝ)
     have hnum : Y t * G' - g t = 3 * P t := by
       dsimp [G', g, P, oscillatoryG]
       ring
-    have hfraction : (G' * (-2 * t) / g t - (-2 * t) / Y t) / 2 =
-        -3 * t * P t / (Y t * g t) := by
+    have hfraction : (G' * (-2 * t) / g t - (-2 * t) / Y t) / 2 = -3 * t * P t / (Y t * g t) := by
       calc
         _ = -t * (Y t * G' - g t) / (Y t * g t) := by
           field_simp [(hY₀ t ht).ne', (hg t ht).ne']
@@ -484,16 +479,13 @@ theorem foster_krasikov_oscillatory_envelope (n : ℕ) (hn : 6 ≤ n) (x : ℝ)
   have hYne (t : ℝ) (ht : t ∈ Icc 0 x) : Y t ≠ 0 := (hY₀ t ht).ne'
   have hgne (t : ℝ) (ht : t ∈ Icc 0 x) : g t ≠ 0 := (hg t ht).ne'
   have hVne (t : ℝ) (ht : t ∈ Icc 0 x) : V t ≠ 0 := (hV t ht).ne'
-  have hprodne (t : ℝ) (ht : t ∈ Icc 0 x) : Y t * g t ≠ 0 :=
-    mul_ne_zero (hYne t ht) (hgne t ht)
+  have hprodne (t : ℝ) (ht : t ∈ Icc 0 x) : Y t * g t ≠ 0 := mul_ne_zero (hYne t ht) (hgne t ht)
   -- Continuity on the closed interval supplies integrability of the two exact integrands.
   have hL : IntervalIntegrable L volume 0 x := by
     apply ContinuousOn.intervalIntegrable_of_Icc hx₀
-    have hDcont : ContinuousOn D (Icc 0 x) :=
-      oscillatory_derivative_continuousOn n k hYcont hYne
+    have hDcont : ContinuousOn D (Icc 0 x) := oscillatory_derivative_continuousOn n k hYcont hYne
     have hPcont : Continuous P := by dsimp only [P]; fun_prop
-    exact (hDcont.div hcontV hVne).sub
-      ((continuous_const.mul continuous_id).continuousOn.sub
+    exact (hDcont.div hcontV hVne).sub ((continuous_const.mul continuous_id).continuousOn.sub
         (((continuous_const.mul continuous_id).mul hPcont).continuousOn.div
           (hYcont.mul hgcont).continuousOn hprodne))
   have hR : IntervalIntegrable R volume 0 x := by
@@ -521,8 +513,7 @@ theorem foster_krasikov_oscillatory_envelope (n : ℕ) (hn : 6 ≤ n) (x : ℝ)
   have hV0 : V 0 = 2 * Real.sqrt A * C := by
     simpa only [V, Y, Q, u, v, zero_pow (by decide : 2 ≠ 0), sub_zero, zero_mul, mul_zero] using
       (oscillatory_initial_value n hn)
-  have hlog' : Real.log (V x / V 0) - x ^ 2 ≤
-      Real.log ((g x / Y x) / A) / 2 + M := by
+  have hlog' : Real.log (V x / V 0) - x ^ 2 ≤ Real.log ((g x / Y x) / A) / 2 + M := by
     rw [Real.log_div (hV x hxx).ne' (hV 0 h0).ne',
       Real.log_div (div_pos (hg x hxx) (hY₀ x hxx)).ne' hApos.ne']
     change E x - E 0 ≤ M at hlog

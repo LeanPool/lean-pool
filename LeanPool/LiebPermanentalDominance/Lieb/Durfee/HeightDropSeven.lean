@@ -2056,13 +2056,12 @@ open scoped ComplexOrder
 /-- **Core positivity at `r = 6, q ∈ {8, 10}`**: for a tensor `a` on
 `(ℂ^q)^{⊗ s}` whose isotypic components lie in `(q^6)` and a symmetrized product `w`,
 `Φ_6(a, w) / 6^{\overline q} - Φ_{-q}(a, w) / (-q)^{\overline q} ≥ 0`. -/
-theorem core_nonneg_six_exc {n s : ℕ} (hq : n + 2 = 8 ∨ n + 2 = 10)
-    (a : (Fin s → Fin (n + 2)) → ℂ)
-    (ha : ∀ γ : Nat.Partition s, centralProj (d := n + 2) γ *ᵥ a ≠ 0 →
-      (YoungDiagram.ofPartition γ).colLen 0 ≤ 6 ∧ (YoungDiagram.ofPartition γ).rowLen 0 ≤ n + 2)
-    (w : (Fin (n + 2) → Fin (n + 2)) → ℂ) (hw : IsSymProdT w) :
-    0 ≤ mPhi a w (6 : ℂ) / ∏ k ∈ range (n + 2), ((6 : ℂ) + k) -
-      mPhi a w (-((n + 2 : ℕ) : ℂ)) / ∏ k ∈ range (n + 2), (-((n + 2 : ℕ) : ℂ) + k) := by
+theorem core_nonneg_six_exc {n s : ℕ} (hq : n + 2 = 8 ∨ n + 2 = 10) (a : (Fin s → Fin (n + 2)) →
+    ℂ) (ha : ∀ γ : Nat.Partition s, centralProj (d := n + 2) γ *ᵥ a ≠ 0 →
+    (YoungDiagram.ofPartition γ).colLen 0 ≤ 6 ∧ (YoungDiagram.ofPartition γ).rowLen 0 ≤ n + 2) (w
+    : (Fin (n + 2) → Fin (n + 2)) → ℂ) (hw : IsSymProdT w) : 0 ≤ mPhi a w (6 : ℂ) / ∏ k ∈ range (n
+    + 2), ((6 : ℂ) + k) - mPhi a w (-((n + 2 : ℕ) : ℂ)) / ∏ k ∈ range (n + 2), (-((n + 2 : ℕ) : ℂ)
+    + k) := by
   have hwS : IsSymT w := isSymT_of_isSymProdT hw
   rw [mPhi_eq_sum_centralProj a w hwS, mPhi_eq_sum_centralProj a w hwS,
     Finset.sum_div, Finset.sum_div, ← Finset.sum_sub_distrib]
@@ -2085,10 +2084,9 @@ theorem core_nonneg_six_exc {n s : ℕ} (hq : n + 2 = 8 ∨ n + 2 = 10)
   have hcpos : (0 : ℂ) ≤ c⁻¹ := by
     have : c⁻¹ = ((((n + 1).factorial : ℝ) ^ s)⁻¹ : ℝ) := by simp [c]
     rw [this]; exact Complex.zero_le_real.2 (by positivity)
-  have hH : ∀ z : ℂ, mPhi a' w z = c⁻¹ * ((-1) ^ (n + 2) * ∑ μ : Nat.Partition (s * (n + 1)),
-      ∑ ν : Nat.Partition (s * (n + 1) + (n + 2)),
-        skewContentProd (YoungDiagram.ofPartition μ) (YoungDiagram.ofPartition ν)
-          (1 - z - s - (n + 2)) * eigenW (dualTN a') w μ ν) := by
+  have hH : ∀ z : ℂ, mPhi a' w z = c⁻¹ * ((-1) ^ (n + 2) * ∑ μ : Nat.Partition (s * (n + 1)), ∑ ν
+      : Nat.Partition (s * (n + 1) + (n + 2)), skewContentProd (YoungDiagram.ofPartition μ)
+      (YoungDiagram.ofPartition ν) (1 - z - s - (n + 2)) * eigenW (dualTN a') w μ ν) := by
     intro z
     rw [eq_inv_mul_iff_mul_eq₀ hc, ← mPhi_eq_sum_eigenW _ w hwS]
     have h := mPhi_hodge a' w hwS z
@@ -2104,8 +2102,7 @@ theorem core_nonneg_six_exc {n s : ℕ} (hq : n + 2 = 8 ∨ n + 2 = 10)
   have hfpos : (0 : ℝ) < ((n + 2).factorial : ℝ) := by exact_mod_cast Nat.factorial_pos _
   have hX : mPhi a' w (6 : ℂ) / P6 - mPhi a' w (-((n + 2 : ℕ) : ℂ)) / Pq =
       c⁻¹ * ∑ μ : Nat.Partition (s * (n + 1)), ∑ ν : Nat.Partition (s * (n + 1) + (n + 2)),
-        eigenW (dualTN a') w μ ν *
-          ((-1) ^ (n + 2) * skewContentProd (YoungDiagram.ofPartition μ)
+        eigenW (dualTN a') w μ ν * ((-1) ^ (n + 2) * skewContentProd (YoungDiagram.ofPartition μ)
               (YoungDiagram.ofPartition ν) (1 - 6 - s - (n + 2)) / P6 -
             (-1) ^ (n + 2) * skewContentProd (YoungDiagram.ofPartition μ)
               (YoungDiagram.ofPartition ν) (1 - (-((n + 2 : ℕ) : ℂ)) - s - (n + 2)) / Pq) := by
@@ -2154,13 +2151,12 @@ theorem core_nonneg_six_exc {n s : ℕ} (hq : n + 2 = 8 ∨ n + 2 = 10)
       have := add_nonneg hrep hcorr
       simpa using this
     rw [hX, mSum_one_eq_eigenW a' w hwS, mSum_q_eq_eigenW a' w hwS]
-    have hcomb : c⁻¹ * (∑ μ, ∑ ν, eigenW (dualTN a') w μ ν *
-          ((-1) ^ (n + 2) * skewContentProd (YoungDiagram.ofPartition μ)
-              (YoungDiagram.ofPartition ν) (1 - 6 - s - (n + 2)) / P6 -
-            (-1) ^ (n + 2) * skewContentProd (YoungDiagram.ofPartition μ)
-              (YoungDiagram.ofPartition ν) (1 - (-((n + 2 : ℕ) : ℂ)) - s - (n + 2)) / Pq)) -
-        ((c⁻¹ * ∑ μ, ∑ ν, eigenW (dualTN a') w μ ν *
-          (if ((YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition μ).cells).card = n + 2
+    have hcomb : c⁻¹ * (∑ μ, ∑ ν, eigenW (dualTN a') w μ ν * ((-1) ^ (n + 2) * skewContentProd
+        (YoungDiagram.ofPartition μ) (YoungDiagram.ofPartition ν) (1 - 6 - s - (n + 2)) / P6 -
+        (-1) ^ (n + 2) * skewContentProd (YoungDiagram.ofPartition μ) (YoungDiagram.ofPartition ν)
+        (1 - (-((n + 2 : ℕ) : ℂ)) - s - (n + 2)) / Pq)) - ((c⁻¹ * ∑ μ, ∑ ν, eigenW (dualTN a') w μ
+        ν * (if ((YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition μ).cells).card = n
+        + 2
            then (∑ x ∈ (YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition μ).cells,
              ((s : ℂ) + (n + 2 : ℕ) - 1 - ((x.2 : ℂ) - x.1))) - ∑ i ∈ range (n + 2), (i : ℂ)
            else 0)) / (s : ℂ) -
@@ -2170,13 +2166,11 @@ theorem core_nonneg_six_exc {n s : ℕ} (hq : n + 2 = 8 ∨ n + 2 = 10)
              ((s : ℂ) - ((x.2 : ℂ) - x.1))
            else 0)) / (s.descFactorial (n + 2) : ℂ)) =
         c⁻¹ * ∑ μ : Nat.Partition (s * (n + 1)), ∑ ν : Nat.Partition (s * (n + 1) + (n + 2)),
-          eigenW (dualTN a') w μ ν *
-            (((-1) ^ (n + 2) * skewContentProd (YoungDiagram.ofPartition μ)
-                (YoungDiagram.ofPartition ν) (1 - 6 - s - (n + 2)) / P6 -
-              (-1) ^ (n + 2) * skewContentProd (YoungDiagram.ofPartition μ)
-                (YoungDiagram.ofPartition ν) (1 - (-((n + 2 : ℕ) : ℂ)) - s - (n + 2)) / Pq) -
-             (if ((YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition μ).cells).card =
-               n + 2
+          eigenW (dualTN a') w μ ν * (((-1) ^ (n + 2) * skewContentProd (YoungDiagram.ofPartition
+          μ) (YoungDiagram.ofPartition ν) (1 - 6 - s - (n + 2)) / P6 - (-1) ^ (n + 2) *
+          skewContentProd (YoungDiagram.ofPartition μ) (YoungDiagram.ofPartition ν) (1 - (-((n + 2
+          : ℕ) : ℂ)) - s - (n + 2)) / Pq) - (if ((YoungDiagram.ofPartition ν).cells \
+          (YoungDiagram.ofPartition μ).cells).card = n + 2
               then (∑ x ∈ (YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition μ).cells,
                 ((s : ℂ) + (n + 2 : ℕ) - 1 - ((x.2 : ℂ) - x.1))) - ∑ i ∈ range (n + 2), (i : ℂ)
               else 0) / (s : ℂ) +
@@ -2208,22 +2202,20 @@ theorem core_nonneg_six_exc {n s : ℕ} (hq : n + 2 = 8 ∨ n + 2 = 10)
         ((∏ x ∈ S, (1 - (s : ℝ) + ((x.2 : ℝ) - x.1)) : ℝ) : ℂ) := by
       rw [← skewContentProd_dual' _ _ s]; congr 1; push_cast; ring
     have hbr : ((-1) ^ (n + 2) * skewContentProd (YoungDiagram.ofPartition μ)
-          (YoungDiagram.ofPartition ν) (1 - 6 - s - (n + 2)) / P6 -
-        (-1) ^ (n + 2) * skewContentProd (YoungDiagram.ofPartition μ)
-          (YoungDiagram.ofPartition ν) (1 - (-((n + 2 : ℕ) : ℂ)) - s - (n + 2)) / Pq) -
-        (if S.card = n + 2
+        (YoungDiagram.ofPartition ν) (1 - 6 - s - (n + 2)) / P6 - (-1) ^ (n + 2) * skewContentProd
+        (YoungDiagram.ofPartition μ) (YoungDiagram.ofPartition ν) (1 - (-((n + 2 : ℕ) : ℂ)) - s -
+        (n + 2)) / Pq) - (if S.card = n + 2
          then (∑ x ∈ S, ((s : ℂ) + (n + 2 : ℕ) - 1 - ((x.2 : ℂ) - x.1))) - ∑ i ∈ range (n + 2),
            (i : ℂ)
          else 0) / (s : ℂ) +
         (if S.card = n + 2
          then ∏ x ∈ S, ((s : ℂ) - ((x.2 : ℂ) - x.1))
          else 0) / (s.descFactorial (n + 2) : ℂ) =
-        (((∏ x ∈ S, ((6 : ℝ) + s + (n + 2 : ℕ) - 1 - ((x.2 : ℝ) - x.1))) /
-            (∏ k ∈ range (n + 2), ((6 : ℝ) + k)) -
-          (∏ x ∈ S, (1 - (s : ℝ) + ((x.2 : ℝ) - x.1))) / ((n + 2).factorial : ℝ) -
-          ((∑ x ∈ S, ((s : ℝ) + (n + 2 : ℕ) - 1 - ((x.2 : ℝ) - x.1))) -
-            (∑ k ∈ range (n + 2), (k : ℝ))) / (s : ℝ) +
-          (∏ x ∈ S, ((s : ℝ) - ((x.2 : ℝ) - x.1))) / (s.descFactorial (n + 2) : ℝ) : ℝ) : ℂ) := by
+        (((∏ x ∈ S, ((6 : ℝ) + s + (n + 2 : ℕ) - 1 - ((x.2 : ℝ) - x.1))) / (∏ k ∈ range (n + 2),
+          ((6 : ℝ) + k)) - (∏ x ∈ S, (1 - (s : ℝ) + ((x.2 : ℝ) - x.1))) / ((n + 2).factorial : ℝ)
+          - ((∑ x ∈ S, ((s : ℝ) + (n + 2 : ℕ) - 1 - ((x.2 : ℝ) - x.1))) - (∑ k ∈ range (n + 2), (k
+          : ℝ))) / (s : ℝ) + (∏ x ∈ S, ((s : ℝ) - ((x.2 : ℝ) - x.1))) / (s.descFactorial (n + 2) :
+          ℝ) : ℝ) : ℂ) := by
       rw [h1, h2, hPq, hP6R, ite_eq_left hcard, ite_eq_left hcard]
       have hs1 : ((-1 : ℂ)) ^ (n + 2) ≠ 0 := pow_ne_zero _ (by norm_num)
       have hf : ((n + 2).factorial : ℂ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero _

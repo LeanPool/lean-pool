@@ -280,17 +280,14 @@ private theorem complementary_step_integral_tail_bound {h R a B : ℝ}
 integral of Adler–van Moerbeke, Proposition 7.1, `t<s`. The tail is controlled by
 the Krasikov estimate (7.8) and the geometric remainder (7.10), and the limit by
 `physical_airyContour_weighted_product_bound`. -/
-theorem tendsto_complementary_hermite_series
-    {u v d : ℝ} (hd : 0 < d) {x y clock : ℕ → ℝ}
-    (hx : Tendsto x atTop (𝓝 u)) (hy : Tendsto y atTop (𝓝 v))
-    (hc : Tendsto clock atTop (𝓝 d)) :
+theorem tendsto_complementary_hermite_series {u v d : ℝ} (hd : 0 < d) {x y clock : ℕ → ℝ}
+    (hx : Tendsto x atTop (𝓝 u)) (hy : Tendsto y atTop (𝓝 v)) (hc : Tendsto clock atTop (𝓝 d)) :
     let A := fun w : ℝ => (2*Real.pi)⁻¹ * ∫ s : ℝ,
       (Complex.exp ((1+(s : ℂ)*Complex.I)^3/3 - (w : ℂ)*(1+(s : ℂ)*Complex.I))).re;
     let f := fun (n j : ℕ) =>
       let h := (n : ℝ)^(-(1 : ℝ)/3);
-      -(Real.sqrt h * Real.exp (-clock n * ((j : ℝ)*h)) *
-        hermiteMode (n+j) (2*Real.sqrt n + Real.sqrt h*x n) *
-        hermiteMode (n+j) (2*Real.sqrt n + Real.sqrt h*y n));
+      -(Real.sqrt h * Real.exp (-clock n * ((j : ℝ)*h)) * hermiteMode (n+j) (2*Real.sqrt n +
+        Real.sqrt h*x n) * hermiteMode (n+j) (2*Real.sqrt n + Real.sqrt h*y n));
     let K := fun s : ℝ => Real.exp (d*s) * A (u+s) * A (v+s);
     (∀ w : ℝ, Integrable (fun s : ℝ =>
       (Complex.exp ((1+(s : ℂ)*Complex.I)^3/3 - (w : ℂ)*(1+(s : ℂ)*Complex.I))).re)) ∧
@@ -300,10 +297,8 @@ theorem tendsto_complementary_hermite_series
   intro A f K
   let h := fun n : ℕ => (n : ℝ)^(-(1 : ℝ)/3)
   let g := fun (n j : ℕ) => -(Real.exp (-clock n * (h n*(j : ℝ))) *
-      ((n : ℝ)^((1 : ℝ)/12) * hermiteMode (n+j)
-        (2*Real.sqrt n + (n : ℝ)^(-(1 : ℝ)/6)*x n)) *
-      ((n : ℝ)^((1 : ℝ)/12) * hermiteMode (n+j)
-        (2*Real.sqrt n + (n : ℝ)^(-(1 : ℝ)/6)*y n)))
+      ((n : ℝ)^((1 : ℝ)/12) * hermiteMode (n+j) (2*Real.sqrt n + (n : ℝ)^(-(1 : ℝ)/6)*x n)) *
+      ((n : ℝ)^((1 : ℝ)/12) * hermiteMode (n+j) (2*Real.sqrt n + (n : ℝ)^(-(1 : ℝ)/6)*y n)))
   let F := fun (n : ℕ) (z : ℝ) => g n ⌊z/h n⌋₊
   let G := fun z : ℝ => -K (-z)
   let a := d/2
@@ -314,14 +309,12 @@ theorem tendsto_complementary_hermite_series
   let q := fun n j => if j < L n then g n j else 0
   let P := fun n (z : ℝ) => q n ⌊z/h n⌋₊
   obtain ⟨C, hC, N, hmode⟩ := hermiteMode_krasikov_bound
-  have hclock : ∀ᶠ n in atTop, a ≤ clock n :=
-    (hc.eventually (Ioi_mem_nhds (show a < d by dsimp [a]; linarith))).mono
-      (fun _ hn => (Set.mem_Ioi.mp hn).le)
+  have hclock : ∀ᶠ n in atTop, a ≤ clock n := (hc.eventually (Ioi_mem_nhds (show a < d by dsimp
+    [a]; linarith))).mono (fun _ hn => (Set.mem_Ioi.mp hn).le)
   have hb : ∀ᶠ n in atTop, 1 ≤ n ∧ N ≤ n ∧ a ≤ clock n := by
     filter_upwards [eventually_ge_atTop (max 1 N), hclock] with n hn hc'
     exact ⟨(le_max_left _ _).trans hn, (le_max_right _ _).trans hn, hc'⟩
-  have hh (n : ℕ) (hn : 1 ≤ n) : 0 < h n :=
-    Real.rpow_pos_of_pos (Nat.cast_pos.mpr hn) _
+  have hh (n : ℕ) (hn : 1 ≤ n) : 0 < h n := Real.rpow_pos_of_pos (Nat.cast_pos.mpr hn) _
   -- Match the signed series with the positive weights used by the printed estimate.
   have hf (n j : ℕ) : |f n j| =
       |Real.sqrt (h n) * (Real.exp (-(j : ℝ) * (clock n * h n)) *
@@ -334,8 +327,7 @@ theorem tendsto_complementary_hermite_series
   have hs : ∀ᶠ n in atTop, Summable (fun j => |f n j|) := by
     filter_upwards [hb] with n hn
     simpa only [hf] using hermite_complementary_absolute_summable C hC.le N n
-      hn.1 hn.2.1 hmode (clock n * h n) (X n) (Y n)
-      (mul_pos (ha.trans_le hn.2.2) (hh n hn.1))
+      hn.1 hn.2.1 hmode (clock n * h n) (X n) (Y n) (mul_pos (ha.trans_le hn.2.2) (hh n hn.1))
   -- Use (7.10) at the exact logarithmic cutoff and at the moving clock.
   have hlog : Tendsto (fun n => ∑' j, |f n (j + L n)|) atTop (𝓝 0) := by
     simpa only [hf, L, h, one_mul, Nat.add_comm] using
@@ -373,8 +365,7 @@ theorem tendsto_complementary_hermite_series
       dsimp [h]
       rw [Real.sqrt_eq_rpow, ← Real.rpow_mul (Nat.cast_nonneg n)]
       congr 1; ring
-    have hweight : h n * (n : ℝ)^((1 : ℝ)/12) * (n : ℝ)^((1 : ℝ)/12) =
-        (n : ℝ)^(-(1 : ℝ)/6) := by
+    have hweight : h n * (n : ℝ)^((1 : ℝ)/12) * (n : ℝ)^((1 : ℝ)/12) = (n : ℝ)^(-(1 : ℝ)/6) := by
       dsimp [h]
       rw [← Real.rpow_add' (Nat.cast_nonneg n) (by norm_num),
         ← Real.rpow_add' (Nat.cast_nonneg n) (by norm_num)]
@@ -460,8 +451,7 @@ theorem tendsto_complementary_hermite_series
       filter_upwards [hb, hlogInf.eventually (eventually_gt_atTop (2*R))] with n hn hlarge
       apply setIntegral_congr_fun measurableSet_Icc
       intro z hz
-      have hj : ⌊z / h n⌋₊ < L n :=
-        Nat.lt_succ_of_le (Nat.floor_mono (div_le_div_of_nonneg_right
+      have hj : ⌊z / h n⌋₊ < L n := Nat.lt_succ_of_le (Nat.floor_mono (div_le_div_of_nonneg_right
           (hz.2.trans hlarge.le) (hh n hn.1).le))
       simp only [F, P, q, hj, ite_true]
     rw [Metric.tendsto_nhds] at hFRP

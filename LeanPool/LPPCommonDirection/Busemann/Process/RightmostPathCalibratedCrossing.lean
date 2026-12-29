@@ -24,84 +24,43 @@ namespace LPP.Busemann
 entry and exit, and with every noninitial collected vertex in the corridor.
 This composes the finite geometry of GRS, arXiv:1510.00860v1, Appendix A.4,
 lines 1616–1632, with the rightmost-prefix calibration. -/
-theorem exists_calibrated_rightmost_corridor_crossing
-    (ω' : Environment) (C D : Lattice → Lattice → ℝ)
-    (hD : isAdditive D) (hRecD : recoversEnvironment ω' D)
-    (m ell : ℕ) (hm : 0 < m) (hmell : m < ell)
-    (M1 M2 a1 a2 : ℤ) (hTop : (ell : ℤ) < M2)
-    (nL nM nU : ℕ)
-    (hNorthL : rightmostCocyclePath C 0 nL = (M1, M2))
-    (hNorthM : rightmostCocyclePath C (0, (m : ℤ)) nM = (a2, M2))
-    (hNorthU : rightmostCocyclePath C (0, (ell : ℤ)) nU = (a1, M2))
-    (hDisjointLM : ∀ r s : ℕ,
-      rightmostCocyclePath C 0 r ≠
-        rightmostCocyclePath C (0, (m : ℤ)) s)
-    (hDisjointMU : ∀ r s : ℕ,
-      rightmostCocyclePath C (0, (m : ℤ)) r ≠
-        rightmostCocyclePath C (0, (ell : ℤ)) s)
-    (hMiddleTail : ∀ r : ℕ,
-      rightmostCocyclePath D (a2, M2) r =
-        rightmostCocyclePath C (a2, M2) r)
-    (hLowerBarrier : ∀ r s : ℕ,
-      (rightmostCocyclePath D (rightmostCocyclePath C 0 r) s).2 ≤
-        (rightmostCocyclePath C (rightmostCocyclePath C 0 r) s).2)
-    (hUpperBarrier : ∀ r s : ℕ,
-      (rightmostCocyclePath C
-        (rightmostCocyclePath C (0, (ell : ℤ)) r) s).2 ≤
-      (rightmostCocyclePath D
-        (rightmostCocyclePath C (0, (ell : ℤ)) r) s).2)
-    (R : Finset Lattice)
-    (hR : ∀ z : Lattice, z ∈ R ↔
-      0 < z.1 ∧ z.2 < M2 ∧
-      ∃ n : ℕ, (n : ℤ) = z.1 + z.2 ∧
-        (rightmostCocyclePath C 0 n).2 < z.2 ∧
-        (n < ell ∨ z.2 <
-          (rightmostCocyclePath C (0, (ell : ℤ)) (n - ell)).2))
-    (v : Lattice)
-    (hOutside : v ∉ Set.Icc (0 : Lattice) (M1, M2))
-    (hWestOrSouth : v.1 ≤ 0 ∨ v.2 ≤ 0)
-    (N k : ℕ)
-    (hMeet : rightmostCocyclePath D v N =
-      rightmostCocyclePath D (a2, M2) k) :
-    ∃ entry exit : ℕ, ∃ j i : ℤ,
-      0 < entry ∧ entry < exit ∧ exit ≤ N ∧
-      0 < j ∧ j < (ell : ℤ) ∧
-      a1 < i ∧ i < M1 ∧ 0 < i ∧
-      rightmostCocyclePath D v entry = (0, j) ∧
-      rightmostCocyclePath D v (entry + 1) = (1, j) ∧
-      rightmostCocyclePath D v exit = (i, M2) ∧
-      (∀ t : ℕ, entry < t →
-        0 < (rightmostCocyclePath D v t).1) ∧
-      (∀ t : ℕ, t < exit →
-        (rightmostCocyclePath D v t).2 < M2) ∧
-      (∀ t : ℕ, entry < t → t < exit →
-        rightmostCocyclePath D v t ∈ R) ∧
-      ∃ p : LPPDifferentiability.Path (0, j)
-          (i.toNat, (M2 - j).toNat),
-        (∀ r : Fin (i.toNat + (M2 - j).toNat + 1),
-          p.vertex r = rightmostCocyclePath D v (entry + r.val)) ∧
-        (∀ r : Fin (i.toNat + (M2 - j).toNat),
-          D (p.vertex r.castSucc) (p.vertex r.succ) =
-            ω' (p.vertex r.castSucc)) ∧
-        (∀ r : Fin (i.toNat + (M2 - j).toNat), 0 < r.val →
-          p.vertex r.castSucc ∈ R) ∧
-        pathWeight ω' p = D (0, j) (i, M2) ∧
-        pathWeight ω' p =
-          lastPassage ω' (0, j) (i.toNat, (M2 - j).toNat) := by
+theorem exists_calibrated_rightmost_corridor_crossing (ω' : Environment) (C D : Lattice → Lattice
+    → ℝ) (hD : isAdditive D) (hRecD : recoversEnvironment ω' D) (m ell : ℕ) (hm : 0 < m) (hmell :
+    m < ell) (M1 M2 a1 a2 : ℤ) (hTop : (ell : ℤ) < M2) (nL nM nU : ℕ) (hNorthL :
+    rightmostCocyclePath C 0 nL = (M1, M2)) (hNorthM : rightmostCocyclePath C (0, (m : ℤ)) nM =
+    (a2, M2)) (hNorthU : rightmostCocyclePath C (0, (ell : ℤ)) nU = (a1, M2)) (hDisjointLM : ∀ r s
+    : ℕ, rightmostCocyclePath C 0 r ≠ rightmostCocyclePath C (0, (m : ℤ)) s) (hDisjointMU : ∀ r s
+    : ℕ, rightmostCocyclePath C (0, (m : ℤ)) r ≠ rightmostCocyclePath C (0, (ell : ℤ)) s)
+    (hMiddleTail : ∀ r : ℕ, rightmostCocyclePath D (a2, M2) r = rightmostCocyclePath C (a2, M2) r)
+    (hLowerBarrier : ∀ r s : ℕ, (rightmostCocyclePath D (rightmostCocyclePath C 0 r) s).2 ≤
+    (rightmostCocyclePath C (rightmostCocyclePath C 0 r) s).2) (hUpperBarrier : ∀ r s : ℕ,
+    (rightmostCocyclePath C (rightmostCocyclePath C (0, (ell : ℤ)) r) s).2 ≤ (rightmostCocyclePath
+    D (rightmostCocyclePath C (0, (ell : ℤ)) r) s).2) (R : Finset Lattice) (hR : ∀ z : Lattice, z
+    ∈ R ↔ 0 < z.1 ∧ z.2 < M2 ∧ ∃ n : ℕ, (n : ℤ) = z.1 + z.2 ∧ (rightmostCocyclePath C 0 n).2 < z.2
+    ∧ (n < ell ∨ z.2 < (rightmostCocyclePath C (0, (ell : ℤ)) (n - ell)).2)) (v : Lattice)
+    (hOutside : v ∉ Set.Icc (0 : Lattice) (M1, M2)) (hWestOrSouth : v.1 ≤ 0 ∨ v.2 ≤ 0) (N k : ℕ)
+    (hMeet : rightmostCocyclePath D v N = rightmostCocyclePath D (a2, M2) k) : ∃ entry exit : ℕ, ∃
+    j i : ℤ, 0 < entry ∧ entry < exit ∧ exit ≤ N ∧ 0 < j ∧ j < (ell : ℤ) ∧ a1 < i ∧ i < M1 ∧ 0 < i
+    ∧ rightmostCocyclePath D v entry = (0, j) ∧ rightmostCocyclePath D v (entry + 1) = (1, j) ∧
+    rightmostCocyclePath D v exit = (i, M2) ∧ (∀ t : ℕ, entry < t → 0 < (rightmostCocyclePath D v
+    t).1) ∧ (∀ t : ℕ, t < exit → (rightmostCocyclePath D v t).2 < M2) ∧ (∀ t : ℕ, entry < t → t <
+    exit → rightmostCocyclePath D v t ∈ R) ∧ ∃ p : LPPDifferentiability.Path (0, j) (i.toNat, (M2
+    - j).toNat), (∀ r : Fin (i.toNat + (M2 - j).toNat + 1), p.vertex r = rightmostCocyclePath D v
+    (entry + r.val)) ∧ (∀ r : Fin (i.toNat + (M2 - j).toNat), D (p.vertex r.castSucc) (p.vertex
+    r.succ) = ω' (p.vertex r.castSucc)) ∧ (∀ r : Fin (i.toNat + (M2 - j).toNat), 0 < r.val →
+    p.vertex r.castSucc ∈ R) ∧ pathWeight ω' p = D (0, j) (i, M2) ∧ pathWeight ω' p = lastPassage
+    ω' (0, j) (i.toNat, (M2 - j).toNat) := by
   obtain ⟨entry, exit, j, i, hEntryPos, hEntryExit, hExitN, hJPos, hJell,
       ha1i, hiM1, hiPos, hEntry, hNext, hExit, hAfterX, hBeforeY, hInside⟩ :=
     exists_rightmost_corridor_entry_exit C D m ell hm hmell M1 M2 a1 a2
       hTop nL nM nU hNorthL hNorthM hNorthU hDisjointLM hDisjointMU
-      hMiddleTail hLowerBarrier hUpperBarrier R hR v hOutside hWestOrSouth
-      N k hMeet
+      hMiddleTail hLowerBarrier hUpperBarrier R hR v hOutside hWestOrSouth N k hMeet
   let T := exit - entry
   have hEntryAddT : entry + T = exit := by dsimp [T]; omega
-  have hRestart (r : ℕ) :
-      rightmostCocyclePath D (0, j) r =
+  have hRestart (r : ℕ) : rightmostCocyclePath D (0, j) r =
         rightmostCocyclePath D v (entry + r) := by
     rw [← hEntry]
-    change (rightmostCocycleSuccessor D)^[r]
-        ((rightmostCocycleSuccessor D)^[entry] v) =
+    change (rightmostCocycleSuccessor D)^[r] ((rightmostCocycleSuccessor D)^[entry] v) =
       (rightmostCocycleSuccessor D)^[entry + r] v
     rw [Nat.add_comm entry r, Function.iterate_add_apply]
   obtain ⟨q, hTrace, hPotential, hMaximum⟩ :=
@@ -117,16 +76,14 @@ theorem exists_calibrated_rightmost_corridor_crossing
     have hlen := Nat.add_sub_of_le hKle
     omega
   let lastIndex : Fin (oldN + 1) := ⟨T, hLastBound⟩
-  have hTraceEnd : q.2.vertex lastIndex =
-      rightmostCocyclePath D (0, j) T := by
+  have hTraceEnd : q.2.vertex lastIndex = rightmostCocyclePath D (0, j) T := by
     have ht := hTrace T (by have hlen := Nat.add_sub_of_le hKle; omega)
     simpa only [lastIndex] using ht
   have hFinLast : lastIndex = Fin.last oldN := by
     apply Fin.ext
     simp only [Fin.val_last, lastIndex]
     exact hOldN.symm
-  have hFinish : q.2.vertex lastIndex =
-      (0, j) + ((q.1.val : ℤ), ((T - q.1.val : ℕ) : ℤ)) := by
+  have hFinish : q.2.vertex lastIndex = (0, j) + ((q.1.val : ℤ), ((T - q.1.val : ℕ) : ℤ)) := by
     have hf := congrArg q.2.vertex hFinLast
     rw [q.2.finish] at hf
     simpa only [lastIndex] using hf
@@ -136,8 +93,7 @@ theorem exists_calibrated_rightmost_corridor_crossing
       _ = rightmostCocyclePath D v (entry + T) := hRestart T
       _ = rightmostCocyclePath D v exit := by rw [← hEntryAddT]
       _ = (i, M2) := hExit
-  have hPoint :
-      (0, j) + ((q.1.val : ℤ), ((T - q.1.val : ℕ) : ℤ)) = (i, M2) :=
+  have hPoint : (0, j) + ((q.1.val : ℤ), ((T - q.1.val : ℕ) : ℤ)) = (i, M2) :=
     hFinish.symm.trans hPrefixEnd
   have hX : (q.1.val : ℤ) = i := by
     simpa only [Prod.fst_add, zero_add] using congrArg Prod.fst hPoint
@@ -150,8 +106,7 @@ theorem exists_calibrated_rightmost_corridor_crossing
   have hKRestInt : ((T - q.1.val : ℕ) : ℤ) = M2 - j := by omega
   have hKRest : T - q.1.val = (M2 - j).toNat := by
     apply Int.ofNat.inj
-    have hRestCast : ((M2 - j).toNat : ℤ) = M2 - j :=
-      Int.toNat_of_nonneg (by omega)
+    have hRestCast : ((M2 - j).toNat : ℤ) = M2 - j := Int.toNat_of_nonneg (by omega)
     exact hKRestInt.trans hRestCast.symm
   have hNewN : newN = T := by
     dsimp [newN]
@@ -163,13 +118,11 @@ theorem exists_calibrated_rightmost_corridor_crossing
       Fin.cast hIndexSucc.symm r.succ = (Fin.cast hIndex.symm r).succ := by
     apply Fin.ext
     simp only [Fin.val_cast, Fin.val_succ]
-  have hCastCastSucc (r : Fin newN) :
-      Fin.cast hIndexSucc.symm r.castSucc =
+  have hCastCastSucc (r : Fin newN) : Fin.cast hIndexSucc.symm r.castSucc =
         (Fin.cast hIndex.symm r).castSucc := by
     apply Fin.ext
     simp only [Fin.val_cast, Fin.val_castSucc]
-  have hCastLast (r : Fin (newN + 1)) :
-      Fin.cast hIndexSucc.symm r = ⟨r.val, by omega⟩ := by
+  have hCastLast (r : Fin (newN + 1)) : Fin.cast hIndexSucc.symm r = ⟨r.val, by omega⟩ := by
     apply Fin.ext
     simp only [Fin.val_cast]
   let p : LPPDifferentiability.Path (0, j) (i.toNat, (M2 - j).toNat) := {
@@ -184,8 +137,7 @@ theorem exists_calibrated_rightmost_corridor_crossing
     finish := by
       change q.2.vertex (Fin.cast hIndexSucc.symm (Fin.last newN)) =
         (0, j) + ((i.toNat : ℤ), ((M2 - j).toNat : ℤ))
-      have hLast :
-          Fin.cast hIndexSucc.symm (Fin.last newN) = Fin.last oldN := by
+      have hLast : Fin.cast hIndexSucc.symm (Fin.last newN) = Fin.last oldN := by
         apply Fin.ext
         simp only [Fin.val_cast, Fin.val_last]
         exact hIndex.symm
@@ -202,27 +154,22 @@ theorem exists_calibrated_rightmost_corridor_crossing
   }
   have hPathTrace (r : Fin (newN + 1)) :
       p.vertex r = rightmostCocyclePath D v (entry + r.val) := by
-    change q.2.vertex (Fin.cast hIndexSucc.symm r) =
-      rightmostCocyclePath D v (entry + r.val)
+    change q.2.vertex (Fin.cast hIndexSucc.symm r) = rightmostCocyclePath D v (entry + r.val)
     have hrBound : r.val < oldN + 1 := by omega
     have hrTrace : r.val < q.1.val + (T - q.1.val) + 1 := by
       simpa only [oldN] using hrBound
     rw [hCastLast r]
     calc
-      q.2.vertex ⟨r.val, hrBound⟩ =
-          rightmostCocyclePath D (0, j) r.val := hTrace r.val hrTrace
+      q.2.vertex ⟨r.val, hrBound⟩ = rightmostCocyclePath D (0, j) r.val := hTrace r.val hrTrace
       _ = rightmostCocyclePath D v (entry + r.val) := hRestart r.val
-  have hIterateStep (n : ℕ) :
-      rightmostCocyclePath D v (n + 1) =
+  have hIterateStep (n : ℕ) : rightmostCocyclePath D v (n + 1) =
         rightmostCocycleSuccessor D (rightmostCocyclePath D v n) := by
     simp only [rightmostCocyclePath, Function.iterate_succ_apply']
   have hCalibratedEdge (r : Fin newN) :
       D (p.vertex r.castSucc) (p.vertex r.succ) = ω' (p.vertex r.castSucc) := by
     calc
-      D (p.vertex r.castSucc) (p.vertex r.succ) =
-          D (rightmostCocyclePath D v (entry + r.val))
-            (rightmostCocycleSuccessor D
-              (rightmostCocyclePath D v (entry + r.val))) := by
+      D (p.vertex r.castSucc) (p.vertex r.succ) = D (rightmostCocyclePath D v (entry + r.val))
+            (rightmostCocycleSuccessor D (rightmostCocyclePath D v (entry + r.val))) := by
         rw [hPathTrace r.castSucc, hPathTrace r.succ]
         have hStartIndex : entry + r.castSucc.val = entry + r.val := by rfl
         have hEndIndex : entry + r.succ.val = entry + r.val + 1 := by
@@ -233,8 +180,7 @@ theorem exists_calibrated_rightmost_corridor_crossing
       _ = ω' (p.vertex r.castSucc) := by
         have ht := congrArg ω' (hPathTrace r.castSucc)
         simpa only [Fin.val_castSucc] using ht.symm
-  have hCollectedInside (r : Fin newN) (hr : 0 < r.val) :
-      p.vertex r.castSucc ∈ R := by
+  have hCollectedInside (r : Fin newN) (hr : 0 < r.val) : p.vertex r.castSucc ∈ R := by
     rw [hPathTrace r.castSucc]
     have hrltT : r.val < T := by
       calc
@@ -265,7 +211,6 @@ theorem exists_calibrated_rightmost_corridor_crossing
       pathWeight ω' p = pathWeight ω' q.2 := hPathWeight
       _ = lastPassage ω' (0, j) (q.1.val, T - q.1.val) := hMaximum
       _ = lastPassage ω' (0, j) (i.toNat, (M2 - j).toNat) := by
-        rw [show (q.1.val, T - q.1.val) =
-          (i.toNat, (M2 - j).toNat) from Prod.ext hKValue hKRest]
+        rw [show (q.1.val, T - q.1.val) = (i.toNat, (M2 - j).toNat) from Prod.ext hKValue hKRest]
 
 end LPP.Busemann

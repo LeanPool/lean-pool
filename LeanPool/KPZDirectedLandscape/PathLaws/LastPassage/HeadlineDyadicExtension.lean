@@ -286,36 +286,24 @@ The conditional inputs are `clipped_mesh_uniform_two_point_of_tendsto` from
 DL-PROVE-HL-CHAINING and `compactEdgeSlab_endpoints` from
 DL-PROVE-HL-EDGE-READOUT. -/
 theorem exists_continuumDyadicExtension_of_edge_bounds_of_deps
-    (h_clipped_mesh_uniform_two_point_of_tendsto :
-      ∀ (o x y : Fin 4 → ℝ) (b : Fin 4 → ℤ) (L p : Fin 4 → ℕ)
-    (K : ℤ) (H : ℝ) (F : (Fin 4 → ℝ) → ℝ) (S : Fin 4 → Set ℝ)
-    (_hp : ∀ j, p j = 2 ∨ p j = 3)
-    (_hb : ∀ j, b j ≤ (p j : ℤ) * K)
-    (_hx : (∀ j, (o) j ≤ (x) j ∧ (x) j - (o) j ≤ ((L) j : ℝ) * (2 : ℝ) ^ (b) j)) (_hy : (∀ j, (o) j
-      ≤ (y) j ∧ (y) j - (o) j ≤ ((L) j : ℝ) * (2 : ℝ) ^ (b) j))
-    (_hxS : ∀ j, x j ∈ S j) (_hyS : ∀ j, y j ∈ S j)
-    (_hclose : ∀ j, |y j - x j| ≤ (2 : ℝ) ^ b j)
-    (_hH : 0 ≤ H)
-    (_hlim : ∀ (z : Fin 4 → ℝ), (∀ j, (o) j ≤ (z) j ∧ (z) j - (o) j ≤ ((L) j : ℝ) * (2 : ℝ) ^ (b) j)
-      →
-      (∀ j, z j ∈ S j) → ∀ i : Fin 4,
-      Tendsto (fun n : ℕ => F ((fun coordPoint => (o) coordPoint + (2 : ℝ) ^ (b) coordPoint * (((fun
-        coordFloors => (⌊((2 : ℝ) ^ (clippedSubdivisionExponent (((((p)) (coordFloors) : ℤ) * ((K))
-        - ((b)) (coordFloors)).toNat)
+    (h_clipped_mesh_uniform_two_point_of_tendsto : ∀ (o x y : Fin 4 → ℝ) (b : Fin 4 → ℤ) (L p :
+    Fin 4 → ℕ) (K : ℤ) (H : ℝ) (F : (Fin 4 → ℝ) → ℝ) (S : Fin 4 → Set ℝ) (_hp : ∀ j, p j = 2 ∨ p j
+    = 3) (_hb : ∀ j, b j ≤ (p j : ℤ) * K) (_hx : (∀ j, (o) j ≤ (x) j ∧ (x) j - (o) j ≤ ((L) j : ℝ)
+    * (2 : ℝ) ^ (b) j)) (_hy : (∀ j, (o) j ≤ (y) j ∧ (y) j - (o) j ≤ ((L) j : ℝ) * (2 : ℝ) ^ (b)
+    j)) (_hxS : ∀ j, x j ∈ S j) (_hyS : ∀ j, y j ∈ S j) (_hclose : ∀ j, |y j - x j| ≤ (2 : ℝ) ^ b
+    j) (_hH : 0 ≤ H) (_hlim : ∀ (z : Fin 4 → ℝ), (∀ j, (o) j ≤ (z) j ∧ (z) j - (o) j ≤ ((L) j : ℝ)
+    * (2 : ℝ) ^ (b) j) → (∀ j, z j ∈ S j) → ∀ i : Fin 4, Tendsto (fun n : ℕ => F ((fun coordPoint
+    => (o) coordPoint + (2 : ℝ) ^ (b) coordPoint * (((fun coordFloors => (⌊((2 : ℝ) ^
+    (clippedSubdivisionExponent (((((p)) (coordFloors) : ℤ) * ((K)) - ((b)) (coordFloors)).toNat)
     ((if (coordFloors) = ((i)) then 1 else 2) * ((p)) (coordFloors)) ((n))) / (2 : ℝ) ^ (b)
-      coordFloors) *
-    ((z) coordFloors - (o) coordFloors)⌋ : ℤ).toNat)) coordPoint : ℝ) / 2 ^
-      (clippedSubdivisionExponent (((((p)) (coordPoint) : ℤ) * ((K)) - ((b)) (coordPoint)).toNat)
-    ((if (coordPoint) = ((i)) then 1 else 2) * ((p)) (coordPoint)) ((n))))))
-        atTop (𝓝 (F z)))
-    (_he : ∀ (i : Fin 4) (n : ℕ) (j : Fin 4)
-        (v : AnisotropicGridVertex (fun coordWidths => (L) coordWidths * 2 ^
-          (clippedSubdivisionExponent (((((p)) (coordWidths) : ℤ) * ((K)) - ((b))
-          (coordWidths)).toNat)
-    ((if (coordWidths) = ((i)) then 1 else 2) * ((p)) (coordWidths)) ((n))))),
-      (j, v) ∈ anisotropicPositiveEdgeFamily (fun coordWidths => (L) coordWidths * 2 ^
-        (clippedSubdivisionExponent (((((p)) (coordWidths) : ℤ) * ((K)) - ((b))
-        (coordWidths)).toNat)
+    coordFloors) * ((z) coordFloors - (o) coordFloors)⌋ : ℤ).toNat)) coordPoint : ℝ) / 2 ^
+    (clippedSubdivisionExponent (((((p)) (coordPoint) : ℤ) * ((K)) - ((b)) (coordPoint)).toNat)
+    ((if (coordPoint) = ((i)) then 1 else 2) * ((p)) (coordPoint)) ((n)))))) atTop (𝓝 (F z))) (_he
+    : ∀ (i : Fin 4) (n : ℕ) (j : Fin 4) (v : AnisotropicGridVertex (fun coordWidths => (L)
+    coordWidths * 2 ^ (clippedSubdivisionExponent (((((p)) (coordWidths) : ℤ) * ((K)) - ((b))
+    (coordWidths)).toNat) ((if (coordWidths) = ((i)) then 1 else 2) * ((p)) (coordWidths))
+    ((n))))), (j, v) ∈ anisotropicPositiveEdgeFamily (fun coordWidths => (L) coordWidths * 2 ^
+    (clippedSubdivisionExponent (((((p)) (coordWidths) : ℤ) * ((K)) - ((b)) (coordWidths)).toNat)
     ((if (coordWidths) = ((i)) then 1 else 2) * ((p)) (coordWidths)) ((n)))) →
       |F ((fun coordPoint => (o) coordPoint + (2 : ℝ) ^ (b) coordPoint * ((
         anisotropicReplaceCoordinate (fun l => (v l : ℕ)) j ((v j : ℕ) + 1)) coordPoint : ℝ) / 2 ^
@@ -329,14 +317,11 @@ theorem exists_continuumDyadicExtension_of_edge_bounds_of_deps
         H * ((2 : ℝ) ^ b j / 2 ^ (clippedSubdivisionExponent ((((p) (j) : ℤ) * (K) - (b) (j)).toNat)
     ((if (j) = (i) then 1 else 2) * (p) (j)) (n))) ^ (1 / (p j : ℝ)) *
           ((n : ℝ) + 1) ^ (1 - 1 / (p j : ℝ))),
-    |F x - F y| ≤
-      2 * (504 * (∑' k : ℕ, ((k : ℝ) + 1) * (1 / 2 : ℝ) ^ k) + 1) * H *
+    |F x - F y| ≤ 2 * (504 * (∑' k : ℕ, ((k : ℝ) + 1) * (1 / 2 : ℝ) ^ k) + 1) * H *
       ∑ j : Fin 4, if x j = y j then 0 else
         |y j - x j| ^ (1 / (p j : ℝ)) *
-        (Real.log (2 * ((2 : ℝ) ^ K) ^ p j / |y j - x j|) / Real.log 2) ^
-          (1 - 1 / (p j : ℝ)))
-    (h_compactEdgeSlab_endpoints :
-      ∀ (B : CompactModulusDyadicBox) (K : ℤ)
+        (Real.log (2 * ((2 : ℝ) ^ K) ^ p j / |y j - x j|) / Real.log 2) ^ (1 - 1 / (p j : ℝ)))
+    (h_compactEdgeSlab_endpoints : ∀ (B : CompactModulusDyadicBox) (K : ℤ)
     (hK : ∀ j, compactEdgeBaseExponent B j ≤ (compactEdgePower j : ℤ) * K)
     (i : Fin 4) (n : ℕ) (e : compactEdgeFamily B K i n) (upper : Bool),
     let p := if upper then compactEdgeUpperVertex B K i n e
@@ -349,23 +334,18 @@ theorem exists_continuumDyadicExtension_of_edge_bounds_of_deps
       Real.sqrt B.H ≤ (2 : ℝ) ^ K ∧ (2 : ℝ) ^ K ≤ 4 * Real.sqrt B.b ∧
       ∃ A : DyadicLandscape → ℝ, Measurable A ∧ (∀ f, 0 ≤ A f) ∧
         (∀ᵐ f ∂(P).toMeasure, (∀ (i : Fin 4) (n : ℕ) (e : compactEdgeFamily (B) (K) i n),
-    compactEdgeIncrement (B) (K) (hK) i n e (f) ≤
-      (A (f)) * (compactEdgeMesh (B) (K) i e.1.1 n) ^
-        (if e.1.1.val < 2 then (1 : ℝ) / 2 else (1 : ℝ) / 3) *
-        ((n : ℝ) + 1) ^
-          (1 / (if e.1.1.val < 2 then (2 : ℝ) else (3 : ℝ) / 2)))) ∧
-        ∀ m : ℝ, 0 < m → (P).toMeasure.real {f | m < A f} ≤
-          C * B.b ^ 10 * B.ε⁻¹ ^ 6 * Real.exp (-D * m ^ ((3 : ℝ) / 2)))) :
-    ∃ G : DyadicLandscape → Field, Measurable G ∧
-      ∀ᵐ f ∂P.toMeasure, (∀ I : DyadicInterval, continuumLandscapeSlab I.1.1.1 I.1.2.1 I.2 (G f)
-        = (f) I) := by
+    compactEdgeIncrement (B) (K) (hK) i n e (f) ≤ (A (f)) * (compactEdgeMesh (B) (K) i e.1.1 n) ^
+        (if e.1.1.val < 2 then (1 : ℝ) / 2 else (1 : ℝ) / 3) * ((n : ℝ) + 1) ^ (1 / (if e.1.1.val
+        < 2 then (2 : ℝ) else (3 : ℝ) / 2)))) ∧ ∀ m : ℝ, 0 < m → (P).toMeasure.real {f | m < A f}
+        ≤ C * B.b ^ 10 * B.ε⁻¹ ^ 6 * Real.exp (-D * m ^ ((3 : ℝ) / 2)))) :
+    ∃ G : DyadicLandscape → Field, Measurable G ∧ ∀ᵐ f ∂P.toMeasure, (∀ I : DyadicInterval,
+      continuumLandscapeSlab I.1.1.1 I.1.2.1 I.2 (G f) = (f) I) := by
   classical
   apply exists_measurable_continuumDyadicExtension P
   obtain ⟨C, D, _, _, hboxes⟩ := hEdges
   -- Choose all the exhaustion boxes and their scale and random edge constants.
   choose B hb hε using fun m : ℕ =>
-    exists_compactModulusDyadicBox ((2 : ℝ) ^ (m + 2)) (((2 : ℝ) ^ (m + 2))⁻¹)
-      (by simpa using
+    exists_compactModulusDyadicBox ((2 : ℝ) ^ (m + 2)) (((2 : ℝ) ^ (m + 2))⁻¹) (by simpa using
         (pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 2) (show 1 ≤ m + 2 by omega)))
       (by positivity) (inv_le_one_of_one_le₀ (one_le_pow₀ (by norm_num)))
   choose K hK _ _ A _ hA hEdge _ using fun m => hboxes (B m)
@@ -391,13 +371,11 @@ theorem exists_continuumDyadicExtension_of_edge_bounds_of_deps
   have hpower (j : Fin 4) : compactEdgePower j = 2 ∨ compactEdgePower j = 3 := by
     fin_cases j <;> decide
   -- On each target grid the signed-origin projections eventually fix the whole point.
-  have hlim (z : Fin 4 → ℝ) (hz : ∀ j, compactModulusBoxOrigin (B m) j ≤ z j)
-      (hzS : ∀ j, z j ∈ S j) (i : Fin 4) :
-      Tendsto (fun n : ℕ => F (fun j => compactModulusBoxOrigin (B m) j +
-        (2 : ℝ) ^ compactEdgeBaseExponent (B m) j *
-          ((⌊(2 : ℝ) ^ Depth[B m,K m,i,n,j] / (2 : ℝ) ^ compactEdgeBaseExponent (B m) j *
-            (z j - compactModulusBoxOrigin (B m) j)⌋ : ℤ).toNat : ℝ) /
-          2 ^ Depth[B m,K m,i,n,j])) atTop (𝓝 (F z)) := by
+  have hlim (z : Fin 4 → ℝ) (hz : ∀ j, compactModulusBoxOrigin (B m) j ≤ z j) (hzS : ∀ j, z j ∈ S
+      j) (i : Fin 4) : Tendsto (fun n : ℕ => F (fun j => compactModulusBoxOrigin (B m) j + (2 : ℝ)
+      ^ compactEdgeBaseExponent (B m) j * ((⌊(2 : ℝ) ^ Depth[B m,K m,i,n,j] / (2 : ℝ) ^
+      compactEdgeBaseExponent (B m) j * (z j - compactModulusBoxOrigin (B m) j)⌋ : ℤ).toNat : ℝ) /
+      2 ^ Depth[B m,K m,i,n,j])) atTop (𝓝 (F z)) := by
     apply tendsto_const_nhds.congr'
     filter_upwards [compactBox_floor_eventually_eq (B m) (K m) hz hzS i] with n hn
     exact (congrArg F hn).symm
@@ -429,8 +407,7 @@ theorem exists_continuumDyadicExtension_of_edge_bounds_of_deps
     have hsmall := (scalar_modulus_tendsto_zero
       (2 * ((2 : ℝ) ^ K m) ^ compactEdgePower j) _ _ (by positivity) hα hγ).const_mul W
     rw [mul_zero] at hsmall
-    obtain ⟨δ, hδ, hbound⟩ :=
-      Metric.tendsto_nhdsWithin_nhds.mp hsmall (ε / 8) (by positivity)
+    obtain ⟨δ, hδ, hbound⟩ := Metric.tendsto_nhdsWithin_nhds.mp hsmall (ε / 8) (by positivity)
     refine ⟨δ, hδ, fun r hr hlt => ?_⟩
     have hdist : dist r 0 < δ := by rwa [Real.dist_eq, sub_zero, abs_of_pos hr]
     have hh := hbound hr hdist
@@ -473,8 +450,7 @@ theorem exists_continuumDyadicExtension_of_edge_bounds_of_deps
       simpa only [compactEdgeOffset, compactEdgeRate_eq] using hlim z (fun j => (hz j).1) hzS i)
     (by
       intro i n
-      have hwidth : (fun j => compactModulusBoxWidth (B m) j *
-          2 ^ clippedSubdivisionExponent
+      have hwidth : (fun j => compactModulusBoxWidth (B m) j * 2 ^ clippedSubdivisionExponent
             (((compactEdgePower j : ℤ) * K m - compactEdgeBaseExponent (B m) j).toNat)
             ((if j = i then 1 else 2) * compactEdgePower j) n) =
           compactEdgeGridWidth (B m) (K m) i n := by
@@ -503,8 +479,7 @@ theorem exists_continuumDyadicExtension_of_edge_bounds_of_deps
             ((hcoord j).trans_le ((hρj j).trans (min_le_left _ _)))).le
       _ = ε / 2 := by simp; ring
   -- Subtract the correction before transferring the dyadic estimate to the rational core.
-  have hvalue (v : DyadicSpatialCore) :
-      f v.2 (v.1.1, v.1.2) =
+  have hvalue (v : DyadicSpatialCore) : f v.2 (v.1.1, v.1.2) =
         F (dyadicSpatialCorePoint v).1 - Parabola[(dyadicSpatialCorePoint v).1] := by
     rw [hF _ v.2]
     · simp [dyadicStationary, dyadicSpatialCorePoint_val]

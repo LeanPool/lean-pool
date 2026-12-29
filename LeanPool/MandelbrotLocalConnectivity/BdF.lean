@@ -349,29 +349,25 @@ private lemma ret_differentiableOn (p : ℕ) (c : ℂ) (U : Set ℂ) :
   exact (Polynomial.differentiable _).differentiableOn
 
 /-- **[Jas26a, Proposition 8.5]**, with the limit `g` of the returns in the slice of the chart. -/
-lemma prop85 (hb : 0 < b) (hD : 0 < D) (hθ : θ < 1) (A8 : Lit8At T y) (N8 : New8 T b D θ)
-    (X : Chart y b (D ^ 2 / b ^ 2) (b ^ 2 / D ^ 2) θ) (w : ℕ → List T.P) (i : ℕ → T.P) (hi : ∀ n,
-        ¬ T.satellite (i n))
-    (c : ℕ → ℂ) (hc : ∀ n, c n ∈ closure (OO X L (per T (w n) (i n)) (cen T (w n) (i n))))
-    (hΨ : Tendsto (fun n => X.Ψ (hR (per T (w n) (i n)) X.U (c n))) atTop (𝓝 0)) :
-    ∃ (φ : ℕ → ℕ) (g : Tan X.U) (S : ℕ → Co) (s : Co), StrictMono φ ∧ g ∈ closedBall X.h₀ X.r ∧
-        X.Ψ g = 0 ∧
-      Tendsto (fun n => hR (per T (w (φ n)) (i (φ n))) X.U (c (φ n))) atTop (𝓝 g) ∧
-      (∀ n, S n ∈ BoxD b D θ) ∧ s ∈ BoxD b D θ ∧ Tendsto S atTop (𝓝 s) ∧ Cls y (G s) (src s) ∧
-      Kf (G s) (src s) = Kf (fn g) (cs (fn g) X.U X.Q) ∧
-      thickening (b / 2 * diam (Kf (fn g) (cs (fn g) X.U X.Q))) (Kf (fn g) (cs (fn g) X.U X.Q))
-          ⊆ src s ∧
-      ∀ n, Rep (per T (w (φ n)) (i (φ n))) (c (φ n)) (cen T (w (φ n)) (i (φ n))) (S n) := by
+lemma prop85 (hb : 0 < b) (hD : 0 < D) (hθ : θ < 1) (A8 : Lit8At T y) (N8 : New8 T b D θ) (X :
+    Chart y b (D ^ 2 / b ^ 2) (b ^ 2 / D ^ 2) θ) (w : ℕ → List T.P) (i : ℕ → T.P) (hi : ∀ n, ¬
+    T.satellite (i n)) (c : ℕ → ℂ) (hc : ∀ n, c n ∈ closure (OO X L (per T (w n) (i n)) (cen T (w
+    n) (i n)))) (hΨ : Tendsto (fun n => X.Ψ (hR (per T (w n) (i n)) X.U (c n))) atTop (𝓝 0)) : ∃
+    (φ : ℕ → ℕ) (g : Tan X.U) (S : ℕ → Co) (s : Co), StrictMono φ ∧ g ∈ closedBall X.h₀ X.r ∧ X.Ψ
+    g = 0 ∧ Tendsto (fun n => hR (per T (w (φ n)) (i (φ n))) X.U (c (φ n))) atTop (𝓝 g) ∧ (∀ n, S
+    n ∈ BoxD b D θ) ∧ s ∈ BoxD b D θ ∧ Tendsto S atTop (𝓝 s) ∧ Cls y (G s) (src s) ∧ Kf (G s) (src
+    s) = Kf (fn g) (cs (fn g) X.U X.Q) ∧ thickening (b / 2 * diam (Kf (fn g) (cs (fn g) X.U X.Q)))
+    (Kf (fn g) (cs (fn g) X.U X.Q)) ⊆ src s ∧ ∀ n, Rep (per T (w (φ n)) (i (φ n))) (c (φ n)) (cen
+    T (w (φ n)) (i (φ n))) (S n) := by
   have hW : ∀ n, Weak X L (per T (w n) (i n)) (cen T (w n) (i n)) (c n) := fun n =>
       weak_of_closure X (A8.three_le (w := w n) (hi n)) (hc n)
   have hδ : 0 < b ^ 2 / D ^ 2 := by positivity
   -- the limit in the slice
-  obtain ⟨g, φ₁, hφ₁, hg⟩ := montel (U := X.U) (Up := X.Up) X.E.openU X.E.bdd X.zeroU X.openUp X.UUp
-    (g := fun n => Ret (per T (w n) (i n)) (c n)) (B := L / 2)
-    (fun n => ret_differentiableOn (per T (w n) (i n)) (c n) _)
-    (fun n z hz => (hW n).bd z (subset_closure hz))
-    (h := fun n => hR (per T (w n) (i n)) X.U (c n))
-    (fun n z hz => fn_hR (by have := A8.three_le (w := w n) (hi n); omega) X.E.bdd (hW n).A0 hz)
+  obtain ⟨g, φ₁, hφ₁, hg⟩ := montel (U := X.U) (Up := X.Up) X.E.openU X.E.bdd X.zeroU X.openUp
+    X.UUp (g := fun n => Ret (per T (w n) (i n)) (c n)) (B := L / 2) (fun n =>
+    ret_differentiableOn (per T (w n) (i n)) (c n) _) (fun n z hz => (hW n).bd z (subset_closure
+    hz)) (h := fun n => hR (per T (w n) (i n)) X.U (c n)) (fun n z hz => fn_hR (by have :=
+    A8.three_le (w := w n) (hi n); omega) X.E.bdd (hW n).A0 hz)
   have hgb : g ∈ closedBall X.h₀ X.r := isClosed_closedBall.mem_of_tendsto hg
     (Eventually.of_forall fun n => mem_closedBall_iff_norm.2 (hW _).near)
   have hgW := X.ballW hgb
@@ -425,17 +421,14 @@ lemma prop85 (hb : 0 < b) (hD : 0 < D) (hθ : θ < 1) (A8 : Lit8At T y) (N8 : Ne
     hh.eventually (X.E.cs_lower q2 q3 (q7 q5) q8)
   obtain ⟨n₀, hn₀⟩ := eventually_atTop.1 (ev1.and ev2)
   -- apply Proposition 7.4
-  have h74 := N8.prop74 (fun n => w (φ₁ (n + n₀))) (fun n => i (φ₁ (n + n₀))) (fun n => hi _)
-      (fun n => C (n + n₀))
-    (fun n => pre (A (P (n + n₀)) (C (n + n₀))) (cs (fn (h (n + n₀))) X.U X.Q)) (fun n => pre (A
-        (P (n + n₀)) (C (n + n₀))) X.Q)
-    (fun n => (hWk _).lt) (fun n => (hWk _).adm) (fun n => (hWk _).link) (fun n => hzp0 _)
-        (sc β (fn g)) (pre β S₀)
-    (pre β X.Q) (pre β O₁) (hql.sc hβ0) (by rw [Kf_sc hβ0]; simpa [pre] using hcls.1)
-    (by rw [Kf_sc hβ0, pre_eq hβ0]; exact (Homeomorph.isConnected_preimage _).2 hcls.2.1)
-    (by rw [sc, mul_zero, ← hβ, inv_mul_cancel₀ hβ0]) (o1.preimage (continuous_const_mul β))
-    (by rw [Kf_sc hβ0]; exact fun z hz => o6 hz)
-    (fun n ζ hζ => by
+  have h74 := N8.prop74 (fun n => w (φ₁ (n + n₀))) (fun n => i (φ₁ (n + n₀))) (fun n => hi _) (fun
+    n => C (n + n₀)) (fun n => pre (A (P (n + n₀)) (C (n + n₀))) (cs (fn (h (n + n₀))) X.U X.Q))
+    (fun n => pre (A (P (n + n₀)) (C (n + n₀))) X.Q) (fun n => (hWk _).lt) (fun n => (hWk _).adm)
+    (fun n => (hWk _).link) (fun n => hzp0 _) (sc β (fn g)) (pre β S₀) (pre β X.Q) (pre β O₁)
+    (hql.sc hβ0) (by rw [Kf_sc hβ0]; simpa [pre] using hcls.1) (by rw [Kf_sc hβ0, pre_eq hβ0];
+    exact (Homeomorph.isConnected_preimage _).2 hcls.2.1) (by rw [sc, mul_zero, ← hβ,
+    inv_mul_cancel₀ hβ0]) (o1.preimage (continuous_const_mul β)) (by rw [Kf_sc hβ0]; exact fun z
+    hz => o6 hz) (fun n ζ hζ => by
       obtain ⟨e1, e2⟩ := hn₀ (n + n₀) (Nat.le_add_left _ _)
       have e3 := e2 (q7 (e1 _ (o7 hζ)))
       change A (P (n + n₀)) (C (n + n₀)) * ((f (C (n + n₀)))^[P (n + n₀)] 0 * ζ) ∈ cs (fn (h (n +
@@ -446,8 +439,7 @@ lemma prop85 (hb : 0 < b) (hD : 0 < D) (hθ : θ < 1) (A8 : Lit8At T y) (N8 : Ne
     (by
       rw [Metric.tendstoUniformlyOn_iff]
       intro ε hε
-      have e1 := eventually_normalized_returns X.E.openU o2 (o8.trans hS₀U)
-        hh hBlim hβ0 hmul hε
+      have e1 := eventually_normalized_returns X.E.openU o2 (o8.trans hS₀U) hh hBlim hβ0 hmul hε
       have e1' := (tendsto_add_atTop_nat n₀).eventually e1
       filter_upwards [e1'] with n hn ζ hζ
       have e7 := hn _ (o7 hζ)
@@ -456,9 +448,8 @@ lemma prop85 (hb : 0 < b) (hD : 0 < D) (hθ : θ < 1) (A8 : Lit8At T y) (N8 : Ne
       have e4 : B (n + n₀) / β * (β * ζ) = B (n + n₀) * ζ := by field_simp
       rw [hfn _ _ (subset_closure e8), e4] at e7
       have hA0 := (hWk (n + n₀)).A0
-      have e9 : (f (C (n + n₀)))^[P (n + n₀)] ((f (C (n + n₀)))^[P (n + n₀)] 0 * ζ)
-          / (f (C (n + n₀)))^[P (n + n₀)] 0
-          = Ret (P (n + n₀)) (C (n + n₀)) (B (n + n₀) * ζ) / B (n + n₀) := by
+      have e9 : (f (C (n + n₀)))^[P (n + n₀)] ((f (C (n + n₀)))^[P (n + n₀)] 0 * ζ) / (f (C (n +
+          n₀)))^[P (n + n₀)] 0 = Ret (P (n + n₀)) (C (n + n₀)) (B (n + n₀) * ζ) / B (n + n₀) := by
         rw [Ret_apply, hzB]
         have e10 : (A (P (n + n₀)) (C (n + n₀)))⁻¹ * B (n + n₀) * ζ = B (n + n₀) * ζ / A (P (n +
             n₀)) (C (n + n₀)) := by
@@ -467,17 +458,15 @@ lemma prop85 (hb : 0 < b) (hD : 0 < D) (hθ : θ < 1) (A8 : Lit8At T y) (N8 : Ne
         have := hB0 (n + n₀)
         field_simp
       rw [dist_comm, dist_eq_norm]
-      change ‖(f (C (n + n₀)))^[P (n + n₀)] ((f (C (n + n₀)))^[P (n + n₀)] 0 * ζ)
-          / (f (C (n + n₀)))^[P (n + n₀)] 0
-        - β⁻¹ * fn g (β * ζ)‖ < ε
+      change ‖(f (C (n + n₀)))^[P (n + n₀)] ((f (C (n + n₀)))^[P (n + n₀)] 0 * ζ) / (f (C (n +
+        n₀)))^[P (n + n₀)] 0 - β⁻¹ * fn g (β * ζ)‖ < ε
       rw [e9, ← div_eq_inv_mul]; exact e7)
   rw [Kf_sc hβ0] at h74
   -- the pairs in the `A`-coordinate
   obtain ⟨n₁, hn₁⟩ := eventually_atTop.1 h74
   have hN : ∀ n, ∃ s ∈ BoxD b D θ, Rep (P (n + n₁ + n₀)) (C (n + n₁ + n₀)) (cen T (w (φ₁ (n + n₁ +
-      n₀))) (i (φ₁ (n + n₁ + n₀)))) s ∧
-      ∀ k ∈ K, closedBall (B (n + n₁ + n₀) / β * k) (b * (‖B (n + n₁ + n₀) / β‖ * diam K))
-          ⊆ src s := by
+      n₀))) (i (φ₁ (n + n₁ + n₀)))) s ∧ ∀ k ∈ K, closedBall (B (n + n₁ + n₀) / β * k) (b * (‖B (n
+      + n₁ + n₀) / β‖ * diam K)) ⊆ src s := by
     intro n
     obtain ⟨E', V', k1, k2, k3⟩ := hn₁ (n + n₁) (Nat.le_add_left _ _)
     set m := n + n₁ + n₀ with hm
@@ -544,8 +533,7 @@ lemma prop85 (hb : 0 < b) (hD : 0 < D) (hθ : θ < 1) (A8 : Lit8At T y) (N8 : Ne
     have e2 := (tendsto_fn hh (subset_closure hz2)).comp hidx
     refine tendsto_nhds_unique e2 (e1.congr' ?_)
     filter_upwards [hSl.eventually (near_compact hδ hs (isCompact_singleton (x := z))
-        (singleton_subset_iff.2 hzs) one_pos)]
-      with n hn
+      (singleton_subset_iff.2 hzs) one_pos)] with n hn
     obtain ⟨-, -, -, -, -, -, h5⟩ := hRep (φ₂ n)
     simp only [Function.comp_apply]
     rw [h5 (hn.1 rfl), hfn _ _ (subset_closure hz2)]
@@ -565,9 +553,8 @@ lemma prop85 (hb : 0 < b) (hD : 0 < D) (hθ : θ < 1) (A8 : Lit8At T y) (N8 : Ne
     rw [← hUeq z (subset_closure hz)]; exact hes hz
   have hmono : StrictMono fun n => φ₁ (φ₂ n + n₁ + n₀) :=
     fun _ _ h => hφ₁ (Nat.add_lt_add_right (Nat.add_lt_add_right (hφ₂ h) _) _)
-  exact ⟨fun n => φ₁ (φ₂ n + n₁ + n₀), g, S₁ ∘ φ₂, s, hmono, hgb, hΨg, hh.comp hidx,
-      fun n => hS₁ _, hs, hlim, hclsG, hKK,
-    hthick, fun n => hRep _⟩
+  exact ⟨fun n => φ₁ (φ₂ n + n₁ + n₀), g, S₁ ∘ φ₂, s, hmono, hgb, hΨg, hh.comp hidx, fun n => hS₁
+    _, hs, hlim, hclsG, hKK, hthick, fun n => hRep _⟩
 
 /-- **[Jas26a, Lemma 8.4]** -/
 lemma zero_lemma (A8 : Lit8At T y) (N8 : New8 T b D θ)

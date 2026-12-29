@@ -719,16 +719,12 @@ private theorem mamikon_endpoint_identity (K : ConvexBody Point) {a b : ℝ}
            2 * segmentArea (z.val b') (edgeVertices K ((b : ℝ) : Real.Angle)).2 := by
   exact MamikonIntegrals.mamikon_endpoint_identity K hab z W Z hW hZ hZc
 
-theorem mamikon_integral (K : ConvexBody Point) (a b : ℝ)
-    (hab : a < b) (hba : b < a + Real.pi) (z : ContinuousBVPaths a b)
-    (hz : ∀ t : Set.Icc a b,
-      z.val t ∈ (supportingLineHalfPlane K (t.val : Real.Angle)).1) :
-    Measurable (mamikonOffset K z) ∧
-    (∃ C : ℝ, ∀ t, |mamikonOffset K z t| ≤ C) ∧
-    (∀ t : Set.Icc a b, z.val t = (edgeVertices K (t.val : Real.Angle)).1 +
-      mamikonOffset K z t.val • tangentVector (t.val : Real.Angle)) ∧
-    mamikonFunctional K a b hab hba z hz =
-      (∫ t in Set.Icc a b, (mamikonOffset K z t) ^ 2) / 2 := by
+theorem mamikon_integral (K : ConvexBody Point) (a b : ℝ) (hab : a < b) (hba : b < a + Real.pi) (z
+    : ContinuousBVPaths a b) (hz : ∀ t : Set.Icc a b, z.val t ∈ (supportingLineHalfPlane K (t.val
+    : Real.Angle)).1) : Measurable (mamikonOffset K z) ∧ (∃ C : ℝ, ∀ t, |mamikonOffset K z t| ≤ C)
+    ∧ (∀ t : Set.Icc a b, z.val t = (edgeVertices K (t.val : Real.Angle)).1 + mamikonOffset K z
+    t.val • tangentVector (t.val : Real.Angle)) ∧ mamikonFunctional K a b hab hba z hz = (∫ t in
+    Set.Icc a b, (mamikonOffset K z t) ^ 2) / 2 := by
   have hturn : b ≤ a + 2 * Real.pi := by linarith only [Real.pi_pos, hab, hba]
   set a' : Set.Icc a b := ⟨a, le_rfl, hab.le⟩ with ha'
   set b' : Set.Icc a b := ⟨b, hab.le, le_rfl⟩ with hb'
@@ -779,8 +775,7 @@ theorem mamikon_integral (K : ConvexBody Point) (a b : ℝ)
       inner ℝ (z.val t - (edgeVertices K ((t : ℝ) : Real.Angle)).1)
         (tangentVector ((t : ℝ) : Real.Angle)) := fun t ↦ by
     simp only [mamikonOffset, dite_eq_left t.property, Subtype.coe_eta]
-  have hzt : ∀ t : Set.Icc a b,
-      inner ℝ (z.val t) (normalVector ((t : ℝ) : Real.Angle)) =
+  have hzt : ∀ t : Set.Icc a b, inner ℝ (z.val t) (normalVector ((t : ℝ) : Real.Angle)) =
         supportValue K ((t : ℝ) : Real.Angle) := fun t ↦ hz t
   -- measurability and boundedness of the offset
   have hmeas : Measurable (mamikonOffset K z) := by
@@ -860,8 +855,7 @@ theorem mamikon_integral (K : ConvexBody Point) (a b : ℝ)
     rw [hD 0 t, hTU0 t] at h
     rw [show (Z 0).toFun t - (W 0).toFun t = 1 * (Z 0).toFun t + -1 * (W 0).toFun t by ring, h]
     ring
-  have hDU1 : ∀ t : Set.Icc a b,
-      (Z 1).toFun t - (W 1).toFun t = A.toFun t * (U 0).toFun t := by
+  have hDU1 : ∀ t : Set.Icc a b, (Z 1).toFun t - (W 1).toFun t = A.toFun t * (U 0).toFun t := by
     intro t
     have h := hDA 1 t
     rw [hD 1 t, hTU1 t] at h
@@ -879,8 +873,7 @@ theorem mamikon_integral (K : ConvexBody Point) (a b : ℝ)
         intervalStieltjesIntegral H F.toFun S - intervalStieltjesIntegral H G.toFun S :=
     fun F G H ↦ VectorMeasure.integral_fun_sub (hFint F H) (hFint G H)
   -- the curve area functional over the open interval
-  have hJ : 2 * curveAreaFunctional z =
-      intervalStieltjesIntegral (Z 1) (Z 0).toFun S -
+  have hJ : 2 * curveAreaFunctional z = intervalStieltjesIntegral (Z 1) (Z 0).toFun S -
         intervalStieltjesIntegral (Z 0) (Z 1).toFun S := by
     rw [curveAreaFunctional,
       show (fun t : Set.Icc a b ↦ z.val t 0) = (Z 0).toFun from rfl,
@@ -896,12 +889,10 @@ theorem mamikon_integral (K : ConvexBody Point) (a b : ℝ)
   have hframe := mamikon_frame_identity K hab hturn z S hSmeas hSa W Z U T D
     hW hWm hZ hU hUd hT hUc hDval A hA hAmeas hzt CA hCA hCA0 hAUb hperpframe
   -- the offset difference of the two coordinate integrals
-  have hGval : (intervalStieltjesIntegral (Z 1) (Z 0).toFun S -
-        intervalStieltjesIntegral (Z 1) (W 0).toFun S) -
-      (intervalStieltjesIntegral (Z 0) (Z 1).toFun S -
-        intervalStieltjesIntegral (Z 0) (W 1).toFun S) =
-      -(intervalStieltjesIntegral (Z 0) (fun t ↦ A.toFun t * (U 0).toFun t) S +
-        intervalStieltjesIntegral (Z 1) (fun t ↦ A.toFun t * (U 1).toFun t) S) := by
+  have hGval : (intervalStieltjesIntegral (Z 1) (Z 0).toFun S - intervalStieltjesIntegral (Z 1) (W
+      0).toFun S) - (intervalStieltjesIntegral (Z 0) (Z 1).toFun S - intervalStieltjesIntegral (Z
+      0) (W 1).toFun S) = -(intervalStieltjesIntegral (Z 0) (fun t ↦ A.toFun t * (U 0).toFun t) S
+      + intervalStieltjesIntegral (Z 1) (fun t ↦ A.toFun t * (U 1).toFun t) S) := by
     rw [← hsubint (Z 0) (W 0) (Z 1), ← hsubint (Z 1) (W 1) (Z 0),
       show intervalStieltjesIntegral (Z 1) (fun t ↦ (Z 0).toFun t - (W 0).toFun t) S =
         intervalStieltjesIntegral (Z 1) (fun t ↦ -(A.toFun t * (U 1).toFun t)) S from

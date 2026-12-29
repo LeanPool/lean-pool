@@ -165,30 +165,20 @@ the barrier comparison used in Strong Existence g602/g609/g619, lines
 theorem exists_full_event_geodesic_neighbor_increment_upper_bounds
     (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (hμ : LPPStatements.NotAPointMass μ)
-    (hmoment : ∃ p : ℝ, 2 < p ∧
-      (∫⁻ t, ENNReal.ofReal (|t| ^ p) ∂μ) < ∞) :
-    ∃ A : Set LPPDifferentiability.Environment,
-      MeasurableSet A ∧ environmentLaw μ A = 1 ∧
-      ∀ ω ∈ A, ∀ u : Lattice, ∀ γ : ℕ → Lattice,
-        γ 0 = u →
-        (∀ n : ℕ,
-          γ (n + 1) = γ n + ((1 : ℤ), (0 : ℤ)) ∨
-            γ (n + 1) = γ n + ((0 : ℤ), (1 : ℤ))) →
+    (hmoment : ∃ p : ℝ, 2 < p ∧ (∫⁻ t, ENNReal.ofReal (|t| ^ p) ∂μ) < ∞) :
+    ∃ A : Set LPPDifferentiability.Environment, MeasurableSet A ∧ environmentLaw μ A = 1 ∧
+      ∀ ω ∈ A, ∀ u : Lattice, ∀ γ : ℕ → Lattice, γ 0 = u → (∀ n : ℕ,
+          γ (n + 1) = γ n + ((1 : ℤ), (0 : ℤ)) ∨ γ (n + 1) = γ n + ((0 : ℤ), (1 : ℤ))) →
         LPPDifferentiability.hasMaximizingSegments ω γ →
         Tendsto (fun n : ℕ => (γ n).1) atTop atTop →
         Tendsto (fun n : ℕ => (γ n).2) atTop atTop →
-        ∀ x : Lattice, ∃ (N : ℕ) (K : ℝ),
-          x ≤ γ N ∧
-          x + ((1 : ℤ), (0 : ℤ)) ≤ γ N ∧
+        ∀ x : Lattice, ∃ (N : ℕ) (K : ℝ), x ≤ γ N ∧ x + ((1 : ℤ), (0 : ℤ)) ≤ γ N ∧
           x + ((0 : ℤ), (1 : ℤ)) ≤ γ N ∧
-          ∀ n : ℕ,
-            (lastPassage ω x
-                (((γ (N + n)).1 - x.1).toNat, ((γ (N + n)).2 - x.2).toNat) -
+          ∀ n : ℕ, (lastPassage ω x (((γ (N + n)).1 - x.1).toNat, ((γ (N + n)).2 - x.2).toNat) -
               lastPassage ω (x + ((1 : ℤ), (0 : ℤ)))
                 (((γ (N + n)).1 - (x + ((1 : ℤ), (0 : ℤ))).1).toNat,
                  ((γ (N + n)).2 - (x + ((1 : ℤ), (0 : ℤ))).2).toNat) ≤ K) ∧
-            (lastPassage ω x
-                (((γ (N + n)).1 - x.1).toNat, ((γ (N + n)).2 - x.2).toNat) -
+            (lastPassage ω x (((γ (N + n)).1 - x.1).toNat, ((γ (N + n)).2 - x.2).toNat) -
               lastPassage ω (x + ((0 : ℤ), (1 : ℤ)))
                 (((γ (N + n)).1 - (x + ((0 : ℤ), (1 : ℤ))).1).toNat,
                  ((γ (N + n)).2 - (x + ((0 : ℤ), (1 : ℤ))).2).toNat) ≤ K) := by
@@ -223,9 +213,7 @@ theorem exists_full_event_geodesic_neighbor_increment_upper_bounds
     rintro ⟨c, hc⟩
     exact (ne_of_lt (hμ c))
       ((mem_ae_iff_prob_eq_one (measurableSet_singleton c)).mp hc)
-  have hGaps (n : ℕ) :
-      g (1, 0) < -(hL (D n)).1.1 ∧
-      g (0, 1) < -(hL (D n)).1.2 :=
+  have hGaps (n : ℕ) : g (1, 0) < -(hL (D n)).1.1 ∧ g (0, 1) < -(hL (D n)).1.2 :=
     support_tilt_strict_axis_gaps_of_absolute_moment
       μ hMomentSource hNonconstant g hg (hL (D n))
   let : IsProbabilityMeasure P := (isProbabilityMeasure_iff).mpr hNative.1
@@ -315,16 +303,12 @@ theorem exists_full_event_geodesic_neighbor_increment_upper_bounds
     change IsLocallyRightmostGeodesic (processEnvironment s) u ρNW ∧
       (∀ j, Bplus (hL (D kNW)) (ρNW j) (ρNW (j + 1)) s =
         processEnvironment s (ρNW j)) ∧
-      ∃ d : ℕ → ℕ × ℕ,
-        (∀ j, (d j).1 + (d j).2 = j ∧
-          ρNW j = u + (((d j).1 : ℤ), ((d j).2 : ℤ))) ∧
+      ∃ d : ℕ → ℕ × ℕ, (∀ j, (d j).1 + (d j).2 = j ∧ ρNW j = u + (((d j).1 : ℤ), ((d j).2 : ℤ))) ∧
         approachesFaceInterval d (left (D kNW)) (right (D kNW)) at hNWData
     change IsLocallyRightmostGeodesic (processEnvironment s) u ρSE ∧
       (∀ j, Bplus (hL (D kSE)) (ρSE j) (ρSE (j + 1)) s =
         processEnvironment s (ρSE j)) ∧
-      ∃ d : ℕ → ℕ × ℕ,
-        (∀ j, (d j).1 + (d j).2 = j ∧
-          ρSE j = u + (((d j).1 : ℤ), ((d j).2 : ℤ))) ∧
+      ∃ d : ℕ → ℕ × ℕ, (∀ j, (d j).1 + (d j).2 = j ∧ ρSE j = u + (((d j).1 : ℤ), ((d j).2 : ℤ))) ∧
         approachesFaceInterval d (left (D kSE)) (right (D kSE)) at hSEData
     obtain ⟨hNWLocal, _, dNW, hNWEnd, hNWFace⟩ := hNWData
     obtain ⟨hSELocal, _, dSE, hSEEnd, hSEFace⟩ := hSEData

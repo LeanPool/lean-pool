@@ -4573,32 +4573,23 @@ private theorem dualBlockAverage_commutes {n s : ℕ}
     mul_assoc (MonoidAlgebra.single (blockPerm ha (blkPerm (σ * τ)) 1) 1 * z),
     MonoidAlgebra.single_mul_single, mul_one, blockPerm_mul, mul_one, h2]
 
-private theorem dual_multiplicity_one_block {n s : ℕ} (γ : Nat.Partition s)
-    (hγcol : (YoungDiagram.ofPartition γ).colLen 0 ≤ n + 2)
-    (μc : Nat.Partition (s * (n + 1)))
-    (hμc_eq : YoungDiagram.ofPartition μc = compDiag (YoungDiagram.ofPartition γ) s (n + 2))
-    (Q : Matrix (Fin (s * (n + 1) + (n + 2)) → Fin (n + 2))
-                (Fin (s * (n + 1) + (n + 2)) → Fin (n + 2)) ℂ)
-    (hQU : ∀ U : Matrix.unitaryGroup (Fin (n + 2)) ℂ,
-      tensorMat (fun _ : Fin (s * (n + 1) + (n + 2)) => (U : Matrix (Fin (n + 2)) (Fin (n +
-        2)) ℂ)) * Q =
-        Q * tensorMat (fun _ : Fin (s * (n + 1) + (n + 2)) => (U : Matrix (Fin (n + 2)) (Fin (n +
-          2)) ℂ)))
-    (hQblk : ∀ σ : Perm (Fin s),
-      permTensorMat (d := n + 2) (blockPerm (Nat.le_add_right (s * (n + 1)) (n +
-        2)) (blkPerm (n := n) σ) 1) * Q =
-        Q * permTensorMat (d := n + 2) (blockPerm (Nat.le_add_right (s * (n + 1)) (n +
-          2)) (blkPerm (n := n) σ) 1))
-    (ν : Nat.Partition (s * (n + 1) + (n + 2))) :
+private theorem dual_multiplicity_one_block {n s : ℕ} (γ : Nat.Partition s) (hγcol :
+    (YoungDiagram.ofPartition γ).colLen 0 ≤ n + 2) (μc : Nat.Partition (s * (n + 1))) (hμc_eq :
+    YoungDiagram.ofPartition μc = compDiag (YoungDiagram.ofPartition γ) s (n + 2)) (Q : Matrix
+    (Fin (s * (n + 1) + (n + 2)) → Fin (n + 2)) (Fin (s * (n + 1) + (n + 2)) → Fin (n + 2)) ℂ)
+    (hQU : ∀ U : Matrix.unitaryGroup (Fin (n + 2)) ℂ, tensorMat (fun _ : Fin (s * (n + 1) + (n +
+    2)) => (U : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ)) * Q = Q * tensorMat (fun _ : Fin (s * (n +
+    1) + (n + 2)) => (U : Matrix (Fin (n + 2)) (Fin (n + 2)) ℂ))) (hQblk : ∀ σ : Perm (Fin s),
+    permTensorMat (d := n + 2) (blockPerm (Nat.le_add_right (s * (n + 1)) (n + 2)) (blkPerm (n :=
+    n) σ) 1) * Q = Q * permTensorMat (d := n + 2) (blockPerm (Nat.le_add_right (s * (n + 1)) (n +
+    2)) (blkPerm (n := n) σ) 1)) (ν : Nat.Partition (s * (n + 1) + (n + 2))) :
     let ha := Nat.le_add_right (s * (n + 1)) (n + 2)
     let c : ℂ := ((n + 1).factorial : ℂ) ^ s
     let e_anti := centralIdempotent μc * (c⁻¹ • (blkAlg (n := n) (centralIdempotent γ) *
       antiS (s := s) (n := n)))
     let Pγ := blockLeftAlg ha e_anti * symIdemTail ha
-    ∃ cν : ℂ,
-      tensorAction (d := n + 2) (Pγ * centralIdempotent ν) * Q *
-        tensorAction (d := n + 2) (Pγ * centralIdempotent ν) =
-      cν • tensorAction (d := n + 2) (Pγ * centralIdempotent ν) := by
+    ∃ cν : ℂ, tensorAction (d := n + 2) (Pγ * centralIdempotent ν) * Q * tensorAction (d := n + 2)
+      (Pγ * centralIdempotent ν) = cν • tensorAction (d := n + 2) (Pγ * centralIdempotent ν) := by
   classical
   intro ha c e_anti Pγ
   set y_anti : MonoidAlgebra ℂ (Perm (Fin (s * (n + 1)))) :=
@@ -4623,9 +4614,8 @@ private theorem dual_multiplicity_one_block {n s : ℕ} (γ : Nat.Partition s)
     rw [show blkAlg (n := n) (MonoidAlgebra.single σ (1 : ℂ)) =
       MonoidAlgebra.single (blkPerm (n := n) σ) 1 by
       simp [blkAlg, blkHom], blockLeftAlg_single]
-  have hPγ_comm : ∀ σ : Perm (Fin s),
-      MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) (1 : ℂ) * Pγ =
-        Pγ * MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) (1 : ℂ) :=
+  have hPγ_comm : ∀ σ : Perm (Fin s), MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1)
+    (1 : ℂ) * Pγ = Pγ * MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) (1 : ℂ) :=
     dual_anti_commutes_with_blocks γ μc hblk_single
   by_cases hcolν : (YoungDiagram.ofPartition ν).colLen 0 ≤ n + 2
   · by_cases hhor : IsHorizStripOver (YoungDiagram.ofPartition μc) (YoungDiagram.ofPartition ν)
@@ -4639,17 +4629,14 @@ private theorem dual_multiplicity_one_block {n s : ℕ} (γ : Nat.Partition s)
             Fν * MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) (1 : ℂ) := fun σ => by
         simp only [Fν]
         rw [← mul_assoc, hPγ_comm σ, mul_assoc, centralIdempotent_mul_comm ν, ← mul_assoc]
-      have hX_tensor : tensorAction (d := n + 2) X =
-          tensorAction (d := n + 2) Fν * Q * tensorAction (d := n + 2) Fν :=
-        tensor_action_block_average ν Fν z Q
-          (by simp only [Fν, mul_assoc, centralIdempotent_mul_self]) hz hQblk hFν_comm
-      have hY_idem : Yν * Yν = Yν :=
-        symmetrized_block_mul ν y_anti y_anti hy_idem
+      have hX_tensor : tensorAction (d := n + 2) X = tensorAction (d := n + 2) Fν * Q *
+        tensorAction (d := n + 2) Fν := tensor_action_block_average ν Fν z Q (by simp only [Fν,
+        mul_assoc, centralIdempotent_mul_self]) hz hQblk hFν_comm
+      have hY_idem : Yν * Yν = Yν := symmetrized_block_mul ν y_anti y_anti hy_idem
       have htrY : LinearMap.trace ℂ (spechtSpace ν) (spechtAct ν Yν) = 1 :=
         trace_dual_young_block γ hγcol μc hμc_eq ν hhor hcy_mul
-      have hX_comm : ∀ σ : Perm (Fin s),
-          MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) (1 : ℂ) * X =
-            X * MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) (1 : ℂ) :=
+      have hX_comm : ∀ σ : Perm (Fin s), MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ)
+        1) (1 : ℂ) * X = X * MonoidAlgebra.single (blockPerm ha (blkPerm (n := n) σ) 1) (1 : ℂ) :=
         dualBlockAverage_commutes (n := n) (s := s) (Fν * z * Fν)
       have hFX : Fν * X = X := by
         simp only [X, avgS, dualBlockAverage, mul_smul_comm, Finset.mul_sum]

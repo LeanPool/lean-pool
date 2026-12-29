@@ -363,30 +363,23 @@ theorem exists_competition_interface_limit_event
       fun ξ => GeodesicGeometry.oneSidedSupportTilt μ g.1 hShape ξ false
     let hR : Direction → SupportTilt g.1 :=
       fun ξ => GeodesicGeometry.oneSidedSupportTilt μ g.1 hShape ξ true
-    have hExtreme : ∀ ξ : Direction,
-        SupportsAt g.1 ξ (hL ξ).1 ∧ SupportsAt g.1 ξ (hR ξ).1 ∧
+    have hExtreme : ∀ ξ : Direction, SupportsAt g.1 ξ (hL ξ).1 ∧ SupportsAt g.1 ξ (hR ξ).1 ∧
           ∀ h : SupportTilt g.1, SupportsAt g.1 ξ h.1 →
             (hL ξ).1.1 ≤ h.1.1 ∧ h.1.1 ≤ (hR ξ).1.1 := by
       intro ξ
-      simpa only [hL, hR] using
-        GeodesicGeometry.oneSidedSupportTilt_supports_and_extreme
+      simpa only [hL, hR] using GeodesicGeometry.oneSidedSupportTilt_supports_and_extreme
           μ g.1 hShape ξ
-    have hFaceLeft (ξ : Direction) :
-        𝒰[g, ξ] = supportFace g.1 (hL ξ) :=
+    have hFaceLeft (ξ : Direction) : 𝒰[g, ξ] = supportFace g.1 (hL ξ) :=
       Proof.gFace_eq_supportFace μ g hShape ξ (hL ξ) (hExtreme ξ).1
-    have hFaceRight (ξ : Direction) :
-        𝒰[g, ξ] = supportFace g.1 (hR ξ) :=
+    have hFaceRight (ξ : Direction) : 𝒰[g, ξ] = supportFace g.1 (hR ξ) :=
       Proof.gFace_eq_supportFace μ g hShape ξ (hR ξ) (hExtreme ξ).2.1
-    have hSupportInterval (ξ η : Direction) :
-        η ∈ supportFacesUnion g.1 (hL ξ) (hR ξ) ↔
+    have hSupportInterval (ξ η : Direction) : η ∈ supportFacesUnion g.1 (hL ξ) (hR ξ) ↔
           (left ξ).1.1 ≤ η.1.1 ∧ η.1.1 ≤ (right ξ).1.1 := by
       rw [supportFacesUnion, ← hFaceLeft ξ, ← hFaceRight ξ, Set.union_self]
       exact hFaceInterval ξ η
-    have hRate := GeodesicGeometry.expected_rate_shape_of_shape_function
-      μ hMoment g.1 hShape
+    have hRate := GeodesicGeometry.expected_rate_shape_of_shape_function μ hMoment g.1 hShape
     obtain ⟨hgcont, hhom, hconc⟩ :=
-      LPPDifferentiability.expected_rate_shape_geometry_of_absolute_moment
-        μ g.1 hMoment hRate
+      LPPDifferentiability.expected_rate_shape_geometry_of_absolute_moment μ g.1 hMoment hRate
     have : Nonempty Direction := ⟨⟨(1 / 2, 1 / 2), by norm_num⟩⟩
     obtain ⟨q, hq⟩ := TopologicalSpace.exists_dense_seq Direction
     obtain ⟨iLeft, hLeftSide, hLeftDirections⟩ :=
@@ -395,17 +388,14 @@ theorem exists_competition_interface_limit_event
       GeodesicGeometry.exists_dense_directions_from_right q hq c
     let ζ : ℕ → Direction := fun j => q (iLeft j)
     let η : ℕ → Direction := fun j => q (iRight j)
-    have hLeftEndpointTendsto :=
-      LPP.Busemann.tendsto_leftEndpoint_of_tendsto_from_left
+    have hLeftEndpointTendsto := LPP.Busemann.tendsto_leftEndpoint_of_tendsto_from_left
         g.1 hgcont hconc hhom hL hR left right hExtreme hSupportInterval
         c ζ hLeftDirections (fun j => (hLeftSide j).le)
-    have hRightEndpointTendsto :=
-      LPP.Busemann.tendsto_rightEndpoint_of_tendsto_from_right
+    have hRightEndpointTendsto := LPP.Busemann.tendsto_rightEndpoint_of_tendsto_from_right
         g.1 hgcont hconc hhom hL hR left right hExtreme hSupportInterval
         c η hRightDirections (fun j => (hRightSide j).le)
     have hCoord : Continuous fun ξ : Direction => (ξ.1.1 : ℝ) := by fun_prop
-    have hLeftCoordinateTendsto :
-        Tendsto (fun j => ((left (ζ j)).1.1 : ℝ)) atTop
+    have hLeftCoordinateTendsto : Tendsto (fun j => ((left (ζ j)).1.1 : ℝ)) atTop
           (𝓝 (c.1.1 : ℝ)) := by
       have h := (hCoord.tendsto (left c)).comp hLeftEndpointTendsto
       simpa only [Function.comp_def, hLeftEq] using h
@@ -417,9 +407,7 @@ theorem exists_competition_interface_limit_event
     -- A low barrier puts a north-first ray to the left of every finite cut.
     have hLowBarrier (ξ : Direction) (hξ : (ξ.1.1 : ℝ) < (c.1.1 : ℝ))
         (a : ℝ) (ha : a < (left ξ).1.1) :
-        ∃ r : ℕ → ℕ,
-          (∀ᶠ n : ℕ in atTop, r n ≤ competitionCutIndex ω y n) ∧
-            ∀ᶠ n : ℕ in atTop,
+        ∃ r : ℕ → ℕ, (∀ᶠ n : ℕ in atTop, r n ≤ competitionCutIndex ω y n) ∧ ∀ᶠ n : ℕ in atTop,
               a < (r n : ℝ) / ((n + 1 : ℕ) : ℝ) := by
       obtain ⟨⟨hGeo, hDirected⟩, _, _⟩ := hSelectedGeometry ω hωSelected ξ y
       let π := selectedCocycleGeodesic (branchField P ξ false ω) false y
@@ -450,9 +438,7 @@ theorem exists_competition_interface_limit_event
     -- A high barrier puts an east-first ray to the right of every finite cut.
     have hHighBarrier (ξ : Direction) (hξ : (c.1.1 : ℝ) < (ξ.1.1 : ℝ))
         (b : ℝ) (hb : (right ξ).1.1 < b) :
-        ∃ s : ℕ → ℕ,
-          (∀ n, s n ≤ n + 1) ∧
-          (∀ᶠ n : ℕ in atTop, competitionCutIndex ω y n < s n) ∧
+        ∃ s : ℕ → ℕ, (∀ n, s n ≤ n + 1) ∧ (∀ᶠ n : ℕ in atTop, competitionCutIndex ω y n < s n) ∧
             ∀ᶠ n : ℕ in atTop,
               (s n : ℝ) / ((n + 1 : ℕ) : ℝ) < b := by
       obtain ⟨_, ⟨hGeo, hDirected⟩, _⟩ := hSelectedGeometry ω hωSelected ξ y

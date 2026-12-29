@@ -358,20 +358,17 @@ private theorem scaledForm_sub_mem_spCone {m : ℕ} {β γ : RealForm n (2 * m)}
 `w_{k,0} B(w_{k,1}, …; T) → v_0 B(v_1, …; T)` on every test function supported in `B`: the trace
 on a cutoff is bounded below by `collar_comparison`, and the values on `M C χ ω₀^m ∓ φ γ` are
 bounded above in the limit by upper semicontinuous domination. -/
-theorem tendsto_mulBorel_collarMax {q m : ℕ} (hR : 0 < R) (hA : 0 < A)
-    (hBU : closedBall z₀ R ⊆ U) (T : LocalProductCurrent n U (m + q)) (hT : IsPositive T)
-    (hTc : IsClosedAny (m + q) T) (a : ℕ → Fin (q + 1) → E → ℝ) (a₀ : Fin (q + 1) → E → ℝ)
-    (ha : ∀ k i, IsLocallyBoundedPshOn U (a k i)) (ha₀ : ∀ i, IsLocallyBoundedPshOn U (a₀ i))
-    (ha1 : ∀ k i, ∀ z ∈ closedBall z₀ R, a k i z ≤ -1)
-    (hanti : ∀ i, ∀ z ∈ (U : Set E), Antitone fun k => a k i z)
-    (hlim : ∀ i, ∀ z ∈ (U : Set E), Tendsto (fun k => a k i z) atTop (𝓝 (a₀ i z)))
-    (hIH : WeakTendsto (fun k => btProduct q m (fun i => collarMax A z₀ R (a k i.succ)) T)
-      (btProduct q m (fun i => collarMax A z₀ R (a₀ i.succ)) T))
-    (γ : formSpan n m) (φ : 𝓓(U, ℝ)) (hφB : tsupport φ ⊆ ball z₀ R) :
-    Tendsto (fun k => mulBorel (btProduct q m (fun i => collarMax A z₀ R (a k i.succ)) T)
-        ((U : Set E).indicator (collarMax A z₀ R (a k 0))) γ φ) atTop
-      (𝓝 (mulBorel (btProduct q m (fun i => collarMax A z₀ R (a₀ i.succ)) T)
-        ((U : Set E).indicator (collarMax A z₀ R (a₀ 0))) γ φ)) := by
+theorem tendsto_mulBorel_collarMax {q m : ℕ} (hR : 0 < R) (hA : 0 < A) (hBU : closedBall z₀ R ⊆ U)
+    (T : LocalProductCurrent n U (m + q)) (hT : IsPositive T) (hTc : IsClosedAny (m + q) T) (a : ℕ
+    → Fin (q + 1) → E → ℝ) (a₀ : Fin (q + 1) → E → ℝ) (ha : ∀ k i, IsLocallyBoundedPshOn U (a k
+    i)) (ha₀ : ∀ i, IsLocallyBoundedPshOn U (a₀ i)) (ha1 : ∀ k i, ∀ z ∈ closedBall z₀ R, a k i z ≤
+    -1) (hanti : ∀ i, ∀ z ∈ (U : Set E), Antitone fun k => a k i z) (hlim : ∀ i, ∀ z ∈ (U : Set
+    E), Tendsto (fun k => a k i z) atTop (𝓝 (a₀ i z))) (hIH : WeakTendsto (fun k => btProduct q m
+    (fun i => collarMax A z₀ R (a k i.succ)) T) (btProduct q m (fun i => collarMax A z₀ R (a₀
+    i.succ)) T)) (γ : formSpan n m) (φ : 𝓓(U, ℝ)) (hφB : tsupport φ ⊆ ball z₀ R) : Tendsto (fun k
+    => mulBorel (btProduct q m (fun i => collarMax A z₀ R (a k i.succ)) T) ((U : Set E).indicator
+    (collarMax A z₀ R (a k 0))) γ φ) atTop (𝓝 (mulBorel (btProduct q m (fun i => collarMax A z₀ R
+    (a₀ i.succ)) T) ((U : Set E).indicator (collarMax A z₀ R (a₀ 0))) γ φ)) := by
   classical
   -- notation and basic facts
   set w : ℕ → Fin (q + 1) → E → ℝ := fun k i => collarMax A z₀ R (a k i) with hw_def
@@ -409,8 +406,7 @@ theorem tendsto_mulBorel_collarMax {q m : ℕ} (hR : 0 < R) (hA : 0 < A)
     (union_subset (collarCore_subset_ball hA z₀ R) hφB)
   have hχc : HasCompactSupport χ := (isCompact_closedBall z₀ R).of_isClosed_subset
     (isClosed_tsupport χ) (hχB.trans ball_subset_closedBall)
-  let χ' : 𝓓(U, ℝ) :=
-    { toFun := χ, contDiff' := hχ, hasCompactSupport' := hχc,
+  let χ' : 𝓓(U, ℝ) := { toFun := χ, contDiff' := hχ, hasCompactSupport' := hχc,
       tsupport_subset' := (hχB.trans ball_subset_closedBall).trans hKU }
   have hχ'_apply : ∀ x, χ' x = χ x := fun x => rfl
   have hχ0 : ∀ x ∉ ball z₀ R, χ x = 0 := fun x hx =>
@@ -421,11 +417,10 @@ theorem tendsto_mulBorel_collarMax {q m : ℕ} (hR : 0 < R) (hA : 0 < A)
   have hWU : W ≤ U := fun z hz => hKU (ball_subset_closedBall hz.1)
   set Sh : LocalProductCurrent n U m := btProduct q m (fun _ => h) T with hSh_def
   have hSh : IsPositive Sh := (isPositive_btProduct q m _ T hT hTc fun _ => hh).1
-  have hcollar : ∀ (b : Fin (q + 1) → E → ℝ), (∀ i, IsLocallyBoundedPshOn U (b i)) →
-      (∀ i, ∀ z ∈ closedBall z₀ R, b i z ≤ -1) →
-      ∀ hP : IsPositive (btProduct q m (fun i => collarMax A z₀ R (b i.succ)) T),
-      ∫ x in (W : Set E), (1 - χ x) * collarMax A z₀ R (b 0) x ∂hP.traceMeasure =
-        ∫ x in (W : Set E), (1 - χ x) * h x ∂hSh.traceMeasure := by
+  have hcollar : ∀ (b : Fin (q + 1) → E → ℝ), (∀ i, IsLocallyBoundedPshOn U (b i)) → (∀ i, ∀ z ∈
+      closedBall z₀ R, b i z ≤ -1) → ∀ hP : IsPositive (btProduct q m (fun i => collarMax A z₀ R
+      (b i.succ)) T), ∫ x in (W : Set E), (1 - χ x) * collarMax A z₀ R (b 0) x ∂hP.traceMeasure =
+      ∫ x in (W : Set E), (1 - χ x) * h x ∂hSh.traceMeasure := by
     intro b hb hb1 hP
     have hres : restrict hWU (btProduct q m (fun i => collarMax A z₀ R (b i.succ)) T) =
         restrict hWU Sh :=
@@ -439,11 +434,10 @@ theorem tendsto_mulBorel_collarMax {q m : ℕ} (hR : 0 < R) (hA : 0 < A)
   -- the lower bound on the trace: `A₀ ≤ A_k`
   set Ak : ℕ → ℝ := fun k => mulBorel (S k) (f k) (kahlerPower n m) χ' with hAk_def
   set A₀ : ℝ := mulBorel S₀ f₀ (kahlerPower n m) χ' with hA₀_def
-  have htrace : ∀ (b : Fin (q + 1) → E → ℝ), (∀ i, IsLocallyBoundedPshOn U (b i)) →
-      ∀ hP : IsPositive (btProduct q m (fun i => collarMax A z₀ R (b i.succ)) T),
-      mulBorel (btProduct q m (fun i => collarMax A z₀ R (b i.succ)) T)
-          ((U : Set E).indicator (collarMax A z₀ R (b 0))) (kahlerPower n m) χ' =
-        ∫ x, χ x * collarMax A z₀ R (b 0) x ∂hP.traceMeasure := by
+  have htrace : ∀ (b : Fin (q + 1) → E → ℝ), (∀ i, IsLocallyBoundedPshOn U (b i)) → ∀ hP :
+      IsPositive (btProduct q m (fun i => collarMax A z₀ R (b i.succ)) T), mulBorel (btProduct q m
+      (fun i => collarMax A z₀ R (b i.succ)) T) ((U : Set E).indicator (collarMax A z₀ R (b 0)))
+      (kahlerPower n m) χ' = ∫ x, χ x * collarMax A z₀ R (b 0) x ∂hP.traceMeasure := by
     intro b hb hP
     have hb0 := isLocallyBoundedPshOn_collarMax hA.le z₀ R (hb 0)
     rw [integral_eq_mulBorel_kahlerPower hP (measurable_indicator_of_isLocallyBoundedPshOn hb0)
@@ -496,8 +490,7 @@ theorem tendsto_mulBorel_collarMax {q m : ℕ} (hR : 0 < R) (hA : 0 < A)
     constructor <;> linarith [le_max_left Mv Mw, le_max_right Mv Mw]
   have husc : ∀ k, UpperSemicontinuousOn (f k) (closedBall z₀ R) := fun k =>
     upperSemicontinuousOn_congr ((upperSemicontinuousOn_of_isLocallyBoundedPshOn (hw k 0)).mono
-      hKU)
-      fun x hx => (hfK k x hx).symm
+      hKU) fun x hx => (hfK k x hx).symm
   have hantiK : ∀ x ∈ closedBall z₀ R, Antitone fun k => f k x := fun x hx i j hij => by
     simp only [hfK _ x hx]
     exact max_le_max le_rfl (hanti 0 x (hKU hx) hij)
@@ -520,9 +513,8 @@ theorem tendsto_mulBorel_collarMax {q m : ℕ} (hR : 0 < R) (hA : 0 < A)
     set φs : Fin 2 → 𝓓(U, ℝ) := ![c • χ', (-s) • φ] with hφs
     have hpos : ∀ x, ∑ i, φs i x • (γs i : RealForm n (2 * m)) ∈ spCone m := by
       intro x
-      have e : ∑ i, φs i x • (γs i : RealForm n (2 * m)) =
-          (c * χ x) • formPower (standardHermitianTwoForm n) m +
-            (-s * φ x) • (γ : RealForm n (2 * m)) := by
+      have e : ∑ i, φs i x • (γs i : RealForm n (2 * m)) = (c * χ x) • formPower
+          (standardHermitianTwoForm n) m + (-s * φ x) • (γ : RealForm n (2 * m)) := by
         rw [Fin.sum_univ_two]
         simp only [hγs, hφs, Matrix.cons_val_zero, Matrix.cons_val_one,
           FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, hχ'_apply]
@@ -532,8 +524,7 @@ theorem tendsto_mulBorel_collarMax {q m : ℕ} (hR : 0 < R) (hA : 0 < A)
       · rw [hx, mul_zero, zero_smul, add_zero]
         exact smul_mem_spCone hω (mul_nonneg hc0 (hχ01 x).1)
       · have hχx : χ x = 1 := hχ1 x (Or.inr (subset_tsupport _ hx))
-        have hst : |s * φ x| ≤ Φ := by
-          rcases hs with rfl | rfl <;> simpa [abs_mul] using hΦ' x
+        have hst : |s * φ x| ≤ Φ := by rcases hs with rfl | rfl <;> simpa [abs_mul] using hΦ' x
         rw [hχx, mul_one]
         simpa only [hc_def, neg_mul] using scaledForm_sub_mem_spCone hω hC0 hCm hCp hst
     have hφK : ∀ i, ∀ x ∉ closedBall z₀ R, φs i x = 0 := by
@@ -546,21 +537,18 @@ theorem tendsto_mulBorel_collarMax {q m : ℕ} (hR : 0 < R) (hA : 0 < A)
       isFiniteMeasure_formMeasure (isCompact_closedBall z₀ R) hKU (hS k).1 hφK
     have hfin₀ : IsFiniteMeasure (formMeasure hS₀.1 γs φs) :=
       isFiniteMeasure_formMeasure (isCompact_closedBall z₀ R) hKU hS₀.1 hφK
-    have hsum : ∀ (P : LocalProductCurrent n U m) (hP : IsPositive P) (F : E → ℝ),
-        Measurable F → IsLocallyBoundedOn F U →
-        c * mulBorel P F (kahlerPower n m) χ' + -s * mulBorel P F γ φ =
-          ∫ x, F x ∂formMeasure hP γs φs := by
+    have hsum : ∀ (P : LocalProductCurrent n U m) (hP : IsPositive P) (F : E → ℝ), Measurable F →
+        IsLocallyBoundedOn F U → c * mulBorel P F (kahlerPower n m) χ' + -s * mulBorel P F γ φ = ∫
+        x, F x ∂formMeasure hP γs φs := by
       intro P hP F hF hFb
       rw [← sum_mulBorel_eq_integral_formMeasure hP hpos hF hFb, Fin.sum_univ_two]
-      simp only [hγs, hφs, Matrix.cons_val_zero, Matrix.cons_val_one, map_smul,
-        smul_eq_mul]
+      simp only [hγs, hφs, Matrix.cons_val_zero, Matrix.cons_val_one, map_smul, smul_eq_mul]
     rw [hsum S₀ hS₀.1 f₀ hf₀m hf₀b] at hb
     have hev := eventually_integral_lt_of_antitone (isCompact_closedBall z₀ R)
-      (nonempty_closedBall.mpr hR.le)
-      (fun k => formMeasure_compl (isCompact_closedBall z₀ R) (hS k).1 hφK)
-      (formMeasure_compl (isCompact_closedBall z₀ R) hS₀.1 hφK)
-      (fun g hg => tendsto_integral_formMeasure (fun k => (hS k).1) hS₀.1 hIH hpos hg) hfm husc
-      hantiK hlimK hfbd hb
+      (nonempty_closedBall.mpr hR.le) (fun k => formMeasure_compl (isCompact_closedBall z₀ R) (hS
+      k).1 hφK) (formMeasure_compl (isCompact_closedBall z₀ R) hS₀.1 hφK) (fun g hg =>
+      tendsto_integral_formMeasure (fun k => (hS k).1) hS₀.1 hIH hpos hg) hfm husc hantiK hlimK
+      hfbd hb
     filter_upwards [hev] with k hk
     rw [hsum (S k) (hS k).1 (f k) (hfm k) (hfb k)]
     exact hk

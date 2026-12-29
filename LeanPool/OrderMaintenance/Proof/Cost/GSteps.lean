@@ -369,8 +369,7 @@ theorem ginv_splitStart {s : Core} {A : Abs} {gh : GGh} {g : Nat} (hI : INV s A)
   have hRun := S.runOf_eq A.elist
   have hEL : eL s' = eL s := by funext e; simp only [eL, S.E]
   have hP := S.P
-  have hgG : gSz s g = s.P.G := by
-    have := (hG.quiet g hg hq).1; simp at this; omega
+  have hgG : gSz s g = s.P.G := by have := (hG.quiet g hg hq).1; simp at this; omega
   -- live groups of `s` other than `g` keep their records
   have hne : ∀ z, LiveG s z → z ≠ gl ∧ z ≠ gr := fun z hz =>
     ⟨fun e => S.glOut (e ▸ hz), fun e => S.grOut (e ▸ hz)⟩
@@ -435,8 +434,7 @@ theorem ginv_splitStart {s : Core} {A : Abs} {gh : GGh} {g : Nat} (hI : INV s A)
     · rw [o4, r2]; exact F.rSrc
     · rw [o3, l6, o6]; exact F.lC
     · rw [o4, r6, o6]; exact F.rC
-  refine
-    { sz := ?_, fam := ?_, ovf := ?_, notDead := ?_, quiet := ?_, split := ?_, gaps := ?_,
+  refine { sz := ?_, fam := ?_, ovf := ?_, notDead := ?_, quiet := ?_, split := ?_, gaps := ?_,
       range := ?_, ghQ := ?_, ghO := ?_, ghS := ?_ }
   · intro z hz
     rw [hRun]
@@ -517,8 +515,7 @@ theorem ginv_splitStart {s : Core} {A : Abs} {gh : GGh} {g : Nat} (hI : INV s A)
     rcases (S.live z).mp hz with h | h | h
     · rw [hI.runOf_dead (h ▸ S.glOut)]; simp
     · rw [hI.runOf_dead (h ▸ S.grOut)]; simp
-    · have : (gh.reset gl gr).hv z = gh.hv z := by
-        simp [GGh.reset, (hne z h).1, (hne z h).2]
+    · have : (gh.reset gl gr).hv z = gh.hv z := by simp [GGh.reset, (hne z h).1, (hne z h).2]
       rw [this]; exact hG.gaps z h
   · intro z hz e he
     rw [hRun] at he; rw [hEL, hP]
@@ -546,8 +543,7 @@ theorem ginv_splitStart {s : Core} {A : Abs} {gh : GGh} {g : Nat} (hI : INV s A)
     obtain ⟨o1, o2, -, -, o5, -⟩ := hoth z h hzg
     rw [o1] at hs
     obtain ⟨p1, p2, -⟩ := hG.ovf z h hs
-    simp only [GGh.reset, (hne z h).1, (hne z h).2, or_self, ite_false, o5, hP, o2,
-      hfam' _ p1 p2]
+    simp only [GGh.reset, (hne z h).1, (hne z h).2, or_self, ite_false, o5, hP, o2, hfam' _ p1 p2]
     exact hG.ghO z h hs
   · intro z hz hs
     rcases (S.live z).mp hz with h | h | h

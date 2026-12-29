@@ -434,15 +434,9 @@ private theorem marked_rank_total_expansion :
     rw [hmm, Rat.cast_zero]; ring
 
 open scoped Classical ComplexOrder in
-private theorem marked_rank_weighted_expansion :
-    ∀ {n : ℕ},
-    ∀ {s : ℕ},
-    ∀ (γ : Nat.Partition s),
-    ∀ (a : (Fin s → Fin (n + 2)) → ℂ),
-    ∀ (_ha : centralProj (d := n + 2) γ *ᵥ a = a),
-    ∀ (w : (Fin (n + 2) → Fin (n + 2)) → ℂ),
-    ∀ {j : ℕ},
-    ∀ (_hjq : j < n + 2),
+private theorem marked_rank_weighted_expansion : ∀ {n : ℕ}, ∀ {s : ℕ}, ∀ (γ : Nat.Partition s),
+    ∀ (a : (Fin s → Fin (n + 2)) → ℂ), ∀ (_ha : centralProj (d := n + 2) γ *ᵥ a = a),
+    ∀ (w : (Fin (n + 2) → Fin (n + 2)) → ℂ), ∀ {j : ℕ}, ∀ (_hjq : j < n + 2),
     let q : ℕ := n + 2
     let γd := YoungDiagram.ofPartition γ
     ∀ (_hcol : (YoungDiagram.ofPartition γ).colLen 0 < n + 2),
@@ -474,26 +468,20 @@ private theorem marked_rank_weighted_expansion :
     let eOf : (J : Finset (ℕ × ℕ)) → J ∈ L → MonoidAlgebra ℂ (Perm (Fin s)) :=
         fun J hJ => blockLeftAlg (Nat.sub_le s j) (centralIdempotent (μOf J hJ))
     let M : Perm (Fin s) → (Fin (s - q) → Fin q) → (Fin (q - j) → Fin q) → (Fin (q - j) →
-      Fin q) → ℂ :=
-        fun σ f0 cM gR =>
-          ∑ J ∈ L.attach,
-            contractK j hjs hjle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d :=
-              q) σ *ᵥ a)) w
-              (joinFin (show s - q ≤ s - j by omega) f0 (cM ∘ finCongr (by omega))) gR
-    ∀ (_hM_hs : ∀ σ : Perm (Fin s),
-          ∑ f0 : Fin (s - q) → Fin q, ∑ cM : Fin (q - j) → Fin q, ∑ gR : Fin (q - j) → Fin q,
-            star (M σ f0 cM gR) * M σ f0 cM gR =
-          ∑ J ∈ L.attach, ∑ fL : Fin (s - j) → Fin q, ∑ gR : Fin (q - j) → Fin q,
-            star (contractK j hjs hjle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d :=
-              q) σ *ᵥ a)) w fL gR) *
-              contractK j hjs hjle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d :=
-                q) σ *ᵥ a)) w fL gR),
+      Fin q) → ℂ := fun σ f0 cM gR =>
+          ∑ J ∈ L.attach, contractK j hjs hjle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat
+            (d := q) σ *ᵥ a)) w (joinFin (show s - q ≤ s - j by omega) f0 (cM ∘ finCongr (by
+            omega))) gR
+    ∀ (_hM_hs : ∀ σ : Perm (Fin s), ∑ f0 : Fin (s - q) → Fin q, ∑ cM : Fin (q - j) → Fin q, ∑ gR :
+        Fin (q - j) → Fin q, star (M σ f0 cM gR) * M σ f0 cM gR = ∑ J ∈ L.attach, ∑ fL : Fin (s -
+        j) → Fin q, ∑ gR : Fin (q - j) → Fin q, star (contractK j hjs hjle (tensorAction (eOf J.1
+        J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR) * contractK j hjs hjle (tensorAction
+        (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR),
     let c : ℝ := ((n + 1).factorial : ℝ) ^ s
     ((q.choose j : ℕ) : ℂ) * ((s.factorial : ℂ)⁻¹ * ∑ σ : Perm (Fin s), ∑ f0 : Fin (s - q) → Fin q,
       ∑ cM : Fin (q - j) → Fin q, ∑ gR : Fin (q - j) → Fin q, star (M σ f0 cM gR) * M σ f0 cM gR) =
     ((((c⁻¹ * (∏ x ∈ Z, ((q : ℝ) - (boxContent x : ℝ))) / ((s.descFactorial q : ℕ) : ℝ)) *
-      ∑ ν : Nat.Partition (s * (n + 1) + q),
-        (eigenW (dualTN a) w μc ν).re *
+      ∑ ν : Nat.Partition (s * (n + 1) + q), (eigenW (dualTN a) w μc ν).re *
           ((((q.choose j : ℕ) : ℚ) * markedMoment q j (stripOfDualDiag γd s q
             (YoungDiagram.ofPartition ν)) : ℚ) : ℝ) : ℝ) : ℂ)) := by
   classical
@@ -501,22 +489,16 @@ private theorem marked_rank_weighted_expansion :
     α₀d hα₀card α₀ hα₀_eq P hhorZ L hμJ_card μOf hμOf_eq hqmc_pos eOf M hM_hs c
   simp_rw [hM_hs]
   rw [Finset.sum_comm, Finset.mul_sum, Finset.mul_sum]
-  have hterm_J : ∀ J : {J // J ∈ L},
-      ((q.choose j : ℕ) : ℂ) * ((s.factorial : ℂ)⁻¹ * ∑ σ : Perm (Fin s),
-        ∑ fL : Fin (s - j) → Fin q, ∑ gR : Fin (q - j) → Fin q,
-          star (contractK j hjs hjle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d :=
-            q) σ *ᵥ a)) w fL gR) *
-            contractK j hjs hjle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d :=
-              q) σ *ᵥ a)) w fL gR) =
-      (((c : ℂ)⁻¹ * (∏ x ∈ Z, ((q : ℂ) - (boxContent x : ℂ))) / ((s.descFactorial q : ℕ) : ℂ)) *
-        ((q.choose j : ℕ) : ℂ)⁻¹) *
-      ∑ ν : Nat.Partition (s * (n + 1) + q),
-        eigenW (dualTN a) w μc ν *
-          (if J.1 ⊆ stripOfDualDiag γd s q (YoungDiagram.ofPartition ν) then
-            ((sliceWeight J.1 (stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)) : ℚ) : ℂ) *
-              ∏ x ∈ J.1, ((((2 * q : ℤ) - ((stripOfDualDiag γd s q
-                (YoungDiagram.ofPartition ν)).card : ℤ) +
-                boxContent x : ℤ) : ℚ) : ℂ) / ((q : ℂ) - (boxContent x : ℂ))
+  have hterm_J : ∀ J : {J // J ∈ L}, ((q.choose j : ℕ) : ℂ) * ((s.factorial : ℂ)⁻¹ * ∑ σ : Perm
+      (Fin s), ∑ fL : Fin (s - j) → Fin q, ∑ gR : Fin (q - j) → Fin q, star (contractK j hjs hjle
+      (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR) * contractK j
+      hjs hjle (tensorAction (eOf J.1 J.2 * P) *ᵥ (permTensorMat (d := q) σ *ᵥ a)) w fL gR) = (((c
+      : ℂ)⁻¹ * (∏ x ∈ Z, ((q : ℂ) - (boxContent x : ℂ))) / ((s.descFactorial q : ℕ) : ℂ)) *
+      ((q.choose j : ℕ) : ℂ)⁻¹) * ∑ ν : Nat.Partition (s * (n + 1) + q), eigenW (dualTN a) w μc ν
+      * (if J.1 ⊆ stripOfDualDiag γd s q (YoungDiagram.ofPartition ν) then
+            ((sliceWeight J.1 (stripOfDualDiag γd s q (YoungDiagram.ofPartition ν)) : ℚ) : ℂ) * ∏
+              x ∈ J.1, ((((2 * q : ℤ) - ((stripOfDualDiag γd s q (YoungDiagram.ofPartition
+              ν)).card : ℤ) + boxContent x : ℤ) : ℚ) : ℂ) / ((q : ℂ) - (boxContent x : ℂ))
           else 0) := by
     intro J
     have hJleg : IsLegalRemoval γd J.1 := (Finset.mem_filter.1 J.2).2
@@ -549,9 +531,8 @@ private theorem marked_rank_weighted_expansion :
         exact_mod_cast this.ne'
     have hqpcJ_ne : ∀ x ∈ J.1, ((q : ℂ) + (boxContent x : ℂ)) ≠ 0 := fun x hx => by
       have hxγ : x ∈ γd.cells := (Finset.mem_sdiff.1 ((sdiff_removeDiag_cells hJleg).symm ▸ hx)).1
-      have hrow' : x.1 < γd.colLen 0 :=
-        lt_of_lt_of_le (YoungDiagram.mem_iff_lt_colLen.1 ((YoungDiagram.mem_cells _).1 hxγ))
-          (γd.colLen_anti 0 x.2 (Nat.zero_le _))
+      have hrow' : x.1 < γd.colLen 0 := lt_of_lt_of_le (YoungDiagram.mem_iff_lt_colLen.1
+        ((YoungDiagram.mem_cells _).1 hxγ)) (γd.colLen_anti 0 x.2 (Nat.zero_le _))
       have hq_row : x.1 < q := hrow'.trans (show γd.colLen 0 < q from hcol)
       have : (0 : ℤ) < (q : ℤ) + boxContent x := by
         simp only [boxContent]
@@ -560,27 +541,20 @@ private theorem marked_rank_weighted_expansion :
     have hdq_ne : ((s.descFactorial q : ℕ) : ℂ) ≠ 0 :=
       Nat.cast_ne_zero.2 (Nat.descFactorial_pos.2 hqs).ne'
     have h1 : ((q.choose j : ℕ) : ℂ) * (((sliceWeight J.1 Z / ((q.choose j : ℕ) : ℚ) : ℚ) : ℂ) *
-          (spechtChar α₀ 1 / spechtChar (μOf J.1 J.2) 1) *
-            markedNormSq j hjs hjle (μOf J.1 J.2) a w) =
-        ((((s.descFactorial j : ℕ) : ℂ) / ((s.descFactorial q : ℕ) : ℂ)) *
-          (∏ x ∈ Z, ((q : ℂ) - (boxContent x : ℂ))) / (∏ x ∈ J.1,
-            ((q : ℂ) - (boxContent x : ℂ)))) *
-          (((s.descFactorial j : ℕ) : ℂ) * ((q.choose j : ℕ) : ℂ))⁻¹ *
-          (((s.descFactorial j : ℕ) : ℂ) * ((q.choose j : ℕ) : ℂ) *
-            markedNormSq j hjs hjle (μOf J.1 J.2) a w) := by
+        (spechtChar α₀ 1 / spechtChar (μOf J.1 J.2) 1) * markedNormSq j hjs hjle (μOf J.1 J.2) a
+        w) = ((((s.descFactorial j : ℕ) : ℂ) / ((s.descFactorial q : ℕ) : ℂ)) * (∏ x ∈ Z, ((q : ℂ)
+        - (boxContent x : ℂ))) / (∏ x ∈ J.1, ((q : ℂ) - (boxContent x : ℂ)))) * (((s.descFactorial
+        j : ℕ) : ℂ) * ((q.choose j : ℕ) : ℂ))⁻¹ * (((s.descFactorial j : ℕ) : ℂ) * ((q.choose j :
+        ℕ) : ℂ) * markedNormSq j hjs hjle (μOf J.1 J.2) a w) := by
       rw [Rat.cast_div, Rat.cast_natCast]
-      have hrat' : ((sliceWeight J.1 Z : ℚ) : ℂ) * (spechtChar α₀ 1 / spechtChar
-        (μOf J.1 J.2) 1) =
-          (((s.descFactorial j : ℕ) : ℂ) / ((s.descFactorial q : ℕ) : ℂ)) *
-            (∏ x ∈ Z, ((q : ℂ) - (boxContent x : ℂ))) / (∏ x ∈ J.1,
-              ((q : ℂ) - (boxContent x : ℂ))) := by
+      have hrat' : ((sliceWeight J.1 Z : ℚ) : ℂ) * (spechtChar α₀ 1 / spechtChar (μOf J.1 J.2) 1)
+        = (((s.descFactorial j : ℕ) : ℂ) / ((s.descFactorial q : ℕ) : ℂ)) * (∏ x ∈ Z, ((q : ℂ) -
+        (boxContent x : ℂ))) / (∏ x ∈ J.1, ((q : ℂ) - (boxContent x : ℂ))) := by
         rw [eq_div_iff hqmcJ_ne]; exact hratio
-      have hre : ((q.choose j : ℕ) : ℂ) * (((sliceWeight J.1 Z : ℚ) : ℂ) /
-        ((q.choose j : ℕ) : ℂ) *
-            (spechtChar α₀ 1 / spechtChar (μOf J.1 J.2) 1) *
-              markedNormSq j hjs hjle (μOf J.1 J.2) a w) =
-          (((sliceWeight J.1 Z : ℚ) : ℂ) * (spechtChar α₀ 1 / spechtChar (μOf J.1 J.2) 1)) *
-            markedNormSq j hjs hjle (μOf J.1 J.2) a w := by field_simp [hcj_ne]
+      have hre : ((q.choose j : ℕ) : ℂ) * (((sliceWeight J.1 Z : ℚ) : ℂ) / ((q.choose j : ℕ) : ℂ)
+        * (spechtChar α₀ 1 / spechtChar (μOf J.1 J.2) 1) * markedNormSq j hjs hjle (μOf J.1 J.2) a
+        w) = (((sliceWeight J.1 Z : ℚ) : ℂ) * (spechtChar α₀ 1 / spechtChar (μOf J.1 J.2) 1)) *
+        markedNormSq j hjs hjle (μOf J.1 J.2) a w := by field_simp [hcj_ne]
       rw [hre, hrat']; field_simp [hcj_ne, hdj_ne, hdq_ne, hqmcJ_ne]
     rw [h1, hmns]
     rw [← mul_assoc, Finset.mul_sum, Finset.mul_sum]
@@ -589,14 +563,11 @@ private theorem marked_rank_weighted_expansion :
     by_cases hJS : J.1 ⊆ S
     · rw [ite_eq_left hJS]
       simp only [markedContractionFactor, hJS, ↓reduceIte, Rat.cast_mul, Rat.cast_prod,
-        Rat.cast_div,
-        Rat.cast_add, Rat.cast_natCast, Rat.cast_intCast]
-      have hprod_eq : (∏ x ∈ J.1, ((((q : ℕ) : ℤ) + boxContent x : ℤ) : ℂ)) *
-            (∏ x ∈ J.1, ((((2 * (q : ℤ) - (S.card : ℤ) + boxContent x : ℤ) : ℂ)) /
-              ((q : ℂ) + (boxContent x : ℂ)))) /
-            (∏ x ∈ J.1, ((q : ℂ) - (boxContent x : ℂ))) =
-          ∏ x ∈ J.1, ((((2 * (q : ℤ) - (S.card : ℤ) + boxContent x : ℤ) : ℂ)) /
-            ((q : ℂ) - (boxContent x : ℂ))) := by
+        Rat.cast_div, Rat.cast_add, Rat.cast_natCast, Rat.cast_intCast]
+      have hprod_eq : (∏ x ∈ J.1, ((((q : ℕ) : ℤ) + boxContent x : ℤ) : ℂ)) * (∏ x ∈ J.1, ((((2 *
+          (q : ℤ) - (S.card : ℤ) + boxContent x : ℤ) : ℂ)) / ((q : ℂ) + (boxContent x : ℂ)))) / (∏
+          x ∈ J.1, ((q : ℂ) - (boxContent x : ℂ))) = ∏ x ∈ J.1, ((((2 * (q : ℤ) - (S.card : ℤ) +
+          boxContent x : ℤ) : ℂ)) / ((q : ℂ) - (boxContent x : ℂ))) := by
         rw [← Finset.prod_mul_distrib, ← Finset.prod_div_distrib]
         refine Finset.prod_congr rfl fun x hx => ?_
         have hne1 := hqpcJ_ne x hx
@@ -609,8 +580,7 @@ private theorem marked_rank_weighted_expansion :
       have hcC : (((n + 1).factorial : ℂ) ^ s) = (c : ℂ) := by simp [c]
       rw [hcC, ← hprod_eq]
       dsimp only [q] at hcj_ne hdq_ne hqmcJ_ne ⊢
-      have hre : ∀ (dj dq pZ pJ cj cC pqc eig sw p2q : ℂ),
-          dj ≠ 0 → cj ≠ 0 → dq ≠ 0 → pJ ≠ 0 →
+      have hre : ∀ (dj dq pZ pJ cj cC pqc eig sw p2q : ℂ), dj ≠ 0 → cj ≠ 0 → dq ≠ 0 → pJ ≠ 0 →
           ((dj / dq * pZ / pJ) * (dj * cj)⁻¹ * (cC⁻¹ * pqc)) * (eig * (sw * p2q)) =
             ((cC⁻¹ * pZ / dq) * cj⁻¹) * (eig * (sw * (pqc * p2q / pJ))) := by
         intro dj dq pZ pJ cj cC pqc eig sw p2q hdj hcj hdq hpJ
@@ -638,26 +608,20 @@ private theorem marked_rank_weighted_expansion :
     Complex.ext rfl (by simp [(Complex.nonneg_iff.1 (eigenW_nonneg (dualTN a) w μc ν)).2])
   conv_lhs => rw [← Finset.mul_sum, heig_re]
   -- Compare `∑ J ∈ L.attach, if J ⊆ S then ...` with `C(q, j)^2 * markedMoment q j S`
-  have hsum_mm : ∑ J ∈ L.attach,
-        (if J.1 ⊆ S then
-          ((sliceWeight J.1 S : ℚ) : ℂ) *
-            ∏ x ∈ J.1, ((((2 * q : ℤ) - (S.card : ℤ) +
+  have hsum_mm : ∑ J ∈ L.attach, (if J.1 ⊆ S then
+          ((sliceWeight J.1 S : ℚ) : ℂ) * ∏ x ∈ J.1, ((((2 * q : ℤ) - (S.card : ℤ) +
               boxContent x : ℤ) : ℚ) : ℂ) / ((q : ℂ) - (boxContent x : ℂ))
         else 0) =
-      ∑ J ∈ S.powersetCard j,
-        ((sliceWeight J S : ℚ) : ℂ) *
-          ∏ x ∈ J, ((((2 * q : ℤ) - (S.card : ℤ) + boxContent x : ℤ) : ℚ) : ℂ) / ((q : ℂ) -
-            (boxContent x : ℂ)) := by
+      ∑ J ∈ S.powersetCard j, ((sliceWeight J S : ℚ) : ℂ) * ∏ x ∈ J, ((((2 * q : ℤ) - (S.card : ℤ)
+          + boxContent x : ℤ) : ℚ) : ℂ) / ((q : ℂ) - (boxContent x : ℂ)) := by
     rw [Finset.sum_attach L (fun J => if J ⊆ S then
-      ((sliceWeight J S : ℚ) : ℂ) *
-        ∏ x ∈ J, ((((2 * q : ℤ) - (S.card : ℤ) + boxContent x : ℤ) : ℚ) : ℂ) / ((q : ℂ) -
-          (boxContent x : ℂ))
+      ((sliceWeight J S : ℚ) : ℂ) * ∏ x ∈ J, ((((2 * q : ℤ) - (S.card : ℤ) + boxContent x : ℤ) :
+        ℚ) : ℂ) / ((q : ℂ) - (boxContent x : ℂ))
       else 0)]
     rw [← Finset.sum_filter_add_sum_filter_not L (fun J => J ⊆ S)]
     have h0 : ∑ J ∈ L.filter (fun J => ¬ J ⊆ S), (if J ⊆ S then
-          ((sliceWeight J S : ℚ) : ℂ) *
-            ∏ x ∈ J, ((((2 * q : ℤ) - (S.card : ℤ) + boxContent x : ℤ) : ℚ) : ℂ) / ((q : ℂ) -
-              (boxContent x : ℂ))
+          ((sliceWeight J S : ℚ) : ℂ) * ∏ x ∈ J, ((((2 * q : ℤ) - (S.card : ℤ) + boxContent x : ℤ)
+            : ℚ) : ℂ) / ((q : ℂ) - (boxContent x : ℂ))
           else 0) = 0 :=
       Finset.sum_eq_zero fun J hJ => by simp [(Finset.mem_filter.1 hJ).2]
     rw [h0, add_zero]
@@ -667,22 +631,18 @@ private theorem marked_rank_weighted_expansion :
       exact ⟨fun ⟨⟨⟨_, hJc⟩, hJl⟩, hJS⟩ => ⟨⟨hJS, hJc⟩, hJl⟩,
         fun ⟨⟨hJS, hJc⟩, hJl⟩ => ⟨⟨⟨hJS.trans hSZ, hJc⟩, hJl⟩, hJS⟩⟩
     rw [hfilt_eq]
-    have hite : ∀ J ∈ (S.powersetCard j).filter (fun J => IsLegalRemoval γd J),
-        (if J ⊆ S then
-          ((sliceWeight J S : ℚ) : ℂ) *
-            ∏ x ∈ J, ((((2 * q : ℤ) - (S.card : ℤ) + boxContent x : ℤ) : ℚ) : ℂ) / ((q : ℂ) -
-              (boxContent x : ℂ))
+    have hite : ∀ J ∈ (S.powersetCard j).filter (fun J => IsLegalRemoval γd J), (if J ⊆ S then
+          ((sliceWeight J S : ℚ) : ℂ) * ∏ x ∈ J, ((((2 * q : ℤ) - (S.card : ℤ) + boxContent x : ℤ)
+            : ℚ) : ℂ) / ((q : ℂ) - (boxContent x : ℂ))
         else 0) =
-        ((sliceWeight J S : ℚ) : ℂ) *
-          ∏ x ∈ J, ((((2 * q : ℤ) - (S.card : ℤ) + boxContent x : ℤ) : ℚ) : ℂ) / ((q : ℂ) -
-            (boxContent x : ℂ)) :=
+        ((sliceWeight J S : ℚ) : ℂ) * ∏ x ∈ J, ((((2 * q : ℤ) - (S.card : ℤ) + boxContent x : ℤ) :
+          ℚ) : ℂ) / ((q : ℂ) - (boxContent x : ℂ)) :=
       fun J hJ => ite_eq_left (Finset.mem_powersetCard.1 (Finset.mem_filter.1 hJ).1).1
     rw [Finset.sum_congr rfl hite]
     refine Finset.sum_subset (Finset.filter_subset _ _) fun J hJ hJnot => ?_
     have hnot : ¬ IsLegalRemoval γd J := fun h => hJnot (Finset.mem_filter.2 ⟨hJ, h⟩)
     rw [sliceWeight_eq_zero_of_not_isLegalRemoval_subset
-      (Finset.mem_powersetCard.1 hJ).1 hSleg hnot,
-      Rat.cast_zero, zero_mul]
+      (Finset.mem_powersetCard.1 hJ).1 hSleg hnot, Rat.cast_zero, zero_mul]
   rw [hsum_mm]
   have hcj_ne : ((q.choose j : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.choose_pos hjle).ne'
   rw [Complex.ofReal_ratCast]

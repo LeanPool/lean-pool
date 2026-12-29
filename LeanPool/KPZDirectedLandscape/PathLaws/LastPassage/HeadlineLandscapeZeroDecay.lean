@@ -37,30 +37,24 @@ namespace PathLaws.DL
 theorem continuumDyadicExtension_zero_decay_of_deps
     (h_one : ∀ (L : ProbabilityMeasure LineEnsemble) (_hL : Tendsto paddedLaw atTop (𝓝 L))
     (σ : ProbabilityMeasure Sheet) (_hσ : IsAirySheetLaw L σ),
-    ∃ C a : ℝ, 0 < C ∧ 0 < a ∧
-      ∀ (d : ℝ) (hd : 0 < d) (x y m : ℝ), 0 < m →
+    ∃ C a : ℝ, 0 < C ∧ 0 < a ∧ ∀ (d : ℝ) (hd : 0 < d) (x y m : ℝ), 0 < m →
         (σ.toMeasure.map (continuumLandscapeScaleSheet d hd)).real
           {q | m * d ^ ((1 : ℝ) / 3) < |q (x,y) + (x-y)^2 / d|} ≤
           C * Real.exp (-a * m ^ ((3 : ℝ) / 2)))
     (h_near :
-    ∃ M : ℝ, 0 < M ∧
-      ∀ (B : CompactModulusDyadicBox) (K : ℤ)
+    ∃ M : ℝ, 0 < M ∧ ∀ (B : CompactModulusDyadicBox) (K : ℤ)
         (hK : ∀ j, compactEdgeBaseExponent B j ≤ (compactEdgePower j : ℤ) * K),
       (2 : ℝ) ^ K ≤ 4 * Real.sqrt B.b →
       ∀ (f : DyadicLandscape) (g : Field), (∀ I : DyadicInterval, continuumLandscapeSlab I.1.1.1
         I.1.2.1 I.2 (g) = (f) I) →
       ∀ (A : ℝ), 0 ≤ A → (∀ (i : Fin 4) (n : ℕ) (e : compactEdgeFamily (B) (K) i n),
-    compactEdgeIncrement (B) (K) (hK) i n e (f) ≤
-      (A) * (compactEdgeMesh (B) (K) i e.1.1 n) ^
+    compactEdgeIncrement (B) (K) (hK) i n e (f) ≤ (A) * (compactEdgeMesh (B) (K) i e.1.1 n) ^
         (if e.1.1.val < 2 then (1 : ℝ) / 2 else (1 : ℝ) / 3) *
-        ((n : ℝ) + 1) ^
-          (1 / (if e.1.1.val < 2 then (2 : ℝ) else (3 : ℝ) / 2))) →
+        ((n : ℝ) + 1) ^ (1 / (if e.1.1.val < 2 then (2 : ℝ) else (3 : ℝ) / 2))) →
       ∀ (n : ℕ), B.ε = ((2 : ℝ) ^ (n + 1))⁻¹ →
-      ∀ p q : X, (∀ i, |p.1 i| ≤ B.b) → (∀ i, |q.1 i| ≤ B.b) →
-        B.ε ≤ δ[p] → B.ε ≤ δ[q] →
+      ∀ p q : X, (∀ i, |p.1 i| ≤ B.b) → (∀ i, |q.1 i| ≤ B.b) → B.ε ≤ δ[p] → B.ε ≤ δ[q] →
         0 < ‖p.1 - q.1‖ → ‖p.1 - q.1‖ ≤ B.ε ^ 3 / B.b ^ 3 →
-        |Center[g,p] - Center[g,q]| ≤
-          (M * A) * ‖p.1 - q.1‖ ^ ((1 : ℝ) / 3) *
+        |Center[g,p] - Center[g,q]| ≤ (M * A) * ‖p.1 - q.1‖ ^ ((1 : ℝ) / 3) *
             (Real.log (‖p.1 - q.1‖⁻¹)) ^ ((2 : ℝ) / 3))
     (L : ProbabilityMeasure LineEnsemble) (hL : Tendsto paddedLaw atTop (𝓝 L))
     (σ : ProbabilityMeasure Sheet) (hσ : IsAirySheetLaw L σ)
@@ -72,11 +66,9 @@ theorem continuumDyadicExtension_zero_decay_of_deps
       Real.sqrt B.H ≤ (2 : ℝ) ^ K ∧ (2 : ℝ) ^ K ≤ 4 * Real.sqrt B.b ∧
       ∃ A : DyadicLandscape → ℝ, Measurable A ∧ (∀ f, 0 ≤ A f) ∧
         (∀ᵐ f ∂(P).toMeasure, (∀ (i : Fin 4) (n : ℕ) (e : compactEdgeFamily (B) (K) i n),
-    compactEdgeIncrement (B) (K) (hK) i n e (f) ≤
-      (A (f)) * (compactEdgeMesh (B) (K) i e.1.1 n) ^
+    compactEdgeIncrement (B) (K) (hK) i n e (f) ≤ (A (f)) * (compactEdgeMesh (B) (K) i e.1.1 n) ^
         (if e.1.1.val < 2 then (1 : ℝ) / 2 else (1 : ℝ) / 3) *
-        ((n : ℝ) + 1) ^
-          (1 / (if e.1.1.val < 2 then (2 : ℝ) else (3 : ℝ) / 2)))) ∧
+        ((n : ℝ) + 1) ^ (1 / (if e.1.1.val < 2 then (2 : ℝ) else (3 : ℝ) / 2)))) ∧
         ∀ m : ℝ, 0 < m → (P).toMeasure.real {f | m < A f} ≤
           C * B.b ^ 10 * B.ε⁻¹ ^ 6 * Real.exp (-D * m ^ ((3 : ℝ) / 2)))) :
     (∃ A a : ℝ, 0 < A ∧ 0 < a ∧
@@ -117,8 +109,7 @@ theorem continuumDyadicExtension_zero_decay_of_deps
     intro p
     exact (ContinuousMap.measurable_eval p).add measurable_const
   -- Transfer the scaled one-point tail through the real slab law.
-  have hFtail : ∀ p, ∀ m : ℝ, 0 < m →
-      μ.real {g | m * δ[p] ^ ((1 : ℝ) / 3) < |F g p|} ≤
+  have hFtail : ∀ p, ∀ m : ℝ, 0 < m → μ.real {g | m * δ[p] ^ ((1 : ℝ) / 3) < |F g p|} ≤
         A₀ * Real.exp (-a₀ * m ^ ((3 : ℝ) / 2)) := by
     intro p m hm
     let T := continuumLandscapeSlab (p.1 2) (p.1 3) p.2
@@ -146,8 +137,7 @@ theorem continuumDyadicExtension_zero_decay_of_deps
     calc
       _ ≤ C * Real.exp (-a * m ^ ((3 : ℝ) / 2)) := hone _ (sub_pos.mpr p.2) _ _ _ hm
       _ ≤ A₀ * Real.exp (-a₀ * m ^ ((3 : ℝ) / 2)) := by
-        apply mul_le_mul (le_max_left _ _) (Real.exp_le_exp.mpr ?_)
-          (Real.exp_nonneg _) hA₀.le
+        apply mul_le_mul (le_max_left _ _) (Real.exp_le_exp.mpr ?_) (Real.exp_nonneg _) hA₀.le
         exact mul_le_mul_of_nonneg_right (neg_le_neg (min_le_left _ _)) (Real.rpow_nonneg hm.le _)
   -- Select a box and the edge witness at each shifted dyadic level.
   have hscale (n : ℕ) : 0 < ((2 : ℝ) ^ (n + 1))⁻¹ ∧

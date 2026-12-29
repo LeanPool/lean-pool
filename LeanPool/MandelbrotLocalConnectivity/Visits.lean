@@ -1401,12 +1401,10 @@ private lemma bounded_flow_fields_on_disk (A : ℝ) :
 /-- **Proposition 16.3** of [Jas26b], formula (16.1). Here `s = log v` with `v = log μ`, the point
 `a = Jv` of the
 covering `𝒜` is `s + log J`, and `br s = log (μ - 1)`. -/
-theorem prop_16_3 (hC : 0 < C) (hS : Schottky) {K : Set ℂ} (hK : IsCompact K) (hKc : K ⊆ cover)
-    {r : ℝ} (hr : 0 < r)
-    (hr1 : r ≤ 1) {δ : ℝ} (hδ : 0 < δ) : ∃ k₀ J₀ : ℕ, ∀ Z : Sat C Λ, k₀ ≤ Z.k → ∀ J : ℕ,
-        J₀ ≤ J → ∀ s : ℂ,
-      s + Real.log J ∈ K → ∀ j : ℕ, r * J ≤ j → j ≤ J → ∀ i ≤ Z.n,
-        ‖vis Z.toCyc j i (br s) - X (s + Real.log j)‖ ≤ δ := by
+theorem prop_16_3 (hC : 0 < C) (hS : Schottky) {K : Set ℂ} (hK : IsCompact K) (hKc : K ⊆ cover) {r
+    : ℝ} (hr : 0 < r) (hr1 : r ≤ 1) {δ : ℝ} (hδ : 0 < δ) : ∃ k₀ J₀ : ℕ, ∀ Z : Sat C Λ, k₀ ≤ Z.k →
+    ∀ J : ℕ, J₀ ≤ J → ∀ s : ℂ, s + Real.log J ∈ K → ∀ j : ℕ, r * J ≤ j → j ≤ J → ∀ i ≤ Z.n, ‖vis
+    Z.toCyc j i (br s) - X (s + Real.log j)‖ ≤ δ := by
   have hpi := Real.pi_pos
   obtain ⟨W, hW⟩ := hK.isBounded.exists_norm_le
   have hl2 : 0 < Real.log 2 := Real.log_pos one_lt_two
@@ -1441,8 +1439,7 @@ theorem prop_16_3 (hC : 0 < C) (hS : Schottky) {K : Set ℂ} (hK : IsCompact K) 
   have hAb : ∀ σ ∈ K₁, ‖X σ‖ ≤ A := fun σ h => (hA' _ (mem_image_of_mem X h)).trans (le_abs_self _)
   obtain ⟨B, hB0, hBb⟩ := bounded_flow_fields_on_disk A
   set Cg := 2 * π * B + 1 with hCg
-  have hCg1 : 1 ≤ Cg := by have : 0 ≤ 2 * π * B := by positivity
-                           linarith
+  have hCg1 : 1 ≤ Cg := by have : 0 ≤ 2 * π * B := by positivity linarith
   set δ₃ := min (δ / 2) (1 / 4) with hδ₃
   have hδ₃0 : 0 < δ₃ := by positivity
   set η := Real.exp (-Cg) * δ₃ / 4 with hη
@@ -1567,9 +1564,8 @@ theorem prop_16_3 (hC : 0 < C) (hS : Schottky) {K : Set ℂ} (hK : IsCompact K) 
   have hx0 : x 0 = X (s + Real.log j₀) := by
     simp only [hx]; rw [add_zero, add_log_div hj₀0 hJ1]
   have hjj : ((j - j₀ : ℕ) : ℝ) = j - j₀ := Nat.cast_sub hj₀j
-  have hmain := Passage.lemma_16_1a (x := x) (g := fun y => a * V y) (G := Z.ret 0 Z.n (br s))
-      (s₁ := s₁) (ϱ := 1 / 2)
-    (Cg := Cg) (η := η) (d₀ := η) (N := J) isOpen_univ (by
+  have hmain := Passage.lemma_16_1a (x := x) (g := fun y => a * V y) (G := Z.ret 0 Z.n (br s)) (s₁
+    := s₁) (ϱ := 1 / 2) (Cg := Cg) (η := η) (d₀ := η) (N := J) isOpen_univ (by
       linarith [show 0 ≤ (j₀ : ℝ) / J by positivity])
     (by exact_mod_cast hJ1) hxd (subset_univ _)
     (fun y _ => ((deriv_V y).const_mul a).differentiableAt.differentiableWithinAt) hCg1

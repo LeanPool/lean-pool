@@ -280,10 +280,7 @@ private def BaseTupleHslotsStatement : Prop :=
     (hRtree I hI).left).val I) = stagTuple f g u t I
 
 open scoped Classical in
-private def BaseTupleConclusion39Statement : Prop :=
-  ∀ (κ : LocalKernelClass)
-    (c₂ : ℕ)
-    (cp : ℕ)
+private def BaseTupleConclusion39Statement : Prop := ∀ (κ : LocalKernelClass) (c₂ : ℕ) (cp : ℕ)
     (Wp : ℝ)
     (c₁ : ℕ)
     (C₁ : ℕ)
@@ -312,41 +309,25 @@ private def BaseTupleConclusion39Statement : Prop :=
     (Ma : ℕ)
     (Mb : ℕ)
     (_ : (0 : ℝ) < ε),
-  let H : ℝ :=
-    max Hc Wp ^ (6 : ℕ)
-  let D : ℝ :=
-    max H (Real.exp ((↑C₁ : ℝ) * ((1 : ℝ) + Bp + Real.log H) ^ C₁))
-  let Wa : ℕ :=
-    (2 : ℕ) * Mt * ((2 : ℕ) * Mt) * ⌊D⌋₊ + Ma
-  let Wb : ℕ :=
-    (2 : ℕ) * Mt * ((2 : ℕ) * Mt) * ⌊D⌋₊ + Mb
-  let S₀ : ℝ :=
-    (1 : ℝ) + (6 : ℝ) * (↑Mt : ℝ)
-  let Sp : ℝ :=
-    (↑Wa : ℝ) * √((2 : ℝ) ^ K₀ / ε) + (1 : ℝ)
-  let i : Fin (4 : ℕ) :=
-    stagPos u
-  let k : Fin (4 : ℕ) :=
-    stagPos t
-  ∀ (sa : Fin (4 : ℕ))
-    (sb : Fin (4 : ℕ)),
-  let la : ℕ :=
-    StaggerCell.lastLevel sa t
+  let H : ℝ := max Hc Wp ^ (6 : ℕ)
+  let D : ℝ := max H (Real.exp ((↑C₁ : ℝ) * ((1 : ℝ) + Bp + Real.log H) ^ C₁))
+  let Wa : ℕ := (2 : ℕ) * Mt * ((2 : ℕ) * Mt) * ⌊D⌋₊ + Ma
+  let Wb : ℕ := (2 : ℕ) * Mt * ((2 : ℕ) * Mt) * ⌊D⌋₊ + Mb
+  let S₀ : ℝ := (1 : ℝ) + (6 : ℝ) * (↑Mt : ℝ)
+  let Sp : ℝ := (↑Wa : ℝ) * √((2 : ℝ) ^ K₀ / ε) + (1 : ℝ)
+  let i : Fin (4 : ℕ) := stagPos u
+  let k : Fin (4 : ℕ) := stagPos t
+  ∀ (sa : Fin (4 : ℕ)) (sb : Fin (4 : ℕ)),
+  let la : ℕ := StaggerCell.lastLevel sa t
   ∀ (hla2 : la < t),
-  let lb : ℕ :=
-    StaggerCell.lastLevel sb t
+  let lb : ℕ := StaggerCell.lastLevel sb t
   ∀ (hlb2 : lb < t),
-  let Lset : Finset ℕ :=
-    {u, u - (4 : ℕ), t, t - (4 : ℕ), la, lb}
-  ∀ (hLne : Lset.Nonempty)
-    (_ : SegData G J N seg Lset),
-  let Rf : ℤ × ℤ → ℤ × ℤ :=
-    firstRoot seg Lset hLne
+  let Lset : Finset ℕ := {u, u - (4 : ℕ), t, t - (4 : ℕ), la, lb}
+  ∀ (hLne : Lset.Nonempty) (_ : SegData G J N seg Lset),
+  let Rf : ℤ × ℤ → ℤ × ℤ := firstRoot seg Lset hLne
   let Tup : Finset (ℤ × ℤ) :=
-    {I ∈ dyadicFiniteTree G J N | I.1 + (↑K₀ : ℤ) ≤ J.1 + (↑N : ℤ) ∧ kernelHull G J N w
-      I}
-  let Rs : Finset (ℤ × ℤ) :=
-    Finset.image Rf Tup
+    {I ∈ dyadicFiniteTree G J N | I.1 + (↑K₀ : ℤ) ≤ J.1 + (↑N : ℤ) ∧ kernelHull G J N w I}
+  let Rs : Finset (ℤ × ℤ) := Finset.image Rf Tup
   ∀ (_ : ∀ I ∈ dyadicFiniteTree G J N, Rf I ∈ dyadicFiniteTree G J N ∧ dyadicGridCell G I.1
       I.2 ⊆ dyadicGridCell G (Rf I).1 (Rf I).2)
     (hRsT : ∀ R ∈ Rs, R ∈ dyadicFiniteTree G J N)
@@ -356,8 +337,7 @@ private def BaseTupleConclusion39Statement : Prop :=
   let Y : (ℓ : ℕ) → ℓ ≤ t → (R : ℤ × ℤ) → R ∈ dyadicFiniteTree G J N → LowList G J N R (max c₂
       cp) H :=
     fun ℓ hℓ R hR => (X ℓ R hR).mono le_rfl (hHl ℓ hℓ)
-  ∀ (hu4 : u - (4 : ℕ) ≤ t)
-    (ht4 : t - (4 : ℕ) ≤ t),
+  ∀ (hu4 : u - (4 : ℕ) ≤ t) (ht4 : t - (4 : ℕ) ≤ t),
   let Xi : (R : ℤ × ℤ) → R ∈ dyadicFiniteTree G J N → LowList G J N R (max c₂ cp) H :=
     fun R hR => if u ≤ 4 then Y u hut.le R hR else (Y u hut.le R hR).sub (Y (u - 4) hu4
       R hR)
@@ -497,10 +477,7 @@ private def BaseTupleConclusion39Statement : Prop :=
     p).SubRootProps η₀ ((↑K₀ : ℝ) ^ (2 : ℕ))
 
 open scoped Classical in
-private def BaseTupleConclusion40Statement : Prop :=
-  ∀ (κ : LocalKernelClass)
-    (c₂ : ℕ)
-    (cp : ℕ)
+private def BaseTupleConclusion40Statement : Prop := ∀ (κ : LocalKernelClass) (c₂ : ℕ) (cp : ℕ)
     (Wp : ℝ)
     (c₁ : ℕ)
     (C₁ : ℕ)
@@ -542,39 +519,25 @@ private def BaseTupleConclusion40Statement : Prop :=
     (kb : ℕ)
     (Ma : ℕ)
     (Mb : ℕ),
-  let H : ℝ :=
-    max Hc Wp ^ (6 : ℕ)
-  let D : ℝ :=
-    max H (Real.exp ((↑C₁ : ℝ) * ((1 : ℝ) + Bp + Real.log H) ^ C₁))
-  let Wa : ℕ :=
-    (2 : ℕ) * Mt * ((2 : ℕ) * Mt) * ⌊D⌋₊ + Ma
-  let Wb : ℕ :=
-    (2 : ℕ) * Mt * ((2 : ℕ) * Mt) * ⌊D⌋₊ + Mb
-  let E : ℝ :=
-    baseErr κ ((2 : ℕ) * Mt) ((2 : ℕ) * Mt) D Bp ε K₀ Wa Wb (fitOpponentConst Mt)
+  let H : ℝ := max Hc Wp ^ (6 : ℕ)
+  let D : ℝ := max H (Real.exp ((↑C₁ : ℝ) * ((1 : ℝ) + Bp + Real.log H) ^ C₁))
+  let Wa : ℕ := (2 : ℕ) * Mt * ((2 : ℕ) * Mt) * ⌊D⌋₊ + Ma
+  let Wb : ℕ := (2 : ℕ) * Mt * ((2 : ℕ) * Mt) * ⌊D⌋₊ + Mb
+  let E : ℝ := baseErr κ ((2 : ℕ) * Mt) ((2 : ℕ) * Mt) D Bp ε K₀ Wa Wb (fitOpponentConst Mt)
       (fitOpponentConst Mt)
-  let i : Fin (4 : ℕ) :=
-    stagPos u
-  let k : Fin (4 : ℕ) :=
-    stagPos t
-  ∀ (sa : Fin (4 : ℕ))
-    (sb : Fin (4 : ℕ)),
-  let la : ℕ :=
-    StaggerCell.lastLevel sa t
+  let i : Fin (4 : ℕ) := stagPos u
+  let k : Fin (4 : ℕ) := stagPos t
+  ∀ (sa : Fin (4 : ℕ)) (sb : Fin (4 : ℕ)),
+  let la : ℕ := StaggerCell.lastLevel sa t
   ∀ (hla2 : la < t),
-  let lb : ℕ :=
-    StaggerCell.lastLevel sb t
+  let lb : ℕ := StaggerCell.lastLevel sb t
   ∀ (hlb2 : lb < t),
-  let Lset : Finset ℕ :=
-    {u, u - (4 : ℕ), t, t - (4 : ℕ), la, lb}
+  let Lset : Finset ℕ := {u, u - (4 : ℕ), t, t - (4 : ℕ), la, lb}
   ∀ (hLne : Lset.Nonempty),
-  let Rf : ℤ × ℤ → ℤ × ℤ :=
-    firstRoot seg Lset hLne
+  let Rf : ℤ × ℤ → ℤ × ℤ := firstRoot seg Lset hLne
   let Tup : Finset (ℤ × ℤ) :=
-    {I ∈ dyadicFiniteTree G J N | I.1 + (↑K₀ : ℤ) ≤ J.1 + (↑N : ℤ) ∧ kernelHull G J N w
-      I}
-  let Rs : Finset (ℤ × ℤ) :=
-    Finset.image Rf Tup
+    {I ∈ dyadicFiniteTree G J N | I.1 + (↑K₀ : ℤ) ≤ J.1 + (↑N : ℤ) ∧ kernelHull G J N w I}
+  let Rs : Finset (ℤ × ℤ) := Finset.image Rf Tup
   ∀ (hRtree : ∀ I ∈ dyadicFiniteTree G J N, Rf I ∈ dyadicFiniteTree G J N ∧ dyadicGridCell G I.1
       I.2 ⊆ dyadicGridCell G (Rf I).1 (Rf I).2)
     (hRsT : ∀ R ∈ Rs, R ∈ dyadicFiniteTree G J N)
@@ -585,14 +548,11 @@ private def BaseTupleConclusion40Statement : Prop :=
   let Y : (ℓ : ℕ) → ℓ ≤ t → (R : ℤ × ℤ) → R ∈ dyadicFiniteTree G J N → LowList G J N R (max c₂
       cp) H :=
     fun ℓ hℓ R hR => (X ℓ R hR).mono le_rfl (hHl ℓ hℓ)
-  ∀ (hu4 : u - (4 : ℕ) ≤ t)
-    (ht4 : t - (4 : ℕ) ≤ t),
+  ∀ (hu4 : u - (4 : ℕ) ≤ t) (ht4 : t - (4 : ℕ) ≤ t),
   let Xi : (R : ℤ × ℤ) → R ∈ dyadicFiniteTree G J N → LowList G J N R (max c₂ cp) H :=
-    fun R hR => if u ≤ 4 then Y u hut.le R hR else (Y u hut.le R hR).sub (Y (u - 4) hu4
-      R hR)
+    fun R hR => if u ≤ 4 then Y u hut.le R hR else (Y u hut.le R hR).sub (Y (u - 4) hu4 R hR)
   let Xk : (R : ℤ × ℤ) → R ∈ dyadicFiniteTree G J N → LowList G J N R (max c₂ cp) H :=
-    fun R hR => if t ≤ 4 then Y t le_rfl R hR else (Y t le_rfl R hR).sub (Y (t - 4) ht4
-      R hR)
+    fun R hR => if t ≤ 4 then Y t le_rfl R hR else (Y t le_rfl R hR).sub (Y (t - 4) ht4 R hR)
   let Xga : (R : ℤ × ℤ) → R ∈ dyadicFiniteTree G J N → LowList G J N R (max c₂ cp) H :=
     fun R hR => if 1 ≤ la then Y la hla2.le R hR else LowList.empty
   let Xgb : (R : ℤ × ℤ) → R ∈ dyadicFiniteTree G J N → LowList G J N R (max c₂ cp) H :=

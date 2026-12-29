@@ -397,39 +397,29 @@ approximation on both sides of the delayed replacement of the input in slot `a` 
 high system rooted at the pair's joint birth cell `J'`), and lem:delay to each predictor.
 The absolute scale sum of the replacement error, with cell coefficients of modulus at most one,
 is controlled by the energies on `J'`. -/
-theorem predictorDelay_group (κ : LocalKernelClass) {d e : ℕ} {A : QuadraticChartData d}
-    {A' : QuadraticChartData e} {a i k b : Fin 4}
-    (hai : a ≠ i) (hak : a ≠ k) (hab : a ≠ b) (hik : i ≠ k) (hib : i ≠ b) (hkb : k ≠ b)
-    {B Dl ε : ℝ} {ι : Type} {L : Finset ι} {ψa ψb : ι → QuadraticChartData (d + e)}
-    {lam : ι → ℝ} {coef : ι → ℝ → ℂ}
-    (hP : PredictorApprox κ A A' a i k b B L ψa ψb lam coef) (hDl : 0 ≤ Dl)
-    (hcard : (L.card : ℝ) ≤ Dl) (hcoef : ∀ r, ∑ ℓ ∈ L, ‖coef ℓ r‖ ≤ Dl)
-    (hlam : ∀ ℓ r, coef ℓ r ≠ 0 → |lam ℓ| * r ^ 2 ≤ Dl)
-    (hbdd : ∀ ℓ ∈ L, IsBoundedQuadraticChart (ψa ℓ) ∧ IsBoundedQuadraticChart (ψb ℓ))
-    {G : RealDyadicGrid} {J : ℤ × ℤ} {N : ℕ} {V : Type} [Fintype V]
-    (P : PathColumnSystem G J N V) {J' : ℤ × ℤ} (hJ' : J' ∈ dyadicFiniteTree G J N)
-    (p : ι → V) (hp : ∀ ℓ ∈ L, p ℓ ∈ P.avail J')
-    (hscal : ∀ ℓ ∈ L, ∀ y, P.scalarAt J' (p ℓ) y = conj (quadraticChartAtom (ψa ℓ) y))
-    (hε : ∀ ℓ ∈ L, P.weight (p ℓ) ≤ ε)
-    (f : Lp ℂ 2 (volume : Measure ℝ)) (K₀ : ℕ) (S' : Finset (ℤ × ℤ))
-    (hS' : ∀ I ∈ S', I ∈ pathBelow G J N J') (hK₀ : ∀ I ∈ S', I.1 + K₀ ≤ J.1 + N)
-    (w : ℤ × ℤ → ℝ × ℝ → ℂ) (hw : ∀ I ∈ S', IsAdmissibleLocalKernel κ
-      (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1) (w I))
-    {Fb : ℝ → ℂ} {zb : ℤ × ℤ → ℝ → ℂ} {Kb : ℝ} (hKb : 0 ≤ Kb)
-    (hzb : IsAdmissibleOpponent G J' Fb zb Kb) (hzbd : HasDepthEnergy G J' Fb zb Kb)
-    (hzbm : ∀ I, Measurable (zb I))
-    (hzb2 : ∀ I, MemLp (zb I) 2 (volume.restrict (dyadicGridCell G I.1 I.2)))
-    (c : ℤ × ℤ → ℂ) (hc : ∀ I, ‖c I‖ ≤ 1) :
-    ∑ I ∈ S', dyadicGridLength G I.1 * (‖c I‖ *
-      ‖localProgressionForm (dyadicGridLength G I.1) (w I)
-          (slots4 a i k (f : ℝ → ℂ) (quadraticChartAtom A) (quadraticChartAtom A') (zb I)) -
-        localProgressionForm (dyadicGridLength G I.1) (w I)
-          (slots4 a i k ((P.family J' hJ').delayed f K₀ I) (quadraticChartAtom A)
-            (quadraticChartAtom A') (zb I))‖) ≤
-      (2 * Real.exp (-B) * (2 * (compressionOneConst (P.rooted J') + K₀) + 1) * Kb +
-        Dl ^ 2 * (delayConst κ * ((2 : ℝ)⁻¹ ^ K₀ + (1 + K₀) * Real.sqrt ε) * (1 + Dl) ^ 4 * Kb)) *
-        Real.sqrt (∫ y in dyadicGridCell G J'.1 J'.2, ‖(f : ℝ → ℂ) y‖ ^ 2) *
-        Real.sqrt (∫ y in dyadicGridCell G J'.1 J'.2, ‖Fb y‖ ^ 2) := by
+theorem predictorDelay_group (κ : LocalKernelClass) {d e : ℕ} {A : QuadraticChartData d} {A' :
+    QuadraticChartData e} {a i k b : Fin 4} (hai : a ≠ i) (hak : a ≠ k) (hab : a ≠ b) (hik : i ≠
+    k) (hib : i ≠ b) (hkb : k ≠ b) {B Dl ε : ℝ} {ι : Type} {L : Finset ι} {ψa ψb : ι →
+    QuadraticChartData (d + e)} {lam : ι → ℝ} {coef : ι → ℝ → ℂ} (hP : PredictorApprox κ A A' a i
+    k b B L ψa ψb lam coef) (hDl : 0 ≤ Dl) (hcard : (L.card : ℝ) ≤ Dl) (hcoef : ∀ r, ∑ ℓ ∈ L,
+    ‖coef ℓ r‖ ≤ Dl) (hlam : ∀ ℓ r, coef ℓ r ≠ 0 → |lam ℓ| * r ^ 2 ≤ Dl) (hbdd : ∀ ℓ ∈ L,
+    IsBoundedQuadraticChart (ψa ℓ) ∧ IsBoundedQuadraticChart (ψb ℓ)) {G : RealDyadicGrid} {J : ℤ ×
+    ℤ} {N : ℕ} {V : Type} [Fintype V] (P : PathColumnSystem G J N V) {J' : ℤ × ℤ} (hJ' : J' ∈
+    dyadicFiniteTree G J N) (p : ι → V) (hp : ∀ ℓ ∈ L, p ℓ ∈ P.avail J') (hscal : ∀ ℓ ∈ L, ∀ y,
+    P.scalarAt J' (p ℓ) y = conj (quadraticChartAtom (ψa ℓ) y)) (hε : ∀ ℓ ∈ L, P.weight (p ℓ) ≤ ε)
+    (f : Lp ℂ 2 (volume : Measure ℝ)) (K₀ : ℕ) (S' : Finset (ℤ × ℤ)) (hS' : ∀ I ∈ S', I ∈
+    pathBelow G J N J') (hK₀ : ∀ I ∈ S', I.1 + K₀ ≤ J.1 + N) (w : ℤ × ℤ → ℝ × ℝ → ℂ) (hw : ∀ I ∈
+    S', IsAdmissibleLocalKernel κ (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1) (w I)) {Fb :
+    ℝ → ℂ} {zb : ℤ × ℤ → ℝ → ℂ} {Kb : ℝ} (hKb : 0 ≤ Kb) (hzb : IsAdmissibleOpponent G J' Fb zb Kb)
+    (hzbd : HasDepthEnergy G J' Fb zb Kb) (hzbm : ∀ I, Measurable (zb I)) (hzb2 : ∀ I, MemLp (zb
+    I) 2 (volume.restrict (dyadicGridCell G I.1 I.2))) (c : ℤ × ℤ → ℂ) (hc : ∀ I, ‖c I‖ ≤ 1) : ∑ I
+    ∈ S', dyadicGridLength G I.1 * (‖c I‖ * ‖localProgressionForm (dyadicGridLength G I.1) (w I)
+    (slots4 a i k (f : ℝ → ℂ) (quadraticChartAtom A) (quadraticChartAtom A') (zb I)) -
+    localProgressionForm (dyadicGridLength G I.1) (w I) (slots4 a i k ((P.family J' hJ').delayed f
+    K₀ I) (quadraticChartAtom A) (quadraticChartAtom A') (zb I))‖) ≤ (2 * Real.exp (-B) * (2 *
+    (compressionOneConst (P.rooted J') + K₀) + 1) * Kb + Dl ^ 2 * (delayConst κ * ((2 : ℝ)⁻¹ ^ K₀
+    + (1 + K₀) * Real.sqrt ε) * (1 + Dl) ^ 4 * Kb)) * Real.sqrt (∫ y in dyadicGridCell G J'.1
+    J'.2, ‖(f : ℝ → ℂ) y‖ ^ 2) * Real.sqrt (∫ y in dyadicGridCell G J'.1 J'.2, ‖Fb y‖ ^ 2) := by
   classical
   set Ψ := P.family J' hJ'
   set Ea := Real.sqrt (∫ y in dyadicGridCell G J'.1 J'.2, ‖(f : ℝ → ℂ) y‖ ^ 2)
@@ -455,8 +445,7 @@ theorem predictorDelay_group (κ : LocalKernelClass) {d e : ℕ} {A : QuadraticC
       (dyadicGridCell_measurable G J'.1 J'.2).nullMeasurableSet).mpr ((Lp.memLp f).restrict _))
   have hdep₁ : HasDepthEnergy G J' (f : ℝ → ℂ) za₁ 1 :=
     hasDepthEnergy_fixed G J' ((Lp.memLp f).integrable_norm_pow two_ne_zero).integrableOn
-  have hadm₂ : IsAdmissibleOpponent G J' (f : ℝ → ℂ) za₂ Kd :=
-    (Ψ.delayed_admissible f K₀).mono
+  have hadm₂ : IsAdmissibleOpponent G J' (f : ℝ → ℂ) za₂ Kd := (Ψ.delayed_admissible f K₀).mono
       (show (0 : ℝ) ≤ 2 * (compressionOneConst (P.rooted J') + K₀) by positivity)
       (show 2 * (compressionOneConst (P.rooted J') + (K₀ : ℝ)) ≤ Kd by rw [hKd]; linarith)
   have hdep₂ : HasDepthEnergy G J' (f : ℝ → ℂ) za₂ Kd :=
@@ -468,22 +457,19 @@ theorem predictorDelay_group (κ : LocalKernelClass) {d e : ℕ} {A : QuadraticC
     slots4 a i k (za₁ I) (quadraticChartAtom A) (quadraticChartAtom A') (zb I)
   set! F₂ : ℤ × ℤ → Fin 4 → ℝ → ℂ := fun I =>
     slots4 a i k (za₂ I) (quadraticChartAtom A) (quadraticChartAtom A') (zb I)
-  have e1 := hP G J' S' hsub w hw zero_le_one hKb hadm₁ hzb hdep₁ hzbd (fun _ => hfm) hzbm
-    (fun I => (Lp.memLp f).restrict _) hzb2 F₁ (fun I => slots4_a _ _ _ _)
-    (fun I => slots4_i hai _ _ _ _) (fun I => slots4_k hak hik _ _ _ _)
-    (fun I => slots4_b hab hib hkb _ _ _ _)
+  have e1 := hP G J' S' hsub w hw zero_le_one hKb hadm₁ hzb hdep₁ hzbd (fun _ => hfm) hzbm (fun I
+    => (Lp.memLp f).restrict _) hzb2 F₁ (fun I => slots4_a _ _ _ _) (fun I => slots4_i hai _ _ _
+    _) (fun I => slots4_k hak hik _ _ _ _) (fun I => slots4_b hab hib hkb _ _ _ _)
   have e2 := hP G J' S' hsub w hw hKd0 hKb hadm₂ hzb hdep₂ hzbd hm₂ hzbm hL₂ hzb2 F₂
     (fun I => slots4_a _ _ _ _) (fun I => slots4_i hai _ _ _ _)
     (fun I => slots4_k hak hik _ _ _ _) (fun I => slots4_b hab hib hkb _ _ _ _)
   -- the separated differences
   set! chirp : ι → ℝ → ℂ := fun ℓ t => (Real.fourierChar (lam ℓ * t ^ 2) : ℂ)
   set! sd : ι → ℤ × ℤ → ℂ := fun ℓ I =>
-    separatedLocalForm (dyadicGridLength G I.1) (w I) (chirp ℓ) a b
-        (fun y => (f : ℝ → ℂ) y * quadraticChartAtom (ψa ℓ) y)
-        (fun y => quadraticChartAtom (ψb ℓ) y * zb I y) -
-      separatedLocalForm (dyadicGridLength G I.1) (w I) (chirp ℓ) a b
-        (fun y => za₂ I y * quadraticChartAtom (ψa ℓ) y)
-        (fun y => quadraticChartAtom (ψb ℓ) y * zb I y)
+    separatedLocalForm (dyadicGridLength G I.1) (w I) (chirp ℓ) a b (fun y => (f : ℝ → ℂ) y *
+      quadraticChartAtom (ψa ℓ) y) (fun y => quadraticChartAtom (ψb ℓ) y * zb I y) -
+      separatedLocalForm (dyadicGridLength G I.1) (w I) (chirp ℓ) a b (fun y => za₂ I y *
+      quadraticChartAtom (ψa ℓ) y) (fun y => quadraticChartAtom (ψb ℓ) y * zb I y)
   have hdelay : ∀ ℓ ∈ L, ∑ I ∈ S'.filter (fun I => coef ℓ (dyadicGridLength G I.1) ≠ 0),
       dyadicGridLength G I.1 * ‖sd ℓ I‖ ≤
         delayConst κ * ((2 : ℝ)⁻¹ ^ K₀ + (1 + K₀) * Real.sqrt ε) * (1 + Dl) ^ 4 * Ea * Kb * Eb := by
@@ -499,19 +485,16 @@ theorem predictorDelay_group (κ : LocalKernelClass) {d e : ℕ} {A : QuadraticC
       intro I hI c hc _
       have hcT := (PathColumnSystem.below_mem_iff hJ' c).mp hc
       exact P.avail_mono c J' hcT.1 hJ' hcT.2 (hp ℓ hℓ)
-    have h := delayedPredictorReplacement κ Ψ f (quadraticChartAtom_measurable (ψa ℓ))
-      (hbdd ℓ hℓ).1 hscal' (P.weight_le (p ℓ)) _ hS₁ havail w
-      (fun I hI => hw I (Finset.mem_filter.mp hI).1) hab (lam ℓ) hDl
-      (fun I hI => hlam ℓ _ (Finset.mem_filter.mp hI).2)
+    have h := delayedPredictorReplacement κ Ψ f (quadraticChartAtom_measurable (ψa ℓ)) (hbdd ℓ
+      hℓ).1 hscal' (P.weight_le (p ℓ)) _ hS₁ havail w (fun I hI => hw I (Finset.mem_filter.mp
+      hI).1) hab (lam ℓ) hDl (fun I hI => hlam ℓ _ (Finset.mem_filter.mp hI).2)
       (quadraticChartAtom_measurable (ψb ℓ)) (hbdd ℓ hℓ).2 hKb hzb hzbm (fun I _ => hzb2 I) K₀
       (fun I hI => hK₀ I (Finset.mem_filter.mp hI).1)
     refine h.trans ?_
-    have hw' : Real.sqrt (Ψ.D.privateWeight (p ℓ)) ≤ Real.sqrt ε :=
-      Real.sqrt_le_sqrt (hε ℓ hℓ)
+    have hw' : Real.sqrt (Ψ.D.privateWeight (p ℓ)) ≤ Real.sqrt ε := Real.sqrt_le_sqrt (hε ℓ hℓ)
     have hdc := delayConst_nonneg κ
-    have : delayConst κ * ((2 : ℝ)⁻¹ ^ K₀ + (1 + K₀) * Real.sqrt (Ψ.D.privateWeight (p ℓ))) *
-        (1 + Dl) ^ 4 ≤
-        delayConst κ * ((2 : ℝ)⁻¹ ^ K₀ + (1 + K₀) * Real.sqrt ε) * (1 + Dl) ^ 4 := by
+    have : delayConst κ * ((2 : ℝ)⁻¹ ^ K₀ + (1 + K₀) * Real.sqrt (Ψ.D.privateWeight (p ℓ))) * (1 +
+        Dl) ^ 4 ≤ delayConst κ * ((2 : ℝ)⁻¹ ^ K₀ + (1 + K₀) * Real.sqrt ε) * (1 + Dl) ^ 4 := by
       gcongr
     have hEa' : Ea = Real.sqrt (∫ y in dyadicGridCell Ψ.D.grid Ψ.D.root.1 Ψ.D.root.2,
         ‖(f : ℝ → ℂ) y‖ ^ 2) := rfl
@@ -555,15 +538,13 @@ theorem predictorDelay_group (κ : LocalKernelClass) {d e : ℕ} {A : QuadraticC
           refine (norm_sum_le _ _).trans (le_of_eq ?_)
           simp only [norm_mul]
   -- the separated sums
-  have hsep : ∑ I ∈ S', dyadicGridLength G I.1 *
-      ∑ ℓ ∈ L, ‖coef ℓ (dyadicGridLength G I.1)‖ * ‖sd ℓ I‖ ≤
-        Dl ^ 2 * (delayConst κ * ((2 : ℝ)⁻¹ ^ K₀ + (1 + K₀) * Real.sqrt ε) * (1 + Dl) ^ 4 *
-          Ea * Kb * Eb) := by
+  have hsep : ∑ I ∈ S', dyadicGridLength G I.1 * ∑ ℓ ∈ L, ‖coef ℓ (dyadicGridLength G I.1)‖ * ‖sd
+      ℓ I‖ ≤ Dl ^ 2 * (delayConst κ * ((2 : ℝ)⁻¹ ^ K₀ + (1 + K₀) * Real.sqrt ε) * (1 + Dl) ^ 4 *
+      Ea * Kb * Eb) := by
     have hX : 0 ≤ delayConst κ * ((2 : ℝ)⁻¹ ^ K₀ + (1 + K₀) * Real.sqrt ε) * (1 + Dl) ^ 4 *
         Ea * Kb * Eb := by
       have := delayConst_nonneg κ; positivity
-    calc ∑ I ∈ S', dyadicGridLength G I.1 *
-          ∑ ℓ ∈ L, ‖coef ℓ (dyadicGridLength G I.1)‖ * ‖sd ℓ I‖
+    calc ∑ I ∈ S', dyadicGridLength G I.1 * ∑ ℓ ∈ L, ‖coef ℓ (dyadicGridLength G I.1)‖ * ‖sd ℓ I‖
         = ∑ ℓ ∈ L, ∑ I ∈ S', dyadicGridLength G I.1 *
             (‖coef ℓ (dyadicGridLength G I.1)‖ * ‖sd ℓ I‖) := by
           simp only [Finset.mul_sum]; exact Finset.sum_comm
@@ -574,13 +555,11 @@ theorem predictorDelay_group (κ : LocalKernelClass) {d e : ℕ} {A : QuadraticC
             (fun I => coef ℓ (dyadicGridLength G I.1) ≠ 0)]
           have h0 : ∑ I ∈ S'.filter (fun I => ¬ coef ℓ (dyadicGridLength G I.1) ≠ 0),
               dyadicGridLength G I.1 * (‖coef ℓ (dyadicGridLength G I.1)‖ * ‖sd ℓ I‖) = 0 :=
-            Finset.sum_eq_zero fun I hI => by
-              rw [not_not.mp (Finset.mem_filter.mp hI).2]; simp
+            Finset.sum_eq_zero fun I hI => by rw [not_not.mp (Finset.mem_filter.mp hI).2]; simp
           rw [h0, add_zero]
-          calc ∑ I ∈ S'.filter (fun I => coef ℓ (dyadicGridLength G I.1) ≠ 0),
-                dyadicGridLength G I.1 * (‖coef ℓ (dyadicGridLength G I.1)‖ * ‖sd ℓ I‖)
-              ≤ ∑ I ∈ S'.filter (fun I => coef ℓ (dyadicGridLength G I.1) ≠ 0),
-                Dl * (dyadicGridLength G I.1 * ‖sd ℓ I‖) := by
+          calc ∑ I ∈ S'.filter (fun I => coef ℓ (dyadicGridLength G I.1) ≠ 0), dyadicGridLength G
+              I.1 * (‖coef ℓ (dyadicGridLength G I.1)‖ * ‖sd ℓ I‖) ≤ ∑ I ∈ S'.filter (fun I =>
+              coef ℓ (dyadicGridLength G I.1) ≠ 0), Dl * (dyadicGridLength G I.1 * ‖sd ℓ I‖) := by
                 refine Finset.sum_le_sum fun I _ => ?_
                 have hle : ‖coef ℓ (dyadicGridLength G I.1)‖ ≤ Dl :=
                   (Finset.single_le_sum (f := fun ℓ => ‖coef ℓ (dyadicGridLength G I.1)‖)
@@ -592,18 +571,16 @@ theorem predictorDelay_group (κ : LocalKernelClass) {d e : ℕ} {A : QuadraticC
             _ ≤ _ := mul_le_mul_of_nonneg_left (hdelay ℓ hℓ) hDl
       _ = L.card * (Dl * (delayConst κ * ((2 : ℝ)⁻¹ ^ K₀ + (1 + K₀) * Real.sqrt ε) *
             (1 + Dl) ^ 4 * Ea * Kb * Eb)) := by rw [Finset.sum_const, nsmul_eq_mul]
-      _ ≤ Dl * (Dl * (delayConst κ * ((2 : ℝ)⁻¹ ^ K₀ + (1 + K₀) * Real.sqrt ε) *
-            (1 + Dl) ^ 4 * Ea * Kb * Eb)) :=
-          mul_le_mul_of_nonneg_right hcard (mul_nonneg hDl hX)
+      _ ≤ Dl * (Dl * (delayConst κ * ((2 : ℝ)⁻¹ ^ K₀ + (1 + K₀) * Real.sqrt ε) * (1 + Dl) ^ 4 * Ea
+          * Kb * Eb)) := mul_le_mul_of_nonneg_right hcard (mul_nonneg hDl hX)
       _ = _ := by ring
   -- assemble
   have hT₁ : ∑ I ∈ S', dyadicGridLength G I.1 * ‖T₁ I‖ ≤ Real.exp (-B) * 1 * Kb * Ea * Eb := e1
   have hT₂ : ∑ I ∈ S', dyadicGridLength G I.1 * ‖T₂ I‖ ≤ Real.exp (-B) * Kd * Kb * Ea * Eb := e2
-  calc ∑ I ∈ S', dyadicGridLength G I.1 * (‖c I‖ *
-        ‖localProgressionForm (dyadicGridLength G I.1) (w I) (F₁ I) -
-          localProgressionForm (dyadicGridLength G I.1) (w I) (F₂ I)‖)
-      ≤ ∑ I ∈ S', (dyadicGridLength G I.1 * ‖T₁ I‖ + dyadicGridLength G I.1 * ‖T₂ I‖ +
-          dyadicGridLength G I.1 * ∑ ℓ ∈ L, ‖coef ℓ (dyadicGridLength G I.1)‖ * ‖sd ℓ I‖) := by
+  calc ∑ I ∈ S', dyadicGridLength G I.1 * (‖c I‖ * ‖localProgressionForm (dyadicGridLength G I.1)
+      (w I) (F₁ I) - localProgressionForm (dyadicGridLength G I.1) (w I) (F₂ I)‖) ≤ ∑ I ∈ S',
+      (dyadicGridLength G I.1 * ‖T₁ I‖ + dyadicGridLength G I.1 * ‖T₂ I‖ + dyadicGridLength G I.1
+      * ∑ ℓ ∈ L, ‖coef ℓ (dyadicGridLength G I.1)‖ * ‖sd ℓ I‖) := by
         refine Finset.sum_le_sum fun I _ => ?_
         have := mul_le_mul_of_nonneg_left (hcell I) (dyadicGridLength_pos G I.1).le
         linarith

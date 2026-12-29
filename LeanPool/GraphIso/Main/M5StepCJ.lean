@@ -397,24 +397,19 @@ under which their routes use them: `x`'s case (Case 2b: tag `2`, not Case 2a; Ca
 Johnson one (`X₀.1 ≠ 2`); for the Johnson routes (`hBg1J₂`, `hDJ₂`, `hu₂`, `hBg1J₃`, `hDJ₃`,
 `hu₃`) a Johnson one (`X₀.1 = 2`) with the facts `CJFacts` of its coloured pair.
 `RunsWithin.m5DispatchCJ` follows from this one. -/
-theorem RunsWithin.m5DispatchCJ_jp (hO : MeetsContractOn DV m5Ops X.O)
-    (hPre : ∀ op x, m5Ops op → GroupPre DV op x → X.Pre op x)
-    (hI : HInstValid DV (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D))
-    {hC : CertSetting (GensData.denote N gs) n} {φ : strGroup hC →* Perm (Fin (N - n))}
-    (hφ : IsPhi hC φ)
-    (halt : alternatingGroup (Fin (N - n)) ≤ (baseHom _ n hC.base).range)
-    (hwS : ∀ u : Fin N, u.val < n → u ∈ w.denote N)
-    {k : ℕ} (h5 : 5 ≤ k) (hk : k + 2 ≤ N - n) (hm12 : 12 ≤ N - n)
-    {G₀ : Subgroup (Perm (Fin N))} (B : BackendBounds X DV N sIn G₀) (hgs : gs.length ≤ sIn)
-    (hGG₀ : GensData.denote N gs ≤ G₀) {sk : ℕ} (Bk' : BackendBounds X DV k sk ⊤)
-    (hsk : sIn ≤ k * (sk + 1)) {sm : ℕ → ℕ} (Bm : ∀ M, BackendBounds X DV M (sm M) ⊤)
-    (hsub : HSubSolves X body DV sub
-      (fun J => SizeChild (max sIn (supTo sm (w.1.length / 2)))
-          (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D) J ∧
-        StepChild w.1.length (N - n) (J.winSize, J.baseOpt)) C s)
-    (hCmono : ∀ a b, a ≤ b → C a none ≤ C b none) (hs : s ≤ sIn)
-    (hB : RDBounds X DV n N sIn Lg Blift Bgen Bo Bk Bcr)
-    (hLg : (N - n).factorial * (sIn + 1) ≤ Lg) (hst : st.1 ≠ 2) (β : M5Bounds)
+theorem RunsWithin.m5DispatchCJ_jp (hO : MeetsContractOn DV m5Ops X.O) (hPre : ∀ op x, m5Ops op →
+    GroupPre DV op x → X.Pre op x) (hI : HInstValid DV (((xy, w, PermData.one N, N, gs, d), n₀, n,
+    some L) : HInstData D)) {hC : CertSetting (GensData.denote N gs) n} {φ : strGroup hC →* Perm
+    (Fin (N - n))} (hφ : IsPhi hC φ) (halt : alternatingGroup (Fin (N - n)) ≤ (baseHom _ n
+    hC.base).range) (hwS : ∀ u : Fin N, u.val < n → u ∈ w.denote N) {k : ℕ} (h5 : 5 ≤ k) (hk : k +
+    2 ≤ N - n) (hm12 : 12 ≤ N - n) {G₀ : Subgroup (Perm (Fin N))} (B : BackendBounds X DV N sIn
+    G₀) (hgs : gs.length ≤ sIn) (hGG₀ : GensData.denote N gs ≤ G₀) {sk : ℕ} (Bk' : BackendBounds X
+    DV k sk ⊤) (hsk : sIn ≤ k * (sk + 1)) {sm : ℕ → ℕ} (Bm : ∀ M, BackendBounds X DV M (sm M) ⊤)
+    (hsub : HSubSolves X body DV sub (fun J => SizeChild (max sIn (supTo sm (w.1.length / 2)))
+    (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D) J ∧ StepChild w.1.length (N
+    - n) (J.winSize, J.baseOpt)) C s) (hCmono : ∀ a b, a ≤ b → C a none ≤ C b none) (hs : s ≤ sIn)
+    (hB : RDBounds X DV n N sIn Lg Blift Bgen Bo Bk Bcr) (hLg : (N - n).factorial * (sIn + 1) ≤
+    Lg) (hst : st.1 ≠ 2) (β : M5Bounds)
     -- the full groups
     {fxs fys : GensData} {ex ey : D.denote} (hFxv : GroupValid DV N fxs ex)
     (hFyv : GroupValid DV N fys ey) (hFxs : fxs.length ≤ sIn) (hFys : fys.length ≤ sIn)
@@ -425,8 +420,7 @@ theorem RunsWithin.m5DispatchCJ_jp (hO : MeetsContractOn DV m5Ops X.O)
       (X.O.run GroupOp.generate (N - n, gs.map (baseD n N))) ≤ β.BgP)
     (hBmem : ∀ g : PermData, g.Valid (N - n) → X.B.call GroupOp.mem (pModel X.O n (N, gs, d), g)
       (X.O.run GroupOp.mem (pModel X.O n (N, gs, d), g)) ≤ β.Bmem)
-    (hBkA : X.B.call GroupOp.kernel ((N, gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤
-      β.BkA)
+    (hBkA : X.B.call GroupOp.kernel ((N, gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤ β.BkA)
     (hBlA : ∀ π : PermData, X.B.call GroupOp.lift ((N, gs, d), (baseWin n N, π))
       (liftModel X.O n (N, gs, d) π) ≤ β.BlA)
     (hBg : ∀ M ≤ N - n, ∀ gs' : GensData, GensData.AllValid M gs' → gs'.length ≤ sIn →
@@ -437,24 +431,21 @@ theorem RunsWithin.m5DispatchCJ_jp (hO : MeetsContractOn DV m5Ops X.O)
     (hBgs : ∀ al : List ℕ, al.Nodup → al.length = k → (∀ a ∈ al, a < N - n) → ∀ b₁ b₂,
       X.B.call GroupOp.generate (N, giantGens X.O n (N, gs, d) al b₁ b₂)
         (giantSetStabModel X.O n (N, gs, d) al b₁ b₂) ≤ β.Bgs)
-    (hBk3 : X.B.call GroupOp.kernel ((N, gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤
-      β.Bk3)
+    (hBk3 : X.B.call GroupOp.kernel ((N, gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤ β.Bk3)
     (hBo3 : X.B.call GroupOp.orbits (kerModel X.O n (N, gs, d), w)
       (krOrbits X.O n (N, gs, d) w) ≤ β.Bo3)
     (hBcr3 : X.B.call GroupOp.cosetReps ((N, gs, d), kerModel X.O n (N, gs, d))
       (kerReps X.O n (N, gs, d)) ≤ β.Bcr3)
-    (hB3 : ∀ hs : GensData, GensData.AllValid N hs →
-      hs.length ≤ (kerReps X.O n (N, gs, d)).length *
-        (max s (kerModel X.O n (N, gs, d)).2.1.length + 1) →
-      GensData.denote N hs ≤ GensData.denote N gs →
-      X.B.call GroupOp.generate (N, hs) (X.O.run GroupOp.generate (N, hs)) ≤ β.Bgen3)
+    (hB3 : ∀ hs : GensData, GensData.AllValid N hs → hs.length ≤ (kerReps X.O n (N, gs, d)).length
+      * (max s (kerModel X.O n (N, gs, d)).2.1.length + 1) → GensData.denote N hs ≤
+      GensData.denote N gs → X.B.call GroupOp.generate (N, hs) (X.O.run GroupOp.generate (N, hs))
+      ≤ β.Bgen3)
     -- Case 1
     (hBox : X.B.call GroupOp.orbits ((N, fxs, ex), baseWin n N)
       (Giant.baseOrbits X.O n N (N, fxs, ex)) ≤ β.Box)
     (hBoy : X.B.call GroupOp.orbits ((N, fys, ey), baseWin n N)
       (Giant.baseOrbits X.O n N (N, fys, ey)) ≤ β.Boy)
-    (hBg1₁ : X.B.call GroupOp.generate
-      (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
+    (hBg1₁ : X.B.call GroupOp.generate (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
         (partGensD (N - n) (Giant.orbitPartModel X.O n N (N, fxs, ex))))).map
         (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
       (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
@@ -463,220 +454,160 @@ theorem RunsWithin.m5DispatchCJ_jp (hO : MeetsContractOn DV m5Ops X.O)
         (Giant.orbitPartModel X.O n N (N, fxs, ex))).2.1 sIn gs' d' O' →
       RDOrbit X body DV n N w L st sIn Bd gs' d' O')
     -- Case 2a
-    (hBg1₂ₐ : X.B.call GroupOp.generate
-      (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
+    (hBg1₂ₐ : X.B.call GroupOp.generate (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
         ((setOps (N - n)).gens (m5Cs X.O n N (N, fxs, ex)).2))).map
         (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-      (Giant.g1Model X.O n (N, gs, d) (setOps (N - n)) (m5Cs X.O n N (N, fxs, ex)).2) ≤
-        β.Bg1₂ₐ)
+      (Giant.g1Model X.O n (N, gs, d) (setOps (N - n)) (m5Cs X.O n N (N, fxs, ex)).2) ≤ β.Bg1₂ₐ)
     (hBgen₂ₐ : ∀ gs' : GensData, GensData.AllValid N gs' → gs'.length ≤ sIn + 1 →
       GensData.denote N gs' ≤ GensData.denote N gs →
       X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₂ₐ)
     (hBpb : ∀ gs', GensData.AllValid N gs' →
       gs'.length ≤ (sIn + 1) * (sIn + 1) + sIn + fxs.length → GensData.denote N gs' ≤ G₀ →
       X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bpb)
-    (hBgm : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote),
-      Giant.PbSubP DV G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') →
-      X.B.call GroupOp.generate (w'.1.length, GensData.restrictTo (WinData.pos N w') w'.1 gs')
-        (X.O.run GroupOp.generate
-          (w'.1.length, GensData.restrictTo (WinData.pos N w') w'.1 gs')) ≤ β.Bgm)
-    (hBlift : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote),
-      Giant.PbSubP DV G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') → ∀ π' : PermData,
-      X.B.call GroupOp.lift ((N, gs', d'), (w', π'))
-        (X.O.run GroupOp.lift ((N, gs', d'), (w', π'))) ≤ β.Blift)
-    (hBker : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote),
-      Giant.PbSubP DV G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') →
-      X.B.call GroupOp.kernel ((N, gs', d'), w') (X.O.run GroupOp.kernel ((N, gs', d'), w')) ≤
-        β.Bker)
+    (hBgm : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote), Giant.PbSubP DV G₀
+      xy w.1.length sIn (xy, w', σ', N, gs', d') → X.B.call GroupOp.generate (w'.1.length,
+      GensData.restrictTo (WinData.pos N w') w'.1 gs') (X.O.run GroupOp.generate (w'.1.length,
+      GensData.restrictTo (WinData.pos N w') w'.1 gs')) ≤ β.Bgm)
+    (hBlift : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote), Giant.PbSubP DV
+      G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') → ∀ π' : PermData, X.B.call GroupOp.lift ((N,
+      gs', d'), (w', π')) (X.O.run GroupOp.lift ((N, gs', d'), (w', π'))) ≤ β.Blift)
+    (hBker : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote), Giant.PbSubP DV G₀
+      xy w.1.length sIn (xy, w', σ', N, gs', d') → X.B.call GroupOp.kernel ((N, gs', d'), w')
+      (X.O.run GroupOp.kernel ((N, gs', d'), w')) ≤ β.Bker)
     (hsK : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote),
       Giant.PbSubP DV G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') →
       (X.O.run GroupOp.kernel ((N, gs', d'), w')).2.1.length ≤ β.sK)
-    (hBgn : ∀ hs : GensData, GensData.AllValid N hs → hs.length ≤ β.sK + s →
-      GensData.denote N hs ≤ G₀ →
-      X.B.call GroupOp.generate (N, hs) (X.O.run GroupOp.generate (N, hs)) ≤ β.Bgn)
+    (hBgn : ∀ hs : GensData, GensData.AllValid N hs → hs.length ≤ β.sK + s → GensData.denote N hs
+      ≤ G₀ → X.B.call GroupOp.generate (N, hs) (X.O.run GroupOp.generate (N, hs)) ≤ β.Bgn)
     -- Case 2b
-    (hBg1₂ᵦ :
-      (m5Cs X.O n N (N, fxs, ex)).1 = 2 → m5IsA X.O n N (N, fxs, ex) = false → ∀ X₀ : SoJTree.OutD,
-      m5Leaf2b X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 = some X₀ → X₀.1 ≠ 2 →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀)))) ≤ β.Bg1₂ᵦ)
-    (hBgen₂ᵦ : ∀ gs' : GensData, GensData.AllValid N gs' →
-      gs'.length ≤ Case2b.c2bR N n (m5Cs X.O n N (N, fys, ey)).2.length
-        (Case2b.degD X.O N n (N, fys, ey) (m5Cs X.O n N (N, fys, ey)).2 - 1)
-        (Case2b.sojZ (N - n)) * (sIn + 1) →
-      GensData.denote N gs' ≤ GensData.denote N gs →
+    (hBg1₂ᵦ : (m5Cs X.O n N (N, fxs, ex)).1 = 2 → m5IsA X.O n N (N, fxs, ex) = false → ∀ X₀ :
+      SoJTree.OutD, m5Leaf2b X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 = some X₀ → X₀.1 ≠
+      2 → X.B.call GroupOp.generate (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
+      (Case2b.outGensD (N - n) X₀))).map (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs,
+      d)).2.1) (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
+      (Case2b.outGensD (N - n) X₀)))) ≤ β.Bg1₂ᵦ)
+    (hBgen₂ᵦ : ∀ gs' : GensData, GensData.AllValid N gs' → gs'.length ≤ Case2b.c2bR N n (m5Cs X.O
+      n N (N, fys, ey)).2.length (Case2b.degD X.O N n (N, fys, ey) (m5Cs X.O n N (N, fys, ey)).2 -
+      1) (Case2b.sojZ (N - n)) * (sIn + 1) → GensData.denote N gs' ≤ GensData.denote N gs →
       X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₂ᵦ)
-    (hD₂ᵦ : ∀ X₀, m5Leaf2b X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 = some X₀ →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (Case2b.outOps (N - n)) X₀).2.1 sIn gs' d' O' →
-      RDOrbit X body DV n N w L st sIn Bd gs' d' O')
+    (hD₂ᵦ : ∀ X₀, m5Leaf2b X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 = some X₀ → ∀ gs' d'
+      O', RDSet DV n N gs w L (Giant.g1Model X.O n (N, gs, d) (Case2b.outOps (N - n)) X₀).2.1 sIn
+      gs' d' O' → RDOrbit X body DV n N w L st sIn Bd gs' d' O')
     -- Case 3
-    (hBg1₃ :
-      (m5Cs X.O n N (N, fxs, ex)).1 ≠ 1 → (m5Cs X.O n N (N, fxs, ex)).1 ≠ 2 →
-      ∀ X₀ : SoJTree.OutD, Case3.C3First φ (strOn hC.le (xy.1.denote N)) (N - n) k
-        (fixPtsD (m5Os X.O n N (N, fxs, ex))) X₀ → X₀.1 ≠ 2 →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀)))) ≤ β.Bg1₃)
-    (hBgen₃ : ∀ gs' : GensData, GensData.AllValid N gs' →
-      gs'.length ≤ Case3.c3R k (fixPtsD (m5Os X.O n N (N, fys, ey))).length
-        (Case2b.sojZ (N - n)) * (sIn + 1) →
-      GensData.denote N gs' ≤ GensData.denote N gs →
-      X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₃)
-    (hD₃ : ∀ X₀, Case3.C3First φ (strOn hC.le (xy.1.denote N)) (N - n) k
-        (fixPtsD (m5Os X.O n N (N, fxs, ex))) X₀ →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (Case2b.outOps (N - n)) X₀).2.1 sIn gs' d' O' →
-      RDOrbit X body DV n N w L st sIn Bd gs' d' O')
+    (hBg1₃ : (m5Cs X.O n N (N, fxs, ex)).1 ≠ 1 → (m5Cs X.O n N (N, fxs, ex)).1 ≠ 2 → ∀ X₀ :
+      SoJTree.OutD, Case3.C3First φ (strOn hC.le (xy.1.denote N)) (N - n) k (fixPtsD (m5Os X.O n N
+      (N, fxs, ex))) X₀ → X₀.1 ≠ 2 → X.B.call GroupOp.generate (N, (stabInPL (flagsModel X.O
+      (pModel X.O n (N, gs, d)) (Case2b.outGensD (N - n) X₀))).map (liftModel X.O n (N, gs, d)) ++
+      (kerModel X.O n (N, gs, d)).2.1) (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O
+      (pModel X.O n (N, gs, d)) (Case2b.outGensD (N - n) X₀)))) ≤ β.Bg1₃)
+    (hBgen₃ : ∀ gs' : GensData, GensData.AllValid N gs' → gs'.length ≤ Case3.c3R k (fixPtsD (m5Os
+      X.O n N (N, fys, ey))).length (Case2b.sojZ (N - n)) * (sIn + 1) → GensData.denote N gs' ≤
+      GensData.denote N gs → X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N,
+      gs')) ≤ β.Bgen₃)
+    (hD₃ : ∀ X₀, Case3.C3First φ (strOn hC.le (xy.1.denote N)) (N - n) k (fixPtsD (m5Os X.O n N
+      (N, fxs, ex))) X₀ → ∀ gs' d' O', RDSet DV n N gs w L (Giant.g1Model X.O n (N, gs, d)
+      (Case2b.outOps (N - n)) X₀).2.1 sIn gs' d' O' → RDOrbit X body DV n N w L st sIn Bd gs' d'
+      O')
     -- the coloured Johnson routes
     {uB Bg1J₂ Bg1J₃ : ℕ} (hLgJ : max (N - n) uB.factorial * (sIn + 1) ≤ Lg)
-    (hBg1J₂ :
-      (m5Cs X.O n N (N, fxs, ex)).1 = 2 → m5IsA X.O n N (N, fxs, ex) = false → ∀ X₀ : SoJTree.OutD,
-      m5Leaf2b X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 = some X₀ → X₀.1 = 2 →
-      CJFacts (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2
-          (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀) →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (cjohnGensD (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2
-            (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀)))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (cjohnGensD (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2
-            (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀))))) ≤
-        Bg1J₂)
-    (hLY₂ : Case2b.c2bR N n (m5Cs X.O n N (N, fys, ey)).2.length
-      (Case2b.degD X.O N n (N, fys, ey) (m5Cs X.O n N (N, fys, ey)).2 - 1)
-      (Case2b.sojZ (N - n)) * (sIn + 1) ≤ Lg)
-    (hDJ₂ :
-      (m5Cs X.O n N (N, fxs, ex)).1 = 2 → m5IsA X.O n N (N, fxs, ex) = false →
-      ∀ X₀, m5Leaf2b X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 = some X₀ → X₀.1 = 2 →
-      CJFacts (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2
-          (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀) →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2
-            (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀)).2.1 sIn
-          gs' d' O' →
-      RDOrbit X body DV n N w L (2, cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2
-        (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀) sIn Bd gs' d' O')
-    (hu₂ :
-      (m5Cs X.O n N (N, fxs, ex)).1 = 2 → m5IsA X.O n N (N, fxs, ex) = false →
-      ∀ X₀, m5Leaf2b X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 = some X₀ → X₀.1 = 2 →
-      CJFacts (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2
-          (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀) →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2
-            (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀)).2.1 sIn
-          gs' d' O' →
-      ((labJUD X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2 L O').getD
-        (O'.headD 0) []).length ≤ uB)
-    (hBg1J₃ :
-      (m5Cs X.O n N (N, fxs, ex)).1 ≠ 1 → (m5Cs X.O n N (N, fxs, ex)).1 ≠ 2 →
-      ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N))
-        (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length
-        (fixPtsD (m5Os X.O n N (N, fxs, ex))) (fixPtsD (m5Os X.O n N (N, fxs, ex))) cXX →
-      Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
-        (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) = some X₀ → X₀.1 = 2 →
-      CJFacts (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
-          (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀) →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (cjohnGensD (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
-            (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀)))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (cjohnGensD (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
-            (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀))))) ≤ Bg1J₃)
+    (hBg1J₂ : (m5Cs X.O n N (N, fxs, ex)).1 = 2 → m5IsA X.O n N (N, fxs, ex) = false → ∀ X₀ :
+      SoJTree.OutD, m5Leaf2b X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 = some X₀ → X₀.1 =
+      2 → CJFacts (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2 (Case2b.degD X.O N n (N,
+      fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀) → X.B.call GroupOp.generate (N, (stabInPL
+      (flagsModel X.O (pModel X.O n (N, gs, d)) (cjohnGensD (N - n) (cjFirst2bD N n (m5Cs X.O n N
+      (N, fxs, ex)).2 (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1)
+      X₀)))).map (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1) (preModel X.O n
+      (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (cjohnGensD (N - n)
+      (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2 (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n
+      N (N, fxs, ex)).2 - 1) X₀))))) ≤ Bg1J₂)
+    (hLY₂ : Case2b.c2bR N n (m5Cs X.O n N (N, fys, ey)).2.length (Case2b.degD X.O N n (N, fys, ey)
+      (m5Cs X.O n N (N, fys, ey)).2 - 1) (Case2b.sojZ (N - n)) * (sIn + 1) ≤ Lg)
+    (hDJ₂ : (m5Cs X.O n N (N, fxs, ex)).1 = 2 → m5IsA X.O n N (N, fxs, ex) = false → ∀ X₀,
+      m5Leaf2b X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 = some X₀ → X₀.1 = 2 → CJFacts
+      (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2 (Case2b.degD X.O N n (N, fxs, ex)
+      (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀) → ∀ gs' d' O', RDSet DV n N gs w L (Giant.g1Model X.O
+      n (N, gs, d) (cjohnOps (N - n)) (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2 (Case2b.degD
+      X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀)).2.1 sIn gs' d' O' → RDOrbit X
+      body DV n N w L (2, cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2 (Case2b.degD X.O N n (N,
+      fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀) sIn Bd gs' d' O')
+    (hu₂ : (m5Cs X.O n N (N, fxs, ex)).1 = 2 → m5IsA X.O n N (N, fxs, ex) = false → ∀ X₀, m5Leaf2b
+      X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 = some X₀ → X₀.1 = 2 → CJFacts (N - n)
+      (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2 (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n
+      N (N, fxs, ex)).2 - 1) X₀) → ∀ gs' d' O', RDSet DV n N gs w L (Giant.g1Model X.O n (N, gs,
+      d) (cjohnOps (N - n)) (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2 (Case2b.degD X.O N n (N,
+      fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀)).2.1 sIn gs' d' O' → ((labJUD
+      X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2 L O').getD (O'.headD 0) []).length
+      ≤ uB)
+    (hBg1J₃ : (m5Cs X.O n N (N, fxs, ex)).1 ≠ 1 → (m5Cs X.O n N (N, fxs, ex)).1 ≠ 2 → ∀ cXX X₀,
+      Case3.ColChar φ (strOn hC.le (xy.1.denote N)) (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os
+      X.O n N (N, fxs, ex))).length (fixPtsD (m5Os X.O n N (N, fxs, ex))) (fixPtsD (m5Os X.O n N
+      (N, fxs, ex))) cXX → Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
+      (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) = some X₀ → X₀.1 = 2 →
+      CJFacts (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex))) (Case3.colXD cXX
+      k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀) → X.B.call GroupOp.generate (N,
+      (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (cjohnGensD (N - n) (cjFirst3D (N - n) k
+      (fixPtsD (m5Os X.O n N (N, fxs, ex))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs,
+      ex))).length) X₀)))).map (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
+      (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (cjohnGensD
+      (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex))) (Case3.colXD cXX k
+      (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀))))) ≤ Bg1J₃)
     (hLY₃ : Case3.c3R k (fixPtsD (m5Os X.O n N (N, fys, ey))).length (Case2b.sojZ (N - n)) *
       (sIn + 1) ≤ Lg)
-    (hDJ₃ :
-      (m5Cs X.O n N (N, fxs, ex)).1 ≠ 1 → (m5Cs X.O n N (N, fxs, ex)).1 ≠ 2 →
-      ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N))
-        (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length
-        (fixPtsD (m5Os X.O n N (N, fxs, ex))) (fixPtsD (m5Os X.O n N (N, fxs, ex))) cXX →
-      Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
-        (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) = some X₀ → X₀.1 = 2 →
-      CJFacts (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
-          (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀) →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
-            (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀)).2.1 sIn
-          gs' d' O' →
-      RDOrbit X body DV n N w L (2, cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
-        (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀) sIn Bd gs' d' O')
-    (hu₃ :
-      (m5Cs X.O n N (N, fxs, ex)).1 ≠ 1 → (m5Cs X.O n N (N, fxs, ex)).1 ≠ 2 →
-      ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N))
-        (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length
-        (fixPtsD (m5Os X.O n N (N, fxs, ex))) (fixPtsD (m5Os X.O n N (N, fxs, ex))) cXX →
-      Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
-        (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) = some X₀ → X₀.1 = 2 →
-      CJFacts (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
-          (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀) →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
-            (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀)).2.1 sIn
-          gs' d' O' →
-      ((labJUD X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2 L O').getD
-        (O'.headD 0) []).length ≤ uB) :
-    ∃ (ans : AnswerData D) (ch : List (ℕ × Option ℕ)),
-      RunsWithin X body (Main.m5DispatchCJ sub
-          (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D) n₀ n L st k xy w
-          (N, gs, d) (N, fxs, ex) (N, fys, ey) (m5CaseD X.O n N (N, fxs, ex))
-          (m5CaseD X.O n N (N, fys, ey))) ans
-        ((ch.map fun x => C x.1 x.2).sum +
-          m5CKCJ X.O n N k (N, fxs, ex) (N, fys, ey) * C (n / k) none +
-          m5CH X.O n N sIn w.1.length (N, fxs, ex) (N, fys, ey) * C (w.1.length / 2) none +
-          m5WCJ X.O n N k s sIn Bgen Blift Bo Bk Bcr Bd (N, gs, d) (N, fxs, ex) (N, fys, ey)
-            w.1.length β B.Bstab B.Btr B.Borb Bk'.Bgen Bk'.Borb Bk'.Bstab
-            (fun M => (Bm M).Borb) (fun M => (Bm M).Bstab) (fun M => (Bm M).Btr) uB Bg1J₂ Bg1J₃) ∧
-      AnsOK DV N (w.denote N) 1 (GensData.denote N gs) (xy.1.denote N) (xy.2.denote N) ans ∧
-      (∀ c : CosetData D, ans = some c → c.2.gens.length ≤ sIn) ∧
-      ChildList w.1.length (m5CFCJ X.O n N k (N, fxs, ex) (N, fys, ey) uB)
-        (StepChild w.1.length (N - n)) ch := by
+    (hDJ₃ : (m5Cs X.O n N (N, fxs, ex)).1 ≠ 1 → (m5Cs X.O n N (N, fxs, ex)).1 ≠ 2 → ∀ cXX X₀,
+      Case3.ColChar φ (strOn hC.le (xy.1.denote N)) (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os
+      X.O n N (N, fxs, ex))).length (fixPtsD (m5Os X.O n N (N, fxs, ex))) (fixPtsD (m5Os X.O n N
+      (N, fxs, ex))) cXX → Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
+      (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) = some X₀ → X₀.1 = 2 →
+      CJFacts (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex))) (Case3.colXD cXX
+      k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀) → ∀ gs' d' O', RDSet DV n N gs w L
+      (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n)) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n
+      N (N, fxs, ex))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀)).2.1
+      sIn gs' d' O' → RDOrbit X body DV n N w L (2, cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N,
+      fxs, ex))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀) sIn Bd gs'
+      d' O')
+    (hu₃ : (m5Cs X.O n N (N, fxs, ex)).1 ≠ 1 → (m5Cs X.O n N (N, fxs, ex)).1 ≠ 2 → ∀ cXX X₀,
+      Case3.ColChar φ (strOn hC.le (xy.1.denote N)) (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os
+      X.O n N (N, fxs, ex))).length (fixPtsD (m5Os X.O n N (N, fxs, ex))) (fixPtsD (m5Os X.O n N
+      (N, fxs, ex))) cXX → Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
+      (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) = some X₀ → X₀.1 = 2 →
+      CJFacts (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex))) (Case3.colXD cXX
+      k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀) → ∀ gs' d' O', RDSet DV n N gs w L
+      (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n)) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n
+      N (N, fxs, ex))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀)).2.1
+      sIn gs' d' O' → ((labJUD X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2 L
+      O').getD (O'.headD 0) []).length ≤ uB) :
+    ∃ (ans : AnswerData D) (ch : List (ℕ × Option ℕ)), RunsWithin X body (Main.m5DispatchCJ sub
+      (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D) n₀ n L st k xy w (N, gs,
+      d) (N, fxs, ex) (N, fys, ey) (m5CaseD X.O n N (N, fxs, ex)) (m5CaseD X.O n N (N, fys, ey)))
+      ans ((ch.map fun x => C x.1 x.2).sum + m5CKCJ X.O n N k (N, fxs, ex) (N, fys, ey) * C (n /
+      k) none + m5CH X.O n N sIn w.1.length (N, fxs, ex) (N, fys, ey) * C (w.1.length / 2) none +
+      m5WCJ X.O n N k s sIn Bgen Blift Bo Bk Bcr Bd (N, gs, d) (N, fxs, ex) (N, fys, ey)
+      w.1.length β B.Bstab B.Btr B.Borb Bk'.Bgen Bk'.Borb Bk'.Bstab (fun M => (Bm M).Borb) (fun M
+      => (Bm M).Bstab) (fun M => (Bm M).Btr) uB Bg1J₂ Bg1J₃) ∧ AnsOK DV N (w.denote N) 1
+      (GensData.denote N gs) (xy.1.denote N) (xy.2.denote N) ans ∧ (∀ c : CosetData D, ans = some
+      c → c.2.gens.length ≤ sIn) ∧ ChildList w.1.length (m5CFCJ X.O n N k (N, fxs, ex) (N, fys,
+      ey) uB) (StepChild w.1.length (N - n)) ch := by
   classical
   -- the sub-solver on the children of every case but 2a, and Case 2a's generator bound
-  have hsubI : HSubSolves X body DV sub
-      (fun J => SizeChild sIn (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D)
-        J ∧ StepChild w.1.length (N - n) (J.winSize, J.baseOpt)) C s :=
-    hsub.mono fun J hJ => ⟨hJ.1.mono (le_max_left _ _), hJ.2⟩
+  have hsubI : HSubSolves X body DV sub (fun J => SizeChild sIn (((xy, w, PermData.one N, N, gs,
+    d), n₀, n, some L) : HInstData D) J ∧ StepChild w.1.length (N - n) (J.winSize, J.baseOpt)) C s
+    := hsub.mono fun J hJ => ⟨hJ.1.mono (le_max_left _ _), hJ.2⟩
   have hgR : ∀ M ≤ w.1.length / 2, ∀ hs : GensData, GensData.AllValid M hs → hs.length ≤ sIn →
       (X.O.run GroupOp.generate (M, hs)).2.1.length ≤ max sIn (supTo sm (w.1.length / 2)) :=
     fun M hM hs hv _ =>
       ((Bm M).genOut hs hv le_top).trans ((le_supTo hM).trans (le_max_right _ _))
   -- the operations
-  have hOc1 op x (h : Giant.case1Ops op) :=
-    hO op x (Or.inl h)
-  have hPc1 op x (h : Giant.case1Ops op) :=
-    hPre op x (Or.inl h)
-  have hO2a op x (h : Giant.c2aOps op) :=
-    hO op x (Or.inr (Or.inl h))
-  have hP2a op x (h : Giant.c2aOps op) :=
-    hPre op x (Or.inr (Or.inl h))
-  have hOr op x (h : restrictOps op) :=
-    hO op x (Or.inr (Or.inr (Or.inl h)))
-  have hPr op x (h : restrictOps op) :=
-    hPre op x (Or.inr (Or.inr (Or.inl h)))
-  have hO2b op x (h : Case2b.c2bOps op) :=
-    hO op x (Or.inr (Or.inr (Or.inr (Or.inl h))))
-  have hP2b op x (h : Case2b.c2bOps op) :=
-    hPre op x (Or.inr (Or.inr (Or.inr (Or.inl h))))
-  have hO3 op x (h : Case3.c3Ops op) :=
-    hO op x (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h)))))
-  have hP3 op x (h : Case3.c3Ops op) :=
-    hPre op x (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h)))))
-  have hOrd op x (h : rdOps op) :=
-    hO op x (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))))
+  have hOc1 op x (h : Giant.case1Ops op) := hO op x (Or.inl h)
+  have hPc1 op x (h : Giant.case1Ops op) := hPre op x (Or.inl h)
+  have hO2a op x (h : Giant.c2aOps op) := hO op x (Or.inr (Or.inl h))
+  have hP2a op x (h : Giant.c2aOps op) := hPre op x (Or.inr (Or.inl h))
+  have hOr op x (h : restrictOps op) := hO op x (Or.inr (Or.inr (Or.inl h)))
+  have hPr op x (h : restrictOps op) := hPre op x (Or.inr (Or.inr (Or.inl h)))
+  have hO2b op x (h : Case2b.c2bOps op) := hO op x (Or.inr (Or.inr (Or.inr (Or.inl h))))
+  have hP2b op x (h : Case2b.c2bOps op) := hPre op x (Or.inr (Or.inr (Or.inr (Or.inl h))))
+  have hO3 op x (h : Case3.c3Ops op) := hO op x (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h)))))
+  have hP3 op x (h : Case3.c3Ops op) := hPre op x (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h)))))
+  have hOrd op x (h : rdOps op) := hO op x (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))))
   have hPrd op x (h : rdOps op) :=
     hPre op x (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))))
   have hOk op x (h : kerRedOps op) :=
@@ -720,9 +651,8 @@ theorem RunsWithin.m5DispatchCJ_jp (hO : MeetsContractOn DV m5Ops X.O)
     · simpa only [m5CFCJ, hsel] using hch
   by_cases h2 : (m5Cs X.O n N (N, fxs, ex)).1 = 2
   · obtain ⟨hΦxn, hΦxl, hΦx2, hΦxo⟩ := hcx.2.1 h2
-    by_cases hok : ((m5Cs X.O n N (N, fys, ey)).1 == 2 &&
-        (m5IsA X.O n N (N, fxs, ex) && m5IsA X.O n N (N, fys, ey) ||
-          !m5IsA X.O n N (N, fxs, ex) && !m5IsA X.O n N (N, fys, ey))) = true
+    by_cases hok : ((m5Cs X.O n N (N, fys, ey)).1 == 2 && (m5IsA X.O n N (N, fxs, ex) && m5IsA X.O
+        n N (N, fys, ey) || !m5IsA X.O n N (N, fxs, ex) && !m5IsA X.O n N (N, fys, ey))) = true
     · have h2y : (m5Cs X.O n N (N, fys, ey)).1 = 2 := by
         simp only [Bool.and_eq_true, beq_iff_eq] at hok
         exact hok.1
@@ -735,14 +665,12 @@ theorem RunsWithin.m5DispatchCJ_jp (hO : MeetsContractOn DV m5Ops X.O)
         obtain ⟨lab, t, he, ht, ht1, ht2⟩ := m5_labels (hI.hint L rfl).1 hGv.1 hI.valid.win
           hWG (hI.hint L rfl).2 hG
         obtain ⟨ans, hrun, hok', hg⟩ := RunsWithin.m5Case2aProg hO2a hP2a hOr hPr hI B hGG₀ hG
-          halt (by omega) he ht ht1 ht2 (m5Fmap_le hC φ k) (m5Fmap_loc hC φ k hwS)
-          (m5Fmap_relabel hC φ k) hFxv.1 hFxe
-          (fun f hf => m5Fmap_matchesW hC φ k _ (fun u hu => hI.win_lt u.val hu) f (hFxe ▸ hf))
-          hFye hFxi hFyi hΦxn hΦxl hΦx2 hΦxo hΦyn hΦyl hΦy2 hΦyo (hAx h2 hA) hBgP hBmem hBkA
-          hBlA hBg1₂ₐ hBgen₂ₐ hBpb hgR hsub hCmono hBgm hBlift hBker hsK hBgn
-        refine ⟨ans, [], (m5Dispatch_run2_cj h2 (m5_run2a_cj hok hA hrun)).mono ?_, hok',
-          hg sIn (fun gs' hv hle => B.genOut gs' hv (hle.trans hGG₀)),
-          ⟨by simp, by simp, by simp⟩⟩
+          halt (by omega) he ht ht1 ht2 (m5Fmap_le hC φ k) (m5Fmap_loc hC φ k hwS) (m5Fmap_relabel
+          hC φ k) hFxv.1 hFxe (fun f hf => m5Fmap_matchesW hC φ k _ (fun u hu => hI.win_lt u.val
+          hu) f (hFxe ▸ hf)) hFye hFxi hFyi hΦxn hΦxl hΦx2 hΦxo hΦyn hΦyl hΦy2 hΦyo (hAx h2 hA)
+          hBgP hBmem hBkA hBlA hBg1₂ₐ hBgen₂ₐ hBpb hgR hsub hCmono hBgm hBlift hBker hsK hBgn
+        refine ⟨ans, [], (m5Dispatch_run2_cj h2 (m5_run2a_cj hok hA hrun)).mono ?_, hok', hg sIn
+          (fun gs' hv hle => B.genOut gs' hv (hle.trans hGG₀)), ⟨by simp, by simp, by simp⟩⟩
         rw [m5CKCJ_of_ne (by rw [hsel]; decide)]
         rw [m5CH, if_pos' hsel, m5WCJ, hsel]
         simp only [List.map_nil, List.sum_nil]
@@ -758,15 +686,14 @@ theorem RunsWithin.m5DispatchCJ_jp (hO : MeetsContractOn DV m5Ops X.O)
         have hsel : m5Sel X.O n N (N, fxs, ex) (N, fys, ey) = 4 := by
           unfold m5Sel
           rw [if_neg' h1, if_pos' h2, if_pos' hok, if_neg' hA]
-        obtain ⟨X₀, hX₀, ans, ch, hrun, hok', hg, hch⟩ := RunsWithin.m5Case2bCJProg_jp
-          (F := (N - n).factorial) (W6 := rd6Cost N n w.1.length s sIn Bk Bo Bcr Bgen) hO2b
-          hP2b hOrd hPrd hI B hGG₀ Bm hG halt (m5Fmap_loc hC φ k hwS) (m5Fmap_relabel hC φ k)
-          hFxv hFyv hFxs hFys hFx₀ hFy₀ hFxe hFye hFxi hFyi hΦxn hΦxl hΦx2 hΦxo hΦyn hΦyl
-          hΦy2 hΦyo (hngx h2 hA') (hngy h2y hAy') hBg hBgP hBmem hBkA hBlA (hBg1₂ᵦ h2 hA') hBgen₂ᵦ
-          hsubI hB hs hLg (Nat.factorial_pos _) (Nat.self_le_factorial _)
-          (fun X₀ hX₀ _ => hD₂ᵦ X₀ hX₀) (fun _ _ _ => Or.inl le_rfl)
-          (fun _ _ _ => Or.inr ⟨le_rfl, le_rfl⟩) (hBg1J₂ h2 hA') hLY₂ hLgJ (by omega) (hDJ₂ h2 hA')
-          (hu₂ h2 hA')
+        obtain ⟨X₀, hX₀, ans, ch, hrun, hok', hg, hch⟩ := RunsWithin.m5Case2bCJProg_jp (F := (N -
+          n).factorial) (W6 := rd6Cost N n w.1.length s sIn Bk Bo Bcr Bgen) hO2b hP2b hOrd hPrd hI
+          B hGG₀ Bm hG halt (m5Fmap_loc hC φ k hwS) (m5Fmap_relabel hC φ k) hFxv hFyv hFxs hFys
+          hFx₀ hFy₀ hFxe hFye hFxi hFyi hΦxn hΦxl hΦx2 hΦxo hΦyn hΦyl hΦy2 hΦyo (hngx h2 hA')
+          (hngy h2y hAy') hBg hBgP hBmem hBkA hBlA (hBg1₂ᵦ h2 hA') hBgen₂ᵦ hsubI hB hs hLg
+          (Nat.factorial_pos _) (Nat.self_le_factorial _) (fun X₀ hX₀ _ => hD₂ᵦ X₀ hX₀) (fun _ _ _
+          => Or.inl le_rfl) (fun _ _ _ => Or.inr ⟨le_rfl, le_rfl⟩) (hBg1J₂ h2 hA') hLY₂ hLgJ (by
+          omega) (hDJ₂ h2 hA') (hu₂ h2 hA')
         refine ⟨ans, ch, (m5Dispatch_run2_cj h2 (m5_run2b_cj hok hA' hrun)).mono ?_, hok', hg, ?_⟩
         · rw [m5CKCJ_of_ne (by rw [hsel]; decide), m5CH_of_ne (by rw [hsel]; decide)]
           unfold m5WCJ
@@ -814,23 +741,16 @@ theorem RunsWithin.m5DispatchCJ_jp (hO : MeetsContractOn DV m5Ops X.O)
     obtain ⟨hVyn, hVyl, hVyF⟩ := fixPtsD_spec hFyi hosy
     rw [m5Os_eq] at hVxn hVxl hVxF hVyn hVyl hVyF
     have hlen := m5_fix_len hVxn hVxl hVxF
-    have hm6 : 6 ≤ (fixPtsD (m5Os X.O n N (N, fxs, ex))).length := by
-      omega
-    have hVx2 : N - n ≤ 2 * (fixPtsD (m5Os X.O n N (N, fxs, ex))).length := by
-      omega
+    have hm6 : 6 ≤ (fixPtsD (m5Os X.O n N (N, fxs, ex))).length := by omega
+    have hVx2 : N - n ≤ 2 * (fixPtsD (m5Os X.O n N (N, fxs, ex))).length := by omega
     obtain ⟨ans, ch, hrun, hok', hg, hch⟩ := RunsWithin.m5Case3CJProg_jp hO3 hP3 hOrd hPrd hI hφ
-      halt hwS (m5Fmap_loc hC φ k hwS) (m5Fmap_relabel hC φ k) hFxe hFye hFxi hFyi hVxl hVxn
-      hVyl hVyn hVxF hVyF hm6 hVx2 h5 hk B hgs hGG₀ Bk' hsk hBgk hBlA hBgs hBgP hBmem hBkA hsubI
-      hCmono hB hs
-      (fun hc => RunsWithin.m5Case3Prog hO3 hP3 hOrd hPrd hOk hPk hI hφ halt hwS
-        (m5Fmap_loc hC φ k hwS)
-        (m5Fmap_relabel hC φ k) hFxe hFye hFxi hFyi hVxl hVxn hVyl hVyn hVxF hVyF hm6 h5 hk B hgs
-        hGG₀ Bk' hsk hBgk hBlA hBgs hBgP hBmem hBkA
-        (fun X₀ hX₀ => hBg1₃ h1 h2 X₀ hX₀ (hc X₀ hX₀)) hBgen₃ hsubI hCmono hB hs hLg
-        hD₃ hBk3
-        hBo3 hBcr3 hB3)
-      (hBg1J₃ h1 h2) hLY₃ hLgJ (by omega) (hDJ₃ h1 h2)
-      (hu₃ h1 h2)
+      halt hwS (m5Fmap_loc hC φ k hwS) (m5Fmap_relabel hC φ k) hFxe hFye hFxi hFyi hVxl hVxn hVyl
+      hVyn hVxF hVyF hm6 hVx2 h5 hk B hgs hGG₀ Bk' hsk hBgk hBlA hBgs hBgP hBmem hBkA hsubI hCmono
+      hB hs (fun hc => RunsWithin.m5Case3Prog hO3 hP3 hOrd hPrd hOk hPk hI hφ halt hwS (m5Fmap_loc
+      hC φ k hwS) (m5Fmap_relabel hC φ k) hFxe hFye hFxi hFyi hVxl hVxn hVyl hVyn hVxF hVyF hm6 h5
+      hk B hgs hGG₀ Bk' hsk hBgk hBlA hBgs hBgP hBmem hBkA (fun X₀ hX₀ => hBg1₃ h1 h2 X₀ hX₀ (hc
+      X₀ hX₀)) hBgen₃ hsubI hCmono hB hs hLg hD₃ hBk3 hBo3 hBcr3 hB3) (hBg1J₃ h1 h2) hLY₃ hLgJ (by
+      omega) (hDJ₃ h1 h2) (hu₃ h1 h2)
     obtain ⟨hbx, hox⟩ := m5_os_bounds hosx
     obtain ⟨hby, hoy⟩ := m5_os_bounds hosy
     refine ⟨ans, ch, (m5Dispatch_run3_cj h1 h2 hbx hox hby hoy hrun).mono ?_, hok', hg, ?_⟩
@@ -844,24 +764,19 @@ theorem RunsWithin.m5DispatchCJ_jp (hO : MeetsContractOn DV m5Ops X.O)
 
 /-- `RunsWithin.m5DispatchCJ_jp` with Case 2b's Johnson-route hypotheses stated for every first
 leaf. -/
-theorem RunsWithin.m5DispatchCJ (hO : MeetsContractOn DV m5Ops X.O)
-    (hPre : ∀ op x, m5Ops op → GroupPre DV op x → X.Pre op x)
-    (hI : HInstValid DV (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D))
-    {hC : CertSetting (GensData.denote N gs) n} {φ : strGroup hC →* Perm (Fin (N - n))}
-    (hφ : IsPhi hC φ)
-    (halt : alternatingGroup (Fin (N - n)) ≤ (baseHom _ n hC.base).range)
-    (hwS : ∀ u : Fin N, u.val < n → u ∈ w.denote N)
-    {k : ℕ} (h5 : 5 ≤ k) (hk : k + 2 ≤ N - n) (hm12 : 12 ≤ N - n)
-    {G₀ : Subgroup (Perm (Fin N))} (B : BackendBounds X DV N sIn G₀) (hgs : gs.length ≤ sIn)
-    (hGG₀ : GensData.denote N gs ≤ G₀) {sk : ℕ} (Bk' : BackendBounds X DV k sk ⊤)
-    (hsk : sIn ≤ k * (sk + 1)) {sm : ℕ → ℕ} (Bm : ∀ M, BackendBounds X DV M (sm M) ⊤)
-    (hsub : HSubSolves X body DV sub
-      (fun J => SizeChild (max sIn (supTo sm (w.1.length / 2)))
-          (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D) J ∧
-        StepChild w.1.length (N - n) (J.winSize, J.baseOpt)) C s)
-    (hCmono : ∀ a b, a ≤ b → C a none ≤ C b none) (hs : s ≤ sIn)
-    (hB : RDBounds X DV n N sIn Lg Blift Bgen Bo Bk Bcr)
-    (hLg : (N - n).factorial * (sIn + 1) ≤ Lg) (hst : st.1 ≠ 2) (β : M5Bounds)
+theorem RunsWithin.m5DispatchCJ (hO : MeetsContractOn DV m5Ops X.O) (hPre : ∀ op x, m5Ops op →
+    GroupPre DV op x → X.Pre op x) (hI : HInstValid DV (((xy, w, PermData.one N, N, gs, d), n₀, n,
+    some L) : HInstData D)) {hC : CertSetting (GensData.denote N gs) n} {φ : strGroup hC →* Perm
+    (Fin (N - n))} (hφ : IsPhi hC φ) (halt : alternatingGroup (Fin (N - n)) ≤ (baseHom _ n
+    hC.base).range) (hwS : ∀ u : Fin N, u.val < n → u ∈ w.denote N) {k : ℕ} (h5 : 5 ≤ k) (hk : k +
+    2 ≤ N - n) (hm12 : 12 ≤ N - n) {G₀ : Subgroup (Perm (Fin N))} (B : BackendBounds X DV N sIn
+    G₀) (hgs : gs.length ≤ sIn) (hGG₀ : GensData.denote N gs ≤ G₀) {sk : ℕ} (Bk' : BackendBounds X
+    DV k sk ⊤) (hsk : sIn ≤ k * (sk + 1)) {sm : ℕ → ℕ} (Bm : ∀ M, BackendBounds X DV M (sm M) ⊤)
+    (hsub : HSubSolves X body DV sub (fun J => SizeChild (max sIn (supTo sm (w.1.length / 2)))
+    (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D) J ∧ StepChild w.1.length (N
+    - n) (J.winSize, J.baseOpt)) C s) (hCmono : ∀ a b, a ≤ b → C a none ≤ C b none) (hs : s ≤ sIn)
+    (hB : RDBounds X DV n N sIn Lg Blift Bgen Bo Bk Bcr) (hLg : (N - n).factorial * (sIn + 1) ≤
+    Lg) (hst : st.1 ≠ 2) (β : M5Bounds)
     -- the full groups
     {fxs fys : GensData} {ex ey : D.denote} (hFxv : GroupValid DV N fxs ex)
     (hFyv : GroupValid DV N fys ey) (hFxs : fxs.length ≤ sIn) (hFys : fys.length ≤ sIn)
@@ -872,8 +787,7 @@ theorem RunsWithin.m5DispatchCJ (hO : MeetsContractOn DV m5Ops X.O)
       (X.O.run GroupOp.generate (N - n, gs.map (baseD n N))) ≤ β.BgP)
     (hBmem : ∀ g : PermData, g.Valid (N - n) → X.B.call GroupOp.mem (pModel X.O n (N, gs, d), g)
       (X.O.run GroupOp.mem (pModel X.O n (N, gs, d), g)) ≤ β.Bmem)
-    (hBkA : X.B.call GroupOp.kernel ((N, gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤
-      β.BkA)
+    (hBkA : X.B.call GroupOp.kernel ((N, gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤ β.BkA)
     (hBlA : ∀ π : PermData, X.B.call GroupOp.lift ((N, gs, d), (baseWin n N, π))
       (liftModel X.O n (N, gs, d) π) ≤ β.BlA)
     (hBg : ∀ M ≤ N - n, ∀ gs' : GensData, GensData.AllValid M gs' → gs'.length ≤ sIn →
@@ -884,8 +798,7 @@ theorem RunsWithin.m5DispatchCJ (hO : MeetsContractOn DV m5Ops X.O)
     (hBgs : ∀ al : List ℕ, al.Nodup → al.length = k → (∀ a ∈ al, a < N - n) → ∀ b₁ b₂,
       X.B.call GroupOp.generate (N, giantGens X.O n (N, gs, d) al b₁ b₂)
         (giantSetStabModel X.O n (N, gs, d) al b₁ b₂) ≤ β.Bgs)
-    (hBk3 : X.B.call GroupOp.kernel ((N, gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤
-      β.Bk3)
+    (hBk3 : X.B.call GroupOp.kernel ((N, gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤ β.Bk3)
     (hBo3 : X.B.call GroupOp.orbits (kerModel X.O n (N, gs, d), w)
       (krOrbits X.O n (N, gs, d) w) ≤ β.Bo3)
     (hBcr3 : X.B.call GroupOp.cosetReps ((N, gs, d), kerModel X.O n (N, gs, d))
@@ -900,8 +813,7 @@ theorem RunsWithin.m5DispatchCJ (hO : MeetsContractOn DV m5Ops X.O)
       (Giant.baseOrbits X.O n N (N, fxs, ex)) ≤ β.Box)
     (hBoy : X.B.call GroupOp.orbits ((N, fys, ey), baseWin n N)
       (Giant.baseOrbits X.O n N (N, fys, ey)) ≤ β.Boy)
-    (hBg1₁ : X.B.call GroupOp.generate
-      (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
+    (hBg1₁ : X.B.call GroupOp.generate (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
         (partGensD (N - n) (Giant.orbitPartModel X.O n N (N, fxs, ex))))).map
         (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
       (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
@@ -910,12 +822,10 @@ theorem RunsWithin.m5DispatchCJ (hO : MeetsContractOn DV m5Ops X.O)
         (Giant.orbitPartModel X.O n N (N, fxs, ex))).2.1 sIn gs' d' O' →
       RDOrbit X body DV n N w L st sIn Bd gs' d' O')
     -- Case 2a
-    (hBg1₂ₐ : X.B.call GroupOp.generate
-      (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
+    (hBg1₂ₐ : X.B.call GroupOp.generate (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
         ((setOps (N - n)).gens (m5Cs X.O n N (N, fxs, ex)).2))).map
         (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-      (Giant.g1Model X.O n (N, gs, d) (setOps (N - n)) (m5Cs X.O n N (N, fxs, ex)).2) ≤
-        β.Bg1₂ₐ)
+      (Giant.g1Model X.O n (N, gs, d) (setOps (N - n)) (m5Cs X.O n N (N, fxs, ex)).2) ≤ β.Bg1₂ₐ)
     (hBgen₂ₐ : ∀ gs' : GensData, GensData.AllValid N gs' → gs'.length ≤ sIn + 1 →
       GensData.denote N gs' ≤ GensData.denote N gs →
       X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₂ₐ)
@@ -944,8 +854,7 @@ theorem RunsWithin.m5DispatchCJ (hO : MeetsContractOn DV m5Ops X.O)
     -- Case 2b
     (hBg1₂ᵦ : ∀ X₀ : SoJTree.OutD,
       m5Leaf2b X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 = some X₀ →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
+      X.B.call GroupOp.generate (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
           (Case2b.outGensD (N - n) X₀))).map
           (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
         (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
@@ -963,8 +872,7 @@ theorem RunsWithin.m5DispatchCJ (hO : MeetsContractOn DV m5Ops X.O)
     -- Case 3
     (hBg1₃ : ∀ X₀ : SoJTree.OutD, Case3.C3First φ (strOn hC.le (xy.1.denote N)) (N - n) k
         (fixPtsD (m5Os X.O n N (N, fxs, ex))) X₀ →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
+      X.B.call GroupOp.generate (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
           (Case2b.outGensD (N - n) X₀))).map
           (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
         (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
@@ -981,31 +889,25 @@ theorem RunsWithin.m5DispatchCJ (hO : MeetsContractOn DV m5Ops X.O)
       RDOrbit X body DV n N w L st sIn Bd gs' d' O')
     -- the coloured Johnson routes
     {uB Bg1J₂ Bg1J₃ : ℕ} (hLgJ : max (N - n) uB.factorial * (sIn + 1) ≤ Lg)
-    (hBg1J₂ : ∀ X₀ : SoJTree.OutD,
-      m5Leaf2b X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 = some X₀ →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (cjohnGensD (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2
-            (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀)))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (cjohnGensD (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2
-            (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀))))) ≤
-        Bg1J₂)
+    (hBg1J₂ : ∀ X₀ : SoJTree.OutD, m5Leaf2b X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 =
+      some X₀ → X.B.call GroupOp.generate (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
+      (cjohnGensD (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2 (Case2b.degD X.O N n (N,
+      fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀)))).map (liftModel X.O n (N, gs, d)) ++
+      (kerModel X.O n (N, gs, d)).2.1) (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O
+      (pModel X.O n (N, gs, d)) (cjohnGensD (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2
+      (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀))))) ≤ Bg1J₂)
     (hLY₂ : Case2b.c2bR N n (m5Cs X.O n N (N, fys, ey)).2.length
       (Case2b.degD X.O N n (N, fys, ey) (m5Cs X.O n N (N, fys, ey)).2 - 1)
       (Case2b.sojZ (N - n)) * (sIn + 1) ≤ Lg)
     (hDJ₂ : ∀ X₀, m5Leaf2b X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 = some X₀ →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
+      ∀ gs' d' O', RDSet DV n N gs w L (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
           (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2
             (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀)).2.1 sIn
           gs' d' O' →
       RDOrbit X body DV n N w L (2, cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2
         (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀) sIn Bd gs' d' O')
     (hu₂ : ∀ X₀, m5Leaf2b X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 = some X₀ →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
+      ∀ gs' d' O', RDSet DV n N gs w L (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
           (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2
             (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀)).2.1 sIn
           gs' d' O' →
@@ -1016,8 +918,7 @@ theorem RunsWithin.m5DispatchCJ (hO : MeetsContractOn DV m5Ops X.O)
         (fixPtsD (m5Os X.O n N (N, fxs, ex))) (fixPtsD (m5Os X.O n N (N, fxs, ex))) cXX →
       Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
         (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) = some X₀ → X₀.1 = 2 →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
+      X.B.call GroupOp.generate (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
           (cjohnGensD (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
             (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀)))).map
           (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
@@ -1031,40 +932,31 @@ theorem RunsWithin.m5DispatchCJ (hO : MeetsContractOn DV m5Ops X.O)
         (fixPtsD (m5Os X.O n N (N, fxs, ex))) (fixPtsD (m5Os X.O n N (N, fxs, ex))) cXX →
       Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
         (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) = some X₀ → X₀.1 = 2 →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
+      ∀ gs' d' O', RDSet DV n N gs w L (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
           (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
             (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀)).2.1 sIn
           gs' d' O' →
       RDOrbit X body DV n N w L (2, cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
         (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀) sIn Bd gs' d' O')
-    (hu₃ : ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N))
-        (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length
-        (fixPtsD (m5Os X.O n N (N, fxs, ex))) (fixPtsD (m5Os X.O n N (N, fxs, ex))) cXX →
-      Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
-        (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) = some X₀ → X₀.1 = 2 →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
-            (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀)).2.1 sIn
-          gs' d' O' →
-      ((labJUD X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2 L O').getD
-        (O'.headD 0) []).length ≤ uB) :
-    ∃ (ans : AnswerData D) (ch : List (ℕ × Option ℕ)),
-      RunsWithin X body (Main.m5DispatchCJ sub
-          (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D) n₀ n L st k xy w
-          (N, gs, d) (N, fxs, ex) (N, fys, ey) (m5CaseD X.O n N (N, fxs, ex))
-          (m5CaseD X.O n N (N, fys, ey))) ans
-        ((ch.map fun x => C x.1 x.2).sum +
-          m5CKCJ X.O n N k (N, fxs, ex) (N, fys, ey) * C (n / k) none +
-          m5CH X.O n N sIn w.1.length (N, fxs, ex) (N, fys, ey) * C (w.1.length / 2) none +
-          m5WCJ X.O n N k s sIn Bgen Blift Bo Bk Bcr Bd (N, gs, d) (N, fxs, ex) (N, fys, ey)
-            w.1.length β B.Bstab B.Btr B.Borb Bk'.Bgen Bk'.Borb Bk'.Bstab
-            (fun M => (Bm M).Borb) (fun M => (Bm M).Bstab) (fun M => (Bm M).Btr) uB Bg1J₂ Bg1J₃) ∧
-      AnsOK DV N (w.denote N) 1 (GensData.denote N gs) (xy.1.denote N) (xy.2.denote N) ans ∧
-      (∀ c : CosetData D, ans = some c → c.2.gens.length ≤ sIn) ∧
-      ChildList w.1.length (m5CFCJ X.O n N k (N, fxs, ex) (N, fys, ey) uB)
-        (StepChild w.1.length (N - n)) ch :=
+    (hu₃ : ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N)) (strOn hC.le (xy.1.denote N)) k
+      (fixPtsD (m5Os X.O n N (N, fxs, ex))).length (fixPtsD (m5Os X.O n N (N, fxs, ex))) (fixPtsD
+      (m5Os X.O n N (N, fxs, ex))) cXX → Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N,
+      fxs, ex))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) = some X₀ → X₀.1
+      = 2 → ∀ gs' d' O', RDSet DV n N gs w L (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
+      (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex))) (Case3.colXD cXX k (fixPtsD (m5Os
+      X.O n N (N, fxs, ex))).length) X₀)).2.1 sIn gs' d' O' → ((labJUD X₀.2.2.2.1.length (markArr
+      (N - n) X₀.2.2.1) X₀.2.2.2.2.2 L O').getD (O'.headD 0) []).length ≤ uB) :
+    ∃ (ans : AnswerData D) (ch : List (ℕ × Option ℕ)), RunsWithin X body (Main.m5DispatchCJ sub
+      (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D) n₀ n L st k xy w (N, gs,
+      d) (N, fxs, ex) (N, fys, ey) (m5CaseD X.O n N (N, fxs, ex)) (m5CaseD X.O n N (N, fys, ey)))
+      ans ((ch.map fun x => C x.1 x.2).sum + m5CKCJ X.O n N k (N, fxs, ex) (N, fys, ey) * C (n /
+      k) none + m5CH X.O n N sIn w.1.length (N, fxs, ex) (N, fys, ey) * C (w.1.length / 2) none +
+      m5WCJ X.O n N k s sIn Bgen Blift Bo Bk Bcr Bd (N, gs, d) (N, fxs, ex) (N, fys, ey)
+      w.1.length β B.Bstab B.Btr B.Borb Bk'.Bgen Bk'.Borb Bk'.Bstab (fun M => (Bm M).Borb) (fun M
+      => (Bm M).Bstab) (fun M => (Bm M).Btr) uB Bg1J₂ Bg1J₃) ∧ AnsOK DV N (w.denote N) 1
+      (GensData.denote N gs) (xy.1.denote N) (xy.2.denote N) ans ∧ (∀ c : CosetData D, ans = some
+      c → c.2.gens.length ≤ sIn) ∧ ChildList w.1.length (m5CFCJ X.O n N k (N, fxs, ex) (N, fys,
+      ey) uB) (StepChild w.1.length (N - n)) ch :=
   RunsWithin.m5DispatchCJ_jp hO hPre hI hφ halt hwS h5 hk hm12 B hgs hGG₀ Bk' hsk Bm hsub hCmono hs
     hB hLg hst β hFxv hFyv hFxs hFys hFxe hFye hBgP hBmem hBkA hBlA hBg hBgk hBgs hBk3 hBo3 hBcr3
     hB3 hBox hBoy hBg1₁ hD₁ hBg1₂ₐ hBgen₂ₐ hBpb hBgm hBlift hBker hsK hBgn
@@ -1158,24 +1050,19 @@ variable {D : Ty} {a b : Ty} {X : Ctx (groupSig D)}
 `hBgen₂ᵦ` and `hLY₂` needed only when `y`'s case is Case 2b (tag `2`, not Case 2a), the only
 case in which the dispatch uses them. There `y`'s degree is bounded under `TransitivityBound`
 (`degD_le_T`), so the bounds hold at a depth bound; in Case 2a it may be close to `|Φ|`. -/
-theorem RunsWithin.m5DispatchCJ_ns_jpC (hO : MeetsContractOn DV m5Ops X.O)
-    (hPre : ∀ op x, m5Ops op → GroupPre DV op x → X.Pre op x)
-    (hI : HInstValid DV (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D))
-    {hC : CertSetting (GensData.denote N gs) n} {φ : strGroup hC →* Perm (Fin (N - n))}
-    (hφ : IsPhi hC φ)
-    (halt : alternatingGroup (Fin (N - n)) ≤ (baseHom _ n hC.base).range)
-    (hwS : ∀ u : Fin N, u.val < n → u ∈ w.denote N)
-    {k : ℕ} (h5 : 5 ≤ k) (hk : k + 2 ≤ N - n) (hm12 : 12 ≤ N - n)
-    {G₀ : Subgroup (Perm (Fin N))} (B : BackendBounds X DV N sIn G₀) (hgs : gs.length ≤ sIn)
-    (hGG₀ : GensData.denote N gs ≤ G₀) {sk : ℕ} (Bk' : BackendBounds X DV k sk ⊤)
-    (hsk : sIn ≤ k * (sk + 1)) {sm : ℕ → ℕ} (Bm : ∀ M, BackendBounds X DV M (sm M) ⊤)
-    (hsub : HSubSolves X body DV sub
-      (fun J => SizeChild (max sIn (supTo sm (w.1.length / 2)))
-          (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D) J ∧
-        StepChild w.1.length (N - n) (J.winSize, J.baseOpt)) C s)
-    (hCmono : ∀ a b, a ≤ b → C a none ≤ C b none) (hs : s ≤ sIn)
-    (hB : RDBounds X DV n N sIn Lg Blift Bgen Bo Bk Bcr)
-    (hLg : (N - n) * (sIn + 1) ≤ Lg) (hst : st.1 ≠ 2) (β : M5Bounds)
+theorem RunsWithin.m5DispatchCJ_ns_jpC (hO : MeetsContractOn DV m5Ops X.O) (hPre : ∀ op x, m5Ops
+    op → GroupPre DV op x → X.Pre op x) (hI : HInstValid DV (((xy, w, PermData.one N, N, gs, d),
+    n₀, n, some L) : HInstData D)) {hC : CertSetting (GensData.denote N gs) n} {φ : strGroup hC →*
+    Perm (Fin (N - n))} (hφ : IsPhi hC φ) (halt : alternatingGroup (Fin (N - n)) ≤ (baseHom _ n
+    hC.base).range) (hwS : ∀ u : Fin N, u.val < n → u ∈ w.denote N) {k : ℕ} (h5 : 5 ≤ k) (hk : k +
+    2 ≤ N - n) (hm12 : 12 ≤ N - n) {G₀ : Subgroup (Perm (Fin N))} (B : BackendBounds X DV N sIn
+    G₀) (hgs : gs.length ≤ sIn) (hGG₀ : GensData.denote N gs ≤ G₀) {sk : ℕ} (Bk' : BackendBounds X
+    DV k sk ⊤) (hsk : sIn ≤ k * (sk + 1)) {sm : ℕ → ℕ} (Bm : ∀ M, BackendBounds X DV M (sm M) ⊤)
+    (hsub : HSubSolves X body DV sub (fun J => SizeChild (max sIn (supTo sm (w.1.length / 2)))
+    (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D) J ∧ StepChild w.1.length (N
+    - n) (J.winSize, J.baseOpt)) C s) (hCmono : ∀ a b, a ≤ b → C a none ≤ C b none) (hs : s ≤ sIn)
+    (hB : RDBounds X DV n N sIn Lg Blift Bgen Bo Bk Bcr) (hLg : (N - n) * (sIn + 1) ≤ Lg) (hst :
+    st.1 ≠ 2) (β : M5Bounds)
     -- the full groups
     {fxs fys : GensData} {ex ey : D.denote} (hFxv : GroupValid DV N fxs ex)
     (hFyv : GroupValid DV N fys ey) (hFxs : fxs.length ≤ sIn) (hFys : fys.length ≤ sIn)
@@ -1186,8 +1073,7 @@ theorem RunsWithin.m5DispatchCJ_ns_jpC (hO : MeetsContractOn DV m5Ops X.O)
       (X.O.run GroupOp.generate (N - n, gs.map (baseD n N))) ≤ β.BgP)
     (hBmem : ∀ g : PermData, g.Valid (N - n) → X.B.call GroupOp.mem (pModel X.O n (N, gs, d), g)
       (X.O.run GroupOp.mem (pModel X.O n (N, gs, d), g)) ≤ β.Bmem)
-    (hBkA : X.B.call GroupOp.kernel ((N, gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤
-      β.BkA)
+    (hBkA : X.B.call GroupOp.kernel ((N, gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤ β.BkA)
     (hBlA : ∀ π : PermData, X.B.call GroupOp.lift ((N, gs, d), (baseWin n N, π))
       (liftModel X.O n (N, gs, d) π) ≤ β.BlA)
     (hBg : ∀ M ≤ N - n, ∀ gs' : GensData, GensData.AllValid M gs' → gs'.length ≤ sIn →
@@ -1203,8 +1089,7 @@ theorem RunsWithin.m5DispatchCJ_ns_jpC (hO : MeetsContractOn DV m5Ops X.O)
       (Giant.baseOrbits X.O n N (N, fxs, ex)) ≤ β.Box)
     (hBoy : X.B.call GroupOp.orbits ((N, fys, ey), baseWin n N)
       (Giant.baseOrbits X.O n N (N, fys, ey)) ≤ β.Boy)
-    (hBg1₁ : X.B.call GroupOp.generate
-      (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
+    (hBg1₁ : X.B.call GroupOp.generate (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
         (partGensD (N - n) (Giant.orbitPartModel X.O n N (N, fxs, ex))))).map
         (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
       (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
@@ -1213,234 +1098,172 @@ theorem RunsWithin.m5DispatchCJ_ns_jpC (hO : MeetsContractOn DV m5Ops X.O)
         (Giant.orbitPartModel X.O n N (N, fxs, ex))).2.1 sIn gs' d' O' →
       RDOrbit X body DV n N w L st sIn Bd gs' d' O')
     -- Case 2a
-    (hBg1₂ₐ : X.B.call GroupOp.generate
-      (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
+    (hBg1₂ₐ : X.B.call GroupOp.generate (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
         ((setOps (N - n)).gens (m5Cs X.O n N (N, fxs, ex)).2))).map
         (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-      (Giant.g1Model X.O n (N, gs, d) (setOps (N - n)) (m5Cs X.O n N (N, fxs, ex)).2) ≤
-        β.Bg1₂ₐ)
+      (Giant.g1Model X.O n (N, gs, d) (setOps (N - n)) (m5Cs X.O n N (N, fxs, ex)).2) ≤ β.Bg1₂ₐ)
     (hBgen₂ₐ : ∀ gs' : GensData, GensData.AllValid N gs' → gs'.length ≤ sIn + 1 →
       GensData.denote N gs' ≤ GensData.denote N gs →
       X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₂ₐ)
     (hBpb : ∀ gs', GensData.AllValid N gs' →
       gs'.length ≤ (sIn + 1) * (sIn + 1) + sIn + fxs.length → GensData.denote N gs' ≤ G₀ →
       X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bpb)
-    (hBgm : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote),
-      Giant.PbSubP DV G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') →
-      X.B.call GroupOp.generate (w'.1.length, GensData.restrictTo (WinData.pos N w') w'.1 gs')
-        (X.O.run GroupOp.generate
-          (w'.1.length, GensData.restrictTo (WinData.pos N w') w'.1 gs')) ≤ β.Bgm)
-    (hBlift : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote),
-      Giant.PbSubP DV G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') → ∀ π' : PermData,
-      X.B.call GroupOp.lift ((N, gs', d'), (w', π'))
-        (X.O.run GroupOp.lift ((N, gs', d'), (w', π'))) ≤ β.Blift)
-    (hBker : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote),
-      Giant.PbSubP DV G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') →
-      X.B.call GroupOp.kernel ((N, gs', d'), w') (X.O.run GroupOp.kernel ((N, gs', d'), w')) ≤
-        β.Bker)
+    (hBgm : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote), Giant.PbSubP DV G₀
+      xy w.1.length sIn (xy, w', σ', N, gs', d') → X.B.call GroupOp.generate (w'.1.length,
+      GensData.restrictTo (WinData.pos N w') w'.1 gs') (X.O.run GroupOp.generate (w'.1.length,
+      GensData.restrictTo (WinData.pos N w') w'.1 gs')) ≤ β.Bgm)
+    (hBlift : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote), Giant.PbSubP DV
+      G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') → ∀ π' : PermData, X.B.call GroupOp.lift ((N,
+      gs', d'), (w', π')) (X.O.run GroupOp.lift ((N, gs', d'), (w', π'))) ≤ β.Blift)
+    (hBker : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote), Giant.PbSubP DV G₀
+      xy w.1.length sIn (xy, w', σ', N, gs', d') → X.B.call GroupOp.kernel ((N, gs', d'), w')
+      (X.O.run GroupOp.kernel ((N, gs', d'), w')) ≤ β.Bker)
     (hsK : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote),
       Giant.PbSubP DV G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') →
       (X.O.run GroupOp.kernel ((N, gs', d'), w')).2.1.length ≤ β.sK)
-    (hBgn : ∀ hs : GensData, GensData.AllValid N hs → hs.length ≤ β.sK + s →
-      GensData.denote N hs ≤ G₀ →
-      X.B.call GroupOp.generate (N, hs) (X.O.run GroupOp.generate (N, hs)) ≤ β.Bgn)
+    (hBgn : ∀ hs : GensData, GensData.AllValid N hs → hs.length ≤ β.sK + s → GensData.denote N hs
+      ≤ G₀ → X.B.call GroupOp.generate (N, hs) (X.O.run GroupOp.generate (N, hs)) ≤ β.Bgn)
     -- Case 2b
-    (hBg1₂ᵦ :
-      (m5Cs X.O n N (N, fxs, ex)).1 = 2 → m5IsA X.O n N (N, fxs, ex) = false → ∀ X₀ : SoJTree.OutD,
-      m5Leaf2b X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 = some X₀ → X₀.1 ≠ 2 →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀)))) ≤ β.Bg1₂ᵦ)
-    (hBgen₂ᵦ : (m5Cs X.O n N (N, fys, ey)).1 = 2 → m5IsA X.O n N (N, fys, ey) = false →
-      ∀ gs' : GensData, GensData.AllValid N gs' →
-      gs'.length ≤ Case2b.c2bR N n (m5Cs X.O n N (N, fys, ey)).2.length
-        (Case2b.degD X.O N n (N, fys, ey) (m5Cs X.O n N (N, fys, ey)).2 - 1)
-        (Case2b.sojZ (N - n)) * (sIn + 1) →
-      GensData.denote N gs' ≤ GensData.denote N gs →
-      X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₂ᵦ)
-    (hD₂ᵦ : ∀ X₀, m5Leaf2b X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 = some X₀ →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (Case2b.outOps (N - n)) X₀).2.1 sIn gs' d' O' →
-      RDOrbit X body DV n N w L st sIn Bd gs' d' O')
+    (hBg1₂ᵦ : (m5Cs X.O n N (N, fxs, ex)).1 = 2 → m5IsA X.O n N (N, fxs, ex) = false → ∀ X₀ :
+      SoJTree.OutD, m5Leaf2b X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 = some X₀ → X₀.1 ≠
+      2 → X.B.call GroupOp.generate (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
+      (Case2b.outGensD (N - n) X₀))).map (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs,
+      d)).2.1) (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
+      (Case2b.outGensD (N - n) X₀)))) ≤ β.Bg1₂ᵦ)
+    (hBgen₂ᵦ : (m5Cs X.O n N (N, fys, ey)).1 = 2 → m5IsA X.O n N (N, fys, ey) = false → ∀ gs' :
+      GensData, GensData.AllValid N gs' → gs'.length ≤ Case2b.c2bR N n (m5Cs X.O n N (N, fys,
+      ey)).2.length (Case2b.degD X.O N n (N, fys, ey) (m5Cs X.O n N (N, fys, ey)).2 - 1)
+      (Case2b.sojZ (N - n)) * (sIn + 1) → GensData.denote N gs' ≤ GensData.denote N gs → X.B.call
+      GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₂ᵦ)
+    (hD₂ᵦ : ∀ X₀, m5Leaf2b X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 = some X₀ → ∀ gs' d'
+      O', RDSet DV n N gs w L (Giant.g1Model X.O n (N, gs, d) (Case2b.outOps (N - n)) X₀).2.1 sIn
+      gs' d' O' → RDOrbit X body DV n N w L st sIn Bd gs' d' O')
     (hpart₂ᵦ : m5Sel X.O n N (N, fxs, ex) (N, fys, ey) = 4 → ∀ X₀,
       m5Leaf2b X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 = some X₀ → X₀.1 ≠ 2 →
       ∃ (p : CPart (Fin (N - n))) (t : ℕ), (Case2b.outOps (N - n)).dec X₀ = some (Sum.inl p) ∧
         IsColPart Finset.univ t p ∧ 4 * t ≤ 3 * (N - n))
     -- Case 3
-    (hBg1₃ :
-      (m5Cs X.O n N (N, fxs, ex)).1 ≠ 1 → (m5Cs X.O n N (N, fxs, ex)).1 ≠ 2 →
-      ∀ X₀ : SoJTree.OutD, Case3.C3First φ (strOn hC.le (xy.1.denote N)) (N - n) k
-        (fixPtsD (m5Os X.O n N (N, fxs, ex))) X₀ → X₀.1 ≠ 2 →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀)))) ≤ β.Bg1₃)
-    (hBgen₃ : ∀ gs' : GensData, GensData.AllValid N gs' →
-      gs'.length ≤ Case3.c3R k (fixPtsD (m5Os X.O n N (N, fys, ey))).length
-        (Case2b.sojZ (N - n)) * (sIn + 1) →
-      GensData.denote N gs' ≤ GensData.denote N gs →
-      X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₃)
-    (hD₃ : ∀ X₀, Case3.C3First φ (strOn hC.le (xy.1.denote N)) (N - n) k
-        (fixPtsD (m5Os X.O n N (N, fxs, ex))) X₀ →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (Case2b.outOps (N - n)) X₀).2.1 sIn gs' d' O' →
-      RDOrbit X body DV n N w L st sIn Bd gs' d' O')
+    (hBg1₃ : (m5Cs X.O n N (N, fxs, ex)).1 ≠ 1 → (m5Cs X.O n N (N, fxs, ex)).1 ≠ 2 → ∀ X₀ :
+      SoJTree.OutD, Case3.C3First φ (strOn hC.le (xy.1.denote N)) (N - n) k (fixPtsD (m5Os X.O n N
+      (N, fxs, ex))) X₀ → X₀.1 ≠ 2 → X.B.call GroupOp.generate (N, (stabInPL (flagsModel X.O
+      (pModel X.O n (N, gs, d)) (Case2b.outGensD (N - n) X₀))).map (liftModel X.O n (N, gs, d)) ++
+      (kerModel X.O n (N, gs, d)).2.1) (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O
+      (pModel X.O n (N, gs, d)) (Case2b.outGensD (N - n) X₀)))) ≤ β.Bg1₃)
+    (hBgen₃ : ∀ gs' : GensData, GensData.AllValid N gs' → gs'.length ≤ Case3.c3R k (fixPtsD (m5Os
+      X.O n N (N, fys, ey))).length (Case2b.sojZ (N - n)) * (sIn + 1) → GensData.denote N gs' ≤
+      GensData.denote N gs → X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N,
+      gs')) ≤ β.Bgen₃)
+    (hD₃ : ∀ X₀, Case3.C3First φ (strOn hC.le (xy.1.denote N)) (N - n) k (fixPtsD (m5Os X.O n N
+      (N, fxs, ex))) X₀ → ∀ gs' d' O', RDSet DV n N gs w L (Giant.g1Model X.O n (N, gs, d)
+      (Case2b.outOps (N - n)) X₀).2.1 sIn gs' d' O' → RDOrbit X body DV n N w L st sIn Bd gs' d'
+      O')
     (hnt₃ : m5Sel X.O n N (N, fxs, ex) (N, fys, ey) = 3 →
       ¬ Case3.C3Twins φ (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fxs, ex))))
-    (hpart₃ : m5Sel X.O n N (N, fxs, ex) (N, fys, ey) = 3 → ∀ X₀,
-      Case3.C3First φ (strOn hC.le (xy.1.denote N)) (N - n) k
-        (fixPtsD (m5Os X.O n N (N, fxs, ex))) X₀ → X₀.1 ≠ 2 →
-      ∃ (p : CPart (Fin (N - n))) (t : ℕ), (Case2b.outOps (N - n)).dec X₀ = some (Sum.inl p) ∧
-        IsColPart Finset.univ t p ∧ 4 * t ≤ 3 * (N - n))
+    (hpart₃ : m5Sel X.O n N (N, fxs, ex) (N, fys, ey) = 3 → ∀ X₀, Case3.C3First φ (strOn hC.le
+      (xy.1.denote N)) (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex))) X₀ → X₀.1 ≠ 2 → ∃ (p :
+      CPart (Fin (N - n))) (t : ℕ), (Case2b.outOps (N - n)).dec X₀ = some (Sum.inl p) ∧ IsColPart
+      Finset.univ t p ∧ 4 * t ≤ 3 * (N - n))
     -- the coloured Johnson routes
     {uB Bg1J₂ Bg1J₃ : ℕ} (hLgJ : max (N - n) uB.factorial * (sIn + 1) ≤ Lg)
-    (hBg1J₂ :
-      (m5Cs X.O n N (N, fxs, ex)).1 = 2 → m5IsA X.O n N (N, fxs, ex) = false → ∀ X₀ : SoJTree.OutD,
-      m5Leaf2b X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 = some X₀ → X₀.1 = 2 →
-      CJFacts (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2
-          (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀) →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (cjohnGensD (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2
-            (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀)))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (cjohnGensD (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2
-            (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀))))) ≤
-        Bg1J₂)
-    (hLY₂ : (m5Cs X.O n N (N, fys, ey)).1 = 2 → m5IsA X.O n N (N, fys, ey) = false →
-      Case2b.c2bR N n (m5Cs X.O n N (N, fys, ey)).2.length
-      (Case2b.degD X.O N n (N, fys, ey) (m5Cs X.O n N (N, fys, ey)).2 - 1)
-      (Case2b.sojZ (N - n)) * (sIn + 1) ≤ Lg)
-    (hDJ₂ :
-      (m5Cs X.O n N (N, fxs, ex)).1 = 2 → m5IsA X.O n N (N, fxs, ex) = false →
-      ∀ X₀, m5Leaf2b X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 = some X₀ → X₀.1 = 2 →
-      CJFacts (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2
-          (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀) →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2
-            (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀)).2.1 sIn
-          gs' d' O' →
-      RDOrbit X body DV n N w L (2, cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2
-        (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀) sIn Bd gs' d' O')
-    (hu₂ :
-      (m5Cs X.O n N (N, fxs, ex)).1 = 2 → m5IsA X.O n N (N, fxs, ex) = false →
-      ∀ X₀, m5Leaf2b X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 = some X₀ → X₀.1 = 2 →
-      CJFacts (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2
-          (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀) →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2
-            (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀)).2.1 sIn
-          gs' d' O' →
-      ((labJUD X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2 L O').getD
-        (O'.headD 0) []).length ≤ uB)
-    (hBg1J₃ :
-      (m5Cs X.O n N (N, fxs, ex)).1 ≠ 1 → (m5Cs X.O n N (N, fxs, ex)).1 ≠ 2 →
-      ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N))
-        (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length
-        (fixPtsD (m5Os X.O n N (N, fxs, ex))) (fixPtsD (m5Os X.O n N (N, fxs, ex))) cXX →
-      Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
-        (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) = some X₀ → X₀.1 = 2 →
-      CJFacts (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
-          (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀) →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (cjohnGensD (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
-            (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀)))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (cjohnGensD (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
-            (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀))))) ≤ Bg1J₃)
+    (hBg1J₂ : (m5Cs X.O n N (N, fxs, ex)).1 = 2 → m5IsA X.O n N (N, fxs, ex) = false → ∀ X₀ :
+      SoJTree.OutD, m5Leaf2b X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 = some X₀ → X₀.1 =
+      2 → CJFacts (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2 (Case2b.degD X.O N n (N,
+      fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀) → X.B.call GroupOp.generate (N, (stabInPL
+      (flagsModel X.O (pModel X.O n (N, gs, d)) (cjohnGensD (N - n) (cjFirst2bD N n (m5Cs X.O n N
+      (N, fxs, ex)).2 (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1)
+      X₀)))).map (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1) (preModel X.O n
+      (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (cjohnGensD (N - n)
+      (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2 (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n
+      N (N, fxs, ex)).2 - 1) X₀))))) ≤ Bg1J₂)
+    (hLY₂ : (m5Cs X.O n N (N, fys, ey)).1 = 2 → m5IsA X.O n N (N, fys, ey) = false → Case2b.c2bR N
+      n (m5Cs X.O n N (N, fys, ey)).2.length (Case2b.degD X.O N n (N, fys, ey) (m5Cs X.O n N (N,
+      fys, ey)).2 - 1) (Case2b.sojZ (N - n)) * (sIn + 1) ≤ Lg)
+    (hDJ₂ : (m5Cs X.O n N (N, fxs, ex)).1 = 2 → m5IsA X.O n N (N, fxs, ex) = false → ∀ X₀,
+      m5Leaf2b X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 = some X₀ → X₀.1 = 2 → CJFacts
+      (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2 (Case2b.degD X.O N n (N, fxs, ex)
+      (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀) → ∀ gs' d' O', RDSet DV n N gs w L (Giant.g1Model X.O
+      n (N, gs, d) (cjohnOps (N - n)) (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2 (Case2b.degD
+      X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀)).2.1 sIn gs' d' O' → RDOrbit X
+      body DV n N w L (2, cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2 (Case2b.degD X.O N n (N,
+      fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀) sIn Bd gs' d' O')
+    (hu₂ : (m5Cs X.O n N (N, fxs, ex)).1 = 2 → m5IsA X.O n N (N, fxs, ex) = false → ∀ X₀, m5Leaf2b
+      X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 = some X₀ → X₀.1 = 2 → CJFacts (N - n)
+      (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2 (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n
+      N (N, fxs, ex)).2 - 1) X₀) → ∀ gs' d' O', RDSet DV n N gs w L (Giant.g1Model X.O n (N, gs,
+      d) (cjohnOps (N - n)) (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2 (Case2b.degD X.O N n (N,
+      fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀)).2.1 sIn gs' d' O' → ((labJUD
+      X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2 L O').getD (O'.headD 0) []).length
+      ≤ uB)
+    (hBg1J₃ : (m5Cs X.O n N (N, fxs, ex)).1 ≠ 1 → (m5Cs X.O n N (N, fxs, ex)).1 ≠ 2 → ∀ cXX X₀,
+      Case3.ColChar φ (strOn hC.le (xy.1.denote N)) (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os
+      X.O n N (N, fxs, ex))).length (fixPtsD (m5Os X.O n N (N, fxs, ex))) (fixPtsD (m5Os X.O n N
+      (N, fxs, ex))) cXX → Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
+      (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) = some X₀ → X₀.1 = 2 →
+      CJFacts (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex))) (Case3.colXD cXX
+      k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀) → X.B.call GroupOp.generate (N,
+      (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (cjohnGensD (N - n) (cjFirst3D (N - n) k
+      (fixPtsD (m5Os X.O n N (N, fxs, ex))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs,
+      ex))).length) X₀)))).map (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
+      (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (cjohnGensD
+      (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex))) (Case3.colXD cXX k
+      (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀))))) ≤ Bg1J₃)
     (hLY₃ : Case3.c3R k (fixPtsD (m5Os X.O n N (N, fys, ey))).length (Case2b.sojZ (N - n)) *
       (sIn + 1) ≤ Lg)
-    (hDJ₃ :
-      (m5Cs X.O n N (N, fxs, ex)).1 ≠ 1 → (m5Cs X.O n N (N, fxs, ex)).1 ≠ 2 →
-      ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N))
-        (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length
-        (fixPtsD (m5Os X.O n N (N, fxs, ex))) (fixPtsD (m5Os X.O n N (N, fxs, ex))) cXX →
-      Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
-        (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) = some X₀ → X₀.1 = 2 →
-      CJFacts (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
-          (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀) →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
-            (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀)).2.1 sIn
-          gs' d' O' →
-      RDOrbit X body DV n N w L (2, cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
-        (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀) sIn Bd gs' d' O')
-    (hu₃ :
-      (m5Cs X.O n N (N, fxs, ex)).1 ≠ 1 → (m5Cs X.O n N (N, fxs, ex)).1 ≠ 2 →
-      ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N))
-        (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length
-        (fixPtsD (m5Os X.O n N (N, fxs, ex))) (fixPtsD (m5Os X.O n N (N, fxs, ex))) cXX →
-      Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
-        (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) = some X₀ → X₀.1 = 2 →
-      CJFacts (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
-          (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀) →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
-            (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀)).2.1 sIn
-          gs' d' O' →
-      ((labJUD X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2 L O').getD
-        (O'.headD 0) []).length ≤ uB) :
-    ∃ (ans : AnswerData D) (ch : List (ℕ × Option ℕ)),
-      RunsWithin X body (Main.m5DispatchCJ sub
-          (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D) n₀ n L st k xy w
-          (N, gs, d) (N, fxs, ex) (N, fys, ey) (m5CaseD X.O n N (N, fxs, ex))
-          (m5CaseD X.O n N (N, fys, ey))) ans
-        ((ch.map fun x => C x.1 x.2).sum +
-          m5CKCJ X.O n N k (N, fxs, ex) (N, fys, ey) * C (n / k) none +
-          m5CH X.O n N sIn w.1.length (N, fxs, ex) (N, fys, ey) * C (w.1.length / 2) none +
-          m5WnsCJ X.O n N k s sIn Bgen Blift Bo Bd (N, gs, d) (N, fxs, ex) (N, fys, ey)
-            w.1.length β B.Bstab B.Btr B.Borb Bk'.Bgen Bk'.Borb Bk'.Bstab
-            (fun M => (Bm M).Borb) (fun M => (Bm M).Bstab) (fun M => (Bm M).Btr) uB Bg1J₂
-            Bg1J₃) ∧
-      AnsOK DV N (w.denote N) 1 (GensData.denote N gs) (xy.1.denote N) (xy.2.denote N) ans ∧
-      (∀ c : CosetData D, ans = some c → c.2.gens.length ≤ sIn) ∧
-      ChildList w.1.length (m5CFnsCJ X.O n N k (N, fxs, ex) (N, fys, ey) uB)
-        (StepChild w.1.length (N - n)) ch := by
+    (hDJ₃ : (m5Cs X.O n N (N, fxs, ex)).1 ≠ 1 → (m5Cs X.O n N (N, fxs, ex)).1 ≠ 2 → ∀ cXX X₀,
+      Case3.ColChar φ (strOn hC.le (xy.1.denote N)) (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os
+      X.O n N (N, fxs, ex))).length (fixPtsD (m5Os X.O n N (N, fxs, ex))) (fixPtsD (m5Os X.O n N
+      (N, fxs, ex))) cXX → Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
+      (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) = some X₀ → X₀.1 = 2 →
+      CJFacts (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex))) (Case3.colXD cXX
+      k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀) → ∀ gs' d' O', RDSet DV n N gs w L
+      (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n)) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n
+      N (N, fxs, ex))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀)).2.1
+      sIn gs' d' O' → RDOrbit X body DV n N w L (2, cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N,
+      fxs, ex))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀) sIn Bd gs'
+      d' O')
+    (hu₃ : (m5Cs X.O n N (N, fxs, ex)).1 ≠ 1 → (m5Cs X.O n N (N, fxs, ex)).1 ≠ 2 → ∀ cXX X₀,
+      Case3.ColChar φ (strOn hC.le (xy.1.denote N)) (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os
+      X.O n N (N, fxs, ex))).length (fixPtsD (m5Os X.O n N (N, fxs, ex))) (fixPtsD (m5Os X.O n N
+      (N, fxs, ex))) cXX → Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
+      (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) = some X₀ → X₀.1 = 2 →
+      CJFacts (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex))) (Case3.colXD cXX
+      k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀) → ∀ gs' d' O', RDSet DV n N gs w L
+      (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n)) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n
+      N (N, fxs, ex))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀)).2.1
+      sIn gs' d' O' → ((labJUD X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2 L
+      O').getD (O'.headD 0) []).length ≤ uB) :
+    ∃ (ans : AnswerData D) (ch : List (ℕ × Option ℕ)), RunsWithin X body (Main.m5DispatchCJ sub
+      (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D) n₀ n L st k xy w (N, gs,
+      d) (N, fxs, ex) (N, fys, ey) (m5CaseD X.O n N (N, fxs, ex)) (m5CaseD X.O n N (N, fys, ey)))
+      ans ((ch.map fun x => C x.1 x.2).sum + m5CKCJ X.O n N k (N, fxs, ex) (N, fys, ey) * C (n /
+      k) none + m5CH X.O n N sIn w.1.length (N, fxs, ex) (N, fys, ey) * C (w.1.length / 2) none +
+      m5WnsCJ X.O n N k s sIn Bgen Blift Bo Bd (N, gs, d) (N, fxs, ex) (N, fys, ey) w.1.length β
+      B.Bstab B.Btr B.Borb Bk'.Bgen Bk'.Borb Bk'.Bstab (fun M => (Bm M).Borb) (fun M => (Bm
+      M).Bstab) (fun M => (Bm M).Btr) uB Bg1J₂ Bg1J₃) ∧ AnsOK DV N (w.denote N) 1 (GensData.denote
+      N gs) (xy.1.denote N) (xy.2.denote N) ans ∧ (∀ c : CosetData D, ans = some c →
+      c.2.gens.length ≤ sIn) ∧ ChildList w.1.length (m5CFnsCJ X.O n N k (N, fxs, ex) (N, fys, ey)
+      uB) (StepChild w.1.length (N - n)) ch := by
   classical
   -- the sub-solver on the children of every case but 2a, and Case 2a's generator bound
-  have hsubI : HSubSolves X body DV sub
-      (fun J => SizeChild sIn (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D)
-        J ∧ StepChild w.1.length (N - n) (J.winSize, J.baseOpt)) C s :=
-    hsub.mono fun J hJ => ⟨hJ.1.mono (le_max_left _ _), hJ.2⟩
+  have hsubI : HSubSolves X body DV sub (fun J => SizeChild sIn (((xy, w, PermData.one N, N, gs,
+    d), n₀, n, some L) : HInstData D) J ∧ StepChild w.1.length (N - n) (J.winSize, J.baseOpt)) C s
+    := hsub.mono fun J hJ => ⟨hJ.1.mono (le_max_left _ _), hJ.2⟩
   have hgR : ∀ M ≤ w.1.length / 2, ∀ hs : GensData, GensData.AllValid M hs → hs.length ≤ sIn →
       (X.O.run GroupOp.generate (M, hs)).2.1.length ≤ max sIn (supTo sm (w.1.length / 2)) :=
     fun M hM hs hv _ =>
       ((Bm M).genOut hs hv le_top).trans ((le_supTo hM).trans (le_max_right _ _))
   -- the operations
-  have hOc1 op x (h : Giant.case1Ops op) :=
-    hO op x (Or.inl h)
-  have hPc1 op x (h : Giant.case1Ops op) :=
-    hPre op x (Or.inl h)
-  have hO2a op x (h : Giant.c2aOps op) :=
-    hO op x (Or.inr (Or.inl h))
-  have hP2a op x (h : Giant.c2aOps op) :=
-    hPre op x (Or.inr (Or.inl h))
-  have hOr op x (h : restrictOps op) :=
-    hO op x (Or.inr (Or.inr (Or.inl h)))
-  have hPr op x (h : restrictOps op) :=
-    hPre op x (Or.inr (Or.inr (Or.inl h)))
-  have hO2b op x (h : Case2b.c2bOps op) :=
-    hO op x (Or.inr (Or.inr (Or.inr (Or.inl h))))
-  have hP2b op x (h : Case2b.c2bOps op) :=
-    hPre op x (Or.inr (Or.inr (Or.inr (Or.inl h))))
-  have hO3 op x (h : Case3.c3Ops op) :=
-    hO op x (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h)))))
-  have hP3 op x (h : Case3.c3Ops op) :=
-    hPre op x (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h)))))
-  have hOrd op x (h : rdOps op) :=
-    hO op x (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))))
+  have hOc1 op x (h : Giant.case1Ops op) := hO op x (Or.inl h)
+  have hPc1 op x (h : Giant.case1Ops op) := hPre op x (Or.inl h)
+  have hO2a op x (h : Giant.c2aOps op) := hO op x (Or.inr (Or.inl h))
+  have hP2a op x (h : Giant.c2aOps op) := hPre op x (Or.inr (Or.inl h))
+  have hOr op x (h : restrictOps op) := hO op x (Or.inr (Or.inr (Or.inl h)))
+  have hPr op x (h : restrictOps op) := hPre op x (Or.inr (Or.inr (Or.inl h)))
+  have hO2b op x (h : Case2b.c2bOps op) := hO op x (Or.inr (Or.inr (Or.inr (Or.inl h))))
+  have hP2b op x (h : Case2b.c2bOps op) := hPre op x (Or.inr (Or.inr (Or.inr (Or.inl h))))
+  have hO3 op x (h : Case3.c3Ops op) := hO op x (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h)))))
+  have hP3 op x (h : Case3.c3Ops op) := hPre op x (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h)))))
+  have hOrd op x (h : rdOps op) := hO op x (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))))
   have hPrd op x (h : rdOps op) :=
     hPre op x (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))))
   have hOcs op x (h : m5CaseOps op) :=
@@ -1478,9 +1301,8 @@ theorem RunsWithin.m5DispatchCJ_ns_jpC (hO : MeetsContractOn DV m5Ops X.O)
     · simpa only [m5CFnsCJ, hsel] using hch
   by_cases h2 : (m5Cs X.O n N (N, fxs, ex)).1 = 2
   · obtain ⟨hΦxn, hΦxl, hΦx2, hΦxo⟩ := hcx.2.1 h2
-    by_cases hok : ((m5Cs X.O n N (N, fys, ey)).1 == 2 &&
-        (m5IsA X.O n N (N, fxs, ex) && m5IsA X.O n N (N, fys, ey) ||
-          !m5IsA X.O n N (N, fxs, ex) && !m5IsA X.O n N (N, fys, ey))) = true
+    by_cases hok : ((m5Cs X.O n N (N, fys, ey)).1 == 2 && (m5IsA X.O n N (N, fxs, ex) && m5IsA X.O
+        n N (N, fys, ey) || !m5IsA X.O n N (N, fxs, ex) && !m5IsA X.O n N (N, fys, ey))) = true
     · have h2y : (m5Cs X.O n N (N, fys, ey)).1 = 2 := by
         simp only [Bool.and_eq_true, beq_iff_eq] at hok
         exact hok.1
@@ -1493,14 +1315,12 @@ theorem RunsWithin.m5DispatchCJ_ns_jpC (hO : MeetsContractOn DV m5Ops X.O)
         obtain ⟨lab, t, he, ht, ht1, ht2⟩ := m5_labels (hI.hint L rfl).1 hGv.1 hI.valid.win
           hWG (hI.hint L rfl).2 hG
         obtain ⟨ans, hrun, hok', hg⟩ := RunsWithin.m5Case2aProg hO2a hP2a hOr hPr hI B hGG₀ hG
-          halt (by omega) he ht ht1 ht2 (m5Fmap_le hC φ k) (m5Fmap_loc hC φ k hwS)
-          (m5Fmap_relabel hC φ k) hFxv.1 hFxe
-          (fun f hf => m5Fmap_matchesW hC φ k _ (fun u hu => hI.win_lt u.val hu) f (hFxe ▸ hf))
-          hFye hFxi hFyi hΦxn hΦxl hΦx2 hΦxo hΦyn hΦyl hΦy2 hΦyo (hAx h2 hA) hBgP hBmem hBkA
-          hBlA hBg1₂ₐ hBgen₂ₐ hBpb hgR hsub hCmono hBgm hBlift hBker hsK hBgn
-        refine ⟨ans, [], (m5Dispatch_run2_cj h2 (m5_run2a_cj hok hA hrun)).mono ?_, hok',
-          hg sIn (fun gs' hv hle => B.genOut gs' hv (hle.trans hGG₀)),
-          ⟨by simp, by simp, by simp⟩⟩
+          halt (by omega) he ht ht1 ht2 (m5Fmap_le hC φ k) (m5Fmap_loc hC φ k hwS) (m5Fmap_relabel
+          hC φ k) hFxv.1 hFxe (fun f hf => m5Fmap_matchesW hC φ k _ (fun u hu => hI.win_lt u.val
+          hu) f (hFxe ▸ hf)) hFye hFxi hFyi hΦxn hΦxl hΦx2 hΦxo hΦyn hΦyl hΦy2 hΦyo (hAx h2 hA)
+          hBgP hBmem hBkA hBlA hBg1₂ₐ hBgen₂ₐ hBpb hgR hsub hCmono hBgm hBlift hBker hsK hBgn
+        refine ⟨ans, [], (m5Dispatch_run2_cj h2 (m5_run2a_cj hok hA hrun)).mono ?_, hok', hg sIn
+          (fun gs' hv hle => B.genOut gs' hv (hle.trans hGG₀)), ⟨by simp, by simp, by simp⟩⟩
         rw [m5CKCJ_of_ne (by rw [hsel]; decide)]
         rw [m5CH, if_pos' hsel, m5WnsCJ, hsel]
         simp only [List.map_nil, List.sum_nil]
@@ -1521,15 +1341,13 @@ theorem RunsWithin.m5DispatchCJ_ns_jpC (hO : MeetsContractOn DV m5Ops X.O)
           fun op x h hx => hP2b op x (Or.inr h) hx
         have hO' : MeetsContractOn DV deriveOps X.O := fun op x h hx => hOrd op x (by
           rcases h with h | h | h | h <;> simp [rdOps, h]) hx
-        obtain ⟨X₀, hX₀, ans, ch, hrun, hok', hg, hch⟩ := RunsWithin.m5Case2bCJProg_jp
-          (F := N - n) (W6 := 0) hO2b hP2b hOrd hPrd hI B hGG₀ Bm hG halt
-          (m5Fmap_loc hC φ k hwS) (m5Fmap_relabel hC φ k) hFxv hFyv hFxs hFys hFx₀ hFy₀ hFxe
-          hFye hFxi hFyi hΦxn hΦxl hΦx2 hΦxo hΦyn hΦyl hΦy2 hΦyo (hngx h2 hA') (hngy h2y hAy')
-          hBg hBgP hBmem hBkA hBlA (hBg1₂ᵦ h2 hA') (hBgen₂ᵦ h2y hAy') hsubI hB hs hLg (by omega)
-          le_rfl
-          (fun X₀ hX₀ _ => hD₂ᵦ X₀ hX₀)
-          (fun _ _ _ => Or.inr fun gs' d' O' _ h5 => absurd h5 (rd_free_ne5 hst))
-          (fun X₀ hX₀ hX₀2 => by
+        obtain ⟨X₀, hX₀, ans, ch, hrun, hok', hg, hch⟩ := RunsWithin.m5Case2bCJProg_jp (F := N -
+          n) (W6 := 0) hO2b hP2b hOrd hPrd hI B hGG₀ Bm hG halt (m5Fmap_loc hC φ k hwS)
+          (m5Fmap_relabel hC φ k) hFxv hFyv hFxs hFys hFx₀ hFy₀ hFxe hFye hFxi hFyi hΦxn hΦxl hΦx2
+          hΦxo hΦyn hΦyl hΦy2 hΦyo (hngx h2 hA') (hngy h2y hAy') hBg hBgP hBmem hBkA hBlA (hBg1₂ᵦ
+          h2 hA') (hBgen₂ᵦ h2y hAy') hsubI hB hs hLg (by omega) le_rfl (fun X₀ hX₀ _ => hD₂ᵦ X₀
+          hX₀) (fun _ _ _ => Or.inr fun gs' d' O' _ h5 => absurd h5 (rd_free_ne5 hst)) (fun X₀ hX₀
+          hX₀2 => by
             have hXv := m5_leaf2b_valid hO2b hP2b B Bm hFxv hFxs hFx₀ hFxi hΦxn hΦxl hΦxo
               (hngx h2 hA') hX₀
             obtain ⟨p, t, hdec, hp, ht⟩ := hpart₂ᵦ hsel X₀ hX₀ hX₀2
@@ -1584,21 +1402,16 @@ theorem RunsWithin.m5DispatchCJ_ns_jpC (hO : MeetsContractOn DV m5Ops X.O)
     obtain ⟨hVyn, hVyl, hVyF⟩ := fixPtsD_spec hFyi hosy
     rw [m5Os_eq] at hVxn hVxl hVxF hVyn hVyl hVyF
     have hlen := m5_fix_len hVxn hVxl hVxF
-    have hm6 : 6 ≤ (fixPtsD (m5Os X.O n N (N, fxs, ex))).length := by
-      omega
-    have hVx2 : N - n ≤ 2 * (fixPtsD (m5Os X.O n N (N, fxs, ex))).length := by
-      omega
+    have hm6 : 6 ≤ (fixPtsD (m5Os X.O n N (N, fxs, ex))).length := by omega
+    have hVx2 : N - n ≤ 2 * (fixPtsD (m5Os X.O n N (N, fxs, ex))).length := by omega
     obtain ⟨ans, ch, hrun, hok', hg, hch⟩ := RunsWithin.m5Case3CJProg_jp hO3 hP3 hOrd hPrd hI hφ
-      halt hwS (m5Fmap_loc hC φ k hwS) (m5Fmap_relabel hC φ k) hFxe hFye hFxi hFyi hVxl hVxn
-      hVyl hVyn hVxF hVyF hm6 hVx2 h5 hk B hgs hGG₀ Bk' hsk hBgk hBlA hBgs hBgP hBmem hBkA hsubI
-      hCmono hB hs
-      (fun hcond => RunsWithin.m5Case3Prog_part hO3 hP3 hOrd hPrd hI hφ halt hwS
-        (m5Fmap_loc hC φ k hwS) (m5Fmap_relabel hC φ k) hFxe hFye hFxi hFyi hVxl hVxn hVyl hVyn
-        hVxF hVyF hm6 h5 hk B hgs hGG₀ Bk' hsk hBgk hBlA hBgs hBgP hBmem hBkA
-        (fun X₀ hX₀ => hBg1₃ h1 h2 X₀ hX₀ (hcond X₀ hX₀)) hBgen₃ hsubI
-        hCmono hB hs hLg hst hD₃ (hnt₃ hsel) (fun X₀ hX₀ => hpart₃ hsel X₀ hX₀ (hcond X₀ hX₀)))
-      (hBg1J₃ h1 h2) hLY₃ hLgJ (by omega) (hDJ₃ h1 h2)
-      (hu₃ h1 h2)
+      halt hwS (m5Fmap_loc hC φ k hwS) (m5Fmap_relabel hC φ k) hFxe hFye hFxi hFyi hVxl hVxn hVyl
+      hVyn hVxF hVyF hm6 hVx2 h5 hk B hgs hGG₀ Bk' hsk hBgk hBlA hBgs hBgP hBmem hBkA hsubI hCmono
+      hB hs (fun hcond => RunsWithin.m5Case3Prog_part hO3 hP3 hOrd hPrd hI hφ halt hwS (m5Fmap_loc
+      hC φ k hwS) (m5Fmap_relabel hC φ k) hFxe hFye hFxi hFyi hVxl hVxn hVyl hVyn hVxF hVyF hm6 h5
+      hk B hgs hGG₀ Bk' hsk hBgk hBlA hBgs hBgP hBmem hBkA (fun X₀ hX₀ => hBg1₃ h1 h2 X₀ hX₀
+      (hcond X₀ hX₀)) hBgen₃ hsubI hCmono hB hs hLg hst hD₃ (hnt₃ hsel) (fun X₀ hX₀ => hpart₃ hsel
+      X₀ hX₀ (hcond X₀ hX₀))) (hBg1J₃ h1 h2) hLY₃ hLgJ (by omega) (hDJ₃ h1 h2) (hu₃ h1 h2)
     obtain ⟨hbx, hox⟩ := m5_os_bounds hosx
     obtain ⟨hby, hoy⟩ := m5_os_bounds hosy
     refine ⟨ans, ch, (m5Dispatch_run3_cj h1 h2 hbx hox hby hoy hrun).mono ?_, hok', hg, ?_⟩
@@ -1622,24 +1435,19 @@ under which their routes use them: `x`'s case (Case 2b: tag `2`, not Case 2a; Ca
 Johnson one (`X₀.1 ≠ 2`); for the Johnson routes (`hBg1J₂`, `hDJ₂`, `hu₂`, `hBg1J₃`, `hDJ₃`,
 `hu₃`) a Johnson one (`X₀.1 = 2`) with the facts `CJFacts` of its coloured pair.
 `RunsWithin.m5DispatchCJ_ns` follows from this one. -/
-theorem RunsWithin.m5DispatchCJ_ns_jp (hO : MeetsContractOn DV m5Ops X.O)
-    (hPre : ∀ op x, m5Ops op → GroupPre DV op x → X.Pre op x)
-    (hI : HInstValid DV (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D))
-    {hC : CertSetting (GensData.denote N gs) n} {φ : strGroup hC →* Perm (Fin (N - n))}
-    (hφ : IsPhi hC φ)
-    (halt : alternatingGroup (Fin (N - n)) ≤ (baseHom _ n hC.base).range)
-    (hwS : ∀ u : Fin N, u.val < n → u ∈ w.denote N)
-    {k : ℕ} (h5 : 5 ≤ k) (hk : k + 2 ≤ N - n) (hm12 : 12 ≤ N - n)
-    {G₀ : Subgroup (Perm (Fin N))} (B : BackendBounds X DV N sIn G₀) (hgs : gs.length ≤ sIn)
-    (hGG₀ : GensData.denote N gs ≤ G₀) {sk : ℕ} (Bk' : BackendBounds X DV k sk ⊤)
-    (hsk : sIn ≤ k * (sk + 1)) {sm : ℕ → ℕ} (Bm : ∀ M, BackendBounds X DV M (sm M) ⊤)
-    (hsub : HSubSolves X body DV sub
-      (fun J => SizeChild (max sIn (supTo sm (w.1.length / 2)))
-          (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D) J ∧
-        StepChild w.1.length (N - n) (J.winSize, J.baseOpt)) C s)
-    (hCmono : ∀ a b, a ≤ b → C a none ≤ C b none) (hs : s ≤ sIn)
-    (hB : RDBounds X DV n N sIn Lg Blift Bgen Bo Bk Bcr)
-    (hLg : (N - n) * (sIn + 1) ≤ Lg) (hst : st.1 ≠ 2) (β : M5Bounds)
+theorem RunsWithin.m5DispatchCJ_ns_jp (hO : MeetsContractOn DV m5Ops X.O) (hPre : ∀ op x, m5Ops op
+    → GroupPre DV op x → X.Pre op x) (hI : HInstValid DV (((xy, w, PermData.one N, N, gs, d), n₀,
+    n, some L) : HInstData D)) {hC : CertSetting (GensData.denote N gs) n} {φ : strGroup hC →*
+    Perm (Fin (N - n))} (hφ : IsPhi hC φ) (halt : alternatingGroup (Fin (N - n)) ≤ (baseHom _ n
+    hC.base).range) (hwS : ∀ u : Fin N, u.val < n → u ∈ w.denote N) {k : ℕ} (h5 : 5 ≤ k) (hk : k +
+    2 ≤ N - n) (hm12 : 12 ≤ N - n) {G₀ : Subgroup (Perm (Fin N))} (B : BackendBounds X DV N sIn
+    G₀) (hgs : gs.length ≤ sIn) (hGG₀ : GensData.denote N gs ≤ G₀) {sk : ℕ} (Bk' : BackendBounds X
+    DV k sk ⊤) (hsk : sIn ≤ k * (sk + 1)) {sm : ℕ → ℕ} (Bm : ∀ M, BackendBounds X DV M (sm M) ⊤)
+    (hsub : HSubSolves X body DV sub (fun J => SizeChild (max sIn (supTo sm (w.1.length / 2)))
+    (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D) J ∧ StepChild w.1.length (N
+    - n) (J.winSize, J.baseOpt)) C s) (hCmono : ∀ a b, a ≤ b → C a none ≤ C b none) (hs : s ≤ sIn)
+    (hB : RDBounds X DV n N sIn Lg Blift Bgen Bo Bk Bcr) (hLg : (N - n) * (sIn + 1) ≤ Lg) (hst :
+    st.1 ≠ 2) (β : M5Bounds)
     -- the full groups
     {fxs fys : GensData} {ex ey : D.denote} (hFxv : GroupValid DV N fxs ex)
     (hFyv : GroupValid DV N fys ey) (hFxs : fxs.length ≤ sIn) (hFys : fys.length ≤ sIn)
@@ -1650,8 +1458,7 @@ theorem RunsWithin.m5DispatchCJ_ns_jp (hO : MeetsContractOn DV m5Ops X.O)
       (X.O.run GroupOp.generate (N - n, gs.map (baseD n N))) ≤ β.BgP)
     (hBmem : ∀ g : PermData, g.Valid (N - n) → X.B.call GroupOp.mem (pModel X.O n (N, gs, d), g)
       (X.O.run GroupOp.mem (pModel X.O n (N, gs, d), g)) ≤ β.Bmem)
-    (hBkA : X.B.call GroupOp.kernel ((N, gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤
-      β.BkA)
+    (hBkA : X.B.call GroupOp.kernel ((N, gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤ β.BkA)
     (hBlA : ∀ π : PermData, X.B.call GroupOp.lift ((N, gs, d), (baseWin n N, π))
       (liftModel X.O n (N, gs, d) π) ≤ β.BlA)
     (hBg : ∀ M ≤ N - n, ∀ gs' : GensData, GensData.AllValid M gs' → gs'.length ≤ sIn →
@@ -1667,8 +1474,7 @@ theorem RunsWithin.m5DispatchCJ_ns_jp (hO : MeetsContractOn DV m5Ops X.O)
       (Giant.baseOrbits X.O n N (N, fxs, ex)) ≤ β.Box)
     (hBoy : X.B.call GroupOp.orbits ((N, fys, ey), baseWin n N)
       (Giant.baseOrbits X.O n N (N, fys, ey)) ≤ β.Boy)
-    (hBg1₁ : X.B.call GroupOp.generate
-      (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
+    (hBg1₁ : X.B.call GroupOp.generate (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
         (partGensD (N - n) (Giant.orbitPartModel X.O n N (N, fxs, ex))))).map
         (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
       (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
@@ -1677,23 +1483,20 @@ theorem RunsWithin.m5DispatchCJ_ns_jp (hO : MeetsContractOn DV m5Ops X.O)
         (Giant.orbitPartModel X.O n N (N, fxs, ex))).2.1 sIn gs' d' O' →
       RDOrbit X body DV n N w L st sIn Bd gs' d' O')
     -- Case 2a
-    (hBg1₂ₐ : X.B.call GroupOp.generate
-      (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
+    (hBg1₂ₐ : X.B.call GroupOp.generate (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
         ((setOps (N - n)).gens (m5Cs X.O n N (N, fxs, ex)).2))).map
         (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-      (Giant.g1Model X.O n (N, gs, d) (setOps (N - n)) (m5Cs X.O n N (N, fxs, ex)).2) ≤
-        β.Bg1₂ₐ)
+      (Giant.g1Model X.O n (N, gs, d) (setOps (N - n)) (m5Cs X.O n N (N, fxs, ex)).2) ≤ β.Bg1₂ₐ)
     (hBgen₂ₐ : ∀ gs' : GensData, GensData.AllValid N gs' → gs'.length ≤ sIn + 1 →
       GensData.denote N gs' ≤ GensData.denote N gs →
       X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₂ₐ)
     (hBpb : ∀ gs', GensData.AllValid N gs' →
       gs'.length ≤ (sIn + 1) * (sIn + 1) + sIn + fxs.length → GensData.denote N gs' ≤ G₀ →
       X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bpb)
-    (hBgm : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote),
-      Giant.PbSubP DV G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') →
-      X.B.call GroupOp.generate (w'.1.length, GensData.restrictTo (WinData.pos N w') w'.1 gs')
-        (X.O.run GroupOp.generate
-          (w'.1.length, GensData.restrictTo (WinData.pos N w') w'.1 gs')) ≤ β.Bgm)
+    (hBgm : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote), Giant.PbSubP DV G₀
+      xy w.1.length sIn (xy, w', σ', N, gs', d') → X.B.call GroupOp.generate (w'.1.length,
+      GensData.restrictTo (WinData.pos N w') w'.1 gs') (X.O.run GroupOp.generate (w'.1.length,
+      GensData.restrictTo (WinData.pos N w') w'.1 gs')) ≤ β.Bgm)
     (hBlift : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote),
       Giant.PbSubP DV G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') → ∀ π' : PermData,
       X.B.call GroupOp.lift ((N, gs', d'), (w', π'))
@@ -1709,20 +1512,15 @@ theorem RunsWithin.m5DispatchCJ_ns_jp (hO : MeetsContractOn DV m5Ops X.O)
       GensData.denote N hs ≤ G₀ →
       X.B.call GroupOp.generate (N, hs) (X.O.run GroupOp.generate (N, hs)) ≤ β.Bgn)
     -- Case 2b
-    (hBg1₂ᵦ :
-      (m5Cs X.O n N (N, fxs, ex)).1 = 2 → m5IsA X.O n N (N, fxs, ex) = false → ∀ X₀ : SoJTree.OutD,
-      m5Leaf2b X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 = some X₀ → X₀.1 ≠ 2 →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀)))) ≤ β.Bg1₂ᵦ)
-    (hBgen₂ᵦ : ∀ gs' : GensData, GensData.AllValid N gs' →
-      gs'.length ≤ Case2b.c2bR N n (m5Cs X.O n N (N, fys, ey)).2.length
-        (Case2b.degD X.O N n (N, fys, ey) (m5Cs X.O n N (N, fys, ey)).2 - 1)
-        (Case2b.sojZ (N - n)) * (sIn + 1) →
-      GensData.denote N gs' ≤ GensData.denote N gs →
+    (hBg1₂ᵦ : (m5Cs X.O n N (N, fxs, ex)).1 = 2 → m5IsA X.O n N (N, fxs, ex) = false → ∀ X₀ :
+      SoJTree.OutD, m5Leaf2b X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 = some X₀ → X₀.1 ≠
+      2 → X.B.call GroupOp.generate (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
+      (Case2b.outGensD (N - n) X₀))).map (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs,
+      d)).2.1) (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
+      (Case2b.outGensD (N - n) X₀)))) ≤ β.Bg1₂ᵦ)
+    (hBgen₂ᵦ : ∀ gs' : GensData, GensData.AllValid N gs' → gs'.length ≤ Case2b.c2bR N n (m5Cs X.O
+      n N (N, fys, ey)).2.length (Case2b.degD X.O N n (N, fys, ey) (m5Cs X.O n N (N, fys, ey)).2 -
+      1) (Case2b.sojZ (N - n)) * (sIn + 1) → GensData.denote N gs' ≤ GensData.denote N gs →
       X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₂ᵦ)
     (hD₂ᵦ : ∀ X₀, m5Leaf2b X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 = some X₀ →
       ∀ gs' d' O', RDSet DV n N gs w L
@@ -1733,16 +1531,12 @@ theorem RunsWithin.m5DispatchCJ_ns_jp (hO : MeetsContractOn DV m5Ops X.O)
       ∃ (p : CPart (Fin (N - n))) (t : ℕ), (Case2b.outOps (N - n)).dec X₀ = some (Sum.inl p) ∧
         IsColPart Finset.univ t p ∧ 4 * t ≤ 3 * (N - n))
     -- Case 3
-    (hBg1₃ :
-      (m5Cs X.O n N (N, fxs, ex)).1 ≠ 1 → (m5Cs X.O n N (N, fxs, ex)).1 ≠ 2 →
-      ∀ X₀ : SoJTree.OutD, Case3.C3First φ (strOn hC.le (xy.1.denote N)) (N - n) k
-        (fixPtsD (m5Os X.O n N (N, fxs, ex))) X₀ → X₀.1 ≠ 2 →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀)))) ≤ β.Bg1₃)
+    (hBg1₃ : (m5Cs X.O n N (N, fxs, ex)).1 ≠ 1 → (m5Cs X.O n N (N, fxs, ex)).1 ≠ 2 → ∀ X₀ :
+      SoJTree.OutD, Case3.C3First φ (strOn hC.le (xy.1.denote N)) (N - n) k (fixPtsD (m5Os X.O n N
+      (N, fxs, ex))) X₀ → X₀.1 ≠ 2 → X.B.call GroupOp.generate (N, (stabInPL (flagsModel X.O
+      (pModel X.O n (N, gs, d)) (Case2b.outGensD (N - n) X₀))).map (liftModel X.O n (N, gs, d)) ++
+      (kerModel X.O n (N, gs, d)).2.1) (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O
+      (pModel X.O n (N, gs, d)) (Case2b.outGensD (N - n) X₀)))) ≤ β.Bg1₃)
     (hBgen₃ : ∀ gs' : GensData, GensData.AllValid N gs' →
       gs'.length ≤ Case3.c3R k (fixPtsD (m5Os X.O n N (N, fys, ey))).length
         (Case2b.sojZ (N - n)) * (sIn + 1) →
@@ -1762,114 +1556,84 @@ theorem RunsWithin.m5DispatchCJ_ns_jp (hO : MeetsContractOn DV m5Ops X.O)
         IsColPart Finset.univ t p ∧ 4 * t ≤ 3 * (N - n))
     -- the coloured Johnson routes
     {uB Bg1J₂ Bg1J₃ : ℕ} (hLgJ : max (N - n) uB.factorial * (sIn + 1) ≤ Lg)
-    (hBg1J₂ :
-      (m5Cs X.O n N (N, fxs, ex)).1 = 2 → m5IsA X.O n N (N, fxs, ex) = false → ∀ X₀ : SoJTree.OutD,
-      m5Leaf2b X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 = some X₀ → X₀.1 = 2 →
-      CJFacts (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2
-          (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀) →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (cjohnGensD (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2
-            (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀)))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (cjohnGensD (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2
-            (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀))))) ≤
-        Bg1J₂)
+    (hBg1J₂ : (m5Cs X.O n N (N, fxs, ex)).1 = 2 → m5IsA X.O n N (N, fxs, ex) = false → ∀ X₀ :
+      SoJTree.OutD, m5Leaf2b X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 = some X₀ → X₀.1 =
+      2 → CJFacts (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2 (Case2b.degD X.O N n (N,
+      fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀) → X.B.call GroupOp.generate (N, (stabInPL
+      (flagsModel X.O (pModel X.O n (N, gs, d)) (cjohnGensD (N - n) (cjFirst2bD N n (m5Cs X.O n N
+      (N, fxs, ex)).2 (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1)
+      X₀)))).map (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1) (preModel X.O n
+      (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (cjohnGensD (N - n)
+      (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2 (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n
+      N (N, fxs, ex)).2 - 1) X₀))))) ≤ Bg1J₂)
     (hLY₂ : Case2b.c2bR N n (m5Cs X.O n N (N, fys, ey)).2.length
       (Case2b.degD X.O N n (N, fys, ey) (m5Cs X.O n N (N, fys, ey)).2 - 1)
       (Case2b.sojZ (N - n)) * (sIn + 1) ≤ Lg)
-    (hDJ₂ :
-      (m5Cs X.O n N (N, fxs, ex)).1 = 2 → m5IsA X.O n N (N, fxs, ex) = false →
-      ∀ X₀, m5Leaf2b X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 = some X₀ → X₀.1 = 2 →
-      CJFacts (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2
-          (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀) →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2
-            (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀)).2.1 sIn
-          gs' d' O' →
-      RDOrbit X body DV n N w L (2, cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2
-        (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀) sIn Bd gs' d' O')
-    (hu₂ :
-      (m5Cs X.O n N (N, fxs, ex)).1 = 2 → m5IsA X.O n N (N, fxs, ex) = false →
-      ∀ X₀, m5Leaf2b X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 = some X₀ → X₀.1 = 2 →
-      CJFacts (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2
-          (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀) →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2
-            (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀)).2.1 sIn
-          gs' d' O' →
-      ((labJUD X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2 L O').getD
-        (O'.headD 0) []).length ≤ uB)
-    (hBg1J₃ :
-      (m5Cs X.O n N (N, fxs, ex)).1 ≠ 1 → (m5Cs X.O n N (N, fxs, ex)).1 ≠ 2 →
-      ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N))
-        (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length
-        (fixPtsD (m5Os X.O n N (N, fxs, ex))) (fixPtsD (m5Os X.O n N (N, fxs, ex))) cXX →
-      Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
-        (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) = some X₀ → X₀.1 = 2 →
-      CJFacts (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
-          (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀) →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (cjohnGensD (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
-            (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀)))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (cjohnGensD (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
-            (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀))))) ≤ Bg1J₃)
+    (hDJ₂ : (m5Cs X.O n N (N, fxs, ex)).1 = 2 → m5IsA X.O n N (N, fxs, ex) = false → ∀ X₀,
+      m5Leaf2b X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 = some X₀ → X₀.1 = 2 → CJFacts
+      (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2 (Case2b.degD X.O N n (N, fxs, ex)
+      (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀) → ∀ gs' d' O', RDSet DV n N gs w L (Giant.g1Model X.O
+      n (N, gs, d) (cjohnOps (N - n)) (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2 (Case2b.degD
+      X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀)).2.1 sIn gs' d' O' → RDOrbit X
+      body DV n N w L (2, cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2 (Case2b.degD X.O N n (N,
+      fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀) sIn Bd gs' d' O')
+    (hu₂ : (m5Cs X.O n N (N, fxs, ex)).1 = 2 → m5IsA X.O n N (N, fxs, ex) = false → ∀ X₀, m5Leaf2b
+      X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 = some X₀ → X₀.1 = 2 → CJFacts (N - n)
+      (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2 (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n
+      N (N, fxs, ex)).2 - 1) X₀) → ∀ gs' d' O', RDSet DV n N gs w L (Giant.g1Model X.O n (N, gs,
+      d) (cjohnOps (N - n)) (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2 (Case2b.degD X.O N n (N,
+      fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀)).2.1 sIn gs' d' O' → ((labJUD
+      X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2 L O').getD (O'.headD 0) []).length
+      ≤ uB)
+    (hBg1J₃ : (m5Cs X.O n N (N, fxs, ex)).1 ≠ 1 → (m5Cs X.O n N (N, fxs, ex)).1 ≠ 2 → ∀ cXX X₀,
+      Case3.ColChar φ (strOn hC.le (xy.1.denote N)) (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os
+      X.O n N (N, fxs, ex))).length (fixPtsD (m5Os X.O n N (N, fxs, ex))) (fixPtsD (m5Os X.O n N
+      (N, fxs, ex))) cXX → Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
+      (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) = some X₀ → X₀.1 = 2 →
+      CJFacts (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex))) (Case3.colXD cXX
+      k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀) → X.B.call GroupOp.generate (N,
+      (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (cjohnGensD (N - n) (cjFirst3D (N - n) k
+      (fixPtsD (m5Os X.O n N (N, fxs, ex))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs,
+      ex))).length) X₀)))).map (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
+      (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (cjohnGensD
+      (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex))) (Case3.colXD cXX k
+      (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀))))) ≤ Bg1J₃)
     (hLY₃ : Case3.c3R k (fixPtsD (m5Os X.O n N (N, fys, ey))).length (Case2b.sojZ (N - n)) *
       (sIn + 1) ≤ Lg)
-    (hDJ₃ :
-      (m5Cs X.O n N (N, fxs, ex)).1 ≠ 1 → (m5Cs X.O n N (N, fxs, ex)).1 ≠ 2 →
-      ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N))
-        (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length
-        (fixPtsD (m5Os X.O n N (N, fxs, ex))) (fixPtsD (m5Os X.O n N (N, fxs, ex))) cXX →
-      Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
-        (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) = some X₀ → X₀.1 = 2 →
-      CJFacts (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
-          (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀) →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
-            (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀)).2.1 sIn
-          gs' d' O' →
-      RDOrbit X body DV n N w L (2, cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
-        (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀) sIn Bd gs' d' O')
-    (hu₃ :
-      (m5Cs X.O n N (N, fxs, ex)).1 ≠ 1 → (m5Cs X.O n N (N, fxs, ex)).1 ≠ 2 →
-      ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N))
-        (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length
-        (fixPtsD (m5Os X.O n N (N, fxs, ex))) (fixPtsD (m5Os X.O n N (N, fxs, ex))) cXX →
-      Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
-        (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) = some X₀ → X₀.1 = 2 →
-      CJFacts (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
-          (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀) →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
-            (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀)).2.1 sIn
-          gs' d' O' →
-      ((labJUD X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2 L O').getD
-        (O'.headD 0) []).length ≤ uB) :
-    ∃ (ans : AnswerData D) (ch : List (ℕ × Option ℕ)),
-      RunsWithin X body (Main.m5DispatchCJ sub
-          (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D) n₀ n L st k xy w
-          (N, gs, d) (N, fxs, ex) (N, fys, ey) (m5CaseD X.O n N (N, fxs, ex))
-          (m5CaseD X.O n N (N, fys, ey))) ans
-        ((ch.map fun x => C x.1 x.2).sum +
-          m5CKCJ X.O n N k (N, fxs, ex) (N, fys, ey) * C (n / k) none +
-          m5CH X.O n N sIn w.1.length (N, fxs, ex) (N, fys, ey) * C (w.1.length / 2) none +
-          m5WnsCJ X.O n N k s sIn Bgen Blift Bo Bd (N, gs, d) (N, fxs, ex) (N, fys, ey)
-            w.1.length β B.Bstab B.Btr B.Borb Bk'.Bgen Bk'.Borb Bk'.Bstab
-            (fun M => (Bm M).Borb) (fun M => (Bm M).Bstab) (fun M => (Bm M).Btr) uB Bg1J₂
-            Bg1J₃) ∧
-      AnsOK DV N (w.denote N) 1 (GensData.denote N gs) (xy.1.denote N) (xy.2.denote N) ans ∧
-      (∀ c : CosetData D, ans = some c → c.2.gens.length ≤ sIn) ∧
-      ChildList w.1.length (m5CFnsCJ X.O n N k (N, fxs, ex) (N, fys, ey) uB)
-        (StepChild w.1.length (N - n)) ch :=
+    (hDJ₃ : (m5Cs X.O n N (N, fxs, ex)).1 ≠ 1 → (m5Cs X.O n N (N, fxs, ex)).1 ≠ 2 → ∀ cXX X₀,
+      Case3.ColChar φ (strOn hC.le (xy.1.denote N)) (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os
+      X.O n N (N, fxs, ex))).length (fixPtsD (m5Os X.O n N (N, fxs, ex))) (fixPtsD (m5Os X.O n N
+      (N, fxs, ex))) cXX → Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
+      (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) = some X₀ → X₀.1 = 2 →
+      CJFacts (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex))) (Case3.colXD cXX
+      k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀) → ∀ gs' d' O', RDSet DV n N gs w L
+      (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n)) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n
+      N (N, fxs, ex))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀)).2.1
+      sIn gs' d' O' → RDOrbit X body DV n N w L (2, cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N,
+      fxs, ex))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀) sIn Bd gs'
+      d' O')
+    (hu₃ : (m5Cs X.O n N (N, fxs, ex)).1 ≠ 1 → (m5Cs X.O n N (N, fxs, ex)).1 ≠ 2 → ∀ cXX X₀,
+      Case3.ColChar φ (strOn hC.le (xy.1.denote N)) (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os
+      X.O n N (N, fxs, ex))).length (fixPtsD (m5Os X.O n N (N, fxs, ex))) (fixPtsD (m5Os X.O n N
+      (N, fxs, ex))) cXX → Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
+      (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) = some X₀ → X₀.1 = 2 →
+      CJFacts (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex))) (Case3.colXD cXX
+      k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀) → ∀ gs' d' O', RDSet DV n N gs w L
+      (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n)) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n
+      N (N, fxs, ex))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀)).2.1
+      sIn gs' d' O' → ((labJUD X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2 L
+      O').getD (O'.headD 0) []).length ≤ uB) :
+    ∃ (ans : AnswerData D) (ch : List (ℕ × Option ℕ)), RunsWithin X body (Main.m5DispatchCJ sub
+      (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D) n₀ n L st k xy w (N, gs,
+      d) (N, fxs, ex) (N, fys, ey) (m5CaseD X.O n N (N, fxs, ex)) (m5CaseD X.O n N (N, fys, ey)))
+      ans ((ch.map fun x => C x.1 x.2).sum + m5CKCJ X.O n N k (N, fxs, ex) (N, fys, ey) * C (n /
+      k) none + m5CH X.O n N sIn w.1.length (N, fxs, ex) (N, fys, ey) * C (w.1.length / 2) none +
+      m5WnsCJ X.O n N k s sIn Bgen Blift Bo Bd (N, gs, d) (N, fxs, ex) (N, fys, ey) w.1.length β
+      B.Bstab B.Btr B.Borb Bk'.Bgen Bk'.Borb Bk'.Bstab (fun M => (Bm M).Borb) (fun M => (Bm
+      M).Bstab) (fun M => (Bm M).Btr) uB Bg1J₂ Bg1J₃) ∧ AnsOK DV N (w.denote N) 1 (GensData.denote
+      N gs) (xy.1.denote N) (xy.2.denote N) ans ∧ (∀ c : CosetData D, ans = some c →
+      c.2.gens.length ≤ sIn) ∧ ChildList w.1.length (m5CFnsCJ X.O n N k (N, fxs, ex) (N, fys, ey)
+      uB) (StepChild w.1.length (N - n)) ch :=
   RunsWithin.m5DispatchCJ_ns_jpC hO hPre hI hφ halt hwS h5 hk hm12 B hgs hGG₀ Bk' hsk Bm hsub hCmono
     hs hB hLg hst β hFxv hFyv hFxs hFys hFxe hFye hBgP hBmem hBkA hBlA hBg hBgk hBgs hBox hBoy hBg1₁
     hD₁ hBg1₂ₐ hBgen₂ₐ hBpb hBgm hBlift hBker hsK hBgn hBg1₂ᵦ (fun _ _ => hBgen₂ᵦ) hD₂ᵦ hpart₂ᵦ
@@ -1877,24 +1641,19 @@ theorem RunsWithin.m5DispatchCJ_ns_jp (hO : MeetsContractOn DV m5Ops X.O)
 
 /-- `RunsWithin.m5DispatchCJ_ns_jp` with Case 2b's Johnson-route hypotheses stated for every first
 leaf. -/
-theorem RunsWithin.m5DispatchCJ_ns (hO : MeetsContractOn DV m5Ops X.O)
-    (hPre : ∀ op x, m5Ops op → GroupPre DV op x → X.Pre op x)
-    (hI : HInstValid DV (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D))
-    {hC : CertSetting (GensData.denote N gs) n} {φ : strGroup hC →* Perm (Fin (N - n))}
-    (hφ : IsPhi hC φ)
-    (halt : alternatingGroup (Fin (N - n)) ≤ (baseHom _ n hC.base).range)
-    (hwS : ∀ u : Fin N, u.val < n → u ∈ w.denote N)
-    {k : ℕ} (h5 : 5 ≤ k) (hk : k + 2 ≤ N - n) (hm12 : 12 ≤ N - n)
-    {G₀ : Subgroup (Perm (Fin N))} (B : BackendBounds X DV N sIn G₀) (hgs : gs.length ≤ sIn)
-    (hGG₀ : GensData.denote N gs ≤ G₀) {sk : ℕ} (Bk' : BackendBounds X DV k sk ⊤)
-    (hsk : sIn ≤ k * (sk + 1)) {sm : ℕ → ℕ} (Bm : ∀ M, BackendBounds X DV M (sm M) ⊤)
-    (hsub : HSubSolves X body DV sub
-      (fun J => SizeChild (max sIn (supTo sm (w.1.length / 2)))
-          (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D) J ∧
-        StepChild w.1.length (N - n) (J.winSize, J.baseOpt)) C s)
-    (hCmono : ∀ a b, a ≤ b → C a none ≤ C b none) (hs : s ≤ sIn)
-    (hB : RDBounds X DV n N sIn Lg Blift Bgen Bo Bk Bcr)
-    (hLg : (N - n) * (sIn + 1) ≤ Lg) (hst : st.1 ≠ 2) (β : M5Bounds)
+theorem RunsWithin.m5DispatchCJ_ns (hO : MeetsContractOn DV m5Ops X.O) (hPre : ∀ op x, m5Ops op →
+    GroupPre DV op x → X.Pre op x) (hI : HInstValid DV (((xy, w, PermData.one N, N, gs, d), n₀, n,
+    some L) : HInstData D)) {hC : CertSetting (GensData.denote N gs) n} {φ : strGroup hC →* Perm
+    (Fin (N - n))} (hφ : IsPhi hC φ) (halt : alternatingGroup (Fin (N - n)) ≤ (baseHom _ n
+    hC.base).range) (hwS : ∀ u : Fin N, u.val < n → u ∈ w.denote N) {k : ℕ} (h5 : 5 ≤ k) (hk : k +
+    2 ≤ N - n) (hm12 : 12 ≤ N - n) {G₀ : Subgroup (Perm (Fin N))} (B : BackendBounds X DV N sIn
+    G₀) (hgs : gs.length ≤ sIn) (hGG₀ : GensData.denote N gs ≤ G₀) {sk : ℕ} (Bk' : BackendBounds X
+    DV k sk ⊤) (hsk : sIn ≤ k * (sk + 1)) {sm : ℕ → ℕ} (Bm : ∀ M, BackendBounds X DV M (sm M) ⊤)
+    (hsub : HSubSolves X body DV sub (fun J => SizeChild (max sIn (supTo sm (w.1.length / 2)))
+    (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D) J ∧ StepChild w.1.length (N
+    - n) (J.winSize, J.baseOpt)) C s) (hCmono : ∀ a b, a ≤ b → C a none ≤ C b none) (hs : s ≤ sIn)
+    (hB : RDBounds X DV n N sIn Lg Blift Bgen Bo Bk Bcr) (hLg : (N - n) * (sIn + 1) ≤ Lg) (hst :
+    st.1 ≠ 2) (β : M5Bounds)
     -- the full groups
     {fxs fys : GensData} {ex ey : D.denote} (hFxv : GroupValid DV N fxs ex)
     (hFyv : GroupValid DV N fys ey) (hFxs : fxs.length ≤ sIn) (hFys : fys.length ≤ sIn)
@@ -1905,8 +1664,7 @@ theorem RunsWithin.m5DispatchCJ_ns (hO : MeetsContractOn DV m5Ops X.O)
       (X.O.run GroupOp.generate (N - n, gs.map (baseD n N))) ≤ β.BgP)
     (hBmem : ∀ g : PermData, g.Valid (N - n) → X.B.call GroupOp.mem (pModel X.O n (N, gs, d), g)
       (X.O.run GroupOp.mem (pModel X.O n (N, gs, d), g)) ≤ β.Bmem)
-    (hBkA : X.B.call GroupOp.kernel ((N, gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤
-      β.BkA)
+    (hBkA : X.B.call GroupOp.kernel ((N, gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤ β.BkA)
     (hBlA : ∀ π : PermData, X.B.call GroupOp.lift ((N, gs, d), (baseWin n N, π))
       (liftModel X.O n (N, gs, d) π) ≤ β.BlA)
     (hBg : ∀ M ≤ N - n, ∀ gs' : GensData, GensData.AllValid M gs' → gs'.length ≤ sIn →
@@ -1922,8 +1680,7 @@ theorem RunsWithin.m5DispatchCJ_ns (hO : MeetsContractOn DV m5Ops X.O)
       (Giant.baseOrbits X.O n N (N, fxs, ex)) ≤ β.Box)
     (hBoy : X.B.call GroupOp.orbits ((N, fys, ey), baseWin n N)
       (Giant.baseOrbits X.O n N (N, fys, ey)) ≤ β.Boy)
-    (hBg1₁ : X.B.call GroupOp.generate
-      (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
+    (hBg1₁ : X.B.call GroupOp.generate (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
         (partGensD (N - n) (Giant.orbitPartModel X.O n N (N, fxs, ex))))).map
         (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
       (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
@@ -1932,12 +1689,10 @@ theorem RunsWithin.m5DispatchCJ_ns (hO : MeetsContractOn DV m5Ops X.O)
         (Giant.orbitPartModel X.O n N (N, fxs, ex))).2.1 sIn gs' d' O' →
       RDOrbit X body DV n N w L st sIn Bd gs' d' O')
     -- Case 2a
-    (hBg1₂ₐ : X.B.call GroupOp.generate
-      (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
+    (hBg1₂ₐ : X.B.call GroupOp.generate (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
         ((setOps (N - n)).gens (m5Cs X.O n N (N, fxs, ex)).2))).map
         (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-      (Giant.g1Model X.O n (N, gs, d) (setOps (N - n)) (m5Cs X.O n N (N, fxs, ex)).2) ≤
-        β.Bg1₂ₐ)
+      (Giant.g1Model X.O n (N, gs, d) (setOps (N - n)) (m5Cs X.O n N (N, fxs, ex)).2) ≤ β.Bg1₂ₐ)
     (hBgen₂ₐ : ∀ gs' : GensData, GensData.AllValid N gs' → gs'.length ≤ sIn + 1 →
       GensData.denote N gs' ≤ GensData.denote N gs →
       X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₂ₐ)
@@ -1966,8 +1721,7 @@ theorem RunsWithin.m5DispatchCJ_ns (hO : MeetsContractOn DV m5Ops X.O)
     -- Case 2b
     (hBg1₂ᵦ : ∀ X₀ : SoJTree.OutD,
       m5Leaf2b X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 = some X₀ →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
+      X.B.call GroupOp.generate (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
           (Case2b.outGensD (N - n) X₀))).map
           (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
         (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
@@ -1989,8 +1743,7 @@ theorem RunsWithin.m5DispatchCJ_ns (hO : MeetsContractOn DV m5Ops X.O)
     -- Case 3
     (hBg1₃ : ∀ X₀ : SoJTree.OutD, Case3.C3First φ (strOn hC.le (xy.1.denote N)) (N - n) k
         (fixPtsD (m5Os X.O n N (N, fxs, ex))) X₀ →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
+      X.B.call GroupOp.generate (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
           (Case2b.outGensD (N - n) X₀))).map
           (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
         (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
@@ -2014,31 +1767,25 @@ theorem RunsWithin.m5DispatchCJ_ns (hO : MeetsContractOn DV m5Ops X.O)
         IsColPart Finset.univ t p ∧ 4 * t ≤ 3 * (N - n))
     -- the coloured Johnson routes
     {uB Bg1J₂ Bg1J₃ : ℕ} (hLgJ : max (N - n) uB.factorial * (sIn + 1) ≤ Lg)
-    (hBg1J₂ : ∀ X₀ : SoJTree.OutD,
-      m5Leaf2b X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 = some X₀ →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (cjohnGensD (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2
-            (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀)))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (cjohnGensD (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2
-            (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀))))) ≤
-        Bg1J₂)
+    (hBg1J₂ : ∀ X₀ : SoJTree.OutD, m5Leaf2b X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 =
+      some X₀ → X.B.call GroupOp.generate (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
+      (cjohnGensD (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2 (Case2b.degD X.O N n (N,
+      fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀)))).map (liftModel X.O n (N, gs, d)) ++
+      (kerModel X.O n (N, gs, d)).2.1) (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O
+      (pModel X.O n (N, gs, d)) (cjohnGensD (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2
+      (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀))))) ≤ Bg1J₂)
     (hLY₂ : Case2b.c2bR N n (m5Cs X.O n N (N, fys, ey)).2.length
       (Case2b.degD X.O N n (N, fys, ey) (m5Cs X.O n N (N, fys, ey)).2 - 1)
       (Case2b.sojZ (N - n)) * (sIn + 1) ≤ Lg)
     (hDJ₂ : ∀ X₀, m5Leaf2b X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 = some X₀ →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
+      ∀ gs' d' O', RDSet DV n N gs w L (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
           (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2
             (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀)).2.1 sIn
           gs' d' O' →
       RDOrbit X body DV n N w L (2, cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2
         (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀) sIn Bd gs' d' O')
     (hu₂ : ∀ X₀, m5Leaf2b X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 = some X₀ →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
+      ∀ gs' d' O', RDSet DV n N gs w L (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
           (cjFirst2bD N n (m5Cs X.O n N (N, fxs, ex)).2
             (Case2b.degD X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 - 1) X₀)).2.1 sIn
           gs' d' O' →
@@ -2049,8 +1796,7 @@ theorem RunsWithin.m5DispatchCJ_ns (hO : MeetsContractOn DV m5Ops X.O)
         (fixPtsD (m5Os X.O n N (N, fxs, ex))) (fixPtsD (m5Os X.O n N (N, fxs, ex))) cXX →
       Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
         (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) = some X₀ → X₀.1 = 2 →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
+      X.B.call GroupOp.generate (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
           (cjohnGensD (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
             (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀)))).map
           (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
@@ -2064,41 +1810,31 @@ theorem RunsWithin.m5DispatchCJ_ns (hO : MeetsContractOn DV m5Ops X.O)
         (fixPtsD (m5Os X.O n N (N, fxs, ex))) (fixPtsD (m5Os X.O n N (N, fxs, ex))) cXX →
       Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
         (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) = some X₀ → X₀.1 = 2 →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
+      ∀ gs' d' O', RDSet DV n N gs w L (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
           (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
             (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀)).2.1 sIn
           gs' d' O' →
       RDOrbit X body DV n N w L (2, cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
         (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀) sIn Bd gs' d' O')
-    (hu₃ : ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N))
-        (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length
-        (fixPtsD (m5Os X.O n N (N, fxs, ex))) (fixPtsD (m5Os X.O n N (N, fxs, ex))) cXX →
-      Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
-        (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) = some X₀ → X₀.1 = 2 →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex)))
-            (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) X₀)).2.1 sIn
-          gs' d' O' →
-      ((labJUD X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2 L O').getD
-        (O'.headD 0) []).length ≤ uB) :
-    ∃ (ans : AnswerData D) (ch : List (ℕ × Option ℕ)),
-      RunsWithin X body (Main.m5DispatchCJ sub
-          (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D) n₀ n L st k xy w
-          (N, gs, d) (N, fxs, ex) (N, fys, ey) (m5CaseD X.O n N (N, fxs, ex))
-          (m5CaseD X.O n N (N, fys, ey))) ans
-        ((ch.map fun x => C x.1 x.2).sum +
-          m5CKCJ X.O n N k (N, fxs, ex) (N, fys, ey) * C (n / k) none +
-          m5CH X.O n N sIn w.1.length (N, fxs, ex) (N, fys, ey) * C (w.1.length / 2) none +
-          m5WnsCJ X.O n N k s sIn Bgen Blift Bo Bd (N, gs, d) (N, fxs, ex) (N, fys, ey)
-            w.1.length β B.Bstab B.Btr B.Borb Bk'.Bgen Bk'.Borb Bk'.Bstab
-            (fun M => (Bm M).Borb) (fun M => (Bm M).Bstab) (fun M => (Bm M).Btr) uB Bg1J₂
-            Bg1J₃) ∧
-      AnsOK DV N (w.denote N) 1 (GensData.denote N gs) (xy.1.denote N) (xy.2.denote N) ans ∧
-      (∀ c : CosetData D, ans = some c → c.2.gens.length ≤ sIn) ∧
-      ChildList w.1.length (m5CFnsCJ X.O n N k (N, fxs, ex) (N, fys, ey) uB)
-        (StepChild w.1.length (N - n)) ch :=
+    (hu₃ : ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N)) (strOn hC.le (xy.1.denote N)) k
+      (fixPtsD (m5Os X.O n N (N, fxs, ex))).length (fixPtsD (m5Os X.O n N (N, fxs, ex))) (fixPtsD
+      (m5Os X.O n N (N, fxs, ex))) cXX → Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N,
+      fxs, ex))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fxs, ex))).length) = some X₀ → X₀.1
+      = 2 → ∀ gs' d' O', RDSet DV n N gs w L (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
+      (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex))) (Case3.colXD cXX k (fixPtsD (m5Os
+      X.O n N (N, fxs, ex))).length) X₀)).2.1 sIn gs' d' O' → ((labJUD X₀.2.2.2.1.length (markArr
+      (N - n) X₀.2.2.1) X₀.2.2.2.2.2 L O').getD (O'.headD 0) []).length ≤ uB) :
+    ∃ (ans : AnswerData D) (ch : List (ℕ × Option ℕ)), RunsWithin X body (Main.m5DispatchCJ sub
+      (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D) n₀ n L st k xy w (N, gs,
+      d) (N, fxs, ex) (N, fys, ey) (m5CaseD X.O n N (N, fxs, ex)) (m5CaseD X.O n N (N, fys, ey)))
+      ans ((ch.map fun x => C x.1 x.2).sum + m5CKCJ X.O n N k (N, fxs, ex) (N, fys, ey) * C (n /
+      k) none + m5CH X.O n N sIn w.1.length (N, fxs, ex) (N, fys, ey) * C (w.1.length / 2) none +
+      m5WnsCJ X.O n N k s sIn Bgen Blift Bo Bd (N, gs, d) (N, fxs, ex) (N, fys, ey) w.1.length β
+      B.Bstab B.Btr B.Borb Bk'.Bgen Bk'.Borb Bk'.Bstab (fun M => (Bm M).Borb) (fun M => (Bm
+      M).Bstab) (fun M => (Bm M).Btr) uB Bg1J₂ Bg1J₃) ∧ AnsOK DV N (w.denote N) 1 (GensData.denote
+      N gs) (xy.1.denote N) (xy.2.denote N) ans ∧ (∀ c : CosetData D, ans = some c →
+      c.2.gens.length ≤ sIn) ∧ ChildList w.1.length (m5CFnsCJ X.O n N k (N, fxs, ex) (N, fys, ey)
+      uB) (StepChild w.1.length (N - n)) ch :=
   RunsWithin.m5DispatchCJ_ns_jp hO hPre hI hφ halt hwS h5 hk hm12 B hgs hGG₀ Bk' hsk Bm hsub hCmono
     hs hB hLg hst β hFxv hFyv hFxs hFys hFxe hFye hBgP hBmem hBkA hBlA hBg hBgk hBgs hBox hBoy hBg1₁
     hD₁ hBg1₂ₐ hBgen₂ₐ hBpb hBgm hBlift hBker hsK hBgn (fun _ _ X₀ h _ => hBg1₂ᵦ X₀ h) hBgen₂ᵦ hD₂ᵦ
@@ -2216,31 +1952,25 @@ under which their routes use them: `x`'s case (Case 2b: tag `2`, not Case 2a; Ca
 Johnson one (`X₀.1 ≠ 2`); for the Johnson routes (`hBg1J₂`, `hDJ₂`, `hu₂`, `hBg1J₃`, `hDJ₃`,
 `hu₃`) a Johnson one (`X₀.1 = 2`) with the facts `CJFacts` of its coloured pair.
 `RunsWithin.m5CoreCJProg` follows from this one. -/
-theorem RunsWithin.m5CoreCJProg_jp (hO : MeetsContractOn DV m5Ops X.O)
-    (hPre : ∀ op x, m5Ops op → GroupPre DV op x → X.Pre op x)
-    (hI : HInstValid DV (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D))
-    {hC : CertSetting (GensData.denote N gs) n} {φ : strGroup hC →* Perm (Fin (N - n))}
-    (hφ : IsPhi hC φ)
-    (halt : alternatingGroup (Fin (N - n)) ≤ (baseHom _ n hC.base).range)
-    (hwS : ∀ u : Fin N, u.val < n → u ∈ w.denote N)
-    {k : ℕ} (h5 : 5 ≤ k) (hk : k + 2 ≤ N - n) (h2k : 2 * k ≤ N - n) (hm12 : 12 ≤ N - n)
-    {G₀ : Subgroup (Perm (Fin N))} (B : BackendBounds X DV N sIn G₀) (hgs : gs.length ≤ sIn)
-    (hGG₀ : GensData.denote N gs ≤ G₀) {sk : ℕ} (Bk' : BackendBounds X DV k sk ⊤)
-    (hsk : sIn ≤ k * (sk + 1)) {sm : ℕ → ℕ} (Bm : ∀ M, BackendBounds X DV M (sm M) ⊤)
-    (hsub : HSubSolves X body DV sub
-      (fun J => SizeChild (max sIn (supTo sm (w.1.length / 2)))
-          (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D) J ∧
-        StepChild w.1.length (N - n) (J.winSize, J.baseOpt)) C s)
-    (hCmono : ∀ a b, a ≤ b → C a none ≤ C b none) (hs : s ≤ sIn)
-    (hB : RDBounds X DV n N sIn Lg Blift Bgen Bo Bk Bcr)
-    (hLg : (N - n).factorial * (sIn + 1) ≤ Lg) (hst : st.1 ≠ 2) (β : M5Bounds)
+theorem RunsWithin.m5CoreCJProg_jp (hO : MeetsContractOn DV m5Ops X.O) (hPre : ∀ op x, m5Ops op →
+    GroupPre DV op x → X.Pre op x) (hI : HInstValid DV (((xy, w, PermData.one N, N, gs, d), n₀, n,
+    some L) : HInstData D)) {hC : CertSetting (GensData.denote N gs) n} {φ : strGroup hC →* Perm
+    (Fin (N - n))} (hφ : IsPhi hC φ) (halt : alternatingGroup (Fin (N - n)) ≤ (baseHom _ n
+    hC.base).range) (hwS : ∀ u : Fin N, u.val < n → u ∈ w.denote N) {k : ℕ} (h5 : 5 ≤ k) (hk : k +
+    2 ≤ N - n) (h2k : 2 * k ≤ N - n) (hm12 : 12 ≤ N - n) {G₀ : Subgroup (Perm (Fin N))} (B :
+    BackendBounds X DV N sIn G₀) (hgs : gs.length ≤ sIn) (hGG₀ : GensData.denote N gs ≤ G₀) {sk :
+    ℕ} (Bk' : BackendBounds X DV k sk ⊤) (hsk : sIn ≤ k * (sk + 1)) {sm : ℕ → ℕ} (Bm : ∀ M,
+    BackendBounds X DV M (sm M) ⊤) (hsub : HSubSolves X body DV sub (fun J => SizeChild (max sIn
+    (supTo sm (w.1.length / 2))) (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData
+    D) J ∧ StepChild w.1.length (N - n) (J.winSize, J.baseOpt)) C s) (hCmono : ∀ a b, a ≤ b → C a
+    none ≤ C b none) (hs : s ≤ sIn) (hB : RDBounds X DV n N sIn Lg Blift Bgen Bo Bk Bcr) (hLg : (N
+    - n).factorial * (sIn + 1) ≤ Lg) (hst : st.1 ≠ 2) (β : M5Bounds)
     -- charges on `G`
     (hBgP : X.B.call GroupOp.generate (N - n, gs.map (baseD n N))
       (X.O.run GroupOp.generate (N - n, gs.map (baseD n N))) ≤ β.BgP)
     (hBmem : ∀ g : PermData, g.Valid (N - n) → X.B.call GroupOp.mem (pModel X.O n (N, gs, d), g)
       (X.O.run GroupOp.mem (pModel X.O n (N, gs, d), g)) ≤ β.Bmem)
-    (hBkA : X.B.call GroupOp.kernel ((N, gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤
-      β.BkA)
+    (hBkA : X.B.call GroupOp.kernel ((N, gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤ β.BkA)
     (hBlA : ∀ π : PermData, X.B.call GroupOp.lift ((N, gs, d), (baseWin n N, π))
       (liftModel X.O n (N, gs, d) π) ≤ β.BlA)
     (hBg : ∀ M ≤ N - n, ∀ gs' : GensData, GensData.AllValid M gs' → gs'.length ≤ sIn →
@@ -2254,223 +1984,166 @@ theorem RunsWithin.m5CoreCJProg_jp (hO : MeetsContractOn DV m5Ops X.O)
     (hBF : ∀ gs' : GensData, GensData.AllValid N gs' → gs'.length ≤ 2 * sIn →
       GensData.denote N gs' ≤ GensData.denote N gs →
         X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.BF)
-    (hBk3 : X.B.call GroupOp.kernel ((N, gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤
-      β.Bk3)
+    (hBk3 : X.B.call GroupOp.kernel ((N, gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤ β.Bk3)
     (hBo3 : X.B.call GroupOp.orbits (kerModel X.O n (N, gs, d), w)
       (krOrbits X.O n (N, gs, d) w) ≤ β.Bo3)
     (hBcr3 : X.B.call GroupOp.cosetReps ((N, gs, d), kerModel X.O n (N, gs, d))
       (kerReps X.O n (N, gs, d)) ≤ β.Bcr3)
-    (hB3 : ∀ hs : GensData, GensData.AllValid N hs →
-      hs.length ≤ (kerReps X.O n (N, gs, d)).length *
-        (max s (kerModel X.O n (N, gs, d)).2.1.length + 1) →
-      GensData.denote N hs ≤ GensData.denote N gs →
-      X.B.call GroupOp.generate (N, hs) (X.O.run GroupOp.generate (N, hs)) ≤ β.Bgen3)
+    (hB3 : ∀ hs : GensData, GensData.AllValid N hs → hs.length ≤ (kerReps X.O n (N, gs, d)).length
+      * (max s (kerModel X.O n (N, gs, d)).2.1.length + 1) → GensData.denote N hs ≤
+      GensData.denote N gs → X.B.call GroupOp.generate (N, hs) (X.O.run GroupOp.generate (N, hs))
+      ≤ β.Bgen3)
     -- Case 1
-    (hBox : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      X.B.call GroupOp.orbits ((N, fs, e), baseWin n N)
-        (Giant.baseOrbits X.O n N (N, fs, e)) ≤ β.Box)
-    (hBoy : ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e →
-      X.B.call GroupOp.orbits ((N, fs, e), baseWin n N)
-        (Giant.baseOrbits X.O n N (N, fs, e)) ≤ β.Boy)
-    (hBg1₁ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → X.B.call GroupOp.generate
-      (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-        (partGensD (N - n) (Giant.orbitPartModel X.O n N (N, fs, e))))).map
-        (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-      (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-        (partGensD (N - n) (Giant.orbitPartModel X.O n N (N, fs, e)))))) ≤ β.Bg1₁)
-    (hD₁ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      ∀ gs' d' O', RDSet DV n N gs w L (Giant.g1Model X.O n (N, gs, d) (partOps (N - n))
-        (Giant.orbitPartModel X.O n N (N, fs, e))).2.1 sIn gs' d' O' →
-      RDOrbit X body DV n N w L st sIn Bd gs' d' O')
+    (hBox : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → X.B.call GroupOp.orbits ((N, fs, e), baseWin
+      n N) (Giant.baseOrbits X.O n N (N, fs, e)) ≤ β.Box)
+    (hBoy : ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → X.B.call GroupOp.orbits ((N, fs, e), baseWin
+      n N) (Giant.baseOrbits X.O n N (N, fs, e)) ≤ β.Boy)
+    (hBg1₁ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → X.B.call GroupOp.generate (N, (stabInPL
+      (flagsModel X.O (pModel X.O n (N, gs, d)) (partGensD (N - n) (Giant.orbitPartModel X.O n N
+      (N, fs, e))))).map (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
+      (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (partGensD (N
+      - n) (Giant.orbitPartModel X.O n N (N, fs, e)))))) ≤ β.Bg1₁)
+    (hD₁ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ gs' d' O', RDSet DV n N gs w L
+      (Giant.g1Model X.O n (N, gs, d) (partOps (N - n)) (Giant.orbitPartModel X.O n N (N, fs,
+      e))).2.1 sIn gs' d' O' → RDOrbit X body DV n N w L st sIn Bd gs' d' O')
     -- Case 2a
-    (hBg1₂ₐ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → X.B.call GroupOp.generate
-      (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-        ((setOps (N - n)).gens (m5Cs X.O n N (N, fs, e)).2))).map
-        (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-      (Giant.g1Model X.O n (N, gs, d) (setOps (N - n)) (m5Cs X.O n N (N, fs, e)).2) ≤
-        β.Bg1₂ₐ)
+    (hBg1₂ₐ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → X.B.call GroupOp.generate (N, (stabInPL
+      (flagsModel X.O (pModel X.O n (N, gs, d)) ((setOps (N - n)).gens (m5Cs X.O n N (N, fs,
+      e)).2))).map (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1) (Giant.g1Model
+      X.O n (N, gs, d) (setOps (N - n)) (m5Cs X.O n N (N, fs, e)).2) ≤ β.Bg1₂ₐ)
     (hBgen₂ₐ : ∀ gs' : GensData, GensData.AllValid N gs' → gs'.length ≤ sIn + 1 →
       GensData.denote N gs' ≤ GensData.denote N gs →
       X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₂ₐ)
     (hBpb : ∀ gs', GensData.AllValid N gs' →
       gs'.length ≤ (sIn + 1) * (sIn + 1) + sIn + sIn → GensData.denote N gs' ≤ G₀ →
       X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bpb)
-    (hBgm : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote),
-      Giant.PbSubP DV G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') →
-      X.B.call GroupOp.generate (w'.1.length, GensData.restrictTo (WinData.pos N w') w'.1 gs')
-        (X.O.run GroupOp.generate
-          (w'.1.length, GensData.restrictTo (WinData.pos N w') w'.1 gs')) ≤ β.Bgm)
-    (hBlift : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote),
-      Giant.PbSubP DV G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') → ∀ π' : PermData,
-      X.B.call GroupOp.lift ((N, gs', d'), (w', π'))
-        (X.O.run GroupOp.lift ((N, gs', d'), (w', π'))) ≤ β.Blift)
-    (hBker : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote),
-      Giant.PbSubP DV G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') →
-      X.B.call GroupOp.kernel ((N, gs', d'), w') (X.O.run GroupOp.kernel ((N, gs', d'), w')) ≤
-        β.Bker)
+    (hBgm : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote), Giant.PbSubP DV G₀
+      xy w.1.length sIn (xy, w', σ', N, gs', d') → X.B.call GroupOp.generate (w'.1.length,
+      GensData.restrictTo (WinData.pos N w') w'.1 gs') (X.O.run GroupOp.generate (w'.1.length,
+      GensData.restrictTo (WinData.pos N w') w'.1 gs')) ≤ β.Bgm)
+    (hBlift : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote), Giant.PbSubP DV
+      G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') → ∀ π' : PermData, X.B.call GroupOp.lift ((N,
+      gs', d'), (w', π')) (X.O.run GroupOp.lift ((N, gs', d'), (w', π'))) ≤ β.Blift)
+    (hBker : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote), Giant.PbSubP DV G₀
+      xy w.1.length sIn (xy, w', σ', N, gs', d') → X.B.call GroupOp.kernel ((N, gs', d'), w')
+      (X.O.run GroupOp.kernel ((N, gs', d'), w')) ≤ β.Bker)
     (hsK : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote),
       Giant.PbSubP DV G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') →
       (X.O.run GroupOp.kernel ((N, gs', d'), w')).2.1.length ≤ β.sK)
-    (hBgn : ∀ hs : GensData, GensData.AllValid N hs → hs.length ≤ β.sK + s →
-      GensData.denote N hs ≤ G₀ →
-      X.B.call GroupOp.generate (N, hs) (X.O.run GroupOp.generate (N, hs)) ≤ β.Bgn)
+    (hBgn : ∀ hs : GensData, GensData.AllValid N hs → hs.length ≤ β.sK + s → GensData.denote N hs
+      ≤ G₀ → X.B.call GroupOp.generate (N, hs) (X.O.run GroupOp.generate (N, hs)) ≤ β.Bgn)
     -- Case 2b
-    (hBg1₂ᵦ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      (m5Cs X.O n N (N, fs, e)).1 = 2 → m5IsA X.O n N (N, fs, e) = false → ∀ X₀ : SoJTree.OutD,
-      m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some X₀ → X₀.1 ≠ 2 →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀)))) ≤ β.Bg1₂ᵦ)
-    (hBgen₂ᵦ : ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → ∀ gs' : GensData,
-      GensData.AllValid N gs' →
-      gs'.length ≤ Case2b.c2bR N n (m5Cs X.O n N (N, fs, e)).2.length
-        (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1)
-        (Case2b.sojZ (N - n)) * (sIn + 1) →
-      GensData.denote N gs' ≤ GensData.denote N gs →
-      X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₂ᵦ)
-    (hD₂ᵦ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀,
-      m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some X₀ →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (Case2b.outOps (N - n)) X₀).2.1 sIn gs' d' O' →
-      RDOrbit X body DV n N w L st sIn Bd gs' d' O')
+    (hBg1₂ᵦ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → (m5Cs X.O n N (N, fs, e)).1 = 2 → m5IsA X.O
+      n N (N, fs, e) = false → ∀ X₀ : SoJTree.OutD, m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N,
+      fs, e)).2 = some X₀ → X₀.1 ≠ 2 → X.B.call GroupOp.generate (N, (stabInPL (flagsModel X.O
+      (pModel X.O n (N, gs, d)) (Case2b.outGensD (N - n) X₀))).map (liftModel X.O n (N, gs, d)) ++
+      (kerModel X.O n (N, gs, d)).2.1) (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O
+      (pModel X.O n (N, gs, d)) (Case2b.outGensD (N - n) X₀)))) ≤ β.Bg1₂ᵦ)
+    (hBgen₂ᵦ : ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → ∀ gs' : GensData, GensData.AllValid N gs'
+      → gs'.length ≤ Case2b.c2bR N n (m5Cs X.O n N (N, fs, e)).2.length (Case2b.degD X.O N n (N,
+      fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) (Case2b.sojZ (N - n)) * (sIn + 1) → GensData.denote
+      N gs' ≤ GensData.denote N gs → X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate
+      (N, gs')) ≤ β.Bgen₂ᵦ)
+    (hD₂ᵦ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀, m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n
+      N (N, fs, e)).2 = some X₀ → ∀ gs' d' O', RDSet DV n N gs w L (Giant.g1Model X.O n (N, gs, d)
+      (Case2b.outOps (N - n)) X₀).2.1 sIn gs' d' O' → RDOrbit X body DV n N w L st sIn Bd gs' d'
+      O')
     -- Case 3
-    (hBg1₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      (m5Cs X.O n N (N, fs, e)).1 ≠ 1 → (m5Cs X.O n N (N, fs, e)).1 ≠ 2 → ∀ X₀ : SoJTree.OutD,
-      Case3.C3First φ (strOn hC.le (xy.1.denote N)) (N - n) k
-        (fixPtsD (m5Os X.O n N (N, fs, e))) X₀ → X₀.1 ≠ 2 →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀)))) ≤ β.Bg1₃)
-    (hBgen₃ : ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → ∀ gs' : GensData,
-      GensData.AllValid N gs' →
-      gs'.length ≤ Case3.c3R k (fixPtsD (m5Os X.O n N (N, fs, e))).length
-        (Case2b.sojZ (N - n)) * (sIn + 1) →
-      GensData.denote N gs' ≤ GensData.denote N gs →
-      X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₃)
-    (hD₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀,
-      Case3.C3First φ (strOn hC.le (xy.1.denote N)) (N - n) k
-        (fixPtsD (m5Os X.O n N (N, fs, e))) X₀ →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (Case2b.outOps (N - n)) X₀).2.1 sIn gs' d' O' →
+    (hBg1₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → (m5Cs X.O n N (N, fs, e)).1 ≠ 1 → (m5Cs X.O
+      n N (N, fs, e)).1 ≠ 2 → ∀ X₀ : SoJTree.OutD, Case3.C3First φ (strOn hC.le (xy.1.denote N))
+      (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e))) X₀ → X₀.1 ≠ 2 → X.B.call GroupOp.generate (N,
+      (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (Case2b.outGensD (N - n) X₀))).map
+      (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1) (preModel X.O n (N, gs, d)
+      (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (Case2b.outGensD (N - n) X₀)))) ≤
+      β.Bg1₃)
+    (hBgen₃ : ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → ∀ gs' : GensData, GensData.AllValid N gs' →
+      gs'.length ≤ Case3.c3R k (fixPtsD (m5Os X.O n N (N, fs, e))).length (Case2b.sojZ (N - n)) *
+      (sIn + 1) → GensData.denote N gs' ≤ GensData.denote N gs → X.B.call GroupOp.generate (N,
+      gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₃)
+    (hD₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀, Case3.C3First φ (strOn hC.le
+      (xy.1.denote N)) (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e))) X₀ → ∀ gs' d' O', RDSet DV n
+      N gs w L (Giant.g1Model X.O n (N, gs, d) (Case2b.outOps (N - n)) X₀).2.1 sIn gs' d' O' →
       RDOrbit X body DV n N w L st sIn Bd gs' d' O')
         -- the coloured Johnson routes
     {uB Bg1J₂ Bg1J₃ : ℕ} (hLgJ : max (N - n) uB.factorial * (sIn + 1) ≤ Lg)
-    (hBg1J₂ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      (m5Cs X.O n N (N, fs, e)).1 = 2 → m5IsA X.O n N (N, fs, e) = false →
-      ∀ X₀ : SoJTree.OutD,
-      m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some X₀ → X₀.1 = 2 →
-      CJFacts (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-          (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀) →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (cjohnGensD (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-            (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀)))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (cjohnGensD (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-            (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀))))) ≤
-        Bg1J₂)
-    (hLY₂ : ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e →
-      Case2b.c2bR N n (m5Cs X.O n N (N, fs, e)).2.length
-      (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1)
-      (Case2b.sojZ (N - n)) * (sIn + 1) ≤ Lg)
-    (hDJ₂ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      (m5Cs X.O n N (N, fs, e)).1 = 2 → m5IsA X.O n N (N, fs, e) = false →
-      ∀ X₀, m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some X₀ → X₀.1 = 2 →
-      CJFacts (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-          (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀) →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-            (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀)).2.1 sIn
-          gs' d' O' →
-      RDOrbit X body DV n N w L (2, cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-        (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀) sIn Bd gs' d' O')
-    (hu₂ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      (m5Cs X.O n N (N, fs, e)).1 = 2 → m5IsA X.O n N (N, fs, e) = false →
-      ∀ X₀, m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some X₀ → X₀.1 = 2 →
-      CJFacts (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-          (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀) →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-            (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀)).2.1 sIn
-          gs' d' O' →
-      ((labJUD X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2 L O').getD
-        (O'.headD 0) []).length ≤ uB)
-    (hBg1J₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      (m5Cs X.O n N (N, fs, e)).1 ≠ 1 → (m5Cs X.O n N (N, fs, e)).1 ≠ 2 →
-      ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N))
-        (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fs, e))).length
-        (fixPtsD (m5Os X.O n N (N, fs, e))) (fixPtsD (m5Os X.O n N (N, fs, e))) cXX →
-      Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-        (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) = some X₀ → X₀.1 = 2 →
-      CJFacts (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-          (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀) →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (cjohnGensD (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-            (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀)))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (cjohnGensD (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-            (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀))))) ≤ Bg1J₃)
-    (hLY₃ : ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e →
-      Case3.c3R k (fixPtsD (m5Os X.O n N (N, fs, e))).length (Case2b.sojZ (N - n)) *
-      (sIn + 1) ≤ Lg)
-    (hDJ₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      (m5Cs X.O n N (N, fs, e)).1 ≠ 1 → (m5Cs X.O n N (N, fs, e)).1 ≠ 2 →
-      ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N))
-        (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fs, e))).length
-        (fixPtsD (m5Os X.O n N (N, fs, e))) (fixPtsD (m5Os X.O n N (N, fs, e))) cXX →
-      Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-        (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) = some X₀ → X₀.1 = 2 →
-      CJFacts (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-          (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀) →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-            (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀)).2.1 sIn
-          gs' d' O' →
-      RDOrbit X body DV n N w L (2, cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-        (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀) sIn Bd gs' d' O')
-    (hu₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      (m5Cs X.O n N (N, fs, e)).1 ≠ 1 → (m5Cs X.O n N (N, fs, e)).1 ≠ 2 →
-      ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N))
-        (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fs, e))).length
-        (fixPtsD (m5Os X.O n N (N, fs, e))) (fixPtsD (m5Os X.O n N (N, fs, e))) cXX →
-      Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-        (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) = some X₀ → X₀.1 = 2 →
-      CJFacts (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-          (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀) →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-            (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀)).2.1 sIn
-          gs' d' O' →
-      ((labJUD X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2 L O').getD
-        (O'.headD 0) []).length ≤ uB) :
+    (hBg1J₂ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → (m5Cs X.O n N (N, fs, e)).1 = 2 → m5IsA X.O
+      n N (N, fs, e) = false → ∀ X₀ : SoJTree.OutD, m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N,
+      fs, e)).2 = some X₀ → X₀.1 = 2 → CJFacts (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
+      (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀) → X.B.call
+      GroupOp.generate (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (cjohnGensD (N - n)
+      (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2 (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N
+      (N, fs, e)).2 - 1) X₀)))).map (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs,
+      d)).2.1) (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
+      (cjohnGensD (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2 (Case2b.degD X.O N n (N, fs,
+      e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀))))) ≤ Bg1J₂)
+    (hLY₂ : ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → Case2b.c2bR N n (m5Cs X.O n N (N, fs,
+      e)).2.length (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) (Case2b.sojZ
+      (N - n)) * (sIn + 1) ≤ Lg)
+    (hDJ₂ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → (m5Cs X.O n N (N, fs, e)).1 = 2 → m5IsA X.O n
+      N (N, fs, e) = false → ∀ X₀, m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some
+      X₀ → X₀.1 = 2 → CJFacts (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2 (Case2b.degD X.O
+      N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀) → ∀ gs' d' O', RDSet DV n N gs w L
+      (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n)) (cjFirst2bD N n (m5Cs X.O n N (N, fs,
+      e)).2 (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀)).2.1 sIn gs' d'
+      O' → RDOrbit X body DV n N w L (2, cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2 (Case2b.degD
+      X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀) sIn Bd gs' d' O')
+    (hu₂ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → (m5Cs X.O n N (N, fs, e)).1 = 2 → m5IsA X.O n
+      N (N, fs, e) = false → ∀ X₀, m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some
+      X₀ → X₀.1 = 2 → CJFacts (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2 (Case2b.degD X.O
+      N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀) → ∀ gs' d' O', RDSet DV n N gs w L
+      (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n)) (cjFirst2bD N n (m5Cs X.O n N (N, fs,
+      e)).2 (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀)).2.1 sIn gs' d'
+      O' → ((labJUD X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2 L O').getD (O'.headD
+      0) []).length ≤ uB)
+    (hBg1J₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → (m5Cs X.O n N (N, fs, e)).1 ≠ 1 → (m5Cs X.O
+      n N (N, fs, e)).1 ≠ 2 → ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N)) (strOn hC.le
+      (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fs, e))).length (fixPtsD (m5Os X.O n N (N, fs,
+      e))) (fixPtsD (m5Os X.O n N (N, fs, e))) cXX → Case3.firstStructD (N - n) k (fixPtsD (m5Os
+      X.O n N (N, fs, e))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) = some
+      X₀ → X₀.1 = 2 → CJFacts (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
+      (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀) → X.B.call
+      GroupOp.generate (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (cjohnGensD (N - n)
+      (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e))) (Case3.colXD cXX k (fixPtsD (m5Os
+      X.O n N (N, fs, e))).length) X₀)))).map (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N,
+      gs, d)).2.1) (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
+      (cjohnGensD (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e))) (Case3.colXD
+      cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀))))) ≤ Bg1J₃)
+    (hLY₃ : ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → Case3.c3R k (fixPtsD (m5Os X.O n N (N, fs,
+      e))).length (Case2b.sojZ (N - n)) * (sIn + 1) ≤ Lg)
+    (hDJ₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → (m5Cs X.O n N (N, fs, e)).1 ≠ 1 → (m5Cs X.O n
+      N (N, fs, e)).1 ≠ 2 → ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N)) (strOn hC.le
+      (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fs, e))).length (fixPtsD (m5Os X.O n N (N, fs,
+      e))) (fixPtsD (m5Os X.O n N (N, fs, e))) cXX → Case3.firstStructD (N - n) k (fixPtsD (m5Os
+      X.O n N (N, fs, e))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) = some
+      X₀ → X₀.1 = 2 → CJFacts (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
+      (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀) → ∀ gs' d' O', RDSet DV n
+      N gs w L (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n)) (cjFirst3D (N - n) k (fixPtsD
+      (m5Os X.O n N (N, fs, e))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length)
+      X₀)).2.1 sIn gs' d' O' → RDOrbit X body DV n N w L (2, cjFirst3D (N - n) k (fixPtsD (m5Os
+      X.O n N (N, fs, e))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀) sIn
+      Bd gs' d' O')
+    (hu₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → (m5Cs X.O n N (N, fs, e)).1 ≠ 1 → (m5Cs X.O n
+      N (N, fs, e)).1 ≠ 2 → ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N)) (strOn hC.le
+      (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fs, e))).length (fixPtsD (m5Os X.O n N (N, fs,
+      e))) (fixPtsD (m5Os X.O n N (N, fs, e))) cXX → Case3.firstStructD (N - n) k (fixPtsD (m5Os
+      X.O n N (N, fs, e))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) = some
+      X₀ → X₀.1 = 2 → CJFacts (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
+      (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀) → ∀ gs' d' O', RDSet DV n
+      N gs w L (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n)) (cjFirst3D (N - n) k (fixPtsD
+      (m5Os X.O n N (N, fs, e))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length)
+      X₀)).2.1 sIn gs' d' O' → ((labJUD X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2
+      L O').getD (O'.headD 0) []).length ≤ uB) :
     ∃ (fxs fys : GensData) (ex ey : D.denote) (ans : AnswerData D) (ch : List (ℕ × Option ℕ)),
-      M5Full DV hC φ k sIn xy.1 fxs ex ∧ M5Full DV hC φ k sIn xy.2 fys ey ∧
-      RunsWithin X body (Main.m5CoreCJProg sub
-          (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D) k st) ans
-        ((ch.map fun x => C x.1 x.2).sum + 2 * certCount N n k * C (n / k) none +
-          m5CKCJ X.O n N k (N, fxs, ex) (N, fys, ey) * C (n / k) none +
-          m5CH X.O n N sIn w.1.length (N, fxs, ex) (N, fys, ey) * C (w.1.length / 2) none +
-          m5CoreWorkCJ X.O n N k s sIn Bgen Blift Bo Bk Bcr Bd (N, gs, d) (N, fxs, ex)
-            (N, fys, ey) w.1.length β B.Bstab B.Btr B.Borb Bk'.Bgen Bk'.Borb Bk'.Bstab
-            (fun M => (Bm M).Borb) (fun M => (Bm M).Bstab) (fun M => (Bm M).Btr)
-            uB Bg1J₂ Bg1J₃) ∧
-      InstData.OK (D := D) (xy, w, PermData.one N, N, gs, d) DV ans ∧
-      (∀ c : CosetData D, ans = some c → c.2.gens.length ≤ sIn) ∧
-      ChildList w.1.length (m5CFCJ X.O n N k (N, fxs, ex) (N, fys, ey) uB)
-        (StepChild w.1.length (N - n)) ch := by
+      M5Full DV hC φ k sIn xy.1 fxs ex ∧ M5Full DV hC φ k sIn xy.2 fys ey ∧ RunsWithin X body
+      (Main.m5CoreCJProg sub (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D) k
+      st) ans ((ch.map fun x => C x.1 x.2).sum + 2 * certCount N n k * C (n / k) none + m5CKCJ X.O
+      n N k (N, fxs, ex) (N, fys, ey) * C (n / k) none + m5CH X.O n N sIn w.1.length (N, fxs, ex)
+      (N, fys, ey) * C (w.1.length / 2) none + m5CoreWorkCJ X.O n N k s sIn Bgen Blift Bo Bk Bcr
+      Bd (N, gs, d) (N, fxs, ex) (N, fys, ey) w.1.length β B.Bstab B.Btr B.Borb Bk'.Bgen Bk'.Borb
+      Bk'.Bstab (fun M => (Bm M).Borb) (fun M => (Bm M).Bstab) (fun M => (Bm M).Btr) uB Bg1J₂
+      Bg1J₃) ∧ InstData.OK (D := D) (xy, w, PermData.one N, N, gs, d) DV ans ∧ (∀ c : CosetData D,
+      ans = some c → c.2.gens.length ≤ sIn) ∧ ChildList w.1.length (m5CFCJ X.O n N k (N, fxs, ex)
+      (N, fys, ey) uB) (StepChild w.1.length (N - n)) ch := by
   have hOc : MeetsContractOn DV certOps X.O := fun op x h hx =>
     hO op x (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr h)))))))) hx
   have hPc : ∀ op x, certOps op → GroupPre DV op x → X.Pre op x := fun op x h hx =>
@@ -2532,31 +2205,25 @@ theorem RunsWithin.m5CoreCJProg_jp (hO : MeetsContractOn DV m5Ops X.O)
 
 /-- `RunsWithin.m5CoreCJProg_jp` with Case 2b's Johnson-route hypotheses stated for every first
 leaf. -/
-theorem RunsWithin.m5CoreCJProg (hO : MeetsContractOn DV m5Ops X.O)
-    (hPre : ∀ op x, m5Ops op → GroupPre DV op x → X.Pre op x)
-    (hI : HInstValid DV (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D))
-    {hC : CertSetting (GensData.denote N gs) n} {φ : strGroup hC →* Perm (Fin (N - n))}
-    (hφ : IsPhi hC φ)
-    (halt : alternatingGroup (Fin (N - n)) ≤ (baseHom _ n hC.base).range)
-    (hwS : ∀ u : Fin N, u.val < n → u ∈ w.denote N)
-    {k : ℕ} (h5 : 5 ≤ k) (hk : k + 2 ≤ N - n) (h2k : 2 * k ≤ N - n) (hm12 : 12 ≤ N - n)
-    {G₀ : Subgroup (Perm (Fin N))} (B : BackendBounds X DV N sIn G₀) (hgs : gs.length ≤ sIn)
-    (hGG₀ : GensData.denote N gs ≤ G₀) {sk : ℕ} (Bk' : BackendBounds X DV k sk ⊤)
-    (hsk : sIn ≤ k * (sk + 1)) {sm : ℕ → ℕ} (Bm : ∀ M, BackendBounds X DV M (sm M) ⊤)
-    (hsub : HSubSolves X body DV sub
-      (fun J => SizeChild (max sIn (supTo sm (w.1.length / 2)))
-          (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D) J ∧
-        StepChild w.1.length (N - n) (J.winSize, J.baseOpt)) C s)
-    (hCmono : ∀ a b, a ≤ b → C a none ≤ C b none) (hs : s ≤ sIn)
-    (hB : RDBounds X DV n N sIn Lg Blift Bgen Bo Bk Bcr)
-    (hLg : (N - n).factorial * (sIn + 1) ≤ Lg) (hst : st.1 ≠ 2) (β : M5Bounds)
+theorem RunsWithin.m5CoreCJProg (hO : MeetsContractOn DV m5Ops X.O) (hPre : ∀ op x, m5Ops op →
+    GroupPre DV op x → X.Pre op x) (hI : HInstValid DV (((xy, w, PermData.one N, N, gs, d), n₀, n,
+    some L) : HInstData D)) {hC : CertSetting (GensData.denote N gs) n} {φ : strGroup hC →* Perm
+    (Fin (N - n))} (hφ : IsPhi hC φ) (halt : alternatingGroup (Fin (N - n)) ≤ (baseHom _ n
+    hC.base).range) (hwS : ∀ u : Fin N, u.val < n → u ∈ w.denote N) {k : ℕ} (h5 : 5 ≤ k) (hk : k +
+    2 ≤ N - n) (h2k : 2 * k ≤ N - n) (hm12 : 12 ≤ N - n) {G₀ : Subgroup (Perm (Fin N))} (B :
+    BackendBounds X DV N sIn G₀) (hgs : gs.length ≤ sIn) (hGG₀ : GensData.denote N gs ≤ G₀) {sk :
+    ℕ} (Bk' : BackendBounds X DV k sk ⊤) (hsk : sIn ≤ k * (sk + 1)) {sm : ℕ → ℕ} (Bm : ∀ M,
+    BackendBounds X DV M (sm M) ⊤) (hsub : HSubSolves X body DV sub (fun J => SizeChild (max sIn
+    (supTo sm (w.1.length / 2))) (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData
+    D) J ∧ StepChild w.1.length (N - n) (J.winSize, J.baseOpt)) C s) (hCmono : ∀ a b, a ≤ b → C a
+    none ≤ C b none) (hs : s ≤ sIn) (hB : RDBounds X DV n N sIn Lg Blift Bgen Bo Bk Bcr) (hLg : (N
+    - n).factorial * (sIn + 1) ≤ Lg) (hst : st.1 ≠ 2) (β : M5Bounds)
     -- charges on `G`
     (hBgP : X.B.call GroupOp.generate (N - n, gs.map (baseD n N))
       (X.O.run GroupOp.generate (N - n, gs.map (baseD n N))) ≤ β.BgP)
     (hBmem : ∀ g : PermData, g.Valid (N - n) → X.B.call GroupOp.mem (pModel X.O n (N, gs, d), g)
       (X.O.run GroupOp.mem (pModel X.O n (N, gs, d), g)) ≤ β.Bmem)
-    (hBkA : X.B.call GroupOp.kernel ((N, gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤
-      β.BkA)
+    (hBkA : X.B.call GroupOp.kernel ((N, gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤ β.BkA)
     (hBlA : ∀ π : PermData, X.B.call GroupOp.lift ((N, gs, d), (baseWin n N, π))
       (liftModel X.O n (N, gs, d) π) ≤ β.BlA)
     (hBg : ∀ M ≤ N - n, ∀ gs' : GensData, GensData.AllValid M gs' → gs'.length ≤ sIn →
@@ -2570,8 +2237,7 @@ theorem RunsWithin.m5CoreCJProg (hO : MeetsContractOn DV m5Ops X.O)
     (hBF : ∀ gs' : GensData, GensData.AllValid N gs' → gs'.length ≤ 2 * sIn →
       GensData.denote N gs' ≤ GensData.denote N gs →
         X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.BF)
-    (hBk3 : X.B.call GroupOp.kernel ((N, gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤
-      β.Bk3)
+    (hBk3 : X.B.call GroupOp.kernel ((N, gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤ β.Bk3)
     (hBo3 : X.B.call GroupOp.orbits (kerModel X.O n (N, gs, d), w)
       (krOrbits X.O n (N, gs, d) w) ≤ β.Bo3)
     (hBcr3 : X.B.call GroupOp.cosetReps ((N, gs, d), kerModel X.O n (N, gs, d))
@@ -2603,8 +2269,7 @@ theorem RunsWithin.m5CoreCJProg (hO : MeetsContractOn DV m5Ops X.O)
       (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
         ((setOps (N - n)).gens (m5Cs X.O n N (N, fs, e)).2))).map
         (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-      (Giant.g1Model X.O n (N, gs, d) (setOps (N - n)) (m5Cs X.O n N (N, fs, e)).2) ≤
-        β.Bg1₂ₐ)
+      (Giant.g1Model X.O n (N, gs, d) (setOps (N - n)) (m5Cs X.O n N (N, fs, e)).2) ≤ β.Bg1₂ₐ)
     (hBgen₂ₐ : ∀ gs' : GensData, GensData.AllValid N gs' → gs'.length ≤ sIn + 1 →
       GensData.denote N gs' ≤ GensData.denote N gs →
       X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₂ₐ)
@@ -2631,17 +2296,13 @@ theorem RunsWithin.m5CoreCJProg (hO : MeetsContractOn DV m5Ops X.O)
       GensData.denote N hs ≤ G₀ →
       X.B.call GroupOp.generate (N, hs) (X.O.run GroupOp.generate (N, hs)) ≤ β.Bgn)
     -- Case 2b
-    (hBg1₂ᵦ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀ : SoJTree.OutD,
-      m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some X₀ →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀)))) ≤ β.Bg1₂ᵦ)
+    (hBg1₂ᵦ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀ : SoJTree.OutD, m5Leaf2b X.O N n (N,
+      fs, e) (m5Cs X.O n N (N, fs, e)).2 = some X₀ → X.B.call GroupOp.generate (N, (stabInPL
+      (flagsModel X.O (pModel X.O n (N, gs, d)) (Case2b.outGensD (N - n) X₀))).map (liftModel X.O
+      n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1) (preModel X.O n (N, gs, d) (stabInPL
+      (flagsModel X.O (pModel X.O n (N, gs, d)) (Case2b.outGensD (N - n) X₀)))) ≤ β.Bg1₂ᵦ)
     (hBgen₂ᵦ : ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → ∀ gs' : GensData,
-      GensData.AllValid N gs' →
-      gs'.length ≤ Case2b.c2bR N n (m5Cs X.O n N (N, fs, e)).2.length
+      GensData.AllValid N gs' → gs'.length ≤ Case2b.c2bR N n (m5Cs X.O n N (N, fs, e)).2.length
         (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1)
         (Case2b.sojZ (N - n)) * (sIn + 1) →
       GensData.denote N gs' ≤ GensData.denote N gs →
@@ -2652,71 +2313,53 @@ theorem RunsWithin.m5CoreCJProg (hO : MeetsContractOn DV m5Ops X.O)
         (Giant.g1Model X.O n (N, gs, d) (Case2b.outOps (N - n)) X₀).2.1 sIn gs' d' O' →
       RDOrbit X body DV n N w L st sIn Bd gs' d' O')
     -- Case 3
-    (hBg1₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀ : SoJTree.OutD,
-      Case3.C3First φ (strOn hC.le (xy.1.denote N)) (N - n) k
-        (fixPtsD (m5Os X.O n N (N, fs, e))) X₀ →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀)))) ≤ β.Bg1₃)
-    (hBgen₃ : ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → ∀ gs' : GensData,
-      GensData.AllValid N gs' →
+    (hBg1₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀ : SoJTree.OutD, Case3.C3First φ (strOn
+      hC.le (xy.1.denote N)) (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e))) X₀ → X.B.call
+      GroupOp.generate (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (Case2b.outGensD (N
+      - n) X₀))).map (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1) (preModel
+      X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (Case2b.outGensD (N -
+      n) X₀)))) ≤ β.Bg1₃)
+    (hBgen₃ : ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → ∀ gs' : GensData, GensData.AllValid N gs' →
       gs'.length ≤ Case3.c3R k (fixPtsD (m5Os X.O n N (N, fs, e))).length
         (Case2b.sojZ (N - n)) * (sIn + 1) →
       GensData.denote N gs' ≤ GensData.denote N gs →
       X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₃)
-    (hD₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀,
-      Case3.C3First φ (strOn hC.le (xy.1.denote N)) (N - n) k
-        (fixPtsD (m5Os X.O n N (N, fs, e))) X₀ →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (Case2b.outOps (N - n)) X₀).2.1 sIn gs' d' O' →
+    (hD₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀, Case3.C3First φ (strOn hC.le
+      (xy.1.denote N)) (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e))) X₀ → ∀ gs' d' O', RDSet DV n
+      N gs w L (Giant.g1Model X.O n (N, gs, d) (Case2b.outOps (N - n)) X₀).2.1 sIn gs' d' O' →
       RDOrbit X body DV n N w L st sIn Bd gs' d' O')
         -- the coloured Johnson routes
     {uB Bg1J₂ Bg1J₃ : ℕ} (hLgJ : max (N - n) uB.factorial * (sIn + 1) ≤ Lg)
-    (hBg1J₂ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      ∀ X₀ : SoJTree.OutD,
-      m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some X₀ →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (cjohnGensD (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-            (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀)))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (cjohnGensD (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-            (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀))))) ≤
-        Bg1J₂)
+    (hBg1J₂ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀ : SoJTree.OutD, m5Leaf2b X.O N n (N,
+      fs, e) (m5Cs X.O n N (N, fs, e)).2 = some X₀ → X.B.call GroupOp.generate (N, (stabInPL
+      (flagsModel X.O (pModel X.O n (N, gs, d)) (cjohnGensD (N - n) (cjFirst2bD N n (m5Cs X.O n N
+      (N, fs, e)).2 (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀)))).map
+      (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1) (preModel X.O n (N, gs, d)
+      (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (cjohnGensD (N - n) (cjFirst2bD N n
+      (m5Cs X.O n N (N, fs, e)).2 (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1)
+      X₀))))) ≤ Bg1J₂)
     (hLY₂ : ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e →
       Case2b.c2bR N n (m5Cs X.O n N (N, fs, e)).2.length
       (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1)
       (Case2b.sojZ (N - n)) * (sIn + 1) ≤ Lg)
-    (hDJ₂ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      ∀ X₀, m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some X₀ →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-            (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀)).2.1 sIn
-          gs' d' O' →
-      RDOrbit X body DV n N w L (2, cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-        (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀) sIn Bd gs' d' O')
-    (hu₂ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      ∀ X₀, m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some X₀ →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-            (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀)).2.1 sIn
-          gs' d' O' →
-      ((labJUD X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2 L O').getD
-        (O'.headD 0) []).length ≤ uB)
+    (hDJ₂ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀, m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n
+      N (N, fs, e)).2 = some X₀ → ∀ gs' d' O', RDSet DV n N gs w L (Giant.g1Model X.O n (N, gs, d)
+      (cjohnOps (N - n)) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2 (Case2b.degD X.O N n (N, fs,
+      e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀)).2.1 sIn gs' d' O' → RDOrbit X body DV n N w L (2,
+      cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2 (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N,
+      fs, e)).2 - 1) X₀) sIn Bd gs' d' O')
+    (hu₂ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀, m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n
+      N (N, fs, e)).2 = some X₀ → ∀ gs' d' O', RDSet DV n N gs w L (Giant.g1Model X.O n (N, gs, d)
+      (cjohnOps (N - n)) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2 (Case2b.degD X.O N n (N, fs,
+      e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀)).2.1 sIn gs' d' O' → ((labJUD X₀.2.2.2.1.length
+      (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2 L O').getD (O'.headD 0) []).length ≤ uB)
     (hBg1J₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
       ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N))
         (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fs, e))).length
         (fixPtsD (m5Os X.O n N (N, fs, e))) (fixPtsD (m5Os X.O n N (N, fs, e))) cXX →
       Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
         (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) = some X₀ → X₀.1 = 2 →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
+      X.B.call GroupOp.generate (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
           (cjohnGensD (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
             (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀)))).map
           (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
@@ -2726,47 +2369,35 @@ theorem RunsWithin.m5CoreCJProg (hO : MeetsContractOn DV m5Ops X.O)
     (hLY₃ : ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e →
       Case3.c3R k (fixPtsD (m5Os X.O n N (N, fs, e))).length (Case2b.sojZ (N - n)) *
       (sIn + 1) ≤ Lg)
-    (hDJ₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N))
-        (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fs, e))).length
-        (fixPtsD (m5Os X.O n N (N, fs, e))) (fixPtsD (m5Os X.O n N (N, fs, e))) cXX →
-      Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-        (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) = some X₀ → X₀.1 = 2 →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-            (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀)).2.1 sIn
-          gs' d' O' →
-      RDOrbit X body DV n N w L (2, cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-        (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀) sIn Bd gs' d' O')
-    (hu₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N))
-        (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fs, e))).length
-        (fixPtsD (m5Os X.O n N (N, fs, e))) (fixPtsD (m5Os X.O n N (N, fs, e))) cXX →
-      Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-        (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) = some X₀ → X₀.1 = 2 →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-            (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀)).2.1 sIn
-          gs' d' O' →
-      ((labJUD X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2 L O').getD
-        (O'.headD 0) []).length ≤ uB) :
+    (hDJ₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ cXX X₀, Case3.ColChar φ (strOn hC.le
+      (xy.1.denote N)) (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fs, e))).length
+      (fixPtsD (m5Os X.O n N (N, fs, e))) (fixPtsD (m5Os X.O n N (N, fs, e))) cXX →
+      Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e))) (Case3.colXD cXX k (fixPtsD
+      (m5Os X.O n N (N, fs, e))).length) = some X₀ → X₀.1 = 2 → ∀ gs' d' O', RDSet DV n N gs w L
+      (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n)) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n
+      N (N, fs, e))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀)).2.1 sIn
+      gs' d' O' → RDOrbit X body DV n N w L (2, cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs,
+      e))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀) sIn Bd gs' d' O')
+    (hu₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ cXX X₀, Case3.ColChar φ (strOn hC.le
+      (xy.1.denote N)) (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fs, e))).length
+      (fixPtsD (m5Os X.O n N (N, fs, e))) (fixPtsD (m5Os X.O n N (N, fs, e))) cXX →
+      Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e))) (Case3.colXD cXX k (fixPtsD
+      (m5Os X.O n N (N, fs, e))).length) = some X₀ → X₀.1 = 2 → ∀ gs' d' O', RDSet DV n N gs w L
+      (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n)) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n
+      N (N, fs, e))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀)).2.1 sIn
+      gs' d' O' → ((labJUD X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2 L O').getD
+      (O'.headD 0) []).length ≤ uB) :
     ∃ (fxs fys : GensData) (ex ey : D.denote) (ans : AnswerData D) (ch : List (ℕ × Option ℕ)),
-      M5Full DV hC φ k sIn xy.1 fxs ex ∧ M5Full DV hC φ k sIn xy.2 fys ey ∧
-      RunsWithin X body (Main.m5CoreCJProg sub
-          (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D) k st) ans
-        ((ch.map fun x => C x.1 x.2).sum + 2 * certCount N n k * C (n / k) none +
-          m5CKCJ X.O n N k (N, fxs, ex) (N, fys, ey) * C (n / k) none +
-          m5CH X.O n N sIn w.1.length (N, fxs, ex) (N, fys, ey) * C (w.1.length / 2) none +
-          m5CoreWorkCJ X.O n N k s sIn Bgen Blift Bo Bk Bcr Bd (N, gs, d) (N, fxs, ex)
-            (N, fys, ey) w.1.length β B.Bstab B.Btr B.Borb Bk'.Bgen Bk'.Borb Bk'.Bstab
-            (fun M => (Bm M).Borb) (fun M => (Bm M).Bstab) (fun M => (Bm M).Btr)
-            uB Bg1J₂ Bg1J₃) ∧
-      InstData.OK (D := D) (xy, w, PermData.one N, N, gs, d) DV ans ∧
-      (∀ c : CosetData D, ans = some c → c.2.gens.length ≤ sIn) ∧
-      ChildList w.1.length (m5CFCJ X.O n N k (N, fxs, ex) (N, fys, ey) uB)
-        (StepChild w.1.length (N - n)) ch :=
+      M5Full DV hC φ k sIn xy.1 fxs ex ∧ M5Full DV hC φ k sIn xy.2 fys ey ∧ RunsWithin X body
+      (Main.m5CoreCJProg sub (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D) k
+      st) ans ((ch.map fun x => C x.1 x.2).sum + 2 * certCount N n k * C (n / k) none + m5CKCJ X.O
+      n N k (N, fxs, ex) (N, fys, ey) * C (n / k) none + m5CH X.O n N sIn w.1.length (N, fxs, ex)
+      (N, fys, ey) * C (w.1.length / 2) none + m5CoreWorkCJ X.O n N k s sIn Bgen Blift Bo Bk Bcr
+      Bd (N, gs, d) (N, fxs, ex) (N, fys, ey) w.1.length β B.Bstab B.Btr B.Borb Bk'.Bgen Bk'.Borb
+      Bk'.Bstab (fun M => (Bm M).Borb) (fun M => (Bm M).Bstab) (fun M => (Bm M).Btr) uB Bg1J₂
+      Bg1J₃) ∧ InstData.OK (D := D) (xy, w, PermData.one N, N, gs, d) DV ans ∧ (∀ c : CosetData D,
+      ans = some c → c.2.gens.length ≤ sIn) ∧ ChildList w.1.length (m5CFCJ X.O n N k (N, fxs, ex)
+      (N, fys, ey) uB) (StepChild w.1.length (N - n)) ch :=
   RunsWithin.m5CoreCJProg_jp hO hPre hI hφ halt hwS h5 hk h2k hm12 B hgs hGG₀ Bk' hsk Bm hsub hCmono
     hs hB hLg hst β hBgP hBmem hBkA hBlA hBg hBgk hBgs hBF hBk3 hBo3 hBcr3 hB3 hBox hBoy hBg1₁ hD₁
     hBg1₂ₐ hBgen₂ₐ hBpb hBgm hBlift hBker hsK hBgn (fun fs e hF _ _ X₀ h _ => hBg1₂ᵦ fs e hF X₀ h)
@@ -2792,31 +2423,25 @@ variable {D : Ty} {a b : Ty} {X : Ctx (groupSig D)}
 only in Case 2b** (stage 14j-6b-1, `PLAN-14.md` §14.11 item 5): as
 `RunsWithin.m5CoreCJProg_ns_jp`, with `hBgen₂ᵦ` and `hLY₂` needed only for a full group of `y`
 in Case 2b (`RunsWithin.m5DispatchCJ_ns_jpC`). -/
-theorem RunsWithin.m5CoreCJProg_ns_jpC (hO : MeetsContractOn DV m5Ops X.O)
-    (hPre : ∀ op x, m5Ops op → GroupPre DV op x → X.Pre op x)
-    (hI : HInstValid DV (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D))
-    {hC : CertSetting (GensData.denote N gs) n} {φ : strGroup hC →* Perm (Fin (N - n))}
-    (hφ : IsPhi hC φ)
-    (halt : alternatingGroup (Fin (N - n)) ≤ (baseHom _ n hC.base).range)
-    (hwS : ∀ u : Fin N, u.val < n → u ∈ w.denote N)
-    {k : ℕ} (h5 : 5 ≤ k) (hk : k + 2 ≤ N - n) (h2k : 2 * k ≤ N - n) (hm12 : 12 ≤ N - n)
-    {G₀ : Subgroup (Perm (Fin N))} (B : BackendBounds X DV N sIn G₀) (hgs : gs.length ≤ sIn)
-    (hGG₀ : GensData.denote N gs ≤ G₀) {sk : ℕ} (Bk' : BackendBounds X DV k sk ⊤)
-    (hsk : sIn ≤ k * (sk + 1)) {sm : ℕ → ℕ} (Bm : ∀ M, BackendBounds X DV M (sm M) ⊤)
-    (hsub : HSubSolves X body DV sub
-      (fun J => SizeChild (max sIn (supTo sm (w.1.length / 2)))
-          (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D) J ∧
-        StepChild w.1.length (N - n) (J.winSize, J.baseOpt)) C s)
-    (hCmono : ∀ a b, a ≤ b → C a none ≤ C b none) (hs : s ≤ sIn)
-    (hB : RDBounds X DV n N sIn Lg Blift Bgen Bo Bk Bcr)
-    (hLg : (N - n) * (sIn + 1) ≤ Lg) (hst : st.1 ≠ 2) (β : M5Bounds)
+theorem RunsWithin.m5CoreCJProg_ns_jpC (hO : MeetsContractOn DV m5Ops X.O) (hPre : ∀ op x, m5Ops
+    op → GroupPre DV op x → X.Pre op x) (hI : HInstValid DV (((xy, w, PermData.one N, N, gs, d),
+    n₀, n, some L) : HInstData D)) {hC : CertSetting (GensData.denote N gs) n} {φ : strGroup hC →*
+    Perm (Fin (N - n))} (hφ : IsPhi hC φ) (halt : alternatingGroup (Fin (N - n)) ≤ (baseHom _ n
+    hC.base).range) (hwS : ∀ u : Fin N, u.val < n → u ∈ w.denote N) {k : ℕ} (h5 : 5 ≤ k) (hk : k +
+    2 ≤ N - n) (h2k : 2 * k ≤ N - n) (hm12 : 12 ≤ N - n) {G₀ : Subgroup (Perm (Fin N))} (B :
+    BackendBounds X DV N sIn G₀) (hgs : gs.length ≤ sIn) (hGG₀ : GensData.denote N gs ≤ G₀) {sk :
+    ℕ} (Bk' : BackendBounds X DV k sk ⊤) (hsk : sIn ≤ k * (sk + 1)) {sm : ℕ → ℕ} (Bm : ∀ M,
+    BackendBounds X DV M (sm M) ⊤) (hsub : HSubSolves X body DV sub (fun J => SizeChild (max sIn
+    (supTo sm (w.1.length / 2))) (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData
+    D) J ∧ StepChild w.1.length (N - n) (J.winSize, J.baseOpt)) C s) (hCmono : ∀ a b, a ≤ b → C a
+    none ≤ C b none) (hs : s ≤ sIn) (hB : RDBounds X DV n N sIn Lg Blift Bgen Bo Bk Bcr) (hLg : (N
+    - n) * (sIn + 1) ≤ Lg) (hst : st.1 ≠ 2) (β : M5Bounds)
     -- charges on `G`
     (hBgP : X.B.call GroupOp.generate (N - n, gs.map (baseD n N))
       (X.O.run GroupOp.generate (N - n, gs.map (baseD n N))) ≤ β.BgP)
     (hBmem : ∀ g : PermData, g.Valid (N - n) → X.B.call GroupOp.mem (pModel X.O n (N, gs, d), g)
       (X.O.run GroupOp.mem (pModel X.O n (N, gs, d), g)) ≤ β.Bmem)
-    (hBkA : X.B.call GroupOp.kernel ((N, gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤
-      β.BkA)
+    (hBkA : X.B.call GroupOp.kernel ((N, gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤ β.BkA)
     (hBlA : ∀ π : PermData, X.B.call GroupOp.lift ((N, gs, d), (baseWin n N, π))
       (liftModel X.O n (N, gs, d) π) ≤ β.BlA)
     (hBg : ∀ M ≤ N - n, ∀ gs' : GensData, GensData.AllValid M gs' → gs'.length ≤ sIn →
@@ -2831,227 +2456,170 @@ theorem RunsWithin.m5CoreCJProg_ns_jpC (hO : MeetsContractOn DV m5Ops X.O)
       GensData.denote N gs' ≤ GensData.denote N gs →
         X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.BF)
     -- Case 1
-    (hBox : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      X.B.call GroupOp.orbits ((N, fs, e), baseWin n N)
-        (Giant.baseOrbits X.O n N (N, fs, e)) ≤ β.Box)
-    (hBoy : ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e →
-      X.B.call GroupOp.orbits ((N, fs, e), baseWin n N)
-        (Giant.baseOrbits X.O n N (N, fs, e)) ≤ β.Boy)
-    (hBg1₁ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → X.B.call GroupOp.generate
-      (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-        (partGensD (N - n) (Giant.orbitPartModel X.O n N (N, fs, e))))).map
-        (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-      (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-        (partGensD (N - n) (Giant.orbitPartModel X.O n N (N, fs, e)))))) ≤ β.Bg1₁)
-    (hD₁ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      ∀ gs' d' O', RDSet DV n N gs w L (Giant.g1Model X.O n (N, gs, d) (partOps (N - n))
-        (Giant.orbitPartModel X.O n N (N, fs, e))).2.1 sIn gs' d' O' →
-      RDOrbit X body DV n N w L st sIn Bd gs' d' O')
+    (hBox : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → X.B.call GroupOp.orbits ((N, fs, e), baseWin
+      n N) (Giant.baseOrbits X.O n N (N, fs, e)) ≤ β.Box)
+    (hBoy : ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → X.B.call GroupOp.orbits ((N, fs, e), baseWin
+      n N) (Giant.baseOrbits X.O n N (N, fs, e)) ≤ β.Boy)
+    (hBg1₁ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → X.B.call GroupOp.generate (N, (stabInPL
+      (flagsModel X.O (pModel X.O n (N, gs, d)) (partGensD (N - n) (Giant.orbitPartModel X.O n N
+      (N, fs, e))))).map (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
+      (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (partGensD (N
+      - n) (Giant.orbitPartModel X.O n N (N, fs, e)))))) ≤ β.Bg1₁)
+    (hD₁ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ gs' d' O', RDSet DV n N gs w L
+      (Giant.g1Model X.O n (N, gs, d) (partOps (N - n)) (Giant.orbitPartModel X.O n N (N, fs,
+      e))).2.1 sIn gs' d' O' → RDOrbit X body DV n N w L st sIn Bd gs' d' O')
     -- Case 2a
-    (hBg1₂ₐ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → X.B.call GroupOp.generate
-      (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-        ((setOps (N - n)).gens (m5Cs X.O n N (N, fs, e)).2))).map
-        (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-      (Giant.g1Model X.O n (N, gs, d) (setOps (N - n)) (m5Cs X.O n N (N, fs, e)).2) ≤
-        β.Bg1₂ₐ)
+    (hBg1₂ₐ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → X.B.call GroupOp.generate (N, (stabInPL
+      (flagsModel X.O (pModel X.O n (N, gs, d)) ((setOps (N - n)).gens (m5Cs X.O n N (N, fs,
+      e)).2))).map (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1) (Giant.g1Model
+      X.O n (N, gs, d) (setOps (N - n)) (m5Cs X.O n N (N, fs, e)).2) ≤ β.Bg1₂ₐ)
     (hBgen₂ₐ : ∀ gs' : GensData, GensData.AllValid N gs' → gs'.length ≤ sIn + 1 →
       GensData.denote N gs' ≤ GensData.denote N gs →
       X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₂ₐ)
     (hBpb : ∀ gs', GensData.AllValid N gs' →
       gs'.length ≤ (sIn + 1) * (sIn + 1) + sIn + sIn → GensData.denote N gs' ≤ G₀ →
       X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bpb)
-    (hBgm : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote),
-      Giant.PbSubP DV G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') →
-      X.B.call GroupOp.generate (w'.1.length, GensData.restrictTo (WinData.pos N w') w'.1 gs')
-        (X.O.run GroupOp.generate
-          (w'.1.length, GensData.restrictTo (WinData.pos N w') w'.1 gs')) ≤ β.Bgm)
-    (hBlift : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote),
-      Giant.PbSubP DV G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') → ∀ π' : PermData,
-      X.B.call GroupOp.lift ((N, gs', d'), (w', π'))
-        (X.O.run GroupOp.lift ((N, gs', d'), (w', π'))) ≤ β.Blift)
-    (hBker : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote),
-      Giant.PbSubP DV G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') →
-      X.B.call GroupOp.kernel ((N, gs', d'), w') (X.O.run GroupOp.kernel ((N, gs', d'), w')) ≤
-        β.Bker)
+    (hBgm : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote), Giant.PbSubP DV G₀
+      xy w.1.length sIn (xy, w', σ', N, gs', d') → X.B.call GroupOp.generate (w'.1.length,
+      GensData.restrictTo (WinData.pos N w') w'.1 gs') (X.O.run GroupOp.generate (w'.1.length,
+      GensData.restrictTo (WinData.pos N w') w'.1 gs')) ≤ β.Bgm)
+    (hBlift : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote), Giant.PbSubP DV
+      G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') → ∀ π' : PermData, X.B.call GroupOp.lift ((N,
+      gs', d'), (w', π')) (X.O.run GroupOp.lift ((N, gs', d'), (w', π'))) ≤ β.Blift)
+    (hBker : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote), Giant.PbSubP DV G₀
+      xy w.1.length sIn (xy, w', σ', N, gs', d') → X.B.call GroupOp.kernel ((N, gs', d'), w')
+      (X.O.run GroupOp.kernel ((N, gs', d'), w')) ≤ β.Bker)
     (hsK : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote),
       Giant.PbSubP DV G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') →
       (X.O.run GroupOp.kernel ((N, gs', d'), w')).2.1.length ≤ β.sK)
-    (hBgn : ∀ hs : GensData, GensData.AllValid N hs → hs.length ≤ β.sK + s →
-      GensData.denote N hs ≤ G₀ →
-      X.B.call GroupOp.generate (N, hs) (X.O.run GroupOp.generate (N, hs)) ≤ β.Bgn)
+    (hBgn : ∀ hs : GensData, GensData.AllValid N hs → hs.length ≤ β.sK + s → GensData.denote N hs
+      ≤ G₀ → X.B.call GroupOp.generate (N, hs) (X.O.run GroupOp.generate (N, hs)) ≤ β.Bgn)
     -- Case 2b
-    (hBg1₂ᵦ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      (m5Cs X.O n N (N, fs, e)).1 = 2 → m5IsA X.O n N (N, fs, e) = false → ∀ X₀ : SoJTree.OutD,
-      m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some X₀ → X₀.1 ≠ 2 →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀)))) ≤ β.Bg1₂ᵦ)
-    (hBgen₂ᵦ : ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e →
-      (m5Cs X.O n N (N, fs, e)).1 = 2 → m5IsA X.O n N (N, fs, e) = false → ∀ gs' : GensData,
-      GensData.AllValid N gs' →
-      gs'.length ≤ Case2b.c2bR N n (m5Cs X.O n N (N, fs, e)).2.length
-        (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1)
-        (Case2b.sojZ (N - n)) * (sIn + 1) →
-      GensData.denote N gs' ≤ GensData.denote N gs →
-      X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₂ᵦ)
-    (hD₂ᵦ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀,
-      m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some X₀ →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (Case2b.outOps (N - n)) X₀).2.1 sIn gs' d' O' →
-      RDOrbit X body DV n N w L st sIn Bd gs' d' O')
+    (hBg1₂ᵦ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → (m5Cs X.O n N (N, fs, e)).1 = 2 → m5IsA X.O
+      n N (N, fs, e) = false → ∀ X₀ : SoJTree.OutD, m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N,
+      fs, e)).2 = some X₀ → X₀.1 ≠ 2 → X.B.call GroupOp.generate (N, (stabInPL (flagsModel X.O
+      (pModel X.O n (N, gs, d)) (Case2b.outGensD (N - n) X₀))).map (liftModel X.O n (N, gs, d)) ++
+      (kerModel X.O n (N, gs, d)).2.1) (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O
+      (pModel X.O n (N, gs, d)) (Case2b.outGensD (N - n) X₀)))) ≤ β.Bg1₂ᵦ)
+    (hBgen₂ᵦ : ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → (m5Cs X.O n N (N, fs, e)).1 = 2 → m5IsA
+      X.O n N (N, fs, e) = false → ∀ gs' : GensData, GensData.AllValid N gs' → gs'.length ≤
+      Case2b.c2bR N n (m5Cs X.O n N (N, fs, e)).2.length (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O
+      n N (N, fs, e)).2 - 1) (Case2b.sojZ (N - n)) * (sIn + 1) → GensData.denote N gs' ≤
+      GensData.denote N gs → X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N,
+      gs')) ≤ β.Bgen₂ᵦ)
+    (hD₂ᵦ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀, m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n
+      N (N, fs, e)).2 = some X₀ → ∀ gs' d' O', RDSet DV n N gs w L (Giant.g1Model X.O n (N, gs, d)
+      (Case2b.outOps (N - n)) X₀).2.1 sIn gs' d' O' → RDOrbit X body DV n N w L st sIn Bd gs' d'
+      O')
     (hpart₂ᵦ : ∀ fxs ex fys ey, M5Full DV hC φ k sIn xy.1 fxs ex →
       M5Full DV hC φ k sIn xy.2 fys ey → m5Sel X.O n N (N, fxs, ex) (N, fys, ey) = 4 → ∀ X₀,
       m5Leaf2b X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 = some X₀ → X₀.1 ≠ 2 →
       ∃ (p : CPart (Fin (N - n))) (t : ℕ), (Case2b.outOps (N - n)).dec X₀ = some (Sum.inl p) ∧
         IsColPart Finset.univ t p ∧ 4 * t ≤ 3 * (N - n))
     -- Case 3
-    (hBg1₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      (m5Cs X.O n N (N, fs, e)).1 ≠ 1 → (m5Cs X.O n N (N, fs, e)).1 ≠ 2 → ∀ X₀ : SoJTree.OutD,
-      Case3.C3First φ (strOn hC.le (xy.1.denote N)) (N - n) k
-        (fixPtsD (m5Os X.O n N (N, fs, e))) X₀ → X₀.1 ≠ 2 →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀)))) ≤ β.Bg1₃)
-    (hBgen₃ : ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → ∀ gs' : GensData,
-      GensData.AllValid N gs' →
-      gs'.length ≤ Case3.c3R k (fixPtsD (m5Os X.O n N (N, fs, e))).length
-        (Case2b.sojZ (N - n)) * (sIn + 1) →
-      GensData.denote N gs' ≤ GensData.denote N gs →
-      X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₃)
-    (hD₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀,
-      Case3.C3First φ (strOn hC.le (xy.1.denote N)) (N - n) k
-        (fixPtsD (m5Os X.O n N (N, fs, e))) X₀ →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (Case2b.outOps (N - n)) X₀).2.1 sIn gs' d' O' →
+    (hBg1₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → (m5Cs X.O n N (N, fs, e)).1 ≠ 1 → (m5Cs X.O
+      n N (N, fs, e)).1 ≠ 2 → ∀ X₀ : SoJTree.OutD, Case3.C3First φ (strOn hC.le (xy.1.denote N))
+      (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e))) X₀ → X₀.1 ≠ 2 → X.B.call GroupOp.generate (N,
+      (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (Case2b.outGensD (N - n) X₀))).map
+      (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1) (preModel X.O n (N, gs, d)
+      (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (Case2b.outGensD (N - n) X₀)))) ≤
+      β.Bg1₃)
+    (hBgen₃ : ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → ∀ gs' : GensData, GensData.AllValid N gs' →
+      gs'.length ≤ Case3.c3R k (fixPtsD (m5Os X.O n N (N, fs, e))).length (Case2b.sojZ (N - n)) *
+      (sIn + 1) → GensData.denote N gs' ≤ GensData.denote N gs → X.B.call GroupOp.generate (N,
+      gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₃)
+    (hD₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀, Case3.C3First φ (strOn hC.le
+      (xy.1.denote N)) (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e))) X₀ → ∀ gs' d' O', RDSet DV n
+      N gs w L (Giant.g1Model X.O n (N, gs, d) (Case2b.outOps (N - n)) X₀).2.1 sIn gs' d' O' →
       RDOrbit X body DV n N w L st sIn Bd gs' d' O')
     (hnt₃ : ∀ fxs ex fys ey, M5Full DV hC φ k sIn xy.1 fxs ex →
       M5Full DV hC φ k sIn xy.2 fys ey → m5Sel X.O n N (N, fxs, ex) (N, fys, ey) = 3 →
       ¬ Case3.C3Twins φ (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fxs, ex))))
-    (hpart₃ : ∀ fxs ex fys ey, M5Full DV hC φ k sIn xy.1 fxs ex →
-      M5Full DV hC φ k sIn xy.2 fys ey → m5Sel X.O n N (N, fxs, ex) (N, fys, ey) = 3 → ∀ X₀,
-      Case3.C3First φ (strOn hC.le (xy.1.denote N)) (N - n) k
-        (fixPtsD (m5Os X.O n N (N, fxs, ex))) X₀ → X₀.1 ≠ 2 →
-      ∃ (p : CPart (Fin (N - n))) (t : ℕ), (Case2b.outOps (N - n)).dec X₀ = some (Sum.inl p) ∧
-        IsColPart Finset.univ t p ∧ 4 * t ≤ 3 * (N - n))
+    (hpart₃ : ∀ fxs ex fys ey, M5Full DV hC φ k sIn xy.1 fxs ex → M5Full DV hC φ k sIn xy.2 fys ey
+      → m5Sel X.O n N (N, fxs, ex) (N, fys, ey) = 3 → ∀ X₀, Case3.C3First φ (strOn hC.le
+      (xy.1.denote N)) (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex))) X₀ → X₀.1 ≠ 2 → ∃ (p :
+      CPart (Fin (N - n))) (t : ℕ), (Case2b.outOps (N - n)).dec X₀ = some (Sum.inl p) ∧ IsColPart
+      Finset.univ t p ∧ 4 * t ≤ 3 * (N - n))
         -- the coloured Johnson routes
     {uB Bg1J₂ Bg1J₃ : ℕ} (hLgJ : max (N - n) uB.factorial * (sIn + 1) ≤ Lg)
-    (hBg1J₂ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      (m5Cs X.O n N (N, fs, e)).1 = 2 → m5IsA X.O n N (N, fs, e) = false →
-      ∀ X₀ : SoJTree.OutD,
-      m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some X₀ → X₀.1 = 2 →
-      CJFacts (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-          (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀) →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (cjohnGensD (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-            (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀)))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (cjohnGensD (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-            (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀))))) ≤
-        Bg1J₂)
-    (hLY₂ : ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e →
-      (m5Cs X.O n N (N, fs, e)).1 = 2 → m5IsA X.O n N (N, fs, e) = false →
-      Case2b.c2bR N n (m5Cs X.O n N (N, fs, e)).2.length
-      (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1)
-      (Case2b.sojZ (N - n)) * (sIn + 1) ≤ Lg)
-    (hDJ₂ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      (m5Cs X.O n N (N, fs, e)).1 = 2 → m5IsA X.O n N (N, fs, e) = false →
-      ∀ X₀, m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some X₀ → X₀.1 = 2 →
-      CJFacts (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-          (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀) →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-            (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀)).2.1 sIn
-          gs' d' O' →
-      RDOrbit X body DV n N w L (2, cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-        (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀) sIn Bd gs' d' O')
-    (hu₂ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      (m5Cs X.O n N (N, fs, e)).1 = 2 → m5IsA X.O n N (N, fs, e) = false →
-      ∀ X₀, m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some X₀ → X₀.1 = 2 →
-      CJFacts (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-          (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀) →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-            (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀)).2.1 sIn
-          gs' d' O' →
-      ((labJUD X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2 L O').getD
-        (O'.headD 0) []).length ≤ uB)
-    (hBg1J₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      (m5Cs X.O n N (N, fs, e)).1 ≠ 1 → (m5Cs X.O n N (N, fs, e)).1 ≠ 2 →
-      ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N))
-        (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fs, e))).length
-        (fixPtsD (m5Os X.O n N (N, fs, e))) (fixPtsD (m5Os X.O n N (N, fs, e))) cXX →
-      Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-        (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) = some X₀ → X₀.1 = 2 →
-      CJFacts (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-          (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀) →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (cjohnGensD (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-            (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀)))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (cjohnGensD (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-            (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀))))) ≤ Bg1J₃)
-    (hLY₃ : ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e →
-      Case3.c3R k (fixPtsD (m5Os X.O n N (N, fs, e))).length (Case2b.sojZ (N - n)) *
-      (sIn + 1) ≤ Lg)
-    (hDJ₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      (m5Cs X.O n N (N, fs, e)).1 ≠ 1 → (m5Cs X.O n N (N, fs, e)).1 ≠ 2 →
-      ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N))
-        (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fs, e))).length
-        (fixPtsD (m5Os X.O n N (N, fs, e))) (fixPtsD (m5Os X.O n N (N, fs, e))) cXX →
-      Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-        (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) = some X₀ → X₀.1 = 2 →
-      CJFacts (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-          (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀) →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-            (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀)).2.1 sIn
-          gs' d' O' →
-      RDOrbit X body DV n N w L (2, cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-        (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀) sIn Bd gs' d' O')
-    (hu₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      (m5Cs X.O n N (N, fs, e)).1 ≠ 1 → (m5Cs X.O n N (N, fs, e)).1 ≠ 2 →
-      ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N))
-        (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fs, e))).length
-        (fixPtsD (m5Os X.O n N (N, fs, e))) (fixPtsD (m5Os X.O n N (N, fs, e))) cXX →
-      Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-        (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) = some X₀ → X₀.1 = 2 →
-      CJFacts (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-          (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀) →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-            (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀)).2.1 sIn
-          gs' d' O' →
-      ((labJUD X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2 L O').getD
-        (O'.headD 0) []).length ≤ uB) :
+    (hBg1J₂ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → (m5Cs X.O n N (N, fs, e)).1 = 2 → m5IsA X.O
+      n N (N, fs, e) = false → ∀ X₀ : SoJTree.OutD, m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N,
+      fs, e)).2 = some X₀ → X₀.1 = 2 → CJFacts (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
+      (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀) → X.B.call
+      GroupOp.generate (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (cjohnGensD (N - n)
+      (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2 (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N
+      (N, fs, e)).2 - 1) X₀)))).map (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs,
+      d)).2.1) (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
+      (cjohnGensD (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2 (Case2b.degD X.O N n (N, fs,
+      e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀))))) ≤ Bg1J₂)
+    (hLY₂ : ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → (m5Cs X.O n N (N, fs, e)).1 = 2 → m5IsA X.O n
+      N (N, fs, e) = false → Case2b.c2bR N n (m5Cs X.O n N (N, fs, e)).2.length (Case2b.degD X.O N
+      n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) (Case2b.sojZ (N - n)) * (sIn + 1) ≤ Lg)
+    (hDJ₂ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → (m5Cs X.O n N (N, fs, e)).1 = 2 → m5IsA X.O n
+      N (N, fs, e) = false → ∀ X₀, m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some
+      X₀ → X₀.1 = 2 → CJFacts (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2 (Case2b.degD X.O
+      N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀) → ∀ gs' d' O', RDSet DV n N gs w L
+      (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n)) (cjFirst2bD N n (m5Cs X.O n N (N, fs,
+      e)).2 (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀)).2.1 sIn gs' d'
+      O' → RDOrbit X body DV n N w L (2, cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2 (Case2b.degD
+      X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀) sIn Bd gs' d' O')
+    (hu₂ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → (m5Cs X.O n N (N, fs, e)).1 = 2 → m5IsA X.O n
+      N (N, fs, e) = false → ∀ X₀, m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some
+      X₀ → X₀.1 = 2 → CJFacts (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2 (Case2b.degD X.O
+      N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀) → ∀ gs' d' O', RDSet DV n N gs w L
+      (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n)) (cjFirst2bD N n (m5Cs X.O n N (N, fs,
+      e)).2 (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀)).2.1 sIn gs' d'
+      O' → ((labJUD X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2 L O').getD (O'.headD
+      0) []).length ≤ uB)
+    (hBg1J₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → (m5Cs X.O n N (N, fs, e)).1 ≠ 1 → (m5Cs X.O
+      n N (N, fs, e)).1 ≠ 2 → ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N)) (strOn hC.le
+      (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fs, e))).length (fixPtsD (m5Os X.O n N (N, fs,
+      e))) (fixPtsD (m5Os X.O n N (N, fs, e))) cXX → Case3.firstStructD (N - n) k (fixPtsD (m5Os
+      X.O n N (N, fs, e))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) = some
+      X₀ → X₀.1 = 2 → CJFacts (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
+      (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀) → X.B.call
+      GroupOp.generate (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (cjohnGensD (N - n)
+      (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e))) (Case3.colXD cXX k (fixPtsD (m5Os
+      X.O n N (N, fs, e))).length) X₀)))).map (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N,
+      gs, d)).2.1) (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
+      (cjohnGensD (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e))) (Case3.colXD
+      cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀))))) ≤ Bg1J₃)
+    (hLY₃ : ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → Case3.c3R k (fixPtsD (m5Os X.O n N (N, fs,
+      e))).length (Case2b.sojZ (N - n)) * (sIn + 1) ≤ Lg)
+    (hDJ₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → (m5Cs X.O n N (N, fs, e)).1 ≠ 1 → (m5Cs X.O n
+      N (N, fs, e)).1 ≠ 2 → ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N)) (strOn hC.le
+      (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fs, e))).length (fixPtsD (m5Os X.O n N (N, fs,
+      e))) (fixPtsD (m5Os X.O n N (N, fs, e))) cXX → Case3.firstStructD (N - n) k (fixPtsD (m5Os
+      X.O n N (N, fs, e))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) = some
+      X₀ → X₀.1 = 2 → CJFacts (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
+      (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀) → ∀ gs' d' O', RDSet DV n
+      N gs w L (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n)) (cjFirst3D (N - n) k (fixPtsD
+      (m5Os X.O n N (N, fs, e))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length)
+      X₀)).2.1 sIn gs' d' O' → RDOrbit X body DV n N w L (2, cjFirst3D (N - n) k (fixPtsD (m5Os
+      X.O n N (N, fs, e))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀) sIn
+      Bd gs' d' O')
+    (hu₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → (m5Cs X.O n N (N, fs, e)).1 ≠ 1 → (m5Cs X.O n
+      N (N, fs, e)).1 ≠ 2 → ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N)) (strOn hC.le
+      (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fs, e))).length (fixPtsD (m5Os X.O n N (N, fs,
+      e))) (fixPtsD (m5Os X.O n N (N, fs, e))) cXX → Case3.firstStructD (N - n) k (fixPtsD (m5Os
+      X.O n N (N, fs, e))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) = some
+      X₀ → X₀.1 = 2 → CJFacts (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
+      (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀) → ∀ gs' d' O', RDSet DV n
+      N gs w L (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n)) (cjFirst3D (N - n) k (fixPtsD
+      (m5Os X.O n N (N, fs, e))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length)
+      X₀)).2.1 sIn gs' d' O' → ((labJUD X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2
+      L O').getD (O'.headD 0) []).length ≤ uB) :
     ∃ (fxs fys : GensData) (ex ey : D.denote) (ans : AnswerData D) (ch : List (ℕ × Option ℕ)),
-      M5Full DV hC φ k sIn xy.1 fxs ex ∧ M5Full DV hC φ k sIn xy.2 fys ey ∧
-      RunsWithin X body (Main.m5CoreCJProg sub
-          (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D) k st) ans
-        ((ch.map fun x => C x.1 x.2).sum + 2 * certCount N n k * C (n / k) none +
-          m5CKCJ X.O n N k (N, fxs, ex) (N, fys, ey) * C (n / k) none +
-          m5CH X.O n N sIn w.1.length (N, fxs, ex) (N, fys, ey) * C (w.1.length / 2) none +
-          m5CoreWorkNsCJ X.O n N k s sIn Bgen Blift Bo Bd (N, gs, d) (N, fxs, ex)
-            (N, fys, ey) w.1.length β B.Bstab B.Btr B.Borb Bk'.Bgen Bk'.Borb Bk'.Bstab
-            (fun M => (Bm M).Borb) (fun M => (Bm M).Bstab) (fun M => (Bm M).Btr)
-            uB Bg1J₂ Bg1J₃) ∧
-      InstData.OK (D := D) (xy, w, PermData.one N, N, gs, d) DV ans ∧
-      (∀ c : CosetData D, ans = some c → c.2.gens.length ≤ sIn) ∧
-      ChildList w.1.length (m5CFnsCJ X.O n N k (N, fxs, ex) (N, fys, ey) uB)
-        (StepChild w.1.length (N - n)) ch := by
+      M5Full DV hC φ k sIn xy.1 fxs ex ∧ M5Full DV hC φ k sIn xy.2 fys ey ∧ RunsWithin X body
+      (Main.m5CoreCJProg sub (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D) k
+      st) ans ((ch.map fun x => C x.1 x.2).sum + 2 * certCount N n k * C (n / k) none + m5CKCJ X.O
+      n N k (N, fxs, ex) (N, fys, ey) * C (n / k) none + m5CH X.O n N sIn w.1.length (N, fxs, ex)
+      (N, fys, ey) * C (w.1.length / 2) none + m5CoreWorkNsCJ X.O n N k s sIn Bgen Blift Bo Bd (N,
+      gs, d) (N, fxs, ex) (N, fys, ey) w.1.length β B.Bstab B.Btr B.Borb Bk'.Bgen Bk'.Borb
+      Bk'.Bstab (fun M => (Bm M).Borb) (fun M => (Bm M).Bstab) (fun M => (Bm M).Btr) uB Bg1J₂
+      Bg1J₃) ∧ InstData.OK (D := D) (xy, w, PermData.one N, N, gs, d) DV ans ∧ (∀ c : CosetData D,
+      ans = some c → c.2.gens.length ≤ sIn) ∧ ChildList w.1.length (m5CFnsCJ X.O n N k (N, fxs,
+      ex) (N, fys, ey) uB) (StepChild w.1.length (N - n)) ch := by
   have hOc : MeetsContractOn DV certOps X.O := fun op x h hx =>
     hO op x (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr h)))))))) hx
   have hPc : ∀ op x, certOps op → GroupPre DV op x → X.Pre op x := fun op x h hx =>
@@ -3094,13 +2662,12 @@ theorem RunsWithin.m5CoreCJProg_ns_jpC (hO : MeetsContractOn DV m5Ops X.O)
   -- the dispatch
   obtain ⟨ans, ch, hrun, hok, hg, hch⟩ := RunsWithin.m5DispatchCJ_ns_jpC hO hPre hI hφ halt hwS h5
     hk hm12 B hgs hGG₀ Bk' hsk Bm hsub hCmono hs hB hLg hst β hFx.1 hFy.1 hFx.2.1 hFy.2.1 hFx.2.2
-    hFy.2.2 hBgP hBmem hBkA hBlA hBg hBgk hBgs (hBox _ _ hFx)
-    (hBoy _ _ hFy) (hBg1₁ _ _ hFx) (hD₁ _ _ hFx) (hBg1₂ₐ _ _ hFx) hBgen₂ₐ
-    (fun gs' hv hl h0 => hBpb gs' hv (hl.trans (Nat.add_le_add_left hFx.2.1 _)) h0) hBgm hBlift
-    hBker hsK hBgn (hBg1₂ᵦ _ _ hFx) (hBgen₂ᵦ _ _ hFy) (hD₂ᵦ _ _ hFx)
-    (hpart₂ᵦ _ _ _ _ hFx hFy) (hBg1₃ _ _ hFx) (hBgen₃ _ _ hFy) (hD₃ _ _ hFx)
-    (hnt₃ _ _ _ _ hFx hFy) (hpart₃ _ _ _ _ hFx hFy) hLgJ (hBg1J₂ _ _ hFx) (hLY₂ _ _ hFy)
-    (hDJ₂ _ _ hFx) (hu₂ _ _ hFx) (hBg1J₃ _ _ hFx) (hLY₃ _ _ hFy) (hDJ₃ _ _ hFx) (hu₃ _ _ hFx)
+    hFy.2.2 hBgP hBmem hBkA hBlA hBg hBgk hBgs (hBox _ _ hFx) (hBoy _ _ hFy) (hBg1₁ _ _ hFx) (hD₁
+    _ _ hFx) (hBg1₂ₐ _ _ hFx) hBgen₂ₐ (fun gs' hv hl h0 => hBpb gs' hv (hl.trans
+    (Nat.add_le_add_left hFx.2.1 _)) h0) hBgm hBlift hBker hsK hBgn (hBg1₂ᵦ _ _ hFx) (hBgen₂ᵦ _ _
+    hFy) (hD₂ᵦ _ _ hFx) (hpart₂ᵦ _ _ _ _ hFx hFy) (hBg1₃ _ _ hFx) (hBgen₃ _ _ hFy) (hD₃ _ _ hFx)
+    (hnt₃ _ _ _ _ hFx hFy) (hpart₃ _ _ _ _ hFx hFy) hLgJ (hBg1J₂ _ _ hFx) (hLY₂ _ _ hFy) (hDJ₂ _ _
+    hFx) (hu₂ _ _ hFx) (hBg1J₃ _ _ hFx) (hLY₃ _ _ hFy) (hDJ₃ _ _ hFx) (hu₃ _ _ hFx)
   refine ⟨fxs, fys, ex, ey, ans, ch, hFx, hFy,
     (m5CoreCJProg_run hrx hry hcx hcy hrun).mono ?_, ?_, hg, hch⟩
   · have e1 := fullCost_le_count N n k sIn B.Bstab B.Btr B.Borb Bk'.Bgen Bk'.Borb Bk'.Bstab
@@ -3127,31 +2694,25 @@ under which their routes use them: `x`'s case (Case 2b: tag `2`, not Case 2a; Ca
 Johnson one (`X₀.1 ≠ 2`); for the Johnson routes (`hBg1J₂`, `hDJ₂`, `hu₂`, `hBg1J₃`, `hDJ₃`,
 `hu₃`) a Johnson one (`X₀.1 = 2`) with the facts `CJFacts` of its coloured pair.
 `RunsWithin.m5CoreCJProg_ns` follows from this one. -/
-theorem RunsWithin.m5CoreCJProg_ns_jp (hO : MeetsContractOn DV m5Ops X.O)
-    (hPre : ∀ op x, m5Ops op → GroupPre DV op x → X.Pre op x)
-    (hI : HInstValid DV (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D))
-    {hC : CertSetting (GensData.denote N gs) n} {φ : strGroup hC →* Perm (Fin (N - n))}
-    (hφ : IsPhi hC φ)
-    (halt : alternatingGroup (Fin (N - n)) ≤ (baseHom _ n hC.base).range)
-    (hwS : ∀ u : Fin N, u.val < n → u ∈ w.denote N)
-    {k : ℕ} (h5 : 5 ≤ k) (hk : k + 2 ≤ N - n) (h2k : 2 * k ≤ N - n) (hm12 : 12 ≤ N - n)
-    {G₀ : Subgroup (Perm (Fin N))} (B : BackendBounds X DV N sIn G₀) (hgs : gs.length ≤ sIn)
-    (hGG₀ : GensData.denote N gs ≤ G₀) {sk : ℕ} (Bk' : BackendBounds X DV k sk ⊤)
-    (hsk : sIn ≤ k * (sk + 1)) {sm : ℕ → ℕ} (Bm : ∀ M, BackendBounds X DV M (sm M) ⊤)
-    (hsub : HSubSolves X body DV sub
-      (fun J => SizeChild (max sIn (supTo sm (w.1.length / 2)))
-          (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D) J ∧
-        StepChild w.1.length (N - n) (J.winSize, J.baseOpt)) C s)
-    (hCmono : ∀ a b, a ≤ b → C a none ≤ C b none) (hs : s ≤ sIn)
-    (hB : RDBounds X DV n N sIn Lg Blift Bgen Bo Bk Bcr)
-    (hLg : (N - n) * (sIn + 1) ≤ Lg) (hst : st.1 ≠ 2) (β : M5Bounds)
+theorem RunsWithin.m5CoreCJProg_ns_jp (hO : MeetsContractOn DV m5Ops X.O) (hPre : ∀ op x, m5Ops op
+    → GroupPre DV op x → X.Pre op x) (hI : HInstValid DV (((xy, w, PermData.one N, N, gs, d), n₀,
+    n, some L) : HInstData D)) {hC : CertSetting (GensData.denote N gs) n} {φ : strGroup hC →*
+    Perm (Fin (N - n))} (hφ : IsPhi hC φ) (halt : alternatingGroup (Fin (N - n)) ≤ (baseHom _ n
+    hC.base).range) (hwS : ∀ u : Fin N, u.val < n → u ∈ w.denote N) {k : ℕ} (h5 : 5 ≤ k) (hk : k +
+    2 ≤ N - n) (h2k : 2 * k ≤ N - n) (hm12 : 12 ≤ N - n) {G₀ : Subgroup (Perm (Fin N))} (B :
+    BackendBounds X DV N sIn G₀) (hgs : gs.length ≤ sIn) (hGG₀ : GensData.denote N gs ≤ G₀) {sk :
+    ℕ} (Bk' : BackendBounds X DV k sk ⊤) (hsk : sIn ≤ k * (sk + 1)) {sm : ℕ → ℕ} (Bm : ∀ M,
+    BackendBounds X DV M (sm M) ⊤) (hsub : HSubSolves X body DV sub (fun J => SizeChild (max sIn
+    (supTo sm (w.1.length / 2))) (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData
+    D) J ∧ StepChild w.1.length (N - n) (J.winSize, J.baseOpt)) C s) (hCmono : ∀ a b, a ≤ b → C a
+    none ≤ C b none) (hs : s ≤ sIn) (hB : RDBounds X DV n N sIn Lg Blift Bgen Bo Bk Bcr) (hLg : (N
+    - n) * (sIn + 1) ≤ Lg) (hst : st.1 ≠ 2) (β : M5Bounds)
     -- charges on `G`
     (hBgP : X.B.call GroupOp.generate (N - n, gs.map (baseD n N))
       (X.O.run GroupOp.generate (N - n, gs.map (baseD n N))) ≤ β.BgP)
     (hBmem : ∀ g : PermData, g.Valid (N - n) → X.B.call GroupOp.mem (pModel X.O n (N, gs, d), g)
       (X.O.run GroupOp.mem (pModel X.O n (N, gs, d), g)) ≤ β.Bmem)
-    (hBkA : X.B.call GroupOp.kernel ((N, gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤
-      β.BkA)
+    (hBkA : X.B.call GroupOp.kernel ((N, gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤ β.BkA)
     (hBlA : ∀ π : PermData, X.B.call GroupOp.lift ((N, gs, d), (baseWin n N, π))
       (liftModel X.O n (N, gs, d) π) ≤ β.BlA)
     (hBg : ∀ M ≤ N - n, ∀ gs' : GensData, GensData.AllValid M gs' → gs'.length ≤ sIn →
@@ -3166,225 +2727,170 @@ theorem RunsWithin.m5CoreCJProg_ns_jp (hO : MeetsContractOn DV m5Ops X.O)
       GensData.denote N gs' ≤ GensData.denote N gs →
         X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.BF)
     -- Case 1
-    (hBox : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      X.B.call GroupOp.orbits ((N, fs, e), baseWin n N)
-        (Giant.baseOrbits X.O n N (N, fs, e)) ≤ β.Box)
-    (hBoy : ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e →
-      X.B.call GroupOp.orbits ((N, fs, e), baseWin n N)
-        (Giant.baseOrbits X.O n N (N, fs, e)) ≤ β.Boy)
-    (hBg1₁ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → X.B.call GroupOp.generate
-      (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-        (partGensD (N - n) (Giant.orbitPartModel X.O n N (N, fs, e))))).map
-        (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-      (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-        (partGensD (N - n) (Giant.orbitPartModel X.O n N (N, fs, e)))))) ≤ β.Bg1₁)
-    (hD₁ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      ∀ gs' d' O', RDSet DV n N gs w L (Giant.g1Model X.O n (N, gs, d) (partOps (N - n))
-        (Giant.orbitPartModel X.O n N (N, fs, e))).2.1 sIn gs' d' O' →
-      RDOrbit X body DV n N w L st sIn Bd gs' d' O')
+    (hBox : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → X.B.call GroupOp.orbits ((N, fs, e), baseWin
+      n N) (Giant.baseOrbits X.O n N (N, fs, e)) ≤ β.Box)
+    (hBoy : ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → X.B.call GroupOp.orbits ((N, fs, e), baseWin
+      n N) (Giant.baseOrbits X.O n N (N, fs, e)) ≤ β.Boy)
+    (hBg1₁ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → X.B.call GroupOp.generate (N, (stabInPL
+      (flagsModel X.O (pModel X.O n (N, gs, d)) (partGensD (N - n) (Giant.orbitPartModel X.O n N
+      (N, fs, e))))).map (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
+      (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (partGensD (N
+      - n) (Giant.orbitPartModel X.O n N (N, fs, e)))))) ≤ β.Bg1₁)
+    (hD₁ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ gs' d' O', RDSet DV n N gs w L
+      (Giant.g1Model X.O n (N, gs, d) (partOps (N - n)) (Giant.orbitPartModel X.O n N (N, fs,
+      e))).2.1 sIn gs' d' O' → RDOrbit X body DV n N w L st sIn Bd gs' d' O')
     -- Case 2a
-    (hBg1₂ₐ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → X.B.call GroupOp.generate
-      (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-        ((setOps (N - n)).gens (m5Cs X.O n N (N, fs, e)).2))).map
-        (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-      (Giant.g1Model X.O n (N, gs, d) (setOps (N - n)) (m5Cs X.O n N (N, fs, e)).2) ≤
-        β.Bg1₂ₐ)
+    (hBg1₂ₐ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → X.B.call GroupOp.generate (N, (stabInPL
+      (flagsModel X.O (pModel X.O n (N, gs, d)) ((setOps (N - n)).gens (m5Cs X.O n N (N, fs,
+      e)).2))).map (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1) (Giant.g1Model
+      X.O n (N, gs, d) (setOps (N - n)) (m5Cs X.O n N (N, fs, e)).2) ≤ β.Bg1₂ₐ)
     (hBgen₂ₐ : ∀ gs' : GensData, GensData.AllValid N gs' → gs'.length ≤ sIn + 1 →
       GensData.denote N gs' ≤ GensData.denote N gs →
       X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₂ₐ)
     (hBpb : ∀ gs', GensData.AllValid N gs' →
       gs'.length ≤ (sIn + 1) * (sIn + 1) + sIn + sIn → GensData.denote N gs' ≤ G₀ →
       X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bpb)
-    (hBgm : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote),
-      Giant.PbSubP DV G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') →
-      X.B.call GroupOp.generate (w'.1.length, GensData.restrictTo (WinData.pos N w') w'.1 gs')
-        (X.O.run GroupOp.generate
-          (w'.1.length, GensData.restrictTo (WinData.pos N w') w'.1 gs')) ≤ β.Bgm)
-    (hBlift : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote),
-      Giant.PbSubP DV G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') → ∀ π' : PermData,
-      X.B.call GroupOp.lift ((N, gs', d'), (w', π'))
-        (X.O.run GroupOp.lift ((N, gs', d'), (w', π'))) ≤ β.Blift)
-    (hBker : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote),
-      Giant.PbSubP DV G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') →
-      X.B.call GroupOp.kernel ((N, gs', d'), w') (X.O.run GroupOp.kernel ((N, gs', d'), w')) ≤
-        β.Bker)
+    (hBgm : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote), Giant.PbSubP DV G₀
+      xy w.1.length sIn (xy, w', σ', N, gs', d') → X.B.call GroupOp.generate (w'.1.length,
+      GensData.restrictTo (WinData.pos N w') w'.1 gs') (X.O.run GroupOp.generate (w'.1.length,
+      GensData.restrictTo (WinData.pos N w') w'.1 gs')) ≤ β.Bgm)
+    (hBlift : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote), Giant.PbSubP DV
+      G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') → ∀ π' : PermData, X.B.call GroupOp.lift ((N,
+      gs', d'), (w', π')) (X.O.run GroupOp.lift ((N, gs', d'), (w', π'))) ≤ β.Blift)
+    (hBker : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote), Giant.PbSubP DV G₀
+      xy w.1.length sIn (xy, w', σ', N, gs', d') → X.B.call GroupOp.kernel ((N, gs', d'), w')
+      (X.O.run GroupOp.kernel ((N, gs', d'), w')) ≤ β.Bker)
     (hsK : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote),
       Giant.PbSubP DV G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') →
       (X.O.run GroupOp.kernel ((N, gs', d'), w')).2.1.length ≤ β.sK)
-    (hBgn : ∀ hs : GensData, GensData.AllValid N hs → hs.length ≤ β.sK + s →
-      GensData.denote N hs ≤ G₀ →
-      X.B.call GroupOp.generate (N, hs) (X.O.run GroupOp.generate (N, hs)) ≤ β.Bgn)
+    (hBgn : ∀ hs : GensData, GensData.AllValid N hs → hs.length ≤ β.sK + s → GensData.denote N hs
+      ≤ G₀ → X.B.call GroupOp.generate (N, hs) (X.O.run GroupOp.generate (N, hs)) ≤ β.Bgn)
     -- Case 2b
-    (hBg1₂ᵦ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      (m5Cs X.O n N (N, fs, e)).1 = 2 → m5IsA X.O n N (N, fs, e) = false → ∀ X₀ : SoJTree.OutD,
-      m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some X₀ → X₀.1 ≠ 2 →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀)))) ≤ β.Bg1₂ᵦ)
-    (hBgen₂ᵦ : ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → ∀ gs' : GensData,
-      GensData.AllValid N gs' →
-      gs'.length ≤ Case2b.c2bR N n (m5Cs X.O n N (N, fs, e)).2.length
-        (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1)
-        (Case2b.sojZ (N - n)) * (sIn + 1) →
-      GensData.denote N gs' ≤ GensData.denote N gs →
-      X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₂ᵦ)
-    (hD₂ᵦ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀,
-      m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some X₀ →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (Case2b.outOps (N - n)) X₀).2.1 sIn gs' d' O' →
-      RDOrbit X body DV n N w L st sIn Bd gs' d' O')
+    (hBg1₂ᵦ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → (m5Cs X.O n N (N, fs, e)).1 = 2 → m5IsA X.O
+      n N (N, fs, e) = false → ∀ X₀ : SoJTree.OutD, m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N,
+      fs, e)).2 = some X₀ → X₀.1 ≠ 2 → X.B.call GroupOp.generate (N, (stabInPL (flagsModel X.O
+      (pModel X.O n (N, gs, d)) (Case2b.outGensD (N - n) X₀))).map (liftModel X.O n (N, gs, d)) ++
+      (kerModel X.O n (N, gs, d)).2.1) (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O
+      (pModel X.O n (N, gs, d)) (Case2b.outGensD (N - n) X₀)))) ≤ β.Bg1₂ᵦ)
+    (hBgen₂ᵦ : ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → ∀ gs' : GensData, GensData.AllValid N gs'
+      → gs'.length ≤ Case2b.c2bR N n (m5Cs X.O n N (N, fs, e)).2.length (Case2b.degD X.O N n (N,
+      fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) (Case2b.sojZ (N - n)) * (sIn + 1) → GensData.denote
+      N gs' ≤ GensData.denote N gs → X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate
+      (N, gs')) ≤ β.Bgen₂ᵦ)
+    (hD₂ᵦ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀, m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n
+      N (N, fs, e)).2 = some X₀ → ∀ gs' d' O', RDSet DV n N gs w L (Giant.g1Model X.O n (N, gs, d)
+      (Case2b.outOps (N - n)) X₀).2.1 sIn gs' d' O' → RDOrbit X body DV n N w L st sIn Bd gs' d'
+      O')
     (hpart₂ᵦ : ∀ fxs ex fys ey, M5Full DV hC φ k sIn xy.1 fxs ex →
       M5Full DV hC φ k sIn xy.2 fys ey → m5Sel X.O n N (N, fxs, ex) (N, fys, ey) = 4 → ∀ X₀,
       m5Leaf2b X.O N n (N, fxs, ex) (m5Cs X.O n N (N, fxs, ex)).2 = some X₀ → X₀.1 ≠ 2 →
       ∃ (p : CPart (Fin (N - n))) (t : ℕ), (Case2b.outOps (N - n)).dec X₀ = some (Sum.inl p) ∧
         IsColPart Finset.univ t p ∧ 4 * t ≤ 3 * (N - n))
     -- Case 3
-    (hBg1₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      (m5Cs X.O n N (N, fs, e)).1 ≠ 1 → (m5Cs X.O n N (N, fs, e)).1 ≠ 2 → ∀ X₀ : SoJTree.OutD,
-      Case3.C3First φ (strOn hC.le (xy.1.denote N)) (N - n) k
-        (fixPtsD (m5Os X.O n N (N, fs, e))) X₀ → X₀.1 ≠ 2 →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀)))) ≤ β.Bg1₃)
-    (hBgen₃ : ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → ∀ gs' : GensData,
-      GensData.AllValid N gs' →
-      gs'.length ≤ Case3.c3R k (fixPtsD (m5Os X.O n N (N, fs, e))).length
-        (Case2b.sojZ (N - n)) * (sIn + 1) →
-      GensData.denote N gs' ≤ GensData.denote N gs →
-      X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₃)
-    (hD₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀,
-      Case3.C3First φ (strOn hC.le (xy.1.denote N)) (N - n) k
-        (fixPtsD (m5Os X.O n N (N, fs, e))) X₀ →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (Case2b.outOps (N - n)) X₀).2.1 sIn gs' d' O' →
+    (hBg1₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → (m5Cs X.O n N (N, fs, e)).1 ≠ 1 → (m5Cs X.O
+      n N (N, fs, e)).1 ≠ 2 → ∀ X₀ : SoJTree.OutD, Case3.C3First φ (strOn hC.le (xy.1.denote N))
+      (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e))) X₀ → X₀.1 ≠ 2 → X.B.call GroupOp.generate (N,
+      (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (Case2b.outGensD (N - n) X₀))).map
+      (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1) (preModel X.O n (N, gs, d)
+      (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (Case2b.outGensD (N - n) X₀)))) ≤
+      β.Bg1₃)
+    (hBgen₃ : ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → ∀ gs' : GensData, GensData.AllValid N gs' →
+      gs'.length ≤ Case3.c3R k (fixPtsD (m5Os X.O n N (N, fs, e))).length (Case2b.sojZ (N - n)) *
+      (sIn + 1) → GensData.denote N gs' ≤ GensData.denote N gs → X.B.call GroupOp.generate (N,
+      gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₃)
+    (hD₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀, Case3.C3First φ (strOn hC.le
+      (xy.1.denote N)) (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e))) X₀ → ∀ gs' d' O', RDSet DV n
+      N gs w L (Giant.g1Model X.O n (N, gs, d) (Case2b.outOps (N - n)) X₀).2.1 sIn gs' d' O' →
       RDOrbit X body DV n N w L st sIn Bd gs' d' O')
     (hnt₃ : ∀ fxs ex fys ey, M5Full DV hC φ k sIn xy.1 fxs ex →
       M5Full DV hC φ k sIn xy.2 fys ey → m5Sel X.O n N (N, fxs, ex) (N, fys, ey) = 3 →
       ¬ Case3.C3Twins φ (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fxs, ex))))
-    (hpart₃ : ∀ fxs ex fys ey, M5Full DV hC φ k sIn xy.1 fxs ex →
-      M5Full DV hC φ k sIn xy.2 fys ey → m5Sel X.O n N (N, fxs, ex) (N, fys, ey) = 3 → ∀ X₀,
-      Case3.C3First φ (strOn hC.le (xy.1.denote N)) (N - n) k
-        (fixPtsD (m5Os X.O n N (N, fxs, ex))) X₀ → X₀.1 ≠ 2 →
-      ∃ (p : CPart (Fin (N - n))) (t : ℕ), (Case2b.outOps (N - n)).dec X₀ = some (Sum.inl p) ∧
-        IsColPart Finset.univ t p ∧ 4 * t ≤ 3 * (N - n))
+    (hpart₃ : ∀ fxs ex fys ey, M5Full DV hC φ k sIn xy.1 fxs ex → M5Full DV hC φ k sIn xy.2 fys ey
+      → m5Sel X.O n N (N, fxs, ex) (N, fys, ey) = 3 → ∀ X₀, Case3.C3First φ (strOn hC.le
+      (xy.1.denote N)) (N - n) k (fixPtsD (m5Os X.O n N (N, fxs, ex))) X₀ → X₀.1 ≠ 2 → ∃ (p :
+      CPart (Fin (N - n))) (t : ℕ), (Case2b.outOps (N - n)).dec X₀ = some (Sum.inl p) ∧ IsColPart
+      Finset.univ t p ∧ 4 * t ≤ 3 * (N - n))
         -- the coloured Johnson routes
     {uB Bg1J₂ Bg1J₃ : ℕ} (hLgJ : max (N - n) uB.factorial * (sIn + 1) ≤ Lg)
-    (hBg1J₂ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      (m5Cs X.O n N (N, fs, e)).1 = 2 → m5IsA X.O n N (N, fs, e) = false →
-      ∀ X₀ : SoJTree.OutD,
-      m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some X₀ → X₀.1 = 2 →
-      CJFacts (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-          (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀) →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (cjohnGensD (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-            (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀)))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (cjohnGensD (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-            (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀))))) ≤
-        Bg1J₂)
-    (hLY₂ : ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e →
-      Case2b.c2bR N n (m5Cs X.O n N (N, fs, e)).2.length
-      (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1)
-      (Case2b.sojZ (N - n)) * (sIn + 1) ≤ Lg)
-    (hDJ₂ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      (m5Cs X.O n N (N, fs, e)).1 = 2 → m5IsA X.O n N (N, fs, e) = false →
-      ∀ X₀, m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some X₀ → X₀.1 = 2 →
-      CJFacts (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-          (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀) →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-            (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀)).2.1 sIn
-          gs' d' O' →
-      RDOrbit X body DV n N w L (2, cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-        (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀) sIn Bd gs' d' O')
-    (hu₂ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      (m5Cs X.O n N (N, fs, e)).1 = 2 → m5IsA X.O n N (N, fs, e) = false →
-      ∀ X₀, m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some X₀ → X₀.1 = 2 →
-      CJFacts (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-          (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀) →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-            (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀)).2.1 sIn
-          gs' d' O' →
-      ((labJUD X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2 L O').getD
-        (O'.headD 0) []).length ≤ uB)
-    (hBg1J₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      (m5Cs X.O n N (N, fs, e)).1 ≠ 1 → (m5Cs X.O n N (N, fs, e)).1 ≠ 2 →
-      ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N))
-        (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fs, e))).length
-        (fixPtsD (m5Os X.O n N (N, fs, e))) (fixPtsD (m5Os X.O n N (N, fs, e))) cXX →
-      Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-        (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) = some X₀ → X₀.1 = 2 →
-      CJFacts (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-          (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀) →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (cjohnGensD (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-            (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀)))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (cjohnGensD (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-            (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀))))) ≤ Bg1J₃)
+    (hBg1J₂ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → (m5Cs X.O n N (N, fs, e)).1 = 2 → m5IsA X.O
+      n N (N, fs, e) = false → ∀ X₀ : SoJTree.OutD, m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N,
+      fs, e)).2 = some X₀ → X₀.1 = 2 → CJFacts (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
+      (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀) → X.B.call
+      GroupOp.generate (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (cjohnGensD (N - n)
+      (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2 (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N
+      (N, fs, e)).2 - 1) X₀)))).map (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs,
+      d)).2.1) (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
+      (cjohnGensD (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2 (Case2b.degD X.O N n (N, fs,
+      e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀))))) ≤ Bg1J₂)
+    (hLY₂ : ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → Case2b.c2bR N n (m5Cs X.O n N (N, fs,
+      e)).2.length (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) (Case2b.sojZ
+      (N - n)) * (sIn + 1) ≤ Lg)
+    (hDJ₂ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → (m5Cs X.O n N (N, fs, e)).1 = 2 → m5IsA X.O n
+      N (N, fs, e) = false → ∀ X₀, m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some
+      X₀ → X₀.1 = 2 → CJFacts (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2 (Case2b.degD X.O
+      N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀) → ∀ gs' d' O', RDSet DV n N gs w L
+      (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n)) (cjFirst2bD N n (m5Cs X.O n N (N, fs,
+      e)).2 (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀)).2.1 sIn gs' d'
+      O' → RDOrbit X body DV n N w L (2, cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2 (Case2b.degD
+      X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀) sIn Bd gs' d' O')
+    (hu₂ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → (m5Cs X.O n N (N, fs, e)).1 = 2 → m5IsA X.O n
+      N (N, fs, e) = false → ∀ X₀, m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some
+      X₀ → X₀.1 = 2 → CJFacts (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2 (Case2b.degD X.O
+      N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀) → ∀ gs' d' O', RDSet DV n N gs w L
+      (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n)) (cjFirst2bD N n (m5Cs X.O n N (N, fs,
+      e)).2 (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀)).2.1 sIn gs' d'
+      O' → ((labJUD X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2 L O').getD (O'.headD
+      0) []).length ≤ uB)
+    (hBg1J₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → (m5Cs X.O n N (N, fs, e)).1 ≠ 1 → (m5Cs X.O
+      n N (N, fs, e)).1 ≠ 2 → ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N)) (strOn hC.le
+      (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fs, e))).length (fixPtsD (m5Os X.O n N (N, fs,
+      e))) (fixPtsD (m5Os X.O n N (N, fs, e))) cXX → Case3.firstStructD (N - n) k (fixPtsD (m5Os
+      X.O n N (N, fs, e))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) = some
+      X₀ → X₀.1 = 2 → CJFacts (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
+      (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀) → X.B.call
+      GroupOp.generate (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (cjohnGensD (N - n)
+      (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e))) (Case3.colXD cXX k (fixPtsD (m5Os
+      X.O n N (N, fs, e))).length) X₀)))).map (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N,
+      gs, d)).2.1) (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
+      (cjohnGensD (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e))) (Case3.colXD
+      cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀))))) ≤ Bg1J₃)
     (hLY₃ : ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e →
       Case3.c3R k (fixPtsD (m5Os X.O n N (N, fs, e))).length (Case2b.sojZ (N - n)) *
       (sIn + 1) ≤ Lg)
-    (hDJ₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      (m5Cs X.O n N (N, fs, e)).1 ≠ 1 → (m5Cs X.O n N (N, fs, e)).1 ≠ 2 →
-      ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N))
-        (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fs, e))).length
-        (fixPtsD (m5Os X.O n N (N, fs, e))) (fixPtsD (m5Os X.O n N (N, fs, e))) cXX →
-      Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-        (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) = some X₀ → X₀.1 = 2 →
-      CJFacts (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-          (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀) →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-            (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀)).2.1 sIn
-          gs' d' O' →
-      RDOrbit X body DV n N w L (2, cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-        (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀) sIn Bd gs' d' O')
-    (hu₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      (m5Cs X.O n N (N, fs, e)).1 ≠ 1 → (m5Cs X.O n N (N, fs, e)).1 ≠ 2 →
-      ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N))
-        (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fs, e))).length
-        (fixPtsD (m5Os X.O n N (N, fs, e))) (fixPtsD (m5Os X.O n N (N, fs, e))) cXX →
-      Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-        (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) = some X₀ → X₀.1 = 2 →
-      CJFacts (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-          (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀) →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-            (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀)).2.1 sIn
-          gs' d' O' →
-      ((labJUD X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2 L O').getD
-        (O'.headD 0) []).length ≤ uB) :
+    (hDJ₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → (m5Cs X.O n N (N, fs, e)).1 ≠ 1 → (m5Cs X.O n
+      N (N, fs, e)).1 ≠ 2 → ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N)) (strOn hC.le
+      (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fs, e))).length (fixPtsD (m5Os X.O n N (N, fs,
+      e))) (fixPtsD (m5Os X.O n N (N, fs, e))) cXX → Case3.firstStructD (N - n) k (fixPtsD (m5Os
+      X.O n N (N, fs, e))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) = some
+      X₀ → X₀.1 = 2 → CJFacts (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
+      (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀) → ∀ gs' d' O', RDSet DV n
+      N gs w L (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n)) (cjFirst3D (N - n) k (fixPtsD
+      (m5Os X.O n N (N, fs, e))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length)
+      X₀)).2.1 sIn gs' d' O' → RDOrbit X body DV n N w L (2, cjFirst3D (N - n) k (fixPtsD (m5Os
+      X.O n N (N, fs, e))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀) sIn
+      Bd gs' d' O')
+    (hu₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → (m5Cs X.O n N (N, fs, e)).1 ≠ 1 → (m5Cs X.O n
+      N (N, fs, e)).1 ≠ 2 → ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N)) (strOn hC.le
+      (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fs, e))).length (fixPtsD (m5Os X.O n N (N, fs,
+      e))) (fixPtsD (m5Os X.O n N (N, fs, e))) cXX → Case3.firstStructD (N - n) k (fixPtsD (m5Os
+      X.O n N (N, fs, e))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) = some
+      X₀ → X₀.1 = 2 → CJFacts (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
+      (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀) → ∀ gs' d' O', RDSet DV n
+      N gs w L (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n)) (cjFirst3D (N - n) k (fixPtsD
+      (m5Os X.O n N (N, fs, e))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length)
+      X₀)).2.1 sIn gs' d' O' → ((labJUD X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2
+      L O').getD (O'.headD 0) []).length ≤ uB) :
     ∃ (fxs fys : GensData) (ex ey : D.denote) (ans : AnswerData D) (ch : List (ℕ × Option ℕ)),
-      M5Full DV hC φ k sIn xy.1 fxs ex ∧ M5Full DV hC φ k sIn xy.2 fys ey ∧
-      RunsWithin X body (Main.m5CoreCJProg sub
-          (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D) k st) ans
-        ((ch.map fun x => C x.1 x.2).sum + 2 * certCount N n k * C (n / k) none +
-          m5CKCJ X.O n N k (N, fxs, ex) (N, fys, ey) * C (n / k) none +
-          m5CH X.O n N sIn w.1.length (N, fxs, ex) (N, fys, ey) * C (w.1.length / 2) none +
-          m5CoreWorkNsCJ X.O n N k s sIn Bgen Blift Bo Bd (N, gs, d) (N, fxs, ex)
-            (N, fys, ey) w.1.length β B.Bstab B.Btr B.Borb Bk'.Bgen Bk'.Borb Bk'.Bstab
-            (fun M => (Bm M).Borb) (fun M => (Bm M).Bstab) (fun M => (Bm M).Btr)
-            uB Bg1J₂ Bg1J₃) ∧
-      InstData.OK (D := D) (xy, w, PermData.one N, N, gs, d) DV ans ∧
-      (∀ c : CosetData D, ans = some c → c.2.gens.length ≤ sIn) ∧
-      ChildList w.1.length (m5CFnsCJ X.O n N k (N, fxs, ex) (N, fys, ey) uB)
-        (StepChild w.1.length (N - n)) ch :=
+      M5Full DV hC φ k sIn xy.1 fxs ex ∧ M5Full DV hC φ k sIn xy.2 fys ey ∧ RunsWithin X body
+      (Main.m5CoreCJProg sub (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D) k
+      st) ans ((ch.map fun x => C x.1 x.2).sum + 2 * certCount N n k * C (n / k) none + m5CKCJ X.O
+      n N k (N, fxs, ex) (N, fys, ey) * C (n / k) none + m5CH X.O n N sIn w.1.length (N, fxs, ex)
+      (N, fys, ey) * C (w.1.length / 2) none + m5CoreWorkNsCJ X.O n N k s sIn Bgen Blift Bo Bd (N,
+      gs, d) (N, fxs, ex) (N, fys, ey) w.1.length β B.Bstab B.Btr B.Borb Bk'.Bgen Bk'.Borb
+      Bk'.Bstab (fun M => (Bm M).Borb) (fun M => (Bm M).Bstab) (fun M => (Bm M).Btr) uB Bg1J₂
+      Bg1J₃) ∧ InstData.OK (D := D) (xy, w, PermData.one N, N, gs, d) DV ans ∧ (∀ c : CosetData D,
+      ans = some c → c.2.gens.length ≤ sIn) ∧ ChildList w.1.length (m5CFnsCJ X.O n N k (N, fxs,
+      ex) (N, fys, ey) uB) (StepChild w.1.length (N - n)) ch :=
   RunsWithin.m5CoreCJProg_ns_jpC hO hPre hI hφ halt hwS h5 hk h2k hm12 B hgs hGG₀ Bk' hsk Bm hsub
     hCmono hs hB hLg hst β hBgP hBmem hBkA hBlA hBg hBgk hBgs hBF hBox hBoy hBg1₁ hD₁ hBg1₂ₐ hBgen₂ₐ
     hBpb hBgm hBlift hBker hsK hBgn hBg1₂ᵦ (fun fs e hF _ _ => hBgen₂ᵦ fs e hF) hD₂ᵦ hpart₂ᵦ hBg1₃
@@ -3393,31 +2899,25 @@ theorem RunsWithin.m5CoreCJProg_ns_jp (hO : MeetsContractOn DV m5Ops X.O)
 
 /-- `RunsWithin.m5CoreCJProg_ns_jp` with Case 2b's Johnson-route hypotheses stated for every first
 leaf. -/
-theorem RunsWithin.m5CoreCJProg_ns (hO : MeetsContractOn DV m5Ops X.O)
-    (hPre : ∀ op x, m5Ops op → GroupPre DV op x → X.Pre op x)
-    (hI : HInstValid DV (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D))
-    {hC : CertSetting (GensData.denote N gs) n} {φ : strGroup hC →* Perm (Fin (N - n))}
-    (hφ : IsPhi hC φ)
-    (halt : alternatingGroup (Fin (N - n)) ≤ (baseHom _ n hC.base).range)
-    (hwS : ∀ u : Fin N, u.val < n → u ∈ w.denote N)
-    {k : ℕ} (h5 : 5 ≤ k) (hk : k + 2 ≤ N - n) (h2k : 2 * k ≤ N - n) (hm12 : 12 ≤ N - n)
-    {G₀ : Subgroup (Perm (Fin N))} (B : BackendBounds X DV N sIn G₀) (hgs : gs.length ≤ sIn)
-    (hGG₀ : GensData.denote N gs ≤ G₀) {sk : ℕ} (Bk' : BackendBounds X DV k sk ⊤)
-    (hsk : sIn ≤ k * (sk + 1)) {sm : ℕ → ℕ} (Bm : ∀ M, BackendBounds X DV M (sm M) ⊤)
-    (hsub : HSubSolves X body DV sub
-      (fun J => SizeChild (max sIn (supTo sm (w.1.length / 2)))
-          (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D) J ∧
-        StepChild w.1.length (N - n) (J.winSize, J.baseOpt)) C s)
-    (hCmono : ∀ a b, a ≤ b → C a none ≤ C b none) (hs : s ≤ sIn)
-    (hB : RDBounds X DV n N sIn Lg Blift Bgen Bo Bk Bcr)
-    (hLg : (N - n) * (sIn + 1) ≤ Lg) (hst : st.1 ≠ 2) (β : M5Bounds)
+theorem RunsWithin.m5CoreCJProg_ns (hO : MeetsContractOn DV m5Ops X.O) (hPre : ∀ op x, m5Ops op →
+    GroupPre DV op x → X.Pre op x) (hI : HInstValid DV (((xy, w, PermData.one N, N, gs, d), n₀, n,
+    some L) : HInstData D)) {hC : CertSetting (GensData.denote N gs) n} {φ : strGroup hC →* Perm
+    (Fin (N - n))} (hφ : IsPhi hC φ) (halt : alternatingGroup (Fin (N - n)) ≤ (baseHom _ n
+    hC.base).range) (hwS : ∀ u : Fin N, u.val < n → u ∈ w.denote N) {k : ℕ} (h5 : 5 ≤ k) (hk : k +
+    2 ≤ N - n) (h2k : 2 * k ≤ N - n) (hm12 : 12 ≤ N - n) {G₀ : Subgroup (Perm (Fin N))} (B :
+    BackendBounds X DV N sIn G₀) (hgs : gs.length ≤ sIn) (hGG₀ : GensData.denote N gs ≤ G₀) {sk :
+    ℕ} (Bk' : BackendBounds X DV k sk ⊤) (hsk : sIn ≤ k * (sk + 1)) {sm : ℕ → ℕ} (Bm : ∀ M,
+    BackendBounds X DV M (sm M) ⊤) (hsub : HSubSolves X body DV sub (fun J => SizeChild (max sIn
+    (supTo sm (w.1.length / 2))) (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData
+    D) J ∧ StepChild w.1.length (N - n) (J.winSize, J.baseOpt)) C s) (hCmono : ∀ a b, a ≤ b → C a
+    none ≤ C b none) (hs : s ≤ sIn) (hB : RDBounds X DV n N sIn Lg Blift Bgen Bo Bk Bcr) (hLg : (N
+    - n) * (sIn + 1) ≤ Lg) (hst : st.1 ≠ 2) (β : M5Bounds)
     -- charges on `G`
     (hBgP : X.B.call GroupOp.generate (N - n, gs.map (baseD n N))
       (X.O.run GroupOp.generate (N - n, gs.map (baseD n N))) ≤ β.BgP)
     (hBmem : ∀ g : PermData, g.Valid (N - n) → X.B.call GroupOp.mem (pModel X.O n (N, gs, d), g)
       (X.O.run GroupOp.mem (pModel X.O n (N, gs, d), g)) ≤ β.Bmem)
-    (hBkA : X.B.call GroupOp.kernel ((N, gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤
-      β.BkA)
+    (hBkA : X.B.call GroupOp.kernel ((N, gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤ β.BkA)
     (hBlA : ∀ π : PermData, X.B.call GroupOp.lift ((N, gs, d), (baseWin n N, π))
       (liftModel X.O n (N, gs, d) π) ≤ β.BlA)
     (hBg : ∀ M ≤ N - n, ∀ gs' : GensData, GensData.AllValid M gs' → gs'.length ≤ sIn →
@@ -3432,12 +2932,10 @@ theorem RunsWithin.m5CoreCJProg_ns (hO : MeetsContractOn DV m5Ops X.O)
       GensData.denote N gs' ≤ GensData.denote N gs →
         X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.BF)
     -- Case 1
-    (hBox : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      X.B.call GroupOp.orbits ((N, fs, e), baseWin n N)
-        (Giant.baseOrbits X.O n N (N, fs, e)) ≤ β.Box)
-    (hBoy : ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e →
-      X.B.call GroupOp.orbits ((N, fs, e), baseWin n N)
-        (Giant.baseOrbits X.O n N (N, fs, e)) ≤ β.Boy)
+    (hBox : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → X.B.call GroupOp.orbits ((N, fs, e), baseWin
+      n N) (Giant.baseOrbits X.O n N (N, fs, e)) ≤ β.Box)
+    (hBoy : ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → X.B.call GroupOp.orbits ((N, fs, e), baseWin
+      n N) (Giant.baseOrbits X.O n N (N, fs, e)) ≤ β.Boy)
     (hBg1₁ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → X.B.call GroupOp.generate
       (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
         (partGensD (N - n) (Giant.orbitPartModel X.O n N (N, fs, e))))).map
@@ -3453,8 +2951,7 @@ theorem RunsWithin.m5CoreCJProg_ns (hO : MeetsContractOn DV m5Ops X.O)
       (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
         ((setOps (N - n)).gens (m5Cs X.O n N (N, fs, e)).2))).map
         (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-      (Giant.g1Model X.O n (N, gs, d) (setOps (N - n)) (m5Cs X.O n N (N, fs, e)).2) ≤
-        β.Bg1₂ₐ)
+      (Giant.g1Model X.O n (N, gs, d) (setOps (N - n)) (m5Cs X.O n N (N, fs, e)).2) ≤ β.Bg1₂ₐ)
     (hBgen₂ₐ : ∀ gs' : GensData, GensData.AllValid N gs' → gs'.length ≤ sIn + 1 →
       GensData.denote N gs' ≤ GensData.denote N gs →
       X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₂ₐ)
@@ -3481,17 +2978,13 @@ theorem RunsWithin.m5CoreCJProg_ns (hO : MeetsContractOn DV m5Ops X.O)
       GensData.denote N hs ≤ G₀ →
       X.B.call GroupOp.generate (N, hs) (X.O.run GroupOp.generate (N, hs)) ≤ β.Bgn)
     -- Case 2b
-    (hBg1₂ᵦ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀ : SoJTree.OutD,
-      m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some X₀ →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀)))) ≤ β.Bg1₂ᵦ)
+    (hBg1₂ᵦ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀ : SoJTree.OutD, m5Leaf2b X.O N n (N,
+      fs, e) (m5Cs X.O n N (N, fs, e)).2 = some X₀ → X.B.call GroupOp.generate (N, (stabInPL
+      (flagsModel X.O (pModel X.O n (N, gs, d)) (Case2b.outGensD (N - n) X₀))).map (liftModel X.O
+      n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1) (preModel X.O n (N, gs, d) (stabInPL
+      (flagsModel X.O (pModel X.O n (N, gs, d)) (Case2b.outGensD (N - n) X₀)))) ≤ β.Bg1₂ᵦ)
     (hBgen₂ᵦ : ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → ∀ gs' : GensData,
-      GensData.AllValid N gs' →
-      gs'.length ≤ Case2b.c2bR N n (m5Cs X.O n N (N, fs, e)).2.length
+      GensData.AllValid N gs' → gs'.length ≤ Case2b.c2bR N n (m5Cs X.O n N (N, fs, e)).2.length
         (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1)
         (Case2b.sojZ (N - n)) * (sIn + 1) →
       GensData.denote N gs' ≤ GensData.denote N gs →
@@ -3507,26 +3000,20 @@ theorem RunsWithin.m5CoreCJProg_ns (hO : MeetsContractOn DV m5Ops X.O)
       ∃ (p : CPart (Fin (N - n))) (t : ℕ), (Case2b.outOps (N - n)).dec X₀ = some (Sum.inl p) ∧
         IsColPart Finset.univ t p ∧ 4 * t ≤ 3 * (N - n))
     -- Case 3
-    (hBg1₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀ : SoJTree.OutD,
-      Case3.C3First φ (strOn hC.le (xy.1.denote N)) (N - n) k
-        (fixPtsD (m5Os X.O n N (N, fs, e))) X₀ →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀)))) ≤ β.Bg1₃)
-    (hBgen₃ : ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → ∀ gs' : GensData,
-      GensData.AllValid N gs' →
+    (hBg1₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀ : SoJTree.OutD, Case3.C3First φ (strOn
+      hC.le (xy.1.denote N)) (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e))) X₀ → X.B.call
+      GroupOp.generate (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (Case2b.outGensD (N
+      - n) X₀))).map (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1) (preModel
+      X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (Case2b.outGensD (N -
+      n) X₀)))) ≤ β.Bg1₃)
+    (hBgen₃ : ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → ∀ gs' : GensData, GensData.AllValid N gs' →
       gs'.length ≤ Case3.c3R k (fixPtsD (m5Os X.O n N (N, fs, e))).length
         (Case2b.sojZ (N - n)) * (sIn + 1) →
       GensData.denote N gs' ≤ GensData.denote N gs →
       X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₃)
-    (hD₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀,
-      Case3.C3First φ (strOn hC.le (xy.1.denote N)) (N - n) k
-        (fixPtsD (m5Os X.O n N (N, fs, e))) X₀ →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (Case2b.outOps (N - n)) X₀).2.1 sIn gs' d' O' →
+    (hD₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀, Case3.C3First φ (strOn hC.le
+      (xy.1.denote N)) (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e))) X₀ → ∀ gs' d' O', RDSet DV n
+      N gs w L (Giant.g1Model X.O n (N, gs, d) (Case2b.outOps (N - n)) X₀).2.1 sIn gs' d' O' →
       RDOrbit X body DV n N w L st sIn Bd gs' d' O')
     (hnt₃ : ∀ fxs ex fys ey, M5Full DV hC φ k sIn xy.1 fxs ex →
       M5Full DV hC φ k sIn xy.2 fys ey → m5Sel X.O n N (N, fxs, ex) (N, fys, ey) = 3 →
@@ -3539,98 +3026,72 @@ theorem RunsWithin.m5CoreCJProg_ns (hO : MeetsContractOn DV m5Ops X.O)
         IsColPart Finset.univ t p ∧ 4 * t ≤ 3 * (N - n))
         -- the coloured Johnson routes
     {uB Bg1J₂ Bg1J₃ : ℕ} (hLgJ : max (N - n) uB.factorial * (sIn + 1) ≤ Lg)
-    (hBg1J₂ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      ∀ X₀ : SoJTree.OutD,
-      m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some X₀ →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (cjohnGensD (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-            (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀)))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (cjohnGensD (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-            (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀))))) ≤
-        Bg1J₂)
+    (hBg1J₂ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀ : SoJTree.OutD, m5Leaf2b X.O N n (N,
+      fs, e) (m5Cs X.O n N (N, fs, e)).2 = some X₀ → X.B.call GroupOp.generate (N, (stabInPL
+      (flagsModel X.O (pModel X.O n (N, gs, d)) (cjohnGensD (N - n) (cjFirst2bD N n (m5Cs X.O n N
+      (N, fs, e)).2 (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀)))).map
+      (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1) (preModel X.O n (N, gs, d)
+      (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (cjohnGensD (N - n) (cjFirst2bD N n
+      (m5Cs X.O n N (N, fs, e)).2 (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1)
+      X₀))))) ≤ Bg1J₂)
     (hLY₂ : ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e →
       Case2b.c2bR N n (m5Cs X.O n N (N, fs, e)).2.length
       (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1)
       (Case2b.sojZ (N - n)) * (sIn + 1) ≤ Lg)
-    (hDJ₂ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      ∀ X₀, m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some X₀ →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-            (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀)).2.1 sIn
-          gs' d' O' →
-      RDOrbit X body DV n N w L (2, cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-        (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀) sIn Bd gs' d' O')
-    (hu₂ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      ∀ X₀, m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some X₀ →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-            (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀)).2.1 sIn
-          gs' d' O' →
-      ((labJUD X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2 L O').getD
-        (O'.headD 0) []).length ≤ uB)
-    (hBg1J₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N))
-        (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fs, e))).length
-        (fixPtsD (m5Os X.O n N (N, fs, e))) (fixPtsD (m5Os X.O n N (N, fs, e))) cXX →
-      Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-        (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) = some X₀ → X₀.1 = 2 →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (cjohnGensD (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-            (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀)))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (cjohnGensD (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-            (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀))))) ≤ Bg1J₃)
+    (hDJ₂ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀, m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n
+      N (N, fs, e)).2 = some X₀ → ∀ gs' d' O', RDSet DV n N gs w L (Giant.g1Model X.O n (N, gs, d)
+      (cjohnOps (N - n)) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2 (Case2b.degD X.O N n (N, fs,
+      e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀)).2.1 sIn gs' d' O' → RDOrbit X body DV n N w L (2,
+      cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2 (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N,
+      fs, e)).2 - 1) X₀) sIn Bd gs' d' O')
+    (hu₂ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀, m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n
+      N (N, fs, e)).2 = some X₀ → ∀ gs' d' O', RDSet DV n N gs w L (Giant.g1Model X.O n (N, gs, d)
+      (cjohnOps (N - n)) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2 (Case2b.degD X.O N n (N, fs,
+      e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀)).2.1 sIn gs' d' O' → ((labJUD X₀.2.2.2.1.length
+      (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2 L O').getD (O'.headD 0) []).length ≤ uB)
+    (hBg1J₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ cXX X₀, Case3.ColChar φ (strOn hC.le
+      (xy.1.denote N)) (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fs, e))).length
+      (fixPtsD (m5Os X.O n N (N, fs, e))) (fixPtsD (m5Os X.O n N (N, fs, e))) cXX →
+      Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e))) (Case3.colXD cXX k (fixPtsD
+      (m5Os X.O n N (N, fs, e))).length) = some X₀ → X₀.1 = 2 → X.B.call GroupOp.generate (N,
+      (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (cjohnGensD (N - n) (cjFirst3D (N - n) k
+      (fixPtsD (m5Os X.O n N (N, fs, e))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs,
+      e))).length) X₀)))).map (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
+      (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (cjohnGensD
+      (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e))) (Case3.colXD cXX k (fixPtsD
+      (m5Os X.O n N (N, fs, e))).length) X₀))))) ≤ Bg1J₃)
     (hLY₃ : ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e →
       Case3.c3R k (fixPtsD (m5Os X.O n N (N, fs, e))).length (Case2b.sojZ (N - n)) *
       (sIn + 1) ≤ Lg)
-    (hDJ₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N))
-        (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fs, e))).length
-        (fixPtsD (m5Os X.O n N (N, fs, e))) (fixPtsD (m5Os X.O n N (N, fs, e))) cXX →
-      Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-        (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) = some X₀ → X₀.1 = 2 →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-            (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀)).2.1 sIn
-          gs' d' O' →
-      RDOrbit X body DV n N w L (2, cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-        (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀) sIn Bd gs' d' O')
-    (hu₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N))
-        (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fs, e))).length
-        (fixPtsD (m5Os X.O n N (N, fs, e))) (fixPtsD (m5Os X.O n N (N, fs, e))) cXX →
-      Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-        (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) = some X₀ → X₀.1 = 2 →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-            (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀)).2.1 sIn
-          gs' d' O' →
-      ((labJUD X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2 L O').getD
-        (O'.headD 0) []).length ≤ uB) :
+    (hDJ₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ cXX X₀, Case3.ColChar φ (strOn hC.le
+      (xy.1.denote N)) (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fs, e))).length
+      (fixPtsD (m5Os X.O n N (N, fs, e))) (fixPtsD (m5Os X.O n N (N, fs, e))) cXX →
+      Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e))) (Case3.colXD cXX k (fixPtsD
+      (m5Os X.O n N (N, fs, e))).length) = some X₀ → X₀.1 = 2 → ∀ gs' d' O', RDSet DV n N gs w L
+      (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n)) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n
+      N (N, fs, e))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀)).2.1 sIn
+      gs' d' O' → RDOrbit X body DV n N w L (2, cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs,
+      e))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀) sIn Bd gs' d' O')
+    (hu₃ : ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ cXX X₀, Case3.ColChar φ (strOn hC.le
+      (xy.1.denote N)) (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fs, e))).length
+      (fixPtsD (m5Os X.O n N (N, fs, e))) (fixPtsD (m5Os X.O n N (N, fs, e))) cXX →
+      Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e))) (Case3.colXD cXX k (fixPtsD
+      (m5Os X.O n N (N, fs, e))).length) = some X₀ → X₀.1 = 2 → ∀ gs' d' O', RDSet DV n N gs w L
+      (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n)) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n
+      N (N, fs, e))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀)).2.1 sIn
+      gs' d' O' → ((labJUD X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2 L O').getD
+      (O'.headD 0) []).length ≤ uB) :
     ∃ (fxs fys : GensData) (ex ey : D.denote) (ans : AnswerData D) (ch : List (ℕ × Option ℕ)),
-      M5Full DV hC φ k sIn xy.1 fxs ex ∧ M5Full DV hC φ k sIn xy.2 fys ey ∧
-      RunsWithin X body (Main.m5CoreCJProg sub
-          (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D) k st) ans
-        ((ch.map fun x => C x.1 x.2).sum + 2 * certCount N n k * C (n / k) none +
-          m5CKCJ X.O n N k (N, fxs, ex) (N, fys, ey) * C (n / k) none +
-          m5CH X.O n N sIn w.1.length (N, fxs, ex) (N, fys, ey) * C (w.1.length / 2) none +
-          m5CoreWorkNsCJ X.O n N k s sIn Bgen Blift Bo Bd (N, gs, d) (N, fxs, ex)
-            (N, fys, ey) w.1.length β B.Bstab B.Btr B.Borb Bk'.Bgen Bk'.Borb Bk'.Bstab
-            (fun M => (Bm M).Borb) (fun M => (Bm M).Bstab) (fun M => (Bm M).Btr)
-            uB Bg1J₂ Bg1J₃) ∧
-      InstData.OK (D := D) (xy, w, PermData.one N, N, gs, d) DV ans ∧
-      (∀ c : CosetData D, ans = some c → c.2.gens.length ≤ sIn) ∧
-      ChildList w.1.length (m5CFnsCJ X.O n N k (N, fxs, ex) (N, fys, ey) uB)
-        (StepChild w.1.length (N - n)) ch :=
+      M5Full DV hC φ k sIn xy.1 fxs ex ∧ M5Full DV hC φ k sIn xy.2 fys ey ∧ RunsWithin X body
+      (Main.m5CoreCJProg sub (((xy, w, PermData.one N, N, gs, d), n₀, n, some L) : HInstData D) k
+      st) ans ((ch.map fun x => C x.1 x.2).sum + 2 * certCount N n k * C (n / k) none + m5CKCJ X.O
+      n N k (N, fxs, ex) (N, fys, ey) * C (n / k) none + m5CH X.O n N sIn w.1.length (N, fxs, ex)
+      (N, fys, ey) * C (w.1.length / 2) none + m5CoreWorkNsCJ X.O n N k s sIn Bgen Blift Bo Bd (N,
+      gs, d) (N, fxs, ex) (N, fys, ey) w.1.length β B.Bstab B.Btr B.Borb Bk'.Bgen Bk'.Borb
+      Bk'.Bstab (fun M => (Bm M).Borb) (fun M => (Bm M).Bstab) (fun M => (Bm M).Btr) uB Bg1J₂
+      Bg1J₃) ∧ InstData.OK (D := D) (xy, w, PermData.one N, N, gs, d) DV ans ∧ (∀ c : CosetData D,
+      ans = some c → c.2.gens.length ≤ sIn) ∧ ChildList w.1.length (m5CFnsCJ X.O n N k (N, fxs,
+      ex) (N, fys, ey) uB) (StepChild w.1.length (N - n)) ch :=
   RunsWithin.m5CoreCJProg_ns_jp hO hPre hI hφ halt hwS h5 hk h2k hm12 B hgs hGG₀ Bk' hsk Bm hsub
     hCmono hs hB hLg hst β hBgP hBmem hBkA hBlA hBg hBgk hBgs hBF hBox hBoy hBg1₁ hD₁ hBg1₂ₐ hBgen₂ₐ
     hBpb hBgm hBlift hBker hsK hBgn (fun fs e hF _ _ X₀ h _ => hBg1₂ᵦ fs e hF X₀ h) hBgen₂ᵦ hD₂ᵦ
@@ -3671,18 +3132,15 @@ Johnson one (`X₀.1 ≠ 2`); for the Johnson routes (`hBg1J₂`, `hDJ₂`, `hu�
 theorem RunsWithin.m5StepCJProg_jp (hO : MeetsContractOn DV m5Ops X.O)
     (hPre : ∀ op x, m5Ops op → GroupPre DV op x → X.Pre op x)
     -- the parent
-    (hIP : HInstValid DV
-      (((xyP, (wP, (σP, (NP, gsP, dP)))), (n₀, (nP, some LP))) : HInstData D))
+    (hIP : HInstValid DV (((xyP, (wP, (σP, (NP, gsP, dP)))), (n₀, (nP, some LP))) : HInstData D))
     {hBP : IsInvariant (GensData.denote NP gsP) (baseSet nP NP)}
     (haltP : alternatingGroup (Fin (NP - nP)) ≤ (baseHom (GensData.denote NP gsP) nP hBP).range)
     {sm : ℕ → ℕ}
-    (hsubP : HSubSolves X body DV sub
-      (fun J => SizeChild (max sIn (supTo sm (wP.1.length / 2)))
+    (hsubP : HSubSolves X body DV sub (fun J => SizeChild (max sIn (supTo sm (wP.1.length / 2)))
         (((xyP, (wP, (σP, (NP, gsP, dP)))), (n₀, (nP, some LP))) : HInstData D) J ∧
         StepChild wP.1.length (NP - nP) (J.winSize, J.baseOpt)) C s)
     -- the restricted instance
-    (hG' : X.O.run GroupOp.generate ((rbPts nP NP wP).length, rbGens nP NP wP gsP) =
-      (N, gs, d))
+    (hG' : X.O.run GroupOp.generate ((rbPts nP NP wP).length, rbGens nP NP wP gsP) = (N, gs, d))
     (hxy : xy = (StrData.restrictTo (rbPts nP NP wP) xyP.1,
       StrData.restrictComp (rbPts nP NP wP) xyP.2 σP))
     (hw : w = WinData.ofPoints N (List.range wP.1.length)) (hn : n = wP.1.length)
@@ -3701,8 +3159,7 @@ theorem RunsWithin.m5StepCJProg_jp (hO : MeetsContractOn DV m5Ops X.O)
       (X.O.run GroupOp.generate (N - n, gs.map (baseD n N))) ≤ β.BgP)
     (hBmem : ∀ g : PermData, g.Valid (N - n) → X.B.call GroupOp.mem (pModel X.O n (N, gs, d), g)
       (X.O.run GroupOp.mem (pModel X.O n (N, gs, d), g)) ≤ β.Bmem)
-    (hBkA : X.B.call GroupOp.kernel ((N, gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤
-      β.BkA)
+    (hBkA : X.B.call GroupOp.kernel ((N, gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤ β.BkA)
     (hBlA : ∀ π : PermData, X.B.call GroupOp.lift ((N, gs, d), (baseWin n N, π))
       (liftModel X.O n (N, gs, d) π) ≤ β.BlA)
     (hBg : ∀ M ≤ N - n, ∀ gs' : GensData, GensData.AllValid M gs' → gs'.length ≤ sIn →
@@ -3716,246 +3173,174 @@ theorem RunsWithin.m5StepCJProg_jp (hO : MeetsContractOn DV m5Ops X.O)
     (hBF : ∀ gs' : GensData, GensData.AllValid N gs' → gs'.length ≤ 2 * sIn →
       GensData.denote N gs' ≤ GensData.denote N gs →
         X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.BF)
-    (hBk3 : X.B.call GroupOp.kernel ((N, gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤
-      β.Bk3)
+    (hBk3 : X.B.call GroupOp.kernel ((N, gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤ β.Bk3)
     (hBo3 : X.B.call GroupOp.orbits (kerModel X.O n (N, gs, d), w)
       (krOrbits X.O n (N, gs, d) w) ≤ β.Bo3)
     (hBcr3 : X.B.call GroupOp.cosetReps ((N, gs, d), kerModel X.O n (N, gs, d))
       (kerReps X.O n (N, gs, d)) ≤ β.Bcr3)
-    (hB3 : ∀ hs : GensData, GensData.AllValid N hs →
-      hs.length ≤ (kerReps X.O n (N, gs, d)).length *
-        (max s (kerModel X.O n (N, gs, d)).2.1.length + 1) →
-      GensData.denote N hs ≤ GensData.denote N gs →
-      X.B.call GroupOp.generate (N, hs) (X.O.run GroupOp.generate (N, hs)) ≤ β.Bgen3)
+    (hB3 : ∀ hs : GensData, GensData.AllValid N hs → hs.length ≤ (kerReps X.O n (N, gs, d)).length
+      * (max s (kerModel X.O n (N, gs, d)).2.1.length + 1) → GensData.denote N hs ≤
+      GensData.denote N gs → X.B.call GroupOp.generate (N, hs) (X.O.run GroupOp.generate (N, hs))
+      ≤ β.Bgen3)
     -- Case 1
-    (hBox : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      X.B.call GroupOp.orbits ((N, fs, e), baseWin n N)
-        (Giant.baseOrbits X.O n N (N, fs, e)) ≤ β.Box)
-    (hBoy : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e →
-      X.B.call GroupOp.orbits ((N, fs, e), baseWin n N)
-        (Giant.baseOrbits X.O n N (N, fs, e)) ≤ β.Boy)
-    (hBg1₁ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → X.B.call GroupOp.generate
-      (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-        (partGensD (N - n) (Giant.orbitPartModel X.O n N (N, fs, e))))).map
-        (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-      (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-        (partGensD (N - n) (Giant.orbitPartModel X.O n N (N, fs, e)))))) ≤ β.Bg1₁)
-    (hD₁ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      ∀ gs' d' O', RDSet DV n N gs w L (Giant.g1Model X.O n (N, gs, d) (partOps (N - n))
-        (Giant.orbitPartModel X.O n N (N, fs, e))).2.1 sIn gs' d' O' →
-      RDOrbit X body DV n N w L st sIn Bd gs' d' O')
+    (hBox : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N - n))),
+      IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → X.B.call GroupOp.orbits ((N, fs, e),
+      baseWin n N) (Giant.baseOrbits X.O n N (N, fs, e)) ≤ β.Box)
+    (hBoy : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N - n))),
+      IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → X.B.call GroupOp.orbits ((N, fs, e),
+      baseWin n N) (Giant.baseOrbits X.O n N (N, fs, e)) ≤ β.Boy)
+    (hBg1₁ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N -
+      n))), IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → X.B.call GroupOp.generate (N,
+      (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (partGensD (N - n) (Giant.orbitPartModel
+      X.O n N (N, fs, e))))).map (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
+      (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (partGensD (N
+      - n) (Giant.orbitPartModel X.O n N (N, fs, e)))))) ≤ β.Bg1₁)
+    (hD₁ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N - n))),
+      IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ gs' d' O', RDSet DV n N gs w L
+      (Giant.g1Model X.O n (N, gs, d) (partOps (N - n)) (Giant.orbitPartModel X.O n N (N, fs,
+      e))).2.1 sIn gs' d' O' → RDOrbit X body DV n N w L st sIn Bd gs' d' O')
     -- Case 2a
-    (hBg1₂ₐ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → X.B.call GroupOp.generate
-      (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-        ((setOps (N - n)).gens (m5Cs X.O n N (N, fs, e)).2))).map
-        (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-      (Giant.g1Model X.O n (N, gs, d) (setOps (N - n)) (m5Cs X.O n N (N, fs, e)).2) ≤
-        β.Bg1₂ₐ)
+    (hBg1₂ₐ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N -
+      n))), IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → X.B.call GroupOp.generate (N,
+      (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) ((setOps (N - n)).gens (m5Cs X.O n N (N,
+      fs, e)).2))).map (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
+      (Giant.g1Model X.O n (N, gs, d) (setOps (N - n)) (m5Cs X.O n N (N, fs, e)).2) ≤ β.Bg1₂ₐ)
     (hBgen₂ₐ : ∀ gs' : GensData, GensData.AllValid N gs' → gs'.length ≤ sIn + 1 →
       GensData.denote N gs' ≤ GensData.denote N gs →
       X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₂ₐ)
     (hBpb : ∀ gs', GensData.AllValid N gs' →
       gs'.length ≤ (sIn + 1) * (sIn + 1) + sIn + sIn → GensData.denote N gs' ≤ G₀ →
       X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bpb)
-    (hBgm : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote),
-      Giant.PbSubP DV G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') →
-      X.B.call GroupOp.generate (w'.1.length, GensData.restrictTo (WinData.pos N w') w'.1 gs')
-        (X.O.run GroupOp.generate
-          (w'.1.length, GensData.restrictTo (WinData.pos N w') w'.1 gs')) ≤ β.Bgm)
-    (hBlift : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote),
-      Giant.PbSubP DV G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') → ∀ π' : PermData,
-      X.B.call GroupOp.lift ((N, gs', d'), (w', π'))
-        (X.O.run GroupOp.lift ((N, gs', d'), (w', π'))) ≤ β.Blift)
-    (hBker : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote),
-      Giant.PbSubP DV G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') →
-      X.B.call GroupOp.kernel ((N, gs', d'), w') (X.O.run GroupOp.kernel ((N, gs', d'), w')) ≤
-        β.Bker)
+    (hBgm : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote), Giant.PbSubP DV G₀
+      xy w.1.length sIn (xy, w', σ', N, gs', d') → X.B.call GroupOp.generate (w'.1.length,
+      GensData.restrictTo (WinData.pos N w') w'.1 gs') (X.O.run GroupOp.generate (w'.1.length,
+      GensData.restrictTo (WinData.pos N w') w'.1 gs')) ≤ β.Bgm)
+    (hBlift : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote), Giant.PbSubP DV
+      G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') → ∀ π' : PermData, X.B.call GroupOp.lift ((N,
+      gs', d'), (w', π')) (X.O.run GroupOp.lift ((N, gs', d'), (w', π'))) ≤ β.Blift)
+    (hBker : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote), Giant.PbSubP DV G₀
+      xy w.1.length sIn (xy, w', σ', N, gs', d') → X.B.call GroupOp.kernel ((N, gs', d'), w')
+      (X.O.run GroupOp.kernel ((N, gs', d'), w')) ≤ β.Bker)
     (hsK : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote),
       Giant.PbSubP DV G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') →
       (X.O.run GroupOp.kernel ((N, gs', d'), w')).2.1.length ≤ β.sK)
-    (hBgn : ∀ hs : GensData, GensData.AllValid N hs → hs.length ≤ β.sK + s →
-      GensData.denote N hs ≤ G₀ →
-      X.B.call GroupOp.generate (N, hs) (X.O.run GroupOp.generate (N, hs)) ≤ β.Bgn)
+    (hBgn : ∀ hs : GensData, GensData.AllValid N hs → hs.length ≤ β.sK + s → GensData.denote N hs
+      ≤ G₀ → X.B.call GroupOp.generate (N, hs) (X.O.run GroupOp.generate (N, hs)) ≤ β.Bgn)
     -- Case 2b
-    (hBg1₂ᵦ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      (m5Cs X.O n N (N, fs, e)).1 = 2 → m5IsA X.O n N (N, fs, e) = false → ∀ X₀ : SoJTree.OutD,
-      m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some X₀ → X₀.1 ≠ 2 →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀)))) ≤ β.Bg1₂ᵦ)
-    (hBgen₂ᵦ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → ∀ gs' : GensData,
-      GensData.AllValid N gs' →
-      gs'.length ≤ Case2b.c2bR N n (m5Cs X.O n N (N, fs, e)).2.length
-        (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1)
-        (Case2b.sojZ (N - n)) * (sIn + 1) →
-      GensData.denote N gs' ≤ GensData.denote N gs →
-      X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₂ᵦ)
-    (hD₂ᵦ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀,
-      m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some X₀ →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (Case2b.outOps (N - n)) X₀).2.1 sIn gs' d' O' →
-      RDOrbit X body DV n N w L st sIn Bd gs' d' O')
+    (hBg1₂ᵦ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N -
+      n))), IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → (m5Cs X.O n N (N, fs, e)).1 = 2
+      → m5IsA X.O n N (N, fs, e) = false → ∀ X₀ : SoJTree.OutD, m5Leaf2b X.O N n (N, fs, e) (m5Cs
+      X.O n N (N, fs, e)).2 = some X₀ → X₀.1 ≠ 2 → X.B.call GroupOp.generate (N, (stabInPL
+      (flagsModel X.O (pModel X.O n (N, gs, d)) (Case2b.outGensD (N - n) X₀))).map (liftModel X.O
+      n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1) (preModel X.O n (N, gs, d) (stabInPL
+      (flagsModel X.O (pModel X.O n (N, gs, d)) (Case2b.outGensD (N - n) X₀)))) ≤ β.Bg1₂ᵦ)
+    (hBgen₂ᵦ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N -
+      n))), IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → ∀ gs' : GensData,
+      GensData.AllValid N gs' → gs'.length ≤ Case2b.c2bR N n (m5Cs X.O n N (N, fs, e)).2.length
+      (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) (Case2b.sojZ (N - n)) *
+      (sIn + 1) → GensData.denote N gs' ≤ GensData.denote N gs → X.B.call GroupOp.generate (N,
+      gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₂ᵦ)
+    (hD₂ᵦ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N - n))),
+      IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀, m5Leaf2b X.O N n (N, fs, e)
+      (m5Cs X.O n N (N, fs, e)).2 = some X₀ → ∀ gs' d' O', RDSet DV n N gs w L (Giant.g1Model X.O
+      n (N, gs, d) (Case2b.outOps (N - n)) X₀).2.1 sIn gs' d' O' → RDOrbit X body DV n N w L st
+      sIn Bd gs' d' O')
     -- Case 3
-    (hBg1₃ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      (m5Cs X.O n N (N, fs, e)).1 ≠ 1 → (m5Cs X.O n N (N, fs, e)).1 ≠ 2 → ∀ X₀ : SoJTree.OutD,
-      Case3.C3First φ (strOn hC.le (xy.1.denote N)) (N - n) k
-        (fixPtsD (m5Os X.O n N (N, fs, e))) X₀ → X₀.1 ≠ 2 →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀)))) ≤ β.Bg1₃)
-    (hBgen₃ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → ∀ gs' : GensData,
-      GensData.AllValid N gs' →
-      gs'.length ≤ Case3.c3R k (fixPtsD (m5Os X.O n N (N, fs, e))).length
-        (Case2b.sojZ (N - n)) * (sIn + 1) →
-      GensData.denote N gs' ≤ GensData.denote N gs →
-      X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₃)
-    (hD₃ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀,
-      Case3.C3First φ (strOn hC.le (xy.1.denote N)) (N - n) k
-        (fixPtsD (m5Os X.O n N (N, fs, e))) X₀ →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (Case2b.outOps (N - n)) X₀).2.1 sIn gs' d' O' →
+    (hBg1₃ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N -
+      n))), IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → (m5Cs X.O n N (N, fs, e)).1 ≠ 1
+      → (m5Cs X.O n N (N, fs, e)).1 ≠ 2 → ∀ X₀ : SoJTree.OutD, Case3.C3First φ (strOn hC.le
+      (xy.1.denote N)) (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e))) X₀ → X₀.1 ≠ 2 → X.B.call
+      GroupOp.generate (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (Case2b.outGensD (N
+      - n) X₀))).map (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1) (preModel
+      X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (Case2b.outGensD (N -
+      n) X₀)))) ≤ β.Bg1₃)
+    (hBgen₃ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N -
+      n))), IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → ∀ gs' : GensData,
+      GensData.AllValid N gs' → gs'.length ≤ Case3.c3R k (fixPtsD (m5Os X.O n N (N, fs,
+      e))).length (Case2b.sojZ (N - n)) * (sIn + 1) → GensData.denote N gs' ≤ GensData.denote N gs
+      → X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₃)
+    (hD₃ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N - n))),
+      IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀, Case3.C3First φ (strOn hC.le
+      (xy.1.denote N)) (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e))) X₀ → ∀ gs' d' O', RDSet DV n
+      N gs w L (Giant.g1Model X.O n (N, gs, d) (Case2b.outOps (N - n)) X₀).2.1 sIn gs' d' O' →
       RDOrbit X body DV n N w L st sIn Bd gs' d' O')
         -- the coloured Johnson routes
     {uB Bg1J₂ Bg1J₃ : ℕ} (hLgJ : max (NP - nP) uB.factorial * (sIn + 1) ≤ Lg)
-    (hBg1J₂ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      (m5Cs X.O n N (N, fs, e)).1 = 2 → m5IsA X.O n N (N, fs, e) = false →
-      ∀ X₀ : SoJTree.OutD,
-      m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some X₀ → X₀.1 = 2 →
-      CJFacts (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-          (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀) →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (cjohnGensD (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-            (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀)))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (cjohnGensD (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-            (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀))))) ≤
-        Bg1J₂)
-    (hLY₂ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e →
-      Case2b.c2bR N n (m5Cs X.O n N (N, fs, e)).2.length
-      (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1)
-      (Case2b.sojZ (N - n)) * (sIn + 1) ≤ Lg)
-    (hDJ₂ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      (m5Cs X.O n N (N, fs, e)).1 = 2 → m5IsA X.O n N (N, fs, e) = false →
-      ∀ X₀, m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some X₀ → X₀.1 = 2 →
-      CJFacts (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-          (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀) →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-            (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀)).2.1 sIn
-          gs' d' O' →
-      RDOrbit X body DV n N w L (2, cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-        (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀) sIn Bd gs' d' O')
-    (hu₂ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      (m5Cs X.O n N (N, fs, e)).1 = 2 → m5IsA X.O n N (N, fs, e) = false →
-      ∀ X₀, m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some X₀ → X₀.1 = 2 →
-      CJFacts (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-          (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀) →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-            (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀)).2.1 sIn
-          gs' d' O' →
-      ((labJUD X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2 L O').getD
-        (O'.headD 0) []).length ≤ uB)
-    (hBg1J₃ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      (m5Cs X.O n N (N, fs, e)).1 ≠ 1 → (m5Cs X.O n N (N, fs, e)).1 ≠ 2 →
-      ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N))
-        (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fs, e))).length
-        (fixPtsD (m5Os X.O n N (N, fs, e))) (fixPtsD (m5Os X.O n N (N, fs, e))) cXX →
-      Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-        (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) = some X₀ → X₀.1 = 2 →
-      CJFacts (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-          (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀) →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (cjohnGensD (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-            (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀)))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (cjohnGensD (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-            (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀))))) ≤ Bg1J₃)
-    (hLY₃ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e →
-      Case3.c3R k (fixPtsD (m5Os X.O n N (N, fs, e))).length (Case2b.sojZ (N - n)) *
-      (sIn + 1) ≤ Lg)
-    (hDJ₃ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      (m5Cs X.O n N (N, fs, e)).1 ≠ 1 → (m5Cs X.O n N (N, fs, e)).1 ≠ 2 →
-      ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N))
-        (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fs, e))).length
-        (fixPtsD (m5Os X.O n N (N, fs, e))) (fixPtsD (m5Os X.O n N (N, fs, e))) cXX →
-      Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-        (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) = some X₀ → X₀.1 = 2 →
-      CJFacts (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-          (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀) →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-            (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀)).2.1 sIn
-          gs' d' O' →
-      RDOrbit X body DV n N w L (2, cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-        (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀) sIn Bd gs' d' O')
-    (hu₃ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      (m5Cs X.O n N (N, fs, e)).1 ≠ 1 → (m5Cs X.O n N (N, fs, e)).1 ≠ 2 →
-      ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N))
-        (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fs, e))).length
-        (fixPtsD (m5Os X.O n N (N, fs, e))) (fixPtsD (m5Os X.O n N (N, fs, e))) cXX →
-      Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-        (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) = some X₀ → X₀.1 = 2 →
-      CJFacts (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-          (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀) →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-            (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀)).2.1 sIn
-          gs' d' O' →
-      ((labJUD X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2 L O').getD
-        (O'.headD 0) []).length ≤ uB)
+    (hBg1J₂ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N -
+      n))), IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → (m5Cs X.O n N (N, fs, e)).1 = 2
+      → m5IsA X.O n N (N, fs, e) = false → ∀ X₀ : SoJTree.OutD, m5Leaf2b X.O N n (N, fs, e) (m5Cs
+      X.O n N (N, fs, e)).2 = some X₀ → X₀.1 = 2 → CJFacts (N - n) (cjFirst2bD N n (m5Cs X.O n N
+      (N, fs, e)).2 (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀) →
+      X.B.call GroupOp.generate (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
+      (cjohnGensD (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2 (Case2b.degD X.O N n (N, fs,
+      e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀)))).map (liftModel X.O n (N, gs, d)) ++ (kerModel X.O
+      n (N, gs, d)).2.1) (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N,
+      gs, d)) (cjohnGensD (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2 (Case2b.degD X.O N n
+      (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀))))) ≤ Bg1J₂)
+    (hLY₂ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N - n))),
+      IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → Case2b.c2bR N n (m5Cs X.O n N (N, fs,
+      e)).2.length (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) (Case2b.sojZ
+      (N - n)) * (sIn + 1) ≤ Lg)
+    (hDJ₂ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N - n))),
+      IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → (m5Cs X.O n N (N, fs, e)).1 = 2 →
+      m5IsA X.O n N (N, fs, e) = false → ∀ X₀, m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs,
+      e)).2 = some X₀ → X₀.1 = 2 → CJFacts (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
+      (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀) → ∀ gs' d' O', RDSet DV
+      n N gs w L (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n)) (cjFirst2bD N n (m5Cs X.O n N
+      (N, fs, e)).2 (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀)).2.1 sIn
+      gs' d' O' → RDOrbit X body DV n N w L (2, cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
+      (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀) sIn Bd gs' d' O')
+    (hu₂ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N - n))),
+      IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → (m5Cs X.O n N (N, fs, e)).1 = 2 →
+      m5IsA X.O n N (N, fs, e) = false → ∀ X₀, m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs,
+      e)).2 = some X₀ → X₀.1 = 2 → CJFacts (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
+      (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀) → ∀ gs' d' O', RDSet DV
+      n N gs w L (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n)) (cjFirst2bD N n (m5Cs X.O n N
+      (N, fs, e)).2 (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀)).2.1 sIn
+      gs' d' O' → ((labJUD X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2 L O').getD
+      (O'.headD 0) []).length ≤ uB)
+    (hBg1J₃ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N -
+      n))), IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → (m5Cs X.O n N (N, fs, e)).1 ≠ 1
+      → (m5Cs X.O n N (N, fs, e)).1 ≠ 2 → ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N))
+      (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fs, e))).length (fixPtsD (m5Os
+      X.O n N (N, fs, e))) (fixPtsD (m5Os X.O n N (N, fs, e))) cXX → Case3.firstStructD (N - n) k
+      (fixPtsD (m5Os X.O n N (N, fs, e))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs,
+      e))).length) = some X₀ → X₀.1 = 2 → CJFacts (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O
+      n N (N, fs, e))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀) →
+      X.B.call GroupOp.generate (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
+      (cjohnGensD (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e))) (Case3.colXD
+      cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀)))).map (liftModel X.O n (N, gs, d)) ++
+      (kerModel X.O n (N, gs, d)).2.1) (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O
+      (pModel X.O n (N, gs, d)) (cjohnGensD (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N
+      (N, fs, e))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀))))) ≤ Bg1J₃)
+    (hLY₃ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N - n))),
+      IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → Case3.c3R k (fixPtsD (m5Os X.O n N (N,
+      fs, e))).length (Case2b.sojZ (N - n)) * (sIn + 1) ≤ Lg)
+    (hDJ₃ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N - n))),
+      IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → (m5Cs X.O n N (N, fs, e)).1 ≠ 1 →
+      (m5Cs X.O n N (N, fs, e)).1 ≠ 2 → ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N))
+      (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fs, e))).length (fixPtsD (m5Os
+      X.O n N (N, fs, e))) (fixPtsD (m5Os X.O n N (N, fs, e))) cXX → Case3.firstStructD (N - n) k
+      (fixPtsD (m5Os X.O n N (N, fs, e))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs,
+      e))).length) = some X₀ → X₀.1 = 2 → CJFacts (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O
+      n N (N, fs, e))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀) → ∀ gs'
+      d' O', RDSet DV n N gs w L (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n)) (cjFirst3D (N
+      - n) k (fixPtsD (m5Os X.O n N (N, fs, e))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs,
+      e))).length) X₀)).2.1 sIn gs' d' O' → RDOrbit X body DV n N w L (2, cjFirst3D (N - n) k
+      (fixPtsD (m5Os X.O n N (N, fs, e))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs,
+      e))).length) X₀) sIn Bd gs' d' O')
+    (hu₃ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N - n))),
+      IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → (m5Cs X.O n N (N, fs, e)).1 ≠ 1 →
+      (m5Cs X.O n N (N, fs, e)).1 ≠ 2 → ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N))
+      (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fs, e))).length (fixPtsD (m5Os
+      X.O n N (N, fs, e))) (fixPtsD (m5Os X.O n N (N, fs, e))) cXX → Case3.firstStructD (N - n) k
+      (fixPtsD (m5Os X.O n N (N, fs, e))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs,
+      e))).length) = some X₀ → X₀.1 = 2 → CJFacts (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O
+      n N (N, fs, e))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀) → ∀ gs'
+      d' O', RDSet DV n N gs w L (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n)) (cjFirst3D (N
+      - n) k (fixPtsD (m5Os X.O n N (N, fs, e))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs,
+      e))).length) X₀)).2.1 sIn gs' d' O' → ((labJUD X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1)
+      X₀.2.2.2.2.2 L O').getD (O'.headD 0) []).length ≤ uB)
     -- the restriction's charges
     {sKR BgmR BliftR BkerR BgnR : ℕ}
     (hBgmR : X.B.call GroupOp.generate ((rbPts nP NP wP).length, rbGens nP NP wP gsP)
@@ -3968,28 +3353,22 @@ theorem RunsWithin.m5StepCJProg_jp (hO : MeetsContractOn DV m5Ops X.O)
     (hBgnR : ∀ hs : GensData, GensData.AllValid NP hs → hs.length ≤ sKR + sIn →
       GensData.denote NP hs ≤ GensData.denote NP gsP →
       X.B.call GroupOp.generate (NP, hs) (X.O.run GroupOp.generate (NP, hs)) ≤ BgnR) :
-    ∃ (fxs fys : GensData) (ex ey : D.denote) (ans : AnswerData D) (ch : List (ℕ × Option ℕ)),
-      (∃ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N - n))),
-        IsPhi hC φ ∧ M5Full DV hC φ k sIn xy.1 fxs ex ∧ M5Full DV hC φ k sIn xy.2 fys ey) ∧
-      RunsWithin X body (Main.m5StepCJProg sub
-          (((xyP, (wP, (σP, (NP, gsP, dP)))), (n₀, (nP, some LP))) : HInstData D) LP k st) ans
-        (rbCost NP wP.1.length (NP - nP) gsP.length
-          ((ch.map fun x => C x.1 x.2).sum + 2 * certCount N n k * C (n / k) none +
-            m5CKCJ X.O n N k (N, fxs, ex) (N, fys, ey) * C (n / k) none +
-            m5CH X.O n N sIn w.1.length (N, fxs, ex) (N, fys, ey) * C (w.1.length / 2) none +
-            m5CoreWorkCJ X.O n N k s sIn Bgen Blift Bo Bk Bcr Bd (N, gs, d) (N, fxs, ex)
-              (N, fys, ey) w.1.length β B.Bstab B.Btr B.Borb Bk'.Bgen Bk'.Borb Bk'.Bstab
-              (fun M => (Bm M).Borb) (fun M => (Bm M).Bstab) (fun M => (Bm M).Btr)
-              uB Bg1J₂ Bg1J₃)
-          sIn sKR BgmR BliftR BkerR BgnR) ∧
-      AnsOK DV NP (wP.denote NP) (PermData.denote NP σP) (GensData.denote NP gsP)
-        (xyP.1.denote NP) (xyP.2.denote NP) ans ∧
-      (∀ sGen, (∀ hs, GensData.AllValid NP hs →
-          GensData.denote NP hs ≤ GensData.denote NP gsP →
-          (X.O.run GroupOp.generate (NP, hs)).2.1.length ≤ sGen) →
-        ∀ c : CosetData D, ans = some c → c.2.gens.length ≤ sGen) ∧
-      ChildList wP.1.length (m5CFCJ X.O n N k (N, fxs, ex) (N, fys, ey) uB)
-        (StepChild wP.1.length (NP - nP)) ch := by
+    ∃ (fxs fys : GensData) (ex ey : D.denote) (ans : AnswerData D) (ch : List (ℕ × Option ℕ)), (∃
+      (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi
+      hC φ ∧ M5Full DV hC φ k sIn xy.1 fxs ex ∧ M5Full DV hC φ k sIn xy.2 fys ey) ∧ RunsWithin X
+      body (Main.m5StepCJProg sub (((xyP, (wP, (σP, (NP, gsP, dP)))), (n₀, (nP, some LP))) :
+      HInstData D) LP k st) ans (rbCost NP wP.1.length (NP - nP) gsP.length ((ch.map fun x => C
+      x.1 x.2).sum + 2 * certCount N n k * C (n / k) none + m5CKCJ X.O n N k (N, fxs, ex) (N, fys,
+      ey) * C (n / k) none + m5CH X.O n N sIn w.1.length (N, fxs, ex) (N, fys, ey) * C (w.1.length
+      / 2) none + m5CoreWorkCJ X.O n N k s sIn Bgen Blift Bo Bk Bcr Bd (N, gs, d) (N, fxs, ex) (N,
+      fys, ey) w.1.length β B.Bstab B.Btr B.Borb Bk'.Bgen Bk'.Borb Bk'.Bstab (fun M => (Bm
+      M).Borb) (fun M => (Bm M).Bstab) (fun M => (Bm M).Btr) uB Bg1J₂ Bg1J₃) sIn sKR BgmR BliftR
+      BkerR BgnR) ∧ AnsOK DV NP (wP.denote NP) (PermData.denote NP σP) (GensData.denote NP gsP)
+      (xyP.1.denote NP) (xyP.2.denote NP) ans ∧ (∀ sGen, (∀ hs, GensData.AllValid NP hs →
+      GensData.denote NP hs ≤ GensData.denote NP gsP → (X.O.run GroupOp.generate (NP,
+      hs)).2.1.length ≤ sGen) → ∀ c : CosetData D, ans = some c → c.2.gens.length ≤ sGen) ∧
+      ChildList wP.1.length (m5CFCJ X.O n N k (N, fxs, ex) (N, fys, ey) uB) (StepChild wP.1.length
+      (NP - nP)) ch := by
   subst hxy hw hn hL
   -- the parent's facts
   obtain ⟨⟨hwP, hσP, hgvP, hWP⟩, hleP, hBP', hwinP, -, -⟩ := id hIP
@@ -4020,12 +3399,10 @@ theorem RunsWithin.m5StepCJProg_jp (hO : MeetsContractOn DV m5Ops X.O)
       (restrictHom hU (WinData.reindex hUv)).range := hden0.trans hg'den
   have hm : (rbPts nP NP wP).length - wP.1.length = NP - nP := by omega
   -- the restricted instance
-  have hIeq : rbHInst X.O xyP wP σP NP gsP n₀ nP LP =
-      ((((StrData.restrictTo (rbPts nP NP wP) xyP.1,
-          StrData.restrictComp (rbPts nP NP wP) xyP.2 σP),
-        (WinData.ofPoints (rbPts nP NP wP).length (List.range wP.1.length),
-          (PermData.one (rbPts nP NP wP).length, ((rbPts nP NP wP).length, gs, d)))),
-        (n₀, (wP.1.length, some (rbLabels wP LP)))) : HInstData D) := by
+  have hIeq : rbHInst X.O xyP wP σP NP gsP n₀ nP LP = ((((StrData.restrictTo (rbPts nP NP wP)
+      xyP.1, StrData.restrictComp (rbPts nP NP wP) xyP.2 σP), (WinData.ofPoints (rbPts nP NP
+      wP).length (List.range wP.1.length), (PermData.one (rbPts nP NP wP).length, ((rbPts nP NP
+      wP).length, gs, d)))), (n₀, (wP.1.length, some (rbLabels wP LP)))) : HInstData D) := by
     simp only [rbHInst]
     rw [hG']
   have hI' := rbHInst_valid (hB := hBP) hOg hIP haltP (by omega)
@@ -4033,24 +3410,21 @@ theorem RunsWithin.m5StepCJProg_jp (hO : MeetsContractOn DV m5Ops X.O)
   have hC : CertSetting (GensData.denote (rbPts nP NP wP).length gs) wP.1.length :=
     ⟨hI'.le, hI'.base_inv, hI'.faithful⟩
   obtain ⟨φ, hφ⟩ := exists_phi hC
-  have halt' : alternatingGroup (Fin ((rbPts nP NP wP).length - wP.1.length)) ≤
-      (baseHom _ wP.1.length hC.base).range :=
-    m5s_giant hUv hU hwinP hBP' haltP hden hC.base
+  have halt' : alternatingGroup (Fin ((rbPts nP NP wP).length - wP.1.length)) ≤ (baseHom _
+    wP.1.length hC.base).range := m5s_giant hUv hU hwinP hBP' haltP hden hC.base
   have hwS : ∀ u : Fin (rbPts nP NP wP).length, u.val < wP.1.length →
       u ∈ (WinData.ofPoints (rbPts nP NP wP).length (List.range wP.1.length)).denote
         (rbPts nP NP wP).length := fun u hu => List.mem_range.2 hu
   -- the sub-solver of the restricted instance
   have e1 : (WinData.ofPoints (rbPts nP NP wP).length
       (List.range wP.1.length)).1.length = wP.1.length := List.length_range
-  have hsubR := hsubP.mono (Q := fun J => SizeChild (max sIn (supTo sm
-      ((WinData.ofPoints (rbPts nP NP wP).length (List.range wP.1.length)).1.length / 2)))
-      ((((StrData.restrictTo (rbPts nP NP wP) xyP.1, StrData.restrictComp (rbPts nP NP wP)
-        xyP.2 σP),
-        (WinData.ofPoints (rbPts nP NP wP).length (List.range wP.1.length),
-          (PermData.one (rbPts nP NP wP).length, ((rbPts nP NP wP).length, gs, d)))),
-        (n₀, (wP.1.length, some (rbLabels wP LP)))) : HInstData D) J ∧
+  have hsubR := hsubP.mono (Q := fun J => SizeChild (max sIn (supTo sm ((WinData.ofPoints (rbPts
+      nP NP wP).length (List.range wP.1.length)).1.length / 2))) ((((StrData.restrictTo (rbPts nP
+      NP wP) xyP.1, StrData.restrictComp (rbPts nP NP wP) xyP.2 σP), (WinData.ofPoints (rbPts nP
+      NP wP).length (List.range wP.1.length), (PermData.one (rbPts nP NP wP).length, ((rbPts nP NP
+      wP).length, gs, d)))), (n₀, (wP.1.length, some (rbLabels wP LP)))) : HInstData D) J ∧
       StepChild (WinData.ofPoints (rbPts nP NP wP).length (List.range wP.1.length)).1.length
-        ((rbPts nP NP wP).length - wP.1.length) (J.winSize, J.baseOpt)) (by
+      ((rbPts nP NP wP).length - wP.1.length) (J.winSize, J.baseOpt)) (by
     rintro J ⟨hS, hSt⟩
     refine ⟨⟨hS.n₀, le_trans hS.n_le hwlen, ?_, by have := hS.gens_le; rwa [e1] at this,
       fun hIL => hS.lab ⟨le_trans hwlen hIL.n_le, fun L' hL' => by
@@ -4066,19 +3440,17 @@ theorem RunsWithin.m5StepCJProg_jp (hO : MeetsContractOn DV m5Ops X.O)
       exact hSt)
   -- M5 on the restricted instance
   obtain ⟨fxs, fys, ex, ey, ans', ch, hFx, hFy, hrun', hok', hg', hch⟩ :=
-    RunsWithin.m5CoreCJProg_jp (X := X) (body := body) (sub := sub) (hC := hC) hO hPre hI' hφ halt'
-      hwS h5 (by omega) (by omega) (by omega) B hgs hGG₀ Bk' hsk Bm hsubR hCmono hs hB
-      (by rw [hm]; exact hLg) hst β hBgP hBmem hBkA hBlA hBg hBgk hBgs hBF hBk3 hBo3 hBcr3 hB3
-      (hBox hC φ hφ) (hBoy hC φ hφ) (hBg1₁ hC φ hφ) (hD₁ hC φ hφ) (hBg1₂ₐ hC φ hφ) hBgen₂ₐ
-      hBpb hBgm hBlift hBker hsK hBgn (hBg1₂ᵦ hC φ hφ) (hBgen₂ᵦ hC φ hφ) (hD₂ᵦ hC φ hφ)
-      (hBg1₃ hC φ hφ) (hBgen₃ hC φ hφ) (hD₃ hC φ hφ) (by rw [hm]; exact hLgJ)
-      (hBg1J₂ hC φ hφ) (hLY₂ hC φ hφ) (hDJ₂ hC φ hφ) (hu₂ hC φ hφ) (hBg1J₃ hC φ hφ)
-      (hLY₃ hC φ hφ) (hDJ₃ hC φ hφ) (hu₃ hC φ hφ)
+    RunsWithin.m5CoreCJProg_jp (X := X) (body := body) (sub := sub) (hC := hC) hO hPre hI' hφ
+    halt' hwS h5 (by omega) (by omega) (by omega) B hgs hGG₀ Bk' hsk Bm hsubR hCmono hs hB (by rw
+    [hm]; exact hLg) hst β hBgP hBmem hBkA hBlA hBg hBgk hBgs hBF hBk3 hBo3 hBcr3 hB3 (hBox hC φ
+    hφ) (hBoy hC φ hφ) (hBg1₁ hC φ hφ) (hD₁ hC φ hφ) (hBg1₂ₐ hC φ hφ) hBgen₂ₐ hBpb hBgm hBlift
+    hBker hsK hBgn (hBg1₂ᵦ hC φ hφ) (hBgen₂ᵦ hC φ hφ) (hD₂ᵦ hC φ hφ) (hBg1₃ hC φ hφ) (hBgen₃ hC φ
+    hφ) (hD₃ hC φ hφ) (by rw [hm]; exact hLgJ) (hBg1J₂ hC φ hφ) (hLY₂ hC φ hφ) (hDJ₂ hC φ hφ) (hu₂
+    hC φ hφ) (hBg1J₃ hC φ hφ) (hLY₃ hC φ hφ) (hDJ₃ hC φ hφ) (hu₃ hC φ hφ)
   -- the restriction around it
-  obtain ⟨ans, hrun, hok, hgen⟩ := RunsWithin.restrictBaseProg (X := X) (body := body)
-    (cont := fun I => Main.m5CoreCJProg sub I k st) hOr hPr hIP (s' := sIn)
-    ⟨ans', by rw [hIeq]; exact hrun', by rw [hIeq]; exact hok', hg'⟩
-    hBgmR hBliftR hBkerR hsKR hBgnR
+  obtain ⟨ans, hrun, hok, hgen⟩ := RunsWithin.restrictBaseProg (X := X) (body := body) (cont :=
+    fun I => Main.m5CoreCJProg sub I k st) hOr hPr hIP (s' := sIn) ⟨ans', by rw [hIeq]; exact
+    hrun', by rw [hIeq]; exact hok', hg'⟩ hBgmR hBliftR hBkerR hsKR hBgnR
   refine ⟨fxs, fys, ex, ey, ans, ch, ⟨hC, φ, hφ, hFx, hFy⟩, hrun, hok, hgen, ?_⟩
   rw [e1, hm] at hch
   exact hch
@@ -4088,18 +3460,15 @@ leaf. -/
 theorem RunsWithin.m5StepCJProg (hO : MeetsContractOn DV m5Ops X.O)
     (hPre : ∀ op x, m5Ops op → GroupPre DV op x → X.Pre op x)
     -- the parent
-    (hIP : HInstValid DV
-      (((xyP, (wP, (σP, (NP, gsP, dP)))), (n₀, (nP, some LP))) : HInstData D))
+    (hIP : HInstValid DV (((xyP, (wP, (σP, (NP, gsP, dP)))), (n₀, (nP, some LP))) : HInstData D))
     {hBP : IsInvariant (GensData.denote NP gsP) (baseSet nP NP)}
     (haltP : alternatingGroup (Fin (NP - nP)) ≤ (baseHom (GensData.denote NP gsP) nP hBP).range)
     {sm : ℕ → ℕ}
-    (hsubP : HSubSolves X body DV sub
-      (fun J => SizeChild (max sIn (supTo sm (wP.1.length / 2)))
+    (hsubP : HSubSolves X body DV sub (fun J => SizeChild (max sIn (supTo sm (wP.1.length / 2)))
         (((xyP, (wP, (σP, (NP, gsP, dP)))), (n₀, (nP, some LP))) : HInstData D) J ∧
         StepChild wP.1.length (NP - nP) (J.winSize, J.baseOpt)) C s)
     -- the restricted instance
-    (hG' : X.O.run GroupOp.generate ((rbPts nP NP wP).length, rbGens nP NP wP gsP) =
-      (N, gs, d))
+    (hG' : X.O.run GroupOp.generate ((rbPts nP NP wP).length, rbGens nP NP wP gsP) = (N, gs, d))
     (hxy : xy = (StrData.restrictTo (rbPts nP NP wP) xyP.1,
       StrData.restrictComp (rbPts nP NP wP) xyP.2 σP))
     (hw : w = WinData.ofPoints N (List.range wP.1.length)) (hn : n = wP.1.length)
@@ -4118,8 +3487,7 @@ theorem RunsWithin.m5StepCJProg (hO : MeetsContractOn DV m5Ops X.O)
       (X.O.run GroupOp.generate (N - n, gs.map (baseD n N))) ≤ β.BgP)
     (hBmem : ∀ g : PermData, g.Valid (N - n) → X.B.call GroupOp.mem (pModel X.O n (N, gs, d), g)
       (X.O.run GroupOp.mem (pModel X.O n (N, gs, d), g)) ≤ β.Bmem)
-    (hBkA : X.B.call GroupOp.kernel ((N, gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤
-      β.BkA)
+    (hBkA : X.B.call GroupOp.kernel ((N, gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤ β.BkA)
     (hBlA : ∀ π : PermData, X.B.call GroupOp.lift ((N, gs, d), (baseWin n N, π))
       (liftModel X.O n (N, gs, d) π) ≤ β.BlA)
     (hBg : ∀ M ≤ N - n, ∀ gs' : GensData, GensData.AllValid M gs' → gs'.length ≤ sIn →
@@ -4133,226 +3501,160 @@ theorem RunsWithin.m5StepCJProg (hO : MeetsContractOn DV m5Ops X.O)
     (hBF : ∀ gs' : GensData, GensData.AllValid N gs' → gs'.length ≤ 2 * sIn →
       GensData.denote N gs' ≤ GensData.denote N gs →
         X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.BF)
-    (hBk3 : X.B.call GroupOp.kernel ((N, gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤
-      β.Bk3)
+    (hBk3 : X.B.call GroupOp.kernel ((N, gs, d), baseWin n N) (kerModel X.O n (N, gs, d)) ≤ β.Bk3)
     (hBo3 : X.B.call GroupOp.orbits (kerModel X.O n (N, gs, d), w)
       (krOrbits X.O n (N, gs, d) w) ≤ β.Bo3)
     (hBcr3 : X.B.call GroupOp.cosetReps ((N, gs, d), kerModel X.O n (N, gs, d))
       (kerReps X.O n (N, gs, d)) ≤ β.Bcr3)
-    (hB3 : ∀ hs : GensData, GensData.AllValid N hs →
-      hs.length ≤ (kerReps X.O n (N, gs, d)).length *
-        (max s (kerModel X.O n (N, gs, d)).2.1.length + 1) →
-      GensData.denote N hs ≤ GensData.denote N gs →
-      X.B.call GroupOp.generate (N, hs) (X.O.run GroupOp.generate (N, hs)) ≤ β.Bgen3)
+    (hB3 : ∀ hs : GensData, GensData.AllValid N hs → hs.length ≤ (kerReps X.O n (N, gs, d)).length
+      * (max s (kerModel X.O n (N, gs, d)).2.1.length + 1) → GensData.denote N hs ≤
+      GensData.denote N gs → X.B.call GroupOp.generate (N, hs) (X.O.run GroupOp.generate (N, hs))
+      ≤ β.Bgen3)
     -- Case 1
-    (hBox : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      X.B.call GroupOp.orbits ((N, fs, e), baseWin n N)
-        (Giant.baseOrbits X.O n N (N, fs, e)) ≤ β.Box)
-    (hBoy : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e →
-      X.B.call GroupOp.orbits ((N, fs, e), baseWin n N)
-        (Giant.baseOrbits X.O n N (N, fs, e)) ≤ β.Boy)
-    (hBg1₁ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → X.B.call GroupOp.generate
-      (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-        (partGensD (N - n) (Giant.orbitPartModel X.O n N (N, fs, e))))).map
-        (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-      (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-        (partGensD (N - n) (Giant.orbitPartModel X.O n N (N, fs, e)))))) ≤ β.Bg1₁)
-    (hD₁ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      ∀ gs' d' O', RDSet DV n N gs w L (Giant.g1Model X.O n (N, gs, d) (partOps (N - n))
-        (Giant.orbitPartModel X.O n N (N, fs, e))).2.1 sIn gs' d' O' →
-      RDOrbit X body DV n N w L st sIn Bd gs' d' O')
+    (hBox : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N - n))),
+      IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → X.B.call GroupOp.orbits ((N, fs, e),
+      baseWin n N) (Giant.baseOrbits X.O n N (N, fs, e)) ≤ β.Box)
+    (hBoy : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N - n))),
+      IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → X.B.call GroupOp.orbits ((N, fs, e),
+      baseWin n N) (Giant.baseOrbits X.O n N (N, fs, e)) ≤ β.Boy)
+    (hBg1₁ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N -
+      n))), IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → X.B.call GroupOp.generate (N,
+      (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (partGensD (N - n) (Giant.orbitPartModel
+      X.O n N (N, fs, e))))).map (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
+      (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (partGensD (N
+      - n) (Giant.orbitPartModel X.O n N (N, fs, e)))))) ≤ β.Bg1₁)
+    (hD₁ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N - n))),
+      IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ gs' d' O', RDSet DV n N gs w L
+      (Giant.g1Model X.O n (N, gs, d) (partOps (N - n)) (Giant.orbitPartModel X.O n N (N, fs,
+      e))).2.1 sIn gs' d' O' → RDOrbit X body DV n N w L st sIn Bd gs' d' O')
     -- Case 2a
-    (hBg1₂ₐ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → X.B.call GroupOp.generate
-      (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-        ((setOps (N - n)).gens (m5Cs X.O n N (N, fs, e)).2))).map
-        (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-      (Giant.g1Model X.O n (N, gs, d) (setOps (N - n)) (m5Cs X.O n N (N, fs, e)).2) ≤
-        β.Bg1₂ₐ)
+    (hBg1₂ₐ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N -
+      n))), IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → X.B.call GroupOp.generate (N,
+      (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) ((setOps (N - n)).gens (m5Cs X.O n N (N,
+      fs, e)).2))).map (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
+      (Giant.g1Model X.O n (N, gs, d) (setOps (N - n)) (m5Cs X.O n N (N, fs, e)).2) ≤ β.Bg1₂ₐ)
     (hBgen₂ₐ : ∀ gs' : GensData, GensData.AllValid N gs' → gs'.length ≤ sIn + 1 →
       GensData.denote N gs' ≤ GensData.denote N gs →
       X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₂ₐ)
     (hBpb : ∀ gs', GensData.AllValid N gs' →
       gs'.length ≤ (sIn + 1) * (sIn + 1) + sIn + sIn → GensData.denote N gs' ≤ G₀ →
       X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bpb)
-    (hBgm : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote),
-      Giant.PbSubP DV G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') →
-      X.B.call GroupOp.generate (w'.1.length, GensData.restrictTo (WinData.pos N w') w'.1 gs')
-        (X.O.run GroupOp.generate
-          (w'.1.length, GensData.restrictTo (WinData.pos N w') w'.1 gs')) ≤ β.Bgm)
-    (hBlift : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote),
-      Giant.PbSubP DV G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') → ∀ π' : PermData,
-      X.B.call GroupOp.lift ((N, gs', d'), (w', π'))
-        (X.O.run GroupOp.lift ((N, gs', d'), (w', π'))) ≤ β.Blift)
-    (hBker : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote),
-      Giant.PbSubP DV G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') →
-      X.B.call GroupOp.kernel ((N, gs', d'), w') (X.O.run GroupOp.kernel ((N, gs', d'), w')) ≤
-        β.Bker)
+    (hBgm : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote), Giant.PbSubP DV G₀
+      xy w.1.length sIn (xy, w', σ', N, gs', d') → X.B.call GroupOp.generate (w'.1.length,
+      GensData.restrictTo (WinData.pos N w') w'.1 gs') (X.O.run GroupOp.generate (w'.1.length,
+      GensData.restrictTo (WinData.pos N w') w'.1 gs')) ≤ β.Bgm)
+    (hBlift : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote), Giant.PbSubP DV
+      G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') → ∀ π' : PermData, X.B.call GroupOp.lift ((N,
+      gs', d'), (w', π')) (X.O.run GroupOp.lift ((N, gs', d'), (w', π'))) ≤ β.Blift)
+    (hBker : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote), Giant.PbSubP DV G₀
+      xy w.1.length sIn (xy, w', σ', N, gs', d') → X.B.call GroupOp.kernel ((N, gs', d'), w')
+      (X.O.run GroupOp.kernel ((N, gs', d'), w')) ≤ β.Bker)
     (hsK : ∀ (w' : WinData) (σ' : PermData) (gs' : GensData) (d' : D.denote),
       Giant.PbSubP DV G₀ xy w.1.length sIn (xy, w', σ', N, gs', d') →
       (X.O.run GroupOp.kernel ((N, gs', d'), w')).2.1.length ≤ β.sK)
-    (hBgn : ∀ hs : GensData, GensData.AllValid N hs → hs.length ≤ β.sK + s →
-      GensData.denote N hs ≤ G₀ →
-      X.B.call GroupOp.generate (N, hs) (X.O.run GroupOp.generate (N, hs)) ≤ β.Bgn)
+    (hBgn : ∀ hs : GensData, GensData.AllValid N hs → hs.length ≤ β.sK + s → GensData.denote N hs
+      ≤ G₀ → X.B.call GroupOp.generate (N, hs) (X.O.run GroupOp.generate (N, hs)) ≤ β.Bgn)
     -- Case 2b
-    (hBg1₂ᵦ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀ : SoJTree.OutD,
-      m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some X₀ →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀)))) ≤ β.Bg1₂ᵦ)
-    (hBgen₂ᵦ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → ∀ gs' : GensData,
-      GensData.AllValid N gs' →
-      gs'.length ≤ Case2b.c2bR N n (m5Cs X.O n N (N, fs, e)).2.length
-        (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1)
-        (Case2b.sojZ (N - n)) * (sIn + 1) →
-      GensData.denote N gs' ≤ GensData.denote N gs →
-      X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₂ᵦ)
-    (hD₂ᵦ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀,
-      m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some X₀ →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (Case2b.outOps (N - n)) X₀).2.1 sIn gs' d' O' →
-      RDOrbit X body DV n N w L st sIn Bd gs' d' O')
+    (hBg1₂ᵦ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N -
+      n))), IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀ : SoJTree.OutD, m5Leaf2b
+      X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some X₀ → X.B.call GroupOp.generate (N,
+      (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (Case2b.outGensD (N - n) X₀))).map
+      (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1) (preModel X.O n (N, gs, d)
+      (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (Case2b.outGensD (N - n) X₀)))) ≤
+      β.Bg1₂ᵦ)
+    (hBgen₂ᵦ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N -
+      n))), IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → ∀ gs' : GensData,
+      GensData.AllValid N gs' → gs'.length ≤ Case2b.c2bR N n (m5Cs X.O n N (N, fs, e)).2.length
+      (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) (Case2b.sojZ (N - n)) *
+      (sIn + 1) → GensData.denote N gs' ≤ GensData.denote N gs → X.B.call GroupOp.generate (N,
+      gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₂ᵦ)
+    (hD₂ᵦ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N - n))),
+      IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀, m5Leaf2b X.O N n (N, fs, e)
+      (m5Cs X.O n N (N, fs, e)).2 = some X₀ → ∀ gs' d' O', RDSet DV n N gs w L (Giant.g1Model X.O
+      n (N, gs, d) (Case2b.outOps (N - n)) X₀).2.1 sIn gs' d' O' → RDOrbit X body DV n N w L st
+      sIn Bd gs' d' O')
     -- Case 3
-    (hBg1₃ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀ : SoJTree.OutD,
-      Case3.C3First φ (strOn hC.le (xy.1.denote N)) (N - n) k
-        (fixPtsD (m5Os X.O n N (N, fs, e))) X₀ →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (Case2b.outGensD (N - n) X₀)))) ≤ β.Bg1₃)
-    (hBgen₃ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → ∀ gs' : GensData,
-      GensData.AllValid N gs' →
-      gs'.length ≤ Case3.c3R k (fixPtsD (m5Os X.O n N (N, fs, e))).length
-        (Case2b.sojZ (N - n)) * (sIn + 1) →
-      GensData.denote N gs' ≤ GensData.denote N gs →
-      X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₃)
-    (hD₃ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀,
-      Case3.C3First φ (strOn hC.le (xy.1.denote N)) (N - n) k
-        (fixPtsD (m5Os X.O n N (N, fs, e))) X₀ →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (Case2b.outOps (N - n)) X₀).2.1 sIn gs' d' O' →
+    (hBg1₃ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N -
+      n))), IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀ : SoJTree.OutD,
+      Case3.C3First φ (strOn hC.le (xy.1.denote N)) (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
+      X₀ → X.B.call GroupOp.generate (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
+      (Case2b.outGensD (N - n) X₀))).map (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs,
+      d)).2.1) (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
+      (Case2b.outGensD (N - n) X₀)))) ≤ β.Bg1₃)
+    (hBgen₃ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N -
+      n))), IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → ∀ gs' : GensData,
+      GensData.AllValid N gs' → gs'.length ≤ Case3.c3R k (fixPtsD (m5Os X.O n N (N, fs,
+      e))).length (Case2b.sojZ (N - n)) * (sIn + 1) → GensData.denote N gs' ≤ GensData.denote N gs
+      → X.B.call GroupOp.generate (N, gs') (X.O.run GroupOp.generate (N, gs')) ≤ β.Bgen₃)
+    (hD₃ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N - n))),
+      IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀, Case3.C3First φ (strOn hC.le
+      (xy.1.denote N)) (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e))) X₀ → ∀ gs' d' O', RDSet DV n
+      N gs w L (Giant.g1Model X.O n (N, gs, d) (Case2b.outOps (N - n)) X₀).2.1 sIn gs' d' O' →
       RDOrbit X body DV n N w L st sIn Bd gs' d' O')
         -- the coloured Johnson routes
     {uB Bg1J₂ Bg1J₃ : ℕ} (hLgJ : max (NP - nP) uB.factorial * (sIn + 1) ≤ Lg)
-    (hBg1J₂ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      ∀ X₀ : SoJTree.OutD,
-      m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some X₀ →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (cjohnGensD (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-            (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀)))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (cjohnGensD (N - n) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-            (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀))))) ≤
-        Bg1J₂)
-    (hLY₂ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e →
-      Case2b.c2bR N n (m5Cs X.O n N (N, fs, e)).2.length
-      (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1)
-      (Case2b.sojZ (N - n)) * (sIn + 1) ≤ Lg)
-    (hDJ₂ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      ∀ X₀, m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some X₀ →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-            (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀)).2.1 sIn
-          gs' d' O' →
-      RDOrbit X body DV n N w L (2, cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-        (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀) sIn Bd gs' d' O')
-    (hu₂ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      ∀ X₀, m5Leaf2b X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some X₀ →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2
-            (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀)).2.1 sIn
-          gs' d' O' →
-      ((labJUD X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2 L O').getD
-        (O'.headD 0) []).length ≤ uB)
-    (hBg1J₃ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N))
-        (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fs, e))).length
-        (fixPtsD (m5Os X.O n N (N, fs, e))) (fixPtsD (m5Os X.O n N (N, fs, e))) cXX →
-      Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-        (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) = some X₀ → X₀.1 = 2 →
-      X.B.call GroupOp.generate
-        (N, (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (cjohnGensD (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-            (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀)))).map
-          (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
-        (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d))
-          (cjohnGensD (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-            (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀))))) ≤ Bg1J₃)
-    (hLY₃ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e →
-      Case3.c3R k (fixPtsD (m5Os X.O n N (N, fs, e))).length (Case2b.sojZ (N - n)) *
-      (sIn + 1) ≤ Lg)
-    (hDJ₃ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N))
-        (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fs, e))).length
-        (fixPtsD (m5Os X.O n N (N, fs, e))) (fixPtsD (m5Os X.O n N (N, fs, e))) cXX →
-      Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-        (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) = some X₀ → X₀.1 = 2 →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-            (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀)).2.1 sIn
-          gs' d' O' →
-      RDOrbit X body DV n N w L (2, cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-        (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀) sIn Bd gs' d' O')
-    (hu₃ : ∀ (hC : CertSetting (GensData.denote N gs) n)
-      (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi hC φ →
-      ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e →
-      ∀ cXX X₀, Case3.ColChar φ (strOn hC.le (xy.1.denote N))
-        (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fs, e))).length
-        (fixPtsD (m5Os X.O n N (N, fs, e))) (fixPtsD (m5Os X.O n N (N, fs, e))) cXX →
-      Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-        (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) = some X₀ → X₀.1 = 2 →
-      ∀ gs' d' O', RDSet DV n N gs w L
-        (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n))
-          (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e)))
-            (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀)).2.1 sIn
-          gs' d' O' →
-      ((labJUD X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2 L O').getD
-        (O'.headD 0) []).length ≤ uB)
+    (hBg1J₂ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N -
+      n))), IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀ : SoJTree.OutD, m5Leaf2b
+      X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 = some X₀ → X.B.call GroupOp.generate (N,
+      (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (cjohnGensD (N - n) (cjFirst2bD N n
+      (m5Cs X.O n N (N, fs, e)).2 (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1)
+      X₀)))).map (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1) (preModel X.O n
+      (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (cjohnGensD (N - n)
+      (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2 (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N
+      (N, fs, e)).2 - 1) X₀))))) ≤ Bg1J₂)
+    (hLY₂ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N - n))),
+      IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → Case2b.c2bR N n (m5Cs X.O n N (N, fs,
+      e)).2.length (Case2b.degD X.O N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) (Case2b.sojZ
+      (N - n)) * (sIn + 1) ≤ Lg)
+    (hDJ₂ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N - n))),
+      IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀, m5Leaf2b X.O N n (N, fs, e)
+      (m5Cs X.O n N (N, fs, e)).2 = some X₀ → ∀ gs' d' O', RDSet DV n N gs w L (Giant.g1Model X.O
+      n (N, gs, d) (cjohnOps (N - n)) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2 (Case2b.degD X.O
+      N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀)).2.1 sIn gs' d' O' → RDOrbit X body DV n
+      N w L (2, cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2 (Case2b.degD X.O N n (N, fs, e) (m5Cs
+      X.O n N (N, fs, e)).2 - 1) X₀) sIn Bd gs' d' O')
+    (hu₂ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N - n))),
+      IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ X₀, m5Leaf2b X.O N n (N, fs, e)
+      (m5Cs X.O n N (N, fs, e)).2 = some X₀ → ∀ gs' d' O', RDSet DV n N gs w L (Giant.g1Model X.O
+      n (N, gs, d) (cjohnOps (N - n)) (cjFirst2bD N n (m5Cs X.O n N (N, fs, e)).2 (Case2b.degD X.O
+      N n (N, fs, e) (m5Cs X.O n N (N, fs, e)).2 - 1) X₀)).2.1 sIn gs' d' O' → ((labJUD
+      X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2 L O').getD (O'.headD 0) []).length
+      ≤ uB)
+    (hBg1J₃ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N -
+      n))), IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ cXX X₀, Case3.ColChar φ (strOn
+      hC.le (xy.1.denote N)) (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fs,
+      e))).length (fixPtsD (m5Os X.O n N (N, fs, e))) (fixPtsD (m5Os X.O n N (N, fs, e))) cXX →
+      Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e))) (Case3.colXD cXX k (fixPtsD
+      (m5Os X.O n N (N, fs, e))).length) = some X₀ → X₀.1 = 2 → X.B.call GroupOp.generate (N,
+      (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (cjohnGensD (N - n) (cjFirst3D (N - n) k
+      (fixPtsD (m5Os X.O n N (N, fs, e))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs,
+      e))).length) X₀)))).map (liftModel X.O n (N, gs, d)) ++ (kerModel X.O n (N, gs, d)).2.1)
+      (preModel X.O n (N, gs, d) (stabInPL (flagsModel X.O (pModel X.O n (N, gs, d)) (cjohnGensD
+      (N - n) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e))) (Case3.colXD cXX k (fixPtsD
+      (m5Os X.O n N (N, fs, e))).length) X₀))))) ≤ Bg1J₃)
+    (hLY₃ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N - n))),
+      IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.2 fs e → Case3.c3R k (fixPtsD (m5Os X.O n N (N,
+      fs, e))).length (Case2b.sojZ (N - n)) * (sIn + 1) ≤ Lg)
+    (hDJ₃ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N - n))),
+      IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ cXX X₀, Case3.ColChar φ (strOn hC.le
+      (xy.1.denote N)) (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fs, e))).length
+      (fixPtsD (m5Os X.O n N (N, fs, e))) (fixPtsD (m5Os X.O n N (N, fs, e))) cXX →
+      Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e))) (Case3.colXD cXX k (fixPtsD
+      (m5Os X.O n N (N, fs, e))).length) = some X₀ → X₀.1 = 2 → ∀ gs' d' O', RDSet DV n N gs w L
+      (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n)) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n
+      N (N, fs, e))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀)).2.1 sIn
+      gs' d' O' → RDOrbit X body DV n N w L (2, cjFirst3D (N - n) k (fixPtsD (m5Os X.O n N (N, fs,
+      e))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀) sIn Bd gs' d' O')
+    (hu₃ : ∀ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N - n))),
+      IsPhi hC φ → ∀ fs e, M5Full DV hC φ k sIn xy.1 fs e → ∀ cXX X₀, Case3.ColChar φ (strOn hC.le
+      (xy.1.denote N)) (strOn hC.le (xy.1.denote N)) k (fixPtsD (m5Os X.O n N (N, fs, e))).length
+      (fixPtsD (m5Os X.O n N (N, fs, e))) (fixPtsD (m5Os X.O n N (N, fs, e))) cXX →
+      Case3.firstStructD (N - n) k (fixPtsD (m5Os X.O n N (N, fs, e))) (Case3.colXD cXX k (fixPtsD
+      (m5Os X.O n N (N, fs, e))).length) = some X₀ → X₀.1 = 2 → ∀ gs' d' O', RDSet DV n N gs w L
+      (Giant.g1Model X.O n (N, gs, d) (cjohnOps (N - n)) (cjFirst3D (N - n) k (fixPtsD (m5Os X.O n
+      N (N, fs, e))) (Case3.colXD cXX k (fixPtsD (m5Os X.O n N (N, fs, e))).length) X₀)).2.1 sIn
+      gs' d' O' → ((labJUD X₀.2.2.2.1.length (markArr (N - n) X₀.2.2.1) X₀.2.2.2.2.2 L O').getD
+      (O'.headD 0) []).length ≤ uB)
     -- the restriction's charges
     {sKR BgmR BliftR BkerR BgnR : ℕ}
     (hBgmR : X.B.call GroupOp.generate ((rbPts nP NP wP).length, rbGens nP NP wP gsP)
@@ -4365,40 +3667,32 @@ theorem RunsWithin.m5StepCJProg (hO : MeetsContractOn DV m5Ops X.O)
     (hBgnR : ∀ hs : GensData, GensData.AllValid NP hs → hs.length ≤ sKR + sIn →
       GensData.denote NP hs ≤ GensData.denote NP gsP →
       X.B.call GroupOp.generate (NP, hs) (X.O.run GroupOp.generate (NP, hs)) ≤ BgnR) :
-    ∃ (fxs fys : GensData) (ex ey : D.denote) (ans : AnswerData D) (ch : List (ℕ × Option ℕ)),
-      (∃ (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N - n))),
-        IsPhi hC φ ∧ M5Full DV hC φ k sIn xy.1 fxs ex ∧ M5Full DV hC φ k sIn xy.2 fys ey) ∧
-      RunsWithin X body (Main.m5StepCJProg sub
-          (((xyP, (wP, (σP, (NP, gsP, dP)))), (n₀, (nP, some LP))) : HInstData D) LP k st) ans
-        (rbCost NP wP.1.length (NP - nP) gsP.length
-          ((ch.map fun x => C x.1 x.2).sum + 2 * certCount N n k * C (n / k) none +
-            m5CKCJ X.O n N k (N, fxs, ex) (N, fys, ey) * C (n / k) none +
-            m5CH X.O n N sIn w.1.length (N, fxs, ex) (N, fys, ey) * C (w.1.length / 2) none +
-            m5CoreWorkCJ X.O n N k s sIn Bgen Blift Bo Bk Bcr Bd (N, gs, d) (N, fxs, ex)
-              (N, fys, ey) w.1.length β B.Bstab B.Btr B.Borb Bk'.Bgen Bk'.Borb Bk'.Bstab
-              (fun M => (Bm M).Borb) (fun M => (Bm M).Bstab) (fun M => (Bm M).Btr)
-              uB Bg1J₂ Bg1J₃)
-          sIn sKR BgmR BliftR BkerR BgnR) ∧
-      AnsOK DV NP (wP.denote NP) (PermData.denote NP σP) (GensData.denote NP gsP)
-        (xyP.1.denote NP) (xyP.2.denote NP) ans ∧
-      (∀ sGen, (∀ hs, GensData.AllValid NP hs →
-          GensData.denote NP hs ≤ GensData.denote NP gsP →
-          (X.O.run GroupOp.generate (NP, hs)).2.1.length ≤ sGen) →
-        ∀ c : CosetData D, ans = some c → c.2.gens.length ≤ sGen) ∧
-      ChildList wP.1.length (m5CFCJ X.O n N k (N, fxs, ex) (N, fys, ey) uB)
-        (StepChild wP.1.length (NP - nP)) ch :=
-  RunsWithin.m5StepCJProg_jp hO hPre hIP haltP hsubP hG' hxy hw hn hL h5 hk h2k hm12 B hgs hGG₀ Bk'
-    hsk Bm hCmono hs hB hLg hst β hBgP hBmem hBkA hBlA hBg hBgk hBgs hBF hBk3 hBo3 hBcr3 hB3 hBox
-    hBoy hBg1₁ hD₁ hBg1₂ₐ hBgen₂ₐ hBpb hBgm hBlift hBker hsK hBgn
-    (fun hC φ hφ fs e hF _ _ X₀ h _ => hBg1₂ᵦ hC φ hφ fs e hF X₀ h) hBgen₂ᵦ hD₂ᵦ
-    (fun hC φ hφ fs e hF _ _ X₀ h _ => hBg1₃ hC φ hφ fs e hF X₀ h) hBgen₃ hD₃ hLgJ
-    (fun hC φ hφ fs e hF _ _ X₀ h _ _ => hBg1J₂ hC φ hφ fs e hF X₀ h) hLY₂
-    (fun hC φ hφ fs e hF _ _ X₀ h _ _ => hDJ₂ hC φ hφ fs e hF X₀ h)
-    (fun hC φ hφ fs e hF _ _ X₀ h _ _ => hu₂ hC φ hφ fs e hF X₀ h)
-    (fun hC φ hφ fs e hF _ _ cXX X₀ h₁ h₂ h₃ _ => hBg1J₃ hC φ hφ fs e hF cXX X₀ h₁ h₂ h₃) hLY₃
-    (fun hC φ hφ fs e hF _ _ cXX X₀ h₁ h₂ h₃ _ => hDJ₃ hC φ hφ fs e hF cXX X₀ h₁ h₂ h₃)
-    (fun hC φ hφ fs e hF _ _ cXX X₀ h₁ h₂ h₃ _ => hu₃ hC φ hφ fs e hF cXX X₀ h₁ h₂ h₃) hBgmR hBliftR
-    hBkerR hsKR hBgnR
+    ∃ (fxs fys : GensData) (ex ey : D.denote) (ans : AnswerData D) (ch : List (ℕ × Option ℕ)), (∃
+      (hC : CertSetting (GensData.denote N gs) n) (φ : strGroup hC →* Perm (Fin (N - n))), IsPhi
+      hC φ ∧ M5Full DV hC φ k sIn xy.1 fxs ex ∧ M5Full DV hC φ k sIn xy.2 fys ey) ∧ RunsWithin X
+      body (Main.m5StepCJProg sub (((xyP, (wP, (σP, (NP, gsP, dP)))), (n₀, (nP, some LP))) :
+      HInstData D) LP k st) ans (rbCost NP wP.1.length (NP - nP) gsP.length ((ch.map fun x => C
+      x.1 x.2).sum + 2 * certCount N n k * C (n / k) none + m5CKCJ X.O n N k (N, fxs, ex) (N, fys,
+      ey) * C (n / k) none + m5CH X.O n N sIn w.1.length (N, fxs, ex) (N, fys, ey) * C (w.1.length
+      / 2) none + m5CoreWorkCJ X.O n N k s sIn Bgen Blift Bo Bk Bcr Bd (N, gs, d) (N, fxs, ex) (N,
+      fys, ey) w.1.length β B.Bstab B.Btr B.Borb Bk'.Bgen Bk'.Borb Bk'.Bstab (fun M => (Bm
+      M).Borb) (fun M => (Bm M).Bstab) (fun M => (Bm M).Btr) uB Bg1J₂ Bg1J₃) sIn sKR BgmR BliftR
+      BkerR BgnR) ∧ AnsOK DV NP (wP.denote NP) (PermData.denote NP σP) (GensData.denote NP gsP)
+      (xyP.1.denote NP) (xyP.2.denote NP) ans ∧ (∀ sGen, (∀ hs, GensData.AllValid NP hs →
+      GensData.denote NP hs ≤ GensData.denote NP gsP → (X.O.run GroupOp.generate (NP,
+      hs)).2.1.length ≤ sGen) → ∀ c : CosetData D, ans = some c → c.2.gens.length ≤ sGen) ∧
+      ChildList wP.1.length (m5CFCJ X.O n N k (N, fxs, ex) (N, fys, ey) uB) (StepChild wP.1.length
+      (NP - nP)) ch :=
+  RunsWithin.m5StepCJProg_jp hO hPre hIP haltP hsubP hG' hxy hw hn hL h5 hk h2k hm12 B hgs hGG₀
+    Bk' hsk Bm hCmono hs hB hLg hst β hBgP hBmem hBkA hBlA hBg hBgk hBgs hBF hBk3 hBo3 hBcr3 hB3
+    hBox hBoy hBg1₁ hD₁ hBg1₂ₐ hBgen₂ₐ hBpb hBgm hBlift hBker hsK hBgn (fun hC φ hφ fs e hF _ _ X₀
+    h _ => hBg1₂ᵦ hC φ hφ fs e hF X₀ h) hBgen₂ᵦ hD₂ᵦ (fun hC φ hφ fs e hF _ _ X₀ h _ => hBg1₃ hC φ
+    hφ fs e hF X₀ h) hBgen₃ hD₃ hLgJ (fun hC φ hφ fs e hF _ _ X₀ h _ _ => hBg1J₂ hC φ hφ fs e hF
+    X₀ h) hLY₂ (fun hC φ hφ fs e hF _ _ X₀ h _ _ => hDJ₂ hC φ hφ fs e hF X₀ h) (fun hC φ hφ fs e
+    hF _ _ X₀ h _ _ => hu₂ hC φ hφ fs e hF X₀ h) (fun hC φ hφ fs e hF _ _ cXX X₀ h₁ h₂ h₃ _ =>
+    hBg1J₃ hC φ hφ fs e hF cXX X₀ h₁ h₂ h₃) hLY₃ (fun hC φ hφ fs e hF _ _ cXX X₀ h₁ h₂ h₃ _ =>
+    hDJ₃ hC φ hφ fs e hF cXX X₀ h₁ h₂ h₃) (fun hC φ hφ fs e hF _ _ cXX X₀ h₁ h₂ h₃ _ => hu₃ hC φ
+    hφ fs e hF cXX X₀ h₁ h₂ h₃) hBgmR hBliftR hBkerR hsKR hBgnR
 
 end StepSpecCJ
 

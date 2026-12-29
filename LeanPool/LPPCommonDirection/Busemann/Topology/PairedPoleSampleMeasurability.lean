@@ -23,12 +23,9 @@ theorem measurableSet_squeezedFinitePoleSampleGraphPair_hit_open
     (t : {v : ℝ // v ∈ S}) (ht : t ∈ D)
     (minus isTop poleFirst : Bool)
     (U : Set (SqueezedState J × SqueezedState J)) (hU : IsOpen U) :
-    @MeasurableSet (PairedSkorokhodPath S J)
-      (MeasurableSpace.generateFrom
-        {A : Set (PairedSkorokhodPath S J) |
-          ∃ s : {v : ℝ // v ∈ S}, s ∈ D ∧
-            ∃ j : J, ∃ V : Set ℝ, IsOpen V ∧
-              (A = {f | evalMinus f s j ∈ V} ∨
+    @MeasurableSet (PairedSkorokhodPath S J) (MeasurableSpace.generateFrom
+        {A : Set (PairedSkorokhodPath S J) | ∃ s : {v : ℝ // v ∈ S}, s ∈ D ∧
+            ∃ j : J, ∃ V : Set ℝ, IsOpen V ∧ (A = {f | evalMinus f s j ∈ V} ∨
                A = {f | evalPlus f s j ∈ V})})
       {f : PairedSkorokhodPath S J |
         let sample : SqueezedState J :=
@@ -39,10 +36,8 @@ theorem measurableSet_squeezedFinitePoleSampleGraphPair_hit_open
         z ∈ pairedPathOrderGraph S J f ∧ z ∈ U} := by
   classical
   -- Keep the exact parent sampled-evaluation sigma algebra on the path type.
-  let : MeasurableSpace (PairedSkorokhodPath S J) :=
-    MeasurableSpace.generateFrom
-      {A : Set (PairedSkorokhodPath S J) |
-        ∃ s : {v : ℝ // v ∈ S}, s ∈ D ∧
+  let : MeasurableSpace (PairedSkorokhodPath S J) := MeasurableSpace.generateFrom
+      {A : Set (PairedSkorokhodPath S J) | ∃ s : {v : ℝ // v ∈ S}, s ∈ D ∧
           ∃ j : J, ∃ V : Set ℝ, IsOpen V ∧
             (A = {f | evalMinus f s j ∈ V} ∨
              A = {f | evalPlus f s j ∈ V})}
@@ -84,9 +79,7 @@ theorem measurableSet_squeezedFinitePoleSampleGraphPair_hit_open
         sample f ∈ pairedTraceGraph S f.1 ∧
         pairedTraceLE S f.1 (sample f) (sample f)
       exact ⟨hSampleGraph f, hSampleGraph f, Or.inl rfl⟩
-    have hEventEq :
-        {f : PairedSkorokhodPath S J | sample f ∈ V} =
-          {f : PairedSkorokhodPath S J |
+    have hEventEq : {f : PairedSkorokhodPath S J | sample f ∈ V} = {f : PairedSkorokhodPath S J |
             let z : SqueezedState J × SqueezedState J := (sample f, sample f)
             z ∈ pairedPathOrderGraph S J f ∧ z ∈ pairOpen} := by
       ext f

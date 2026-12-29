@@ -25,40 +25,29 @@ private theorem sampled_pair_hits_split {S : Set ℝ} {J : Type*}
     (hTopBottomNoGraph : ∀ f, (.top, .bottom) ∉ pairedPathOrderGraph S J f) :
     let SampleTime : Type := {t : {v : ℝ // v ∈ S} // t ∈ D}
     let sampledState : PairedSkorokhodPath S J → Set (SqueezedState J) :=
-      fun f => {p | p = .bottom ∨ p = .top ∨
-        ∃ t : {v : ℝ // v ∈ S}, t ∈ D ∧
-          (p = .finite (evalMinus f t) t.val ∨
-           p = .finite (evalPlus f t) t.val)}
-    let sampledPairs : PairedSkorokhodPath S J →
-        Set (SqueezedState J × SqueezedState J) :=
-      fun f => {z | z ∈ pairedPathOrderGraph S J f ∧
-        z.1 ∈ sampledState f ∧ z.2 ∈ sampledState f}
+      fun f => {p | p = .bottom ∨ p = .top ∨ ∃ t : {v : ℝ // v ∈ S}, t ∈ D ∧
+          (p = .finite (evalMinus f t) t.val ∨ p = .finite (evalPlus f t) t.val)}
+    let sampledPairs : PairedSkorokhodPath S J → Set (SqueezedState J × SqueezedState J) :=
+      fun f => {z | z ∈ pairedPathOrderGraph S J f ∧ z.1 ∈ sampledState f ∧ z.2 ∈ sampledState f}
     let finiteFiniteHits : Set (PairedSkorokhodPath S J) :=
-      ⋃ i : (SampleTime × SampleTime) × (Bool × Bool),
-        {f : PairedSkorokhodPath S J |
-          let z : SqueezedState J × SqueezedState J :=
-            (SqueezedState.finite
+      ⋃ i : (SampleTime × SampleTime) × (Bool × Bool), {f : PairedSkorokhodPath S J |
+          let z : SqueezedState J × SqueezedState J := (SqueezedState.finite
                 (if i.2.1 then evalMinus f i.1.1.1 else evalPlus f i.1.1.1)
                 i.1.1.1.val,
-             SqueezedState.finite
-                (if i.2.2 then evalMinus f i.1.2.1 else evalPlus f i.1.2.1)
+             SqueezedState.finite (if i.2.2 then evalMinus f i.1.2.1 else evalPlus f i.1.2.1)
                 i.1.2.1.val)
           z ∈ pairedPathOrderGraph S J f ∧ z ∈ U}
     let finitePoleHits : Set (PairedSkorokhodPath S J) :=
-      ⋃ i : SampleTime × (Bool × (Bool × Bool)),
-        {f : PairedSkorokhodPath S J |
+      ⋃ i : SampleTime × (Bool × (Bool × Bool)), {f : PairedSkorokhodPath S J |
           let sample : SqueezedState J :=
-            .finite (if i.2.1 then evalMinus f i.1.1 else evalPlus f i.1.1)
-              i.1.1.val
+            .finite (if i.2.1 then evalMinus f i.1.1 else evalPlus f i.1.1) i.1.1.val
           let pole : SqueezedState J := if i.2.2.1 then .top else .bottom
           let z : SqueezedState J × SqueezedState J :=
             if i.2.2.2 then (pole, sample) else (sample, pole)
           z ∈ pairedPathOrderGraph S J f ∧ z ∈ U}
-    let polePoleHits : Set (PairedSkorokhodPath S J) :=
-      ⋃ i : Bool × Bool,
+    let polePoleHits : Set (PairedSkorokhodPath S J) := ⋃ i : Bool × Bool,
         {f : PairedSkorokhodPath S J |
-          let z : SqueezedState J × SqueezedState J :=
-            (if i.1 then .top else .bottom,
+          let z : SqueezedState J × SqueezedState J := (if i.1 then .top else .bottom,
              if i.2 then .top else .bottom)
           z ∈ pairedPathOrderGraph S J f ∧ z ∈ U}
     {f : PairedSkorokhodPath S J | ∃ z, z ∈ sampledPairs f ∧ z ∈ U} =
@@ -83,14 +72,12 @@ private theorem sampled_pair_hits_split {S : Set ℝ} {J : Type*}
     change z ∈ pairedPathOrderGraph S J f ∧
       z.1 ∈ sampledState f ∧ z.2 ∈ sampledState f at hzSample
     rcases hzSample with ⟨hzGraph, hfirst, hsecond⟩
-    have hPairU (a b : SqueezedState J)
-        (hfirstEq : z.1 = a) (hsecondEq : z.2 = b) :
+    have hPairU (a b : SqueezedState J) (hfirstEq : z.1 = a) (hsecondEq : z.2 = b) :
         (a, b) ∈ pairedPathOrderGraph S J f ∧ (a, b) ∈ U := by
       have hzEq : z = (a, b) := Prod.ext hfirstEq hsecondEq
       exact hzEq ▸ ⟨hzGraph, hzU⟩
     rcases hfirst with hfirstBottom | hfirstTop | ⟨t, ht, hfirstFinite⟩
-    · rcases hsecond with hsecondBottom | hsecondTop |
-        ⟨u, hu, hsecondFinite⟩
+    · rcases hsecond with hsecondBottom | hsecondTop | ⟨u, hu, hsecondFinite⟩
       · have hPoleHit : f ∈ polePoleHits := by
           refine Set.mem_iUnion.mpr ⟨(false, false), ?_⟩
           exact hPairU .bottom .bottom hfirstBottom hsecondBottom
@@ -101,21 +88,15 @@ private theorem sampled_pair_hits_split {S : Set ℝ} {J : Type*}
         exact Or.inr (Or.inr hPoleHit)
       · rcases hsecondFinite with hsecondMinus | hsecondPlus
         · have hMixedHit : f ∈ finitePoleHits := by
-            refine Set.mem_iUnion.mpr
-              ⟨(⟨u, hu⟩, (true, (false, true))), ?_⟩
-            exact hPairU .bottom (.finite (evalMinus f u) u.val)
-              hfirstBottom hsecondMinus
+            refine Set.mem_iUnion.mpr ⟨(⟨u, hu⟩, (true, (false, true))), ?_⟩
+            exact hPairU .bottom (.finite (evalMinus f u) u.val) hfirstBottom hsecondMinus
           exact Or.inr (Or.inl hMixedHit)
         · have hMixedHit : f ∈ finitePoleHits := by
-            refine Set.mem_iUnion.mpr
-              ⟨(⟨u, hu⟩, (false, (false, true))), ?_⟩
-            exact hPairU .bottom (.finite (evalPlus f u) u.val)
-              hfirstBottom hsecondPlus
+            refine Set.mem_iUnion.mpr ⟨(⟨u, hu⟩, (false, (false, true))), ?_⟩
+            exact hPairU .bottom (.finite (evalPlus f u) u.val) hfirstBottom hsecondPlus
           exact Or.inr (Or.inl hMixedHit)
-    · rcases hsecond with hsecondBottom | hsecondTop |
-        ⟨u, hu, hsecondFinite⟩
-      · have hTopBottom :
-          (.top, .bottom) ∈ pairedPathOrderGraph S J f := by
+    · rcases hsecond with hsecondBottom | hsecondTop | ⟨u, hu, hsecondFinite⟩
+      · have hTopBottom : (.top, .bottom) ∈ pairedPathOrderGraph S J f := by
           exact (hPairU .top .bottom hfirstTop hsecondBottom).1
         exact False.elim (hTopBottomNoGraph f hTopBottom)
       · have hPoleHit : f ∈ polePoleHits := by
@@ -124,14 +105,11 @@ private theorem sampled_pair_hits_split {S : Set ℝ} {J : Type*}
         exact Or.inr (Or.inr hPoleHit)
       · rcases hsecondFinite with hsecondMinus | hsecondPlus
         · have hMixedHit : f ∈ finitePoleHits := by
-            refine Set.mem_iUnion.mpr
-              ⟨(⟨u, hu⟩, (true, (true, true))), ?_⟩
-            exact hPairU .top (.finite (evalMinus f u) u.val)
-              hfirstTop hsecondMinus
+            refine Set.mem_iUnion.mpr ⟨(⟨u, hu⟩, (true, (true, true))), ?_⟩
+            exact hPairU .top (.finite (evalMinus f u) u.val) hfirstTop hsecondMinus
           exact Or.inr (Or.inl hMixedHit)
         · have hMixedHit : f ∈ finitePoleHits := by
-            refine Set.mem_iUnion.mpr
-              ⟨(⟨u, hu⟩, (false, (true, true))), ?_⟩
+            refine Set.mem_iUnion.mpr ⟨(⟨u, hu⟩, (false, (true, true))), ?_⟩
             exact hPairU .top (.finite (evalPlus f u) u.val)
               hfirstTop hsecondPlus
           exact Or.inr (Or.inl hMixedHit)

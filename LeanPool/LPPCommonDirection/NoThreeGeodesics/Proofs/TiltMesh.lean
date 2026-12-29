@@ -149,18 +149,13 @@ private theorem exists_mesh_with_small_gap (L δ : ℝ) (hδ : 0 < δ) :
 A compact-bracket mesh in a dense set retains its endpoints and has fine adjacent arclength
 steps, allowing equal adjacent tilts, `eq:chain-eta`.
 -/
-theorem exists_dense_tilt_mesh
-    {f : Direction → ℝ × ℝ} (hf : Continuous f)
-    (hmono : ∀ ξ ζ : Direction, (ξ.1.1 : ℝ) ≤ (ζ.1.1 : ℝ) →
-      (f ξ).1 ≤ (f ζ).1 ∧ (f ζ).2 ≤ (f ξ).2)
-    (D : Set Direction) (hD : Dense D)
-    (ζ₁ ζ₂ : Direction) (hζ₁ : ζ₁ ∈ D) (hζ₂ : ζ₂ ∈ D)
-    (hζ : TiltStrictlyBefore (f ζ₁) (f ζ₂)) (ε : ℝ) (hε : 0 < ε) :
-    ∃ tail : List Direction, tail ≠ [] ∧ tail.getLast? = some ζ₂ ∧
-      (ζ₁ :: tail).IsChain (fun ξ ζ =>
-        (tiltArclength (f ξ) < tiltArclength (f ζ) ∧
-          tiltArclength (f ζ) - tiltArclength (f ξ) ≤ ε) ∨
-          tiltArclength (f ξ) = tiltArclength (f ζ)) ∧
+theorem exists_dense_tilt_mesh {f : Direction → ℝ × ℝ} (hf : Continuous f) (hmono : ∀ ξ ζ :
+    Direction, (ξ.1.1 : ℝ) ≤ (ζ.1.1 : ℝ) → (f ξ).1 ≤ (f ζ).1 ∧ (f ζ).2 ≤ (f ξ).2) (D : Set
+    Direction) (hD : Dense D) (ζ₁ ζ₂ : Direction) (hζ₁ : ζ₁ ∈ D) (hζ₂ : ζ₂ ∈ D) (hζ :
+    TiltStrictlyBefore (f ζ₁) (f ζ₂)) (ε : ℝ) (hε : 0 < ε) : ∃ tail : List Direction, tail ≠ [] ∧
+    tail.getLast? = some ζ₂ ∧ (ζ₁ :: tail).IsChain (fun ξ ζ =>
+        (tiltArclength (f ξ) < tiltArclength (f ζ) ∧ tiltArclength (f ζ) - tiltArclength (f ξ) ≤
+          ε) ∨ tiltArclength (f ξ) = tiltArclength (f ζ)) ∧
       ∀ ξ ∈ tail, ξ ∈ D := by
   classical
   let a : Direction → ℝ := fun ξ => tiltArclength (f ξ)
@@ -181,8 +176,7 @@ theorem exists_dense_tilt_mesh
     (by dsimp [x₁]; exact hx₁) (by dsimp [x₂]; exact hx₂)
   have hF : Continuous F := continuous_fst.comp hB
   -- `eq:chain-eta`: uniform continuity on the compact bracket controls mesh jumps.
-  obtain ⟨δ, hδ, hFnear⟩ :=
-    (Metric.uniformContinuous_iff.mp
+  obtain ⟨δ, hδ, hFnear⟩ := (Metric.uniformContinuous_iff.mp
       (CompactSpace.uniformContinuous_of_continuous hF)) ε hε
   obtain ⟨N, hN2, hNreal, hmeshGap⟩ := exists_mesh_with_small_gap L δ hδ
   let q := L / (N : ℝ)
@@ -208,8 +202,7 @@ theorem exists_dense_tilt_mesh
     dsimp [target, q]
     ring
   -- `eq:chain-eta`: select dense directions close to the interior mesh points.
-  have hselect (j : ℕ) (hj₀ : 0 < j) (hjN : j < N) :
-      ∃ η ∈ D, |(η.1.1 : ℝ) - target j| < ρ := by
+  have hselect (j : ℕ) (hj₀ : 0 < j) (hjN : j < N) : ∃ η ∈ D, |(η.1.1 : ℝ) - target j| < ρ := by
     have hjreal : 0 < (j : ℝ) := by exact_mod_cast hj₀
     have hjNreal : (j : ℝ) < (N : ℝ) := by exact_mod_cast hjN
     have htargetBounds : x₁ < target j ∧ target j < x₂ := by
@@ -219,8 +212,7 @@ theorem exists_dense_tilt_mesh
       · have hjNpos : 0 < (N : ℝ) - (j : ℝ) := sub_pos.mpr hjNreal
         have hgap := mul_pos hjNpos hq
         nlinarith only [hgap]
-    let x : Set.Ioo (0 : ℝ) 1 := ⟨target j,
-      ⟨lt_trans (by dsimp [x₁]; exact hx₁) htargetBounds.1,
+    let x : Set.Ioo (0 : ℝ) 1 := ⟨target j, ⟨lt_trans (by dsimp [x₁]; exact hx₁) htargetBounds.1,
         lt_trans htargetBounds.2 (by dsimp [x₂]; exact hx₂)⟩⟩
     obtain ⟨η, hηD, hηclose⟩ := exists_dense_direction_near_coordinate D hD x ρ hρ
     exact ⟨η, hηD, hηclose⟩
@@ -252,8 +244,7 @@ theorem exists_dense_tilt_mesh
       · have hjEq : j = N := by omega
         rw [hjEq, hηlast, htargetN]
         simpa [x₂] using hρ
-  have hcoordinateStep (j : ℕ) (hj : j < N) :
-      ((η j).1.1 : ℝ) < ((η (j + 1)).1.1 : ℝ) ∧
+  have hcoordinateStep (j : ℕ) (hj : j < N) : ((η j).1.1 : ℝ) < ((η (j + 1)).1.1 : ℝ) ∧
         ((η (j + 1)).1.1 : ℝ) - ((η j).1.1 : ℝ) < (3 / 2 : ℝ) * q := by
     have hprev := abs_lt.mp (happrox j (by omega))
     have hnext := abs_lt.mp (happrox (j + 1) (by omega))
@@ -261,8 +252,7 @@ theorem exists_dense_tilt_mesh
     dsimp only [ρ] at hprev hnext
     constructor <;> linarith [hq]
   let coord : ℕ → ℝ := fun j => ((η j).1.1 : ℝ)
-  have hcoordStrict : StrictMonoOn coord (Set.Iic N) :=
-    strictMonoOn_Iic_of_lt_succ fun j hj => by
+  have hcoordStrict : StrictMonoOn coord (Set.Iic N) := strictMonoOn_Iic_of_lt_succ fun j hj => by
       change coord j < coord (j + 1)
       simpa only [coord] using (hcoordinateStep j hj).1
   have hcoordBounds (j : ℕ) (hj : j ≤ N) : x₁ ≤ coord j ∧ coord j ≤ x₂ := by
@@ -274,18 +264,15 @@ theorem exists_dense_tilt_mesh
         simpa [coord, x₁, hηzero] using h.le
     · by_cases hjN : j = N
       · simp [coord, hjN, hηlast, x₂]
-      · have h := hcoordStrict (show j ∈ Set.Iic N from hj)
-          (by simp : N ∈ Set.Iic N) (by omega)
+      · have h := hcoordStrict (show j ∈ Set.Iic N from hj) (by simp : N ∈ Set.Iic N) (by omega)
         simpa [coord, x₂, hηlast] using h.le
   let point (j : ℕ) (hj : j ≤ N) : Set.Icc x₁ x₂ := ⟨coord j, hcoordBounds j hj⟩
   have hpointEq (j : ℕ) (hj : j ≤ N) : G (point j hj) = η j := by
     apply LPP.Busemann.interiorDirection_eq_of_first_coordinate
     dsimp only [G, B, compactTiltBracketMap, point]
     rw [bracketDirection_first]
-  have hmeshStep (j : ℕ) (hj : j < N) :
-      ((η j).1.1 : ℝ) ≤ ((η (j + 1)).1.1 : ℝ) ∧
-        ((a (η j) < a (η (j + 1)) ∧ a (η (j + 1)) - a (η j) ≤ ε) ∨
-          a (η j) = a (η (j + 1))) := by
+  have hmeshStep (j : ℕ) (hj : j < N) : ((η j).1.1 : ℝ) ≤ ((η (j + 1)).1.1 : ℝ) ∧
+        ((a (η j) < a (η (j + 1)) ∧ a (η (j + 1)) - a (η j) ≤ ε) ∨ a (η j) = a (η (j + 1))) := by
     have hcoordlt := (hcoordinateStep j hj).1
     have hmon := hmono (η j) (η (j + 1)) hcoordlt.le
     have harc : a (η j) ≤ a (η (j + 1)) := by
@@ -312,8 +299,7 @@ theorem exists_dense_tilt_mesh
     rcases lt_or_eq_of_le harc with hlt | heq
     · left
       refine ⟨hlt, ?_⟩
-      have habs : |a (η j) - a (η (j + 1))| =
-          a (η (j + 1)) - a (η j) := by
+      have habs : |a (η j) - a (η (j + 1))| = a (η (j + 1)) - a (η j) := by
         rw [abs_of_nonpos (sub_nonpos.mpr harc)]
         ring
       rw [habs] at htiltGap
