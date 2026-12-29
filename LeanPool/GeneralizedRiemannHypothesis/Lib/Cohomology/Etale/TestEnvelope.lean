@@ -72,8 +72,8 @@ lemma exists_functorial_test (R : J → _) : ∃ E, ∃ θ : 𝟭 CommRingCat �
   φ := let e {S} := Pi.evalRingHom fun x : Σ q : {q : Σ o, Ideal
     (MvPolynomial (SolutionName (R o)) (R o)) // IsTest (_ ⧸ q.2)}, S ⟶ of (_ ⧸ q.val.2) ↦
     _ ⧸ x.1.val.2
-  ⟨.mk _ fun f ↦ ofHom (.pi (e ⟨_, f ≫ ·.2⟩)), .mk fun _ ↦ ofHom (.pi (·.2.1)),
-        fun _ ↦ .pi (·.1.2), fun _ A φ ↦ (exists_isSolutionClosed φ.hom').elim fun g h ↦
+  ⟨.mk _ fun f ↦ ofHom (.pi (e ⟨_, f ≫ ·.2⟩)), .mk fun _ ↦ ofHom (.pi (·.2.hom')),
+        fun _ ↦ .pi (·.1.property), fun _ A φ ↦ (exists_isSolutionClosed φ.hom').elim fun g h ↦
     ⟨ofHom (g.kerLift.comp (e ⟨⟨⟨_, _⟩, h.2.isTest A.property⟩, ofHom (algebraMap ..)⟩)),
         hom_ext h.1⟩⟩
 

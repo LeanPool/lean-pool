@@ -20,7 +20,8 @@ This file: |det| of the block diagonal part of g in U(p,q) is at least (‖g‖/
 
 namespace GRH
 
-open Matrix Norms.L2Operator MatrixOrder CStarAlgebra Finset Real Unitary Complex U CStarRing Sgn
+open Matrix Norms.L2Operator ComplexOrder MatrixOrder CStarAlgebra Finset Real Unitary Complex U
+  CStarRing Sgn
 variable {n} [Fintype.{0} n] {ε} (σ) (g : @USign n _ ε)
 
 lemma norm_det_blockDiagPart : ‖(blockDiagPart ε g).det‖ = ‖principalMinor g (ε · =
