@@ -793,6 +793,11 @@ lemma realZetaCoeff_factor_mul (hw : w.IsSplit) x :
   (1 - realZetaCoeff (star w) * x) * (1 - realZetaCoeff w * x) = 1 - x ^ 2 := by
   grind [realZetaCoeff, star_star, trichotomous_of WellOrderingRel, @asymm _ WellOrderingRel]
 
+private lemma geometric_split {x y : ℂ} (hx : 1 - x ≠ 0) (hy : 1 - y ≠ 0) :
+    (1 - x * y) / ((1 - x) * (1 - y)) = (1 - x)⁻¹ + ((1 - y)⁻¹ - 1) := by
+  field_simp
+  ring
+
 /-- Let ν have trivial tame part at w, wBar, and k > 1. Over some representatives, supported at w,
 wBar, of U(1)(𝔸_f) modulo elements integral at w, `vacuumCoeff`(2k, νυ^k) sums to
 ∏_{u∈{w,wBar}} (1 − ε_u q_u^{−k})/(1 − νTilde(ϖ_u)⁻¹q_u^{−k}), ε = `realZetaCoeff`, νTilde =
@@ -826,9 +831,23 @@ lemma exists_hasSum_vacuumCoeff_at_place {ν l ψ k} (hν : ν.HasWeight l ψ) (
         glMultiplier_star]
       cases ‹ℤ› <;> simp [zpow_add_one₀, mul_pow, div_pow, add_nonneg,
         ← Circle.coe_inv_eq_conj, w.q_eq_sqrt_sq] <;> field
-    · simp [*, hν.atUnif_star, Ne.symm]
-      grind [norm_one, q_star, HeckeChar.norm_atUnif, hν.atUnif_star,
-        realZetaCoeff_factor_mul h (w.q ^ k)⁻¹]⟩
+    · have identity : (1 - realZetaCoeff w / (w.q : ℂ) ^ k) *
+          (1 - realZetaCoeff (star w) / (w.q : ℂ) ^ k) /
+          ((1 - (ν.baseChange.atUnif w)⁻¹ / (w.q : ℂ) ^ k) *
+            (1 - ν.baseChange.atUnif w / (w.q : ℂ) ^ k)) =
+          (1 - (ν.baseChange.atUnif w)⁻¹ / (w.q : ℂ) ^ k)⁻¹ +
+            ((1 - ν.baseChange.atUnif w / (w.q : ℂ) ^ k)⁻¹ - 1) := by
+        have unit : ν.baseChange.atUnif w ≠ 0 :=
+          norm_ne_zero_iff.1 (by rw [HeckeChar.norm_atUnif]; exact one_ne_zero)
+        rw [← geometric_split (sub_ne_zero.2 (ne_of_apply_ne norm (by
+            rw [norm_one, ← hν.atUnif_star hψ hψ', ← q_star w]
+            exact (B (star w)).ne')))
+          (sub_ne_zero.2 (ne_of_apply_ne norm (by rw [norm_one]; exact (B w).ne')))]
+        congr 1
+        have cancel : (ν.baseChange.atUnif w)⁻¹ * ν.baseChange.atUnif w = 1 := inv_mul_cancel₀ unit
+        linear_combination realZetaCoeff_factor_mul h ((w.q : ℂ) ^ k)⁻¹ +
+          (((w.q : ℂ) ^ k)⁻¹) ^ 2 * cancel
+      simp [*, hν.atUnif_star, Ne.symm]⟩
 
 end
 

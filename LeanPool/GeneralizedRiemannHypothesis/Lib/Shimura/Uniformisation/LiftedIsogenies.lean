@@ -271,7 +271,8 @@ lemma exists_lift_of_kills_ker (ha : a ≠ 0) {x₁} (hq₁ : IsPullbackAlong _ 
         epi_of_epi_left (a • 𝟙 x₀.groupScheme)
   refine (exists_factor_through_isogeny f F fun _ ↦ fun y g ↦ h _ y g ?_).imp fun _ ↦ .imp_right
     (by simp [← hF, ← cancel_epi ((CategoryTheory.Over.map (sqZeroReduction k k)).map (a • 𝟙
-    x₀.groupScheme)), ← assoc, (IsPullbackAlong.isGroupBaseChange _).2.2, smul_smul, ← ·, hf])
+    x₀.groupScheme)), ← assoc, (IsPullbackAlong.isGroupBaseChange _).linear.map_smul, smul_smul, ←
+        ·, hf])
   choose S ι _ _ _ h₀ H using exists_finite_kernel_ring G.toIsFinite
   obtain ⟨⟨z, rfl⟩, ⟨⟨γ⟩, ⟨o⟩⟩, _, ψ, b, w, -, ⟨e⟩⟩ :=
     H y g, by simpa [specOver.map_bijective.2.exists, h₀] using

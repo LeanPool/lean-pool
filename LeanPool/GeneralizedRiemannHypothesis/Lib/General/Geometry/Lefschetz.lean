@@ -329,7 +329,7 @@ lemma Model.isNullHecke_of_isNullFamily (hN : IsNeat n 𝔑) {b : heckeAlgebra _
     have hf := let c := Module.finBasis ..; show (F.restrictScalars ℝ).det = (G.toMatrix c c).det by
       simp [det_apply', hG, ← det_toMatrix (c.ofZLatticeBasis ℝ), toMatrix_apply].trans_ne (by
       rw [Int.cast_ne_zero, map_add, toMatrix_one, map_smul, det_one_add_smul]; omega)
-    obtain ⟨le, dL⟩ := (hG ⟨·, ·⟩ ▸ (G _).2), show F.det = _ by
+    obtain ⟨le, dL⟩ := (hG ⟨·, ·⟩ ▸ (G _).property), show F.det = _ by
       erw [det_restrictScalars, det_mulVecLin, ← cmEmbedding.map_det,
         det_pi (LinearMap.mul ℂ ℂ <| Φ · _)]
     exact ⟨le, (hf <| by simp [det_restrictScalars, dL, ·]), (relIndex_comap_lattice le

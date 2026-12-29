@@ -120,9 +120,12 @@ lemma isStep_stepField [StablyUnram E] {p} (hp : Nat.Prime p) (h : p • χ = 0)
       map_one, P.ne_bot])).imp (by simp [← algebraMap_intTrace (A := 𝓞 E)])⟩).1 (by
     rw [finrank_fixedFieldOf, eq_comm, ← hp.dvd_iff_eq (h₀ <| index_eq_one.1 · |>.ge ⟨⟩), index_ker]
     have le : (toHom (symmetrise χ)).range ≤ (ofZMod p).toMultiplicative.range := by
-      rintro _ ⟨_, rfl⟩
-      exact χ.property.2 .. ▸ exists_ofZMod congr($(h).val _)
-    exact .trans (card_dvd_of_le le) (p.card_zmod ▸ card_range_dvd (ofZMod p).toMultiplicative))
+      rintro _ ⟨g, rfl⟩
+      obtain ⟨a, ha⟩ := exists_ofZMod (n := p) (a := χ.val g + χ.val (conjGal g))
+        (χ.property.2 .. ▸ congr($(h).val _))
+      exact ⟨a, ha⟩
+    exact (card_dvd_of_le le).trans ((card_range_dvd (ofZMod p).toMultiplicative).trans
+      ((Nat.card_congr Multiplicative.toAdd).trans p.card_zmod).dvd))
 
 /-- Grunwald: for E with Weil data, w split and χ ≠ 1 a tame character of E_w^× killed by the
 prime p, some ν trivial at w gives a degree-p step E' with Weil data and one place above w,
