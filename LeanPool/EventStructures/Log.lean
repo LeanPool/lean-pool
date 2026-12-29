@@ -105,7 +105,7 @@ def CompatibleComputations (l : Set es.Event) : Type _ :=
 /-- Extract the underlying computation from a compatible computation. -/
 def CompatibleComputations.val {l : Set es.Event} (σ : CompatibleComputations es l) :
     Computations es :=
-  σ.val
+  Subtype.val σ
 
 /-- Extract the compatibility proof. -/
 lemma CompatibleComputations.compatible {l : Set es.Event} (σ : CompatibleComputations es l) :

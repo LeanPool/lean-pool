@@ -107,7 +107,7 @@ theorem Equiv.Perm.permMatrix_mem_unitaryGroup (e : Perm d) :
     -- Since the conjugate transpose of a permutation matrix is the permutation matrix of
     -- the inverse permutation, we have:
     have h_conj_transpose : star (Equiv.Perm.permMatrix R e) = (Equiv.Perm.permMatrix R e)ᵀ := by
-      ext i j; simp [Equiv.Perm.permMatrix];
+      ext i j; simp [Equiv.Perm.permMatrix]
     simp_all [mul_eq_one_comm]
   · simp_all only [Matrix.transpose_permMatrix]
     convert! h_perm_ortho using 2;
