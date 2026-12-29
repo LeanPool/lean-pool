@@ -167,7 +167,7 @@ theorem eLpNorm_sub_volumeAverage_le_two_mul {A : Set (Vec d)} (h0 : volume A â‰
   have hgmeas : AEStronglyMeasurable (fun y => f y - c) mu :=
     hf.sub aestronglyMeasurable_const
   have hg : MemLp (fun y => f y - c) 2 mu :=
-    (lt_top_iff_ne_top.mpr hinf)
+    (MeasureTheory.memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr (lt_top_iff_ne_top.mpr hinf)
   have hgint : Integrable (fun y => f y - c) mu := hg.integrable (by norm_num)
   have hfint : Integrable f mu := by
     have hsum := hgint.add (integrable_const c)

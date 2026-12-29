@@ -730,7 +730,8 @@ private theorem centeredCubeH10ScalarDivergence_cz_of_one_lt_of_lt_two
       exact hvbound
     have hVq : MemLp (hilbertifyVecField v.toH1Function.grad)
         q.conjugate.exponent μ := by
-      refine memLp_iff_eLpNorm_of_isFiniteMeasure.mpr <| hVbound.trans_lt ?_
+      refine (memLp_iff_eLpNorm_of_ne_zero (zero_lt_one.trans q.conjugate.one_lt).ne').mpr <|
+        hVbound.trans_lt ?_
       apply ENNReal.mul_lt_top
       · exact (ENNReal.mul_ne_top hCtop.ne
           (ENNReal.inv_ne_top.mpr (ne_of_gt (ENNReal.ofReal_pos.mpr hsigma0)))).lt_top

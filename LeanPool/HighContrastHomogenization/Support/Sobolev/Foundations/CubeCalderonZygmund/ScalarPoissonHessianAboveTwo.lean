@@ -645,7 +645,7 @@ theorem exists_scalarPoisson_hessianHilbertMat_normalizedCubeMeasure_le_of_two_l
       have hF2zero : eLpNorm F 2 μ = 0 :=
         eLpNorm_eq_zero_of_ae_zero hFae
       have hrow2norm : eLpNorm (row i) 2 μ = 0 := by
-        apply le_zero_iff.mp
+        apply nonpos_iff_eq_zero.mp
         calc
           eLpNorm (row i) 2 μ ≤ ENNReal.ofReal
               (((cubeVolume Q)⁻¹) ^ (1 / 2 : ℝ) *
@@ -736,9 +736,10 @@ theorem exists_scalarPoisson_hessianHilbertMat_normalizedCubeMeasure_le_of_two_l
         · simpa only [Jrow, JF, low, theta, B, rho] using hintegrated
         · exact hlow
       have hrowq : MemLp (row i) q.exponent μ :=
-        hbound.trans_lt (ENNReal.mul_lt_top
-          (lt_top_iff_ne_top.mpr hCrow)
-          (by simpa only [Y, μ] using hFq.eLpNorm_lt_top))
+        (memLp_iff_eLpNorm_of_ne_zero (zero_lt_one.trans q.one_lt).ne').mpr <|
+          hbound.trans_lt (ENNReal.mul_lt_top
+            (lt_top_iff_ne_top.mpr hCrow)
+            (by simpa only [Y, μ] using hFq.eLpNorm_lt_top))
       exact ⟨hrowq, hbound⟩
   have hrowsMem : ∀ i, MemLp (row i) q.exponent μ := fun i ↦ (hrows i).1
   refine ⟨H, H.hessianHilbertMat_memLp_normalizedCubeMeasure_of_rows

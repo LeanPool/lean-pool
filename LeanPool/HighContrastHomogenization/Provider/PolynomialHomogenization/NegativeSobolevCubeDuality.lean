@@ -128,7 +128,7 @@ public noncomputable def cubeEuclideanWspL2FieldOfHsNormSq
     norm_num
   have hGmemL2 : MemLp (fun x => HilbertVec.ofVec (G x)) 2
       (normalizedCubeMeasure Q) :=
-    lt_top_iff_ne_top.mpr hL2top
+    (MeasureTheory.memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr (lt_top_iff_ne_top.mpr hL2top)
   have hsemisq :
       (cubeEuclideanWspESeminorm Q sF FiniteLpExponent.two G) ^ (2 : ℕ) =
         fracSeminormSq (openCubeSet Q) s G := by

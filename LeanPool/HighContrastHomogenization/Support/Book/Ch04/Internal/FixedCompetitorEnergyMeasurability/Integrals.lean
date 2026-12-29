@@ -61,11 +61,11 @@ theorem QuantitativeEllipticSlice.ae_hilbertMatrixL2_mem_ellipticMatrixSet
         quantitativeEllipticHilbertMatSet d k := by
   have hmem : ∀ᵐ x ∂ volumeMeasureOn U, x ∈ U := by
     exact
-      (MeasureTheory.ae_restrict_iff' (measurableSet_of_isEllipticFieldOn a.2)).2
+      (MeasureTheory.ae_restrict_iff' (measurableSet_of_isEllipticFieldOn a.property)).2
         (Filter.Eventually.of_forall fun x hx => hx)
   filter_upwards [QuantitativeEllipticSlice.coeFn_toHilbertMatrixL2 a, hmem] with x hcoeff hx
   rw [hcoeff]
-  simpa [quantitativeEllipticHilbertMatSet, restrictCoeffField, hx] using a.2.2 x hx
+  simpa [quantitativeEllipticHilbertMatSet, restrictCoeffField, hx] using a.property.2 x hx
 
 theorem IsPointwiseLocalSigmaMeasurableOn.measurable_entryTestObservable
     {Ω : Type*} [MeasurableSpace Ω] {d : ℕ} {A : Ω → CoeffField d} {U : Set (Vec d)}
@@ -205,7 +205,7 @@ theorem QuantitativeEllipticSlice.ae_fullBlockCoeffEntry_toHilbertMatrixL2_eq
     [MeasureTheory.IsFiniteMeasure (volumeMeasureOn U)]
     (a : {a : CoeffField d // QuantitativeEllipticSlice U k a})
     (α β : BlockCoord d) :
-    (fun x => toFullBlockMat (blockCoeffField a.1 x) α β)
+    (fun x => toFullBlockMat (blockCoeffField a.val x) α β)
       =ᵐ[volumeMeasureOn U]
         fun x =>
           toFullBlockMat
@@ -213,7 +213,7 @@ theorem QuantitativeEllipticSlice.ae_fullBlockCoeffEntry_toHilbertMatrixL2_eq
             α β := by
   have hmem : ∀ᵐ x ∂ volumeMeasureOn U, x ∈ U := by
     exact
-      (MeasureTheory.ae_restrict_iff' (measurableSet_of_isEllipticFieldOn a.2)).2
+      (MeasureTheory.ae_restrict_iff' (measurableSet_of_isEllipticFieldOn a.property)).2
         (Filter.Eventually.of_forall fun x hx => hx)
   filter_upwards [QuantitativeEllipticSlice.coeFn_toHilbertMatrixL2 a, hmem] with x hcoeff hx
   rw [hcoeff]
@@ -238,7 +238,7 @@ theorem QuantitativeEllipticSlice.weightedFullBlockCoeffEntryIntegral_eq_hilbert
     [MeasureTheory.IsFiniteMeasure (volumeMeasureOn U)]
     (a : {a : CoeffField d // QuantitativeEllipticSlice U k a})
     (w : Vec d → ℝ) (α β : BlockCoord d) :
-    ∫ x in U, w x * toFullBlockMat (blockCoeffField a.1 x) α β ∂MeasureTheory.volume =
+    ∫ x in U, w x * toFullBlockMat (blockCoeffField a.val x) α β ∂MeasureTheory.volume =
       ∫ x,
         w x *
           toFullBlockMat
@@ -357,18 +357,18 @@ theorem
       ℝ (QuantitativeEllipticSlice.localMeasurableSpace U k) (borel ℝ)
       (fun a =>
         ∫ x in U,
-          w x * toFullBlockMat (blockCoeffField a.1 x) α β ∂MeasureTheory.volume) := by
+          w x * toFullBlockMat (blockCoeffField a.val x) α β ∂MeasureTheory.volume) := by
   rw [show
       (fun a : {a : CoeffField d // QuantitativeEllipticSlice U k a} =>
         ∫ x in U,
-          w x * toFullBlockMat (blockCoeffField a.1 x) α β ∂MeasureTheory.volume) =
+          w x * toFullBlockMat (blockCoeffField a.val x) α β ∂MeasureTheory.volume) =
         fun a : {a : CoeffField d // QuantitativeEllipticSlice U k a} =>
           ∫ x,
             w x * Q (QuantitativeEllipticSlice.toHilbertMatrixL2 a x)
               ∂volumeMeasureOn U by
         funext a
         calc
-          ∫ x in U, w x * toFullBlockMat (blockCoeffField a.1 x) α β
+          ∫ x in U, w x * toFullBlockMat (blockCoeffField a.val x) α β
               ∂MeasureTheory.volume =
             ∫ x,
               w x *
@@ -407,7 +407,7 @@ theorem
       ℝ (QuantitativeEllipticSlice.localMeasurableSpace U k) (borel ℝ)
       (fun a =>
         ∫ x in U,
-          w x * toFullBlockMat (blockCoeffField a.1 x) α β ∂MeasureTheory.volume) := by
+          w x * toFullBlockMat (blockCoeffField a.val x) α β ∂MeasureTheory.volume) := by
   exact
     QuantitativeEllipticSlice.measurable_l2WeightedBlockEntryIntegral_of_lipschitz
       (measurable_toHilbertMatrixL2_of_isOpen_volume_ne_top hUopen hUfinite)
@@ -435,7 +435,7 @@ theorem QuantitativeEllipticSlice.measurable_l2WeightedFullBlockCoeffEntryIntegr
       ℝ (QuantitativeEllipticSlice.localMeasurableSpace U k) (borel ℝ)
       (fun a =>
         ∫ x in U,
-          w x * toFullBlockMat (blockCoeffField a.1 x) α β ∂MeasureTheory.volume) := by
+          w x * toFullBlockMat (blockCoeffField a.val x) α β ∂MeasureTheory.volume) := by
   obtain ⟨Q, hQ_lip, hQ_eq_on⟩ := hLip.extend_real
   refine
     QuantitativeEllipticSlice.measurable_l2WeightedBlockEntryIntegral_of_lipschitz
@@ -459,7 +459,7 @@ theorem
       ℝ (QuantitativeEllipticSlice.localMeasurableSpace U k) (borel ℝ)
       (fun a =>
         ∫ x in U,
-          w x * toFullBlockMat (blockCoeffField a.1 x) α β ∂MeasureTheory.volume) := by
+          w x * toFullBlockMat (blockCoeffField a.val x) α β ∂MeasureTheory.volume) := by
   exact
     QuantitativeEllipticSlice.measurable_l2WeightedFullBlockCoeffEntryIntegral_of_lipschitzOn
       (measurable_toHilbertMatrixL2_of_isOpen_volume_ne_top hUopen hUfinite)
@@ -480,7 +480,7 @@ theorem QuantitativeEllipticSlice.measurable_l2WeightedFullBlockCoeffEntryIntegr
       ℝ (QuantitativeEllipticSlice.localMeasurableSpace U k) (borel ℝ)
       (fun a =>
         ∫ x in U,
-          w x * toFullBlockMat (blockCoeffField a.1 x) α β ∂MeasureTheory.volume) := by
+          w x * toFullBlockMat (blockCoeffField a.val x) α β ∂MeasureTheory.volume) := by
   exact
     QuantitativeEllipticSlice.measurable_l2WeightedFullBlockCoeffEntryIntegral_of_lipschitzOn
       hToL2 hw α β
@@ -498,7 +498,7 @@ theorem
       ℝ (QuantitativeEllipticSlice.localMeasurableSpace U k) (borel ℝ)
       (fun a =>
         ∫ x in U,
-          w x * toFullBlockMat (blockCoeffField a.1 x) α β ∂MeasureTheory.volume) := by
+          w x * toFullBlockMat (blockCoeffField a.val x) α β ∂MeasureTheory.volume) := by
   exact
     QuantitativeEllipticSlice.measurable_l2WeightedFullBlockCoeffEntryIntegral
       (measurable_toHilbertMatrixL2_of_isOpen_volume_ne_top hUopen hUfinite)
@@ -569,7 +569,7 @@ theorem
       ℝ (QuantitativeEllipticSlice.localMeasurableSpace U k) (borel ℝ)
       (fun a =>
         ∫ x in U,
-          w x * toFullBlockMat (blockCoeffField a.1 x) α β ∂MeasureTheory.volume) := by
+          w x * toFullBlockMat (blockCoeffField a.val x) α β ∂MeasureTheory.volume) := by
   classical
   let μ := volumeMeasureOn U
   let C : ℝ :=
@@ -590,7 +590,7 @@ theorem
           ℝ (QuantitativeEllipticSlice.localMeasurableSpace U k) (borel ℝ)
           (fun a =>
             ∫ x in U,
-              s n x * toFullBlockMat (blockCoeffField a.1 x) α β
+              s n x * toFullBlockMat (blockCoeffField a.val x) α β
                 ∂MeasureTheory.volume) := by
     intro n
     exact
@@ -601,25 +601,25 @@ theorem
         (fun n : ℕ =>
           fun a : {a : CoeffField d // QuantitativeEllipticSlice U k a} =>
             ∫ x in U,
-              s n x * toFullBlockMat (blockCoeffField a.1 x) α β
+              s n x * toFullBlockMat (blockCoeffField a.val x) α β
                 ∂MeasureTheory.volume)
         atTop
         (𝓝
           fun a : {a : CoeffField d // QuantitativeEllipticSlice U k a} =>
             ∫ x in U,
-              w x * toFullBlockMat (blockCoeffField a.1 x) α β
+              w x * toFullBlockMat (blockCoeffField a.val x) α β
                 ∂MeasureTheory.volume) := by
     rw [tendsto_pi_nhds]
     intro a
     have hprod_int :
         MeasureTheory.Integrable
-          (fun x => w x * toFullBlockMat (blockCoeffField a.1 x) α β) μ := by
+          (fun x => w x * toFullBlockMat (blockCoeffField a.val x) α β) μ := by
       simpa [μ] using
-        a.2.integrable_weightedFullBlockCoeffEntry_of_integrable hw_int α β
+        a.property.integrable_weightedFullBlockCoeffEntry_of_integrable hw_int α β
     have hs_prod_int :
         ∀ n,
           MeasureTheory.Integrable
-            (fun x => s n x * toFullBlockMat (blockCoeffField a.1 x) α β) μ := by
+            (fun x => s n x * toFullBlockMat (blockCoeffField a.val x) α β) μ := by
       intro n
       have hs_int :
           MeasureTheory.Integrable (s n) μ := by
@@ -627,22 +627,22 @@ theorem
           (MeasureTheory.SimpleFunc.integrable_of_isFiniteMeasure
             (MeasureTheory.SimpleFunc.approxOn w hw_meas (Set.range w ∪ {0}) 0 (by simp) n))
       simpa [μ] using
-        a.2.integrable_weightedFullBlockCoeffEntry_of_integrable hs_int α β
+        a.property.integrable_weightedFullBlockCoeffEntry_of_integrable hs_int α β
     have hcoeff_bound :
         ∀ᵐ x ∂ μ,
-          ‖toFullBlockMat (blockCoeffField a.1 x) α β‖ ≤ C := by
+          ‖toFullBlockMat (blockCoeffField a.val x) α β‖ ≤ C := by
       have hmem : ∀ᵐ x ∂ μ, x ∈ U := by
         simpa [μ] using
           (MeasureTheory.ae_restrict_iff'
-              (measurableSet_of_isEllipticFieldOn a.2)).2
+              (measurableSet_of_isEllipticFieldOn a.property)).2
             (Filter.Eventually.of_forall fun x hx => hx)
       filter_upwards [hmem] with x hx
       simpa [μ, C, Real.norm_eq_abs] using
-        abs_toFullBlockMat_blockCoeffField_entry_le_of_isEllipticFieldOn a.2 hx α β
+        abs_toFullBlockMat_blockCoeffField_entry_le_of_isEllipticFieldOn a.property hx α β
     have hbound :
         ∀ n,
           ∀ᵐ x ∂ μ,
-            ‖s n x * toFullBlockMat (blockCoeffField a.1 x) α β‖ ≤
+            ‖s n x * toFullBlockMat (blockCoeffField a.val x) α β‖ ≤
               (2 * C) * ‖w x‖ := by
       intro n
       filter_upwards [hcoeff_bound] with x hxcoeff
@@ -652,11 +652,11 @@ theorem
           MeasureTheory.SimpleFunc.norm_approxOn_zero_le hw_meas
             (s := Set.range w ∪ {0}) (by simp) x n
       have hmul_nonneg : 0 ≤ ‖w x‖ + ‖w x‖ := by positivity
-      have hcoeff_nonneg : 0 ≤ ‖toFullBlockMat (blockCoeffField a.1 x) α β‖ := by
+      have hcoeff_nonneg : 0 ≤ ‖toFullBlockMat (blockCoeffField a.val x) α β‖ := by
         positivity
       calc
-        ‖s n x * toFullBlockMat (blockCoeffField a.1 x) α β‖
-            = ‖s n x‖ * ‖toFullBlockMat (blockCoeffField a.1 x) α β‖ := by
+        ‖s n x * toFullBlockMat (blockCoeffField a.val x) α β‖
+            = ‖s n x‖ * ‖toFullBlockMat (blockCoeffField a.val x) α β‖ := by
               exact norm_mul _ _
         _ ≤ (‖w x‖ + ‖w x‖) * C := by
               exact mul_le_mul hsx hxcoeff hcoeff_nonneg hmul_nonneg
@@ -668,9 +668,9 @@ theorem
         ∀ᵐ x ∂ μ,
           Tendsto
             (fun n : ℕ =>
-              s n x * toFullBlockMat (blockCoeffField a.1 x) α β)
+              s n x * toFullBlockMat (blockCoeffField a.val x) α β)
             atTop
-            (𝓝 (w x * toFullBlockMat (blockCoeffField a.1 x) α β)) := by
+            (𝓝 (w x * toFullBlockMat (blockCoeffField a.val x) α β)) := by
       refine Filter.Eventually.of_forall ?_
       intro x
       exact
@@ -681,9 +681,9 @@ theorem
       MeasureTheory.tendsto_integral_of_dominated_convergence
         (μ := μ) (G := ℝ)
         (F := fun n x =>
-          s n x * toFullBlockMat (blockCoeffField a.1 x) α β)
+          s n x * toFullBlockMat (blockCoeffField a.val x) α β)
         (f := fun x =>
-          w x * toFullBlockMat (blockCoeffField a.1 x) α β)
+          w x * toFullBlockMat (blockCoeffField a.val x) α β)
         (fun x => (2 * C) * ‖w x‖)
         (fun n => (hs_prod_int n).aestronglyMeasurable)
         hbound_int hbound hlim
@@ -708,7 +708,7 @@ theorem QuantitativeEllipticSlice.measurable_integrableWeightedFullBlockCoeffEnt
       ℝ (QuantitativeEllipticSlice.localMeasurableSpace U k) (borel ℝ)
       (fun a =>
         ∫ x in U,
-          w x * toFullBlockMat (blockCoeffField a.1 x) α β ∂MeasureTheory.volume) := by
+          w x * toFullBlockMat (blockCoeffField a.val x) α β ∂MeasureTheory.volume) := by
   classical
   let w' : Vec d → ℝ := hw.aestronglyMeasurable.mk w
   have hw'_meas : Measurable w' := by
@@ -720,17 +720,17 @@ theorem QuantitativeEllipticSlice.measurable_integrableWeightedFullBlockCoeffEnt
         ℝ (QuantitativeEllipticSlice.localMeasurableSpace U k) (borel ℝ)
         (fun a =>
           ∫ x in U,
-            w' x * toFullBlockMat (blockCoeffField a.1 x) α β
+            w' x * toFullBlockMat (blockCoeffField a.val x) α β
               ∂MeasureTheory.volume) :=
     QuantitativeEllipticSlice.measurable_integrableWeightedBlockEntryIntegral
         hToL2 hw'_meas hw'_int α β
   rw [show
       (fun a : {a : CoeffField d // QuantitativeEllipticSlice U k a} =>
         ∫ x in U,
-          w x * toFullBlockMat (blockCoeffField a.1 x) α β ∂MeasureTheory.volume) =
+          w x * toFullBlockMat (blockCoeffField a.val x) α β ∂MeasureTheory.volume) =
         fun a : {a : CoeffField d // QuantitativeEllipticSlice U k a} =>
           ∫ x in U,
-            w' x * toFullBlockMat (blockCoeffField a.1 x) α β
+            w' x * toFullBlockMat (blockCoeffField a.val x) α β
               ∂MeasureTheory.volume by
         funext a
         apply MeasureTheory.integral_congr_ae
@@ -751,7 +751,7 @@ theorem
       ℝ (QuantitativeEllipticSlice.localMeasurableSpace U k) (borel ℝ)
       (fun a =>
         ∫ x in U,
-          w x * toFullBlockMat (blockCoeffField a.1 x) α β ∂MeasureTheory.volume) := by
+          w x * toFullBlockMat (blockCoeffField a.val x) α β ∂MeasureTheory.volume) := by
   exact
     QuantitativeEllipticSlice.measurable_integrableWeightedFullBlockCoeffEntryIntegral
       (measurable_toHilbertMatrixL2_of_isOpen_volume_ne_top hUopen hUfinite)
@@ -1069,14 +1069,14 @@ theorem
         Measurable fun a : {a : CoeffField d // QuantitativeEllipticSlice U k a} =>
           ∫ x in U,
             blockEnergyEntryWeight X α β x *
-              toFullBlockMat (blockCoeffField a.1 x) α β ∂MeasureTheory.volume) :
+              toFullBlockMat (blockCoeffField a.val x) α β ∂MeasureTheory.volume) :
     Measurable fun a : {a : CoeffField d // QuantitativeEllipticSlice U k a} =>
-      blockEnergyAverage U a.1 X := by
+      blockEnergyAverage U a.val X := by
   exact measurable_blockEnergyAverage_comp_of_measurable_weightedFullBlockCoeffEntryIntegrals
-    (A := fun a : {a : CoeffField d // QuantitativeEllipticSlice U k a} => a.1)
+    (A := fun a : {a : CoeffField d // QuantitativeEllipticSlice U k a} => a.val)
     (X := X)
     (fun a α β =>
-      a.2.integrableOn_weightedFullBlockCoeffEntry_of_memBlockL2 hX α β)
+      a.property.integrableOn_weightedFullBlockCoeffEntry_of_memBlockL2 hX α β)
     hMeas
 
 /-- Fixed-competitor energy averages are measurable on a quantitative elliptic
@@ -1092,14 +1092,14 @@ theorem measurable_blockEnergyAverage_quantitativeSlice
     (X : BlockState d) (hX : MemBlockL2 U X.eval) :
     @Measurable {a : CoeffField d // QuantitativeEllipticSlice U k a}
       ℝ (QuantitativeEllipticSlice.localMeasurableSpace U k) (borel ℝ)
-      (fun a => blockEnergyAverage U a.1 X) := by
+      (fun a => blockEnergyAverage U a.val X) := by
   let : MeasurableSpace {a : CoeffField d // QuantitativeEllipticSlice U k a} :=
     QuantitativeEllipticSlice.localMeasurableSpace U k
   exact measurable_blockEnergyAverage_comp_of_measurable_weightedFullBlockCoeffEntryIntegrals
-    (A := fun a : {a : CoeffField d // QuantitativeEllipticSlice U k a} => a.1)
+    (A := fun a : {a : CoeffField d // QuantitativeEllipticSlice U k a} => a.val)
     (X := X)
     (fun a α β =>
-      a.2.integrableOn_weightedFullBlockCoeffEntry_of_memBlockL2 hX α β)
+      a.property.integrableOn_weightedFullBlockCoeffEntry_of_memBlockL2 hX α β)
     (fun α β =>
       QuantitativeEllipticSlice.measurable_integrableWeightedFullBlockCoeffEntryIntegral
         hToL2 (integrable_blockEnergyEntryWeight_of_memBlockL2 hX α β) α β)

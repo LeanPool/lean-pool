@@ -67,7 +67,7 @@ frozen source statement can quantify the manuscript's raw `s : ℝ` without a
 proof-valued carrier or an equality premise. -/
 noncomputable def lowerEllipticityProfile (C gamma s : ℝ)
     (q : CoarseEllipticityExponent) : ℝ :=
-  match q.1 with
+  match q.val with
   | .finite q =>
       if q < 2 then
         C * Real.rpow (s / (2 * s - gamma)) (2 / q)

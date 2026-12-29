@@ -68,24 +68,24 @@ namespace ShellField
 variable {d : ℕ}
 
 instance instCoeFunShellField : CoeFun (ShellField d) (fun _ ↦ Vec d → Mat d) :=
-  ⟨fun j ↦ j.1.1⟩
+  ⟨fun j ↦ j.val.1⟩
 
 /-- The continuous first derivative stored in the exact frozen carrier. -/
 def deriv (j : ShellField d) : C(Vec d, Vec d →L[ℝ] Mat d) :=
-  j.1.2.1
+  j.val.2.1
 
 /-- The continuous second derivative stored in the exact frozen carrier. -/
 def secondDeriv (j : ShellField d) :
     C(Vec d, Vec d →L[ℝ] (Vec d →L[ℝ] Mat d)) :=
-  j.1.2.2
+  j.val.2.2
 
 theorem hasFDerivAt (j : ShellField d) (x : Vec d) :
     HasFDerivAt j (deriv j x) x :=
-  j.2.1 x
+  j.property.1 x
 
 theorem deriv_hasFDerivAt (j : ShellField d) (x : Vec d) :
     HasFDerivAt (deriv j) (secondDeriv j x) x :=
-  j.2.2.1 x
+  j.property.2.1 x
 
 /-- The stored first derivative is continuously differentiable. -/
 theorem contDiff_deriv (j : ShellField d) :
@@ -102,7 +102,7 @@ theorem contDiff_two (j : ShellField d) :
 
 theorem skew_entry (j : ShellField d) (x : Vec d) (i k : Fin d) :
     j x i k = -j x k i :=
-  j.2.2.2 x i k
+  j.property.2.2 x i k
 
 theorem skew (j : ShellField d) (x : Vec d) :
     matTranspose (j x) = -j x := by
@@ -127,13 +127,13 @@ theorem secondDeriv_unique (j : ShellField d) {x : Vec d}
 stored derivatives. -/
 @[ext]
 theorem ext {j k : ShellField d} (h : ∀ x, j x = k x) : j = k := by
-  have hval : j.1.1 = k.1.1 := ContinuousMap.ext h
-  have hfirst : j.1.2.1 = k.1.2.1 := by
+  have hval : j.val.1 = k.val.1 := ContinuousMap.ext h
+  have hfirst : j.val.2.1 = k.val.2.1 := by
     apply ContinuousMap.ext
     intro x
     apply k.deriv_unique
     simpa only [hval] using! j.hasFDerivAt x
-  have hsecond : j.1.2.2 = k.1.2.2 := by
+  have hsecond : j.val.2.2 = k.val.2.2 := by
     apply ContinuousMap.ext
     intro x
     apply k.secondDeriv_unique
@@ -146,10 +146,10 @@ def forgetShell (j : ShellField d) : RegCoeffField d where
   toFun := j
   entry_measurable := fun i k ↦
     ((continuous_apply k).comp
-      ((continuous_apply i).comp j.1.1.continuous)).measurable
+      ((continuous_apply i).comp j.val.1.continuous)).measurable
   entry_locInt := fun i k ↦
     ((continuous_apply k).comp
-      ((continuous_apply i).comp j.1.1.continuous)).locallyIntegrable
+      ((continuous_apply i).comp j.val.1.continuous)).locallyIntegrable
 
 @[simp]
 theorem forgetShell_apply (j : ShellField d) (x : Vec d) :

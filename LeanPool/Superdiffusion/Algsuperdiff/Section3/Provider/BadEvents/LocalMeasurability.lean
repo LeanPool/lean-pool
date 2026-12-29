@@ -178,7 +178,7 @@ theorem measurable_entry_eval_lihLocalSigma {U : Set (Vec d)} {x : Vec d} {r : â
     fun n => measurable_setAverage_entry_lihLocalSigma (hsub n) i k
   refine measurable_of_tendsto_metrizable hmeas (tendsto_pi_nhds.2 fun j => ?_)
   have hcont : Continuous (fun y : Vec d => j y i k) :=
-    (continuous_apply k).comp ((continuous_apply i).comp j.1.1.continuous)
+    (continuous_apply k).comp ((continuous_apply i).comp j.val.1.continuous)
   exact tendsto_setAverage_closedBall hcont x hpos hrho
 
 /-- Every point of an open ball around `x` inherits the interior-point
