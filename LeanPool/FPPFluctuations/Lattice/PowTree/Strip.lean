@@ -117,7 +117,7 @@ theorem powTree_measure_free_translate (F : Measure ℝ≥0) [IsProbabilityMeasu
       P {ω | (passageTime ω 0 z : ℝ) ∈ S} := by
   let A : Set (Config 1) := {ω | (passageTime ω 0 z : ℝ) ∈ S}
   have hm : MeasurableSet A :=
-    ((continuous_subtypeVal : Continuous ((↑) : ℝ≥0 → ℝ)).measurable.comp
+    (NNReal.continuous_coe.measurable.comp
       (measurable_passageTime 0 z)) hS
   have he : translate u ⁻¹' A = {ω | (passageTime ω u (z + u) : ℝ) ∈ S} := by
     ext ω

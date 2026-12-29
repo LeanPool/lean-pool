@@ -48,7 +48,7 @@ theorem uniformLaw_singleton (t : ℝ≥0) : uniformLaw {t} = 0 := by
   · intro u hu
     exact congrArg NNReal.toReal hu
   · by_cases ht : (t : ℝ) ≤ 1
-    · have heq : {u : I | (u : ℝ) = t} = {⟨t, t.2, ht⟩} := by
+    · have heq : {u : I | (u : ℝ) = t} = {⟨t, t.val_nonneg, ht⟩} := by
         ext u
         simp only [mem_ofPred_eq, mem_singleton_iff, Subtype.ext_iff]
       rw [heq, measure_singleton]
@@ -56,7 +56,7 @@ theorem uniformLaw_singleton (t : ℝ≥0) : uniformLaw {t} = 0 := by
         ext u
         simp only [mem_ofPred_eq, mem_empty_iff_false, iff_false]
         intro hu
-        exact ht (hu ▸ u.2.2)
+        exact ht (hu ▸ u.property.2)
       rw [heq, measure_empty]
 
 theorem uniformLaw_ae_lt_one : ∀ᵐ u ∂uniformLaw, u < 1 := by
@@ -66,7 +66,7 @@ theorem uniformLaw_ae_lt_one : ∀ᵐ u ∂uniformLaw, u < 1 := by
     apply ae_iff.2
     simpa only [not_not, ofPred_eq_eq_singleton] using (measure_singleton (1 : I))
   filter_upwards [hn] with u hu
-  exact lt_of_le_of_ne (show uniformValue u ≤ 1 from u.2.2)
+  exact lt_of_le_of_ne (show uniformValue u ≤ 1 from u.property.2)
     (fun h => hu (Subtype.ext (congrArg NNReal.toReal h)))
 
 variable (F : Measure ℝ≥0)

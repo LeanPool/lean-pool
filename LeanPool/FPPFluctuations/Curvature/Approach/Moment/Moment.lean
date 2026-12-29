@@ -274,9 +274,9 @@ private abbrev ApproachMomentOfUsefulOfInputsConclusion (F : Measure ℝ≥0)
             (refill (⋃ z ∈ Z, approachBoxEdges μ t (k ^ 19) ρ z.1 z.2) x ξ)) ^ j
           ∂Measure.infinitePi (fun _ : Edge 1 => F) ≤ ENNReal.ofReal C
 
+open Classical in
 /-- The proof of `approach_moment_of_useful_of_inputs`, stated with names for its long hypotheses
 and its conclusion. -/
-open Classical in
 private theorem approach_moment_of_useful_of_inputs_core
     (h_approach_make_of_useful : ApproachMakeOfUsefulInput) (h_scaleR_growth : ScaleRGrowthInput)
     (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F) (P : Measure (Config 1))

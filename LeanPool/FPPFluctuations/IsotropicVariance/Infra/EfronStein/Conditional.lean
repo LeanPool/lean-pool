@@ -310,8 +310,8 @@ theorem labelVector_preimage_singleton (ℓ : (i : I) → X i → Λ i) (J : Fin
     simp [hi, labelVector]
   · intro h
     funext j
-    have := h j j.2
-    simpa [j.2, labelVector] using this
+    have := h j j.property
+    simpa [j.property, labelVector] using this
 
 /-- **Given the labels, the coordinates are independent**: the law of `x` conditioned on the
 labels `c` of the coordinates in `J` is the product of the laws of the coordinates conditioned on

@@ -136,6 +136,135 @@ private theorem sc_central_eventually_small_walk_tail (n : ℕ → ℕ) (hn : Te
   filter_upwards [hlimexp.eventually_lt_const hε] with j hj
   simpa only [Nat.cast_pow] using hj.le
 
+private theorem sc_central_profile_upper_part1 (μ : PtNorm (1 : ℕ)) (ρ : ℝ) (c : ℕ → ScStripFrame)
+    (ht : ∀ (j : ℕ), |(c j).t| ≤ (2 : ℝ)) (N : ℕ → ℕ) (h d : ℝ) (mode : ScPenaltyChoice) (lam : ℝ)
+    (U : ℕ → Config (1 : ℕ) → C(EuclideanSpace ℝ (Fin (2 : ℕ)), ℝ)) (H : ℝ → ℝ)
+    (hconv : ConvexOn ℝ univ H) :
+    let ξ : ℝ := match mode with
+        | ScPenaltyChoice.symm M => M * lam
+        | ScPenaltyChoice.asymm δ => (((↑μ : Seminorm ℝ (Pt (1 : ℕ))) : Pt (1 : ℕ) → ℝ) (pt2 (0 :
+            ℝ) (1 : ℝ)) - δ) * lam / d
+    let η : ℝ := (H (0 : ℝ) - (2 : ℝ) * ξ) / (5 : ℝ)
+    let φ : ℕ → Fin (2 : ℕ) → ℝ → ℝ := fun (j : ℕ) ↦ (c j).penalty μ mode lam
+    ∀ (q : ℝ)
+      (hscale : ∀ (j : ℕ), q * (↑(c j).n : ℝ) ^ ρ ≤ (c j).Q ∧ q * (c j).Q ≤ (c j).width μ ∧ |(c
+          j).secant μ| + (c j).Q / (c j).width μ ≤ ((↑μ : Seminorm ℝ (Pt (1 : ℕ))) : Pt (1 : ℕ) →
+          ℝ) (pt2 (0 : ℝ) (1 : ℝ)))
+      (_hp : ∀ (j : ℕ), |(c j).secant μ| ≤ ((↑μ : Seminorm ℝ (Pt (1 : ℕ))) : Pt (1 : ℕ) → ℝ) (pt2
+          (0 : ℝ) (1 : ℝ))) (C : ℝ) (hC : (0 : ℝ) < C) (k : ℕ) (_hk : (0 : ℕ) < k)
+      (hr : (1 : ℝ) < (↑k : ℝ) * h)
+      (_hRsmall : C * ((↑k : ℝ) * h) ^ ((1 : ℝ) - ρ / (2 : ℝ)) < (↑k : ℝ) * η),
+    let s : ℕ → ℕ := fun (j : ℕ) ↦ k * N j
+    let r : ℝ := (↑k : ℝ) * h
+    let R : ℝ := C * r ^ ((1 : ℝ) - ρ / (2 : ℝ))
+    ∀ (_hR : (0 : ℝ) < R),
+    let v : ℕ → Vertex (1 : ℕ) := fun (j : ℕ) ↦ vtx (↑(s j) : ℤ) ⌊(c j).t * (↑(s j) : ℝ)⌋
+    let Y : ℕ → Vertex (1 : ℕ) → ℝ := fun (j : ℕ) ↦ scCoordY (c j).t ((c j).width μ)
+    let W : ℕ → Config (1 : ℕ) → ℝ := fun (j : ℕ) (ω : Config (1 : ℕ)) ↦ (c j).reduced μ (0 :
+        Vertex (1 : ℕ)) (v j) (↑(passageTime ω (0 : Vertex (1 : ℕ)) (v j)) : ℝ)
+    ∀ (_hvY : ∀ (j : ℕ), |Y j (v j)| ≤ ((c j).width μ)⁻¹)
+      (_hY₀ : ∀ (j : ℕ), Y j (0 : Vertex (1 : ℕ)) = (0 : ℝ)) (Dtrim : ℝ),
+    let T : ℕ → ℕ → Vertex (1 : ℕ) := fun (j l : ℕ) ↦ scCentralOrigin (c j) (N j) l
+    let Trim : ℕ → ℕ → Set (Config (1 : ℕ)) := fun (j l : ℕ) ↦ scCentralTrimBad (c j) μ (T j l) (N
+        j) (φ j) (3 : ℕ) Dtrim
+    ∀ (L : ℝ),
+    let Loc : ℕ → Set (Config (1 : ℕ)) := fun (j : ℕ) ↦ {ω : Config (1 : ℕ) | ∃ (i : ℤ) (m : ℤ),
+        |(c j).startHeight μ i| ≤ (1 : ℝ) ∧ |(c j).endHeight μ (s j) m| ≤ (1 : ℝ) ∧ ∃ (p :
+        (latticeGraph (1 : ℕ)).Walk ((0 : Vertex (1 : ℕ)) + vtx (0 : ℤ) i) ((0 : Vertex (1 : ℕ)) +
+        vtx (↑(s j) : ℤ) m)), (c j).reduced μ ((0 : Vertex (1 : ℕ)) + vtx (0 : ℤ) i) ((0 : Vertex
+        (1 : ℕ)) + vtx (↑(s j) : ℤ) m) (↑(walkCost ω p) : ℝ) ≤ R ∧ ∃ u ∈ p.support, (0 : Vertex (1
+        : ℕ)).1 ≤ u.1 ∧ u.1 ≤ (0 : Vertex (1 : ℕ)).1 + (↑(s j) : ℤ) ∧ L < |scCoordY (c j).t ((c
+        j).width μ) (u - (0 : Vertex (1 : ℕ)))|}
+    let FieldBad : ℕ → Set (Config (1 : ℕ)) := fun (j : ℕ) ↦ {ω : Config (1 : ℕ) | ∃ z ∈
+        scCentralWindow (L + (1 : ℝ)), η < |(U j ω : EuclideanSpace ℝ (Fin (2 : ℕ)) → ℝ) z - H
+        (z.ofLp (1 : Fin (2 : ℕ)) - z.ofLp (0 : Fin (2 : ℕ)))|}
+    let E : ℕ → ℕ → Set (Config (1 : ℕ)) := fun (j l : ℕ) ↦ translate (T j l) ⁻¹' FieldBad j
+    let K : Finset ℕ := Finset.range k
+    let TR : ℕ → Set (Config (1 : ℕ)) := fun (j : ℕ) ↦ ⋃ l ∈ K, Trim j l
+    let FL : ℕ → Set (Config (1 : ℕ)) := fun (j : ℕ) ↦ ⋃ l ∈ K, E j l
+    ∀ (a : ℝ) (_ha : (0 : ℝ) < a),
+    let Cheap : ℕ → Set (Config (1 : ℕ)) := fun (j : ℕ) ↦ {ω : Config (1 : ℕ) | ∃ (u : Vertex (1 :
+        ℕ)) (p : (latticeGraph (1 : ℕ)).Walk (0 : Vertex (1 : ℕ)) u), p.IsPath ∧ (c j).n ^ (2 : ℕ)
+        ≤ p.length ∧ (↑(walkCost ω p) : ℝ) ≤ a * (↑p.length : ℝ)}
+    let V : ℝ := ((↑μ : Seminorm ℝ (Pt (1 : ℕ))) : Pt (1 : ℕ) → ℝ) (pt2 (0 : ℝ) (1 : ℝ))
+    let B : ℝ := (r + (1 : ℝ)) * (slopeCost μ (0 : ℝ) + (2 : ℝ) * V) + V + R
+    let M : ℝ := max (B / a) ((2 : ℝ) * (r + (1 : ℝ)) + (2 : ℝ))
+    ∀ (m : ℕ) (_hm : M ≤ (↑m : ℝ)) (j : ℕ)
+      (_hjready : m ≤ (c j).n ∧ (c j).width μ ≤ (1 : ℝ) * (↑(c j).n : ℝ) ∧ (2 : ℕ) ≤ s j ∧ (↑(s j)
+          : ℝ) ≤ ((↑k : ℝ) * h + (1 : ℝ)) * (↑(c j).n : ℝ)) (_hjQn : (c j).Q ≤ (↑(c j).n : ℝ))
+      (_hjw : (1 : ℝ) ≤ (c j).width μ) (_hjend : H (0 : ℝ) - η < H (Y j (v j) / (↑k : ℝ)))
+      (_hjerror : Dtrim * Real.log ((2 : ℝ) + (↑(c j).n : ℝ)) ^ (2 : ℕ) / (c j).Q ≤ η)
+      (_hjpen : φ j (0 : Fin (2 : ℕ)) (0 : ℝ) + φ j (1 : Fin (2 : ℕ)) (0 : ℝ) < (2 : ℝ) * ξ + η),
+    let b : ScStripFrame := c j
+    ∀ (ω : Config (1 : ℕ))
+      (_hrepω : ∀ (l : ℕ) (z : EuclideanSpace ℝ (Fin (2 : ℕ))), b.penalized μ (0 : Vertex (1 : ℕ))
+          (N j) (φ j) (translate (T j l) ω) z = (↑((U j (translate (T j l) ω) : EuclideanSpace ℝ
+          (Fin (2 : ℕ)) → ℝ) z) : EReal))
+      (p : (latticeGraph (1 : ℕ)).Walk (0 : Vertex (1 : ℕ)) (v j)) (_hpPath : p.IsPath)
+      (hpCost : walkCost ω p = passageTime ω (0 : Vertex (1 : ℕ)) (v j)) (hcostω : ¬R < W j ω)
+      (_hlocω : ω ∉ Loc j) (_htrimω : ω ∉ TR j) (_hfieldω : ω ∉ FL j) (_hcheapω : ω ∉ Cheap j)
+      (_hpRed : b.reduced μ (0 : Vertex (1 : ℕ)) (v j) (↑(walkCost ω p) : ℝ) ≤ R),
+    False := by
+  intro ξ η φ q hscale hp C hC k hk hr hRsmall s r R hR v Y W hvY hY₀ Dtrim T Trim L Loc FieldBad
+    E K TR FL a ha Cheap V B M m hm j hjready hjQn hjw hjend hjerror hjpen b ω hrepω p hpPath
+      hpCost hcostω hlocω htrimω hfieldω hcheapω hpRed
+  have hphysical := sc_central_walk_cost_le_linear b μ (s j) (ht j) hR.le
+    hjready.2.2.2 hjQn (hp j) hpRed
+  have hn1 : (1 : ℝ) ≤ b.n := by exact_mod_cast b.hn
+  have hnM : M ≤ (b.n : ℝ) := hm.trans (by exact_mod_cast hjready.1)
+  have hpLen := sc_central_short_minimizer b ω p hpPath ha ((le_max_left _ _).trans hnM)
+    hphysical hcheapω
+  have hwin (u : Vertex 1) (hu : u ∈ p.support) (hu₀ : 0 ≤ u.1) (hu₁ : u.1 ≤ (s j : ℤ)) :
+      |Y j u| ≤ L := by
+    by_contra! h
+    apply hlocω
+    have hEnd : |b.endHeight μ (s j) ⌊b.t * s j⌋| ≤ 1 := by
+      change |Y j (v j)| ≤ 1
+      exact (hvY j).trans (inv_le_one_of_one_le₀ hjw)
+    let p' : (latticeGraph 1).Walk (0 + vtx 0 0) (0 + v j) :=
+      p.copy (by rw [zero_add]; rfl) (zero_add _).symm
+    refine ⟨0, ⌊b.t * s j⌋, by simp [ScStripFrame.startHeight], hEnd, p', ?_,
+      u, by simpa [p'] using hu, ?_⟩
+    · simpa only [p', v, zero_add, CurvatureVariance.Infra.Geodesics.walkCost_copy,
+        show vtx 0 0 = (0 : Vertex 1) by rfl] using hpRed
+    · simpa only [Prod.fst_zero, zero_add, sub_zero] using And.intro hu₀ (And.intro hu₁ h)
+  let Ecost := η + (φ j 0 0 + φ j 1 0) + Dtrim * Real.log (2 + b.n) ^ 2 / b.Q
+  have hpieces : ∀ l < k, ∀ {u u' : Vertex 1} (γ : (latticeGraph 1).Walk u u'),
+      u.1 = (l * N j : ℕ) → u'.1 = ((l + 1) * N j : ℕ) →
+      (∀ z ∈ γ.support, z ∈ p.support) →
+      H (Y j u' - Y j u) - Ecost ≤ b.reduced μ u u' (walkCost ω γ : ℝ) := by
+    intro l hl u u' γ hu hu' hsub
+    have hlK : l ∈ K := Finset.mem_range.mpr hl
+    have hbadTrim : ω ∉ Trim j l := fun h =>
+      htrimω (mem_iUnion.mpr ⟨l, mem_iUnion.mpr ⟨hlK, h⟩⟩)
+    have hbadField : translate (T j l) ω ∉ FieldBad j := fun h =>
+      hfieldω (mem_iUnion.mpr ⟨l, mem_iUnion.mpr ⟨hlK, h⟩⟩)
+    have hfield : ∀ z ∈ scCentralWindow (L + 1),
+        ((H (z 1 - z 0) - η : ℝ) : EReal) ≤ b.penalized μ (T j l) (N j) (φ j) ω z := by
+      intro z hz
+      rw [← sc_central_penalized_translate, hrepω l z, EReal.coe_le_coe_iff]
+      have h := le_of_not_gt (fun h => hbadField ⟨z, hz, h⟩)
+      have hd' := neg_abs_le (U j (translate (T j l) ω) z - H (z 1 - z 0))
+      linarith only [h, hd']
+    have hcol : (l * N j : ℕ) ≤ s j := Nat.mul_le_mul_right _ hl.le
+    have hcol' : ((l + 1) * N j : ℕ) ≤ s j := Nat.mul_le_mul_right _ hl
+    obtain ⟨ho₁, ho₂⟩ := sc_central_origin_box b (ht j) hn1
+      ((le_max_right (B / a) _).trans hnM) hjready.2.2.2 hcol
+    exact sc_central_piece_lower b μ (N j) l 3 (φ j) ω H L Dtrim η hjw hbadTrim hfield γ hu hu'
+      (hwin u (hsub _ γ.start_mem_support) (by rw [hu]; positivity) (by rw [hu]; exact_mod_cast
+        hcol))
+      (hwin u' (hsub _ γ.end_mem_support) (by rw [hu']; positivity) (by rw [hu']; exact_mod_cast
+        hcol'))
+      (fun z hz => sc_central_support_box p hpLen ho₁ ho₂ z (hsub z hz))
+  have hav := sc_central_walk_average b μ ω (N j) H hconv (Y j) Ecost (· ∈ p.support) k hk
+    hpieces p rfl (show (v j).1 = (k * N j : ℕ) from rfl) (fun _ h => h)
+  rw [hY₀, sub_zero] at hav
+  have hbottom : η ≤ H (Y j (v j) / k) - Ecost := by
+    dsimp only [Ecost, η] at *
+    linarith only [hjend, hjpen, hjerror]
+  exact (not_lt_of_ge ((mul_le_mul_of_nonneg_left hbottom (Nat.cast_nonneg k)).trans
+    (hav.trans hpRed))) hRsmall
+
 theorem sc_central_profile_upper
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
@@ -310,61 +439,8 @@ theorem sc_central_profile_upper
       ¬ R < W j ω ∧ ω ∉ Loc j ∧ ω ∉ TR j ∧ ω ∉ FL j ∧ ω ∉ Cheap j := by
     simpa only [Bad, mem_union, not_or, mem_ofPred_eq] using hGood
   have hpRed : b.reduced μ 0 (v j) (walkCost ω p : ℝ) ≤ R := hpCost.symm ▸ le_of_not_gt hcostω
-  have hphysical := sc_central_walk_cost_le_linear b μ (s j) (ht j) hR.le
-    hjready.2.2.2 hjQn (hp j) hpRed
-  have hn1 : (1 : ℝ) ≤ b.n := by exact_mod_cast b.hn
-  have hnM : M ≤ (b.n : ℝ) := hm.trans (by exact_mod_cast hjready.1)
-  have hpLen := sc_central_short_minimizer b ω p hpPath ha ((le_max_left _ _).trans hnM)
-    hphysical hcheapω
-  have hwin (u : Vertex 1) (hu : u ∈ p.support) (hu₀ : 0 ≤ u.1) (hu₁ : u.1 ≤ (s j : ℤ)) :
-      |Y j u| ≤ L := by
-    by_contra! h
-    apply hlocω
-    have hEnd : |b.endHeight μ (s j) ⌊b.t * s j⌋| ≤ 1 := by
-      change |Y j (v j)| ≤ 1
-      exact (hvY j).trans (inv_le_one_of_one_le₀ hjw)
-    let p' : (latticeGraph 1).Walk (0 + vtx 0 0) (0 + v j) :=
-      p.copy (by rw [zero_add]; rfl) (zero_add _).symm
-    refine ⟨0, ⌊b.t * s j⌋, by simp [ScStripFrame.startHeight], hEnd, p', ?_,
-      u, by simpa [p'] using hu, ?_⟩
-    · simpa only [p', v, zero_add, CurvatureVariance.Infra.Geodesics.walkCost_copy,
-        show vtx 0 0 = (0 : Vertex 1) by rfl] using hpRed
-    · simpa only [Prod.fst_zero, zero_add, sub_zero] using And.intro hu₀ (And.intro hu₁ h)
-  let Ecost := η + (φ j 0 0 + φ j 1 0) + Dtrim * Real.log (2 + b.n) ^ 2 / b.Q
-  have hpieces : ∀ l < k, ∀ {u u' : Vertex 1} (γ : (latticeGraph 1).Walk u u'),
-      u.1 = (l * N j : ℕ) → u'.1 = ((l + 1) * N j : ℕ) →
-      (∀ z ∈ γ.support, z ∈ p.support) →
-      H (Y j u' - Y j u) - Ecost ≤ b.reduced μ u u' (walkCost ω γ : ℝ) := by
-    intro l hl u u' γ hu hu' hsub
-    have hlK : l ∈ K := Finset.mem_range.mpr hl
-    have hbadTrim : ω ∉ Trim j l := fun h =>
-      htrimω (mem_iUnion.mpr ⟨l, mem_iUnion.mpr ⟨hlK, h⟩⟩)
-    have hbadField : translate (T j l) ω ∉ FieldBad j := fun h =>
-      hfieldω (mem_iUnion.mpr ⟨l, mem_iUnion.mpr ⟨hlK, h⟩⟩)
-    have hfield : ∀ z ∈ scCentralWindow (L + 1),
-        ((H (z 1 - z 0) - η : ℝ) : EReal) ≤ b.penalized μ (T j l) (N j) (φ j) ω z := by
-      intro z hz
-      rw [← sc_central_penalized_translate, hrepω l z, EReal.coe_le_coe_iff]
-      have h := le_of_not_gt (fun h => hbadField ⟨z, hz, h⟩)
-      have hd' := neg_abs_le (U j (translate (T j l) ω) z - H (z 1 - z 0))
-      linarith only [h, hd']
-    have hcol : (l * N j : ℕ) ≤ s j := Nat.mul_le_mul_right _ hl.le
-    have hcol' : ((l + 1) * N j : ℕ) ≤ s j := Nat.mul_le_mul_right _ hl
-    obtain ⟨ho₁, ho₂⟩ := sc_central_origin_box b (ht j) hn1
-      ((le_max_right (B / a) _).trans hnM) hjready.2.2.2 hcol
-    exact sc_central_piece_lower b μ (N j) l 3 (φ j) ω H L Dtrim η hjw hbadTrim hfield γ hu hu'
-      (hwin u (hsub _ γ.start_mem_support) (by rw [hu]; positivity) (by rw [hu]; exact_mod_cast
-        hcol))
-      (hwin u' (hsub _ γ.end_mem_support) (by rw [hu']; positivity) (by rw [hu']; exact_mod_cast
-        hcol'))
-      (fun z hz => sc_central_support_box p hpLen ho₁ ho₂ z (hsub z hz))
-  have hav := sc_central_walk_average b μ ω (N j) H hconv (Y j) Ecost (· ∈ p.support) k hk
-    hpieces p rfl (show (v j).1 = (k * N j : ℕ) from rfl) (fun _ h => h)
-  rw [hY₀, sub_zero] at hav
-  have hbottom : η ≤ H (Y j (v j) / k) - Ecost := by
-    dsimp only [Ecost, η] at *
-    linarith only [hjend, hjpen, hjerror]
-  exact (not_lt_of_ge ((mul_le_mul_of_nonneg_left hbottom (Nat.cast_nonneg k)).trans
-    (hav.trans hpRed))) hRsmall
+  exact sc_central_profile_upper_part1 μ ρ c ht N h d mode lam U H hconv q hscale hp C hC k hk hr
+    hRsmall hR hvY hY₀ Dtrim L a ha m hm j hjready hjQn hjw hjend hjerror hjpen ω hrepω p hpPath
+    hpCost hcostω hlocω htrimω hfieldω hcheapω hpRed
 
 end FPPLattice

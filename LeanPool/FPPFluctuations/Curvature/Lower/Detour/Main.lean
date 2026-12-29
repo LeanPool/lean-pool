@@ -40,11 +40,10 @@ open MeasureTheory ProbabilityTheory Filter Set
 open scoped NNReal ENNReal Topology
 open CurvatureVariance CurvatureVariance.Infra.FPP FPPLattice SimpleGraph
 
-/-- `s:detour` (pl:1454–1529): a portion of the prefix `γ` of `π₁` ending at `z'` has a replacement
-inside `B(z, D S)` by three paths, the middle one of strict type 2; charging `Tmin` per middle
-edge, it saves `c_* S`. -/
-theorem detour_replacement_of_useful_of_inputs
-    (h_secondDiff_le_rpow_and_isC1HolderOnCircle : ∀ (F : Measure ℝ≥0)
+/-- The statement assumed as `h_secondDiff_le_rpow_and_isC1HolderOnCircle` in
+`detour_replacement_of_useful_of_inputs`. -/
+private abbrev SecondDiffLeRpowAndIsC1HolderOnCircleInput : Prop :=
+    ∀ (F : Measure ℝ≥0)
         [IsProbabilityMeasure F] (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure
         P]
         (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (ε : ℝ) (_hε : 0 < ε)
@@ -54,11 +53,11 @@ theorem detour_replacement_of_useful_of_inputs
         IsC1HolderOnCircle μ (1 / 2 - ε) ∧
         (∀ t : ℝ, DifferentiableAt ℝ (slopeCost μ) t) ∧
         ∃ C : ℝ, 0 < C ∧ ∀ s ∈ Icc (-1 : ℝ) 1, ∀ t ∈ Icc (-1 : ℝ) 1,
-          |deriv (slopeCost μ) s - deriv (slopeCost μ) t| ≤ C * |s - t| ^ ((1 : ℝ) / 2 - ε))
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (K : ℕ) (A₀ a κ : ℝ) (hA₀ : 0 < A₀) (ha : 0 < a)
-    (hκ : 0 < κ) :
+          |deriv (slopeCost μ) s - deriv (slopeCost μ) t| ≤ C * |s - t| ^ ((1 : ℝ) / 2 - ε)
+
+/-- The conclusion of `detour_replacement_of_useful_of_inputs`. -/
+private abbrev DetourReplacementOfUsefulOfInputsConclusion (F : Measure ℝ≥0)
+    (μ : PtNorm 1) (K : ℕ) (A₀ a κ : ℝ) : Prop :=
     ∃ D cstar : ℝ, 1 ≤ D ∧ 0 < cstar ∧ ∃ η S₀ D₀ : ℝ, 0 < η ∧ 1 ≤ S₀ ∧ 1 ≤ D₀ ∧
     ∀ S : ℝ, S₀ ≤ S →
     ∀ (n : ℕ) (I₁ I₂ : Finset ℤ) (g₁ g₂ : ℤ → ℝ) (p lag : ℝ) (ψ : ℤ → ℝ),
@@ -83,7 +82,87 @@ theorem detour_replacement_of_useful_of_inputs
         (∀ x ∈ σ₂.support, PowStrictSecond n I₁ I₂ g₁ g₂ lag ω x) ∧
         ENNReal.ofReal ((walkCost ω σ₁ : ℝ) + (minWeight F : ℝ) * σ₂.length +
             (walkCost ω σ₃ : ℝ) + cstar * S) ≤
-          stripTime 0 n ω (γ.getVert k₁) z' := by
+          stripTime 0 n ω (γ.getVert k₁) z'
+
+private theorem detour_replacement_of_useful_of_inputs_core_part1 (L c β : ℝ) (hβ : 0 < β) :
+    let e : ℝ := c * β / 16
+    let C : ℝ := 1 / β
+    ∀ (_hC : 0 < C) (δ₀ : ℝ),
+    let δ : ℝ := min δ₀ (min 1 (e / L))
+    ∀ (S : ℝ) (n : ℕ) (j : ℤ) (y : ℤ) (Q : (latticeGraph 1).Walk (vtx 0 j) (vtx (↑n : ℤ) y))
+      (r : ℕ),
+    let z : Vertex 1 := Q.getVert r
+    ∀ (q : Pt 1) (_hqn : ‖q‖ ≤ 1 / β) (v : Pt 1) (_hqv : inner ℝ q v = 1),
+    let ν : Pt 1 := ccwNormal q
+    let b : Pt 1 := point z + (δ * S) • ν
+    ∀ (u : Vertex 1) (_hu : ‖point u - (b - (2 * S) • v)‖ ≤ 1)
+      (_h : inner ℝ q (point u - (b - (2 * S) • v)) ≤ ‖q‖ * ‖point u - (b - (2 * S) • v)‖),
+    inner ℝ q (point u - point z) ≤ -2 * S + C := by
+  intro e C hC δ₀ δ S n j y Q r z q hqn v hqv ν b u hu h
+  have h' := mul_le_mul hqn hu (norm_nonneg _) hC.le
+  have heq : point u - point z =
+      (point u - (b - (2 * S) • v)) + ((δ * S) • ν - (2 * S) • v) := by
+    dsimp only [b]; abel
+  have hproj : inner ℝ q ((δ * S) • ν - (2 * S) • v) = -2 * S := by
+    dsimp only [ν]
+    rw [inner_sub_right, real_inner_smul_right, real_inner_smul_right, hqv, side_inner_ccwNormal]
+    ring
+  rw [heq, inner_add_right, hproj]
+  change _ ≤ C * 1 at h'
+  linarith only [h, h']
+
+private theorem detour_replacement_of_useful_of_inputs_core_hw (F : Measure ℝ≥0) (μ : PtNorm 1)
+    (lo L : ℝ) (hL : 0 < L)
+    (hbounds : ∀ (x : Pt 1), lo * ‖x‖ ≤ ((↑μ : Seminorm ℝ (Pt 1)) : Pt 1 → ℝ) x ∧ ((↑μ : Seminorm
+        ℝ (Pt 1)) : Pt 1 → ℝ) x ≤ L * ‖x‖) (c : ℝ) (hc : 0 < c) (β : ℝ) (hβ : 0 < β) :
+    let e : ℝ := c * β / 16
+    let B : ℝ := max 1 (3 / lo)
+    let C : ℝ := 1 / β
+    ∀ (δ₀ : ℝ) (hδ₀ : 0 < δ₀),
+    let δ : ℝ := min δ₀ (min 1 (e / L))
+    ∀ (_hδ : 0 < δ) (S₂ : ℝ) (S₁ : ℝ) (M : ℝ) (hM : 1 ≤ M),
+    let T : ℝ := (↑(minWeight F) : ℝ)
+    let N : ℝ := max (12 * C) (max ((6 + 6 * C * B) / δ) ((C + 2 * T + 2 * L) / e))
+    let S₀ : ℝ := max (max S₁ S₂) (max M N)
+    ∀ (S : ℝ) (hS : S₀ ≤ S) (n : ℕ) (j : ℤ) (y : ℤ)
+      (Q : (latticeGraph 1).Walk (vtx 0 j) (vtx (↑n : ℤ) y)) (r : ℕ),
+    let z : Vertex 1 := Q.getVert r
+    let z' : Vertex 1 := Q.getVert (r + 1)
+    ∀ (hSM : M ≤ S) (_hSp : 0 < S) (q : Pt 1) (v : Pt 1) (hqv : inner ℝ q v = 1) (_hq₀ : q ≠ 0),
+    let ν : Pt 1 := ccwNormal q
+    let b : Pt 1 := point z + (δ * S) • ν
+    ∀ (w : Vertex 1) (_hw : ‖point w - (b - S • v)‖ ≤ 1) (hr : r < Q.length)
+      (_hcut : ‖point z' - point z‖ ≤ 1),
+    ((↑μ : Seminorm ℝ (Pt 1)) : Pt 1 → ℝ) (point z' - point w) ≤ S * ((↑μ : Seminorm ℝ (Pt 1)) :
+        Pt 1 → ℝ) v + L * δ * S + 2 * L := by
+  intro e B C δ₀ hδ₀ δ hδ S₂ S₁ M hM T N S₀ S hS n j y Q r z z' hSM hSp q v hqv hq₀ ν b w hw hr
+    hcut
+  let E := point w - (b - S • v)
+  have hE : ‖E‖ ≤ 1 := hw
+  have heq : point z' - point w = S • v - (δ * S) • ν + (point z' - point z - E) := by
+    dsimp only [b, E]; abel
+  have hErr : ‖point z' - point z - E‖ ≤ 2 :=
+    (norm_sub_le _ _).trans (by linarith only [hE, hcut])
+  have hnν : ‖ν‖ = 1 := side_norm_ccwNormal hq₀
+  rw [heq]
+  apply (map_add_le_add μ.1 _ _).trans
+  have hA := map_sub_le_add μ.1 (S • v) ((δ * S) • ν)
+  rw [map_smul_eq_mul, map_smul_eq_mul, Real.norm_of_nonneg hSp.le,
+    Real.norm_of_nonneg (mul_nonneg hδ.le hSp.le)] at hA
+  have hμν := (hbounds ν).2
+  rw [hnν, mul_one] at hμν
+  have hEμ := (hbounds (point z' - point z - E)).2.trans (mul_le_mul_of_nonneg_left hErr hL.le)
+  nlinarith only [hA, hEμ, mul_le_mul_of_nonneg_left hμν (mul_nonneg hδ.le hSp.le)]
+
+/-- The proof of `detour_replacement_of_useful_of_inputs`, stated with names for its long
+hypotheses and its conclusion. -/
+private theorem detour_replacement_of_useful_of_inputs_core
+    (h_secondDiff_le_rpow_and_isC1HolderOnCircle : SecondDiffLeRpowAndIsC1HolderOnCircleInput)
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F) (P : Measure (Config 1))
+    [IsProbabilityMeasure P] (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
+    (K : ℕ) (A₀ a κ : ℝ) (hA₀ : 0 < A₀) (ha : 0 < a) (hκ : 0 < κ) :
+    DetourReplacementOfUsefulOfInputsConclusion F μ K A₀ a κ := by
+  unfold DetourReplacementOfUsefulOfInputsConclusion
   have hC1 : IsC1HolderOnCircle μ (1 / 4) := by
     have h := (h_secondDiff_le_rpow_and_isC1HolderOnCircle
       F hU P hP μ hμ (1 / 4) (by norm_num) (by norm_num)).2.1
@@ -227,34 +306,11 @@ theorem detour_replacement_of_useful_of_inputs
     (mul_le_mul_of_nonneg_right (le_max_right _ _) hSp.le))
   have huq : inner ℝ q (point u - point z) ≤ -2 * S + C := by
     have h := real_inner_le_norm q (point u - (b - (2 * S) • v))
-    have h' := mul_le_mul hqn hu (norm_nonneg _) hC.le
-    have heq : point u - point z =
-        (point u - (b - (2 * S) • v)) + ((δ * S) • ν - (2 * S) • v) := by
-      dsimp only [b]; abel
-    have hproj : inner ℝ q ((δ * S) • ν - (2 * S) • v) = -2 * S := by
-      dsimp only [ν]
-      rw [inner_sub_right, real_inner_smul_right, real_inner_smul_right, hqv, side_inner_ccwNormal]
-      ring
-    rw [heq, inner_add_right, hproj]
-    change _ ≤ C * 1 at h'
-    linarith only [h, h']
+    exact detour_replacement_of_useful_of_inputs_core_part1 L c β hβ hC δ₀ S n j y Q r q hqn v hqv
+      u hu h
   have hwμ : μ.1 (point z' - point w) ≤ S * μ.1 v + L * δ * S + 2 * L := by
-    let E := point w - (b - S • v)
-    have hE : ‖E‖ ≤ 1 := hw
-    have heq : point z' - point w = S • v - (δ * S) • ν + (point z' - point z - E) := by
-      dsimp only [b, E]; abel
-    have hErr : ‖point z' - point z - E‖ ≤ 2 :=
-      (norm_sub_le _ _).trans (by linarith only [hE, hcut])
-    have hnν : ‖ν‖ = 1 := side_norm_ccwNormal hq₀
-    rw [heq]
-    apply (map_add_le_add μ.1 _ _).trans
-    have hA := map_sub_le_add μ.1 (S • v) ((δ * S) • ν)
-    rw [map_smul_eq_mul, map_smul_eq_mul, Real.norm_of_nonneg hSp.le,
-      Real.norm_of_nonneg (mul_nonneg hδ.le hSp.le)] at hA
-    have hμν := (hbounds ν).2
-    rw [hnν, mul_one] at hμν
-    have hEμ := (hbounds (point z' - point z - E)).2.trans (mul_le_mul_of_nonneg_left hErr hL.le)
-    nlinarith only [hA, hEμ, mul_le_mul_of_nonneg_left hμν (mul_nonneg hδ.le hSp.le)]
+    exact detour_replacement_of_useful_of_inputs_core_hw F μ lo L hL hbounds c hc β hβ δ₀ hδ₀ hδ
+      S₂ S₁ M hM S hS n j y Q r hSM hSp q v hqv hq₀ w hw hr hcut
   have hgapv := hgap P hP μ hμ v.fst (v.snd 0)
   rw [dirs_pt2_coords] at hgapv
   have hℓ : β ≤ |v.fst| + |v.snd 0| := hvβ.trans (powSave_norm_le_abs_coords v)
@@ -281,5 +337,52 @@ theorem detour_replacement_of_useful_of_inputs
     mul_le_mul_of_nonneg_right hμv hSp.le, mul_le_mul_of_nonneg_right hθe hSp.le,
     mul_le_mul_of_nonneg_right hCrA hSp.le, mul_le_mul_of_nonneg_right hLδ hSp.le,
     mul_le_mul_of_nonneg_right hmargin hSp.le]
+
+/-- `s:detour` (pl:1454–1529): a portion of the prefix `γ` of `π₁` ending at `z'` has a replacement
+inside `B(z, D S)` by three paths, the middle one of strict type 2; charging `Tmin` per middle
+edge, it saves `c_* S`. -/
+theorem detour_replacement_of_useful_of_inputs
+    (h_secondDiff_le_rpow_and_isC1HolderOnCircle : ∀ (F : Measure ℝ≥0)
+        [IsProbabilityMeasure F] (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure
+        P]
+        (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (ε : ℝ) (_hε : 0 < ε)
+        (_hε' : ε < 1 / 2),
+        (∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, |t| ≤ 1 → ∀ u : ℝ, 0 < u → u ≤ 1 →
+          secondDiff μ t u ≤ C * u ^ ((3 : ℝ) / 2 - ε)) ∧
+        IsC1HolderOnCircle μ (1 / 2 - ε) ∧
+        (∀ t : ℝ, DifferentiableAt ℝ (slopeCost μ) t) ∧
+        ∃ C : ℝ, 0 < C ∧ ∀ s ∈ Icc (-1 : ℝ) 1, ∀ t ∈ Icc (-1 : ℝ) 1,
+          |deriv (slopeCost μ) s - deriv (slopeCost μ) t| ≤ C * |s - t| ^ ((1 : ℝ) / 2 - ε))
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (K : ℕ) (A₀ a κ : ℝ) (hA₀ : 0 < A₀) (ha : 0 < a)
+    (hκ : 0 < κ) :
+    ∃ D cstar : ℝ, 1 ≤ D ∧ 0 < cstar ∧ ∃ η S₀ D₀ : ℝ, 0 < η ∧ 1 ≤ S₀ ∧ 1 ≤ D₀ ∧
+    ∀ S : ℝ, S₀ ≤ S →
+    ∀ (n : ℕ) (I₁ I₂ : Finset ℤ) (g₁ g₂ : ℤ → ℝ) (p lag : ℝ) (ψ : ℤ → ℝ),
+      2 ≤ n → |p| ≤ μ.1 (pt2 0 1) - 2 * κ →
+      (∀ a b : ℤ, |ψ a - ψ b| ≤ η * |(a : ℝ) - b|) →
+      let f := fun y : ℤ => -p * y + ψ y
+      PowOrderedOffers μ κ I₁ I₂ g₁ g₂ f →
+      ∀ (ω : Config 1) (i j y : ℤ) (Q : (latticeGraph 1).Walk (vtx 0 j) (vtx n y)) (r : ℕ)
+        (γ : (latticeGraph 1).Walk (vtx 0 i) (Q.getVert (r + 1)))
+        (γ' : (latticeGraph 1).Walk (Q.getVert (r + 1)) (vtx n y)),
+      IsSwitchConfig n I₁ I₂ g₁ g₂ f lag ω i j y Q r γ γ' →
+      let z := Q.getVert r
+      let z' := Q.getVert (r + 1)
+      D₀ * S ≤ (z.1 : ℝ) →
+      (∀ x ∈ stripCompareBox z 1, PowRegularFrom μ n x K A₀ a (Real.sqrt S) ω) →
+      ∃ (k₁ : ℕ) (u w : Vertex 1) (σ₁ : (latticeGraph 1).Walk (γ.getVert k₁) u)
+        (σ₂ : (latticeGraph 1).Walk u w) (σ₃ : (latticeGraph 1).Walk w z'),
+        k₁ ≤ γ.length ∧
+        σ₁.IsPath ∧ σ₂.IsPath ∧ σ₃.IsPath ∧
+        IsStripWalk 0 n σ₁ ∧ IsStripWalk 0 n σ₂ ∧ IsStripWalk 0 n σ₃ ∧
+        (∀ x ∈ σ₁.support ++ σ₂.support ++ σ₃.support, ‖point x - point z‖ ≤ D * S) ∧
+        (∀ x ∈ σ₂.support, PowStrictSecond n I₁ I₂ g₁ g₂ lag ω x) ∧
+        ENNReal.ofReal ((walkCost ω σ₁ : ℝ) + (minWeight F : ℝ) * σ₂.length +
+            (walkCost ω σ₃ : ℝ) + cstar * S) ≤
+          stripTime 0 n ω (γ.getVert k₁) z' :=
+  detour_replacement_of_useful_of_inputs_core h_secondDiff_le_rpow_and_isC1HolderOnCircle F hU P
+    hP μ hμ K A₀ a κ hA₀ ha hκ
 
 end FPPCurvature
