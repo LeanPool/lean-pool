@@ -1,7 +1,11 @@
 """Check challenge path coverage and the scope of the proof-hole exception."""
 
+import sys
 from pathlib import Path
 
+import pytest
+
+from lean_pool import challenges
 from lean_pool.challenges import path_errors
 from lean_pool.indexes import project_modules
 from lean_pool.quality import FILE_HEADERS_DOC, _scan_source
@@ -28,6 +32,34 @@ def test_pair_coverage_reports_missing_and_nested_files(tmp_path: Path) -> None:
     (project / "Nested" / "Challenge.lean").unlink()
     (project / "Submission.lean").touch()
     assert not path_errors(tmp_path, {"Example"})
+
+
+def test_scoped_run_checks_every_path_but_only_its_own_pairs(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A missing file of another project still fails a run for one project."""
+    cards = [
+        {"entry_module": f"LeanPool.{name}", "main_declarations": [f"{name}.main"]}
+        for name in ("A", "B")
+    ]
+    for name in ("A", "B"):
+        (tmp_path / "LeanPool" / name).mkdir(parents=True)
+        for filename in challenges.PAIR_FILES:
+            (tmp_path / "LeanPool" / name / filename).touch()
+    validated: list[dict[str, list[str]]] = []
+    monkeypatch.setattr(challenges, "load_document", lambda path: {"projects": cards})
+    monkeypatch.setattr(
+        challenges,
+        "check_pairs",
+        lambda root, projects: validated.append(projects) or ([], 0),
+    )
+    arguments = ["challenges", "--repo", str(tmp_path), "--units", "B"]
+    monkeypatch.setattr(sys, "argv", arguments)
+    assert challenges.main() == 0
+    assert validated == [{"B": ["B.main"]}]
+    (tmp_path / "LeanPool/A/Submission.lean").unlink()
+    assert challenges.main() == 1
+    assert len(validated) == 1
 
 
 def test_challenge_only_is_outside_verified_library(tmp_path: Path) -> None:

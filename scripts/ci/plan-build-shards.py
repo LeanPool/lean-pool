@@ -2,7 +2,8 @@
 
 Emits a JSON plan on stdout for the `Lean Action CI` workflow:
 
-    {"mode": "skip" | "single" | "sharded",
+    {"mode": "skip" | "projects" | "single" | "sharded",
+     "projects": "ProjA ProjB",  (only for `projects`)
      "shard_count": <int>,
      "matrix": {"include": [{"shard": "00", "projects": "ProjA ProjB"}, ...]},
      "shard_seconds": [<predicted CPU seconds per shard>, ...],
@@ -11,9 +12,13 @@ Emits a JSON plan on stdout for the `Lean Action CI` workflow:
 `skip` handles a change that the Lean jobs never read: an exact README-only
 change, or a pull request or queue group that touches only documentation,
 other workflows and Python the Lean jobs cannot import (`is_lean_input`;
-anything unrecognized counts as an input). `single` keeps the
-classic one-job pipeline — the fast path for a typical PR that adds or edits
-one project. `sharded` splits the build across
+anything unrecognized counts as an input). `projects` is for a pull request
+that touches only pool content: its job builds and checks the changed projects
+and all that import them, without the pool build, which takes longer to restore
+than most projects take to compile (`affected_projects`). Checks of the
+repository as a whole still read every source, and the merge queue still builds
+and checks the whole pool. `single` keeps the classic one-job pipeline, for
+other small changes. `sharded` splits the build across
 parallel jobs for the cases that take hours serially: a cold cache, a
 toolchain/manifest bump, a refactor touching many projects, or a change to
 the lint and quality checkers' own inputs. That last case replays the build
@@ -22,8 +27,9 @@ from the warm cache, but every project must be linted and audited again
 
 Everything is computed at run time from the repository tree and the diff,
 so there is no static shard assignment to maintain as the pool grows.
-Projects are the shard unit because pool projects never import each
-other. Shards are balanced by predicted build cost using greedy
+Projects are the shard unit because few pool projects import each other;
+a shard compiles again what its projects import from another shard.
+Shards are balanced by predicted build cost using greedy
 longest-processing-time assignment, deterministically (ties break on
 name). A project's cost is its measured CPU seconds from a cold build
 (`build-costs.json`, written by `measure-build-costs.py`); a project
@@ -53,6 +59,7 @@ import json
 import math
 import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -66,6 +73,10 @@ FILES_PER_SHARD = 250
 # only add scheduling and artifact overhead to the common import PR.
 SHARD_MIN_PROJECTS = 4
 SHARD_MIN_FILES = 500
+# CPU seconds of unchanged sources that a pull request's job may compile again
+# instead of restoring the pool build: five minutes on a runner's four cores,
+# where the restore takes eleven (2026-12-28). Holds for 84% of the projects.
+RECOMPILE_SECONDS = 1200
 # Changes to any of these invalidate the whole pool's build.
 GLOBAL_BUILD_INPUTS = {
     "lean-toolchain",
@@ -89,6 +100,13 @@ NON_INPUTS = re.compile(
 # Python that following imports can rule out. Everything else under `python/`
 # (conftest.py, fixtures, schemas, the lock file) counts as an input.
 TRACED_PYTHON = re.compile(r"python/(?:lean_pool/.+|tests/test_[^/]+)\.py")
+PROJECT_CONTENT = re.compile(r"LeanPool/(?!projects/)([A-Za-z]\w*)(?:\.lean|/.+)")
+PROJECT_CARD = re.compile(r"LeanPool/projects/[^/]+\.yaml")
+CARD_PROJECT = re.compile(r"^entry_module: LeanPool\.(\w+)", re.MULTILINE)
+POOL_IMPORT = (
+    r"^[[:space:]]*(public[[:space:]]+)?(meta[[:space:]]+)?import[[:space:]]+"
+    r"(all[[:space:]]+)?LeanPool\.[^.[:space:]]+"
+)
 MODULE_MENTION = re.compile(r"\blean_pool((?:[./]\w+)+)")
 TEST_MENTION = re.compile(r"\bpython/tests/test_\w+\.py\b")
 
@@ -305,6 +323,85 @@ def dirty_projects(changed_files: list[str], known: set[str]) -> set[str]:
     return dirty
 
 
+def project_imports() -> dict[str, set[str]]:
+    """Map each project to the other projects that its sources import.
+
+    Read from the text, so an import inside a comment counts as well. That can
+    only add a project to what a job compiles and checks.
+    """
+    listing = subprocess.run(
+        ["git", "grep", "-I", "-o", "-E", POOL_IMPORT, "--", "LeanPool/*.lean"],
+        stdout=subprocess.PIPE,
+        text=True,
+        check=False,
+    )
+    if listing.returncode > 1:  # 1 means that nothing matched
+        raise subprocess.CalledProcessError(listing.returncode, "git grep")
+    imports: dict[str, set[str]] = {}
+    for line in listing.stdout.splitlines():
+        path, _, statement = line.partition(":")
+        project = path.split("/")[1].removesuffix(".lean")
+        imported = statement.rpartition("LeanPool.")[2]
+        if imported != project:
+            imports.setdefault(project, set()).add(imported)
+    return imports
+
+
+def touched_project(path: str) -> str | None:
+    """The project that a changed source, metadata file or card belongs to."""
+    if match := PROJECT_CONTENT.fullmatch(path):
+        return match[1]
+    if PROJECT_CARD.fullmatch(path) and Path(path).is_file():
+        match = CARD_PROJECT.search(Path(path).read_text())
+        return match[1] if match else None
+    return None
+
+
+def reachable(start: set[str], edges: dict[str, set[str]]) -> set[str]:
+    """Every project that the edges lead to from these ones, themselves included."""
+    seen, queue = set(start), list(start)
+    while queue:
+        found = edges.get(queue.pop(), set()) - seen
+        seen |= found
+        queue.extend(found)
+    return seen
+
+
+def affected_projects(
+    changed_files: list[str], sources: dict[str, list[Path]]
+) -> set[str]:
+    """The changed projects and all that import them, if compiling them is cheap.
+
+    A job for these projects alone starts from an empty build, so it compiles
+    them and their imports in full. Files that the change writes are compiled
+    in any plan; the others may cost at most `RECOMPILE_SECONDS`. Empty when
+    they cost more, or when a changed file belongs to no present project.
+    """
+    touched = {touched_project(path) for path in changed_files}
+    projects = {name for name in touched if name is not None}
+    if touched != projects or not projects <= sources.keys():
+        return set()
+    imports = {
+        project: imported & sources.keys()
+        for project, imported in project_imports().items()
+    }
+    importers: dict[str, set[str]] = {}
+    for project, imported in imports.items():
+        for name in imported:
+            importers.setdefault(name, set()).add(project)
+    affected = reachable(projects, importers)
+    compiled = reachable(affected, imports)
+    if needs_shards(compiled, {name: len(sources[name]) for name in compiled}):
+        return set()
+    changed, costs = set(changed_files), predicted_costs(sources)
+    recompiled = math.fsum(
+        costs[name]
+        for name in compiled
+        if any(path.as_posix() not in changed for path in sources[name])
+    )
+    return affected if recompiled <= RECOMPILE_SECONDS else set()
+
+
 def assign_shards(
     targets: dict[str, float], shard_count: int
 ) -> list[tuple[float, list[str]]]:
@@ -344,6 +441,23 @@ def sharded_plan(
     }
 
 
+def needs_shards(targets: set[str], file_counts: dict[str, int]) -> bool:
+    """Whether building these projects one after another would take hours."""
+    files = sum(file_counts[name] for name in targets)
+    return len(targets) >= SHARD_MIN_PROJECTS and files >= SHARD_MIN_FILES
+
+
+def projects_plan(affected: set[str]) -> dict:
+    """Build and check only these projects, without restoring the pool build."""
+    return {
+        "mode": "projects",
+        "shard_count": 1,
+        "matrix": {"include": [{"shard": "00", "projects": ""}]},
+        "projects": " ".join(sorted(affected)),
+        "reason": f"{len(affected)} affected project(s), cheap to compile",
+    }
+
+
 def main() -> None:
     """Read the change set from the environment and print the build plan."""
     changed_files_path = os.environ.get("CHANGED_FILES_PATH", "")
@@ -374,6 +488,17 @@ def main() -> None:
         cold or force_full or global_change or validation_change or not diff_available
     )
 
+    if (
+        os.environ.get("EVENT_NAME") == "pull_request"
+        and os.environ.get("MINIMAL_BUILD") != "true"
+        and not (force_full or global_change or validation_change)
+        and diff_available
+    ):
+        affected = affected_projects(changed_files, sources)
+        if affected:
+            print(json.dumps(projects_plan(affected)))
+            return
+
     if full:
         targets = set(file_counts)
         if force_full:
@@ -392,7 +517,7 @@ def main() -> None:
         reason = f"{len(targets)} dirty project(s), {files} files"
 
     total = sum(file_counts[name] for name in targets)
-    if not full and (len(targets) < SHARD_MIN_PROJECTS or total < SHARD_MIN_FILES):
+    if not full and not needs_shards(targets, file_counts):
         plan = {
             "mode": "single",
             "shard_count": 1,

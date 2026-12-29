@@ -624,6 +624,49 @@ def test_shard_passes_satisfy_the_whole_pool_run_only_while_inputs_match(
     assert _run(repository)[1] == ["LeanPool.A", "LeanPool"]
 
 
+def test_scoped_commands_keep_the_passes_of_other_projects(
+    repository: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A run for one project rechecks it alone and leaves other receipts in place."""
+    _build_logs(repository)
+    directory = repository / ".lake/validation-cache/v1"
+
+    def run(check: str, *units: str) -> list[str]:
+        scope = ["--units", *units] if units else []
+        monkeypatch.setattr(
+            sys, "argv", ["cache", check, "--repo", str(repository), *scope]
+        )
+        audited: list[str] = []
+
+        def record(root: Path, modules: list[str], **_: object) -> list[str]:
+            audited.append(modules[0])
+            return []
+
+        def checks(root: Path, *, validation_cache: ValidationCache) -> list:
+            return _cached_pool_audits(root, validation_cache)
+
+        with (
+            patch("lean_pool.validation_cache._lint_unit", side_effect=record),
+            patch("lean_pool.quality.run_checks", side_effect=checks),
+            patch("lean_pool.quality._audit_axioms", side_effect=record),
+            patch("lean_pool.quality._run_option_audit", return_value=[]),
+        ):
+            assert main() == 0
+        return audited
+
+    assert run("lint") == run("quality") == ["LeanPool.A", "LeanPool.B", "LeanPool"]
+    before = read_receipts(directory / "passes.json")
+    (repository / "LeanPool/B.lean").write_text("-- edited\n")
+    assert run("lint", "B") == run("quality", "B") == ["LeanPool.B"]
+    after = read_receipts(directory / "passes.json")
+    assert after.keys() == before.keys()
+    assert {key for key in after if after[key] != before[key]} == {
+        f"{kind}:LeanPool.B" for kind in ("lint", "axioms", "backdoors", "messages")
+    }
+    # The root index imports B, so a whole-pool run still checks it again.
+    assert run("lint") == ["LeanPool"]
+
+
 def test_shard_keeps_passes_and_reports_a_failing_unit(repository: Path) -> None:
     """One failing project costs the assembling job only that project's checks."""
     _build_logs(repository)

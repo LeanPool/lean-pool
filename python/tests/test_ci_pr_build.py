@@ -705,6 +705,25 @@ def test_main_recovery_failure_still_reuses_pr_build(repository, monkeypatch):
     assert compiled.read_text() == "prior compiled B"
 
 
+def test_own_build_can_be_restored_without_merged_projects(repository, monkeypatch):
+    """A job that builds only this PR's projects downloads no other PR's build."""
+    root, base, previous = repository
+    archive, compiled = _archive(root, base, previous)
+    _download(monkeypatch, archive, previous)
+    requested = []
+    monkeypatch.setattr(
+        rebase_fastpath,
+        "restore_new_main_projects",
+        lambda *args, **kwargs: requested.append(args),
+    )
+    arguments = (root, "owner/repo", 42, "pr", previous, base)
+    assert ci_pr_build.restore_prior_build(*arguments, merged_projects=False)
+    assert compiled.read_text() == "prior compiled B"
+    assert not requested
+    assert ci_pr_build.restore_prior_build(*arguments)
+    assert len(requested) == 1
+
+
 def test_older_successful_run_found_on_later_page(monkeypatch):
     """Long PR histories remain reusable without reviving a superseded failure."""
     newer = [

@@ -363,9 +363,21 @@ class ValidationCache:
         )
         self.compiled_digests |= zip(unread, digests, strict=True)
 
-    def _covers(self, check: Check[Any]) -> bool:
-        """Whether this run validates the check's unit."""
-        return self.units is None or unit_name(check.modules[0]) in self.units
+    def _covers(self, module: str) -> bool:
+        """Whether this run validates the unit that owns the module."""
+        return self.units is None or unit_name(module) in self.units
+
+    def keep_unchecked(self, *, lint: bool) -> None:
+        """Carry over the receipts that a lint or a quality run did not look at.
+
+        Those are the other command's, and the ones of units outside ``units``.
+        """
+        self.used = {
+            key: receipt
+            for key, receipt in self.receipts.items()
+            if key.startswith("lint:") is not lint
+            or not self._covers(key.split(":")[1])
+        } | self.used
 
     def check[T](
         self,
@@ -389,9 +401,9 @@ class ValidationCache:
         keys: dict[int, str] = {}
         expected: dict[int, dict[str, Any]] = {}
         missed: list[int] = []
-        self._read_inputs([check for check in checks if self._covers(check)])
+        self._read_inputs([check for check in checks if self._covers(check.modules[0])])
         for index, check in enumerate(checks):
-            if not self._covers(check):
+            if not self._covers(check.modules[0]):
                 continue
             digest = self.fingerprint(check.modules, check.metadata, kind=check.kind)
             keys[index] = f"{check.kind}:{check.modules[0]}"
@@ -506,6 +518,11 @@ def main() -> int:
     parser.add_argument("--repo", type=Path, default=Path.cwd())
     parser.add_argument("--cache", type=Path, default=Path(".lake/validation-cache/v1"))
     parser.add_argument("--refresh", action="store_true")
+    parser.add_argument(
+        "--units",
+        nargs="+",
+        help="Lint or audit only these projects; repository-wide checks still run.",
+    )
     parser.add_argument("fragments", nargs="*", type=Path)
     arguments = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="validation: %(message)s")
@@ -514,24 +531,19 @@ def main() -> int:
         added = merge_receipts(root / arguments.cache, arguments.fragments)
         LOGGER.info("Merged %d shard receipts", added)
         return 0
-    cache = ValidationCache(root, root / arguments.cache, refresh=arguments.refresh)
+    cache = ValidationCache(
+        root,
+        root / arguments.cache,
+        refresh=arguments.refresh,
+        units=frozenset(arguments.units) if arguments.units else None,
+    )
     if arguments.check == "lint":
         errors = lint_pool(root, cache)
-        # Keep quality receipts for the subsequent step.
-        cache.used = {
-            key: receipt
-            for key, receipt in cache.receipts.items()
-            if not key.startswith("lint:")
-        } | cache.used
     else:
         from lean_pool.quality import run_checks
 
         errors = run_checks(root, validation_cache=cache)
-        cache.used |= {
-            key: receipt
-            for key, receipt in cache.receipts.items()
-            if key.startswith("lint:")
-        }
+    cache.keep_unchecked(lint=arguments.check == "lint")
     for error in errors:
         print(error if isinstance(error, str) else error.format(root))
     if errors:

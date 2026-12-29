@@ -6,6 +6,7 @@ import json
 import math
 import re
 import runpy
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -268,6 +269,99 @@ def test_dirty_projects_are_sharded_by_cost_only_when_large(
     assert sorted(projects) == sorted(largest)
     single = _plan(monkeypatch, capsys, changed[:1], CHANGED_FILES_PATH=listing)
     assert single["mode"] == "single"
+
+
+@pytest.fixture
+def small_pool(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """Projects without measured costs, whose predicted seconds are their bytes.
+
+    `Consumer` imports `Library`, which imports `Base`; `Heavy` costs more than
+    a pull request's job may compile again, and `UsesHeavy` imports it.
+    """
+    imports = {"Consumer": "Library", "Library": "Base", "UsesHeavy": "Heavy"}
+    for name in ("Base", "Consumer", "Heavy", "Library", "Other", "UsesHeavy"):
+        project = tmp_path / "pool/LeanPool" / name
+        project.mkdir(parents=True)
+        imported = imports.get(name)
+        header = f"public import LeanPool.{imported}.Main\n" if imported else ""
+        (project / "Main.lean").write_text(f"module\n{header}-- proof\n")
+        (project / "Imports.lean").write_text(f"import LeanPool.{name}.Main\n")
+    padding = "-" * PLANNER["RECOMPILE_SECONDS"]
+    (tmp_path / "pool/LeanPool/Heavy/Main.lean").write_text(padding)
+    cards = tmp_path / "pool/LeanPool/projects"
+    cards.mkdir()
+    (cards / "other.yaml").write_text("slug: other\nentry_module: LeanPool.Other\n")
+    monkeypatch.chdir(tmp_path / "pool")
+    subprocess.run(["git", "init", "-q"], check=True)
+    subprocess.run(["git", "add", "LeanPool"], check=True)
+    return tmp_path / "pool"
+
+
+@pytest.mark.parametrize(
+    ("changed", "affected"),
+    [
+        (["LeanPool/Other/Main.lean"], {"Other"}),
+        (["LeanPool/projects/other.yaml"], {"Other"}),
+        (["LeanPool/Other/formalization.yaml"], {"Other"}),
+        # Everything that imports a changed project is checked again with it.
+        (["LeanPool/Base/Main.lean"], {"Base", "Library", "Consumer"}),
+        (["LeanPool/Consumer/Main.lean"], {"Consumer"}),
+        (
+            ["LeanPool/Consumer/Main.lean", "LeanPool/Other/Main.lean"],
+            {"Consumer", "Other"},
+        ),
+        # Too expensive to compile again, itself or through an import.
+        (["LeanPool/Heavy/Imports.lean"], set()),
+        (["LeanPool/UsesHeavy/Main.lean"], set()),
+        # A new project is compiled in full whatever the plan.
+        (
+            ["LeanPool/Heavy/Imports.lean", "LeanPool/Heavy/Main.lean"],
+            {"Heavy", "UsesHeavy"},
+        ),
+        # Deleted projects and cards, and files outside the pool.
+        (["LeanPool/Deleted/Main.lean"], set()),
+        (["LeanPool/projects/deleted.yaml"], set()),
+        (["LeanPool/Other/Main.lean", "README.md"], set()),
+        (["LeanPool/Other/Main.lean", "lakefile.toml"], set()),
+        (["LeanPool.lean"], set()),
+        ([], set()),
+    ],
+)
+def test_affected_projects_are_the_changed_ones_and_their_importers(
+    small_pool: Path, changed: list[str], affected: set[str]
+) -> None:
+    """Only changes whose whole check is cheap leave the pool build aside."""
+    sources = PLANNER["unit_sources"]()
+    assert PLANNER["affected_projects"](changed, sources) == affected
+
+
+@pytest.mark.parametrize(
+    ("environment", "mode"),
+    [
+        ({"EVENT_NAME": "pull_request"}, "projects"),
+        # No pool build to restore: compiling the projects is all the more apt.
+        ({"EVENT_NAME": "pull_request", "COLD": "true"}, "projects"),
+        ({"EVENT_NAME": "merge_group"}, "single"),
+        ({"EVENT_NAME": "push"}, "single"),
+        ({}, "single"),
+        ({"EVENT_NAME": "pull_request", "MINIMAL_BUILD": "true"}, "single"),
+        ({"EVENT_NAME": "pull_request", "FORCE_FULL": "true"}, "sharded"),
+        ({"EVENT_NAME": "pull_request", "DIFF_AVAILABLE": "false"}, "sharded"),
+    ],
+)
+def test_only_pull_requests_leave_the_pool_build_aside(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    tmp_path: Path,
+    environment: dict[str, str],
+    mode: str,
+) -> None:
+    """The merge queue, main and requested full builds still check the whole pool."""
+    environment["CHANGED_FILES_PATH"] = str(tmp_path / "changed.txt")
+    changed = ["LeanPool/RowlandPrimes/Imports.lean"]
+    plan = _plan(monkeypatch, capsys, changed, **environment)
+    assert plan["mode"] == mode
+    assert plan.get("projects", "") == ("RowlandPrimes" if mode == "projects" else "")
 
 
 def test_formalization_metadata_does_not_add_dirty_projects(

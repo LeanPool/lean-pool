@@ -102,11 +102,18 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, default=Path.cwd())
     parser.add_argument("--project", action="append", default=[])
+    parser.add_argument(
+        "--units",
+        nargs="+",
+        default=[],
+        help="Check every pair's files, but validate only these projects' pairs, "
+        "reusing and saving passes like a whole-pool run.",
+    )
     args = parser.parse_args()
     root = args.repo.resolve()
     document = load_document(root / "LeanPool/projects")
     projects = project_names(document["projects"])
-    if unknown := sorted(set(args.project) - projects.keys()):
+    if unknown := sorted({*args.project, *args.units} - projects.keys()):
         parser.error("unknown projects: " + ", ".join(unknown))
     errors = [] if args.project else path_errors(root, set(projects))
     if errors:
@@ -121,8 +128,8 @@ def main() -> int:
         ]
         errors = list(filter(None, run_ordered(checks, validation_workers())))
     else:
-        chosen = list(projects)
-        errors, reused = check_pairs(root, projects)
+        chosen = sorted(set(args.units)) or list(projects)
+        errors, reused = check_pairs(root, {name: projects[name] for name in chosen})
     if errors:
         print("\n".join(errors))
         return 1

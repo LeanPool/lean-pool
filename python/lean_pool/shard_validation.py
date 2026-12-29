@@ -14,7 +14,7 @@ import argparse
 import logging
 from pathlib import Path
 
-from lean_pool.quality import _cached_pool_audits, _check_projects
+from lean_pool.quality import _cached_pool_audits, _check_projects, _scan_sources
 from lean_pool.validation_cache import ValidationCache, lint_pool
 
 LOGGER = logging.getLogger(__name__)
@@ -25,7 +25,8 @@ def validate_shard(root: Path, cache: ValidationCache) -> bool:
     failed = lint_pool(root, cache)
     for error in failed:
         print(error)
-    errors = _check_projects(root, cache) + _cached_pool_audits(root, cache)
+    errors = _check_projects(root, cache, scans=_scan_sources(root))
+    errors += _cached_pool_audits(root, cache)
     for error in errors:
         print(error.format(root))
     cache.save()
