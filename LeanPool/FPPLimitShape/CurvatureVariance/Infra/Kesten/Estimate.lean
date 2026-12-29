@@ -295,7 +295,7 @@ theorem measure_cheapPath_le_of_large {F : Measure ℝ≥0} [IsProbabilityMeasur
 /-- The edges at the origin. -/
 noncomputable def originEdges (m : ℕ) : Finset (Edge m) :=
   ((latticeGraph m).neighborFinset 0).attach.image fun y =>
-    ⟨s((0 : Vertex m), y.1), (SimpleGraph.mem_neighborFinset _ _ _).1 y.2⟩
+    ⟨s((0 : Vertex m), y.val), (SimpleGraph.mem_neighborFinset _ _ _).1 y.property⟩
 
 /-- With probability at most `1 - (1-p)^{2d}`, some edge at the origin is open. -/
 theorem percolation_exists_open_origin_le (p : I) :
@@ -319,7 +319,7 @@ theorem percolation_exists_open_origin_le (p : I) :
       ENNReal.ofReal ((1 - p) ^ (originEdges m).card) := by
     rw [percolation, bernoulliProduct, Measure.infinitePi_pi _ fun _ _ => measurableSet_singleton _]
     simp only [bernoulliMeasure_false, Finset.prod_const]
-    rw [ENNReal.ofReal_pow (by have := p.2.2; linarith)]
+    rw [ENNReal.ofReal_pow (by have := p.property.2; linarith)]
   refine (measure_mono hsub).trans ?_
   rw [prob_compl_eq_one_sub hA, hpi]
 

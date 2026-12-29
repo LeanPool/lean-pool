@@ -407,7 +407,7 @@ theorem splice_mem_iff_of_coordinateSigma {T : Set ι} {s : Set (∀ i, X i)}
     (hs : MeasurableSet[coordinateSigma X Tᶜ] s) (x y : ∀ i, X i) : splice T x y ∈ s ↔ x ∈ s := by
   obtain ⟨t, -, rfl⟩ := hs
   have : (fun j : (Tᶜ : Set ι) => splice T x y j) = fun j : (Tᶜ : Set ι) => x j := by
-    funext j; exact splice_apply_of_notMem j.2
+    funext j; exact splice_apply_of_notMem j.property
   simp only [Set.mem_preimage, this]
 
 theorem measurable_splice_left_coordinateSigma (T : Set ι) (z : ∀ i, X i) :

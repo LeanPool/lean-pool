@@ -50,7 +50,7 @@ def bitsEquiv (r : ℕ) : (Fin r → Bool) ≃ Fin (2 ^ r) :=
 /-- The value of a bit vector. -/
 def valB {r : ℕ} (γ : Fin r → Bool) : ℕ := bitsEquiv r γ
 
-theorem valB_lt {r : ℕ} (γ : Fin r → Bool) : valB γ < 2 ^ r := (bitsEquiv r γ).2
+theorem valB_lt {r : ℕ} (γ : Fin r → Bool) : valB γ < 2 ^ r := (bitsEquiv r γ).isLt
 
 theorem valB_eq {r : ℕ} (γ : Fin r → Bool) :
     valB γ = ∑ i : Fin r, (if γ i then 1 else 0) * 2 ^ (i : ℕ) := by
