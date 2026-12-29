@@ -179,6 +179,43 @@ private theorem boundary_vertex_lifts_to_cuff
     hJ hnorm hbd (by rw [hv]; exact hii) hiii hC hC' hne.symm hz.1 hzC
   exact ⟨l, hl, C, hC, hzC, _, P, e, h1, h2, h3⟩
 
+private theorem lifted_boundary_vertices_eq {N : Net S} {G H₆ L K : Drawing S} {Gd Hd : Drawing N.D}
+    (hHd : Hd.V = N.φ ⁻¹' H₆.V) (hpull : IsPullbackDrawing N.φ G Gd)
+    (hcover : bd S ∪ L.U ∪ K.U = N.seamU) (hmain : H₆.U ∩ (bd S ∪ L.U ∪ K.U) ⊆ G.V)
+    (hGV : G.V ⊆ H₆.V) : Hd.V ∩ bd N.D = Gd.V ∩ bd N.D := by
+  rw [hHd, hpull.2]
+  ext x
+  constructor
+  · rintro ⟨hx, hb⟩
+    refine ⟨?_, hb⟩
+    have hseam : N.φ x ∈ bd S ∪ L.U ∪ K.U := by
+      rw [hcover]
+      exact mem_image_of_mem _ hb
+    exact hmain ⟨H₆.V_subset_U hx, hseam⟩
+  · rintro ⟨hx, hb⟩
+    exact ⟨hGV hx, hb⟩
+
+private theorem ncard_preimage_le_two [T1Space S] {N : Net S} {S' : Type} {θ : S' → S}
+    {ψ : N.D → S'} (hψ : ∀ x, θ (ψ x) = N.φ x) {v : S'} {i : Fin N.r} {r : unitInterval}
+    (hr : r ∈ Ioo (0 : unitInterval) 1) (hv : N.φ (N.f i r) = θ v) :
+    (ψ ⁻¹' {v}).ncard ≤ 2 := by
+  have hsub : ψ ⁻¹' {v} ⊆ N.φ ⁻¹' {N.φ (N.f i r)} := by
+    intro x hx
+    change N.φ x = _
+    rw [← hψ x, show ψ x = v from hx, hv]
+  rw [← N.fiber_ncard_two_of_mem_Ioo i hr]
+  exact ncard_le_ncard hsub (N.finite_fiber _)
+
+private theorem edges_image_comp_of_preimages {X Y Z : Type*} {θ : Y → Z} {ψ : X → Y}
+    (hsurj : Function.Surjective (θ ∘ ψ)) {E₀ : Set (Set Z)} {E₁ : Set (Set Y)} {E₂ : Set (Set X)}
+    (h₁ : ∀ e ∈ E₁, ∃ e₀ ∈ E₀, e = θ ⁻¹' e₀) (h₂ : ∀ e ∈ E₂, ∃ e₁ ∈ E₁, e = ψ ⁻¹' e₁) :
+    ∀ e' ∈ E₂, ∃ e ∈ E₀, (θ ∘ ψ) '' e' = e := by
+  intro e' he'
+  obtain ⟨e₁, he₁, rfl⟩ := h₂ e' he'
+  obtain ⟨g, hg, rfl⟩ := h₁ e₁ he₁
+  refine ⟨g, hg, ?_⟩
+  rw [← preimage_comp, image_preimage_eq _ hsurj]
+
 /-- Pages 224 to 228 of VII (4.6). -/
 theorem exists_disc_reduction [T1Space S] (hS : IsSurface S) [ConnectedSpace S]
     (hcuffs : 2 ≤ (cuffs S).ncard) (k : ℕ) (G H : Drawing S)
@@ -295,24 +332,15 @@ theorem exists_disc_reduction [T1Space S] (hS : IsSurface S) [ConnectedSpace S]
     (fun e => (hparts e).2.2.2.2.2.2.2.2) hKU hKIoo hoff hθ hp hψcut hψc hψs hψ hinj
   have habc : 2 * a + b + c > 1 := by omega
   obtain ⟨-, hJE⟩ := theorem_2_4_proof hS habc hmodel hG hmin hJ
-  have hK'c : K'.V.ncard ≤ 2 * (3 * (2 * a + b + c - 1)) := by
-    exact bound_lifted_seam_vertices (S := S) k G a b c J γ s t W K hparts hKV S' θ hinj K'
-      hp hJE
+  have hK'c : K'.V.ncard ≤ 2 * (3 * (2 * a + b + c - 1)) :=
+    bound_lifted_seam_vertices (S := S) k G a b c J γ s t W K hparts hKV S' θ hinj K' hp hJE
   have hcc := cut_model_cuff_bound_4_6 hS N hG hmin hJ hc hmodel hmodel' hγ s t W
     (fun e => ⟨(hparts e).1, (hparts e).2.1, (hparts e).2.2.1, (hparts e).2.2.2.1⟩) hU hV hLE hLn
       hθ hNo
   have hw36 : IsW36Bound S' (2 * k) (3 * (2 * a + b + c - 1)) w :=
-    (theorem_3_6_proof hS' _ _).mono
-      (wSurface_cut_model_le_wMaxModel hmodel' hcc)
-  have hlift : ∀ z ∈ G.V ∩ bd S, ∃ l : N.D, N.φ l = z ∧ ∃ C ∈ cuffs S, z ∈ C ∧
-      ∃ (n : ℕ) (P : Fin n → Drawing S) (e : Fin n → S),
-        (∀ i, (P i).IsSubdrawing G ∧ e i ∈ G.V ∩ (bd S \ C) ∧ (P i).IsPathBetween z (e i)) ∧
-        (∀ i j, i ≠ j → Disjoint ((P i).V \ {z, e i}) ((P j).V \ {z, e j})) ∧
-        ∃ I : Finset (Fin n), muModel a b c k ≤ I.card ∧
-          ∀ i ∈ I, ∃ f ∈ (P i).E, l ∈ closure (N.φ ⁻¹' f) ∧
-            ∀ x ∈ closure (N.φ ⁻¹' f), N.φ x = z → x = l := fun z hz => by
-    exact boundary_vertex_lifts_to_cuff (S := S) hS hcuffs k G hG hbd hiii a b c hii hc hv N hmin
-      J hJ hnorm z hz
+    (theorem_3_6_proof hS' _ _).mono (wSurface_cut_model_le_wMaxModel hmodel' hcc)
+  have hlift := fun z (hz : z ∈ G.V ∩ bd S) => boundary_vertex_lifts_to_cuff (S := S) hS hcuffs k G
+    hG hbd hiii a b c hii hc hv N hmin J hJ hnorm z hz
   have : Nonempty N.D := ⟨(N.quotientMap_φ.surjective (Classical.arbitrary S)).choose⟩
   choose! l hl using hlift
   have hnormL : G.IsNormal L.U := fun x hx => hnorm ⟨hJU ▸ .inl (.inr hx.1), hx.2⟩
@@ -336,29 +364,15 @@ theorem exists_disc_reduction [T1Space S] (hS : IsSurface S) [ConnectedSpace S]
     exact hnorm ⟨hJU ▸ .inr hxK, hxU⟩
   obtain ⟨Gd, hGd, hGdp, hGdE⟩ := exists_pullback_graph hS' hψcut hG₁p hnormG₁
   have hcomp : θ ∘ ψ = N.φ := funext hψ
-  have hE : ∀ e' ∈ Gd.E, ∃ e ∈ G.E, (θ ∘ ψ) '' e' = e := by
-    intro e' he'
-    obtain ⟨e₁, he₁, rfl⟩ := hGdE e' he'
-    obtain ⟨g, hg, rfl⟩ := hG₁E e₁ he₁
-    refine ⟨g, hg, ?_⟩
-    rw [← preimage_comp, image_preimage_eq _ (hθ.quotientMap.surjective.comp hψs)]
+  have hE : ∀ e' ∈ Gd.E, ∃ e ∈ G.E, (θ ∘ ψ) '' e' = e :=
+    edges_image_comp_of_preimages (hθ.quotientMap.surjective.comp hψs) hG₁E hGdE
   have hpull : IsPullbackDrawing N.φ G Gd := by
     rw [← hcomp]
     exact ⟨by rw [hGd.1, hG₁.1, preimage_comp], by rw [hGd.2, hG₁.2, preimage_comp]⟩
   have hHd : Hd.V = N.φ ⁻¹' H₆.V := by
     rw [← hcomp, hpd.2, hp₆.2, preimage_comp]
-  have hbdD : Hd.V ∩ bd N.D = Gd.V ∩ bd N.D := by
-    rw [hHd, hpull.2]
-    ext x
-    constructor
-    · rintro ⟨hx, hb⟩
-      refine ⟨?_, hb⟩
-      have hseam : N.φ x ∈ bd S ∪ L.U ∪ K.U := by
-        rw [hcover]
-        exact mem_image_of_mem _ hb
-      exact hmain ⟨H₆.V_subset_U hx, hseam⟩
-    · rintro ⟨hx, hb⟩
-      exact ⟨hGV hx, hb⟩
+  have hbdD : Hd.V ∩ bd N.D = Gd.V ∩ bd N.D :=
+    lifted_boundary_vertices_eq hHd hpull hcover hmain hGV
   have : T2Space N.D := N.isSurface_D.2.1
   have hTbf : (T ∩ bd S').Finite := ((G.finite_V.subset inter_subset_left).image _).subset hTb
   have hTbc : (T ∩ bd S').ncard ≤ 2 * k :=
@@ -366,17 +380,9 @@ theorem exists_disc_reduction [T1Space S] (hS : IsSurface S) [ConnectedSpace S]
       ((ncard_image_le (G.finite_V.subset inter_subset_left)).trans hbd)
   have hfib : ∀ v ∈ K'.U, (ψ ⁻¹' {v}).ncard ≤ 2 := by
     intro v hv'
-    have hvK : θ v ∈ K.U := by
-      rw [hp.1] at hv'
-      exact hv'
-    obtain ⟨e, r, hr, hrr⟩ := mem_iUnion.mp (hKU hvK)
-    have hsub : ψ ⁻¹' {v} ⊆ N.φ ⁻¹' {N.φ (N.f (i e) r)} := by
-      intro x hx
-      change N.φ x = _
-      rw [← hψ x, show ψ x = v from hx, ← hrr, hi e r]
-    have h2 := N.fiber_ncard_two_of_mem_Ioo (i e) (hIoo e r hr)
-    rw [← h2]
-    exact ncard_le_ncard hsub (N.finite_fiber _)
+    rw [hp.1] at hv'
+    obtain ⟨e, r, hr, hrr⟩ := mem_iUnion.mp (hKU hv')
+    exact ncard_preimage_le_two hψ (hIoo e r hr) ((hi e r).symm.trans hrr)
   refine ⟨N, J, K, a, b, c, Gd, Hd, γ, s, t, l, hmin, hJ, hc, hmodel, hv, hpull, hγ,
     fun e => ⟨(hparts e).1, (hparts e).2.1, (hparts e).2.2.1, (hparts e).2.2.2.2.2.2.1,
       (hparts e).2.2.2.2.2.2.2.1⟩, hKU, hl, hGdp, hFd, hbdD, ?_, ?_⟩
@@ -402,17 +408,12 @@ theorem exists_disc_reduction [T1Space S] (hS : IsSurface S) [ConnectedSpace S]
       have hdb : d ∈ bd N.D := hdC.elim (fun h => hC₁ h) fun h => hC₂ h
       have hdHd : d ∈ Hd.V := hC.1.vertexSet_mono hd
       have hdG : d ∈ Gd.V := (hbdD.subset ⟨hdHd, hdb⟩).1
-      obtain ⟨d', hd', hdne⟩ : ∃ d' ∈ C.V, d ≠ d' := by
-        by_cases h : d = d₁
-        · exact ⟨d₂, hd₂, h ▸ hne'⟩
-        · exact ⟨d₁, hd₁, h⟩
-      obtain ⟨hT₁, hor⟩ := image_mem_of_component hψcut hpd hTc hT hC hd hd' hdne hdb
+      obtain ⟨d', hd', hdne⟩ := Set.Nontrivial.exists_ne ⟨d₁, hd₁, d₂, hd₂, hne'⟩ d
+      obtain ⟨hT₁, hor⟩ := image_mem_of_component hψcut hpd hTc hT hC hd hd' hdne.symm hdb
       refine ⟨hdG, ?_⟩
       by_cases hK : ψ d ∈ K'.U
-      · left
-        rw [← hψ d]
-        rw [hp.1] at hK
-        exact hK
+      · rw [hp.1] at hK
+        exact Or.inl (hψ d ▸ hK)
       · right
         obtain ⟨z, hz, hzeq⟩ := hTb _ ⟨hT₁, hor.resolve_left hK⟩
         exact ⟨z, hz, hψcut.eq_of_eq_of_notMem hS' hzeq.symm hK⟩
