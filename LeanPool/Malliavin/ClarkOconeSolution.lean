@@ -230,8 +230,8 @@ def InGraphClosure
     (P : Measure W) [IsGaussian (E := W) P]
     (F : Lp ℝ 2 P) (η : Lp (CameronMartin.Space P) 2 P) : Prop :=
   ∃ Fk : ℕ → {f : W → ℝ // IsSmoothBounded f},
-    Tendsto (fun k ↦ (Fk k).2.toLp P) atTop (𝓝 F) ∧
-      Tendsto (fun k ↦ (Fk k).2.mderivLp P) atTop (𝓝 η)
+    Tendsto (fun k ↦ (Fk k).property.toLp P) atTop (𝓝 F) ∧
+      Tendsto (fun k ↦ (Fk k).property.mderivLp P) atTop (𝓝 η)
 
 /-- Transfer the independently stated graph closure to the library graph closure. -/
 theorem InGraphClosure.toMalliavin
@@ -242,7 +242,7 @@ theorem InGraphClosure.toMalliavin
     {F : Lp ℝ 2 P} {η : Lp (CameronMartin.Space P) 2 P}
     (h : InGraphClosure P F η) : Malliavin.InGraphClosure P F η := by
   obtain ⟨Fk, hFk, hDk⟩ := h
-  exact ⟨fun k ↦ ⟨(Fk k).1, (Fk k).2.toMalliavin⟩, hFk, hDk⟩
+  exact ⟨fun k ↦ ⟨(Fk k).val, (Fk k).property.toMalliavin⟩, hFk, hDk⟩
 
 /-- The predictable sigma-algebra lies below the ambient product sigma-algebra. -/
 theorem predictable_le_prod

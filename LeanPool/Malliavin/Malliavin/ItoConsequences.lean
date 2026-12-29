@@ -451,7 +451,7 @@ theorem ClarkOconeFamily.ofNaturalIto_isBrownianOnElementary
     (hMRT : ∀ G : RandomL2 P, ∃ U : PredictableProcessL2 𝓅 P,
       G = expectationL2 G + naturalItoIntegral hB hsm hnat U)
     (hDuality : ∀ (F : D12 P) (U : PredictableProcessL2 𝓅 P),
-      inner ℝ (F.1 - expectationL2 F.1)
+      inner ℝ (F.val - expectationL2 F.val)
           (naturalItoIntegral hB hsm hnat U) =
         inner ℝ (predictableProjection 𝓅
           (Malliavin.timeDerivative hB coordinate coordinate_apply generated
