@@ -543,36 +543,17 @@ private noncomputable abbrev indentBorderPlus {α : Type u} {β : Type v} {G : H
 
 open Classical in
 private noncomputable abbrev indented_cuff_portrayal
-    {α : Type u}
-    {β : Type v}
-    {G : Hypergraph α β}
-    (π : Portrayal G)
-    (hdom : π.domγ = π.Γ.N)
-    (hnode_cell : ∀ n ∈ π.Γ.N, ∃ d ∈ π.Γ.C, n ∈ tilde d)
-    {Θ : Set π.S}
-    {c₀ : Set π.S}
-    (hΘ : Θ ∈ cuffs π.S)
-    (hc₀ : c₀ ∈ π.Γ.C)
-    (hc₀_Θ : (c₀ ∩ Θ).Nonempty)
-    {n₁ : π.S}
-    {n₂ : π.S}
-    {n_star : π.S}
-    (hne : n₁ ≠ n₂)
-    (htc₀ : tilde c₀ = {n₁, n₂})
-    (hn_star : n_star ∈ π.Γ.N \ bd π.S)
-    {R : Set (Set π.S)}
-    (hc₀_R : c₀ ∈ R)
+    {α : Type u} {β : Type v} {G : Hypergraph α β} (π : Portrayal G) (hdom : π.domγ = π.Γ.N)
+    (hnode_cell : ∀ n ∈ π.Γ.N, ∃ d ∈ π.Γ.C, n ∈ tilde d) {Θ : Set π.S} {c₀ : Set π.S}
+    (hΘ : Θ ∈ cuffs π.S) (hc₀ : c₀ ∈ π.Γ.C) (hc₀_Θ : (c₀ ∩ Θ).Nonempty) {n₁ : π.S} {n₂ : π.S}
+    {n_star : π.S} (hne : n₁ ≠ n₂) (htc₀ : tilde c₀ = {n₁, n₂})
+    (hn_star : n_star ∈ π.Γ.N \ bd π.S) {R : Set (Set π.S)} (hc₀_R : c₀ ∈ R)
     (hR_cases : ∀ c ∈ R, c = c₀ ∨ ¬(c ∩ bd π.S).Nonempty ∧ tilde c = {n₁, n₂, n_star})
-    {Γ' : Painting π.S}
-    {A₁' : Hypergraph α β}
-    {A₂' : Hypergraph α β}
-    (hA₁'_le : A₁' ≤ G)
-    (hA₂'_le : A₂' ≤ G)
-    (hV_union : (π.cellsUnion R).vertexSet ⊆ A₁'.vertexSet ∪ A₂'.vertexSet)
+    {Γ' : Painting π.S} {A₁' : Hypergraph α β} {A₂' : Hypergraph α β} (hA₁'_le : A₁' ≤ G)
+    (hA₂'_le : A₂' ≤ G) (hV_union : (π.cellsUnion R).vertexSet ⊆ A₁'.vertexSet ∪ A₂'.vertexSet)
     (hV_sub : A₁'.vertexSet ∪ A₂'.vertexSet ⊆ (π.cellsUnion R).vertexSet ∪ {π.nodeVertex n_star})
     (hE_union : A₁'.edgeSet ∪ A₂'.edgeSet = (π.cellsUnion R).edgeSet)
-    (hE_disj : Disjoint A₁'.edgeSet A₂'.edgeSet)
-    (hbp₁ : π.borderPlus n₁ ⊆ A₁'.vertexSet)
+    (hE_disj : Disjoint A₁'.edgeSet A₂'.edgeSet) (hbp₁ : π.borderPlus n₁ ⊆ A₁'.vertexSet)
     (hbp₂ : π.borderPlus n₂ ⊆ A₂'.vertexSet)
     (hn_star_mem : π.nodeVertex n_star ∈ A₁'.vertexSet ∩ A₂'.vertexSet)
     (hbs_sub : (A₁'.vertexSet ∩ A₂'.vertexSet) \ {π.nodeVertex n_star} ⊆ (π.cellGraph
@@ -586,21 +567,11 @@ private noncomputable abbrev indented_cuff_portrayal
     (hlp₂ : (π.borderPlus n₂).ncard = π.warpAt Θ + 1 → (A₁'.vertexSet ∩ A₂'.vertexSet).ncard =
       π.warpAt Θ + 1 → Portrayal.LinkagePairs A₂'.skeleton (π.borderPlus n₂) (A₁'.vertexSet ∩
       A₂'.vertexSet) (π.warpAt Θ + 1) (π.nodeVertex n₂) (π.nodeVertex n_star))
-    [T2Space π.S]
-    (n_star' : π.S)
-    (c₁ : Set π.S)
-    (c₂ : Set π.S)
-    (cellMap : Set π.S → Set π.S)
-    (hn_star'_mem : n_star' ∈ c₀ ∩ Θ)
-    (hN' : Γ'.N = π.Γ.N \ {n_star} ∪ {n_star'})
-    (hc₁_C' : c₁ ∈ Γ'.C)
-    (hc₂_C' : c₂ ∈ Γ'.C)
-    (hc₁₂_ne : c₁ ≠ c₂)
-    (hc₁_Θ : (c₁ ∩ Θ).Nonempty)
-    (hc₂_Θ : (c₂ ∩ Θ).Nonempty)
-    (htc₁ : tilde c₁ = {n₁, n_star'})
-    (htc₂ : tilde c₂ = {n₂, n_star'})
-    (hbij : BijOn cellMap (Γ'.C \ {c₁, c₂}) (π.Γ.C \ R))
+    [T2Space π.S] (n_star' : π.S) (c₁ : Set π.S) (c₂ : Set π.S) (cellMap : Set π.S → Set π.S)
+    (hn_star'_mem : n_star' ∈ c₀ ∩ Θ) (hN' : Γ'.N = π.Γ.N \ {n_star} ∪ {n_star'})
+    (hc₁_C' : c₁ ∈ Γ'.C) (hc₂_C' : c₂ ∈ Γ'.C) (hc₁₂_ne : c₁ ≠ c₂) (hc₁_Θ : (c₁ ∩ Θ).Nonempty)
+    (hc₂_Θ : (c₂ ∩ Θ).Nonempty) (htc₁ : tilde c₁ = {n₁, n_star'})
+    (htc₂ : tilde c₂ = {n₂, n_star'}) (hbij : BijOn cellMap (Γ'.C \ {c₁, c₂}) (π.Γ.C \ R))
     (hΘ_iff : ∀ d ∈ Γ'.C \ {c₁, c₂}, ∀ Θ' ∈ cuffs π.S, (d ∩ Θ').Nonempty ↔ (cellMap d ∩
       Θ').Nonempty)
     (hbd_iff : ∀ d ∈ Γ'.C \ {c₁, c₂}, (d ∩ bd π.S).Nonempty ↔ (cellMap d ∩ bd π.S).Nonempty)
@@ -609,28 +580,18 @@ private noncomputable abbrev indented_cuff_portrayal
     (hΘ_bd : Θ ⊆ bd π.S)
     (hsub_cuff₀ : closure c₀ ∩ bd π.S ⊆ Θ ∧ c₀ ∩ bd π.S = c₀ ∩ Θ ∧ closure c₀ ∩ bd π.S = closure
       c₀ ∩ Θ ∧ tilde c₀ ⊆ π.Γ.N ∩ Θ ∧ ∀ Θ' ∈ cuffs π.S, (c₀ ∩ Θ').Nonempty → Θ' = Θ)
-    (hbd₀ : (c₀ ∩ bd π.S).Nonempty)
-    (hn₁_Θ : n₁ ∈ π.Γ.N ∩ Θ)
-    (hn₂_Θ : n₂ ∈ π.Γ.N ∩ Θ)
-    (hn₁_bd : n₁ ∈ π.Γ.N ∩ bd π.S)
-    (hn₂_bd : n₂ ∈ π.Γ.N ∩ bd π.S)
-    (hn_star'_bd : n_star' ∈ bd π.S)
-    (hn_star'_not_N : n_star' ∉ π.Γ.N)
-    (hn_star'_ne_star : n_star' ≠ n_star)
-    (hn₁_ne_star : n₁ ≠ n_star)
-    (hn₂_ne_star : n₂ ≠ n_star)
-    (hn₁_ne_star' : n₁ ≠ n_star')
-    (hn₂_ne_star' : n₂ ≠ n_star')
-    (hn_star'_N' : n_star' ∈ Γ'.N)
-    (hn₁_N' : n₁ ∈ Γ'.N)
+    (hbd₀ : (c₀ ∩ bd π.S).Nonempty) (hn₁_Θ : n₁ ∈ π.Γ.N ∩ Θ) (hn₂_Θ : n₂ ∈ π.Γ.N ∩ Θ)
+    (hn₁_bd : n₁ ∈ π.Γ.N ∩ bd π.S) (hn₂_bd : n₂ ∈ π.Γ.N ∩ bd π.S) (hn_star'_bd : n_star' ∈ bd π.S)
+    (hn_star'_not_N : n_star' ∉ π.Γ.N) (hn_star'_ne_star : n_star' ≠ n_star)
+    (hn₁_ne_star : n₁ ≠ n_star) (hn₂_ne_star : n₂ ≠ n_star) (hn₁_ne_star' : n₁ ≠ n_star')
+    (hn₂_ne_star' : n₂ ≠ n_star') (hn_star'_N' : n_star' ∈ Γ'.N) (hn₁_N' : n₁ ∈ Γ'.N)
     (hn₂_N' : n₂ ∈ Γ'.N)
     (hnodeMap_inv : ∀ x ∈ π.Γ.N, (indentNodeMap n_star' n_star) ((indentNodeMap n_star n_star')
       x) = x)
     (hnodeMap_injOn : InjOn (indentNodeMap n_star n_star') π.Γ.N)
     (hnodeInv_mem : ∀ n ∈ Γ'.N, (indentNodeMap n_star' n_star) n ∈ π.Γ.N)
     (hnodeInv_injOn : InjOn (indentNodeMap n_star' n_star) Γ'.N)
-    (cellG' : Set π.S → Hypergraph α β)
-    (hcellG'_c₁ : cellG' c₁ = A₁')
+    (cellG' : Set π.S → Hypergraph α β) (hcellG'_c₁ : cellG' c₁ = A₁')
     (hcellG'_c₂ : cellG' c₂ = A₂')
     (hcellG'_other : ∀ d ∈ Γ'.C \ {c₁, c₂}, cellG' d = π.cellGraph (cellMap d))
     (hcellMap_mem : ∀ d ∈ Γ'.C \ {c₁, c₂}, cellMap d ∈ π.Γ.C \ R)
@@ -1349,28 +1310,23 @@ private theorem indent_node_map_and_inverse {S : Type*} (A B : Set S) (x y : S)
     · simpa [restore, mem_singleton_iff.mp hz] using hx
 
 theorem not_indentedPortrayal
-    {α : Type u} {β : Type v} {G : Hypergraph α β}
-    {𝒯 : Set (Hypergraph α β × Hypergraph α β)}
-    (π : Portrayal G) (htrue : π.IsTrue 𝒯)
-    (hdom : π.domγ = π.Γ.N)
+    {α : Type u} {β : Type v} {G : Hypergraph α β} {𝒯 : Set (Hypergraph α β × Hypergraph α β)}
+    (π : Portrayal G) (htrue : π.IsTrue 𝒯) (hdom : π.domγ = π.Γ.N)
     (hnode_cell : ∀ n ∈ π.Γ.N, ∃ d ∈ π.Γ.C, n ∈ tilde d)
     {Θ c₀ : Set π.S} (hΘ : Θ ∈ cuffs π.S) (hc₀ : c₀ ∈ π.Γ.C) (hc₀_Θ : (c₀ ∩ Θ).Nonempty)
     {n₁ n₂ n_star : π.S} (hne : n₁ ≠ n₂) (htc₀ : tilde c₀ = {n₁, n₂})
-    (hn_star : n_star ∈ π.Γ.N \ bd π.S)
-    {R : Set (Set π.S)} (hc₀_R : c₀ ∈ R) (_hR_sub : R ⊆ π.Γ.C)
+    (hn_star : n_star ∈ π.Γ.N \ bd π.S) {R : Set (Set π.S)} (hc₀_R : c₀ ∈ R) (_hR_sub : R ⊆ π.Γ.C)
     (hR_cases : ∀ c ∈ R, c = c₀ ∨ (¬ (c ∩ bd π.S).Nonempty ∧ tilde c = {n₁, n₂, n_star}))
     {Γ' : Painting π.S} (hind : IsIndentedBorderPainting π.Γ Θ c₀ n₁ n₂ n_star R Γ')
     {A₁' A₂' : Hypergraph α β} (hA₁'_le : A₁' ≤ G) (hA₂'_le : A₂' ≤ G)
     (hV_union : (π.cellsUnion R).vertexSet ⊆ A₁'.vertexSet ∪ A₂'.vertexSet)
     (hV_sub : A₁'.vertexSet ∪ A₂'.vertexSet ⊆ (π.cellsUnion R).vertexSet ∪ {π.nodeVertex n_star})
     (hE_union : A₁'.edgeSet ∪ A₂'.edgeSet = (π.cellsUnion R).edgeSet)
-    (hE_disj : Disjoint A₁'.edgeSet A₂'.edgeSet)
-    (hbp₁ : π.borderPlus n₁ ⊆ A₁'.vertexSet)
+    (hE_disj : Disjoint A₁'.edgeSet A₂'.edgeSet) (hbp₁ : π.borderPlus n₁ ⊆ A₁'.vertexSet)
     (hbp₂ : π.borderPlus n₂ ⊆ A₂'.vertexSet)
     (hn_star_mem : π.nodeVertex n_star ∈ A₁'.vertexSet ∩ A₂'.vertexSet)
     (hbs_sub : (A₁'.vertexSet ∩ A₂'.vertexSet) \ {π.nodeVertex n_star} ⊆ (π.cellGraph c₀).vertexSet)
-    (hsmall₁ : ∃ B, (A₁', B) ∈ 𝒯)
-    (hsmall₂ : ∃ B, (A₂', B) ∈ 𝒯)
+    (hsmall₁ : ∃ B, (A₁', B) ∈ 𝒯) (hsmall₂ : ∃ B, (A₂', B) ∈ 𝒯)
     (hbs₁_le : (π.borderSet n₁).ncard ≤ π.warpAt Θ)
     (hbs₂_le : (π.borderSet n₂).ncard ≤ π.warpAt Θ)
     (hbs_star_le : ((A₁'.vertexSet ∩ A₂'.vertexSet) \ {π.nodeVertex n_star}).ncard ≤ π.warpAt Θ)

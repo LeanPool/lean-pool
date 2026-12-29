@@ -43,6 +43,26 @@ private theorem component_pair_covers (A A' U : Set T)
   · exact Or.inl (h ▸ hm)
   · exact Or.inr ((mem_singleton_iff.1 h) ▸ hm)
 
+omit [T2Space T] in
+private theorem exists_split_hbd₂ (Δ E β : Set T) (s t : T) (hβΔ : β ⊆ discBd Δ) (D' A' : Set T)
+    (hbd' : discBd D' = A' ∪ β) (hAs' : A' ⊆ discBd E \ {s, t})
+    (hub : discBd (Δ ∪ D') = (discBd Δ ∪ discBd D') \ (β \ {s, t}))
+    (hoffA : ∀ {B : Set T}, B ⊆ discBd E \ {s, t} → ∀ {x : T}, x ∈ B → x ∉ β) :
+    discBd (Δ ∪ D') = (discBd Δ \ (β \ {s, t})) ∪ A' := by
+  classical
+  rw [hub]
+  ext x
+  constructor
+  · rintro ⟨hx | hx, hn⟩
+    · exact Or.inl ⟨hx, hn⟩
+    · rw [hbd'] at hx
+      rcases hx with h | h
+      · exact Or.inr h
+      · exact Or.inl ⟨hβΔ h, hn⟩
+  · rintro (⟨hx, hn⟩ | hx)
+    · exact ⟨Or.inl hx, hn⟩
+    · exact ⟨Or.inr (hbd' ▸ Or.inl hx), fun h ↦ hoffA hAs' hx h.1⟩
+
 /-- A line `β` of the boundary of `Δ` crosses a closed disc `E` that meets the boundary of `Δ` only
 in `β`. Taking out of `Δ` the half
 of `E` in `Δ`, or adding the other half, gives closed discs `Δ₁` and `Δ₂`. -/
@@ -134,19 +154,8 @@ theorem exists_split (hT : IsClosedSurface T) {Δ E β : Set T} (hΔ : IsClosedD
       · rintro (⟨hx, hn⟩ | hx)
         · exact ⟨Or.inr hx, hn⟩
         · exact ⟨Or.inl (hbd ▸ Or.inl hx), fun h ↦ hoffA hAs hx h.1⟩
-    have hbd₂ : discBd (Δ ∪ D') = (discBd Δ \ (β \ {s, t})) ∪ A' := by
-      rw [hub]
-      ext x
-      constructor
-      · rintro ⟨hx | hx, hn⟩
-        · exact Or.inl ⟨hx, hn⟩
-        · rw [hbd'] at hx
-          rcases hx with h | h
-          · exact Or.inr h
-          · exact Or.inl ⟨hβΔ h, hn⟩
-      · rintro (⟨hx, hn⟩ | hx)
-        · exact ⟨Or.inl hx, hn⟩
-        · exact ⟨Or.inr (hbd' ▸ Or.inl hx), fun h ↦ hoffA hAs' hx h.1⟩
+    have hbd₂ : discBd (Δ ∪ D') = (discBd Δ \ (β \ {s, t})) ∪ A' :=
+      exists_split_hbd₂ Δ E β s t hβΔ D' A' hbd' hAs' hub hoffA
     have hEsub : E ⊆ Δ ∪ D' := by
       rw [← hun]
       rintro x (h | h)

@@ -2710,71 +2710,36 @@ private theorem normal_boundary_of_glued_chords
     · exact Or.inr ⟨j, rfl⟩
 
 private theorem parallel_chord_cap_regions
-    {S : Type w}
-    [TopologicalSpace S]
-    [T2Space S]
-    {α : Type u}
-    {β : Type v}
-    (G : Graph α β)
-    (H : Drawing S)
-    (θ_star : ℕ)
-    (θ : ℕ)
-    (k : ℕ)
-    (T_star : Set (Hypergraph α β × Hypergraph α β))
-    (T : Set (Hypergraph S (Set S) × Hypergraph S (Set S)))
-    (d : Set S → Set S → ℕ)
-    (Λ : Set S)
-    (v : Fin (2 * k) → S)
-    (i_k : Fin (2 * k))
-    (i_last : Fin (2 * k))
-    (hOArc : IsOArc (subBd Λ))
-    (hk : 3 ≤ k)
-    (hv_mem : ∀ (i : Fin (2 * k)), v i ∈ H.V ∩ subBd Λ)
-    (hFree_v : IsFreeSet H.toHypergraph T θ (range v))
-    (hik : ↑i_k = k - 1)
-    (hilast : ↑i_last = 2 * k - 1)
-    (p_circ : Circle ≃ₜ ↑(subBd Λ))
+    {S : Type w} [TopologicalSpace S] [T2Space S] {α : Type u} {β : Type v} (G : Graph α β)
+    (H : Drawing S) (θ_star : ℕ) (θ : ℕ) (k : ℕ) (T_star : Set (Hypergraph α β × Hypergraph α β))
+    (T : Set (Hypergraph S (Set S) × Hypergraph S (Set S))) (d : Set S → Set S → ℕ) (Λ : Set S)
+    (v : Fin (2 * k) → S) (i_k : Fin (2 * k)) (i_last : Fin (2 * k)) (hOArc : IsOArc (subBd Λ))
+    (hk : 3 ≤ k) (hv_mem : ∀ (i : Fin (2 * k)), v i ∈ H.V ∩ subBd Λ)
+    (hFree_v : IsFreeSet H.toHypergraph T θ (range v)) (hik : ↑i_k = k - 1)
+    (hilast : ↑i_last = 2 * k - 1) (p_circ : Circle ≃ₜ ↑(subBd Λ))
     (hp_circ_v : ∀ (i : Fin (2 * k)), ↑(p_circ (Circle.exp (parallelModelAngle k ↑i))) = v i)
-    {h : S → ℂ}
-    {g : ℂ → S}
-    (c : IsChart (closure Λ) h g)
-    (hg_circ : ∀ (w : Circle), g ↑w = ↑(p_circ w))
-    (H' : Drawing S)
-    (η' : SpanEmbedding H' G)
-    (P' : Fin (k - 1) → Drawing S)
-    (hH'_V : H'.V = H.V ∪ ⋃ j, (P' j).V)
-    (hH'_E : H'.E = H.E ∪ ⋃ j, (P' j).E)
-    (hSub_H : H.IsSubdrawing H')
-    (hP'_disj : Pairwise fun i j => Disjoint (P' i).U (P' j).U)
-    (hS : IsClosedSurface S)
-    [hConn : ConnectedSpace S]
-    (hResp_H : IsRespectfulDrawingTangle H θ T)
-    (hT : IsTangle H.toHypergraph θ T)
-    (h2k_le : 2 * k ≤ θ)
-    (hk1 : 1 ≤ k)
-    (hΛ_open : IsOpen Λ)
-    (hout : ∀ x ∈ closure Λ \ Λ, x ∈ closure (closure Λ)ᶜ)
-    (hCD : IsClosedDisc (closure Λ))
-    (hdiscBd : discBd (closure Λ) = subBd Λ)
-    (hsubBd_sub_HU : subBd Λ ⊆ H.U)
+    {h : S → ℂ} {g : ℂ → S} (c : IsChart (closure Λ) h g)
+    (hg_circ : ∀ (w : Circle), g ↑w = ↑(p_circ w)) (H' : Drawing S) (η' : SpanEmbedding H' G)
+    (P' : Fin (k - 1) → Drawing S) (hH'_V : H'.V = H.V ∪ ⋃ j, (P' j).V)
+    (hH'_E : H'.E = H.E ∪ ⋃ j, (P' j).E) (hSub_H : H.IsSubdrawing H')
+    (hP'_disj : Pairwise fun i j => Disjoint (P' i).U (P' j).U) (hS : IsClosedSurface S)
+    [hConn : ConnectedSpace S] (hResp_H : IsRespectfulDrawingTangle H θ T)
+    (hT : IsTangle H.toHypergraph θ T) (h2k_le : 2 * k ≤ θ) (hk1 : 1 ≤ k) (hΛ_open : IsOpen Λ)
+    (hout : ∀ x ∈ closure Λ \ Λ, x ∈ closure (closure Λ)ᶜ) (hCD : IsClosedDisc (closure Λ))
+    (hdiscBd : discBd (closure Λ) = subBd Λ) (hsubBd_sub_HU : subBd Λ ⊆ H.U)
     (hHU_compl : H.U ⊆ univ \ Λ) :
     let a : Fin (k - 1) → S := fun j => v ⟨j.val, by omega⟩
     let b : Fin (k - 1) → S := fun j => v ⟨2 * k - 2 - j.val, by omega⟩
     (∀ (j : Fin (k - 1)), g { re := parallelX k j, im := parallelY k j } = a j) →
     (∀ (j : Fin (k - 1)), g { re := parallelX k j, im := -parallelY k j } = b j) →
-    ∀ (hik_eq : i_k = ⟨k - 1, by omega⟩),
-    (g { re := -1, im := 0 } = v i_k) →
+    ∀ (hik_eq : i_k = ⟨k - 1, by omega⟩), (g { re := -1, im := 0 } = v i_k) →
     (g { re := 1, im := 0 } = v i_last) →
     let L : Fin (k - 1) → Set S := fun j => g '' vertChord (parallelX k j)
     (∀ (j : Fin (k - 1)), (P' j).U = L j ∧ (P' j).IsPathBetween (a j) (b j) ∧ (P'
       j).IsSubdrawing H' ∧ a j ∈ (P' j).V ∧ b j ∈ (P' j).V) →
-    (H'.U = H.U ∪ ⋃ j, L j) →
-    (∀ (j : Fin (k - 1)), IsLineWithEnds (L j) (a j) (b j)) →
-    (∀ (j : Fin (k - 1)), a j ∈ H.V) →
-    (∀ (j : Fin (k - 1)), b j ∈ H.V) →
-    (H'.interSet (univ \ Λ) = H) →
-    (H'.U \ Λ = H.U) →
-    ((PaintingOrDrawing.drawing H').IsTwoCell) →
+    (H'.U = H.U ∪ ⋃ j, L j) → (∀ (j : Fin (k - 1)), IsLineWithEnds (L j) (a j) (b j)) →
+    (∀ (j : Fin (k - 1)), a j ∈ H.V) → (∀ (j : Fin (k - 1)), b j ∈ H.V) →
+    (H'.interSet (univ \ Λ) = H) → (H'.U \ Λ = H.U) → ((PaintingOrDrawing.drawing H').IsTwoCell) →
     (inducedTangle H'.toHypergraph H.toHypergraph T θ = inducedBySubgraph
       H'.toHypergraph H.toHypergraph θ T) →
     (IsSigmaSpan G H' η' θ_star θ T_star (GM10.inducedTangle H'.toHypergraph

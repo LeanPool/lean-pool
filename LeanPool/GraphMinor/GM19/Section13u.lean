@@ -521,6 +521,28 @@ private theorem hub_point_off_outer_disc_boundary
       · exact disjoint_left.mp (hW.ins_off_bd hHc hle) (discInt_subset _ hi) (hclbd s.bd₁ hc)
       · exact disjoint_left.mp (IsSpokeWalk.off_ins_hub hW hEn hle s.spoke₁) (hXK hc) hi
 
+omit [T2Space S] in
+private theorem outer_circuit_aux (s : D.IsShape W H r Δv Dv F f₁ f₂ A₁ A₂ T₁ T₂)
+    (ha : D.IsAnchor H ρ Δv Dv F h f₁ f₂ A₁ A₂ Y) (b : Shat)
+    (Q : GraphWalk (Drawing.toGraph D.rad.G) r b) (X : GraphWalk (Drawing.toGraph D.rad.G) v₁ b)
+    (Z : GraphWalk (Drawing.toGraph D.rad.G) b c₁) (hQ : IsArcOn D.rad.G Dv F Q)
+    (hA : A₁ = X.append Z)
+    (hXA' : ∀ {y : Shat}, y ∈ (walkDrawing D.rad.G X).U → y ∈ (walkDrawing D.rad.G A₁).U) (y : Shat)
+    (hy : y ∈ Y) (hc : y ∈ (walkDrawing D.rad.G X).U) : False := by
+  classical
+  have e₁ := ha.off_A₁ y hy (hXA' hc)
+  have hsup : y ∈ X.support := by
+    have := mem_V_of_mem_U (walkDrawing_isSubdrawing D.rad.G X) hc (by
+      rw [e₁]
+      exact A₁.mem_vertexSet_of_mem_support A₁.end_mem_support)
+    rw [walkDrawing_V] at this
+    exact this
+  have hend : y ∈ Z.support := by rw [e₁]; exact Z.end_mem_support
+  have e₂ := Splits.append_meet (hA ▸ (isSimple_of_append s.spoke₁.1).1) hsup hend
+  exact disjoint_left.mp (ha.off_arc hQ) hy (by
+    rw [e₂]
+    exact (mem_walkDrawing_U _ _).mpr (.inl Q.end_mem_support))
+
 /-- Step (11) of the proof of (13.6): an outer arc from `r*` to `b` on `A₁` that cannot be pushed
 into `Δ_v`, with the path of `D_v` from `r*` to `b` through `v₁`, makes up `C`. -/
 theorem outer_circuit (hf : D.IsFar W H ρ r Δv Dv ord' 𝒯' F Δ₀ C Δ h)
@@ -665,18 +687,7 @@ theorem outer_circuit (hf : D.IsFar W H ρ r Δv Dv ord' 𝒯' F Δ₀ C Δ h)
     · exact disjoint_left.mp (ha.off_arc hQ) hy hq
     · rcases hNcases hn with hc | hc
       · exact disjoint_left.mp ha.off_f₁ hy hc
-      · have e₁ := ha.off_A₁ y hy (hXA' hc)
-        have hsup : y ∈ X.support := by
-          have := mem_V_of_mem_U (walkDrawing_isSubdrawing D.rad.G X) hc (by
-            rw [e₁]
-            exact A₁.mem_vertexSet_of_mem_support A₁.end_mem_support)
-          rw [walkDrawing_V] at this
-          exact this
-        have hend : y ∈ Z.support := by rw [e₁]; exact Z.end_mem_support
-        have e₂ := Splits.append_meet (hA ▸ (isSimple_of_append s.spoke₁.1).1) hsup hend
-        exact disjoint_left.mp (ha.off_arc hQ) hy (by
-          rw [e₂]
-          exact (mem_walkDrawing_U _ _).mpr (.inl Q.end_mem_support))
+      · exact outer_circuit_aux s ha b Q X Z hQ hA hXA' y hy hc
   obtain ⟨y, hyY, hyh⟩ := ha.hub
   have hyΔ' : y ∈ Δ' := by
     rcases hyh with rfl | ⟨h₀, h₁', h₂', h₃'⟩

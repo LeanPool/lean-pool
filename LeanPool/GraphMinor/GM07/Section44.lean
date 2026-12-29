@@ -254,6 +254,29 @@ private theorem move_boundary_components_into_local_neighbourhoods
     ⟨z, ⟨z, hcmpM z hzU, hGb z hz.1.2⟩, hyN z hzY⟩
   exact fun q hq => hmain (mem_image_of_mem G hq)
 
+private theorem theorem_4_4_proof_aux (L H₀ : Drawing S) (Rall : Set S) (hRU : Rall ⊆ L.U)
+    (H₁ : Drawing S) (hH₁ : IsSurfaceForest H₁) (hX : H₁.V ∩ bd S = H₀.V ∩ bd S)
+    (hoff1 : ∀ r ∈ Rall, r ∉ bd S → r ∉ H₁.U) (base N : S → Set S) (y : S) :
+    let Z : Set S := H₀.V ∩ bd S ∩ L.U
+    let Y₁ : Set S := Rall ∪ Z
+    (∀ y ∈ Y₁, y ∈ base y) →
+    (∀ y ∉ Z, N y = base y ∩ H₁.Uᶜ) →
+    y ∈ Y₁ →
+    y ∉ Z →
+    y ∈ N y := by
+  classical
+  intro Z Y₁ hybase hNn hy hyZ
+  rw [hNn y hyZ]
+  refine ⟨hybase y hy, fun hU => ?_⟩
+  have hyR : y ∈ Rall := by
+    rcases hy with h | h
+    · exact h
+    · exact (hyZ h).elim
+  by_cases hb : y ∈ bd S
+  · have h1 : y ∈ H₁.V ∩ bd S := ⟨hH₁.1 ⟨hb, hU⟩, hb⟩
+    exact hyZ ⟨hX ▸ h1, hRU hyR⟩
+  · exact hoff1 y hyR hb hU
+
 /-- **(4.4) of Graph Minors VII** (page 223). Let `L` be a proper graph with no isolated vertices in
 `Σ`, such that no subset of `U(L)` is an `O`-arc or an `I`-arc, and let `φ` be the map of the cut
 along `U(L)`. Let `H₀` be a forest in `Σ`, and for each vertex `z` of `H₀` on `bd(Σ)` let `l z` be a
@@ -339,16 +362,7 @@ theorem theorem_4_4_proof (hS : IsSurface S) (L : Drawing S) (φ : S' → S)
     by_cases hyZ : y ∈ Z
     · rw [hNZ y hyZ]
       exact ⟨(hF y hyZ).2.1, hzCz y hyZ⟩
-    · rw [hNn y hyZ]
-      refine ⟨hybase y hy, fun hU => ?_⟩
-      have hyR : y ∈ Rall := by
-        rcases hy with h | h
-        · exact h
-        · exact (hyZ h).elim
-      by_cases hb : y ∈ bd S
-      · have h1 : y ∈ H₁.V ∩ bd S := ⟨hH₁.1 ⟨hb, hU⟩, hb⟩
-        exact hyZ ⟨hX ▸ h1, hRU hyR⟩
-      · exact hoff1 y hyR hb hU
+    · exact theorem_4_4_proof_aux L H₀ Rall hRU H₁ hH₁ hX hoff1 base N y hybase hNn hy hyZ
   have hNb : ∀ y, y ∈ Y₁ → N y ⊆ base y := fun y hy q hq => by
     by_cases hyZ : y ∈ Z
     · rw [hNZ y hyZ] at hq

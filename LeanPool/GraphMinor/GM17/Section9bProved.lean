@@ -985,73 +985,40 @@ private theorem other_cell_vertices_on_boundary
 
 open Classical in
 private noncomputable abbrev split_adjacent_border_cells_portrayal
-    {α : Type u}
-    {β : Type v}
-    {G : Hypergraph α β}
-    (π : Portrayal G)
-    {Θ : Set π.S}
-    {c₀ : Set π.S}
-    (hΘ : Θ ∈ cuffs π.S)
-    (hc₀ : c₀ ∈ π.Γ.C)
-    (hc₀_Θ : (c₀ ∩ Θ).Nonempty)
-    {n₁ : π.S}
-    {n₂ : π.S}
-    (hn₁_tc : n₁ ∈ tilde c₀)
-    (hn₂_tc : n₂ ∈ tilde c₀)
-    (hne : n₁ ≠ n₂)
-    [T2Space π.S]
-    (hdom : π.domγ = π.Γ.N)
-    (hnode_cell : ∀ n ∈ π.Γ.N, ∃ c ∈ π.Γ.C, n ∈ tilde c)
+    {α : Type u} {β : Type v} {G : Hypergraph α β} (π : Portrayal G) {Θ : Set π.S} {c₀ : Set π.S}
+    (hΘ : Θ ∈ cuffs π.S) (hc₀ : c₀ ∈ π.Γ.C) (hc₀_Θ : (c₀ ∩ Θ).Nonempty) {n₁ : π.S} {n₂ : π.S}
+    (hn₁_tc : n₁ ∈ tilde c₀) (hn₂_tc : n₂ ∈ tilde c₀) (hne : n₁ ≠ n₂) [T2Space π.S]
+    (hdom : π.domγ = π.Γ.N) (hnode_cell : ∀ n ∈ π.Γ.N, ∃ c ∈ π.Γ.C, n ∈ tilde c)
     (hsub_cuff₀ : closure c₀ ∩ bd π.S ⊆ Θ ∧ c₀ ∩ bd π.S = c₀ ∩ Θ ∧ closure c₀ ∩ bd π.S = closure
       c₀ ∩ Θ ∧ tilde c₀ ⊆ π.Γ.N ∩ Θ ∧ ∀ Θ' ∈ cuffs π.S, (c₀ ∩ Θ').Nonempty → Θ' = Θ)
-    (hbd₀ : (c₀ ∩ bd π.S).Nonempty)
-    (u₀ : π.S)
-    (v₀ : π.S)
-    (htc₀_uv : tilde c₀ = {u₀, v₀})
+    (hbd₀ : (c₀ ∩ bd π.S).Nonempty) (u₀ : π.S) (v₀ : π.S) (htc₀_uv : tilde c₀ = {u₀, v₀})
     (hL₀ : IsLineWithEnds (closure c₀ ∩ bd π.S) u₀ v₀)
-    (hL₀_int : c₀ ∩ bd π.S = (closure c₀ ∩ bd π.S) \ {u₀, v₀})
-    (htc₀ : tilde c₀ = {n₁, n₂})
-    (hΘ_bd : Θ ⊆ bd π.S)
-    (hn₁_Θ : n₁ ∈ π.Γ.N ∩ Θ)
-    (hn₂_Θ : n₂ ∈ π.Γ.N ∩ Θ)
+    (hL₀_int : c₀ ∩ bd π.S = (closure c₀ ∩ bd π.S) \ {u₀, v₀}) (htc₀ : tilde c₀ = {n₁, n₂})
+    (hΘ_bd : Θ ⊆ bd π.S) (hn₁_Θ : n₁ ∈ π.Γ.N ∩ Θ) (hn₂_Θ : n₂ ∈ π.Γ.N ∩ Θ)
     (hbs₁_sub : π.borderSet n₁ ⊆ (π.cellGraph c₀).vertexSet)
     (hbp₂_sub : π.borderPlus n₂ ⊆ (π.cellGraph c₀).vertexSet)
-    (hn₁_in_c₀ : π.nodeVertex n₁ ∈ (π.cellGraph c₀).vertexSet)
-    (A₁ : Hypergraph α β)
-    (A₂ : Hypergraph α β)
-    (hsep : (π.cellGraph c₀).IsSeparation A₁ A₂)
+    (hn₁_in_c₀ : π.nodeVertex n₁ ∈ (π.cellGraph c₀).vertexSet) (A₁ : Hypergraph α β)
+    (A₂ : Hypergraph α β) (hsep : (π.cellGraph c₀).IsSeparation A₁ A₂)
     (hlt_q : ((A₁ ∩ A₂).vertexSet \ {π.nodeVertex n₁}).ncard < π.warpAt Θ)
-    (hbp₁_A₁ : π.borderPlus n₁ ⊆ A₁.vertexSet)
-    (hbp₂_A₂ : π.borderPlus n₂ ⊆ A₂.vertexSet)
-    (hn₁_mem_inter : π.nodeVertex n₁ ∈ A₁.vertexSet ∩ A₂.vertexSet)
-    (c₁ : Set π.S)
-    (hc₁ : c₁ ∈ π.Γ.C)
-    (hc₁_Θ : (c₁ ∩ Θ).Nonempty)
-    (hc₁_ne_c₀ : c₁ ≠ c₀)
-    (n₃ : π.S)
-    (hne₁₃ : n₁ ≠ n₃)
-    (htc₁ : tilde c₁ = {n₁, n₃})
+    (hbp₁_A₁ : π.borderPlus n₁ ⊆ A₁.vertexSet) (hbp₂_A₂ : π.borderPlus n₂ ⊆ A₂.vertexSet)
+    (hn₁_mem_inter : π.nodeVertex n₁ ∈ A₁.vertexSet ∩ A₂.vertexSet) (c₁ : Set π.S)
+    (hc₁ : c₁ ∈ π.Γ.C) (hc₁_Θ : (c₁ ∩ Θ).Nonempty) (hc₁_ne_c₀ : c₁ ≠ c₀) (n₃ : π.S)
+    (hne₁₃ : n₁ ≠ n₃) (htc₁ : tilde c₁ = {n₁, n₃})
     (hd_iff : ∀ d ∈ π.Γ.C, (d ∩ bd π.S).Nonempty → (n₁ ∈ tilde d ↔ d = c₀ ∨ d = c₁))
     (hneighbors : ∀ m ∈ π.Γ.N ∩ Θ, m ≠ n₁ → ∀ v ∈ π.borderPlus n₁, v ∈ π.borderPlus m → v ∈
       π.borderPlus n₂ ∨ v ∈ π.borderPlus n₃)
     (hsub_cuff₁ : closure c₁ ∩ bd π.S ⊆ Θ ∧ c₁ ∩ bd π.S = c₁ ∩ Θ ∧ closure c₁ ∩ bd π.S = closure
       c₁ ∩ Θ ∧ tilde c₁ ⊆ π.Γ.N ∩ Θ ∧ ∀ Θ' ∈ cuffs π.S, (c₁ ∩ Θ').Nonempty → Θ' = Θ)
-    (hbd₁ : (c₁ ∩ bd π.S).Nonempty)
-    (hn₁_tc₁ : n₁ ∈ tilde c₁)
-    (hn₃_tc₁ : n₃ ∈ tilde c₁)
-    (hn₃_Θ : n₃ ∈ π.Γ.N ∩ Θ)
-    (cellG' : Set π.S → Hypergraph α β)
-    (bs' : π.S → Set α)
+    (hbd₁ : (c₁ ∩ bd π.S).Nonempty) (hn₁_tc₁ : n₁ ∈ tilde c₁) (hn₃_tc₁ : n₃ ∈ tilde c₁)
+    (hn₃_Θ : n₃ ∈ π.Γ.N ∩ Θ) (cellG' : Set π.S → Hypergraph α β) (bs' : π.S → Set α)
     (bp' : π.S → Set α)
     (hbp_def : bp' = fun n => {v | v ∈ bs' n ∨ n ∈ π.domγ ∧ v = π.nodeVertex n})
-    (hcellG'_c₀ : cellG' c₀ = A₂)
-    (hcellG'_c₁ : cellG' c₁ = A₁ ∪ π.cellGraph c₁)
+    (hcellG'_c₀ : cellG' c₀ = A₂) (hcellG'_c₁ : cellG' c₁ = A₁ ∪ π.cellGraph c₁)
     (hcellG'_other : ∀ c ∈ π.Γ.C \ {c₀, c₁}, cellG' c = π.cellGraph c)
     (hbs'_n₁ : bs' n₁ = (A₁.vertexSet ∩ A₂.vertexSet) \ {π.nodeVertex n₁})
     (hbs'_other : ∀ (n : π.S), n ≠ n₁ → bs' n = π.borderSet n)
     (hbp'_n₁ : bp' n₁ = A₁.vertexSet ∩ A₂.vertexSet)
-    (hbp'_other : ∀ (n : π.S), n ≠ n₁ → bp' n = π.borderPlus n)
-    (hA₁_le_G : A₁ ≤ G)
+    (hbp'_other : ∀ (n : π.S), n ≠ n₁ → bp' n = π.borderPlus n) (hA₁_le_G : A₁ ≤ G)
     (hcellG'_le : ∀ c ∈ π.Γ.C, cellG' c ≤ G)
     (hw_c₀_other : ∀ w ∈ (π.cellGraph c₀).vertexSet, ∀ d ∈ π.Γ.C \ {c₀, c₁}, w ∈ (π.cellGraph
       d).vertexSet → w ∈ bp' n₁ ∨ w ∈ π.borderPlus n₂ ∨ w ∈ π.borderPlus n₃)

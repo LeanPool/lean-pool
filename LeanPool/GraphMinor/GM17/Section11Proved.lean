@@ -568,71 +568,37 @@ theorem theorem_11_2_proof
 /-! ## 3. Three-Node Normal $I$-Arc Disc Separation: (11.3) (Pages 192–193) -/
 
 private noncomputable abbrev portrayal_after_two_cell_replacement
-    {α : Type u}
-    {β : Type v}
-    {G : Hypergraph α β}
-    (π : Portrayal G)
-    {F : Set π.S}
-    {Δ : Set π.S}
-    {n₁ : π.S}
-    {n₂ : π.S}
-    {n₃ : π.S}
-    (hF : IsLineWithEnds F n₁ n₂)
-    (hFbd : F ∩ bd π.S = {n₁, n₂})
-    (hFN : F ∩ π.Γ.N = {n₁, n₂, n₃})
-    (A₁ : Hypergraph α β)
-    (A₂ : Hypergraph α β)
+    {α : Type u} {β : Type v} {G : Hypergraph α β} (π : Portrayal G) {F : Set π.S} {Δ : Set π.S}
+    {n₁ : π.S} {n₂ : π.S} {n₃ : π.S} (hF : IsLineWithEnds F n₁ n₂) (hFbd : F ∩ bd π.S = {n₁, n₂})
+    (hFN : F ∩ π.Γ.N = {n₁, n₂, n₃}) (A₁ : Hypergraph α β) (A₂ : Hypergraph α β)
     (hsep : (π.areaGraph Δ).IsSeparation A₁ A₂)
     (hinter_V : (A₁ ∩ A₂).vertexSet = {π.nodeVertex n₁, π.nodeVertex n₂})
     (hn₃_A₁ : π.nodeVertex n₃ ∈ A₁.vertexSet)
-    (hbs_A₂ : π.borderSet n₁ ∪ π.borderSet n₂ ⊆ A₂.vertexSet)
-    (Γ' : Painting π.S)
-    (Θ : Set π.S)
-    (c₁ : Set π.S)
-    (c₂ : Set π.S)
-    (hN'_eq : Γ'.N = π.Γ.N \ Δ ∪ {n₁, n₂, n₃})
-    (hN'_sub : Γ'.N ⊆ π.Γ.N)
-    (hn₁_Θ : n₁ ∈ π.Γ.N ∩ Θ)
-    (hn₂_Θ : n₂ ∈ π.Γ.N ∩ Θ)
-    (hdich : ∀ c ∈ π.Γ.C, c ⊆ Δ ∨ c ⊆ Δᶜ)
-    (htilde_I₂ : ∀ c ∈ π.Γ.C, c ⊆ Δᶜ → tilde c ⊆ Γ'.N)
-    (hc₁_mem : c₁ ∈ Γ'.C)
-    (hc₁_int : ¬(c₁ ∩ bd π.S).Nonempty)
-    (htilde_c₁ : tilde c₁ = {n₁, n₂, n₃})
-    (hc₂_mem : c₂ ∈ Γ'.C)
-    (hc₂_Θ : (c₂ ∩ Θ).Nonempty)
-    (htilde_c₂ : tilde c₂ = {n₁, n₂})
-    (hc₁_ne_c₂ : c₁ ≠ c₂)
-    (hc₁_not_I₂ : c₁ ∉ {c | c ∈ π.Γ.C ∧ c ⊆ Δᶜ})
-    (hc₂_not_I₂ : c₂ ∉ {c | c ∈ π.Γ.C ∧ c ⊆ Δᶜ})
+    (hbs_A₂ : π.borderSet n₁ ∪ π.borderSet n₂ ⊆ A₂.vertexSet) (Γ' : Painting π.S) (Θ : Set π.S)
+    (c₁ : Set π.S) (c₂ : Set π.S) (hN'_eq : Γ'.N = π.Γ.N \ Δ ∪ {n₁, n₂, n₃})
+    (hN'_sub : Γ'.N ⊆ π.Γ.N) (hn₁_Θ : n₁ ∈ π.Γ.N ∩ Θ) (hn₂_Θ : n₂ ∈ π.Γ.N ∩ Θ)
+    (hdich : ∀ c ∈ π.Γ.C, c ⊆ Δ ∨ c ⊆ Δᶜ) (htilde_I₂ : ∀ c ∈ π.Γ.C, c ⊆ Δᶜ → tilde c ⊆ Γ'.N)
+    (hc₁_mem : c₁ ∈ Γ'.C) (hc₁_int : ¬(c₁ ∩ bd π.S).Nonempty)
+    (htilde_c₁ : tilde c₁ = {n₁, n₂, n₃}) (hc₂_mem : c₂ ∈ Γ'.C) (hc₂_Θ : (c₂ ∩ Θ).Nonempty)
+    (htilde_c₂ : tilde c₂ = {n₁, n₂}) (hc₁_ne_c₂ : c₁ ≠ c₂)
+    (hc₁_not_I₂ : c₁ ∉ {c | c ∈ π.Γ.C ∧ c ⊆ Δᶜ}) (hc₂_not_I₂ : c₂ ∉ {c | c ∈ π.Γ.C ∧ c ⊆ Δᶜ})
     (hC' : Γ'.C = insert c₁ (insert c₂ {c | c ∈ π.Γ.C ∧ c ⊆ Δᶜ}))
-    (hc₂_bd : (c₂ ∩ bd π.S).Nonempty)
-    (hn₁_bd : n₁ ∈ π.Γ.N ∩ bd π.S)
-    (hn₂_bd : n₂ ∈ π.Γ.N ∩ bd π.S)
-    (hn₃_FN : n₃ ∈ F ∩ π.Γ.N)
-    (hn₁_dom : n₁ ∈ π.domγ)
-    (hn₂_dom : n₂ ∈ π.domγ)
-    (hn₃_dom : n₃ ∈ π.domγ)
-    (hne₁₂ : n₁ ≠ n₂)
-    (hne₃₁ : n₃ ≠ n₁)
-    (hne₃₂ : n₃ ≠ n₂)
-    (hn₁_A₁A₂ : π.nodeVertex n₁ ∈ (A₁ ∩ A₂).vertexSet)
+    (hc₂_bd : (c₂ ∩ bd π.S).Nonempty) (hn₁_bd : n₁ ∈ π.Γ.N ∩ bd π.S)
+    (hn₂_bd : n₂ ∈ π.Γ.N ∩ bd π.S) (hn₃_FN : n₃ ∈ F ∩ π.Γ.N) (hn₁_dom : n₁ ∈ π.domγ)
+    (hn₂_dom : n₂ ∈ π.domγ) (hn₃_dom : n₃ ∈ π.domγ) (hne₁₂ : n₁ ≠ n₂) (hne₃₁ : n₃ ≠ n₁)
+    (hne₃₂ : n₃ ≠ n₂) (hn₁_A₁A₂ : π.nodeVertex n₁ ∈ (A₁ ∩ A₂).vertexSet)
     (hn₂_A₁A₂ : π.nodeVertex n₂ ∈ (A₁ ∩ A₂).vertexSet)
     (hn₃_not_A₂ : π.nodeVertex n₃ ∉ A₂.vertexSet)
     (hbp_c₂_sub_A₂ : ∀ {n : π.S}, n ∈ tilde c₂ → π.borderPlus n ⊆ A₂.vertexSet)
-    (htilde_c₂_N' : tilde c₂ ⊆ Γ'.N ∩ bd π.S)
-    (htilde_c₁_N' : tilde c₁ ⊆ Γ'.N)
+    (htilde_c₂_N' : tilde c₂ ⊆ Γ'.N ∩ bd π.S) (htilde_c₁_N' : tilde c₁ ⊆ Γ'.N)
     (hdisj_I : Disjoint ({c : Set π.S | c ∈ π.Γ.C ∧ c ⊆ Δ}) ({c : Set π.S | c ∈ π.Γ.C ∧ c ⊆ Δᶜ}))
     (hinter_I₁_I₂ : (π.areaGraph Δ).vertexSet ∩ (π.cellsUnion ({c : Set π.S | c ∈ π.Γ.C
       ∧ c ⊆ Δᶜ})).vertexSet ⊆ π.borderSet n₁ ∪
       π.borderSet n₂ ∪ {π.nodeVertex n₁, π.nodeVertex n₂, π.nodeVertex n₃})
-    (cellG : Set π.S → Hypergraph α β)
-    (hcellG_c₁ : cellG c₁ = A₁)
-    (hcellG_c₂ : cellG c₂ = A₂)
+    (cellG : Set π.S → Hypergraph α β) (hcellG_c₁ : cellG c₁ = A₁) (hcellG_c₂ : cellG c₂ = A₂)
     (hcellG_I₂ : ∀ {c : Set π.S}, c ∈ ({c : Set π.S | c ∈ π.Γ.C ∧ c ⊆ Δᶜ}) → cellG c
       = π.cellGraph c)
-    (hA₁_le_G : A₁ ≤ G)
-    (hA₂_le_G : A₂ ≤ G) :
+    (hA₁_le_G : A₁ ≤ G) (hA₂_le_G : A₂ ≤ G) :
     Portrayal G := by
   let I₁ := {c : Set π.S | c ∈ π.Γ.C ∧ c ⊆ Δ}
   let I₂ := {c : Set π.S | c ∈ π.Γ.C ∧ c ⊆ Δᶜ}
@@ -1114,94 +1080,43 @@ private theorem replacement_preserves_truth_profile
   exact htrue.2.2 π' hπ'_central htruer hπ'_resembles
 
 private theorem replacement_portrayal_keeps_all_disc_nodes
-    {α : Type u}
-    {β : Type v}
-    {G : Hypergraph α β}
-    {𝒯 : Set (Hypergraph α β × Hypergraph α β)}
-    {θ : ℕ}
-    {p : ℕ}
-    (h𝒯 : IsTangle G θ 𝒯)
-    (π : Portrayal G)
-    (htrue : π.IsTrue 𝒯)
-    (hred : π.IsRedundant 𝒯 θ (2 * p + 4))
-    (hwarp : π.warp ≤ p)
-    (hθ : 6 * p + 8 < θ)
-    {F : Set π.S}
-    {Δ : Set π.S}
-    {c₀ : Set π.S}
-    {n₁ : π.S}
-    {n₂ : π.S}
-    {n₃ : π.S}
-    (hnorm : π.Γ.IsNormal F)
-    (hF : IsLineWithEnds F n₁ n₂)
-    (hFbd : F ∩ bd π.S = {n₁, n₂})
-    (hFN : F ∩ π.Γ.N = {n₁, n₂, n₃})
-    (hFN_card : (F ∩ π.Γ.N).ncard = 3)
-    (hΔ : IsClosedDisc Δ)
-    (hsmall : IsSmallWrt 𝒯 (π.areaGraph Δ))
-    (hF_bd : F ⊆ discBd Δ)
-    (hbd_sub : discBd Δ ⊆ F ∪ bd π.S)
-    (hc₀ : c₀ ∈ π.Γ.C)
-    (hc₀_Δ : c₀ ⊆ Δ)
-    (hc₀_card : (tilde c₀).ncard = 3)
-    [T2Space π.S]
-    (A₁ : Hypergraph α β)
-    (A₂ : Hypergraph α β)
+    {α : Type u} {β : Type v} {G : Hypergraph α β} {𝒯 : Set (Hypergraph α β × Hypergraph α β)}
+    {θ : ℕ} {p : ℕ} (h𝒯 : IsTangle G θ 𝒯) (π : Portrayal G) (htrue : π.IsTrue 𝒯)
+    (hred : π.IsRedundant 𝒯 θ (2 * p + 4)) (hwarp : π.warp ≤ p) (hθ : 6 * p + 8 < θ) {F : Set π.S}
+    {Δ : Set π.S} {c₀ : Set π.S} {n₁ : π.S} {n₂ : π.S} {n₃ : π.S} (hnorm : π.Γ.IsNormal F)
+    (hF : IsLineWithEnds F n₁ n₂) (hFbd : F ∩ bd π.S = {n₁, n₂}) (hFN : F ∩ π.Γ.N = {n₁, n₂, n₃})
+    (hFN_card : (F ∩ π.Γ.N).ncard = 3) (hΔ : IsClosedDisc Δ)
+    (hsmall : IsSmallWrt 𝒯 (π.areaGraph Δ)) (hF_bd : F ⊆ discBd Δ)
+    (hbd_sub : discBd Δ ⊆ F ∪ bd π.S) (hc₀ : c₀ ∈ π.Γ.C) (hc₀_Δ : c₀ ⊆ Δ)
+    (hc₀_card : (tilde c₀).ncard = 3) [T2Space π.S] (A₁ : Hypergraph α β) (A₂ : Hypergraph α β)
     (hsep : (π.areaGraph Δ).IsSeparation A₁ A₂)
     (hinter_V : (A₁ ∩ A₂).vertexSet = {π.nodeVertex n₁, π.nodeVertex n₂})
     (hn₃_A₁ : π.nodeVertex n₃ ∈ A₁.vertexSet)
-    (hbs_A₂ : π.borderSet n₁ ∪ π.borderSet n₂ ⊆ A₂.vertexSet)
-    (hθ3 : 4 * p + 5 < θ)
-    (hdom : π.domγ = π.Γ.N)
-    (Γ' : Painting π.S)
-    (Θ : Set π.S)
-    (c₁ : Set π.S)
-    (c₂ : Set π.S)
-    (hN'_eq : Γ'.N = π.Γ.N \ Δ ∪ {n₁, n₂, n₃})
-    (hN'_sub : Γ'.N ⊆ π.Γ.N)
-    (hΘ : Θ ∈ cuffs π.S)
-    (hn₁_Θ : n₁ ∈ π.Γ.N ∩ Θ)
-    (hn₂_Θ : n₂ ∈ π.Γ.N ∩ Θ)
-    (hbd_Θ : discBd Δ ⊆ F ∪ Θ)
-    (hdich : ∀ c ∈ π.Γ.C, c ⊆ Δ ∨ c ⊆ Δᶜ)
-    (htilde_I₂ : ∀ c ∈ π.Γ.C, c ⊆ Δᶜ → tilde c ⊆ Γ'.N)
-    (hc₁_mem : c₁ ∈ Γ'.C)
-    (hc₁_int : ¬(c₁ ∩ bd π.S).Nonempty)
-    (htilde_c₁ : tilde c₁ = {n₁, n₂, n₃})
-    (hc₂_mem : c₂ ∈ Γ'.C)
-    (hc₂_Θ : (c₂ ∩ Θ).Nonempty)
-    (htilde_c₂ : tilde c₂ = {n₁, n₂})
-    (hc₁_ne_c₂ : c₁ ≠ c₂)
-    (hc₁_not_I₂ : c₁ ∉ {c | c ∈ π.Γ.C ∧ c ⊆ Δᶜ})
-    (hc₂_not_I₂ : c₂ ∉ {c | c ∈ π.Γ.C ∧ c ⊆ Δᶜ})
-    (hC' : Γ'.C = insert c₁ (insert c₂ {c | c ∈ π.Γ.C ∧ c ⊆ Δᶜ}))
-    (hΘ_bd : Θ ⊆ bd π.S)
-    (hc₂_bd : (c₂ ∩ bd π.S).Nonempty)
-    (hn₁_bd : n₁ ∈ π.Γ.N ∩ bd π.S)
-    (hn₂_bd : n₂ ∈ π.Γ.N ∩ bd π.S)
-    (hn₃_FN : n₃ ∈ F ∩ π.Γ.N)
-    (hn₁_dom : n₁ ∈ π.domγ)
-    (hn₂_dom : n₂ ∈ π.domγ)
-    (hn₃_dom : n₃ ∈ π.domγ)
-    (hne₁₂ : n₁ ≠ n₂)
-    (hne₃₁ : n₃ ≠ n₁)
-    (hne₃₂ : n₃ ≠ n₂)
-    (hn₁_A₁A₂ : π.nodeVertex n₁ ∈ (A₁ ∩ A₂).vertexSet)
+    (hbs_A₂ : π.borderSet n₁ ∪ π.borderSet n₂ ⊆ A₂.vertexSet) (hθ3 : 4 * p + 5 < θ)
+    (hdom : π.domγ = π.Γ.N) (Γ' : Painting π.S) (Θ : Set π.S) (c₁ : Set π.S) (c₂ : Set π.S)
+    (hN'_eq : Γ'.N = π.Γ.N \ Δ ∪ {n₁, n₂, n₃}) (hN'_sub : Γ'.N ⊆ π.Γ.N) (hΘ : Θ ∈ cuffs π.S)
+    (hn₁_Θ : n₁ ∈ π.Γ.N ∩ Θ) (hn₂_Θ : n₂ ∈ π.Γ.N ∩ Θ) (hbd_Θ : discBd Δ ⊆ F ∪ Θ)
+    (hdich : ∀ c ∈ π.Γ.C, c ⊆ Δ ∨ c ⊆ Δᶜ) (htilde_I₂ : ∀ c ∈ π.Γ.C, c ⊆ Δᶜ → tilde c ⊆ Γ'.N)
+    (hc₁_mem : c₁ ∈ Γ'.C) (hc₁_int : ¬(c₁ ∩ bd π.S).Nonempty)
+    (htilde_c₁ : tilde c₁ = {n₁, n₂, n₃}) (hc₂_mem : c₂ ∈ Γ'.C) (hc₂_Θ : (c₂ ∩ Θ).Nonempty)
+    (htilde_c₂ : tilde c₂ = {n₁, n₂}) (hc₁_ne_c₂ : c₁ ≠ c₂)
+    (hc₁_not_I₂ : c₁ ∉ {c | c ∈ π.Γ.C ∧ c ⊆ Δᶜ}) (hc₂_not_I₂ : c₂ ∉ {c | c ∈ π.Γ.C ∧ c ⊆ Δᶜ})
+    (hC' : Γ'.C = insert c₁ (insert c₂ {c | c ∈ π.Γ.C ∧ c ⊆ Δᶜ})) (hΘ_bd : Θ ⊆ bd π.S)
+    (hc₂_bd : (c₂ ∩ bd π.S).Nonempty) (hn₁_bd : n₁ ∈ π.Γ.N ∩ bd π.S)
+    (hn₂_bd : n₂ ∈ π.Γ.N ∩ bd π.S) (hn₃_FN : n₃ ∈ F ∩ π.Γ.N) (hn₁_dom : n₁ ∈ π.domγ)
+    (hn₂_dom : n₂ ∈ π.domγ) (hn₃_dom : n₃ ∈ π.domγ) (hne₁₂ : n₁ ≠ n₂) (hne₃₁ : n₃ ≠ n₁)
+    (hne₃₂ : n₃ ≠ n₂) (hn₁_A₁A₂ : π.nodeVertex n₁ ∈ (A₁ ∩ A₂).vertexSet)
     (hn₂_A₁A₂ : π.nodeVertex n₂ ∈ (A₁ ∩ A₂).vertexSet)
     (hn₃_not_A₂ : π.nodeVertex n₃ ∉ A₂.vertexSet)
     (hbp_c₂_sub_A₂ : ∀ {n : π.S}, n ∈ tilde c₂ → π.borderPlus n ⊆ A₂.vertexSet)
-    (htilde_c₂_N' : tilde c₂ ⊆ Γ'.N ∩ bd π.S)
-    (htilde_c₁_N' : tilde c₁ ⊆ Γ'.N)
+    (htilde_c₂_N' : tilde c₂ ⊆ Γ'.N ∩ bd π.S) (htilde_c₁_N' : tilde c₁ ⊆ Γ'.N)
     (hdisj_I : Disjoint ({c | c ∈ π.Γ.C ∧ c ⊆ Δ}) ({c | c ∈ π.Γ.C ∧ c ⊆ Δᶜ}))
     (hinter_I₁_I₂ : (π.areaGraph Δ).vertexSet ∩ (π.cellsUnion ({c | c ∈ π.Γ.C ∧ c ⊆
       Δᶜ})).vertexSet ⊆ π.borderSet n₁ ∪ π.borderSet n₂ ∪ {π.nodeVertex n₁, π.nodeVertex n₂,
       π.nodeVertex n₃})
-    (cellG : Set π.S → Hypergraph α β)
-    (hcellG_c₁ : cellG c₁ = A₁)
-    (hcellG_c₂ : cellG c₂ = A₂)
+    (cellG : Set π.S → Hypergraph α β) (hcellG_c₁ : cellG c₁ = A₁) (hcellG_c₂ : cellG c₂ = A₂)
     (hcellG_I₂ : ∀ {c : Set π.S}, c ∈ ({c | c ∈ π.Γ.C ∧ c ⊆ Δᶜ}) → cellG c = π.cellGraph c)
-    (hA₁_le_G : A₁ ≤ G)
-    (hA₂_le_G : A₂ ≤ G) :
+    (hA₁_le_G : A₁ ≤ G) (hA₂_le_G : A₂ ≤ G) :
     tilde c₀ = Δ ∩ π.Γ.N := by
   let I₁ := {c | c ∈ π.Γ.C ∧ c ⊆ Δ}
   let I₂ := {c | c ∈ π.Γ.C ∧ c ⊆ Δᶜ}
