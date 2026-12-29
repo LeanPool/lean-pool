@@ -85,16 +85,18 @@ Until December 28, 2026 only an exact README-only change skipped the Lean jobs.
 prompts and review tooling, and its job still restored the 31.6 GB build archive
 and validated the pool for about 40 minutes.
 
-The planner now skips when no changed path can reach a Lean job. It follows
-Python imports from every module and test that the workflow, the composite
-actions and the build scripts name, so the list maintains itself. Root and
-`.github` Markdown, `NOTICE` and other workflows are known non-inputs. Any path
-it does not recognize counts as an input. Python CI and Workflow Lint still run.
+Pull requests and warm merge groups can skip the Lean jobs when all changed
+files are root or `.github` Markdown, `NOTICE`, other workflows, or explicitly
+listed review tooling. For review tooling, the planner checks static dependencies
+from the Lean workflow, actions, and build scripts. Other Python files require a
+build, including helpers loaded dynamically. Python CI and Workflow Lint still
+run.
 
-Three cases build anyway. A push to main replaces a pending main run, whose
-build would then never reach the cache. Main restores a toolchain bump's build
-from the last group in the merge queue. Exposition Verify waits for the build of
-the pull request it checks.
+A push to main usually builds because it replaces a pending main run. A cold
+merge group builds even for a README-only change, so main can restore its build
+after a toolchain bump. Lean CI uses Exposition Verify's event-base comparison
+to detect when it needs to publish a PR artifact. The tested merge commit's
+first-parent diff still determines what Lean CI builds and validates.
 
 ### Reading the pool once
 
