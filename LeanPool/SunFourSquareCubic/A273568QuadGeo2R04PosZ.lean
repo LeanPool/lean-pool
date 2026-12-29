@@ -1022,7 +1022,7 @@ noncomputable def certificateQuadGeo2R04PosZMask80 : Nat := sunMask% [
   "fffffffffefffffffffefffffeg11/cfeg25/dg15/eg18/77g46/dg75/7efffffffffeg17/e7eg22/7g10/",
   "efffffffeg43/dff7ffffefffeg25/7g45/7g137/5ffdfdfffffffff5fdffffffeg16/dg30/eg85/eff7g1",
   "8/7g29/5g10/dg11/dg16/effffff5g10/e7g11/7g11/77g231/efffffffdg20/7efffffffeffffffff7ef",
-  "ffffffdg10/5g24/eg49/eg195/dg38/7fddg10/dg14/efff6g31/efffefefffeg35/eg35/eg32/dg10/quadGeo2R04PosZ_c5",
+  "ffffffdg10/5g24/eg49/eg195/dg38/7fddg10/dg14/efff6g31/efffefefffeg35/eg35/eg32/dg10/c5",
   "efffcdg11/7fffffdg28/eg53/dg78/7g10/cg18/7ffff5dg17/7g31/dg269/dg47/dg146/cfffffeffdeg",
   "13/6fffefffffff7ff7fffff5eg22/5ffeg33/dff7fffffdffeffffffff5ffffffffeg14/dffdg42/"]
 
@@ -1225,14 +1225,14 @@ private noncomputable def c4 : List Nat :=
 private theorem eq4 : m2 ||| fastAccum 5865 maskTab 15 pool (2, 1, 4) (7, 5, 8) (1, 1, 0) c4 = m4
   := by decide +kernel
 private theorem sp4 : fastSparse 18 24 m4 maskTab R04.flagTab = true := by decide +kernel
-/-- Ordered certificate data `quadGeo2R04PosZ_c5` for the quad geo2r04pos z case. -/
-noncomputable def quadGeo2R04PosZ_c5 : List Nat :=
+/-- Ordered certificate data `quadGeo2R04PosZC5` for the quad geo2r04pos z case. -/
+noncomputable def quadGeo2R04PosZC5 : List Nat :=
   [50487, 68778, 84, 44377, 98, 127129, 98115, 196870, 24036, 193202, 107653, 91767, 86141, 42003,
     44355, 7375, 68407, 168425, 22308, 169966, 68817, 17966, 95888, 34536, 44759, 64366, 71176,
     125257, 66948, 172990, 44014, 20350, 9551, 195426, 74137, 47236, 88607, 252550, 215043, 4920,
     128143, 195861, 189280, 193915, 147104, 5409, 233497, 135358, 15657, 154255, 85363, 200551,
     238205, 141181]
-private theorem eq5 : m2 ||| fastAccum 5865 maskTab 15 pool (2, 1, 4) (5, 7, 8) (1, 1, 0) quadGeo2R04PosZ_c5 = m5
+private theorem eq5 : m2 ||| fastAccum 5865 maskTab 15 pool (2, 1, 4) (5, 7, 8) (1, 1, 0) quadGeo2R04PosZC5 = m5
   := by decide +kernel
 private theorem sp5 : fastSparse 18 24 m5 maskTab R04.flagTab = true := by decide +kernel
 private noncomputable def c6 : List Nat :=

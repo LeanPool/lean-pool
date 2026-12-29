@@ -184,7 +184,7 @@ theorem round4_ok : RoundOk 20 24 moves L4 L5 := by
   · exact ⟨_, cut_r4_x11⟩
 
 /-- The quad done5 kept all data for the quad done5 construction. -/
-noncomputable def quadDone5_keptAll : List (List (List (Nat × Nat))) :=
+noncomputable def quadDone5KeptAll : List (List (List (Nat × Nat))) :=
   [[[], [(673325, 82308997)], [], [(673325, 82309033)], [(740942, 91919134)], [], [(740942,
     91919178), (167431, 14859016)], [(167431, 14859036)], [(133728, 9993299)], [(673325,
     82309157), (133728, 9993319)], [], [(673325, 82309193)], [(740942, 91919294)], [], [(740942,
@@ -285,7 +285,7 @@ noncomputable def quadDone5_keptAll : List (List (List (Nat × Nat))) :=
     (625232, 1229538678), (529933, 1242756913)], [(597614, 1252367974), (529933, 1242756936)],
     [(624172, 1224891837)]]]
 
-theorem final_ok : checkFinal set5 23 dirs19 dirs23 L5 quadDone5_keptAll = true := by
+theorem final_ok : checkFinal set5 23 dirs19 dirs23 L5 quadDone5KeptAll = true := by
   decide +kernel
 
 theorem data_done : DataFor set5 19 23 dirs19 dirs23 := by

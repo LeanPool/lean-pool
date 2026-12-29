@@ -93,8 +93,8 @@ theorem removed_append29 (M : Layer) (x : Vec) (a b : List Cut) :
   | nil => simp [removed]
   | cons c a ih => simp only [List.cons_append,removed,ih,Nat.or_assoc]
 
-/-- Ordered certificate data `part29_0` for the prune29r0x11 case. -/
-def part29_0 : List Cut :=
+/-- Ordered certificate data `part29x0` for the prune29r0x11 case. -/
+def part29x0 : List Cut :=
   [⟨59, 3, (2, 1, 4), [(5, (1, 2, 0)), (5, (1, 0, 3)), (29, (1, 9, 11)), (29, (1, 20, 11))], (1,
     2, 1), (1, 2, 1), (2, 0, 0), ((-1, -2, 2), (-2, -1, -2), (2, -2, -1)), [29698, 16648, 0,
     3598]⟩, ⟨119, 3, (2, 1, 4), [(5, (1, 2, 0)), (5, (1, 0, 3)), (29, (1, 13, 27)), (29, (1, 0,
@@ -1104,11 +1104,11 @@ def part29_0 : List Cut :=
     27), (18, 0, 0), ((21, -12, -16), (12, -11, 24), (16, 24, 3)), [30860, 30832, 30805, 30779,
     30754, 30730, 30707, 30685, 30664, 30644, 30625, 30607, 30590, 30574, 30559, 30545, 30532,
     30520, 30509, 30499, 30490, 30482, 30475, 30469, 30464, 0, 30459, 30458, 30457, 30456]⟩]
-/-- Packed numerical data `bits_part29_0` for the prune29r0x11 case. -/
-def bits_part29_0 : Nat := certificatePrune29r0x11Mask0
-theorem ok_part29_0 : removed layer0 (5,3,3) part29_0 = bits_part29_0 := by decide +kernel
-/-- Ordered certificate data `part29_480` for the prune29r0x11 case. -/
-def part29_480 : List Cut :=
+/-- Packed numerical data `bitsPart29x0` for the prune29r0x11 case. -/
+def bitsPart29x0 : Nat := certificatePrune29r0x11Mask0
+theorem ok_part29_0 : removed layer0 (5,3,3) part29x0 = bitsPart29x0 := by decide +kernel
+/-- Ordered certificate data `part29x480` for the prune29r0x11 case. -/
+def part29x480 : List Cut :=
   [⟨12976, 3, (2, 5, 5), [(5, (1, 2, 0)), (5, (1, 0, 2)), (29, (1, 21, 15)), (29, (1, 11, 20))],
     (1, 2, 2), (1, 1, 1), (1, 0, 0), ((1, 2, 2), (-2, 2, -1), (-2, -1, 2)), [0, 34988, 28463,
     21938]⟩, ⟨12977, 3, (2, 1, 4), [(5, (0, 1, 2)), (5, (1, 0, 2)), (29, (1, 8, 15)), (29, (1, 0,
@@ -2120,11 +2120,11 @@ def part29_480 : List Cut :=
     (-2, 1, -2)), [0, 37611, 31086, 24561]⟩, ⟨24575, 3, (5, 3, 3), [(5, (0, 1, 3)), (5, (1, 3,
     0)), (29, (1, 14, 21)), (29, (0, 1, 12))], (1, 1, 1), (1, 1, 1), (1, 0, 0), ((1, -2, -2), (-2,
     -2, 1), (-2, 1, -2)), [0, 37601, 31076, 24551]⟩]
-/-- Packed numerical data `bits_part29_480` for the prune29r0x11 case. -/
-def bits_part29_480 : Nat := certificatePrune29r0x11Mask1
-theorem ok_part29_480 : removed layer0 (5,3,3) part29_480 = bits_part29_480 := by decide +kernel
-/-- Ordered certificate data `part29_960` for the prune29r0x11 case. -/
-def part29_960 : List Cut :=
+/-- Packed numerical data `bitsPart29x480` for the prune29r0x11 case. -/
+def bitsPart29x480 : Nat := certificatePrune29r0x11Mask1
+theorem ok_part29_480 : removed layer0 (5,3,3) part29x480 = bitsPart29x480 := by decide +kernel
+/-- Ordered certificate data `part29x960` for the prune29r0x11 case. -/
+def part29x960 : List Cut :=
   [⟨24577, 3, (5, 3, 3), [(5, (0, 1, 3)), (5, (1, 3, 0)), (29, (1, 14, 21)), (29, (1, 15, 8))],
     (1, 1, 1), (1, 1, 1), (1, 0, 0), ((1, -2, -2), (-2, -2, 1), (-2, 1, -2)), [0, 37683, 31158,
     24633]⟩, ⟨24578, 3, (5, 3, 3), [(5, (0, 1, 3)), (5, (1, 3, 0)), (29, (1, 14, 21)), (29, (0, 1,
@@ -3131,11 +3131,11 @@ def part29_960 : List Cut :=
     1), (2, 0, 0), ((-1, -2, 2), (-2, -1, -2), (2, -2, -1)), [31990, 18940, 0, 5890]⟩, ⟨31949, 3,
     (2, 1, 4), [(5, (1, 0, 2)), (5, (1, 3, 0)), (29, (1, 0, 12)), (29, (1, 20, 11))], (1, 2, 1),
     (1, 2, 1), (2, 0, 0), ((-1, -2, 2), (-2, -1, -2), (2, -2, -1)), [32148, 19098, 0, 6048]⟩]
-/-- Packed numerical data `bits_part29_960` for the prune29r0x11 case. -/
-def bits_part29_960 : Nat := certificatePrune29r0x11Mask2
-theorem ok_part29_960 : removed layer0 (5,3,3) part29_960 = bits_part29_960 := by decide +kernel
-/-- Ordered certificate data `part29_1440` for the prune29r0x11 case. -/
-def part29_1440 : List Cut :=
+/-- Packed numerical data `bitsPart29x960` for the prune29r0x11 case. -/
+def bitsPart29x960 : Nat := certificatePrune29r0x11Mask2
+theorem ok_part29_960 : removed layer0 (5,3,3) part29x960 = bitsPart29x960 := by decide +kernel
+/-- Ordered certificate data `part29x1440` for the prune29r0x11 case. -/
+def part29x1440 : List Cut :=
   [⟨31950, 3, (2, 1, 4), [(5, (1, 0, 2)), (5, (1, 3, 0)), (29, (1, 0, 12)), (29, (1, 21, 15))],
     (1, 2, 1), (1, 2, 1), (2, 0, 0), ((-1, -2, 2), (-2, -1, -2), (2, -2, -1)), [32152, 19102, 0,
     6052]⟩, ⟨31952, 3, (2, 1, 4), [(5, (1, 0, 2)), (5, (1, 3, 0)), (29, (1, 0, 12)), (29, (0, 1,
@@ -4142,11 +4142,11 @@ def part29_1440 : List Cut :=
     [0, 19214, 18779, 18344, 17909, 17474]⟩, ⟨38791, 5, (1, 0, 3), [(3, (1, 1, 2)), (3, (1, 1,
     1)), (29, (1, 18, 9)), (29, (1, 9, 18))], (1, 3, 0), (1, 3, 0), (2, 0, 0), ((3, 4, 0), (4, -3,
     0), (0, 0, 5)), [0, 38791, 38356, 37921, 37486, 37051]⟩]
-/-- Packed numerical data `bits_part29_1440` for the prune29r0x11 case. -/
-def bits_part29_1440 : Nat := certificatePrune29r0x11Mask3
-theorem ok_part29_1440 : removed layer0 (5,3,3) part29_1440 = bits_part29_1440 := by decide +kernel
-/-- Ordered certificate data `part29_1920` for the prune29r0x11 case. -/
-def part29_1920 : List Cut :=
+/-- Packed numerical data `bitsPart29x1440` for the prune29r0x11 case. -/
+def bitsPart29x1440 : Nat := certificatePrune29r0x11Mask3
+theorem ok_part29_1440 : removed layer0 (5,3,3) part29x1440 = bitsPart29x1440 := by decide +kernel
+/-- Ordered certificate data `part29x1920` for the prune29r0x11 case. -/
+def part29x1920 : List Cut :=
   [⟨38795, 3, (5, 3, 3), [(5, (0, 1, 3)), (5, (0, 1, 2)), (29, (1, 27, 16)), (29, (1, 20, 18))],
     (1, 1, 1), (1, 1, 1), (1, 0, 0), ((1, -2, -2), (-2, -2, 1), (-2, 1, -2)), [0, 32719, 26194,
     19669]⟩, ⟨38803, 3, (5, 3, 3), [(5, (0, 1, 3)), (5, (0, 1, 2)), (29, (1, 27, 16)), (29, (1, 0,
@@ -4236,11 +4236,11 @@ def part29_1920 : List Cut :=
     1), (-2, 1, -2)), [0, 32874, 26349, 19824]⟩, ⟨39146, 3, (5, 3, 3), [(5, (0, 1, 3)), (5, (0, 1,
     2)), (29, (1, 15, 21)), (29, (1, 2, 16))], (1, 1, 1), (1, 1, 1), (1, 0, 0), ((1, -2, -2), (-2,
     -2, 1), (-2, 1, -2)), [0, 32865, 26340, 19815]⟩]
-/-- Packed numerical data `bits_part29_1920` for the prune29r0x11 case. -/
-def bits_part29_1920 : Nat := certificatePrune29r0x11Mask4
-theorem ok_part29_1920 : removed layer0 (5,3,3) part29_1920 = bits_part29_1920 := by decide +kernel
+/-- Packed numerical data `bitsPart29x1920` for the prune29r0x11 case. -/
+def bitsPart29x1920 : Nat := certificatePrune29r0x11Mask4
+theorem ok_part29_1920 : removed layer0 (5,3,3) part29x1920 = bitsPart29x1920 := by decide +kernel
 /-- Ordered certificate data `r0x11` for the prune29r0x11 case. -/
-def r0x11 : List Cut := part29_0 ++ part29_480 ++ part29_960 ++ part29_1440 ++ part29_1920
+def r0x11 : List Cut := part29x0 ++ part29x480 ++ part29x960 ++ part29x1440 ++ part29x1920
 theorem okr0x11 : validRow layer0 layer1 (5,3,3) r0x11 = true := by
   simp only [validRow, r0x11, removed_append29, ok_part29_0, ok_part29_480, ok_part29_960,
     ok_part29_1440, ok_part29_1920]

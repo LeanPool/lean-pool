@@ -26,7 +26,7 @@ noncomputable def certificateQuadGeo2R09PosXMask0 : Nat := sunMask% [
   "cd4ff74f4f1f0d0f138f4f9b8d8f1f0f0f130f0f9baf8f33ff3f9badfff32dg14/138d0g108/2a22e6ffff",
   "ffa26ab222a2a26666e67777f73662aaa222f6ffffff32f2e26222a2fbaafafffffffaaeea2222ag19/aae",
   "afefffffffdc8f8ffffffccceccdcccfca8c9a8a9c8fcg13/8cca8aaeafafbffbbeaeaaag18/c8c88ce480",
-  "84ffffffe080d8c6c4c4cfc4d4d4fff4ffffffc080f4f898ccdfc0e0cf80e4e88af8f3b3b3c88aacg18/quadGeo2R09PosX_c0",
+  "84ffffffe080d8c6c4c4cfc4d4d4fff4ffffffc080f4f898ccdfc0e0cf80e4e88af8f3b3b3c88aacg18/c0",
   "8880200084ffffffa22ff6c4c4c457f4f4ffffff88e88c0040f4ffffff1140e41000b4a8cafcf3f3b78a9a",
   "8c20028g13/400884ac8a9cffffffa408918f80806f45e454f4f4444ce44400f6ccdfcc1640e08e8fe8fff",
   "ffff733b3cc8af804028g19/a232bffffffff51a9f08bf9fdcdedfffffff11539fffffff8cfa9f1072ff00",
@@ -54,7 +54,7 @@ noncomputable def certificateQuadGeo2R09PosXMask1 : Nat := sunMask% [
   "4d4ff74f4f170d0f130f4f9b8d8f1f0f0f130f0f9baf8f33ff3f9badfff32dg14/138d0g108/2222a6ffff",
   "ffa222b222a2a26666e67777f73262a22222f6ffffff32f2e22222a2fbaafafffffffaaaaa2222ag19/aae",
   "afefffffff9c8f8ffffffccceccdcccfc88c9a8a9c8fcg13/8c8a8aaeafafbffbbaaeaaag18/c8c888e080",
-  "84ffffffe08090c6c4c4cfc4d4d4fff4ffffffc080f4f89888dfc0e0cf80a0e88af8f3b3b3c88aa8g18/quadGeo2R09PosX_c0",
+  "84ffffffe08090c6c4c4cfc4d4d4fff4ffffffc080f4f89888dfc0e0cf80a0e88af8f3b3b3c88aa8g18/c0",
   "8880200084ffffffa22ff644c4c457f4f4ffffff88e88c0000f4ffffff1140e41000b4a88afcf3f3b78a9a",
   "8c20028g13/400884ac8a9cffffffa400910f80804f45e454f4f44444e40400f6ccdfcc1640e08e8fa8fff",
   "ffff733b38c8af804028g19/2232bffffffff1129f00bf9fdcdedfffffff11539fffffff88fa9f1072ff00",
@@ -1306,9 +1306,9 @@ private noncomputable def m82 : Nat := certificateQuadGeo2R09PosXMask85
 private noncomputable def m83 : Nat := certificateQuadGeo2R09PosXMask86
 private noncomputable def m84 : Nat := certificateQuadGeo2R09PosXMask87
 
-/-- Ordered certificate data `quadGeo2R09PosX_c0` for the quad geo2r09pos x case. -/
-noncomputable def quadGeo2R09PosX_c0 : List Nat := []
-private theorem eq0 : 0 ||| fastAccum 5865 maskTab 15 pool (4, 1, 2) (1, 0, 0) (0, 1, 1) quadGeo2R09PosX_c0 = m0
+/-- Ordered certificate data `quadGeo2R09PosXC0` for the quad geo2r09pos x case. -/
+noncomputable def quadGeo2R09PosXC0 : List Nat := []
+private theorem eq0 : 0 ||| fastAccum 5865 maskTab 15 pool (4, 1, 2) (1, 0, 0) (0, 1, 1) quadGeo2R09PosXC0 = m0
   := by decide +kernel
 private noncomputable def c1c0 : List Nat :=
   [63768, 22266, 16829, 63805, 22395, 33943, 72378, 114173, 95826, 142, 22564, 33557, 44190,

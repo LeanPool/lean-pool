@@ -21,7 +21,7 @@ noncomputable def certificateQuadGeo2R03NegZMask0 : Nat := sunMask% [
   "2e88520ag114/9f311b95f11b935f1bb3333f91f13bg12/91111bd5575f9511fbg13/3111bbbbbbfb3b3bb",
   "ff777fd1111b850f0bf9bf9fc0ff0a82cf2a800f0e91ff2ag12/803f0bc4df5e940ffag12/ca0f4aaaff2f",
   "f23f2bf33f3f801f4afbf88a99b99b88f88a9acf8a88898fb9ffaag13/8b88afcdede9df9g14/caf88aeaa",
-  "aafbaaaaaaaeaaeffffff81f00ab3333b80f08ef24f0e80010eb3f22ag12/80100acc565e9400fag12/quadGeo2R03NegZ_c20",
+  "aafbaaaaaaaeaaeffffff81f00ab3333b80f08ef24f0e80010eb3f22ag12/80100acc565e9400fag12/c20",
   "00aa2222fa2aa2af2222f88988ae7666ef77f7ff2f22baf6ffaa22baeb3f22ag12/af362ae6767eg18/e22",
   "2faffffffe666eeb2223eb3333bfff88a9ff99b8fff8a8fffce8ff9ffdffceeg12/9ff99fcffefe9ffbfbg",
   "12/eff88aaffaafaffaafffffffaff88acf448a993d9bccf4de8a4f8a8c258e9bf4aag12/989c8ecf56de9",
@@ -46,7 +46,7 @@ noncomputable def certificateQuadGeo2R03NegZMask1 : Nat := sunMask% [
   "2e88520ag114/9f311b95f11b935f1bb3333f91f13bg12/91111bd5575f9511fbg13/3111bbbbbbfb333bb",
   "ff777fd1111b850f0bf9bf9fc0ff0a824f2a800f0e91ff2ag12/803f0bc45f5e940ffag12/c20f4aa2ff2f",
   "f23f2bf33f3f801f4afbf88a99b99b88f88a9acf8a88898fb9ffaag13/8b88afcdede9df9g14/caf88aeaa",
-  "aafbaaaaaaaeaaeffffff81f00ab3333b80f00ef24f0e80010eb3f22ag12/80100ac4565e9400fag12/quadGeo2R03NegZ_c20",
+  "aafbaaaaaaaeaaeffffff81f00ab3333b80f00ef24f0e80010eb3f22ag12/80100ac4565e9400fag12/c20",
   "00aa2222fa2222af2222f88988ae7666ef77f7ff2f22baf6ffaa2232eb3f22ag12/af362ae6767eg18/e22",
   "2faffffffe666eeb2223eb3333bfff88a9ff99b8fff8a8fffce8ff9ffdffceeg12/9ff99fcffefe9ffbfbg",
   "12/eff88aaffaafaffaafffffffaff88acf448a99359bccf4de8a4f8a8c258e9bf4aag12/989c8ecf56de9",
@@ -1413,12 +1413,12 @@ private noncomputable def c19 : List Nat :=
 private theorem eq19 : m17 ||| fastAccum 5865 maskTab 15 pool (1, 2, 4) (3, 1, -8) (1, 1, 0) c19 =
   m19 := by decide +kernel
 private theorem sp19 : fastSparse 18 24 m19 maskTab R03.flagTab = true := by decide +kernel
-/-- Ordered certificate data `quadGeo2R03NegZ_c20` for the quad geo2r03neg z case. -/
-noncomputable def quadGeo2R03NegZ_c20 : List Nat :=
+/-- Ordered certificate data `quadGeo2R03NegZC20` for the quad geo2r03neg z case. -/
+noncomputable def quadGeo2R03NegZC20 : List Nat :=
   [70283, 31755, 0, 79682, 17076, 25251, 22534, 17367, 108846, 24077, 59791, 41344, 105865, 52474,
     45006, 71439, 184968, 92040, 78922, 102927, 64582, 77428, 62068, 109546, 115679, 60725, 52384,
     102660, 103921, 197135, 204536, 131658, 247390]
-private theorem eq20 : m17 ||| fastAccum 5865 maskTab 15 pool (1, 2, 4) (1, 3, -8) (1, 1, 0) quadGeo2R03NegZ_c20 =
+private theorem eq20 : m17 ||| fastAccum 5865 maskTab 15 pool (1, 2, 4) (1, 3, -8) (1, 1, 0) quadGeo2R03NegZC20 =
   m20 := by decide +kernel
 private theorem sp20 : fastSparse 18 24 m20 maskTab R03.flagTab = true := by decide +kernel
 private noncomputable def c21 : List Nat :=

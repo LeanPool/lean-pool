@@ -913,7 +913,7 @@ noncomputable def certificateQuadGeo6R00NegZMask63 : Nat := sunMask% [
   "011915915dffffffaf8d8bffffff3009290ff30g19/c80ff980f109f4ff45ff0201f11141g19/13f11ffff",
   "fff00111f41055ffffffffac8bffffffff0801f0f24g20/80389f88f892fff2ffffaaf2ff26fffffffaff2",
   "3fffffff2ff33fffffff2ff23f2ff26fffffffaffeffffffffbffbbfaffa2g19/eff32f2ff23f0421ff1f0",
-  "bff2011ffffffff00f1ffffffff00a1ffffffff0001ff22f3ffffffffafadffffffff2f2fff20f3g20/quadGeo6R00NegZ_c80",
+  "bff2011ffffffff00f1ffffffff00a1ffffffff0001ff22f3ffffffffafadffffffff2f2fff20f3g20/c80",
   "3ff1111g124/2401ff0201ff1841ffffffff0011ffffffff2091ffffffff0013ff2267ffffffffaeabg15/",
   "60g21/4305ff0001c474451f1201005f41ffffff0010f3fffffff1ff11ffffff011491401045ffffffaf9c",
   "89ffffff20f8f144f20g19/cfff81f898c9557f5f9fbf9f313f5fffffff113f1fffffff113f1fffffff11f",
@@ -944,7 +944,7 @@ noncomputable def certificateQuadGeo6R00NegZMask64 : Nat := sunMask% [
   "011911115dffffffaf8d8bffffff3009290ff30g19/c80ff900f109f4ff45ff0201f11141g19/13f11ffff",
   "fff00111f01055ffffffffac8bffffffff0801f0f24g20/80301f88f892fff2fbffaaf2ff26fffffff2ff2",
   "3fffffff2ff33fffffff2ff23f2ff26fffffffaffeffffffffbffbbf2ff22g19/eff32f2ff23f0021ff1f0",
-  "3ff2011ffffffff00f1ffffffff0021ffffffff0001ff22f3ffffffffafadffffffff2f2fff20f3g20/quadGeo6R00NegZ_c80",
+  "3ff2011ffffffff00f1ffffffff0021ffffffff0001ff22f3ffffffffafadffffffff2f2fff20f3g20/c80",
   "3ff1111g124/2401ff0201ff1041ffffffff0011ffffffff2011ffffffff0013ff2267ffffffffaeabg15/",
   "60g21/4305ff00014474451f1201005f41ffffff0010f3fffffff1ff11ffffff011411001045ffffffaf9c",
   "89ffffff20f8f104f20g19/cfff01f898c9557f5f9fbf9f313f5fffffff113f1fffffff113f1fffffff11f",
@@ -2352,8 +2352,8 @@ private noncomputable def c79 : List Nat :=
 private theorem eq79 : m75 ||| fastAccum 8265 maskTab 15 pool (0, 1, 3) (-7, -3, -8) (1, 1, 0) c79
   = m79 := by decide +kernel
 private theorem sp79 : fastSparse 20 30 m79 maskTab R00.flagTab = true := by decide +kernel
-/-- Ordered certificate data `quadGeo6R00NegZ_c80` for the quad geo6r00neg z case. -/
-noncomputable def quadGeo6R00NegZ_c80 : List Nat :=
+/-- Ordered certificate data `quadGeo6R00NegZC80` for the quad geo6r00neg z case. -/
+noncomputable def quadGeo6R00NegZC80 : List Nat :=
   [22272, 40772, 34152, 29849, 80216, 78, 27495, 63131, 50727, 27594, 80235, 75511, 75551, 80340,
     63156, 31029, 75503, 196, 75850, 9243, 54885, 27697, 40327, 83129, 22684, 33570, 80324,
     214698, 85372, 63201, 63168, 63259, 63279, 76095, 27922, 75771, 38383, 38339, 76101, 63734,
@@ -2377,7 +2377,7 @@ noncomputable def quadGeo6R00NegZ_c80 : List Nat :=
     214730, 72178, 84818, 72419, 84926, 84930, 145220, 79499, 18458, 153953, 73030, 214737, 79720,
     73370, 61731, 79885, 214754, 27066, 85813, 85089, 47459, 214661, 85110, 74630, 136038, 75157,
     85219, 85260, 80133, 75266, 80160, 85268, 118871]
-private theorem eq80 : m64 ||| fastAccum 8265 maskTab 15 pool (0, 1, 3) (-3, -3, -4) (1, 1, 0) quadGeo6R00NegZ_c80
+private theorem eq80 : m64 ||| fastAccum 8265 maskTab 15 pool (0, 1, 3) (-3, -3, -4) (1, 1, 0) quadGeo6R00NegZC80
   = m80 := by decide +kernel
 private noncomputable def c81 : List Nat :=
   [38259, 88355, 9079, 9113, 22375, 75561, 27477, 75602, 9223, 63229, 63293, 88913, 213711,

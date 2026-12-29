@@ -17,8 +17,8 @@ open Sun273568.Quad Sun273568.Quad.Lite
 
 
 
-/-- Balanced list of cuts `cuts_r0_x1_t8_batch` for the quad cut8r0x1b case. -/
-noncomputable def cuts_r0_x1_t8_batch : CutBatch :=
+/-- Balanced list of cuts `cutsR0X1T8Batch` for the quad cut8r0x1b case. -/
+noncomputable def cutsR0X1T8Batch : CutBatch :=
   (.branch
     (.branch
       (.branch
@@ -179,10 +179,10 @@ noncomputable def cuts_r0_x1_t8_batch : CutBatch :=
               3036451, 4090147, 3037570, 3042691, 3885570, 2968066, 5845511, 4090467, 1984610,
               2956610, 5129504, 4090144, 875840]))))))
 
-/-- Ordered certificate data `cuts_r0_x1_t8` for the quad cut8r0x1b case. -/
-noncomputable def cuts_r0_x1_t8 : List Nat := cuts_r0_x1_t8_batch.toList
-/-- Balanced list of cuts `cuts_r0_x1_t9_batch` for the quad cut8r0x1b case. -/
-noncomputable def cuts_r0_x1_t9_batch : CutBatch :=
+/-- Ordered certificate data `cutsR0X1T8` for the quad cut8r0x1b case. -/
+noncomputable def cutsR0X1T8 : List Nat := cutsR0X1T8Batch.toList
+/-- Balanced list of cuts `cutsR0X1T9Batch` for the quad cut8r0x1b case. -/
+noncomputable def cutsR0X1T9Batch : CutBatch :=
   (.branch
     (.branch
       (.branch
@@ -264,10 +264,10 @@ noncomputable def cuts_r0_x1_t9_batch : CutBatch :=
             974342, 3071334, 3919265, 3053254, 2856166, 3750017, 772257, 762086, 2701668,
             772453])))))
 
-/-- Ordered certificate data `cuts_r0_x1_t9` for the quad cut8r0x1b case. -/
-noncomputable def cuts_r0_x1_t9 : List Nat := cuts_r0_x1_t9_batch.toList
-/-- Balanced list of cuts `cuts_r0_x1_t10_batch` for the quad cut8r0x1b case. -/
-noncomputable def cuts_r0_x1_t10_batch : CutBatch :=
+/-- Ordered certificate data `cutsR0X1T9` for the quad cut8r0x1b case. -/
+noncomputable def cutsR0X1T9 : List Nat := cutsR0X1T9Batch.toList
+/-- Balanced list of cuts `cutsR0X1T10Batch` for the quad cut8r0x1b case. -/
+noncomputable def cutsR0X1T10Batch : CutBatch :=
   (.branch
     (.branch
       (.branch
@@ -355,10 +355,10 @@ noncomputable def cuts_r0_x1_t10_batch : CutBatch :=
             871013, 4787819, 3787304, 1180261, 4784488, 4784747, 3036515, 3036675, 699915,
             929291, 6182411, 3244651, 6173195, 939331, 874090, 693377, 889985, 906369, 885441])))))
 
-/-- Ordered certificate data `cuts_r0_x1_t10` for the quad cut8r0x1b case. -/
-noncomputable def cuts_r0_x1_t10 : List Nat := cuts_r0_x1_t10_batch.toList
-/-- Balanced list of cuts `cuts_r0_x1_t11_batch` for the quad cut8r0x1b case. -/
-noncomputable def cuts_r0_x1_t11_batch : CutBatch :=
+/-- Ordered certificate data `cutsR0X1T10` for the quad cut8r0x1b case. -/
+noncomputable def cutsR0X1T10 : List Nat := cutsR0X1T10Batch.toList
+/-- Balanced list of cuts `cutsR0X1T11Batch` for the quad cut8r0x1b case. -/
+noncomputable def cutsR0X1T11Batch : CutBatch :=
   (.branch
     (.branch
       (.branch
@@ -519,10 +519,10 @@ noncomputable def cuts_r0_x1_t11_batch : CutBatch :=
               2800033, 2832801, 2839969, 262688, 6116897, 6116898, 2785833, 5940930, 1737417,
               1737425, 695586, 695842, 2327081, 695849, 466536, 597608, 2800237]))))))
 
-/-- Ordered certificate data `cuts_r0_x1_t11` for the quad cut8r0x1b case. -/
-noncomputable def cuts_r0_x1_t11 : List Nat := cuts_r0_x1_t11_batch.toList
-/-- Balanced list of cuts `cuts_r0_x1_t12_batch` for the quad cut8r0x1b case. -/
-noncomputable def cuts_r0_x1_t12_batch : CutBatch :=
+/-- Ordered certificate data `cutsR0X1T11` for the quad cut8r0x1b case. -/
+noncomputable def cutsR0X1T11 : List Nat := cutsR0X1T11Batch.toList
+/-- Balanced list of cuts `cutsR0X1T12Batch` for the quad cut8r0x1b case. -/
+noncomputable def cutsR0X1T12Batch : CutBatch :=
   (.branch
     (.branch
       (.branch
@@ -683,10 +683,10 @@ noncomputable def cuts_r0_x1_t12_batch : CutBatch :=
               1914977, 1418593, 2465377, 1744481, 1908321, 1912417, 1922657, 2465217, 6139328,
               6106208, 943392, 836969, 842217]))))))
 
-/-- Ordered certificate data `cuts_r0_x1_t12` for the quad cut8r0x1b case. -/
-noncomputable def cuts_r0_x1_t12 : List Nat := cuts_r0_x1_t12_batch.toList
-/-- Balanced list of cuts `cuts_r0_x1_t13_batch` for the quad cut8r0x1b case. -/
-noncomputable def cuts_r0_x1_t13_batch : CutBatch :=
+/-- Ordered certificate data `cutsR0X1T12` for the quad cut8r0x1b case. -/
+noncomputable def cutsR0X1T12 : List Nat := cutsR0X1T12Batch.toList
+/-- Balanced list of cuts `cutsR0X1T13Batch` for the quad cut8r0x1b case. -/
+noncomputable def cutsR0X1T13Batch : CutBatch :=
   (.branch
     (.branch
       (.branch
@@ -776,10 +776,10 @@ noncomputable def cuts_r0_x1_t13_batch : CutBatch :=
             956099, 956102, 5155043, 4099301, 726211, 972995, 759200, 3872195, 726470, 759328,
             4101667, 759341, 5168685, 758320, 956109, 956113, 941280, 168651, 168654])))))
 
-/-- Ordered certificate data `cuts_r0_x1_t13` for the quad cut8r0x1b case. -/
-noncomputable def cuts_r0_x1_t13 : List Nat := cuts_r0_x1_t13_batch.toList
-/-- Balanced list of cuts `cuts_r0_x1_t14_batch` for the quad cut8r0x1b case. -/
-noncomputable def cuts_r0_x1_t14_batch : CutBatch :=
+/-- Ordered certificate data `cutsR0X1T13` for the quad cut8r0x1b case. -/
+noncomputable def cutsR0X1T13 : List Nat := cutsR0X1T13Batch.toList
+/-- Balanced list of cuts `cutsR0X1T14Batch` for the quad cut8r0x1b case. -/
+noncomputable def cutsR0X1T14Batch : CutBatch :=
   (.branch
     (.branch
       (.branch
@@ -860,10 +860,10 @@ noncomputable def cuts_r0_x1_t14_batch : CutBatch :=
             3071427, 963250, 3056308, 4120008, 4919816, 168648, 4100808, 956104, 3070182,
             3070630, 2011495, 3060395, 3053269, 3919235, 3774019, 2725586, 2870732, 3774154])))))
 
-/-- Ordered certificate data `cuts_r0_x1_t14` for the quad cut8r0x1b case. -/
-noncomputable def cuts_r0_x1_t14 : List Nat := cuts_r0_x1_t14_batch.toList
-/-- Balanced list of cuts `cuts_r0_x1_t15_batch` for the quad cut8r0x1b case. -/
-noncomputable def cuts_r0_x1_t15_batch : CutBatch :=
+/-- Ordered certificate data `cutsR0X1T14` for the quad cut8r0x1b case. -/
+noncomputable def cutsR0X1T14 : List Nat := cutsR0X1T14Batch.toList
+/-- Balanced list of cuts `cutsR0X1T15Batch` for the quad cut8r0x1b case. -/
+noncomputable def cutsR0X1T15Batch : CutBatch :=
   (.branch
     (.branch
       (.branch
@@ -1024,40 +1024,40 @@ noncomputable def cuts_r0_x1_t15_batch : CutBatch :=
               766439, 404135, 1378990, 395950, 404142, 930503, 930510, 3915939, 3910085,
               2861511, 3038663, 2366990, 2861735, 2861742, 2367182, 3022542, 5512912]))))))
 
-/-- Ordered certificate data `cuts_r0_x1_t15` for the quad cut8r0x1b case. -/
-noncomputable def cuts_r0_x1_t15 : List Nat := cuts_r0_x1_t15_batch.toList
+/-- Ordered certificate data `cutsR0X1T15` for the quad cut8r0x1b case. -/
+noncomputable def cutsR0X1T15 : List Nat := cutsR0X1T15Batch.toList
 
 theorem ok_r0_x1_t8 :
-    validCell 24 30 moves L0 L1 1 8 cuts_r0_x1_t8 = true := by
+    validCell 24 30 moves L0 L1 1 8 cutsR0X1T8 = true := by
   exact validCell_of_batch 24 30 moves L0 L1 1 8
-    cuts_r0_x1_t8_batch (by decide +kernel)
+    cutsR0X1T8Batch (by decide +kernel)
 theorem ok_r0_x1_t9 :
-    validCell 24 30 moves L0 L1 1 9 cuts_r0_x1_t9 = true := by
+    validCell 24 30 moves L0 L1 1 9 cutsR0X1T9 = true := by
   exact validCell_of_batch 24 30 moves L0 L1 1 9
-    cuts_r0_x1_t9_batch (by decide +kernel)
+    cutsR0X1T9Batch (by decide +kernel)
 theorem ok_r0_x1_t10 :
-    validCell 24 30 moves L0 L1 1 10 cuts_r0_x1_t10 = true := by
+    validCell 24 30 moves L0 L1 1 10 cutsR0X1T10 = true := by
   exact validCell_of_batch 24 30 moves L0 L1 1 10
-    cuts_r0_x1_t10_batch (by decide +kernel)
+    cutsR0X1T10Batch (by decide +kernel)
 theorem ok_r0_x1_t11 :
-    validCell 24 30 moves L0 L1 1 11 cuts_r0_x1_t11 = true := by
+    validCell 24 30 moves L0 L1 1 11 cutsR0X1T11 = true := by
   exact validCell_of_batch 24 30 moves L0 L1 1 11
-    cuts_r0_x1_t11_batch (by decide +kernel)
+    cutsR0X1T11Batch (by decide +kernel)
 theorem ok_r0_x1_t12 :
-    validCell 24 30 moves L0 L1 1 12 cuts_r0_x1_t12 = true := by
+    validCell 24 30 moves L0 L1 1 12 cutsR0X1T12 = true := by
   exact validCell_of_batch 24 30 moves L0 L1 1 12
-    cuts_r0_x1_t12_batch (by decide +kernel)
+    cutsR0X1T12Batch (by decide +kernel)
 theorem ok_r0_x1_t13 :
-    validCell 24 30 moves L0 L1 1 13 cuts_r0_x1_t13 = true := by
+    validCell 24 30 moves L0 L1 1 13 cutsR0X1T13 = true := by
   exact validCell_of_batch 24 30 moves L0 L1 1 13
-    cuts_r0_x1_t13_batch (by decide +kernel)
+    cutsR0X1T13Batch (by decide +kernel)
 theorem ok_r0_x1_t14 :
-    validCell 24 30 moves L0 L1 1 14 cuts_r0_x1_t14 = true := by
+    validCell 24 30 moves L0 L1 1 14 cutsR0X1T14 = true := by
   exact validCell_of_batch 24 30 moves L0 L1 1 14
-    cuts_r0_x1_t14_batch (by decide +kernel)
+    cutsR0X1T14Batch (by decide +kernel)
 theorem ok_r0_x1_t15 :
-    validCell 24 30 moves L0 L1 1 15 cuts_r0_x1_t15 = true := by
+    validCell 24 30 moves L0 L1 1 15 cutsR0X1T15 = true := by
   exact validCell_of_batch 24 30 moves L0 L1 1 15
-    cuts_r0_x1_t15_batch (by decide +kernel)
+    cutsR0X1T15Batch (by decide +kernel)
 
 end Sun273568.Quad.Prune8

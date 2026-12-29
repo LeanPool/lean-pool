@@ -1146,7 +1146,7 @@ noncomputable def certificateQuadGeo5R10PosYMask83 : Nat := sunMask% [
   "ffff59g14/7fffffff7fff7ffffddg14/6f6g10/e7fffdefffffff7fffffcfffffffffdffffff65g11/6g2",
   "1/effffffdcfffff6ffbg17/aaeg15/bfffffbbfffffabg16/bbg11/6fff2ff7ffffeg10/ef6g31/7bg10/",
   "7efefffbg14/effffffffbffff7g15/effffffffafeg12/eg26/bfbfffff2fffffffffbfafffff8fffbfff",
-  "ffffbfffffffff3fbg17/efff9fag21/3g12/acefffffffffeefffff7g22/bf7fdfeg12/7ffffbe7g15/quadGeo5R10PosY_c4",
+  "ffffbfffffffff3fbg17/efff9fag21/3g12/acefffffffffeefffff7g22/bf7fdfeg12/7ffffbe7g15/c4",
   "5fdffeg10/afefff95cfffbf6ffefefffffffff7f7g23/eg21/7f7fffff6g11/6g11/eg11/77ff7f7g129/",
   "cfcg11/eeg64/efffeg32/eg19/7g14/6ffdffcg24/df5ff5g16/dfdf5g42/3g23/bbg11/bbdffffffff3b",
   "bffdfb9dg10/7fffbd9dg17/7g14/dg11/7f7g14/7g17/dg20/7g11/7g27/7f7g21/afbfffaeefffffffff",
@@ -1367,13 +1367,13 @@ private noncomputable def c3 : List Nat :=
 private theorem eq3 : m2 ||| fastAccum 6555 maskTab 15 pool (5, 2, 5) (7, 8, 7) (1, 0, 1) c3 = m3
   := by decide +kernel
 private theorem sp3 : fastSparse 20 24 m3 maskTab R10.flagTab = true := by decide +kernel
-/-- Ordered certificate data `quadGeo5R10PosY_c4` for the quad geo5r10pos y case. -/
-noncomputable def quadGeo5R10PosY_c4 : List Nat :=
+/-- Ordered certificate data `quadGeo5R10PosYC4` for the quad geo5r10pos y case. -/
+noncomputable def quadGeo5R10PosYC4 : List Nat :=
   [47231, 76, 23977, 26129, 24027, 42355, 36000, 181055, 100706, 134365, 63912, 78731, 142310,
     106541, 71854, 29971, 108170, 24628, 24183, 200253, 134503, 7485, 200066, 192649, 47726, 696,
     206416, 168506, 128786, 242070, 101975, 28918, 31400, 76282, 188812, 182469, 84765, 77522,
     121558, 84035, 79978, 246796, 241706, 138330, 179283, 287199, 239528]
-private theorem eq4 : m2 ||| fastAccum 6555 maskTab 15 pool (5, 2, 5) (7, 8, 5) (1, 0, 1) quadGeo5R10PosY_c4 = m4
+private theorem eq4 : m2 ||| fastAccum 6555 maskTab 15 pool (5, 2, 5) (7, 8, 5) (1, 0, 1) quadGeo5R10PosYC4 = m4
   := by decide +kernel
 private theorem sp4 : fastSparse 20 24 m4 maskTab R10.flagTab = true := by decide +kernel
 private noncomputable def c5 : List Nat :=

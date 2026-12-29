@@ -17,82 +17,82 @@ open Sun273568.Quad Sun273568.Quad.Lite
 
 
 
-/-- Ordered certificate data `quadCut3r3_cuts_r3_x0` for the quad cut3r3 case. -/
-noncomputable def quadCut3r3_cuts_r3_x0 : List (List Nat) :=
+/-- Ordered certificate data `quadCut3r3CutsR3X0` for the quad cut3r3 case. -/
+noncomputable def quadCut3r3CutsR3X0 : List (List Nat) :=
   [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []]
-theorem cut_r3_x0 : validRepRound 18 30 moves L3 L4 0 quadCut3r3_cuts_r3_x0 = true := by
+theorem cut_r3_x0 : validRepRound 18 30 moves L3 L4 0 quadCut3r3CutsR3X0 = true := by
   decide +kernel
 
-/-- Ordered certificate data `quadCut3r3_cuts_r3_x1` for the quad cut3r3 case. -/
-noncomputable def quadCut3r3_cuts_r3_x1 : List (List Nat) :=
+/-- Ordered certificate data `quadCut3r3CutsR3X1` for the quad cut3r3 case. -/
+noncomputable def quadCut3r3CutsR3X1 : List (List Nat) :=
   [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []]
-theorem cut_r3_x1 : validRepRound 18 30 moves L3 L4 1 quadCut3r3_cuts_r3_x1 = true := by
+theorem cut_r3_x1 : validRepRound 18 30 moves L3 L4 1 quadCut3r3CutsR3X1 = true := by
   decide +kernel
 
-/-- Ordered certificate data `quadCut3r3_cuts_r3_x2` for the quad cut3r3 case. -/
-noncomputable def quadCut3r3_cuts_r3_x2 : List (List Nat) :=
+/-- Ordered certificate data `quadCut3r3CutsR3X2` for the quad cut3r3 case. -/
+noncomputable def quadCut3r3CutsR3X2 : List (List Nat) :=
   [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [762119], [], [], [], [],
     [], [825797]]
-theorem cut_r3_x2 : validRepRound 18 30 moves L3 L4 2 quadCut3r3_cuts_r3_x2 = true := by
+theorem cut_r3_x2 : validRepRound 18 30 moves L3 L4 2 quadCut3r3CutsR3X2 = true := by
   decide +kernel
 
-/-- Ordered certificate data `quadCut3r3_cuts_r3_x3` for the quad cut3r3 case. -/
-noncomputable def quadCut3r3_cuts_r3_x3 : List (List Nat) :=
+/-- Ordered certificate data `quadCut3r3CutsR3X3` for the quad cut3r3 case. -/
+noncomputable def quadCut3r3CutsR3X3 : List (List Nat) :=
   [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [363841], [], [], [],
     [], []]
-theorem cut_r3_x3 : validRepRound 18 30 moves L3 L4 3 quadCut3r3_cuts_r3_x3 = true := by
+theorem cut_r3_x3 : validRepRound 18 30 moves L3 L4 3 quadCut3r3CutsR3X3 = true := by
   decide +kernel
 
-/-- Ordered certificate data `quadCut3r3_cuts_r3_x4` for the quad cut3r3 case. -/
-noncomputable def quadCut3r3_cuts_r3_x4 : List (List Nat) :=
+/-- Ordered certificate data `quadCut3r3CutsR3X4` for the quad cut3r3 case. -/
+noncomputable def quadCut3r3CutsR3X4 : List (List Nat) :=
   [[], [], [], [], [], [], [], [], [], [], [], [5088680], [], [], [], [], [], [], [], [], [], [],
     [], []]
-theorem cut_r3_x4 : validRepRound 18 30 moves L3 L4 4 quadCut3r3_cuts_r3_x4 = true := by
+theorem cut_r3_x4 : validRepRound 18 30 moves L3 L4 4 quadCut3r3CutsR3X4 = true := by
   decide +kernel
 
-/-- Ordered certificate data `quadCut3r3_cuts_r3_x5` for the quad cut3r3 case. -/
-noncomputable def quadCut3r3_cuts_r3_x5 : List (List Nat) :=
+/-- Ordered certificate data `quadCut3r3CutsR3X5` for the quad cut3r3 case. -/
+noncomputable def quadCut3r3CutsR3X5 : List (List Nat) :=
   [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []]
-theorem cut_r3_x5 : validRepRound 18 30 moves L3 L4 5 quadCut3r3_cuts_r3_x5 = true := by
+theorem cut_r3_x5 : validRepRound 18 30 moves L3 L4 5 quadCut3r3CutsR3X5 = true := by
   decide +kernel
 
-/-- Ordered certificate data `quadCut3r3_cuts_r3_x6` for the quad cut3r3 case. -/
-noncomputable def quadCut3r3_cuts_r3_x6 : List (List Nat) :=
+/-- Ordered certificate data `quadCut3r3CutsR3X6` for the quad cut3r3 case. -/
+noncomputable def quadCut3r3CutsR3X6 : List (List Nat) :=
   [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []]
-theorem cut_r3_x6 : validRepRound 18 30 moves L3 L4 6 quadCut3r3_cuts_r3_x6 = true := by
+theorem cut_r3_x6 : validRepRound 18 30 moves L3 L4 6 quadCut3r3CutsR3X6 = true := by
   decide +kernel
 
-/-- Ordered certificate data `quadCut3r3_cuts_r3_x7` for the quad cut3r3 case. -/
-noncomputable def quadCut3r3_cuts_r3_x7 : List (List Nat) :=
+/-- Ordered certificate data `quadCut3r3CutsR3X7` for the quad cut3r3 case. -/
+noncomputable def quadCut3r3CutsR3X7 : List (List Nat) :=
   [[], [], [], [], [], [], [], [], [], [], [], [], [], [303393, 1352138, 2564391, 2827720], [],
     [], [], [], [], [], [], [], [], []]
-theorem cut_r3_x7 : validRepRound 18 30 moves L3 L4 7 quadCut3r3_cuts_r3_x7 = true := by
+theorem cut_r3_x7 : validRepRound 18 30 moves L3 L4 7 quadCut3r3CutsR3X7 = true := by
   decide +kernel
 
-/-- Ordered certificate data `quadCut3r3_cuts_r3_x8` for the quad cut3r3 case. -/
-noncomputable def quadCut3r3_cuts_r3_x8 : List (List Nat) :=
+/-- Ordered certificate data `quadCut3r3CutsR3X8` for the quad cut3r3 case. -/
+noncomputable def quadCut3r3CutsR3X8 : List (List Nat) :=
   [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []]
-theorem cut_r3_x8 : validRepRound 18 30 moves L3 L4 8 quadCut3r3_cuts_r3_x8 = true := by
+theorem cut_r3_x8 : validRepRound 18 30 moves L3 L4 8 quadCut3r3CutsR3X8 = true := by
   decide +kernel
 
-/-- Ordered certificate data `quadCut3r3_cuts_r3_x9` for the quad cut3r3 case. -/
-noncomputable def quadCut3r3_cuts_r3_x9 : List (List Nat) :=
+/-- Ordered certificate data `quadCut3r3CutsR3X9` for the quad cut3r3 case. -/
+noncomputable def quadCut3r3CutsR3X9 : List (List Nat) :=
   [[], [], [], [1284291], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
     [4889923], [], []]
-theorem cut_r3_x9 : validRepRound 18 30 moves L3 L4 9 quadCut3r3_cuts_r3_x9 = true := by
+theorem cut_r3_x9 : validRepRound 18 30 moves L3 L4 9 quadCut3r3CutsR3X9 = true := by
   decide +kernel
 
-/-- Ordered certificate data `quadCut3r3_cuts_r3_x10` for the quad cut3r3 case. -/
-noncomputable def quadCut3r3_cuts_r3_x10 : List (List Nat) :=
+/-- Ordered certificate data `quadCut3r3CutsR3X10` for the quad cut3r3 case. -/
+noncomputable def quadCut3r3CutsR3X10 : List (List Nat) :=
   [[], [], [], [], [], [], [], [], [], [], [], [937511], [2400514, 3581474, 2990433], [], [], [],
     [], [], [], [], [], [], [], []]
-theorem cut_r3_x10 : validRepRound 18 30 moves L3 L4 10 quadCut3r3_cuts_r3_x10 = true := by
+theorem cut_r3_x10 : validRepRound 18 30 moves L3 L4 10 quadCut3r3CutsR3X10 = true := by
   decide +kernel
 
-/-- Ordered certificate data `quadCut3r3_cuts_r3_x11` for the quad cut3r3 case. -/
-noncomputable def quadCut3r3_cuts_r3_x11 : List (List Nat) :=
+/-- Ordered certificate data `quadCut3r3CutsR3X11` for the quad cut3r3 case. -/
+noncomputable def quadCut3r3CutsR3X11 : List (List Nat) :=
   [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []]
-theorem cut_r3_x11 : validRepRound 18 30 moves L3 L4 11 quadCut3r3_cuts_r3_x11 = true := by
+theorem cut_r3_x11 : validRepRound 18 30 moves L3 L4 11 quadCut3r3CutsR3X11 = true := by
   decide +kernel
 
 end Sun273568.Quad.Prune3

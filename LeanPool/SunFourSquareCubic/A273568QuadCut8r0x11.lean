@@ -17,15 +17,15 @@ namespace Sun273568.Quad.Prune8
 open Sun273568.Quad Sun273568.Quad.Lite
 
 
-/-- Ordered certificate data `quadCut8r0x11_cuts_r0_x11` for the quad cut8r0x11 case. -/
-noncomputable def quadCut8r0x11_cuts_r0_x11 : List (List Nat) :=
-  [cuts_r0_x11_t0, cuts_r0_x11_t1, cuts_r0_x11_t2, cuts_r0_x11_t3, cuts_r0_x11_t4, cuts_r0_x11_t5,
-    cuts_r0_x11_t6, cuts_r0_x11_t7, cuts_r0_x11_t8, cuts_r0_x11_t9, cuts_r0_x11_t10,
-    cuts_r0_x11_t11, cuts_r0_x11_t12, cuts_r0_x11_t13, cuts_r0_x11_t14, cuts_r0_x11_t15,
-    cuts_r0_x11_t16, cuts_r0_x11_t17, cuts_r0_x11_t18, cuts_r0_x11_t19, cuts_r0_x11_t20,
-    cuts_r0_x11_t21, cuts_r0_x11_t22, cuts_r0_x11_t23]
+/-- Ordered certificate data `quadCut8r0x11CutsR0X11` for the quad cut8r0x11 case. -/
+noncomputable def quadCut8r0x11CutsR0X11 : List (List Nat) :=
+  [cutsR0X11T0, cutsR0X11T1, cutsR0X11T2, cutsR0X11T3, cutsR0X11T4, cutsR0X11T5,
+    cutsR0X11T6, cutsR0X11T7, cutsR0X11T8, cutsR0X11T9, cutsR0X11T10,
+    cutsR0X11T11, cutsR0X11T12, cutsR0X11T13, cutsR0X11T14, cutsR0X11T15,
+    cutsR0X11T16, cutsR0X11T17, cutsR0X11T18, cutsR0X11T19, cutsR0X11T20,
+    cutsR0X11T21, cutsR0X11T22, cutsR0X11T23]
 
-theorem cut_r0_x11 : validRepRound 24 30 moves L0 L1 11 quadCut8r0x11_cuts_r0_x11 = true := by
+theorem cut_r0_x11 : validRepRound 24 30 moves L0 L1 11 quadCut8r0x11CutsR0X11 = true := by
   unfold validRepRound
   rw [List.all_eq_true]
   intro t ht

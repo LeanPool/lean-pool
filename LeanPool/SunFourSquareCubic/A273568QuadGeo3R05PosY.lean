@@ -725,7 +725,7 @@ noncomputable def certificateQuadGeo3R05PosYMask42 : Nat := sunMask% [
   "ff2f6fff27ff6f3662ef2666ff2f62ffffff42162f7326aff5575ff0ee05654675400615733737c9fe8fff",
   "ffff420605g19/2273f400665f11f35400f4dc9ff8d4205f27a26aa77373f502f005c4464400400dfdf994",
   "1ff10ffffff424400ffffff610444480ff8f2273f400414c44564400f00c9fc987f04f27ea6aa7d151f7a3",
-  "4007c4e64f88f017b371179f401ffffff7b8400g12/780400fffffff80500f80420f82f00fdfc8cg108/quadGeo3R05PosY_c6",
+  "4007c4e64f88f017b371179f401ffffff7b8400g12/780400fffffff80500f80420f82f00fdfc8cg108/c6",
   "24427626ea55355f54ffc0d5757fccacc857357145f460ffffff46f440ffffff6724444c2440f6677f4424",
   "42d73d71452f41ffffffd7151fffffff7fb73f57f51f67676fe7f50f57951f45fd0fffffffff05ffffffff",
   "f7155f4d150ffff73ffffffff51f2f672f2ffdfdafcbfe8a77e6aa5f551ffffffff76e6e4f4408575f19g1",
@@ -1199,8 +1199,8 @@ private noncomputable def c5 : List Nat :=
 private theorem eq5 : m4 ||| fastAccum 7395 maskTab 15 pool (2, 5, 5) (3, 8, 3) (1, 0, 1) c5 = m5
   := by decide +kernel
 private theorem sp5 : fastSparse 18 30 m5 maskTab R05.flagTab = true := by decide +kernel
-/-- Ordered certificate data `quadGeo3R05PosY_c6` for the quad geo3r05pos y case. -/
-noncomputable def quadGeo3R05PosY_c6 : List Nat :=
+/-- Ordered certificate data `quadGeo3R05PosYC6` for the quad geo3r05pos y case. -/
+noncomputable def quadGeo3R05PosYC6 : List Nat :=
   [22, 69882, 25271, 115807, 39182, 35510, 35856, 35154, 38711, 8262, 35532, 130972, 203156,
     20473, 184920, 153982, 231905, 70193, 79243, 207711, 45771, 217065, 76939, 25496, 25836,
     130381, 59620, 28372, 28507, 74643, 60157, 9408, 277479, 198726, 231806, 82776, 36458, 217676,
@@ -1211,7 +1211,7 @@ noncomputable def quadGeo3R05PosY_c6 : List Nat :=
     205792, 246287, 263711, 80023, 310602, 193696, 154146, 219708, 246167, 11557, 26256, 5119,
     4701, 105851, 23814, 325970, 325999, 191740, 179528, 254538, 324812, 220550, 140504, 135589,
     162250, 150181, 150213, 309087, 171687, 234792, 302614]
-private theorem eq6 : m4 ||| fastAccum 7395 maskTab 15 pool (2, 5, 5) (3, 8, 1) (1, 0, 1) quadGeo3R05PosY_c6 = m6
+private theorem eq6 : m4 ||| fastAccum 7395 maskTab 15 pool (2, 5, 5) (3, 8, 1) (1, 0, 1) quadGeo3R05PosYC6 = m6
   := by decide +kernel
 private theorem sp6 : fastSparse 18 30 m6 maskTab R05.flagTab = true := by decide +kernel
 private noncomputable def c7 : List Nat :=

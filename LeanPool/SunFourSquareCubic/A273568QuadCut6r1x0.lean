@@ -17,14 +17,14 @@ open Sun273568.Quad Sun273568.Quad.Lite
 
 
 
-/-- Ordered certificate data `quadCut6r1x0_cuts_t0` for the quad cut6r1x0 case. -/
-noncomputable def quadCut6r1x0_cuts_t0 : List Nat :=
+/-- Ordered certificate data `quadCut6r1x0CutsT0` for the quad cut6r1x0 case. -/
+noncomputable def quadCut6r1x0CutsT0 : List Nat :=
   [573006, 1912354, 1857891, 1647978, 4868646, 2828643, 433700, 1744034, 3873954, 1791138,
     3741986, 727330, 4920777, 400546, 733346, 598306, 3940777, 4789705, 604617, 269475, 940325,
     735689, 3885513, 727332, 838121, 2529408, 857673, 2889294, 3937737, 877129, 2528844, 1349065,
     2695460, 3578244, 2431428, 1776066]
-/-- Ordered certificate data `quadCut6r1x0_cuts_t1` for the quad cut6r1x0 case. -/
-noncomputable def quadCut6r1x0_cuts_t1 : List Nat :=
+/-- Ordered certificate data `quadCut6r1x0CutsT1` for the quad cut6r1x0 case. -/
+noncomputable def quadCut6r1x0CutsT1 : List Nat :=
   [3059080, 2500900, 634248, 527779, 593389, 795970, 3447170, 956802, 796066, 2893226, 2005442,
     955784, 334436, 6199912, 4123240, 2828905, 334084, 3875108, 793188, 797284, 6204008, 2830628,
     696416, 3873058, 2824649, 2018696, 1841348, 1841412, 1845508, 6035718, 636166, 2897158,
@@ -36,8 +36,8 @@ noncomputable def quadCut6r1x0_cuts_t1 : List Nat :=
     3039520, 942370, 942498, 862631, 6185385, 691648, 3842499, 926147, 794944, 893216, 696672,
     4070816, 4081890, 3415136, 940130, 6037799, 2431394, 3342786, 4915650, 940483, 742850,
     3937737, 5136841, 793037, 6185421, 707010, 4934082]
-/-- Ordered certificate data `quadCut6r1x0_cuts_t2` for the quad cut6r1x0 case. -/
-noncomputable def quadCut6r1x0_cuts_t2 : List Nat :=
+/-- Ordered certificate data `quadCut6r1x0CutsT2` for the quad cut6r1x0 case. -/
+noncomputable def quadCut6r1x0CutsT2 : List Nat :=
   [3749409, 337448, 1848417, 5637711, 1449443, 1449539, 4895904, 3851427, 2835749, 1754435,
     707013, 2662691, 2828706, 862629, 739778, 3777094, 230497, 263265, 793697, 2891873, 5578947,
     498979, 4982113, 2892129, 2892131, 5742950, 1541571, 3647939, 794177, 2892353, 2367043,
@@ -58,15 +58,15 @@ noncomputable def quadCut6r1x0_cuts_t2 : List Nat :=
     942208, 2701474, 942308, 729379, 739623, 936231, 3888515, 5974435, 6039972, 942500, 729539,
     4084832, 1988706, 1988835, 1988899, 939395, 940419, 1989027, 3036611, 1989059, 6171111,
     4068844, 938208, 927213, 938080, 939171, 3811557, 66856, 1686054, 5704232, 3836456]
-/-- Ordered certificate data `quadCut6r1x0_cuts_t3` for the quad cut6r1x0 case. -/
-noncomputable def quadCut6r1x0_cuts_t3 : List Nat :=
+/-- Ordered certificate data `quadCut6r1x0CutsT3` for the quad cut6r1x0 case. -/
+noncomputable def quadCut6r1x0CutsT3 : List Nat :=
   [827752, 1183269, 4934059, 134695, 4854306, 2919980, 757292, 896428, 891298, 301643, 697803,
     4494923, 2432130, 4991397, 4991557, 1853867, 1641762, 666027, 3025386, 1346921, 1382820,
     666021, 2893225, 1856937, 337323, 2763333, 3811917, 1382530, 558274, 1377702, 3474852, 336452,
     666187, 5576271, 665003, 3475012, 2426445, 4982349, 2892069, 1246628, 436645, 669093, 3806795,
     2890148, 6099436, 877954, 2228710, 134538, 5374442, 724519, 721223, 3871274, 331345, 626257]
-/-- Ordered certificate data `quadCut6r1x0_cuts_t4` for the quad cut6r1x0 case. -/
-noncomputable def quadCut6r1x0_cuts_t4 : List Nat :=
+/-- Ordered certificate data `quadCut6r1x0CutsT4` for the quad cut6r1x0 case. -/
+noncomputable def quadCut6r1x0CutsT4 : List Nat :=
   [1573058, 2525638, 426530, 524838, 1779810, 796770, 2906210, 5411136, 3739968, 4789568, 4891973,
     3445056, 1647936, 1850465, 3652131, 704038, 709158, 697962, 5705824, 2567264, 2461888,
     5705920, 2567360, 4657347, 3615939, 4697411, 365024, 365030, 2501958, 4895046, 2833505,
@@ -77,19 +77,19 @@ noncomputable def quadCut6r1x0_cuts_t4 : List Nat :=
     885289, 1540679, 524871, 933447, 934471, 3211848, 3508616, 5737032, 1674503, 869969, 2833601,
     940454, 723371, 3017293, 404737, 919979, 2601537, 3037766, 1706571, 938571, 939205, 3018944,
     697605, 697664]
-/-- Ordered certificate data `quadCut6r1x0_cuts_t5` for the quad cut6r1x0 case. -/
-noncomputable def quadCut6r1x0_cuts_t5 : List Nat :=
+/-- Ordered certificate data `quadCut6r1x0CutsT5` for the quad cut6r1x0 case. -/
+noncomputable def quadCut6r1x0CutsT5 : List Nat :=
   [2362978, 3640931, 689632, 495075, 3835503, 99360, 501056, 599360, 2603328, 2196960, 691680,
     99809, 2556960, 2590176, 1543648, 2567266, 2567490, 4664643, 3845666, 2895395, 1850915,
     697969, 1916449, 5606562, 962090, 1543394, 2833634, 3640547, 3640930, 1543783, 731525, 797285,
     1804679, 3939749, 2906533, 2894443, 1950246, 2590016, 2557248]
-/-- Ordered certificate data `quadCut6r1x0_cuts_t6` for the quad cut6r1x0 case. -/
-noncomputable def quadCut6r1x0_cuts_t6 : List Nat :=
+/-- Ordered certificate data `quadCut6r1x0CutsT6` for the quad cut6r1x0 case. -/
+noncomputable def quadCut6r1x0CutsT6 : List Nat :=
   [4000199, 3572299, 426574, 4011598, 2867428, 871813, 796834, 1520202, 969249, 1747493, 797858,
     2959755, 868747, 2622817, 2360874, 1477067, 2164074, 3573097, 3671401, 2635113, 525867,
     525857, 329030, 329027, 3062346, 775687, 4622857, 756233, 2864649, 2670953, 559465, 5047653]
-/-- Ordered certificate data `quadCut6r1x0_cuts_t7` for the quad cut6r1x0 case. -/
-noncomputable def quadCut6r1x0_cuts_t7 : List Nat :=
+/-- Ordered certificate data `quadCut6r1x0CutsT7` for the quad cut6r1x0 case. -/
+noncomputable def quadCut6r1x0CutsT7 : List Nat :=
   [2457986, 852354, 2940424, 4895046, 3845674, 692805, 496192, 496197, 494786, 495110, 698530,
     503370, 699978, 2788546, 703682, 2730540, 567756, 567884, 1718627, 2799971, 5128785, 3681857,
     2965068, 770641, 3038801, 5998120, 1869352, 6129192, 3016232, 2940456, 4054568, 3038760,
@@ -97,8 +97,8 @@ noncomputable def quadCut6r1x0_cuts_t7 : List Nat :=
     945736, 3506432, 2457992, 3015246, 2458178, 5046850, 366818, 4555328, 929352, 919112, 5768785,
     2857480, 825864, 878121, 852524, 765319, 4021639, 2525705, 865865, 876108, 2916904, 854569,
     878153, 5046865, 5112401, 3016256, 3036710, 2970193]
-/-- Ordered certificate data `quadCut6r1x0_cuts_t8` for the quad cut6r1x0 case. -/
-noncomputable def quadCut6r1x0_cuts_t8 : List Nat :=
+/-- Ordered certificate data `quadCut6r1x0CutsT8` for the quad cut6r1x0 case. -/
+noncomputable def quadCut6r1x0CutsT8 : List Nat :=
   [5066017, 4002377, 863778, 536098, 536103, 524449, 524897, 857250, 528937, 856617, 2949281,
     868513, 2231781, 691685, 2906731, 464365, 464431, 2496079, 2966788, 1950980, 3041857, 3017255,
     5127761, 4052561, 3018285, 920107, 3017291, 5737041, 2231845, 4886053, 3641894, 299168,
@@ -106,19 +106,19 @@ noncomputable def quadCut6r1x0_cuts_t8 : List Nat :=
     655719, 2755943, 724330, 807467, 938539, 942635, 6031947, 3953227, 2906699, 3039819, 2906738,
     3280231, 2231787, 724554, 4886097, 5115473, 742954, 689738, 742986, 2821707, 691791, 707114,
     2688618, 730731, 2893419, 791008, 3954144, 808495]
-/-- Ordered certificate data `quadCut6r1x0_cuts_t9` for the quad cut6r1x0 case. -/
-noncomputable def quadCut6r1x0_cuts_t9 : List Nat :=
+/-- Ordered certificate data `quadCut6r1x0CutsT9` for the quad cut6r1x0 case. -/
+noncomputable def quadCut6r1x0CutsT9 : List Nat :=
   [758946, 1689129, 1906242, 964166, 757922, 3835296, 3739176, 593453, 3852845, 3947616, 700898,
     3065385, 2689352, 166177, 166180, 3212584, 2329161, 2590982, 494150, 494152, 2591048, 3751240,
     1639848, 703976, 2790888, 4884738, 2603336, 460104, 4785770, 877152, 788074, 2902634]
-/-- Ordered certificate data `quadCut6r1x0_cuts_t10` for the quad cut6r1x0 case. -/
-noncomputable def quadCut6r1x0_cuts_t10 : List Nat :=
+/-- Ordered certificate data `quadCut6r1x0CutsT10` for the quad cut6r1x0 case. -/
+noncomputable def quadCut6r1x0CutsT10 : List Nat :=
   [3670532, 2327045, 854407, 524676, 4000268, 65766, 432423, 530727, 2670887, 65926, 2163079,
     852359, 2656486, 1573255, 2623879, 3707044, 4755748, 2658597, 2855492, 1819204, 4002373,
     858704, 1753670, 5374114, 954953, 2621568, 1573024, 2932896, 1573376, 3670533, 2856456,
     2940354, 3908034, 1836512, 759298, 824802, 1719873, 2623783, 2656551]
-/-- Ordered certificate data `quadCut6r1x0_cuts_t11` for the quad cut6r1x0 case. -/
-noncomputable def quadCut6r1x0_cuts_t11 : List Nat :=
+/-- Ordered certificate data `quadCut6r1x0CutsT11` for the quad cut6r1x0 case. -/
+noncomputable def quadCut6r1x0CutsT11 : List Nat :=
   [758948, 1873060, 2940068, 4565287, 5052706, 4630823, 3583271, 3512615, 1480999, 1818820,
     858633, 868929, 911937, 3719748, 2658433, 4762753, 3510497, 2658529, 5811425, 3707108,
     5811428, 4722980, 364929, 364935, 2724129, 5066017, 5017729, 3981508, 3976737, 3981476,
@@ -129,16 +129,16 @@ noncomputable def quadCut6r1x0_cuts_t11 : List Nat :=
     5049930, 5115466, 6187594, 2756171, 1442144, 3542368, 5124448, 98663, 1543488, 5640672,
     3650016, 397802, 496106, 504298, 495136, 1576480, 933408, 934432, 3245611, 659018, 2231648,
     5640544, 3649760, 703057]
-/-- Ordered certificate data `quadCut6r1x0_cuts_t12` for the quad cut6r1x0 case. -/
-noncomputable def quadCut6r1x0_cuts_t12 : List Nat :=
+/-- Ordered certificate data `quadCut6r1x0CutsT12` for the quad cut6r1x0 case. -/
+noncomputable def quadCut6r1x0CutsT12 : List Nat :=
   [1409602, 5027272, 361024, 5090885, 728424, 787023, 2818639, 1816008, 3413155, 4953538, 4953634,
     5577256, 858536, 665029, 301608, 659950, 460961, 3020169, 1214913, 3312067, 235043, 4527660,
     891336, 3312163, 2263598, 4950574, 4036142, 890312, 1474885, 1924554, 890408, 2858306,
     1349059, 2857418, 1245512, 595394, 890306, 903618, 1345987, 2987554, 4041256, 1348771,
     2860483, 202184, 2461057, 819776, 3976777, 822560, 5606793, 360937, 5942764, 164433, 393809,
     742885]
-/-- Ordered certificate data `quadCut6r1x0_cuts_t13` for the quad cut6r1x0 case. -/
-noncomputable def quadCut6r1x0_cuts_t13 : List Nat :=
+/-- Ordered certificate data `quadCut6r1x0CutsT13` for the quad cut6r1x0 case. -/
+noncomputable def quadCut6r1x0CutsT13 : List Nat :=
   [3749446, 202315, 1820868, 5868076, 1679748, 1679908, 432515, 2434474, 2922627, 762180, 2858244,
     2367012, 2858532, 810532, 6004264, 763432, 3906789, 2532909, 4087008, 911586, 3038663, 930914,
     2331746, 3579042, 859362, 859364, 2858311, 5023141, 234560, 3611776, 3008642, 3970208, 726179,
@@ -159,8 +159,8 @@ noncomputable def quadCut6r1x0_cuts_t13 : List Nat :=
     3029154, 937122, 3033314, 939296, 3020069, 3029314, 3036489, 6165890, 2790793, 3380515,
     695625, 937378, 3609664, 2569346, 1913986, 3913888, 2569378, 2930850, 2569380, 2331938,
     2865477, 899202, 2561314, 1742281, 870882, 3999307, 1618497, 5801547, 66922]
-/-- Ordered certificate data `quadCut6r1x0_cuts_t14` for the quad cut6r1x0 case. -/
-noncomputable def quadCut6r1x0_cuts_t14 : List Nat :=
+/-- Ordered certificate data `quadCut6r1x0CutsT14` for the quad cut6r1x0 case. -/
+noncomputable def quadCut6r1x0CutsT14 : List Nat :=
   [491972, 426444, 3052011, 2725187, 397803, 3972419, 2924867, 599367, 763438, 1891523, 599495,
     2853414, 632366, 2858081, 2936131, 3974469, 632266, 3041543, 3025320, 4496810, 3481002,
     2923946, 5119402, 5580202, 2925994, 5122474, 3038663, 6170058, 6170061, 3644801, 4832844,
@@ -172,38 +172,38 @@ noncomputable def quadCut6r1x0_cuts_t14 : List Nat :=
     2366692, 6004032, 693696, 6184394, 925092, 943524, 3444133, 5016997, 877989, 3910058, 5135786,
     763341, 6184397, 5027237, 865701, 2397637, 761159, 3038535, 4005284, 852391, 672992, 5905536,
     941381, 941509, 1385965, 761127, 564544]
-/-- Ordered certificate data `quadCut6r1x0_cuts_t15` for the quad cut6r1x0 case. -/
-noncomputable def quadCut6r1x0_cuts_t15 : List Nat :=
+/-- Ordered certificate data `quadCut6r1x0CutsT15` for the quad cut6r1x0 case. -/
+noncomputable def quadCut6r1x0CutsT15 : List Nat :=
   [1891588, 1481000, 5092929, 2921732, 539181, 1741381, 3744995, 5024170, 837034, 269442, 3907018,
     598595, 828739, 734602, 943426, 4630954, 570794, 3978666, 630946, 2924706, 1908898, 838818,
     1926306, 433477, 3581253, 828741, 2397603, 1382826, 1877413, 3910058, 698922, 775722, 2861613,
     2697775, 2530627, 3745251]
-/-- Ordered certificate data `quadCut6r1x0_cuts_t16` for the quad cut6r1x0 case. -/
-noncomputable def quadCut6r1x0_cuts_t16 : List Nat :=
+/-- Ordered certificate data `quadCut6r1x0CutsT16` for the quad cut6r1x0 case. -/
+noncomputable def quadCut6r1x0CutsT16 : List Nat :=
   [6188609, 6188616, 4080206, 920008, 4832448, 2594214, 1552811, 497056, 3446304, 2598432, 923181,
     3642560, 638048, 2598496, 1850976, 638563, 2736742, 806499, 4490859, 265697, 2821601, 2494028,
     659020, 3546497, 4098209, 952837, 3582470, 2766977, 5703810, 663812, 919714, 1968322, 919749,
     3076389, 2024905, 4097315, 3041574, 2998862, 3539436, 2493932, 5971137, 2493825]
-/-- Ordered certificate data `quadCut6r1x0_cuts_t17` for the quad cut6r1x0 case. -/
-noncomputable def quadCut6r1x0_cuts_t17 : List Nat :=
+/-- Ordered certificate data `quadCut6r1x0CutsT17` for the quad cut6r1x0 case. -/
+noncomputable def quadCut6r1x0CutsT17 : List Nat :=
   [2009478, 1683972, 633028, 6203588, 633220, 6203780, 2018692, 960905, 2772289, 2772577, 1724003,
     2903651, 501280, 5881441, 3649568, 638496, 1549920, 1687136, 1850976, 844256, 4014440, 704872,
     2951526, 857348, 2965764, 2965766, 1575270, 868710, 2492833, 3870914, 1777889, 4919874,
     2265670, 2822726, 2823750, 6183109, 4038881, 1956065, 917733, 943662, 3050945, 887840]
-/-- Ordered certificate data `quadCut6r1x0_cuts_t18` for the quad cut6r1x0 case. -/
-noncomputable def quadCut6r1x0_cuts_t18 : List Nat :=
+/-- Ordered certificate data `quadCut6r1x0CutsT18` for the quad cut6r1x0 case. -/
+noncomputable def quadCut6r1x0CutsT18 : List Nat :=
   [2994470, 2863620, 1946116, 2994694, 4731398, 531015, 2736358, 1579527, 1585671, 1819143,
     537159, 776583, 2004449, 1684067, 398433, 6198369, 398819, 6198755, 2011619, 955882, 2721222,
     1541377, 2786561, 703745, 2800993, 2800995, 2801000, 867688, 698723, 940621, 2927777, 3047846,
     2468385, 2927137, 2928161, 5025317, 6186049, 2759872, 655590, 1875136, 1888448, 920640]
-/-- Ordered certificate data `quadCut6r1x0_cuts_t19` for the quad cut6r1x0 case. -/
-noncomputable def quadCut6r1x0_cuts_t19 : List Nat :=
+/-- Ordered certificate data `quadCut6r1x0CutsT19` for the quad cut6r1x0 case. -/
+noncomputable def quadCut6r1x0CutsT19 : List Nat :=
   [5779681, 2632129, 1688008, 534983, 3480135, 2628167, 928334, 2631905, 536804, 2601473, 537092,
     2628103, 1819143, 766468, 4393480, 6181414, 6181419, 4079149, 918955, 3776998, 2916742,
     2720303, 885295, 229766, 2021802, 3741281, 5801123, 3048642, 4048067, 4098372, 3036481,
     3076418, 951906, 892259, 918593, 1967265, 918690, 6070465, 2720230, 2720236, 2723308, 2768429]
-/-- Ordered certificate data `quadCut6r1x0_cuts_t20` for the quad cut6r1x0 case. -/
-noncomputable def quadCut6r1x0_cuts_t20 : List Nat :=
+/-- Ordered certificate data `quadCut6r1x0CutsT20` for the quad cut6r1x0 case. -/
+noncomputable def quadCut6r1x0CutsT20 : List Nat :=
   [5879073, 1887809, 3651112, 871713, 1684770, 3784225, 2724135, 692519, 5128743, 3036711,
     4723145, 2801184, 3279399, 922151, 1583333, 5409031, 3947616, 802112, 2903360, 791875, 802115,
     4359587, 4687267, 1836451, 2594211, 1840547, 2627043, 3542502, 1447402, 5637707, 2765291,
@@ -221,8 +221,8 @@ noncomputable def quadCut6r1x0_cuts_t20 : List Nat :=
     4102594, 5068234, 957731, 4097477, 1908041, 861641, 2974153, 5678661, 2958921, 727202,
     3061922, 727298, 2624041, 2789831, 2802222, 1181991, 3849768, 4046369, 497922, 5782688,
     3638304]
-/-- Ordered certificate data `quadCut6r1x0_cuts_t21` for the quad cut6r1x0 case. -/
-noncomputable def quadCut6r1x0_cuts_t21 : List Nat :=
+/-- Ordered certificate data `quadCut6r1x0CutsT21` for the quad cut6r1x0 case. -/
+noncomputable def quadCut6r1x0CutsT21 : List Nat :=
   [2296168, 4823400, 5779849, 2736521, 3785164, 5605896, 2722350, 3344644, 2730276, 2722340,
     2722148, 2730340, 2730345, 2968968, 3775048, 4829705, 839211, 394656, 394667, 5702688,
     5943712, 1519648, 3752562, 5063282, 2622031, 3507555, 1770592, 3507552, 2262112, 962112,
@@ -247,8 +247,8 @@ noncomputable def quadCut6r1x0_cuts_t21 : List Nat :=
     265664, 4954562, 1907138, 4102594, 2851269, 975305, 793961, 3514827, 3908043, 3911115,
     2738763, 4786699, 4819467, 641547, 641616, 1651209, 3475979, 4590091, 403979, 3999307,
     6111819, 1345131, 1582699, 1910379, 5768818, 2950770, 504161, 2591041, 2591073]
-/-- Ordered certificate data `quadCut6r1x0_cuts_t22` for the quad cut6r1x0 case. -/
-noncomputable def quadCut6r1x0_cuts_t22 : List Nat :=
+/-- Ordered certificate data `quadCut6r1x0CutsT22` for the quad cut6r1x0 case. -/
+noncomputable def quadCut6r1x0CutsT22 : List Nat :=
   [625095, 625096, 5802214, 6114759, 1688806, 2602544, 4898352, 2592300, 3279108, 1870052,
     3279111, 3475684, 954919, 2593159, 3442024, 4597096, 2601450, 4832746, 2601453, 2491981,
     5375595, 2495811, 3442019, 2491971, 2491651, 2495747, 3544392, 2798059, 3548715, 5878378,
@@ -273,8 +273,8 @@ noncomputable def quadCut6r1x0_cuts_t22 : List Nat :=
     2836739, 1248706, 4921794, 4954562, 4987330, 2906562, 1802693, 5443042, 858594, 3836456,
     5946920, 3836464, 5737008, 2622726, 639238, 2622758, 1247752, 1546760, 1743368, 4621928,
     438897, 3311208, 4818536, 628328, 1685098, 2535976, 4589160, 438888]
-/-- Ordered certificate data `quadCut6r1x0_cuts_t23` for the quad cut6r1x0 case. -/
-noncomputable def quadCut6r1x0_cuts_t23 : List Nat :=
+/-- Ordered certificate data `quadCut6r1x0CutsT23` for the quad cut6r1x0 case. -/
+noncomputable def quadCut6r1x0CutsT23 : List Nat :=
   [2867428, 764196, 770340, 2863399, 770343, 3768705, 2599300, 1681801, 4524484, 4721092, 1804740,
     2632132, 1812932, 5868072, 3001736, 2853092, 329988, 502020, 4832641, 1550728, 633224,
     1542660, 431464, 2736513, 524676, 935137, 934439, 933089, 4720868, 5376548, 4796742, 1782310,
@@ -292,67 +292,67 @@ noncomputable def quadCut6r1x0_cuts_t23 : List Nat :=
     810406, 2974114, 591138, 975266, 755234, 1718627, 763437, 951586, 602402, 631970, 4105637,
     591010, 4734178, 3818054, 2623718, 4014667, 2590282, 1410368, 2960800, 2965069, 533861]
 
-private theorem ok_t0 : validCell 20 30 moves L1 L2 0 0 quadCut6r1x0_cuts_t0 = true := by
+private theorem ok_t0 : validCell 20 30 moves L1 L2 0 0 quadCut6r1x0CutsT0 = true := by
   decide +kernel
-private theorem ok_t1 : validCell 20 30 moves L1 L2 0 1 quadCut6r1x0_cuts_t1 = true := by
+private theorem ok_t1 : validCell 20 30 moves L1 L2 0 1 quadCut6r1x0CutsT1 = true := by
   decide +kernel
-private theorem ok_t2 : validCell 20 30 moves L1 L2 0 2 quadCut6r1x0_cuts_t2 = true := by
+private theorem ok_t2 : validCell 20 30 moves L1 L2 0 2 quadCut6r1x0CutsT2 = true := by
   decide +kernel
-private theorem ok_t3 : validCell 20 30 moves L1 L2 0 3 quadCut6r1x0_cuts_t3 = true := by
+private theorem ok_t3 : validCell 20 30 moves L1 L2 0 3 quadCut6r1x0CutsT3 = true := by
   decide +kernel
-private theorem ok_t4 : validCell 20 30 moves L1 L2 0 4 quadCut6r1x0_cuts_t4 = true := by
+private theorem ok_t4 : validCell 20 30 moves L1 L2 0 4 quadCut6r1x0CutsT4 = true := by
   decide +kernel
-private theorem ok_t5 : validCell 20 30 moves L1 L2 0 5 quadCut6r1x0_cuts_t5 = true := by
+private theorem ok_t5 : validCell 20 30 moves L1 L2 0 5 quadCut6r1x0CutsT5 = true := by
   decide +kernel
-private theorem ok_t6 : validCell 20 30 moves L1 L2 0 6 quadCut6r1x0_cuts_t6 = true := by
+private theorem ok_t6 : validCell 20 30 moves L1 L2 0 6 quadCut6r1x0CutsT6 = true := by
   decide +kernel
-private theorem ok_t7 : validCell 20 30 moves L1 L2 0 7 quadCut6r1x0_cuts_t7 = true := by
+private theorem ok_t7 : validCell 20 30 moves L1 L2 0 7 quadCut6r1x0CutsT7 = true := by
   decide +kernel
-private theorem ok_t8 : validCell 20 30 moves L1 L2 0 8 quadCut6r1x0_cuts_t8 = true := by
+private theorem ok_t8 : validCell 20 30 moves L1 L2 0 8 quadCut6r1x0CutsT8 = true := by
   decide +kernel
-private theorem ok_t9 : validCell 20 30 moves L1 L2 0 9 quadCut6r1x0_cuts_t9 = true := by
+private theorem ok_t9 : validCell 20 30 moves L1 L2 0 9 quadCut6r1x0CutsT9 = true := by
   decide +kernel
-private theorem ok_t10 : validCell 20 30 moves L1 L2 0 10 quadCut6r1x0_cuts_t10 = true := by
+private theorem ok_t10 : validCell 20 30 moves L1 L2 0 10 quadCut6r1x0CutsT10 = true := by
   decide +kernel
-private theorem ok_t11 : validCell 20 30 moves L1 L2 0 11 quadCut6r1x0_cuts_t11 = true := by
+private theorem ok_t11 : validCell 20 30 moves L1 L2 0 11 quadCut6r1x0CutsT11 = true := by
   decide +kernel
-private theorem ok_t12 : validCell 20 30 moves L1 L2 0 12 quadCut6r1x0_cuts_t12 = true := by
+private theorem ok_t12 : validCell 20 30 moves L1 L2 0 12 quadCut6r1x0CutsT12 = true := by
   decide +kernel
-private theorem ok_t13 : validCell 20 30 moves L1 L2 0 13 quadCut6r1x0_cuts_t13 = true := by
+private theorem ok_t13 : validCell 20 30 moves L1 L2 0 13 quadCut6r1x0CutsT13 = true := by
   decide +kernel
-private theorem ok_t14 : validCell 20 30 moves L1 L2 0 14 quadCut6r1x0_cuts_t14 = true := by
+private theorem ok_t14 : validCell 20 30 moves L1 L2 0 14 quadCut6r1x0CutsT14 = true := by
   decide +kernel
-private theorem ok_t15 : validCell 20 30 moves L1 L2 0 15 quadCut6r1x0_cuts_t15 = true := by
+private theorem ok_t15 : validCell 20 30 moves L1 L2 0 15 quadCut6r1x0CutsT15 = true := by
   decide +kernel
-private theorem ok_t16 : validCell 20 30 moves L1 L2 0 16 quadCut6r1x0_cuts_t16 = true := by
+private theorem ok_t16 : validCell 20 30 moves L1 L2 0 16 quadCut6r1x0CutsT16 = true := by
   decide +kernel
-private theorem ok_t17 : validCell 20 30 moves L1 L2 0 17 quadCut6r1x0_cuts_t17 = true := by
+private theorem ok_t17 : validCell 20 30 moves L1 L2 0 17 quadCut6r1x0CutsT17 = true := by
   decide +kernel
-private theorem ok_t18 : validCell 20 30 moves L1 L2 0 18 quadCut6r1x0_cuts_t18 = true := by
+private theorem ok_t18 : validCell 20 30 moves L1 L2 0 18 quadCut6r1x0CutsT18 = true := by
   decide +kernel
-private theorem ok_t19 : validCell 20 30 moves L1 L2 0 19 quadCut6r1x0_cuts_t19 = true := by
+private theorem ok_t19 : validCell 20 30 moves L1 L2 0 19 quadCut6r1x0CutsT19 = true := by
   decide +kernel
-private theorem ok_t20 : validCell 20 30 moves L1 L2 0 20 quadCut6r1x0_cuts_t20 = true := by
+private theorem ok_t20 : validCell 20 30 moves L1 L2 0 20 quadCut6r1x0CutsT20 = true := by
   decide +kernel
-private theorem ok_t21 : validCell 20 30 moves L1 L2 0 21 quadCut6r1x0_cuts_t21 = true := by
+private theorem ok_t21 : validCell 20 30 moves L1 L2 0 21 quadCut6r1x0CutsT21 = true := by
   decide +kernel
-private theorem ok_t22 : validCell 20 30 moves L1 L2 0 22 quadCut6r1x0_cuts_t22 = true := by
+private theorem ok_t22 : validCell 20 30 moves L1 L2 0 22 quadCut6r1x0CutsT22 = true := by
   decide +kernel
-private theorem ok_t23 : validCell 20 30 moves L1 L2 0 23 quadCut6r1x0_cuts_t23 = true := by
+private theorem ok_t23 : validCell 20 30 moves L1 L2 0 23 quadCut6r1x0CutsT23 = true := by
   decide +kernel
 
-/-- Ordered certificate data `quadCut6r1x0_cuts_r1_x0` for the quad cut6r1x0 case. -/
-noncomputable def quadCut6r1x0_cuts_r1_x0 : List (List Nat) :=
-  [quadCut6r1x0_cuts_t0, quadCut6r1x0_cuts_t1, quadCut6r1x0_cuts_t2, quadCut6r1x0_cuts_t3,
-    quadCut6r1x0_cuts_t4, quadCut6r1x0_cuts_t5, quadCut6r1x0_cuts_t6, quadCut6r1x0_cuts_t7,
-    quadCut6r1x0_cuts_t8, quadCut6r1x0_cuts_t9,
-    quadCut6r1x0_cuts_t10, quadCut6r1x0_cuts_t11, quadCut6r1x0_cuts_t12, quadCut6r1x0_cuts_t13,
-      quadCut6r1x0_cuts_t14, quadCut6r1x0_cuts_t15, quadCut6r1x0_cuts_t16, quadCut6r1x0_cuts_t17,
-      quadCut6r1x0_cuts_t18,
-    quadCut6r1x0_cuts_t19, quadCut6r1x0_cuts_t20, quadCut6r1x0_cuts_t21, quadCut6r1x0_cuts_t22,
-      quadCut6r1x0_cuts_t23]
+/-- Ordered certificate data `quadCut6r1x0CutsR1X0` for the quad cut6r1x0 case. -/
+noncomputable def quadCut6r1x0CutsR1X0 : List (List Nat) :=
+  [quadCut6r1x0CutsT0, quadCut6r1x0CutsT1, quadCut6r1x0CutsT2, quadCut6r1x0CutsT3,
+    quadCut6r1x0CutsT4, quadCut6r1x0CutsT5, quadCut6r1x0CutsT6, quadCut6r1x0CutsT7,
+    quadCut6r1x0CutsT8, quadCut6r1x0CutsT9,
+    quadCut6r1x0CutsT10, quadCut6r1x0CutsT11, quadCut6r1x0CutsT12, quadCut6r1x0CutsT13,
+      quadCut6r1x0CutsT14, quadCut6r1x0CutsT15, quadCut6r1x0CutsT16, quadCut6r1x0CutsT17,
+      quadCut6r1x0CutsT18,
+    quadCut6r1x0CutsT19, quadCut6r1x0CutsT20, quadCut6r1x0CutsT21, quadCut6r1x0CutsT22,
+      quadCut6r1x0CutsT23]
 
-theorem cut_r1_x0 : validRepRound 20 30 moves L1 L2 0 quadCut6r1x0_cuts_r1_x0 = true := by
+theorem cut_r1_x0 : validRepRound 20 30 moves L1 L2 0 quadCut6r1x0CutsR1X0 = true := by
   unfold validRepRound
   rw [List.all_eq_true]
   intro t ht

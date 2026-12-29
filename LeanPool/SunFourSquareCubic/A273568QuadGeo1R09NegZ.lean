@@ -259,7 +259,7 @@ noncomputable def certificateQuadGeo1R09NegZMask22 : Nat := sunMask% [
   "1g14/42affcf3a1ff82affcffffff82e2fe16affcfffffe46efff4aa0ff8bacfcfaf2fefffffffaa8fffee",
   "cfff331fff3f9fffffffff2f7fffag12/2g10/a62fff62ffffffefffeeffff22ffffbecfff2f2ff4f64fc4",
   "324f49bacfff7fdf53335f5fffffff326f6f3fff4ffffff03aff4ffffff976ef4372ff4fffefecf6ff4fff",
-"fff8bacfc23fef6g108/4667fc5221f48aa9fffb35f53331f7fffffff227f6c32ff6f321f4126ff4g23/quadGeo1R09NegZ_c4",
+"fff8bacfc23fef6g108/4667fc5221f48aa9fffb35f53331f7fffffff227f6c32ff6f321f4126ff4g23/c4",
   "66ff42221f4aba9fc22f3ff4674fc42f0f48fbfff9bb9fd3331f5fffffff236f7ffffff8bb9fc023ffcfff",
   "fffa672f4177ff4fffffe467ff42232f68bbffc22f2f6d77ffdc3f0f68ba9ffb33ff7f3f1f5fffffff326f",
   "6c7fff4ababffa72ff6ffffff8763f4b7aff4fffefcd77ff58bfcfc8fa8ffa3f2f6476fff56ffff9eafffb",
@@ -1106,14 +1106,14 @@ private noncomputable def c3 : List Nat :=
 private theorem eq3 : m2 ||| fastAccum 4845 maskTab 14 pool (4, 1, 2) (7, 7, -8) (1, 1, 0) c3 = m3
   := by decide +kernel
 private theorem sp3 : fastSparse 18 20 m3 maskTab R09.flagTab = true := by decide +kernel
-/-- Ordered certificate data `quadGeo1R09NegZ_c4` for the quad geo1r09neg z case. -/
-noncomputable def quadGeo1R09NegZ_c4 : List Nat :=
+/-- Ordered certificate data `quadGeo1R09NegZC4` for the quad geo1r09neg z case. -/
+noncomputable def quadGeo1R09NegZC4 : List Nat :=
   [46004, 13525, 49239, 110619, 30725, 62763, 29748, 134738, 38715, 59577, 49371, 46751, 150185,
     1130, 76583, 13893, 5687, 23928, 155034, 51108, 130983, 14977, 165348, 51446, 102327, 73079,
     5527, 84986, 49719, 101424, 15008, 63168, 164748, 97774, 169016, 72407, 32050, 23948, 2053,
     55570, 98763, 80565, 8159, 47658, 42721, 180392, 93514, 105091, 164448, 215412]
 private theorem eq4 : m2 ||| fastAccum 4845 maskTab 14 pool (4, 1, 2) (7, 5, -8) (1, 1, 0)
-  quadGeo1R09NegZ_c4 = m4
+  quadGeo1R09NegZC4 = m4
   := by decide +kernel
 private theorem sp4 : fastSparse 18 20 m4 maskTab R09.flagTab = true := by decide +kernel
 private noncomputable def c5 : List Nat :=

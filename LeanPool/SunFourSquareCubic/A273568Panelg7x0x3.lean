@@ -15,202 +15,202 @@ namespace Sun273568.Panels
 
 
 /-- Subdivision tree `g7x0x3f0` for the panelg7x0x3 case. -/
-noncomputable def g7x0x3f0 : Tree := (.split (.leaf [e7_612])
- (.split (.split (.leaf [e7_613, e7_544, e7_614, e7_615, e7_394, e7_616, e7_396, e7_617, e7_618,
-   e7_399, e7_545, e7_426, e7_619, e7_620, e7_621])
- (.leaf [e7_615, e7_394, e7_616, e7_396, e7_411, e7_618, e7_399, e7_545, e7_426, e7_619, e7_427,
-   e7_622, e7_428, e7_623, e7_620, e7_621, e7_624])
- (.leaf [e7_613, e7_625, e7_614, e7_615, e7_394, e7_616, e7_396, e7_411, e7_618, e7_399, e7_611,
-   e7_626, e7_426, e7_619])
- (.leaf [e7_478, e7_544, e7_458, e7_615, e7_394, e7_616, e7_396, e7_617, e7_398, e7_399, e7_545,
-   e7_627, e7_628, e7_619]))
- (.split (.split (.split (.leaf [e7_544,e7_614,e7_615,e7_394,e7_616,e7_396,e7_629,e7_409])
- (.leaf [e7_612])
- (.leaf [e7_612])
- (.leaf [e7_391]))
- (.leaf [e7_612])
- (.leaf [e7_612])
- (.leaf [e7_391]))
- (.leaf [e7_612])
- (.leaf [e7_612])
- (.leaf [e7_391]))
- (.leaf [e7_612])
- (.leaf [e7_391]))
- (.split (.leaf [e7_612])
- (.leaf [e7_612])
- (.leaf [e7_612])
- (.leaf [e7_612]))
- (.split (.leaf [e7_612])
- (.leaf [e7_391])
- (.leaf [e7_391])
- (.leaf [e7_391])))
+noncomputable def g7x0x3f0 : Tree := (.split (.leaf [e7x612])
+ (.split (.split (.leaf [e7x613, e7x544, e7x614, e7x615, e7x394, e7x616, e7x396, e7x617, e7x618,
+   e7x399, e7x545, e7x426, e7x619, e7x620, e7x621])
+ (.leaf [e7x615, e7x394, e7x616, e7x396, e7x411, e7x618, e7x399, e7x545, e7x426, e7x619, e7x427,
+   e7x622, e7x428, e7x623, e7x620, e7x621, e7x624])
+ (.leaf [e7x613, e7x625, e7x614, e7x615, e7x394, e7x616, e7x396, e7x411, e7x618, e7x399, e7x611,
+   e7x626, e7x426, e7x619])
+ (.leaf [e7x478, e7x544, e7x458, e7x615, e7x394, e7x616, e7x396, e7x617, e7x398, e7x399, e7x545,
+   e7x627, e7x628, e7x619]))
+ (.split (.split (.split (.leaf [e7x544,e7x614,e7x615,e7x394,e7x616,e7x396,e7x629,e7x409])
+ (.leaf [e7x612])
+ (.leaf [e7x612])
+ (.leaf [e7x391]))
+ (.leaf [e7x612])
+ (.leaf [e7x612])
+ (.leaf [e7x391]))
+ (.leaf [e7x612])
+ (.leaf [e7x612])
+ (.leaf [e7x391]))
+ (.leaf [e7x612])
+ (.leaf [e7x391]))
+ (.split (.leaf [e7x612])
+ (.leaf [e7x612])
+ (.leaf [e7x612])
+ (.leaf [e7x612]))
+ (.split (.leaf [e7x612])
+ (.leaf [e7x391])
+ (.leaf [e7x391])
+ (.leaf [e7x391])))
 theorem okg7x0x3f0 : certify 7 ds7 13 false (2, 5, 5) (1, 0, 0) (0, 1, 1) g7x0x3f0 = true := by
   decide +kernel
 /-- Subdivision tree `g7x0x3f1` for the panelg7x0x3 case. -/
 noncomputable def g7x0x3f1 : Tree :=
-  (.split (.split (.leaf [e7_436, e7_630, e7_631, e7_505, e7_632, e7_440, e7_633, e7_465, e7_484,
-    e7_634, e7_635, e7_636, e7_637, e7_580, e7_638])
- (.split (.leaf [e7_436,e7_630,e7_631,e7_505,e7_639,e7_474,e7_632,e7_440])
- (.leaf [e7_436,e7_630,e7_631,e7_505,e7_639,e7_474,e7_632,e7_440])
- (.leaf [e7_436, e7_630, e7_631, e7_505, e7_639, e7_474, e7_632, e7_441, e7_633, e7_640, e7_484,
-   e7_445, e7_641, e7_635])
- (.leaf [e7_436, e7_630, e7_631, e7_505, e7_639, e7_474, e7_440, e7_441, e7_633, e7_642, e7_484,
-   e7_445, e7_641, e7_635]))
- (.leaf [e7_436, e7_631, e7_505, e7_639, e7_632, e7_440, e7_633, e7_465, e7_484, e7_445, e7_635,
-   e7_636, e7_643, e7_644, e7_638])
- (.leaf [e7_630, e7_631, e7_505, e7_474, e7_632, e7_440, e7_633, e7_642, e7_484, e7_445, e7_487,
-   e7_636, e7_645, e7_646, e7_638]))
- (.split (.leaf [e7_436, e7_630, e7_639, e7_474, e7_632, e7_440, e7_441, e7_633, e7_647, e7_445,
-   e7_641, e7_447, e7_463, e7_648, e7_649])
- (.leaf [e7_650])
- (.leaf [e7_449])
- (.leaf [e7_650]))
- (.split (.leaf [e7_436, e7_505, e7_639, e7_651, e7_632, e7_652, e7_633, e7_640, e7_653, e7_445,
-   e7_641, e7_636])
- (.leaf [e7_449])
- (.leaf [e7_449])
- (.leaf [e7_436,e7_630,e7_639,e7_474,e7_632,e7_652,e7_633,e7_465,e7_445,e7_641,e7_447,e7_636]))
- (.split (.leaf [e7_630, e7_631, e7_536, e7_474, e7_440, e7_441, e7_633, e7_642, e7_445, e7_446,
-   e7_487, e7_511])
- (.leaf [e7_650])
- (.leaf [e7_436,e7_630,e7_639,e7_474,e7_440,e7_441,e7_633,e7_465,e7_647,e7_445,e7_446,e7_636])
- (.leaf [e7_650])))
+  (.split (.split (.leaf [e7x436, e7x630, e7x631, e7x505, e7x632, e7x440, e7x633, e7x465, e7x484,
+    e7x634, e7x635, e7x636, e7x637, e7x580, e7x638])
+ (.split (.leaf [e7x436,e7x630,e7x631,e7x505,e7x639,e7x474,e7x632,e7x440])
+ (.leaf [e7x436,e7x630,e7x631,e7x505,e7x639,e7x474,e7x632,e7x440])
+ (.leaf [e7x436, e7x630, e7x631, e7x505, e7x639, e7x474, e7x632, e7x441, e7x633, e7x640, e7x484,
+   e7x445, e7x641, e7x635])
+ (.leaf [e7x436, e7x630, e7x631, e7x505, e7x639, e7x474, e7x440, e7x441, e7x633, e7x642, e7x484,
+   e7x445, e7x641, e7x635]))
+ (.leaf [e7x436, e7x631, e7x505, e7x639, e7x632, e7x440, e7x633, e7x465, e7x484, e7x445, e7x635,
+   e7x636, e7x643, e7x644, e7x638])
+ (.leaf [e7x630, e7x631, e7x505, e7x474, e7x632, e7x440, e7x633, e7x642, e7x484, e7x445, e7x487,
+   e7x636, e7x645, e7x646, e7x638]))
+ (.split (.leaf [e7x436, e7x630, e7x639, e7x474, e7x632, e7x440, e7x441, e7x633, e7x647, e7x445,
+   e7x641, e7x447, e7x463, e7x648, e7x649])
+ (.leaf [e7x650])
+ (.leaf [e7x449])
+ (.leaf [e7x650]))
+ (.split (.leaf [e7x436, e7x505, e7x639, e7x651, e7x632, e7x652, e7x633, e7x640, e7x653, e7x445,
+   e7x641, e7x636])
+ (.leaf [e7x449])
+ (.leaf [e7x449])
+ (.leaf [e7x436,e7x630,e7x639,e7x474,e7x632,e7x652,e7x633,e7x465,e7x445,e7x641,e7x447,e7x636]))
+ (.split (.leaf [e7x630, e7x631, e7x536, e7x474, e7x440, e7x441, e7x633, e7x642, e7x445, e7x446,
+   e7x487, e7x511])
+ (.leaf [e7x650])
+ (.leaf [e7x436,e7x630,e7x639,e7x474,e7x440,e7x441,e7x633,e7x465,e7x647,e7x445,e7x446,e7x636])
+ (.leaf [e7x650])))
 theorem okg7x0x3f1 : certify 7 ds7 13 false (2, 5, 5) (-1, 0, 0) (0, 1, 1) g7x0x3f1 = true := by
   decide +kernel
 /-- Subdivision tree `g7x0x3f2` for the panelg7x0x3 case. -/
-noncomputable def g7x0x3f2 : Tree := (.split (.split (.leaf [e7_612])
- (.leaf [e7_612])
- (.split (.leaf [e7_613, e7_614, e7_654, e7_655, e7_656, e7_618, e7_465, e7_484, e7_634, e7_487,
-   e7_657, e7_658, e7_659, e7_660, e7_661, e7_662, e7_663, e7_664])
- (.leaf [e7_478, e7_614, e7_654, e7_615, e7_655, e7_616, e7_656, e7_617, e7_618, e7_465, e7_484,
-   e7_634, e7_635, e7_660, e7_661])
- (.split (.split (.leaf [e7_478, e7_614, e7_654, e7_615, e7_655, e7_616, e7_656, e7_617, e7_618,
-   e7_640, e7_484, e7_634, e7_487, e7_665])
- (.leaf [e7_449])
- (.leaf [e7_449])
- (.split (.split (.leaf [e7_478, e7_614, e7_654, e7_615, e7_655, e7_616, e7_656, e7_617, e7_618,
-   e7_640, e7_484, e7_634, e7_487, e7_665])
- (.leaf [e7_449])
- (.leaf [e7_449])
- (.leaf [e7_449]))
- (.leaf [e7_449])
- (.leaf [e7_449])
- (.leaf [e7_449])))
- (.leaf [e7_449])
- (.leaf [e7_449])
- (.leaf [e7_449]))
- (.split (.leaf [e7_478, e7_614, e7_654, e7_655, e7_656, e7_618, e7_465, e7_484, e7_634, e7_487,
-   e7_666, e7_665])
- (.split (.leaf [e7_478, e7_614, e7_654, e7_615, e7_655, e7_656, e7_618, e7_465, e7_484, e7_634,
-   e7_487, e7_666, e7_665])
- (.leaf [e7_478, e7_614, e7_654, e7_615, e7_655, e7_616, e7_656, e7_617, e7_618, e7_640, e7_484,
-   e7_634, e7_487, e7_665])
- (.leaf [e7_478, e7_614, e7_654, e7_615, e7_655, e7_616, e7_656, e7_618, e7_640, e7_484, e7_634,
-   e7_487, e7_666, e7_665])
- (.leaf [e7_478, e7_614, e7_654, e7_615, e7_655, e7_656, e7_618, e7_640, e7_484, e7_634, e7_487,
-   e7_667, e7_666, e7_665]))
- (.leaf [e7_478,e7_436,e7_614,e7_654])
- (.leaf [e7_478,e7_436,e7_614,e7_654])))
- (.leaf [e7_478, e7_480, e7_654, e7_655, e7_484, e7_487, e7_668, e7_666, e7_669, e7_670, e7_671,
-   e7_658, e7_672, e7_673, e7_674, e7_660, e7_661, e7_675, e7_676, e7_677, e7_664]))
- (.split (.leaf [e7_612])
- (.leaf [e7_612])
- (.leaf [e7_449])
- (.leaf [e7_449]))
- (.leaf [e7_449])
- (.split (.leaf [e7_436, e7_630, e7_450, e7_451, e7_655, e7_632, e7_440, e7_497, e7_484, e7_634,
-   e7_635, e7_678, e7_548])
- (.split (.leaf [e7_478,e7_436,e7_480,e7_654])
- (.leaf [e7_478,e7_436,e7_480,e7_654])
- (.leaf [e7_436, e7_480, e7_654, e7_505, e7_632, e7_440, e7_497, e7_640, e7_653, e7_634, e7_635,
-   e7_573, e7_679, e7_643, e7_680])
- (.leaf [e7_436, e7_654, e7_631, e7_505, e7_632, e7_440, e7_497, e7_640, e7_484, e7_634, e7_635,
-   e7_415, e7_680, e7_681, e7_682, e7_566]))
- (.leaf [e7_436, e7_631, e7_505, e7_632, e7_440, e7_633, e7_640, e7_484, e7_634, e7_635, e7_636,
-   e7_643, e7_415, e7_644, e7_683, e7_680, e7_638])
- (.leaf [e7_436, e7_630, e7_654, e7_631, e7_505, e7_632, e7_440, e7_633, e7_484, e7_634, e7_635,
-   e7_680, e7_649, e7_681])))
+noncomputable def g7x0x3f2 : Tree := (.split (.split (.leaf [e7x612])
+ (.leaf [e7x612])
+ (.split (.leaf [e7x613, e7x614, e7x654, e7x655, e7x656, e7x618, e7x465, e7x484, e7x634, e7x487,
+   e7x657, e7x658, e7x659, e7x660, e7x661, e7x662, e7x663, e7x664])
+ (.leaf [e7x478, e7x614, e7x654, e7x615, e7x655, e7x616, e7x656, e7x617, e7x618, e7x465, e7x484,
+   e7x634, e7x635, e7x660, e7x661])
+ (.split (.split (.leaf [e7x478, e7x614, e7x654, e7x615, e7x655, e7x616, e7x656, e7x617, e7x618,
+   e7x640, e7x484, e7x634, e7x487, e7x665])
+ (.leaf [e7x449])
+ (.leaf [e7x449])
+ (.split (.split (.leaf [e7x478, e7x614, e7x654, e7x615, e7x655, e7x616, e7x656, e7x617, e7x618,
+   e7x640, e7x484, e7x634, e7x487, e7x665])
+ (.leaf [e7x449])
+ (.leaf [e7x449])
+ (.leaf [e7x449]))
+ (.leaf [e7x449])
+ (.leaf [e7x449])
+ (.leaf [e7x449])))
+ (.leaf [e7x449])
+ (.leaf [e7x449])
+ (.leaf [e7x449]))
+ (.split (.leaf [e7x478, e7x614, e7x654, e7x655, e7x656, e7x618, e7x465, e7x484, e7x634, e7x487,
+   e7x666, e7x665])
+ (.split (.leaf [e7x478, e7x614, e7x654, e7x615, e7x655, e7x656, e7x618, e7x465, e7x484, e7x634,
+   e7x487, e7x666, e7x665])
+ (.leaf [e7x478, e7x614, e7x654, e7x615, e7x655, e7x616, e7x656, e7x617, e7x618, e7x640, e7x484,
+   e7x634, e7x487, e7x665])
+ (.leaf [e7x478, e7x614, e7x654, e7x615, e7x655, e7x616, e7x656, e7x618, e7x640, e7x484, e7x634,
+   e7x487, e7x666, e7x665])
+ (.leaf [e7x478, e7x614, e7x654, e7x615, e7x655, e7x656, e7x618, e7x640, e7x484, e7x634, e7x487,
+   e7x667, e7x666, e7x665]))
+ (.leaf [e7x478,e7x436,e7x614,e7x654])
+ (.leaf [e7x478,e7x436,e7x614,e7x654])))
+ (.leaf [e7x478, e7x480, e7x654, e7x655, e7x484, e7x487, e7x668, e7x666, e7x669, e7x670, e7x671,
+   e7x658, e7x672, e7x673, e7x674, e7x660, e7x661, e7x675, e7x676, e7x677, e7x664]))
+ (.split (.leaf [e7x612])
+ (.leaf [e7x612])
+ (.leaf [e7x449])
+ (.leaf [e7x449]))
+ (.leaf [e7x449])
+ (.split (.leaf [e7x436, e7x630, e7x450, e7x451, e7x655, e7x632, e7x440, e7x497, e7x484, e7x634,
+   e7x635, e7x678, e7x548])
+ (.split (.leaf [e7x478,e7x436,e7x480,e7x654])
+ (.leaf [e7x478,e7x436,e7x480,e7x654])
+ (.leaf [e7x436, e7x480, e7x654, e7x505, e7x632, e7x440, e7x497, e7x640, e7x653, e7x634, e7x635,
+   e7x573, e7x679, e7x643, e7x680])
+ (.leaf [e7x436, e7x654, e7x631, e7x505, e7x632, e7x440, e7x497, e7x640, e7x484, e7x634, e7x635,
+   e7x415, e7x680, e7x681, e7x682, e7x566]))
+ (.leaf [e7x436, e7x631, e7x505, e7x632, e7x440, e7x633, e7x640, e7x484, e7x634, e7x635, e7x636,
+   e7x643, e7x415, e7x644, e7x683, e7x680, e7x638])
+ (.leaf [e7x436, e7x630, e7x654, e7x631, e7x505, e7x632, e7x440, e7x633, e7x484, e7x634, e7x635,
+   e7x680, e7x649, e7x681])))
 theorem okg7x0x3f2 : certify 7 ds7 13 false (2, 5, 5) (0, 1, 0) (1, 0, 1) g7x0x3f2 = true := by
   decide +kernel
 /-- Subdivision tree `g7x0x3f3` for the panelg7x0x3 case. -/
-noncomputable def g7x0x3f3 : Tree := (.split (.leaf [e7_391])
- (.split (.leaf [e7_391])
- (.leaf [e7_391])
- (.leaf [e7_650])
- (.leaf [e7_391]))
- (.leaf [e7_650])
- (.split (.leaf [e7_650])
- (.leaf [e7_650])
- (.leaf [e7_650])
- (.leaf [e7_650])))
+noncomputable def g7x0x3f3 : Tree := (.split (.leaf [e7x391])
+ (.split (.leaf [e7x391])
+ (.leaf [e7x391])
+ (.leaf [e7x650])
+ (.leaf [e7x391]))
+ (.leaf [e7x650])
+ (.split (.leaf [e7x650])
+ (.leaf [e7x650])
+ (.leaf [e7x650])
+ (.leaf [e7x650])))
 theorem okg7x0x3f3 : certify 7 ds7 13 false (2, 5, 5) (0, -1, 0) (1, 0, 1) g7x0x3f3 = true := by
   decide +kernel
 /-- Subdivision tree `g7x0x3f4` for the panelg7x0x3 case. -/
-noncomputable def g7x0x3f4 : Tree := (.split (.split (.leaf [e7_391])
- (.leaf [e7_391])
- (.leaf [e7_613, e7_684, e7_450, e7_451, e7_484, e7_487, e7_471, e7_685, e7_566, e7_686, e7_687,
-   e7_688, e7_689, e7_690, e7_490, e7_691, e7_692, e7_693, e7_694, e7_695, e7_696])
- (.split (.leaf [e7_613, e7_544, e7_450, e7_451, e7_482, e7_497, e7_484, e7_545, e7_487, e7_636,
-   e7_686, e7_697, e7_690, e7_698, e7_692, e7_699, e7_694, e7_695])
- (.leaf [e7_613, e7_544, e7_450, e7_451, e7_394, e7_396, e7_482, e7_497, e7_484, e7_545, e7_426,
-   e7_487, e7_636, e7_690, e7_692])
- (.split (.leaf [e7_613, e7_544, e7_450, e7_451, e7_482, e7_497, e7_484, e7_545, e7_487, e7_636,
-   e7_509, e7_566])
- (.split (.leaf [e7_613, e7_544, e7_450, e7_451, e7_394, e7_482, e7_497, e7_484, e7_545, e7_487,
-   e7_636, e7_509, e7_566])
- (.leaf [e7_613, e7_544, e7_450, e7_451, e7_394, e7_396, e7_482, e7_497, e7_484, e7_545, e7_426,
-   e7_487, e7_511, e7_509])
- (.leaf [e7_613, e7_544, e7_450, e7_451, e7_394, e7_482, e7_497, e7_484, e7_545, e7_487, e7_511,
-   e7_581, e7_509, e7_566])
- (.leaf [e7_613, e7_544, e7_450, e7_451, e7_394, e7_396, e7_482, e7_497, e7_484, e7_545, e7_487,
-   e7_511, e7_509, e7_566]))
- (.leaf [e7_613,e7_544,e7_630,e7_450])
- (.leaf [e7_613,e7_544,e7_630,e7_450]))
- (.split (.split (.leaf [e7_613, e7_544, e7_450, e7_451, e7_394, e7_396, e7_482, e7_497, e7_484,
-   e7_545, e7_426, e7_487, e7_511, e7_509])
- (.leaf [e7_650])
- (.split (.split (.leaf [e7_613, e7_544, e7_450, e7_451, e7_394, e7_396, e7_482, e7_497, e7_484,
-   e7_545, e7_426, e7_487, e7_511, e7_509])
- (.leaf [e7_650])
- (.leaf [e7_650])
- (.leaf [e7_650]))
- (.leaf [e7_650])
- (.leaf [e7_650])
- (.leaf [e7_650]))
- (.leaf [e7_650]))
- (.leaf [e7_650])
- (.leaf [e7_650])
- (.leaf [e7_650]))))
- (.split (.leaf [e7_391])
- (.leaf [e7_391])
- (.leaf [e7_650])
- (.leaf [e7_650]))
- (.split (.leaf [e7_436, e7_630, e7_450, e7_451, e7_655, e7_632, e7_440, e7_497, e7_484, e7_634,
-   e7_635, e7_678, e7_548])
- (.split (.leaf [e7_613,e7_684,e7_630,e7_450])
- (.leaf [e7_613,e7_684,e7_630,e7_450])
- (.leaf [e7_630, e7_450, e7_631, e7_505, e7_632, e7_440, e7_497, e7_484, e7_634, e7_487, e7_511,
-   e7_700, e7_680, e7_681, e7_666, e7_701])
- (.leaf [e7_684, e7_630, e7_450, e7_631, e7_632, e7_440, e7_497, e7_642, e7_484, e7_634, e7_487,
-   e7_511, e7_606, e7_645, e7_681]))
- (.leaf [e7_436, e7_630, e7_450, e7_631, e7_505, e7_632, e7_440, e7_497, e7_484, e7_634, e7_635,
-   e7_680, e7_649, e7_681])
- (.leaf [e7_630, e7_631, e7_505, e7_632, e7_440, e7_497, e7_642, e7_484, e7_634, e7_487, e7_511,
-   e7_645, e7_646, e7_700, e7_702, e7_703, e7_704]))
- (.leaf [e7_650]))
+noncomputable def g7x0x3f4 : Tree := (.split (.split (.leaf [e7x391])
+ (.leaf [e7x391])
+ (.leaf [e7x613, e7x684, e7x450, e7x451, e7x484, e7x487, e7x471, e7x685, e7x566, e7x686, e7x687,
+   e7x688, e7x689, e7x690, e7x490, e7x691, e7x692, e7x693, e7x694, e7x695, e7x696])
+ (.split (.leaf [e7x613, e7x544, e7x450, e7x451, e7x482, e7x497, e7x484, e7x545, e7x487, e7x636,
+   e7x686, e7x697, e7x690, e7x698, e7x692, e7x699, e7x694, e7x695])
+ (.leaf [e7x613, e7x544, e7x450, e7x451, e7x394, e7x396, e7x482, e7x497, e7x484, e7x545, e7x426,
+   e7x487, e7x636, e7x690, e7x692])
+ (.split (.leaf [e7x613, e7x544, e7x450, e7x451, e7x482, e7x497, e7x484, e7x545, e7x487, e7x636,
+   e7x509, e7x566])
+ (.split (.leaf [e7x613, e7x544, e7x450, e7x451, e7x394, e7x482, e7x497, e7x484, e7x545, e7x487,
+   e7x636, e7x509, e7x566])
+ (.leaf [e7x613, e7x544, e7x450, e7x451, e7x394, e7x396, e7x482, e7x497, e7x484, e7x545, e7x426,
+   e7x487, e7x511, e7x509])
+ (.leaf [e7x613, e7x544, e7x450, e7x451, e7x394, e7x482, e7x497, e7x484, e7x545, e7x487, e7x511,
+   e7x581, e7x509, e7x566])
+ (.leaf [e7x613, e7x544, e7x450, e7x451, e7x394, e7x396, e7x482, e7x497, e7x484, e7x545, e7x487,
+   e7x511, e7x509, e7x566]))
+ (.leaf [e7x613,e7x544,e7x630,e7x450])
+ (.leaf [e7x613,e7x544,e7x630,e7x450]))
+ (.split (.split (.leaf [e7x613, e7x544, e7x450, e7x451, e7x394, e7x396, e7x482, e7x497, e7x484,
+   e7x545, e7x426, e7x487, e7x511, e7x509])
+ (.leaf [e7x650])
+ (.split (.split (.leaf [e7x613, e7x544, e7x450, e7x451, e7x394, e7x396, e7x482, e7x497, e7x484,
+   e7x545, e7x426, e7x487, e7x511, e7x509])
+ (.leaf [e7x650])
+ (.leaf [e7x650])
+ (.leaf [e7x650]))
+ (.leaf [e7x650])
+ (.leaf [e7x650])
+ (.leaf [e7x650]))
+ (.leaf [e7x650]))
+ (.leaf [e7x650])
+ (.leaf [e7x650])
+ (.leaf [e7x650]))))
+ (.split (.leaf [e7x391])
+ (.leaf [e7x391])
+ (.leaf [e7x650])
+ (.leaf [e7x650]))
+ (.split (.leaf [e7x436, e7x630, e7x450, e7x451, e7x655, e7x632, e7x440, e7x497, e7x484, e7x634,
+   e7x635, e7x678, e7x548])
+ (.split (.leaf [e7x613,e7x684,e7x630,e7x450])
+ (.leaf [e7x613,e7x684,e7x630,e7x450])
+ (.leaf [e7x630, e7x450, e7x631, e7x505, e7x632, e7x440, e7x497, e7x484, e7x634, e7x487, e7x511,
+   e7x700, e7x680, e7x681, e7x666, e7x701])
+ (.leaf [e7x684, e7x630, e7x450, e7x631, e7x632, e7x440, e7x497, e7x642, e7x484, e7x634, e7x487,
+   e7x511, e7x606, e7x645, e7x681]))
+ (.leaf [e7x436, e7x630, e7x450, e7x631, e7x505, e7x632, e7x440, e7x497, e7x484, e7x634, e7x635,
+   e7x680, e7x649, e7x681])
+ (.leaf [e7x630, e7x631, e7x505, e7x632, e7x440, e7x497, e7x642, e7x484, e7x634, e7x487, e7x511,
+   e7x645, e7x646, e7x700, e7x702, e7x703, e7x704]))
+ (.leaf [e7x650]))
 theorem okg7x0x3f4 : certify 7 ds7 13 false (2, 5, 5) (0, 0, 1) (1, 1, 0) g7x0x3f4 = true := by
   decide +kernel
 /-- Subdivision tree `g7x0x3f5` for the panelg7x0x3 case. -/
-noncomputable def g7x0x3f5 : Tree := (.split (.leaf [e7_612])
- (.split (.leaf [e7_612])
- (.leaf [e7_612])
- (.leaf [e7_612])
- (.leaf [e7_449]))
- (.split (.leaf [e7_449])
- (.leaf [e7_449])
- (.leaf [e7_449])
- (.leaf [e7_449]))
- (.leaf [e7_449]))
+noncomputable def g7x0x3f5 : Tree := (.split (.leaf [e7x612])
+ (.split (.leaf [e7x612])
+ (.leaf [e7x612])
+ (.leaf [e7x612])
+ (.leaf [e7x449]))
+ (.split (.leaf [e7x449])
+ (.leaf [e7x449])
+ (.leaf [e7x449])
+ (.leaf [e7x449]))
+ (.leaf [e7x449]))
 theorem okg7x0x3f5 : certify 7 ds7 13 false (2, 5, 5) (0, 0, -1) (1, 1, 0) g7x0x3f5 = true := by
   decide +kernel
 end Sun273568.Panels

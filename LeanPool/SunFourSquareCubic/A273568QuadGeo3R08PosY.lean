@@ -155,7 +155,7 @@ noncomputable def certificateQuadGeo3R08PosYMask4 : Nat := sunMask% [
 noncomputable def certificateQuadGeo3R08PosYMask5 : Nat := sunMask% [
   "g24/dfffdd9fff9dg16/bg30/dg43/eg37/eg21/eeg142/bg22/bffdg23/cg21/ag164/dg21/bfbbg26/bf",
   "fbffffffffdffbg14/bg34/bbg17/bfffffffffbg11/bfbg27/dfdfcg19/bg31/dfefffffffbbfefbffdg3",
-"7/affbg28/bbg29/afefbfffffffbg11/effeg20/dg20/edg28/edg31/cg16/dfffdffffffdg54/eg27/quadGeo3R08PosY_c9",
+"7/affbg28/bbg29/afefbfffffffbg11/effeg20/dg20/edg28/edg31/cg16/dfffdffffffdg54/eg27/c9",
   "g14/bffbg26/bffbfbbg18/eg16/bg141/dffffffdg48/ddg22/cg173/bfeg38/eag31/ag25/bfffffbfbf",
   "eg16/effffffffaffffbffffffbffffbg136/abg16/eg12/bg16/bfffeeag12/bffeg20/bg36/efffbbfff",
   "fffffbg17/efffffffffeg13/bg48/effcfffffddfff9bbg10/eefffffffff9ffffffaafefbg19/cfffbg3",
@@ -1025,8 +1025,8 @@ private noncomputable def c8 : List Nat :=
 private theorem eq8 : m4 ||| fastAccum 7395 maskTab 15 pool (4, 0, 4) (1, 8, 3) (1, 0, 1) c8 = m8
   := by decide +kernel
 private theorem sp8 : fastSparse 18 30 m8 maskTab R08.flagTab = true := by decide +kernel
-/-- Ordered certificate data `quadGeo3R08PosY_c9` for the quad geo3r08pos y case. -/
-noncomputable def quadGeo3R08PosY_c9 : List Nat :=
+/-- Ordered certificate data `quadGeo3R08PosYC9` for the quad geo3r08pos y case. -/
+noncomputable def quadGeo3R08PosYC9 : List Nat :=
   [25267, 28294, 74523, 32213, 75779, 25354, 32245, 94354, 58966, 69930, 115851, 25370, 28307,
     32289, 58979, 20169, 25334, 123723, 25519, 69957, 75862, 20480, 76661, 286, 28357, 345, 49482,
     38856, 26031, 59170, 20541, 129818, 102382, 36512, 80405, 407, 77108, 95703, 50743, 153979,
@@ -1055,7 +1055,7 @@ noncomputable def quadGeo3R08PosY_c9 : List Nat :=
     67651, 67682, 136911, 211563, 307185, 57432, 44306, 136496, 311959, 251211, 68143, 290593,
     130858, 297335, 256420, 136534, 305745, 202155, 135758, 127231, 119578, 210356, 68527]
 private theorem eq9 : m1 ||| fastAccum 7395 maskTab 15 pool (4, 0, 4) (1, 4, 3) (1, 0, 1)
-  quadGeo3R08PosY_c9 = m9
+  quadGeo3R08PosYC9 = m9
   := by decide +kernel
 private noncomputable def c10 : List Nat :=
   [74544, 35161, 51, 8293, 184931, 25438, 8260, 144391, 275742, 31675, 189179, 39493, 203160,

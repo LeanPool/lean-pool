@@ -189,7 +189,7 @@ noncomputable def certificateQuadGeo1R05PosZMask12 : Nat := sunMask% [
   "ffffcff4f6cbf0fa83f0ffabf2f2fffffffff6feabf9faa3f1f793f5ff93f0ff83f0f2cff0f69bf1ffe7ff",
   "ff97f1ff8ff3faf7f7f7f7f7ff6ff6f6ffffff23f2f703f0f2g12/abf9f803f0f433f7f303f1f0ffffff8f",
   "f8f893f1f9ffffff57f9ff0bf3f013f1f14fffff4ef4f442f0f0f2f0f10bf0f2ffffffc6f4f42af1f002f4",
-"f413f5f1cafff80af4f0aff1f0dff5f566f6f637f7ff0af3f013f1f146f5ff6ef7f642f1f843f5f1g12/quadGeo1R05PosZ_c6",
+"f413f5f1cafff80af4f0aff1f0dff5f566f6f637f7ff0af3f013f1f146f5ff6ef7f642f1f843f5f1g12/c6",
   "f5f422f1f0faf3ff13f7f103f1f802f1f00ff1f0f3f3f366f5f417f1ff4ef7f413f1f1c7f5ff4ffcf452f0",
   "f006f0ff8bf8faffffffc6fff622f1f002f0f513fff3ffffff02f8f00ff0f293f5f176f4f5fffffffaf7f0",
   "g108/17fff1dffdffdff5f55ff1f117f1f193f5f7fffffffffdfd33f1f113fff757f5f5fbf1ff13fff11ff",
@@ -906,15 +906,15 @@ private noncomputable def c5 : List Nat :=
 private theorem eq5 : m4 ||| fastAccum 4845 maskTab 14 pool (2, 5, 5) (3, 7, 8) (1, 1, 0) c5 = m5
   := by decide +kernel
 private theorem sp5 : fastSparse 18 20 m5 maskTab R05.flagTab = true := by decide +kernel
-/-- Ordered certificate data `quadGeo1R05PosZ_c6` for the quad geo1r05pos z case. -/
-noncomputable def quadGeo1R05PosZ_c6 : List Nat :=
+/-- Ordered certificate data `quadGeo1R05PosZC6` for the quad geo1r05pos z case. -/
+noncomputable def quadGeo1R05PosZC6 : List Nat :=
   [60427, 150011, 126843, 22416, 50808, 46124, 5785, 72182, 39297, 142, 33829, 19514, 76557,
     19542, 62858, 39100, 168419, 2479, 38835, 110339, 19881, 32018, 159393, 9112, 2585, 68552,
     164883, 20885, 13871, 97567, 49366, 49686, 80234, 176049, 7427, 72619, 130567, 213389, 206257,
     112036, 68009, 155792, 163167, 66530, 48095, 86844, 40949, 75079, 144634, 181091, 24910,
     48894, 65161, 113483, 213152, 84816]
 private theorem eq6 : m4 ||| fastAccum 4845 maskTab 14 pool (2, 5, 5) (3, 5, 8) (1, 1, 0)
-  quadGeo1R05PosZ_c6 = m6
+  quadGeo1R05PosZC6 = m6
   := by decide +kernel
 private theorem sp6 : fastSparse 18 20 m6 maskTab R05.flagTab = true := by decide +kernel
 private noncomputable def c7 : List Nat :=
