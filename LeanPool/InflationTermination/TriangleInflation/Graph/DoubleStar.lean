@@ -99,7 +99,7 @@ theorem pushforward_comp_gRelabel {β : Type*} [DecidableEq β] {Δ : GAssign Γ
 at every vertex, the copy `π_e r` of each incident source `e`.  For `π = 1` these are the `t`
 diagonal rows. -/
 def gTwist (π : Γ.Edge → Equiv.Perm (Fin t)) (ω : GAssign Γ t) : Fin t → (Γ.V → Bool) :=
-  fun r v => ω ⟨v, fun e => π e.1 r⟩
+  fun r v => ω ⟨v, fun e => π e.val r⟩
 
 theorem gTwist_eq_readDiag (π : Γ.Edge → Equiv.Perm (Fin t)) (ω : GAssign Γ t) :
     gTwist π ω = readDiag (gRelabel π ω) := rfl
@@ -152,9 +152,9 @@ in the twisted row `r`, exactly what it reads in the diagonal row `s`. -/
 theorem gTwist_apply_eq_readDiag {π : Γ.Edge → Equiv.Perm (Fin t)} {ω : GAssign Γ t}
     {r s : Fin t} {v : Γ.V} (h : ∀ e ∈ Γ.inc v, π e r = s) :
     gTwist π ω r v = readDiag ω s v := by
-  have hf : (fun e : Γ.inc v => π e.1 r) = (fun _ : Γ.inc v => s) := by
-    funext e; exact h e.1 e.2
-  change ω ⟨v, fun e => π e.1 r⟩ = ω ⟨v, fun _ => s⟩
+  have hf : (fun e : Γ.inc v => π e.val r) = (fun _ : Γ.inc v => s) := by
+    funext e; exact h e.val e.property
+  change ω ⟨v, fun e => π e.val r⟩ = ω ⟨v, fun _ => s⟩
   rw [hf]
 
 /-- **The two-row identity at order two.**  Twisting by `π` and reading the two rows gives a
@@ -463,13 +463,13 @@ theorem gCompatible_of_localDecoder {A : Type} [Fintype A] [Inhabited A]
   · funext w
     change (∑ z : Γ.Edge → A, (∏ e : Γ.Edge, ν e (z e)) *
       ∏ v : Γ.V, respMass
-        (if dec (fun e => if h : e ∈ Γ.inc v then (fun e' : Γ.inc v => z e'.1) ⟨e, h⟩
+        (if dec (fun e => if h : e ∈ Γ.inc v then (fun e' : Γ.inc v => z e'.val) ⟨e, h⟩
           else default) v then 0 else 1) (w v)) = P w
     rw [← hP]
     simp only [pushforward]
     refine Finset.sum_congr rfl fun z _ => ?_
     have hdec : ∀ v : Γ.V,
-        dec (fun e => if h : e ∈ Γ.inc v then (fun e' : Γ.inc v => z e'.1) ⟨e, h⟩ else default) v
+        dec (fun e => if h : e ∈ Γ.inc v then (fun e' : Γ.inc v => z e'.val) ⟨e, h⟩ else default) v
           = dec z v := by
       intro v
       refine hloc _ _ v fun e he => ?_
@@ -1089,9 +1089,9 @@ end DSStruct
 /-- A vertex's twisted reading depends on the relabelling only through its incident sources. -/
 theorem gTwist_congr {π π' : Γ.Edge → Equiv.Perm (Fin t)} {ω : GAssign Γ t} {r : Fin t}
     {v : Γ.V} (h : ∀ e ∈ Γ.inc v, π e = π' e) : gTwist π ω r v = gTwist π' ω r v := by
-  have hf : (fun e : Γ.inc v => π e.1 r) = (fun e : Γ.inc v => π' e.1 r) := by
-    funext e; rw [h e.1 e.2]
-  change ω ⟨v, fun e => π e.1 r⟩ = ω ⟨v, fun e => π' e.1 r⟩
+  have hf : (fun e : Γ.inc v => π e.val r) = (fun e : Γ.inc v => π' e.val r) := by
+    funext e; rw [h e.val e.property]
+  change ω ⟨v, fun e => π e.val r⟩ = ω ⟨v, fun e => π' e.val r⟩
   rw [hf]
 
 namespace DSStruct

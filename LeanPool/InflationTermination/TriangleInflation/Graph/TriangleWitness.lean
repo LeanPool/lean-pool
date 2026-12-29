@@ -492,7 +492,7 @@ theorem triGamma_injectable (t : ℕ) (q : ℝ) (hq : 0 ≤ q) :
     intro u hu
     rw [Finset.mem_image] at hu
     obtain ⟨v, -, rfl⟩ := hu
-    exact hsub v.2
+    exact hsub v.property
   have himg : ∀ ω : Assign t,
       walsh U (restrictAssign S ω) = ∏ u ∈ U.image Subtype.val, sgn (ω u) := by
     intro ω
@@ -548,7 +548,7 @@ theorem triGamma_ancestral (t : ℕ) (q : ℝ) (hq : 0 ≤ q) :
     intro m u hu
     rw [hW, Finset.mem_image] at hu
     obtain ⟨v, -, rfl⟩ := hu
-    exact v.2
+    exact v.property
   -- the character of `U` read on the copied observations
   have hchar : ∀ ω : Assign t,
       walsh U (sigmaFun (fun m => (↥(S m) : Type)) (fun m => restrictAssign (S m) ω))
