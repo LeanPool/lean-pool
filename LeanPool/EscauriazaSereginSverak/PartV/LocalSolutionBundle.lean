@@ -73,16 +73,12 @@ private theorem pvLocal_split_slice_bound
 /-- The Duhamel fixed point of `prop:pv-local-solution` is a finite-energy weak
 solution with the canonical pressure. The `L³` bound of the datum enters only
 through the construction of the fixed point and is not used here. -/
-theorem pvLocal_canonical_bundle {a : Vec3 → Vec3} (ha : IsInJ a)
-    {σ : ℝ} (hσ : 0 < σ) {U : ParabolicPoint → Vec3}
-    (hU5 : MemLp U (ENNReal.ofReal 5)
-      (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 σ))))
-    (hU4 : MemLp U (ENNReal.ofReal 4)
-      (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 σ))))
-    (hfix : ∀ z : ParabolicPoint, z.2 ≠ 0 → U z = pvLocalMap a σ U z)
-    (hinit : ∀ x : Vec3, U (x, 0) = a x) :
-    ∃ DU : ParabolicPoint → Fin 3 → Vec3,
-      IsSerrinWeakSolution σ a U DU (pvSlabPressure σ U) := by
+theorem pvLocal_canonical_bundle {a : Vec3 → Vec3} (ha : IsInJ a) {σ : ℝ} (hσ : 0 < σ) {U :
+    ParabolicPoint → Vec3} (hU5 : MemLp U (ENNReal.ofReal 5) (volume.restrict (spaceTimeSet
+    (Set.univ : Set Vec3) (Ioo 0 σ)))) (hU4 : MemLp U (ENNReal.ofReal 4) (volume.restrict
+    (spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 σ)))) (hfix : ∀ z : ParabolicPoint, z.2 ≠ 0 → U z =
+    pvLocalMap a σ U z) (hinit : ∀ x : Vec3, U (x, 0) = a x) : ∃ DU : ParabolicPoint → Fin 3 →
+    Vec3, IsSerrinWeakSolution σ a U DU (pvSlabPressure σ U) := by
   set Q : Set ParabolicPoint := spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 σ) with hQdef
   have hQm : MeasurableSet Q := MeasurableSet.univ.prod measurableSet_Ioo
   set G := pvSlabForce σ U with hGdef
@@ -101,8 +97,7 @@ theorem pvLocal_canonical_bundle {a : Vec3 → Vec3} (ha : IsInJ a)
   obtain ⟨hh2, hDh2⟩ := heatOrbit_memLp_two_slab ha hσ
   -- the fixed point splits
   have hUeq (z : ParabolicPoint) (hz : z.2 ≠ 0) : U z = heatOrbit a z + Z z := hfix z hz
-  have hUQ (z : ParabolicPoint) (hz : z ∈ Q) : U z = heatOrbit a z + Z z :=
-    hUeq z hz.2.1.ne'
+  have hUQ (z : ParabolicPoint) (hz : z ∈ Q) : U z = heatOrbit a z + Z z := hUeq z hz.2.1.ne'
   have hU2 : MemLp U 2 (volume.restrict Q) := MemLp.ae_eq
     ((ae_restrict_mem hQm).mono fun z hz => (hUQ z hz).symm) (hh2.add hZ2)
   have hDZ2 : MemLp (fun z => fun i j => DZ i j z) 2 (volume.restrict Q) :=
@@ -110,8 +105,7 @@ theorem pvLocal_canonical_bundle {a : Vec3 → Vec3} (ha : IsInJ a)
   let DU : ParabolicPoint → Fin 3 → Vec3 := fun z i j =>
     spatialDeriv (fun y => heatOrbit a (y, z.2) i) j z.1 + DZ i j z
   have hDU2 : MemLp DU 2 (volume.restrict Q) := hDh2.add hDZ2
-  refine ⟨DU,
-    { pos := hσ
+  refine ⟨DU, { pos := hσ
       datum := ha.1
       meas_u := hU2.aestronglyMeasurable
       meas_Du := hDU2.aestronglyMeasurable
@@ -140,12 +134,10 @@ theorem pvLocal_canonical_bundle {a : Vec3 → Vec3} (ha : IsInJ a)
       rw [hUeq (x, s) hs.1.ne']
       rfl
     rw [e1]
-    exact hasWeakGradientOn_univ_add
-      (heatOrbit_slice_continuous ha.1 hs.1 i).locallyIntegrable
-      ((memLp_pi_iff.1 hZs.1 i).locallyIntegrable (by norm_num))
-      (fun j => heatOrbit_slice_grad_locallyIntegrable ha.1 hs.1 i j)
-      (fun j => (hDZs (i, j)).locallyIntegrable (by norm_num))
-      (heatOrbit_hasWeakGradientOn ha hs.1 i) (hgrad i)
+    exact hasWeakGradientOn_univ_add (heatOrbit_slice_continuous ha.1 hs.1 i).locallyIntegrable
+      ((memLp_pi_iff.1 hZs.1 i).locallyIntegrable (by norm_num)) (fun j =>
+      heatOrbit_slice_grad_locallyIntegrable ha.1 hs.1 i j) (fun j => (hDZs (i,
+      j)).locallyIntegrable (by norm_num)) (heatOrbit_hasWeakGradientOn ha hs.1 i) (hgrad i)
   · -- divergence free
     filter_upwards [hZdiv, hZslice, ae_restrict_mem measurableSet_Ioo] with s hZd hZs hs
     intro ψ
@@ -189,8 +181,7 @@ theorem pvLocal_canonical_bundle {a : Vec3 → Vec3} (ha : IsInJ a)
     have hZi (i : Fin 3) : MemLp (fun z => Z z i) 2 (volume.restrict Q) := memLp_pi_iff.1 hZ2 i
     have hAint : Integrable (fun z : ParabolicPoint =>
         (-(∑ i : Fin 3, heatOrbit a z i * timePartial (fun y => φ y i) z)) +
-          ∑ i : Fin 3, ∑ j : Fin 3,
-            spatialDeriv (fun y => heatOrbit a (y, z.2) i) j z.1 *
+          ∑ i : Fin 3, ∑ j : Fin 3, spatialDeriv (fun y => heatOrbit a (y, z.2) i) j z.1 *
               spatialPartial (fun y => φ y i) j z) (volume.restrict Q) :=
       (integrable_finsetSum _ fun i _ => (hhi i).integrable_mul (hT i).1).neg.add
         (integrable_finsetSum _ fun i _ => integrable_finsetSum _ fun j _ =>
@@ -203,15 +194,13 @@ theorem pvLocal_canonical_bundle {a : Vec3 → Vec3} (ha : IsInJ a)
         (integrable_finsetSum _ fun j _ => (hDZ i j).integrable_mul ((hT i).2 j))).add
         (integrable_finsetSum _ fun j _ => ((hG2 i j).restrict _).integrable_mul ((hT i).2 j))
     have hpt : EqOn (fun z : ParabolicPoint =>
-        (-(∑ i : Fin 3, U z i * timePartial (fun y => φ y i) z))
-          - ∑ i : Fin 3, ∑ j : Fin 3, U z i * U z j * spatialPartial (fun y => φ y i) j z
-          + ∑ i : Fin 3, ∑ j : Fin 3, DU z i j * spatialPartial (fun y => φ y i) j z
-          - pvSlabPressure σ U z * ∑ i : Fin 3, spatialPartial (fun y => φ y i) i z
-          - ∑ i : Fin 3, ((0 : ParabolicPoint → Vec3) z i) * φ z i)
+        (-(∑ i : Fin 3, U z i * timePartial (fun y => φ y i) z)) - ∑ i : Fin 3, ∑ j : Fin 3, U z i
+          * U z j * spatialPartial (fun y => φ y i) j z + ∑ i : Fin 3, ∑ j : Fin 3, DU z i j *
+          spatialPartial (fun y => φ y i) j z - pvSlabPressure σ U z * ∑ i : Fin 3, spatialPartial
+          (fun y => φ y i) i z - ∑ i : Fin 3, ((0 : ParabolicPoint → Vec3) z i) * φ z i)
         (fun z : ParabolicPoint =>
           ((-(∑ i : Fin 3, heatOrbit a z i * timePartial (fun y => φ y i) z)) +
-            ∑ i : Fin 3, ∑ j : Fin 3,
-              spatialDeriv (fun y => heatOrbit a (y, z.2) i) j z.1 *
+            ∑ i : Fin 3, ∑ j : Fin 3, spatialDeriv (fun y => heatOrbit a (y, z.2) i) j z.1 *
                 spatialPartial (fun y => φ y i) j z) +
           ∑ i : Fin 3, (-(Z z i * timePartial (fun y => φ y i) z) +
             ∑ j : Fin 3, DZ i j z * spatialPartial (fun y => φ y i) j z +
@@ -243,8 +232,7 @@ theorem pvLocal_canonical_bundle {a : Vec3 → Vec3} (ha : IsInJ a)
     have hψi (i : Fin 3) : Continuous (fun x => ψ x i) := (continuous_apply i).comp hψ.continuous
     have hψic (i : Fin 3) : HasCompactSupport (fun x => ψ x i) :=
       hψc.comp_left (g := fun v : Vec3 => v i) rfl
-    have hsplit (t : ℝ) (ht : t ∈ Ioc 0 σ) :
-        ∫ x : Vec3, ∑ i : Fin 3, U (x, t) i * ψ x i =
+    have hsplit (t : ℝ) (ht : t ∈ Ioc 0 σ) : ∫ x : Vec3, ∑ i : Fin 3, U (x, t) i * ψ x i =
           (∫ x : Vec3, ∑ i : Fin 3, heatOrbit a (x, t) i * ψ x i) +
             ∫ x : Vec3, ∑ i : Fin 3, Z (x, t) i * ψ x i := by
       have hhi : Integrable (fun x => ∑ i : Fin 3, heatOrbit a (x, t) i * ψ x i) :=

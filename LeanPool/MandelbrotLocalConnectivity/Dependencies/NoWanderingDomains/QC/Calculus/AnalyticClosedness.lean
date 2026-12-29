@@ -434,18 +434,14 @@ converges (null-Lagrangian structure), so the tested directional bound
 `∫ φ‖∂_α‖² ≤ K∫ φ·J` survives to the limit; the variational inequality lemma converts
 the tested bounds into pointwise ones, and a countable dense set of directions plus
 continuity in `α` gives all directions simultaneously almost everywhere. -/
-theorem ae_norm_dzbar_le_of_tendsto_weakGradient {fₙ : ℕ → ℂ → ℂ} {g u v : ℂ → ℂ}
-    {K : ℝ}
-    (hfK : ∀ n, IsQCGeometric (fₙ n) K)
-    (hconv : TendstoLocallyUniformly fₙ g Filter.atTop)
-    (hgcont : Continuous g)
-    (hgdiff : ∀ᵐ z, DifferentiableAt ℝ g z) (hgW12 : MemW12loc g)
+theorem ae_norm_dzbar_le_of_tendsto_weakGradient {fₙ : ℕ → ℂ → ℂ} {g u v : ℂ → ℂ} {K : ℝ}
+    (hfK : ∀ n, IsQCGeometric (fₙ n) K) (hconv : TendstoLocallyUniformly fₙ g Filter.atTop)
+    (hgcont : Continuous g) (hgdiff : ∀ᵐ z, DifferentiableAt ℝ g z) (hgW12 : MemW12loc g)
     (hWG : HasWeakGradient u v g Set.univ)
     (hu2 : MemLpLocOn u 2 Set.univ) (hv2 : MemLpLocOn v 2 Set.univ)
     (hwx : TendstoWeaklyL2Loc (fun n => partialX (fₙ n)) u)
     (hwy : TendstoWeaklyL2Loc (fun n => partialY (fₙ n)) v)
-    (hM : ∀ R : ℝ, ∃ M : ℝ, ∀ n,
-      (∫ z in Metric.closedBall 0 R, ‖partialX (fₙ n) z‖ ^ 2) ≤ M ∧
+    (hM : ∀ R : ℝ, ∃ M : ℝ, ∀ n, (∫ z in Metric.closedBall 0 R, ‖partialX (fₙ n) z‖ ^ 2) ≤ M ∧
       (∫ z in Metric.closedBall 0 R, ‖partialY (fₙ n) z‖ ^ 2) ≤ M) :
     ∀ᵐ z, ‖u z + Complex.I * v z‖ ≤ (K - 1) / (K + 1) * ‖u z - Complex.I * v z‖ := by
   classical
@@ -478,8 +474,7 @@ theorem ae_norm_dzbar_le_of_tendsto_weakGradient {fₙ : ℕ → ℂ → ℂ} {g
     -- `L²_loc` membership of the directional combinations, sequence and limit.
     have hWmem : MemLpLocOn (fun z => Real.cos α • u z + Real.sin α • v z) 2 Set.univ := by
       intro T hT hTc
-      exact ((hu2 T hT hTc).const_smul (Real.cos α)).add
-        ((hv2 T hT hTc).const_smul (Real.sin α))
+      exact ((hu2 T hT hTc).const_smul (Real.cos α)).add ((hv2 T hT hTc).const_smul (Real.sin α))
     have hWnmem : ∀ n, MemLpLocOn
         (fun z => Real.cos α • partialX (fₙ n) z + Real.sin α • partialY (fₙ n) z)
         2 Set.univ := by
@@ -504,8 +499,7 @@ theorem ae_norm_dzbar_le_of_tendsto_weakGradient {fₙ : ℕ → ℂ → ℂ} {g
       simpa [jacobianWeak_def] using! h1.sub h2
     -- Integrability of the squared directional combination of the limit on compacta.
     have hWsqOn : ∀ T : Set ℂ, IsCompact T →
-        Integrable (fun z => ‖Real.cos α • u z + Real.sin α • v z‖ ^ 2)
-          (volume.restrict T) := by
+        Integrable (fun z => ‖Real.cos α • u z + Real.sin α • v z‖ ^ 2) (volume.restrict T) := by
       intro T hTc
       have := (hWmem T (Set.subset_univ T) hTc).norm.integrable_sq
       simpa using this
@@ -523,8 +517,7 @@ theorem ae_norm_dzbar_le_of_tendsto_weakGradient {fₙ : ℕ → ℂ → ℂ} {g
           Integrable (fun z => F z * φ z) volume := by
         intro F hF
         have hbdd : Integrable (fun z => φ z * F z) (volume.restrict (tsupport φ)) :=
-          hF.bdd_mul hφ.continuous.aestronglyMeasurable.restrict
-            (Filter.Eventually.of_forall hCφ)
+          hF.bdd_mul hφ.continuous.aestronglyMeasurable.restrict (Filter.Eventually.of_forall hCφ)
         have hsupp : Function.support (fun z => F z * φ z) ⊆ tsupport φ := by
           intro z hz
           by_contra hzS
@@ -533,8 +526,7 @@ theorem ae_norm_dzbar_le_of_tendsto_weakGradient {fₙ : ℕ → ℂ → ℂ} {g
         exact hbdd.congr (Filter.Eventually.of_forall fun z => mul_comm _ _)
       -- (a) The pointwise a.e. directional bound for each `n`, from the or-zero
       -- dilatation bound: the direction vector has norm `1`.
-      have hptn : ∀ n, ∀ᵐ z,
-          ‖Real.cos α • partialX (fₙ n) z + Real.sin α • partialY (fₙ n) z‖ ^ 2
+      have hptn : ∀ n, ∀ᵐ z, ‖Real.cos α • partialX (fₙ n) z + Real.sin α • partialY (fₙ n) z‖ ^ 2
             ≤ K * jacobianWeak (partialX (fₙ n)) (partialY (fₙ n)) z := by
         intro n
         filter_upwards [hfdiff n, hdil n] with z hzd hzdil
@@ -563,8 +555,7 @@ theorem ae_norm_dzbar_le_of_tendsto_weakGradient {fₙ : ℕ → ℂ → ℂ} {g
         exact hsq.trans hb
       -- (b) The tested inequality for each `n`.
       have htestn : ∀ n,
-          (∫ z, ‖Real.cos α • partialX (fₙ n) z + Real.sin α • partialY (fₙ n) z‖ ^ 2
-            * φ z)
+          (∫ z, ‖Real.cos α • partialX (fₙ n) z + Real.sin α • partialY (fₙ n) z‖ ^ 2 * φ z)
           ≤ K * ∫ z, jacobianWeak (partialX (fₙ n)) (partialY (fₙ n)) z * φ z := by
         intro n
         have hjwn : Integrable
@@ -577,8 +568,7 @@ theorem ae_norm_dzbar_le_of_tendsto_weakGradient {fₙ : ℕ → ℂ → ℂ} {g
           · exact Filter.Eventually.of_forall fun z =>
               mul_nonneg (by positivity) (hφ0 z)
           · filter_upwards [hptn n] with z hz
-            calc ‖Real.cos α • partialX (fₙ n) z + Real.sin α • partialY (fₙ n) z‖ ^ 2
-                  * φ z
+            calc ‖Real.cos α • partialX (fₙ n) z + Real.sin α • partialY (fₙ n) z‖ ^ 2 * φ z
                 ≤ (K * jacobianWeak (partialX (fₙ n)) (partialY (fₙ n)) z) * φ z :=
                   mul_le_mul_of_nonneg_right hz (hφ0 z)
               _ = K * (jacobianWeak (partialX (fₙ n)) (partialY (fₙ n)) z * φ z) := by
@@ -588,8 +578,7 @@ theorem ae_norm_dzbar_le_of_tendsto_weakGradient {fₙ : ℕ → ℂ → ℂ} {g
       have hWweak : TendstoWeaklyL2Loc
           (fun n z => Real.cos α • partialX (fₙ n) z + Real.sin α • partialY (fₙ n) z)
           (fun z => Real.cos α • u z + Real.sin α • v z) :=
-        TendstoWeaklyL2Loc.smul_add_smul hwx hwy hgnx hgny hu2 hv2
-          (Real.cos α) (Real.sin α)
+        TendstoWeaklyL2Loc.smul_add_smul hwx hwy hgnx hgny hu2 hv2 (Real.cos α) (Real.sin α)
       have hlsc := le_liminf_integral_normSq_smul_of_compactSupport hWweak hWmem hWnmem
         hφ.continuous.measurable hφ0 hφle hSc
         (fun z hz => image_eq_zero_of_notMem_tsupport hz)
@@ -631,8 +620,7 @@ theorem ae_norm_dzbar_le_of_tendsto_weakGradient {fₙ : ℕ → ℂ → ℂ} {g
           hjconvK.isCoboundedUnder_ge
         exact h1.trans_eq hjconvK.liminf_eq
       -- (f) Split the tested difference and conclude.
-      have hWsqφ : Integrable
-          (fun z => ‖Real.cos α • u z + Real.sin α • v z‖ ^ 2 * φ z) volume :=
+      have hWsqφ : Integrable (fun z => ‖Real.cos α • u z + Real.sin α • v z‖ ^ 2 * φ z) volume :=
         hmulφ _ (hWsqOn (tsupport φ) hSc)
       have hjwφ : Integrable (fun z => jacobianWeak u v z * φ z) volume :=
         hmulφ _ (hjwOn u v hu2 hv2 (tsupport φ) hSc)
@@ -645,8 +633,7 @@ theorem ae_norm_dzbar_le_of_tendsto_weakGradient {fₙ : ℕ → ℂ → ℂ} {g
       rw [hsplit, integral_const_mul]
       linarith [hfin]
     -- The variational inequality lemma converts the tested bounds into pointwise ones.
-    have hFloc : LocallyIntegrable
-        (fun z => ‖Real.cos α • u z + Real.sin α • v z‖ ^ 2
+    have hFloc : LocallyIntegrable (fun z => ‖Real.cos α • u z + Real.sin α • v z‖ ^ 2
           - K * jacobianWeak u v z) := by
       rw [locallyIntegrable_iff]
       intro T hTc

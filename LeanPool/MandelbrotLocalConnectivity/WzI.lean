@@ -236,36 +236,30 @@ private lemma trace_sector {G ν : ℂ → ℂ} {g : ℝ → ℂ} {N : Set ℂ}
 /-- **The index.** `kk`: the curve in the strip at the time 0, `w`: its part over `(u, v)` in the
 strip at the time 1; `N₀`, `N₁`: the points of these strips near the far island; `Q`: the times in
 `(v, 1)` at which the curve is in the far island. -/
-theorem index (LS : La c SS qS hS ΛS) (LF : La c FF qF hF ΛF) (LI : La c II qI hI ΛI)
-    (hSF : SS ⊆ FF) (hSI : SS ⊆ II) (R : Rg2 c SS z z' θ₁ θ₂) (P0 : Pl qF hF G₀ h μ₀ β₀ 1)
-    (P1 : Pl qI hI G₁ h μ₁ β₁ k₁) (hk₁ : 2 ≤ k₁)
-    (n0 : IsPreconnected N₀) (n0' : N₀ ⊆ S h) (n0W : MapsTo G₀ N₀ (Rgn c SS z' z (θ₂ - 1) θ₁))
-        (n1 : IsPreconnected N₁) (n1' : N₁ ⊆ S h) (n1W : MapsTo G₁ N₁ (Rgn c SS z' z (θ₂ - 1) θ₁))
-    (c0 : ContinuousOn g₀ (Ioo 0 1)) (c0' : MapsTo g₀ (Ioo 0 1) (S h)) (c0W : ∀ y ∈ Ioo (0 : ℝ) 1,
-        G₀ (g₀ y) ∈ Rgn c SS z' z (θ₂ - 1) θ₁ ∨ ∃ s > 0, G₀ (g₀ y) = Rb c θ₁ s) (c0s : Tendsto g₀
-        (𝓝[>] 0) (𝓝 (a₀ : ℂ))) (c0N : ∃ y ∈ Ioo (0 : ℝ) 1, g₀ y ∈ N₀)
-    (c1 : ContinuousOn g₁ (Ioo 0 1)) (c1' : MapsTo g₁ (Ioo 0 1) (S h)) (c1W : ∀ y ∈ Ioo (0 : ℝ) 1,
-        G₁ (g₁ y) ∈ Rgn c SS z' z (θ₂ - 1) θ₁ ∨ ∃ s > 0, G₁ (g₁ y) = Rb c θ₁ s) (c1s : Tendsto g₁
-        (𝓝[>] 0) (𝓝 (a₀ : ℂ))) (c1N : ∃ y ∈ Ioo (0 : ℝ) 1, g₁ y ∈ N₁)
-    (st : ∀ m : ℝ, ∀ j : ℤ, (Tendsto (ΛI θ₁) (𝓝[>] 0) (𝓝 (m : ℂ)) ∨ Tendsto (ΛI θ₂) (𝓝[>] 0)
-        (𝓝 (m : ℂ))) → β₁ a₀ ≠ m + j)
-    (hk : ContinuousOn kk (Ioo 0 1)) (hk' : MapsTo kk (Ioo 0 1) (S h)) (hks : Tendsto kk (𝓝[>] 0)
-        (𝓝 (ξ₀ : ℂ))) (hkN : ∀ᶠ y in 𝓝[<] (1 : ℝ), kk y ∈ N₀)
-    (u0 : 0 ≤ u) (uv : u < v) (v1 : v ≤ 1) (hw : ContinuousOn w (Ioo u v)) (hw' : MapsTo w (Ioo u
-        v) (S h)) (hws : Tendsto w (𝓝[>] u) (𝓝 (ξ : ℂ))) (hwN : ∀ᶠ y in 𝓝[<] v, w y ∈ N₁)
-        (hwk : ∀ y ∈ Ioo u v, G₁ (w y) = G₀ (kk y))
-    (hQc : ∀ s ∈ Ioo (0 : ℝ) 1, s ∈ closure Q → s ∈ Q) (hQW : ∀ y ∈ Q, y ∈ Ioo (0 : ℝ)
-        1 ∧ G₀ (kk y) ∈ Rgn c SS z' z (θ₂ - 1) θ₁) (hv : v < 1 → v ∈ Q)
-    (hR : ∀ y ∈ Ioo v 1, y ∉ Q → ∃ r r', y ∈ Ioo r r' ∧ v ≤ r ∧ r' ≤ 1 ∧ r ∈ Q ∧ (r' < 1 → r' ∈ Q)
-        ∧ Disjoint (Ioo r r') Q ∧ ∃ w' : ℝ → ℂ, ContinuousOn w' (Ioo r r') ∧ MapsTo w' (Ioo r r')
-        (S h) ∧ (∀ t ∈ Ioo r r', G₁ (w' t) = G₀ (kk t)) ∧
-      (∀ᶠ t in 𝓝[>] r, w' t ∈ N₁) ∧ ∀ᶠ t in 𝓝[<] r', w' t ∈ N₁)
-    (hξ : |ξ - ξ₀| ≤ 1) (hξ₀ : a₀ + 5 ≤ ξ₀ ∨ ξ₀ ≤ a₀ - 5) :
-    ∃ H : ℝ → ℂ, ContinuousOn H (Ioo 0 1) ∧ MapsTo H (Ioo 0 1) (S hS) ∧ (∀ y ∈ Ioo (0 : ℝ) 1,
-        qS (H y) = G₀ (kk y)) ∧ ∃ n : ℤ,
-      ((∀ᶠ y in 𝓝[>] (0 : ℝ), H y ∈ Rt hS ΛS (θ₁ + n)) ∧ ∀ᶠ y in 𝓝[>] u, H y ∈ Lf hS ΛS (θ₂ + n))
-          ∨ ((∀ᶠ y in 𝓝[>] (0 : ℝ), H y ∈ Lf hS ΛS (θ₂ + n)) ∧ ∀ᶠ y in 𝓝[>] u, H y ∈ Rt hS ΛS (θ₁
-          + n)) := by
+theorem index (LS : La c SS qS hS ΛS) (LF : La c FF qF hF ΛF) (LI : La c II qI hI ΛI) (hSF : SS ⊆
+    FF) (hSI : SS ⊆ II) (R : Rg2 c SS z z' θ₁ θ₂) (P0 : Pl qF hF G₀ h μ₀ β₀ 1) (P1 : Pl qI hI G₁ h
+    μ₁ β₁ k₁) (hk₁ : 2 ≤ k₁) (n0 : IsPreconnected N₀) (n0' : N₀ ⊆ S h) (n0W : MapsTo G₀ N₀ (Rgn c
+    SS z' z (θ₂ - 1) θ₁)) (n1 : IsPreconnected N₁) (n1' : N₁ ⊆ S h) (n1W : MapsTo G₁ N₁ (Rgn c SS
+    z' z (θ₂ - 1) θ₁)) (c0 : ContinuousOn g₀ (Ioo 0 1)) (c0' : MapsTo g₀ (Ioo 0 1) (S h)) (c0W : ∀
+    y ∈ Ioo (0 : ℝ) 1, G₀ (g₀ y) ∈ Rgn c SS z' z (θ₂ - 1) θ₁ ∨ ∃ s > 0, G₀ (g₀ y) = Rb c θ₁ s)
+    (c0s : Tendsto g₀ (𝓝[>] 0) (𝓝 (a₀ : ℂ))) (c0N : ∃ y ∈ Ioo (0 : ℝ) 1, g₀ y ∈ N₀) (c1 :
+    ContinuousOn g₁ (Ioo 0 1)) (c1' : MapsTo g₁ (Ioo 0 1) (S h)) (c1W : ∀ y ∈ Ioo (0 : ℝ) 1, G₁
+    (g₁ y) ∈ Rgn c SS z' z (θ₂ - 1) θ₁ ∨ ∃ s > 0, G₁ (g₁ y) = Rb c θ₁ s) (c1s : Tendsto g₁ (𝓝[>]
+    0) (𝓝 (a₀ : ℂ))) (c1N : ∃ y ∈ Ioo (0 : ℝ) 1, g₁ y ∈ N₁) (st : ∀ m : ℝ, ∀ j : ℤ, (Tendsto (ΛI
+    θ₁) (𝓝[>] 0) (𝓝 (m : ℂ)) ∨ Tendsto (ΛI θ₂) (𝓝[>] 0) (𝓝 (m : ℂ))) → β₁ a₀ ≠ m + j) (hk :
+    ContinuousOn kk (Ioo 0 1)) (hk' : MapsTo kk (Ioo 0 1) (S h)) (hks : Tendsto kk (𝓝[>] 0) (𝓝 (ξ₀
+    : ℂ))) (hkN : ∀ᶠ y in 𝓝[<] (1 : ℝ), kk y ∈ N₀) (u0 : 0 ≤ u) (uv : u < v) (v1 : v ≤ 1) (hw :
+    ContinuousOn w (Ioo u v)) (hw' : MapsTo w (Ioo u v) (S h)) (hws : Tendsto w (𝓝[>] u) (𝓝 (ξ :
+    ℂ))) (hwN : ∀ᶠ y in 𝓝[<] v, w y ∈ N₁) (hwk : ∀ y ∈ Ioo u v, G₁ (w y) = G₀ (kk y)) (hQc : ∀ s ∈
+    Ioo (0 : ℝ) 1, s ∈ closure Q → s ∈ Q) (hQW : ∀ y ∈ Q, y ∈ Ioo (0 : ℝ) 1 ∧ G₀ (kk y) ∈ Rgn c SS
+    z' z (θ₂ - 1) θ₁) (hv : v < 1 → v ∈ Q) (hR : ∀ y ∈ Ioo v 1, y ∉ Q → ∃ r r', y ∈ Ioo r r' ∧ v ≤
+    r ∧ r' ≤ 1 ∧ r ∈ Q ∧ (r' < 1 → r' ∈ Q) ∧ Disjoint (Ioo r r') Q ∧ ∃ w' : ℝ → ℂ, ContinuousOn w'
+    (Ioo r r') ∧ MapsTo w' (Ioo r r') (S h) ∧ (∀ t ∈ Ioo r r', G₁ (w' t) = G₀ (kk t)) ∧ (∀ᶠ t in
+    𝓝[>] r, w' t ∈ N₁) ∧ ∀ᶠ t in 𝓝[<] r', w' t ∈ N₁) (hξ : |ξ - ξ₀| ≤ 1) (hξ₀ : a₀ + 5 ≤ ξ₀ ∨ ξ₀ ≤
+    a₀ - 5) : ∃ H : ℝ → ℂ, ContinuousOn H (Ioo 0 1) ∧ MapsTo H (Ioo 0 1) (S hS) ∧ (∀ y ∈ Ioo (0 :
+    ℝ) 1, qS (H y) = G₀ (kk y)) ∧ ∃ n : ℤ, ((∀ᶠ y in 𝓝[>] (0 : ℝ), H y ∈ Rt hS ΛS (θ₁ + n)) ∧ ∀ᶠ y
+    in 𝓝[>] u, H y ∈ Lf hS ΛS (θ₂ + n)) ∨ ((∀ᶠ y in 𝓝[>] (0 : ℝ), H y ∈ Lf hS ΛS (θ₂ + n)) ∧ ∀ᶠ y
+    in 𝓝[>] u, H y ∈ Rt hS ΛS (θ₁ + n)) := by
   have R' := outer R
   obtain ⟨μF, f1, f2, f3, f4, f5, f6, f7⟩ := side_mono LF LS hSF
   obtain ⟨μI, i1, i2, i3, i4, i5, i6, i7⟩ := side_mono LI LS hSI

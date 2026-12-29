@@ -2974,12 +2974,10 @@ private lemma iterate_bound_of_return_bound {c : ℂ} {p : ℕ} [NeZero p] (B : 
 
 /-- **Proposition 7.1, the case `L → ∞`**, from Proposition 5.2. -/
 theorem prop_7_1_unbounded (h52 : Prop52) {δ : ℝ} (hδ : 0 < δ) (c : ℕ → ℂ) (p : ℕ → ℕ) [∀ n,
-    NeZero (p n)]
-    (B : ∀ n, Cycle (c n) (p n)) (hp : ∀ n, 2 ≤ p n) (hb : ∀ n, ‖(B n).b 0‖ = (B n).rad)
-    (hm1 : ∀ n, 1 / 2 ≤ ‖(B n).mult‖) (hm2 : ∀ n, δ ≤ ‖(B n).mult - 1‖) {ξ : ℂ} (hξ1 : ‖ξ‖ = 1)
-    (hμ : Tendsto (fun n => (B n).mult) atTop (𝓝 ξ)) (hL : Tendsto (fun n => (B n).ratio)
-        atTop atTop)
-    (hinv : ∀ n, (B n).dmult = 0) : False := by
+    NeZero (p n)] (B : ∀ n, Cycle (c n) (p n)) (hp : ∀ n, 2 ≤ p n) (hb : ∀ n, ‖(B n).b 0‖ = (B
+    n).rad) (hm1 : ∀ n, 1 / 2 ≤ ‖(B n).mult‖) (hm2 : ∀ n, δ ≤ ‖(B n).mult - 1‖) {ξ : ℂ} (hξ1 : ‖ξ‖
+    = 1) (hμ : Tendsto (fun n => (B n).mult) atTop (𝓝 ξ)) (hL : Tendsto (fun n => (B n).ratio)
+    atTop atTop) (hinv : ∀ n, (B n).dmult = 0) : False := by
   have hξ : ξ ≠ 1 := ne_one_of_limit hμ hδ hm2
   have hξ0 : ξ ≠ 0 := norm_ne_zero_iff.1 (by rw [hξ1]; exact one_ne_zero)
   have hB0 : ∀ n, (B n).mult ≠ 0 := fun n => norm_ne_zero_iff.1 (by linarith [hm1 n])
@@ -2993,13 +2991,11 @@ theorem prop_7_1_unbounded (h52 : Prop52) {δ : ℝ} (hδ : 0 < δ) (c : ℕ →
       (∀ P : ℕ → Prop, (∀ b, n₀ ≤ b → P (φ b)) → ∀ n, P (σ n)) ∧
       ∀ P : ℕ → Prop, (∀ᶠ n in atTop, P (φ n)) → ∀ᶠ n in atTop, P (σ n) :=
     ⟨fun n => φ (n + n₀), fun _ => rfl, hφ.tendsto_atTop.comp (tendsto_add_atTop_nat n₀),
-      fun P h n => h _ (by omega),
-      fun P h => (tendsto_add_atTop_nat n₀).eventually h⟩
+      fun P h n => h _ (by omega), fun P h => (tendsto_add_atTop_nat n₀).eventually h⟩
   have hu : ∀ n i, 0 < (B n).unit i := fun n i => (B n).unit_pos (hB0 n) i
-  have Hall := hσ2 (fun n => ((∀ i j, i ≠ j →
-      Disjoint (ball ((B n).b i) (4 * (B n).unit i)) (ball ((B n).b j) (4 * (B n).unit j))) ∧
-        ∀ i, ∀ w ∈ ball (0 : ℂ) 1, ‖(B n).ret i w‖ ≤ M) ∧
-      ((∀ i : ℕ, 1 ≤ i → i < p n → |‖crit (c n) i - (B n).b i‖ / (B n).unit i - 1| < 1 / 10) ∧
+  have Hall := hσ2 (fun n => ((∀ i j, i ≠ j → Disjoint (ball ((B n).b i) (4 * (B n).unit i)) (ball
+      ((B n).b j) (4 * (B n).unit j))) ∧ ∀ i, ∀ w ∈ ball (0 : ℂ) 1, ‖(B n).ret i w‖ ≤ M) ∧ ((∀ i :
+      ℕ, 1 ≤ i → i < p n → |‖crit (c n) i - (B n).b i‖ / (B n).unit i - 1| < 1 / 10) ∧
           |‖crit (c n) (p n) - (B n).b 0‖ / (B n).rad - 1 / 2| < 1 / 10) ∧
         ∀ i, ∀ k ≤ p n, ∃ G : ℂ → ℂ, DifferentiableOn ℂ G (ball ((B n).b i) (ρ * (B n).unit i)) ∧
           (∀ z ∈ ball ((B n).b i) (ρ * (B n).unit i), (f (c n))^[k] (G z) = z) ∧
@@ -3039,8 +3035,7 @@ theorem prop_7_1_unbounded (h52 : Prop52) {δ : ℝ} (hδ : 0 < δ) (c : ℕ →
   obtain ⟨φ₂, hφ₂, N, hN, E, hEc, hEd, hEconv, -, Qs, hmQ, hdQ, h0Q, hlQ, hdich⟩ := Levin.limit D
     (α := fun n => (l n : ℂ)) (γ := fun n => (B (σ n)).b (j (σ n))) hl0 (h := 1) (C :=
         16 * M / (1 ^ 2 * δ)) one_pos
-    (fun n => j (σ n)) (fun n => rfl) (fun n => rfl) (fun n i => norm_one.le)
-    (fun n i => by
+    (fun n => j (σ n)) (fun n => rfl) (fun n => rfl) (fun n i => norm_one.le) (fun n i => by
       rw [hln]
       have h1 := (B (σ n)).a_bound hδ one_pos (hu _ i) (hm1 _) (hm2 _) i (hM0 n i)
       refine le_trans ?_ h1
@@ -3091,12 +3086,10 @@ theorem prop_7_1_unbounded (h52 : Prop52) {δ : ℝ} (hδ : 0 < δ) (c : ℕ →
     obtain ⟨ψ, hψ, hψ'⟩ := locally_uniform_subsequence_of_hyperfilter hg
     exact hc2 (fun n => j (φ n)) (s ∘ ψ) (hs.comp hψ) g hψ'
   -- the inverse branch at `0`
-  have hG : ∀ n, ∀ k ≤ p (σ n), ∃ G : ℂ → ℂ,
-      DifferentiableOn ℂ G (ball ((B (σ n)).b (j (σ n))) (ρ * l n)) ∧
-      (∀ z ∈ ball ((B (σ n)).b (j (σ n))) (ρ * l n), (f (c (σ n)))^[k] (G z) = z) ∧
-      G ((B (σ n)).b (j (σ n))) = (B (σ n)).b (j (σ n) - k) ∧
-      MapsTo G (ball ((B (σ n)).b (j (σ n))) (ρ * l n)) (ball ((B (σ n)).b (j (σ n) - k))
-          ((B (σ n)).unit (j (σ n) - k))) :=
+  have hG : ∀ n, ∀ k ≤ p (σ n), ∃ G : ℂ → ℂ, DifferentiableOn ℂ G (ball ((B (σ n)).b (j (σ n))) (ρ
+      * l n)) ∧ (∀ z ∈ ball ((B (σ n)).b (j (σ n))) (ρ * l n), (f (c (σ n)))^[k] (G z) = z) ∧ G
+      ((B (σ n)).b (j (σ n))) = (B (σ n)).b (j (σ n) - k) ∧ MapsTo G (ball ((B (σ n)).b (j (σ n)))
+      (ρ * l n)) (ball ((B (σ n)).b (j (σ n) - k)) ((B (σ n)).unit (j (σ n) - k))) :=
     fun n k hk => by
       obtain ⟨G, g1, g2, g3, -, g5⟩ := (Hall n).2.2 (j (σ n)) k hk
       exact ⟨G, g1, g2, g3, g5⟩

@@ -97,7 +97,7 @@ theorem exists_mem_orderOf_dvd {Λ : Type*} [Fintype Λ] (G : Subgroup (Perm Λ)
     | succ k ih =>
       intro i
       rw [pow_succ, pow_succ, Perm.mul_apply, Perm.mul_apply, key, ih]
-  refine ⟨g, g.2, orderOf_dvd_of_pow_eq_one (Equiv.ext fun i => ?_)⟩
+  refine ⟨g, g.property, orderOf_dvd_of_pow_eq_one (Equiv.ext fun i => ?_)⟩
   have := hpow (orderOf (g : Perm Λ)) i
   rw [pow_orderOf_eq_one, Perm.one_apply] at this
   exact (e.injective this).symm

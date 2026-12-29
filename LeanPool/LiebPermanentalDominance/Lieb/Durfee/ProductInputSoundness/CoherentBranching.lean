@@ -2252,10 +2252,9 @@ private theorem branchLift_weightProj {t N d : ℕ} (ht : t ≤ N) (m : Fin d �
     branchLift ht (weightProj (d := d) m) = weightProj (d := d + 1) (Fin.snoc m (N - t)) := by
   ext F G
   simp only [branchLift, Matrix.smul_apply, Matrix.sum_apply, smul_eq_mul]
-  have hmul : ∀ π : Perm (Fin N),
-      (permTensorMat (d := d + 1) π * liftCoh ht (weightProj (d := d) m) *
-        permTensorMat (d := d + 1) π⁻¹) F G =
-      liftCoh ht (weightProj (d := d) m) (F ∘ ⇑π) (G ∘ ⇑π) := fun π => by
+  have hmul : ∀ π : Perm (Fin N), (permTensorMat (d := d + 1) π * liftCoh ht (weightProj (d := d)
+      m) * permTensorMat (d := d + 1) π⁻¹) F G = liftCoh ht (weightProj (d := d) m) (F ∘ ⇑π) (G ∘
+      ⇑π) := fun π => by
     simp only [Matrix.mul_apply, permTensorMat_apply, ite_mul, one_mul, zero_mul, mul_ite, mul_one,
       mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
     rw [Finset.sum_eq_single (G ∘ ⇑π)]
@@ -2270,8 +2269,7 @@ private theorem branchLift_weightProj {t N d : ℕ} (ht : t ≤ N) (m : Fin d �
   by_cases hFG : F = G
   · subst hFG
     rw [ite_eq_left rfl]
-    have hterm : ∀ π : Perm (Fin N),
-        liftCoh ht (weightProj (d := d) m) (F ∘ ⇑π) (F ∘ ⇑π) =
+    have hterm : ∀ π : Perm (Fin N), liftCoh ht (weightProj (d := d) m) (F ∘ ⇑π) (F ∘ ⇑π) =
           if (∀ i : Fin t, (F (π (blockEquiv ht (Sum.inl i)))).1 < d) ∧
              (∀ j : Fin (N - t), F (π (blockEquiv ht (Sum.inr j))) = Fin.last d) ∧
              fillContent F = Fin.snoc m (N - t) then 1 else 0 := by
@@ -2282,10 +2280,8 @@ private theorem branchLift_weightProj {t N d : ℕ} (ht : t ≤ N) (m : Fin d �
           (∀ j : Fin (N - t), F (π (blockEquiv ht (Sum.inr j))) = Fin.last d)
       · rw [dite_eq_left hcond, dite_eq_left hcond]
         have hfc : fillContent (fun i : Fin t => (⟨(F (π (blockEquiv ht (Sum.inl i)))).1,
-          hcond.1 i⟩ : Fin d)) = m ↔
-            fillContent F = Fin.snoc m (N - t) := by
-          have hval : ∀ v : Fin (d + 1),
-              fillContent F v = Fin.snoc (α := fun _ => ℕ)
+          hcond.1 i⟩ : Fin d)) = m ↔ fillContent F = Fin.snoc m (N - t) := by
+          have hval : ∀ v : Fin (d + 1), fillContent F v = Fin.snoc (α := fun _ => ℕ)
                 (fillContent (fun i : Fin t => (⟨(F (π (blockEquiv ht (Sum.inl i)))).1,
                   hcond.1 i⟩ : Fin d)))
                 (N - t) v := by
@@ -2425,8 +2421,7 @@ private theorem branchLift_weightProj {t N d : ℕ} (ht : t ≤ N) (m : Fin d �
         mul_one, inv_mul_cancel₀ (Nat.cast_ne_zero.2 (Nat.mul_pos (Nat.factorial_pos _)
           (Nat.factorial_pos _)).ne')]
     · rw [ite_eq_right hF]
-      have h0 : ∑ π : Perm (Fin N),
-          (if (∀ i : Fin t, (F (π (blockEquiv ht (Sum.inl i)))).1 < d) ∧
+      have h0 : ∑ π : Perm (Fin N), (if (∀ i : Fin t, (F (π (blockEquiv ht (Sum.inl i)))).1 < d) ∧
               (∀ j : Fin (N - t), F (π (blockEquiv ht (Sum.inr j))) = Fin.last d) ∧
               fillContent F = Fin.snoc m (N - t) then (1 : ℂ) else 0) = 0 :=
         Finset.sum_eq_zero fun π _ => by simp [hF]
@@ -8729,11 +8724,7 @@ private theorem invert_coherent_branch_coefficients :
         · intro h; exact absurd (Finset.mem_powerset.2 (Subset.refl T)) h
 
 open scoped Classical ComplexOrder in
-private theorem coherent_eigenWeight_eq :
-    ∀ {s : ℕ},
-    ∀ {n : ℕ},
-    ∀ {k : ℕ},
-    ∀ (hks : k ≤ s),
+private theorem coherent_eigenWeight_eq : ∀ {s : ℕ}, ∀ {n : ℕ}, ∀ {k : ℕ}, ∀ (hks : k ≤ s),
     ∀ (hkq : k ≤ n + 2),
     ∀ (γ : Nat.Partition s),
     ∀ (μc : Nat.Partition (s * (n + 1))),
@@ -8750,8 +8741,7 @@ private theorem coherent_eigenWeight_eq :
             YoungDiagram.ofPartition η = removeDiag (YoungDiagram.ofPartition γ) R →
           let A_R := centralProj (d := n + 2) γ *
             branchLift (d := n + 1) (Nat.sub_le s R.card) (centralProj (d := n + 1) η)
-          ∑ F : Fin s → Fin (n + 2),
-            markedPtQuad k hks hkq μJ P (A_R *ᵥ Pi.single F 1)
+          ∑ F : Fin s → Fin (n + 2), markedPtQuad k hks hkq μJ P (A_R *ᵥ Pi.single F 1)
               (Pi.single (fun _ : Fin (n + 2) => Fin.last (n + 1)) 1) =
             rhsVal R * Matrix.trace A_R),
     let q := n + 2
@@ -8760,12 +8750,10 @@ private theorem coherent_eigenWeight_eq :
     ∀ (hdual_card : ∀ (X : Finset (ℕ × ℕ)), IsLegalRemoval γd X →
           (dualStripDiag γd s q X).card = s * (n + 1) + q),
     let dualPart (X : Finset (ℕ × ℕ)) (hX : IsLegalRemoval γd X) : Nat.Partition (s * (n + 1) +
-      q) :=
-        (dualStripDiag γd s q X).toPartition (hdual_card X hX)
+      q) := (dualStripDiag γd s q X).toPartition (hdual_card X hX)
     ∀ (cQ : (s * (n + 1) + (n + 2)).Partition → ℂ),
     ∀ (_hcQ_single : ∀ (u : (Fin s → Fin q) → ℂ), centralProj (d := q) γ *ᵥ u = u →
-          ∀ (w' : (Fin q → Fin q) → ℂ), IsSymT w' →
-            markedPtQuad k hks hkq μJ P u w' =
+          ∀ (w' : (Fin q → Fin q) → ℂ), IsSymT w' → markedPtQuad k hks hkq μJ P u w' =
               ∑ ν : Nat.Partition (s * (n + 1) + q), cQ ν * eigenW (dualTN u) w' μc ν),
     let wy : (Fin q → Fin q) → ℂ := Pi.single (fun _ : Fin q => Fin.last (n + 1)) 1
     ∀ (_hwy_sym : IsSymT wy),
@@ -8827,8 +8815,7 @@ private theorem coherent_eigenWeight_eq :
       omega
     exact mul_ne_zero (div_ne_zero (spechtChar_one_ne_zero' γ) (spechtChar_one_ne_zero' η))
       (trace_centralProj_ne_zero η hηcol)
-  have hsum_F : ∀ F : Fin s → Fin q,
-      markedPtQuad k hks hkq μJ P (A_R *ᵥ Pi.single F 1) wy =
+  have hsum_F : ∀ F : Fin s → Fin q, markedPtQuad k hks hkq μJ P (A_R *ᵥ Pi.single F 1) wy =
         (∑ S ∈ R.powerset, ((cohMatC q q R S : ℚ) : ℂ) * cQ' S) *
           (star (dualTN (A_R *ᵥ Pi.single F 1)) ⬝ᵥ dualTN (A_R *ᵥ Pi.single F 1)) := by
     intro F

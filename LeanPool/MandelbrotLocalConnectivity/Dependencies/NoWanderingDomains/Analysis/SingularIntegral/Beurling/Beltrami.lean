@@ -810,32 +810,21 @@ cutoff-commutator remainder `R = f·(∂Barχ − μ·∂χ)` compactly supporte
 `μ ∈ L∞`; with a merely measurable `μ` it can fail to be integrable. We therefore
 keep the (always available) finiteness hypothesis `hμfin : eLpNormEssSup μ volume ≠ ⊤`.
 *Dependency:* `dz_aeeq_beurling_dzbar_of_compactW12`, the weak Leibniz rule. -/
-theorem dz_cutoff_eq_beurling_repr {f gx gy : ℂ → ℂ}
-    (hfcont : Continuous f)
-    (hfLp : MemLpLocOn f (2 : ℝ≥0∞) Set.univ)
-    (hgx : HasWeakDirDeriv 1 gx f Set.univ) (hgy : HasWeakDirDeriv Complex.I gy f Set.univ)
-    (hgxLp : MemLpLocOn gx (2 : ℝ≥0∞) Set.univ) (hgyLp : MemLpLocOn gy (2 : ℝ≥0∞) Set.univ)
-    {μ : ℂ → ℂ} (hμmeas : Measurable μ) (hμfin : eLpNormEssSup μ volume ≠ ⊤)
-    (hbel : ∀ᵐ z, (1 / 2 : ℂ) * (gx z + Complex.I * gy z)
-      = μ z * ((1 / 2 : ℂ) * (gx z - Complex.I * gy z)))
-    {χ : ℂ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχc : HasCompactSupport χ) :
-    ∃ (F Gx Gy h R : ℂ → ℂ),
-      HasCompactSupport F ∧ MemLp F 2 volume ∧ MemLp Gx 2 volume ∧ MemLp Gy 2 volume ∧
-      HasWeakDirDeriv 1 Gx F Set.univ ∧ HasWeakDirDeriv Complex.I Gy F Set.univ ∧
-      (∀ z, (fun z => (1 / 2 : ℂ) *
-          ((χ z • gx z + ((fderiv ℝ χ z) 1) • f z)
-            - Complex.I * (χ z • gy z + ((fderiv ℝ χ z) Complex.I) • f z))) z
-        = (1 / 2 : ℂ) * (Gx z - Complex.I * Gy z)) ∧
-      MemLp h 2 volume ∧ MemLp h 3 volume ∧
-      MemLp (fun z => (1 / 2 : ℂ) *
-        ((χ z • gx z + ((fderiv ℝ χ z) 1) • f z)
-          - Complex.I * (χ z • gy z + ((fderiv ℝ χ z) Complex.I) • f z))) 2 volume ∧
-      (fun z => (1 / 2 : ℂ) *
-        ((χ z • gx z + ((fderiv ℝ χ z) 1) • f z)
-          - Complex.I * (χ z • gy z + ((fderiv ℝ χ z) Complex.I) • f z))) =ᵐ[volume]
-        h + beurling (fun z => μ z * ((1 / 2 : ℂ) *
-          ((χ z • gx z + ((fderiv ℝ χ z) 1) • f z)
-            - Complex.I * (χ z • gy z + ((fderiv ℝ χ z) Complex.I) • f z)))) ∧
+theorem dz_cutoff_eq_beurling_repr {f gx gy : ℂ → ℂ} (hfcont : Continuous f) (hfLp : MemLpLocOn f
+    (2 : ℝ≥0∞) Set.univ) (hgx : HasWeakDirDeriv 1 gx f Set.univ) (hgy : HasWeakDirDeriv Complex.I
+    gy f Set.univ) (hgxLp : MemLpLocOn gx (2 : ℝ≥0∞) Set.univ) (hgyLp : MemLpLocOn gy (2 : ℝ≥0∞)
+    Set.univ) {μ : ℂ → ℂ} (hμmeas : Measurable μ) (hμfin : eLpNormEssSup μ volume ≠ ⊤) (hbel : ∀ᵐ
+    z, (1 / 2 : ℂ) * (gx z + Complex.I * gy z) = μ z * ((1 / 2 : ℂ) * (gx z - Complex.I * gy z)))
+    {χ : ℂ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχc : HasCompactSupport χ) : ∃ (F Gx Gy h R : ℂ → ℂ),
+    HasCompactSupport F ∧ MemLp F 2 volume ∧ MemLp Gx 2 volume ∧ MemLp Gy 2 volume ∧
+    HasWeakDirDeriv 1 Gx F Set.univ ∧ HasWeakDirDeriv Complex.I Gy F Set.univ ∧ (∀ z, (fun z => (1
+    / 2 : ℂ) * ((χ z • gx z + ((fderiv ℝ χ z) 1) • f z) - Complex.I * (χ z • gy z + ((fderiv ℝ χ
+    z) Complex.I) • f z))) z = (1 / 2 : ℂ) * (Gx z - Complex.I * Gy z)) ∧ MemLp h 2 volume ∧ MemLp
+    h 3 volume ∧ MemLp (fun z => (1 / 2 : ℂ) * ((χ z • gx z + ((fderiv ℝ χ z) 1) • f z) -
+    Complex.I * (χ z • gy z + ((fderiv ℝ χ z) Complex.I) • f z))) 2 volume ∧ (fun z => (1 / 2 : ℂ)
+    * ((χ z • gx z + ((fderiv ℝ χ z) 1) • f z) - Complex.I * (χ z • gy z + ((fderiv ℝ χ z)
+    Complex.I) • f z))) =ᵐ[volume] h + beurling (fun z => μ z * ((1 / 2 : ℂ) * ((χ z • gx z +
+    ((fderiv ℝ χ z) 1) • f z) - Complex.I * (χ z • gy z + ((fderiv ℝ χ z) Complex.I) • f z)))) ∧
       -- The **antiholomorphic relation**, surfaced from the proof's internal `L1` split:
       -- `R` is the cutoff-commutator remainder (compactly supported, `L²` and `L³`) and the
       -- weak `∂Bar`-field `½(Gx + I·Gy)` of `χ·f` equals `μ·WG + R` a.e., where
@@ -1055,13 +1044,11 @@ theorem dz_cutoff_eq_beurling_repr {f gx gy : ℂ → ℂ}
   have hμWG_mem : MemLp (fun z => μ z * WG z) 2 volume := by
     have := hμtop.smul (φ := μ) hWG_mem (p := ⊤) (q := 2) (r := 2)
     simpa only [smul_eq_mul] using! this
-  have hbeur_split : beurling WbarG =ᵐ[volume]
-      beurling (fun z => μ z * WG z) + beurling R := by
+  have hbeur_split : beurling WbarG =ᵐ[volume] beurling (fun z => μ z * WG z) + beurling R := by
     have h1 : beurling WbarG =ᵐ[volume] beurling ((fun z => μ z * WG z) + R) :=
       beurling_congr_ae hWbarG_mem (hμWG_mem.add hR_mem) hsplit
-    have h2 : beurling ((fun z => μ z * WG z) + R) =ᵐ[volume]
-        beurling (fun z => μ z * WG z) + beurling R :=
-      beurling_add_ae (Or.inl hμWG_mem) (Or.inl hR_mem)
+    have h2 : beurling ((fun z => μ z * WG z) + R) =ᵐ[volume] beurling (fun z => μ z * WG z) +
+      beurling R := beurling_add_ae (Or.inl hμWG_mem) (Or.inl hR_mem)
     exact h1.trans h2
   -- Final chain: `WG =ᵐ beurling WbarG =ᵐ beurling (μ·WG) + beurling R`.
   -- We additionally hand back the primitive bundle `(F, Gx, Gy)` and its already-proven

@@ -44,15 +44,12 @@ theorem grid_coarse_general
   let collar : Set Lattice → ℕ → Set Lattice := fun Q c =>
     {z | ∃ y ∈ Q, |z.1 - y.1| + |z.2 - y.2| ≤ (c : ℤ)}
   let Egeo : Environment → ℝ → Set Lattice → Prop := fun ω T Q =>
-    (¬ ∃ f : Fin (K1 + 1) → Lattice, Function.Injective f ∧
-        (∀ i, f i ∈ collar Q (c0 + m1 ^ 2) ∧ ω (f i) < -T) ∧
-        ∀ i : Fin (K1 + 1), 0 < i.val → ∃ j : Fin (K1 + 1), j.val < i.val ∧
+    (¬ ∃ f : Fin (K1 + 1) → Lattice, Function.Injective f ∧ (∀ i, f i ∈ collar Q (c0 + m1 ^ 2) ∧ ω
+        (f i) < -T) ∧ ∀ i : Fin (K1 + 1), 0 < i.val → ∃ j : Fin (K1 + 1), j.val < i.val ∧
           |(f i).1 - (f j).1| + |(f i).2 - (f j).2| ≤ d0) ∧
-    ∀ z ∈ collar Q c0,
-      ((reach ω T z).Finite → (reach ω T z).ncard < m1 ^ 2) ∧
+    ∀ z ∈ collar Q c0, ((reach ω T z).Finite → (reach ω T z).ncard < m1 ^ 2) ∧
       ((reachBack ω T z).Finite → (reachBack ω T z).ncard < m1 ^ 2)
-  let Qk : Set Lattice :=
-    {z | |((z.1 + z.2 : ℤ) : ℝ)| ≤ (A + 5) * (2 : ℝ) ^ m k ∧
+  let Qk : Set Lattice := {z | |((z.1 + z.2 : ℤ) : ℝ)| ≤ (A + 5) * (2 : ℝ) ^ m k ∧
       |(1 - a) * (z.1 : ℝ) - a * (z.2 : ℝ)| ≤ (R + 2 * C₁ + 10) * (2 : ℝ) ^ k}
   let Nl : ℝ := 8 * cstar * (k : ℝ) ^ 2 * (2 : ℝ) ^ k
   let Vb : Set Lattice := {y | (reach ω T y).Finite}
@@ -68,16 +65,12 @@ theorem grid_coarse_general
   4 * ((W0 : ℝ) + (r0 : ℝ) + (L : ℝ)) ≤ ((2 ^ (k - ⌈((m k : ℝ) - 1) / 4⌉₊) : ℕ) : ℝ) →
   2 * (W0 : ℝ) * K + 4 * (r0 : ℝ) * Cm ≤ ((2 ^ (k - ⌈((m k : ℝ) - 1) / 4⌉₊) : ℕ) : ℝ) →
   Egeo ω T Qk →
-  (∀ (u : Lattice) (i n : ℕ), (n : ℝ) ≤ Nl →
-    (∀ s, s ≤ i + n → GreedyAttachment.vertex u a Vb s ∈ Qk) →
-    (∀ s, s < n → -T ≤ ω (GreedyAttachment.vertex u a Vb (i + s))) →
-    -2 * Cm * (n : ℝ) - t / 2 ≤
-      ∑ s ∈ Finset.range n, ω (GreedyAttachment.vertex u a Vb (i + s))) →
-  (∀ (u : Lattice) (i n : ℕ), (n : ℝ) ≤ Nl →
-    (∀ s, s ≤ i + n → -GreedyAttachment.vertex (-u) a Wb s ∈ Qk) →
-    (∀ s, s < n → -T ≤ ω (-GreedyAttachment.vertex (-u) a Wb (i + 1 + s))) →
-    -2 * Cm * (n : ℝ) - t / 2 ≤
-      ∑ s ∈ Finset.range n, ω (-GreedyAttachment.vertex (-u) a Wb (i + 1 + s))) →
+  (∀ (u : Lattice) (i n : ℕ), (n : ℝ) ≤ Nl → (∀ s, s ≤ i + n → GreedyAttachment.vertex u a Vb s ∈
+    Qk) → (∀ s, s < n → -T ≤ ω (GreedyAttachment.vertex u a Vb (i + s))) → -2 * Cm * (n : ℝ) - t /
+    2 ≤ ∑ s ∈ Finset.range n, ω (GreedyAttachment.vertex u a Vb (i + s))) →
+  (∀ (u : Lattice) (i n : ℕ), (n : ℝ) ≤ Nl → (∀ s, s ≤ i + n → -GreedyAttachment.vertex (-u) a Wb
+    s ∈ Qk) → (∀ s, s < n → -T ≤ ω (-GreedyAttachment.vertex (-u) a Wb (i + 1 + s))) → -2 * Cm *
+    (n : ℝ) - t / 2 ≤ ∑ s ∈ Finset.range n, ω (-GreedyAttachment.vertex (-u) a Wb (i + 1 + s))) →
   (∀ z v : Lattice, z.1 ≤ v.1 → z.2 ≤ v.2 →
     let n : ℕ := (v.1 - z.1 + (v.2 - z.2)).toNat
     let q : ℝ := ((v.1 - z.1 : ℤ) : ℝ) / (n : ℝ)
@@ -89,8 +82,7 @@ theorem grid_coarse_general
     (∀ s, s < n - L → -T ≤ ω (x s)) →
     (∀ i : Fin (e.1 + e.2 + 1), i.val < e.1 + e.2 →
       -T ≤ ω ((horizontalFirst (x (n - L)) e).vertex i)) →
-    -2 * Cm * (n : ℝ) - t / 2 ≤
-      (∑ s ∈ Finset.range (n - L), ω (x s)) +
+    -2 * Cm * (n : ℝ) - t / 2 ≤ (∑ s ∈ Finset.range (n - L), ω (x s)) +
         pathWeight ω (horizontalFirst (x (n - L)) e)) →
   (∀ (z u : Lattice) (Λ : ℤ) (n : ℕ), z.1 + z.2 < Λ →
     ((Λ - (z.1 + z.2) : ℤ) : ℝ) ≤ Nl → (n : ℝ) ≤ Nl → u ∈ Qk →
@@ -98,8 +90,7 @@ theorem grid_coarse_general
       a * (Λ : ℝ) - (z.1 : ℝ)) / ((Λ - (z.1 + z.2) : ℤ) : ℝ)
     (∀ s, s ≤ n → GreedyAttachment.vertex z q Vb s ∈ Qk) →
     (∀ s, s < n → -T ≤ ω (GreedyAttachment.vertex z q Vb s)) →
-    -2 * Cm * (n : ℝ) - t / 2 ≤
-      ∑ s ∈ Finset.range n, ω (GreedyAttachment.vertex z q Vb s)) →
+    -2 * Cm * (n : ℝ) - t / 2 ≤ ∑ s ∈ Finset.range n, ω (GreedyAttachment.vertex z q Vb s)) →
   ∀ u : Lattice, |((u.1 + u.2 : ℤ) : ℝ)| ≤ A * 2 ^ m k →
     |(1 - a) * (u.1 : ℝ) - a * (u.2 : ℝ)| ≤ R * 2 ^ k →
     ∀ j : ℕ, J ≤ j → j ≤ ⌈((m k : ℝ) - 1) / 4⌉₊ →
@@ -113,49 +104,32 @@ theorem grid_coarse_general
     ∀ (N : ℕ), 1 ≤ N → N ≤ j ^ 2 → ∀ c : Lattice,
       |(1 - a) * (c.1 : ℝ) - a * (c.2 : ℝ) - ((h : ℝ) * (w : ℝ) + 30 * (N : ℝ) * (w : ℝ))| ≤
         1 / 2 →
-    ∀ (x₀ : Lattice) (d : ℕ × ℕ) (x : Path x₀ d),
-      x₀.1 + x₀.2 = I + (m' : ℤ) → d.1 + d.2 = l - 2 * m' →
-      (∀ i, |(1 - a) * ((x.vertex i).1 : ℝ) - a * ((x.vertex i).2 : ℝ) -
-        ((1 - a) * (c.1 : ℝ) - a * (c.2 : ℝ))| ≤ 8 * (w : ℝ)) →
-      G0 * ((l - 2 * m' : ℕ) : ℝ) - K * (w : ℝ) < pathWeight ω x →
-      (∀ z : Lattice, I + (m' : ℤ) ≤ z.1 + z.2 → z.1 + z.2 ≤ I + (l : ℤ) - (m' : ℤ) →
+    ∀ (x₀ : Lattice) (d : ℕ × ℕ) (x : Path x₀ d), x₀.1 + x₀.2 = I + (m' : ℤ) → d.1 + d.2 = l - 2 *
+      m' → (∀ i, |(1 - a) * ((x.vertex i).1 : ℝ) - a * ((x.vertex i).2 : ℝ) - ((1 - a) * (c.1 : ℝ)
+      - a * (c.2 : ℝ))| ≤ 8 * (w : ℝ)) → G0 * ((l - 2 * m' : ℕ) : ℝ) - K * (w : ℝ) < pathWeight ω
+      x → (∀ z : Lattice, I + (m' : ℤ) ≤ z.1 + z.2 → z.1 + z.2 ≤ I + (l : ℤ) - (m' : ℤ) →
         |(1 - a) * (z.1 : ℝ) - a * (z.2 : ℝ) - ((1 - a) * (c.1 : ℝ) - a * (c.2 : ℝ))| ≤
           8 * (w : ℝ) → ω z ≤ (w : ℝ)) →
-    ((-T ≤ ω u ∧ ¬ (reachBack ω T u).Finite) →
-      (⌊((u.1 + u.2 : ℤ) : ℝ) / ((2 ^ (m k - 4 * J - 1) : ℕ) : ℝ)⌋ - 1) *
-        ((2 ^ (m k - 4 * J - 1) : ℕ) : ℤ) ≤ I →
-      I + ((2 ^ (m k - 4 * j - 1) : ℕ) : ℤ) ≤ u.1 + u.2 →
-      ∀ z₀ z₁ : Lattice, z₀ = gb u (u.1 + u.2 - I).toNat →
-        z₁ = gb u (u.1 + u.2 - (I + ((2 ^ (m k - 4 * j - 1) : ℕ) : ℤ))).toNat →
-      ∃ (D : ℕ × ℕ) (y : Path z₀ D),
-        z₀ + ((D.1 : ℤ), (D.2 : ℤ)) = z₁ ∧
-        G0 * ((D.1 : ℝ) + (D.2 : ℝ)) + dl * ((1 - a) * (D.1 : ℝ) - a * (D.2 : ℝ)) -
-            pathWeight ω y ≤
-          C₁ * ((j : ℝ) ^ 2 * ((2 ^ (k - j) : ℕ) : ℝ)) + 2 * t ∧
-        G0 * ((D.1 : ℝ) + (D.2 : ℝ)) + dr * ((1 - a) * (D.1 : ℝ) - a * (D.2 : ℝ)) -
-            pathWeight ω y ≤
-          C₁ * ((j : ℝ) ^ 2 * ((2 ^ (k - j) : ℕ) : ℝ)) + 2 * t ∧
-        ∀ i, |(1 - a) * ((y.vertex i).1 : ℝ) - a * ((y.vertex i).2 : ℝ) -
-            ((1 - a) * (u.1 : ℝ) - a * (u.2 : ℝ))| ≤
-          C₁ * ((j : ℝ) ^ 2 * ((2 ^ (k - j) : ℕ) : ℝ))) ∧
-    (¬ (reach ω T u).Finite →
-      u.1 + u.2 ≤ I →
-      I + ((2 ^ (m k - 4 * j - 1) : ℕ) : ℤ) ≤
-        (⌈((u.1 + u.2 : ℤ) : ℝ) / ((2 ^ (m k - 4 * J - 1) : ℕ) : ℝ)⌉ + 1) *
-          ((2 ^ (m k - 4 * J - 1) : ℕ) : ℤ) →
-      ∀ z₀ z₁ : Lattice, z₀ = gf u (I - (u.1 + u.2)).toNat →
-        z₁ = gf u (I + ((2 ^ (m k - 4 * j - 1) : ℕ) : ℤ) - (u.1 + u.2)).toNat →
-      ∃ (D : ℕ × ℕ) (y : Path z₀ D),
-        z₀ + ((D.1 : ℤ), (D.2 : ℤ)) = z₁ ∧
-        G0 * ((D.1 : ℝ) + (D.2 : ℝ)) + dl * ((1 - a) * (D.1 : ℝ) - a * (D.2 : ℝ)) -
-            pathWeight ω y ≤
-          C₁ * ((j : ℝ) ^ 2 * ((2 ^ (k - j) : ℕ) : ℝ)) + 2 * t ∧
-        G0 * ((D.1 : ℝ) + (D.2 : ℝ)) + dr * ((1 - a) * (D.1 : ℝ) - a * (D.2 : ℝ)) -
-            pathWeight ω y ≤
-          C₁ * ((j : ℝ) ^ 2 * ((2 ^ (k - j) : ℕ) : ℝ)) + 2 * t ∧
-        ∀ i, |(1 - a) * ((y.vertex i).1 : ℝ) - a * ((y.vertex i).2 : ℝ) -
-            ((1 - a) * (u.1 : ℝ) - a * (u.2 : ℝ))| ≤
-          C₁ * ((j : ℝ) ^ 2 * ((2 ^ (k - j) : ℕ) : ℝ))) := by
+    ((-T ≤ ω u ∧ ¬ (reachBack ω T u).Finite) → (⌊((u.1 + u.2 : ℤ) : ℝ) / ((2 ^ (m k - 4 * J - 1) :
+      ℕ) : ℝ)⌋ - 1) * ((2 ^ (m k - 4 * J - 1) : ℕ) : ℤ) ≤ I → I + ((2 ^ (m k - 4 * j - 1) : ℕ) :
+      ℤ) ≤ u.1 + u.2 → ∀ z₀ z₁ : Lattice, z₀ = gb u (u.1 + u.2 - I).toNat → z₁ = gb u (u.1 + u.2 -
+      (I + ((2 ^ (m k - 4 * j - 1) : ℕ) : ℤ))).toNat → ∃ (D : ℕ × ℕ) (y : Path z₀ D), z₀ + ((D.1 :
+      ℤ), (D.2 : ℤ)) = z₁ ∧ G0 * ((D.1 : ℝ) + (D.2 : ℝ)) + dl * ((1 - a) * (D.1 : ℝ) - a * (D.2 :
+      ℝ)) - pathWeight ω y ≤ C₁ * ((j : ℝ) ^ 2 * ((2 ^ (k - j) : ℕ) : ℝ)) + 2 * t ∧ G0 * ((D.1 :
+      ℝ) + (D.2 : ℝ)) + dr * ((1 - a) * (D.1 : ℝ) - a * (D.2 : ℝ)) - pathWeight ω y ≤ C₁ * ((j :
+      ℝ) ^ 2 * ((2 ^ (k - j) : ℕ) : ℝ)) + 2 * t ∧ ∀ i, |(1 - a) * ((y.vertex i).1 : ℝ) - a *
+      ((y.vertex i).2 : ℝ) - ((1 - a) * (u.1 : ℝ) - a * (u.2 : ℝ))| ≤ C₁ * ((j : ℝ) ^ 2 * ((2 ^ (k
+      - j) : ℕ) : ℝ))) ∧
+    (¬ (reach ω T u).Finite → u.1 + u.2 ≤ I → I + ((2 ^ (m k - 4 * j - 1) : ℕ) : ℤ) ≤ (⌈((u.1 +
+      u.2 : ℤ) : ℝ) / ((2 ^ (m k - 4 * J - 1) : ℕ) : ℝ)⌉ + 1) * ((2 ^ (m k - 4 * J - 1) : ℕ) : ℤ)
+      → ∀ z₀ z₁ : Lattice, z₀ = gf u (I - (u.1 + u.2)).toNat → z₁ = gf u (I + ((2 ^ (m k - 4 * j -
+      1) : ℕ) : ℤ) - (u.1 + u.2)).toNat → ∃ (D : ℕ × ℕ) (y : Path z₀ D), z₀ + ((D.1 : ℤ), (D.2 :
+      ℤ)) = z₁ ∧ G0 * ((D.1 : ℝ) + (D.2 : ℝ)) + dl * ((1 - a) * (D.1 : ℝ) - a * (D.2 : ℝ)) -
+      pathWeight ω y ≤ C₁ * ((j : ℝ) ^ 2 * ((2 ^ (k - j) : ℕ) : ℝ)) + 2 * t ∧ G0 * ((D.1 : ℝ) +
+      (D.2 : ℝ)) + dr * ((1 - a) * (D.1 : ℝ) - a * (D.2 : ℝ)) - pathWeight ω y ≤ C₁ * ((j : ℝ) ^ 2
+      * ((2 ^ (k - j) : ℕ) : ℝ)) + 2 * t ∧ ∀ i, |(1 - a) * ((y.vertex i).1 : ℝ) - a * ((y.vertex
+      i).2 : ℝ) - ((1 - a) * (u.1 : ℝ) - a * (u.2 : ℝ))| ≤ C₁ * ((j : ℝ) ^ 2 * ((2 ^ (k - j) : ℕ)
+      : ℝ))) := by
   intro θ₁ reach reachBack Ntr W0 L r0 D1 d0 c0 collar Egeo Qk Nl Vb Wb gf gb ha₀ ha₁ hm1 hK1 hJ
     ht hcs hdl hdr hCm hGC hC₁ hjk hw4 hwK hE hE1 hE2 hE3 hE4 u huA huR j hJj hjj hcoarse I _
     hIA w l m' h hh1 hh2 N hN1 hN2 c hc x₀ d x hx0 hd hxc hxW hH
@@ -279,13 +253,11 @@ theorem grid_coarse_general
       have h := hgbS (nB - (s + 1))
       rwa [show nB - (s + 1) + 1 = nB - s by omega] at h
     have hg0Q : g 0 ∈ Qk := (hB' nB le_rfl).1
-    have hgt : ¬ (reach ω T (g 0)).Finite :=
-      not_trapped_of_long_seq ω T m1 g nB hgs (fun s hs => (hB' _ (by omega)).2.1) (by omega)
-        (hEr (g 0) (by
+    have hgt : ¬ (reach ω T (g 0)).Finite := not_trapped_of_long_seq ω T m1 g nB hgs (fun s hs =>
+      (hB' _ (by omega)).2.1) (by omega) (hEr (g 0) (by
           change ∃ y ∈ Qk, |(g 0).1 - y.1| + |(g 0).2 - y.2| ≤ (c0 : ℤ)
           exact ⟨g 0, hg0Q, by simp⟩)).1
-    obtain ⟨D, y, hD, h1, h2, h3⟩ := key g (fun s hs => hgs s (by omega))
-      (fun s hs => by
+    obtain ⟨D, y, hD, h1, h2, h3⟩ := key g (fun s hs => hgs s (by omega)) (fun s hs => by
         change (gb u (nB - s)).1 + (gb u (nB - s)).2 = _
         have := hgbL (nB - s)
         omega)
@@ -305,25 +277,22 @@ theorem grid_coarse_general
     exact ⟨D, y, hD, h1, h2, h3⟩
   · -- The part of `γ^u` above `u`.
     obtain ⟨nA, hnA⟩ : ∃ nA : ℕ, (nA : ℤ) = I - (u.1 + u.2) := ⟨(I - (u.1 + u.2)).toNat, by omega⟩
-    have hgfL : ∀ s, (gf u s).1 + (gf u s).2 = u.1 + u.2 + (s : ℤ) :=
-      GreedyAttachment.level u a _
+    have hgfL : ∀ s, (gf u s).1 + (gf u s).2 = u.1 + u.2 + (s : ℤ) := GreedyAttachment.level u a _
     have hgfR : ∀ s, |(1 - a) * ((gf u s).1 : ℝ) - a * ((gf u s).2 : ℝ) - ρ| =
         |deviation u a s (gf u s)| := fun s => by
       have he := GreedyAttachment.transverse_deviation_eq u (gf u s) a a s (hgfL s)
       rw [← he, hρ]
       congr 1
       ring
-    have hmarF : ∀ s, s ≤ nA + l → |deviation u a s (gf u s)| ≤ (W0 : ℝ) + 1 → gf u s ∈ Qk :=
-      fun s hs hd => hQ (gf u s) (Or.inr (by have := hgfL s; omega))
-        (Or.inl (by have := hgfL s; omega))
-        (((hgfR s).trans_le hd).trans (by linarith only [hW4, hr01, hL0, hPw, hcP, hP0]))
+    have hmarF : ∀ s, s ≤ nA + l → |deviation u a s (gf u s)| ≤ (W0 : ℝ) + 1 → gf u s ∈ Qk := fun
+      s hs hd => hQ (gf u s) (Or.inr (by have := hgfL s; omega)) (Or.inl (by have := hgfL s;
+      omega)) (((hgfR s).trans_le hd).trans (by linarith only [hW4, hr01, hL0, hPw, hcP, hP0]))
     have hF := greedy_forward_in_region ω T θ₁ m1 K1 Qk hθpos hθle hm1 hK1 hE u huQ hnt a
       (by linarith only [h5a, hθpos]) (by linarith only [h5b, hθpos]) (nA + l) hmarF
     have hF' : ∀ s, s ≤ nA + l → gf u s ∈ Qk ∧ ¬ (reach ω T (gf u s)).Finite ∧
         -T ≤ ω (gf u s) ∧ |deviation u a s (gf u s)| ≤ (W0 : ℝ) := hF
     set g : ℕ → Lattice := fun s => gf u (nA + s)
-    obtain ⟨D, y, hD, h1, h2, h3⟩ := key g
-      (fun s _ => GreedyAttachment.step u a _ (nA + s))
+    obtain ⟨D, y, hD, h1, h2, h3⟩ := key g (fun s _ => GreedyAttachment.step u a _ (nA + s))
       (fun s hs => by
         change (gf u (nA + s)).1 + (gf u (nA + s)).2 = _
         have := hgfL (nA + s)

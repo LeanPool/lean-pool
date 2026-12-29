@@ -112,48 +112,36 @@ assembled whole-space pressure of the limit: the rescaled fixed Riesz
 pressures `p₁^k` converge to it, the rescaled harmonic remainders `p₂^k`
 tend to zero, and so do the differences `p^k - q`, strongly in `L^{3/2}` of
 every bounded past cylinder. -/
-theorem blowupLimitClauses_pressure_limit
-    {u : ParabolicPoint → Vec3}
+theorem blowupLimitClauses_pressure_limit {u : ParabolicPoint → Vec3}
     {Du : ParabolicPoint → Fin 3 → Vec3}
     {p : ParabolicPoint → ℝ}
-    (hu : AEStronglyMeasurable u
-      (volume.restrict
+    (hu : AEStronglyMeasurable u (volume.restrict
         (spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0))))
-    (hDu : AEStronglyMeasurable Du
-      (volume.restrict
+    (hDu : AEStronglyMeasurable Du (volume.restrict
         (spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0))))
-    (hp : AEStronglyMeasurable p
-      (volume.restrict
+    (hp : AEStronglyMeasurable p (volume.restrict
         (spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0))))
-    (hL2 : essSup
-      (fun t : ℝ => ∫⁻ x in vec3Ball (0 : Vec3) 1, ‖u (x, t)‖ₑ ^ (2 : ℝ))
+    (hL2 : essSup (fun t : ℝ => ∫⁻ x in vec3Ball (0 : Vec3) 1, ‖u (x, t)‖ₑ ^ (2 : ℝ))
       (volume.restrict (Ioo (-1) 0)) < ⊤)
     (henergy : (∫⁻ z in spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0),
       ‖u z‖ₑ ^ (2 : ℝ) + ‖Du z‖ₑ ^ (2 : ℝ)) < ⊤)
-    (hpLp : MemLp p (ENNReal.ofReal (3 / 2 : ℝ))
-      (volume.restrict
+    (hpLp : MemLp p (ENNReal.ofReal (3 / 2 : ℝ)) (volume.restrict
         (spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0))))
-    (hL3 : essSup
-      (fun t : ℝ => ∫⁻ x in vec3Ball (0 : Vec3) 1,
+    (hL3 : essSup (fun t : ℝ => ∫⁻ x in vec3Ball (0 : Vec3) 1,
         ENNReal.ofReal (vec3EuclideanNorm (u (x, t))) ^ (3 : ℝ))
       (volume.restrict (Ioo (-1) 0)) < ⊤)
     (hgrad : ∀ᵐ t ∂(volume.restrict (Ioo (-1) 0)), ∀ i : Fin 3,
-      HasWeakGradientOn (vec3Ball (0 : Vec3) 1)
-        (fun x => u (x, t) i) (fun x => Du (x, t) i))
-    (hS2 : ∀ ψ : ParabolicPoint → ℝ,
-      ψ ∈ spaceTimeTestFunction (V := ℝ)
+      HasWeakGradientOn (vec3Ball (0 : Vec3) 1) (fun x => u (x, t) i) (fun x => Du (x, t) i))
+    (hS2 : ∀ ψ : ParabolicPoint → ℝ, ψ ∈ spaceTimeTestFunction (V := ℝ)
         (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0) →
       ∫ z in spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0),
         ∑ i : Fin 3, u z i * spatialPartial ψ i z = 0)
-    (hS3 : ∀ φ : ParabolicPoint → Vec3,
-      φ ∈ spaceTimeTestFunction (V := Vec3)
+    (hS3 : ∀ φ : ParabolicPoint → Vec3, φ ∈ spaceTimeTestFunction (V := Vec3)
         (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0) →
       ∫ z in spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0),
-        (-(∑ i : Fin 3, u z i * timePartial (fun y => φ y i) z)
-          - ∑ i : Fin 3, ∑ j : Fin 3,
+        (-(∑ i : Fin 3, u z i * timePartial (fun y => φ y i) z) - ∑ i : Fin 3, ∑ j : Fin 3,
               u z i * u z j * spatialPartial (fun y => φ y i) j z
-          + ∑ i : Fin 3, ∑ j : Fin 3,
-              Du z i j * spatialPartial (fun y => φ y i) j z
+          + ∑ i : Fin 3, ∑ j : Fin 3, Du z i j * spatialPartial (fun y => φ y i) j z
           - p z * ∑ i : Fin 3, spatialPartial (fun y => φ y i) i z
           - ∑ i : Fin 3, ((0 : ParabolicPoint → Vec3) z i) * φ z i) = 0)
     (x₀ : Vec3) (t₀ : ℝ) (r : ℕ → ℝ)
@@ -187,8 +175,7 @@ theorem blowupLimitClauses_pressure_limit
           (3 / 2 : ℝ≥0∞) (volume.restrict (vec3Ball (0 : Vec3) R ×ˢ Ioo a 0)))
           atTop (nhds 0)) := by
   obtain ⟨_, hind, hp₁, ⟨Mᵤ, hMᵤ, hsourceU⟩, ⟨Mₚ, hMₚ, hsourceP⟩, hp₂, hharm⟩ :=
-    blowupLimitAssembly_source_pressure_data hu hDu hp hL2 henergy hpLp hL3 hgrad
-      hS2 hS3
+    blowupLimitAssembly_source_pressure_data hu hDu hp hL2 henergy hpLp hL3 hgrad hS2 hS3
   set hF := pressureSplitTensor_memLp hu hDu henergy hL3 hgrad with hFdef
   set p₁ := pressureSplitRieszPressure (pressureSplitTensor u) hF with hp₁def
   -- the limit velocity: slices and window tensors
@@ -204,8 +191,7 @@ theorem blowupLimitClauses_pressure_limit
       (volume (Ioo (-((n : ℝ) + 1)) (0 : ℝ)) * MU ^ (3 : ℝ)) ^ (1 / 3 : ℝ) < ⊤ := by
     intro n
     apply ENNReal.rpow_lt_top_of_nonneg (by norm_num)
-    apply (ENNReal.mul_lt_top _ (ENNReal.rpow_lt_top_of_nonneg (by norm_num)
-      hMU.ne)).ne
+    apply (ENNReal.mul_lt_top _ (ENNReal.rpow_lt_top_of_nonneg (by norm_num) hMU.ne)).ne
     rw [Real.volume_Ioo]
     exact ENNReal.ofReal_lt_top
   set q : Vec3 × ℝ → ℝ := blowupLimitAssemblyPressureLimit U hG with hqdef
@@ -231,8 +217,7 @@ theorem blowupLimitClauses_pressure_limit
         (hvaesm k).stronglyMeasurable_mk.measurable
       have hvm : ∀ k, (fun z : Vec3 × ℝ => blowupVelocity x₀ t₀ (r k) u z) =ᵐ[volume]
           vm k := fun k => (hvaesm k).ae_eq_mk
-      have hvmData : ∀ k,
-          (∀ᵐ t ∂(volume : Measure ℝ),
+      have hvmData : ∀ k, (∀ᵐ t ∂(volume : Measure ℝ),
             eLpNorm (fun x : Vec3 => vm k (x, t)) 3 volume ≤ Mᵤ) ∧
           MemLp (vm k) 3 volume := fun k =>
         blowupLimitClausesPressure_velocity_Lthree_of_slice_bounds x₀ t₀ (r k)
@@ -287,10 +272,8 @@ theorem blowupLimitClauses_pressure_limit
             (blowupLimitAssemblyPressureWindowTensor U m) (hG m) := by
         have h := blowupLimitAssemblyPressureLimit_ae_eq U hG (-a)
         rw [neg_neg] at h
-        exact ae_restrict_of_ae_restrict_of_subset
-          (prod_mono (subset_univ _) subset_rfl) h
-      have h₁ : Tendsto (fun k => eLpNorm
-          (fun z => blowupRieszPressure x₀ t₀ (r k) p₁ z - q z)
+        exact ae_restrict_of_ae_restrict_of_subset (prod_mono (subset_univ _) subset_rfl) h
+      have h₁ : Tendsto (fun k => eLpNorm (fun z => blowupRieszPressure x₀ t₀ (r k) p₁ z - q z)
           (3 / 2 : ℝ≥0∞) (volume.restrict (vec3Ball (0 : Vec3) R ×ˢ Ioo a 0)))
           atTop (nhds 0) := by
         rw [← CKN.ofReal_threeHalves]
@@ -298,8 +281,7 @@ theorem blowupLimitClauses_pressure_limit
           (fun k => zero_le) (fun k => ?_)
         have hid := blowupLimitAssemblyPressure_riesz_rescale u hF hp₁ Mₚ hMₚ hsourceP
           x₀ t₀ (r k) (hr k) (hFv k)
-        have hcongr := blowupLimitAssemblyPressure_rieszPressure_congr_ae (hFv k) (hFm k)
-          (hFeq k)
+        have hcongr := blowupLimitAssemblyPressure_rieszPressure_congr_ae (hFv k) (hFm k) (hFeq k)
         calc
           eLpNorm (fun z => blowupRieszPressure x₀ t₀ (r k) p₁ z - q z)
               (ENNReal.ofReal (3 / 2 : ℝ))

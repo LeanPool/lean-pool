@@ -1703,21 +1703,12 @@ private theorem Smale.exists_native_shared_corner_strip_pair_dim_two {E M D Z N 
     (hiG : ∀ y, Function.Injective (mfderiv 𝓘(ℝ, Z) 𝓘(ℝ, E) G y)) (hdimD : 2 ≤ Module.finrank ℝ D)
     (hdimZ : 2 ≤ Module.finrank ℝ Z)
     (hcodim : Module.finrank ℝ D + Module.finrank ℝ Z = Module.finrank ℝ E)
-    (ht :
-      ∀ x y,
-        G y = F x →
-          Function.Surjective
+    (ht : ∀ x y, G y = F x → Function.Surjective
             ((mfderiv 𝓘(ℝ, D) 𝓘(ℝ, E) F x).coprod (mfderiv 𝓘(ℝ, Z) 𝓘(ℝ, E) G y)))
     {x₀ x₁ : N} {y₀ y₁ : P} (hcross₀ : G y₀ = F x₀) (hcross₁ : G y₁ = F x₁) (hxy : x₀ ≠ x₁)
     (γ : Path x₀ x₁) (η : Path y₀ y₁) :
-    ∃ f : C(ℝ, N),
-      ∃ g : C(ℝ, P),
-        ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, D) ∞ f ∧
-          ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, Z) ∞ g ∧
-            f 0 = x₀ ∧
-              f 1 = x₁ ∧
-                g 0 = y₀ ∧
-                  g 1 = y₁ ∧
+    ∃ f : C(ℝ, N), ∃ g : C(ℝ, P), ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, D) ∞ f ∧ ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, Z) ∞ g ∧
+            f 0 = x₀ ∧ f 1 = x₁ ∧ g 0 = y₀ ∧ g 1 = y₁ ∧
                     Topology.IsClosedEmbedding (fun t : unitInterval => f t) ∧
                       Topology.IsClosedEmbedding (fun t : unitInterval => g t) ∧
                         (∀ t ∈ Set.Icc (0 : ℝ) 1,
@@ -1732,8 +1723,7 @@ private theorem Smale.exists_native_shared_corner_strip_pair_dim_two {E M D Z N 
                                   ∃ c₀ :
                                     CleanCornerPatch (E := E) (Set.range F) (Set.range G) (F ∘ f)
                                       (G ∘ g),
-                                    ∃ c₁ :
-                                      CleanCornerPatch (E := E) (Set.range F) (Set.range G)
+                                    ∃ c₁ : CleanCornerPatch (E := E) (Set.range F) (Set.range G)
                                         (fun t => F (f (1 - t))) (fun t => G (g (1 - t))),
                                       ∃ k :
                                         CleanStripPatch (E := E) (Set.range F) (Set.range G)
@@ -1746,21 +1736,15 @@ private theorem Smale.exists_native_shared_corner_strip_pair_dim_two {E M D Z N 
                                                 (EuclideanSpace ℝ (Fin (Module.finrank ℝ D - 1)))
                                                 (EuclideanSpace ℝ (Fin (Module.finrank ℝ Z)))
                                                 (E := E) (Set.range F) k.map) ∧
-                                            Nonempty
-                                                (StripNormalData
-                                                  (EuclideanSpace ℝ
+                                            Nonempty (StripNormalData (EuclideanSpace ℝ
                                                     (Fin (Module.finrank ℝ Z - 1)))
                                                   (EuclideanSpace ℝ (Fin (Module.finrank ℝ D)))
                                                   (E := E) (Set.range G) l.map) ∧
-                                              (∀ p ∈ k.domain,
-                                                  ∀ q ∈ l.domain,
-                                                    k.map p = l.map q →
+                                              (∀ p ∈ k.domain, ∀ q ∈ l.domain, k.map p = l.map q →
                                                       p = q.swap ∨
                                                         StripCoordinates.reverse p =
                                                           (StripCoordinates.reverse q).swap) ∧
-                                                ∀ h : ℝ,
-                                                  0 < h →
-                                                    Nonempty
+                                                ∀ h : ℝ, 0 < h → Nonempty
                                                       (CleanBigonBoundary (E := E) (Set.range F)
                                                         (Set.range G) (F ∘ f) (G ∘ g) k.map l.map
                                                         h) := by
@@ -1894,10 +1878,7 @@ private theorem Smale.exists_native_shared_corner_strip_pair_dim_two {E M D Z N 
     exists_clean_strip_pair_neighborhoods c₀ c₁ stripF stripG hcoinc
   let k' := stripF.restrict hε' hU' hrectU' hU'sub
   let l' := stripG.restrict hδ' hV' hrectV' hV'sub
-  have hoverlap' :
-    ∀ p ∈ k'.domain,
-      ∀ q ∈ l'.domain,
-        k'.map p = l'.map q →
+  have hoverlap' : ∀ p ∈ k'.domain, ∀ q ∈ l'.domain, k'.map p = l'.map q →
           p = q.swap ∨ StripCoordinates.reverse p = (StripCoordinates.reverse q).swap :=
     hoverlap
   refine

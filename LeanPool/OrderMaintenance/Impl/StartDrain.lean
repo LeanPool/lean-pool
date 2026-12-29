@@ -723,18 +723,16 @@ theorem count_selected_entries {κ : Caps} {St t : Core} {L : Loc} {v : Nat}
   exact ⟨L3, c3, e3, hc3, hF3, hcnt⟩
 
 theorem tabS_ok {κ : Caps} {St t : Core} {L : Loc} {v w : Nat} {side : List (Nat × Side)} {sd :
-  Side}
-    (hR : ReadOK St t v side) (hP : St.P = t.P) (hw0 : (St.nodes.getX w).table = []) (hwv : w ≠ v)
-    (hws : w < St.nodes.size)
+  Side} (hR : ReadOK St t v side) (hP : St.P = t.P) (hw0 : (St.nodes.getX w).table = []) (hwv : w
+  ≠ v) (hws : w < St.nodes.size)
     (hLv : L "v" = v) (hLw : L "w" = w) (hLh : L "h" = sH t v) (hLs : L "sd" = sideN sd)
     (hvc : v < κ.lrec .children) (hvs : v < κ.lrec .side) (hvt : v < κ.lrec .table) (hwt : w <
       κ.lrec .table)
     (hN : ∀ e ∈ (t.nodes.getX v).table.map (·.1), e < κ.tbl .N)
     (hcap : (t.nodes.getX v).table.length ≤ κ.lcap .table) :
     ∃ L' c, evalF κ tabS St L = .ok (LK.put St w (evenTable t.P.beta (part t v side sd)) .table)
-      L' c ∧
-      c ≤ 20 + (t.nodes.getX v).table.length * (320 + 40 * (t.nodes.getX v).children.length +
-        40 * side.length) ∧
+      L' c ∧ c ≤ 20 + (t.nodes.getX v).table.length * (320 + 40 * (t.nodes.getX v).children.length
+      + 40 * side.length) ∧
       ∀ r, r ≠ "nt" → r ≠ "cnt" → r ≠ "j" → r ≠ "e" → r ≠ "r" → r ≠ "m" → r ≠ "f" → r ≠ "x" → r
         ≠ "q" →
         r ≠ "st" → r ≠ "idx" → L' r = L r := by
@@ -757,8 +755,7 @@ theorem tabS_ok {κ : Caps} {St t : Core} {L : Loc} {v w : Nat} {side : List (Na
   set L2 := upd (upd L "nt" n) "cnt" 0
   have hL2 : ∀ r, r ≠ "nt" → r ≠ "cnt" → L2 r = L r := fun r h1 h2 => by simp [L2,
     Machine.State.upd, h1, h2]
-  obtain ⟨L3, c3, e3, hc3, hF3, hcnt⟩ :=
-    count_selected_entries hR hLv hLh hLs hvc hvs hvt hN
+  obtain ⟨L3, c3, e3, hc3, hF3, hcnt⟩ := count_selected_entries hR hLv hLh hLs hvc hvs hvt hN
   change c3 ≤ 1 + (.var "nt" : Exp).cost +
     n * (1 + (140 + 20 * K + 20 * side.length)) at hc3
   -- the spacing
@@ -802,8 +799,7 @@ theorem tabS_ok {κ : Caps} {St t : Core} {L : Loc} {v w : Nat} {side : List (Na
       ∀ r, r ≠ "j" → r ≠ "e" → r ≠ "r" → r ≠ "m" → r ≠ "f" → r ≠ "x" → r ≠ "q" → r ≠ "idx" → L'
         r = L5 r)
     (170 + 20 * K + 20 * side.length)
-    ⟨by simp [evT,
-      hput0], by simp [L5, Machine.State.upd], fun _ _ _ _ _ _ _ _ _ => rfl⟩
+    ⟨by simp [evT, hput0], by simp [L5, Machine.State.upd], fun _ _ _ _ _ _ _ _ _ => rfl⟩
     (by
       intro j hj S1 L' ⟨hS1, hidx, hF⟩
       subst hS1
@@ -901,10 +897,8 @@ theorem tabS_ok {κ : Caps} {St t : Core} {L : Loc} {v w : Nat} {side : List (Na
         · simp only [L8, Machine.State.upd,
           ite_true]; rw [htk, ite_eq_left hpj]; simp
         · intro r h1 h2 h3 h4 h5 h6 h7 h8
-          simp only [L8, Machine.State.upd,
-            ite_eq_right h8]; exact hfr7 r h1 h2 h3 h4 h5 h6 h7 h8
-      · refine ⟨_, _, _, evalF_seq_ok2 e1 (evalF_seq_ok2 e7 (evalF_ite_f
-          (by
+          simp only [L8, Machine.State.upd, ite_eq_right h8]; exact hfr7 r h1 h2 h3 h4 h5 h6 h7 h8
+      · refine ⟨_, _, _, evalF_seq_ok2 e1 (evalF_seq_ok2 e7 (evalF_ite_f (by
             simp only [Exp.ev, hq7, Option.some.injEq, ite_eq_right_iff, one_ne_zero,
               imp_false, not_and]
             intro a b
@@ -917,15 +911,12 @@ theorem tabS_ok {κ : Caps} {St t : Core} {L : Loc} {v w : Nat} {side : List (Na
   have hfin : evT st (o.filter p) = evenTable t.P.beta pl := by rw [evenTable_evT]; rfl
   rw [hfin] at e6
   refine ⟨L6, _, evalF_seq_ok2 a1 (evalF_seq_ok2 a2 (evalF_seq_ok2 e3 (evalF_seq_ok2 a3
-    (evalF_seq_ok2 a4 e6)))),
-    ?_, ?_⟩
+    (evalF_seq_ok2 a4 e6)))), ?_, ?_⟩
   · simp only [Exp.cost, Exp.div_def, Exp.add_def, Exp.ofNat_def] at hc3 hc6 ⊢
     have h1 : n * (1 + (140 + 20 * K + 20 * side.length)) + n * (1 + (170 + 20 * K + 20 *
-      side.length)) ≤
-        n * (320 + 40 * K + 40 * side.length) := by
+      side.length)) ≤ n * (320 + 40 * K + 40 * side.length) := by
       have : n * (1 + (140 + 20 * K + 20 * side.length)) + n * (1 + (170 + 20 * K + 20 *
-        side.length)) =
-          n * (312 + 40 * K + 40 * side.length) := by ring
+        side.length)) = n * (312 + 40 * K + 40 * side.length) := by ring
       rw [this]; exact Nat.mul_le_mul_left _ (by omega)
     omega
   · intro r h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11
@@ -1552,31 +1543,23 @@ theorem put_getX_ne_c {St : Core} {w u : Nat} {l : List (Nat × Nat)} (h : u ≠
   simp only [LK.put, getX_modify']; rw [ite_eq_right (fun e => h e.1)]
 
 /-- The child-selection loop, preserving its parent-update and register invariants. -/
-theorem child_loop_ok {κ : Caps} {St t : Core} {L : Loc} {v u : Nat}
-    {side : List (Nat × Side)} {sd : Side}
-    (huk : sH t v ≠ 1 → u ∉ (t.nodes.getX v).children) (hus : u < St.nodes.size)
-    (hks : ∀ e ∈ (t.nodes.getX v).children,
-      (sH t v ≠ 1 → e < St.nodes.size ∧ e < κ.tbl .N) ∧
-      (sH t v = 1 → e < κ.arr .lpar))
+theorem child_loop_ok {κ : Caps} {St t : Core} {L : Loc} {v u : Nat} {side : List (Nat × Side)}
+    {sd : Side} (huk : sH t v ≠ 1 → u ∉ (t.nodes.getX v).children) (hus : u < St.nodes.size) (hks
+    : ∀ e ∈ (t.nodes.getX v).children, (sH t v ≠ 1 → e < St.nodes.size ∧ e < κ.tbl .N) ∧ (sH t v =
+    1 → e < κ.arr .lpar))
     (hLv : L "v" = v) (hLu : L "u" = u) (hLh : L "h" = sH t v) (hLs : L "sd" = sideN sd)
     (hvc : v < κ.lrec .children) (hvs : v < κ.lrec .side) (huc : u < κ.lrec .children)
     (hcap : (t.nodes.getX v).children.length ≤ κ.lcap .children)
     (hput0 : LK.put St u [] .children = St)
-    (hfv : ∀ (pre : List Nat) (l : List (Nat × Nat)),
+    (hfv : ∀ (pre : List Nat) (l : List (Nat × Nat)), ((LK.put (pre.foldl (fun s e => setParentS
+      (sH t v) u e s) St) u l .children).nodes.getX v).children = (t.nodes.getX v).children ∧
       ((LK.put (pre.foldl (fun s e => setParentS (sH t v) u e s) St) u l .children).nodes.getX
-         v).children
-        = (t.nodes.getX v).children ∧
-      ((LK.put (pre.foldl (fun s e => setParentS (sH t v) u e s) St) u l .children).nodes.getX
-         v).side
-        = side)
-    (hfw : sH t v ≠ 1 → ∀ (pre : List Nat) (l : List (Nat × Nat)) e,
-      e ∈ (t.nodes.getX v).children →
-      ((LK.put (pre.foldl (fun s e => setParentS (sH t v) u e s) St) u l .children).nodes.getX
-         e).weight
-        = (t.nodes.getX e).weight)
-    (hfs : ∀ (pre : List Nat) (l : List (Nat × Nat)),
-      (LK.put (pre.foldl (fun s e => setParentS (sH t v) u e s) St) u l .children).nodes.size
-        = St.nodes.size) :
+      v).side = side)
+    (hfw : sH t v ≠ 1 → ∀ (pre : List Nat) (l : List (Nat × Nat)) e, e ∈ (t.nodes.getX v).children
+      → ((LK.put (pre.foldl (fun s e => setParentS (sH t v) u e s) St) u l .children).nodes.getX
+      e).weight = (t.nodes.getX e).weight)
+    (hfs : ∀ (pre : List Nat) (l : List (Nat × Nat)), (LK.put (pre.foldl (fun s e => setParentS
+      (sH t v) u e s) St) u l .children).nodes.size = St.nodes.size) :
     let kids := (t.nodes.getX v).children
     let sel := fun e => lookup side e == some sd
     let F := fun (s : Core) (e : Nat) => setParentS (sH t v) u e s
@@ -1634,17 +1617,14 @@ theorem child_loop_ok {κ : Caps} {St t : Core} {L : Loc} {v u : Nat}
         (by simp [evList, Exp.ev, L3, Machine.State.upd, hv1]) ek
       set L4 := Machine.State.setLocs L3 ["f", "x"] ((lookupP .side).rets.map Lk)
       have h4f : L4 "f" = if ((lookup side kids[j]).map sideN).isSome then 1 else 0 := by
-        simp [L4, lookupP, Machine.State.setLocs,
-          Machine.State.upd, hfk]
+        simp [L4, lookupP, Machine.State.setLocs, Machine.State.upd, hfk]
       have h4x : L4 "x" = ((lookup side kids[j]).map sideN).getD 0 := by
-        simp [L4, lookupP, Machine.State.setLocs,
-          Machine.State.upd, hvk']
+        simp [L4, lookupP, Machine.State.setLocs, Machine.State.upd, hvk']
       have hfr4 : ∀ r, r ≠ "j" → r ≠ "e" → r ≠ "f" → r ≠ "x" → r ≠ "w" → r ≠ "ws" → r ≠ "nk" →
         L4 r = L r := by
         intro r h1 h2 h3 h4 h5 h6 h7
         simp only [L4, L3, lookupP, Machine.State.setLocs, List.map,
-          Machine.State.upd, ite_eq_right h1, ite_eq_right h2,
-          ite_eq_right h3, ite_eq_right h4]
+          Machine.State.upd, ite_eq_right h1, ite_eq_right h2, ite_eq_right h3, ite_eq_right h4]
         exact hfr r h1 h2 h3 h4 h5 h6 h7
       have h4s : L4 "sd" = sideN sd := by
         rw [hfr4 "sd" (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
@@ -1685,11 +1665,9 @@ theorem child_loop_ok {κ : Caps} {St t : Core} {L : Loc} {v u : Nat}
                 rw [hfs]
                 exact (hkSN h1).1)
               rfl
-            have hs5 : {
-              S with
+            have hs5 : { S with
               nodes := S.nodes.modify kids[j] (NF.set · u .livePar)
-            } = S5 := by
-              simp only [S5, setParentS, h1, ite_false]; rfl
+            } = S5 := by simp only [S5, setParentS, h1, ite_false]; rfl
             rw [hs5] at ew
             exact ⟨_, evalF_ite_f (by simp [Exp.ev, Machine.BinOp.eval, h4h, h1]) ew, by simp
               [Exp.cost]⟩
@@ -1721,8 +1699,7 @@ theorem child_loop_ok {κ : Caps} {St t : Core} {L : Loc} {v u : Nat}
             simp [S6]
           simp only [evalF, Exp.ev, h4u, h4e, hvU, hso, Exp.cost]
         obtain ⟨c7, e7, hc7⟩ := wtS_ok (κ := κ) (s := S6) (L := L4) (h := sH t v) (e := kids[j])
-          h4h h4e
-          (fun h1 => (hkSN h1).2)
+          h4h h4e (fun h1 => (hkSN h1).2)
         have hwj : drainWt S6.nodes (sH t v) kids[j] = sWt t v kids[j] := by
           simp only [sWt, drainWt]; split
           · rfl
@@ -1731,23 +1708,20 @@ theorem child_loop_ok {κ : Caps} {St t : Core} {L : Loc} {v u : Nat}
         set L7 := upd L4 "w" (sWt t v kids[j])
         have e8 := evalF_assign_ok (κ := κ) (s := S6) (L := L7) (x := "ws") (e := "ws" + "w")
           (v := (pre.map (sWt t v)).sum + sWt t v kids[j])
-          (by simp [Exp.ev, Machine.BinOp.eval, L7, L4, L3, lookupP,
-            Machine.State.setLocs,
+          (by simp [Exp.ev, Machine.BinOp.eval, L7, L4, L3, lookupP, Machine.State.setLocs,
             Machine.State.upd, hws1])
         refine ⟨_, _, _, evalF_seq_ok2 e1 (evalF_seq_ok2 e2 (evalF_ite_t hsel1 one_ne_zero
           (evalF_seq_ok2 e5 (evalF_seq_ok2 e6 (evalF_seq_ok2 e7 e8))))), ?_, ?_, ?_, ?_⟩
         · simp only [encS, List.length_map] at hck
           simp only [Exp.cost, costList, chSel, List.map, List.sum_cons, List.sum_nil,
-            List.length_cons,
-            List.length_nil] at hck hc5 hc7 ⊢
+            List.length_cons, List.length_nil] at hck hc5 hc7 ⊢
           omega
         · rw [htk, ite_eq_left hs]
         · rw [htk, ite_eq_left hs]; simp [Machine.State.upd]
         · intro r h1 h2 h3 h4 h5 h6
           simp only [L7, Machine.State.upd, ite_eq_right h5, ite_eq_right h6]
           simp only [L4, L3, lookupP, Machine.State.setLocs, List.map,
-            Machine.State.upd, ite_eq_right h1,
-            ite_eq_right h2, ite_eq_right h3, ite_eq_right h4]
+            Machine.State.upd, ite_eq_right h1, ite_eq_right h2, ite_eq_right h3, ite_eq_right h4]
           exact hF1 r h1 h2 h3 h4 h5 h6
       · have hsel0 : chSel.ev κ S L4 = some 0 := by
           have hn : lookup side kids[j] ≠ some sd := by simpa [sel] using hs
@@ -1761,18 +1735,15 @@ theorem child_loop_ok {κ : Caps} {St t : Core} {L : Loc} {v u : Nat}
           ?_, ?_, ?_⟩
         · simp only [encS, List.length_map] at hck
           simp only [Exp.cost, costList, chSel, List.map, List.sum_cons, List.sum_nil,
-            List.length_cons,
-            List.length_nil] at hck ⊢
+            List.length_cons, List.length_nil] at hck ⊢
           omega
         · rw [htk, ite_eq_right hs, List.append_nil]
         · rw [htk, ite_eq_right hs, List.append_nil]
-          simp only [L4, L3, lookupP, Machine.State.setLocs, List.map,
-            Machine.State.upd]
+          simp only [L4, L3, lookupP, Machine.State.setLocs, List.map, Machine.State.upd]
           simpa using hws1
         · intro r h1 h2 h3 h4 h5 h6
           simp only [L4, L3, lookupP, Machine.State.setLocs, List.map,
-            Machine.State.upd, ite_eq_right h1,
-            ite_eq_right h2, ite_eq_right h3, ite_eq_right h4]
+            Machine.State.upd, ite_eq_right h1, ite_eq_right h2, ite_eq_right h3, ite_eq_right h4]
           exact hF1 r h1 h2 h3 h4 h5 h6)
   rw [List.take_length] at hS' hws'
   exact ⟨S', L', c, he, hc, hS', hws', hF⟩

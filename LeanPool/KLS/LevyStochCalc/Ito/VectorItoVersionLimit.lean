@@ -377,23 +377,17 @@ private theorem stronglyMeasurable_limit_of_localized_paths {G : Set Ω}
 /-- **A continuous adapted version of a vector Itô process exists** when the coefficients have
 finite energy on every bounded window, the filtration is constant before time `0` and contains
 the measurable null sets. -/
-theorem exists_isVectorItoVersion_of_unbounded
-    (W : Multidim.MultidimBrownianMotion P d)
-    (ℱ : Filtration ℝ ‹MeasurableSpace Ω›)
-    (hcoord : ∀ k : Fin d, IsBrownianFiltration (W.W k) ℱ)
-    (H : Fin n → Fin d → Ω → ℝ → ℝ)
-    (hHm : ∀ p k, Measurable (Function.uncurry (H p k)))
-    (hHp : ∀ p k, Probability.ProgressivelyMeasurable ℱ (H p k))
-    (hHs : ∀ (p : Fin n) (k : Fin d) (T : ℝ), 0 < T → ∫⁻ ω, ∫⁻ s in Set.Icc (0 : ℝ) T,
-      (‖H p k ω s‖₊ : ℝ≥0∞) ^ 2 ∂volume ∂P < ⊤)
-    (hℱ0 : ∀ t : ℝ, t ≤ 0 → ℱ 0 ≤ ℱ t)
-    (hnull : ∀ s : Set Ω, MeasurableSet s → P s = 0 → MeasurableSet[ℱ 0] s)
-    {X₀ : Ω → Fin n → ℝ} (hX₀ : ∀ p : Fin n, Measurable[ℱ 0] fun ω => X₀ ω p)
-    (bdrift : Fin n → Ω → ℝ → ℝ) (hbm : ∀ p, Measurable (Function.uncurry (bdrift p)))
-    (hbp : ∀ p, Probability.ProgressivelyMeasurable ℱ (bdrift p))
-    (hbq : ∀ (p : Fin n) (T : ℝ), 0 < T → ∫⁻ ω, ∫⁻ s in Set.Icc (0 : ℝ) T,
-      (‖bdrift p ω s‖₊ : ℝ≥0∞) ^ 2 ∂volume ∂P < ⊤) :
-    ∃ X : ℝ → Ω → Fin n → ℝ,
+theorem exists_isVectorItoVersion_of_unbounded (W : Multidim.MultidimBrownianMotion P d) (ℱ :
+    Filtration ℝ ‹MeasurableSpace Ω›) (hcoord : ∀ k : Fin d, IsBrownianFiltration (W.W k) ℱ) (H :
+    Fin n → Fin d → Ω → ℝ → ℝ) (hHm : ∀ p k, Measurable (Function.uncurry (H p k))) (hHp : ∀ p k,
+    Probability.ProgressivelyMeasurable ℱ (H p k)) (hHs : ∀ (p : Fin n) (k : Fin d) (T : ℝ), 0 < T
+    → ∫⁻ ω, ∫⁻ s in Set.Icc (0 : ℝ) T, (‖H p k ω s‖₊ : ℝ≥0∞) ^ 2 ∂volume ∂P < ⊤) (hℱ0 : ∀ t : ℝ, t
+    ≤ 0 → ℱ 0 ≤ ℱ t) (hnull : ∀ s : Set Ω, MeasurableSet s → P s = 0 → MeasurableSet[ℱ 0] s) {X₀ :
+    Ω → Fin n → ℝ} (hX₀ : ∀ p : Fin n, Measurable[ℱ 0] fun ω => X₀ ω p) (bdrift : Fin n → Ω → ℝ →
+    ℝ) (hbm : ∀ p, Measurable (Function.uncurry (bdrift p))) (hbp : ∀ p,
+    Probability.ProgressivelyMeasurable ℱ (bdrift p)) (hbq : ∀ (p : Fin n) (T : ℝ), 0 < T → ∫⁻ ω,
+    ∫⁻ s in Set.Icc (0 : ℝ) T, (‖bdrift p ω s‖₊ : ℝ≥0∞) ^ 2 ∂volume ∂P < ⊤) : ∃ X : ℝ → Ω → Fin n
+    → ℝ,
       IsVectorItoVersion W ℱ hcoord H hHm hHp hHs X₀ bdrift X := by
   classical
   have hle0 : ∀ t : ℝ, ℱ 0 ≤ ℱ t := by
@@ -403,30 +397,23 @@ theorem exists_isVectorItoVersion_of_unbounded
     · exact hℱ0 t ht.le
   have hX₀' : ∀ p : Fin n, Measurable fun ω => X₀ ω p := fun p => (hX₀ p).mono (ℱ.le 0) le_rfl
   obtain ⟨ms, hmsge, hmslt⟩ := exists_seq_clampMesh_window_lt (P := P) hHm hbm hHs hbq
-  have hex : ∀ j : ℕ, ∃ Z : ℝ → Ω → Fin n → ℝ,
-      IsVectorItoVersion W ℱ hcoord (clampCoeff H j)
-        (fun p k => measurable_clampCoeff hHm j p k)
-        (fun p k => progressivelyMeasurable_clampCoeff hHp j p k)
-        (fun p k T' hT' => energy_clampCoeff_lt_top j p k T' hT')
-        X₀ (clampDrift bdrift j) Z := fun j =>
-    exists_isVectorItoVersion W ℱ hcoord (clampCoeff H j)
-      (fun p k => measurable_clampCoeff hHm j p k)
-      (fun p k => progressivelyMeasurable_clampCoeff hHp j p k)
-      (fun p k T' hT' => energy_clampCoeff_lt_top j p k T' hT')
-      (Nat.cast_nonneg j) (abs_clampCoeff_le H j) hℱ0 hnull hX₀ (clampDrift bdrift j)
-      (fun p => measurable_clampDrift hbm j p)
-      (fun p => progressivelyMeasurable_clampDrift hbp j p)
-      (Nat.cast_nonneg j) (abs_clampDrift_le bdrift j)
+  have hex : ∀ j : ℕ, ∃ Z : ℝ → Ω → Fin n → ℝ, IsVectorItoVersion W ℱ hcoord (clampCoeff H j) (fun
+      p k => measurable_clampCoeff hHm j p k) (fun p k => progressivelyMeasurable_clampCoeff hHp j
+      p k) (fun p k T' hT' => energy_clampCoeff_lt_top j p k T' hT') X₀ (clampDrift bdrift j) Z :=
+      fun j =>
+    exists_isVectorItoVersion W ℱ hcoord (clampCoeff H j) (fun p k => measurable_clampCoeff hHm j
+      p k) (fun p k => progressivelyMeasurable_clampCoeff hHp j p k) (fun p k T' hT' =>
+      energy_clampCoeff_lt_top j p k T' hT') (Nat.cast_nonneg j) (abs_clampCoeff_le H j) hℱ0 hnull
+      hX₀ (clampDrift bdrift j) (fun p => measurable_clampDrift hbm j p) (fun p =>
+      progressivelyMeasurable_clampDrift hbp j p) (Nat.cast_nonneg j) (abs_clampDrift_le bdrift j)
   choose Xj hXj using hex
   -- the window suprema of consecutive differences, in dyadic form
-  obtain ⟨Sraw, hSraw⟩ : ∃ Sraw : ℕ → ℕ → Ω → ℝ≥0∞,
-      Sraw = fun (m i : ℕ) (ω : Ω) => ⨆ q : ℕ,
+  obtain ⟨Sraw, hSraw⟩ : ∃ Sraw : ℕ → ℕ → Ω → ℝ≥0∞, Sraw = fun (m i : ℕ) (ω : Ω) => ⨆ q : ℕ,
       (‖dyadicRunMax (fun t ω => ‖Xj (ms (i + 1)) t ω - Xj (ms i) t ω‖)
         ((m : ℝ) + 1) q ω‖₊ : ℝ≥0∞) := ⟨_, rfl⟩
   obtain ⟨S, hSdef⟩ : ∃ S : ℕ → ℕ → Ω → ℝ≥0∞,
       S = fun (m i : ℕ) (ω : Ω) => if m ≤ i then Sraw m i ω else 0 := ⟨_, rfl⟩
-  have hArm : ∀ (i : ℕ) (t : ℝ),
-      Measurable fun ω => ‖Xj (ms (i + 1)) t ω - Xj (ms i) t ω‖ :=
+  have hArm : ∀ (i : ℕ) (t : ℝ), Measurable fun ω => ‖Xj (ms (i + 1)) t ω - Xj (ms i) t ω‖ :=
     fun i t => (((hXj (ms (i + 1))).measurable t).sub ((hXj (ms i)).measurable t)).norm
   have hSrawm : ∀ m i : ℕ, Measurable (Sraw m i) := by
     intro m i
@@ -437,26 +424,22 @@ theorem exists_isVectorItoVersion_of_unbounded
     by_cases h : m ≤ i
     · simpa [hSdef, h] using hSrawm m i
     · simp [hSdef, h]
-  have hSrawEq : ∀ (m i : ℕ) (ω : Ω), Sraw m i ω
-      = ⨆ t : Set.Icc (0 : ℝ) ((m : ℝ) + 1),
+  have hSrawEq : ∀ (m i : ℕ) (ω : Ω), Sraw m i ω = ⨆ t : Set.Icc (0 : ℝ) ((m : ℝ) + 1),
         (‖Xj (ms (i + 1)) (t : ℝ) ω - Xj (ms i) (t : ℝ) ω‖₊ : ℝ≥0∞) := by
     intro m i ω
     have hcont : Continuous fun t : ℝ => ‖Xj (ms (i + 1)) t ω - Xj (ms i) t ω‖ :=
       (((hXj (ms (i + 1))).continuous_path ω).sub ((hXj (ms i)).continuous_path ω)).norm
-    have hcad : ∀ t : ℝ, Filter.Tendsto
-        (fun s => ‖Xj (ms (i + 1)) s ω - Xj (ms i) s ω‖) (nhdsWithin t (Set.Ioi t))
-        (nhds ‖Xj (ms (i + 1)) t ω - Xj (ms i) t ω‖) :=
-      fun t => (hcont.tendsto t).mono_left nhdsWithin_le_nhds
+    have hcad : ∀ t : ℝ, Filter.Tendsto (fun s => ‖Xj (ms (i + 1)) s ω - Xj (ms i) s ω‖)
+      (nhdsWithin t (Set.Ioi t)) (nhds ‖Xj (ms (i + 1)) t ω - Xj (ms i) t ω‖) := fun t =>
+      (hcont.tendsto t).mono_left nhdsWithin_le_nhds
     simp only [hSraw]
-    rw [← iSup_enorm_eq_iSup_dyadicRunMax
-      (M := fun t ω => ‖Xj (ms (i + 1)) t ω - Xj (ms i) t ω‖) (T := (m : ℝ) + 1) (ω := ω)
-      (by positivity) hcad]
+    rw [← iSup_enorm_eq_iSup_dyadicRunMax (M := fun t ω => ‖Xj (ms (i + 1)) t ω - Xj (ms i) t ω‖)
+      (T := (m : ℝ) + 1) (ω := ω) (by positivity) hcad]
     exact iSup_congr fun t => by rw [nnNorm_norm]
   -- the geometric decay of the window energies
-  have hSsq : ∀ m i : ℕ, m ≤ i →
-      ∫⁻ ω, (S m i ω) ^ 2 ∂P ≤ 64 * (n : ℝ≥0∞) ^ 2 * ((2 : ℝ≥0∞)⁻¹) ^ (2 * i) :=
-    norm_sq_dyadic_version_difference_le W ℱ hcoord H hHm hHp bdrift hbm ms hmslt Xj hXj Sraw S
-      hSdef hSrawEq
+  have hSsq : ∀ m i : ℕ, m ≤ i → ∫⁻ ω, (S m i ω) ^ 2 ∂P ≤ 64 * (n : ℝ≥0∞) ^ 2 * ((2 : ℝ≥0∞)⁻¹) ^
+    (2 * i) := norm_sq_dyadic_version_difference_le W ℱ hcoord H hHm hHp bdrift hbm ms hmslt Xj
+    hXj Sraw S hSdef hSrawEq
   have hSint : ∀ m i : ℕ, m ≤ i →
       ∫⁻ ω, S m i ω ∂P ≤ (1 + 64 * (n : ℝ≥0∞) ^ 2) * ((2 : ℝ≥0∞)⁻¹) ^ i := by
     intro m i hmi
@@ -464,8 +447,7 @@ theorem exists_isVectorItoVersion_of_unbounded
     have h2t : ((2 : ℝ≥0∞)⁻¹) ≠ ⊤ := by simp
     have hε0 : ((2 : ℝ≥0∞)⁻¹) ^ i ≠ 0 := pow_ne_zero i h2
     have hεt : ((2 : ℝ≥0∞)⁻¹) ^ i ≠ ⊤ := ENNReal.pow_ne_top h2t
-    have hsq : ∫⁻ ω, (S m i ω) ^ 2 ∂P
-        ≤ 64 * (n : ℝ≥0∞) ^ 2 * (((2 : ℝ≥0∞)⁻¹) ^ i) ^ 2 := by
+    have hsq : ∫⁻ ω, (S m i ω) ^ 2 ∂P ≤ 64 * (n : ℝ≥0∞) ^ 2 * (((2 : ℝ≥0∞)⁻¹) ^ i) ^ 2 := by
       have h := hSsq m i hmi
       rwa [show ((2 : ℝ≥0∞)⁻¹) ^ (2 * i) = (((2 : ℝ≥0∞)⁻¹) ^ i) ^ 2 by
         rw [two_mul, pow_add, sq]] at h
@@ -588,8 +570,7 @@ theorem exists_isVectorItoVersion_of_unbounded
       refine ne_of_lt (lt_of_le_of_lt (tsum_le_tsum hbound) ?_)
       refine lt_of_le_of_lt (le_of_eq ?_) (lt_top_iff_ne_top.mpr hgeom)
       exact tsum_congr fun i => (one_mul _).symm
-    filter_upwards [ae_tendsto_zero_of_lintegral_summable (μ := P) hmeas hsum, hae]
-      with ω hω hωG
+    filter_upwards [ae_tendsto_zero_of_lintegral_summable (μ := P) hmeas hsum, hae] with ω hω hωG
     have hωG' : ω ∈ G := by rw [hGdef]; exact hωG
     have h1 : Filter.Tendsto (fun i => Xj (ms (i + ⌈t⌉₊)) t ω) Filter.atTop
         (𝓝 (vectorItoProcess W ℱ hcoord H hHm hHp hHs X₀ bdrift t ω)) :=

@@ -116,17 +116,13 @@ private theorem coarse_slope_bound (σ h Δ K : ℝ) (hσ : |σ| ≤ K) (hh : |h
 
 /-- The coarse connection of the final draft, with the actual window, actual
 trial, and the weight bound for the finite family `P_k`. -/
-theorem coarse_gridConnection
-    {a cstar A R C₁ : ℝ} {m : ℕ → ℕ} {k K₁ K₃ : ℕ} {u : Lattice}
-    (C : CoarseBlock a cstar A R C₁ m k u) (ω : Environment)
-    (T t G dl dr K Cm : ℝ)
-    (ha₀ : 0 < a) (ha₁ : a < 1) (hK₁ : 1 ≤ K₁) (hK₃ : 1 ≤ K₃)
-    (hjk : C.j ≤ k) (ht : 0 ≤ t) (hcs : cstar = 50 / min a (1 - a))
-    (hdl : |dl| ≤ K) (hdr : |dr| ≤ K) (hCm : 0 ≤ Cm) (hGC : 0 ≤ G + 2 * Cm)
-    (huR : |transverse a u| ≤ R * (2 : ℝ) ^ k)
-    (htrial : ω ∈ C.cappedTrial G K)
-    (hweight : ∀ q ∈ pathFamily a cstar A R C₁ m k K₁ K₃ (siteMask ω T),
-      -2 * Cm * ((q.2.1.1 + q.2.1.2 : ℕ) : ℝ) - t / 2 ≤ pathWeight ω q.2.2) :
+theorem coarse_gridConnection {a cstar A R C₁ : ℝ} {m : ℕ → ℕ} {k K₁ K₃ : ℕ} {u : Lattice} (C :
+    CoarseBlock a cstar A R C₁ m k u) (ω : Environment) (T t G dl dr K Cm : ℝ) (ha₀ : 0 < a) (ha₁
+    : a < 1) (hK₁ : 1 ≤ K₁) (hK₃ : 1 ≤ K₃) (hjk : C.j ≤ k) (ht : 0 ≤ t) (hcs : cstar = 50 / min a
+    (1 - a)) (hdl : |dl| ≤ K) (hdr : |dr| ≤ K) (hCm : 0 ≤ Cm) (hGC : 0 ≤ G + 2 * Cm) (huR :
+    |transverse a u| ≤ R * (2 : ℝ) ^ k) (htrial : ω ∈ C.cappedTrial G K) (hweight : ∀ q ∈
+    pathFamily a cstar A R C₁ m k K₁ K₃ (siteMask ω T), -2 * Cm * ((q.2.1.1 + q.2.1.2 : ℕ) : ℝ) -
+    t / 2 ≤ pathWeight ω q.2.2) :
     let Q := workingRegion a A R C₁ m k
     let θ := slopeCutoff a
     let Δ := deviationBound K₁ K₃
@@ -158,8 +154,7 @@ theorem coarse_gridConnection
     simpa only [g, gammaStream, Nat.cast_add, Nat.cast_one, add_assoc] using
       gammaPoint_step b a u (C.I + (s : ℤ))
   have hgl (s : ℕ) : lev (g s) = C.I + (s : ℤ) := gammaPoint_level _ _ _ _
-  have hg (s : ℕ) (hs : s ≤ l) :
-      g s ∈ Q ∧ b (g s) = false ∧ |transverse a (g s) - ρ| ≤ (Δ : ℝ) :=
+  have hg (s : ℕ) (hs : s ≤ l) : g s ∈ Q ∧ b (g s) = false ∧ |transverse a (g s) - ρ| ≤ (Δ : ℝ) :=
     gammaPoint_bounds b a K₁ K₃ Q ha₀ ha₁ hK₁ hK₃ (goodEvent_siteMask hE) u C.site_mem _
       (gammaDefined_between hγ hγend (by omega) (by omega))
   have hg₀ : g 0 = gammaPoint b a u C.I := by simp only [g, gammaStream, Nat.cast_zero, add_zero]
@@ -167,8 +162,7 @@ theorem coarse_gridConnection
     have hΔ : K₃ ^ 2 ≤ Δ := by
       have hlo : K₃ ^ 2 ≤ (2 * K₃ ^ 2 + 1) ^ 2 :=
         le_trans (by omega) (Nat.le_self_pow (by norm_num) _)
-      exact hlo.trans (by
-        exact le_trans (Nat.le_mul_of_pos_left _ hK₁) (Nat.le_succ _))
+      exact hlo.trans (by exact le_trans (Nat.le_mul_of_pos_left _ hK₁) (Nat.le_succ _))
     have hlen : K₃ ^ 2 ≤ l + 1 := hΔ.trans (by
       have hi : (Δ : ℝ) ≤ ((l + 1 : ℕ) : ℝ) := by
         push_cast
@@ -200,11 +194,10 @@ theorem coarse_gridConnection
     have h₂ : lev (x.vertex i) ≤ C.I + (l : ℤ) - (m' : ℤ) := (hxB i).2.1
     exact hQ _ (by omega) (by omega) ((hxρ i).trans (by linarith only [hcP, hP0]))
   let Wx := G * ((l - 2 * m' : ℕ) : ℝ) - K * (w : ℝ)
-  obtain ⟨v, v', α, β, hα, hβ₁, hβ₂, hvl, hv'l, ⟨iv, hiv⟩, ⟨iv', hiv'⟩, hbox, hv'nt,
-      e, p₂, hend₂, hw₂, hloc₂⟩ :=
-    coarse_trim_piece ω T θ K₃ K₁ Q a ρ B w Wx hθ hθ' hK₃ hK₁ hE hw0 x₀ d x
-      (by change 2 * r + 1 ≤ d.1 + d.2; omega)
-      hxQ hxw (fun i => (hxρ i).trans (by linarith only [hcP, hP0])) hxW.le
+  obtain ⟨v, v', α, β, hα, hβ₁, hβ₂, hvl, hv'l, ⟨iv, hiv⟩, ⟨iv', hiv'⟩, hbox, hv'nt, e, p₂, hend₂,
+    hw₂, hloc₂⟩ := coarse_trim_piece ω T θ K₃ K₁ Q a ρ B w Wx hθ hθ' hK₃ hK₁ hE hw0 x₀ d x (by
+    change 2 * r + 1 ≤ d.1 + d.2; omega) hxQ hxw (fun i => (hxρ i).trans (by linarith only [hcP,
+    hP0])) hxW.le
   change α ≤ r at hα
   change d.1 + d.2 ≤ β + r at hβ₁
   have hv : v ∈ C.sites := hiv ▸ hxB iv
@@ -225,11 +218,9 @@ theorem coarse_gridConnection
   obtain ⟨hγ₁, hγ₂⟩ := abs_le.mp hγρ
   obtain ⟨hv₁, hv₂⟩ := abs_le.mp hvρ
   have hn₁ : (lev v - C.I).toNat = m' + α := by omega
-  obtain ⟨s₁, hs₁, hs10, hs1end, hs1len, hs1loc⟩ :=
-    C.selected_arrival ω T (40 * P) B ha₀ ha₁ hK₁ hK₃ v hv hE hγ hgt
-      (by change lev v ≤ C.I + (m' : ℤ) + (r : ℤ); omega)
-      hbox (by change L ≤ (lev v - C.I).toNat; rw [hn₁]; omega)
-      (by
+  obtain ⟨s₁, hs₁, hs10, hs1end, hs1len, hs1loc⟩ := C.selected_arrival ω T (40 * P) B ha₀ ha₁ hK₁
+    hK₃ v hv hE hγ hgt (by change lev v ≤ C.I + (m' : ℤ) + (r : ℤ); omega) hbox (by change L ≤
+    (lev v - C.I).toNat; rw [hn₁]; omega) (by
         rw [hn₁, Nat.cast_add]
         have hθα := mul_nonneg hθ.le (Nat.cast_nonneg (α := ℝ) α)
         exact abs_le.mpr ⟨by linarith only [hγ₁, hγ₂, hv₁, hv₂, hθm, hθα, hwbig, hPw, hΔ0],
@@ -248,10 +239,8 @@ theorem coarse_gridConnection
   have hv'band : |transverse a v' - transverse a C.centre| ≤ 8 * (w : ℝ) := hv'.2.2
   obtain ⟨hv'c₁, _⟩ := abs_le.mp hv'band
   obtain ⟨i, _, hin, _, s₃, hs₃, s₄, hs₄, hs30, hs3end, hs40, hs4end, hs3len, hs4len, hs3loc,
-    hs4loc⟩ :=
-    C.selected_merge ω T (40 * P) B ha₀ ha₁ hK₁ hK₃ v' hv' hE hγ hγend hgt hv'Q hv'nt
-      (by change C.upperLevel - (m' : ℤ) - (r : ℤ) ≤ lev v'; omega) (by omega)
-      (by
+    hs4loc⟩ := C.selected_merge ω T (40 * P) B ha₀ ha₁ hK₁ hK₃ v' hv' hE hγ hγend hgt hv'Q hv'nt
+      (by change C.upperLevel - (m' : ℤ) - (r : ℤ) ≤ lev v'; omega) (by omega) (by
         change transverse a (gammaPoint b a u (lev v' + ((0 : ℕ) : ℤ))) < _
         rw [Nat.cast_zero, add_zero, hgβ]
         linarith only [hgβ₂, hv'c₁, hc₁, hh₂, hNw1, hwbig, hΔ0])
@@ -318,10 +307,8 @@ theorem coarse_gridConnection
     exact_mod_cast (show l - 2 * m' ≤ β + r by omega)
   rw [hc₂m, hc₃, Nat.cast_add] at hyw
   have hαR : (α : ℝ) ≤ r := by exact_mod_cast hα
-  have hCmb := mul_le_mul_of_nonneg_left
-    (show ((m' : ℝ) + α) + ((l : ℝ) - m' - β) ≤ 2 * (m' : ℝ) + 2 * r by
-      linarith only [hβR, hαR])
-    (by linarith only [hCm] : 0 ≤ 2 * Cm)
+  have hCmb := mul_le_mul_of_nonneg_left (show ((m' : ℝ) + α) + ((l : ℝ) - m' - β) ≤ 2 * (m' : ℝ)
+    + 2 * r by linarith only [hβR, hαR]) (by linarith only [hCm] : 0 ≤ 2 * Cm)
   have hG₂ := mul_le_mul_of_nonneg_right (show 2 * (m' : ℝ) ≤ 4 * cstar * P by
     linarith only [hm₂, hcP, hPw, hwbig, hP0, hΔ0]) hGC
   have hKw := mul_le_mul_of_nonneg_left hPw (by linarith only [hK0, hr0] : 0 ≤ K + 2 * (r : ℝ))

@@ -3686,66 +3686,48 @@ pairings `≤ D_*^{-200}`), the event rows of each group are Bessel with constan
 containing `u_b`-cells, so `lem:lift-composition` (`lift_composition_dep`, `liftConst_le_G0`) bounds
 the row outputs, and the exact-subtotal errors are negligible (`side_errors_negligible`, with the
 coefficient bound of `frozen_coeffs`). -/
-theorem linear_energy (l : Fin 4) (s : List (CatCol bf.Vtx))
-    (hT : ∀ e ∈ s, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
-      e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.1 e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
-    (hne : A.cells.Nonempty) (hanc : A.AncClosed)
-    {ι : Type*} [Fintype ι] (grp : ι → bf.Grp) (hgrp : Function.Injective grp) (k : ℕ)
-    (hcol : ∀ G, (grp G).1 = k) {j : ℕ} (hj : j ≤ 4) (hPH : fp.bbase j + fp.P ≤ fp.Hmax)
-    (ls : List (ℕ × Bool))
-    (S : ModeSchedule) {Cj CA CT CK : ℕ} {δs W : ℝ} (hV : S.Valid Cj CA CT CK δs W)
-    (hCj : 340 ≤ Cj) (hCA : 1 ≤ CA) (hδs : 0 < δs) (hδ1 : δs ≤ 1) (hd2 : 2 ≤ S.dmax)
-    (hD : 2 ≤ S.Dstar) (hB : 2 ≤ S.Bstar) (hQ : 1 ≤ S.Q0) (hDm : 2 ≤ S.Dm)
-    (hW : 8 * ((S.dmax : ℝ) + 1) ^ 3 * Real.log (2 * S.H) / Real.log 2 ≤ W)
-    (D dB : ℕ) {H δc N kk : ℝ} (hHed : 2 ≤ fp.Hed) (hH : 1 ≤ H) (hδc : 0 < δc) (hN0 : 0 ≤ N)
-    (hNl : ∀ I ∈ A.cells,
-      ((mainLabels A.G fp.Mc (bf.origCols l) s I (fp.brank j)).card : ℝ) ≤ N)
-    {n : ℕ} (Ms : ι → ModeSystem A.G n) (q : ι → ℕ) (hq : ∀ G, 1 ≤ q G ∧ q G ≤ S.Q0) (L : ∀ G,
-        LiftData (bf.Lab ⊕ Fin fp.Mc) (Ms G).Md)
-    (gs : ι → ℤ)
-    (hex : ∀ G, fp.MainLiftExports l s (grp G) j d D dB H (gs G) (L G) (Ms G).wave (Ms G).cellOf)
-    (hεM : ∀ G m, (L G).εM m = (Ms G).L.εM m)
-    (hdim : ∀ G p, (Ms G).dvOf p + (Ms G).zc.dim ≤ S.dmax) {M : ℕ} (hM1 : 1 ≤ M)
-    (hMD : (M : ℝ) ≤ 2 * S.Dm)
-    (hM : ∀ G (U : ℤ × ℤ), (((Ms G).alive U).image (Ms G).keyOf).card ≤ M)
-    (hδ : ∀ G, 0 < (Ms G).δc) (hΛ : ∀ G, (Ms G).Λ ≤ S.Dstar) (Kf : ℕ)
-    (hDg : ∀ G, gaugeSqNorm (Ms G).zc.dim (Ms G).δc ≤ S.Dstar)
-    (hKf : ∀ G, 2 * gaugeTail (Ms G).zc.dim (Ms G).δc / 2 ^ Kf * S.Dstar ^ 300 ≤ 1)
-    (hBox : (S.Q0 : ℝ) * 2 ^ (Kf + 1) ≤ S.Bstar) (hεw : ∀ G m, S.Dstar⁻¹ ≤ (Ms G).L.εM m)
-    (halive : ∀ G (U : ℤ × ℤ), (((Ms G).alive U).card : ℝ) ≤ S.Dstar)
-    (hpath : ∀ y, (∑ G, ((Ms G).ptSet y).card : ℝ) ≤ S.Dstar)
-    (hstar : fp.modeStar D dB H δc N kk ≤ S.Dstar)
-    {CF : ℝ} (hCF : 0 ≤ CF)
-    (hnorm : ∀ jb : Fin 2, ∀ U ∈ A.cells, ‖columnL2Restriction (dyadicGridCell A.G U.1 U.2)
-      (dyadicGridCell_measurable A.G U.1 U.2) (bf.P l jb).Z‖ ^ 2 ≤ CF * dyadicGridLength A.G U.1)
-    (R₀ : ℤ) (Bs : Finset ℤ) (hgrid : ∀ b ∈ Bs, (S.K : ℤ) ∣ b - R₀)
-    {ra rb : ℝ} (hroot : ∀ I ∈ A.cells, dyadicGridCell A.G I.1 I.2 ⊆ Set.Icc ra rb)
-    {τ : ℝ} (hτ : 0 < τ) (hτ1 : τ ≤ 1)
-    (hHτ : Real.exp (A.Dg * (1 + Real.log A.Hsrc + Real.log τ⁻¹) ^ A.Dg) ≤ fp.Hed)
-    {Nq : ℕ} (hNq : ∀ y, ((Finset.univ : Finset (ι × (bf.Lab ⊕ Fin fp.Mc))).filter fun q =>
-      ∃ I ∈ A.cells, (∃ k', fp.Cert k' (grp q.1) I) ∧
-        ∃ p : Fin fp.P, y ∈ dyadicGridCell A.G I.1 I.2 ∧
-        q.2 ∈ mainLabelsM A.G fp.Mc (bf.origCols l) s I (fp.brank j)
-          (fp.bmask I (grp q.1) j (p + 1)) d).card ≤ Nq)
+theorem linear_energy (l : Fin 4) (s : List (CatCol bf.Vtx)) (hT : ∀ e ∈ s, ∃ R ∈ residueBox
+    (bf.vtag e.tag).dim 9, ∃ γ : ℝ, e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
+    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.1 e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s) (hne :
+    A.cells.Nonempty) (hanc : A.AncClosed) {ι : Type*} [Fintype ι] (grp : ι → bf.Grp) (hgrp :
+    Function.Injective grp) (k : ℕ) (hcol : ∀ G, (grp G).1 = k) {j : ℕ} (hj : j ≤ 4) (hPH :
+    fp.bbase j + fp.P ≤ fp.Hmax) (ls : List (ℕ × Bool)) (S : ModeSchedule) {Cj CA CT CK : ℕ} {δs W
+    : ℝ} (hV : S.Valid Cj CA CT CK δs W) (hCj : 340 ≤ Cj) (hCA : 1 ≤ CA) (hδs : 0 < δs) (hδ1 : δs
+    ≤ 1) (hd2 : 2 ≤ S.dmax) (hD : 2 ≤ S.Dstar) (hB : 2 ≤ S.Bstar) (hQ : 1 ≤ S.Q0) (hDm : 2 ≤ S.Dm)
+    (hW : 8 * ((S.dmax : ℝ) + 1) ^ 3 * Real.log (2 * S.H) / Real.log 2 ≤ W) (D dB : ℕ) {H δc N kk
+    : ℝ} (hHed : 2 ≤ fp.Hed) (hH : 1 ≤ H) (hδc : 0 < δc) (hN0 : 0 ≤ N) (hNl : ∀ I ∈ A.cells,
+    ((mainLabels A.G fp.Mc (bf.origCols l) s I (fp.brank j)).card : ℝ) ≤ N) {n : ℕ} (Ms : ι →
+    ModeSystem A.G n) (q : ι → ℕ) (hq : ∀ G, 1 ≤ q G ∧ q G ≤ S.Q0) (L : ∀ G, LiftData (bf.Lab ⊕
+    Fin fp.Mc) (Ms G).Md) (gs : ι → ℤ) (hex : ∀ G, fp.MainLiftExports l s (grp G) j d D dB H (gs
+    G) (L G) (Ms G).wave (Ms G).cellOf) (hεM : ∀ G m, (L G).εM m = (Ms G).L.εM m) (hdim : ∀ G p,
+    (Ms G).dvOf p + (Ms G).zc.dim ≤ S.dmax) {M : ℕ} (hM1 : 1 ≤ M) (hMD : (M : ℝ) ≤ 2 * S.Dm) (hM :
+    ∀ G (U : ℤ × ℤ), (((Ms G).alive U).image (Ms G).keyOf).card ≤ M) (hδ : ∀ G, 0 < (Ms G).δc) (hΛ
+    : ∀ G, (Ms G).Λ ≤ S.Dstar) (Kf : ℕ) (hDg : ∀ G, gaugeSqNorm (Ms G).zc.dim (Ms G).δc ≤ S.Dstar)
+    (hKf : ∀ G, 2 * gaugeTail (Ms G).zc.dim (Ms G).δc / 2 ^ Kf * S.Dstar ^ 300 ≤ 1) (hBox : (S.Q0
+    : ℝ) * 2 ^ (Kf + 1) ≤ S.Bstar) (hεw : ∀ G m, S.Dstar⁻¹ ≤ (Ms G).L.εM m) (halive : ∀ G (U : ℤ ×
+    ℤ), (((Ms G).alive U).card : ℝ) ≤ S.Dstar) (hpath : ∀ y, (∑ G, ((Ms G).ptSet y).card : ℝ) ≤
+    S.Dstar) (hstar : fp.modeStar D dB H δc N kk ≤ S.Dstar) {CF : ℝ} (hCF : 0 ≤ CF) (hnorm : ∀ jb
+    : Fin 2, ∀ U ∈ A.cells, ‖columnL2Restriction (dyadicGridCell A.G U.1 U.2)
+    (dyadicGridCell_measurable A.G U.1 U.2) (bf.P l jb).Z‖ ^ 2 ≤ CF * dyadicGridLength A.G U.1)
+    (R₀ : ℤ) (Bs : Finset ℤ) (hgrid : ∀ b ∈ Bs, (S.K : ℤ) ∣ b - R₀) {ra rb : ℝ} (hroot : ∀ I ∈
+    A.cells, dyadicGridCell A.G I.1 I.2 ⊆ Set.Icc ra rb) {τ : ℝ} (hτ : 0 < τ) (hτ1 : τ ≤ 1) (hHτ :
+    Real.exp (A.Dg * (1 + Real.log A.Hsrc + Real.log τ⁻¹) ^ A.Dg) ≤ fp.Hed) {Nq : ℕ} (hNq : ∀ y,
+    ((Finset.univ : Finset (ι × (bf.Lab ⊕ Fin fp.Mc))).filter fun q =>
+      ∃ I ∈ A.cells, (∃ k', fp.Cert k' (grp q.1) I) ∧ ∃ p : Fin fp.P, y ∈ dyadicGridCell A.G I.1
+        I.2 ∧ q.2 ∈ mainLabelsM A.G fp.Mc (bf.origCols l) s I (fp.brank j) (fp.bmask I (grp q.1) j
+        (p + 1)) d).card ≤ Nq)
     (hτN : τ * Nq * A.colBudget ^ 2 ≤ 1) (cc : ℕ) (hcc : 1 ≤ cc) {kq : ℝ} (hkq : 1 ≤ kq)
     (hDmq : Real.log (2 * mb.B) ≤ kq ^ cc) (hDb : Real.log (2 * A.colBudget) ≤ kq ^ cc)
     (hn : (ls.length : ℝ) ≤ cc * (Real.log kq + 1)) :
-    ∃ c : ∀ G, ℤ → ℤ × ℤ → (Ms G).Md → ℂ,
-      (∀ G, ∀ b ∈ Bs, ∀ J ∈ fp.retainedV (grp G) b S.K,
-        (Ms G).frozenEval (S.withQ0 (q G)) b J (c G b J) = columnL2Restriction (dyadicGridCell A.G
-            J.1 J.2)
-          (dyadicGridCell_measurable A.G J.1 J.2)
-          ((L G).op (fp.frozenZ l s mb (grp G) j ls (b - 4 * S.K)))) ∧
-      (∀ G, ∀ b ∈ Bs, ∀ J ∈ fp.retainedV (grp G) b S.K,
-        ∑ m ∈ (Ms G).alive (ancAt A.G J (b - 4 * S.K)), ‖c G b J m‖ ^ 2 ≤ 4 * S.Dstar ^ 2 * CF) ∧
-      ∑ G, ∑ b ∈ Bs, ‖(Ms G).blockSide (S.withQ0 (q G)) (hV.six_le_A0 hCA hd2 hD hB)
-          (S.sideParams δs) b
-          (fp.retainedV (grp G) b S.K) (c G b)‖ ^ 2 ≤
-        24 * (⌊180 * S.dmax * Real.log (2 * S.Dm) / δs⌋₊ + 1) *
-          (Real.exp ((6144 * (cc + 1) * (1024 * (cc + 1) + cc + 7) + 4) *
-              (1 + Real.log (2 * kq)) ^ 2) + 2 * CF / S.Dstar ^ 394) *
-          dyadicGridLength A.G A.R.1 := by
+    ∃ c : ∀ G, ℤ → ℤ × ℤ → (Ms G).Md → ℂ, (∀ G, ∀ b ∈ Bs, ∀ J ∈ fp.retainedV (grp G) b S.K, (Ms
+      G).frozenEval (S.withQ0 (q G)) b J (c G b J) = columnL2Restriction (dyadicGridCell A.G J.1
+      J.2) (dyadicGridCell_measurable A.G J.1 J.2) ((L G).op (fp.frozenZ l s mb (grp G) j ls (b -
+      4 * S.K)))) ∧ (∀ G, ∀ b ∈ Bs, ∀ J ∈ fp.retainedV (grp G) b S.K, ∑ m ∈ (Ms G).alive (ancAt
+      A.G J (b - 4 * S.K)), ‖c G b J m‖ ^ 2 ≤ 4 * S.Dstar ^ 2 * CF) ∧ ∑ G, ∑ b ∈ Bs, ‖(Ms
+      G).blockSide (S.withQ0 (q G)) (hV.six_le_A0 hCA hd2 hD hB) (S.sideParams δs) b (fp.retainedV
+      (grp G) b S.K) (c G b)‖ ^ 2 ≤ 24 * (⌊180 * S.dmax * Real.log (2 * S.Dm) / δs⌋₊ + 1) *
+      (Real.exp ((6144 * (cc + 1) * (1024 * (cc + 1) + cc + 7) + 4) * (1 + Real.log (2 * kq)) ^ 2)
+      + 2 * CF / S.Dstar ^ 394) * dyadicGridLength A.G A.R.1 := by
   have! hA := hV.six_le_A0 hCA hd2 hD hB
   have! hK0 : (0 : ℤ) ≤ S.K := Nat.cast_nonneg _
   have! hDp : 0 < S.Dstar := by linarith
@@ -3756,8 +3738,7 @@ theorem linear_energy (l : Fin 4) (s : List (CatCol bf.Vtx))
       (Ms G).frozenEval (S.withQ0 (q G)) b J β = columnL2Restriction (dyadicGridCell A.G J.1 J.2)
           (dyadicGridCell_measurable A.G J.1 J.2)
           ((L G).op (fp.frozenZ l s mb (grp G) j ls (b - 4 * S.K))) ∧
-        ∑ m ∈ (Ms G).alive (ancAt A.G J (b - 4 * S.K)), ‖β m‖ ^ 2 ≤
-          4 * S.Dstar ^ 2 * CF := by
+        ∑ m ∈ (Ms G).alive (ancAt A.G J (b - 4 * S.K)), ‖β m‖ ^ 2 ≤ 4 * S.Dstar ^ 2 * CF := by
     intro G b J
     by_cases hJ : J ∈ fp.retainedV (grp G) b S.K
     · obtain ⟨β, h1, h2⟩ := fp.frozen_coeffs l s mb hanc (grp G) hj ls d D dB kk hHed hH hδc
@@ -3770,9 +3751,8 @@ theorem linear_energy (l : Fin 4) (s : List (CatCol bf.Vtx))
   have! inst : ∀ G (J : ℤ × ℤ) (E : Finset (Ms G).Md),
       (Submodule.span ℂ (((Ms G).cellMode J) '' (E : Set (Ms G).Md))).HasOrthogonalProjection :=
     fun G J E => by
-      have : FiniteDimensional ℂ
-          (Submodule.span ℂ (((Ms G).cellMode J) '' (E : Set (Ms G).Md))) :=
-        FiniteDimensional.span_of_finite ℂ (E.finite_toSet.image _)
+      have : FiniteDimensional ℂ (Submodule.span ℂ (((Ms G).cellMode J) '' (E : Set (Ms G).Md)))
+        := FiniteDimensional.span_of_finite ℂ (E.finite_toSet.image _)
       infer_instance
   have! hdepth : ∀ G, ∀ b ∈ Bs, ∀ J ∈ fp.retainedV (grp G) b S.K, J.1 = b - 2 * S.K :=
     fun G b _ J hJ => ((fp.mem_retainedV).mp hJ).2.1
@@ -3797,8 +3777,7 @@ theorem linear_energy (l : Fin 4) (s : List (CatCol bf.Vtx))
       have! hC := hV.two_le_Cstar hd2 hD
       have! h6 : (1 : ℝ) ≤ 6 ^ S.Rht := one_le_pow₀ (by norm_num)
       have! h1 : 1 ≤ S.Cstar * 6 ^ S.Rht := one_le_mul_of_one_le_of_one_le (by linarith) h6
-      have! h2 : S.Bstar ≤ S.Cstar * 6 ^ S.Rht * S.Bstar :=
-        le_mul_of_one_le_left (by linarith) h1
+      have! h2 : S.Bstar ≤ S.Cstar * 6 ^ S.Rht * S.Bstar := le_mul_of_one_le_left (by linarith) h1
       have! h3 : S.Cstar * 6 ^ S.Rht * S.Bstar ≤ S.Cstar * 6 ^ S.Rht * S.Bstar * S.Dstar :=
         le_mul_of_one_le_right (by positivity) hD1
       linarith
@@ -3817,20 +3796,18 @@ theorem linear_energy (l : Fin 4) (s : List (CatCol bf.Vtx))
     exact (mul_le_mul_of_nonneg_left h3 h0).trans h
   -- the energy of each group: side events and their errors (`group_side_energy`)
   have! hgroup : ∀ G, ∑ b ∈ Bs, ‖(Ms G).blockSide (S.withQ0 (q G)) hA (S.sideParams δs) b
-      (fp.retainedV (grp G) b S.K) (c G b)‖ ^ 2 ≤
-      4 * (∑ e ∈ ((Ms G).events (S.withQ0 (q G)) hA (S.sideParams δs) Bs
-          fun b => fp.retainedV (grp G) b S.K).filter (fun e => A.R.1 ≤ e.1 - 4 * S.K),
-        ‖(Submodule.span ℂ (((Ms G).cellMode e.2.1) '' (e.2.2 : Set (Ms G).Md))).starProjection
-          ((L G).op (fp.basicOut l s mb (grp G) j ls (ancAt A.G e.2.1 (e.1 - 4 * S.K)).1))‖ ^ 2 +
-        ∑ b ∈ Bs, ∑ J ∈ fp.retainedV (grp G) b S.K,
-          ∑ E ∈ (Ms G).sideEvents (S.withQ0 (q G)) hA (S.sideParams δs) b J,
-            (Ms G).eventErr (S.withQ0 (q G)) Kf S.Dstar⁻¹ b J E (c G b J) ^ 2) := by
+      (fp.retainedV (grp G) b S.K) (c G b)‖ ^ 2 ≤ 4 * (∑ e ∈ ((Ms G).events (S.withQ0 (q G)) hA
+      (S.sideParams δs) Bs fun b => fp.retainedV (grp G) b S.K).filter (fun e => A.R.1 ≤ e.1 - 4 *
+      S.K), ‖(Submodule.span ℂ (((Ms G).cellMode e.2.1) '' (e.2.2 : Set (Ms
+      G).Md))).starProjection ((L G).op (fp.basicOut l s mb (grp G) j ls (ancAt A.G e.2.1 (e.1 - 4
+      * S.K)).1))‖ ^ 2 + ∑ b ∈ Bs, ∑ J ∈ fp.retainedV (grp G) b S.K, ∑ E ∈ (Ms G).sideEvents
+      (S.withQ0 (q G)) hA (S.sideParams δs) b J, (Ms G).eventErr (S.withQ0 (q G)) Kf S.Dstar⁻¹ b J
+      E (c G b J) ^ 2) := by
     intro G
-    refine ((Ms G).group_side_energy (S.withQ0 (q G)) hA (S.sideParams δs) Bs
-      (fun b => fp.retainedV (grp G) b S.K) (hdepth G) (c G) (inst := inst G) (hδ G) (hΛ8 G)
-      hΞ (lt_of_lt_of_le zero_lt_one (hq G).1) Kf
-      (ModeSchedule.withQ0_box (hq G).2 (by positivity) hbox) hε (hεw G) hDp.le (hpt G) (hpt2
-          G)).trans ?_
+    refine ((Ms G).group_side_energy (S.withQ0 (q G)) hA (S.sideParams δs) Bs (fun b =>
+      fp.retainedV (grp G) b S.K) (hdepth G) (c G) (inst := inst G) (hδ G) (hΛ8 G) hΞ
+      (lt_of_lt_of_le zero_lt_one (hq G).1) Kf (ModeSchedule.withQ0_box (hq G).2 (by positivity)
+      hbox) hε (hεw G) hDp.le (hpt G) (hpt2 G)).trans ?_
     have! h4 : 2 * (1 + pairConst (Ms G).zc.dim (Ms G).δc S.Ξ Kf * S.Dstar ^ 3) ≤ 4 := by
       linarith [hη G]
     refine (mul_le_mul_of_nonneg_right h4 (Finset.sum_nonneg fun b _ =>
@@ -3839,11 +3816,10 @@ theorem linear_energy (l : Fin 4) (s : List (CatCol bf.Vtx))
     simp only [Finset.sum_add_distrib]
     congr 1
     -- the row outputs on the frozen evaluations are the lifted coarse outputs at `u_b`
-    rw [← (Ms G).sum_events (S.withQ0 (q G)) hA (S.sideParams δs) Bs (fun b => fp.retainedV (grp G)
-        b S.K)
-      fun e => ‖(Submodule.span ℂ (((Ms G).cellMode e.2.1) ''
-          (e.2.2 : Set (Ms G).Md))).starProjection
-        ((Ms G).frozenEval (S.withQ0 (q G)) e.1 e.2.1 (c G e.1 e.2.1))‖ ^ 2, Finset.sum_filter]
+    rw [← (Ms G).sum_events (S.withQ0 (q G)) hA (S.sideParams δs) Bs (fun b => fp.retainedV (grp
+      G) b S.K) fun e => ‖(Submodule.span ℂ (((Ms G).cellMode e.2.1) '' (e.2.2 : Set (Ms
+      G).Md))).starProjection ((Ms G).frozenEval (S.withQ0 (q G)) e.1 e.2.1 (c G e.1 e.2.1))‖ ^ 2,
+      Finset.sum_filter]
     refine Finset.sum_congr rfl fun e he => ?_
     obtain ⟨hb, hJ, -⟩ := (Ms G).mem_events (S.withQ0 (q G)) hA (S.sideParams δs) he
     rw [(hc G e.1 e.2.1 hJ).1, (Ms G).eventProj_restrict e.2.1 e.2.2 _ le_rfl]
@@ -3857,27 +3833,20 @@ theorem linear_energy (l : Fin 4) (s : List (CatCol bf.Vtx))
       rw [hz, map_zero, map_zero, norm_zero]
       norm_num
   -- the row outputs: lem:lift-composition with the event rows of `group_event_rows_schedule`
-  have! hrows := fp.lift_composition_dep l s hT htag d mb hne (ρ := fun G => (Ms G).Event) grp hgrp
-    k j hPH ls (fun G => (Ms G).Md) L (fun G => ColumnL2 (Ms G).Md)
-    (fun G => ((Ms G).events (S.withQ0 (q G)) hA (S.sideParams δs) Bs
-      fun b => fp.retainedV (grp G) b S.K).filter (fun e => A.R.1 ≤ e.1 - 4 * S.K))
-    (fun G e => (Submodule.span ℂ (((Ms G).cellMode e.2.1) ''
-      (e.2.2 : Set (Ms G).Md))).starProjection)
-    (c := 6 * (⌊180 * S.dmax * Real.log (2 * S.Dm) / δs⌋₊ + 1)) (by positivity)
-    (fun G x => (Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
-      fun _ _ _ => sq_nonneg _).trans ((Ms G).group_event_rows_schedule (S.withQ0 (q G)) (hV.withQ0
-          (by linarith) (by linarith) (hq G).2) hCj hCA hδs
-        hδ1 hd2 hD hB (hq G).1 hDm hW (hdim G) hM1 hMD (hM G) R₀ Bs (fun b => fp.retainedV (grp G)
-            b S.K)
-        (hdepth G) hgrid (hδ G) (hΛ G) Kf (hDg G) (hKf G)
-        (ModeSchedule.withQ0_box (hq G).2 (by positivity) hBox) (hεw G) (hpt G)
-        (inst := inst G) x))
-    (fun G e => ancAt A.G e.2.1 (e.1 - 4 * S.K))
-    (fun G e he => by
+  have! hrows := fp.lift_composition_dep l s hT htag d mb hne (ρ := fun G => (Ms G).Event) grp
+    hgrp k j hPH ls (fun G => (Ms G).Md) L (fun G => ColumnL2 (Ms G).Md) (fun G => ((Ms G).events
+    (S.withQ0 (q G)) hA (S.sideParams δs) Bs fun b => fp.retainedV (grp G) b S.K).filter (fun e =>
+    A.R.1 ≤ e.1 - 4 * S.K)) (fun G e => (Submodule.span ℂ (((Ms G).cellMode e.2.1) '' (e.2.2 : Set
+    (Ms G).Md))).starProjection) (c := 6 * (⌊180 * S.dmax * Real.log (2 * S.Dm) / δs⌋₊ + 1)) (by
+    positivity) (fun G x => (Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _) fun
+    _ _ _ => sq_nonneg _).trans ((Ms G).group_event_rows_schedule (S.withQ0 (q G)) (hV.withQ0 (by
+    linarith) (by linarith) (hq G).2) hCj hCA hδs hδ1 hd2 hD hB (hq G).1 hDm hW (hdim G) hM1 hMD
+    (hM G) R₀ Bs (fun b => fp.retainedV (grp G) b S.K) (hdepth G) hgrid (hδ G) (hΛ G) Kf (hDg G)
+    (hKf G) (ModeSchedule.withQ0_box (hq G).2 (by positivity) hBox) (hεw G) (hpt G) (inst := inst
+    G) x)) (fun G e => ancAt A.G e.2.1 (e.1 - 4 * S.K)) (fun G e he => by
       obtain ⟨he1, hR⟩ := Finset.mem_filter.mp he
       exact (fp.retained_decision hanc ((Ms G).mem_events (S.withQ0 (q G)) hA (S.sideParams δs)
-          he1).2.1
-        hR).2.1)
+        he1).2.1 hR).2.1)
     (fun G e he => by
       obtain ⟨he1, hR⟩ := Finset.mem_filter.mp he
       have! hJu := (fp.retained_decision hanc
@@ -3891,16 +3860,14 @@ theorem linear_energy (l : Fin 4) (s : List (CatCol bf.Vtx))
     hroot hτ hτ1 hHτ (N := Nq) ?_
   swap
   · convert hNq using 0
-  have! hG0 := fp.liftConst_le_G0 l s mb ls
-    (c := 6 * (⌊180 * S.dmax * Real.log (2 * S.Dm) / δs⌋₊ + 1)) (by positivity) hτ hτN cc hcc
-    hkq hDmq hDb hn
+  have! hG0 := fp.liftConst_le_G0 l s mb ls (c := 6 * (⌊180 * S.dmax * Real.log (2 * S.Dm) / δs⌋₊
+    + 1)) (by positivity) hτ hτN cc hcc hkq hDmq hDb hn
   -- the negligible errors of the exact subtotals
-  have! herr := (ModeSystem.side_errors_negligible S hV hCj hCA hδs hδ1 hd2 hD hB hQ hDm hW Ms q hq
-      hdim
-    hM1 hMD hM R₀ (fun _ => Bs) (fun G b => fp.retainedV (grp G) b S.K) hdepth (fun _ => hgrid)
-    (R := A.R) (fun G b _ J hJ => ((dyadicFiniteTree_mem_iff A.G A.R J _).mp
-      ((fp.mem_retainedV).mp hJ).1).1) hδ Kf hDg hKf halive hpath c
-    (Bc := 4 * S.Dstar ^ 2 * CF) (by positivity) fun G b _ J hJ => (hc G b J hJ).2).2
+  have! herr := (ModeSystem.side_errors_negligible S hV hCj hCA hδs hδ1 hd2 hD hB hQ hDm hW Ms q
+    hq hdim hM1 hMD hM R₀ (fun _ => Bs) (fun G b => fp.retainedV (grp G) b S.K) hdepth (fun _ =>
+    hgrid) (R := A.R) (fun G b _ J hJ => ((dyadicFiniteTree_mem_iff A.G A.R J _).mp
+    ((fp.mem_retainedV).mp hJ).1).1) hδ Kf hDg hKf halive hpath c (Bc := 4 * S.Dstar ^ 2 * CF) (by
+    positivity) fun G b _ J hJ => (hc G b J hJ).2).2
   -- combine
   set Lc : ℝ := (⌊180 * S.dmax * Real.log (2 * S.Dm) / δs⌋₊ : ℝ) + 1 with hLc
   have! hLc0 : 0 ≤ Lc := by positivity

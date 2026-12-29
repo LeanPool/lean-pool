@@ -1394,104 +1394,76 @@ private theorem rescaled_unit_box_localBox
 
 /-- The global Escauriaza–Seregin–Šverák theorem follows from the local
 regularity and associated-pressure statements. -/
-theorem essGlobal_of_localRegularity_and_associatedPressure
-    (hE1 : ∀ u : ParabolicPoint → Vec3,
+theorem essGlobal_of_localRegularity_and_associatedPressure (hE1 : ∀ u : ParabolicPoint → Vec3,
     ∀ Du : ParabolicPoint → Fin 3 → Vec3,
-    ∀ p : ParabolicPoint → ℝ,
-      AEStronglyMeasurable u
-        (volume.restrict
+    ∀ p : ParabolicPoint → ℝ, AEStronglyMeasurable u (volume.restrict
           (spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0))) →
-      AEStronglyMeasurable Du
-        (volume.restrict
+      AEStronglyMeasurable Du (volume.restrict
           (spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0))) →
-      AEStronglyMeasurable p
-        (volume.restrict
+      AEStronglyMeasurable p (volume.restrict
           (spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0))) →
-      essSup
-        (fun t : ℝ => ∫⁻ x in vec3Ball (0 : Vec3) 1, ‖u (x, t)‖ₑ ^ (2 : ℝ))
+      essSup (fun t : ℝ => ∫⁻ x in vec3Ball (0 : Vec3) 1, ‖u (x, t)‖ₑ ^ (2 : ℝ))
         (volume.restrict (Ioo (-1) 0)) < ⊤ →
       (∫⁻ z in spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0),
         ‖u z‖ₑ ^ (2 : ℝ) + ‖Du z‖ₑ ^ (2 : ℝ)) < ⊤ →
-      MemLp p (ENNReal.ofReal (3 / 2 : ℝ))
-        (volume.restrict
+      MemLp p (ENNReal.ofReal (3 / 2 : ℝ)) (volume.restrict
           (spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0))) →
-      essSup
-        (fun t : ℝ => ∫⁻ x in vec3Ball (0 : Vec3) 1,
+      essSup (fun t : ℝ => ∫⁻ x in vec3Ball (0 : Vec3) 1,
           ENNReal.ofReal (vec3EuclideanNorm (u (x, t))) ^ (3 : ℝ))
         (volume.restrict (Ioo (-1) 0)) < ⊤ →
       (∀ᵐ t ∂(volume.restrict (Ioo (-1) 0)), ∀ i : Fin 3,
-        HasWeakGradientOn (vec3Ball (0 : Vec3) 1)
-          (fun x => u (x, t) i) (fun x => Du (x, t) i)) →
-      (∀ ψ : ParabolicPoint → ℝ,
-        ψ ∈ spaceTimeTestFunction (V := ℝ)
+        HasWeakGradientOn (vec3Ball (0 : Vec3) 1) (fun x => u (x, t) i) (fun x => Du (x, t) i)) →
+      (∀ ψ : ParabolicPoint → ℝ, ψ ∈ spaceTimeTestFunction (V := ℝ)
           (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0) →
         ∫ z in spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0),
           ∑ i : Fin 3, u z i * spatialPartial ψ i z = 0) →
-      (∀ φ : ParabolicPoint → Vec3,
-        φ ∈ spaceTimeTestFunction (V := Vec3)
+      (∀ φ : ParabolicPoint → Vec3, φ ∈ spaceTimeTestFunction (V := Vec3)
           (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0) →
         ∫ z in spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0),
-          (-(∑ i : Fin 3, u z i * timePartial (fun y => φ y i) z))
-            - ∑ i : Fin 3, ∑ j : Fin 3,
+          (-(∑ i : Fin 3, u z i * timePartial (fun y => φ y i) z)) - ∑ i : Fin 3, ∑ j : Fin 3,
                 u z i * u z j * spatialPartial (fun y => φ y i) j z
-            + ∑ i : Fin 3, ∑ j : Fin 3,
-                Du z i j * spatialPartial (fun y => φ y i) j z
+            + ∑ i : Fin 3, ∑ j : Fin 3, Du z i j * spatialPartial (fun y => φ y i) j z
             - p z * ∑ i : Fin 3, spatialPartial (fun y => φ y i) i z
             - ∑ i : Fin 3, ((0 : ParabolicPoint → Vec3) z i) * φ z i = 0) →
-      ∃ γ : ℝ, 0 < γ ∧ γ ≤ 1 ∧
-        ∃ w : ParabolicPoint → Vec3,
-          w =ᵐ[volume.restrict
+      ∃ γ : ℝ, 0 < γ ∧ γ ≤ 1 ∧ ∃ w : ParabolicPoint → Vec3, w =ᵐ[volume.restrict
             (parabolicCylinder (0 : Vec3) 0 (1 / 2 : ℝ))] u ∧
-          ParabolicHolderVecOn
-            (closure (parabolicCylinder (0 : Vec3) 0 (1 / 2 : ℝ))) w γ)
+          ParabolicHolderVecOn (closure (parabolicCylinder (0 : Vec3) 0 (1 / 2 : ℝ))) w γ)
     (hL3 : ∀ T : ℝ, ∀ a : Vec3 → Vec3,
     ∀ u : ParabolicPoint → Vec3,
-    ∀ Du : ParabolicPoint → Fin 3 → Vec3,
-      IsLerayHopfSolution T a u Du →
-      ∃ p : ParabolicPoint → ℝ,
+    ∀ Du : ParabolicPoint → Fin 3 → Vec3, IsLerayHopfSolution T a u Du → ∃ p : ParabolicPoint → ℝ,
         MemLp p (ENNReal.ofReal (5 / 3 : ℝ))
           (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 T))) ∧
         (∀ φ : ParabolicPoint → Vec3,
           φ ∈ spaceTimeTestFunction (V := Vec3) (Set.univ : Set Vec3) (Ioo 0 T) →
           ∫ z in spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 T),
-            (-(∑ i : Fin 3, u z i * timePartial (fun y => φ y i) z))
-              - ∑ i : Fin 3, ∑ j : Fin 3,
+            (-(∑ i : Fin 3, u z i * timePartial (fun y => φ y i) z)) - ∑ i : Fin 3, ∑ j : Fin 3,
                   u z i * u z j * spatialPartial (fun y => φ y i) j z
-              + ∑ i : Fin 3, ∑ j : Fin 3,
-                  Du z i j * spatialPartial (fun y => φ y i) j z
+              + ∑ i : Fin 3, ∑ j : Fin 3, Du z i j * spatialPartial (fun y => φ y i) j z
               - p z * ∑ i : Fin 3, spatialPartial (fun y => φ y i) i z
               - ∑ i : Fin 3, ((0 : ParabolicPoint → Vec3) z i) * φ z i = 0) ∧
-        (essSup
-          (fun t : ℝ => ∫⁻ x : Vec3,
+        (essSup (fun t : ℝ => ∫⁻ x : Vec3,
             ENNReal.ofReal (vec3EuclideanNorm (u (x, t))) ^ (3 : ℝ))
           (volume.restrict (Ioo 0 T)) < ⊤ →
-          essSup
-            (fun t : ℝ => ∫⁻ x : Vec3, ‖p (x, t)‖ₑ ^ (3 / 2 : ℝ))
+          essSup (fun t : ℝ => ∫⁻ x : Vec3, ‖p (x, t)‖ₑ ^ (3 / 2 : ℝ))
             (volume.restrict (Ioo 0 T)) < ⊤)) :
     ∀ T : ℝ, ∀ a : Vec3 → Vec3,
     ∀ u : ParabolicPoint → Vec3,
-    ∀ Du : ParabolicPoint → Fin 3 → Vec3,
-      IsLerayHopfSolution T a u Du →
-      essSup
-        (fun t : ℝ => ∫⁻ x : Vec3,
-          ENNReal.ofReal (vec3EuclideanNorm (u (x, t))) ^ (3 : ℝ))
+    ∀ Du : ParabolicPoint → Fin 3 → Vec3, IsLerayHopfSolution T a u Du → essSup
+        (fun t : ℝ => ∫⁻ x : Vec3, ENNReal.ofReal (vec3EuclideanNorm (u (x, t))) ^ (3 : ℝ))
         (volume.restrict (Ioo 0 T)) < ⊤ →
       SingularSet (Set.univ : Set Vec3) (Ioo 0 T) u = ∅ := by
   intro T a u Du hLH hVel
   classical
   obtain ⟨p, hpMem, hpMom, hpMixed⟩ := hL3 T a u Du hLH
   have hTpos : 0 < T := hLH.1
-  let M : ℝ≥0∞ := essSup
-    (fun t : ℝ => ∫⁻ x : Vec3,
+  let M : ℝ≥0∞ := essSup (fun t : ℝ => ∫⁻ x : Vec3,
       ENNReal.ofReal (vec3EuclideanNorm (u (x, t))) ^ (3 : ℝ))
     (volume.restrict (Ioo 0 T))
   have hMtop : M < ⊤ := hVel
-  have hPMixed : essSup
-      (fun t : ℝ => ∫⁻ x : Vec3, ‖p (x, t)‖ₑ ^ (3 / 2 : ℝ))
+  have hPMixed : essSup (fun t : ℝ => ∫⁻ x : Vec3, ‖p (x, t)‖ₑ ^ (3 / 2 : ℝ))
       (volume.restrict (Ioo 0 T)) < ⊤ := hpMixed hVel
   have hSourceData := lerayHopf_pressureData T a u Du p hLH hpMem hPMixed
-  obtain ⟨hS2Source, hS3Source⟩ :=
-    lerayHopf_globalWeakEquations T a u Du p hLH hSourceData hpMom
+  obtain ⟨hS2Source, hS3Source⟩ := lerayHopf_globalWeakEquations T a u Du p hLH hSourceData hpMom
   have hReg : ∀ z : ParabolicPoint, z ∈ spaceTimeSet (Set.univ : Set Vec3)
       (Ioo 0 T) → IsRegularPoint (Set.univ : Set Vec3) (Ioo 0 T) u z := by
     intro z hz

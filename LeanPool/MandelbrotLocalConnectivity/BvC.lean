@@ -50,29 +50,13 @@ theorem _root_.MLC.Pt.Fam.exists_exs {K : ℝ} {b : ℕ} {c : ℂ} {n : ℕ → 
 def PEx : Prop :=
   ∀ (K : ℝ) (b : ℕ) (c : ℂ) (n : ℕ → ℕ) (t t' : ℕ → ℝ) (ρ y y' : ℕ → ℂ) (Kf : ℕ → Set ℂ)
     (pr : ℕ → ℕ → ℕ) (τ e x a : ℕ → ℕ → ℝ) (fs : ℕ → ℕ) (xs : ℕ → ℝ),
-    StrictMono n →
-      Fam K b c n t t' ρ y →
-        Lvs c n t t' ρ y y' Kf →
-          Rz.Acc n t t' pr τ e x a →
-            Rz.Fst n t t' pr τ e x fs xs →
-              ∀ θ C C₀ : ℝ,
-                0 < θ →
-                  ∃ s₂ : ℝ,
-                    0 < s₂ ∧
-                      ∀ s,
-                        0 < s →
-                          s ≤ s₂ →
-                            ∀ y₂ s₀ : ℝ,
-                              y₂ ∈ Ioo 0 θ →
-                                0 < s₀ →
-                                  s₀ < 1 / (2 * K) →
+    StrictMono n → Fam K b c n t t' ρ y → Lvs c n t t' ρ y y' Kf → Rz.Acc n t t' pr τ e x a →
+            Rz.Fst n t t' pr τ e x fs xs → ∀ θ C C₀ : ℝ, 0 < θ → ∃ s₂ : ℝ, 0 < s₂ ∧ ∀ s, 0 < s →
+                          s ≤ s₂ → ∀ y₂ s₀ : ℝ, y₂ ∈ Ioo 0 θ → 0 < s₀ → s₀ < 1 / (2 * K) →
                                     ∀ φ Θ : ℕ → ℕ → ℂ → ℂ,
                                       Exs c n φ Θ →
                                         ∀ (W : Tw K θ C c n y pr a φ) (B₀ : ℕ → ℂ → ℂ),
-                                          W.Zr B₀ C₀ →
-                                            W.Good →
-                                              W.ZOn B₀ →
-                                                (∀ N,
+                                          W.Zr B₀ C₀ → W.Good → W.ZOn B₀ → (∀ N,
                                                     ∀ i ∈ Icc 1 (n N),
                                                       D (Bs c n N i) (Px (φ N i)) θ ⊆
                                                         D (Bs c n N i) (W.PX N i)
@@ -80,31 +64,19 @@ def PEx : Prop :=
                                                   ∀ (l : ℕ) (Λ R δ₀ c₁ : ℝ)
                                                     (S :
                                                       Side₀ c n l s (1 + s / 2) Λ R δ₀ φ),
-                                                    1 ≤ l →
-                                                      Λ = (1 + 2 * s) / (1 + s) →
-                                                        0 < c₁ →
-                                                          (∀ j κ,
-                                                              S.ρ j κ =
-                                                                c₁ *
-                                                                  diam
+                                                    1 ≤ l → Λ = (1 + 2 * s) / (1 + s) → 0 < c₁ →
+                                                          (∀ j κ, S.ρ j κ = c₁ * diam
                                                                     (Bs c n (l * j + 1)
                                                                       κ)) →
                                                             ∀ (k : ℕ → ℕ → ℤ)
                                                               (e₁ σ : ℕ → ℕ → ℝ → ℂ),
-                                                              (∀ j,
-                                                                  ∀
-                                                                    κ ∈
-                                                                      Icc 1 (n (l * j + 1)),
+                                                              (∀ j, ∀ κ ∈ Icc 1 (n (l * j + 1)),
                                                                     Lnd (Orb c)ᶜ (e₁ j κ)
                                                                       (W.up B₀ (l * j) κ
                                                                         (yh (1 + 2 * s) *
                                                                             I +
                                                                           k j κ))) →
-                                                                (∀ j,
-                                                                    ∀
-                                                                      κ ∈
-                                                                        Icc 1
-                                                                          (n (l * j + 1)),
+                                                                (∀ j, ∀ κ ∈ Icc 1 (n (l * j + 1)),
                                                                       ∃ γ g' : ℝ → ℂ,
                                                                         Pth (ball 0 1)
                                                                             (W.bk B₀ (l * j)
@@ -115,10 +87,7 @@ def PEx : Prop :=
                                                                             (W.T (l * j) κ
                                                                               (y₂ * I))
                                                                             γ ∧
-                                                                          Pth
-                                                                              (D
-                                                                                  (Bs c n
-                                                                                    (l * j +
+                                                                          Pth (D (Bs c n (l * j +
                                                                                       1)
                                                                                     κ)
                                                                                   (W.PX
@@ -127,28 +96,19 @@ def PEx : Prop :=
                                                                                     κ)
                                                                                   s₀ \
                                                                                 {pt c κ})
-                                                                              (Px
-                                                                                (φ
-                                                                                  (l * j +
-                                                                                    1)
+                                                                              (Px (φ (l * j + 1)
                                                                                   κ)
                                                                                 (y₂ * I))
                                                                               (pt c κ +
                                                                                 S.ρ j κ)
                                                                               g' ∧
-                                                                            (∀
-                                                                                v ∈
-                                                                                  Icc
-                                                                                    (0 : ℝ)
-                                                                                    1,
+                                                                            (∀ v ∈ Icc (0 : ℝ) 1,
                                                                                 pt c κ +
                                                                                     (1 - v :
                                                                                         ℝ) *
                                                                                       S.ρ j
                                                                                         κ ∈
-                                                                                  D
-                                                                                    (Bs c n
-                                                                                      (l *
+                                                                                  D (Bs c n (l *
                                                                                           j +
                                                                                         1)
                                                                                       κ)
@@ -170,17 +130,11 @@ def PEx : Prop :=
                                                                     (∀ j,
                                                                         ContinuousOn (y₁ j)
                                                                             (Icc 0 1) ∧
-                                                                          y₁ j 0 =
-                                                                              y
-                                                                                (l * j +
-                                                                                  2) ∧
+                                                                          y₁ j 0 = y (l * j + 2) ∧
                                                                             y₁ j 1 = c ∧
                                                                               (∀
                                                                                   v ∈
-                                                                                    Icc
-                                                                                      (0 :
-                                                                                        ℝ)
-                                                                                      1,
+                                                                                    Icc (0 : ℝ) 1,
                                                                                   y₁ j v ∈
                                                                                     Sec'
                                                                                       (Rb c)
@@ -204,25 +158,14 @@ def PEx : Prop :=
                                                                                         (l *
                                                                                             j +
                                                                                           1))) ∧
-                                                                                ∀
-                                                                                  v ∈
-                                                                                    Ico
-                                                                                      (0 :
-                                                                                        ℝ)
+                                                                                ∀ v ∈ Ico (0 : ℝ)
                                                                                       1,
                                                                                   y₁ j v ≠
                                                                                     c) ∧
-                                                                      (∀ j,
-                                                                          ∀
-                                                                            κ ∈
-                                                                              Icc 1
-                                                                                (n
+                                                                      (∀ j, ∀ κ ∈ Icc 1 (n
                                                                                   (l * j +
                                                                                     1)),
-                                                                            Lnd
-                                                                              (Pts c
-                                                                                  (n
-                                                                                    (l * j +
+                                                                            Lnd (Pts c (n (l * j +
                                                                                       1)))ᶜ
                                                                               (cat (e₁ j κ)
                                                                                 (cat
@@ -246,10 +189,7 @@ def PEx : Prop :=
                                                                                 (Rz.dd' c n
                                                                                   y pr a
                                                                                   (l * j)
-                                                                                  (κ +
-                                                                                    n
-                                                                                        (l *
-                                                                                            j +
+                                                                                  (κ + n (l * j +
                                                                                           1) *
                                                                                       fs
                                                                                         (l *
@@ -272,10 +212,7 @@ def PEx : Prop :=
                                                                                     (n
                                                                                       (l *
                                                                                         j)))ᶜ
-                                                                              (cat
-                                                                                (e₁ j
-                                                                                  (Re.mk
-                                                                                    (n
+                                                                              (cat (e₁ j (Re.mk (n
                                                                                       (l *
                                                                                         j))
                                                                                     i))

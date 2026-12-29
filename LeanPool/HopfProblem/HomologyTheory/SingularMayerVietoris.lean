@@ -240,7 +240,8 @@ to `0` and the vertex at `1` to `1`. -/
 @[simps! -fullyApplied]
 private noncomputable def homeomorphUnitInterval : SimplexSet ℝ (Fin 2) ≃ₜ unitInterval where
   toFun f :=
-    ⟨f.val 1, f.property.1 _, f.property.2 ▸ Finset.single_le_sum (fun i _ => f.property.1 i) (Finset.mem_univ _)⟩
+    ⟨f.val 1, f.property.1 _,
+        f.property.2 ▸ Finset.single_le_sum (fun i _ => f.property.1 i) (Finset.mem_univ _)⟩
   invFun x := ⟨![1 - x, x], Fin.forall_fin_two.2 ⟨sub_nonneg.2 x.property.2, x.property.1⟩, by simp⟩
   left_inv f :=
     Subtype.ext <| funext <| Fin.forall_fin_two.2 <| by
@@ -534,7 +535,7 @@ private theorem FirstHurewicz.toSimplex_map {n m : ℕ} (f : Fin (n + 1) → Fin
     FunOnFinite.linearMap ℝ ℝ f (fun i => w.weights i) j
   rw [FunOnFinite.linearMap_apply_apply, Convexity.StdSimplex.weights_map,
     Finsupp.mapDomain_fintype, FunLike.coe_sum, Finset.sum_apply, Finset.sum_filter]
-  exact Finset.sum_congr rfl fun a _ => by simp only [Finsupp.single_apply]
+  exact Finset.sum_congr rfl fun a _ => by simp [Finsupp.single_apply, eq_comm]
 
 /-- Singular simplices, indexed as Mathlib's singular simplicial set indexes them. -/
 private def FirstHurewicz.simplexIndexEquiv (X : Type) [TopologicalSpace X] (n : ℕ) :
@@ -2251,7 +2252,8 @@ attribute [local instance] FirstHurewicz.ChainHomology.shortCycleModule in
 private theorem SingularMayerVietoris.ModuleHomology.cycleClass_eq_iff
     (K : ChainComplex (ModuleCat.{0} ℤ) ℕ) (n : ℕ)
     (c d : SingularMayerVietoris.ModuleHomology.Cycle K n) :
-    cycleClass K n c = cycleClass K n d ↔ ∃ b : K.X (n + 1), (K.d (n + 1) n).hom b = c.val - d.val := by
+    cycleClass K n c = cycleClass K n d ↔ ∃ b : K.X (n + 1), (K.d (n + 1) n).hom b =
+        c.val - d.val := by
   simpa only [map_sub, sub_eq_zero, Submodule.coe_sub] using cycleClass_eq_zero_iff K n (c - d)
 
 attribute [local instance] FirstHurewicz.ChainHomology.shortCycleModule in

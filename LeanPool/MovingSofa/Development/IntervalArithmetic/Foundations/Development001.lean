@@ -6608,7 +6608,7 @@ theorem mem_expPointComputable (q : ℚ) (n : ℕ) :
       Real.exp q = Real.exp ((m:ℝ) * (q' : ℝ)) := by simp [hq]
       _ = (Real.exp (q' : ℝ)) ^ m := by
             -- exp (m * q') = (exp q')^m
-            simpa [mul_comm] using (Real.exp_natCast_mul (q' : ℝ) m)
+            simpa [mul_comm] using (Real.exp_natCast_mul m (q' : ℝ))
   -- rewrite and apply membership
   simpa [hexp]
 

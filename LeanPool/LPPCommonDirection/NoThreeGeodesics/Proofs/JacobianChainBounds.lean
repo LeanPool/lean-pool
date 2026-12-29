@@ -33,13 +33,11 @@ namespace LPP.NoThreeGeodesics
 Equation `eq:count-face`: a witness between two ordered endpoints is bounded by the sum of the
 Jacobians from each chain edge to the upper endpoint.
 -/
-theorem discreteJacobian_le_sum_chain
-    {ω : WeightEnvironment} (m l : ℕ)
+theorem discreteJacobian_le_sum_chain {ω : WeightEnvironment} (m l : ℕ)
     (B : ℕ → RecoveringCocycle ω)
     (horder : ∀ i j, i ≤ j → j ≤ m → cocycleSoutheastLE (B i).1 (B j).1)
     (hl : l ≤ m) (z : Lattice) :
-    discreteJacobian (B 0).1 (B l).1 (B m).1 z ≤
-      ∑ i ∈ Finset.range m,
+    discreteJacobian (B 0).1 (B l).1 (B m).1 z ≤ ∑ i ∈ Finset.range m,
         discreteJacobian (B i).1 (B (i + 1)).1 (B m).1 z := by
   let finiteChain : Fin (m + 1) → RecoveringCocycle ω := fun i => B i.val
   let phiEastIncrement (i : ℕ) : ℝ :=
@@ -52,17 +50,13 @@ theorem discreteJacobian_le_sum_chain
     else 0
   let psiSouthIncrement (i : ℕ) : ℝ :=
     if hi : i + 1 < m then
-      chainPsi finiteChain ⟨i + 1, hi⟩ (z - e₂) -
-        chainPsi finiteChain ⟨i + 1, hi⟩ z
+      chainPsi finiteChain ⟨i + 1, hi⟩ (z - e₂) - chainPsi finiteChain ⟨i + 1, hi⟩ z
     else 0
-  have hPhiEast (i : ℕ) (hi : i < m) :
-      phiEastIncrement i =
+  have hPhiEast (i : ℕ) (hi : i < m) : phiEastIncrement i =
         (B i).1 (z - e₁) z - (B (i + 1)).1 (z - e₁) z := by
     simp only [phiEastIncrement, dite_eq_left hi]
-    simpa [finiteChain] using
-      chainPhi_sub_eq_field finiteChain ⟨i, hi⟩ (z - e₁) z
-  have hPhiSouth (i : ℕ) (hi : i < m) :
-      phiSouthIncrement i =
+    simpa [finiteChain] using chainPhi_sub_eq_field finiteChain ⟨i, hi⟩ (z - e₁) z
+  have hPhiSouth (i : ℕ) (hi : i < m) : phiSouthIncrement i =
         (B (i + 1)).1 (z - e₂) z - (B i).1 (z - e₂) z := by
     simp only [phiSouthIncrement, dite_eq_left hi]
     have h := chainPhi_sub_eq_field finiteChain ⟨i, hi⟩ (z - e₂) z
@@ -124,9 +118,7 @@ theorem discreteJacobian_le_sum_chain
     rw [Finset.sum_Ico_eq_sum_range]
     exact hPhiSouthTel a ha
   -- The remaining south sum is the named terminal potential increment.
-  have hPsiTail (i : ℕ) (hi : i < m) :
-      psiSouthIncrement i =
-        ∑ j ∈ Finset.range (m - (i + 1)),
+  have hPsiTail (i : ℕ) (hi : i < m) : psiSouthIncrement i = ∑ j ∈ Finset.range (m - (i + 1)),
           phiSouthIncrement (i + 1 + j) := by
     calc
       psiSouthIncrement i =

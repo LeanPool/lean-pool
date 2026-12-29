@@ -142,20 +142,10 @@ private lemma marked_points_at_center {κ : ℝ} {ψ : ℂ → ℂ} {k nm : ℕ}
 theorem exists_movingSat (hS : Near.Schottky) (hB : BasinFact) (hP : ParabolicFact)
     (hU : CuspUniformization) (hU' : _root_.MLC.Cusp.Uniformization) (hGB : GaussBonnet)
     {κ εF : ℝ} (hκ : κ ∈ Ioo (0 : ℝ) (1 / 2)) (hεF : 0 < εF) (hFκ : εF ≤ κ) (hC : 1 ≤ C) :
-    ∃ K₀ : Moving.Consts,
-      ∀ (ψp ψ : ℂ → ℂ) (nm k : ℕ) (ξ : ℂ) (V : ℂ → ℂ),
-        SatCore κ εF ψp ψ nm k ξ V →
-          Comp κ ψ (k * nm) →
-            ∀ (K : Config C) (s : ℕ),
-              K.c = ψ 0 →
-                K.k = k →
-                  K.nm = nm →
-                    (∀ i, K.v i = lab (ψ 0) nm (V 0) (i + s)) →
-                      ∃ S : Moving.Sat K₀,
-                        S.k = k ∧
-                          S.nm = nm ∧
-                            S.ψ = ψ ∧
-                              S.ξ = ξ ∧
+    ∃ K₀ : Moving.Consts, ∀ (ψp ψ : ℂ → ℂ) (nm k : ℕ) (ξ : ℂ) (V : ℂ → ℂ),
+        SatCore κ εF ψp ψ nm k ξ V → Comp κ ψ (k * nm) → ∀ (K : Config C) (s : ℕ), K.c = ψ 0 →
+                K.k = k → K.nm = nm → (∀ i, K.v i = lab (ψ 0) nm (V 0) (i + s)) →
+                      ∃ S : Moving.Sat K₀, S.k = k ∧ S.nm = nm ∧ S.ψ = ψ ∧ S.ξ = ξ ∧
                                 S.W = SatRoot.W ψ (k * nm) ∧
                                   S.W 0 = range K.w ∧
                                     (∀ i, S.V i 0 = K.v i) ∧
@@ -278,9 +268,7 @@ theorem exists_movingSat (hS : Near.Schottky) (hB : BasinFact) (hP : ParabolicFa
           HasDerivAt.comp (h₂ := q) u han.differentiableAt.hasDerivAt
             (d2.differentiableAt (isOpen_ball.mem_nhds hu)).hasDerivAt
         have hd2 := (hb i).hasDerivAt hu1
-        have hd3 :=
-          hd1.unique
-            (hd2.congr_of_eventuallyEq
+        have hd3 := hd1.unique (hd2.congr_of_eventuallyEq
               (by filter_upwards [isOpen_ball.mem_nhds hu] with x hx using e2 x hx))
         have hd4 : deriv q (J (ω * u)) ≠ 0 := fun h =>
           (hb i).deriv_ne hu1 (by rw [← hd3, h, zero_mul])
@@ -327,9 +315,7 @@ theorem exists_movingSat (hS : Near.Schottky) (hB : BasinFact) (hP : ParabolicFa
     have hu2 : ‖u'‖ < 1 - a / k := mem_ball_zero_iff.1 hu'
     have h1 := (h65 K (by rw [hKk]; exact (Nat.cast_le (α := ℝ)).1 hk) M F a ha).2.1 i
     rw [hKk] at h1
-    refine
-      mul_left_cancel₀ hω0
-        (h1 (show ‖ω * u‖ ≤ _ by rw [norm_mul, hω, one_mul]; exact hu1.le)
+    refine mul_left_cancel₀ hω0 (h1 (show ‖ω * u‖ ≤ _ by rw [norm_mul, hω, one_mul]; exact hu1.le)
           (show ‖ω * u'‖ ≤ _ by rw [norm_mul, hω, one_mul]; exact hu2.le) ?_)
     rw [hrot u (mem_ball_zero_iff.2 (by linarith)),
       hrot u' (mem_ball_zero_iff.2 (by linarith)), he]

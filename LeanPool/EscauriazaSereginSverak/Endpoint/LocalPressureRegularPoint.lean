@@ -248,27 +248,23 @@ namespace ESS
 
 /-- The normalized velocity and pressure mass vanishes at a regular point
 of a zero force suitable weak solution. -/
-theorem pressure_smallness_at_regular_point
-    {Ω : Set Vec3} {I : Set ℝ} {u : ParabolicPoint → Vec3}
+theorem pressure_smallness_at_regular_point {Ω : Set Vec3} {I : Set ℝ} {u : ParabolicPoint → Vec3}
     {Du : ParabolicPoint → Fin 3 → Vec3} {p : ParabolicPoint → ℝ}
     (hsol : IsSuitableWeakSolution Ω I 3 u Du p (fun _ => (0 : Vec3)))
     {z : ParabolicPoint} (hreg : IsRegularPoint Ω I u z) :
-    Tendsto (fun r : ℝ => r⁻¹ ^ (2 : ℕ) *
-      ∫ w in parabolicCylinder z.1 z.2 r,
+    Tendsto (fun r : ℝ => r⁻¹ ^ (2 : ℕ) * ∫ w in parabolicCylinder z.1 z.2 r,
         vec3EuclideanNorm (u w) ^ (3 : ℕ) + |p w| ^ (3 / 2 : ℝ))
       (𝓝[>] (0 : ℝ)) (𝓝 0) := by
   have hsolI := CKN.isSuitableWeakSolution_iff_integrable.mp hsol
   rcases hreg.2 with ⟨N, hNopen, hzN, hNΩI, γ, hγ, hγ1, w, hrep, hholder⟩
   rcases hholder with ⟨B, K, hB, hK, hWbound, hHolder⟩
-  obtain ⟨δ, hδ, hδball⟩ :=
-    Metric.mem_nhds_iff.mp (hNopen.mem_nhds hzN)
+  obtain ⟨δ, hδ, hδball⟩ := Metric.mem_nhds_iff.mp (hNopen.mem_nhds hzN)
   let R₀ : ℝ := δ / 2
   have hR₀ : 0 < R₀ := by dsimp [R₀]; positivity
   have hR₀δ : R₀ < δ := by dsimp [R₀]; linarith only [hδ]
   have hclosureR₀ : closure (parabolicCylinder z.1 z.2 R₀) ⊆ Metric.ball z δ :=
     closure_parabolicCylinder_subset_metric_ball hR₀ hR₀δ
-  have hQ₀N : parabolicCylinder z.1 z.2 R₀ ⊆ N :=
-    subset_closure.trans (hclosureR₀.trans hδball)
+  have hQ₀N : parabolicCylinder z.1 z.2 R₀ ⊆ N := subset_closure.trans (hclosureR₀.trans hδball)
   have hsubR₀ : closure (parabolicCylinder z.1 z.2 R₀) ⊆ spaceTimeSet Ω I :=
     hclosureR₀.trans (hδball.trans hNΩI)
   have hQ₀meas : MeasurableSet (parabolicCylinder z.1 z.2 R₀) := by
@@ -281,8 +277,7 @@ theorem pressure_smallness_at_regular_point
       closure (parabolicCylinder z.1 z.2 s) ⊆ spaceTimeSet Ω I := by
     exact (closure_mono (parabolicCylinder_mono hs.le hsR₀)).trans hsubR₀
   have hC : 0 ≤ CKN.lin34AbsoluteConstant :=
-    le_trans (CKN.lin34PointwiseConstant_nonneg CKN.lin34CZConstant_nonneg)
-      (le_max_left _ _)
+    le_trans (CKN.lin34PointwiseConstant_nonneg CKN.lin34CZConstant_nonneg) (le_max_left _ _)
   let C : ℝ := CKN.lin34AbsoluteConstant
   have hC' : 0 ≤ C := by simpa [C] using hC
   let κ : ℝ := 1 / (4 * (C + 1))

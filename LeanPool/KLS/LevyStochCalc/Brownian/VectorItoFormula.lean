@@ -208,8 +208,7 @@ theorem IsVectorItoVersion.integral_abs_vectorItoFormula_le
     (h : IsVectorItoVersion W ℱ hcoord H hHm hHp hHs X₀ bdrift X)
     (hX₀ : ∀ p : Fin n, Measurable fun ω => X₀ ω p)
     (hbm : ∀ p, Measurable (Function.uncurry (bdrift p))) {B : ℝ} (hB0 : 0 ≤ B)
-    (hB : ∀ (p : Fin n) (ω : Ω) (s : ℝ), |bdrift p ω s| ≤ B)
-    (hma : ∀ (p q : Fin n) (k : Fin d),
+    (hB : ∀ (p : Fin n) (ω : Ω) (s : ℝ), |bdrift p ω s| ≤ B) (hma : ∀ (p q : Fin n) (k : Fin d),
       Measurable (Function.uncurry fun ω s => H p k ω s + H q k ω s))
     (hpa : ∀ (p q : Fin n) (k : Fin d),
       Probability.ProgressivelyMeasurable ℱ fun ω s => H p k ω s + H q k ω s)
@@ -218,34 +217,29 @@ theorem IsVectorItoVersion.integral_abs_vectorItoFormula_le
     {f : (Fin n → ℝ) → ℝ} {f' : (Fin n → ℝ) → (Fin n → ℝ) →L[ℝ] ℝ}
     {f'' : (Fin n → ℝ) → (Fin n → ℝ) →L[ℝ] (Fin n → ℝ) →L[ℝ] ℝ}
     (hf : ∀ z, HasFDerivAt f (f' z) z) (hf' : ∀ z, HasFDerivAt f' (f'' z) z)
-    {K₁ : ℝ} (hf'bd : ∀ z, ‖f' z‖ ≤ K₁)
-    {K₂ : ℝ} (hK₂0 : 0 ≤ K₂) (hf''bd : ∀ z, ‖f'' z‖ ≤ K₂)
+    {K₁ : ℝ} (hf'bd : ∀ z, ‖f' z‖ ≤ K₁) {K₂ : ℝ} (hK₂0 : 0 ≤ K₂) (hf''bd : ∀ z, ‖f'' z‖ ≤ K₂)
     {A K : ℝ} (hA0 : 0 ≤ A) (hK0 : 0 ≤ K) (hf''c : Continuous f'')
-    (hf''aff : ∀ z w, ‖f'' z - f'' w‖ ≤ A + K * ‖z - w‖)
-    (hmg : ∀ (p : Fin n) (k : Fin d),
+    (hf''aff : ∀ z w, ‖f'' z - f'' w‖ ≤ A + K * ‖z - w‖) (hmg : ∀ (p : Fin n) (k : Fin d),
       Measurable (Function.uncurry fun ω s => coordDeriv f' p (X s ω) * H p k ω s))
     (hpg : ∀ (p : Fin n) (k : Fin d), Probability.ProgressivelyMeasurable ℱ
       fun ω s => coordDeriv f' p (X s ω) * H p k ω s)
     (hqg : ∀ (p : Fin n) (k : Fin d) (T' : ℝ), 0 < T' → ∫⁻ ω, ∫⁻ s in Set.Icc (0 : ℝ) T',
       (‖coordDeriv f' p (X s ω) * H p k ω s‖₊ : ℝ≥0∞) ^ 2 ∂volume ∂P < ⊤)
     {T : ℝ} (hT : 0 < T) {m : ℕ} (hm0 : m ≠ 0) :
-    Integrable (fun ω : Ω => f (X T ω) - f (X 0 ω)
-        - ((∑ p : Fin n, ∫ s in Set.Ioc (0 : ℝ) T,
+    Integrable (fun ω : Ω => f (X T ω) - f (X 0 ω) - ((∑ p : Fin n, ∫ s in Set.Ioc (0 : ℝ) T,
               coordDeriv f' p (X s ω) * bdrift p ω s ∂volume)
           + (∑ p : Fin n, ∑ k : Fin d, stochasticIntegralBrownian (W.W k) ℱ (hcoord k)
               (fun ω s => coordDeriv f' p (X s ω) * H p k ω s)
               (hmg p k) (hpg p k) (hqg p k) T ω)
           + 1 / 2 * ∑ p : Fin n, ∑ q : Fin n, ∫ s in Set.Ioc (0 : ℝ) T,
               coordDeriv₂ f'' p q (X s ω) * ∑ k : Fin d, H p k ω s * H q k ω s ∂volume)) P
-      ∧ ∫ ω, |f (X T ω) - f (X 0 ω)
-          - ((∑ p : Fin n, ∫ s in Set.Ioc (0 : ℝ) T,
+      ∧ ∫ ω, |f (X T ω) - f (X 0 ω) - ((∑ p : Fin n, ∫ s in Set.Ioc (0 : ℝ) T,
                 coordDeriv f' p (X s ω) * bdrift p ω s ∂volume)
             + (∑ p : Fin n, ∑ k : Fin d, stochasticIntegralBrownian (W.W k) ℱ (hcoord k)
                 (fun ω s => coordDeriv f' p (X s ω) * H p k ω s)
                 (hmg p k) (hpg p k) (hqg p k) T ω)
             + 1 / 2 * ∑ p : Fin n, ∑ q : Fin n, ∫ s in Set.Ioc (0 : ℝ) T,
-                coordDeriv₂ f'' p q (X s ω)
-                  * ∑ k : Fin d, H p k ω s * H q k ω s ∂volume)| ∂P
+                coordDeriv₂ f'' p q (X s ω) * ∑ k : Fin d, H p k ω s * H q k ω s ∂volume)| ∂P
         ≤ vectorItoGridError (n : ℝ) (d : ℝ) B C T A K K₂ (T / (m : ℝ)) := by
   have hm' : (0 : ℝ) < (m : ℝ) := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hm0)
   have hmne : (m : ℝ) ≠ 0 := ne_of_gt hm'
@@ -257,8 +251,7 @@ theorem IsVectorItoVersion.integral_abs_vectorItoFormula_le
   -- (1) the Taylor remainder, transferred to the version
   obtain ⟨hZ1int0, hZ1le0⟩ := integral_abs_vectorTaylorRemainder_le_affine W ℱ hcoord H hHm hHp
     hHs hC0 hCH X₀ hX₀ bdrift hbm hB0 hB hA0 hK0 hf hf' hf''c hf''aff hT hm0
-  have hRae : (fun ω : Ω => taylorRemainderNormed f f' f''
-        (fun i => X (unifGrid T m i) ω) m)
+  have hRae : (fun ω : Ω => taylorRemainderNormed f f' f'' (fun i => X (unifGrid T m i) ω) m)
       =ᵐ[P] fun ω : Ω => taylorRemainderNormed f f' f''
         (fun i => vectorItoProcess W ℱ hcoord H hHm hHp hHs X₀ bdrift (unifGrid T m i) ω) m := by
     filter_upwards [h.ae_eq_all (unifGrid T m) fun i => unifGrid_nonneg hT.le m i] with ω hω
@@ -293,8 +286,7 @@ theorem IsVectorItoVersion.integral_abs_vectorItoFormula_le
           ≤ Real.sqrt (C ^ 2 * (K₂ ^ 2 * (T * ((n : ℝ) * (2 * (B * (T / (m : ℝ))) ^ 2
               + 2 * ((d : ℝ) ^ 2 * (C ^ 2 * (T / (m : ℝ))))))))) := by
     intro p k
-    have hfin : ∀ ω : Ω,
-        (∑ i ∈ Finset.range m, coordDeriv f' p (X (unifGrid T m i) ω)
+    have hfin : ∀ ω : Ω, (∑ i ∈ Finset.range m, coordDeriv f' p (X (unifGrid T m i) ω)
             * (coordItoIntegral W ℱ hcoord H hHm hHp hHs p k (unifGrid T m (i + 1)) ω
               - coordItoIntegral W ℱ hcoord H hHm hHp hHs p k (unifGrid T m i) ω))
           = ∑ i : Fin m, coordDeriv f' p (X (unifGrid T m (i : ℕ)) ω)
@@ -315,8 +307,7 @@ theorem IsVectorItoVersion.integral_abs_vectorItoFormula_le
               (fun ω s => coordDeriv f' p (X s ω) * H p k ω s)
               (hmg p k) (hpg p k) (hqg p k) T ω) := by
       refine Measurable.sub (Finset.measurable_sum _ fun i _ =>
-        (((continuous_coordDeriv hf'c p).measurable.comp
-            (h.measurable (unifGrid T m i))).mul
+        (((continuous_coordDeriv hf'c p).measurable.comp (h.measurable (unifGrid T m i))).mul
           ((measurable_coordItoIntegral W ℱ hcoord H hHm hHp hHs p k _).sub
             (measurable_coordItoIntegral W ℱ hcoord H hHm hHp hHs p k _)))) ?_
       exact ((stochasticIntegralBrownian_stronglyAdapted (W.W k) ℱ (hcoord k) _ (hmg p k)
@@ -349,8 +340,7 @@ theorem IsVectorItoVersion.integral_abs_vectorItoFormula_le
           * ∫ s in Set.Ioc (unifGrid T m i) (unifGrid T m (i + 1)), bdrift p ω s ∂volume)
         - ∫ s in Set.Ioc (0 : ℝ) T, coordDeriv f' p (X s ω) * bdrift p ω s ∂volume)) P :=
     MeasureTheory.integrable_finsetSum _ fun p _ => (hZ2 p).1
-  have hZ2le : ∫ ω, |∑ p : Fin n,
-        ((∑ i ∈ Finset.range m, coordDeriv f' p (X (unifGrid T m i) ω)
+  have hZ2le : ∫ ω, |∑ p : Fin n, ((∑ i ∈ Finset.range m, coordDeriv f' p (X (unifGrid T m i) ω)
             * ∫ s in Set.Ioc (unifGrid T m i) (unifGrid T m (i + 1)), bdrift p ω s ∂volume)
           - ∫ s in Set.Ioc (0 : ℝ) T, coordDeriv f' p (X s ω) * bdrift p ω s ∂volume)| ∂P
       ≤ (n : ℝ) * (0 * B * T + K₂ * B * (T * ((n : ℝ) * (B * (T / (m : ℝ))
@@ -374,13 +364,11 @@ theorem IsVectorItoVersion.integral_abs_vectorItoFormula_le
               (fun ω s => coordDeriv f' p (X s ω) * H p k ω s)
               (hmg p k) (hpg p k) (hqg p k) T ω)| ∂P
       ≤ (n : ℝ) * ((d : ℝ) * Real.sqrt (C ^ 2 * (K₂ ^ 2 * (T * ((n : ℝ)
-        * (2 * (B * (T / (m : ℝ))) ^ 2
-          + 2 * ((d : ℝ) ^ 2 * (C ^ 2 * (T / (m : ℝ)))))))))) := by
+        * (2 * (B * (T / (m : ℝ))) ^ 2 + 2 * ((d : ℝ) ^ 2 * (C ^ 2 * (T / (m : ℝ)))))))))) := by
     refine (integral_abs_finsetSum_le _ _
       (fun p _ => MeasureTheory.integrable_finsetSum _ fun k _ => (hZ3 p k).1)
       (fun _ => (d : ℝ) * Real.sqrt (C ^ 2 * (K₂ ^ 2 * (T * ((n : ℝ)
-        * (2 * (B * (T / (m : ℝ))) ^ 2
-          + 2 * ((d : ℝ) ^ 2 * (C ^ 2 * (T / (m : ℝ))))))))))
+        * (2 * (B * (T / (m : ℝ))) ^ 2 + 2 * ((d : ℝ) ^ 2 * (C ^ 2 * (T / (m : ℝ))))))))))
       (fun p _ => ?_)).trans ?_
     · refine (integral_abs_finsetSum_le _ _ (fun k _ => (hZ3 p k).1) _
         (fun k _ => (hZ3 p k).2)).trans ?_
@@ -403,13 +391,11 @@ theorem IsVectorItoVersion.integral_abs_vectorItoFormula_le
       ≤ 1 / 2 * ((n : ℝ) * ((n : ℝ) * (K₂ * B ^ 2 * T * (T / (m : ℝ))
         + K₂ * B * (d : ℝ) * C * T * Real.sqrt (T / (m : ℝ))
         + K₂ * B * (d : ℝ) * C * T * Real.sqrt (T / (m : ℝ))
-        + (d : ℝ) * Real.sqrt (K₂ ^ 2
-            * (3 * ((2 * (6 + gaussianFourthMoment) + 2) * (2 * C) ^ 4))
+        + (d : ℝ) * Real.sqrt (K₂ ^ 2 * (3 * ((2 * (6 + gaussianFourthMoment) + 2) * (2 * C) ^ 4))
             * (T * (T / (m : ℝ))))
         + (d : ℝ) ^ 2 * Real.sqrt (K₂ ^ 2
             * ((6 + gaussianFourthMoment) * (C ^ 4 + C ^ 4) / 2) * (T * (T / (m : ℝ))))
-        + (A * ((d : ℝ) * C ^ 2) * T
-          + K * ((d : ℝ) * C ^ 2) * (T * ((n : ℝ) * (B * (T / (m : ℝ))
+        + (A * ((d : ℝ) * C ^ 2) * T + K * ((d : ℝ) * C ^ 2) * (T * ((n : ℝ) * (B * (T / (m : ℝ))
             + (d : ℝ) * (C * Real.sqrt (T / (m : ℝ)))))))))) :=
     integral_abs_quadratic_difference_le hZ4
   refine ⟨(((hZ1int.add hZ2int).add hZ3int).add hZ4int).congr hdecomp.symm, ?_⟩

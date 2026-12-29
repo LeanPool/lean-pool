@@ -196,26 +196,17 @@ theorem lps_regularised_uniform_h1_bounds_of_energy_estimates
     (C : ℝ) (hC : 0 ≤ C)
     (y dy d : ℝ → ℝ → ℝ)
     (hy : ∀ ε, Continuous (y ε)) (hd : ∀ ε, Continuous (d ε))
-    (henergy : ∀ ε (hε : 0 < ε) t,
-      t ∈ Ioo 0
-        (Real.rpow
-          (1 + Real.sqrt (∫ x : Vec3,
+    (henergy : ∀ ε (hε : 0 < ε) t, t ∈ Ioo 0 (Real.rpow (1 + Real.sqrt (∫ x : Vec3,
             (∑ i : Fin 3, (b x i) ^ 2) +
               ∑ i : Fin 3, ∑ j : Fin 3, (Db x i j) ^ 2))
           (-4 : ℝ) / (8 * (1 + C))) →
       HasDerivAt (y ε) (dy ε t) t)
-    (hnonneg : ∀ ε (hε : 0 < ε) t,
-      t ∈ Icc 0
-        (Real.rpow
-          (1 + Real.sqrt (∫ x : Vec3,
+    (hnonneg : ∀ ε (hε : 0 < ε) t, t ∈ Icc 0 (Real.rpow (1 + Real.sqrt (∫ x : Vec3,
             (∑ i : Fin 3, (b x i) ^ 2) +
               ∑ i : Fin 3, ∑ j : Fin 3, (Db x i j) ^ 2))
           (-4 : ℝ) / (8 * (1 + C))) →
       0 ≤ y ε t ∧ 0 ≤ d ε t)
-    (hineq : ∀ ε (hε : 0 < ε) t,
-      t ∈ Ioo 0
-        (Real.rpow
-          (1 + Real.sqrt (∫ x : Vec3,
+    (hineq : ∀ ε (hε : 0 < ε) t, t ∈ Ioo 0 (Real.rpow (1 + Real.sqrt (∫ x : Vec3,
             (∑ i : Fin 3, (b x i) ^ 2) +
               ∑ i : Fin 3, ∑ j : Fin 3, (Db x i j) ^ 2))
           (-4 : ℝ) / (8 * (1 + C))) →
@@ -224,10 +215,7 @@ theorem lps_regularised_uniform_h1_bounds_of_energy_estimates
       y ε 0 ≤ ∫ x : Vec3,
         (∑ i : Fin 3, (b x i) ^ 2) +
           ∑ i : Fin 3, ∑ j : Fin 3, (Db x i j) ^ 2)
-    (hkinetic : ∀ ε (hε : 0 < ε) t,
-      t ∈ Icc 0
-        (Real.rpow
-          (1 + Real.sqrt (∫ x : Vec3,
+    (hkinetic : ∀ ε (hε : 0 < ε) t, t ∈ Icc 0 (Real.rpow (1 + Real.sqrt (∫ x : Vec3,
             (∑ i : Fin 3, (b x i) ^ 2) +
               ∑ i : Fin 3, ∑ j : Fin 3, (Db x i j) ^ 2))
           (-4 : ℝ) / (8 * (1 + C))) →
@@ -238,10 +226,7 @@ theorem lps_regularised_uniform_h1_bounds_of_energy_estimates
       ∫ x : Vec3,
         (∑ i : Fin 3, (b x i) ^ 2) +
           ∑ i : Fin 3, ∑ j : Fin 3, (Db x i j) ^ 2)
-    (hgradient : ∀ ε (hε : 0 < ε) t,
-      t ∈ Icc 0
-        (Real.rpow
-          (1 + Real.sqrt (∫ x : Vec3,
+    (hgradient : ∀ ε (hε : 0 < ε) t, t ∈ Icc 0 (Real.rpow (1 + Real.sqrt (∫ x : Vec3,
             (∑ i : Fin 3, (b x i) ^ 2) +
               ∑ i : Fin 3, ∑ j : Fin 3, (Db x i j) ^ 2))
           (-4 : ℝ) / (8 * (1 + C))) →
@@ -252,10 +237,7 @@ theorem lps_regularised_uniform_h1_bounds_of_energy_estimates
             (fun w => CKN.Leray.regR12Velocity ρ ε hε b
               (by simpa using hGood.2) w i) j z) (x, t) ≤
         y ε t)
-    (hkineticIntegrable : ∀ ε (hε : 0 < ε) t,
-      t ∈ Icc 0
-        (Real.rpow
-          (1 + Real.sqrt (∫ x : Vec3,
+    (hkineticIntegrable : ∀ ε (hε : 0 < ε) t, t ∈ Icc 0 (Real.rpow (1 + Real.sqrt (∫ x : Vec3,
             (∑ i : Fin 3, (b x i) ^ 2) +
               ∑ i : Fin 3, ∑ j : Fin 3, (Db x i j) ^ 2))
           (-4 : ℝ) / (8 * (1 + C))) →

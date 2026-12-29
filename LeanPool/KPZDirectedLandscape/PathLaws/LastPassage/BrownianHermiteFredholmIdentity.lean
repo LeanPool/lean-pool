@@ -303,34 +303,26 @@ private theorem compact_log_clock_strict {k : ℕ} (t : ℕ → ℝ≥0)
 the overlap side to the actual chamber expectation, by
 `compact_real_hermite_fredholm_expansion` and
 `brownianChamberEntranceHistoryLaw_hermite_clock_overlap`. -/
-theorem brownianChamberEntranceHistoryLaw_compact_hermite_signed_overlap_limit (N k : ℕ)
-    (t : ℕ → ℝ≥0) (ht : 0 < t 0) (hs : StrictMono (fun l : Fin (k + 1) => t l))
-    (Cq : ℝ) (hCq : 1 ≤ Cq)
-    (q : Fin (k + 1) → ℝ → ℝ) (hq : ∀ l, Measurable (q l))
-    (hqC : ∀ l x, |q l x| ≤ Cq) :
+theorem brownianChamberEntranceHistoryLaw_compact_hermite_signed_overlap_limit (N k : ℕ) (t : ℕ →
+    ℝ≥0) (ht : 0 < t 0) (hs : StrictMono (fun l : Fin (k + 1) => t l)) (Cq : ℝ) (hCq : 1 ≤ Cq) (q
+    : Fin (k + 1) → ℝ → ℝ) (hq : ∀ l, Measurable (q l)) (hqC : ∀ l x, |q l x| ≤ Cq) :
     let X := Fin (k + 1) × ℝ
     let ν (n : ℕ) : Measure X := Measure.count.prod (volume.restrict (fredholmBox n))
     let H := fun Y : Fin (k + 1) → BrownianChamber N =>
       ∏ l : Fin (k + 1), ∏ i : Fin N, q l ((Y l).1 i / Real.sqrt (t l : ℝ))
     let s (l : Fin (k + 1)) := Real.log (t l : ℝ) / 2
     let K (x y : X) := hermiteExtendedFiniteKernel N (s y.1 - s x.1) x.2 y.2 * (1 - q y.1 y.2)
-    ∃ (Kn : ℕ → X → X → ℝ) (M : ℕ → Bool → Matrix (Fin N) (Fin N) ℝ),
-      (∀ n m, Integrable (fun x : Fin m → X => (Matrix.of fun i j => Kn n (x i) (x j)).det)
-        (Measure.pi fun _ => ν n)) ∧
-      (∀ n, (1 - M n false + M n true).det =
-        ∑' m : ℕ, (-1 : ℝ)^m / m.factorial *
-          ∫ x : Fin m → X, (Matrix.of fun i j => Kn n (x i) (x j)).det
-            ∂(Measure.pi fun _ => ν n)) ∧
-      Integrable H (brownianChamberEntranceHistoryLaw N t (k + 1)) ∧
-      (∀ n, Measurable (fun z : X × X => Kn n z.1 z.2)) ∧
-      Measurable (fun z : X × X => K z.1 z.2) ∧
-      (∀ x y, Tendsto (fun n => Kn n x y) atTop (nhds (K x y))) ∧
-      (∃ (W : ℝ → ℝ) (C : ℝ), Measurable W ∧ (∀ x, 0 < W x) ∧
-        Integrable (fun x => W x ^ 2) ∧ 0 ≤ C ∧
-        ∀ n x y, x.2 ∈ fredholmBox n → y.2 ∈ fredholmBox n → |Kn n x y| ≤ C * W x.2 * W y.2) ∧
-      Tendsto (fun n => M n false) atTop (nhds 1) ∧
-      Tendsto (fun n => (1 - M n false + M n true).det) atTop
-        (nhds (∫ Y, H Y ∂brownianChamberEntranceHistoryLaw N t (k + 1))) := by
+    ∃ (Kn : ℕ → X → X → ℝ) (M : ℕ → Bool → Matrix (Fin N) (Fin N) ℝ), (∀ n m, Integrable (fun x :
+      Fin m → X => (Matrix.of fun i j => Kn n (x i) (x j)).det) (Measure.pi fun _ => ν n)) ∧ (∀ n,
+      (1 - M n false + M n true).det = ∑' m : ℕ, (-1 : ℝ)^m / m.factorial * ∫ x : Fin m → X,
+      (Matrix.of fun i j => Kn n (x i) (x j)).det ∂(Measure.pi fun _ => ν n)) ∧ Integrable H
+      (brownianChamberEntranceHistoryLaw N t (k + 1)) ∧ (∀ n, Measurable (fun z : X × X => Kn n
+      z.1 z.2)) ∧ Measurable (fun z : X × X => K z.1 z.2) ∧ (∀ x y, Tendsto (fun n => Kn n x y)
+      atTop (nhds (K x y))) ∧ (∃ (W : ℝ → ℝ) (C : ℝ), Measurable W ∧ (∀ x, 0 < W x) ∧ Integrable
+      (fun x => W x ^ 2) ∧ 0 ≤ C ∧ ∀ n x y, x.2 ∈ fredholmBox n → y.2 ∈ fredholmBox n → |Kn n x y|
+      ≤ C * W x.2 * W y.2) ∧ Tendsto (fun n => M n false) atTop (nhds 1) ∧ Tendsto (fun n => (1 -
+      M n false + M n true).det) atTop (nhds (∫ Y, H Y ∂brownianChamberEntranceHistoryLaw N t (k +
+      1))) := by
   classical
   intro X ν H sFin K
   let s (j : ℕ) := Real.log (t j : ℝ) / 2
@@ -417,32 +409,26 @@ theorem brownianChamberEntranceHistoryLaw_compact_hermite_signed_overlap_limit (
   have hbprop (b : Bool) (m : Fin N) (j : ℕ) (hj : j ≤ k) :
       (∀ n x, x ∈ fredholmBox n → |B n b j x m| ≤ (Jb b ^ j * D m) * W x) ∧
       ∀ x, Tendsto (fun n => B n b j x m) atTop (nhds (F b j m x)) := by
-    have h := compact_forward_hermite_mode_limit k m.val s hsm P
-      (fun i hi _ _ => by simp only [P, dite_eq_left hi]) hPc Q Cq (zero_le_one.trans hCq)
-      hQm hQC W C (fun x => (hWp x).le) hWi hC (hVb m) hPb
-      (fun n b i x => B n b i x m) (fun i x => F true i m x)
-      (fun n b x hx => hB₀ n b x m hx) (fun n b i => hBm n b i m)
-      (fun i => hFm true i m) (fun x => (hFt 0 m x).trans (hG₀ m x))
-      (fun i hi => hfull i hi m) (fun n b i hi x hx => hBstep n b i hi x m hx) b j hj
+    have h := compact_forward_hermite_mode_limit k m.val s hsm P (fun i hi _ _ => by simp only [P,
+      dite_eq_left hi]) hPc Q Cq (zero_le_one.trans hCq) hQm hQC W C (fun x => (hWp x).le) hWi hC
+      (hVb m) hPb (fun n b i x => B n b i x m) (fun i x => F true i m x) (fun n b x hx => hB₀ n b
+      x m hx) (fun n b i => hBm n b i m) (fun i => hFm true i m) (fun x => (hFt 0 m x).trans (hG₀
+      m x)) (fun i hi => hfull i hi m) (fun n b i hi x hx => hBstep n b i hi x m hx) b j hj
     cases b <;> simpa only [Jb, c, D, V, F, Bool.false_eq_true, ite_false, ite_true] using h
-  have hAr (i : Fin (k + 1)) (m : Fin N) :=
-    compact_backward_hermite_mode_limit k m.val s hsm P
-      (fun j hj _ _ => by simp only [P, dite_eq_left hj]) W C (fun x => (hWp x).le) hWi hC
-      (hVb m) (fun j u hju hu x y => (hGb (⟨j, by omega⟩, ⟨u, by omega⟩)
-        (sub_pos.mpr (hsm j u hju hu)) x y).2)
-      (fun n h j x => A n h j x m) (fun n h j => hAm n h j m)
-      (fun n x hx => hA₀ n k x m hx) (fun n h i x hx => hAstep n h i x m hx) i
+  have hAr (i : Fin (k + 1)) (m : Fin N) := compact_backward_hermite_mode_limit k m.val s hsm P
+      (fun j hj _ _ => by simp only [P, dite_eq_left hj]) W C (fun x => (hWp x).le) hWi hC (hVb m)
+      (fun j u hju hu x y => (hGb (⟨j, by omega⟩, ⟨u, by omega⟩) (sub_pos.mpr (hsm j u hju hu)) x
+      y).2) (fun n h j x => A n h j x m) (fun n h j => hAm n h j m) (fun n x hx => hA₀ n k x m hx)
+      (fun n h i x hx => hAstep n h i x m hx) i
   -- The unmasked free factor limits to the Gaussian over the whole clock gap.
   have hR := compact_clock_free_propagation_limit k s hsm P
-    (fun i hi x y => by simp only [P, dite_eq_left (show i < k by omega)])
-    R hRm hR₀ hRstep
+    (fun i hi x y => by simp only [P, dite_eq_left (show i < k by omega)]) R hRm hR₀ hRstep
   let free (x y : X) := if hxy : x.1 < y.1 then
     symmetricGaussianTransitionClock (s y.1 - s x.1)
       (sub_pos.mpr (hsm _ _ hxy (by omega))) x.2 y.2 else 0
   let freen (n : ℕ) (x y : X) := if x.1 < y.1 then R n (y.1.val - x.1.val - 1) x.1.val x.2 y.2 else
     0
-  have hr (x y : X) (hxy : x.1 < y.1) :
-      (∀ n, x.2 ∈ fredholmBox n → y.2 ∈ fredholmBox n →
+  have hr (x y : X) (hxy : x.1 < y.1) : (∀ n, x.2 ∈ fredholmBox n → y.2 ∈ fredholmBox n →
          0 ≤ freen n x y ∧ freen n x y ≤ free x y) ∧
       Tendsto (fun n => freen n x y) atTop (nhds (free x y)) := by
     have hv : x.1.val < y.1.val := hxy
@@ -464,8 +450,7 @@ theorem brownianChamberEntranceHistoryLaw_compact_hermite_signed_overlap_limit (
     rw [he, hQ] at hh
     simpa only [Kn, freen, hQ, K, sFin, s] using hh
   -- Pair with the final mask and right mode, using the square of the same envelope.
-  let L (b : Bool) : Matrix (Fin N) (Fin N) ℝ :=
-    fun i j => ∫ x, F b k i x * w b k x * V j x
+  let L (b : Bool) : Matrix (Fin N) (Fin N) ℝ := fun i j => ∫ x, F b k i x * w b k x * V j x
   have hML (b : Bool) : Tendsto (fun n => M n b) atTop (nhds (L b)) := by
     apply tendsto_pi_nhds.mpr
     intro i
@@ -501,19 +486,15 @@ theorem brownianChamberEntranceHistoryLaw_compact_hermite_signed_overlap_limit (
         (hGb (x.1, y.1) (sub_pos.mpr (hsm _ _ hxy (by omega))) x.2 y.2).2))
     · simp only [freen, ite_eq_right hxy, abs_zero]
       exact mul_nonneg (mul_nonneg hC (hWp _).le) (hWp _).le
-  obtain ⟨C₁, hC₁, hKb⟩ := compact_box_kernel_envelope
-    (fun n x m => A n (k - x.1.val) x.1.val x.2 m)
-    (fun n y m => B n false y.1.val y.2 m) freen (fun y => Q y.1 y.2) W D J C Cq
-    hJ hC (zero_le_one.trans hCq) (fun x => (hWp x).le)
-    (fun m => (Real.exp_pos _).le) (fun y => hQC _ _)
-    (fun n x m hx => (hAr x.1 m).1 n x.2 hx)
-    (fun n y m hy => by
+  obtain ⟨C₁, hC₁, hKb⟩ := compact_box_kernel_envelope (fun n x m => A n (k - x.1.val) x.1.val x.2
+    m) (fun n y m => B n false y.1.val y.2 m) freen (fun y => Q y.1 y.2) W D J C Cq hJ hC
+    (zero_le_one.trans hCq) (fun x => (hWp x).le) (fun m => (Real.exp_pos _).le) (fun y => hQC _
+    _) (fun n x m hx => (hAr x.1 m).1 n x.2 hx) (fun n y m hy => by
       simpa only [hJfalse] using (hbprop false m y.1.val (by omega)).1 n y.2 hy) hFr
   -- Measurability is checked at each fixed pair of observation nodes.
   have hKnm (n : ℕ) : Measurable (fun z : X × X => Kn n z.1 z.2) := by
-    apply measurable_box_hermite_kernel
-      (fun i m x => A n (k - i.val) i.val x m) (fun i m x => B n false i.val x m)
-      (fun i j x y => if i < j then R n (j.val - i.val - 1) i.val x y else 0)
+    apply measurable_box_hermite_kernel (fun i m x => A n (k - i.val) i.val x m) (fun i m x => B n
+      false i.val x m) (fun i j x y => if i < j then R n (j.val - i.val - 1) i.val x y else 0)
       (fun j => Q j) (fun i m => hAm n (k - i.val) i.val m) (fun i m => hBm n false i.val m)
     · intro i j
       by_cases h : i < j
@@ -525,8 +506,7 @@ theorem brownianChamberEntranceHistoryLaw_compact_hermite_signed_overlap_limit (
     intro i j
     exact (continuous_hermiteExtendedFiniteKernel N (s j - s i)).measurable.mul
       (((hq j).comp measurable_snd).const_sub 1)
-  refine ⟨Kn, M, hKi, hdet, hHI, hKnm, hKm, hKl,
-    ⟨W, C₁, hWm, hWp, hWi, hC₁, hKb⟩, hM₀, ?_⟩
+  refine ⟨Kn, M, hKi, hdet, hHI, hKnm, hKm, hKl, ⟨W, C₁, hWm, hWp, hWi, hC₁, hKb⟩, hM₀, ?_⟩
   have hone : Tendsto (fun _ : ℕ => (1 : Matrix (Fin N) (Fin N) ℝ)) atTop (nhds 1) :=
     tendsto_const_nhds
   have hmat := (hone.sub hM₀).add (hML true)

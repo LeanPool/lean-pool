@@ -103,32 +103,21 @@ theorem _root_.CKN.IsSobolevFamilyOn.finset_sum {ι : Type*} (s : Finset ι) {m 
 
 /-- The local div–curl estimate, given the whole-space estimate for compactly
 supported fields. -/
-theorem localDivCurl_of_whole (m : ℕ) {r R : ℝ} (hr : 0 < r) (hrR : r < R)
-    (hW : ∃ C : ℝ, 0 ≤ C ∧ ∀ (V : Fin 3 → Vec3 → ℝ) (DV : Fin 3 → List (Fin 3) → Vec3 → ℝ)
-      (d : Vec3 → ℝ) (Dd : List (Fin 3) → Vec3 → ℝ)
-      (ω : Fin 3 → Vec3 → ℝ) (Dω : Fin 3 → List (Fin 3) → Vec3 → ℝ) (K : Set Vec3),
-      IsCompact K → (∀ i x, x ∉ K → V i x = 0) →
-      (∀ i, IsSobolevFamilyOn m univ (V i) (DV i)) →
-      IsSobolevFamilyOn m univ d Dd →
-      (∀ k, IsSobolevFamilyOn m univ (ω k) (Dω k)) →
-      (∀ φ : Vec3 → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
-        ∫ x, ∑ i : Fin 3, V i x * spatialDeriv φ i x = -∫ x, d x * φ x) →
-      (∀ φ : Vec3 → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ → ∀ k : Fin 3,
-        ∫ x, ω k x * φ x =
-          ∫ x, (V (k + 1) x * spatialDeriv φ (k + 2) x -
-            V (k + 2) x * spatialDeriv φ (k + 1) x)) →
-      ∃ DV' : Fin 3 → List (Fin 3) → Vec3 → ℝ,
-        (∀ i, IsSobolevFamilyOn (m + 1) univ (V i) (DV' i)) ∧
-        ∑ i, sobolevNormSqOn (m + 1) univ (DV' i) ≤
-          C * (sobolevNormSqOn m univ Dd + ∑ k, sobolevNormSqOn m univ (Dω k) +
-            ∑ i, sobolevNormSqOn m univ (DV i))) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (x₀ : Vec3) (v ζ : Vec3 → Vec3),
-      hNormOn m (vec3Ball x₀ R) (vecComponents v) < ⊤ →
-      hNormOn m (vec3Ball x₀ R) (vecComponents ζ) < ⊤ →
-      IsWeakDivCurlOn (vec3Ball x₀ R) v ζ →
-      hNormOn (m + 1) (vec3Ball x₀ r) (vecComponents v) ≤
-        ENNReal.ofReal C * (hNormOn m (vec3Ball x₀ R) (vecComponents ζ) +
-          hNormOn m (vec3Ball x₀ R) (vecComponents v)) := by
+theorem localDivCurl_of_whole (m : ℕ) {r R : ℝ} (hr : 0 < r) (hrR : r < R) (hW : ∃ C : ℝ, 0 ≤ C ∧
+    ∀ (V : Fin 3 → Vec3 → ℝ) (DV : Fin 3 → List (Fin 3) → Vec3 → ℝ) (d : Vec3 → ℝ) (Dd : List (Fin
+    3) → Vec3 → ℝ) (ω : Fin 3 → Vec3 → ℝ) (Dω : Fin 3 → List (Fin 3) → Vec3 → ℝ) (K : Set Vec3),
+    IsCompact K → (∀ i x, x ∉ K → V i x = 0) → (∀ i, IsSobolevFamilyOn m univ (V i) (DV i)) →
+    IsSobolevFamilyOn m univ d Dd → (∀ k, IsSobolevFamilyOn m univ (ω k) (Dω k)) → (∀ φ : Vec3 →
+    ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ → ∫ x, ∑ i : Fin 3, V i x * spatialDeriv φ i x
+    = -∫ x, d x * φ x) → (∀ φ : Vec3 → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ → ∀ k : Fin
+    3, ∫ x, ω k x * φ x = ∫ x, (V (k + 1) x * spatialDeriv φ (k + 2) x - V (k + 2) x *
+    spatialDeriv φ (k + 1) x)) → ∃ DV' : Fin 3 → List (Fin 3) → Vec3 → ℝ, (∀ i, IsSobolevFamilyOn
+    (m + 1) univ (V i) (DV' i)) ∧ ∑ i, sobolevNormSqOn (m + 1) univ (DV' i) ≤ C * (sobolevNormSqOn
+    m univ Dd + ∑ k, sobolevNormSqOn m univ (Dω k) + ∑ i, sobolevNormSqOn m univ (DV i))) : ∃ C :
+    ℝ, 0 ≤ C ∧ ∀ (x₀ : Vec3) (v ζ : Vec3 → Vec3), hNormOn m (vec3Ball x₀ R) (vecComponents v) < ⊤
+    → hNormOn m (vec3Ball x₀ R) (vecComponents ζ) < ⊤ → IsWeakDivCurlOn (vec3Ball x₀ R) v ζ →
+    hNormOn (m + 1) (vec3Ball x₀ r) (vecComponents v) ≤ ENNReal.ofReal C * (hNormOn m (vec3Ball x₀
+    R) (vecComponents ζ) + hNormOn m (vec3Ball x₀ R) (vecComponents v)) := by
   set R₁ : ℝ := (r + R) / 2 with hR₁
   have hrR₁ : r < R₁ := by rw [hR₁]; linarith only [hrR]
   have hR₁R : R₁ < R := by rw [hR₁]; linarith only [hrR]
@@ -140,10 +129,9 @@ theorem localDivCurl_of_whole (m : ℕ) {r R : ℝ} (hr : 0 < r) (hrR : r < R)
     exact ⟨M, fun y => by simpa only [Real.norm_eq_abs] using hM y⟩
   choose Lf hLf using hbd
   set L : ℝ := ∑ γ ∈ sobolevWords (m + 1), |Lf γ| with hLdef
-  have hL : ∀ γ : List (Fin 3), γ.length ≤ m + 1 → ∀ y, |wordDeriv γ χ₀ y| ≤ L :=
-    fun γ hγ y => (hLf γ y).trans ((le_abs_self _).trans
-      (Finset.single_le_sum (f := fun γ => |Lf γ|) (fun _ _ => abs_nonneg _)
-        (mem_sobolevWords.2 hγ)))
+  have hL : ∀ γ : List (Fin 3), γ.length ≤ m + 1 → ∀ y, |wordDeriv γ χ₀ y| ≤ L := fun γ hγ y =>
+    (hLf γ y).trans ((le_abs_self _).trans (Finset.single_le_sum (f := fun γ => |Lf γ|) (fun _ _
+    => abs_nonneg _) (mem_sobolevWords.2 hγ)))
   obtain ⟨CW, hCW, hWf⟩ := hW
   obtain ⟨CL, hCL, hLeib⟩ := sobolevLeibnizFamily_normSq_le m
   set K₂ : ℝ := 17 * (CL * L ^ 2) with hK₂
@@ -205,14 +193,11 @@ theorem localDivCurl_of_whole (m : ℕ) {r R : ℝ} (hr : 0 < r) (hrR : r < R)
   let Ddf : List (Fin 3) → Vec3 → ℝ := fun α x => ∑ i ∈ Finset.univ, Lb (g i) (Dv i) α x
   let Dωf : Fin 3 → List (Fin 3) → Vec3 → ℝ := fun k α x =>
     Lb χ (Dζ k) α x + (Lb (g (k + 1)) (Dv (k + 2)) α x + (-1) * Lb (g (k + 2)) (Dv (k + 1)) α x)
-  obtain ⟨DV', hfam', hbnd⟩ := hWf (fun i x => χ x * v x i) DVf
-    (fun x => ∑ i ∈ Finset.univ, g i x * vecComponents v i x) Ddf
-    (fun k x => χ x * vecComponents ζ k x + (g (k + 1) x * vecComponents v (k + 2) x +
-      (-1) * (g (k + 2) x * vecComponents v (k + 1) x))) Dωf T
-    hχc.isCompact (fun i x hx => by simp [image_eq_zero_of_notMem_tsupport hx])
-    hVf hdf hωf
-    (fun φ hφ _ => cutoff_weakDiv hχ hχc hTU hvL hdc.1 φ hφ)
-    (fun φ hφ _ k => by
+  obtain ⟨DV', hfam', hbnd⟩ := hWf (fun i x => χ x * v x i) DVf (fun x => ∑ i ∈ Finset.univ, g i x
+    * vecComponents v i x) Ddf (fun k x => χ x * vecComponents ζ k x + (g (k + 1) x *
+    vecComponents v (k + 2) x + (-1) * (g (k + 2) x * vecComponents v (k + 1) x))) Dωf T
+    hχc.isCompact (fun i x hx => by simp [image_eq_zero_of_notMem_tsupport hx]) hVf hdf hωf (fun φ
+    hφ _ => cutoff_weakDiv hχ hχc hTU hvL hdc.1 φ hφ) (fun φ hφ _ k => by
       rw [← cutoff_weakCurl hχ hχc hTU hvL hζL hdc.2 φ hφ k]
       refine integral_congr_ae (ae_of_all _ fun x => ?_)
       simp only [g, vecComponents]
@@ -222,8 +207,7 @@ theorem localDivCurl_of_whole (m : ℕ) {r R : ℝ} (hr : 0 < r) (hrR : r < R)
       IsSobolevFamilyOn (m + 1) (vec3Ball x₀ r) (vecComponents v i) (DV' i) := by
     refine ((hfam' i).mono_set (isOpen_vec3Ball x₀ r) (subset_univ _)).congr_ae ?_
       (fun α _ => Filter.EventuallyEq.rfl)
-    refine (ae_restrict_iff' (isOpen_vec3Ball x₀ r).measurableSet).2
-      (ae_of_all _ fun x hx => ?_)
+    refine (ae_restrict_iff' (isOpen_vec3Ball x₀ r).measurableSet).2 (ae_of_all _ fun x hx => ?_)
     have h1 : χ x = 1 := hχ₀one (x - x₀) (le_of_lt hx)
     simp only [vecComponents, h1, one_mul]
   -- the norm bounds of the data
@@ -240,12 +224,10 @@ theorem localDivCurl_of_whole (m : ℕ) {r R : ℝ} (hr : 0 < r) (hrR : r < R)
   have hbg (i j : Fin 3) : sobolevNormSqOn m univ (Lb (g i) (Dv j)) ≤
       CL * L ^ 2 * sobolevNormSqOn m U (Dv j) :=
     vorticityProducts_leibniz_univ_normSq_le hLeib hCL hUo hTc hTU (hg i) (hgb i) (hg0 i) (hDv j)
-  have hbζ (k : Fin 3) : sobolevNormSqOn m univ (Lb χ (Dζ k)) ≤
-      CL * L ^ 2 * sobolevNormSqOn m U (Dζ k) :=
-    vorticityProducts_leibniz_univ_normSq_le hLeib hCL hUo hTc hTU hχ hχb hχ0 (hDζ k)
-  have hLg (i j : Fin 3) : ∀ α ∈ sobolevWords m,
-      MemLp (Lb (g i) (Dv j) α) 2 (volume.restrict univ) :=
-    fun α hα => (hgf i j).memL2 α (mem_sobolevWords.1 hα)
+  have hbζ (k : Fin 3) : sobolevNormSqOn m univ (Lb χ (Dζ k)) ≤ CL * L ^ 2 * sobolevNormSqOn m U
+    (Dζ k) := vorticityProducts_leibniz_univ_normSq_le hLeib hCL hUo hTc hTU hχ hχb hχ0 (hDζ k)
+  have hLg (i j : Fin 3) : ∀ α ∈ sobolevWords m, MemLp (Lb (g i) (Dv j) α) 2 (volume.restrict
+    univ) := fun α hα => (hgf i j).memL2 α (mem_sobolevWords.1 hα)
   have hLζ (k : Fin 3) : ∀ α ∈ sobolevWords m, MemLp (Lb χ (Dζ k) α) 2 (volume.restrict univ) :=
     fun α hα => ((hDζ k).smooth_mul_univ hUo hχ hχc hTU).memL2 α (mem_sobolevWords.1 hα)
   -- the divergence
@@ -255,9 +237,8 @@ theorem localDivCurl_of_whole (m : ℕ) {r R : ℝ} (hr : 0 < r) (hrR : r < R)
       funext α x
       simp only [Ddf, Fin.sum_univ_three]
     rw [e]
-    have h01 : sobolevNormSqOn m univ (fun α x => Lb (g 0) (Dv 0) α x + Lb (g 1) (Dv 1) α x) ≤
-        2 * sobolevNormSqOn m univ (Lb (g 0) (Dv 0)) +
-          2 * sobolevNormSqOn m univ (Lb (g 1) (Dv 1)) :=
+    have h01 : sobolevNormSqOn m univ (fun α x => Lb (g 0) (Dv 0) α x + Lb (g 1) (Dv 1) α x) ≤ 2 *
+      sobolevNormSqOn m univ (Lb (g 0) (Dv 0)) + 2 * sobolevNormSqOn m univ (Lb (g 1) (Dv 1)) :=
       sobolevNormSqOn_add_le (hLg 0 0) (hLg 1 1)
     have h012 : sobolevNormSqOn m univ (fun α x =>
         (Lb (g 0) (Dv 0) α x + Lb (g 1) (Dv 1) α x) + Lb (g 2) (Dv 2) α x) ≤
@@ -270,23 +251,19 @@ theorem localDivCurl_of_whole (m : ℕ) {r R : ℝ} (hr : 0 < r) (hrR : r < R)
     linarith only [h01, h012, hbg 0 0, hbg 1 1, hbg 2 2, hCLL, hPi0 0, hPi0 1, hPi0 2,
       mul_nonneg hCLL (hPi0 0), mul_nonneg hCLL (hPi0 1), mul_nonneg hCLL (hPi0 2)]
   -- the curls
-  have hbω (k : Fin 3) : sobolevNormSqOn m univ (Dωf k) ≤
-      2 * (CL * L ^ 2) * sobolevNormSqOn m U (Dζ k) +
-        4 * (CL * L ^ 2) * (sobolevNormSqOn m U (Dv (k + 2)) +
-          sobolevNormSqOn m U (Dv (k + 1))) := by
-    have h1 : sobolevNormSqOn m univ (fun α x => Lb χ (Dζ k) α x +
-        (Lb (g (k + 1)) (Dv (k + 2)) α x + (-1) * Lb (g (k + 2)) (Dv (k + 1)) α x)) ≤
-        2 * sobolevNormSqOn m univ (Lb χ (Dζ k)) +
-          2 * sobolevNormSqOn m univ (fun α x => Lb (g (k + 1)) (Dv (k + 2)) α x +
-            (-1) * Lb (g (k + 2)) (Dv (k + 1)) α x) :=
-      sobolevNormSqOn_add_le (hLζ k) (fun α hα =>
+  have hbω (k : Fin 3) : sobolevNormSqOn m univ (Dωf k) ≤ 2 * (CL * L ^ 2) * sobolevNormSqOn m U
+      (Dζ k) + 4 * (CL * L ^ 2) * (sobolevNormSqOn m U (Dv (k + 2)) + sobolevNormSqOn m U (Dv (k +
+      1))) := by
+    have h1 : sobolevNormSqOn m univ (fun α x => Lb χ (Dζ k) α x + (Lb (g (k + 1)) (Dv (k + 2)) α
+      x + (-1) * Lb (g (k + 2)) (Dv (k + 1)) α x)) ≤ 2 * sobolevNormSqOn m univ (Lb χ (Dζ k)) + 2
+      * sobolevNormSqOn m univ (fun α x => Lb (g (k + 1)) (Dv (k + 2)) α x + (-1) * Lb (g (k + 2))
+      (Dv (k + 1)) α x) := sobolevNormSqOn_add_le (hLζ k) (fun α hα =>
         (hLg (k + 1) (k + 2) α hα).add ((hLg (k + 2) (k + 1) α hα).const_mul (-1)))
-    have h2 : sobolevNormSqOn m univ (fun α x => Lb (g (k + 1)) (Dv (k + 2)) α x +
-        (-1) * Lb (g (k + 2)) (Dv (k + 1)) α x) ≤
-        2 * sobolevNormSqOn m univ (Lb (g (k + 1)) (Dv (k + 2))) +
-          2 * sobolevNormSqOn m univ (fun α x => (-1) * Lb (g (k + 2)) (Dv (k + 1)) α x) :=
-      sobolevNormSqOn_add_le (hLg (k + 1) (k + 2))
-        (fun α hα => (hLg (k + 2) (k + 1) α hα).const_mul (-1))
+    have h2 : sobolevNormSqOn m univ (fun α x => Lb (g (k + 1)) (Dv (k + 2)) α x + (-1) * Lb (g (k
+      + 2)) (Dv (k + 1)) α x) ≤ 2 * sobolevNormSqOn m univ (Lb (g (k + 1)) (Dv (k + 2))) + 2 *
+      sobolevNormSqOn m univ (fun α x => (-1) * Lb (g (k + 2)) (Dv (k + 1)) α x) :=
+      sobolevNormSqOn_add_le (hLg (k + 1) (k + 2)) (fun α hα => (hLg (k + 2) (k + 1) α
+      hα).const_mul (-1))
     have h3 : sobolevNormSqOn m univ (fun α x => (-1) * Lb (g (k + 2)) (Dv (k + 1)) α x) =
         sobolevNormSqOn m univ (Lb (g (k + 2)) (Dv (k + 1))) := sobolevNormSqOn_neg _
     change sobolevNormSqOn m univ (fun α x => Lb χ (Dζ k) α x +
@@ -307,10 +284,9 @@ theorem localDivCurl_of_whole (m : ℕ) {r R : ℝ} (hr : 0 < r) (hrR : r < R)
     exact Finset.sum_le_sum fun i _ => hbV i
   -- conclusion
   have hr_le : ∑ i, sobolevNormSqOn (m + 1) (vec3Ball x₀ r) (DV' i) ≤ CW * K₂ * (P + Q) := by
-    have hmono : ∑ i, sobolevNormSqOn (m + 1) (vec3Ball x₀ r) (DV' i) ≤
-        ∑ i, sobolevNormSqOn (m + 1) univ (DV' i) :=
-      Finset.sum_le_sum fun i _ => sobolevNormSqOn_mono_set (subset_univ _)
-        fun α hα => (hfam' i).memL2 α (mem_sobolevWords.1 hα)
+    have hmono : ∑ i, sobolevNormSqOn (m + 1) (vec3Ball x₀ r) (DV' i) ≤ ∑ i, sobolevNormSqOn (m +
+      1) univ (DV' i) := Finset.sum_le_sum fun i _ => sobolevNormSqOn_mono_set (subset_univ _) fun
+      α hα => (hfam' i).memL2 α (mem_sobolevWords.1 hα)
     have hsum := add_le_add (add_le_add hbd hsumω) hsumV
     have hK : sobolevNormSqOn m univ Ddf + ∑ k, sobolevNormSqOn m univ (Dωf k) +
         ∑ i, sobolevNormSqOn m univ (DVf i) ≤ K₂ * (P + Q) := by

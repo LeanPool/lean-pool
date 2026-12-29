@@ -3295,18 +3295,13 @@ private lemma satellite_extension_multiplier_ne_zero {ψ G V : ℂ → ℂ} {nm 
   · exact norm_pos_iff.1 (hε.trans_le (hlowG b hb μ h))
 
 /-- **Lemma 5.3(a) without the last inequality of (5.3), and (b)**, with the vertices themselves. -/
-theorem extension (hS : Near.Schottky) (hB : BasinFact) (hκ : κ ∈ Ioo (0 : ℝ) (1 / 2))
-    (hεF : 0 < εF)
-    (hFκ : εF ≤ κ) : ∃ c C : ℝ, 0 < c ∧ c ≤ κ / 2 ∧ 1 ≤ C ∧ ∀ (ψp ψ : ℂ → ℂ) (nm k : ℕ) (ξ : ℂ)
-        (V : ℂ → ℂ)
-      (E : ℂ → ℂ → ℂ), SatData κ εF ψp ψ nm k ξ V E → ∃ G Z : ℂ → ℂ, Branch ψ nm (ball 0 (1 + c))
-          G ∧
-        EqOn G V (ball 0 1) ∧ (∀ μ ∈ ball (0 : ℂ) (1 + c), m nm (ψ μ) (G μ) ≠ 1) ∧
-        DifferentiableOn ℂ Z (ball 0 (1 + c)) ∧
-        (∀ μ ∈ ball (0 : ℂ) (1 + c), m nm (ψ μ) (G μ) = ξ * exp (Z μ / k ^ 2)) ∧ Z 1 =
-            0 ∧ deriv Z 1 = -1 ∧
-        (∀ μ ∈ ball (0 : ℂ) (1 + c), ‖Z μ‖ ≤ C) ∧
-        ∀ μ : ℂ, ‖μ - 1‖ < c → ‖Z μ - (1 - μ)‖ ≤ C * ‖1 - μ‖ ^ 2 := by
+theorem extension (hS : Near.Schottky) (hB : BasinFact) (hκ : κ ∈ Ioo (0 : ℝ) (1 / 2)) (hεF : 0 <
+    εF) (hFκ : εF ≤ κ) : ∃ c C : ℝ, 0 < c ∧ c ≤ κ / 2 ∧ 1 ≤ C ∧ ∀ (ψp ψ : ℂ → ℂ) (nm k : ℕ) (ξ :
+    ℂ) (V : ℂ → ℂ) (E : ℂ → ℂ → ℂ), SatData κ εF ψp ψ nm k ξ V E → ∃ G Z : ℂ → ℂ, Branch ψ nm
+    (ball 0 (1 + c)) G ∧ EqOn G V (ball 0 1) ∧ (∀ μ ∈ ball (0 : ℂ) (1 + c), m nm (ψ μ) (G μ) ≠ 1)
+    ∧ DifferentiableOn ℂ Z (ball 0 (1 + c)) ∧ (∀ μ ∈ ball (0 : ℂ) (1 + c), m nm (ψ μ) (G μ) = ξ *
+    exp (Z μ / k ^ 2)) ∧ Z 1 = 0 ∧ deriv Z 1 = -1 ∧ (∀ μ ∈ ball (0 : ℂ) (1 + c), ‖Z μ‖ ≤ C) ∧ ∀ μ
+    : ℂ, ‖μ - 1‖ < c → ‖Z μ - (1 - μ)‖ ≤ C * ‖1 - μ‖ ^ 2 := by
   obtain ⟨C₁, hC₁, hnear⟩ := near hκ
   obtain ⟨ε, ρ, hε, hε1, hρ, hρF, hlow⟩ := mult_lower hS hB hεF (hFκ.trans (by linarith [hκ.2]))
   obtain ⟨k₀, hk₀⟩ := exists_nat_ge (6 * C₁)
@@ -3349,14 +3344,12 @@ theorem extension (hS : Near.Schottky) (hB : BasinFact) (hκ : κ ∈ Ioo (0 : �
   have hMa := analyticAt_mult (n := nm) isOpen_ball hψΩ hGb.diff
   -- the multiplier is the model near `1`
   have hmodel : ∀ U : Set ℂ, IsOpen U → Convex ℝ U → (1 : ℂ) ∈ U → U ⊆ ball 0 (1 + t ^ 4)
-      → ∀ Zn : ℂ → ℂ,
-      DifferentiableOn ℂ Zn U → (∀ μ ∈ U, ψp (ξ * exp (Zn μ / k ^ 2)) = ψ μ ∧
+      → ∀ Zn : ℂ → ℂ, DifferentiableOn ℂ Zn U → (∀ μ ∈ U, ψp (ξ * exp (Zn μ / k ^ 2)) = ψ μ ∧
         ξ * exp (Zn μ / k ^ 2) ∈ ball ξ (2 * κ / k)) →
       ∀ μ ∈ U, m nm (ψ μ) (G μ) = ξ * exp (Zn μ / k ^ 2) := fun U hU hUc h1U hUs Zn hZn hZe => by
     obtain ⟨x, hxU, hxb⟩ := mem_closure_iff.1 one_mem_closure U hU h1U
     refine AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq (hMa.mono hUs) (analyticAt_model hU
-        hZn)
-      hUc.isPreconnected hxU ?_
+      hZn) hUc.isPreconnected hxU ?_
     filter_upwards [(hU.inter isOpen_ball).mem_nhds ⟨hxU, hxb⟩] with y hy
     rw [g2 hy.2]; exact D.near_eq hκ hU hUc h1U hZn hZe y hy
   have hU1 : ball (1 : ℂ) ρ' ⊆ ball 0 (1 + t ^ 4) := fun w hw => by
@@ -3366,9 +3359,8 @@ theorem extension (hS : Near.Schottky) (hB : BasinFact) (hκ : κ ∈ Ioo (0 : �
     rw [sub_add_cancel, norm_one] at this; linarith
   have h1U : (1 : ℂ) ∈ ball (1 : ℂ) ρ' := mem_ball_self hρ'
   have h1Ω : (1 : ℂ) ∈ ball (0 : ℂ) (1 + t ^ 4) := hU1 h1U
-  obtain ⟨Zn, n1, n2, n3, n4⟩ := hnear' (ball 1 ρ') ρ' isOpen_ball h1U
-    (hU1.trans (ball_subset_ball (by linarith))) (fun _ hμ => (mem_ball_iff_norm.1 hμ).le)
-        (hρ'C.trans hk1)
+  obtain ⟨Zn, n1, n2, n3, n4⟩ := hnear' (ball 1 ρ') ρ' isOpen_ball h1U (hU1.trans
+    (ball_subset_ball (by linarith))) (fun _ hμ => (mem_ball_iff_norm.1 hμ).le) (hρ'C.trans hk1)
   have n5 := hmodel _ isOpen_ball (convex_ball _ _) h1U hU1 Zn n1 fun μ hμ => ⟨(n4 μ hμ).2.1,
       (n4 μ hμ).2.2.2⟩
   -- `Z`
@@ -3387,9 +3379,8 @@ theorem extension (hS : Near.Schottky) (hB : BasinFact) (hκ : κ ∈ Ioo (0 : �
           → EqOn Z Zn U :=
     fun U hUc h1U hUs Zn hZn h0 he μ hμ => by
       have := log_unique hUc ((hZd.continuousOn.mono hUs).div_const ((k : ℂ) ^ 2))
-          (hZn.continuousOn.div_const _)
-        (fun x hx => mul_left_cancel₀ hξ0 ((hZe x (hUs hx)).symm.trans (he x hx)))
-            h1U (by simp only [hZ1, h0]) hμ
+        (hZn.continuousOn.div_const _) (fun x hx => mul_left_cancel₀ hξ0 ((hZe x (hUs
+        hx)).symm.trans (he x hx))) h1U (by simp only [hZ1, h0]) hμ
       exact (div_left_inj₀ hkc).1 this
   have hZZn := huniq _ (convex_ball _ _).isPreconnected h1U hU1 Zn n1 n2 n5
   -- the area bound on the disk
@@ -3436,11 +3427,9 @@ theorem extension (hS : Near.Schottky) (hB : BasinFact) (hκ : κ ∈ Ioo (0 : �
         have hM : 0 < (k : ℝ) ^ 2 * -Real.log ε := by positivity
         have hmap : ∀ w ∈ ball (0 : ℂ) (2 * t ^ 4), b + w ∈ ball b (2 * t ^ 4) := fun w hw => by
           rw [mem_ball_iff_norm, add_sub_cancel_left]; simpa using hw
-        have hbc := Complex.borelCaratheodory (f := fun w => -Z (b + w)) (R := 2 * t ^ 4) (z :=
-            μ - b) hM
-          ((hZd.comp (by fun_prop) fun w hw => hsub2 b hb (hmap w hw)).neg) (fun w hw => ?_)
-              (by positivity)
-          (by rw [mem_ball_zero_iff, he]; linarith)
+        have hbc := Complex.borelCaratheodory (f := fun w => -Z (b + w)) (R := 2 * t ^ 4) (z := μ
+          - b) hM ((hZd.comp (by fun_prop) fun w hw => hsub2 b hb (hmap w hw)).neg) (fun w hw =>
+          ?_) (by positivity) (by rw [mem_ball_zero_iff, he]; linarith)
         · simp only [add_sub_cancel, norm_neg, add_zero] at hbc
           have h5 := hin b hb'.le
           have h6 : ‖μ - b‖ ≤ 3 / 2 * t ^ 4 := by rw [he]; linarith

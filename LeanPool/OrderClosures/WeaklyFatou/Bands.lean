@@ -475,33 +475,27 @@ private theorem exists_positive_finite_sum_budget {ι : Type*} [Countable ι]
     _ = ε := by dsimp [a]; ring
 
 /-- Paper Lemma `lem:trim`. -/
-theorem tree_trim
-    (n : ℕ) (x : ℕ → TreeComponent n) (w : ℕ → TreeCoefficients n)
+theorem tree_trim (n : ℕ) (x : ℕ → TreeComponent n) (w : ℕ → TreeCoefficients n)
     {ε : ℝ} (hε : 0 < ε)
     (hw : ∀ m, 0 ≤ w m)
     (hdom : ∀ m, (x m).1 ≤ treeOperator n (w m))
     (hrho : ∀ m, treeRho n (w m) < 1 + ε / 4)
     (hsharp : ∀ B : TreeBandIndex n, ∃ l : ℝ,
-      Tendsto (fun m ↦ treeRho n (treeBandProjection n B (w m)))
-        atTop (nhds l)) :
-    ∃ w' : ℕ → TreeCoefficients n,
-      (∀ m, 0 ≤ w' m ∧ (x m).1 ≤ treeOperator n (w' m) ∧
+      Tendsto (fun m ↦ treeRho n (treeBandProjection n B (w m))) atTop (nhds l)) :
+    ∃ w' : ℕ → TreeCoefficients n, (∀ m, 0 ≤ w' m ∧ (x m).1 ≤ treeOperator n (w' m) ∧
         treeRho n (w' m) < 1 + ε / 2) ∧
       (recurrentBands n w').Finite := by
   classical
   let M : ℝ := (2 : ℝ) ^ n
   have hM : 0 < M := pow_pos (by norm_num) n
   let lam : TreeBandIndex n → ℝ := fun B ↦ Classical.choose (hsharp B)
-  have hlamlim (B : TreeBandIndex n) :
-      Tendsto (fun m ↦ treeRho n (treeBandProjection n B (w m)))
+  have hlamlim (B : TreeBandIndex n) : Tendsto (fun m ↦ treeRho n (treeBandProjection n B (w m)))
         atTop (nhds (lam B)) := Classical.choose_spec (hsharp B)
   have hlamnonneg (B : TreeBandIndex n) : 0 ≤ lam B := by
     apply ge_of_tendsto (hlamlim B)
     exact Filter.Eventually.of_forall fun m ↦ treeRho_nonneg n _
-  have hlamfinite (S : Finset (TreeBandIndex n)) :
-      ∑ B ∈ S, lam B ≤ 1 + ε / 4 := by
-    have hlim : Tendsto
-        (fun m ↦ ∑ B ∈ S, treeRho n (treeBandProjection n B (w m)))
+  have hlamfinite (S : Finset (TreeBandIndex n)) : ∑ B ∈ S, lam B ≤ 1 + ε / 4 := by
+    have hlim : Tendsto (fun m ↦ ∑ B ∈ S, treeRho n (treeBandProjection n B (w m)))
         atTop (nhds (∑ B ∈ S, lam B)) :=
       tendsto_finsetSum S fun B _ ↦ hlamlim B
     apply le_of_tendsto hlim

@@ -148,116 +148,70 @@ supports every boundary approach; the measurable full subset E carries all
 countably many calibrated barriers. GRS arXiv:1510.00860v1, Theorem 2.1(i),
 Lemmas 4.4(a) and 5.1; accepted Strong Existence g400(a), line 1661.
 No generic or physical axis-geodesic conclusion is asserted. -/
-theorem exists_native_dense_calibrated_barriers_with_boundary_edge_limits
-    (μ : Measure ℝ) [IsProbabilityMeasure μ]
-    (hμ : LPPStatements.NotAPointMass μ)
-    (hmoment : ∃ p : ℝ, 2 < p ∧
-      (∫⁻ t, ENNReal.ofReal (|t| ^ p) ∂μ) < ∞) :
-    ∃ g : Quadrant → ℝ, IsExpectedRateShape μ g ∧
-    ∃ (D : ℕ → InteriorDirection)
-      (hL hR : InteriorDirection → SupportTilt g)
-      (leftEndpoint rightEndpoint : InteriorDirection → InteriorDirection),
-      DenseRange D ∧
-      (∀ n : ℕ, DifferentiableAt ℝ (quadrantExtension g)
-        (quadrantInclusion (D n).1)) ∧
-      (∀ ξ : InteriorDirection,
-        SupportsAt g ξ (hL ξ).1 ∧ SupportsAt g ξ (hR ξ).1 ∧
-        ∀ h : SupportTilt g, SupportsAt g ξ h.1 →
-          (hL ξ).1.1 ≤ h.1.1 ∧ h.1.1 ≤ (hR ξ).1.1) ∧
-      (∀ ξ : InteriorDirection,
-        leftEndpoint ξ ∈ supportFacesUnion g (hL ξ) (hR ξ) ∧
-        rightEndpoint ξ ∈ supportFacesUnion g (hL ξ) (hR ξ) ∧
-        ∀ η : InteriorDirection,
-          η ∈ supportFacesUnion g (hL ξ) (hR ξ) ↔
-            (leftEndpoint ξ).1.1 ≤ η.1.1 ∧ η.1.1 ≤ (rightEndpoint ξ).1.1) ∧
-      (∀ n : ℕ,
-        hL (D n) = hR (D n) ∧
-        (hL (D n)).1 =
-          (-((fderiv ℝ (quadrantExtension g) (quadrantInclusion (D n).1)) ((1 : ℝ), 0)),
-           -((fderiv ℝ (quadrantExtension g) (quadrantInclusion (D n).1)) (0, (1 : ℝ)))) ∧
-        ∀ h : SupportTilt g, SupportsAt g (D n) h.1 → h = hL (D n)) ∧
-      (∀ n : ℕ, ∀ t : ℝ, t ∈ Set.Icc 0 1 →
-        (g (Real.toNNReal t, Real.toNNReal (1 - t)) +
-            (hL (D n)).1.1 * t + (hL (D n)).1.2 * (1 - t) = 0 ↔
-          ((leftEndpoint (D n)).1.1 : ℝ) ≤ t ∧
-            t ≤ ((rightEndpoint (D n)).1.1 : ℝ))) ∧
-    ∃ (P : Measure ProcessSample)
-      (Bminus Bplus : SupportTilt g → Lattice → Lattice → ProcessSample → ℝ)
-      (C E : Set ProcessSample),
-      (P Set.univ = 1 ∧
-      P.map processEnvironment = environmentLaw μ ∧
-      (∀ z : Lattice, P.map (processShift z) = P) ∧
-      Measurable (fun q : SupportTilt g × (Lattice × (Lattice × ProcessSample)) =>
+theorem exists_native_dense_calibrated_barriers_with_boundary_edge_limits (μ : Measure ℝ)
+    [IsProbabilityMeasure μ] (hμ : LPPStatements.NotAPointMass μ) (hmoment : ∃ p : ℝ, 2 < p ∧ (∫⁻
+    t, ENNReal.ofReal (|t| ^ p) ∂μ) < ∞) : ∃ g : Quadrant → ℝ, IsExpectedRateShape μ g ∧ ∃ (D : ℕ
+    → InteriorDirection) (hL hR : InteriorDirection → SupportTilt g) (leftEndpoint rightEndpoint :
+    InteriorDirection → InteriorDirection), DenseRange D ∧ (∀ n : ℕ, DifferentiableAt ℝ
+    (quadrantExtension g) (quadrantInclusion (D n).1)) ∧ (∀ ξ : InteriorDirection, SupportsAt g ξ
+    (hL ξ).1 ∧ SupportsAt g ξ (hR ξ).1 ∧ ∀ h : SupportTilt g, SupportsAt g ξ h.1 → (hL ξ).1.1 ≤
+    h.1.1 ∧ h.1.1 ≤ (hR ξ).1.1) ∧ (∀ ξ : InteriorDirection, leftEndpoint ξ ∈ supportFacesUnion g
+    (hL ξ) (hR ξ) ∧ rightEndpoint ξ ∈ supportFacesUnion g (hL ξ) (hR ξ) ∧ ∀ η : InteriorDirection,
+    η ∈ supportFacesUnion g (hL ξ) (hR ξ) ↔ (leftEndpoint ξ).1.1 ≤ η.1.1 ∧ η.1.1 ≤ (rightEndpoint
+    ξ).1.1) ∧ (∀ n : ℕ, hL (D n) = hR (D n) ∧ (hL (D n)).1 = (-((fderiv ℝ (quadrantExtension g)
+    (quadrantInclusion (D n).1)) ((1 : ℝ), 0)), -((fderiv ℝ (quadrantExtension g)
+    (quadrantInclusion (D n).1)) (0, (1 : ℝ)))) ∧ ∀ h : SupportTilt g, SupportsAt g (D n) h.1 → h
+    = hL (D n)) ∧ (∀ n : ℕ, ∀ t : ℝ, t ∈ Set.Icc 0 1 → (g (Real.toNNReal t, Real.toNNReal (1 - t))
+    + (hL (D n)).1.1 * t + (hL (D n)).1.2 * (1 - t) = 0 ↔ ((leftEndpoint (D n)).1.1 : ℝ) ≤ t ∧ t ≤
+    ((rightEndpoint (D n)).1.1 : ℝ))) ∧ ∃ (P : Measure ProcessSample) (Bminus Bplus : SupportTilt
+    g → Lattice → Lattice → ProcessSample → ℝ) (C E : Set ProcessSample), (P Set.univ = 1 ∧ P.map
+    processEnvironment = environmentLaw μ ∧ (∀ z : Lattice, P.map (processShift z) = P) ∧
+    Measurable (fun q : SupportTilt g × (Lattice × (Lattice × ProcessSample)) =>
         Bminus q.1 q.2.1 q.2.2.1 q.2.2.2) ∧
       Measurable (fun q : SupportTilt g × (Lattice × (Lattice × ProcessSample)) =>
         Bplus q.1 q.2.1 q.2.2.1 q.2.2.2) ∧
-      (∀ I : Set Lattice,
-        ProbabilityTheory.IndepFun
+      (∀ I : Set Lattice, ProbabilityTheory.IndepFun
           (futureVariables g I Bminus Bplus) (pastVariables I) P) ∧
       (∀ h : SupportTilt g, ∀ x y : Lattice,
         Integrable (Bminus h x y) P ∧ Integrable (Bplus h x y) P) ∧
-      (∀ h : SupportTilt g, ∀ x : Lattice,
-        (∫ s, Bminus h x (x + ((1 : ℤ), (0 : ℤ))) s ∂P) = -h.1.1 ∧
-        (∫ s, Bplus h x (x + ((1 : ℤ), (0 : ℤ))) s ∂P) = -h.1.1 ∧
-        (∫ s, Bminus h x (x + ((0 : ℤ), (1 : ℤ))) s ∂P) = -h.1.2 ∧
-        (∫ s, Bplus h x (x + ((0 : ℤ), (1 : ℤ))) s ∂P) = -h.1.2) ∧
+      (∀ h : SupportTilt g, ∀ x : Lattice, (∫ s, Bminus h x (x + ((1 : ℤ), (0 : ℤ))) s ∂P) =
+        -h.1.1 ∧ (∫ s, Bplus h x (x + ((1 : ℤ), (0 : ℤ))) s ∂P) = -h.1.1 ∧ (∫ s, Bminus h x (x +
+        ((0 : ℤ), (1 : ℤ))) s ∂P) = -h.1.2 ∧ (∫ s, Bplus h x (x + ((0 : ℤ), (1 : ℤ))) s ∂P) =
+        -h.1.2) ∧
       MeasurableSet C ∧ P C = 1 ∧
       (∀ z : Lattice, ∀ s ∈ C, processShift z s ∈ C) ∧
-      (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x y z : Lattice,
-        Bminus h (x + z) (y + z) s = Bminus h x y (processShift z s) ∧
-        Bplus h (x + z) (y + z) s = Bplus h x y (processShift z s) ∧
-        Bminus h x y s + Bminus h y z s = Bminus h x z s ∧
-        Bplus h x y s + Bplus h y z s = Bplus h x z s) ∧
-      (∀ s ∈ C, ∀ h : SupportTilt g,
-        recoversEnvironment (processEnvironment s) (fun x y => Bminus h x y s) ∧
-        recoversEnvironment (processEnvironment s) (fun x y => Bplus h x y s)) ∧
-      (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x : Lattice,
-        Bminus h x (x + ((1 : ℤ), (0 : ℤ))) s ≥
+      (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x y z : Lattice, Bminus h (x + z) (y + z) s = Bminus h x y
+        (processShift z s) ∧ Bplus h (x + z) (y + z) s = Bplus h x y (processShift z s) ∧ Bminus h
+        x y s + Bminus h y z s = Bminus h x z s ∧ Bplus h x y s + Bplus h y z s = Bplus h x z s) ∧
+      (∀ s ∈ C, ∀ h : SupportTilt g, recoversEnvironment (processEnvironment s) (fun x y => Bminus
+        h x y s) ∧ recoversEnvironment (processEnvironment s) (fun x y => Bplus h x y s)) ∧
+      (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x : Lattice, Bminus h x (x + ((1 : ℤ), (0 : ℤ))) s ≥
           Bplus h x (x + ((1 : ℤ), (0 : ℤ))) s ∧
-        Bminus h x (x + ((0 : ℤ), (1 : ℤ))) s ≤
-          Bplus h x (x + ((0 : ℤ), (1 : ℤ))) s) ∧
+        Bminus h x (x + ((0 : ℤ), (1 : ℤ))) s ≤ Bplus h x (x + ((0 : ℤ), (1 : ℤ))) s) ∧
       (∀ s ∈ C, ∀ h h' : SupportTilt g, h.1.1 < h'.1.1 → ∀ x : Lattice,
-        Bplus h x (x + ((1 : ℤ), (0 : ℤ))) s ≥
-          Bminus h' x (x + ((1 : ℤ), (0 : ℤ))) s ∧
-        Bplus h x (x + ((0 : ℤ), (1 : ℤ))) s ≤
-          Bminus h' x (x + ((0 : ℤ), (1 : ℤ))) s) ∧
-      (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x y : Lattice,
-        ∀ hs : ℕ → SupportTilt g,
-          (∀ n, (hs n).1.1 < h.1.1) → Tendsto hs atTop (𝓝 h) →
-            Tendsto (fun n => Bminus (hs n) x y s) atTop (𝓝 (Bminus h x y s)) ∧
-            Tendsto (fun n => Bplus (hs n) x y s) atTop (𝓝 (Bminus h x y s))) ∧
-      (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x y : Lattice,
-        ∀ hs : ℕ → SupportTilt g,
-          (∀ n, h.1.1 < (hs n).1.1) → Tendsto hs atTop (𝓝 h) →
-            Tendsto (fun n => Bminus (hs n) x y s) atTop (𝓝 (Bplus h x y s)) ∧
-            Tendsto (fun n => Bplus (hs n) x y s) atTop (𝓝 (Bplus h x y s))) ∧
-      (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x y : Lattice,
-        Bminus h x y s = Bplus h x y s →
-        ∀ hs : ℕ → SupportTilt g, Tendsto hs atTop (𝓝 h) →
-          Tendsto (fun n => Bminus (hs n) x y s) atTop (𝓝 (Bminus h x y s)) ∧
-          Tendsto (fun n => Bplus (hs n) x y s) atTop (𝓝 (Bminus h x y s))) ∧
-      (∀ h : SupportTilt g, ∃ E : Set ProcessSample,
-        MeasurableSet E ∧ E ⊆ C ∧ P E = 1 ∧
-        ∀ s ∈ E, ∀ x y : Lattice,
-          Bminus h x y s = Bplus h x y s)) ∧
-      (∀ s ∈ C, ∀ x : Lattice,
-        ∀ B : SupportTilt g → Lattice → Lattice → ProcessSample → ℝ,
-        (B = Bminus ∨ B = Bplus) →
-        ∀ ξs : ℕ → InteriorDirection, ∀ hs : ℕ → SupportTilt g,
-        (∀ n : ℕ, SupportsAt g (ξs n) (hs n).1) →
-          (Tendsto (fun n => (ξs n).1) atTop (𝓝 ((1, 0) : Quadrant)) →
-            Tendsto (fun n => B (hs n) x (x + ((1 : ℤ), (0 : ℤ))) s)
-              atTop (𝓝 ((processEnvironment s) x)) ∧
-            Tendsto (fun n => B (hs n) x (x + ((0 : ℤ), (1 : ℤ))) s)
-              atTop atTop) ∧
-          (Tendsto (fun n => (ξs n).1) atTop (𝓝 ((0, 1) : Quadrant)) →
-            Tendsto (fun n => B (hs n) x (x + ((0 : ℤ), (1 : ℤ))) s)
-              atTop (𝓝 ((processEnvironment s) x)) ∧
-            Tendsto (fun n => B (hs n) x (x + ((1 : ℤ), (0 : ℤ))) s)
-              atTop atTop)) ∧
+        Bplus h x (x + ((1 : ℤ), (0 : ℤ))) s ≥ Bminus h' x (x + ((1 : ℤ), (0 : ℤ))) s ∧
+        Bplus h x (x + ((0 : ℤ), (1 : ℤ))) s ≤ Bminus h' x (x + ((0 : ℤ), (1 : ℤ))) s) ∧
+      (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x y : Lattice, ∀ hs : ℕ → SupportTilt g, (∀ n, (hs n).1.1 <
+          h.1.1) → Tendsto hs atTop (𝓝 h) → Tendsto (fun n => Bminus (hs n) x y s) atTop (𝓝
+          (Bminus h x y s)) ∧ Tendsto (fun n => Bplus (hs n) x y s) atTop (𝓝 (Bminus h x y s))) ∧
+      (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x y : Lattice, ∀ hs : ℕ → SupportTilt g, (∀ n, h.1.1 < (hs
+          n).1.1) → Tendsto hs atTop (𝓝 h) → Tendsto (fun n => Bminus (hs n) x y s) atTop (𝓝
+          (Bplus h x y s)) ∧ Tendsto (fun n => Bplus (hs n) x y s) atTop (𝓝 (Bplus h x y s))) ∧
+      (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x y : Lattice, Bminus h x y s = Bplus h x y s → ∀ hs : ℕ →
+        SupportTilt g, Tendsto hs atTop (𝓝 h) → Tendsto (fun n => Bminus (hs n) x y s) atTop (𝓝
+        (Bminus h x y s)) ∧ Tendsto (fun n => Bplus (hs n) x y s) atTop (𝓝 (Bminus h x y s))) ∧
+      (∀ h : SupportTilt g, ∃ E : Set ProcessSample, MeasurableSet E ∧ E ⊆ C ∧ P E = 1 ∧
+        ∀ s ∈ E, ∀ x y : Lattice, Bminus h x y s = Bplus h x y s)) ∧
+      (∀ s ∈ C, ∀ x : Lattice, ∀ B : SupportTilt g → Lattice → Lattice → ProcessSample → ℝ, (B =
+        Bminus ∨ B = Bplus) → ∀ ξs : ℕ → InteriorDirection, ∀ hs : ℕ → SupportTilt g, (∀ n : ℕ,
+        SupportsAt g (ξs n) (hs n).1) → (Tendsto (fun n => (ξs n).1) atTop (𝓝 ((1, 0) : Quadrant))
+        → Tendsto (fun n => B (hs n) x (x + ((1 : ℤ), (0 : ℤ))) s) atTop (𝓝 ((processEnvironment
+        s) x)) ∧ Tendsto (fun n => B (hs n) x (x + ((0 : ℤ), (1 : ℤ))) s) atTop atTop) ∧ (Tendsto
+        (fun n => (ξs n).1) atTop (𝓝 ((0, 1) : Quadrant)) → Tendsto (fun n => B (hs n) x (x + ((0
+        : ℤ), (1 : ℤ))) s) atTop (𝓝 ((processEnvironment s) x)) ∧ Tendsto (fun n => B (hs n) x (x
+        + ((1 : ℤ), (0 : ℤ))) s) atTop atTop)) ∧
       MeasurableSet E ∧ E ⊆ C ∧ P E = 1 ∧
-      (∀ s ∈ E, ∀ n : ℕ, ∀ x y : Lattice,
-        Bminus (hL (D n)) x y s = Bplus (hL (D n)) x y s) ∧
+      (∀ s ∈ E, ∀ n : ℕ, ∀ x y : Lattice, Bminus (hL (D n)) x y s = Bplus (hL (D n)) x y s) ∧
       ∀ s ∈ E, ∀ n : ℕ, ∀ sign : Bool, ∀ x : Lattice,
         let B : Lattice → Lattice → ℝ :=
           if sign then (fun a b => Bplus (hL (D n)) a b s)
@@ -265,10 +219,8 @@ theorem exists_native_dense_calibrated_barriers_with_boundary_edge_limits
         let γ : ℕ → Lattice := rightmostCocyclePath B x
         IsLocallyRightmostGeodesic (processEnvironment s) x γ ∧
         (∀ k : ℕ, B (γ k) (γ (k + 1)) = processEnvironment s (γ k)) ∧
-        ∃ d : ℕ → ℕ × ℕ,
-          (∀ k : ℕ, (d k).1 + (d k).2 = k ∧
-            γ k = x + (((d k).1 : ℤ), ((d k).2 : ℤ))) ∧
-          approachesFaceInterval d (leftEndpoint (D n)) (rightEndpoint (D n))
+        ∃ d : ℕ → ℕ × ℕ, (∀ k : ℕ, (d k).1 + (d k).2 = k ∧ γ k = x + (((d k).1 : ℤ), ((d k).2 :
+          ℤ))) ∧ approachesFaceInterval d (leftEndpoint (D n)) (rightEndpoint (D n))
 := by
   classical
   have hMomentSource := hmoment
@@ -287,13 +239,10 @@ theorem exists_native_dense_calibrated_barriers_with_boundary_edge_limits
   have hLR (ξ : InteriorDirection) : (left ξ).1.1 ≤ (right ξ).1.1 := by
     have hs : ξ ∈ supportFacesUnion g (hL ξ) (hR ξ) := Or.inl (hExt ξ).1
     exact ((hInterval ξ ξ).mp hs).1.trans ((hInterval ξ ξ).mp hs).2
-  have hEndpoints (ξ : InteriorDirection) :
-      left ξ ∈ supportFacesUnion g (hL ξ) (hR ξ) ∧
-      right ξ ∈ supportFacesUnion g (hL ξ) (hR ξ) ∧
-      ∀ η, η ∈ supportFacesUnion g (hL ξ) (hR ξ) ↔
-        (left ξ).1.1 ≤ η.1.1 ∧ η.1.1 ≤ (right ξ).1.1 :=
-    ⟨(hInterval ξ (left ξ)).mpr ⟨le_rfl, hLR ξ⟩,
-      (hInterval ξ (right ξ)).mpr ⟨hLR ξ, le_rfl⟩, hInterval ξ⟩
+  have hEndpoints (ξ : InteriorDirection) : left ξ ∈ supportFacesUnion g (hL ξ) (hR ξ) ∧ right ξ ∈
+    supportFacesUnion g (hL ξ) (hR ξ) ∧ ∀ η, η ∈ supportFacesUnion g (hL ξ) (hR ξ) ↔ (left ξ).1.1
+    ≤ η.1.1 ∧ η.1.1 ≤ (right ξ).1.1 := ⟨(hInterval ξ (left ξ)).mpr ⟨le_rfl, hLR ξ⟩, (hInterval ξ
+    (right ξ)).mpr ⟨hLR ξ, le_rfl⟩, hInterval ξ⟩
   have hGradVal (n : ℕ) (h : SupportTilt g) (hh : SupportsAt g (D n) h.1) :=
     supporting_tilt_eq_negative_fderiv g hConc hHom (D n) (hDiff n) h hh
   have hEqual (n : ℕ) : hL (D n) = hR (D n) := by
@@ -303,8 +252,7 @@ theorem exists_native_dense_calibrated_barriers_with_boundary_edge_limits
   have hUnique (n : ℕ) (h : SupportTilt g) (hh : SupportsAt g (D n) h.1) : h = hL (D n) := by
     apply Subtype.ext
     exact (hGradVal n h hh).trans (hGradVal n (hL (D n)) (hExt (D n)).1).symm
-  have hFace (n : ℕ) (η : InteriorDirection) :
-      η ∈ supportFace g (hL (D n)) ↔
+  have hFace (n : ℕ) (η : InteriorDirection) : η ∈ supportFace g (hL (D n)) ↔
         ((left (D n)).1.1 : ℝ) ≤ (η.1.1 : ℝ) ∧ (η.1.1 : ℝ) ≤ ((right (D n)).1.1 : ℝ) := by
     have hI := hInterval (D n) η
     rw [← hEqual n, supportFacesUnion, Set.union_self] at hI
@@ -314,8 +262,7 @@ theorem exists_native_dense_calibrated_barriers_with_boundary_edge_limits
       exact ⟨by exact_mod_cast hl, by exact_mod_cast hr⟩
     · rintro ⟨hl, hr⟩
       exact hI.mpr ⟨by exact_mod_cast hl, by exact_mod_cast hr⟩
-  have hContact (n : ℕ) : ∀ t : ℝ, t ∈ Set.Icc 0 1 →
-      (g (Real.toNNReal t, Real.toNNReal (1 - t)) +
+  have hContact (n : ℕ) : ∀ t : ℝ, t ∈ Set.Icc 0 1 → (g (Real.toNNReal t, Real.toNNReal (1 - t)) +
         (hL (D n)).1.1 * t + (hL (D n)).1.2 * (1 - t) = 0 ↔
       ((left (D n)).1.1 : ℝ) ≤ t ∧ t ≤ ((right (D n)).1.1 : ℝ)) := by
     have gaps := support_tilt_strict_axis_gaps_of_absolute_moment μ hmoment hNonconstant g hg (hL
@@ -339,15 +286,11 @@ theorem exists_native_dense_calibrated_barriers_with_boundary_edge_limits
     (fun s hs h x y z => ⟨(hCoc s hs h x y z).2.1, (hCoc s hs h x y z).2.2.2⟩)
     (fun s hs h => (hRecovery s hs h).2)
   let F (b : Bool) := if b then Bplus else Bminus
-  have hConf (n : ℕ) (b : Bool) : ∀ᵐ s ∂P, ∀ x : Lattice, ∀ d : ℕ → ℕ × ℕ,
-      (∀ k, (d k).1 + (d k).2 = k) →
-      ∀ q : (k : ℕ) → LPPDifferentiability.Path x (d k),
-        (∀ k, ∀ j : Fin ((d k).1 + (d k).2),
-          F b (hL (D n)) ((q k).vertex j.castSucc) ((q k).vertex j.succ) s =
-            processEnvironment s ((q k).vertex j.castSucc)) →
-        ∀ ε : ℝ, 0 < ε → ∀ᶠ k : ℕ in atTop,
-          ((left (D n)).1.1 : ℝ) - ε < ((d k).1 : ℝ) / (k : ℝ) ∧
-          ((d k).1 : ℝ) / (k : ℝ) < ((right (D n)).1.1 : ℝ) + ε := by
+  have hConf (n : ℕ) (b : Bool) : ∀ᵐ s ∂P, ∀ x : Lattice, ∀ d : ℕ → ℕ × ℕ, (∀ k, (d k).1 + (d k).2
+      = k) → ∀ q : (k : ℕ) → LPPDifferentiability.Path x (d k), (∀ k, ∀ j : Fin ((d k).1 + (d
+      k).2), F b (hL (D n)) ((q k).vertex j.castSucc) ((q k).vertex j.succ) s = processEnvironment
+      s ((q k).vertex j.castSucc)) → ∀ ε : ℝ, 0 < ε → ∀ᶠ k : ℕ in atTop, ((left (D n)).1.1 : ℝ) -
+      ε < ((d k).1 : ℝ) / (k : ℝ) ∧ ((d k).1 : ℝ) / (k : ℝ) < ((right (D n)).1.1 : ℝ) + ε := by
     have hc : isShiftCovariantCocycle P processShift (F b (hL (D n))) := by
       cases b
       · exact (hCM (hL (D n))).1
@@ -373,8 +316,7 @@ theorem exists_native_dense_calibrated_barriers_with_boundary_edge_limits
         · exact (hMeans (hL (D n)) 0).2.2.2
     obtain ⟨a, z, ha, hz, hmin, hmax, hae⟩ := ae_native_calibrated_endpoints_confined
       μ hmoment hNonconstant P hMarginal hShift (F b (hL (D n))) hc hi hr
-      g hg (D n) (hL (D n)) (hExt (D n)).1
-      (Or.inl (fun k hk => ((hExt (D n)).2.2 k hk).1)) hm
+      g hg (D n) (hL (D n)) (hExt (D n)).1 (Or.inl (fun k hk => ((hExt (D n)).2.2 k hk).1)) hm
     obtain ⟨heq, hzEq⟩ := endpoints_of_interval _ (left (D n)) (right (D n)) a z
       (hFace n) ha hz hmin hmax
     rw [heq, hzEq] at hae
@@ -394,8 +336,7 @@ theorem exists_native_dense_calibrated_barriers_with_boundary_edge_limits
       let γ := rightmostCocyclePath B x
       IsLocallyRightmostGeodesic (processEnvironment s) x γ ∧
       (∀ k : ℕ, B (γ k) (γ (k + 1)) = processEnvironment s (γ k)) ∧
-      ∃ d : ℕ → ℕ × ℕ,
-        (∀ k, (d k).1 + (d k).2 = k ∧ γ k = x + (((d k).1 : ℤ), ((d k).2 : ℤ))) ∧
+      ∃ d : ℕ → ℕ × ℕ, (∀ k, (d k).1 + (d k).2 = k ∧ γ k = x + (((d k).1 : ℤ), ((d k).2 : ℤ))) ∧
         approachesFaceInterval d (left (D n)) (right (D n)) := by
     apply ae_all_iff.mpr
     intro n
@@ -414,14 +355,12 @@ theorem exists_native_dense_calibrated_barriers_with_boundary_edge_limits
         (hRecovery s hs (hL (D n))).2 (left (D n)) (right (D n)) hconf x
   have hAll := hCAE.and (hEqAE.and hRaysAE)
   obtain ⟨E, hEAE, hEMeas, hEGood⟩ := hAll.exists_measurable_mem
-  refine ⟨g, hg, D, hL, hR, left, right, hDense, hDiff, hExt, hEndpoints, ?_, hContact,
-    P, Bminus, Bplus, C, E, ?_, hBoundary, hEMeas,
-    (fun s hs => (hEGood s hs).1), (mem_ae_iff_prob_eq_one hEMeas).mp hEAE,
-    (fun s hs => (hEGood s hs).2.1), (fun s hs => (hEGood s hs).2.2)⟩
+  refine ⟨g, hg, D, hL, hR, left, right, hDense, hDiff, hExt, hEndpoints, ?_, hContact, P, Bminus,
+    Bplus, C, E, ?_, hBoundary, hEMeas, (fun s hs => (hEGood s hs).1), (mem_ae_iff_prob_eq_one
+    hEMeas).mp hEAE, (fun s hs => (hEGood s hs).2.1), (fun s hs => (hEGood s hs).2.2)⟩
   · intro n
     exact ⟨hEqual n, hGradVal n (hL (D n)) (hExt (D n)).1, hUnique n⟩
-  · exact ⟨hProb, hMarginal, hStationary, hMeasM, hMeasP, hFuture, hInt,
-      hMeans, hCMeas, hCProb, hCInv, hCoc, hRecovery, hWithin, hCross,
-      hBelow, hAbove, hAtEqual, hFixed⟩
+  · exact ⟨hProb, hMarginal, hStationary, hMeasM, hMeasP, hFuture, hInt, hMeans, hCMeas, hCProb,
+      hCInv, hCoc, hRecovery, hWithin, hCross, hBelow, hAbove, hAtEqual, hFixed⟩
 
 end LPP.Busemann

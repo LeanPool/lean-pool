@@ -45,21 +45,16 @@ theorem pvStokes_const_le {c E K B N : ℝ≥0∞} (hc : c ≤ E) (hK : 1 + 9 * 
   gcongr
 
 /-- `lem:pv-stokes`, from the strong continuity of the forced heat response. -/
-theorem pvStokes_of_strongContinuity
-    (hA : ∃ C : ℝ, 0 ≤ C ∧ ∀ τ : ℝ, 0 < τ → ∀ G : Fin 3 → Fin 3 → ParabolicPoint → ℝ,
-      (∀ i j, MemLp (G i j) (ENNReal.ofReal (5 / 2)) volume) →
-      (∀ i j, MemLp (G i j) 2 volume) →
-      (∀ i j z, z ∉ CKN.spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ) → G i j z = 0) →
-      (∀ t ∈ Icc 0 τ,
-        MemLp (fun x : Vec3 => forcedHeat G (x, t)) 2 volume ∧
-        MemLp (fun x : Vec3 => forcedHeat G (x, t)) 3 volume ∧
-        eLpNorm (fun x : Vec3 => forcedHeat G (x, t)) 2 volume ≤
-          ENNReal.ofReal C * eLpNorm (fun z => fun i j => G i j z) 2
-            (volume.restrict (CKN.spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ))) ∧
-        eLpNorm (fun x : Vec3 => forcedHeat G (x, t)) 3 volume ≤
-          ENNReal.ofReal C * eLpNorm (fun z => fun i j => G i j z) (ENNReal.ofReal (5 / 2))
-            (volume.restrict (CKN.spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ)))) ∧
-      (∀ t ∈ Icc 0 τ, Tendsto (fun s => eLpNorm (fun x : Vec3 =>
+theorem pvStokes_of_strongContinuity (hA : ∃ C : ℝ, 0 ≤ C ∧ ∀ τ : ℝ, 0 < τ → ∀ G : Fin 3 → Fin 3 →
+    ParabolicPoint → ℝ, (∀ i j, MemLp (G i j) (ENNReal.ofReal (5 / 2)) volume) → (∀ i j, MemLp (G
+    i j) 2 volume) → (∀ i j z, z ∉ CKN.spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ) → G i j z = 0)
+    → (∀ t ∈ Icc 0 τ, MemLp (fun x : Vec3 => forcedHeat G (x, t)) 2 volume ∧ MemLp (fun x : Vec3
+    => forcedHeat G (x, t)) 3 volume ∧ eLpNorm (fun x : Vec3 => forcedHeat G (x, t)) 2 volume ≤
+    ENNReal.ofReal C * eLpNorm (fun z => fun i j => G i j z) 2 (volume.restrict (CKN.spaceTimeSet
+    (Set.univ : Set Vec3) (Ioo 0 τ))) ∧ eLpNorm (fun x : Vec3 => forcedHeat G (x, t)) 3 volume ≤
+    ENNReal.ofReal C * eLpNorm (fun z => fun i j => G i j z) (ENNReal.ofReal (5 / 2))
+    (volume.restrict (CKN.spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ)))) ∧ (∀ t ∈ Icc 0 τ,
+    Tendsto (fun s => eLpNorm (fun x : Vec3 =>
           forcedHeat G (x, s) - forcedHeat G (x, t)) 2 volume) (𝓝[Icc 0 τ] t) (𝓝 0)) ∧
       (∀ t ∈ Icc 0 τ, Tendsto (fun s => eLpNorm (fun x : Vec3 =>
           forcedHeat G (x, s) - forcedHeat G (x, t)) 3 volume) (𝓝[Icc 0 τ] t) (𝓝 0))) :
@@ -91,27 +86,22 @@ theorem pvStokes_of_strongContinuity
         MemLp (pvStokesPressureSlab τ F) (ENNReal.ofReal (5 / 2))
           (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ))) ∧
         -- `∂ₜz - Δz = div F - ∇q` in the sense of distributions on `Q_τ`
-        (∀ φ : ParabolicPoint → Vec3,
-          φ ∈ spaceTimeTestFunction (V := Vec3) (Set.univ : Set Vec3) (Ioo 0 τ) →
-          ∫ p in spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ), ∑ i : Fin 3, z p i *
-              (-timePartial (fun y => φ y i) p -
-                ∑ j : Fin 3, spatialSecondPartial (fun y => φ y i) j j p) =
-            ∫ p in spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ),
-              (-(∑ i : Fin 3, ∑ j : Fin 3, F i j p * spatialPartial (fun y => φ y j) i p) +
-                pvStokesPressureSlab τ F p * ∑ j : Fin 3, spatialPartial (fun y => φ y j) j p)) ∧
+        (∀ φ : ParabolicPoint → Vec3, φ ∈ spaceTimeTestFunction (V := Vec3) (Set.univ : Set Vec3)
+          (Ioo 0 τ) → ∫ p in spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ), ∑ i : Fin 3, z p i *
+          (-timePartial (fun y => φ y i) p - ∑ j : Fin 3, spatialSecondPartial (fun y => φ y i) j
+          j p) = ∫ p in spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ), (-(∑ i : Fin 3, ∑ j : Fin 3,
+          F i j p * spatialPartial (fun y => φ y j) i p) + pvStokesPressureSlab τ F p * ∑ j : Fin
+          3, spatialPartial (fun y => φ y j) j p)) ∧
         -- `∂ₜz ∈ L²(0, τ; V')`: `∂ₜz = div H` against divergence-free tests, `H ∈ L²`
-        (∃ H : ParabolicPoint → Fin 3 → Fin 3 → ℝ,
-          MemLp H 2 (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ))) ∧
-          eLpNorm H 2 (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ))) ≤
-            ENNReal.ofReal C * eLpNorm (fun p => fun i j => F i j p) 2
-              (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ))) ∧
-          ∀ φ : ParabolicPoint → Vec3,
-            φ ∈ spaceTimeTestFunction (V := Vec3) (Set.univ : Set Vec3) (Ioo 0 τ) →
-            (∀ p : ParabolicPoint, ∑ j : Fin 3, spatialPartial (fun y => φ y j) j p = 0) →
-            ∫ p in spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ),
-                ∑ j : Fin 3, z p j * timePartial (fun y => φ y j) p =
-              ∫ p in spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ),
-                ∑ i : Fin 3, ∑ j : Fin 3, H p i j * spatialPartial (fun y => φ y j) i p) ∧
+        (∃ H : ParabolicPoint → Fin 3 → Fin 3 → ℝ, MemLp H 2 (volume.restrict (spaceTimeSet
+          (Set.univ : Set Vec3) (Ioo 0 τ))) ∧ eLpNorm H 2 (volume.restrict (spaceTimeSet (Set.univ
+          : Set Vec3) (Ioo 0 τ))) ≤ ENNReal.ofReal C * eLpNorm (fun p => fun i j => F i j p) 2
+          (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ))) ∧ ∀ φ : ParabolicPoint
+          → Vec3, φ ∈ spaceTimeTestFunction (V := Vec3) (Set.univ : Set Vec3) (Ioo 0 τ) → (∀ p :
+          ParabolicPoint, ∑ j : Fin 3, spatialPartial (fun y => φ y j) j p = 0) → ∫ p in
+          spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ), ∑ j : Fin 3, z p j * timePartial (fun y =>
+          φ y j) p = ∫ p in spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ), ∑ i : Fin 3, ∑ j : Fin
+          3, H p i j * spatialPartial (fun y => φ y j) i p) ∧
         -- the estimates
         (∀ t ∈ Icc 0 τ, eLpNorm (fun x : Vec3 => z (x, t)) 3 volume ≤
           ENNReal.ofReal C * eLpNorm (fun p => fun i j => F i j p) (ENNReal.ofReal (5 / 2))
@@ -131,20 +121,17 @@ theorem pvStokes_of_strongContinuity
           ENNReal.ofReal C * eLpNorm (fun p => fun i j => F i j p) 2
             (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ))) ∧
         -- uniqueness among square-integrable distributional solutions with zero trace
-        (∀ z' : ParabolicPoint → Vec3,
-          MemLp z' 2 (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ))) →
-          (∀ φ : ParabolicPoint → Vec3,
-            φ ∈ spaceTimeTestFunction (V := Vec3) (Set.univ : Set Vec3) (Ioo 0 τ) →
-            ∫ p in spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ), ∑ i : Fin 3, z' p i *
-                (-timePartial (fun y => φ y i) p -
-                  ∑ j : Fin 3, spatialSecondPartial (fun y => φ y i) j j p) =
-              ∫ p in spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ),
-                (-(∑ i : Fin 3, ∑ j : Fin 3, F i j p * spatialPartial (fun y => φ y j) i p) +
-                  pvStokesPressureSlab τ F p * ∑ j : Fin 3, spatialPartial (fun y => φ y j) j p)) →
-          (∀ ψ : Vec3 → Vec3, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ →
-            ∃ c : ℝ → ℝ, ContinuousOn c (Icc 0 τ) ∧ c 0 = 0 ∧
-              ∀ᵐ t ∂(volume.restrict (Ioo 0 τ)), c t = ∫ x, ∑ i : Fin 3, z' (x, t) i * ψ x i) →
-          z' =ᵐ[volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ))] z) := by
+        (∀ z' : ParabolicPoint → Vec3, MemLp z' 2 (volume.restrict (spaceTimeSet (Set.univ : Set
+          Vec3) (Ioo 0 τ))) → (∀ φ : ParabolicPoint → Vec3, φ ∈ spaceTimeTestFunction (V := Vec3)
+          (Set.univ : Set Vec3) (Ioo 0 τ) → ∫ p in spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ), ∑
+          i : Fin 3, z' p i * (-timePartial (fun y => φ y i) p - ∑ j : Fin 3, spatialSecondPartial
+          (fun y => φ y i) j j p) = ∫ p in spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ), (-(∑ i :
+          Fin 3, ∑ j : Fin 3, F i j p * spatialPartial (fun y => φ y j) i p) +
+          pvStokesPressureSlab τ F p * ∑ j : Fin 3, spatialPartial (fun y => φ y j) j p)) → (∀ ψ :
+          Vec3 → Vec3, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ → ∃ c : ℝ → ℝ, ContinuousOn c
+          (Icc 0 τ) ∧ c 0 = 0 ∧ ∀ᵐ t ∂(volume.restrict (Ioo 0 τ)), c t = ∫ x, ∑ i : Fin 3, z' (x,
+          t) i * ψ x i) → z' =ᵐ[volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 τ))] z)
+          := by
   obtain ⟨CA, hCA, hA'⟩ := hA
   obtain ⟨CE, hCE, hest⟩ := forcedHeat_rough_estimates
   obtain ⟨CW, hCW, hweak⟩ := pvStokes_response_weak
@@ -207,8 +194,7 @@ theorem pvStokes_of_strongContinuity
   have hFm : MemLp (fun p => fun i j => F i j p) 2 (volume.restrict Q) :=
     memLp_pi_iff.2 fun i => memLp_pi_iff.2 fun j => hF2 i j
   have hEq := pvStokes_equation hZ2 hG2 hLapEq
-  refine ⟨forcedHeat G, fun p i j => DZ i j p,
-    fun x => forcedHeat_eq_zero_of_nonpos hGpos le_rfl,
+  refine ⟨forcedHeat G, fun p i j => DZ i j p, fun x => forcedHeat_eq_zero_of_nonpos hGpos le_rfl,
     fun t ht => ⟨(hevery t ht).1, (hevery t ht).2.1⟩, hc2, hc3, hZ2, hDz2, hslice, hdiv,
     h5mem, h4mem, hq2.restrict _, hq52.restrict _, hEq, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · -- the time derivative

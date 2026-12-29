@@ -70,7 +70,7 @@ theorem suborbitKer_normal {x y a b : Ω} :
   constructor
   intro t ht g
   rw [mem_subgroupOf] at ht ⊢
-  have hga : (g : G) • a = a := (mem_inf.mp g.2).1
+  have hga : (g : G) • a = a := (mem_inf.mp g.property).1
   rw [mem_suborbitKer] at ht ⊢
   simp only [coe_mul, coe_inv]
   constructor
@@ -170,7 +170,7 @@ theorem ker_toPermHom_suborbit (x y : Ω) :
   rw [MonoidHom.mem_ker, mem_subgroupOf, mem_suborbitKer]
   constructor
   · intro h
-    refine ⟨g.2, fun b hb => ?_⟩
+    refine ⟨g.property, fun b hb => ?_⟩
     have hb' := mem_orbit_stabilizer_iff.mpr hb
     exact congrArg (fun σ : Equiv.Perm (orbit (stabilizer G x) y) => ((σ ⟨b, hb'⟩ : _) : Ω)) h
   · rintro ⟨-, h⟩
@@ -202,7 +202,7 @@ theorem compA_stabilizer_subset [Finite G] [IsPreprimitive G Ω] (hf : Faithful 
   set f0 : ↥(stabilizer G x ⊓ stabilizer G y) →* φ.range :=
     φ.rangeRestrict.comp (inclusion inf_le_left)
   have hf0 : ∀ g, f0 g ∈ stabilizer φ.range y' := fun g =>
-    Subtype.ext (show (g : G) • y = y from (mem_inf.mp g.2).2)
+    Subtype.ext (show (g : G) • y = y from (mem_inf.mp g.property).2)
   set f := f0.codRestrict (stabilizer φ.range y') hf0
   have hker : f.ker = (suborbitKer G x y x).subgroupOf (stabilizer G x ⊓ stabilizer G y) := by
     ext g
@@ -219,7 +219,7 @@ theorem compA_stabilizer_subset [Finite G] [IsPreprimitive G Ω] (hf : Faithful 
   have hsurj : Function.Surjective f := by
     rintro ⟨⟨σ, ⟨g, rfl⟩⟩, hσ⟩
     have hgy : (g : G) • y = y := congrArg Subtype.val hσ
-    exact ⟨⟨g, mem_inf.mpr ⟨g.2, hgy⟩⟩, rfl⟩
+    exact ⟨⟨g, mem_inf.mpr ⟨g.property, hgy⟩⟩, rfl⟩
   have h3 := compA_quot_subset_of_hom f _ hker (by
     rw [MonoidHom.range_eq_top.mpr hsurj]
     exact IsSubnormal.top)

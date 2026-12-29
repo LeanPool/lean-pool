@@ -780,8 +780,7 @@ equation with datum `∂μ·Sφ + ∂g`), hence Hölder continuous by the Morrey
 embedding (`Analysis/Sobolev/Morrey/OscillationBound.lean`), and `S` preserves
 the Hölder class of compactly supported fields; continuity of both sides
 upgrades the a.e. equation to a pointwise one. -/
-theorem exists_continuous_fixedPoint_beltrami_of_contDiff {μ g : ℂ → ℂ}
-    {p : ℝ≥0∞} {C R : ℝ}
+theorem exists_continuous_fixedPoint_beltrami_of_contDiff {μ g : ℂ → ℂ} {p : ℝ≥0∞} {C R : ℝ}
     (hp : 2 < p) (hp' : p ≠ ⊤)
     (hμs : ContDiff ℝ ∞ μ) (hμc : HasCompactSupport μ)
     (hgs : ContDiff ℝ ∞ g) (hgc : HasCompactSupport g)
@@ -815,8 +814,7 @@ theorem exists_continuous_fixedPoint_beltrami_of_contDiff {μ g : ℂ → ℂ}
     (contDiff_wirtinger_of_top _ (hvprop n).1).1.continuous
     (hasCompactSupport_wirtinger _ (hvprop n).2.1).1
   -- ===== Summability of the geometric envelopes. =====
-  have hgeom : Summable (fun n : ℕ => r' ^ n) :=
-    summable_geometric_of_lt_one hr'0.le hr'1
+  have hgeom : Summable (fun n : ℕ => r' ^ n) := summable_geometric_of_lt_one hr'0.le hr'1
   have hsum_v : Summable (fun n => Kv * r' ^ n) := hgeom.mul_left Kv
   have hsum_dz : Summable (fun n => Kdz * r' ^ n) := hgeom.mul_left Kdz
   have hsum_db : Summable (fun n => Kdb * r' ^ n) := hgeom.mul_left Kdb
@@ -860,8 +858,7 @@ theorem exists_continuous_fixedPoint_beltrami_of_contDiff {μ g : ℂ → ℂ}
   have hSφcont : Continuous (beurling φ) := by
     have hfun : beurling φ = cauchyTransform u₁ := funext hbeurφ'
     rw [hfun]
-    exact continuous_cauchyTransform_of_memLp_of_support hp hp'
-      (hmem u₁ hu₁cont hu₁cs) hu₁van
+    exact continuous_cauchyTransform_of_memLp_of_support hp hp' (hmem u₁ hu₁cont hu₁cs) hu₁van
   -- ===== Finite additivity of the Cauchy transform over the partial sums. =====
   have hds_cont : ∀ m, Continuous (fun ζ => ds m ζ) := by
     intro m
@@ -891,19 +888,16 @@ theorem exists_continuous_fixedPoint_beltrami_of_contDiff {μ g : ℂ → ℂ}
   have heqn : ∀ z : ℂ, φ z = μ z * beurling φ z + g z := by
     intro z
     -- The partial-sum recursion at `z`.
-    have hids : ∀ m, s (m + 1) z
-        = μ z * cauchyTransform (fun ζ => ds m ζ) z + g z := by
+    have hids : ∀ m, s (m + 1) z = μ z * cauchyTransform (fun ζ => ds m ζ) z + g z := by
       intro m
       have hv0 : v 0 z = g z := by
         simp only [hvdef]; rw [Function.iterate_zero_apply]
       have h1 : s (m + 1) z = (∑ n ∈ Finset.range m, v (n + 1) z) + g z := by
         simp only [hsdef]
         rw [Finset.sum_range_succ', hv0]
-      have h2 : ∀ n, v (n + 1) z
-          = μ z * cauchyTransform (fun ζ => dz (v n) ζ) z := by
+      have h2 : ∀ n, v (n + 1) z = μ z * cauchyTransform (fun ζ => dz (v n) ζ) z := by
         intro n
-        rw [congrFun (hvsucc n) z,
-          beurling_eq_cauchyTransform_dz (hvprop n).1 (hvprop n).2.1 z]
+        rw [congrFun (hvsucc n) z, beurling_eq_cauchyTransform_dz (hvprop n).1 (hvprop n).2.1 z]
       rw [h1, Finset.sum_congr rfl (fun n _ => h2 n), ← Finset.mul_sum, hPadd m z]
     -- LHS: the partial sums converge to `φ z`.
     have hsummz : Summable (fun n => v n z) :=

@@ -168,88 +168,67 @@ private theorem threshold_rays_bracketed
   -- The horizontal squeeze and common level identify both paths at the split vertex.
   exact ⟨hLowerMinus, hUpperMinus, hLowerPlus, hUpperPlus⟩
 
-private theorem competition_bracket_multiple
-    (μ : Measure ℝ) [IsProbabilityMeasure μ]
+private theorem competition_bracket_multiple (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (g : DifferentiableShape)
     (P : DirectionIndexedBusemannProcess μ g)
     (ω : WeightEnvironment) (hω : ω ∈ P.event)
     (c : Lattice → Direction)
-    (hc : ∀ y : Lattice,
-      𝒰[g, c y] = {c y} ∧
-      (∀ (ζ : Direction) (plus : Bool), ζ.1.1 < (c y).1.1 →
+    (hc : ∀ y : Lattice, 𝒰[g, c y] = {c y} ∧ (∀ (ζ : Direction) (plus : Bool), ζ.1.1 < (c y).1.1 →
         branchField P ζ plus ω (y + e₁) (y + e₂) < 0) ∧
       (∀ (ζ : Direction) (plus : Bool), (c y).1.1 < ζ.1.1 →
         0 < branchField P ζ plus ω (y + e₁) (y + e₂)) ∧
       P.minus (c y) ω (y + e₁) (y + e₂) ≤ 0 ∧
       0 ≤ P.plus (c y) ω (y + e₁) (y + e₂))
-    (hWithin : ∀ ξ : Direction,
-      cocycleSoutheastLE (P.minus ξ ω) (P.plus ξ ω))
+    (hWithin : ∀ ξ : Direction, cocycleSoutheastLE (P.minus ξ ω) (P.plus ξ ω))
     (hCross : ∀ ξ ζ : Direction, (ξ.1.1 : ℝ) < (ζ.1.1 : ℝ) →
       cocycleSoutheastLE (P.plus ξ ω) (P.minus ζ ω))
-    (hSelected : ∀ (ξ : Direction) (u : Lattice),
-      (IsSemiInfiniteGeodesic ω u
+    (hSelected : ∀ (ξ : Direction) (u : Lattice), (IsSemiInfiniteGeodesic ω u
           (selectedCocycleGeodesic (branchField P ξ false ω) false u) ∧
-        IsFaceDirected g ξ
-          (selectedCocycleGeodesic (branchField P ξ false ω) false u)) ∧
-      (IsSemiInfiniteGeodesic ω u
-          (selectedCocycleGeodesic (branchField P ξ true ω) true u) ∧
-        IsFaceDirected g ξ
-          (selectedCocycleGeodesic (branchField P ξ true ω) true u)))
+        IsFaceDirected g ξ (selectedCocycleGeodesic (branchField P ξ false ω) false u)) ∧
+      (IsSemiInfiniteGeodesic ω u (selectedCocycleGeodesic (branchField P ξ true ω) true u) ∧
+        IsFaceDirected g ξ (selectedCocycleGeodesic (branchField P ξ true ω) true u)))
     (left right : Direction → Direction)
-    (hInterval : ∀ ξ : Direction,
-      𝒰[g, ξ] = {η | (left ξ).1.1 ≤ η.1.1 ∧ η.1.1 ≤ (right ξ).1.1})
+    (hInterval : ∀ ξ : Direction, 𝒰[g, ξ] = {η | (left ξ).1.1 ≤ η.1.1 ∧ η.1.1 ≤ (right ξ).1.1})
     (u : Lattice) (a b : Direction)
     (hab : (a.1.1 : ℝ) < (b.1.1 : ℝ))
     (hsep : (right a).1.1 < (left b).1.1) :
     ∃ z, c z ∈ multipleGeodesicDirections ω g u ∧
       (a.1.1 : ℝ) ≤ (c z).1.1 ∧ (c z).1.1 ≤ (b.1.1 : ℝ) := by
-  let γa : ℕ → Lattice := GeodesicGeometry.signedCocyclePath
-    (P.minus a ω) false u
-  let γb : ℕ → Lattice := GeodesicGeometry.signedCocyclePath
-    (P.plus b ω) true u
+  let γa : ℕ → Lattice := GeodesicGeometry.signedCocyclePath (P.minus a ω) false u
+  let γb : ℕ → Lattice := GeodesicGeometry.signedCocyclePath (P.plus b ω) true u
   have hA : IsSemiInfiniteGeodesic ω u γa ∧ IsFaceDirected g a γa := by
-    simpa [γa, selectedCocycleGeodesic, branchField, busemannMinus] using
-      (hSelected a u).1
+    simpa [γa, selectedCocycleGeodesic, branchField, busemannMinus] using (hSelected a u).1
   have hB : IsSemiInfiniteGeodesic ω u γb ∧ IsFaceDirected g b γb := by
-    simpa [γb, selectedCocycleGeodesic, branchField, busemannPlus] using
-      (hSelected b u).2
+    simpa [γb, selectedCocycleGeodesic, branchField, busemannPlus] using (hSelected b u).2
   have hLawsA := P.cocycles_on_event ω hω a
   have hLawsB := P.cocycles_on_event ω hω b
   have hEndpointOrder : ∀ n, (γa n).1 ≤ (γb n).1 := by
     intro n
     calc
-      (γa n).1 ≤ (GeodesicGeometry.signedCocyclePath
-          (P.minus a ω) true u n).1 :=
-        signedCocyclePath_north_le_east ω (P.minus a ω)
-          hLawsA.1 hLawsA.2.1 u n
-      _ ≤ (GeodesicGeometry.signedCocyclePath
-          (P.plus a ω) true u n).1 :=
+      (γa n).1 ≤ (GeodesicGeometry.signedCocyclePath (P.minus a ω) true u n).1 :=
+        signedCocyclePath_north_le_east ω (P.minus a ω) hLawsA.1 hLawsA.2.1 u n
+      _ ≤ (GeodesicGeometry.signedCocyclePath (P.plus a ω) true u n).1 :=
         recovering_signedCocyclePath_fst_le ω (P.minus a ω) (P.plus a ω)
           (P.cocycles_on_event ω hω a).2.1
           (P.cocycles_on_event ω hω a).2.2.2 (hWithin a) true u n
-      _ ≤ (GeodesicGeometry.signedCocyclePath
-          (P.minus b ω) true u n).1 :=
+      _ ≤ (GeodesicGeometry.signedCocyclePath (P.minus b ω) true u n).1 :=
         recovering_signedCocyclePath_fst_le ω (P.plus a ω) (P.minus b ω)
           (P.cocycles_on_event ω hω a).2.2.2
           (P.cocycles_on_event ω hω b).2.1 (hCross a b hab) true u n
-      _ ≤ (γb n).1 :=
-        recovering_signedCocyclePath_fst_le ω (P.minus b ω) (P.plus b ω)
+      _ ≤ (γb n).1 := recovering_signedCocyclePath_fst_le ω (P.minus b ω) (P.plus b ω)
           (P.cocycles_on_event ω hω b).2.1
           (P.cocycles_on_event ω hω b).2.2.2 (hWithin b) true u n
   -- Strictly separated faces make the bracket rays split at their first divergence.
-  have hDistinct : γa ≠ γb :=
-    different_face_rays_ne g left right hInterval
+  have hDistinct : γa ≠ γb := different_face_rays_ne g left right hInterval
       a b u γa γb hA.1.1 hA.1.2.1 hA.2 hB.1.1 hB.1.2.1 hB.2 hsep
   obtain ⟨k, hSame, hNorth, hEast, _hPrefix⟩ :=
-    first_split_of_ordered_rays u γa γb hA.1.1 hA.1.2.1 hB.1.1 hB.1.2.1
-      hDistinct hEndpointOrder
+    first_split_of_ordered_rays u γa γb hA.1.1 hA.1.2.1 hB.1.1 hB.1.2.1 hDistinct hEndpointOrder
   let z := γa k
   have hBAtZ : γb k = z := hSame.symm
   have hThreshold := hc z
   rcases hThreshold with ⟨_hSingleton, hBelow, hAbove, _hMinusSign, _hPlusSign⟩
   have hDiagA : P.minus a ω (z + e₁) (z + e₂) ≤ 0 := by
-    have hstep : GeodesicGeometry.signedCocyclePath (P.minus a ω) false z 1 =
-        z + e₂ := by
+    have hstep : GeodesicGeometry.signedCocyclePath (P.minus a ω) false z 1 = z + e₂ := by
       calc
         GeodesicGeometry.signedCocyclePath (P.minus a ω) false z 1 =
             GeodesicGeometry.signedCocycleSuccessor (P.minus a ω) false z :=
@@ -260,13 +239,11 @@ private theorem competition_bracket_multiple
               (P.minus a ω) false u (k + 1) = z + e₂ := by
             simpa [γa, z, Nat.add_comm] using hNorth
           rw [hnext] at hvalue
-          change GeodesicGeometry.signedCocycleSuccessor
-            (P.minus a ω) false z = z + e₂ at hvalue
+          change GeodesicGeometry.signedCocycleSuccessor (P.minus a ω) false z = z + e₂ at hvalue
           exact hvalue
     exact diagonal_nonpos_of_signedCocyclePath_north (P.minus a ω) hLawsA.1 z hstep
   have hDiagB : 0 ≤ P.plus b ω (z + e₁) (z + e₂) := by
-    have hstep : GeodesicGeometry.signedCocyclePath (P.plus b ω) true z 1 =
-        z + e₁ := by
+    have hstep : GeodesicGeometry.signedCocyclePath (P.plus b ω) true z 1 = z + e₁ := by
       calc
         GeodesicGeometry.signedCocyclePath (P.plus b ω) true z 1 =
             GeodesicGeometry.signedCocycleSuccessor (P.plus b ω) true z :=
@@ -277,8 +254,7 @@ private theorem competition_bracket_multiple
               (P.plus b ω) true u (k + 1) = z + e₁ := by
             simpa [γb, z, hBAtZ, Nat.add_comm] using hEast
           rw [hnext] at hvalue
-          have hroot : GeodesicGeometry.signedCocyclePath
-              (P.plus b ω) true u k = z := by
+          have hroot : GeodesicGeometry.signedCocyclePath (P.plus b ω) true u k = z := by
             simpa [γb] using hBAtZ
           rw [hroot] at hvalue
           exact hvalue

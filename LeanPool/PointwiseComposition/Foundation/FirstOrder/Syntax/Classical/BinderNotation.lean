@@ -788,8 +788,7 @@ meta def unexpandIff : Unexpander
 /-- The unexpand Op Arith construction in `FFL.FirstOrder.BinderNotation`. -/
 @[app_unexpander Semiformula.Operator.operator]
 meta def unexpandOpArith : Unexpander
-  | `($_ op(=) ![‘ $t:firstOrderTerm ’,  ‘ $u:firstOrderTerm ’]) => `(“ $t:firstOrderTerm = $u
-         ”)
+  | `($_ op(=) ![‘ $t:firstOrderTerm ’,  ‘ $u:firstOrderTerm ’]) => `(“ $t:firstOrderTerm = $u ”)
   | `($_ op(=) ![‘ $t:firstOrderTerm ’,  #$y:term               ]) => `(“ $t:firstOrderTerm =
       #$y     ”)
   | `($_ op(=) ![‘ $t:firstOrderTerm ’,  &$y:term               ]) => `(“ $t:firstOrderTerm =
@@ -800,32 +799,21 @@ meta def unexpandOpArith : Unexpander
       !!$u    ”)
   | `($_ op(=) ![#$x:term,                 ‘ $u:firstOrderTerm ’]) => `(“ #$x                 =
       $u      ”)
-  | `($_ op(=) ![#$x:term,                 #$y:term               ]) => `(“ #$x
-      = #$y     ”)
-  | `($_ op(=) ![#$x:term,                 &$y:term               ]) => `(“ #$x
-      = &$y     ”)
-  | `($_ op(=) ![#$x:term,                 ↑$m:num                ]) => `(“ #$x
-      = $m:num  ”)
-  | `($_ op(=) ![#$x:term,                 $u                     ]) => `(“ #$x
-      = !!$u    ”)
+  | `($_ op(=) ![#$x:term,                 #$y:term               ]) => `(“ #$x = #$y     ”)
+  | `($_ op(=) ![#$x:term,                 &$y:term               ]) => `(“ #$x = &$y     ”)
+  | `($_ op(=) ![#$x:term,                 ↑$m:num                ]) => `(“ #$x = $m:num  ”)
+  | `($_ op(=) ![#$x:term,                 $u                     ]) => `(“ #$x = !!$u    ”)
   | `($_ op(=) ![&$x:term,                 ‘ $u:firstOrderTerm ’]) => `(“ &$x                 =
       $u      ”)
-  | `($_ op(=) ![&$x:term,                 #$y:term               ]) => `(“ &$x
-      = #$y     ”)
-  | `($_ op(=) ![&$x:term,                 &$y:term               ]) => `(“ &$x
-      = &$y     ”)
-  | `($_ op(=) ![&$x:term,                 ↑$m:num                ]) => `(“ &$x
-      = $m:num  ”)
-  | `($_ op(=) ![&$x:term,                 $u                     ]) => `(“ &$x
-      = !!$u    ”)
+  | `($_ op(=) ![&$x:term,                 #$y:term               ]) => `(“ &$x = #$y     ”)
+  | `($_ op(=) ![&$x:term,                 &$y:term               ]) => `(“ &$x = &$y     ”)
+  | `($_ op(=) ![&$x:term,                 ↑$m:num                ]) => `(“ &$x = $m:num  ”)
+  | `($_ op(=) ![&$x:term,                 $u                     ]) => `(“ &$x = !!$u    ”)
   | `($_ op(=) ![↑$n:num,                  ‘ $u:firstOrderTerm ’]) => `(“ $n:num              =
       $u      ”)
-  | `($_ op(=) ![↑$n:num,                  #$y:term               ]) => `(“ $n:num
-      = #$y     ”)
-  | `($_ op(=) ![↑$n:num,                  &$y:term               ]) => `(“ $n:num
-      = &$y     ”)
-  | `($_ op(=) ![↑$n:num,                  ↑$m:num                ]) => `(“ $n:num
-      = $m:num  ”)
+  | `($_ op(=) ![↑$n:num,                  #$y:term               ]) => `(“ $n:num = #$y     ”)
+  | `($_ op(=) ![↑$n:num,                  &$y:term               ]) => `(“ $n:num = &$y     ”)
+  | `($_ op(=) ![↑$n:num,                  ↑$m:num                ]) => `(“ $n:num = $m:num  ”)
   | `($_ op(=) ![↑$n:num,                  $u                     ]) => `(“ $n:num
       = !!$u    ”)
   | `($_ op(=) ![$t:term,                  ‘ $u:firstOrderTerm ’]) => `(“ !!$t                =

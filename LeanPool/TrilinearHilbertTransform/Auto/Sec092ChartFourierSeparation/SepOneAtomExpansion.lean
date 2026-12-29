@@ -1677,19 +1677,15 @@ theorem separated_term_bound {A B : ℝ → ℂ} (hAm : Measurable A) (hBm : Mea
 /-- lem:separation, line 1409: the separated single-scale form `r⁻² ∫ w Q(t) F_a(y_a) F_b(y_b)`
 in two distinct slots is bounded by `C A_r` times the normalized `L²(I)` norms, where
 `A_r ≤ M` bounds `sup_ξ |∫ Q(ru) ζ(u) e(-ξu) du|` and `C` depends only on the kernel class. -/
-theorem separated_form_le {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r) {w : ℝ × ℝ → ℂ}
-    (hw : IsAdmissibleLocalKernel κ a₀ r w) (a b : Fin 4) (hab : a ≠ b) {Q : ℝ → ℂ}
-    (hQm : Measurable Q) (hQ1 : ∀ t, ‖Q t‖ ≤ 1) {ζ : ℝ → ℝ}
-    (hζi : Integrable ζ) (hζ1 : ∀ u, |u| ≤ 1 → ζ u = 1) {M : ℝ}
-    (hM : ∀ ξ, ‖∫ u, Q (r * u) * (ζ u : ℂ) * (Real.fourierChar (-(ξ * u)) : ℂ)‖ ≤ M)
-    {Fa Fb : ℝ → ℂ} (hFam : Measurable Fa) (hFbm : Measurable Fb)
-    (hFa2 : MemLp Fa 2 (volume.restrict (Set.Icc a₀ (a₀ + r))))
-    (hFb2 : MemLp Fb 2 (volume.restrict (Set.Icc a₀ (a₀ + r)))) :
-    ‖(r : ℂ)⁻¹ ^ 2 * ∫ z : ℝ × ℝ, w z * Q z.2 * Fa (realProgressionCoordinate a z) *
-        Fb (realProgressionCoordinate b z)‖ ≤
-      kernelFourierConst κ * M *
-        Real.sqrt (r⁻¹ * ∫ x in Set.Icc a₀ (a₀ + r), ‖Fa x‖ ^ 2) *
-        Real.sqrt (r⁻¹ * ∫ x in Set.Icc a₀ (a₀ + r), ‖Fb x‖ ^ 2) := by
+theorem separated_form_le {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r) {w : ℝ × ℝ → ℂ} (hw :
+    IsAdmissibleLocalKernel κ a₀ r w) (a b : Fin 4) (hab : a ≠ b) {Q : ℝ → ℂ} (hQm : Measurable Q)
+    (hQ1 : ∀ t, ‖Q t‖ ≤ 1) {ζ : ℝ → ℝ} (hζi : Integrable ζ) (hζ1 : ∀ u, |u| ≤ 1 → ζ u = 1) {M : ℝ}
+    (hM : ∀ ξ, ‖∫ u, Q (r * u) * (ζ u : ℂ) * (Real.fourierChar (-(ξ * u)) : ℂ)‖ ≤ M) {Fa Fb : ℝ →
+    ℂ} (hFam : Measurable Fa) (hFbm : Measurable Fb) (hFa2 : MemLp Fa 2 (volume.restrict (Set.Icc
+    a₀ (a₀ + r)))) (hFb2 : MemLp Fb 2 (volume.restrict (Set.Icc a₀ (a₀ + r)))) : ‖(r : ℂ)⁻¹ ^ 2 *
+    ∫ z : ℝ × ℝ, w z * Q z.2 * Fa (realProgressionCoordinate a z) * Fb (realProgressionCoordinate
+    b z)‖ ≤ kernelFourierConst κ * M * Real.sqrt (r⁻¹ * ∫ x in Set.Icc a₀ (a₀ + r), ‖Fa x‖ ^ 2) *
+    Real.sqrt (r⁻¹ * ∫ x in Set.Icc a₀ (a₀ + r), ‖Fb x‖ ^ 2) := by
   set I := Set.Icc a₀ (a₀ + r) with hI
   have! hIm : MeasurableSet I := measurableSet_Icc
   set Ga := I.indicator Fa with hGa
@@ -1793,8 +1789,7 @@ theorem separated_form_le {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r) {w
     · funext v; simp only [hΨ, hE]; ring
     · ring
   -- integrability and interchange of the expansion with the integral
-  have! habr : ar ≠ br := by
-    intro h; rw [h, sub_self, abs_zero] at hab1; norm_num at hab1
+  have! habr : ar ≠ br := by intro h; rw [h, sub_self, abs_zero] at hab1; norm_num at hab1
   have! hpair := integrable_progression_pair hGam hGbm hGa1 hGa2 hGb1 hGb2 habr
   have! hchm : Continuous (fun t : ℝ => (Real.fourierChar t : ℂ)) :=
     continuous_subtype_val.comp Real.continuous_fourierChar
@@ -1813,14 +1808,12 @@ theorem separated_form_le {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r) {w
       (hpair.norm.const_mul _)
     refine Filter.Eventually.of_forall fun z => ?_
     simp only [hΨ]
-    rw [show c v * (E v z * Q z.2 * Ga (z.1 + ar * z.2) * Gb (z.1 + br * z.2)) =
-      c v * (E v z * Q z.2) * (Ga (z.1 + ar * z.2) * Gb (z.1 + br * z.2)) by ring,
-      norm_mul, norm_mul]
+    rw [show c v * (E v z * Q z.2 * Ga (z.1 + ar * z.2) * Gb (z.1 + br * z.2)) = c v * (E v z * Q
+      z.2) * (Ga (z.1 + ar * z.2) * Gb (z.1 + br * z.2)) by ring, norm_mul, norm_mul]
     exact mul_le_mul_of_nonneg_right (mul_le_of_le_one_right (norm_nonneg _) (hEQ1 v z))
       (norm_nonneg _)
-  have! hsumm : Summable (fun v => ∫ z, ‖c v * Ψ v z‖) :=
-    Summable.of_nonneg_of_le (fun v => integral_nonneg fun _ => norm_nonneg _) hΨn
-      (hcs.mul_right P)
+  have! hsumm : Summable (fun v => ∫ z, ‖c v * Ψ v z‖) := Summable.of_nonneg_of_le (fun v =>
+    integral_nonneg fun _ => norm_nonneg _) hΨn (hcs.mul_right P)
   have! hint : ∫ z : ℝ × ℝ, w z * Q z.2 * Ga (z.1 + ar * z.2) * Gb (z.1 + br * z.2) =
       ∑' v, c v * ∫ z, Ψ v z := by
     have! h := integral_tsum_of_summable_integral_norm (fun v => (hΨi v).const_mul (c v)) hsumm
@@ -1841,17 +1834,14 @@ theorem separated_form_le {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r) {w
       (Filter.Eventually.of_forall fun y => (hA'n y).le)
     have! hA'2 : MemLp A' 2 := hGa2.of_le hA'm.aestronglyMeasurable
       (Filter.Eventually.of_forall fun y => (hA'n y).le)
-    have! hA's : ∀ y, A' y ≠ 0 → y ∈ I := fun y hy => hGas y (by
-      intro h; apply hy; simp [hA', h])
-    have! hΨe : ∀ z : ℝ × ℝ, Ψ v z = (Real.fourierChar (-(α * c₀)) : ℂ) *
-        (A' (z.1 + ar * z.2) * Gb (z.1 + br * z.2) *
-          ((Real.fourierChar (γ * z.2) : ℂ) * Q z.2)) := by
+    have! hA's : ∀ y, A' y ≠ 0 → y ∈ I := fun y hy => hGas y (by intro h; apply hy; simp [hA', h])
+    have! hΨe : ∀ z : ℝ × ℝ, Ψ v z = (Real.fourierChar (-(α * c₀)) : ℂ) * (A' (z.1 + ar * z.2) *
+        Gb (z.1 + br * z.2) * ((Real.fourierChar (γ * z.2) : ℂ) * Q z.2)) := by
       intro z
       simp only [hΨ, hE, hA']
-      have! hph : (Real.fourierChar ((v 0 : ℝ) * ((z.1 - c₀) / r / 16) +
-          (v 1 : ℝ) * (z.2 / r / 16)) : ℂ) =
-          (Real.fourierChar (-(α * c₀)) : ℂ) * (Real.fourierChar (α * (z.1 + ar * z.2)) : ℂ) *
-            (Real.fourierChar (γ * z.2) : ℂ) := by
+      have! hph : (Real.fourierChar ((v 0 : ℝ) * ((z.1 - c₀) / r / 16) + (v 1 : ℝ) * (z.2 / r /
+          16)) : ℂ) = (Real.fourierChar (-(α * c₀)) : ℂ) * (Real.fourierChar (α * (z.1 + ar *
+          z.2)) : ℂ) * (Real.fourierChar (γ * z.2) : ℂ) := by
         rw [← Circle.coe_mul, ← Circle.coe_mul, ← AddChar.map_add_eq_mul,
           ← AddChar.map_add_eq_mul]
         congr 2
@@ -1867,14 +1857,12 @@ theorem separated_form_le {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r) {w
   have! hM0 : 0 ≤ M := (norm_nonneg _).trans (hM 0)
   have! hC0 : 0 ≤ ∑' v, ‖c v‖ := tsum_nonneg fun _ => norm_nonneg _
   have! hK0 : 0 ≤ r * M * Sa * Sb := by positivity
-  have! hsum2 : Summable (fun v => ‖c v * ∫ z, Ψ v z‖) :=
-    Summable.of_nonneg_of_le (fun _ => norm_nonneg _)
-      (fun v => by rw [norm_mul]; exact mul_le_mul_of_nonneg_left (hterm v) (norm_nonneg _))
-      (hcs.mul_right _)
+  have! hsum2 : Summable (fun v => ‖c v * ∫ z, Ψ v z‖) := Summable.of_nonneg_of_le (fun _ =>
+    norm_nonneg _) (fun v => by rw [norm_mul]; exact mul_le_mul_of_nonneg_left (hterm v)
+    (norm_nonneg _)) (hcs.mul_right _)
   have! hbound : ‖∑' v, c v * ∫ z, Ψ v z‖ ≤ kernelFourierConst κ * (r * M * Sa * Sb) := by
     calc ‖∑' v, c v * ∫ z, Ψ v z‖ ≤ ∑' v, ‖c v * ∫ z, Ψ v z‖ := norm_tsum_le_tsum_norm hsum2
-      _ ≤ ∑' v, ‖c v‖ * (r * M * Sa * Sb) :=
-          hsum2.tsum_le_tsum (fun v => by
+      _ ≤ ∑' v, ‖c v‖ * (r * M * Sa * Sb) := hsum2.tsum_le_tsum (fun v => by
             rw [norm_mul]; exact mul_le_mul_of_nonneg_left (hterm v) (norm_nonneg _))
             (hcs.mul_right _)
       _ = (∑' v, ‖c v‖) * (r * M * Sa * Sb) := tsum_mul_right
@@ -1886,9 +1874,8 @@ theorem separated_form_le {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r) {w
     rw [Real.sqrt_mul (inv_nonneg.mpr hr.le), hSb, hGb, hsq]
   rw [hSa', hSb']
   have! hrr : Real.sqrt r⁻¹ * Real.sqrt r⁻¹ = r⁻¹ := Real.mul_self_sqrt (inv_nonneg.mpr hr.le)
-  calc r⁻¹ ^ 2 * ‖∑' v, c v * ∫ z, Ψ v z‖ ≤
-      r⁻¹ ^ 2 * (kernelFourierConst κ * (r * M * Sa * Sb)) :=
-        mul_le_mul_of_nonneg_left hbound (by positivity)
+  calc r⁻¹ ^ 2 * ‖∑' v, c v * ∫ z, Ψ v z‖ ≤ r⁻¹ ^ 2 * (kernelFourierConst κ * (r * M * Sa * Sb))
+      := mul_le_mul_of_nonneg_left hbound (by positivity)
     _ = kernelFourierConst κ * M * (Real.sqrt r⁻¹ * Sa) * (Real.sqrt r⁻¹ * Sb) := by
         have : kernelFourierConst κ * M * (Real.sqrt r⁻¹ * Sa) * (Real.sqrt r⁻¹ * Sb) =
             kernelFourierConst κ * M * (Real.sqrt r⁻¹ * Real.sqrt r⁻¹) * Sa * Sb := by ring
@@ -2579,25 +2566,18 @@ theorem qp_power_bound {W X : ℝ} {k cW e : ℕ} (hW1 : 1 ≤ W)
 `ε`-approximation by a finite sum `Σ c_ν e(α_ν y_a) e(β_ν y_b)` of products of bounded
 atoms (pure linear phases), with number of terms and absolute coefficient norm
 quasipolynomial in `H, δ⁻¹, ε⁻¹`. -/
-theorem separatedKernelApprox (c₀ : ℕ) (hc : 1 ≤ c₀) (R : ℝ) (hR : 1 ≤ R)
-    (κ : LocalKernelClass) :
+theorem separatedKernelApprox (c₀ : ℕ) (hc : 1 ≤ c₀) (R : ℝ) (hR : 1 ≤ R) (κ : LocalKernelClass) :
     ∃ D : ℕ, 1 ≤ D ∧ ∀ {d : ℕ} (H δ ε r a₀ : ℝ) (A : QuadraticChartData d),
-      QuadraticChartComplexity c₀ H A → 0 < r →
-      ∀ w : ℝ × ℝ → ℂ, IsAdmissibleLocalKernel κ a₀ r w →
-      ∀ ζ : ℝ → ℂ, Measurable ζ → (∀ u, ‖ζ u‖ ≤ H) → (∀ u v, ‖ζ v - ζ u‖ ≤ H * |v - u|) →
-      (∀ u, ζ u ≠ 0 → |u| ≤ R) → 0 < δ → 0 < ε → ε ≤ 1 →
-      (∀ s < δ, ∃ ξ : ℝ, s < ‖∫ u, (Real.fourierChar (-(u * ξ)) : ℂ) *
-        (ζ u * quadraticChartAtom A (r * u))‖) →
-      ∀ sa sb : ℝ, 1 ≤ |sb - sa| → |sa| ≤ 3 →
+    QuadraticChartComplexity c₀ H A → 0 < r → ∀ w : ℝ × ℝ → ℂ, IsAdmissibleLocalKernel κ a₀ r w →
+    ∀ ζ : ℝ → ℂ, Measurable ζ → (∀ u, ‖ζ u‖ ≤ H) → (∀ u v, ‖ζ v - ζ u‖ ≤ H * |v - u|) → (∀ u, ζ u
+    ≠ 0 → |u| ≤ R) → 0 < δ → 0 < ε → ε ≤ 1 → (∀ s < δ, ∃ ξ : ℝ, s < ‖∫ u, (Real.fourierChar (-(u *
+    ξ)) : ℂ) * (ζ u * quadraticChartAtom A (r * u))‖) → ∀ sa sb : ℝ, 1 ≤ |sb - sa| → |sa| ≤ 3 →
       let X := 1 + Real.log H + Real.log (max 1 δ⁻¹) + Real.log ε⁻¹
-      ∃ (ι' : Type) (_ : Fintype ι') (c : ι' → ℂ) (α β : ι' → ℝ),
-        (Fintype.card ι' : ℝ) ≤ Real.exp (D * X ^ D) ∧
-        (∑ ν, ‖c ν‖) ≤ Real.exp (D * X ^ D) ∧
-        ∀ ya yb : ℝ, ya ∈ Set.Icc a₀ (a₀ + r) → yb ∈ Set.Icc a₀ (a₀ + r) →
-          ‖w (ya - sa * ((yb - ya) / (sb - sa)), (yb - ya) / (sb - sa)) *
-              quadraticChartAtom A ((yb - ya) / (sb - sa)) -
-            ∑ ν, c ν * (Real.fourierChar (α ν * ya) : ℂ) *
-              (Real.fourierChar (β ν * yb) : ℂ)‖ ≤ ε := by
+      ∃ (ι' : Type) (_ : Fintype ι') (c : ι' → ℂ) (α β : ι' → ℝ), (Fintype.card ι' : ℝ) ≤ Real.exp
+        (D * X ^ D) ∧ (∑ ν, ‖c ν‖) ≤ Real.exp (D * X ^ D) ∧ ∀ ya yb : ℝ, ya ∈ Set.Icc a₀ (a₀ + r)
+        → yb ∈ Set.Icc a₀ (a₀ + r) → ‖w (ya - sa * ((yb - ya) / (sb - sa)), (yb - ya) / (sb - sa))
+        * quadraticChartAtom A ((yb - ya) / (sb - sa)) - ∑ ν, c ν * (Real.fourierChar (α ν * ya) :
+        ℂ) * (Real.fourierChar (β ν * yb) : ℂ)‖ ≤ ε := by
   obtain ⟨Dp, hDp, DJp, hph⟩ := separatedPhase c₀ hc R (by linarith)
   set! LJ := DJp 1 with hLJ
   set! s0 := localKernelSupBound κ with hs0
@@ -2724,14 +2704,12 @@ theorem separatedKernelApprox (c₀ : ℕ) (hc : 1 ≤ c₀) (R : ℝ) (hR : 1 �
     have! hCκ0 : 0 ≤ Cκ := zero_le_one.trans hCκ1
     have! hE10 : 0 ≤ E1 := zero_le_one.trans hE11
     have! hEJ0 : 0 ≤ EJ := zero_le_one.trans hEJ1
-    exact (le_mul_of_one_le_left hE10 hCκ1).trans
-      ((le_mul_of_one_le_right (mul_nonneg hCκ0 hE10) hEJ1).trans
-        (le_mul_of_one_le_right (mul_nonneg (mul_nonneg hCκ0 hE10) hEJ0) hε')))
+    exact (le_mul_of_one_le_left hE10 hCκ1).trans ((le_mul_of_one_le_right (mul_nonneg hCκ0 hE10)
+      hEJ1).trans (le_mul_of_one_le_right (mul_nonneg (mul_nonneg hCκ0 hE10) hEJ0) hε')))
   have! hΛ0 : 1 ≤ 1 + |Λ| := le_add_of_nonneg_right (abs_nonneg _)
   have! hK₁W : (2 * (2 : ℝ) ^ K₁ + 1) ≤ W := by
     rw [hW]
-    exact approx_budget_K₁ hs00 hEJ1 hε hε' hE11
-      (by rw [hCκ]; linarith only [hCκT, hCκC]) hK₁'
+    exact approx_budget_K₁ hs00 hEJ1 hε hε' hE11 (by rw [hCκ]; linarith only [hCκT, hCκC]) hK₁'
   have! hK₂W : (2 * (2 : ℝ) ^ K₂ + 1) ≤ W ^ 4 := by
     rw [hW]
     exact approx_budget_K₂ htotE hCt0 hΛ0 hΛ1 hε hε'
@@ -2745,11 +2723,9 @@ theorem separatedKernelApprox (c₀ : ℕ) (hc : 1 ≤ c₀) (R : ℝ) (hR : 1 �
   have! hcardV : (V.card : ℝ) = (2 * 2 ^ K₂ + 1) ^ 2 := by
     rw [hV, card_frequencyBox]; push_cast; ring
   clear_value W S V
-  refine ⟨↥S × ↥V, inferInstance,
-    fun ν => a ν.1.1 * cWc ν.2.1 *
-      (Real.fourierChar (-((ν.2.1 0 : ℝ) * c₀ / (16 * r))) : ℂ),
-    fun ν => (ν.2.1 0 : ℝ) / (16 * r) - gg ν.1.1 ν.2.1 / (sb - sa),
-    fun ν => gg ν.1.1 ν.2.1 / (sb - sa), ?_, ?_, ?_⟩
+  refine ⟨↥S × ↥V, inferInstance, fun ν => a ν.1.1 * cWc ν.2.1 * (Real.fourierChar (-((ν.2.1 0 :
+    ℝ) * c₀ / (16 * r))) : ℂ), fun ν => (ν.2.1 0 : ℝ) / (16 * r) - gg ν.1.1 ν.2.1 / (sb - sa), fun
+    ν => gg ν.1.1 ν.2.1 / (sb - sa), ?_, ?_, ?_⟩
   · -- the number of terms
     have! hcardle : (Fintype.card (↥S × ↥V) : ℝ) ≤ W ^ (2 * d + 9) := by
       rw [Fintype.card_prod, Fintype.card_coe, Fintype.card_coe]
@@ -2763,9 +2739,8 @@ theorem separatedKernelApprox (c₀ : ℕ) (hc : 1 ≤ c₀) (R : ℝ) (hR : 1 �
         _ = W ^ (2 * d + 9) := by ring
     exact hcardle.trans (qp_power_bound hW1 hlogW hX1 (by push_cast; linarith))
   · -- the coefficient mass
-    have! e : ∀ ν : ↥S × ↥V, ‖a ν.1.1 * cWc ν.2.1 *
-        (Real.fourierChar (-((ν.2.1 0 : ℝ) * c₀ / (16 * r))) : ℂ)‖ =
-        ‖a ν.1.1‖ * ‖cWc ν.2.1‖ := fun ν => by
+    have! e : ∀ ν : ↥S × ↥V, ‖a ν.1.1 * cWc ν.2.1 * (Real.fourierChar (-((ν.2.1 0 : ℝ) * c₀ / (16
+        * r))) : ℂ)‖ = ‖a ν.1.1‖ * ‖cWc ν.2.1‖ := fun ν => by
       rw [norm_mul, norm_mul, Circle.norm_coe, mul_one]
     rw [Finset.sum_congr rfl (fun ν _ => e ν), Fintype.sum_prod_type]
     dsimp only
@@ -2773,9 +2748,8 @@ theorem separatedKernelApprox (c₀ : ℕ) (hc : 1 ≤ c₀) (R : ℝ) (hR : 1 �
       Finset.sum_coe_sort V (fun v => ‖cWc v‖)]
     have! h1 : ∑ p ∈ S, ‖a p‖ ≤ ∑' p, ‖a p‖ := hsumm.sum_le_tsum S (fun _ _ => norm_nonneg _)
     have! h2 : ∑ v ∈ V, ‖cWc v‖ ≤ ∑' v, ‖cWc v‖ := hcWs.sum_le_tsum V (fun _ _ => norm_nonneg _)
-    have! h3 : (∑ p ∈ S, ‖a p‖) * ∑ v ∈ V, ‖cWc v‖ ≤ E1 * (Cc * (1 + |Λ|) ^ 3) :=
-      mul_le_mul (h1.trans htotE) (h2.trans hcWt) (Finset.sum_nonneg fun _ _ => norm_nonneg _)
-        (by linarith)
+    have! h3 : (∑ p ∈ S, ‖a p‖) * ∑ v ∈ V, ‖cWc v‖ ≤ E1 * (Cc * (1 + |Λ|) ^ 3) := mul_le_mul
+      (h1.trans htotE) (h2.trans hcWt) (Finset.sum_nonneg fun _ _ => norm_nonneg _) (by linarith)
     exact (h3.trans hmassW).trans (qp_power_bound hW1 hlogW hX1 (by push_cast; linarith))
   · intro ya yb hya hyb
     have! h := kernel_product_approx hr hw Λ (quadraticChartAtom A) γ a hsumm hQ hshell hab hsa
@@ -2784,12 +2758,10 @@ theorem separatedKernelApprox (c₀ : ℕ) (hc : 1 ≤ c₀) (R : ℝ) (hR : 1 �
       intro h0; rw [h0, abs_zero] at hab; norm_num at hab
     dsimp only at h
     rw [← hS, ← hV] at h
-    rw [phase_split_sum S V (fun p v => a p * cWc v)
-      (fun p v => (v 0 : ℝ) * ((ya - sa * ((yb - ya) / (sb - sa)) - (a₀ + r / 2)) / r / 16) +
-        (v 1 : ℝ) * ((yb - ya) / (sb - sa) / r / 16) + γ p * ((yb - ya) / (sb - sa)))
-      (fun p v => -((v 0 : ℝ) * c₀ / (16 * r)))
-      (fun p v => (v 0 : ℝ) / (16 * r) - gg p v / (sb - sa))
-      (fun p v => gg p v / (sb - sa)) ya yb (fun p v => by
+    rw [phase_split_sum S V (fun p v => a p * cWc v) (fun p v => (v 0 : ℝ) * ((ya - sa * ((yb -
+      ya) / (sb - sa)) - (a₀ + r / 2)) / r / 16) + (v 1 : ℝ) * ((yb - ya) / (sb - sa) / r / 16) +
+      γ p * ((yb - ya) / (sb - sa))) (fun p v => -((v 0 : ℝ) * c₀ / (16 * r))) (fun p v => (v 0 :
+      ℝ) / (16 * r) - gg p v / (sb - sa)) (fun p v => gg p v / (sb - sa)) ya yb (fun p v => by
         simp only [hgg, hc₀]; field_simp; ring)] at h
     have! hb1 := trunc_error_le hε hK₁
     have! hb2 := trunc_error_le' hA0 (chirpTailConst_le κ Λ) hε

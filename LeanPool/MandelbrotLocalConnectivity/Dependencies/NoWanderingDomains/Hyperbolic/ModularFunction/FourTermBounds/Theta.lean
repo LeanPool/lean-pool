@@ -39,8 +39,7 @@ open scoped ModularForm Manifold MatrixGroups
 Tail of `2 ∑_{k≥0} exp(πi k(k+1) τ)` starting at
 `k = 4` (i.e., `2·exp(20πi τ)`). Extends
 `jacobiTheta₂_half_sub_three_term_norm_le_of_im_ge_one` by one term. -/
-theorem jacobiTheta₂_half_sub_four_term_norm_le_of_im_ge_one
-    {τ : ℂ} (hτ : 1 ≤ τ.im) :
+theorem jacobiTheta₂_half_sub_four_term_norm_le_of_im_ge_one {τ : ℂ} (hτ : 1 ≤ τ.im) :
     ‖jacobiTheta₂ (τ / 2) τ - 2 - 2 * Complex.exp (2 * Real.pi * Complex.I * τ) -
         2 * Complex.exp (6 * Real.pi * Complex.I * τ) -
         2 * Complex.exp (12 * Real.pi * Complex.I * τ)‖ ≤
@@ -117,8 +116,7 @@ theorem jacobiTheta₂_half_sub_four_term_norm_le_of_im_ge_one
   -- Sum of first 5 nats (n=0,1,2,3,4):
   -- 2 + (Q² + 1) + (Q⁶ + Q²) + (Q¹² + Q⁶) + (Q²⁰ + Q¹²)
   --   = 3 + 2Q² + 2Q⁶ + 2Q¹² + Q²⁰.
-  have h_sum_five :
-      ∑ i ∈ Finset.range 5, (jacobiTheta₂_term ((i : ℕ) : ℤ) (τ/2) τ +
+  have h_sum_five : ∑ i ∈ Finset.range 5, (jacobiTheta₂_term ((i : ℕ) : ℤ) (τ/2) τ +
         jacobiTheta₂_term (-((i : ℕ) : ℤ)) (τ/2) τ) =
       3 + 2 * Complex.exp (2 * Real.pi * Complex.I * τ) +
       2 * Complex.exp (6 * Real.pi * Complex.I * τ) +
@@ -137,8 +135,7 @@ theorem jacobiTheta₂_half_sub_four_term_norm_le_of_im_ge_one
   have h_tail_hasSum : HasSum (fun n : ℕ =>
       jacobiTheta₂_term (((n + 5) : ℕ) : ℤ) (τ/2) τ +
       jacobiTheta₂_term (-(((n + 5) : ℕ) : ℤ)) (τ/2) τ)
-      (jacobiTheta₂ (τ/2) τ - 2 -
-        2 * Complex.exp (2 * Real.pi * Complex.I * τ) -
+      (jacobiTheta₂ (τ/2) τ - 2 - 2 * Complex.exp (2 * Real.pi * Complex.I * τ) -
         2 * Complex.exp (6 * Real.pi * Complex.I * τ) -
         2 * Complex.exp (12 * Real.pi * Complex.I * τ) -
         Complex.exp (20 * Real.pi * Complex.I * τ)) := by
@@ -153,8 +150,7 @@ theorem jacobiTheta₂_half_sub_four_term_norm_le_of_im_ge_one
     rw [h_sum_five] at h_eq
     linear_combination -h_eq
   -- Express target as exp(20πi τ) + tail.
-  have h_eq : jacobiTheta₂ (τ/2) τ - 2 -
-      2 * Complex.exp (2 * Real.pi * Complex.I * τ) -
+  have h_eq : jacobiTheta₂ (τ/2) τ - 2 - 2 * Complex.exp (2 * Real.pi * Complex.I * τ) -
       2 * Complex.exp (6 * Real.pi * Complex.I * τ) -
       2 * Complex.exp (12 * Real.pi * Complex.I * τ) =
       Complex.exp (20 * Real.pi * Complex.I * τ) +
@@ -179,8 +175,7 @@ theorem jacobiTheta₂_half_sub_four_term_norm_le_of_im_ge_one
   -- ‖term(k)‖ = r^{k(k+1)/2}, ‖term(-k)‖ = r^{k(k-1)/2}.
   -- (n+5)(n+4)/2 ≥ 10 + 5n: (n+5)(n+4)/2 - 10 - 5n = (n²-n)/2 ≥ 0.
   -- (n+5)(n+6)/2 ≥ (n+5)(n+4)/2 ≥ 10 + 5n.
-  have h_termwise : ∀ n : ℕ,
-      ‖jacobiTheta₂_term (((n + 5) : ℕ) : ℤ) (τ/2) τ +
+  have h_termwise : ∀ n : ℕ, ‖jacobiTheta₂_term (((n + 5) : ℕ) : ℤ) (τ/2) τ +
         jacobiTheta₂_term (-(((n + 5) : ℕ) : ℤ)) (τ/2) τ‖ ≤ 2 * (r^10 * (r^5)^n) := by
     intro n
     refine (norm_add_le _ _).trans ?_
@@ -203,8 +198,7 @@ theorem jacobiTheta₂_half_sub_four_term_norm_le_of_im_ge_one
           Real.pi * τ.im * (((n : ℝ) + 5) * ((n : ℝ) + 6)) :=
         mul_le_mul_of_nonneg_left h_ineq h_pi_tau_nn
       linarith
-    have h_neg_norm : ‖jacobiTheta₂_term (-(((n + 5) : ℕ) : ℤ)) (τ/2) τ‖ ≤
-        r^10 * (r^5)^n := by
+    have h_neg_norm : ‖jacobiTheta₂_term (-(((n + 5) : ℕ) : ℤ)) (τ/2) τ‖ ≤ r^10 * (r^5)^n := by
       rw [jacobiTheta₂_term_half_norm]
       have hN' : ((-(((n + 5) : ℕ) : ℤ) : ℤ) : ℝ) = -((n : ℝ) + 5) := by push_cast; ring
       rw [hN', h_bound_eq]
@@ -228,8 +222,7 @@ theorem jacobiTheta₂_half_sub_four_term_norm_le_of_im_ge_one
       summable_geometric_of_lt_one (by positivity) hr5_lt_one
     have : Summable (fun n : ℕ => r^10 * (r^5)^n) := h_geo.mul_left _
     exact this.mul_left _
-  have h_bound_tsum : ∑' n : ℕ, 2 * (r^10 * (r^5)^n) =
-      2 * r^10 * (1 - r^5)⁻¹ := by
+  have h_bound_tsum : ∑' n : ℕ, 2 * (r^10 * (r^5)^n) = 2 * r^10 * (1 - r^5)⁻¹ := by
     rw [tsum_mul_left, tsum_mul_left, tsum_geometric_of_lt_one (by positivity) hr5_lt_one]
     ring
   have h_norm_summable : Summable (fun n : ℕ =>
@@ -237,8 +230,7 @@ theorem jacobiTheta₂_half_sub_four_term_norm_le_of_im_ge_one
         jacobiTheta₂_term (-(((n + 5) : ℕ) : ℤ)) (τ/2) τ‖) :=
     h_bound_summable.of_nonneg_of_le (fun _ => norm_nonneg _) h_termwise
   have h_norm_tsum_le := norm_tsum_le_tsum_norm h_norm_summable
-  have h_tsum_le : (∑' n : ℕ,
-      ‖jacobiTheta₂_term (((n + 5) : ℕ) : ℤ) (τ/2) τ +
+  have h_tsum_le : (∑' n : ℕ, ‖jacobiTheta₂_term (((n + 5) : ℕ) : ℤ) (τ/2) τ +
         jacobiTheta₂_term (-(((n + 5) : ℕ) : ℤ)) (τ/2) τ‖) ≤
       2 * r^10 * (1 - r^5)⁻¹ := by
     rw [← h_bound_tsum]
