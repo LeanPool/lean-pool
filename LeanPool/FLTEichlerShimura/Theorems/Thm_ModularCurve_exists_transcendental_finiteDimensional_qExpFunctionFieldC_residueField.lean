@@ -298,6 +298,7 @@ theorem laurentBaseChange_le_adjoin_gensZ : FF ≤ adjoin L (gensZ L Γ) := by
       (Set.range (algebraMap ℚ (LaurentSeries ℚ)) ∪ intFormRatiosC ℚ Γ)).map (coeffEmb L) :=
     ⟨x, hx', rfl⟩
   rw [RingHom.map_field_closure] at hmap
+  rw [SetLike.mem_coe, ← IntermediateField.mem_toSubfield]
   refine (Subfield.closure_le.mpr ?_) hmap
   rintro _ ⟨z, hz | hz, rfl⟩
   · obtain ⟨c, rfl⟩ := hz

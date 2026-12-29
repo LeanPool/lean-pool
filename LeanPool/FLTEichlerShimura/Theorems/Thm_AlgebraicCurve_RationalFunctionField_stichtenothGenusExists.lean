@@ -156,14 +156,14 @@ def lSpaceShiftEquiv (D : Divisor K F) {g : F} (hg : g ≠ 0)
     · left; rw [hh0, zero_mul]
     · right; intro v
       rw [add_apply, hDg, v.ord_mul hh0 (inv_ne_zero hg), v.ord_inv]
-      have := (mem_lSpace_iff_ord.mp h.2).resolve_left hh0 v
+      have := (mem_lSpace_iff_ord.mp h.property).resolve_left hh0 v
       linarith⟩
   invFun k := ⟨(k : F) * g, by
     rw [mem_lSpace_iff_ord]
     rcases eq_or_ne (k : F) 0 with hk0 | hk0
     · left; rw [hk0, zero_mul]
     · right; intro v
-      have := (mem_lSpace_iff_ord.mp k.2).resolve_left hk0 v
+      have := (mem_lSpace_iff_ord.mp k.property).resolve_left hk0 v
       rw [add_apply, hDg] at this
       rw [v.ord_mul hk0 hg]
       linarith⟩
@@ -274,7 +274,7 @@ def adeleBddQuotSingleEquivResidueField (D : Divisor K F) (P : Place K F) :
       rw [P.adicValuation_eq_exp_neg_ord hg0, WithZero.exp_le_exp] at h
       linarith
   let ψ : adeleBdd D →ₗ[K] P.toValuationSubring :=
-    { toFun := fun α => ⟨t ^ (D P) * (α : Place K F → F) P, hmem _ α.2⟩
+    { toFun := fun α => ⟨t ^ (D P) * (α : Place K F → F) P, hmem _ α.property⟩
       map_add' := by
         intro α β; apply Subtype.ext
         simp only [Submodule.coe_add, Pi.add_apply]
@@ -295,16 +295,16 @@ def adeleBddQuotSingleEquivResidueField (D : Divisor K F) (P : Place K F) :
       IsLocalRing.ResidueField.algebraMap_eq]
   let φ : adeleBdd D →ₗ[K] P.ResidueField := res ∘ₗ ψ
   have hphi : ∀ α : adeleBdd D, φ α = 0 ↔
-      (⟨t ^ (D P) * (α : Place K F → F) P, hmem _ α.2⟩ : P.toValuationSubring)
+      (⟨t ^ (D P) * (α : Place K F → F) P, hmem _ α.property⟩ : P.toValuationSubring)
         ∈ IsLocalRing.maximalIdeal P.toValuationSubring := fun α => by
     rw [show φ α = IsLocalRing.residue P.toValuationSubring
-            ⟨t ^ (D P) * (α : Place K F → F) P, hmem _ α.2⟩ from hres (ψ α),
+            ⟨t ^ (D P) * (α : Place K F → F) P, hmem _ α.property⟩ from hres (ψ α),
       IsLocalRing.residue_eq_zero_iff]
   have hker : LinearMap.ker φ = (adeleBdd E).comap (adeleBdd D).subtype := by
     ext α
     simp only [LinearMap.mem_ker, Submodule.mem_comap, Submodule.coe_subtype]
     rw [hphi α, P.mk_mem_maximalIdeal_iff, mem_adeleBdd]
-    have hαD := α.2
+    have hαD := α.property
     constructor
     · rintro (h | h) v
       · have hα0 : (α : Place K F → F) P = 0 := by
@@ -342,7 +342,7 @@ def adeleBddQuotSingleEquivResidueField (D : Divisor K F) (P : Place K F) :
         · have hf0 : f ≠ 0 := by rw [hf]; exact mul_ne_zero hc0 (zpow_ne_zero _ ht0)
           rw [P.adicValuation_eq_exp_neg_ord hf0, WithZero.exp_le_exp]
           rw [hf, P.ord_mul hc0 (zpow_ne_zero _ ht0), P.ord_zpow, ht1, mul_one]
-          have hclnn := AlgebraicCurve.Place.ord_nonneg_of_mem P cl.2
+          have hclnn := AlgebraicCurve.Place.ord_nonneg_of_mem P cl.property
           linarith
       · rw [Pi.single_eq_of_ne hv, Valuation.map_zero]; exact zero_le
     refine ⟨⟨Pi.single P f, hαD⟩, ?_⟩
@@ -917,7 +917,7 @@ private theorem _root_.AlgebraicCurve.Place.mem_of_isIntegral {f : F}
     (hf : IsIntegral w.toValuationSubring f) :
     f ∈ w.toValuationSubring := by
   obtain ⟨y, hy⟩ := IsIntegrallyClosed.isIntegral_iff.mp hf
-  exact hy ▸ y.2
+  exact hy ▸ y.property
 
 private theorem _root_.AlgebraicCurve.Place.mem_of_isIntegral_of_algebraMap_mem {A : Type*}
     [CommRing A] [Algebra A F]

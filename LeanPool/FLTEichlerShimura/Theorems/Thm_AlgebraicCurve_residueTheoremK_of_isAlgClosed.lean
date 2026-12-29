@@ -2310,10 +2310,13 @@ theorem kwF4R1V386a_ramificationIdx_completion_eq
   have : IsLocalHom (algebraMap (w'.restrict E).adicCompletionIntegers
       w'.adicCompletionIntegers) :=
     kw_ffgc_isLocalHom_adicCompletionComapIntegers E w'
+  have hcomap : (maximalIdeal w'.adicCompletionIntegers).comap
+      (algebraMap (w'.restrict E).adicCompletionIntegers w'.adicCompletionIntegers)
+      = maximalIdeal (w'.restrict E).adicCompletionIntegers :=
+    ((IsLocalRing.local_hom_tfae (algebraMap (w'.restrict E).adicCompletionIntegers
+      w'.adicCompletionIntegers)).out 1 5).mp ‹IsLocalHom _›
   have : (maximalIdeal w'.adicCompletionIntegers).LiesOver
-      (maximalIdeal (w'.restrict E).adicCompletionIntegers) :=
-    ⟨(((IsLocalRing.local_hom_tfae (algebraMap (w'.restrict E).adicCompletionIntegers
-      w'.adicCompletionIntegers)).out 1 5).mp ‹IsLocalHom _›).symm⟩
+      (maximalIdeal (w'.restrict E).adicCompletionIntegers) := ⟨hcomap.symm⟩
   have hne : (maximalIdeal (w'.restrict E).adicCompletionIntegers).map
       (algebraMap (w'.restrict E).adicCompletionIntegers w'.adicCompletionIntegers) ≠ ⊥ := by
     rw [hmap, Ne, Ideal.span_singleton_eq_bot]
