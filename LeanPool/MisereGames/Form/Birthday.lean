@@ -71,7 +71,8 @@ theorem birthday_le_iff {x : G} {o : NatOrdinal} : birthday x ≤ o ↔
   simpa using lt_birthday_iff.not
 
 theorem birthday_eq_max (x : G) : birthday x =
-    max (⨆ y : moves .left x, succ (birthday y.1)) (⨆ y : moves .right x, succ (birthday y.1)) := by
+    max (⨆ y : moves .left x, succ (birthday y.val)) (⨆ y : moves .right x, succ
+        (birthday y.val)) := by
   apply eq_of_forall_lt_iff
   simp only [lt_birthday_iff, succ_eq_add_one, lt_sup_iff, NatOrdinal.lt_iSup_iff, lt_add_one_iff,
              Subtype.exists, exists_prop, implies_true]
@@ -148,7 +149,11 @@ theorem birthday_ofSets (s t : Set G) [Small.{u} s] [Small.{u} t] :
 @[simp]
 theorem birthday_ofSets_const (s : Set G) [Small.{u} s] :
     birthday !{fun _ ↦ s} = sSup (succ ∘ birthday '' s) := by
-  rw [ofSets_eq_ofSets_cases, birthday_ofSets]
+  rw [show !{fun _ ↦ s} = !{s | s} by
+    apply ofSets_inj'.2
+    funext p
+    cases p <;> rfl,
+    birthday_ofSets]
   exact max_eq_left le_rfl
 
 @[simp]
