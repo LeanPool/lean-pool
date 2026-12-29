@@ -498,7 +498,7 @@ private theorem permanentPermutationMonomial_pderiv
           MvPolynomial (Fin n × Fin n) ℂ)) =
       if σ a = b then
         ∏ i : {i : Fin n // i ≠ a},
-          (MvPolynomial.X (i.1, σ i.1) :
+          (MvPolynomial.X (i.val, σ i.val) :
             MvPolynomial (Fin n × Fin n) ℂ)
       else 0 := by
   classical
@@ -509,17 +509,17 @@ private theorem permanentPermutationMonomial_pderiv
   have hrest :
       MvPolynomial.pderiv (a, b)
         (∏ i : {i : Fin n // i ≠ a},
-          (MvPolynomial.X (i.1, σ i.1) :
+          (MvPolynomial.X (i.val, σ i.val) :
             MvPolynomial (Fin n × Fin n) ℂ)) = 0 := by
     apply MvPolynomial.pderiv_eq_zero_of_notMem_vars
     intro hmem
     have hsubset := MvPolynomial.vars_prod (s := Finset.univ)
       (fun i : {i : Fin n // i ≠ a} =>
-        (MvPolynomial.X (i.1, σ i.1) :
+        (MvPolynomial.X (i.val, σ i.val) :
           MvPolynomial (Fin n × Fin n) ℂ))
     have hbi := hsubset hmem
     obtain ⟨i, _, hi⟩ := Finset.mem_biUnion.mp hbi
-    have hpair : (a, b) = (i.1, σ i.1) := by
+    have hpair : (a, b) = (i.val, σ i.val) := by
       simpa only [ne_eq, Prod.mk.injEq, MvPolynomial.vars_X, Finset.mem_singleton] using hi
     exact i.property (congrArg Prod.fst hpair).symm
   by_cases hab : σ a = b
@@ -538,7 +538,7 @@ private theorem permanentPolynomial_pderiv_eq_sum
       ∑ σ : Equiv.Perm (Fin n),
         if σ a = b then
           ∏ i : {i : Fin n // i ≠ a},
-            (MvPolynomial.X (i.1, σ i.1) :
+            (MvPolynomial.X (i.val, σ i.val) :
               MvPolynomial (Fin n × Fin n) ℂ)
         else 0 := by
   classical
@@ -681,17 +681,17 @@ private theorem cyclicMatchingBlock_disjoint {n k : ℕ}
 private theorem cyclicMatchingBlock_fst_injective {n k : ℕ}
     (hk : 0 < k) (t : Fin n) (j : Fin (n / k)) :
     Function.Injective
-      (fun x : ↥(cyclicMatchingBlock hk t j) => x.1.1) := by
+      (fun x : ↥(cyclicMatchingBlock hk t j) => x.val.1) := by
   classical
   let : NeZero n :=
     ⟨Nat.ne_of_gt ((Nat.zero_le (t : ℕ)).trans_lt t.isLt)⟩
   intro x y hrow
-  change x.1.1 = y.1.1 at hrow
+  change x.val.1 = y.val.1 at hrow
   obtain ⟨r, _, hr⟩ := Finset.mem_image.mp x.property
   obtain ⟨r', _, hr'⟩ := Finset.mem_image.mp y.property
-  have hxgraph : x.1.2 = x.1.1 + t := by
+  have hxgraph : x.val.2 = x.val.1 + t := by
     rw [← hr]
-  have hygraph : y.1.2 = y.1.1 + t := by
+  have hygraph : y.val.2 = y.val.1 + t := by
     rw [← hr']
   apply Subtype.ext
   apply Prod.ext
@@ -701,19 +701,19 @@ private theorem cyclicMatchingBlock_fst_injective {n k : ℕ}
 private theorem cyclicMatchingBlock_snd_injective {n k : ℕ}
     (hk : 0 < k) (t : Fin n) (j : Fin (n / k)) :
     Function.Injective
-      (fun x : ↥(cyclicMatchingBlock hk t j) => x.1.2) := by
+      (fun x : ↥(cyclicMatchingBlock hk t j) => x.val.2) := by
   classical
   let : NeZero n :=
     ⟨Nat.ne_of_gt ((Nat.zero_le (t : ℕ)).trans_lt t.isLt)⟩
   intro x y hcol
-  change x.1.2 = y.1.2 at hcol
+  change x.val.2 = y.val.2 at hcol
   obtain ⟨r, _, hr⟩ := Finset.mem_image.mp x.property
   obtain ⟨r', _, hr'⟩ := Finset.mem_image.mp y.property
-  have hxgraph : x.1.2 = x.1.1 + t := by
+  have hxgraph : x.val.2 = x.val.1 + t := by
     rw [← hr]
-  have hygraph : y.1.2 = y.1.1 + t := by
+  have hygraph : y.val.2 = y.val.1 + t := by
     rw [← hr']
-  have hrow : x.1.1 = y.1.1 := by
+  have hrow : x.val.1 = y.val.1 := by
     apply add_right_cancel (b := t)
     rw [← hxgraph, ← hygraph]
     exact hcol
@@ -896,7 +896,8 @@ private theorem coefficientTranscendenceDegree_ge_of_algebraicIndependent
     simpa only [IntermediateField.coe_val, Function.comp_def] using hfrac
   change (Fintype.card ι : Cardinal) ≤
     Algebra.trdeg F (coefficientField p)
-  simpa only [Cardinal.mk_fintype, Cardinal.lift_natCast, ge_iff_le, Cardinal.nat_le_lift_iff] using
+  simpa only [Cardinal.mk_fintype, Cardinal.lift_natCast, ge_iff_le,
+      Cardinal.natCast_le_lift_iff] using
     hg.lift_cardinalMk_le_trdeg
 
 private theorem coefficientTranscendenceDegree_ge_square_of_algebraicIndependent
@@ -925,9 +926,9 @@ private noncomputable def evaluatedJacobianMinor [CommSemiring F]
 
 private theorem pderiv_bind₁_chain_rule [CommSemiring F] [Fintype ι]
     (g : ι → MvPolynomial κ F) (H : MvPolynomial ι F) (j : κ) :
-    MvPolynomial.pderiv j (MvPolynomial.bind₁ g H) =
+    MvPolynomial.pderiv j (MvPolynomial.aeval g H) =
       ∑ i : ι,
-        MvPolynomial.bind₁ g (MvPolynomial.pderiv i H) *
+        MvPolynomial.aeval g (MvPolynomial.pderiv i H) *
           MvPolynomial.pderiv j (g i) := by
   classical
   induction H using MvPolynomial.induction_on with
@@ -936,10 +937,10 @@ private theorem pderiv_bind₁_chain_rule [CommSemiring F] [Fintype ι]
              Finset.sum_const_zero]
   | add p q hp hq => simp only [map_add, hp, hq, add_mul, Finset.sum_add_distrib]
   | mul_X p i hp =>
-      rw [map_mul, MvPolynomial.bind₁_X_right,
+      rw [map_mul, MvPolynomial.aeval_X,
         MvPolynomial.pderiv_mul, hp]
       simp_rw [MvPolynomial.pderiv_mul, map_add, map_mul,
-        MvPolynomial.bind₁_X_right, MvPolynomial.pderiv_X,
+        MvPolynomial.aeval_X, MvPolynomial.pderiv_X,
         Pi.single_apply, add_mul]
       rw [Finset.sum_add_distrib]
       simp only [mul_comm, Finset.mul_sum, mul_assoc, MonoidWithZeroHom.map_ite_one_zero,
@@ -1034,14 +1035,14 @@ private theorem eq_C_of_forall_pderiv_eq_zero [Field F] [CharZero F]
       by_contra hnone
       apply hm
       ext i
-      simp only [Finsupp.zero_apply]
+      simp only [zero_apply]
       exact Classical.byContradiction (fun hi => hnone ⟨i, hi⟩)
     let m' : ι →₀ ℕ := m - Finsupp.single i 1
     have hcancel : m' + Finsupp.single i 1 = m := by
       exact Finsupp.sub_add_single_one_cancel hi
     have hder := congrArg (AddMonoidAlgebra.coeff · m') (hp i)
     rw [MvPolynomial.coeff_pderiv, hcancel] at hder
-    simp only [AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply] at hder
+    simp only [AddMonoidAlgebra.coeff_zero, FunLike.coe_zero, Pi.zero_apply] at hder
     have hcast : (↑(m' i) + 1 : F) ≠ 0 :=
       Nat.cast_add_one_ne_zero _
     have hcoeff : p.coeff m = 0 :=
@@ -2165,9 +2166,9 @@ private noncomputable def matchingVariableEquiv {n : ℕ} {Y : Type u}
 
 @[simp] private theorem matchingVariableEquiv_inr {n : ℕ} {Y : Type u}
     (d : Y ↪ Fin n × Fin n) (z : matchingOutside d) :
-    matchingVariableEquiv d (.inr z) = z.1 := by
+    matchingVariableEquiv d (.inr z) = z.val := by
   classical
-  change (Equiv.Set.sumCompl (Set.range d)) (.inr z) = z.1
+  change (Equiv.Set.sumCompl (Set.range d)) (.inr z) = z.val
   exact Equiv.Set.sumCompl_apply_inr (Set.range d) z
 
 private noncomputable def matchingMarkedPermanent {n : ℕ} {Y : Type u}
@@ -2185,7 +2186,7 @@ private noncomputable def matchingSquarefreeMonomial {Y : Type u}
     (S : Finset Y) (y : Y) :
     matchingSquarefreeMonomial S y = if y ∈ S then 1 else 0 := by
   classical
-  simp only [matchingSquarefreeMonomial, Finsupp.finsetSum_apply, Finsupp.single_apply,
+  simp only [matchingSquarefreeMonomial, sum_apply, Finsupp.single_apply,
     Finset.sum_ite_eq']
 
 private noncomputable def matchingPermutationExponent {n : ℕ} {Y : Type u}
@@ -2307,25 +2308,25 @@ private theorem matchingPermutationOutsideProduct_pderiv
     {n : ℕ} {Y : Type u} (d : Y ↪ Fin n × Fin n)
     (σ : Equiv.Perm (Fin n)) (z : matchingOutside d) :
     MvPolynomial.pderiv z (matchingPermutationOutsideProduct d σ) =
-      if σ z.1.1 = z.1.2 then
-        ∏ i : {i : Fin n // i ≠ z.1.1},
-          matchingPermutationOutsideFactor d σ i.1
+      if σ z.val.1 = z.val.2 then
+        ∏ i : {i : Fin n // i ≠ z.val.1},
+          matchingPermutationOutsideFactor d σ i.val
       else 0 := by
   classical
   change MvPolynomial.pderiv z
     (∏ i : Fin n, matchingPermutationOutsideFactor d σ i) = _
   rw [Fintype.prod_eq_mul_prod_subtype_ne
-    (matchingPermutationOutsideFactor d σ) z.1.1,
+    (matchingPermutationOutsideFactor d σ) z.val.1,
     MvPolynomial.pderiv_mul]
   have hrest :
       MvPolynomial.pderiv z
-        (∏ i : {i : Fin n // i ≠ z.1.1},
-          matchingPermutationOutsideFactor d σ i.1) = 0 := by
+        (∏ i : {i : Fin n // i ≠ z.val.1},
+          matchingPermutationOutsideFactor d σ i.val) = 0 := by
     apply MvPolynomial.pderiv_eq_zero_of_notMem_vars
     intro hmem
     have hsubset := MvPolynomial.vars_prod (s := Finset.univ)
-      (fun i : {i : Fin n // i ≠ z.1.1} =>
-        matchingPermutationOutsideFactor d σ i.1)
+      (fun i : {i : Fin n // i ≠ z.val.1} =>
+        matchingPermutationOutsideFactor d σ i.val)
     obtain ⟨i, _, hi⟩ := Finset.mem_biUnion.mp (hsubset hmem)
     unfold matchingPermutationOutsideFactor at hi
     split at hi
@@ -2333,18 +2334,18 @@ private theorem matchingPermutationOutsideProduct_pderiv
     · rename_i w hw
       have hzw : z = w := by
         simpa only [MvPolynomial.vars_X, Finset.mem_singleton] using hi
-      have hpair : (i.1, σ i.1) = z.1 := by
+      have hpair : (i.val, σ i.val) = z.val := by
         have heq := congrArg (matchingVariableEquiv d) hw
         simpa only [ne_eq, hzw, Equiv.apply_symm_apply, matchingVariableEquiv_inr] using heq
       exact i.property (congrArg Prod.fst hpair)
-  by_cases hz : σ z.1.1 = z.1.2
+  by_cases hz : σ z.val.1 = z.val.2
   · have hmarked :
-        (matchingVariableEquiv d).symm (z.1.1, σ z.1.1) =
+        (matchingVariableEquiv d).symm (z.val.1, σ z.val.1) =
           .inr z := by
         apply (matchingVariableEquiv d).injective
         simp only [hz, Prod.mk.eta, Equiv.apply_symm_apply, matchingVariableEquiv_inr]
     have hfactor :
-        matchingPermutationOutsideFactor d σ z.1.1 =
+        matchingPermutationOutsideFactor d σ z.val.1 =
           MvPolynomial.X z := by
       unfold matchingPermutationOutsideFactor
       rw [hmarked]
@@ -2353,14 +2354,14 @@ private theorem matchingPermutationOutsideProduct_pderiv
       ↓reduceIte]
   · have hfirst :
         MvPolynomial.pderiv z
-          (matchingPermutationOutsideFactor d σ z.1.1) = 0 := by
+          (matchingPermutationOutsideFactor d σ z.val.1) = 0 := by
         unfold matchingPermutationOutsideFactor
         split
         · simp only [Derivation.map_one_eq_zero]
         · rename_i w hw
           apply MvPolynomial.pderiv_X_of_ne
           intro hzw
-          have hpair : (z.1.1, σ z.1.1) = z.1 := by
+          have hpair : (z.val.1, σ z.val.1) = z.val := by
             have heq := congrArg (matchingVariableEquiv d) hw
             simpa only [Equiv.apply_symm_apply, hzw, matchingVariableEquiv_inr] using heq
           exact hz (congrArg Prod.snd hpair)
@@ -2376,10 +2377,10 @@ private theorem matchingMarkedPermanent_evaluated_coefficient_pderiv_eq_row_sum
           (coefficientPolynomial (matchingMarkedPermanent d) α)) =
       ∑ σ : Equiv.Perm (Fin n),
         if matchingPermutationExponent d σ = α ∧
-          σ z.1.1 = z.1.2 then
-          ∏ i : {i : Fin n // i ≠ z.1.1},
+          σ z.val.1 = z.val.2 then
+          ∏ i : {i : Fin n // i ≠ z.val.1},
             MvPolynomial.eval ξ
-              (matchingPermutationOutsideFactor d σ i.1)
+              (matchingPermutationOutsideFactor d σ i.val)
         else 0 := by
   classical
   rw [matchingMarkedPermanent_evaluated_coefficient_pderiv_eq_sum]
@@ -2422,8 +2423,8 @@ private noncomputable def matchingPermanentSpecialization
     {ell m : ℕ} (p q : Fin m → ℂ) :
     matchingOutside (matchingDiagonalEmbedding ell m) → ℂ :=
   fun z =>
-    match (matchingBlockIndexEquiv ell m).symm z.1.1,
-        (matchingBlockIndexEquiv ell m).symm z.1.2 with
+    match (matchingBlockIndexEquiv ell m).symm z.val.1,
+        (matchingBlockIndexEquiv ell m).symm z.val.2 with
     | .inl _, .inl _ => 0
     | .inl (.inl u), .inr b => p b ^ (2 ^ (u : ℕ))
     | .inl (.inr _), .inr _ => 1
@@ -2476,14 +2477,14 @@ private theorem matchingPermutationOutsideFactor_internal_product_zero
     (hσ : σ (matchingBlockIndexEquiv ell m (.inl y)) =
       matchingBlockIndexEquiv ell m (.inl y')) :
     (∏ i : {i : Fin ((ell + ell) + m) //
-        i ≠ (matchingExternalEntry ell m a b).1.1},
+        i ≠ (matchingExternalEntry ell m a b).val.1},
       MvPolynomial.eval (matchingPermanentSpecialization p q)
         (matchingPermutationOutsideFactor
-          (matchingDiagonalEmbedding ell m) σ i.1)) = 0 := by
+          (matchingDiagonalEmbedding ell m) σ i.val)) = 0 := by
   classical
   have hnot :
       matchingBlockIndexEquiv ell m (.inl y) ≠
-        (matchingExternalEntry ell m a b).1.1 := by
+        (matchingExternalEntry ell m a b).val.1 := by
     intro h
     have hsum :
         (Sum.inl y : (Fin ell ⊕ Fin ell) ⊕ Fin m) = .inr a := by
@@ -2494,7 +2495,7 @@ private theorem matchingPermutationOutsideFactor_internal_product_zero
       exact h
     cases hsum
   let i : {i : Fin ((ell + ell) + m) //
-      i ≠ (matchingExternalEntry ell m a b).1.1} :=
+      i ≠ (matchingExternalEntry ell m a b).val.1} :=
     ⟨matchingBlockIndexEquiv ell m (.inl y), hnot⟩
   apply Finset.prod_eq_zero (Finset.mem_univ i)
   exact matchingPermutationOutsideFactor_internal_offDiagonal_eval
@@ -2711,7 +2712,7 @@ private noncomputable def MatchingCrossData.assemble
 @[simp] private theorem MatchingCrossData.assemble_remainder
     {T A B : Type*} (c : MatchingCrossData T A B)
     (a : {a : A // a ∉ Set.range c.cols}) :
-    c.assemble (.inr a.1) = .inr (c.remainder a).1 := by
+    c.assemble (.inr a.val) = .inr (c.remainder a).val := by
   classical
   simp only [MatchingCrossData.assemble, Equiv.trans_apply,
     Equiv.sumCongr_apply, Equiv.coe_refl, Equiv.coe_trans, Sum.map_inr,
@@ -2757,31 +2758,31 @@ private noncomputable def matchingCrossRows {T A B : Type*}
   inj' := by
     intro x y h
     apply Sum.inl_injective
-    apply σ.1.injective
+    apply σ.val.injective
     calc
-      σ.1 (.inl x) = .inr (Classical.choose (σ.property x)) :=
+      σ.val (.inl x) = .inr (Classical.choose (σ.property x)) :=
         Classical.choose_spec (σ.property x)
       _ = .inr (Classical.choose (σ.property y)) :=
         congrArg Sum.inr h
-      _ = σ.1 (.inl y) :=
+      _ = σ.val (.inl y) :=
         (Classical.choose_spec (σ.property y)).symm
 
 private theorem matchingCrossRows_spec {T A B : Type*}
     (σ : MatchingCrossPermutation T A B) (t : T) :
-    σ.1 (.inl t) = .inr (matchingCrossRows σ t) :=
+    σ.val (.inl t) = .inr (matchingCrossRows σ t) :=
   Classical.choose_spec (σ.property t)
 
 private theorem matchingCrossCols_exists {T A B : Type*}
     (σ : MatchingCrossPermutation T A B) (t : T) :
-    ∃ a : A, σ.1.symm (.inl t) = .inr a := by
+    ∃ a : A, σ.val.symm (.inl t) = .inr a := by
   classical
-  cases h : σ.1.symm (.inl t) with
+  cases h : σ.val.symm (.inl t) with
   | inl u =>
       obtain ⟨b, hb⟩ := σ.property u
-      have hu : σ.1 (.inl u) = .inl t := by
+      have hu : σ.val (.inl u) = .inl t := by
         calc
-          σ.1 (.inl u) = σ.1 (σ.1.symm (.inl t)) := by rw [h]
-          _ = .inl t := σ.1.apply_symm_apply _
+          σ.val (.inl u) = σ.val (σ.val.symm (.inl t)) := by rw [h]
+          _ = .inl t := σ.val.apply_symm_apply _
       rw [hu] at hb
       cases hb
   | inr a => exact ⟨a, rfl⟩
@@ -2792,38 +2793,38 @@ private noncomputable def matchingCrossCols {T A B : Type*}
   inj' := by
     intro x y h
     apply Sum.inl_injective
-    apply σ.1.symm.injective
+    apply σ.val.symm.injective
     calc
-      σ.1.symm (.inl x) =
+      σ.val.symm (.inl x) =
         .inr (Classical.choose (matchingCrossCols_exists σ x)) :=
           Classical.choose_spec (matchingCrossCols_exists σ x)
       _ = .inr (Classical.choose (matchingCrossCols_exists σ y)) := by
         exact congrArg Sum.inr h
-      _ = σ.1.symm (.inl y) :=
+      _ = σ.val.symm (.inl y) :=
         (Classical.choose_spec (matchingCrossCols_exists σ y)).symm
 
 private theorem matchingCrossCols_spec {T A B : Type*}
     (σ : MatchingCrossPermutation T A B) (t : T) :
-    σ.1.symm (.inl t) = .inr (matchingCrossCols σ t) :=
+    σ.val.symm (.inl t) = .inr (matchingCrossCols σ t) :=
   Classical.choose_spec (matchingCrossCols_exists σ t)
 
 private theorem matchingCrossResidual_exists {T A B : Type*}
     (σ : MatchingCrossPermutation T A B)
     (a : {a : A // a ∉ Set.range (matchingCrossCols σ)}) :
     ∃ b : {b : B // b ∉ Set.range (matchingCrossRows σ)},
-      σ.1 (.inr a.1) = .inr b.1 := by
+      σ.val (.inr a.val) = .inr b.val := by
   classical
-  cases h : σ.1 (.inr a.1) with
+  cases h : σ.val (.inr a.val) with
   | inl t =>
-      have hsym := congrArg σ.1.symm h
-      rw [σ.1.symm_apply_apply, matchingCrossCols_spec] at hsym
-      have ha : a.1 = matchingCrossCols σ t :=
+      have hsym := congrArg σ.val.symm h
+      rw [σ.val.symm_apply_apply, matchingCrossCols_spec] at hsym
+      have ha : a.val = matchingCrossCols σ t :=
         Sum.inr_injective hsym
       exact False.elim (a.property ⟨t, ha.symm⟩)
   | inr b =>
       have hb : b ∉ Set.range (matchingCrossRows σ) := by
         rintro ⟨t, ht⟩
-        have hsame : σ.1 (.inr a.1) = σ.1 (.inl t) := by
+        have hsame : σ.val (.inr a.1) = σ.1 (.inl t) := by
           rw [h, matchingCrossRows_spec, ht]
         have hbad :
             (Sum.inr a.1 : T ⊕ A) = .inl t :=
