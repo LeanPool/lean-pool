@@ -1367,9 +1367,9 @@ private lemma existence_hBcand_exp : ∀ (C₁ : ℕ), (3 : ℕ) ≤ C₁ → �
         · exact hBase.1.2 t ht
         · exact hBase.2.2 t ht
       · intro z hinj hz m
-        let z_prev : Fin m.1 → (Fin (2 ^ cspL C₁ * r_star) → Fin (cspQ C₁)) :=
+        let z_prev : Fin m.val → (Fin (2 ^ cspL C₁ * r_star) → Fin (cspQ C₁)) :=
           fun t => z (t.castLE (Nat.le_of_lt m.isLt))
-        have hpool_prev : ∀ t : Fin m.1, z_prev t ∈ cspPoolCand C₁ r_star a b := by
+        have hpool_prev : ∀ t : Fin m.val, z_prev t ∈ cspPoolCand C₁ r_star a b := by
           intro t
           have hzt := hz (t.castLE (Nat.le_of_lt m.isLt))
           simp only [bicliqueWitnessList, Finset.mem_filter] at hzt
@@ -1390,7 +1390,7 @@ private lemma existence_hBcand_exp : ∀ (C₁ : ℕ), (3 : ℕ) ≤ C₁ → �
             rcases Finset.mem_image.mp himg with ⟨t, _, heq⟩
             have ht_eq := congr_arg Fin.val (hinj heq)
             exact absurd ht_eq (Nat.ne_of_lt t.isLt)
-        exact hQ_wit ω m.1 m.isLt z_prev hpool_prev (z m) hx_mem hzm.1.1 hzm.2
+        exact hQ_wit ω m.val m.isLt z_prev hpool_prev (z m) hx_mem hzm.1.1 hzm.2
     · intro m hm z_prev _ hpool
       exact hQ_step m hm z_prev hpool
   have hstep2 : ∑ ab ∈ BallPairs, ∑ ω : cspIota (2 ^ cspL C₁ * r_star) (cspQ C₁) → Bool,
