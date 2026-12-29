@@ -103,34 +103,34 @@ def canonicalCageWitnessToEquations
     (p : ℕ) [Fact p.Prime] (xi eta : ZMod p) :
     CageMiddleWitnessPair p .first .second xi eta →
       CageIncidenceEquationWitness p xi eta := fun z =>
-  { middle := z.1.1.u3
-    firstRoot := xi * z.1.1.u3 - 2 * z.1.1.u2
-    secondRoot := eta * z.1.1.u3 - 2 * z.1.2.u1
+  { middle := z.val.1.u3
+    firstRoot := xi * z.val.1.u3 - 2 * z.val.1.u2
+    secondRoot := eta * z.val.1.u3 - 2 * z.val.2.u1
     firstEquation := by
-      apply first_incidence_discriminant_equation xi z.1.1.u2 z.1.1.u3
-      have hxi : z.1.1.u1 = xi := by
-        simpa [normalizedFiberAt] using z.2.1.2
-      have hSurface : normalizedPolynomial z.1.1 = 0 := by
-        simpa [normalizedFiberAt, IsNormalizedMarkoff] using z.2.1.1
+      apply first_incidence_discriminant_equation xi z.val.1.u2 z.val.1.u3
+      have hxi : z.val.1.u1 = xi := by
+        simpa [normalizedFiberAt] using z.property.1.2
+      have hSurface : normalizedPolynomial z.val.1 = 0 := by
+        simpa [normalizedFiberAt, IsNormalizedMarkoff] using z.property.1.1
       calc
         normalizedPolynomial
-            (⟨xi, z.1.1.u2, z.1.1.u3⟩ : NormalizedPoint (ZMod p)) =
-            normalizedPolynomial z.1.1 := by
+            (⟨xi, z.val.1.u2, z.val.1.u3⟩ : NormalizedPoint (ZMod p)) =
+            normalizedPolynomial z.val.1 := by
               congr 1
               exact NormalizedPoint.ext hxi.symm rfl rfl
         _ = 0 := hSurface
     secondEquation := by
-      apply second_incidence_discriminant_equation z.1.2.u1 eta z.1.1.u3
-      have hSurface : normalizedPolynomial z.1.2 = 0 := by
-        simpa [normalizedFiberAt, IsNormalizedMarkoff] using z.2.2.1.1
-      have heta : z.1.2.u2 = eta := by
-        simpa [normalizedFiberAt] using z.2.2.1.2
-      have hmiddle : z.1.1.u3 = z.1.2.u3 := by
-        simpa [normalizedCoordinateAt, cageBridgeAxis, normalizedBridgeAxis] using z.2.2.2
+      apply second_incidence_discriminant_equation z.val.2.u1 eta z.val.1.u3
+      have hSurface : normalizedPolynomial z.val.2 = 0 := by
+        simpa [normalizedFiberAt, IsNormalizedMarkoff] using z.property.2.1.1
+      have heta : z.val.2.u2 = eta := by
+        simpa [normalizedFiberAt] using z.property.2.1.2
+      have hmiddle : z.val.1.u3 = z.val.2.u3 := by
+        simpa [normalizedCoordinateAt, cageBridgeAxis, normalizedBridgeAxis] using z.property.2.2
       calc
         normalizedPolynomial
-            (⟨z.1.2.u1, eta, z.1.1.u3⟩ : NormalizedPoint (ZMod p)) =
-            normalizedPolynomial z.1.2 := by
+            (⟨z.val.2.u1, eta, z.val.1.u3⟩ : NormalizedPoint (ZMod p)) =
+            normalizedPolynomial z.val.2 := by
               congr 1
               exact NormalizedPoint.ext rfl heta.symm hmiddle
         _ = 0 := hSurface }
@@ -171,12 +171,12 @@ def canonicalCageWitnessEquivIncidenceEquations
     have hpPrime : p.Prime := Fact.out
     have hTwo : (2 : ZMod p) ≠ 0 := two_ne_zero_zmod
       (lt_of_le_of_ne hpPrime.two_le (Ne.symm hpTwo))
-    have hxi : xi = z.1.1.u1 := by
-      simpa [normalizedFiberAt] using z.2.1.2.symm
-    have heta : eta = z.1.2.u2 := by
-      simpa [normalizedFiberAt] using z.2.2.1.2.symm
-    have hmiddle : z.1.1.u3 = z.1.2.u3 := by
-      simpa [normalizedCoordinateAt, cageBridgeAxis, normalizedBridgeAxis] using z.2.2.2
+    have hxi : xi = z.val.1.u1 := by
+      simpa [normalizedFiberAt] using z.property.1.2.symm
+    have heta : eta = z.val.2.u2 := by
+      simpa [normalizedFiberAt] using z.property.2.1.2.symm
+    have hmiddle : z.val.1.u3 = z.val.2.u3 := by
+      simpa [normalizedCoordinateAt, cageBridgeAxis, normalizedBridgeAxis] using z.property.2.2
     apply Subtype.ext
     apply Prod.ext <;> apply NormalizedPoint.ext <;>
       simp [canonicalCageWitnessToEquations,

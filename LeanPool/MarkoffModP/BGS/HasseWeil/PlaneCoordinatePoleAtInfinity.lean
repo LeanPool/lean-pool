@@ -137,11 +137,11 @@ theorem finiteExtensionPrincipalDivisor_algebraMap_X_inr_negative
     rw [ratFuncInfinityPlace_span_uniformizer]
     exact Ideal.mem_span_singleton_self pi
   have hpiP : algebraMap (RatFuncInfinityIntegers K)
-      (RatFuncInfinityIntegralClosure K L) pi ∈ P.1 := by
+      (RatFuncInfinityIntegralClosure K L) pi ∈ P.val := by
     have hover : (ratFuncInfinityPlace K).asIdeal = Ideal.comap
         (algebraMap (RatFuncInfinityIntegers K)
-          (RatFuncInfinityIntegralClosure K L)) P.1 := by
-      exact Ideal.over_def P.1 (ratFuncInfinityPlace K).asIdeal
+          (RatFuncInfinityIntegralClosure K L)) P.val := by
+      exact Ideal.over_def P.val (ratFuncInfinityPlace K).asIdeal
     exact Ideal.mem_comap.mp (hover ▸ hpiBase)
   have hpiLt : q.valuation L
       (algebraMap (RatFuncInfinityIntegers K)

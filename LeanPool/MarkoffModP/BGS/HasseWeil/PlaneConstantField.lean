@@ -172,7 +172,7 @@ private theorem finiteDimensional_finrank_of_adjoin_eq_top
     rw [← htop]
     infer_instance
   let : FiniteDimensional A L :=
-    IntermediateField.topEquiv.toLinearEquiv.finiteDimensional
+    (IntermediateField.topEquiv (F := A) (E := L)).toLinearEquiv.finiteDimensional
   refine ⟨inferInstance, ?_⟩
   calc
     Module.finrank A L = Module.finrank A (⊤ : IntermediateField A L) := by

@@ -354,9 +354,6 @@ private theorem exactConstantExtension_presented_totalDifferentMultiplicity_eq_f
   let : q.asIdeal.LiesOver P.asIdeal := ⟨by
     change P.asIdeal = q.asIdeal.comap (algebraMap R2 B)
     rfl⟩
-  have hDifferentBase :
-      differentIdeal C[X] R2 ≠ ⊥ :=
-    finiteExtensionFiniteDifferentIdeal_ne_bot C N
   calc
     multiplicity q.asIdeal
         (Ideal.map (algebraMap R2 B)
@@ -365,7 +362,7 @@ private theorem exactConstantExtension_presented_totalDifferentMultiplicity_eq_f
           multiplicity P.asIdeal (differentIdeal C[X] R2) :=
       multiplicity_map_eq_ramificationIdx_mul
         (R := R2) (S := B) P q
-          (differentIdeal C[X] R2) hDifferentBase
+          (differentIdeal C[X] R2)
     _ = multiplicity P.asIdeal (differentIdeal C[X] R2) := by
       have hRam : q.asIdeal.ramificationIdx R2 = 1 := by
         exact exactConstantExtensionPresentedFinitePlace_ramificationIdx_eq_one
@@ -495,33 +492,30 @@ private theorem exactConstantExtension_presented_totalDifferentMultiplicity_eq_i
       A (RatFunc C) N R2
   rw [exactConstantExtension_infinityDifferent_eq_map C S N hExact]
   let w := exactConstantExtensionUpstairsInfinityPlace
-    C S N hExact q.1 q.2
+    C S N hExact q.val q.property
   let wH := primeOverHeightOne (ratFuncInfinityPlace S) w
-  let P := exactConstantExtensionDownstairsInfinityPlace C S N q.1 q.2
+  let P := exactConstantExtensionDownstairsInfinityPlace C S N q.val q.property
   let pH := primeOverHeightOne (ratFuncInfinityPlace C) P
   let : wH.asIdeal.LiesOver pH.asIdeal := ⟨by
-    change P.1 = w.1.comap (algebraMap R2 B)
+    change P.val = w.val.comap (algebraMap R2 B)
     exact (exactConstantExtensionUpstairsInfinityPlace_under
       C S N hExact q).symm⟩
-  have hDifferentBase :
-      differentIdeal (RatFuncInfinityIntegers C) R2 ≠ ⊥ :=
-    different_ne_bot_of_fraction_fields A R2 (RatFunc C) N
   calc
-    multiplicity w.1
+    multiplicity w.val
         (Ideal.map (algebraMap R2 B)
           (differentIdeal (RatFuncInfinityIntegers C) R2)) =
-        w.1.ramificationIdx R2 *
+        w.val.ramificationIdx R2 *
           multiplicity pH.asIdeal
             (differentIdeal (RatFuncInfinityIntegers C) R2) := by
       exact multiplicity_map_eq_ramificationIdx_mul
         (R := R2) (S := B) pH wH
-          (differentIdeal (RatFuncInfinityIntegers C) R2) hDifferentBase
-    _ = multiplicity P.1
+          (differentIdeal (RatFuncInfinityIntegers C) R2)
+    _ = multiplicity P.val
           (differentIdeal (RatFuncInfinityIntegers C) R2) := by
-      change w.1.ramificationIdx R2 *
-          multiplicity P.1 (differentIdeal A R2) =
-        multiplicity P.1 (differentIdeal A R2)
-      have hRam : w.1.ramificationIdx R2 = 1 :=
+      change w.val.ramificationIdx R2 *
+          multiplicity P.val (differentIdeal A R2) =
+        multiplicity P.val (differentIdeal A R2)
+      have hRam : w.val.ramificationIdx R2 = 1 :=
         exactConstantExtensionPresentedInfinityPlace_ramificationIdx_eq_one
           C S N hExact q
       rw [hRam]

@@ -54,7 +54,7 @@ private theorem exists_nonconstant_coeff_of_nonzero_nonunit
     by_cases hm : m = 0
     · subst m
       simp
-    · simpa [MvPolynomial.coeff_C, Ne.symm hm] using h m hm
+    · simpa [MvPolynomial.coeff_C, hm] using h m hm
   have hc : g.coeff 0 ≠ 0 := by
     intro hc
     apply hg0

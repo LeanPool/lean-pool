@@ -139,11 +139,11 @@ def planeYUnShearSubstitution : Fin 2 → MvPolynomial (Fin 2) R :=
 
 /-- The algebra map substituting the sum of the two coordinates for the second coordinate. -/
 def planeYShearHom : MvPolynomial (Fin 2) R →ₐ[R] MvPolynomial (Fin 2) R :=
-  bind₁ (planeYShearSubstitution R)
+  aeval (planeYShearSubstitution R)
 
 /-- The algebra map undoing the shear of the second coordinate. -/
 def planeYUnShearHom : MvPolynomial (Fin 2) R →ₐ[R] MvPolynomial (Fin 2) R :=
-  bind₁ (planeYUnShearSubstitution R)
+  aeval (planeYUnShearSubstitution R)
 
 theorem planeYShearHom_comp_planeYUnShearHom :
     (planeYShearHom R).comp (planeYUnShearHom R) = AlgHom.id R _ := by
@@ -165,7 +165,7 @@ def planeYShearAlgEquiv :
     (planeYUnShearHom_comp_planeYShearHom R)
 
 @[simp] theorem planeYShearAlgEquiv_apply (f : MvPolynomial (Fin 2) R) :
-    planeYShearAlgEquiv R f = bind₁ (planeYShearSubstitution R) f := rfl
+    planeYShearAlgEquiv R f = aeval (planeYShearSubstitution R) f := rfl
 
 /-- The corresponding bijection of affine points. -/
 def planeYShearPointEquiv : R × R ≃ R × R where
@@ -178,9 +178,9 @@ theorem eval_planeYShearAlgEquiv
     (f : MvPolynomial (Fin 2) R) (z : R × R) :
     eval ![z.1, z.2] (planeYShearAlgEquiv R f) =
       eval ![(planeYShearPointEquiv R z).1, (planeYShearPointEquiv R z).2] f := by
-  change aeval ![z.1, z.2] (bind₁ (planeYShearSubstitution R) f) =
+  change aeval ![z.1, z.2] (aeval (planeYShearSubstitution R) f) =
     aeval ![z.1, z.1 + z.2] f
-  rw [aeval_bind₁]
+  rw [comp_aeval_apply]
   congr 1
   ext i
   fin_cases i <;> simp [planeYShearSubstitution]
@@ -201,8 +201,8 @@ theorem planeYShearAlgEquiv_irreducible_iff
 theorem pderiv_zero_planeYShearAlgEquiv (f : MvPolynomial (Fin 2) R) :
     pderiv 0 (planeYShearAlgEquiv R f) =
       planeYShearAlgEquiv R (pderiv 0 f + pderiv 1 f) := by
-  change pderiv 0 (bind₁ (planeYShearSubstitution R) f) =
-    bind₁ (planeYShearSubstitution R) (pderiv 0 f + pderiv 1 f)
+  change pderiv 0 (aeval (planeYShearSubstitution R) f) =
+    aeval (planeYShearSubstitution R) (pderiv 0 f + pderiv 1 f)
   induction f using MvPolynomial.induction_on with
   | C a => simp
   | add f g hf hg => simp [hf, hg, map_add]; abel
@@ -215,8 +215,8 @@ theorem pderiv_zero_planeYShearAlgEquiv (f : MvPolynomial (Fin 2) R) :
 theorem pderiv_one_planeYShearAlgEquiv (f : MvPolynomial (Fin 2) R) :
     pderiv 1 (planeYShearAlgEquiv R f) =
       planeYShearAlgEquiv R (pderiv 1 f) := by
-  change pderiv 1 (bind₁ (planeYShearSubstitution R) f) =
-    bind₁ (planeYShearSubstitution R) (pderiv 1 f)
+  change pderiv 1 (aeval (planeYShearSubstitution R) f) =
+    aeval (planeYShearSubstitution R) (pderiv 1 f)
   induction f using MvPolynomial.induction_on with
   | C a => simp
   | add f g hf hg => simp [hf, hg, map_add]
@@ -244,7 +244,7 @@ theorem planeYShearAlgEquiv_pderivs_ne_zero_of_zero_ne
 theorem map_planeYShearAlgEquiv {S : Type*} [CommRing S]
     (φ : R →+* S) (f : MvPolynomial (Fin 2) R) :
     map φ (planeYShearAlgEquiv R f) = planeYShearAlgEquiv S (map φ f) := by
-  rw [planeYShearAlgEquiv_apply, planeYShearAlgEquiv_apply, map_bind₁]
+  rw [planeYShearAlgEquiv_apply, planeYShearAlgEquiv_apply, map_aeval_eq_aeval_map_map]
   congr 1
   ext i
   fin_cases i <;> simp [planeYShearSubstitution]
@@ -265,11 +265,11 @@ def planeXUnShearSubstitution : Fin 2 → MvPolynomial (Fin 2) R :=
 
 /-- The algebra map shearing the first coordinate by the second. -/
 def planeXShearHom : MvPolynomial (Fin 2) R →ₐ[R] MvPolynomial (Fin 2) R :=
-  bind₁ (planeXShearSubstitution R)
+  aeval (planeXShearSubstitution R)
 
 /-- The algebra map undoing the shear of the first coordinate. -/
 def planeXUnShearHom : MvPolynomial (Fin 2) R →ₐ[R] MvPolynomial (Fin 2) R :=
-  bind₁ (planeXUnShearSubstitution R)
+  aeval (planeXUnShearSubstitution R)
 
 theorem planeXShearHom_comp_planeXUnShearHom :
     (planeXShearHom R).comp (planeXUnShearHom R) = AlgHom.id R _ := by
@@ -291,7 +291,7 @@ def planeXShearAlgEquiv :
     (planeXUnShearHom_comp_planeXShearHom R)
 
 @[simp] theorem planeXShearAlgEquiv_apply (f : MvPolynomial (Fin 2) R) :
-    planeXShearAlgEquiv R f = bind₁ (planeXShearSubstitution R) f := rfl
+    planeXShearAlgEquiv R f = aeval (planeXShearSubstitution R) f := rfl
 
 /-- The symmetric shear on affine points. -/
 def planeXShearPointEquiv : R × R ≃ R × R where
@@ -304,9 +304,9 @@ theorem eval_planeXShearAlgEquiv
     (f : MvPolynomial (Fin 2) R) (z : R × R) :
     eval ![z.1, z.2] (planeXShearAlgEquiv R f) =
       eval ![(planeXShearPointEquiv R z).1, (planeXShearPointEquiv R z).2] f := by
-  change aeval ![z.1, z.2] (bind₁ (planeXShearSubstitution R) f) =
+  change aeval ![z.1, z.2] (aeval (planeXShearSubstitution R) f) =
     aeval ![z.1 + z.2, z.2] f
-  rw [aeval_bind₁]
+  rw [comp_aeval_apply]
   congr 1
   ext i
   fin_cases i <;> simp [planeXShearSubstitution]
@@ -327,8 +327,8 @@ theorem planeXShearAlgEquiv_irreducible_iff
 theorem pderiv_zero_planeXShearAlgEquiv (f : MvPolynomial (Fin 2) R) :
     pderiv 0 (planeXShearAlgEquiv R f) =
       planeXShearAlgEquiv R (pderiv 0 f) := by
-  change pderiv 0 (bind₁ (planeXShearSubstitution R) f) =
-    bind₁ (planeXShearSubstitution R) (pderiv 0 f)
+  change pderiv 0 (aeval (planeXShearSubstitution R) f) =
+    aeval (planeXShearSubstitution R) (pderiv 0 f)
   induction f using MvPolynomial.induction_on with
   | C a => simp
   | add f g hf hg => simp [hf, hg, map_add]
@@ -339,8 +339,8 @@ theorem pderiv_zero_planeXShearAlgEquiv (f : MvPolynomial (Fin 2) R) :
 theorem pderiv_one_planeXShearAlgEquiv (f : MvPolynomial (Fin 2) R) :
     pderiv 1 (planeXShearAlgEquiv R f) =
       planeXShearAlgEquiv R (pderiv 0 f + pderiv 1 f) := by
-  change pderiv 1 (bind₁ (planeXShearSubstitution R) f) =
-    bind₁ (planeXShearSubstitution R) (pderiv 0 f + pderiv 1 f)
+  change pderiv 1 (aeval (planeXShearSubstitution R) f) =
+    aeval (planeXShearSubstitution R) (pderiv 0 f + pderiv 1 f)
   induction f using MvPolynomial.induction_on with
   | C a => simp
   | add f g hf hg => simp [hf, hg, map_add]; abel
@@ -367,7 +367,7 @@ theorem planeXShearAlgEquiv_pderivs_ne_zero_of_ne_zero
 theorem map_planeXShearAlgEquiv {S : Type*} [CommRing S]
     (φ : R →+* S) (f : MvPolynomial (Fin 2) R) :
     map φ (planeXShearAlgEquiv R f) = planeXShearAlgEquiv S (map φ f) := by
-  rw [planeXShearAlgEquiv_apply, planeXShearAlgEquiv_apply, map_bind₁]
+  rw [planeXShearAlgEquiv_apply, planeXShearAlgEquiv_apply, map_aeval_eq_aeval_map_map]
   congr 1
   ext i
   fin_cases i <;> simp [planeXShearSubstitution]

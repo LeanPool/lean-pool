@@ -67,9 +67,9 @@ theorem functionFieldNormalClosureConstantRestriction_apply
     (g : Gal(FunctionFieldNormalClosure K L/RatFunc K))
     (c : FunctionFieldNormalClosureConstantField K L) :
     functionFieldNormalClosureConstantRestriction K L g c =
-      ⟨g c.1, by
+      ⟨g c.val, by
         exact (map_mem_algebraicClosure_iff
-          (g.restrictScalars K).toAlgHom).mpr c.2⟩ := rfl
+          (g.restrictScalars K).toAlgHom).mpr c.property⟩ := rfl
 
 omit [Fintype K] [DecidableEq K] [DecidableEq (RatFunc K)]
   [FiniteDimensional (RatFunc K) L] in
@@ -78,7 +78,7 @@ constant. -/
 theorem mem_functionFieldNormalClosureConstantRestriction_ker_iff
     (g : Gal(FunctionFieldNormalClosure K L/RatFunc K)) :
     g ∈ (functionFieldNormalClosureConstantRestriction K L).ker ↔
-      ∀ c : FunctionFieldNormalClosureConstantField K L, g c.1 = c.1 := by
+      ∀ c : FunctionFieldNormalClosureConstantField K L, g c.val = c.val := by
   rw [MonoidHom.mem_ker]
   constructor
   · intro hg c
@@ -116,19 +116,19 @@ theorem functionFieldNormalClosureConstantRestriction_surjective [Finite K] :
         hfixed ▸ IntermediateField.fixingSubgroup_bot
   refine eq_bot_iff.mpr ?_
   intro c hc
-  have hcFixed : ∀ g : Gal(N / (RatFunc K)), g c.1 = c.1 := by
+  have hcFixed : ∀ g : Gal(N / (RatFunc K)), g c.val = c.val := by
     intro g
     have hcg := (IntermediateField.mem_fixedField_iff
       (H := rho.range) c).mp hc (rho g) ⟨g, rfl⟩
     exact congrArg Subtype.val hcg
   obtain ⟨r, hr⟩ :=
-    (IsGalois.mem_range_algebraMap_iff_fixed c.1).mpr hcFixed
+    (IsGalois.mem_range_algebraMap_iff_fixed c.val).mpr hcFixed
   have hrIntegral : IsIntegral K r := by
     apply (isIntegral_algHom_iff
       (IsScalarTower.toAlgHom K (RatFunc K) N)
       (algebraMap (RatFunc K) N).injective).mp
-    have hcIntegral : IsIntegral K c.1 :=
-      (mem_algebraicClosure_iff.mp c.2).isIntegral
+    have hcIntegral : IsIntegral K c.val :=
+      (mem_algebraicClosure_iff.mp c.property).isIntegral
     rw [IsScalarTower.toAlgHom_apply, hr]
     exact hcIntegral
   have hrBot : r ∈ (⊥ : IntermediateField K (RatFunc K)) := by
@@ -138,7 +138,7 @@ theorem functionFieldNormalClosureConstantRestriction_surjective [Finite K] :
   apply IntermediateField.mem_bot.mpr
   refine ⟨k, ?_⟩
   apply Subtype.ext
-  change algebraMap K N k = c.1
+  change algebraMap K N k = c.val
   rw [← hr, ← hk]
   rfl
 

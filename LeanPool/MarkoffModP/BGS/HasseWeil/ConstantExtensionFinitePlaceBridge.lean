@@ -290,8 +290,7 @@ theorem exactConstantExtensionFinitePlace_degree_eq_div_gcd
     (show p.IsMaximal from inferInstance)
   let e₂ := exactConstantExtensionNormalizationAlgEquiv C S N hExact
   let e₂S : A ≃ₐ[S] RatFuncFiniteIntegralClosure S T :=
-    { e₂.toRingEquiv with
-      commutes' := fun s => by
+    AlgEquiv.ofCommutes e₂.toRingEquiv fun s => by
         change e₂ (s ⊗ₜ[C] (1 : integralClosure C[X] N)) =
           algebraMap S[X] (RatFuncFiniteIntegralClosure S T) (Polynomial.C s)
         rw [← e₂.commutes (Polynomial.C s)]
@@ -300,7 +299,7 @@ theorem exactConstantExtensionFinitePlace_degree_eq_div_gcd
           Polynomial.aeval
             (polynomialTensorCancelEvaluationPoint C S
               (integralClosure C[X] N)) (Polynomial.C s)
-        simp }
+        simp
   have hTensorToUpstairs :
       Module.finrank S qTensor.asIdeal.ResidueField =
         Module.finrank S q.asIdeal.ResidueField := by

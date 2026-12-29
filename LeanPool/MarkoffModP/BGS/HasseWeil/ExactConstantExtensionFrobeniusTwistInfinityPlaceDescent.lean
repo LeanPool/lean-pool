@@ -54,22 +54,22 @@ theorem rationalInfinityPlace_fiber_card_eq_one_of_finrank_dvd_degree
     (hdegree : ∀ Q : FiniteExtensionInfinityPlace K T,
       Module.finrank M T ∣ finiteExtensionPlaceDegree K T (.inr Q))
     (P : FiniteExtensionRationalInfinityPlace K M) :
-    Fintype.card (InfinityPlaceUnderFiber K M T P.1) = 1 := by
-  obtain ⟨Q, hQ⟩ := infinityPlaceUnder_surjective K M T P.1
-  let Q₀ : InfinityPlaceUnderFiber K M T P.1 := ⟨Q, hQ⟩
+    Fintype.card (InfinityPlaceUnderFiber K M T P.val) = 1 := by
+  obtain ⟨Q, hQ⟩ := infinityPlaceUnder_surjective K M T P.val
+  let Q₀ : InfinityPlaceUnderFiber K M T P.val := ⟨Q, hQ⟩
   have hplaceDegree :=
     finiteExtensionPlaceDegree_inr_eq_mul_relativeInertiaDeg K M T Q
   have hrelative : infinityPlaceRelativeInertiaDeg K M T Q =
       finiteExtensionPlaceDegree K T (.inr Q) := by
     rw [hQ] at hplaceDegree
-    simpa [P.2] using hplaceDegree.symm
+    simpa [P.property] using hplaceDegree.symm
   have hm_dvd_f : Module.finrank M T ∣
       infinityPlaceRelativeInertiaDeg K M T Q := by
     rw [hrelative]
     exact hdegree Q
   have hfiber :=
     infinityPlaceUnderFiber_card_mul_ramificationIdx_mul_inertiaDeg_eq_field_finrank
-      K M T P.1 Q₀
+      K M T P.val Q₀
   dsimp [Q₀] at hfiber
   have hf_dvd_m : infinityPlaceRelativeInertiaDeg K M T Q ∣
       Module.finrank M T := by
@@ -79,7 +79,7 @@ theorem rationalInfinityPlace_fiber_card_eq_one_of_finrank_dvd_degree
       Module.finrank M T := Nat.dvd_antisymm hf_dvd_m hm_dvd_f
   have hmpos : 0 < Module.finrank M T := Module.finrank_pos
   have hproduct :
-      Fintype.card (InfinityPlaceUnderFiber K M T P.1) *
+      Fintype.card (InfinityPlaceUnderFiber K M T P.val) *
           infinityPlaceRelativeRamificationIdx K M T Q = 1 := by
     apply Nat.eq_of_mul_eq_mul_right hmpos
     simpa [Nat.mul_assoc, hf] using hfiber
@@ -93,17 +93,17 @@ theorem infinityPlaceGalSmul_eq_self_over_rationalInfinityPlace_of_finrank_dvd_d
       Module.finrank M T ∣ finiteExtensionPlaceDegree K T (.inr Q))
     (P : FiniteExtensionRationalInfinityPlace K M)
     (Q : FiniteExtensionInfinityPlace K T)
-    (hQ : infinityPlaceUnder K M T Q = P.1)
+    (hQ : infinityPlaceUnder K M T Q = P.val)
     (sigma : T ≃ₐ[M] T) :
     infinityPlaceGalSmul K M T sigma Q = Q := by
   let := infinityIntegralClosureGalAction K M T
-  let := infinityPlaceUnderFiberGalAction K M T P.1
+  let := infinityPlaceUnderFiberGalAction K M T P.val
   have hcard :=
     rationalInfinityPlace_fiber_card_eq_one_of_finrank_dvd_degree
       K M T hdegree P
   obtain ⟨Q₀, hQ₀⟩ := Fintype.card_eq_one_iff.mp hcard
-  let x : InfinityPlaceUnderFiber K M T P.1 := ⟨Q, hQ⟩
-  let y : InfinityPlaceUnderFiber K M T P.1 :=
+  let x : InfinityPlaceUnderFiber K M T P.val := ⟨Q, hQ⟩
+  let y : InfinityPlaceUnderFiber K M T P.val :=
     ⟨infinityPlaceGalSmul K M T sigma Q, by
       rw [infinityPlaceUnder_infinityPlaceGalSmul, hQ]⟩
   have hxy : x = y := (hQ₀ x).trans (hQ₀ y).symm
@@ -112,7 +112,7 @@ theorem infinityPlaceGalSmul_eq_self_over_rationalInfinityPlace_of_finrank_dvd_d
 /-- A rational infinity place together with its top infinity-place lift. -/
 abbrev RationalInfinityPlaceLift :=
   Σ P : FiniteExtensionRationalInfinityPlace K M,
-    InfinityPlaceUnderFiber K M T P.1
+    InfinityPlaceUnderFiber K M T P.val
 
 /-- Projection from rational infinity-place lifts is an equivalence when
 every top degree is divisible by the relative degree. -/
@@ -134,7 +134,7 @@ noncomputable def rationalInfinityPlaceEquivLift
     exact Sigma.ext rfl <| heq_of_eq <|
       (hQ₀ Q).trans (hQ₀ Q').symm
   · intro P
-    obtain ⟨Q, hQ⟩ := infinityPlaceUnder_surjective K M T P.1
+    obtain ⟨Q, hQ⟩ := infinityPlaceUnder_surjective K M T P.val
     exact ⟨⟨P, Q, hQ⟩, rfl⟩
 
 /-- Every lift of a rational infinity place is fixed by every relative
@@ -143,9 +143,9 @@ theorem rationalInfinityPlaceLift_fixed
     (hdegree : ∀ Q : FiniteExtensionInfinityPlace K T,
       Module.finrank M T ∣ finiteExtensionPlaceDegree K T (.inr Q))
     (sigma : T ≃ₐ[M] T) (x : RationalInfinityPlaceLift K M T) :
-    infinityPlaceGalSmul K M T sigma x.2.1 = x.2.1 :=
+    infinityPlaceGalSmul K M T sigma x.2.val = x.2.val :=
   infinityPlaceGalSmul_eq_self_over_rationalInfinityPlace_of_finrank_dvd_degree
-    K M T hdegree x.1 x.2.1 x.2.2 sigma
+    K M T hdegree x.1 x.2.val x.2.property sigma
 
 /-- If a generator fixes a top infinity place, then generation,
 unramifiedness, and maximal top degree force its restriction to have degree
@@ -215,22 +215,22 @@ theorem rationalInfinityPlace_lift_degree_eq_finrank_of_finrank_dvd_degree
       Module.finrank M T ∣ finiteExtensionPlaceDegree K T (.inr Q))
     (P : FiniteExtensionRationalInfinityPlace K M)
     (Q : FiniteExtensionInfinityPlace K T)
-    (hQ : infinityPlaceUnder K M T Q = P.1) :
+    (hQ : infinityPlaceUnder K M T Q = P.val) :
     finiteExtensionPlaceDegree K T (.inr Q) = Module.finrank M T := by
-  let Q₀ : InfinityPlaceUnderFiber K M T P.1 := ⟨Q, hQ⟩
+  let Q₀ : InfinityPlaceUnderFiber K M T P.val := ⟨Q, hQ⟩
   have htower :=
     finiteExtensionPlaceDegree_inr_eq_mul_relativeInertiaDeg K M T Q
   have hrelative : infinityPlaceRelativeInertiaDeg K M T Q =
       finiteExtensionPlaceDegree K T (.inr Q) := by
     rw [hQ] at htower
-    simpa only [P.2, one_mul] using htower.symm
+    simpa only [P.property, one_mul] using htower.symm
   have hm_dvd_f : Module.finrank M T ∣
       infinityPlaceRelativeInertiaDeg K M T Q := by
     rw [hrelative]
     exact hdegree Q
   have hfundamental :=
     infinityPlaceUnderFiber_card_mul_ramificationIdx_mul_inertiaDeg_eq_field_finrank
-      K M T P.1 Q₀
+      K M T P.val Q₀
   dsimp [Q₀] at hfundamental
   have hf_dvd_m : infinityPlaceRelativeInertiaDeg K M T Q ∣
       Module.finrank M T := by
@@ -256,14 +256,14 @@ noncomputable def rationalInfinityPlaceEquivGeneratorFixedPlace
   refine
     { toFun := fun P => by
         let x := e P
-        exact ⟨x.2.1,
+        exact ⟨x.2.val,
           rationalInfinityPlace_lift_degree_eq_finrank_of_finrank_dvd_degree
-            K M T hdegree x.1 x.2.1 x.2.2,
+            K M T hdegree x.1 x.2.val x.2.property,
           rationalInfinityPlaceLift_fixed K M T hdegree sigma x⟩
       invFun := fun Q =>
-        ⟨infinityPlaceUnder K M T Q.1,
+        ⟨infinityPlaceUnder K M T Q.val,
           infinityPlaceUnder_degree_eq_one_of_generator_fixed K M T sigma
-            hgen Q.1 Q.2.2 (hunramified Q.1) Q.2.1⟩
+            hgen Q.val Q.property.2 (hunramified Q.val) Q.property.1⟩
       left_inv := ?_
       right_inv := ?_ }
   · intro P
@@ -272,26 +272,26 @@ noncomputable def rationalInfinityPlaceEquivGeneratorFixedPlace
     have hx1 : x.1 = P := by
       change e.symm (e P) = P
       exact e.symm_apply_apply P
-    exact x.2.2.trans (congrArg Subtype.val hx1)
+    exact x.2.property.trans (congrArg Subtype.val hx1)
   · intro Q
     apply Subtype.ext
     let P : FiniteExtensionRationalInfinityPlace K M :=
-      ⟨infinityPlaceUnder K M T Q.1,
+      ⟨infinityPlaceUnder K M T Q.val,
         infinityPlaceUnder_degree_eq_one_of_generator_fixed K M T sigma
-          hgen Q.1 Q.2.2 (hunramified Q.1) Q.2.1⟩
+          hgen Q.val Q.property.2 (hunramified Q.val) Q.property.1⟩
     let x := e P
     have hx1 : x.1 = P := by
       change e.symm (e P) = P
       exact e.symm_apply_apply P
-    let xFiber : InfinityPlaceUnderFiber K M T P.1 :=
-      ⟨x.2.1, x.2.2.trans (congrArg Subtype.val hx1)⟩
-    let qFiber : InfinityPlaceUnderFiber K M T P.1 := ⟨Q.1, rfl⟩
+    let xFiber : InfinityPlaceUnderFiber K M T P.val :=
+      ⟨x.2.val, x.2.property.trans (congrArg Subtype.val hx1)⟩
+    let qFiber : InfinityPlaceUnderFiber K M T P.val := ⟨Q.val, rfl⟩
     have hcard :=
       rationalInfinityPlace_fiber_card_eq_one_of_finrank_dvd_degree
         K M T hdegree P
     obtain ⟨z, hz⟩ := Fintype.card_eq_one_iff.mp hcard
     have hxy : xFiber = qFiber := (hz xFiber).trans (hz qFiber).symm
-    change x.2.1 = Q.1
+    change x.2.val = Q.val
     exact congrArg Subtype.val hxy
 
 /-- Relative automorphisms over two intermediate fields induce the same
@@ -435,7 +435,7 @@ theorem infinityPlaceGalSmul_eq_of_apply_eq
       _ = x := g₁.apply_symm_apply x
       _ = g₂ (g₂⁻¹ x) := (g₂.apply_symm_apply x).symm
   apply Subtype.ext
-  change g₁ • Q.1 = g₂ • Q.1
+  change g₁ • Q.val = g₂ • Q.val
   ext x
   rw [Ideal.mem_pointwise_smul_iff_inv_smul_mem,
     Ideal.mem_pointwise_smul_iff_inv_smul_mem,
@@ -695,16 +695,16 @@ theorem frobeniusTwistField_infinityPlace_ramificationIdx_eq_one
         C (RatFunc C) N S g
       let e := IntermediateField.subgroupEquivAlgEquiv H
       let h : H := e.symm tau
-      have he_apply (z : H) (x : T) : e z x = z.1 x := by
-        change z.1.toEquiv x = z.1 x
+      have he_apply (z : H) (x : T) : e z x = z.val x := by
+        change z.val.toEquiv x = z.val x
         rfl
-      have htau_apply (x : T) : tau x = h.1 x := by
+      have htau_apply (x : T) : tau x = h.val x := by
         calc
           tau x = e h x := by
             exact congrArg (fun z : T ≃ₐ[F] T => z x)
               (e.apply_symm_apply tau).symm
-          _ = h.1 x := he_apply h x
-      obtain ⟨k, hk⟩ := Subgroup.mem_zpowers_iff.mp h.2
+          _ = h.val x := he_apply h x
+      obtain ⟨k, hk⟩ := Subgroup.mem_zpowers_iff.mp h.property
       let frob := FiniteField.frobeniusAlgEquivOfAlgebraic C S
       have hfrob_apply (s : S) : (frob ^ k) s = s := by
         let a : A := algebraMap S A s
@@ -715,8 +715,8 @@ theorem frobeniusTwistField_infinityPlace_ramificationIdx_eq_one
               change algebraMap A T ((galRestrict AF F T A tau) a) =
                 tau (algebraMap A T a)
               exact algebraMap_galRestrict_apply AF tau a
-            _ = h.1 (a : T) := htau_apply (a : T)
-            _ = h.1 (Algebra.TensorProduct.includeLeft
+            _ = h.val (a : T) := htau_apply (a : T)
+            _ = h.val (Algebra.TensorProduct.includeLeft
                 (R := C) (S := C) (A := S) (B := N) s) := by
               rfl
             _ = (sigma ^ k) (Algebra.TensorProduct.includeLeft
@@ -733,8 +733,8 @@ theorem frobeniusTwistField_infinityPlace_ramificationIdx_eq_one
                 C N S hExact g k s
             _ = ((algebraMap S A ((frob ^ k) s) : A) : T) := by
               rfl
-        have hmem : tau • a - a ∈ Q.1 := htau a
-        have hmem' : algebraMap S A ((frob ^ k) s - s) ∈ Q.1 := by
+        have hmem : tau • a - a ∈ Q.val := htau a
+        have hmem' : algebraMap S A ((frob ^ k) s - s) ∈ Q.val := by
           have heq : algebraMap S A ((frob ^ k) s - s) = tau • a - a := by
             calc
               algebraMap S A ((frob ^ k) s - s) =
@@ -743,10 +743,10 @@ theorem frobeniusTwistField_infinityPlace_ramificationIdx_eq_one
               _ = algebraMap S A ((frob ^ k) s) - a := rfl
               _ = tau • a - a := congrArg (fun z : A => z - a) haction.symm
           exact heq.symm ▸ hmem
-        let J : Ideal S := Q.1.comap (algebraMap S A)
+        let J : Ideal S := Q.val.comap (algebraMap S A)
         have hmemJ : (frob ^ k) s - s ∈ J := hmem'
         have hJne : J ≠ ⊤ := by
-          exact Ideal.comap_ne_top (algebraMap S A) Q.2.1.ne_top
+          exact Ideal.comap_ne_top (algebraMap S A) Q.property.1.ne_top
         have hJ : J = ⊥ := (Ideal.eq_bot_or_top J).resolve_right hJne
         have hs : (frob ^ k) s - s = 0 := by
           rw [hJ] at hmemJ
@@ -763,9 +763,9 @@ theorem frobeniusTwistField_infinityPlace_ramificationIdx_eq_one
           orderOf_exactConstantExtensionFrobeniusTwist
             C (RatFunc C) N S hExact g hdiv]
         exact hkdiv
-      have hambient : (h.1 : T ≃ₐ[RatFunc C] T) = 1 := by
+      have hambient : (h.val : T ≃ₐ[RatFunc C] T) = 1 := by
         calc
-          (h.1 : T ≃ₐ[RatFunc C] T) = sigma ^ k := hk.symm
+          (h.val : T ≃ₐ[RatFunc C] T) = sigma ^ k := hk.symm
           _ = 1 := hsigma
       have hh : h = 1 := Subtype.ext hambient
       exact (e.apply_symm_apply tau).symm.trans

@@ -99,13 +99,13 @@ theorem rationalInfinityPlace_card_le_finrank :
       Nat.card_eq_fintype_card
     _ = ∑ P : FiniteExtensionInfinityPlace S L, 1 := by simp
     _ ≤ ∑ P : FiniteExtensionInfinityPlace S L,
-        P.1.ramificationIdx (RatFuncInfinityIntegers S) *
-          P.1.inertiaDeg (RatFuncInfinityIntegers S) := by
+        P.val.ramificationIdx (RatFuncInfinityIntegers S) *
+          P.val.inertiaDeg (RatFuncInfinityIntegers S) := by
       apply Finset.sum_le_sum
       intro P _
       exact Right.one_le_mul
-        (P.1.ramificationIdx_pos (RatFuncInfinityIntegers S))
-        (Ideal.inertiaDeg_pos P.1 (RatFuncInfinityIntegers S))
+        (P.val.ramificationIdx_pos (RatFuncInfinityIntegers S))
+        (Ideal.inertiaDeg_pos P.val (RatFuncInfinityIntegers S))
     _ = Module.finrank (RatFunc S) L :=
       finiteExtensionInfinity_sum_ramification_inertia_eq_finrank S L
 
@@ -123,7 +123,7 @@ theorem finiteExtensionRationalPlaceCount_le_squareFieldStepanov_of_finitePlaceR
     (hconstants : algebraicClosure S L = ⊥)
     (hriemann : ∀ (Q : FiniteExtensionRationalFinitePlace S L) N,
       N + 1 ≤ Module.finrank S
-        (finiteExtensionOnePointRiemannSpace S L (.inl Q.1) N) + g)
+        (finiteExtensionOnePointRiemannSpace S L (.inl Q.val) N) + g)
     (hlarge : (g + 1) * (g + 2) ≤ Fintype.card K) :
     finiteExtensionRationalPlaceCount S L ≤
       Fintype.card S + (2 * g + 1) * Fintype.card K +
@@ -145,16 +145,16 @@ theorem finiteExtensionRationalPlaceCount_le_squareFieldStepanov_of_finitePlaceR
       Nonempty (FiniteExtensionRationalFinitePlace S L)
   · let Q0 : FiniteExtensionRationalFinitePlace S L :=
       Classical.choice hnonempty
-    let P : FiniteExtensionPlace S L := .inl Q0.1
-    have hdegreeP : finiteExtensionPlaceDegree S L P = 1 := Q0.2
+    let P : FiniteExtensionPlace S L := .inl Q0.val
+    have hdegreeP : finiteExtensionPlaceDegree S L P = 1 := Q0.property
     obtain ⟨u, du, v, dv, c, hu, hv, _hc, hsecond, hfirst⟩ :=
       exists_squareField_onePointStepanovAuxiliary_of_degree_one
         K S L P g hconstants hdegreeP (hriemann Q0) hlarge
     let p : FiniteExtensionRationalFinitePlace S L → Prop := fun Q =>
-      (Sum.inl Q.1 : FiniteExtensionPlace S L) = P
+      (Sum.inl Q.val : FiniteExtensionPlace S L) = P
     let Away := {Q : FiniteExtensionRationalFinitePlace S L // ¬ p Q}
     let : Fintype Away := Fintype.ofFinite _
-    let place : Away → FiniteExtensionFinitePlace S L := fun Q => Q.1.1
+    let place : Away → FiniteExtensionFinitePlace S L := fun Q => Q.val.val
     have hplaceInjective : Function.Injective place := by
       intro Q R hQR
       apply Subtype.ext
@@ -163,12 +163,12 @@ theorem finiteExtensionRationalPlaceCount_le_squareFieldStepanov_of_finitePlaceR
     have haway : ∀ Q : Away,
         (Sum.inl (place Q) : FiniteExtensionPlace S L) ≠ P := by
       intro Q
-      exact Q.2
+      exact Q.property
     have hsquare : ∀ (Q : Away) (z : (place Q).asIdeal.ResidueField),
         z ^ (Fintype.card K) ^ 2 = z := by
       intro Q
       exact finiteExtensionFinitePlace_residue_squareFrobenius_of_degree_one
-        K S L hcard (place Q) Q.1.2
+        K S L hcard (place Q) Q.val.property
     have hAway : Nat.card Away ≤ ell + s * m := by
       have h := Fintype.card_le_of_squareFieldStepanovAuxiliary
         K S L P ell m u du v dv c hu hv hdegreeP place
@@ -180,7 +180,7 @@ theorem finiteExtensionRationalPlaceCount_le_squareFieldStepanov_of_finitePlaceR
       intro Q R
       apply Subtype.ext
       apply Subtype.ext
-      exact Sum.inl.inj (Q.2.trans R.2.symm)
+      exact Sum.inl.inj (Q.property.trans R.property.symm)
     have hpCard : Nat.card
         {Q : FiniteExtensionRationalFinitePlace S L // p Q} ≤ 1 := by
       let := hpSubsingleton
@@ -238,7 +238,7 @@ theorem finiteExtensionRationalPlaceCount_le_squareFieldStepanov
   apply finiteExtensionRationalPlaceCount_le_squareFieldStepanov_of_finitePlaceRiemann
     K S L g hcard hconstants _ hlarge
   intro Q N
-  exact hriemann (.inl Q.1) Q.2 N
+  exact hriemann (.inl Q.val) Q.property N
 
 end
 

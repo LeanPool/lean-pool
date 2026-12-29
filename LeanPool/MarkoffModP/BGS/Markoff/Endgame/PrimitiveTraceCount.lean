@@ -72,9 +72,10 @@ def splitTraceCurveSolutionsEquivPowerTraceCoverSolutions
     ↥(splitTraceCurveSolutions K alpha beta d e) ≃
       powerTraceCoverSolutions
         (splitTorusTrace : Kˣ → K) (weightedSplitTorusTrace alpha beta) d e where
-  toFun z := ⟨z.1, (mem_splitTraceCurveSolutions_iff K alpha beta d e z.1).mp z.2 |>.symm⟩
-  invFun z := ⟨z.1,
-    (mem_splitTraceCurveSolutions_iff K alpha beta d e z.1).mpr z.2.symm⟩
+  toFun z := ⟨z.val, (mem_splitTraceCurveSolutions_iff K alpha beta d e z.val).mp z.property
+      |>.symm⟩
+  invFun z := ⟨z.val,
+    (mem_splitTraceCurveSolutions_iff K alpha beta d e z.val).mpr z.property.symm⟩
   left_inv z := by rfl
   right_inv z := by rfl
 
@@ -132,7 +133,7 @@ def existingConicSeedNonsplitTorusTrace
     (s : ↥(quadraticConicNormFiber p t ht ht0))
     (w : quadraticNormOneTorus p) : ZMod p :=
   Algebra.trace (ZMod p) (quadraticFiniteField p)
-    ((s.1 : quadraticFiniteField p) *
+    ((s.val : quadraticFiniteField p) *
       ((w : (quadraticFiniteField p)ˣ) : quadraticFiniteField p))
 
 /-- Solutions on the two power-map images for the corrected seeded nonsplit equation. -/
@@ -152,14 +153,14 @@ def existingConicSeedNonsplitTraceCurveSolutionsEquivPowerTraceCoverSolutions
       powerTraceCoverSolutions
         (existingConicSeedNonsplitTorusTrace p t ht ht0 s)
         (splitTorusTrace : (ZMod p)ˣ → ZMod p) d e where
-  toFun z := ⟨z.1, by
+  toFun z := ⟨z.val, by
     have hz :=
       (mem_existingConicSeedNonsplitTraceCurveSolutions_iff
-        p t ht ht0 s d e z.1).mp z.2
+        p t ht ht0 s d e z.val).mp z.property
     exact hz⟩
-  invFun z := ⟨z.1,
+  invFun z := ⟨z.val,
     (mem_existingConicSeedNonsplitTraceCurveSolutions_iff
-      p t ht ht0 s d e z.1).mpr z.2⟩
+      p t ht ht0 s d e z.val).mpr z.property⟩
   left_inv z := by rfl
   right_inv z := by rfl
 

@@ -29,13 +29,13 @@ private def cageRangeCoordinatesAtFive
     cageMiddleWitnessPowerRangeSolutions 5 axis other xi eta d →
       Fin 7 → ZMod 5 := fun z i =>
   match i with
-  | 0 => z.1.1.1.1.u1
-  | 1 => z.1.1.1.1.u2
-  | 2 => z.1.1.1.1.u3
-  | 3 => z.1.1.1.2.u1
-  | 4 => z.1.1.1.2.u2
-  | 5 => z.1.1.1.2.u3
-  | 6 => z.1.2.1
+  | 0 => z.val.1.val.1.u1
+  | 1 => z.val.1.val.1.u2
+  | 2 => z.val.1.val.1.u3
+  | 3 => z.val.1.val.2.u1
+  | 4 => z.val.1.val.2.u2
+  | 5 => z.val.1.val.2.u3
+  | 6 => z.val.2.val
 
 private lemma cageRangeCoordinatesAtFive_injective
     (axis other : NormalizedCoordinateAxis) (xi eta : ZMod 5) (d : ℕ) :

@@ -484,7 +484,9 @@ theorem finiteDimensional_over_firstCoordinate
       (⊤ : IntermediateField (FirstCoordinateSubfield f) (PlaneCurveFunctionField f)) := by
     rw [← adjoin_secondCoordinate_over_first_eq_top f]
     infer_instance
-  exact IntermediateField.topEquiv.toLinearEquiv.finiteDimensional
+  have topLinearEquiv := (IntermediateField.topEquiv
+    (F := FirstCoordinateSubfield f) (E := PlaneCurveFunctionField f)).toLinearEquiv
+  exact topLinearEquiv.finiteDimensional
 
 /-- The extension degree over the first-coordinate field is at most the degree of the plane
 equation in the second coordinate. -/

@@ -135,8 +135,8 @@ noncomputable def
     RatFunc (FunctionFieldNormalClosureConstantField K F) ≃ₐ[
         RatFunc (FunctionFieldNormalClosureConstantField K F)]
       FunctionFieldNormalClosureConstantBase K F :=
-  { functionFieldNormalClosureConstantBaseRatFuncAlgEquiv K F with
-    commutes' := fun _ => rfl }
+  AlgEquiv.ofCommutes (functionFieldNormalClosureConstantBaseRatFuncAlgEquiv K F).toRingEquiv
+      fun _ => rfl
 
 /-- The constant-base field is one-dimensional, hence finite, over its
 canonical `C(X)` presentation. -/

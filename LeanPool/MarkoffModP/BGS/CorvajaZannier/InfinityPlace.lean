@@ -215,6 +215,19 @@ ring. -/
 abbrev RatFuncInfinityIntegralClosure :=
   integralClosure (RatFuncInfinityIntegers K) L
 
+/-- The scalar action of the infinity integral closure on the extension field.  This shortcut
+keeps instance search away from the normed structures on subrings. -/
+instance ratFuncInfinityIntegralClosureSMul :
+    SMul (RatFuncInfinityIntegralClosure K L) L :=
+  (RatFuncInfinityIntegralClosure K L).toAlgebra.toSMul
+
+/-- The scalar action of the infinity integral closure on its fraction ring.  This shortcut
+keeps instance search away from the normed structures on subrings. -/
+instance ratFuncInfinityIntegralClosureFractionRingSMul :
+    SMul (RatFuncInfinityIntegralClosure K L)
+      (FractionRing (RatFuncInfinityIntegralClosure K L)) :=
+  OreLocalization.instAlgebra.toSMul
+
 variable [FiniteDimensional (RatFunc K) L]
   [Algebra.IsSeparable (RatFunc K) L]
 

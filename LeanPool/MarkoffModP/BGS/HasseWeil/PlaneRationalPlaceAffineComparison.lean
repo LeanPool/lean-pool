@@ -56,14 +56,14 @@ def linearNormalizedPrime (a : K) : NormalizedPrimePolynomial K :=
 /-- Degree-one finite places of `K(X)` are exactly the linear primes
 `X - a`, hence are canonically parametrized by `a : K`. -/
 def ratFuncRationalFinitePlaceEquiv : RatFuncRationalFinitePlace K ≃ K where
-  toFun P := -((finitePlaceNormalizedPrime P.1 : K[X]).coeff 0)
+  toFun P := -((finitePlaceNormalizedPrime P.val : K[X]).coeff 0)
   invFun a := ⟨normalizedPrimeFinitePlace (K := K) (linearNormalizedPrime K a), by
     simp [ratFuncFinitePlaceDegree, linearNormalizedPrime]⟩
   left_inv P := by
     apply Subtype.ext
-    let r := finitePlaceNormalizedPrime P.1
+    let r := finitePlaceNormalizedPrime P.val
     have hrNatDegree : (r : K[X]).natDegree = 1 := by
-      simpa [r, ratFuncFinitePlaceDegree] using P.2
+      simpa [r, ratFuncFinitePlaceDegree] using P.property
     have hrDegree : (r : K[X]).degree = 1 := by
       simpa [hrNatDegree] using
         (Polynomial.degree_eq_natDegree r.property.1.ne_zero)
@@ -76,8 +76,8 @@ def ratFuncRationalFinitePlaceEquiv : RatFuncRationalFinitePlace K ≃ K where
         (Polynomial.eq_X_add_C_of_degree_eq_one hrDegree)
     symm
     calc
-      P.1 = normalizedPrimeFinitePlace (K := K) r :=
-        (normalizedPrimeFinitePlace_finitePlaceNormalizedPrime P.1).symm
+      P.val = normalizedPrimeFinitePlace (K := K) r :=
+        (normalizedPrimeFinitePlace_finitePlaceNormalizedPrime P.val).symm
       _ = normalizedPrimeFinitePlace (K := K)
           (linearNormalizedPrime K (-((r : K[X]).coeff 0))) := by
         congr 1
@@ -234,21 +234,21 @@ theorem exists_constant_sub_finitePlaceOrder_pos_of_nonnegative
     (q : FiniteExtensionRationalFinitePlace K L) (z : L)
     (hz : z ≠ 0)
     (hnotConstant : ∀ c : K, z ≠ algebraMap K L c)
-    (hregular : 0 ≤ finitePlaceOrder q.1 z) :
-    ∃ c : K, 0 < finitePlaceOrder q.1 (z - algebraMap K L c) := by
-  by_cases hpos : 0 < finitePlaceOrder q.1 z
+    (hregular : 0 ≤ finitePlaceOrder q.val z) :
+    ∃ c : K, 0 < finitePlaceOrder q.val (z - algebraMap K L c) := by
+  by_cases hpos : 0 < finitePlaceOrder q.val z
   · exact ⟨0, by simpa using hpos⟩
-  have hzero : finitePlaceOrder q.1 z = 0 :=
+  have hzero : finitePlaceOrder q.val z = 0 :=
     le_antisymm (not_lt.mp hpos) hregular
   have horders :
-      finiteExtensionPrincipalDivisor K L z (.inl q.1) =
-        finiteExtensionPrincipalDivisor K L 1 (.inl q.1) := by
+      finiteExtensionPrincipalDivisor K L z (.inl q.val) =
+        finiteExtensionPrincipalDivisor K L 1 (.inl q.val) := by
     rw [finiteExtensionPrincipalDivisor_inl_eq_finitePlaceOrder, hzero,
       finiteExtensionPrincipalDivisor_one]
     rfl
   obtain ⟨c, hc⟩ :=
     exists_constant_finiteExtensionPlaceOrder_sub_mul_eq_zero_or_lt
-      K L (.inl q.1) q.2 z 1 hz one_ne_zero horders
+      K L (.inl q.val) q.property z 1 hz one_ne_zero horders
   refine ⟨c, ?_⟩
   rcases hc with hconstant | hstrict
   · exact (hnotConstant c (by simpa using sub_eq_zero.mp hconstant)).elim
@@ -274,24 +274,24 @@ the extension degree many primes. -/
 theorem rationalBasePlace_primesOver_card_le_finrank
     (P : RatFuncRationalFinitePlace K) :
     Fintype.card
-        (P.1.asIdeal.primesOver (RatFuncFiniteIntegralClosure K L)) ≤
+        (P.val.asIdeal.primesOver (RatFuncFiniteIntegralClosure K L)) ≤
       Module.finrank (RatFunc K) L := by
   let : Fintype
-      (P.1.asIdeal.primesOver (RatFuncFiniteIntegralClosure K L)) :=
-    Set.Finite.fintype (IsDedekindDomain.primesOver_finite P.1.asIdeal
+      (P.val.asIdeal.primesOver (RatFuncFiniteIntegralClosure K L)) :=
+    Set.Finite.fintype (IsDedekindDomain.primesOver_finite P.val.asIdeal
       (RatFuncFiniteIntegralClosure K L))
   calc
-    Fintype.card (P.1.asIdeal.primesOver (RatFuncFiniteIntegralClosure K L)) =
-        ∑ _Q : P.1.asIdeal.primesOver (RatFuncFiniteIntegralClosure K L), 1 := by
+    Fintype.card (P.val.asIdeal.primesOver (RatFuncFiniteIntegralClosure K L)) =
+        ∑ _Q : P.val.asIdeal.primesOver (RatFuncFiniteIntegralClosure K L), 1 := by
       simp
-    _ ≤ ∑ Q : P.1.asIdeal.primesOver (RatFuncFiniteIntegralClosure K L),
-        Q.1.ramificationIdx K[X] * Q.1.inertiaDeg K[X] := by
+    _ ≤ ∑ Q : P.val.asIdeal.primesOver (RatFuncFiniteIntegralClosure K L),
+        Q.val.ramificationIdx K[X] * Q.val.inertiaDeg K[X] := by
       apply Finset.sum_le_sum
       intro Q _
       exact Nat.one_le_of_lt (Nat.mul_pos
-        (Ideal.ramificationIdx_pos K[X] Q.1) (Ideal.inertiaDeg_pos Q.1 K[X]))
+        (Ideal.ramificationIdx_pos K[X] Q.val) (Ideal.inertiaDeg_pos Q.val K[X]))
     _ = Module.finrank K[X] (RatFuncFiniteIntegralClosure K L) :=
-      Ideal.sum_ramification_inertia_eq_finrank P.1.asIdeal
+      Ideal.sum_ramification_inertia_eq_finrank P.val.asIdeal
         (RatFuncFiniteIntegralClosure K L)
     _ = Module.finrank (RatFunc K) L :=
       (IsFractionRing.finrank_eq K[X] (RatFunc K)
@@ -322,23 +322,23 @@ theorem rationalFinitePlaceOverPolynomialZeros_card_le
     Fintype.ofFinite _
   let : Fintype baseZero := Fintype.ofFinite baseZero
   let (P : baseZero) :
-      Fintype (P.1.1.asIdeal.primesOver
+      Fintype (P.val.val.asIdeal.primesOver
         (RatFuncFiniteIntegralClosure K L)) :=
-    Set.Finite.fintype (IsDedekindDomain.primesOver_finite P.1.1.asIdeal
+    Set.Finite.fintype (IsDedekindDomain.primesOver_finite P.val.val.asIdeal
       (RatFuncFiniteIntegralClosure K L))
   let embedding : RationalFinitePlaceOverPolynomialZeros K L R →
-      Sigma (fun P : baseZero => P.1.1.asIdeal.primesOver
+      Sigma (fun P : baseZero => P.val.val.asIdeal.primesOver
         (RatFuncFiniteIntegralClosure K L)) := fun Q =>
-    ⟨⟨(rationalFinitePlaceToBaseFiber K L Q.1).1, Q.2⟩,
-      (rationalFinitePlaceToBaseFiber K L Q.1).2⟩
+    ⟨⟨(rationalFinitePlaceToBaseFiber K L Q.val).1, Q.property⟩,
+      (rationalFinitePlaceToBaseFiber K L Q.val).2⟩
   have embedding_injective : Function.Injective embedding := by
     intro Q S hQS
     apply Subtype.ext
     apply Subtype.ext
     apply HeightOneSpectrum.ext
     have hIdeals := congrArg
-      (fun z : Sigma (fun P : baseZero => P.1.1.asIdeal.primesOver
-        (RatFuncFiniteIntegralClosure K L)) => z.2.1) hQS
+      (fun z : Sigma (fun P : baseZero => P.val.val.asIdeal.primesOver
+        (RatFuncFiniteIntegralClosure K L)) => z.2.val) hQS
     simpa [embedding, rationalFinitePlaceToBaseFiber] using hIdeals
   let baseEquiv : baseZero ≃ {a : K // R.eval a = 0} :=
     Equiv.subtypeEquiv (ratFuncRationalFinitePlaceEquiv K) (by
@@ -349,14 +349,14 @@ theorem rationalFinitePlaceOverPolynomialZeros_card_le
         Fintype.card (RationalFinitePlaceOverPolynomialZeros K L R) :=
       Nat.card_eq_fintype_card
     _ ≤ Fintype.card (Sigma (fun P : baseZero =>
-          P.1.1.asIdeal.primesOver (RatFuncFiniteIntegralClosure K L))) :=
+          P.val.val.asIdeal.primesOver (RatFuncFiniteIntegralClosure K L))) :=
       Fintype.card_le_of_injective embedding embedding_injective
     _ = ∑ P : baseZero, Fintype.card
-          (P.1.1.asIdeal.primesOver (RatFuncFiniteIntegralClosure K L)) :=
+          (P.val.val.asIdeal.primesOver (RatFuncFiniteIntegralClosure K L)) :=
       Fintype.card_sigma
     _ ≤ ∑ _P : baseZero, Module.finrank (RatFunc K) L := by
       exact Finset.sum_le_sum fun P _ =>
-        rationalBasePlace_primesOver_card_le_finrank K L P.1
+        rationalBasePlace_primesOver_card_le_finrank K L P.val
     _ = Fintype.card baseZero * Module.finrank (RatFunc K) L := by
       simp
     _ = Fintype.card {a : K // R.eval a = 0} *
@@ -422,13 +422,13 @@ valuation subring. -/
 theorem rationalFinitePlacePolynomial_isUnit_of_eval_baseCoordinate_ne_zero
     (Q : FiniteExtensionRationalFinitePlace K L) (R : Polynomial K)
     (hR : R.eval (rationalFinitePlaceBaseCoordinate K L Q) ≠ 0) :
-    let V := IsDedekindDomain.HeightOneSpectrum.valuationSubringAtPrime L Q.1
+    let V := IsDedekindDomain.HeightOneSpectrum.valuationSubringAtPrime L Q.val
     letI : Algebra K[X] V := RingHom.toAlgebra
       ((algebraMap (RatFuncFiniteIntegralClosure K L) V).comp
         (algebraMap K[X] (RatFuncFiniteIntegralClosure K L)))
     IsUnit (algebraMap K[X] V R) := by
   let B := RatFuncFiniteIntegralClosure K L
-  let V := IsDedekindDomain.HeightOneSpectrum.valuationSubringAtPrime L Q.1
+  let V := IsDedekindDomain.HeightOneSpectrum.valuationSubringAtPrime L Q.val
   let : Algebra K[X] V := RingHom.toAlgebra
     ((algebraMap (RatFuncFiniteIntegralClosure K L) V).comp
       (algebraMap K[X] (RatFuncFiniteIntegralClosure K L)))
@@ -437,18 +437,18 @@ theorem rationalFinitePlacePolynomial_isUnit_of_eval_baseCoordinate_ne_zero
   have hmax : algebraMap K[X] V R ∈ IsLocalRing.maximalIdeal V := by
     rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
     exact hunit
-  have hqB : algebraMap K[X] B R ∈ Q.1.asIdeal := by
-    rw [← IsLocalization.AtPrime.under_maximalIdeal V Q.1.asIdeal]
+  have hqB : algebraMap K[X] B R ∈ Q.val.asIdeal := by
+    rw [← IsLocalization.AtPrime.under_maximalIdeal V Q.val.asIdeal]
     exact hmax
   have hbase : R ∈
-      (IsDedekindDomain.HeightOneSpectrum.under K[X] Q.1).asIdeal := hqB
+      (IsDedekindDomain.HeightOneSpectrum.under K[X] Q.val).asIdeal := hqB
   let P : RatFuncRationalFinitePlace K :=
     (rationalFinitePlaceToBaseFiber K L Q).1
   let a : K := ratFuncRationalFinitePlaceEquiv K P
   have hP : P = (ratFuncRationalFinitePlaceEquiv K).symm a := by
     exact (Equiv.symm_apply_apply (ratFuncRationalFinitePlaceEquiv K) P).symm
   have hspan : R ∈ Ideal.span {Polynomial.X - Polynomial.C a} := by
-    change R ∈ P.1.asIdeal at hbase
+    change R ∈ P.val.asIdeal at hbase
     rw [hP] at hbase
     exact hbase
   have heval : R.eval a = 0 := by
@@ -463,7 +463,7 @@ extension place is its recorded base coordinate. -/
 theorem rationalFinitePlaceBaseCoordinate_residue
     (Q : FiniteExtensionRationalFinitePlace K L) :
     let B := RatFuncFiniteIntegralClosure K L
-    let V := HeightOneSpectrum.valuationSubringAtPrime L Q.1
+    let V := HeightOneSpectrum.valuationSubringAtPrime L Q.val
     letI : Algebra K[X] V := RingHom.toAlgebra
       ((algebraMap B V).comp (algebraMap K[X] B))
     letI : Algebra K V := RingHom.toAlgebra
@@ -473,7 +473,7 @@ theorem rationalFinitePlaceBaseCoordinate_residue
     algebraMap K m.ResidueField (rationalFinitePlaceBaseCoordinate K L Q) =
       algebraMap V m.ResidueField (algebraMap K[X] V Polynomial.X) := by
   let B := RatFuncFiniteIntegralClosure K L
-  let V := HeightOneSpectrum.valuationSubringAtPrime L Q.1
+  let V := HeightOneSpectrum.valuationSubringAtPrime L Q.val
   let : Algebra K[X] V := RingHom.toAlgebra
     ((algebraMap B V).comp (algebraMap K[X] B))
   let : Algebra K V := RingHom.toAlgebra
@@ -487,15 +487,15 @@ theorem rationalFinitePlaceBaseCoordinate_residue
   have hP : P = (ratFuncRationalFinitePlaceEquiv K).symm a := by
     exact (Equiv.symm_apply_apply (ratFuncRationalFinitePlaceEquiv K) P).symm
   have hlinear : Polynomial.X - Polynomial.C a ∈
-      (HeightOneSpectrum.under K[X] Q.1).asIdeal := by
-    change Polynomial.X - Polynomial.C a ∈ P.1.asIdeal
+      (HeightOneSpectrum.under K[X] Q.val).asIdeal := by
+    change Polynomial.X - Polynomial.C a ∈ P.val.asIdeal
     rw [hP]
     exact Ideal.mem_span_singleton_self (Polynomial.X - Polynomial.C a)
   have hB : algebraMap K[X] B (Polynomial.X - Polynomial.C a) ∈
-      Q.1.asIdeal := hlinear
+      Q.val.asIdeal := hlinear
   have hV : algebraMap B V
       (algebraMap K[X] B (Polynomial.X - Polynomial.C a)) ∈ m := by
-    rw [← IsLocalization.AtPrime.under_maximalIdeal V Q.1.asIdeal] at hB
+    rw [← IsLocalization.AtPrime.under_maximalIdeal V Q.val.asIdeal] at hB
     exact hB
   have hzero : algebraMap V m.ResidueField
       (algebraMap K[X] V (Polynomial.X - Polynomial.C a)) = 0 := by
@@ -576,7 +576,7 @@ theorem planeCurveSecondCoordinate_mem_valuationSubringAtPrime_of_affineExceptio
           (rationalFinitePlaceBaseCoordinate K (PlaneCurveFunctionField f) Q) ≠ 0 →
         planeCurveFunction f 1 ∈
           IsDedekindDomain.HeightOneSpectrum.valuationSubringAtPrime
-            (PlaneCurveFunctionField f) Q.1 := by
+            (PlaneCurveFunctionField f) Q.val := by
   intro model1 hx model3 model4 model5 model6 model7 model8
   classical
   let E := PlaneCurveFunctionField f
@@ -603,7 +603,7 @@ theorem planeCurveSecondCoordinate_mem_valuationSubringAtPrime_of_affineExceptio
     IsIntegralClosure.isFractionRing_of_finite_extension K[X]
       (RatFunc K) E B
   intro Q hgood
-  let V := IsDedekindDomain.HeightOneSpectrum.valuationSubringAtPrime E Q.1
+  let V := IsDedekindDomain.HeightOneSpectrum.valuationSubringAtPrime E Q.val
   let : Algebra V E := Algebra.ofSubsemiring V
   let : SMul V E := Algebra.toSMul
   let : Module V E := Algebra.toModule
@@ -721,7 +721,7 @@ noncomputable def planeCurveGoodRationalFinitePlaceCenter
     rw [IsScalarTower.algebraMap_apply K K[X] E]
     rfl)
   intro Q
-  let V := HeightOneSpectrum.valuationSubringAtPrime E Q.1.1
+  let V := HeightOneSpectrum.valuationSubringAtPrime E Q.val.val
   letI : Algebra B V := inferInstance
   letI : SMul B V := Algebra.toSMul
   letI : Module B V := Algebra.toModule
@@ -742,13 +742,13 @@ noncomputable def planeCurveGoodRationalFinitePlaceCenter
     rfl)
   let m := IsLocalRing.maximalIdeal V
   have hglobalResidue : Function.Surjective
-      (algebraMap K Q.1.1.asIdeal.ResidueField) :=
+      (algebraMap K Q.val.val.asIdeal.ResidueField) :=
     finiteExtensionFinitePlace_constantResidue_surjective_of_degree_one
-      K E Q.1.1 Q.1.2
+      K E Q.val.val Q.val.property
   have hresidue : Function.Surjective
       (algebraMap K m.ResidueField) :=
     localizationAtPrime_constantResidue_surjective
-      (C := K) (R := B) (S := V) Q.1.1 hglobalResidue
+      (C := K) (R := B) (S := V) Q.val.val hglobalResidue
   let xv : V := algebraMap K[X] V Polynomial.X
   have hxv : (xv : E) = planeCurveFunction f 0 := by
     rw [show (xv : E) = algebraMap K[X] E Polynomial.X by
@@ -762,12 +762,12 @@ noncomputable def planeCurveGoodRationalFinitePlaceCenter
     simpa using h
   have hymem : planeCurveFunction f 1 ∈ V :=
     planeCurveSecondCoordinate_mem_valuationSubringAtPrime_of_affineExceptional_ne_zero
-      hf hpartialSecond Q.1 Q.2
+      hf hpartialSecond Q.val Q.property
   let yv : V := ⟨planeCurveFunction f 1, hymem⟩
-  let a : K := rationalFinitePlaceBaseCoordinate K E Q.1
+  let a : K := rationalFinitePlaceBaseCoordinate K E Q.val
   have ha : algebraMap K m.ResidueField a =
       algebraMap V m.ResidueField xv := by
-    exact rationalFinitePlaceBaseCoordinate_residue K E Q.1
+    exact rationalFinitePlaceBaseCoordinate_residue K E Q.val
   let b : K := Classical.choose
     (hresidue (algebraMap V m.ResidueField yv))
   have hb : algebraMap K m.ResidueField b =
@@ -810,8 +810,8 @@ theorem planeCurveGoodRationalFinitePlaceCenter_firstCoordinate
     ∀ Q : RationalFinitePlaceAwayFromPolynomialZeros K
         (PlaneCurveFunctionField f)
         (secondCoordinateAffineExceptionalPolynomial f),
-      (planeCurveGoodRationalFinitePlaceCenter hf hpartialSecond Q).1.1 =
-        rationalFinitePlaceBaseCoordinate K (PlaneCurveFunctionField f) Q.1 := by
+      (planeCurveGoodRationalFinitePlaceCenter hf hpartialSecond Q).val.1 =
+        rationalFinitePlaceBaseCoordinate K (PlaneCurveFunctionField f) Q.val := by
   intro hx Q
   rfl
 
@@ -841,7 +841,7 @@ theorem planeCurveGoodRationalFinitePlaceCenter_secondCoordinate_residue
         (secondCoordinateAffineExceptionalPolynomial f),
       let E := PlaneCurveFunctionField f
       let B := RatFuncFiniteIntegralClosure K E
-      let V := HeightOneSpectrum.valuationSubringAtPrime E Q.1.1
+      let V := HeightOneSpectrum.valuationSubringAtPrime E Q.val.val
       letI : Algebra K[X] V := RingHom.toAlgebra
         ((algebraMap B V).comp (algebraMap K[X] B))
       letI : Algebra K B := RingHom.toAlgebra
@@ -850,11 +850,11 @@ theorem planeCurveGoodRationalFinitePlaceCenter_secondCoordinate_residue
         ((algebraMap B V).comp (algebraMap K B))
       let m := IsLocalRing.maximalIdeal V
       algebraMap K m.ResidueField
-          (planeCurveGoodRationalFinitePlaceCenter hf hpartialSecond Q).1.2 =
+          (planeCurveGoodRationalFinitePlaceCenter hf hpartialSecond Q).val.2 =
         algebraMap V m.ResidueField
           (⟨planeCurveFunction f 1,
             planeCurveSecondCoordinate_mem_valuationSubringAtPrime_of_affineExceptional_ne_zero
-              hf hpartialSecond Q.1 Q.2⟩ : V) := by
+              hf hpartialSecond Q.val Q.property⟩ : V) := by
   intro model1 hx model3 model4 model5 model6 model7 model8
   classical
   let E := PlaneCurveFunctionField f
@@ -897,7 +897,7 @@ theorem planeCurveGoodRationalFinitePlaceCenter_secondCoordinate_residue
     IsScalarTower.of_algebraMap_eq (IsScalarTower.algebraMap_apply K K[X] E)
   dsimp only
   intro Q
-  let V := HeightOneSpectrum.valuationSubringAtPrime E Q.1.1
+  let V := HeightOneSpectrum.valuationSubringAtPrime E Q.val.val
   let : Algebra B V := inferInstance
   let : SMul B V := Algebra.toSMul
   let : Module B V := Algebra.toModule
@@ -916,15 +916,15 @@ theorem planeCurveGoodRationalFinitePlaceCenter_secondCoordinate_residue
     IsScalarTower.of_algebraMap_eq (IsScalarTower.algebraMap_apply K B E)
   let m := IsLocalRing.maximalIdeal V
   have hglobalResidue : Function.Surjective
-      (algebraMap K Q.1.1.asIdeal.ResidueField) :=
+      (algebraMap K Q.val.val.asIdeal.ResidueField) :=
     finiteExtensionFinitePlace_constantResidue_surjective_of_degree_one
-      K E Q.1.1 Q.1.2
+      K E Q.val.val Q.val.property
   have hresidue : Function.Surjective (algebraMap K m.ResidueField) :=
     localizationAtPrime_constantResidue_surjective
-      (C := K) (R := B) (S := V) Q.1.1 hglobalResidue
+      (C := K) (R := B) (S := V) Q.val.val hglobalResidue
   let yv : V := ⟨planeCurveFunction f 1,
     planeCurveSecondCoordinate_mem_valuationSubringAtPrime_of_affineExceptional_ne_zero
-      hf hpartialSecond Q.1 Q.2⟩
+      hf hpartialSecond Q.val Q.property⟩
   change algebraMap K m.ResidueField
       (Classical.choose (hresidue (algebraMap V m.ResidueField yv))) =
     algebraMap V m.ResidueField yv
@@ -940,9 +940,9 @@ private theorem exists_centered_coordinate_hom
     (hι : ∀ j, ι (planeCurveCoordinate f j) = algebraMap V E (![xv, yv] j))
     (hroot : MvPolynomial.eval₂ (algebraMap K E) ![(xv : E), (yv : E)] f = 0)
     (z : AffinePlaneCurvePoint f)
-    (hfirst : algebraMap K (IsLocalRing.maximalIdeal V).ResidueField z.1.1 =
+    (hfirst : algebraMap K (IsLocalRing.maximalIdeal V).ResidueField z.val.1 =
       algebraMap V (IsLocalRing.maximalIdeal V).ResidueField xv)
-    (hsecond : algebraMap K (IsLocalRing.maximalIdeal V).ResidueField z.1.2 =
+    (hsecond : algebraMap K (IsLocalRing.maximalIdeal V).ResidueField z.val.2 =
       algebraMap V (IsLocalRing.maximalIdeal V).ResidueField yv) :
     ∃ φ : PlaneCurveCoordinateRing f →+* V,
       (∀ r, ((φ r : V) : E) = ι r) ∧
@@ -979,7 +979,7 @@ theorem exists_planeCurveGoodRationalFinitePlace_centeredCoordinateRingHom
         (secondCoordinateAffineExceptionalPolynomial f),
       let A := PlaneCurveCoordinateRing f
       let E := PlaneCurveFunctionField f
-      let V := HeightOneSpectrum.valuationSubringAtPrime E Q.1.1
+      let V := HeightOneSpectrum.valuationSubringAtPrime E Q.val.val
       ∃ φ : A →+* V,
         (∀ r : A, ((φ r : V) : E) = algebraMap A E r) ∧
           Ideal.comap φ (IsLocalRing.maximalIdeal V) =
@@ -1029,7 +1029,7 @@ theorem exists_planeCurveGoodRationalFinitePlace_centeredCoordinateRingHom
     IsScalarTower.of_algebraMap_eq (IsScalarTower.algebraMap_apply K K[X] E)
   dsimp only
   intro Q
-  let V := HeightOneSpectrum.valuationSubringAtPrime E Q.1.1
+  let V := HeightOneSpectrum.valuationSubringAtPrime E Q.val.val
   let : Algebra B V := inferInstance
   let : SMul B V := Algebra.toSMul
   let : Module B V := Algebra.toModule
@@ -1060,15 +1060,15 @@ theorem exists_planeCurveGoodRationalFinitePlace_centeredCoordinateRingHom
     simpa using h
   have hymem : planeCurveFunction f 1 ∈ V :=
     planeCurveSecondCoordinate_mem_valuationSubringAtPrime_of_affineExceptional_ne_zero
-      hf hpartialSecond Q.1 Q.2
+      hf hpartialSecond Q.val Q.property
   let yv : V := ⟨planeCurveFunction f 1, hymem⟩
   let z := planeCurveGoodRationalFinitePlaceCenter hf hpartialSecond Q
-  have hfirst : algebraMap K m.ResidueField z.1.1 =
+  have hfirst : algebraMap K m.ResidueField z.val.1 =
       algebraMap V m.ResidueField xv := by
     rw [planeCurveGoodRationalFinitePlaceCenter_firstCoordinate
       hf hpartialSecond Q]
-    exact rationalFinitePlaceBaseCoordinate_residue K E Q.1
-  have hsecond : algebraMap K m.ResidueField z.1.2 =
+    exact rationalFinitePlaceBaseCoordinate_residue K E Q.val
+  have hsecond : algebraMap K m.ResidueField z.val.2 =
       algebraMap V m.ResidueField yv := by
     exact planeCurveGoodRationalFinitePlaceCenter_secondCoordinate_residue
       hf hpartialSecond Q
@@ -1115,8 +1115,8 @@ theorem planeCurveGoodRationalFinitePlaceCenter_partialY_ne_zero
         (PlaneCurveFunctionField f)
         (secondCoordinateAffineExceptionalPolynomial f),
       MvPolynomial.eval
-        ![(planeCurveGoodRationalFinitePlaceCenter hf hpartialSecond Q).1.1,
-          (planeCurveGoodRationalFinitePlaceCenter hf hpartialSecond Q).1.2]
+        ![(planeCurveGoodRationalFinitePlaceCenter hf hpartialSecond Q).val.1,
+          (planeCurveGoodRationalFinitePlaceCenter hf hpartialSecond Q).val.2]
         (MvPolynomial.pderiv 1 f) ≠ 0 := by
   classical
   let : IsDomain (PlaneCurveCoordinateRing f) :=
@@ -1140,17 +1140,17 @@ theorem planeCurveGoodRationalFinitePlaceCenter_partialY_ne_zero
   dsimp only
   intro Q hzero
   let z := planeCurveGoodRationalFinitePlaceCenter hf hpartialSecond Q
-  have hresultant : (secondCoordinateCriticalResultant f).eval z.1.1 = 0 :=
+  have hresultant : (secondCoordinateCriticalResultant f).eval z.val.1 = 0 :=
     secondCoordinateCriticalResultant_eval_eq_zero_of_common_zero
-      hpartialSecond z.1.1 z.1.2 z.2 hzero
-  have hgood := Q.2
+      hpartialSecond z.val.1 z.val.2 z.property hzero
+  have hgood := Q.property
   change ((planeCurvePolynomialInSecondCoordinate f).leadingCoeff *
       secondCoordinateCriticalResultant f).eval
-        (rationalFinitePlaceBaseCoordinate K (PlaneCurveFunctionField f) Q.1) ≠ 0
+        (rationalFinitePlaceBaseCoordinate K (PlaneCurveFunctionField f) Q.val) ≠ 0
     at hgood
   rw [Polynomial.eval_mul] at hgood
   have hresultantBase : (secondCoordinateCriticalResultant f).eval
-      (rationalFinitePlaceBaseCoordinate K (PlaneCurveFunctionField f) Q.1) ≠ 0 :=
+      (rationalFinitePlaceBaseCoordinate K (PlaneCurveFunctionField f) Q.val) ≠ 0 :=
     (mul_ne_zero_iff.mp hgood).2
   apply hresultantBase
   rw [← planeCurveGoodRationalFinitePlaceCenter_firstCoordinate
@@ -1196,7 +1196,7 @@ theorem planeCurveGoodRationalFinitePlace_valuationSubring_eq_dominating
         (PlaneCurveFunctionField f)
         (secondCoordinateAffineExceptionalPolynomial f),
       HeightOneSpectrum.valuationSubringAtPrime
-          (PlaneCurveFunctionField f) Q.1.1 =
+          (PlaneCurveFunctionField f) Q.val.val =
         dominatingValuationSubring
           (affinePlaneCurvePointMaximalIdeal f
             (planeCurveGoodRationalFinitePlaceCenter hf hpartialSecond Q)) := by
@@ -1230,7 +1230,7 @@ theorem planeCurveGoodRationalFinitePlace_valuationSubring_eq_dominating
   intro Q
   let z := planeCurveGoodRationalFinitePlaceCenter hf hpartialSecond Q
   let m := affinePlaneCurvePointMaximalIdeal f z
-  let V := HeightOneSpectrum.valuationSubringAtPrime E Q.1.1
+  let V := HeightOneSpectrum.valuationSubringAtPrime E Q.val.val
   let : Algebra B V := inferInstance
   let : SMul B V := Algebra.toSMul
   let : Module B V := Algebra.toModule
@@ -1244,11 +1244,11 @@ theorem planeCurveGoodRationalFinitePlace_valuationSubring_eq_dominating
   let eCenter := affinePlaneCurvePointResidueAlgEquiv K z
   let : Finite m.asIdeal.ResidueField :=
     Finite.of_injective eCenter eCenter.injective
-  let r0 : A := planeCurveCoordinate f 0 - algebraMap K A z.1.1
+  let r0 : A := planeCurveCoordinate f 0 - algebraMap K A z.val.1
   have hr0mem : r0 ∈ m.asIdeal :=
     firstCoordinate_sub_mem_affinePlaneCurvePointMaximalIdeal z
   have hr0mapEq : algebraMap A E r0 =
-      planeCurveFunction f 0 - algebraMap K E z.1.1 := by
+      planeCurveFunction f 0 - algebraMap K E z.val.1 := by
     simp only [r0, map_sub]
     rfl
   have hr0map : algebraMap A E r0 ≠ 0 := by
@@ -1264,7 +1264,7 @@ theorem planeCurveGoodRationalFinitePlace_valuationSubring_eq_dominating
     simpa [hm] using hr0mem
   have hsmooth : planeCurvePartialY f ∉ m.asIdeal := by
     change planeCurvePointEval f z (planeCurvePartialY f) ≠ 0
-    change MvPolynomial.eval ![z.1.1, z.1.2]
+    change MvPolynomial.eval ![z.val.1, z.val.2]
       (MvPolynomial.pderiv 1 f) ≠ 0
     exact planeCurveGoodRationalFinitePlaceCenter_partialY_ne_zero
       hf hpartialSecond Q
@@ -1272,7 +1272,7 @@ theorem planeCurveGoodRationalFinitePlace_valuationSubring_eq_dominating
     planeCurveClosedPoint_localization_isDiscreteValuationRing
       K hf m hm0 hsmooth
   have hV : V ≠ ⊤ := by
-    change HeightOneSpectrum.valuationSubringAtPrime E Q.1.1 ≠ ⊤
+    change HeightOneSpectrum.valuationSubringAtPrime E Q.val.val ≠ ⊤
     rw [HeightOneSpectrum.valuationSubringAtPrime_eq_valuationSubring]
     simp only [ne_eq, Valuation.valuationSubring_eq_top_iff, not_not]
     infer_instance
@@ -1331,7 +1331,7 @@ theorem planeCurveGoodRationalFinitePlaceCenter_injective
     ← HeightOneSpectrum.valuationSubringAtPrime_eq_valuationSubring,
     ← HeightOneSpectrum.valuationSubringAtPrime_eq_valuationSubring]
   calc
-    HeightOneSpectrum.valuationSubringAtPrime E Q.1.1 =
+    HeightOneSpectrum.valuationSubringAtPrime E Q.val.val =
         dominatingValuationSubring
           (affinePlaneCurvePointMaximalIdeal f
             (planeCurveGoodRationalFinitePlaceCenter hf hpartialSecond Q)) :=
@@ -1341,7 +1341,7 @@ theorem planeCurveGoodRationalFinitePlaceCenter_injective
           (affinePlaneCurvePointMaximalIdeal f
             (planeCurveGoodRationalFinitePlaceCenter hf hpartialSecond R)) := by
       rw [hcenter]
-    _ = HeightOneSpectrum.valuationSubringAtPrime E R.1.1 :=
+    _ = HeightOneSpectrum.valuationSubringAtPrime E R.val.val :=
       (planeCurveGoodRationalFinitePlace_valuationSubring_eq_dominating
         hf hpartialSecond R).symm
 

@@ -48,9 +48,9 @@ kernel. -/
 def functionFieldNormalClosureConstantToBase :
     FunctionFieldNormalClosureConstantField K L →ₐ[K]
       FunctionFieldNormalClosureConstantBase K L where
-  toFun c := ⟨c.1, by
+  toFun c := ⟨c.val, by
     apply (IntermediateField.mem_fixedField_iff
-      (H := (functionFieldNormalClosureConstantRestriction K L).ker) c.1).mpr
+      (H := (functionFieldNormalClosureConstantRestriction K L).ker) c.val).mpr
     intro g hg
     exact (mem_functionFieldNormalClosureConstantRestriction_ker_iff
       K L g).mp hg c⟩
