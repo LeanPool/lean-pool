@@ -157,7 +157,7 @@ theorem stretched_exponential_scaled_eLpNorm_bound
       rw [eLpNorm_congr_ae he]
       simp
     refine ⟨?_, ?_⟩
-    · simpa only [MemLp, hn] using ENNReal.zero_lt_top
+    · exact (memLp_congr_ae he).mpr MemLp.zero'
     · simp only [hn, zero_le]
   · -- Normalize the absolute increment and transfer the strict tail.
     let Z : Ω → ℝ := fun ω => |X ω| / r

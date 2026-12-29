@@ -147,7 +147,8 @@ private lemma exists_compactly_supported_weakGradient_cutoff {f gx gy : ℂ → 
   have memLp_of_restrict : ∀ {h : ℂ → ℂ}, AEStronglyMeasurable h volume →
       Function.support h ⊆ K → MemLp h 2 (volume.restrict K) → MemLp h 2 volume := by
     intro h haesm hsupp hmemK
-    rw [MemLp, ← eLpNorm_restrict_eq_of_support_subset haesm hsupp]
+    rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero,
+      ← eLpNorm_restrict_eq_of_support_subset haesm hsupp]
     exact hmemK.eLpNorm_lt_top
   -- a.e.-strong-measurability of the four `ℝ • ℂ` pieces, via the multiplication form.
   have aesm_smul : ∀ {a : ℂ → ℝ} {b : ℂ → ℂ}, Continuous a → AEMeasurable b volume →

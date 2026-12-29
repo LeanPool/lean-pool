@@ -154,7 +154,7 @@ notation3 "edist_{" x ", " r "}" => @edist (WithFunctionDistance x r) _
 
 variable {𝕜 X : Type*} {A : ℕ} [_root_.RCLike 𝕜] [PseudoMetricSpace X]
 /-- `s` can be covered by at most `N` balls with radius `r`. -/
-@[MeasureTheory.unifIntegrable_iff_tendsto]
+@[mk_iff]
 class inductive CoveredByBalls (s : Set X) (n : ℕ) (r : ℝ) : Prop where
   | mk (balls : Finset X)
     (card_balls : balls.card ≤ n)

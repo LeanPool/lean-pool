@@ -430,6 +430,16 @@ private lemma reverse_unit_curve {g : ℝ → ℂ} {S : Set ℂ} {x y : ℂ}
     by simpa only [sub_zero] using hy, by simpa only [sub_self] using hx, fun v hv => ?_⟩
   exact hgood _ ⟨by linarith [hv.2], by linarith [hv.1]⟩
 
+/-- the end of a curve over `N` that starts in the collar `V` is in `V` -/
+private lemma end_mem_of_collar {V T N : Set ℂ} {Q : ℂ → ℂ} {g : ℝ → ℂ} {u : ℝ}
+    (hV : ∀ X ⊆ T, IsPreconnected X → MapsTo Q X N → (X ∩ V).Nonempty → X ⊆ V) (hu : 0 ≤ u)
+    (hc : ContinuousOn g (Icc 0 u)) (hT : ∀ v ∈ Icc 0 u, g v ∈ T)
+    (hN : ∀ v ∈ Icc 0 u, Q (g v) ∈ N) (h0 : g 0 ∈ V) : g u ∈ V := by
+  refine hV (g '' Icc 0 u) ?_ (isPreconnected_Icc.image _ hc) ?_
+    ⟨_, ⟨0, ⟨le_rfl, hu⟩, rfl⟩, h0⟩ ⟨u, ⟨hu, le_rfl⟩, rfl⟩
+  · rintro _ ⟨v, hv, rfl⟩; exact hT v hv
+  · rintro _ ⟨v, hv, rfl⟩; exact hN v hv
+
 /-- **The construction at time 0** (`GapEx.md`, section 3): lifts `β d` of the ends of the two
 rays; a curve of the class `a` that starts on one of them and is over the outer side; and the
 short curves from the second ray to the first one. -/
@@ -478,7 +488,6 @@ theorem Stg.zero (H : Stg b c n t t' ρ y y' K x J l p U C L Y pr fs is h P a W 
   have NO : ∀ z ∈ N, z ∈ O₁ := fun z hz => (n3 hz).1
   have NU : ∀ z ∈ N, z ∈ U 0 := fun z hz => o3 (NO z hz)
   have CN : C 0 e ⊆ N := (Z.little.sub 0 e).trans n2
-  have per : ∀ w ∈ S (h e), ∀ m : ℤ, P e (w + m) = P e w := fun w hw m => Pw.per_int A.period m w hw
   -- the two rays
   have hray : ∀ d : Bool, ∃ (β : ℝ → ℂ) (ξ ε : ℝ), 0 < ε ∧ ContinuousOn β (Ioo 0 ε)
       ∧ (∀ u ∈ Ioo 0 ε, β u ∈ S (h e) ∧ pr 0 (P e (β u)) = Rb c (if d then e2 l n t t' i 1 else e1
@@ -568,25 +577,23 @@ theorem Stg.zero (H : Stg b c n t t' ρ y y' K x J l p U C L Y pr fs is h P a W 
         have := D.ry_add (y := q) (e1 l n t t' i 1) 1; push_cast at this; rw [this] at h5
         exact hdis v hv (.inl h5)
     have hP := (p1 u' hu1).2
-    have hV : g' u' ∈ V := by
-      refine v2 (g' '' Icc 0 u') ?_ (isPreconnected_Icc.image _ (k1.mono fun v hv => ⟨hv.1,
-          hv.2.trans_lt (ut.trans t1)⟩)) ?_ ⟨_, ⟨0, ⟨le_rfl, hu1.1⟩, rfl⟩, ?_⟩ ⟨u', ⟨hu1.1,
-          le_rfl⟩, rfl⟩
-      · rintro _ ⟨v, hv, rfl⟩; exact (p1 v ⟨hv.1, hv.2.trans hu1.2⟩).1
-      · rintro _ ⟨v, hv, rfl⟩; exact (p1 v ⟨hv.1, hv.2.trans hu1.2⟩).2.1
-      · rw [g'0]; simpa using βV false u₁ u1 0
+    have hV : g' u' ∈ V :=
+      end_mem_of_collar v2 hu1.1
+        (k1.mono fun v hv => ⟨hv.1, hv.2.trans_lt (ut.trans t1)⟩)
+        (fun v hv => (p1 v ⟨hv.1, hv.2.trans hu1.2⟩).1)
+        (fun v hv => (p1 v ⟨hv.1, hv.2.trans hu1.2⟩).2.1)
+        (by rw [g'0]; simpa using βV false u₁ u1 0)
     have hno : pr 0 (P e (g' u')) ≠ q := fun h5 => by
       have h6 : P e (g' u') = w₀ := o4 (NO _ hP.1) (NO _ (CN hw₀)) (h5.trans ew₀.symm)
       exact (A.maps (p1 u' hu1).1).2 (h6 ▸ mem_iUnion.2 ⟨e, hw₀⟩)
     obtain ⟨d, u, hu, hdu⟩ := ray_union_parameter D.gr hu2 hno hP.2.2
     obtain ⟨m, hm⟩ := onβ d _ hV hP.1 u hu hdu
-    have u1' : 0 < 1 - u' := by linarith
     refine ⟨d, m, fun v => g' ((1 - u') * v + u'), k1.comp (by fun_prop) fun v hv => ⟨by nlinarith
         [hv.1, hu1.1], by nlinarith [hv.2]⟩, fun v hv => (gS _ ⟨by nlinarith [hv.1, hu1.1],
         by nlinarith [hv.2]⟩).1, ⟨u, hu, by simpa using hm⟩,
       fun v hv => sub ⟨_, ⟨by nlinarith [hv.1], by nlinarith [hv.2]⟩, rfl⟩, ?_⟩
     exact (collar_end_limit (y := y₁) (G := fun w => (a.T w).im)
-      (y1.2.trans (by norm_num)) g4 k3).comp (to_one u1' (by ring))
+      (y1.2.trans (by norm_num)) g4 k3).comp (to_one (sub_pos.2 (ut.trans t1)) (by ring))
   · -- the short curve
     obtain ⟨s, s1, s2, s3, s4, s5⟩ := exists_inv n1 (V₀.holo.mono NU) (o4.mono NO)
     obtain ⟨ρ', r0, hr⟩ := Metric.isOpen_iff.1 s1 q ⟨w₀, CN hw₀, ew₀⟩
@@ -617,7 +624,7 @@ theorem Stg.zero (H : Stg b c n t t' ρ y y' K x J l p U C L Y pr fs is h P a W 
     have z1 : (1 : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨zero_le_one, le_rfl⟩
     have hb := b2 true σ (hu' _ _ hσ)
     have hst : P e (β true σ + m) = s (κ 0) := by
-      rw [per _ hb.1]
+      rw [Pw.per_int A.period m _ hb.1]
       refine o4 (NO _ (b4 true σ (hu' _ _ hσ)).1) (NO _ (inN 0 z0)) ?_
       rw [hb.2, prs 0 z0, c2]; simp
     obtain ⟨G, G1, G2, G3, G4⟩ := A.lift {z : ℂ | z.re ∈ Icc (0 : ℝ) 1} ((convex_Icc (0 : ℝ)
@@ -630,12 +637,10 @@ theorem Stg.zero (H : Stg b c n t t' ρ y y' K x J l p U C L Y pr fs is h P a W 
     have GP : ∀ v ∈ Icc (0 : ℝ) 1, P e (G v) = s (κ v) := fun v hv => by simpa using G3 _ (mem v hv)
     have Gc : ContinuousOn (fun v : ℝ => G v) (Icc 0 1) := G1.comp continuous_ofReal.continuousOn
         mem
-    have GV : G ((1 : ℝ) : ℂ) ∈ V := by
-      refine v2 ((fun v : ℝ => G v) '' Icc 0 1) ?_ (isPreconnected_Icc.image _ Gc) ?_ ⟨_, ⟨0, z0,
-          rfl⟩, ?_⟩ ⟨1, z1, rfl⟩
-      · rintro _ ⟨v, hv, rfl⟩; exact G2 (mem v hv)
-      · rintro _ ⟨v, hv, rfl⟩; simp only; rw [GP v hv]; exact inN v hv
-      · simp only [ofReal_zero]; rw [G4]; exact βV true σ hσ m
+    have GV : G ((1 : ℝ) : ℂ) ∈ V :=
+      end_mem_of_collar (g := fun v : ℝ => G v) v2 zero_le_one Gc (fun v hv => G2 (mem v hv))
+        (fun v hv => by simp only; rw [GP v hv]; exact inN v hv)
+        (by simp only [ofReal_zero]; rw [G4]; exact βV true σ hσ m)
     obtain ⟨m', hm'⟩ := onβ false _ GV (by rw [GP 1 z1]; exact inN 1 z1)
         σ hσ (by rw [GP 1 z1, prs 1 z1, c3]; simp)
     refine ⟨σ, hσ, m', reverse_unit_curve (good := fun z => pr 0 (P e z) ∈ Ws c l n t t' x i 1)

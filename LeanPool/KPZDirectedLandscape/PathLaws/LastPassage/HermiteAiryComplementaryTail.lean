@@ -276,6 +276,13 @@ private theorem complementary_step_integral_tail_bound {h R a B : ℝ}
     (Real.exp_le_exp.mpr (mul_le_mul_of_nonpos_left hJR (neg_nonpos.mpr ha.le)))
     hB)
 
+private theorem abs_add_sub_lt_of_thirds {I b c t ε B : ℝ} (hI : |I - b| < ε / 3)
+    (hb : |b - c| < ε / 3) (ht : |t| ≤ B) (hB : B < ε / 3) : |I + t - c| < ε := by
+  rw [show I + t - c = (I - b) + (b - c) + t by ring]
+  have hsum : |I - b| + |b - c| + |t| < ε := by linarith only [hI, hb, ht, hB]
+  exact ((abs_add_le ((I - b) + (b - c)) t).trans
+    (add_le_add (abs_add_le (I - b) (b - c)) le_rfl)).trans_lt hsum
+
 /-- The signed complementary Hermite series converges directly to the negative-energy
 integral of Adler–van Moerbeke, Proposition 7.1, `t<s`. The tail is controlled by
 the Krasikov estimate (7.8) and the geometric remainder (7.10), and the limit by
@@ -476,19 +483,7 @@ theorem tendsto_complementary_hermite_series {u v d : ℝ} (hd : 0 < d) {x y clo
     rw [hsplitI, Real.dist_eq]
     rw [Real.dist_eq] at hdist hGR
     rw [Real.norm_eq_abs] at htail
-    let I := ∫ z in Set.Icc 0 (2*R), P n z
-    let b := ∫ z in Set.Icc 0 (2*R), G z
-    let c := ∫ z in Set.Ici 0, G z
-    let t := ∫ z in Set.Ioi (2*R), P n z
-    change |I+t-c| < ε
-    rw [show I+t-c = (I-b)+(b-c)+t by ring]
-    have hε' : |I-b| + |b-c| + |t| < ε := by
-      change |I-b| < ε/3 at hdist
-      change |b-c| < ε/3 at hGR
-      change |t| ≤ B₀ * Real.exp (-a*R) at htail
-      linarith only [hdist, hGR, htail, hsmallR]
-    exact ((abs_add_le ((I-b)+(b-c)) t).trans
-      (add_le_add (abs_add_le (I-b) (b-c)) le_rfl)).trans_lt hε'
+    exact abs_add_sub_lt_of_thirds hdist hGR htail hsmallR
   refine ⟨airyContour_integrable, hs, hK, ?_⟩
   -- Restore the discarded series using the vanishing printed remainder.
   have hfull := hlim.add hrem

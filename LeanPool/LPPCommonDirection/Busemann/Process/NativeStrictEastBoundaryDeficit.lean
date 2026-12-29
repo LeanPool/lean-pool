@@ -28,6 +28,13 @@ open scoped ENNReal NNReal Topology
 
 namespace LPP.Busemann
 
+private theorem tendsto_natCast_div_self :
+    Tendsto (fun n : ℕ => (n : ℝ) / (n : ℝ)) atTop (𝓝 (1 : ℝ)) := by
+  apply tendsto_const_nhds.congr'
+  filter_upwards [eventually_gt_atTop 0] with n hn
+  have hnR : (n : ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hn)
+  rw [div_self hnR]
+
 /-- The one-sided east value is strictly below the recovering cocycle outside
 its whole single-tilt contact face. The proof uses the actual paired restricted
 limits and derivative-derived class preference in GRS arXiv:1510.00859v2,
@@ -117,11 +124,8 @@ theorem ae_native_strict_east_boundary_deficit (μ : Measure ℝ) [IsProbability
     have hShape := (hContinuous.tendsto t).comp hlim
     simpa only [Function.comp_def, q, sub_add_cancel, zero_add] using hResidual.add hShape
   let axis : ℕ → ℕ × ℕ := fun n => (n, 0)
-  have hAxisRatio : Tendsto (fun n => ((axis n).1 : ℝ) / (n : ℝ)) atTop (𝓝 (1 : ℝ)) := by
-    apply tendsto_const_nhds.congr'
-    filter_upwards [eventually_gt_atTop 0] with n hn
-    have hnR : (n : ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hn)
-    simp only [axis, div_self hnR]
+  have hAxisRatio : Tendsto (fun n => ((axis n).1 : ℝ) / (n : ℝ)) atTop (𝓝 (1 : ℝ)) :=
+    tendsto_natCast_div_self
   have hAxisOrdinary : Tendsto (fun n => lastPassage (processEnvironment s) x (axis n) / (n : ℝ))
       atTop (𝓝 (g (1, 0))) := by
     simpa only [q, sub_self, Real.toNNReal_zero, Real.toNNReal_one] using hOrdinaryLimit axis (by

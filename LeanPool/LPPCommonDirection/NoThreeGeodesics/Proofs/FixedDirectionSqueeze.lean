@@ -236,12 +236,8 @@ theorem fixed_direction_limits_of_coupled_squeeze {μ : Measure ℝ} [IsProbabil
         filter_upwards [hTargetEq] with n hn
         simp [natField, seqField, hn]
       exact hFullNat.congr' hNatEq
-    have hEdges : ∀ z i, Tendsto (fun n => seqField n z (z + finiteEdgeStep i)) atTop
-        (𝓝 (Bplus (hR (rightEndpoint (rightEndpoint ξ))) z (z + finiteEdgeStep i) s)) := by
-      intro z i
-      exact hEdgeLimit z i
     have hPairLimit := LPP.Busemann.tendsto_additive_pair_of_edge_tendsto seqField (fun a b =>
-      Bplus (hR (rightEndpoint (rightEndpoint ξ))) a b s) hSeqAdd hLimitFieldAdd hEdges x y
+      Bplus (hR (rightEndpoint (rightEndpoint ξ))) a b s) hSeqAdd hLimitFieldAdd hEdgeLimit x y
     -- Every fixed pair is eventually below the same target sequence.
     obtain ⟨Nx, hNx⟩ := faceDirectedSequence_eventually_reaches
       μ hμ hAbsoluteMoment g hShape ξ v hv x

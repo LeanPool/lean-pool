@@ -76,6 +76,11 @@ private theorem rectangle_difference (l₀ u₀ l₁ u₁ : ℕ) (h₀ : l₀ �
     interval_difference l₀ u₀ h₀]
   ring
 
+private theorem tendsto_floor_mul_div (β : ℝ) (hβ : 0 ≤ β) : Tendsto
+    (fun n : ℕ => (⌊(n : ℝ) * β⌋₊ : ℝ) / (n : ℝ)) atTop (𝓝 β) := by
+  simpa only [Function.comp_def, mul_comm] using
+    (tendsto_nat_floor_mul_div_atTop hβ).comp tendsto_natCast_atTop_atTop
+
 /-- The canonical centered displacements for a lattice action have vanishing fixed-box averages, as
 in JR arXiv:1810.03580v3, Appendix B, Lemma B.6. -/
 theorem ae_tendsto_fixed_box_centered_displacements_of_action {Ω : Type*} [mΩ : MeasurableSpace Ω]
@@ -136,10 +141,6 @@ theorem ae_tendsto_fixed_box_centered_displacements_of_action {Ω : Type*} [mΩ 
     apply ae_all_iff.mpr; intro x
     apply ae_all_iff.mpr; intro y
     exact ae_all_iff.mpr (fun z => hB.2.1 x y z)
-  have hFloor (β : ℝ) (hβ : 0 ≤ β) : Tendsto
-      (fun n : ℕ => (⌊(n : ℝ) * β⌋₊ : ℝ) / (n : ℝ)) atTop (𝓝 β) := by
-    simpa only [Function.comp_def, mul_comm] using
-      (tendsto_nat_floor_mul_div_atTop hβ).comp tendsto_natCast_atTop_atTop
   have hPositive (β : Fin 2 → ℝ) (hβ : ∀ j, 0 < β j) : ∀ᵐ s ∂P,
       (∀ i : Fin 2, Tendsto (fun n : ℕ =>
         (∑ k ∈ Z (β 0) n, Fbar (k • finiteEdgeStep i) s) / (n : ℝ)^2) atTop (𝓝 0)) ∧
@@ -179,7 +180,7 @@ theorem ae_tendsto_fixed_box_centered_displacements_of_action {Ω : Type*} [mΩ 
           (∑ k ∈ Z (β 0) n, (((k + 1 : ℤ) : ℝ) / (n : ℝ)) *
             v i (k • finiteEdgeStep i)) / (n : ℝ)) atTop (𝓝 0) := by
         simpa only [one_mul, zero_add, v] using hs.1 i 0 1
-      have hh := ((hFloor (β 0) (hβ 0).le).mul h0).sub h1
+      have hh := ((tendsto_floor_mul_div (β 0) (hβ 0).le).mul h0).sub h1
       simp only [mul_zero, sub_zero] at hh
       apply hh.congr'
       filter_upwards [] with n
@@ -217,8 +218,8 @@ theorem ae_tendsto_fixed_box_centered_displacements_of_action {Ω : Type*} [mΩ 
           (n : ℝ)^2) atTop (𝓝 0) := by
       simpa only [one_mul, zero_add, v, show (1 : Fin 2) ≠ 0 by decide, ite_false]
         using hs.2 σ 1 0 1
-    have hh := ((hFloor (β 1) (hβ 1).le).mul (hRayLimit (σ 0))).add
-      (((hFloor (β 1) (hβ 1).le).mul h0).sub h1)
+    have hh := ((tendsto_floor_mul_div (β 1) (hβ 1).le).mul (hRayLimit (σ 0))).add
+      (((tendsto_floor_mul_div (β 1) (hβ 1).le).mul h0).sub h1)
     simp only [mul_zero, sub_zero, add_zero] at hh
     apply hh.congr'
     filter_upwards [] with n

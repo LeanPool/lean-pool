@@ -69,6 +69,21 @@ private theorem add_mul_le_add_mul {x y d e q C : ℝ} (he : e ≤ C) (hq : 0 �
   have h := mul_le_mul_of_nonneg_right he hq
   linarith only [h]
 
+private theorem measureReal_le_good_add_bad {Ω : Type*} [MeasurableSpace Ω] (ν : Measure Ω)
+    [IsFiniteMeasure ν] (E U V : Set Ω) :
+    ν.real E ≤ ν.real (E ∩ Uᶜ ∩ Vᶜ) + ν.real U + ν.real V := by
+  have hsub : E ⊆ (E ∩ Uᶜ ∩ Vᶜ) ∪ U ∪ V := by
+    intro ω hω
+    by_cases hu : ω ∈ U
+    · exact Or.inl (Or.inr hu)
+    · by_cases hv : ω ∈ V
+      · exact Or.inr hv
+      · exact Or.inl (Or.inl ⟨⟨hω, hu⟩, hv⟩)
+  have hu1 := measureReal_union_le (μ := ν) ((E ∩ Uᶜ ∩ Vᶜ) ∪ U) V
+  have hu2 := measureReal_union_le (μ := ν) (E ∩ Uᶜ ∩ Vᶜ) U
+  have hmono := measureReal_mono (μ := ν) hsub
+  linarith only [hu1, hu2, hmono]
+
 /-- The finite-`s` change-of-measure inequality from the proof of Lemma 4.2 of the
 differentiability preprint, without the final limit. `α`, `c'` and the good set
 `I` come from part (ii) of Lemma 4.1 with `β = 16^(-1/φ)`; `δ`, `λ`, `R` are as
@@ -191,18 +206,8 @@ theorem tilt_change_of_measure_le (μ : Measure ℝ) [IsProbabilityMeasure μ] (
   have hE0 : MeasurableSet E0 := (hEv.inter hUb.compl).inter hVb.compl
   -- Split the event: `P(E) ≤ P(E°) + P(Uᶜ) + P(Vᶜ)`.
   have hsplit : (environmentLaw μ).real Ev ≤
-      (environmentLaw μ).real E0 + (environmentLaw μ).real Ub + (environmentLaw μ).real Vb := by
-    have hsub : Ev ⊆ E0 ∪ Ub ∪ Vb := by
-      intro ω hω
-      by_cases hu : ω ∈ Ub
-      · exact Or.inl (Or.inr hu)
-      · by_cases hv : ω ∈ Vb
-        · exact Or.inr hv
-        · exact Or.inl (Or.inl ⟨⟨hω, hu⟩, hv⟩)
-    have hu1 := measureReal_union_le (μ := environmentLaw μ) (E0 ∪ Ub) Vb
-    have hu2 := measureReal_union_le (μ := environmentLaw μ) E0 Ub
-    have hmono := measureReal_mono (μ := environmentLaw μ) hsub
-    linarith only [hu1, hu2, hmono]
+      (environmentLaw μ).real E0 + (environmentLaw μ).real Ub + (environmentLaw μ).real Vb :=
+    measureReal_le_good_add_bad (environmentLaw μ) Ev Ub Vb
   -- Fiber by fiber: on `E°` the boost fails with
   -- conditional probability at most `4/λ`.
   have hfiber : ∀ w ∈ E0, ((environmentLaw μ).prod (Measure.infinitePi (fun _ : Lattice =>

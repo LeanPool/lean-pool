@@ -1174,7 +1174,8 @@ lemma memLp_kernelSection (x : ℂ) (R : ℝ) (hR : 0 < R) :
     apply AEStronglyMeasurable.indicator _ measurableSet_ball.compl
     apply Measurable.aestronglyMeasurable
     unfold beurlingKernel; fun_prop
-  rw [MemLp, eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by norm_num) hmeas]
+  rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero,
+    eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by norm_num) hmeas]
   simp only [ENNReal.toReal_ofNat]
   simp_rw [show ((2 : ℝ)) = ((2 : ℕ):ℝ) by norm_num, ENNReal.rpow_natCast]
   -- ∫⁻ ‖indicator ...‖ₑ^2 = ∫⁻_{(ball x R)ᶜ} ‖beurlingKernel x y‖ₑ^2
