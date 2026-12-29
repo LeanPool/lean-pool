@@ -201,8 +201,8 @@ coarse source is measurable for the global sigma-fields and leaves the energy
 unchanged. -/
 theorem measurable_Mu_coeffSpace {U : Set (Vec d)} (hUopen : IsOpen U)
     (hUbdd : IsBoundedDomain U) (hvol : 0 < (volume U).toReal) (P0 : BlockVec d) :
-    Measurable fun a : CoeffSpace d => Mu U P0 (⇑a.1 : CoeffField d) := by
-  have hEq : (fun a : CoeffSpace d => Mu U P0 (⇑a.1 : CoeffField d))
+    Measurable fun a : CoeffSpace d => Mu U P0 (⇑a.val : CoeffField d) := by
+  have hEq : (fun a : CoeffSpace d => Mu U P0 (⇑a.val : CoeffField d))
       = (fun b : Source.Coarse.Carrier d => Mu U P0 (b.1 : CoeffField d)) ∘
         sourceRepresentative := by
     funext a

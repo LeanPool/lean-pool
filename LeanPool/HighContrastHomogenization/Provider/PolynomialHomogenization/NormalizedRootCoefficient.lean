@@ -72,21 +72,21 @@ namespace CoeffSpace
 /-- Positive scalar multiplication on the qualitative coefficient space. -/
 @[expose]
 def positiveScale (c : ℝ) (hc : 0 < c) (a : CoeffSpace d) : CoeffSpace d where
-  val := c • a.1
+  val := c • a.val
   property := by
     intro R hR
-    obtain ⟨lam, Lam, hlam, hle, hEll⟩ := a.2 R hR
+    obtain ⟨lam, Lam, hlam, hle, hEll⟩ := a.property R hR
     refine ⟨c * lam, c * Lam, mul_pos hc hlam,
       mul_le_mul_of_nonneg_left hle hc.le, ?_⟩
-    filter_upwards [hEll, AEEqFun.coeFn_smul c a.1] with x hx hscale hxb
+    filter_upwards [hEll, AEEqFun.coeFn_smul c a.val] with x hx hscale hxb
     rw [hscale]
     exact isEllipticMatrix_positive_smul hc (hx hxb)
 
 /-- The positive scalar action has its expected pointwise representative. -/
 theorem positiveScale_ae (c : ℝ) (hc : 0 < c) (a : CoeffSpace d) :
     (⇑(a.positiveScale c hc).1 : CoeffField d) =ᵐ[volume]
-      fun x ↦ c • (a.1 x : Mat d) := by
-  exact AEEqFun.coeFn_smul c a.1
+      fun x ↦ c • (a.val x : Mat d) := by
+  exact AEEqFun.coeFn_smul c a.val
 
 /-- Restriction to a Chapter 2 domain is an a.e. scalar rescaling. -/
 theorem coeffOn_positiveScale_AEScaled (c : ℝ) (hc : 0 < c)

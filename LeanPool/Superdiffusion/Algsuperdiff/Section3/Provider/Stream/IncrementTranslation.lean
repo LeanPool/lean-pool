@@ -333,7 +333,7 @@ theorem isBigOWith_gammaSigma_cubeAverage_streamIncrementLpDensity_cutoffLaw
     IndependentSums.IsBigOWith (cutoffSampleLaw M).toMeasure
       (IndependentSums.gammaSigma (2 / p))
       (fun omega : CutoffSample d =>
-        cubeAverage Q (streamIncrementLpDensity p n m omega.1))
+        cubeAverage Q (streamIncrementLpDensity p n m omega.val))
       (streamIncrementLpMassScale M p n m) :=
   isBigOWith_cutoffSampleLaw_comp_val
     (isBigOWith_gammaSigma_cubeAverage_streamIncrementLpDensity M hp hnm Q)

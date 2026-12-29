@@ -317,7 +317,7 @@ theorem cutoffUpperEllipticityLiteral_eq_coeffField (M : ABKModel d)
     (m L : ℤ) (s : ℝ) (q : CoarseEllipticityExponent)
     (omega : Cutoff.CutoffSample d) :
     Observable.cutoffUpperEllipticityLiteral M m L s q omega
-      = Book.Ch04.LambdaSqCoeffField (originCube d m) s q.1
+      = Book.Ch04.LambdaSqCoeffField (originCube d m) s q.val
           (Cutoff.coefficientCutoff M.nu L omega) :=
   rfl
 
@@ -327,7 +327,7 @@ theorem cutoffLowerEllipticityInvLiteral_eq_coeffField (M : ABKModel d)
     (m L : ℤ) (s : ℝ) (q : CoarseEllipticityExponent)
     (omega : Cutoff.CutoffSample d) :
     Observable.cutoffLowerEllipticityInvLiteral M m L s q omega
-      = (Book.Ch04.lambdaSqCoeffField (originCube d m) s q.1
+      = (Book.Ch04.lambdaSqCoeffField (originCube d m) s q.val
           (Cutoff.coefficientCutoff M.nu L omega))⁻¹ :=
   rfl
 

@@ -88,11 +88,11 @@ theorem CanonicalPullbackCorrectorFamily.physicalLiouvilleDoubleInclusion
     (a : CoeffSpace d) (x : ℝ) (hgood : GoodScale abar a x) :
     ∀ theta : ℝ, theta ∈ Set.Ioo (0 : ℝ) 1 →
       (∀ (v : Vec d → ℝ) (Dv : Vec d → Vec d),
-        MemLiouvilleClass (fun y ↦ a.1 y) theta v Dv →
+        MemLiouvilleClass (fun y ↦ a.val y) theta v Dv →
         ∃ (e : Vec d) (c : ℝ),
           v =ᵐ[volume] fun y ↦ vecDot e y + Phi e a y + c) ∧
       ∀ (e : Vec d) (c : ℝ),
-        MemLiouvilleClass (fun y ↦ a.1 y) theta
+        MemLiouvilleClass (fun y ↦ a.val y) theta
           (fun y ↦ vecDot e y + Phi e a y + c)
           (fun y ↦ e + gradPhi e a y) := by
   intro theta htheta
@@ -140,7 +140,7 @@ theorem CanonicalPullbackCorrectorFamily.physicalLiouvilleDoubleInclusion
   have hLT : matTranspose L = L := by
     simpa only [L] using normalizedRoot_transpose_eq hS
   have htransport : ∀ (v : Vec d → ℝ) (Dv : Vec d → Vec d),
-      MemLiouvilleClass (fun y ↦ a.1 y) theta v Dv ↔
+      MemLiouvilleClass (fun y ↦ a.val y) theta v Dv ↔
         MemLiouvilleClass b theta
           (fun y ↦ v (matVecMul L y))
           (fun y ↦ matVecMul (matTranspose L) (Dv (matVecMul L y))) := by

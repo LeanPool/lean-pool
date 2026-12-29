@@ -425,15 +425,15 @@ private theorem centeredHsFull_le_h1_root
     centeredCubeEuclideanHsFullENorm s
         (testCubeVectorH1 n psi hpsi).centeredEuclideanL2Field ≤
       (2 * continuousKEuclideanHsFullENormConstant s d *
-          (1 + (ENNReal.ofReal ((2 - 2 * s.1)⁻¹)) ^ ((2 : ℝ)⁻¹))) *
-        (ENNReal.ofReal (centeredCubeScale n)) ^ (1 - s.1) *
+          (1 + (ENNReal.ofReal ((2 - 2 * s.val)⁻¹)) ^ ((2 : ℝ)⁻¹))) *
+        (ENNReal.ofReal (centeredCubeScale n)) ^ (1 - s.val) *
           (h1NormSq (openCubeSet (originCube d n)) psi) ^ (1 / 2 : ℝ) := by
   let F := (testCubeVectorH1 n psi hpsi).centeredEuclideanL2Field
   let G := pulledTestCompetitor n psi hpsi
   let a : ℝ≥0∞ := ENNReal.ofReal (centeredCubeScale n)
   let A : ℝ≥0∞ := continuousKEuclideanHsFullENormConstant s d
   let B : ℝ≥0∞ :=
-    (ENNReal.ofReal ((2 - 2 * s.1)⁻¹)) ^ ((2 : ℝ)⁻¹)
+    (ENNReal.ofReal ((2 - 2 * s.val)⁻¹)) ^ ((2 : ℝ)⁻¹)
   let H : ℝ≥0∞ := h1NormSq (openCubeSet (originCube d n)) psi
   have ha0 : a ≠ 0 := ENNReal.ofReal_ne_zero_iff.mpr (centeredCubeScale_pos n)
   have hat : a ≠ ∞ := ENNReal.ofReal_ne_top
@@ -477,21 +477,21 @@ private theorem centeredHsFull_le_h1_root
       l2_add_pulledGradient_le_h1 n psi hpsi
   rw [centeredCubeEuclideanHsFullENorm_eq_scale_mul_pullbackToUnit]
   calc
-    a ^ (-s.1) * euclideanHsFullENorm s F.pullbackToUnit ≤
-        a ^ (-s.1) * (A * continuousKFullENorm s F.pullbackToUnit) := by
+    a ^ (-s.val) * euclideanHsFullENorm s F.pullbackToUnit ≤
+        a ^ (-s.val) * (A * continuousKFullENorm s F.pullbackToUnit) := by
       exact mul_le_mul_right
         (by simpa only [A] using
           euclideanHsFullENorm_le_mul_continuousKFullENorm s F.pullbackToUnit) _
-    _ ≤ a ^ (-s.1) *
+    _ ≤ a ^ (-s.val) *
         (A * ((1 + B) *
           ((centeredCubeDomain d n).normalizedEuclideanLpENorm 2 F +
             ENNReal.ofReal (continuousKGradientNorm G)))) := by
       gcongr
-    _ ≤ a ^ (-s.1) * (A * ((1 + B) *
+    _ ≤ a ^ (-s.val) * (A * ((1 + B) *
           (2 * a * H ^ (1 / 2 : ℝ)))) := by
       gcongr
-    _ = (2 * A * (1 + B)) * a ^ (1 - s.1) * H ^ (1 / 2 : ℝ) := by
-      rw [show (1 - s.1) = (-s.1) + 1 by ring,
+    _ = (2 * A * (1 + B)) * a ^ (1 - s.val) * H ^ (1 / 2 : ℝ) := by
+      rw [show (1 - s.val) = (-s.val) + 1 by ring,
         ENNReal.rpow_add _ _ ha0 hat, ENNReal.rpow_one]
       ring
     _ = _ := by rfl
@@ -502,12 +502,12 @@ private theorem centeredHsEnergy_eq_fracSeminormSq
     (hpsi : IsLocalVecTest (openCubeSet (originCube d n)) psi) :
     centeredCubeEuclideanHsEnergy s
         (testCubeVectorH1 n psi hpsi).centeredEuclideanL2Field =
-      fracSeminormSq (openCubeSet (originCube d n)) s.1 psi := by
+      fracSeminormSq (openCubeSet (originCube d n)) s.val psi := by
   let Q : TriadicCube d := originCube d n
   let mu : Measure (Vec d) := volume.restrict (cubeSet Q)
   let K : Vec d × Vec d → ℝ≥0∞ := fun z => ENNReal.ofReal
     (vecNormSq (psi z.1 - psi z.2) /
-      euclideanDist z.1 z.2 ^ ((d : ℝ) + 2 * s.1))
+      euclideanDist z.1 z.2 ^ ((d : ℝ) + 2 * s.val))
   have hpsiCube : AEStronglyMeasurable psi mu := by
     rw [show mu = volume.restrict (openCubeSet Q) by
       simp only [mu, volume_restrict_cubeSet_eq_volume_restrict_openCubeSet]]
@@ -527,7 +527,7 @@ private theorem centeredHsEnergy_eq_fracSeminormSq
     unfold euclideanDist euclideanNorm
     exact (continuous_vecNormSq.comp (continuous_fst.sub continuous_snd)).sqrt
   have hden : Measurable (fun z : Vec d × Vec d =>
-      euclideanDist z.1 z.2 ^ ((d : ℝ) + 2 * s.1)) :=
+      euclideanDist z.1 z.2 ^ ((d : ℝ) + 2 * s.val)) :=
     hdist.measurable.pow measurable_const
   have hK : AEMeasurable K (mu.prod mu) :=
     (hnum.div hden.aemeasurable).ennreal_ofReal
@@ -561,8 +561,8 @@ private theorem centeredHsEnergy_eq_fracSeminormSq
 private theorem hs_volumeWeight_eq {d : ℕ} [NeZero d]
     (s : FractionalOrder) (n : ℤ) :
     volume (openCubeSet (originCube d n)) ^
-        (-(2 * s.1) / (d : ℝ)) =
-      (ENNReal.ofReal (centeredCubeScale n)) ^ (-2 * s.1) := by
+        (-(2 * s.val) / (d : ℝ)) =
+      (ENNReal.ofReal (centeredCubeScale n)) ^ (-2 * s.val) := by
   have hvol : volume (openCubeSet (originCube d n)) =
       ENNReal.ofReal (cubeVolume (originCube d n)) := by
     exact (ENNReal.toReal_eq_toReal_iff'
@@ -571,7 +571,7 @@ private theorem hs_volumeWeight_eq {d : ℕ} [NeZero d]
           ENNReal.toReal_ofReal (cubeVolume_nonneg _)])
   rw [hvol, cubeVolume_eq_pow_scale]
   change ENNReal.ofReal ((centeredCubeScale n) ^ d) ^
-      (-(2 * s.1) / (d : ℝ)) = _
+      (-(2 * s.val) / (d : ℝ)) = _
   rw [ENNReal.ofReal_pow (centeredCubeScale_pos n).le]
   rw [← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]
   congr 1
@@ -597,31 +597,31 @@ private theorem hsNormSq_le_centeredHsFull_sq
     {d : ℕ} [NeZero d] (s : FractionalOrder) (n : ℤ)
     (psi : Vec d → Vec d)
     (hpsi : IsLocalVecTest (openCubeSet (originCube d n)) psi) :
-    hsNormSq (openCubeSet (originCube d n)) s.1 psi ≤
+    hsNormSq (openCubeSet (originCube d n)) s.val psi ≤
       (centeredCubeEuclideanHsFullENorm s
         (testCubeVectorH1 n psi hpsi).centeredEuclideanL2Field) ^ (2 : ℕ) := by
   let F := (testCubeVectorH1 n psi hpsi).centeredEuclideanL2Field
   let a : ℝ≥0∞ := ENNReal.ofReal (centeredCubeScale n)
   let L : ℝ≥0∞ :=
     (centeredCubeDomain d n).normalizedEuclideanLpENorm 2 F
-  let X : ℝ≥0∞ := a ^ (-s.1) * L
+  let X : ℝ≥0∞ := a ^ (-s.val) * L
   let Y : ℝ≥0∞ := centeredCubeEuclideanHsESeminorm s F
   have hX : X ^ (2 : ℕ) =
       volume (openCubeSet (originCube d n)) ^
-          (-(2 * s.1) / (d : ℝ)) *
+          (-(2 * s.val) / (d : ℝ)) *
         eVolumeAverage (openCubeSet (originCube d n))
           (fun x => ENNReal.ofReal (vecNormSq (psi x))) := by
     dsimp only [X, a, L, F]
     rw [mul_pow]
     rw [← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]
-    have hexp : (-s.1) * ((2 : ℕ) : ℝ) = -2 * s.1 := by
+    have hexp : (-s.val) * ((2 : ℕ) : ℝ) = -2 * s.val := by
       norm_num
       ring
     rw [hexp]
     rw [← hs_volumeWeight_eq (d := d) s n]
     rw [centeredEuclideanL2Field_norm_sq n psi hpsi]
   have hY : Y ^ (2 : ℕ) =
-      fracSeminormSq (openCubeSet (originCube d n)) s.1 psi := by
+      fracSeminormSq (openCubeSet (originCube d n)) s.val psi := by
     dsimp only [Y]
     unfold centeredCubeEuclideanHsESeminorm
     rw [rpow_half_nat_sq]
@@ -635,9 +635,9 @@ private theorem hsNormSq_le_centeredHsFull_sq
 
 private theorem centeredScale_orderPower_eq
     (s : FractionalOrder) (n : ℤ) :
-    (ENNReal.ofReal (centeredCubeScale n)) ^ (2 * (1 - s.1)) =
+    (ENNReal.ofReal (centeredCubeScale n)) ^ (2 * (1 - s.val)) =
       ENNReal.ofReal
-        ((3 : ℝ) ^ (2 * (1 - s.1) * (n : ℝ))) := by
+        ((3 : ℝ) ^ (2 * (1 - s.val) * (n : ℝ))) := by
   have hscale : ENNReal.ofReal (centeredCubeScale n) =
       (3 : ℝ≥0∞) ^ (n : ℝ) := by
     unfold centeredCubeScale
@@ -646,8 +646,8 @@ private theorem centeredScale_orderPower_eq
     norm_num
   rw [hscale, ← ENNReal.rpow_mul]
   have hrhs : ENNReal.ofReal
-      ((3 : ℝ) ^ (2 * (1 - s.1) * (n : ℝ))) =
-        (3 : ℝ≥0∞) ^ (2 * (1 - s.1) * (n : ℝ)) := by
+      ((3 : ℝ) ^ (2 * (1 - s.val) * (n : ℝ))) =
+        (3 : ℝ≥0∞) ^ (2 * (1 - s.val) * (n : ℝ)) := by
     rw [← ENNReal.ofReal_rpow_of_pos (show (0 : ℝ) < 3 by norm_num)]
     norm_num
   rw [hrhs]
@@ -672,13 +672,13 @@ theorem exists_hsNormSq_le_h1NormSq
     ∃ K : ℝ, 0 < K ∧
       ∀ (n : ℤ) (psi : Vec d → Vec d),
         IsLocalVecTest (openCubeSet (originCube d n)) psi →
-          hsNormSq (openCubeSet (originCube d n)) s.1 psi ≤
+          hsNormSq (openCubeSet (originCube d n)) s.val psi ≤
             ENNReal.ofReal
-                (K * (3 : ℝ) ^ (2 * (1 - s.1) * (n : ℝ))) *
+                (K * (3 : ℝ) ^ (2 * (1 - s.val) * (n : ℝ))) *
               h1NormSq (openCubeSet (originCube d n)) psi := by
   let A : ℝ≥0∞ := continuousKEuclideanHsFullENormConstant s d
   let B : ℝ≥0∞ :=
-    (ENNReal.ofReal ((2 - 2 * s.1)⁻¹)) ^ ((2 : ℝ)⁻¹)
+    (ENNReal.ofReal ((2 - 2 * s.val)⁻¹)) ^ ((2 : ℝ)⁻¹)
   let C : ℝ≥0∞ := 2 * A * (1 + B)
   have hBtop : B < ∞ := by
     dsimp only [B]
@@ -699,13 +699,13 @@ theorem exists_hsNormSq_le_h1NormSq
   let a : ℝ≥0∞ := ENNReal.ofReal (centeredCubeScale n)
   have hfull : centeredCubeEuclideanHsFullENorm s
       (testCubeVectorH1 n psi hpsi).centeredEuclideanL2Field ≤
-        C * a ^ (1 - s.1) * H ^ ((2 : ℝ)⁻¹) := by
+        C * a ^ (1 - s.val) * H ^ ((2 : ℝ)⁻¹) := by
     simpa only [C, A, B, a, H, one_div] using
       centeredHsFull_le_h1_root s n psi hpsi
   have hsq :
       (centeredCubeEuclideanHsFullENorm s
         (testCubeVectorH1 n psi hpsi).centeredEuclideanL2Field) ^ (2 : ℕ) ≤
-        (C * a ^ (1 - s.1) * H ^ ((2 : ℝ)⁻¹)) ^ (2 : ℕ) :=
+        (C * a ^ (1 - s.val) * H ^ ((2 : ℝ)⁻¹)) ^ (2 : ℕ) :=
     pow_le_pow_left' hfull 2
   have hCoeff : C ^ (2 : ℕ) ≤ ENNReal.ofReal K := by
     calc
@@ -718,21 +718,21 @@ theorem exists_hsNormSq_le_h1NormSq
         dsimp only [K]
         exact le_add_of_nonneg_right zero_le_one
   calc
-    hsNormSq (openCubeSet (originCube d n)) s.1 psi ≤
+    hsNormSq (openCubeSet (originCube d n)) s.val psi ≤
         (centeredCubeEuclideanHsFullENorm s
           (testCubeVectorH1 n psi hpsi).centeredEuclideanL2Field) ^ (2 : ℕ) :=
       hsNormSq_le_centeredHsFull_sq s n psi hpsi
-    _ ≤ (C * a ^ (1 - s.1) * H ^ ((2 : ℝ)⁻¹)) ^ (2 : ℕ) := hsq
-    _ = C ^ (2 : ℕ) * a ^ (2 * (1 - s.1)) * H :=
-      scaled_root_sq C a H (1 - s.1)
-    _ ≤ ENNReal.ofReal K * a ^ (2 * (1 - s.1)) * H := by
+    _ ≤ (C * a ^ (1 - s.val) * H ^ ((2 : ℝ)⁻¹)) ^ (2 : ℕ) := hsq
+    _ = C ^ (2 : ℕ) * a ^ (2 * (1 - s.val)) * H :=
+      scaled_root_sq C a H (1 - s.val)
+    _ ≤ ENNReal.ofReal K * a ^ (2 * (1 - s.val)) * H := by
       gcongr
     _ = ENNReal.ofReal K *
           ENNReal.ofReal
-            ((3 : ℝ) ^ (2 * (1 - s.1) * (n : ℝ))) * H := by
+            ((3 : ℝ) ^ (2 * (1 - s.val) * (n : ℝ))) * H := by
       rw [centeredScale_orderPower_eq]
     _ = ENNReal.ofReal
-          (K * (3 : ℝ) ^ (2 * (1 - s.1) * (n : ℝ))) * H := by
+          (K * (3 : ℝ) ^ (2 * (1 - s.val) * (n : ℝ))) * H := by
       rw [ENNReal.ofReal_mul hKpos.le]
     _ = _ := by rfl
 

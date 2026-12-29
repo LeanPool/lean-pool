@@ -283,7 +283,7 @@ def largeScaleEventBase (M : ABKModel d) (n : ℤ) (theta : ℝ) :
     Set (Cutoff.CutoffSample d) :=
   {omega | (∑' k : {k : ℤ // n ≤ k},
       ENNReal.ofReal (Real.rpow (3 : ℝ) ((2 - M.gamma) * (n : ℝ)) *
-        Section4.Support.shellW1InfGradNorm n (omega.1 k.1))) ≤ ENNReal.ofReal theta}
+        Section4.Support.shellW1InfGradNorm n (omega.val k.val))) ≤ ENNReal.ofReal theta}
 
 /-- **The large-scale event on `y + □_n`**, realized by translating the sample. -/
 def largeScaleEvent (M : ABKModel d) (n : ℤ) (y : Vec d) (theta : ℝ) :
@@ -300,13 +300,13 @@ private theorem measurable_shellTailSum (M : ABKModel d) (n : ℤ) :
     Measurable fun omega : Cutoff.CutoffSample d =>
       ∑' k : {k : ℤ // n ≤ k},
         ENNReal.ofReal (Real.rpow (3 : ℝ) ((2 - M.gamma) * (n : ℝ)) *
-          Section4.Support.shellW1InfGradNorm n (omega.1 k.1)) := by
+          Section4.Support.shellW1InfGradNorm n (omega.val k.val)) := by
   refine Measurable.tsum ?_
   intro k
   refine ENNReal.measurable_ofReal.comp ?_
   refine measurable_const.mul ?_
   exact (Section4.Support.measurable_shellW1InfGradNorm n).comp
-    ((measurable_pi_apply k.1).comp measurable_subtypeVal)
+    ((measurable_pi_apply k.val).comp measurable_subtypeVal)
 
 theorem measurableSet_largeScaleEventBase (M : ABKModel d) (n : ℤ) (theta : ℝ) :
     MeasurableSet (largeScaleEventBase M n theta) :=

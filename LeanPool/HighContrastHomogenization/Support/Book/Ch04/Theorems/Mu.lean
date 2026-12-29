@@ -75,7 +75,7 @@ theorem exists_isRestrictionLocalRandomVariable_ae_eq_Mu_cubeSet
     | some k => slice k
   let f : (i : Option ℕ) → cover i → ℝ
     | none, _ => 0
-    | some _k, a => Mu (cubeSet Q) P0 a.1.toFun
+    | some _k, a => Mu (cubeSet Q) P0 a.val.toFun
   have hagree :
       ∀ (i j : Option ℕ) (a : RegCoeffField d)
         (hai : a ∈ cover i) (haj : a ∈ cover j),
@@ -131,7 +131,7 @@ theorem exists_isRestrictionLocalRandomVariable_ae_eq_Mu_cubeSet
             simpa [f] using
               measurable_Mu_comp_aeeSlice_of_measurable_entryTest Q
                 (A := fun x : cover (some k) => (x : RegCoeffField d))
-                (fun x => x.2) hEntry P0
+                (fun x => x.property) hEntry P0
       exact measurable_liftCover cover hcover_meas f hfm hagree hcover
     exact IsRestrictionLocalRandomVariable.of_measurable_localSigmaR (measurableSet_cubeSet Q)
       hY_localSigma

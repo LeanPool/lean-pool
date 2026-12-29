@@ -72,7 +72,7 @@ def smoothGrad (f : Vec d → ℝ) (x : Vec d) : Vec d :=
 /-- The rescaled sample coefficient `a^ε(x) = a(x/ε)`. -/
 @[expose]
 def scaledCoeff (ε : ℝ) (a : CoeffSpace d) : CoeffField d :=
-  fun x => a.1 (ε⁻¹ • x)
+  fun x => a.val (ε⁻¹ • x)
 
 /-- A vector-valued test function on `U`: smooth, compactly supported inside
 `U`. -/

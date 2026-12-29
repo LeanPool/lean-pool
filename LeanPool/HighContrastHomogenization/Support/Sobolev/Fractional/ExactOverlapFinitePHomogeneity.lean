@@ -104,22 +104,22 @@ theorem cubeEuclideanPositiveBesovOverlapDepthENorm_const_smul_rpow
       ENNReal.mul_rpow_of_nonneg _ _ ENNReal.toReal_nonneg]
   change ((D.card : ℝ≥0∞)⁻¹) * D.attach.sum (fun S =>
       (eLpNorm (fun x => HilbertVec.ofVec
-        (c • F x - ScalarOverlap.cubeAverageVec S.1 (fun y => c • F y)))
-        q.exponent (ScalarOverlap.normalizedCubeMeasure S.1)) ^ q.exponent.toReal) =
+        (c • F x - ScalarOverlap.cubeAverageVec S.val (fun y => c • F y)))
+        q.exponent (ScalarOverlap.normalizedCubeMeasure S.val)) ^ q.exponent.toReal) =
     ‖c‖ₑ ^ q.exponent.toReal *
       (((D.card : ℝ≥0∞)⁻¹) * D.attach.sum (fun S =>
         (eLpNorm (fun x => HilbertVec.ofVec
-          (F x - ScalarOverlap.cubeAverageVec S.1 F))
-          q.exponent (ScalarOverlap.normalizedCubeMeasure S.1)) ^ q.exponent.toReal))
+          (F x - ScalarOverlap.cubeAverageVec S.val F))
+          q.exponent (ScalarOverlap.normalizedCubeMeasure S.val)) ^ q.exponent.toReal))
   rw [show D.attach.sum (fun S =>
       (eLpNorm (fun x => HilbertVec.ofVec
-        (c • F x - ScalarOverlap.cubeAverageVec S.1 (fun y => c • F y)))
-        q.exponent (ScalarOverlap.normalizedCubeMeasure S.1)) ^ q.exponent.toReal) =
+        (c • F x - ScalarOverlap.cubeAverageVec S.val (fun y => c • F y)))
+        q.exponent (ScalarOverlap.normalizedCubeMeasure S.val)) ^ q.exponent.toReal) =
       D.attach.sum (fun S => ‖c‖ₑ ^ q.exponent.toReal *
         (eLpNorm (fun x => HilbertVec.ofVec
-          (F x - ScalarOverlap.cubeAverageVec S.1 F))
-          q.exponent (ScalarOverlap.normalizedCubeMeasure S.1)) ^ q.exponent.toReal) by
-        exact Finset.sum_congr rfl fun S _ => hlocal S.1 S.2,
+          (F x - ScalarOverlap.cubeAverageVec S.val F))
+          q.exponent (ScalarOverlap.normalizedCubeMeasure S.val)) ^ q.exponent.toReal) by
+        exact Finset.sum_congr rfl fun S _ => hlocal S.val S.property,
     ← Finset.mul_sum]
   ac_rfl
 

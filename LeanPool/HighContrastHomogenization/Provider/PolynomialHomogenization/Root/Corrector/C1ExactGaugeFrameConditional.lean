@@ -60,8 +60,8 @@ theorem exists_rangeCompletePhysicalC1_of_exactRootGaugeTerminal
                         e)).globalGradientRepresentative y) →
               ∀ R : ℝ, x ≤ R →
                 ∀ (u : Vec d → ℝ) (Du : Vec d → Vec d),
-                  MemH1a (fun y ↦ a.1 y) (ellipsoid abar R) u Du →
-                  IsWeakSolutionOn (fun y ↦ a.1 y) (ellipsoid abar R) Du →
+                  MemH1a (fun y ↦ a.val y) (ellipsoid abar R) u Du →
+                  IsWeakSolutionOn (fun y ↦ a.val y) (ellipsoid abar R) Du →
                   (let q := Selection.normalizedRoot (symmPart abar)
                     let hq : IsUnit q.det :=
                       (Matrix.isUnit_iff_isUnit_det _).mp
@@ -83,11 +83,11 @@ theorem exists_rangeCompletePhysicalC1_of_exactRootGaugeTerminal
                               (fun y ↦ matVecMul q
                                 (Du (matVecMul q y)))) →
                     ∃ e : Vec d, ∀ r : ℝ, r ∈ Icc x R →
-                      weightedGradNorm (fun y ↦ a.1 y)
+                      weightedGradNorm (fun y ↦ a.val y)
                           (ellipsoid abar r)
                           (fun y ↦ Du y - (e + gradPhi e a y)) ≤
                         ENNReal.ofReal (K * (r / R) ^ eta) *
-                          weightedGradNorm (fun y ↦ a.1 y)
+                          weightedGradNorm (fun y ↦ a.val y)
                             (ellipsoid abar R) Du := by
   obtain ⟨K, hK, hprefix⟩ :=
     exists_rangeCompletePhysicalC1_of_boundedStart (d := d)

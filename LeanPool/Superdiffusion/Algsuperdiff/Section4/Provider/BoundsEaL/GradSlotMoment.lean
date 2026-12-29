@@ -71,7 +71,7 @@ variable {d : ℕ}
 /-- One layer of the gradient slot: `‖∇ j_i‖_{W^{1,∞}(3^k v + □_k)}`. -/
 def gradLayerGauge (k : ℤ) (v : Fin d → ℤ) (omega : Cutoff.CutoffSample d) (i : ℤ) : ℝ :=
   Support.shellW1InfGradNorm k
-    (ShellField.translate (Support.triadicLatticePoint k v) (omega.1 i))
+    (ShellField.translate (Support.triadicLatticePoint k v) (omega.val i))
 
 theorem gradLayerGauge_nonneg (k : ℤ) (v : Fin d → ℤ) (omega : Cutoff.CutoffSample d)
     (i : ℤ) : 0 ≤ gradLayerGauge k v omega i :=

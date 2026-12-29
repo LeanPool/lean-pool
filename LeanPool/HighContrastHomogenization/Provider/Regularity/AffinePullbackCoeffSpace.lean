@@ -138,13 +138,13 @@ theorem affinePullback_isEllipticMatrix
 @[expose]
 noncomputable def affinePullbackCoeffSpace
     (L : Mat d) (hL : IsUnit L.det) (a : CoeffSpace d) : CoeffSpace d := by
-  let f : CoeffField d := affineCoefficient L hL (⇑a.1)
+  let f : CoeffField d := affineCoefficient L hL (⇑a.val)
   let hf : AEStronglyMeasurable f volume :=
-    affinePullback_aestronglyMeasurable L hL a.1.aestronglyMeasurable
+    affinePullback_aestronglyMeasurable L hL a.val.aestronglyMeasurable
   refine ⟨AEEqFun.mk f hf, ?_⟩
   intro R hR
   obtain ⟨lam, Lam, hlam, hle, hEll⟩ :=
-    (a.2.comp_matVecMul L (affinePullback_quasiMeasurePreserving L hL)) R hR
+    (a.property.comp_matVecMul L (affinePullback_quasiMeasurePreserving L hL)) R hR
   refine ⟨lam / max 1 (Book.Ch02.matrixFrobeniusNormSq (matTranspose L)),
     max Lam (Book.Ch02.matrixFrobeniusNormSq L⁻¹ * Lam),
     div_pos hlam (lt_of_lt_of_le zero_lt_one (le_max_left _ _)),
@@ -159,7 +159,7 @@ representative. -/
 theorem affinePullbackCoeffSpace_ae
     (L : Mat d) (hL : IsUnit L.det) (a : CoeffSpace d) :
     (⇑(affinePullbackCoeffSpace L hL a).1 : CoeffField d) =ᵐ[volume]
-      affineCoefficient L hL (⇑a.1) := by
+      affineCoefficient L hL (⇑a.val) := by
   unfold affinePullbackCoeffSpace
   exact AEEqFun.coeFn_mk _ _
 

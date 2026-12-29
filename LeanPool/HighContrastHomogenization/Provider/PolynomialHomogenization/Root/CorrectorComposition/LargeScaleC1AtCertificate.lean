@@ -63,14 +63,14 @@ theorem largeScaleC1_of_terminal_atCertificate (d : ℕ) [NeZero d]
           GoodScale abar a x →
           ∀ R : ℝ, x ≤ R →
             ∀ (u : Vec d → ℝ) (Du : Vec d → Vec d),
-              MemH1a (fun y => a.1 y) (ellipsoid abar R) u Du →
-              IsWeakSolutionOn (fun y => a.1 y) (ellipsoid abar R) Du →
+              MemH1a (fun y => a.val y) (ellipsoid abar R) u Du →
+              IsWeakSolutionOn (fun y => a.val y) (ellipsoid abar R) Du →
                 ∀ ϑ : ℝ, ϑ ∈ Set.Ioo (0 : ℝ) 1 →
                   ∃ e : Vec d, ∀ r : ℝ, r ∈ Set.Icc x R →
-                    weightedGradNorm (fun y => a.1 y) (ellipsoid abar r)
+                    weightedGradNorm (fun y => a.val y) (ellipsoid abar r)
                         (fun y => Du y - (e + gradPhi e a y)) ≤
                       ENNReal.ofReal (C₁ ϑ * (r / R) ^ ϑ) *
-                        weightedGradNorm (fun y => a.1 y)
+                        weightedGradNorm (fun y => a.val y)
                           (ellipsoid abar R) Du := by
   classical
   have key : ∀ ϑ : ℝ, ϑ ∈ Ioo (0 : ℝ) 1 → ∃ K : ℝ, 0 < K ∧
@@ -81,13 +81,13 @@ theorem largeScaleC1_of_terminal_atCertificate (d : ℕ) [NeZero d]
           GoodScale abar a x →
           ∀ R : ℝ, x ≤ R →
             ∀ (u : Vec d → ℝ) (Du : Vec d → Vec d),
-              MemH1a (fun y => a.1 y) (ellipsoid abar R) u Du →
-              IsWeakSolutionOn (fun y => a.1 y) (ellipsoid abar R) Du →
+              MemH1a (fun y => a.val y) (ellipsoid abar R) u Du →
+              IsWeakSolutionOn (fun y => a.val y) (ellipsoid abar R) Du →
                 ∃ e : Vec d, ∀ r : ℝ, r ∈ Set.Icc x R →
-                  weightedGradNorm (fun y => a.1 y) (ellipsoid abar r)
+                  weightedGradNorm (fun y => a.val y) (ellipsoid abar r)
                       (fun y => Du y - (e + gradPhi e a y)) ≤
                     ENNReal.ofReal (K * (r / R) ^ ϑ) *
-                      weightedGradNorm (fun y => a.1 y)
+                      weightedGradNorm (fun y => a.val y)
                         (ellipsoid abar R) Du := by
     intro ϑ hϑ
     obtain ⟨L, A, hA, hrow⟩ := hterminal ϑ hϑ

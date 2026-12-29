@@ -234,28 +234,28 @@ theorem ofReal_negBesovLpDepthSeminorm_le_of_depthConverse (Q : TriadicCube d)
     (s : FractionalOrder) (p : FiniteLpExponent) {CA : ℝ≥0∞} {j : ℕ}
     (hconv : NegativeBesovGridSmoothDualConverseAtDepth Q s p j CA)
     (F : CubeEuclideanLpField Q FiniteLpExponent.two) :
-    ENNReal.ofReal (negBesovLpDepthSeminorm Q s.1 p.exponent.toReal F.toField j) ≤
-      ENNReal.ofReal (gridScaleGauge d s.1 Q.scale) *
+    ENNReal.ofReal (negBesovLpDepthSeminorm Q s.val p.exponent.toReal F.toField j) ≤
+      ENNReal.ofReal (gridScaleGauge d s.val Q.scale) *
         (CA * cubeEuclideanNegativeWspSmoothDualENorm Q s p F) := by
   have ht : 0 < p.exponent.toReal := finiteLpExponent_toReal_pos p
   have hbase := ofReal_negBesovLpDepthSeminorm_rpow_le Q s p F j
   have hpow : (ENNReal.ofReal
-      (negBesovLpDepthSeminorm Q s.1 p.exponent.toReal F.toField j)) ^ p.exponent.toReal ≤
-      ENNReal.ofReal (gridScaleGauge d s.1 Q.scale) ^ p.exponent.toReal *
+      (negBesovLpDepthSeminorm Q s.val p.exponent.toReal F.toField j)) ^ p.exponent.toReal ≤
+      ENNReal.ofReal (gridScaleGauge d s.val Q.scale) ^ p.exponent.toReal *
         cubeEuclideanNegativeBesovDepthEnergy Q s p F j := by
     rw [ENNReal.ofReal_rpow_of_nonneg
-      (negBesovLpDepthSeminorm_nonneg Q s.1 p.exponent.toReal F.toField j) ht.le]
+      (negBesovLpDepthSeminorm_nonneg Q s.val p.exponent.toReal F.toField j) ht.le]
     exact hbase
   have hroot := ENNReal.rpow_le_rpow hpow
     (by positivity : (0 : ℝ) ≤ 1 / p.exponent.toReal)
   have hleft : ((ENNReal.ofReal
-        (negBesovLpDepthSeminorm Q s.1 p.exponent.toReal F.toField j)) ^ p.exponent.toReal) ^
+        (negBesovLpDepthSeminorm Q s.val p.exponent.toReal F.toField j)) ^ p.exponent.toReal) ^
         (1 / p.exponent.toReal) =
-      ENNReal.ofReal (negBesovLpDepthSeminorm Q s.1 p.exponent.toReal F.toField j) := by
+      ENNReal.ofReal (negBesovLpDepthSeminorm Q s.val p.exponent.toReal F.toField j) := by
     rw [← ENNReal.rpow_mul, mul_one_div_cancel (ne_of_gt ht), ENNReal.rpow_one]
-  have hright : (ENNReal.ofReal (gridScaleGauge d s.1 Q.scale) ^ p.exponent.toReal *
+  have hright : (ENNReal.ofReal (gridScaleGauge d s.val Q.scale) ^ p.exponent.toReal *
         cubeEuclideanNegativeBesovDepthEnergy Q s p F j) ^ (1 / p.exponent.toReal) =
-      ENNReal.ofReal (gridScaleGauge d s.1 Q.scale) *
+      ENNReal.ofReal (gridScaleGauge d s.val Q.scale) *
         cubeEuclideanNegativeBesovDepthEnergy Q s p F j ^ (1 / p.exponent.toReal) := by
     rw [ENNReal.mul_rpow_of_nonneg _ _ (by positivity : (0 : ℝ) ≤ 1 / p.exponent.toReal),
       ← ENNReal.rpow_mul, mul_one_div_cancel (ne_of_gt ht), ENNReal.rpow_one]
@@ -274,26 +274,26 @@ theorem ofReal_negBesovSupPartialNorm_le_of_depthConverse (Q : TriadicCube d)
     (s : FractionalOrder) (p : FiniteLpExponent) {CA : ℝ≥0∞} (N : ℕ)
     (hconv : ∀ j : ℕ, NegativeBesovGridSmoothDualConverseAtDepth Q s p j CA)
     (F : CubeEuclideanLpField Q FiniteLpExponent.two) :
-    ENNReal.ofReal (negBesovSupPartialNorm Q s.1 p.exponent.toReal N F.toField) ≤
-      ENNReal.ofReal (gridScaleGauge d s.1 Q.scale) *
+    ENNReal.ofReal (negBesovSupPartialNorm Q s.val p.exponent.toReal N F.toField) ≤
+      ENNReal.ofReal (gridScaleGauge d s.val Q.scale) *
         (CA * cubeEuclideanNegativeWspSmoothDualENorm Q s p F) := by
   classical
-  set B : ℝ≥0∞ := ENNReal.ofReal (gridScaleGauge d s.1 Q.scale) *
+  set B : ℝ≥0∞ := ENNReal.ofReal (gridScaleGauge d s.val Q.scale) *
     (CA * cubeEuclideanNegativeWspSmoothDualENorm Q s p F) with hB
   by_cases hBtop : B = ⊤
   · rw [hBtop]; exact le_top
-  have hreal : ∀ j : ℕ, negBesovLpDepthSeminorm Q s.1 p.exponent.toReal F.toField j ≤
+  have hreal : ∀ j : ℕ, negBesovLpDepthSeminorm Q s.val p.exponent.toReal F.toField j ≤
       B.toReal := by
     intro j
     have hj := ofReal_negBesovLpDepthSeminorm_le_of_depthConverse Q s p (hconv j) F
     have hle : ENNReal.ofReal
-        (negBesovLpDepthSeminorm Q s.1 p.exponent.toReal F.toField j) ≤ B := hj
+        (negBesovLpDepthSeminorm Q s.val p.exponent.toReal F.toField j) ≤ B := hj
     have := ENNReal.toReal_mono hBtop hle
     rwa [ENNReal.toReal_ofReal
-      (negBesovLpDepthSeminorm_nonneg Q s.1 p.exponent.toReal F.toField j)] at this
-  have hsup : negBesovSupPartialNorm Q s.1 p.exponent.toReal N F.toField ≤ B.toReal :=
+      (negBesovLpDepthSeminorm_nonneg Q s.val p.exponent.toReal F.toField j)] at this
+  have hsup : negBesovSupPartialNorm Q s.val p.exponent.toReal N F.toField ≤ B.toReal :=
     negBesovSupPartialNorm_le fun j _ => hreal j
-  calc ENNReal.ofReal (negBesovSupPartialNorm Q s.1 p.exponent.toReal N F.toField)
+  calc ENNReal.ofReal (negBesovSupPartialNorm Q s.val p.exponent.toReal N F.toField)
       ≤ ENNReal.ofReal B.toReal := ENNReal.ofReal_le_ofReal hsup
     _ = B := ENNReal.ofReal_toReal hBtop
 

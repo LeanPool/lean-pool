@@ -182,7 +182,7 @@ private theorem exists_parent_adjoint_value_bound
     lt_of_le_of_lt hgradBound (ENNReal.mul_lt_top hCczTop hsourceTop)
   have hvgrad : MemLp (hilbertifyVecField v.toH1Function.grad) p.exponent
       (normalizedCubeMeasure (originCube d (m + 1))) :=
-    hgradTop
+    (memLp_iff_eLpNorm_of_ne_zero (zero_lt_one.trans p.one_lt).ne').mpr hgradTop
   have hvalueBound :=
     ScalarPoissonGradientBelowTwo.centeredCubeH10_value_eLpNorm_le_scale_mul_grad
       p Cp hCp hPoincare (m + 1) v (by
@@ -218,7 +218,8 @@ private theorem exists_parent_adjoint_value_bound
     lt_of_le_of_lt hvalue <| ENNReal.mul_lt_top
       (ENNReal.mul_lt_top (ENNReal.mul_lt_top ENNReal.ofReal_lt_top ENNReal.ofReal_lt_top)
         hCczTop) hsourceTop
-  exact ⟨hvalue, hgradBound, hvgrad, hvalueTop⟩
+  exact ⟨hvalue, hgradBound, hvgrad,
+    (memLp_iff_eLpNorm_of_ne_zero (zero_lt_one.trans p.one_lt).ne').mpr hvalueTop⟩
 
 private theorem norm_basisVec {d : ℕ} (i : Fin d) : ‖basisVec i‖ = (1 : ℝ) := by
   apply le_antisymm

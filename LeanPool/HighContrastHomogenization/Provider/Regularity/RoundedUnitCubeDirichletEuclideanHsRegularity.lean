@@ -59,9 +59,9 @@ private theorem continuousKFullENorm_lt_top_of_memEuclideanHs_rounded
 private theorem continuousKIntegral_rpow_half_sq
     (s : FractionalOrder) (F : UnitCubeEuclideanL2Field d) :
     ((∫⁻ t in Set.Ioo (0 : ℝ) 1,
-        continuousKSeminormIntegrand s.1 F t) ^ (1 / 2 : ℝ)) ^ 2 =
+        continuousKSeminormIntegrand s.val F t) ^ (1 / 2 : ℝ)) ^ 2 =
       ∫⁻ t in Set.Ioo (0 : ℝ) 1,
-        continuousKSeminormIntegrand s.1 F t := by
+        continuousKSeminormIntegrand s.val F t := by
   rw [← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]
   norm_num
 
@@ -70,14 +70,14 @@ continuous-K energy is controlled by twice the square of the additive
 continuous-K full norm. -/
 theorem unitCubeNormalizedContinuousKEnergy_le_two_mul_continuousKFullENorm_sq
     (s : FractionalOrder) (F : UnitCubeEuclideanL2Field d)
-    (hweight : ENNReal.ofReal (2 * s.1) ≤ 1) :
+    (hweight : ENNReal.ofReal (2 * s.val) ≤ 1) :
     unitCubeNormalizedContinuousKEnergy s F ≤
       2 * (continuousKFullENorm s F) ^ 2 := by
   let L : ℝ≥0∞ :=
     (unitCenteredCubeDomain d).normalizedEuclideanLpENorm
       (2 : ℝ≥0∞) F
   let I : ℝ≥0∞ := ∫⁻ t in Set.Ioo (0 : ℝ) 1,
-    continuousKSeminormIntegrand s.1 F t
+    continuousKSeminormIntegrand s.val F t
   let K : ℝ≥0∞ := I ^ (1 / 2 : ℝ)
   have hKsq : K ^ 2 = I := by
     simpa only [K, I] using continuousKIntegral_rpow_half_sq s F
@@ -86,23 +86,23 @@ theorem unitCubeNormalizedContinuousKEnergy_le_two_mul_continuousKFullENorm_sq
   have hI : I ≤ (L + K) ^ 2 := by
     rw [← hKsq]
     exact pow_le_pow_left' (le_add_of_nonneg_left zero_le) 2
-  have hweightedI : ENNReal.ofReal (2 * s.1) * I ≤ (L + K) ^ 2 := by
+  have hweightedI : ENNReal.ofReal (2 * s.val) * I ≤ (L + K) ^ 2 := by
     calc
-      ENNReal.ofReal (2 * s.1) * I ≤ 1 * I := by
+      ENNReal.ofReal (2 * s.val) * I ≤ 1 * I := by
         simpa only [mul_comm] using mul_le_mul_right hweight I
       _ = I := one_mul I
       _ ≤ (L + K) ^ 2 := hI
-  change L ^ 2 + ENNReal.ofReal (2 * s.1) * I ≤
+  change L ^ 2 + ENNReal.ofReal (2 * s.val) * I ≤
     2 * (L + K) ^ 2
   calc
-    L ^ 2 + ENNReal.ofReal (2 * s.1) * I ≤
+    L ^ 2 + ENNReal.ofReal (2 * s.val) * I ≤
         (L + K) ^ 2 + (L + K) ^ 2 :=
       add_le_add hLsq hweightedI
     _ = 2 * (L + K) ^ 2 := by ring
 
 private theorem unitCubeNormalizedContinuousKEnergy_lt_top_of_memEuclideanHs
     (s : FractionalOrder) (F : UnitCubeEuclideanL2Field d)
-    (hweight : ENNReal.ofReal (2 * s.1) ≤ 1)
+    (hweight : ENNReal.ofReal (2 * s.val) ≤ 1)
     (hF : MemEuclideanHs s F) :
     unitCubeNormalizedContinuousKEnergy s F < ∞ := by
   exact lt_of_le_of_lt
@@ -116,17 +116,17 @@ private theorem unitCubeNormalizedContinuousKEnergy_lt_top_of_memEuclideanHs
 continuous-K full norm by the square root of the quadratic energy. -/
 theorem continuousKFullENorm_le_mul_unitCubeNormalizedContinuousKEnergy_rpow
     (s : FractionalOrder) (F : UnitCubeEuclideanL2Field d)
-    (hweightZero : ENNReal.ofReal (2 * s.1) ≠ 0)
-    (hweightTop : ENNReal.ofReal (2 * s.1) ≠ ∞) :
+    (hweightZero : ENNReal.ofReal (2 * s.val) ≠ 0)
+    (hweightTop : ENNReal.ofReal (2 * s.val) ≠ ∞) :
     continuousKFullENorm s F ≤
-      (1 + (ENNReal.ofReal (2 * s.1))⁻¹ ^ (1 / 2 : ℝ)) *
+      (1 + (ENNReal.ofReal (2 * s.val))⁻¹ ^ (1 / 2 : ℝ)) *
         (unitCubeNormalizedContinuousKEnergy s F) ^ (1 / 2 : ℝ) := by
   let L : ℝ≥0∞ :=
     (unitCenteredCubeDomain d).normalizedEuclideanLpENorm
       (2 : ℝ≥0∞) F
   let I : ℝ≥0∞ := ∫⁻ t in Set.Ioo (0 : ℝ) 1,
-    continuousKSeminormIntegrand s.1 F t
-  let p : ℝ≥0∞ := ENNReal.ofReal (2 * s.1)
+    continuousKSeminormIntegrand s.val F t
+  let p : ℝ≥0∞ := ENNReal.ofReal (2 * s.val)
   let E : ℝ≥0∞ := L ^ 2 + p * I
   have hLroot : (L ^ 2) ^ (1 / 2 : ℝ) = L := by
     simpa only [one_div] using!
@@ -162,15 +162,15 @@ theorem continuousKFullENorm_le_mul_unitCubeNormalizedContinuousKEnergy_rpow
 
 private theorem memEuclideanHs_of_unitCubeNormalizedContinuousKEnergy_lt_top
     (s : FractionalOrder) (F : UnitCubeEuclideanL2Field d)
-    (hweightPos : 0 < ENNReal.ofReal (2 * s.1))
+    (hweightPos : 0 < ENNReal.ofReal (2 * s.val))
     (henergy : unitCubeNormalizedContinuousKEnergy s F < ∞) :
     MemEuclideanHs s F := by
-  have hweightZero : ENNReal.ofReal (2 * s.1) ≠ 0 := hweightPos.ne'
-  have hweightTop : ENNReal.ofReal (2 * s.1) ≠ ∞ := ENNReal.ofReal_ne_top
-  have hinvFinite : (ENNReal.ofReal (2 * s.1))⁻¹ < ∞ :=
+  have hweightZero : ENNReal.ofReal (2 * s.val) ≠ 0 := hweightPos.ne'
+  have hweightTop : ENNReal.ofReal (2 * s.val) ≠ ∞ := ENNReal.ofReal_ne_top
+  have hinvFinite : (ENNReal.ofReal (2 * s.val))⁻¹ < ∞ :=
     ENNReal.inv_lt_top.mpr hweightPos
   have hcoefficient :
-      1 + (ENNReal.ofReal (2 * s.1))⁻¹ ^ (1 / 2 : ℝ) < ∞ :=
+      1 + (ENNReal.ofReal (2 * s.val))⁻¹ ^ (1 / 2 : ℝ) < ∞ :=
     ENNReal.add_lt_top.mpr ⟨ENNReal.one_lt_top,
       ENNReal.rpow_lt_top_of_nonneg (by norm_num) hinvFinite.ne⟩
   have hfullFinite : continuousKFullENorm s F < ∞ :=
@@ -190,7 +190,7 @@ zero-trace weak response whose gradient remains in Euclidean `H^s`, with one
 finite constant fixed before the matrix and datum. -/
 theorem exists_roundedUnitCubeDirichletEuclideanHsRegularity
     (d : ℕ) [NeZero d] :
-    ∃ s : FractionalOrder, s.1 < (1 : ℝ) / 12 ∧
+    ∃ s : FractionalOrder, s.val < (1 : ℝ) / 12 ∧
       ∃ C : ℝ≥0∞, C < ∞ ∧
         ∀ (abar : Mat d) (hS : (symmPart abar).PosDef)
           (h : UnitCubeEuclideanL2Field d),
@@ -205,28 +205,28 @@ theorem exists_roundedUnitCubeDirichletEuclideanHsRegularity
   rcases exists_roundedUnitCubeDirichletContinuousKIterationEnergyLimit d with
     ⟨A, honeA, s, hs, hfactor, hcoefficient, honeCoefficient,
       B, honeB, hresponse⟩
-  let p : ℝ≥0∞ := ENNReal.ofReal (2 * s.1)
-  let D : ℝ≥0∞ := 8 * (ENNReal.ofReal B) ^ (2 * s.1)
+  let p : ℝ≥0∞ := ENNReal.ofReal (2 * s.val)
+  let D : ℝ≥0∞ := 8 * (ENNReal.ofReal B) ^ (2 * s.val)
   let R : ℝ≥0∞ := 1 + p⁻¹ ^ (1 / 2 : ℝ)
   let Kcmp : ℝ≥0∞ := continuousKEuclideanHsFullENormConstant s d
   let C : ℝ≥0∞ := Kcmp * (R * (2 * D) ^ (1 / 2 : ℝ)) * Kcmp
-  have htwoSPos : 0 < 2 * s.1 := mul_pos (by norm_num) s.2.1
+  have htwoSPos : 0 < 2 * s.val := mul_pos (by norm_num) s.property.1
   have hpPos : 0 < p := by
     simpa only [p] using ENNReal.ofReal_pos.mpr htwoSPos
   have hpZero : p ≠ 0 := hpPos.ne'
   have hpTop : p ≠ ∞ := by
     simpa only [p] using ENNReal.ofReal_ne_top
-  have htwoSLtOne : 2 * s.1 < 1 := by
+  have htwoSLtOne : 2 * s.val < 1 := by
     calc
-      2 * s.1 < 2 * ((1 : ℝ) / 12) :=
+      2 * s.val < 2 * ((1 : ℝ) / 12) :=
         mul_lt_mul_of_pos_left hs (by norm_num)
       _ < 1 := by norm_num
   have hpLeOne : p ≤ 1 := by
     rw [show (1 : ℝ≥0∞) = ENNReal.ofReal (1 : ℝ) by norm_num]
     simpa only [p] using ENNReal.ofReal_le_ofReal htwoSLtOne.le
-  have hBpowFinite : (ENNReal.ofReal B) ^ (2 * s.1) < ∞ :=
+  have hBpowFinite : (ENNReal.ofReal B) ^ (2 * s.val) < ∞ :=
     ENNReal.rpow_lt_top_of_nonneg
-      (mul_nonneg (by norm_num) s.2.1.le) ENNReal.ofReal_ne_top
+      (mul_nonneg (by norm_num) s.property.1.le) ENNReal.ofReal_ne_top
   have hDFinite : D < ∞ := by
     exact ENNReal.mul_lt_top (by norm_num) hBpowFinite
   have hpInvFinite : p⁻¹ < ∞ := ENNReal.inv_lt_top.mpr hpPos

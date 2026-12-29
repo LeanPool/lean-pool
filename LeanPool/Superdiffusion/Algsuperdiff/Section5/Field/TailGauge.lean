@@ -81,7 +81,7 @@ variable {d : ℕ}
 agree, which is the pairing under which the summand has expectation of order
 `3^{γ(ℓ-r)} (1+r)^{1/2}`. -/
 def lowerValuePartialSum (ell q : ℕ) (omega : CutoffSample d) : ℝ :=
-  ∑ r ∈ Finset.range q, localCubeControl (ell : ℤ) (omega.1 ((ell : ℤ) - (r : ℤ)))
+  ∑ r ∈ Finset.range q, localCubeControl (ell : ℤ) (omega.val ((ell : ℤ) - (r : ℤ)))
 
 /-- The ascending gradient partial sum on `y + □_n`:
 `Σ_{r < q} ‖∇ j_{n+r}‖_{W^{1,∞}(y+□_n)}`, in the volume-normalized gauge of
@@ -90,7 +90,7 @@ this is the head of the tail sum `Σ_{k ≥ n}` of the large-scale event. -/
 def upperGradPartialSum (n : ℤ) (y : Vec d) (q : ℕ) (omega : CutoffSample d) : ℝ :=
   ∑ r ∈ Finset.range q,
     Section4.Support.shellW1InfGradNorm n
-      (ShellField.translate y (omega.1 (n + (r : ℤ))))
+      (ShellField.translate y (omega.val (n + (r : ℤ))))
 
 theorem lowerValuePartialSum_nonneg (ell q : ℕ) (omega : CutoffSample d) :
     0 ≤ lowerValuePartialSum ell q omega :=
@@ -146,12 +146,12 @@ scale `ell`, normalized back from `largeCubeDerivGauge` to the manuscript's
 second-derivative norm. -/
 def sharpGradientGauge (ell n : ℤ) (omega : CutoffSample d) : ℝ :=
   (3 : ℝ) ^ (-n) *
-    Algsuperdiff.Section3.Provider.Stream.largeCubeDerivGauge ell n (omega.1 n)
+    Algsuperdiff.Section3.Provider.Stream.largeCubeDerivGauge ell n (omega.val n)
 
 theorem sharpGradientGauge_eq (ell n : ℤ) (omega : CutoffSample d) :
     sharpGradientGauge ell n omega =
-      localCubeDerivNorm ell (omega.1 n) +
-        (3 : ℝ) ^ n * localCubeSecondDerivNorm ell (omega.1 n) := by
+      localCubeDerivNorm ell (omega.val n) +
+        (3 : ℝ) ^ n * localCubeSecondDerivNorm ell (omega.val n) := by
   rw [sharpGradientGauge,
     Algsuperdiff.Section3.Provider.Stream.largeCubeDerivGauge_eq]
   have hpow : (3 : ℝ) ^ (-n) * (3 : ℝ) ^ n = 1 := by
@@ -159,17 +159,17 @@ theorem sharpGradientGauge_eq (ell n : ℤ) (omega : CutoffSample d) :
     simp
   calc
     (3 : ℝ) ^ (-n) *
-        ((3 : ℝ) ^ n * (localCubeDerivNorm ell (omega.1 n) +
-          (3 : ℝ) ^ n * localCubeSecondDerivNorm ell (omega.1 n))) =
+        ((3 : ℝ) ^ n * (localCubeDerivNorm ell (omega.val n) +
+          (3 : ℝ) ^ n * localCubeSecondDerivNorm ell (omega.val n))) =
       ((3 : ℝ) ^ (-n) * (3 : ℝ) ^ n) *
-        (localCubeDerivNorm ell (omega.1 n) +
-          (3 : ℝ) ^ n * localCubeSecondDerivNorm ell (omega.1 n)) := by ring
+        (localCubeDerivNorm ell (omega.val n) +
+          (3 : ℝ) ^ n * localCubeSecondDerivNorm ell (omega.val n)) := by ring
     _ = _ := by rw [hpow, one_mul]
 
 theorem sharpGradientGauge_nonneg (ell n : ℤ) (omega : CutoffSample d) :
     0 ≤ sharpGradientGauge ell n omega :=
   mul_nonneg (zpow_pos (by norm_num : (0 : ℝ) < 3) (-n)).le
-    (Algsuperdiff.Section3.Provider.Stream.largeCubeDerivGauge_nonneg ell n (omega.1 n))
+    (Algsuperdiff.Section3.Provider.Stream.largeCubeDerivGauge_nonneg ell n (omega.val n))
 
 theorem measurable_sharpGradientGauge (ell n : ℤ) :
     Measurable (sharpGradientGauge (d := d) ell n) :=
@@ -180,7 +180,7 @@ theorem measurable_sharpGradientGauge (ell n : ℤ) :
 /-- The sharp two-sided shell estimate with polynomial power one. -/
 def SharpTailBounded (gamma : ℝ) (C : ℕ) (omega : CutoffSample d) : Prop :=
   ∀ n ell : ℤ,
-    localCubeControl ell (omega.1 n) ≤
+    localCubeControl ell (omega.val n) ≤
         (C : ℝ) * Real.rpow 3 (gamma * (n : ℝ)) * sharpTailWeight n ell ∧
       sharpGradientGauge ell n omega ≤
         (C : ℝ) * Real.rpow 3 ((gamma - 1) * (n : ℝ)) * sharpTailWeight n ell
@@ -193,7 +193,7 @@ theorem measurableSet_sharpTailBounded (gamma : ℝ) (C : ℕ) :
     MeasurableSet {omega : CutoffSample d | SharpTailBounded gamma C omega} := by
   have hrw : {omega : CutoffSample d | SharpTailBounded gamma C omega} =
       ⋂ n : ℤ, ⋂ ell : ℤ,
-        {omega | localCubeControl ell (omega.1 n) ≤
+        {omega | localCubeControl ell (omega.val n) ≤
             (C : ℝ) * Real.rpow 3 (gamma * (n : ℝ)) * sharpTailWeight n ell} ∩
           {omega | sharpGradientGauge ell n omega ≤
             (C : ℝ) * Real.rpow 3 ((gamma - 1) * (n : ℝ)) * sharpTailWeight n ell} := by
@@ -233,7 +233,7 @@ theorem summable_of_upperGradBounded {n : ℤ} {y : Vec d} {omega : CutoffSample
     (h : UpperGradBounded n y omega) :
     Summable fun r : ℕ =>
       Section4.Support.shellW1InfGradNorm n
-        (ShellField.translate y (omega.1 (n + (r : ℤ)))) := by
+        (ShellField.translate y (omega.val (n + (r : ℤ)))) := by
   obtain ⟨C, hC⟩ := h
   refine summable_of_sum_range_le (c := (C : ℝ))
     (fun _ => Section4.Support.shellW1InfGradNorm_nonneg _ _) fun q => ?_
@@ -241,7 +241,7 @@ theorem summable_of_upperGradBounded {n : ℤ} {y : Vec d} {omega : CutoffSample
 
 theorem tsum_lowerValue_le_of_streamGrowthBounded {C : ℕ} {omega : CutoffSample d}
     (h : StreamGrowthBounded C omega) (ell : ℕ) :
-    (∑' r : ℕ, localCubeControl (ell : ℤ) (omega.1 ((ell : ℤ) - (r : ℤ)))) ≤
+    (∑' r : ℕ, localCubeControl (ell : ℤ) (omega.val ((ell : ℤ) - (r : ℤ)))) ≤
       (C : ℝ) * (3 : ℝ) ^ ell := by
   refine Real.tsum_le_of_sum_range_le (fun _ => localCubeControl_nonneg _ _) fun q => ?_
   have hq := h ell q
@@ -272,29 +272,29 @@ leg, and the quantitative condition supplies the remaining `3^{ℓ}`. -/
 theorem sum_range_localCubeDerivNorm_le {C : ℕ} {omega : CutoffSample d}
     (hC : StreamGrowthBounded C omega) (ell q : ℕ) :
     ∑ r ∈ Finset.range q,
-        localCubeDerivNorm (ell : ℤ) (omega.1 ((ell : ℤ) + (r : ℤ))) ≤ (C : ℝ) := by
+        localCubeDerivNorm (ell : ℤ) (omega.val ((ell : ℤ) + (r : ℤ))) ≤ (C : ℝ) := by
   have hpow : (0 : ℝ) < (3 : ℝ) ^ ell := by positivity
   have hstep : ∀ r ∈ Finset.range q,
-      localCubeDerivNorm (ell : ℤ) (omega.1 ((ell : ℤ) + (r : ℤ))) ≤
+      localCubeDerivNorm (ell : ℤ) (omega.val ((ell : ℤ) + (r : ℤ))) ≤
         (3 : ℝ) ^ ell *
           Section4.Support.shellW1InfGradNorm (ell : ℤ)
-            (omega.1 ((ell : ℤ) + (r : ℤ))) := by
+            (omega.val ((ell : ℤ) + (r : ℤ))) := by
     intro r _
     have h := Section4.Support.three_zpow_mul_localCubeDerivNorm_le_shellW1InfGradNorm
-      (ell : ℤ) (omega.1 ((ell : ℤ) + (r : ℤ)))
+      (ell : ℤ) (omega.val ((ell : ℤ) + (r : ℤ)))
     have hz : ((3 : ℝ) ^ ((ell : ℕ) : ℤ))⁻¹ = ((3 : ℝ) ^ ell)⁻¹ := by simp
     rw [zpow_neg, hz] at h
-    calc localCubeDerivNorm (ell : ℤ) (omega.1 ((ell : ℤ) + (r : ℤ))) =
+    calc localCubeDerivNorm (ell : ℤ) (omega.val ((ell : ℤ) + (r : ℤ))) =
         (3 : ℝ) ^ ell *
           (((3 : ℝ) ^ ell)⁻¹ *
-            localCubeDerivNorm (ell : ℤ) (omega.1 ((ell : ℤ) + (r : ℤ)))) := by
+            localCubeDerivNorm (ell : ℤ) (omega.val ((ell : ℤ) + (r : ℤ)))) := by
           field_simp
       _ ≤ (3 : ℝ) ^ ell *
             Section4.Support.shellW1InfGradNorm (ell : ℤ)
-              (omega.1 ((ell : ℤ) + (r : ℤ))) :=
+              (omega.val ((ell : ℤ) + (r : ℤ))) :=
           mul_le_mul_of_nonneg_left h hpow.le
   have hsum : ∑ r ∈ Finset.range q,
-      localCubeDerivNorm (ell : ℤ) (omega.1 ((ell : ℤ) + (r : ℤ))) ≤
+      localCubeDerivNorm (ell : ℤ) (omega.val ((ell : ℤ) + (r : ℤ))) ≤
         (3 : ℝ) ^ ell * upperGradPartialSum (ell : ℤ) 0 q omega := by
     rw [upperGradPartialSum, Finset.mul_sum]
     refine Finset.sum_le_sum fun r hr => ?_

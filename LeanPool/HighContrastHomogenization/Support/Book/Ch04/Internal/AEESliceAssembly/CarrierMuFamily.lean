@@ -119,7 +119,7 @@ theorem measurable_inner_toScalarL2_hilbertMatrixL2Entry_carrier
                 ∂volumeMeasureOn U :=
           QuantitativeEllipticSlice.inner_toScalarL2_hilbertMatrixL2Entry_eq_integral
             hφL2 i j (AEEQuantitativeEllipticSlice.toHilbertMatrixL2 (rawSlice A hSlice ω))
-        _ = ∫ x, φ x * restrictCoeffField U (rawSlice A hSlice ω).1 x i j
+        _ = ∫ x, φ x * restrictCoeffField U (rawSlice A hSlice ω).val x i j
               ∂volumeMeasureOn U := by
           refine MeasureTheory.integral_congr_ae ?_
           filter_upwards
@@ -129,7 +129,8 @@ theorem measurable_inner_toScalarL2_hilbertMatrixL2Entry_carrier
         _ = ∫ x in U, φ x * (A ω).toFun x i j ∂MeasureTheory.volume := by
           unfold volumeMeasureOn
           refine MeasureTheory.integral_congr_ae ?_
-          filter_upwards [MeasureTheory.ae_restrict_mem (rawSlice A hSlice ω).2.measurableSet]
+          filter_upwards [MeasureTheory.ae_restrict_mem
+              (rawSlice A hSlice ω).property.measurableSet]
             with x hxU
           simp [restrictCoeffField, hxU, rawSlice]
     calc

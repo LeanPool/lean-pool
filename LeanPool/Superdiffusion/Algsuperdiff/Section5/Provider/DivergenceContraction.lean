@@ -157,7 +157,7 @@ uses. -/
 private theorem hasFDerivAt_perturbation (omega : Cutoff.CutoffSample d) {n m : ℤ}
     (hnm : n ≤ m) (x : Vec d) :
     HasFDerivAt (fun z : Vec d => Cutoff.cutoff m omega z - Cutoff.cutoff n omega z)
-      ((shellIncrement omega.1 n m).deriv x) x :=
+      ((shellIncrement omega.val n m).deriv x) x :=
   hasFDerivAt_cutoff_sub omega hnm x
 
 /-- **The supremum size of `∇ · (k_m - k_n)` on `y + □_n`**, uniform in `m`. -/
@@ -190,8 +190,8 @@ theorem holderSeminormBoundOn_matFieldDiv_cutoff_sub {M : ABKModel d} {n m : ℤ
   have hmul := mul_le_mul_of_nonneg_left hgrad (Nat.cast_nonneg (α := ℝ) d)
   calc ‖matFieldDiv (fun z : Vec d => Cutoff.cutoff m omega z - Cutoff.cutoff n omega z) x -
           matFieldDiv (fun z : Vec d => Cutoff.cutoff m omega z - Cutoff.cutoff n omega z) z‖
-      ≤ (d : ℝ) * ‖(shellIncrement omega.1 n m).deriv x -
-          (shellIncrement omega.1 n m).deriv z‖ := hstep
+      ≤ (d : ℝ) * ‖(shellIncrement omega.val n m).deriv x -
+          (shellIncrement omega.val n m).deriv z‖ := hstep
     _ ≤ (d : ℝ) * (Real.sqrt 2 *
           ((d : ℝ) * (theta * Real.rpow 3 ((M.gamma - 3 / 2) * (n : ℝ)))) *
             ‖x - z‖ ^ (1 / 2 : ℝ)) := hmul
@@ -206,18 +206,18 @@ theorem contDiff_one_cutoff_sub_entry (omega : Cutoff.CutoffSample d) {n m : ℤ
     (hnm : n ≤ m) (p q : Fin d) :
     ContDiff ℝ 1 fun x : Vec d => (Cutoff.cutoff m omega x - Cutoff.cutoff n omega x) p q := by
   have hfun : (fun x : Vec d => (Cutoff.cutoff m omega x - Cutoff.cutoff n omega x) p q) =
-      fun x : Vec d => shellIncrement omega.1 n m x p q := by
+      fun x : Vec d => shellIncrement omega.val n m x p q := by
     funext x
     rw [shellIncrement_apply_eq_cutoff_sub omega hnm x]
   rw [hfun]
-  exact contDiff_one_shellIncrement_entry omega.1 n m p q
+  exact contDiff_one_shellIncrement_entry omega.val n m p q
 
 /-- The values of `k_m - k_n` are antisymmetric. -/
 theorem matTranspose_cutoff_sub (omega : Cutoff.CutoffSample d) {n m : ℤ} (hnm : n ≤ m)
     (x : Vec d) :
     matTranspose (Cutoff.cutoff m omega x - Cutoff.cutoff n omega x) =
       -(Cutoff.cutoff m omega x - Cutoff.cutoff n omega x) := by
-  have h := matTranspose_shellIncrement omega.1 n m x
+  have h := matTranspose_shellIncrement omega.val n m x
   rwa [shellIncrement_apply_eq_cutoff_sub omega hnm x] at h
 
 end

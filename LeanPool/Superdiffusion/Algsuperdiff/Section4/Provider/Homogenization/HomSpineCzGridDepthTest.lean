@@ -136,9 +136,9 @@ theorem ofReal_cubeAverage_vecDot_gridDualDepthTest_eq (Q : TriadicCube d) (s : 
     (p : FiniteLpExponent) (F : CubeEuclideanLpField Q FiniteLpExponent.two) (j : ℕ) :
     ENNReal.ofReal (cubeAverage Q (fun x => vecDot (F.toField x)
         (gridDualDepthTest Q j
-          (gridDualTestCoeff Q s.1 p.exponent.toReal F.toField j) x))) =
+          (gridDualTestCoeff Q s.val p.exponent.toReal F.toField j) x))) =
       cubeEuclideanNegativeBesovDepthEnergy Q s p F j := by
-  rw [cubeAverage_vecDot_gridDualDepthTest_coeff Q s.1 p.exponent.toReal
+  rw [cubeAverage_vecDot_gridDualDepthTest_coeff Q s.val p.exponent.toReal
       (finiteLpExponent_toReal_pos p) F j, depthEnergy_eq_ofReal]
 
 /-! ## 2. The flat part at ONE depth: the cell-measure bookkeeping
@@ -292,7 +292,7 @@ theorem holderConjugate_toReal (p : FiniteLpExponent) :
 theorem cubeEuclideanWspScalePowerWeight_eq_ofReal (Q : TriadicCube d) (s : FractionalOrder)
     (q : FiniteLpExponent) :
     cubeEuclideanWspScalePowerWeight Q s q =
-      ENNReal.ofReal ((3 : ℝ) ^ (-(s.1 * q.exponent.toReal) * ((Q.scale : ℤ) : ℝ))) := by
+      ENNReal.ofReal ((3 : ℝ) ^ (-(s.val * q.exponent.toReal) * ((Q.scale : ℤ) : ℝ))) := by
   have hpos : (0 : ℝ) < cubeScaleFactor Q := by
     simpa [cubeScaleFactor] using zpow_pos (show (0 : ℝ) < 3 by norm_num) Q.scale
   rw [cubeEuclideanWspScalePowerWeight, ENNReal.ofReal_rpow_of_pos hpos]
@@ -305,10 +305,10 @@ theorem cubeEuclideanWspScalePowerWeight_eq_ofReal (Q : TriadicCube d) (s : Frac
 theorem gridDualTestCoeff_mass_bound (Q : TriadicCube d) (s : FractionalOrder)
     (p : FiniteLpExponent) (F : CubeEuclideanLpField Q FiniteLpExponent.two) (j : ℕ) :
     (∑ R ∈ descendantsAtDepth Q j, (((descendantsAtDepth Q j).card : ℝ≥0∞))⁻¹ *
-      ‖euclideanNorm (gridDualTestCoeff Q s.1 p.exponent.toReal F.toField j R)‖ₑ ^
+      ‖euclideanNorm (gridDualTestCoeff Q s.val p.exponent.toReal F.toField j R)‖ₑ ^
         p.conjugate.exponent.toReal) ≤
       ENNReal.ofReal ((3 : ℝ) ^
-        (s.1 * p.exponent.toReal * (((Q.scale - (j : ℤ) : ℤ)) : ℝ) *
+        (s.val * p.exponent.toReal * (((Q.scale - (j : ℤ) : ℤ)) : ℝ) *
           p.conjugate.exponent.toReal) *
         descendantsAverage Q j (fun R => ‖cubeAverageVec R F.toField‖ ^ p.exponent.toReal)) := by
   classical
@@ -323,41 +323,41 @@ theorem gridDualTestCoeff_mass_bound (Q : TriadicCube d) (s : FractionalOrder)
   /- the flat mass, term by te -/
   have hterm : ∀ R ∈ D,
       ((D.card : ℝ≥0∞))⁻¹ *
-          ‖euclideanNorm (gridDualTestCoeff Q s.1 t F.toField j R)‖ₑ ^ r ≤
+          ‖euclideanNorm (gridDualTestCoeff Q s.val t F.toField j R)‖ₑ ^ r ≤
         ((D.card : ℝ≥0∞))⁻¹ *
-          ENNReal.ofReal ((3 : ℝ) ^ (s.1 * t * M * r) *
+          ENNReal.ofReal ((3 : ℝ) ^ (s.val * t * M * r) *
             ‖cubeAverageVec R F.toField‖ ^ t) := by
     intro R _
     refine mul_le_mul' le_rfl ?_
-    have h1 : ‖euclideanNorm (gridDualTestCoeff Q s.1 t F.toField j R)‖ₑ ^ r ≤
-        (ENNReal.ofReal ((3 : ℝ) ^ (s.1 * t * M) *
+    have h1 : ‖euclideanNorm (gridDualTestCoeff Q s.val t F.toField j R)‖ₑ ^ r ≤
+        (ENNReal.ofReal ((3 : ℝ) ^ (s.val * t * M) *
           ‖cubeAverageVec R F.toField‖ ^ (t - 1))) ^ r :=
-      ENNReal.rpow_le_rpow (enorm_euclideanNorm_gridDualTestCoeff_le Q s.1 t F.toField j R) hr.le
+      ENNReal.rpow_le_rpow (enorm_euclideanNorm_gridDualTestCoeff_le Q s.val t F.toField j R) hr.le
     refine h1.trans (le_of_eq ?_)
-    have hnn : (0 : ℝ) ≤ (3 : ℝ) ^ (s.1 * t * M) * ‖cubeAverageVec R F.toField‖ ^ (t - 1) :=
+    have hnn : (0 : ℝ) ≤ (3 : ℝ) ^ (s.val * t * M) * ‖cubeAverageVec R F.toField‖ ^ (t - 1) :=
       mul_nonneg (Real.rpow_nonneg (by norm_num) _) (Real.rpow_nonneg (norm_nonneg _) _)
-    have hreal : ((3 : ℝ) ^ (s.1 * t * M) * ‖cubeAverageVec R F.toField‖ ^ (t - 1)) ^ r =
-        (3 : ℝ) ^ (s.1 * t * M * r) * ‖cubeAverageVec R F.toField‖ ^ t := by
+    have hreal : ((3 : ℝ) ^ (s.val * t * M) * ‖cubeAverageVec R F.toField‖ ^ (t - 1)) ^ r =
+        (3 : ℝ) ^ (s.val * t * M * r) * ‖cubeAverageVec R F.toField‖ ^ t := by
       rw [Real.mul_rpow (Real.rpow_nonneg (by norm_num) _) (Real.rpow_nonneg (norm_nonneg _) _),
         ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 3),
         ← Real.rpow_mul (norm_nonneg _), hconj.sub_one_mul_conj]
-    calc ENNReal.ofReal ((3 : ℝ) ^ (s.1 * t * M) *
+    calc ENNReal.ofReal ((3 : ℝ) ^ (s.val * t * M) *
             ‖cubeAverageVec R F.toField‖ ^ (t - 1)) ^ r
-        = ENNReal.ofReal (((3 : ℝ) ^ (s.1 * t * M) *
+        = ENNReal.ofReal (((3 : ℝ) ^ (s.val * t * M) *
             ‖cubeAverageVec R F.toField‖ ^ (t - 1)) ^ r) :=
           ENNReal.ofReal_rpow_of_nonneg hnn hr.le
-      _ = ENNReal.ofReal ((3 : ℝ) ^ (s.1 * t * M * r) *
+      _ = ENNReal.ofReal ((3 : ℝ) ^ (s.val * t * M * r) *
             ‖cubeAverageVec R F.toField‖ ^ t) := by rw [hreal]
   /- the flat mass, summ -/
   have hsum : (∑ R ∈ D, ((D.card : ℝ≥0∞))⁻¹ *
-      ENNReal.ofReal ((3 : ℝ) ^ (s.1 * t * M * r) * ‖cubeAverageVec R F.toField‖ ^ t)) =
-      ENNReal.ofReal ((3 : ℝ) ^ (s.1 * t * M * r) * A) := by
+      ENNReal.ofReal ((3 : ℝ) ^ (s.val * t * M * r) * ‖cubeAverageVec R F.toField‖ ^ t)) =
+      ENNReal.ofReal ((3 : ℝ) ^ (s.val * t * M * r) * A) := by
     have hinv : ((D.card : ℝ≥0∞))⁻¹ = ENNReal.ofReal ((D.card : ℝ)⁻¹) := by
       rw [ENNReal.ofReal_inv_of_pos hcardpos, ENNReal.ofReal_natCast]
     have hstep : ∀ R ∈ D, ((D.card : ℝ≥0∞))⁻¹ *
-        ENNReal.ofReal ((3 : ℝ) ^ (s.1 * t * M * r) * ‖cubeAverageVec R F.toField‖ ^ t) =
+        ENNReal.ofReal ((3 : ℝ) ^ (s.val * t * M * r) * ‖cubeAverageVec R F.toField‖ ^ t) =
         ENNReal.ofReal ((D.card : ℝ)⁻¹ *
-          ((3 : ℝ) ^ (s.1 * t * M * r) * ‖cubeAverageVec R F.toField‖ ^ t)) := by
+          ((3 : ℝ) ^ (s.val * t * M * r) * ‖cubeAverageVec R F.toField‖ ^ t)) := by
       intro R _
       rw [hinv, ← ENNReal.ofReal_mul (le_of_lt (inv_pos.mpr hcardpos))]
     rw [Finset.sum_congr rfl hstep,
@@ -367,9 +367,9 @@ theorem gridDualTestCoeff_mass_bound (Q : TriadicCube d) (s : FractionalOrder)
             (Real.rpow_nonneg (norm_nonneg _) _))]
     congr 1
     rw [← Finset.mul_sum, ← Finset.mul_sum]
-    change ((D.card : ℝ))⁻¹ * ((3 : ℝ) ^ (s.1 * t * M * r) *
+    change ((D.card : ℝ))⁻¹ * ((3 : ℝ) ^ (s.val * t * M * r) *
         ∑ R ∈ D, ‖cubeAverageVec R F.toField‖ ^ t) =
-      (3 : ℝ) ^ (s.1 * t * M * r) *
+      (3 : ℝ) ^ (s.val * t * M * r) *
         (((D.card : ℝ))⁻¹ * ∑ R ∈ D, ‖cubeAverageVec R F.toField‖ ^ t)
     ring
   exact (Finset.sum_le_sum hterm).trans (le_of_eq hsum)
@@ -391,7 +391,7 @@ theorem weight_mul_flat_rpow_le_depthEnergy (Q : TriadicCube d) (s : FractionalO
     cubeEuclideanWspScalePowerWeight Q s p.conjugate *
         ((cubeBoundedMeasurableDomain Q).normalizedEuclideanLpENorm p.conjugate.exponent
             (gridDualDepthTest Q j
-              (gridDualTestCoeff Q s.1 p.exponent.toReal F.toField j)))
+              (gridDualTestCoeff Q s.val p.exponent.toReal F.toField j)))
           ^ p.conjugate.exponent.toReal ≤
       cubeEuclideanNegativeBesovDepthEnergy Q s p F j := by
   classical
@@ -414,18 +414,18 @@ theorem weight_mul_flat_rpow_le_depthEnergy (Q : TriadicCube d) (s : FractionalO
   refine le_trans (mul_le_mul' le_rfl (gridDualTestCoeff_mass_bound Q s p F j)) ?_
   rw [← ENNReal.ofReal_mul (Real.rpow_nonneg (by norm_num) _)]
   refine ENNReal.ofReal_le_ofReal ?_
-  have hexp : (3 : ℝ) ^ (-(s.1 * r) * ((Q.scale : ℤ) : ℝ)) * (3 : ℝ) ^ (s.1 * t * M * r) ≤
-      (3 : ℝ) ^ (s.1 * t * M) := by
+  have hexp : (3 : ℝ) ^ (-(s.val * r) * ((Q.scale : ℤ) : ℝ)) * (3 : ℝ) ^ (s.val * t * M * r) ≤
+      (3 : ℝ) ^ (s.val * t * M) := by
     rw [← Real.rpow_add (by norm_num : (0 : ℝ) < 3)]
     refine Real.rpow_le_rpow_of_exponent_le (by norm_num) ?_
     have hMval : M = ((Q.scale : ℤ) : ℝ) - (j : ℝ) := by
       rw [hM]; push_cast; ring
     rw [hMval]
-    exact depthFlat_exponent_le s.2.1 hr (Nat.cast_nonneg j) hconj.mul_eq_add
-  calc (3 : ℝ) ^ (-(s.1 * r) * ((Q.scale : ℤ) : ℝ)) * ((3 : ℝ) ^ (s.1 * t * M * r) * A)
-      = ((3 : ℝ) ^ (-(s.1 * r) * ((Q.scale : ℤ) : ℝ)) * (3 : ℝ) ^ (s.1 * t * M * r)) * A := by
+    exact depthFlat_exponent_le s.property.1 hr (Nat.cast_nonneg j) hconj.mul_eq_add
+  calc (3 : ℝ) ^ (-(s.val * r) * ((Q.scale : ℤ) : ℝ)) * ((3 : ℝ) ^ (s.val * t * M * r) * A)
+      = ((3 : ℝ) ^ (-(s.val * r) * ((Q.scale : ℤ) : ℝ)) * (3 : ℝ) ^ (s.val * t * M * r)) * A := by
         ring
-    _ ≤ (3 : ℝ) ^ (s.1 * t * M) * A := mul_le_mul_of_nonneg_right hexp hA0
+    _ ≤ (3 : ℝ) ^ (s.val * t * M) * A := mul_le_mul_of_nonneg_right hexp hA0
 
 /-! ## 4. The band arithmetic of the Gagliardo half: near bands uniform, far bands NOT
 
@@ -495,12 +495,12 @@ theorem fullENorm_gridDualDepthTest_le_of_gagliardo (Q : TriadicCube d) (s : Fra
     (p : FiniteLpExponent) (F : CubeEuclideanLpField Q FiniteLpExponent.two) (j : ℕ)
     (Cg : ℝ≥0∞)
     (hgag : cubeEuclideanWspESeminorm Q s p.conjugate
-          (gridDualDepthTest Q j (gridDualTestCoeff Q s.1 p.exponent.toReal F.toField j))
+          (gridDualDepthTest Q j (gridDualTestCoeff Q s.val p.exponent.toReal F.toField j))
           ^ p.conjugate.exponent.toReal ≤
         Cg ^ p.conjugate.exponent.toReal *
           cubeEuclideanNegativeBesovDepthEnergy Q s p F j) :
     cubeEuclideanWspFullENorm Q s p.conjugate
-        (gridDualDepthTest Q j (gridDualTestCoeff Q s.1 p.exponent.toReal F.toField j)) ≤
+        (gridDualDepthTest Q j (gridDualTestCoeff Q s.val p.exponent.toReal F.toField j)) ≤
       (1 + Cg ^ p.conjugate.exponent.toReal) ^ (p.conjugate.exponent.toReal)⁻¹ *
         cubeEuclideanNegativeBesovDepthEnergy Q s p F j ^ (p.conjugate.exponent.toReal)⁻¹ := by
   have hrnn : (0 : ℝ) ≤ (p.conjugate.exponent.toReal)⁻¹ :=
@@ -508,10 +508,10 @@ theorem fullENorm_gridDualDepthTest_le_of_gagliardo (Q : TriadicCube d) (s : Fra
   have hsum : cubeEuclideanWspScalePowerWeight Q s p.conjugate *
         ((cubeBoundedMeasurableDomain Q).normalizedEuclideanLpENorm p.conjugate.exponent
             (gridDualDepthTest Q j
-              (gridDualTestCoeff Q s.1 p.exponent.toReal F.toField j)))
+              (gridDualTestCoeff Q s.val p.exponent.toReal F.toField j)))
           ^ p.conjugate.exponent.toReal +
         cubeEuclideanWspESeminorm Q s p.conjugate
-          (gridDualDepthTest Q j (gridDualTestCoeff Q s.1 p.exponent.toReal F.toField j))
+          (gridDualDepthTest Q j (gridDualTestCoeff Q s.val p.exponent.toReal F.toField j))
           ^ p.conjugate.exponent.toReal ≤
       (1 + Cg ^ p.conjugate.exponent.toReal) *
         cubeEuclideanNegativeBesovDepthEnergy Q s p F j := by
@@ -521,10 +521,10 @@ theorem fullENorm_gridDualDepthTest_le_of_gagliardo (Q : TriadicCube d) (s : Fra
   calc (cubeEuclideanWspScalePowerWeight Q s p.conjugate *
           ((cubeBoundedMeasurableDomain Q).normalizedEuclideanLpENorm p.conjugate.exponent
               (gridDualDepthTest Q j
-                (gridDualTestCoeff Q s.1 p.exponent.toReal F.toField j)))
+                (gridDualTestCoeff Q s.val p.exponent.toReal F.toField j)))
             ^ p.conjugate.exponent.toReal +
           cubeEuclideanWspESeminorm Q s p.conjugate
-            (gridDualDepthTest Q j (gridDualTestCoeff Q s.1 p.exponent.toReal F.toField j))
+            (gridDualDepthTest Q j (gridDualTestCoeff Q s.val p.exponent.toReal F.toField j))
             ^ p.conjugate.exponent.toReal) ^ (p.conjugate.exponent.toReal)⁻¹
       ≤ ((1 + Cg ^ p.conjugate.exponent.toReal) *
           cubeEuclideanNegativeBesovDepthEnergy Q s p F j) ^
@@ -546,9 +546,9 @@ theorem depthEnergy_rpow_le_smoothDual_of_gagliardo (Q : TriadicCube d) (s : Fra
     (p : FiniteLpExponent) (F : CubeEuclideanLpField Q FiniteLpExponent.two) (j : ℕ)
     (Cg : ℝ≥0∞) (G : CubeEuclideanWspL2Field Q s p.conjugate)
     (hGfield : G.toField =
-      gridDualDepthTest Q j (gridDualTestCoeff Q s.1 p.exponent.toReal F.toField j))
+      gridDualDepthTest Q j (gridDualTestCoeff Q s.val p.exponent.toReal F.toField j))
     (hgag : cubeEuclideanWspESeminorm Q s p.conjugate
-          (gridDualDepthTest Q j (gridDualTestCoeff Q s.1 p.exponent.toReal F.toField j))
+          (gridDualDepthTest Q j (gridDualTestCoeff Q s.val p.exponent.toReal F.toField j))
           ^ p.conjugate.exponent.toReal ≤
         Cg ^ p.conjugate.exponent.toReal *
           cubeEuclideanNegativeBesovDepthEnergy Q s p F j) :
@@ -569,7 +569,7 @@ theorem depthEnergy_rpow_le_smoothDual_of_gagliardo (Q : TriadicCube d) (s : Fra
   /- the exact pairing, read off the carri -/
   have hpair : ENNReal.ofReal |cubeEuclideanNormalizedFieldPairing F G| = E := by
     rw [cubeEuclideanNormalizedFieldPairing_eq_cubeAverage F G, hGfield,
-      abs_of_nonneg (cubeAverage_vecDot_gridDualDepthTest_nonneg Q s.1 t ht F j),
+      abs_of_nonneg (cubeAverage_vecDot_gridDualDepthTest_nonneg Q s.val t ht F j),
       ofReal_cubeAverage_vecDot_gridDualDepthTest_eq Q s p F j]
   /- `CoarseGraining`'s pairing bound, and the full norm of the sli -/
   have hLIH : E ≤ cubeEuclideanNegativeWspSmoothDualENorm Q s p F *

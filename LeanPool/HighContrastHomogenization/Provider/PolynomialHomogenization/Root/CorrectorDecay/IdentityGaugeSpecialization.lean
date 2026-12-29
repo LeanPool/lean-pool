@@ -87,11 +87,11 @@ theorem identityCenteredCoeffSpace_ae
     {d : ℕ} [NeZero d] (geom : RoundedGenerationAnalyticGeometry d)
     (hI : (symmPart (1 : Mat d)).PosDef) (a : CoeffSpace d) :
     (⇑(geom.centeredCoeffSpace (1 : Mat d) hI a).1 : CoeffField d)
-        =ᵐ[volume] (⇑a.1 : CoeffField d) := by
+        =ᵐ[volume] (⇑a.val : CoeffField d) := by
   have h := roundedCenteredCoeffSpaceAtGeneration_ae
     geom.generation geom.admissible (1 : Mat d) hI a
   exact h.trans (Filter.Eventually.of_forall fun x => by
-    rw [roundedCenteredCoefficientAtGeneration_one geom.admissible hI a.1])
+    rw [roundedCenteredCoefficientAtGeneration_one geom.admissible hI a.val])
 
 /-- A.e.-equivalent coefficient families have the same scalar-identity weak
 error at every scale and order. -/

@@ -197,7 +197,7 @@ theorem ae_abs_sub_affineObservable_le_stream (M : ABKModel d) (omega : FullSamp
     (hren : ∀ L : ℤ, m ≤ L →
       ∀ (u v h : H1Function (openCubeSet (originCube d m))) (g : Vec d → Vec d)
         (Kg Kh KhInf : ℝ),
-        IsDirichletSolutionOn (Cutoff.coefficientCutoff M.nu L omega.1).toCoeffField
+        IsDirichletSolutionOn (Cutoff.coefficientCutoff M.nu L omega.val).toCoeffField
           (originCube d m) u h g →
         IsDirichletSolutionOn (fun _ : Vec d => sigmaBarM • (1 : Mat d)) (originCube d m) v h g →
         HolderSeminormBoundOn (openCubeSet (originCube d m)) (1 / 2) Kg g →
@@ -236,7 +236,7 @@ theorem ae_abs_sub_quadraticObservable_le_stream (M : ABKModel d)
     (hren : ∀ L : ℤ, m ≤ L →
       ∀ (u v h : H1Function (openCubeSet (originCube d m))) (g : Vec d → Vec d)
         (Kg Kh KhInf : ℝ),
-        IsDirichletSolutionOn (Cutoff.coefficientCutoff M.nu L omega.1).toCoeffField
+        IsDirichletSolutionOn (Cutoff.coefficientCutoff M.nu L omega.val).toCoeffField
           (originCube d m) u h g →
         IsDirichletSolutionOn (fun _ : Vec d => sigmaBarM • (1 : Mat d)) (originCube d m) v h g →
         HolderSeminormBoundOn (openCubeSet (originCube d m)) (1 / 2) Kg g →

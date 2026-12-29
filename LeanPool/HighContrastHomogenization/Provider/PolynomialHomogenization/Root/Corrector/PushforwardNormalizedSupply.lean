@@ -244,7 +244,7 @@ theorem correctorFamilyHole_of_blockRow (d : ℕ) [NeZero d]
         ∀ (a : CoeffSpace d) (x : ℝ), GoodScale abar a x →
           ∀ e : Vec d,
             HasWeakGradientOn Set.univ (Phi e a) (gradPhi e a) ∧
-              IsWeakSolutionOn (fun y => a.1 y) Set.univ
+              IsWeakSolutionOn (fun y => a.val y) Set.univ
                 (fun y => e + gradPhi e a y) :=
   correctorFamilyHole_of_normalizedSupply d GoodScale
     (rootNormalizedSupply_of_blockRow hblock)

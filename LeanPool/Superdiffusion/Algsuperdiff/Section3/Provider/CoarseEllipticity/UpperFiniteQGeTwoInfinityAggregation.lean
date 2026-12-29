@@ -1421,7 +1421,7 @@ private theorem upper_finite_two_le_and_infinity_split_of_per_descendant
           (384 * upperOrdinaryJointProfileBound d Cblock (Disorder.cstar M) M.gamma * s *
             (2 * s - M.gamma)⁻¹ ^ 3) ∧
         IsBigOWith (Cutoff.cutoffSampleLaw M).toMeasure (gammaSigma sigmaExp) Utail Bexp) ∧
-      (∀ q : CoarseEllipticityExponent, q.1 = Book.Ch02.MultiscaleExponent.infinity →
+      (∀ q : CoarseEllipticityExponent, q.val = Book.Ch02.MultiscaleExponent.infinity →
         ∃ Udet Uone Utail : Cutoff.CutoffSample d → ℝ, (∀ omega,
             Observable.cutoffUpperEllipticity M m m s hs q omega * scaling ≤
               Udet omega + Uone omega + Utail omega) ∧
@@ -1740,7 +1740,7 @@ private theorem upper_finite_two_le_and_infinity_of_per_descendant_with_rare_bud
         (Cup * (Disorder.cstar M)⁻¹ * s * M.gamma *
           (2 * s - M.gamma)⁻¹ ^ 3) eps) ∧
       (∀ q : CoarseEllipticityExponent,
-        q.1 = Book.Ch02.MultiscaleExponent.infinity →
+        q.val = Book.Ch02.MultiscaleExponent.infinity →
         Probability.IsDeterministicShiftTwoTermOneSidedOrlicz
           (Cutoff.cutoffSampleLaw M).toMeasure (gammaSigma 1)
           (gammaSigma sigmaExp)
@@ -1845,7 +1845,7 @@ theorem upper_finite_two_le_and_infinity_of_per_descendant
         (Cup * (Disorder.cstar M)⁻¹ * s * M.gamma *
           (2 * s - M.gamma)⁻¹ ^ 3) eps) ∧
       (∀ q : CoarseEllipticityExponent,
-        q.1 = Book.Ch02.MultiscaleExponent.infinity →
+        q.val = Book.Ch02.MultiscaleExponent.infinity →
         Probability.IsDeterministicShiftTwoTermOneSidedOrlicz
           (Cutoff.cutoffSampleLaw M).toMeasure (gammaSigma 1)
           (gammaSigma ((1 - sigma) / 3))

@@ -261,7 +261,7 @@ the unit cube by the manuscript's map `y |-> z + 3^j y`. -/
 def centeredShellField (Q : TriadicCube d) (lowScale highScale : ℤ)
     (omega : CutoffSample d) (hbar : Mat d) (hskew : matTranspose hbar = -hbar) :
     UnitCubeSkewW2Infinity d :=
-  cubeUnitCube Q (subConstShell hbar hskew (shellIncrement omega.1 lowScale highScale))
+  cubeUnitCube Q (subConstShell hbar hskew (shellIncrement omega.val lowScale highScale))
 
 @[simp]
 theorem centeredShellField_value (Q : TriadicCube d) (lowScale highScale : ℤ)
@@ -269,7 +269,7 @@ theorem centeredShellField_value (Q : TriadicCube d) (lowScale highScale : ℤ)
     (y : Vec d) :
     (centeredShellField Q lowScale highScale omega hbar
       hskew).toLInfSkewMatrixFieldOn.1.1 y =
-      shellIncrement omega.1 lowScale highScale
+      shellIncrement omega.val lowScale highScale
           (((3 : ℝ) ^ Q.scale) • y + cubeBasePoint Q) - hbar :=
   rfl
 
@@ -423,8 +423,8 @@ def centeredFreshShellUnitCube (M : ABKModel d) (Q : TriadicCube d)
     {lowScale highScale : ℤ} (hle : lowScale ≤ highScale)
     (omega : CutoffSample d) : UnitCubeSkewW2Infinity d :=
   centeredShellUnitCube M Q hle omega
-    (freshShellCubeAverage Q omega.1 lowScale highScale)
-    (freshShellCubeAverage_skew Q omega.1 lowScale highScale)
+    (freshShellCubeAverage Q omega.val lowScale highScale)
+    (freshShellCubeAverage_skew Q omega.val lowScale highScale)
 
 /-- The binder `hshift` at the manuscript's own centering constant. -/
 theorem centeredFreshShellUnitCube_shift (M : ABKModel d) (Q : TriadicCube d)
@@ -435,7 +435,7 @@ theorem centeredFreshShellUnitCube_shift (M : ABKModel d) (Q : TriadicCube d)
         (centeredFreshShellUnitCube M Q hle omega).toLInfSkewMatrixFieldOn
         1).toCoeffField x =
       (unitRescaledCutoffCoeff M Q highScale omega).toCoeffField x -
-        freshShellCubeAverage Q omega.1 lowScale highScale :=
+        freshShellCubeAverage Q omega.val lowScale highScale :=
   centeredShellUnitCube_shift M Q hle omega _ _ x
 
 /-- The binder `hgrad` at the manuscript's own centering constant. -/
@@ -450,8 +450,8 @@ theorem responseSensitivityConst_mul_gradientW1Infinity_centeredFreshShell_le_ae
             Ch02.lambdaSq Q (3 / 8) (.finite 2)
               (coefficientCutoffTriadicCoeffFamily M lowScale omega) :=
   responseSensitivityConst_mul_gradientW1Infinity_centeredShell_le_ae M Ccg Q hle
-    (fun omega => freshShellCubeAverage Q omega.1 lowScale highScale)
-    (fun omega => freshShellCubeAverage_skew Q omega.1 lowScale highScale)
+    (fun omega => freshShellCubeAverage Q omega.val lowScale highScale)
+    (fun omega => freshShellCubeAverage_skew Q omega.val lowScale highScale)
 
 end
 

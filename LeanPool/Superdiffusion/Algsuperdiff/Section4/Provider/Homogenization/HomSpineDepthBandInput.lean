@@ -101,9 +101,9 @@ theorem lintegral_normalized_enorm_gridDualTestCoeff_le (Q : TriadicCube d)
     (s : FractionalOrder) (p : FiniteLpExponent)
     (F : CubeEuclideanLpField Q FiniteLpExponent.two) (j : ℕ) :
     (∫⁻ x, ‖euclideanNorm (gridDualDepthTest Q j
-          (gridDualTestCoeff Q s.1 p.exponent.toReal F.toField j) x)‖ₑ ^
+          (gridDualTestCoeff Q s.val p.exponent.toReal F.toField j) x)‖ₑ ^
           p.conjugate.exponent.toReal ∂(normalizedCubeMeasure Q)) ≤
-      ENNReal.ofReal ((cubeScaleFactor Q / 3 ^ j) ^ (s.1 * p.conjugate.exponent.toReal)) *
+      ENNReal.ofReal ((cubeScaleFactor Q / 3 ^ j) ^ (s.val * p.conjugate.exponent.toReal)) *
         cubeEuclideanNegativeBesovDepthEnergy Q s p F j := by
   classical
   set t : ℝ := p.exponent.toReal with hts
@@ -125,14 +125,15 @@ theorem lintegral_normalized_enorm_gridDualTestCoeff_le (Q : TriadicCube d)
     rw [hM]
     push_cast
     ring
-  have hcellpow : (cubeScaleFactor Q / (3 : ℝ) ^ j) ^ (s.1 * r) = (3 : ℝ) ^ (M * (s.1 * r)) := by
+  have hcellpow : (cubeScaleFactor Q / (3 : ℝ) ^ j) ^ (s.val * r) =
+      (3 : ℝ) ^ (M * (s.val * r)) := by
     rw [hcell, ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 3)]
   /- the exponent bookkeeping: `s·t·M·r = M·(s·r) + s·t·M` -/
-  have hexp : s.1 * t * M * r = M * (s.1 * r) + s.1 * t * M := by
+  have hexp : s.val * t * M * r = M * (s.val * r) + s.val * t * M := by
     have hmul : t * r = t + r := hconj.mul_eq_add
-    calc s.1 * t * M * r = s.1 * M * (t * r) := by ring
-      _ = s.1 * M * (t + r) := by rw [hmul]
-      _ = M * (s.1 * r) + s.1 * t * M := by ring
+    calc s.val * t * M * r = s.val * M * (t * r) := by ring
+      _ = s.val * M * (t + r) := by rw [hmul]
+      _ = M * (s.val * r) + s.val * t * M := by ring
   rw [lintegral_enorm_euclideanNorm_gridDualDepthTest_rpow Q j _ hr,
     depthEnergy_eq_ofReal Q s p F j, hcellpow]
   refine le_trans (gridDualTestCoeff_mass_bound Q s p F j) (le_of_eq ?_)
@@ -164,7 +165,7 @@ theorem gridDepthGagliardoBandInput_holds (d : ℕ) (p : FiniteLpExponent) :
   intro Q s hband F j
   set q : FiniteLpExponent := p.conjugate with hq
   set r : ℝ := q.exponent.toReal with hrs
-  set v : TriadicCube d → Vec d := gridDualTestCoeff Q s.1 p.exponent.toReal F.toField j with hv
+  set v : TriadicCube d → Vec d := gridDualTestCoeff Q s.val p.exponent.toReal F.toField j with hv
   set g : Vec d → Vec d := gridDualDepthTest Q j v with hg
   have hr : 0 < r := finiteLpExponent_toReal_pos q
   have hLpos : (0 : ℝ) < cubeScaleFactor Q := cubeScaleFactor_pos' Q
@@ -174,39 +175,39 @@ theorem gridDepthGagliardoBandInput_holds (d : ℕ) (p : FiniteLpExponent) :
   have hred := cubeEuclideanWspESeminorm_gridDualDepthTest_rpow_le Q s q j v hband
   have hchain : cubeEuclideanWspESeminorm Q s q g ^ r ≤
       gridDepthGagliardoConst d p *
-          ENNReal.ofReal (gridDepthBandFactor (s.1 * r) j) *
+          ENNReal.ofReal (gridDepthBandFactor (s.val * r) j) *
         cubeEuclideanNegativeBesovDepthEnergy Q s p F j := by
     refine le_trans hred ?_
     refine le_trans (mul_le_mul' le_rfl hflat) (le_of_eq ?_)
     /- the cell-side weights cancel and the numerals colle -/
     have hcancel : ENNReal.ofReal (2 ^ (d + 2) * ((d : ℝ) + 1) * 3 ^ d *
-          (cubeScaleFactor Q / 3 ^ j) ^ (-(s.1 * r)) * gridDepthBandFactor (s.1 * r) j) *
-        ENNReal.ofReal ((cubeScaleFactor Q / 3 ^ j) ^ (s.1 * r)) =
+          (cubeScaleFactor Q / 3 ^ j) ^ (-(s.val * r)) * gridDepthBandFactor (s.val * r) j) *
+        ENNReal.ofReal ((cubeScaleFactor Q / 3 ^ j) ^ (s.val * r)) =
         ENNReal.ofReal (2 ^ (d + 2) * ((d : ℝ) + 1) * 3 ^ d) *
-          ENNReal.ofReal (gridDepthBandFactor (s.1 * r) j) := by
-      have hprod : (cubeScaleFactor Q / 3 ^ j) ^ (-(s.1 * r)) *
-          (cubeScaleFactor Q / 3 ^ j) ^ (s.1 * r) = 1 := by
+          ENNReal.ofReal (gridDepthBandFactor (s.val * r) j) := by
+      have hprod : (cubeScaleFactor Q / 3 ^ j) ^ (-(s.val * r)) *
+          (cubeScaleFactor Q / 3 ^ j) ^ (s.val * r) = 1 := by
         rw [← Real.rpow_add hcellpos]
         simp
       have hd0 : (0 : ℝ) ≤ (d : ℝ) + 1 := by
         have hdn : (0 : ℝ) ≤ (d : ℝ) := Nat.cast_nonneg d
         linarith only [hdn]
       have hnn1 : (0 : ℝ) ≤ 2 ^ (d + 2) * ((d : ℝ) + 1) * 3 ^ d *
-          (cubeScaleFactor Q / 3 ^ j) ^ (-(s.1 * r)) * gridDepthBandFactor (s.1 * r) j :=
+          (cubeScaleFactor Q / 3 ^ j) ^ (-(s.val * r)) * gridDepthBandFactor (s.val * r) j :=
         mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (by positivity) hd0) (by positivity))
           (Real.rpow_nonneg hcellpos.le _)) (gridDepthBandFactor_nonneg _ _)
       rw [← ENNReal.ofReal_mul hnn1, ← ENNReal.ofReal_mul (mul_nonneg
         (mul_nonneg (by positivity) hd0) (by positivity))]
       congr 1
       calc 2 ^ (d + 2) * ((d : ℝ) + 1) * 3 ^ d *
-            (cubeScaleFactor Q / 3 ^ j) ^ (-(s.1 * r)) * gridDepthBandFactor (s.1 * r) j *
-            (cubeScaleFactor Q / 3 ^ j) ^ (s.1 * r)
-          = 2 ^ (d + 2) * ((d : ℝ) + 1) * 3 ^ d * gridDepthBandFactor (s.1 * r) j *
-              ((cubeScaleFactor Q / 3 ^ j) ^ (-(s.1 * r)) *
-                (cubeScaleFactor Q / 3 ^ j) ^ (s.1 * r)) := by ring
-        _ = 2 ^ (d + 2) * ((d : ℝ) + 1) * 3 ^ d * gridDepthBandFactor (s.1 * r) j := by
+            (cubeScaleFactor Q / 3 ^ j) ^ (-(s.val * r)) * gridDepthBandFactor (s.val * r) j *
+            (cubeScaleFactor Q / 3 ^ j) ^ (s.val * r)
+          = 2 ^ (d + 2) * ((d : ℝ) + 1) * 3 ^ d * gridDepthBandFactor (s.val * r) j *
+              ((cubeScaleFactor Q / 3 ^ j) ^ (-(s.val * r)) *
+                (cubeScaleFactor Q / 3 ^ j) ^ (s.val * r)) := by ring
+        _ = 2 ^ (d + 2) * ((d : ℝ) + 1) * 3 ^ d * gridDepthBandFactor (s.val * r) j := by
             rw [hprod, mul_one]
-        _ = 2 ^ (d + 2) * ((d : ℝ) + 1) * 3 ^ d * gridDepthBandFactor (s.1 * r) j := rfl
+        _ = 2 ^ (d + 2) * ((d : ℝ) + 1) * 3 ^ d * gridDepthBandFactor (s.val * r) j := rfl
     have htwo : (2 : ℝ≥0∞) ^ r = ENNReal.ofReal ((2 : ℝ) ^ r) := by
       rw [← ENNReal.ofReal_rpow_of_pos (by norm_num : (0 : ℝ) < 2)]
       norm_num
@@ -218,21 +219,21 @@ theorem gridDepthGagliardoBandInput_holds (d : ℕ) (p : FiniteLpExponent) :
       rw [pow_add, pow_add]
       ring
     calc ENNReal.ofReal (2 ^ (d + 2) * ((d : ℝ) + 1) * 3 ^ d *
-            (cubeScaleFactor Q / 3 ^ j) ^ (-(s.1 * r)) * gridDepthBandFactor (s.1 * r) j) *
+            (cubeScaleFactor Q / 3 ^ j) ^ (-(s.val * r)) * gridDepthBandFactor (s.val * r) j) *
           ((2 : ℝ≥0∞) ^ r * 2) *
-          (ENNReal.ofReal ((cubeScaleFactor Q / 3 ^ j) ^ (s.1 * r)) *
+          (ENNReal.ofReal ((cubeScaleFactor Q / 3 ^ j) ^ (s.val * r)) *
             cubeEuclideanNegativeBesovDepthEnergy Q s p F j)
         = (ENNReal.ofReal (2 ^ (d + 2) * ((d : ℝ) + 1) * 3 ^ d *
-              (cubeScaleFactor Q / 3 ^ j) ^ (-(s.1 * r)) * gridDepthBandFactor (s.1 * r) j) *
-            ENNReal.ofReal ((cubeScaleFactor Q / 3 ^ j) ^ (s.1 * r))) *
+              (cubeScaleFactor Q / 3 ^ j) ^ (-(s.val * r)) * gridDepthBandFactor (s.val * r) j) *
+            ENNReal.ofReal ((cubeScaleFactor Q / 3 ^ j) ^ (s.val * r))) *
             ((2 : ℝ≥0∞) ^ r * 2) * cubeEuclideanNegativeBesovDepthEnergy Q s p F j := by
           ring
       _ = ENNReal.ofReal (2 ^ (d + 2) * ((d : ℝ) + 1) * 3 ^ d) *
-            ((2 : ℝ≥0∞) ^ r * 2) * ENNReal.ofReal (gridDepthBandFactor (s.1 * r) j) *
+            ((2 : ℝ≥0∞) ^ r * 2) * ENNReal.ofReal (gridDepthBandFactor (s.val * r) j) *
             cubeEuclideanNegativeBesovDepthEnergy Q s p F j := by
           rw [hcancel]
           ring
-      _ = gridDepthGagliardoConst d p * ENNReal.ofReal (gridDepthBandFactor (s.1 * r) j) *
+      _ = gridDepthGagliardoConst d p * ENNReal.ofReal (gridDepthBandFactor (s.val * r) j) *
             cubeEuclideanNegativeBesovDepthEnergy Q s p F j := by rw [hconst]
   /- the carri -/
   have hfinite : cubeEuclideanWspESeminorm Q s q g < ⊤ := by

@@ -83,9 +83,9 @@ theorem hlevelFluxAt_of_seam [NeZero d] (M : ABKModel d) (L : ℤ)
     (p : FiniteLpExponent) (s2 : FractionalOrder) {g : Vec d → Vec d}
     {Ccg Kg Kh KhInf S Cen0 Ktest : ℝ} (hCcg0 : 0 ≤ Ccg) (hs : 0 < homS M)
     (hlog : 4 ≤ |Real.log M.gamma|) (hgamma1 : M.gamma < 1) (hCgap : 0 < Cgap)
-    (hss2 : homS M < s2.1) (hs2lt : s2.1 < 1 / 2)
-    (hs2gt : 1 / 2 - (d : ℝ) / p.exponent.toReal < s2.1)
-    (hs2gap : 5 < 10 * s2.1 * Real.log 3) (hKtest0 : 0 ≤ Ktest)
+    (hss2 : homS M < s2.val) (hs2lt : s2.val < 1 / 2)
+    (hs2gt : 1 / 2 - (d : ℝ) / p.exponent.toReal < s2.val)
+    (hs2gap : 5 < 10 * s2.val * Real.log 3) (hKtest0 : 0 ≤ Ktest)
     (hKg : HolderSeminormBoundOn (openCubeSet (originCube d m)) (1 / 2) Kg g)
     (hKhInf0 : 0 ≤ KhInf) (hKh0 : 0 ≤ Kh) (hCen0 : 0 ≤ Cen0)
     (hjn : (originCube d m).scale - (jn : ℤ) = homN M m)
@@ -101,7 +101,7 @@ theorem hlevelFluxAt_of_seam [NeZero d] (M : ABKModel d) (L : ℤ)
         fluxCorrectedTwoScaleErrorObservableSup M m (homN M m)
           (homQuarterOf (homSeamBase M hs)) omega)
     (hfin : ethmB M Cgap Y m (homN M m) (homSeamBase M hs) omega ≠ ⊤) :
-    coarseGrainingFinitePRHS Ccg (recutOrderBase M hlog).1 s2.1
+    coarseGrainingFinitePRHS Ccg (recutOrderBase M hlog).1 s2.val
         sigmaBarM (recutPinnedE1Flux M L omega m jn hsig (recutOrderBase M hlog))
         (recutPinnedE2Flux M L omega m jn hsig (recutOrderBase M hlog))
         (recutPinnedDg m s2 p g) S ((originCube d m).scale - (jn : ℤ)) ≤
@@ -140,8 +140,8 @@ theorem hlevelFluxAt_of_seam [NeZero d] (M : ABKModel d) (L : ℤ)
   · rw [hjn]
     refine le_of_eq ?_
     simp only [recutOrderBase_val, one_mul]
-    rw [show (3 : ℝ) ^ (s2.1 * ((((homN M m : ℤ)) : ℝ) - (m : ℝ))) =
-        (3 : ℝ) ^ (s2.1 * (((homN M m : ℤ)) : ℝ) - s2.1 * (m : ℝ)) from by
+    rw [show (3 : ℝ) ^ (s2.val * ((((homN M m : ℤ)) : ℝ) - (m : ℝ))) =
+        (3 : ℝ) ^ (s2.val * (((homN M m : ℤ)) : ℝ) - s2.val * (m : ℝ)) from by
       congr 1
       ring]
 

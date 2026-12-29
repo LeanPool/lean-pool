@@ -92,13 +92,13 @@ theorem exists_roundedUnitCubeDirichletContinuousKIterationStepDifferenceContrac
     (d : ℕ) [NeZero d] :
     ∃ A : ℝ, 1 ≤ A ∧
       ∃ s : FractionalOrder,
-        s.1 < (1 : ℝ) / 12 ∧
-          (ENNReal.ofReal A) ^ (2 * s.1) <
+        s.val < (1 : ℝ) / 12 ∧
+          (ENNReal.ofReal A) ^ (2 * s.val) <
             ENNReal.ofReal ((101 : ℝ) / 100) ∧
-          (ENNReal.ofReal A) ^ (2 * s.1) *
+          (ENNReal.ofReal A) ^ (2 * s.val) *
               ENNReal.ofReal ((1 / 100 : ℝ) ^ 2) <
             ENNReal.ofReal ((101 : ℝ) / 1000000) ∧
-          (ENNReal.ofReal A) ^ (2 * s.1) *
+          (ENNReal.ofReal A) ^ (2 * s.val) *
               ENNReal.ofReal ((1 / 100 : ℝ) ^ 2) < 1 ∧
           ∀ (abar : Mat d) (hS : (symmPart abar).PosDef)
             (h F G : UnitCubeEuclideanL2Field d),
@@ -106,7 +106,7 @@ theorem exists_roundedUnitCubeDirichletContinuousKIterationStepDifferenceContrac
                 (unitCubeGradientEuclideanL2Field
                   (roundedUnitCubeDirichletContinuousKIterationStep abar hS h F -
                     roundedUnitCubeDirichletContinuousKIterationStep abar hS h G)) ≤
-              ((ENNReal.ofReal A) ^ (2 * s.1) *
+              ((ENNReal.ofReal A) ^ (2 * s.val) *
                   ENNReal.ofReal ((1 / 100 : ℝ) ^ 2)) *
                 unitCubeNormalizedContinuousKEnergy s
                   (unitCubeEuclideanL2FieldSub F G) := by

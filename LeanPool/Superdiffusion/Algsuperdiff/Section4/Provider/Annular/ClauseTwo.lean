@@ -344,7 +344,7 @@ theorem indicator_observableSup_le_of_sqSup (M : ABKModel d) (m : ℤ)
         ≤ ENNReal.ofReal B := by
       refine le_trans ?_ h
       exact le_iSup (fun L : {L : ℤ // m ≤ L} => ENNReal.ofReal
-        (Support.fluxCorrectedErrorRepresentative M L.1 m s omega ^ 2)) ⟨L, hL⟩
+        (Support.fluxCorrectedErrorRepresentative M L.val m s omega ^ 2)) ⟨L, hL⟩
     have hreal : Support.fluxCorrectedErrorRepresentative M L m s omega ^ 2 ≤ B :=
       (ENNReal.ofReal_le_ofReal_iff hB).mp hLle
     refine ENNReal.ofReal_le_ofReal ?_

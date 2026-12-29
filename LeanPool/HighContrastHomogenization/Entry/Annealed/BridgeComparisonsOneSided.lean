@@ -51,13 +51,13 @@ finite volume before the full mass identity is used. -/
 theorem bridge_whitney_cap_mass_le_one {d : ℕ} [NeZero d]
     (W : Set (Vec d)) (q : Mat d) (hq : IsUnit q) (cap : ℤ) (hW : volume W ≠ ⊤)
     (hfin : ∀ r : ℤ, r ≤ cap → (maximalAdaptedCellCenters W q cap r).Finite)
-    (hwt : (∑' r : {r : ℤ // r ≤ cap}, ∑ _z ∈ (hfin r.1 r.2).toFinset,
-      (volume (adaptedCell q r.1)).toReal / (volume W).toReal) = 1) :
+    (hwt : (∑' r : {r : ℤ // r ≤ cap}, ∑ _z ∈ (hfin r.val r.property).toFinset,
+      (volume (adaptedCell q r.val)).toReal / (volume W).toReal) = 1) :
     (∑ _z ∈ (hfin cap le_rfl).toFinset,
       (volume (adaptedCell q cap)).toReal / (volume W).toReal) ≤ 1 := by
   have hs : Summable (fun r : {r : ℤ // r ≤ cap} =>
-      ∑ _z ∈ (hfin r.1 r.2).toFinset,
-        (volume (adaptedCell q r.1)).toReal / (volume W).toReal) := by
+      ∑ _z ∈ (hfin r.val r.property).toFinset,
+        (volume (adaptedCell q r.val)).toReal / (volume W).toReal) := by
     simpa only [Finset.sum_div] using
       (hasSum_maximalAdaptedCell_row_volumes hq hW cap hfin).summable.div_const (volume W).toReal
   rw [← hwt]

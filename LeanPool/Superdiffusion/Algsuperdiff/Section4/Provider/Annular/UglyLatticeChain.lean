@@ -233,7 +233,7 @@ theorem exists_uglyJEstimate_lattice_cube (d : ℕ) (dimension : 2 ≤ d) :
             ((3 : ℝ) ^ (2 * (n : ℝ)) *
               Support.shellW1InfGradNorm n
                 (ShellField.translate (Support.triadicLatticePoint n v)
-                  (Provider.Stream.shellIncrement omega.1 (n - 2) L))) ≤
+                  (Provider.Stream.shellIncrement omega.val (n - 2) L))) ≤
           Ash * (3 : ℝ) ^ (s / 4 * ((m : ℝ) - (n : ℝ))) →
         (Annealed.sigmaBar M m : ℝ)⁻¹ * (Annealed.sigmaBar M (n - 2) : ℝ) ≤ Cr →
         Cs * (1 + Ash * Cl) ^ 2 * Cr * (1 + Cl)
@@ -254,14 +254,14 @@ theorem exists_uglyJEstimate_lattice_cube (d : ℕ) (dimension : 2 ≤ d) :
           (((3 : ℝ) ^ (-(M.gamma * (n : ℝ))) *
             Cutoff.localCubeControl n
               (ShellField.translate (Support.triadicLatticePoint n v)
-                (Provider.Stream.shellIncrement omega.1 (n - 2) m))) ^ 2)
+                (Provider.Stream.shellIncrement omega.val (n - 2) m))) ^ 2)
           (((3 : ℝ) ^ ((2 - M.gamma) * (n : ℝ)) *
             Support.shellW1InfGradNorm n
               (ShellField.translate (Support.triadicLatticePoint n v)
-                (Provider.Stream.shellIncrement omega.1 (n - 2) L))) ^ 2)
+                (Provider.Stream.shellIncrement omega.val (n - 2) L))) ^ 2)
           (((3 : ℝ) ^ ((2 - M.gamma) * (m : ℝ)) *
             Support.shellW1InfGradNorm m
-              (Provider.Stream.shellIncrement omega.1 m L)) ^ 2)
+              (Provider.Stream.shellIncrement omega.val m L)) ^ 2)
           (Disorder.cstar M) M.gamma
           ((3 : ℝ) ^ (s * ((m : ℝ) - (n : ℝ))))
           ((3 : ℝ) ^ ((s + M.gamma) * ((m : ℝ) - (n : ℝ)))) C := by
@@ -274,7 +274,7 @@ theorem exists_uglyJEstimate_lattice_cube (d : ℕ) (dimension : 2 ≤ d) :
   have hnmR : ((n : ℝ) ≤ (m : ℝ)) := by exact_mod_cast hnm
   have hGn0 : (0 : ℝ) ≤ Support.shellW1InfGradNorm n
       (ShellField.translate (Support.triadicLatticePoint n v)
-        (Provider.Stream.shellIncrement omega.1 (n - 2) L)) :=
+        (Provider.Stream.shellIncrement omega.val (n - 2) L)) :=
     Support.shellW1InfGradNorm_nonneg n _
   have key := hchain M m n
     (unitRescaledCutoffCoeff M (⟨n, v⟩ : TriadicCube d) (n - 2) omega)
@@ -284,11 +284,11 @@ theorem exists_uglyJEstimate_lattice_cube (d : ℕ) (dimension : 2 ≤ d) :
     e s kap Cl Cr (centeringConst d) Ash C
     (Support.shellW1InfGradNorm n
       (ShellField.translate (Support.triadicLatticePoint n v)
-        (Provider.Stream.shellIncrement omega.1 (n - 2) L)))
-    (Support.shellW1InfGradNorm m (Provider.Stream.shellIncrement omega.1 m L))
+        (Provider.Stream.shellIncrement omega.val (n - 2) L)))
+    (Support.shellW1InfGradNorm m (Provider.Stream.shellIncrement omega.val m L))
     (Cutoff.localCubeControl n
       (ShellField.translate (Support.triadicLatticePoint n v)
-        (Provider.Stream.shellIncrement omega.1 (n - 2) m)))
+        (Provider.Stream.shellIncrement omega.val (n - 2) m)))
     hs0 hs14 hsgam he hnmR hAsh hGn0 hkap0 hkap hsigmlow hsignlow hlam hshell
     hratio
     (gradientW1Infinity_centeredShellUnitCube_le_lowScale_sub_two M n v hle omega _ _)

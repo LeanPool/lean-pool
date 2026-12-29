@@ -296,7 +296,7 @@ theorem translateCutoffSample_negateCutoffSample (z : Vec d)
       Cutoff.negateCutoffSample (Cutoff.translateCutoffSample z omega) := by
   apply Subtype.ext
   funext k
-  exact translate_negate z (omega.1 k)
+  exact translate_negate z (omega.val k)
 
 /-- **The `𝒢₂` atom is invariant under whole-sequence negation.**
 

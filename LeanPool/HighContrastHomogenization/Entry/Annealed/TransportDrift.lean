@@ -618,18 +618,18 @@ theorem transport_fluctuation_history_reindex {d : ℕ} (P : Measure (CoeffSpace
 private theorem transport_finite_whitney_mass {d : ℕ} (q : Mat d)
     (W : Set (Vec d)) (jStar : ℕ) (cap : ℤ)
     (hfin : ∀ r ≤ cap, (maximalAdaptedCellCenters W q cap r).Finite)
-    (htotal : (∑' r : {r : ℤ // r ≤ cap}, ∑ _z ∈ (hfin r.1 r.2).toFinset,
-      (volume (adaptedCell q r.1)).toReal / (volume W).toReal) = 1) :
+    (htotal : (∑' r : {r : ℤ // r ≤ cap}, ∑ _z ∈ (hfin r.val r.property).toFinset,
+      (volume (adaptedCell q r.val)).toReal / (volume W).toReal) = 1) :
     let Z := fun r => if hr : r ≤ cap then (hfin r hr).toFinset else ∅
     (∑ r ∈ Finset.Icc (jStar : ℤ) cap,
       ∑ _z ∈ Z r, (volume (adaptedCell q r)).toReal / (volume W).toReal) ≤ 1 := by
   classical
   intro Z
-  change (∑' r : {r : ℤ // r ≤ cap}, ∑ _z ∈ (hfin r.1 r.2).toFinset,
-    (volume (adaptedCell q r.1)).toReal / (volume W).toReal) = 1 at htotal
+  change (∑' r : {r : ℤ // r ≤ cap}, ∑ _z ∈ (hfin r.val r.property).toFinset,
+    (volume (adaptedCell q r.val)).toReal / (volume W).toReal) = 1 at htotal
   have hs : Summable (fun r : {r : ℤ // r ≤ cap} =>
-      ∑ _z ∈ (hfin r.1 r.2).toFinset, (volume (adaptedCell q r.1)).toReal / (volume W).toReal)
-        := by
+      ∑ _z ∈ (hfin r.val r.property).toFinset,
+        (volume (adaptedCell q r.val)).toReal / (volume W).toReal) := by
     by_contra hn
     rw [tsum_eq_zero_of_not_summable hn] at htotal; norm_num at htotal
   let U := (Finset.Icc (jStar : ℤ) cap).attach.image

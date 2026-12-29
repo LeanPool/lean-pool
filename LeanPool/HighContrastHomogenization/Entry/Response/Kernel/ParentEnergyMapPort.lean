@@ -412,7 +412,7 @@ theorem tailCell_of_bridge_plus (P : Measure (CoeffSpace d)) (γ : ℝ) (jStar :
   have hParentConv : IsOpenBoundedConvexDomain (respCell jStar F t) :=
     adaptedCell_isOpenBoundedConvexDomain (respGrid jStar F) hgrid t
   obtain ⟨lam0, Lam0, fa, hlam0, _hle0, hmeas_fa, hEll_fa, hae_fa⟩ :=
-    exists_globally_elliptic_representative_ae_eq_on (a := (a.1 : Source.AKL.Field d)) a.2
+    exists_globally_elliptic_representative_ae_eq_on (a := (a.val : Source.AKL.Field d)) a.property
       hParentConv.isBoundedDomain.isBounded
   let f : CoeffField d := fun x => matTranspose (fa x) + respg F
   let Lam' : ℝ := 2 * Lam0 + 2 * ‖respg F‖ ^ 2 / lam0

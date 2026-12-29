@@ -116,7 +116,7 @@ theorem gradientW1Infinity_centeredShellUnitCube_le (M : ABKModel d) (n : ℤ)
       (3 : ℝ) ^ (2 * (n : ℝ)) *
         Support.shellW1InfGradNorm n
           (ShellField.translate (Support.triadicLatticePoint n v)
-            (Provider.Stream.shellIncrement omega.1 lowScale L)) := by
+            (Provider.Stream.shellIncrement omega.val lowScale L)) := by
   rw [centeredShellUnitCube_gradientW1Infinity, three_rpow_two_mul_intCast,
     ← Support.cubeOscGauge_mk_eq_zpow_mul_shellW1InfGradNorm n v]
   exact gradientW1Infinity_incrementUnitCube₂_le (⟨n, v⟩ : TriadicCube d) lowScale L
@@ -132,7 +132,7 @@ theorem gradientW1Infinity_centeredShellUnitCube_le_lowScale_sub_two
       (3 : ℝ) ^ (2 * (n : ℝ)) *
         Support.shellW1InfGradNorm n
           (ShellField.translate (Support.triadicLatticePoint n v)
-            (Provider.Stream.shellIncrement omega.1 (n - 2) L)) :=
+            (Provider.Stream.shellIncrement omega.val (n - 2) L)) :=
   gradientW1Infinity_centeredShellUnitCube_le M n v hle omega C hC
 
 /-! ## Slot monotonicity of `IsUglyJEstimate` -/

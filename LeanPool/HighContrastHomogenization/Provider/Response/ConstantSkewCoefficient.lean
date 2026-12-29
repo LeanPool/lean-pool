@@ -150,16 +150,16 @@ namespace CoeffSpace
 @[expose]
 def subSkew (a : CoeffSpace d) (g : Mat d) (hg : IsSkewMat g) :
     CoeffSpace d where
-  val := AEEqFun.mk (fun x ↦ (a.1 x : Mat d) - g)
-    (a.1.stronglyMeasurable.sub stronglyMeasurable_const).aestronglyMeasurable
+  val := AEEqFun.mk (fun x ↦ (a.val x : Mat d) - g)
+    (a.val.stronglyMeasurable.sub stronglyMeasurable_const).aestronglyMeasurable
   property := by
     intro R hR
-    obtain ⟨lam, Lam, hlam, hle, hEll⟩ := a.2 R hR
+    obtain ⟨lam, Lam, hlam, hle, hEll⟩ := a.property R hR
     refine ⟨lam, Response.skewShiftUpper lam Lam g, hlam,
       Response.le_skewShiftUpper hlam hle g, ?_⟩
     filter_upwards [hEll,
-      AEEqFun.coeFn_mk (fun x ↦ (a.1 x : Mat d) - g)
-        (a.1.stronglyMeasurable.sub stronglyMeasurable_const).aestronglyMeasurable]
+      AEEqFun.coeFn_mk (fun x ↦ (a.val x : Mat d) - g)
+        (a.val.stronglyMeasurable.sub stronglyMeasurable_const).aestronglyMeasurable]
       with x hx hshift hxb
     rw [hshift]
     exact Response.isEllipticMatrix_sub_skew (hx hxb) hg
@@ -168,7 +168,7 @@ def subSkew (a : CoeffSpace d) (g : Mat d) (hg : IsSkewMat g) :
 almost everywhere. -/
 theorem subSkew_ae (a : CoeffSpace d) (g : Mat d) (hg : IsSkewMat g) :
     (⇑(a.subSkew g hg).1 : CoeffField d) =ᵐ[volume]
-      fun x ↦ (a.1 x : Mat d) - g := by
+      fun x ↦ (a.val x : Mat d) - g := by
   unfold subSkew
   exact AEEqFun.coeFn_mk _ _
 

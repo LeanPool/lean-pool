@@ -58,9 +58,9 @@ private theorem dilatedCoeffOn_triadicDilation_aeeq (n : ℕ)
         (Book.Ch02.cubeDomain (Book.Ch02.dilateCube (n : ℤ) Q))).toCoeffField := by
     filter_upwards [hpull] with x hx
     change (CoeffSpace.triadicDilation n a).1 (r⁻¹ • x) =
-      a.1 (triadicDilateVec n (r⁻¹ • x)) at hx
+      a.val (triadicDilateVec n (r⁻¹ • x)) at hx
     change (CoeffSpace.triadicDilation n a).1
-      (Book.Ch02.undilateVec (n : ℤ) x) = a.1 x
+      (Book.Ch02.undilateVec (n : ℤ) x) = a.val x
     have hund : Book.Ch02.undilateVec (n : ℤ) x = r⁻¹ • x := by
       simp [Book.Ch02.undilateVec, Book.Ch02.triadicDilationFactor, r]
     rw [hund, hx]

@@ -511,9 +511,9 @@ theorem transport_partition_order {d : ℕ} [NeZero d] {ι : Type*} {I : Set ι}
     simp only [blockMatEntry_ofFullBlockMat, Matrix.smul_apply, smul_eq_mul,
       toFullBlockMat_eq_blockMatEntry]
     congr 1
-    exact isSymmetricBlockMat_coarseBlockMatrix (U i) (⇑a.1) α β)
+    exact isSymmetricBlockMat_coarseBlockMatrix (U i) (⇑a.val) α β)
   have hS := matSqrt_inv_posDef_full hR
-  have hc := blockMatLoewnerLE_congr_le (isSymmetricBlockMat_coarseBlockMatrix W (⇑a.1)) hsym ho
+  have hc := blockMatLoewnerLE_congr_le (isSymmetricBlockMat_coarseBlockMatrix W (⇑a.val)) hsym ho
     (matSqrt (toFullBlockMat R)⁻¹)
   simpa only [normalizedBlock, ← Matrix.conjTranspose_eq_transpose_of_trivial,
     hS.isHermitian.eq] using! hc

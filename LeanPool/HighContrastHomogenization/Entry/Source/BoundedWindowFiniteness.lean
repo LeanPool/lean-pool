@@ -328,7 +328,7 @@ theorem memLqSchatten_finset_sum {d : ℕ} {ι : Type*} {P : Measure (CoeffSpace
     simp
   have hs : ∀ᵐ a ∂P, ∀ i ∈ s, IsSymmetricBlockMat (A i a) := by
     have hs' : ∀ᵐ a ∂P, ∀ i : s, IsSymmetricBlockMat (A i a) :=
-      eventually_countable_forall.mpr (fun i => (hA i i.2).symmetric)
+      eventually_countable_forall.mpr (fun i => (hA i i.property).symmetric)
     exact hs'.mono (fun a ha i hi => ha ⟨i, hi⟩)
   have hsym : ∀ᵐ a ∂P, IsSymmetricBlockMat (ofFullBlockMat (∑ i ∈ s, w i • toFullBlockMat (A i
     a))) := by

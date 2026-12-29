@@ -211,7 +211,7 @@ theorem summed_sq_le_of_ellipticFieldOn_uniform [NeZero d] (hd : 3 ≤ d) :
     exact setIntegral_nonneg ((measurableSet_coreBox ℓ σ k.val).inter hU)
       (fun x hx => blockMatrixOfCoeff_quadratic_nonneg (hEllc.2 x hx.2) (Z.eval x))
   set Mbound : ℝ := CdPC * Θ * ((3 : ℝ) ^ m) ^ 2 * ℓ ^ (d - 2) * Msq with hMbounddef
-  have hEle : ∀ k : {k // k ∈ K}, E k ≤ Mbound := fun k => hpercore k.val k.2
+  have hEle : ∀ k : {k // k ∈ K}, E k ≤ Mbound := fun k => hpercore k.val k.property
   have hMbound0 : (0 : ℝ) ≤ Mbound := by
     rw [hMbounddef]
     exact mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg hCdPC0 hΘ0.le)

@@ -175,7 +175,7 @@ theorem weightedLocalSymmetricEnergyLp_le_ofReal
     {Q : TriadicCube d} {n : ℤ} (hn : n ≤ Q.scale)
     (a : Book.Ch02.CoeffOn (Book.Ch02.cubeDomain Q)) (u : H1Function (openCubeSet Q))
     (s1 s : FractionalOrder) (p : FiniteLpExponent) {wgap : ℝ}
-    (hw : wgap ≤ s.1 - s1.1)
+    (hw : wgap ≤ s.val - s1.val)
     {jn : ℕ} (hjn : (jn : ℤ) = Q.scale - n) {Gen : TriadicCube d → ℝ} {S : ℝ}
     (hGen0 : ∀ R, 0 ≤ Gen R) (hGen : ∀ R, printedLocalEnergy a u R ≤ Gen R) (hS0 : 0 ≤ S)
     (hS : ∀ N : ℕ, coarseGrainingEnergyPartial Q p.exponent.toReal wgap jn N Gen ≤ S) :
@@ -259,25 +259,25 @@ theorem weightedLocalSymmetricEnergyLp_le_ofReal
       refine le_trans (mul_le_mul' le_rfl hlayer) ?_
       rw [hidx j]
       have hW0 : (0 : ℝ) ≤
-          Real.rpow 3 (-((s.1 - s1.1) * p.exponent.toReal * (j : ℝ))) :=
+          Real.rpow 3 (-((s.val - s1.val) * p.exponent.toReal * (j : ℝ))) :=
         three_rpow_nonneg _
       have hCinv : (0 : ℝ) ≤ (((descendantsAtDepth Q (jn + j)).card : ℝ))⁻¹ :=
         inv_nonneg.mpr (Nat.cast_nonneg _)
       have hSum0 : (0 : ℝ) ≤
           ∑ R ∈ descendantsAtDepth Q (jn + j), Gen R ^ p.exponent.toReal :=
         Finset.sum_nonneg fun R _ => Real.rpow_nonneg (hGen0 R) _
-      have hweight : Real.rpow 3 (-((s.1 - s1.1) * p.exponent.toReal * (j : ℝ))) ≤
+      have hweight : Real.rpow 3 (-((s.val - s1.val) * p.exponent.toReal * (j : ℝ))) ≤
           Real.rpow 3 (-(wgap * p.exponent.toReal * (j : ℝ))) := by
         refine Real.rpow_le_rpow_of_exponent_le (by norm_num) ?_
         have hj : (0 : ℝ) ≤ (j : ℝ) := Nat.cast_nonneg j
         have hmul : wgap * p.exponent.toReal * (j : ℝ) ≤
-            (s.1 - s1.1) * p.exponent.toReal * (j : ℝ) :=
+            (s.val - s1.val) * p.exponent.toReal * (j : ℝ) :=
           mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hw hr.le) hj
         linarith only [hmul]
-      calc ENNReal.ofReal (Real.rpow 3 (-((s.1 - s1.1) * p.exponent.toReal * (j : ℝ)))) *
+      calc ENNReal.ofReal (Real.rpow 3 (-((s.val - s1.val) * p.exponent.toReal * (j : ℝ)))) *
               (((descendantsAtDepth Q (jn + j)).card : ℝ≥0∞))⁻¹ *
             ENNReal.ofReal (∑ R ∈ descendantsAtDepth Q (jn + j), Gen R ^ p.exponent.toReal)
-          = ENNReal.ofReal (Real.rpow 3 (-((s.1 - s1.1) * p.exponent.toReal * (j : ℝ))) *
+          = ENNReal.ofReal (Real.rpow 3 (-((s.val - s1.val) * p.exponent.toReal * (j : ℝ))) *
               ((((descendantsAtDepth Q (jn + j)).card : ℝ))⁻¹ *
                 ∑ R ∈ descendantsAtDepth Q (jn + j), Gen R ^ p.exponent.toReal)) := by
             rw [descendants_card_inv_eq, ← ENNReal.ofReal_mul hW0,

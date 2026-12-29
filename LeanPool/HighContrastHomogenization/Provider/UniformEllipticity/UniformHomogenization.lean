@@ -215,7 +215,7 @@ aligned cube and at every scale, by the diagonal reference block `diag(2Λ, 2λ�
 — with no discount factor, so the domination holds at the exponent `g = 0`. -/
 theorem coarseBlock_blockMatLoewnerLE_uniformRefBlock [NeZero d] {lam Lam : ℝ}
     (hlam : 0 < lam) (hle : lam ≤ Lam) {a : CoeffSpace d}
-    (hell : ∀ᵐ x ∂volume, IsEllipticMatrix lam Lam (a.1 x))
+    (hell : ∀ᵐ x ∂volume, IsEllipticMatrix lam Lam (a.val x))
     (k : ℤ) (w : Fin d → ℤ) :
     BlockMatLoewnerLE (coarseBlock (standardCell d k w) a)
       (uniformRefBlock d lam Lam) := by
@@ -284,7 +284,7 @@ the zero source scale. -/
 theorem coarseEllipticityDagger_of_ae_isEllipticMatrix [NeZero d] (hd : 1 ≤ d)
     {lam Lam : ℝ} (hlam : 0 < lam) (hle : lam ≤ Lam)
     {P : Measure (CoeffSpace d)}
-    (hell : ∀ᵐ a ∂P, ∀ᵐ x ∂volume, IsEllipticMatrix lam Lam (a.1 x)) :
+    (hell : ∀ᵐ a ∂P, ∀ᵐ x ∂volume, IsEllipticMatrix lam Lam (a.val x)) :
     HCPoly.Frozen.CoarseEllipticityDagger P 0 (uniformRefBlock d lam Lam)
       (uniformGauge d) 2 (fun _ => 0) where
   g_mem := Set.mem_Ico.2 ⟨le_rfl, one_pos⟩
@@ -400,7 +400,7 @@ theorem uniform_homogenization_of_polynomial_homogenization (d : ℕ) (hd : 2 �
     : ℝ → ℝ → ℝ → ℝ) (C₁ : ℝ → ℝ), 0 < κ ∧ 0 < C ∧ (∀ s₀ ρ Rad : ℝ, 0 < C₀ s₀ ρ Rad) ∧ (∀ ϑ : ℝ, 0
     < C₁ ϑ) ∧ ∀ lam Lam : ℝ, 0 < lam → lam ≤ 1 → 1 ≤ Lam → ∀ P : Measure (CoeffSpace d),
     IsProbabilityMeasure P → HCPoly.Frozen.IsStationaryLaw P → HCPoly.Frozen.IsUnitRangeLaw P →
-    (∀ᵐ a ∂P, ∀ᵐ x ∂volume, IsEllipticMatrix lam Lam (a.1 x)) → ∃ (abar : Mat d) (X : CoeffSpace d
+    (∀ᵐ a ∂P, ∀ᵐ x ∂volume, IsEllipticMatrix lam Lam (a.val x)) → ∃ (abar : Mat d) (X : CoeffSpace d
     → ℝ) (Phi : Vec d → CoeffSpace d → Vec d → ℝ) (gradPhi : Vec d → CoeffSpace d → Vec d → Vec
     d), Measurable X ∧ (∀ a, 1 ≤ X a) ∧ (∀ (c : ℝ) (e e' : Vec d) (a : CoeffSpace d), gradPhi (c •
     e + e') a =ᵐ[volume] fun x => c • gradPhi e a x + gradPhi e' a x) ∧ (∀ (z : Fin d → ℤ) (e :

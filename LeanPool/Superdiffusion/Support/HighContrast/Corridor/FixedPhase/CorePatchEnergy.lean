@@ -155,7 +155,7 @@ noncomputable def phaseSplitEnergy (ℓ : ℝ) (σ : Vec d) (Θ : ℝ) (U : Set 
     (y : {k // k ∈ K} → CoeffField d) : ℝ :=
   (MeasureTheory.volume U).toReal⁻¹ *
     (corridorConst ℓ σ U X
-      + ∑ k : {k // k ∈ K}, coreLocalEnergy ℓ σ Θ (coreBox ℓ σ k.1 ∩ U) X (y k))
+      + ∑ k : {k // k ∈ K}, coreLocalEnergy ℓ σ Θ (coreBox ℓ σ k.val ∩ U) X (y k))
 
 /-- **Product-measurability of the assembled observable.**  Each core term is a
 single-coordinate composition of the ambient-measurable `coreLocalEnergy`, so
@@ -167,9 +167,9 @@ theorem measurable_phaseSplitEnergy {ℓ : ℝ} {σ : Vec d} {Θ : ℝ} {U : Set
   unfold phaseSplitEnergy
   refine measurable_const.mul (measurable_const.add ?_)
   refine Finset.measurable_sum _ (fun k _ => ?_)
-  have hWm : MeasurableSet (coreBox ℓ σ k.1 ∩ U) :=
-    (measurableSet_coreBox ℓ σ k.1).inter hUmeas
-  have hWb : Bornology.IsBounded (coreBox ℓ σ k.1 ∩ U) :=
+  have hWm : MeasurableSet (coreBox ℓ σ k.val ∩ U) :=
+    (measurableSet_coreBox ℓ σ k.val).inter hUmeas
+  have hWb : Bornology.IsBounded (coreBox ℓ σ k.val ∩ U) :=
     hUbdd.subset Set.inter_subset_right
   exact (measurable_coreLocalEnergy hWm hWb X).comp (measurable_pi_apply k)
 
@@ -180,7 +180,7 @@ of the core boxes meeting `U`. -/
 theorem inter_compl_corridorSet_eq_iUnion_coreBox {ℓ : ℝ} (hℓ : 0 < ℓ) (σ : Vec d)
     {U : Set (Vec d)} {K : Finset (Fin d → ℤ)}
     (hK : ∀ k : Fin d → ℤ, (coreBox ℓ σ k ∩ U).Nonempty → k ∈ K) :
-    U \ corridorSet ℓ σ = ⋃ k : {k // k ∈ K}, (U ∩ coreBox ℓ σ k.1) := by
+    U \ corridorSet ℓ σ = ⋃ k : {k // k ∈ K}, (U ∩ coreBox ℓ σ k.val) := by
   ext x
   simp only [Set.mem_sdiff, Set.mem_iUnion, Set.mem_inter_iff]
   constructor
@@ -194,7 +194,7 @@ theorem inter_compl_corridorSet_eq_iUnion_coreBox {ℓ : ℝ} (hℓ : 0 < ℓ) (
     refine ⟨hxU, ?_⟩
     have hxc : x ∈ (corridorSet ℓ σ)ᶜ := by
       rw [compl_corridorSet_eq_iUnion_coreBox hℓ σ, Set.mem_iUnion]
-      exact ⟨k.1, hxk⟩
+      exact ⟨k.val, hxk⟩
     exact hxc
 
 /-- **Exact energy split.**  Whenever the truncated glued field of
@@ -247,28 +247,28 @@ theorem blockEnergyAverage_glueField_corePatch_eq_phaseSplitEnergy
       glueField_apply_of_mem_corridor hΘ hxc
     simp only [blockEnergyDensity, blockCoeffField, hval]
   -- core pieces: rewrite `U \ corr` as the disjoint biUnion over the cores of `K`
-  have hUdiff : U \ corridorSet ℓ σ = ⋃ k : {k // k ∈ K}, (U ∩ coreBox ℓ σ k.1) :=
+  have hUdiff : U \ corridorSet ℓ σ = ⋃ k : {k // k ∈ K}, (U ∩ coreBox ℓ σ k.val) :=
     inter_compl_corridorSet_eq_iUnion_coreBox hℓ σ hK
-  have hmeasW : ∀ k : {k // k ∈ K}, MeasurableSet (U ∩ coreBox ℓ σ k.1) :=
-    fun k => hUmeas.inter (measurableSet_coreBox ℓ σ k.1)
+  have hmeasW : ∀ k : {k // k ∈ K}, MeasurableSet (U ∩ coreBox ℓ σ k.val) :=
+    fun k => hUmeas.inter (measurableSet_coreBox ℓ σ k.val)
   have hdisjW : Set.Pairwise (↑(Finset.univ : Finset {k // k ∈ K}))
-      (Function.onFun Disjoint fun k : {k // k ∈ K} => U ∩ coreBox ℓ σ k.1) := by
+      (Function.onFun Disjoint fun k : {k // k ∈ K} => U ∩ coreBox ℓ σ k.val) := by
     intro k _ k' _ hkk'
-    have hne : k.1 ≠ k'.1 := fun h => hkk' (Subtype.ext h)
+    have hne : k.val ≠ k'.val := fun h => hkk' (Subtype.ext h)
     exact (Disjoint.inter_left' _ (Disjoint.inter_right' _
       (disjoint_coreBox hℓ.le σ hne)))
   have hintW : ∀ k : {k // k ∈ K}, MeasureTheory.IntegrableOn
-      (blockEnergyDensity (glueField ℓ σ Θ (corePatch ℓ σ K y)) X) (U ∩ coreBox ℓ σ k.1) :=
+      (blockEnergyDensity (glueField ℓ σ Θ (corePatch ℓ σ K y)) X) (U ∩ coreBox ℓ σ k.val) :=
     fun k => hfint.mono_set Set.inter_subset_left
-  have hset : (⋃ k : {k // k ∈ K}, U ∩ coreBox ℓ σ k.1)
-      = ⋃ k ∈ (Finset.univ : Finset {k // k ∈ K}), U ∩ coreBox ℓ σ k.1 := by
+  have hset : (⋃ k : {k // k ∈ K}, U ∩ coreBox ℓ σ k.val)
+      = ⋃ k ∈ (Finset.univ : Finset {k // k ∈ K}), U ∩ coreBox ℓ σ k.val := by
     simp only [Finset.mem_univ, Set.iUnion_true]
   have hbiUnion :
       (∫ x in U \ corridorSet ℓ σ,
           blockEnergyDensity (glueField ℓ σ Θ (corePatch ℓ σ K y)) X x
             ∂MeasureTheory.volume)
         = ∑ k : {k // k ∈ K},
-            ∫ x in U ∩ coreBox ℓ σ k.1,
+            ∫ x in U ∩ coreBox ℓ σ k.val,
               blockEnergyDensity (glueField ℓ σ Θ (corePatch ℓ σ K y)) X x
                 ∂MeasureTheory.volume := by
     rw [hUdiff, hset]
@@ -276,19 +276,19 @@ theorem blockEnergyAverage_glueField_corePatch_eq_phaseSplitEnergy
       (fun k _ => hmeasW k) hdisjW (fun k _ => hintW k)
   -- each core piece equals the single-coordinate core energy of `y k`
   have hcoreEq : ∀ k : {k // k ∈ K},
-      (∫ x in U ∩ coreBox ℓ σ k.1,
+      (∫ x in U ∩ coreBox ℓ σ k.val,
           blockEnergyDensity (glueField ℓ σ Θ (corePatch ℓ σ K y)) X x
             ∂MeasureTheory.volume)
-        = coreLocalEnergy ℓ σ Θ (coreBox ℓ σ k.1 ∩ U) X (y k) := by
+        = coreLocalEnergy ℓ σ Θ (coreBox ℓ σ k.val ∩ U) X (y k) := by
     intro k
-    have hWeq : U ∩ coreBox ℓ σ k.1 = coreBox ℓ σ k.1 ∩ U := Set.inter_comm _ _
+    have hWeq : U ∩ coreBox ℓ σ k.val = coreBox ℓ σ k.val ∩ U := Set.inter_comm _ _
     rw [hWeq]
     unfold coreLocalEnergy
     refine MeasureTheory.setIntegral_congr_fun
-      ((measurableSet_coreBox ℓ σ k.1).inter hUmeas) (fun x hx => ?_)
-    have hxk : x ∈ coreBox ℓ σ k.1 := hx.1
+      ((measurableSet_coreBox ℓ σ k.val).inter hUmeas) (fun x hx => ?_)
+    have hxk : x ∈ coreBox ℓ σ k.val := hx.1
     have hval : corePatch ℓ σ K y x = y k x :=
-      corePatch_apply_of_mem hℓ.le σ y k.2 hxk
+      corePatch_apply_of_mem hℓ.le σ y k.property hxk
     have h1 : glueField ℓ σ Θ (corePatch ℓ σ K y) x = glueField ℓ σ Θ (y k) x :=
       glueField_congr_apply hval
     simp only [blockEnergyDensity, blockCoeffField, h1]

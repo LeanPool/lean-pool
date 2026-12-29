@@ -137,7 +137,7 @@ theorem LambdaSqCoeffField_finite_eq_rpow (Q : TriadicCube d)
 scalar can be moved inside every depth before taking the outer root. -/
 theorem cutoffUpperEllipticity_mul_eq_rpow (M : ABKModel d)
     (m L : ℤ) {s r : ℝ} (hs : 0 < s) {q : CoarseEllipticityExponent}
-    (hqval : q.1 = Book.Ch02.MultiscaleExponent.finite r) (hr : 0 < r)
+    (hqval : q.val = Book.Ch02.MultiscaleExponent.finite r) (hr : 0 < r)
     {scaling : ℝ} (hscaling : 0 ≤ scaling) (omega : Cutoff.CutoffSample d) :
     Observable.cutoffUpperEllipticity M m L s hs q omega * scaling =
       (∑' n : ℕ, Book.Ch02.geometricWeight s r n *

@@ -216,7 +216,7 @@ theorem shellBudget_of_eventG1_of_inductionState (M : ABKModel d) {m0 : ℤ}
         ((3 : ℝ) ^ (2 * (n : ℝ)) *
           Support.shellW1InfGradNorm n
             (ShellField.translate (Support.triadicLatticePoint n v)
-              (Provider.Stream.shellIncrement omega.1 (n - 2) L)))
+              (Provider.Stream.shellIncrement omega.val (n - 2) L)))
       ≤ 196 * (3 : ℝ) ^ (s / 4 * ((m : ℝ) - (n : ℝ))) := by
   have hkap0 := annularEventAmplitude_pos M
   have hcast : ((m : ℝ) - (n : ℝ)) = ((m - n : ℤ) : ℝ) := by push_cast; ring
@@ -234,17 +234,17 @@ theorem shellBudget_of_eventG1_of_inductionState (M : ABKModel d) {m0 : ℤ}
     Real.rpow_nonneg (by norm_num) _
   have hW0 : (0 : ℝ) ≤ Support.shellW1InfGradNorm n
       (ShellField.translate (Support.triadicLatticePoint n v)
-        (Provider.Stream.shellIncrement omega.1 (n - 2) L)) :=
+        (Provider.Stream.shellIncrement omega.val (n - 2) L)) :=
     Support.shellW1InfGradNorm_nonneg n _
   have hc0 : (0 : ℝ) ≤ (3 : ℝ) ^ (2 * (n : ℝ)) *
       Support.shellW1InfGradNorm n
         (ShellField.translate (Support.triadicLatticePoint n v)
-          (Provider.Stream.shellIncrement omega.1 (n - 2) L)) :=
+          (Provider.Stream.shellIncrement omega.val (n - 2) L)) :=
     mul_nonneg (Real.rpow_nonneg (by norm_num) _) hW0
   have hbound1 : (3 : ℝ) ^ (2 * (n : ℝ)) *
       Support.shellW1InfGradNorm n
         (ShellField.translate (Support.triadicLatticePoint n v)
-          (Provider.Stream.shellIncrement omega.1 (n - 2) L))
+          (Provider.Stream.shellIncrement omega.val (n - 2) L))
       ≤ (3 : ℝ) ^ (M.gamma * (n : ℝ)) *
           (49 * (Real.sqrt (Disorder.cstar M) * (Real.sqrt M.gamma)⁻¹)
             * (3 : ℝ) ^ (s / 8 * ((m - n : ℤ) : ℝ))) := by
