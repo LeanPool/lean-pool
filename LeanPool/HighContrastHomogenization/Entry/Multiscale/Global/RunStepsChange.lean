@@ -517,9 +517,9 @@ theorem run_step_failed_test {d : ℕ} (hd : 2 ≤ d) (γ : ℝ) (hγ : γ ∈ S
           (st.n + 2 * (S.L ε σ : ℤ)))))) (st.n + (S.L ε σ : ℤ))
         (st.n + (S.L ε σ : ℤ) + (H : ℤ)))
       S.h st.k st.n (st.n + 2 * (S.L ε σ : ℤ)) (st.n + (S.L ε σ : ℤ))
-      (st.n + (S.L ε σ : ℤ) + (H : ℤ)) hw (by rw [hw]
-          exact div_nonneg (mul_nonneg (by linarith only [ha1] : (0 : ℝ) ≤ a) (by linarith only
-            [hC] : (0 : ℝ) ≤ C)) (Nat.cast_nonneg d))
+      (st.n + (S.L ε σ : ℤ) + (H : ℤ)) hw
+      (by rw [hw]; exact div_nonneg (mul_nonneg (by linarith only [ha1] : (0 : ℝ) ≤ a)
+            (by linarith only [hC] : (0 : ℝ) ≤ C)) (Nat.cast_nonneg d))
       hδ0 hstk hstkn (by omega) (by omega) (by omega) (by omega) hbr₂ hft (by linarith only [hΔ])
 end
 

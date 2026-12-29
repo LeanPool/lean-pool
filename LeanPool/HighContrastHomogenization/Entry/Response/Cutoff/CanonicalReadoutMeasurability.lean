@@ -430,12 +430,12 @@ theorem measurable_volumeAverage_cutoff_quadratic_canonicalRespCoeffMinus_full
     intro k
     exact measurable_cutoffQuad_canonical_of_fixedSlice (Om := slice k)
       (U := adaptedDomain q hq t) hU.isOpen hU.volume_lt_top.ne hvol
-      (A := fun w : slice k => selectionRespCoeffMinusReg F w.1)
-      (fun w => w.2)
+      (A := fun w : slice k => selectionRespCoeffMinusReg F w.val)
+      (fun w => w.property)
       (fun i j φ hcont hcpt _hs =>
         (measurable_entryTest_selectionRespCoeffMinusReg F i j hcont hcpt).comp
           measurable_subtypeVal)
-      (fun w : slice k => canonicalRespCoeffMinusOn q hq t F w.1)
+      (fun w : slice k => canonicalRespCoeffMinusOn q hq t F w.val)
       (fun w => by
         rw [canonicalRespCoeffMinusOn_toFun, selectionRespCoeffMinusReg_toFun])
       p r hφm hφb
@@ -503,19 +503,19 @@ theorem measurable_volumeAverage_cutoff_quadratic_canonicalRespCoeffPlus_full
   let f : (k : ℕ) → slice k → ℝ := fun _ w => volumeAverage (HighContrast.adaptedCell q t)
     (fun x => φ x * vecDot
       (canonicalOptimizerBlockState (adaptedDomain q hq t)
-        (canonicalRespCoeffPlusOn q hq t F w.1) p r x).1
+        (canonicalRespCoeffPlusOn q hq t F w.val) p r x).1
       (canonicalOptimizerBlockState (adaptedDomain q hq t)
-        (canonicalRespCoeffPlusOn q hq t F w.1) p r x).2)
+        (canonicalRespCoeffPlusOn q hq t F w.val) p r x).2)
   have hfmeas : ∀ k, Measurable (f k) := by
     intro k
     exact measurable_cutoffQuad_canonical_of_fixedSlice (Om := slice k)
       (U := adaptedDomain q hq t) hU.isOpen hU.volume_lt_top.ne hvol
-      (A := fun w : slice k => selectionRespCoeffPlusReg F w.1)
-      (fun w => w.2)
+      (A := fun w : slice k => selectionRespCoeffPlusReg F w.val)
+      (fun w => w.property)
       (fun i j φ hcont hcpt _hs =>
         (measurable_entryTest_selectionRespCoeffPlusReg F i j hcont hcpt).comp
           measurable_subtypeVal)
-      (fun w : slice k => canonicalRespCoeffPlusOn q hq t F w.1)
+      (fun w : slice k => canonicalRespCoeffPlusOn q hq t F w.val)
       (fun w => by
         rw [canonicalRespCoeffPlusOn_toFun, selectionRespCoeffPlusReg_toFun])
       p r hφm hφb
@@ -580,19 +580,19 @@ theorem measurable_volumeAverage_weighted_quadratic_canonicalRespCoeffMinus
   let f : (k : ℕ) → slice k → ℝ := fun _ w => volumeAverage (HighContrast.adaptedCell q t)
     (fun x => eta x * vecDot
       (canonicalOptimizerBlockState (adaptedDomain q hq t)
-        (canonicalRespCoeffMinusOn q hq t F w.1) p r x).1
+        (canonicalRespCoeffMinusOn q hq t F w.val) p r x).1
       (canonicalOptimizerBlockState (adaptedDomain q hq t)
-        (canonicalRespCoeffMinusOn q hq t F w.1) p r x).2)
+        (canonicalRespCoeffMinusOn q hq t F w.val) p r x).2)
   have hfmeas : ∀ k, Measurable (f k) := by
     intro k
     exact measurable_cutoffQuad_canonical_of_fixedSlice (Om := slice k)
       (U := adaptedDomain q hq t) hU.isOpen hU.volume_lt_top.ne hvol
-      (A := fun w : slice k => selectionRespCoeffMinusReg F w.1)
-      (fun w => w.2)
+      (A := fun w : slice k => selectionRespCoeffMinusReg F w.val)
+      (fun w => w.property)
       (fun i j φ hcont hcpt _hs =>
         (measurable_entryTest_selectionRespCoeffMinusReg F i j hcont hcpt).comp
           measurable_subtypeVal)
-      (fun w : slice k => canonicalRespCoeffMinusOn q hq t F w.1)
+      (fun w : slice k => canonicalRespCoeffMinusOn q hq t F w.val)
       (fun w => by
         rw [canonicalRespCoeffMinusOn_toFun, selectionRespCoeffMinusReg_toFun])
       p r hetam hetab
@@ -657,19 +657,19 @@ theorem measurable_volumeAverage_weighted_quadratic_canonicalRespCoeffPlus
   let f : (k : ℕ) → slice k → ℝ := fun _ w => volumeAverage (HighContrast.adaptedCell q t)
     (fun x => eta x * vecDot
       (canonicalOptimizerBlockState (adaptedDomain q hq t)
-        (canonicalRespCoeffPlusOn q hq t F w.1) p r x).1
+        (canonicalRespCoeffPlusOn q hq t F w.val) p r x).1
       (canonicalOptimizerBlockState (adaptedDomain q hq t)
-        (canonicalRespCoeffPlusOn q hq t F w.1) p r x).2)
+        (canonicalRespCoeffPlusOn q hq t F w.val) p r x).2)
   have hfmeas : ∀ k, Measurable (f k) := by
     intro k
     exact measurable_cutoffQuad_canonical_of_fixedSlice (Om := slice k)
       (U := adaptedDomain q hq t) hU.isOpen hU.volume_lt_top.ne hvol
-      (A := fun w : slice k => selectionRespCoeffPlusReg F w.1)
-      (fun w => w.2)
+      (A := fun w : slice k => selectionRespCoeffPlusReg F w.val)
+      (fun w => w.property)
       (fun i j φ hcont hcpt _hs =>
         (measurable_entryTest_selectionRespCoeffPlusReg F i j hcont hcpt).comp
           measurable_subtypeVal)
-      (fun w : slice k => canonicalRespCoeffPlusOn q hq t F w.1)
+      (fun w : slice k => canonicalRespCoeffPlusOn q hq t F w.val)
       (fun w => by
         rw [canonicalRespCoeffPlusOn_toFun, selectionRespCoeffPlusReg_toFun])
       p r hetam hetab

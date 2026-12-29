@@ -75,18 +75,18 @@ theorem exists_subset_sourceEuclideanBall {U : Set (Vec d)} (hU : IsBoundedDomai
 bounded measurable cell. -/
 theorem exists_source_isAEEllipticFieldOn {U : Set (Vec d)} (hUmeas : MeasurableSet U)
     (hUbdd : IsBoundedDomain U) (b : Source.Coarse.Carrier d) :
-    ∃ eps : ℝ, 0 < eps ∧ IsAEEllipticFieldOn eps eps⁻¹ U b.1 := by
+    ∃ eps : ℝ, 0 < eps ∧ IsAEEllipticFieldOn eps eps⁻¹ U b.val := by
   classical
   obtain ⟨R, hR, hUR⟩ := exists_subset_sourceEuclideanBall hUbdd
-  obtain ⟨eps, heps_pos, -, hEll⟩ := b.2.2 R hR
-  have hmeas : Measurable fun x i j => if x ∈ U then b.1 x i j else 0 := by
+  obtain ⟨eps, heps_pos, -, hEll⟩ := b.property.2 R hR
+  have hmeas : Measurable fun x i j => if x ∈ U then b.val x i j else 0 := by
     refine measurable_pi_iff.2 fun i => measurable_pi_iff.2 fun j => ?_
-    have heq : (fun x => if x ∈ U then b.1 x i j else 0)
-        = Set.indicator U fun x => b.1 x i j := by
+    have heq : (fun x => if x ∈ U then b.val x i j else 0)
+        = Set.indicator U fun x => b.val x i j := by
       funext x
       by_cases hx : x ∈ U <;> simp [hx]
     rw [heq]
-    exact (b.2.1 i j).indicator hUmeas
+    exact (b.property.1 i j).indicator hUmeas
   exact ⟨eps, heps_pos,
     IsAEEllipticFieldOn.of_isEllipticFieldOn ⟨hmeas, fun x hx => hEll x (hUR hx)⟩⟩
 
@@ -94,7 +94,7 @@ theorem exists_source_isAEEllipticFieldOn {U : Set (Vec d)} (hUmeas : Measurable
 ellipticity slices of a bounded measurable cell. -/
 theorem exists_source_aeeQuantitativeEllipticSlice {U : Set (Vec d)}
     (hUmeas : MeasurableSet U) (hUbdd : IsBoundedDomain U) (b : Source.Coarse.Carrier d) :
-    ∃ k : ℕ, AEEQuantitativeEllipticSlice U k b.1 := by
+    ∃ k : ℕ, AEEQuantitativeEllipticSlice U k b.val := by
   obtain ⟨eps, heps, hEll⟩ := exists_source_isAEEllipticFieldOn hUmeas hUbdd b
   exact AEEQuantitativeEllipticSlice.exists_of_aeeEllipticOn heps hEll
 
@@ -109,14 +109,14 @@ theorem measurable_Mu_carrier_local {U : Set (Vec d)} (hUopen : IsOpen U)
     (hUbdd : IsBoundedDomain U) (hvol : 0 < (volume U).toReal) (P0 : BlockVec d) :
     @Measurable (Source.Coarse.Carrier d) ℝ
       (Source.Coarse.localSigma U hUopen.measurableSet) _
-      fun b : Source.Coarse.Carrier d => Mu U P0 (b.1 : CoeffField d) := by
+      fun b : Source.Coarse.Carrier d => Mu U P0 (b.val : CoeffField d) := by
   classical
   have : IsFiniteMeasure (volumeMeasureOn U) := hUbdd.isFiniteMeasure_restrict_volume
   have hUfin : volume U ≠ ⊤ := ne_of_lt hUbdd.volume_lt_top
   let : MeasurableSpace (Source.Coarse.Carrier d) :=
     Source.Coarse.localSigma U hUopen.measurableSet
   set slice : ℕ → Set (Source.Coarse.Carrier d) :=
-    fun k => {b | AEEQuantitativeEllipticSlice U k b.1} with hslice
+    fun k => {b | AEEQuantitativeEllipticSlice U k b.val} with hslice
   set covered : Set (Source.Coarse.Carrier d) := ⋃ k : ℕ, slice k with hcovered
   set cover : Option ℕ → Set (Source.Coarse.Carrier d) := fun i =>
     match i with
@@ -125,7 +125,7 @@ theorem measurable_Mu_carrier_local {U : Set (Vec d)} (hUopen : IsOpen U)
   set f : (i : Option ℕ) → cover i → ℝ := fun i =>
     match i with
     | none => fun _ => 0
-    | some _k => fun b => Mu U P0 (b.1.1 : CoeffField d) with hf
+    | some _k => fun b => Mu U P0 (b.val.1 : CoeffField d) with hf
   have hagree : ∀ (i j : Option ℕ) (b : Source.Coarse.Carrier d)
       (hbi : b ∈ cover i) (hbj : b ∈ cover j), f i ⟨b, hbi⟩ = f j ⟨b, hbj⟩ := by
     intro i j b hbi hbj
@@ -173,8 +173,8 @@ theorem measurable_Mu_carrier_local {U : Set (Vec d)} (hUopen : IsOpen U)
         exact measurable_Mu_of_measurable_entryTest hUopen hUfin hvol
           (A := fun x : cover (some k) =>
             Source.Coarse.coarseToRegular (x : Source.Coarse.Carrier d))
-          (fun x => x.2) hEntry P0
-  have hY_eq : (fun b : Source.Coarse.Carrier d => Mu U P0 (b.1 : CoeffField d))
+          (fun x => x.property) hEntry P0
+  have hY_eq : (fun b : Source.Coarse.Carrier d => Mu U P0 (b.val : CoeffField d))
       = Set.liftCover cover f hagree hcover := by
     funext b
     obtain ⟨k, hbk⟩ := exists_source_aeeQuantitativeEllipticSlice hUopen.measurableSet hUbdd b
@@ -188,7 +188,7 @@ theorem measurable_Mu_carrier_local {U : Set (Vec d)} (hUopen : IsOpen U)
 measurable on the exact coarse source for its global sigma-field. -/
 theorem measurable_Mu_carrier {U : Set (Vec d)} (hUopen : IsOpen U)
     (hUbdd : IsBoundedDomain U) (hvol : 0 < (volume U).toReal) (P0 : BlockVec d) :
-    Measurable fun b : Source.Coarse.Carrier d => Mu U P0 (b.1 : CoeffField d) :=
+    Measurable fun b : Source.Coarse.Carrier d => Mu U P0 (b.val : CoeffField d) :=
   Measurable.mono (measurable_Mu_carrier_local hUopen hUbdd hvol P0)
     (Source.Coarse.localSigma_mono hUopen.measurableSet MeasurableSet.univ
       (Set.subset_univ _)) le_rfl
@@ -203,7 +203,7 @@ theorem measurable_Mu_coeffSpace {U : Set (Vec d)} (hUopen : IsOpen U)
     (hUbdd : IsBoundedDomain U) (hvol : 0 < (volume U).toReal) (P0 : BlockVec d) :
     Measurable fun a : CoeffSpace d => Mu U P0 (⇑a.val : CoeffField d) := by
   have hEq : (fun a : CoeffSpace d => Mu U P0 (⇑a.val : CoeffField d))
-      = (fun b : Source.Coarse.Carrier d => Mu U P0 (b.1 : CoeffField d)) ∘
+      = (fun b : Source.Coarse.Carrier d => Mu U P0 (b.val : CoeffField d)) ∘
         sourceRepresentative := by
     funext a
     exact Mu_congr_of_ae_eq (ae_restrict_of_ae (sourceRepresentative_ae_eq a)) P0

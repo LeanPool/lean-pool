@@ -245,7 +245,7 @@ theorem memLqSchatten_coarseBlock_adapted (d : ℕ) (hd : 2 ≤ d)
   let D : ℝ := (12 * (d : ℝ) ^ ((3 : ℝ) / 2) / (1 - (3 : ℝ) ^ (-(1 - γ)))) *
     (3 : ℝ) ^ (γ * max ((J : ℝ) - (j : ℝ)) 0)
   apply memLqSchatten_of_order_envelope hN hmeas
-    (ae_of_all _ (fun a => isSymmetricBlockMat_coarseBlockMatrix W (⇑a.1)))
+    (ae_of_all _ (fun a => isSymmetricBlockMat_coarseBlockMatrix W (⇑a.val)))
     (ae_of_all _ (fun a => Annealed.blockPosDef_coarseBlock_adapted q hq j y a)) (hXN N hN) D
   · filter_upwards [hbound] with a ha
     have hb := ha q (inverseNormLE_roundedGrid hj hm) j y Subset.rfl

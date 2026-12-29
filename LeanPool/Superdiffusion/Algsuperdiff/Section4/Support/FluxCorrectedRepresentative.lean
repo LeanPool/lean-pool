@@ -633,7 +633,7 @@ theorem measurable_fluxCorrectedErrorObservableSup (M : ABKModel d) (m : ℤ)
     (s : {s : ℝ // 0 < s}) :
     Measurable (fluxCorrectedErrorObservableSup M m s) :=
   Measurable.iSup fun L =>
-    (measurable_fluxCorrectedErrorRepresentative M L.1 m s).ennreal_ofReal
+    (measurable_fluxCorrectedErrorRepresentative M L.val m s).ennreal_ofReal
 
 theorem le_fluxCorrectedErrorObservableSup (M : ABKModel d) (m : ℤ)
     (s : {s : ℝ // 0 < s}) (omega : Cutoff.CutoffSample d) {L : ℤ} (hL : m ≤ L) :
@@ -660,7 +660,7 @@ theorem ae_forall_fluxCorrectedError_eq_representative (M : ABKModel d) (m : ℤ
           omega =
           fluxCorrectedErrorRepresentative M L.val m s omega :=
   MeasureTheory.ae_all_iff.2 fun L =>
-    fluxCorrectedError_ae_eq_representative M L.1 m s
+    fluxCorrectedError_ae_eq_representative M L.val m s
 
 end
 

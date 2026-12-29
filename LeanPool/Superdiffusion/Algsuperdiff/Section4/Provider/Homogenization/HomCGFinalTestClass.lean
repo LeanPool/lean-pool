@@ -180,7 +180,7 @@ theorem ofReal_abs_cubePairing_le_dual {Q : TriadicCube d} {s' : FractionalOrder
       cubeEuclideanNormalizedSmoothPairing F h := cubePairing_eq_integral Q _ _
   rw [hpair]
   exact le_iSup (fun g : CubeEuclideanWspSmoothUnitTest Q s' p.conjugate =>
-    ENNReal.ofReal |cubeEuclideanNormalizedSmoothPairing F g.1|) ⟨h, hle⟩
+    ENNReal.ofReal |cubeEuclideanNormalizedSmoothPairing F g.val|) ⟨h, hle⟩
 
 /-! ## 5. The open cube is nonempty -/
 

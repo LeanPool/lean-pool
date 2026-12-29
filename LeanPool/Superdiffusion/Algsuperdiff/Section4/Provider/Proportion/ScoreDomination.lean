@@ -193,36 +193,37 @@ theorem eventG0_score_le_YcalRowE (M : ABKModel d) (Ccg : ℝ) (m : ℤ)
       ≤ YcalRowE M Ccg (M.gamma / 4) m omega := by
   classical
   refine iSup_le fun k => ?_
-  have hk : k.1 ≤ m - 1 := k.2
-  have hweight : Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * M.gamma * ((m - k.1 : ℤ) : ℝ))
-      = weightThird (M.gamma / 4) (m - k.1).toNat :=
+  have hk : k.val ≤ m - 1 := k.property
+  have hweight : Real.rpow (3 : ℝ) (-(1 / 4 : ℝ) * M.gamma * ((m - k.val : ℤ) : ℝ))
+      = weightThird (M.gamma / 4) (m - k.val).toNat :=
     rpow_weight_eq_weightThird M (by omega)
   rw [hweight]
   -- step 1: the inner union bound
   refine le_trans (mul_le_mul_right (iSup_shell_le_sum_annMax M Ccg hk omega) _) ?_
   rw [Finset.mul_sum]
   -- step 2: split the weight and fold each term into `𝒴_n`
-  have hterm : ∀ n ∈ Finset.Icc (k.1 + 1) m,
-      ENNReal.ofReal (weightThird (M.gamma / 4) (m - k.1).toNat) *
-          ENNReal.ofReal (annMax M Ccg n k.1 omega)
+  have hterm : ∀ n ∈ Finset.Icc (k.val + 1) m,
+      ENNReal.ofReal (weightThird (M.gamma / 4) (m - k.val).toNat) *
+          ENNReal.ofReal (annMax M Ccg n k.val omega)
         ≤ ENNReal.ofReal (weightThird (M.gamma / 4) (m - n).toNat) *
             YcalE M Ccg (M.gamma / 4) n omega := by
     intro n hn
     obtain ⟨hn1, hn2⟩ := Finset.mem_Icc.1 hn
-    have hsplitNat : (m - k.1).toNat = (m - n).toNat + (n - k.1).toNat := by omega
-    have hsplit : weightThird (M.gamma / 4) (m - k.1).toNat
-        = weightThird (M.gamma / 4) (m - n).toNat * weightThird (M.gamma / 4) (n - k.1).toNat := by
+    have hsplitNat : (m - k.val).toNat = (m - n).toNat + (n - k.val).toNat := by omega
+    have hsplit : weightThird (M.gamma / 4) (m - k.val).toNat
+        = weightThird (M.gamma / 4) (m - n).toNat *
+          weightThird (M.gamma / 4) (n - k.val).toNat := by
       rw [hsplitNat, weightThird_add]
     rw [hsplit, ENNReal.ofReal_mul (weightThird_pos _).le, mul_assoc]
     refine mul_le_mul_right ?_ _
     rw [← ENNReal.ofReal_mul (weightThird_pos _).le]
-    have hidx : n - (((n - k.1).toNat : ℕ) : ℤ) = k.1 := by omega
-    have hbase := le_YcalE M Ccg (M.gamma / 4) n omega (n - k.1).toNat
+    have hidx : n - (((n - k.val).toNat : ℕ) : ℤ) = k.val := by omega
+    have hbase := le_YcalE M Ccg (M.gamma / 4) n omega (n - k.val).toNat
     rw [hidx] at hbase
     exact hbase
   refine le_trans (Finset.sum_le_sum hterm) ?_
   -- step 3: the finite sum is below the total row sum
-  have hrw : ∀ n ∈ Finset.Icc (k.1 + 1) m,
+  have hrw : ∀ n ∈ Finset.Icc (k.val + 1) m,
       ENNReal.ofReal (weightThird (M.gamma / 4) (m - n).toNat) *
           YcalE M Ccg (M.gamma / 4) n omega
         = (if n ≤ m then

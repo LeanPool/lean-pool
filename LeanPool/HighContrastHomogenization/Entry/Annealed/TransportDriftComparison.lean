@@ -623,9 +623,9 @@ theorem exists_two_grid_drift_comparison (d : ℕ) (hd : 2 ≤ d) (K₀ : ℝ) (
     le_rfl) le_rfl)
   have hgrowD : 0 ≤ grow * Dold := mul_nonneg (by dsimp only [grow]; exact three_rpow_nonneg _)
     hDold
-  have hsourceGrow : (Cs * B) * ((n : ℝ) + L - jStar) * R ≤ C * B * (1 + (n : ℝ) + L - jStar) * R
-    := transport_source_growth_bound Cs C B R jStar n L hn hCs hCsC hB (by dsimp only [R]; exact
-    three_rpow_nonneg _)
+  have hsourceGrow : (Cs * B) * ((n : ℝ) + L - jStar) * R ≤ C * B * (1 + (n : ℝ) + L - jStar) * R :=
+    transport_source_growth_bound Cs C B R jStar n L hn hCs hCsC hB
+    (by dsimp only [R]; exact three_rpow_nonneg _)
   have hfinal : determinantDrift P γ qPlus jStar t ≤ C * (δ + K₀ * (3 : ℝ) ^ (-(L : ℝ)) + grow *
       Dold) + C * B * (1 + (n : ℝ) + L - jStar) * R := by
     have hpaid : determinantDrift P γ qPlus jStar t ≤ Co * (grow * Dold) + (Cs * B) * ((n : ℝ) + L

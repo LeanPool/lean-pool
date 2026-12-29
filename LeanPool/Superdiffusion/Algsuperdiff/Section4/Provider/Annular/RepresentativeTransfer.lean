@@ -242,7 +242,7 @@ theorem indicator_observableSqSup_le (M : ABKModel d) (m : ℤ)
     refine iSup_le fun L => ?_
     exact le_of_eq_of_le
       (congrArg (fun x : ℝ => ENNReal.ofReal (x ^ 2)) (hall L)).symm
-      (hb hmem L.1 L.2)
+      (hb hmem L.val L.property)
   · rw [Set.indicator_of_notMem hmem]
     exact zero_le
 

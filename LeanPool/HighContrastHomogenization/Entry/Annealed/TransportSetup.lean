@@ -572,8 +572,8 @@ theorem exists_transport_whitney_ordered_data (d : ℕ) (hd : 2 ≤ d)
               qPlus j t ∧
             BlockMatLoewnerLE (Book.Ch02.blockIdentity d) (relMean P qPlus j t) ∧
             (∀ᵐ a ∂P, Summable (fun p : I =>
-              ((volume (adaptedCellAtCenter q p.1.1 p.1.2)).toReal / (volume W).toReal) •
-                toFullBlockMat (coarseBlock (adaptedCellAtCenter q p.1.1 p.1.2) a))) := by
+              ((volume (adaptedCellAtCenter q p.val.1 p.val.2)).toReal / (volume W).toReal) •
+                toFullBlockMat (coarseBlock (adaptedCellAtCenter q p.val.1 p.val.2) a))) := by
   let : NeZero d := ⟨by omega⟩
   obtain ⟨Cs, hCs, hWhitney⟩ := Entry.two_grid_whitney d hd
   obtain ⟨C, hC, hpart⟩ := hWhitney K₀ hK₀
@@ -589,9 +589,9 @@ theorem exists_transport_whitney_ordered_data (d : ℕ) (hd : 2 ≤ d)
   obtain ⟨hfin, hsub, hdis, hnull, _hvol, _hcap, _hcount, _hmass, hrow⟩ := (hpart γ hγ K
     hdag.one_lt_growthWitness jStar hjStar hsrc m mPlus hm hmPlus hratio j ell hell).1
       (adaptedCellCenter qPlus j v) ⟨v, rfl⟩
-  let r := fun p : I => p.1.1
-  let z := fun p : I => adaptedCellCenter q p.1.1 p.1.2
-  let w := fun p : I => (volume (adaptedCellAtCenter q p.1.1 p.1.2)).toReal / (volume W).toReal
+  let r := fun p : I => p.val.1
+  let z := fun p : I => adaptedCellCenter q p.val.1 p.val.2
+  let w := fun p : I => (volume (adaptedCellAtCenter q p.val.1 p.val.2)).toReal / (volume W).toReal
   have hsubI (p : ℤ × (Fin d → ℤ)) (hp : p ∈ I) : adaptedCellAtCenter q p.1 p.2 ⊆ W := hsub p.1
     p.2 hp
   have hw0 (p) : 0 ≤ w p := by dsimp only [w]; positivity
@@ -602,7 +602,7 @@ theorem exists_transport_whitney_ordered_data (d : ℕ) (hd : 2 ≤ d)
     adaptedCellAtCenter q p.1 p.2) (W := W) (s := I)
     (fun p _ => (isOpen_adaptedCellTranslate hq p.1 (adaptedCellCenter q p.1
       p.2)).measurableSet) hsubI hdis
-  have hr (p : I) : r p ≤ j - (ell : ℤ) := p.2.1.1
+  have hr (p : I) : r p ≤ j - (ell : ℤ) := p.property.1.1
   have hrowI (s : ℤ) (hs : s < j - (ell : ℤ)) :
       (∑' p : {p : I // r p = s}, w p) ≤ C * (3 : ℝ) ^ ((s : ℝ) - j) := by
     exact (bridge_maximal_row_mass W q hq (j - (ell : ℤ)) s (hfin s hs.le) (volume

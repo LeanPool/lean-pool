@@ -104,7 +104,7 @@ theorem measurable_fluxCorrectedTwoScaleErrorObservableSup (M : ABKModel d)
     {m n : ℤ} (hnm : n ≤ m) (s : {s : ℝ // 0 < s}) :
     Measurable (fluxCorrectedTwoScaleErrorObservableSup M m n s) :=
   Measurable.iSup fun L =>
-    (measurable_fluxCorrectedTwoScaleErrorRepresentative M L.1 hnm s).ennreal_ofReal
+    (measurable_fluxCorrectedTwoScaleErrorRepresentative M L.val hnm s).ennreal_ofReal
 
 theorem le_fluxCorrectedTwoScaleErrorObservableSup (M : ABKModel d) (m n : ℤ)
     (s : {s : ℝ // 0 < s}) (omega : Cutoff.CutoffSample d) {L : ℤ} (hL : m ≤ L) :

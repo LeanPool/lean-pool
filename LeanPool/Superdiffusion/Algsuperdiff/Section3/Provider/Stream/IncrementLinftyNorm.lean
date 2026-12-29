@@ -48,21 +48,21 @@ def streamIncrementLinftyNorm (l n m : ℤ) (omega : ShellSeq d) : ℝ :=
   sSup (Set.range fun o : Option {x : Vec d // x ∈ openCubeSet (originCube d l)} =>
     match o with
     | none => (0 : ℝ)
-    | some x => Book.Ch02.matrixOperatorNorm (finiteShellIncrement omega n m x.1))
+    | some x => Book.Ch02.matrixOperatorNorm (finiteShellIncrement omega n m x.val))
 
 private theorem streamIncrementLinftyNorm_range_bddAbove
     (l n m : ℤ) (omega : ShellSeq d) :
     BddAbove (Set.range fun o : Option {x : Vec d // x ∈ openCubeSet (originCube d l)} =>
       match o with
       | none => (0 : ℝ)
-      | some x => Book.Ch02.matrixOperatorNorm (finiteShellIncrement omega n m x.1)) := by
+      | some x => Book.Ch02.matrixOperatorNorm (finiteShellIncrement omega n m x.val)) := by
   refine ⟨largeCubeSupBound l n m omega, ?_⟩
   rintro r ⟨o, rfl⟩
   cases o with
   | none => exact largeCubeSupBound_nonneg l n m omega
   | some x =>
       exact matrixOperatorNorm_finiteShellIncrement_le_largeCubeSupBound
-        omega l n m x.2
+        omega l n m x.property
 
 theorem streamIncrementLinftyNorm_nonneg (l n m : ℤ) (omega : ShellSeq d) :
     0 ≤ streamIncrementLinftyNorm l n m omega := by

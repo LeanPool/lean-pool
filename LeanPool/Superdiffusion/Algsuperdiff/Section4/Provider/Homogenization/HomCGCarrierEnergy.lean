@@ -127,17 +127,17 @@ private theorem attachSum_le {Q : TriadicCube d}
     {Gen : TriadicCube d → ℝ} (hGen0 : ∀ R, 0 ≤ Gen R)
     (hGen : ∀ R, printedLocalEnergy a u R ≤ Gen R) {t : ℝ} (ht : 0 ≤ t)
     (D : Finset (TriadicCube d)) (E : {x // x ∈ D} → ℝ≥0∞)
-    (hE : ∀ R : {x // x ∈ D}, E R ≤ ENNReal.ofReal (printedLocalEnergy a u R.1)) :
+    (hE : ∀ R : {x // x ∈ D}, E R ≤ ENNReal.ofReal (printedLocalEnergy a u R.val)) :
     ∑ R ∈ D.attach, E R ^ t ≤ ENNReal.ofReal (∑ R ∈ D, Gen R ^ t) := by
   classical
   calc ∑ R ∈ D.attach, E R ^ t
-      ≤ ∑ R ∈ D.attach, ENNReal.ofReal (Gen R.1 ^ t) := by
+      ≤ ∑ R ∈ D.attach, ENNReal.ofReal (Gen R.val ^ t) := by
         refine Finset.sum_le_sum fun R _ => ?_
         calc E R ^ t
-            ≤ (ENNReal.ofReal (Gen R.1)) ^ t :=
+            ≤ (ENNReal.ofReal (Gen R.val)) ^ t :=
               ENNReal.rpow_le_rpow
-                ((hE R).trans (ENNReal.ofReal_le_ofReal (hGen R.1))) ht
-          _ = ENNReal.ofReal (Gen R.1 ^ t) := ENNReal.ofReal_rpow_of_nonneg (hGen0 _) ht
+                ((hE R).trans (ENNReal.ofReal_le_ofReal (hGen R.val))) ht
+          _ = ENNReal.ofReal (Gen R.val ^ t) := ENNReal.ofReal_rpow_of_nonneg (hGen0 _) ht
     _ = ∑ R ∈ D, ENNReal.ofReal (Gen R ^ t) :=
         Finset.sum_attach D fun R => ENNReal.ofReal (Gen R ^ t)
     _ = ENNReal.ofReal (∑ R ∈ D, Gen R ^ t) :=
@@ -250,11 +250,11 @@ theorem weightedLocalSymmetricEnergyLp_le_ofReal
         descendantsAverage Q (jn + j) fun R => Gen R ^ p.exponent.toReal)
       have hlayer := attachSum_le a u hGen0 hGen hr.le
         (descendantsAtScale Q (n - (j : ℤ)))
-        (fun R => localSymmetricEnergyENorm R.1
+        (fun R => localSymmetricEnergyENorm R.val
           (a.restrictToSubcube
-            (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.2))
+            (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.property))
           (restrictH1ToSubcube u
-            (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.2)))
+            (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.property)))
         (fun R => localSymmetricEnergyENorm_le_ofReal_printedLocalEnergy a u _)
       refine le_trans (mul_le_mul' le_rfl hlayer) ?_
       rw [hidx j]
