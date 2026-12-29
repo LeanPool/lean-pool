@@ -430,7 +430,7 @@ lemma MellinConvolutionTransform (f g : ℝ → ℂ) (s : ℂ)
     have y_ne_zeroℝ : y ≠ 0 := ne_of_gt (mem_Ioi.mp hy)
     have y_ne_zeroℂ : (y : ℂ) ≠ 0 := by exact_mod_cast y_ne_zeroℝ
     field_simp
-    rw [ofReal_mul_cpow hy.le hx.le]
+    rw [ofReal_mul_cpow hy.le]
     ring
   · apply integral_const_mul
   · congr <;> ext <;> ring
