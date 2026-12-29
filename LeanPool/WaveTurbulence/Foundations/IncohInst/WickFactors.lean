@@ -51,7 +51,7 @@ theorem couple_epsDec_eq_linkWickFactor {G : Garden 2} {Q : RegCpl} (hQ : Q.Deco
   rw [epsDec_eq_prod_links hQ hQ.1 hκ]
   apply Finset.prod_congr rfl
   intro j _
-  rw [show chosenNode Q j = (chosenBranch hQ j).1 from rfl, xv_extend, yv_extend,
+  rw [show chosenNode Q j = (chosenBranch hQ j).val from rfl, xv_extend, yv_extend,
     epsXY_eq_linkEpsilon]
   rfl
 

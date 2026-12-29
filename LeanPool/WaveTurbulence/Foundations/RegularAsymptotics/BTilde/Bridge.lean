@@ -123,7 +123,7 @@ theorem phaseIntegral_kDomain_eq_Btilde {d : ℕ} (L γ δ : ℝ) (LG : LayeredG
     (k : GNode LG.garden.tree → Mom d)
     (hα : ∀ l ∈ (toJR Q).links, LinkRel (alphaOmega L γ δ LG.garden k) l)
     {t s : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1) (hs : s ∈ Set.Icc (0 : ℝ) 1) (s₁ s₂ : ℝ) :
-    phaseIntegral L γ δ LG.garden (kDomain LG (fun b => if b.1.1 = 0 then t else s) s₁) s₂ k =
+    phaseIntegral L γ δ LG.garden (kDomain LG (fun b => if b.val.1 = 0 then t else s) s₁) s₂ k =
       (toJR Q).Btilde (alphaOmega L γ δ LG.garden k) t s := by
   have hplain : LG.garden.IsPlain := hQ.1.1
   rw [kDomain_eq_cplDom LG h0 hplain ht.2 hs.2, phaseIntegral_cplDom_eq L γ δ hplain t s s₂ k,

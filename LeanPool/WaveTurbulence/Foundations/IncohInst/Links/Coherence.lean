@@ -33,10 +33,10 @@ variable {w : ℕ}
 def layerAt (LG : LayeredGarden w) (x : Fin w × Path) : ℕ :=
   if h : x.2 ∈ (LG.garden.tree x.1).nodes then LG.layer ⟨x, h⟩ else 0
 
-theorem layerAt_node (LG : LayeredGarden w) (a : GNode LG.garden.tree) : layerAt LG a.1 =
+theorem layerAt_node (LG : LayeredGarden w) (a : GNode LG.garden.tree) : layerAt LG a.val =
     LG.layer a := by
   unfold layerAt
-  rw [dite_eq_left_of_eq_true (eq_true a.2)]
+  rw [dite_eq_left_of_eq_true (eq_true a.property)]
   rfl
 
 /-- The incoherency index counts the links with different layers. -/
@@ -46,14 +46,14 @@ theorem incoherency_eq_count_of (LG : LayeredGarden w) (L : List ((Fin w × Path
     LG.incoherency L = (L.filter fun l => layerAt LG l.1 ≠ layerAt LG l.2).length := by
   unfold LayeredGarden.incoherency
   rw [← List.toFinset_card_of_nodup (hnd.filter _)]
-  refine Finset.card_bij (fun bb _ => (bb.1.1, bb.2.1)) ?_ ?_ ?_
+  refine Finset.card_bij (fun bb _ => (bb.1.val, bb.2.val)) ?_ ?_ ?_
   · intro bb hbb
     simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hbb
     simp only [List.mem_toFinset, List.mem_filter, decide_eq_true_eq]
     refine ⟨hbb.1, ?_⟩
     have e1 := layerAt_node LG bb.1.toNode
     have e2 := layerAt_node LG bb.2.toNode
-    change layerAt LG bb.1.toNode.1 ≠ layerAt LG bb.2.toNode.1
+    change layerAt LG bb.1.toNode.val ≠ layerAt LG bb.2.toNode.val
     rw [e1, e2]
     exact hbb.2
   · intro bb₁ _ bb₂ _ h
