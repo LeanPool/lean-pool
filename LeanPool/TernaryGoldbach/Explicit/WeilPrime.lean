@@ -261,7 +261,7 @@ theorem lor_neg (u : ℝ) : lor (-u) = lor u := by simp [lor]
 theorem norm_WH_le_exp {ℓ : ℝ} (hℓ0 : 0 < ℓ) (hℓ1 : ℓ ≤ 1) {m : ℕ} (hm : 1 ≤ m) (T : ℝ) (s : ℂ) :
     ‖WH ℓ m T s‖ ≤ 4 ^ m * Real.exp ((2 * m * ℓ) * |s.re - 1 / 2|) * lor (s.im - T) := by
   refine (norm_WH_le_lorentz hℓ0 hℓ1 hm T s).trans (le_of_eq ?_)
-  rw [mul_pow, ← Real.exp_nat_mul, pow_mul]
+  rw [mul_pow, ← Real.exp_natCast_mul, pow_mul]
   norm_num
   left; ring_nf
 

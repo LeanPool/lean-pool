@@ -6,6 +6,7 @@ Authors: Charlie Reams
 -- Modified for the Lean Pool port of calr3/ternary-goldbach.
 module
 
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
 public import LeanPool.TernaryGoldbach.Prelim.MVLemma8
 public import LeanPool.TernaryGoldbach.Prelim.SmallPsi
 

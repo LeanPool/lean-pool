@@ -228,7 +228,7 @@ theorem sqrt_le_div {N a : ℝ} (ha : 0 < a) (h : a ^ 2 ≤ N) : √N ≤ N / a 
 theorem nat_le_log {N : ℝ} {k : ℕ} (h : (2.7182818286 : ℝ) ^ k ≤ N) : (k : ℝ) ≤ Real.log N := by
   have hN : 0 < N := lt_of_lt_of_le (by positivity) h
   rw [Real.le_log_iff_exp_le hN]
-  calc Real.exp k = Real.exp 1 ^ k := by rw [← Real.exp_nat_mul, mul_one]
+  calc Real.exp k = Real.exp 1 ^ k := by rw [← Real.exp_natCast_mul, mul_one]
     _ ≤ (2.7182818286 : ℝ) ^ k := pow_le_pow_left₀ (Real.exp_pos 1).le Real.exp_one_lt_d9.le k
     _ ≤ N := h
 
@@ -585,7 +585,7 @@ theorem nonprime_final {N : ℝ} (hN : 1e12 ≤ N) :
   -- `log u ≤ u/54.5 + 3`
   have he4 : 54.5 ≤ Real.exp 4 := by
     have := Real.exp_one_gt_d9
-    have h : Real.exp 4 = Real.exp 1 ^ 4 := by rw [← Real.exp_nat_mul]; norm_num
+    have h : Real.exp 4 = Real.exp 1 ^ 4 := by rw [← Real.exp_natCast_mul]; norm_num
     have e2 : 7.389 ≤ Real.exp 1 ^ 2 := by nlinarith
     rw [h, show Real.exp 1 ^ 4 = (Real.exp 1 ^ 2) ^ 2 by ring]; nlinarith
   have hlogu : Real.log u ≤ u / 54.5 + 3 := by
@@ -1497,14 +1497,14 @@ theorem thetaN_ge_cB' (hPlatt : PlattGRH) {n : ℕ} (h1 : 10 ^ 9 ≤ n) (h2 : n 
 theorem log_le_sqrt_40000 {N : ℝ} (hN : 40000 ≤ N) : Real.log N ≤ 0.0535 * √N := by
   have he2 : Real.exp 2 ≤ (40000 : ℝ) := by
     have := Real.exp_one_lt_d9
-    have h : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_nat_mul]; norm_num
+    have h : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_natCast_mul]; norm_num
     rw [h]; nlinarith [Real.exp_pos 1]
   have hanti := Real.log_div_sqrt_antitoneOn (a := (40000 : ℝ)) (b := N)
     (Set.mem_Ici.2 he2) (Set.mem_Ici.2 (he2.trans hN)) hN
   have h107 : Real.log (40000 : ℝ) ≤ 10.7 := by
     rw [Real.log_le_iff_le_exp (by norm_num)]
     have e : Real.exp 10.7 = Real.exp 1 ^ 10 * Real.exp 0.7 := by
-      rw [← Real.exp_nat_mul, ← Real.exp_add]; norm_num
+      rw [← Real.exp_natCast_mul, ← Real.exp_add]; norm_num
     have h1 := Real.exp_one_gt_d9
     have h2 := Real.quadratic_le_exp_of_nonneg (x := 0.7) (by norm_num)
     have h3 : (2.7182818283 : ℝ) ^ 10 ≤ Real.exp 1 ^ 10 := pow_le_pow_left₀ (by norm_num) h1.le 10
@@ -1523,7 +1523,7 @@ theorem log_le_lam_sqrt {N₀ N lam : ℝ} (h0 : 40000 ≤ N₀) (h : N₀ ≤ N
     (hl : Real.log N₀ ≤ lam * √N₀) : Real.log N ≤ lam * √N := by
   have he2 : Real.exp 2 ≤ N₀ := by
     have := Real.exp_one_lt_d9
-    have h2 : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_nat_mul]; norm_num
+    have h2 : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_natCast_mul]; norm_num
     rw [h2]; nlinarith [Real.exp_pos 1]
   have hanti := Real.log_div_sqrt_antitoneOn (Set.mem_Ici.2 he2) (Set.mem_Ici.2 (he2.trans h)) h
   simp only at hanti

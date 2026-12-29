@@ -38,7 +38,7 @@ theorem hasSum_split {p : ℕ} (hp : p.Prime) {F : ℕ → ℝ} (hF0 : F 0 = 0) 
     intro k b hc hb
     rw [Nat.multiplicity_mul (pow_ne_zero _ hp.ne_zero) hb, Nat.multiplicity_prime_pow,
       multiplicity_eq_zero_of_not_dvd ((Nat.Prime.coprime_iff_not_dvd hp).1 hc), add_zero]
-  refine (hasSum_iff_hasSum_of_ne_zero_bij (f := F) (g := g) (fun x => p ^ x.1.1 * x.1.2) ?_ ?_
+  refine (hasSum_iff_hasSum_of_ne_zero_bij (f := F) (g := g) (fun x => p ^ x.val.1 * x.val.2) ?_ ?_
     ?_).1 hF
   · rintro ⟨⟨k, b⟩, hx⟩ ⟨⟨k', b'⟩, hy⟩ hxy
     obtain ⟨hb, hFb⟩ := hsupp _ hx

@@ -104,7 +104,7 @@ theorem log_le_lin {T : ℝ} (hT : 0 < T) : Real.log T ≤ 15 + T / 6e6 := by
     have := Real.exp_one_gt_d9
     calc (6e6 : ℝ) ≤ 2.7182818283 ^ 16 := by norm_num
       _ ≤ rexp 1 ^ 16 := pow_le_pow_left₀ (by norm_num) this.le 16
-      _ = rexp 16 := by rw [← Real.exp_nat_mul]; norm_num
+      _ = rexp 16 := by rw [← Real.exp_natCast_mul]; norm_num
   linarith
 
 /-- `C_{x,t} = log(1 + log 4t/(2 log(9T/(2.004 t))))` with `T = x^{1/3}` [H, (6.64)]. -/
@@ -221,7 +221,7 @@ theorem two_div_le_of_z {T z : ℝ} (hT : 6e6 ≤ T) (hz : 1 / (16 + T / 6e6) �
 theorem two_le_log_four_mul {t : ℝ} (ht : 2 ≤ t) : 2 ≤ Real.log (4 * t) := by
   rw [Real.le_log_iff_exp_le (by positivity)]
   have h := Real.exp_one_lt_d9
-  calc rexp 2 = rexp 1 ^ 2 := by rw [← Real.exp_nat_mul]; norm_num
+  calc rexp 2 = rexp 1 ^ 2 := by rw [← Real.exp_natCast_mul]; norm_num
     _ ≤ 2.7182818286 ^ 2 := pow_le_pow_left₀ (Real.exp_pos 1).le h.le 2
     _ ≤ 4 * t := by nlinarith
 
@@ -232,7 +232,7 @@ theorem two_le_logL {T t : ℝ} (ht : 0 < t) (htT : t ≤ T / 3) :
   rw [Real.le_log_iff_exp_le (by positivity)]
   have h := Real.exp_one_lt_d9
   have : rexp 2 ≤ 7.39 := by
-    calc rexp 2 = rexp 1 ^ 2 := by rw [← Real.exp_nat_mul]; norm_num
+    calc rexp 2 = rexp 1 ^ 2 := by rw [← Real.exp_natCast_mul]; norm_num
       _ ≤ 2.7182818286 ^ 2 := pow_le_pow_left₀ (Real.exp_pos 1).le h.le 2
       _ ≤ 7.39 := by norm_num
   refine this.trans ?_
