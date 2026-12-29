@@ -78,13 +78,23 @@ abbrev DeletedTychonoffPlank : Type :=
 
 namespace DeletedTychonoffPlank
 
+/-- A point over a countable ordinal is not the corner. -/
+theorem coe_mk_mem (x : OmegaOne) (k : OnePoint ℕ) :
+    ((x : OnePoint OmegaOne), k) ∈ ({(∞, ∞)}ᶜ : Set (OnePoint OmegaOne × OnePoint ℕ)) := by
+  simp
+
+/-- A point at a finite height is not the corner. -/
+theorem mk_natCast_mem (x : OnePoint OmegaOne) (n : ℕ) :
+    (x, (n : OnePoint ℕ)) ∈ ({(∞, ∞)}ᶜ : Set (OnePoint OmegaOne × OnePoint ℕ)) := by
+  simp
+
 /-- The point `(x, k)` of the deleted plank, for a countable ordinal `x` and `k ∈ [0, ω]`. -/
 def mkCoe (x : OmegaOne) (k : OnePoint ℕ) : DeletedTychonoffPlank :=
-  ⟨((x : OnePoint OmegaOne), k), by simp⟩
+  ⟨((x : OnePoint OmegaOne), k), coe_mk_mem x k⟩
 
 /-- The point `(x, n)` of the deleted plank, for `x ∈ [0, ω₁]` and a natural number `n`. -/
 def mkNat (x : OnePoint OmegaOne) (n : ℕ) : DeletedTychonoffPlank :=
-  ⟨(x, (n : OnePoint ℕ)), by simp⟩
+  ⟨(x, (n : OnePoint ℕ)), mk_natCast_mem x n⟩
 
 /-- The map `(x, k) ↦ (x, k)` from `ω₁ × [0, ω]` to the deleted plank is continuous. -/
 theorem continuous_mkCoe : Continuous fun p : OmegaOne × OnePoint ℕ ↦ mkCoe p.1 p.2 :=

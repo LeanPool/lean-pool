@@ -1259,7 +1259,7 @@ instance : PerfectSpace C.points := by
   intro x _ U hU
   obtain ⟨V, hV, hVU⟩ := (mem_nhds_subtype C.points x U).mp hU
   obtain ⟨y, ⟨hyV, hyC⟩, hyx⟩ :=
-    preperfect_iff_nhds.mp C.perfect.acc x.val x.property V hV
+    preperfect_iff_nhds.mp C.perfect.preperfect x.val x.property V hV
   exact ⟨⟨y, hyC⟩, ⟨hVU hyV, mem_univ _⟩, fun he ↦ hyx (congrArg Subtype.val he)⟩
 
 /-- The core points within the Cantor piece. -/

@@ -1037,7 +1037,7 @@ theorem singularHomology_rat_subsingleton_of_int (n : ℕ)
             Sigma.ι (fun _ ↦ F.obj R_Z) s := by
         intro m s
         rw [← cancel_mono (PreservesCoproduct.iso F (fun _ ↦ R_Z)).inv, Category.assoc,
-          Iso.hom_inv_id, Category.comp_id, PreservesCoproduct.inv_hom, ι_comp_sigmaComparison]
+          Iso.hom_inv_id, Category.comp_id, PreservesCoproduct.iso_inv, ι_comp_sigmaComparison]
       have hcol : ∀ (m : SimplexCategoryᵒᵖ) (s : (TopCat.toSSet.{u}.obj (TopCat.of X)).obj m),
           Sigma.ι (fun _ ↦ F.obj R_Z) s ≫ (colim.mapIso (Discrete.natIso fun _ ↦ isoR)).hom =
             isoR.hom ≫ Sigma.ι (fun _ ↦ R_Q) s := fun m s ↦

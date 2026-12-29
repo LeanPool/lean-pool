@@ -255,27 +255,37 @@ theorem isOpen_old_preimage_collar (U : Set D) (ε s : ℝ) :
   refine (Metric.isOpen_ball.inter ?_).preimage continuous_subtypeVal
   exact isOpen_iUnion fun n ↦ isOpen_iUnion fun _ ↦ isOpen_iUnion fun k ↦ Metric.isOpen_ball
 
+/-- The open sets of `MillerAttach hCH D`: the trace on the punctured Miller set is open, and
+every remainder point has a collar inside the set. -/
+abbrev IsOpenSet (W : Set (MillerAttach hCH D)) : Prop :=
+  IsOpen (MillerAttach.old ⁻¹' W) ∧
+  ∀ d : D, MillerAttach.rem d ∈ W →
+    ∃ (U : Set D) (ε s : ℝ), IsOpen U ∧ d ∈ U ∧ 0 < ε ∧ 0 < s ∧ s ≤ 1 ∧
+      collar (hCH := hCH) U ε s ⊆ W
+
+theorem IsOpenSet.inter {W₁ W₂ : Set (MillerAttach hCH D)} (h₁ : IsOpenSet W₁)
+    (h₂ : IsOpenSet W₂) : IsOpenSet (W₁ ∩ W₂) := by
+  refine ⟨h₁.1.inter h₂.1, fun d ⟨hd₁, hd₂⟩ ↦ ?_⟩
+  obtain ⟨U₁, ε₁, s₁, hU₁, hdU₁, hε₁, hs₁, hs₁le, hsub₁⟩ := h₁.2 d hd₁
+  obtain ⟨U₂, ε₂, s₂, hU₂, hdU₂, hε₂, hs₂, hs₂le, hsub₂⟩ := h₂.2 d hd₂
+  refine ⟨U₁ ∩ U₂, min ε₁ ε₂, min s₁ s₂, hU₁.inter hU₂, ⟨hdU₁, hdU₂⟩,
+    lt_min hε₁ hε₂, lt_min hs₁ hs₂, (min_le_left _ _).trans hs₁le, ?_⟩
+  rw [← collar_inter hs₁le hs₂le]
+  exact inter_subset_inter hsub₁ hsub₂
+
+theorem isOpenSet_sUnion {S : Set (Set (MillerAttach hCH D))} (hS : ∀ W ∈ S, IsOpenSet W) :
+    IsOpenSet (⋃₀ S) := by
+  refine ⟨by rw [preimage_sUnion]; exact isOpen_biUnion fun W hW ↦ (hS W hW).1, ?_⟩
+  rintro d ⟨W, hWS, hdW⟩
+  obtain ⟨U, ε, s, hU, hdU, hε, hs, hsle, hsub⟩ := (hS W hWS).2 d hdW
+  exact ⟨U, ε, s, hU, hdU, hε, hs, hsle, hsub.trans (subset_sUnion_of_mem hWS)⟩
+
 instance instTopologicalSpace : TopologicalSpace (MillerAttach hCH D) where
-  IsOpen W :=
-    IsOpen (MillerAttach.old ⁻¹' W) ∧
-    ∀ d : D, MillerAttach.rem d ∈ W →
-      ∃ (U : Set D) (ε s : ℝ), IsOpen U ∧ d ∈ U ∧ 0 < ε ∧ 0 < s ∧ s ≤ 1 ∧
-        collar (hCH := hCH) U ε s ⊆ W
+  IsOpen := IsOpenSet
   isOpen_univ := ⟨isOpen_univ, fun _ _ ↦
     ⟨Set.univ, 1, 1, isOpen_univ, trivial, zero_lt_one, zero_lt_one, le_rfl, subset_univ _⟩⟩
-  isOpen_inter W₁ W₂ h₁ h₂ := by
-    refine ⟨h₁.1.inter h₂.1, fun d ⟨hd₁, hd₂⟩ ↦ ?_⟩
-    obtain ⟨U₁, ε₁, s₁, hU₁, hdU₁, hε₁, hs₁, hs₁le, hsub₁⟩ := h₁.2 d hd₁
-    obtain ⟨U₂, ε₂, s₂, hU₂, hdU₂, hε₂, hs₂, hs₂le, hsub₂⟩ := h₂.2 d hd₂
-    refine ⟨U₁ ∩ U₂, min ε₁ ε₂, min s₁ s₂, hU₁.inter hU₂, ⟨hdU₁, hdU₂⟩,
-      lt_min hε₁ hε₂, lt_min hs₁ hs₂, (min_le_left _ _).trans hs₁le, ?_⟩
-    rw [← collar_inter hs₁le hs₂le]
-    exact inter_subset_inter hsub₁ hsub₂
-  isOpen_sUnion S hS := by
-    refine ⟨by rw [preimage_sUnion]; exact isOpen_biUnion fun W hW ↦ (hS W hW).1, ?_⟩
-    rintro d ⟨W, hWS, hdW⟩
-    obtain ⟨U, ε, s, hU, hdU, hε, hs, hsle, hsub⟩ := (hS W hWS).2 d hdW
-    exact ⟨U, ε, s, hU, hdU, hε, hs, hsle, hsub.trans (subset_sUnion_of_mem hWS)⟩
+  isOpen_inter _ _ := IsOpenSet.inter
+  isOpen_sUnion _ := isOpenSet_sUnion
 
 /-- Characterisation of open sets in `MillerAttach hCH D`. -/
 theorem isOpen_iff {W : Set (MillerAttach hCH D)} :

@@ -741,7 +741,7 @@ private theorem weights_stdFaceMap_apply {n : ℕ} (k : Fin (n + 2))
   change (StdSimplex.map k.succAbove t).weights j = _
   rw [StdSimplex.weights_map, Finsupp.mapDomain_fintype, FunLike.coe_sum, Finset.sum_apply]
   refine Finset.sum_congr rfl fun i _ ↦ ?_
-  rw [Finsupp.single_apply]
+  simp only [Finsupp.single_apply, eq_comm]
 
 private theorem weights_stdFaceMap_zero (t : StdSimplex ℝ (Fin 2)) :
     (stdFaceMap (0 : Fin 3) t).weights 0 = 0 ∧

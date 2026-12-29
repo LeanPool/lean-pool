@@ -30,8 +30,11 @@ open TopologyByExample.SequentialInverseLimit
 
 namespace TopologyByExample.BucketHandle
 
+/-- One half lies in the unit interval. -/
+theorem one_half_mem_unitInterval : (1 / 2 : ℝ) ∈ unitInterval := by constructor <;> norm_num
+
 /-- The midpoint of the unit interval. -/
-def midpoint : unitInterval := ⟨1 / 2, by constructor <;> norm_num⟩
+def midpoint : unitInterval := ⟨1 / 2, one_half_mem_unitInterval⟩
 
 /-- The full tent map on the unit interval. -/
 def tent : C(unitInterval, unitInterval) where
