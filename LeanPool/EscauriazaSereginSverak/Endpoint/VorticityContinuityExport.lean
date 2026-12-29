@@ -730,7 +730,8 @@ theorem vorticity_continuousRep_export (Kw K1 K2 : ℝ) :
     exact vorticityContinuityExport_pointwiseLimit_ae_eq hBm (hWb.subset hBW)
       (fun n => hc _ hw n) (hw.mono_measure (Measure.restrict_mono hBW le_rfl))
       (vorticityBackMollify_tendsto_restrict hWm hBm hBW hw hεlim hεpos)
-      (fun z hz => hlim z ⟨le_of_lt hz.1, le_of_lt hz.2.1, le_of_lt hz.2.2⟩)
+      (fun z hz => hlim z ⟨show vec3EuclideanNorm (z.1 - x₀) ≤ 38 / 64 from le_of_lt hz.1,
+        le_of_lt hz.2.1, le_of_lt hz.2.2⟩)
   · simpa only [bm, hWdef] using hTU
   · intro t ht
     set Bs : Set Vec3 := vec3Ball x₀ (38 / 64) with hBsdef
@@ -754,7 +755,8 @@ theorem vorticity_continuousRep_export (Kw K1 K2 : ℝ) :
     obtain ⟨hωmem, hωconv, hωboundSlice⟩ :=
       vorticityContinuityExport_pointwiseSliceData (q := fun x => ω (x, t))
         (fun n x => bm w n (x, t)) hBsmeas (fun n => hsmem w hw n) hWsliceMem hWsliceConv
-        hWsliceBound (fun x hx => hlim (x, t) ⟨le_of_lt hx, ht⟩)
+        hWsliceBound (fun x hx =>
+          hlim (x, t) ⟨show vec3EuclideanNorm (x - x₀) ≤ 38 / 64 from le_of_lt hx, ht⟩)
     have hlimitData := vorticityContinuityExport_limitSliceDerivatives (Bs := Bs)
       (fun x => ω (x, t))
       (fun n x => bm w n (x, t)) (fun j n x => bm (g j) n (x, t))
@@ -763,10 +765,8 @@ theorem vorticity_continuousRep_export (Kw K1 K2 : ℝ) :
       (fun j n => (hbmS _ (hg j) n).comp (contDiff_id.prodMk contDiff_const))
       (fun n => hsmem w hw n) (fun j n => hsmem (g j) (hg j) n)
       (fun j k n => hsmem (h j k) (hh j k) n) hωmem hGmem hHmem hωconv hGconv hHconv
-      (fun n x hx j =>
-        r1 n (x, t) (hreg t ht x (hBs42 hx)) j)
-      (fun n x hx j k =>
-        r2 n (x, t) (hreg t ht x (hBs42 hx)) j k)
+      (fun n x hx j => r1 n (x, t) (hreg t ht x (hBs42 hx)) j)
+      (fun n x hx j k => r2 n (x, t) (hreg t ht x (hBs42 hx)) j k)
       hωboundSlice hGbound hHbound
     refine ⟨G, H, hlimitData.1, hlimitData.2.1, ?_⟩
     have hbound := hlimitData.2.2
