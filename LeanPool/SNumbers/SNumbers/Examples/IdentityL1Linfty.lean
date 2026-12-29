@@ -70,7 +70,7 @@ lemma norm_coe_linf_le_norm {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ 0)
     (f : lp (fun _ : ℕ => 𝕜) p) :
     ‖(lp.inclusionLinearMap 𝕜 (fun _ : ℕ => 𝕜) le_top f : Linf 𝕜)‖ ≤ ‖f‖ := by
   refine lp.norm_le_of_forall_le (norm_nonneg f) (fun i => ?_)
-  rw [lp.coe_linearMapOfLE_apply]
+  change ‖f i‖ ≤ ‖f‖
   exact lp.norm_apply_le_norm hp f i
 
 /-- The natural inclusion `I : ℓ₁ → ℓ_∞`, a contraction. -/
@@ -371,7 +371,7 @@ lemma norm_coe_l2_le_norm_l1 (f : L1 𝕜) :
   have hcoord : ∀ i : ℕ, (g : ℕ → 𝕜) i = f i := by
     intro i
     rw [hg]
-    exact congrFun (lp.coe_linearMapOfLE_apply _ _) i
+    rfl
   have hsq : ‖g‖ ^ 2 = ∑' i, ‖f i‖ ^ 2 := by
     rw [norm_sq_eq_tsum_norm_sq]
     exact tsum_congr fun i => by rw [hcoord]
