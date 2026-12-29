@@ -121,7 +121,7 @@ lemma exists_extend_form (W : Submodule BdRPlus _) {μ} (h : μ ∈ S.forms) (m 
   let Λ := (μ.restrictScalars _ ∘ₗ DiagTensor.mk 1).liftBaseChange Bcris
   have H (g : k.Γ') y : Λ (tensorAction _ (toGp g.val) (S.ρ g) y) = toGp g.val • Λ y := by
     induction y <;> simp_all [Λ, tensorAction, h _, smul_def']
-  choose v F using (S.α · |>.2)
+  choose v F using (S.α · |>.property)
   have f c (g : k.Γ') := by simpa [↓H, Λ] using congr(Λ $(F c g))
   choose a b d using fun c ↦ by simpa using BdR.exists_sub_mem_of_smul_sub_mem k.Γ' W (f c · ▸ m _)
   let e := finBasis ℤ_[p] S.C
@@ -192,7 +192,8 @@ lemma exists_reaches_deep : ∃ A, S.Reaches (∑ q ∈ I, cost q.1 q.2) A ∧ �
   m.imp_right fun m g ↦ mem_withExponents_of_le (m g) (by simp_all)⟩ fun ⟨a, n⟩ I q N ⟨A, R, Y⟩ ↦ by
   obtain ⟨_, t, υ, Z⟩ := S.extLattice.exists_reaches_depth_succ a n
   let B := p ^ cost a n • .id _ + ∑ l, AddMonoidHom.mk' (S.extLattice.coordRetract <|
-    υ • ⟨_, smul_sub_mem_zTau_kisinLocAinf (t l) ·.2⟩) (by simp [← map_add, add_sub_add_comm])
+    υ • ⟨_, smul_sub_mem_zTau_kisinLocAinf (t l) ·.property⟩) (by simp [← map_add,
+                                                                    add_sub_add_comm])
   have T : S.Reaches (cost a n) B := fun i c x ⟨⟨_, f⟩, m⟩ ↦ by
     simp only [coe_comp, LinearMap.coe_restrictScalars, coe_subtype, Function.comp_apply,
       SetLike.mk_smul_mk, AddMonoidHom.add_apply, AddMonoidHom.smul_apply,
@@ -281,7 +282,7 @@ lemma SidePairing.isSafe_of_exponents : IsSafe P κ (zTauUnit • w) y ∧
     (b := TensorProduct.mk ..) (c'' := fun a v ↦ 1 - frobExponent l 0 o₂ a (-v - 1)) (by simp) a
     b ?_) ?_)) (comap (k.z.val • (DiagTensor.map (mkQ _ ∘ₗ P.toZp)).restrictScalars _)
     (smallPart P.m)) fun _ ⟨t, e⟩ ↦ e ▸ ⟨_, smul_of_tower_mem _ (P.toZp t)
-    (teichmuller_mem_wittMaxIdeal (k.chart.4 <| k.seriesMap_X ▸ ·.map _)), by
+    (teichmuller_mem_wittMaxIdeal (k.chart.not_isUnit_z <| k.seriesMap_X ▸ ·.map _)), by
     simp [k.z_eq_teichmuller, mul_smul, ← map_smul, smul_def', smul_comm]⟩)
   all_goals
     clear * - A H; intro a u _ t _ v
@@ -556,10 +557,19 @@ lemma JumpLattice.coeff_mem_constantsModE {l A : ℕ} {i : Letter} {o : ℤ → 
     have K := by simpa [
     add_smul, mul_smul, ← smul_sum, add_sub_add_comm, ← smul_sub, Int.cast_smul_eq_zsmul] using
     (funext (eq_add_of_sub_eq <| e <| s ·) ▸ f.X_mul_divX_add ▸ H :)
-    refine ⟨?a, mem_withExponents_of_le (mem_withExponents_of_deep (lo := shiftedStd l (1 ⊓ o ·))
+    refine ⟨?a, mem_withExponents_of_le (H := ?bound)
+      (mem_withExponents_of_deep (lo := shiftedStd l (1 ⊓ o ·))
     ((add_mem_cancel_left (by simpa using! (frobEUnit_zpow_mem_withExponents 0 1
     (sub_mem (sum_smul_mem _ _ fun a _ ↦ (hv a).1.2) (smul_mem _ _ hc.1.2))))).1
-    (mem_withExponents_of_le K)) ?a.2)⟩
+    (mem_withExponents_of_le K fun a u _ ↦ by
+      clear * -
+      dsimp only [shiftedStd]
+      split_ifs <;> lia)) ?a.2)⟩
+    case bound =>
+      intro a u _
+      clear * - hl
+      dsimp only [shiftedStd, stdExponent, improvedExponent]
+      split_ifs <;> grind
     exact sub_mem (sum_mem fun a _ ↦
     ⟨smul_mem (locLetterPart ..) _ (hv a).1, fun ⟨_, γ, rfl⟩ ↦ by simpa [fixes,
     S_smul, frobGroup_smul_smul, smul_sub] using (smul_mem _ _ ((hv a).2 ⟨_, γ, rfl⟩))⟩) (by bound)
@@ -568,7 +578,11 @@ lemma JumpLattice.coeff_mem_constantsModE {l A : ℕ} {i : Letter} {o : ℤ → 
       Int.cast_smul_eq_zsmul] using (funext (eq_add_of_sub_eq <| e <| s ·) ▸ f.X_mul_divX_add ▸ H :)
     simpa using ih _ .refl _ f.divX ((sub_one_lt _).le.trans <| ho ·) (Eq.subst (by
     simp [inv_smul_eq_iff]; rfl) (frobEUnit_zpow_mem_withExponents 0 (-1)
-    (sub_mem K (mem_withExponents_of_le (ih 0 bot_le _ _ ho H).2))))
+    (sub_mem K (mem_withExponents_of_le (ih 0 bot_le _ _ ho H).2 fun a u _ ↦ by
+      have bounded := ho u
+      clear * - bounded
+      dsimp only [shiftedStd]
+      split_ifs <;> lia))))
 
 /-- For l > 0, let x in φ^l M have form values in the field 𝒦₀ that are Γ'-invariant modulo t^A.
 Then its projection to i lies in φ^{l*}N, with depth A at E and the standard exponents of
@@ -602,10 +616,16 @@ lemma PairingSide.pointsOver_nonempty_of_long_gap {l : ℕ} (hl : 0 < l) (hk :
     mem_letterPart_iff_letterProj.1 H.1.2] at E
   choose w t et using
     (by simpa [Algebra.smul_def] using k.exists_dvd_sub_sum_z_pow 0 (by simp [hk.2] : _ = 1) ·)
+  have K : aeval k.E f • y ∈ withExponents i (shiftedStd l fun u ↦ min A (g - u)) :=
+    mem_withExponents_of_le H fun a u member ↦ by
+      have small := fun inside ↦ hg a inside u member
+      clear * - small hl
+      dsimp only [shiftedStd, stdExponent]
+      split_ifs <;> grind
   obtain ⟨⟨⟨b, d⟩, d₁⟩, a, d₂⟩ := coeff_mem_constantsModE hl et
-    (letterProj_mem_constantsModE hl i <| v · |>.2) (ZeroMemClass.zero_mem _) N r 0
-    (min_le_left _ <| g - ·) (by simpa [E] using nsmul_mem (mem_withExponents_of_le H) _),
-    coeff_mem_constantsModE hl et (letterProj_mem_constantsModE hl i <| v · |>.2.imp (.imp
+    (letterProj_mem_constantsModE hl i <| v · |>.property) (ZeroMemClass.zero_mem _) N r 0
+    (min_le_left _ <| g - ·) (by simpa [E] using nsmul_mem K _),
+    coeff_mem_constantsModE hl et (letterProj_mem_constantsModE hl i <| v · |>.property.imp (.imp
     S.projTriv.wittMap_mem_frobKisinAinf fun H _ ↦ H _ ∘ S.projTriv.comp_wittMap_mem_forms) fun H
     _ ↦ H _ ∘ S.projTriv.comp_wittMap_mem_forms) ⟨constantAt_mem_locLetterPart c,
     (by simp [k.galMonoid.smul_def, constantAt, gal_smul_letterProj ·])⟩ N r (p ^ (4 * δ) •

@@ -5,6 +5,7 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 -/
 module
 
+public import Mathlib.FieldTheory.Finite.Polynomial
 public import LeanPool.GeneralizedRiemannHypothesis.New.Rows.StackedDeterminants
 
 -- Adapted for Lean Pool from lsernau/grh-lean, compact edition (72fead1).
@@ -134,7 +135,7 @@ lemma real_matching : ∃ Q₀, ∀ v, ∃ κ, ∀ (ℓ : _ → _ →L[ℂ] ℂ)
     (fun P ↦ ⟨_, funext fun ⟨ℓ, m⟩ ↦
     (mul_right_comm ..).trans (div_eq_of_eq_mul (fockPairing_star_self_pos (p := ∏ τ,
     letterMinor τ id id ^ card (ι τ)) (by simp [-letterMinor])).ne' (by
-    let T (s : ℂ) := ℓ (P.aeval fun x ↦ s ^ extend r 0 1 x.2.2 • X x)
+    let T (s : ℂ) := ℓ (P.aeval fun x ↦ s ^ extend r 0 1 x.2.2 • X x : MvPolynomial _ ℂ)
     have h z : ℓ (Ω P z) = T z := by
       simp [-diagTorus, Ω, *]; congr
       simp [r, t, extend, reindex_equiv j, reindex_equiv e, inv_diagonal, Ring.inverse,
@@ -161,7 +162,7 @@ lemma real_matching : ∃ Q₀, ∀ v, ∃ κ, ∀ (ℓ : _ → _ →L[ℂ] ℂ)
     have H (y : (τ : InfinitePlace E) → ι τ → Matrix p m ℂ) :
         M (pairedDetProd (fun τ i k ↦ ((Z τ · k i), X (τ, j (inl i), f (inl k)))) y) = 0 ↔
           κ * ℓ 1 (posFockVector j (stackedDetProd e y)) = ℓ' (matchedPoly f j y) := by
-      rw [← (evalₗ ℂ _).leftInverse_apply_of_inj (bot_unique fun _ ↦
+      rw [← (MvPolynomial.evalₗ ℂ _).leftInverse_apply_of_inj (bot_unique fun _ ↦
         funext ∘ congrFun) (stackedDetProd ..)]
       simp only [↓pairedDetProd, LinearMap.coe_comp, Function.comp_apply, LinearMap.mulLeft_apply,
         LinearMap.sub_apply, LinearMap.smul_apply, ContinuousLinearMap.coe_coe,
@@ -169,7 +170,7 @@ lemma real_matching : ∃ Q₀, ∀ v, ∃ κ, ∀ (ℓ : _ → _ →L[ℂ] ℂ)
         LinearMap.coe_snd, snd_mul, ↓snd_prod, snd_det, sub_eq_zero, ↓stackedDetProd,
         ↓matchedPoly, ↓letterMinor, algebraMap_eq, M]; congr!
       · funext z
-        simp only [Pi.mul_apply, Finset.prod_apply, FunLike.evalLinearMap_apply, map_prod, hc,
+        simp only [Pi.mul_apply, Finset.prod_apply, MvPolynomial.evalₗ_apply, map_prod, hc,
             prod_mul_distrib,
           prod_const]
         congr 1

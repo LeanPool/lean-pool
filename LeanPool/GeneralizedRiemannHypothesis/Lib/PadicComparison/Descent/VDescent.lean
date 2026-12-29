@@ -57,8 +57,10 @@ lemma exists_faithfullyFlat_padicTest (V : CommAlg OFlat) [IsDomain V] [Valuatio
   PadicTest) (φ : V →ₐ[OFlat] c.TiltRing), φ.kerLift.FaithfullyFlat ∧ ∀ y, φ y = 0 → algebraMap _ V
   pFlat ∣ y := (exists_cell_over (ker_isPrime (TensorProduct.productMap (.liftOfSurjective (ofId ..)
   theta_surjective (ofId ..) fun _ a ↦ eq_zero_iff_mem.2 (u <| isUnit_of_dvd_unit (map_dvd _
-  (map_dvd _ (theta_eq_zero_iff_xi_dvd.1 a))) ·)) ⟨.comp _ constantCoeff, by tauto⟩ : OC ⊗[Ainf]
-  wittFunctor.obj V →ₐ[_] ResidueField V)) (isSMulRegular_tensor_witt (.of_ne_zero out) ⟨‹_›,
+  (map_dvd _ (theta_eq_zero_iff_xi_dvd.1 a))) ·))
+  { toRingHom := .comp (IsLocalRing.residue _) constantCoeff
+    commutes' := fun _ ↦ rfl } : OC ⊗[Ainf] wittFunctor.obj V →ₐ[_] ResidueField V).toRingHom)
+        (isSMulRegular_tensor_witt (.of_ne_zero out) ⟨‹_›,
   h⟩) (by simp [p_eq_zero_of_algebra_oFlat])).elim fun W ⟨_, _, y, H⟩ ↦ by
   let c := cellPoint ((wittFunctor ⋙ algBaseChange _) V) fun _ : Unit ↦ y
   obtain ⟨⟨φ : _ →+* c.1.TiltRing, r⟩, hφ⟩ := surjective_of_epi (homTiltIso.hom _) c.2
@@ -72,7 +74,8 @@ lemma exists_faithfullyFlat_padicTest (V : CommAlg OFlat) [IsDomain V] [Valuatio
   have : IsLocalHom φ.kerLift := ⟨Quot.ind fun v k ↦ .map (mkₐ V _) (by_contra fun hv ↦ H _
     (eq_zero_iff_mem.2 (mul_mem_left _ _ hv)) (.apply (congr($(hφ).down.hom' (_ ⊗ₜ _)).subst
     ((c.1.thetaIso_hom_one_tmul _).substr (.map _ ((map_teichmuller ..).substr (k.map _))))) ()))⟩
-  exact ⟨_, ⟨_, r⟩, .of_flat_of_isLocalHom, fun y e ↦ (dvd_total ..).resolve_right
+  exact ⟨_, { toRingHom := _, commutes' := r }, .of_flat_of_isLocalHom,
+      fun y e ↦ (dvd_total ..).resolve_right
     (IsLeftRegular.ne_zero (R := c.1.TiltRing) c.1.isPerfectTorsionFree_tilt.2 <| zero_dvd_iff.1 <|
     e ▸ r _ ▸ map_dvd _ ·)⟩
 
@@ -105,7 +108,7 @@ lemma eq_of_tensorPush_eq {y} (e : Exact f g) (s : Surjective g) (i : ∀ A, Inj
   tensorPush f z = tensorPush f y → z = y := ((LongExactSeq.covariant
   ((shortExact_of_app (g := whiskerRight (Φ.whiskerLeft ((curriedTensor _).map (↟g)))
   (forget₂ ..)) i (fun _ ↦ rTensor_exact _ e s) fun _ ↦ rTensor_surjective _ s).2.map_of_exact
-  (.obj (whiskeringRight ..) _)) _).f_injective_of_g_surjective (⟨0, h · · |>.1 _ ·⟩) ·)
+  (.obj (whiskeringRight ..) _)) _).f_injective_of_g_surjective (⟨0, h · · |>.allEq _ ·⟩) ·)
 
 open WidePushout in
 /-- Let S be an O^♭-algebra and φ: b → d a map of perfect S-algebras. On perfect S-algebras, the
@@ -113,8 +116,9 @@ open WidePushout in
 lemma exists_repr_cech m : ∃ D z, AllBijective (@pointMap _ _ (cech (reprMap φ) m) D z ·) :=
   have := @PerfectAlg.closed_under_widePushoutShape p S _ _ p_eq_zero_of_algebra_oFlat; ⟨_,
     ⟨(⟨ι (fun _ ↦ φ) ·⟩), by simp [reprMap, reprFunctor, DFunLike.coe,
-    arrow_ι fun _ ↦ φ]⟩, fun _ ↦ bijective_iff_has_inverse.2 ⟨fun e ↦ ⟨desc _ _ (congr($(e.2 ·
-  0).1))⟩, by constructor <;> intro <;> solve_by_elim [Subtype.ext, funext,
+    arrow_ι fun _ ↦ φ]⟩, fun _ ↦ bijective_iff_has_inverse.2 ⟨fun e ↦ ⟨desc _ _
+        (congr($(e.property ·
+  0).down))⟩, by constructor <;> intro <;> solve_by_elim [Subtype.ext, funext,
     ULift.ext, ι_desc fun _ ↦ φ, (eq_desc_of_comp_eq ..).symm, (arrow_ι_assoc ..).symm]⟩⟩
 
 /-- For a map φ: b → d of perfect S-algebras, the functor D ↦ ℤ[Hom(b,D)]/ℤ[maps that factor
@@ -132,7 +136,8 @@ lemma one_tmul_eq_zero_of_tensorPush {Φ : _ ⥤ ModuleCat S} [Algebra S V] [Alg
     (Ten.devissage.bijective_range_of_cech _ fun _ ↦ Ten.devissage.isClosedClass.of_bijective _
     (exists_repr_cech ..).choose_spec.choose_spec (Ten.freeAb_reprBy _))).1 (Ten.freeAb_reprBy _)
     n).1).1 ((congrArg (x.push _ · n) (by
-    ext D; congrm ⟨$(show mk _ _ _ 1 = r D ∘ₗ rTensor _ _ (Algebra.linearMap ..) by aesop)
+    ext D; congrm ⟨$(show TensorProduct.mk _ _ _ 1 =
+        r D ∘ₗ rTensor _ _ (Algebra.linearMap ..) by aesop)
     _⟩)).trans ((push_comp _ (coeffMap (⟨fun D ↦ ↟(r D), by delta tensorWith; aesop⟩ :
     Φ ⋙ tensorWith V A ⟶ _)) _).trans ((congrArg _ e).trans (map_zero _))))
 
@@ -176,7 +181,7 @@ private lemma exists_tensorPush_ne_zero_of_chain {c : Set (a.obj → a.obj → P
       tensorPush liftToLimit.toLinearMap z ≠ 0 ∧ ∀ t ∈ c, t ≤ (liftToLimit · ∣ liftToLimit ·) := by
   let M : Submonoid (∀ t, (B t).obj) := eventuallyOne atTop
   have perfectPower : Bijective (fun u : ∀ t, (B t).obj ↦ u ^ p) :=
-    Bijective.piMap (B · |>.2.1)
+    Bijective.piMap (B · |>.property.bijective_frobenius)
   have nonemptyAtTop : NeBot (atTop : Filter c) :=
     atTop_neBot_iff.2 ⟨nonempty.to_subtype, chain.directedOn.isDirectedOrder⟩
   have perfect : PerfectRing (Localization M) p := by
@@ -234,6 +239,48 @@ lemma exists_maximal_tensorPush_ne_zero (hz : z ≠ 0) : ∃ m : a.obj → a.obj
   obtain ⟨m, _, maximal⟩ := zorn_le_nonempty₀ good upperBound _ identity
   exact ⟨m, maximal⟩
 
+private lemma saturation_dvd_total {S A Q : Type*} [CommRing S] [CommRing A] [CommRing Q]
+    [IsDomain Q] [Algebra S A] [Algebra S Q] (f : A →ₐ[S] Q) (total : ∀ x y, f x ∣ f y ∨ f y ∣ f x)
+    (y z : f.range.saturation (f.range.toSubmonoid ⊓ nonZeroDivisors Q) inf_le_left) :
+    y ∣ z ∨ z ∣ y := by
+  have step (v u v' u' : A)
+      (y z : f.range.saturation (f.range.toSubmonoid ⊓ nonZeroDivisors Q) inf_le_left)
+      (hv : f v ≠ 0) (hv' : f v' ≠ 0) (hu : f u = f v * y.val) (hu' : f u' = f v' * z.val)
+      (h : f (v' * u) ∣ f (v * u')) : y ∣ z := by
+    obtain ⟨w, hw⟩ := h
+    have product : z.val = y.val * w := by
+      apply mul_left_cancel₀ (mul_ne_zero hv hv')
+      rw [map_mul, map_mul, hu, hu'] at hw
+      linear_combination hw
+    by_cases zero : f (v' * u) = 0
+    · have yZero : y.val = 0 := by
+        rw [map_mul, hu] at zero
+        exact ((mul_eq_zero.1 ((mul_eq_zero.1 zero).resolve_left hv')).resolve_left hv)
+      exact ⟨0, Subtype.ext (by rw [product, yZero, zero_mul, mul_zero, ZeroMemClass.coe_zero])⟩
+    · exact ⟨⟨w, f (v' * u), ⟨⟨_, rfl⟩, mem_nonZeroDivisors_of_ne_zero zero⟩, v * u', hw⟩,
+        Subtype.ext product⟩
+  obtain ⟨_, ⟨⟨v, rfl⟩, hv⟩, u, hu⟩ := y.property
+  obtain ⟨_, ⟨⟨v', rfl⟩, hv'⟩, u', hu'⟩ := z.property
+  have nonzero := nonZeroDivisors.ne_zero hv
+  have nonzero' := nonZeroDivisors.ne_zero hv'
+  exact (total (v' * u) (v * u')).imp (step v u v' u' y z nonzero nonzero' hu hu')
+    (step v' u' v u z y nonzero' nonzero hu' hu)
+
+private lemma saturation_pow_surjective {S A Q : Type*} [CommRing S] [CommRing A] [CommRing Q]
+    [Algebra S A] [Algebra S Q] {p : ℕ} (hp : p ≠ 0) (f : A →ₐ[S] Q)
+    (root : ∀ x : A, ∃ y, y ^ p = x) (root' : ∀ x : Q, ∃ y, y ^ p = x)
+    (injective : ∀ x y : Q, x ^ p = y ^ p → x = y)
+    (y : f.range.saturation (f.range.toSubmonoid ⊓ nonZeroDivisors Q) inf_le_left) :
+    ∃ x, x ^ p = y := by
+  obtain ⟨_, ⟨⟨v, rfl⟩, hv⟩, u, hu⟩ := y.property
+  obtain ⟨r, hr⟩ := root' y.val
+  obtain ⟨b, hb⟩ := root (v ^ (p - 1) * u)
+  have image : f b = f v * r := by
+    apply injective
+    have hu' : f u = f v * y.val := hu
+    rw [← map_pow, hb, map_mul, map_pow, hu', ← mul_assoc, pow_sub_one_mul hp, ← hr, mul_pow]
+  exact ⟨⟨r, f v, ⟨⟨v, rfl⟩, hv⟩, b, image⟩, Subtype.ext hr⟩
+
 /-- Let S be an O^♭-algebra, ψ: a → d and k: d → b maps of perfect S-algebras, k ≠ 0, each image
 totally preordered by divisibility in the target. Then kψ factors, by S-linear maps, through
 a perfect S-algebra that is a valuation domain. -/
@@ -241,23 +288,21 @@ lemma exists_perfect_valuationRing_factor {ψ : a.obj →ₐ[S] d.obj} {k : _ �
   k.toLinearMap ≠ 0) (T : ∀ x y, ψ x ∣ ψ y ∨ ψ y ∣ ψ x) (T' : ∀ x y, k x ∣ k y ∨ k y ∣ k x) : ∃ (V :
   PerfectAlg (p := p) S) (α : _ →ₗ[S] V.obj),
   ∃ β, (k.comp ψ).toLinearMap = β ∘ₗ α ∧ ∃ _ : IsDomain V.obj, ValuationRing V.obj := by
-  have : IsPrime (ker k.toRingHom) := ⟨(q <| ext fun _ ↦ ·.ge ⟨⟩), @fun x y (_ : _ = 0) ↦ by
-    apply (T' y x).imp <;> exact fun ⟨_, _⟩ ↦ (isReduced_of_perfectRing b.property).eq_zero _ ⟨2, by
-        grind⟩⟩
+  have : IsPrime (ker k.toRingHom) := ⟨(q <| ext fun _ ↦ ·.ge ⟨⟩), @fun x y (_ : k (x * y) = 0) ↦ by
+    apply (T' y x).imp <;> exact fun ⟨_, _⟩ ↦ (isReduced_of_perfectRing b.property).eq_zero _
+      ⟨2, show k _ ^ 2 = 0 by grind⟩⟩
   have R := perfectRing_of_pow_surjective (S := _ ⧸ ker k.toRingHom)
     p_eq_zero_of_algebra_oFlat (Quot.ind (d.property.bijective_frobenius.2.forall.2 (⟨·, rfl⟩)))
   let f := (mkₐ S (ker k.toRingHom)).comp ψ
-  let V := f.range.saturation (_ ⊓ nonZeroDivisors _) inf_le_left; exact
-  ⟨⟨.of _ V, perfectRing_of_pow_surjective p_eq_zero_of_algebra_oFlat (Subtype.rec
-    (R.bijective_frobenius.2.forall.2 fun y ⟨v, g, r⟩ ↦ (a.property.bijective_frobenius.2.exists.1
-    (mul_mem (pow_mem g.1 (p - 1)) r)).elim (⟨⟨y, v, g, ·, R.bijective_frobenius.1 <| by
-    simpa [pow_sub_one_mul out,
-    ← mul_assoc, mul_pow] using ·⟩, rfl⟩)))⟩, f.codRestrict V (f.range.le_saturation ⟨·, rfl⟩),
-    (kerLiftAlg k).comp V.val |>.toLinearMap, rfl, _, (@iff_dvd_total V _ _).2 ⟨fun y z ↦ by
-    obtain ⟨⟨_, ⟨⟨v, _⟩, _⟩, u, _⟩, _, ⟨⟨v', _⟩, _⟩, u', _⟩ := y.property, z.property
-    apply (T (v' * u) (v * u')).imp <;> exact (map_dvd (mkₐ S _) · |>.elim fun w h ↦ by_contra fun
-      n ↦ n ⟨⟨w, _, ⟨⟨_, rfl⟩, by by_contra; aesop⟩, _, h⟩, Subtype.ext (by
-      simp; simp_all [f, mul_assoc, mul_left_comm])⟩)⟩⟩
+  let V := f.range.saturation (_ ⊓ nonZeroDivisors _) inf_le_left
+  have perfect : PerfectRing V p := perfectRing_of_pow_surjective p_eq_zero_of_algebra_oFlat
+    (saturation_pow_surjective out f a.property.bijective_frobenius.2 R.bijective_frobenius.2
+      fun _ _ e ↦ R.bijective_frobenius.1 e)
+  have divisibility : ∀ y z : V, y ∣ z ∨ z ∣ y := saturation_dvd_total f fun x y ↦
+    (T x y).imp (map_dvd (mkₐ S (ker k.toRingHom))) (map_dvd (mkₐ S (ker k.toRingHom)))
+  exact ⟨⟨.of _ V, perfect⟩, f.codRestrict V (f.range.le_saturation ⟨·, rfl⟩),
+    (kerLiftAlg k).comp V.val |>.toLinearMap, rfl, inferInstance,
+    (@iff_dvd_total V _ _).2 ⟨divisibility⟩⟩
 
 /-- Let π kill N, φ: b → d and a be perfect S-algebras, I an ideal of a, with I ⊂ πa or πa
 radical. A non-zero class in H^n(ℤ[h_b]/ℤ[im h_d], D ↦ a ⊗_S D ⊗ N ⊗ 𝔪) stays non-zero over
@@ -292,7 +337,8 @@ lemma faithfullyFlat_descent [PerfectRing S p] [Algebra S V] (ρ : V →ₐ[S] a
       tensorWith V V ⟶ perfectAlmostCoeff N ⋙ tensorWith V a.obj)) (relFreeAb.hom_ext fun _ _ ↦
       relFreeAb.mk_eq_zero ⟨⟨k ≫ ⟨ofHom TensorProduct.includeLeft⟩⟩, congr(⟨⟨$(by ext)⟩⟩)⟩)
       (by ext D ⟨x⟩; exact congrArg _ (LinearMap.congr_fun (show rTensor _ _
-      (Algebra.linearMap ..) = r D ∘ₗ lTensor _ _ (rTensor _ _ (mk _ _ _ 1)) by ext; simp [r]) x))))
+      (Algebra.linearMap ..) = r D ∘ₗ lTensor _ _ (rTensor _ _ (TensorProduct.mk _ _ _ 1)) by
+          ext; simp [r]) x))))
 
 /-- For a map φ: b → d of perfect S-algebras, the ring d regarded as a perfect b-algebra through
 φ. -/
@@ -307,7 +353,7 @@ lemma isCover_of_points (hN : ∀ x : N, pFlat • x = 0) {b b' : PerfectAlg (p 
     (hy : IsPointwiseSurjective (PadicTest.perfectTilt.whiskerLeft (reprMap y))) :
   IsCover (ι _ ⋙ moduleCoeff (almostCoeff N)) (reprMap y) :=
   let R : PerfectAlg (p := p) b.obj ⥤ PerfectAlg (p := p) OFlat :=
-      lift _ (ι _ ⋙ restrictAlg ..) (·.2)
+      lift _ (ι _ ⋙ restrictAlg ..) (·.property)
   let un {d} (φ : b ⟶ d) : d ⟶ R (perfectAlgAlong φ) := ⟨ofHom
     { toRingHom := .id _, commutes' := (φ.hom.hom'.commutes' · |>.symm) }⟩
   let i : perfectAlgAlong (𝟙 b) ⟶ perfectAlgAlong y := ⟨structureMap⟩
@@ -317,13 +363,14 @@ lemma isCover_of_points (hN : ∀ x : N, pFlat • x = 0) {b b' : PerfectAlg (p 
     (almostCoeff N)) ⟨R, tensorWith.mk b.obj (1 : b.obj) (perfectAlmostCoeff N)⟩ (pointMap (Y
     := _ ⋙ reprBy b) ⟨un (𝟙 b)⟩) from fun A w ↦ ⟨_, ⟨⟨structureMap⟩⟩, un _, rfl, fun B x f k ↦
     ⟨⟨ofHom { toRingHom := _
-              commutes' := (congr($(k).1.1.1 ·).symm.trans (x.down.hom.hom'.commutes' _)) }⟩,
+              commutes' := (congr($(k).down.hom.hom' ·).symm.trans (x.down.hom.hom'.commutes' _))
+                  }⟩,
         ⟨congr(⟨⟨$(by ext)⟩⟩), rfl⟩, fun _ ↦
     (·.2 ▸ rfl)⟩, map_bijective.2 ((TensorProduct.lid _ (perfectAlmostCoeff N
     _)).symm.bijective.comp (map_bijective bijective_id bijective_id))⟩).isCohomEquiv_incl_iff _
-    (by ext B g; use (·.elim (⟨⟨un _ ≫ R.map ·.1⟩, · ▸ rfl⟩)), (·.elim fun _ k ↦
+    (by ext B g; use (·.elim (⟨⟨un _ ≫ R.map ·.down⟩, · ▸ rfl⟩)), (·.elim fun _ k ↦
     ⟨⟨⟨ofHom { toRingHom := _
-               commutes' := (congr($(k).1.1.1 ·).trans (g.down.hom.hom'.commutes' _)) }⟩⟩,
+               commutes' := (congr($(k).down.hom.hom' ·).trans (g.down.hom.hom'.commutes' _)) }⟩⟩,
         congr(⟨⟨$(by ext)⟩⟩)⟩))).2
     ((relFreeAb.isCohomEquiv_iff_subsingleton _).2 (this · (perfectAlgAlong (𝟙 b))))
   Nat.strongRec fun n IH E ↦ subsingleton_of_forall_eq 0 fun z ↦ by_contra fun hz ↦ by
@@ -353,8 +400,9 @@ lemma isCover_of_points (hN : ∀ x : N, pFlat • x = 0) {b b' : PerfectAlg (p 
       exists_faithfullyFlat_padicTest (.of _ V.obj) ((isSMulRegular_algebraMap_iff
     _).1 (.of_ne_zero (u <| · ▸ zero_isRadical_iff.2 inferInstance))) (u ·.squarefree.isRadical)
   exact (hy c ⟨⟨ofHom (φ.comp (algHom ..))⟩⟩).elim fun ⟨g⟩ e ↦ w _ (.inl o) <|
-    faithfullyFlat_descent (a := perfectAlgAlong (y ≫ g)) ⟨φ.kerLift,
-    (congr($(e.symm).1.1 ·))⟩ hφ i
+    faithfullyFlat_descent (a := perfectAlgAlong (y ≫ g)) {
+      toRingHom := φ.kerLift
+      commutes' := fun x ↦ (congrArg (fun r ↦ r.down.hom x) e.symm :) } hφ i
     ⟨ofHom { toRingHom := _, commutes' := by tauto }⟩ _
 
 end

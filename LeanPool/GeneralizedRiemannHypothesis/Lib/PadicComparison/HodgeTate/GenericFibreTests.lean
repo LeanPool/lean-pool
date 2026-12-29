@@ -68,7 +68,8 @@ R[1/p]. -/
 abbrev Thickening := _ ⧸ ker c.thetaGeneric ^ 2
 
 /-- For a p-adic test with ring R, the ring map W(R^♭)[1/p]/(ker θ)² → R[1/p] induced by θ. -/
-def thickeningProj := Ideal.Quotient.lift (ker c.thetaGeneric ^ 2) _ (pow_le_self (by simp))
+def thickeningProj : c.Thickening →+* c.GenericRing :=
+  Ideal.Quotient.lift (ker c.thetaGeneric ^ 2) _ (pow_le_self (by simp))
 
 instance isLocalization_generic {S} [CommRing S] (f : S →+* c.ProdRing) :
   IsLocalization (.map f (.powers ↑p)) c.GenericRing := by
@@ -89,9 +90,11 @@ lemma ker_thickeningProj_sq :
 lemma existsUnique_lift_thickening : ∃! ρ : PadicAlgCl p →ₐ[ℤ_[p]] _, ∀ z, c.thickeningProj (ρ z) =
   c.structMap z := let := restrictScalars ℤ_[p] ℂ_[p] c.GenericRing
   have := (FormallyEtale.of_isLocalization (nonZeroDivisors ℤ_[p])).comp _ ℚ_[p] (PadicAlgCl p)
-  existsUnique_of_exists_of_unique ⟨_, liftOfSurjective_apply ⟨.comp _ (algebraMap ..), by tauto⟩
-    ⟨_, (IsScalarTower.algebraMap_apply _ Ainf c.Thickening · ▸ (thetaGeneric_algebraMap_ainf
-    ..).trans (congrArg _ ((OC.toPadicIntAlgHom _).commutes' _)))⟩ c.thetaGeneric_spec.1 ⟨2,
+  existsUnique_of_exists_of_unique ⟨_,
+      liftOfSurjective_apply { toRingHom := .comp _ (algebraMap ..), commutes' := by tauto }
+    { toRingHom := _, commutes' := (IsScalarTower.algebraMap_apply _ Ainf c.Thickening · ▸
+        (thetaGeneric_algebraMap_ainf
+    ..).trans (congrArg _ ((OC.toPadicIntAlgHom _).commutes' _))) } c.thetaGeneric_spec.1 ⟨2,
     c.ker_thickeningProj_sq⟩⟩ (ext' _ ⟨2, c.ker_thickeningProj_sq⟩ · · <| by simp [·, ·])
 
 /-- For a p-adic test with ring R, the unique ℤ_p-algebra map QBar_p → W(R^♭)[1/p]/(ker θ)²
@@ -122,12 +125,29 @@ def mapThickening : c.Thickening →ₐ[Ainf] d.Thickening := quotientMapₐ _
       WittVector p c.TiltRing →+* WittVector p d.TiltRing) (powers_le_comap_powers p _)
     commutes' :=
       ((map_eq ..).trans <| congrArg _ <| ((tilt ⋙ wittFunctor).map f).hom'.commutes' ·) }
-  (by simp [thetaGeneric_spec, span_singleton_pow, -AlgHom.coe_mk])
+  (by
+    rw [c.thetaGeneric_spec.right, d.thetaGeneric_spec.right, span_singleton_pow,
+      span_singleton_pow, span_singleton_le_iff_mem, mem_comap, map_pow]
+    have image : IsLocalization.map (Localization.Away (p : WittVector p d.TiltRing))
+        (_ : WittVector p c.TiltRing →+* WittVector p d.TiltRing) (powers_le_comap_powers p _)
+        (algebraMap Ainf (Localization.Away (p : WittVector p c.TiltRing)) xi) =
+          algebraMap _ _ xi :=
+      (map_eq ..).trans (congrArg _ (((tilt ⋙ wittFunctor).map f).hom'.commutes' xi))
+    exact mem_span_singleton'.2
+      ⟨1, (one_mul _).trans (congrArg (· ^ 2) image.symm)⟩)
 
 lemma thickeningProj_mapThickening : ∀ x, d.thickeningProj (mapThickening f x) =
   mapGeneric f (c.thickeningProj x) := ind fun x ↦ show d.thetaGeneric _ = mapGeneric f
-  (c.thetaGeneric _) by simp [thetaGeneric, mapGeneric, IsLocalization.map_map, RingHom.comp,
-  fontaineTheta_map_tiltMap, tilt, wittFunctor]
+  (c.thetaGeneric _) by
+  have functorial : (fontaineTheta d.ProdRing p).comp (WittVector.map (tiltMap f.toRingHom)) =
+      f.toRingHom.comp (fontaineTheta c.ProdRing p) := RingHom.ext (fontaineTheta_map_tiltMap _)
+  change IsLocalization.map d.GenericRing (fontaineTheta d.ProdRing p)
+      (powers_le_comap_powers p _) (IsLocalization.map (Localization.Away _)
+        (WittVector.map (tiltMap f.toRingHom)) (powers_le_comap_powers p _) x) =
+    IsLocalization.map d.GenericRing f.toRingHom (powers_le_comap_powers p _)
+      (IsLocalization.map c.GenericRing (fontaineTheta c.ProdRing p)
+        (powers_le_comap_powers p _) x)
+  simp only [IsLocalization.map_map, functorial]
 
 /-- The functor sending a p-adic test with ring R to R[1/p], as a ℂ_p-algebra. -/
 def genericAlg : PadicTest ⥤ CommAlg ℂ_[p] := .mk _ (ofHom <| mapGeneric ·) (fun _ ↦
@@ -179,8 +199,10 @@ def thickeningOver : PadicTest ⥤ CommAlg k := by
   refine ⟨(.of k ·.Thickening), fun {c d} f ↦ ofHom
       { toRingHom := (mapThickening f).toRingHom
         commutes' := fun _ ↦ congr($(d.uniqueLift.uniq
-    ⟨.comp ((mapThickening f).restrictScalars _) _, ((thickeningProj_mapThickening f _).trans <|
-    c.uniqueLift.toInhabited.default.2 · ▸ (mapGeneric f).commutes' _)⟩).val _) }, ?_, ?_⟩ <;>
+          ⟨.comp ((mapThickening f).restrictScalars _) _,
+            ((thickeningProj_mapThickening f _).trans <|
+              c.uniqueLift.toInhabited.default.property · ▸
+                (mapGeneric f).commutes' _)⟩).val _) }, ?_, ?_⟩ <;>
     intros <;>
     ext ⟨⟩ <;>
     congrm ⟦?_⟧
@@ -199,7 +221,8 @@ lemma hasZariskiDescent_genericOver {C} [Category C] Θ {F} (h : @HasPartitions 
 namespace thickeningOver
 
 /-- The natural k-algebra map W(R^♭)[1/p]/(ker θ)² → R[1/p] induced by θ, on p-adic tests. -/
-def proj : thickeningOver ⟶ genericOver := ⟨(CommAlg.homOfRingHom _ <| ·.uniqueLift.1.1.2 ∘'
+def proj : thickeningOver ⟶ genericOver :=
+    ⟨(CommAlg.homOfRingHom _ <| ·.uniqueLift.toInhabited.default.property ∘'
   _), by intros; ext; apply thickeningProj_mapThickening⟩
 
 /-- The additive map R[1/p] → W(R^♭)[1/p]/(ker θ)² sending θ(x) to the class of μx, where μ =
@@ -244,7 +267,8 @@ lemma exact_mulMu_proj : Surjective (proj c) ∧ Injective (mulMu c) ∧ Exact (
 /-- For a p-adic test with ring R, the multiplicative map x ↦ [x] from the tilt R^♭ to B =
 W(R^♭)[1/p]/(ker θ)², the image of the Teichmüller lift. -/
 def teichmullerLift : tilt c →* thickeningOver c :=
-  (algebraMap _ c.Thickening).toMonoidHom.comp (@teichmuller p c.TiltRing ..)
+  (algebraMap (WittVector p c.TiltRing) c.Thickening).toMonoidHom.comp
+      (@teichmuller p c.TiltRing ..)
 
 end thickeningOver
 

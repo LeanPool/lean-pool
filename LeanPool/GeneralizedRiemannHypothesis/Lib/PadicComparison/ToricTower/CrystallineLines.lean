@@ -111,7 +111,7 @@ finitely many sequences w_i, there is one index k with ψ(w_i) = ψ(w_i(k)) for 
 read as a constant sequence. -/
 lemma periodicSeq.exists_eq_eval {ι} [Finite ι] (ψ : _ →+* D) (w : ι → periodicSeq R) : ∃ k, ∀ i,
   ψ (w i) = ψ (algebraMap _ _ ((w i).val k)) :=
-      (eventually_all.2 (w · |>.2)).exists.elim fun N h ↦ by
+      (eventually_all.2 (w · |>.property)).exists.elim fun N h ↦ by
   by_contra! E; choose f E using E
   apply (range N !).prod_ne_zero_iff.2 fun k _ ↦ sub_ne_zero.2 (E k)
   simp only [← map_sub, ← map_prod]
@@ -187,7 +187,7 @@ lemma PadicTest.isLine_rootSystems {M} (ac : IsAcyclicOnPerfect (moduleCoeff (te
   let t {D} (ϕ : _ →ₐ[_] TiltRing D) : _ →* _ := ⟨⟨untilt ∘ ϕ ∘ x, by simpa using Q 1 1⟩,
     fun a b ↦ by simpa using Q 1 (_ * _)⟩
   exact let e := by
-      exact (NatIso.ofComponents (fun D ↦ toIso (.ofBijective (fun ϕ ↦ ⟨(⟨t ϕ.down.hom'⟩,
+              exact (NatIso.ofComponents (fun D ↦ toIso (.ofBijective (fun ϕ ↦ ⟨(⟨t ϕ.down.hom'⟩,
       ⟨F ϕ.down.hom'⟩), congr(⟨$(by simpa using! Q _ 1)⟩)⟩) (.of_existsUnique _ fun ⟨⟨⟨u⟩, ⟨f⟩⟩,
       hu⟩ ↦ by
       choose ϕ a W using fun j ↦ let g :=
@@ -251,16 +251,17 @@ lemma rootSystemsAreLines_crysTest {p} [ThePrime p] [h : CrysPeriodAlgebra] :
   have hv :=
     @E.property.monoidHom_lift_bijective.1 (.comp γ.hom.hom' v) ((algebraMap _ E).toMonoidHom.comp e
         * v) (MonoidHom.ext
-    (congr($(hγ).1.1.1 ·).trans (congrArg (pdQuotientMap _ · * _) (ocToAmaxModPd_untilt _))))
+    (congr($(hγ).val.1.down ·).trans (congrArg (pdQuotientMap _ · * _) (ocToAmaxModPd_untilt _))))
   refine koszulExact_pd_line A E isBijOnCompletion_completion (congr(algebraMap _
     _ $(o.1 · ·)).trans (map_mul ..)) (by simpa [z] using! congr(algebraMap _ _ $(o.2 ·)))
     (E.property.isLocalHom_pdQuotientMk.map_nonunit _ (hw ▸ hy.map (pdQuotientMap _))) rfl
     h.p_cube_dvd_mu
-    h.isUnit_mu ⟨γ.hom.hom', (congr($(hγ).1.2.1.1.1 ·))⟩
+    h.isUnit_mu { toRingHom := γ.hom.hom', commutes' := (congr($(hγ).val.2.down.hom.hom' ·)) }
       (by simpa [← epsPow_one] using! congr($hv _))
     fun a ha ↦ ⟨_ - 1, by simpa using! congr($hv _), ?_⟩
   let x := e (.ofAdd a.val.den⁻¹)
-  have t := Nat.lt_of_le_of_ne a.val.den_pos (ha <| by simpa [← ·, NNRat.lt_def, num] using a.2.2)
+  have t := Nat.lt_of_le_of_ne a.val.den_pos (ha <| by simpa [← ·, NNRat.lt_def,
+                                                         num] using a.property.2)
   have m := by simpa using isPrimitiveRoot_untilt_epsPow (.ofAdd a.val.den⁻¹)
   have := mul_dvd_mul (h.toIsPeriodRingPair.dvd_xi.trans
   (map_dvd _ (theta_eq_zero_iff_xi_dvd.1 ((theta.map_geom_sum

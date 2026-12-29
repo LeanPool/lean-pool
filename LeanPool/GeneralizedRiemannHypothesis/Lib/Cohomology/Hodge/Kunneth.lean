@@ -125,7 +125,7 @@ lemma kunneth {k} [Field k] [CharZero k] {X d n} [hX : HasAtlas d X] (z : HodgeH
     -- U × c: the basis of H(U) is exchanged for a basis b of the forms on c
   · let b := (ofVectorSpace k _).smulTower c.formBasis
     refine (bijective_iff_of_comm_sq (·.induction_linear (by simp [↓map_zero])
-      (by simp_all [↓map_add]) fun _ r ↦ ?_) (curryAddEquiv.trans
+      (by simp_all [↓map_add]) fun i r ↦ ?_) (curryAddEquiv.trans
       (mapRange.addEquiv (b.repr.symm.toAddEquiv.trans (.trans (.symm .ulift) (sectionEquiv
       hodgeCoeff _))))).bijective (u (isClosedClass_lerayHirsch (Φ := abTensor.flip _) (θ := fun j ↦
       mk₀ ((abTensor _).map ((homReprEquiv c hodgeCoeff).symm ⟨b j⟩) ≫ exteriorAlg.mulPairing)))
@@ -147,8 +147,14 @@ lemma kunneth {k} [Field k] [CharZero k] {X d n} [hX : HasAtlas d X] (z : HodgeH
       conv_rhs => rw [lerayHirsch_single, TotalH.smul_eq_comp, map_comp_assoc, map_homClass,
         ← homClass_comp]
       conv_lhs =>
-        erw [lerayHirsch_single, map_homClass, (mk₀_bijective ..).1 ((push_homReprEquiv_symm
-          (CoeffAction.act r).asHom ..).symm.trans (mk₀_comp_mk₀ ..)), toTotalH, ← of_comp_homClass,
+        erw [lerayHirsch_single, map_homClass]
+        dsimp only [AddEquiv.toFun_eq_coe, AddEquiv.toEquiv_eq_coe, Equiv.toFun_as_coe,
+          EquivLike.coe_coe]
+        erw [(mk₀_bijective ..).1 ((push_homReprEquiv_symm
+          (K := hodgeCoeff) (N := hodgeCoeff) (CoeffAction.act r).asHom c
+            (ULift.up (b i.2) : ULift (_root_.ExteriorAlgebra c.baseAlg (c.Index →
+                c.baseAlg)))).symm.trans
+            (mk₀_comp_mk₀ ..)), toTotalH, ← of_comp_homClass,
           ← map_of, ← TotalH.comp_assoc_of_sq (naturality (abTensor.flip.map _) _), ← homClass_comp]
       congr 2
       exact abTensor_hom_ext fun _ _ _ ↦

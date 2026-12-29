@@ -160,7 +160,8 @@ lemma tame_types_exponent (hj : Surjective Γ.overGp.toGp) {F K} (hL : InClass F
   have differentExponent : padicValNat p ((Icc 1 r).lcm (p ^ · - 1)) = 0 := by
     rw [← he, Nat.padicValNat_def]
     exact multiplicity_eq_zero_of_not_dvd d.tame
-  refine (d.1.mem_cupOrthogonal_of_scaledCupBounds ⟨1, by simp⟩ ho le_rfl (A hK) (A (hK ·⁻¹ ·.inv) _
+  refine (d.toKummerChart.mem_cupOrthogonal_of_scaledCupBounds ⟨1,
+      by simp⟩ ho le_rfl (A hK) (A (hK ·⁻¹ ·.inv) _
     hL) _ ⟨·, ·⟩ fun S hY h c ↦ (exists_isKilledBy_tateDual_tensor hY hL t.inv m' m k' ?_).rec fun _
     ⟨M, u, v⟩ ↦ h.scaledCupBounds_of_killsCokernel (fun _ ↦ ⟨d.killsCokernel_of_isKilledBy ?_ ?_ M
     hm hp (by grw [u, n, n']; lia), d.killsCokernel_of_isKilledBy ?_ ?_ m hm hp ?_,

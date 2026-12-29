@@ -861,7 +861,7 @@ lemma continuous_topKernel (L : OpenAddSubgroup A) : Continuous (topKernel L Z).
   .of_at fun x ↦ tendsto_const_nhds.congr' (by
   have A p := (Continuous.prodMk_left 1).continuousAt (eventually_correlation_eq Z p)
   filter_upwards [prod_mem_nhds (A _) (A _), (L.isOpen'.preimage_of_continuous (f :=
-    ((x.1 𝔰.ϱ).1 - ·.1 𝔰.ϱ))).mem_nhds (by simp)] with _ a (d : _ ∈ L)
+    ((x.1 𝔰.ϱ).val - ·.1 𝔰.ϱ))).mem_nhds (by simp)] with _ a (d : _ ∈ L)
   simpa [uncurry, topKernel, ← add_mem_cancel_right (y := _ - _) d] using
     integral_congr_ae (ae_restrict_of_ae (ae_stackMeasure_mem.mono (by simp_all))))
 

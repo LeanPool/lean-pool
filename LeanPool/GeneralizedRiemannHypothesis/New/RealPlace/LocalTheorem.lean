@@ -206,7 +206,7 @@ lemma Gauge.lintegral_selfNorm_le [F.groupMeasure.IsHaarMeasure] {k d c} (hK :
         ((lintegral_mul_const _ (by fun_prop)).trans_le (mul_le_mul' ((Γ.lintegral_floorWeight_le
         (by lia) g y ((exists_ne_zero_of_ae ae_ascConv_mem_unipotentBelow n.ne_bot).elim
         fun ν h ↦ (hK.isNear_of_upperPairing_ne_zero (y := g * (g⁻¹ * (ν * y))) fun zero ↦
-          h.2 (by simp [Set.indicator, zero])).imp fun _ ↦
+          h.2 (by simpa [Set.indicator] using fun _ ↦ (by simpa using zero))).imp fun _ ↦
             .imp_left (unitriGroup_anti l.le_succ ·))).trans (by gcongr; grind))
         (le_min ((top_mul fun z ↦ (exists_ne_zero_of_ae ((lintegral_eq_zero_iff
         (by fun_prop)).1 z) n.ne_bot).elim (by simp_all)).ge.trans' le_top) le_rfl))))

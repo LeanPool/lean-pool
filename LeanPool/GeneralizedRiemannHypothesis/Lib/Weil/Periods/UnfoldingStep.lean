@@ -118,7 +118,7 @@ lemma Grading.exists_agreesWithT : ∀ w ∈ ratMatrices .., Y.Survives Y' 0 w �
   rintro _ ⟨w, rfl⟩ H
   have L {x} (H : Y.Survives Y' 0 (map x toAdele)) : HasLeftInv (k := univ.filter (0 < Y.gradeOf ·))
       (x.submatrix id (↑)) := .of_ker_le_bot fun u hu ↦
-    funext (int_weight_induction (Y.gradeOf ·.1) (by
+    funext (int_weight_induction (Y.gradeOf ·.val) (by
     simp only [
       Pi.zero_apply, Subtype.forall, mem_filter, mem_univ, true_and, reindex_equiv Y.indexEquiv,
       Sum.forall, gradeOf_inl, lt_self_iff_false, IsEmpty.forall_iff, implies_true, gradeOf_inr,
@@ -329,7 +329,7 @@ lemma tsum_constTerm_agreesWithT (hS : d ≤ Y'.gradeOf ⊔ 0) : ∑' x : {x : _
   homHeisOp (V'.formAdjoint V y) f 0 / stdAddChar E (toAdele j * (y * Y.stringMap Y').trace))
   (of fun a b ↦ ite (0 ⊔ Y'.gradeOf b < Y.gradeOf a) (v a b) 0) := by
   choose r o using
-    (· - (⟨Y.stringMap Y', _, rfl⟩ : ratMatrices ..) |>.2)
+    (· - (⟨Y.stringMap Y', _, rfl⟩ : ratMatrices ..) |>.property)
   simp only [← ext_iff, AddSubgroup.coe_sub] at o
   have entry (w : ratMatrices E ι' ι) (b : ι') (a : ι) :
       toAdele (r w b a) = w.val b a - Y.stringMap Y' b a := o w b a
@@ -612,7 +612,8 @@ lemma integral_besselGroup_unfold : let F := Y.unfoldStep Y' α Φ P x * y; Inte
     (tsum_univ _).trans (Y.hasSum_constTerm (Y' := Y') _).1.tsum_eq] at *
     simpa only [← e, mul_assoc, integral_const_mul] using! I
   exacts [⟨by fun_prop, .of_bounded_eNorm coe_ne_top (.of_forall fun _ ↦
-    eNorm_tsum_le_tsum_eNorm.trans (B ..))⟩, fun w ⟨_, h⟩ ↦ ⟨(Y.exists_agreesWithT _ _ w.out.2
+    eNorm_tsum_le_tsum_eNorm.trans (B ..))⟩, fun w ⟨_, h⟩ ↦
+        ⟨(Y.exists_agreesWithT _ _ w.out.property
     · |>.elim fun δ ⟨e, i⟩ ↦ h ⟨⟨δ, e, nofun⟩, (n ..).2.2 (by simpa)⟩), (⟨⟨⟩, fun ⟨δ, e⟩ ↦ h ⟨δ, by
     simpa [smul_smul] using t ⟨·⁻¹, 1⟩ _ e⟩⟩)⟩]
 

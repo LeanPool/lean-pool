@@ -122,7 +122,7 @@ private lemma exists_odd_cocycle_components {N l e n : ℕ} {E O : Type} [NeZero
              ∀ g, (4 * φ N) • x g () = 0) := by
   let ι := MulSemiringAction.toAlgAut Gal(Ω/E) ℚ Ω
   obtain ⟨⟨j, -⟩, hN, hE⟩ := isClosedEmbedding_galois_restrict ι, (fun g k ↦
-      ⟨⟨_, g.map_mul', g.map_add', (h · ⟨g, k⟩)⟩, rfl⟩ : _ ≤ ι.range), (by
+      ⟨.ofCommutes g.toRingEquiv (h · ⟨g, k⟩), rfl⟩ : _ ≤ ι.range), (by
           tauto : cycChar Ω l = (cycChar Ω
     l).comp ι ∧ ∀ g, ι (conjGal g) = cmConj * ι g * cmConj)
   choose S hs using cycCharMod_surjective N

@@ -255,14 +255,15 @@ def HodgeTatePair.contractionCocycle : Cocycle formCoeff formCoeff :=
           apply congrArg (ExteriorAlgebra.ι _)
           have same := congrArg Prod.snd (components m)
           exact same
-  ext (congrArg _ <| h ·.1 |>.1)⟩
+  ext (congrArg _ <| h ·.down |>.1)⟩
 
 /-- For h ≥ 0, the element of total Ext(Λ,F) that is the h-th Yoneda power of the class of the
 contraction cocycle, followed by the projection ε to degree zero. -/
 def HodgeTatePair.contractionPow : ℕ → TotalH formCoeff scalarCoeff
   | 0 => .homClass ⟨fun X ↦ AddCommGrpCat.uliftFunctor.map (ofHom (@algebraMapInv _ _ (_ →
     X.GenericRing) ..).toAddMonoidHom), fun _ _ f ↦ ext (congr(⟨$(algebraMapInv_exteriorMap
-    (toHodgeTest.map f).2 ·.1)⟩))⟩ | h + 1 => .comp contractionCocycle.cohomClass (contractionPow h)
+    (toHodgeTest.map f).2 ·.down)⟩))⟩ | h + 1 => .comp contractionCocycle.cohomClass
+        (contractionPow h)
 
 /-- The natural map Λ ⊗ Λ → Λ given by the wedge product in ⋀_T M. -/
 abbrev HodgeTatePair.wedgePairing : abTensor formCoeff formCoeff ⟶ formCoeff :=
@@ -308,7 +309,7 @@ lemma HodgeTatePair.scaleModule_comp_contractionPow h : pullbackAlong
     have := f.2.map_smul' (t • 1)
     refine ext (congrArg _ <| (fun x ↦ ?_ : ∀ x, contraction f.2 (exteriorMap (t • .id) x) =
       t • exteriorMap (t • .id) (contraction f.2 x) ∧ exteriorMapSnd f.2 (exteriorMap (t • .id) x) =
-      exteriorMap (t • .id) (exteriorMapSnd f.2 x)) ·.1 |>.1)
+      exteriorMap (t • .id) (exteriorMapSnd f.2 x)) ·.down |>.1)
     induction x using left_induction <;> simp_all [-LinearMap.map_smul_of_tower]; module
 
 end

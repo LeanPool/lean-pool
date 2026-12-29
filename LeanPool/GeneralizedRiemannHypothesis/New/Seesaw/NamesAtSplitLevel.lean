@@ -161,7 +161,7 @@ of residues, and π'(u₀)L[𝐞] = γL[𝐛]π(u₀), 𝐞 = `IsSplitLevel.last
 structure LiftLaw (L :
   (Matrix (n' ⊕ Unit) (n ⊕ Unit) (LocProd P) → ℂ) →ₗ[ℂ] π →ₗ[ℂ] π') (γ : ℂ) where
   integral_equivariant a b f φ : π'.ρ (inclGL b) (L (liftFn (f <|
-    (reductionGL b).1 * · * (reductionGL a).1)) (π.ρ (inclGL a) φ)) = L (liftFn f) φ
+    (reductionGL b).val * · * (reductionGL a).val)) (π.ρ (inclGL a) φ)) = L (liftFn f) φ
   diagNInv_law φ : π'.ρ diagNInv (L lastRowDatum φ) =
     γ • L (lastColDatum lastBasisVector) (π.ρ diagNInv φ)
 
@@ -348,7 +348,7 @@ lemma chain₂_equivariant t p φ : chain₂ k (fun i ↦ twoKernelAction k a i 
   induction t _ <;> simp_all [TensorChain.liftInPairs, twoKernelAction]; rfl
 
 lemma exists_linear_chain_eq_pure j φ g : ∃ β : _ →ₗ[ℂ] _, ∀ Φ, (chain k Φ j φ).val g =
-  β (TensorChain.pure Φ j) := by use! (TensorChain.lift (k · |>.lift) φ j · |>.1 g) <;> simp
+  β (TensorChain.pure Φ j) := by use! (TensorChain.lift (k · |>.lift) φ j · |>.val g) <;> simp
 
 /-- Joint invariance: the tensor ∑_{x∈s} L_x ⊗ Φ_{x,m−1} ⊗ ⋯ ⊗ Φ_{x,0} is unchanged by the joint
 action of every tuple a with a_j ∈ K_j and a_j = 1 for j ≥ m. -/
@@ -492,7 +492,7 @@ datum v, ω_{a,b}(g,k) sends the operator named by f applied to v to that named 
 f(k⁻¹Sg) applied to v, times explicit characters `IsSplitLevel.detCharAt` of g⁻¹ and k. -/
 lemma pairWeilFinite_name k v : pairWeilFinite _ _ a b (embedGL g,
   h.embedGL k) (name (liftFn f) v) = ((detCharAt (b.spaceChar (card n')) (card n')
-  g)⁻¹ * detCharAt (a.spaceChar (card n)) (card n) k) • name (P := P) (liftFn f <| k⁻¹.1 * · *
+  g)⁻¹ * detCharAt (a.spaceChar (card n)) (card n) k) • name (P := P) (liftFn f <| k⁻¹.val * · *
     g.val) v := by
   nth_rw 2 3 [← atPlaces_embedGL g, ← atPlaces_embedGL k]
   ext1; simp [name, pairWeil_name_on, h.disjoint_star,

@@ -80,7 +80,7 @@ lemma range_chosen : .range D.chosen =
     exact ⟨⟨i, ⟨w, chosen, above⟩⟩, rfl⟩
 
 lemma principalLevel_le_chosenLevel {a} (h : D.piGBar ∣ a) : principalLevel n a ≤ D.chosenLevel :=
-  principalLevel_le_levelOf (Ideal.mem_of_dvd _ h ·.2.2.1)
+  principalLevel_le_levelOf (Ideal.mem_of_dvd _ h ·.2.property.1)
 
 /-- If n has at most 2𝐧_m elements, every subgroup K of the level `Data.chosenLevel` is a free level
 for I_n: the stabiliser of each point gK in the rational unitary group is trivial. -/
@@ -96,7 +96,8 @@ lemma card_classAut_dvd_chosenGroupOrder (hn : Fintype.card n ≤ 2 * D.n D.m) (
     .card (classAut stdRatPoints K g) ∣ D.chosenGroupOrder := .trans (Subgroup.card_dvd_of_injective
   ((Kf.reduceFamily _).comp (.comp (.subgroupComap ..) (Subgroup.inclusion fun _ ↦ (hK ·.2))))
   ((injective_iff_map_eq_one _).2 (Subtype.ext <| (D.classAut_eq_bot_of_le_chosenLevel le_rfl hn
-  _).le ⟨·.2.1, _, ·, rfl⟩))) (D.card_GL_dvd_chosenGroupOrder (hn.trans D.nat_le_of_hasLogBound))
+  _).le ⟨·.property.1, _, ·, rfl⟩))) (D.card_GL_dvd_chosenGroupOrder
+      (hn.trans D.nat_le_of_hasLogBound))
 
 lemma IsChosen.not_star : D.IsChosen w →
   ¬D.IsChosen (star w) := by grind [isChosen_iff, isChosen_star_iff]

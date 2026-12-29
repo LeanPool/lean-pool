@@ -359,7 +359,13 @@ lemma exists_denom_linePolyCoords : ∃ d ≤ 31 * D.m * ∑ τ, card (DetIndex 
     grind [Nat.mul_lt_mul_right]
   · grw [range_mono le_self_add, ← sum_flip]
     grind only [sum_range_succ]
-  · simpa [schur_smul, Pi.smul_def, ↓card_detIndex, *, -detRows, sum_range, ← prod_pow_eq_pow_sum,
+  · have substitution {T N L : Type} [Fintype N] [DecidableEq N] [Fintype L] [DecidableEq L] :
+        (aeval fun x ↦ c • MvPolynomial.X x : MvPolynomial (T × N × L) ℂ →ₐ[ℂ] _) =
+          twoSidedSubst (c • 1 : T → Matrix N N ℂ) (1 : T → Matrix L L ℂ) := by
+      ext ⟨τ, a, b⟩ : 1
+      simp [Matrix.one_apply]
+    rw [substitution]
+    simpa [schur_smul, Pi.smul_def, ↓card_detIndex, *, -detRows, sum_range, ← prod_pow_eq_pow_sum,
       pow_mul, pow_sub_of_lt, ← eq_inv_smul_iff₀, smul_smul, ← division_def, div_pow,
       inv_mul_eq_div,
       prod_ne_zero_iff] using congr(_ * $(twoSidedSubst_firstColsCoord (c • 1) 1

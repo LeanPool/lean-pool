@@ -172,7 +172,7 @@ private lemma map_scaledGraph_localSymbol [IsSepFunctor X] {E : Type} {dimension
     (hφ : X.map φ A.point = u.app a.R a.point)
     (hψ : X.map ψ A.point = c.app a.R a.point) {f : Fin dimension → a.R}
     (hf : f = (φ ∘ A.coordinate : Fin dimension → a.R) - (ψ ∘ A.coordinate : Fin dimension → a.R))
-    (ker_le : ker ζ.hom ≤ span (.range f))
+    (ker_le : ker ζ.hom.toRingHom ≤ span (.range f))
     (f_cut : CutsOutLocus W (ComesFromPoints {W.map ζ a.point}) a.point f)
     (V_le : (offPoints {W.map ζ a.point}).preimage (pointMap a.point) ≤
       (offPoints (s : Set (W.obj (of E E)))).preimage (pointMap a.point))
@@ -291,7 +291,7 @@ private lemma diagonal_point_sum [IsSepFunctor X] {E : Type} {dimension : ℕ}
     ⟨congr(($(h w hw), _)) ▸ hw', by simp [mem_offPoints_iff, toIsField, ComesFromPoints]⟩
   obtain ⟨φ, ψ, hφ, hψ, Z, -⟩ := L _ _ ha
   let f := (φ ∘ A.coordinate : _ → a.R) - by exact ψ ∘ A.coordinate
-  have Z {C} (α : a.R ⟶ C) : span _ ≤ ker α.hom ↔ _ := (Z ..).trans (eq_comm.trans
+  have Z {C} (α : a.R ⟶ C) : span _ ≤ ker α.hom.toRingHom ↔ _ := (Z ..).trans (eq_comm.trans
     ((c.naturality_apply α a.point).congr (u.naturality_apply α a.point) :).symm)
   obtain ⟨b, o, hb⟩ := exists_mem_colon_of_tangent rfl ((Z ζ).2 (by tauto)) fun p _ l r ↦
     congr(($(a.eq_comp_of_map_point_eq _ (hr _ ((Z _).1 l))) r).2)

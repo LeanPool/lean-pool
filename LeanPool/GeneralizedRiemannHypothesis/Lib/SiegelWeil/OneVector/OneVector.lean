@@ -163,13 +163,13 @@ lemma classSum_norm_eq {E κ : Type} [Field E] [CMType E] [WeilData E] [Fintype 
       fun x hx ↦ by simpa using (subset_closure (show x ∈ Function.support Φ₀ by simpa using hx))⟩
   have ⟨f, hf⟩ := schwartz.mem_of_cosets
     (.comap (.pi fun x ↦ γ (xᵀ ()) • .proj (x · () |>.2))
-      (LinearMap.pi (mixedValue (stdSpace ..) D · |>.1)).range)
+      (LinearMap.pi (mixedValue (stdSpace ..) D · |>.toLinearMap)).range)
     fun _ _ ↦ ⟨⊤, by simp, fun u z _ _ ↦ ?_⟩
   swap
   · exact oneVector_coset_mem u z
   let R := maximalRealSubfield E
   let p (x : (_ → ℝ) × selfAdjoint _) : 𝔸 E := ((x.1 ·), x.2.val)
-  let r (x : selfAdjoint (𝔸 E)) : _ × selfAdjoint _ := ((x.1.1 · |>.re),
+  let r (x : selfAdjoint (𝔸 E)) : _ × selfAdjoint _ := ((x.val.1 · |>.re),
       ⟨_, congr($(x.property).2)⟩)
   have Z x z : p (r x + z) = x + p z := by
       ext <;> simp [p, r, conj_eq_iff_re.1 congr($(x.property).1 _)]

@@ -418,7 +418,7 @@ lemma IsEquivariantLift.exists_linear_centreCoeff x : ∃ L : _ →ₗ[ℂ] ℂ,
 
 omit [WeilData E] in
 lemma IsEquivariantLift.comp_mul_mem_ker (g : GL m _) Ψ (a : Ψ ∈ M ⊓ 𝒟.ker) :
-    (Ψ <| g.1 * ·) ∈ M ⊓ 𝒟.ker := (𝔠.exists_atPlaces_eq g).elim fun k ⟨i, e⟩ ↦
+    (Ψ <| g.val * ·) ∈ M ⊓ 𝒟.ker := (𝔠.exists_atPlaces_eq g).elim fun k ⟨i, e⟩ ↦
   e ▸ (h.law_on a.1 _ i).imp_right (funext fun x ↦ by convert · (x / k) <;> aesop)
 
 end GRH

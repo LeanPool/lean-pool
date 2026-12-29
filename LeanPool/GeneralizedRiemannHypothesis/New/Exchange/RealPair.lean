@@ -100,13 +100,18 @@ lemma exists_contDiff_witt {J : Matrix m m ℂ} (hJ : Jᴴ = J) {x : Matrix m b 
   let L a := (a * x * w - x * w * aᴴ) * J
   let p y := 1 - (x - y) * w * J
   obtain ⟨derivative, i⟩ := (by fun_prop : ContDiff ℝ 1 L).differentiable_one 1
-  open Norms.L2Operator in have hT := (HasFDerivAt.comp 1 (by simpa [L] using
-    hasFDerivAt_exp_zero) i).fun_mul' ((hasFDerivAt_id 1).fun_sub i)
+  have zeroAtOne : L 1 = 0 := by simp [L]
+  have expDerivative : HasFDerivAt (fun a ↦ NormedSpace.exp (L a)) derivative 1 := by
+    have atZero : HasFDerivAt NormedSpace.exp (ContinuousLinearMap.id ℝ (Matrix m m ℂ)) (L 1) := by
+      rw [zeroAtOne]
+      open Norms.L2Operator in exact hasFDerivAt_exp_zero (𝕂 := ℝ) (𝔸 := Matrix m m ℂ)
+    exact (atZero.comp 1 i).congr_fderiv (ContinuousLinearMap.id_comp derivative)
+  open Norms.L2Operator in have hT := expDerivative.fun_mul' ((hasFDerivAt_id 1).fun_sub i)
   have ⟨A, smoothA, e⟩ := exists_contDiff_eventuallyEq (.to_localInverse (f' := 1) (by fun_prop)
     (hT.congr_fderiv (by
-      have zeroAtOne : L 1 = 0 := by simp [L]
-      simp only [Function.comp_apply, id_eq, zeroAtOne, sub_zero, NormedSpace.exp_zero,
+      simp only [id_eq, zeroAtOne, sub_zero, NormedSpace.exp_zero,
         one_smul, MulOpposite.op_one, ContinuousLinearEquiv.toContinuousLinearMap_one]
+      erw [one_smul]
       exact sub_add_cancel (ContinuousLinearMap.id ℝ (Matrix m m ℂ)) derivative)) (by simp))
   refine ⟨(expU ⟨L <| A <| p ·, by simp [unitaryLie, L, w, *, conjTranspose_nonsing_inv]⟩),
     ?_, .mono ((by fun_prop : Continuous p).tendsto' _ _ (by simp [L, p]) ((e.fun_comp _).trans
@@ -142,7 +147,7 @@ lemma exists_stdExchange_top {t t'} {W : Space E a t} (D₁ :
   have g₁ : x₀ᴴ * J * x₀ = signMatrix t' := by simp [x₀, J, ← signMatrix_sum]
   obtain ⟨⟨γ, _, eg⟩, k, _, N⟩ :=
     smoothly_extend_matrix_inverse d, exists_contDiff_witt isHermitian (g₁ ▸ d)
-  set S := (k · |>.1.1) with ← hk
+  set S := (k · |>.val.val) with ← hk
   obtain ⟨σ, sσ, kσ, _, rσ, _⟩ := exists_contDiff_tsupport_subset (nhds_pi.le (eventually_pi fun _ :
     InfinitePlace E ↦ N.and ((by fun_prop : ContinuousAt (_ * _ * ·) _) (g₁ ▸ eg.and
     (ContinuousAt.eventually_ne (by fun_prop) d)))))
@@ -191,7 +196,7 @@ lemma exists_stdExchange_top {t t'} {W : Space E a t} (D₁ :
         (weightedNorm_realHeisOp_le ..).trans ?_); rw
         [mul_comm]; gcongr) <;> simp [realCoordSum, eNorm, pi_nnNorm_le_iff, nnNorm_le_pi_nnNorm])
   refine ⟨_, _, e', stdExchange_of_periods _ D D₁ _ _ hn (fun h ↦ (rσ ⟨z ∘
-    (fun y ↦ (h⁻¹ y).1.1 * x₀), rfl⟩).1)
+    (fun y ↦ (h⁻¹ y).val.val * x₀), rfl⟩).1)
     ((Continuous.tendsto (by fun_prop) 1).eventually_ne (by simp_all [comp_def, z, eg.eq_of_nhds]))
     R r (fun 𝔠 h ↦ ?_) (.inl fun x e w ↦ (P (atRealPlace x) (e <|
     (l (atRealPlace x)).trans <| by simp [τ, ·]) w).imp (by simp [↓← gram_map_real, J]))⟩

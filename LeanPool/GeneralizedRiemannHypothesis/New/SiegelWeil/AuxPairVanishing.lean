@@ -446,7 +446,7 @@ lemma AuxPair.descentsVanish_of_reflectionSum [WeilData E] {y} u (hQ : ∀ i, O.
     ite (j.isRight ∧ ∀ b, a ≠ O.incl b) ⟨_, (v_uniformizer _).trans_le (by tauto)⟩ 1
   let Z j : Matrix n r (LocField (O.placeAt j)) := (vecToMat z).map (evalAt (O.placeAt j))
   choose! l hl a ha using fun j ↦ exists_annihilator_or_congr_inclMatrix (ι :=
-    O.incl.trans .inl) ((diagonal (d j · |>.1) * Z j).fromRows
+    O.incl.trans .inl) ((diagonal (d j · |>.val) * Z j).fromRows
     (scalar r (t.val _))) ⟨fromCols 0 (scalar r (t⁻¹.val _)), by simp⟩
   let m c j := residue _ ∘ l j c ∘ .inl ∘ O.incl
   by_cases! N : ∀ j c, m c j = 0
@@ -574,7 +574,7 @@ lemma AuxPair.descentsVanish_of_reflectionSum [WeilData E] {y} u (hQ : ∀ i, O.
     have annihilate : (res ∘ row j) ᵥ* Z = fun b ↦ -(c₀ * res (l j c (.inr b))) := by
       funext b
       have vanishes := congrFun₂ (hl j) c b
-      change ((l j).map res * ((diagonal (d j · |>.1) * Z).fromRows
+      change ((l j).map res * ((diagonal (d j · |>.val) * Z).fromRows
         (scalar r c₀))) c b = 0 at vanishes
       erw [Matrix.mul_apply, Fintype.sum_sum_type] at vanishes
       simp only [Matrix.map_apply, fromRows_apply_inl, fromRows_apply_inr, diagonal_mul,

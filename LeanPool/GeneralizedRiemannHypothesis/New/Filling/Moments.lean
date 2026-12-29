@@ -535,7 +535,7 @@ lemma sum_norm_amplitudeSum_le [StablyUnram E] i {x} (hx : IsCentralProj x) : �
           Complex.ofReal_one, one_pow]
       rw [scalar, one_smul, starTensor]
       dsimp only [tensor]
-      rw [← kroneckerPi_mul, funext (A · |>.2.2), kroneckerPi_one]
+      rw [← kroneckerPi_mul, funext (A · |>.property.2), kroneckerPi_one]
     let conjugated := UnitaryGroup.map_star (⟨rotation, rotationMem⟩ :
       Matrix.unitaryGroup S.BesselCoord ℂ)
     let product :=
@@ -548,7 +548,8 @@ lemma sum_norm_amplitudeSum_le [StablyUnram E] i {x} (hx : IsCentralProj x) : �
       Unitary.map_mem (toEuclideanCLM (𝕜 := ℂ)) productMem
     rw [← Unitary.norm_map ⟨operator, mapped⟩, map_sum]
     congr! 4
-    rw [map_smul, ← amplitudeSum_move (by grind [IsStable, S.isStable_besselS]) _
+    rw [map_smul, ← amplitudeSum_move
+      (fun u hu v hv γ ↦ not_congr (S.isStable_besselS u hu v hv γ)) _
       (S.classUnip _).one_mem.2 _ (h₁ _)] <;>
         simp only [one_mul, mul_inv_cancel_right, mul_one, Set.mem_compl_iff, SetLike.mem_coe,
           inv_mem_iff, h₀, mul_mem_cancel_right, implies_true, map_one, Subtype.forall, one_mem]

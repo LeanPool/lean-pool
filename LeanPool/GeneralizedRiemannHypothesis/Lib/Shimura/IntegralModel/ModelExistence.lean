@@ -57,7 +57,8 @@ private lemma cancels_moebius_of_factorsThrough_sup {E n : Type} {X : Type*} [Fi
   have F_eq_zero (B : Submodule (ResField w) (n → ResField w)) : F B = 0 := by
     simpa using IncidenceAlgebra.moebius_inversion_bot F 0 sum_F B
   refine .mono ((FreeAddCommGroup.equivFinsupp _).injective (Finsupp.ext fun B ↦ ?_)) hv
-  simpa [sum_ite, Finsupp.single_apply, filter_filter, -zsmul_eq_mul] using F_eq_zero B
+  simpa [sum_ite, Finsupp.single_apply, filter_filter, -zsmul_eq_mul, F, μ,
+    eq_comm (a := B)] using F_eq_zero B
 
 private lemma isTangentPoly_of_translate {E : Type} [Field E] [CMBase E]
     {R : Subalgebra (𝓞 E) E} {D : PEL E} {U : UniversalFamily D R} {ν : ℕ} [NeZero ν]
@@ -81,7 +82,7 @@ private lemma isTangentPoly_of_translate {E : Type} [Field E] [CMBase E]
   let ψ (q : BallBase D.Index × (Fin ν → BallFibre E D.Index)) :=
     (U.datumPoint 1 (f.ballPoint a.P q)).left
   have jet (x : BallBase D.Index × (Fin ν → BallFibre E D.Index)) :
-      IsJet (f.ballPoint a.P · |> C.point |>.1) 0 (.applyₗ x) (τ x) := by
+      IsJet (f.ballPoint a.P · |> C.point |>.left) 0 (.applyₗ x) (τ x) := by
     intro V sectionValue lands
     simp [τ, PointFn.isRegularOn_ofSection _ _, hσ V sectionValue lands, LandsIn.comp]
   have jet_c (x : BallBase D.Index × (Fin ν → BallFibre E D.Index)) :
@@ -213,7 +214,7 @@ lemma exists_model {E} [Field E] [CMBase E] {d₀} [HasQuadSubfield _ E]
     (a.act (⟨_, mem_GUPlus_of_mem_levelGU k.property⟩ * x.val.2))) (datumPoint_eq_iff.2 ⟨1, by
     simpa using! hM i _ x.property _ (QuotientGroup.eq.1 (k : Q i).out_eq.symm 1)⟩)
   choose p P pp using fun {i} (κ : levelGU _ D.𝔑) ↦
-    (C i).exists_lift (·.act ⟨_, mem_GUPlus_of_mem_levelGU κ⁻¹.2⟩)
+    (C i).exists_lift (·.act ⟨_, mem_GUPlus_of_mem_levelGU κ⁻¹.property⟩)
     (fun j ↦ (C i).proj (κ⁻¹ * j.1, j.2)) fun _ ↦ (·.1.out_eq ▸ (L _).trans (by simp [γ]))
   choose u hu using fun i ↦ (@factorsThrough_iff (Σ' g f, ∀ a, (C i).point a ≫ f = U.datumPoint 1
     (a.act g)) (_ ⧸ levelGU D.Index D.𝔑) _ (·.1) (·.2.1) ⟨(C i).proj ⟨1, 1, by simp⟩⟩).1 fun p q e ↦
@@ -236,7 +237,7 @@ lemma exists_model {E} [Field E] [CMBase E] {d₀} [HasQuadSubfield _ E]
     hs, fun i ↦ isGaloisCovering_of_complex_points (fun k _ _ f ↦ let := f.toAlgebra
     ((IsAlgebraic.trans _ (𝓞 E) _).tower_bot_of_injective Subtype.val_injective).injective_tower_top
       R Int.cast_injective) (Quot.ind fun _ ↦ (T (pp _) (o _)).trans (by congr 1; simp))
-    (sj.surjective _ _ (congr($(hc ·).1))) (((C i).point_surjective hc).forall₂.2 fun x y e ↦
+    (sj.surjective _ _ (congr($(hc ·).left))) (((C i).point_surjective hc).forall₂.2 fun x y e ↦
     existsUnique_of_exists_of_unique ((datumPoint_eq_iff.1 (hc x ▸ hc y ▸ e)).elim fun z r ↦
     ⟨⟦⟨_, r.mem_level.1⟩⟧, (pp ..).trans ((C i).exists_level_point_eq.choose_spec ⟨by simp,
     r.reflection_eq, by simpa using r.sub_mem_lattice⟩)⟩) (mk_surjective.forall₂.2 fun κ κ' e e' ↦

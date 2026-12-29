@@ -92,7 +92,7 @@ variable {S} {T} {α : AutChar E} {β : AutChar E} {f : 𝒮 (S.hom T)} {g : Gf 
 lemma ReadsAt.pairWeil_localDatum_of_mem_Kf (hφ : φ ∈ schwartzBruhat U) (hg : g ∈ _root_.GRH.Kf ..)
   (hh : h ∈ _root_.GRH.Kf ..) : pairWeil S T α β (g, h) (localDatum S T v φ r) =
   (α.val (detFin s' h) * (β.val (detFin s g))⁻¹).val •
-    localDatum S T v (φ <| h⁻¹.1.1.map π * · * g.val.val.map π) r := by
+    localDatum S T v (φ <| h⁻¹.val.val.map π * · * g.val.val.map π) r := by
   simp_all [pairWeil_name_of_mem r.disjoint_star (hΨ := r.isSchwartzBruhat hφ),
     pairWeil_eq_smul_of_projOn_eq ⊤]
 

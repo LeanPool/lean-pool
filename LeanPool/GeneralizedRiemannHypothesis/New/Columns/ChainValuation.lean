@@ -285,8 +285,8 @@ lemma finrank_ker_one_sub_centralGen_le : finrank ℂ (1 - D.centralRep (D.centr
   grw [le_inv_mul_iff₀ (by simp [Fact.out]), ← Nat.cast_pred Fin.pos', ← finrank_map_subtype_eq,
     finrank_mono (t := levelSpace (smoothFormRep ..) K)
     (map_le_iff_le_comap.2 fun v h k ↦ by ext; simp [sup_le (c := rightStab v.val) (fun _ k ↦
-    (by simpa using levelSpace_smoothFormRep_apply v.2 1 · ⟨_, k⟩)) (Subgroup.zpowers_le.2
-    (congr($(sub_eq_zero.1 h).1.1 ·).symm)) k.property _]), Nat.le_of_dvd o
+    (by simpa using levelSpace_smoothFormRep_apply v.property 1 · ⟨_, k⟩)) (Subgroup.zpowers_le.2
+    (congr($(sub_eq_zero.1 h).val.val ·).symm)) k.property _]), Nat.le_of_dvd o
     ((exists_centralGen ..).choose_spec.2 i (by simpa [← map_pow] using!
     ((D.mem_columnLevel.1 e).2 _ w.property (.inr ())).trans_lt (by decide))), b]
   rify [finrank_levelSpace_smoothFormRep, classAut_columnLevel_eq_bot, card_classes_eq_classSum,

@@ -85,7 +85,7 @@ def Parameters.integralAfter (δ : 𝓞 P.K) (S : FinPlace (P.E s) → Prop) : A
 /-- The standard data at p: the least ι⁻¹𝔬-submodule of 𝒮(V) containing θ° and stable under the
 translations ϱ(αx), x finite with δx integral above p. -/
 noncomputable def Parameters.standardData {p} [Fact p.Prime] [PadicPlace p] δ :=
-  Submodule.span embValRing {V.finHeisOp x (intVacuum V) | x ∈ integralAfter δ (↑p ∈ ·.1)}
+  Submodule.span embValRing {V.finHeisOp x (intVacuum V) | x ∈ integralAfter δ (↑p ∈ ·.asIdeal)}
 
 /-- The scaling factor κ₀ of the vacuum, attached to the parameters P and s, is nonzero. -/
 @[simp] lemma Parameters.kappa₀_ne_zero P s : vacuumScale P s ≠ 0 := by grind [vacuumScale]

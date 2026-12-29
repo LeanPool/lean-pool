@@ -68,9 +68,11 @@ lemma Lift.KummerChart.exists_depth_step (hn : n ≠ 0) : ∃ g : galMonoid, ∃
     simp only [e, zTau, map_mul, mul_pow]; grw [← sub_eq_of_eq_add (sub_eq_of_eq_add ht),
       ← pow_dvd_pow (theta k.z) P.out.two_le, ← dvd_pow_self (theta d) out]
     use -t; simp [tau, (map_pow _ epsRoot p).symm.trans untilt_epsTilt]; ring) (by omega)]
-  erw [add_sub_cancel, eval_map_algebraMap, aeval_algHom_apply
-    { toRingHom := toRingHom .., commutes' := (fixes g).1 }, hg,
-    ← sub_one_mul, ← mul_geom_sum, ← mu, ← he, toRingHom_apply] at hr
+  have conjugate : F.aeval (toGp g • k.z.val) = toGp g.val • F.aeval k.z.val :=
+    aeval_algHom_apply ({ toRingHom := toRingHom _ _ (toGp g.val), commutes' := (fixes g).1 } :
+      Ainf →ₐ[WittFq k.f] Ainf) k.z.val F
+  erw [add_sub_cancel, eval_map_algebraMap, conjugate, hg,
+    ← sub_one_mul, ← mul_geom_sum, ← mu, ← he] at hr
   simp only [Subalgebra.aeval_coe, hG, MulMemClass.coe_mul, smul_mul', ← h₀, mul_assoc,
     eval_map_algebraMap, derivative_map, mul_left_comm _ k.E.val, ← mul_add, sq,
     mul_eq_mul_left_iff, k.E_ne_zero, or_false] at hr
@@ -235,7 +237,7 @@ lemma valueAt_mem_valueField (hμ : μ ∈ forms) (hx : x ∈ kisinLoc) : valueA
   simpa [S_smul,
     neg_add_eq_zero, -LinearMap.map_smul_of_tower] using congr(valueAt a μ $(frame_theorem.1.1
    (k.adicBasis.coord i) (Option.rec _ _) («φ» ^ a • ·.elim (-(tau ^ L.jumpBound * r)) t)
-    (.imp_left (kisinLocAinf_le_fracSpan ·) <| ·.rec hx (phi_pow_mem_kisinLoc <| v · |>.2))
+    (.imp_left (kisinLocAinf_le_fracSpan ·) <| ·.rec hx (phi_pow_mem_kisinLoc <| v · |>.property))
     (by simpa [smul_sum, frobGroup_smul_smul, smul_smul, neg_add_eq_zero] using
     congr(«φ» ^ a • $E.symm)))))) (mul_mem (inv_mem (phiInvToBdR_mem_valueField _))
     (sum_mem fun l _ ↦ mul_mem (phiInvToBdR_mem_valueField _) (valueField_zero_le (by simp [valueAt,
@@ -245,7 +247,8 @@ lemma exists_coordRetract : ∃ r : kisinLocAinf →ₗ[k.S] L.kisinLoc, ∀ a, 
   (r ⟨a • x, m⟩).val = k.coord₀ a • x :=
   span_kisinLoc ▸ (LinearMap.exists_range_eq_graph (f := .prod _ (TensorProduct.lift (.lsmul .. ∘ₗ
   k.coord₀))) (surjective_tensorToSpan _ _) (· - · |>.exists_sum_tmul_eq.rec fun _ ⟨_, v, E⟩ ↦ by
-  simpa [eq_add_of_sub_eq E, Subtype.ext_iff] using frame_theorem.1.1 _ _ _ (v · |>.2.imp_left
+  simpa [eq_add_of_sub_eq E,
+      Subtype.ext_iff] using frame_theorem.1.1 _ _ _ (v · |>.property.imp_left
     (kisinLocAinf_le_fracSpan ·)))).imp fun r e a x m _ ↦ congrArg _ (e.le ⟨a ⊗ₜ ⟨x, m⟩, rfl⟩).symm
 
 /-- A chosen S-linear map A_inf·𝒩 → 𝒩 sending a·x to λ₀(a)·x for a in A_inf and x in 𝒩, where
@@ -264,7 +267,7 @@ lemma Hom.map_coordRetract (y : L.kisinLocAinf) (y' : L'.kisinLocAinf) (e : F.wi
     F.wittMap (coordRetract y) =
   coordRetract y' := have ⟨_, a, v, e₁⟩ := mem_span_set'.1 (span_kisinLoc.ge y.property)
   by simp [coordRetract_sum _ e₁, ← e, ← e₁,
-    coordRetract_sum (a := a) (F.wittMap_mem_kisinLoc <| v · |>.2)]
+    coordRetract_sum (a := a) (F.wittMap_mem_kisinLoc <| v · |>.property)]
 
 /-- If x has exponents c at i and μ is a form of type u at the letter a steps before i, then
 μ(φ^{−a}x) lies in every B_dR^+-submodule W containing t^{c_a(v)}B_dR^+ for all allowed

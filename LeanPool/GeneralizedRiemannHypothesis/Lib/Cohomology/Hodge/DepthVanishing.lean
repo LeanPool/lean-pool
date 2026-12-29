@@ -84,7 +84,8 @@ lemma DepthVanishing.subsingleton_of_isWeaklyRegular l (hl : ofList l ≤ span (
       (W.whisker _)).1 (IsCohomDense.isCohomEquiv (.mono (U := (U _).whisker ψ') ?_ fun _ ↦ le_iSup
       (U ∘ f) i _)) n).allEq ..))))) (fun _ M r h i _ _ ↦
       eq_of_tensorPush_eq (exact_lsmul_mkQ_smul_top
-      M r) Quot.exists_rep (·.2.rTensor_preserves_injective_linearMap _ h) i) hl hn (.of ..) h)
+      M r) Quot.exists_rep (·.property.rTensor_preserves_injective_linearMap _ h) i) hl hn
+          (.of ..) h)
     ((H.pi_bijective ..).comp (ind (γ.isClosedClass η) (fun g ↦ ((γ.isBijective_congr (pointMap_comp
       _ (whiskerRight η (U g).toFunctor)) (.of_bijective (pointMap_bijective_of_existsUnique
       ((U g).whisker ψ) _ (HodgeTest.existsUnique_lift_away _ g

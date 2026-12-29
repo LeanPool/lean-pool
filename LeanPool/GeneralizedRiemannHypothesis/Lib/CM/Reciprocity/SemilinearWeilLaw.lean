@@ -92,9 +92,22 @@ lemma Space.semilinear_intertwines_weil {σ} {L : _ →ₛₗ[σ] V.finitePart} 
         smul_eq_mul, map_mul, implies_true]
   refine ⟨isUnit_coe.mul (.of_mul_eq_one _ i), _, _, this, ?_,
     fun _ ↦ ?_ ∘ (exists_schrodingerComb_eq hR ·)⟩
-  · apply span_induction <;> simp +contextual [*, (commute_scalarFin _).eq, mul_comm]
-    grind [multiplierRatio, map_finMultiplier_mul_conj, finMultiplier_ne_zero, map_eq_zero, by
-      simpa [j, dataInner_omega_left] using (k _ <| omega_mem_finitePart · vacElem_mem_finitePart)]
+  · have law g : c g = multiplierRatio σ g * c 1 := by
+      have multiplier : c g * (conj (finMultiplier g))⁻¹ =
+          c 1 * (σ (conj (finMultiplier g)))⁻¹ := by
+        simpa [j, dataInner_omega_left] using
+          k _ (omega_mem_finitePart (g := g) vacElem_mem_finitePart)
+      have nonzero : finMultiplier g ≠ 0 := finMultiplier_ne_zero _
+      have conjNonzero : conj (finMultiplier g) ≠ 0 := (map_ne_zero _).2 nonzero
+      have imageNonzero : σ (conj (finMultiplier g)) ≠ 0 := (map_ne_zero _).2 conjNonzero
+      have product := map_finMultiplier_mul_conj (σ := σ) (g := g)
+      rw [multiplierRatio]
+      field_simp at multiplier ⊢
+      apply mul_right_cancel₀ imageNonzero
+      linear_combination finMultiplier g * multiplier - c 1 * product
+    apply span_induction <;>
+      simp +contextual [*, -law, (commute_scalarFin _).eq, mul_comm]
+    grind
   rintro ⟨d, rfl : ∑ _ ∈ _, _ = _⟩
   rw [show σ ∘ _ = ∑ y ∈ _, σ (d y) • schrodingerAct R (a.val • y) (boxIndicator n R) by
     ext
@@ -102,6 +115,7 @@ lemma Space.semilinear_intertwines_weil {σ} {L : _ →ₛₗ[σ] V.finitePart} 
       LinearEquiv.coe_toLinearMap, LinearEquiv.invFun_eq_symm, Equiv.symm_mk,
           AddEquiv.toEquiv_eq_coe,
       schrodingerAct, smul_add, dotProduct_add, dotProduct_smul, smul_eq_mul, EquivLike.coe_coe,
+    Equiv.toFun_as_coe,
       AddEquiv.arrowCongr_apply, Equiv.refl_symm, Equiv.refl_apply, AddEquiv.coe_mk,
       Equiv.coe_fn_mk, LinearMap.ringLmapEquivSelf_symm_apply, LinearMap.coe_smulRight,
       one_apply_eq_self, Function.comp_apply, Finset.sum_apply, Pi.smul_apply,
@@ -114,6 +128,7 @@ lemma Space.semilinear_intertwines_weil {σ} {L : _ →ₛₗ[σ] V.finitePart} 
   simp only [AddEquiv.symm_mk, AddHom.toFun_eq_coe, LinearMap.coe_toAddHom,
       LinearEquiv.coe_toLinearMap,
     LinearEquiv.invFun_eq_symm, Equiv.symm_mk, AddEquiv.toEquiv_eq_coe, EquivLike.coe_coe,
+    Equiv.toFun_as_coe,
     AddEquiv.arrowCongr_apply, Equiv.refl_symm, Equiv.refl_apply, AddEquiv.coe_mk,
     Equiv.coe_fn_mk, LinearMap.ringLmapEquivSelf_symm_apply, LinearMap.coe_smulRight,
     one_apply_eq_self, map_sum, map_smul, sum_apply, _root_.smul_apply,

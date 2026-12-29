@@ -83,7 +83,7 @@ a(det k′) b(det k)⁻¹ times the datum (x ↦ Ψ(k′⁻¹xk), v), with k, k�
 lemma pairWeil_modDatum_Kf k k' Ψ v : pairWeil S T a b ((1, k.val), 1,
     k'.val) (modDatum S T 𝔪 Ψ v) =
   (a.val (detFin s' k'.val) * (b.val (detFin s k.val))⁻¹).val • modDatum S T 𝔪 (Ψ <|
-  (𝔪.reductionK₀ k')⁻¹.1 * · * (𝔪.reductionK₀ k).1) v := by
+  (𝔪.reductionK₀ k')⁻¹.val * · * (𝔪.reductionK₀ k).val) v := by
   erw [pairWeil_integrated_fin, pairWeil_name_of_mem, pairWeil_eq_smul_of_projOn_eq ⊤]
   all_goals try solve | simp
   simp only [↓liftFn_apply, Gf.coe_inv, coe_units_inv, Prod.forall, Function.comp_apply, detFin,
@@ -93,13 +93,38 @@ lemma pairWeil_modDatum_Kf k k' Ψ v : pairWeil S T a b ((1, k.val), 1,
     (Kf.map _ (.id _) k) (Kf.map _ (.id _) k'⁻¹)
 
 lemma modKernel_mul_Kf_left k Ψ P g h : modKernel S T a b 𝔪 Ψ P (g * (1, k.val)) h =
-  modKernel S T a b 𝔪 ((b.val (detFin s k.val) : ℂ)⁻¹ • (Ψ <| · * (𝔪.reductionK₀ k).1)) P g h := by
+  modKernel S T a b 𝔪 ((b.val (detFin s k.val) : ℂ)⁻¹ • (Ψ <| · *
+      (𝔪.reductionK₀ k).val)) P g h := by
   simpa using (pairWeil_modDatum_Kf S T a b _ k 1 .. ▸ pairTheta_mul (p := (g, h)) .. :)
 
 lemma modKernel_mul_Kf_right k Ψ P g x h : modKernel S T a b 𝔪 Ψ P g (x, h * k.val) =
     modKernel S T a
-  b 𝔪 ((a.val (detFin s' k.val) : ℂ) • (Ψ <| (𝔪.reductionK₀ k)⁻¹.1 * ·)) P g (x, h) := by
+  b 𝔪 ((a.val (detFin s' k.val) : ℂ) • (Ψ <| (𝔪.reductionK₀ k)⁻¹.val * ·)) P g (x, h) := by
   simpa using (pairWeil_modDatum_Kf S T a b _ 1 .. ▸ pairTheta_mul (p := (g, x, h)) .. :)
+
+omit [WeilData E] in
+private lemma liftFn_toRows {m m' l : Type _} (Ψ : Matrix m l 𝔪.ResRing → ℂ)
+    (Ψ' : Matrix m' l 𝔪.ResRing → ℂ) :
+    𝔪.liftFn ((fun x : Matrix (m ⊕ m') l 𝔪.ResRing ↦ Ψ x.toRows₁ * Ψ' x.toRows₂) ∘ vecToMat) =
+      fun x ↦ 𝔪.liftFn (Ψ ∘ vecToMat) (fun i ↦ x (.inl i.1, i.2)) *
+        𝔪.liftFn (Ψ' ∘ vecToMat) fun i ↦ x (.inr i.1, i.2) := by
+  funext x
+  by_cases upper : ∀ i : m × l, idem 𝔪.places * x (.inl i.1, i.2) ∈ Ô E
+  · by_cases lower : ∀ i : m' × l, idem 𝔪.places * x (.inr i.1, i.2) ∈ Ô E
+    · have both : ∀ i, idem 𝔪.places * x i ∈ Ô E
+        | (.inl a, b) => upper (a, b)
+        | (.inr a, b) => lower (a, b)
+      rw [Modulus.liftFn_apply, Modulus.liftFn_apply, Modulus.liftFn_apply, dite_eq_left both,
+        dite_eq_left upper, dite_eq_left lower]
+      rfl
+    · have zero : 𝔪.liftFn (Ψ' ∘ vecToMat) (fun i : m' × l ↦ x (.inr i.1, i.2)) = 0 :=
+        dite_eq_right lower
+      rw [zero, mul_zero]
+      exact dite_eq_right fun both ↦ lower fun i ↦ both (.inr i.1, i.2)
+  · have zero : 𝔪.liftFn (Ψ ∘ vecToMat) (fun i : m × l ↦ x (.inl i.1, i.2)) = 0 :=
+        dite_eq_right upper
+    rw [zero, zero_mul]
+    exact dite_eq_right fun both ↦ upper fun i ↦ both (.inl i.1, i.2)
 
 /-- Seesaw identity in the second space: the kernel of (S, T ⊕ V) for characters a, bb′, the
 product ΨΨ′ on the two row blocks and PP′, at (g, h ⊕ h′), is θ^{S,T}_{a,b}[Ψ,P](g,h) ·
@@ -108,7 +133,8 @@ lemma modKernel_sum_right b' Ψ Ψ' P P' g h h' :
   modKernel S (T.sum V) a (b * b') 𝔪 (fun x ↦ Ψ x.toRows₁ * Ψ'
   x.toRows₂) (renameRowsCols .inl id P * renameRowsCols .inr id P') g (.sum (h, h')) = modKernel S T
   a b 𝔪 Ψ P g h * modKernel S V a b' 𝔪 Ψ' P' g h' := by erw [← theta_boxProd_target signs_comp_refl,
-  ← pairWeil_boxProd_target, boxProd_integrated, realBoxProd_polyVector, boxProd_name] <;> aesop
+  ← pairWeil_boxProd_target, boxProd_integrated, realBoxProd_polyVector, boxProd_name] <;>
+  first | exact liftFn_toRows .. | aesop
 
 /-- Seesaw identity in the first space: the kernel of (S ⊕ V, T) for characters aa′, b, the
 product ΨΨ′ on the two column blocks and PP′, at (g ⊕ g′, h), is θ^{S,T}_{a,b}[Ψ,P](g,h) ·

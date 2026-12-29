@@ -34,10 +34,10 @@ variable {E} [Field E] [CMType E] {n a} [Fintype n] [Fintype a] {s t}
 
 attribute [mk_iff] IsForm Space.IsAutomorphic
 
+-- Full names are used in the default tactic, since it runs in the scope of the caller.
 /-- Let W, S have opposite signs and the same rational points under `G.neg`. Then F is a
 form of type typeKernel l on S iff its pull-back is one on W, and integrals over the two quotients
 agree under pull-back. -/
--- Full names are used in the default tactic, since it runs in the scope of the caller.
 lemma isForm_neg_iff_and_integral_neg (S : Space E _ (-s)) (Γ : ∀ g, G.neg g ∈ S.Γ ↔ g ∈ W.Γ := by
   simp [Space.neg, flipSpace, Space.mem_Γ_iff_range, ← map_inv, ← smul_one_eq_diagonal, ← mul_assoc,
     ← star_mul]) : (∀ l F, W.IsForm (typeKernel l s) (F <| G.neg ·) ↔ S.IsForm (typeKernel l (-s))

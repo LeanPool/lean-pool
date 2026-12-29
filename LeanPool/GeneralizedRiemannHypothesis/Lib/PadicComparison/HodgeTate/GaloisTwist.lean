@@ -56,7 +56,7 @@ coordinates, then ℤ[X] satisfies `PairRestrictBijective`. -/
 lemma IsChartCovered.pairRestrictBijective {n X} [h : IsChartCovered n X] : PairRestrictBijective
   (freeAb X) := have a := hasPartitions_periodAlg _ exists_periodAlg_iso_genericAlg.choose
   have d := isLocallyEverything_of_open_cover (Θ := 𝟭 _)
-    (h.1 · · · |>.elim (⟨_, ·.isOpenSub, ·, le_iSup locus _⟩))
+    (h.exists_chart · · · |>.elim (⟨_, ·.isOpenSub, ·, le_iSup locus _⟩))
   have pairPartitions : HasPartitions (toTest ⋙ PadicTest.ringFunctor)
       (moduleCoeff (asModules (toTest ⋙ PadicTest.genericAlg))) := by
     refine ⟨fun A e he he' ↦ ?_, fun _ _ ↦ a.bijective_prod _ _⟩
@@ -102,7 +102,7 @@ refine ⟨_, ⟨_, le_iSup locus a _ ⟨_, m s ..⟩⟩, 𝟙 c, ?_, fun D ⟨x,
   choose t e using fun r ↦ ((exact_mulMu_proj ..).2.2 ((ψ r).val.1 - _)).1 (by
     erw [map_sub, proj.naturality_apply, (s r).property, (ψ _).property, congr($h r), sub_self])
   refine (existsUnique_congr fun g ↦ ?_).1
-    (existsUnique_hom _ _ f (Function.prod t (ψ · |>.1.2.2) ∘ a.coordinate))
+    (existsUnique_hom _ _ f (Function.prod t (ψ · |>.val.2.2) ∘ a.coordinate))
   erw [and_congr_left_iff, Subtype.ext_iff, ← (m ..).congr_left, (a.injective _).eq_iff]
   refine fun | rfl => .trans (forall_congr' fun i ↦ ?_) ⟨a.lift_unique D.isSquareZero_toGeneric
     h, by bound⟩

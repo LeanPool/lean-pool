@@ -27,6 +27,18 @@ namespace GRH
 
 open NumberField Real MeasureTheory Set stdLattice Matrix
 
+private lemma norm_sub_one_le_of_split {v : NNReal} (hv : 0 < v) {x : ℂ} {m : ℕ} {r : ℝ} (hr : 0 ≤
+    r)
+    (b : ‖((v : ℝ) : ℂ) ^ m‖ₑ + ‖(x - 1) * ((v : ℝ) : ℂ) ^ m‖ₑ ≤
+      ENNReal.ofReal (1 + r) * (v : ENNReal) ^ m) : ‖x - 1‖ ≤ r := by
+  have positive : (0 : ℝ) < (v : ℝ) ^ m := by positivity
+  have total := ENNReal.toReal_mono (by finiteness) b
+  rw [ENNReal.toReal_add (by finiteness) (by finiteness)] at total
+  simp only [toReal_eNorm, ENNReal.toReal_mul, ENNReal.toReal_pow, ENNReal.coe_toReal,
+    ENNReal.toReal_ofReal (by positivity : 0 ≤ 1 + r), norm_mul, norm_pow, Complex.norm_real,
+    NNReal.norm_eq] at total
+  exact le_of_mul_le_mul_right (by linarith) positive
+
 /-- For a CM field E with Weil data, f infinite places and root discriminant rd: if 8f ≤ 2^u and
 j ≥ 4u + 12, then log(mass_{j+1} / mass_j) differs from f·log(rd^{j+1/2} j! / (2π)^{j+1}) by
 at most 2/2^u.
@@ -93,9 +105,20 @@ lemma abs_log_mass_ratio_sub_le E [Field.{0} E] [CMType E] [WeilData E] j u (hu 
   have xNonzero : x ≠ 0 := fun zero ↦ integralNonzero (by simpa [zero] using hx.symm)
   have integralF : Integrable F := Integrable.of_integral_ne_zero integralNonzero
   grw [z, ← eNorm_integral_le_lintegral_eNorm, ← eNorm_integral_le_lintegral_eNorm] at b
-  simp (disch := finiteness) [*, ← hx, volÔ_eq, ← ENNReal.toReal_le_toReal, pow_succ,
-    ENNReal.toReal_add, add_mul, setIntegral_compl, ← sub_one_mul, log_mul, log_div, log_sqrt] at *
-  grind [x.log_re, x.log.abs_re_le_norm, Complex.norm_log_one_add_half_le_self (b.trans (by
-    simp [field, one_le_pow₀]))]
+  have volumePositive : 0 < volÔ E := by
+    have := rootDiscr_pos E
+    rw [← NNReal.coe_pos, volÔ_eq]
+    positivity
+  have bound : ‖x - 1‖ ≤ 2⁻¹ ^ u.succ := by
+    refine norm_sub_one_le_of_split (m := j + 1) volumePositive (by positivity) ?_
+    rw [setIntegral_compl c integralF, ← hx, hF] at b
+    simpa only [← sub_one_mul, Fintype.card_sum, Fintype.card_fin, Fintype.card_unit] using b
+  have logBound := Complex.norm_log_one_add_half_le_self (bound.trans (by
+    rw [one_div]
+    exact pow_le_of_le_one (by norm_num) (by norm_num) u.succ_ne_zero))
+  clear b
+  simp (disch := finiteness) [*, ← hx, volÔ_eq, pow_succ,
+    add_mul, log_mul, log_div, log_sqrt] at *
+  grind [x.log_re, x.log.abs_re_le_norm]
 
 end GRH

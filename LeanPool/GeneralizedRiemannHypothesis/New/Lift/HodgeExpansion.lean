@@ -136,7 +136,7 @@ lemma valueAt_coordRetract_sub_mem_hodgeFil (hμ : μ ∈ forms) (y : L.kisinLoc
   n := have ⟨_, r, w, e⟩ := mem_span_set'.1 (span_kisinLoc.ge y.property)
   by simpa [coordRetract_sum _ e, ← e, S_smul, sub_eq_neg_add] using
                       sum_map_mem_of_valueField k.coord₀ (Option.rec _ _) (·.elim 1 r) (·.rec
-    (neg_mem hv) (valueAt_mem_valueField hμ <| w · |>.2))
+    (neg_mem hv) (valueAt_mem_valueField hμ <| w · |>.property))
 
 lemma coordRetract_mem_withExponents y (e : y.val ∈ L.withExponents i c) :
   (coordRetract y).val ∈ L.withExponents i c :=

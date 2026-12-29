@@ -617,7 +617,7 @@ lemma DividedSplitting.theta_productForm h h' y η g : O.θ (V.productForm L (h,
           (by simp_all [stackOverGenScalar, ← submatrix_map, fromRows_ext_iff])]; simp [inclMatrix]
   · simp [show star _ = _ from map_cartanProduct V.low.1 V.low.2 _ _ _ conj, V.low, HasColumnsBelow,
       AuxPair.harmonicPoly, mixedCartan_mulVec_cartanProduct, letterPoly, rowSubst, fockLetters,
-      inclMatrix, MvPolynomial.rename_aeval, MvPolynomial.comp_aeval_apply]; rfl
+      inclMatrix, MvPolynomial.comp_aeval_apply]; rfl
 
 /-- If `DividedSplitting.IsGlued` s L and bb′ = O.b, the theta lift at g of ∑_h
 `DividedSplitting.productForm`(h, h′)(conj(c·y(h)), η), class sum at level `rowFixingLevel`, is

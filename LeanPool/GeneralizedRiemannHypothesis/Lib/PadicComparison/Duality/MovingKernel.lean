@@ -27,7 +27,7 @@ variable {C} [Category C] {ℓ A} [CommRing A] [InvertsPrime A ℓ] {g : C ⥤ T
 
 /-- For a section q of (P¹)^ι along g and i in ι, its i-th component, a section of P¹ along g. -/
 def projLinePow.component {ι} (q : (ringOf g ⋙ projLinePow ι).sections) (i : ι) :
-  (projLineAlong g).sections := ⟨_, (congr($(q.2 ·) i))⟩
+  (projLineAlong g).sections := ⟨_, (congr($(q.property ·) i))⟩
 
 namespace IdealFamily
 

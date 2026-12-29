@@ -87,7 +87,7 @@ lemma adelicToInf_inclX a : S.adelicToInf (h.adelicEquiv (Y.inclX a)) = (toBesse
 = A(S_kw(gᵀ)v)·W(y) for g in ∏_v U(X₀), W the Bessel function, S_kw the Schur matrix. -/
 noncomputable def weylBesselEquiv : {A : _ ≃ₗ[ℂ] _ // ∀ (g : _ → _) y v, A v ⬝ᵥ S.besselFn (σ :=
   .full)
-  ((toBesselH 𝔰 1 <| g ·) * y) = A (schur kw (g · |>.1.1ᵀ) *ᵥ v) ⬝ᵥ S.besselFn (σ := .full) y}
+  ((toBesselH 𝔰 1 <| g ·) * y) = A (schur kw (fun w ↦ (g w).val.valᵀ) *ᵥ v) ⬝ᵥ S.besselFn (σ := .full) y}
     := by
   choose A A' _ _ t using (h.1 · |>.2)
   let e := (funUnique Unit (WeylIndex 𝔰.κ kw)).symm.trans (piComm _)

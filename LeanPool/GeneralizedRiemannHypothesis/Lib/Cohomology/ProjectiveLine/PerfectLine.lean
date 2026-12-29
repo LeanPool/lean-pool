@@ -173,7 +173,7 @@ private lemma oneSub_comp_gluing_twists :
     exact sub_sub_sub_comm ..
 
 lemma oneSub_comp_gluing : oneSub (fun ⟨b⟩ ↦ b.rec (𝟙 _) (charTwist χ (.id _))) ≫ gluing =
-    gluing ≫ oneSub (charTwist χ <| cond ·.1 coeHom (-coeHom)) := by
+    gluing ≫ oneSub (charTwist χ <| cond ·.down coeHom (-coeHom)) := by
   have left : (fun ⟨b⟩ ↦ b.rec (𝟙 _) (charTwist χ (.id _))) = pointOrTorusTwist χ := by
     funext ⟨b⟩
     cases b <;> rfl
@@ -481,18 +481,19 @@ lemma isCohomEquiv_gluing_tilt {N} c : let G := moduleCoeff (tensorCoeff
     · exact instPerfectRingOFlat
     · exact perfectRing_monoidAlgebra ℚ
   obtain ⟨⟨k, _, f⟩, l, _, f'⟩ :=
-    κ (fun _ ↦ monoidAlg ℚ≥0) (by simp [perfectRing_monoidAlgebra]) (pairProj ·.1) bijective_id,
+    κ (fun _ ↦ monoidAlg ℚ≥0) (by simp [perfectRing_monoidAlgebra]) (pairProj ·.down) bijective_id,
     κ pointOrTorus pointPerfect glueLinear bijective_glueLinear
   use f, f', Nat.rec ((k.of_comp_iff _).1 ?_) (by simp [bijective_iff_existsUnique, nontriviality])
-  have projection : discProjection = (pairProj ·.1) := funext discProjection_eq
+  have projection : discProjection = (pairProj ·.down) := funext discProjection_eq
   have pullback : ⇑(H.map (tilt ⋙ G) (gluing ψ) 0) ∘ Abelian.Ext.mk₀ ∘
-      D discFamily (pairProj ·.1) = Abelian.Ext.mk₀ ∘ D pointOrTorus glueLinear := by
+      D discFamily (pairProj ·.down) = Abelian.Ext.mk₀ ∘ D pointOrTorus glueLinear := by
     funext value
-    have equality : gluing ψ ≫ D discFamily (pairProj ·.1) value =
+    have equality : gluing ψ ≫ D discFamily (pairProj ·.down) value =
         D pointOrTorus glueLinear value := by
       simpa only [twoDiscSection, pointTorusSection, projection] using
         gluingSections_eq (N := N) c value
-    change H.map (tilt ⋙ G) (gluing ψ) 0 (Abelian.Ext.mk₀ (D discFamily (pairProj ·.1) value)) = _
+    change H.map (tilt ⋙ G) (gluing ψ) 0 (Abelian.Ext.mk₀ (D discFamily (pairProj ·.down) value)) =
+        _
     exact (Abelian.Ext.mk₀_comp_mk₀ ..).trans (congrArg Abelian.Ext.mk₀ equality)
   rw [pullback]
   exact l

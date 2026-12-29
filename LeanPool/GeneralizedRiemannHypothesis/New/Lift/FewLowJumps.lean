@@ -69,7 +69,7 @@ private lemma relLength_deepConstants_raiseExponent_le {i'} {a : ℕ} {u : ℤ}
   · choose x' n m b e using (mem_sup.1 <| hx · |>.2)
     choose y d q B using (exists_inclKer_eq_of_projTriv_eq_zero <| b ·)
     obtain ⟨b, j, hb, t⟩ := exists_comb_of_jumpMultiplicity_le c hk .refl a i f
-      minimal (⟨_, B · (m _).2⟩) d
+      minimal (⟨_, B · (m _).property⟩) d
     refine ⟨b, j, hb, ?_⟩
     obtain ⟨w, m, z, o, s⟩ := mem_sup.1 t
     have t := sum_smul_mem (t := univ) _ b fun l _ ↦ (hx l).1

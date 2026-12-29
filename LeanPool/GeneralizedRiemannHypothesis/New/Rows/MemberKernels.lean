@@ -76,7 +76,8 @@ private lemma Parameters.norm_jet_polynomial_le {s n n'} [Fintype n] [Fintype n'
   choose t _ _ Λ _ _ l₁ _ l₃ _ using
     exists_semilinear_isJetConjugate ((stdSpace (P.E s) n).hom (stdSpace _ n')) disjoint_bot_left υ
   grw [← hr.size_le ⟨⟩ υ, Finsupp.sum, sum_mul, sum_mul, norm_sum_le, add_right_comm]; gcongr
-  erw [G.onHom_fin, norm_mul, (?_ : Q.aeval _ = aeval _ (Q.aeval (c • X))),
+  erw [G.onHom_fin, norm_mul, (?_ : Q.aeval (S₁ := MvPolynomial _ ℂ) _ =
+      aeval (R := ℂ) (S₁ := MvPolynomial _ ℂ) _ (Q.aeval (S₁ := MvPolynomial _ ℂ) (c • X))),
     ← jet_jetSeries_eq_theta, map_jet
     υ.toRingHom, l₁, jet_rename (Equiv.prodCongr _ 1).toEmbedding ((renameEquiv ..).right_inv _),
     jet_jetSeries_eq_theta, theta_integrated, integral_smul_measure, exp_add, exp_natCast_mul]
@@ -182,7 +183,7 @@ lemma modKernel_embFin_mul [WeilData E]
     {a b e e' ψ ψ'} (ha : a.HasWeight e ψ) (hb : b.HasWeight e' ψ') 𝔪 Ψ Q γ
   γ' g h : modKernelI (stdSpace ..) a b 𝔪 Ψ Q (1, (stdSpace E L).embFin γ * g)
   ((stdSpace E N).embFin γ' * h) = (∏ τ, Φ τ γ'.val.val.det ^ (-e τ) * Φ τ γ.val.val.det ^ e' τ) *
-  modKernelI (stdSpace ..) a b 𝔪 Ψ (twoSidedSubst (γ'⁻¹.1.1.map <| Φ ·) (γ.val.val.map <|
+  modKernelI (stdSpace ..) a b 𝔪 Ψ (twoSidedSubst (γ'⁻¹.val.val.map <| Φ ·) (γ.val.val.map <|
       Φ ·) Q) (1, g)
   h := by erw [modKernelI, modKernel, pairTheta, ← (pairThetaKer ..).rat_mul ⟨γ⁻¹, rfl⟩ ⟨γ'⁻¹, rfl⟩,
   pairWeil_integrated_all, realPairWeil_polyVector, mul_one] <;> simp [↓stdSpace_ratEmbed_apply,

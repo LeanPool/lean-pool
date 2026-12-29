@@ -77,7 +77,7 @@ lemma IsPencil.char_tame_gen {v} (hv : v ∈ J) w (hw : w ∈ J) : (x w).1.h (x 
 γ_v^{−c}; for v ≠ P₀ it takes the value y_{P₀} at the Frobenius φ_v and at φ_v^{−c}, P₀ the
 helper prime. -/
 lemma IsPencil.pointChar_idOrConjInv {R} [CommRing R] {y : J → R} hy (v :
-  J) b : let χ := pointChar (x ·.1 |>.1.h) y hy
+  J) b : let χ := pointChar (x ·.val |>.1.h) y hy
   χ (idOrConjInv b (x v).1.γ) = y v ∧ (v ≠ P₀ → χ (idOrConjInv b (x v).1.φ) =
       y ⟨_, hp.helper_mem⟩) := by
   simp_all [(hp.anticyclotomic ..).apply_idOrConjInv, hp.char_tame_gen, hp.char_frob,
@@ -93,7 +93,7 @@ lemma IsPencil.length_le_of_drop_ties i (hu : ∀ g ∈ inertiaAbove S₀ᶜ, re
   O →+* O') {u} (h : u ^ ℓ ^ k = 1) I (w : _ → _) (hI : I ⊆ J) (h₀ : P₀ ∈ I → u = 1)
   (hF : ∀ p : I × _, reduceModPow ℓ M ρ (idOrConjInv p.2 (x p.1).1.φ) =
   reduceModPow ℓ M ρ (w p)) {S L} : let y (j : J) := 1 + ite (j = P₀) 1 (e ((x j).2 i)) * (u - 1)
-  let r := twistAtPoint (x ·.1 |>.1.h) y e ρ
+  let r := twistAtPoint (x ·.val |>.1.h) y e ρ
   let B := QuotSpan (ℓ ^ M : O')
   length O' (selmerModule r S (mapRel e '' L) B) ≤
     length O' (selmerModule r S (mapRel e '' (L ∪ tieRelations I x i)) B) +
@@ -107,7 +107,7 @@ lemma IsPencil.length_le_of_drop_ties i (hu : ∀ g ∈ inertiaAbove S₀ᶜ, re
   intro d ⟨c, H, l⟩
   have hy {N} a j : (y j : B) ^ ℓ ^ N = 1 :=
     mk_span_eq_iff_dvd_sub.2 (dvd_one_add_mul_pow_sub_one _ h M a).2
-  let R := twistRep (quotientMap _ e (by simp)) (pointChar (x ·.1 |>.1.h) _ (hy (by lia)))
+  let R := twistRep (quotientMap _ e (by simp)) (pointChar (x ·.val |>.1.h) _ (hy (by lia)))
     (reduceModPow ℓ M ρ)
   lift v to J using hI o
   obtain ⟨⟨_, q, p⟩⟩ := hp.anticyclotomic _ v.property, hp.auxiliary _ v.property,
@@ -270,13 +270,13 @@ lemma IsPencil.length_le_of_unseen_class [PadicIntegerRing O ℓ] {i S L γ β} 
   have o : U.IsOpen := .inter (r₁ {1}) isOpen_ker_cycCharMod.out
   choose _ _ _ _ _ σ _ π T' _ _ lc h₁ d R using selmerZ1.exists_split_primes_relations (M :=
     X) (S := unionWithConj S J) (fun g h ↦ by ext; simp [X,
-    r₂ g (h.imp (by grind))]) (A · |>.2) (fun _ ↦ localCocycles ..) (fun v k _ ⟨b, e⟩ ↦ ⟨_,
+    r₂ g (h.imp (by grind))]) (A · |>.property) (fun _ ↦ localCocycles ..) (fun v k _ ⟨b, e⟩ ↦ ⟨_,
     selmerModule_mono (D b) .rfl, e⟩) (·.false_of_isTotallyComplex.elim) QZ (.mk ⟨U,
     o⟩) (v' · ·.1) (fun _ ↦ (·.2)) (·.false_of_isTotallyComplex.elim)
   specialize h₁ (σ.hasFewCocycles_of_central nofun ⟨Pi.finite, hm, (v' · ·.1), fun _ _ ↦
     s₁.smul_left_cancel.1 ∘ by simp [X, *, sub_smul]⟩ c (k true · |>.2) d)
   grw [card_le_torsion_of_isotropic r₄ (.comp (Units.coeHom _) (cycCharIn O Ω ℓ)) conjGal_conjGal
-    (H ⊓ H.comap conjGal) U γ (·.1 <|
+    (H ⊓ H.comap conjGal) U γ (·.val <|
     π ·) (fun w v h ↦ by ext i : 2; simpa [R _ w.property, R _ v.property] using h _ (σ.isFrob
     i).2) (v' · ·.1) (by simp +contextual [H]) (fun g ↦ by simpa [idOrConjInv, mul_assoc,
     commutatorElement_def] using (And.intro (inv_mem (k true g)) (k false (conjGal (γ * g))))) s₁
@@ -309,7 +309,7 @@ lemma IsPencil.length_le_of_unseen_class [PadicIntegerRing O ℓ] {i S L γ β} 
     · gcongr; exacts [length_mono (Submodule.map_mono fun _ ↦
         (selmerModule_mono · le_sup_left)), by simp]
     · exact hp.length_localCocycles_le ha r₂ hv
-  · have D := lc.comp₂ hy.2 (w.1 · <| t • ·)
+  · have D := lc.comp₂ hy.2 (w.val · <| t • ·)
     obtain ⟨P, hP, n, c, ⟨f, h₁, hj⟩, _, hl⟩ :=
       exists_isAnticyclotomicAt N (J.erase P₀) (J ∪ (S₀ ∪
       (T' ∪ S₀.image star))).finite_toSet (mul_mem (subset_normalClosure ⟨_, by simp [*], _, p, q⟩)
@@ -330,8 +330,9 @@ lemma IsPencil.length_le_of_unseen_class [PadicIntegerRing O ℓ] {i S L γ β} 
     refine (Z P n₂ c (fun t ↦ by
       constructor <;> simp +contextual [*, IsAuxiliary, p₁ _, idOrConjInv,
       @eq_comm _ P, (ne_of_mem_of_not_mem · n₂), isSplit_of_q_prime, hp.char_tame_gen,
-      star_eq_iff_star_eq, fun v h ↦ ((hl _ le_sup_left).eq_one_of_mem_decompGroup · (p₃ v h).3
-      (p₃ v h).4.1)]) hy).elim fun x' ⟨hx, e'⟩ ↦ f.mp ?_
+      star_eq_iff_star_eq, fun v h ↦ ((hl _ le_sup_left).eq_one_of_mem_decompGroup ·
+          (p₃ v h).isPlaceOver
+      (p₃ v h).isFrob.1)]) hy).elim fun x' ⟨hx, e'⟩ ↦ f.mp ?_
     choose k e using l.exists_apply_eq_nsmul a (by simpa [P.isPrime.pow_mem_iff_mem] using!
       m ∘ .inr) j (fun g ↦ (x' (conjGal g)⁻¹, _)) ((hx.2.comp_continuous (by fun_prop)).prodMk hx.2)
       (by simp +contextual [mem_selmerModule_iff.1 hx, add_comm, by simpa [idOrConjInv] using

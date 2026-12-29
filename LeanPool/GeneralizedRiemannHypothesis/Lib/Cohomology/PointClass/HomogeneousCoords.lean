@@ -87,7 +87,8 @@ def IsNoetherNormalization (g : ι → L) := IsHomogSolution k (evalForms Λ g) 
 
 attribute [local instance 10] FractionRing.liftAlgebra ker_isPrime
 
-lemma exists_algHom_comp_eq_of_integral [IsAlgClosed L] (hf : φ.IsIntegral) (h : ker φ ≤ ker ψ) :
+lemma exists_algHom_comp_eq_of_integral [IsAlgClosed L] (hf : φ.IsIntegral) (h : ker (φ : A →+* C) ≤
+    ker (ψ : A →+* L)) :
   ∃ χ, .comp χ φ = ψ := by
   algebraize [φ.toRingHom, (kerLiftAlg ψ).toRingHom]
   choose q _ _ e using exists_ideal_over_prime_of_isIntegral _ ⊥ h
@@ -110,7 +111,8 @@ lemma exists_galois_hull [IsDomain A] [IsNoetherianRing A] [CharZero A] [IsInteg
       I · |>.tower_top⟩))).toIntermediateField
   let B := integralClosure A N
   have := isFractionRing_of_finite_extension A K N B
-  ⟨.of .., .ofEquiv _ (galRestrict A K N B).toEquiv, ⟨_, by tauto⟩, (⟨⟨_, subset_adjoin K _
+  ⟨.of .., .ofEquiv _ (galRestrict A K N B).toEquiv, { toRingHom := _, commutes' := by tauto },
+      (⟨⟨_, subset_adjoin K _
     ⟨·, rfl⟩⟩, .of_map (algebraMap_injective N L) (I _)⟩), isInvariant_of_isGalois' A K N B,
     finite_algebraMap.2 (finite A K N B), algebraMap_injective .., rfl⟩
 
@@ -121,7 +123,8 @@ lemma exists_isNoetherNormalization (h : g ≠ 0) : ∃ d Λ, evalForms Λ g 0 �
   IsNoetherNormalization (k := k) (d := d) Λ (u • g) := by
   have ⟨n, Λ, h₂⟩ : ∃ n, ∃ (Λ : _ → homogeneousSubmodule ι k 1), ∀ {K} [Field K] [Algebra k K] v,
     IsHomogSolution k g v → (∀ j, (Λ j).val.aeval v = (0 : K)) → v = 0 := ⟨_, (⟨_,
-    isHomogeneous_X _ <| (equivFin ι).2 ·⟩), by simp [(equivFin ι).forall_congr_left, funext_iff]⟩
+    isHomogeneous_X _ <| (equivFin ι).invFun ·⟩), by simp [(equivFin ι).forall_congr_left,
+                                                       funext_iff]⟩
   induction n with
   | zero => exact (h (h₂ g .refl nofun)).elim
   | succ n I =>
@@ -129,10 +132,11 @@ lemma exists_isNoetherNormalization (h : g ≠ 0) : ∃ d Λ, evalForms Λ g 0 �
       (by simpa [IsHomogSolution] using ·)
     · choose a _ using not_forall.1 (funext.mt (mul_ne_zero z (X_ne_zero 0)))
       refine I (fun i ↦ Λ i.succ - a i.succ • a⁻¹ 0 • Λ 0) fun x w H ↦ h₂ x w ?_
-      specialize w (c.aeval _ (Λ · |>.2)) ((comp_aeval_apply ..).trans h)
-      erw [comp_aeval_apply, (funext ?_ : (Λ · |>.1.aeval x) =
+      specialize w (c.aeval _ (Λ · |>.property)) ((comp_aeval_apply ..).trans h)
+      erw [comp_aeval_apply, (funext ?_ : (Λ · |>.val.aeval x) =
         (a⁻¹ 0 • evalForms Λ x 0) • algebraMap k _ ∘ a), aeval_smul_of_isHomogeneous c,
-        aeval_algebraMap_apply] at w <;> simp_all [forall_fin_succ, algebraMap_eq_smul_one]
+        aeval_algebraMap_apply] at w <;>
+        simp_all [forall_fin_succ, algebraMap_eq_smul_one, aeval_X_left_apply]
     use n, Λ, by simpa using H (isHomogeneous_X ..), fun u ↦ ⟨fun _ _ c ↦ H c ∘ by simp [
       u.smul_def, aeval_smul_of_isHomogeneous c], fun φ p v w e i ↦
       isIntegralElem_of_valuationSubring fun V W ↦ ?_⟩
@@ -165,7 +169,7 @@ lemma IsNoetherNormalization.exists_galois_closure (h : IsNoetherNormalization �
   have := not_exists.1 ht .X
   algebraize [(aeval (R := k) (evalForms Λ (t • φ ∘ g))).toRingHom]
   have := (faithfulSMul_iff_algebraMap_injective A Ω).2 (algebraicIndependent_iff.2 fun _ ↦
-    by simpa using! h.1.aeval_eq_zero_of_transcendental ht)
+    by simpa [aeval_X_left_apply] using! h.1.aeval_eq_zero_of_transcendental ht)
   choose B _ J x Γ Z hj e using exists_galois_hull (h.2 (aeval _) X _ (.smul φ t .refl) (by aesop))
   algebraize [(algebraMap A B).comp C]
   let j := J.restrictScalars k
@@ -173,14 +177,23 @@ lemma IsNoetherNormalization.exists_galois_closure (h : IsNoetherNormalization �
   let b (σ : Gal(B/A)) := σ.toAlgHom.restrictScalars k ∘ x
   have hb σ : IsHomogSolution k g (b σ) := .of_ker j _ (by aesop) (e ▸ .smul φ t .refl)
   have y σ : evalForms Λ (b σ) = toAlgHom k A B ∘ X := (evalForms_map ..).trans
-    (hj.comp_left (c ▸ e ▸ evalForms_map Λ j x) ▸ funext (σ.4 <| X ·))
+    (hj.comp_left (c ▸ e ▸ evalForms_map Λ j x) ▸ funext (σ.commutes <| X ·))
   have e : t • toAlgHom k (integralClosure L Ω) Ω ∘ (fun (σ, i) ↦ ⟨_, h.2 φ (evalForms Λ g) _ ((hb
     σ).smul j t⁻¹) (by erw [evalForms_smul, evalForms_map, y, c]; simp_all) i⟩) = j ∘ ↿b := by aesop
+  have specialization : (aeval (R := k) ↿b).toRingHom.comp
+      (aeval (R := k) fun i ↦ rename (Prod.mk (1 : Gal(B/A))) (Λ i).val).toRingHom =
+        algebraMap A B := by
+    refine ringHom_ext (fun r ↦ ?_) (by simpa [aeval_rename] using! congrFun (y 1))
+    simp only [AlgHom.toRingHom_eq_coe, RingHom.comp_apply, RingHom.coe_coe, algHom_C]
+    exact (aeval ↿b).commutes r
+  have integral : (aeval (R := k) ↿b).IsIntegral := .tower_top
+    (aeval (R := k) fun i ↦ rename (Prod.mk (1 : Gal(B/A))) (Λ i).val).toRingHom _
+    (specialization.symm.subst Z.to_isIntegral)
   refine ⟨.of _, .of .., ‹_›, _, b, (⟨hb ·, y _⟩), Z,
       .of_comp (funext J.commutes' ▸ algebraMap_injective
-    ..), fun φ ψ u E ↦ (exists_algHom_comp_eq_of_integral (aeval ↿b) _ (.tower_top (aeval (rename
-    (.mk 1) <| Λ ·)).toRingHom _ ((ringHom_ext (by aesop)
-    (by simpa [aeval_rename] using! congrFun (y 1))).symm.subst Z.to_isIntegral)) fun _ m ↦ (((e ▸
+    ..), fun φ ψ u E ↦ (exists_algHom_comp_eq_of_integral (aeval ↿b) (aeval (u • φ ∘ ↿b))
+      integral fun _ m ↦
+        RingHom.mem_ker.2 <| (((e ▸
     IsHomogSolution.refl.smul _ t).of_ker j 1 (by aesop)).smul φ u).aeval_eq_zero_of_transcendental
     ht.integralClosure (by erw [e, ← comp_aeval_apply, m, map_zero])).elim fun χ H ↦ ?_⟩
   have H σ : u • φ ∘ b σ = χ ∘ b σ := by ext; simpa using! congr($H (X (σ, _))).symm

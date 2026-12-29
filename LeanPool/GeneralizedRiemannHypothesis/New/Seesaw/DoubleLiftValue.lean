@@ -114,7 +114,7 @@ lemma ArrowPair.integral_constTermAtT_mul (D : ArrowPair X'' q Y Y' Y'') : ∃ z
         mem_unipotent, mul_assoc, GradeZeroPart.splitting, F, hz]
     fun_prop)
   have L r : Y.ratBessel.FixesLeft (F · r) := fun _ o ↦
-    (by simp [F, Q.2 _ o, ← constTermAtT_rat_mul ⟨_, o⟩ 1 ·])
+    (by simp [F, Q.rat_mul _ o, ← constTermAtT_rat_mul ⟨_, o⟩ 1 ·])
   have R g : Y'.ratBessel.FixesLeft (F g) := fun δ l r ↦ by
     simp [F, ← constTermAtT_rat_mul 1 ⟨_, l⟩ g r, ← constTermAtT_rat_mul ⟨_, l⟩ 1 r]
   simp_rw [fun r ↦

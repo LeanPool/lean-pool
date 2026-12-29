@@ -139,7 +139,8 @@ lemma UniversalFamily.isHolImmersionAt_datumPoint {P : Fin ν → _} {𝔪} p (h
   refine (fun H ↦ ⟨H, fun (_, _) hv ↦ ?_⟩) (HasGermAt.of_jointly_mono ((Over.map U.base.hom).map <|
     Limits.Pi.π _ ·) (fun e ↦ OverMorphism.ext
     (fibrePower_ext_iff.2 ⟨by simpa using congr($(e (.inr 0)).left ≫ U.family.A.hom), (congr($(e
-    ·).1))⟩)) (by rintro ⟨⟩ <;>
+    ·).left))⟩)) (by
+    rintro ⟨⟩ <;>
     simp only [map_obj_left, AnalyticFamily.ballPoint, ne_eq, Pi.add_apply, Function.comp_apply,
       map_map_left, pointOf_proj, tensorUnit_left, Sum.elim_inl, Sum.elim_inr] <;>
     apply (U.holomorphic f _ hp _).comp (g :=
@@ -267,7 +268,7 @@ lemma nonempty_universalFamily {E} [Field E] [CMBase E] {D M} {R :
       ⟨_, fun _ ↦ rfl, m z, by simpa using (x.thetaCoord_vector_ne_zero z <| by
       simpa [·, funext_iff] using hm z)⟩) (fun a ↦ ⟨_, by simpa using! e a, i a, by simp [*]⟩) R⟩, (
       G.elim x.exists_peak · |>.imp fun o H u _ w ↦
-      l.mem_open (LineBundle.opens ..).2 (landsIn_iff_mem.1 ((R ..).1.2 ?_)))⟩
+      l.mem_open (LineBundle.opens ..).is_open' (landsIn_iff_mem.1 ((R ..).1.2 ?_)))⟩
     have L i := by simpa [thetaShift, valuation_multiplier_mul_bicharacter]
       using congr(v ($(x.thetaShift_thetaCoord (frameTorsionClass_ratLift u.val) i) 0))
     simpa [v.mem_maximalIdeal_iff, e, le_mul_inv_iff₀, n, ← L, pos_iff_ne_zero] using!
@@ -278,7 +279,7 @@ lemma nonempty_universalFamily {E} [Field E] [CMBase E] {D M} {R :
       hd (IsPreimmersion.of_isLocalization M).instMonoScheme ?o ?hc A.1 A.2)))
   · have ⟨C, ⟨emb@⟨_, _, _⟩, hx⟩, K⟩ := Z id
     have hs {f} ⦃b⦄ n :
-      HolomorphicAt (C.point ⟨f, ·⟩ |>.1) b := have ⟨_, h, k⟩ := f.exists_analytic_thetaCoord n
+      HolomorphicAt (C.point ⟨f, ·⟩ |>.left) b := have ⟨_, h, k⟩ := f.exists_analytic_thetaCoord n
       .of_isHomogCoords emb (fun _ ↦ Finset.analyticAt_fun_prod _ fun ω _ ↦
         (h ..).comp₂ analyticAt_id (f.analyticAt _ n (toRealVectors (ratLift f.frame _))))
         (k.mono fun _ h ↦ .pi (w := (·)) (hx _ · |>.smul h))
