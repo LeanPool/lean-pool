@@ -1,0 +1,48 @@
+slug: elliptic-curve-modularity
+title: Modularity of elliptic curves over the rational numbers
+summary: >-
+  Proves that every elliptic curve over the rational numbers has a weight-two
+  cusp form for some congruence subgroup of level N whose coefficients come from
+  the local polynomials of the curve at every prime, including the primes of bad
+  reduction. The form is an eigenvector of the Fricke involution. The project
+  deduces the entire continuation of the Hasse-Weil L-function and the functional
+  equation of its completion.
+branch: number theory
+entry_module: LeanPool.EllipticCurveModularity
+authors:
+- OpenAI
+source:
+  title: On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q
+  url: https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/LT/Coda.lean
+  paper_url: https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf
+  github_repo: openai/math
+  commit: 25d68c071b4859f800ddbe07a3d51f37830104d2
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: The upstream OpenAI Math Release attributes the manuscripts and Lean formalizations to its models.
+main_declarations:
+- OAI.NumberTheory.RankCircuits.LT.modularity
+- OAI.NumberTheory.RankCircuits.completion_exists
+main_results:
+- declaration: OAI.NumberTheory.RankCircuits.LT.modularity
+  informal: >-
+    Every elliptic curve over the rational numbers has a weight-two cusp form of
+    some level N. At every prime the Euler factor built from the coefficients of
+    the form equals the local polynomial of the curve. The level is prime to the
+    good primes, and it is divisible exactly once by the primes of multiplicative
+    reduction. The Fricke involution sends the form to itself or its negative.
+- declaration: OAI.NumberTheory.RankCircuits.completion_exists
+  informal: >-
+    The Euler product of an elliptic curve over the rational numbers extends to an
+    entire function. Its product with a gamma factor and an exponential factor extends
+    to an entire function that satisfies a functional equation relating s and 2 - s.
+tags:
+- elliptic-curves
+- modular-forms
+- modularity-theorem
+- l-functions
+msc:
+- 11F11
+- 11G05
+- 11G40
