@@ -303,7 +303,7 @@ theorem card_passes (hd : SplitData D D₂ A B m x y)
       by_contra h'
       simp only [h', ite_false] at hc2
       split_ifs at hc2
-      all_goals omega
+      omega
     have hf₂ : f₂ ⊆ r := by
       by_contra h'
       simp only [h', ite_false] at hc2

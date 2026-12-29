@@ -208,6 +208,38 @@ theorem marchMap_free {π π' : List S} (hπ : π.Nodup) (hπ' : π'.Nodup)
     exact hac rfl
   exact ⟨hac, x₁, x₃, h₁, h₃, (GM04.isGrouping_iff.1 hδ.1).2 _ _ _ hne hadj hadj'⟩
 
+private theorem realization_of_outline_aux (X Y : Place χ) (σv : S → Set S) (σe ηe : Set S → Set S)
+    (hσ : IsSubInflationIn X.P.Γ X.L.M Y.P.Γ σv σe) (hηc : ∀ f ∈ X.L.M.edgeSet, ηe f = σe f)
+    (hlen : ∀ g ∈ X.L.M.edgeSet, (X.P.Γ.γ g).length = (Y.P.Γ.γ (σe g)).length)
+    (hdisj : ∀ {x v v' : S}, v ∈ X.L.M.vertexSet → v' ∈ X.L.M.vertexSet → x ∈ σv v → x ∈ σv v' → v =
+      v') (x y : S) (hne : x ≠ y) (v : S) (hv : v ∈ X.L.M.vertexSet) (hxv : x ∈ σv v)
+    (hyv : y ∈ σv v) (g : Set S) (hx : x ∈ tilde (ηe g)) (hy : y ∈ tilde (ηe g)) :
+    ∀ f ∈ X.L.M.edgeSet, x ∈ tilde (ηe f) → y ∈ tilde (ηe f) → ηe f ∈ Y.L.M.edgeSet → False := by
+  classical
+  intro g hg hx hy _
+  rw [hηc g hg] at hx hy
+  have hgE := hσ.edge_mem g hg
+  have hxm : x ∈ Y.P.Γ.γ (σe g) := by
+    have : x ∈ {v | v ∈ Y.P.Γ.γ (σe g)} := by rw [Y.P.Γ.γ_set _ hgE]; exact hx
+    exact this
+  have hym : y ∈ Y.P.Γ.γ (σe g) := by
+    have : y ∈ {v | v ∈ Y.P.Γ.γ (σe g)} := by rw [Y.P.Γ.γ_set _ hgE]; exact hy
+    exact this
+  obtain ⟨i, hi', rfl⟩ := List.mem_iff_getElem.1 hxm
+  obtain ⟨j, hj', rfl⟩ := List.mem_iff_getElem.1 hym
+  have hi : i < (X.P.Γ.γ g).length := by rw [hlen g hg]; exact hi'
+  have hj : j < (X.P.Γ.γ g).length := by rw [hlen g hg]; exact hj'
+  have hγ : ∀ {k} (hk : k < (X.P.Γ.γ g).length), (X.P.Γ.γ g)[k] ∈ X.L.M.vertexSet := by
+    intro k hk
+    refine RootedLocation.tilde_mem_M hg ?_
+    rw [← X.P.Γ.γ_set g hg.1]
+    exact List.getElem_mem hk
+  have h₁' := hdisj (hγ hi) hv (hσ.ends g hg i hi hi') hxv
+  have h₂' := hdisj (hγ hj) hv (hσ.ends g hg j hj hj') hyv
+  have hij : i = j := (List.Nodup.getElem_inj_iff (X.P.Γ.γ_nodup g hg.1)).1 (h₁'.trans h₂'.symm)
+  subst hij
+  exact hne rfl
+
 private theorem realization_of_outline {X Y : Place χ} {τ : Arm X.P.Γ → Arm Y.P.Γ}
     {hd : χ.IsDisjoint} {Ω' : Type*} [Preorder Ω'] {ι : ColourScheme.Colour hd ↪o Ω'}
     {new₂ : RootedHypergraph S (Set S) → Set S} {Q₁ Q₂ : Patchwork Ω' S (Set S)}
@@ -284,29 +316,7 @@ private theorem realization_of_outline {X Y : Place χ} {τ : Arm X.P.Γ → Arm
     rintro f hf x y hx hy hne ⟨v, hv, hxv, hyv⟩ ⟨g, hg, rfl⟩
     refine hE₁ (P := fun g ↦ x ∈ tilde (ηe g) → y ∈ tilde (ηe g) → ηe g ∈ Y.L.M.edgeSet → False)
       ?_ ?_ g hg hx hy hf
-    · intro g hg hx hy _
-      rw [hηc g hg] at hx hy
-      have hgE := hσ.edge_mem g hg
-      have hxm : x ∈ Y.P.Γ.γ (σe g) := by
-        have : x ∈ {v | v ∈ Y.P.Γ.γ (σe g)} := by rw [Y.P.Γ.γ_set _ hgE]; exact hx
-        exact this
-      have hym : y ∈ Y.P.Γ.γ (σe g) := by
-        have : y ∈ {v | v ∈ Y.P.Γ.γ (σe g)} := by rw [Y.P.Γ.γ_set _ hgE]; exact hy
-        exact this
-      obtain ⟨i, hi', rfl⟩ := List.mem_iff_getElem.1 hxm
-      obtain ⟨j, hj', rfl⟩ := List.mem_iff_getElem.1 hym
-      have hi : i < (X.P.Γ.γ g).length := by rw [hlen g hg]; exact hi'
-      have hj : j < (X.P.Γ.γ g).length := by rw [hlen g hg]; exact hj'
-      have hγ : ∀ {k} (hk : k < (X.P.Γ.γ g).length), (X.P.Γ.γ g)[k] ∈ X.L.M.vertexSet := by
-        intro k hk
-        refine RootedLocation.tilde_mem_M hg ?_
-        rw [← X.P.Γ.γ_set g hg.1]
-        exact List.getElem_mem hk
-      have h₁' := hdisj (hγ hi) hv (hσ.ends g hg i hi hi') hxv
-      have h₂' := hdisj (hγ hj) hv (hσ.ends g hg j hj hj') hyv
-      have hij : i = j := (List.Nodup.getElem_inj_iff (X.P.Γ.γ_nodup g hg.1)).1 (h₁'.trans h₂'.symm)
-      subst hij
-      exact hne rfl
+    · exact realization_of_outline_aux X Y σv σe ηe hσ hηc hlen hdisj x y hne v hv hxv hyv g hx hy
     · intro A hA _ _ h
       rw [hηn A hA] at h
       exact h₂.fresh _ ⟨_, hmem A hA, rfl⟩ h

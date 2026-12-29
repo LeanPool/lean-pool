@@ -266,7 +266,7 @@ theorem isCuttingFragment_of_cut (_hS : IsSurface S) (hY : IsSurface Y)
       refine isOpen_image_of_isCutMap hψ ?_ ?_
       · rintro _ ⟨x, hx, rfl⟩
         exact hoff fun h ↦ hx (hbdW.mpr h)
-      · exact hWo.isOpenMap_subtype_val _ (cuff_statement _ hsurf).1.isOpen_compl
+      · exact hWo.isOpenMap_subtypeVal _ (cuff_statement _ hsurf).1.isOpen_compl
     have hRcl : closure R ∩ (bd S ∪ K.U)ᶜ ⊆ R := by
       rintro w ⟨hw, hwZ⟩
       have himg : IsClosed (ψ '' connectedComponent y) :=

@@ -130,7 +130,7 @@ theorem exists_closedDisc_interior_superset [T2Space S]
   have hU₀_open : IsOpen U₀ := isOpen_lt (by fun_prop) continuous_const
   let V : Set S := Subtype.val '' (φ '' U₀)
   have hV_open : IsOpen V :=
-    hΛopen.isOpenMap_subtype_val _ (φ.isOpenMap U₀ hU₀_open)
+    hΛopen.isOpenMap_subtypeVal _ (φ.isOpenMap U₀ hU₀_open)
   have hZV : Z ⊆ V := by
     intro y hy
     have hyΛ : y ∈ Λ := hZΛ hy

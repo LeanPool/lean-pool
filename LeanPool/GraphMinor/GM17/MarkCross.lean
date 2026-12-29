@@ -272,6 +272,39 @@ theorem linked_of_alternating_ends {S : Type} [TopologicalSpace S] [T2Space S]
       (.inl ⟨hαQ b' hb'', hlb⟩) hcr
   exact linked_of_part hQdis hGdis hz hz'
 
+omit [TopologicalSpace S] in
+/-- Suppose no point of `I₁` is linked to a point of `I₂`, and every point of `Q` on `B` is on `I₁`
+or `I₂`. Then each set `e d` lies in `I₁` with the points linked to it, or in `I₂` with the others.
+-/
+private theorem subset_linked_or_subset_unlinked {G : Set (Set S)} {e : Set S → Set S}
+    {A B Q I₁ I₂ : Set S} (hQA : Q ⊆ A) (hGQ : ∀ d ∈ G, e d ⊆ Q)
+    (hnode : ∀ x ∈ Q, x ∉ B ∨ x ∈ I₁ ∨ x ∈ I₂)
+    (hnl : ∀ x ∈ I₁, ∀ y ∈ I₂, x ∈ A → y ∈ A → ¬ Linked G e x y) {d : Set S} (hd : d ∈ G) :
+    e d ⊆ {y ∈ Q \ B | ∃ w ∈ I₁ ∩ A, Linked G e w y} ∪ I₁ ∨
+      e d ⊆ (Q \ B) \ {y ∈ Q \ B | ∃ w ∈ I₁ ∩ A, Linked G e w y} ∪ I₂ := by
+  by_cases h : ∃ y ∈ e d, y ∈ {y ∈ Q \ B | ∃ w ∈ I₁ ∩ A, Linked G e w y} ∪ I₁
+  · left
+    obtain ⟨y, hy, hy'⟩ := h
+    have hw : ∃ w ∈ I₁ ∩ A, Linked G e w y := by
+      rcases hy' with hy' | hy'
+      · exact hy'.2
+      · exact ⟨y, ⟨hy', hQA (hGQ d hd hy)⟩, .refl _⟩
+    obtain ⟨w, hw, hl⟩ := hw
+    intro x hx
+    have hl' : Linked G e w x := hl.trans _ _ _ (.rel _ _ ⟨d, hd, hy, hx⟩)
+    rcases hnode x (hGQ d hd hx) with h9 | h9 | h9
+    · exact .inl ⟨⟨hGQ d hd hx, h9⟩, w, hw, hl'⟩
+    · exact .inr h9
+    · exact absurd hl' (hnl w hw.1 x h9 hw.2 (hQA (hGQ d hd hx)))
+  · right
+    push Not at h
+    intro x hx
+    have h9 := h x hx
+    rcases hnode x (hGQ d hd hx) with h10 | h10 | h10
+    · exact .inl ⟨⟨hGQ d hd hx, h10⟩, fun h11 => h9 (.inl h11)⟩
+    · exact absurd (.inr h10) h9
+    · exact .inr h10
+
 /-- The surface part of (7.3) of Graph Minors XVII, page 179. Among the marked nodes on the arc `I`
 we pick a place where marked meets unmarked,
 in a gap that no linked pair spans. Linked pairs do not cross because of the crossing theorem for a
@@ -341,9 +374,7 @@ theorem normalIArcDiscRegion_of_boundary
   have hαI : ∀ t, α t ∈ I := fun t => hr ▸ mem_range_self t
   have hTfin : (α ⁻¹' Γ.N).Finite := Γ.finite_N.preimage ha.2.injOn
   let T : Finset unitInterval := hTfin.toFinset
-  have hT : ∀ {t}, t ∈ T ↔ α t ∈ Γ.N := by
-    intro t
-    exact hTfin.mem_toFinset
+  have hT : ∀ {t}, t ∈ T ↔ α t ∈ Γ.N := hTfin.mem_toFinset
   have hPrel : ∀ u v, Linked G e u v → (P_mark u ↔ P_mark v) := by
     intro u v h
     induction h with
@@ -475,30 +506,8 @@ theorem normalIArcDiscRegion_of_boundary
       have h9 : (closure d ∩ bd S) \ {u, v} ⊆ I₁ := fun w hw =>
         (hW hw).resolve_right fun hw₂ => hmeet₂ ⟨w, hw, hw₂⟩
       exact htl.trans (closure_minimal h9 (hIcl _ _))
-  · intro d hd hdΔ hdb
-    have hdG : d ∈ G := ⟨hd, hdΔ, hdb⟩
-    by_cases h : ∃ y ∈ e d, y ∈ N₁ ∪ I₁
-    · left
-      obtain ⟨y, hy, hy'⟩ := h
-      have hw : ∃ w ∈ I₁ ∩ Γ.N, Linked G e w y := by
-        rcases hy' with hy' | hy'
-        · exact hy'.2
-        · exact ⟨y, ⟨hy', (hGQ d hdG hy).1⟩, .refl _⟩
-      obtain ⟨w, hw, hl⟩ := hw
-      intro x hx
-      have hl' : Linked G e w x := hl.trans _ _ _ (.rel _ _ ⟨d, hdG, hy, hx⟩)
-      rcases hnode x (hGQ d hdG hx) with h9 | h9 | h9
-      · exact .inl ⟨⟨hGQ d hdG hx, h9⟩, w, hw, hl'⟩
-      · exact .inr h9
-      · exact absurd hl' (hnl w hw.1 x h9 hw.2 (hGQ d hdG hx).1)
-    · right
-      push Not at h
-      intro x hx
-      have h9 := h x hx
-      rcases hnode x (hGQ d hdG hx) with h10 | h10 | h10
-      · exact .inl ⟨⟨hGQ d hdG hx, h10⟩, fun h11 => h9 (.inl h11)⟩
-      · exact absurd (.inr h10) h9
-      · exact .inr h10
+  · exact fun d hd hdΔ hdb => subset_linked_or_subset_unlinked inter_subset_left hGQ hnode hnl
+      ⟨hd, hdΔ, hdb⟩
 
 /-- The marked-region partition for the two-node normal arc statement in XVII (7.3). -/
 theorem normalIArcDiscRegion : NormalIArcDiscRegionStatement := by

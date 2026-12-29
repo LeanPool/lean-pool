@@ -233,6 +233,19 @@ private theorem ear_finish {D c L J J' : Set EuclideanPlane} {p q : EuclideanPla
         · exact disjoint_left.mp hcJ hx h
       · exact hn h
 
+private theorem exists_ear_disc_hcJ (D c : Set EuclideanPlane) (p q : EuclideanPlane)
+    (hcD : c ∩ D ⊆ {p, q}) (J J' : Set EuclideanPlane) (hJu : J ∪ J' = discBd D \ {p, q})
+    (hJ_ne : ∀ {y : EuclideanPlane}, y ∈ J → y ≠ p ∧ y ≠ q) : Disjoint c J := by
+  classical
+  rw [disjoint_left]
+  intro x hxc hxJ
+  have hxD : x ∈ D := by
+    have : x ∈ discBd D \ {p, q} := hJu ▸ Or.inl hxJ
+    exact Surface.discBd_subset _ this.1
+  rcases hcD ⟨hxc, hxD⟩ with h | h
+  · exact (hJ_ne hxJ).1 h
+  · exact (hJ_ne hxJ).2 h
+
 /-- A line with distinct ends on the boundary of a closed disc `D`, and otherwise outside `D`, cuts
 off a closed disc `L` from the complement of `D`. The two ends split the boundary of `D` into lines
 `A` and `A'`. The disc `L` is bounded by `A` and the line, it meets `D` exactly in `A`, and `D ∪ L`
@@ -365,15 +378,7 @@ theorem exists_ear_disc {D c : Set EuclideanPlane} {p q : EuclideanPlane} (hD : 
       intro y hy
       have : y ∈ discBd D \ {p, q} := hJu ▸ Or.inr hy
       exact ⟨fun h => this.2 (Or.inl h), fun h => this.2 (Or.inr h)⟩
-    have hcJ : Disjoint c J := by
-      rw [disjoint_left]
-      intro x hxc hxJ
-      have hxD : x ∈ D := by
-        have : x ∈ discBd D \ {p, q} := hJu ▸ Or.inl hxJ
-        exact Surface.discBd_subset _ this.1
-      rcases hcD ⟨hxc, hxD⟩ with h | h
-      · exact (hJ_ne hxJ).1 h
-      · exact (hJ_ne hxJ).2 h
+    have hcJ : Disjoint c J := exists_ear_disc_hcJ D c p q hcD J J' hJu hJ_ne
     have hbL : discBd L = (J ∪ {p, q}) ∪ c := by
       apply hι.injective.image_injective
       rw [← hLb, hΔab, ← image_union]

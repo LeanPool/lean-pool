@@ -217,7 +217,7 @@ theorem simpler_of_piece (hS : IsSurface S) (cap : IsCappedSurface S Shat) (hY :
     (fun u hu huo ↦ by
       have : (fun x : C ↦ ψ' x.val) '' u = ψ' '' (Subtype.val '' u) := by rw [image_image]
       rw [this]
-      refine isOpen_image_of_isCutMap hcut ?_ (hCo.isOpenMap_subtype_val _ huo)
+      refine isOpen_image_of_isCutMap hcut ?_ (hCo.isOpenMap_subtypeVal _ huo)
       rintro _ ⟨v, hv, rfl⟩
       exact hbdC (hu hv)) rfl
   set R := (fun x : C ↦ ψ' x.val) '' (bd C)ᶜ with hR
