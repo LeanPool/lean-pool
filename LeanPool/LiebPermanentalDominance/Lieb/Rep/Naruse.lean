@@ -114,7 +114,7 @@ theorem sum_mul_prod_inv_sub (T : Finset ι) (x : ι → ℝ) (hx : Set.InjOn x 
   rw [← h]
   by_cases h2 : #T = 2
   · simp [h2]
-  · rw [ite_eq_right h2, ite_eq_right (show ¬1 = #T - 1 by omega)]
+  · rw [ite_eq_right h2, ite_eq_right (show ¬#T - 1 = 1 by omega)]
 
 /-- For distinct reals `x_r`,
 `∑_r x_r ∏_{j ≠ r} (x_r - 1 - x_j) / (x_r - x_j) = ∑_r x_r - (#s choose 2)`. -/

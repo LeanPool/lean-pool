@@ -86,13 +86,13 @@ theorem youngSymmetrizer_coeff_one {n : ℕ} (p : Nat.Partition n) :
   · rw [Finset.sum_eq_single (1 : Equiv.Perm (Fin n))]
     · simp
     · intro σ _ hσ
-      simp [hσ]
+      simp [hσ.symm]
     · intro h
       exact (h h1P).elim
   · intro τ hτ hτ1
     refine Finset.sum_eq_zero fun σ hσ => ?_
     have hne : τ * σ ≠ 1 := fun h => hτ1 (hPQ τ hτ σ hσ h).1
-    simp [hne]
+    simp [hne.symm]
   · intro h
     exact (h h1Q).elim
 

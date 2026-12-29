@@ -44,7 +44,7 @@ private theorem fixed {p : ℕ} [hp : Fact p.Prime] {α : Type} [Finite α]
     {σ : Perm α} (h : σ ^ p = 1) (nd : ¬p ∣ Nat.card α) : ∃ x, σ x = x := by
   let := Fintype.ofFinite α
   by_contra! hmove
-  have H : σ.support = Finset.univ := by
+  have H : σ.supportFinset = Finset.univ := by
     ext x
     simp [hmove x]
   apply nd

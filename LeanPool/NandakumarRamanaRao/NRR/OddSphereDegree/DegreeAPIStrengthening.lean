@@ -129,10 +129,11 @@ degree is a unit of `ℤ`, i.e. `±1` (hence in particular odd). -/
 /-- For a self-homeomorphism `h`, `degree h * degree h⁻¹ = 1`. -/
 theorem degreeOfIso_homeomorph_mul_symm {n : ℕ} (e : SphereTopHomologyIso n)
     (h : Sphere n ≃ₜ Sphere n) :
-    degreeOfIso e (h : C(Sphere n, Sphere n)) * degreeOfIso e (h.symm : C(Sphere n, Sphere n))
+    degreeOfIso e (h : C(Sphere n, Sphere n)) *
+        degreeOfIso e (h.symm.toContinuousMap : C(Sphere n, Sphere n))
       = 1 := by
   rw [← degreeOfIso_comp]
-  rw [show ((h : C(Sphere n, Sphere n)).comp (h.symm : C(Sphere n, Sphere n)))
+  rw [show ((h : C(Sphere n, Sphere n)).comp (h.symm.toContinuousMap : C(Sphere n, Sphere n)))
         = ContinuousMap.id (Sphere n) from
       ContinuousMap.ext (fun x => h.apply_symm_apply x)]
   exact degreeOfIso_id e
