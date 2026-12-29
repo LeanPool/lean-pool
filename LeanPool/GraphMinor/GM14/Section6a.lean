@@ -88,7 +88,7 @@ theorem no_circuit_in_path [T2Space S] {P C : Drawing S} {u v : S}
   have hf_inj : Function.Injective f := by
     intro z₁ z₂ hz
     have h₁ := φ_L.symm.injective (Subtype.ext hz)
-    have h₂ : (φ_C z₁).val = (φ_C z₂).val := congrArg (·.1) h₁
+    have h₂ : (φ_C z₁).val = (φ_C z₂).val := congrArg (·.val) h₁
     exact φ_C.injective (Subtype.ext h₂)
   exact not_injective_circle_real hf_cont hf_inj
 

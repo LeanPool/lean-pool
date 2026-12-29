@@ -55,7 +55,7 @@ theorem exists_oph [Nonempty X] {f : X → Y} {s : Set X} {t : Set Y} (hs : IsOp
   refine ⟨OpenPartialHomeomorph.ofContinuousOpenRestrict E hf ?_ hs, hE, hEt, fun _ _ ↦ rfl⟩
   intro u hu
   have := ho (Subtype.val '' u)
-    (by rintro _ ⟨x, -, rfl⟩; exact x.property) (hs.isOpenMap_subtype_val _ hu)
+    (by rintro _ ⟨x, -, rfl⟩; exact x.property) (hs.isOpenMap_subtypeVal _ hu)
   rw [image_image] at this
   exact this
 

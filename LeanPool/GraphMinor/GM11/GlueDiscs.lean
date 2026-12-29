@@ -176,7 +176,7 @@ theorem continuous_collapse [T2Space S] {A : Set S} (hA : IsOpen A) :
   refine continuous_def.mpr fun V hV => ?_
   rw [OnePoint.isOpen_def] at hV
   obtain ⟨h₁, h₂⟩ := hV
-  have hop : IsOpen (Subtype.val '' ((↑) ⁻¹' V : Set A)) := hA.isOpenMap_subtype_val _ h₂
+  have hop : IsOpen (Subtype.val '' ((↑) ⁻¹' V : Set A)) := hA.isOpenMap_subtypeVal _ h₂
   by_cases hinf : ∞ ∈ V
   · have hcomp := h₁ hinf
     have : (collapse A ⁻¹' V)ᶜ = Subtype.val '' ((↑) ⁻¹' V : Set A)ᶜ := by

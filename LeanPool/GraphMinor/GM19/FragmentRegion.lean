@@ -211,7 +211,7 @@ theorem exists_fragment (hS : IsSurface S) (hY : IsSurface Y) (hψ : IsCutMap ψ
     have : (fun x : connectedComponent y ↦ ψ x.val) '' u = ψ '' (Subtype.val '' u) := by
       rw [image_image]
     rw [this]
-    refine isOpen_image_of_isCutMap hψ ?_ (hWo.isOpenMap_subtype_val _ huo)
+    refine isOpen_image_of_isCutMap hψ ?_ (hWo.isOpenMap_subtypeVal _ huo)
     rintro _ ⟨x, hx, rfl⟩
     exact hoff (hu hx)
   obtain ⟨e, hs, ht, -⟩ := GM19.exists_oph (cuff_statement _ hfrag.isSurface).1.isOpen_compl

@@ -1517,6 +1517,199 @@ private theorem cutSideGraph_shared_vertex
   exact ⟨c, hc, c₂, hc₂, hd, hd₂, hcV, hc₂V⟩
 
 open Classical in
+private theorem assembleCutSidePortrayal_p7 {α : Type u} {β : Type v} (G : Hypergraph α β)
+    (π : Portrayal G) (F : Set π.S) (I_keep : Set (Set π.S)) {S' : Type} [TopologicalSpace S']
+    (ι : π.S → S') (Γ' : Painting S') (hcut : IsCutSidePainting π.S π.Γ F I_keep S' ι Γ')
+    (β' : S' → Set α) (γ' : S' → α)
+    (hβ'_eq : ∀ n ∈ cutSideNodes π F I_keep, β' (ι n) = π.borderSet n)
+    (hβ'_empty : ∀ x ∉ ι '' cutSideNodes π F I_keep, β' x = ∅)
+    (hγ'_eq : ∀ (n : π.S), γ' (ι n) = π.nodeVertex n)
+    (hbp_F : ∀ n ∈ F ∩ (π.Γ.N ∩ bd π.S), ∀ (v : α), ¬(v ∈ π.borderSet n ∨ n ∈ π.domγ ∧ v =
+      π.nodeVertex n))
+    (hbp_sep_Θ : ∀ {Θ : Set π.S}, Θ ∈ cuffs π.S → ∀ {n₁ n₂ a b : π.S}, n₁ ∈ π.Γ.N ∩ Θ → n₂ ∈ π.Γ.N ∩
+      Θ → a ∈ F ∩ (π.Γ.N ∩ Θ) → b ∈ F ∩ (π.Γ.N ∩ Θ) → GM19.InOrderOn Θ n₁ a n₂ b → ∀ (v : α), v ∈
+      π.borderSet n₁ ∨ n₁ ∈ π.domγ ∧ v = π.nodeVertex n₁ → v ∈ π.borderSet n₂ ∨ n₂ ∈ π.domγ ∧ v =
+      π.nodeVertex n₂ → False)
+    (hbp_same_cuff : ∀ {n₁ n₂ : π.S} {Θ : Set π.S}, Θ ∈ cuffs π.S → n₁ ∈ π.Γ.N ∩ Θ → n₂ ∈ π.Γ.N → ∀
+      (v : α), v ∈ π.borderSet n₁ ∨ n₁ ∈ π.domγ ∧ v = π.nodeVertex n₁ → n₂ ∈ bd π.S ∧ v ∈
+      π.borderSet n₂ ∨ n₂ ∈ π.domγ ∧ v = π.nodeVertex n₂ → n₂ ∈ Θ) :
+    ∀ Θ ∈ cuffs S', ∀ n₁ ∈ Γ'.N ∩ Θ, ∀ n₂ ∈ Γ'.N ∩ Θ, ∀ n₃ ∈ Γ'.N ∩ Θ, ∀ n₄ ∈ Γ'.N ∩ Θ,
+      GM19.InOrderOn Θ n₁ n₂ n₃ n₄ → ∀ (v : α), v ∈ β' n₁ ∨ n₁ ∈ ι '' (cutSideNodes π F I_keep ∩
+      π.domγ) ∧ v = γ' n₁ → v ∈ β' n₃ ∨ n₃ ∈ ι '' (cutSideNodes π F I_keep ∩ π.domγ) ∧ v = γ' n₃ →
+      (v ∈ β' n₂ ∨ n₂ ∈ ι '' (cutSideNodes π F I_keep ∩ π.domγ) ∧ v = γ' n₂) ∨ v ∈ β' n₄ ∨ n₄ ∈ ι ''
+      (cutSideNodes π F I_keep ∩ π.domγ) ∧ v = γ' n₄ := by
+  intro Φ hΦ x₁ hx₁ x₂ hx₂ x₃ hx₃ x₄ hx₄ hord v hv₁ hv₃
+  have hx₁N₁ : ∃ n₁ ∈ cutSideNodes π F I_keep, x₁ = ι n₁ ∧
+      (v ∈ π.borderSet n₁ ∨ (n₁ ∈ π.domγ ∧ v = π.nodeVertex n₁)) := by
+    by_cases h : x₁ ∈ ι '' (cutSideNodes π F I_keep)
+    · obtain ⟨n₁, hn₁, rfl⟩ := h
+      rw [hβ'_eq n₁ hn₁, hγ'_eq n₁, hcut.inj.mem_set_image] at hv₁
+      exact ⟨n₁, hn₁, rfl, hv₁.imp_right fun ⟨⟨_, hn₁γ⟩, hEq⟩ => ⟨hn₁γ, hEq⟩⟩
+    · rw [hβ'_empty x₁ h] at hv₁
+      rcases hv₁ with hv₁ | ⟨⟨n₁, ⟨hn₁, _⟩, rfl⟩, _⟩
+      · exact hv₁.elim
+      · exact (h ⟨n₁, hn₁, rfl⟩).elim
+  have hx₃N₁ : ∃ n₃ ∈ cutSideNodes π F I_keep, x₃ = ι n₃ ∧
+      (v ∈ π.borderSet n₃ ∨ (n₃ ∈ π.domγ ∧ v = π.nodeVertex n₃)) := by
+    by_cases h : x₃ ∈ ι '' (cutSideNodes π F I_keep)
+    · obtain ⟨n₃, hn₃, rfl⟩ := h
+      rw [hβ'_eq n₃ hn₃, hγ'_eq n₃, hcut.inj.mem_set_image] at hv₃
+      exact ⟨n₃, hn₃, rfl, hv₃.imp_right fun ⟨⟨_, hn₃γ⟩, hEq⟩ => ⟨hn₃γ, hEq⟩⟩
+    · rw [hβ'_empty x₃ h] at hv₃
+      rcases hv₃ with hv₃ | ⟨⟨n₃, ⟨hn₃, _⟩, rfl⟩, _⟩
+      · exact hv₃.elim
+      · exact (h ⟨n₃, hn₃, rfl⟩).elim
+  obtain ⟨n₁, hn₁, hx₁_eq, hvn₁⟩ := hx₁N₁
+  obtain ⟨n₃, hn₃, hx₃_eq, hvn₃⟩ := hx₃N₁
+  have hΦ_bd : Φ ⊆ bd S' := by
+    rcases hΦ with ⟨z₀, _, rfl⟩
+    exact connectedComponentIn_subset (bd S') z₀
+  have hn₁_bd : n₁ ∈ bd π.S := (hcut.bd_node_iff n₁ hn₁).mp (hx₁_eq ▸ hΦ_bd hx₁.2)
+  have hn₃_bd : n₃ ∈ bd π.S := (hcut.bd_node_iff n₃ hn₃).mp (hx₃_eq ▸ hΦ_bd hx₃.2)
+  obtain ⟨Θ, hΘ, hn₁Θ⟩ := exists_cuff_of_mem_bd hn₁_bd
+  have hn₃Θ : n₃ ∈ Θ :=
+    hbp_same_cuff hΘ ⟨hn₁.1.1, hn₁Θ⟩ hn₃.1.1 v hvn₁
+      (hvn₃.imp_left fun h => ⟨hn₃_bd, h⟩)
+  rcases hcut.cuff_order Φ hΦ x₁ hx₁ x₂ hx₂ x₃ hx₃ x₄ hx₄ hord
+      n₁ hn₁ hx₁_eq n₃ hn₃ hx₃_eq Θ hΘ hn₁Θ hn₃Θ with
+    ⟨a, ha, b, hb, hordΘ⟩ |
+    ⟨n₂, ⟨hn₂N₁, hn₂Θ⟩, hx₂_eq, b, hb, hordΘ⟩ |
+    ⟨n₄, ⟨hn₄N₁, hn₄Θ⟩, hx₄_eq, a, ha, hordΘ⟩
+  · exact (hbp_sep_Θ hΘ ⟨hn₁.1.1, hn₁Θ⟩ ⟨hn₃.1.1, hn₃Θ⟩ ha hb hordΘ v hvn₁ hvn₃).elim
+  · have hb_mem : b ∈ π.Γ.N ∩ Θ := by
+      rcases hb with hbF | ⟨⟨hbN₁, hbΘ⟩, _⟩
+      · exact hbF.2
+      · exact ⟨hbN₁.1.1, hbΘ⟩
+    rcases π.p7 Θ hΘ n₁ ⟨hn₁.1.1, hn₁Θ⟩ n₂ ⟨hn₂N₁.1.1, hn₂Θ⟩ n₃ ⟨hn₃.1.1, hn₃Θ⟩
+        b hb_mem hordΘ v hvn₁ hvn₃ with hvn₂ | hvnb
+    · left
+      rw [hx₂_eq, hβ'_eq n₂ hn₂N₁, hγ'_eq n₂, hcut.inj.mem_set_image]
+      exact hvn₂.imp_right fun ⟨hn₂γ, hEq⟩ => ⟨⟨hn₂N₁, hn₂γ⟩, hEq⟩
+    · rcases hb with hbF | ⟨⟨hbN₁, _⟩, hx₄_eq⟩
+      · have hΘ_bd : Θ ⊆ bd π.S := by
+          rcases hΘ with ⟨z₀, _, rfl⟩
+          exact connectedComponentIn_subset (bd π.S) z₀
+        exact (hbp_F b ⟨hbF.1, hbF.2.1, hΘ_bd hbF.2.2⟩ v hvnb).elim
+      · right
+        rw [hx₄_eq, hβ'_eq b hbN₁, hγ'_eq b, hcut.inj.mem_set_image]
+        exact hvnb.imp_right fun ⟨hbγ, hEq⟩ => ⟨⟨hbN₁, hbγ⟩, hEq⟩
+  · have ha_mem : a ∈ π.Γ.N ∩ Θ := by
+      rcases ha with haF | ⟨⟨haN₁, haΘ⟩, _⟩
+      · exact haF.2
+      · exact ⟨haN₁.1.1, haΘ⟩
+    rcases π.p7 Θ hΘ n₁ ⟨hn₁.1.1, hn₁Θ⟩ a ha_mem n₃ ⟨hn₃.1.1, hn₃Θ⟩
+        n₄ ⟨hn₄N₁.1.1, hn₄Θ⟩ hordΘ v hvn₁ hvn₃ with hvna | hvn₄
+    · rcases ha with haF | ⟨⟨haN₁, _⟩, hx₂_eq⟩
+      · have hΘ_bd : Θ ⊆ bd π.S := by
+          rcases hΘ with ⟨z₀, _, rfl⟩
+          exact connectedComponentIn_subset (bd π.S) z₀
+        exact (hbp_F a ⟨haF.1, haF.2.1, hΘ_bd haF.2.2⟩ v hvna).elim
+      · left
+        rw [hx₂_eq, hβ'_eq a haN₁, hγ'_eq a, hcut.inj.mem_set_image]
+        exact hvna.imp_right fun ⟨haγ, hEq⟩ => ⟨⟨haN₁, haγ⟩, hEq⟩
+    · right
+      rw [hx₄_eq, hβ'_eq n₄ hn₄N₁, hγ'_eq n₄, hcut.inj.mem_set_image]
+      exact hvn₄.imp_right fun ⟨hn₄γ, hEq⟩ => ⟨⟨hn₄N₁, hn₄γ⟩, hEq⟩
+
+open Classical in
+private theorem assembleCutSidePortrayal_p1_disjoint {α : Type u} {β : Type v} (G : Hypergraph α β)
+    (π : Portrayal G) (I_keep I_absorb : Set (Set π.S)) {S' : Type} [TopologicalSpace S']
+    (ι : π.S → S') (Γ' : Painting S') (hI_keep : I_keep ⊆ π.Γ.C)
+    (hI_absorb : I_absorb = π.Γ.C \ I_keep) (baseGraph : Set S' → Hypergraph α β) (d₀ : Set S')
+    (hbase_eq : ∀ c ∈ I_keep, baseGraph (ι '' c) = π.cellGraph c)
+    (hbase_bot : ∀ d ∉ (fun c ↦ ι '' c) '' I_keep, baseGraph d = π.cellsUnion ∅) :
+    ∀ c ∈ Γ'.C, ∀ c' ∈ Γ'.C, c ≠ c' → Disjoint (cutSideGraph π I_absorb baseGraph d₀ c).edgeSet
+      (cutSideGraph π I_absorb baseGraph d₀ c').edgeSet := by
+  have hbase_disj_abs : ∀ d, Disjoint (baseGraph d).edgeSet (π.cellsUnion I_absorb).edgeSet := by
+    intro d
+    by_cases hd : ∃ c ∈ I_keep, d = ι '' c
+    · obtain ⟨c, hc, rfl⟩ := hd
+      rw [hbase_eq c hc, disjoint_left]
+      intro e hec he_abs
+      rw [Portrayal.cellsUnion, mem_iUnion₂] at he_abs
+      obtain ⟨c₂, ⟨hc₂, hc₂C⟩, hec₂⟩ := he_abs
+      have hne : c ≠ c₂ := by
+        rintro rfl
+        rw [hI_absorb] at hc₂
+        exact hc₂.2 hc
+      exact (π.p1_disjoint c (hI_keep hc) c₂ hc₂C hne).le_bot ⟨hec, hec₂⟩
+    · rw [hbase_bot d (fun ⟨c, hc, hEq⟩ => hd ⟨c, hc, hEq.symm⟩),
+        π.cellsUnion_empty_edgeSet]
+      exact Set.empty_disjoint _
+  have hbase_disj : ∀ d₁ d₂, d₁ ≠ d₂ → Disjoint (baseGraph d₁).edgeSet (baseGraph d₂).edgeSet
+    := by
+    intro d₁ d₂ hne
+    by_cases hd₁ : ∃ c₁ ∈ I_keep, d₁ = ι '' c₁
+    · by_cases hd₂ : ∃ c₂ ∈ I_keep, d₂ = ι '' c₂
+      · obtain ⟨c₁, hc₁, rfl⟩ := hd₁
+        obtain ⟨c₂, hc₂, rfl⟩ := hd₂
+        rw [hbase_eq c₁ hc₁, hbase_eq c₂ hc₂]
+        exact π.p1_disjoint c₁ (hI_keep hc₁) c₂ (hI_keep hc₂)
+          (fun h => hne (congrArg _ h))
+      · rw [hbase_bot d₂ (fun ⟨c, hc, hEq⟩ => hd₂ ⟨c, hc, hEq.symm⟩),
+          π.cellsUnion_empty_edgeSet]
+        exact Set.disjoint_empty _
+    · rw [hbase_bot d₁ (fun ⟨c, hc, hEq⟩ => hd₁ ⟨c, hc, hEq.symm⟩),
+        π.cellsUnion_empty_edgeSet]
+      exact Set.empty_disjoint _
+  intro d₁ _ d₂ _ hne
+  dsimp [cutSideGraph]
+  by_cases hd₁ : d₁ = d₀
+  · have hd₂ : d₂ ≠ d₀ := fun h => hne (hd₁.trans h.symm)
+    rw [ite_eq_left hd₁, ite_eq_right hd₂, union_edgeSet]
+    exact (hbase_disj d₁ d₂ hne).union_left (hbase_disj_abs d₂).symm
+  · rw [ite_eq_right hd₁]
+    split_ifs with hd₂
+    · rw [union_edgeSet]
+      exact (hbase_disj d₁ d₂ hne).union_right (hbase_disj_abs d₁)
+    · exact hbase_disj d₁ d₂ hne
+
+open Classical in
+private theorem assembleCutSidePortrayal_p4_disjoint {α : Type u} {β : Type v} (G : Hypergraph α β)
+    (π : Portrayal G) (F : Set π.S) (I_keep : Set (Set π.S)) {S' : Type} [TopologicalSpace S']
+    (ι : π.S → S') (Γ' : Painting S') (hcut : IsCutSidePainting π.S π.Γ F I_keep S' ι Γ')
+    (β' : S' → Set α) (hβ'_eq : ∀ n ∈ cutSideNodes π F I_keep, β' (ι n) = π.borderSet n)
+    (hβ'_empty : ∀ x ∉ ι '' cutSideNodes π F I_keep, β' x = ∅)
+    (hbp_sep_Θ : ∀ {Θ : Set π.S}, Θ ∈ cuffs π.S → ∀ {n₁ n₂ a b : π.S}, n₁ ∈ π.Γ.N ∩ Θ → n₂ ∈ π.Γ.N ∩
+      Θ → a ∈ F ∩ (π.Γ.N ∩ Θ) → b ∈ F ∩ (π.Γ.N ∩ Θ) → GM19.InOrderOn Θ n₁ a n₂ b → ∀ (v : α), v ∈
+      π.borderSet n₁ ∨ n₁ ∈ π.domγ ∧ v = π.nodeVertex n₁ → v ∈ π.borderSet n₂ ∨ n₂ ∈ π.domγ ∧ v =
+      π.nodeVertex n₂ → False)
+    (hbp_same_cuff : ∀ {n₁ n₂ : π.S} {Θ : Set π.S}, Θ ∈ cuffs π.S → n₁ ∈ π.Γ.N ∩ Θ → n₂ ∈ π.Γ.N → ∀
+      (v : α), v ∈ π.borderSet n₁ ∨ n₁ ∈ π.domγ ∧ v = π.nodeVertex n₁ → n₂ ∈ bd π.S ∧ v ∈
+      π.borderSet n₂ ∨ n₂ ∈ π.domγ ∧ v = π.nodeVertex n₂ → n₂ ∈ Θ) :
+    ∀ Θ₁ ∈ cuffs S', ∀ Θ₂ ∈ cuffs S', Θ₁ ≠ Θ₂ → ∀ n₁ ∈ Γ'.N ∩ Θ₁, ∀ n₂ ∈ Γ'.N ∩ Θ₂, Disjoint (β' n₁)
+      (β' n₂) := by
+  intro Φ₁ hΦ₁ Φ₂ hΦ₂ hne x₁ hx₁ x₂ hx₂
+  by_cases hx₁N₁ : x₁ ∈ ι '' (cutSideNodes π F I_keep)
+  · by_cases hx₂N₁ : x₂ ∈ ι '' (cutSideNodes π F I_keep)
+    · obtain ⟨n₁, hn₁, rfl⟩ := hx₁N₁
+      obtain ⟨n₂, hn₂, rfl⟩ := hx₂N₁
+      rw [hβ'_eq n₁ hn₁, hβ'_eq n₂ hn₂]
+      have hx₂_not_Φ₁ : ι n₂ ∉ Φ₁ := by
+        intro hmem
+        have hEq : Φ₁ = Φ₂ := by
+          rcases hΦ₁ with ⟨z₁, _, rfl⟩
+          rcases hΦ₂ with ⟨z₂, _, rfl⟩
+          exact (connectedComponentIn_eq hmem).trans (connectedComponentIn_eq hx₂.2).symm
+        exact hne hEq
+      obtain ⟨Θ, hΘ, hn₁Θ, hn₂_cases⟩ := hcut.cuff_sep Φ₁ hΦ₁ n₁ hn₁ hx₁.2 n₂ hn₂ hx₂_not_Φ₁
+      have hΦ₂_bd : Φ₂ ⊆ bd S' := by
+        rcases hΦ₂ with ⟨z₂, _, rfl⟩
+        exact connectedComponentIn_subset (bd S') z₂
+      have hn₂_bd : n₂ ∈ bd π.S := (hcut.bd_node_iff n₂ hn₂).mp (hΦ₂_bd hx₂.2)
+      rw [disjoint_left]
+      intro v hv₁ hv₂
+      rcases hn₂_cases with hn₂_not_Θ | ⟨hn₂Θ, a, ha, b, hb, hord⟩
+      · exact hn₂_not_Θ (hbp_same_cuff hΘ ⟨hn₁.1.1, hn₁Θ⟩ hn₂.1.1 v
+          (Or.inl hv₁) (Or.inl ⟨hn₂_bd, hv₂⟩))
+      · exact hbp_sep_Θ hΘ ⟨hn₁.1.1, hn₁Θ⟩ ⟨hn₂.1.1, hn₂Θ⟩ ha hb hord v
+          (Or.inl hv₁) (Or.inl hv₂)
+    · rw [hβ'_empty x₂ hx₂N₁]
+      exact Set.disjoint_empty _
+  · rw [hβ'_empty x₁ hx₁N₁]
+    exact Set.empty_disjoint _
+
+open Classical in
 private noncomputable def assembleCutSidePortrayal
     {α : Type u} {β : Type v} {G : Hypergraph α β}
     (π : Portrayal G) {F : Set π.S} {I_keep I_absorb : Set (Set π.S)}
@@ -1607,50 +1800,9 @@ private noncomputable def assembleCutSidePortrayal
       dsimp [cutSideGraph]
       rw [ite_eq_left rfl]
       exact Or.inr ((π.cellGraph_le_cellsUnion hc_abs hc).edgeSet_subset hec)
-  p1_disjoint := by
-    have hbase_disj_abs : ∀ d, Disjoint (baseGraph d).edgeSet (π.cellsUnion I_absorb).edgeSet := by
-      intro d
-      by_cases hd : ∃ c ∈ I_keep, d = ι '' c
-      · obtain ⟨c, hc, rfl⟩ := hd
-        rw [hbase_eq c hc, disjoint_left]
-        intro e hec he_abs
-        rw [Portrayal.cellsUnion, mem_iUnion₂] at he_abs
-        obtain ⟨c₂, ⟨hc₂, hc₂C⟩, hec₂⟩ := he_abs
-        have hne : c ≠ c₂ := by
-          rintro rfl
-          rw [hI_absorb] at hc₂
-          exact hc₂.2 hc
-        exact (π.p1_disjoint c (hI_keep hc) c₂ hc₂C hne).le_bot ⟨hec, hec₂⟩
-      · rw [hbase_bot d (fun ⟨c, hc, hEq⟩ => hd ⟨c, hc, hEq.symm⟩),
-          π.cellsUnion_empty_edgeSet]
-        exact Set.empty_disjoint _
-    have hbase_disj : ∀ d₁ d₂, d₁ ≠ d₂ → Disjoint (baseGraph d₁).edgeSet (baseGraph d₂).edgeSet
-      := by
-      intro d₁ d₂ hne
-      by_cases hd₁ : ∃ c₁ ∈ I_keep, d₁ = ι '' c₁
-      · by_cases hd₂ : ∃ c₂ ∈ I_keep, d₂ = ι '' c₂
-        · obtain ⟨c₁, hc₁, rfl⟩ := hd₁
-          obtain ⟨c₂, hc₂, rfl⟩ := hd₂
-          rw [hbase_eq c₁ hc₁, hbase_eq c₂ hc₂]
-          exact π.p1_disjoint c₁ (hI_keep hc₁) c₂ (hI_keep hc₂)
-            (fun h => hne (congrArg _ h))
-        · rw [hbase_bot d₂ (fun ⟨c, hc, hEq⟩ => hd₂ ⟨c, hc, hEq.symm⟩),
-            π.cellsUnion_empty_edgeSet]
-          exact Set.disjoint_empty _
-      · rw [hbase_bot d₁ (fun ⟨c, hc, hEq⟩ => hd₁ ⟨c, hc, hEq.symm⟩),
-          π.cellsUnion_empty_edgeSet]
-        exact Set.empty_disjoint _
-    intro d₁ _ d₂ _ hne
-    dsimp [cutSideGraph]
-    by_cases hd₁ : d₁ = d₀
-    · have hd₂ : d₂ ≠ d₀ := fun h => hne (hd₁.trans h.symm)
-      rw [ite_eq_left hd₁, ite_eq_right hd₂, union_edgeSet]
-      exact (hbase_disj d₁ d₂ hne).union_left (hbase_disj_abs d₂).symm
-    · rw [ite_eq_right hd₁]
-      split_ifs with hd₂
-      · rw [union_edgeSet]
-        exact (hbase_disj d₁ d₂ hne).union_right (hbase_disj_abs d₁)
-      · exact hbase_disj d₁ d₂ hne
+  p1_disjoint :=
+    assembleCutSidePortrayal_p1_disjoint G π I_keep I_absorb ι Γ' hI_keep hI_absorb baseGraph d₀
+      hbase_eq hbase_bot
   p2 := by
     rintro d hd _ ⟨hx_tilde, ⟨n, ⟨hnN₁, hnγ⟩, rfl⟩⟩
     have hd_mem : d ∈ (fun c => ι '' c) '' I_keep := by
@@ -1680,36 +1832,9 @@ private noncomputable def assembleCutSidePortrayal
       exact π.p3_subset c (hI_keep hc) ((hcut.bd_cell_iff c hc).mp hdbd) n hx_tilde
     · rw [hβ'_empty x hxN₁]
       exact empty_subset _
-  p4_disjoint := by
-    intro Φ₁ hΦ₁ Φ₂ hΦ₂ hne x₁ hx₁ x₂ hx₂
-    by_cases hx₁N₁ : x₁ ∈ ι '' (cutSideNodes π F I_keep)
-    · by_cases hx₂N₁ : x₂ ∈ ι '' (cutSideNodes π F I_keep)
-      · obtain ⟨n₁, hn₁, rfl⟩ := hx₁N₁
-        obtain ⟨n₂, hn₂, rfl⟩ := hx₂N₁
-        rw [hβ'_eq n₁ hn₁, hβ'_eq n₂ hn₂]
-        have hx₂_not_Φ₁ : ι n₂ ∉ Φ₁ := by
-          intro hmem
-          have hEq : Φ₁ = Φ₂ := by
-            rcases hΦ₁ with ⟨z₁, _, rfl⟩
-            rcases hΦ₂ with ⟨z₂, _, rfl⟩
-            exact (connectedComponentIn_eq hmem).trans (connectedComponentIn_eq hx₂.2).symm
-          exact hne hEq
-        obtain ⟨Θ, hΘ, hn₁Θ, hn₂_cases⟩ := hcut.cuff_sep Φ₁ hΦ₁ n₁ hn₁ hx₁.2 n₂ hn₂ hx₂_not_Φ₁
-        have hΦ₂_bd : Φ₂ ⊆ bd S' := by
-          rcases hΦ₂ with ⟨z₂, _, rfl⟩
-          exact connectedComponentIn_subset (bd S') z₂
-        have hn₂_bd : n₂ ∈ bd π.S := (hcut.bd_node_iff n₂ hn₂).mp (hΦ₂_bd hx₂.2)
-        rw [disjoint_left]
-        intro v hv₁ hv₂
-        rcases hn₂_cases with hn₂_not_Θ | ⟨hn₂Θ, a, ha, b, hb, hord⟩
-        · exact hn₂_not_Θ (hbp_same_cuff hΘ ⟨hn₁.1.1, hn₁Θ⟩ hn₂.1.1 v
-            (Or.inl hv₁) (Or.inl ⟨hn₂_bd, hv₂⟩))
-        · exact hbp_sep_Θ hΘ ⟨hn₁.1.1, hn₁Θ⟩ ⟨hn₂.1.1, hn₂Θ⟩ ha hb hord v
-            (Or.inl hv₁) (Or.inl hv₂)
-      · rw [hβ'_empty x₂ hx₂N₁]
-        exact Set.disjoint_empty _
-    · rw [hβ'_empty x₁ hx₁N₁]
-      exact Set.empty_disjoint _
+  p4_disjoint :=
+    assembleCutSidePortrayal_p4_disjoint G π F I_keep ι Γ' hcut β' hβ'_eq hβ'_empty hbp_sep_Θ
+      hbp_same_cuff
   p4_notMem := by
     rintro Φ hΦ x₁ hx₁ _ ⟨n₂, ⟨hn₂, hn₂γ⟩, rfl⟩ hx₂_not_Φ hv₁
     by_cases hx₁N₁ : x₁ ∈ ι '' (cutSideNodes π F I_keep)
@@ -1754,79 +1879,9 @@ private noncomputable def assembleCutSidePortrayal
     rcases hvn with hvn | ⟨hnγ, rfl⟩
     · exact Or.inl hvn
     · exact Or.inr ⟨⟨hnN₁, hnγ⟩, rfl⟩
-  p7 := by
-    intro Φ hΦ x₁ hx₁ x₂ hx₂ x₃ hx₃ x₄ hx₄ hord v hv₁ hv₃
-    have hx₁N₁ : ∃ n₁ ∈ cutSideNodes π F I_keep, x₁ = ι n₁ ∧
-        (v ∈ π.borderSet n₁ ∨ (n₁ ∈ π.domγ ∧ v = π.nodeVertex n₁)) := by
-      by_cases h : x₁ ∈ ι '' (cutSideNodes π F I_keep)
-      · obtain ⟨n₁, hn₁, rfl⟩ := h
-        rw [hβ'_eq n₁ hn₁, hγ'_eq n₁, hcut.inj.mem_set_image] at hv₁
-        exact ⟨n₁, hn₁, rfl, hv₁.imp_right fun ⟨⟨_, hn₁γ⟩, hEq⟩ => ⟨hn₁γ, hEq⟩⟩
-      · rw [hβ'_empty x₁ h] at hv₁
-        rcases hv₁ with hv₁ | ⟨⟨n₁, ⟨hn₁, _⟩, rfl⟩, _⟩
-        · exact hv₁.elim
-        · exact (h ⟨n₁, hn₁, rfl⟩).elim
-    have hx₃N₁ : ∃ n₃ ∈ cutSideNodes π F I_keep, x₃ = ι n₃ ∧
-        (v ∈ π.borderSet n₃ ∨ (n₃ ∈ π.domγ ∧ v = π.nodeVertex n₃)) := by
-      by_cases h : x₃ ∈ ι '' (cutSideNodes π F I_keep)
-      · obtain ⟨n₃, hn₃, rfl⟩ := h
-        rw [hβ'_eq n₃ hn₃, hγ'_eq n₃, hcut.inj.mem_set_image] at hv₃
-        exact ⟨n₃, hn₃, rfl, hv₃.imp_right fun ⟨⟨_, hn₃γ⟩, hEq⟩ => ⟨hn₃γ, hEq⟩⟩
-      · rw [hβ'_empty x₃ h] at hv₃
-        rcases hv₃ with hv₃ | ⟨⟨n₃, ⟨hn₃, _⟩, rfl⟩, _⟩
-        · exact hv₃.elim
-        · exact (h ⟨n₃, hn₃, rfl⟩).elim
-    obtain ⟨n₁, hn₁, hx₁_eq, hvn₁⟩ := hx₁N₁
-    obtain ⟨n₃, hn₃, hx₃_eq, hvn₃⟩ := hx₃N₁
-    have hΦ_bd : Φ ⊆ bd S' := by
-      rcases hΦ with ⟨z₀, _, rfl⟩
-      exact connectedComponentIn_subset (bd S') z₀
-    have hn₁_bd : n₁ ∈ bd π.S := (hcut.bd_node_iff n₁ hn₁).mp (hx₁_eq ▸ hΦ_bd hx₁.2)
-    have hn₃_bd : n₃ ∈ bd π.S := (hcut.bd_node_iff n₃ hn₃).mp (hx₃_eq ▸ hΦ_bd hx₃.2)
-    obtain ⟨Θ, hΘ, hn₁Θ⟩ := exists_cuff_of_mem_bd hn₁_bd
-    have hn₃Θ : n₃ ∈ Θ :=
-      hbp_same_cuff hΘ ⟨hn₁.1.1, hn₁Θ⟩ hn₃.1.1 v hvn₁
-        (hvn₃.imp_left fun h => ⟨hn₃_bd, h⟩)
-    rcases hcut.cuff_order Φ hΦ x₁ hx₁ x₂ hx₂ x₃ hx₃ x₄ hx₄ hord
-        n₁ hn₁ hx₁_eq n₃ hn₃ hx₃_eq Θ hΘ hn₁Θ hn₃Θ with
-      ⟨a, ha, b, hb, hordΘ⟩ |
-      ⟨n₂, ⟨hn₂N₁, hn₂Θ⟩, hx₂_eq, b, hb, hordΘ⟩ |
-      ⟨n₄, ⟨hn₄N₁, hn₄Θ⟩, hx₄_eq, a, ha, hordΘ⟩
-    · exact (hbp_sep_Θ hΘ ⟨hn₁.1.1, hn₁Θ⟩ ⟨hn₃.1.1, hn₃Θ⟩ ha hb hordΘ v hvn₁ hvn₃).elim
-    · have hb_mem : b ∈ π.Γ.N ∩ Θ := by
-        rcases hb with hbF | ⟨⟨hbN₁, hbΘ⟩, _⟩
-        · exact hbF.2
-        · exact ⟨hbN₁.1.1, hbΘ⟩
-      rcases π.p7 Θ hΘ n₁ ⟨hn₁.1.1, hn₁Θ⟩ n₂ ⟨hn₂N₁.1.1, hn₂Θ⟩ n₃ ⟨hn₃.1.1, hn₃Θ⟩
-          b hb_mem hordΘ v hvn₁ hvn₃ with hvn₂ | hvnb
-      · left
-        rw [hx₂_eq, hβ'_eq n₂ hn₂N₁, hγ'_eq n₂, hcut.inj.mem_set_image]
-        exact hvn₂.imp_right fun ⟨hn₂γ, hEq⟩ => ⟨⟨hn₂N₁, hn₂γ⟩, hEq⟩
-      · rcases hb with hbF | ⟨⟨hbN₁, _⟩, hx₄_eq⟩
-        · have hΘ_bd : Θ ⊆ bd π.S := by
-            rcases hΘ with ⟨z₀, _, rfl⟩
-            exact connectedComponentIn_subset (bd π.S) z₀
-          exact (hbp_F b ⟨hbF.1, hbF.2.1, hΘ_bd hbF.2.2⟩ v hvnb).elim
-        · right
-          rw [hx₄_eq, hβ'_eq b hbN₁, hγ'_eq b, hcut.inj.mem_set_image]
-          exact hvnb.imp_right fun ⟨hbγ, hEq⟩ => ⟨⟨hbN₁, hbγ⟩, hEq⟩
-    · have ha_mem : a ∈ π.Γ.N ∩ Θ := by
-        rcases ha with haF | ⟨⟨haN₁, haΘ⟩, _⟩
-        · exact haF.2
-        · exact ⟨haN₁.1.1, haΘ⟩
-      rcases π.p7 Θ hΘ n₁ ⟨hn₁.1.1, hn₁Θ⟩ a ha_mem n₃ ⟨hn₃.1.1, hn₃Θ⟩
-          n₄ ⟨hn₄N₁.1.1, hn₄Θ⟩ hordΘ v hvn₁ hvn₃ with hvna | hvn₄
-      · rcases ha with haF | ⟨⟨haN₁, _⟩, hx₂_eq⟩
-        · have hΘ_bd : Θ ⊆ bd π.S := by
-            rcases hΘ with ⟨z₀, _, rfl⟩
-            exact connectedComponentIn_subset (bd π.S) z₀
-          exact (hbp_F a ⟨haF.1, haF.2.1, hΘ_bd haF.2.2⟩ v hvna).elim
-        · left
-          rw [hx₂_eq, hβ'_eq a haN₁, hγ'_eq a, hcut.inj.mem_set_image]
-          exact hvna.imp_right fun ⟨haγ, hEq⟩ => ⟨⟨haN₁, haγ⟩, hEq⟩
-      · right
-        rw [hx₄_eq, hβ'_eq n₄ hn₄N₁, hγ'_eq n₄, hcut.inj.mem_set_image]
-        exact hvn₄.imp_right fun ⟨hn₄γ, hEq⟩ => ⟨⟨hn₄N₁, hn₄γ⟩, hEq⟩
+  p7 :=
+    assembleCutSidePortrayal_p7 G π F I_keep ι Γ' hcut β' γ' hβ'_eq hβ'_empty hγ'_eq hbp_F hbp_sep_Θ
+      hbp_same_cuff
 
 private theorem cutSideCellWarp {α : Type u} {β : Type v} {G : Hypergraph α β}
     (π π' : Portrayal G) {F : Set π.S} {I_keep I_absorb : Set (Set π.S)}

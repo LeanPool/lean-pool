@@ -519,6 +519,33 @@ private theorem cut_handle_boundary_preimage
       obtain ⟨y', hy', he⟩ := hy
       exact .inr (hιi he ▸ hy')
 
+private theorem handle_cut_hsurj {Y T : Type u} (ι : Y → T) (c : Circle × ↑𝕀 → T)
+    (hcov : ∀ (x : T), x ∈ range ι ∨ x ∈ range c) (b : Circle × ↑𝕀 → Y) (τ : Circle × ↑𝕀 → T)
+    (hτlo : ∀ {p : Circle × ↑𝕀}, Subtype.val p.2 ≤ 1 / 2 → τ p = c (p.1, loI p.2))
+    (hτhi : ∀ {p : Circle × ↑𝕀}, 1 / 2 ≤ Subtype.val p.2 → τ p = ι (b (p.1, hiI p.2))) (ψ : Y → T)
+    (hψb : ∀ (p : Circle × ↑𝕀), ψ (b p) = τ p) (hψn : ∀ {z : Y}, z ∉ range b → ψ z = ι z) :
+    Function.Surjective ψ := by
+  classical
+  intro x
+  rcases hcov x with ⟨y, rfl⟩ | ⟨⟨w, s⟩, rfl⟩
+  · by_cases h : y ∈ range b
+    · obtain ⟨⟨w, s⟩, rfl⟩ := h
+      have hmem : (1 + (s : ℝ)) / 2 ∈ Icc (0 : ℝ) 1 := ⟨by linarith [s.property.1],
+          by linarith [s.property.2]⟩
+      have h2 : 1 / 2 ≤ (1 + (s : ℝ)) / 2 := by linarith [s.property.1]
+      refine ⟨b (w, ⟨_, hmem⟩), ?_⟩
+      rw [hψb, hτhi h2]
+      have : hiI ⟨_, hmem⟩ = s := Subtype.ext (by rw [hiI_coe h2]; ring)
+      simp only [this]
+    · exact ⟨y, hψn h⟩
+  · have hmem : (1 - (s : ℝ)) / 2 ∈ Icc (0 : ℝ) 1 := ⟨by linarith [s.property.2],
+        by linarith [s.property.1]⟩
+    have h2 : (1 - (s : ℝ)) / 2 ≤ 1 / 2 := by linarith [s.property.1]
+    refine ⟨b (w, ⟨_, hmem⟩), ?_⟩
+    rw [hψb, hτlo h2]
+    have : loI ⟨_, hmem⟩ = s := Subtype.ext (by rw [loI_coe h2]; ring)
+    simp only [this]
+
 /-- A map that stretches a collar of the cuff `J₁` of `Y` over the collar and a cylinder `c`, which
 is glued to `ι Y` by its end at `0` along `ι J₁` and by its end at `1` along `ι J₂`. So this map
 only glues `J₁` to `J₂`. -/
@@ -657,26 +684,7 @@ theorem handle_cut {Y T : Type u} [TopologicalSpace Y] [TopologicalSpace T]
       rw [loI_coe h3.le, loI_coe h5.le] at h7
       have h8 : t = t' := Subtype.ext (by linarith)
       rw [show w = w' from h6.1, h8]
-  have hsurj : Function.Surjective ψ := by
-    intro x
-    rcases hcov x with ⟨y, rfl⟩ | ⟨⟨w, s⟩, rfl⟩
-    · by_cases h : y ∈ range b
-      · obtain ⟨⟨w, s⟩, rfl⟩ := h
-        have hmem : (1 + (s : ℝ)) / 2 ∈ Icc (0 : ℝ) 1 := ⟨by linarith [s.property.1],
-            by linarith [s.property.2]⟩
-        have h2 : 1 / 2 ≤ (1 + (s : ℝ)) / 2 := by linarith [s.property.1]
-        refine ⟨b (w, ⟨_, hmem⟩), ?_⟩
-        rw [hψb, hτhi h2]
-        have : hiI ⟨_, hmem⟩ = s := Subtype.ext (by rw [hiI_coe h2]; ring)
-        simp only [this]
-      · exact ⟨y, hψn h⟩
-    · have hmem : (1 - (s : ℝ)) / 2 ∈ Icc (0 : ℝ) 1 := ⟨by linarith [s.property.2],
-          by linarith [s.property.1]⟩
-      have h2 : (1 - (s : ℝ)) / 2 ≤ 1 / 2 := by linarith [s.property.1]
-      refine ⟨b (w, ⟨_, hmem⟩), ?_⟩
-      rw [hψb, hτlo h2]
-      have : loI ⟨_, hmem⟩ = s := Subtype.ext (by rw [loI_coe h2]; ring)
-      simp only [this]
+  have hsurj : Function.Surjective ψ := handle_cut_hsurj ι c hcov b τ hτlo hτhi ψ hψb hψn
   have hcount : ∀ x ∈ ι '' J₂, (ψ ⁻¹' {x}).ncard = 2 := by
     rintro _ ⟨j, hj, rfl⟩
     have h2 : ι j ∈ range fun w => c (w, 1) := h1 ▸ ⟨j, hj, rfl⟩

@@ -199,7 +199,7 @@ theorem IsManifoldPoint.exists_punctured {X : Type u} [TopologicalSpace X] {v : 
   let G : Set V := Subtype.val ⁻¹' O'
   have hG : IsOpen G := hO'.preimage continuous_subtypeVal
   let N' : Set X := (fun y : U => y.val) '' (φ ⁻¹' G)
-  have hN' : IsOpen N' := hU.isOpenMap_subtype_val _ (hG.preimage φ.continuous)
+  have hN' : IsOpen N' := hU.isOpenMap_subtypeVal _ (hG.preimage φ.continuous)
   refine ⟨N', hN', ⟨vU, hwO', rfl⟩, ?_, ?_⟩
   · rintro _ ⟨y, hy, rfl⟩
     have h1 : (φ y).val ∈ O1 := (hsub hy).1

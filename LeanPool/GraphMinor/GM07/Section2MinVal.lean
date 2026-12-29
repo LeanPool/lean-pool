@@ -1348,6 +1348,92 @@ theorem isNormalFor_iff (hS : IsSurface S) (N : Net S) (G : Drawing S) :
     exact ⟨J, hJ, hJ.2.1.symm ▸ hnorm⟩
 
 open Classical in
+omit [TopologicalSpace S] in
+private theorem join_adjacent_net_pairs_bd_eq_iff {S : Type u} [TopologicalSpace S] (N : Net S)
+    (i₁ i₂ : Fin N.r) (hf12 : (N.f i₁) 1 = (N.f i₂) 0) (hg12 : (N.g i₁) 1 = (N.g i₂) 0)
+    (k₀ : Fin (N.r - 1)) (idx : Fin (N.r - 1) → Fin N.r)
+    (hsurj_other : ∀ (j : Fin N.r), j ≠ i₁ → j ≠ i₂ → ∃ k, k ≠ k₀ ∧ idx k = j) :
+    let f_cat : Curve N.D := concatCurve (N.f i₁) (N.f i₂) hf12
+    let g_cat : Curve N.D := concatCurve (N.g i₁) (N.g i₂) hg12
+    ∀ (x y : N.D), N.φ x = N.φ y ↔ Relation.EqvGen (fun a b ↦ ∃ i t, a = (if i = k₀ then f_cat else
+      N.f (idx i)) t ∧ b = (if i = k₀ then g_cat else N.g (idx i)) t) x y := by
+  intro f_cat g_cat x y
+  rw [N.bd_eq_iff x y]
+  suffices hrel_eq :
+      (fun a b : N.D => ∃ (k : Fin (N.r - 1)) (u : unitInterval),
+        a = (if k = k₀ then f_cat else N.f (idx k)) u ∧
+        b = (if k = k₀ then g_cat else N.g (idx k)) u) =
+      (fun a b : N.D => ∃ (j : Fin N.r) (t : unitInterval),
+        a = N.f j t ∧ b = N.g j t) by
+    rw [hrel_eq]
+  ext a b
+  constructor
+  · rintro ⟨k, u, hxy⟩
+    split_ifs at hxy with hk
+    · change a = concatCurve (N.f i₁) (N.f i₂) hf12 u ∧
+          b = concatCurve (N.g i₁) (N.g i₂) hg12 u at hxy
+      rw [concatCurve_apply, concatCurve_apply] at hxy
+      split_ifs at hxy with hu_le
+      · exact ⟨i₁, _, hxy⟩
+      · exact ⟨i₂, _, hxy⟩
+    · exact ⟨idx k, u, hxy⟩
+  · rintro ⟨j, t, hxy⟩
+    by_cases hj₁ : j = i₁
+    · cases hj₁
+      let u : unitInterval := ⟨(t : ℝ) / 2, ⟨by linarith [t.property.1],
+          by linarith [t.property.2]⟩⟩
+      have hu_le : (u : ℝ) ≤ 1 / 2 := by
+        change (t : ℝ) / 2 ≤ 1 / 2; linarith [t.property.2]
+      have h2u : (⟨2 * (u : ℝ), ⟨by linarith [u.property.1], by linarith⟩⟩ : unitInterval) =
+          t := by
+        ext; change 2 * ((t : ℝ) / 2) = t; ring
+      have hf_u : f_cat u = N.f i₁ t := by
+        change concatCurve (N.f i₁) (N.f i₂) hf12 u = N.f i₁ t
+        rw [concatCurve_apply, dite_eq_left hu_le, h2u]
+      have hg_u : g_cat u = N.g i₁ t := by
+        change concatCurve (N.g i₁) (N.g i₂) hg12 u = N.g i₁ t
+        rw [concatCurve_apply, dite_eq_left hu_le, h2u]
+      refine ⟨k₀, u, ?_⟩
+      simpa [hf_u, hg_u] using hxy
+    · by_cases hj₂ : j = i₂
+      · cases hj₂
+        rcases eq_or_lt_of_le t.property.1 with ht0 | ht_pos
+        · have ht_eq0 : t = 0 := Subtype.ext ht0.symm
+          subst ht_eq0
+          let u : unitInterval := ⟨1 / 2, ⟨by norm_num, by norm_num⟩⟩
+          have hu_le : (u : ℝ) ≤ 1 / 2 := le_rfl
+          have h2u : (⟨2 * (u : ℝ), ⟨by change 0 ≤ (2 : ℝ) * (1 / 2); norm_num,
+              by change (2 : ℝ) * (1 / 2) ≤ 1; norm_num⟩⟩ : unitInterval) = 1 := by
+            ext; change (2 : ℝ) * (1 / 2) = 1; norm_num
+          have hf_u : f_cat u = N.f i₂ 0 := by
+            change concatCurve (N.f i₁) (N.f i₂) hf12 u = N.f i₂ 0
+            rw [concatCurve_apply, dite_eq_left hu_le, h2u, hf12]
+          have hg_u : g_cat u = N.g i₂ 0 := by
+            change concatCurve (N.g i₁) (N.g i₂) hg12 u = N.g i₂ 0
+            rw [concatCurve_apply, dite_eq_left hu_le, h2u, hg12]
+          refine ⟨k₀, u, ?_⟩
+          simpa [hf_u, hg_u] using hxy
+        · let u : unitInterval := ⟨((t : ℝ) + 1) / 2, ⟨by linarith [t.property.1], by linarith
+            [t.property.2]⟩⟩
+          have hu_gt : ¬ (u : ℝ) ≤ 1 / 2 := by
+            change ¬ ((t : ℝ) + 1) / 2 ≤ 1 / 2; linarith
+          have h2u : (⟨2 * (u : ℝ) - 1, ⟨by linarith,
+              by linarith [u.property.2]⟩⟩ : unitInterval) = t
+            := by
+            ext; change 2 * (((t : ℝ) + 1) / 2) - 1 = t; ring
+          have hf_u : f_cat u = N.f i₂ t := by
+            change concatCurve (N.f i₁) (N.f i₂) hf12 u = N.f i₂ t
+            rw [concatCurve_apply, dite_eq_right hu_gt, h2u]
+          have hg_u : g_cat u = N.g i₂ t := by
+            change concatCurve (N.g i₁) (N.g i₂) hg12 u = N.g i₂ t
+            rw [concatCurve_apply, dite_eq_right hu_gt, h2u]
+          refine ⟨k₀, u, ?_⟩
+          simpa [hf_u, hg_u] using hxy
+      · obtain ⟨k, hk_ne, rfl⟩ := hsurj_other j hj₁ hj₂
+        refine ⟨k, t, ?_⟩
+        simpa [hk_ne] using hxy
+
+open Classical in
 private noncomputable abbrev join_adjacent_net_pairs
     {S : Type u}
     [TopologicalSpace S]
@@ -1524,82 +1610,7 @@ private noncomputable abbrev join_adjacent_net_pairs
         · exact N.pasting_eq i₂ _
       · exact N.pasting_eq (idx k) t
     interior_inj := N.interior_inj
-    bd_eq_iff := by
-      intro x y
-      rw [N.bd_eq_iff x y]
-      suffices hrel_eq :
-          (fun a b : N.D => ∃ (k : Fin (N.r - 1)) (u : unitInterval),
-            a = (if k = k₀ then f_cat else N.f (idx k)) u ∧
-            b = (if k = k₀ then g_cat else N.g (idx k)) u) =
-          (fun a b : N.D => ∃ (j : Fin N.r) (t : unitInterval),
-            a = N.f j t ∧ b = N.g j t) by
-        rw [hrel_eq]
-      ext a b
-      constructor
-      · rintro ⟨k, u, hxy⟩
-        split_ifs at hxy with hk
-        · change a = concatCurve (N.f i₁) (N.f i₂) hf12 u ∧
-              b = concatCurve (N.g i₁) (N.g i₂) hg12 u at hxy
-          rw [concatCurve_apply, concatCurve_apply] at hxy
-          split_ifs at hxy with hu_le
-          · exact ⟨i₁, _, hxy⟩
-          · exact ⟨i₂, _, hxy⟩
-        · exact ⟨idx k, u, hxy⟩
-      · rintro ⟨j, t, hxy⟩
-        by_cases hj₁ : j = i₁
-        · cases hj₁
-          let u : unitInterval := ⟨(t : ℝ) / 2, ⟨by linarith [t.property.1],
-              by linarith [t.property.2]⟩⟩
-          have hu_le : (u : ℝ) ≤ 1 / 2 := by
-            change (t : ℝ) / 2 ≤ 1 / 2; linarith [t.property.2]
-          have h2u : (⟨2 * (u : ℝ), ⟨by linarith [u.property.1], by linarith⟩⟩ : unitInterval) =
-              t := by
-            ext; change 2 * ((t : ℝ) / 2) = t; ring
-          have hf_u : f_cat u = N.f i₁ t := by
-            change concatCurve (N.f i₁) (N.f i₂) hf12 u = N.f i₁ t
-            rw [concatCurve_apply, dite_eq_left hu_le, h2u]
-          have hg_u : g_cat u = N.g i₁ t := by
-            change concatCurve (N.g i₁) (N.g i₂) hg12 u = N.g i₁ t
-            rw [concatCurve_apply, dite_eq_left hu_le, h2u]
-          refine ⟨k₀, u, ?_⟩
-          simpa [hf_u, hg_u] using hxy
-        · by_cases hj₂ : j = i₂
-          · cases hj₂
-            rcases eq_or_lt_of_le t.property.1 with ht0 | ht_pos
-            · have ht_eq0 : t = 0 := Subtype.ext ht0.symm
-              subst ht_eq0
-              let u : unitInterval := ⟨1 / 2, ⟨by norm_num, by norm_num⟩⟩
-              have hu_le : (u : ℝ) ≤ 1 / 2 := le_rfl
-              have h2u : (⟨2 * (u : ℝ), ⟨by change 0 ≤ (2 : ℝ) * (1 / 2); norm_num,
-                  by change (2 : ℝ) * (1 / 2) ≤ 1; norm_num⟩⟩ : unitInterval) = 1 := by
-                ext; change (2 : ℝ) * (1 / 2) = 1; norm_num
-              have hf_u : f_cat u = N.f i₂ 0 := by
-                change concatCurve (N.f i₁) (N.f i₂) hf12 u = N.f i₂ 0
-                rw [concatCurve_apply, dite_eq_left hu_le, h2u, hf12]
-              have hg_u : g_cat u = N.g i₂ 0 := by
-                change concatCurve (N.g i₁) (N.g i₂) hg12 u = N.g i₂ 0
-                rw [concatCurve_apply, dite_eq_left hu_le, h2u, hg12]
-              refine ⟨k₀, u, ?_⟩
-              simpa [hf_u, hg_u] using hxy
-            · let u : unitInterval := ⟨((t : ℝ) + 1) / 2, ⟨by linarith [t.property.1], by linarith
-                [t.property.2]⟩⟩
-              have hu_gt : ¬ (u : ℝ) ≤ 1 / 2 := by
-                change ¬ ((t : ℝ) + 1) / 2 ≤ 1 / 2; linarith
-              have h2u : (⟨2 * (u : ℝ) - 1, ⟨by linarith,
-                  by linarith [u.property.2]⟩⟩ : unitInterval) = t
-                := by
-                ext; change 2 * (((t : ℝ) + 1) / 2) - 1 = t; ring
-              have hf_u : f_cat u = N.f i₂ t := by
-                change concatCurve (N.f i₁) (N.f i₂) hf12 u = N.f i₂ t
-                rw [concatCurve_apply, dite_eq_right hu_gt, h2u]
-              have hg_u : g_cat u = N.g i₂ t := by
-                change concatCurve (N.g i₁) (N.g i₂) hg12 u = N.g i₂ t
-                rw [concatCurve_apply, dite_eq_right hu_gt, h2u]
-              refine ⟨k₀, u, ?_⟩
-              simpa [hf_u, hg_u] using hxy
-          · obtain ⟨k, hk_ne, rfl⟩ := hsurj_other j hj₁ hj₂
-            refine ⟨k, t, ?_⟩
-            simpa [hk_ne] using hxy
+    bd_eq_iff := join_adjacent_net_pairs_bd_eq_iff N i₁ i₂ hf12 hg12 k₀ idx hsurj_other
   }
 
 /-- Excluding two aligned pasted pairs meeting at an interior vertex `v ∉ bd S`

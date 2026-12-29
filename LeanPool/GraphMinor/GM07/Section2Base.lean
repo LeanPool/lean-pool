@@ -111,7 +111,7 @@ theorem homeomorph_compl_seamU [T2Space S] (N : Net S) :
   have hopenMap : IsOpenMap toFun := by
     intro U hU
     have hU_open_D : IsOpen (Subtype.val '' U : Set N.D) :=
-      hopen_compl.isOpenMap_subtype_val U hU
+      hopen_compl.isOpenMap_subtypeVal U hU
     have hK_closed : IsClosed ((Subtype.val '' U : Set N.D)ᶜ) := hU_open_D.isClosed_compl
     have hφK_closed : IsClosed (N.φ '' (Subtype.val '' U : Set N.D)ᶜ) :=
       hclosed_φ _ hK_closed

@@ -47,6 +47,26 @@ private theorem sorted_fractional_parts_span_lt_one
   rw [hsq 0 hk0] at h₂
   linarith
 
+private theorem exists_tile_order_hle {J : Type*} (l r : J → ℝ) (hlr : ∀ (s : J), l s < r s)
+    (hdisj : ∀ (s s' : J) (n n' : ℤ), ∀ x ∈ Ioo (l s + ↑n) (r s + ↑n), x ∈ Ioo (l s' + ↑n') (r s' +
+      ↑n') → s = s' ∧ n = n') :
+    ∀ {s s' : J} {m m' : ℤ}, (s, m) ≠ (s', m') → l s + m ≤ l s' + m' → r s + m ≤ l s' + m' ∨ l s + m
+      = l s' + m' := by
+  classical
+  intro s s' m m' hne h₁
+  by_contra hcon
+  push Not at hcon
+  obtain ⟨h₂, h₃⟩ := hcon
+  have h₄ : l s + m < l s' + m' := lt_of_le_of_ne h₁ h₃
+  set q := min (r s + m) (r s' + m') with hq
+  have hq₁ : l s' + m' < q := lt_min h₂ (by linarith [hlr s'])
+  have hq₂ := min_le_left (r s + m) (r s' + m')
+  have hq₃ := min_le_right (r s + m) (r s' + m')
+  have hp₁ : (l s' + m' + q) / 2 ∈ Ioo (l s + m) (r s + m) := ⟨by linarith, by linarith⟩
+  have hp₂ : (l s' + m' + q) / 2 ∈ Ioo (l s' + (m' : ℤ)) (r s' + m') := ⟨by linarith, by linarith⟩
+  obtain ⟨rfl, rfl⟩ := hdisj _ _ _ _ _ hp₁ hp₂
+  exact hne rfl
+
 /-- Intervals that tile the line with period one, sorted by their left ends. -/
 theorem exists_tile_order {J : Type*} [Finite J] [Nonempty J] (l r : J → ℝ) (hlr : ∀ s, l s < r s)
     (hdisj : ∀ (s s' : J) (n n' : ℤ) (x : ℝ), x ∈ Ioo (l s + n) (r s + n) → x ∈ Ioo (l s' + n')
@@ -132,20 +152,7 @@ theorem exists_tile_order {J : Type*} [Finite J] [Nonempty J] (l r : J → ℝ) 
     intro s s' m m' b _ _ _ h₃ h₄
     linarith [hlr s']
   have hle : ∀ {s s' : J} {m m' : ℤ}, (s, m) ≠ (s', m') → l s + m ≤ l s' + m' → r s + m ≤ l s' + m'
-    ∨ l s + m = l s' + m' := by
-    intro s s' m m' hne h₁
-    by_contra hcon
-    push Not at hcon
-    obtain ⟨h₂, h₃⟩ := hcon
-    have h₄ : l s + m < l s' + m' := lt_of_le_of_ne h₁ h₃
-    set q := min (r s + m) (r s' + m') with hq
-    have hq₁ : l s' + m' < q := lt_min h₂ (by linarith [hlr s'])
-    have hq₂ := min_le_left (r s + m) (r s' + m')
-    have hq₃ := min_le_right (r s + m) (r s' + m')
-    have hp₁ : (l s' + m' + q) / 2 ∈ Ioo (l s + m) (r s + m) := ⟨by linarith, by linarith⟩
-    have hp₂ : (l s' + m' + q) / 2 ∈ Ioo (l s' + (m' : ℤ)) (r s' + m') := ⟨by linarith, by linarith⟩
-    obtain ⟨rfl, rfl⟩ := hdisj _ _ _ _ _ hp₁ hp₂
-    exact hne rfl
+    ∨ l s + m = l s' + m' := exists_tile_order_hle l r hlr hdisj
   set xn : ℕ → ℝ := fun i ↦ if h : i + 1 < k then o ⟨i + 1, h⟩ else o ⟨0, hk0⟩ + 1 with hxn
   have hyle : ∀ i (h : i < k), r (sq i) + n i ≤ xn i := fun i h ↦ by
     by_cases h₁ : i + 1 < k

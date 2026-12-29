@@ -377,6 +377,40 @@ private theorem cross_child_le_cross_parent
     (T.self_mem_subtreeAt (T.edges_subset_verts hye))
     (T.self_mem_subtreeAt htv)
 
+private theorem lemma_6_6_claim_1_hG₀_notMem_ℒ [Preorder Ω] {ι : Type*} [Fintype ι]
+    (P : GM04.Patchwork Ω α β) (hrootless : IsRootless P) (S : SimpleGraph ι)
+    (σ : ι → Hypergraph α β) (hprop : IsProper P.G.toHypergraph S σ) (T : GM04.RootedTree ι)
+    (hT_verts : T.verts = Finset.univ) (hT_S : arborescenceUnderlying T = S)
+    (τ : ι → RootedHypergraph α β) (hdec : IsRootedDecomposition P T τ)
+    (hσ : ∀ (u : ι), (τ u).toHypergraph = σ u) (t : ι) (ht_edge : t ∈ T.edges) :
+    let ℒ : Set (RootedHypergraph α β) := {A | ∃ y ∈ T.children t, A = GM04.cross τ (T.subtreeAt y)
+      y}
+    let G₀ : RootedHypergraph α β := rootedDecompRootSide hdec.isTreeDecomposition ht_edge
+    G₀ ∉ ℒ := by
+  classical
+  intro ℒ G₀
+  rintro ⟨y, hy, hEq⟩
+  obtain ⟨hye, hpar_y⟩ := T.mem_children_iff.1 hy
+  have hclaim3 := (lemma_6_5_claim_3 hrootless hdec ht_edge hye hpar_y).2
+  change G₀.toHypergraph ≤ _ at hclaim3
+  rw [hEq, (theorem_6_5_1 hdec hye).choose_spec] at hclaim3
+  have hsep_y := (hdec.isTreeDecomposition.isSeparation_edge hye).isSeparation
+  have hunion_eq : (GM04.cross τ (T.rootSide y) T.root).toHypergraph = P.G.toHypergraph := by
+    refine (GM10.eq_of_le_of_vertexSet_eq_of_edgeSet_eq hsep_y.right_le
+      (GM10.union_le hsep_y.left_le hsep_y.right_le)
+      (Set.union_eq_right.mpr hclaim3.vertexSet_subset).symm
+      (Set.union_eq_right.mpr hclaim3.edgeSet_subset).symm).trans hsep_y.union_eq
+  have ⟨hsub_y, hroot_y⟩ :=
+    cross_subtreeAt_and_rootSide_eq_treeDecompSide hdec.isTreeDecomposition hT_verts hT_S hσ hye
+  have hadj_y : S.Adj y (T.parent y) := by
+    rw [← hT_S]; exact Or.inl ⟨hye, rfl⟩
+  have hmakes_y : GM10.MakesSeparation S σ s(y, T.parent y)
+      (GM04.cross τ (T.subtreeAt y) y).toHypergraph
+      (GM04.cross τ (T.rootSide y) T.root).toHypergraph :=
+    ⟨y, T.parent y, hadj_y, rfl, hsub_y, hroot_y⟩
+  exact (hprop (S.mem_edgeSet.2 hadj_y) hmakes_y) hunion_eq
+-- Choose a fresh heart `Q_star` of `(P_part, ℒ_star)`.
+
 /-- **Claim (1)** in the proof of Graph Minors XVIII, (6.6) (page 105):
 "(1) *Let $t \in V(T)$ and let $N(t)$ be the set of all $y \in V(T)$ such that there is an edge of
 $T$ with head $y$ and tail $t$. Then $P|\tau \times T^t$ is an enlargement of a member of
@@ -422,28 +456,8 @@ theorem lemma_6_6_claim_1 [Infinite β] [Preorder Ω] {ι : Type*} [Fintype ι]
     let ℒ_star : Set (RootedHypergraph α β) := insert G₀ ℒ
     obtain ⟨hℒ_B, hℒ_star, hcore_eq⟩ := theorem_6_5_3 hrootless hdec ht_edge
     -- Show `G₀ ∉ ℒ` using `hprop : IsProper P.G.toHypergraph S σ`.
-    have hG₀_notMem_ℒ : G₀ ∉ ℒ := by
-      rintro ⟨y, hy, hEq⟩
-      obtain ⟨hye, hpar_y⟩ := T.mem_children_iff.1 hy
-      have hclaim3 := (lemma_6_5_claim_3 hrootless hdec ht_edge hye hpar_y).2
-      change G₀.toHypergraph ≤ _ at hclaim3
-      rw [hEq, (theorem_6_5_1 hdec hye).choose_spec] at hclaim3
-      have hsep_y := (hdec.isTreeDecomposition.isSeparation_edge hye).isSeparation
-      have hunion_eq : (GM04.cross τ (T.rootSide y) T.root).toHypergraph = P.G.toHypergraph := by
-        refine (GM10.eq_of_le_of_vertexSet_eq_of_edgeSet_eq hsep_y.right_le
-          (GM10.union_le hsep_y.left_le hsep_y.right_le)
-          (Set.union_eq_right.mpr hclaim3.vertexSet_subset).symm
-          (Set.union_eq_right.mpr hclaim3.edgeSet_subset).symm).trans hsep_y.union_eq
-      have ⟨hsub_y, hroot_y⟩ :=
-        cross_subtreeAt_and_rootSide_eq_treeDecompSide hdec.isTreeDecomposition hT_verts hT_S hσ hye
-      have hadj_y : S.Adj y (T.parent y) := by
-        rw [← hT_S]; exact Or.inl ⟨hye, rfl⟩
-      have hmakes_y : GM10.MakesSeparation S σ s(y, T.parent y)
-          (GM04.cross τ (T.subtreeAt y) y).toHypergraph
-          (GM04.cross τ (T.rootSide y) T.root).toHypergraph :=
-        ⟨y, T.parent y, hadj_y, rfl, hsub_y, hroot_y⟩
-      exact (hprop (S.mem_edgeSet.2 hadj_y) hmakes_y) hunion_eq
-    -- Choose a fresh heart `Q_star` of `(P_part, ℒ_star)`.
+    have hG₀_notMem_ℒ : G₀ ∉ ℒ :=
+      lemma_6_6_claim_1_hG₀_notMem_ℒ P hrootless S σ hprop T hT_verts hT_S τ hdec hσ t ht_edge
     obtain ⟨newEdge, Q_star, hQ_star, _⟩ := exists_fresh_isPlaceHeart P_part hℒ_star
     -- `Q_star` is a piece of `P_part` at `t` under `(S, σ)`, hence `Q_star ∈ 𝒞`.
     have hloc_eq : rootedLocationToLocation P_part.G ℒ_star = vertexLocation S σ t :=
