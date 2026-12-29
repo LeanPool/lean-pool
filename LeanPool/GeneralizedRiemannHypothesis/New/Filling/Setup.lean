@@ -60,7 +60,7 @@ structure Filling where
   le_levelPrime i : b ^ 10 ≤ levelPrime i
   levelPrime_le i : levelPrime i ≤ b ^ 11
   chosenPlaces_q i : ∀ w ∈ chosenPlaces i, w.q = levelPrime i
-  chosenPlaces_injective : (·.2.1 : (Σ i, chosenPlaces i) → _).Injective
+  chosenPlaces_injective : (·.2.val : (Σ i, chosenPlaces i) → _).Injective
   star_notMem_chosenPlaces {i j w} : w ∈ chosenPlaces i → star w ∉ chosenPlaces j
   g_dvd_iff r : ↑(levelPrime 0 * levelPrime 1) ∣ r ↔
     ∀ p : Σ i, chosenPlaces i, reduceAt p.2 r = 0 ∧ reduceAt p.2.val (star r) = 0
@@ -162,7 +162,7 @@ inverse of the scale of e_a on e*_a. -/
 def basisScale : 𝔰.BesselIndex → ℂ := let s a := S.kappa v ^ (𝔰.ϱ - a) / √S.N; (s ·) ⊕ᵥ
     ((1 ⊕ᵥ fun _ ↦ s 𝔰.ϱ) ⊕ᵥ (s ·)⁻¹)
 
-attribute [local simp] pos_iff_ne_zero forall_fin_succ' splitGram middleGram pow_mul' fieldEq
+attribute [local simp] _root_.pos_iff_ne_zero forall_fin_succ' splitGram middleGram pow_mul' fieldEq
   discr_ne_zero
 
 lemma map_splitGram_ratMiddle {R'} [CommRing R'] (f : R →+* R') : (S.ratMiddle R).splitGram.map f =

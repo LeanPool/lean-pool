@@ -107,7 +107,7 @@ lemma pairWeil_name_on (hg : g ∈ supportedOn n A) (hh : h ∈ supportedOn n' A
   (g, h) (name _ A Ψ f) = ((a.spaceChar (card n)).val (detOn A h.val) / (b.spaceChar (card n')).val
   (detOn A g.val) * √(ideleAbs (detOn A g.val)) ^ card n' / √(ideleAbs (detOn A h.val)) ^ card n :
   ℂ) •
-  name _ A (Ψ <| matToVec <| h⁻¹.1.1 * vecToMat · * g.val.1) f := by
+  name _ A (Ψ <| matToVec <| h⁻¹.val.val * vecToMat · * g.val.val) f := by
   rw [pairWeil_apply, onHom_fin, ω_name_on, smul_smul, eq_div_of_mul_eq'
     (by aesop : detOn A _ * detOn A g.val ^ card n' = detOn A h.val ^ card n)] <;>
     simp [det_of_supportedOn hA, AutChar.spaceChar, AutChar.baseChange_apply_coe_toFun, *]
@@ -117,7 +117,8 @@ lemma pairWeil_name_on (hg : g ∈ supportedOn n A) (hh : h ∈ supportedOn n' A
 integral at all finite places (in K₀). Then ω_{a,b}(g,h)(Ψ ⊗ f) = Ψ′ ⊗ ω_{a,b}(g,h)f, with
 Ψ′(x) = Ψ(h_f⁻¹xg_f). -/
 lemma pairWeil_name_of_mem (hg : g.2 ∈ Kf ..) (hh : h.2 ∈ Kf ..) f : pairWeil S T a b (g, h)
-    (name _ A Ψ f) = name _ A (Ψ <| matToVec <| h.2⁻¹.1.1 * vecToMat · * g.2.1.1) (pairWeil S T a b
+    (name _ A Ψ f) = name _ A (Ψ <| matToVec <| h.2⁻¹.val.val * vecToMat · *
+        g.2.val.val) (pairWeil S T a b
   (g, h) f) := by rw [pairWeil_apply, (omega_name ..).2, (funext _ : (boxIndicator _ _ <| _ *ᵥ ·) =
   _), name_boxIndicator, ω_projOn] <;> simp_all [name_projOn, mulVec_mem_integralBox, -onHom_snd]
 
@@ -243,9 +244,11 @@ attribute [local simp] funext_iff pairSign pairWeil mat_inv stdForm mem_ratVecto
 attribute [local simp ←] ext_iff Complex.inv_eq_conj AddChar.map_neg_eq_inv
 
 lemma weilMultiplier_neg {t} {g₁ : G E t} : s = -t → g.mat = g₁.mat → conj (weilMultiplier g₁) =
-  upsilonU1.val g₁.det * weilMultiplier g := by rintro ⟨⟩ h; erw [ext_mat (h.trans g₁.mat_neg.symm),
-  upsilon_eq_prod_mul_of_v_eq, G.neg] <;> simp -implicitDefEqProofs
- [MulEquiv.prodCongr, field, -coe_det, ← units_ne_iff_eq_neg, ← upsilon_mul_finMultiplier]
+  upsilonU1.val g₁.det * weilMultiplier g := by
+  rintro ⟨⟩ h
+  erw [ext_mat (h.trans g₁.mat_neg.symm), upsilon_eq_prod_mul_of_v_eq, G.neg] <;>
+    simp -implicitDefEqProofs [MulEquiv.prodCongr, field, -coe_det, ← units_ne_iff_eq_neg,
+      ← upsilon_mul_finMultiplier]
 
 omit [WeilData E] in
 @[simp] lemma G.det_neg : g.neg.det = g.det := by simp

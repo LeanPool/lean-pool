@@ -201,9 +201,11 @@ lemma IsGaloisCovering.smoothOfRelativeDimension_baseChange [IsDomain R]
       · _))
     obtain ⟨x, ⟨⟩⟩ := toIntegralClosure_bijective_of_smooth (B := F).2.comp
       (includeLeft_surjective A
-      A (isIntegral_iff.1 ·.2 |>.imp (by bound))) ⟨v, .tower_bot inj (hv ▸ .map χ (.of_finite ..))⟩
+      A (isIntegral_iff.1 ·.property |>.imp (by bound))) ⟨v, .tower_bot inj (hv ▸
+          .map χ (.of_finite ..))⟩
     use x, sub_eq_zero.1 (nilpotent_iff_mem_prime.2 fun q i ↦ (exists_ideal_over_prime_of_isIntegral
-      (q.under A) (ker χ) (comap_bot_le_of_injective _ hA)).elim fun Q ⟨hQ, j, e⟩ ↦ (O (_ ≫ u) hp.w
+      (q.under A) (ker χ.toRingHom) (comap_bot_le_of_injective _ hA)).elim fun Q ⟨hQ, j, e⟩ ↦
+          (O (_ ≫ u) hp.w
       ⟨Q, j⟩ ⟨q, i⟩ congr(u ⟨$e.symm, _⟩)).elim fun g e ↦ congr($(p.injective (congr($(h0 g) _
       ).trans e)).asIdeal).le (hQ (by erw [map_sub, hb]; simpa))).eq_zero
 
@@ -267,7 +269,7 @@ lemma Model.isNullHecke_of_isNullFamily (hN : IsNeat n 𝔑) {b : heckeAlgebra _
       t := Quotient.eq.trans (exists_congr fun w ↦ Prod.ext_iff.trans (.symm (and_congr_left fun e ↦
       .trans (by simp [hs.2, h.2, ← e]) (QuotientGroup.eq.symm.trans comm))))
     have hc {p z δ} (e : X.point i p ≫ _ = z) := g.comp_eq δ ▸ (reassoc_of% e) _
-    have bij p {t} (h : Fx p t) : {s ∈ S | cl ((q s.2.down).x, r s) = cl (p.x, t)}.BijOn (·.2.1)
+    have bij p {t} (h : Fx p t) : {s ∈ S | cl ((q s.2.down).x, r s) = cl (p.x, t)}.BijOn (·.2.down)
       (.range
       fun u : (∀ j, Q p.x t.1 j) × _ ↦
         X.point i {p with P j := (u.1 j).out} ≫ (X.deck i u.2).asHom) :=
@@ -318,12 +320,16 @@ lemma Model.isNullHecke_of_isNullFamily (hN : IsNeat n 𝔑) {b : heckeAlgebra _
   · let F := (realVecAction (B z j)).restrictScalars ℂ
     let G := 1 + -2 • ((realVecAction ((α j).val • z.val)).restrictScalars ℤ).restrict fun _ ↦
       realVecAction_mem_frameLattice (by
-      simpa using! mul_mem (coe_mem_Ô _) <| (heckeAlgebra.mem_GUPlus_of_ne_zero h).2 · ·)
+      have scale : (α j • z.val).map (algebraMap E (𝔸f E)) =
+          algebraMap E (𝔸f E) (α j).val • z.val.map (algebraMap E (𝔸f E)) :=
+        Matrix.map_smul' _ (α j).val z.val (map_mul _)
+      simpa [scale] using! mul_mem (coe_mem_Ô _) <|
+        (heckeAlgebra.mem_GUPlus_of_ne_zero h).2 · ·)
     have hG y : F y.val = G y := by simp +zetaDelta [mul_smul, map_ofNat]; rfl
     have hf := let c := Module.finBasis ..; show (F.restrictScalars ℝ).det = (G.toMatrix c c).det by
       simp [det_apply', hG, ← det_toMatrix (c.ofZLatticeBasis ℝ), toMatrix_apply].trans_ne (by
       rw [Int.cast_ne_zero, map_add, toMatrix_one, map_smul, det_one_add_smul]; omega)
-    obtain ⟨le, dL⟩ := (hG ⟨·, ·⟩ ▸ (G _).2), show F.det = _ by
+    obtain ⟨le, dL⟩ := (hG ⟨·, ·⟩ ▸ (G _).property), show F.det = _ by
       erw [det_restrictScalars, det_mulVecLin, ← cmEmbedding.map_det,
         det_pi (LinearMap.mul ℂ ℂ <| Φ · _)]
     exact ⟨le, (hf <| by simp [det_restrictScalars, dL, ·]), (relIndex_comap_lattice le

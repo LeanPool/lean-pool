@@ -74,7 +74,7 @@ lemma isPullback_fibreProd : IsPullback (snd u p) (fst ..) p u := by
   simp_all [fibreProd, fst, snd, ExistsUnique]
 
 lemma isPullback_cech {m} : IsPullback (proj p _ 0) (Y := cech ..) { app _ := ↾fun e ↦
-    ⟨(e.1 ·.succ), by grind⟩ } p (proj p m 0 ≫ p) := by simpa [cech, proj, ExistsUnique]
+    ⟨(e.val ·.succ), by grind⟩ } p (proj p m 0 ≫ p) := by simpa [cech, proj, ExistsUnique]
       using ⟨by tauto, fun _ a _ x _ ↦ ⟨cons x a, by simp_all [funext_iff, forall_fin_succ]⟩⟩
 
 open Abelian Functor Subfunctor Ext H IsCohomEquiv ConcreteCategory Arrow BijectiveUpTo sigma
@@ -181,7 +181,7 @@ lemma isBijective_of_fibres t (s : IsPullback v p' (whiskerLeft _ t) u) (h : ∀
   induction r generalizing Y Y' E E'
   · tauto
   rename_i r ih
-  let p := desc (ι := E.Elements) (pointMap ·.2)
+  let p := desc (ι := E.Elements) (pointMap ·.val)
   have k A x := (pointMap_comp x t ▸ h A x).precomp_of_bijective _
     ((isPullback_fibreProd (p := whiskerLeft _ (pointMap
     x)).paste_vert s).isoIsPullback_hom_fst _ _ isPullback_fibreProd) (app _ · |>.toEquiv.bijective)
@@ -189,10 +189,12 @@ lemma isBijective_of_fibres t (s : IsPullback v p' (whiskerLeft _ t) u) (h : ∀
   exact bijectiveUpTo_of_cech_pred (by ext _ ⟨_, ⟨⟩⟩; tauto) (isCover p fun _ y ↦ (⟨⟨⟨y⟩, ⟨𝟙 _⟩⟩,
     E.map_id_apply ..⟩)) (isCover q (⟨⟨⟨v · ·⟩, ⟨_, ⟨_⟩⟩, (E.map_id_apply ..).symm⟩, rfl⟩))
     (fun n ↦ (bijective_iff_of_comm_sq (fun _ ↦ funext fun _ ↦ (map_pull_eq_pull_map ..).symm)
-    (sigma_bijective ..) (sigma_bijective ..)).2 (.piMap (k _ ·.2 n))) (v := desc fun x ↦
+    (sigma_bijective ..) (sigma_bijective ..)).2 (.piMap (k _ ·.val n))) (v := desc fun x ↦
     snd .. ≫ whiskerLeft _ (ι _ x)) fun _ ↦ ih (p' := proj .. ≫ q) (proj .. ≫
-    p) (isPullback_iff.2 ⟨fun _ ↦ (·.1 0 |>.2.2.symm), fun _ _ g e ↦ ⟨⟨(⟨_, ⟨_, _⟩, e ▸ g.2 0 ·⟩),
-    by tauto⟩, by tauto, by rintro z ⟨⟨⟩, ⟨⟩⟩; congrm ⟨(⟨_, ⟨$(z.2 · 0), _⟩, _⟩), _⟩⟩⟩) (k · ∘' _))
+    p) (isPullback_iff.2 ⟨fun _ ↦ (·.val 0 |>.2.property.symm),
+        fun _ _ g e ↦ ⟨⟨(⟨_, ⟨_, _⟩, e ▸ g.property 0 ·⟩),
+    by tauto⟩, by tauto, by rintro z ⟨⟨⟩, ⟨⟩⟩; congrm ⟨(⟨_, ⟨$(z.property · 0), _⟩,
+                              _⟩), _⟩⟩⟩) (k · ∘' _))
 
 variable (c u) in
 /-- For all y ∈ Y(A), the pairs (z ∈ Y'(D), f: A → φD) with u(z) = f(y) have a universal member
@@ -206,7 +208,7 @@ lemma HasUnivPoints.isBijective_of_isPullback (h : c.HasUnivPoints u) w t (s :
   IsPullback v w (whiskerLeft _ t) u) : c.IsBijective (freeAbMap v) := isBijective_of_fibres t
   s fun _ _ ↦ let ⟨_, x, _, e, H, b⟩ := h ..
   isBijective_of_repr ⟨(x, _), e⟩ (fun D ↦ .of_existsUnique _ ((Equiv.ulift.existsUnique_congr
-  fun _ ↦ ⟨by bound, fun ⟨a, b⟩ ↦ congr(⟨($a, ⟨$b⟩), _⟩)⟩).2 <| H D _ _ ·.2)) b
+  fun _ ↦ ⟨by bound, fun ⟨a, b⟩ ↦ congr(⟨($a, ⟨$b⟩), _⟩)⟩).2 <| H D _ _ ·.property)) b
 
 /-- If for each y ∈ Y(A) the pairs (z ∈ Y'(D), f: A → φD) with u(z) = f(y) have a universal
 member (x, s: A → φB) with β∘F(s): F(A) → F'(B) bijective, then H^n(Y,F) → H^n(Y',F') is

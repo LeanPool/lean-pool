@@ -42,7 +42,8 @@ lemma hasPartitions_locConstCoeff {Λ} : HasPartitions testIncl (locConstCoeff �
   h ↦ Eq.subst (by ext x <;> use congr(x.down $(by ext; erw [mem_prod]; simp))) (Equiv.ulift.trans
   ((LocallyConstant.congrLeft ((homeomorphOfRingEquiv (.ofBijective (RingHom.prod ..) h)).trans
   primeSpectrumProdHomeo)).trans (.mk (fun x ↦ (up (x.comap (.mk .inl)), up (x.comap (.mk .inr))))
-  (fun (⟨x⟩, ⟨y⟩) ↦ ⟨Sum.elim x y, (⟨x.property ·, y.2 _⟩)⟩) (by cat_disch)))).bijective⟩
+  (fun (⟨x⟩, ⟨y⟩) ↦ ⟨Sum.elim x y, (⟨x.isLocallyConstant ·,
+      y.isLocallyConstant _⟩)⟩) (by cat_disch)))).bijective⟩
 
 /-- For φ: C' → C, α: N' → N∘φ, Ψ: C → D, G from D to S-modules and G∘Ψ ≅ M: restriction
 Ext^n(N, G∘Ψ) → Ext^n(N', G∘Ψ∘φ) is bijective for all n iff Ext^n(N, M) → Ext^n(N', M∘φ) is. -/
@@ -137,7 +138,7 @@ lemma PadicTest.exists_isIdemQuotient (e : c.ProdRing) (he : IsIdempotentElem e)
   have surjective : Surjective f := Subtype.surjective_restrict fun i ↦ e i ≠ 1
   have vanishes : f e = 0 :=
     funext fun i ↦ eq_zero_of_mul_eq_self_left i.property (congrFun he i.val)
-  have kerLe : ker f ≤ span {e} := by
+  have kerLe : ker f.toRingHom ≤ span {e} := by
     intro x hx
     have vanishesOnUnselected (i : c.Index) (hi : e i ≠ 1) : x i = 0 := congrFun hx ⟨i, hi⟩
     exact mem_span_singleton'.mpr ⟨x, by
@@ -217,14 +218,14 @@ lemma HV.mayer_vietoris_injective (d : IsCohomDense (locConstCoeff Λ) (((U ⊔ 
       have acyclic m
           (x : H (freeAb.obj (U.whisker testIncl ⊓ V.whisker testIncl).toFunctor)
             (locConstCoeff Λ) m) : x = 0 :=
-        hasPartitions_locConstCoeff.eq_zero_of_zero_ring (zeroRing ·.1) m x
+        hasPartitions_locConstCoeff.eq_zero_of_zero_ring (zeroRing ·.obj) m x
       exact biprodAddEquiv.bijective.comp
         ((isCohomEquiv_quotient_of_acyclic exactSequence acyclic n).comp restriction)
 
 lemma zorn_injective_and_surjective {α} [PartialOrder α] {G K : α ⥤ Ab} {π : ∀ _, _ →+ _} (w :
   ∀ {a b} h x, @K.map a b h (π a x) = π b (G.map h x)) (hc :
   ∀ {c : Set α} [IsDirectedOrder c] [Nonempty c], ∃ m, IsFilteredColimit (G.mapCocone m) ∧
-  IsFilteredColimit (K.mapCocone (F := .mk (·.1 : c → α) _root_.id) m)) : ((∀ a x, π a x = 0 →
+  IsFilteredColimit (K.mapCocone (F := .mk (·.val : c → α) _root_.id) m)) : ((∀ a x, π a x = 0 →
   (∀ b (h : a < b), G.map h.le.hom x = 0) → x = 0) → ∀ a, Injective (π a)) ∧ ((∀ a y, (∀ b
   (h : a < b), ∃ x, π b x = K.map h.le.hom y) → ∃ x, π a x = y) → ∀ a, Surjective (π a)) := by
   refine ⟨fun hs _ ↦ .of_ker _ (hs _ · · ?_), (· · · ?_)⟩ <;>
@@ -260,7 +261,7 @@ lemma Components.isCohomEquiv_of_connected (hX : IsCohomContinuous Λ X) (hY : I
   have S {a} := by simpa using or_not.imp_left fun g ↦ by_cases (· ▸ by
     apply @Unique.bijective .. <;> use ⟨0⟩, hasPartitions_locConstCoeff.eq_zero_of_zero_ring (by
     exact fun _ x ↦ (t (m.1 x.property ⟨⟩)).allEq ..) n) (h a · g n)
-  refine (zorn_injective_and_surjective ?w ⟨⟨_, .mk (⟨⟨le_sSup ·.2⟩⟩)⟩,
+  refine (zorn_injective_and_surjective ?w ⟨⟨_, .mk (⟨⟨le_sSup ·.property⟩⟩)⟩,
     hY.isFilteredColimit_antitoneFamily hU r ?_,
     hX.isFilteredColimit_antitoneFamily (g u) (r · |>.preimage
     u) ?_⟩).imp (· (fun a x e G ↦ S.elim (·.1 ?_) fun ⟨_, j, _⟩ ↦ (_root_.map_eq_zero_iff _ (J (𝟙 _)

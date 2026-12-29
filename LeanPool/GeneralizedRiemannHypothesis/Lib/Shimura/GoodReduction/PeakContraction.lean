@@ -200,10 +200,7 @@ lemma hasShiftBound_one_of_ker [NeZero (c - d)] {p n : ℕ} (pp : p.Prime) (hv :
     rw [D] at M
     have μ_pow : μ ^ 8 = (F (star c)).det ^ 8 := by
       refine pow_eight_eq_of_companion M R ?_
-      have card_ne : (Fintype.card (h.MulKernel c) : ℂ) ≠ 0 :=
-        Nat.cast_ne_zero.mpr (Fintype.card_ne_zero : Fintype.card (h.MulKernel c) ≠ 0)
-      apply mul_left_cancel₀ card_ne
-      simpa only [← mul_assoc, mul_one] using (E.resolve_right X).symm
+      exact (E.resolve_right X).symm
     have μ_unit : v μ = 1 := by
       apply (powOrderIso _ (by decide : 8 ≠ 0)).injective
       change (v μ) ^ 8 = (1 : ℝ≥0) ^ 8

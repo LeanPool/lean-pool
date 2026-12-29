@@ -282,7 +282,7 @@ def frobKisinAinf := L.kisinAinf.comap (semilinearAct (φ ^ l)⁻¹)
 
 /-- The module M = `Lift.KummerChart.JumpLattice.kisinAinf` with all φ^a E inverted: the x in W(C^♭)
 ⊗ L that some finite product of the φ^a E multiplies into M. -/
-def kisinLocAinf := saturateBy (.closure (range (k.frobE · |>.1))) L.kisinAinf
+def kisinLocAinf := saturateBy (.closure (range (k.frobE · |>.val))) L.kisinAinf
 
 /-- The Kisin module N with all φ^a E inverted: the x in W(C^♭) ⊗ L that some product of the φ^a
 E multiplies into N. -/

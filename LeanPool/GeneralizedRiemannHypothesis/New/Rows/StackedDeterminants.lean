@@ -135,7 +135,9 @@ def chosenGLRep {W} [AddCommGroup W] [Module ℂ W] (π : Representation ℂ _ W
   ⟨⟨fun g ↦ (∏ i, O.ψ _ (g i).val.det) • levelRep π _ (firstBlockHom _ O.incl) (by
   delta auxLevelChar firstBlockHom auxLevel LevelPlaces.placeAt Sum.elim
   simp [mem_pi, ↓mem_stabilizer_col_iff, inv_mul_eq_iff_eq_mul_of_invertible]
-  simp_all [← Matrix.mul_assoc]) g, by simp⟩, by simp [← smul_mul_smul]⟩
+  simp_all [← Matrix.mul_assoc]) g, by
+    simp [show (1 : ℂ) • (1 : Module.End ℂ (levelSpace π _ O.levelChar)) = 1 from one_smul ℂ _]⟩,
+    by simp [← smul_mul_smul]⟩
 
 /-- The representation of ∏_M GL_r(k_w) on the forms on V in which s acts by ∏ψ_w(det s_w) times
 translation by diag(s,1). -/
@@ -310,7 +312,7 @@ matrix at τ. -/
 def stackedDet := (((η.map C).fromRows (of fun a b ↦ X (τ, a, b))).submatrix id j).det
 
 /-- The modulus of E whose ideal is the whole ring of integers. -/
-abbrev unitModulus : Modulus E := ⟨⊤, top_ne_bot, (by simp [·.2.1])⟩
+abbrev unitModulus : Modulus E := ⟨⊤, top_ne_bot, (by simp [·.isPrime.ne_top'])⟩
 
 end
 
@@ -378,6 +380,7 @@ lemma twoSidedSubst_stackedDetProd : twoSidedSubst c g (stackedDetProd e fun τ 
   · simp only [map_apply, submatrix_apply, id_eq, fromRows_apply_inl, Matrix.mul_apply,
       transpose_apply, eval₂_sum, eval₂_mul, eval₂_C, RingHom.comp_apply, eval_C,
       ← submatrix_map, fromRows_map, Matrix.map_map, submatrix_mul_equiv, fromRows_mul,
+          algebraMap_eq,
       sum_sum_type, fromBlocks_apply₁₁, Matrix.one_apply, Function.comp_apply, mul_sum,
       ite_mul, one_mul, zero_mul, sum_ite_irrel, sum_const_zero, Finset.sum_ite_eq,
       Finset.mem_univ, ↓reduceIte, fromBlocks_apply₁₂, Matrix.zero_apply, fromRows_apply_inr,

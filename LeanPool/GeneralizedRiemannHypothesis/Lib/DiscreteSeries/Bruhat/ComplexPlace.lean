@@ -72,7 +72,7 @@ instance complexPlace : Place ℂ := by
     -- `r ↦ r * I` is a bicontinuous additive isomorphism onto the skew elements
     let axis : ℝ ≃+ skewAdjoint ℂ :=
       { toFun r := ⟨r * I, by simp [skewAdjoint.mem_iff]⟩
-        invFun := (·.1.im)
+        invFun := (·.val.im)
         left_inv := by intro r; simp
         right_inv := by
           intro ⟨z, hz⟩
@@ -114,7 +114,8 @@ attribute [local simp] le_of_lt
 orthonormal vectors x_i, i ≠ k₀. -/
 def complexBasis : HyperbolicBasis {i // i ≠ 𝔰.k₀} (𝔰.middleGram (1 : ℂ)) 0 :=
   ⟨of fun i ↦ (fun a ↦ (1 + I) / 2 * (Pi.single 𝔰.k₀ 1 ⊕ᵥ ![1, -1] a) i) ⊕ᵥ
-  (0 ⊕ᵥ (inclMatrix ℂ (inl ·.1) i ⊕ᵥ 0)), by simp [← ext_iff, middleGram, map_ofNat]; grind [I_sq],
+  (0 ⊕ᵥ (inclMatrix ℂ (inl ·.val) i ⊕ᵥ 0)), by simp [← ext_iff, middleGram,
+                                                 map_ofNat]; grind [I_sq],
     by simp; grind [card_pos_iff.2 ⟨𝔰.k₀⟩], by simp [middleGram]⟩
 
 /-- For nonempty κ, k = |κ|, the map ω ↦ |ω|² carries Lebesgue measure on ℂ^κ to the measure π^k
@@ -154,7 +155,7 @@ def cellChart : 𝔰.G₁ := let a := c / min 1 ‖c‖
   dite (l = 𝔰.ϱ ∧ 1 ≤ ‖a‖) (fun h ↦ U.of IsHermUnit.isUnit (fromBlocks 1 0 0 (((diagonal (update 1
     𝔰.k₀ (conj a))).fromBlocks (replicateCol _ s) (-replicateRow _ s) (of fun _ _ ↦ -a)).fromBlocks
     0 0 1)) (by simp [s, splitGram, middleGram, ← ext_iff, diagonal_apply, update_apply,
-    apply_ite conj, ← ofReal_mul, RCLike.star_def, *]; grind [conj_mul'])) fun _ ↦ floorWeyl l c
+    ← ofReal_mul, RCLike.star_def, *]; grind [conj_mul'])) fun _ ↦ floorWeyl l c
 
 /-- The density of floor l at c: |c|^{2(k−1)+4(ϱ−l)} for l < ϱ, and 2π^k max(|c|²−1,
 0)^{k−1}/(k−1)! otherwise, where k = |κ|. -/
@@ -220,11 +221,11 @@ measure δ^(ϱ). -/
 lemma map_orbitPoint_cellLaw_top (_ : 1 < 𝔰.k) : (cellLaw 𝔰.ϱ ∗ₘ volume.map embedH).map
   (orbitPoint 𝔰.top) = (complexBasis 𝔰).floorQuadric 𝔰.top := ext_of_lintegral _ fun f hf ↦ by
   let χ Γ (p : ℂ × U 1) := open Calc in update
-    (𝔰.definiteCols *ᵥ (√(Γ + ‖p.1‖ ^ 2) * p.2.1.1 · 𝔰.k₀)) 𝔰.z p.1
+    (𝔰.definiteCols *ᵥ (√(Γ + ‖p.1‖ ^ 2) * p.2.val.val · 𝔰.k₀)) 𝔰.z p.1
   erw [(HyperbolicBasis.isDisintegration_floorVolume _ _
     (map_inclMatrix_eq_floorVolume (inr ∘ inl))).unique (l' :=
     ((fun Γ ↦ map (χ Γ) (volume.withDensity fun p ↦ .ofReal (sphereDensity 𝔰.k (Γ + ‖p.1‖ ^ 2)⁺)))
-    <| 2 * im ·.1)) ⟨fun a s ↦ ?_, fun f m ↦ ?_⟩] <;> simp (disch := with_unfolding_all fun_prop)
+    <| 2 * im ·.val)) ⟨fun a s ↦ ?_, fun f m ↦ ?_⟩] <;> simp (disch := with_unfolding_all fun_prop)
     only [lintegral_map, lintegral_mconv, lintegral_withDensity_eq_lintegral_mul, Pi.mul_apply]
   on_goal 2 =>
     exact continuous_lintegral_and_lt_top ((s.image_auto (· 𝔰.z)).prod isCompact_univ)
@@ -249,8 +250,7 @@ lemma map_orbitPoint_cellLaw_top (_ : 1 < 𝔰.k) : (cellLaw 𝔰.ϱ ∗ₘ volu
         2 * (ENNReal.ofReal
             (π ^ card 𝔰.κ / (Nat.factorial (card 𝔰.κ - 1)) * radius ^ (card 𝔰.κ - 1)) *
           ∫⁻ u : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ), f
-            ((∑ i : 𝔰.κ, (∑ j : 𝔰.κ,
-              conj (if i = j then u.val.val j 𝔰.k₀ * √radius else 0)) *
+            ((∑ i : 𝔰.κ, conj (u.val.val i 𝔰.k₀ * √radius) *
                 (u.val.val i 𝔰.k₀ * √radius)) - ‖c‖ ^ 2,
               submatrix 1 id (inr ∘ inl) *ᵥ
                 ((u.val.val *ᵥ √radius • Pi.single 𝔰.k₀ 1) ⊕ᵥ uniqueElim c))) =
@@ -260,7 +260,7 @@ lemma map_orbitPoint_cellLaw_top (_ : 1 < 𝔰.k) : (cellLaw 𝔰.ϱ ∗ₘ volu
       simpa [-mulVec_smul, ← mul_div, mul_assoc, radius, sub_eq_add_neg,
         posPart_of_nonneg positive.le] using comparison
     congr! 5 with u
-    simp [-mulVec_smul, χ, apply_ite conj, mul_left_comm I, -map_mul, ← Finset.sum_mul,
+    simp [-mulVec_smul, χ, mul_left_comm I, -map_mul, ← Finset.sum_mul,
       by simpa using congr(diag $(u.property) 𝔰.k₀)]; norm_cast; grind
   · simp_all only [mem_Ioi, not_lt, Nat.abs_ofNat, ENNReal.ofReal_ofNat, mul_zero, sphereDensity, ←
     mul_div, mul_im, ofReal_re, I_im, mul_one, ofReal_im, I_re, add_zero, posPart_of_nonpos, ne_eq,

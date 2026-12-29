@@ -36,7 +36,7 @@ instance : SigmaFinite (orbitMeasure ν (@volume 𝔰.G₁ _)) :=
   .withDensity_of_ne_top ((Classical.epsilon_spec h.out).ae_lt_top.mono (by order))
 
 lemma measurePreserving_pi_orbitMeasure {P} [Fintype P] :
-  MeasurePreserving (fun p ↦ (p.2 · |>.1) * p.1) (.prod (.pi fun _
+  MeasurePreserving (fun p ↦ (p.2 · |>.val) * p.1) (.prod (.pi fun _
   ↦ orbitMeasure ν volume) (.pi fun _ ↦ ν)) (@volume (P → 𝔰.G₁) _) := (measurePreserving_pi _ _
   fun _ ↦ measurePreserving_orbitMeasure).comp (measurePreserving_arrowProdEquivProdArrow ..).symm
 
@@ -260,7 +260,7 @@ lemma hasSum_amplitudeSum_change_of_weight c s c' (φ : _ → _ → _) (h : ∀ 
   let ρ := (@count X _).prod (@volume Y _)
   have p (u : Δ) : MeasurePreserving (u • ·) ρ ρ :=
     (measurePreserving_count (MulAction.toPerm u)).prod (measurePreserving_mul_left ..)
-  have := MeasurableSMul₂.mk (measurable_from_prod_countable_right (p · |>.1))
+  have := MeasurableSMul₂.mk (measurable_from_prod_countable_right (p · |>.measurable))
   have := (((smulInvariantMeasure_tfae Δ ρ).out 7 1).1 p :)
   have k (choice : Side) (u : Δ) p : K choice (u • p) = K choice p := by
     simp +zetaDelta [besselKernel, HSMul.hSMul, besselFn_mul_of_mem_classUnip]
@@ -285,7 +285,7 @@ lemma hasSum_amplitudeSum_change_of_weight c s c' (φ : _ → _ → _) (h : ∀ 
         ‖S.besselKernel (σ := side) γ y - S.besselKernel (σ := .cut) γ y‖ₑ) c')
         (amplitudeAbs_lt_top_and_cut_le (side := side) T c s).2)⟩
   exact ((q b).1.tsum_eq ▸ @q (Function.uncurry (φ ·)) ⟨measurable_from_prod_countable_right
-    (hm ·), ((lintegral_count _).trans <| h _ ·.1.2 _)⟩ :)
+    (hm ·), ((lintegral_count _).trans <| h _ ·.1.property _)⟩ :)
 
 /-- Let T be stable, σ over (c,t,c₁) and σ' over (c',t',c₁') lie in S, with γ ∈ T iff σγσ'⁻¹ ∈
 T. If a continuous linear L takes the kernel at (γ,y) to that at (σγσ'⁻¹,σy), then A_T(c,

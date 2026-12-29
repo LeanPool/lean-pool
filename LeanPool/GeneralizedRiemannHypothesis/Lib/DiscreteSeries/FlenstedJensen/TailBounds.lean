@@ -41,7 +41,7 @@ lemma norm_dsCoeff_sub_le : ‖l.dsCoeff (x * g :) - l.dsCoeff x‖ ≤ 100 *
     simp [A, mem_U.1]; module)
   refine (forall₂_and.1 ?_).elim
     (by simpa [A, c] using (convex_Icc ..).norm_image_sub_le_of_norm_deriv_le (f :=
-    (l.dsCoeffSmooth.1 <| x * c ·)) · · unitInterval.zero_mem unitInterval.one_mem)
+    (l.dsCoeffSmooth.val <| x * c ·)) · · unitInterval.zero_mem unitInterval.one_mem)
   intro t ⟨_, ht⟩; have b : ‖((t - 1) * 2⁻¹) • A‖ ≤ 2⁻¹ := by grw [norm_smul, a]; simp; grind
   let u := Units.oneSub _ (b.trans_lt (by bound))
   obtain ⟨j : ‖u⁻¹.val‖ ≤ 2, ⟨v, _, w⟩, _⟩ := tsum_of_norm_bounded hasSum_geometric_two (by

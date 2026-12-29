@@ -303,7 +303,7 @@ lemma HodgeTest.existsUnique_lift_away g (h : (Submonoid.powers g).IsLocalizatio
   ∃! y : _ ⟶ Z, (withIndex ι).map f ≫ y = φ := have s i : f ∘ _ = Pi.single i 1 := by bound
   let := f.hom'.toAlgebra; have : Away g B := ⟨h⟩
     Injective.existsUnique_of_mem_range (fun _ _ e ↦ hom_ext (CommAlgCat.Hom.ext
-      (algHom_ext (.powers g) (by congrm $e.1.hom'))) (s · ▸ congr($e.2 _))) ⟨⟨CommAlgCat.ofHom
+      (algHom_ext (.powers g) (by congrm $(e).1.hom'))) (s · ▸ congr($(e).2 _))) ⟨⟨CommAlgCat.ofHom
       (Away.liftAlgHom _ u), semilinearOfBasis ..⟩,
       hom_ext (by ext; apply lift_eq) (s · ▸ semilinearOfBasis_single ..)⟩
 

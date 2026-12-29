@@ -51,13 +51,15 @@ lemma exists_rep_inflateConj hw {κ} : let π := ((stdSpace E n).formTranslation
   have H : K = invariants ((π.comp (Kw ..).subtype).comp reduceGL.ker.subtype) := by aesop
   refine ⟨(Units.coeHom _).comp
     (reduceGL.liftOfSurjective reduceGL_surjective ⟨(subrepresentation (π.comp
-    (Kw ..).subtype) _ fun k v ↦ H ▸ .imp (le_comap_invariants _ _ _ ·) (W.2 _ ·)).asGroupHom, fun k
+    (Kw ..).subtype) _ fun k v ↦ H ▸ .imp (le_comap_invariants _ _ _ ·)
+        (W.apply_mem_toSubmodule _ ·)).asGroupHom, fun k
     h ↦ by ext v : 3; exact H.le v.property.1 ⟨k, h⟩⟩),
-    fun X v ↦ ⟨(heckeFun_eq_sum (r := (·.1) ∘ surjInv
+    fun X v ↦ ⟨(heckeFun_eq_sum (r := (·.val) ∘ surjInv
     reduceGL_surjective) (s := ⊤) ?_ v.property.1 ?_ ?_).2.trans ?_,
     (and_iff_right (congr($(H.le v.property.1
-    ⟨·, ·⟩).1))).trans ?_⟩⟩ <;> simp +contextual [surjInv_eq, asAlgebraHom_eq_sum, Subtype.ext_iff,
-    Set.InjOn, inv_mul_eq_one, QuotientGroup.eq, ← InvMemClass.coe_inv, -Subgroup.coe_inv] <;> rfl
+    ⟨·, ·⟩).val))).trans ?_⟩⟩ <;> simp +contextual [surjInv_eq, asAlgebraHom_eq_sum,
+        Subtype.ext_iff,
+    Set.InjOn, inv_mul_eq_one, QuotientGroup.eq, ← InvMemClass.coe_inv] <;> rfl
 
 lemma reduceGL_map_locMap [CMType E'] {u : FinPlace _} {ι} (e : u.comap ι = w) ψ (hψ : ∀ x, ψ
   (algebraMap _ _ x) = ↑(.mapRingHom ι x : 𝓞 E')) g a : reduceGL ⟨.map (n := n) _ g, a⟩ = (reduceGL

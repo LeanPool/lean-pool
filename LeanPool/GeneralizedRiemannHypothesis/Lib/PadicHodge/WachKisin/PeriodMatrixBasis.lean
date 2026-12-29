@@ -21,6 +21,7 @@ This file: Kisin lattice of a period matrix is free and dense up to p-powers. -/
 namespace GRH
 
 attribute [-instance] Subalgebra.moduleLeft
+attribute [-simp] isUnit_natCast_iff_eq_one
 
 namespace Lift
 
@@ -89,7 +90,7 @@ include hU
 namespace IsPeriodMatrix
 
 lemma mulVec_injective : Injective U.mulVec := mulVec_injective_of_det_ne_zero (by
-  simpa [·, @smul_def _ BPlus] using congr($(hU.1.choose_spec).det).symm)
+  simpa [·, @smul_def _ BPlus] using congr($(hU.exists_inv.choose_spec).det).symm)
 
 private lemma exists_spanning_matrix : ∃ (Q : Matrix d d Ainf) (Z : Matrix d d BPlus),
     (∀ i j, Z i j ∈ c.bicommutant) ∧ U * Z = c.E.val ^ h • Q.map ainfToBPlus ∧
@@ -103,7 +104,7 @@ private lemma exists_spanning_matrix : ∃ (Q : Matrix d d Ainf) (Z : Matrix d d
   choose y (ey : ∀ j, U *ᵥ (↑) ∘ y j = _) using P.coe_mem
   have rankBound : Module.rank c.S P ≤ card d := by
     exact rank_le fun b li ↦
-      have I {a : b → Ainf} : ∑ j, a j • (·.1) ∘ y j = 0 ↔ ∑ j, a j • j.val.val = 0 :=
+      have I {a : b → Ainf} : ∑ j, a j • (·.val) ∘ y j = 0 ↔ ∑ j, a j • j.val.val = 0 :=
         (K.eq_iff.iff (g.map_eq_zero_iff fun _ _ ↦ by simp [g, smul_def])).1 (by simp [*])
       by
         simpa using (linearIndependent_iff.2 fun a ↦
@@ -112,7 +113,7 @@ private lemma exists_spanning_matrix : ∃ (Q : Matrix d d Ainf) (Z : Matrix d d
               simpa [smul_def, mul_comm] using congr(c.extendedCoord i ∘ $e)))) j) ∘
             I.2).cardinal_le_rank
   have ⟨⟨_, b⟩, _⟩ := free_finite_of_rank_le rfl (isHausdorff_of_injective_pi c.maxIdeal P.subtype)
-    (fun ⟨x, y, k⟩ _ e ↦ (pi_dvd_iff.2 (prime_p.2.2 _ _ ⟨_, congr($e.1 ·)⟩ |>.resolve_left
+    (fun ⟨x, y, k⟩ _ e ↦ (pi_dvd_iff.2 (prime_p.2.2 _ _ ⟨_, congr($(e).val ·)⟩ |>.resolve_left
       c.not_p_dvd_z)).rec (by
         rintro w rfl
         exists ⟨w, (⟨_, hu⟩ * y ·), by

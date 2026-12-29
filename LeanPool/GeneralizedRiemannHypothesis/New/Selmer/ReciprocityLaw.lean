@@ -115,7 +115,7 @@ private lemma card_killed_cocycles {r : ℕ} {I : Type*} {ι : Type} {k q : ℕ}
     not_exists] at n
   let places := Sum.elim s.v (v ∘ t)
   let inertia := inertiaAbove {w | ↑q ∉ w.asIdeal ∧ w ∉ Set.range places}
-  let s' : SplitPlaces ℓ q inertia O _ := ⟨fun _ h ↦ congr($h.2), hm.trans s.dvd_level, places,
+  let s' : SplitPlaces ℓ q inertia O _ := ⟨fun _ h ↦ congr($(h).2), hm.trans s.dvd_level, places,
     s.v_injective.sumElim (Bool.injective_iff.2 (n (t _)).1) (by simp [n]),
     (Sum.rec s.level_notMem fun b ↦ (n (t b)).2.1),
     Sum.rec s.valRing (B ∘ t),
@@ -128,7 +128,7 @@ private lemma card_killed_cocycles {r : ℕ} {I : Type*} {ι : Type} {k q : ℕ}
       · rintro ⟨w, hq, hw, A, hA, hg⟩
         exact ⟨w, ⟨hq, hw⟩, A, hA, hg⟩), (s.inertiaGroup_le
     · · |>.trans u), fun F _ h ↦ s.principal_sup_idelesUnitOff F (@h · · <| inclusion u ·)⟩
-  have c : W.FiniteKilledFixedInj ℓ O 1 0 := ⟨‹_›, by simp [← hM], fun _ h ↦ (congr($h.1 ·)),
+  have c : W.FiniteKilledFixedInj ℓ O 1 0 := ⟨‹_›, by simp [← hM], fun _ h ↦ (congr($(h).1 ·)),
     fun _ _ ↦ by simp⟩
   let target := selmerZ1 W S P (fun u ↦
     .pi {g : decompGroup Gal(Ω/K) (P u) | ↑ℓ ∈ u.asIdeal → κ g = 1} ⊥) (Set.range places)

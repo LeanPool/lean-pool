@@ -146,7 +146,7 @@ lemma besselU_dense {T : 𝔰.Form E} [IsHermUnit T] {T' : 𝔰.Form (𝔸f E)} 
         fun_prop))
         ((DenseRange.piMap fun _ ↦ denseRange_algebraMap_finAdele).prodMap
         ((show Function.Surjective
-        skewPart from (⟨TraceOne.τ * ·.1, by simp [skewPart, ← add_mul]⟩)).denseRange.comp
+        skewPart from (⟨TraceOne.τ * ·.val, by simp [skewPart, ← add_mul]⟩)).denseRange.comp
         denseRange_algebraMap_finAdele (by fun_prop)) _) fun _ ⟨q, k⟩ ↦
         k ▸ ⟨_, unipotentBelow_le_besselU
           (heisenbergElem_mem_floorUnipotent _ (q.1, skewPart q.2)).2,

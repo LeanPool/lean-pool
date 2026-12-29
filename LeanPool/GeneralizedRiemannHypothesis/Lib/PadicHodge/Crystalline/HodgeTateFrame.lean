@@ -202,7 +202,7 @@ lemma IsPotCrys.top_le_span_fixed (h : IsPotCrys ρ) (δ : R →ₐ[ℤ_[p]] Pad
     e.equivFun.toLinearMap)).map_span_le _ (restrictScalars ..)).2 (fun y h ↦ subset_span (by
     apply EventuallyEq.trans _ (h.out.mono fun _ ↦ congrArg _)
     exact y.inductionOn (fun _ x ↦
-      .mono (.all (eventually_nearOne_apply_eq Γ <| δ <| e.1 x ·)) (by
+      .mono (.all (eventually_nearOne_apply_eq Γ <| δ <| e.repr x ·)) (by
       simp [funext_iff, tensorAction, ← toMatrix_mulVec_repr e, mulVec_eq_sum, Algebra.smul_def,
         mul_sum]
       grind)) fun _ _ ↦ by simpa using .add)) ⟨1 ⊗ₜ e ·, h.ge ⟨⟩, by aesop⟩)).ge

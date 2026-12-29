@@ -140,7 +140,7 @@ instance : TopologicalSpace (ComplexPoint A) := .induced
     (fun x U f O ↦ IsRegularOn f U ∧ IsOpen O ∧ LandsIn x.left U ∧ f _ x.left ∈ O) inferInstance
 
 lemma continuousAt_complexPoint_iff : ContinuousAt γ t₀ ↔
-  HasGermAt (ContinuousAt · t₀) (γ · |>.1) t₀ := by
+  HasGermAt (ContinuousAt · t₀) (γ · |>.left) t₀ := by
   simp [ContinuousAt, tendsto_pi_nhds, nhds_induced, tendsto_nhds_Prop, HasGermAt, @nhds_def ℂ]
   grind [@isOpen_univ ℂ _]
 
@@ -149,9 +149,9 @@ holomorphic local inverse ψ; φ takes holomorphic families through x to analyti
 zero derivative in directions where the family is constant to first order. -/
 lemma exists_holomorphic_chart (hd : SmoothOfRelativeDimension d A.hom) x :
     ∃ φ, ∃ (ψ : (Fin d → ℂ) → ComplexPoint A), φ x = 0 ∧
-  (∀ᶠ y in 𝓝 x, ψ (φ y) = y ∧ ContinuousAt φ y) ∧ φ ∘ ψ =ᶠ[𝓝 0] id ∧ HolomorphicAt (ψ · |>.1) 0 ∧
-  ∀ {P} [FinComplexSpace P] {γ} {w : P}, γ w = x → HolomorphicAt (γ · |>.1) w →
-  AnalyticAt ℂ (φ ∘ γ) w ∧ ∀ v, IsFirstOrderConst (γ · |>.1) w v → fderiv ℂ (φ ∘ γ) w v = 0 := by
+  (∀ᶠ y in 𝓝 x, ψ (φ y) = y ∧ ContinuousAt φ y) ∧ φ ∘ ψ =ᶠ[𝓝 0] id ∧ HolomorphicAt (ψ · |>.left) 0 ∧
+  ∀ {P} [FinComplexSpace P] {γ} {w : P}, γ w = x → HolomorphicAt (γ · |>.left) w →
+  AnalyticAt ℂ (φ ∘ γ) w ∧ ∀ v, IsFirstOrderConst (γ · |>.left) w v → fderiv ℂ (φ ∘ γ) w v = 0 := by
   obtain ⟨V, hV, U, hU, hx, e, ι, σ, _, _, P, (_ : _ - _ = d)⟩ :=
       hd.exists_isStandardSmoothOfRelativeDimension (x.left (closedPoint ℂ))
   obtain ⟨_, hx, h1⟩ := Inhabited.mk x,
@@ -234,7 +234,7 @@ lemma LineBundle.IsProjEmbedding.nonempty_uniformisation [IsAbelianScheme A] (hN
     (Eq.subst _ hol).comp, analyticAt_fst, analyticAt_snd]) _)).1
   have K z := (neg_add_cancel z ▸ (((Eq.subst (by aesop) hol).comp a).exists_isHomogCoords
     hN.1).elim fun _ ⟨a, c⟩ ↦ .of_isHomogCoords hN a (c.mp (L.mono (by lia))) :
-    HolomorphicAt (e · |>.1) (-z + z)).comp (by fun_prop)
+    HolomorphicAt (e · |>.left) (-z + z)).comp (by fun_prop)
   use e, e.ker.toIntSubmodule, fun y ↦ (exists_point_over _ ((IsAbelianScheme.nsmul_surjective _
     i.index_ne_zero).surj _)).elim fun x h ↦ (OverMorphism.ext h : homMk x (y.w ▸ h ▸ by
     simp) ≫ _ = y) ▸ by

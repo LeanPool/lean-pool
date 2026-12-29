@@ -72,7 +72,7 @@ lemma crysCocycles.apply_mul [Module.Free ℤ_[p] T] : c ∈ crysCocycles ρ →
 /-- Saturation of Z_f(T): if a is a non-zero element of Z_p and a·c lies in Z_f(T), then c lies
 in Z_f(T). -/
 lemma crysCocycles.of_smul {a : ℤ_[p]} (ha : a ≠ 0) : a • c ∈ crysCocycles ρ → c ∈ crysCocycles ρ :=
-  .imp' (algebraMap _ Bcris a.1⁻¹
+  .imp' (algebraMap _ Bcris a.val⁻¹
   • ·) (by simp_all [↓tensorAction_smul, ← smul_sub, eq_inv_smul_iff₀, ← algebraMap_smul ℚ_[p] a])
 
 open LinearEquiv Filter Module Submodule LinearMap Finset  hodgeTateMaps Algebra
@@ -91,7 +91,7 @@ variable {p : ℕ} [ThePrime p] {Γ R T T' R' ι κ : Type _} [Group Γ] [CommRi
 spaces `hodgeTateMaps` for u, of T at γ and T' at γ' = γ∘φ. -/
 def hodgeTateMaps.pull [RingHomCompTriple φ (toRingHom γ) γ'] (i : _ →ₛₗ[φ] T) (hi : ∀ᶠ g in nearOne
   Γ, ∀ x, i (σ g x) = ρ g (i x)) : hodgeTateMaps ρ γ u →ₗ[PadicAlgCl p] hodgeTateMaps σ γ' u :=
-  ⟨⟨fun f ↦ ⟨f.val ∘ₛₗ i, (i · |> f.2 |>.mp (hi.mp (by simp_all)))⟩, by tauto⟩, by tauto⟩
+  ⟨⟨fun f ↦ ⟨f.val ∘ₛₗ i, (i · |> f.property |>.mp (hi.mp (by simp_all)))⟩, by tauto⟩, by tauto⟩
 
 /-- Extension of scalars: if f: T → T' is semilinear along φ: R → R', maps a basis to a basis
 and is equivariant near 1, R' algebraic over Z_p, then the jump u has the same multiplicity
@@ -103,7 +103,8 @@ lemma jump_baseChange {φ} (f : T →ₛₗ[toRingHom φ] _) (b : Basis ι R T) 
   finrank_eq {pull f hf,
     (Equiv.ofBijective (comp · f) (.of_comp_left (by simpa only [evalOnBasis, ← hb] using!
     (evalOnBasis b').bijective) (evalOnBasis b).injective)).subtypeEquiv fun F ↦ ⟨(pull f hf ⟨F, ·⟩
-  |>.2), (mem_hodgeTateMaps_of_span b'.span_eq fun i ↦ · (b i) |>.mp (hf.mp (by aesop)))⟩ with}
+  |>.property), (mem_hodgeTateMaps_of_span b'.span_eq fun i ↦ · (b i) |>.mp (hf.mp (by aesop)))⟩
+      with}
 
 /-- If ρ'(g) = a(g)ρ(g) with scalars a(g) in R, and some nonzero y in C_p has γ(a(g))y =
 χ(g)^(−v)·g y near 1, then the multiplicity of the jump u+v of ρ' at γ equals that of u for
@@ -167,7 +168,7 @@ lemma hasJumps_of_cyclotomicGp_zpow (c : ℤ) (h : ∀ (g : Γ) (x : T), ρ g x 
     change ((1 : Matrix (Fin (finrank R T)) (Fin (finrank R T)) ℂ_[p]) *
       ((ρ g).toMatrix e e).map γ) i l = _ • toGp g • (1 : Matrix _ _ ℂ_[p]) i l
     simp +contextual [h, LinearMapClass.map_smul_of_tower (S := R), Matrix.one_apply,
-      toMatrix_apply, apply_ite, eq_comm]
+      toMatrix_apply, apply_ite]
   obtain ⟨h_jumps, -⟩ := hasJumps_of_rows e 1 (fun _ ↦ -c) (.of_forall h_rows)
   simpa using h_jumps
 
@@ -203,7 +204,7 @@ lemma exists_jump_of_linearIndependent : jump σ γ' u ≠ 0 → ∃ i, jump (τ
   choose _ _ _ _ b hb _ using (h · |>.exists_isHodgeTateFrame (finBasis ..) _); have := of_basis e
   contrapose; simpa [jump_eq_zero_iff] using fun z _ m ↦ (span_eq_bot.2 (by aesop)).le
     ((mem_span_same_weight · m (top_le_span_pullback e f hi b ⟨⟩)) (pull _ (hf _) ⟨_,
-    hb _ ·.2⟩ |>.2))
+    hb _ ·.2⟩ |>.property))
 
 include h in
 omit [Module ℤ_[p] T] [IsScalarTower ℤ_[p] R T] in
@@ -239,7 +240,7 @@ lemma linearIndependent_emb_coords (hi : ∀ x, (∀ i, f i x = 0) → x = 0) :
   let γ : R →ₐ[ℤ_[p]] ℂ_[p] := IsAlgClosed.lift; algebraize [γ.toRingHom]
   simpa [c] using (congr($(linearIndependent_iff.1 e.linearIndependent c (hi _ fun _ ↦ (finBasis
     ..).forall_coord_eq_zero_iff.1 fun _ ↦ (faithfulSMul_tower_top ℤ_[p] ..).algebraMap_injective _
-    _ (by simpa [smul_def'] using! congrFun g ⟨(_, _), _⟩ : γ _ = γ _)) ·).1))
+    _ (by simpa [smul_def'] using! congrFun g ⟨(_, _), _⟩ : γ _ = γ _)) ·).val))
 
 /-- For Z_p-linear maps f_i: T' → S_i and a pair (i, γ), the map f_i regarded as semilinear
 along the structure map Z_p → R; it does not depend on γ. -/

@@ -145,7 +145,7 @@ lemma exists_decay_bound (f : l.DsModule) (c : ℕ) (hc : c ≤ gapThreshold n A
   ∀ g, ‖f.val.val g‖ ≤ K * (2 / ‖g.val.val‖) ^ c :=
       (exists_smear_dsCoeffSmooth_eq hg f).elim fun α e ↦
   e ▸ ⟨_, fun g ↦ .trans_eq (norm_integral_le_of_norm_le
-  ((integrable_bump_inv_smul (E := ℂ) (‖·.1.1‖ ^ c) α (by fun_prop)).norm.mul_const _)
+  ((integrable_bump_inv_smul (E := ℂ) (‖·.val.val‖ ^ c) α (by fun_prop)).norm.mul_const _)
   (.of_forall (fun y ↦ by
   grw [norm_smul, dsCoeffSmooth, norm_dsCoeff_le_pow hg hc]
   have normBound : ‖g.val.val‖ ≤ ‖(g * y).val.val‖ * ‖y.val.val‖ := by
@@ -216,7 +216,7 @@ lemma toL2_spec : IsDerivedAction rightRegularL2 hg.toL2 l.dsAction ∧
     rightRegularL2 g (hg.toL2 y) = smear _ c β g :=
     (simpleFunc.denseRange (by simp)).eq_of_inner_right ℂ fun w ↦
     toLp_toSimpleFunc w ▸ .trans (by simpa [toL2, i, -map_mul, ← e, mul_left_comm, mul_comm] using
-    (_root_.GRH.integral_conv (· * g) (((SimpleFunc.memLp_iff_integrable nofun).1
+    (_root_.GRH.integral_conv (· * g) (((SimpleFunc.memLp_iff_integrable (p := 2) (by simp)).1
     (simpleFunc.memLp w)).inner_const 1) (integrable_bump_inv_smul 1 β (by fun_prop)) (.of ⟨_,
     norm_dsCoeff_le_one hg⟩)).1)
     (integral_inner (integrable_bump_inv_smul (hF := by fun_prop) ..) _)

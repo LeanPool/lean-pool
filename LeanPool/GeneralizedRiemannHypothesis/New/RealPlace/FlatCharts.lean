@@ -232,7 +232,8 @@ fl_a(u)Λ^{j+2}∫_{size j}Ψ dv. -/
 lemma lintegral_heisenbergMeasure_le {Φ Ψ : _ → _} (u : Aˣ) (k : ∫⁻ x in Γ.vecsOfSize j,
   Ψ x ∂floorVolume a.succ ≤ M) (h : ∀ t, let n := heisenbergElem a t; Φ n ≠ 0 →
     (∃ ν ∈ T.unipotentBelow a, u⁻¹.val • (((ν * n⁻¹).val.val - 1) · (eStar a)) ∈ Γ.vecsOfSize j) ∧
-  Φ n ≤ C * Ψ (u⁻¹.val • inclMatrix A (·.1) *ᵥ t.1)) (e : F.floorModulus a u * (Γ.Λ ^ (j + 2) * M) ≤
+  Φ n ≤ C * Ψ (u⁻¹.val • inclMatrix A (·.val) *ᵥ t.1)) (e : F.floorModulus a u * (Γ.Λ ^ (j + 2) *
+      M) ≤
   K := by simp [floorModulus]; ring_nf; gcongr <;> simp) (m : Measurable Ψ := by fun_prop) : ∫⁻ n,
   Φ n ∂heisenbergMeasure a ≤ C * K := by
   grw [← e, mul_rotate', mul_rotate, floorModulus, mul_mul_mul_comm, mul_assoc, heisenbergMeasure,

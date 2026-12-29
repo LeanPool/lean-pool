@@ -254,8 +254,6 @@ private lemma borderedGram_right_before_after
   simp +contextual (disch := omega) only [frame_inverse_entry (γ := γ), reverse,
       eq_comm,
       ite_eq_right]
-  simp +contextual (disch := omega)
-
 
 private lemma borderedGram_right_before_last
     (a : {a : Fin 𝔰.ϱ // a.val < j.val}) (b : Unit) :
@@ -285,7 +283,6 @@ private lemma borderedGram_right_after_after
   simp +contextual (disch := omega) only [frame_inverse_entry (γ := γ), reverse,
       eq_comm,
       ite_eq_right]
-  split <;> simp only [star_one, star_zero]
 
 private lemma borderedGram_right_after_last
     (a : {a : Fin 𝔰.ϱ // ¬a.val < j.val}) (b : Unit) :
@@ -315,8 +312,7 @@ private lemma borderedGram_right_last_after
   obtain ⟨reverse, zRow, zCol, zDiagonal⟩ := frame_inverse_entries (S := S) (γ := γ)
   simp +zetaDelta [borderedGramReordered, borderedBlock, splitGram, middleGram, frameGram]
   simp +contextual (disch := omega) only [frame_inverse_entry (γ := γ),
-      zCol, mul_comm (↑S.N : E),
-      ite_eq_right]
+      zCol, mul_comm (↑S.N : E)]
   simp +contextual (disch := omega)
 
 
@@ -625,7 +621,7 @@ lemma exists_lifts_linkDiscSq_le [StablyUnram E] [Fintype τ]
     a) fun b d ↦ by simpa [classCoord_eq_fromBlocks, h₉] using hn.1 (inl b) (inl d)
   obtain ⟨d₁, h₄⟩ := @ne_zero_and_le_of_dvd (S.xRowsIndex j k) _ (mod_cast I ▸ (genIndex_pos
     a.det).ne') (submoduleIndex_dvd_of_le (mulVecBilin
-    ℕ _ _ ∘ₗ mulVecBilin ℕ _ (-(finAdeleMat u).submatrix (inl ·.1) inl)) (colLattice_le (⟨_,
+    ℕ _ _ ∘ₗ mulVecBilin ℕ _ (-(finAdeleMat u).submatrix (inl ·.val) inl)) (colLattice_le (⟨_,
     fun _ ↦ by simpa [classCoord_eq_fromBlocks] using hn.1 (inl _) <| inl ·, rfl⟩)) (colLattice_le
     (r.surjective.forall.2 (Sum.rec (mem_sup_right <| col_mem_colLattice ·) fun b ↦ mem_sup_left ⟨_,
     single_mem_intVectors b, by simpa [k, r, *, funext_iff, frameGram_termPosition, ← r.sum_comp,
@@ -735,7 +731,7 @@ lemma HasLevel.exists_mem_link_termDisc_eq (h : S.HasLevel j γ) : ∃ a y,
 lemma one_le_xRowsIndex_and_saturationIndex (h : γ ∈ S.termsOver c s c') (hc : S.HasLevel j γ) : 1 ≤
   S.xRowsIndex j (S.termPosition c c' γ) ∧ 1 ≤ S.saturationIndex (S.termPosition c c' γ) ∧ 0 <
   S.classGauge j c c' γ := (exists_basis_matrix _).choose_spec.elim (exists_lifts_linkDiscSq_le h
-  hc) |>.elim (by simp_all [classGauge, hc.minorNorm_pos, ← not_lt, pos_iff_ne_zero])
+  hc) |>.elim (by simp_all [classGauge, hc.minorNorm_pos, ← not_lt, _root_.pos_iff_ne_zero])
 
 private noncomputable def linkVectorPairMatrix
     (a a' : 𝔰.κ → E) (u u' : Unit → E) :

@@ -30,13 +30,13 @@ exhausting its sections. Then A is reduced and the complex points of the s(z) ar
 lemma isSeparatingFamily_atGeneric [Smooth A.hom] [IsProper A.hom] {Z s} (h : @Surjective Z (_ ⟶ A)
   s) : IsSeparatingFamily (atGeneric s) := ⟨isReduced (Limits.pullback.fst A.hom genericPt),
   .of_fibres (eq_const_of_subsingleton ‹ValuativeArc O›.genericPt _ ▸ genericPt.denseRange) _ fun _
-  y _ ↦ (bijective_restrict_genericPt.2.comp h (homMk y)).rec (⟨·, congr($(·).1)⟩)⟩
+  y _ ↦ (bijective_restrict_genericPt.2.comp h (homMk y)).rec (⟨·, congr($(·).left)⟩)⟩
 
 lemma HasThetaCoords.holomorphicAt [Finite κ] {Λ s L B χ θ} (h :
   @HasThetaCoords _ κ V _ Λ (atGeneric s) L B χ θ)
   (hL : L.IsProjEmbedding A.hom) z : HolomorphicAt (atGeneric s) z := .of_isHomogCoords hL
   (analyticAt_of_eventually_differentiable <| .of_forall <|
-      h.3 · |>.1) (.of_forall h.hasFieldCoords)
+      h.mem_thetaSpace · |>.1) (.of_forall h.hasFieldCoords)
 
 variable [IsAbelianScheme A] {L : LineBundle _ κ} (u : Uniformisation A V) {B χ θ} (h :
   HasThetaCoords u.L (atGeneric u.expMap) L B χ θ)
@@ -52,9 +52,10 @@ lemma exists_theta_evaluation {Λ s B} (h : HasThetaCoords Λ (atGeneric s) L B 
   ∀ a Φ, IsTranslationLift L (s a) Φ → ∃ c : ℂ, ∀ r, T (Φ r) = c • B.thetaShift a (T r) := by
   choose p n using (h.hasFieldCoords · |>.ne_zero)
   have := (h.hasFieldCoords · ·)
-  let T : L.H0 O →ₗ[O] _ := .pi fun z ↦ θ z (p z) • ⟨⟨(·.1 (p z) _ (atGeneric s z)), by simp⟩,
+  let T : L.H0 O →ₗ[O] _ := .pi fun z ↦ θ z (p z) • ⟨⟨(·.val (p z) _ (atGeneric s z)), by simp⟩,
     by simp [H0_smul, atGeneric, ValuativeArc.genericPt_eq, Algebra.smul_def]⟩
-  exact have E r g := ⟨(· ▸ fun i z _ ↦ by simp [T, r.2.1.2 i (p z), field, *]), by simp_all [T,
+  exact have E r g := ⟨(· ▸ fun i z _ ↦ by simp [T, r.property.1.2 i (p z), field, *]),
+      by simp_all [T,
       funext_iff, mul_div_cancel₀]⟩; ⟨T, E, by simp +contextual [*, coordSection, field], by
     rintro u rfl rfl; use fun s r _ ↦ H0_ext ((isSeparatingFamily_atGeneric
       u.surjective).pointFn_ext · · (by simp +contextual [(E ..).1 rfl, *])), fun a Φ ⟨w, b, e⟩ ↦
@@ -94,8 +95,8 @@ lemma exists_sections_of_translation_stable [Finite κ] [IsPosRiemann B] {n : �
   choose! l Φ hΦ s using H
   choose! c hc using (K _ _ <| hΦ · ·)
   obtain ⟨γ, γnz, H⟩ := h.isAppellHumbert.exists_proportional_orbit_lattice
-    (⟨_, hf ·⟩) (⟨_, h.3 ·⟩) i p c hn l (by simpa)
-    (y congr($(·).1 _)) fun a n ↦ ((hΦ a n).mul (hΦ _ (neg_mem n))).elim fun _ ⟨b, e⟩ ↦
+    (⟨_, hf ·⟩) (⟨_, h.mem_thetaSpace ·⟩) i p c hn l (by simpa)
+    (y congr($(·).val _)) fun a n ↦ ((hΦ a n).mul (hΦ _ (neg_mem n))).elim fun _ ⟨b, e⟩ ↦
     ⟨(b.2 (p, p) _ _ (by simpa)).unit, by
         simpa [↓G, ↓hc, *, h.isAppellHumbert.thetaShift_thetaShift,
     ValuativeArc.genericPt_eq, field, coordSection, b.1.1 _ _, L.transition_self, o.comp, atGeneric,

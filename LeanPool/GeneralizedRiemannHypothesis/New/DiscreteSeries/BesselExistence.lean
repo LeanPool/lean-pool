@@ -272,8 +272,8 @@ lemma IsSteep.exists_isTwoFactor_besselPairHom {X} [Fintype X] {B} {l : HCParam 
     .inr ·.succ) (fun k ↦ by
     ext; simpa [frameVector, Y, ↓mul_inclMatrix] using! (congr((g⁻¹.val.val *
     $z) _ (.inr k)).symm)) (fun k h ↦ (l2_opNorm_mulVec _ _).trans (le_of_sq_le_sq (by
-    simp only [CStarRing.norm_of_mem_unitary p.mem_unitary, id_eq, Nat.succ_eq_add_one, of_apply,
-        one_mul,
+    simp only [C, submatrix_apply, CStarRing.norm_of_mem_unitary p.mem_unitary, id_eq,
+      Nat.succ_eq_add_one, of_apply, one_mul,
       PiLp.norm_sq_eq_of_L2, reindex_equiv e, Equiv.symm_apply_apply, Fintype.sum_sum_type,
       fromBlocks_apply₁₂, Matrix.zero_apply, norm_zero, ne_eq, OfNat.ofNat_ne_zero,
       not_false_eq_true, zero_pow, sum_const_zero, fromBlocks_apply₂₂, Nat.add_eq_zero_iff,

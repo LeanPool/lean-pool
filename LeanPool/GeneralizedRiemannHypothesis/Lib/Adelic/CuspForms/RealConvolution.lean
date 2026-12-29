@@ -112,7 +112,7 @@ different signs s are at least 500|n|³ + B apart, then the product kernel `type
 cusp kernel of order B. -/
 lemma isCuspKernel_typeKernel [Nonempty n] {l B} (h : ∀ w, (toHCParam s (l w)).HasLargeGap B) :
   IsCuspKernel B (typeKernel (E := E) l s) :=
-  ⟨by use by fun_prop, .fintype_prod (h · |>.isIdempotentKernel_dsKernel.2) <;> simp [← (h
+  ⟨by use by fun_prop, .fintype_prod (h · |>.isIdempotentKernel_dsKernel.integrable) <;> simp [← (h
   _).isIdempotentKernel_dsKernel.apply_inv, (h _).isIdempotentKernel_dsKernel.apply_one_ne_zero,
   prod_eq_zero_iff, ← prod_div_distrib, ← (h _).isIdempotentKernel_dsKernel.convolution_eq],
   .congr (.norm (.fintype_prod (h · |>.integrable_norm_pow_smul_dsKernel
@@ -176,7 +176,8 @@ omit o
 Γ-invariant and right K-invariant. Then R(e)F is a form of type e fixed by K. -/
 lemma Space.exists_form_eq_realConv (k : IsIdempotentKernel α) : ∃ y : levelSpace (V.formRep α)
     K.toSubgroup,
-  y.val.val = realConv α F := ⟨⟨⟨_, (isAutomorphic_realConv K b r l k.integrable).elim (⟨·, ·.2, (by
+  y.val.val = realConv α F := ⟨⟨⟨_, (isAutomorphic_realConv K b r l k.integrable).elim (⟨·,
+      ·.bounded, (by
     simpa [-realConv, k.convolution_self] using realConv_realConv b · k.integrable 1)⟩)⟩,
   mem_levelSpace_formRep_iff.2 (by aesop)⟩, rfl⟩
 

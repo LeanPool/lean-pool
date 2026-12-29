@@ -103,8 +103,8 @@ private lemma reducible_countTerm_sum_zero {E n} [Field E] [Ψ : CMBase E] [Fint
   have R : .ker (r s) = leftRel (K.comap ((conjAtSplit _).comp (A g))) := by
     ext; simp [r, MarkedTriple, QuotientGroup.eq, ↓leftRel_apply, g]
   refine ⟨fun z e ↦ hN.2 l.1 (by simpa [← QuotientGroup.eq] using ((Quotient.mk_smul_out
-    ..).trans congr($e.1)).symm)
-      ((ratConj_eigenReflection _).trans congr(eigenReflection _ $e.2.1 _)),
+    ..).trans congr($(e).1)).symm)
+      ((ratConj_eigenReflection _).trans congr(eigenReflection _ $(e).2.1 _)),
     ((finite_quotient_image_of_isCompact
     ((isOpen_comap_conjAtSplit hN.1).preimage (.of_coeHom_comp (.const_add (by fun_prop) 1)))
     ((isCompact_LocInt _).matrix.image_auto (ofAdd <| aeval · (q g.val.charpoly)))

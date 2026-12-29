@@ -66,7 +66,7 @@ lemma isFilteredColimit_locConstSpec {c : Cocone L} (s : ∀ y : c.pt, ∃ j x, 
   ⟨fun j x l ↦ (isClopen_iff_zeroLocus.1 (x.isLocallyConstant.isClopen_fiber 0)).elim fun e ⟨i,
   o⟩ ↦ by
     obtain ⟨k, f, hf⟩ := h _ e ((i.map _).eq_zero_of_isNilpotent
-      (nilpotent_iff_mem_prime.2 (o.le congr($l.1 ⟨·, ·⟩) rfl)))
+      (nilpotent_iff_mem_prime.2 (o.le congr($(l).toFun ⟨·, ·⟩) rfl)))
     exact ⟨k, f, LocallyConstant.ext fun _ ↦ o.ge (by aesop)⟩,
   fun y ↦ (locallyConstant_mem_of_indicator (fun a e k ↦ (s e).elim fun j ⟨d, r⟩ ↦ (h _ (d * d - d)
   (by aesop)).elim fun i ⟨f, _⟩ ↦ by simpa only [← r, ← c.w f] using ⟨_, ι_desc_apply
@@ -98,7 +98,7 @@ lemma map_locConstClass {e : T' ⟶ T} {f : locConstSpec Λ B} {f' : locConstSpe
 
 lemma bijective_const_of_isDomain {Λ} [IsDomain B] :
   Bijective (⟨.const _ ·⟩ : Λ → ULift.{1} (LocallyConstant
-  (PrimeSpectrum B) Λ)) := ⟨fun _ _ ↦ (congr($(·).1 ⊥)), fun ⟨x⟩ ↦ x.eq_const ⊥ ▸ ⟨_, rfl⟩⟩
+  (PrimeSpectrum B) Λ)) := ⟨fun _ _ ↦ (congr($(·).down ⊥)), fun ⟨x⟩ ↦ x.eq_const ⊥ ▸ ⟨_, rfl⟩⟩
 
 lemma IsAcyclicOver.isCohomEquiv (a : IsDomain B) (b : IsDomain B') u (h : IsAcyclicOver q Λ)
     (h' : IsAcyclicOver q' Λ) : IsCohomEquiv (locConstCoeff Λ) (@freeAb.map T' T u)
@@ -126,7 +126,8 @@ lemma IsAcyclicOver.of_bijective (h : IsTest B) (b : ∀ {C}, Bijective (q C)) :
   (isBijective_reprBy_iff.1
   (.precomp_of_bijective (isBijective_of_repr _ (pointMap_id_bijective_of_fullyFaithful testIncl ⟨B,
   h⟩) bijective_id) q (Category.comp_id _) @b)).elim fun a b ↦
-  ((mk₀_bijective ..).comp (a.comp up_bijective)).imp_right (Nat.rec · fun _ _ ↦ (⟨0, (b _).1 _ ·⟩))
+  ((mk₀_bijective ..).comp (a.comp up_bijective)).imp_right (Nat.rec · fun _ _ ↦ (⟨0,
+      (b _).allEq _ ·⟩))
 
 /-- The functor restricting a set-valued functor on commutative rings to the full subcategory of
 test rings, by precomposition with the inclusion. -/

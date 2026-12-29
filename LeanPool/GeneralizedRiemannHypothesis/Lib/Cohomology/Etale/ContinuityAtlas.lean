@@ -53,8 +53,9 @@ lemma baseChangeOf.ext {A R s φ B} {x y : @baseChangeOf X R s A φ B} (h : x.va
 
 /-- For s: X → Y, the base change functor from functors over Y to functors over X, sending E → Y
 to X ×_Y E → X. -/
-@[implicit_reducible] def pullbackOver : Over Y ⥤ Over X := .mk (.mk <| fibreProd.fst s ·.3) fun f ↦
-  homMk (.mk (fun _ ↦ ↾(⟨(_, f.left _ _), congr(($f.w) _ _) ▸ ·.2⟩)) (by
+@[implicit_reducible] def pullbackOver : Over Y ⥤ Over X :=
+    .mk (.mk <| fibreProd.fst s ·.hom) fun f ↦
+  homMk (.mk (fun _ ↦ ↾(⟨(_, f.left _ _), congr(($f.w) _ _) ▸ ·.property⟩)) (by
     intro A B g
     apply ConcreteCategory.hom_ext
     intro z
@@ -156,17 +157,17 @@ lemma IsCohomContinuous.of_atlas {q} (r : @IsRelAffine (reprBy T) Y q) (hq : Has
       ⟨_, ⟨((d j).isPullback _).isoIsPullback _ _ (isPullback_fibreProd
         (p := (D.obj j).hom) (u := q))⟩⟩⟩
   let ⟨E, θ, _, s⟩ := Envelope.exists_functorial_test (Option.rec (colimit B) B)
-  let ε : pullbackOver q ⋙ forget _ ⟶ forget Y := .mk (fibreProd.snd _ ·.3)
+  let ε : pullbackOver q ⋙ forget _ ⟶ forget Y := .mk (fibreProd.snd _ ·.hom)
   let p := whiskerRight (NatTrans.op (B.whiskerLeft θ)) _ ≫ e.hom ≫ D.whiskerLeft ε
   let K {D} o e : HasCohomDenseImage Λ (reprMap _ ≫ Iso.hom e ≫ ε D) :=
     hq.of_preimage_le (mapOnTests _) fun A _ ⟨_, k⟩ ↦ ((e.app _).toEquiv.surjective.comp
-    (ULift.map_surjective.2 (s o A)) ⟨(_, _), k⟩).imp fun _ ↦ (congrArg (·.1.2) ·)
+    (ULift.map_surjective.2 (s o A)) ⟨(_, _), k⟩).imp fun _ ↦ (congrArg (·.val.2) ·)
   let a := coneOfPreserves (toArrowFunctor (.mk p)) (reprFunctor.mapCone (cocone _).op) hc
   let corepresentable m : (cech Arrow.leftToRight m).IsCorepresentable := ⟨isTerminalPUnit.from
     (ULift _), ⟨.mk (.mk ((cech ..).map · ⟨.up, by tauto⟩) (fun e ↦
-    ⟨↾(e.hom ·.1), ↾fun _ ↦ _, by ext; apply e.property _ 0⟩) (by
+    ⟨↾(e.val ·.down), ↾fun _ ↦ _, by ext; apply e.property _ 0⟩) (by
         ext; exacts [rfl, congr($(·.w) _)]))⟩⟩
-  refine .of_cech (onTests.mapArrow.mapCone a) (K ·.1 (e.app _) |>.isCohomEquiv)
+  refine .of_cech (onTests.mapArrow.mapCone a) (K ·.unop (e.app _) |>.isCohomEquiv)
     ((K none ((isLimitOfPreserves _ (isColimit _).op).conePointsIsoOfNatIso (isLimitOfPreserves _
     (isLimitOfReflects _ hc)) e)).mono ?_).isCohomEquiv (continuousUpTo_locConstCoeff (by tauto) _)
     fun m ↦

@@ -84,7 +84,7 @@ lemma crysCocycles.eventually_eq_pow_smul [Module.Finite ℤ_[p] T] (h : IsPotCr
     {c} (hc : c ∈ crysCocycles ρ) m : ∀ᶠ g in nearOne Γ, ∃ y, c g = p ^ m • y := by
   have e := finBasis ℤ_[p] T
   obtain ⟨χ : Continuous cyclotomicGp, _ : NormSMulClass ℤ_[p] ℂ_[p], P, k, H, -⟩ :=
-    continuous_cycChar p, ⟨(norm_smul ·.1)⟩, IsPotCrys.exists_isHodgeTateFrame (e.prod (.singleton
+    continuous_cycChar p, ⟨(norm_smul ·.val)⟩, IsPotCrys.exists_isHodgeTateFrame (e.prod (.singleton
     Unit _)) (isAdmissible_extensionRep (ρ := overZp ..) (id.smulRight ⟨_, hc⟩) h) (ofId ..)
   filter_upwards [H, Eventually.all fun i ↦ ((by fun_prop : ContinuousAt (fun g ↦ ‖∑ a, P (.inl i)
     a * (cyclotomicGp g ^ (-k a)).val • g • P⁻¹ a (.inr ())‖) 1).eventually_le_const (u := (p : ℝ) ^

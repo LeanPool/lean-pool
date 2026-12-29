@@ -57,8 +57,8 @@ lemma partner_mem_of_stdColDatum {p x s} (hp : p ∈ P) (hx : IsIntMatrix O x) (
     continuous_subtypeVal
   have continuousInverse : Continuous (fun k : intGL n V.O ↦ (k.val.inv : Matrix n n F)) :=
     Units.continuous_val.comp continuousCoe.inv
-  have L := isLocallyConstant_curry (Γ := intGL n O) (hS hp) (d.1 * ·.1.1 * ·)
-    (·.1.2 * d.2 * ·) (hg :=
+  have L := isLocallyConstant_curry (Γ := intGL n O) (hS hp) (d.val * ·.val.val * ·)
+    (·.val.inv * d.inv * ·) (hg :=
       ((continuousInverse.comp continuous_fst).matrix_mul continuous_const).matrix_mul
         continuous_snd)
   rw [← P.smul_mem_iff ((L.comp (‖· x‖)).continuous.integral_pos_of_hasCompactSupport_nonneg_ne_zero
@@ -114,7 +114,7 @@ lemma IntegralFrame.partner_mem_of_unimodular_vanishing {ψ} {M : Submodule ℂ 
     rw [Finset.sum_apply, ← sum_filter_ne_zero]
     apply sum_eq_card_nsmul
     simp_intro r hr [f, g]
-    obtain ⟨_, g, i, k, _⟩ := d (l r).det, show IsIntMatrix O ((l r).map (·.1)) by
+    obtain ⟨_, g, i, k, _⟩ := d (l r).det, show IsIntMatrix O ((l r).map (·.val)) by
       simp [IsIntMatrix], isIntMatrix_of_stdColDatum_ne_zero aK' hr.2
     obtain := d (det (of (⟨_, g.mul k · ·⟩) - of (⟨_, ϖ_mem⟩ * ⟨_, mul c i · ·⟩))), d (det (of (⟨_,
       g.mul k · ·⟩))), (aL.mul (g.mul k)).sub (i.smul ϖ_mem), invOnUnits_mul (χ :=

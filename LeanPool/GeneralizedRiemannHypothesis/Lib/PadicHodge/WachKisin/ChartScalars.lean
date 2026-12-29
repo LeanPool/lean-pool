@@ -72,9 +72,9 @@ lemma mem_of_fixed_thetaPhiInvS {K : Subalgebra ℚ_[p] _} {y} (h : ∀ g : Gp p
   (K.comap (algHom ..)))).le (x := y) fun g ↦ h _ fun n _ s ↦ (IsAIC.mem_range_of_isIntegralElem
   ((IsIntegral.of_mem_of_fg _ · _ s) ((Submodule.fg_range ((c.thetaPhiInvS n).toLinearMap
   ∘ₗ
-  ((Pi.basisFun ..).constr ℕ (c.z ^ ·.1)).restrictScalars _)).of_le (range_subset_iff.2
+  ((Pi.basisFun ..).constr ℕ (c.z ^ ·.val)).restrictScalars _)).of_le (range_subset_iff.2
   (c.exists_dvd_sub_sum_z_pow n rfl · |>.imp (by simp_all [dvd_iff_coe_dvd, frobE_dvd_iff]
-  ))))).tower_top).rec fun x ↦ (· ▸ (.trans (smul_coe_Cp ..) congr($(g.2 ⟨x, ·⟩))))
+  ))))).tower_top).rec fun x ↦ (· ▸ (.trans (smul_coe_Cp ..) congr($(g.property ⟨x, ·⟩))))
 
 /-- Let y in O^♭ be fixed by every g in G_p fixing S pointwise. For every N and all large n, the
 N-th component of y in O_C/p is the n-th component of the reduction modulo p of some s in S. -/
@@ -101,6 +101,7 @@ lemma eventually_exists_coeff_eq_of_fixed {y : OFlat} (h : ∀ g : Gp p, (∀ s 
 attribute [-instance] NormedAlgebra.toAlgebra NormedSpace.toModule Subalgebra.isScalarTower_left
 
 attribute [-simp] IsEmpty.forall_iff LinearMap.map_smul_of_tower isUnit_map_iff
+  isUnit_natCast_iff_eq_one
 
 lemma _root_.GRH.Lift.eq_zero_of_p_pow_amaxImage (h : ∀ n, ∃ w ∈ amaxImage, y = p ^ n * w) :
   y = 0 := let ⟨_, ⟨b, _⟩, _⟩ := h 0
@@ -179,10 +180,15 @@ lemma eq_zero_of_ainfToBPlus (G : _ →+ _) (hA : ∀ y ∈ amaxImage, G y ∈ a
   (let ⟨_, _, w, _, e⟩ := y.exists_Ainf_approx · 0; ⟨G w, by simpa [*, -e] using congr(G $e)⟩)
 
 lemma smul_extendToBPlus_mem_bicommutant {f} (h : ∀ a, m • f a ∈ c.S) : m • c.extendToBPlus f y ∈
-  c.bicommutant := fun G _ ↦ by ext; simpa [mul_left_comm (m • _)] using
+  c.bicommutant := by
+  rw [bicommutant, Subalgebra.mem_comap, Subalgebra.mem_centralizer_iff]
+  intro G _
+  ext
+  simpa [mul_left_comm (m • _)] using
   (fun w : amaxImage ↦ eq_zero_of_ainfToBPlus (.comp (G * .mulRight _ w -
   .mulRight _ (G w)).toAddMonoidHom (m • c.extendToBPlus f)) (by aesop)
-  (by simpa using G.2 ⟨_, h ·⟩ _)) ⟨_, _, exists_p_pow_mul_eq_amax.choose_spec.choose_spec.symm⟩
+  (by simpa using G.map_smul' ⟨_,
+        h ·⟩ _)) ⟨_, _, exists_p_pow_mul_eq_amax.choose_spec.choose_spec.symm⟩
 
 /-- For each coordinate λ_i: A_inf → S of the chosen topological basis of A_inf over S, its
 extension to B^+ takes all its values in S_B. -/
@@ -214,7 +220,8 @@ lemma eventually_approx_sum_extendedCoord y m : ∀ᶠ F in Filter.atTop, ∃ w 
 
 /-- For a chart, the Frobenius φ of B^+ maps the subring S_B into itself. -/
 lemma frobEnd_mem_bicommutant : y ∈ c.bicommutant → frobEnd y ∈ c.bicommutant :=
-  (extendedCoord_oneIndex_eq_self _ · ▸ smul_extendToBPlus_mem_bicommutant _ fun _ ↦ («φ» _ _).2)
+  (extendedCoord_oneIndex_eq_self _ · ▸ smul_extendToBPlus_mem_bicommutant _ fun _ ↦
+      («φ» _ _).property)
 
 lemma exists_bicommutant_mul_phi_E_eq_one : ∃ u ∈ c.bicommutant, u * ainfToBPlus
   (c.φ c.E) = 1 := have h : IsUnit (ainfToBPlus (c.φ _)) := ((associated_p_frobEnd_xi.trans
