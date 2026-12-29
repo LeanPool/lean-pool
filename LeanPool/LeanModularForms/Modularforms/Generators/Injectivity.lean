@@ -122,7 +122,7 @@ private lemma whomog_unique_monomial {n : ℕ} (p : MvPolynomial (Fin 2) ℂ)
   ext d
   by_cases hd : d = d₀
   · subst hd; simp only [MvPolynomial.coeff_monomial, ↓reduceIte]
-  · rw [MvPolynomial.coeff_monomial, ite_eq_right (Ne.symm hd)]
+  · rw [MvPolynomial.coeff_monomial, ite_eq_right hd]
     exact hp.coeff_eq_zero d (fun h => hd (huniq d h))
 
 private lemma per_weight_injective_unique_monomial {n : ℕ} (p : MvPolynomial (Fin 2) ℂ)
@@ -286,14 +286,14 @@ private lemma mvpoly_support_after_reduction {σ R : Type*} [CommRing R] [Decida
   · rcases Finset.mem_union.mp (MvPolynomial.support_sub σ _ _ hdelta) with h1 | h2
     · simp_all only [ne_eq, AddMonoidAlgebra.coeff_sub, FunLike.coe_sub, Pi.sub_apply,
       MvPolynomial.coeff_monomial,
-          ↓reduceIte, sub_sub_cancel, ite_eq_right_iff, MvPolynomial.mem_support_iff, ite_self,
+          ↓reduceIte, ite_eq_right_iff, MvPolynomial.mem_support_iff,
             sub_zero, sub_self,
           not_true_eq_false, not_false_eq_true, not_imp, Finset.union_singleton,
             Finset.mem_insert, Finset.mem_erase,
-          false_and, or_false, imp_false]
+          false_and, or_false]
     · simp_all only [ne_eq, AddMonoidAlgebra.coeff_sub, FunLike.coe_sub, Pi.sub_apply,
       MvPolynomial.coeff_monomial,
-          ↓reduceIte, sub_sub_cancel, ite_eq_right_iff, MvPolynomial.mem_support_iff, ite_self,
+          ↓reduceIte, ite_eq_right_iff, MvPolynomial.mem_support_iff,
             sub_zero, sub_self,
           not_true_eq_false, not_false_eq_true, not_imp, Finset.union_singleton,
             Finset.mem_insert, Finset.mem_erase, true_or]
@@ -423,7 +423,7 @@ private lemma coeff_zero_of_eval_zero {n : ℕ} (hn12 : 12 ≤ n)
       ext d
       by_cases hd : d = d₀
       · subst hd; simp only [MvPolynomial.coeff_monomial, ↓reduceIte]
-      · rw [MvPolynomial.coeff_monomial, ite_eq_right (Ne.symm hd)]
+      · rw [MvPolynomial.coeff_monomial, ite_eq_right hd]
         by_cases hd_supp : d ∈ r.support
         · exact absurd (reduced_poly_is_scalar hn12 r hr hr_red d d₀ hd_supp hd₀) hd
         · rwa [MvPolynomial.mem_support_iff, not_not] at hd_supp
@@ -539,10 +539,10 @@ private lemma per_weight_injective_zero
     simp only [MvPolynomial.coeff_C]
     by_cases hd' : 0 = d'
     · simp [hd']
-    · rw [ite_eq_right hd']
+    · rw [ite_eq_right (Ne.symm hd')]
       exact hp.coeff_eq_zero d' (fun hw => hd' (by
         have h46' := weight_eq_4a_6b d'; rw [hw] at h46'
-        symm; ext i; fin_cases i <;> simp [FunLike.coe_zero] <;> omega))
+        symm; ext i; fin_cases i <;> simp <;> omega))
   rw [hpc] at heval ⊢
   rw [evalE₄E₆_C, Algebra.algebraMap_eq_smul_one, DirectSum.smul_apply] at heval
   have h1eq : (1 : DirectSum ℤ (fun k => ModularForm Γ(1) k)) (0 : ℤ) =

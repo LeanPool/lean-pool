@@ -152,7 +152,7 @@ theorem cuspfunc_lim_coef {k : ℤ} {F : Type u_1} [inst : FunLike F ℍ ℂ] (n
     (by simp only [Nat.cast_pos]; exact Nat.pos_of_neZero n) hq hq1
   have hft := hf ⟨(Periodic.invQParam (↑n) q), hq2⟩
   have := eq_cuspFunction (h := n) (f := ⇑f)
-    ⟨(Periodic.invQParam (↑n) q), hq2⟩ (by simp only [ne_eq, Nat.cast_eq_zero, inst_2.1,
+    ⟨(Periodic.invQParam (↑n) q), hq2⟩ (by simp only [ne_eq, Nat.cast_eq_zero, inst_2.out,
       not_false_eq_true])
     (SlashInvariantFormClass.periodic_comp_ofComplex f (by simp only [
       CongruenceSubgroup.strictPeriods_Gamma, AddSubgroup.mem_zmultiples]))
@@ -177,7 +177,7 @@ lemma tsum_zero_pow (f : ℕ → ℂ) : (∑' m, f m * 0 ^ m) = f 0 := by
 
 lemma cuspfunc_Zero [hn : NeZero n] [ModularFormClass F Γ(n) k] : cuspFunction n f 0 =
     (qExpansion n f).coeff 0 := by
-  have hnpos : (0 : ℝ) < n := by have := hn.1; positivity
+  have hnpos : (0 : ℝ) < n := by have := hn.out; positivity
   have hΓ : (↑n : ℝ) ∈ (Subgroup.map (Matrix.SpecialLinearGroup.mapGL ℝ) Γ(n)).strictPeriods := by
     simp
   have : Fact (IsCusp OnePoint.infty
@@ -277,7 +277,7 @@ lemma q_exp_unique (c : ℕ → ℂ) (f : ModularForm Γ(n) k) [hn : NeZero n]
     (hf : ∀ τ : ℍ, HasSum (fun m : ℕ ↦ (c m) • 𝕢 n τ ^ m) (f τ)) :
     c = (fun m => (qExpansion n f).coeff m) := by
   ext m
-  have hnpos : (0 : ℝ) < n := by have := hn.1; positivity
+  have hnpos : (0 : ℝ) < n := by have := hn.out; positivity
   have h := hasFPowerSeries_cuspFunction (h := n) (c := c) f hnpos
     (ModularFormClass.analyticAt_cuspFunction_zero f hnpos (by simp)) hf
   let qExpansion2 : PowerSeries ℂ := .mk fun m ↦ c m
@@ -513,7 +513,7 @@ lemma E4_q_exp : (fun m => (qExpansion 1 E₄).coeff m) =
     left
     simp only [Nat.factorial, Nat.succ_eq_add_one, Nat.reduceAdd, zero_add, mul_one, Nat.reduceMul,
       Nat.cast_ofNat, bernoulli, bernoulli'_four, Rat.cast_mul, Rat.cast_pow, Rat.cast_neg,
-      Rat.cast_one, Rat.cast_div, Rat.cast_ofNat]
+      Rat.cast_one, Rat.cast_inv, Rat.cast_ofNat]
     ring_nf
     rw [Complex.I_pow_four ]
     have pin : (π : ℂ) ≠ 0 := by simp
@@ -526,18 +526,8 @@ theorem Complex.I_pow_six : Complex.I ^ 6 = -1 := by
   rw [(by norm_num : 6 = 2 * 3), pow_mul, I_sq]
   ring
 
-@[simp]
-theorem bernoulli'_five : bernoulli' 5 = 0 := by
-  rw [bernoulli'_def]
-  norm_num [Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_zero,
-    show Nat.choose 5 2 = 10 from by decide]
-
-@[simp]
-theorem bernoulli'_six : bernoulli' 6 = 1 / 42 := by
-  have h1 : Nat.choose 6 4 = 15 := by decide -- shrug
-  have h2 : Nat.choose 6 2 = 15 := by decide -- shrug
-  rw [bernoulli'_def]
-  norm_num [Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_zero, h1, h2]
+theorem bernoulli'_six_eq_one_div : bernoulli' 6 = 1 / 42 := by
+  rw [bernoulli'_six, one_div]
 
 lemma E6_q_exp : (fun m => (qExpansion 1 E₆).coeff m) =
     fun m => if m = 0 then 1 else -(504 : ℂ) * (σ 5 m) := by
@@ -553,7 +543,7 @@ lemma E6_q_exp : (fun m => (qExpansion 1 E₆).coeff m) =
   simp_all only [inv_div]
   split
   · rfl
-  simp only [bernoulli, bernoulli'_six, one_div, Rat.cast_mul, Rat.cast_pow, Rat.cast_neg,
+  simp only [bernoulli, bernoulli'_six, Rat.cast_mul, Rat.cast_pow, Rat.cast_neg,
     Rat.cast_one, Rat.cast_inv, Rat.cast_ofNat, Nat.factorial,
     Nat.succ_eq_add_one, Nat.reduceAdd, zero_add, mul_one, Nat.reduceMul, Nat.cast_ofNat]
   ring_nf

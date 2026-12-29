@@ -274,7 +274,7 @@ theorem HeckeAlgebra_generated_by_R_p :
     (⊤ : Subring (HeckeAlgebra n)) ≤ Subring.closure (ppowClosureSet n) := by
   intro f _; obtain ⟨S, c, hf⟩ := T_diag_span n f; rw [hf]
   exact Subring.sum_mem _ fun s _ =>
-    Subring.zsmul_mem _ (T_elem_mem_closure_ppow n s.1.1 s.1.2.1 s.1.2.2) _
+    Subring.zsmul_mem _ (T_elem_mem_closure_ppow n s.val.val s.val.property.1 s.val.property.2) _
 
 end Generation
 

@@ -193,8 +193,8 @@ theorem etaProdTerm_differentiableAt (z : ℍ) : DifferentiableAt ℂ ηₚ ↑z
   have hD := hasProdLocallyUniformlyOn_eta.tendstoLocallyUniformlyOn_finsetRange.differentiableOn ?_
     (isOpen_lt continuous_const Complex.continuous_im)
   · rw [DifferentiableOn] at hD
-    apply (hD z (by apply z.2)).differentiableAt
-    · apply IsOpen.mem_nhds  (isOpen_lt continuous_const Complex.continuous_im) z.2
+    apply (hD z (by apply z.coe_im_pos)).differentiableAt
+    · apply IsOpen.mem_nhds  (isOpen_lt continuous_const Complex.continuous_im) z.coe_im_pos
   · filter_upwards with b y
     apply (DifferentiableOn.finsetProd (u := Finset.range b)
       (f := fun i x => 1 - cexp (2 * ↑π * Complex.I * (↑i + 1) * x))
@@ -217,9 +217,10 @@ lemma eta_logDeriv' (z : ℍ) : logDeriv dedekindEtaFun' z = (π * Complex.I / 1
   rw [logDeriv_fun_mul (UpperHalfPlane.coe z) _ (etaProdTerm_ne_zero z) _
     (etaProdTerm_differentiableAt z)]
   · have HG := logDeriv_tprod_eq_tsum2 (isOpen_lt continuous_const Complex.continuous_im)
-      ⟨(z : ℂ), z.2⟩ (fun n x => 1 - etaQ n x)
+      ⟨(z : ℂ), z.coe_im_pos⟩ (fun n x => 1 - etaQ n x)
       (fun i ↦ one_add_eta_q_ne_zero i z) ?_ ?_ ?_ (etaProdTerm_ne_zero z)
-    · rw [show (⟨(z : ℂ), z.2⟩ : {b : ℂ | 0 < b.im}).1 = UpperHalfPlane.coe z by rfl] at HG
+    · rw [show (⟨(z : ℂ), z.coe_im_pos⟩ : {b : ℂ | 0 < b.im}).val =
+          UpperHalfPlane.coe z by rfl] at HG
       rw [HG]
       simp only [tsum_log_deriv_eta_q' z, E₂, logDeriv_z_term' z, mul_neg]
       rw [show E2 z = E₂ z from rfl, E₂_eq z, mul_sub, sub_eq_add_neg]
@@ -323,7 +324,7 @@ lemma eta_logDeriv_eql' (z : ℍ) : (logDeriv (η ∘ (fun z : ℂ => -1/z))) z 
       apply Complex.differentiableAt_log
       rw [@mem_slitPlane_iff]
       right
-      have hz := z.2
+      have hz := z.coe_im_pos
       simp only [coe_im] at hz
       exact Ne.symm (ne_of_lt hz)
   · apply eta_DifferentiableAt_UpperHalfPlane' z

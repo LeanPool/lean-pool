@@ -182,7 +182,7 @@ private lemma norm_term_le_two_mul {q : ℂ} (hq : ‖q‖ ≤ 1 / 2) (n : ℕ+)
   simp only [norm_div, norm_mul, norm_pow, Complex.norm_natCast]
   have hqn_le : ‖q‖ ^ (n : ℕ) ≤ 1/2 :=
     (pow_le_pow_left₀ (norm_nonneg q) hq n).trans
-      ((pow_le_pow_of_le_one (by norm_num) (by norm_num) n.2).trans (by norm_num))
+      ((pow_le_pow_of_le_one (by norm_num) (by norm_num) n.property).trans (by norm_num))
   have h1_sub : 1/2 ≤ ‖1 - q ^ (n : ℕ)‖ := by
     linarith only [hqn_le, norm_sub_norm_le (1 : ℂ) (q ^ (n : ℕ)), norm_one (α := ℂ),
       show ‖q ^ (n : ℕ)‖ ≤ 1 / 2 from norm_pow q n ▸ hqn_le]

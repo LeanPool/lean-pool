@@ -72,6 +72,8 @@ theorem α_eq_T_sq :
   ext i j
   fin_cases i <;> fin_cases j <;> norm_num [pow_two, Matrix.mul_apply]
 
+theorem α_val_eq_T_sq : α.val = T ^ 2 := congrArg Subtype.val α_eq_T_sq
+
 theorem β_eq_negI_mul_S_mul_α_inv_mul_S : β = negI * S * α⁻¹ * S := by
   apply Subtype.ext
   change (!![1, 0; 2, 1] : Matrix (Fin 2) (Fin 2) ℤ) =

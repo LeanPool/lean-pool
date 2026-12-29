@@ -256,7 +256,7 @@ lemma qexp_deriv_bound_of_coeff_bound {a : ℕ+ → ℂ} {k : ℕ}
     (ha : ∀ n : ℕ+, ‖a n‖ ≤ (n : ℝ)^k) :
     ∀ K : Set ℂ, K ⊆ {w : ℂ | 0 < w.im} → IsCompact K →
       ∃ u : ℕ+ → ℝ, Summable u ∧ ∀ (n : ℕ+) (z : K),
-        ‖a n * (2 * π * I * ↑n) * cexp (2 * π * I * ↑n * z.1)‖ ≤ u n := by
+        ‖a n * (2 * π * I * ↑n) * cexp (2 * π * I * ↑n * z.val)‖ ≤ u n := by
   intro K hK_sub hK_compact
   by_cases hK_nonempty : K.Nonempty
   · obtain ⟨k_min, hk_min_mem, hk_min_le⟩ := hK_compact.exists_isMinOn hK_nonempty

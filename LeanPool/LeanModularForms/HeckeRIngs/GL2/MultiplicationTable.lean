@@ -334,8 +334,8 @@ private lemma mulSupport_pp_subset (k : ℕ) (_hk : 0 < k) (A : HeckeCoset (GLPa
     rw [hmap, hA_eq, TDiag, HeckeCoset.toSet_mk, diagMat_delta_val _ _ ha_pos] at h1; exact h1
   rw [DoubleCoset.mem_doubleCoset] at h_prod_in_A
   obtain ⟨L_a, ⟨SL_La, rfl⟩, R_a, ⟨SL_Ra, rfl⟩, h_prod_eq⟩ := h_prod_in_A
-  obtain ⟨SL_i₀, hSL_i₀⟩ := (i₀.out : ↥(GLPair 2).H).2
-  obtain ⟨SL_j₀, hSL_j₀⟩ := (j₀.out : ↥(GLPair 2).H).2
+  obtain ⟨SL_i₀, hSL_i₀⟩ := (i₀.out : ↥(GLPair 2).H).property
+  obtain ⟨SL_j₀, hSL_j₀⟩ := (j₀.out : ↥(GLPair 2).H).property
   have h_det := mulSupport_pp_det_eq p k a ha_pos (↑i₀.out)
     (HeckeCoset.rep D1 : GL (Fin 2) ℚ) (↑j₀.out) (HeckeCoset.rep D2 : GL (Fin 2) ℚ)
     (by rw [show (↑i₀.out : GL _ ℚ) = (SL_i₀ : GL (Fin 2) ℚ) from hSL_i₀.symm]
@@ -1052,8 +1052,8 @@ lemma gcd_factor_prime_pow (q : ℕ) (hq : q.Prime) (a b : ℕ) (m' n' : ℕ+)
     simp only [Finsupp.single_apply, Nat.factorization_eq_zero_of_not_dvd hqm,
       Nat.factorization_eq_zero_of_not_dvd hqn, add_zero, min_zero]; rfl
   · rw [Nat.Prime.factorization_pow hq, Nat.Prime.factorization_pow hq,
-      Nat.Prime.factorization_pow hq]; simp only [Finsupp.single_apply,
-      show q ≠ p' from Ne.symm hpq, ite_false, zero_add]
+      Nat.Prime.factorization_pow hq]; simp only [Finsupp.single_apply, hpq,
+      ite_false, zero_add]
 
 /-- RHS computation for the inner summand: TSumNat product equals the combined quotient. -/
 private lemma T_sum_mul_peel_prime_summand_rhs (q : ℕ) (hq : q.Prime) (a b : ℕ) (m' n' : ℕ+)
