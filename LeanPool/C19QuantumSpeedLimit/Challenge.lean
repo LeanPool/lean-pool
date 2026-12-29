@@ -1,0 +1,55 @@
+/-
+Copyright (c) 2026 G. D. Partin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: G. D. Partin
+-/
+module
+
+public import LeanPool.C19QuantumSpeedLimit.Resonance
+meta import LeanPoolLinters.Challenge
+
+/-! # Exact orthogonalization and distinguishability on a cubic lattice -/
+
+challenge_pair
+
+open C19SpeedLimit LeanDirac
+
+/-- Under strict stability of the whole transverse band, no normalized
+periodic packet can become orthogonal in fewer than four ticks. -/
+public theorem problem_no_orthogonality_before_four :
+    ∀ (L : ℕ) [NeZero L] {h : ℝ}, StableBand h →
+      ∀ (a : PacketMode L → ℂ), (∑ j, Complex.normSq (a j) = 1) →
+      ∀ {n : ℕ}, n < 4 → nativeOverlap L (packet L h a 0) (packet L h a n) ≠ 0 :=
+  sorry
+
+/-- An admissible centered step realizes the sharp tick count on the band-edge
+pair, with equality in the bound for its matter overlap. -/
+public theorem problem_four_tick_witness :
+    ∃ h, StableBand h ∧
+      nativeOverlap 4 (packet 4 h edgePacket 0) (packet 4 h edgePacket 4) = 0 ∧
+      (4 : ℝ) * h * Real.sqrt
+        (variance (fun k => Complex.normSq (edgePacket k))
+          (fun k => frequency h (packetRates 4 k))) =
+          Real.pi / 2 ∧
+      ∀ n : ℕ, n < 4 →
+        nativeOverlap 4 (packet 4 h edgePacket 0) (packet 4 h edgePacket n) ≠ 0 :=
+  sorry
+
+/-- The native packet angle at every tick is bounded by elapsed time times
+the standard deviation of its phase frequencies. -/
+public theorem problem_native_packet_angle :
+    ∀ (L : ℕ) [NeZero L] {h : ℝ}, StableBand h →
+      ∀ (a : PacketMode L → ℂ), (∑ j, Complex.normSq (a j) = 1) →
+      ∀ n : ℕ, Real.arccos ‖nativeOverlap L (packet L h a 0) (packet L h a n)‖ ≤
+        ((n : ℝ) * h) * Real.sqrt (variance (fun k => Complex.normSq (a k))
+          (fun k => frequency h (packetRates L k))) :=
+  sorry
+
+/-- A two-mode pair at a fixed step has zero overlap exactly when it has equal
+weights and its relative phase reaches an odd half-turn on that tick. -/
+public theorem problem_fixed_tick_zero :
+    ∀ {p : ℝ}, 0 ≤ p → p ≤ 1 → ∀ (h A B : ℝ) (n : ℕ),
+      overlap (pairWeight p) (fun j => tickAngle h (twoRates A B j)) n = 0 ↔
+        p = 1 / 2 ∧ ∃ m : ℤ, (n : ℝ) * (tickAngle h B - tickAngle h A) =
+          (2 * m + 1) * Real.pi :=
+  sorry
