@@ -574,7 +574,7 @@ def Pi.transposeAlgEquiv (p : Type _) (n : p → Type _)
     rfl
   map_smul' _ _ := rfl
 
-omit [Fintype k] [DecidableEq k] in
+omit [Fintype k] [DecidableEq k] [(i : k) → DecidableEq (s i)] in
 theorem Pi.transposeAlgEquiv_symm_op_apply (A : PiMat ℂ k s) :
     (Pi.transposeAlgEquiv k s).symm (MulOpposite.op A) = fun i => (A i)ᵀ :=
   rfl
