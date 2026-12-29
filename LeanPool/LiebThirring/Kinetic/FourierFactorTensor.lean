@@ -156,8 +156,8 @@ theorem oneParticleInsertion_toLp_ae {N q : ℕ} (i : Fin N)
   have hnested : ∀ᵐ x : Position, ∀ᵐ y : OtherConfiguration i,
       ψ (insertParticle i x y) = particleTensorFunction i f v (insertParticle i x y) := by
     filter_upwards [oneParticleInsertion_ae i (f.toLp 2 volume) (v.toLp 2 volume),
-      f.coeFn_toLp 2 volume] with x hx hf
-    filter_upwards [ae_all_iff.mpr hx, v.coeFn_toLp 2 volume] with y hy hv
+      f.coeFn_toLp (p := 2) two_ne_zero volume] with x hx hf
+    filter_upwards [ae_all_iff.mpr hx, v.coeFn_toLp (p := 2) two_ne_zero volume] with y hy hv
     apply (spinCurryingLinearIsometryEquiv i).injective
     ext s t
     rw [spinCurryingLinearIsometryEquiv_apply, spinCurryingLinearIsometryEquiv_apply,

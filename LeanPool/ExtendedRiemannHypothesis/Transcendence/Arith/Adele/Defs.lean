@@ -217,7 +217,7 @@ lemma mul_single (x : Adele K) (y : v.Completion) :
   (RestrictedProduct.mul_single _ _ _ _).symm
 
 open scoped Classical in
-lemma eventually_mem (x : Adele K) : ∀ᶠ v in cofinite, x v ∈ v.subring := x.2
+lemma eventually_mem (x : Adele K) : ∀ᶠ v in cofinite, x v ∈ v.subring := x.property
 
 end Adele
 
@@ -325,7 +325,7 @@ open scoped Classical in
 @[simp] lemma zpow_apply (x : Idele K) (n : ℤ) (w : Place K) : (x ^ n) w = x w ^ n := rfl
 
 open scoped Classical in
-lemma eventually_mem (x : Idele K) : ∀ᶠ v in cofinite, x v ∈ v.subgroup := x.2
+lemma eventually_mem (x : Idele K) : ∀ᶠ v in cofinite, x v ∈ v.subgroup := x.property
 
 end Idele
 
@@ -346,11 +346,11 @@ lemma tendsto_iff (ha : ∀ i, IsOpen (A i))
         ∃ S ∈ (cofinite : Filter ι), ∀ᶠ a in l, ∀ i ∈ S, f a i ∈ A i := by
   constructor
   · intro h
-    refine ⟨fun i => ((continuous_eval i).tendsto x).comp h, {i | x i ∈ A i}, x.2, ?_⟩
+    refine ⟨fun i => ((continuous_eval i).tendsto x).comp h, {i | x i ∈ A i}, x.property, ?_⟩
     exact h ((isOpen_forall_imp_mem ha).mem_nhds (fun i h => h))
   · rintro ⟨hc, S, hs, hf⟩
     let T := S ∩ {i | x i ∈ A i}
-    have ht : cofinite ≤ 𝓟 T := le_principal_iff.mpr (inter_mem hs x.2)
+    have ht : cofinite ≤ 𝓟 T := le_principal_iff.mpr (inter_mem hs x.property)
     let x' : Πʳ i, [X i, A i]_[𝓟 T] := ⟨x, fun _ hi => hi.2⟩
     let g (a : α) : Πʳ i, [X i, A i]_[𝓟 T] :=
       if h : ∀ i ∈ S, f a i ∈ A i then ⟨f a, fun i hi => h i hi.1⟩ else x'
@@ -377,7 +377,7 @@ lemma secondCountable [Countable ι] [∀ i, SecondCountableTopology (X i)]
   apply TopologicalSpace.secondCountableTopology_of_countable_cover (U := U)
     (fun s => (isOpenEmbedding_inclusion_principal ha (h s)).isOpen_range)
   refine Set.eq_univ_of_forall fun x => ?_
-  have hx : {i | x i ∉ A i}.Finite := x.2
+  have hx : {i | x i ∉ A i}.Finite := x.property
   refine Set.mem_iUnion.mpr ⟨hx.toFinset, exists_inclusion_eq_of_eventually _ _ _ (fun i hi => ?_)⟩
   exact of_not_not (fun he => hi (hx.mem_toFinset.mpr he))
 

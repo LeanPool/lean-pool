@@ -93,7 +93,7 @@ lemma halfAt_subtype {x : s} : BoundaryChartAt n x ↔ BoundaryChartWithin n s x
     (ContinuousLinearEquiv.refl ℝ E)
 
 lemma half_subtype_open [HasBoundaryCharts X n] (hs : IsOpen s) : HasBoundaryCharts s n :=
-  half_iff.mpr fun x => ((LocalDiffeomorphismAt.subtype_val (hs.mem_nhds x.2)).halfAt_iff'
+  half_iff.mpr fun x => ((LocalDiffeomorphismAt.subtype_val (hs.mem_nhds x.property)).halfAt_iff'
     (ContinuousLinearEquiv.refl ℝ E)).mpr (HasBoundaryCharts.halfAt n _)
 
 /-! ## Interior and products -/
@@ -228,7 +228,7 @@ lemma halfWithin_halfSpace (L : E →L[ℝ] ℝ) (a : ℝ) {z} (hz : a ≤ L z) 
   ⟨_,_,localInverseWithin_halfSpace L a hz⟩
 
 lemma half_halfSpace (L : E →L[ℝ] ℝ) (a : ℝ) : HasBoundaryCharts ↥({z | a ≤ L z} : Set E) n :=
-  half_iff.mpr fun z => halfAt_subtype.mpr (halfWithin_halfSpace L a z.2)
+  half_iff.mpr fun z => halfAt_subtype.mpr (halfWithin_halfSpace L a z.property)
 
 lemma BoundaryChartWithin.centered (h : BoundaryChartWithin n s x) :
     ∃ (f : X → E) (g : E → X) (L : E →L[ℝ] ℝ),
@@ -345,28 +345,28 @@ private lemma halfWithin_Iic {a z : ℝ} (hz : z ≤ a) : BoundaryChartWithin n 
     (-ContinuousLinearMap.id ℝ ℝ) (-a) (neg_le_neg hz)
 
 instance (a : ℝ) : HasBoundaryCharts (Ici a) n :=
-  half_iff.mpr fun z => halfAt_subtype.mpr (halfWithin_Ici z.2)
+  half_iff.mpr fun z => halfAt_subtype.mpr (halfWithin_Ici z.property)
 
 instance (a : ℝ) : HasBoundaryCharts (Iic a) n :=
-  half_iff.mpr fun z => halfAt_subtype.mpr (halfWithin_Iic z.2)
+  half_iff.mpr fun z => halfAt_subtype.mpr (halfWithin_Iic z.property)
 
 instance (a b : ℝ) : HasBoundaryCharts (Ico a b) n := by
-  refine half_iff.mpr fun z => halfAt_subtype.mpr ((halfWithin_Ici z.2.1).congr ?_)
+  refine half_iff.mpr fun z => halfAt_subtype.mpr ((halfWithin_Ici z.property.1).congr ?_)
   rw [eventuallyEqSet_iff]
-  filter_upwards [gt_mem_nhds z.2.2] with _ h using (and_iff_left h).symm
+  filter_upwards [gt_mem_nhds z.property.2] with _ h using (and_iff_left h).symm
 
 instance (a b : ℝ) : HasBoundaryCharts (Ioc a b) n := by
-  refine half_iff.mpr fun z => halfAt_subtype.mpr ((halfWithin_Iic z.2.2).congr ?_)
+  refine half_iff.mpr fun z => halfAt_subtype.mpr ((halfWithin_Iic z.property.2).congr ?_)
   rw [eventuallyEqSet_iff]
-  filter_upwards [lt_mem_nhds z.2.1] with _ h using (and_iff_right h).symm
+  filter_upwards [lt_mem_nhds z.property.1] with _ h using (and_iff_right h).symm
 
 instance (a b : ℝ) [h : Fact (a < b)] : HasBoundaryCharts (Icc a b) n := by
   refine half_iff.mpr fun z => halfAt_subtype.mpr ?_
-  rcases z.2.1.lt_or_eq with hz|hz
-  · apply (halfWithin_Iic z.2.2).congr
+  rcases z.property.1.lt_or_eq with hz|hz
+  · apply (halfWithin_Iic z.property.2).congr
     rw [eventuallyEqSet_iff]
     filter_upwards [lt_mem_nhds hz] with _ h using (and_iff_right h.le).symm
-  · apply (halfWithin_Ici z.2.1).congr
+  · apply (halfWithin_Ici z.property.1).congr
     rw [eventuallyEqSet_iff]
     filter_upwards [gt_mem_nhds (hz ▸ h.out : z.val < b)] with _ h using (and_iff_left h.le).symm
 
