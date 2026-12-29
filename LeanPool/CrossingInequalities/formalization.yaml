@@ -105,9 +105,13 @@ related_formalizations:
   note: The parameter enumeration and gap proofs in PlanarizationDrawing adapt the loop construction to
     an arc. These proofs also occur in verified part 036 of the graphical zonotopes project.
 - title: Tau Ceti
-  id: https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8
+  id: https://github.com/TauCetiProject/TauCeti/tree/aa3cfad1274c06cff25f2b58848498b3c3f68d0f
   relationship: builds-on
-  note: The proof imports the permutation and orbit-counting library at the Lean 4.37.0 release.
+  note: Lean Pool uses the permutation and orbit-counting library at this Lean 4.36.0 revision.
+- title: Tau Ceti at the upstream crossing-inequalities pin
+  id: https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8
+  relationship: other
+  note: Folkerts's standalone release used this Lean 4.37.0 revision.
 - title: Juan Pablo Traverso Gianini, The crossing lemma for good drawings
   id: https://palomar-registry.org/entry?id=PALOMAR-2026-11-30-000006&version=1
   relationship: independent
