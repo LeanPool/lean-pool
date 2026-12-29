@@ -249,9 +249,7 @@ lemma TwistingData.root_lemma i (ha : a ≠ a') τ c {f α} (l : ℕ) (h : ∀ g
       have high : 0 < m (x i) := by
         have fixed : x i = x (x i).2 := by simp [x]
         simp only [m, ite_eq_left fixed]
-        have hP : 1 < T.P := by exact_mod_cast T.one_lt_P
-        have hq : 0 < T.q := by exact_mod_cast qPos
-        exact Nat.mul_pos (Nat.pow_pos (Nat.zero_lt_one.trans hP)) hq
+        exact Nat.mul_pos (Nat.pow_pos (mod_cast one_pos.trans T.one_lt_P)) (mod_cast qPos)
       have left := congr(weight m $(hm α))
       have right := congr(weight m $(hm β))
       simp only [map_add, p, q, weight_single, smul_eq_mul, low, mul_zero, add_zero] at left right

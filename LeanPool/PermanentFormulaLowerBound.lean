@@ -2184,7 +2184,7 @@ private noncomputable def matchingSquarefreeMonomial {Y : Type u}
     matchingSquarefreeMonomial S y = if y ∈ S then 1 else 0 := by
   classical
   simp only [matchingSquarefreeMonomial, sum_apply, Finsupp.single_apply,
-    Finset.sum_ite_eq]
+    Finset.sum_ite_eq']
 
 private noncomputable def matchingPermutationExponent {n : ℕ} {Y : Type u}
     (d : Y ↪ Fin n × Fin n) (σ : Equiv.Perm (Fin n)) : Y →₀ ℕ :=
@@ -2821,7 +2821,7 @@ private theorem matchingCrossResidual_exists {T A B : Type*}
   | inr b =>
       have hb : b ∉ Set.range (matchingCrossRows σ) := by
         rintro ⟨t, ht⟩
-        have hsame : σ.val (.inr a.val) = σ.val (.inl t) := by
+        have hsame : σ.val (.inr a.1) = σ.1 (.inl t) := by
           rw [h, matchingCrossRows_spec, ht]
         have hbad :
             (Sum.inr a.val : T ⊕ A) = .inl t :=
