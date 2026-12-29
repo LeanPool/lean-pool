@@ -180,9 +180,8 @@ def autInner {R E : Type _} [CommSemiring R] [Semiring E]
     simp_rw [← mul_assoc, mul_invOf_self, one_mul, mul_invOf_cancel_right]
   map_add' _ _ := by
     simp_rw [mul_add, add_mul]
-  commutes' r := by
-    simp_rw [Algebra.algebraMap_eq_smul_one, mul_smul_one,
-      smul_mul_assoc, mul_invOf_self]
+  map_smul' _ _ := by
+    simp_rw [mul_smul_comm, smul_mul_assoc]
   map_mul' _ _ := by
     simp_rw [mul_assoc, invOf_mul_cancel_left]
 
@@ -364,7 +363,7 @@ def prodMap {K R₁ R₂ R₃ R₄ : Type*} [CommSemiring K]
   right_inv := fun x => by aesop
   map_add' := fun x y => by aesop
   map_mul' := fun x y => by aesop
-  commutes' := fun r => by aesop
+  map_smul' := fun r x => Prod.ext (_root_.map_smul f r x.1) (_root_.map_smul g r x.2)
 
 /-- Dependent-function algebra equivalence induced by pointwise algebra equivalences. -/
 @[simps]
@@ -378,7 +377,7 @@ def Pi {K ι : Type*} [CommSemiring K] {R : ι → Type*}
   right_inv := fun x => funext fun i => (f i).right_inv (x i)
   map_add' := fun x y => funext fun i => _root_.map_add _ (x i) (y i)
   map_mul' := fun x y => funext fun i => _root_.map_mul _ (x i) (y i)
-  commutes' := fun r => funext fun i => (f i).commutes r
+  map_smul' := fun r x => funext fun i => _root_.map_smul (f i) r (x i)
 
 end AlgEquiv
 
@@ -808,7 +807,7 @@ def matrixPiFinAlgEquivPiFinTwo {𝕜 : Type*} [CommSemiring 𝕜]
   right_inv _ := rfl
   map_add' _ _ := rfl
   map_mul' _ _ := rfl
-  commutes' _ := rfl
+  map_smul' _ _ := rfl
 
 theorem matrixPiFinAlgEquivPiFinTwo_apply {𝕜 : Type*} [CommSemiring 𝕜]
     {k : ℕ} {n : Fin (k + 1) → Type*}
@@ -851,8 +850,7 @@ def matrixPiFinTwoAlgEquivProd {𝕜 : Type*} [CommSemiring 𝕜]
     simp_all
   map_mul' _ _ := by
     simp_all
-  commutes' _ := by
-    simp_all
+  map_smul' _ _ := rfl
 
 @[simp]
 theorem matrixPiFinTwoAlgEquivProd_apply {𝕜 : Type*} [CommSemiring 𝕜]
@@ -963,10 +961,9 @@ def ofProdMap₁₁ {K R₁ R₂ R₃ R₄ : Type*} [CommSemiring K]
     nth_rw 1 [← zero_mul (0 : _)]
     simp_rw [← Prod.mk_mul_mk, _root_.map_mul]
     rfl
-  commutes' r := by
-    simp_rw [Algebra.algebraMap_eq_smul_one]
-    nth_rw 1 [← smul_zero r]
-    rw [← Prod.smul_mk, _root_.map_smul, Prod.smul_fst, hf]
+  map_smul' r a := by
+    simpa only [Prod.smul_mk, smul_zero, Prod.smul_fst] using
+      congrArg Prod.fst (_root_.map_smul f r (a, 0))
 
 /-- Extract the second component of a product algebra equivalence that fixes
 `(0, 1)`. -/
@@ -999,10 +996,9 @@ def ofProdMap₂₂ {K R₁ R₂ R₃ R₄ : Type*} [CommSemiring K]
     nth_rw 1 [← zero_mul (0 : _)]
     simp_rw [← Prod.mk_mul_mk, _root_.map_mul]
     rfl
-  commutes' r := by
-    simp_rw [Algebra.algebraMap_eq_smul_one]
-    nth_rw 1 [← smul_zero r]
-    rw [← Prod.smul_mk, _root_.map_smul, Prod.smul_snd, hf]
+  map_smul' r a := by
+    simpa only [Prod.smul_mk, smul_zero, Prod.smul_snd] using
+      congrArg Prod.snd (_root_.map_smul f r (0, a))
 
 /-- Extract the off-diagonal component of a product algebra equivalence that
 sends `(1, 0)` to `(0, 1)`. -/
@@ -1032,10 +1028,9 @@ def ofProdMap₁₂ {K R₁ R₂ R₃ R₄ : Type*} [CommSemiring K]
     nth_rw 1 [← zero_mul (0 : _)]
     simp_rw [← Prod.mk_mul_mk, _root_.map_mul]
     rfl
-  commutes' r := by
-    simp_rw [Algebra.algebraMap_eq_smul_one]
-    nth_rw 1 [← smul_zero r]
-    rw [← Prod.smul_mk, _root_.map_smul, Prod.smul_snd, hf]
+  map_smul' r a := by
+    simpa only [Prod.smul_mk, smul_zero, Prod.smul_snd] using
+      congrArg Prod.snd (_root_.map_smul f r (a, 0))
 
 /-- Extract the off-diagonal component of a product algebra equivalence that
 sends `(0, 1)` to `(1, 0)`. -/
@@ -1065,10 +1060,9 @@ def ofProdMap₂₁ {K R₁ R₂ R₃ R₄ : Type*} [CommSemiring K]
     nth_rw 1 [← zero_mul (0 : _)]
     simp_rw [← Prod.mk_mul_mk, _root_.map_mul]
     rfl
-  commutes' r := by
-    simp_rw [Algebra.algebraMap_eq_smul_one]
-    nth_rw 1 [← smul_zero r]
-    rw [← Prod.smul_mk, _root_.map_smul, Prod.smul_fst, hf]
+  map_smul' r a := by
+    simpa only [Prod.smul_mk, smul_zero, Prod.smul_fst] using
+      congrArg Prod.fst (_root_.map_smul f r (0, a))
 
 end AlgEquiv
 

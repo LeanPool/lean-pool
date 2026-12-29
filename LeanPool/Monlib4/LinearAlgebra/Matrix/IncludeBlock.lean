@@ -573,10 +573,9 @@ def isBlockDiagonalPiAlgEquiv {k : Type _} [Fintype k] [DecidableEq k] {s : k �
       blockDiag' (x : Matrix (Σ i, s i) (Σ i, s i) R) +
         blockDiag' (y : Matrix (Σ i, s i) (Σ i, s i) R)
     exact blockDiag'_add _ _
-  commutes' r := by
+  map_smul' r x := by
     ext i a b
-    simp only [Algebra.algebraMap_eq_smul_one, IsBlockDiagonal.coe_smul,
-      IsBlockDiagonal.coe_one, blockDiag'_smul, blockDiag'_one, Pi.smul_apply]
+    simp only [IsBlockDiagonal.coe_smul, blockDiag'_smul, Pi.smul_apply]
   map_mul' x y := by
     apply blockDiagonal'_injective
     calc

@@ -197,10 +197,10 @@ private lemma chain_isCompatible_of_chain {X : TopCat.{u}}
     {c : Set (PartialLift g s)}
     (hchain : IsChain (fun x y ↦ Nonempty (y ⟶ x)) c) :
     TopCat.Presheaf.IsCompatible F.obj
-      (fun x : c ↦ x.1.right.obj.unop)
-      (fun x : c ↦ x.1.right.val) := by
-  let cV : c → Opens X := fun x ↦ x.1.right.obj.unop
-  let cs : (x : c) → F.obj.obj (op (cV x)) := fun x ↦ x.1.right.val
+      (fun x : c ↦ x.val.right.obj.unop)
+      (fun x : c ↦ x.val.right.val) := by
+  let cV : c → Opens X := fun x ↦ x.val.right.obj.unop
+  let cs : (x : c) → F.obj.obj (op (cV x)) := fun x ↦ x.val.right.val
   change TopCat.Presheaf.IsCompatible F.obj cV cs
   intro i j
   by_cases hij : i = j
@@ -211,15 +211,15 @@ private lemma chain_isCompatible_of_chain {X : TopCat.{u}}
     · rw [show (cV i).infLERight (cV j) =
           (cV i).infLELeft (cV j) ≫ hji.some.right.hom.unop from Subsingleton.elim _ _,
         op_comp, Functor.map_comp, CategoryTheory.comp_apply]
-      have hsec : ConcreteCategory.hom (F.obj.map hji.some.right.hom) j.1.right.val =
-          i.1.right.val := hji.some.right.map_val
+      have hsec : ConcreteCategory.hom (F.obj.map hji.some.right.hom) j.val.right.val =
+          i.val.right.val := hji.some.right.map_val
       exact congrArg (ConcreteCategory.hom (F.obj.map ((cV i).infLELeft (cV j)).op))
         hsec.symm
     · rw [show (cV i).infLELeft (cV j) =
           (cV i).infLERight (cV j) ≫ hij'.some.right.hom.unop from Subsingleton.elim _ _,
         op_comp, Functor.map_comp, CategoryTheory.comp_apply]
-      have hsec : ConcreteCategory.hom (F.obj.map hij'.some.right.hom) i.1.right.val =
-          j.1.right.val := hij'.some.right.map_val
+      have hsec : ConcreteCategory.hom (F.obj.map hij'.some.right.hom) i.val.right.val =
+          j.val.right.val := hij'.some.right.map_val
       exact congrArg (ConcreteCategory.hom (F.obj.map ((cV i).infLERight (cV j)).op)) hsec
 
 private lemma exists_glued_lift_upper_bound {X : TopCat.{u}}
@@ -307,9 +307,9 @@ theorem epi_app_of_shortExact_of_epi_restrictions {X : TopCat.{u}}
   obtain ⟨t, hmax⟩ := exists_maximal_of_chains_bounded
     (fun (c : Set (PartialLift S.g s)) hchain ↦ by
       have hcompat : TopCat.Presheaf.IsCompatible S.X₂.obj
-          (fun x : c ↦ x.1.right.obj.unop) (fun x : c ↦ x.1.right.val) :=
+          (fun x : c ↦ x.val.right.obj.unop) (fun x : c ↦ x.val.right.val) :=
         chain_isCompatible_of_chain (g := S.g) (s := s) (c := c) hchain
-      obtain ⟨ub, _, hub⟩ := exists_glued_lift_upper_bound S.g s (fun x : c ↦ x.1) hcompat
+      obtain ⟨ub, _, hub⟩ := exists_glued_lift_upper_bound S.g s (fun x : c ↦ x.val) hcompat
       exact ⟨ub, fun a ha ↦ hub ⟨a, ha⟩⟩)
     (fun {a b c : PartialLift S.g s} (hab : Nonempty (b ⟶ a))
       (hbc : Nonempty (c ⟶ b)) ↦

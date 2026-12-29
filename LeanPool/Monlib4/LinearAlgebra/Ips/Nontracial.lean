@@ -276,10 +276,8 @@ noncomputable def Module.Dual.pi.IsFaithfulPosMap.sig (hψ : ∀ i, (ψ i).IsFai
       simp_rw [mul_assoc]
       simp only [← mul_assoc (Pi.PosDef.rpow hQ z) (Pi.PosDef.rpow hQ (-z)),
         Pi.PosDef.rpow_hMul_rpow, add_neg_cancel, Pi.PosDef.rpow_zero, one_mul]
-    commutes' := fun r => by
-      simp only [Algebra.algebraMap_eq_smul_one, mul_smul_comm, smul_mul_assoc, mul_one,
-        Pi.PosDef.rpow_hMul_rpow, neg_add_cancel, Pi.PosDef.rpow_zero]
-        }
+    map_smul' := fun r x => by
+      simp only [mul_smul_comm, smul_mul_assoc] }
 
 omit [Fintype k] [DecidableEq k] in
 @[simp]
@@ -574,10 +572,7 @@ def Pi.transposeAlgEquiv (p : Type _) (n : p → Type _)
   map_mul' A B := by
     simp only [Pi.mul_apply, transpose_mul, ← MulOpposite.op_mul]
     rfl
-  commutes' c := by
-    simp only [Algebra.algebraMap_eq_smul_one, Pi.smul_apply, Pi.one_apply, transpose_smul,
-      transpose_one]
-    rfl
+  map_smul' _ _ := rfl
 
 omit [Fintype k] [DecidableEq k] in
 theorem Pi.transposeAlgEquiv_symm_op_apply (A : PiMat ℂ k s) :

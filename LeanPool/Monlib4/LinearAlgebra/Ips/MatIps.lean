@@ -211,9 +211,8 @@ noncomputable def _root_.sig (hφ : φ.IsFaithfulPosMap) (z : ℝ) :
     simp_rw [Matrix.mul_assoc, PosDef.rpow_mul_rpow, ← Matrix.mul_assoc, PosDef.rpow_mul_rpow,
       neg_add_cancel, PosDef.rpow_zero, Matrix.one_mul, Matrix.mul_one]
   map_add' x y := by simp_rw [Matrix.mul_add, Matrix.add_mul]
-  commutes' r := by
-    simp_rw [Algebra.algebraMap_eq_smul_one, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_one,
-      PosDef.rpow_mul_rpow, neg_add_cancel, PosDef.rpow_zero]
+  map_smul' r a := by
+    simp_rw [Matrix.mul_smul, Matrix.smul_mul]
   map_mul' x y := by
     simp_rw [Matrix.mul_assoc, ← Matrix.mul_assoc (hφ.matrixIsPosDef.rpow _),
       PosDef.rpow_mul_rpow, add_neg_cancel, PosDef.rpow_zero, Matrix.one_mul]

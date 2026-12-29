@@ -61,7 +61,7 @@ def Prod.swapAlgEquiv
   right_inv _ := by simp
   map_add' _ _ := by simp
   map_mul' _ _ := by simp
-  commutes' _ := by simp
+  map_smul' _ _ := rfl
 
 /-- Swap the two blocks of a `PiMat` indexed by `Fin 2`. -/
 def PiMatFinTwoSwapAlgEquiv
