@@ -74,13 +74,11 @@ open NFChoice.SemanticCore
 open NFChoice.ReplaySupport
 open NFChoice.Compiler.CompactSourceSyntax
 
-/-- Checked nominal proof certificate identified upstream as `g_isoeq1`. -/
+/-- Stage 1 of the certificate `gIsoeq1`, deriving `fresh_x_not_A` through `fresh_x_ne_y`. -/
 @[expose]
-noncomputable def gIsoeq1 (A : Class) (B : Class) (R : Class) (S : Class) (G : Class)
-    (H : Class) :
-    Nominal.NPrf
-      (.imp (.classEq H G) (synWb (synWiso H R S A B) (synWiso G R S A B))) :=
-  by
+noncomputable def gIsoeq1Stage1 (A B R S G H : Class) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   let proofSupport : Finset Var := A.fv ∪ B.fv ∪ R.fv ∪ S.fv ∪ G.fv ∪ H.fv
   let x : Var := freshVar proofSupport 0
   let y : Var := freshVar proofSupport 1
@@ -88,6 +86,10 @@ noncomputable def gIsoeq1 (A : Class) (B : Class) (R : Class) (S : Class) (G : C
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_y : y ∉ proofSupport :=
+    by
+    change freshVar proofSupport 1 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 1
   have fresh_x_not_A : x ∉ A.fv := by
     intro h
     exact
@@ -117,10 +119,6 @@ noncomputable def gIsoeq1 (A : Class) (B : Class) (R : Class) (S : Class) (G : C
   have fresh_x_not_H : x ∉ H.fv := by
     intro h
     exact fresh_x (Finset.mem_union_right _ (h))
-  have fresh_y : y ∉ proofSupport :=
-    by
-    change freshVar proofSupport 1 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 1
   have fresh_y_not_A : y ∉ A.fv := by
     intro h
     exact
@@ -154,6 +152,19 @@ noncomputable def gIsoeq1 (A : Class) (B : Class) (R : Class) (S : Class) (G : C
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 1
     exact freshVar_injective proofSupport (i := 0) (j := 1) (by decide)
+  exact continuation fresh_x_not_A fresh_x_not_B fresh_x_not_R fresh_x_not_S fresh_x_not_G
+      fresh_x_not_H fresh_y_not_A fresh_y_not_B fresh_y_not_R fresh_y_not_S fresh_y_not_G
+      fresh_y_not_H fresh_x_ne_y
+
+/-- Stage 2 of the certificate `gIsoeq1`, deriving `dv_cache_0001` through `p0009`. -/
+@[expose]
+noncomputable def gIsoeq1Stage2 (A B R S G H : Class) (x y : Var) (fresh_x_not_A : x ∉ A.fv)
+    (fresh_x_not_B : x ∉ B.fv) (fresh_x_not_R : x ∉ R.fv) (fresh_x_not_S : x ∉ S.fv)
+    (fresh_x_not_G : x ∉ G.fv) (fresh_x_not_H : x ∉ H.fv) (fresh_y_not_A : y ∉ A.fv)
+    (fresh_y_not_B : y ∉ B.fv) (fresh_y_not_R : y ∉ R.fv) (fresh_y_not_S : y ∉ S.fv)
+    (fresh_y_not_G : y ∉ G.fv) (fresh_y_not_H : y ∉ H.fv) (fresh_x_ne_y : x ≠ y) {Result : Type}
+    (continuation : _ → Result) :=
+  show Result from by
   have dv_cache_0001 : x ∉ ((Wff.classEq H G)).fv := by
     exact
       (by
@@ -165,7 +176,6 @@ noncomputable def gIsoeq1 (A : Class) (B : Class) (R : Class) (S : Class) (G : C
           fresh_x_not_H, fresh_x_not_G, or_false, not_false_eq_true])
   have dv_cache_0002 : y ∉ ((Wff.classEq H G)).fv :=
     by
-    clear dv_cache_0001
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -176,7 +186,6 @@ noncomputable def gIsoeq1 (A : Class) (B : Class) (R : Class) (S : Class) (G : C
           fresh_y_not_H, fresh_y_not_G, or_false, not_false_eq_true])
   have dv_cache_0003 : x ∉ (A).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -186,7 +195,6 @@ noncomputable def gIsoeq1 (A : Class) (B : Class) (R : Class) (S : Class) (G : C
         simp only [fresh_x_not_A, not_false_eq_true])
   have dv_cache_0004 : y ∉ (A).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -196,7 +204,6 @@ noncomputable def gIsoeq1 (A : Class) (B : Class) (R : Class) (S : Class) (G : C
         simp only [fresh_y_not_A, not_false_eq_true])
   have dv_cache_0005 : x ∉ (B).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -206,7 +213,6 @@ noncomputable def gIsoeq1 (A : Class) (B : Class) (R : Class) (S : Class) (G : C
         simp only [fresh_x_not_B, not_false_eq_true])
   have dv_cache_0006 : y ∉ (B).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -216,8 +222,6 @@ noncomputable def gIsoeq1 (A : Class) (B : Class) (R : Class) (S : Class) (G : C
         simp only [fresh_y_not_B, not_false_eq_true])
   have dv_cache_0007 : x ∉ (H).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -227,8 +231,6 @@ noncomputable def gIsoeq1 (A : Class) (B : Class) (R : Class) (S : Class) (G : C
         simp only [fresh_x_not_H, not_false_eq_true])
   have dv_cache_0008 : y ∉ (H).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -238,8 +240,6 @@ noncomputable def gIsoeq1 (A : Class) (B : Class) (R : Class) (S : Class) (G : C
         simp only [fresh_y_not_H, not_false_eq_true])
   have dv_cache_0009 : x ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -249,8 +249,6 @@ noncomputable def gIsoeq1 (A : Class) (B : Class) (R : Class) (S : Class) (G : C
         simp only [fresh_x_not_R, not_false_eq_true])
   have dv_cache_0010 : y ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -260,8 +258,6 @@ noncomputable def gIsoeq1 (A : Class) (B : Class) (R : Class) (S : Class) (G : C
         simp only [fresh_y_not_R, not_false_eq_true])
   have dv_cache_0011 : x ∉ (S).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -271,8 +267,6 @@ noncomputable def gIsoeq1 (A : Class) (B : Class) (R : Class) (S : Class) (G : C
         simp only [fresh_x_not_S, not_false_eq_true])
   have dv_cache_0012 : y ∉ (S).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -282,15 +276,9 @@ noncomputable def gIsoeq1 (A : Class) (B : Class) (R : Class) (S : Class) (G : C
         simp only [fresh_y_not_S, not_false_eq_true])
   have dv_cache_0013 : x ≠ y :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012
     exact (show x ≠ y from (by exact fresh_x_ne_y))
   have dv_cache_0014 : x ∉ (G).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -300,9 +288,6 @@ noncomputable def gIsoeq1 (A : Class) (B : Class) (R : Class) (S : Class) (G : C
         simp only [fresh_x_not_G, not_false_eq_true])
   have dv_cache_0015 : y ∉ (G).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -347,15 +332,31 @@ noncomputable def gIsoeq1 (A : Class) (B : Class) (R : Class) (S : Class) (G : C
       (synWa (synWf1o G A B) (synWral x A (synWral y A (synWb (synWbr (.cv x) R (.cv y))
               (synWbr (synCfv G (.cv x)) S (synCfv G (.cv y)))))))
       (synWiso H R S A B) (synWiso G R S A B) p0006 p0007 p0008
-  exact p0009
+  exact continuation p0009
 
-/-- Checked nominal proof certificate identified upstream as `g_isoeq2`. -/
+/-- Checked nominal proof certificate identified upstream as `g_isoeq1`. -/
 @[expose]
-noncomputable def gIsoeq2 (A : Class) (B : Class) (R : Class) (S : Class) (T : Class)
+noncomputable def gIsoeq1 (A : Class) (B : Class) (R : Class) (S : Class) (G : Class)
     (H : Class) :
     Nominal.NPrf
-      (.imp (.classEq R T) (synWb (synWiso H R S A B) (synWiso H T S A B))) :=
+      (.imp (.classEq H G) (synWb (synWiso H R S A B) (synWiso G R S A B))) :=
   by
+  let proofSupport : Finset Var := A.fv ∪ B.fv ∪ R.fv ∪ S.fv ∪ G.fv ∪ H.fv
+  let x : Var := freshVar proofSupport 0
+  let y : Var := freshVar proofSupport 1
+  refine gIsoeq1Stage1 A B R S G H fun fresh_x_not_A fresh_x_not_B fresh_x_not_R fresh_x_not_S
+      fresh_x_not_G fresh_x_not_H fresh_y_not_A fresh_y_not_B fresh_y_not_R fresh_y_not_S
+      fresh_y_not_G fresh_y_not_H fresh_x_ne_y ↦ ?_
+  refine gIsoeq1Stage2 A B R S G H x y fresh_x_not_A fresh_x_not_B fresh_x_not_R fresh_x_not_S
+      fresh_x_not_G fresh_x_not_H fresh_y_not_A fresh_y_not_B fresh_y_not_R fresh_y_not_S
+      fresh_y_not_G fresh_y_not_H fresh_x_ne_y fun p0009 ↦ ?_
+  exact p0009
+
+/-- Stage 1 of the certificate `gIsoeq2`, deriving `fresh_x_not_A` through `fresh_x_ne_y`. -/
+@[expose]
+noncomputable def gIsoeq2Stage1 (A B R S T H : Class) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   let proofSupport : Finset Var := A.fv ∪ B.fv ∪ R.fv ∪ S.fv ∪ T.fv ∪ H.fv
   let x : Var := freshVar proofSupport 0
   let y : Var := freshVar proofSupport 1
@@ -363,6 +364,10 @@ noncomputable def gIsoeq2 (A : Class) (B : Class) (R : Class) (S : Class) (T : C
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_y : y ∉ proofSupport :=
+    by
+    change freshVar proofSupport 1 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 1
   have fresh_x_not_A : x ∉ A.fv := by
     intro h
     exact
@@ -392,10 +397,6 @@ noncomputable def gIsoeq2 (A : Class) (B : Class) (R : Class) (S : Class) (T : C
   have fresh_x_not_H : x ∉ H.fv := by
     intro h
     exact fresh_x (Finset.mem_union_right _ (h))
-  have fresh_y : y ∉ proofSupport :=
-    by
-    change freshVar proofSupport 1 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 1
   have fresh_y_not_A : y ∉ A.fv := by
     intro h
     exact
@@ -429,6 +430,19 @@ noncomputable def gIsoeq2 (A : Class) (B : Class) (R : Class) (S : Class) (T : C
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 1
     exact freshVar_injective proofSupport (i := 0) (j := 1) (by decide)
+  exact continuation fresh_x_not_A fresh_x_not_B fresh_x_not_R fresh_x_not_S fresh_x_not_T
+      fresh_x_not_H fresh_y_not_A fresh_y_not_B fresh_y_not_R fresh_y_not_S fresh_y_not_T
+      fresh_y_not_H fresh_x_ne_y
+
+/-- Stage 2 of the certificate `gIsoeq2`, deriving `dv_cache_0001` through `p0006`. -/
+@[expose]
+noncomputable def gIsoeq2Stage2 (A B R S T H : Class) (x y : Var) (fresh_x_not_A : x ∉ A.fv)
+    (fresh_x_not_B : x ∉ B.fv) (fresh_x_not_R : x ∉ R.fv) (fresh_x_not_S : x ∉ S.fv)
+    (fresh_x_not_T : x ∉ T.fv) (fresh_x_not_H : x ∉ H.fv) (fresh_y_not_A : y ∉ A.fv)
+    (fresh_y_not_B : y ∉ B.fv) (fresh_y_not_R : y ∉ R.fv) (fresh_y_not_S : y ∉ S.fv)
+    (fresh_y_not_T : y ∉ T.fv) (fresh_y_not_H : y ∉ H.fv) (fresh_x_ne_y : x ≠ y) {Result : Type}
+    (continuation : _ → Result) :=
+  show Result from by
   have dv_cache_0001 : x ∉ ((Wff.classEq R T)).fv := by
     exact
       (by
@@ -440,7 +454,6 @@ noncomputable def gIsoeq2 (A : Class) (B : Class) (R : Class) (S : Class) (T : C
           fresh_x_not_R, fresh_x_not_T, or_false, not_false_eq_true])
   have dv_cache_0002 : y ∉ ((Wff.classEq R T)).fv :=
     by
-    clear dv_cache_0001
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -451,7 +464,6 @@ noncomputable def gIsoeq2 (A : Class) (B : Class) (R : Class) (S : Class) (T : C
           fresh_y_not_R, fresh_y_not_T, or_false, not_false_eq_true])
   have dv_cache_0003 : x ∉ (A).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -461,7 +473,6 @@ noncomputable def gIsoeq2 (A : Class) (B : Class) (R : Class) (S : Class) (T : C
         simp only [fresh_x_not_A, not_false_eq_true])
   have dv_cache_0004 : y ∉ (A).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -471,7 +482,6 @@ noncomputable def gIsoeq2 (A : Class) (B : Class) (R : Class) (S : Class) (T : C
         simp only [fresh_y_not_A, not_false_eq_true])
   have dv_cache_0005 : x ∉ (B).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -481,7 +491,6 @@ noncomputable def gIsoeq2 (A : Class) (B : Class) (R : Class) (S : Class) (T : C
         simp only [fresh_x_not_B, not_false_eq_true])
   have dv_cache_0006 : y ∉ (B).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -491,8 +500,6 @@ noncomputable def gIsoeq2 (A : Class) (B : Class) (R : Class) (S : Class) (T : C
         simp only [fresh_y_not_B, not_false_eq_true])
   have dv_cache_0007 : x ∉ (H).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -502,8 +509,6 @@ noncomputable def gIsoeq2 (A : Class) (B : Class) (R : Class) (S : Class) (T : C
         simp only [fresh_x_not_H, not_false_eq_true])
   have dv_cache_0008 : y ∉ (H).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -513,8 +518,6 @@ noncomputable def gIsoeq2 (A : Class) (B : Class) (R : Class) (S : Class) (T : C
         simp only [fresh_y_not_H, not_false_eq_true])
   have dv_cache_0009 : x ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -524,8 +527,6 @@ noncomputable def gIsoeq2 (A : Class) (B : Class) (R : Class) (S : Class) (T : C
         simp only [fresh_x_not_R, not_false_eq_true])
   have dv_cache_0010 : y ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -535,8 +536,6 @@ noncomputable def gIsoeq2 (A : Class) (B : Class) (R : Class) (S : Class) (T : C
         simp only [fresh_y_not_R, not_false_eq_true])
   have dv_cache_0011 : x ∉ (S).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -546,8 +545,6 @@ noncomputable def gIsoeq2 (A : Class) (B : Class) (R : Class) (S : Class) (T : C
         simp only [fresh_x_not_S, not_false_eq_true])
   have dv_cache_0012 : y ∉ (S).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -557,15 +554,9 @@ noncomputable def gIsoeq2 (A : Class) (B : Class) (R : Class) (S : Class) (T : C
         simp only [fresh_y_not_S, not_false_eq_true])
   have dv_cache_0013 : x ≠ y :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012
     exact (show x ≠ y from (by exact fresh_x_ne_y))
   have dv_cache_0014 : x ∉ (T).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -575,9 +566,6 @@ noncomputable def gIsoeq2 (A : Class) (B : Class) (R : Class) (S : Class) (T : C
         simp only [fresh_x_not_T, not_false_eq_true])
   have dv_cache_0015 : y ∉ (T).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -616,15 +604,31 @@ noncomputable def gIsoeq2 (A : Class) (B : Class) (R : Class) (S : Class) (T : C
       (synWa (synWf1o H A B) (synWral x A (synWral y A (synWb (synWbr (.cv x) T (.cv y))
               (synWbr (synCfv H (.cv x)) S (synCfv H (.cv y)))))))
       (synWiso H R S A B) (synWiso H T S A B) p0003 p0004 p0005
-  exact p0006
+  exact continuation p0006
 
-/-- Checked nominal proof certificate identified upstream as `g_isoeq3`. -/
+/-- Checked nominal proof certificate identified upstream as `g_isoeq2`. -/
 @[expose]
-noncomputable def gIsoeq3 (A : Class) (B : Class) (R : Class) (S : Class) (T : Class)
+noncomputable def gIsoeq2 (A : Class) (B : Class) (R : Class) (S : Class) (T : Class)
     (H : Class) :
     Nominal.NPrf
-      (.imp (.classEq S T) (synWb (synWiso H R S A B) (synWiso H R T A B))) :=
+      (.imp (.classEq R T) (synWb (synWiso H R S A B) (synWiso H T S A B))) :=
   by
+  let proofSupport : Finset Var := A.fv ∪ B.fv ∪ R.fv ∪ S.fv ∪ T.fv ∪ H.fv
+  let x : Var := freshVar proofSupport 0
+  let y : Var := freshVar proofSupport 1
+  refine gIsoeq2Stage1 A B R S T H fun fresh_x_not_A fresh_x_not_B fresh_x_not_R fresh_x_not_S
+      fresh_x_not_T fresh_x_not_H fresh_y_not_A fresh_y_not_B fresh_y_not_R fresh_y_not_S
+      fresh_y_not_T fresh_y_not_H fresh_x_ne_y ↦ ?_
+  refine gIsoeq2Stage2 A B R S T H x y fresh_x_not_A fresh_x_not_B fresh_x_not_R fresh_x_not_S
+      fresh_x_not_T fresh_x_not_H fresh_y_not_A fresh_y_not_B fresh_y_not_R fresh_y_not_S
+      fresh_y_not_T fresh_y_not_H fresh_x_ne_y fun p0006 ↦ ?_
+  exact p0006
+
+/-- Stage 1 of the certificate `gIsoeq3`, deriving `fresh_x_not_A` through `fresh_x_ne_y`. -/
+@[expose]
+noncomputable def gIsoeq3Stage1 (A B R S T H : Class) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   let proofSupport : Finset Var := A.fv ∪ B.fv ∪ R.fv ∪ S.fv ∪ T.fv ∪ H.fv
   let x : Var := freshVar proofSupport 0
   let y : Var := freshVar proofSupport 1
@@ -632,6 +636,10 @@ noncomputable def gIsoeq3 (A : Class) (B : Class) (R : Class) (S : Class) (T : C
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_y : y ∉ proofSupport :=
+    by
+    change freshVar proofSupport 1 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 1
   have fresh_x_not_A : x ∉ A.fv := by
     intro h
     exact
@@ -661,10 +669,6 @@ noncomputable def gIsoeq3 (A : Class) (B : Class) (R : Class) (S : Class) (T : C
   have fresh_x_not_H : x ∉ H.fv := by
     intro h
     exact fresh_x (Finset.mem_union_right _ (h))
-  have fresh_y : y ∉ proofSupport :=
-    by
-    change freshVar proofSupport 1 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 1
   have fresh_y_not_A : y ∉ A.fv := by
     intro h
     exact
@@ -698,6 +702,19 @@ noncomputable def gIsoeq3 (A : Class) (B : Class) (R : Class) (S : Class) (T : C
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 1
     exact freshVar_injective proofSupport (i := 0) (j := 1) (by decide)
+  exact continuation fresh_x_not_A fresh_x_not_B fresh_x_not_R fresh_x_not_S fresh_x_not_T
+      fresh_x_not_H fresh_y_not_A fresh_y_not_B fresh_y_not_R fresh_y_not_S fresh_y_not_T
+      fresh_y_not_H fresh_x_ne_y
+
+/-- Stage 2 of the certificate `gIsoeq3`, deriving `dv_cache_0001` through `p0006`. -/
+@[expose]
+noncomputable def gIsoeq3Stage2 (A B R S T H : Class) (x y : Var) (fresh_x_not_A : x ∉ A.fv)
+    (fresh_x_not_B : x ∉ B.fv) (fresh_x_not_R : x ∉ R.fv) (fresh_x_not_S : x ∉ S.fv)
+    (fresh_x_not_T : x ∉ T.fv) (fresh_x_not_H : x ∉ H.fv) (fresh_y_not_A : y ∉ A.fv)
+    (fresh_y_not_B : y ∉ B.fv) (fresh_y_not_R : y ∉ R.fv) (fresh_y_not_S : y ∉ S.fv)
+    (fresh_y_not_T : y ∉ T.fv) (fresh_y_not_H : y ∉ H.fv) (fresh_x_ne_y : x ≠ y) {Result : Type}
+    (continuation : _ → Result) :=
+  show Result from by
   have dv_cache_0001 : x ∉ ((Wff.classEq S T)).fv := by
     exact
       (by
@@ -709,7 +726,6 @@ noncomputable def gIsoeq3 (A : Class) (B : Class) (R : Class) (S : Class) (T : C
           fresh_x_not_S, fresh_x_not_T, or_false, not_false_eq_true])
   have dv_cache_0002 : y ∉ ((Wff.classEq S T)).fv :=
     by
-    clear dv_cache_0001
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -720,7 +736,6 @@ noncomputable def gIsoeq3 (A : Class) (B : Class) (R : Class) (S : Class) (T : C
           fresh_y_not_S, fresh_y_not_T, or_false, not_false_eq_true])
   have dv_cache_0003 : x ∉ (A).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -730,7 +745,6 @@ noncomputable def gIsoeq3 (A : Class) (B : Class) (R : Class) (S : Class) (T : C
         simp only [fresh_x_not_A, not_false_eq_true])
   have dv_cache_0004 : y ∉ (A).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -740,7 +754,6 @@ noncomputable def gIsoeq3 (A : Class) (B : Class) (R : Class) (S : Class) (T : C
         simp only [fresh_y_not_A, not_false_eq_true])
   have dv_cache_0005 : x ∉ (B).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -750,7 +763,6 @@ noncomputable def gIsoeq3 (A : Class) (B : Class) (R : Class) (S : Class) (T : C
         simp only [fresh_x_not_B, not_false_eq_true])
   have dv_cache_0006 : y ∉ (B).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -760,8 +772,6 @@ noncomputable def gIsoeq3 (A : Class) (B : Class) (R : Class) (S : Class) (T : C
         simp only [fresh_y_not_B, not_false_eq_true])
   have dv_cache_0007 : x ∉ (H).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -771,8 +781,6 @@ noncomputable def gIsoeq3 (A : Class) (B : Class) (R : Class) (S : Class) (T : C
         simp only [fresh_x_not_H, not_false_eq_true])
   have dv_cache_0008 : y ∉ (H).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -782,8 +790,6 @@ noncomputable def gIsoeq3 (A : Class) (B : Class) (R : Class) (S : Class) (T : C
         simp only [fresh_y_not_H, not_false_eq_true])
   have dv_cache_0009 : x ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -793,8 +799,6 @@ noncomputable def gIsoeq3 (A : Class) (B : Class) (R : Class) (S : Class) (T : C
         simp only [fresh_x_not_R, not_false_eq_true])
   have dv_cache_0010 : y ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -804,8 +808,6 @@ noncomputable def gIsoeq3 (A : Class) (B : Class) (R : Class) (S : Class) (T : C
         simp only [fresh_y_not_R, not_false_eq_true])
   have dv_cache_0011 : x ∉ (S).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -815,8 +817,6 @@ noncomputable def gIsoeq3 (A : Class) (B : Class) (R : Class) (S : Class) (T : C
         simp only [fresh_x_not_S, not_false_eq_true])
   have dv_cache_0012 : y ∉ (S).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -826,15 +826,9 @@ noncomputable def gIsoeq3 (A : Class) (B : Class) (R : Class) (S : Class) (T : C
         simp only [fresh_y_not_S, not_false_eq_true])
   have dv_cache_0013 : x ≠ y :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012
     exact (show x ≠ y from (by exact fresh_x_ne_y))
   have dv_cache_0014 : x ∉ (T).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -844,9 +838,6 @@ noncomputable def gIsoeq3 (A : Class) (B : Class) (R : Class) (S : Class) (T : C
         simp only [fresh_x_not_T, not_false_eq_true])
   have dv_cache_0015 : y ∉ (T).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -886,15 +877,31 @@ noncomputable def gIsoeq3 (A : Class) (B : Class) (R : Class) (S : Class) (T : C
       (synWa (synWf1o H A B) (synWral x A (synWral y A (synWb (synWbr (.cv x) R (.cv y))
               (synWbr (synCfv H (.cv x)) T (synCfv H (.cv y)))))))
       (synWiso H R S A B) (synWiso H R T A B) p0003 p0004 p0005
-  exact p0006
+  exact continuation p0006
 
-/-- Checked nominal proof certificate identified upstream as `g_isoeq4`. -/
+/-- Checked nominal proof certificate identified upstream as `g_isoeq3`. -/
 @[expose]
-noncomputable def gIsoeq4 (A : Class) (B : Class) (C : Class) (R : Class) (S : Class)
+noncomputable def gIsoeq3 (A : Class) (B : Class) (R : Class) (S : Class) (T : Class)
     (H : Class) :
     Nominal.NPrf
-      (.imp (.classEq A C) (synWb (synWiso H R S A B) (synWiso H R S C B))) :=
+      (.imp (.classEq S T) (synWb (synWiso H R S A B) (synWiso H R T A B))) :=
   by
+  let proofSupport : Finset Var := A.fv ∪ B.fv ∪ R.fv ∪ S.fv ∪ T.fv ∪ H.fv
+  let x : Var := freshVar proofSupport 0
+  let y : Var := freshVar proofSupport 1
+  refine gIsoeq3Stage1 A B R S T H fun fresh_x_not_A fresh_x_not_B fresh_x_not_R fresh_x_not_S
+      fresh_x_not_T fresh_x_not_H fresh_y_not_A fresh_y_not_B fresh_y_not_R fresh_y_not_S
+      fresh_y_not_T fresh_y_not_H fresh_x_ne_y ↦ ?_
+  refine gIsoeq3Stage2 A B R S T H x y fresh_x_not_A fresh_x_not_B fresh_x_not_R fresh_x_not_S
+      fresh_x_not_T fresh_x_not_H fresh_y_not_A fresh_y_not_B fresh_y_not_R fresh_y_not_S
+      fresh_y_not_T fresh_y_not_H fresh_x_ne_y fun p0006 ↦ ?_
+  exact p0006
+
+/-- Stage 1 of the certificate `gIsoeq4`, deriving `fresh_x_not_A` through `fresh_x_ne_y`. -/
+@[expose]
+noncomputable def gIsoeq4Stage1 (A B C R S H : Class) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   let proofSupport : Finset Var := A.fv ∪ B.fv ∪ C.fv ∪ R.fv ∪ S.fv ∪ H.fv
   let x : Var := freshVar proofSupport 0
   let y : Var := freshVar proofSupport 1
@@ -902,6 +909,10 @@ noncomputable def gIsoeq4 (A : Class) (B : Class) (C : Class) (R : Class) (S : C
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_y : y ∉ proofSupport :=
+    by
+    change freshVar proofSupport 1 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 1
   have fresh_x_not_A : x ∉ A.fv := by
     intro h
     exact
@@ -931,10 +942,6 @@ noncomputable def gIsoeq4 (A : Class) (B : Class) (C : Class) (R : Class) (S : C
   have fresh_x_not_H : x ∉ H.fv := by
     intro h
     exact fresh_x (Finset.mem_union_right _ (h))
-  have fresh_y : y ∉ proofSupport :=
-    by
-    change freshVar proofSupport 1 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 1
   have fresh_y_not_A : y ∉ A.fv := by
     intro h
     exact
@@ -968,6 +975,19 @@ noncomputable def gIsoeq4 (A : Class) (B : Class) (C : Class) (R : Class) (S : C
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 1
     exact freshVar_injective proofSupport (i := 0) (j := 1) (by decide)
+  exact continuation fresh_x_not_A fresh_x_not_B fresh_x_not_C fresh_x_not_R fresh_x_not_S
+      fresh_x_not_H fresh_y_not_A fresh_y_not_B fresh_y_not_C fresh_y_not_R fresh_y_not_S
+      fresh_y_not_H fresh_x_ne_y
+
+/-- Stage 2 of the certificate `gIsoeq4`, deriving `dv_cache_0001` through `p0006`. -/
+@[expose]
+noncomputable def gIsoeq4Stage2 (A B C R S H : Class) (x y : Var) (fresh_x_not_A : x ∉ A.fv)
+    (fresh_x_not_B : x ∉ B.fv) (fresh_x_not_C : x ∉ C.fv) (fresh_x_not_R : x ∉ R.fv)
+    (fresh_x_not_S : x ∉ S.fv) (fresh_x_not_H : x ∉ H.fv) (fresh_y_not_A : y ∉ A.fv)
+    (fresh_y_not_B : y ∉ B.fv) (fresh_y_not_C : y ∉ C.fv) (fresh_y_not_R : y ∉ R.fv)
+    (fresh_y_not_S : y ∉ S.fv) (fresh_y_not_H : y ∉ H.fv) (fresh_x_ne_y : x ≠ y) {Result : Type}
+    (continuation : _ → Result) :=
+  show Result from by
   have dv_cache_0001 : y ∉ (A).fv := by
     exact
       (by
@@ -978,7 +998,6 @@ noncomputable def gIsoeq4 (A : Class) (B : Class) (C : Class) (R : Class) (S : C
         simp only [fresh_y_not_A, not_false_eq_true])
   have dv_cache_0002 : y ∉ (C).fv :=
     by
-    clear dv_cache_0001
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -988,7 +1007,6 @@ noncomputable def gIsoeq4 (A : Class) (B : Class) (C : Class) (R : Class) (S : C
         simp only [fresh_y_not_C, not_false_eq_true])
   have dv_cache_0003 : x ∉ (A).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -998,7 +1016,6 @@ noncomputable def gIsoeq4 (A : Class) (B : Class) (C : Class) (R : Class) (S : C
         simp only [fresh_x_not_A, not_false_eq_true])
   have dv_cache_0004 : x ∉ (C).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -1008,7 +1025,6 @@ noncomputable def gIsoeq4 (A : Class) (B : Class) (C : Class) (R : Class) (S : C
         simp only [fresh_x_not_C, not_false_eq_true])
   have dv_cache_0005 : x ∉ (B).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -1018,7 +1034,6 @@ noncomputable def gIsoeq4 (A : Class) (B : Class) (C : Class) (R : Class) (S : C
         simp only [fresh_x_not_B, not_false_eq_true])
   have dv_cache_0006 : y ∉ (B).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -1028,8 +1043,6 @@ noncomputable def gIsoeq4 (A : Class) (B : Class) (C : Class) (R : Class) (S : C
         simp only [fresh_y_not_B, not_false_eq_true])
   have dv_cache_0007 : x ∉ (H).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -1039,8 +1052,6 @@ noncomputable def gIsoeq4 (A : Class) (B : Class) (C : Class) (R : Class) (S : C
         simp only [fresh_x_not_H, not_false_eq_true])
   have dv_cache_0008 : y ∉ (H).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -1050,8 +1061,6 @@ noncomputable def gIsoeq4 (A : Class) (B : Class) (C : Class) (R : Class) (S : C
         simp only [fresh_y_not_H, not_false_eq_true])
   have dv_cache_0009 : x ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -1061,8 +1070,6 @@ noncomputable def gIsoeq4 (A : Class) (B : Class) (C : Class) (R : Class) (S : C
         simp only [fresh_x_not_R, not_false_eq_true])
   have dv_cache_0010 : y ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -1072,8 +1079,6 @@ noncomputable def gIsoeq4 (A : Class) (B : Class) (C : Class) (R : Class) (S : C
         simp only [fresh_y_not_R, not_false_eq_true])
   have dv_cache_0011 : x ∉ (S).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -1083,8 +1088,6 @@ noncomputable def gIsoeq4 (A : Class) (B : Class) (C : Class) (R : Class) (S : C
         simp only [fresh_x_not_S, not_false_eq_true])
   have dv_cache_0012 : y ∉ (S).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -1094,9 +1097,6 @@ noncomputable def gIsoeq4 (A : Class) (B : Class) (C : Class) (R : Class) (S : C
         simp only [fresh_y_not_S, not_false_eq_true])
   have dv_cache_0013 : x ≠ y :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012
     exact (show x ≠ y from (by exact fresh_x_ne_y))
   have p0000 := @gF1oeq2 A C B H
   have p0001 :=
@@ -1132,15 +1132,31 @@ noncomputable def gIsoeq4 (A : Class) (B : Class) (C : Class) (R : Class) (S : C
       (synWa (synWf1o H C B) (synWral x C (synWral y C (synWb (synWbr (.cv x) R (.cv y))
               (synWbr (synCfv H (.cv x)) S (synCfv H (.cv y)))))))
       (synWiso H R S A B) (synWiso H R S C B) p0003 p0004 p0005
-  exact p0006
+  exact continuation p0006
 
-/-- Checked nominal proof certificate identified upstream as `g_isoeq5`. -/
+/-- Checked nominal proof certificate identified upstream as `g_isoeq4`. -/
 @[expose]
-noncomputable def gIsoeq5 (A : Class) (B : Class) (C : Class) (R : Class) (S : Class)
+noncomputable def gIsoeq4 (A : Class) (B : Class) (C : Class) (R : Class) (S : Class)
     (H : Class) :
     Nominal.NPrf
-      (.imp (.classEq B C) (synWb (synWiso H R S A B) (synWiso H R S A C))) :=
+      (.imp (.classEq A C) (synWb (synWiso H R S A B) (synWiso H R S C B))) :=
   by
+  let proofSupport : Finset Var := A.fv ∪ B.fv ∪ C.fv ∪ R.fv ∪ S.fv ∪ H.fv
+  let x : Var := freshVar proofSupport 0
+  let y : Var := freshVar proofSupport 1
+  refine gIsoeq4Stage1 A B C R S H fun fresh_x_not_A fresh_x_not_B fresh_x_not_C fresh_x_not_R
+      fresh_x_not_S fresh_x_not_H fresh_y_not_A fresh_y_not_B fresh_y_not_C fresh_y_not_R
+      fresh_y_not_S fresh_y_not_H fresh_x_ne_y ↦ ?_
+  refine gIsoeq4Stage2 A B C R S H x y fresh_x_not_A fresh_x_not_B fresh_x_not_C fresh_x_not_R
+      fresh_x_not_S fresh_x_not_H fresh_y_not_A fresh_y_not_B fresh_y_not_C fresh_y_not_R
+      fresh_y_not_S fresh_y_not_H fresh_x_ne_y fun p0006 ↦ ?_
+  exact p0006
+
+/-- Stage 1 of the certificate `gIsoeq5`, deriving `fresh_x_not_A` through `fresh_x_ne_y`. -/
+@[expose]
+noncomputable def gIsoeq5Stage1 (A B C R S H : Class) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   let proofSupport : Finset Var := A.fv ∪ B.fv ∪ C.fv ∪ R.fv ∪ S.fv ∪ H.fv
   let x : Var := freshVar proofSupport 0
   let y : Var := freshVar proofSupport 1
@@ -1148,6 +1164,10 @@ noncomputable def gIsoeq5 (A : Class) (B : Class) (C : Class) (R : Class) (S : C
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_y : y ∉ proofSupport :=
+    by
+    change freshVar proofSupport 1 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 1
   have fresh_x_not_A : x ∉ A.fv := by
     intro h
     exact
@@ -1177,10 +1197,6 @@ noncomputable def gIsoeq5 (A : Class) (B : Class) (C : Class) (R : Class) (S : C
   have fresh_x_not_H : x ∉ H.fv := by
     intro h
     exact fresh_x (Finset.mem_union_right _ (h))
-  have fresh_y : y ∉ proofSupport :=
-    by
-    change freshVar proofSupport 1 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 1
   have fresh_y_not_A : y ∉ A.fv := by
     intro h
     exact
@@ -1214,6 +1230,19 @@ noncomputable def gIsoeq5 (A : Class) (B : Class) (C : Class) (R : Class) (S : C
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 1
     exact freshVar_injective proofSupport (i := 0) (j := 1) (by decide)
+  exact continuation fresh_x_not_A fresh_x_not_B fresh_x_not_C fresh_x_not_R fresh_x_not_S
+      fresh_x_not_H fresh_y_not_A fresh_y_not_B fresh_y_not_C fresh_y_not_R fresh_y_not_S
+      fresh_y_not_H fresh_x_ne_y
+
+/-- Stage 2 of the certificate `gIsoeq5`, deriving `dv_cache_0001` through `p0004`. -/
+@[expose]
+noncomputable def gIsoeq5Stage2 (A B C R S H : Class) (x y : Var) (fresh_x_not_A : x ∉ A.fv)
+    (fresh_x_not_B : x ∉ B.fv) (fresh_x_not_C : x ∉ C.fv) (fresh_x_not_R : x ∉ R.fv)
+    (fresh_x_not_S : x ∉ S.fv) (fresh_x_not_H : x ∉ H.fv) (fresh_y_not_A : y ∉ A.fv)
+    (fresh_y_not_B : y ∉ B.fv) (fresh_y_not_C : y ∉ C.fv) (fresh_y_not_R : y ∉ R.fv)
+    (fresh_y_not_S : y ∉ S.fv) (fresh_y_not_H : y ∉ H.fv) (fresh_x_ne_y : x ≠ y) {Result : Type}
+    (continuation : _ → Result) :=
+  show Result from by
   have dv_cache_0001 : x ∉ (A).fv := by
     exact
       (by
@@ -1224,7 +1253,6 @@ noncomputable def gIsoeq5 (A : Class) (B : Class) (C : Class) (R : Class) (S : C
         simp only [fresh_x_not_A, not_false_eq_true])
   have dv_cache_0002 : y ∉ (A).fv :=
     by
-    clear dv_cache_0001
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -1234,7 +1262,6 @@ noncomputable def gIsoeq5 (A : Class) (B : Class) (C : Class) (R : Class) (S : C
         simp only [fresh_y_not_A, not_false_eq_true])
   have dv_cache_0003 : x ∉ (B).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -1244,7 +1271,6 @@ noncomputable def gIsoeq5 (A : Class) (B : Class) (C : Class) (R : Class) (S : C
         simp only [fresh_x_not_B, not_false_eq_true])
   have dv_cache_0004 : y ∉ (B).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -1254,7 +1280,6 @@ noncomputable def gIsoeq5 (A : Class) (B : Class) (C : Class) (R : Class) (S : C
         simp only [fresh_y_not_B, not_false_eq_true])
   have dv_cache_0005 : x ∉ (H).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -1264,7 +1289,6 @@ noncomputable def gIsoeq5 (A : Class) (B : Class) (C : Class) (R : Class) (S : C
         simp only [fresh_x_not_H, not_false_eq_true])
   have dv_cache_0006 : y ∉ (H).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -1274,8 +1298,6 @@ noncomputable def gIsoeq5 (A : Class) (B : Class) (C : Class) (R : Class) (S : C
         simp only [fresh_y_not_H, not_false_eq_true])
   have dv_cache_0007 : x ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -1285,8 +1307,6 @@ noncomputable def gIsoeq5 (A : Class) (B : Class) (C : Class) (R : Class) (S : C
         simp only [fresh_x_not_R, not_false_eq_true])
   have dv_cache_0008 : y ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -1296,8 +1316,6 @@ noncomputable def gIsoeq5 (A : Class) (B : Class) (C : Class) (R : Class) (S : C
         simp only [fresh_y_not_R, not_false_eq_true])
   have dv_cache_0009 : x ∉ (S).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -1307,8 +1325,6 @@ noncomputable def gIsoeq5 (A : Class) (B : Class) (C : Class) (R : Class) (S : C
         simp only [fresh_x_not_S, not_false_eq_true])
   have dv_cache_0010 : y ∉ (S).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -1318,13 +1334,9 @@ noncomputable def gIsoeq5 (A : Class) (B : Class) (C : Class) (R : Class) (S : C
         simp only [fresh_y_not_S, not_false_eq_true])
   have dv_cache_0011 : x ≠ y :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010
     exact (show x ≠ y from (by exact fresh_x_ne_y))
   have dv_cache_0012 : x ∉ (C).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -1334,9 +1346,6 @@ noncomputable def gIsoeq5 (A : Class) (B : Class) (C : Class) (R : Class) (S : C
         simp only [fresh_x_not_C, not_false_eq_true])
   have dv_cache_0013 : y ∉ (C).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -1365,6 +1374,24 @@ noncomputable def gIsoeq5 (A : Class) (B : Class) (C : Class) (R : Class) (S : C
       (synWa (synWf1o H A C) (synWral x A (synWral y A (synWb (synWbr (.cv x) R (.cv y))
               (synWbr (synCfv H (.cv x)) S (synCfv H (.cv y)))))))
       (synWiso H R S A B) (synWiso H R S A C) p0001 p0002 p0003
+  exact continuation p0004
+
+/-- Checked nominal proof certificate identified upstream as `g_isoeq5`. -/
+@[expose]
+noncomputable def gIsoeq5 (A : Class) (B : Class) (C : Class) (R : Class) (S : Class)
+    (H : Class) :
+    Nominal.NPrf
+      (.imp (.classEq B C) (synWb (synWiso H R S A B) (synWiso H R S A C))) :=
+  by
+  let proofSupport : Finset Var := A.fv ∪ B.fv ∪ C.fv ∪ R.fv ∪ S.fv ∪ H.fv
+  let x : Var := freshVar proofSupport 0
+  let y : Var := freshVar proofSupport 1
+  refine gIsoeq5Stage1 A B C R S H fun fresh_x_not_A fresh_x_not_B fresh_x_not_C fresh_x_not_R
+      fresh_x_not_S fresh_x_not_H fresh_y_not_A fresh_y_not_B fresh_y_not_C fresh_y_not_R
+      fresh_y_not_S fresh_y_not_H fresh_x_ne_y ↦ ?_
+  refine gIsoeq5Stage2 A B C R S H x y fresh_x_not_A fresh_x_not_B fresh_x_not_C fresh_x_not_R
+      fresh_x_not_S fresh_x_not_H fresh_y_not_A fresh_y_not_B fresh_y_not_C fresh_y_not_R
+      fresh_y_not_S fresh_y_not_H fresh_x_ne_y fun p0004 ↦ ?_
   exact p0004
 
 
@@ -1569,14 +1596,11 @@ noncomputable def gIsof1o (A : Class) (B : Class) (R : Class) (S : Class) (H : C
       p0000
   exact p0001
 
-/-- Checked nominal proof certificate identified upstream as `g_isorel`. -/
+/-- Stage 1 of the certificate `gIsorel`, deriving `fresh_x_not_A` through `fresh_x_ne_y`. -/
 @[expose]
-noncomputable def gIsorel (A : Class) (B : Class) (C : Class) (D : Class) (R : Class)
-    (S : Class) (H : Class) :
-    Nominal.NPrf
-      (.imp (synWa (synWiso H R S A B) (synWa (.classMem C A) (.classMem D A)))
-        (synWb (synWbr C R D) (synWbr (synCfv H C) S (synCfv H D)))) :=
-  by
+noncomputable def gIsorelStage1 (A B C D R S H : Class) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   let proofSupport : Finset Var := A.fv ∪ B.fv ∪ C.fv ∪ D.fv ∪ R.fv ∪ S.fv ∪ H.fv
   let x : Var := freshVar proofSupport 0
   let y : Var := freshVar proofSupport 1
@@ -1584,6 +1608,10 @@ noncomputable def gIsorel (A : Class) (B : Class) (C : Class) (D : Class) (R : C
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_y : y ∉ proofSupport :=
+    by
+    change freshVar proofSupport 1 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 1
   have fresh_x_not_A : x ∉ A.fv := by
     intro h
     exact
@@ -1615,10 +1643,6 @@ noncomputable def gIsorel (A : Class) (B : Class) (C : Class) (D : Class) (R : C
   have fresh_x_not_H : x ∉ H.fv := by
     intro h
     exact fresh_x (Finset.mem_union_right _ (h))
-  have fresh_y : y ∉ proofSupport :=
-    by
-    change freshVar proofSupport 1 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 1
   have fresh_y_not_A : y ∉ A.fv := by
     intro h
     exact
@@ -1660,6 +1684,20 @@ noncomputable def gIsorel (A : Class) (B : Class) (C : Class) (D : Class) (R : C
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 1
     exact freshVar_injective proofSupport (i := 0) (j := 1) (by decide)
+  exact continuation fresh_x_not_A fresh_x_not_B fresh_x_not_C fresh_x_not_R fresh_x_not_S
+      fresh_x_not_H fresh_y_not_A fresh_y_not_B fresh_y_not_C fresh_y_not_D fresh_y_not_R
+      fresh_y_not_S fresh_y_not_H fresh_x_ne_y
+
+/-- Stage 2 of the certificate `gIsorel`, deriving `dv_cache_0001` through `p0008`. -/
+@[expose]
+noncomputable def gIsorelStage2 (A B C D R S H : Class) (x y : Var) (fresh_x_not_A : x ∉ A.fv)
+    (fresh_x_not_B : x ∉ B.fv) (fresh_x_not_C : x ∉ C.fv) (fresh_x_not_R : x ∉ R.fv)
+    (fresh_x_not_S : x ∉ S.fv) (fresh_x_not_H : x ∉ H.fv) (fresh_y_not_A : y ∉ A.fv)
+    (fresh_y_not_B : y ∉ B.fv) (fresh_y_not_C : y ∉ C.fv) (fresh_y_not_D : y ∉ D.fv)
+    (fresh_y_not_R : y ∉ R.fv) (fresh_y_not_S : y ∉ S.fv) (fresh_y_not_H : y ∉ H.fv)
+    (fresh_x_ne_y : x ≠ y) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   have dv_cache_0001 : x ∉ (A).fv := by
     exact
       (by
@@ -1670,7 +1708,6 @@ noncomputable def gIsorel (A : Class) (B : Class) (C : Class) (D : Class) (R : C
         simp only [fresh_x_not_A, not_false_eq_true])
   have dv_cache_0002 : y ∉ (A).fv :=
     by
-    clear dv_cache_0001
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -1680,7 +1717,6 @@ noncomputable def gIsorel (A : Class) (B : Class) (C : Class) (D : Class) (R : C
         simp only [fresh_y_not_A, not_false_eq_true])
   have dv_cache_0003 : x ∉ (B).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -1690,7 +1726,6 @@ noncomputable def gIsorel (A : Class) (B : Class) (C : Class) (D : Class) (R : C
         simp only [fresh_x_not_B, not_false_eq_true])
   have dv_cache_0004 : y ∉ (B).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -1700,7 +1735,6 @@ noncomputable def gIsorel (A : Class) (B : Class) (C : Class) (D : Class) (R : C
         simp only [fresh_y_not_B, not_false_eq_true])
   have dv_cache_0005 : x ∉ (H).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -1710,7 +1744,6 @@ noncomputable def gIsorel (A : Class) (B : Class) (C : Class) (D : Class) (R : C
         simp only [fresh_x_not_H, not_false_eq_true])
   have dv_cache_0006 : y ∉ (H).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -1720,8 +1753,6 @@ noncomputable def gIsorel (A : Class) (B : Class) (C : Class) (D : Class) (R : C
         simp only [fresh_y_not_H, not_false_eq_true])
   have dv_cache_0007 : x ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -1731,8 +1762,6 @@ noncomputable def gIsorel (A : Class) (B : Class) (C : Class) (D : Class) (R : C
         simp only [fresh_x_not_R, not_false_eq_true])
   have dv_cache_0008 : y ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -1742,8 +1771,6 @@ noncomputable def gIsorel (A : Class) (B : Class) (C : Class) (D : Class) (R : C
         simp only [fresh_y_not_R, not_false_eq_true])
   have dv_cache_0009 : x ∉ (S).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -1753,8 +1780,6 @@ noncomputable def gIsorel (A : Class) (B : Class) (C : Class) (D : Class) (R : C
         simp only [fresh_x_not_S, not_false_eq_true])
   have dv_cache_0010 : y ∉ (S).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -1764,13 +1789,9 @@ noncomputable def gIsorel (A : Class) (B : Class) (C : Class) (D : Class) (R : C
         simp only [fresh_y_not_S, not_false_eq_true])
   have dv_cache_0011 : x ≠ y :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010
     exact (show x ≠ y from (by exact fresh_x_ne_y))
   have dv_cache_0012 : x ∉ (C).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -1780,9 +1801,6 @@ noncomputable def gIsorel (A : Class) (B : Class) (C : Class) (D : Class) (R : C
         simp only [fresh_x_not_C, not_false_eq_true])
   have dv_cache_0013 : y ∉ (C).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -1792,9 +1810,6 @@ noncomputable def gIsorel (A : Class) (B : Class) (C : Class) (D : Class) (R : C
         simp only [fresh_y_not_C, not_false_eq_true])
   have dv_cache_0014 : y ∉ (D).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -1806,9 +1821,6 @@ noncomputable def gIsorel (A : Class) (B : Class) (C : Class) (D : Class) (R : C
     x ∉
       ((synWb (synWbr C R (.cv y)) (synWbr (synCfv H C) S (synCfv H (.cv y))))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -1824,9 +1836,6 @@ noncomputable def gIsorel (A : Class) (B : Class) (C : Class) (D : Class) (R : C
   have dv_cache_0016 :
     y ∉ ((synWb (synWbr C R D) (synWbr (synCfv H C) S (synCfv H D)))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -1860,6 +1869,18 @@ noncomputable def gIsorel (A : Class) (B : Class) (C : Class) (D : Class) (R : C
   have p0007 := @gFveq2 (.cv y) D H
   have p0008 :=
     @gBreq2d (.classEq (.cv y) D) (synCfv H (.cv y)) (synCfv H D) (synCfv H C) S p0007
+  exact continuation dv_cache_0001 dv_cache_0002 dv_cache_0011 dv_cache_0012 dv_cache_0013
+      dv_cache_0014 dv_cache_0015 dv_cache_0016 p0001 p0005 p0006 p0008
+
+/-- Stage 3 of the certificate `gIsorel`, deriving `p0009` through `p0011`. -/
+@[expose]
+noncomputable def gIsorelStage3 (A B C D R S H : Class) (x y : Var) (dv_cache_0001 : x ∉ (A).fv)
+    (dv_cache_0002 : y ∉ (A).fv) (dv_cache_0011 : x ≠ y) (dv_cache_0012 : x ∉ (C).fv)
+    (dv_cache_0013 : y ∉ (C).fv) (dv_cache_0014 : y ∉ (D).fv) (dv_cache_0015 : x ∉ ((synWb (synWbr C
+    R (.cv y)) (synWbr (synCfv H C) S (synCfv H (.cv y))))).fv)
+    (dv_cache_0016 : y ∉ ((synWb (synWbr C R D) (synWbr (synCfv H C) S (synCfv H D)))).fv)
+    (p0001 : _) (p0005 : _) (p0006 : _) (p0008 : _) {Result : Type} (continuation : _ → Result) :=
+  show Result from by
   have p0009 :=
     @gBibi12d (.classEq (.cv y) D) (synWbr C R (.cv y)) (synWbr C R D)
       (synWbr (synCfv H C) S (synCfv H (.cv y)))
@@ -1877,6 +1898,29 @@ noncomputable def gIsorel (A : Class) (B : Class) (C : Class) (D : Class) (R : C
             (synWbr (synCfv H (.cv x)) S (synCfv H (.cv y))))))
       (synWa (.classMem C A) (.classMem D A))
       (synWb (synWbr C R D) (synWbr (synCfv H C) S (synCfv H D))) p0001 p0010
+  exact continuation p0011
+
+/-- Checked nominal proof certificate identified upstream as `g_isorel`. -/
+@[expose]
+noncomputable def gIsorel (A : Class) (B : Class) (C : Class) (D : Class) (R : Class)
+    (S : Class) (H : Class) :
+    Nominal.NPrf
+      (.imp (synWa (synWiso H R S A B) (synWa (.classMem C A) (.classMem D A)))
+        (synWb (synWbr C R D) (synWbr (synCfv H C) S (synCfv H D)))) :=
+  by
+  let proofSupport : Finset Var := A.fv ∪ B.fv ∪ C.fv ∪ D.fv ∪ R.fv ∪ S.fv ∪ H.fv
+  let x : Var := freshVar proofSupport 0
+  let y : Var := freshVar proofSupport 1
+  refine gIsorelStage1 A B C D R S H fun fresh_x_not_A fresh_x_not_B fresh_x_not_C fresh_x_not_R
+      fresh_x_not_S fresh_x_not_H fresh_y_not_A fresh_y_not_B fresh_y_not_C fresh_y_not_D
+      fresh_y_not_R fresh_y_not_S fresh_y_not_H fresh_x_ne_y ↦ ?_
+  refine gIsorelStage2 A B C D R S H x y fresh_x_not_A fresh_x_not_B fresh_x_not_C fresh_x_not_R
+      fresh_x_not_S fresh_x_not_H fresh_y_not_A fresh_y_not_B fresh_y_not_C fresh_y_not_D
+      fresh_y_not_R fresh_y_not_S fresh_y_not_H fresh_x_ne_y fun dv_cache_0001 dv_cache_0002
+      dv_cache_0011 dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 p0001
+      p0005 p0006 p0008 ↦ ?_
+  refine gIsorelStage3 A B C D R S H x y dv_cache_0001 dv_cache_0002 dv_cache_0011 dv_cache_0012
+      dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 p0001 p0005 p0006 p0008 fun p0011 ↦ ?_
   exact p0011
 
 /-- Checked nominal proof certificate identified upstream as `g_isoid`. -/
@@ -2009,11 +2053,12 @@ noncomputable def gIsoid (A : Class) (R : Class) :
       p0000 p0005 p0006
   exact p0007
 
-/-- Checked nominal proof certificate identified upstream as `g_isocnv`. -/
+/-- Stage 1 of the certificate `gIsocnv`, deriving `fresh_x_not_A` through `fresh_z_ne_w`. -/
 @[expose]
-noncomputable def gIsocnv (A : Class) (B : Class) (R : Class) (S : Class) (H : Class) :
-    Nominal.NPrf (.imp (synWiso H R S A B) (synWiso (synCcnv H) S R B A)) :=
-  by
+noncomputable def gIsocnvStage1 (A B R S H : Class) {Result : Type} (continuation : _ → _ → _ → _ →
+    _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result)
+    :=
+  show Result from by
   let proofSupport : Finset Var := A.fv ∪ B.fv ∪ R.fv ∪ S.fv ∪ H.fv
   let x : Var := freshVar proofSupport 0
   let y : Var := freshVar proofSupport 1
@@ -2023,6 +2068,18 @@ noncomputable def gIsocnv (A : Class) (B : Class) (R : Class) (S : Class) (H : C
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_y : y ∉ proofSupport :=
+    by
+    change freshVar proofSupport 1 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 1
+  have fresh_z : z ∉ proofSupport :=
+    by
+    change freshVar proofSupport 2 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 2
+  have fresh_w : w ∉ proofSupport :=
+    by
+    change freshVar proofSupport 3 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 3
   have fresh_x_not_A : x ∉ A.fv := by
     intro h
     exact
@@ -2046,10 +2103,6 @@ noncomputable def gIsocnv (A : Class) (B : Class) (R : Class) (S : Class) (H : C
   have fresh_x_not_H : x ∉ H.fv := by
     intro h
     exact fresh_x (Finset.mem_union_right _ (h))
-  have fresh_y : y ∉ proofSupport :=
-    by
-    change freshVar proofSupport 1 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 1
   have fresh_y_not_A : y ∉ A.fv := by
     intro h
     exact
@@ -2073,10 +2126,6 @@ noncomputable def gIsocnv (A : Class) (B : Class) (R : Class) (S : Class) (H : C
   have fresh_y_not_H : y ∉ H.fv := by
     intro h
     exact fresh_y (Finset.mem_union_right _ (h))
-  have fresh_z : z ∉ proofSupport :=
-    by
-    change freshVar proofSupport 2 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 2
   have fresh_z_not_A : z ∉ A.fv := by
     intro h
     exact
@@ -2100,10 +2149,6 @@ noncomputable def gIsocnv (A : Class) (B : Class) (R : Class) (S : Class) (H : C
   have fresh_z_not_H : z ∉ H.fv := by
     intro h
     exact fresh_z (Finset.mem_union_right _ (h))
-  have fresh_w : w ∉ proofSupport :=
-    by
-    change freshVar proofSupport 3 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 3
   have fresh_w_not_A : w ∉ A.fv := by
     intro h
     exact
@@ -2135,26 +2180,45 @@ noncomputable def gIsocnv (A : Class) (B : Class) (R : Class) (S : Class) (H : C
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 2
     exact freshVar_injective proofSupport (i := 0) (j := 2) (by decide)
-  have fresh_z_ne_x : z ≠ x := Ne.symm fresh_x_ne_z
   have fresh_x_ne_w : x ≠ w :=
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 3
     exact freshVar_injective proofSupport (i := 0) (j := 3) (by decide)
-  have fresh_w_ne_x : w ≠ x := Ne.symm fresh_x_ne_w
   have fresh_y_ne_z : y ≠ z :=
     by
     change freshVar proofSupport 1 ≠ freshVar proofSupport 2
     exact freshVar_injective proofSupport (i := 1) (j := 2) (by decide)
-  have fresh_z_ne_y : z ≠ y := Ne.symm fresh_y_ne_z
   have fresh_y_ne_w : y ≠ w :=
     by
     change freshVar proofSupport 1 ≠ freshVar proofSupport 3
     exact freshVar_injective proofSupport (i := 1) (j := 3) (by decide)
-  have fresh_w_ne_y : w ≠ y := Ne.symm fresh_y_ne_w
   have fresh_z_ne_w : z ≠ w :=
     by
     change freshVar proofSupport 2 ≠ freshVar proofSupport 3
     exact freshVar_injective proofSupport (i := 2) (j := 3) (by decide)
+  exact continuation fresh_x_not_A fresh_x_not_B fresh_x_not_R fresh_x_not_S fresh_x_not_H
+      fresh_y_not_A fresh_y_not_B fresh_y_not_R fresh_y_not_S fresh_y_not_H fresh_z_not_A
+      fresh_z_not_B fresh_z_not_R fresh_z_not_S fresh_z_not_H fresh_w_not_A fresh_w_not_B
+      fresh_w_not_R fresh_w_not_S fresh_w_not_H fresh_x_ne_y fresh_x_ne_z fresh_x_ne_w fresh_y_ne_z
+      fresh_y_ne_w fresh_z_ne_w
+
+/-- Stage 2 of the certificate `gIsocnv`, deriving `fresh_z_ne_x` through `dv_cache_0013`. -/
+@[expose]
+noncomputable def gIsocnvStage2 (A B R S H : Class) (x y z w : Var) (fresh_x_not_A : x ∉ A.fv)
+    (fresh_x_not_B : x ∉ B.fv) (fresh_x_not_R : x ∉ R.fv) (fresh_x_not_S : x ∉ S.fv)
+    (fresh_x_not_H : x ∉ H.fv) (fresh_y_not_A : y ∉ A.fv) (fresh_y_not_R : y ∉ R.fv)
+    (fresh_y_not_S : y ∉ S.fv) (fresh_y_not_H : y ∉ H.fv) (fresh_z_not_A : z ∉ A.fv)
+    (fresh_z_not_B : z ∉ B.fv) (fresh_z_not_R : z ∉ R.fv) (fresh_z_not_S : z ∉ S.fv)
+    (fresh_z_not_H : z ∉ H.fv) (fresh_w_not_A : w ∉ A.fv) (fresh_w_not_B : w ∉ B.fv)
+    (fresh_w_not_R : w ∉ R.fv) (fresh_w_not_S : w ∉ S.fv) (fresh_w_not_H : w ∉ H.fv)
+    (fresh_x_ne_y : x ≠ y) (fresh_x_ne_z : x ≠ z) (fresh_x_ne_w : x ≠ w) (fresh_y_ne_z : y ≠ z)
+    (fresh_y_ne_w : y ≠ w) (fresh_z_ne_w : z ≠ w) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
+  have fresh_z_ne_x : z ≠ x := Ne.symm fresh_x_ne_z
+  have fresh_w_ne_x : w ≠ x := Ne.symm fresh_x_ne_w
+  have fresh_z_ne_y : z ≠ y := Ne.symm fresh_y_ne_z
+  have fresh_w_ne_y : w ≠ y := Ne.symm fresh_y_ne_w
   have dv_cache_0001 : x ∉ ((synCfv (synCcnv H) (.cv z))).fv := by
     exact
       (by
@@ -2168,7 +2232,6 @@ noncomputable def gIsocnv (A : Class) (B : Class) (R : Class) (S : Class) (H : C
           Finset.mem_singleton, fresh_x_ne_z, fresh_x_not_H, or_false, not_false_eq_true])
   have dv_cache_0002 : y ∉ ((synCfv (synCcnv H) (.cv z))).fv :=
     by
-    clear dv_cache_0001
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -2181,7 +2244,6 @@ noncomputable def gIsocnv (A : Class) (B : Class) (R : Class) (S : Class) (H : C
           Finset.mem_singleton, fresh_y_ne_z, fresh_y_not_H, or_false, not_false_eq_true])
   have dv_cache_0003 : y ∉ ((synCfv (synCcnv H) (.cv w))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -2194,7 +2256,6 @@ noncomputable def gIsocnv (A : Class) (B : Class) (R : Class) (S : Class) (H : C
           Finset.mem_singleton, fresh_y_ne_w, fresh_y_not_H, or_false, not_false_eq_true])
   have dv_cache_0004 : x ∉ (A).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -2204,7 +2265,6 @@ noncomputable def gIsocnv (A : Class) (B : Class) (R : Class) (S : Class) (H : C
         simp only [fresh_x_not_A, not_false_eq_true])
   have dv_cache_0005 : y ∉ (A).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -2217,7 +2277,6 @@ noncomputable def gIsocnv (A : Class) (B : Class) (R : Class) (S : Class) (H : C
       ((synWb (synWbr (synCfv H (synCfv (synCcnv H) (.cv z))) S (synCfv H (.cv y)))
           (synWbr (synCfv (synCcnv H) (.cv z)) R (.cv y)))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -2237,8 +2296,6 @@ noncomputable def gIsocnv (A : Class) (B : Class) (R : Class) (S : Class) (H : C
             (synCfv H (synCfv (synCcnv H) (.cv w))))
           (synWbr (synCfv (synCcnv H) (.cv z)) R (synCfv (synCcnv H) (.cv w))))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -2254,13 +2311,9 @@ noncomputable def gIsocnv (A : Class) (B : Class) (R : Class) (S : Class) (H : C
           fresh_y_not_R, or_false, not_false_eq_true])
   have dv_cache_0008 : x ≠ y :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007
     exact (show x ≠ y from (by exact fresh_x_ne_y))
   have dv_cache_0009 : w ∉ (B).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008
     exact
       (by
         have compact_fv_not_mem_empty : w ∉ (∅ : Finset Var) :=
@@ -2273,8 +2326,6 @@ noncomputable def gIsocnv (A : Class) (B : Class) (R : Class) (S : Class) (H : C
       ((synWa (synWf1o H A B) (synWral x A (synWral y A (synWb (synWbr (.cv x) R (.cv y))
                 (synWbr (synCfv H (.cv x)) S (synCfv H (.cv y)))))))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009
     exact
       (by
         have compact_fv_not_mem_empty : z ∉ (∅ : Finset Var) :=
@@ -2296,8 +2347,6 @@ noncomputable def gIsocnv (A : Class) (B : Class) (R : Class) (S : Class) (H : C
       ((synWa (synWf1o H A B) (synWral x A (synWral y A (synWb (synWbr (.cv x) R (.cv y))
                 (synWbr (synCfv H (.cv x)) S (synCfv H (.cv y)))))))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010
     exact
       (by
         have compact_fv_not_mem_empty : w ∉ (∅ : Finset Var) :=
@@ -2316,14 +2365,9 @@ noncomputable def gIsocnv (A : Class) (B : Class) (R : Class) (S : Class) (H : C
           or_false, and_false, not_false_eq_true])
   have dv_cache_0012 : z ≠ w :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
     exact (show z ≠ w from (by exact fresh_z_ne_w))
   have dv_cache_0013 : x ∉ (B).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -2331,11 +2375,23 @@ noncomputable def gIsocnv (A : Class) (B : Class) (R : Class) (S : Class) (H : C
           intro hmem
           cases hmem
         simp only [fresh_x_not_B, not_false_eq_true])
-  have dv_cache_0014 : y ∉ (B).fv :=
-    by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
+  exact continuation dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
       dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
       dv_cache_0012 dv_cache_0013
+
+/-- Stage 3 of the certificate `gIsocnv`, deriving `dv_cache_0014` through `p0006`. -/
+@[expose]
+noncomputable def gIsocnvStage3 (A B R S H : Class) (x y z w : Var) (fresh_x_not_R : x ∉ R.fv)
+    (fresh_x_not_S : x ∉ S.fv) (fresh_x_not_H : x ∉ H.fv) (fresh_y_not_B : y ∉ B.fv)
+    (fresh_y_not_R : y ∉ R.fv) (fresh_y_not_S : y ∉ S.fv) (fresh_y_not_H : y ∉ H.fv)
+    (fresh_z_not_A : z ∉ A.fv) (fresh_z_not_B : z ∉ B.fv) (fresh_z_not_R : z ∉ R.fv)
+    (fresh_z_not_S : z ∉ S.fv) (fresh_z_not_H : z ∉ H.fv) (fresh_w_not_A : w ∉ A.fv)
+    (fresh_w_not_R : w ∉ R.fv) (fresh_w_not_S : w ∉ S.fv) (fresh_w_not_H : w ∉ H.fv) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ →
+    Result) :=
+  show Result from by
+  have dv_cache_0014 : y ∉ (B).fv :=
+    by
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -2345,9 +2401,6 @@ noncomputable def gIsocnv (A : Class) (B : Class) (R : Class) (S : Class) (H : C
         simp only [fresh_y_not_B, not_false_eq_true])
   have dv_cache_0015 : x ∉ (H).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -2357,9 +2410,6 @@ noncomputable def gIsocnv (A : Class) (B : Class) (R : Class) (S : Class) (H : C
         simp only [fresh_x_not_H, not_false_eq_true])
   have dv_cache_0016 : y ∉ (H).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -2369,9 +2419,6 @@ noncomputable def gIsocnv (A : Class) (B : Class) (R : Class) (S : Class) (H : C
         simp only [fresh_y_not_H, not_false_eq_true])
   have dv_cache_0017 : x ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -2381,9 +2428,6 @@ noncomputable def gIsocnv (A : Class) (B : Class) (R : Class) (S : Class) (H : C
         simp only [fresh_x_not_R, not_false_eq_true])
   have dv_cache_0018 : y ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -2393,10 +2437,6 @@ noncomputable def gIsocnv (A : Class) (B : Class) (R : Class) (S : Class) (H : C
         simp only [fresh_y_not_R, not_false_eq_true])
   have dv_cache_0019 : x ∉ (S).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -2406,10 +2446,6 @@ noncomputable def gIsocnv (A : Class) (B : Class) (R : Class) (S : Class) (H : C
         simp only [fresh_x_not_S, not_false_eq_true])
   have dv_cache_0020 : y ∉ (S).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -2419,10 +2455,6 @@ noncomputable def gIsocnv (A : Class) (B : Class) (R : Class) (S : Class) (H : C
         simp only [fresh_y_not_S, not_false_eq_true])
   have dv_cache_0021 : z ∉ (B).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020
     exact
       (by
         have compact_fv_not_mem_empty : z ∉ (∅ : Finset Var) :=
@@ -2432,10 +2464,6 @@ noncomputable def gIsocnv (A : Class) (B : Class) (R : Class) (S : Class) (H : C
         simp only [fresh_z_not_B, not_false_eq_true])
   have dv_cache_0022 : z ∉ (A).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021
     exact
       (by
         have compact_fv_not_mem_empty : z ∉ (∅ : Finset Var) :=
@@ -2445,10 +2473,6 @@ noncomputable def gIsocnv (A : Class) (B : Class) (R : Class) (S : Class) (H : C
         simp only [fresh_z_not_A, not_false_eq_true])
   have dv_cache_0023 : w ∉ (A).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022
     exact
       (by
         have compact_fv_not_mem_empty : w ∉ (∅ : Finset Var) :=
@@ -2458,10 +2482,6 @@ noncomputable def gIsocnv (A : Class) (B : Class) (R : Class) (S : Class) (H : C
         simp only [fresh_w_not_A, not_false_eq_true])
   have dv_cache_0024 : z ∉ ((synCcnv H)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
     exact
       (by
         have compact_fv_not_mem_empty : z ∉ (∅ : Finset Var) :=
@@ -2472,11 +2492,6 @@ noncomputable def gIsocnv (A : Class) (B : Class) (R : Class) (S : Class) (H : C
           not_false_eq_true])
   have dv_cache_0025 : w ∉ ((synCcnv H)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024
     exact
       (by
         have compact_fv_not_mem_empty : w ∉ (∅ : Finset Var) :=
@@ -2487,11 +2502,6 @@ noncomputable def gIsocnv (A : Class) (B : Class) (R : Class) (S : Class) (H : C
           not_false_eq_true])
   have dv_cache_0026 : z ∉ (S).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025
     exact
       (by
         have compact_fv_not_mem_empty : z ∉ (∅ : Finset Var) :=
@@ -2501,11 +2511,6 @@ noncomputable def gIsocnv (A : Class) (B : Class) (R : Class) (S : Class) (H : C
         simp only [fresh_z_not_S, not_false_eq_true])
   have dv_cache_0027 : w ∉ (S).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026
     exact
       (by
         have compact_fv_not_mem_empty : w ∉ (∅ : Finset Var) :=
@@ -2515,11 +2520,6 @@ noncomputable def gIsocnv (A : Class) (B : Class) (R : Class) (S : Class) (H : C
         simp only [fresh_w_not_S, not_false_eq_true])
   have dv_cache_0028 : z ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027
     exact
       (by
         have compact_fv_not_mem_empty : z ∉ (∅ : Finset Var) :=
@@ -2529,11 +2529,6 @@ noncomputable def gIsocnv (A : Class) (B : Class) (R : Class) (S : Class) (H : C
         simp only [fresh_z_not_R, not_false_eq_true])
   have dv_cache_0029 : w ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028
     exact
       (by
         have compact_fv_not_mem_empty : w ∉ (∅ : Finset Var) :=
@@ -2562,6 +2557,26 @@ noncomputable def gIsocnv (A : Class) (B : Class) (R : Class) (S : Class) (H : C
       (synWa (synWf1o H A B) (synWa (.classMem (.cv z) B) (.classMem (.cv w) B)))
       (synCfv H (synCfv (synCcnv H) (.cv z))) (.cv z)
       (synCfv H (synCfv (synCcnv H) (.cv w))) (.cv w) S p0003 p0005
+  exact continuation dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017 dv_cache_0018
+      dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023 dv_cache_0024
+      dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029 p0000 p0001 p0006
+
+/-- Stage 4 of the certificate `gIsocnv`, deriving `p0007` through `p0032`. -/
+@[expose]
+noncomputable def gIsocnvStage4 (A B R S H : Class) (x y z w : Var)
+    (dv_cache_0001 : x ∉ ((synCfv (synCcnv H) (.cv z))).fv)
+    (dv_cache_0002 : y ∉ ((synCfv (synCcnv H) (.cv z))).fv)
+    (dv_cache_0003 : y ∉ ((synCfv (synCcnv H) (.cv w))).fv) (dv_cache_0004 : x ∉ (A).fv)
+    (dv_cache_0005 : y ∉ (A).fv) (dv_cache_0006 : _) (dv_cache_0007 : _) (dv_cache_0008 : x ≠ y)
+    (dv_cache_0009 : w ∉ (B).fv) (dv_cache_0010 : _) (dv_cache_0011 : _) (dv_cache_0012 : z ≠ w)
+    (dv_cache_0013 : x ∉ (B).fv) (dv_cache_0014 : y ∉ (B).fv) (dv_cache_0015 : x ∉ (H).fv)
+    (dv_cache_0016 : y ∉ (H).fv) (dv_cache_0017 : x ∉ (R).fv) (dv_cache_0018 : y ∉ (R).fv)
+    (dv_cache_0019 : x ∉ (S).fv) (dv_cache_0020 : y ∉ (S).fv) (dv_cache_0021 : z ∉ (B).fv)
+    (dv_cache_0022 : z ∉ (A).fv) (dv_cache_0023 : w ∉ (A).fv) (dv_cache_0024 : z ∉ ((synCcnv H)).fv)
+    (dv_cache_0025 : w ∉ ((synCcnv H)).fv) (dv_cache_0026 : z ∉ (S).fv) (dv_cache_0027 : w ∉ (S).fv)
+    (dv_cache_0028 : z ∉ (R).fv) (dv_cache_0029 : w ∉ (R).fv) (p0000 : _) (p0001 : _) (p0006 : _)
+    {Result : Type} (continuation : _ → Result) :=
+  show Result from by
   have p0007 :=
     @gAdantlr (synWf1o H A B) (synWa (.classMem (.cv z) B) (.classMem (.cv w) B))
       (synWb (synWbr (synCfv H (synCfv (synCcnv H) (.cv z))) S
@@ -2698,6 +2713,42 @@ noncomputable def gIsocnv (A : Class) (B : Class) (R : Class) (S : Class) (H : C
             (synWb (synWbr (.cv z) S (.cv w)) (synWbr (synCfv (synCcnv H) (.cv z)) R
                 (synCfv (synCcnv H) (.cv w)))))))
       (synWiso H R S A B) (synWiso (synCcnv H) S R B A) p0029 p0030 p0031
+  exact continuation p0032
+
+/-- Checked nominal proof certificate identified upstream as `g_isocnv`. -/
+@[expose]
+noncomputable def gIsocnv (A : Class) (B : Class) (R : Class) (S : Class) (H : Class) :
+    Nominal.NPrf (.imp (synWiso H R S A B) (synWiso (synCcnv H) S R B A)) :=
+  by
+  let proofSupport : Finset Var := A.fv ∪ B.fv ∪ R.fv ∪ S.fv ∪ H.fv
+  let x : Var := freshVar proofSupport 0
+  let y : Var := freshVar proofSupport 1
+  let z : Var := freshVar proofSupport 2
+  let w : Var := freshVar proofSupport 3
+  refine gIsocnvStage1 A B R S H fun fresh_x_not_A fresh_x_not_B fresh_x_not_R fresh_x_not_S
+      fresh_x_not_H fresh_y_not_A fresh_y_not_B fresh_y_not_R fresh_y_not_S fresh_y_not_H
+      fresh_z_not_A fresh_z_not_B fresh_z_not_R fresh_z_not_S fresh_z_not_H fresh_w_not_A
+      fresh_w_not_B fresh_w_not_R fresh_w_not_S fresh_w_not_H fresh_x_ne_y fresh_x_ne_z fresh_x_ne_w
+      fresh_y_ne_z fresh_y_ne_w fresh_z_ne_w ↦ ?_
+  refine gIsocnvStage2 A B R S H x y z w fresh_x_not_A fresh_x_not_B fresh_x_not_R fresh_x_not_S
+      fresh_x_not_H fresh_y_not_A fresh_y_not_R fresh_y_not_S fresh_y_not_H fresh_z_not_A
+      fresh_z_not_B fresh_z_not_R fresh_z_not_S fresh_z_not_H fresh_w_not_A fresh_w_not_B
+      fresh_w_not_R fresh_w_not_S fresh_w_not_H fresh_x_ne_y fresh_x_ne_z fresh_x_ne_w fresh_y_ne_z
+      fresh_y_ne_w fresh_z_ne_w fun dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004
+      dv_cache_0005 dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010
+      dv_cache_0011 dv_cache_0012 dv_cache_0013 ↦ ?_
+  refine gIsocnvStage3 A B R S H x y z w fresh_x_not_R fresh_x_not_S fresh_x_not_H fresh_y_not_B
+      fresh_y_not_R fresh_y_not_S fresh_y_not_H fresh_z_not_A fresh_z_not_B fresh_z_not_R
+      fresh_z_not_S fresh_z_not_H fresh_w_not_A fresh_w_not_R fresh_w_not_S fresh_w_not_H fun
+      dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017 dv_cache_0018 dv_cache_0019
+      dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023 dv_cache_0024 dv_cache_0025
+      dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029 p0000 p0001 p0006 ↦ ?_
+  refine gIsocnvStage4 A B R S H x y z w dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004
+      dv_cache_0005 dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010
+      dv_cache_0011 dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016
+      dv_cache_0017 dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022
+      dv_cache_0023 dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028
+      dv_cache_0029 p0000 p0001 p0006 fun p0032 ↦ ?_
   exact p0032
 
 
@@ -2718,12 +2769,11 @@ open NFChoice.SemanticCore
 open NFChoice.ReplaySupport
 open NFChoice.Compiler.CompactSourceSyntax
 
-/-- Checked nominal proof certificate identified upstream as `g_isores2`. -/
+/-- Stage 1 of the certificate `gIsores2`, deriving `fresh_x_not_A` through `fresh_x_ne_y`. -/
 @[expose]
-noncomputable def gIsores2 (A : Class) (B : Class) (R : Class) (S : Class) (H : Class) :
-    Nominal.NPrf
-      (synWb (synWiso H R S A B) (synWiso H R (synCin S (synCxp B B)) A B)) :=
-  by
+noncomputable def gIsores2Stage1 (A B R S H : Class) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   let proofSupport : Finset Var := A.fv ∪ B.fv ∪ R.fv ∪ S.fv ∪ H.fv
   let x : Var := freshVar proofSupport 0
   let y : Var := freshVar proofSupport 1
@@ -2731,6 +2781,10 @@ noncomputable def gIsores2 (A : Class) (B : Class) (R : Class) (S : Class) (H : 
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_y : y ∉ proofSupport :=
+    by
+    change freshVar proofSupport 1 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 1
   have fresh_x_not_A : x ∉ A.fv := by
     intro h
     exact
@@ -2754,10 +2808,6 @@ noncomputable def gIsores2 (A : Class) (B : Class) (R : Class) (S : Class) (H : 
   have fresh_x_not_H : x ∉ H.fv := by
     intro h
     exact fresh_x (Finset.mem_union_right _ (h))
-  have fresh_y : y ∉ proofSupport :=
-    by
-    change freshVar proofSupport 1 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 1
   have fresh_y_not_A : y ∉ A.fv := by
     intro h
     exact
@@ -2785,6 +2835,18 @@ noncomputable def gIsores2 (A : Class) (B : Class) (R : Class) (S : Class) (H : 
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 1
     exact freshVar_injective proofSupport (i := 0) (j := 1) (by decide)
+  exact continuation fresh_x_not_A fresh_x_not_B fresh_x_not_R fresh_x_not_S fresh_x_not_H
+      fresh_y_not_A fresh_y_not_B fresh_y_not_R fresh_y_not_S fresh_y_not_H fresh_x_ne_y
+
+/-- Stage 2 of the certificate `gIsores2`, deriving `fresh_y_ne_x` through `p0008`. -/
+@[expose]
+noncomputable def gIsores2Stage2 (A B R S H : Class) (x y : Var) (fresh_x_not_A : x ∉ A.fv)
+    (fresh_x_not_B : x ∉ B.fv) (fresh_x_not_R : x ∉ R.fv) (fresh_x_not_S : x ∉ S.fv)
+    (fresh_x_not_H : x ∉ H.fv) (fresh_y_not_A : y ∉ A.fv) (fresh_y_not_B : y ∉ B.fv)
+    (fresh_y_not_R : y ∉ R.fv) (fresh_y_not_S : y ∉ S.fv) (fresh_y_not_H : y ∉ H.fv)
+    (fresh_x_ne_y : x ≠ y) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   have fresh_y_ne_x : y ≠ x := Ne.symm fresh_x_ne_y
   have dv_cache_0001 : y ∉ ((synWa (synWf1o H A B) (.classMem (.cv x) A))).fv := by
     exact
@@ -2801,7 +2863,6 @@ noncomputable def gIsores2 (A : Class) (B : Class) (R : Class) (S : Class) (H : 
           or_false, not_false_eq_true])
   have dv_cache_0002 : x ∉ ((synWf1o H A B)).fv :=
     by
-    clear dv_cache_0001
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -2813,7 +2874,6 @@ noncomputable def gIsores2 (A : Class) (B : Class) (R : Class) (S : Class) (H : 
           not_false_eq_true])
   have dv_cache_0003 : x ∉ (A).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -2823,7 +2883,6 @@ noncomputable def gIsores2 (A : Class) (B : Class) (R : Class) (S : Class) (H : 
         simp only [fresh_x_not_A, not_false_eq_true])
   have dv_cache_0004 : y ∉ (A).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -2833,7 +2892,6 @@ noncomputable def gIsores2 (A : Class) (B : Class) (R : Class) (S : Class) (H : 
         simp only [fresh_y_not_A, not_false_eq_true])
   have dv_cache_0005 : x ∉ (B).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -2843,7 +2901,6 @@ noncomputable def gIsores2 (A : Class) (B : Class) (R : Class) (S : Class) (H : 
         simp only [fresh_x_not_B, not_false_eq_true])
   have dv_cache_0006 : y ∉ (B).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -2853,8 +2910,6 @@ noncomputable def gIsores2 (A : Class) (B : Class) (R : Class) (S : Class) (H : 
         simp only [fresh_y_not_B, not_false_eq_true])
   have dv_cache_0007 : x ∉ (H).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -2864,8 +2919,6 @@ noncomputable def gIsores2 (A : Class) (B : Class) (R : Class) (S : Class) (H : 
         simp only [fresh_x_not_H, not_false_eq_true])
   have dv_cache_0008 : y ∉ (H).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -2875,8 +2928,6 @@ noncomputable def gIsores2 (A : Class) (B : Class) (R : Class) (S : Class) (H : 
         simp only [fresh_y_not_H, not_false_eq_true])
   have dv_cache_0009 : x ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -2886,8 +2937,6 @@ noncomputable def gIsores2 (A : Class) (B : Class) (R : Class) (S : Class) (H : 
         simp only [fresh_x_not_R, not_false_eq_true])
   have dv_cache_0010 : y ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -2897,8 +2946,6 @@ noncomputable def gIsores2 (A : Class) (B : Class) (R : Class) (S : Class) (H : 
         simp only [fresh_y_not_R, not_false_eq_true])
   have dv_cache_0011 : x ∉ (S).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -2908,8 +2955,6 @@ noncomputable def gIsores2 (A : Class) (B : Class) (R : Class) (S : Class) (H : 
         simp only [fresh_x_not_S, not_false_eq_true])
   have dv_cache_0012 : y ∉ (S).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -2919,15 +2964,9 @@ noncomputable def gIsores2 (A : Class) (B : Class) (R : Class) (S : Class) (H : 
         simp only [fresh_y_not_S, not_false_eq_true])
   have dv_cache_0013 : x ≠ y :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012
     exact (show x ≠ y from (by exact fresh_x_ne_y))
   have dv_cache_0014 : x ∉ ((synCin S (synCxp B B))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -2939,9 +2978,6 @@ noncomputable def gIsores2 (A : Class) (B : Class) (R : Class) (S : Class) (H : 
           fresh_x_not_S, fresh_x_not_B, or_false, not_false_eq_true])
   have dv_cache_0015 : y ∉ ((synCin S (synCxp B B))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -2979,6 +3015,22 @@ noncomputable def gIsores2 (A : Class) (B : Class) (R : Class) (S : Class) (H : 
       (synWb (synWbr (synCfv H (.cv x)) S (synCfv H (.cv y)))
         (synWbr (synCfv H (.cv x)) (synCin S (synCxp B B)) (synCfv H (.cv y))))
       p0007
+  exact continuation dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
+      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
+      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 p0008
+
+/-- Stage 3 of the certificate `gIsores2`, deriving `p0009` through `p0015`. -/
+@[expose]
+noncomputable def gIsores2Stage3 (A B R S H : Class) (x y : Var)
+    (dv_cache_0001 : y ∉ ((synWa (synWf1o H A B) (.classMem (.cv x) A))).fv)
+    (dv_cache_0002 : x ∉ ((synWf1o H A B)).fv) (dv_cache_0003 : x ∉ (A).fv)
+    (dv_cache_0004 : y ∉ (A).fv) (dv_cache_0005 : x ∉ (B).fv) (dv_cache_0006 : y ∉ (B).fv)
+    (dv_cache_0007 : x ∉ (H).fv) (dv_cache_0008 : y ∉ (H).fv) (dv_cache_0009 : x ∉ (R).fv)
+    (dv_cache_0010 : y ∉ (R).fv) (dv_cache_0011 : x ∉ (S).fv) (dv_cache_0012 : y ∉ (S).fv)
+    (dv_cache_0013 : x ≠ y) (dv_cache_0014 : x ∉ ((synCin S (synCxp B B))).fv)
+    (dv_cache_0015 : y ∉ ((synCin S (synCxp B B))).fv) (p0008 : _) {Result : Type}
+    (continuation : _ → Result) :=
+  show Result from by
   have p0009 :=
     @gBibi2d
       (synWa (synWa (synWf1o H A B) (.classMem (.cv x) A)) (.classMem (.cv y) A))
@@ -3021,6 +3073,28 @@ noncomputable def gIsores2 (A : Class) (B : Class) (R : Class) (S : Class) (H : 
       (synWa (synWf1o H A B) (synWral x A (synWral y A (synWb (synWbr (.cv x) R (.cv y))
               (synWbr (synCfv H (.cv x)) (synCin S (synCxp B B)) (synCfv H (.cv y)))))))
       (synWiso H R S A B) (synWiso H R (synCin S (synCxp B B)) A B) p0012 p0013 p0014
+  exact continuation p0015
+
+/-- Checked nominal proof certificate identified upstream as `g_isores2`. -/
+@[expose]
+noncomputable def gIsores2 (A : Class) (B : Class) (R : Class) (S : Class) (H : Class) :
+    Nominal.NPrf
+      (synWb (synWiso H R S A B) (synWiso H R (synCin S (synCxp B B)) A B)) :=
+  by
+  let proofSupport : Finset Var := A.fv ∪ B.fv ∪ R.fv ∪ S.fv ∪ H.fv
+  let x : Var := freshVar proofSupport 0
+  let y : Var := freshVar proofSupport 1
+  refine gIsores2Stage1 A B R S H fun fresh_x_not_A fresh_x_not_B fresh_x_not_R fresh_x_not_S
+      fresh_x_not_H fresh_y_not_A fresh_y_not_B fresh_y_not_R fresh_y_not_S fresh_y_not_H
+      fresh_x_ne_y ↦ ?_
+  refine gIsores2Stage2 A B R S H x y fresh_x_not_A fresh_x_not_B fresh_x_not_R fresh_x_not_S
+      fresh_x_not_H fresh_y_not_A fresh_y_not_B fresh_y_not_R fresh_y_not_S fresh_y_not_H
+      fresh_x_ne_y fun dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
+      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
+      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 p0008 ↦ ?_
+  refine gIsores2Stage3 A B R S H x y dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004
+      dv_cache_0005 dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010
+      dv_cache_0011 dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 p0008 fun p0015 ↦ ?_
   exact p0015
 
 /-- Checked nominal proof certificate identified upstream as `g_isores1`. -/
@@ -3082,25 +3156,38 @@ open NFChoice.SemanticCore
 open NFChoice.ReplaySupport
 open NFChoice.Compiler.CompactSourceSyntax
 
-/-- Checked nominal proof certificate identified upstream as `g_isotr`. -/
+/-- Stage 1 of the certificate `gIsotr`, deriving `fresh_z_not_A` through `fresh_x_not_R`. -/
 @[expose]
-noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Class)
-    (T : Class) (G : Class) (H : Class) :
-    Nominal.NPrf
-      (.imp (synWa (synWiso H R S A B) (synWiso G S T B C))
-        (synWiso (synCcom G H) R T A C)) :=
-  by
+noncomputable def gIsotrStage1 (A B C R S T G H : Class) {Result : Type} (continuation : _ → _ → _ →
+    _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ →
+    Result) :=
+  show Result from by
   let proofSupport : Finset Var := A.fv ∪ B.fv ∪ C.fv ∪ R.fv ∪ S.fv ∪ T.fv ∪ G.fv ∪ H.fv
   let z : Var := freshVar proofSupport 0
   let w : Var := freshVar proofSupport 1
   let u : Var := freshVar proofSupport 2
   let v : Var := freshVar proofSupport 3
   let x : Var := freshVar proofSupport 4
-  let y : Var := freshVar proofSupport 5
   have fresh_z : z ∉ proofSupport :=
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_w : w ∉ proofSupport :=
+    by
+    change freshVar proofSupport 1 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 1
+  have fresh_u : u ∉ proofSupport :=
+    by
+    change freshVar proofSupport 2 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 2
+  have fresh_v : v ∉ proofSupport :=
+    by
+    change freshVar proofSupport 3 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 3
+  have fresh_x : x ∉ proofSupport :=
+    by
+    change freshVar proofSupport 4 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 4
   have fresh_z_not_A : z ∉ A.fv := by
     intro h
     exact
@@ -3130,10 +3217,6 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
   have fresh_z_not_H : z ∉ H.fv := by
     intro h
     exact fresh_z (Finset.mem_union_right _ (h))
-  have fresh_w : w ∉ proofSupport :=
-    by
-    change freshVar proofSupport 1 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 1
   have fresh_w_not_A : w ∉ A.fv := by
     intro h
     exact
@@ -3163,10 +3246,6 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
   have fresh_w_not_H : w ∉ H.fv := by
     intro h
     exact fresh_w (Finset.mem_union_right _ (h))
-  have fresh_u : u ∉ proofSupport :=
-    by
-    change freshVar proofSupport 2 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 2
   have fresh_u_not_B : u ∉ B.fv := by
     intro h
     exact
@@ -3198,10 +3277,6 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
   have fresh_u_not_H : u ∉ H.fv := by
     intro h
     exact fresh_u (Finset.mem_union_right _ (h))
-  have fresh_v : v ∉ proofSupport :=
-    by
-    change freshVar proofSupport 3 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 3
   have fresh_v_not_B : v ∉ B.fv := by
     intro h
     exact
@@ -3233,10 +3308,6 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
   have fresh_v_not_H : v ∉ H.fv := by
     intro h
     exact fresh_v (Finset.mem_union_right _ (h))
-  have fresh_x : x ∉ proofSupport :=
-    by
-    change freshVar proofSupport 4 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 4
   have fresh_x_not_A : x ∉ A.fv := by
     intro h
     exact
@@ -3264,6 +3335,32 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
       fresh_x
         (Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_left _
               (Finset.mem_union_left _ (Finset.mem_union_right _ (h))))))
+  exact continuation fresh_z_not_A fresh_z_not_B fresh_z_not_R fresh_z_not_S fresh_z_not_H
+      fresh_w_not_A fresh_w_not_B fresh_w_not_R fresh_w_not_S fresh_w_not_H fresh_u_not_B
+      fresh_u_not_C fresh_u_not_S fresh_u_not_T fresh_u_not_G fresh_u_not_H fresh_v_not_B
+      fresh_v_not_C fresh_v_not_S fresh_v_not_T fresh_v_not_G fresh_v_not_H fresh_x_not_A
+      fresh_x_not_B fresh_x_not_C fresh_x_not_R
+
+/-- Stage 2 of the certificate `gIsotr`, deriving `fresh_x_not_S` through `fresh_x_ne_y`. -/
+@[expose]
+noncomputable def gIsotrStage2 (A B C R S T G H : Class) {Result : Type} (continuation : _ → _ → _ →
+    _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
+  let proofSupport : Finset Var := A.fv ∪ B.fv ∪ C.fv ∪ R.fv ∪ S.fv ∪ T.fv ∪ G.fv ∪ H.fv
+  let z : Var := freshVar proofSupport 0
+  let w : Var := freshVar proofSupport 1
+  let u : Var := freshVar proofSupport 2
+  let v : Var := freshVar proofSupport 3
+  let x : Var := freshVar proofSupport 4
+  let y : Var := freshVar proofSupport 5
+  have fresh_x : x ∉ proofSupport :=
+    by
+    change freshVar proofSupport 4 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 4
+  have fresh_y : y ∉ proofSupport :=
+    by
+    change freshVar proofSupport 5 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 5
   have fresh_x_not_S : x ∉ S.fv := by
     intro h
     exact
@@ -3281,10 +3378,6 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
   have fresh_x_not_H : x ∉ H.fv := by
     intro h
     exact fresh_x (Finset.mem_union_right _ (h))
-  have fresh_y : y ∉ proofSupport :=
-    by
-    change freshVar proofSupport 5 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 5
   have fresh_y_not_A : y ∉ A.fv := by
     intro h
     exact
@@ -3337,22 +3430,18 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 4
     exact freshVar_injective proofSupport (i := 0) (j := 4) (by decide)
-  have fresh_x_ne_z : x ≠ z := Ne.symm fresh_z_ne_x
   have fresh_z_ne_y : z ≠ y :=
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 5
     exact freshVar_injective proofSupport (i := 0) (j := 5) (by decide)
-  have fresh_y_ne_z : y ≠ z := Ne.symm fresh_z_ne_y
   have fresh_w_ne_x : w ≠ x :=
     by
     change freshVar proofSupport 1 ≠ freshVar proofSupport 4
     exact freshVar_injective proofSupport (i := 1) (j := 4) (by decide)
-  have fresh_x_ne_w : x ≠ w := Ne.symm fresh_w_ne_x
   have fresh_w_ne_y : w ≠ y :=
     by
     change freshVar proofSupport 1 ≠ freshVar proofSupport 5
     exact freshVar_injective proofSupport (i := 1) (j := 5) (by decide)
-  have fresh_y_ne_w : y ≠ w := Ne.symm fresh_w_ne_y
   have fresh_u_ne_v : u ≠ v :=
     by
     change freshVar proofSupport 2 ≠ freshVar proofSupport 3
@@ -3361,26 +3450,48 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
     by
     change freshVar proofSupport 2 ≠ freshVar proofSupport 4
     exact freshVar_injective proofSupport (i := 2) (j := 4) (by decide)
-  have fresh_x_ne_u : x ≠ u := Ne.symm fresh_u_ne_x
   have fresh_u_ne_y : u ≠ y :=
     by
     change freshVar proofSupport 2 ≠ freshVar proofSupport 5
     exact freshVar_injective proofSupport (i := 2) (j := 5) (by decide)
-  have fresh_y_ne_u : y ≠ u := Ne.symm fresh_u_ne_y
   have fresh_v_ne_x : v ≠ x :=
     by
     change freshVar proofSupport 3 ≠ freshVar proofSupport 4
     exact freshVar_injective proofSupport (i := 3) (j := 4) (by decide)
-  have fresh_x_ne_v : x ≠ v := Ne.symm fresh_v_ne_x
   have fresh_v_ne_y : v ≠ y :=
     by
     change freshVar proofSupport 3 ≠ freshVar proofSupport 5
     exact freshVar_injective proofSupport (i := 3) (j := 5) (by decide)
-  have fresh_y_ne_v : y ≠ v := Ne.symm fresh_v_ne_y
   have fresh_x_ne_y : x ≠ y :=
     by
     change freshVar proofSupport 4 ≠ freshVar proofSupport 5
     exact freshVar_injective proofSupport (i := 4) (j := 5) (by decide)
+  exact continuation fresh_x_not_S fresh_x_not_T fresh_x_not_G fresh_x_not_H fresh_y_not_A
+      fresh_y_not_B fresh_y_not_C fresh_y_not_R fresh_y_not_S fresh_y_not_T fresh_y_not_G
+      fresh_y_not_H fresh_z_ne_w fresh_z_ne_x fresh_z_ne_y fresh_w_ne_x fresh_w_ne_y fresh_u_ne_v
+      fresh_u_ne_x fresh_u_ne_y fresh_v_ne_x fresh_v_ne_y fresh_x_ne_y
+
+/-- Stage 3 of the certificate `gIsotr`, deriving `fresh_x_ne_z` through `dv_cache_0014`. -/
+@[expose]
+noncomputable def gIsotrStage3 (A B R S T G H : Class) (z w u v x y : Var)
+    (fresh_z_not_A : z ∉ A.fv) (fresh_z_not_R : z ∉ R.fv) (fresh_z_not_S : z ∉ S.fv)
+    (fresh_z_not_H : z ∉ H.fv) (fresh_w_not_A : w ∉ A.fv) (fresh_u_not_B : u ∉ B.fv)
+    (fresh_u_not_S : u ∉ S.fv) (fresh_u_not_T : u ∉ T.fv) (fresh_u_not_G : u ∉ G.fv)
+    (fresh_u_not_H : u ∉ H.fv) (fresh_v_not_B : v ∉ B.fv) (fresh_v_not_S : v ∉ S.fv)
+    (fresh_v_not_T : v ∉ T.fv) (fresh_v_not_G : v ∉ G.fv) (fresh_v_not_H : v ∉ H.fv)
+    (fresh_z_ne_w : z ≠ w) (fresh_z_ne_x : z ≠ x) (fresh_z_ne_y : z ≠ y) (fresh_w_ne_x : w ≠ x)
+    (fresh_w_ne_y : w ≠ y) (fresh_u_ne_v : u ≠ v) (fresh_u_ne_x : u ≠ x) (fresh_u_ne_y : u ≠ y)
+    (fresh_v_ne_x : v ≠ x) (fresh_v_ne_y : v ≠ y) {Result : Type} (continuation : _ → _ → _ → _ → _
+    → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
+  have fresh_x_ne_z : x ≠ z := Ne.symm fresh_z_ne_x
+  have fresh_y_ne_z : y ≠ z := Ne.symm fresh_z_ne_y
+  have fresh_x_ne_w : x ≠ w := Ne.symm fresh_w_ne_x
+  have fresh_y_ne_w : y ≠ w := Ne.symm fresh_w_ne_y
+  have fresh_x_ne_u : x ≠ u := Ne.symm fresh_u_ne_x
+  have fresh_y_ne_u : y ≠ u := Ne.symm fresh_u_ne_y
+  have fresh_x_ne_v : x ≠ v := Ne.symm fresh_v_ne_x
+  have fresh_y_ne_v : y ≠ v := Ne.symm fresh_v_ne_y
   have dv_cache_0001 : u ∉ ((synCfv H (.cv x))).fv := by
     exact
       (by
@@ -3393,7 +3504,6 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
           Finset.mem_singleton, fresh_u_ne_x, fresh_u_not_H, or_false, not_false_eq_true])
   have dv_cache_0002 : v ∉ ((synCfv H (.cv x))).fv :=
     by
-    clear dv_cache_0001
     exact
       (by
         have compact_fv_not_mem_empty : v ∉ (∅ : Finset Var) :=
@@ -3405,7 +3515,6 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
           Finset.mem_singleton, fresh_v_ne_x, fresh_v_not_H, or_false, not_false_eq_true])
   have dv_cache_0003 : v ∉ ((synCfv H (.cv y))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002
     exact
       (by
         have compact_fv_not_mem_empty : v ∉ (∅ : Finset Var) :=
@@ -3417,7 +3526,6 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
           Finset.mem_singleton, fresh_v_ne_y, fresh_v_not_H, or_false, not_false_eq_true])
   have dv_cache_0004 : u ∉ (B).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003
     exact
       (by
         have compact_fv_not_mem_empty : u ∉ (∅ : Finset Var) :=
@@ -3427,7 +3535,6 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
         simp only [fresh_u_not_B, not_false_eq_true])
   have dv_cache_0005 : v ∉ (B).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004
     exact
       (by
         have compact_fv_not_mem_empty : v ∉ (∅ : Finset Var) :=
@@ -3440,7 +3547,6 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
       ((synWb (synWbr (synCfv H (.cv x)) S (.cv v))
           (synWbr (synCfv G (synCfv H (.cv x))) T (synCfv G (.cv v))))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
     exact
       (by
         have compact_fv_not_mem_empty : u ∉ (∅ : Finset Var) :=
@@ -3458,8 +3564,6 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
       ((synWb (synWbr (synCfv H (.cv x)) S (synCfv H (.cv y)))
           (synWbr (synCfv G (synCfv H (.cv x))) T (synCfv G (synCfv H (.cv y)))))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006
     exact
       (by
         have compact_fv_not_mem_empty : v ∉ (∅ : Finset Var) :=
@@ -3474,13 +3578,9 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
           fresh_v_not_G, fresh_v_not_T, or_false, not_false_eq_true])
   have dv_cache_0008 : u ≠ v :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007
     exact (show u ≠ v from (by exact fresh_u_ne_v))
   have dv_cache_0009 : z ∉ ((Class.cv x)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008
     exact
       (by
         have compact_fv_not_mem_empty : z ∉ (∅ : Finset Var) :=
@@ -3491,8 +3591,6 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
           fresh_z_ne_x, not_false_eq_true])
   have dv_cache_0010 : w ∉ ((Class.cv x)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009
     exact
       (by
         have compact_fv_not_mem_empty : w ∉ (∅ : Finset Var) :=
@@ -3503,8 +3601,6 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
           fresh_w_ne_x, not_false_eq_true])
   have dv_cache_0011 : w ∉ ((Class.cv y)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010
     exact
       (by
         have compact_fv_not_mem_empty : w ∉ (∅ : Finset Var) :=
@@ -3515,8 +3611,6 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
           fresh_w_ne_y, not_false_eq_true])
   have dv_cache_0012 : z ∉ (A).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
     exact
       (by
         have compact_fv_not_mem_empty : z ∉ (∅ : Finset Var) :=
@@ -3526,9 +3620,6 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
         simp only [fresh_z_not_A, not_false_eq_true])
   have dv_cache_0013 : w ∉ (A).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012
     exact
       (by
         have compact_fv_not_mem_empty : w ∉ (∅ : Finset Var) :=
@@ -3541,9 +3632,6 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
       ((synWb (synWbr (.cv x) R (.cv w))
           (synWbr (synCfv H (.cv x)) S (synCfv H (.cv w))))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013
     exact
       (by
         have compact_fv_not_mem_empty : z ∉ (∅ : Finset Var) :=
@@ -3556,14 +3644,33 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
           NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cfv, Finset.mem_union,
           Finset.mem_singleton, fresh_z_ne_x, fresh_z_ne_w, fresh_z_not_R, fresh_z_not_H,
           fresh_z_not_S, or_false, not_false_eq_true])
+  exact continuation fresh_x_ne_z fresh_y_ne_z fresh_x_ne_w fresh_y_ne_w fresh_x_ne_u fresh_y_ne_u
+      fresh_x_ne_v fresh_y_ne_v dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004
+      dv_cache_0005 dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010
+      dv_cache_0011 dv_cache_0012 dv_cache_0013 dv_cache_0014
+
+/-- Stage 4 of the certificate `gIsotr`, deriving `dv_cache_0015` through `dv_cache_0028`. -/
+@[expose]
+noncomputable def gIsotrStage4 (A B C R S T G H : Class) (z w u v x y : Var)
+    (fresh_z_not_B : z ∉ B.fv) (fresh_z_not_R : z ∉ R.fv) (fresh_z_not_S : z ∉ S.fv)
+    (fresh_z_not_H : z ∉ H.fv) (fresh_w_not_B : w ∉ B.fv) (fresh_w_not_R : w ∉ R.fv)
+    (fresh_w_not_S : w ∉ S.fv) (fresh_w_not_H : w ∉ H.fv) (fresh_x_not_A : x ∉ A.fv)
+    (fresh_x_not_B : x ∉ B.fv) (fresh_x_not_C : x ∉ C.fv) (fresh_x_not_R : x ∉ R.fv)
+    (fresh_x_not_S : x ∉ S.fv) (fresh_x_not_T : x ∉ T.fv) (fresh_x_not_G : x ∉ G.fv)
+    (fresh_x_not_H : x ∉ H.fv) (fresh_y_not_A : y ∉ A.fv) (fresh_y_not_B : y ∉ B.fv)
+    (fresh_y_not_C : y ∉ C.fv) (fresh_y_not_R : y ∉ R.fv) (fresh_y_not_S : y ∉ S.fv)
+    (fresh_y_not_T : y ∉ T.fv) (fresh_y_not_G : y ∉ G.fv) (fresh_y_not_H : y ∉ H.fv)
+    (fresh_z_ne_w : z ≠ w) (fresh_x_ne_z : x ≠ z) (fresh_y_ne_z : y ≠ z) (fresh_w_ne_x : w ≠ x)
+    (fresh_x_ne_w : x ≠ w) (fresh_w_ne_y : w ≠ y) (fresh_y_ne_w : y ≠ w) (fresh_x_ne_u : x ≠ u)
+    (fresh_y_ne_u : y ≠ u) (fresh_x_ne_v : x ≠ v) (fresh_y_ne_v : y ≠ v) (fresh_x_ne_y : x ≠ y)
+    {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   have dv_cache_0015 :
     w ∉
       ((synWb (synWbr (.cv x) R (.cv y))
           (synWbr (synCfv H (.cv x)) S (synCfv H (.cv y))))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014
     exact
       (by
         have compact_fv_not_mem_empty : w ∉ (∅ : Finset Var) :=
@@ -3578,15 +3685,9 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
           fresh_w_not_S, or_false, not_false_eq_true])
   have dv_cache_0016 : z ≠ w :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015
     exact (show z ≠ w from (by exact fresh_z_ne_w))
   have dv_cache_0017 : y ∉ (A).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -3603,9 +3704,6 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
                 (synWb (synWbr (.cv u) S (.cv v))
                   (synWbr (synCfv G (.cv u)) T (synCfv G (.cv v))))))))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -3632,10 +3730,6 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
                 (synWb (synWbr (.cv u) S (.cv v))
                   (synWbr (synCfv G (.cv u)) T (synCfv G (.cv v))))))))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -3655,17 +3749,9 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
           or_false, and_false, not_false_eq_true])
   have dv_cache_0020 : x ≠ y :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019
     exact (show x ≠ y from (by exact fresh_x_ne_y))
   have dv_cache_0021 : z ∉ (B).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020
     exact
       (by
         have compact_fv_not_mem_empty : z ∉ (∅ : Finset Var) :=
@@ -3675,10 +3761,6 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
         simp only [fresh_z_not_B, not_false_eq_true])
   have dv_cache_0022 : w ∉ (B).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021
     exact
       (by
         have compact_fv_not_mem_empty : w ∉ (∅ : Finset Var) :=
@@ -3688,10 +3770,6 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
         simp only [fresh_w_not_B, not_false_eq_true])
   have dv_cache_0023 : z ∉ (H).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022
     exact
       (by
         have compact_fv_not_mem_empty : z ∉ (∅ : Finset Var) :=
@@ -3701,10 +3779,6 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
         simp only [fresh_z_not_H, not_false_eq_true])
   have dv_cache_0024 : w ∉ (H).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
     exact
       (by
         have compact_fv_not_mem_empty : w ∉ (∅ : Finset Var) :=
@@ -3714,11 +3788,6 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
         simp only [fresh_w_not_H, not_false_eq_true])
   have dv_cache_0025 : z ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024
     exact
       (by
         have compact_fv_not_mem_empty : z ∉ (∅ : Finset Var) :=
@@ -3728,11 +3797,6 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
         simp only [fresh_z_not_R, not_false_eq_true])
   have dv_cache_0026 : w ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025
     exact
       (by
         have compact_fv_not_mem_empty : w ∉ (∅ : Finset Var) :=
@@ -3742,11 +3806,6 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
         simp only [fresh_w_not_R, not_false_eq_true])
   have dv_cache_0027 : z ∉ (S).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026
     exact
       (by
         have compact_fv_not_mem_empty : z ∉ (∅ : Finset Var) :=
@@ -3756,11 +3815,6 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
         simp only [fresh_z_not_S, not_false_eq_true])
   have dv_cache_0028 : w ∉ (S).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027
     exact
       (by
         have compact_fv_not_mem_empty : w ∉ (∅ : Finset Var) :=
@@ -3768,13 +3822,24 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
           intro hmem
           cases hmem
         simp only [fresh_w_not_S, not_false_eq_true])
+  exact continuation dv_cache_0015 dv_cache_0016 dv_cache_0017 dv_cache_0018 dv_cache_0019
+      dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023 dv_cache_0024 dv_cache_0025
+      dv_cache_0026 dv_cache_0027 dv_cache_0028
+
+/-- Stage 5 of the certificate `gIsotr`, deriving `dv_cache_0029` through `p0001`. -/
+@[expose]
+noncomputable def gIsotrStage5 (A B C R S T G H : Class) (z w u v x y : Var)
+    (fresh_u_not_C : u ∉ C.fv) (fresh_u_not_S : u ∉ S.fv) (fresh_u_not_T : u ∉ T.fv)
+    (fresh_u_not_G : u ∉ G.fv) (fresh_v_not_C : v ∉ C.fv) (fresh_v_not_S : v ∉ S.fv)
+    (fresh_v_not_T : v ∉ T.fv) (fresh_v_not_G : v ∉ G.fv) (fresh_x_not_A : x ∉ A.fv)
+    (fresh_x_not_C : x ∉ C.fv) (fresh_x_not_R : x ∉ R.fv) (fresh_x_not_T : x ∉ T.fv)
+    (fresh_x_not_G : x ∉ G.fv) (fresh_x_not_H : x ∉ H.fv) (fresh_y_not_C : y ∉ C.fv)
+    (fresh_y_not_R : y ∉ R.fv) (fresh_y_not_T : y ∉ T.fv) (fresh_y_not_G : y ∉ G.fv)
+    (fresh_y_not_H : y ∉ H.fv) {Result : Type} (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _
+    → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   have dv_cache_0029 : u ∉ (C).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028
     exact
       (by
         have compact_fv_not_mem_empty : u ∉ (∅ : Finset Var) :=
@@ -3784,11 +3849,6 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
         simp only [fresh_u_not_C, not_false_eq_true])
   have dv_cache_0030 : v ∉ (C).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
     exact
       (by
         have compact_fv_not_mem_empty : v ∉ (∅ : Finset Var) :=
@@ -3798,12 +3858,6 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
         simp only [fresh_v_not_C, not_false_eq_true])
   have dv_cache_0031 : u ∉ (G).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030
     exact
       (by
         have compact_fv_not_mem_empty : u ∉ (∅ : Finset Var) :=
@@ -3813,12 +3867,6 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
         simp only [fresh_u_not_G, not_false_eq_true])
   have dv_cache_0032 : v ∉ (G).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031
     exact
       (by
         have compact_fv_not_mem_empty : v ∉ (∅ : Finset Var) :=
@@ -3828,12 +3876,6 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
         simp only [fresh_v_not_G, not_false_eq_true])
   have dv_cache_0033 : u ∉ (S).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032
     exact
       (by
         have compact_fv_not_mem_empty : u ∉ (∅ : Finset Var) :=
@@ -3843,12 +3885,6 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
         simp only [fresh_u_not_S, not_false_eq_true])
   have dv_cache_0034 : v ∉ (S).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033
     exact
       (by
         have compact_fv_not_mem_empty : v ∉ (∅ : Finset Var) :=
@@ -3858,12 +3894,6 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
         simp only [fresh_v_not_S, not_false_eq_true])
   have dv_cache_0035 : u ∉ (T).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034
     exact
       (by
         have compact_fv_not_mem_empty : u ∉ (∅ : Finset Var) :=
@@ -3873,12 +3903,6 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
         simp only [fresh_u_not_T, not_false_eq_true])
   have dv_cache_0036 : v ∉ (T).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
     exact
       (by
         have compact_fv_not_mem_empty : v ∉ (∅ : Finset Var) :=
@@ -3888,13 +3912,6 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
         simp only [fresh_v_not_T, not_false_eq_true])
   have dv_cache_0037 : x ∉ (A).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -3904,13 +3921,6 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
         simp only [fresh_x_not_A, not_false_eq_true])
   have dv_cache_0038 : x ∉ (C).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -3920,13 +3930,6 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
         simp only [fresh_x_not_C, not_false_eq_true])
   have dv_cache_0039 : y ∉ (C).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -3936,13 +3939,6 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
         simp only [fresh_y_not_C, not_false_eq_true])
   have dv_cache_0040 : x ∉ ((synCcom G H)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -3953,13 +3949,6 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
           Finset.mem_union, fresh_x_not_G, fresh_x_not_H, or_false, not_false_eq_true])
   have dv_cache_0041 : y ∉ ((synCcom G H)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -3970,13 +3959,6 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
           Finset.mem_union, fresh_y_not_G, fresh_y_not_H, or_false, not_false_eq_true])
   have dv_cache_0042 : x ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -3986,14 +3968,6 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
         simp only [fresh_x_not_R, not_false_eq_true])
   have dv_cache_0043 : y ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
-      dv_cache_0042
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -4003,14 +3977,6 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
         simp only [fresh_y_not_R, not_false_eq_true])
   have dv_cache_0044 : x ∉ (T).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
-      dv_cache_0042 dv_cache_0043
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -4020,14 +3986,6 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
         simp only [fresh_x_not_T, not_false_eq_true])
   have dv_cache_0045 : y ∉ (T).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
-      dv_cache_0042 dv_cache_0043 dv_cache_0044
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -4043,6 +4001,18 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
       (synWral z A (synWral w A (synWb (synWbr (.cv z) R (.cv w))
             (synWbr (synCfv H (.cv z)) S (synCfv H (.cv w))))))
       p0000
+  exact continuation dv_cache_0029 dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033
+      dv_cache_0034 dv_cache_0035 dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039
+      dv_cache_0040 dv_cache_0041 dv_cache_0042 dv_cache_0043 dv_cache_0044 dv_cache_0045 p0001
+
+/-- Stage 6 of the certificate `gIsotr`, deriving `p0002` through `p0031`. -/
+@[expose]
+noncomputable def gIsotrStage6 (A B C R S T G H : Class) (z w u v x y : Var)
+    (dv_cache_0001 : u ∉ ((synCfv H (.cv x))).fv) (dv_cache_0002 : v ∉ ((synCfv H (.cv x))).fv)
+    (dv_cache_0003 : v ∉ ((synCfv H (.cv y))).fv) (dv_cache_0004 : u ∉ (B).fv)
+    (dv_cache_0005 : v ∉ (B).fv) (dv_cache_0006 : _) (dv_cache_0007 : _) (dv_cache_0008 : u ≠ v)
+    (p0001 : _) {Result : Type} (continuation : _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   have p0002 :=
     @gAncoms
       (synWa (synWf1o G B C) (synWral u B (synWral v B (synWb (synWbr (.cv u) S (.cv v))
@@ -4209,6 +4179,32 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
     @gBibi12d (.objEq w y) (synWbr (.cv x) R (.cv w)) (synWbr (.cv x) R (.cv y))
       (synWbr (synCfv H (.cv x)) S (synCfv H (.cv w)))
       (synWbr (synCfv H (.cv x)) S (synCfv H (.cv y))) p0031_e00_recanon p0030
+  exact continuation p0002 p0003 p0023 p0027 p0031
+
+/-- Stage 7 of the certificate `gIsotr`, deriving `p0032_e00_recanon` through `p0049`. -/
+@[expose]
+noncomputable def gIsotrStage7 (A B C R S T G H : Class) (z w u v x y : Var)
+    (dv_cache_0004 : u ∉ (B).fv) (dv_cache_0005 : v ∉ (B).fv) (dv_cache_0008 : u ≠ v)
+    (dv_cache_0009 : z ∉ ((Class.cv x)).fv) (dv_cache_0010 : w ∉ ((Class.cv x)).fv)
+    (dv_cache_0011 : w ∉ ((Class.cv y)).fv) (dv_cache_0012 : z ∉ (A).fv)
+    (dv_cache_0013 : w ∉ (A).fv) (dv_cache_0014 : _) (dv_cache_0015 : _) (dv_cache_0016 : z ≠ w)
+    (dv_cache_0017 : y ∉ (A).fv) (dv_cache_0018 : _) (dv_cache_0019 : _) (dv_cache_0020 : x ≠ y)
+    (dv_cache_0021 : z ∉ (B).fv) (dv_cache_0022 : w ∉ (B).fv) (dv_cache_0023 : z ∉ (H).fv)
+    (dv_cache_0024 : w ∉ (H).fv) (dv_cache_0025 : z ∉ (R).fv) (dv_cache_0026 : w ∉ (R).fv)
+    (dv_cache_0027 : z ∉ (S).fv) (dv_cache_0028 : w ∉ (S).fv) (dv_cache_0029 : u ∉ (C).fv)
+    (dv_cache_0030 : v ∉ (C).fv) (dv_cache_0031 : u ∉ (G).fv) (dv_cache_0032 : v ∉ (G).fv)
+    (dv_cache_0033 : u ∉ (S).fv) (dv_cache_0034 : v ∉ (S).fv) (dv_cache_0035 : u ∉ (T).fv)
+    (dv_cache_0036 : v ∉ (T).fv) (dv_cache_0037 : x ∉ (A).fv) (dv_cache_0038 : x ∉ (C).fv)
+    (dv_cache_0039 : y ∉ (C).fv) (dv_cache_0040 : x ∉ ((synCcom G H)).fv)
+    (dv_cache_0041 : y ∉ ((synCcom G H)).fv) (dv_cache_0042 : x ∉ (R).fv)
+    (dv_cache_0043 : y ∉ (R).fv) (dv_cache_0044 : x ∉ (T).fv) (dv_cache_0045 : y ∉ (T).fv)
+    (p0002 : _) (p0003 : _) (p0023 : _) (p0027 : Nominal.NPrf (.imp (.objEq z x) (synWb (synWb
+    (synWbr (.cv z) R (.cv w)) (synWbr (synCfv H (.cv z)) S (synCfv H (.cv w)))) (synWb (synWbr (.cv
+    x) R (.cv w)) (synWbr (synCfv H (.cv x)) S (synCfv H (.cv w))))))) (p0031 : Nominal.NPrf (.imp
+    (.objEq w y) (synWb (synWb (synWbr (.cv x) R (.cv w)) (synWbr (synCfv H (.cv x)) S (synCfv H
+    (.cv w)))) (synWb (synWbr (.cv x) R (.cv y)) (synWbr (synCfv H (.cv x)) S (synCfv H (.cv
+    y))))))) {Result : Type} (continuation : _ → Result) :=
+  show Result from by
   have p0032_e00_recanon :
     Nominal.NPrf
       (.imp (.classEq (.cv z) (.cv x)) (synWb (synWb (synWbr (.cv z) R (.cv w))
@@ -4362,6 +4358,67 @@ noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Cl
                 (synCfv (synCcom G H) (.cv y)))))))
       (synWa (synWiso H R S A B) (synWiso G S T B C)) (synWiso (synCcom G H) R T A C)
       p0044 p0047 p0048
+  exact continuation p0049
+
+/-- Checked nominal proof certificate identified upstream as `g_isotr`. -/
+@[expose]
+noncomputable def gIsotr (A : Class) (B : Class) (C : Class) (R : Class) (S : Class)
+    (T : Class) (G : Class) (H : Class) :
+    Nominal.NPrf
+      (.imp (synWa (synWiso H R S A B) (synWiso G S T B C))
+        (synWiso (synCcom G H) R T A C)) :=
+  by
+  let proofSupport : Finset Var := A.fv ∪ B.fv ∪ C.fv ∪ R.fv ∪ S.fv ∪ T.fv ∪ G.fv ∪ H.fv
+  let z : Var := freshVar proofSupport 0
+  let w : Var := freshVar proofSupport 1
+  let u : Var := freshVar proofSupport 2
+  let v : Var := freshVar proofSupport 3
+  let x : Var := freshVar proofSupport 4
+  let y : Var := freshVar proofSupport 5
+  refine gIsotrStage1 A B C R S T G H fun fresh_z_not_A fresh_z_not_B fresh_z_not_R fresh_z_not_S
+      fresh_z_not_H fresh_w_not_A fresh_w_not_B fresh_w_not_R fresh_w_not_S fresh_w_not_H
+      fresh_u_not_B fresh_u_not_C fresh_u_not_S fresh_u_not_T fresh_u_not_G fresh_u_not_H
+      fresh_v_not_B fresh_v_not_C fresh_v_not_S fresh_v_not_T fresh_v_not_G fresh_v_not_H
+      fresh_x_not_A fresh_x_not_B fresh_x_not_C fresh_x_not_R ↦ ?_
+  refine gIsotrStage2 A B C R S T G H fun fresh_x_not_S fresh_x_not_T fresh_x_not_G fresh_x_not_H
+      fresh_y_not_A fresh_y_not_B fresh_y_not_C fresh_y_not_R fresh_y_not_S fresh_y_not_T
+      fresh_y_not_G fresh_y_not_H fresh_z_ne_w fresh_z_ne_x fresh_z_ne_y fresh_w_ne_x fresh_w_ne_y
+      fresh_u_ne_v fresh_u_ne_x fresh_u_ne_y fresh_v_ne_x fresh_v_ne_y fresh_x_ne_y ↦ ?_
+  refine gIsotrStage3 A B R S T G H z w u v x y fresh_z_not_A fresh_z_not_R fresh_z_not_S
+      fresh_z_not_H fresh_w_not_A fresh_u_not_B fresh_u_not_S fresh_u_not_T fresh_u_not_G
+      fresh_u_not_H fresh_v_not_B fresh_v_not_S fresh_v_not_T fresh_v_not_G fresh_v_not_H
+      fresh_z_ne_w fresh_z_ne_x fresh_z_ne_y fresh_w_ne_x fresh_w_ne_y fresh_u_ne_v fresh_u_ne_x
+      fresh_u_ne_y fresh_v_ne_x fresh_v_ne_y fun fresh_x_ne_z fresh_y_ne_z fresh_x_ne_w fresh_y_ne_w
+      fresh_x_ne_u fresh_y_ne_u fresh_x_ne_v fresh_y_ne_v dv_cache_0001 dv_cache_0002 dv_cache_0003
+      dv_cache_0004 dv_cache_0005 dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009
+      dv_cache_0010 dv_cache_0011 dv_cache_0012 dv_cache_0013 dv_cache_0014 ↦ ?_
+  refine gIsotrStage4 A B C R S T G H z w u v x y fresh_z_not_B fresh_z_not_R fresh_z_not_S
+      fresh_z_not_H fresh_w_not_B fresh_w_not_R fresh_w_not_S fresh_w_not_H fresh_x_not_A
+      fresh_x_not_B fresh_x_not_C fresh_x_not_R fresh_x_not_S fresh_x_not_T fresh_x_not_G
+      fresh_x_not_H fresh_y_not_A fresh_y_not_B fresh_y_not_C fresh_y_not_R fresh_y_not_S
+      fresh_y_not_T fresh_y_not_G fresh_y_not_H fresh_z_ne_w fresh_x_ne_z fresh_y_ne_z fresh_w_ne_x
+      fresh_x_ne_w fresh_w_ne_y fresh_y_ne_w fresh_x_ne_u fresh_y_ne_u fresh_x_ne_v fresh_y_ne_v
+      fresh_x_ne_y fun dv_cache_0015 dv_cache_0016 dv_cache_0017 dv_cache_0018 dv_cache_0019
+      dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023 dv_cache_0024 dv_cache_0025
+      dv_cache_0026 dv_cache_0027 dv_cache_0028 ↦ ?_
+  refine gIsotrStage5 A B C R S T G H z w u v x y fresh_u_not_C fresh_u_not_S fresh_u_not_T
+      fresh_u_not_G fresh_v_not_C fresh_v_not_S fresh_v_not_T fresh_v_not_G fresh_x_not_A
+      fresh_x_not_C fresh_x_not_R fresh_x_not_T fresh_x_not_G fresh_x_not_H fresh_y_not_C
+      fresh_y_not_R fresh_y_not_T fresh_y_not_G fresh_y_not_H fun dv_cache_0029 dv_cache_0030
+      dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035 dv_cache_0036
+      dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041 dv_cache_0042
+      dv_cache_0043 dv_cache_0044 dv_cache_0045 p0001 ↦ ?_
+  refine gIsotrStage6 A B C R S T G H z w u v x y dv_cache_0001 dv_cache_0002 dv_cache_0003
+      dv_cache_0004 dv_cache_0005 dv_cache_0006 dv_cache_0007 dv_cache_0008 p0001 fun p0002 p0003
+      p0023 p0027 p0031 ↦ ?_
+  refine gIsotrStage7 A B C R S T G H z w u v x y dv_cache_0004 dv_cache_0005 dv_cache_0008
+      dv_cache_0009 dv_cache_0010 dv_cache_0011 dv_cache_0012 dv_cache_0013 dv_cache_0014
+      dv_cache_0015 dv_cache_0016 dv_cache_0017 dv_cache_0018 dv_cache_0019 dv_cache_0020
+      dv_cache_0021 dv_cache_0022 dv_cache_0023 dv_cache_0024 dv_cache_0025 dv_cache_0026
+      dv_cache_0027 dv_cache_0028 dv_cache_0029 dv_cache_0030 dv_cache_0031 dv_cache_0032
+      dv_cache_0033 dv_cache_0034 dv_cache_0035 dv_cache_0036 dv_cache_0037 dv_cache_0038
+      dv_cache_0039 dv_cache_0040 dv_cache_0041 dv_cache_0042 dv_cache_0043 dv_cache_0044
+      dv_cache_0045 p0002 p0003 p0023 p0027 p0031 fun p0049 ↦ ?_
   exact p0049
 
 
@@ -4382,15 +4439,11 @@ open NFChoice.SemanticCore
 open NFChoice.ReplaySupport
 open NFChoice.Compiler.CompactSourceSyntax
 
-/-- Checked nominal proof certificate identified upstream as `g_isoini`. -/
+/-- Stage 1 of the certificate `gIsoini`, deriving `fresh_x_not_A` through `fresh_x_ne_y`. -/
 @[expose]
-noncomputable def gIsoini (A : Class) (B : Class) (D : Class) (R : Class) (S : Class)
-    (H : Class) :
-    Nominal.NPrf
-      (.imp (synWa (synWiso H R S A B) (.classMem D A))
-        (.classEq (synCima H (synCin A (synCima (synCcnv R) (synCsn D))))
-          (synCin B (synCima (synCcnv S) (synCsn (synCfv H D)))))) :=
-  by
+noncomputable def gIsoiniStage1 (A B D R S H : Class) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   let proofSupport : Finset Var := A.fv ∪ B.fv ∪ D.fv ∪ R.fv ∪ S.fv ∪ H.fv
   let x : Var := freshVar proofSupport 0
   let y : Var := freshVar proofSupport 1
@@ -4398,6 +4451,10 @@ noncomputable def gIsoini (A : Class) (B : Class) (D : Class) (R : Class) (S : C
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_y : y ∉ proofSupport :=
+    by
+    change freshVar proofSupport 1 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 1
   have fresh_x_not_A : x ∉ A.fv := by
     intro h
     exact
@@ -4427,10 +4484,6 @@ noncomputable def gIsoini (A : Class) (B : Class) (D : Class) (R : Class) (S : C
   have fresh_x_not_H : x ∉ H.fv := by
     intro h
     exact fresh_x (Finset.mem_union_right _ (h))
-  have fresh_y : y ∉ proofSupport :=
-    by
-    change freshVar proofSupport 1 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 1
   have fresh_y_not_A : y ∉ A.fv := by
     intro h
     exact
@@ -4464,6 +4517,19 @@ noncomputable def gIsoini (A : Class) (B : Class) (D : Class) (R : Class) (S : C
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 1
     exact freshVar_injective proofSupport (i := 0) (j := 1) (by decide)
+  exact continuation fresh_x_not_A fresh_x_not_B fresh_x_not_D fresh_x_not_R fresh_x_not_S
+      fresh_x_not_H fresh_y_not_A fresh_y_not_B fresh_y_not_D fresh_y_not_R fresh_y_not_S
+      fresh_y_not_H fresh_x_ne_y
+
+/-- Stage 2 of the certificate `gIsoini`, deriving `fresh_y_ne_x` through `p0020`. -/
+@[expose]
+noncomputable def gIsoiniStage2 (A B D R S H : Class) (x y : Var) (fresh_x_not_A : x ∉ A.fv)
+    (fresh_x_not_B : x ∉ B.fv) (fresh_x_not_D : x ∉ D.fv) (fresh_x_not_R : x ∉ R.fv)
+    (fresh_x_not_S : x ∉ S.fv) (fresh_x_not_H : x ∉ H.fv) (fresh_y_not_A : y ∉ A.fv)
+    (fresh_y_not_B : y ∉ B.fv) (fresh_y_not_D : y ∉ D.fv) (fresh_y_not_R : y ∉ R.fv)
+    (fresh_y_not_S : y ∉ S.fv) (fresh_y_not_H : y ∉ H.fv) (fresh_x_ne_y : x ≠ y) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   have fresh_y_ne_x : y ≠ x := Ne.symm fresh_x_ne_y
   have dv_cache_0001 : x ∉ (A).fv := by
     exact
@@ -4475,7 +4541,6 @@ noncomputable def gIsoini (A : Class) (B : Class) (D : Class) (R : Class) (S : C
         simp only [fresh_x_not_A, not_false_eq_true])
   have dv_cache_0002 : x ∉ ((Class.cv y)).fv :=
     by
-    clear dv_cache_0001
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -4486,7 +4551,6 @@ noncomputable def gIsoini (A : Class) (B : Class) (D : Class) (R : Class) (S : C
           fresh_x_ne_y, not_false_eq_true])
   have dv_cache_0003 : x ∉ (H).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -4496,7 +4560,6 @@ noncomputable def gIsoini (A : Class) (B : Class) (D : Class) (R : Class) (S : C
         simp only [fresh_x_not_H, not_false_eq_true])
   have dv_cache_0004 : x ∉ ((synWa (synWiso H R S A B) (.classMem D A))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -4510,7 +4573,6 @@ noncomputable def gIsoini (A : Class) (B : Class) (D : Class) (R : Class) (S : C
           or_false, not_false_eq_true])
   have dv_cache_0005 : x ∉ ((synWbr (.cv y) S (synCfv H D))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -4525,7 +4587,6 @@ noncomputable def gIsoini (A : Class) (B : Class) (D : Class) (R : Class) (S : C
   have dv_cache_0006 :
     y ∉ ((synCin B (synCima (synCcnv S) (synCsn (synCfv H D))))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -4541,8 +4602,6 @@ noncomputable def gIsoini (A : Class) (B : Class) (D : Class) (R : Class) (S : C
           not_false_eq_true])
   have dv_cache_0007 : y ∉ ((synWa (synWiso H R S A B) (.classMem D A))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -4556,8 +4615,6 @@ noncomputable def gIsoini (A : Class) (B : Class) (D : Class) (R : Class) (S : C
           or_false, not_false_eq_true])
   have dv_cache_0008 : y ∉ (H).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -4567,8 +4624,6 @@ noncomputable def gIsoini (A : Class) (B : Class) (D : Class) (R : Class) (S : C
         simp only [fresh_y_not_H, not_false_eq_true])
   have dv_cache_0009 : y ∉ ((synCin A (synCima (synCcnv R) (synCsn D)))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -4582,8 +4637,6 @@ noncomputable def gIsoini (A : Class) (B : Class) (D : Class) (R : Class) (S : C
           fresh_y_not_A, fresh_y_not_R, fresh_y_not_D, or_false, not_false_eq_true])
   have dv_cache_0010 : x ∉ ((synCin A (synCima (synCcnv R) (synCsn D)))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -4597,8 +4650,6 @@ noncomputable def gIsoini (A : Class) (B : Class) (D : Class) (R : Class) (S : C
           fresh_x_not_A, fresh_x_not_R, fresh_x_not_D, or_false, not_false_eq_true])
   have dv_cache_0011 : y ≠ x :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010
     exact (show y ≠ x from (by exact fresh_y_ne_x))
   have p0000 := @gElin (.cv y) B (synCima (synCcnv S) (synCsn (synCfv H D)))
   have p0001 := @gEliniseg S (synCfv H D) (.cv y)
@@ -4648,6 +4699,21 @@ noncomputable def gIsoini (A : Class) (B : Class) (D : Class) (R : Class) (S : C
     @gBitri (.classMem (.cv x) (synCin A (synCima (synCcnv R) (synCsn D))))
       (synWa (.classMem (.cv x) A) (.classMem (.cv x) (synCima (synCcnv R) (synCsn D))))
       (synWa (.classMem (.cv x) A) (synWbr (.cv x) R D)) p0017 p0019
+  exact continuation dv_cache_0003 dv_cache_0004 dv_cache_0005 dv_cache_0006 dv_cache_0007
+      dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011 p0003 p0011 p0016 p0020
+
+/-- Stage 3 of the certificate `gIsoini`, deriving `p0021` through `p0046`. -/
+@[expose]
+noncomputable def gIsoiniStage3 (A B D R S H : Class) (x y : Var) (dv_cache_0003 : x ∉ (H).fv)
+    (dv_cache_0004 : x ∉ ((synWa (synWiso H R S A B) (.classMem D A))).fv)
+    (dv_cache_0005 : x ∉ ((synWbr (.cv y) S (synCfv H D))).fv)
+    (dv_cache_0006 : y ∉ ((synCin B (synCima (synCcnv S) (synCsn (synCfv H D))))).fv)
+    (dv_cache_0007 : y ∉ ((synWa (synWiso H R S A B) (.classMem D A))).fv)
+    (dv_cache_0008 : y ∉ (H).fv)
+    (dv_cache_0009 : y ∉ ((synCin A (synCima (synCcnv R) (synCsn D)))).fv)
+    (dv_cache_0010 : x ∉ ((synCin A (synCima (synCcnv R) (synCsn D)))).fv) (dv_cache_0011 : y ≠ x)
+    (p0003 : _) (p0011 : _) (p0016 : _) (p0020 : _) {Result : Type} (continuation : _ → Result) :=
+  show Result from by
   have p0021 :=
     @gAnbi1i (.classMem (.cv x) (synCin A (synCima (synCcnv R) (synCsn D))))
       (synWa (.classMem (.cv x) A) (synWbr (.cv x) R D)) (synWbr (.cv x) H (.cv y))
@@ -4768,6 +4834,31 @@ noncomputable def gIsoini (A : Class) (B : Class) (D : Class) (R : Class) (S : C
       (.cab y (synWrex x (synCin A (synCima (synCcnv R) (synCsn D)))
           (synWbr (.cv x) H (.cv y))))
       (synCima H (synCin A (synCima (synCcnv R) (synCsn D)))) p0044 p0045
+  exact continuation p0046
+
+/-- Checked nominal proof certificate identified upstream as `g_isoini`. -/
+@[expose]
+noncomputable def gIsoini (A : Class) (B : Class) (D : Class) (R : Class) (S : Class)
+    (H : Class) :
+    Nominal.NPrf
+      (.imp (synWa (synWiso H R S A B) (.classMem D A))
+        (.classEq (synCima H (synCin A (synCima (synCcnv R) (synCsn D))))
+          (synCin B (synCima (synCcnv S) (synCsn (synCfv H D)))))) :=
+  by
+  let proofSupport : Finset Var := A.fv ∪ B.fv ∪ D.fv ∪ R.fv ∪ S.fv ∪ H.fv
+  let x : Var := freshVar proofSupport 0
+  let y : Var := freshVar proofSupport 1
+  refine gIsoiniStage1 A B D R S H fun fresh_x_not_A fresh_x_not_B fresh_x_not_D fresh_x_not_R
+      fresh_x_not_S fresh_x_not_H fresh_y_not_A fresh_y_not_B fresh_y_not_D fresh_y_not_R
+      fresh_y_not_S fresh_y_not_H fresh_x_ne_y ↦ ?_
+  refine gIsoiniStage2 A B D R S H x y fresh_x_not_A fresh_x_not_B fresh_x_not_D fresh_x_not_R
+      fresh_x_not_S fresh_x_not_H fresh_y_not_A fresh_y_not_B fresh_y_not_D fresh_y_not_R
+      fresh_y_not_S fresh_y_not_H fresh_x_ne_y fun dv_cache_0003 dv_cache_0004 dv_cache_0005
+      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011 p0003
+      p0011 p0016 p0020 ↦ ?_
+  refine gIsoiniStage3 A B D R S H x y dv_cache_0003 dv_cache_0004 dv_cache_0005 dv_cache_0006
+      dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011 p0003 p0011 p0016 p0020
+      fun p0046 ↦ ?_
   exact p0046
 
 

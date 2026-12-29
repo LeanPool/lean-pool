@@ -26,35 +26,11 @@ open NFChoice.SemanticCore
 open NFChoice.ReplaySupport
 open NFChoice.Compiler.CompactSourceSyntax
 
-/-- Checked nominal proof certificate identified upstream as `g_isocutstrictsegresndv`. -/
+/-- Stage 1 of the certificate `gIsocutstrictsegresndv`, deriving `p0000` through `p0009`. -/
 @[expose]
-noncomputable def gIsocutstrictsegresndv (x : Var) (y : Var) (z : Var) (v : Var)
-    (D : Class) (R : Class) (S : Class) (E : Class) (H : Class)
-    (hyp_isocutstrictsegresndv_1 : Nominal.NPrf (synWbr R (synCwe) D))
-    (hyp_isocutstrictsegresndv_2 : Nominal.NPrf (synWbr S (synCwe) E)) :
-    Nominal.NPrf
-      (.imp (synWa (synWa (synWa (synWa (.classMem (.cv y) D) (.classMem (.cv v) E))
-              (.classMem (.cv x) (synCin D
-                  (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y)))))) (synWiso H
-              (synCin R (synCxp (synCin D
-                    (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y)))) (synCin D
-                    (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y)))))) (synCin S
-                (synCxp (synCin E
-                    (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv v)))) (synCin E
-                    (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv v))))))
-              (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y))))
-              (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv v))))))
-          (.classEq (.cv z) (synCfv H (.cv x)))) (synWiso (synCres H
-            (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x)))))
-          (synCin R (synCxp
-              (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x))))
-              (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x))))))
-          (synCin S (synCxp
-              (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv z))))
-              (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv z))))))
-          (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x))))
-          (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv z)))))) :=
-  by
+noncomputable def gIsocutstrictsegresndvStage1 (x y z v : Var) (D R S E H : Class) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   have p0000 :=
     @gSimpl
       (synWa (synWa (synWa (.classMem (.cv y) D) (.classMem (.cv v) E)) (.classMem (.cv x)
@@ -210,6 +186,14 @@ noncomputable def gIsocutstrictsegresndv (x : Var) (y : Var) (z : Var) (v : Var)
           (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv v))))
           (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv v))))))
       (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv v)))) H
+  exact continuation p0002 p0005 p0007 p0008 p0009
+
+/-- Stage 2 of the certificate `gIsocutstrictsegresndv`, deriving `p0010` through `p0026`. -/
+@[expose]
+noncomputable def gIsocutstrictsegresndvStage2 (x y z v : Var) (D R S E H : Class)
+    (hyp_isocutstrictsegresndv_1 : Nominal.NPrf (synWbr R (synCwe) D)) (p0005 : _) (p0007 : _)
+    (p0008 : _) (p0009 : _) {Result : Type} (continuation : _ → _ → _ → _ → Result) :=
+  show Result from by
   have p0010 :=
     @gSyl
       (synWa (synWa (synWa (synWa (.classMem (.cv y) D) (.classMem (.cv v) E))
@@ -366,6 +350,13 @@ noncomputable def gIsocutstrictsegresndv (x : Var) (y : Var) (z : Var) (v : Var)
         (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y)))))
       p0019 p0007
   have p0026 := @gStrictsegcut x y D R
+  exact continuation p0010 p0016 p0025 p0026
+
+/-- Stage 3 of the certificate `gIsocutstrictsegresndv`, deriving `p0027` through `p0029`. -/
+@[expose]
+noncomputable def gIsocutstrictsegresndvStage3 (x y z v : Var) (D R S E H : Class) (p0025 : _)
+    (p0026 : _) {Result : Type} (continuation : _ → _ → _ → Result) :=
+  show Result from by
   have p0027 :=
     @gSyl
       (synWa (synWa (synWa (synWa (.classMem (.cv y) D) (.classMem (.cv v) E))
@@ -461,6 +452,13 @@ noncomputable def gIsocutstrictsegresndv (x : Var) (y : Var) (z : Var) (v : Var)
                       (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y)))) (synCin D
                       (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y))))))
                 (synCid))) (synCsn (.cv x)))))
+  exact continuation p0027 p0028 p0029
+
+/-- Stage 4 of the certificate `gIsocutstrictsegresndv`, deriving `p0030`. -/
+@[expose]
+noncomputable def gIsocutstrictsegresndvStage4 (x y z v : Var) (D R S E H : Class) (p0028 : _)
+    (p0029 : _) {Result : Type} (continuation : _ → Result) :=
+  show Result from by
   have p0030 :=
     @gSyl
       (synWa (synWa (synWa (synWa (.classMem (.cv y) D) (.classMem (.cv v) E))
@@ -575,6 +573,13 @@ noncomputable def gIsocutstrictsegresndv (x : Var) (y : Var) (z : Var) (v : Var)
                         (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv v))))))
                   (synCid))) (synCsn (synCfv H (.cv x)))))))
       p0028 p0029
+  exact continuation p0030
+
+/-- Stage 5 of the certificate `gIsocutstrictsegresndv`, deriving `p0031` through `p0067`. -/
+@[expose]
+noncomputable def gIsocutstrictsegresndvStage5 (x y z v : Var) (D R S E H : Class) (p0010 : _)
+    (p0027 : _) (p0030 : _) {Result : Type} (continuation : _ → _ → Result) :=
+  show Result from by
   have p0031 :=
     @gMpbid
       (synWa (synWa (synWa (synWa (.classMem (.cv y) D) (.classMem (.cv v) E))
@@ -732,6 +737,13 @@ noncomputable def gIsocutstrictsegresndv (x : Var) (y : Var) (z : Var) (v : Var)
           (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y))))
           (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y))))))
       p0066
+  exact continuation p0031 p0067
+
+/-- Stage 6 of the certificate `gIsocutstrictsegresndv`, deriving `p0085` through `p0091`. -/
+@[expose]
+noncomputable def gIsocutstrictsegresndvStage6 (x y z v : Var) (D R S E H : Class) (p0027 : _)
+    (p0067 : _) {Result : Type} (continuation : _ → Result) :=
+  show Result from by
   have p0085 :=
     @gEqcomd
       (synWa (synWa (synWa (synWa (.classMem (.cv y) D) (.classMem (.cv v) E))
@@ -867,6 +879,13 @@ noncomputable def gIsocutstrictsegresndv (x : Var) (y : Var) (z : Var) (v : Var)
           (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x))))
           (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x))))))
       p0067 p0090
+  exact continuation p0091
+
+/-- Stage 7 of the certificate `gIsocutstrictsegresndv`, deriving `p0092` through `p0093`. -/
+@[expose]
+noncomputable def gIsocutstrictsegresndvStage7 (x y z v : Var) (D R S E H : Class) (p0091 : _)
+    {Result : Type} (continuation : _ → Result) :=
+  show Result from by
   have p0092 :=
     @gIsoeq2
       (synCin (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y))))
@@ -1022,6 +1041,13 @@ noncomputable def gIsocutstrictsegresndv (x : Var) (y : Var) (z : Var) (v : Var)
                         (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv v))))))
                   (synCid))) (synCsn (synCfv H (.cv x)))))))
       p0091 p0092
+  exact continuation p0093
+
+/-- Stage 8 of the certificate `gIsocutstrictsegresndv`, deriving `p0094` through `p0100`. -/
+@[expose]
+noncomputable def gIsocutstrictsegresndvStage8 (x y z v : Var) (D R S E H : Class) (p0031 : _)
+    (p0093 : _) {Result : Type} (continuation : _ → _ → _ → Result) :=
+  show Result from by
   have p0094 :=
     @gMpbid
       (synWa (synWa (synWa (synWa (.classMem (.cv y) D) (.classMem (.cv v) E))
@@ -1193,6 +1219,14 @@ noncomputable def gIsocutstrictsegresndv (x : Var) (y : Var) (z : Var) (v : Var)
                 (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv v))))))
             (synCid))) (synCsn (.cv z)))
       (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv v)))) p0099
+  exact continuation p0094 p0096 p0100
+
+/-- Stage 9 of the certificate `gIsocutstrictsegresndv`, deriving `p0101` through `p0128`. -/
+@[expose]
+noncomputable def gIsocutstrictsegresndvStage9 (x y z v : Var) (D R S E H : Class)
+    (hyp_isocutstrictsegresndv_2 : Nominal.NPrf (synWbr S (synCwe) E)) (p0002 : _) (p0007 : _)
+    (p0016 : _) (p0096 : _) {Result : Type} (continuation : _ → _ → _ → Result) :=
+  show Result from by
   have p0101 :=
     @gA1i (synWbr S (synCwe) E)
       (synWa (synWa (synWa (synWa (.classMem (.cv y) D) (.classMem (.cv v) E))
@@ -1360,6 +1394,13 @@ noncomputable def gIsocutstrictsegresndv (x : Var) (y : Var) (z : Var) (v : Var)
         (.classMem (.cv z)
           (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv v))))))
       p0096 p0127
+  exact continuation p0109 p0124 p0128
+
+/-- Stage 10 of the certificate `gIsocutstrictsegresndv`, deriving `p0129` through `p0215`. -/
+@[expose]
+noncomputable def gIsocutstrictsegresndvStage10 (x y z v : Var) (D R S E H : Class) (p0100 : _)
+    (p0109 : _) (p0124 : _) (p0128 : _) {Result : Type} (continuation : _ → _ → _ → _ → Result) :=
+  show Result from by
   have p0129 :=
     @gMpbid
       (synWa (synWa (synWa (synWa (.classMem (.cv y) D) (.classMem (.cv v) E))
@@ -1532,6 +1573,13 @@ noncomputable def gIsocutstrictsegresndv (x : Var) (y : Var) (z : Var) (v : Var)
                 (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv v))))
                 (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv v))))))
             (synCid))) (synCsn (synCfv H (.cv x))))
+  exact continuation p0133 p0174 p0214 p0215
+
+/-- Stage 11 of the certificate `gIsocutstrictsegresndv`, deriving `p0216` through `p0221`. -/
+@[expose]
+noncomputable def gIsocutstrictsegresndvStage11 (x y z v : Var) (D R S E H : Class) (p0174 : _)
+    (p0214 : _) (p0215 : _) {Result : Type} (continuation : _ → _ → Result) :=
+  show Result from by
   have p0216 :=
     @gA1i
       (synWss (synCin
@@ -1676,6 +1724,13 @@ noncomputable def gIsocutstrictsegresndv (x : Var) (y : Var) (z : Var) (v : Var)
           (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv z))))
           (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv z))))))
       (synCres H (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x)))))
+  exact continuation p0220 p0221
+
+/-- Stage 12 of the certificate `gIsocutstrictsegresndv`, deriving `p0222` through `p0241`. -/
+@[expose]
+noncomputable def gIsocutstrictsegresndvStage12 (x y z v : Var) (D R S E H : Class) (p0094 : _)
+    (p0220 : _) (p0221 : _) {Result : Type} (continuation : _ → _ → Result) :=
+  show Result from by
   have p0222 :=
     @gSyl
       (synWa (synWa (synWa (synWa (.classMem (.cv y) D) (.classMem (.cv v) E))
@@ -1840,6 +1895,13 @@ noncomputable def gIsocutstrictsegresndv (x : Var) (y : Var) (z : Var) (v : Var)
           (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv z))))
           (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv z))))))
       (synCres H (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x)))))
+  exact continuation p0223 p0241
+
+/-- Stage 13 of the certificate `gIsocutstrictsegresndv`, deriving `p0242` through `p0284`. -/
+@[expose]
+noncomputable def gIsocutstrictsegresndvStage13 (x y z v : Var) (D R S E H : Class) (p0027 : _)
+    (p0133 : _) (p0223 : _) (p0241 : _) {Result : Type} (continuation : _ → _ → Result) :=
+  show Result from by
   have p0242 :=
     @gSyl
       (synWa (synWa (synWa (synWa (.classMem (.cv y) D) (.classMem (.cv v) E))
@@ -2002,6 +2064,13 @@ noncomputable def gIsocutstrictsegresndv (x : Var) (y : Var) (z : Var) (v : Var)
           (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x))))
           (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv z))))))
       p0133 p0283
+  exact continuation p0243 p0284
+
+/-- Stage 14 of the certificate `gIsocutstrictsegresndv`, deriving `p0285`. -/
+@[expose]
+noncomputable def gIsocutstrictsegresndvStage14 (x y z v : Var) (D R S E H : Class) (p0243 : _)
+    (p0284 : _) {Result : Type} (continuation : _ → Result) :=
+  show Result from by
   have p0285 :=
     @gMpbid
       (synWa (synWa (synWa (synWa (.classMem (.cv y) D) (.classMem (.cv v) E))
@@ -2039,6 +2108,55 @@ noncomputable def gIsocutstrictsegresndv (x : Var) (y : Var) (z : Var) (v : Var)
         (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x))))
         (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv z)))))
       p0243 p0284
+  exact continuation p0285
+
+/-- Checked nominal proof certificate identified upstream as `g_isocutstrictsegresndv`. -/
+@[expose]
+noncomputable def gIsocutstrictsegresndv (x : Var) (y : Var) (z : Var) (v : Var)
+    (D : Class) (R : Class) (S : Class) (E : Class) (H : Class)
+    (hyp_isocutstrictsegresndv_1 : Nominal.NPrf (synWbr R (synCwe) D))
+    (hyp_isocutstrictsegresndv_2 : Nominal.NPrf (synWbr S (synCwe) E)) :
+    Nominal.NPrf
+      (.imp (synWa (synWa (synWa (synWa (.classMem (.cv y) D) (.classMem (.cv v) E))
+              (.classMem (.cv x) (synCin D
+                  (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y)))))) (synWiso H
+              (synCin R (synCxp (synCin D
+                    (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y)))) (synCin D
+                    (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y)))))) (synCin S
+                (synCxp (synCin E
+                    (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv v)))) (synCin E
+                    (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv v))))))
+              (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y))))
+              (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv v))))))
+          (.classEq (.cv z) (synCfv H (.cv x)))) (synWiso (synCres H
+            (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x)))))
+          (synCin R (synCxp
+              (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x))))
+              (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x))))))
+          (synCin S (synCxp
+              (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv z))))
+              (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv z))))))
+          (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x))))
+          (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv z)))))) :=
+  by
+  refine gIsocutstrictsegresndvStage1 x y z v D R S E H fun p0002 p0005 p0007 p0008 p0009 ↦ ?_
+  refine gIsocutstrictsegresndvStage2 x y z v D R S E H hyp_isocutstrictsegresndv_1 p0005 p0007
+      p0008 p0009 fun p0010 p0016 p0025 p0026 ↦ ?_
+  refine gIsocutstrictsegresndvStage3 x y z v D R S E H p0025 p0026 fun p0027 p0028 p0029 ↦ ?_
+  refine gIsocutstrictsegresndvStage4 x y z v D R S E H p0028 p0029 fun p0030 ↦ ?_
+  refine gIsocutstrictsegresndvStage5 x y z v D R S E H p0010 p0027 p0030 fun p0031 p0067 ↦ ?_
+  refine gIsocutstrictsegresndvStage6 x y z v D R S E H p0027 p0067 fun p0091 ↦ ?_
+  refine gIsocutstrictsegresndvStage7 x y z v D R S E H p0091 fun p0093 ↦ ?_
+  refine gIsocutstrictsegresndvStage8 x y z v D R S E H p0031 p0093 fun p0094 p0096 p0100 ↦ ?_
+  refine gIsocutstrictsegresndvStage9 x y z v D R S E H hyp_isocutstrictsegresndv_2 p0002 p0007
+      p0016 p0096 fun p0109 p0124 p0128 ↦ ?_
+  refine gIsocutstrictsegresndvStage10 x y z v D R S E H p0100 p0109 p0124 p0128 fun p0133 p0174
+      p0214 p0215 ↦ ?_
+  refine gIsocutstrictsegresndvStage11 x y z v D R S E H p0174 p0214 p0215 fun p0220 p0221 ↦ ?_
+  refine gIsocutstrictsegresndvStage12 x y z v D R S E H p0094 p0220 p0221 fun p0223 p0241 ↦ ?_
+  refine gIsocutstrictsegresndvStage13 x y z v D R S E H p0027 p0133 p0223 p0241 fun p0243
+      p0284 ↦ ?_
+  refine gIsocutstrictsegresndvStage14 x y z v D R S E H p0243 p0284 fun p0285 ↦ ?_
   exact p0285
 
 
@@ -2059,35 +2177,12 @@ open NFChoice.SemanticCore
 open NFChoice.ReplaySupport
 open NFChoice.Compiler.CompactSourceSyntax
 
-/-- Checked nominal proof certificate identified upstream as `g_wecutisocompatndv`. -/
+/-- Stage 1 of the certificate `gWecutisocompatndv`, deriving `fresh_z_ne_x` through
+`fresh_z_not_E`. -/
 @[expose]
-noncomputable def gWecutisocompatndv (x : Var) (y : Var) (v : Var) (u : Var) (D : Class)
-    (R : Class) (S : Class) (f : Var) (g : Var) (E : Class)
-    (hyp_wecutisocompatndv_1 : Nominal.NPrf (synWbr R (synCwe) D))
-    (hyp_wecutisocompatndv_2 : Nominal.NPrf (synWbr S (synCwe) E)) :
-    Nominal.NPrf
-      (.imp (synWa (synWa (synWa (synWa (.classMem (.cv x) D) (.classMem (.cv y) D))
-              (synWa (.classMem (.cv u) E) (.classMem (.cv v) E))) (.classMem (.cv x)
-              (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y))))))
-          (synWa (synWiso (.cv f) (synCin R (synCxp (synCin D
-                    (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x)))) (synCin D
-                    (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x)))))) (synCin S
-                (synCxp (synCin E
-                    (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv u)))) (synCin E
-                    (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv u))))))
-              (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x))))
-              (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv u)))))
-            (synWiso (.cv g) (synCin R (synCxp (synCin D
-                    (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y)))) (synCin D
-                    (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y)))))) (synCin S
-                (synCxp (synCin E
-                    (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv v)))) (synCin E
-                    (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv v))))))
-              (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y))))
-              (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv v)))))))
-        (.classEq (.cv f) (synCres (.cv g) (synCin D
-              (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x))))))) :=
-  by
+noncomputable def gWecutisocompatndvStage1 (x y v u : Var) (D R S : Class) (f g : Var) (E : Class)
+    {Result : Type} (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   let proofSupport : Finset Var :=
     ({ x } : Finset Var) ∪ ({ y } : Finset Var) ∪ ({ v } : Finset Var) ∪
                   ({ u } : Finset Var) ∪
@@ -2166,83 +2261,18 @@ noncomputable def gWecutisocompatndv (x : Var) (y : Var) (v : Var) (u : Var) (D 
   have fresh_z_not_E : z ∉ E.fv := by
     intro h
     exact fresh_z (Finset.mem_union_right _ (h))
-  have dv_cache_0001 : z ∉ ((synCfv (.cv g) (.cv x))).fv := by
-    exact
-      (by
-        have compact_fv_not_mem_empty : z ∉ (∅ : Finset Var) :=
-          by
-          intro hmem
-          cases hmem
-        simp only [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cfv,
-          NFChoice.Compiler.CoreFVSimp.fv_class_cv, Finset.mem_union,
-          Finset.mem_singleton, fresh_z_ne_x, fresh_z_ne_g, or_false, not_false_eq_true])
-  have dv_cache_0002 :
-    z ∉
-      ((synWa (synWa (synWa (synWa (.classMem (.cv x) D) (.classMem (.cv y) D))
-              (synWa (.classMem (.cv u) E) (.classMem (.cv v) E))) (.classMem (.cv x)
-              (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y))))))
-          (synWa (synWiso (.cv f) (synCin R (synCxp (synCin D
-                    (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x)))) (synCin D
-                    (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x)))))) (synCin S
-                (synCxp (synCin E
-                    (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv u)))) (synCin E
-                    (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv u))))))
-              (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x))))
-              (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv u)))))
-            (synWiso (.cv g) (synCin R (synCxp (synCin D
-                    (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y)))) (synCin D
-                    (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y)))))) (synCin S
-                (synCxp (synCin E
-                    (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv v)))) (synCin E
-                    (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv v))))))
-              (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y))))
-              (synCin E
-                (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv v)))))))).fv :=
-    by
-    clear dv_cache_0001
-    exact
-      (by
-        have compact_fv_not_mem_empty : z ∉ (∅ : Finset Var) :=
-          by
-          intro hmem
-          cases hmem
-        simp only [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_wa,
-          NFChoice.Compiler.CoreFVSimp.fv_wff_classMem,
-          NFChoice.Compiler.CoreFVSimp.fv_class_cv,
-          NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin,
-          NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cima,
-          NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_ccnv,
-          NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cdif,
-          NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cid,
-          NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn,
-          NFChoice.Compiler.WPPCompactSyntaxFVExplicit.fv_syn_wiso,
-          NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cxp, Finset.mem_union,
-          Finset.mem_singleton, fresh_z_ne_x, fresh_z_not_D, fresh_z_ne_y, fresh_z_ne_u,
-          fresh_z_not_E, fresh_z_ne_v, fresh_z_not_R, fresh_z_not_S, fresh_z_ne_f,
-          fresh_z_ne_g, compact_fv_not_mem_empty, or_false, not_false_eq_true])
-  have dv_cache_0003 :
-    z ∉
-      ((Wff.classEq (.cv f) (synCres (.cv g) (synCin D
-              (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x))))))).fv :=
-    by
-    clear dv_cache_0001 dv_cache_0002
-    exact
-      (by
-        have compact_fv_not_mem_empty : z ∉ (∅ : Finset Var) :=
-          by
-          intro hmem
-          cases hmem
-        simp only [NFChoice.Compiler.CoreFVSimp.fv_wff_classEq,
-          NFChoice.Compiler.CoreFVSimp.fv_class_cv,
-          NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cres,
-          NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin,
-          NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cima,
-          NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_ccnv,
-          NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cdif,
-          NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cid,
-          NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn, Finset.mem_union,
-          Finset.mem_singleton, fresh_z_ne_f, fresh_z_ne_g, fresh_z_not_D, fresh_z_not_R,
-          fresh_z_ne_x, compact_fv_not_mem_empty, or_false, not_false_eq_true])
+  exact continuation fresh_z_ne_x fresh_z_ne_y fresh_z_ne_v fresh_z_ne_u fresh_z_not_D fresh_z_not_R
+      fresh_z_not_S fresh_z_ne_f fresh_z_ne_g fresh_z_not_E
+
+/-- Stage 2 of the certificate `gWecutisocompatndv`, deriving `dv_cache_0001` through `p0043`. -/
+@[expose]
+noncomputable def gWecutisocompatndvStage2 (x y v u : Var) (D R S : Class) (f g : Var) (E : Class)
+    (hyp_wecutisocompatndv_1 : Nominal.NPrf (synWbr R (synCwe) D)) (z : Var) (fresh_z_ne_x : z ≠ x)
+    (fresh_z_ne_y : z ≠ y) (fresh_z_ne_v : z ≠ v) (fresh_z_ne_u : z ≠ u) (fresh_z_not_D : z ∉ D.fv)
+    (fresh_z_not_R : z ∉ R.fv) (fresh_z_not_S : z ∉ S.fv) (fresh_z_ne_f : z ≠ f)
+    (fresh_z_ne_g : z ≠ g) (fresh_z_not_E : z ∉ E.fv) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   let syntaxFormula0000 : Wff :=
     (synWa (synWa (.classMem (.cv x) D) (.classMem (.cv y) D))
       (synWa (.classMem (.cv u) E) (.classMem (.cv v) E)))
@@ -2283,57 +2313,81 @@ noncomputable def gWecutisocompatndv (x : Var) (y : Var) (v : Var) (u : Var) (D 
     (synCres (.cv g)
       (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x)))))
   let syntaxFormula0018 : Wff := (.classMem syntaxClass0017 (synCvv))
-  let syntaxFormula0019 : Wff :=
-    (synWa (synWa (.classMem (.cv y) D) (.classMem (.cv v) E)) syntaxFormula0001)
-  let syntaxFormula0020 : Wff := (synWa syntaxFormula0019 syntaxFormula0012)
-  let syntaxFormula0021 : Wff :=
-    (synWa syntaxFormula0020 (.classEq (.cv z) (synCfv (.cv g) (.cv x))))
-  let syntaxClass0022 : Class :=
-    (synCxp (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv z))))
-      (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv z)))))
-  let syntaxClass0023 : Class := (synCin S syntaxClass0022)
-  let syntaxFormula0024 : Wff :=
-    (synWiso syntaxClass0017 syntaxClass0004 syntaxClass0023
-      (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x))))
-      (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv z)))))
-  let syntaxFormula0025 : Wff :=
-    (synWf1o (.cv g) (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y))))
-      (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv v)))))
-  let syntaxFormula0026 : Wff :=
-    (synWf (.cv g) (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y))))
-      (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv v)))))
-  let syntaxFormula0027 : Wff := (synWa syntaxFormula0026 syntaxFormula0001)
-  let syntaxFormula0028 : Wff :=
-    (.classMem (synCfv (.cv g) (.cv x))
-      (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv v)))))
-  let syntaxFormula0029 : Wff :=
-    (.classMem (.cv z)
-      (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv v)))))
-  let syntaxFormula0030 : Wff := (synWb syntaxFormula0029 syntaxFormula0028)
-  let syntaxClass0031 : Class := (synCcom syntaxClass0017 (synCcnv (.cv f)))
-  let syntaxFormula0032 : Wff := (.classMem syntaxClass0031 (synCvv))
-  let syntaxFormula0033 : Wff :=
-    (synWiso (synCcnv (.cv f)) syntaxClass0006 syntaxClass0004
-      (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv u))))
-      (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x)))))
-  let syntaxFormula0034 : Wff := (synWa syntaxFormula0033 syntaxFormula0024)
-  let syntaxFormula0035 : Wff :=
-    (synWiso syntaxClass0031 syntaxClass0006 syntaxClass0023
-      (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv u))))
-      (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv z)))))
-  let syntaxFormula0036 : Wff :=
-    (synWa (synWa (.classMem (.cv u) E) (.classMem (.cv z) E)) syntaxFormula0032)
-  let syntaxFormula0037 : Wff := (synWa syntaxFormula0036 syntaxFormula0035)
-  let syntaxFormula0038 : Wff :=
-    (synWiso syntaxClass0017 syntaxClass0004 syntaxClass0006
-      (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x))))
-      (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv z)))))
-  let syntaxFormula0039 : Wff :=
-    (synWiso syntaxClass0017 syntaxClass0004 syntaxClass0006
-      (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x))))
-      (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv u)))))
-  let syntaxFormula0040 : Wff := (synWa syntaxFormula0007 syntaxFormula0039)
-  let syntaxFormula0041 : Wff := (.classEq (.cv f) syntaxClass0017)
+  have dv_cache_0001 : z ∉ ((synCfv (.cv g) (.cv x))).fv := by
+    exact
+      (by
+        have compact_fv_not_mem_empty : z ∉ (∅ : Finset Var) :=
+          by
+          intro hmem
+          cases hmem
+        simp only [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cfv,
+          NFChoice.Compiler.CoreFVSimp.fv_class_cv, Finset.mem_union,
+          Finset.mem_singleton, fresh_z_ne_x, fresh_z_ne_g, or_false, not_false_eq_true])
+  have dv_cache_0002 :
+    z ∉
+      ((synWa (synWa (synWa (synWa (.classMem (.cv x) D) (.classMem (.cv y) D))
+              (synWa (.classMem (.cv u) E) (.classMem (.cv v) E))) (.classMem (.cv x)
+              (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y))))))
+          (synWa (synWiso (.cv f) (synCin R (synCxp (synCin D
+                    (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x)))) (synCin D
+                    (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x)))))) (synCin S
+                (synCxp (synCin E
+                    (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv u)))) (synCin E
+                    (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv u))))))
+              (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x))))
+              (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv u)))))
+            (synWiso (.cv g) (synCin R (synCxp (synCin D
+                    (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y)))) (synCin D
+                    (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y)))))) (synCin S
+                (synCxp (synCin E
+                    (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv v)))) (synCin E
+                    (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv v))))))
+              (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y))))
+              (synCin E
+                (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv v)))))))).fv :=
+    by
+    exact
+      (by
+        have compact_fv_not_mem_empty : z ∉ (∅ : Finset Var) :=
+          by
+          intro hmem
+          cases hmem
+        simp only [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_wa,
+          NFChoice.Compiler.CoreFVSimp.fv_wff_classMem,
+          NFChoice.Compiler.CoreFVSimp.fv_class_cv,
+          NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin,
+          NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cima,
+          NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_ccnv,
+          NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cdif,
+          NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cid,
+          NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn,
+          NFChoice.Compiler.WPPCompactSyntaxFVExplicit.fv_syn_wiso,
+          NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cxp, Finset.mem_union,
+          Finset.mem_singleton, fresh_z_ne_x, fresh_z_not_D, fresh_z_ne_y, fresh_z_ne_u,
+          fresh_z_not_E, fresh_z_ne_v, fresh_z_not_R, fresh_z_not_S, fresh_z_ne_f,
+          fresh_z_ne_g, compact_fv_not_mem_empty, or_false, not_false_eq_true])
+  have dv_cache_0003 :
+    z ∉
+      ((Wff.classEq (.cv f) (synCres (.cv g) (synCin D
+              (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x))))))).fv :=
+    by
+    exact
+      (by
+        have compact_fv_not_mem_empty : z ∉ (∅ : Finset Var) :=
+          by
+          intro hmem
+          cases hmem
+        simp only [NFChoice.Compiler.CoreFVSimp.fv_wff_classEq,
+          NFChoice.Compiler.CoreFVSimp.fv_class_cv,
+          NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cres,
+          NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin,
+          NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cima,
+          NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_ccnv,
+          NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cdif,
+          NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cid,
+          NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn, Finset.mem_union,
+          Finset.mem_singleton, fresh_z_ne_f, fresh_z_ne_g, fresh_z_not_D, fresh_z_not_R,
+          fresh_z_ne_x, compact_fv_not_mem_empty, or_false, not_false_eq_true])
   have p0000 := @gFvex (.cv x) (.cv g)
   have p0001 := @gBiid syntaxFormula0014
   have p0002 :=
@@ -2389,6 +2443,95 @@ noncomputable def gWecutisocompatndv (x : Var) (y : Var) (v : Var) (u : Var) (D 
   have p0043 :=
     @gSimpr (synWa (.classMem (.cv x) D) (.classMem (.cv y) D))
       (synWa (.classMem (.cv u) E) (.classMem (.cv v) E))
+  exact continuation dv_cache_0003 p0004 p0005 p0022 p0024 p0025 p0026 p0029 p0031 p0033 p0038 p0043
+
+/-- Stage 3 of the certificate `gWecutisocompatndv`, deriving `p0044` through `p0169`. -/
+@[expose]
+noncomputable def gWecutisocompatndvStage3 (x y v u : Var) (D R S : Class) (f g : Var) (E : Class)
+    (hyp_wecutisocompatndv_1 : Nominal.NPrf (synWbr R (synCwe) D))
+    (hyp_wecutisocompatndv_2 : Nominal.NPrf (synWbr S (synCwe) E)) (z : Var) (p0005 : _) (p0022 : _)
+    (p0025 : _) (p0026 : _) (p0029 : _) (p0031 : _) (p0033 : _) (p0038 : _) (p0043 : _)
+    {Result : Type} (continuation : _ → _ → Result) :=
+  show Result from by
+  let syntaxFormula0000 : Wff :=
+    (synWa (synWa (.classMem (.cv x) D) (.classMem (.cv y) D))
+      (synWa (.classMem (.cv u) E) (.classMem (.cv v) E)))
+  let syntaxFormula0001 : Wff :=
+    (.classMem (.cv x)
+      (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y)))))
+  let syntaxFormula0002 : Wff := (synWa syntaxFormula0000 syntaxFormula0001)
+  let syntaxClass0003 : Class :=
+    (synCxp (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x))))
+      (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x)))))
+  let syntaxClass0004 : Class := (synCin R syntaxClass0003)
+  let syntaxClass0005 : Class :=
+    (synCxp (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv u))))
+      (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv u)))))
+  let syntaxClass0006 : Class := (synCin S syntaxClass0005)
+  let syntaxFormula0007 : Wff :=
+    (synWiso (.cv f) syntaxClass0004 syntaxClass0006
+      (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x))))
+      (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv u)))))
+  let syntaxClass0008 : Class :=
+    (synCxp (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y))))
+      (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y)))))
+  let syntaxClass0009 : Class := (synCin R syntaxClass0008)
+  let syntaxClass0010 : Class :=
+    (synCxp (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv v))))
+      (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv v)))))
+  let syntaxClass0011 : Class := (synCin S syntaxClass0010)
+  let syntaxFormula0012 : Wff :=
+    (synWiso (.cv g) syntaxClass0009 syntaxClass0011
+      (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y))))
+      (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv v)))))
+  let syntaxFormula0013 : Wff := (synWa syntaxFormula0007 syntaxFormula0012)
+  let syntaxFormula0014 : Wff := (synWa syntaxFormula0002 syntaxFormula0013)
+  let syntaxFormula0015 : Wff :=
+    (synWa (.classEq (.cv z) (synCfv (.cv g) (.cv x))) syntaxFormula0014)
+  let syntaxClass0017 : Class :=
+    (synCres (.cv g)
+      (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x)))))
+  let syntaxFormula0019 : Wff :=
+    (synWa (synWa (.classMem (.cv y) D) (.classMem (.cv v) E)) syntaxFormula0001)
+  let syntaxFormula0020 : Wff := (synWa syntaxFormula0019 syntaxFormula0012)
+  let syntaxFormula0021 : Wff :=
+    (synWa syntaxFormula0020 (.classEq (.cv z) (synCfv (.cv g) (.cv x))))
+  let syntaxClass0022 : Class :=
+    (synCxp (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv z))))
+      (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv z)))))
+  let syntaxClass0023 : Class := (synCin S syntaxClass0022)
+  let syntaxFormula0024 : Wff :=
+    (synWiso syntaxClass0017 syntaxClass0004 syntaxClass0023
+      (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x))))
+      (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv z)))))
+  let syntaxFormula0025 : Wff :=
+    (synWf1o (.cv g) (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y))))
+      (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv v)))))
+  let syntaxFormula0026 : Wff :=
+    (synWf (.cv g) (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y))))
+      (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv v)))))
+  let syntaxFormula0027 : Wff := (synWa syntaxFormula0026 syntaxFormula0001)
+  let syntaxFormula0028 : Wff :=
+    (.classMem (synCfv (.cv g) (.cv x))
+      (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv v)))))
+  let syntaxFormula0029 : Wff :=
+    (.classMem (.cv z)
+      (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv v)))))
+  let syntaxFormula0030 : Wff := (synWb syntaxFormula0029 syntaxFormula0028)
+  let syntaxClass0031 : Class := (synCcom syntaxClass0017 (synCcnv (.cv f)))
+  let syntaxFormula0032 : Wff := (.classMem syntaxClass0031 (synCvv))
+  let syntaxFormula0033 : Wff :=
+    (synWiso (synCcnv (.cv f)) syntaxClass0006 syntaxClass0004
+      (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv u))))
+      (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x)))))
+  let syntaxFormula0034 : Wff := (synWa syntaxFormula0033 syntaxFormula0024)
+  let syntaxFormula0035 : Wff :=
+    (synWiso syntaxClass0031 syntaxClass0006 syntaxClass0023
+      (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv u))))
+      (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv z)))))
+  let syntaxFormula0036 : Wff :=
+    (synWa (synWa (.classMem (.cv u) E) (.classMem (.cv z) E)) syntaxFormula0032)
+  let syntaxFormula0037 : Wff := (synWa syntaxFormula0036 syntaxFormula0035)
   have p0044 :=
     @gSyl syntaxFormula0014 syntaxFormula0000
       (synWa (.classMem (.cv u) E) (.classMem (.cv v) E)) p0033 p0043
@@ -2481,6 +2624,74 @@ noncomputable def gWecutisocompatndv (x : Var) (y : Var) (v : Var) (u : Var) (D 
   have p0169 :=
     @gSyl syntaxFormula0015 (.classEq (.cv u) (.cv z))
       (.classEq (synCsn (.cv u)) (synCsn (.cv z))) p0167 p0168
+  exact continuation p0064 p0169
+
+/-- Stage 4 of the certificate `gWecutisocompatndv`, deriving `p0170` through `p0401`. -/
+@[expose]
+noncomputable def gWecutisocompatndvStage4 (x y v u : Var) (D R S : Class) (f g : Var) (E : Class)
+    (hyp_wecutisocompatndv_1 : Nominal.NPrf (synWbr R (synCwe) D))
+    (hyp_wecutisocompatndv_2 : Nominal.NPrf (synWbr S (synCwe) E)) (z : Var) (dv_cache_0003 : _)
+    (p0004 : _) (p0024 : _) (p0029 : _) (p0064 : _) (p0169 : _) {Result : Type}
+    (continuation : _ → Result) :=
+  show Result from by
+  let syntaxFormula0000 : Wff :=
+    (synWa (synWa (.classMem (.cv x) D) (.classMem (.cv y) D))
+      (synWa (.classMem (.cv u) E) (.classMem (.cv v) E)))
+  let syntaxFormula0001 : Wff :=
+    (.classMem (.cv x)
+      (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y)))))
+  let syntaxFormula0002 : Wff := (synWa syntaxFormula0000 syntaxFormula0001)
+  let syntaxClass0003 : Class :=
+    (synCxp (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x))))
+      (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x)))))
+  let syntaxClass0004 : Class := (synCin R syntaxClass0003)
+  let syntaxClass0005 : Class :=
+    (synCxp (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv u))))
+      (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv u)))))
+  let syntaxClass0006 : Class := (synCin S syntaxClass0005)
+  let syntaxFormula0007 : Wff :=
+    (synWiso (.cv f) syntaxClass0004 syntaxClass0006
+      (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x))))
+      (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv u)))))
+  let syntaxClass0008 : Class :=
+    (synCxp (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y))))
+      (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y)))))
+  let syntaxClass0009 : Class := (synCin R syntaxClass0008)
+  let syntaxClass0010 : Class :=
+    (synCxp (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv v))))
+      (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv v)))))
+  let syntaxClass0011 : Class := (synCin S syntaxClass0010)
+  let syntaxFormula0012 : Wff :=
+    (synWiso (.cv g) syntaxClass0009 syntaxClass0011
+      (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y))))
+      (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv v)))))
+  let syntaxFormula0013 : Wff := (synWa syntaxFormula0007 syntaxFormula0012)
+  let syntaxFormula0014 : Wff := (synWa syntaxFormula0002 syntaxFormula0013)
+  let syntaxFormula0015 : Wff :=
+    (synWa (.classEq (.cv z) (synCfv (.cv g) (.cv x))) syntaxFormula0014)
+  let syntaxFormula0016 : Wff := (synWex z syntaxFormula0015)
+  let syntaxClass0017 : Class :=
+    (synCres (.cv g)
+      (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x)))))
+  let syntaxFormula0018 : Wff := (.classMem syntaxClass0017 (synCvv))
+  let syntaxClass0022 : Class :=
+    (synCxp (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv z))))
+      (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv z)))))
+  let syntaxClass0023 : Class := (synCin S syntaxClass0022)
+  let syntaxFormula0024 : Wff :=
+    (synWiso syntaxClass0017 syntaxClass0004 syntaxClass0023
+      (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x))))
+      (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv z)))))
+  let syntaxFormula0038 : Wff :=
+    (synWiso syntaxClass0017 syntaxClass0004 syntaxClass0006
+      (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x))))
+      (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv z)))))
+  let syntaxFormula0039 : Wff :=
+    (synWiso syntaxClass0017 syntaxClass0004 syntaxClass0006
+      (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x))))
+      (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv u)))))
+  let syntaxFormula0040 : Wff := (synWa syntaxFormula0007 syntaxFormula0039)
+  let syntaxFormula0041 : Wff := (.classEq (.cv f) syntaxClass0017)
   have p0170 :=
     @gImaeq2d syntaxFormula0015 (synCsn (.cv u)) (synCsn (.cv z))
       (synCcnv (synCdif S (synCid))) p0169
@@ -2533,6 +2744,59 @@ noncomputable def gWecutisocompatndv (x : Var) (y : Var) (v : Var) (u : Var) (D 
       syntaxFormula0041 p0397 p0398
   have p0400 := @gExlimiv syntaxFormula0015 syntaxFormula0041 z dv_cache_0003 p0399
   have p0401 := @gSyl syntaxFormula0014 syntaxFormula0016 syntaxFormula0041 p0004 p0400
+  exact continuation p0401
+
+/-- Checked nominal proof certificate identified upstream as `g_wecutisocompatndv`. -/
+@[expose]
+noncomputable def gWecutisocompatndv (x : Var) (y : Var) (v : Var) (u : Var) (D : Class)
+    (R : Class) (S : Class) (f : Var) (g : Var) (E : Class)
+    (hyp_wecutisocompatndv_1 : Nominal.NPrf (synWbr R (synCwe) D))
+    (hyp_wecutisocompatndv_2 : Nominal.NPrf (synWbr S (synCwe) E)) :
+    Nominal.NPrf
+      (.imp (synWa (synWa (synWa (synWa (.classMem (.cv x) D) (.classMem (.cv y) D))
+              (synWa (.classMem (.cv u) E) (.classMem (.cv v) E))) (.classMem (.cv x)
+              (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y))))))
+          (synWa (synWiso (.cv f) (synCin R (synCxp (synCin D
+                    (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x)))) (synCin D
+                    (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x)))))) (synCin S
+                (synCxp (synCin E
+                    (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv u)))) (synCin E
+                    (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv u))))))
+              (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x))))
+              (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv u)))))
+            (synWiso (.cv g) (synCin R (synCxp (synCin D
+                    (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y)))) (synCin D
+                    (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y)))))) (synCin S
+                (synCxp (synCin E
+                    (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv v)))) (synCin E
+                    (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv v))))))
+              (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv y))))
+              (synCin E (synCima (synCcnv (synCdif S (synCid))) (synCsn (.cv v)))))))
+        (.classEq (.cv f) (synCres (.cv g) (synCin D
+              (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x))))))) :=
+  by
+  let proofSupport : Finset Var :=
+    ({ x } : Finset Var) ∪ ({ y } : Finset Var) ∪ ({ v } : Finset Var) ∪
+                  ({ u } : Finset Var) ∪
+                D.fv ∪
+              R.fv ∪
+            S.fv ∪
+          ({ f } : Finset Var) ∪
+        ({ g } : Finset Var) ∪
+      E.fv
+  let z : Var := freshVar proofSupport 0
+  refine gWecutisocompatndvStage1 x y v u D R S f g E fun fresh_z_ne_x fresh_z_ne_y fresh_z_ne_v
+      fresh_z_ne_u fresh_z_not_D fresh_z_not_R fresh_z_not_S fresh_z_ne_f fresh_z_ne_g
+      fresh_z_not_E ↦ ?_
+  refine gWecutisocompatndvStage2 x y v u D R S f g E hyp_wecutisocompatndv_1 z fresh_z_ne_x
+      fresh_z_ne_y fresh_z_ne_v fresh_z_ne_u fresh_z_not_D fresh_z_not_R fresh_z_not_S fresh_z_ne_f
+      fresh_z_ne_g fresh_z_not_E fun dv_cache_0003 p0004 p0005 p0022 p0024 p0025 p0026 p0029 p0031
+      p0033 p0038 p0043 ↦ ?_
+  refine gWecutisocompatndvStage3 x y v u D R S f g E hyp_wecutisocompatndv_1
+      hyp_wecutisocompatndv_2 z p0005 p0022 p0025 p0026 p0029 p0031 p0033 p0038 p0043 fun p0064
+      p0169 ↦ ?_
+  refine gWecutisocompatndvStage4 x y v u D R S f g E hyp_wecutisocompatndv_1
+      hyp_wecutisocompatndv_2 z dv_cache_0003 p0004 p0024 p0029 p0064 p0169 fun p0401 ↦ ?_
   exact p0401
 
 
