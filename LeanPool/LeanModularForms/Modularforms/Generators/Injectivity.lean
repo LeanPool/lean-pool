@@ -90,7 +90,7 @@ private lemma evalE₄E₆_component_eq (p : MvPolynomial (Fin 2) ℂ) (n : ℕ)
   intro heq
   have : Finsupp.weight E₄E₆Weight d = n := by have := weight_fin2_cast d; omega
   exfalso; exact (MvPolynomial.mem_support_iff.mp hd) (by
-    simp only [q, MvPolynomial.coeff_sub]
+    simp only [q, AddMonoidAlgebra.coeff_sub_apply]
     rw [MvPolynomial.coeff_weightedHomogeneousComponent, ite_eq_left this, sub_self])
 
 private lemma no_wt_monomial_of_odd {n : ℕ} (hn : Odd n) (d : Fin 2 →₀ ℕ) :
@@ -153,7 +153,7 @@ private lemma Delta_poly_isWeightedHomogeneous :
   unfold DeltaPoly
   simp only [MvPolynomial.smul_eq_C_mul]
   intro d hd
-  simp only [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_sub] at hd
+  simp only [MvPolynomial.coeff_C_mul, AddMonoidAlgebra.coeff_sub_apply] at hd
   by_cases hd3 : (MvPolynomial.X (0 : Fin 2) ^ 3 : MvPolynomial (Fin 2) ℂ).coeff d ≠ 0
   · exact ((MvPolynomial.isWeightedHomogeneous_X ℂ E₄E₆Weight (0 : Fin 2)).pow 3) hd3
   · push Not at hd3
@@ -272,9 +272,9 @@ private lemma mvpoly_support_after_reduction {σ R : Type*} [CommRing R] [Decida
     let delta := MvPolynomial.monomial d c - MvPolynomial.monomial d' c
     d ∉ (p - delta).support ∧ (p - delta).support ⊆ p.support.erase d ∪ {d'} := by
   have hcoeff_d : (p - (MvPolynomial.monomial d c - MvPolynomial.monomial d' c)).coeff d = 0 := by
-    rw [MvPolynomial.coeff_sub, MvPolynomial.coeff_sub,
+    rw [AddMonoidAlgebra.coeff_sub_apply, AddMonoidAlgebra.coeff_sub_apply,
       MvPolynomial.coeff_monomial, MvPolynomial.coeff_monomial,
-      ite_eq_left rfl, ite_eq_right hdd'.symm, sub_zero, hc, sub_self]
+      ite_eq_left rfl, ite_eq_right hdd', sub_zero, hc, sub_self]
   have hd_not : d ∉ (p - (MvPolynomial.monomial d c -
       MvPolynomial.monomial d' c)).support :=
     MvPolynomial.notMem_support_iff.mpr hcoeff_d

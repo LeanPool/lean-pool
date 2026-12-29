@@ -254,7 +254,7 @@ theorem T_elem_mem_closure_ppow (a : Fin n → ℕ) (ha_pos : ∀ i, 0 < a i) (h
           rw [Finsupp.mem_support_iff] at hp_in
           apply hp_in
           rw [Nat.factorization_prod (fun i _ => (removePrime_pos n p a ha_pos i).ne'),
-            Finset.sum_apply']
+            _root_.sum_apply]
           apply Finset.sum_eq_zero
           intro i _
           simp only [removePrime]
