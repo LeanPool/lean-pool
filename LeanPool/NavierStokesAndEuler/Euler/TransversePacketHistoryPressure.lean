@@ -71,7 +71,7 @@ theorem residualPath_average_zero (t : Icc (0 : ℝ) D.T) :
     average (V := ℝ) P (B.residualPath G t) = 0 := by
   have hf : average (V := Space) P (forcingPath G t) = 0 := G.mean_zero t
   simp only [residualPath, sourceResidual, normalResidualPath, fullMultiplierMap_apply,
-    ContinuousMap.sub_apply, ContinuousMap.smul_apply, average_fullOperator, map_sub, map_smul,
+    sub_apply, smul_apply, average_fullOperator, map_sub, map_smul,
     hf, B.velocityPath_mean_zero G t, map_zero, smul_zero, sub_self]
 
 theorem normalResidual_continuous (t : Icc (0 : ℝ) D.T) : Continuous (B.normalResidual G t) := by
@@ -106,7 +106,7 @@ theorem normalResidual_smooth (t : Icc (0 : ℝ) D.T) (x : LiftDomain P) :
 theorem residualPath_ae (t : Icc (0 : ℝ) D.T) :
     B.residualPath G t =ᵐ[liftMeasure P] B.normalResidual G t := by
   simp only [residualPath, sourceResidual, normalResidualPath, fullMultiplierMap_apply,
-    ContinuousMap.sub_apply, ContinuousMap.smul_apply, fullOperatorMap_apply]
+    sub_apply, smul_apply, fullOperatorMap_apply]
   refine (EulerLpOperatorField.full_ae (E := Space) (F := ℝ) _ _ _).trans ?_
   let w := EulerLpOperatorField.full (liftMeasure P)
     (fieldLift (W := Space →L[ℝ] Space) P (D.M.field t)) (B.velocityPath G t)

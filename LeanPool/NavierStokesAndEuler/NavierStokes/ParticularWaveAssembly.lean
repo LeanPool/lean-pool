@@ -47,14 +47,13 @@ theorem pair_apply {D : Type} (j m : ℤ) (a : D → ℂ) (x : D) :
   change Finsupp.single j (fun x => a x / 2) m x +
     conj (Finsupp.single j (fun x => a x / 2) (-m) x) = _
   by_cases hm : j = m <;> by_cases hn : j = -m
-  · simp only [Finsupp.single_apply, ite_eq_left hm, ite_eq_left hn, ite_eq_left hm.symm,
-      ite_eq_left hn.symm]
-  · simp only [Finsupp.single_apply, ite_eq_left hm, ite_eq_right hn, ite_eq_left hm.symm,
-      ite_eq_right (Ne.symm hn), Pi.zero_apply]
-  · simp only [Finsupp.single_apply, ite_eq_right hm, ite_eq_left hn, ite_eq_right (Ne.symm hm),
-      ite_eq_left hn.symm, Pi.zero_apply]
-  · simp only [Finsupp.single_apply, ite_eq_right hm, ite_eq_right hn, ite_eq_right (Ne.symm hm),
-      ite_eq_right (Ne.symm hn), Pi.zero_apply]
+  · simp only [Finsupp.single_apply, ite_eq_left hm.symm, ite_eq_left hn.symm]
+  · simp only [Finsupp.single_apply, ite_eq_left hm.symm, ite_eq_right (Ne.symm hn),
+      Pi.zero_apply]
+  · simp only [Finsupp.single_apply, ite_eq_right (Ne.symm hm), ite_eq_left hn.symm,
+      Pi.zero_apply]
+  · simp only [Finsupp.single_apply, ite_eq_right (Ne.symm hm), ite_eq_right (Ne.symm hn),
+      Pi.zero_apply]
 
 /-- Pairing each signed Fourier source introduces no extra factor of two.
 Every coefficient is recovered exactly, including the absent mean. -/
@@ -66,7 +65,7 @@ theorem signed_pairs_reconstruct {D : Type} (c : Coefficients D) (N : ℕ)
   have he : (∑ j ∈ modes N, conjugatePair j (c j)) m x =
       (if m ∈ modes N then c m x / 2 else 0) +
         conj (if -m ∈ modes N then c (-m) x / 2 else 0) := by
-    rw [AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply, Finset.sum_apply]
+    rw [AddMonoidAlgebra.coeff_sum, sum_apply, Finset.sum_apply]
     simp only [pair_apply, Finset.sum_add_distrib]
     congr 1
     · simp only [Finset.sum_ite_eq, mem_modes, ne_eq]
@@ -291,13 +290,13 @@ theorem assembledBlock_zero {D : Type} (N : ℕ) (k : ℕ → ℝ) (Φ : ℕ →
   constructor
   · intro n i
     change (∑ j ∈ modes N, (modeBlock j k Φ kp (v j) (p j)).velocity n i) 0 = 0
-    rw [AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
+    rw [AddMonoidAlgebra.coeff_sum, sum_apply]
     apply Finset.sum_eq_zero
     intro j hj
     exact (modeBlock_zero ((mem_modes N j).mp hj).1 k Φ kp (v j) (p j)).1 n i
   · intro n
     change (∑ j ∈ modes N, (modeBlock j k Φ kp (v j) (p j)).pressure n) 0 = 0
-    rw [AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
+    rw [AddMonoidAlgebra.coeff_sum, sum_apply]
     apply Finset.sum_eq_zero
     intro j hj
     exact (modeBlock_zero ((mem_modes N j).mp hj).1 k Φ kp (v j) (p j)).2 n
@@ -322,7 +321,7 @@ theorem assembledBlock_classes {D : Type} [NormedAddCommGroup D] [NormedSpace �
         (fun n x => ∑ j ∈ modes N, (modeBlock j k Φ kp (v j) (p j)).velocity n i m x) := by
       funext n x
       change (∑ j ∈ modes N, (modeBlock j k Φ kp (v j) (p j)).velocity n i) m x = _
-      rw [AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply, Finset.sum_apply]
+      rw [AddMonoidAlgebra.coeff_sum, sum_apply, Finset.sum_apply]
     change WaveClass s W α (fun n x => (assembledBlock N k Φ kp v p).velocity n i m x)
     rw [he]
     exact hh
@@ -334,7 +333,7 @@ theorem assembledBlock_classes {D : Type} [NormedAddCommGroup D] [NormedSpace �
         (fun n x => ∑ j ∈ modes N, (modeBlock j k Φ kp (v j) (p j)).pressure n m x) := by
       funext n x
       change (∑ j ∈ modes N, (modeBlock j k Φ kp (v j) (p j)).pressure n) m x = _
-      rw [AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply, Finset.sum_apply]
+      rw [AddMonoidAlgebra.coeff_sum, sum_apply, Finset.sum_apply]
     change WaveClass s W γ (fun n x => (assembledBlock N k Φ kp v p).pressure n m x)
     rw [he]
     exact hh
@@ -2052,7 +2051,7 @@ theorem gaussian_classes (β : ℝ) (i : Fin 3) (m : ℤ) :
   intro n x hx
   change _ = (∑ j ∈ modes N, ErrorHarmonics.conjugatePair j
     (fun x => D.gaussianFamily C j n (angleShuffle (P := P) (x,0)) i)) m x
-  rw [AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply, Finset.sum_apply]
+  rw [AddMonoidAlgebra.coeff_sum, sum_apply, Finset.sum_apply]
 
 theorem cancellation_sum
     (hN : (HarmonicResidual.residualBlock D.context D.state D.carrierBlock D.gaussianInput

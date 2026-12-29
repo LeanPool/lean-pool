@@ -1508,12 +1508,12 @@ theorem piece_geometry (U : LocalSignedRequest.SlowRegion (2 * h)) (B n : ℕ) :
     rfl
   · intro x hx
     rw [chart_radial_aux_derivative B n hx.1.ne' _ rfl]
-    simp only [fderiv_fun_const, Pi.zero_apply, zero_apply]
+    simp only [fderiv_fun_const, zero_apply]
   · intro x hx
     rw [chart_radial_aux_derivative B n hx.1.ne' _ rfl]
-    simp only [fderiv_fun_const, Pi.zero_apply, zero_apply]
+    simp only [fderiv_fun_const, zero_apply]
   · intro x hx
-    simp only [fderiv_fun_const, Pi.zero_apply, zero_apply]
+    simp only [fderiv_fun_const, zero_apply]
 
 
 theorem chart_normal_absolute (U : LocalSignedRequest.SlowRegion (2 * h))

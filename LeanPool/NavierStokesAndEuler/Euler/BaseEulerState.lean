@@ -135,7 +135,7 @@ def coefficient (A : Space →L[ℝ] Space) : SmoothCoefficient P where
   secondBound := 0
   norm_second _ y := by
     change ‖fderiv ℝ (fderiv ℝ (fun _ : LiftTangent => A)) y‖ ≤ 0
-    simp only [fderiv_fun_const,fderiv_zero,Pi.zero_apply,norm_zero,le_refl]
+    simp only [fderiv_fun_const,norm_zero,le_refl]
 
 /-- Jet used in constant correction data. -/
 def jet (A : Space →L[ℝ] Space) :
@@ -144,7 +144,7 @@ def jet (A : Space →L[ℝ] Space) :
   | q+1 => .succ (fun _ => coefficient P 0) (fun _ => jet 0 q)
       (fun i _ => by
         change (0 : Space →L[ℝ] Space)=(fderiv ℝ (fun _ : LiftTangent => A) 0) (standardDirection i)
-        simp only [fderiv_fun_const, Pi.zero_apply, zero_apply])
+        simp only [fderiv_fun_const, zero_apply])
 
 omit [Fact (0 < P)] in
 theorem jet_boundLevel (A : Space →L[ℝ] Space) (q r : ℕ) :
@@ -249,7 +249,7 @@ def metricBudget {T : ℝ} (hT : 0 ≤ T) (F R : FieldTower P T) :
   time_nonneg := le_rfl
   bound_le _ := by simp only [coefficient,coe_nnNorm]; exact norm_id_le
   first_le _ := le_rfl
-  time_le _ := by simp only [ContinuousMap.zero_apply,norm_zero,le_refl]
+  time_le _ := by simp only [zero_apply,norm_zero,le_refl]
 
 /-- Pressure bound, given by `9^729`. -/
 def pressureBound : ℝ := 9^729
@@ -462,7 +462,7 @@ def scale (C R E : ℝ) (hC : 0 ≤ C) (hR : 0 ≤ R) (hE : 0 < E) : Scale P C R
 /-- Radius as an element of `C(Icc (0 : ℝ) 1,ℝ)`. -/
 def Scale.radius {C R E : ℝ} (S : Scale P C R E) : C(Icc (0 : ℝ) 1,ℝ) :=
   ⟨fun t => initialRadius R-2*growth P*(8*S.value*C+S.value)*t.val,
-    continuous_const.sub (continuous_const.mul continuous_subtype_val)⟩
+    continuous_const.sub (continuous_const.mul continuous_subtypeVal)⟩
 
 theorem Scale.radius_bounds {C R E : ℝ} (S : Scale P C R E) (hC : 0 ≤ C)
     (t : Icc (0 : ℝ) 1) :
@@ -1149,7 +1149,7 @@ theorem spatial_derivative (ε : ℝ) (u : ℝ × E → E) (t : ℝ) (x : E)
 /-- Time map, bundling `toFun`, `continuous_toFun`. -/
 def timeMap (ε : ℝ) (hε : 0 < ε) : C(Icc (0 : ℝ) ε,Icc (0 : ℝ) 1) where
   toFun t := ⟨t/ε,div_nonneg t.property.1 hε.le,(div_le_one hε).mpr t.property.2⟩
-  continuous_toFun := (continuous_subtype_val.div_const ε).subtype_mk _
+  continuous_toFun := (continuous_subtypeVal.div_const ε).subtype_mk _
 
 theorem timeMap_initial (ε : ℝ) (hε : 0 < ε) :
     timeMap ε hε ⟨0,le_rfl,hε.le⟩=⟨0,le_rfl,by norm_num⟩ := by
@@ -2156,7 +2156,7 @@ def particleInverse (ell : ℝ) (hell : 0 < ell) (hell1 : ell ≤ 1) :
     exact (flowData I.T I.T_pos.le I.field).forward_backward t x
   continuous := by
     have hc : Continuous (fun q : Icc (0 : ℝ) I.T × Space => ((q.1 : ℝ),q.2)) :=
-      (continuous_subtype_val.comp continuous_fst).prodMk continuous_snd
+      (continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd
     exact (flowData I.T I.T_pos.le I.field).backward_joint_continuous.comp hc
 
 theorem parent_velocity (ell : ℝ) (hell : 0 < ell) (hell1 : ell ≤ 1)
@@ -2964,7 +2964,7 @@ def baseEvolution : Evolution (baseParent P u C R hC hR hu hdiv ell hell hell1) 
   force_continuous := by
     have hc : Continuous (fun q : Icc (0 : ℝ) (baseTime P C R hC hR) × Space =>
         ((q.1 : ℝ),q.2)) :=
-      (continuous_subtype_val.comp continuous_fst).prodMk continuous_snd
+      (continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd
     exact (localForce_joint_continuous P u C R hC hR hu hdiv).comp hc
   velocity_match := baseParent_velocity_match P u C R hC hR hu hdiv ell hell hell1
   velocity_differentiable t ht x := localVelocity_differentiableAt P u C R hC hR hu hdiv t

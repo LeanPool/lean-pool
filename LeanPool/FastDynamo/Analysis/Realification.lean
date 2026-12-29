@@ -445,8 +445,8 @@ def productConjH2Ambient :
 def productConjH2 : ProductC3H2 →L[ℝ] ProductC3H2 :=
   productConjH2LinearMap.mkContinuous ‖productConjH2Ambient‖ (by
     intro B
-    change ‖productConjH2Ambient B.1‖ ≤ ‖productConjH2Ambient‖ * ‖B‖
-    exact productConjH2Ambient.le_opNorm B.1)
+    change ‖productConjH2Ambient B.val‖ ≤ ‖productConjH2Ambient‖ * ‖B‖
+    exact productConjH2Ambient.le_opNorm B.val)
 
 /-- Conjugation on the `H²` graph is compatible with the graph embedding: the physical field of
 `conj B` is the conjugate of the physical field of `B`. -/

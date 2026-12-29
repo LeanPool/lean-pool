@@ -341,7 +341,7 @@ theorem exists_horizontalFormDomain_of_weakEquation
     (N : ℝ) (w : WholePlaneC3LInf) (b : WholePlaneC2H1) (lam : ℂ)
     (h : HorizontalModeWeakEquation N w b lam) :
     ∃ u : HorizontalFormDomain N w,
-      u.1.1 = b ∧
+      u.val.1 = b ∧
         (horizontalFormOperator N w).op u = lam • wholePlaneH1Embedding C2 b := by
   apply (horizontalFormOperator_exists_iff N w b (lam • wholePlaneH1Embedding C2 b)).2
   intro phi
@@ -354,7 +354,7 @@ theorem isEigenpair_of_weakEquation
     (hne : wholePlaneH1Embedding C2 b ≠ 0)
     (h : HorizontalModeWeakEquation N w b lam) :
     ∃ u : HorizontalFormDomain N w,
-      u.1.1 = b ∧ (horizontalFormOperator N w).IsEigenpair lam u := by
+      u.val.1 = b ∧ (horizontalFormOperator N w).IsEigenpair lam u := by
   obtain ⟨u, hu, hop⟩ := exists_horizontalFormDomain_of_weakEquation N w b lam h
   have hemb : (horizontalFormOperator N w).embedding u = wholePlaneH1Embedding C2 b :=
     (horizontalFormOperator_embedding_apply N w u).trans
@@ -413,7 +413,7 @@ def HorizontalModeWeakIdentity (hd : CertifiedInterfaceData N Omega kappa) : Pro
 theorem horizontalMode_isEigenpair (hd : CertifiedInterfaceData N Omega kappa)
     (hweak : HorizontalModeWeakIdentity hd) :
     ∃ u : HorizontalFormDomain N (horizontalModeVelocity N Omega),
-      u.1.1 = horizontalMode hd ∧
+      u.val.1 = horizontalMode hd ∧
         (horizontalFormOperator N (horizontalModeVelocity N Omega)).IsEigenpair
           (ponomarenkoLocalEigenvalue N kappa) u :=
   isEigenpair_of_weakEquation N (horizontalModeVelocity N Omega) (horizontalMode hd)

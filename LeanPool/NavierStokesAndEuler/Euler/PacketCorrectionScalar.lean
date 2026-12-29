@@ -90,7 +90,7 @@ theorem radius_decay (C T D ρ0 k X : ℝ) (hk : 0 < k)
   nlinarith only [hf,he]
 
 /-- Radius, given by `⟨fun t => ρ0-2*C*(D/k+delta X)*t.val, continuous_const.sub
-(continuous_const.mul continuous_subtype_val)⟩`. -/
+(continuous_const.mul continuous_subtypeVal)⟩`. -/
 def radius (T C D ρ0 k X : ℝ) : C(Icc (0 : ℝ) T,ℝ) :=
   ⟨fun t => ρ0-2*C*(D/k+delta X)*t.val,
     continuous_const.sub (continuous_const.mul continuous_subtypeVal)⟩

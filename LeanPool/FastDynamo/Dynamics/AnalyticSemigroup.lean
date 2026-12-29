@@ -114,7 +114,7 @@ theorem isPreconnected_openSector {δ : ℝ} (hδ : δ ≤ Real.pi) :
       have harg : Complex.arg (Complex.exp (θ * Complex.I)) = θ := by
         rw [Complex.exp_mul_I]
         exact Complex.arg_cos_add_sin_mul_I hθ
-      rw [Complex.arg_real_mul _ hr, harg, abs_lt]
+      rw [Complex.arg_ofReal_mul hr _, harg, abs_lt]
       exact ⟨h1, h2⟩
   rw [heq]
   refine (isPreconnected_Ioi.prod isPreconnected_Ioo).image _ ?_
@@ -180,7 +180,7 @@ theorem IsAnalyticSemigroup.restrict {X : Type u}
   have : CompleteSpace W := hW.completeSpace_coe
   have hπ : δ ≤ Real.pi := hδ.trans (by linarith [Real.pi_pos])
   have hmem : ∀ z ∈ openSector δ, ∀ x : W, T.toFun z x ∈ W := fun z hz x ↦
-    T.apply_mem hδ0 hπ W hW hinv hz x.2
+    T.apply_mem hδ0 hπ W hW hinv hz x.property
   have hproj : ∀ z ∈ openSector δ, ∀ x : W,
       ((W.orthogonalProjectionOnto (T.toFun z x) : W) : X) = T.toFun z x := fun z hz x ↦ by
     rw [← Submodule.starProjection_apply,
@@ -192,7 +192,7 @@ theorem IsAnalyticSemigroup.restrict {X : Type u}
     simp only [ContinuousLinearMap.comp_apply, Submodule.subtypeL_apply, T.toFun_ofReal,
       StronglyContinuousSemigroup.restrict_apply]
     rw [← Submodule.starProjection_apply,
-      Submodule.starProjection_eq_self_iff.mpr (hinv t x x.2)]
+      Submodule.starProjection_eq_self_iff.mpr (hinv t x x.property)]
   · intro z hz w hw
     ext x
     simp only [ContinuousLinearMap.comp_apply, Submodule.subtypeL_apply, T.toFun_add z hz w hw]

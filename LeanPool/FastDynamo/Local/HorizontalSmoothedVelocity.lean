@@ -73,7 +73,7 @@ theorem horizontalSmoothedVelocityLInf_coe_ae (Omega U : ℝ)
     (h : PonomarenkoSmoothingWidth) :
     (horizontalSmoothedVelocityLInf Omega U h : WholePlane → C3) =ᵐ[volume]
       fun y => parameterizedSmoothedVelocity h Omega U y :=
-  SchwartzMap.coeFn_toLp _ _ _
+  SchwartzMap.coeFn_toLp _ (by norm_num) _
 
 /-- The smoothed velocity is the scalar cutoff times the interior screw value
 `(-Ω y₂, Ω y₁, U)`. -/
@@ -103,7 +103,7 @@ theorem parameterizedSmoothedVelocity_eq_jump_of_norm_le (Omega U : ℝ)
   rw [parameterizedSmoothedVelocity_eq_cutoff_smul,
     parameterizedRadialCutoff_one_of_norm_le h hy]
   simp only [Complex.ofReal_one, one_smul]
-  exact (horizontalJumpVelocity_of_norm_le Omega U (hy.trans (by linarith [h.2.1]))).symm
+  exact (horizontalJumpVelocity_of_norm_le Omega U (hy.trans (by linarith [h.property.1]))).symm
 
 /-- Outside the ball of radius `1 + h` the smoothed velocity and the jump flow both vanish. -/
 theorem parameterizedSmoothedVelocity_eq_jump_of_radius_le_norm (Omega U : ℝ)
@@ -112,7 +112,7 @@ theorem parameterizedSmoothedVelocity_eq_jump_of_radius_le_norm (Omega U : ℝ)
   rw [parameterizedSmoothedVelocity_eq_cutoff_smul,
     parameterizedRadialCutoff_zero_of_radius_le_norm h hy]
   simp only [Complex.ofReal_zero, zero_smul]
-  exact (horizontalJumpVelocity_of_one_lt_norm Omega U (by linarith [h.2.1])).symm
+  exact (horizontalJumpVelocity_of_one_lt_norm Omega U (by linarith [h.property.1])).symm
 
 /-- Off the open transition annulus `1 - h < ‖y‖ < 1 + h` the two velocities agree, so the
 whole smoothing error lives in that annulus (proof of `prop:local-seed`). -/
@@ -270,7 +270,7 @@ theorem eLpNorm_four_parameterizedSmoothedVelocity_sub_jump_le (Omega U : ℝ)
   · apply hbound
     have hyouter : ‖y‖ ≤ 1 + (h : ℝ) := by
       simpa [ponomarenkoSmoothingClosedAnnulus, mem_closedBall, dist_zero_right] using hy.1
-    linarith [h.2.2]
+    linarith [h.property.2]
   · norm_num
 
 /-- The pointwise smoothing error belongs to `L⁴(ℝ²;ℂ³)`. -/
@@ -280,7 +280,7 @@ theorem parameterizedSmoothedVelocity_sub_jump_memLp_four (Omega U : ℝ)
       parameterizedSmoothedVelocity h Omega U y - horizontalJumpVelocity Omega U y)
       (4 : ℝ≥0∞) volume := by
   obtain ⟨C, hC, hbound⟩ := exists_nonneg_horizontalJumpInteriorVelocity_bound_two Omega U
-  rw [memLp_iff]
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
   refine (eLpNorm_four_parameterizedSmoothedVelocity_sub_jump_le Omega U h hC
     hbound).trans_lt ?_
   finiteness
@@ -339,7 +339,7 @@ theorem exists_norm_horizontalSmoothingErrorL4_le (Omega U : ℝ) :
   obtain ⟨C, hC, hbound⟩ := exists_nonneg_horizontalJumpInteriorVelocity_bound_two Omega U
   refine ⟨2 * C * (4 * Real.pi) ^ (1 / 4 : ℝ), by positivity, fun h => ?_⟩
   refine (norm_horizontalSmoothingErrorL4_le Omega U h hC hbound).trans_eq ?_
-  have hh : (0 : ℝ) ≤ (h : ℝ) := h.2.1.le
+  have hh : (0 : ℝ) ≤ (h : ℝ) := h.property.1.le
   have hpi : (0 : ℝ) ≤ 4 * Real.pi := by positivity
   have hrw : (ENNReal.ofReal (4 * Real.pi * (h : ℝ)) ^ (1 / 4 : ℝ)).toReal =
       (4 * Real.pi * (h : ℝ)) ^ (1 / 4 : ℝ) := by

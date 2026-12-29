@@ -52,14 +52,14 @@ omit [CompleteSpace U] [CompleteSpace E] in
 /-- Affine velocity as an element of `C(Icc (0 : ℝ) T,E)`. -/
 def affineVelocity (Y : U) : C(Icc (0 : ℝ) T,E) :=
   ⟨fun t => Q₁ t ((t : ℝ) • (T⁻¹ • Y))+Q t (T⁻¹ • Y),
-    (Q₁.continuous.clm_apply (continuous_subtype_val.smul continuous_const)).add
+    (Q₁.continuous.clm_apply (continuous_subtypeVal.smul continuous_const)).add
       (Q.continuous.clm_apply continuous_const)⟩
 
 omit [CompleteSpace U] [CompleteSpace E] in
 /-- Affine acceleration as an element of `C(Icc (0 : ℝ) T,E)`. -/
 def affineAcceleration (Y : U) : C(Icc (0 : ℝ) T,E) :=
   ⟨fun t => Q₂ t ((t : ℝ) • (T⁻¹ • Y))+(2 : ℝ) • Q₁ t (T⁻¹ • Y),
-    (Q₂.continuous.clm_apply (continuous_subtype_val.smul continuous_const)).add
+    (Q₂.continuous.clm_apply (continuous_subtypeVal.smul continuous_const)).add
       ((Q₁.continuous.clm_apply continuous_const).const_smul (2 : ℝ))⟩
 
 omit [CompleteSpace U] [CompleteSpace E] in
@@ -231,7 +231,7 @@ theorem endpointDisplacement_eq_affine_sub (Y : CylinderL2 P U) (t : Icc (0 : �
     (initialPrimitive_eq_terminal_sub T D.time_pos.le _ t).trans
       ((congrArg (_ - ·) hz).trans (sub_zero _))
   change initialPrimitive T D.time_pos.le (D.endpointSlope P Y) t = _
-  simp only [D.endpointSlope_eq_const_sub P Y,ContinuousLinearMap.map_sub,ContinuousMap.sub_apply,
+  simp only [D.endpointSlope_eq_const_sub P Y,ContinuousLinearMap.map_sub,sub_apply,
     initialPrimitive_constantFieldOperator,hv]
 
 /-- Equality in continuous time follows from the true displacement
@@ -301,7 +301,7 @@ theorem endpointDerivative_eq_forced (Y : CylinderL2 P U) :
       (D.velocityPath P (pathLp T D.time_pos.le (D.endpointForcing P Y)) t) +
         D.frame P t (D.accelerationPath P (D.endpointForcing P Y) t))
   simp only [D.endpointCoordinate_eq_const_sub P Y t,D.endpointAcceleration_eq_forced P Y,
-    ContinuousMap.neg_apply,map_sub,map_neg]
+    neg_apply,map_sub,map_neg]
   abel
 
 end EulerCylinderDirichlet.Coefficients

@@ -328,9 +328,9 @@ theorem forward_joint_contDiffAt_two
     exact forward_joint_hasFDerivAt T hT A p.1 hp p.2
 
 omit [FiniteDimensional ℝ E] in
-/-- Time lift equiv, constructed using `ContinuousLinearEquiv.equivOfInverse`. -/
+/-- Time lift equiv, constructed using `ContinuousLinearEquiv.ofContinuousLinearMap`. -/
 def timeLiftEquiv (J : E ≃L[ℝ] E) (v : E) : (ℝ × E) ≃L[ℝ] (ℝ × E) :=
-  ContinuousLinearEquiv.equivOfInverse
+  ContinuousLinearEquiv.ofContinuousLinearMap
     ((ContinuousLinearMap.fst ℝ ℝ E).prod
       (((ContinuousLinearMap.toSpanSingleton ℝ v).comp (ContinuousLinearMap.fst ℝ ℝ E)) +
         J.toContinuousLinearMap.comp (ContinuousLinearMap.snd ℝ ℝ E)))
@@ -339,17 +339,19 @@ def timeLiftEquiv (J : E ≃L[ℝ] E) (v : E) : (ℝ × E) ≃L[ℝ] (ℝ × E) 
         ((ContinuousLinearMap.snd ℝ ℝ E) -
           (ContinuousLinearMap.toSpanSingleton ℝ v).comp (ContinuousLinearMap.fst ℝ ℝ E))))
     (by
-      intro p
+      refine ContinuousLinearMap.ext fun p => ?_
       simp only [ContinuousLinearMap.prod_apply, ContinuousLinearMap.coe_fst',
         ContinuousLinearMap.coe_snd', ContinuousLinearMap.comp_apply, add_apply, sub_apply,
         ContinuousLinearMap.toSpanSingleton_apply, ContinuousLinearEquiv.coe_coe,
-        add_sub_cancel_left, ContinuousLinearEquiv.symm_apply_apply, Prod.mk.eta])
+        add_sub_cancel, ContinuousLinearEquiv.apply_symm_apply, Prod.mk.eta,
+        ContinuousLinearMap.id_apply])
     (by
-      intro p
+      refine ContinuousLinearMap.ext fun p => ?_
       simp only [ContinuousLinearMap.prod_apply, ContinuousLinearMap.coe_fst',
         ContinuousLinearMap.coe_snd', ContinuousLinearMap.comp_apply, add_apply, sub_apply,
         ContinuousLinearMap.toSpanSingleton_apply, ContinuousLinearEquiv.coe_coe,
-        add_sub_cancel, ContinuousLinearEquiv.apply_symm_apply, Prod.mk.eta])
+        add_sub_cancel_left, ContinuousLinearEquiv.symm_apply_apply, Prod.mk.eta,
+        ContinuousLinearMap.id_apply])
 
 /-- Lift forward, given by `(p.1, (flowData T hT A).forward p.1 p.2)`. -/
 def liftForward (p : ℝ × E) : ℝ × E := (p.1, (flowData T hT A).forward p.1 p.2)

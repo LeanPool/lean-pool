@@ -62,7 +62,7 @@ what makes derivatives read at the representative measurable functions on the to
 theorem measurable_literalIocRepresentative : Measurable literalIocRepresentative := by
   apply (WithLp.measurable_toLp 2 (Fin 3 → ℝ)).comp
   refine Measurable.of_eval fun j ↦ ?_
-  exact measurable_subtype_coe.comp
+  exact measurable_subtypeVal.comp
     ((AddCircle.measurableEquivIoc 1 0).measurable.comp (measurable_pi_apply j))
 
 /-- The canonical representative is a representative: it projects back to the point. -/
@@ -79,7 +79,7 @@ theorem literalTorusPoint_surjective : Function.Surjective literalTorusPoint :=
 /-- Every coordinate of the canonical representative lies in `(0,1]`. -/
 theorem literalIocRepresentative_mem_Ioc (x : Torus 3) (j : Fin 3) :
     literalIocRepresentative x j ∈ Set.Ioc (0 : ℝ) (0 + 1) :=
-  (AddCircle.equivIoc 1 0 (x j)).2
+  (AddCircle.equivIoc 1 0 (x j)).property
 
 /-- A vector all of whose coordinates are bounded by one has Euclidean norm at most two. -/
 theorem norm_r3_le_two_of_forall_abs_le_one {a : R3} (h : ∀ j, |a j| ≤ 1) : ‖a‖ ≤ 2 := by

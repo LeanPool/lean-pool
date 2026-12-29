@@ -212,7 +212,7 @@ theorem field_divergence (hU : IsOpen U) {w : SpaceTime} (hw : w ∈ physicalDom
     have he' : (fun y : Space => angularField D.scalar (w.1, y)) =ᶠ[𝓝 w.2] fun _ => 0 := he
     unfold spatialDivergence spatialDerivative
     rw [he'.fderiv_eq]
-    simp only [fderiv_fun_const, Pi.zero_apply, zero_apply, PiLp.zero_apply, Finset.sum_const_zero]
+    simp only [fderiv_fun_const, zero_apply, PiLp.zero_apply, Finset.sum_const_zero]
 
 /-- Multiply, bundling `scalar`, `smooth`, `inner`, `inner_continuous` and the required
 compatibility proofs. -/
@@ -772,7 +772,7 @@ theorem mixedVelocity_axis_zero_germ {U : Set Slow} (hU : IsOpen U) (D : ℕ →
   change SpatialCurl.spatialCurl (SolenoidalDiagonal.potentialSum a q A) y +
     angularSum a q (fun j => (D j).scalar) y = 0
   rw [hy, hdy]
-  simp only [SpatialCurl.spatialCurl, SpatialCurl.curl, fderiv_fun_const, Pi.zero_apply, map_zero,
+  simp only [SpatialCurl.spatialCurl, SpatialCurl.curl, fderiv_fun_const, map_zero,
       add_zero]
 
 theorem mixedVelocity_axis_jets {U : Set Slow} (hU : IsOpen U) (D : ℕ → AngularData U)

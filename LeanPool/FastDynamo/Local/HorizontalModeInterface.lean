@@ -474,36 +474,36 @@ theorem unitCircleJumpDensity_add_eq_zero_of_pivotBranches
     (y : WholePlaneUnitCircle) :
     unitCircleJumpDensity (pivotInterior 0) (pivotExterior 0) 0 y +
       unitCircleJumpDensity (pivotInterior 1) (pivotExterior 1) 1 y = 0 := by
-  have hz : ‖y.1‖ = 1 := by
-    simpa only [Metric.mem_sphere, dist_zero_right] using y.2
+  have hz : ‖y.val‖ = 1 := by
+    simpa only [Metric.mem_sphere, dist_zero_right] using y.property
   have hstep : ∀ j : Fin 2,
       unitCircleJumpDensity (pivotInterior j) (pivotExterior j) j y =
-        (y.1 j) • (horizontalExteriorPartialDerivative kappa j y.1 -
-            horizontalInteriorPartialDerivative kappa j y.1) -
-          (((y.1 j : ℝ) : ℂ) * horizontalInteriorField kappa y.1 j) •
-            horizontalInteriorTransverseVelocity Omega y.1 := by
+        (y.val j) • (horizontalExteriorPartialDerivative kappa j y.val -
+            horizontalInteriorPartialDerivative kappa j y.val) -
+          (((y.val j : ℝ) : ℂ) * horizontalInteriorField kappa y.val j) •
+            horizontalInteriorTransverseVelocity Omega y.val := by
     intro j
-    change (y.1 j) • (pivotExterior j y.1 - pivotInterior j y.1) = _
-    rw [hInt j y.1, hExt j y.1, sub_add_eq_sub_sub, smul_sub,
+    change (y.val j) • (pivotExterior j y.val - pivotInterior j y.val) = _
+    rw [hInt j y.val, hExt j y.val, sub_add_eq_sub_sub, smul_sub,
       real_smul_complex_smul_c2]
   rw [hstep 0, hstep 1]
   have hjump := horizontalNormalDerivativeJump_eq_stretch hd hz
   have hregroup :
-      ((y.1 0) • (horizontalExteriorPartialDerivative kappa 0 y.1 -
-            horizontalInteriorPartialDerivative kappa 0 y.1) -
-          (((y.1 0 : ℝ) : ℂ) * horizontalInteriorField kappa y.1 0) •
-            horizontalInteriorTransverseVelocity Omega y.1) +
-        ((y.1 1) • (horizontalExteriorPartialDerivative kappa 1 y.1 -
-            horizontalInteriorPartialDerivative kappa 1 y.1) -
-          (((y.1 1 : ℝ) : ℂ) * horizontalInteriorField kappa y.1 1) •
-            horizontalInteriorTransverseVelocity Omega y.1) =
-      ((y.1 0) • (horizontalExteriorPartialDerivative kappa 0 y.1 -
-            horizontalInteriorPartialDerivative kappa 0 y.1) +
-          (y.1 1) • (horizontalExteriorPartialDerivative kappa 1 y.1 -
-            horizontalInteriorPartialDerivative kappa 1 y.1)) -
-        ((((y.1 0 : ℝ) : ℂ) * horizontalInteriorField kappa y.1 0) +
-            (((y.1 1 : ℝ) : ℂ) * horizontalInteriorField kappa y.1 1)) •
-          horizontalInteriorTransverseVelocity Omega y.1 := by
+      ((y.val 0) • (horizontalExteriorPartialDerivative kappa 0 y.val -
+            horizontalInteriorPartialDerivative kappa 0 y.val) -
+          (((y.val 0 : ℝ) : ℂ) * horizontalInteriorField kappa y.val 0) •
+            horizontalInteriorTransverseVelocity Omega y.val) +
+        ((y.val 1) • (horizontalExteriorPartialDerivative kappa 1 y.val -
+            horizontalInteriorPartialDerivative kappa 1 y.val) -
+          (((y.val 1 : ℝ) : ℂ) * horizontalInteriorField kappa y.val 1) •
+            horizontalInteriorTransverseVelocity Omega y.val) =
+      ((y.val 0) • (horizontalExteriorPartialDerivative kappa 0 y.val -
+            horizontalInteriorPartialDerivative kappa 0 y.val) +
+          (y.val 1) • (horizontalExteriorPartialDerivative kappa 1 y.val -
+            horizontalInteriorPartialDerivative kappa 1 y.val)) -
+        ((((y.val 0 : ℝ) : ℂ) * horizontalInteriorField kappa y.val 0) +
+            (((y.val 1 : ℝ) : ℂ) * horizontalInteriorField kappa y.val 1)) •
+          horizontalInteriorTransverseVelocity Omega y.val := by
     rw [add_smul]
     abel
   rw [hregroup, hjump, sub_self]
