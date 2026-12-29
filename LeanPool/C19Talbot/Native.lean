@@ -7,7 +7,7 @@ Authors: G. D. Partin
 module
 
 public import LeanPool.C19Talbot.Quarter
-public import LeanPool.C19Wigner.PacketGrid
+public import LeanPool.C19Talbot.SpatialNative
 
 /-! # From the first variation of the native C19 update to the revival clock -/
 
@@ -30,18 +30,19 @@ def axisMode (m : ℤ) : IntegerMode := fun d => if d = 0 then m else 0
 theorem axis_momentumSq (m : ℤ) : momentumSq (realMode (axisMode m)) = (m : ℝ)^2 := by
   simp [momentumSq, realMode, axisMode]
 
+private theorem spatialAngle_axis_sample (L : ℕ) (m x : ℤ) :
+    spatialAngle (axisMode m) (spatialSample L (axisMode x)) =
+      (m : ℝ) * (gridSpacing L * (x : ℝ)) := by
+  unfold spatialAngle momentumDot realMode spatialSample
+  have hmode (d : Fin 3) : (axisMode m d : ℝ) = if d = 0 then (m : ℝ) else 0 := by
+    by_cases hd : d = 0 <;> simp [axisMode, hd]
+  simp only [hmode, ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
+  simp [axisMode]
+
 theorem axis_grid_character (L : ℕ) [NeZero L] (m x : ℤ) :
     torusChar L (gridLabel L (axisMode m)) (gridLabel L (axisMode x)) =
       unitPhase ((m : ℝ) * (gridSpacing L * (x : ℝ))) := by
-  rw [grid_character]
-  congr 1
-  simp [axisMode]
-  ring
-
-theorem grid_modalRate_zero (L : ℕ) : modalRate L 0 = 361 := by
-  unfold modalRate
-  have hm : momentum L 0 = fun _ => 0 := by funext d; simp [momentum]
-  rw [hm, c19_transport_symbol_zero, add_zero]
+  rw [spatial_grid_character, spatialAngle_axis_sample]
 
 theorem kinetic_pos {h : ℝ} (hs : StableBand h) : 0 < kineticCoefficient h := by
   have hh : h^2 * 361 < 4 :=
@@ -67,8 +68,7 @@ variable {ι : Type*} [Fintype ι]
 zero-mode carrier phase. -/
 def nativeEnvelope (L : ℕ) [NeZero L] (h : ℝ) (m : ι → ℤ) (a : ι → ℂ)
     (n : ℕ) (j : Fin 2) (x : ℤ) : ℂ :=
-  packet L h (gridPacket L (axisMode ∘ m) a) n j (gridLabel L (axisMode x)) *
-    conj (root L h 0 ^ n)
+  spatialEnvelope L h (axisMode ∘ m) a n j (axisMode x)
 
 /-- The observed packet is a first variation of the unchanged action's
 actual two-field step. The spatially uniform reference phase is removed
@@ -84,9 +84,7 @@ theorem nativeEnvelope_action_step (L : ℕ) [NeZero L] {h : ℝ} (hs : StableBa
       (fun ε => (next ε).psi y j.succ * conj (root L h 0 ^ (n+2)))
       (nativeEnvelope L h m a (n+2) j x) 0) ∧
     (∀ j : Fin 3, HasDerivAt (fun ε => (next ε).chi y j) 0 0) := by
-  obtain ⟨hm, hc⟩ := packet_native_step L h (gridPacket L (axisMode ∘ m) a) n
-    (stable_packet_modes L hs) (gridLabel L (axisMode x))
-  exact ⟨fun j => (hm j).mul_const _, hc⟩
+  exact spatialEnvelope_action_step L hs (axisMode ∘ m) a n (axisMode x)
 
 /-- Rate-error bound for the rest-subtracted wavefunction, with its own
 finite coefficient normalization. -/
@@ -106,18 +104,8 @@ theorem nativeEnvelope_sum (L : ℕ) [NeZero L] {h : ℝ} (hs : StableBand h)
       ∑ i, a i * unitPhase ((m i : ℝ) * (gridSpacing L * (x : ℝ))) *
         unitPhase (slowTick h (gridSpacing L) n *
           scaledRate h (gridSpacing L) (realMode (axisMode (m i)))) := by
-  unfold nativeEnvelope packet synthesis
-  simp_rw [modeAt_gridPacket]
-  rw [sum_insertBand, Finset.sum_mul]
-  apply Finset.sum_congr rfl
-  intro i _
-  dsimp only [Function.comp_apply]
-  rw [axis_grid_character]
-  have hp (u v b c : ℂ) : u * (v * b) * c = b * u * (v * c) := by ring
-  rw [hp, native_endpoint_power L hs, grid_modalRate, grid_modalRate_zero]
-  congr 2
-  unfold scaledRate slowTick
-  field_simp [(gridSpacing_pos L).ne']
+  simpa only [nativeEnvelope, Function.comp_apply, spatialAngle_axis_sample] using
+    spatialEnvelope_sum L hs (axisMode ∘ m) a n j (axisMode x)
 
 /-- Uniform native wavefunction error on bounded slow-time intervals. The
 last term is the explicit cost of observing only at committed ticks. -/
@@ -126,33 +114,20 @@ theorem nativeEnvelope_bound (L : ℕ) [NeZero L] {h : ℝ} (hs : StableBand h)
     ‖nativeEnvelope L h m a (atTick h (gridSpacing L) τ) j x -
       quadraticPacket m a (τ * kineticCoefficient h) (gridSpacing L * (x : ℝ))‖ ≤
       T * envelopeError h (gridSpacing L) m a + (h * gridSpacing L^2) * clockWeight h m a := by
-  let s := slowTick h (gridSpacing L) (atTick h (gridSpacing L) τ)
-  let rate (i : ι) := scaledRate h (gridSpacing L) (realMode (axisMode (m i)))
-  let limit (i : ι) := kineticCoefficient h * (m i : ℝ)^2
-  obtain ⟨hle, herr⟩ := slowTick_floor_error hs.1 (gridSpacing_pos L).ne' ht
-  have hs0 : 0 ≤ s := mul_nonneg (Nat.cast_nonneg _) (mul_nonneg hs.1.le (sq_nonneg _))
-  have hsT : s ≤ T := hle.trans hT
-  have hd : |s - τ| ≤ h * gridSpacing L^2 := by
-    rw [abs_sub_comm, abs_of_nonneg (sub_nonneg.2 hle)]
-    exact herr.le
-  rw [nativeEnvelope_sum L hs]
-  unfold quadraticPacket envelopeError clockWeight
-  simp_rw [← Finset.sum_sub_distrib, ← mul_sub, Finset.mul_sum, ← Finset.sum_add_distrib]
-  refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun i _ => ?_)
-  rw [norm_mul, norm_mul, unitPhase_norm, mul_one, mul_assoc τ]
-  change ‖a i‖ * ‖unitPhase (s * rate i) - unitPhase (τ * limit i)‖ ≤ _
-  have hp : |s * rate i - τ * limit i| ≤
-      T * |rate i - limit i| + (h * gridSpacing L^2) * |limit i| := by
-    rw [show s * rate i - τ * limit i =
-      s * (rate i - limit i) + (s - τ) * limit i by ring]
-    refine (abs_add_le ..).trans ?_
-    rw [abs_mul, abs_mul, abs_of_nonneg hs0]
-    exact add_le_add (mul_le_mul_of_nonneg_right hsT (abs_nonneg _))
-      (mul_le_mul_of_nonneg_right hd (abs_nonneg _))
-  calc
-    _ ≤ ‖a i‖ * (T * |rate i - limit i| + (h * gridSpacing L^2) * |limit i|) :=
-      mul_le_mul_of_nonneg_left ((unitPhase_sub_le ..).trans hp) (norm_nonneg _)
-    _ = _ := by unfold rate limit; ring
+  have hbound := spatialEnvelope_bound L hs (axisMode ∘ m) a j (axisMode x) ht hT
+  have hquadratic :
+      spatialQuadratic (axisMode ∘ m) a (τ * kineticCoefficient h)
+        (spatialSample L (axisMode x)) =
+          quadraticPacket m a (τ * kineticCoefficient h) (gridSpacing L * (x : ℝ)) := by
+    simp only [spatialQuadratic, quadraticPacket, Function.comp_apply, spatialAngle_axis_sample,
+      axis_momentumSq]
+  rw [hquadratic] at hbound
+  refine hbound.trans_eq ?_
+  simp only [Function.comp_apply, limitRate, axis_momentumSq, envelopeError, clockWeight,
+    Finset.mul_sum, ← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro i _
+  ring
 
 theorem envelopeError_tendsto {h : ℝ} (hs : StableBand h) (m : ι → ℤ) (a : ι → ℂ) :
     Tendsto (fun L : ℕ => envelopeError h (gridSpacing L) m a) atTop (𝓝 0) := by

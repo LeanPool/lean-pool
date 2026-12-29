@@ -21,44 +21,23 @@ namespace C19Talbot
 noncomputable section
 
 /-- Cosine of the centered phase as a function of the native squared rate. -/
-def phaseCosine (h K : ℝ) : ℝ := 1 - h^2*K/2
+def phaseCosine (h K : ℝ) : ℝ := C19Wigner.nativePhaseCosine h K
 
 /-- Slope of the centered frequency on the stable branch. -/
-def frequencySlope (h K : ℝ) : ℝ :=
-  h / (2 * Real.sqrt (1 - phaseCosine h K^2))
-
-private theorem phaseCosine_derivative (h K : ℝ) :
-    HasDerivAt (phaseCosine h) (-(h^2/2)) K := by
-  unfold phaseCosine
-  simpa only [id_eq, mul_one] using
-    (((hasDerivAt_id K).const_mul (h^2)).div_const (2 : ℝ)).const_sub 1
+def frequencySlope (h K : ℝ) : ℝ := C19Wigner.nativeFrequencySlope h K
 
 theorem frequencySlope_hasDerivAt {h K : ℝ} (hh : 0 < h)
     (hlo : -1 < phaseCosine h K) (hhi : phaseCosine h K < 1) :
-    HasDerivAt (frequency h) (frequencySlope h K) K := by
-  have hd := ((Real.hasDerivAt_arccos hlo.ne' hhi.ne).comp K
-    (phaseCosine_derivative h K)).div_const h
-  have hrad : 0 < 1 - phaseCosine h K^2 := by
-    nlinarith [mul_pos (show 0 < 1 + phaseCosine h K by linarith) (sub_pos.2 hhi)]
-  convert hd using 1
-  · rfl
-  unfold frequencySlope
-  field_simp [hh.ne', (Real.sqrt_pos.2 hrad).ne']
-
-private theorem stable_rest_cosine {h : ℝ} (hs : StableBand h) :
-    -1 < phaseCosine h 361 ∧ phaseCosine h 361 < 1 := by
-  have hsmall := (mul_le_mul_of_nonneg_left (by norm_num : (361 : ℝ) ≤ 425)
-    (sq_nonneg h)).trans_lt hs.2
-  have hpos := mul_pos (sq_pos_of_pos hs.1) (by norm_num : (0 : ℝ) < 361)
-  unfold phaseCosine
-  constructor <;> linarith
+    HasDerivAt (frequency h) (frequencySlope h K) K :=
+  C19Wigner.nativeFrequency_hasDerivAt hh hlo hhi
 
 private theorem frequencySlope_differentiableAt_rest {h : ℝ} (hs : StableBand h) :
     DifferentiableAt ℝ (frequencySlope h) 361 := by
-  obtain ⟨hlo, hhi⟩ := stable_rest_cosine hs
+  obtain ⟨hlo, hhi⟩ : -1 < phaseCosine h 361 ∧ phaseCosine h 361 < 1 :=
+    C19Wigner.stable_rest_cosine hs
   have hrad : 0 < 1 - phaseCosine h 361^2 := by
     nlinarith [mul_pos (show 0 < 1 + phaseCosine h 361 by linarith) (sub_pos.2 hhi)]
-  have hc := (phaseCosine_derivative h 361).differentiableAt
+  have hc := (C19Wigner.nativePhaseCosine_hasDerivAt h 361).differentiableAt
   have hd := (hc.pow 2).const_sub 1
   have hz := (Real.hasDerivAt_sqrt hrad.ne').differentiableAt.comp 361 hd
   exact DifferentiableAt.div (differentiableAt_const h) (hz.const_mul 2)
@@ -77,8 +56,8 @@ packet, the time horizon, and the spatial grid. -/
 theorem native_frequency_remainder {h : ℝ} (hs : StableBand h) :
     ∃ δ > 0, ∀ Q : ℝ, 0 ≤ Q → Q < δ →
       |frequency h (361+Q) - frequency h 361 - restSlope h * Q| ≤ temporalCap h * Q^2 := by
-  obtain ⟨hlo, hhi⟩ := stable_rest_cosine hs
-  have hc := (phaseCosine_derivative h 361).continuousAt
+  obtain ⟨hlo, hhi⟩ := C19Wigner.stable_rest_cosine hs
+  have hc := (C19Wigner.nativePhaseCosine_hasDerivAt h 361).continuousAt
   have hcl := continuousAt_const.eventually_lt hc hlo
   have hch := hc.eventually_lt continuousAt_const hhi
   have hlocal := ((frequencySlope_differentiableAt_rest hs).hasDerivAt.isLittleO.bound
@@ -128,20 +107,8 @@ def transportCap (p : LatticeMomentum) : ℝ := 12 * momentumSq p + spatialCap p
 
 theorem native_spatial_remainder (ε : ℝ) (p : LatticeMomentum)
     (hs : 2 * (|ε| * (‖p‖ + 1)) ≤ 1) :
-    |c19TransportSymbol (fun i => ε*p i) - ε^2 * (12 * momentumSq p)| ≤ spatialCap p * ε^4 := by
-  have hb (i : Fin 3) : |ε*p i| ≤ |ε| *(‖p‖ + 1) := by
-    rw [abs_mul]
-    have hi : |p i| ≤ ‖p‖ := by simpa only [Real.norm_eq_abs] using norm_le_pi_norm p i
-    exact mul_le_mul_of_nonneg_left (hi.trans (by linarith)) (abs_nonneg _)
-  have hq : c19QuadraticSymbol (fun i => ε*p i) = ε^2 * (12 * momentumSq p) := by
-    unfold c19QuadraticSymbol momentumSq
-    simp [Fin.sum_univ_three, mul_pow]
-    ring
-  rw [c19_symbol_exact_quadratic_plus_remainder, hq, add_sub_cancel_left]
-  refine (c19_spatial_remainder_bound _ _ (by positivity) hb hs).trans_eq ?_
-  unfold spatialCap
-  rw [mul_pow, (show Even (4 : ℕ) by decide).pow_abs]
-  ring
+    |c19TransportSymbol (fun i => ε*p i) - ε^2 * (12 * momentumSq p)| ≤ spatialCap p * ε^4 :=
+  spatial_remainder_scaled ε p hs
 
 /-- Modewise coefficient for the slow-time, second-order grid error. -/
 def scaledRateCap (h : ℝ) (p : LatticeMomentum) : ℝ :=
@@ -158,23 +125,24 @@ theorem scaledRate_quadratic_error {h : ℝ} (hs : StableBand h) (p : LatticeMom
       |scaledRate h ε p - limitRate h p| ≤ scaledRateCap h p * ε^2 := by
   let Q (ε : ℝ) := c19TransportSymbol (fun i => ε*p i)
   obtain ⟨δ, hδ, hb⟩ := native_frequency_remainder hs
-  have hR : 0 < ‖p‖ + 1 := by positivity
-  have hC : 0 < transportCap p := by
-    have hp : 0 ≤ momentumSq p := Finset.sum_nonneg (fun _ _ => sq_nonneg _)
-    unfold transportCap spatialCap
-    positivity
-  have hsmall : ∀ᶠ ε : ℝ in 𝓝[≠] 0,
-      |ε| < min (1/(2*(‖p‖ + 1))) (min 1 (Real.sqrt (δ / transportCap p))) := by
+  have hcontinuous : Continuous Q := by
+    unfold Q
+    simp only [c19_symbol_cos]
+    fun_prop
+  have hsmallQ : ∀ᶠ ε in 𝓝[≠] 0, Q ε < δ := by
+    apply nhdsWithin_le_nhds
+    apply hcontinuous.continuousAt.eventually_lt continuousAt_const
+    simpa only [Q, zero_mul, c19_transport_symbol_zero] using hδ
+  have hsmall : ∀ᶠ ε : ℝ in 𝓝[≠] 0, |ε| < min 1 (1 / (2 * (‖p‖ + 1))) := by
     apply nhdsWithin_le_nhds
     exact continuous_abs.continuousAt.eventually_lt continuousAt_const
       (by
         rw [abs_zero]
-        exact lt_min (by positivity) (lt_min zero_lt_one (Real.sqrt_pos.2 (div_pos hδ hC))))
-  filter_upwards [hsmall, show ∀ᶠ ε : ℝ in 𝓝[≠] 0, ε ≠ 0 from self_mem_nhdsWithin]
-    with ε hε hn
-  have hε1 := (lt_min_iff.mp (lt_min_iff.mp hε).2).1
-  have hεR := (lt_div_iff₀ (by positivity : 0 < 2*(‖p‖ + 1))).mp (lt_min_iff.mp hε).1
-  have hεd := (lt_min_iff.mp (lt_min_iff.mp hε).2).2
+        exact lt_min zero_lt_one (by positivity))
+  filter_upwards [hsmall, hsmallQ, show ∀ᶠ ε : ℝ in 𝓝[≠] 0, ε ≠ 0 from self_mem_nhdsWithin]
+    with ε hε hLt hn
+  obtain ⟨hε1, hεcut⟩ := lt_min_iff.mp hε
+  have hεR := (lt_div_iff₀ (by positivity : 0 < 2 * (‖p‖ + 1))).mp hεcut
   have hRbound : 2 * (|ε| * (‖p‖ + 1)) ≤ 1 := by
     calc
       _ = |ε| * (2 * (‖p‖ + 1)) := by ring
@@ -191,15 +159,6 @@ theorem scaledRate_quadratic_error {h : ℝ} (hs : StableBand h) (p : LatticeMom
     change Q ε - _ ≤ _ at ha
     unfold transportCap
     nlinarith only [ha, mul_le_mul_of_nonneg_left hpow hsp]
-  have hLt : Q ε < δ := by
-    have hsq := Real.sq_sqrt (div_nonneg hδ.le hC.le)
-    have hx := mul_pos (sub_pos.2 hεd)
-      (add_pos_of_nonneg_of_pos (abs_nonneg ε) (Real.sqrt_pos.2 (div_pos hδ hC)))
-    rw [show (Real.sqrt (δ/transportCap p) - |ε|) *
-        (|ε| + Real.sqrt (δ/transportCap p)) =
-        Real.sqrt (δ/transportCap p)^2 - |ε|^2 by ring, hsq, sq_abs] at hx
-    have hd := (lt_div_iff₀ hC).mp (sub_pos.mp hx)
-    exact hBound.trans_lt (by linarith only [hd, mul_comm (transportCap p) (ε^2)])
   have hf := hb (Q ε) hQ hLt
   have hsqBound : Q ε^2 ≤ transportCap p^2 * ε^4 := by
     calc

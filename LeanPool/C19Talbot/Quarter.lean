@@ -31,7 +31,7 @@ SOFTWARE.
 -/
 module
 
-public import LeanPool.C19Wigner.PacketLimit
+public import LeanPool.C19Wigner.PacketGrid
 
 /-! # The quarter Talbot revival -/
 
@@ -43,8 +43,8 @@ namespace C19Talbot
 
 noncomputable section
 
-theorem unitPhase_add (a b : ℝ) : unitPhase (a + b) = unitPhase a * unitPhase b := by
-  simp only [unitPhase, Complex.ofReal_add, mul_add, Complex.exp_add]
+theorem unitPhase_add (a b : ℝ) : unitPhase (a + b) = unitPhase a * unitPhase b :=
+  C19Wigner.unitPhase_add a b
 
 theorem unitPhase_int_period (a : ℝ) (k : ℤ) :
     unitPhase (a + 2 * Real.pi * (k : ℝ)) = unitPhase a := by

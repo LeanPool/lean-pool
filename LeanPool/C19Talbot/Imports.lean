@@ -13,5 +13,6 @@ public import LeanPool.C19Talbot.Native
 public import LeanPool.C19Talbot.Quarter
 public import LeanPool.C19Talbot.Rational
 public import LeanPool.C19Talbot.Spatial
+public import LeanPool.C19Talbot.SpatialNative
 public import LeanPool.C19Talbot.SpatialRate
 public import LeanPool.C19Talbot.Submission

@@ -3,12 +3,13 @@ version: v0.4
 project:
   name: Fractional Talbot revivals on a cubic lattice
   description: >-
-    At a fixed stable timestep, removing the zero-mode carrier from the free transverse first
-    variation of a centered cubic-lattice update yields rational-time Talbot profiles in the
-    fixed-band long-wave limit. Reduced fractions have an exact Gauss-weight support rule.
-    General three-dimensional input gives eight weighted translations at quarter time. The
-    sampled amplitude error at committed ticks is bounded by a constant times the squared grid
-    spacing, uniformly on bounded forward slow-time intervals.
+    At a fixed stable timestep, launch a fixed finite scalar Fourier band on the positive-frequency
+    transverse branch of the centered cubic-lattice update. Removing the zero-mode carrier in the
+    amplitude readout yields rational-time Talbot profiles in the long-wave limit. Reduced fractions
+    have an exact Gauss-weight support rule, and the three-dimensional quarter-time profile has
+    eight weighted translations. On sufficiently fine grids, the sampled amplitude error at
+    committed ticks is bounded by a constant times the squared grid spacing, uniformly on bounded
+    forward slow-time intervals.
   authors:
   - G. D. Partin
   license: MIT

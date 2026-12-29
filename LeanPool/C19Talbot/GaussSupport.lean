@@ -8,6 +8,8 @@ module
 
 public import LeanPool.C19Talbot.Rational
 public import Mathlib.Data.ZMod.Units
+import TauCeti.LinearAlgebra.FiniteBilinearModule.GaussSum
+import TauCeti.LinearAlgebra.FiniteBilinearModule.OddCyclic.Basic
 
 /-! # Autocorrelation of the finite quadratic phase -/
 
@@ -36,23 +38,11 @@ private theorem addChar_orthogonality {q : ℕ} [NeZero q] (t : ZMod q) :
 /-- The unnormalized coefficient is the additive character of a single
 quadratic polynomial summed over all residues. -/
 def rawGauss (p : ℤ) (q : ℕ) [NeZero q] (r : ZMod q) : ℂ :=
-  ∑ s : ZMod q, ZMod.stdAddChar ((p : ZMod q)*s^2 - r*s)
+  WaveTurbulence.WeylSums.completeGauss (p : ZMod q) (-r)
 
 theorem gaussWeight_eq_raw (p : ℤ) (q : ℕ) [NeZero q] (r : ZMod q) :
-    gaussWeight p q r = (q : ℂ)⁻¹ * rawGauss p q r := by
-  rw [gaussWeight_sum, rawGauss]
-  congr 1
-  apply Finset.sum_congr rfl
-  intro s _
-  rw [chirp, ← AddChar.map_add_eq_mul]
-  congr 1
-  ring
-
-private def differencePair (α : Type*) [AddGroup α] : α × α ≃ α × α where
-  toFun x := (x.1 + x.2, x.2)
-  invFun x := (x.1 - x.2, x.2)
-  left_inv x := by simp
-  right_inv x := by simp
+    gaussWeight p q r = (q : ℂ)⁻¹ * rawGauss p q r :=
+  rfl
 
 /-- The only terms that survive the squared Gauss sum come from the kernel
 of multiplication by twice the numerator. This includes nonreduced fractions. -/
@@ -64,14 +54,15 @@ theorem rawGauss_autocorrelation (p : ℤ) (q : ℕ) [NeZero q] (r : ZMod q) :
   let f (s : ZMod q) := (p : ZMod q)*s^2 - r*s
   let F (x : ZMod q × ZMod q) :=
     ZMod.stdAddChar (f x.1) * ZMod.stdAddChar (-f x.2)
-  have hreindex : (∑ x, F x) = ∑ x, F (differencePair (ZMod q) x) := by
-    exact ((differencePair (ZMod q)).sum_comp F).symm
+  let differencePair : ZMod q × ZMod q ≃ ZMod q × ZMod q :=
+    Equiv.prodCongrLeft Equiv.addRight
   calc
     _ = ∑ x, F x := by
-      rw [rawGauss, map_sum, Finset.sum_mul, Fintype.sum_prod_type]
+      simp only [rawGauss, WaveTurbulence.WeylSums.completeGauss, neg_mul, ← sub_eq_add_neg]
+      rw [map_sum, Finset.sum_mul, Fintype.sum_prod_type]
       simp_rw [Finset.mul_sum, addChar_conj]
       rfl
-    _ = ∑ x, F (differencePair (ZMod q) x) := hreindex
+    _ = ∑ x, F (differencePair x) := (differencePair.sum_comp F).symm
     _ = _ := by
       rw [Fintype.sum_prod_type]
       apply Finset.sum_congr rfl
@@ -103,23 +94,64 @@ private theorem reduced_kernel {p : ℤ} {q : ℕ}
   rw [show (2 : ZMod q)*(p : ZMod q)*d = (p : ZMod q)*(2*d) by ring,
     ← mul_zero (p : ZMod q), hu.mul_right_inj, mul_zero]
 
+private theorem rawGauss_complete_square {p : ℤ} {q : ℕ} [NeZero q] {r shift : ZMod q}
+    (hshift : (2 : ZMod q) * (p : ZMod q) * shift = r) :
+    rawGauss p q r = ZMod.stdAddChar (-(p : ZMod q) * shift ^ 2) *
+      ∑ x : ZMod q, chirp p q x := by
+  symm
+  rw [Finset.mul_sum]
+  unfold rawGauss WaveTurbulence.WeylSums.completeGauss
+  refine Fintype.sum_equiv (Equiv.addRight shift) _ _ fun x ↦ ?_
+  rw [chirp, ← AddChar.map_add_eq_mul]
+  congr 1
+  change -(p : ZMod q) * shift ^ 2 + (p : ZMod q) * x ^ 2 =
+    (p : ZMod q) * (x + shift)^2 + -r * (x + shift)
+  rw [← hshift]
+  ring
+
+open TauCeti TauCeti.FiniteQuadraticModule in
+private theorem oddCyclic_gaussSum_eq_chirp (p : ℤ) (q : ℕ) [NeZero q] (hq : Odd q) :
+    (oddCyclic q hq (2 * p)).gaussSum = ∑ x : ZMod q, chirp p q x := by
+  let _ : Fintype (oddCyclic q hq (2 * p)) := inferInstanceAs (Fintype (ZMod q))
+  have hhalf : (2 : ZMod q) * (((q + 1) / 2 : ℕ) : ZMod q) = 1 := by
+    rw [← Nat.cast_ofNat, ← Nat.cast_mul, Nat.mul_div_cancel' hq.add_one.two_dvd,
+      Nat.cast_add, ZMod.natCast_self, zero_add, Nat.cast_one]
+  rw [gaussSum_eq_sum]
+  change (∑ x : ZMod q, expCircle ((oddCyclic q hq (2 * p)).quadratic x)) = _
+  apply Finset.sum_congr rfl
+  intro x _
+  have hcoefficient : ((2 * p : ℤ) : ZMod q) * (((q + 1) / 2 : ℕ) : ZMod q) = p := by
+    rw [Int.cast_mul, Int.cast_ofNat, mul_comm (2 : ZMod q), mul_assoc, hhalf, mul_one]
+  rw [oddCyclic_quadratic, chirp, hcoefficient]
+  obtain ⟨a, ha⟩ := ZMod.intCast_surjective ((p : ZMod q) * x ^ 2)
+  rw [← ha, ZMod.toRatAddCircle_intCast, expCircle_coe, ZMod.stdAddChar_coe,
+    Rat.cast_div, Rat.cast_intCast, Rat.cast_natCast, mul_div_assoc]
+
+open TauCeti.FiniteQuadraticModule in
 /-- At reduced odd denominator, each translated copy has squared modulus
 the reciprocal of the denominator. -/
 theorem gaussWeight_odd_normSq {p : ℤ} {q : ℕ} [NeZero q]
     (hp : IsCoprime p (q : ℤ)) (hq : Odd q) (r : ZMod q) :
     normSq (gaussWeight p q r) = (q : ℝ)⁻¹ := by
-  have hu : IsUnit (2 : ZMod q) := by
+  have htwo : IsUnit (2 : ZMod q) := by
     exact_mod_cast (ZMod.isUnit_iff_coprime 2 q).2 hq.coprime_two_left
-  have hz (d : ZMod q) : (2 : ZMod q)*d = 0 ↔ d = 0 := by
-    rw [← mul_zero (2 : ZMod q), hu.mul_right_inj, mul_zero]
-  apply Complex.ofReal_injective
-  rw [gaussWeight_normSq_cast]
-  simp_rw [reduced_kernel hp, hz, mul_ite, mul_zero]
-  rw [Finset.sum_ite_eq', ite_eq_left (Finset.mem_univ _)]
-  push_cast
-  simp
-  have hn : (q : ℂ) ≠ 0 := by exact_mod_cast (NeZero.ne q)
-  field_simp
+  have hunit := htwo.mul ((ZMod.isUnit_intCast_iff_isCoprime p q).2 hp.symm)
+  have hnd : (oddCyclic q hq (2 * p)).IsNondegenerate := by
+    apply (isNondegenerate_oddCyclic_iff q hq (2 * p)).2
+    apply (ZMod.isUnit_intCast_iff_isCoprime (2 * p) q).1
+    simpa only [Int.cast_mul, Int.cast_ofNat] using hunit
+  obtain ⟨u, hu⟩ := hunit
+  let shift : ZMod q := ↑u⁻¹ * r
+  have hshift : (2 : ZMod q) * (p : ZMod q) * shift = r := by
+    change (2 : ZMod q) * (p : ZMod q) * (↑u⁻¹ * r) = r
+    rw [← hu, ← mul_assoc, ← Units.val_mul, mul_inv_cancel, Units.val_one, one_mul]
+  have hphase : ‖ZMod.stdAddChar (-(p : ZMod q) * shift ^ 2)‖ = 1 := by
+    rw [ZMod.stdAddChar_apply, Circle.norm_coe]
+  rw [Complex.normSq_eq_norm_sq, gaussWeight_eq_raw, rawGauss_complete_square hshift,
+    norm_mul, norm_mul, hphase, one_mul, norm_inv, Complex.norm_natCast,
+    ← oddCyclic_gaussSum_eq_chirp p q hq, hnd.norm_gaussSum, natCard_oddCyclic,
+    mul_pow, Real.sq_sqrt (Nat.cast_nonneg q)]
+  rw [pow_two, mul_assoc, inv_mul_cancel₀ (Nat.cast_ne_zero.2 (NeZero.ne q)), mul_one]
 
 private theorem halfResidue_val (k : ℕ) [NeZero (2 * k)] :
     (k : ZMod (2 * k)).val = k :=

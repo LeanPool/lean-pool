@@ -7,7 +7,7 @@ Authors: G. D. Partin
 module
 
 public import LeanPool.C19Talbot.Native
-public import Mathlib.Analysis.Fourier.ZMod
+public import LeanPool.WaveTurbulence.Foundations.WeylSums.CompleteGauss
 
 /-! # The rational Talbot law and its native-tick limit -/
 
@@ -25,12 +25,19 @@ def chirp (p : ℤ) (q : ℕ) [NeZero q] (r : ZMod q) : ℂ :=
 
 /-- Normalized quadratic Gauss sum for one shifted copy. -/
 def gaussWeight (p : ℤ) (q : ℕ) [NeZero q] (r : ZMod q) : ℂ :=
-  (q : ℂ)⁻¹ * ZMod.dft (chirp p q) r
+  WaveTurbulence.WeylSums.quadraticFourierCoeff (p : ZMod q) r
 
 theorem gaussWeight_sum (p : ℤ) (q : ℕ) [NeZero q] (r : ZMod q) :
     gaussWeight p q r =
       (q : ℂ)⁻¹ * ∑ s : ZMod q, ZMod.stdAddChar (-(s*r)) * chirp p q s := by
-  simp [gaussWeight, ZMod.dft_apply, smul_eq_mul]
+  rw [gaussWeight, WaveTurbulence.WeylSums.quadraticFourierCoeff,
+    WaveTurbulence.WeylSums.completeGauss]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro s _
+  rw [chirp, ← AddChar.map_add_eq_mul]
+  congr 1
+  ring
 
 /-- Shift on the circle associated with a residue. -/
 def translateBy (q : ℕ) (r : ZMod q) : ℝ :=
@@ -60,18 +67,10 @@ theorem translated_harmonic (q : ℕ) [NeZero q] (r : ZMod q) (m : ℤ) :
   congr 1
   ring
 
-/-- The Gauss weights reconstruct the chirp on every residue, using
-Mathlib's checked inverse finite Fourier transform. -/
+/-- The Gauss weights reconstruct the chirp by finite Fourier completion. -/
 theorem gauss_reconstruct (p : ℤ) (q : ℕ) [NeZero q] (s : ZMod q) :
-    ∑ r : ZMod q, gaussWeight p q r * ZMod.stdAddChar (r*s) = chirp p q s := by
-  calc
-    _ = ZMod.dft.symm (ZMod.dft (chirp p q)) s := by
-      rw [ZMod.invDFT_apply, smul_eq_mul, Finset.mul_sum]
-      apply Finset.sum_congr rfl
-      intro r _
-      simp only [gaussWeight, smul_eq_mul]
-      ring
-    _ = _ := congrFun (ZMod.dft.symm_apply_apply (chirp p q)) s
+    ∑ r : ZMod q, gaussWeight p q r * ZMod.stdAddChar (r*s) = chirp p q s :=
+  (WaveTurbulence.WeylSums.quadratic_completion (p : ZMod q) s).symm
 
 variable {ι : Type*} [Fintype ι]
 
